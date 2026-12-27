@@ -34,7 +34,7 @@ Salzburger Jägerschaft; sie entscheiden nichts an den Lesarten dieses Moduls).
 
 ## Befunde
 
-* **Nachtjagd (`nacht_grenze`):** Verboten ist die Jagd von einer Stunde nach Sonnenuntergang bis eine Stunde vor Sonnenaufgang,
+* **Nachtjagd (`nacht_grenze_sbg`):** Verboten ist die Jagd von einer Stunde nach Sonnenuntergang bis eine Stunde vor Sonnenaufgang,
   ausgenommen rechtmäßig bejagte Biber, Beutegreifer, Schwarzwild und invasive Arten. Genau an der Stundengrenze ist es offen.
 * **Faustfeuerwaffe nur zum Fangschuss (`faustfeuer_nur_fangschuss`).**
 * **Treiber (`treiber_grenze`):** Unter 14 Jahren nein; im Jahr nach dem 14. Geburtstag lässt das Modell offen, ob „über 14 Jahre
@@ -42,8 +42,8 @@ Salzburger Jägerschaft; sie entscheiden nichts an den Lesarten dieses Moduls).
 
 ## Maßnahmengebiete
 
-Eine Verordnung nach § 58a kann von den §§ 70 und 72a abweichen. Die Funktionen setzen voraus, dass keine solche Abweichung gilt;
-sonst ist `SbgJagdG.Abschuss.imMassnahmengebiet` anzuwenden.
+Eine Verordnung nach § 58a kann von den §§ 70 und 72a abweichen (§ 71 nennt § 58a Abs 2 nicht). Die Funktionen setzen voraus, dass keine
+solche Abweichung gilt; sonst ist `SbgJagdG.Abschuss.imMassnahmengebiet` anzuwenden.
 
 ## Nicht modelliert
 
@@ -62,7 +62,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000930/p72a/abs5: Verordnungsermächtigung.
 -/
 
--- Modultabelle: §§ 70, 71 und 72a Salzburger Jagdgesetz 1993: verbotene Waffen und Methoden, Nachtjagd, Fütterungsradius, Treiber, Fallenkontrolle | `nacht_grenze`, `treiber_grenze`
+-- Modultabelle: §§ 70, 71 und 72a Salzburger Jagdgesetz 1993: verbotene Waffen und Methoden, Nachtjagd, Fütterungsradius, Treiber, Fallenkontrolle | `nacht_grenze_sbg`, `treiber_grenze`
 
 namespace AustrianLawLean.SbgJagdG.Verbote
 
@@ -84,8 +84,8 @@ structure Ziel where
 
 /-- Waffen und Zielhilfen. -/
 inductive Waffe where
-  /-- halbautomatisch, mit Magazinkapazität. -/
-  | halbautomat (magazin : Nat)
+  /-- halbautomatisch, mit Magazinkapazität; die Wertung sagt, ob sie für die Jagd gewöhnlich bestimmt ist. -/
+  | halbautomat (magazin : Nat) (gewoehnlichBestimmt : Wertung)
   | automatisch
   | luftdruck
   | bogen
@@ -93,6 +93,8 @@ inductive Waffe where
   | narkosegewehr
   | armbrust
   | nachtzielhilfe
+  /-- Waffe oder Gerät, das nach § 17 WaffG verboten ist, außer dem Schalldämpfer (siehe `schalldaempfer`). -/
+  | waffg17Verboten
   | faustfeuer (fangschuss : Bool)
   /-- Schalldämpfer; `bewilligt`: Ausnahmebewilligung nach § 17 Abs 3a oder Voraussetzungen des Abs 3b WaffG. -/
   | schalldaempfer (bewilligt : Bool)
@@ -101,7 +103,9 @@ inductive Waffe where
 
 /-- § 70 Abs 3 lit a, Abs 3a und 3b: Ist die Waffe oder Zielhilfe verboten? Nachtzielhilfen sind bei der Bejagung rechtmäßig bejagbarer
     Biber, Beutegreifer, Schwarzwild und invasiver Arten erlaubt (Abs 3b). Die Liste des Satzes 2 ist mit „insbesondere“ beispielhaft;
-    bei sonstigen Waffen entscheidet die Wertung. `none` vor dem 1. Jänner 2026.
+    bei sonstigen Waffen und bei halbautomatischen Waffen mit höchstens zwei Patronen im Magazin entscheidet die Wertung. Nach § 17
+    WaffG verbotene Waffen und Geräte sind erfasst. Ein `nein` sagt nur, dass § 70 das Stück nicht verbietet; das Waffengesetz ist damit
+    nicht geprüft. `none` vor dem 1. Jänner 2026.
     @key 10000930/p70/abs3/lita
     @key 10000930/p70/abs3a
     @key 10000930/p70/abs3b -/
@@ -110,8 +114,8 @@ def waffeVerboten (d : Datum) (z : Ziel) : Waffe → Option Wertung
     if ¬ giltAb70 d then none
     else some <|
       match w with
-      | .halbautomat n => Wertung.ofBool (decide (2 < n))
-      | .automatisch | .luftdruck | .bogen | .zimmerstutzen | .narkosegewehr | .armbrust => ja
+      | .halbautomat n bestimmt => if 2 < n then ja else bestimmt.nicht
+      | .automatisch | .luftdruck | .bogen | .zimmerstutzen | .narkosegewehr | .armbrust | .waffg17Verboten => ja
       | .nachtzielhilfe => Wertung.ofBool (!(z.nachtAusnahmeArt && z.rechtmaessig))
       | .faustfeuer fangschuss => Wertung.ofBool (!fangschuss)
       | .schalldaempfer bewilligt => Wertung.ofBool (!bewilligt)
@@ -189,22 +193,41 @@ def treibjagdVerboten (d : Datum) (sonnOderFeiertag waehrendGottesdienst : Bool)
     (Wertung.ofBool (sonnOderFeiertag && waehrendGottesdienst)).und stoerungAusgeschlossen.nicht
 
 /-- § 71 Abs 2: Darf eine minderjährige Person als Treiber eingesetzt werden? Für Volljährige regelt der Satz nichts (`none`). Vor dem 14. Geburtstag nein; vom 14. bis zum
-    15. Geburtstag offen, ob „über 14 Jahre alt“ erfüllt ist; danach nach Einsicht und Aufsicht. `ja` heißt nur: Nach diesem Satz
+    15. Geburtstag offen, ob „über 14 Jahre alt“ erfüllt ist; danach kommt es darauf an, ob die Person „die damit verbundenen Gefahren […] erkennen
+    und sich danach […] verhalten“ kann (`erkenntUndVerhaeltSich`), und nach der Aufsicht. `ja` heißt nur: Nach diesem Satz
     besteht kein Hindernis. `none` vor 1994.
     @key 10000930/p71/abs2 -/
-def treiberZulaessig (d geburt : Datum) (erkenntGefahren : Wertung) (aufsichtErwachsener : Bool) : Option Wertung :=
+def treiberZulaessig (d geburt : Datum) (erkenntUndVerhaeltSich : Wertung) (aufsichtErwachsener : Bool) : Option Wertung :=
   if ¬ Datum.le ⟨1994, 1, 1⟩ d ∨ Datum.vollendetAmAnfang geburt d 18 then none
   else some <|
     if ¬ Datum.vollendetAmAnfang geburt d 14 then nein
     else
       let alter := if Datum.vollendetAmAnfang geburt d 15 then ja else offen
-      (alter.und erkenntGefahren).und (Wertung.ofBool aufsichtErwachsener)
+      (alter.und erkenntUndVerhaeltSich).und (Wertung.ofBool aufsichtErwachsener)
 
-/-- § 70 Abs 4: Eine Ausnahmebewilligung für ein Jagdschutzorgan hebt ein Verbot nach Abs 3 lit a, c, e oder f auf. Auf die Ergebnisse
-    von `waffeVerboten`, `nachtjagdVerboten` und `fuetterungsVerbot` anzuwenden (bei lit c steht sie in `methodeVerboten`).
+/-- Litera des § 70 Abs 3. -/
+inductive Litera70 where
+  | a
+  | b
+  | c
+  | d
+  | e
+  | f
+  | g
+  | h
+  deriving DecidableEq
+
+/-- § 70 Abs 4: Von welchen Literae des Abs 3 kann für ein Jagdschutzorgan eine Ausnahme bewilligt werden? -/
+def Litera70.ausnehmbar : Litera70 → Bool
+  | .a | .c | .e | .f => true
+  | .b | .d | .g | .h => false
+
+/-- § 70 Abs 4: Eine Ausnahmebewilligung für ein Jagdschutzorgan hebt ein Verbot nach Abs 3 lit a, c, e oder f auf, andere nicht.
+    Auf die Ergebnisse von `waffeVerboten` (lit a), `nachtjagdVerboten` (lit e) und `fuetterungsVerbot` (lit f) anzuwenden (bei lit c
+    steht sie in `methodeVerboten`).
     @key 10000930/p70/abs4 -/
-def mitBewilligung {α : Type} (bewilligtJso : Bool) (erlaubt : α) (verbot : Option α) : Option α :=
-  verbot.map (fun v => if bewilligtJso then erlaubt else v)
+def mitBewilligung {α : Type} (litera : Litera70) (bewilligtJso : Bool) (erlaubt : α) (verbot : Option α) : Option α :=
+  verbot.map (fun v => if bewilligtJso && litera.ausnehmbar then erlaubt else v)
 
 /-- § 72a Abs 1: Darf die Vorrichtung zum Fangen verwendet werden? Sie muss einwandfrei sein und, außer im Fall des Abs 2
     (`toetungBewilligt`), durch ihre Konstruktion den unverletzten Fang gewährleisten. `ja` heißt nur: Nach diesem Absatz besteht kein Hindernis.
@@ -234,7 +257,7 @@ def falleRechtzeitigGeprueft (d : Datum) (stundenSeitPruefung : Nat) : Option Bo
 /-! ## Sätze -/
 
 /-- Am 1. Juli 2026: Nachtzeit beginnt nach 60 Minuten. -/
-theorem nacht_grenze :
+theorem nacht_grenze_sbg :
     nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 59 300 = some nein ∧
     nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 60 300 = some offen ∧
     nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 61 300 = some ja ∧
@@ -244,8 +267,10 @@ theorem nacht_grenze :
     nachtjagdVerboten ⟨2025, 12, 31⟩ ⟨true, true, false, true⟩ 300 300 = none := by decide
 
 theorem magazin_grenze :
-    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 2) = some nein ∧
-    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 3) = some ja := by decide
+    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 2 ja) = some nein ∧
+    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 2 offen) = some offen ∧
+    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 2 nein) = some ja ∧
+    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.halbautomat 3 ja) = some ja := by decide
 
 theorem faustfeuer_nur_fangschuss (z : Ziel) :
     waffeVerboten ⟨2026, 7, 1⟩ z (.faustfeuer true) = some nein ∧ waffeVerboten ⟨2026, 7, 1⟩ z (.faustfeuer false) = some ja := by
@@ -258,6 +283,7 @@ theorem waffen_beispiele :
     waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.schalldaempfer true) = some nein ∧
     waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.schalldaempfer false) = some ja ∧
     waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ .armbrust = some ja ∧
+    waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ .waffg17Verboten = some ja ∧
     waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.sonstige offen) = some offen ∧
     waffeVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ (.sonstige ja) = some nein := by decide
 
@@ -290,14 +316,15 @@ theorem treiber_grenze :
     treiberZulaessig ⟨2030, 11, 1⟩ ⟨2012, 11, 1⟩ nein false = none := by decide +kernel
 
 theorem bewilligung_hebt_auf :
-    mitBewilligung true nein (nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 300 300) = some nein ∧
-    mitBewilligung false nein (nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 300 300) = some ja := by decide
+    mitBewilligung .e true nein (nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 300 300) = some nein ∧
+    mitBewilligung .e false nein (nachtjagdVerboten ⟨2026, 7, 1⟩ ⟨true, true, false, true⟩ 300 300) = some ja ∧
+    mitBewilligung .b true nein (schussVerboten ⟨2026, 7, 1⟩ ⟨true, false, false, true⟩ true ja) = some ja := by decide
 
 theorem falle_zustand :
     falleZulaessig ⟨2026, 7, 1⟩ ja nein false = some nein ∧ falleZulaessig ⟨2026, 7, 1⟩ ja nein true = some ja ∧
     falleZulaessig ⟨2026, 7, 1⟩ nein ja true = some nein ∧ falleZulaessig ⟨2026, 7, 1⟩ ja offen false = some offen := by decide
 
-theorem entnahme_grenze :
+theorem entnahme_grenze_sbg :
     entnahmeRechtzeitig ⟨2026, 7, 1⟩ 0 = some ja ∧ entnahmeRechtzeitig ⟨2026, 7, 1⟩ 24 = some offen ∧
     entnahmeRechtzeitig ⟨2026, 7, 1⟩ 25 = some nein := by decide
 

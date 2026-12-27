@@ -343,7 +343,11 @@
       "land": "Salzburg",
       "dateien": [
         "AustrianLawLean/SbgJagdG/Abschuss.lean"
-      ]
+      ],
+      "bekannt": [
+        "LSB40032150"
+      ],
+      "notiz": "LSB40032150 gilt ab 1.1.2027: in Abs 1a kommen die Jährlinge zur Grünvorlage; das Modul rechnet beide Fassungen nach dem Tag der Erlegung."
     },
     {
       "kurz": "Sbg. Jagdgesetz 1993",
@@ -399,6 +403,34 @@
       "land": "Salzburg",
       "dateien": [
         "AustrianLawLean/SbgJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12008330",
+      "hash": "sha256:dd55221bd74945ed09f0871a4a63cfd383bdd40e2b4ed6f793a09827b3eb286e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "LSB40016941",
+      "hash": "sha256:7a21ecf16ae35840909d90cb3d403029c244322375322472f75edd68dfb27f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
       ]
     }
   ],

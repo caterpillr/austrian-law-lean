@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärntner Jagdgesetz 2000: sachliche Jagdverbote (§ 68)
@@ -43,7 +44,7 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Krnt 2000 §68“: 
 * **Schrot (`schrot_grenze`):** Auf Schalenwild und Murmeltiere ist auch der Schrotschuss verboten, der Fangschuss mit Schrot nur im
   besiedelten Gebiet erlaubt.
 * **Hochsitz (`hochsitz_grenzen`, `hochsitz_ohne_bescheid_offen`):** Ob schon ein zu großer, aber nicht beheizbarer Hochsitz verboten
-  ist, lässt der Wortlaut („a, oder b, und c“) offen; ohne nicht befolgten Bescheid bleibt auch die Strafbarkeit offen.
+  ist, lässt der Wortlaut (‚a, oder b, und c‘) offen; ohne nicht befolgten Bescheid bleibt auch die Strafbarkeit offen.
 * **Schwarzwild und Licht (`lappjagd_elterntiere_licht`):** Die Seuchenausnahme des Abs 1b nennt Z 9 (künstliche Lichtquellen) nicht.
 
 ## Spannungen
@@ -67,7 +68,8 @@ Zustandes aufgetragen wurde«.
 ## Nicht modelliert
 
 * § 61a außer Abs 3 Satz 1 (Fütterungsaufträge und ihr Verfahren).
-* § 68 Abs 1 Z 4 bis 7, 14, 15, 19, 20, 25 (Fanggeräte, Gift, Gefährdungsverbote, Baustoffe); die übrigen Absätze stehen unten.
+* § 68 Abs 1 Z 5, 14, 15, 19, 20, 25 (Gefährdungsverbote, Baustoffe); die übrigen Absätze stehen unten.
+* Welche Fanggeräte zulässig sind, bestimmt die Verordnung nach Abs 6; `fanggeraetVerboten` rechnet nur den Satz der Z 4.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -78,17 +80,14 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000013/p61a/abs3/satz2-2: Verfahren für andere Jagdgebiete im 400-m-Umkreis.
 * @nicht-modelliert 20000013/p61a/abs4: nicht Gegenstand.
 * @nicht-modelliert 20000013/p68/abs1/satz1: Einleitungssatz der Verbotsliste.
-* @nicht-modelliert 20000013/p68/abs1/z4: Fanggeräte; welche zulässig sind, bestimmt die Verordnung nach Abs 6.
 * @nicht-modelliert 20000013/p68/abs1/z5: Gefährdung durch aufgestellte Fanggeräte (reine Wertung).
-* @nicht-modelliert 20000013/p68/abs1/z6: Schlingen; Verbot ohne weitere Voraussetzung.
-* @nicht-modelliert 20000013/p68/abs1/z7: Vergiften; Verbot ohne weitere Voraussetzung.
 * @nicht-modelliert 20000013/p68/abs1/z10: Entfallen.
 * @nicht-modelliert 20000013/p68/abs1/z14: Störung der öffentlichen Ruhe und Gefährdung (reine Wertung).
-* @nicht-modelliert 20000013/p68/abs1/z15: „nächste Umgebung“ von Heil- und Erholungsstätten ist nicht beziffert.
+* @nicht-modelliert 20000013/p68/abs1/z15: „in der nächsten Umgebung“ von Heil- und Erholungsstätten ist nicht beziffert.
 * @nicht-modelliert 20000013/p68/abs1/z19: Nester, Gelege und Brutstätten; Verbote ohne berechenbare Voraussetzung.
 * @nicht-modelliert 20000013/p68/abs1/z20: Gefährdung des Weideviehs (reine Wertung).
-* @nicht-modelliert 20000013/p68/abs1/z25: Baustoffe von Hochsitzen und Fütterungen (Wertung „natürlich, angepasst“).
-* @nicht-modelliert 20000013/p68/abs1c: Ausnahmen durch Verordnung der Landesregierung.
+* @nicht-modelliert 20000013/p68/abs1/z25: Baustoffe von Hochsitzen und Fütterungen (Wertung „natürliche, der Umgebung angepasste“).
+* @nicht-modelliert 20000013/p68/abs3/satz2: Inhalt des Antrags.
 * @nicht-modelliert 20000013/p68/abs3a: Weitere Voraussetzungen der Abzugeisen-Bewilligung (Kontrolle, Person des Bewerbers).
 * @nicht-modelliert 20000013/p68/abs3b: Kennzeichnung der Abzugeisen durch die Jägerschaft.
 * @nicht-modelliert 20000013/p68/abs3c: Warnzeichen (ohne Schwelle oder Frist).
@@ -107,6 +106,7 @@ namespace AustrianLawLean.KtnJG.Verbote
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
 def giltAb68 (d : Datum) : Bool := Datum.le ⟨2025, 3, 18⟩ d
 
@@ -163,19 +163,64 @@ def patroneVerboten (d : Datum) (schalenwild : Bool) (wirkungAusreichend : Wertu
   if ¬ giltAb68 d then none
   else some (if schalenwild then wirkungAusreichend.nicht else nein)
 
-/-- § 68 Abs 1 Z 8 und 8a sowie Abs 1b: Infrarot- und elektronische Zielgeräte, Zielbeleuchtung und Nachtsicht-Visiere sind
-    verboten; Handgerät-Wärmebildkameras nicht. Bei Schwarzwild erlaubt, wenn zur Verhinderung einer Tierseuche erforderlich und durch
-    den Inhaber einer gültigen Jagdkarte mit nachgewiesenen Kenntnissen. Die Verordnung nach Abs 1c ist nicht erfasst. `none` vor dem
-    18. März 2025.
+/-- Worauf gejagt wird, soweit § 68 Abs 1b und 1c unterscheiden. -/
+inductive Zielwild where
+  /-- `seucheErforderlich`: zur Verhinderung der Verbreitung einer Tierseuche erforderlich; `jagdkarteMitKenntnis`: Jagdkarte mit
+      nachgewiesenen Kenntnissen (Abs 1b). -/
+  | schwarzwild (seucheErforderlich jagdkarteMitKenntnis : Bool)
+  /-- Biber, Fischotter, Goldschakal oder Wolf; `ausnahme`: Verordnung oder Bescheid nach Abs 1c deckt das Gerät (der Bescheid nur Z 8,
+      die Verordnung Z 8 und 8a). -/
+  | abs1cArt (ausnahme : Bool)
+  | sonstiges
+
+/-- § 68 Abs 1 Z 8 und 8a sowie Abs 1b und 1c: Infrarot- und elektronische Zielgeräte, Zielbeleuchtung und Nachtsicht-Visiere sind
+    verboten; Handgerät-Wärmebildkameras nicht. Bei Schwarzwild erlaubt nach Abs 1b, bei Biber, Fischotter, Goldschakal und Wolf bei
+    einer Ausnahme nach Abs 1c. `none` vor dem 18. März 2025.
     @key 20000013/p68/abs1/z8
     @key 20000013/p68/abs1/z8a
-    @key 20000013/p68/abs1b -/
-def nachtzielhilfeVerboten (d : Datum) (handWaermebild schwarzwild seucheErforderlich jagdkarteMitKenntnis : Bool) : Option Bool :=
+    @key 20000013/p68/abs1b
+    @key 20000013/p68/abs1c -/
+def nachtzielhilfeVerboten (d : Datum) (handWaermebild : Bool) (z : Zielwild) : Option Bool :=
   if ¬ giltAb68 d then none
-  else some (!handWaermebild && !(schwarzwild && seucheErforderlich && jagdkarteMitKenntnis))
+  else some <|
+    !handWaermebild &&
+      match z with
+      | .schwarzwild seuche karte => !(seuche && karte)
+      | .abs1cArt ausnahme => !ausnahme
+      | .sonstiges => true
 
-/-- Weitere Mittel nach § 68 Abs 1 Z 8, 8a und 12. -/
+/-- § 68 Abs 1c letzter Satz: Ausnahmen nach Abs 1c höchstens für zwei Jahre. `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs1c -/
+def ausnahmeDauerZulaessig (d : Datum) (jahre : Nat) : Option Bool :=
+  if ¬ giltAb68 d then none else some (decide (jahre ≤ 2))
+
+/-- Fanggerät im Sinne des § 68 Abs 1 Z 4. -/
+inductive Fanggeraet where
+  /-- `faengtUnversehrt`; `einwandfrei`: einwandfreier, funktionsfähiger Zustand; `abs1bAusnahme`: Lebendfang-Gerät zur Schwarzwildbejagung
+      unter den Voraussetzungen des Abs 1b. -/
+  | lebendfalle (faengtUnversehrt einwandfrei abs1bAusnahme : Bool)
+  | totfalle (toetetSofort einwandfrei : Bool)
+
+/-- § 68 Abs 1 Z 4: Ist das Fanggerät verboten? Verboten ist jedenfalls ein nicht einwandfreies Gerät und eines, das weder unversehrt
+    fängt noch sofort tötet. Der Satz ‚nicht unversehrt fangen oder nicht sofort töten‘ lässt offen, ob eine Eigenschaft genügt; wo nur
+    eine vorliegt, `offen`. Welche Geräte zulässig sind, bestimmt die Verordnung nach Abs 6. `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs1/z4 -/
+def fanggeraetVerboten (d : Datum) : Fanggeraet → Option Wertung
+  | g =>
+    if ¬ giltAb68 d then none
+    else some <|
+      match g with
+      | .lebendfalle unversehrt gut abs1b => if !gut then ja else if abs1b then nein else if !unversehrt then ja else offen
+      | .totfalle sofort gut => if !gut || !sofort then ja else offen
+
+/-- Weitere Mittel nach § 68 Abs 1 Z 4, 6, 7, 8, 8a und 12. -/
 inductive Mittel where
+  /-- Selbstschuss. -/
+  | selbstschuss
+  /-- Abzugeisen; `bewilligt`: Bewilligung nach Abs 3. -/
+  | abzugeisen (bewilligt : Bool)
+  | schlinge
+  | gift
   /-- Drohne; `kitzrettung`: zur Kitzrettung. -/
   | drohne (kitzrettung : Bool)
   | sprengstoff | gas | strom
@@ -187,7 +232,10 @@ inductive Mittel where
   | abklingeln
   | treibjagdMondschein
 
-/-- § 68 Abs 1 Z 8, 8a und 12 mit Abs 2: Ist das Mittel verboten? `none` vor dem 18. März 2025.
+/-- § 68 Abs 1 Z 4, 6, 7, 8, 8a und 12 mit Abs 2 und 3: Ist das Mittel verboten? `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs1/z4
+    @key 20000013/p68/abs1/z6
+    @key 20000013/p68/abs1/z7
     @key 20000013/p68/abs1/z8
     @key 20000013/p68/abs1/z8a
     @key 20000013/p68/abs1/z12
@@ -197,6 +245,7 @@ def mittelVerboten (d : Datum) : Mittel → Option Bool
     if ¬ giltAb68 d then none
     else some <|
       match m with
+      | .abzugeisen bewilligt => !bewilligt
       | .drohne kitzrettung => !kitzrettung
       | .betaeubung bewilligt => !bewilligt
       | _ => true
@@ -208,11 +257,25 @@ def mittelVerboten (d : Datum) : Mittel → Option Bool
 def lichtquelleVerboten (d : Datum) (zielbeleuchtungNachAbs1b : Bool) : Option Wertung :=
   if ¬ giltAb68 d then none else some (if zielbeleuchtungNachAbs1b then offen else ja)
 
-/-- § 68 Abs 1 Z 11: Schüsse aus Kraft-, Luftfahrzeugen, Motorbooten, Seilbahnen und anderen maschinell betriebenen Fahrzeugen.
+/-- Fahrzeuge, soweit § 68 Abs 1 Z 11 sie unterscheidet. -/
+inductive Fahrzeug where
+  | kraftfahrzeug
+  | luftfahrzeug
+  | motorboot
+  | seilbahn
+  /-- anderes Fahrzeug; `maschinenkraft`: mit Maschinenkraft betrieben. -/
+  | sonstiges (maschinenkraft : Bool)
+
+/-- § 68 Abs 1 Z 11: Schüsse aus Kraft-, Luftfahrzeugen, Motorbooten und Seilbahnen sowie anderen maschinell betriebenen Fahrzeugen.
     `none` vor dem 18. März 2025.
     @key 20000013/p68/abs1/z11 -/
-def schussAusFahrzeugVerboten (d : Datum) (maschinenkraft : Bool) : Option Bool :=
-  if ¬ giltAb68 d then none else some maschinenkraft
+def schussAusFahrzeugVerboten (d : Datum) : Fahrzeug → Option Bool
+  | f =>
+    if ¬ giltAb68 d then none
+    else some <|
+      match f with
+      | .kraftfahrzeug | .luftfahrzeug | .motorboot | .seilbahn => true
+      | .sonstiges maschinenkraft => maschinenkraft
 
 /-- § 68 Abs 1 Z 12: Lappjagd innerhalb von 300 m (einschließlich) von der Jagdgebietsgrenze. `none` vor dem 18. März 2025.
     @key 20000013/p68/abs1/z12 -/
@@ -226,14 +289,31 @@ def elterntierVerboten (d : Datum) (setzOderBrutzeit fuerAufzuchtNoetig seuche :
   if ¬ giltAb68 d then none else some (setzOderBrutzeit && fuerAufzuchtNoetig && !seuche)
 
 /-- § 68 Abs 1a: Gilt das Verbot der Ziffer für jedermann, nicht nur bei der Jagdausübung? Z 22, 23, 25 und, für das Errichten, Z 24.
+    Für andere Ziffern sagt Abs 1a nichts (`none`).
     @key 20000013/p68/abs1a -/
-def giltFuerJedermann (ziffer : Nat) (errichten : Bool) : Bool :=
-  ziffer = 22 || ziffer = 23 || (ziffer = 24 && errichten) || ziffer = 25
+def giltFuerJedermann (ziffer : Nat) (errichten : Bool) : Option Bool :=
+  if ziffer = 22 || ziffer = 23 || (ziffer = 24 && errichten) || ziffer = 25 then some true else none
 
-/-- § 68 Abs 3: Eine Bewilligung für Abzugeisen ist auf höchstens fünf Jahre zu beschränken. `none` vor dem 18. März 2025.
-    @key 20000013/p68/abs3 -/
-def abzugeisenDauerZulaessig (d : Datum) (jahre : Nat) : Option Bool :=
-  if ¬ giltAb68 d then none else some (decide (jahre ≤ 5))
+/-- § 68 Abs 3: Darf der Landesjägermeister die Verwendung von Abzugeisen bewilligen? Höchstens fünf Jahre, nicht für Inhaber von
+    Jagdgastkarten, bei Antragstellern, die nicht Jagdausübungsberechtigte sind, nur mit deren schriftlicher Zustimmung
+    (`zustimmungOderBerechtigt`), wenn die genannten öffentlichen Interessen höher zu bewerten sind, es keine andere zufriedenstellende
+    Lösung gibt und die Voraussetzungen des Abs 3a vorliegen. `ja` heißt nur: Nach diesen Sätzen besteht kein Hindernis; der Antrag selbst
+    ist nicht geprüft. `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs3/satz1
+    @key 20000013/p68/abs3/satz3
+    @key 20000013/p68/abs3/satz4 -/
+def abzugeisenBewilligungMoeglich (d : Datum) (jahre : Nat) (jagdgastkarte zustimmungOderBerechtigt : Bool)
+    (interessenUeberwiegen keineAndereLoesung abs3aErfuellt : Wertung) : Option Wertung :=
+  if ¬ giltAb68 d then none
+  else some <|
+    (Wertung.ofBool (decide (jahre ≤ 5) && !jagdgastkarte && zustimmungOderBerechtigt)).und
+      (interessenUeberwiegen.und (keineAndereLoesung.und abs3aErfuellt))
+
+/-- § 68 Abs 3 letzter Satz: Sind die Fänge des Jahres `jahr` bis zum 31. März desselben Jahres bekanntgegeben? Ob das Ende an einem
+    freien Tag rückt, ist offen. `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs3/satz5 -/
+def fangmeldungRechtzeitig (jahr : Nat) (gemeldet : Datum) : Option Wertung :=
+  if ¬ giltAb68 gemeldet then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 31⟩ gemeldet)
 
 /-- § 68 Abs 3f: Muss die Bewilligung widerrufen werden? Bei Fang eines anderen Tieres als Raubwild oder umherstreifender Katze, wenn
     ein gefangenes Tier nicht sofort getötet wurde oder Menschen, Nutz- oder Haustiere gefährdet wurden. `none` vor 2025.
@@ -243,16 +323,22 @@ def abzugeisenWiderruf (d : Datum) (anderesTier nichtSofortGetoetet gefaehrdung 
 
 /-- § 68 Abs 1 Z 13 mit § 61a Abs 3: Ist das Erlegen wegen der Nähe zu einer Fütterung verboten? Ohne Auftrag nach § 61a Abs 3:
     Schalenwild im Umkreis von 200 m (einschließlich) um eine beschickte Fütterung. `auftragVorJaenner`: Ein Bescheid erteilt einen
-    Fütterungsauftrag für einen vor dem 1. Jänner liegenden Zeitraum, und `meter` misst von dieser Rotwildfütterung; dann darf im
-    Umkreis von 400 m nur krankes, leidendes oder seuchenverdächtiges Wild (`krank`) erlegt werden, gleich welcher Art. `false` heißt
-    nur: nach diesen Sätzen nicht verboten. `none` vor dem 18. März 2025.
+    Fütterungsauftrag für einen vor dem 1. Jänner liegenden Zeitraum, und `meter` misst von dieser Rotwildfütterung; im
+    Fütterungszeitraum (`imFuetterungszeitraum`) darf dann im Umkreis von 400 m nur krankes, leidendes oder seuchenverdächtiges Wild
+    (`krank`) erlegt werden, gleich welcher Art. Außerhalb des Zeitraums sagt Abs 3 über die Dauer nichts: Stimmen die 200-m- und die
+    400-m-Regel nicht überein, `offen`. `nein` heißt nur: nach diesen Sätzen nicht verboten. `none` vor dem 18. März 2025.
     @key 20000013/p68/abs1/z13
     @key 20000013/p61a/abs3/satz1 -/
-def fuetterungVerboten (d : Datum) (schalenwild beschickt auftragVorJaenner krank : Bool) (meter : Nat) : Option Bool :=
+def fuetterungVerboten (d : Datum) (schalenwild beschickt auftragVorJaenner imFuetterungszeitraum krank : Bool) (meter : Nat) :
+    Option Wertung :=
   if ¬ giltAb68 d then none
-  else some <|
-    if auftragVorJaenner then !krank && decide (meter ≤ 400)
-    else schalenwild && beschickt && decide (meter ≤ 200)
+  else
+    let z13 := schalenwild && beschickt && decide (meter ≤ 200)
+    let abs3 := !krank && decide (meter ≤ 400)
+    some <|
+      if !auftragVorJaenner then Wertung.ofBool z13
+      else if imFuetterungszeitraum then Wertung.ofBool abs3
+      else if z13 == abs3 then Wertung.ofBool z13 else offen
 
 /-- Wild, soweit § 68 Abs 1 Z 16 es unterscheidet. -/
 inductive Nachtwild where
@@ -315,9 +401,24 @@ def hochsitzVerstoss (d : Datum) (h : Hochsitz) : Option Wertung :=
     let ab_ := !h.halbOffen || decide (20000 < h.flaecheCm2) || (match h.langseiteCm with | some l => decide (160 < l) | none => false)
     some (if ab_ && h.beheizbar then ja else if ab_ || h.beheizbar then offen else nein)
 
-/-- § 98 Abs 1 Z 1 mit VwGH 2004/03/0182: Strafbarkeit eines Verstoßes gegen Z 24. Mit nicht befolgtem Bescheid ja; ohne ihn offen;
-    ohne Verstoß nein. `none` vor dem 18. März 2025.
+/-- Anordnung der Bezirksverwaltungsbehörde nach § 68 Abs 7. -/
+inductive Anordnung where
+  /-- Zustimmung des Nachbarn vorlegen oder den rechtmäßigen Zustand wiederherstellen (Z 23). -/
+  | zustimmungOderWiederherstellung
+  | wiederherstellung
+  deriving DecidableEq, Repr
+
+/-- § 68 Abs 7: Was ist mit Bescheid aufzutragen, wenn eine Einrichtung entgegen Z 23, 24 oder 25 errichtet oder aufrechterhalten wird?
+    `none` vor dem 18. März 2025 und für andere Ziffern oder ohne Verstoß, weil Abs 7 dafür nichts anordnet.
     @key 20000013/p68/abs7 -/
+def anordnungNachAbs7 (d : Datum) (ziffer : Nat) (entgegen : Bool) : Option Anordnung :=
+  if ¬ giltAb68 d ∨ !entgegen then none
+  else if ziffer = 23 then some .zustimmungOderWiederherstellung
+  else if ziffer = 24 || ziffer = 25 then some .wiederherstellung
+  else none
+
+/-- § 98 Abs 1 Z 1 mit VwGH 2004/03/0182: Strafbarkeit eines Verstoßes gegen Z 24. Mit nicht befolgtem Bescheid ja; ohne ihn offen;
+    ohne Verstoß nein. `none` vor dem 18. März 2025. -/
 def hochsitzStrafbar (d : Datum) (h : Hochsitz) (bescheidNichtBefolgt : Bool) : Option Wertung :=
   (hochsitzVerstoss d h).map (fun v => v.und (if bescheidNichtBefolgt then ja else offen))
 
@@ -348,7 +449,7 @@ theorem hochsitz_ohne_bescheid_offen :
     hochsitzStrafbar ⟨2026, 1, 1⟩ ⟨false, 30000, none, true⟩ true = some ja ∧
     hochsitzStrafbar ⟨2026, 1, 1⟩ ⟨true, 10000, none, false⟩ false = some nein := by decide
 
-theorem waffen_beispiele :
+theorem waffen_beispiele_ktn :
     waffeVerboten ⟨2026, 1, 1⟩ (.faustfeuer true) = some nein ∧ waffeVerboten ⟨2026, 1, 1⟩ (.faustfeuer false) = some ja ∧
     waffeVerboten ⟨2026, 1, 1⟩ .zerlegbar = some ja ∧ waffeVerboten ⟨2026, 1, 1⟩ (.sonstige true true) = some nein ∧
     waffeVerboten ⟨2026, 1, 1⟩ (.sonstige true false) = some offen ∧
@@ -360,30 +461,70 @@ theorem lappjagd_elterntiere_licht :
     elterntierVerboten ⟨2026, 1, 1⟩ true false false = some false ∧ lichtquelleVerboten ⟨2026, 1, 1⟩ false = some ja ∧
     lichtquelleVerboten ⟨2026, 1, 1⟩ true = some offen := by decide
 
-theorem mittel_beispiele :
+theorem mittel_beispiele_ktn :
     mittelVerboten ⟨2026, 1, 1⟩ (.drohne true) = some false ∧ mittelVerboten ⟨2026, 1, 1⟩ (.drohne false) = some true ∧
-    mittelVerboten ⟨2026, 1, 1⟩ (.betaeubung true) = some false ∧ mittelVerboten ⟨2026, 1, 1⟩ .abklingeln = some true := by decide
+    mittelVerboten ⟨2026, 1, 1⟩ (.betaeubung true) = some false ∧ mittelVerboten ⟨2026, 1, 1⟩ .abklingeln = some true ∧
+    mittelVerboten ⟨2026, 1, 1⟩ .schlinge = some true ∧ mittelVerboten ⟨2026, 1, 1⟩ .gift = some true ∧
+    mittelVerboten ⟨2026, 1, 1⟩ (.abzugeisen true) = some false ∧
+    mittelVerboten ⟨2025, 3, 17⟩ .gift = none ∧
+    schussAusFahrzeugVerboten ⟨2025, 3, 17⟩ .seilbahn = none := by decide
+
+theorem fanggeraet_beispiele_ktn :
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.lebendfalle false true false) = some ja ∧
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.lebendfalle true true false) = some offen ∧
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.lebendfalle true true true) = some nein ∧
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.lebendfalle true false true) = some ja ∧
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.totfalle false true) = some ja ∧
+    fanggeraetVerboten ⟨2026, 1, 1⟩ (.totfalle true true) = some offen := by decide
 
 theorem abzugeisen_beispiele :
-    abzugeisenDauerZulaessig ⟨2026, 1, 1⟩ 5 = some true ∧ abzugeisenDauerZulaessig ⟨2026, 1, 1⟩ 6 = some false ∧
+    abzugeisenBewilligungMoeglich ⟨2026, 1, 1⟩ 5 false true ja ja ja = some ja ∧
+    abzugeisenBewilligungMoeglich ⟨2026, 1, 1⟩ 6 false true ja ja ja = some nein ∧
+    abzugeisenBewilligungMoeglich ⟨2026, 1, 1⟩ 5 true true ja ja ja = some nein ∧
+    abzugeisenBewilligungMoeglich ⟨2026, 1, 1⟩ 5 false true offen ja ja = some offen ∧
+    fangmeldungRechtzeitig 2026 ⟨2026, 3, 31⟩ = some ja ∧ fangmeldungRechtzeitig 2026 ⟨2026, 4, 2⟩ = some nein ∧
     abzugeisenWiderruf ⟨2026, 1, 1⟩ false false false = some false ∧ abzugeisenWiderruf ⟨2026, 1, 1⟩ false true false = some true ∧
-    giltFuerJedermann 22 false = true ∧ giltFuerJedermann 21 true = false ∧ giltFuerJedermann 24 true = true ∧
-    giltFuerJedermann 24 false = false := by decide
+    giltFuerJedermann 22 false = some true ∧ giltFuerJedermann 6 false = none ∧ giltFuerJedermann 24 true = some true ∧
+    giltFuerJedermann 24 false = none ∧ ausnahmeDauerZulaessig ⟨2026, 1, 1⟩ 2 = some true ∧
+    ausnahmeDauerZulaessig ⟨2026, 1, 1⟩ 3 = some false ∧
+    giltFuerJedermann 23 false = some true ∧
+    giltFuerJedermann 25 false = some true ∧
+    ausnahmeDauerZulaessig ⟨2025, 3, 17⟩ 1 = none ∧
+    abzugeisenBewilligungMoeglich ⟨2026, 1, 1⟩ 5 false true ja ja nein = some nein ∧
+    fangmeldungRechtzeitig 2027 ⟨2027, 3, 31⟩ = some ja ∧
+    fangmeldungRechtzeitig 2027 ⟨2027, 4, 1⟩ = some nein := by decide +kernel
 
+theorem anordnung_beispiele_ktn :
+    anordnungNachAbs7 ⟨2026, 1, 1⟩ 23 true = some .zustimmungOderWiederherstellung ∧
+    anordnungNachAbs7 ⟨2026, 1, 1⟩ 24 true = some .wiederherstellung ∧ anordnungNachAbs7 ⟨2026, 1, 1⟩ 26 true = none ∧
+    anordnungNachAbs7 ⟨2026, 1, 1⟩ 23 false = none ∧
+    anordnungNachAbs7 ⟨2026, 1, 1⟩ 25 true = some .wiederherstellung := by decide
+
+/-- Im Fütterungszeitraum gilt der 400-m-Umkreis; außerhalb ist offen, was 200 m und 400 m verschieden behandeln. -/
 theorem umkreis_und_zone :
-    fuetterungVerboten ⟨2026, 1, 1⟩ true true false false 200 = some true ∧ fuetterungVerboten ⟨2026, 1, 1⟩ true true false false 201 = some false ∧
-    fuetterungVerboten ⟨2026, 1, 1⟩ true true true false 400 = some true ∧ fuetterungVerboten ⟨2026, 1, 1⟩ false false true false 401 = some false ∧
-    fuetterungVerboten ⟨2026, 1, 1⟩ true true true true 10 = some false ∧ fuetterungVerboten ⟨2026, 1, 1⟩ false true false false 10 = some false ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true false false false 200 = some ja ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true false false false 201 = some nein ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true true true false 400 = some ja ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ false false true true false 401 = some nein ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true true true true 10 = some nein ∧
+    fuetterungVerboten ⟨2026, 7, 1⟩ false false true false false 300 = some offen ∧
+    fuetterungVerboten ⟨2026, 7, 1⟩ true true true false false 100 = some ja ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ false true false false false 10 = some nein ∧
     ansitzVerboten ⟨2026, 1, 1⟩ 100 false = some true ∧ ansitzVerboten ⟨2026, 1, 1⟩ 101 false = some false ∧
     ansitzVerboten ⟨2026, 1, 1⟩ 5 true = some false ∧ flugbahnVerboten ⟨2026, 1, 1⟩ true = some true ∧
-    schussAusFahrzeugVerboten ⟨2026, 1, 1⟩ false = some false := by decide
+    schussAusFahrzeugVerboten ⟨2026, 1, 1⟩ .seilbahn = some true ∧
+    schussAusFahrzeugVerboten ⟨2026, 1, 1⟩ (.sonstiges false) = some false := by decide
 
-theorem nacht_beispiele :
+theorem nacht_beispiele_ktn :
     nachtjagdVerboten ⟨2026, 1, 1⟩ .schalenwild 61 61 = some ja ∧ nachtjagdVerboten ⟨2026, 1, 1⟩ .schalenwild 59 61 = some nein ∧
     nachtjagdVerboten ⟨2026, 1, 1⟩ .federwild 61 60 = some offen ∧ nachtjagdVerboten ⟨2026, 1, 1⟩ .waldschnepfe 300 300 = some nein ∧
-    nachtjagdVerboten ⟨2026, 1, 1⟩ .gansOderEnte 300 300 = some nein ∧ nachtzielhilfeVerboten ⟨2026, 1, 1⟩ true false false false = some false ∧
-    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false true true true = some false ∧
-    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false true true false = some true := by decide
+    nachtjagdVerboten ⟨2026, 1, 1⟩ .gansOderEnte 300 300 = some nein ∧ nachtzielhilfeVerboten ⟨2026, 1, 1⟩ true .sonstiges = some false ∧
+    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false (.schwarzwild true true) = some false ∧
+    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false (.schwarzwild true false) = some true ∧
+    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false (.abs1cArt true) = some false ∧
+    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false (.abs1cArt false) = some true ∧
+    nachtzielhilfeVerboten ⟨2026, 1, 1⟩ false .sonstiges = some true ∧
+    nachtzielhilfeVerboten ⟨2025, 3, 17⟩ false .sonstiges = none := by decide
 
 theorem jahreszeit_und_alter :
     brackenjagdVerboten ⟨2026, 9, 30⟩ = some true ∧ brackenjagdVerboten ⟨2026, 10, 1⟩ = some false ∧

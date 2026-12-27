@@ -1,13 +1,16 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Kärntner Jagdgesetz 2000: ganzjährige Schonung, Abschussplan, Meldung und Strafen (§§ 51, 55, 57, 57a, 58, 59, 98)
+# Kärntner Jagdgesetz 2000: ganzjährige Schonung, Abschussplan, Meldung und Strafen (§§ 36, 51, 52, 55, 57, 57a, 58, 59, 98)
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 27. Dezember 2026. Kärntner Jagdgesetz 2000, Gesetzesnummer 20000013.
-Dokumentnummern: § 51 (`LKT40020199`), § 55 (`LKT40012039`), § 57 (`LKT40020202`), § 57a (`LKT40015336`), § 58 (`LKT40020203`),
+Dokumentnummern: § 36 (`LKT40004207`), § 51 (`LKT40020199`), § 52 (`LKT40015332`), § 55 (`LKT40012039`), § 57 (`LKT40020202`), § 57a (`LKT40015336`), § 58 (`LKT40020203`),
 § 59 (`LKT40020204`), § 98 (`LKT40020221`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
+* **§ 36 Abs 6:** „Das Jagdjahr läuft vom 1. Jänner bis 31. Dezember.“
+* **§ 52 Abs 4 (Auszug):** „Eine solche Erlegung ist unverzüglich unter Darlegung der Gründe der Bezirksverwaltungsbehörde und dem
+  Bezirksjägermeister anzuzeigen.“
 * **§ 55 (Auszug):** „Das Erlegen und Fangen von Schalenwild – mit Ausnahme von Schwarzwild und Damwild – sowie von Auerhahnen und
   Birkhahnen unterliegt der Abschußplanung.“
 * **§ 57 Abs 1 (Auszug):** „bis spätestens 1. März des Jagdjahres, mit dem die Geltungsdauer des Abschussplanes beginnt“
@@ -24,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§§ 57, 58, 59 und 98 gelten in der gelesenen Fassung ab 18. März 2025, § 51 ab 18. März 2025, § 55 ab 1. März 2018, § 57a ab
+§§ 57, 58, 59 und 98 gelten in der gelesenen Fassung ab 18. März 2025, § 51 ab 18. März 2025, § 55 ab 1. März 2018, § 52 und § 57a ab
 23. Jänner 2021. Vorher `none`. Die Fassung vom 17. März 2025 hatte in § 58 eine Meldung an den Hegeringleiter und in § 51 Verordnungen
 für zwei Jahre; beides ist nicht modelliert. Die Übergangsregeln der Anlage 1 wurden gelesen; keine ändert heute ein Ergebnis dieses Moduls (eine Regel schiebt § 58 Abs 3 und 4
 um ein Jahr auf, beide sind nicht modelliert).
@@ -46,7 +49,7 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Krnt 2000 §57“: 
 
 ## Nicht modelliert
 
-* § 52 (Ausnahmen), § 55a und § 56 (wildökologischer Raumplan, Abschussrichtlinien), § 57b, § 72.
+* § 52 außer der Anzeige nach Abs 4 (Ausnahmen), § 55a und § 56 (wildökologischer Raumplan, Abschussrichtlinien), § 57b, § 72.
 * Die übrigen Stellen der gelesenen Paragraphen sind unten mit Grund genannt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -62,7 +65,24 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000013/p51/abs7: Grundsatz für die Verordnungserlassung.
 * @nicht-modelliert 20000013/p57/abs2: Festsetzung durch den Bezirksjägermeister (Wertung); die Zustellung steht in `durchzufuehrend`.
 * @nicht-modelliert 20000013/p57/abs4: Inhalt des Abschussplans.
-* @nicht-modelliert 20000013/p57/abs5: Stellungnahme des Verpächters und Frist des Hegeringleiters bei Gemeindejagden.
+* @nicht-modelliert 20000013/p57/abs5/satz1: Stellungnahme oder Verzicht des Verpächters als Beilage zum Antrag.
+* @nicht-modelliert 20000013/p57/abs5/s1/satz1: Sitzung des Jagdverwaltungsbeirats.
+* @nicht-modelliert 20000013/p57/abs5/s1/satz2: Abgabe der Stellungnahme; die Frist steht im folgenden Satzteil.
+* @nicht-modelliert 20000013/p57/abs5/s1/satz4: Kenntnisgabe an den Bezirksjagdbeirat.
+* @nicht-modelliert 20000013/p36/abs1: Jagdkartenpflicht; siehe `KtnJG.Jagdkarte`.
+* @nicht-modelliert 20000013/p36/abs2: Beizjagd-Vermerk.
+* @nicht-modelliert 20000013/p36/abs3: Jagdkarte Minderjähriger; siehe `KtnJG.Jagdkarte`.
+* @nicht-modelliert 20000013/p36/abs4: Mitführpflicht.
+* @nicht-modelliert 20000013/p36/abs5: Ausnahme für Maßnahmen nach § 15 Abs 6.
+* @nicht-modelliert 20000013/p52/abs1: Ausnahmen durch die Landesregierung (Ermessen).
+* @nicht-modelliert 20000013/p52/abs2: Freigabe von Einzelstücken durch Bescheid (Ermessen).
+* @nicht-modelliert 20000013/p52/abs2a: Zusatzbedingungen für diese Freigabe.
+* @nicht-modelliert 20000013/p52/abs3: Bewilligung zum Sammeln von Eiern (Ermessen).
+* @nicht-modelliert 20000013/p52/abs3a: Auflagen zu solchen Bewilligungen.
+* @nicht-modelliert 20000013/p52/abs4/satz3: Nichtanrechnung einer Erlegung in der Schonzeit und gesonderter Ausweis.
+* @nicht-modelliert 20000013/p52/abs4/satz4: Vorlage an den Hegeringleiter (ohne Frist).
+* @nicht-modelliert 20000013/p52/abs4/satz5: Vorlage an die Bezirksverwaltungsbehörde auf Verlangen.
+* @nicht-modelliert 20000013/p52/abs5: Ermessensmaßstäbe für Abs 1 bis 3.
 * @nicht-modelliert 20000013/p57/abs6: Absehen von einem Plan (Ermessen).
 * @nicht-modelliert 20000013/p57/abs8: Sammelfreigabe in mehreren Plänen.
 * @nicht-modelliert 20000013/p57/abs9a: Neufestsetzung bei Änderung der Jagdfläche (Wertung).
@@ -80,7 +100,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000013/p98/abs6: Mitteilung an die Jägerschaft.
 -/
 
--- Modultabelle: §§ 51, 55, 57, 57a, 58, 59 und 98 Kärntner Jagdgesetz 2000: ganzjährig geschontes Wild, Abschussplanfristen, Zustellung bis 28. April, Abschussmeldung, Strafrahmen | `zustellung_grenze`, `ganzjaehrig_beispiele`
+-- Modultabelle: §§ 36, 51, 52, 55, 57, 57a, 58, 59 und 98 Kärntner Jagdgesetz 2000: ganzjährig geschontes Wild, krankes Wild, Abschussplanfristen, Zustellung bis 28. April, Abschussmeldung, Strafrahmen | `zustellung_grenze`, `ganzjaehrig_beispiele`
 
 namespace AustrianLawLean.KtnJG.Abschuss
 
@@ -126,6 +146,21 @@ def ganzjaehrigGeschont (d : Datum) (a : Wildart) : Option Bool :=
 def schonVerstoss (d : Datum) (a : Wildart) (inSchonzeit ausnahme : Bool) : Option Bool :=
   (ganzjaehrigGeschont d a).map (fun g => (g || inSchonzeit) && !ausnahme)
 
+/-! ## Krankes Wild (§ 52 Abs 4) -/
+
+/-- Wem die Erlegung kranken Wildes anzuzeigen ist. -/
+inductive Anzeigestelle where
+  | bezirksverwaltungsbehoerde
+  | bezirksjaegermeister
+  deriving DecidableEq, Repr
+
+/-- § 52 Abs 4 Satz 2: Wem ist die Erlegung nach Abs 4 unverzüglich unter Darlegung der Gründe anzuzeigen? Der
+    Bezirksverwaltungsbehörde und dem Bezirksjägermeister. Die Pflicht zum Erlegen (Satz 1) trifft die jagdliche Ausübung; wer kein
+    Jagdrecht hat, erhält daraus keines. `none` vor dem 23. Jänner 2021.
+    @key 20000013/p52/abs4/satz2 -/
+def notfallAnzeigeStellen (d : Datum) : Option (List Anzeigestelle) :=
+  if ¬ giltAb ⟨2021, 1, 23⟩ d then none else some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister]
+
 /-! ## Abschussplan (§§ 55, 57, 57a) -/
 
 /-- § 55: Unterliegt das Wild der Abschussplanung? `schalenwild` ohne `schwarzOderDam`, sowie Auer- und Birkhahnen; die
@@ -135,14 +170,44 @@ def planpflichtig (d : Datum) (schalenwild schwarzOderDam auerOderBirkhahn durch
   if ¬ giltAb ⟨2018, 3, 1⟩ d then none
   else some ((schalenwild && !schwarzOderDam) || auerOderBirkhahn || durchVerordnung)
 
-/-- § 57 Abs 1: Antrag des Jagdausübungsberechtigten bis 1. März an den Hegeringleiter. Ob das Ende an einem freien Tag rückt, ist
+/-- § 57 Abs 1 Satz 1: Antrag des Jagdausübungsberechtigten bis 1. März an den Hegeringleiter. Ob das Ende an einem freien Tag rückt, ist
     offen. `none` vor dem 18. März 2025.
-    @key 20000013/p57/abs1 -/
+    @key 20000013/p57/abs1/satz1 -/
 def antragRechtzeitig (jahr : Nat) (bekannt : Datum) : Option Wertung :=
   if ¬ giltAb ⟨2025, 3, 18⟩ bekannt then none
   else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 1⟩ bekannt)
 
-/-- § 57 Abs 3: Geltungsdauer zwei Jahre ab dem Jagdjahr des Beginns. **Annahme:** das Jagdjahr ist das Kalenderjahr.
+/-- § 57 Abs 1 Satz 2: Der Hegeringleiter hat den beantragten Plan mit Stellungnahme bis 15. März dem Bezirksjägermeister zu übermitteln.
+    `none` vor dem 18. März 2025.
+    @key 20000013/p57/abs1/satz2 -/
+def weiterleitungRechtzeitig (jahr : Nat) (uebermittelt : Datum) : Option Wertung :=
+  if ¬ giltAb ⟨2025, 3, 18⟩ uebermittelt then none
+  else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 15⟩ uebermittelt)
+
+/-- § 57 Abs 5 (verpachtete Gemeindejagd): Vorlage des beantragten Abschussplans samt Darstellungen an den Jagdverwaltungsbeirat bis
+    15. März. `none` vor dem 18. März 2025.
+    @key 20000013/p57/abs5/satz2
+    @key 20000013/p57/abs5/z1
+    @key 20000013/p57/abs5/z2
+    @key 20000013/p57/abs5/z3 -/
+def beiratVorlageRechtzeitig (jahr : Nat) (uebermittelt : Datum) : Option Wertung :=
+  if ¬ giltAb ⟨2025, 3, 18⟩ uebermittelt then none
+  else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 15⟩ uebermittelt)
+
+/-- § 57 Abs 5 (verpachtete Gemeindejagd): Gilt die Zustimmung des Jagdverwaltungsbeirats als erteilt, weil bis 1. April keine
+    Stellungnahme beim Bezirksjägermeister eingelangt ist? `eingelangt = none`: keine bis `stichtag`. Vor Ablauf der Frist `nein`, am
+    Ende offen, solange das Ende offen ist. `none` vor dem 18. März 2025.
+    @key 20000013/p57/abs5/s1/satz3 -/
+def beiratZustimmungFingiert (jahr : Nat) (eingelangt : Option Datum) (stichtag : Datum) : Option Wertung :=
+  if ¬ giltAb ⟨2025, 3, 18⟩ stichtag then none
+  else some <|
+    let abgelaufen := (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ stichtag).nicht
+    match eingelangt with
+    | none => abgelaufen
+    | some t => abgelaufen.und (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ t).nicht
+
+/-- § 57 Abs 3: Geltungsdauer zwei Jahre ab dem Jagdjahr des Beginns; das Jagdjahr ist nach § 36 Abs 6 das Kalenderjahr.
+    @key 20000013/p36/abs6
     @key 20000013/p57/abs3 -/
 def geltungsJahre (beginnJahr : Nat) : List Nat := [beginnJahr, beginnJahr + 1]
 
@@ -167,6 +232,7 @@ def rahmenBeiBeschwerde (d : Datum) (beschwerdeOffen : Bool) (angefochtenerAbsch
     (`zusatzErlaubnis`), krankes, verletzt leidendes oder seuchenverdächtiges Wild auch über den Plan hinaus (§ 52 Abs 4, `notfall`;
     die Anzeigepflicht danach ist nicht erfasst), oder auf Grund eines Abschussauftrags nach § 72 oder einer Freihaltung nach § 72a (`auftrag`). `false` heißt
     nur: nach § 57a Abs 1 nicht gedeckt; `true` heißt nicht, dass der Abschuss auch sonst erlaubt ist. Die Einschränkung durch Bescheid nach Abs 2 ist nicht erfasst. `none` vor dem 23. Jänner 2021.
+    @key 20000013/p52/abs4/satz1
     @key 20000013/p57a/abs1
     @key 20000013/p57a/abs3 -/
 def vomAbschussrechtGedeckt (d : Datum) (imPlan rotwildInFreizone zusatzErlaubnis auftrag notfall : Bool) : Option Bool :=
@@ -198,7 +264,7 @@ def unverzueglichEintragen (d : Datum) (planpflicht schwarzOderDam : Bool) : Opt
   meldepflichtig d planpflicht schwarzOderDam
 
 /-- § 59 Abs 4: Die Abschussliste ist mit dem Jagdjahr abzuschließen und bis 15. Jänner des folgenden Jahres dem Hegeringleiter zu
-    übermitteln. **Annahme:** das Jagdjahr ist das Kalenderjahr. Ob das Ende an einem freien Tag rückt, ist offen. `none` vor dem
+    übermitteln. Das Jagdjahr ist nach § 36 Abs 6 das Kalenderjahr. Ob das Ende an einem freien Tag rückt, ist offen. `none` vor dem
     18. März 2025.
     @key 20000013/p59/abs4 -/
 def listeRechtzeitig (jahr : Nat) (uebermittelt : Datum) : Option Wertung :=
@@ -250,7 +316,7 @@ theorem ganzjaehrig_beispiele :
     schonVerstoss ⟨2026, 1, 1⟩ .stockente false false = some false ∧ schonVerstoss ⟨2026, 1, 1⟩ .stockente true false = some true := by
   decide
 
-theorem plan_beispiele :
+theorem plan_beispiele_ktn :
     planpflichtig ⟨2026, 1, 1⟩ true false false false = some true ∧ planpflichtig ⟨2026, 1, 1⟩ true true false false = some false ∧
     planpflichtig ⟨2026, 1, 1⟩ false false true false = some true ∧ geltungsJahre 2027 = [2027, 2028] ∧
     antragRechtzeitig 2026 ⟨2026, 3, 1⟩ = some ja ∧ antragRechtzeitig 2026 ⟨2026, 3, 3⟩ = some nein ∧
@@ -263,12 +329,26 @@ theorem plan_beispiele :
 /-- Der 1. März 2026 ist ein Sonntag: am Montag, 2. März, ist der Antrag nach der einen Lesart noch rechtzeitig. -/
 theorem antrag_sonntag : antragRechtzeitig 2026 ⟨2026, 3, 2⟩ = some offen := by decide +kernel
 
-theorem meldung_beispiele :
+theorem meldung_beispiele_ktn :
     meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = some ja ∧ meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ false = some nein ∧
     meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true = some ja ∧ meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ true = some offen ∧
     meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ true = some nein ∧
     meldepflichtig ⟨2026, 9, 1⟩ false true = some true ∧ meldepflichtig ⟨2026, 9, 1⟩ false false = some false ∧
     unverzueglichEintragen ⟨2026, 9, 1⟩ true false = some true := by decide +kernel
+
+theorem weiterleitung_beispiele_ktn :
+    weiterleitungRechtzeitig 2026 ⟨2026, 3, 13⟩ = some ja ∧ weiterleitungRechtzeitig 2026 ⟨2026, 3, 17⟩ = some nein ∧
+    beiratVorlageRechtzeitig 2026 ⟨2026, 3, 13⟩ = some ja ∧ beiratZustimmungFingiert 2026 none ⟨2026, 4, 1⟩ = some nein ∧
+    beiratZustimmungFingiert 2026 none ⟨2026, 4, 3⟩ = some ja ∧ beiratZustimmungFingiert 2026 (some ⟨2026, 3, 30⟩) ⟨2026, 4, 3⟩ = some nein ∧
+    notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] ∧
+    weiterleitungRechtzeitig 2027 ⟨2027, 3, 15⟩ = some ja ∧
+    weiterleitungRechtzeitig 2027 ⟨2027, 3, 16⟩ = some nein ∧
+    beiratVorlageRechtzeitig 2027 ⟨2027, 3, 15⟩ = some ja ∧
+    beiratVorlageRechtzeitig 2027 ⟨2027, 3, 16⟩ = some nein ∧
+    beiratZustimmungFingiert 2027 none ⟨2027, 4, 1⟩ = some nein ∧
+    beiratZustimmungFingiert 2027 none ⟨2027, 4, 2⟩ = some ja ∧
+    beiratZustimmungFingiert 2027 (some ⟨2027, 4, 1⟩) ⟨2027, 4, 5⟩ = some nein ∧
+    beiratZustimmungFingiert 2027 (some ⟨2027, 4, 2⟩) ⟨2027, 4, 5⟩ = some ja := by decide +kernel
 
 theorem liste_frist :
     listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some ja ∧ listeRechtzeitig 2026 ⟨2027, 1, 19⟩ = some nein := by decide +kernel
@@ -276,11 +356,11 @@ theorem liste_frist :
 theorem beschwerde_rahmen :
     rahmenBeiBeschwerde ⟨2026, 9, 1⟩ true 7 = some 7 ∧ rahmenBeiBeschwerde ⟨2026, 9, 1⟩ false 7 = none := by decide
 
-theorem uebertretung_beispiele :
+theorem uebertretung_beispiele_ktn :
     uebertretung ⟨2026, 1, 1⟩ .meldung = some true ∧ uebertretung ⟨2026, 1, 1⟩ .listeElektronisch = some false ∧
     uebertretung ⟨2025, 3, 17⟩ .meldung = none := by decide
 
-theorem strafe_beispiele :
+theorem strafe_beispiele_ktn :
     hoechststrafeEuro ⟨2026, 1, 1⟩ false = some 1450 ∧ hoechststrafeEuro ⟨2026, 1, 1⟩ true = some 2180 ∧
     kartenverlustJahre ⟨2026, 1, 1⟩ = some 5 ∧ kartenverlustJahre ⟨2025, 3, 17⟩ = none := by decide
 

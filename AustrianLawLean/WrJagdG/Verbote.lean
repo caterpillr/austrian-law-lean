@@ -36,6 +36,7 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Normen „JagdG Wr §89“ und �
 
 ## Nicht modelliert
 
+* Das Waffengesetz und das Kriegsmaterialgesetz: Ein `nein` von `waffeVerboten` sagt nur, dass § 88 die Waffe nicht verbietet.
 * Weitere Ausnahmen durch Verordnung (§ 89 Abs 1), Kursinhalt (Abs 3), Abs 4 (gleichwertiger Kurs als Teil der Eingabe `kurs`),
   § 90 Abs 6 (Verordnung).
 * Die Strafen (§ 129) stehen in `WrJagdG.Abschuss`.
@@ -103,14 +104,22 @@ def erfasst (federwild : Bool) : Methode → Bool
 def nachtzielBefreit (schwarzwild jagdaufseher ausuebungsberechtigt kurs : Bool) : Bool :=
   schwarzwild && (jagdaufseher || (ausuebungsberechtigt && kurs))
 
+/-- Worauf gejagt wird, soweit § 90 und § 89 Abs 2 unterscheiden. -/
+inductive Zielart where
+  | schwarzwild
+  | anderesHaarwild
+  | federwild
+  deriving DecidableEq, Repr
+
 /-- § 90 Abs 1 und 2 mit § 89 Abs 2: Ist die Methode beim Fangen oder Erlegen verboten? Die Befreiung gilt für die Z 4, 6 und 7.
     Steht die Methode für diese Wildart nicht auf der Liste, regeln Abs 1 und 2 sie nicht (`none`); ebenso vor 2014. § 89 Abs 2 gilt
     in dieser Form erst ab dem 23. Juli 2020; davor ist die Bejagung von Schwarzwild mit den Mitteln der Z 4, 6 und 7 nicht erfasst (`none`).
     @key 20000437/p90/abs1
     @key 20000437/p90/abs2
     @key 20000437/p89/abs2 -/
-def methodeVerboten (d : Datum) (m : Methode) (federwild schwarzwild jagdaufseher ausuebungsberechtigt kurs : Bool) :
-    Option Bool :=
+def methodeVerboten (d : Datum) (m : Methode) (z : Zielart) (jagdaufseher ausuebungsberechtigt kurs : Bool) : Option Bool :=
+  let federwild := z = .federwild
+  let schwarzwild := z = .schwarzwild
   let nachtmittel := m = .lichtquelle || m = .zielbeleuchtung || m = .nachtzielvisier
   if ¬ giltAb ⟨2014, 1, 1⟩ d ∨ !erfasst federwild m ∨ (schwarzwild && nachtmittel && !giltAb ⟨2020, 7, 23⟩ d) then none
   else some (!(nachtzielBefreit schwarzwild jagdaufseher ausuebungsberechtigt kurs && nachtmittel))
@@ -148,9 +157,14 @@ def selbstfangBefugt (d : Datum) (w : Fallenwild) (geeignet totschlagOderSchling
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some (w != .sonstiges && geeignet && !totschlagOderSchlinge && !gefaehrdet)
 
+/-- § 90a Abs 2: Jagdgatter ist ein allseitig gegen das Ein- und Auswechseln von Wild umfriedetes Jagdgebiet, das ausschließlich der
+    Ausübung der Jagd dient.
+    @key 20000437/p90a/abs2 -/
+def istJagdgatter (allseitigUmfriedet ausschliesslichJagdzweck : Wertung) : Wertung := allseitigUmfriedet.und ausschliesslichJagdzweck
+
 /-- § 90a: Ist das Errichten eines Jagdgatters oder das Bejagen zu Jagdzwecken gezüchteter Tiere verboten? `none` vor dem 5. April 2017.
+    `jagdgatter`: nach `istJagdgatter`.
     @key 20000437/p90a/abs1
-    @key 20000437/p90a/abs2
     @key 20000437/p90a/abs3 -/
 def gatterVerboten (d : Datum) (jagdgatter gezuechtetFuerJagd : Bool) : Option Bool :=
   if ¬ giltAb ⟨2017, 4, 5⟩ d then none else some (jagdgatter || gezuechtetFuerJagd)
@@ -174,15 +188,19 @@ def treibjagdGottesdienstVerboten (d : Datum) (sonnOderFeiertag waehrendVormitta
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some ((Wertung.ofBool (sonnOderFeiertag && waehrendVormittagsGottesdienst)).und stoerungAusgeschlossen.nicht)
 
-/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. **Lesart:** Gemeint ist der
-    15. September des Jagdjahres; das Jagdjahr läuft vom 1. Jänner bis zum 31. Dezember (Wiener Jagdgesetz), auch ein Tag im Jänner
-    liegt also davor. Nach der Gegenlesart (15. September als Beginn der Saison, die in den Jänner reicht) wäre er frei. Ob eine Treibjagd nach § 87 Abs 3 vorliegt, prüft `istTreibjagd`. `none` vor 2014.
+/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. Der Wortlaut nennt kein
+    Bezugsjahr. Ab dem 15. September steht der Satz nicht entgegen; im Frühjahr und Sommer davor ist die Treibjagd verboten. Im Jänner und
+    in der übrigen Zeit der vorangegangenen Wintersaison (`inWintersaison`: Die Jagd fällt noch in diese Saison) ist offen, ob der
+    15. September des Jahres oder der vergangene gemeint ist. Wo die Saison endet, sagt das Gesetz nicht. Ob eine Treibjagd nach § 87 Abs 3
+    vorliegt, prüft `istTreibjagd`. `none` vor 2014.
     @key 20000437/p87/abs2/satz2 -/
-def treibjagdZuFrueh (d : Datum) (streifeRebhuhnWachtel : Bool) : Option Wertung :=
+def treibjagdZuFrueh (d : Datum) (streifeRebhuhnWachtel inWintersaison : Bool) : Option Wertung :=
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some <|
     if streifeRebhuhnWachtel then nein
-    else Wertung.ofBool (decide (d.monat < 9) || (decide (d.monat = 9) && decide (d.tag < 15)))
+    else if decide (9 < d.monat) || (decide (d.monat = 9) && decide (15 ≤ d.tag)) then nein
+    else if d.monat = 1 || inWintersaison then offen
+    else ja
 
 /-! ## Waffen (§ 88) -/
 
@@ -232,39 +250,42 @@ theorem treibjagd_grenzen :
     istTreibjagd 5 5 = true ∧ istTreibjagd 4 5 = false ∧ istTreibjagd 5 4 = false ∧
     treiberUnmuendigVerboten ⟨2026, 10, 31⟩ ⟨2012, 11, 1⟩ true = some true ∧
     treiberUnmuendigVerboten ⟨2026, 11, 1⟩ ⟨2012, 11, 1⟩ true = some false ∧
-    treibjagdZuFrueh ⟨2026, 9, 14⟩ false = some ja ∧ treibjagdZuFrueh ⟨2026, 9, 15⟩ false = some nein ∧
-    treibjagdZuFrueh ⟨2026, 1, 10⟩ false = some ja ∧ treibjagdZuFrueh ⟨2026, 8, 1⟩ true = some nein ∧
+    treibjagdZuFrueh ⟨2026, 9, 14⟩ false false = some ja ∧ treibjagdZuFrueh ⟨2026, 9, 15⟩ false false = some nein ∧
+    treibjagdZuFrueh ⟨2026, 1, 10⟩ false false = some offen ∧ treibjagdZuFrueh ⟨2026, 2, 10⟩ false true = some offen ∧
+    treibjagdZuFrueh ⟨2026, 2, 10⟩ false false = some ja ∧ treibjagdZuFrueh ⟨2026, 8, 1⟩ true false = some nein ∧
     treibjagdGottesdienstVerboten ⟨2026, 11, 1⟩ true true nein = some ja ∧
-    treibjagdGottesdienstVerboten ⟨2026, 11, 1⟩ true true ja = some nein := by decide +kernel
+    treibjagdGottesdienstVerboten ⟨2026, 11, 1⟩ true true ja = some nein ∧
+    treibjagdZuFrueh ⟨2026, 10, 10⟩ false false = some nein := by decide +kernel
 
 
 theorem raubwild_nachts (u a : Nat) : nachtjagdVerboten ⟨2026, 7, 1⟩ true false u a = some nein := by
   have h : giltAb ⟨2020, 7, 23⟩ ⟨2026, 7, 1⟩ = true := by decide
   simp [nachtjagdVerboten, h]
 
-theorem nacht_beispiele :
+theorem nacht_beispiele_wien :
     nachtjagdVerboten ⟨2026, 7, 1⟩ false false 61 61 = some ja ∧ nachtjagdVerboten ⟨2026, 7, 1⟩ false false 61 59 = some nein ∧
     nachtjagdVerboten ⟨2026, 7, 1⟩ false false 60 61 = some offen ∧ nachtjagdVerboten ⟨2020, 7, 22⟩ false false 61 61 = none := by decide
 
 theorem nachtzielhilfe_schwarzwild :
-    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false true true false false = some false ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false true false true true = some false ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false true false true false = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false false true true true = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .sprengstoff false true true true true = some true ∧
-    methodeVerboten ⟨2020, 7, 22⟩ .zielbeleuchtung false true true false false = none ∧
-    methodeVerboten ⟨2020, 7, 23⟩ .zielbeleuchtung false true true false false = some false ∧
-    methodeVerboten ⟨2020, 7, 22⟩ .sprengstoff false true true false false = some true := by decide
+    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung .schwarzwild true false false = some false ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung .schwarzwild false true true = some false ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung .schwarzwild false true false = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung .anderesHaarwild true true true = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .sprengstoff .schwarzwild true true true = some true ∧
+    methodeVerboten ⟨2020, 7, 22⟩ .zielbeleuchtung .schwarzwild true false false = none ∧
+    methodeVerboten ⟨2020, 7, 23⟩ .zielbeleuchtung .schwarzwild true false false = some false ∧
+    methodeVerboten ⟨2020, 7, 22⟩ .sprengstoff .schwarzwild true false false = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .lichtquelle .schwarzwild true false false = some false := by decide
 
 theorem federwild_liste :
-    methodeVerboten ⟨2026, 7, 1⟩ .armbrust true false false false false = none ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .armbrust false false false false false = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .schlingeFalle true false false false false = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .netzNichtSelektiv true false false false false = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .gift true false false false false = some true := by decide
+    methodeVerboten ⟨2026, 7, 1⟩ .armbrust .federwild false false false = none ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .armbrust .anderesHaarwild false false false = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .schlingeFalle .federwild false false false = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .netzNichtSelektiv .federwild false false false = some true ∧
+    methodeVerboten ⟨2026, 7, 1⟩ .gift .federwild false false false = some true := by decide
 
 theorem fangfalle_federwild :
-    methodeVerboten ⟨2026, 7, 1⟩ .falleNichtUnversehrt true false false false false = some true := by decide
+    methodeVerboten ⟨2026, 7, 1⟩ .falleNichtUnversehrt .federwild false false false = some true := by decide
 
 theorem boot_grenze :
     lageVerboten ⟨2026, 7, 1⟩ true (.boot 5) = some false ∧ lageVerboten ⟨2026, 7, 1⟩ true (.boot 6) = some true ∧
@@ -274,6 +295,7 @@ theorem falle_beispiele :
     selbstfangBefugt ⟨2026, 7, 1⟩ .fuchs true false false = some true ∧ selbstfangBefugt ⟨2026, 7, 1⟩ .fuchs true true false = some false ∧
     selbstfangBefugt ⟨2026, 7, 1⟩ .sonstiges true false false = some false ∧
     gatterVerboten ⟨2026, 7, 1⟩ true false = some true ∧ gatterVerboten ⟨2026, 7, 1⟩ false false = some false ∧
-    gatterVerboten ⟨2017, 4, 4⟩ true false = none := by decide
+    gatterVerboten ⟨2017, 4, 4⟩ true false = none ∧ istJagdgatter ja ja = ja ∧ istJagdgatter ja nein = nein ∧
+    istJagdgatter nein ja = nein ∧ istJagdgatter offen ja = offen := by decide
 
 end AustrianLawLean.WrJagdG.Verbote

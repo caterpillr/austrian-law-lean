@@ -462,4 +462,13 @@ theorem jagd_abschuss_ktn :
     KtnJG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = some .ja ∧
     KtnJG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ false = some .nein := by decide +kernel
 
+/-- Krankes Wild in Salzburg: unverzüglich dem Hegemeister, bei Seuchenverdacht auch der Jagdbehörde (§ 56 Abs 1 Sbg JagdG). -/
+theorem jagd_krankes_wild_sbg :
+    SbgJagdG.Abschuss.notfallMeldeStellen ⟨2026, 5, 1⟩ false = some [.hegemeister] ∧
+    SbgJagdG.Abschuss.notfallMeldeStellen ⟨2026, 5, 1⟩ true = some [.hegemeister, .jagdbehoerde] := by decide +kernel
+
+/-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
+theorem jagd_krankes_wild_ktn :
+    KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
+
 end AustrianLawLean.Meldepflichten.Uebersicht
