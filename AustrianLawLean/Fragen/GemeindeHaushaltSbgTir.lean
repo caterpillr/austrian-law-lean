@@ -11,7 +11,7 @@ für die genannten Tage. Für die Stadt Salzburg gilt die Salzburger Gemeindeord
 README.
 -/
 
-namespace AustrianLawLean.Fragen.GemeindeHaushalt
+namespace AustrianLawLean.Fragen.GemeindeHaushaltSbgTir
 
 open AustrianLawLean
 
@@ -81,4 +81,4 @@ theorem frage_tirol_ohne_grund : TirGO.Aufsicht.zuErteilen .nein .nein .nein = .
 theorem frage_tirol_buergermeister_ausschuss :
     TirGO.Aufsicht.darfImAusschuss [.gemeinderat, .buergermeister] = false := by decide
 
-end AustrianLawLean.Fragen.GemeindeHaushalt
+end AustrianLawLean.Fragen.GemeindeHaushaltSbgTir
