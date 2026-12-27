@@ -901,19 +901,22 @@
    "id": "kultur",
    "name": "Kultur, Bildung und Forschung",
    "worum": "Schulen, Universitäten, akademische Grade, Wissenschaft",
-   "muster": "(?i:kultur)|(?i:wissenschaftlich(?!.*wirtschaft))|Bildung|Erziehung|Hochschul|Universität|akademische|Studien|Schul(?!den)|Forschung|Jugend|Sport|Archiv|Denkmal|Gleichwertigkeit|Reifezeugnis|Facharzt|Ärzte|Museum|(?i:film)|audiovisuel|Lycée|Raumflug|ASTP|Satelliten|Büchersammlung|geistige Zusammenarbeit|Geologische"
+   "muster": "(?i:kultur)|(?i:wissenschaftlich(?!.*wirtschaft))|Bildung|Erziehung|Hochschul|Universität|akademische|Studien|Schul(?!den)|Forschung|Jugend|Sport|Archiv|Denkmal|Gleichwertigkeit|Reifezeugnis|Facharzt|Ärzte|Museum|(?i:film)|audiovisuel|Lycée|Raumflug|ASTP|Satelliten|Büchersammlung|geistige Zusammenarbeit|Geologische",
+   "seite": "kultur"
   },
   {
    "id": "polizei",
    "name": "Polizei und Sicherheit",
    "worum": "Polizeiliche Zusammenarbeit, Geheimschutz, Militär",
-   "muster": "(?i:polizei)|Kriminalität|Terror|(?<!(?i:nukleare) )(?<!(?i:nuklearen) )Sicherheit|Suchtmittel|Suchtgift|Drogen|Menschenhandel|Verbrechen|Straftaten|Erträge aus|Militär|militär|Streitkräfte|Truppen|Verteidigung|Verschlusssachen|klassifizierte|Geheim|Schutz von Informationen|Rüstung|Bundesheer|BMLV|NATO|KFOR|United Nations Interim|Resolute|RECAMP|Gefängnispersonal|Häftlinge|Kontaktdienststelle|Gemeinsamen? Zentrum|chemischer Waffen"
+   "muster": "(?i:polizei)|Kriminalität|Terror|(?<!(?i:nukleare) )(?<!(?i:nuklearen) )Sicherheit|Suchtmittel|Suchtgift|Drogen|Menschenhandel|Verbrechen|Straftaten|Erträge aus|Militär|militär|Streitkräfte|Truppen|Verteidigung|Verschlusssachen|klassifizierte|Geheim|Schutz von Informationen|Rüstung|Bundesheer|BMLV|NATO|KFOR|United Nations Interim|Resolute|RECAMP|Gefängnispersonal|Häftlinge|Kontaktdienststelle|Gemeinsamen? Zentrum|chemischer Waffen",
+   "seite": "sicherheit"
   },
   {
    "id": "katastrophe",
    "name": "Katastrophenhilfe",
    "worum": "Hilfe bei Katastrophen, Rettungsdienst, Atomunfälle",
-   "muster": "(?i:katastroph)|Unglücksfäll|Zivilschutz|Rettung|Ambulanz|(?i:nuklear)|Strahlen|kerntechnisch|Kerntechnisch"
+   "muster": "(?i:katastroph)|Unglücksfäll|Zivilschutz|Rettung|Ambulanz|(?i:nuklear)|Strahlen|kerntechnisch|Kerntechnisch",
+   "auf_seite": "sicherheit"
   },
   {
    "id": "grenze",
@@ -1166,7 +1169,48 @@
   "20000558": "luft",
   "20005128": "luft",
   "20013218": "luft",
-  "10012853": "luft"
+  "10012853": "luft",
+  "10010055": "kultur",
+  "10009297": "kultur",
+  "20012032": "kultur",
+  "10000090": "sonstiges",
+  "10005818": "katastrophe",
+  "20012723": "katastrophe",
+  "20004215": "katastrophe",
+  "20004867": "katastrophe",
+  "10010922": "katastrophe",
+  "20008569": "katastrophe",
+  "20010618": "katastrophe",
+  "20001838": "katastrophe",
+  "20012722": "katastrophe",
+  "10011108": "katastrophe",
+  "20001085": "katastrophe",
+  "20007357": "katastrophe",
+  "10011105": "katastrophe",
+  "10011136": "katastrophe",
+  "20007311": "katastrophe",
+  "20007469": "katastrophe",
+  "20004385": "katastrophe",
+  "10012475": "katastrophe",
+  "20012965": "katastrophe",
+  "20009709": "katastrophe",
+  "20012966": "katastrophe",
+  "20004296": "katastrophe",
+  "10007063": "katastrophe",
+  "10007103": "katastrophe",
+  "20001014": "katastrophe",
+  "10007102": "katastrophe",
+  "10008016": "katastrophe",
+  "10007031": "katastrophe",
+  "10007037": "katastrophe",
+  "10007106": "katastrophe",
+  "10008012": "katastrophe",
+  "10006973": "katastrophe",
+  "10007582": "katastrophe",
+  "20006843": "katastrophe",
+  "20006844": "katastrophe",
+  "20007473": "katastrophe",
+  "10006855": "katastrophe"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -11189,6 +11233,3341 @@
      "spalte": "sonstiges",
      "name": "Haager Übereinkommen über Straßenverkehrsunfälle",
      "fundstelle": "BGBl. Nr. 387/1975"
+    }
+   ]
+  },
+  "kultur": {
+   "datei": "kulturvertraege.html",
+   "spalten": [
+    {
+     "id": "zeugnisse",
+     "name": "Zeugnisse und Abschlüsse"
+    },
+    {
+     "id": "allgemein",
+     "name": "Kultur und Bildung allgemein"
+    },
+    {
+     "id": "wissenschaft",
+     "name": "Wissenschaft und Technik"
+    },
+    {
+     "id": "film",
+     "name": "Film und Medien"
+    },
+    {
+     "id": "schulen",
+     "name": "Schulen, Universitäten, Ausbildung"
+    },
+    {
+     "id": "kulturgut",
+     "name": "Kulturgut und Archive"
+    }
+   ],
+   "lean": {
+    "modul": "Kulturvertraege",
+    "seite": "Schule, Studium, Kultur und Wissenschaft",
+    "arten": {
+     "zeugnisse": "zeugnisse",
+     "allgemein": "kultur",
+     "wissenschaft": "wissenschaft",
+     "film": "film",
+     "schulen": "schulen",
+     "kulturgut": "kulturgut"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Ergänzung, Zusatzprotokoll oder sonst ein Nachtrag",
+     "eingeschraenkt": "das RIS führt Teile als suspendiert"
+    }
+   },
+   "eintraege": {
+    "10009306": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 3/1969",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung, mit Bedingung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009426": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 148/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung, mit Bedingung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009427": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009410": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009422": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009423": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009442": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005560": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007147": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1976",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009504": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 309/1980",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009556": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 318/1984",
+     "zusatz": null,
+     "vor": "Matura für die Uni-Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010060": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 207/2017",
+     "zusatz": null,
+     "vor": "Matura, Studienleistungen, Abschlüsse und Grade",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009506": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009494": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009498": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009499": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009508": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005562": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007150": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012199": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 428/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009505": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 378/1980",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009585": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 328/1985",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009705": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 17/1990",
+     "zusatz": null,
+     "vor": "Grade aus Studien laut Liste, für Staatsangehörige der beiden Länder",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009503": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 379/1980",
+     "zusatz": null,
+     "vor": "Zusatzprotokoll zu den Uni-Abschlüssen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009613": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 662/1986",
+     "zusatz": null,
+     "vor": "Studienzeiten, Prüfungen, weiterstudieren, Grad führen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009926": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 678/1994",
+     "zusatz": null,
+     "vor": "Studienzeiten, Prüfungen, weiterstudieren, Grad führen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009991": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 759/1995",
+     "zusatz": null,
+     "vor": "Studienzeiten, Prüfungen, Grade; Matura: nur Antrag auf Zulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010074": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 114/1998",
+     "zusatz": null,
+     "vor": "Studienzeiten, Prüfungen, weiterstudieren",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003247": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 6/2004",
+     "zusatz": null,
+     "vor": "Studienleistungen, weiterstudieren, Grad führen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004739": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 80/2006",
+     "zusatz": null,
+     "vor": "Studium, nur Empfehlungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005813": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2008",
+     "zusatz": null,
+     "vor": "Studium, nur Empfehlungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009729": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1990",
+     "zusatz": null,
+     "vor": "Berufliche Prüfungszeugnisse laut Liste",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009956": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 849/1994",
+     "zusatz": null,
+     "vor": "Berufliche Prüfungszeugnisse laut Liste",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009839": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 547/1992",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009947": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 465/1994",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009968": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 534/1995",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004780": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 18/1997",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004781": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 152/1999",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004861": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 125/2006",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20005712": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 2/2008",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10010150": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 91/1999",
+     "zusatz": null,
+     "vor": "Ergänzung der Liste beruflicher Zeugnisse",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009235": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 87/1956",
+     "zusatz": null,
+     "vor": "Akademische Grade laut Liste",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009239": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 22/1957",
+     "zusatz": null,
+     "vor": "Akademische Grade laut Liste",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009379": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 491/1974",
+     "zusatz": null,
+     "vor": "Weitere Grade",
+     "nach": "Liste durch den Notenwechsel 1996 ersetzt",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009448": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 360/1977",
+     "zusatz": null,
+     "vor": "Weitere Grade",
+     "nach": "Liste durch den Notenwechsel 1996 ersetzt",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009488": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 306/1979",
+     "zusatz": null,
+     "vor": "Weitere Grade",
+     "nach": "Liste durch den Notenwechsel 1996 ersetzt",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009516": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 448/1982",
+     "zusatz": null,
+     "vor": "Weitere Grade",
+     "nach": "Liste durch den Notenwechsel 1996 ersetzt",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009719": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 304/1990",
+     "zusatz": null,
+     "vor": "Weitere Grade",
+     "nach": "Liste durch den Notenwechsel 1996 ersetzt",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10010031": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 208/1997",
+     "zusatz": null,
+     "vor": "Akademische Grade laut Liste",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001209": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 45/2001",
+     "zusatz": null,
+     "vor": "Akademische Grade, Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20002787": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 58/2003",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20006165": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 177/2008",
+     "zusatz": null,
+     "vor": "Akademische Grade laut Liste, bei genug ECTS",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009517": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 449/1982",
+     "zusatz": null,
+     "vor": "Facharzttitel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009536": {
+     "spalten": [
+      "zeugnisse"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 304/1983",
+     "zusatz": null,
+     "vor": "Zusatzprüfung zum Baccalauréat am Lycée Français Wien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005129": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 164/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009226": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 35/1953",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010573": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009381": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009350": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 436/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002344": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 241/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009481": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 213/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009214": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 220/1947",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009682": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 524/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009412": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 271/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009228": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 270/1954",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009355": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 436/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009814": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 24/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004298": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 177/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009342": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 372/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009396": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 611/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005554": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 436/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007362": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 111/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009510": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 147/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009351": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 131/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009353": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 434/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009549": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 230/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009352": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 140/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000092": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 179/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000946": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 170/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001956": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 90/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009302": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 319/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009413": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 480/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006333": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 38/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009653": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 534/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010751": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 129/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009444": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 519/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009227": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 60/1953",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009354": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 435/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009202": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 275/1936",
+     "zusatz": null,
+     "vor": "von 1936",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009200": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 368/1935",
+     "zusatz": null,
+     "vor": "Geistige Zusammenarbeit, von 1935",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009400": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 612/1975",
+     "zusatz": null,
+     "vor": "Zusatzprotokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009394": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 247/1975",
+     "zusatz": null,
+     "vor": "Zusatzprotokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009749": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 544/1990",
+     "zusatz": null,
+     "vor": "Programm 1990 bis 1993",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009813": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 198/1992",
+     "zusatz": null,
+     "vor": "Programm zum Kulturabkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20012032": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 148/2022",
+     "zusatz": null,
+     "vor": "Kultur, Sport, Jugend, Tourismus",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009274": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 213/1963",
+     "zusatz": null,
+     "vor": "Austauschprogramme",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009262": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1962",
+     "zusatz": null,
+     "vor": "Österreichische Informationsinstitute",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009267": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1962",
+     "zusatz": null,
+     "vor": "Österreichische Informationsinstitute",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009962": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 122/2017",
+     "zusatz": null,
+     "vor": "Bildung und höhere Bildung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008252": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009906": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011986": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2022",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006784": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 86/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009574": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 132/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005943": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 106/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009987": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 553/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002877": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 93/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006901": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 81/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006029": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 139/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007800": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 70/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007249": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 56/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003694": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 130/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010156": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 118/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009550": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 240/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003786": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 135/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009341": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 111/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009414": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 622/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009885": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 123/1993",
+     "zusatz": null,
+     "vor": "Wirtschaft und Technik",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009581": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 52/1985",
+     "zusatz": null,
+     "vor": "Geologie",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009594": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 52/1985",
+     "zusatz": null,
+     "vor": "Geologie",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001019": {
+     "spalten": [
+      "wissenschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 113/1989",
+     "zusatz": null,
+     "vor": "Gemeinsamer Raumflug",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009459": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 8/2016",
+     "zusatz": null,
+     "vor": "Gemeinsame Filmproduktion",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004168": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2005",
+     "zusatz": null,
+     "vor": "Gemeinsame Filmproduktion",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005422": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 86/2007",
+     "zusatz": null,
+     "vor": "Audiovisuelle Zusammenarbeit",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008520": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 188/2013",
+     "zusatz": null,
+     "vor": "Audiovisuelle Zusammenarbeit",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010055": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 163/1997",
+     "zusatz": null,
+     "vor": "Filmwirtschaft",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009297": {
+     "spalten": [
+      "film"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 197/1968",
+     "zusatz": null,
+     "vor": "Filmwirtschaft",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009188": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 349/1926",
+     "zusatz": null,
+     "vor": "Schulpflicht für Kinder im anderen Land (mit Preußen)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009263": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 273/1962",
+     "zusatz": null,
+     "vor": "Schulwesen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009528": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 44/1983",
+     "zusatz": null,
+     "vor": "Lycée Français Wien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009943": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 256/1994",
+     "zusatz": null,
+     "vor": "Lycée Français Wien, Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10009774": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 665/1991",
+     "zusatz": null,
+     "vor": "Amerikanische Schule in Wien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009507": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 528/1980",
+     "zusatz": null,
+     "vor": "Ärzteausbildung in Österreich",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009449": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 303/1977",
+     "zusatz": null,
+     "vor": "Ärzteausbildung in Österreich",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009539": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 423/1983",
+     "zusatz": null,
+     "vor": "Zusammenarbeit der Universitäten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009612": {
+     "spalten": [
+      "schulen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 3/1986",
+     "zusatz": null,
+     "vor": "Gemeinsames Studium Innsbruck–Padua",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008196": {
+     "spalten": [
+      "kulturgut"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 180/2012",
+     "zusatz": null,
+     "vor": "Leihgaben für Ausstellungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008494": {
+     "spalten": [
+      "kulturgut"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 166/2013",
+     "zusatz": null,
+     "vor": "Büchersammlung Esterházy",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011800": {
+     "spalten": [
+      "kulturgut"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 194/2021",
+     "zusatz": null,
+     "vor": "Rückgabe von Archivalien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011487": {
+     "spalten": [
+      "kulturgut"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 35/2021",
+     "zusatz": null,
+     "vor": "Kopien von Archivgut",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009193": {
+     "spalten": [
+      "kulturgut"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 165/1933",
+     "zusatz": null,
+     "vor": "Archive",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    }
+   },
+   "weitere": {
+    "10009624": "Weltraumprogramm (ASTP 3)",
+    "10009633": "Weltraumprogramm (ASTP 3)",
+    "10009623": "Weltraumprogramm (ASTP 3)",
+    "10009625": "Satellitenprogramm (Datenrelais)",
+    "10009626": "Satellitenprogramm (Datenrelais)",
+    "10009634": "Satellitenprogramm (Datenrelais)",
+    "10012388": "Wettersatelliten",
+    "20008586": "Astronomie (ESO)",
+    "10001065": "Register audiovisueller Werke",
+    "10001198": "Register audiovisueller Werke"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10010147",
+     "spalte": "zeugnisse",
+     "name": "Lissabonner Anerkennungsübereinkommen (Hochschulqualifikationen)",
+     "fundstelle": "BGBl. III Nr. 71/1999"
+    },
+    {
+     "nr": "10009237",
+     "spalte": "zeugnisse",
+     "name": "Europäische Konvention über die Gleichwertigkeit der Reifezeugnisse",
+     "fundstelle": "BGBl. Nr. 44/1957"
+    },
+    {
+     "nr": "10009582",
+     "spalte": "zeugnisse",
+     "name": "Zusatzprotokoll zur Konvention über die Reifezeugnisse",
+     "fundstelle": "BGBl. Nr. 327/1985"
+    },
+    {
+     "nr": "10009238",
+     "spalte": "zeugnisse",
+     "name": "Europäisches Abkommen über die Gleichwertigkeit der Studienzeit",
+     "fundstelle": "BGBl. Nr. 231/1957"
+    },
+    {
+     "nr": "10009794",
+     "spalte": "zeugnisse",
+     "name": "Europäisches Übereinkommen über die allgemeine Gleichwertigkeit der Studienzeiten",
+     "fundstelle": "BGBl. Nr. 119/1992"
+    },
+    {
+     "nr": "10009259",
+     "spalte": "zeugnisse",
+     "name": "Europäisches Abkommen über akademische Grade und Hochschulzeugnisse",
+     "fundstelle": "BGBl. Nr. 143/1961"
+    },
+    {
+     "nr": "10009610",
+     "spalte": "zeugnisse",
+     "name": "UNESCO-Übereinkommen über Hochschulstudien in der Region Europa",
+     "fundstelle": "BGBl. Nr. 244/1986"
+    },
+    {
+     "nr": "10009241",
+     "spalte": "allgemein",
+     "name": "Europäisches Kulturabkommen",
+     "fundstelle": "BGBl. Nr. 80/1958"
+    },
+    {
+     "nr": "20005286",
+     "spalte": "allgemein",
+     "name": "UNESCO-Übereinkommen über die Vielfalt kultureller Ausdrucksformen",
+     "fundstelle": "BGBl. III Nr. 34/2007"
+    },
+    {
+     "nr": "10009954",
+     "spalte": "film",
+     "name": "Europäisches Übereinkommen über die Gemeinschaftsproduktion von Kinofilmen",
+     "fundstelle": "BGBl. Nr. 803/1994"
+    },
+    {
+     "nr": "20011687",
+     "spalte": "film",
+     "name": "Europarats-Übereinkommen über die Gemeinschaftsproduktion von Kinofilmen (revidiert)",
+     "fundstelle": "BGBl. III Nr. 155/2021"
+    },
+    {
+     "nr": "10009863",
+     "spalte": "kulturgut",
+     "name": "UNESCO-Welterbeübereinkommen",
+     "fundstelle": "BGBl. Nr. 60/1993"
+    },
+    {
+     "nr": "20006432",
+     "spalte": "kulturgut",
+     "name": "Übereinkommen zur Erhaltung des immateriellen Kulturerbes",
+     "fundstelle": "BGBl. III Nr. 76/2009"
+    },
+    {
+     "nr": "10009279",
+     "spalte": "kulturgut",
+     "name": "Haager Konvention zum Schutz von Kulturgut bei bewaffneten Konflikten",
+     "fundstelle": "BGBl. Nr. 58/1964"
+    },
+    {
+     "nr": "20003628",
+     "spalte": "kulturgut",
+     "name": "Zweites Protokoll zur Haager Konvention",
+     "fundstelle": "BGBl. III Nr. 113/2004"
+    }
+   ]
+  },
+  "sicherheit": {
+   "datei": "sicherheitsvertraege.html",
+   "spalten": [
+    {
+     "id": "polizei",
+     "name": "Polizei über die Grenze"
+    },
+    {
+     "id": "kriminal",
+     "name": "Kampf gegen Kriminalität"
+    },
+    {
+     "id": "geheim",
+     "name": "Schutz geheimer Informationen"
+    },
+    {
+     "id": "militaer",
+     "name": "Militär und Friedenseinsätze"
+    },
+    {
+     "id": "katastrophe",
+     "name": "Hilfe bei Katastrophen und Rettung"
+    },
+    {
+     "id": "strahlen",
+     "name": "Strahlenschutz und Kernkraft"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Sicherheitsvertraege",
+    "seite": "Polizei, Sicherheit und Katastrophenhilfe",
+    "arten": {
+     "polizei": "polizei",
+     "kriminal": "kriminalitaet",
+     "geheim": "geheimschutz",
+     "militaer": "militaer",
+     "katastrophe": "katastrophenhilfe",
+     "strahlen": "strahlenschutz",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Ergänzung, Durchführung oder sonst ein Nachtrag",
+     "eingeschraenkt": "das RIS führt Teile als suspendiert"
+    }
+   },
+   "eintraege": {
+    "20005586": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004650": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 44/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005456": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002215": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 206/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006975": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 124/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009838": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006838": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 65/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006034": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 141/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003329": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012398": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 178/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007319": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 94/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004104": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 72/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004037": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 51/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003870": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 143/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004503": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 210/2005",
+     "zusatz": null,
+     "vor": "Polizeivertrag (Nacheile, Gefahrenabwehr)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000519": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2000",
+     "zusatz": null,
+     "vor": "Vereinbarung von 2000",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010143": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 18/2018",
+     "zusatz": null,
+     "vor": "Gemeinsames Zentrum Passau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006060": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 59/1998",
+     "zusatz": null,
+     "vor": "Durchgangsstrecken für Polizei und Häftlinge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012426": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 197/2023",
+     "zusatz": null,
+     "vor": "Durchführung der Südosteuropa-Konvention",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009307": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 136/2015",
+     "zusatz": null,
+     "vor": "Durchführung der Südosteuropa-Konvention",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005587": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 135/2007",
+     "zusatz": null,
+     "vor": "Gemeinsames Zentrum Drasenhofen–Mikulov",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005701": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 7/2008",
+     "zusatz": null,
+     "vor": "Kontaktstelle Nickelsdorf–Hegyeshalom",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005910": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 75/2008",
+     "zusatz": null,
+     "vor": "Kontaktstelle Kittsee–Jarovce",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012190": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2023",
+     "zusatz": null,
+     "vor": "Flugpolizei",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003367": {
+     "spalten": [
+      "polizei"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 33/2004",
+     "zusatz": null,
+     "vor": "Österreichische Polizeiausbilder in Jordanien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007867": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2012",
+     "zusatz": null,
+     "vor": "Schwere Straftaten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008450": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 145/2013",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20007183": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 28/2011",
+     "zusatz": null,
+     "vor": "Aufteilung eingezogener Verbrechensgewinne",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009229": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 97/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004823": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007333": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003151": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 139/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003939": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 20/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001974": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 91/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002848": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 261/1988",
+     "zusatz": null,
+     "vor": "von 1988, mit Verkehrssicherheit",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001486": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 184/1997",
+     "zusatz": null,
+     "vor": "Europol-Drogenstelle",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000041": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/1999",
+     "zusatz": null,
+     "vor": "Europol",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011257": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 118/2020",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006068": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 159/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006697": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 6/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010199": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 77/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006358": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 44/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007467": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 147/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012028": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 145/2022",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010600": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 31/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006075": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009454": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 5/2016",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010547": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 224/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009025": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 218/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005779": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 44/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006471": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 94/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007966": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 127/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006472": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 95/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008551": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 201/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005327": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 54/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009203": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 78/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004383": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 186/2005",
+     "zusatz": null,
+     "vor": "Militärische Verschlusssachen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005213": {
+     "spalten": [
+      "geheim"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 3/2007",
+     "zusatz": null,
+     "vor": "Militärische Verschlusssachen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20013202": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/2026",
+     "zusatz": null,
+     "vor": "Schutz des Luftraums",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010546": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 214/2018",
+     "zusatz": null,
+     "vor": "Schutz des Luftraums",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010577": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2019",
+     "zusatz": null,
+     "vor": "Luftraum, Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005489": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 450/1981",
+     "zusatz": null,
+     "vor": "Wehrdienst von Doppelbürgern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001084": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 214/2000",
+     "zusatz": null,
+     "vor": "Wehrdienst von Doppelbürgern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003378": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2004",
+     "zusatz": null,
+     "vor": "Ausbildung der Streitkräfte",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005132": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 167/2006",
+     "zusatz": null,
+     "vor": "Zusammenarbeit bei KFOR",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006501": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 113/2009",
+     "zusatz": null,
+     "vor": "Aufenthalt von Bundesheer und Bundeswehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009800": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 7/2017",
+     "zusatz": null,
+     "vor": "Bundesheer in Französisch-Guyana",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000320": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 7/2000",
+     "zusatz": null,
+     "vor": "Unterstützung für das Bundesheer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003867": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 140/2004",
+     "zusatz": null,
+     "vor": "Übung 2004",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005556": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 125/2007",
+     "zusatz": null,
+     "vor": "Übung 2007",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011562": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/2021",
+     "zusatz": null,
+     "vor": "Rechtsstellung der Truppen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20013219": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2026",
+     "zusatz": null,
+     "vor": "Rechtsstellung der Truppen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012301": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 102/2023",
+     "zusatz": null,
+     "vor": "Militärische Zusammenarbeit",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006584": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 129/2009",
+     "zusatz": null,
+     "vor": "Geoinformationen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010673": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 75/2019",
+     "zusatz": null,
+     "vor": "Verbindungsoffiziere",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005818": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 489/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012723": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2024",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004215": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 119/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004867": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 131/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010922": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 758/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008569": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 226/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010618": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 49/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001838": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 29/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012722": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 173/2024",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011108": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 87/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001085": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 215/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007357": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 107/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011105": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "eine Regel laut RIS vom Schengen-Recht verdrängt",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011136": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Teile laut RIS vom Schengen-Recht überlagert",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007311": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 90/2011",
+     "zusatz": null,
+     "vor": "Zivilschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007469": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 151/2011",
+     "zusatz": null,
+     "vor": "Rettungsflüge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004385": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 188/2005",
+     "zusatz": null,
+     "vor": "Rettungsflüge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012475": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 619/1995",
+     "zusatz": null,
+     "vor": "Rettungsflüge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012965": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 135/2025",
+     "zusatz": null,
+     "vor": "Rettungsdienst über die Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009709": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 213/2016",
+     "zusatz": null,
+     "vor": "Rettungsdienst über die Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012966": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 136/2025",
+     "zusatz": null,
+     "vor": "Rettungsdienst über die Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008926": {
+     "spalten": [
+      "katastrophe"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 162/2014",
+     "zusatz": null,
+     "vor": "Flughäfen bei Evakuierungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004296": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007063": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 643/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007103": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 130/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001014": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 201/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007102": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 565/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10008016": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 176/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007031": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 130/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007037": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 130/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007106": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 565/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10008012": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 152/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006973": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 128/1989",
+     "zusatz": null,
+     "vor": "Strahlenschutz (mit der DDR geschlossen)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007582": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 892/1994",
+     "zusatz": null,
+     "vor": "Weitergeltung nach der deutschen Einheit",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20006843": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 67/2010",
+     "zusatz": null,
+     "vor": "Notenwechsel zum Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20006844": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 68/2010",
+     "zusatz": null,
+     "vor": "Notenwechsel zum Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20007471": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 148/2011",
+     "zusatz": null,
+     "vor": "Strahlenmessdaten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007473": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 149/2011",
+     "zusatz": null,
+     "vor": "Strahlenmessdaten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006855": {
+     "spalten": [
+      "strahlen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 454/1987",
+     "zusatz": null,
+     "vor": "Kerntechnische Anlagen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002636": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 354/1983",
+     "zusatz": null,
+     "vor": "Unterbringung von Häftlingen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    }
+   },
+   "weitere": {
+    "10000421": "Friedenstruppe in Zypern (UNO)",
+    "10001122": "UNO-Seminar",
+    "10001241": "UNO-Symposium",
+    "10001410": "Transit für den Friedenseinsatz in Bosnien (NATO)",
+    "10001411": "Vorrechte (NATO)",
+    "10001421": "Schutz von Informationen (NATO)",
+    "20002876": "KFOR-Personal in Nordmazedonien",
+    "20009074": "Einsatz „Resolute Support“ (NATO)",
+    "20012342": "NATO-Mission Irak",
+    "20007953": "Geheimschutz mit der UNO",
+    "20009128": "Friedenstruppe im Libanon (UNO)",
+    "20008819": "Vernichtung syrischer Chemiewaffen (UNO)",
+    "20010209": "Sitz der OSZE in Wien",
+    "10003618": "Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010601": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010602": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010603": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010604": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010605": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal",
+    "20010608": "Verlängerung: Gefängnispersonal für das Jugoslawien-Tribunal"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10006045",
+     "spalte": "polizei",
+     "name": "Schengener Durchführungsübereinkommen",
+     "fundstelle": "BGBl. III Nr. 90/1997"
+    },
+    {
+     "nr": "20005062",
+     "spalte": "polizei",
+     "name": "Vertrag von Prüm",
+     "fundstelle": "BGBl. III Nr. 159/2006"
+    },
+    {
+     "nr": "20009896",
+     "spalte": "polizei",
+     "name": "Polizeivertrag mit der Schweiz und Liechtenstein",
+     "fundstelle": "BGBl. III Nr. 78/2017"
+    },
+    {
+     "nr": "20007472",
+     "spalte": "polizei",
+     "name": "Konvention über die polizeiliche Zusammenarbeit in Südosteuropa",
+     "fundstelle": "BGBl. III Nr. 152/2011"
+    },
+    {
+     "nr": "10007077",
+     "spalte": "strahlen",
+     "name": "Übereinkommen über Hilfeleistung bei nuklearen Unfällen",
+     "fundstelle": "BGBl. Nr. 87/1990"
+    },
+    {
+     "nr": "10006932",
+     "spalte": "strahlen",
+     "name": "Übereinkommen über die frühzeitige Benachrichtigung bei nuklearen Unfällen",
+     "fundstelle": "BGBl. Nr. 186/1988"
     }
    ]
   }
