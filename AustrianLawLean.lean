@@ -1573,6 +1573,7 @@ import AustrianLawLean.Faelle.HundUndFahrrad
 import AustrianLawLean.Faelle.Informationsbegehren
 import AustrianLawLean.Faelle.Insolvenzantrag
 import AustrianLawLean.Faelle.Integrationspflicht
+import AustrianLawLean.Faelle.JagdkarteLaeuftAb
 import AustrianLawLean.Faelle.Jagdrevier
 import AustrianLawLean.Faelle.JointAmSchulhof
 import AustrianLawLean.Faelle.Jungjaeger
@@ -2456,6 +2457,7 @@ import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.Waffenbesitz
+import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -5577,13 +5579,17 @@ import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.BesitzUndFuehren
+import AustrianLawLean.WaffG.Besitzverbot
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Drittstaatsangehoerige
+import AustrianLawLean.WaffG.GewehreKategorieC
 import AustrianLawLean.WaffG.Jugendliche
 import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Meldungen
 import AustrianLawLean.WaffG.Registrierung
+import AustrianLawLean.WaffG.ReisenMitWaffen
 import AustrianLawLean.WaffG.SportschuetzeUndSchiessstaette
+import AustrianLawLean.WaffG.UeberlassenKategorieB
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenbegriff
