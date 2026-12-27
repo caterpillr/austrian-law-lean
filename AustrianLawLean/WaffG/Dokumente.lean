@@ -186,9 +186,10 @@ sie … Bedarf zum Führen … haben“ (§ 21 Abs 3) ist wie in Annahme 4 ein e
   Verfassungsgefährdung (§ 6 Abs 3 SNG) im Einzelnen, Verlässlichkeit (siehe `WaffG.Verlaesslichkeit`).
 * § 21 Abs 1a Satz 2 und Abs 3 Satz 2 (Vermerk: Faustfeuerwaffen bis 25 nicht), § 20 Abs 3 bis 5
   (Wohnsitz in anderem EU-Staat, Europäischer Feuerwaffenpass), § 22 Abs 3 (Rechtfertigung bei
-  befristeter Karte), § 11 Abs 5 (Schützenvereinigungen), Waffen nach § 45 im Rahmen des § 11 Abs 2,
+  befristeter Karte), § 11 Abs 5 (Schützenvereinigungen) und Waffen nach § 45 im Rahmen des § 11 Abs 2 (siehe `WaffG.Jugendliche`),
   Verfahren und Rechtsschutz, die Wartefrist (siehe `WaffG.Registrierung`).
-* Anzahl der Waffen (siehe `WaffG.Anzahl`), Waffenverbote (siehe `WaffG.Waffenverbot`).
+* Anzahl der Waffen (siehe `WaffG.Anzahl`), Waffenverbote (siehe `WaffG.Waffenverbot`), das Verbot für bestimmte Drittstaatsangehörige
+  (§ 11a, siehe `WaffG.Drittstaatsangehoerige`), Besitz, Erwerb und Führen im Einzelnen (siehe `WaffG.BesitzUndFuehren`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

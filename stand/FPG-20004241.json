@@ -296,6 +296,20 @@
         "AustrianLawLean/FPG/Strafen.lean"
       ],
       "notiz": "Strafbestimmungen (Abs 1 bis 1c, 5, 7 bis 9; Abs 11 nicht modelliert)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278221",
+      "hash": "sha256:f98dd348149d477a8800458a235d88a6a5f91e04478950ba0d0dda6966124c85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Drittstaatsangehoerige.lean"
+      ],
+      "notiz": "nur Abs 4 Z 10"
     }
   ],
   "judikatur": [
