@@ -313,6 +313,9 @@ def einsetzen(text: str) -> str:
 
 # --- Lean: die Einträge jeder Themenseite als Daten -------------------------------------------------
 
+# Die Dateien heißen „…Liste“, nicht „…Daten“: „…Daten.lean“ unter Gruppen/ sind formalisierte Gruppen (tools/gruppen_formal.py), deren
+# Bestimmungen als erfasst zählen. Hier ist nur das Verzeichnis der Verträge erfasst, nicht ihr Inhalt.
+
 
 def lean_name(name: str) -> str:
     teile = re.split(r"[^A-Za-z0-9]+", sortierung(name.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")

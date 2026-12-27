@@ -14,6 +14,8 @@ nicht. <b>Inoffiziell, keine Rechtsauskunft.</b> Stand: <!-- VERTRAEGE_STAND -->
 „Protokoll“ und „Änderung“ ergänzen oder ändern einen anderen Vertrag. Steht vor der Fundstelle ein Gebiet (etwa Jersey), gilt
 der Vertrag für dieses Gebiet.
 
+**Erbschaft:** Österreich hebt seit 1. August 2008 keine Erbschaftssteuer mehr ein. Im anderen Land kann eine anfallen.
+
 <!-- THEMA_TABELLE steuern -->
 
 Noch nicht in der Tabelle: ein Abkommen über Einkommen und Vermögen mit [Andorra](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013361) (BGBl. III Nr. 167/2026, seit
@@ -43,13 +45,15 @@ Andere Verträge regeln das anders, und für Pensionen, Mieten oder Dividenden g
 
 ## Ohne Abkommen
 
-Für alle, die in Österreich unbeschränkt steuerpflichtig sind, regelt eine
-[Verordnung zu § 48 der Bundesabgabenordnung](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002363) (BGBl. II Nr. 474/2002), was mit Einkünften aus Staaten ohne
-anwendbares Doppelbesteuerungsabkommen geschieht: Bestimmte Einkünfte, etwa aus Grundstücken, aus einem Betrieb oder aus Arbeit
-im Ausland, werden von der österreichischen Steuer ausgenommen, wenn sie im Ausland vergleichbar mit im Durchschnitt mehr als
-15 % besteuert werden (§ 1 Abs. 1). Sie zählen aber für den Steuersatz mit (§ 1 Abs. 4). Sonst wird die ausländische Steuer
-angerechnet, höchstens bis zur österreichischen Steuer auf diese Einkünfte (§ 1 Abs. 2). Dafür ist ein Verzeichnis zu führen
-(§ 2). Außerdem kann das Finanzministerium im Einzelfall eine Entlastung anordnen (§ 48 Abs. 5
+Wohnen Sie in Österreich und gibt es mit dem anderen Staat kein anwendbares Abkommen, hilft eine
+[Verordnung zu § 48 der Bundesabgabenordnung](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002363) (BGBl. II Nr. 474/2002):
+
+* **Keine österreichische Steuer** fällt auf bestimmte Einkünfte an, etwa aus Grundstücken, einem Betrieb oder Arbeit im Ausland, wenn sie
+  dort vergleichbar mit im Durchschnitt mehr als 15 % besteuert werden (§ 1 Abs. 1). Für den Steuersatz zählen sie mit (§ 1 Abs. 4).
+* **Sonst wird die ausländische Steuer angerechnet,** höchstens bis zur österreichischen Steuer auf diese Einkünfte (§ 1 Abs. 2).
+* Sie müssen darüber ein Verzeichnis führen (§ 2), außer der Arbeitgeber berücksichtigt das schon beim Lohnsteuerabzug.
+
+Außerdem kann das Finanzministerium im Einzelfall eine Entlastung anordnen (§ 48 Abs. 5
 [BAO](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940)).
 
 Für das Gebiet, das dem Steuerrecht aus Taipeh unterliegt (Taiwan), gibt es eine
