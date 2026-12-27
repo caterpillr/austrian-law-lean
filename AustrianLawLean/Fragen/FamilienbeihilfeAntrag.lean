@@ -26,7 +26,7 @@ theorem frage_geburt_ohne_antrag :
   decide
 
 /-- **Frage:** Ihre Tochter hat vor zwei Jahren zu studieren begonnen, und Sie haben keine Familienbeihilfe beantragt. Bekommen Sie das Geld noch? **Antwort:** Ja, wenn Ihnen die Beihilfe in diesen Monaten zugestanden wäre. In Österreich zahlt das Finanzamt höchstens fünf Jahre zurück, gerechnet vom Beginn des Monats, in dem Sie den Antrag stellen. Ab dem zweiten Studienjahr brauchen Sie auch den Nachweis über 16 ECTS-Punkte. -/
-theorem frage_antrag_vergessen :
+theorem frage_familienbeihilfe_rueckwirkend :
     Familienbeihilfe.ersterBezugsmonat 100 76 = 76 ∧ Familienbeihilfe.ersterBezugsmonat 100 30 = 40 ∧ (Familienbeihilfe.anspruch ⟨20, false⟩ (some ⟨true, 0, false, true⟩)).besteht = true ∧ (Familienbeihilfe.anspruch ⟨20, false⟩ (some ⟨true, 0, false, false⟩)).besteht = false := by
   decide
 

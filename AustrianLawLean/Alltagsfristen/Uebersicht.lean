@@ -49,6 +49,8 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.FLAG.Lehrlingsfahrten
+import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -1120,6 +1122,15 @@ theorem arbeitszeit_hinweise :
     AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
+    für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. -/
+theorem fahrtgeld_hinweise :
+    FLAG.Schulfahrtbeihilfe.antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 6 30 ∧
+    FLAG.Lehrlingsfahrten.antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 12 31 ∧
+    FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2027 1 1)) true = true ∧
+    FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2026 12 31)) true = false := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
