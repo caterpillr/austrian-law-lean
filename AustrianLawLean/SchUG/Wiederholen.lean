@@ -141,7 +141,7 @@ structure Freiwillig where
   /-- Letzte Stufe einer Schulart, ausgenommen die 4. Klasse Volksschule und die letzte Stufe einer Sonderschule. -/
   letzteStufe : Bool
   schonFreiwilligWiederholt : Bool
-  /-- § 27 Abs 3: Die Höchstdauer wäre überschritten, oder der Schulbesuch endet nach § 33 Abs 2 lit f. -/
+  /-- § 27 Abs 3: Die Höchstdauer wäre überschritten, oder der Schulbesuch endet nach § 33 Abs 2 lit f (`Schuldauer.endetNachErsterStufe`, mit der Ausnahme des § 82a). -/
   nachAbs3Ausgeschlossen : Bool
   deriving DecidableEq, Repr
 

@@ -268,12 +268,16 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BRPG/Pruefung.lean"
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
       ],
+      "bekannt": [
+        "NOR40281998"
+      ],
+      "notiz": "Wiederholung der abschließenden Prüfung gerechnet in SchUG/AbschliessendePruefung, samt der ab 1. 9. 2027 geltenden Fassung des Abs 1 (NOR40281998); zu BRPG § 7 Abs 4 nur zitiert (ErläutRV 682 XXV. GP)",
       "historisch": [
         "NOR40169436"
-      ],
-      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (ErläutRV 682 XXV. GP), nicht modelliert"
+      ]
     },
     {
       "kurz": "SchUG",
@@ -887,6 +891,151 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Leistungsniveaus.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40281993",
+      "hash": "sha256:ee6c5695c8deb51f60d67e912eeeea61a71ec9567887625ca8749bdb4129639f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ],
+      "historisch": [
+        "NOR40196952"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40281995",
+      "hash": "sha256:9662bbfe6e7549eec048fc48a624e6d983708a1eb513a513c717cb0110916d5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40245007",
+      "hash": "sha256:aec6eae644d52723965a4ce82d646744ca5ce3c02089394c1753cdb0d4a0cce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40281997",
+      "hash": "sha256:c25e92454060d8baacf3b55f7db396cf43a21efa889e9b51e4c0896b53bddb5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ],
+      "bekannt": [
+        "NOR40282007"
+      ],
+      "notiz": "NOR40282007 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): Abs 6 verweist zusätzlich auf § 18 Abs 1 letzter Satz; ändert hier nichts."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40169437",
+      "hash": "sha256:42396f1110e38f0b1b460da6f322d6b7165a00d11da0fb79b53e748cddb5a000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40281994",
+      "hash": "sha256:15364ac7530324f0095f2e8ef10669e5864f15856094306b3b137c9ec8cd703b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ],
+      "historisch": [
+        "NOR40275516"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40275518",
+      "hash": "sha256:dc40bab24dde8634657566b4df1f8877010d9f75435c0e8327704bc4bfbc5dcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ],
+      "bekannt": [
+        "NOR40281996"
+      ],
+      "notiz": "NOR40281996 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur „einschließlich der zulässigen Hilfsmittel“ bei den Aufgabenstellungen ergänzt; hier nicht gerechnet."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40264630",
+      "hash": "sha256:141e16958fdc2617b62fa4d765a87d94f37c8da4b8ed6d5cb6495ecdf6c614a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40281999",
+      "hash": "sha256:886eb8217a21828b6b6d41c6a833f9987ec678fb5164ffb4aa182445584071f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Externistenpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40185164",
+      "hash": "sha256:c05595de93bd066fab7ac96f18835f22732af418d67c7a66f47c8b8ce89d05ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schuldauer.lean"
       ]
     }
   ],
@@ -3050,6 +3199,571 @@
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1999100142_20010905X02@2026-12-27",
+        "JWR_1999100142_20010905X03@2026-12-27",
+        "JWR_2004100219_20080423X01@2026-12-27",
+        "JWR_2009120205_20101215X01@2026-12-27",
+        "JWR_2009120205_20101215X03@2026-12-27",
+        "JWR_2009120205_20101215X05@2026-12-27",
+        "JWR_2010120077_20110330X01@2026-12-27",
+        "JWR_2010120077_20110330X02@2026-12-27",
+        "JWR_2017100020_20181129J01@2026-12-27"
+      ],
+      "norm": "SchUG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1999100142_20010905X02@2026-12-27",
+        "JWR_1999100142_20010905X03@2026-12-27",
+        "JWR_2004100219_20080423X01@2026-12-27",
+        "JWR_2009120205_20101215X01@2026-12-27",
+        "JWR_2009120205_20101215X03@2026-12-27",
+        "JWR_2009120205_20101215X05@2026-12-27",
+        "JWR_2010120077_20110330X01@2026-12-27",
+        "JWR_2010120077_20110330X02@2026-12-27",
+        "JWR_2017100020_20181129J01@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20170116_W128_2133202_1_00@2026-12-27",
+        "BVWGT_20170313_W213_2136852_1_00@2026-12-27",
+        "BVWGT_20170313_W224_2133392_1_00@2026-12-27",
+        "BVWGT_20190115_W224_2207230_1_00@2026-12-27",
+        "BVWGT_20190318_W203_2210685_1_00@2026-12-27",
+        "BVWGT_20190606_W224_2216370_1_00@2026-12-27",
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27",
+        "BVWGT_20221006_W203_2257713_1_00@2026-12-27",
+        "BVWGT_20230317_W227_2256437_2_00@2026-12-27",
+        "BVWGT_20231023_L524_2277192_1_00@2026-12-27",
+        "BVWGT_20231025_L524_2277352_1_00@2026-12-27",
+        "BVWGT_20240219_L524_2282446_1_00@2026-12-27",
+        "BVWGT_20240411_W129_2284656_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §34",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1986100151_19861020X01@2026-12-27",
+        "JWR_1986100151_19861020X02@2026-12-27",
+        "JWR_2001120030_20030425X01@2026-12-27",
+        "JWR_2001120030_20030425X02@2026-12-27",
+        "JWR_2004100219_20080423X01@2026-12-27"
+      ],
+      "norm": "SchUG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2001120030_20030425X01@2026-12-27",
+        "JWR_2001120030_20030425X02@2026-12-27",
+        "JWR_2004100219_20080423X01@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20180618_W129_2196372_1_00@2026-12-27",
+        "BVWGT_20190606_W224_2216370_1_00@2026-12-27",
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §35",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2000100198_20010514X04@2026-12-27"
+      ],
+      "norm": "SchUG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2000100198_20010514X04@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27",
+        "BVWGT_20221006_W203_2257713_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §36",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2009120205_20101215X01@2026-12-27",
+        "JWR_2009120205_20101215X02@2026-12-27",
+        "JWR_2009120205_20101215X04@2026-12-27",
+        "JWR_2009120205_20101215X05@2026-12-27"
+      ],
+      "norm": "SchUG §36a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2009120205_20101215X01@2026-12-27",
+        "JWR_2009120205_20101215X02@2026-12-27",
+        "JWR_2009120205_20101215X04@2026-12-27",
+        "JWR_2009120205_20101215X05@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §36a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20140812_W224_2010445_1_00@2026-12-27",
+        "BVWGT_20170705_W203_2153466_2_00@2026-12-27",
+        "BVWGT_20180822_W129_2198590_1_00@2026-12-27",
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27",
+        "BVWGT_20221006_W203_2257713_1_00@2026-12-27",
+        "BVWGT_20230317_W227_2256437_2_00@2026-12-27"
+      ],
+      "norm": "SchUG §36a",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2017100020_20181129J01@2026-12-27",
+        "JWR_2017100020_20181129J02@2026-12-27",
+        "JWR_2017100020_20181129J03@2026-12-27"
+      ],
+      "norm": "SchUG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2017100020_20181129J01@2026-12-27",
+        "JWR_2017100020_20181129J02@2026-12-27",
+        "JWR_2017100020_20181129J03@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20170116_W128_2133202_1_00@2026-12-27",
+        "BVWGT_20190606_W224_2216370_1_00@2026-12-27",
+        "BVWGT_20200428_W254_2229188_1_00@2026-12-27",
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27",
+        "BVWGT_20221006_W203_2257713_1_00@2026-12-27",
+        "BVWGT_20231025_L524_2277352_1_00@2026-12-27",
+        "BVWGT_20240411_W129_2284656_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §37",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982100012_19820426X01@2026-12-27",
+        "JWR_1988100062_19880627X01@2026-12-27",
+        "JWR_2001100071_20041122X01@2026-12-27",
+        "JWR_2001100071_20041122X02@2026-12-27",
+        "JWR_2001100071_20041122X03@2026-12-27",
+        "JWR_2005100096_20060403X02@2026-12-27",
+        "JWR_2016100106_20161221L01@2026-12-27",
+        "JWR_2016100106_20161221L03@2026-12-27",
+        "JWR_2017100020_20181129J01@2026-12-27"
+      ],
+      "norm": "SchUG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1988100062_19880627X01@2026-12-27",
+        "JWR_2001100071_20041122X01@2026-12-27",
+        "JWR_2001100071_20041122X02@2026-12-27",
+        "JWR_2001100071_20041122X03@2026-12-27",
+        "JWR_2005100096_20060403X02@2026-12-27",
+        "JWR_2016100106_20161221L01@2026-12-27",
+        "JWR_2016100106_20161221L03@2026-12-27",
+        "JWR_2017100020_20181129J01@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20141201_W227_2011320_1_00@2026-12-27",
+        "BVWGT_20141202_W227_2010445_2_00@2026-12-27",
+        "BVWGT_20160727_W136_2119344_1_00@2026-12-27",
+        "BVWGT_20160908_W203_2132862_1_00@2026-12-27",
+        "BVWGT_20161024_W128_2134464_1_00@2026-12-27",
+        "BVWGT_20170116_W128_2133202_1_00@2026-12-27",
+        "BVWGT_20170313_W224_2133392_1_00@2026-12-27",
+        "BVWGT_20170724_W128_2152374_1_00@2026-12-27",
+        "BVWGT_20170914_W203_2165603_1_00@2026-12-27",
+        "BVWGT_20180618_W129_2196372_1_00@2026-12-27",
+        "BVWGT_20181220_W128_2204164_1_00@2026-12-27",
+        "BVWGT_20190109_W203_2203899_1_00@2026-12-27",
+        "BVWGT_20190115_W224_2207230_1_00@2026-12-27",
+        "BVWGT_20190318_W203_2210685_1_00@2026-12-27",
+        "BVWGT_20190606_W224_2216370_1_00@2026-12-27",
+        "BVWGT_20191025_W227_2222520_1_00@2026-12-27",
+        "BVWGT_20200428_W254_2229188_1_00@2026-12-27",
+        "BVWGT_20201117_W203_2234517_1_00@2026-12-27",
+        "BVWGT_20211206_W227_2244933_1_00@2026-12-27",
+        "BVWGT_20220425_W129_2243117_1_00@2026-12-27",
+        "BVWGT_20221006_W227_2257914_1_00@2026-12-27",
+        "BVWGT_20221013_W203_2259149_1_00@2026-12-27",
+        "BVWGT_20221017_W227_2259512_1_00@2026-12-27",
+        "BVWGT_20231023_L524_2277192_1_00@2026-12-27",
+        "BVWGT_20231025_L524_2277352_1_00@2026-12-27",
+        "BVWGT_20231212_W203_2278496_1_00@2026-12-27",
+        "BVWGT_20240219_L524_2282446_1_00@2026-12-27",
+        "BVWGT_20240229_G303_2278448_1_00@2026-12-27",
+        "BVWGT_20240411_W129_2284656_1_00@2026-12-27",
+        "BVWGT_20240909_W111_2296598_2_00@2026-12-27"
+      ],
+      "norm": "SchUG §38",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982100012_19820426X02@2026-12-27",
+        "JWR_2000100198_20010514X11@2026-12-27"
+      ],
+      "norm": "SchUG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2000100198_20010514X11@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20161024_W128_2134464_1_00@2026-12-27",
+        "BVWGT_20181221_W128_2211065_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §39",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2016100106_20161221L03@2026-12-27"
+      ],
+      "norm": "SchUG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2016100106_20161221L03@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20160726_W227_2129884_1_00@2026-12-27",
+        "BVWGT_20161024_W128_2134464_1_00@2026-12-27",
+        "BVWGT_20190910_W208_2221005_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §40",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1992100071_19920930X01@2026-12-27"
+      ],
+      "norm": "SchUG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1992100071_19920930X01@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AbschliessendePruefung.lean",
+        "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1997100060_19970428X01@2026-12-27",
+        "JWR_1997100060_19970428X02@2026-12-27",
+        "JWR_1997100060_19970428X03@2026-12-27",
+        "JWR_1999100142_20010905X01@2026-12-27",
+        "JWR_1999100142_20010905X02@2026-12-27",
+        "JWR_1999100238_20020218X01@2026-12-27",
+        "JWR_1999100238_20020218X02@2026-12-27",
+        "JWR_1999100238_20020218X03@2026-12-27",
+        "JWR_2000100187_20010425X03@2026-12-27",
+        "JWR_2000100198_20010514X01@2026-12-27",
+        "JWR_2000100198_20010514X04@2026-12-27",
+        "JWR_2000100198_20010514X05@2026-12-27",
+        "JWR_2000100198_20010514X06@2026-12-27",
+        "JWR_2000100198_20010514X08@2026-12-27",
+        "JWR_2000100198_20010514X09@2026-12-27",
+        "JWR_2000100198_20010514X10@2026-12-27",
+        "JWR_2000100198_20010514X11@2026-12-27",
+        "JWR_2000100198_20010514X12@2026-12-27",
+        "JWR_2000100198_20010514X13@2026-12-27",
+        "JWR_2000100198_20010514X14@2026-12-27",
+        "JWR_2010100040_20100426X01@2026-12-27",
+        "JWR_2010100040_20100426X02@2026-12-27",
+        "JWR_2012100154_20140327X01@2026-12-27",
+        "JWR_2020100007_20200529J01@2026-12-27",
+        "JWR_2020100007_20200529J02@2026-12-27",
+        "JWR_2022100029_20231121J01@2026-12-27",
+        "JWR_2022100029_20231121J02@2026-12-27",
+        "JWR_2022100029_20231121J03@2026-12-27",
+        "JWR_2022100029_20231121J04@2026-12-27",
+        "JWR_2023100003_20260703L01@2026-12-27",
+        "JWR_2023100017_20260213J02@2026-12-27",
+        "JWR_2026100014_20260123L01@2026-12-27"
+      ],
+      "norm": "SchUG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Externistenpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1997100060_19970428X01@2026-12-27",
+        "JWR_1997100060_19970428X02@2026-12-27",
+        "JWR_1997100060_19970428X03@2026-12-27",
+        "JWR_1999100142_20010905X01@2026-12-27",
+        "JWR_1999100142_20010905X02@2026-12-27",
+        "JWR_1999100238_20020218X01@2026-12-27",
+        "JWR_1999100238_20020218X02@2026-12-27",
+        "JWR_1999100238_20020218X03@2026-12-27",
+        "JWR_2000100187_20010425X03@2026-12-27",
+        "JWR_2000100198_20010514X01@2026-12-27",
+        "JWR_2000100198_20010514X04@2026-12-27",
+        "JWR_2000100198_20010514X05@2026-12-27",
+        "JWR_2000100198_20010514X06@2026-12-27",
+        "JWR_2000100198_20010514X08@2026-12-27",
+        "JWR_2000100198_20010514X09@2026-12-27",
+        "JWR_2000100198_20010514X10@2026-12-27",
+        "JWR_2000100198_20010514X11@2026-12-27",
+        "JWR_2000100198_20010514X12@2026-12-27",
+        "JWR_2000100198_20010514X13@2026-12-27",
+        "JWR_2000100198_20010514X14@2026-12-27",
+        "JWR_2010100040_20100426X01@2026-12-27",
+        "JWR_2010100040_20100426X02@2026-12-27",
+        "JWR_2012100154_20140327X01@2026-12-27",
+        "JWR_2020100007_20200529J01@2026-12-27",
+        "JWR_2020100007_20200529J02@2026-12-27",
+        "JWR_2022100029_20231121J01@2026-12-27",
+        "JWR_2022100029_20231121J02@2026-12-27",
+        "JWR_2022100029_20231121J03@2026-12-27",
+        "JWR_2022100029_20231121J04@2026-12-27",
+        "JWR_2023100003_20260703L01@2026-12-27",
+        "JWR_2023100017_20260213J02@2026-12-27",
+        "JWR_2026100014_20260123L01@2026-12-27"
+      ],
+      "norm": "SchUG 1986 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Externistenpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20171114_W203_2173308_1_00@2026-12-27",
+        "BVWGT_20171215_W203_2179095_1_00@2026-12-27",
+        "BVWGT_20171221_W224_2179096_1_00@2026-12-27",
+        "BVWGT_20180910_W128_2202038_1_00@2026-12-27",
+        "BVWGT_20180913_W203_2201391_1_00@2026-12-27",
+        "BVWGT_20181018_W128_2207547_1_00@2026-12-27",
+        "BVWGT_20181030_W203_2207670_1_00@2026-12-27",
+        "BVWGT_20190910_W227_2222940_1_00@2026-12-27",
+        "BVWGT_20200213_W129_2228354_1_00@2026-12-27",
+        "BVWGT_20200428_W254_2229188_1_00@2026-12-27",
+        "BVWGT_20200903_W227_2234510_1_00@2026-12-27",
+        "BVWGT_20201015_W224_2236029_1_00@2026-12-27",
+        "BVWGT_20201016_W227_2236033_1_00@2026-12-27",
+        "BVWGT_20201028_W203_2236211_1_00@2026-12-27",
+        "BVWGT_20201028_W224_2236212_1_00@2026-12-27",
+        "BVWGT_20210826_W129_2245576_1_00@2026-12-27",
+        "BVWGT_20210826_W203_2245220_1_00@2026-12-27",
+        "BVWGT_20210910_W203_2246182_1_00@2026-12-27",
+        "BVWGT_20210928_W128_2246620_1_00@2026-12-27",
+        "BVWGT_20211013_W129_2246840_1_00@2026-12-27",
+        "BVWGT_20211028_W203_2247478_1_00@2026-12-27",
+        "BVWGT_20211102_W128_2247507_1_00@2026-12-27",
+        "BVWGT_20211115_W129_2247996_1_00@2026-12-27",
+        "BVWGT_20211122_W128_2248312_1_00@2026-12-27",
+        "BVWGT_20211124_W129_2248226_1_00@2026-12-27",
+        "BVWGT_20211202_W203_2248534_1_00@2026-12-27",
+        "BVWGT_20211207_W129_2248226_2_00@2026-12-27",
+        "BVWGT_20211210_W227_2246784_1_00@2026-12-27",
+        "BVWGT_20211216_W128_2248803_1_00@2026-12-27",
+        "BVWGT_20220113_W128_2247507_2_00@2026-12-27",
+        "BVWGT_20220117_W129_2249073_1_00@2026-12-27",
+        "BVWGT_20220225_W227_2249076_1_00@2026-12-27",
+        "BVWGT_20220422_W254_2247904_1_00@2026-12-27",
+        "BVWGT_20220615_W254_2247904_1_00@2026-12-27",
+        "BVWGT_20220802_W128_2257387_1_00@2026-12-27",
+        "BVWGT_20220912_W129_2258165_1_00@2026-12-27",
+        "BVWGT_20220915_W128_2258164_1_00@2026-12-27",
+        "BVWGT_20220928_W129_2259861_1_00@2026-12-27",
+        "BVWGT_20221004_W128_2259644_1_00@2026-12-27",
+        "BVWGT_20221006_W203_2258556_1_00@2026-12-27",
+        "BVWGT_20221010_W254_2258621_1_00@2026-12-27",
+        "BVWGT_20221011_W254_2258550_1_00@2026-12-27",
+        "BVWGT_20221014_W227_2259864_1_00@2026-12-27",
+        "BVWGT_20221014_W254_2258580_1_00@2026-12-27",
+        "BVWGT_20221018_W129_2260137_1_00@2026-12-27",
+        "BVWGT_20221019_W254_2258823_1_00@2026-12-27",
+        "BVWGT_20221021_W128_2259364_1_00@2026-12-27",
+        "BVWGT_20221021_W254_2258752_1_00@2026-12-27",
+        "BVWGT_20221027_W128_2260910_1_00@2026-12-27",
+        "BVWGT_20221027_W203_2258225_1_00@2026-12-27",
+        "BVWGT_20221102_W203_2259901_1_00@2026-12-27",
+        "BVWGT_20221118_W129_2262128_1_00@2026-12-27",
+        "BVWGT_20221124_W227_2258579_1_00@2026-12-27",
+        "BVWGT_20221124_W227_2258620_1_00@2026-12-27",
+        "BVWGT_20221130_W227_2258497_1_00@2026-12-27",
+        "BVWGT_20221213_W128_2258622_1_00@2026-12-27",
+        "BVWGT_20221213_W227_2259490_1_00@2026-12-27",
+        "BVWGT_20221219_W129_2258759_1_00@2026-12-27",
+        "BVWGT_20221230_W129_2260513_1_00@2026-12-27",
+        "BVWGT_20230110_W128_2262177_1_00@2026-12-27",
+        "BVWGT_20230111_W203_2259862_1_00@2026-12-27",
+        "BVWGT_20230119_W203_2261548_1_00@2026-12-27",
+        "BVWGT_20230124_W128_2261123_1_00@2026-12-27",
+        "BVWGT_20230201_W203_2259499_1_00@2026-12-27",
+        "BVWGT_20230203_W227_2261121_1_00@2026-12-27",
+        "BVWGT_20230206_W128_2261123_1_00@2026-12-27",
+        "BVWGT_20230301_W203_2262134_1_00@2026-12-27",
+        "BVWGT_20230512_G310_2270911_1_00@2026-12-27",
+        "BVWGT_20230825_L523_2276594_1_00@2026-12-27",
+        "BVWGT_20230829_W111_2276297_1_00@2026-12-27",
+        "BVWGT_20230831_L511_2276150_1_00@2026-12-27",
+        "BVWGT_20230901_L524_2276881_1_00@2026-12-27",
+        "BVWGT_20230906_G303_2276685_1_00@2026-12-27",
+        "BVWGT_20230921_W129_2276616_1_00@2026-12-27",
+        "BVWGT_20231002_W128_2276357_1_00@2026-12-27",
+        "BVWGT_20231010_W129_2278365_1_00@2026-12-27",
+        "BVWGT_20231031_G301_2279191_1_00@2026-12-27",
+        "BVWGT_20231113_G313_2277365_1_00@2026-12-27",
+        "BVWGT_20240202_W227_2276801_2_00@2026-12-27",
+        "BVWGT_20240205_W227_2276801_1_00@2026-12-27",
+        "BVWGT_20240207_G301_2284346_1_00@2026-12-27",
+        "BVWGT_20240208_W129_2259861_1_00@2026-12-27",
+        "BVWGT_20240404_L524_2276881_1_00@2026-12-27",
+        "BVWGT_20240529_W203_2290921_1_00@2026-12-27",
+        "BVWGT_20240819_L524_2296102_1_00@2026-12-27",
+        "BVWGT_20240904_L506_2297628_1_00@2026-12-27",
+        "BVWGT_20240905_G303_2297744_1_00@2026-12-27",
+        "BVWGT_20240906_L511_2297448_1_00@2026-12-27",
+        "BVWGT_20240916_I415_2297895_1_00@2026-12-27",
+        "BVWGT_20240924_W128_2299074_1_00@2026-12-27",
+        "BVWGT_20241111_G301_2297005_2_00@2026-12-27",
+        "BVWGT_20241112_G301_2302021_1_00@2026-12-27",
+        "BVWGT_20241211_W129_2302353_1_00@2026-12-27",
+        "BVWGT_20250910_W203_2318709_1_00@2026-12-27",
+        "BVWGT_20250916_W227_2318053_1_00@2026-12-27",
+        "BVWGT_20251020_W129_2317955_1_00@2026-12-27",
+        "BVWGT_20251119_W277_2322310_1_00@2026-12-27",
+        "BVWGT_20260422_W129_2328569_1_00@2026-12-27",
+        "BVWGT_20260915_W227_2348799_1_00@2026-12-27",
+        "BVWGT_20260928_W129_2349766_1_00@2026-12-27"
+      ],
+      "norm": "SchUG §42",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Externistenpruefung.lean"
       ]
     }
   ]
