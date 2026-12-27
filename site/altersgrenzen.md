@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (27)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (46)](#15-bis-17-jahre) · [18 (40)](#18-jahre) · [19 bis 28 (29)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (27)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (46)](#15-bis-17-jahre) · [18 (41)](#18-jahre) · [19 bis 28 (29)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -143,6 +143,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Verkehr | Motorrad-Führerschein der Klasse A2. | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |
 | 18 | Verkehr | Nach dem Umzug nach Österreich sechs Monate lang mit einem Führerschein aus einem Nicht-EWR-Staat fahren (Klasse A1: ab 16). Für Vertriebene aus der Ukraine mit vorübergehendem Schutz und Inhaber einer Legitimationskarte endet das nicht nach sechs Monaten. | am Geburtstag | [§ 23 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277411/NOR40277411.html) · [Modell](AustrianLawLean/FSG/AuslaendischerFuehrerschein23.lean) |
 | 18 | Verkehr | Führerschein für kleinere Lkw (Klasse C1). | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |
+| 18 | Verkehr | Feuerwehrführerschein, wenn Sie Mitglied einer Freiwilligen Feuerwehr sind und Dienstpass, Ausbildung und Eignung haben. | am Geburtstag | [§ 32a Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277352/NOR40277352.html) · [Modell](AustrianLawLean/FSG/AndereDokumente32.lean) |
 | 18 | Freizeit | Sie dürfen in die Spielbank. | am Geburtstag | [§ 25 Glücksspielgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250726/NOR40250726.html) · [Modell](AustrianLawLean/GSpG/Spielbank.lean) |
 | 18 | Gesundheit und Körper | Tabak und Nikotin dürfen Ihnen verkauft werden, und Sie dürfen rauchen und vapen. | am Geburtstag | [§ 2b Tabakgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279792/NOR40279792.html), [Jugendschutz](#jugendschutz-alkohol-und-tabak) · [Modell](AustrianLawLean/TNRSG/Jugendliche.lean) |
 | 18 | Freizeit | Das Waffenverbot für Jugendliche endet; für manche Waffen braucht es weiterhin eine Bewilligung. | am Geburtstag | [§ 11 Waffengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271899/NOR40271899.html) · [Modell](AustrianLawLean/WaffG/Dokumente.lean) |

@@ -131,6 +131,7 @@ SOLL = [
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
     ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "d809571aeb"),
     ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8df332be00"),
+    ("feuerwehrFuehrerschein", "§ 32a Führerscheingesetz", "NOR40277352", "FSG/AndereDokumente32", "7049da5024"),
     ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "cee48b72fe"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "d2eabdc85f"),
     ("schusswaffe", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Dokumente", "55bfda516f"),
@@ -219,7 +220,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "93c05cd92c1e4b0e"
+REST = "9882937010946bb7"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
