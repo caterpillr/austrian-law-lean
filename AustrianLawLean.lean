@@ -906,10 +906,12 @@ import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
+import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Grund
 import AustrianLawLean.BgldJagdG.Jagdgebiet
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJagdG.Pacht
+import AustrianLawLean.BgldJagdG.Verbote
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
@@ -2172,6 +2174,7 @@ import AustrianLawLean.Fragen.InsolvenzWirkungen
 import AustrianLawLean.Fragen.Integration
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
+import AustrianLawLean.Fragen.JagdAbschussNoeOoeBgldVbg
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
@@ -3862,8 +3865,10 @@ import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.NOeHHG.Nachweise
+import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.NOeJagdG.Grund
 import AustrianLawLean.NOeJagdG.Jagdkarte
+import AustrianLawLean.NOeJagdG.Verbote
 import AustrianLawLean.NOeJagdG.Wild
 import AustrianLawLean.NOeJG.Querschnitt
 import AustrianLawLean.NOeKGG.Anschluss
@@ -3969,8 +3974,10 @@ import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
+import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
+import AustrianLawLean.OoeJagdG.Verbote
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
@@ -5468,6 +5475,7 @@ import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Mitglieder
 import AustrianLawLean.VbgFwG.Pflichten
 import AustrianLawLean.VbgGWG.Wahlrecht
+import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Grund
 import AustrianLawLean.VbgJagdG.Jagdgebiet
 import AustrianLawLean.VbgJagdG.Jagdkarte
