@@ -85,6 +85,10 @@ im Modell, keine Rechtsauskunft.
 
 - **Die Abfertigung neu kommt nicht am letzten Arbeitstag.** Fällig ist sie am Ende des zweitfolgenden Monats, nachdem man sie bei der Vorsorgekasse verlangt hat, frühestens gezählt ab dem Jobende. Dann folgen fünf Bankarbeitstage.
 
+- **Die Krankenkasse zahlt in die Vorsorgekasse, auch wenn der Arbeitgeber nicht zahlt.** Sie überweist den Beitrag aus der gemeldeten Beitragsgrundlage zur Gänze (§ 27 Abs 8 BMSVG, für Zeiträume ab 2019). Für nicht gemeldete Beiträge der letzten zwei Jahre kann bei Insolvenz des Arbeitgebers der Insolvenz-Entgelt-Fonds einspringen.
+
+- **Die Strafdrohung nennt nicht jede Anlagegrenze.** § 44 Z 5 BMSVG bestraft Verstöße gegen die zulässigen Anlagearten (§ 30 Abs 2), die Höchstsätze stehen in Abs 3. Deren Überschreitung nennt § 44 nicht; § 43 sieht dafür Zinsen vor, außer bei Aufsichtsmaßnahmen oder Überschuldung der Kasse.
+
 - **Nicht immer bekommt man mindestens das Eingezahlte.** Die Mindestsumme gilt bei Auszahlung, Übertragung, Überweisung, Pension und Tod. Sie gilt nicht, solange man nur weiter veranlagen lässt.
 
 - **Beim Sonderwochengeld fehlt ein Halbsatz.** Die Beiträge sind geregelt. Die Ausnahme für fortgezahlte Sonderzahlungen nennt aber weiter nur den Wochengeldbezug.
@@ -1102,6 +1106,10 @@ im Modell, keine Rechtsauskunft.
 - **Selbstbelastung schützt nur Unterlagen und Auskünfte.** Wer sich als Veranstalter in Tirol bei einer Kontrolle selbst der Strafverfolgung aussetzen würde und das glaubhaft macht, darf Einsicht, Kopien und Auskünfte verweigern, muss die Organe aber dulden und Sitzplätze bereitstellen.
 - **Kindergarten in Kärnten.** Das Land ersetzt dem Träger die Elternbeiträge. Unter 20 Wochenstunden gibt es nur die Hälfte. Ebenso halb ist der Monat, wenn ein Kind nach dem 15. angemeldet oder vor dem 15. abgemeldet wird.
 - **Grundverkehr: wer kaufen darf und wie die zweite Versteigerung endet.** Im Burgenland wird der erste Zuschlag ohne Bieter (wenn die erste meistbietende Person ihren Antrag rechtzeitig gestellt hat) nur auf Antrag wirksam, in den drei anderen Ländern nennt das Gesetz keinen Antrag; Kärnten lässt für den künftigen Landwirt Tätigkeit oder Ausbildung genügen, Niederösterreich verlangt beides.
+- **Vorarlberger Straßengesetz: Geld auch bei unzumutbaren Vorkehrungen.** Ist nach einem Straßenbau ein Grundstück nicht mehr zweckmäßig zu bewirtschaften und fehlen Vorkehrungen, ist zu entschädigen, auch wenn diese nicht zumutbar waren. Sie müssen den Anspruch innerhalb von zwei Jahren ab Kenntnis vom Schaden geltend machen.
+- **Tirol, Gemeindedienst: „kann“ heißt nicht nach Belieben.** Die Jubiläumszuwendung „kann“ gewährt werden. Der OGH (8 ObA 67/12d) lässt eine Verweigerung zum 35. Dienstjubiläum grundsätzlich nur zu, wenn jemand der Belohnung unwürdig ist.
+- **Tirol, Gemeindedienst: Ein Überstundenparagraf verweist auf sich selbst.** Beim Umnummerieren 2022 wurden in einem Absatz die Verweise nicht nachgezogen. Gemeint sind die Absätze davor ([Fehlerseite](fehler/tir-gvbg-29-abs-9-verweis-abs-8.html)).
+- **Oberösterreich, Vertragsdienst beim Land: Zwei Regeln zur Kündigung passen nicht ganz zusammen.** § 53 Abs 4 erlaubt vereinbarte Kündigungsgründe auch für Verträge über eine bestimmte Arbeit. § 51 Abs 1 Z 7 nennt für die Kündigung aber nur die Dauer über sechs Monate und die Vertretung.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).

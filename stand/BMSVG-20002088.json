@@ -374,6 +374,318 @@
       "dateien": [
         "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
       ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40263087",
+      "hash": "sha256:791b53a3cd354b7fe310911ac34c37ce4f78672d71aadd0b6a915657cf784bfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Kontonachricht25.lean"
+      ],
+      "historisch": [
+        "NOR40036159",
+        "NOR40094108"
+      ],
+      "notiz": "NOR40036159 (bis Ende 2007) und NOR40094108 (2008 bis 2018) sind Vorfassungen, im Modul Kontonachricht25 als solche zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40210213",
+      "hash": "sha256:08ea1b044bd604b24e01c1daf417016aa39657208457dbff703e6cff894f93c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Kontonachricht25.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40227696",
+      "hash": "sha256:dffebb51a51d80c3da2b26bec8787103d2570baff5261a73f7a7ce9c72e3f2ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Kontonachricht25.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40210212",
+      "hash": "sha256:fe10563dc55869b88e0a36e79669346b9398d687b5f5e8defc4d9160a0ff337a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Kassenkosten26.lean"
+      ],
+      "bekannt": [
+        "NOR40280901"
+      ],
+      "notiz": "NOR40280901 (ab 2028-01-01, BGBl. I Nr. 88/2026): Sätze nach Abs 1 und Abs 3 Z 2 neu, im Modul Kassenkosten26 gerechnet"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40210214",
+      "hash": "sha256:2f4ff124ce33a27410dcf8f5e0aa353afe2c5705e77696e4bbee7b76584dc7f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenZuweisung27a.lean"
+      ],
+      "historisch": [
+        "NOR40094111"
+      ],
+      "notiz": "NOR40094111 ist die Fassung bis Ende 2016 mit Abs 7"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40263101",
+      "hash": "sha256:807b8c9cd6e7bbd459969c5c4f1038f16a30b30957b805329d64ff2a5e9b1792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40094112",
+      "hash": "sha256:d696c6018e0e97ec7ee5054af57b933335c8d6ee4df494b491e98dafde4235d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40263088",
+      "hash": "sha256:bad2f7e91136538dab2b5db325965762aeafbd7f3812879d91903a723cd76c39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40263089",
+      "hash": "sha256:d5a6382609da39c0da04b0439829083b717c005ff16c4f1e738951f4a5956661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40263090",
+      "hash": "sha256:cabd0927c5fb48b55ce990641ddd526e7096ab01b2b6830538e19039b6d3be9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40114707",
+      "hash": "sha256:03c5496da9eb57dc360ae211bcb1f2398ab7abd017957e2789d24f839e612df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40263091",
+      "hash": "sha256:6481f4bd42b9baf5658bec1cb81e7307366bc39e599489a33a0508737c0cf26e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40064754",
+      "hash": "sha256:bedaedc3dd603309f7d8a3cd90efb21099c67d50015001e8315da1fce3e0d075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "NOR40185911",
+      "hash": "sha256:ad0e84bfd712f56bc7a3ae085d73a51d1b59b4211e6ab2cdc9a833b09088bb2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40094125",
+      "hash": "sha256:48c89b860cd14f8603b05434113d2880b6465d543c0b86bc57de19c43026f7af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40263092",
+      "hash": "sha256:5ca6ad02a1b05d15377203c66b1bfa80b14847ec4e01817b9fd3f28f0e94e52e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40094115",
+      "hash": "sha256:fb75f6a62fa06d2033a6a2b0bc24eec2a6ba723d9a95d1c0d70eaa4e28ae0e48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40094117",
+      "hash": "sha256:4499370845e5abde2a13872902cdd515fc3f0dc201e5b1f93321916f422233c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40094118",
+      "hash": "sha256:2733dc649b47f62aed5fa6263de1230b9d184a89f390eeb4024cbea5a6c29a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40118812",
+      "hash": "sha256:23a62712b10f19af0c3e7ec941f4cad86179df7bd72f1d87da7019426b2a1fe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40118813",
+      "hash": "sha256:c8adea25a65ed8a2311b37575adf9e018295897634330af4dedcc072075d1f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40033054",
+      "hash": "sha256:d5a99d884be73402d8e24d71fcba5784cbb521c95b9d448b9eba5219c8606cad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40162575",
+      "hash": "sha256:9d517a424816e3a62b86c3041757fe96149d9e89bdfd5e12ad8b72a147a9c8df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
     }
   ]
 }

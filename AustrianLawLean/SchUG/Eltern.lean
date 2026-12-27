@@ -129,6 +129,7 @@ theorem elternvertreter_konferenz :
 /-- **Klassenelternberatung:** in der 1. Klasse immer, später, wenn es die Eltern eines Drittels verlangen. An der Berufsschule nur auf Verlangen. -/
 theorem klassenelternberatung_beispiele :
     klassenelternberatungPflicht false true 24 0 = true ∧ klassenelternberatungPflicht false false 24 8 = true ∧ klassenelternberatungPflicht false false 24 7 = false ∧
-    klassenelternberatungPflicht true true 24 0 = false ∧ klassenelternberatungPflicht true false 24 8 = true ∧ klassenelternberatungPflicht false false 0 0 = false := by decide
+    klassenelternberatungPflicht true true 24 0 = false ∧ klassenelternberatungPflicht true false 24 8 = true ∧ klassenelternberatungPflicht false false 0 0 = false ∧
+    klassenelternberatungPflicht false false 3 1 = true := by decide
 
 end AustrianLawLean.SchUG.Eltern

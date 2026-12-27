@@ -220,7 +220,8 @@ theorem stichwahl_offen :
 
 /-- **Abwahl in einer Klasse mit 24:** Acht müssen sie beantragen, 13 dafür stimmen. Wer nicht abstimmt, zählt wie ein Nein. -/
 theorem abwahl_beispiele :
-    abgewaehlt 24 8 13 = true ∧ abgewaehlt 24 7 13 = false ∧ abgewaehlt 24 8 12 = false := by decide
+    abgewaehlt 24 8 13 = true ∧ abgewaehlt 24 7 13 = false ∧ abgewaehlt 24 8 12 = false ∧
+    abgewaehlt 3 1 2 = true ∧ abgewaehlt 0 0 1 = false := by decide
 
 /-- **Klassensprecher weg:** Neuwahl, auch wenn es einen Stellvertreter gibt. Beim Schulsprecher rückt der Stellvertreter nach. -/
 theorem klassensprecher_neuwahl : neuwahl true true = true ∧ neuwahl false true = false ∧ neuwahl false false = true := by decide

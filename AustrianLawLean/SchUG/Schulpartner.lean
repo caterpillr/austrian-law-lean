@@ -365,7 +365,7 @@ theorem gremien_je_schulart :
 /-- **Eltern im SGA:** immer drei, an der Berufsschule nur, wenn es die Eltern von 20 Prozent der Schüler oder der Elternverein verlangen. -/
 theorem eltern_im_sga :
     elternImSga false 400 0 false = 3 ∧ elternImSga true 400 0 false = 0 ∧ elternImSga true 400 79 false = 0 ∧ elternImSga true 400 80 false = 3 ∧
-    elternImSga true 400 0 true = 3 := by decide
+    elternImSga true 400 0 true = 3 ∧ elternImSga true 1 1 false = 3 ∧ elternImSga true 0 0 false = 0 := by decide
 
 /-- **Skikurs und Hausordnung:** Über den Skikurs einer Klasse entscheidet das Klassenforum, über die Hausordnung immer das Schulforum. -/
 theorem forum_beispiele :
@@ -382,7 +382,8 @@ theorem immer_schulforum :
 /-- **Ein Drittel genügt:** In einer Klasse mit 25 Kindern müssen die Eltern von neun Kindern die Sitzung verlangen und sagen, worum es geht. -/
 theorem ein_drittel_verlangt :
     einzuberufen .klassenforum 25 9 true = true ∧ einzuberufen .klassenforum 25 8 true = false ∧ einzuberufen .klassenforum 25 9 false = false ∧
-    einzuberufen .lehrerkonferenz 30 10 false = true ∧ einzuberufen .sga 9 3 true = true ∧ einzuberufen .sga 0 0 true = false := by decide
+    einzuberufen .lehrerkonferenz 30 10 false = true ∧ einzuberufen .sga 9 3 true = true ∧ einzuberufen .sga 0 0 true = false ∧
+    einzuberufen .klassenforum 3 1 true = true := by decide
 
 /-- **Eine Woche:** Verlangen die Eltern das Klassenforum am Mittwoch, 13. Jänner 2027, muss die Einladung bis Mittwoch, 20. Jänner, hinaus. Endet die Woche am Sonntag, 24. Jänner, ist offen, ob der Montag noch zählt. -/
 theorem einberufung_eine_woche :
@@ -435,6 +436,7 @@ theorem schulforum_und_konferenz :
     beschlussfaehig .schulforum [⟨4, 4⟩, ⟨2, 0⟩] false true 0 = true ∧ beschlussfaehig .schulforum [⟨4, 3⟩, ⟨4, 2⟩] false true 0 = false ∧
     zweiteSitzungBeschlussfaehig .schulforum [⟨4, 1⟩, ⟨4, 1⟩] false true 30 = true ∧ zweiteSitzungBeschlussfaehig .schulforum [⟨4, 2⟩, ⟨4, 0⟩] false true 30 = false ∧
     beschlussfaehig .lehrerkonferenz [⟨30, 20⟩] false false 0 = true ∧ beschlussfaehig .lehrerkonferenz [⟨30, 19⟩] false false 0 = false ∧
+    beschlussfaehig .lehrerkonferenz [⟨20, 20⟩, ⟨5, 0⟩] false false 0 = true ∧
     zweiteSitzungBeschlussfaehig .lehrerkonferenz [⟨30, 19⟩] false true 30 = false := by decide
 
 /-- Was in der ersten Sitzung genügt, genügt auch in der zweiten. -/

@@ -76,8 +76,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/KtnStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/KtnStrG/Schutz.lean"
       ]
     },
     {
@@ -121,8 +122,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/KtnStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/KtnStrG/Schutz.lean"
       ]
     },
     {
@@ -185,8 +187,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Strafen.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/Fragen/Strassen.lean",
+        "AustrianLawLean/KtnStrG/Schutz.lean",
+        "AustrianLawLean/KtnStrG/Strafen.lean"
       ]
     },
     {
@@ -201,6 +204,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KtnStrG/Pflichten.lean",
+        "AustrianLawLean/KtnStrG/Rechte.lean",
         "AustrianLawLean/LandesAbg/Uebersicht.lean"
       ],
       "notiz": "Straßenbeitrag"
@@ -216,7 +220,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Pflichten.lean"
+        "AustrianLawLean/KtnStrG/Pflichten.lean",
+        "AustrianLawLean/KtnStrG/Schutz.lean"
       ]
     },
     {
@@ -230,7 +235,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Pflichten.lean"
+        "AustrianLawLean/KtnStrG/Pflichten.lean",
+        "AustrianLawLean/KtnStrG/Schutz.lean"
       ]
     },
     {
@@ -258,7 +264,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Pflichten.lean"
+        "AustrianLawLean/KtnStrG/Pflichten.lean",
+        "AustrianLawLean/KtnStrG/Schutz.lean"
       ]
     },
     {
@@ -272,7 +279,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+        "AustrianLawLean/KtnStrG/Benuetzung.lean",
+        "AustrianLawLean/KtnStrG/Rechte.lean"
       ]
     },
     {
@@ -300,7 +308,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+        "AustrianLawLean/KtnStrG/Benuetzung.lean",
+        "AustrianLawLean/KtnStrG/Rechte.lean"
       ]
     },
     {
@@ -314,7 +323,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+        "AustrianLawLean/KtnStrG/Benuetzung.lean",
+        "AustrianLawLean/KtnStrG/Rechte.lean"
       ]
     },
     {
