@@ -118,6 +118,9 @@ Pension, Kontoweg, Ruhen, Kündigung, Anwartschaft, Erklärung), dazu `bmsvg_ueb
 vom Betrag) und `bmsvg_vorlaeufige_grundlage_ohne_nachbemessung` (`grundlageCent` und `beitragCent` haben keinen
 gültigen Mutanten).
 
+Die Zahlen oben gelten für den Stand vor dem Review; die Mutation der danach geänderten Definitionen steht im
+Reviewbericht unter „Erledigung“.
+
 ## Prüfungen
 
 * `lake build --wfail` der vier neuen Module und von `Alltagsfristen.Uebersicht`: erfolgreich.

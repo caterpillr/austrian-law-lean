@@ -222,3 +222,58 @@ Kein geändertes veröffentlichtes Ergebnis gefunden, `CORRECTIONS.md` braucht k
 * Frühjahr 2020 für die neuen Fristen nicht gesondert geprüft; § 33 AVG für die Erklärung nach § 52 Abs 1a nicht
   vertieft.
 * Verhältnis von § 56 zu § 24 beim Tod; § 48 Abs 2 Satz 4 (was zum „zu berücksichtigende[n] Ausmaß“ zählt).
+
+## Erledigung
+
+Stand 27. Dezember 2026. Jeder Befund wurde am Normtext (RIS) geprüft; alle tragen, soweit unten nichts anderes steht.
+
+* **K1-1:** neue Funktion `beitragspflichtAltpension` (§ 73 Abs 23 Satz 4 und 5) und neues Feld `ausstiegErklaert`; Satz
+  `bmsvg_altpensionist_zahlt_weiter`. Beispiel: Pension 1. 1. 2013 ohne Erklärung, Tag 1. 1. 2015: jetzt `ja` (vorher
+  `nein`). Inanspruchnahme genau am 1. Jänner 2014 ist `offen` (Lesart im Kopf).
+* **K1-2, K4-7:** fünf Jahre ohne Beiträge geben `ja`, wenn das Ereignis zwei Jahre zurückliegt, davor `offen`
+  (Abs 2 Z 2 verweist nur auf Z 1 oder Z 2 des Abs 1, nicht auf die 36 Monate; so auch § 14 Abs 4 Z 3). Beispiel: Ruhen
+  März 2021, zwölf Monate, fünf Jahre ohne Beiträge, 2. März 2026: jetzt `ja` (vorher `offen`). Fassung 2013
+  (`NOR40122529`) verlangte das Ereignis auch für die Pension; das ändert für die Antworten nichts (vor 2014 `offen`).
+* **K1-3, K2-2:** `weiterveranlagt` nimmt Anlass und Inhalt der Erklärung; Befund geteilt in Ruhen/Ende und Pension.
+  Beispiel: Pension ohne Erklärung `nein` statt `ja`; Erklärung zur Weiterveranlagung nach Ruhen `ja` statt `nein`.
+* **K1-4:** `Lage48.uebergetreten` trägt nur die berücksichtigten Monatsgehälter, gerechnet wird `mehr - berücksichtigt`
+  (Satz 3 und Satz 4 rechnen gleich). Beispiel: 12 statt 9, eines berücksichtigt: 2 statt 0.
+* **K2-1:** `erloeschen` wie `betriebBeendet` (Lesart mit § 60 Abs 3 und § 67 Abs 1). Beispiel: ein Jahr nach dem
+  Erlöschen `nein` statt `offen`.
+* **K2-3:** laufende Frist `offen`, auch nach mündlicher Erklärung. Beispiel: mündlich 12. März, heute 15. März: `offen`
+  statt `nein`.
+* **K2-4, K3-1:** Zeile auf GSVG-Krankenversicherung eingeschränkt; neue Zeile `selbstErklaerung` (sechs Monate, § 58
+  Abs 2, Folge ‚bleibt veranlagt‘), Satz `wirkt_selbstaendigenvorsorge`, Test und Prüfsummen.
+* **K2-5:** neue Eingabe Tag des Ereignisses; Verständigung vor dem zweiten Jahrestag `offen`.
+* **K2-6:** Versandtag und Zinsgarantie als Eingaben; ohne Garantie `offen`.
+* **K2-7:** `faelligkeitVerkuerzbar` ab 16. Dezember 2020; `abfuehrenBis` erst für Zahlungen ab Februar 2009 (sonst
+  `none`); Aufschub-Fassung im Kopf genannt.
+* **K2-8:** `zweiterTeilGilt` außerhalb §§ 18 bis 45a `none`.
+* **K3-2:** `restSofortFaellig` rechnet die Monate vor und nach dem Wechsel zusammen; Tod mit weniger als 36 Monaten
+  `offen`.
+* **K3-3:** ohne Wiederaufnahme oder neuen Arbeitgeber `offen`.
+* **K3-4:** `verfuegungZulaessig` bekommt den Anspruch vom Tag vor der Wiederaufnahme (Kopf), Satz
+  `bmsvg_selbst_uebertragung_nach_wiederaufnahme`; `anspruch` bleibt bei wiederaufgenommener Tätigkeit `offen`.
+* **K3-5, K3-6:** `auftragAndereKassenZulaessig`, `fmaKostenTragen` (2014 bis 2027), `kontonummernMeldungErfuellt`.
+* **K3-7:** Doc: die Grundlage ist schon nach GSVG begrenzt (`GSVG.Beitragsgrundlage.hbgMonat`).
+* **K3-8:** Grenztests zu K1-1, K1-2 und K1-4 ergänzt.
+* **K4-1, K4-2:** Fragen und `befunde.md` neu; ‚Arbeitnehmerzeiten nennt das Gesetz nicht‘.
+* **K4-3:** 9ObA83/13s und 10Ra66/12t gelesen und im Kopf von `Uebertritt47` eingeordnet (Textsuche in
+  Entscheidungstexten; OLG Linz 12Ra54/25k ebenfalls gefunden, betrifft eine Landesregelung, nicht zitiert).
+  Suchform in S49 angegeben; 10Ob49/24i und 2Ob180/24w nicht selbst gelesen.
+* **K4-4 bis K4-6:** Doc-Texte und Köpfe berichtigt (§ 47 Fassung 2012 nachgelesen, `NOR40094129`).
+
+CORRECTIONS.md: keine Zeile, das Paket ist nicht auf `main`.
+
+### Offen
+
+* § 73 Abs 23 Satz 6 (Verfügungsanspruch ausgestiegener Altpensionisten ab dem Folgemonat) ist nicht abgebildet
+  (Spannungen in `SelbstaendigenAuszahlung55`).
+* Ob die Revision gegen 10Ra66/12t erhoben wurde, ist nicht geprüft.
+
+### Mutation
+
+`tools/mutiere.py -j 1`, nur die geänderten und neuen Definitionen: `SelbstaendigenAuszahlung55` 79 Mutanten (78
+gültig), `Selbstaendigenvorsorge49` 156 (152 gültig), `Uebertritt47` 30 (28 gültig). Der erste Lauf hatte 18
+Überlebende; mit zusätzlichen Grenzbeispielen bleiben zwei, beide in `abfuehrenBis` und gleichwertig zum Original (der
+Tag der Zwischenrechnung wird danach auf den 10. gesetzt). Keine Definition ohne Killer.

@@ -759,6 +759,22 @@ example :
     beitragspflicht argKalender ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2025, 1, 1⟩, none, none, none, false, false⟩) = .offen := by
   decide +kernel
 
+/-- Randfälle zu § 73 Abs 23 und § 60 Abs 3: Ende der Erklärungsfrist, erster Tag 2014, Inanspruchnahme am
+    1. Jänner 2014, Verständigung im zweiten Jahr. -/
+example :
+    let p : Pension := ⟨⟨2013, 1, 1⟩, none, none, none, true, false⟩
+    beitragspflicht argKalender ⟨2030, 1, 1⟩ ⟨2014, 12, 31⟩ .nach2 (some p) = .offen ∧
+    beitragspflicht argKalender ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ .nach2 (some p) = .ja ∧
+    beitragspflicht argKalender ⟨2014, 2, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2014, 1, 1⟩ }) = .nein ∧
+    beitragspflicht argKalender ⟨2013, 12, 31⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2013, 12, 31⟩ }) = .ja ∧
+    beitragspflicht argKalender ⟨2014, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2013, 12, 31⟩ }) = .offen ∧
+    beitragspflicht argKalender ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with inanspruchnahme := ⟨2014, 1, 1⟩, verstaendigung := some ⟨2014, 1, 10⟩ }) = .offen ∧
+    verfuegungsInfoRechtzeitig argKalender ⟨2025, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .offen := by decide +kernel
+
 /-- Randfälle: ausgenommene Absätze und jeder Stichtag am ersten Tag. -/
 example :
     zweiterTeilGilt .vierter 27 1 false = false ∧ zweiterTeilGilt .vierter 27 3 false = false ∧

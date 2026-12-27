@@ -380,7 +380,8 @@ example :
     zaehlungNeu .auszahlung = true ∧ zaehlungNeu .ueberweisung = true ∧ zaehlungNeu .uebertragung = false ∧
     zaehlungNeu .weiterveranlagung = false ∧ faelligkeitVerkuerzbar ⟨2020, 12, 16⟩ true = .offen ∧
     faelligkeitVerkuerzbar ⟨2026, 1, 1⟩ false = .nein ∧ faelligkeitVerkuerzbar ⟨2020, 12, 15⟩ false = .offen ∧
-    auftragAndereKassenZulaessig true = .ja ∧ auftragAndereKassenZulaessig false = .offen := by
+    auftragAndereKassenZulaessig true = .ja ∧ auftragAndereKassenZulaessig false = .offen ∧
+    faelligkeitVerkuerzbar ⟨2020, 12, 16⟩ false = .nein := by
   decide
 
 example :
