@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Wortlaut aus dem RIS, Gesetzesnummer 20001217 (LGBl. Nr. 57/2019, zuletzt geändert durch LGBl. Nr. 31/2026 und
-LGBl. Nr. 109/2026), abgerufen am 27. 12. 2026, CC BY 4.0. Dokumentnummern: § 19 LSB40030200, § 19a LSB40030581,
-§ 19b LSB40030204, § 19c LSB40030205, § 19d LSB40030206, § 19e LSB40030207, § 82 LSB40030694.
+LGBl. Nr. 109/2026; § 82 in der Fassung LGBl. Nr. 51/2026), abgerufen am 27. 12. 2026, CC BY 4.0. Dokumentnummern: § 19 LSB40030200, § 19a LSB40030581,
+§ 19b LSB40030204, § 19c LSB40030205, § 19d LSB40030206, § 19e LSB40030207, § 21 LSB40032046, § 82 LSB40030694.
 
 § 19 Abs 1 Satz 2: „Pro Gruppe darf die Zahl der gleichzeitig anwesenden Kinder mit IE-Bedarf, zu deren Betreuung nach
 der Feststellung der Landesregierung eine sonderpädagogische Fachkraft unterstützend heranzuziehen ist (§ 21 Abs 4),
@@ -49,13 +49,16 @@ festgelegten Höchstzahlen im Zeitraum vom 1. Juni 2026 bis zum Ablauf des 31. A
 
 ## Lesarten
 
-* **Doppelt zählen, beide Merkmale.** Ein Kind, das unter drei Jahre alt ist und IE-Bedarf hat, steht in beiden Ziffern.
-  Ob es zweifach oder vierfach zählt, sagt der Text nicht. Das Modell rechnet beide Zählungen (`gezaehlt`) und antwortet
-  `offen`, wenn sie verschieden ausgehen.
+* **Unter drei und IE-Bedarf zugleich gibt es nicht.** § 21 Abs 2: Eine Feststellung wird „frühestens mit der Vollendung des
+  3. Lebensjahres wirksam“; § 4 Z 16 nennt daneben nur den sonderpädagogischen Förderbedarf nach dem Schulpflichtgesetz.
+  Jedes Kind steht darum in genau einem Feld von `Kinder`.
+* **„Um bis zu zwei Kinder“ (§ 82).** Ob zwei Kinder nach Köpfen (samt Doppelzählung bis zu vier Plätze) oder zwei
+  gewichtete Plätze gemeint sind, sagt der Text nicht. Passt die Gruppe nach der engen Lesart, antwortet das Modell `ja`, passt
+  sie nach keiner, `nein`, sonst `offen` (`sommer_offen`).
 * **§ 82 und die Kindergartengruppe.** § 82 nennt § 19c Abs 5 (25 mit Fläche), nicht Abs 4 (22). Das Modell erhöht darum
   nur die 25 auf 27 und lässt 22 unverändert.
-* **§ 19b Abs 6 in Ferien.** Satz 2 nimmt die Höchstzahl 11 für Volksschulkinder an schulfreien Tagen und in den
-  Hauptferien aus (Eingabe `ferien`).
+* **§ 19b Abs 6 in Ferien.** Satz 2 nimmt die Höchstzahl 11 nur für Volksschulkinder an schulfreien Tagen und in den
+  Hauptferien aus; andere Schulpflichtige zählen weiter.
 
 ## Rechtsprechung
 
@@ -64,56 +67,55 @@ Norm ‚S.KBBG‘ (LVwG, VwGH, VfGH 0). Keine Entscheidung zu den §§ 19 bis 19
 
 ## Befunde
 
-* Eine alterserweiterte Gruppe mit acht Kindern unter drei Jahren ist voll; neun sind schon zu viel.
-* Ein Kind unter drei mit IE-Bedarf kann die Grenze offen machen.
+* Außerhalb des Zeitraums von § 82 ist eine alterserweiterte Gruppe mit acht Kindern unter drei Jahren voll; neun sind zu viel.
+* Im Sommer 2026 kann offen sein, ob eine Gruppe noch passt, weil § 82 die Zählweise der zwei Kinder nicht nennt.
 
 ## Nicht modelliert
 
 * Abweichungen in genehmigten Pilotprojekten (§ 12) und durch Verordnung in Krisenzeiten (§ 65a); ob eine solche
   Verordnung gilt, ist nicht geprüft.
 * § 19 Abs 1 Satz 1 und Abs 2 (Grundsätze, Zusammenlegung derselben Organisationsform am Nachmittag).
-* § 19a Abs 3, § 19b Abs 3 und § 19c Abs 3 Z 1 (Weiterbetreuung von Kindern mit IE-Bedarf), § 19c Abs 6 (Abweichungen an
-  schulfreien Tagen), § 19b Abs 7 Satz 3.
-* Die Höchstalter (§§ 19a Abs 1, 19b Abs 1, 19d Abs 1, 19e Abs 1).
+* § 19a Abs 3, § 19b Abs 3 und § 19c Abs 3 Z 1 (Weiterbetreuung von Kindern mit IE-Bedarf), § 19b Abs 7 Satz 3.
+* Die Höchstalter (§§ 19a Abs 1, 19b Abs 1, 19d Abs 1, 19e Abs 1): Die Funktionen `mindestalter…` prüfen nur das
+  Mindestalter.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19 bis 19e und 82 S. KBBG 2019 (Salzburg): Höchstzahlen je Gruppenart mit Doppelzählung, Ausnahme Juni bis August 2026, Randzeit-Sammelgruppe, frühe Aufnahme, Schulkinder | `hoechstzahl_frueher`, `sbg82_fenster`, `doppelmerkmal_offen`, `aeg_zaehlung`
+-- Modultabelle: §§ 19 bis 19e und 82 S. KBBG 2019 (Salzburg): Höchstzahlen je Gruppenart mit Doppelzählung, Ausnahme Juni bis August 2026, Randzeit-Sammelgruppe, frühe Aufnahme, Schulkinder | `hoechstzahl_frueher`, `sbg82_fenster`, `sommer_offen`, `aeg_zaehlung`
 
 namespace AustrianLawLean.SbgKBBG.Gruppen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Kinder einer Gruppe nach den zwei Merkmalen, die doppelt zählen können: unter drei Jahren und IE-Bedarf. Jedes Kind
-steht in genau einem Feld. -/
+/-- Die Kinder einer Gruppe. Jedes Kind steht in genau einem Feld (unter drei und IE zugleich gibt es nicht, Kopf). -/
 structure Kinder where
   /-- Weder unter drei noch IE-Bedarf. -/
   ohne : Nat
-  /-- Unter drei Jahren, ohne IE-Bedarf. -/
+  /-- Unter drei Jahren. -/
   u3 : Nat
-  /-- IE-Bedarf, nicht unter drei. -/
+  /-- IE-Bedarf (ab drei Jahren). -/
   ie : Nat
-  /-- Unter drei Jahren und IE-Bedarf. -/
-  u3ie : Nat
   deriving DecidableEq, Repr
 
 /-- Zahl der Kinder ohne Gewichtung (Köpfe). -/
-def Kinder.koepfe (k : Kinder) : Nat := k.ohne + k.u3 + k.ie + k.u3ie
+def Kinder.koepfe (k : Kinder) : Nat := k.ohne + k.u3 + k.ie
 
-/-- Die gewichtete Zählung, wenn beide Merkmale doppelt zählen (§§ 19 Abs 3, 19b Abs 4, 19c Abs 4): untere und obere
-Lesart für ein Kind mit beiden Merkmalen (zweifach oder vierfach). -/
-def Kinder.gezaehlt (k : Kinder) : Nat × Nat :=
-  (k.ohne + 2 * (k.u3 + k.ie + k.u3ie), k.ohne + 2 * (k.u3 + k.ie) + 4 * k.u3ie)
+/-- Gewichtete Zählung, wenn unter drei und IE doppelt zählen (§§ 19 Abs 3, 19b Abs 4, 19c Abs 4). -/
+def Kinder.gezaehlt (k : Kinder) : Nat := k.ohne + 2 * (k.u3 + k.ie)
 
-/-- Gewichtete Zählung, wenn nur der IE-Bedarf doppelt zählt (§§ 19d Abs 2, 19e Abs 2). -/
-def Kinder.gezaehltIE (k : Kinder) : Nat := k.ohne + k.u3 + 2 * (k.ie + k.u3ie)
+/-- Gewicht der zwei schwersten Kinder, wenn `doppelt` Kinder zweifach und `einfach` einfach zählen (für § 82, Lesart nach
+Köpfen). -/
+def zweiSchwerste (doppelt einfach : Nat) : Nat :=
+  2 * min 2 doppelt + min (2 - min 2 doppelt) einfach
 
-/-- Vergleich zweier Zählungen mit einer Höchstzahl: `ja` (eingehalten), wenn auch die höhere Zählung passt; `nein`, wenn
-auch die niedrigere darüber liegt; sonst `offen`. -/
-def passt (z : Nat × Nat) (hoechstens : Nat) : Wertung :=
-  if z.2 ≤ hoechstens then .ja else if hoechstens < z.1 then .nein else .offen
+/-- Vergleich mit Höchstzahl `m` und Zusatz `z` nach § 82 bei `doppelt` zweifach und `einfach` einfach zählenden Kindern:
+`ja`, wenn auch die enge Lesart (z Plätze) reicht; `nein`, wenn auch die weite (bis zu zwei Kinder) nicht reicht. -/
+def passt (doppelt einfach m z : Nat) : Wertung :=
+  if einfach + 2 * doppelt ≤ m + z then .ja
+  else if z ≠ 0 ∧ einfach + 2 * doppelt ≤ m + zweiSchwerste doppelt einfach then .offen
+  else .nein
 
 /-- Die Arten der Gruppen mit Höchstzahl. -/
 inductive Art where
@@ -134,34 +136,45 @@ def fassungAb : Art → Datum
   | .kleinkind => ⟨2026, 5, 1⟩
   | _ => ⟨2026, 1, 1⟩
 
-/-- Die Höchstzahl der Gruppe am Stichtag, einschließlich § 82; `none` vor Beginn der modellierten Fassung. Die Zählweise
-(Köpfe oder gewichtet) ist die von `einhaltung`. -/
-def hoechstzahl (stichtag : Datum) (a : Art) : Option Nat :=
+/-- Die Höchstzahl der Gruppe am Stichtag ohne § 82; `none` vor Beginn der modellierten Fassung. -/
+def grundzahl (stichtag : Datum) (a : Art) : Option Nat :=
   if Datum.lt stichtag (fassungAb a) then none else
   some <| match a with
-    | .kleinkind => 8 + zusatz82 stichtag
-    | .alterserweitert => 16 + zusatz82 stichtag
-    | .kindergarten flaeche => if flaeche then 25 + zusatz82 stichtag else 22
-    | .schulkind => 11 + zusatz82 stichtag
-    | .hort => 25 + zusatz82 stichtag
+    | .kleinkind => 8
+    | .alterserweitert => 16
+    | .kindergarten flaeche => if flaeche then 25 else 22
+    | .schulkind => 11
+    | .hort => 25
+
+/-- Der Zusatz nach § 82 für die Art: nicht für die Kindergartengruppe ohne ausreichende Fläche (Kopf). -/
+def zusatzFuer (stichtag : Datum) : Art → Nat
+  | .kindergarten false => 0
+  | _ => zusatz82 stichtag
+
+/-- Die Höchstzahl samt § 82 (Zählweise wie in `einhaltung`). -/
+def hoechstzahl (stichtag : Datum) (a : Art) : Option Nat :=
+  (grundzahl stichtag a).map (· + zusatzFuer stichtag a)
 
 /-- Hält die Gruppe die Höchstzahl ein? Kleinkindgruppen zählen Köpfe (§ 19a Abs 4), alterserweiterte und
 Kindergartengruppen doppelt für unter drei und IE (§§ 19b Abs 4, 19c Abs 4), Schulkind- und Hortgruppen doppelt nur für IE
 (§§ 19d Abs 2, 19e Abs 2). `k` sind die nach dem Text maßgeblichen Kinder: gleichzeitig anwesende, bei Kindergarten- und
 Hortgruppen angemeldete. `none` vor Beginn der Fassung. -/
 def einhaltung (stichtag : Datum) (a : Art) (k : Kinder) : Option Wertung :=
-  (hoechstzahl stichtag a).map fun m =>
+  (grundzahl stichtag a).map fun m =>
+    let z := zusatzFuer stichtag a
     match a with
-    | .kleinkind => passt (k.koepfe, k.koepfe) m
-    | .alterserweitert | .kindergarten _ => passt k.gezaehlt m
-    | .schulkind | .hort => passt (k.gezaehltIE, k.gezaehltIE) m
+    | .kleinkind => passt 0 k.koepfe m z
+    | .alterserweitert | .kindergarten _ => passt (k.u3 + k.ie) k.ohne m z
+    | .schulkind | .hort => passt k.ie (k.ohne + k.u3) m z
 
-/-- § 19b Abs 6: Höchstzahl der gleichzeitig anwesenden schulpflichtigen Kinder (11, IE doppelt, zuzüglich § 82); an
-schulfreien Tagen und in den Hauptferien (`ferien`) gilt sie für Volksschulkinder nicht. `schulpflichtig` sind die
-schulpflichtigen Kinder, `davonIE` die mit IE-Bedarf darunter. -/
-def schulpflichtigeAeg (stichtag : Datum) (ferien : Bool) (schulpflichtig davonIE : Nat) : Option Bool :=
-  if Datum.lt stichtag (fassungAb .alterserweitert) || schulpflichtig < davonIE then none
-  else some (ferien || decide (schulpflichtig + davonIE ≤ 11 + zusatz82 stichtag))
+/-- § 19b Abs 6: höchstens 11 gleichzeitig anwesende schulpflichtige Kinder (IE doppelt, zuzüglich § 82). An schulfreien
+Tagen und in den Hauptferien (`ferien`) zählen Volksschulkinder nicht (Satz 2). `volksschueler` und `andere` sind Kinder ohne,
+`volksschuelerIE` und `andereIE` Kinder mit IE-Bedarf. -/
+def schulpflichtigeAeg (stichtag : Datum) (ferien : Bool) (volksschueler volksschuelerIE andere andereIE : Nat) :
+    Option Wertung :=
+  if Datum.lt stichtag (fassungAb .alterserweitert) then none
+  else some (passt ((if ferien then 0 else volksschuelerIE) + andereIE) ((if ferien then 0 else volksschueler) + andere) 11
+    (zusatz82 stichtag))
 
 /-- § 19b Abs 5: Darf ein schulpflichtiges Kind jetzt in der alterserweiterten Gruppe betreut werden? Am Nachmittag immer;
 am Vormittag nur mit IE-Bedarf im ersten Jahr der Schulpflicht (bereits betreut) oder als Volksschulkind an schulfreien
@@ -170,11 +183,13 @@ def schulkindZeit (stichtag : Datum) (nachmittag ieErstesJahrSchonBetreut volkss
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|
     nachmittag || ieErstesJahrSchonBetreut || volksschulkindUndFerien
 
-/-- § 19c Abs 3 Z 2: Höchstens sieben andere volksschulpflichtige Kinder ab Mittag, gezählt über alle Kindergartengruppen
-der Einrichtung, nur wenn das Organisationskonzept es vorsieht. -/
-def schulkinderImKindergarten (stichtag : Datum) (konzept abMittag : Bool) (anzahlInEinrichtung : Nat) : Option Bool :=
+/-- § 19c Abs 3 Z 2: höchstens sieben andere volksschulpflichtige Kinder ab Mittag, gezählt über alle Kindergartengruppen
+der Einrichtung, wenn das Organisationskonzept es vorsieht. An schulfreien Tagen und in den Hauptferien dürfen es mehr sein,
+wenn das Konzept die Aufnahme von Volksschulkindern während des Jahres vorsieht (`ferienMitKonzept`, Abs 6 Z 2). -/
+def schulkinderImKindergarten (stichtag : Datum) (ferienMitKonzept konzept abMittag : Bool) (anzahlInEinrichtung : Nat) :
+    Option Bool :=
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|
-    anzahlInEinrichtung == 0 || (konzept && abMittag && decide (anzahlInEinrichtung ≤ 7))
+    anzahlInEinrichtung == 0 || ferienMitKonzept || (konzept && abMittag && decide (anzahlInEinrichtung ≤ 7))
 
 /-- § 19 Abs 1 Satz 2: höchstens vier gleichzeitig anwesende Kinder je Gruppe, für die eine sonderpädagogische Fachkraft
 heranzuziehen ist. -/
@@ -184,47 +199,51 @@ def ieJeGruppe (stichtag : Datum) (kinderMitSonderpaedagogik : Nat) : Option Boo
 
 /-- § 19 Abs 3: Eine organisationsformübergreifende Sammelgruppe ist nur in Randzeiten zulässig und hat höchstens sechs
 gleichzeitig anwesende Kinder (unter drei und IE doppelt). -/
-def sammelgruppe (stichtag : Datum) (randzeit : Bool) (k : Kinder) : Option Wertung :=
+def sammelgruppe (stichtag : Datum) (randzeit : Bool) (k : Kinder) : Option Bool :=
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|
-    if !randzeit then .nein else passt k.gezaehlt 6
+    randzeit && decide (k.gezaehlt ≤ 6)
 
-/-- §§ 19a Abs 2, 19b Abs 2: Aufnahme in eine Kleinkind- oder alterserweiterte Gruppe nach dem Alter in vollendeten Monaten:
-ab zwölf Monaten; ab zehn Monaten, wenn es wegen der Umstände des Einzelfalles oder zur Eingewöhnung notwendig ist.
-Höhere Mindestalter eines Organisationskonzepts sind nicht berücksichtigt. -/
-def aufnahmeKlein (stichtag : Datum) (kleinkindgruppe : Bool) (alterMonate : Nat) (notwendig : Wertung) :
+/-- §§ 19a Abs 2, 19b Abs 2: nur das Mindestalter in vollendeten Monaten für die Kleinkind- oder alterserweiterte Gruppe:
+zwölf Monate; zehn Monate, wenn es wegen der Umstände des Einzelfalles oder zur Eingewöhnung notwendig ist. Höchstalter und
+höhere Mindestalter eines Organisationskonzepts prüft die Funktion nicht. -/
+def mindestalterKlein (stichtag : Datum) (kleinkindgruppe : Bool) (alterMonate : Nat) (notwendig : Wertung) :
     Option Wertung :=
   if Datum.lt stichtag (fassungAb (if kleinkindgruppe then .kleinkind else .alterserweitert)) then none else some <|
   if 12 ≤ alterMonate then .ja else if 10 ≤ alterMonate then notwendig else .nein
 
-/-- § 19c Abs 2 und § 19b Abs 7: Aufnahme in eine Kindergarten- oder Waldgruppe ab 36 Monaten; ab 33 Monaten nur für ein
-oder zwei Kinder, wenn das Kindeswohl gewahrt ist, keine andere Betreuungsform möglich ist und trotzdem alle angemeldeten
-Kinder im Kindergartenalter aufgenommen werden können (`voraussetzungen`). `fruehere` ist die Zahl der schon früh
-aufgenommenen Kinder. -/
-def aufnahmeKindergarten (stichtag : Datum) (alterMonate fruehere : Nat) (voraussetzungen : Wertung) : Option Wertung :=
+/-- § 19c Abs 2 und § 19b Abs 7, nur das Mindestalter für Kindergarten- und Waldgruppen: 36 Monate; ab 33 Monaten für ein
+oder zwei Kinder (`fruehere` schon früh aufgenommen), wenn das Kindeswohl gewahrt ist, keine andere Betreuungsform möglich ist
+und alle angemeldeten Kindergartenkinder Platz haben (`voraussetzungen`). `ferienAusnahme`: Kindergartengruppe an schulfreien
+Tagen oder in den Hauptferien mit höchstens 16 anwesenden Kindern und dem Schlüssel des § 26 Abs 4 (§ 19c Abs 6 Z 1: dann auch
+jüngere und mehr als zwei). -/
+def mindestalterKindergarten (stichtag : Datum) (alterMonate fruehere : Nat) (voraussetzungen : Wertung)
+    (ferienAusnahme : Bool) : Option Wertung :=
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|
-    if 36 ≤ alterMonate then .ja
+    if 36 ≤ alterMonate ∨ ferienAusnahme then .ja
     else if 33 ≤ alterMonate ∧ fruehere < 2 then voraussetzungen
     else .nein
 
 /-! ## Grenzen und Beispiele -/
 
 /-- Muster: acht Kinder unter drei Jahren. -/
-def musterAchtKleine : Kinder := ⟨0, 8, 0, 0⟩
+def musterAchtKleine : Kinder := ⟨0, 8, 0⟩
 
 /-- Die alterserweiterte Gruppe: acht Kinder unter drei passen (16), neun nicht (18); vierzehn ältere und eines unter drei
 passen (16). -/
 theorem aeg_zaehlung :
     einhaltung ⟨2026, 12, 27⟩ .alterserweitert musterAchtKleine = some .ja ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 9, 0, 0⟩ = some .nein ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨14, 1, 0, 0⟩ = some .ja ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨15, 1, 0, 0⟩ = some .nein := by
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 9, 0⟩ = some .nein ∧
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨14, 1, 0⟩ = some .ja ∧
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨15, 1, 0⟩ = some .nein := by
   decide
 
-/-- Ein Kind unter drei mit IE-Bedarf: 14 ältere Kinder und dieses eine ergeben 16 oder 18; das Modell lässt es offen. -/
-theorem doppelmerkmal_offen :
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨14, 0, 0, 1⟩ = some .offen ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨12, 0, 0, 1⟩ = some .ja ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨15, 0, 0, 1⟩ = some .nein := by
+/-- Sommer 2026: 20 gewichtete Plätze (10 ältere, 5 unter drei) passen nach Köpfen (zwei Kleine weniger ergibt 16), nicht nach
+Plätzen: offen. 18 passen nach beiden, 21 nach keiner; im Dezember ist 18 zu viel. -/
+theorem sommer_offen :
+    einhaltung ⟨2026, 7, 1⟩ .alterserweitert ⟨10, 5, 0⟩ = some .offen ∧
+    einhaltung ⟨2026, 7, 1⟩ .alterserweitert ⟨8, 5, 0⟩ = some .ja ∧
+    einhaltung ⟨2026, 7, 1⟩ .alterserweitert ⟨11, 5, 0⟩ = some .nein ∧
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨8, 5, 0⟩ = some .nein := by
   decide
 
 /-- § 82 an beiden Rändern: am 31. Mai 8 Kleinkinder, am 1. Juni und am 31. August 10, am 1. September wieder 8; die
@@ -245,61 +264,78 @@ theorem hoechstzahl_frueher :
 
 /-- Hort und Schulkindgruppe: IE-Bedarf zählt doppelt, das Alter nicht. -/
 theorem hort_ie :
-    einhaltung ⟨2026, 12, 27⟩ .hort ⟨23, 0, 1, 0⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .hort ⟨24, 0, 1, 0⟩ = some .nein ∧
-    einhaltung ⟨2026, 12, 27⟩ .schulkind ⟨9, 0, 1, 0⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .schulkind ⟨10, 0, 1, 0⟩ = some .nein ∧
-    einhaltung ⟨2026, 12, 27⟩ .kleinkind ⟨0, 0, 0, 8⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .kleinkind ⟨1, 8, 0, 0⟩ = some .nein := by
+    einhaltung ⟨2026, 12, 27⟩ .hort ⟨23, 0, 1⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .hort ⟨24, 0, 1⟩ = some .nein ∧
+    einhaltung ⟨2026, 12, 27⟩ .schulkind ⟨9, 0, 1⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .schulkind ⟨10, 0, 1⟩ = some .nein ∧
+    einhaltung ⟨2026, 12, 27⟩ .kleinkind ⟨0, 8, 0⟩ = some .ja ∧ einhaltung ⟨2026, 12, 27⟩ .kleinkind ⟨1, 8, 0⟩ = some .nein := by
   decide
 
-/-- Schulpflichtige in der alterserweiterten Gruppe: elf passen, zwölf nur in den Ferien; zehn mit einem IE-Kind sind elf. -/
+/-- Schulpflichtige in der alterserweiterten Gruppe: elf passen, zwölf nicht; in den Ferien zählen nur die Volksschulkinder
+nicht. -/
 theorem aeg_schulpflichtige :
-    schulpflichtigeAeg ⟨2026, 12, 27⟩ false 11 0 = some true ∧ schulpflichtigeAeg ⟨2026, 12, 27⟩ false 12 0 = some false ∧
-    schulpflichtigeAeg ⟨2026, 12, 27⟩ true 12 0 = some true ∧ schulpflichtigeAeg ⟨2026, 12, 27⟩ false 10 1 = some true ∧
-    schulpflichtigeAeg ⟨2026, 12, 27⟩ false 11 1 = some false ∧ schulpflichtigeAeg ⟨2026, 7, 15⟩ false 13 0 = some true ∧
-    schulpflichtigeAeg ⟨2025, 12, 31⟩ false 1 0 = none ∧ schulpflichtigeAeg ⟨2026, 1, 1⟩ false 1 2 = none := by
+    schulpflichtigeAeg ⟨2026, 12, 27⟩ false 11 0 0 0 = some .ja ∧ schulpflichtigeAeg ⟨2026, 12, 27⟩ false 12 0 0 0 = some .nein ∧
+    schulpflichtigeAeg ⟨2026, 12, 27⟩ true 13 0 0 0 = some .ja ∧ schulpflichtigeAeg ⟨2026, 12, 27⟩ true 0 0 13 0 = some .nein ∧
+    schulpflichtigeAeg ⟨2026, 12, 27⟩ false 9 1 0 0 = some .ja ∧ schulpflichtigeAeg ⟨2026, 12, 27⟩ false 10 1 0 0 = some .nein ∧
+    schulpflichtigeAeg ⟨2026, 7, 15⟩ false 0 0 14 0 = some .nein ∧ schulpflichtigeAeg ⟨2025, 12, 31⟩ false 1 0 0 0 = none := by
   decide
 
 /-- Randzeit-Sammelgruppe und Vormittag: außerhalb der Randzeit nie, sonst höchstens sechs gewichtete Kinder. -/
 theorem sammel_und_schulzeit :
-    sammelgruppe ⟨2026, 12, 27⟩ false ⟨1, 0, 0, 0⟩  = some .nein ∧ sammelgruppe ⟨2026, 12, 27⟩ true ⟨2, 2, 0, 0⟩  = some .ja ∧ sammelgruppe ⟨2026, 12, 27⟩ true ⟨3, 2, 0, 0⟩  = some .nein ∧
-    schulkindZeit ⟨2026, 12, 27⟩ false false false  = some false ∧ schulkindZeit ⟨2026, 12, 27⟩ false false true  = some true ∧ schulkindZeit ⟨2026, 12, 27⟩ true false false  = some true ∧
-    schulkinderImKindergarten ⟨2026, 12, 27⟩ true true 7  = some true ∧ schulkinderImKindergarten ⟨2026, 12, 27⟩ true true 8  = some false ∧
-    schulkinderImKindergarten ⟨2026, 12, 27⟩ false true 1  = some false ∧ schulkinderImKindergarten ⟨2026, 12, 27⟩ true false 1  = some false ∧
-    ieJeGruppe ⟨2026, 12, 27⟩ 4  = some true ∧ ieJeGruppe ⟨2026, 12, 27⟩ 5  = some false := by
+    sammelgruppe ⟨2026, 12, 27⟩ false ⟨1, 0, 0⟩ = some false ∧ sammelgruppe ⟨2026, 12, 27⟩ true ⟨2, 2, 0⟩ = some true ∧
+    sammelgruppe ⟨2026, 12, 27⟩ true ⟨3, 2, 0⟩ = some false ∧
+    schulkindZeit ⟨2026, 12, 27⟩ false false false = some false ∧ schulkindZeit ⟨2026, 12, 27⟩ false false true = some true ∧
+    schulkindZeit ⟨2026, 12, 27⟩ true false false = some true ∧
+    schulkinderImKindergarten ⟨2026, 12, 27⟩ false true true 7 = some true ∧
+    schulkinderImKindergarten ⟨2026, 12, 27⟩ false true true 8 = some false ∧
+    schulkinderImKindergarten ⟨2026, 12, 27⟩ true true true 8 = some true ∧
+    schulkinderImKindergarten ⟨2026, 12, 27⟩ false false true 1 = some false ∧
+    schulkinderImKindergarten ⟨2026, 12, 27⟩ false true false 1 = some false ∧
+    ieJeGruppe ⟨2026, 12, 27⟩ 4 = some true ∧ ieJeGruppe ⟨2026, 12, 27⟩ 5 = some false := by
   decide
 
-/-- Frühe Aufnahme: zwölf Monate immer, zehn Monate nur wenn notwendig, neun nie; Kindergarten ab 36, ab 33 höchstens
-für zwei. -/
-theorem aufnahme_grenzen :
-    aufnahmeKlein ⟨2026, 12, 27⟩ true 12 .nein = some .ja ∧ aufnahmeKlein ⟨2026, 12, 27⟩ true 11 .nein = some .nein ∧ aufnahmeKlein ⟨2026, 12, 27⟩ true 10 .ja = some .ja ∧ aufnahmeKlein ⟨2026, 12, 27⟩ true 9 .ja = some .nein ∧
-    aufnahmeKindergarten ⟨2026, 12, 27⟩ 36 5 .nein  = some .ja ∧ aufnahmeKindergarten ⟨2026, 12, 27⟩ 33 1 .ja  = some .ja ∧ aufnahmeKindergarten ⟨2026, 12, 27⟩ 33 2 .ja  = some .nein ∧
-    aufnahmeKindergarten ⟨2026, 12, 27⟩ 32 0 .ja  = some .nein ∧ aufnahmeKindergarten ⟨2026, 12, 27⟩ 35 0 .offen  = some .offen := by
+/-- Mindestalter: zwölf Monate immer, zehn nur wenn notwendig, neun nie; Kindergarten 36, ab 33 für höchstens zwei, in den
+Ferien unter den Bedingungen des § 19c Abs 6 auch jünger. -/
+theorem mindestalter_grenzen :
+    mindestalterKlein ⟨2026, 12, 27⟩ true 12 .nein = some .ja ∧ mindestalterKlein ⟨2026, 12, 27⟩ true 11 .nein = some .nein ∧
+    mindestalterKlein ⟨2026, 12, 27⟩ true 10 .ja = some .ja ∧ mindestalterKlein ⟨2026, 12, 27⟩ true 9 .ja = some .nein ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 36 5 .nein false = some .ja ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 1 .ja false = some .ja ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 2 .ja false = some .nein ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 32 0 .ja false = some .nein ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 35 0 .offen false = some .offen ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 30 5 .nein true = some .ja := by
   decide
 
 /-! ## Sätze -/
 
-/-- Die gewichtete Zählung ist nie kleiner als die Zahl der Köpfe, und die obere Lesart nie kleiner als die untere. -/
-theorem gezaehlt_ordnung (k : Kinder) : k.koepfe ≤ k.gezaehlt.1 ∧ k.gezaehlt.1 ≤ k.gezaehlt.2 := by
+/-- Die gewichtete Zählung liegt zwischen der Kopfzahl und ihrem Doppelten. -/
+theorem gezaehlt_ordnung (k : Kinder) : k.koepfe ≤ k.gezaehlt ∧ k.gezaehlt ≤ 2 * k.koepfe := by
   simp only [Kinder.koepfe, Kinder.gezaehlt]
   omega
 
-/-- Ohne ein Kind mit beiden Merkmalen ist die Antwort der alterserweiterten Gruppe nie offen. -/
-theorem ohne_doppelmerkmal_entschieden (stichtag : Datum) (k : Kinder) (h : k.u3ie = 0) (w : Wertung)
-    (hw : einhaltung stichtag .alterserweitert k = some w) : w ≠ .offen := by
+/-- Außerhalb des Zeitraums von § 82 ist die Antwort nie offen. -/
+theorem ausserhalb_entschieden (stichtag : Datum) (a : Art) (k : Kinder) (h : zusatz82 stichtag = 0) (w : Wertung)
+    (hw : einhaltung stichtag a k = some w) : w ≠ .offen := by
+  have hz : zusatzFuer stichtag a = 0 := by
+    cases a with
+    | kindergarten f => cases f <;> simp [zusatzFuer, h]
+    | _ => simp [zusatzFuer, h]
+  have hp : ∀ d e m, passt d e m 0 ≠ .offen := by
+    intro d e m
+    unfold passt
+    split
+    · decide
+    · rw [ite_eq_right (by omega)]; decide
   unfold einhaltung at hw
-  cases hm : hoechstzahl stichtag .alterserweitert with
+  cases hm : grundzahl stichtag a with
   | none => simp [hm] at hw
   | some m =>
-    simp only [hm, Option.map_some, Option.some.injEq] at hw
+    simp only [hm, Option.map_some, Option.some.injEq, hz] at hw
     subst hw
-    have e : k.gezaehlt.1 = k.gezaehlt.2 := by simp [Kinder.gezaehlt, h]
-    unfold passt
-    by_cases h2 : k.gezaehlt.2 ≤ m
-    · rw [ite_eq_left h2]; decide
-    · rw [ite_eq_right h2, ite_eq_left (by omega)]; decide
+    cases a <;> exact hp _ _ _
 
-example : (⟨1, 2, 3, 4⟩ : Kinder).koepfe ≤ (⟨1, 2, 3, 4⟩ : Kinder).gezaehlt.1 := (gezaehlt_ordnung _).1
+example : (⟨1, 2, 3⟩ : Kinder).koepfe ≤ (⟨1, 2, 3⟩ : Kinder).gezaehlt := (gezaehlt_ordnung _).1
 
 example : Wertung.ja ≠ Wertung.offen :=
-  ohne_doppelmerkmal_entschieden ⟨2026, 12, 27⟩ musterAchtKleine rfl .ja (by decide)
+  ausserhalb_entschieden ⟨2026, 12, 27⟩ .alterserweitert musterAchtKleine (by decide) .ja (by decide)
 
 end AustrianLawLean.SbgKBBG.Gruppen

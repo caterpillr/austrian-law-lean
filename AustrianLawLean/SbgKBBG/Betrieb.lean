@@ -44,6 +44,10 @@ seit 1. Mai 2026. Für frühere Stichtage antworten die Funktionen `none`; die f
 * **Randzeit zwischen den Stufen.** Der Text nennt „von 31 Stunden bis 40 Stunden“ und „von 41 Stunden bis 50 Stunden“; eine
   Wochenöffnungszeit von 40,5 Stunden steht in keiner Zeile. Die Funktion nimmt Minuten und antwortet dort `none`, ebenso
   unter 31 Stunden (keine Zeile).
+* **Letzter Tag der drei Monate.** Ob die „ersten drei Monate der Betreuung“ ab 14. September am 13. oder am 14. Dezember
+  enden, sagt der Text nicht: Am Tag „Beginn plus drei Monate“ gibt es keine Antwort (`none`).
+* **Zustimmung bei der Umwandlung.** In § 16a Abs 3 kann sich „mit Zustimmung der Aufsichtsbehörde“ auf die Verlängerung
+  allein oder auch auf die Umwandlung in einen Ausschluss beziehen. Ohne Zustimmung antwortet das Modell `offen`.
 * **Vier Wochen** sind 28, **acht Wochen** 56 Kalendertage.
 * **Verjährung und Verschulden** richten sich nach dem VStG und sind nicht geprüft.
 
@@ -59,6 +63,9 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 
 * Abweichungen in genehmigten Pilotprojekten (§ 12) und durch Verordnung in Krisenzeiten (§ 65a); ob eine solche
   Verordnung gilt, ist nicht geprüft.
+* § 16a Abs 1 Z 2 und Satz 3 (Einschränkung der Betreuungszeit), § 20 Abs 1a Satz 2.
+* § 16a Abs 3: Voraussetzung der Gefährdung, Einbindung und Stellungnahme vor der Suspendierung; `suspendierungDauer` prüft
+  nur die Dauer.
 * § 16 (Aufnahme, Reihung), § 16a Abs 2 Z 2 bis 4 (Mitteilungspflicht, Gastkinder, Betriebseinrichtung).
 * § 20 Abs 1 (Festlegung durch den Rechtsträger), § 20 Abs 2 Satz 1 (VIF-Kriterien).
 * § 69: welche Handlung unter welche Ziffer fällt (Eingabe `Tat`), Vorsatz, Verjährung.
@@ -100,10 +107,12 @@ def ferienErfuellt (stichtag : Datum) (ganzjaehrig ausnahme : Bool) (wochen amSt
 
 /-- § 16a Abs 1: Widerruf der Aufnahme: nur bei einem Kind, das zu Beginn des Betreuungsjahres nicht vier war
 (`alterZuBeginn`), aufgrund der Reihungskriterien aufgenommen wurde, deren Umstände weggefallen sind, und innerhalb der
-ersten drei Monate der Betreuung (bis einschließlich `beginn` plus drei Monate, Lesart). -/
+ersten drei Monate der Betreuung (letzter Tag offen, Kopf). -/
 def widerruf (stichtag : Datum) (alterZuBeginn : Nat) (reihung weggefallen : Bool) (beginn erklaert : Datum) : Option Bool :=
-  if !ab2026 stichtag || Datum.lt erklaert beginn then none
-  else some (decide (alterZuBeginn < 4) && reihung && weggefallen && Datum.le erklaert (Datum.plusMonate beginn 3))
+  if !ab2026 stichtag || !ab2026 erklaert || Datum.lt erklaert beginn then none
+  else if !(decide (alterZuBeginn < 4) && reihung && weggefallen) then some false
+  else if erklaert = Datum.plusMonate beginn 3 then none
+  else some (Datum.lt erklaert (Datum.plusMonate beginn 3))
 
 /-- § 16a Abs 2 Z 1: Ausschluss wegen Pflichtverletzung nur bei nicht besuchspflichtigen Kindern nach schriftlicher
 Mahnung, wenn die Pflichten wiederholt und nachweislich nicht erfüllt werden. -/
@@ -120,9 +129,11 @@ def suspendierungDauer (stichtag : Datum) (erstmalig zustimmungAufsicht : Bool) 
 /-- § 16a Abs 3: Darf eine Suspendierung als letztes Mittel in einen Ausschluss umgewandelt werden? Nur nach einer
 weiteren (nicht erstmaligen) Suspendierung und nie bei besuchspflichtigen Kindern; ob es das letzte Mittel ist, ist eine
 Wertung. -/
-def umwandlung (stichtag : Datum) (besuchspflichtig weitereSuspendierung : Bool) (letztesMittel : Wertung) : Option Wertung :=
+def umwandlung (stichtag : Datum) (besuchspflichtig weitereSuspendierung zustimmungAufsicht : Bool)
+    (letztesMittel : Wertung) : Option Wertung :=
   if !ab2026 stichtag then none else some <|
-    if besuchspflichtig || !weitereSuspendierung then .nein else letztesMittel
+    if besuchspflichtig || !weitereSuspendierung || letztesMittel = .nein then .nein
+    else if zustimmungAufsicht then letztesMittel else .offen
 
 /-- Die Tatbestände des § 69 Abs 1. -/
 inductive Tat where
@@ -173,15 +184,17 @@ Suspendierung und nie bei Besuchspflicht. -/
 theorem suspendierung_grenzen :
     suspendierungDauer ⟨2026, 12, 27⟩ true false 28 = some true ∧ suspendierungDauer ⟨2026, 12, 27⟩ true true 29 = some false ∧
     suspendierungDauer ⟨2026, 12, 27⟩ false false 56 = some true ∧ suspendierungDauer ⟨2026, 12, 27⟩ false false 57 = some false ∧
-    suspendierungDauer ⟨2026, 12, 27⟩ false true 90 = some true ∧ umwandlung ⟨2026, 12, 27⟩ true true .ja  = some .nein ∧
-    umwandlung ⟨2026, 12, 27⟩ false false .ja  = some .nein ∧ umwandlung ⟨2026, 12, 27⟩ false true .ja  = some .ja ∧ umwandlung ⟨2026, 12, 27⟩ false true .offen  = some .offen ∧
+    suspendierungDauer ⟨2026, 12, 27⟩ false true 90 = some true ∧ umwandlung ⟨2026, 12, 27⟩ true true true .ja = some .nein ∧
+    umwandlung ⟨2026, 12, 27⟩ false false true .ja = some .nein ∧ umwandlung ⟨2026, 12, 27⟩ false true true .ja = some .ja ∧ umwandlung ⟨2026, 12, 27⟩ false true true .offen = some .offen ∧
+    umwandlung ⟨2026, 12, 27⟩ false true false .ja = some .offen ∧
     ausschlussPflichten ⟨2026, 12, 27⟩ false true true  = some true ∧ ausschlussPflichten ⟨2026, 12, 27⟩ true true true  = some false ∧
     ausschlussPflichten ⟨2026, 12, 27⟩ false false true  = some false ∧ ausschlussPflichten ⟨2026, 12, 27⟩ false true false  = some false := by
   decide
 
-/-- Widerruf: Aufnahme am 14. 9. 2026, bis 14. 12. möglich, am 15. 12. nicht mehr, nie ab vier Jahren. -/
+/-- Widerruf: Aufnahme am 14. 9. 2026, bis 13. 12. möglich, am 14. 12. offen, am 15. 12. nicht mehr, nie ab vier Jahren. -/
 theorem widerruf_grenzen :
-    widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 14⟩ = some true ∧
+    widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 13⟩ = some true ∧
+    widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 14⟩ = none ∧
     widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 15⟩ = some false ∧
     widerruf ⟨2026, 12, 1⟩ 4 true true ⟨2026, 9, 14⟩ ⟨2026, 10, 1⟩ = some false ∧
     widerruf ⟨2026, 12, 1⟩ 3 false true ⟨2026, 9, 14⟩ ⟨2026, 10, 1⟩ = some false ∧
