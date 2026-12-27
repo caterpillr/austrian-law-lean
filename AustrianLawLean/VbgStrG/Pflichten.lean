@@ -43,10 +43,10 @@ als eigenes Dokument; sie ist nicht ausgewertet. Nach § 65 Abs 2 sind am 31. 12
 ## Nicht modelliert
 
 * § 21 Abs 1 (Verordnung, Umgrenzung des Gebiets, Erschließungsvorteil: Eingabe) und die dingliche Wirkung.
-* § 38 Abs 1 bis 6 und 8, § 39 Abs 1 und 2 (Bau- und Erhaltungspflichten); § 38 Abs 7 ab Satz 2 (Festsetzung: wie
-  `VbgStrG.Enteignung.festsetzungRechtzeitig`).
-* Die Entschädigungsansprüche nach § 44 Abs 1 (samt den Fristen Sätze 4 und 5) und Abs 3 Satz 2; die Höhe der Entschädigungen nach §§ 44 und 46; § 46 Abs 3 Satz 2 (Bedingungen), Abs 4 letzter Satz (Vorkehrungen an Gebäuden) und
-  Abs 5 (Beseitigungsauftrag).
+* § 38 Abs 1, 3 und 8, § 39 Abs 1 und 2 (Maßstäbe, Verordnungen); § 38 Abs 2, 4 und 6 stehen in `VbgStrG.Erhaltung`; § 38 Abs 7 ab
+  Satz 2 (Festsetzung: wie `VbgStrG.Enteignung.festsetzungRechtzeitig`).
+* Die Höhe der Entschädigungen nach §§ 44 und 46; § 46 Abs 3 Satz 2 (Bedingungen) und Abs 4 letzter Satz (Vorkehrungen an Gebäuden). Die
+  Ansprüche nach § 44 samt Fristen, § 46 Abs 2 Satz 5 und Abs 5 stehen in `VbgStrG.Erhaltung`.
 * Die Ermessensübung der Behörde („kann“) nach §§ 42, 44 Abs 1 und 45 Abs 2; Zwangsbefugnisse nach § 61.
 * § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `hoechststrafeCent` nimmt die Übertretung als Tatsache; nur das Verschulden bei
   der Beschädigung nach lit a ist gerechnet. Verjährung (§ 31 VStG), die Strafbemessung. Der Vorrang der Gerichte (§ 22 Abs 1 VStG) ist Voraussetzung: die Tat bildet keine gerichtlich strafbare
@@ -57,33 +57,23 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p21/abs4/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
 * @nicht-modelliert 20000752/p44/abs2: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
 * @nicht-modelliert 20000752/p45/abs1: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
-* @nicht-modelliert 20000752/p38/abs1: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs2: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs3: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs4: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs5: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs8: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs6: Anspruch bei Ausschluss der Bewirtschaftung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p38/abs7/satz2: Antrag auf Festsetzung: wie `VbgStrG.Enteignung.festsetzungRechtzeitig`, hier nicht eigens gerechnet
+* @nicht-modelliert 20000752/p38/abs1: Baumaßstab (Wertung)
+* @nicht-modelliert 20000752/p38/abs3: Verordnungsermächtigung
+* @nicht-modelliert 20000752/p38/abs5: die Rechtsfolge folgt allein aus der Befürchtung
+* @nicht-modelliert 20000752/p38/abs8: „möglichst“, ohne Maß
+* @nicht-modelliert 20000752/p38/abs7/satz2: Frist wie `VbgStrG.Enteignung.festsetzungRechtzeitig`
 * @nicht-modelliert 20000752/p38/abs7/satz3: Zuständigkeit und Form, keine eigene Rechtsfolge im Modell
 * @nicht-modelliert 20000752/p44/abs1/satz1: Das Verbot hängt allein an der Eignung, die Benützung zu beeinträchtigen (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer
 * @nicht-modelliert 20000752/p45/abs2: Beseitigung oder Rückschnitt durch die Behörde hängt allein an derselben Eignung (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer
 * @nicht-modelliert 20000752/p46/abs2/satz1: Der Anspruch hängt allein an der wesentlichen Einbuße (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer; die Frist rechnet `VbgStrG.Enteignung.anspruchRechtzeitig`
-* @nicht-modelliert 20000752/p44/abs1/satz2: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p44/abs1/satz3: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p44/abs1/satz4: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p44/abs1/satz5: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p44/abs1/satz6: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p44/abs3/satz2: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs1/satz2: die Befugnis hängt allein an der Eignung (Wertung)
+* @nicht-modelliert 20000752/p44/abs1/satz6: Zuständigkeit und Form
 * @nicht-modelliert 20000752/p44/abs3/satz4: Fassungsvermerk, kein Regelungssatz
-* @nicht-modelliert 20000752/p46/abs2/satz2: Fristen des Anspruchs, wie `VbgStrG.Enteignung.anspruchRechtzeitig`; hier nicht eigens gerechnet
-* @nicht-modelliert 20000752/p46/abs2/satz3: Fristen des Anspruchs, wie `VbgStrG.Enteignung.anspruchRechtzeitig`; hier nicht eigens gerechnet
-* @nicht-modelliert 20000752/p46/abs2/satz4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p46/abs2/satz5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p46/abs3/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p46/abs4/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p46/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p62/abs3: Versuch; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p46/abs2/satz2: Fristen wie `VbgStrG.Enteignung.anspruchRechtzeitig`
+* @nicht-modelliert 20000752/p46/abs2/satz3: Fristen wie `VbgStrG.Enteignung.festsetzungRechtzeitig`
+* @nicht-modelliert 20000752/p46/abs2/satz4: Zuständigkeit und Form
+* @nicht-modelliert 20000752/p46/abs3/satz2: Bedingungen ohne Maß
+* @nicht-modelliert 20000752/p46/abs4/satz3: Vorkehrungen ohne Maß
 -/
 
 -- Modultabelle: §§ 21, 38 Abs 7, 42, 44 bis 46, 62 Vorarlberger Straßengesetz (Gehsteigbeitrag, Duldungen und Verbote für Anrainer, Entschädigungsfristen, Strafen) | `gehsteigbeitraege_hoechstens`, `bebaut_im_ortsgebiet_kein_wasser`
@@ -243,7 +233,8 @@ def beschaedigungUebertretung (tag : Datum) (vorsatz grobFahrlaessig : Bool) : O
     Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet (§ 22 Abs 1 VStG, wie in den anderen
     Straßenmodulen).
     @key 20000752/p62/abs1
-    @key 20000752/p62/abs2 -/
+    @key 20000752/p62/abs2
+    @key 20000752/p62/abs3 -/
 def hoechststrafeCent (tag : Datum) (uebertretung nachStrassenpolizeiStrafbar : Bool) : Option (Option Nat) :=
   seit ab62 tag (if uebertretung && !nachStrassenpolizeiStrafbar then some 200000 else none)
 

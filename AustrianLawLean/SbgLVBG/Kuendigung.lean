@@ -103,19 +103,16 @@ Ausbildungen nach Z 4a.
 
 ## Nicht modelliert
 
-* § 66 Abs 2 Ziffern 1 bis 9 (Gründe): nur der allgemeine Grund als Wertung; Z 4a und Abs 2a (ein Jahr ab Diplom).
+* Die Gründe (§ 66 Abs 2), Abs 2a, 2b und 4, die Entlassung (§ 69), § 64 Abs 3 und 5, das Ende der Kündigungsfrist (§ 67 Abs 1 Satz 2) und
+  § 68 stehen in `SbgLVBG.Beendigung`.
 * Besonderer Kündigungsschutz (zusätzlich zu § 66, § 66 Abs 3; Eingabe `besondererSchutz`): Mutterschutz nach dem MSchG (§ 72 L-VBG
   sinngemäß, in Betrieben unmittelbar; `MSchG.Mutterschutz`, `MSchG.KarenzSchutz`), Väterkarenz nach dem VKG (§ 72 sinngemäß; `VKG.Karenz`),
   begünstigte Behinderte nach § 8 BEinstG (`BEinstG.Kuendigung`); Präsenz- und Zivildienst: § 1 Abs 2 APSG nimmt Landesbedienstete aus, eine
   Salzburger Regel ist nicht gefunden; Personalvertretung ist nicht geprüft.
 * Befristung (§ 11, § 64 Abs 1 Z 7): nur `offen`; keine Prüfung, ob eine Kündigungsmöglichkeit vereinbart ist.
 * Geltung ab 1. 7. 2027: das Modell sagt nichts (`kuendigungsErgebnisAm` liefert `none`).
-* § 66 Abs 2b (Kündigung weiblicher Vertragsbediensteter bei Pensionsanfall: wirksam erst mit dem Anfall).
-* § 66 Abs 4 (Anfechtung nach dem LPVG binnen sechs Monaten: Fristberechnung mit dem Kalender).
 * § 67 Abs 1 Satz 1: die Staffel ist wörtlich gleich der des NÖ-Gesetzes; sie ist hier erneut formalisiert (Abweichungen: keine).
-* Die Entlassung (§ 69 Abs 2) mit ihren Gründen.
-* § 67 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonats wird nicht gerechnet.
-* § 69 Abs 3 und 4 (strafgerichtliches Urteil, Staatsbürgerschaft), § 64 Abs 1 (andere Enden) und Abs 4 (Entgeltfortzahlung).
+* § 64 Abs 1 (andere Enden) und Abs 4 (Entgeltfortzahlung).
 * § 70 (Abfertigung): siehe `SbgLVBG.Abfertigung`.
 -/
 
