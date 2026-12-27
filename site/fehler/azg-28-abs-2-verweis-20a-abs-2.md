@@ -19,7 +19,9 @@ Seit 1. September 2018 (`NOR40206207`) hat Abs 2 keine Ziffern mehr. [BGBl. I Nr
 
 ## Folge
 
-Die alte Z 1 (längere Tagesarbeitszeit) ist entfallen, ihr Verweis hat keinen Gegenstand mehr. Die alte Z 2 entspricht heute den beiden Sätzen des § 20a Abs 2. Ob die Strafdrohung wegen § 1 VStG ohne den richtigen Verweis die Unterbrechung der Ruhezeit ohne Ausgleich noch erfasst, ist offen.
+Die alte Z 1 (längere Tagesarbeitszeit) ist entfallen, ihr Verweis hat keinen Gegenstand mehr. Die alte Z 2 entspricht heute den beiden Sätzen des § 20a Abs 2.
+
+Eine zu kurze Ruhezeit ist dadurch nicht unbedingt straffrei. § 28 Abs 2 Z 3 lit a nennt auch „die tägliche Ruhezeit“ gemäß § 12 Abs. 1 bis 2d; sind die Bedingungen des § 20a Abs 2 nicht erfüllt, darf nicht unterbrochen werden, und dann liegt nahe, dass die ununterbrochene Ruhezeit nach § 12 Abs 1 verletzt ist. Belegt ist dieser Weg durch keine Entscheidung.
 
 ## Rechtsprechung
 

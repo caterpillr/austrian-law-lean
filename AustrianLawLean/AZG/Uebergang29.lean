@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, AZG (Gesetzesnummer `10008238`): § 29 (`NOR12113176`), § 30
 (`NOR12095949`), § 31 (`NOR12095950`), § 32 (`NOR40269388`), § 32a (`NOR12113720`), § 32b (`NOR40081016`), § 33 (`NOR40243251`), § 34
-(`NOR40269389`). Die Übergangsbestimmungen des § 32c stehen in `AZG.Normalarbeitszeit4` (Abs 10) und sind dort verzeichnet. Die Frist des
+(`NOR40269389`). Die Kundmachungstage zu § 34 Abs 29, 39 und 40 sind am BGBl. gelesen: BGBl. I Nr. 42/2016 (ausgegeben am 10. Juni
+2016, Durchführungsrechtsakte in Kraft am 15. Juni 2016), BGBl. I Nr. 189/2023 (31. Dezember 2023) und BGBl. I Nr. 19/2025 (30. Mai
+2025). Die Übergangsbestimmungen des § 32c stehen in `AZG.Normalarbeitszeit4` (Abs 10) und sind dort verzeichnet. Die Frist des
 § 17 Abs 4 nach § 34 Abs 38 rechnet `AZG.EinsatzUndKontrolle16`.
 
 Zitate:
@@ -91,17 +93,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 27. Dezember 2026: Justiz unter ‚AZG §29‘ bis ‚AZG §34‘ (je 0 Treffer), dazu in den Entscheidungstexten ‚32b AZG‘
 (0 Treffer) und ‚32c Abs 10 AZG‘ (1 Treffer). VwGH und VfGH wurden für diese Paragrafen nicht abgefragt.
 
-* **OGH 8ObA77/18h** (`ECLI:AT:OGH0002:2019:008OBA00077.18H.1216.000`, 16. Dezember 2019): Eine kollektivvertragliche Regelung, die
-  gegenüber einer Gleitzeit mit bis zu zwölf Stunden günstiger ist, wird nach § 32c Abs 10 durch die Novelle 2018 ‚nicht berührt‘
-  (Module `AZG.Normalarbeitszeit4`).
+* **OGH 8ObA77/18h** (`ECLI:AT:OGH0002:2019:008OBA00077.18H.1216.000`, 16. Dezember 2019): Die Beschränkung der täglichen Arbeitszeit
+  des dort beurteilten Kollektivvertrags ist gegenüber einer Gleitzeit nach § 4b mit bis zu zwölf Stunden günstiger und wird nach
+  § 32c Abs 10 durch die Novelle 2018 ‚nicht berührt‘; sie geht einer solchen Betriebsvereinbarung vor (Module
+  `AZG.Normalarbeitszeit4`).
 
 ## Spannungen
 
-### Verweis auf den aufgehobenen § 32
-**Art:** Wortlautfrage
-§ 30 Abs 1 lässt Vorschriften außer Kraft treten, ‚soweit § 32 nicht anderes bestimmt‘. Der § 32, den er meinte (Weitergelten von
-Arbeitnehmerschutzvorschriften), trat am 1. Mai 1997 außer Kraft (§ 34 Abs 8); § 32 ist heute die Bezugnahme auf Richtlinien. Der
-Verweis ist überholt, für heutige Fälle folgt daraus nichts Neues.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 30 Abs 1 lässt Vorschriften außer Kraft treten, ‚soweit § 32 nicht anderes bestimmt‘. Der § 32, den er meinte (Weitergelten von
+  Arbeitnehmerschutzvorschriften), trat am 1. Mai 1997 außer Kraft (§ 34 Abs 8); § 32 ist heute die Bezugnahme auf Richtlinien. Der
+  Verweis ist überholt, für heutige Fälle folgt daraus nichts Neues.
 
 **Befunde:**
 
@@ -331,6 +333,7 @@ def ausserKraft : Nat → Option Datum
   | 20 => some ⟨2007, 4, 11⟩
   | 24 => some ⟨2012, 7, 1⟩
   | 27 => some ⟨2015, 1, 1⟩
+  | 29 => some ⟨2016, 6, 15⟩
   | 31 => some ⟨2016, 2, 18⟩
   | 34 => some ⟨2017, 7, 1⟩
   | 35 => some ⟨2017, 8, 1⟩
@@ -342,7 +345,7 @@ def ausserKraft : Nat → Option Datum
 def hemmungUebergang (fristBeginn : Datum) : Bool := Datum.le ⟨2008, 1, 1⟩ fristBeginn
 
 /-- Außerkrafttretenssätze des § 34 (§ 19 Abs 4, § 19, § 28 Abs 1a Z 11 und § 32, § 1 Abs 2 Z 7, §§ 13 Abs 4 und 5, § 11 Abs 8 bis 10,
-    § 18e Abs 5, § 24, § 11 Abs 7, § 7 Abs 2, 4, 4a und § 20b Abs 6) stehen in `ausserKraft`.
+    § 32c Abs 9 nach Abs 29, § 18e Abs 5, § 24, § 11 Abs 7, § 7 Abs 2, 4, 4a und § 20b Abs 6) stehen in `ausserKraft`.
     @key p34/abs4/satz2
     @key p34/abs7/satz2
     @key p34/abs8/satz2
@@ -400,7 +403,8 @@ theorem azg_ausserkraft_grenzen :
     schonAusserKraft 4 ⟨1994, 6, 30⟩ = false ∧ schonAusserKraft 4 ⟨1994, 7, 1⟩ = true ∧ schonAusserKraft 7 ⟨1996, 12, 31⟩ = false ∧
     schonAusserKraft 7 ⟨1997, 1, 1⟩ = true ∧ schonAusserKraft 8 ⟨1997, 5, 1⟩ = true ∧ schonAusserKraft 17 ⟨2005, 1, 1⟩ = true ∧
     schonAusserKraft 19 ⟨2006, 7, 1⟩ = true ∧ schonAusserKraft 20 ⟨2007, 4, 11⟩ = true ∧ schonAusserKraft 24 ⟨2012, 7, 1⟩ = true ∧
-    schonAusserKraft 27 ⟨2015, 1, 1⟩ = true ∧ schonAusserKraft 31 ⟨2016, 2, 18⟩ = true ∧ schonAusserKraft 34 ⟨2017, 6, 30⟩ = false ∧
+    schonAusserKraft 27 ⟨2015, 1, 1⟩ = true ∧ schonAusserKraft 29 ⟨2016, 6, 15⟩ = true ∧ schonAusserKraft 29 ⟨2016, 6, 14⟩ = false ∧
+    schonAusserKraft 31 ⟨2016, 2, 18⟩ = true ∧ schonAusserKraft 34 ⟨2017, 6, 30⟩ = false ∧
     schonAusserKraft 34 ⟨2017, 7, 1⟩ = true ∧ schonAusserKraft 35 ⟨2017, 8, 1⟩ = true ∧ schonAusserKraft 37 ⟨2018, 9, 1⟩ = true ∧
     schonAusserKraft 8 ⟨1997, 4, 30⟩ = false ∧ schonAusserKraft 17 ⟨2004, 12, 31⟩ = false ∧
     schonAusserKraft 19 ⟨2006, 6, 30⟩ = false ∧ schonAusserKraft 20 ⟨2007, 4, 10⟩ = false ∧ schonAusserKraft 24 ⟨2012, 6, 30⟩ = false ∧

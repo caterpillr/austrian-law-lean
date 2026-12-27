@@ -1122,10 +1122,12 @@ theorem arbeitszeit_hinweise :
     AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein ∧
-    AZG.Aufzeichnungen25.uebermittlungGeschuldet true false = true ∧
-    AZG.Aufzeichnungen25.uebermittlungGeschuldet true true = false ∧
-    AZG.Aufzeichnungen25.hemmungZ1 ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 20⟩ (some ⟨2027, 4, 10⟩) = some ⟨2027, 4, 21⟩ ∧
-    AZG.Aufzeichnungen25.hemmungZ1 ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) = some ⟨2027, 3, 31⟩ := by
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true false = some true ∧
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true true = some false ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 20⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 4 21).toTag) ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 3 31).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

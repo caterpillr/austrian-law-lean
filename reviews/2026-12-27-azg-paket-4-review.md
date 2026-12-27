@@ -197,3 +197,48 @@ Kundmachungstage). Die Druckluft- und Taucherarbeiten-Verordnung. Im Volltext ni
 VfGH-Entscheidungen; OLG Wien 7Ra11/26b, 9ObA34/10f und 9ObA8/18v nur an den tragenden Stellen; RS0051981, RS0051988 und RS0051543
 nur über das Zitatwerkzeug. EuGH C-344/19 und C-55/18 nur die zitierten Wendungen. Zwölf Abrufe der Rechtsprechung (Suchen und
 Entscheidungstexte) plus Rechtssätze aus dem Zwischenspeicher.
+
+## Erledigung
+
+Alle 19 Befunde am Normtext geprüft und bestätigt; keiner zurückgewiesen. Zu § 26 wurde die RIS-Fassung zum 1. Jänner 2010 gelesen.
+
+* **K1.1:** `zugangGleitzeit` hat Zeiterfassungssystem, Ende der Periode und Verlangen; Ergebnis ist Abschrift (ja/nein) und Einsicht (dreiwertig).
+  Beispiel: Ohne System Einsicht auch ohne Verlangen (`⟨false, .ja⟩`), mit System ohne Verlangen keine Abschrift, Einsicht offen. Lesart von
+  ‚andernfalls‘ unter den Wortlautfragen. Statt `none` trägt das Ergebnis die beiden Rechte getrennt.
+* **K1.2:** Nur verwehrte Tage in der laufenden Frist zählen; Übermittlung vor der Verweigerung und Ende vor Beginn sind `none`. Beispiel: Verwehrt
+  ab 1. Jänner und vor Fristbeginn übermittelt ändert nichts. Weitere Verweigerungszeiträume: neuer Aufruf (Docstring).
+* **K1.3:** `nein` nur, wenn alle drei Ausrichtungen 30 überschreiten; `azg_ruf_leere_monate` beweist, dass ein leerer Monat vorn oder hinten
+  nichts ändert. Beispiel: `[1,15,15]` und `[0,1,15,15]` sind beide offen. `[11,10,10]` ist damit offen statt nein.
+* **K2.1:** Fehlerseite, Wortlautfrage und `site/befunde.md`: ‚nicht unbedingt straffrei‘, Weg über § 12 Abs 1 als nahe liegend, ohne
+  Entscheidung.
+* **K2.2:** `vereinbarungZulaessig` prüft zusätzlich die wöchentlichen Ruhezeiten (`ARG.SchichtUndErsatzruhe5.rufbereitschaftOk`). Beispiel:
+  `[10]` mit drei Ruhezeiten ist nein. Frage neu gefasst.
+* **K2.3:** Neue Funktion `strafrahmenFuer` mit Alter, Ausnahmen des § 1 Abs 2 (`AZG.Geltungsbereich1.azgGilt`) und handelndem Organ. Beispiel:
+  Bäckerei oder Organ des Landes: kein Rahmen. Antwort neu.
+* **K2.4:** `erfasst` dreiwertig; Hochofen bis 30 °C offen, Wortlautfrage.
+* **K2.5:** `tagMitReise` mit Angabe, ob nach der Reise gearbeitet wird. Beispiel: 4 Stunden Arbeit nach 10 Stunden Reise: offen. Frage
+  nachgezogen.
+* **K2.6:** `aufzeichnungsUmfang`, `pausenaufzeichnungEntfaellt` und `uebermittlungGeschuldet` mit Datum, vor 2015 `none`; `hemmungZ2` mit
+  Fristbeginn über `Uebergang29.hemmungUebergang` (vor 2008 nein). Beispiel: 31. Dezember 2014 `none`.
+* **K2.7:** `ausserKraft` kennt Abs 29 (§ 32c Abs 9, 15. Juni 2016), Grenzsatz am 14. und 15. Juni.
+* **K2.8:** Befundzeile berichtigt. **K2.9:** Text der Fristen-Seite in drei Sätzen, Sollwerte nachgezogen (ein ‚eine‘ weniger).
+* **K3.1:** `unterbrechungZulaessig` nimmt einen Kalender; freier 14. Tag bis zum nächsten Werktag offen. `hemmungZ1` gibt ein `Ende`
+  (am freien Tag beide Enden); auch eine Verweigerung zwischen rechnerischem und verschobenem Ende bleibt offen.
+* **K3.2:** `p26/abs2/satz3` und `p34/abs29/satz1` mit den Befunden erledigt; `p22/abs2/satz2` steht an `nichtVolleWocheOk`.
+* **K3.3:** Fünf VfGH-Rechtssätze gelesen und in `AZG.Strafen28` eingetragen (B300/80 und B505/79 zu § 28; drei ohne Bezug zu § 28).
+* **K4.1:** Satz gestrichen. **K4.2:** Fundstelle 9ObA103/18i ergänzt. **K4.3, K4.4:** Fragen neu gefasst.
+* **Nachgeholt:** Kundmachungstage 10. Juni 2016 (Inkrafttreten 15. Juni 2016), 31. Dezember 2023 und 30. Mai 2025 stimmen mit dem Modell.
+  8ObA77/18h gelesen, Wiedergabe im Kopf genauer gefasst. Die `**Art:** Wortlautfrage`-Einträge sind jetzt Wortlautfragen ohne eigenen
+  Rechtssatz.
+
+**Signaturen:** `zugangGleitzeit`, `pausenaufzeichnungEntfaellt`, `aufzeichnungsUmfang`, `uebermittlungGeschuldet`, `hemmungZ1`, `hemmungZ2`,
+`vereinbarungZulaessig`, `unterbrechungZulaessig`, `tagMitReise` (samt `Tag`), `erfasst`; neu `strafrahmenFuer`, `bloeckeAb`, `verschoben`.
+Keine davon war veröffentlicht, daher keine Zeile in `CORRECTIONS.md`.
+
+**Offenes:** Beginn des Dreimonatszeitraums; Lesart ‚andernfalls‘; Hochofen ohne 30 °C; Arbeit nach der Reise; Verschiebung des Endes einer
+gehemmten Verfallsfrist. Kein Gate, kein Vollbau, `site/build.py` nicht gelaufen.
+
+**Mutation** (`tools/mutiere.py -j 1`, nur geänderte und neue Definitionen): `Aufzeichnungen25` 64 gültig, 63 getötet, 1 überlebt
+(`hemmungZ1`, ‚vor‘ gegen ‚bis‘ beim Fristbeginn: bei gleichen Tagen liefern beide Zweige dasselbe, gleichwertig; `verschoben` ohne gültigen
+Mutanten); `Rufbereitschaft20a` 68 von 68; `GefaehrlicheArbeiten21` 7 von 7; `Strafen28` 7 von 7 (im ersten Lauf 3 Überlebende bei den
+durchgereichten Angaben, Beispiele ergänzt); `Uebergang29` 52 von 52.

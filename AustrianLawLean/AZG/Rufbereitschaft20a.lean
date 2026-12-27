@@ -1,5 +1,7 @@
+import AustrianLawLean.ARG.SchichtUndErsatzruhe5
 import AustrianLawLean.AZG.Ruhezeiten
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -8,7 +10,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, AZG (Gesetzesnummer `10008238`): § 20a (`NOR40206207`), § 20b
 (`NOR40206208`). § 20a Abs 2 gilt in dieser Fassung ab 1. September 2018 (§ 34 Abs 37); vorher antwortet `unterbrechungZulaessig` mit
 `offen`. Die übrigen Funktionen rechnen die geltende Fassung. Rufbereitschaft nach § 19a (Ärzte, Ruferreichbarkeit) steht nicht hier;
-die Ersatzruhe und die Grenze im Arbeitsruhegesetz (§ 6a ARG) stehen in `ARG.SchichtUndErsatzruhe5`.
+die Ersatzruhe steht in `ARG.SchichtUndErsatzruhe5`, ebenso die Grenze des § 6a ARG (zwei wöchentliche Ruhezeiten im Monat), die
+`vereinbarungZulaessig` mitprüft.
 
 Zitate:
 * **§ 20a AZG:**
@@ -65,29 +68,37 @@ zu ‚Rufbereitschaft AZG‘ (18 Treffer, nicht alle gelesen). Gelesen und einge
 **Art:** Unionsrecht
 RS0021691 wertet die ‚bloße Rufbereitschaft‘ nicht als Arbeitszeit. Nach EuGH C-344/19 kommt es auf eine Gesamtbeurteilung an: Sind die
 Einschränkungen ganz erheblich (etwa kurze Zeit bis zum Einsatzort, häufige Einsätze), ist die gesamte Zeit Arbeitszeit. Ob eine
-österreichische Rufbereitschaft diese Schwelle erreicht, entscheidet der Einzelfall; `blosseRufbereitschaft` antwortet dann `offen`.
+österreichische Rufbereitschaft diese Schwelle erreicht, entscheidet der Einzelfall; `AZG.Rufbereitschaft20a.blosseRufbereitschaft`
+antwortet dann `offen`.
 
 ### Reisezeit ohne Untergrenze der Ruhezeit
 **Art:** Unionsrecht
 § 20b Abs 3 Satz 1 nennt bei ausreichenden Erholungsmöglichkeiten keine Untergrenze. Art 3 der Richtlinie 2003/88/EG verlangt
-grundsätzlich elf Stunden je 24 Stunden. `reiseRuhezeitOk` antwortet unter acht Stunden deshalb `offen`; ob der Richtlinie andere
-Ausnahmen genügen, wird nicht entschieden.
+grundsätzlich elf Stunden je 24 Stunden. `AZG.Rufbereitschaft20a.reiseRuhezeitOk` antwortet unter acht Stunden deshalb `offen`; ob der
+Richtlinie andere Ausnahmen genügen, wird nicht entschieden.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 20b Abs 2: ‚Durch Reisezeiten können die Höchstgrenzen der Arbeitszeit überschritten werden.‘ Arbeitet man nach der Reise weiter und
+  überschreitet erst damit die Grenze, sagt der Satz nicht, ob die Grenze durch die Reise oder durch die Arbeit überschritten ist;
+  `AZG.Rufbereitschaft20a.tagMitReise` antwortet dann `offen`.
 
 **Befunde:**
 
-* Ohne Kollektivvertrag sind höchstens zehn Tage Rufbereitschaft im Monat erlaubt; mit Kollektivvertrag 30 Tage in drei Monaten
-  (`azg_ruf_vereinbarung`).
+* Ohne Kollektivvertrag sind höchstens zehn Tage Rufbereitschaft im Monat erlaubt, mit Kollektivvertrag 30 Tage in drei Monaten, und
+  nur in zwei wöchentlichen Ruhezeiten je Monat (`azg_ruf_vereinbarung`).
 * Wird man in der Rufbereitschaft zur Arbeit gerufen, darf die Ruhezeit nur unterbrochen werden, wenn ein Teil mindestens acht
   Stunden dauert und binnen zwei Wochen eine andere Ruhezeit um vier Stunden länger wird (`azg_ruf_unterbrechung`).
 
 **Annahmen:**
 
-* ‚Pro Monat‘ ist der Kalendermonat. Ob ein ‚Zeitraum von drei Monaten‘ fest oder gleitend läuft, sagt der Text nicht: Überschreitet
-  nur ein gleitendes Fenster die 30 Tage, ist das Ergebnis `offen`.
+* ‚Pro Monat‘ ist der Kalendermonat. Ob ein ‚Zeitraum von drei Monaten‘ fest oder gleitend läuft und wo er beginnt, sagt der Text
+  nicht: `nein` nur, wenn jede der drei Ausrichtungen fester Blöcke und damit auch das gleitende Fenster 30 Tage überschreitet; sonst
+  bei Überschreitung im gleitenden Fenster `offen`.
 * Gezählt werden Tage, an denen Rufbereitschaft vereinbart ist, nicht Dienste; ein Dienst über Mitternacht ist vom Aufrufer
   zuzuordnen.
 * ‚Innerhalb von zwei Wochen‘: Der Ausgleich liegt nach dem Tag des Einsatzes und spätestens am 14. Tag danach (§ 902 Abs 2 ABGB);
-  liegt er am Tag selbst oder davor, ist das Ergebnis `offen`.
+  liegt er am Tag selbst oder davor, ist das Ergebnis `offen`. Ist der 14. Tag frei, ist bis zum nächsten Werktag `offen` (§ 903 ABGB,
+  Art 5 EuFrÜb).
 * Zeiten in Minuten.
 
 ## Nicht modelliert
@@ -106,6 +117,7 @@ set_option autoImplicit false
 namespace AustrianLawLean.AZG.Rufbereitschaft20a
 
 open Grundlagen (Datum)
+open Grundlagen.Fristende
 open Grundlagen.Wertung (Wertung)
 
 /-! ## § 20a Abs 1: Wie oft? -/
@@ -113,24 +125,30 @@ open Grundlagen.Wertung (Wertung)
 /-- Höchstsumme dreier aufeinanderfolgender Monate (gleitendes Fenster). -/
 def dreiMonateHoechstens : List Nat → Nat
   | a :: b :: c :: r => max (a + b + c) (dreiMonateHoechstens (b :: c :: r))
-  | l => l.foldl (· + ·) 0
+  | l => l.sum
 
 /-- Höchstsumme fester Dreimonatsblöcke, beginnend beim ersten Monat. -/
 def bloeckeHoechstens : List Nat → Nat
   | a :: b :: c :: r => max (a + b + c) (bloeckeHoechstens r)
-  | l => l.foldl (· + ·) 0
+  | l => l.sum
 
-/-- § 20a Abs 1: Darf Rufbereitschaft außerhalb der Arbeitszeit so oft vereinbart werden? `monate`: je Kalendermonat die Zahl der Tage mit
-    vereinbarter Rufbereitschaft, in Folge. Höchstens zehn Tage je Monat (Satz 1); lässt der Kollektivvertrag es zu, dürfen es in drei
-    Monaten 30 Tage sein (Satz 2). Mehr ist unwirksam (RS0105250).
+/-- Wie `bloeckeHoechstens`, mit einem ersten Block von nur `versatz` Monaten (0, 1 oder 2). -/
+def bloeckeAb (versatz : Nat) (monate : List Nat) : Nat :=
+  max (monate.take versatz).sum (bloeckeHoechstens (monate.drop versatz))
+
+/-- § 20a Abs 1 und § 6a ARG: Darf Rufbereitschaft außerhalb der Arbeitszeit so oft vereinbart werden? `monate`: je Kalendermonat die Zahl
+    der Tage mit vereinbarter Rufbereitschaft, in Folge. `ruhezeiten`: die höchste Zahl der wöchentlichen Ruhezeiten eines dieser Monate,
+    in denen sie vereinbart ist (§ 6a ARG: höchstens zwei). Höchstens zehn Tage je Monat (Satz 1); lässt der Kollektivvertrag es zu,
+    dürfen es in drei Monaten 30 Tage sein (Satz 2). Mehr ist unwirksam (RS0105250).
     @key p20a/abs1/satz1
     @key p20a/abs1/satz2 -/
-def vereinbarungZulaessig (monate : List Nat) (kvLaesstZu : Bool) : Wertung :=
-  if monate.all (fun m => decide (m ≤ 10)) then .ja
+def vereinbarungZulaessig (monate : List Nat) (kvLaesstZu : Bool) (ruhezeiten : Nat) : Wertung :=
+  if !ARG.SchichtUndErsatzruhe5.rufbereitschaftOk ruhezeiten then .nein
+  else if monate.all (fun m => decide (m ≤ 10)) then .ja
   else if !kvLaesstZu then .nein
   else if dreiMonateHoechstens monate ≤ 30 then .ja
-  else if bloeckeHoechstens monate ≤ 30 then .offen
-  else .nein
+  else if 30 < bloeckeAb 0 monate && 30 < bloeckeAb 1 monate && 30 < bloeckeAb 2 monate then .nein
+  else .offen
 
 /-! ## § 20a Abs 2: Einsatz während der Rufbereitschaft -/
 
@@ -139,11 +157,12 @@ def neuAb : Datum := ⟨2018, 9, 1⟩
 
 /-- § 20a Abs 2: Darf die tägliche Ruhezeit durch den Einsatz unterbrochen werden? `teileMinuten`: die Teile der unterbrochenen Ruhezeit.
     Ein Teil muss mindestens acht Stunden dauern (Satz 2), und eine andere tägliche Ruhezeit innerhalb von zwei Wochen um vier Stunden
-    länger werden (Satz 1). `ausgleichstag`: Tag der verlängerten Ruhezeit (`none`: keine), `verlaengerungMinuten`: um wie viel.
+    länger werden (Satz 1). `ausgleichstag`: Tag der verlängerten Ruhezeit (`none`: keine), `verlaengerungMinuten`: um wie viel. Ist der
+    14. Tag nach dem Einsatz frei, ist bis zum nächsten Werktag `offen` (Kalender `k`).
     @key p20a/abs2/satz1
     @key p20a/abs2/satz2 -/
-def unterbrechungZulaessig (einsatz : Datum) (teileMinuten : List Nat) (ausgleichstag : Option Datum) (verlaengerungMinuten : Nat) :
-    Wertung :=
+def unterbrechungZulaessig (k : Fristkalender) (einsatz : Datum) (teileMinuten : List Nat) (ausgleichstag : Option Datum)
+    (verlaengerungMinuten : Nat) : Wertung :=
   if Datum.lt einsatz neuAb then .offen
   else if !teileMinuten.any (fun m => decide (480 ≤ m)) then .nein
   else match ausgleichstag with
@@ -151,8 +170,7 @@ def unterbrechungZulaessig (einsatz : Datum) (teileMinuten : List Nat) (ausgleic
     | some t =>
       if verlaengerungMinuten < 240 then .nein
       else if !Datum.lt einsatz t then .offen
-      else if Datum.le t (einsatz.plusTage 14) then .ja
-      else .nein
+      else Grundlagen.MaterielleFrist.inFristVerschiebungOffen k (einsatz.plusTage 14) t
 
 /-- Abgrenzung zur Arbeitsbereitschaft (RS0051403, EuGH C-344/19): Ist es bloße Rufbereitschaft, also nicht Arbeitszeit? Muss man sich an
     einem vom Arbeitgeber bestimmten Ort aufhalten, ist es keine. Sonst kommt es darauf an, ob die Einschränkungen die freie Zeit ganz
@@ -174,14 +192,18 @@ def reisezeitLiegtVor (ueberAuftrag voruebergehendVerlassen andererArbeitsort ar
 /-- Ergebnis eines Tages mit Reisezeit (Minuten). -/
 structure Tag where
   arbeitszeit : Nat
-  hoechstgrenzeVerletzt : Bool
+  hoechstgrenzeVerletzt : Wertung
   deriving DecidableEq, Repr
 
 /-- § 20b Abs 2: Die Höchstgrenzen dürfen durch Reisezeiten überschritten werden; die Reisezeit bleibt Arbeitszeit (RS0021607). Verletzt ist
-    die Grenze nur, wenn schon die Arbeit ohne Reise darüber liegt.
+    die Grenze, wenn schon die Arbeit ohne Reise darüber liegt. `arbeitNachReise`: Es wird auch nach der Reise noch gearbeitet; kommt man
+    erst damit über die Grenze, ist offen, ob die Reise sie überschreitet (Wortlautfrage im Dateikopf).
     @key p20b/abs2 -/
-def tagMitReise (arbeitOhneReise reise hoechstens : Nat) : Tag :=
-  ⟨arbeitOhneReise + reise, decide (hoechstens < arbeitOhneReise)⟩
+def tagMitReise (arbeitOhneReise reise hoechstens : Nat) (arbeitNachReise : Bool) : Tag :=
+  ⟨arbeitOhneReise + reise,
+    if hoechstens < arbeitOhneReise then .ja
+    else if arbeitNachReise && decide (hoechstens < arbeitOhneReise + reise) then .offen
+    else .nein⟩
 
 /-- § 20b Abs 3 und 4: Genügt die tägliche Ruhezeit (Minuten) nach einer Reise? Elf Stunden genügen immer (in jedem Zweig, § 12). Mit ausreichenden
     Erholungsmöglichkeiten darf verkürzt werden; unter acht Stunden ist das wegen Art 3 der Richtlinie `offen`. Ohne ausreichende
@@ -211,26 +233,95 @@ def anzurechnendeMinuten (wegenVerkuerzungNachAbs4 : Bool) (vorgesehenerBeginn t
 
 /-! ## Sätze -/
 
-/-- Zehn Tage je Monat; mit Kollektivvertrag 30 in drei Monaten, gleitendes Fenster offen. -/
+/-- Zehn Tage je Monat; mit Kollektivvertrag 30 in drei Monaten, unklare Ausrichtung offen; höchstens zwei wöchentliche Ruhezeiten. -/
 theorem azg_ruf_vereinbarung :
-    vereinbarungZulaessig [10, 10, 10] false = .ja ∧ vereinbarungZulaessig [11] false = .nein ∧
-    vereinbarungZulaessig [11, 9, 10] true = .ja ∧ vereinbarungZulaessig [11, 10, 10] true = .nein ∧
-    vereinbarungZulaessig [30] true = .ja ∧ vereinbarungZulaessig [31] true = .nein ∧
-    vereinbarungZulaessig [0, 15, 15] true = .ja ∧ vereinbarungZulaessig [0, 15, 15, 1] true = .offen ∧
-    vereinbarungZulaessig [0, 15, 16] true = .nein ∧ vereinbarungZulaessig [0, 15, 15, 30] true = .offen ∧ vereinbarungZulaessig [] false = .ja ∧
-    vereinbarungZulaessig [15, 15, 0, 15, 15, 1] true = .nein ∧ vereinbarungZulaessig [15, 15, 0, 15, 15, 0] true = .ja := by
+    vereinbarungZulaessig [10, 10, 10] false 2 = .ja ∧ vereinbarungZulaessig [10] false 3 = .nein ∧
+    vereinbarungZulaessig [30] true 3 = .nein ∧ vereinbarungZulaessig [11] false 2 = .nein ∧
+    vereinbarungZulaessig [11, 9, 10] true 2 = .ja ∧ vereinbarungZulaessig [11, 10, 10] true 2 = .offen ∧
+    vereinbarungZulaessig [30] true 2 = .ja ∧ vereinbarungZulaessig [31] true 2 = .nein ∧
+    vereinbarungZulaessig [0, 15, 15] true 2 = .ja ∧ vereinbarungZulaessig [0, 1, 15, 15] true 2 = .offen ∧
+    vereinbarungZulaessig [1, 15, 15] true 2 = .offen ∧ vereinbarungZulaessig [0, 15, 15, 1] true 2 = .offen ∧
+    vereinbarungZulaessig [15, 15, 15] true 2 = .offen ∧ vereinbarungZulaessig [16, 16, 16] true 2 = .nein ∧
+    vereinbarungZulaessig [31, 0, 0] true 2 = .nein ∧ vereinbarungZulaessig [0, 15, 15, 30] true 2 = .offen ∧
+    vereinbarungZulaessig [] false 0 = .ja ∧
+    vereinbarungZulaessig [15, 15, 0, 15, 15, 1] true 2 = .offen ∧ vereinbarungZulaessig [15, 15, 0, 15, 15, 0] true 2 = .ja := by
   decide +kernel
 
-/-- Acht Stunden an einem Stück, vier Stunden länger binnen 14 Tagen. -/
+theorem dreiMonate_null_davor (l : List Nat) : dreiMonateHoechstens (0 :: l) = dreiMonateHoechstens l := by
+  match l with
+  | [] => rfl
+  | [_] => simp [dreiMonateHoechstens]
+  | [_, _] => simp [dreiMonateHoechstens]
+  | a :: b :: c :: r => simp only [dreiMonateHoechstens]; omega
+
+theorem dreiMonate_null_danach (l : List Nat) : dreiMonateHoechstens (l ++ [0]) = dreiMonateHoechstens l := by
+  induction l using dreiMonateHoechstens.induct with
+  | case1 a b c r ih => simp only [List.cons_append, dreiMonateHoechstens] at ih ⊢; rw [ih]
+  | case2 l h =>
+    match l, h with
+    | [], _ => rfl
+    | [_], _ => simp [dreiMonateHoechstens]
+    | [_, _], _ => simp [dreiMonateHoechstens] <;> omega
+    | a :: b :: c :: r, h => exact absurd rfl (h a b c r)
+
+theorem bloecke_null_danach (l : List Nat) : bloeckeHoechstens (l ++ [0]) = bloeckeHoechstens l := by
+  induction l using bloeckeHoechstens.induct with
+  | case1 a b c r ih => simp only [List.cons_append, bloeckeHoechstens, ih]
+  | case2 l h =>
+    match l, h with
+    | [], _ => rfl
+    | [_], _ => simp [bloeckeHoechstens]
+    | [_, _], _ => simp [bloeckeHoechstens] <;> omega
+    | a :: b :: c :: r, h => exact absurd rfl (h a b c r)
+
+/-- Ein leerer Monat davor verschiebt nur die drei Ausrichtungen gegeneinander. -/
+theorem bloeckeAb_null_davor (l : List Nat) :
+    bloeckeAb 0 (0 :: l) = bloeckeAb 2 l ∧ bloeckeAb 1 (0 :: l) = bloeckeAb 0 l ∧ bloeckeAb 2 (0 :: l) = bloeckeAb 1 l := by
+  match l with
+  | [] => decide
+  | [a] => simp [bloeckeAb, bloeckeHoechstens]
+  | a :: b :: r => simp [bloeckeAb, bloeckeHoechstens] <;> omega
+
+theorem bloeckeAb_null_danach (l : List Nat) :
+    bloeckeAb 0 (l ++ [0]) = bloeckeAb 0 l ∧ bloeckeAb 1 (l ++ [0]) = bloeckeAb 1 l ∧ bloeckeAb 2 (l ++ [0]) = bloeckeAb 2 l := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [bloeckeAb, bloecke_null_danach]
+  · match l with
+    | [] => decide
+    | a :: r => simp [bloeckeAb, bloecke_null_danach]
+  · match l with
+    | [] => decide
+    | [a] => simp [bloeckeAb, bloeckeHoechstens]
+    | a :: b :: r => simp [bloeckeAb, bloecke_null_danach]
+
+/-- Befund (§ 20a Abs 1): Ein leerer Monat am Anfang oder am Ende der Liste ändert das Ergebnis nie. -/
+theorem azg_ruf_leere_monate (l : List Nat) (kv : Bool) (r : Nat) :
+    vereinbarungZulaessig (0 :: l) kv r = vereinbarungZulaessig l kv r ∧
+    vereinbarungZulaessig (l ++ [0]) kv r = vereinbarungZulaessig l kv r := by
+  constructor
+  · obtain ⟨h0, h1, h2⟩ := bloeckeAb_null_davor l
+    unfold vereinbarungZulaessig
+    rw [h0, h1, h2, dreiMonate_null_davor]
+    have hr : ∀ a b c : Bool, (c && a && b) = (a && b && c) := by decide
+    simp only [List.all_cons, Nat.zero_le, decide_true, Bool.true_and, hr]
+  · obtain ⟨h0, h1, h2⟩ := bloeckeAb_null_danach l
+    unfold vereinbarungZulaessig
+    rw [h0, h1, h2, dreiMonate_null_danach]
+    simp [List.all_append]
+
+/-- Acht Stunden an einem Stück, vier Stunden länger binnen 14 Tagen; fällt der 14. Tag auf Samstag, bis Montag offen. -/
 theorem azg_ruf_unterbrechung :
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [480, 120] (some ⟨2026, 3, 16⟩) 240 = .ja ∧
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [480, 120] (some ⟨2026, 3, 17⟩) 240 = .nein ∧
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [479, 300] (some ⟨2026, 3, 3⟩) 240 = .nein ∧
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [480] (some ⟨2026, 3, 3⟩) 239 = .nein ∧
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [480] none 240 = .nein ∧
-    unterbrechungZulaessig ⟨2026, 3, 2⟩ [480] (some ⟨2026, 3, 2⟩) 240 = .offen ∧
-    unterbrechungZulaessig ⟨2018, 9, 1⟩ [480] (some ⟨2018, 9, 2⟩) 240 = .ja ∧
-    unterbrechungZulaessig ⟨2018, 8, 31⟩ [480] (some ⟨2018, 9, 1⟩) 240 = .offen := by
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [480, 120] (some ⟨2026, 3, 16⟩) 240 = .ja ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [480, 120] (some ⟨2026, 3, 17⟩) 240 = .nein ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 7⟩ [480] (some ⟨2026, 3, 21⟩) 240 = .ja ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 7⟩ [480] (some ⟨2026, 3, 23⟩) 240 = .offen ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 7⟩ [480] (some ⟨2026, 3, 24⟩) 240 = .nein ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [479, 300] (some ⟨2026, 3, 3⟩) 240 = .nein ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [480] (some ⟨2026, 3, 3⟩) 239 = .nein ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [480] none 240 = .nein ∧
+    unterbrechungZulaessig argKalender ⟨2026, 3, 2⟩ [480] (some ⟨2026, 3, 2⟩) 240 = .offen ∧
+    unterbrechungZulaessig argKalender ⟨2018, 9, 1⟩ [480] (some ⟨2018, 9, 2⟩) 240 = .ja ∧
+    unterbrechungZulaessig argKalender ⟨2018, 8, 31⟩ [480] (some ⟨2018, 9, 1⟩) 240 = .offen := by
   decide +kernel
 
 /-- Bloße Rufbereitschaft nur bei freiem Aufenthaltsort; bei ganz erheblichen Einschränkungen offen. -/
@@ -244,9 +335,12 @@ theorem azg_reise_begriff :
     reisezeitLiegtVor false true true false = false ∧ reisezeitLiegtVor true false true false = false ∧
     reisezeitLiegtVor true true false false = false := by decide
 
-/-- Die Reise darf über die Grenze gehen, die Arbeit nicht; Anrechnung des späteren Beginns. -/
+/-- Die Reise darf über die Grenze gehen, die Arbeit nicht; mit Arbeit nach der Reise offen; Anrechnung des späteren Beginns. -/
 theorem azg_reise_hoechstgrenze :
-    tagMitReise 480 360 720 = ⟨840, false⟩ ∧ tagMitReise 720 1 720 = ⟨721, false⟩ ∧ tagMitReise 721 0 720 = ⟨721, true⟩ ∧
+    tagMitReise 480 360 720 false = ⟨840, .nein⟩ ∧ tagMitReise 240 600 720 true = ⟨840, .offen⟩ ∧
+    tagMitReise 240 480 720 true = ⟨720, .nein⟩ ∧ tagMitReise 240 481 720 true = ⟨721, .offen⟩ ∧
+    tagMitReise 720 1 720 false = ⟨721, .nein⟩ ∧ tagMitReise 720 1 720 true = ⟨721, .offen⟩ ∧
+    tagMitReise 721 0 720 true = ⟨721, .ja⟩ ∧ tagMitReise 721 0 720 false = ⟨721, .ja⟩ ∧
     anzurechnendeMinuten true 480 540 = 60 ∧ anzurechnendeMinuten true 540 480 = 0 ∧ anzurechnendeMinuten false 480 540 = 0 := by
   decide
 

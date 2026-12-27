@@ -35,10 +35,12 @@ Bestimmungen sind hier nicht gerechnet. Die Suchen ‚§ 21 Arbeitszeitgesetz‘
 
 ## Spannungen
 
-### Zweiundvierzig Stunden
-**Art:** Wortlautfrage
-§ 22 Abs 5 spricht von der ‚Einführung einer Wochenarbeitszeit von zweiundvierzig Stunden‘, § 22 Abs 1 und § 3 nennen vierzig Stunden.
-Ob Abs 5 noch einen Anwendungsfall hat, wird nicht entschieden; `bewertet` nimmt ihn als Eingabe.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 22 Abs 5 spricht von der ‚Einführung einer Wochenarbeitszeit von zweiundvierzig Stunden‘, § 22 Abs 1 und § 3 nennen vierzig Stunden.
+  Ob Abs 5 noch einen Anwendungsfall hat, wird nicht entschieden; `AZG.GefaehrlicheArbeiten21.bewertet` nimmt ihn als Eingabe.
+* § 22 Abs 4 lässt die Abs 1 und 2 für Reparaturarbeiten in Hochöfen mit Kohlenstoffsteinen gelten, ohne ‚heiß‘ zu sagen; Abs 3
+  erklärt nur, was heiße Öfen und Konverter sind. Ob das Erfordernis über 30 °C mitgeht, ist offen;
+  `AZG.GefaehrlicheArbeiten21.erfasst` antwortet unter 30 °C beim Hochofen `offen`.
 
 **Befunde:**
 
@@ -84,14 +86,15 @@ inductive Ofen where
     @key p22/abs3 -/
 def heiss (zehntelGrad : Nat) : Bool := decide (300 < zehntelGrad)
 
-/-- § 22 Abs 1, 3, 4: Fällt eine Reparaturarbeit (Zustellung) in diesem Ofen unter § 22?
+/-- § 22 Abs 1, 3, 4: Fällt eine Reparaturarbeit (Zustellung) in diesem Ofen unter § 22? Beim Hochofen mit Kohlenstoffsteinen ohne mehr
+    als 30 °C ist das offen (Wortlautfrage im Dateikopf).
     @key p22/abs4 -/
-def erfasst (o : Ofen) (zehntelGrad : Nat) (reparatur : Bool) : Bool :=
-  reparatur && heiss zehntelGrad &&
-    match o with
-    | .huettenofen | .kokereiofen => true
-    | .hochofen k => k
-    | .anderer => false
+def erfasst (o : Ofen) (zehntelGrad : Nat) (reparatur : Bool) : Wertung :=
+  if !reparatur then .nein
+  else match o with
+    | .huettenofen | .kokereiofen => .ofBool (heiss zehntelGrad)
+    | .hochofen k => if !k then .nein else if heiss zehntelGrad then .ja else .offen
+    | .anderer => .nein
 
 /-- § 22 Abs 1: Nimmt die Beschäftigung eine volle Woche in Anspruch, darf die Wochenarbeitszeit 40 Stunden nicht überschreiten; wird an
     einzelnen Werktagen regelmäßig verkürzt, dürfen die übrigen Tage acht Stunden nicht überschreiten (Minuten).
@@ -103,13 +106,13 @@ def volleWocheOk (wocheMinuten : Nat) (tageRegelmaessigVerkuerzt : Bool) (uebrig
 /-- § 22 Abs 2 und 5: Angerechnete Zeit in Tausendstelminuten, wenn die Arbeit nicht die volle Woche dauert: 7,5 v. H. Zuschlag (64½ Minuten
     je Stunde), bei 42-Stunden-Woche 5 v. H. (63 Minuten).
     @key p22/abs2/satz1
-    @key p22/abs2/satz2
     @key p22/abs5 -/
 def bewertet (minutenImOfen : Nat) (wochenarbeitszeit42 : Bool) : Nat :=
   minutenImOfen * (if wochenarbeitszeit42 then 1050 else 1075)
 
 /-- § 22 Abs 2 Satz 2: Die nach § 3 zulässige Wochenarbeitszeit (40, bei Abs 5 42 Stunden) darf mit dem Zuschlag nicht überschritten werden.
-    `sonstigeMinuten`: Arbeit außerhalb der heißen Öfen. -/
+    `sonstigeMinuten`: Arbeit außerhalb der heißen Öfen.
+    @key p22/abs2/satz2 -/
 def nichtVolleWocheOk (minutenImOfen sonstigeMinuten : Nat) (wochenarbeitszeit42 : Bool) : Bool :=
   decide (bewertet minutenImOfen wochenarbeitszeit42 + sonstigeMinuten * 1000 ≤ (if wochenarbeitszeit42 then 42 else 40) * 60 * 1000)
 
@@ -120,9 +123,10 @@ theorem azg_hitze_zuschlag :
 /-- Grenzen: 30 °C sind nicht heiß; 40 Stunden; mit Zuschlag nicht über 40 Stunden. -/
 theorem azg_hitze_grenzen :
     heiss 300 = false ∧ heiss 301 = true ∧
-    erfasst .huettenofen 301 true = true ∧ erfasst .kokereiofen 301 true = true ∧ erfasst (.hochofen true) 301 true = true ∧
-    erfasst (.hochofen false) 301 true = false ∧ erfasst .anderer 301 true = false ∧ erfasst .huettenofen 301 false = false ∧
-    erfasst .huettenofen 300 true = false ∧
+    erfasst .huettenofen 301 true = .ja ∧ erfasst .kokereiofen 301 true = .ja ∧ erfasst (.hochofen true) 301 true = .ja ∧
+    erfasst (.hochofen false) 301 true = .nein ∧ erfasst .anderer 301 true = .nein ∧ erfasst .huettenofen 301 false = .nein ∧
+    erfasst .huettenofen 300 true = .nein ∧ erfasst .kokereiofen 300 true = .nein ∧ erfasst (.hochofen true) 300 true = .offen ∧
+    erfasst (.hochofen true) 250 false = .nein ∧ erfasst (.hochofen false) 250 true = .nein ∧
     volleWocheOk 2400 false [] = true ∧ volleWocheOk 2401 false [] = false ∧ volleWocheOk 2400 true [480] = true ∧
     volleWocheOk 2400 true [481] = false ∧ volleWocheOk 2400 false [481] = true ∧
     nichtVolleWocheOk 1600 680 false = true ∧ nichtVolleWocheOk 1600 681 false = false ∧

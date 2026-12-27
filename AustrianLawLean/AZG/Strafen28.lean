@@ -1,4 +1,5 @@
 import AustrianLawLean.ARG.StrafenUndUebergang27
+import AustrianLawLean.AZG.Geltungsbereich1
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -91,23 +92,33 @@ angesehen, nicht alle gelesen), ‚Wiederholungsfall AZG‘, ‚Maksimovic AZG�
 
 * **VwGH Ra 2017/11/0066** (`ECLI:AT:VWGH:2018:RA2017110066.L04`): Verstöße je Arbeitnehmer sind »mehrere Übertretungen«; liegen
   gleichartige Handlungen gegen denselben Arbeitnehmer nicht mehr als zwei Wochen auseinander, »so kann jedenfalls von einem
-  fortgesetzten Delikt ausgegangen werden«. Überschreitung der täglichen und der wöchentlichen Grenze sind verschiedene Delikte.
+  fortgesetzten Delikt ausgegangen werden«.
 * **VwGH Ra 2018/11/0010** (`ECLI:AT:VWGH:2018:RA2018110010.L01`): Aufzeichnungsverstöße und Überschreitungen sind getrennte Delikte.
 * **VwGH Ra 2019/11/0073** (`ECLI:AT:VWGH:2020:RA2019110073.L04`): Strafbar ist der Arbeitgeber, bei juristischen Personen das Organ
   nach § 9 VStG.
 * **RS0051939** (`ECLI:AT:OGH0002:1983:RS0051939`): Eine Abgeltung der Verkürzung der Nachtruhe ist »im AZG nicht vorgesehen.«
 
+VfGH, Rechtssätze mit dem Suchwort ‚Arbeitszeitgesetz‘ (27. Dezember 2026): 5 Treffer, alle gelesen.
+
+* **VfGH B300/80** (`ECLI:AT:VFGH:1984:B300.1980`, 27. Juni 1984): »keine Bedenken gegen §28 in bezug auf die dadurch bewirkte
+  strafrechtliche Haftung des Arbeitgebers und nicht des Dienstnehmers«.
+* **VfGH B505/79** (`ECLI:AT:VFGH:1984:B505.1979`, 10. März 1984, zu § 28 Abs 1 und § 9 VStG): Strafen über den gewerberechtlichen
+  Geschäftsführer einer Gesellschaft mit beschränkter Haftung waren nicht denkunmöglich (sinngemäß).
+* B122/78 (`ECLI:AT:VFGH:1980:B122.1978`) betrifft § 17 und das Verfahren; B486/76 (`ECLI:AT:VFGH:1979:B486.1979`) und B204/71
+  (`ECLI:AT:VFGH:1971:B204.1971`) betreffen den Ladenschluss. Zu § 28 sagen diese drei Rechtssätze nichts.
+
 ## Spannungen
 
-### Verweis auf § 20a Abs 2 Z 1 und Z 2
-**Art:** Wortlautfrage
-§ 28 Abs 2 Z 1 nennt ‚§ 20a Abs. 2 Z 1‘, Abs 2 Z 3 lit a und b ‚§ 20a Abs. 2 Z 2‘. § 20a Abs 2 hat seit BGBl. I Nr. 53/2018 (1. September
-2018) keine Ziffern mehr. Ob die Unterbrechung der Ruhezeit ohne Ausgleich deshalb straflos bleibt (§ 1 VStG), ist nicht entschieden;
-`strafrahmen` gibt nur den Rahmen der Ziffer. Siehe die Fehlerseite der Website.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 28 Abs 2 Z 1 nennt ‚§ 20a Abs. 2 Z 1‘, Abs 2 Z 3 lit a und b ‚§ 20a Abs. 2 Z 2‘. § 20a Abs 2 hat seit BGBl. I Nr. 53/2018
+  (1. September 2018) keine Ziffern mehr. Straffrei ist eine zu kurze Ruhezeit dadurch nicht unbedingt: Abs 2 Z 3 lit a nennt auch die
+  tägliche Ruhezeit nach § 12 Abs 1 bis 2d, und wer ohne die Bedingungen des § 20a Abs 2 unterbricht, verletzt nahe liegend diese. Belegt
+  ist das durch keine Entscheidung. `AZG.Strafen28.strafrahmen` gibt nur den Rahmen der Ziffer. Siehe die Fehlerseite der Website.
 
 **Befunde:**
 
-* Zehn Tage zu viel Rufbereitschaft oder mangelhafte Aufzeichnungen: 20 bis 436 Euro, auch beim zweiten Mal (`azg_strafe_abs1`).
+* Rufbereitschaft über das Erlaubte hinaus oder mangelhafte Aufzeichnungen: 20 bis 436 Euro, auch beim zweiten Mal
+  (`azg_strafe_abs1`).
 * Keine Aufzeichnungen: 72 bis 1 815 Euro, im Wiederholungsfall 145 bis 1 815 Euro (`azg_strafe_abs2`).
 * Die Grenze um mehr als 20 % überschritten, im Wiederholungsfall: 218 bis 3 600 Euro (`azg_strafe_abs4`).
 
@@ -116,6 +127,8 @@ angesehen, nicht alle gelesen), ‚Wiederholungsfall AZG‘, ‚Maksimovic AZG�
 * Beträge in Cent. `wiederholung`, `mehrAls20Prozent` und `ruheUnter8` sind Eingaben. Wann ein
   Wiederholungsfall vorliegt (etwa nach Tilgung, § 55 VStG), ist offen.
 * `strengereStrafe`: Die Tat unterliegt nach anderen Vorschriften einer strengeren Strafe; dann gibt § 28 keinen Rahmen.
+* `strafrahmenFuer` gibt keinen Rahmen, solange nicht feststeht, dass das AZG für die Person gilt (§ 1), oder wenn ein Organ einer
+  Gebietskörperschaft gehandelt hat (Abs 12).
 * `einstufung` nach Anhang III der Richtlinie 2006/22/EG ist eine Eingabe.
 
 ## Nicht modelliert
@@ -136,6 +149,7 @@ namespace AustrianLawLean.AZG.Strafen28
 open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 open ARG.StrafenUndUebergang27 (Organ Anzeigestelle anzeigeAn)
+open AZG.Geltungsbereich1 (Ausnahme azgGilt)
 
 /-- Ab diesem Tag rechnet `strafrahmen` (§ 34 Abs 38). -/
 def gelesenAb : Datum := ⟨2022, 6, 1⟩
@@ -281,7 +295,30 @@ def tatortIstFeststellungsort (imInland : Bool) : Option Bool := if imInland the
     @key p28/abs12/satz2 -/
 def organFolge (o : Organ) : Option Anzeigestelle := anzeigeAn o
 
+/-- § 28 samt Geltungsbereich (§ 1) und Abs 12: Strafrahmen für die Zuwiderhandlung bei einer Person im Alter `alter` mit den genannten
+    Ausnahmen des § 1 Abs 2, begangen durch `organ`. `none`: Das AZG gilt nicht oder das steht nicht fest, ein Organ einer
+    Gebietskörperschaft hat gehandelt (dann Anzeige, `organFolge`) oder `strafrahmen` hat keinen Rahmen. -/
+def strafrahmenFuer (tag : Datum) (alter : Nat) (ausnahmen : List Ausnahme) (organ : Organ) (t : Tatbestand)
+    (wiederholung mehrAls20Prozent ruheUnter8 kuerzerZulaessig strengereStrafe : Bool) : Option Rahmen :=
+  if azgGilt tag alter ausnahmen = .ja && (organFolge organ).isNone then
+    strafrahmen tag t wiederholung mehrAls20Prozent ruheUnter8 kuerzerZulaessig strengereStrafe
+  else none
+
 /-! ## Sätze -/
+
+/-- Kein Rahmen, wo das Gesetz nicht gilt oder nicht feststeht oder ein Organ einer Gebietskörperschaft gehandelt hat. -/
+theorem azg_strafe_ausnahmen :
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .keinOrgan (.abs2 1) false false false false false = some ⟨7200, 181500⟩ ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .keinOrgan (.abs2 1) true true false false false = some ⟨21800, 360000⟩ ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .keinOrgan (.abs2 3) true false true false false = some ⟨21800, 360000⟩ ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .keinOrgan (.abs2 3) true false true true false = some ⟨14500, 181500⟩ ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [.z3Baeckerei] .keinOrgan (.abs2 1) false false false false false = none ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [.z8 .ja .ja .ja .nein] .keinOrgan (.abs2 1) false false false false false = none ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [.z6 .offen .offen] .keinOrgan (.abs2 1) false false false false false = none ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 17 [] .keinOrgan (.abs2 1) false false false false false = none ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .bundOderLand (.abs2 1) false false false false false = none ∧
+    strafrahmenFuer ⟨2026, 3, 2⟩ 40 [] .sonstigeGebietskoerperschaft (.abs2 1) false false false false false = none := by
+  decide +kernel
 
 /-- Abs 1: 20 bis 436 Euro, ohne Zuschlag im Wiederholungsfall. -/
 theorem azg_strafe_abs1 :

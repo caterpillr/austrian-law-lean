@@ -1,12 +1,17 @@
+import AustrianLawLean.AZG.Uebergang29
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Aushang, Arbeitszeitaufzeichnungen und Auskunft (§§ 25 bis 27 AZG)
 
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, AZG (Gesetzesnummer `10008238`): § 25 (`NOR40034231`), § 26
-(`NOR40206209`), § 27 (`NOR40177207`). § 26 Abs 3, 5, 5a, 8 und 9 gelten in dieser Gestalt seit 1. Jänner 2015 (§ 34 Abs 27); die Hemmung
-nach Abs 9 wird nur für Verfallsfristen gerechnet, die ab diesem Tag zu laufen beginnen.
+(`NOR40206209`), § 27 (`NOR40177207`). § 26 Abs 3, 5, 5a, 8 und 9 gelten in dieser Gestalt seit 1. Jänner 2015 (§ 34 Abs 27). Für frühere Tage antworten
+`aufzeichnungsUmfang`, `pausenaufzeichnungEntfaellt` und `uebermittlungGeschuldet` mit `none`; `hemmungZ1` rechnet nur
+Fristen, die ab diesem Tag zu laufen beginnen. Die Hemmung wegen fehlender Aufzeichnungen (heute Abs 9 Z 2, vorher Abs 8; gelesen
+in der RIS-Fassung zum 1. Jänner 2010) gilt nur für Verfallsfristen, die ab dem 1. Jänner 2008 zu laufen beginnen (§ 34
+Abs 21 Satz 2, `AZG.Uebergang29.hemmungUebergang`).
 
 Zitate:
 * **§ 25 AZG:**
@@ -61,6 +66,8 @@ den Rechtssätzen zu ‚AZG §26‘ (64 Treffer, erste 50 angesehen, nicht alle 
   kollektivvertragliche Verfallsklauseln grundsätzlich anwendbar.«
 * **OGH 8ObA9/23s** (`ECLI:AT:OGH0002:2024:008OBA00009.23S.0322.000`, 22. März 2024): Eine bereits abgelaufene kollektivvertragliche
   Verfallsfrist wird durch ein späteres Verlangen nicht mehr gehemmt. (`hemmungZ1`)
+* **OGH 9ObA103/18i** (`ECLI:AT:OGH0002:2018:009OBA00103.18I.1128.000`, 28. November 2018): gibt die ErläutRV 319 BlgNR 25. GP 3, 20
+  wieder, wonach die Hemmung ‚solange andauern soll, als die Übermittlung verwehrt wird‘. (`hemmungZ1`)
 * **RS0132479** (`ECLI:AT:OGH0002:2018:RS0132479`): § 26 Abs 8 idF ASRÄG 2014 wirkt »allein für Abrechnungsperioden ab dem
   Inkrafttreten.« Der Anspruch ist durch eine formell vollständige Aufzeichnung erfüllt.
 * **OLG Wien 7Ra11/26b** (`ECLI:AT:OLG0009:2026:0070RA00011.26B.0511.000`, 11. Mai 2026, zweite Instanz): Fehlende Aufzeichnungen
@@ -86,10 +93,12 @@ den Rechtssätzen zu ‚AZG §26‘ (64 Treffer, erste 50 angesehen, nicht alle 
 § 26 Abs 3 verlangt nur die Dauer der Tagesarbeitszeit, Abs 5a bei fixer Einteilung nur die Abweichungen. EuGH C-55/18 verlangt ein
 System, mit dem die tägliche Arbeitszeit gemessen werden kann. Ob beide Erleichterungen dem genügen, wird nicht entschieden.
 
-### Abs 3 und Abs 5a zugleich
-**Art:** Wortlautfrage
-Trifft auf eine Person beides zu, ‚ausschließlich‘ Dauer (Abs 3) und ‚nur Abweichungen‘ (Abs 5a), sagt der Text nicht, was gilt;
-`aufzeichnungsUmfang` antwortet dann `none`.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Trifft auf eine Person beides zu, ‚ausschließlich‘ Dauer (Abs 3) und ‚nur Abweichungen‘ (Abs 5a), sagt der Text nicht, was gilt;
+  `AZG.Aufzeichnungen25.aufzeichnungsUmfang` antwortet dann `none`.
+* § 26 Abs 2 Satz 3: ‚andernfalls‘ kann ‚ohne Zeiterfassungssystem‘ oder ‚ohne Verlangen‘ heißen. Das Modell liest ‚ohne
+  Zeiterfassungssystem‘: Mit System gibt es nur auf Verlangen eine Abschrift, ob auch Einsicht, ist offen; ohne System Einsicht. Vor
+  Ende der Gleitzeitperiode sagt der Satz nichts zur Einsicht.
 
 **Befunde:**
 
@@ -98,9 +107,12 @@ Trifft auf eine Person beides zu, ‚ausschließlich‘ Dauer (Abs 3) und ‚nur
 
 **Annahmen:**
 
-* Die Hemmung nach Abs 9 ist eine Fortlaufshemmung: Die Tage, an denen die Übermittlung verwehrt ist, zählen nicht; das rechnerische Ende
-  rückt um so viele Tage hinaus. Tag der Übermittlung nach dem Verlangen zählt nicht mehr als verwehrt.
-* Ein Verschieben auf den nächsten Werktag (§ 903 ABGB) wird nicht gerechnet.
+* Die Hemmung nach Abs 9 ist eine Fortlaufshemmung (so die ErläutRV, oben): Die Tage, an denen die Übermittlung verwehrt ist, zählen
+  nicht, soweit sie in die laufende Frist fallen; das Ende rückt um so viele Tage hinaus. Der Tag der Übermittlung zählt nicht mehr als
+  verwehrt.
+* Fällt das Ende auf einen freien Tag, ist offen, ob es zum nächsten Werktag rückt: Der bloße Zeitablauf rückt nicht, die
+  Geltendmachung ist aber eine Erklärung (§ 903 ABGB, Art 5 EuFrÜb). Das Ergebnis trägt dann beide Enden.
+* Beginnt die Verweigerung nach dem rechnerischen Ende, aber noch vor dem verschobenen, bleibt ebenfalls offen, ob gehemmt wird.
 * ‚Überwiegend‘ und ‚weitgehend selbst‘ sind Wertungen des Aufrufers.
 
 ## Nicht modelliert
@@ -123,6 +135,7 @@ set_option autoImplicit false
 namespace AustrianLawLean.AZG.Aufzeichnungen25
 
 open Grundlagen (Datum)
+open Grundlagen.Fristende
 open Grundlagen.Wertung (Wertung)
 
 /-! ## § 25: Aushang -/
@@ -161,25 +174,32 @@ inductive Umfang where
   | abweichungenUndBestaetigung
   deriving DecidableEq, Repr
 
+/-- Ab diesem Tag gelten § 26 Abs 3, 5, 5a, 8 und 9 in der geltenden Fassung. -/
+def neuAb : Datum := ⟨2015, 1, 1⟩
+
 /-- § 26 Abs 5: Entfallen die Aufzeichnungen über die Ruhepausen? Betriebsvereinbarung oder, ohne Betriebsrat, schriftliche
     Einzelvereinbarung, die Beginn und Ende festlegt (lit a) oder die Lage in einem Zeitraum freistellt (lit b), und von der nicht
-    abgewichen wird (Z 2).
+    abgewichen wird (Z 2). `tag`: Tag der Aufzeichnung; vor 2015 `none`.
     @key p26/abs5/satz1
     @key p26/abs5/z1/satz1
     @key p26/abs5/z1/lita
     @key p26/abs5/z1/litb
     @key p26/abs5/z2 -/
-def pausenaufzeichnungEntfaellt (betriebsvereinbarung betriebsrat schriftlicheEinzelvereinbarung beginnUndEndeFest
-    zeitraumFest abgewichen : Bool) : Bool :=
-  (betriebsvereinbarung || (!betriebsrat && schriftlicheEinzelvereinbarung)) && (beginnUndEndeFest || zeitraumFest) && !abgewichen
+def pausenaufzeichnungEntfaellt (tag : Datum) (betriebsvereinbarung betriebsrat schriftlicheEinzelvereinbarung beginnUndEndeFest
+    zeitraumFest abgewichen : Bool) : Option Bool :=
+  if Datum.lt tag neuAb then none
+  else some ((betriebsvereinbarung || (!betriebsrat && schriftlicheEinzelvereinbarung)) && (beginnUndEndeFest || zeitraumFest) &&
+    !abgewichen)
 
 /-- § 26 Abs 1, 3, 5, 5a: Umfang der Aufzeichnungen. `selbstbestimmtOderWohnung`: kann Lage und Ort weitgehend selbst bestimmen oder
-    arbeitet überwiegend in der Wohnung. Bei offener Wertung oder wenn Abs 3 und Abs 5a zugleich zutreffen: `none`.
+    arbeitet überwiegend in der Wohnung. `tag`: Tag der Aufzeichnung; vor 2015 `none`. Bei offener Wertung oder wenn Abs 3 und Abs 5a zugleich zutreffen: `none`.
     @key p26/abs1/satz1
     @key p26/abs3
     @key p26/abs5a -/
-def aufzeichnungsUmfang (selbstbestimmtOderWohnung : Wertung) (schriftlichFixeEinteilung pausenEntfallen : Bool) : Option Umfang :=
-  match selbstbestimmtOderWohnung with
+def aufzeichnungsUmfang (tag : Datum) (selbstbestimmtOderWohnung : Wertung) (schriftlichFixeEinteilung pausenEntfallen : Bool) :
+    Option Umfang :=
+  if Datum.lt tag neuAb then none
+  else match selbstbestimmtOderWohnung with
   | .offen => none
   | .ja => if schriftlichFixeEinteilung then none else some .dauerDerTagesarbeitszeit
   | .nein => some (if schriftlichFixeEinteilung then .abweichungenUndBestaetigung else .stunden (!pausenEntfallen))
@@ -213,44 +233,56 @@ def pflichtenBeiSelbstaufzeichnung (nachBetriebsvereinbarungAbs4 : Bool) : List 
   [.anleiten, if nachBetriebsvereinbarungAbs4 then .aushaendigenLassenRegelmaessig else .aushaendigenLassenNachGleitzeitperiode,
     .kontrollieren]
 
-/-- Recht auf Einsicht oder Abschrift. -/
-inductive Zugang where
-  | abschrift
-  | einsicht
+/-- Recht auf eine Abschrift und auf Einsicht. -/
+structure Zugang where
+  abschrift : Bool
+  einsicht : Wertung
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 2 Satz 3: Führt der Arbeitgeber bei Gleitzeit ein Zeiterfassungssystem, gibt es nach Ende der Periode auf Verlangen eine
-    Abschrift, sonst Einsicht.
+/-- § 26 Abs 2 Satz 3: Führt der Arbeitgeber die Aufzeichnungen durch Zeiterfassungssystem, gibt es nach Ende der Gleitzeitperiode auf
+    Verlangen eine Abschrift (ob daneben Einsicht, ist offen); ohne System (‚andernfalls‘, Lesart im Dateikopf) Einsicht. Vor Ende der
+    Periode (ohne Gleitzeit gibt es keine) keine Abschrift, Einsicht offen.
     @key p26/abs2/satz3 -/
-def zugangGleitzeit (verlangt : Bool) : Zugang := if verlangt then .abschrift else .einsicht
+def zugangGleitzeit (zeiterfassungssystem periodeZuEnde verlangt : Bool) : Zugang :=
+  if !periodeZuEnde then ⟨false, .offen⟩
+  else if zeiterfassungssystem then ⟨verlangt, .offen⟩
+  else ⟨false, .ja⟩
 
 /-! ## § 26 Abs 8 und 9 -/
 
-/-- § 26 Abs 8: Gibt es die kostenlose Übermittlung? Einmal je Monat, wenn sie nachweislich verlangt wird.
+/-- § 26 Abs 8: Gibt es die kostenlose Übermittlung? Einmal je Monat, wenn sie nachweislich verlangt wird. `periodeBeginn`: erster Tag
+    der Abrechnungsperiode, zu der die Aufzeichnungen gehören; Abs 8 gilt nur für Perioden ab 2015 (RS0132479), sonst `none`.
     @key p26/abs8 -/
-def uebermittlungGeschuldet (nachweislichVerlangt diesenMonatSchonUebermittelt : Bool) : Bool :=
-  nachweislichVerlangt && !diesenMonatSchonUebermittelt
+def uebermittlungGeschuldet (periodeBeginn : Datum) (nachweislichVerlangt diesenMonatSchonUebermittelt : Bool) : Option Bool :=
+  if Datum.lt periodeBeginn neuAb then none else some (nachweislichVerlangt && !diesenMonatSchonUebermittelt)
 
-/-- Ab diesem Tag beginnende Verfallsfristen werden gerechnet (Abs 9 in der geltenden Fassung). -/
-def neuAb : Datum := ⟨2015, 1, 1⟩
+/-- Der letzte Tag, bis zu dem eine Verschiebung des rechnerischen Endes `d` auf einen Werktag reichen kann. -/
+def verschoben (k : Fristkalender) (d : Datum) : AVG.Fristen.Tag := (Regel.zivilrecht.ende k d.toTag).spaet
 
-/-- § 26 Abs 9 Z 1: Neues Ende einer Verfallsfrist. `beginn`: Lauf der Frist, `ablauf`: rechnerisches Ende, `verwehrtAb`: erster Tag, an
-    dem die verlangte Übermittlung verwehrt ist, `uebermittelt`: Tag, an dem sie nachgeholt wird (`none`: noch nicht). `none`: Frist vor
-    2015 begonnen oder noch kein Ende bestimmbar. Eine schon abgelaufene Frist wird nicht mehr gehemmt (OGH 8ObA9/23s).
+/-- § 26 Abs 9 Z 1: Neues Ende einer Verfallsfrist. `beginn`: erster Tag des Laufs, `ablauf`: rechnerisches Ende, `verwehrtAb`: erster
+    Tag, an dem die verlangte Übermittlung verwehrt ist, `uebermittelt`: Tag, an dem sie nachgeholt wird (`none`: noch nicht). Gezählt
+    werden nur die verwehrten Tage innerhalb der laufenden Frist, also frühestens ab `beginn`. Eine schon abgelaufene Frist wird nicht
+    mehr gehemmt (OGH 8ObA9/23s). Fällt ein Ende auf einen freien Tag, trägt das Ergebnis beide Enden. `none`: Frist vor 2015 begonnen,
+    unmögliche Reihenfolge (Ende vor Beginn, Übermittlung vor der Verweigerung) oder noch kein Ende bestimmbar. Gerechnet wird ein
+    Zeitraum der Verweigerung; bei einem weiteren ruft man mit dem neuen Ende erneut auf (bei zwei möglichen Enden mit beiden).
     @key p26/abs9/satz1
     @key p26/abs9/z1 -/
-def hemmungZ1 (beginn ablauf verwehrtAb : Datum) (uebermittelt : Option Datum) : Option Datum :=
-  if Datum.lt beginn neuAb then none
-  else if Datum.lt ablauf verwehrtAb then some ablauf
+def hemmungZ1 (k : Fristkalender) (beginn ablauf verwehrtAb : Datum) (uebermittelt : Option Datum) : Option Ende :=
+  if Datum.lt beginn neuAb || Datum.lt ablauf beginn || uebermittelt.any (fun u => Datum.lt u verwehrtAb) then none
+  else if verschoben k ablauf < verwehrtAb.toTag then some (Ende.aus ablauf.toTag (verschoben k ablauf))
   else match uebermittelt with
     | none => none
-    | some u => some (ablauf.plusTage (u.toTag - verwehrtAb.toTag))
+    | some u =>
+      let ab := if Datum.lt verwehrtAb beginn then beginn else verwehrtAb
+      let neu := ablauf.plusTage (u.toTag - ab.toTag)
+      let unten := if Datum.lt ablauf verwehrtAb then ablauf else neu
+      some (Ende.aus unten.toTag (verschoben k neu))
 
 /-- § 26 Abs 9 Z 2: Werden Verfallsfristen wegen fehlender Aufzeichnungen gehemmt? Nur wenn dadurch die Feststellung der tatsächlichen
-    Arbeitszeit unzumutbar ist. Wie lange, sagt der Text nicht.
+    Arbeitszeit unzumutbar ist, und nur für Fristen, die ab 2008 zu laufen beginnen (§ 34 Abs 21 Satz 2). Wie lange, sagt der Text nicht.
     @key p26/abs9/z2 -/
-def hemmungZ2 (aufzeichnungenFehlen : Bool) (feststellungUnzumutbar : Wertung) : Wertung :=
-  if !aufzeichnungenFehlen then .nein else feststellungUnzumutbar
+def hemmungZ2 (fristBeginn : Datum) (aufzeichnungenFehlen : Bool) (feststellungUnzumutbar : Wertung) : Wertung :=
+  if !Uebergang29.hemmungUebergang fristBeginn || !aufzeichnungenFehlen then .nein else feststellungUnzumutbar
 
 /-! ## Sätze -/
 
@@ -261,18 +293,23 @@ theorem azg_aushang :
     aushangInhalt false true = [.beginnUndEndeNormalarbeitszeit, .zahlUndDauerPausen, .wochenruheDauer, .lagePausen] ∧
     aushangInhalt true true = [.gleitzeitrahmen, .uebertragung, .wochenruheDauerUndLage, .lagePausen] := by decide
 
-/-- Umfang der Aufzeichnungen und Entfall der Pausen. -/
+/-- Umfang der Aufzeichnungen und Entfall der Pausen, mit dem Stichtag 1. Jänner 2015. -/
 theorem azg_aufz_umfang :
-    aufzeichnungsUmfang .ja false false = some .dauerDerTagesarbeitszeit ∧ aufzeichnungsUmfang .ja true false = none ∧
-    aufzeichnungsUmfang .nein true false = some .abweichungenUndBestaetigung ∧
-    aufzeichnungsUmfang .nein false false = some (.stunden true) ∧ aufzeichnungsUmfang .nein false true = some (.stunden false) ∧
-    aufzeichnungsUmfang .offen false false = none ∧
-    pausenaufzeichnungEntfaellt true true false true false false = true ∧
-    pausenaufzeichnungEntfaellt false false true false true false = true ∧
-    pausenaufzeichnungEntfaellt false true true true false false = false ∧
-    pausenaufzeichnungEntfaellt true false false false false false = false ∧
-    pausenaufzeichnungEntfaellt true false false true false true = false ∧
-    pausenaufzeichnungEntfaellt false false false true true false = false := by decide
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .ja false false = some .dauerDerTagesarbeitszeit ∧
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .ja true false = none ∧
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .nein true false = some .abweichungenUndBestaetigung ∧
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .nein false false = some (.stunden true) ∧
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .nein false true = some (.stunden false) ∧
+    aufzeichnungsUmfang ⟨2026, 3, 2⟩ .offen false false = none ∧
+    aufzeichnungsUmfang ⟨2015, 1, 1⟩ .ja false false = some .dauerDerTagesarbeitszeit ∧
+    aufzeichnungsUmfang ⟨2014, 12, 31⟩ .ja false false = none ∧
+    pausenaufzeichnungEntfaellt ⟨2015, 1, 1⟩ true true false true false false = some true ∧
+    pausenaufzeichnungEntfaellt ⟨2014, 12, 31⟩ true true false true false false = none ∧
+    pausenaufzeichnungEntfaellt ⟨2026, 3, 2⟩ false false true false true false = some true ∧
+    pausenaufzeichnungEntfaellt ⟨2026, 3, 2⟩ false true true true false false = some false ∧
+    pausenaufzeichnungEntfaellt ⟨2026, 3, 2⟩ true false false false false false = some false ∧
+    pausenaufzeichnungEntfaellt ⟨2026, 3, 2⟩ true false false true false true = some false ∧
+    pausenaufzeichnungEntfaellt ⟨2026, 3, 2⟩ false false false true true false = some false := by decide +kernel
 
 /-- Wer führt, mit welchen Pflichten. -/
 theorem azg_aufz_fuehrung :
@@ -281,25 +318,51 @@ theorem azg_aufz_fuehrung :
     fuehrtAufzeichnungen false false false true = .arbeitgeber ∧ fuehrtAufzeichnungen false false false false = .arbeitgeber ∧
     pflichtenBeiSelbstaufzeichnung false = [.anleiten, .aushaendigenLassenNachGleitzeitperiode, .kontrollieren] ∧
     pflichtenBeiSelbstaufzeichnung true = [.anleiten, .aushaendigenLassenRegelmaessig, .kontrollieren] ∧
-    zugangGleitzeit true = .abschrift ∧ zugangGleitzeit false = .einsicht := by decide
+    zugangGleitzeit true true true = ⟨true, .offen⟩ ∧ zugangGleitzeit true true false = ⟨false, .offen⟩ ∧
+    zugangGleitzeit false true false = ⟨false, .ja⟩ ∧ zugangGleitzeit false true true = ⟨false, .ja⟩ ∧
+    zugangGleitzeit true false true = ⟨false, .offen⟩ ∧ zugangGleitzeit false false false = ⟨false, .offen⟩ := by decide
 
-/-- Einmal im Monat auf nachweisliches Verlangen. -/
+/-- Einmal im Monat auf nachweisliches Verlangen, für Abrechnungsperioden ab 2015. -/
 theorem azg_aufz_uebermittlung :
-    uebermittlungGeschuldet true false = true ∧ uebermittlungGeschuldet true true = false ∧
-    uebermittlungGeschuldet false false = false := by decide
+    uebermittlungGeschuldet ⟨2015, 1, 1⟩ true false = some true ∧ uebermittlungGeschuldet ⟨2026, 3, 1⟩ true true = some false ∧
+    uebermittlungGeschuldet ⟨2026, 3, 1⟩ false false = some false ∧ uebermittlungGeschuldet ⟨2014, 12, 1⟩ true false = none := by
+  decide +kernel
 
-/-- Fortlaufshemmung: Ende 31. März, verwehrt ab 20. März, Übermittlung am 10. April: neues Ende 21. April. Nach Ablauf keine Hemmung. -/
+/-- Verweigerung vor, genau am und nach dem Fristbeginn (Frist 1. April bis 30. September 2026): Nur die Tage in der Frist zählen.
+    Vollständig vor Fristbeginn verwehrt: nichts ändert sich; ein Tag vor Beginn zählt nicht. -/
 theorem azg_aufz_hemmung :
-    hemmungZ1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 20⟩ (some ⟨2026, 4, 10⟩) = some ⟨2026, 4, 21⟩ ∧
-    hemmungZ1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 4, 1⟩) = some ⟨2026, 4, 1⟩ ∧
-    hemmungZ1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ (some ⟨2026, 4, 10⟩) = some ⟨2026, 3, 31⟩ ∧
-    hemmungZ1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 20⟩ none = none ∧
-    hemmungZ1 ⟨2015, 1, 1⟩ ⟨2015, 3, 31⟩ ⟨2015, 3, 31⟩ (some ⟨2015, 3, 31⟩) = some ⟨2015, 3, 31⟩ ∧
-    hemmungZ1 ⟨2014, 12, 31⟩ ⟨2015, 3, 31⟩ ⟨2015, 3, 1⟩ (some ⟨2015, 4, 1⟩) = none := by decide +kernel
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 1, 1⟩ (some ⟨2026, 3, 1⟩) = some (.am (Datum.mk 2026 9 30).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 4, 8⟩) = some (.am (Datum.mk 2026 10 7).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 4, 1⟩ (some ⟨2026, 4, 8⟩) = some (.am (Datum.mk 2026 10 7).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 4, 2⟩ (some ⟨2026, 4, 8⟩) = some (.am (Datum.mk 2026 10 6).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ (some ⟨2026, 10, 5⟩) = some (.am (Datum.mk 2026 10 5).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ (some ⟨2026, 10, 9⟩) = some (.am (Datum.mk 2026 9 30).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ none = some (.am (Datum.mk 2026 9 30).toTag) := by
+  decide +kernel
 
-/-- Fehlende Aufzeichnungen hemmen nur bei Unzumutbarkeit. -/
+/-- Ende am freien Tag: beide Enden (31. März bis Ende der Frist: Samstag 3. Oktober 2026 rückt auf Montag 5.); noch verwehrt,
+    unmögliche Reihenfolge und Fristen vor 2015: kein Ende. -/
+theorem azg_aufz_hemmung_frei :
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 4, 1⟩ (some ⟨2026, 4, 4⟩) =
+      some (.offen (Datum.mk 2026 10 3).toTag (Datum.mk 2026 10 5).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 4⟩ (some ⟨2026, 10, 9⟩) =
+      some (.offen (Datum.mk 2026 10 3).toTag (Datum.mk 2026 10 8).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 5⟩ (some ⟨2026, 10, 9⟩) =
+      some (.offen (Datum.mk 2026 10 3).toTag (Datum.mk 2026 10 7).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 6⟩ (some ⟨2026, 10, 9⟩) =
+      some (.offen (Datum.mk 2026 10 3).toTag (Datum.mk 2026 10 5).toTag) ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 9, 1⟩ none = none ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 9, 2⟩ (some ⟨2026, 9, 1⟩) = none ∧
+    hemmungZ1 argKalender ⟨2026, 4, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 3, 2⟩) = none ∧
+    hemmungZ1 argKalender ⟨2015, 1, 1⟩ ⟨2015, 3, 31⟩ ⟨2015, 3, 31⟩ (some ⟨2015, 3, 31⟩) = some (.am (Datum.mk 2015 3 31).toTag) ∧
+    hemmungZ1 argKalender ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ (some ⟨2015, 1, 2⟩) = some (.am (Datum.mk 2015 1 2).toTag) ∧
+    hemmungZ1 argKalender ⟨2014, 12, 31⟩ ⟨2015, 3, 31⟩ ⟨2015, 3, 1⟩ (some ⟨2015, 4, 1⟩) = none := by
+  decide +kernel
+
+/-- Fehlende Aufzeichnungen hemmen nur bei Unzumutbarkeit und nur Fristen ab 2008. -/
 theorem azg_aufz_hemmung_fehlen :
-    hemmungZ2 true .ja = .ja ∧ hemmungZ2 true .nein = .nein ∧ hemmungZ2 true .offen = .offen ∧ hemmungZ2 false .ja = .nein := by
-  decide
+    hemmungZ2 ⟨2008, 1, 1⟩ true .ja = .ja ∧ hemmungZ2 ⟨2026, 1, 1⟩ true .nein = .nein ∧ hemmungZ2 ⟨2026, 1, 1⟩ true .offen = .offen ∧
+    hemmungZ2 ⟨2026, 1, 1⟩ false .ja = .nein ∧ hemmungZ2 ⟨2007, 12, 31⟩ true .ja = .nein := by
+  decide +kernel
 
 end AustrianLawLean.AZG.Aufzeichnungen25
