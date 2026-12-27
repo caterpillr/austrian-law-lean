@@ -17,16 +17,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Zuschlagszeitraum als Jahr und Monat und antworten mit `none`, wo die modellierte Fassung nicht gilt: Winterfeiertage ab Dezember 2020 (Fassung des § 13k), Überbrückungsgeld ab April 2021 (§ 13o mit der Teilzeitregel; § 40 Abs 46), Schichturlaub ab 2015, Abfertigung ab 2022 (Fassung des § 5 der Verordnung). Für frühere Zeiträume gelten andere Faktoren.
+Die Funktionen nehmen den Zuschlagszeitraum als Jahr und Monat und antworten mit `none`, wo die modellierte Fassung nicht gilt: Winterfeiertage ab Dezember 2020 (Fassung des § 13k), Überbrückungsgeld ab April 2021 (modellierte Fassung `NOR40232190`; frühere Zeiträume sind nicht geprüft), Schichturlaub ab 2015, Abfertigung ab 2022 (Fassung des § 5 der Verordnung). Für frühere Zeiträume gelten andere Faktoren.
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: `ris.py judikatur` bei Justiz zu §§ 13i bis 13q: kein Treffer (zu §§ 13k und 13o nicht eigens abgefragt; das Modell wertet keine Entscheidung aus).
+Abgefragt am 27. Dezember 2026: `ris.py judikatur` bei Justiz zu §§ 13i, 13j, 13l, 13m, 13n und 13q: kein Treffer. Zu §§ 13k und 13o nicht abgefragt; das Modell wertet keine Entscheidung aus.
 
 ## Annahmen (Lesart)
 
 * **Rundung:** Jeder Zuschlag einer Woche wird kaufmännisch auf ganze Cent gerundet.
-* **Teilzeit (§ 13o Abs 1 Satz 3 und 4):** Der Faktor wird mit den vereinbarten Wochenstunden multipliziert und durch die der übrigen Arbeitnehmer geteilt; übersteigen die tatsächlich geleisteten Stunden das vereinbarte Ausmaß, sind sie maßgeblich. Die Regel des Satzes 4 gilt nach ihrer Stellung für die Teilzeit.
+* **Teilzeit (§ 13o Abs 1 Satz 3 und 4; § 21a Abs 4 für die übrigen Zuschläge):** Der Faktor wird mit den vereinbarten Wochenstunden multipliziert und durch die der übrigen Arbeitnehmer geteilt; übersteigen die tatsächlich geleisteten Stunden das vereinbarte Ausmaß, sind sie maßgeblich. Die Regel des Satzes 4 gilt nach ihrer Stellung für die Teilzeit.
 * **Monatsgrenze:** April bis November sind die Monate 4 bis 11 des Zuschlagszeitraums.
 * **Verordnungen nach § 13k Abs 4 und § 13o Abs 2:** Die Zuschlagsverordnung nennt für die Winterfeiertage denselben Faktor wie das Gesetz; eine Verordnung zu § 13o Abs 2 wurde in der Titelsuche nicht gefunden.
 
@@ -37,13 +37,14 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur` bei Justiz zu §§ 13i bis 13
 
 ## Nicht modelliert
 
+* Fallweise Beschäftigte (§ 21a Abs 4a: je Tag ein Fünftel), Teile einer Woche und Lehrlinge.
 * Die Zuschläge, die die Kasse selbst entrichtet (§ 13k Abs 2 Satz 2, § 13o Abs 1a), § 13k Abs 3 (Verweis auf die Regeln über Berechnung und Einhebung), § 13k Abs 5 (Geschäftsjahr des Sachbereichs), § 13o Abs 2 (Verordnung).
 * Der Urlaubszuschlag (Verordnung § 1) steht in `BUAG.Urlaubsentgelt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13k, 13o BUAG, BUAG-Zuschlagsverordnung §§ 3a, 4, 5 (Zuschläge für Winterfeiertage, Überbrückungsgeld, Schichturlaub, Abfertigung) | `winter_kein_feiertagszuschlag`, `ueberbrueckung_sommer_hoeher`, `feiertagszuschlag_monoton`
+-- Modultabelle: §§ 13k, 13o BUAG, BUAG-Zuschlagsverordnung §§ 3a, 4, 5 (Zuschläge für Winterfeiertage, Überbrückungsgeld, Schichturlaub, Abfertigung) | `winter_kein_feiertagszuschlag`, `ueberbrueckung_sommer_hoeher`, `wochenzuschlag_monoton`
 
 namespace AustrianLawLean.BUAG.Zuschlaege
 
@@ -64,66 +65,64 @@ def sommer (z : Zeitraum) : Bool := 4 ≤ z.monat && z.monat ≤ 11
 /-- Kaufmännisch gerundeter Bruch. -/
 def runde (zaehler nenner : Nat) : Nat := (2 * zaehler + nenner) / (2 * nenner)
 
-/-- § 13k Abs 4, Verordnung § 4: Zuschlag je Anwartschaftswoche für die Winterfeiertage: 1,3 mal 1,2 mal Stundenlohn (= 156/100), von April bis November, sonst 0; `none` vor Dezember 2020. -/
-def feiertagszuschlagCent (z : Zeitraum) (stundenlohnCent : Nat) : Option Nat :=
-  if !ab z 2020 12 then none
-  else some (if sommer z then runde (156 * stundenlohnCent) 100 else 0)
+/-- § 21a Abs 4 (für Winterfeiertage über § 13k Abs 3, in der Verordnung §§ 3a und 5 genannt) und § 13o Abs 1: die maßgeblichen Wochenstunden: bei Teilzeit die vereinbarten, bei Mehrleistung die tatsächlich geleisteten, sonst die der übrigen. -/
+def massgeblicheStunden (eigene uebrige geleistet : Nat) : Nat :=
+  if eigene < uebrige then max eigene geleistet else uebrige
+
+/-- Ein Wochenzuschlag: `hundertstel` mal Stundenlohn, mal maßgebliche durch übrige Wochenstunden, kaufmännisch gerundet. -/
+def wochenzuschlag (hundertstel stundenlohnCent eigene uebrige geleistet : Nat) : Nat :=
+  runde (hundertstel * stundenlohnCent * massgeblicheStunden eigene uebrige geleistet) (100 * uebrige)
+
+/-- § 13k Abs 4, Verordnung § 4: Zuschlag je Anwartschaftswoche für die Winterfeiertage: 1,3 mal 1,2 mal Stundenlohn (= 156/100), bei Teilzeit anteilig, von April bis November, sonst 0; `none` vor Dezember 2020 oder ohne Stundenzahl der übrigen. -/
+def feiertagszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
+  if !ab z 2020 12 || uebrige = 0 then none
+  else some (if sommer z then wochenzuschlag 156 stundenlohnCent eigene uebrige geleistet else 0)
 
 /-- § 13o Abs 1: Zuschlag je Beschäftigungswoche für das Überbrückungsgeld in Cent, `eigene` und `uebrige` Wochenstunden (Vollzeit: beide gleich), `geleistet` die tatsächlich geleisteten Wochenstunden; 1,5 (April bis November) oder 0,4 mal Stundenlohn;
     Zeiten des Urlaubs tragen keinen Zuschlag des Arbeitgebers. `none` vor April 2021 oder ohne Stundenzahl der übrigen. -/
 def ueberbrueckungsZuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) (urlaub : Bool) : Option Nat :=
   if !ab z 2021 4 || uebrige = 0 then none
-  else
-    let zehntel := if sommer z then 15 else 4
-    let stunden := if eigene < uebrige then max eigene geleistet else uebrige
-    some (if urlaub then 0 else runde (zehntel * stundenlohnCent * stunden) (10 * uebrige))
+  else some (if urlaub then 0 else wochenzuschlag (if sommer z then 150 else 40) stundenlohnCent eigene uebrige geleistet)
 
-/-- Verordnung § 3a Abs 1: Zuschlag je Anwartschaftswoche für den Schichturlaub: 2,8 mal 1,2 mal Stundenlohn (= 336/100); `none` vor 2015. -/
-def schichtzuschlagCent (z : Zeitraum) (stundenlohnCent : Nat) : Option Nat :=
-  if !ab z 2015 1 then none else some (runde (336 * stundenlohnCent) 100)
+/-- Verordnung § 3a Abs 1: Zuschlag je Anwartschaftswoche für den Schichturlaub: 2,8 mal 1,2 mal Stundenlohn (= 336/100), bei Teilzeit anteilig; `none` vor 2015. -/
+def schichtzuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
+  if !ab z 2015 1 || uebrige = 0 then none else some (wochenzuschlag 336 stundenlohnCent eigene uebrige geleistet)
 
-/-- Verordnung § 5: Zuschlag je Beschäftigungswoche für die Abfertigung: 1,5 mal 1,2 mal Stundenlohn (= 18/10); `none` vor 2022. -/
-def abfertigungszuschlagCent (z : Zeitraum) (stundenlohnCent : Nat) : Option Nat :=
-  if !ab z 2022 1 then none else some (runde (18 * stundenlohnCent) 10)
+/-- Verordnung § 5: Zuschlag je Beschäftigungswoche für die Abfertigung: 1,5 mal 1,2 mal Stundenlohn (= 180/100), bei Teilzeit anteilig; `none` vor 2022. -/
+def abfertigungszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
+  if !ab z 2022 1 || uebrige = 0 then none else some (wochenzuschlag 180 stundenlohnCent eigene uebrige geleistet)
 
 /-- Befund (§ 13k Abs 1): Von Dezember bis März gibt es keinen Zuschlag für die Winterfeiertage. -/
-theorem winter_kein_feiertagszuschlag (z : Zeitraum) (s : Nat) (h : ab z 2020 12 = true) (hw : sommer z = false) :
-    feiertagszuschlagCent z s = some 0 := by
-  simp [feiertagszuschlagCent, h, hw]
+theorem winter_kein_feiertagszuschlag (z : Zeitraum) (s e u g : Nat) (h : ab z 2020 12 = true) (hw : sommer z = false) (hu : u ≠ 0) :
+    feiertagszuschlagCent z s e u g = some 0 := by
+  simp [feiertagszuschlagCent, h, hw, hu]
 
-/-- § 13k Abs 4: Höherer Stundenlohn, nie kleinerer Zuschlag. -/
-theorem feiertagszuschlag_monoton (z : Zeitraum) {s s' x y : Nat} (hs : s ≤ s')
-    (hx : feiertagszuschlagCent z s = some x) (hy : feiertagszuschlagCent z s' = some y) : x ≤ y := by
-  unfold feiertagszuschlagCent runde at hx hy
-  split at hx
-  · simp at hx
-  · split at hy
-    · simp at hy
-    · simp only [Option.some.injEq] at hx hy
-      split at hx <;> split at hy <;> first | omega | contradiction
+/-- § 13k Abs 4: Höherer Stundenlohn, nie kleinerer Wochenzuschlag. -/
+theorem wochenzuschlag_monoton (h e u g : Nat) {s s' : Nat} (hs : s ≤ s') : wochenzuschlag h s e u g ≤ wochenzuschlag h s' e u g := by
+  unfold wochenzuschlag runde
+  apply Nat.div_le_div_right
+  have h1 : h * s * massgeblicheStunden e u g ≤ h * s' * massgeblicheStunden e u g :=
+    Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hs)
+  omega
 
-/-- § 13o Abs 1: In Vollzeit ist der Sommersatz höher als der Wintersatz (15 gegen 4 Zehntel). -/
-theorem ueberbrueckung_sommer_hoeher (s h : Nat) (hh : 0 < h) :
-    ∀ x y, ueberbrueckungsZuschlagCent ⟨2026, 6⟩ s h h h false = some x →
-      ueberbrueckungsZuschlagCent ⟨2026, 1⟩ s h h h false = some y → y ≤ x := by
-  intro x y hx hy
-  have h0 : h ≠ 0 := by omega
-  simp only [ueberbrueckungsZuschlagCent, ab, sommer, runde, h0] at hx hy
-  simp at hx hy
-  subst hx hy
-  have h1 : 4 * s * h ≤ 15 * s * h := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-  exact Nat.div_le_div_right (by omega)
+/-- § 13o Abs 1: Der Sommersatz ist höher als der Wintersatz (150 gegen 40 Hundertstel). -/
+theorem ueberbrueckung_sommer_hoeher (s e u g : Nat) : wochenzuschlag 40 s e u g ≤ wochenzuschlag 150 s e u g := by
+  unfold wochenzuschlag runde
+  apply Nat.div_le_div_right
+  have h1 : 40 * s * massgeblicheStunden e u g ≤ 150 * s * massgeblicheStunden e u g :=
+    Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
+  omega
 
-/-- Beispiele (Nicht-Leerheit und Grenzen der Monate): 18 Euro: Feiertagszuschlag 28,08 Euro im April und November, nichts im März und Dezember; Überbrückung in Vollzeit 27 Euro im Sommer, 7,20 im Winter, im Urlaub nichts;
+/-- Beispiele (Nicht-Leerheit und Grenzen der Monate): 18 Euro, Vollzeit 39 Stunden: Feiertagszuschlag 28,08 Euro im April und November, nichts im März und Dezember, bei 20 von 39 Stunden 14,40; Überbrückung 27 Euro im Sommer, 7,20 im Winter, im Urlaub nichts;
     Teilzeit 20 von 39 Stunden 13,85 Euro, mit 25 geleisteten Stunden 17,31; Schichturlaub 60,48; Abfertigung 32,40. -/
 theorem beispiel_zuschlaege :
-    feiertagszuschlagCent ⟨2026, 4⟩ 1800 = some 2808 ∧ feiertagszuschlagCent ⟨2026, 11⟩ 1800 = some 2808 ∧ feiertagszuschlagCent ⟨2026, 3⟩ 1800 = some 0 ∧ feiertagszuschlagCent ⟨2026, 12⟩ 1800 = some 0 ∧
-    feiertagszuschlagCent ⟨2020, 11⟩ 1800 = none ∧
+    feiertagszuschlagCent ⟨2026, 4⟩ 1800 39 39 39 = some 2808 ∧ feiertagszuschlagCent ⟨2026, 11⟩ 1800 39 39 39 = some 2808 ∧ feiertagszuschlagCent ⟨2026, 3⟩ 1800 39 39 39 = some 0 ∧ feiertagszuschlagCent ⟨2026, 12⟩ 1800 39 39 39 = some 0 ∧
+    feiertagszuschlagCent ⟨2020, 11⟩ 1800 39 39 39 = none ∧ feiertagszuschlagCent ⟨2026, 6⟩ 1800 20 39 20 = some 1440 ∧
     ueberbrueckungsZuschlagCent ⟨2026, 6⟩ 1800 39 39 39 false = some 2700 ∧ ueberbrueckungsZuschlagCent ⟨2026, 1⟩ 1800 39 39 39 false = some 720 ∧
     ueberbrueckungsZuschlagCent ⟨2026, 6⟩ 1800 39 39 39 true = some 0 ∧ ueberbrueckungsZuschlagCent ⟨2026, 6⟩ 1800 20 39 20 false = some 1385 ∧
     ueberbrueckungsZuschlagCent ⟨2026, 6⟩ 1800 20 39 25 false = some 1731 ∧ ueberbrueckungsZuschlagCent ⟨2021, 3⟩ 1800 39 39 39 false = none ∧ ueberbrueckungsZuschlagCent ⟨2026, 6⟩ 1800 20 0 20 false = none ∧
-    schichtzuschlagCent ⟨2026, 6⟩ 1800 = some 6048 ∧ schichtzuschlagCent ⟨2014, 12⟩ 1800 = none ∧
-    abfertigungszuschlagCent ⟨2022, 1⟩ 1800 = some 3240 ∧ abfertigungszuschlagCent ⟨2021, 12⟩ 1800 = none := by
+    schichtzuschlagCent ⟨2026, 6⟩ 1800 39 39 39 = some 6048 ∧ schichtzuschlagCent ⟨2014, 12⟩ 1800 39 39 39 = none ∧
+    abfertigungszuschlagCent ⟨2022, 1⟩ 1800 39 39 39 = some 3240 ∧ abfertigungszuschlagCent ⟨2021, 12⟩ 1800 39 39 39 = none := by
   decide
 
 end AustrianLawLean.BUAG.Zuschlaege

@@ -46,6 +46,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BUAG §13l"` bei Justiz (auch
 ## Nicht modelliert
 
 * § 13l Abs 5 (Verordnung: Höhe, Dauer bis 24 Monate, Anzahl der Monatsentgelte), Abs 8 (Gleichstellung mit Entgelt, Sozialversicherung und Steuer), Abs 2 Satz 2 bis 4 (Lohnerhöhungen, vereinbarter Stundenlohn: Eingabe).
+* § 43 Abs 4 (Spenglerbetriebe: welche Wochen beim selben Arbeitgeber für § 13l Abs 1 zählen; `wochenNach40` und `wochenNach56` sind Eingaben).
 * § 13n Abs 2 (Verständigung des Arbeitgebers), § 13q (die Kündigungsfiktion steht in `BUAG.UeberbrueckungsAbgeltung`), die Verwaltung im Sachbereich (§ 13p).
 
 Keine Rechtsauskunft. Siehe README.
@@ -249,6 +250,20 @@ def arbeitstageVor : Nat → Nat → Tag → Tag
 /-- § 13n Abs 3: Langt die Nachricht über die Verschiebung des Beginns spätestens drei Arbeitstage vor dem ursprünglich bekannt gegebenen Beginn ein? -/
 def verschiebungsMeldungRechtzeitig (urspruenglich eingang : Datum) : Bool :=
   decide (eingang.toTag ≤ arbeitstageVor 20 3 urspruenglich.toTag)
+
+/-- § 13n Abs 3a: Ist die Bekanntgabe der Unterbrechung mindestens drei Arbeitstage vor der Wiederaufnahme des Arbeitsverhältnisses erfolgt? -/
+def unterbrechungsMeldungRechtzeitig (wiederaufnahme eingang : Datum) : Bool :=
+  decide (eingang.toTag ≤ arbeitstageVor 20 3 wiederaufnahme.toTag)
+
+/-- § 13n Abs 3a: Ist der neuerliche Bezug zwei Wochen vor dem Ende der Unterbrechung bekannt gegeben? -/
+def neuerlicherBezugRechtzeitig (ende eingang : Datum) : Bool :=
+  decide (eingang.toTag + 14 ≤ ende.toTag)
+
+/-- Beispiele (§ 13n Abs 3a): Wiederaufnahme am Montag, 6. Juli 2026: bis Mittwoch, 1. Juli; Ende der Unterbrechung am 31. August: neuerlicher Bezug bis 17. August bekannt zu geben. -/
+theorem beispiel_unterbrechung :
+    unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = true ∧ unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = false ∧
+    neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = true ∧ neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = false := by
+  decide +kernel
 
 /-- Beispiele: Beginn 1. Juli 2026: zwei Monate davor ist der 1. Mai (Feiertag, Freitag): bis 30. April rechtzeitig, am 1. Mai offen, am 2. Mai zu spät. Beginn 10. Juni 2026: bis 10. April rechtzeitig (Freitag). Die Nachricht über die Verschiebung eines Beginns am Montag, 6. Juli 2026,
     muss bis Mittwoch, 1. Juli, einlangen. -/
