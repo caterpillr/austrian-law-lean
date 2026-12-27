@@ -47,6 +47,7 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §37a“ (1 Tr
 ## Nicht modelliert
 
 * Die Reihenfolge der Kürzung (§ 37b Abs 1a und 4: von den hochwertigsten Klassen abwärts).
+* Die Fotodokumentation als Ersatz der Grünvorlage (§ 38 Abs 3 und 4).
 * Die Inhalte des Plans (§ 37a Abs 2 bis 5), die Abfolge und gemeinsame Erfüllung (§ 37a Abs 7, § 37b Abs 6 und 7), die Verordnungen nach
   § 37c Abs 2 und § 38 Abs 3 und 4, die Besonderheiten der Hühnervögel (§ 38a), die Wertung, ob der Plan den angemessenen Wildbestand
   gewährleistet (Eingabe), die Vorbesprechung nach § 37 außer der Frist, § 39 Abs 3 und 4.
@@ -55,6 +56,17 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
+* @nicht-modelliert 10000088/p37a/abs1/satz2: Ziele, nach denen der Plan zu erstellen ist; Wertung der Planung, nicht formalisiert.
+* @nicht-modelliert 10000088/p37a/abs1/satz3: Kurzfristige Abweichung vom Geschlechterverhältnis; Wertung der Planung, nicht formalisiert.
+* @nicht-modelliert 10000088/p37a/abs8/satz2: Pflicht des Hegemeisters zur Stellungnahme; nur ihr Inhalt geht als Eingabe ‚keineBedenken‘ ein.
+* @nicht-modelliert 10000088/p37b/abs1a/satz2: Reihenfolge der Reduktion von den hochwertigsten Klassen abwärts; nicht formalisiert.
+* @nicht-modelliert 10000088/p37b/abs2/satz2: Ladung zur mündlichen Verhandlung; Verfahren, nicht formalisiert.
+* @nicht-modelliert 10000088/p37b/abs2/satz3: Beiziehung von Sachverständigen; Verfahren, nicht formalisiert.
+* @nicht-modelliert 10000088/p37b/abs4/satz4: Reihenfolge der Reduktion von den hochwertigsten Klassen abwärts; nicht formalisiert.
+* @nicht-modelliert 10000088/p38/abs3/satz2: Eintragung in die Vorlageliste; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p38/abs3/satz3-5: Verordnung über Art und Frist der Vorlage und Fotodokumentation; nicht formalisiert.
+* @nicht-modelliert 10000088/p39/abs1/satz2: Unverzügliche Meldung und Eintragung des Abschusses kümmernden oder kranken Wildes; nicht formalisiert.
+* @nicht-modelliert 10000088/p39/abs1/satz3: Vorlage des Wildstücks beim Hegemeister; nicht formalisiert.
 * @nicht-modelliert 10000088/p37a/abs2: Grundlagen, Zeitraum und Gebiet des Abschussplans; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p37a/abs3: Bemessung des Abschusses nach angemessenem Wildbestand und Vorjahren; Wertung der Planung, in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p37a/abs4: Pflichtangaben im Abschussplan für Schalenwild; in diesem Paket nicht formalisiert.
@@ -68,14 +80,14 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p37b/abs10: Sonderregel für die Jagdjahre 2020/21 bis 2023/24; diese liegen vor der gelesenen Fassung, nicht formalisiert.
 * @nicht-modelliert 10000088/p37c/abs2: Einstellung oder Einschränkung des Abschusses durch Verordnung; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p38/abs2: Überprüfung der Einhaltung des Abschussplans anhand der Trophäen; Aufgabe der Behörde, nicht formalisiert.
-* @nicht-modelliert 10000088/p38/abs4: Anordnung der Grünvorlage durch Verordnung samt Inhalt; `gruenvorlage` nimmt die Anordnung nur als Eingabe.
+* @nicht-modelliert 10000088/p38/abs4/satz2-6: Geltungsgebiet, Vorlageliste, Inhalt der Verordnung und Fotodokumentation; nicht formalisiert.
 * @nicht-modelliert 10000088/p38/abs5: Kundmachung der Verordnungen im Mitteilungsblatt ohne Einfluss auf die Wirksamkeit; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p39/abs2: Meldung und Dokumentation von Fallwild; die Meldefrist ist unverzüglich, in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p39/abs3: Vorlage von Fallwild der Arten des Anhangs IV der Habitat-Richtlinie; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 10000088/p39/abs4: Form der Meldungen und Verordnung darüber; keine Rechtsfolge in den Funktionen dieses Moduls.
 -/
 
--- Modultabelle: §§ 37 bis 39 Tiroler Jagdgesetz 2004: Vorlage bis 7. April, Genehmigung und amtswegige Festsetzung, Meldung in zehn Tagen, Zusatzabschuss nach zwei Wochen, Trophäenvorlage, Fallwild | `nur_nichterfuellung`, `amtswegig_grenze`, `zusatz_grenze`
+-- Modultabelle: §§ 37 bis 39 Tiroler Jagdgesetz 2004: Vorlage bis 7. April, Genehmigung und amtswegige Festsetzung, Meldung in zehn Tagen, Zusatzabschuss nach zwei Wochen, Trophäenvorlage, Fallwild | `nur_nichterfuellung`, `amtswegig_grenze`, `zusatz_grenze_tirol`
 
 namespace AustrianLawLean.TirJagdG.Abschuss
 
@@ -99,6 +111,11 @@ def planpflichtig : Art → Bool
   | .schwarz | .sonstiges => false
   | _ => true
 
+/-- Schalenwild (siehe `Art`). -/
+def schalenwild : Art → Bool
+  | .murmel | .sonstiges => false
+  | _ => true
+
 /-- § 37a Abs 8 Satz 1: Vorlage des Plans bis 7. April des Jagdjahres, das am 1. April `jahr` beginnt (§ 2 Abs 9). Verschiebung am
     freien Tag offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb (**Lesart**). `none` vor dem Jagdjahr 2025/26.
     @key 10000088/p37a/abs8/satz1 -/
@@ -120,7 +137,10 @@ inductive Entscheidung where
   /-- Abs 2: Zweifel an der Gewährleistung, mündliche Verhandlung. -/
   | verhandlung
   /-- Vom Text nicht entschieden: Bedenken der Hegemeisterin oder des Hegemeisters ohne Verhandlung; nach der Verhandlung weiter
-      zweifelhafte Gewährleistung; oder nach der Verhandlung nicht erfüllte Vorjahre (ob Abs 3 die Kürzung des Abs 1a mitnimmt). -/
+      zweifelhafte Gewährleistung; oder nach der Verhandlung nicht erfüllte Vorjahre (ob Abs 3 die Kürzung des Abs 1a mitnimmt).
+      Zu den Bedenken: Abs 4 Satz 1 setzt „außer in den Fällen des Abs. 1 […] und des Abs. 3“ von Amts wegen fest, und bei Bedenken
+      fehlt Abs 1 lit b. Abs 3 lässt aber schon genügen, dass „der vom Jagdausübungsberechtigten ursprünglich vorgelegte Abschussplan“
+      den Wildbestand gewährleistet; ob er ohne mündliche Verhandlung greift, sagt der Text nicht (**Lesart**: offen zwischen Festsetzung von Amts wegen und Genehmigung). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -131,7 +151,8 @@ inductive Entscheidung where
     @key 10000088/p37b/abs1a/satz1
     @key 10000088/p37b/abs2/satz1
     @key 10000088/p37b/abs3
-    @key 10000088/p37b/abs4/satz1 -/
+    @key 10000088/p37b/abs4/satz1
+    @key 10000088/p37b/abs4/satz2 -/
 def entscheidung (vorgelegt : Bool) (gewaehrleistet : Wertung) (keineBedenken dreiJahreErfuellt verhandelt : Bool) : Entscheidung :=
   if !vorgelegt then .vonAmtsWegen
   else match gewaehrleistet with
@@ -143,7 +164,8 @@ def entscheidung (vorgelegt : Bool) (gewaehrleistet : Wertung) (keineBedenken dr
       else .offen
 
 /-- § 37b Abs 4 Satz 3: Zulässige Festsetzung `f` der trophäentragenden Stücke gegenüber `basis` Stück: mindestens um 20 v.H. reduziert.
-    **Lesart:** Bezugsgröße ist die Zahl, die ohne die Kürzung festzusetzen wäre. -/
+    **Lesart:** Bezugsgröße ist die Zahl, die ohne die Kürzung festzusetzen wäre.
+    @key 10000088/p37b/abs4/satz3 -/
 def amtswegigZulaessig (basis f : Nat) : Bool := decide (5 * f ≤ 4 * basis)
 
 /-- Nichterfüllungsquote eines Jagdjahres: nicht erfüllter Anteil des Solls; ohne Soll null. -/
@@ -166,21 +188,31 @@ inductive Antwort where
 
 /-- § 37c Abs 1: Darf der Abschuss weiblicher Stücke, Kälber oder Kitze des Rot- oder Rehwildes über den erfüllten Plan hinaus am Tag
     `am` vorgenommen werden, wenn die Unterlagen am Tag `vollstaendig` vollständig vorlagen? Zustimmung: ja; rechtzeitig untersagt: nein;
-    sonst erst nach Ablauf der zwei Wochen (bei freiem letztem Tag offen, **Lesart**). `none` vor der gelesenen Fassung.
+    sonst erst nach Ablauf der zwei Wochen (bei freiem letztem Tag offen, **Lesart**). Liegt am Tag `am` schon ein verspäteter Bescheid
+    vor, ist das Ergebnis `offen`: Nach Abs 1 Satz 4 darf geschossen werden, der Bescheid ist aber bis zu seiner Aufhebung wirksam
+    (**Lesart**). `none` vor der gelesenen Fassung und wenn `am` oder der Bescheid vor den vollständigen Unterlagen liegen.
     @key 10000088/p37c/abs1 -/
 def zusatzabschussDarf (vollstaendig am : Datum) (antwort : Antwort) : Option Wertung :=
-  if Datum.lt vollstaendig giltAb then none
+  if Datum.lt vollstaendig giltAb || Datum.lt am vollstaendig then none
   else
     let ende := vollstaendig.plusTage 14
-    some <| match antwort with
-      | .zugestimmt => ja
-      | .untersagt v =>
-          und (nicht (rechtzeitigMitOderOhneVerschiebung ende v)) (nicht (rechtzeitigMitOderOhneVerschiebung ende am))
-      | .keine => nicht (rechtzeitigMitOderOhneVerschiebung ende am)
+    let abgelaufen := nicht (rechtzeitigMitOderOhneVerschiebung ende am)
+    match antwort with
+    | .zugestimmt => some ja
+    | .untersagt v =>
+        if Datum.lt v vollstaendig then none
+        else some <| match rechtzeitigMitOderOhneVerschiebung ende v with
+          | .nein => if Datum.le v am then offen else abgelaufen
+          | r => und (nicht r) abgelaufen
+    | .keine => some abgelaufen
 
 /-- § 38 Abs 1: Trophäen, die bei der Pflichttrophäenschau vorzulegen sind. `alter` in vollendeten Jahren, `maennlich`.
     **Lesart:** „ein- und mehrjährig“ ist ab einem Jahr, „mehrjährig“ ab zwei Jahren.
-    @key 10000088/p38/abs1/satz1 -/
+    @key 10000088/p38/abs1/satz1
+    @key 10000088/p38/abs1/lita
+    @key 10000088/p38/abs1/litb
+    @key 10000088/p38/abs1/litc
+    @key 10000088/p38/abs1/litd -/
 def trophaeVorzulegen (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
   match art with
   | .gams | .stein => decide (1 ≤ alter)
@@ -193,11 +225,17 @@ def trophaeVorzulegen (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
 def unterkieferVorzulegen (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
   trophaeVorzulegen art maennlich alter && (art = .reh || art = .rot)
 
-/-- § 38 Abs 3 Satz 1: Rotwild, das nicht zur Trophäenschau muss, ist zur Grünvorlage zu bringen (die Fotodokumentation als Ersatz ist nicht
-    abgebildet).
-    @key 10000088/p38/abs3/satz1 -/
-def gruenvorlage (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
-  art = .rot && !trophaeVorzulegen art maennlich alter
+/-- § 38 Abs 3 Satz 1 und Abs 4 Satz 1: Ist das Stück zur Grünvorlage zu bringen? Rotwild, das nicht zur Trophäenschau muss: ja.
+    Anderes Schalenwild, das nicht zur Trophäenschau muss, nur, wenn die Bezirksverwaltungsbehörde das durch Verordnung bestimmt hat
+    (`angeordnet`, für die Klasse des Stücks; unbekannt: `offen`). Die Fotodokumentation als Ersatz ist nicht abgebildet.
+    @key 10000088/p38/abs3/satz1
+    @key 10000088/p38/abs4/satz1 -/
+def gruenvorlage (art : Art) (maennlich : Bool) (alter : Nat) (angeordnet : Option Bool) : Wertung :=
+  if trophaeVorzulegen art maennlich alter || !schalenwild art then nein
+  else if art = .rot then ja
+  else match angeordnet with
+    | none => offen
+    | some a => ofBool a
 
 /-- § 39 Abs 5: Wird Fallwild (oder kümmerndes und krankes Wild) auf den Plan des laufenden Jagdjahres angerechnet? Nur, wenn der Plan am
     Ende nicht erfüllt ist. Für die Wildbestandsmeldung des folgenden Jahres zählt es immer.
@@ -227,7 +265,7 @@ theorem schwarzwild_ohne_plan :
     planpflichtig .schwarz = false ∧ planpflichtig .reh = true ∧ planpflichtig .murmel = true := by decide
 
 /-- Der 7. April 2026 ist ein Dienstag: Vorlage bis dahin rechtzeitig, am 8. nicht. -/
-theorem vorlage_grenze :
+theorem vorlage_grenze_tirol :
     planRechtzeitig 2026 ⟨2026, 4, 7⟩ = some ja ∧ planRechtzeitig 2026 ⟨2026, 4, 8⟩ = some nein ∧
     planRechtzeitig 2024 ⟨2024, 4, 1⟩ = none := by decide +kernel
 
@@ -271,20 +309,33 @@ example : meldungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 15⟩ = some ja := b
 example : meldungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 16⟩ = some nein := by decide +kernel
 
 /-- Ohne Antwort darf erst nach Ablauf der zwei Wochen geschossen werden. -/
-theorem zusatz_grenze :
+theorem zusatz_grenze_tirol :
     zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ .keine = some nein ∧
     zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ .keine = some ja ∧
     zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 2⟩ .zugestimmt = some ja ∧
     zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 11, 2⟩ (.untersagt ⟨2026, 10, 14⟩) = some nein := by decide +kernel
 
-/-- Weibliches Rotwild muss nie zur Trophäenschau, sondern zur Grünvorlage. -/
-theorem weiblich_gruenvorlage (alter : Nat) :
-    trophaeVorzulegen .rot false alter = false ∧ gruenvorlage .rot false alter = true := by
-  simp [trophaeVorzulegen, gruenvorlage]
+/-- Ein Bescheid vom 20. Oktober kommt zu spät: Am 19. durfte geschossen werden, ab dem 20. ist es offen. Vor den Unterlagen gibt es
+    keine Antwort. -/
+theorem verspaetet_untersagt_abschuss :
+    zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 19⟩ (.untersagt ⟨2026, 10, 20⟩) = some ja ∧
+    zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 20⟩ (.untersagt ⟨2026, 10, 20⟩) = some offen ∧
+    zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 9, 30⟩ .zugestimmt = none ∧
+    zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 20⟩ (.untersagt ⟨2026, 9, 30⟩) = none := by decide +kernel
+
+/-- Weibliches Rotwild muss nie zur Trophäenschau, sondern zur Grünvorlage, mit oder ohne Verordnung. -/
+theorem weiblich_gruenvorlage (alter : Nat) (v : Option Bool) :
+    trophaeVorzulegen .rot false alter = false ∧ gruenvorlage .rot false alter v = ja := by
+  simp [trophaeVorzulegen, gruenvorlage, schalenwild]
+
+/-- Eine Rehgeiß braucht die Grünvorlage nur, wenn eine Verordnung sie anordnet. -/
+theorem rehgeiss_nur_mit_verordnung :
+    gruenvorlage .reh false 3 (some true) = ja ∧ gruenvorlage .reh false 3 (some false) = nein ∧
+    gruenvorlage .reh false 3 none = offen ∧ gruenvorlage .murmel false 3 (some true) = nein := by decide
 
 /-- Ein einjähriger Hirsch geht zur Grünvorlage, ein zweijähriger zur Trophäenschau. -/
 theorem hirsch_grenze :
-    trophaeVorzulegen .rot true 1 = false ∧ gruenvorlage .rot true 1 = true ∧ trophaeVorzulegen .rot true 2 = true ∧
+    trophaeVorzulegen .rot true 1 = false ∧ gruenvorlage .rot true 1 none = ja ∧ trophaeVorzulegen .rot true 2 = true ∧
     unterkieferVorzulegen .rot true 2 = true ∧ unterkieferVorzulegen .gams true 2 = false := by decide
 
 example : trophaeVorzulegen .gams false 1 = true := by decide
@@ -296,5 +347,10 @@ theorem fallwild_laufend : aufLaufendenPlan true = false ∧ aufLaufendenPlan fa
 example : hoechststrafeEuro ⟨2026, 5, 1⟩ .gegenPlan = some 6000 := by decide +kernel
 example : hoechststrafeEuro ⟨2026, 3, 31⟩ .gegenPlan = none := by decide +kernel
 example : hoechststrafeEuro ⟨2026, 5, 1⟩ .nichtGemeldet = some 2000 := by decide +kernel
+
+/-- Randtage: Zustimmung am Tag der Unterlagen, auch am ersten Geltungstag; Untersagung am selben Tag. -/
+example : zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ .zugestimmt = some ja ∧
+    zusatzabschussDarf ⟨2024, 8, 20⟩ ⟨2024, 8, 20⟩ .zugestimmt = some ja ∧
+    zusatzabschussDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ (.untersagt ⟨2026, 10, 1⟩) = some nein := by decide +kernel
 
 end AustrianLawLean.TirJagdG.Abschuss

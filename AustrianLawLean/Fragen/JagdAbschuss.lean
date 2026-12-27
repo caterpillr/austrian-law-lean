@@ -26,7 +26,7 @@ theorem frage_stmk_rehbock_vier :
 
 open StmkJagdG.Abschuss in
 /-- **Frage:** Im steirischen Plan stehen drei Gamsböcke der Klasse I. Müssen Sie alle drei erlegen?
-    **Antwort:** Nein. Gamswild der Klasse I ist ein Höchstabschuss: darunter ja, darüber nein. -/
+    **Antwort:** Nein. Gamswild der Klasse I ist ein Höchstabschuss. Sie dürfen weniger erlegen, aber nicht mehr. -/
 theorem frage_stmk_gams_hoechst :
     erfuellt ⟨2026, 10, 1⟩ false .gamsKlasseI 3 0 = some true ∧ erfuellt ⟨2026, 10, 1⟩ false .gamsKlasseI 3 4 = some false := by
   decide +kernel
@@ -53,8 +53,8 @@ theorem frage_stmk_schwarzwild_nacht :
 open TirJagdG.Abschuss in
 /-- **Frage:** Sie haben in Tirol die Abschüsse beim weiblichen Rot- und Rehwild samt Kälbern und Kitzen in den letzten drei Jahren nicht erfüllt. Wird Ihr Tiroler Abschussplan
     deshalb abgelehnt?
-    **Antwort:** Nein, wenn der Plan sonst alle Voraussetzungen erfüllt. (Die Kürzung nach § 37b Abs 1 betrifft die weiblichen Stücke sowie Kälber und Kitze.) Er wird genehmigt, die Freigabe der Trophäenträger kann aber
-    gekürzt werden. -/
+    **Antwort:** Nein, wenn der Plan sonst alle Voraussetzungen erfüllt. Er wird genehmigt. Die Freigabe der Trophäenträger kann aber
+    gekürzt werden (§ 37b Abs 1a). -/
 theorem frage_tir_nicht_erfuellt :
     entscheidung true ja true false false = .genehmigenMitKuerzung := by decide
 
@@ -75,7 +75,7 @@ open TirJagdG.Verbote in
 /-- **Frage:** Die Sonne geht in Tirol um 17 Uhr unter. Dürfen Sie um 18:15 Uhr noch auf einen Hasen schießen?
     **Antwort:** Ja, was die Nachtzeit betrifft: Sie beginnt erst 90 Minuten nach Sonnenuntergang, also nach 18:30 Uhr. -/
 theorem frage_tir_hase_abends :
-    tageszeit 420 1020 1095 = .tag ∧ nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .tag false nein = some nein ∧
+    tageszeit 420 1020 1095 = some .tag ∧ nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .tag false nein = some nein ∧
     nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false nein = some ja := by decide +kernel
 
 end AustrianLawLean.Fragen.JagdAbschuss

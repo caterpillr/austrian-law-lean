@@ -54,6 +54,18 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 20000850/p58/abs1: Verbot von Abzugeisen, Schlingen, Netzen und anderen Fangvorrichtungen; Fangjagd ist nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 20000850/p58/abs2/z1: Verbotene Waffen und Munition; die Ausnahme für den Fangschuss geht als Lesart in `kugelVerboten` ein.
+* @nicht-modelliert 20000850/p58/abs2/z4: Gefährdung durch Fanggeräte; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z6: Künstliche Lichtquellen; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z7: Entfallen.
+* @nicht-modelliert 20000850/p58/abs2/z8: Schießen aus Fahrzeugen und Seilbahnen; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z11: Schutz der Elterntiere in Setz- und Brutzeiten; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z12: Nester, Gelege und Brutstätten; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z13: Sicherheit des Weideviehs; Wertung, nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z16: Gift; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2/z17: Unterlassene Nachsuche; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs6/satz1: Wem Trophäen und Wildbret gehören; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs6/satz4: Anmerkung des RIS zu den Fassungen, kein Gesetzeswortlaut.
 * @nicht-modelliert 20000850/p58/abs2a: Schutz der Vogelarten der Vogelschutz-Richtlinie; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p58/abs2b: Ausnahmen durch Verordnung zu Abs 2a; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p58/abs2c: Ausnahmen von den Verboten des Abs 2a; in diesem Paket nicht formalisiert.
@@ -64,7 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000850/p58/abs2h: Vorhaben für Anlagen zur Erzeugung erneuerbarer Energie; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p58/abs3: Ausnahmen bei Gefahr im Verzug für das Jagdschutzpersonal; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p58/abs3a: Ausnahmen zu Forschungs- und Unterrichtszwecken; in diesem Paket nicht formalisiert.
-* @nicht-modelliert 20000850/p58/abs5: Strafbarkeit unterlassener Meldung und Nachsuche, Entzug der Jagdkarte bei Wiederholung; die Wildfolge ist in diesem Paket nur bei der Anrechnung (Abs 6) formalisiert.
+* @nicht-modelliert 20000850/p58/abs5: Strafbarkeit unterlassener Meldung und Nachsuche, Entzug der Jagdkarte bei Wiederholung; die Wildfolge ist in diesem Paket nur beim Verfolgungsverbot (Abs 4) und bei der Anrechnung (Abs 6) formalisiert.
 -/
 
 -- Modultabelle: § 58 Steiermärkisches Jagdgesetz 1986: Kugelenergie, Schrot, Nachtzeit, Nachtzielgeräte, Grenzabstände, Wildfolge | `reh_energie`, `nacht_schwarzwild`, `fangschuss_schrot`
@@ -128,12 +140,14 @@ inductive Tageszeit where
   | grenze
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 2 Z 10: Nachtzeit ist von einer Stunde nach Sonnenuntergang `su` bis eine Stunde vor Sonnenaufgang `sa`.
-    Setzt `sa < su` voraus (Aufgang und Untergang desselben Kalendertags). -/
-def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
-  if su + 60 < uhrzeit ∨ uhrzeit + 60 < sa then .nacht
-  else if uhrzeit = su + 60 ∨ uhrzeit + 60 = sa then .grenze
-  else .tag
+/-- § 58 Abs 2 Z 10: Nachtzeit ist von einer Stunde nach Sonnenuntergang `su` bis eine Stunde vor Sonnenaufgang `sa`. `none`, wenn
+    der Aufgang nicht vor dem Untergang desselben Kalendertags liegt oder eine Zeit nicht in den Tag passt. -/
+def tageszeit (sa su uhrzeit : Nat) : Option Tageszeit :=
+  if ¬ (sa < su ∧ su < 1440 ∧ uhrzeit < 1440) then none
+  else some <|
+    if su + 60 < uhrzeit ∨ uhrzeit + 60 < sa then .nacht
+    else if uhrzeit = su + 60 ∨ uhrzeit + 60 = sa then .grenze
+    else .tag
 
 /-- § 58 Abs 2 Z 10: Ist die Art vom Nachtverbot erfasst? Schalenwild und Federwild außer den genannten. -/
 def nachtverbotErfasst : Wild → Bool
@@ -143,6 +157,7 @@ def nachtverbotErfasst : Wild → Bool
 /-- § 58 Abs 2 Z 10 und Abs 3d: Ist die Jagd verboten? **Annahme:** keine Ausnahmegenehmigung nach § 58 Abs 3 oder 3a. `notWild`
     sagt, ob das Wild verletzt, krank oder in Not ist (Abs 3d);
     an der Grenzminute bleibt es `offen`. `none` vor dem 7. Juli 2026.
+    @key 20000850/p58/abs2/satz1
     @key 20000850/p58/abs2/z10
     @key 20000850/p58/abs3d -/
 def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (notWild : Bool) : Option Wertung :=
@@ -172,6 +187,8 @@ inductive Nachtfall where
     (`none` als `fall`) gilt das Verbot des Abs 2 Z 5. In allen Fällen braucht es den Schulungskurs; in Z 1 und 5 auch die Zustimmung der
     oder des Jagdausübungsberechtigten. Bei verletztem, krankem oder in Not geratenem Wild (`notWild`, Abs 3d) gilt das Verbot
     nicht (**Annahme:** die Methode ist nicht tierquälerisch). **Annahme:** keine Genehmigung nach § 58 Abs 3 oder 3a. `none` vor dem 7. Juli 2026.
+    Von Abs 2 Z 5 sind nur die Nachtzielgeräte abgebildet.
+    @key 20000850/p58/abs2/z5
     @key 20000850/p58/abs3b -/
 def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmung notWild : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
@@ -183,7 +200,8 @@ def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmun
     | some _ => kurs
 
 /-- § 58 Abs 2 Z 9: Lappjagd in weniger als 300 Metern Abstand zur Jagdgebietsgrenze. **Lesart:** „innerhalb einer Zone von 300 Meter“
-    schließt die Grenze der Zone ein. -/
+    schließt die Grenze der Zone ein. Abklingeln der Felder und Treibjagd bei Mondschein sind nicht abgebildet.
+    @key 20000850/p58/abs2/z9 -/
 def lappjagdVerboten (d : Datum) (abstandMeter : Nat) : Option Bool :=
   if Datum.lt d giltAb then none else some (decide (abstandMeter ≤ 300))
 
@@ -197,11 +215,13 @@ def einrichtungVerboten (d : Datum) (abstandMeter : Nat) (nachbarSchriftlich beh
   else some (decide (abstandMeter ≤ 100) && !nachbarSchriftlich && !behoerdeGenehmigt)
 
 /-- § 58 Abs 2 Z 14: Auswildern gemäß § 59 Abs 1a (Fasan und Rebhuhn) nach dem 31. Juli eines Jahres. `none` für anderes Wild
-    (Z 14 sagt darüber nichts) und vor dem 7. Juli 2026. -/
+    (Z 14 sagt darüber nichts) und vor dem 7. Juli 2026.
+    @key 20000850/p58/abs2/z14 -/
 def auswildernVerboten (d : Datum) (fasanOderRebhuhn : Bool) : Option Bool :=
   if Datum.lt d giltAb || !fasanOderRebhuhn then none else some (decide (8 ≤ d.monat))
 
-/-- § 58 Abs 4: Darf angeschossenes Wild in ein fremdes Jagdgebiet verfolgt werden? Nur mit schriftlichem Wildfolgeübereinkommen.
+/-- § 58 Abs 4: Greift das Verbot, angeschossenes Wild in ein fremdes Jagdgebiet zu verfolgen, nicht? `some true` heißt nur, dass
+    dieses Verbot mit dem schriftlichen Wildfolgeübereinkommen nicht greift, nicht, dass sonst alles erlaubt ist.
     @key 20000850/p58/abs4 -/
 def darfVerfolgen (d : Datum) (wildfolgeSchriftlich : Bool) : Option Bool :=
   if Datum.lt d giltAb then none else some wildfolgeSchriftlich
@@ -216,8 +236,8 @@ inductive Anrechnung where
   | anschuss
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 6.
-    @key 20000850/p58/abs6/satz3-4 -/
+/-- § 58 Abs 6 Satz 2 und 3.
+    @key 20000850/p58/abs6/satz2-3 -/
 def anrechnung (wild : Wild) (abschussplanBesteht wildbretBeimAnschuss : Bool) : Anrechnung :=
   if !abschussplanBesteht then .keine
   else if schalenwild wild && wildbretBeimAnschuss then .anschuss else .fundort
@@ -260,8 +280,13 @@ theorem fangschuss_schrot (w : Wild) : schrotVerboten ⟨2026, 9, 1⟩ w true = 
 
 /-- Untergang 17:00 (Minute 1020), Aufgang 07:00 (420): 18:01 ist Nacht, 18:00 die offene Grenzminute, 17:59 Tag. -/
 theorem nacht_grenze :
-    tageszeit 420 1020 1081 = .nacht ∧ tageszeit 420 1020 1080 = .grenze ∧ tageszeit 420 1020 1079 = .tag ∧
-    tageszeit 420 1020 359 = .nacht ∧ tageszeit 420 1020 360 = .grenze ∧ tageszeit 420 1020 361 = .tag := by decide
+    tageszeit 420 1020 1081 = some .nacht ∧ tageszeit 420 1020 1080 = some .grenze ∧ tageszeit 420 1020 1079 = some .tag ∧
+    tageszeit 420 1020 359 = some .nacht ∧ tageszeit 420 1020 360 = some .grenze ∧ tageszeit 420 1020 361 = some .tag := by decide
+
+/-- Ein Untergang vor dem Aufgang oder eine Uhrzeit ab 24:00 ist keine mögliche Eingabe. -/
+theorem tageszeit_stmk_unmoeglich :
+    tageszeit 1020 420 600 = none ∧ tageszeit 420 420 600 = none ∧ tageszeit 420 1440 600 = none ∧
+    tageszeit 420 1020 1440 = none := by decide
 
 /-- Schwarzwild darf nachts bejagt werden, gesundes Rehwild nicht, verletztes schon (Abs 3d). -/
 theorem nacht_schwarzwild :
@@ -288,7 +313,7 @@ theorem zustimmung_nur_z1_z5 :
     nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ none false false true = some true := by decide +kernel
 
 /-- 100 Meter gehören zur Zone, 101 Meter nicht; die schriftliche Zustimmung oder die Genehmigung hebt das Verbot auf. -/
-theorem zone_grenze :
+theorem zone_grenze_stmk :
     einrichtungVerboten ⟨2026, 9, 1⟩ 100 false false = some true ∧
     einrichtungVerboten ⟨2026, 9, 1⟩ 101 false false = some false ∧
     einrichtungVerboten ⟨2026, 9, 1⟩ 50 true false = some false ∧
@@ -303,5 +328,8 @@ example : darfVerfolgen ⟨2026, 9, 1⟩ true = some true := by decide +kernel
 example : anrechnung .rehwild true true = .anschuss := by decide
 example : anrechnung .murmeltier true true = .fundort := by decide
 example : anrechnung .schwarzwild false true = .keine := by decide
+
+/-- Die letzte Minute des Tages ist eine gültige Eingabe. -/
+example : tageszeit 420 1439 1439 = some .tag := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Verbote

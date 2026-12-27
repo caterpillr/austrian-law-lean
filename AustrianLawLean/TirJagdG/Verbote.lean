@@ -53,6 +53,14 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
+* @nicht-modelliert 10000088/p40/abs1/lita: Verbotene Waffen und Munition samt Verweis auf das Waffengesetz; nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs1/litb: Patronen ohne ausreichende Wirkung; die Verordnung nach Abs 6 ist nicht gelesen.
+* @nicht-modelliert 10000088/p40/abs1/litf: Künstliche Lichtquellen und Zielgeräte; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs1/litg: Schlingen, Leimruten und Fanggeräte; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs1/lith: Selbstschüsse, Netze, Lockvögel, Gift und ähnliche Mittel; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs1/litj: Brackierjagd auf Schalenwild; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs1/litl: Einsprünge und Wintergatter; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs5/satz2: Bestätigung durch die Behörde; ihre Zustimmung ist nur Eingabe.
 * @nicht-modelliert 10000088/p2/abs1: Jagdbare Tiere nach der Anlage; der Katalog ist nicht abgebildet.
 * @nicht-modelliert 10000088/p2/abs2: Begriff Haustiere; in diesem Paket nicht verwendet.
 * @nicht-modelliert 10000088/p2/abs3: Begriff Nutztiere; in diesem Paket nicht verwendet.
@@ -122,15 +130,18 @@ inductive Tageszeit where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 10: Nachtzeit von neunzig Minuten nach Sonnenuntergang `su` bis neunzig Minuten vor Sonnenaufgang `sa`, in Minuten ab
-    Mitternacht desselben Tages (`sa < su`).
+    Mitternacht desselben Tages. `none`, wenn der Aufgang nicht vor dem Untergang liegt oder eine Zeit nicht in den Tag passt.
     @key 10000088/p2/abs10 -/
-def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
-  if su + 90 < uhrzeit ∨ uhrzeit + 90 < sa then .nacht
-  else if uhrzeit = su + 90 ∨ uhrzeit + 90 = sa then .grenze
-  else .tag
+def tageszeit (sa su uhrzeit : Nat) : Option Tageszeit :=
+  if ¬ (sa < su ∧ su < 1440 ∧ uhrzeit < 1440) then none
+  else some <|
+    if su + 90 < uhrzeit ∨ uhrzeit + 90 < sa then .nacht
+    else if uhrzeit = su + 90 ∨ uhrzeit + 90 = sa then .grenze
+    else .tag
 
 /-- § 40 Abs 1 lit e mit Abs 2, 2a, 3 und § 39 Abs 1: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung, eine
     Bewilligung oder ein Auftrag der Behörde nach § 52 greift; kümmerndes und krankes Wild darf auch zur Nachtzeit erlegt werden. `none` vor dem 20. August 2024.
+    @key 10000088/p40/abs1/satz1
     @key 10000088/p40/abs1/lite
     @key 10000088/p39/abs1/satz1 -/
 def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) (kuemmerndOderKrank : Wertung) :
@@ -144,7 +155,8 @@ def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : B
       | .grenze => und (nicht kuemmerndOderKrank) offen
 
 /-- § 40 Abs 1 lit c: Schrot, Posten oder gehacktes Blei auf Schalenwild oder Murmeltiere; der Fangschuss und der Hegeabschuss mit Schrot
-    in weidgerechter Weise sind erlaubt (`fangOderHegeschussMitSchrot`, `weidgerecht`).
+    in weidgerechter Weise sind erlaubt (`fangOderHegeschussMitSchrot`, `weidgerecht`). **Annahme:** keine Zulässigkeit nach § 52a Abs 2
+    dritter Satz, § 52b Abs 8 oder einer Verordnung nach § 52a Abs 8 (§ 70 Abs 1 Z 16 nimmt diese Fälle aus).
     @key 10000088/p40/abs1/litc -/
 def schrotVerboten (d : Datum) (wild : Wild) (fangOderHegeschussMitSchrot : Bool) (weidgerecht : Wertung) : Option Wertung :=
   if Datum.lt d giltAb then none
@@ -152,7 +164,9 @@ def schrotVerboten (d : Datum) (wild : Wild) (fangOderHegeschussMitSchrot : Bool
     if !(schalenwild wild || decide (wild = .murmel)) then nein
     else if fangOderHegeschussMitSchrot then nicht weidgerecht else ja
 
-/-- § 40 Abs 1 lit d: Lappjagd innerhalb von 300 Metern zur Jagdgebietsgrenze. **Lesart:** die 300 Meter gehören zur Zone. -/
+/-- § 40 Abs 1 lit d: Lappjagd innerhalb von 300 Metern zur Jagdgebietsgrenze. **Lesart:** die 300 Meter gehören zur Zone. Das
+    Abklingeln der Felder und die Jagd aus Flugzeugen oder fahrenden Kraftfahrzeugen sind nicht abgebildet.
+    @key 10000088/p40/abs1/litd -/
 def lappjagdVerboten (d : Datum) (abstandMeter : Nat) : Option Bool :=
   if Datum.lt d giltAb then none else some (decide (abstandMeter ≤ 300))
 
@@ -191,18 +205,24 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 5: Darf die angezeigte Ankirrung am Tag `am` ausgeführt werden, wenn die Anzeige am Tag `anzeige` vorlag? Zustimmung: ja;
-    fristgerecht (14 Tage) untersagt: nein; sonst erst nach den 14 Tagen (bei freiem letztem Tag offen, **Lesart**). `none` vor dem
-    20. August 2024.
+    fristgerecht (14 Tage) untersagt: nein; sonst erst nach den 14 Tagen (bei freiem letztem Tag offen, **Lesart**). Liegt am Tag `am`
+    schon ein verspäteter Bescheid vor, ist das Ergebnis `offen`: Nach Satz 4 darf ausgeführt werden, § 70 Abs 2 Z 19 bestraft aber das
+    Zuwiderhandeln gegen „einem schriftlichen Untersagungsbescheid“ ohne Rücksicht auf die Frist (**Lesart**: der Bescheid ist bis zu
+    seiner Aufhebung wirksam). `none` vor dem 20. August 2024 und wenn `am` oder der Bescheid vor der Anzeige liegen.
     @key 10000088/p40/abs5/satz3-5 -/
 def ankirrungDarf (anzeige am : Datum) (b : Behoerde) : Option Wertung :=
-  if Datum.lt anzeige giltAb then none
+  if Datum.lt anzeige giltAb || Datum.lt am anzeige then none
   else
     let ende := anzeige.plusTage 14
-    some <| match b with
-      | .stimmtZu => ja
-      | .untersagt v =>
-          und (nicht (rechtzeitigMitOderOhneVerschiebung ende v)) (nicht (rechtzeitigMitOderOhneVerschiebung ende am))
-      | .schweigt => nicht (rechtzeitigMitOderOhneVerschiebung ende am)
+    let abgelaufen := nicht (rechtzeitigMitOderOhneVerschiebung ende am)
+    match b with
+    | .stimmtZu => some ja
+    | .untersagt v =>
+        if Datum.lt v anzeige then none
+        else some <| match rechtzeitigMitOderOhneVerschiebung ende v with
+          | .nein => if Datum.le v am then offen else abgelaufen
+          | r => und (nicht r) abgelaufen
+    | .schweigt => some abgelaufen
 
 /-- § 40 Abs 5 Satz 1: Die Ankirrung ist „14 Tage vor der geplanten Durchführung“ anzuzeigen. Zurückberechnete Frist gegenüber einer
     Behörde: fällt der 14. Tag davor auf einen freien Tag, ist offen, ob er oder der vorangehende Tag gilt
@@ -222,8 +242,13 @@ def hoechststrafeEuro (tattag : Datum) : Option Nat :=
 
 /-- Untergang 17:00 (1020), Aufgang 07:00 (420): Nacht erst nach 18:30. -/
 theorem nacht_grenze_tirol :
-    tageszeit 420 1020 1111 = .nacht ∧ tageszeit 420 1020 1110 = .grenze ∧ tageszeit 420 1020 1109 = .tag ∧
-    tageszeit 420 1020 329 = .nacht ∧ tageszeit 420 1020 330 = .grenze ∧ tageszeit 420 1020 331 = .tag := by decide
+    tageszeit 420 1020 1111 = some .nacht ∧ tageszeit 420 1020 1110 = some .grenze ∧ tageszeit 420 1020 1109 = some .tag ∧
+    tageszeit 420 1020 329 = some .nacht ∧ tageszeit 420 1020 330 = some .grenze ∧ tageszeit 420 1020 331 = some .tag := by decide
+
+/-- Ein Untergang vor dem Aufgang oder eine Uhrzeit ab 24:00 ist keine mögliche Eingabe. -/
+theorem tageszeit_tirol_unmoeglich :
+    tageszeit 1020 420 600 = none ∧ tageszeit 420 420 600 = none ∧ tageszeit 420 1440 600 = none ∧
+    tageszeit 420 1020 1440 = none := by decide
 
 /-- Hasen sind vom Nachtverbot erfasst, Stockenten, Schwarzwild und Birkhahnen nicht. -/
 theorem hase_nachts :
@@ -256,6 +281,14 @@ theorem ankirrung_anzeige_grenze :
     ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 2⟩ .stimmtZu = some ja ∧
     ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ (.untersagt ⟨2026, 10, 10⟩) = some nein := by decide +kernel
 
+/-- Ein Bescheid vom 20. Oktober kommt zu spät: Am 19. durfte gekirrt werden, ab dem 20. ist es offen. Vor der Anzeige gibt es keine
+    Antwort. -/
+theorem verspaetet_untersagt_ankirrung :
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 19⟩ (.untersagt ⟨2026, 10, 20⟩) = some ja ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 20⟩ (.untersagt ⟨2026, 10, 20⟩) = some offen ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 9, 30⟩ .stimmtZu = none ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 20⟩ (.untersagt ⟨2026, 9, 30⟩) = none := by decide +kernel
+
 /-- Durchführung am Freitag, 16. Oktober 2026: Die Anzeige am 2. Oktober ist rechtzeitig, am 3. zu spät. Bei Durchführung am Samstag,
     17. Oktober, fällt der 14. Tag davor auf Samstag, den 3.: Für den 3. ist offen, der 2. reicht sicher. -/
 theorem anzeige_vorlauf :
@@ -265,7 +298,7 @@ theorem anzeige_vorlauf :
     ankirrungAnzeigeRechtzeitig ⟨2026, 10, 3⟩ ⟨2026, 10, 17⟩ = some offen := by decide +kernel
 
 /-- Die Grenzen: 300 und 100 Meter gehören zur Zone, 5 km/h sind noch erlaubt. -/
-theorem abstand_grenzen :
+theorem abstand_grenzen_tirol :
     lappjagdVerboten ⟨2026, 9, 1⟩ 300 = some true ∧ lappjagdVerboten ⟨2026, 9, 1⟩ 301 = some false ∧
     hochstandVerboten ⟨2026, 9, 1⟩ 100 false = some true ∧ hochstandVerboten ⟨2026, 9, 1⟩ 101 false = some false ∧
     hochstandVerboten ⟨2026, 9, 1⟩ 100 true = some false ∧
@@ -276,5 +309,11 @@ example : fuetterungVerboten ⟨2027, 1, 10⟩ .schalenOhneSchwarz true true ja 
 example : fuetterungVerboten ⟨2027, 1, 10⟩ .schalenOhneSchwarz true false nein = some nein := by decide +kernel
 example : hoechststrafeEuro ⟨2026, 4, 1⟩ = some 6000 := by decide +kernel
 example : hoechststrafeEuro ⟨2026, 3, 31⟩ = none := by decide +kernel
+
+/-- Randtage der Ankirrung und die letzte Minute des Tages. -/
+example : ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ .stimmtZu = some ja ∧
+    ankirrungDarf ⟨2024, 8, 20⟩ ⟨2024, 8, 20⟩ .stimmtZu = some ja ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ (.untersagt ⟨2026, 10, 1⟩) = some nein ∧
+    tageszeit 420 1439 1439 = some .tag := by decide +kernel
 
 end AustrianLawLean.TirJagdG.Verbote

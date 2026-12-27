@@ -24,6 +24,7 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026 (Gesetzesnummer 20000190): �
   können gesetzliche Verzugszinsen verrechnet werden.“
 * **§ 43 Abs 3:** „Bleibt ein Patient mit der Bezahlung von Gebühren länger als vier Wochen im Rückstand, so kann der Träger der
   Krankenanstalt einen Rückstandsausweis ausfertigen“
+* **§ 40a Abs 3:** „Für die Einbringung der Gebühren für Begleitpersonen nach Abs. 2 gilt § 43 sinngemäß.“
 * **§ 43 Abs 4:** „Der Patient kann gegen den Rückstandsausweis binnen zwei Wochen nach Zustellung schriftlich oder mündlich bei der
   Stelle, die den Rückstandsausweis erlassen hat, Einspruch erheben.“
 * **§ 44 Abs 1:** „ist auf die Fälle der Unabweisbarkeit (§ 33 Abs. 4) beschränkt.“
@@ -49,8 +50,9 @@ Abgefragt am 26. Dezember 2026 (Suche in den Entscheidungstexten): ‚Tiroler Kr
 * **VwGH Ra 2018/11/0021, 6. 5. 2020** (ECLI:AT:VWGH:2020:RA2018110021.L00): Die Verpflichtungserklärung nach § 30 gibt ein
   Angehöriger nur mit wirksamer Vertretungsmacht für den Patienten ab; das Tir KAG hat keine eigene Regel dazu, es gilt das ABGB.
   Das Modell führt darum getrennt `vertreterMitMacht` und `angehoerigerOhneMacht`.
-* Das LVwG Tirol verneint für die Gebühren eine Verjährung mangels Anordnung (Entscheidungen vom 29. Jänner und 24. Februar 2026 zu
-  § 43). Eine zweitinstanzliche Rechtsprechung, die hier nicht modelliert ist.
+* Das LVwG Tirol verneint für die Gebühren eine Verjährung mangels Anordnung: LVwG-2025/24/3036-5 (29. 1. 2026,
+  ECLI:AT:LVWGTI:2026:LVwG.2025.24.3036.5) und LVwG-2025/11/3035-4 (24. 2. 2026, ECLI:AT:LVWGTI:2026:LVwG.2025.11.3035.4), beide zu
+  § 43. Eine zweitinstanzliche Rechtsprechung, die hier nicht modelliert ist.
 
 * VwGH 2011/08/0349 (12. 9. 2012, § 41 Abs 6, Schlichtungsstelle für eine Betriebsvereinbarung) und 2011/12/0131 (23. 4. 2012, § 41
   Abs 5 und 7, Poolgelder im Dienstrecht) betreffen Arbeits- und Dienstrecht; nicht modelliert.
@@ -75,7 +77,6 @@ Sätze (Rechnungslegung), Abs 5, 6 und 8.
 
 @nicht-modelliert 20000190/p30/t1/satz3: Information über die voraussichtliche Höhe, keine Rechenregel.
 @nicht-modelliert 20000190/p30/t1/satz4: Vorauszahlung in angemessener Höhe, Wertung.
-@nicht-modelliert 20000190/p40a/abs3: Verweis auf § 43 für die Einbringung.
 @nicht-modelliert 20000190/p41/abs1: Aufzählung der Sondergebühren, ohne Höhe.
 @nicht-modelliert 20000190/p41/abs3: Zulässigkeit des Arzthonorars verweist auf die Abs 4 bis 9.
 @nicht-modelliert 20000190/p41/abs4: Vereinbarung zwischen Ärzten und Träger, Organisationspflicht.
@@ -113,7 +114,8 @@ def stichtagAb : Datum := ⟨2020, 1, 1⟩
 /-! ## Sonderklasse (§ 30) -/
 
 /-- § 30 Satz 1: Aufnahme in die Sonderklasse. `verlangt`: auf Verlangen des Patienten; `platzmangelUnabweisbar`: unabweisbar und kein
-Platz in der allgemeinen Klasse (§ 33 Abs 5). `ja`: zulässig.
+Platz in der allgemeinen Klasse (§ 33 Abs 5). `ja`: nach diesem Satz besteht kein Hindernis; Platz in der Sonderklasse und die
+Erklärung nach Satz 2 und 3 sind nicht geprüft. `nein`: nach Satz 1 nicht zulässig.
 @key 20000190/p30/t1/satz1 -/
 def sonderklasseAufnahme (stichtag : Datum) (art : Anstaltsart) (verlangt platzmangelUnabweisbar : Bool) : Wertung :=
   if Datum.lt stichtag stichtagAb || !nurOeffentlich art then .offen else .ofBool (verlangt || platzmangelUnabweisbar)
@@ -138,7 +140,7 @@ def verpflichtetAusErklaerung (stichtag : Datum) (art : Anstaltsart) (e : Erklae
     | .angehoerigerOhneMacht => .nein
     | .keine => .offen
 
-theorem sonderklasse_faelle :
+theorem sonderklasse_faelle_tir :
     sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich true false = .ja ∧ sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich false true = .ja ∧
       sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich false false = .nein ∧ sonderklasseAufnahme ⟨2019, 1, 7⟩ .oeffentlich true false = .offen ∧
       verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .patient false = .ja ∧ verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .vertreterMitMacht false = .ja ∧
@@ -173,7 +175,7 @@ rechnet das Modell nicht).
 @key 20000190/p41/abs1/lita
 @key 20000190/p41/abs2 -/
 def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (sonderklasse ueberstellt platzmangel : Bool) : Option Nat :=
-  if !sonderklasse || platzmangel || Datum.lt aufnahme stichtagAb || Datum.lt entlassung ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
+  if !sonderklasse || platzmangel || Datum.lt aufnahme stichtagAb || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
   else some (entlassung.toTag + 1 - aufnahme.toTag - (if ueberstellt then 1 else 0))
 
 theorem anstaltsgebuehrTage_faelle :
@@ -218,13 +220,14 @@ example : poolGenuegt ⟨2026, 1, 7⟩ .oeffentlich 100000 20000 36000 true = so
   have := pool_bei_mindestanteil ⟨2026, 1, 7⟩ (by decide +kernel) 1000 36000
   simpa using this
 
-/-- § 41 Abs 10: Andere als die gesetzlich vorgesehenen Entgelte dürfen von Patienten oder Angehörigen nicht verlangt werden.
+/-- § 41 Abs 10: Andere als die gesetzlich vorgesehenen Entgelte dürfen von Patienten oder Angehörigen nicht verlangt werden. Bei
+einem gesetzlich vorgesehenen Entgelt verbietet Abs 10 nichts; ob es verlangt werden darf, sagt der Satz nicht: `offen`.
 @key 20000190/p41/abs10 -/
 def anderesEntgeltVerlangbar (stichtag : Datum) (art : Anstaltsart) (gesetzlichVorgesehen : Bool) : Wertung :=
-  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool gesetzlichVorgesehen
+  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art || gesetzlichVorgesehen then .offen else .nein
 
 theorem entgelt_faelle :
-    anderesEntgeltVerlangbar ⟨2026, 1, 7⟩ .oeffentlich false = .nein ∧ anderesEntgeltVerlangbar ⟨2026, 1, 7⟩ .oeffentlich true = .ja ∧
+    anderesEntgeltVerlangbar ⟨2026, 1, 7⟩ .oeffentlich false = .nein ∧ anderesEntgeltVerlangbar ⟨2026, 1, 7⟩ .oeffentlich true = .offen ∧
       anderesEntgeltVerlangbar ⟨2019, 1, 7⟩ .oeffentlich false = .offen := by
   decide +kernel
 
@@ -233,42 +236,60 @@ theorem entgelt_faelle :
 /-- § 43 Abs 2 letzter Satz: Ob am Tag `tag` gesetzliche Verzugszinsen verrechnet werden dürfen (Vorschreibung am `faellig`), für eine noch offene Gebühr; ob bezahlt ist, prüft die Funktion nicht.
 @key 20000190/p43/abs2 -/
 def verzugszinsenZulaessig (art : Anstaltsart) (faellig tag : Datum) : Wertung :=
-  if Datum.lt faellig stichtagAb || Datum.lt tag ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art then .offen else .ofBool (decide (faellig.toTag + 42 < tag.toTag))
+  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (decide (faellig.toTag + 42 < tag.toTag))
 
 theorem verzugszinsen_grenze_tir :
     verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧ verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja ∧
       verzugszinsenZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 4, 14⟩ = .offen := by
   decide +kernel
 
-/-- § 43 Abs 3: Ob am Tag `tag` ein Rückstandsausweis ausgefertigt werden kann: die Gebühren sind fällig seit `faellig`, unbezahlt. Gegen andere als den Patienten ist nach Abs 7 der ordentliche Rechtsweg zu beschreiten: `nein`.
-@key 20000190/p43/abs3 -/
-def rueckstandsausweisZulaessig (art : Anstaltsart) (faellig tag : Datum) (schuldnerIstPatient bezahlt : Bool) : Wertung :=
-  if Datum.lt faellig stichtagAb || Datum.lt tag ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art then .offen else .ofBool (schuldnerIstPatient && !bezahlt && decide (faellig.toTag + 28 < tag.toTag))
+/-- Wer die Gebühr schuldet. `begleitperson`: eine Begleitperson für die Gebühren nach § 40a Abs 2; für deren Einbringung gilt § 43
+nach § 40a Abs 3 sinngemäß. `andere`: eine andere physische oder juristische Person (§ 43 Abs 7). -/
+inductive Schuldner where
+  | patient
+  | begleitperson
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 43 Abs 3 (für die Begleitperson sinngemäß, § 40a Abs 3): Ob am Tag `tag` ein Rückstandsausweis ausgefertigt werden kann: die
+Gebühren sind fällig seit `faellig`, unbezahlt. Gegen andere ist nach Abs 7 der ordentliche Rechtsweg zu beschreiten: `nein`.
+@key 20000190/p43/abs3
+@key 20000190/p40a/abs3 -/
+def rueckstandsausweisZulaessig (art : Anstaltsart) (faellig tag : Datum) (schuldner : Schuldner) (bezahlt : Bool) : Wertung :=
+  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen
+  else .ofBool (decide (schuldner ≠ .andere) && !bezahlt && decide (faellig.toTag + 28 < tag.toTag))
 
 theorem rueckstandsausweis_grenze :
-    rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true false = .nein ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true false = .ja ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 3, 31⟩ true false = .offen := by
+    rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .patient false = .nein ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ .patient false = .ja ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ .patient true = .nein ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 3, 31⟩ .patient false = .offen := by
+  decide +kernel
+
+/-- Gegen die Begleitperson geht es wie gegen den Patienten, gegen andere nur vor Gericht. -/
+theorem begleitperson_rueckstandsausweis :
+    rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ .begleitperson false = .ja ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ .andere false = .nein := by
   decide +kernel
 
 /-- § 43 Abs 4: Ob der Einspruch am Tag `tag` rechtzeitig ist (Zustellung des Rückstandsausweises am `zustellung`). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis
 `offen`: Ob die COVID-19-Unterbrechung verwaltungsrechtlicher Fristen für den Einspruch an die Anstalt galt, ist nicht geprüft.
+`offen` auch bei einem Tag vor der Zustellung.
 @key 20000190/p43/abs4 -/
 def einspruchRechtzeitig (art : Anstaltsart) (zustellung tag : Datum) (k : Fristkalender) : Wertung :=
-  if Datum.lt zustellung stichtagAb || !auchGemeinnuetzig art then .offen else if Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage zustellung 14) && Datum.le zustellung ⟨2020, 4, 30⟩ then .offen
+  if Datum.lt zustellung stichtagAb || Datum.lt tag zustellung || !auchGemeinnuetzig art then .offen else if Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage zustellung 14) && Datum.le zustellung ⟨2020, 4, 30⟩ then .offen
   else handlungRechtzeitig (Datum.plusTage zustellung 14) tag none k
 
 theorem einspruch_grenze_tir :
     einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ kalender2026 = .ja ∧
       einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ kalender2026 = .nein ∧
       einspruchRechtzeitig .oeffentlich ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ kalender2026 = .offen ∧
+      einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ kalender2026 = .offen ∧
       einspruchRechtzeitig .oeffentlich ⟨2019, 3, 2⟩ ⟨2019, 3, 5⟩ kalender2026 = .offen ∧
       einspruchRechtzeitig .oeffentlich ⟨2020, 3, 16⟩ ⟨2020, 3, 20⟩ kalender2026 = .offen := by
   decide +kernel
 
-/-- § 43 Abs 1 und 7: Ob Rückstände gegen den `patient` mit Rückstandsausweis (Verwaltungsweg) oder gegen eine andere Person
-ordentlich einzuklagen sind. -/
+/-- § 43 Abs 1 und 7: Ob Rückstände mit Rückstandsausweis (Verwaltungsweg) oder ordentlich einzuklagen sind. -/
 inductive Weg where
   | rueckstandsausweis
   /-- ordentlicher Rechtsweg (Gericht), soweit gesetzlich nichts anderes bestimmt ist. -/
@@ -276,20 +297,24 @@ inductive Weg where
   | offen
   deriving DecidableEq, Repr
 
-/-- @key 20000190/p43/abs7 -/
-def einbringungsweg (stichtag : Datum) (art : Anstaltsart) (schuldnerIstPatient : Bool) : Weg :=
-  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art then .offen else if schuldnerIstPatient then .rueckstandsausweis else .gericht
+/-- § 43 Abs 7, für die Begleitperson § 43 sinngemäß (§ 40a Abs 3).
+@key 20000190/p43/abs7
+@key 20000190/p40a/abs3 -/
+def einbringungsweg (stichtag : Datum) (art : Anstaltsart) (schuldner : Schuldner) : Weg :=
+  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art then .offen
+  else if schuldner = .andere then .gericht else .rueckstandsausweis
 
 theorem einbringung_faelle :
-    einbringungsweg ⟨2026, 1, 7⟩ .oeffentlich true = .rueckstandsausweis ∧ einbringungsweg ⟨2026, 1, 7⟩ .oeffentlich false = .gericht ∧
-      einbringungsweg ⟨2019, 1, 7⟩ .oeffentlich true = .offen := by
+    einbringungsweg ⟨2026, 1, 7⟩ .oeffentlich .patient = .rueckstandsausweis ∧
+      einbringungsweg ⟨2026, 1, 7⟩ .oeffentlich .begleitperson = .rueckstandsausweis ∧
+      einbringungsweg ⟨2026, 1, 7⟩ .oeffentlich .andere = .gericht ∧ einbringungsweg ⟨2019, 1, 7⟩ .oeffentlich .patient = .offen := by
   decide +kernel
 
 /-! ## Personen ohne Wohnsitz in Österreich (§ 44) -/
 
-/-- § 44 Abs 1: Ob eine Person ohne Wohnsitz in Österreich aufzunehmen ist, die die voraussichtlichen Gebühren nicht erlegt oder
-sicherstellt: beschränkt auf Unabweisbarkeit (§ 33 Abs 4). `ja`: die Beschränkung greift, die
-Person muss nicht aufgenommen werden; `nein`: die Beschränkung greift nicht zu
+/-- § 44 Abs 1: Die Aufnahme einer Person ohne Wohnsitz in Österreich, die die voraussichtlichen Gebühren nicht erlegt oder
+sicherstellt, ist auf die Unabweisbarkeit (§ 33 Abs 4) beschränkt. `ja`: die Beschränkung greift, die Person ist nicht aufzunehmen
+(**Lesart** wie bei ‚beschränkt‘ in § 33 Abs 2, `TirKAG.Patient.aufnahme`); `nein`: die Beschränkung greift nicht zu
 Lasten dieser Person. `nein` heißt nur: nicht nach Abs 1; die Ablehnung nach Abs 2 (Gefahr für den Versorgungsauftrag) bleibt möglich.
 @key 20000190/p44/abs1 -/
 def aufnahmeBeschraenkt (stichtag : Datum) (art : Anstaltsart) (wohnsitzInOesterreich sichergestellt unabweisbar : Bool) : Wertung :=
@@ -343,5 +368,17 @@ theorem anstaltsart_faelle :
       begleitgebuehr ⟨2026, 1, 7⟩ .privat false .nein .nein = .offen ∧
       hausanteilGenuegt ⟨2026, 1, 7⟩ .privat 100000 20000 3330 = none := by
   decide +kernel
+
+/-- Gemeinnützige private Anstalten, der erste Geltungstag und der Einspruch am Tag der Zustellung. -/
+example : rueckstandsausweisZulaessig .privatGemeinnuetzig ⟨2020, 1, 1⟩ ⟨2020, 2, 1⟩ .patient false = .ja ∧
+    einbringungsweg ⟨2020, 1, 1⟩ .privatGemeinnuetzig .patient = .rueckstandsausweis ∧
+    anderesEntgeltVerlangbar ⟨2020, 1, 1⟩ .privatGemeinnuetzig false = .nein ∧
+    einspruchRechtzeitig .privatGemeinnuetzig ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ kalender2026 = .ja := by decide +kernel
+
+/-- Die Ränder der ausgenommenen Zeit im Frühjahr 2020. -/
+example : einspruchRechtzeitig .oeffentlich ⟨2020, 3, 7⟩ ⟨2020, 3, 9⟩ kalender2026 = .ja ∧
+    einspruchRechtzeitig .oeffentlich ⟨2020, 3, 8⟩ ⟨2020, 3, 9⟩ kalender2026 = .offen ∧
+    einspruchRechtzeitig .oeffentlich ⟨2020, 4, 30⟩ ⟨2020, 5, 4⟩ kalender2026 = .offen ∧
+    einspruchRechtzeitig .oeffentlich ⟨2020, 5, 1⟩ ⟨2020, 5, 4⟩ kalender2026 = .ja := by decide +kernel
 
 end AustrianLawLean.TirKAG.Gebuehren

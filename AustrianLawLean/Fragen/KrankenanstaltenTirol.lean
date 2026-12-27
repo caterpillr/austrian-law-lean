@@ -29,9 +29,10 @@ theorem frage_notfall :
 
 open AustrianLawLean.TirKAG.Patient in
 /-- **Frage:** Die Ärzte in einem Tiroler Spital sagen, dass mein Vater unheilbar krank ist, er braucht aber noch Pflege im Spital. Ist er trotzdem zu entlassen?
-    **Antwort:** Ja, im Modell nach dem Wortlaut: Wer sich im Lauf der Behandlung als unheilbar erweist, ist aus der Anstaltspflege zu
-    entlassen (§ 35 Abs 3 Tir KAG). Angenommen ist eine öffentliche Anstalt und dass die Unheilbarkeit feststeht. Kann er nicht sich selbst
-    überlassen werden, ist der Sozialhilfeträger rechtzeitig zu verständigen, außer die Übernahme durch Angehörige oder Nahestehende steht schon fest (§ 35 Abs 5). -/
+    **Antwort:** Ja, nach dem Wortlaut des Gesetzes. Wer sich im Lauf der Behandlung als unheilbar erweist, ist aus der Anstaltspflege zu
+    entlassen (§ 35 Abs 3 Tir KAG). Das gilt für ein öffentliches Spital, wenn die Unheilbarkeit feststeht. Kann er nicht sich selbst
+    überlassen werden, ist der Sozialhilfeträger rechtzeitig zu verständigen (§ 35 Abs 5). Das entfällt, wenn schon feststeht,
+    dass Angehörige oder Nahestehende die Übernahme besorgen. -/
 theorem frage_unheilbar :
     entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false true = .zuEntlassen ∧
       sozialhilfeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich .ja false = .ja ∧
@@ -40,18 +41,18 @@ theorem frage_unheilbar :
 
 open AustrianLawLean.TirKAG.Patient in
 /-- **Frage:** Darf mich ein Tiroler Spital entlassen, weil ich gegen die Hausordnung verstoßen habe?
-    **Antwort:** Offen. Im Modell nennt § 35 Tir KAG dafür keinen Entlassungsgrund: Wer Anstaltspflege braucht, nicht überstellt wird
-    und nicht unheilbar ist, für den nennt § 35 keine Pflicht zur Entlassung (auf eigenen Wunsch ist sie nach Abs 2 möglich). Ob aus
-    anderen Gründen entlassen werden darf (etwa nach der Anstaltsordnung), sagt das Modell nicht. -/
+    **Antwort:** Offen. § 35 Tir KAG nennt einen Verstoß gegen die Hausordnung nicht als Grund. Wer Spitalspflege braucht, nicht verlegt
+    wird und nicht unheilbar ist, muss danach nicht entlassen werden. Auf eigenen Wunsch ist eine Entlassung möglich. Ob andere Regeln, etwa die
+    Anstaltsordnung, eine Entlassung erlauben, ist damit nicht gesagt. -/
 theorem frage_hausordnung :
     entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false false = .keinGrundInP35 := by
   decide +kernel
 
 open AustrianLawLean.TirKAG.Patient in
 /-- **Frage:** Ich bin am 15. März 2016 in einem Tiroler Spital geröntgt worden. Darf es die Röntgenbilder heute, am 16. März 2026, schon vernichten?
-    **Antwort:** Offen. Die zehn Jahre Mindestaufbewahrung sind abgelaufen, wenn man sie ab dem 15. März 2016 zählt (§ 15 Abs 1 lit d
-    Tir KAG). Ab welchem Tag sie laufen, nennt § 15 nicht; das Modell nimmt ihn als Eingabe. Ob nach Ablauf der Mindestfrist eine
-    Vernichtung erlaubt ist, sagt die Bestimmung nicht. -/
+    **Antwort:** Das lässt sich nicht sagen. Die zehn Jahre sind abgelaufen, wenn man sie ab dem 15. März 2016 zählt (§ 15
+    Abs 1 lit d Tir KAG). Ab welchem Tag sie laufen, sagt das Gesetz aber nicht. Es sagt auch nicht, ob das Spital danach vernichten
+    darf. -/
 theorem frage_roentgen :
     mindestfristAbgelaufen .befundhilfsmittel ⟨2016, 3, 15⟩ ⟨2026, 3, 16⟩ = .ja := by
   decide +kernel
@@ -59,10 +60,9 @@ theorem frage_roentgen :
 open AustrianLawLean.TirKAG.Gebuehren in
 /-- **Frage:** Meine Tochter hat beim Aufnehmen in einem öffentlichen Spital in Tirol für mich unterschrieben, dass ich die Sonderklasse bezahle. Ich hatte sie
     nicht bevollmächtigt. Bin ich daran gebunden?
-    **Antwort:** Nein, soweit es um diese Erklärung geht: Nach VwGH Ra 2018/11/0021 bindet die Erklärung eines Angehörigen nur mit
-    wirksamer Vertretungsmacht. Ob eine gesetzliche Vertretung nach dem ABGB vorlag oder Sie die Erklärung nachträglich genehmigt haben,
-    ist eine Tatsachen- und Rechtsfrage, die hier mit ‚ohne Vertretungsmacht‘ vorgegeben ist. Das betrifft nur die Erklärung nach § 30
-    Tir KAG; dass Gebühren grundsätzlich vom Patienten zu entrichten sind (§ 43 Abs 1), bleibt davon unberührt. -/
+    **Antwort:** Nein, aus dieser Unterschrift nicht. Angehörige binden Sie nur mit wirksamer Vertretungsmacht (VwGH Ra
+    2018/11/0021). Anders wäre es bei einer gesetzlichen Vertretung oder wenn Sie nachträglich zustimmen. Dass Patienten die Gebühren
+    zahlen müssen, bleibt davon unberührt (§ 43 Abs 1 Tir KAG). -/
 theorem frage_tochter_unterschreibt :
     verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .angehoerigerOhneMacht false = .nein := by
   decide +kernel
@@ -71,15 +71,15 @@ open AustrianLawLean.TirKAG.Gebuehren in
 /-- **Frage:** Der Rückstandsausweis eines öffentlichen Spitals in Tirol wurde mir am Montag, 2. März 2026 zugestellt. Ist mein Einspruch am 16. März noch
     rechtzeitig?
     **Antwort:** Ja. Die Frist von zwei Wochen läuft bis zum 16. März 2026 (§ 43 Abs 4 Tir KAG). Wird er erst am 17. März abgegeben oder abgeschickt, ist er verspätet. -/
-theorem frage_einspruch :
+theorem frage_einspruch_spital_tirol :
     einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ kalender2026 = .ja ∧
       einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ kalender2026 = .nein := by
   decide +kernel
 
 open AustrianLawLean.TirKAG.Gebuehren in
 /-- **Frage:** Die Rechnung eines öffentlichen Spitals in Tirol wurde mir am 2. März 2026 vorgeschrieben. Dürfen am 13. April schon Verzugszinsen verrechnet werden?
-    **Antwort:** Nein. Zinsen sind erst nach Ablauf von sechs Wochen ab Fälligkeit zulässig (§ 43 Abs 2 Tir KAG); das Modell zählt den
-    14. April als ersten Tag (Lesart zu ‚nach dem Ablauf‘). -/
+    **Antwort:** Nein. In Tirol sind Zinsen erst nach Ablauf von sechs Wochen ab Fälligkeit zulässig (§ 43 Abs 2 Tir KAG). Der 14. April
+    ist der erste Tag dafür. Am 13. April ist es noch zu früh. -/
 theorem frage_verzugszinsen :
     verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧ verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja := by
   decide +kernel

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZustG.Zustellung
 
 /-!
 # Steiermärkisches Jagdgesetz 1986: Wildabschussplan (§ 56)
@@ -50,13 +51,19 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §56“):
   Höchstabschuss durch Bescheid nach § 57, die Verminderung nach § 61.
 * Die Erstellung und Genehmigung des Plans (Abs 3), die Abschussrichtlinien, die Erhöhung nach Abs 5 und die Maßnahmen nach Abs 6 im
   Einzelnen (nur, welche Maßnahmen bei welchem Revier offenstehen), Abs 3c (gemeinsame Freigabe), die
-  Liste der rotwildfreien Gebiete (Anlage A; die Lage ist Eingabe), der Lebendfang (Abs 4), § 56 Abs 1 (Ziele).
+  Liste der rotwildfreien Gebiete (Anlage A; die Lage ist Eingabe), die Abschussliste und der Lebendfang (Abs 4), § 56 Abs 1 (Ziele).
 
 Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 20000850/p56/abs1: Ziele der Abschussregelung und jährliche Besprechung zum Waldzustand; der Text nennt dafür keine Zahl, Frist oder Rechtsfolge im Einzelfall.
+* @nicht-modelliert 20000850/p56/abs2/satz4: Sorgepflicht für Erstellung und Erfüllung; ohne eigene Rechtsfolge in den Funktionen.
+* @nicht-modelliert 20000850/p56/abs2/satz5: Einreichung des Plans vor Beginn der Jagdzeit; Verfahren, nicht formalisiert.
+* @nicht-modelliert 20000850/p56/abs2/satz6: Getrennte Einreichung für Auer- und Birkwild; Verfahren, nicht formalisiert.
+* @nicht-modelliert 20000850/p56/abs4/satz1: Führung und Vorlage der Abschussliste; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p56/abs4/satz4: Die Erfüllungsfrist endet mit der Jagdzeit; die Jagdzeiten sind nicht Gegenstand dieses Moduls.
+* @nicht-modelliert 20000850/p56/abs4/satz6-9: Lebendfang samt Bescheid und Anrechnung; in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p56/abs2a: Rotwildfreies Gebiet nach Anlage A; geht nur als Eingabe ‚rotwildfrei‘ ein, die Grenzen des Gebiets sind nicht abgebildet.
 * @nicht-modelliert 20000850/p56/abs3: Genehmigung und Festlegung des Abschussplans (Einvernehmen, Zuständigkeit der Behörde); Verfahren, in diesem Paket nicht formalisiert.
 * @nicht-modelliert 20000850/p56/abs3b: Sonderregel für Reviere mit geringer Wilddichte (Höchstabschuss bei Hirschen der Klassen I und II); braucht eine Genehmigung, in diesem Paket nicht formalisiert, als Annahme bei `planArt` genannt.
@@ -162,10 +169,12 @@ def erfuellt (d : Datum) (rotwildfrei : Bool) (s : Stueck) (soll ist : Nat) : Op
 /-- § 56 Abs 3f: Darf anstelle des im Plan festgesetzten Stücks `geplant` das Stück `erlegt` genommen werden? Nur die im Text genannten
     Vertauschungen. **Lesart:** „Kälber“ sind Rotwildkälber, „Geißen“ sind Rehgeißen (Alt- und Schmalgeißen); „Hirsche der Klasse I“ ohne
     Altersangabe. Jährlingsböcke sind Rehböcke (Kitze und Geißen an ihrer Stelle erlaubt). Ob ein Jährlingsbock zu den Klassen
-    I bis III zählt, sagt der Text nicht: bei diesen Vertauschungen `offen`. `none` außerhalb der gelesenen Fassung.
+    I bis III zählt, sagt der Text nicht: bei diesen Vertauschungen `offen`. Ist `erlegt` das geplante Stück selbst, wird nichts
+    vertauscht: `ja`. `none` außerhalb der gelesenen Fassung.
     @key 20000850/p56/abs3f -/
 def ersatzErlaubt (d : Datum) (geplant erlegt : Stueck) : Option Wertung :=
   if ¬ inFassung d then none
+  else if geplant = erlegt then some ja
   else some <|
     match geplant, erlegt with
     | .rotHirschI, .rotHirschIII _ | .rotHirschI, .rotKalb => ja
@@ -197,30 +206,28 @@ def raufusshahnFreigabe (hahn zaehlung : Bool) (bestandAusreichend : Wertung) (a
   else some (und (ofBool (hahn && zaehlung &&
     (¬ imFruehjahrsfenster abschussTag || decide (100 * (bisher + neu) ≤ sterblichkeit)))) bestandAusreichend)
 
-/-- Kalendertag `n` Werktage nach `d`, wenn auch der Samstag Werktag ist (`samstag = true`) oder nicht. Sonntage und die Feiertage der
-    Liste `feiertage` zählen nie. `rest` begrenzt die Suche. -/
-def werktagNach (samstag : Bool) (feiertage : List Datum) : Nat → Nat → Datum → Datum
-  | 0, _, d => d
-  | _, 0, d => d
-  | n + 1, rest + 1, d =>
-      let e := d.folgetag
-      if Datum.wochentag e = 6 ∨ (¬ samstag ∧ Datum.wochentag e = 5) ∨ e ∈ feiertage then
-        werktagNach samstag feiertage (n + 1) rest e
-      else werktagNach samstag feiertage n rest e
+/-- Zählt der Tag `t` als Werktag? Sonntage und die Feiertage des § 7 Abs 2 ARG nie; `samstag` und `karfreitag` sagen, ob der
+    Samstag und der Karfreitag zählen. -/
+def zaehltAlsWerktag (samstag karfreitag : Bool) (t : AVG.Fristen.Tag) : Bool :=
+  decide (AVG.Fristen.wtNr t ≠ 6) && (samstag || decide (AVG.Fristen.wtNr t ≠ 5)) && !anerkannterFeiertag (argKalender .offen) t &&
+    (karfreitag || !istKarfreitag t)
 
-/-- § 56 Abs 4 Satz 2: Anzeige binnen sieben Werktagen nach der Erlegung oder dem Fund. **Lesart:** Ob der Samstag ein Werktag ist, sagt
-    der Text nicht; bei Unterschied ist das Ergebnis offen (ja bis zum Ende ohne Samstage nur, wenn beide Zählungen ja sagen).
-    Die Feiertage gibt der Aufrufer. `none` außerhalb der gelesenen Fassung.
+/-- § 56 Abs 4 Satz 2: Anzeige binnen sieben Werktagen nach der Erlegung oder dem Fund (Feiertage aus dem Kalender,
+    `Grundlagen.Fristende.argKalender`). **Lesart:** Ob der Samstag und der Karfreitag (im Arbeitsruhegesetz kein Feiertag, nach Art 5
+    EuFrÜb notifiziert) Werktage sind, sagt der Text nicht: `ja` bis zum siebenten Werktag mit beiden, `nein` nach dem siebenten
+    Werktag ohne beide, dazwischen `offen`. `none` außerhalb der gelesenen Fassung und vor dem Tag der Erlegung.
     @key 20000850/p56/abs4/satz2 -/
-def meldungRechtzeitig (erlegt tag : Datum) (feiertage : List Datum) : Option Wertung :=
-  if ¬ inFassung erlegt then none
+def meldungRechtzeitig (erlegt tag : Datum) : Option Wertung :=
+  if ¬ inFassung erlegt ∨ Datum.lt tag erlegt then none
   else
-    let mit := Datum.le tag (werktagNach true feiertage 7 30 erlegt)
-    let ohne := Datum.le tag (werktagNach false feiertage 7 30 erlegt)
-    some (if mit then ja else if ¬ ohne then nein else offen)
+    let frueh := ZustG.Zustellung.werktagNach (zaehltAlsWerktag true true) 30 7 erlegt.toTag
+    let spaet := ZustG.Zustellung.werktagNach (zaehltAlsWerktag false false) 30 7 erlegt.toTag
+    some (if tag.toTag ≤ frueh then ja else if spaet < tag.toTag then nein else offen)
 
 /-- § 56 Abs 4 Sätze 3 und 5: Wie wird Fallwild behandelt? Bis zur Erfüllung wird es angerechnet, danach nur gemeldet. **Lesart:**
-    Maßgeblich ist, ob der Plan beim Fund erfüllt ist; ein Fund nach Ende der Jagdzeit bei unerfülltem Plan ist nicht eigens geregelt. -/
+    Maßgeblich ist, ob der Plan beim Fund erfüllt ist; ein Fund nach Ende der Jagdzeit bei unerfülltem Plan ist nicht eigens geregelt.
+    @key 20000850/p56/abs4/satz3
+    @key 20000850/p56/abs4/satz5 -/
 def fallwildAngerechnet (planErfuellt : Bool) : Bool := ¬ planErfuellt
 
 /-- § 56 Abs 6: die Maßnahmen bei Nichterfüllung. -/
@@ -284,6 +291,10 @@ theorem ersatz_nicht_umkehrbar :
     ersatzErlaubt ⟨2026, 10, 1⟩ .rotHirschI .rotHirschII = some nein := by decide +kernel
 
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehBockI = some nein := by decide +kernel
+/-- Das geplante Stück selbst ist kein Ersatz und bleibt erlaubt. -/
+theorem ersatz_dasselbe :
+    ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehBockIII = some ja ∧
+    ersatzErlaubt ⟨2026, 10, 1⟩ .gamsSonst .gamsSonst = some ja := by decide +kernel
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rotAlttier .rotKalb = some ja := by decide +kernel
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehJaehrlingsbock .rehKitz = some ja := by decide +kernel
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockI .rehJaehrlingsbock = some offen := by decide +kernel
@@ -308,10 +319,18 @@ example : raufusshahnFreigabe false true offen ⟨2027, 3, 1⟩ 0 1 500 = some n
 /-- Erlegt am Freitag, 23. Oktober 2026 (Montag, 26., ist Feiertag): Der siebente Werktag ist mit Samstagen Montag, 2. November, ohne
     Samstage Mittwoch, 4. November. Bis zum 2. ja, am 3. und 4. offen, danach nein. -/
 theorem meldung_beispiel :
-    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some ja ∧
-    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 4⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some offen ∧
-    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some offen ∧
-    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some nein := by decide +kernel
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ = some ja ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ = some offen ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 4⟩ = some offen ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ = some nein ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 10, 22⟩ = none := by decide +kernel
+
+/-- Erlegt am Montag, 22. März 2027 (Karfreitag am 26. März, Ostermontag am 29.): mit Samstag und Karfreitag endet die Frist am
+    31. März, ohne beide am 2. April. -/
+theorem meldung_ostern :
+    meldungRechtzeitig ⟨2027, 3, 22⟩ ⟨2027, 3, 31⟩ = some ja ∧ meldungRechtzeitig ⟨2027, 3, 22⟩ ⟨2027, 4, 1⟩ = some offen ∧
+    meldungRechtzeitig ⟨2027, 3, 22⟩ ⟨2027, 4, 2⟩ = some offen ∧ meldungRechtzeitig ⟨2027, 3, 22⟩ ⟨2027, 4, 3⟩ = some nein := by
+  decide +kernel
 
 /-- Ausgewiesen (entfaltet nur die Definition): Nach der Erfüllung wird Fallwild nicht mehr angerechnet. -/
 theorem fallwild_nach_erfuellung : fallwildAngerechnet true = false ∧ fallwildAngerechnet false = true := by decide
@@ -324,5 +343,14 @@ example : Massnahme.pachtAufloesen ∈ massnahmen .pflicht true true false := by
 example : massnahmen .mindest true false true = [.strafe, .ersatzabschuss, .einstweiligeVerfuegung, .naechsterPlan] := by decide
 example : massnahmen .hoechst true true false = [] := by decide
 example : massnahmen .pflicht false true false = [] := by decide
+
+/-- Die erlaubten und die offenen Vertauschungen einzeln, und die Meldung am Tag der Erlegung. -/
+example :
+    ([(.rotHirschI, .rotHirschIII false), (.rotHirschI, .rotKalb), (.rotHirschIII false, .rotHirschIII true), (.rehBockI, .rehBockIII),
+      (.rehBockII, .rehBockIII), (.rehBockIII, .rehKitz), (.rehBockIII, .rehAltgeiss), (.rehBockIII, .rehSchmalgeiss),
+      (.rehJaehrlingsbock, .rehKitz), (.rehAltgeiss, .rehSchmalgeiss)] : List (Stueck × Stueck)).all
+        (fun p => ersatzErlaubt ⟨2026, 10, 1⟩ p.1 p.2 == some ja) = true ∧
+    ersatzErlaubt ⟨2026, 10, 1⟩ .rehJaehrlingsbock .rehBockI = some offen ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 10, 23⟩ = some ja := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Abschuss

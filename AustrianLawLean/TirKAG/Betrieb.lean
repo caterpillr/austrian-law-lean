@@ -74,7 +74,7 @@ Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, 
 @nicht-modelliert 20000190/p64/abs3: Ausfertigung an die Landesregierung.
 -/
 
--- Modultabelle: §§ 5, 6a, 8, 9, 28, 59 und 64 Tir KAG (Änderung, Versicherung, Sperre, Zurücknahme, Auflassung, Strafen) | `strafe_faelle_tir`, `untersagung_grenze`
+-- Modultabelle: §§ 5, 6a, 8, 9, 28, 59 und 64 Tir KAG (Änderung, Versicherung, Sperre, Zurücknahme, Auflassung, Strafen) | `strafe_faelle_tir`, `untersagung_grenze_tirkag`
 
 namespace AustrianLawLean.TirKAG.Betrieb
 
@@ -92,16 +92,17 @@ def stichtagAb : Datum := ⟨2020, 1, 1⟩
 
 /-- § 5 Abs 4: Ob die Untersagung am Tag `tag` noch binnen sechs Wochen (42 Tage) nach dem Einlangen der Anzeige liegt. Fällt der
 42. Tag auf einen freien Tag, ist die Zeit bis zum verschobenen Tag `offen` (§ 5 ordnet keine Regel an). `offen` auch bei Einlangen vor
-dem 7. September 2024.
+dem 7. September 2024 und bei einem Tag vor dem Einlangen.
 @key 20000190/p5/abs4 -/
 def untersagungRechtzeitig (einlangen tag : Datum) (k : Fristkalender) : Wertung :=
-  if Datum.lt einlangen ⟨2024, 9, 7⟩ then .offen else handlungRechtzeitig (Datum.plusTage einlangen 42) tag none k
+  if Datum.lt einlangen ⟨2024, 9, 7⟩ || Datum.lt tag einlangen then .offen else handlungRechtzeitig (Datum.plusTage einlangen 42) tag none k
 
-theorem untersagung_grenze :
+theorem untersagung_grenze_tirkag :
     untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ kalender2026 = .ja ∧
       untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ kalender2026 = .nein ∧
       untersagungRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 4, 13⟩ kalender2026 = .offen ∧
-      untersagungRechtzeitig ⟨2024, 9, 6⟩ ⟨2024, 9, 9⟩ kalender2026 = .offen := by
+      untersagungRechtzeitig ⟨2024, 9, 6⟩ ⟨2024, 9, 9⟩ kalender2026 = .offen ∧
+      untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ kalender2026 = .offen := by
   decide +kernel
 
 /-! ## Haftpflichtversicherung (§ 6a) -/
@@ -215,7 +216,7 @@ def ruecknahme (stichtag : Datum) (l : Bewilligungslage) : Ruecknahme :=
   else if l.schwererMangelNichtBehoben || l.wiederholtBestraft21 then .kann
   else .keinGrund
 
-theorem ruecknahme_faelle :
+theorem ruecknahme_faelle_tir :
     ruecknahme ⟨2026, 1, 7⟩ ⟨true, false, false, false, false⟩ = .muss ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, true, false, false, false⟩ = .muss ∧
       ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, true, false, false⟩ = .muss ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, true, false⟩ = .kann ∧
       ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, false, true⟩ = .kann ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, false, false⟩ = .keinGrund ∧
@@ -230,7 +231,7 @@ Fondskrankenanstalt dem Krankenanstaltenplan oder der Verordnung nach § 62a Abs
 def errichtungZurueckzunehmen (stichtag : Datum) (voraussetzungWeggefallen urspruenglicherMangel fondsPlanwidrig : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2018, 1, 17⟩ then .offen else .ofBool (voraussetzungWeggefallen || urspruenglicherMangel || fondsPlanwidrig)
 
-theorem errichtung_faelle :
+theorem errichtung_faelle_tir :
     errichtungZurueckzunehmen ⟨2026, 1, 7⟩ true false false = .ja ∧ errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false true false = .ja ∧
       errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false true = .ja ∧
       errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false false = .nein ∧
@@ -241,7 +242,9 @@ theorem errichtung_faelle :
 
 /-- Art des Vorgangs. -/
 inductive Vorgang where
-  | unterbrechung
+  /-- Betriebsunterbrechung; `freiwillig`: aus eigenem Entschluss. § 28 Abs 2 und § 59 lit f nennen nur die freiwillige; eine erzwungene
+  (etwa nach einem Brand) erfassen sie nicht. -/
+  | unterbrechung (freiwillig : Bool)
   | auflassung
   /-- Verzicht auf das Öffentlichkeitsrecht. -/
   | verzichtOeffentlichkeitsrecht
@@ -249,12 +252,14 @@ inductive Vorgang where
 
 /-- § 28 Abs 2 (Abs 1: der Betrieb ist sonst ununterbrochen aufrechtzuerhalten): Ob eine öffentliche Anstalt für den Vorgang die Genehmigung der Landesregierung braucht. `wirtschaftsaufsicht`: die
 Anstalt unterliegt der Wirtschaftsaufsicht nach § 17 (nach § 17 Abs 4 gelten dessen Abs 1 und 2 für bestimmte Anstalten nicht; das ist
-Teil der Eingabe). `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f).
+Teil der Eingabe). `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f; erzwungene Unterbrechung: Abs 2 nennt nur die
+freiwillige).
 @key 20000190/p28/abs2 -/
 def genehmigungNoetig (stichtag : Datum) (art : Anstaltsart) (v : Vorgang) (wirtschaftsaufsicht : Bool) : Wertung :=
   if Datum.lt stichtag stichtagAb || art != .oeffentlich then .offen
   else match v with
     | .verzichtOeffentlichkeitsrecht => .ja
+    | .unterbrechung false => .offen
     | _ => if wirtschaftsaufsicht then .ja else .offen
 
 /-- § 28 Abs 2 Satz 2: Die Genehmigung ist zu erteilen, wenn die Sicherstellung der Krankenhausbehandlung nicht gefährdet wird. Der Satz nennt nur den
@@ -266,7 +271,7 @@ def genehmigungZuErteilen (stichtag : Datum) (v : Vorgang) (versorgungGefaehrdet
     | .nein => .ja
     | _ => .offen
 
-theorem genehmigung_faelle :
+theorem genehmigung_faelle_tir :
     genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .verzichtOeffentlichkeitsrecht false = .ja ∧
       genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung true = .ja ∧
       genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung false = .offen ∧
@@ -275,8 +280,9 @@ theorem genehmigung_faelle :
       genehmigungZuErteilen ⟨2019, 1, 7⟩ .verzichtOeffentlichkeitsrecht .nein = .offen := by
   decide +kernel
 
-/-- § 59 lit f: Ob eine private Anstalt (auch eine gemeinnützige) rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
-für öffentliche Anstalten, für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
+/-- § 59 lit f: Ob eine private Anstalt (auch eine gemeinnützige) rechtzeitig angezeigt hat: die freiwillige Unterbrechung einen, die Auflassung drei
+Monate vorher. `offen` für öffentliche Anstalten, für Vorgänge, die lit f nicht nennt (darunter die erzwungene Unterbrechung), und vor
+dem 1. Jänner 2020.
 Liegt die Anzeige nur dann rechtzeitig, wenn ein vorausgehender freier Tag als letzter Anzeigetag auf den nächsten
 Werktag verschoben wird, ist das Ergebnis `offen` (Rückwärtsfrist, keine Regel im Gesetz).
 @key 20000190/p59/litf -/
@@ -288,13 +294,14 @@ def anzeigeRechtzeitig (art : Anstaltsart) (v : Vorgang) (anzeige beginn : Datum
     else .nein
   if Datum.lt anzeige stichtagAb || art == .oeffentlich then .offen
   else match v with
-    | .unterbrechung => pruefe 1
+    | .unterbrechung true => pruefe 1
+    | .unterbrechung false => .offen
     | .auflassung => pruefe 3
     | .verzichtOeffentlichkeitsrecht => .offen
 
 theorem anzeige_privat_grenze :
-    anzeigeRechtzeitig .privat .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .ja ∧
-      anzeigeRechtzeitig .privat .unterbrechung ⟨2026, 3, 3⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
+    anzeigeRechtzeitig .privat (.unterbrechung true) ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .privat (.unterbrechung true) ⟨2026, 3, 3⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .offen ∧
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
@@ -302,6 +309,15 @@ theorem anzeige_privat_grenze :
       anzeigeRechtzeitig .privatGemeinnuetzig .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
       anzeigeRechtzeitig .privat .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ kalender2026 = .offen ∧
       anzeigeRechtzeitig .oeffentlich .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .offen := by
+  decide +kernel
+
+/-- Eine durch einen Brand erzwungene Unterbrechung fällt weder unter die Anzeigepflicht noch unter die Genehmigung: offen; eine
+freiwillige, erst zum Beginn angezeigte ist verspätet. -/
+theorem unterbrechung_erzwungen :
+    anzeigeRechtzeitig .privat (.unterbrechung false) ⟨2026, 4, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .offen ∧
+      anzeigeRechtzeitig .privat (.unterbrechung true) ⟨2026, 4, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
+      genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich (.unterbrechung false) true = .offen ∧
+      genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich (.unterbrechung true) true = .ja := by
   decide +kernel
 
 /-! ## Strafen (§ 64) -/
@@ -376,5 +392,10 @@ theorem strafe_faelle_tir :
 
 example : hoechststrafe ⟨2025, 4, 1⟩ ⟨2025, 6, 2⟩ .anstaltsordnungGrob true = .keinTatbestand :=
   anstaltsordnung_seit_2025_kein_tatbestand _ _ _ (by decide +kernel) (by decide +kernel)
+
+/-- Die ersten Geltungstage. -/
+example : untersagungRechtzeitig ⟨2024, 9, 7⟩ ⟨2024, 9, 7⟩ kalender2026 = .ja ∧
+    genehmigungNoetig ⟨2020, 1, 1⟩ .oeffentlich .verzichtOeffentlichkeitsrecht false = .ja ∧
+    anzeigeRechtzeitig .privat .auflassung ⟨2020, 1, 1⟩ ⟨2020, 6, 1⟩ kalender2026 = .ja := by decide +kernel
 
 end AustrianLawLean.TirKAG.Betrieb

@@ -335,7 +335,7 @@ theorem sozialhilfe_faelle_tir :
 def angehoerigeVerstaendigen (stichtag : Datum) (art : Anstaltsart) (angehoerigeBekannt : Bool) : Wertung :=
   if Datum.lt stichtag stichtagAb || art != .oeffentlich then .offen else .ofBool angehoerigeBekannt
 
-theorem angehoerige_faelle :
+theorem angehoerige_faelle_tirkag :
     angehoerigeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich true = .ja ∧ angehoerigeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich false = .nein ∧
       angehoerigeVerstaendigen ⟨2026, 1, 7⟩ .privat true = .offen ∧ angehoerigeVerstaendigen ⟨2019, 1, 7⟩ .oeffentlich true = .offen := by
   decide +kernel
