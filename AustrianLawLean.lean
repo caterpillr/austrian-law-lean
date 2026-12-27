@@ -912,6 +912,9 @@ import AustrianLawLean.BgldJagdG.Pacht
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
+import AustrianLawLean.BgldKBBG.Betrieb
+import AustrianLawLean.BgldKBBG.Gruppen
+import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -2192,6 +2195,7 @@ import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
+import AustrianLawLean.Fragen.KinderbetreuungBetrieb
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
@@ -4187,6 +4191,9 @@ import AustrianLawLean.SbgJagdG.Grund
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
+import AustrianLawLean.SbgKBBG.Betrieb
+import AustrianLawLean.SbgKBBG.Gruppen
+import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
@@ -4586,6 +4593,9 @@ import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkKBBG.Besuchspflicht
+import AustrianLawLean.StmkKBBG.Betrieb
+import AustrianLawLean.StmkKBBG.Gruppen
+import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkLBG.Grab
