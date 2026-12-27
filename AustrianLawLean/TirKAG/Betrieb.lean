@@ -53,6 +53,10 @@ setzen voraus, dass keine gilt.
 
 ## Nicht modelliert
 
+Militärische Krankenanstalten (§ 61b: Hauptstücke A bis C gelten sinngemäß mit Maßgaben, unter anderem zu erster Hilfe, zur Anzeige
+von Unterbrechung und Auflassung und zur Strafe). § 61b Abs 1 lit i verweist für die Verschwiegenheit nach § 14 auf ‚§ 64 Abs. 2
+lit. f‘; seit dem Entfall der früheren lit e (10. Mai 2025) steht § 14 in lit e, lit f betrifft § 15.
+
 Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, die Bedarfsprüfung), Verpachtung (§ 6), Sperre nach
 § 8 Abs 3, das Verwaltungsstrafverfahren (Verschulden, VStG §§ 16, 19, 31).
 
@@ -63,7 +67,6 @@ Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, 
 @nicht-modelliert 20000190/p6a/abs3: Direktklage gegen den Versicherer (Anspruchsnorm ohne Zahl).
 @nicht-modelliert 20000190/p6a/abs4: Meldepflicht der Versicherer.
 @nicht-modelliert 20000190/p8/abs3: Vorkehrungen für die Patienten.
-@nicht-modelliert 20000190/p9/abs4: Zurücknahme bei Widerspruch zum Krankenanstaltenplan.
 @nicht-modelliert 20000190/p9/abs5: angemessene Frist zum Wirksamwerden.
 @nicht-modelliert 20000190/p28/abs1: Pflicht zum ununterbrochenen Betrieb, ohne Zahl und Ausnahme.
 @nicht-modelliert 20000190/p64/abs3: Ausfertigung an die Landesregierung.
@@ -106,28 +109,28 @@ Körperschaft öffentlichen Rechts oder einer juristischen Person in deren Eigen
 def versicherungspflicht (stichtag : Datum) (oeffentlicherTraeger : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2011, 4, 20⟩ then .offen else .ofBool (!oeffentlicherTraeger)
 
-/-- § 6a Abs 2: Ob ein Vertrag genügt: je Fall mindestens 2 000 000 Euro, je Jahr mindestens das Fünffache dieser Mindestsumme, die
+/-- § 6a Abs 1 und 2: Ob ein Vertrag genügt: bei einem zum Geschäftsbetrieb in Österreich berechtigten Versicherer, je Fall mindestens 2 000 000 Euro, je Jahr mindestens das Fünffache dieser Mindestsumme, die
 Nachhaftung weder ausgeschlossen noch zeitlich begrenzt. Beträge in Euro. `none`: vor dem 20. April 2011.
 @key 20000190/p6a/abs2 -/
-def versicherungGenuegt (stichtag : Datum) (jeFall jeJahr : Nat) (nachhaftungBeschraenkt : Bool) : Option Bool :=
+def versicherungGenuegt (stichtag : Datum) (versichererBerechtigt : Bool) (jeFall jeJahr : Nat) (nachhaftungBeschraenkt : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2011, 4, 20⟩ then none
-  else some (decide (2000000 ≤ jeFall) && decide (10000000 ≤ jeJahr) && !nachhaftungBeschraenkt)
+  else some (versichererBerechtigt && decide (2000000 ≤ jeFall) && decide (10000000 ≤ jeJahr) && !nachhaftungBeschraenkt)
 
 /-- Bei der Mindestsumme je Fall genügt genau die Jahresgrenze von 10 Millionen Euro. -/
 theorem jahresgrenze_bei_mindestsumme (jeJahr : Nat) :
-    versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 jeJahr false = some (decide (10000000 ≤ jeJahr)) := by
+    versicherungGenuegt ⟨2026, 1, 7⟩ true 2000000 jeJahr false = some (decide (10000000 ≤ jeJahr)) := by
   have h : Datum.lt ⟨2026, 1, 7⟩ ⟨2011, 4, 20⟩ = false := by decide +kernel
   simp [versicherungGenuegt, h]
 
 theorem versicherung_faelle :
     versicherungspflicht ⟨2026, 1, 7⟩ false = .ja ∧ versicherungspflicht ⟨2026, 1, 7⟩ true = .nein ∧
-      versicherungspflicht ⟨2011, 4, 19⟩ false = .offen ∧ versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 false = some true ∧
-      versicherungGenuegt ⟨2026, 1, 7⟩ 1999999 10000000 false = some false ∧
-      versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 9999999 false = some false ∧
-      versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 true = some false ∧ versicherungGenuegt ⟨2011, 4, 19⟩ 5000000 50000000 false = none := by
+      versicherungspflicht ⟨2011, 4, 19⟩ false = .offen ∧ versicherungGenuegt ⟨2026, 1, 7⟩ true 2000000 10000000 false = some true ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ true 1999999 10000000 false = some false ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ true 2000000 9999999 false = some false ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ true 2000000 10000000 true = some false ∧ versicherungGenuegt ⟨2011, 4, 19⟩ true 5000000 50000000 false = none := by
   decide +kernel
 
-example : versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 false = some true := by
+example : versicherungGenuegt ⟨2026, 1, 7⟩ true 2000000 10000000 false = some true := by
   rw [jahresgrenze_bei_mindestsumme]; decide
 
 /-! ## Sperre (§ 8) -/
@@ -216,15 +219,19 @@ theorem ruecknahme_faelle :
       ruecknahme ⟨2018, 1, 16⟩ ⟨true, true, true, true, true⟩ = .offen := by
   decide +kernel
 
-/-- § 9 Abs 1: Die Errichtungsbewilligung ist abzuändern oder zurückzunehmen, wenn eine Voraussetzung weggefallen ist oder ein
-ursprünglich bestandener, fortdauernder Mangel hervorkommt.
-@key 20000190/p9/abs1 -/
-def errichtungZurueckzunehmen (stichtag : Datum) (voraussetzungWeggefallen urspruenglicherMangel : Bool) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 1, 17⟩ then .offen else .ofBool (voraussetzungWeggefallen || urspruenglicherMangel)
+/-- § 9 Abs 1 und 4: Die Errichtungsbewilligung ist abzuändern oder zurückzunehmen, wenn eine Voraussetzung weggefallen ist, ein
+ursprünglich bestandener, fortdauernder Mangel hervorkommt oder (`fondsPlanwidrig`) das Leistungsangebot oder die Großgeräte einer
+Fondskrankenanstalt dem Krankenanstaltenplan oder der Verordnung nach § 62a Abs 2 widersprechen.
+@key 20000190/p9/abs1
+@key 20000190/p9/abs4 -/
+def errichtungZurueckzunehmen (stichtag : Datum) (voraussetzungWeggefallen urspruenglicherMangel fondsPlanwidrig : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2018, 1, 17⟩ then .offen else .ofBool (voraussetzungWeggefallen || urspruenglicherMangel || fondsPlanwidrig)
 
 theorem errichtung_faelle :
-    errichtungZurueckzunehmen ⟨2026, 1, 7⟩ true false = .ja ∧ errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false true = .ja ∧
-      errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false = .nein ∧ errichtungZurueckzunehmen ⟨2018, 1, 16⟩ true true = .offen := by
+    errichtungZurueckzunehmen ⟨2026, 1, 7⟩ true false false = .ja ∧ errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false true false = .ja ∧
+      errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false true = .ja ∧
+      errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false false = .nein ∧
+      errichtungZurueckzunehmen ⟨2018, 1, 16⟩ true true true = .offen := by
   decide +kernel
 
 /-! ## Unterbrechung und Auflassung (§§ 28, 59 lit f) -/
@@ -238,7 +245,8 @@ inductive Vorgang where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 2: Ob eine öffentliche Anstalt für den Vorgang die Genehmigung der Landesregierung braucht. `wirtschaftsaufsicht`: die
-Anstalt unterliegt der Wirtschaftsaufsicht nach § 17. `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f).
+Anstalt unterliegt der Wirtschaftsaufsicht nach § 17 (nach § 17 Abs 4 gelten dessen Abs 1 und 2 für bestimmte Anstalten nicht; das ist
+Teil der Eingabe). `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f).
 @key 20000190/p28/abs2 -/
 def genehmigungNoetig (stichtag : Datum) (art : Anstaltsart) (v : Vorgang) (wirtschaftsaufsicht : Bool) : Wertung :=
   if Datum.lt stichtag stichtagAb || art != .oeffentlich then .offen
@@ -246,10 +254,11 @@ def genehmigungNoetig (stichtag : Datum) (art : Anstaltsart) (v : Vorgang) (wirt
     | .verzichtOeffentlichkeitsrecht => .ja
     | _ => if wirtschaftsaufsicht then .ja else .offen
 
-/-- § 28 Abs 2 Satz 2: Die Genehmigung ist zu erteilen, wenn die Sicherstellung der Krankenhausbehandlung nicht gefährdet wird.
+/-- § 28 Abs 2 Satz 2: Die Genehmigung ist zu erteilen, wenn die Sicherstellung der Krankenhausbehandlung nicht gefährdet wird. Der Satz nennt nur den
+Verzicht; für Unterbrechung und Auflassung gibt er keinen Maßstab: `offen`.
 @key 20000190/p28/abs2/satz2 -/
-def genehmigungZuErteilen (stichtag : Datum) (versorgungGefaehrdet : Wertung) : Wertung :=
-  if Datum.lt stichtag stichtagAb then .offen
+def genehmigungZuErteilen (stichtag : Datum) (v : Vorgang) (versorgungGefaehrdet : Wertung) : Wertung :=
+  if Datum.lt stichtag stichtagAb || v != .verzichtOeffentlichkeitsrecht then .offen
   else match versorgungGefaehrdet with
     | .nein => .ja
     | _ => .offen
@@ -259,8 +268,8 @@ theorem genehmigung_faelle :
       genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung true = .ja ∧
       genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung false = .offen ∧
       genehmigungNoetig ⟨2026, 1, 7⟩ .privat .auflassung true = .offen ∧
-      genehmigungZuErteilen ⟨2026, 1, 7⟩ .nein = .ja ∧ genehmigungZuErteilen ⟨2026, 1, 7⟩ .ja = .offen ∧
-      genehmigungZuErteilen ⟨2019, 1, 7⟩ .nein = .offen := by
+      genehmigungZuErteilen ⟨2026, 1, 7⟩ .verzichtOeffentlichkeitsrecht .nein = .ja ∧ genehmigungZuErteilen ⟨2026, 1, 7⟩ .verzichtOeffentlichkeitsrecht .ja = .offen ∧
+      genehmigungZuErteilen ⟨2019, 1, 7⟩ .verzichtOeffentlichkeitsrecht .nein = .offen := by
   decide +kernel
 
 /-- § 59 lit f: Ob eine private Anstalt rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`

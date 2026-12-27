@@ -31,10 +31,11 @@ open AustrianLawLean.TirKAG.Patient in
 /-- **Frage:** Die Ärzte sagen, dass mein Vater unheilbar krank ist, er braucht aber noch Pflege im Spital. Ist er trotzdem zu entlassen?
     **Antwort:** Ja, im Modell nach dem Wortlaut: Wer sich im Lauf der Behandlung als unheilbar erweist, ist aus der Anstaltspflege zu
     entlassen (§ 35 Abs 3 Tir KAG). Angenommen ist eine öffentliche Anstalt und dass die Unheilbarkeit feststeht. Kann er nicht sich selbst
-    überlassen werden, ist der Sozialhilfeträger rechtzeitig zu verständigen (§ 35 Abs 5). -/
+    überlassen werden, ist der Sozialhilfeträger rechtzeitig zu verständigen, außer die Übernahme durch Angehörige oder Nahestehende steht schon fest (§ 35 Abs 5). -/
 theorem frage_unheilbar :
     entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false true = .zuEntlassen ∧
-      sozialhilfeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich .ja false = .ja := by
+      sozialhilfeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich .ja false = .ja ∧
+      sozialhilfeVerstaendigen ⟨2026, 1, 7⟩ .oeffentlich .ja true = .nein := by
   decide +kernel
 
 open AustrianLawLean.TirKAG.Patient in
@@ -62,7 +63,7 @@ open AustrianLawLean.TirKAG.Gebuehren in
     wirksamer Vertretungsmacht. Ob eine gesetzliche Vertretung nach dem ABGB vorlag oder Sie die Erklärung nachträglich genehmigt haben,
     ist eine Tatsachen- und Rechtsfrage, die hier mit ‚ohne Vertretungsmacht‘ vorgegeben ist. -/
 theorem frage_tochter_unterschreibt :
-    verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .angehoerigerOhneMacht = .nein := by
+    verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .angehoerigerOhneMacht false = .nein := by
   decide +kernel
 
 open AustrianLawLean.TirKAG.Gebuehren in
@@ -85,9 +86,9 @@ theorem frage_verzugszinsen :
 open AustrianLawLean.TirKAG.Gebuehren in
 /-- **Frage:** Ich begleite mein Kind in einem öffentlichen Spital, ohne dass meine Anwesenheit für die Behandlung nötig ist, und bin von der
     Rezeptgebühr befreit. Muss ich für mich Begleitgebühr bezahlen?
-    **Antwort:** Nein, wenn es kein Fall ist, in dem Säugling und Mutter nur gemeinsam aufgenommen werden können: Besonders sozial
-    Schutzbedürftige sind befreit, die Befreiung von der Rezeptgebühr ist dafür das Beispiel des Gesetzes (§ 40a Abs 2 lit b Tir KAG).
-    Angenommen ist, dass die Schutzbedürftigkeit feststeht. -/
+    **Antwort:** Nein, wenn die Befreiung von der Rezeptgebühr auf besonderer sozialer Schutzbedürftigkeit beruht: Solche Begleitpersonen
+    sind ausgenommen (§ 40a Abs 2 lit b Tir KAG). Angenommen ist, dass die Schutzbedürftigkeit feststeht. In den Fällen des § 34 Abs 2
+    (Säugling und Mutter nur gemeinsam) wird ohnehin nur für den anstaltsbedürftigen Patienten verrechnet. -/
 theorem frage_begleitgebuehr :
     begleitgebuehr ⟨2026, 1, 7⟩ .oeffentlich false .nein .ja = .nein := by
   decide +kernel
