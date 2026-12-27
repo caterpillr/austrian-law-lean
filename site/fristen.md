@@ -5,7 +5,7 @@ beginnen, was an freien Tagen gilt und was passiert, wenn Sie zu spät sind. Sie
 Vertrag oder ein Sondergesetz etwas anderes vorsehen.
 
 <div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
+<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 27. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
 In der Spalte „Freie Tage“ heißt „nächster Werktag“: Endet die Frist an einem Samstag, Sonntag oder Feiertag (bei Behörden und Gerichten
@@ -25,11 +25,17 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Beschwerde gegen einen Bescheid des Finanzamts | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung (§ 308 BAO) | [§ 245 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html) · [Modell](AustrianLawLean/BAO/Beschwerde.lean) |
 | Vorlageantrag an das Bundesfinanzgericht | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung (§ 308 BAO) | [§ 264 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html) · [Modell](AustrianLawLean/BAO/Beschwerde.lean) |
 | Arbeitnehmerveranlagung beantragen | 5 Jahre | Ende des Veranlagungsjahres | hier nicht geprüft, früher handeln | Der Antrag ist verspätet | [§ 41 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html) · [Modell](AustrianLawLean/EStG/Veranlagung.lean) |
+| Verwaltungsstrafe bezahlen, wenn sie rechtskräftig ist | 2 Wochen | Eintritt der Rechtskraft | nächster Werktag, auch nach dem 24.12. | Mahnung, dann wird vollstreckt | [§ 54b VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280812/NOR40280812.html) · [Modell](AustrianLawLean/VStG/GeldstrafenKosten54b.lean) |
+| Schriftlich gefragt, wer Ihr Auto gelenkt hat: Lenkerauskunft geben | 2 Wochen | Zustellung | nicht sicher, früher handeln | Geldstrafe bis 10 000 Euro | [§ 103 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40253991/NOR40253991.html) · [Modell](AustrianLawLean/KFG/Lenkerauskunft.lean) |
+| Abgeschlepptes Auto abholen (ohne Kennzeichen, weggeworfen oder aus der Abschleppzone: nur 2 Monate) | 6 Monate | Zustellung der Aufforderung zum Abholen | nicht sicher, früher handeln | Das Auto kann dem Straßenerhalter gehören | [§ 89a StVO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245692/NOR40245692.html) · [Modell](AustrianLawLean/StVO/Abschleppen.lean) |
+| Nachzahlung aus einem Steuerbescheid | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Säumniszuschlag | [§ 210 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013957/NOR40013957.html) · [Modell](AustrianLawLean/BAO/Saeumnis.lean) |
+| Falschen Finanzamtsbescheid ohne Beschwerde aufheben lassen (Antrag) | 1 Jahr | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Die Aufhebung ist in der Regel nicht mehr möglich | [§ 299 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145131/NOR40145131.html), [§ 302](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145133/NOR40145133.html) · [Modell](AustrianLawLean/BAO/Aufhebung299.lean) |
 
 | Steuererklärung | Bis wann | Beispiel | Freie Tage | Versäumt? | Paragraph und Modell |
 |---|---|---|---|---|---|
 | Einkommen-, Körperschaft-, Umsatzsteuer, Feststellung | bis Ende Juni über FinanzOnline; Papier nur bei Unzumutbarkeit, dann Ende April, jeweils im Folgejahr | für 2026: Mittwoch, 30. Juni 2027 (Papier: Freitag, 30. April 2027) | nächster Werktag | Verspätungszuschlag bis 10 % möglich, unter 50 Euro keiner | [§ 134 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263545/NOR40263545.html), [§ 135](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043933/NOR40043933.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |
 | Dasselbe mit Steuerberatung in der Quote | 31. März des zweitfolgenden Jahres, bei Verlängerung 30. Juni; betriebliche Feststellung früher | für 2025: Mittwoch, 31. März 2027 | nächster Werktag | Abberufung | [§ 134a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258397/NOR40258397.html), [Quotenregelungsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262391/NOR40262391.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |
+| Umsatzsteuer-Voranmeldung samt Zahlung (wenn Sie eine abgeben müssen) | bis zum 15. des zweitfolgenden Monats | für Jänner 2027: Montag, 15. März 2027 | nächster Werktag, auch nach dem 24.12. | Säumniszuschlag | [§ 21 UStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40265464/NOR40265464.html), [§ 210 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013957/NOR40013957.html) · [Modell](AustrianLawLean/UStG/Veranlagung.lean) |
 
 **Wiedereinsetzung** heißt: Sie bekommen noch eine Chance, wenn ein unvorhergesehenes oder unabwendbares Ereignis Sie gehindert hat und Sie
 höchstens ein geringes Versehen trifft. Der Antrag ist befristet: zwei Wochen nach dem Ende des Hindernisses bei Behörden und
@@ -39,6 +45,8 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 * **Anonym- und Organstrafverfügung:** Das Geld muss innerhalb der Frist auf dem Konto der Behörde ankommen
   ([§ 49a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280810/NOR40280810.html), [§ 50 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280811/NOR40280811.html)). Überweisen Sie ein paar Tage früher.
+* **Lenkerauskunft:** Für die Frist genügt die Aufgabe bei der Post am letzten Tag. Erfüllt ist die Pflicht aber erst, wenn die Antwort ankommt;
+  geht sie verloren, haben Sie keine Auskunft erteilt. Werden Sie mündlich gefragt, antworten Sie sofort.
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
   Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
 
@@ -51,11 +59,14 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 |---|---|---|---|---|---|
 | Einspruch gegen einen Zahlungsbefehl | 4 Wochen | Zustellung | nächster Werktag, der 24.12. zählt | Der Zahlungsbefehl kann vollstreckt werden; Wiedereinsetzung | [§ 248 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html) · [Modell](AustrianLawLean/ZPO/Notfristen464.lean) |
 | Klagebeantwortung | 4 Wochen | Zustellung | nächster Werktag, der 24.12. zählt | Versäumungsurteil auf Antrag der Gegenseite | [§ 230 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030213/NOR40030213.html) · [Modell](AustrianLawLean/ZPO/Klage226.lean) |
+| Widerspruch gegen ein Versäumungsurteil, weil die Klagebeantwortung fehlte | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Das Urteil bleibt; Wiedereinsetzung | [§ 397a ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030256/NOR40030256.html) · [Modell](AustrianLawLean/ZPO/Versaeumungsurteil396.lean) |
 | Berufung gegen ein Urteil | 4 Wochen | Zustellung des Urteils | nächster Werktag; Pause im Sommer und zu Weihnachten nur in manchen Verfahren | Das Urteil wird rechtskräftig; Wiedereinsetzung | [§ 464 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039811/NOR12039811.html) · [Modell](AustrianLawLean/ZPO/Notfristen464.lean) |
 | Rekurs gegen einen Beschluss (Regelfall) | 14 Tage | Zustellung | nächster Werktag; Pause im Sommer und zu Weihnachten nur in manchen Verfahren | Wiedereinsetzung | [§ 521 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105052/NOR40105052.html) · [Modell](AustrianLawLean/ZPO/Rekursverfahren521.lean) |
 | Wiedereinsetzung beantragen | 14 Tage | Wegfall des Hindernisses | nächster Werktag, der 24.12. zählt | Es bleibt bei der Säumnis | [§ 148 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020281/NOR12020281.html) · [Modell](AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean) |
 | Besitzstörung einklagen | 30 Tage | Kenntnis der Störung | nächster Werktag, der 24.12. zählt | Die Besitzstörungsklage ist verspätet | [§ 454 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020595/NOR12020595.html) · [Modell](AustrianLawLean/ZPO/Besitzstoerung454.lean) |
 | Strafurteil: Berufung oder Nichtigkeitsbeschwerde anmelden | 3 Tage | Verkündung; waren Sie nicht dabei: Verständigung | nächster Werktag, der 24.12. zählt | Das Rechtsmittel ist verloren | [§ 284 StPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267192/NOR40267192.html), [§ 466](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267205/NOR40267205.html) · [Modell](AustrianLawLean/StPO/Beendigung.lean) |
+| Einspruch gegen eine vereinfacht bewilligte Exekution (Titel fehlt oder passt nicht) | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Einspruch nicht mehr möglich | [§ 54c EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html) · [Modell](AustrianLawLean/EO/Bewilligungsverfahren54b.lean) |
+| Rekurs gegen einen Beschluss im Exekutionsverfahren (Regelfall) | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Der Rekurs ist verspätet | [§ 65 EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234042/NOR40234042.html) · [Modell](AustrianLawLean/EO/Rekurs65.lean) |
 
 * **Urteil in Ihrer Anwesenheit verkündet:** Waren beide Parteien dabei, muss die Berufung im Zivilprozess zuerst angemeldet werden: sofort
   oder binnen 14 Tagen ab Zustellung der Protokollsabschrift ([§ 461 Abs 2 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124567/NOR40124567.html)).
@@ -68,8 +79,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Geld kostet ([§ 27 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106053/NOR40106053.html); in Arbeits- und Sozialsachen gelten andere Regeln).
 * Revision und Beschwerden an den Verfassungsgerichtshof haben eigene Fristen; sie sind hier nicht erfasst.
 * Manche Rekurse haben vier Wochen statt 14 Tage; das steht in [§ 521 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105052/NOR40105052.html).
-* Haben Sie die Klage nicht beantwortet und ein Versäumungsurteil bekommen, gibt es je nach Fall einen Widerspruch binnen 14 Tagen
-  ([§ 397a ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030256/NOR40030256.html)).
+* **Exekution:** Beim Einspruch gegen eine vereinfacht bewilligte Exekution können Sie nur vorbringen, dass ein passender vollstreckbarer
+  Titel fehlt oder nicht mit dem Antrag übereinstimmt ([§ 54c EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html)). Im Exekutionsverfahren gibt es keine Pause im
+  Sommer oder zu Weihnachten.
 
 **Beispiel:** Ein Urteil in einer gewöhnlichen Zivilsache wird Ihnen am Donnerstag, 26. November 2026, zugestellt. Die Berufungsfrist ruht vom 24. Dezember bis 6. Jänner und
 endet erst am Donnerstag, 7. Jänner 2027.
@@ -105,11 +117,26 @@ endet erst am Donnerstag, 7. Jänner 2027.
   ([§ 933 Abs 4 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html)).
 * **Garantie:** Eine Dauer schreibt das Gesetz nicht vor; es gilt, was in der Garantieerklärung steht
   ([§ 9a KSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237226/NOR40237226.html)).
-* **Versicherung:** Vom Vertrag können Sie binnen 14 Tagen zurücktreten, bei Lebensversicherungen binnen 30 Tagen
-  ([§ 5c VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279617/NOR40279617.html)).
 
 **Beispiel:** Ihre Online-Bestellung kommt am Freitag, 12. März 2027, an. Die 14 Tage enden am Karfreitag, 26. März; ob das Ende deswegen
 auf Dienstag, 30. März, rückt, ist nicht sicher. Senden Sie den Rücktritt bis 26. März ab.
+
+## Versicherung
+
+| Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |
+|---|---|---|---|---|---|
+| Vom Versicherungsvertrag zurücktreten (Lebensversicherung: 30 Tage; online oder telefonisch abgeschlossen gilt anderes) | 14 Tage | Vertragsschluss, oder später die Unterlagen | nächster Werktag, der 24.12. zählt | Rücktritt nicht mehr möglich | [§ 5c VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279617/NOR40279617.html) · [Modell](AustrianLawLean/VersVG/Beendigung.lean) |
+| Erste Prämie bezahlen (Polizze erhalten, Versicherung hat zur Zahlung aufgefordert und auf die Folgen hingewiesen) | 14 Tage | Aufforderung zur Zahlung, frühestens ab Vertragsschluss | nächster Werktag, der 24.12. zählt | Rücktritt der Versicherung, kein Schutz | [§ 38 VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037672/NOR12037672.html) · [Modell](AustrianLawLean/VersVG/Praemienverzug.lean) |
+| Laufende Prämie nach der Mahnung bezahlen (Frist laut Mahnung, mindestens; Gebäude-Feuer: mindestens 1 Monat) | 2 Wochen | Zugang der Mahnung | nächster Werktag, der 24.12. zählt | Kein Schutz, die Versicherung darf kündigen | [§ 39 VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037674/NOR12037674.html) · [Modell](AustrianLawLean/VersVG/Praemienverzug.lean) |
+| Versicherung klagen, die schriftlich begründet abgelehnt und auf die Frist hingewiesen hat (nur noch bis Mai 2027; dann unsicher, früher klagen) | 1 Jahr | Zugang der begründeten Ablehnung | nächster Werktag, der 24.12. zählt | Die Versicherung muss nicht zahlen | [§ 12 VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html) · [Modell](AustrianLawLean/VersVG/Verjaehrung.lean) |
+| Geld aus einem Versicherungsvertrag einfordern | 3 Jahre | Fälligkeit der Leistung | nächster Werktag, der 24.12. zählt | Der Anspruch ist verjährt | [§ 12 VersVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html) · [Modell](AustrianLawLean/VersVG/Verjaehrung.lean) |
+
+* **Verjährung:** Haben Sie den Anspruch beim Versicherer angemeldet, steht die Frist still, bis er schriftlich und begründet entschieden hat. Die Frist für
+  die Klage nach einer Ablehnung hat der Verfassungsgerichtshof aufgehoben; sie gilt nur noch bis 31. Mai 2027.
+* Den Schaden melden Sie der Versicherung sofort; mehr unter [Meldepflichten](meldepflichten.html).
+
+**Beispiel:** Eine Leistung aus der Versicherung wird am Freitag, 5. März 2027, fällig. Ohne Anmeldung beim Versicherer ist die Klage noch bis
+Dienstag, 5. März 2030, möglich.
 
 ## Wohnen
 
@@ -119,6 +146,11 @@ auf Dienstag, 30. März, rückt, ist nicht sicher. Senden Sie den Rücktritt bis
 | Einwendungen gegen eine gerichtliche Aufkündigung | 4 Wochen | Zustellung | nächster Werktag, der 24.12. zählt | Die Aufkündigung wird rechtskräftig; Wiedereinsetzung | [§ 562 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039902/NOR12039902.html) · [Modell](AustrianLawLean/ZPO/Aufkuendigung560.lean) |
 | Zu hohen Mietzins überprüfen lassen | 3 Jahre | Mietzinsvereinbarung | nächster Werktag, der 24.12. zählt | Die Unwirksamkeit kann nicht mehr geltend gemacht werden | [§ 16 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html) · [Modell](AustrianLawLean/MRG/Mietzins.lean) |
 | Wohnung oder Haus am Tag der ersten Besichtigung zugesagt: zurücktreten | 1 Woche | Ihre Zusage, frühestens mit Kopie und Belehrung | nächster Werktag, der 24.12. zählt | Rücktritt nicht mehr möglich | [§ 30a KSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162138/NOR40162138.html) · [Modell](AustrianLawLean/KSchG/Immobiliengeschaefte.lean) |
+| Beschluss der Wohnungseigentümer anfechten (Formfehler, Gesetzwidrigkeit, fehlende Mehrheit) | 1 Monat | Anschlag des Beschlusses im Haus | nächster Werktag, der 24.12. zählt | Der Beschluss bleibt | [§ 24 WEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html) · [Modell](AustrianLawLean/WEG/Minderheit.lean) |
+| Beschluss über eine außerordentliche Verwaltung bekämpfen (nicht vorher verständigt: 6 Monate) | 3 Monate | Anschlag des Beschlusses im Haus | nächster Werktag, der 24.12. zählt | Der Beschluss bleibt | [§ 29 WEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html) · [Modell](AustrianLawLean/WEG/Minderheit.lean) |
+| Als Mieter Ersatz für wesentliche Verbesserungen (Heizung, Bad) beim Vermieter schriftlich mit Rechnungen anzeigen | 14 Tage | Ihre Kündigung oder die Einigung über das Mietende | nächster Werktag, der 24.12. zählt | Kein Ersatz mehr | [§ 10 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080532/NOR40080532.html) · [Modell](AustrianLawLean/MRG/VeraenderungErsatz.lean) |
+| Als Mieter eigene Ausgaben einklagen, die der Vermieter hätte tragen müssen oder die ihm nützen | 6 Monate | Rückgabe der Wohnung | nächster Werktag, der 24.12. zählt | Der Anspruch ist verloren | [§ 1097 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018826/NOR12018826.html) · [Modell](AustrianLawLean/ABGB/BestandGebrauch.lean) |
+| Als Vermieter Schäden an der Wohnung einklagen | 1 Jahr | Rückgabe der Wohnung | nächster Werktag, der 24.12. zählt | Der Anspruch ist verloren | [§ 1111 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018840/NOR12018840.html) · [Modell](AustrianLawLean/ABGB/BestandGebrauch.lean) |
 
 * **Monatliche Miete:** Ein Samstag oder Feiertag verschiebt den letzten Tag der Zustellung nicht. Gilt das Mietrechtsgesetz, kann der
   Mieter auch schriftlich kündigen ([§ 33 Abs 1 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105103/NOR40105103.html)).
@@ -146,6 +178,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Nach Entlassung oder Austritt Entschädigung einklagen | 6 Monate | Tag, an dem Sie klagen konnten | hier nicht geprüft, früher handeln | Der Anspruch ist verloren | [§ 1162d ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018902/NOR12018902.html) · [Modell](AustrianLawLean/ABGB/DienstvertragAufloesung.lean) |
 | Elternteilzeit ankündigen (Beginn mindestens drei Monate nach der Schutzfrist) | 3 Monate | rückwärts vom gewünschten Beginn | nicht sicher, früher handeln | Der gewünschte Beginn ist nicht gesichert | [§ 15j MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178140/NOR40178140.html) · [Modell](AustrianLawLean/MSchG/Mutterschutz.lean) |
 | Nach der Karenz wegen der Geburt vorzeitig austreten | 3 Monate | rückwärts vom Ende der Karenz | nicht sicher, früher handeln | Das besondere Austrittsrecht ist weg | [§ 15r MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111599/NOR40111599.html) · [Modell](AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean) |
+| Karenz als Mutter melden (Früh-, Mehrlings- oder Kaiserschnittgeburt: 12 Wochen) | 8 Wochen | Geburt | nicht sicher, früher handeln | Karenz vielleicht nur noch mit Einverständnis des Arbeitgebers | [§ 15 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255811/NOR40255811.html) · [Modell](AustrianLawLean/MSchG/Meldungen.lean) |
+| Papamonat beim Arbeitgeber ankündigen | 3 Monate | rückwärts vom errechneten Geburtstermin | nicht sicher, früher handeln | Der Anspruch ist nicht gesichert | [§ 1a VKG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216903/NOR40216903.html) · [Modell](AustrianLawLean/VKG/Meldungen.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
   obwohl einer zu wählen wäre ([§ 107 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html)). Hat er widersprochen, verlangen Sie sofort, dass er anfechtet; tut er
@@ -159,6 +193,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   schriftliche Ankündigung bis zum Ende der Schutzfrist.
 * **Austritt:** Bei einer Karenz unter drei Monaten reichen zwei Monate. Gilt für private Dienstverhältnisse; gewöhnlich
   kündigen können Sie auch danach.
+* **Schwanger und gekündigt:** Weiß der Arbeitgeber noch nichts, teilen Sie ihm die Schwangerschaft sofort schriftlich mit Bestätigung mit,
+  spätestens fünf Arbeitstage nach der Kündigung oder ihrer Zustellung ([§ 10 Abs 2 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html)).
+* **Krank:** Melden Sie es dem Arbeitgeber sofort ([§ 4 EFZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097392/NOR12097392.html)).
 * **Probezeit:** höchstens ein Monat; in dieser Zeit kann jede Seite jederzeit auflösen
   ([§ 19 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html)).
 * **Kündigungsfristen:** für Angestellte in [§ 20 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html), für
@@ -176,6 +213,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Scheidung wegen Verschuldens | 6 Monate, höchstens 10 Jahre | Kenntnis des Scheidungsgrundes | nächster Werktag, der 24.12. zählt | Dieser Scheidungsgrund zählt nicht mehr | [§ 57 EheG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013413/NOR40013413.html) · [Modell](AustrianLawLean/EheG/Scheidung.lean) |
 | Vertrag wegen Irrtums anfechten | 3 Jahre | Vertragsabschluss | nächster Werktag, der 24.12. zählt | Das Recht ist verjährt | [§ 1487 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173066/NOR40173066.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungKlage.lean) |
 | Rekurs in Familien-, Erb- und anderen Außerstreitsachen (Regelfall) | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Der Rekurs ist verspätet | [§ 46 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html) · [Modell](AustrianLawLean/AussStrG/Rekurs.lean) |
+| Nach der Scheidung Vermögen und Ersparnisse aufteilen (Vereinbarung oder Antrag bei Gericht) | 1 Jahr | Rechtskraft der Scheidung | nächster Werktag, der 24.12. zählt | Der Anspruch ist weg | [§ 95 EheG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html) · [Modell](AustrianLawLean/EheG/Aufteilung.lean) |
+| Nach einem Betretungsverbot länger geschützt bleiben: einstweilige Verfügung so früh beantragen, dass das Gericht die Polizei noch rechtzeitig verständigt | 2 Wochen | Anordnung durch die Polizei | rückt nicht | Das Verbot endet | [§ 38a SPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html) · [Modell](AustrianLawLean/SPG/Betretungsverbot.lean) |
 
 * **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod.
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,

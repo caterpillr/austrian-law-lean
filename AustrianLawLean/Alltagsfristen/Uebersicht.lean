@@ -29,11 +29,31 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
+import AustrianLawLean.VStG.GeldstrafenKosten54b
+import AustrianLawLean.KFG.Lenkerauskunft
+import AustrianLawLean.StVO.Abschleppen
+import AustrianLawLean.BAO.Saeumnis
+import AustrianLawLean.BAO.Aufhebung299
+import AustrianLawLean.ZPO.Versaeumungsurteil396
+import AustrianLawLean.EO.Bewilligungsverfahren54b
+import AustrianLawLean.EO.Rekurs65
+import AustrianLawLean.VersVG.Beendigung
+import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.VersVG.Verjaehrung
+import AustrianLawLean.WEG.Minderheit
+import AustrianLawLean.MRG.VeraenderungErsatz
+import AustrianLawLean.ABGB.BestandGebrauch
+import AustrianLawLean.MSchG.Meldungen
+import AustrianLawLean.VKG.Meldungen
+import AustrianLawLean.EheG.Aufteilung
+import AustrianLawLean.SPG.Betretungsverbot
+import AustrianLawLean.UStG.Veranlagung
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
 
-Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der herangezogenen Paragraphen mit dem RIS abgeglichen: unverändert).
+Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der herangezogenen Paragraphen mit dem RIS abgeglichen: unverändert);
+für die am 27. Dezember 2026 ergänzten Zeilen gilt die Fassung der importierten Module.
 Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabellen auf der Seite „Fristen im Alltag“, deren Fristende in Lean gerechnet wird, ist ein Wert von `Zeile`. Die Dauer steht
@@ -43,7 +63,7 @@ Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag)
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
-Kündigungsentschädigung) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, Karenz, Papamonat) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
 
 ## Rechtsprechung
 
@@ -74,14 +94,14 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 
 ## Nicht modelliert
 
-* Fristen ohne gerechnetes Fristende: Versicherung (§ 5c VersVG), Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
+* Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
   befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Klagen gegen Bescheide der
   Sozialversicherung (§ 67 ASGG), Revision und Beschwerde an den Verfassungsgerichtshof. Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -104,32 +124,54 @@ inductive Zeile
   | finanzamtBeschwerde
   | finanzamtVorlage
   | arbeitnehmerveranlagung
+  | geldstrafeZahlen
+  | lenkerauskunft
+  | abschleppen
+  | steuerNachzahlung
+  | finanzAufhebung
   | zahlungsbefehl
   | klagebeantwortung
+  | versaeumungWiderspruch
   | berufung
   | rekurs
   | wiedereinsetzung
   | besitzstoerung
   | strafurteil
+  | exekutionEinspruch
+  | exekutionRekurs
   | onlineKauf
   | ruecktrittUmstaende
   | kreditRuecktritt
   | gewaehrleistungWare
   | gewaehrleistungImmobilie
   | gewaehrleistungSonstige
+  | versRuecktritt
+  | erstpraemie
+  | folgepraemie
+  | versKlage
+  | versVerjaehrung
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
   | wohnungszusage
+  | wegBeschluss
+  | wegVerwaltung
+  | mietErsatz
+  | mieterAufwand
+  | vermieterSchaden
   | kuendigungsanfechtung
   | urlaubVerjaehrt
   | kuendigungsentschaedigung
   | teilzeitAnkuendigen
   | karenzAustritt
+  | karenzMelden
+  | papamonat
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
   | rekursAusserstreit
+  | aufteilung
+  | betretungsverbot
   | schadenersatz
   | rechnungen
   | allgemeineVerjaehrung
@@ -194,6 +236,28 @@ def dauer : Zeile → Dauer
   | .jahresabschlussAufstellen => .monate 5
   | .jahresabschlussVersammlung => .monate 8
   | .jahresabschlussEinreichen => .monate 9
+  | .geldstrafeZahlen => .wochen 2
+  | .lenkerauskunft => .wochen 2
+  | .abschleppen => .monate 6
+  | .steuerNachzahlung => .monate 1
+  | .finanzAufhebung => .jahre 1
+  | .versaeumungWiderspruch => .tage 14
+  | .exekutionEinspruch => .tage 14
+  | .exekutionRekurs => .tage 14
+  | .versRuecktritt => .tage 14
+  | .erstpraemie => .tage 14
+  | .folgepraemie => .wochen 2
+  | .versKlage => .jahre 1
+  | .versVerjaehrung => .jahre 3
+  | .wegBeschluss => .monate 1
+  | .wegVerwaltung => .monate 3
+  | .mietErsatz => .tage 14
+  | .mieterAufwand => .monate 6
+  | .vermieterSchaden => .jahre 1
+  | .karenzMelden => .wochen 8
+  | .papamonat => .monate 3
+  | .aufteilung => .jahre 1
+  | .betretungsverbot => .wochen 2
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -258,6 +322,19 @@ inductive Beginn
   | nichtgebrauch
   | jahresende
   | geschaeftsjahrEnde
+  | rechtskraft
+  | aufforderungAbholen
+  | aufforderungPraemie
+  | mahnung
+  | ablehnung
+  | faelligkeit
+  | anschlag
+  | mietende
+  | rueckstellung
+  | entbindung
+  | geburtstermin
+  | rechtskraftScheidung
+  | anordnung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -292,6 +369,28 @@ def beginn : Zeile → Beginn
   | .rechnungen => .rechnung
   | .allgemeineVerjaehrung => .nichtgebrauch
   | .jahresabschlussAufstellen | .jahresabschlussVersammlung | .jahresabschlussEinreichen => .geschaeftsjahrEnde
+  | .geldstrafeZahlen => .rechtskraft
+  | .lenkerauskunft => .zustellung
+  | .abschleppen => .aufforderungAbholen
+  | .steuerNachzahlung => .bekanntgabe
+  | .finanzAufhebung => .bekanntgabe
+  | .versaeumungWiderspruch => .zustellung
+  | .exekutionEinspruch => .zustellung
+  | .exekutionRekurs => .zustellung
+  | .versRuecktritt => .vertragOderInfo
+  | .erstpraemie => .aufforderungPraemie
+  | .folgepraemie => .mahnung
+  | .versKlage => .ablehnung
+  | .versVerjaehrung => .faelligkeit
+  | .wegBeschluss => .anschlag
+  | .wegVerwaltung => .anschlag
+  | .mietErsatz => .mietende
+  | .mieterAufwand => .rueckstellung
+  | .vermieterSchaden => .rueckstellung
+  | .karenzMelden => .entbindung
+  | .papamonat => .geburtstermin
+  | .aufteilung => .rechtskraftScheidung
+  | .betretungsverbot => .anordnung
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -322,6 +421,10 @@ def frei : Zeile → Frei
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
+  | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
+  | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
+  | .betretungsverbot => .keine
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .papamonat => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -813,6 +916,110 @@ theorem samstag_rueckt_oder_nicht :
     FAGG.Ruecktrittsfrist.fristende argKalender ⟨2026, 11, 21⟩ .dienstleistung .rechtzeitig = some (.am (tagNr 2026 12 7)) ∧
     ZPO.Aufkuendigung560.letzterZustelltag560 (.wohnungsmiete true) ⟨2027, 1, 31⟩ = .am (tagNr 2026 12 31) := by decide +kernel
 
+/-! ## Nachholpaket: Strafen, Steuer, Gericht, Versicherung, Wohnen, Arbeit, Familie -/
+
+/-- Beginn am Montag, 11. Jänner 2027: Strafe zahlen, Lenkerauskunft, Steuernachzahlung, Aufhebung nach § 299 BAO, Abschleppen,
+    Widerspruch, Einspruch und Rekurs im Exekutionsverfahren enden genau nach der Dauer der Tabelle. -/
+theorem dauer_passt_behoerde_gericht :
+    VStG.GeldstrafenKosten54b.zahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2027 1 11) =
+      some ((dauer .geldstrafeZahlen).ab ⟨2027, 1, 11⟩).toTag ∧
+    KFG.Lenkerauskunft.fristEnde AVG.Fristen.kalender2026 { schriftlich := true, zugestellt := tagNr 2027 1 11 } =
+      some ((dauer .lenkerauskunft).ab ⟨2027, 1, 11⟩).toTag ∧
+    dauer .abschleppen = .monate (StVO.Abschleppen.abholfristMonate (.beeintraechtigung (.andererLenkerOderEinfahrt .ja))) ∧
+    BAO.Saeumnis.faelligkeitstag AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = ((dauer .steuerNachzahlung).ab ⟨2027, 1, 11⟩).toTag ∧
+    BAO.Aufhebung299.jahresfrist299 AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = ((dauer .finanzAufhebung).ab ⟨2027, 1, 11⟩).toTag ∧
+    ZPO.Versaeumungsurteil396.widerspruchsfristEnde Grundlagen.Fristende.kalender2026 (tagNr 2027 1 11) =
+      ((dauer .versaeumungWiderspruch).ab ⟨2027, 1, 11⟩).toTag ∧
+    EO.Bewilligungsverfahren54b.einspruchsfristEnde54c Grundlagen.Fristende.kalender2026 (ZPO.UebergangRegel.kt 2027 1 11) =
+      .am ((dauer .exekutionEinspruch).ab ⟨2027, 1, 11⟩).toTag ∧
+    EO.Rekurs65.rekursfristEnde65 .wortlaut Grundlagen.Fristende.kalender2026 .anderer (ZPO.UebergangRegel.kt 2027 1 11) =
+      ((dauer .exekutionRekurs).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
+
+/-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
+    nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/
+theorem dauer_passt_versicherung :
+    dauer .versRuecktritt = .tage (VersVG.Beendigung.fristTage false) ∧
+    VersVG.Praemienverzug.Erstpraemie.fristEnde ⟨⟨2027, 1, 11⟩, ⟨2027, 1, 11⟩, .uebermittelt ⟨2027, 1, 11⟩, some ⟨2027, 1, 11⟩, true, none⟩ =
+      some ((dauer .erstpraemie).ab ⟨2027, 1, 11⟩) ∧
+    VersVG.Praemienverzug.Fristbestimmung.ablauf ⟨⟨2026, 12, 1⟩, true, 14, true, .richtig, ⟨2027, 1, 11⟩, none, false⟩ =
+      (dauer .folgepraemie).ab ⟨2027, 1, 11⟩ ∧
+    VersVG.Verjaehrung.klageZuSpaet ⟨⟨2018, 1, 1⟩, true, ⟨⟨2026, 3, 2⟩, .text true, true, true, true⟩, 0, true, false⟩
+      ((dauer .versKlage).ab ⟨2026, 3, 2⟩) = some .nein ∧
+    VersVG.Verjaehrung.klageZuSpaet ⟨⟨2018, 1, 1⟩, true, ⟨⟨2026, 3, 2⟩, .text true, true, true, true⟩, 0, true, false⟩
+      (Datum.ofTag (((dauer .versKlage).ab ⟨2026, 3, 2⟩).toTag + 1)) = some .ja ∧
+    VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, ⟨2027, 1, 11⟩, none, none, false⟩
+      ((dauer .versVerjaehrung).ab ⟨2027, 1, 11⟩) = some .nein ∧
+    VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, ⟨2027, 1, 11⟩, none, none, false⟩
+      (Datum.ofTag (((dauer .versVerjaehrung).ab ⟨2027, 1, 11⟩).toTag + 1)) = some .ja := by decide +kernel
+
+/-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
+    und am Tag danach. -/
+theorem dauer_passt_wohnen :
+    WEG.Minderheit.anfechtungInFrist ⟨2027, 1, 11⟩ ((dauer .wegBeschluss).ab ⟨2027, 1, 11⟩) = .ja ∧
+    WEG.Minderheit.anfechtungInFrist ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .wegBeschluss).ab ⟨2027, 1, 11⟩).toTag + 1)) = .nein ∧
+    dauer .wegVerwaltung = .monate (WEG.Minderheit.fristMonateP29 true) ∧
+    WEG.Minderheit.antragInFrist ⟨2027, 1, 11⟩ ((dauer .wegVerwaltung).ab ⟨2027, 1, 11⟩) 3 argKalender = .ja ∧
+    MRG.VeraenderungErsatz.anzeigefristEnde (.kuendigungDurchHauptmieter ⟨2027, 1, 11⟩) = (dauer .mietErsatz).ab ⟨2027, 1, 11⟩ ∧
+    ABGB.BestandGebrauch.fristende1097 ⟨2027, 1, 11⟩ = (dauer .mieterAufwand).ab ⟨2027, 1, 11⟩ ∧
+    ABGB.BestandGebrauch.fristende1111 .wortlaut ⟨2027, 1, 11⟩ none = (dauer .vermieterSchaden).ab ⟨2027, 1, 11⟩ := by decide +kernel
+
+/-- Arbeit und Familie: Karenz melden (§ 15 Abs 3 MSchG, acht Wochen nach der Geburt), Papamonat (§ 1a VKG, drei Monate vor dem Termin),
+    Aufteilung (§ 95 EheG), Betretungsverbot (§ 38a SPG). -/
+theorem dauer_passt_arbeit_familie :
+    MSchG.Meldungen.karenzMeldungRechtzeitig ⟨⟨2027, 1, 11⟩, ⟨2027, 1, 11⟩, false, 0⟩ ((dauer .karenzMelden).ab ⟨2027, 1, 11⟩) = true ∧
+    MSchG.Meldungen.karenzMeldungRechtzeitig ⟨⟨2027, 1, 11⟩, ⟨2027, 1, 11⟩, false, 0⟩
+      (Datum.ofTag (((dauer .karenzMelden).ab ⟨2027, 1, 11⟩).toTag + 1)) = false ∧
+    VKG.Meldungen.frist .vorankuendigungPapamonat = .monate (dauer .papamonat).zahl ∧
+    (dauer .papamonat).ab ⟨2027, 1, 11⟩ = ⟨2027, 4, 11⟩ ∧
+    (MSchG.Mutterschutz.vorEndeStichtage (dauer .papamonat).zahl ⟨2027, 4, 11⟩).1 = ⟨2027, 1, 11⟩ ∧
+    EheG.Aufteilung.inJahresfrist95 argKalender ⟨2027, 1, 11⟩ ((dauer .aufteilung).ab ⟨2027, 1, 11⟩) false = .ja ∧
+    EheG.Aufteilung.inJahresfrist95 argKalender ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .aufteilung).ab ⟨2027, 1, 11⟩).toTag + 1)) false = .nein ∧
+    SPG.Betretungsverbot.ende (tagNr 2027 1 11) .keinAntrag = ((dauer .betretungsverbot).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
+
+/-- Der 24. Dezember bei den Behördenfristen des Nachholpakets: Er rückt das Ende auf den 28. Dezember. -/
+theorem frei_passt_nachhol_behoerde :
+    VStG.GeldstrafenKosten54b.zahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10) = (frei .geldstrafeZahlen).nachHeiligabend ∧
+    some (BAO.Saeumnis.faelligkeitstag AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩) = (frei .steuerNachzahlung).nachHeiligabend ∧
+    some (BAO.Aufhebung299.jahresfrist299 AVG.Fristen.kalender2026 ⟨2025, 12, 24⟩) = (frei .finanzAufhebung).nachHeiligabend ∧
+    (frei .lenkerauskunft).nachHeiligabend = none ∧
+    (frei .abschleppen).nachHeiligabend = none := by decide +kernel
+
+/-- Der 24. Dezember bei den übrigen Fristen des Nachholpakets: Er bleibt der letzte Tag, der 28. ist zu spät. -/
+theorem frei_passt_nachhol_privat :
+    some (ZPO.Versaeumungsurteil396.widerspruchsfristEnde Grundlagen.Fristende.kalender2026 (tagNr 2026 12 10)) =
+      (frei .versaeumungWiderspruch).nachHeiligabend ∧
+    some (EO.Bewilligungsverfahren54b.einspruchsfristEnde54c Grundlagen.Fristende.kalender2026 (ZPO.UebergangRegel.kt 2026 12 10)) =
+      (frei .exekutionEinspruch).nachHeiligabend.map .am ∧
+    some (EO.Rekurs65.rekursfristEnde65 .wortlaut Grundlagen.Fristende.kalender2026 .anderer (ZPO.UebergangRegel.kt 2026 12 10)) =
+      (frei .exekutionRekurs).nachHeiligabend ∧
+    some (VersVG.Beendigung.fristEnde argKalender (tagNr 2026 12 10 + 14)) = (frei .versRuecktritt).nachHeiligabend.map .am ∧
+    (VersVG.Praemienverzug.Erstpraemie.fristVorbei
+      ⟨⟨2026, 12, 10⟩, ⟨2026, 12, 10⟩, .uebermittelt ⟨2026, 12, 10⟩, some ⟨2026, 12, 10⟩, true, none⟩ ⟨2026, 12, 28⟩ argKalender) = .ja ∧
+    (VersVG.Praemienverzug.Erstpraemie.fristVorbei
+      ⟨⟨2026, 12, 10⟩, ⟨2026, 12, 10⟩, .uebermittelt ⟨2026, 12, 10⟩, some ⟨2026, 12, 10⟩, true, none⟩ ⟨2026, 12, 24⟩ argKalender) = .nein ∧
+    VersVG.Praemienverzug.Fristbestimmung.fristVorbei ⟨⟨2026, 12, 1⟩, true, 14, true, .richtig, ⟨2026, 12, 10⟩, none, false⟩
+      ⟨2026, 12, 28⟩ argKalender = .ja ∧
+    VersVG.Praemienverzug.Fristbestimmung.fristVorbei ⟨⟨2026, 12, 1⟩, true, 14, true, .richtig, ⟨2026, 12, 10⟩, none, false⟩
+      ⟨2026, 12, 24⟩ argKalender = .nein ∧
+    VersVG.Verjaehrung.klageZuSpaet ⟨⟨2018, 1, 1⟩, true, ⟨⟨2025, 12, 24⟩, .text true, true, true, true⟩, 0, true, false⟩
+      ⟨2026, 12, 28⟩ = some .ja ∧
+    VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, ⟨2023, 12, 24⟩, none, none, false⟩ ⟨2026, 12, 28⟩ = some .ja ∧
+    WEG.Minderheit.anfechtungInFrist ⟨2026, 11, 24⟩ ⟨2026, 12, 24⟩ = .ja ∧
+    WEG.Minderheit.anfechtungInFrist ⟨2026, 11, 24⟩ ⟨2026, 12, 28⟩ = .nein ∧
+    WEG.Minderheit.antragInFrist ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ 3 argKalender = .nein ∧
+    MRG.VeraenderungErsatz.anzeigeRechtzeitig argKalender (.kuendigungDurchHauptmieter ⟨2026, 12, 10⟩) ⟨2026, 12, 24⟩ false = .ja ∧
+    MRG.VeraenderungErsatz.anzeigeRechtzeitig argKalender (.kuendigungDurchHauptmieter ⟨2026, 12, 10⟩) ⟨2026, 12, 28⟩ false = .nein ∧
+    ABGB.BestandGebrauch.klageStand argKalender (ABGB.BestandGebrauch.fristende1097 ⟨2026, 6, 24⟩) ⟨2026, 12, 28⟩ none false = .erloschen ∧
+    ABGB.BestandGebrauch.klageStand argKalender (ABGB.BestandGebrauch.fristende1111 .wortlaut ⟨2025, 12, 24⟩ none) ⟨2026, 12, 28⟩ none false =
+      .erloschen ∧
+    EheG.Aufteilung.inJahresfrist95 argKalender ⟨2025, 12, 24⟩ ⟨2026, 12, 28⟩ false = .nein ∧
+    (frei .betretungsverbot).nachHeiligabend = none ∧
+    SPG.Betretungsverbot.ende (tagNr 2026 11 21) .keinAntrag = tagNr 2026 12 5 ∧
+    (frei .karenzMelden).nachHeiligabend = none ∧ (frei .papamonat).nachHeiligabend = none := by decide +kernel
+
+/-- Umsatzsteuer-Voranmeldung für Jänner 2027: der 15. Tag des zweitfolgenden Monats, Montag, 15. März 2027 (§ 21 Abs 1 UStG). -/
+theorem beispiel_voranmeldung : (UStG.Veranlagung.faelligkeitstag 2027 1).toTag = tagNr 2027 3 15 := by decide +kernel
+
 /-! ## Ein Beispiel je Lebensbereich -/
 
 /-- Die Lebensbereiche der Seite. -/
@@ -820,6 +1027,7 @@ inductive Bereich
   | behoerde
   | gericht
   | kauf
+  | versicherung
   | wohnen
   | arbeit
   | familieErbe
@@ -832,6 +1040,7 @@ def beispiel : Bereich → Datum × Datum
   | .behoerde => (⟨2026, 12, 10⟩, ⟨2026, 12, 28⟩)
   | .gericht => (⟨2026, 11, 26⟩, ⟨2027, 1, 7⟩)
   | .kauf => (⟨2027, 3, 12⟩, ⟨2027, 3, 30⟩)
+  | .versicherung => (⟨2027, 3, 5⟩, ⟨2030, 3, 5⟩)
   | .wohnen => (⟨2027, 1, 31⟩, ⟨2026, 12, 31⟩)
   | .arbeit => (⟨2024, 12, 31⟩, ⟨2026, 12, 31⟩)
   | .familieErbe => (⟨2027, 3, 12⟩, ⟨2030, 3, 12⟩)
@@ -855,6 +1064,12 @@ theorem beispiel_gericht :
 theorem beispiel_kauf :
     FAGG.Ruecktrittsfrist.fristende argKalender (beispiel .kauf).1 (.ware (some (beispiel .kauf).1)) .rechtzeitig =
       some (.offen (tagNr 2027 3 26) (beispiel .kauf).2.toTag) := by decide +kernel
+
+/-- Versicherungsleistung, fällig am 5. März 2027, nicht angemeldet: Die Klage ist bis 5. März 2030 möglich. -/
+theorem beispiel_versicherung :
+    VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, (beispiel .versicherung).1, none, none, false⟩ (beispiel .versicherung).2 = some .nein ∧
+    VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, (beispiel .versicherung).1, none, none, false⟩ ⟨2030, 3, 6⟩ = some .ja := by
+  decide +kernel
 
 /-- Aufkündigung zum 31. Jänner 2027 (Monatszins): Sie muss spätestens am 31. Dezember 2026 zugestellt sein. -/
 theorem beispiel_wohnen :
