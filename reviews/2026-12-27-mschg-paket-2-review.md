@@ -116,7 +116,7 @@ RS0121809, RS0125831, RS0129742, RS0128188, RS0131874 im Wortlaut gelesen: Zitat
 
 ## Erledigung
 
-Stand: 27. Dezember 2026. Alle 25 Befunde wurden am Normtext geprüft und halten.
+Stand: 27. Dezember 2026. Alle 25 Befunde wurden am Normtext geprüft. 24 halten; K3.4 hält nur zur Hälfte (siehe unten).
 
 | Befund | Erledigt durch |
 | --- | --- |
