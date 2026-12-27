@@ -580,6 +580,18 @@
       "kurz": "KFG 1967",
       "gesetzesnummer": "10011384",
       "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40222667",
+      "dateien": [
+        "AustrianLawLean/KFG/Fristenhemmung.lean"
+      ],
+      "notiz": "außer Kraft seit Ablauf des 31.12.2020 (COVID-19, BGBl. I Nr. 24/2020); im RIS nur mit --datum 2020-06-01 abrufbar; das Modell nutzt sie für Fristen im Jahr 2020",
+      "ausser_kraft": "2020-12-31"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
       "nummer": "57",
       "dokumentnummer": "NOR40190163",
       "hash": "sha256:d29b61a7fa5e62067a2b5514a6ad670c2d710e5a87fd56011e80f859c2bb58ff",

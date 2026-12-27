@@ -10,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Besondere Überprüfung:** Hier kann der Landeshauptmann ermächtigen. Er tut es nur, wenn die Landesprüfstelle nicht nachkommt.
 * **Entzug:** Fällt eine Voraussetzung weg, ist die Ermächtigung zu widerrufen, ganz oder für einzelne Fahrzeugarten.
 * **Schaden durch eine falsche Begutachtung:** Es gilt das Amtshaftungsgesetz. Der Geschädigte wendet sich an den Rechtsträger, nicht an die Werkstatt (§ 9 Abs 5 AHG).
+* **Seit wann:** § 57 gilt in dieser Fassung seit 20. Mai 2018, § 57a seit 30. Juli 2026, § 57b seit 28. Oktober 2005. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -157,9 +158,9 @@ def darfBestellen : Besteller → Bool
   | .behoerde | .zulassungsstelle => true
   | .werkstatt | .privat => false
 
-/-- § 57a Abs 7d Satz 2: Darf etwas am Fahrzeug sein, das wie ein Pickerl aussieht?
+/-- § 57a Abs 7d Satz 2: Darf etwas am Fahrzeug sein, das leicht mit einem Pickerl zu verwechseln ist? Nein. Zu anderen Aufklebern sagt der Satz nichts (`offen`).
     * @key 10011384/p57a/abs7d/satz2 -/
-def nachgemachtesErlaubt (leichtZuVerwechseln : Bool) : Bool := !leichtZuVerwechseln
+def nachgemachtesErlaubt (leichtZuVerwechseln : Bool) : Wertung := if leichtZuVerwechseln then .nein else .offen
 
 /-! ### Haftung (§ 57b) -/
 
@@ -213,7 +214,7 @@ theorem eigenes_auto_pruefen : objektivitaetGefaehrdet true true = .ja ∧ objek
 theorem plakettenhersteller :
     herstellerBewilligung true true true = true ∧ herstellerBewilligung false true true = false ∧ herstellerBewilligung true false true = false ∧ herstellerBewilligung true true false = false ∧
     herstellerEntzug false false false 1 = false ∧ herstellerEntzug false false false 2 = true ∧ herstellerEntzug true false false 0 = true ∧ herstellerEntzug false true false 0 = true ∧ herstellerEntzug false false true 0 = true ∧
-    darfBestellen .behoerde = true ∧ darfBestellen .zulassungsstelle = true ∧ darfBestellen .werkstatt = false ∧ darfBestellen .privat = false ∧ nachgemachtesErlaubt true = false ∧ nachgemachtesErlaubt false = true := by decide
+    darfBestellen .behoerde = true ∧ darfBestellen .zulassungsstelle = true ∧ darfBestellen .werkstatt = false ∧ darfBestellen .privat = false ∧ nachgemachtesErlaubt true = .nein ∧ nachgemachtesErlaubt false = .offen := by decide
 
 /-- **Falsches Gutachten:** Den Schaden ersetzt der Rechtsträger, wenn die Prüfstelle rechtswidrig und schuldhaft gehandelt hat. Bei Vorsatz oder grober Fahrlässigkeit kann er sich das Geld von der Prüfstelle zurückholen. -/
 theorem falsches_gutachten_amtshaftung :

@@ -9,6 +9,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Kosten:** Sie zahlen nur bei schweren Mängeln, auf eigenen Antrag, bei einem versäumten Termin oder wenn die Überprüfung das nächste Pickerl ersetzt.
 * **Kontrolle:** Die Polizei darf jederzeit an Ort und Stelle prüfen. Zu einem Prüfort müssen Sie fahren, wenn er höchstens 10 km neben Ihrem Weg liegt.
 * **Kennzeichen weg:** Das geht sofort nur bei Gefahr im Verzug, auch bei einem unzulässig lauten Auto.
+* **Seit wann:** § 56 gilt in dieser Fassung seit 30. Juli 2026, § 57 seit 20. Mai 2018, § 58 seit 24. April 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -22,7 +23,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §56 Abs1`, `§57`, `§57 Abs7`, `�
 
 * **10 km:** Das Gesetz misst vom Weg zum Fahrziel, nicht vom Ort der Kontrolle. Wie der Umweg zu messen ist (Luftlinie oder Straße), sagt es nicht. Das Modell nimmt die Zahl als Eingabe.
 * **Versäumter Termin:** Der Kostenersatz nennt den „vereinbarten“ Prüftermin. Ob dazu auch eine Vorladung zählt, der man nicht zugestimmt hat, ist offen.
-* **Verweis:** § 56 Abs 4 verweist auf den „vierten Satz“ des Abs 1. Gezählt wird dabei die Überprüfung auf eigenen Antrag; so rechnet das Modell.
+* **Verweis:** § 56 Abs 4 verweist auf „Abs. 1 vierter Satz“. Gezählt wird dabei die Überprüfung auf eigenen Antrag; so rechnet das Modell.
 
 ## Nicht modelliert
 
@@ -39,6 +40,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §56 Abs1`, `§57`, `§57 Abs7`, `�
 * @nicht-modelliert 10011384/p57/abs5: Vorführen, reinigen, Genehmigungsdokument mitbringen, Zugang zu den Daten.
 * @nicht-modelliert 10011384/p57/abs6/satz1: Eintragung in die Zulassungsevidenz.
 * @nicht-modelliert 10011384/p57/abs9: Verordnung über die Prüfung.
+* @nicht-modelliert 10011384/p58/abs1/satz3: Anzeige an die Behörde, wenn das Fahrzeug offensichtlich nicht mehr verwendet werden kann.
 * @nicht-modelliert 10011384/p58/abs2/satz4: Verordnung über die Gefahr im Verzug.
 * @nicht-modelliert 10011384/p58/abs2/satz5: Aufgehobene Absätze.
 * @nicht-modelliert 10011384/p58/abs4/satz4: Wem der Kostenersatz zufließt.
@@ -179,10 +181,6 @@ def sofortAbnehmen : Kontrollbefund → Bool
   | .unfallgefahr | .unzulaessigLaut => true
   | .nichts | .mangel | .lautOhneGefahr => false
 
-/-- § 58 Abs 1 Satz 3: Ist der Behörde anzuzeigen, dass das Fahrzeug offensichtlich nicht mehr verwendet werden kann?
-    * @key 10011384/p58/abs1/satz3 -/
-def beschaedigungAnzeigen (offensichtlichUnbenutzbar : Bool) : Bool := offensichtlichUnbenutzbar
-
 /-- § 58 Abs 3: Muss der Lenker auf Verlangen der Polizei zum Prüfort fahren? `anlass`: Das Fahrzeug ist zu laut oder schmutzig oder wichtige Teile scheinen beeinträchtigt. `meterVomWeg`: Entfernung des Prüforts vom Weg zum Fahrziel.
     * @key 10011384/p58/abs3/satz1
     * @key 10011384/p58/abs3/z1
@@ -237,8 +235,7 @@ theorem ueberpruefung_folgen :
 
 /-- **Polizeikontrolle:** Ein gewöhnlicher Mangel kostet nicht sofort die Kennzeichen. Augenscheinliche Unfallgefahr und ein unzulässig lauter Umbau bei Gefahr im Verzug schon. -/
 theorem kontrolle_kennzeichen_weg :
-    sofortAbnehmen .unfallgefahr = true ∧ sofortAbnehmen .unzulaessigLaut = true ∧ sofortAbnehmen .mangel = false ∧ sofortAbnehmen .lautOhneGefahr = false ∧ sofortAbnehmen .nichts = false ∧
-    beschaedigungAnzeigen true = true ∧ beschaedigungAnzeigen false = false := by decide
+    sofortAbnehmen .unfallgefahr = true ∧ sofortAbnehmen .unzulaessigLaut = true ∧ sofortAbnehmen .mangel = false ∧ sofortAbnehmen .lautOhneGefahr = false ∧ sofortAbnehmen .nichts = false := by decide
 
 /-- **Umweg zur Prüfstelle:** höchstens 10 km vom Weg zum Ziel, und nur mit einem Anlass. -/
 theorem kontrolle_zehn_kilometer :

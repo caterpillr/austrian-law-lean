@@ -11,7 +11,7 @@ Wer den Führerschein verloren hat oder wessen Führerschein unbrauchbar ist, be
 
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 15 (`NOR40277403`) FSG, Gesetzesnummer `10012723`; Vorfassungen `NOR40277340` (bis 31. August 2026) und `NOR40188562` (bis 31. Juli 2022).
 
-Aus § 17a Abs 1 (`NOR40277407`, ein späteres Paket) wird nur die Dauer von 15 Jahren benützt.
+Aus § 17a Abs 1 (`NOR40277407`, gerechnet in `FSG/Gueltigkeit17a`) wird hier nur die Dauer von 15 Jahren benützt.
 
 § 15 Abs 1 FSG: „Ein neuer Führerschein darf unabhängig vom Wohnsitz des Antragstellers auf Antrag von jeder Führerscheinbehörde im Bundesgebiet ausgestellt werden. Hält sich ein Führerscheinbesitzer im Ausland auf ohne dort einen Wohnsitz (§ 5 Abs. 1 Z 1) zu begründen, darf der Antrag auf Ausstellung eines neuen Führerscheines auch bei einer österreichischen Vertretungsbehörde gestellt werden. Hat ein Besitzer eines österreichischen Führerscheines seinen Wohnsitz (§ 5 Abs. 1 Z 1) in einen Nicht-EWR-Staat verlegt, so ist ein neuer Führerschein von der letzten Ausstellungsbehörde auszustellen. Der Antrag auf Ausstellung eines neuen Führerscheines darf auch in diesen Fällen bei der zuständigen österreichischen Vertretungsbehörde gestellt werden. Ein neuer vorläufiger Führerschein darf formlos, kostenfrei und ohne Antrag unabhängig vom Wohnsitz der betreffenden Person von jeder Führerscheinbehörde im Bundesgebiet in den im Abs. 2 genannten Fällen ausgestellt werden. Die Gültigkeitsdauer des neuen vorläufigen Führerscheines darf jedoch nicht länger als die des zuvor ausgestellten vorläufigen Führerscheines sein.“
 

@@ -10,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Dafür nötig:** das Datum der Erstzulassung und dazu das Kennzeichen oder die Fahrgestellnummer.
 * **Löschung:** Gutachten und Plakettendaten nach sieben Jahren, Berichte von Straßenkontrollen nach 36 Monaten, das Protokoll der Abfragen nach drei Jahren.
 * **Finanz und Sozialversicherung** dürfen seit 1. Dezember 2026 mehr Daten verwenden, etwa Kilometerstand und Prüfergebnis.
+* **Seit wann:** § 57c gilt in dieser Fassung seit 1. Dezember 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 

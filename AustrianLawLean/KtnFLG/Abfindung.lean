@@ -78,8 +78,7 @@ Abfrage gemacht.
   Niederschrift, Gebäude, Notariatsakt); § 25 Abs 2 Satz 1 bis 3 (Form, Erschließung, unzumutbare Flächen, Betriebserfolg): Wertungen.
 * § 26 bis § 28, § 29, § 30, § 33 und § 34 (besonderer Wert, Nachbewertung, Anpassung der Geldausgleiche, Zusammenlegungsplan,
   Ausgleichungen, Rechtsbeziehungen zu Dritten, Belastungen); § 28a Abs 2 und 3; § 31 Abs 2 bis 4.
-* § 38 bis § 46 (Waldzusammenlegung und Flurbereinigung), darunter § 43 Abs 2: Das Flächenausmaß des Wirtschaftswaldes darf
-  nur mit Zustimmung der Partei um mehr als 50 vH geändert werden.
+* § 38 bis § 46 (Waldzusammenlegung und Flurbereinigung) außer § 43 Abs 2 und § 44 (`KtnFLG.Regelung`).
 * § 35 Abs 1 und 3 (Feststellung der Ersatzgrundstücke, Verträge nach § 1103 ABGB).
 * Übergangsbestimmungen: die der UVP-Novelle betreffen §§ 20a und 20b, nicht diese Bestimmungen; weitere sind nicht untersucht.
 -/

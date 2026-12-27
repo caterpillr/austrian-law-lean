@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Mit dem österreichischen Auto ins Ausland, Strafpost an ausländische Halter (§§ 80, 81, 84 KFG)
@@ -9,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **„A“ am Heck:** Mit dem blauen EU-Feld auf der Kennzeichentafel brauchen Sie keines. Bei Tafeln ohne dieses Feld ist es beim Verlassen Österreichs Pflicht.
 * **Internationaler Zulassungsschein:** Er gilt ein Jahr. Sind Autofahrerklubs zur Ausstellung ermächtigt, stellen Sie den Antrag dort.
 * **Strafe an jemanden im Ausland:** Kennt die Behörde nur das Kennzeichen, fragt sie den Halter im anderen EU-Staat ab. Das Schreiben muss bestimmte Angaben enthalten, auch in der Sprache des Zulassungsdokuments oder des Landes.
+* **Seit wann:** § 80 gilt in dieser Fassung seit 1. November 2002, §§ 81 und 84 seit 24. April 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -17,6 +19,8 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §80`, `§81`, `§84` beim VwGH, nu
 ## Zweifel
 
 * **Außerhalb der EU:** § 80 verlangt das „A“ mit EU-Kennzeichen nicht. Ob ein anderer Staat es verlangt, sagt das dortige Recht.
+* **Letzter Tag:** Der internationale Zulassungsschein erlischt „ein Jahr nach dem Tag der Ausstellung“. Ob er an diesem Tag noch gilt, ist `offen`.
+* **Frühjahr 2020:** Fristen, die damals liefen, können gehemmt gewesen sein (§ 132a, `KFG.Fristenhemmung`). Das Ergebnis ist dann `offen` statt `nein`.
 * **Größe des Zeichens:** § 80 nennt nur Mindestmaße. Gibt es keine Tafel, darf das Zeichen auch auf dem Fahrzeug selbst sein.
 
 ## Nicht modelliert
@@ -62,7 +66,9 @@ def fremdesZeichen : Bool := false
 /-- § 81 Abs 1 und 2 Satz 1: Gilt der internationale Zulassungsschein am Tag `heute`? Jeder Besitzer eines österreichischen Zulassungsscheins bekommt ihn auf Antrag.
     * @key 10011384/p81/abs1
     * @key 10011384/p81/abs2/satz1 -/
-def scheinGilt (ausgestellt heute : Datum) : Bool := Datum.le ausgestellt heute && Datum.le heute (ausgestellt.plusJahre 1)
+def scheinGilt (ausgestellt heute : Datum) : Wertung :=
+  let ende := ausgestellt.plusJahre 1
+  if Datum.lt heute ausgestellt then .nein else Fristenhemmung.mitHemmung ausgestellt ende heute (if Datum.lt heute ende then .ja else if heute = ende then .offen else .nein)
 
 /-- § 81 Abs 5: Kann der Antrag am Tag `heute` bei der Behörde gestellt werden? `klub`: Tag, an dem der Antrag beim ermächtigten Klub einlangte und noch nicht erledigt ist; `none` ohne Antrag.
     * @key 10011384/p81/abs5 -/
@@ -109,7 +115,7 @@ def vollstaendig (s : Schreiben) : Bool :=
     * @key 10011384/p84/abs3 -/
 def alsAnonymverfuegung (verordnung erfordernisse : Bool) : Bool := verordnung && erfordernisse
 
-/-- § 84 Abs 8 Satz 1: Bekommt ein Vertragsstaat auf Verlangen Auskunft über den österreichischen Zulassungsbesitzer? Nötig ist ein Unfall mit dem Auto oder eine strafbare Verkehrsübertretung des Lenkers.
+/-- § 84 Abs 8 Satz 1: Muss die Behörde einem Vertragsstaat auf Verlangen Auskunft geben über den österreichischen Zulassungsbesitzer? Andere Rechtsgründe prüft die Funktion nicht. Nötig ist ein Unfall mit dem Auto oder eine strafbare Verkehrsübertretung des Lenkers.
     * @key 10011384/p84/abs8/satz1 -/
 def auskunftAnAusland (vertragsstaat unfall strafbar : Bool) : Bool := vertragsstaat && (unfall || strafbar)
 
@@ -122,9 +128,10 @@ theorem a_schild_nur_ohne_eu_feld : aNoetig true true = false ∧ aNoetig false 
 theorem a_schild_groesse :
     grossGenug ⟨80, 10, 175, 115⟩ = true ∧ grossGenug ⟨79, 10, 175, 115⟩ = false ∧ grossGenug ⟨80, 9, 175, 115⟩ = false ∧ grossGenug ⟨80, 10, 174, 115⟩ = false ∧ grossGenug ⟨80, 10, 175, 114⟩ = false := by decide
 
-/-- **Internationaler Zulassungsschein:** Vom 1. Juni 2027 gilt er bis 1. Juni 2028. -/
+/-- **Internationaler Zulassungsschein:** Vom 1. Juni 2027 gilt er sicher bis 31. Mai 2028. Der 1. Juni ist offen, danach gilt er nicht mehr. -/
 theorem internationaler_zulassungsschein_ein_jahr :
-    scheinGilt ⟨2027, 6, 1⟩ ⟨2028, 6, 1⟩ = true ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2028, 6, 2⟩ = false ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = false := by decide +kernel
+    scheinGilt ⟨2027, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2028, 6, 1⟩ = .offen ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ scheinGilt ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = .nein ∧
+    scheinGilt ⟨2019, 4, 1⟩ ⟨2020, 4, 2⟩ = .offen := by decide +kernel
 
 /-- **Klub oder Behörde:** Ist der Klub zuständig und eine Woche säumig, geht der Antrag auch bei der Behörde. -/
 theorem zulassungsschein_klub_saeumig :
@@ -139,7 +146,7 @@ theorem schreiben_ins_ausland :
     vollstaendig ⟨true, true, false, true, true, false, false⟩ = false ∧ vollstaendig ⟨true, true, true, false, true, false, false⟩ = false ∧ vollstaendig ⟨true, true, true, true, false, false, false⟩ = false ∧
     vollstaendig ⟨true, true, true, true, true, true, false⟩ = false ∧ vollstaendig ⟨true, true, true, true, true, true, true⟩ = true := by decide
 
-/-- **Anonymverfügung und Auskunft:** Das Schreiben kann eine Anonymverfügung sein. Auskunft an einen anderen Staat gibt es nur nach einem Unfall oder einer strafbaren Übertretung. -/
+/-- **Anonymverfügung und Auskunft:** Das Schreiben kann eine Anonymverfügung sein. Auskunft an einen Vertragsstaat ist zu geben nach einem Unfall oder einer strafbaren Übertretung. -/
 theorem anonymverfuegung_und_auskunft :
     alsAnonymverfuegung true true = true ∧ alsAnonymverfuegung true false = false ∧ alsAnonymverfuegung false true = false ∧ auskunftAnAusland true true false = true ∧ auskunftAnAusland true false true = true ∧
     auskunftAnAusland true false false = false ∧ auskunftAnAusland false true true = false := by decide

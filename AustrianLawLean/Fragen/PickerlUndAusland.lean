@@ -64,7 +64,7 @@ theorem frage_kontrolle_pruefstelle :
 
 open Ueberpruefung in
 /-- **Frage:** Ich habe in Österreich einen Termin zur Überprüfung meines Autos vereinbart und kann nicht kommen. Was kostet das?
-    **Antwort:** Nicht sicher. Nichts kostet es, wenn Sie mindestens drei Werktage vorher absagen (§ 56 Abs 6 KFG). Sagen Sie später oder gar nicht ab, ist ein Kostenersatz zu zahlen. Seine Höhe rechnet das Modell nicht. -/
+    **Antwort:** Nicht sicher. Nichts kostet es, wenn Sie mindestens drei Werktage vorher absagen (§ 56 Abs 6 KFG). Sagen Sie später oder gar nicht ab, ist ein Kostenersatz zu zahlen. Wie viel das ist, beantwortet diese Seite nicht. -/
 theorem frage_termin_absagen : versaeumterTerminKostet (some 3) = false ∧ versaeumterTerminKostet (some 2) = true ∧ versaeumterTerminKostet none = true := by decide
 
 open Versicherungsanzeige in

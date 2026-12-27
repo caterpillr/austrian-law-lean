@@ -10,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Zwei Stufen:** zuerst die einfache Kontrolle mit Papieren und Sichtprüfung, bei Bedarf die gründliche in einer Prüfstelle oder mit einem mobilen Prüfzug.
 * **Mangel:** Ein erheblicher oder gefährlicher Mangel ist zu beheben, bevor das Fahrzeug weiterfährt. Zur nächsten Werkstatt kann die Fahrt erlaubt werden.
 * **Doppelt geprüft wird nicht:** Was in den letzten drei Monaten schon kontrolliert wurde, bleibt ungeprüft, außer der Mangel ist offensichtlich.
+* **Seit wann:** § 58a gilt in dieser Fassung seit 24. April 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -17,7 +18,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §58a` beim VwGH, nur Rechtssätze)
 
 ## Zweifel
 
-* **Begriffe:** § 58a spricht von erheblichen und gefährlichen Mängeln, die §§ 57 und 57a von schweren Mängeln und Gefahr im Verzug. Das Modell verwendet hier die Wörter des § 58a.
+* **Begriffe:** § 58a spricht von erheblichen und gefährlichen Mängeln, die §§ 57 und 57a von schweren Mängeln und Gefahr im Verzug. Das Modell verwendet hier die Wörter des § 58a. Den Kostenersatz knüpft Abs 8 Satz 6 aber an „schwere Mängel“. Ob ein erheblicher Mangel dazu zählt, ist `offen`.
 * **Beheben oder Frist:** Abs 8 Satz 1 verlangt das Beheben vor jeder weiteren Fahrt. Satz 4 lässt bei Mängeln, die nicht unverzüglich zu beseitigen sind, eine Frist der Behörde zu. Das Modell liest Satz 4 als Ausnahme.
 * **Drei Monate:** Ob der Tag drei Monate nach der letzten Kontrolle noch zählt, sagt das Gesetz nicht. Das Modell zählt ihn mit.
 
@@ -146,7 +147,10 @@ def tafelnAbnehmen (m : Mangel) : Wertung := if m = .gefaehrlich then .offen els
 
 /-- § 58a Abs 8 Satz 6: Ist ein Kostenersatz zu zahlen?
     * @key 10011384/p58a/abs8/satz6 -/
-def kostenersatz (schwererMangelOderGefahr : Bool) : Bool := schwererMangelOderGefahr
+def kostenersatz : Mangel → Wertung
+  | .gefaehrlich => .ja
+  | .erheblich => .offen
+  | .keiner | .geringfuegig => .nein
 
 /-- § 58a Abs 7 Satz 3: Bis wann muss der Prüfbericht mindestens gespeichert bleiben?
     * @key 10011384/p58a/abs7/satz3 -/
@@ -184,7 +188,7 @@ theorem unterwegs_erst_beheben (b : Bool) :
 
 /-- **Kennzeichen:** Der Prüfer kann sie nur bei einem gefährlichen Mangel abnehmen. -/
 theorem unterwegs_kennzeichen :
-    tafelnAbnehmen .gefaehrlich = .offen ∧ tafelnAbnehmen .erheblich = .nein ∧ tafelnAbnehmen .geringfuegig = .nein ∧ tafelnAbnehmen .keiner = .nein ∧ kostenersatz true = true ∧ kostenersatz false = false := by decide
+    tafelnAbnehmen .gefaehrlich = .offen ∧ tafelnAbnehmen .erheblich = .nein ∧ tafelnAbnehmen .geringfuegig = .nein ∧ tafelnAbnehmen .keiner = .nein ∧ kostenersatz .gefaehrlich = .ja ∧ kostenersatz .erheblich = .offen ∧ kostenersatz .geringfuegig = .nein ∧ kostenersatz .keiner = .nein := by decide
 
 /-- **Fristen der Verwaltung:** Berichte bleiben mindestens 36 Monate gespeichert. Das Innenministerium berichtet bis 31. August und 28. Februar. -/
 theorem unterwegs_berichte :

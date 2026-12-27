@@ -60,7 +60,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/WrFischG/Fischkarte.lean"
+        "AustrianLawLean/WrFischG/Fischkarte.lean",
+        "AustrianLawLean/WrFischG/Uebergang.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026.",
+      "historisch": [
+        "LWI40015035"
       ]
     },
     {
@@ -594,6 +599,282 @@
       "historisch": [
         "LWI40014708"
       ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40008631",
+      "hash": "sha256:e7b9dd10995d25a93f3a1871b8fb33277cf4fa0acc9247660f94d3024c44c2d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40008633",
+      "hash": "sha256:6161474cdb669dbdd347334b4a8c3ece10ded26b5a0a1781318dbb5bbf443ed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40008634",
+      "hash": "sha256:176e92ea84b611700a1bb679701da5ab043f81e0a019d40a1c2a0f0532a246a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40008635",
+      "hash": "sha256:d1e6d113fa4d25e39a829ce5fa482e5c1a26a58324f775c44153f74575417716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40008636",
+      "hash": "sha256:4ebe0097c862db3cb00dd077c50d247f527fd0eb77870b93d856f600a1b00223",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40008637",
+      "hash": "sha256:20cf34edca5610ac6c2791040291cb088808d64cb2816075e77bd94485905446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischereirecht.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40008639",
+      "hash": "sha256:083d86abc422ab0dff5aeda59645b535b8b55bcdec64a143ffd8e99fe895dd5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Revierbildung.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40008640",
+      "hash": "sha256:1552d424591eb026ef19973671574b34883f98cad31a5da6dc9c446ca6c4207a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Revierbildung.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40008641",
+      "hash": "sha256:df41778942f177417d3a0f75d608a5adafdea0edaab1e6758b2c3254aa70cd76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Revierbildung.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40008642",
+      "hash": "sha256:7970f6d58c8819e158df5fd48b736c8511b0d3e4b1b11e6d40cfd9ff918e61e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Revierbildung.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40008646",
+      "hash": "sha256:f40cca399051e238a0cf127b6c38e6e8fc92e2767efcd3ef6cfcd1aadcd36628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Revierbildung.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40009782",
+      "hash": "sha256:0d7c73050982fb1919b8e6917a50c5a4f6fa06b8bc6141733da45ca9efa5ab56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Bewirtschafter.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026.",
+      "historisch": [
+        "LWI40008645"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40008653",
+      "hash": "sha256:45f9d08966be520594224b191472bd173b8e97a1b284ce858b275cb695ea923f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Bewirtschafter.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40009791",
+      "hash": "sha256:80dd05035a9be1425d8beccc8605ec7f55951a3d2a5cdaa58d0457a95e8511e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Bewirtschafter.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026.",
+      "historisch": [
+        "LWI40008654"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40008655",
+      "hash": "sha256:f82ecbc4c991578c380a1d98d1da532fe4e38617272d9438646e96c69286a7f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Bewirtschafter.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40008668",
+      "hash": "sha256:440e3c97a6f1d1089e23e256b82c26030dc7c994a911f0673450a1d64267ecf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Uebergang.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LWI40008698",
+      "hash": "sha256:3d38bc098b3b6d04515f80197a7ccb3c186358bc64dd2b233edf79072d339e17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Uebergang.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LWI40015045",
+      "hash": "sha256:c2497c6aa9e972d6bfde843cb5fc3843e01a852506149aa90abb091873d1c5c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Uebergang.lean"
+      ],
+      "notiz": "Vertiefung Fischereirecht und Revierbildung, gelesen am 27. 12. 2026."
     }
   ]
 }

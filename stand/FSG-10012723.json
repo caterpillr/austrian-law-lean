@@ -31,6 +31,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/FSG/Vorgezogen19.lean",
         "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
@@ -44,8 +45,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Lastwagen20.lean",
         "AustrianLawLean/FSG/Mindestalter.lean",
         "AustrianLawLean/StVO/Alkohol.lean"
+      ],
+      "historisch": [
+        "NOR40172247"
       ]
     },
     {
@@ -202,6 +207,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/AuslaendischerFuehrerschein23.lean",
         "AustrianLawLean/FSG/Geltung1.lean",
         "AustrianLawLean/FSG/Klassen.lean"
       ]
@@ -472,7 +478,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/FSG/Mindestalter6.lean"
+        "AustrianLawLean/FSG/Mindestalter6.lean",
+        "AustrianLawLean/FSG/Moped18.lean"
       ]
     },
     {
@@ -485,7 +492,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/FSG/Mindestalter6.lean"
+        "AustrianLawLean/FSG/Mindestalter6.lean",
+        "AustrianLawLean/FSG/Motorrad18a.lean"
       ]
     },
     {
@@ -587,7 +595,71 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/FSG/Duplikat15.lean"
+        "AustrianLawLean/FSG/Duplikat15.lean",
+        "AustrianLawLean/FSG/Gueltigkeit17a.lean"
+      ],
+      "historisch": [
+        "NOR40172246",
+        "NOR40277344"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40277411",
+      "hash": "sha256:7ef66bdc387d359eae426d9d1f50694aa52187d6d4b236f3bf5a22bc3b96455d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/AuslaendischerFuehrerschein23.lean",
+        "AustrianLawLean/FSG/Umschreibung23.lean"
+      ],
+      "historisch": [
+        "NOR40277348"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40277347",
+      "hash": "sha256:0e3a2cc86269e4336a7acc57b33ec0ef0c3e33471bfa73a7d4d743a518a2c5ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Heer22.lean"
+      ],
+      "historisch": [
+        "NOR40172248"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40277406",
+      "hash": "sha256:4cc58052b8e7f8808385faed26be5335fc2cd9a618a884fc2ee478e84be19f34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Registerloeschung17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40185002",
+      "hash": "sha256:c39ccb94c4ad35e293af1f592991fa4e45954b54b712773e8805ca4f6d0ebe1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Gueltigkeit17a.lean"
       ]
     }
   ],
@@ -699,6 +771,40 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/AuslaendischerFuehrerschein23.lean",
+        "AustrianLawLean/FSG/Umschreibung23.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG §23",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/FSG/AuslaendischerFuehrerschein23.lean",
+        "AustrianLawLean/FSG/Umschreibung23.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG §20",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/FSG/Lastwagen20.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG §17a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Gueltigkeit17a.lean"
       ]
     }
   ]

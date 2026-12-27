@@ -899,6 +899,7 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
 import AustrianLawLean.BgldGO.Kontrolle
@@ -959,6 +960,7 @@ import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.BMSVG.AlteAbfertigung46
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.BesondereBeitraege7
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
@@ -2083,6 +2085,7 @@ import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.FlurTeilungKtn
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
@@ -2096,6 +2099,7 @@ import AustrianLawLean.Fragen.Freiwilligenorganisation
 import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
+import AustrianLawLean.Fragen.FuehrerscheinAusland
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinMachen
 import AustrianLawLean.Fragen.FuehrerscheinVerloren
@@ -2107,6 +2111,7 @@ import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
+import AustrianLawLean.Fragen.GemeindeAufsicht
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
@@ -2576,6 +2581,7 @@ import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
@@ -2614,6 +2620,8 @@ import AustrianLawLean.FreiwG.Traeger
 import AustrianLawLean.FSchStG.Steuer
 import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Antrag5
+import AustrianLawLean.FSG.AuslaendischerFuehrerschein23
+import AustrianLawLean.FSG.DiagrammAuslandsfuehrerschein
 import AustrianLawLean.FSG.DiagrammBefristung
 import AustrianLawLean.FSG.DiagrammProbezeit
 import AustrianLawLean.FSG.DigitalerFuehrerschein15a
@@ -2626,17 +2634,25 @@ import AustrianLawLean.FSG.Fuehrerschein13
 import AustrianLawLean.FSG.Fuehrerscheinregister16
 import AustrianLawLean.FSG.Geltung1
 import AustrianLawLean.FSG.Gesundheit8
+import AustrianLawLean.FSG.Gueltigkeit17a
 import AustrianLawLean.FSG.Gutachten
+import AustrianLawLean.FSG.Heer22
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.KlassenAllaussagen
+import AustrianLawLean.FSG.Lastwagen20
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Mindestalter6
+import AustrianLawLean.FSG.Moped18
+import AustrianLawLean.FSG.Motorrad18a
 import AustrianLawLean.FSG.Probezeit4
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
+import AustrianLawLean.FSG.Registerloeschung17
 import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.FSG.Umschreibung23
+import AustrianLawLean.FSG.Vorgezogen19
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSG.Zuverlaessigkeit7
@@ -2723,6 +2739,7 @@ import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Haushalt
+import AustrianLawLean.GemeindeOrdnung.Provisorium
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 import AustrianLawLean.GemeindeOrdnung.Vergleich
 import AustrianLawLean.GemeindeWahl.Gemeinsam
@@ -3394,6 +3411,7 @@ import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.KFG.Fristenhemmung
 import AustrianLawLean.KFG.InsAusland
 import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Kennzeichentafeln
@@ -3556,6 +3574,9 @@ import AustrianLawLean.KtnCPG.Verfahren
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
+import AustrianLawLean.KtnFLG.Agrargemeinschaft
+import AustrianLawLean.KtnFLG.Regelung
+import AustrianLawLean.KtnFLG.Teilung
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.KtnFLG.Wirkungen
 import AustrianLawLean.KtnFwG.Dienstpflicht
@@ -3926,6 +3947,7 @@ import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
 import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
+import AustrianLawLean.NOeGO.Aufsicht
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Haushalt
 import AustrianLawLean.NOeGO.Sitzung
@@ -4042,6 +4064,7 @@ import AustrianLawLean.OoeFLG.Wirkungen
 import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
+import AustrianLawLean.OoeGO.Aufsicht
 import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
@@ -4716,6 +4739,7 @@ import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkFwG.Mitglieder
 import AustrianLawLean.StmkFwG.Pflichten
+import AustrianLawLean.StmkGO.Aufsicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGO.Haushalt
 import AustrianLawLean.StmkGO.Kontrolle
@@ -6013,11 +6037,15 @@ import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Ausschuss
 import AustrianLawLean.WrFischG.Befugnisse
+import AustrianLawLean.WrFischG.Bewirtschafter
 import AustrianLawLean.WrFischG.Fangregeln
+import AustrianLawLean.WrFischG.Fischereirecht
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFischG.Lizenz
 import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Pacht
+import AustrianLawLean.WrFischG.Revierbildung
+import AustrianLawLean.WrFischG.Uebergang
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Abaenderung21a

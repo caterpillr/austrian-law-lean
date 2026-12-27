@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Mit ausländischem Kennzeichen in Österreich fahren (§§ 62, 79, 82, 83, 85, 86 KFG)
@@ -12,6 +13,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Gegenbeweis:** Wer in Österreich wohnt, kann nachweisen, dass das Auto seinen Standort in Wahrheit im Ausland hat. Das gelingt, wenn es ganz überwiegend nicht in Österreich verwendet wird.
 * **Ukrainische Kennzeichen:** Die Ausnahme von der Jahresfrist ist am 30. Juli 2026 weggefallen. Für Autos, die schon da waren, gelten Übergangsfristen bis 30. Mai 2027 oder 30. Juli 2027 (§ 132 Abs 38).
 * **Zeichen am Heck:** EU-Kennzeichen mit Länderbuchstaben genügen. Andere brauchen zusätzlich das Unterscheidungszeichen, etwa „CH“.
+* **Seit wann:** § 82 gilt in dieser Fassung seit 24. April 2026, § 79 seit 30. Juli 2026, § 62 seit 23. Dezember 2023, § 83 seit 7. März 2019, § 86 seit 7. November 2013 und § 85 seit 19. August 2009. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -35,6 +37,7 @@ Ausschussbericht 581 der Beilagen XXVIII. GP, S. 11 und 12, zu §§ 79 und 132 A
 * **Ukrainische Kennzeichen, 30. Mai oder 30. Juli 2027:** Ob Geflüchtete in Österreich schon ihren Hauptwohnsitz haben, ist eine Frage des Einzelfalls. Wer sicher gehen will, lässt das Auto bis 30. Mai 2027 zu.
 * **Weiterer Monat für ukrainische Kennzeichen:** Ob nach den zehn Monaten noch ein Monat dazukommen kann, sagt § 132 Abs 38 nicht. Das Modell sagt `offen`.
 * **Zwei Monate:** Das Modell zählt den weiteren Monat ab der Einbringung als zweiten Monat. Bei Fristen vom Monatsletzten kann das um Tage abweichen.
+* **Frühjahr 2020:** Fristen, die damals liefen, können gehemmt gewesen sein (§ 132a, `KFG.Fristenhemmung`). Das Ergebnis ist dann `offen` statt `nein`.
 * **Zuzug:** Wer nach Österreich zieht und das Auto schon länger im Land hatte, kann den Monat schon verbraucht haben. Das Gesetz nimmt den Zuzug nicht aus; das Modell rechnet nach dem Wortlaut.
 
 ## Nicht modelliert
@@ -115,20 +118,21 @@ def monatsende (a : Auto) : Datum := if zehnMonate a then ukraineStichtag.plusMo
     * @key 10011384/p82/abs8/satz5 -/
 def beiStandortHier (a : Auto) (glaubhaft : Bool) (heute : Datum) : Wertung :=
   if Datum.le heute (monatsende a) then .ja
-  else if !glaubhaft then .nein
-  else if zehnMonate a then (if Datum.le heute (ukraineStichtag.plusMonate 11) then .offen else .nein)
-  else if Datum.le heute (a.ersteEinbringung.plusMonate 2) then .ja else .nein
+  else if zehnMonate a then (if glaubhaft && Datum.le heute (ukraineStichtag.plusMonate 11) then .offen else .nein)
+  else
+    let ende := a.ersteEinbringung.plusMonate (if glaubhaft then 2 else 1)
+    Fristenhemmung.mitHemmung a.ersteEinbringung ende heute (Wertung.ofBool (Datum.le heute ende))
 
 /-- § 82 Abs 8 Satz 4 und 6: Sind Zulassungsschein und Kennzeichentafeln am Tag `heute` abzuliefern, wenn der Standort in Österreich liegt und das Auto hier nicht zugelassen ist?
     * @key 10011384/p82/abs8/satz4
     * @key 10011384/p82/abs8/satz6 -/
 def abliefern (a : Auto) (glaubhaft : Bool) (heute : Datum) : Wertung := (beiStandortHier a glaubhaft heute).nicht
 
-/-- §§ 79 und 82 Abs 8: Darf das Auto am Tag `heute` in Österreich noch fahren? `none`: vor der letzten Einreise, vor dem 24. April 2014 (andere Regel für die Ausreise) oder bei ukrainischen Kennzeichen vor dem 30. Juli 2026 (damals ohne Jahresfrist). -/
+/-- §§ 79 und 82 Abs 8: Ist die Frist für das Fahren mit dem ausländischen Kennzeichen am Tag `heute` noch offen? Versicherung, Papiere und Pickerl prüft die Funktion nicht. `none`: vor der letzten Einreise, vor dem 24. April 2014 (andere Regel für die Ausreise) oder bei ukrainischen Kennzeichen vor dem 30. Juli 2026 (damals ohne Jahresfrist). -/
 def darfFahren (v : Verwender) (gegenbeweis : Wertung) (a : Auto) (glaubhaft : Bool) (heute : Datum) : Option Wertung :=
   if Datum.lt heute a.letzteEinbringung || Datum.lt heute ⟨2014, 4, 24⟩ || (a.ukraineSchutz && Datum.lt heute ukraineStichtag) then none else
   let hier := beiStandortHier a glaubhaft heute
-  let dort := Wertung.ofBool (Datum.le heute (jahresende a))
+  let dort := Fristenhemmung.mitHemmung a.letzteEinbringung (jahresende a) heute (Wertung.ofBool (Datum.le heute (jahresende a)))
   some <| match standortHier v gegenbeweis with
     | .ja => hier
     | .nein => dort
@@ -138,9 +142,9 @@ def darfFahren (v : Verwender) (gegenbeweis : Wertung) (a : Auto) (glaubhaft : B
     * @key 10011384/p82/abs8/satz7 -/
 def entschaedigungFuerAblieferung : Bool := false
 
-/-- § 82 Abs 9: Meldet die Polizei den Fall der Finanz? Dort geht es dann um Normverbrauchsabgabe und Steuer.
+/-- § 82 Abs 9: Muss die Polizei das Auto der Finanz melden, wenn sie es am Tag `heute` hier fahrend antrifft und der Standort in Österreich liegt? Dort geht es dann um Normverbrauchsabgabe und Steuer. Gemeldet wird eine Übertretung des Abs 8.
     * @key 10011384/p82/abs9/satz1 -/
-def meldungAnFinanz (uebertretungFestgestellt : Bool) : Bool := uebertretungFestgestellt
+def meldungAnFinanz (a : Auto) (glaubhaft : Bool) (heute : Datum) : Wertung := abliefern a glaubhaft heute
 
 /-! ### Zulassung, Papiere und Zeichen (§ 82 Abs 1 bis 4a) -/
 
@@ -184,12 +188,12 @@ def fremdesZeichenErlaubt : Bool := false
     * @key 10011384/p82/abs4a -/
 def wieGrueneTafel (erkennbar nachweis : Bool) : Bool := erkennbar && nachweis
 
-/-- § 82 Abs 6, § 85 Abs 1: Darf ein ausländisches Moped fahren, das im Heimatstaat nicht zugelassen werden muss? Nur bis 50 cm³. Das Unterscheidungszeichen braucht es auch.
+/-- § 82 Abs 6, § 85 Abs 1: Hält ein ausländisches Moped, das im Heimatstaat nicht zugelassen werden muss, die Grenze von 50 cm³ ein? Unterscheidungszeichen und Versicherung braucht es auch, die Funktion prüft sie nicht.
     * @key 10011384/p82/abs6
     * @key 10011384/p85/abs1 -/
 def mopedOhneZulassung (hubraumCm3 : Nat) : Bool := decide (hubraumCm3 ≤ 50)
 
-/-- § 83 Satz 1: Darf ein österreichisches Auto einen ausländischen Anhänger ziehen? Nur mit der roten Tafel, die das ausländische Kennzeichen verdeckt.
+/-- § 83 Satz 1: Ist ein ausländischer Anhänger an einem österreichischen Auto richtig gekennzeichnet? Nur mit der roten Tafel, die das ausländische Kennzeichen verdeckt.
     * @key 10011384/p83/t1/satz1 -/
 def auslaendischerAnhaenger (roteTafel verdecktAuslaendisches : Bool) : Bool := roteTafel && verdecktAuslaendisches
 
@@ -204,7 +208,7 @@ inductive Deckung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 62 Abs 1: Darf das Fahrzeug mit dieser Deckung auf die öffentliche Straße? Das gilt auch für Mopeds ohne Kennzeichen.
+/-- § 62 Abs 1: Reicht diese Deckung für die Fahrt auf der öffentlichen Straße? Das gilt auch für Mopeds ohne Kennzeichen.
     * @key 10011384/p62/abs1/satz1
     * @key 10011384/p62/abs1/satz2 -/
 def gedeckt (d : Deckung) : Bool := d != .keine
@@ -254,6 +258,11 @@ theorem auslandsauto_gegenbeweis :
     darfFahren .wohntHier .ja auto false ⟨2027, 6, 1⟩ = some .ja ∧ darfFahren .wohntHier .offen auto false ⟨2027, 6, 1⟩ = some .offen ∧ darfFahren .wohntHier .offen auto false ⟨2027, 4, 1⟩ = some .ja ∧
     darfFahren .wohntHier .offen auto false ⟨2028, 6, 1⟩ = some .nein ∧ darfFahren .nurBetriebsstaette .nein auto false ⟨2027, 6, 1⟩ = some .offen := by decide +kernel
 
+/-- **Frühjahr 2020:** Lief der Monat Ende März 2020 ab, ist offen, ob er gehemmt war. Lief er im Februar ab, nicht. Für das Jahr gilt dasselbe. -/
+theorem auslandsauto_2020_offen :
+    beiStandortHier ⟨false, ⟨2020, 2, 25⟩, ⟨2020, 2, 25⟩⟩ false ⟨2020, 4, 15⟩ = .offen ∧ beiStandortHier ⟨false, ⟨2020, 1, 25⟩, ⟨2020, 1, 25⟩⟩ false ⟨2020, 4, 15⟩ = .nein ∧ beiStandortHier ⟨false, ⟨2020, 1, 25⟩, ⟨2020, 1, 25⟩⟩ true ⟨2020, 4, 15⟩ = .offen ∧
+    darfFahren .wohntImAusland .nein ⟨false, ⟨2019, 4, 1⟩, ⟨2019, 4, 1⟩⟩ false ⟨2020, 4, 15⟩ = some .offen ∧ darfFahren .wohntImAusland .nein ⟨false, ⟨2019, 3, 1⟩, ⟨2019, 3, 1⟩⟩ false ⟨2020, 4, 15⟩ = some .nein := by decide +kernel
+
 /-- Ein Auto mit ukrainischem Kennzeichen, das seit 2022 in Österreich ist. -/
 def ukrainischesAuto : Auto := ⟨true, ⟨2022, 4, 1⟩, ⟨2022, 4, 1⟩⟩
 
@@ -270,7 +279,7 @@ theorem ukraine_neu_eingebracht :
 
 /-- **Folgen:** Nach dem Monat sind Tafeln und Schein ohne Entschädigung abzuliefern, und die Finanz erfährt davon. -/
 theorem auslandsauto_folgen :
-    abliefern auto false ⟨2027, 4, 10⟩ = .nein ∧ abliefern auto false ⟨2027, 4, 11⟩ = .ja ∧ abliefern auto true ⟨2027, 4, 11⟩ = .nein ∧ abliefern auto true ⟨2027, 5, 11⟩ = .ja ∧ entschaedigungFuerAblieferung = false ∧ meldungAnFinanz true = true ∧ meldungAnFinanz false = false := by decide +kernel
+    abliefern auto false ⟨2027, 4, 10⟩ = .nein ∧ abliefern auto false ⟨2027, 4, 11⟩ = .ja ∧ abliefern auto true ⟨2027, 4, 11⟩ = .nein ∧ abliefern auto true ⟨2027, 5, 11⟩ = .ja ∧ entschaedigungFuerAblieferung = false ∧ meldungAnFinanz auto false ⟨2027, 4, 11⟩ = .ja ∧ meldungAnFinanz auto false ⟨2027, 4, 10⟩ = .nein := by decide +kernel
 
 /-- **Zulassung im Ausland:** Ein gültiges ausländisches Probe- oder Zollkennzeichen reicht. Aus einem Staat ohne Abkommen sind nur drei Tage nach dem Tag der Einreise erlaubt. -/
 theorem auslaendische_zulassung (e h : Datum) :

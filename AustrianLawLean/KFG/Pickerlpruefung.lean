@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Pickerl: Welche Fahrzeuge, was mitbringen, Weiterfahren mit Mängeln (§ 57a KFG)
@@ -11,6 +12,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Gefahr im Verzug:** Hier gibt es die zwei Monate nicht. Die Erlaubnis nennt nur schwere Mängel.
 * **Pickerl unlesbar oder weg:** Ein Ersatz geht ohne neue Prüfung, solange die nächste noch nicht fällig ist.
 * **Nur im Auto liegen haben** genügt nicht. Das Pickerl muss angebracht sein.
+* **Seit wann:** § 57a gilt in dieser Fassung seit 30. Juli 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -24,7 +26,8 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §57a` mit Abs 1, 4, 5 und 5a beim 
 ## Zweifel
 
 * **Zwei Monate und Nachfrist:** Das Gesetz lässt das Fahren nicht über die „auf der bisherigen Plakette angegebenen Frist“ hinaus zu. Ob die vier Monate Nachfrist, die bis 18. Mai 2027 für viele Fahrzeuge gelten, dazugehören, ist nicht entschieden. Das Modell sagt für diese Zeit `offen`.
-* **Gefahr im Verzug:** Das KFG sagt nicht ausdrücklich, dass ein solches Auto stehen bleiben muss. Nach § 10 Abs 2 Z 4 der Prüf- und Begutachtungsstellenverordnung ist der Mangel umgehend zu beheben. Das Modell verneint das Weiterfahren, weil § 57a Abs 5a nur schwere Mängel nennt.
+* **Gefahr im Verzug:** Das KFG sagt nicht ausdrücklich, dass ein solches Auto stehen bleiben muss. Nach § 10 Abs 2 Z 4 der Prüf- und Begutachtungsstellenverordnung ist der Mangel umgehend zu beheben. Das Modell verneint das Weiterfahren, weil § 57a Abs 5a nur schwere Mängel nennt und § 102 Abs 1 vom Lenker ein Fahrzeug verlangt, das den Vorschriften entspricht.
+* **Frühjahr 2020:** Fristen, die damals liefen, können gehemmt gewesen sein (§ 132a, `KFG.Fristenhemmung`). Das Ergebnis ist dann `offen` statt `nein`.
 * **Leichte Mängel** kommen nur in dieser Verordnung vor (§ 10 Abs 2 Z 2). Mit ihnen gibt es das Pickerl.
 
 ## Nicht modelliert
@@ -143,18 +146,17 @@ def pickerl (f : Fahrzeug) : Ergebnis → Bool
   | .schwererMangel | .gefahrImVerzug => false
   | .nichtVorschriftsmaessig => !auchVorschriften f
 
-/-- § 57a Abs 5a Satz 2 und 3: Darf das Fahrzeug nach einer Prüfung ohne Pickerl am Tag `heute` noch fahren? `altBis`: letzter Tag des Monats, der auf dem alten Pickerl gelocht ist. `nachfristBis`: letzter Tag einer Nachfrist, sonst gleich `altBis`.
+/-- § 57a Abs 5a Satz 2 und 3: Darf das Fahrzeug nach einer Prüfung ohne Pickerl am Tag `heute` noch fahren? `altBis`: letzter Tag des Monats, der auf dem alten Pickerl gelocht ist. `nachfristBis`: letzter Tag einer Nachfrist, sonst gleich `altBis`. Zu den anderen Ergebnissen sagt Abs 5a nichts (`offen`).
     * @key 10011384/p57a/abs5a/satz2
     * @key 10011384/p57a/abs5a/satz3 -/
 def weiterfahren (e : Ergebnis) (pruefung altBis nachfristBis heute : Datum) : Option Wertung :=
   if Datum.lt heute pruefung then none else some <| match e with
     | .schwererMangel =>
-      if !Datum.le heute (pruefung.plusMonate 2) then .nein
+      Fristenhemmung.mitHemmung pruefung (pruefung.plusMonate 2) heute (if !Datum.le heute (pruefung.plusMonate 2) then .nein
       else if Datum.le heute altBis then .ja
-      else if Datum.le heute nachfristBis then .offen else .nein
+      else if Datum.le heute nachfristBis then .offen else .nein)
     | .gefahrImVerzug => .nein
-    | .entspricht => .ja
-    | .nichtVorschriftsmaessig => .offen
+    | .entspricht | .nichtVorschriftsmaessig => .offen
 
 /-! ### Pickerl ohne Prüfung (§ 57a Abs 5 Satz 4, Abs 6, 7d und 9) -/
 
@@ -197,10 +199,16 @@ theorem weiterfahren_altes_pickerl :
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 4, 1⟩ = some .offen ∧
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 5, 11⟩ = some .nein ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
 
-/-- **Nie länger als das Pickerl:** Mit einem schweren Mangel ist nach Ablauf von Lochung und Nachfrist kein Tag mehr sicher oder möglich, egal wann geprüft wurde. -/
-theorem weiterfahren_nie_laenger_als_pickerl (p a n h : Datum) (hp : Datum.lt h p = false) (ha : Datum.le h a = false) (hn : Datum.le h n = false) :
+/-- **Nie länger als das Pickerl:** Mit einem schweren Mangel ist nach Ablauf von Lochung und Nachfrist kein Tag mehr sicher oder möglich, egal wann geprüft wurde (außer im Jahr 2020, siehe Zweifel). -/
+theorem weiterfahren_nie_laenger_als_pickerl (p a n h : Datum) (hp : Datum.lt h p = false) (ha : Datum.le h a = false) (hn : Datum.le h n = false)
+    (h2020 : Fristenhemmung.vielleichtGehemmt p (p.plusMonate 2) h = false) :
     weiterfahren .schwererMangel p a n h = some .nein := by
-  simp [weiterfahren, hp, ha, hn]
+  simp [weiterfahren, hp, ha, hn, Fristenhemmung.mitHemmung, h2020]
+
+/-- **Andere Ergebnisse und 2020:** Zu einem Fahrzeug in Ordnung oder ohne passende Genehmigung sagt Abs 5a nichts. Eine Frist, die im April 2020 endete, kann gehemmt gewesen sein. -/
+theorem weiterfahren_offen :
+    weiterfahren .entspricht ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 11⟩ = some .offen ∧ weiterfahren .nichtVorschriftsmaessig ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 11⟩ = some .offen ∧
+    weiterfahren .schwererMangel ⟨2020, 2, 10⟩ ⟨2020, 6, 30⟩ ⟨2020, 6, 30⟩ ⟨2020, 4, 11⟩ = some .offen ∧ weiterfahren .schwererMangel ⟨2020, 1, 10⟩ ⟨2020, 6, 30⟩ ⟨2020, 6, 30⟩ ⟨2020, 4, 11⟩ = some .nein := by decide +kernel
 
 /-- **Gefahr im Verzug:** keine zwei Monate, kein Pickerl. -/
 theorem weiterfahren_gefahr_im_verzug (f : Fahrzeug) (p a n h : Datum) (hp : Datum.lt h p = false) :

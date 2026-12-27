@@ -1,5 +1,6 @@
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Versicherungsbestätigung und Anzeige des Versicherers (§ 61 KFG)
@@ -10,6 +11,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Prämie nicht gezahlt:** Der Versicherer kann das melden. Dann droht die Aufhebung der Zulassung. Für ein Unfallopfer besteht der Schutz trotzdem weiter.
 * **Vertrag beendet:** Der Versicherer muss es melden. Erst ab der Meldung laufen die drei Monate, in denen er einem Unfallopfer noch haftet.
 * **Danach** können Zulassungsschein und Kennzeichentafeln bei Gefahr im Verzug sofort abgenommen werden.
+* **Seit wann:** § 61 gilt in dieser Fassung seit 1. April 2017. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -23,6 +25,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §61 Abs3` und `§61 Abs4` beim VwG
 ## Zweifel
 
 * **Fünf Tage:** Ob sich die Frist verlängert, wenn der letzte Tag ein Sonntag ist, sagt § 61 nicht. Das Modell rechnet ohne Verlängerung.
+* **Frühjahr 2020:** Fristen, die damals liefen, können gehemmt gewesen sein (§ 132a, `KFG.Fristenhemmung`). Das Ergebnis ist dann `offen` statt `nein`.
 * **Nur „kann“:** Bei Prämienverzug muss der Versicherer nicht melden. Ob er es tut, ist offen.
 
 ## Nicht modelliert
@@ -54,8 +57,9 @@ def bestaetigungBis (uebernahme : Datum) : Datum := uebernahme.plusTage 5
 /-- § 61 Abs 1a Satz 2 und 3: Wird die Bestätigung am Tag `heute` noch berücksichtigt? Das Jahr läuft ab dem Gültigkeitsbeginn, bei einem Beginn vor der Ausstellung ab der Ausstellung.
     * @key 10011384/p61/abs1a/s1/satz1
     * @key 10011384/p61/abs1a/s1/satz2 -/
-def bestaetigungVerwendbar (gueltigAb ausgestellt heute : Datum) : Bool :=
-  Datum.le gueltigAb heute && Datum.le ausgestellt heute && Datum.le heute ((if Datum.lt gueltigAb ausgestellt then ausgestellt else gueltigAb).plusJahre 1)
+def bestaetigungVerwendbar (gueltigAb ausgestellt heute : Datum) : Wertung :=
+  let beginn := if Datum.lt gueltigAb ausgestellt then ausgestellt else gueltigAb
+  if Datum.lt heute beginn then .nein else Fristenhemmung.mitHemmung beginn (beginn.plusJahre 1) heute (Wertung.ofBool (Datum.le heute (beginn.plusJahre 1)))
 
 /-- Vorgänge bei der Zulassung. -/
 inductive Vorgang where
@@ -127,8 +131,9 @@ theorem versicherungsbestaetigung_fuenf_tage : bestaetigungBis ⟨2027, 3, 1⟩ 
 
 /-- **Ein Jahr:** Eine ab 1. März 2027 gültige Bestätigung reicht bis 1. März 2028. Gilt sie rückwirkend, zählt das Jahr ab der Ausstellung. -/
 theorem versicherungsbestaetigung_ein_jahr :
-    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 1⟩ = true ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 2⟩ = false ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 2, 28⟩ = false ∧
-    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = true ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = false ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = false := by decide +kernel
+    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 1⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 2⟩ = .nein ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 2, 28⟩ = .nein ∧
+    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = .nein ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .nein ∧
+    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 3, 1⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧ bestaetigungVerwendbar ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ ⟨2020, 4, 2⟩ = .offen := by decide +kernel
 
 /-- **Melden:** Das Vertragsende muss der Versicherer melden, den Prämienverzug kann er melden. -/
 theorem versicherer_melden :

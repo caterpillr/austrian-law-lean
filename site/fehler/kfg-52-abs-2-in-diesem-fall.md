@@ -17,7 +17,11 @@ kurz: Wer hinterlegte Kennzeichen abholt, bräuchte nach dem Wortlaut gerade dan
 
 ## Die Fassung davor
 
-Am 1. Jänner 2016 hieß es noch, Schein und Tafeln dürften „erst wieder ausgefolgt werden, wenn eine Versicherungsbestätigung gemäß § 61 Abs. 1 vorgelegt wurde“. Damals war sie also immer nötig. Die neue Fassung unterscheidet nach dem Widerruf. Das ergibt nur Sinn, wenn die neue Bestätigung nach einem Widerruf nötig ist.
+Am 1. Jänner 2016 hieß es noch, Schein und Tafeln dürften „erst wieder ausgefolgt werden, wenn eine Versicherungsbestätigung gemäß § 61 Abs. 1 vorgelegt wurde“. Damals war sie also immer nötig. Seit 1. April 2017 unterscheidet die neue Fassung (BGBl. I Nr. 40/2016) nach dem Widerruf. Das ergibt nur Sinn, wenn die neue Bestätigung nach einem Widerruf nötig ist.
+
+## Materialien
+
+Regierungsvorlage 1054 der Beilagen, XXV. GP, zu Z 43 (§ 52 Abs 2): »Durch die künftige Ersichtlichmachung in der Deckungsevidenz, dass Versicherungsschutz gegeben ist, kann auf die Vorlage einer Versicherungsbestätigung vor Wiederausfolgung der Kennzeichentafeln verzichtet werden.« Besteht der Schutz, soll also gerade keine neue Bestätigung nötig sein. Zum Satz „In diesem Fall“ sagen die Materialien nichts.
 
 ## Rechtsprechung
 

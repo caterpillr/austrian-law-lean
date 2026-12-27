@@ -10,6 +10,7 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 
 ## Was Sie wissen sollten
 
+* **Alt trotz Beginn nach 2002:** Nach einer Wiedereinstellungszusage, beim Wechsel im Konzern, bei manchen Kollektivverträgen und bei Parlamentsmitarbeit kann die alte Abfertigung weitergelten, außer man hat den Übertritt vereinbart. Die Voraussetzungen stehen im [Modell zu § 46](AustrianLawLean/BMSVG/AlteAbfertigung46.lean).
 * **Selbst gekündigt heißt nicht verloren.** Das Geld bleibt in der Kasse. Sie können später darüber verfügen, wenn bei einem folgenden Job ein Anspruch besteht.
 * **Alte Ansprüche:** Wer in die neue Abfertigung gewechselt ist und die alten Ansprüche nicht mitgenommen hat, kann daneben weiter nach den alten Regeln etwas vom Arbeitgeber bekommen. Der Baum rechnet das nicht.
 * **Die 36 Monate** zählen über alle Arbeitgeber zusammen. Monate aus Jobs, die noch laufen, zählen nicht.

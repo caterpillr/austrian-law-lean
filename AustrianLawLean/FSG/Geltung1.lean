@@ -60,7 +60,7 @@ Zu § 1 Abs 1a, Abs 3 (Feuerwehr) und Abs 4 wurde im Paket 1 keine Entscheidung 
 
 ## Nicht modelliert
 
-* Der Feuerwehrführerschein (§ 32a), die Regeln der EWR-Staaten und Drittstaatsführerscheine (§ 23, spätere Pakete).
+* Der Feuerwehrführerschein (§ 32a), die Regeln der EWR-Staaten; Führerscheine aus Nicht-EWR-Staaten stehen in `FSG/AuslaendischerFuehrerschein23`, die Fünfjahresgrenze für ausländische C und D in `FSG/Lastwagen20`.
 * Die Bestimmungen, die trotz Ausnahme gelten (§§ 22, 37, 37a, 38), selbst.
 
 Keine Rechtsauskunft. Siehe README.
@@ -305,7 +305,7 @@ def alterEwr (k : Klasse) (alter : Nat) (ausnahmen : Option Mindestalter.Ausnahm
       else if Mindestalter.alterGenuegt (Klassen.zuAlterklasse k) alter ⟨true, true, true, true⟩ then .offen
       else .nein
 
-/-- § 1 Abs 4 Satz 1 bis 3 und 5: Darf mit einer im EWR-Staat erteilten gültigen Berechtigung gelenkt werden? Nur ab dem Mindestalter. Für Nicht-EWR-Berechtigungen gilt § 23 (Paket 4): `offen`.
+/-- § 1 Abs 4 Satz 1 bis 3 und 5: Darf mit einer im EWR-Staat erteilten gültigen Berechtigung gelenkt werden? Nur ab dem Mindestalter. Für Nicht-EWR-Berechtigungen gilt § 23 (`FSG/AuslaendischerFuehrerschein23`): `offen`.
     Vor dem 1. März 2017 `offen`.
     * @key 10012723/p1/abs4/satz1
     * @key 10012723/p1/abs4/satz5 -/

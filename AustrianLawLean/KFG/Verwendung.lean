@@ -65,8 +65,8 @@ def verwendung (_ : Nutzung) : Ort → Wertung
 /-- Zulassung des Fahrzeugs. -/
 inductive Status where
   | zugelassen
-  /-- Bewilligte Probe- oder Überstellungsfahrt. -/
-  | probeOderUeberstellung
+  /-- Bewilligte Probe- oder Überstellungsfahrt. `autoZugelassen`: Das Fahrzeug selbst ist zugelassen, etwa ein Kundenauto der Werkstatt oder ein Auto mit gestohlenen Tafeln. -/
+  | probeOderUeberstellung (autoZugelassen : Bool)
   /-- Ausländisches Kennzeichen oder nicht zugelassener Anhänger mit eigenen Regeln (§§ 82, 83, 104 Abs 7). -/
   | sonderregel
   | keine
@@ -79,17 +79,24 @@ structure Fahrzeug where
   status : Status
   kennzeichen : Bool
   auflagenErfuellt : Bool
-  /-- Haftpflichtversicherung oder Haftung nach § 62. -/
+  /-- Die vorgeschriebene Haftpflichtversicherung oder Haftung nach § 62 besteht, oder keine ist vorgeschrieben (§ 59 Abs 2). -/
   versichert : Bool
-  /-- Zugelassenes Fahrzeug, das ein Pickerl braucht. -/
+  /-- Das Fahrzeug unterliegt der Begutachtung nach § 57a und fällt nicht unter dessen Abs 1b. -/
   pickerlpflichtig : Bool
-  pickerlGueltig : Bool
+  /-- Ein gültiges Pickerl ist am Fahrzeug angebracht. -/
+  pickerlAngebracht : Bool
   deriving DecidableEq, Repr
 
-/-- Sind lit b bis e erfüllt? -/
-def uebrigesErfuellt (f : Fahrzeug) : Bool := f.kennzeichen && f.auflagenErfuellt && f.versichert && (!f.pickerlpflichtig || f.status != .zugelassen || f.pickerlGueltig)
+/-- Ist das Fahrzeug selbst zugelassen? Davon hängt das Pickerl ab, nicht von der Art der Fahrt (lit e). -/
+def selbstZugelassen : Status → Bool
+  | .zugelassen | .probeOderUeberstellung true => true
+  | _ => false
 
-/-- § 36: Darf das Fahrzeug auf einer öffentlichen Straße verwendet werden?
+/-- Sind lit b bis e erfüllt? -/
+def uebrigesErfuellt (f : Fahrzeug) : Bool :=
+  f.kennzeichen && f.auflagenErfuellt && f.versichert && (!f.pickerlpflichtig || !selbstZugelassen f.status || f.pickerlAngebracht)
+
+/-- § 36: Darf das Fahrzeug auf einer öffentlichen Straße verwendet werden? Für Anhänger am Moped gilt § 36 nicht; daraus folgt keine Erlaubnis, daher `offen`.
     * @key 10011384/p36/t1/satz1
     * @key 10011384/p36/lita
     * @key 10011384/p36/litb
@@ -97,7 +104,7 @@ def uebrigesErfuellt (f : Fahrzeug) : Bool := f.kennzeichen && f.auflagenErfuell
     * @key 10011384/p36/litd
     * @key 10011384/p36/lite -/
 def aufDieStrasse (f : Fahrzeug) : Wertung :=
-  if f.mopedanhaenger then .ja else match f.status with
+  if f.mopedanhaenger then .offen else match f.status with
     | .sonderregel => .offen
     | .keine => .nein
     | _ => if uebrigesErfuellt f then .ja else .nein
@@ -110,12 +117,12 @@ def erlaubt (n : Nutzung) (o : Ort) (f : Fahrzeug) : Wertung := (verwendung n o)
 /-- § 38 Abs 1: Kann vorübergehend zugelassen werden? `imInland`: Hauptwohnsitz, Hauptniederlassung oder Sitz in Österreich; `nachweise`: Unterlagen nach § 37 Abs 2 erbracht.
     * @key 10011384/p38/abs1 -/
 def voruebergehendZulassen (imInland nachweise : Bool) (von bis : Datum) : Wertung :=
-  if imInland || !nachweise then .nein
+  if imInland || !nachweise || Datum.lt bis von then .nein
   else if Datum.lt bis (von.plusJahre 1) then .ja else if bis = von.plusJahre 1 then .offen else .nein
 
-/-- § 38 Abs 3: Darf das Fahrzeug zur gewerbsmäßigen Beförderung verwendet werden?
+/-- § 38 Abs 3: Darf das Fahrzeug zur gewerbsmäßigen Beförderung verwendet werden? Vorübergehend zugelassene nicht. Für andere sagt Abs 3 nichts, daher `offen`.
     * @key 10011384/p38/abs3 -/
-def gewerbsmaessigBefoerdern (voruebergehendZugelassen : Bool) : Bool := !voruebergehendZugelassen
+def gewerbsmaessigBefoerdern (voruebergehendZugelassen : Bool) : Wertung := if voruebergehendZugelassen then .nein else .offen
 
 /-! ### Eingeschränkte Zulassung (§ 39) -/
 
@@ -126,6 +133,10 @@ inductive Uebermass where
   | nurBestimmteStrassen
   /-- Lkw, bei dem nur Gesamtgewicht oder Achslasten über den Grenzen liegen; `ueberschritten`: Mit der Ladung sind sie gerade überschritten. -/
   | nurGewicht (ueberschritten : Bool)
+  /-- Lkw für den Vorlauf- und Nachlaufverkehr; `geradeDafuer`: Er wird gerade dafür verwendet. -/
+  | vorlaufNachlauf (geradeDafuer : Bool)
+  /-- Fahrzeug, das nur mit angebrachtem Streu- oder Schneeräumgerät zu breit ist. -/
+  | schneeraeumgeraet (angebracht : Bool)
   deriving DecidableEq, Repr
 
 /-- § 39 Abs 1: Darf das Fahrzeug derzeit nur auf den zugelassenen Strecken fahren?
@@ -134,7 +145,7 @@ inductive Uebermass where
 def nurZugelasseneStrecken : Uebermass → Bool
   | .keines => false
   | .nurBestimmteStrassen => true
-  | .nurGewicht ueberschritten => ueberschritten
+  | .nurGewicht jetzt | .vorlaufNachlauf jetzt | .schneeraeumgeraet jetzt => jetzt
 
 /-- Wie die Tafel mit dem „R“ zu behandeln ist. -/
 inductive RTafel where
@@ -165,24 +176,27 @@ theorem abgemeldet_nicht_parken :
 /-- **Alles muss stimmen:** Fehlt Kennzeichen, Auflage, Versicherung oder Pickerl, darf das Auto nicht auf die Straße. -/
 theorem strasse_braucht_alles :
     aufDieStrasse { meinAuto with kennzeichen := false } = .nein ∧ aufDieStrasse { meinAuto with auflagenErfuellt := false } = .nein ∧ aufDieStrasse { meinAuto with versichert := false } = .nein ∧
-    aufDieStrasse { meinAuto with pickerlGueltig := false } = .nein ∧ aufDieStrasse { meinAuto with pickerlGueltig := false, pickerlpflichtig := false } = .ja := by decide
+    aufDieStrasse { meinAuto with pickerlAngebracht := false } = .nein ∧ aufDieStrasse { meinAuto with pickerlAngebracht := false, pickerlpflichtig := false } = .ja := by decide
 
-/-- **Probefahrt ohne Pickerl:** Bei einer bewilligten Probe- oder Überstellungsfahrt verlangt § 36 kein Pickerl, wohl aber Kennzeichen und Versicherung. -/
-theorem probefahrt_ohne_pickerl :
-    aufDieStrasse { meinAuto with status := .probeOderUeberstellung, pickerlGueltig := false } = .ja ∧ aufDieStrasse { meinAuto with status := .probeOderUeberstellung, versichert := false } = .nein := by decide
+/-- **Probefahrt und Pickerl:** Ein nicht zugelassenes Auto braucht bei einer bewilligten Probe- oder Überstellungsfahrt kein Pickerl. Ein zugelassenes braucht es auch dann. Kennzeichen und Versicherung sind immer nötig. -/
+theorem probefahrt_pickerl_nach_zulassung :
+    aufDieStrasse { meinAuto with status := .probeOderUeberstellung false, pickerlAngebracht := false } = .ja ∧ aufDieStrasse { meinAuto with status := .probeOderUeberstellung true, pickerlAngebracht := false } = .nein ∧
+    aufDieStrasse { meinAuto with status := .probeOderUeberstellung true } = .ja ∧ aufDieStrasse { meinAuto with status := .probeOderUeberstellung false, versichert := false } = .nein := by decide
 
-/-- **Ausnahmen:** Anhänger am Moped fallen nicht unter § 36. Für ausländische Kennzeichen gelten eigene Regeln. -/
-theorem strasse_ausnahmen : aufDieStrasse ⟨true, .keine, false, false, false, false, false⟩ = .ja ∧ aufDieStrasse { meinAuto with status := .sonderregel } = .offen := by decide
+/-- **Nicht aus § 36 zu beantworten:** Anhänger am Moped und ausländische Kennzeichen. Für sie gelten eigene Regeln. -/
+theorem strasse_ausnahmen : aufDieStrasse ⟨true, .keine, false, false, false, false, false⟩ = .offen ∧ aufDieStrasse { meinAuto with status := .sonderregel } = .offen := by decide
 
 /-- **Vorübergehend:** ab 1. Februar 2027 sicher bis 31. Jänner 2028, für den 1. Februar offen, länger nicht. Wer in Österreich wohnt, bekommt sie nicht. -/
 theorem voruebergehend_hoechstens_ein_jahr :
     voruebergehendZulassen false true ⟨2027, 2, 1⟩ ⟨2028, 1, 31⟩ = .ja ∧ voruebergehendZulassen false true ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ = .offen ∧ voruebergehendZulassen false true ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ = .nein ∧
     voruebergehendZulassen true true ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = .nein ∧ voruebergehendZulassen false false ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = .nein ∧
-    gewerbsmaessigBefoerdern true = false ∧ gewerbsmaessigBefoerdern false = true := by decide +kernel
+    voruebergehendZulassen false true ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ = .nein ∧ voruebergehendZulassen false true ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    gewerbsmaessigBefoerdern true = .nein ∧ gewerbsmaessigBefoerdern false = .offen := by decide +kernel
 
 /-- **Strecken:** Ein nur beladen zu schwerer Lkw ist leer nicht an die Strecken gebunden, ein zu breites Fahrzeug immer. -/
 theorem strecken_beispiele :
-    nurZugelasseneStrecken .nurBestimmteStrassen = true ∧ nurZugelasseneStrecken (.nurGewicht true) = true ∧ nurZugelasseneStrecken (.nurGewicht false) = false ∧ nurZugelasseneStrecken .keines = false := by decide
+    nurZugelasseneStrecken .nurBestimmteStrassen = true ∧ nurZugelasseneStrecken (.nurGewicht true) = true ∧ nurZugelasseneStrecken (.nurGewicht false) = false ∧ nurZugelasseneStrecken .keines = false ∧
+    nurZugelasseneStrecken (.vorlaufNachlauf true) = true ∧ nurZugelasseneStrecken (.vorlaufNachlauf false) = false ∧ nurZugelasseneStrecken (.schneeraeumgeraet true) = true ∧ nurZugelasseneStrecken (.schneeraeumgeraet false) = false := by decide
 
 /-- **R-Tafel:** Streufahrzeuge decken sie ab, wenn die Einschränkung gerade nicht gilt. -/
 theorem r_tafel_beispiele :

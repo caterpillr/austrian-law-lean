@@ -88,6 +88,7 @@ SOLL = [
     ("waehlenLandtag", "Art 95 B-VG + Wählen in Land und Gemeinde", "NOR40180898", "Landesverfassung/Wahlrecht", "e875c18945"),
     ("gemeindeWaehlen", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "b3a55fe68e"),
     ("motorradA1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "dde47f3fcc"),
+    ("mopedOhneEinwilligung", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "448a2a36fb"),
     ("traktor", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "82171149e0"),
     ("langsamFahrzeug", "§ 1 Führerscheingesetz", "NOR40277397", "FSG/Klassen", "40b08d359f"),
     ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "767f26b2a1"),
@@ -128,6 +129,7 @@ SOLL = [
     ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "40b29ff7e1"),
     ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8ad2f242cd"),
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
+    ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "d809571aeb"),
     ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8df332be00"),
     ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "cee48b72fe"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "d2eabdc85f"),
@@ -163,6 +165,8 @@ SOLL = [
     ("berufsreife", "§ 4 Berufsreifeprüfungsgesetz", "NOR40192070", "BRPG/Zugang", "501d19c6aa"),
     ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "6f2a068578"),
     ("alkoholKlasseF", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "a8094c6ec3"),
+    ("mopedGutachten", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "fafc536ceb"),
+    ("mopedAlkohol", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "213c416bc5"),
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
@@ -215,7 +219,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "afea22c1d295b490"
+REST = "93c05cd92c1e4b0e"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
