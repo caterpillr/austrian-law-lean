@@ -49,6 +49,21 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §58“):
 * Verjährung und Verwaltungsstrafverfahren (VStG).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 20000850/p58/abs1: Verbot von Abzugeisen, Schlingen, Netzen und anderen Fangvorrichtungen; Fangjagd ist nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 20000850/p58/abs2a: Schutz der Vogelarten der Vogelschutz-Richtlinie; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2b: Ausnahmen durch Verordnung zu Abs 2a; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2c: Ausnahmen von den Verboten des Abs 2a; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2d: Pflichtinhalt der Ausnahmeregelungen nach Abs 2c; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2e: Schutz der Arten der Anhänge IV und V der FFH-Richtlinie; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2f: Ausnahmen zu Abs 2e; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2g: Pflichtinhalt und Auflagen der Ausnahmen nach Abs 2f; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs2h: Vorhaben für Anlagen zur Erzeugung erneuerbarer Energie; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs3: Ausnahmen bei Gefahr im Verzug für das Jagdschutzpersonal; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs3a: Ausnahmen zu Forschungs- und Unterrichtszwecken; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p58/abs5: Strafbarkeit unterlassener Meldung und Nachsuche, Entzug der Jagdkarte bei Wiederholung; die Wildfolge ist in diesem Paket nur bei der Anrechnung (Abs 6) formalisiert.
 -/
 
 -- Modultabelle: § 58 Steiermärkisches Jagdgesetz 1986: Kugelenergie, Schrot, Nachtzeit, Nachtzielgeräte, Grenzabstände, Wildfolge | `reh_energie`, `nacht_schwarzwild`, `fangschuss_schrot`
@@ -95,7 +110,7 @@ def kugelVerboten (d : Datum) (wild : Wild) (joule : Nat) : Option Bool :=
 
 /-- § 58 Abs 2 Z 2: Schrot, Posten oder gehacktes Blei auf Schalenwild und Murmeltiere; der Fangschuss mit Schrot ist erlaubt.
     `fangschussMitSchrot` sagt, ob es ein Fangschuss mit Schrot ist (nicht mit Posten oder Blei). `none` vor dem 7. Juli 2026.
-    @key p58/abs2/z2 -/
+    @key 20000850/p58/abs2/z2 -/
 def schrotVerboten (d : Datum) (wild : Wild) (fangschussMitSchrot : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
   else some ((schalenwild wild || decide (wild = .murmeltier)) && !fangschussMitSchrot)
@@ -122,8 +137,8 @@ def nachtverbotErfasst : Wild → Bool
 
 /-- § 58 Abs 2 Z 10 und Abs 3d: Ist die Jagd verboten? `notWild` sagt, ob das Wild verletzt, krank oder in Not ist (Abs 3d);
     an der Grenzminute bleibt es `offen`. `none` vor dem 7. Juli 2026.
-    @key p58/abs2/z10
-    @key p58/abs3d -/
+    @key 20000850/p58/abs2/z10
+    @key 20000850/p58/abs3d -/
 def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (notWild : Bool) : Option Wertung :=
   if Datum.lt d giltAb then none
   else some <|
@@ -151,7 +166,7 @@ inductive Nachtfall where
     (`none` als `fall`) gilt das Verbot des Abs 2 Z 5. In allen Fällen braucht es den Schulungskurs; in Z 1 und 5 auch die Zustimmung der
     oder des Jagdausübungsberechtigten. Bei verletztem, krankem oder in Not geratenem Wild (`notWild`, Abs 3d) gilt das Verbot
     nicht (**Annahme:** die Methode ist nicht tierquälerisch). `none` vor dem 7. Juli 2026.
-    @key p58/abs3b -/
+    @key 20000850/p58/abs3b -/
 def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmung notWild : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
   else if notWild then some true
@@ -169,8 +184,8 @@ def lappjagdVerboten (d : Datum) (abstandMeter : Nat) : Option Bool :=
 /-- § 58 Abs 2 Z 15 und Abs 3c: Ist eine Reviereinrichtung in `abstandMeter` zur Grenze verboten? Innerhalb von 100 Metern nur mit
     schriftlicher Zustimmung der Nachbarin oder des Nachbarn oder mit Genehmigung der Behörde. **Lesart:** die 100 Meter gehören zur Zone.
     `none` vor dem 7. Juli 2026.
-    @key p58/abs2/z15
-    @key p58/abs3c -/
+    @key 20000850/p58/abs2/z15
+    @key 20000850/p58/abs3c -/
 def einrichtungVerboten (d : Datum) (abstandMeter : Nat) (nachbarSchriftlich behoerdeGenehmigt : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
   else some (decide (abstandMeter ≤ 100) && !nachbarSchriftlich && !behoerdeGenehmigt)
@@ -180,7 +195,7 @@ def auswildernVerboten (d : Datum) : Option Bool :=
   if Datum.lt d giltAb then none else some (decide (8 ≤ d.monat))
 
 /-- § 58 Abs 4: Darf angeschossenes Wild in ein fremdes Jagdgebiet verfolgt werden? Nur mit schriftlichem Wildfolgeübereinkommen.
-    @key p58/abs4 -/
+    @key 20000850/p58/abs4 -/
 def darfVerfolgen (d : Datum) (wildfolgeSchriftlich : Bool) : Option Bool :=
   if Datum.lt d giltAb then none else some wildfolgeSchriftlich
 
@@ -195,7 +210,7 @@ inductive Anrechnung where
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 6.
-    @key p58/abs6/satz3-4 -/
+    @key 20000850/p58/abs6/satz3-4 -/
 def anrechnung (wild : Wild) (abschussplanBesteht wildbretBeimAnschuss : Bool) : Anrechnung :=
   if !abschussplanBesteht then .keine
   else if schalenwild wild && wildbretBeimAnschuss then .anschuss else .fundort
