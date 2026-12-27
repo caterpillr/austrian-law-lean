@@ -80,6 +80,20 @@ modelliert.
 * §§ 54, 56, 59 bis 63 (Pauschalvergütungen und Zulagen, deren Höhe die Gemeinde festsetzt), § 57 Abs 1 bis 3.
 * §§ 52 Abs 2 bis 4 (Pauschalierung), § 53 und §§ 65 bis 66 (Überstunden, Jubiläumszuwendung, Treueabgeltung,
   Sonderzahlung).
+* @nicht-modelliert 20000488/p46/abs3: Funktions-Ausbildungszulage: Höhe setzt die Gemeinde fest.
+* @nicht-modelliert 20000488/p48/abs1/satz2: Höhe nach den Vorschriften für Landesbedienstete: Eingabe.
+* @nicht-modelliert 20000488/p48/abs5: Haushaltszugehörigkeit: Eingabe.
+* @nicht-modelliert 20000488/p55/abs5: Verweis auf § 53 Abs 6 (Abrechnung je Kalendermonat).
+* @nicht-modelliert 20000488/p57/abs1: Dienststellenbereitschaft: Höhe nicht bestimmt.
+* @nicht-modelliert 20000488/p57/abs2: Wohnungsbereitschaft: Höhe nicht bestimmt.
+* @nicht-modelliert 20000488/p57/abs3: Rufbereitschaft: Höhe nicht bestimmt.
+* @nicht-modelliert 20000488/p58/abs1: Ermessen.
+* @nicht-modelliert 20000488/p68/abs1: Voraussetzung ist eine Wertung, Gewährung ist Ermessen.
+* @nicht-modelliert 20000488/p68/abs2/satz2: Bemessung nach Mitarbeiterzahl und Verantwortung: Ermessen.
+* @nicht-modelliert 20000488/p68/abs4/satz1: Neubemessung bei wesentlicher Änderung.
+* @nicht-modelliert 20000488/p68a/abs1: Voraussetzung ist eine Wertung, Gewährung ist Ermessen.
+* @nicht-modelliert 20000488/p68a/abs2/satz2: Bemessung nach der Verantwortung: Ermessen.
+* @nicht-modelliert 20000488/p68a/abs3/satz1: Neubemessung bei wesentlicher Änderung.
 -/
 
 -- Modultabelle: §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `haushalt_vor_alter`, `nie_beide_zulagen`
