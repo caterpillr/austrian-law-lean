@@ -34,7 +34,7 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG 1997 §22“ (7 Rechtssätze, vi
 * @nicht-modelliert 10012723/p22/abs3/satz4: Zahlencodes.
 * @nicht-modelliert 10012723/p22/abs3/satz5: zusätzliche Codes.
 * @nicht-modelliert 10012723/p22/abs4: Entziehungsverfahren.
-* @nicht-modelliert 10012723/p22/abs5/satz1: Anwendung von § 39 und §§ 16 bis 17.
+* @nicht-modelliert 10012723/p22/abs5/satz1: Anwendung von § 39 (`FSG/VorlaeufigeAbnahme39`) und §§ 16 bis 17 auf Heeresführerscheine.
 * @nicht-modelliert 10012723/p22/abs5/satz2: besonders geschulte Organe.
 * @nicht-modelliert 10012723/p22/abs6: Verständigung des Heerespersonalamts.
 * @nicht-modelliert 10012723/p22/abs8/satz1: Verordnungsermächtigung.

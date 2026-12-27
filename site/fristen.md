@@ -117,6 +117,11 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 * **Alte Führerscheine:** Wurde Ihr Führerschein vor dem 19. Jänner 2013 ausgestellt, lassen Sie ihn bis 19. Jänner 2033 auf einen neuen umschreiben
   ([§ 41a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185002/NOR40185002.html), [Modell](AustrianLawLean/FSG/Gueltigkeit17a.lean)).
+* **Abgenommener Führerschein:** Hat die Polizei Ihren Führerschein vorläufig abgenommen, beantragen Sie die Rückgabe binnen drei Tagen ab der Abnahme
+  bei der Behörde am Ort der Abnahme. Nach der Rechtsprechung geht das auch später, solange kein Entziehungsverfahren läuft; nach den drei Tagen ist die
+  Behörde an Ihrem Wohnsitz zuständig. Wurde er nur wegen Übermüdung oder Erregung abgenommen und sind Sie vor Ablauf von zwei Tagen wieder fit, ist er
+  Ihnen zurückzugeben. Fahren Sie nicht, bevor Sie ihn zurückhaben
+  ([§ 39 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html), [Modell](AustrianLawLean/FSG/VorlaeufigeAbnahme39.lean)).
 * **Auto und Kennzeichen:** Verkaufen Sie Ihr Auto, müssen Sie es spätestens am Tag der Übergabe abmelden
   ([§ 43 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277026/NOR40277026.html), [Modell](AustrianLawLean/KFG/Abmeldung.lean)). Sind die Kennzeichentafeln weg, dürfen Sie
   mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Den Verlust müssen Sie sofort anzeigen. Rechnen Sie den Tag des Verlusts mit
