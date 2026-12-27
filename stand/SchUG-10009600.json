@@ -1338,6 +1338,19 @@
       "dateien": [
         "AustrianLawLean/SchUG/Eltern.lean"
       ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40185164",
+      "hash": "sha256:c05595de93bd066fab7ac96f18835f22732af418d67c7a66f47c8b8ce89d05ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
     }
   ],
   "judikatur": [
