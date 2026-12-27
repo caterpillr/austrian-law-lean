@@ -12,8 +12,11 @@ Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20
 27. Dezember 2026. § 46 `LTI40053708` (seit 1. Juli 2026), § 48 `LTI40048681` (seit 1. Jänner 2023), § 49 `LTI40041544`
 (seit 1. Jänner 2019), § 55 `LTI40051658` und § 55a `LTI40051659` (beide seit 1. Jänner 2025), § 55b `LTI40049422`
 (seit 1. Oktober 2023), § 57 `LTI40047123` (seit 1. Jänner 2022), § 58 `LTI40051660`, § 68 `LTI40051661` und § 68a
-`LTI40051685` (alle seit 1. Jänner 2025), § 53 `LTI40047121`, § 52 `LTI40051657`, § 121 `LTI40052241`.
+`LTI40051685` (alle seit 1. Jänner 2025), § 106 `LTI40051665`, § 112 `LTI40051686`,
+§ 113 `LTI40051669`, § 114 `LTI40051670`, § 53 `LTI40047121`, § 52 `LTI40051657`, § 121 `LTI40052241`.
 § 121: Für die Berufe des 8. Abschnitts (`TirGVBG.Vorrueckung.achterAbschnitt`) gelten §§ 46, 58, 68 und 68a nicht.
+§ 106 Abs 3, § 112 Abs 3 (auch über § 113) und § 114 Abs 2: Pädagogischen Fachkräften, Assistenz- und Schulassistenzkräften
+und Freizeitpädagogen gebühren die Zulagen nach §§ 47, 58, 68 und 68a nicht (Eingabe `kinderUndSchule`).
 § 52 Abs 10: Für Ärzte an Krankenanstalten sind Sonn- und Feiertagsvergütung und die Vergütung nach § 55b keine
 Nebengebühren.
 
@@ -75,6 +78,9 @@ modelliert.
 ## Nicht modelliert
 
 * § 157 Abs 5 (Verzicht auf die Verwaltungsdienstzulage zugunsten einer Pensionsvorsorge).
+* § 157 Abs 7 (befristete Zulage für Gesundheits- und Sozialbetreuungsberufe durch Verordnung; dem Satz im RIS-Text fehlt das
+  Zeitwort).
+* §§ 132, 133 (SEG-Zulage und besondere Zuwendungen im 8. Abschnitt), § 109 (Überstunden in der Kinderbetreuung).
 * § 46 Abs 3 (Funktions-Ausbildungszulage: Höhe durch den Gemeinderat), § 47 (besondere Zulage durch Verordnung), § 48 Abs 1
   Satz 2 (Höhe nach den Vorschriften für Landesbedienstete; der Betrag ist Eingabe) und Abs 5 (Haushaltszugehörigkeit).
 * §§ 54, 56, 59 bis 63 (Pauschalvergütungen und Zulagen, deren Höhe die Gemeinde festsetzt), § 57 Abs 1 bis 3.
@@ -96,7 +102,7 @@ modelliert.
 * @nicht-modelliert 20000488/p68a/abs3/satz1: Neubemessung bei wesentlicher Änderung.
 -/
 
--- Modultabelle: §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `haushalt_vor_alter`, `nie_beide_zulagen`
+-- Modultabelle: §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `pflegezulage_stufengrenzen`, `vdz_sprung_a`
 
 namespace AustrianLawLean.TirGVBG.Zulagen
 
@@ -133,11 +139,13 @@ inductive Dienst where
   | medizinischTechnisch
   | krankenpflegeOderHebamme
   | sanitaetshilfsdienst
+  | medizinischerAssistenzberuf
   | anderer
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 2 und 5: die Pflegedienstzulage in Cent. `einrichtung` ist eine Krankenanstalt oder ein Altenwohn- und
-    Pflegeheim. Für Krankenpflege und Hebammen außerhalb der Gruppen b und c nennt Abs 2 lit b keine Stufe: `none`.
+    Pflegeheim. Für Krankenpflege und Hebammen außerhalb der Gruppen b und c nennt Abs 2 lit b keine Stufe: `none`. Für
+    medizinische Assistenzberufe nach dem MABG, die Abs 2 nennt, aber in lit a bis c keinem Betrag zuordnet: `none`.
     Vor dem 1. Juli 2026: `none`.
     @key 20000488/p46/abs2
     @key 20000488/p46/abs5 -/
@@ -148,6 +156,7 @@ def pflegedienstzulage (stichtag : Datum) (abschnitt8 einrichtung : Bool) (diens
   else match dienst with
     | .medizinischTechnisch => some 21000
     | .sanitaetshilfsdienst => some 8010
+    | .medizinischerAssistenzberuf => none
     | .anderer => some 0
     | .krankenpflegeOderHebamme =>
       match g with
@@ -156,10 +165,14 @@ def pflegedienstzulage (stichtag : Datum) (abschnitt8 einrichtung : Bool) (diens
       | _ => none
 
 /-- § 46 Abs 4: die allgemeine Gefahren- und Erschwerniszulage je Monat, 6,5 v. H. des Gehaltes V/2, für
-    Personen nach Abs 2 außerhalb des 8. Abschnitts.
+    Personen nach Abs 2 und 5 (Krankenanstalt oder Altenwohn- und Pflegeheim, `einrichtung`) außerhalb des 8. Abschnitts.
+    Vor dem 1. Juli 2026: `none`.
     @key 20000488/p46/abs4 -/
-def gefahrenErschwernisMonat (abschnitt8 : Bool) (gehaltV2 : Nat) : Rat :=
-  if abschnitt8 then 0 else (gehaltV2 : Rat) * 65 / 1000
+def gefahrenErschwernisMonat (stichtag : Datum) (abschnitt8 einrichtung : Bool) (dienst : Dienst) (gehaltV2 : Nat) :
+    Option Rat :=
+  if Datum.lt stichtag ⟨2026, 7, 1⟩ then none
+  else if abschnitt8 || !einrichtung || dienst == .anderer then some 0
+  else some ((gehaltV2 : Rat) * 65 / 1000)
 
 /-! ## Kinderzulage (§ 48) -/
 
@@ -202,7 +215,8 @@ structure Anspruch where
 
 /-- § 48 Abs 4: wem die Kinderzulage gebührt (`true`: Person 1, `false`: Person 2). Lebt das Kind nur bei einer Person, gebührt
     sie ihr; bei beiden entscheidet der frühere Anspruch, bei Gleichzeitigkeit die ältere Person. Lebt es bei keiner, oder
-    sind auch Entstehung und Geburtstag gleich, sagt der Text nichts: `none`.
+    sind auch Entstehung und Geburtstag gleich, sagt der Text nichts: `none`. Die Funktion hat keinen Stichtag und gibt die
+    Regel der seit 2023 geltenden Fassung wieder.
     @key 20000488/p48/abs4 -/
 def kinderzulageAn (p1 p2 : Anspruch) : Option Bool :=
   match p1.imHaushalt, p2.imHaushalt with
@@ -223,10 +237,11 @@ def monatsersterAb (d : Datum) : Datum :=
 /-- § 48 Abs 6 und 7: ab wann die Kinderzulage gebührt. Bei rechtzeitiger Meldung (binnen einem Monat ab `beginnFrist`, dem
     Eintritt der Tatsache oder der späteren nachgewiesenen Kenntnis) ab dem Monat, in dem die Voraussetzungen entstehen;
     sonst ab dem Monatsersten an oder nach der Meldung. Die Verschiebung des Fristendes folgt der Regel des Zivilrechts
-    (**Lesart**). Ist sie offen, bleibt das Ergebnis `none`.
+    (**Lesart**). Ist sie offen, bleibt das Ergebnis `none`, ebenso für Tatsachen vor 2023.
     @key 20000488/p48/abs6
     @key 20000488/p48/abs7 -/
 def kinderzulageAb (entstehen beginnFrist meldung : Datum) : Option Datum :=
+  if Datum.lt entstehen ⟨2023, 1, 1⟩ then none else
   match (Regel.zivilrecht.ende argKalender (beginnFrist.plusMonate 1).toTag).rechtzeitig meldung.toTag with
   | .ja => some ⟨entstehen.jahr, entstehen.monat, 1⟩
   | .nein => some (monatsersterAb meldung)
@@ -289,7 +304,8 @@ def kurzfristigeAnordnung (stichtag : Datum) (arztAnKrankenanstalt schichtplan n
   else some 0
 
 /-- § 57 Abs 4: die Rufbereitschaftsentschädigung eines Arztes an einer Krankenanstalt je Stunde, 25 v. H. der
-    Überstundenvergütung nach § 53 Abs 7 (Monatsentgelt durch 173,2). Dass je Stunde Rufbereitschaft gerechnet wird, ist eine
+    Überstundenvergütung nach § 53 Abs 7 (Monatsentgelt durch 173,2). Wer eine Überstundenzuschlagspauschale bezieht (§§ 134,
+    136), setzt als `monatsentgeltCent` das Monatsentgelt einschließlich dieser Pauschale ein. Dass je Stunde Rufbereitschaft gerechnet wird, ist eine
     **Lesart**.
     @key 20000488/p57/abs4 -/
 def aerzteRufbereitschaft (stichtag : Datum) (monatsentgeltCent stunden : Nat) : Option Rat :=
@@ -299,32 +315,37 @@ def aerzteRufbereitschaft (stichtag : Datum) (monatsentgeltCent stunden : Nat) :
 /-! ## Höchstgrenzen (§§ 58, 68, 68a) -/
 
 /-- § 58 Abs 2 und 3: ob eine Zulage für wiederkehrende außerordentliche Leistungen die Höchstgrenze wahrt: 50 v. H. des
-    Gehaltes V/2, bei Teilbeschäftigung davon der Anteil am Beschäftigungsausmaß (**Lesart** zu „im aliquoten Ausmaß“).
+    Gehaltes V/2, bei Teilbeschäftigung davon der Anteil am Beschäftigungsausmaß (**Lesart** zu „im aliquoten Ausmaß“). Ob
+    die Voraussetzungen des Abs 1 vorliegen, ist damit nicht gesagt. Keine Zulage (nur `0` wahrt die Grenze): 8. Abschnitt
+    (§ 121), Kinderbetreuung und Schule (`kinderUndSchule`: §§ 106 Abs 3, 112 Abs 3, 114 Abs 2) und Ärzte an
+    Krankenanstalten, deren Nebengebühren § 52 Abs 10 abschließend aufzählt. Vor 2025: `none`.
     @key 20000488/p58/abs2
     @key 20000488/p58/abs3 -/
-def zulage58Zulaessig (stichtag : Datum) (abschnitt8 : Bool) (betragCent gehaltV2 wochenstunden vollzeitstunden : Nat) :
-    Option Bool :=
+def zulage58WahrtHoechstgrenze (stichtag : Datum) (abschnitt8 kinderUndSchule arztAnKrankenanstalt : Bool)
+    (betragCent gehaltV2 wochenstunden vollzeitstunden : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
-  else if abschnitt8 then some (betragCent == 0)
+  else if abschnitt8 || kinderUndSchule || arztAnKrankenanstalt then some (betragCent == 0)
   else some (decide (2 * betragCent * vollzeitstunden ≤ gehaltV2 * wochenstunden))
 
-/-- § 68 Abs 2 und 4, § 68a Abs 2 und 3: ob Leiterzulage und Funktionszulage in diesen Höhen gewährt werden dürfen: jede
+/-- § 68 Abs 2 und 4, § 68a Abs 2 und 3: ob Leiterzulage und Funktionszulage in diesen Höhen die Grenzen wahren: jede
     höchstens das Gehalt V/2, und nicht beide zugleich. `0` heißt nicht gewährt. Ob die Voraussetzungen vorliegen, ist
-    damit nicht gesagt („kann“).
+    damit nicht gesagt („kann“). Im 8. Abschnitt und in Kinderbetreuung und Schule gebühren beide nicht.
     @key 20000488/p68/abs2/satz1
     @key 20000488/p68/abs4/satz2
     @key 20000488/p68a/abs2/satz1
     @key 20000488/p68a/abs3/satz2 -/
-def leitungsZulagenZulaessig (stichtag : Datum) (abschnitt8 : Bool) (leiterCent funktionCent gehaltV2 : Nat) : Option Bool :=
+def leitungsZulagenWahrenHoechstgrenze (stichtag : Datum) (abschnitt8 kinderUndSchule : Bool)
+    (leiterCent funktionCent gehaltV2 : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
-  else if abschnitt8 then some (leiterCent == 0 && funktionCent == 0)
+  else if abschnitt8 || kinderUndSchule then some (leiterCent == 0 && funktionCent == 0)
   else some (decide (leiterCent ≤ gehaltV2) && decide (funktionCent ≤ gehaltV2) && (leiterCent == 0 || funktionCent == 0))
 
 /-- § 68 Abs 3: die Leiterzulage einer Stellvertretung ist höchstens die Hälfte der Leiterzulage.
     @key 20000488/p68/abs3 -/
-def stellvertreterZulaessig (stichtag : Datum) (abschnitt8 : Bool) (stvCent leiterCent : Nat) : Option Bool :=
+def stellvertreterWahrtHoechstgrenze (stichtag : Datum) (abschnitt8 kinderUndSchule : Bool) (stvCent leiterCent : Nat) :
+    Option Bool :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
-  else if abschnitt8 then some (stvCent == 0)
+  else if abschnitt8 || kinderUndSchule then some (stvCent == 0)
   else some (decide (2 * stvCent ≤ leiterCent))
 
 /-! ## Sätze -/
@@ -334,14 +355,14 @@ theorem vdz_sprung_a : verwaltungsdienstzulage ⟨2026, 9, 1⟩ false .a 7 = som
     verwaltungsdienstzulage ⟨2026, 9, 1⟩ false .a 8 = some 32440 := by decide
 
 /-- § 46 Abs 2: Die Grenze der höheren Pflegedienstzulage liegt in b nach Stufe 9, in c nach Stufe 8. -/
-theorem pflege_grenzen :
+theorem pflegezulage_stufengrenzen :
     pflegedienstzulage ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme .b 9 = some 21000 ∧
     pflegedienstzulage ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme .b 10 = some 25220 ∧
     pflegedienstzulage ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme .c 8 = some 21000 ∧
     pflegedienstzulage ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme .c 9 = some 25220 := by decide
 
 /-- § 48 Abs 4: Hat nur eine Person das Kind im Haushalt, gebührt ihr die Zulage, auch wenn die andere älter ist und früher
-    anspruchsberechtigt war. -/
+    anspruchsberechtigt war (folgt unmittelbar aus der Definition). -/
 theorem haushalt_vor_alter (p1 p2 : Anspruch) (h1 : p1.imHaushalt = false) (h2 : p2.imHaushalt = true) :
     kinderzulageAn p1 p2 = some false := by
   simp [kinderzulageAn, h1, h2]
@@ -369,15 +390,15 @@ theorem turnus_ohne_verguetung (t : Datum) (a : Bool) (m w s : Nat) (h : Datum.l
 
 example : sonntagsverguetung ⟨2026, 1, 1⟩ false true 300000 40 8 = some 0 := turnus_ohne_verguetung _ _ _ _ _ (by decide)
 
-/-- § 68: Beide Zulagen zugleich sind nie zulässig. -/
-theorem nie_beide_zulagen (t : Datum) (a8 : Bool) (l f g : Nat) (hl : 0 < l) (hf : 0 < f)
-    (h : Datum.lt t ⟨2025, 1, 1⟩ = false) : leitungsZulagenZulaessig t a8 l f g = some false := by
+/-- § 68 (folgt unmittelbar aus der Definition): Beide Zulagen zugleich wahren die Grenzen nie. -/
+theorem nie_beide_zulagen (t : Datum) (a8 k : Bool) (l f g : Nat) (hl : 0 < l) (hf : 0 < f)
+    (h : Datum.lt t ⟨2025, 1, 1⟩ = false) : leitungsZulagenWahrenHoechstgrenze t a8 k l f g = some false := by
   have a : (l == 0) = false := by simp; omega
   have b : (f == 0) = false := by simp; omega
-  cases a8 <;> simp [leitungsZulagenZulaessig, h, a, b]
+  cases a8 <;> cases k <;> simp [leitungsZulagenWahrenHoechstgrenze, h, a, b]
 
-example : leitungsZulagenZulaessig ⟨2026, 1, 1⟩ false 100 100 1000 = some false :=
-  nie_beide_zulagen _ _ 100 100 1000 (by decide) (by decide) (by decide)
+example : leitungsZulagenWahrenHoechstgrenze ⟨2026, 1, 1⟩ false false 100 100 1000 = some false :=
+  nie_beide_zulagen _ _ _ 100 100 1000 (by decide) (by decide) (by decide)
 
 /-! ## Beispiele -/
 
@@ -387,7 +408,12 @@ example : verwaltungsdienstzulage ⟨2026, 9, 1⟩ false (.p 6) 1 = none ∧ ver
 example : pflegedienstzulage ⟨2026, 9, 1⟩ false false .medizinischTechnisch .b 1 = some 0 := by decide
 example : pflegedienstzulage ⟨2026, 9, 1⟩ false true .sanitaetshilfsdienst .e 1 = some 8010 := by decide
 example : pflegedienstzulage ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme .a 1 = none := by decide
-example : gefahrenErschwernisMonat false 300000 = 19500 ∧ gefahrenErschwernisMonat true 300000 = 0 := by decide +kernel
+example : gefahrenErschwernisMonat ⟨2026, 9, 1⟩ false true .krankenpflegeOderHebamme 300000 = some 19500 ∧
+    gefahrenErschwernisMonat ⟨2026, 9, 1⟩ true true .krankenpflegeOderHebamme 300000 = some 0 ∧
+    gefahrenErschwernisMonat ⟨2026, 9, 1⟩ false false .medizinischTechnisch 300000 = some 0 ∧
+    gefahrenErschwernisMonat ⟨2026, 9, 1⟩ false true .anderer 300000 = some 0 ∧
+    gefahrenErschwernisMonat ⟨2026, 6, 30⟩ false true .medizinischTechnisch 300000 = none := by decide +kernel
+example : pflegedienstzulage ⟨2026, 9, 1⟩ false true .medizinischerAssistenzberuf .c 1 = none := by decide
 example : giltAlsKind (.sonstiges true false) = false ∧ giltAlsKind .wahlkind = true := by decide
 example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155 = some true := by decide
 example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ true .eigen true false false 0 0 55155 = some false := by decide
@@ -412,17 +438,21 @@ example : kurzfristigeAnordnung ⟨2026, 1, 1⟩ false true true 72 300000 = som
     kurzfristigeAnordnung ⟨2026, 1, 1⟩ true true true 1 300000 = some 0 ∧
     kurzfristigeAnordnung ⟨2023, 9, 30⟩ false true true 1 300000 = none := by decide +kernel
 example : aerzteRufbereitschaft ⟨2026, 1, 1⟩ 692800 4 = some 4000 := by decide +kernel
-example : zulage58Zulaessig ⟨2026, 1, 1⟩ false 150000 300000 40 40 = some true ∧
-    zulage58Zulaessig ⟨2026, 1, 1⟩ false 150001 300000 40 40 = some false ∧
-    zulage58Zulaessig ⟨2026, 1, 1⟩ false 75000 300000 20 40 = some true ∧
-    zulage58Zulaessig ⟨2026, 1, 1⟩ false 75001 300000 20 40 = some false ∧
-    zulage58Zulaessig ⟨2026, 1, 1⟩ true 1 300000 40 40 = some false := by decide
-example : leitungsZulagenZulaessig ⟨2026, 1, 1⟩ false 300000 0 300000 = some true ∧
-    leitungsZulagenZulaessig ⟨2026, 1, 1⟩ false 300001 0 300000 = some false ∧
-    leitungsZulagenZulaessig ⟨2026, 1, 1⟩ true 1 0 300000 = some false ∧
-    leitungsZulagenZulaessig ⟨2024, 1, 1⟩ false 1 0 300000 = none := by decide
-example : stellvertreterZulaessig ⟨2026, 1, 1⟩ false 50 100 = some true ∧
-    stellvertreterZulaessig ⟨2026, 1, 1⟩ false 51 100 = some false := by decide
+example : zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false false false 150000 300000 40 40 = some true ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false false false 150001 300000 40 40 = some false ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false false false 75000 300000 20 40 = some true ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false false false 75001 300000 20 40 = some false ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ true false false 1 300000 40 40 = some false ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false true false 1 300000 40 40 = some false ∧
+    zulage58WahrtHoechstgrenze ⟨2026, 1, 1⟩ false false true 1 300000 40 40 = some false := by decide
+example : leitungsZulagenWahrenHoechstgrenze ⟨2026, 1, 1⟩ false false 300000 0 300000 = some true ∧
+    leitungsZulagenWahrenHoechstgrenze ⟨2026, 1, 1⟩ false false 300001 0 300000 = some false ∧
+    leitungsZulagenWahrenHoechstgrenze ⟨2026, 1, 1⟩ true false 1 0 300000 = some false ∧
+    leitungsZulagenWahrenHoechstgrenze ⟨2026, 1, 1⟩ false true 1 0 300000 = some false ∧
+    leitungsZulagenWahrenHoechstgrenze ⟨2024, 1, 1⟩ false false 1 0 300000 = none := by decide
+example : stellvertreterWahrtHoechstgrenze ⟨2026, 1, 1⟩ false false 50 100 = some true ∧
+    stellvertreterWahrtHoechstgrenze ⟨2026, 1, 1⟩ false false 51 100 = some false ∧
+    stellvertreterWahrtHoechstgrenze ⟨2026, 1, 1⟩ false true 50 100 = some false := by decide
 example : verwaltungsdienstzulage ⟨2026, 9, 1⟩ true .b 1 = some 0 ∧
     pflegedienstzulage ⟨2026, 9, 1⟩ true true .krankenpflegeOderHebamme .b 5 = some 0 := by decide
 

@@ -104,15 +104,17 @@ def zuschuss (stichtag : Datum) (ticketErstattet : Bool) (meter : Nat) (regelmae
 def monatsersterAb (d : Datum) : Datum :=
   if d.tag == 1 then d else (⟨d.jahr, d.monat, 1⟩ : Datum).plusMonate 1
 
-/-- § 64 Abs 7: ab wann ein neuer Zuschuss (`erstanspruch`) oder eine Erhöhung wirkt. Bei Meldung binnen einer Woche (letzter
+/-- § 64 Abs 7: `meldung` ist der Tag der schriftlichen Meldung. Ab wann ein neuer Zuschuss (`erstanspruch`) oder eine Erhöhung wirkt. Bei Meldung binnen einer Woche (letzter
     Tag nach der Regel des Zivilrechts, **Lesart**) wird eine Neubemessung ab dem ersten Monatsersten ab der Änderung
     wirksam (Satz 3); ab wann ein rechtzeitig gemeldeter erstmaliger Anspruch gebührt, sagt der Absatz nicht: `none`. Bei
     späterer Meldung gebührt beides ab dem ersten Monatsersten ab der Meldung (Satz 2). Eine `verringerung` fällt unter die
-    „übrigen Fälle“ (Satz 3): Sie wirkt ab dem ersten Monatsersten ab der Änderung, auch bei später Meldung.
+    „übrigen Fälle“ (Satz 3): Sie wirkt ab dem ersten Monatsersten ab der Änderung, auch bei später Meldung. Änderungen vor
+    dem 1. September 2025: `none`.
     @key 20000488/p64/abs7/satz1
     @key 20000488/p64/abs7/satz2
     @key 20000488/p64/abs7/satz3 -/
 def zuschussAb (erstanspruch verringerung : Bool) (aenderung meldung : Datum) : Option Datum :=
+  if Datum.lt aenderung ⟨2025, 9, 1⟩ then none else
   if verringerung then some (monatsersterAb aenderung) else
   match (Regel.zivilrecht.ende argKalender (aenderung.plusTage 7).toTag).rechtzeitig meldung.toTag with
   | .ja => if erstanspruch then none else some (monatsersterAb aenderung)
@@ -147,11 +149,11 @@ def monatsanspruch (kaufpreisCent : Nat) : Rat := (kaufpreisCent : Rat) / 12
 
 /-! ## Sätze -/
 
-/-- § 64 Abs 1: Genau zwei Kilometer sind nicht mehr als zwei Kilometer. -/
+/-- § 64 Abs 1 (folgt unmittelbar aus der Definition): Genau zwei Kilometer sind nicht mehr als zwei Kilometer. -/
 theorem genau_zwei_kilometer (r : Bool) : anspruchsStrecke 2000 r = false := by
   simp [anspruchsStrecke]
 
-/-- § 64a Abs 7: Für Zeiten mit erstattetem Jahresticket gibt es nie einen Zuschuss. -/
+/-- § 64a Abs 7 (folgt unmittelbar aus der Definition): Für Zeiten mit erstattetem Jahresticket gibt es nie einen Zuschuss. -/
 theorem ticket_schliesst_zuschuss_aus (t : Datum) (m : Nat) (r : Bool) (a e : Rat) (h : Datum.lt t ⟨2025, 9, 1⟩ = false) :
     zuschuss t true m r a e = some 0 := by
   simp [zuschuss, h]

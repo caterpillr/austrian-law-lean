@@ -10,7 +10,8 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung vom
 27. Dezember 2026. § 43 `LTI40041585` (seit 1. Jänner 2020), § 44 `LTI40055642` und § 45 `LTI40055643` (beide seit
 1. September 2026), § 44a `LTI40051684` (seit 1. Jänner 2025), § 157 `LTI40055658`,
-§ 86 `LTI40045380`, § 115 `LTI40053716`, § 121 `LTI40052241`, § 149 `LTI40055657`. Frühere Fassungen (nur zum
+§ 86 `LTI40045380`, § 115 `LTI40053716`, § 121 `LTI40052241`, § 149 `LTI40055657`,
+§ 124 `LTI40053091`. Frühere Fassungen (nur zum
 Vergleich gelesen): § 43 `LTI40038521` (bis Ende 2019, mit demselben Zeitraum) und `LTI40032229` (Fassung 2012: fünf
 Jahre für den zweiten Schritt), § 44 `LTI40049689`, `LTI40041541`, `LTI40032230`, § 45 `LTI40051789`.
 
@@ -140,7 +141,8 @@ def terminStufe (stichtag : Datum) (stufe : Nat) (ohneMatura : Bool) : Datum :=
 /-- § 43: die am Tag `tag` erreichte Entlohnungsstufe (1 bis 20). Vor dem 1. Jänner 2020 ist die frühere Fassung maßgebend
     und nicht modelliert (`none`); im 8. Abschnitt gilt § 43 nicht (`none`). `nichtWirksam` sind die vor `tag` liegenden
     Monate Karenzurlaub, die nach § 86 nicht zählen; sie verschieben den Stichtag (**Lesart**). Die Stufe 3a der Gruppe b ohne
-    Matura zählt hier als 3 (`inStufe3a`).
+    Matura zählt hier als 3 (`inStufe3a`). Für Gruppe b ohne Reifeprüfung mit Vertrag aus der Zeit vor 2012 (§ 157 Abs 3,
+    Stufen 9a und 13a, nicht gerechnet) und für übernommene Bedienstete (§ 5) kann die Stufe abweichen.
     @key 20000488/p86/abs1 -/
 def stufeAm (abschnitt8 : Bool) (nichtWirksam : Nat) (stichtag tag : Datum) (ohneMatura : Bool) : Option Nat :=
   if abschnitt8 || Datum.lt tag ⟨2020, 1, 1⟩ then none
@@ -148,10 +150,11 @@ def stufeAm (abschnitt8 : Bool) (nichtWirksam : Nat) (stichtag tag : Datum) (ohn
     Datum.le (terminStufe (stichtag.plusMonate nichtWirksam) k ohneMatura) tag).length)
 
 /-- § 43 Abs 3: ob eine Person der Gruppe b ohne Reifeprüfung am Tag `tag` in der Zwischenstufe 3a ist: ab dem Termin nach
-    sechs Jahren bis zum Termin in die Stufe 4.
+    sechs Jahren bis zum Termin in die Stufe 4. Vor 2020 und im 8. Abschnitt (§ 121): `none`.
     @key 20000488/p43/abs3/satz1 -/
-def inStufe3a (stichtag tag : Datum) : Bool :=
-  Datum.le (termin (stichtag.plusJahre 6)) tag && Datum.lt tag (terminStufe stichtag 4 true)
+def inStufe3a (abschnitt8 : Bool) (stichtag tag : Datum) : Option Bool :=
+  if abschnitt8 || Datum.lt tag ⟨2020, 1, 1⟩ then none
+  else some (Datum.le (termin (stichtag.plusJahre 6)) tag && Datum.lt tag (terminStufe stichtag 4 true))
 
 /-! ## Vorrückungsstichtag (§ 44, Dienstverhältnisse ab 1. September 2026) -/
 
@@ -207,7 +210,8 @@ def vorrueckungsstichtag (anstellung : Datum) (halbmonate : Nat) : Option Datum 
 /-- § 44 Abs 8: ob eine Vordienstzeit noch angerechnet werden kann: Mitteilung binnen drei Monaten und Nachweis bis zum Ablauf
     eines Jahres nach dem Tag der Belehrung. Die Verschiebung eines Fristendes an einem freien Tag folgt der Regel des
     Zivilrechts (**Lesart**); ist der Karfreitag erheblich, kann die Antwort `offen` sein. Bei Dienstbeginn vor dem
-    1. September 2026 gilt die frühere Fassung: `none`.
+    1. September 2026 gilt die frühere Fassung: `none`. Für den 8. Abschnitt gilt statt § 44 Abs 8 der gleich lautende § 124
+    Abs 5.
     @key 20000488/p44/abs8/satz1
     @key 20000488/p44/abs8/satz2
     @key 20000488/p44/abs8/satz3 -/
@@ -221,35 +225,39 @@ def anrechenbar (dienstbeginn belehrung mitteilung nachweis : Datum) : Option We
 
 /-- § 44a: ob die Einstufung `neu` statt `regulaer` zulässig ist: höchstens drei Stufen höher, und nur wenn es zur Gewinnung
     einer besonders erfahrenen und qualifizierten Person erforderlich ist und die Erfahrung besonders geeignet ist. Eine
-    Pflicht besteht nicht („kann“).
+    Pflicht besteht nicht („kann“). Vor 2025 und im 8. Abschnitt, wo § 44a nicht gilt (§ 121 lit d; dort § 124 Abs 2 ohne
+    Grenze von drei Stufen): `none`.
     @key 20000488/p44a -/
-def hoeherZulaessig (regulaer neu : Nat) (erforderlich geeignet : Wertung) : Wertung :=
-  if neu < regulaer then .nein
-  else if neu == regulaer then .ja
-  else if regulaer + 3 < neu then .nein
-  else Wertung.und erforderlich geeignet
+def hoeherZulaessig (stichtag : Datum) (abschnitt8 : Bool) (regulaer neu : Nat) (erforderlich geeignet : Wertung) :
+    Option Wertung :=
+  if abschnitt8 || Datum.lt stichtag ⟨2025, 1, 1⟩ then none
+  else some (if neu < regulaer then .nein
+    else if neu == regulaer then .ja
+    else if regulaer + 3 < neu then .nein
+    else Wertung.und erforderlich geeignet)
 
 /-! ## Überstellung (§ 45) -/
 
 /-- § 45 Abs 3 (frühere Fassung: Abs 4) und Abs 4, 5 (früher 5, 6): die Ergänzungszulage in Cent. `neuesSchema` oder
     `niedrigereGruppe` ist die Voraussetzung. Keine Zulage, wenn für dieselbe Verwendung mehrere Schemata oder Gruppen in Betracht
     kommen oder eine Verwendungsänderung nach § 18 Abs 5 lit b zugrunde liegt. Eine Überstellung in eine höhere Gruppe desselben
-    Schemas nennt der Text nicht: `none`.
+    Schemas nennt der Text nicht: `none`, ebenso im 8. Abschnitt, wo § 45 nicht gilt (§ 121 lit e).
     @key 20000488/p45/abs3/satz1
     @key 20000488/p45/abs4
     @key 20000488/p45/abs5 -/
-def ergaenzungszulage (altCent neuCent : Nat) (neuesSchema niedrigereGruppe mehrereInBetracht ausVerwendungsaenderung : Bool) :
-    Option Nat :=
-  if !(neuesSchema || niedrigereGruppe) then none
+def ergaenzungszulage (abschnitt8 : Bool) (altCent neuCent : Nat)
+    (neuesSchema niedrigereGruppe mehrereInBetracht ausVerwendungsaenderung : Bool) : Option Nat :=
+  if abschnitt8 || !(neuesSchema || niedrigereGruppe) then none
   else if mehrereInBetracht || ausVerwendungsaenderung then some 0
   else some (altCent - neuCent)
 
 /-- § 45 Abs 2 und frühere Fassung Abs 3: die Monate der bisherigen Zeit, die nach der Überstellung in die Gruppe a zählen.
     Für Dienstverhältnisse ab 1. September 2026 zählt nach Abs 2 die ganze Zeit; davor nur das vier Jahre (mit
-    Hochschulbildung) oder sechs Jahre übersteigende Ausmaß.
+    Hochschulbildung) oder sechs Jahre übersteigende Ausmaß. Im 8. Abschnitt gilt § 45 nicht: `none`.
     @key 20000488/p45/abs2 -/
-def monateInGruppeA (dienstbeginn : Datum) (hochschule : Bool) (monate : Nat) : Nat :=
-  if Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then monate - (if hochschule then 48 else 72) else monate
+def monateInGruppeA (abschnitt8 : Bool) (dienstbeginn : Datum) (hochschule : Bool) (monate : Nat) : Option Nat :=
+  if abschnitt8 then none
+  else some (if Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then monate - (if hochschule then 48 else 72) else monate)
 
 /-! ## Sätze -/
 
@@ -306,18 +314,18 @@ example : sonstigeHalbmonate 36 = 72 ∧ sonstigeHalbmonate 37 = 73 := by decide
 
 /-- § 45: Keine Ergänzungszulage, wenn beide Schemata für dieselbe Verwendung in Betracht kommen. -/
 theorem keine_zulage_bei_wahl (a n : Nat) (s g v : Bool) (h : (s || g) = true) :
-    ergaenzungszulage a n s g true v = some 0 := by
+    ergaenzungszulage false a n s g true v = some 0 := by
   simp [ergaenzungszulage, h]
 
 /-- Die Ergänzungszulage füllt genau auf das bisherige Entgelt auf, wenn keine Ausnahme greift. -/
 theorem zulage_fuellt_auf (a n : Nat) (s g : Bool) (h : (s || g) = true) (hle : n ≤ a) :
-    ergaenzungszulage a n s g false false = some (a - n) ∧ n + (a - n) = a := by
+    ergaenzungszulage false a n s g false false = some (a - n) ∧ n + (a - n) = a := by
   constructor
   · simp [ergaenzungszulage, h]
   · omega
 
-example : ergaenzungszulage 300000 280000 true false true false = some 0 := keine_zulage_bei_wahl _ _ _ _ _ rfl
-example : ergaenzungszulage 300000 280000 true false false false = some 20000 ∧ 280000 + 20000 = 300000 :=
+example : ergaenzungszulage false 300000 280000 true false true false = some 0 := keine_zulage_bei_wahl _ _ _ _ _ rfl
+example : ergaenzungszulage false 300000 280000 true false false false = some 20000 ∧ 280000 + 20000 = 300000 :=
   zulage_fuellt_auf 300000 280000 true false rfl (by decide)
 
 /-! ## Beispiele -/
@@ -331,8 +339,8 @@ example : stufeAm false 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = some 4 ∧ s
     stufeAm true 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = none := by decide +kernel
 example : achterAbschnitt true false ⟨2020, 1, 1⟩ = true ∧ achterAbschnitt true false ⟨2019, 12, 31⟩ = false ∧
     achterAbschnitt true true ⟨2019, 12, 31⟩ = true ∧ achterAbschnitt false true ⟨2026, 1, 1⟩ = false := by decide
-example : inStufe3a ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = true := by decide +kernel
-example : inStufe3a ⟨2020, 1, 15⟩ ⟨2027, 1, 1⟩ = false := by decide +kernel
+example : inStufe3a false ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = some true := by decide +kernel
+example : inStufe3a false ⟨2020, 1, 15⟩ ⟨2027, 1, 1⟩ = some false := by decide +kernel
 example : zeitenAb 2010 = ⟨2019, 7, 1⟩ := by decide
 example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 12 6 0 48 .offen false false = some (36 + 72 + 12) := by decide
 example : angerechnetHalbmonate false false ⟨2026, 8, 31⟩ 12 6 0 48 .offen false false = none := by decide
@@ -346,12 +354,14 @@ example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ⟨202
 example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
 example : angerechnetHalbmonate false true ⟨2026, 9, 1⟩ 0 0 0 1 .nein false false = none := by decide
 example : anrechenbar ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ ⟨2020, 5, 4⟩ ⟨2020, 6, 1⟩ = none := by decide +kernel
-example : hoeherZulaessig 5 2 .ja .ja = .nein ∧ hoeherZulaessig 5 5 .nein .nein = .ja := by decide
-example : hoeherZulaessig 2 5 .ja .ja = .ja ∧ hoeherZulaessig 2 6 .ja .ja = .nein ∧ hoeherZulaessig 2 4 .offen .ja = .offen := by
+example : hoeherZulaessig ⟨2026, 1, 1⟩ false 5 2 .ja .ja = some .nein ∧
+    hoeherZulaessig ⟨2026, 1, 1⟩ false 5 5 .nein .nein = some .ja := by decide
+example : hoeherZulaessig ⟨2026, 1, 1⟩ false 2 5 .ja .ja = some .ja ∧ hoeherZulaessig ⟨2026, 1, 1⟩ false 2 6 .ja .ja = some .nein ∧
+    hoeherZulaessig ⟨2026, 1, 1⟩ false 2 4 .offen .ja = some .offen ∧ hoeherZulaessig ⟨2026, 1, 1⟩ true 2 6 .ja .ja = none := by
   decide
-example : ergaenzungszulage 300000 280000 false false false false = none := by decide
-example : ergaenzungszulage 250000 280000 true false false false = some 0 := by decide
-example : monateInGruppeA ⟨2026, 8, 31⟩ true 60 = 12 ∧ monateInGruppeA ⟨2026, 8, 31⟩ false 60 = 0 ∧
-    monateInGruppeA ⟨2026, 9, 1⟩ true 60 = 60 := by decide
+example : ergaenzungszulage false 300000 280000 false false false false = none := by decide
+example : ergaenzungszulage false 250000 280000 true false false false = some 0 := by decide
+example : monateInGruppeA false ⟨2026, 8, 31⟩ true 60 = some 12 ∧ monateInGruppeA false ⟨2026, 8, 31⟩ false 60 = some 0 ∧
+    monateInGruppeA false ⟨2026, 9, 1⟩ true 60 = some 60 ∧ monateInGruppeA true ⟨2026, 9, 1⟩ true 60 = none := by decide
 
 end AustrianLawLean.TirGVBG.Vorrueckung

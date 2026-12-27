@@ -10,7 +10,8 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung vom
 27. Dezember 2026. § 49a `LTI40053709` (seit 1. Jänner 2026), § 49b `LTI40041545` (seit 1. Jänner 2019), § 50 `LTI40032236`
 (seit 1. Jänner 2012), § 51 `LTI40055644` (seit 1. September 2026), § 52 `LTI40051657` (seit 1. Jänner 2025), § 67 `LTI40032254`
-(seit 1. Jänner 2012), § 155 `LTI40053738` (Übergang Altersteilzeit).
+(seit 1. Jänner 2012), § 155 `LTI40053738` (Übergang Altersteilzeit),
+§ 38 `LTI40032224`.
 
 **§ 49a G-VBG:** Abs 1 „in der Höhe von 50 v. H. des Unterschiedsbetrages“; Abs 2: übersteigt die Summe aus dem
 herabgesetzten Entgelt und dem Entgeltausgleich die Höchstbeitragsgrundlage, „so ist der Entgeltausgleich so zu kürzen,
@@ -63,7 +64,15 @@ Funktionen mit Stichtag geben vor dem Beginn der modellierten Fassung `none` (§
 * **Der Entgeltausgleich sinkt, nicht das Entgelt, wenn die Höchstbeitragsgrundlage erreicht wird
   (`ausgleich_nie_ueber_grundlage`).**
 
+## Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)
+
+**Sonderzahlung beim Ausscheiden:** § 38 sagt „im Monat des Ausscheidens fällig“, § 51 Abs 2 erlaubt die Auszahlung „binnen
+einem Monat nach der Beendigung“ (`sonderzahlungNachEndeBis`).
+
 ## Nicht modelliert
+
+* §§ 134 bis 136 (Überstunden, Zuschlagspauschale und Rufbereitschaft der Ärzte im 8. Abschnitt) und § 52 Abs 1 im Zuschnitt
+  des § 121 lit g.
 
 * § 49a Abs 3, § 32a (Vereinbarung der Altersteilzeit), § 155 alte Berechnung.
 * § 49b Abs 3 (Neuberechnung bei vorzeitigem Ende: der Text nennt keinen Rechenweg) und Abs 4 (Abfertigung), § 92a
@@ -165,12 +174,14 @@ def nachAustritt (verschuldenDienstgeber : Bool) (zeitraum monat betragCent ande
 
 /-! ## Auszahlung (§ 51) -/
 
-/-- § 51 Abs 1: der Zahltag des Monatsentgelts: der 15. des Monats, spätestens das Ende des Dienstverhältnisses.
+/-- § 51 Abs 1: der Zahltag des Monatsentgelts: der 15. des Monats, spätestens das Ende des Dienstverhältnisses. Vor dem
+    1. September 2026: `none`.
     @key 20000488/p51/abs1/satz1 -/
-def zahltag (jahr monat : Nat) (dienstende : Option Datum) : Datum :=
-  match dienstende with
-  | some e => if Datum.lt e ⟨jahr, monat, 15⟩ then e else ⟨jahr, monat, 15⟩
-  | none => ⟨jahr, monat, 15⟩
+def zahltag (jahr monat : Nat) (dienstende : Option Datum) : Option Datum :=
+  if jahr < 2026 || (jahr == 2026 && monat < 9) then none
+  else some (match dienstende with
+    | some e => if Datum.lt e ⟨jahr, monat, 15⟩ then e else ⟨jahr, monat, 15⟩
+    | none => ⟨jahr, monat, 15⟩)
 
 /-- § 51 Abs 2 Satz 1: der Zahltag der Sonderzahlung für das Kalendervierteljahr 1 bis 4. Vor dem 1. September 2026 oder für
     ein anderes Quartal: `none`.
@@ -184,11 +195,14 @@ def sonderzahlungstag (jahr quartal : Nat) : Option Datum :=
     | 4 => some ⟨jahr, 11, 15⟩
     | _ => none
 
-/-- § 51 Abs 2 Satz 2: endet das Dienstverhältnis vor dem Ablauf des Kalendervierteljahres, ist die Sonderzahlung bis zu einem
-    Monat nach der Beendigung auszuzahlen. Ein Fristende an einem freien Tag folgt der Regel des Zivilrechts (**Lesart**).
+/-- § 51 Abs 2 Satz 2 und § 38: bis wann die Sonderzahlung bei einem Ende vor dem Ablauf des Kalendervierteljahres zu zahlen ist.
+    Nach § 51 Abs 2 bis zu einem Monat nach der Beendigung (Fristende an einem freien Tag nach der Regel des Zivilrechts,
+    **Lesart**), nach § 38 ist sie „im Monat des Ausscheidens fällig“. Das Verhältnis ist offen: früheste Lesart ist der
+    Monatsletzte des Ausscheidens, späteste das Ende der Monatsfrist.
     @key 20000488/p51/abs2/satz2 -/
 def sonderzahlungNachEndeBis (dienstende : Datum) : Ende :=
-  Regel.zivilrecht.ende argKalender (dienstende.plusMonate 1).toTag
+  Ende.aus (⟨dienstende.jahr, dienstende.monat, Datum.tageImMonat dienstende.jahr dienstende.monat⟩ : Datum).toTag
+    (Regel.zivilrecht.ende argKalender (dienstende.plusMonate 1).toTag).spaet
 
 /-- § 51 Abs 4: kaufmännische Rundung eines Betrages in Cent (ab einem halben Cent aufwärts).
     @key 20000488/p51/abs4 -/
@@ -199,7 +213,8 @@ def kaufmaennisch (cent : Rat) : Int := (cent + 1 / 2).floor
 /-- § 52 Abs 5: ob die pauschalierte Nebengebühr am Tag `tag` ruht, wenn die Abwesenheit (aus einem anderen Grund als Urlaub
     oder Dienstunfall) am `beginn` anfängt und am `letzter` Tag endet. Die Monatsfrist endet entweder am Tag vor dem
     gleichbezeichneten Tag des Folgemonats oder an diesem; der Text sagt nicht, welches. Am Grenztag ist das Ergebnis `offen`.
-    Vor dem 1. Jänner 2025: `none`.
+    Vor dem 1. Jänner 2025: `none`. Für die Überstundenzuschlagspauschale gilt stattdessen § 135 Abs 5 (Ruhen ab dem Tag nach
+    Ablauf des Monats), das ist nicht gerechnet.
     @key 20000488/p52/abs5/satz2
     @key 20000488/p52/abs5/satz1 -/
 def nebengebuehrRuht (beginn letzter tag : Datum) : Option Wertung :=
@@ -230,7 +245,11 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 7: ob eine pauschalierte Nebengebühr in einem Zeitraum herabgesetzter Wochendienstzeit oder Teilzeit zusteht.
-    @key 20000488/p52/abs7/satz1 -/
+    Der Schlussteil (laufende Pauschalen erlöschen mit der Maßnahme und leben nicht von selbst wieder auf) wird nicht gerechnet.
+    @key 20000488/p52/abs7/satz1
+    @key 20000488/p52/abs7/lita
+    @key 20000488/p52/abs7/litb
+    @nicht-modelliert 20000488/p52/abs7/s1: Erlöschen laufender Pauschalen und Wiederaufleben nach der Maßnahme. -/
 def pauschaleBeiTeilzeit (teilzeit : Bool) (a : Art) : Bool :=
   !teilzeit || (a == .andere)
 
@@ -239,6 +258,7 @@ def pauschaleBeiTeilzeit (teilzeit : Bool) (a : Art) : Bool :=
 /-- § 67 Abs 5: die zulässige Räumungsfrist in Monaten bei einer ortsüblichen Frist `ortsueblich`: verkürzbar bis auf einen
     Monat, wenn das dienstliche Interesse es erfordert; verlängerbar bis insgesamt zwölf Monate, wenn glaubhaft gemacht wird, dass
     keine andere Wohnung zu erhalten war.
+    @key 20000488/p67/abs5/satz1
     @key 20000488/p67/abs5/satz2
     @key 20000488/p67/abs5/satz3 -/
 def raeumungsfristZulaessig (ortsueblich monate : Nat) (dienstlichesInteresse glaubhaft : Bool) : Bool :=
@@ -294,12 +314,13 @@ example : ersterMonat ⟨2027, 2, 15⟩ 280000 = 140000 := by decide +kernel
 example : letzterMonat ⟨2027, 3, 31⟩ 310000 = 310000 ∧ letzterMonat ⟨2027, 3, 10⟩ 310000 = 100000 := by decide +kernel
 example : nachAustritt true 6 4 200000 150000 = 50000 ∧ nachAustritt false 6 1 200000 0 = 0 ∧
     nachAustritt true 6 7 200000 0 = 0 := by decide
-example : zahltag 2027 3 (some ⟨2027, 3, 14⟩) = ⟨2027, 3, 14⟩ ∧ zahltag 2027 3 (some ⟨2027, 3, 15⟩) = ⟨2027, 3, 15⟩ ∧
-    zahltag 2027 3 none = ⟨2027, 3, 15⟩ := by decide
+example : zahltag 2027 3 (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 14⟩ ∧
+    zahltag 2027 3 (some ⟨2027, 3, 15⟩) = some ⟨2027, 3, 15⟩ ∧ zahltag 2027 3 none = some ⟨2027, 3, 15⟩ ∧
+    zahltag 2026 8 none = none := by decide
 example : sonderzahlungstag 2027 1 = some ⟨2027, 3, 15⟩ ∧ sonderzahlungstag 2027 2 = some ⟨2027, 6, 15⟩ ∧
     sonderzahlungstag 2027 3 = some ⟨2027, 9, 15⟩ ∧ sonderzahlungstag 2027 5 = none ∧ sonderzahlungstag 2026 2 = none := by decide
 -- 28. Februar 2027 ist ein Sonntag: die Frist endet am 1. März.
-example : sonderzahlungNachEndeBis ⟨2027, 1, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
+example : sonderzahlungNachEndeBis ⟨2027, 1, 31⟩ = .offen (Datum.toTag ⟨2027, 1, 31⟩) (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
 example : kaufmaennisch (5 / 2) = 3 ∧ kaufmaennisch (249 / 100) = 2 := by decide +kernel
 example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some .nein := by decide +kernel
 example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ = some .nein := by decide +kernel

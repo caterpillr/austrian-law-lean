@@ -321,6 +321,11 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   ([§ 26 AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206209/NOR40206209.html) · [Modell](AustrianLawLean/AZG/Aufzeichnungen25.lean)).
   Auch der Anspruch auf die Aufzeichnungen selbst kann nach dem Kollektivvertrag verfallen.
 
+* **Tiroler Gemeindedienst, Vordienstzeiten:** Teilen Sie frühere Zeiten binnen drei Monaten nach der Belehrung darüber mit, und
+  weisen Sie sie binnen einem Jahr nach der Belehrung nach; sonst zählen sie nicht ([§ 44 Abs 8 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055642/LTI40055642.html), für Gesundheits- und
+  Sozialberufe in Spitälern und Heimen [§ 124 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053091/LTI40053091.html)). Das
+  Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
 

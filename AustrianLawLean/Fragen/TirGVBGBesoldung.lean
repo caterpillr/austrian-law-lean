@@ -29,7 +29,8 @@ theorem frage_vorrueckung_april :
 /-- **Frage:** Sie fangen am 1. September 2026 in der Verwaltung oder im Handwerk bei einer Tiroler Gemeinde (Entlohnungsschema
     I oder II) an und haben zehn Jahre in der Privatwirtschaft
     gearbeitet, die für Ihre Aufgabe nicht besonders wichtig waren. Werden alle zehn Jahre angerechnet? **Antwort:** Nein.
-    Es zählen drei Jahre ganz und drei weitere Jahre zur Hälfte, zusammen viereinhalb Jahre. -/
+    Es zählen drei Jahre ganz und drei weitere Jahre zur Hälfte, zusammen viereinhalb Jahre. Dafür müssen Sie die Zeiten
+    binnen drei Monaten nach der Belehrung mitteilen und binnen einem Jahr nachweisen. -/
 theorem frage_vordienstzeiten :
     Vorrueckung.angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 0 120 .nein false false = some 108 := by decide
 
@@ -40,10 +41,12 @@ theorem frage_vordienstzeit_zu_spaet :
     Vorrueckung.anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 6, 1⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie melden Ihrer Tiroler Gemeinde die Geburt Ihres Kindes erst sechs Wochen danach. Bekommen Sie die
-    Kinderzulage trotzdem rückwirkend ab der Geburt? **Antwort:** Nein. Bei einer Meldung nach mehr als einem Monat gibt es
-    die Zulage erst ab dem nächsten Monatsersten. -/
+    Kinderzulage trotzdem rückwirkend ab der Geburt? **Antwort:** Nein, außer Sie weisen nach, dass Sie erst später davon
+    erfahren haben; dann läuft der Monat ab der Kenntnis. Sonst gibt es die Zulage ab dem nächsten Monatsersten, bei einer
+    Meldung an einem Monatsersten ab diesem Tag. -/
 theorem frage_kinderzulage_verspaetet :
-    Zulagen.kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 21⟩ = some ⟨2027, 5, 1⟩ := by decide +kernel
+    Zulagen.kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 21⟩ = some ⟨2027, 5, 1⟩ ∧
+      Zulagen.kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 21⟩ = some ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- **Frage:** Sie und der andere Elternteil arbeiten beide bei einer Tiroler Gemeinde. Das Kind lebt nur bei Ihnen, der Anspruch
     des anderen ist älter. Bekommen Sie die Kinderzulage? **Antwort:** Ja. Zuerst zählt, in wessen Haushalt das Kind lebt. -/
@@ -52,8 +55,9 @@ theorem frage_kinderzulage_haushalt :
   decide
 
 /-- **Frage:** Sie pflegen in einem Altenheim einer Tiroler Gemeinde und machen im Schichtdienst einen Nachtdienst mit sechs
-    Stunden Arbeit zwischen 22 und 6 Uhr. Bekommen Sie dafür eine Nachtdienstzulage? **Antwort:** Ja, 1,25 Prozent eines
-    festgelegten Monatsgehalts je Nachtdienst. Unter sechs Stunden gibt es keine. -/
+    Stunden Arbeit zwischen 22 und 6 Uhr. Bekommen Sie dafür eine Nachtdienstzulage? **Antwort:** Ja, je Nachtdienst 1,25 Prozent des
+    Monatsgehalts eines Tiroler Vertragsbediensteten im Schema Gesundheit und Sozialbetreuung, Klasse 12, Stufe 9. Unter sechs
+    Stunden gibt es keine. -/
 theorem frage_nachtdienst :
     Zulagen.nachtdienstzulage ⟨2026, 1, 1⟩ true false true 360 320000 = some 4000 ∧
       Zulagen.nachtdienstzulage ⟨2026, 1, 1⟩ true false true 359 320000 = some 0 := by decide +kernel
@@ -71,7 +75,8 @@ theorem frage_zwei_kilometer : Fahrtkosten.anspruchsStrecke 2000 true = false :=
     rechtzeitig? **Antwort:** Offen. Das Gesetz sagt „bis zum Ablauf des ersten Kalendermonats der Gültigkeitsdauer“; ob
     damit der März oder der erste volle Monat April gemeint ist, ist nicht entschieden. Spätestens ab dem 1. April bekommen Sie die Erstattung
     jedenfalls. Für den März beantragen Sie sie besser bis 31. März. -/
-theorem frage_ticket_frist : Fahrtkosten.ansuchenRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = some .offen := by decide +kernel
+theorem frage_ticket_frist : Fahrtkosten.ansuchenRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = some .offen ∧
+    Fahrtkosten.erstattungAbBeiVerspaetung ⟨2027, 4, 1⟩ = ⟨2027, 4, 1⟩ := by decide +kernel
 
 /-- **Frage:** Sie arbeiten bei einer Tiroler Gemeinde und bekommen eine monatliche Pauschale, etwa für Überstunden. Sie sind
     seit drei Monaten ununterbrochen krank, ohne Dienstunfall. Läuft die Pauschale weiter? **Antwort:** Nein. Nach mehr als einem Monat Abwesenheit ruht sie, Urlaub und Dienstunfall ausgenommen. -/

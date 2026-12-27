@@ -735,6 +735,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/TirGVBG/Anfall.lean",
         "AustrianLawLean/TirGVBG/Zuwendungen.lean"
       ]
     },
@@ -1216,6 +1217,76 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/TirGVBG/Fahrtkosten.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LTI40051665",
+      "hash": "sha256:824f09874c94ed92f07ea387b0146adf7f0f073a669eb10947ffb4dfdd66c194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "LTI40051686",
+      "hash": "sha256:da2f737a0b7730428dd208c7d28c23f4973061e86b5a8748b57704307d1b5e10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "LTI40051669",
+      "hash": "sha256:416238953fc1abf534ffc352cf57f430a34de909533a749a4253ba9368498db4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "LTI40051670",
+      "hash": "sha256:79bb81f310aa096913d56e44b13399002be8fede6a1377c26995c8c636399650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "LTI40053091",
+      "hash": "sha256:8d5ac59f35e73dcfd03cc61c5b2fb781c522f644bfd37bdb0d9defef5abe4f18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Vorrueckung.lean"
       ]
     }
   ],

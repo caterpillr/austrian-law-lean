@@ -4444,7 +4444,7 @@
 | [`TirGVBG/Mehrleistung.lean`](AustrianLawLean/TirGVBG/Mehrleistung.lean) | § 29 G-VBG 2012 (Tirol) | `meldung_wochenende`, `sonntag_nie_freizeit`, `abzugelten_grenze` |
 | [`TirGVBG/Urlaub.lean`](AustrianLawLean/TirGVBG/Urlaub.lean) | §§ 74, 75, 76 Abs 2, 78, 79, 150 G-VBG 2012 (Tirol) | `tir_urlaub_grenze`, `tir_eintritt_grenze`, `tir_verfall_grenze` |
 | [`TirGVBG/Vorrueckung.lean`](AustrianLawLean/TirGVBG/Vorrueckung.lean) | §§ 43 bis 45 G-VBG 2012 Tirol: Vorrückung, Vorrückungsstichtag, Überstellung | `stichtag_erster_april`, `sonstige_hoechstens` |
-| [`TirGVBG/Zulagen.lean`](AustrianLawLean/TirGVBG/Zulagen.lean) | §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `haushalt_vor_alter`, `nie_beide_zulagen` |
+| [`TirGVBG/Zulagen.lean`](AustrianLawLean/TirGVBG/Zulagen.lean) | §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `pflegezulage_stufengrenzen`, `vdz_sprung_a` |
 | [`TirGVBG/Zuwendungen.lean`](AustrianLawLean/TirGVBG/Zuwendungen.lean) | §§ 38, 50, 65, 65a, 99 G-VBG 2012 (Tirol), OGH 8 ObA 67/12d | `tir_jubilaeum_anspruch`, `treue_deckel_grenze`, `tir_jubilaeum_45_bei_ausscheiden` |
 | [`TirGWO/Wahlrecht.lean`](AustrianLawLean/TirGWO/Wahlrecht.lean) | §§ 7, 8 TGWO, §§ 5, 6 IWO, § 27 TGO (Gemeindewahl Tirol und Innsbruck) | `tir_kurz_voruebergehend_nicht`, `tir_innsbruck_gleich` |
 | [`TirHPG/Anwendungsbereich.lean`](AustrianLawLean/TirHPG/Anwendungsbereich.lean) | § 2 Abs 1 und 2 THPG (Landesrecht Tirol) | `thpg_heim_grenze_drei`, `heim_nie_bei_drei`, `thpg_ausnahme_nein`, `thpg_schweigen_beispiele` |
