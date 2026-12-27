@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (26)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (45)](#15-bis-17-jahre) · [18 (39)](#18-jahre) · [19 bis 28 (27)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (26)](#bis-13-jahre) · [14 (25)](#14-jahre) · [15 bis 17 (45)](#15-bis-17-jahre) · [18 (39)](#18-jahre) · [19 bis 28 (27)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -68,6 +68,7 @@ Mit 14 sind Sie mündig minderjährig: Vieles entscheiden Sie nun selbst, und Si
 | 14 | Geld und Pension | Leben Sie nicht mit einem Erziehungsberechtigten im Haushalt, können Sie in Tirol selbst Mindestsicherung beantragen (nicht, wenn die Obsorge schon beim Jugendhilfeträger liegt). | am Geburtstag | [§ 29 Tiroler Mindestsicherungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039855/LTI40039855.html) · [Modell](AustrianLawLean/TMSG/Verfahren.lean) |
 | 14 | Familie und Recht | Wurden Sie mit gespendetem Samen oder gespendeter Eizelle gezeugt, können Sie Auskunft über die Spenderin oder den Spender verlangen. | am Geburtstag | [§ 20 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168506/NOR40168506.html) · [Modell](AustrianLawLean/FMedG/Spende.lean) |
 | 14 | Wählen und Staat | Sie können die ID Austria bekommen. | am Geburtstag | [§ 4a E-Government-Gesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263222/NOR40263222.html) · [Modell](AustrianLawLean/EGovG/Identifikation.lean) |
+| 14 | Schule und Ausbildung | Die digitale Schülerkarte (edu.digicard) beantragen Sie selbst, davor tun es die Eltern. Nötig ist die ID Austria, und die Karte muss es technisch schon geben. | am Geburtstag | [§ 57b Schulunterrichtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264632/NOR40264632.html) · [Modell](AustrianLawLean/SchUG/Schulalltag.lean) |
 | 14 | Gesundheit und Körper | Piercen im Studio ist erlaubt, unter 18 mit schriftlicher Zustimmung der Eltern (außer die Stelle heilt voraussichtlich binnen 24 Tagen). | am Geburtstag | [§ 2 Piercing- und Tätowierverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40100339/NOR40100339.html) · [Modell](AustrianLawLean/GewO/Koerper.lean) |
 | 14 | Verkehr | Im Auto sichert der Lenker Kinder unter 14: unter 135 cm mit Kindersitz, sonst mit Gurt (Ausnahmen unten). | um den Geburtstag | [§ 106 Kraftfahrgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251915/NOR40251915.html) · [Modell](AustrianLawLean/KFG/Kindersitz.lean) |
 | 14 | Wählen und Staat | Erwerben Ihre Eltern für Sie eine fremde Staatsangehörigkeit, verlieren Sie ab 14 die österreichische nur, wenn Sie selbst zugestimmt haben. | am Geburtstag | [§ 27 Staatsbürgerschaftsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html) · [Modell](AustrianLawLean/StbG/Verlust.lean) |

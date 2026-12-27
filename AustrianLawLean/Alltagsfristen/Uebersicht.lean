@@ -60,6 +60,8 @@ import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Schulpartner
+import AustrianLawLean.SchUG.Suspendierung
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.TNRSG.Jugendliche
@@ -1470,6 +1472,20 @@ theorem fernbleiben_hinweis :
     SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ true true false { zusammenhaengend := 6 } = false ∧
     SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
     [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Suspendierung und Klassenforum: vier Wochen, mit Antrag auf Ausschluss höchstens sechs; Begleitung bei vier Tagen, offen bei weniger als vier
+    Schultagen, Mitteilung bis zum vierten Schultag; Vorstellung binnen zwei, Beschwerde binnen vier Wochen, beide ohne Aufschub. Das Klassenforum verlangen die Eltern von acht der 24 Kinder, die Einladung geht zwei Wochen vorher hinaus. -/
+theorem suspendierung_klassenforum_hinweise :
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [] false = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 29 [] true = some false ∧
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] true = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [15] true = some false ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] false = some false ∧
+    SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 4 4 false = .ja ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 5 3 false = .offen ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 3 3 false = .nein ∧ SchUG.Suspendierung.mitteilungBis (fun _ => false) ⟨2027, 1, 14⟩ = some ⟨2027, 1, 20⟩ ∧
+    SchUG.Suspendierung.rechtsmittel true = .vorstellung ∧ SchUG.Suspendierung.rechtsmittel false = .beschwerde ∧
+    dauer .vorstellung = .wochen SchUG.Suspendierung.Rechtsmittel.vorstellung.wochen ∧ dauer .bescheidbeschwerde = .wochen SchUG.Suspendierung.Rechtsmittel.beschwerde.wochen ∧ SchUG.Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 1, 11⟩ ⟨2027, 2, 7⟩ ⟨2027, 2, 7⟩ = false ∧
+    [7, 8].map (fun n => SchUG.Schulpartner.einzuberufen .klassenforum 24 n true) = [false, true] ∧
+    SchUG.Schulpartner.einberufungBis .klassenforum ⟨2027, 1, 14⟩ = some (SchUG.Rueckwaertsfrist.mitOderOhneVerlaengerung ((⟨2027, 1, 14⟩ : Grundlagen.Datum).toTag + 7)) ∧
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some .ja ∧
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some .nein := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

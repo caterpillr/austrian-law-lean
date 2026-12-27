@@ -308,6 +308,12 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   im Unterrichtsjahr ohne Rechtfertigung, kann die Schule es schriftlich auffordern, sich zu rechtfertigen. Antwortet es nicht binnen einer Woche ab der Zustellung, gilt es als
   abgemeldet. Das gilt nur, wenn es nicht mehr schulpflichtig ist. Ab 1. September 2027 muss die Antwort eine Rechtfertigung angeben, und die Regel gilt auch
   im freiwilligen zehnten oder elften Schuljahr ([§ 45 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245011/NOR40245011.html), [§ 33](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html), [Modell](AustrianLawLean/SchUG/Fernbleiben.lean)).
+* **Von der Schule suspendiert:** Schauen Sie sofort in die Rechtsmittelbelehrung des Bescheides. Ist es ein Mandatsbescheid, haben Sie nur zwei Wochen
+  ab der Zustellung für die Vorstellung bei der Behörde. Sonst sind es vier Wochen für die Beschwerde. Beides hält die Suspendierung nicht auf. Sie
+  dauert höchstens vier Wochen; ist ein Ausschluss beantragt, sind einmal zwei Wochen mehr möglich. Dauert sie mindestens vier Tage, muss die Schulbehörde
+  binnen vier Schultagen mitteilen, wo Ihr Kind statt der Schule betreut wird; umfasst sie weniger als vier Schultage, ist das nicht sicher ([§ 44 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273727/NOR40273727.html), [§ 57 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280800/NOR40280800.html), [§ 7 VwGVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html), [Modell](AustrianLawLean/SchUG/Suspendierung.lean)).
+* **Klassenforum:** Verlangen es die Eltern eines Drittels der Kinder und nennen sie einen Antrag, muss der Klassenlehrer das Klassenforum binnen einer Woche
+  einberufen. Die Einladung muss mindestens zwei Wochen vor der Sitzung da sein ([§ 63a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212112/NOR40212112.html), [Modell](AustrianLawLean/SchUG/Schulpartner.lean)).
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,
   zurückzukommen oder zu klagen, laufen sie ab dem Empfang dieser Aufforderung. Die zehn Jahre zählen ab dem Eintritt des Scheidungsgrundes.
 * **Irrtum:** Die drei Jahre gelten nur, wenn die andere Seite nicht arglistig getäuscht hat; die Anfechtung wegen Drohung ist hier nicht

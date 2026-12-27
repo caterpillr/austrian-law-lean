@@ -38,7 +38,7 @@ nicht (`lesarten_unterscheiden`).
 
 ## Nicht modelliert
 
-* Wer als Schulleitung handelt und wie eine Lehrperson die Schulleitung verständigt; die Abs 1 und 3 des § 48.
+* Wer als Schulleitung handelt und wie eine Lehrperson die Schulleitung verständigt; Abs 1 des § 48. Die Verständigungen nach einem Ausschluss (Abs 3) stehen in `SchUG.Ausschluss`.
 * Die Wertungen selbst (wann Pflichten „offenbar“ nicht erfüllt werden und welche Fragen „wichtig“ sind).
 * Schulen außerhalb des SchUG (etwa die Schulen für Berufstätige) und volljährige Schülerinnen und Schüler.
 * Materialien nicht gelesen.
