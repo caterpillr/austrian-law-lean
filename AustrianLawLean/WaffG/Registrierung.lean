@@ -66,8 +66,11 @@ Abfragen: `ris.py judikatur "WaffG §33" --gericht Vwgh --text` (zwei Treffer) u
   Modell betrifft nur den Erwerb durch einen Menschen; die juristische Person (Registrierung auf einen
   waffenrechtlichen Verantwortlichen, § 33 Abs 1 Satz 2) ist nicht modelliert.
 * Zu § 31 (AP 209c, Gruppe 6): `ris.py judikatur "WaffG §31" --gericht Vwgh --text` (drei Treffer, alle zu § 31 WaffG 1967 und 1986,
-  Ausnahmen für Gewerbetreibende und Sachverständige; keiner zur Eignung der Munition). Zu § 16 Abs 1 wurde nicht abgefragt; das Modell
-  setzt nur den Wortlaut um.
+  Ausnahmen für Gewerbetreibende und Sachverständige; keiner zur Eignung der Munition).
+* **VfGH G 152/2025** vom 28. September 2026 (Dokumentnummer `JFR_20260928_25G00152_01`), zu § 41 Abs 1 WaffG in der Fassung bis 27. April 2026: Die Wortfolge
+  „oder Munition in großem Umfang“ war verfassungswidrig, weil dem Gesetz »keine Gesichtspunkte zu entnehmen« sind, die große von kleinen Mengen abgrenzen.
+  § 16 Abs 1 verwendet heute dieselben Worte; über ihn hat der Gerichtshof nicht entschieden. Das Merkmal „in einem räumlichen Naheverhältnis zueinander“ ist bestimmt genug, gemeint sein
+  können je nach Umständen »Wohnungen, Gebäude oder Liegenschaften«. Zu melden ist auch, wenn die Grenze nur vorübergehend überschritten ist.
 
 ## Befunde
 
@@ -101,7 +104,7 @@ aussieht. Wer „geeignet“ als Wertung lesen will, stellt das Feld wie die Fel
 
 * Die sichere Verwahrung selbst (§ 15; Verordnung des Bundesministers für Inneres, 2. WaffV): im Modul
   `WaffG.Verlaesslichkeit` nur als Prognoseparameter und Entziehungsregel; Munition „in großem Umfang“
-  (§ 16 Abs 1), Vorschreibung ergänzender Sicherungsmaßnahmen und Untersagung (§ 16 Abs 2, 3).
+  (§ 16 Abs 1; das Gesetz nennt keine Menge, siehe VfGH G 152/2025), Vorschreibung ergänzender Sicherungsmaßnahmen und Untersagung (§ 16 Abs 2, 3).
 * Die Pflichten des Gewerbetreibenden im Einzelnen (§ 33 Abs 2, 3, 4, 6), die Registrierung für
   juristische Personen, Wohnsitz in anderen Mitgliedstaaten, Verbringen aus dem Ausland (Abs 8) nur
   als Text, Nachregistrierung (§ 58).

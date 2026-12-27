@@ -13,8 +13,8 @@ Zum Vergleich gelesen: § 7 in der Fassung vom
 gelten so ab 1. September 2018 (§ 34 Abs 37, BGBl. I Nr. 53/2018). Die Entscheidungsfunktionen (`ablehnung`, `pflicht`,
 `ohneGrundAblehnbareStunden`, `anfechtungRechtzeitig`, `tagHoechst`, `nachParagraf7`, `bewilligungMoeglich`, `ueberZwoelf`,
 `tagUeberZwoelfMoeglich`, `wocheUeberSechzigMoeglich`, `wahlRechtzeitig`) geben für frühere Tage keine Antwort; die alten Fassungen
-werden nicht nachgerechnet. Die übrigen Funktionen sind Hilfsrechnungen ohne Datum. Von § 20 ist nur Abs 1 modelliert, und nur als
-Frage, ob die §§ 7 und 9 dann nicht gelten; die Anzeige nach Abs 2 und die übrigen Folgen kommen mit Paket 3.
+werden nicht nachgerechnet. Die übrigen Funktionen sind Hilfsrechnungen ohne Datum. Von § 20 ist hier nur Abs 1 modelliert, und nur als
+Frage, ob die §§ 7 und 9 dann nicht gelten; Abs 2 und die übrigen Bestimmungen stehen in `AZG.Dienstplan19b`.
 
 Materialien: Die Begründung zum Initiativantrag 303/A XXVI. GP (zu Art 1 Z 8) hatte ein Ablehnungsrecht aus überwiegenden
 persönlichen Interessen vorgesehen. Gesetz wurde die Fassung des Abänderungsantrags AA-34 XXVI. GP; dessen Begründung (zu D und E)
@@ -152,7 +152,6 @@ Kündigung (Lesart); Fristende nach `Regel.zivilrecht`.
 * @nicht-modelliert p7/abs3/satz3: Anmerkung zur Aufhebung der Abs 4 und 4a.
 * @nicht-modelliert p8/abs3: Ermächtigung an den Kollektivvertrag, die Arbeiten näher zu bestimmen.
 * @nicht-modelliert p10/abs3/satz3: Ein Kollektivvertrag kann eine andere Berechnungsart vereinbaren; ihr Inhalt ist offen.
-* @nicht-modelliert p20/abs2: Anzeige an das Arbeitsinspektorat; der Rest des § 20 folgt in Paket 3.
 
 Keine Rechtsauskunft. Siehe README.
 -/

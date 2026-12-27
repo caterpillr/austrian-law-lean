@@ -291,8 +291,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WaffG/Verlaesslichkeit.lean",
-        "AustrianLawLean/Faelle/Jungjaeger.lean"
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean",
+        "AustrianLawLean/WaffG/Verlaesslichkeit.lean"
       ],
       "notiz": "Abs 1 bis 3"
     },
@@ -336,7 +337,8 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/Meldepflichten/Uebersicht.lean",
-        "AustrianLawLean/WaffG/Meldungen.lean"
+        "AustrianLawLean/WaffG/Meldungen.lean",
+        "AustrianLawLean/WaffG/WaffenErben.lean"
       ]
     },
     {
@@ -482,7 +484,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/WaffG/Jugendliche.lean"
+        "AustrianLawLean/WaffG/AusnahmenVomWaffengesetz.lean",
+        "AustrianLawLean/WaffG/Jugendliche.lean",
+        "AustrianLawLean/WaffG/Strafen.lean"
       ]
     },
     {
@@ -691,7 +695,425 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/WaffG/GewehreKategorieC.lean"
+        "AustrianLawLean/WaffG/AusnahmenVomWaffengesetz.lean",
+        "AustrianLawLean/WaffG/GewehreKategorieC.lean",
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40271924",
+      "hash": "sha256:2c4b82e8c3d4fdc91435d368b03159bcd84075e1e347fdbc09a5c9853f5f0267",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/WaffenFinden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "NOR40211503",
+      "hash": "sha256:dc1c24ecf284c2699d58758383471287dd4da29f9586f93d9ea33aa4db3cb272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/WaffenFinden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "42b",
+      "dokumentnummer": "NOR40211504",
+      "hash": "sha256:be9eb4e2a926eb670e1775eea8a7b024d2dc0930734a1d5ab470499738c6a74b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/WaffenFinden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40271921",
+      "hash": "sha256:4fcaa012ca02a9ec53e8273468028a86c177c0eee1ea9c7639624ef034c985c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41b",
+      "dokumentnummer": "NOR40271923",
+      "hash": "sha256:5d046f30ae77b852975f4252b2cc886127a2a9f5ad57a4037f846414ca9e5a01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41c",
+      "dokumentnummer": "NOR40271926",
+      "hash": "sha256:eb8f5741281f7446f07616008f885f89aa5b9d0f97654b4b36caa64e68ae3842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41d",
+      "dokumentnummer": "NOR40271927",
+      "hash": "sha256:0bbf248e87b47bbb4e0ba459635af0a7e7007ff9687182ccf39ce981abcafb33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41e",
+      "dokumentnummer": "NOR40271928",
+      "hash": "sha256:7f4e6329fa73294264175062e75f2dac7952e3962c671c046eba7168bf631394",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "44b",
+      "dokumentnummer": "NOR40271932",
+      "hash": "sha256:2614d01b515204b2e387f25c8b3b43eb59f2264eb124078cf58c6f83cd619c71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/PruefungUndUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR40271931",
+      "hash": "sha256:14688cbe38c508eef3b2e40e3bb7007ae849def1a8f1966bf7f0a4fd2262c2d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AusnahmenVomWaffengesetz.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40211507",
+      "hash": "sha256:dea8cf663dab6259bf830e432e35a511405c0df76c1f01e725b408ee16f52b9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AusnahmenVomWaffengesetz.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40211506",
+      "hash": "sha256:5ebc024d04fe7caa60f0e4ae8be58788bf7f2cea40447a50a405d3ecc57fdc37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenbehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40139135",
+      "hash": "sha256:7e386fa17f74602950f42470bb1247e11b84cc5e8192ff566578ffe1a1b2f557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenbehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40271947",
+      "hash": "sha256:4d0300457f56428ba355a9eefe9a6e4bbda9be38f683d0ef8c2fd0cf12cb4d5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenbehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40271948",
+      "hash": "sha256:56ed5896d226c2e83ac319aa84b55c71ea69a69bc37b246c0bf59462d3776b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40271949",
+      "hash": "sha256:c966d6c38530feb49fb6f47d157cd25e7153685f1839ed1538def0232cf1e8bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40033894",
+      "hash": "sha256:b84cbc6bc9d8807921e7ec39e5213b4f47bcdf2394b97d53ce84986d775532e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40119258",
+      "hash": "sha256:4e52453b1cdf71e7ec7a6600cbcc7107f40fbc5adb0687178ea5097237534a67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/DurchsuchungUndVerfall.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40271950",
+      "hash": "sha256:3b08d958277f6e1fbad51d24983d4cb6acf1af2804ca78e6d1926edabf59eced",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/DurchsuchungUndVerfall.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40271951",
+      "hash": "sha256:b626806ba053a08db061b52f787db850a10531b068c8ac7f4bf2f8de5d395fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40271957",
+      "hash": "sha256:dd820202af5f6c9dfd6fd37cd48c610f8e7b54a0d84efe01add9ab5d735f1029",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40271958",
+      "hash": "sha256:f1eeae5b4b72b88c0d39b2797e75f476e8ff7a1e539aed1692266cde0b0e6d0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40271959",
+      "hash": "sha256:aec786db62f7ba90a5de25d1a9126b037609aba4e3361cb15a11ced9fe647bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "56a",
+      "dokumentnummer": "NOR40271960",
+      "hash": "sha256:021f0772c703c7b6813cd2c35fac79753924ad4b097afeb6f31864a5785d6fe8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "56b",
+      "dokumentnummer": "NOR40271961",
+      "hash": "sha256:ba00ce5bced583ac227cd896896a587f6c77653aa8eb73c17b09f53fe0060931",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenregister.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40271965",
+      "hash": "sha256:dd59467a3286ce3c460b17309ba6443303c7da24d6295324c49215a18ca931a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40119262",
+      "hash": "sha256:396ff7700957209c519f9a5b71351a7b933eedb5fc588676098458dada3d9785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40239132",
+      "hash": "sha256:07a727eb7e56cdf66f2949cba83847ebca159435a4cc4811dff3cd581d2b2224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40211515",
+      "hash": "sha256:44cfd67c74b4f7aaad28f6fe98a3c1b8aeba54bba00600ac221355c628f641f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12066097",
+      "hash": "sha256:b047b7b70524e93c16fa82b992d5cc8281ff7405d1ffa2add0e916dc0ab49637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40271963",
+      "hash": "sha256:5f27f9cca612c095b07d18484baf8ed7534208b47cd8866e815058911596512b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40271964",
+      "hash": "sha256:020f2f9f612641e26e1ef600ef1ee7872fbbe83b96f581be6683b2cb8075163e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/AlteWaffenBehalten.lean"
       ]
     }
   ],

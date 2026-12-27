@@ -4,6 +4,7 @@ import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Registrierung
+import AustrianLawLean.WaffG.GewehreKategorieC
 
 /-!
 # Fragen: Waffenbesitzkarte und Waffenpass
@@ -137,11 +138,13 @@ open WaffG.Registrierung WaffG.Kategorien in
     registrieren lassen?
     **Antwort:** Ja, Schusswaffen der Kategorie C sind beim Erwerb unverzüglich bei einem ermächtigten
     Gewerbetreibenden zu registrieren (§ 33 Abs 1 WaffG), es sei denn, die Überlassung dauert nur bis
-    zu drei Werktage (§ 33 Abs 7). Besteht ein Waffenverbot gegen Sie, unterbleibt die Registrierung. -/
+    zu drei Werktage (§ 33 Abs 7). Besteht ein Waffenverbot gegen Sie, unterbleibt die Registrierung.
+    Seit 28. April 2026 brauchen Sie zum Kauf außerdem eine Waffenbesitzkarte, einen Waffenpass oder eine gültige Jagdkarte. -/
 theorem frage_registrierung_c :
     registrierung { kategorie := .c } = .registriert ∧
     registrierung { kategorie := .c, ueberlassungWerktage := 3 } = .kurzUeberlassung ∧
-    registrierung { kategorie := .c, waffenverbot := true } = .unterlassen .waffenverbot := by
+    registrierung { kategorie := .c, waffenverbot := true } = .unterlassen .waffenverbot ∧
+    WaffG.GewehreKategorieC.ohnePapier.darfErwerben = Grundlagen.Wertung.Wertung.nein ∧ WaffG.GewehreKategorieC.mitJagdkarte.darfErwerben = Grundlagen.Wertung.Wertung.ja := by
   decide
 
 end AustrianLawLean.Fragen.Waffen

@@ -2,6 +2,7 @@ import AustrianLawLean.AngG.AbfertigungAlt
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.MSchG.Mutterschutz
 
 /-!
 # Abfertigung alt: Selbstkündigung, Eltern, Raten und Anrechnungen (§§ 23, 23a AngG)
@@ -19,13 +20,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu den hier neu gerechneten Stellen wurde keine Rechtsprechung abgefragt; das Modul setzt den Wortlaut um.
+Zur Zählung ‚drei Monate vor Ende der Karenz‘ wurde am 27. Dezember 2026 keine Entscheidung gefunden (Rechtssätze zu
+§ 23a AngG). RS0028145 und RS0028133 (ECLI:AT:OGH0002:1975:RS0028145, ECLI:AT:OGH0002:1975:RS0028133) behandeln nur das
+Zählen von Kündigungsfristen des AngG nach § 902 ABGB. Zu den übrigen hier gerechneten Stellen wurde nichts abgefragt.
 
 ## Befunde
 
 * **Befund:** Die zehn Jahre verlangt § 23a Abs 1 nur für Alter und Alterspension. Wer wegen geminderter Arbeitsfähigkeit kündigt, braucht trotzdem drei Jahre: Nach § 23a Abs 7 gilt § 23 sinngemäß, und dort beginnt die Abfertigung erst mit drei Jahren (`angg_selbstkuendigung`).
 
 **Annahmen:** Monate werden mit Kalendermonaten gerechnet; bei Monatsenden wird auf den letzten Tag gekürzt. Die Mindestdauer des § 23 Abs 1 (drei Jahre) wird über § 23a Abs 7 auch für § 23a Abs 1 Z 2 bis 4 verlangt. Beim Entgelt nach § 23a Abs 4a werden die letzten sechzig Monate genommen und die Karenzmonate darin ausgelassen.
+‚Drei Monate vor Ende der Karenz‘ kann vom letzten Tag oder vom Tag danach zurück gezählt werden; dazwischen bleibt es
+offen (`MSchG.Mutterschutz.vorEndeRechtzeitig`, wie beim Austritt nach § 15r MSchG).
 
 ## Nicht modelliert
 
@@ -145,20 +150,15 @@ def anlassRechtzeitig : Anlass → Wertung
   | .geburt lebend frist => if lebend then frist else .nein
   | .annahme unterZwei a e => if unterZwei then fristAnnahme a e else .nein
 
-/-- Derselbe Monatstag `k` Monate früher (`k` höchstens 12), auf das Monatsende gekürzt. -/
-def monateFrueher (d : Datum) (k : Nat) : Datum :=
-  let j := if d.monat ≤ k then d.jahr - 1 else d.jahr
-  let m := if d.monat ≤ k then d.monat + 12 - k else d.monat - k
-  ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
-
 /-- § 23a Abs 3 und 4: Bei Karenz spätestens drei Monate vor deren Ende erklären, bei Karenz unter drei Monaten zwei Monate vor Ende. Zurückgerechnet:
-    Fällt der letzte Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem Werktag davor nicht entschieden (`offen`). `offen` auch für Daten vor 2000.
+    Ob vom letzten Tag oder vom Tag danach zurück gezählt wird, ist offen; an einem Sonn- oder Feiertag auch, ob der Werktag davor
+    gilt. `offen` auch für Daten vor 2000.
     @key art1p23a/abs3/s1/satz2, art1p23a/abs4/satz1, art1p23a/abs4/satz2 -/
 def fristKarenz (karenzBeginn karenzEnde erklaerung : Datum) : Wertung :=
   let kurz := Datum.lt karenzEnde (Datum.vortag (karenzBeginn.plusMonate 3))
-  let letzter := monateFrueher karenzEnde (if kurz then 2 else 3)
-  if letzter.jahr < 2000 then .offen
-  else (Fristfunktion.rueckwaerts.ende (argKalender .offen) letzter.toTag).rechtzeitig erklaerung.toTag
+  let monate := if kurz then 2 else 3
+  if (Grundlagen.DatumZurueck.monateZurueck karenzEnde monate).jahr < 2000 then .offen
+  else MSchG.Mutterschutz.vorEndeRechtzeitig monate karenzEnde erklaerung
 
 /-- Wer austritt. -/
 inductive Elternteil where
@@ -205,12 +205,14 @@ theorem angg_eltern_fristen :
     fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 3, 1⟩ = .ja ∧ fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧ fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
     fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .nein ∧ fristAnnahme ⟨2027, 1, 29⟩ ⟨2027, 3, 29⟩ = .offen ∧
     anlassRechtzeitig (.annahme true ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩) = .ja ∧ anlassRechtzeitig (.annahme false ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩) = .nein ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 29⟩ = .nein ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = .nein ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 29⟩ = .ja ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 2, 1⟩ = .nein ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 31⟩ = .offen ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 11, 1⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 10, 1⟩ = .offen ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 10, 2⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 29⟩ = .offen ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2027, 1, 2⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = .offen ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 29⟩ = .ja ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 31⟩ = .offen ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 2, 1⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 29⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 31⟩ = .offen ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 11, 2⟩ = .nein ∧
     fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 3, 30⟩ ⟨2027, 12, 30⟩ = .ja ∧ fristKarenz ⟨1998, 1, 1⟩ ⟨1998, 12, 31⟩ ⟨1998, 9, 30⟩ = .offen ∧
     fristKarenz ⟨1999, 1, 1⟩ ⟨2000, 3, 31⟩ ⟨1999, 12, 30⟩ = .offen ∧
     fristKarenz ⟨2000, 1, 1⟩ ⟨2000, 12, 31⟩ ⟨2000, 9, 29⟩ = .ja := by

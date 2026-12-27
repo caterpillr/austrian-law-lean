@@ -102,6 +102,8 @@ import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Jugendliche
+import AustrianLawLean.WaffG.GewehreKategorieC
+import AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZLPV.Mindestalter
@@ -1210,6 +1212,12 @@ theorem waffenbesitzkarte_alter (a : WaffG.Dokumente.Antragsteller) :
     (a.jagdkarte = true → WaffG.Dokumente.mindestalterWbk a true = 21) := by
   refine ⟨by simp [WaffG.Dokumente.mindestalterWbk, alter], fun h => ?_⟩
   simp [WaffG.Dokumente.mindestalterWbk, h]
+
+/-- § 47 Abs 4b und 4c WaffG: Für Sportschützen und bestimmte Soldaten gilt ein niedrigeres Alter, für Kategorie C 18, für Kategorie B 21 und 18. Für alle anderen bleiben es 21 und 25. -/
+theorem waffen_alter_sport_und_militaer :
+    WaffG.GewehreKategorieC.Gruppe.anspruchAb .allgemein = alter .waffenKategorieC ∧ WaffG.AusnahmenVomWaffengesetz.besitzkarteBAb .allgemein = alter .waffenbesitzkarte ∧
+    WaffG.GewehreKategorieC.Gruppe.anspruchAb .sportschuetze = 18 ∧ WaffG.GewehreKategorieC.Gruppe.anspruchAb .militaer = 18 ∧
+    WaffG.AusnahmenVomWaffengesetz.besitzkarteBAb .sportschuetze = 21 ∧ WaffG.AusnahmenVomWaffengesetz.besitzkarteBAb .militaer = 18 := by decide
 
 /-- Art 60 Abs 3 B-VG: Zum Bundespräsidenten gewählt werden kann nur, wer am Wahltag 35 ist. -/
 theorem bundespraesident_ab (w : BPraesWG.Wahlvorschlag.Wahlwerber) (t : Datum)
