@@ -19,7 +19,7 @@ Alle drei fragen sich, was sie tun müssen. Gegen keinen besteht ein Waffenverbo
 * **Nina hat bis 28. April 2028 Zeit,** eine Waffenbesitzkarte für das Gewehr zu beantragen oder es weiterzugeben. Stellt sie den Antrag am letzten Tag, darf sie es bis zur Entscheidung behalten (`nina_gewehr`).
 * **Das Griffstück eilt mehr:** Bis 28. April 2027 muss Nina es der Waffenbehörde melden oder weitergeben. Die Meldung gilt als Antrag auf eine Waffenbesitzkarte (`nina_griffstueck`).
 * **Otto macht sich strafbar,** solange er die Pistole behält. Es drohen bis zu zwei Jahre Freiheitsstrafe (`otto_strafe`).
-* **Bringt Otto die Pistole freiwillig zur Waffenbehörde,** bevor sie davon erfährt, wird er nicht bestraft. Geld bekommt er dafür nicht (`otto_gibt_ab`).
+* **Bringt Otto die Pistole freiwillig zur Waffenbehörde,** bevor sie davon erfährt, wird er für den Besitz nicht bestraft. Geld bekommt er dafür nicht (`otto_gibt_ab`).
 
 ## Verwendete Normen
 
@@ -44,10 +44,10 @@ open Besitzverbot (erwachsen)
 open AlteWaffenBehalten (Besitzer)
 
 /-- Karl am 28. April 2026. -/
-def karl : Besitzer := { alter := 61, jagdkarte := false, papier := false, seit := ⟨2012, 9, 3⟩, ersteRegistrierung := ⟨2012, 9, 3⟩ }
+def karl : Besitzer := { alter := 61, jagdkarte := false, papier := false, registriert := true, seit := ⟨2012, 9, 3⟩, ersteRegistrierung := ⟨2012, 9, 3⟩ }
 
 /-- Nina am 28. April 2026. -/
-def nina : Besitzer := { alter := 27, jagdkarte := false, papier := false, seit := ⟨2024, 3, 11⟩, ersteRegistrierung := ⟨2024, 3, 11⟩ }
+def nina : Besitzer := { alter := 27, jagdkarte := false, papier := false, registriert := true, seit := ⟨2024, 3, 11⟩, ersteRegistrierung := ⟨2024, 3, 11⟩ }
 
 /-- Ottos Besitz der Pistole. -/
 def otto : Strafen.Tat := { sache := .kategorieB, handlung := .besitzen, besitzErlaubt := false, waffenverbot := false, verbot11a := false }

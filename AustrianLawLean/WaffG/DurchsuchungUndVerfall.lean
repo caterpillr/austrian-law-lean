@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am 27. Dezember 2026. § 52 (`NOR40119258`) in Kraft ab 1. Oktober 2012. § 53 (`NOR40271950`) in Kraft ab 28. April 2026.
 
-* **Durchsuchen** darf die Polizei Menschen, ihre Taschen und Fahrzeuge, wenn bestimmte Tatsachen den Verdacht begründen, dass jemand gegen ein Waffenverbot oder eine andere Regel über Waffen verstößt. Eine Kontrolle ohne Anlass erlaubt das Waffengesetz nicht.
+* **Durchsuchen** darf die Polizei Menschen, ihre Taschen und Fahrzeuge, wenn bestimmte Tatsachen den Verdacht begründen, dass jemand verbotenerweise eine Waffe hat, führt, einführt oder ausführt. Eine Kontrolle ohne Anlass erlaubt das Waffengesetz nicht.
 * **Wohnungen** nennt § 53 nicht. Dort gelten andere Gesetze.
 * **Verfall:** Waffen aus einer Verwaltungsübertretung gehen in drei Fällen an den Bund: Sie gehören dem Täter, und das ist zur Abwehr von Gefahren geboten; der Mensch, der sie bekäme, darf sie nicht haben; oder die Herkunft ist nicht feststellbar.
 

@@ -6,25 +6,27 @@ import AustrianLawLean.WaffG.UeberlassenKategorieB
 # Entscheidungsbaum ‚Darf ich diese Schusswaffe haben und mitnehmen?‘
 
 Der Baum zu §§ 11, 11a, 12, 17, 20, 34 und 45 WaffG führt mit höchstens sieben Fragen zum Ergebnis. ‚Mitnehmen‘ heißt im Gesetz ‚führen‘ (§ 7): die Waffe außerhalb der eigenen Wohnung oder des eigenen Betriebs griffbereit bei sich haben.
-Er stimmt mit dem Modell überein (`waffe_baum_wie_modell`). Was unbekannt ist, führt aus dem Baum hinaus zu `none`, im Bild steht dafür der Rat in der Überschrift.
+Vermerke im Waffenpass und in der Waffenbesitzkarte (§ 21 Abs 1a, 3 und 4) sind mitgefragt. Er stimmt mit dem Modell überein (`waffe_baum_wie_modell`). Was unbekannt ist, führt aus dem Baum hinaus zu `none`, im Bild steht dafür der Rat in der Überschrift.
 
 ## Befunde
 
 * **Befund:** Eine Waffenbesitzkarte allein führt nie zu ‚mitnehmen‘ (`waffe_baum_besitzkarte`). Dafür braucht es einen Waffenpass, eine Jagdkarte oder einen der Anlässe im Kasten.
+* **Befund:** Auch ein Waffenpass reicht nicht immer (`waffe_baum_vermerk`): Wurde er nur für eine bestimmte Tätigkeit ausgestellt und übt man sie nicht mehr aus, darf man die Pistole noch haben, aber nicht mehr mitnehmen.
 * **Befund:** Mit der Jagdkarte darf man das Gewehr der Kategorie C haben und mitnehmen, die Pistole aber nicht einmal besitzen (`waffe_baum_beispiele`).
 
 ## Nicht modelliert
 
 * Ob man ein Papier bekommt; siehe `WaffG.Dokumente` und `WaffG.GewehreKategorieC`.
 * Pfefferspray, Messer und andere Waffen, die keine Schusswaffen sind; siehe `WaffG.Waffenbegriff` und `WaffG.Jugendliche`.
-* Ob die Behörde eine Ausnahme für verbotene Waffen oder Kriegsmaterial bewilligt; siehe `WaffG.Kategorien`. Der Baum endet dort bei einem eigenen Kasten.
+* Ob die Behörde eine Ausnahme für verbotene Waffen oder Kriegsmaterial bewilligt; siehe `WaffG.Kategorien`. Der Baum endet dort bei einem eigenen Kasten. Auch der Schalldämpfer für Jäger (§ 17 Abs 3b) steht nur im Text des Kastens.
+* Unter 18 die Ausnahme der Behörde (§ 11 Abs 2) und die Lehre (§ 11 Abs 3); sie stehen im Text des Kastens.
 * Wartefrist, Registrierung und Verwahrung; siehe `WaffG.Registrierung`.
 * Waffenverbotszonen und Versammlungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 11a, 12, 17, 20, 34, 45 WaffG als Entscheidungsbaum | `waffe_baum_wie_modell`, `waffe_baum_unter_18`, `waffe_baum_besitzkarte`, `waffe_baum_beispiele`, `waffe_baum_jedes_blatt`, `waffe_baum_antwort_hat_pfeil`, `waffe_baum_fundstellen`
+-- Modultabelle: §§ 11, 11a, 12, 17, 20, 34, 45 WaffG als Entscheidungsbaum | `waffe_baum_wie_modell`, `waffe_baum_unter_18`, `waffe_baum_besitzkarte`, `waffe_baum_vermerk`, `waffe_baum_beispiele`, `waffe_baum_jedes_blatt`, `waffe_baum_antwort_hat_pfeil`, `waffe_baum_fundstellen`
 
 set_option autoImplicit false
 
@@ -51,7 +53,7 @@ structure Lage where
   /-- Kategorie A. -/
   verboten : Wertung
   kategorieB : Wertung
-  /-- Waffenbesitzkarte oder Waffenpass für Kategorie B mit freiem Platz. -/
+  /-- Waffenbesitzkarte oder Waffenpass für Kategorie B mit freiem Platz, und kein Vermerk schließt diese Waffe aus. -/
   papierB : Wertung
   fuehrenB : Wertung
   /-- Papier für Kategorie C, Schützenvereinigung oder altes Gewehr. -/
@@ -82,10 +84,10 @@ def fragVolljaehrig : Frage Lage := ⟨"volljaehrig", "Sind Sie mindestens 18?",
 def fragSchwach : Frage Lage := ⟨"schwach", "Ist es eine schwache oder sehr alte Waffe?\n• Luftdruck- oder CO2-Waffe unter 6 mm\n• Vorderlader mit einem Schuss\n• Baujahr vor 1871\n• Zimmer- oder Prangerstutzen", Lage.schwach, waffg45⟩
 def fragVerboten : Frage Lage := ⟨"verboten", "Ist es eine verbotene Waffe\noder Kriegsmaterial?\n(Etwa Pumpgun, Maschinenpistole oder\neine Waffe mit zu großem Magazin.)", Lage.verboten, waffg17⟩
 def fragKategorieB : Frage Lage := ⟨"kategorieb", "Ist es eine Pistole, ein Revolver,\nein halbautomatisches Gewehr\noder eine Repetierflinte?", Lage.kategorieB, waffg19⟩
-def fragPapierB : Frage Lage := ⟨"papierb", "Haben Sie dafür eine Waffenbesitzkarte\noder einen Waffenpass, und ist diese Waffe\nvon der erlaubten Stückzahl gedeckt?", Lage.papierB, waffg20⟩
-def fragFuehrenB : Frage Lage := ⟨"fuehrenb", "Trifft eines davon zu?\n• Sie haben dafür einen Waffenpass.\n• Sie jagen gerade und haben eine\ngültige Jagdkarte.", Lage.fuehrenB, waffg20⟩
+def fragPapierB : Frage Lage := ⟨"papierb", "Haben Sie dafür eine Waffenbesitzkarte\noder einen Waffenpass, ist diese Waffe\nvon der erlaubten Stückzahl gedeckt, und\nschließt kein Vermerk in der Karte sie aus?\n(Manche gelten bis 25 nicht für\nPistolen und Revolver.)", Lage.papierB, waffg20⟩
+def fragFuehrenB : Frage Lage := ⟨"fuehrenb", "Trifft eines davon zu?\n• Sie haben einen Waffenpass, und kein\nVermerk darin verbietet das Mitnehmen. (Er\nkann etwa nur gelten, solange Sie eine\nbestimmte Tätigkeit ausüben.)\n• Sie haben eine Waffenbesitzkarte und eine\ngültige Jagdkarte und jagen gerade.", Lage.fuehrenB, waffg20⟩
 def fragPapierC : Frage Lage := ⟨"papierc", "Trifft eines davon zu?\n• Waffenpass, Waffenbesitzkarte\noder gültige Jagdkarte\n• Bestätigung Ihrer Schützenvereinigung\n• altes Gewehr, das Sie weiter haben dürfen", Lage.papierC, waffg34⟩
-def fragFuehrenC : Frage Lage := ⟨"fuehrenc", "Trifft eines davon zu?\n• Waffenpass oder gültige Jagdkarte\n• Sie rücken mit Ihrer Schützenvereinigung aus.\n• Sie sind Sportschütze am Weg zur genehmigten\nSchießstätte, die Waffe ist nicht geladen.", Lage.fuehrenC, waffg34⟩
+def fragFuehrenC : Frage Lage := ⟨"fuehrenc", "Trifft eines davon zu?\n• Waffenpass, der noch zum Mitnehmen\nberechtigt, oder gültige Jagdkarte\n• Sie rücken mit Ihrer Schützenvereinigung aus.\n• Sie sind Sportschütze am Weg zur genehmigten\nSchießstätte, die Waffe ist nicht geladen.", Lage.fuehrenC, waffg34⟩
 
 def baum : Baum Lage Blatt :=
   let mitnehmenC : Baum Lage Blatt := .frage fragFuehrenC (.blatt .beides) (.blatt .nurHaben)
@@ -104,38 +106,50 @@ def baum : Baum Lage Blatt :=
 inductive Waffe where
   /-- Waffe nach § 45, etwa Luftdruckgewehr unter 6 mm. -/
   | minderwirksam
-  /-- Pistole, Revolver und andere Waffen der Kategorie B. -/
-  | b
+  /-- Waffe der Kategorie B. `faustfeuerwaffe`: Pistole oder Revolver, sonst etwa halbautomatisches Gewehr. -/
+  | b (faustfeuerwaffe : Bool)
   | c
   deriving DecidableEq, Repr
 
-/-- Ein Mensch mit seinen Papieren und einer Waffe. -/
+/-- Ein Mensch mit seinen Papieren und einer Waffe. Ist sein Waffenpass nach § 21 Abs 4 nur mehr zum Besitz gut, steht er in `papiere` als Waffenbesitzkarte. -/
 structure Fall extends GewehreKategorieC.Person where
   waffe : Waffe
   /-- Sein bestes Papier für Kategorie B. -/
   papierB : UeberlassenKategorieB.Papier
   platzFrei : Bool
+  /-- Vermerk in diesem Papier: bis 25 keine Pistolen und Revolver (§ 21 Abs 1a, Abs 3). -/
+  vermerkFaustfeuerwaffen : Bool
+  /-- Vermerk im Waffenpass: Er gilt zum Führen nur, solange er eine bestimmte Tätigkeit ausübt (§ 21 Abs 4). -/
+  vermerkTaetigkeit : Bool
+  /-- Er übt diese Tätigkeit noch aus. -/
+  taetigkeitAufrecht : Bool
   /-- Er hat eine gültige Jagdkarte und jagt gerade. -/
   jagtMitJagdkarte : Bool
   /-- Wobei er ein Gewehr der Kategorie C oder eine minderwirksame Waffe bei sich hat. -/
   anlass : GewehreKategorieC.Anlass
   deriving DecidableEq, Repr
 
+/-- § 21 Abs 1a und 3: Schließt der Vermerk diese Waffe aus? Nur Pistolen und Revolver, nur bis zur Vollendung des 25. Lebensjahres. -/
+def Fall.vermerkTrifft (f : Fall) : Bool := f.vermerkFaustfeuerwaffen && f.waffe == .b true && decide (f.alter < 25)
+
+/-- Erlaubt das Papier den Besitz dieser Waffe der Kategorie B? In der Waffenbesitzkarte verbietet der Vermerk auch den Besitz, im Waffenpass nur das Führen. -/
+def Fall.papierDeckt (f : Fall) : Bool := f.papierB.schusswaffeB && f.platzFrei && !(f.papierB == .waffenbesitzkarteB && f.vermerkTrifft)
+
 /-- Darf er sie haben? Nach den Modulen zu §§ 28, 34 und 45. -/
 def Fall.darfHaben (f : Fall) : Wertung :=
   match f.waffe with
   | .minderwirksam => AusnahmenVomWaffengesetz.darfMinderwirksameHaben f.toMensch
-  | .b => UeberlassenKategorieB.Empfaenger.darfPistole { f.toMensch with papier := f.papierB, platzFrei := f.platzFrei, einwilligungFehlt := false }
+  | .b _ => und (UeberlassenKategorieB.Empfaenger.darfPistole { f.toMensch with papier := f.papierB, platzFrei := f.platzFrei, einwilligungFehlt := false }) (ofBool (!(f.papierB == .waffenbesitzkarteB && f.vermerkTrifft)))
   | .c => f.toPerson.darfBesitzen
 
-/-- § 20 Abs 1 und 2: Erlaubt sein Papier das Führen einer Schusswaffe der Kategorie B? -/
-def Fall.fuehrtB (f : Fall) : Bool := Dokumente.fuhrenKatBZulaessig (f.papierB == .waffenpassB) (f.papierB == .waffenbesitzkarteB) f.jagtMitJagdkarte f.jagtMitJagdkarte
+/-- § 20 Abs 1 und 2 mit § 21 Abs 3 und 4: Erlaubt sein Papier das Führen einer Schusswaffe der Kategorie B? -/
+def Fall.fuehrtB (f : Fall) : Bool := Dokumente.fuhrenKatBZulaessig (f.papierB == .waffenpassB && !f.vermerkTrifft && Dokumente.umfang f.vermerkTaetigkeit f.taetigkeitAufrecht == .fuehrenUndBesitz) (f.papierB == .waffenbesitzkarteB) f.jagtMitJagdkarte f.jagtMitJagdkarte
 
 /-- Darf er sie führen? -/
 def Fall.darfFuehren (f : Fall) : Wertung :=
   match f.waffe with
   | .minderwirksam => AusnahmenVomWaffengesetz.darfMinderwirksameFuehren f.toMensch f.papiere f.anlass
-  | .b => und f.darfHaben (ofBool f.fuehrtB)
+  | .b _ => und f.darfHaben (ofBool f.fuehrtB)
   | .c => f.toPerson.darfFuehren f.anlass
 
 /-- Was der Baum zu diesem Fall fragt. -/
@@ -144,8 +158,8 @@ def lageZu (f : Fall) : Lage where
   volljaehrig := ofBool (decide (18 ≤ f.alter))
   schwach := ofBool (f.waffe == .minderwirksam)
   verboten := nein
-  kategorieB := ofBool (f.waffe == .b)
-  papierB := ofBool (f.papierB.schusswaffeB && f.platzFrei)
+  kategorieB := ofBool (f.waffe == .b true || f.waffe == .b false)
+  papierB := ofBool f.papierDeckt
   fuehrenB := ofBool f.fuehrtB
   papierC := ofBool (f.papiere.any GewehreKategorieC.Papier.besitz || f.toPerson.schuetzeOhnePapier || f.darfBehalten)
   fuehrenC := ofBool (f.papiere.any GewehreKategorieC.Papier.fuehren || f.anlass.erlaubt)
@@ -163,19 +177,21 @@ theorem waffe_baum_wie_modell (f : Fall) (h : 18 ≤ f.alter) :
   have hv := verboten_ab_18 f.toMensch h
   have h18 : decide (18 ≤ f.alter) = true := by simpa using h
   have hj : decide (f.alter < 18) = false := by simp; omega
-  simp only [Fall.darfHaben, Fall.darfFuehren, AusnahmenVomWaffengesetz.darfMinderwirksameHaben, AusnahmenVomWaffengesetz.darfMinderwirksameFuehren, UeberlassenKategorieB.Empfaenger.darfPistole,
+  simp only [Fall.darfHaben, Fall.darfFuehren, Fall.papierDeckt, AusnahmenVomWaffengesetz.darfMinderwirksameHaben, AusnahmenVomWaffengesetz.darfMinderwirksameFuehren, UeberlassenKategorieB.Empfaenger.darfPistole,
     GewehreKategorieC.Person.darfFuehren, GewehreKategorieC.Person.darfBesitzen, GewehreKategorieC.Person.darfErwerben, hv, hj, lageZu, h18, Bool.false_or, Bool.not_false, Bool.and_true]
   generalize oder (ofBool f.waffenverbot) f.verbot11a = v
   generalize f.papiere.any GewehreKategorieC.Papier.besitz = a
   generalize f.toPerson.schuetzeOhnePapier = b
   generalize f.darfBehalten = c
   generalize (f.papiere.any GewehreKategorieC.Papier.fuehren || f.anlass.erlaubt) = d
-  generalize (f.papierB.schusswaffeB && f.platzFrei) = e
+  generalize f.papierB.schusswaffeB = e
+  generalize f.platzFrei = p
+  generalize (f.papierB == .waffenbesitzkarteB && f.vermerkTrifft) = z
   generalize f.fuehrtB = g
   generalize f.waffe = w
   cases w
   · cases v <;> cases d <;> decide +revert
-  · cases v <;> cases e <;> cases g <;> decide +revert
+  · cases v <;> cases e <;> cases p <;> cases z <;> cases g <;> decide +revert
   · cases v <;> cases a <;> cases b <;> cases c <;> cases d <;> decide +revert
 
 /-- **Satz:** Unter 18 endet der Baum ohne Waffenverbot immer beim Kasten für Jüngere. Ohne Ausnahmebewilligung darf man dann keine der drei Arten haben. -/
@@ -194,19 +210,21 @@ theorem waffe_baum_unter_18 (f : Fall) (h : f.alter < 18) (hv : oder (ofBool f.w
   simp only [Fall.darfHaben, AusnahmenVomWaffengesetz.darfMinderwirksameHaben, UeberlassenKategorieB.Empfaenger.darfPistole, GewehreKategorieC.Person.darfBesitzen, GewehreKategorieC.Person.darfErwerben, h1, h2, h3]
   cases f.waffe
   · rfl
-  · cases ofBool _ <;> rfl
+  · generalize ofBool _ = x
+    generalize ofBool _ = y
+    cases x <;> cases y <;> rfl
   · generalize ofBool f.darfBehalten = x
     generalize ofBool _ = y
     cases x <;> cases y <;> rfl
 
 /-- Ein Mensch von 30 Jahren ohne Papier, mit einem Gewehr der Kategorie C. -/
-def ohneAlles : Fall := { GewehreKategorieC.ohnePapier with waffe := .c, papierB := .keines, platzFrei := false, jagtMitJagdkarte := false, anlass := .sonst }
+def ohneAlles : Fall := { GewehreKategorieC.ohnePapier with waffe := .c, papierB := .keines, platzFrei := false, vermerkFaustfeuerwaffen := false, vermerkTaetigkeit := false, taetigkeitAufrecht := false, jagtMitJagdkarte := false, anlass := .sonst }
 
 /-- Eine Jägerin mit gültiger Jagdkarte. -/
 def jaegerin : Fall := { ohneAlles with papiere := [.jagdkarte true], papierB := .jagdkarte }
 
 /-- Jemand mit Waffenbesitzkarte für Kategorie B und einer Pistole. -/
-def mitBesitzkarte : Fall := { ohneAlles with papiere := [.waffenbesitzkarte false], waffe := .b, papierB := .waffenbesitzkarteB, platzFrei := true }
+def mitBesitzkarte : Fall := { ohneAlles with papiere := [.waffenbesitzkarte false], waffe := .b true, papierB := .waffenbesitzkarteB, platzFrei := true }
 
 /-- **Befund:** Eine Waffenbesitzkarte genügt für Pistole und Gewehr zu Hause, zum Mitnehmen nicht. -/
 theorem waffe_baum_besitzkarte :
@@ -214,9 +232,19 @@ theorem waffe_baum_besitzkarte :
       [some .nurHaben, some .nurHaben, some .beides, some .nurHaben, some .beides] := by
   decide
 
+/-- Jemand von 23 Jahren mit Waffenpass und einer Pistole. -/
+def mitWaffenpass : Fall := { mitBesitzkarte with alter := 23, papiere := [.waffenpass false], papierB := .waffenpassB }
+
+/-- **Befund:** Ein Vermerk im Waffenpass kann das Mitnehmen verbieten: bis 25 bei Pistolen und Revolvern, oder sobald man die Tätigkeit nicht mehr ausübt, für die er ausgestellt wurde. Haben darf man die Pistole trotzdem. In der Waffenbesitzkarte verbietet der Vermerk bis 25 auch das Haben. -/
+theorem waffe_baum_vermerk :
+    [mitWaffenpass, { mitWaffenpass with vermerkTaetigkeit := true }, { mitWaffenpass with vermerkTaetigkeit := true, taetigkeitAufrecht := true }, { mitWaffenpass with vermerkFaustfeuerwaffen := true }, { mitWaffenpass with vermerkFaustfeuerwaffen := true, waffe := .b false }, { mitWaffenpass with vermerkFaustfeuerwaffen := true, alter := 24 }, { mitWaffenpass with vermerkFaustfeuerwaffen := true, alter := 25 },
+      { mitBesitzkarte with vermerkFaustfeuerwaffen := true, alter := 24 }, { mitBesitzkarte with vermerkFaustfeuerwaffen := true, alter := 24, waffe := .b false }, { mitBesitzkarte with vermerkFaustfeuerwaffen := true, alter := 25 }].map (fun f => auswerten (lageZu f) baum) =
+      [some .beides, some .nurHaben, some .beides, some .nurHaben, some .beides, some .nurHaben, some .beides, some .ohnePapier, some .nurHaben, some .nurHaben] := by
+  decide
+
 /-- **Befund:** Mit der Jagdkarte darf man das Gewehr haben und mitnehmen, die Pistole nicht haben. Das Luftdruckgewehr braucht zu Hause kein Papier. -/
 theorem waffe_baum_beispiele :
-    [ohneAlles, { ohneAlles with darfBehalten := true }, { ohneAlles with waffe := .minderwirksam }, jaegerin, { jaegerin with waffe := .b }, { mitBesitzkarte with papierB := .waffenpassB }, { mitBesitzkarte with platzFrei := false },
+    [ohneAlles, { ohneAlles with darfBehalten := true }, { ohneAlles with waffe := .minderwirksam }, jaegerin, { jaegerin with waffe := .b true }, { mitBesitzkarte with papierB := .waffenpassB }, { mitBesitzkarte with platzFrei := false },
       { mitBesitzkarte with waffenverbot := true }, { mitBesitzkarte with verbot11a := offen }].map (fun f => auswerten (lageZu f) baum) =
       [some .ohnePapier, some .nurHaben, some .nurHaben, some .beides, some .ohnePapier, some .beides, some .ohnePapier, some .verbot, none] := by
   decide
@@ -231,9 +259,9 @@ theorem waffe_baum_jedes_blatt :
 
 def Blatt.text : Blatt → String
   | .verbot => "Nein. Sie dürfen\nkeine Waffe haben."
-  | .jung => "Nein. Ab 16 kann die Behörde für\nJagd und Sport eine Ausnahme\nbewilligen, nicht für Pistolen."
-  | .ausnahmeNoetig => "Nein, außer die Behörde hat\nfür Sie eine Ausnahme bewilligt."
-  | .ohnePapier => "Nein. Sie brauchen\nzuerst das richtige Papier.\nHaben Sie die Waffe schon?\nLesen Sie unter dem Bild."
+  | .jung => "Nein, mit zwei Ausnahmen:\n• Die Behörde hat es bewilligt. Das geht\nab 16 für Jagd und Sport, nur für Gewehre\nder Kategorie C und schwache Waffen.\n• Sie brauchen die Waffe in der Lehre\noder Berufsausbildung."
+  | .ausnahmeNoetig => "Nein, außer die Behörde hat\nfür Sie eine Ausnahme bewilligt.\nEinen Schalldämpfer dürfen Sie haben,\nwenn Sie mit gültiger Jagdkarte\nregelmäßig jagen."
+  | .ohnePapier => "Nein. Ihnen fehlt\ndas richtige Papier.\nHaben Sie die Waffe schon?\nLesen Sie unter dem Bild."
   | .nurHaben => "Haben ja, mitnehmen nein.\nErlaubt ist nur der Transport:\nungeladen, im geschlossenen Behältnis\nund nur, um sie woandershin zu bringen."
   | .beides => "Ja, Sie dürfen sie haben\nund mitnehmen."
 

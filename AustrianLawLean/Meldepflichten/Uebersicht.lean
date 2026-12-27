@@ -409,6 +409,6 @@ theorem waffe_weitergegeben :
 /-- Teile, die erst seit 28. April 2026 als wesentliche Bestandteile zählen: binnen einem Jahr melden, für Kategorie C beim Händler registrieren (WaffG § 58 Abs 23 bis 28). -/
 theorem waffe_griffstueck :
     WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 28⟩ = .ja ∧ WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 29⟩ = .nein ∧
-    WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler := by decide +kernel
+    WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler ∧ WaffG.AlteWaffenBehalten.Teil.kriegsmaterial.meldestelle = .verteidigungsminister := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

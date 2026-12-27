@@ -1,3 +1,4 @@
+import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -168,11 +169,11 @@ def verfahrensdatenLoeschen (rechtskraft heute : Datum) (nochBenoetigt : Bool) :
 
 /-! ### Händler ohne Zugang zum Register (§ 56) -/
 
-/-- § 56 Abs 1: Darf ein Händler ohne Ermächtigung nach § 32 die Schusswaffe schon hergeben? `mitteilung`: Antwort der Behörde, `some true`: kein Waffenverbot. Bei einem Käufer, der noch keine Schusswaffe dieser Kategorie hat, kommt die Wartefrist dazu (§ 41f).
+/-- § 56 Abs 1 mit § 41f: Ist für einen Händler ohne Ermächtigung nach § 32 die Anfrage bei der Behörde erledigt, und steht auch die Wartefrist dem Hergeben nicht entgegen? `mitteilung`: Antwort der Behörde, `some true`: kein Waffenverbot. Ob der Käufer die Schusswaffe haben darf, prüft die Funktion nicht; siehe `UeberlassenKategorieB.Empfaenger.darfPistole` und `GewehreKategorieC.Person.darfErwerben`.
     * @key p56/abs1/satz1
     * @key p56/abs1/satz2 -/
-def haendlerDarfAusfolgen (vorDemVertragAngefragt : Bool) (mitteilung : Option Bool) (hatSchonEine wartefristVorbei : Bool) : Bool :=
-  vorDemVertragAngefragt && mitteilung == some true && (hatSchonEine || wartefristVorbei)
+def anfrageUndWartefristErledigt (vorDemVertragAngefragt : Bool) (mitteilung : Option Bool) (hatSchonEine waffenpass insAusland wartefristVorbei : Bool) : Bool :=
+  vorDemVertragAngefragt && mitteilung == some true && (!Registrierung.wartefristGilt (!hatSchonEine) waffenpass insAusland || wartefristVorbei)
 
 /-! ### Meldungen an die Waffenbehörde (§§ 56a, 56b) -/
 
@@ -244,10 +245,11 @@ theorem waffg_verfahrensdaten :
     verfahrensdatenLoeschen ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ true = false ∧ verfahrensdatenLoeschen ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ true = true ∧ verfahrensdatenLoeschen ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ false = true := by
   decide
 
-/-- Befund: Ohne Antwort der Behörde darf der Händler nicht ausfolgen. Bei der ersten Schusswaffe dieser Kategorie muss auch die Wartefrist vorbei sein. -/
+/-- Befund: Ohne Antwort der Behörde darf der Händler nicht ausfolgen. Bei der ersten Schusswaffe dieser Kategorie muss auch die Wartefrist vorbei sein, außer der Käufer hat einen Waffenpass oder bringt die Waffe unverzüglich ins Ausland. -/
 theorem waffg_haendler_anfrage :
-    haendlerDarfAusfolgen true (some true) true false = true ∧ haendlerDarfAusfolgen true none true true = false ∧ haendlerDarfAusfolgen true (some false) true true = false ∧ haendlerDarfAusfolgen false (some true) true true = false ∧
-    haendlerDarfAusfolgen true (some true) false false = false ∧ haendlerDarfAusfolgen true (some true) false true = true := by
+    let f := anfrageUndWartefristErledigt
+    f true (some true) true false false false = true ∧ f true none true false false true = false ∧ f true (some false) true false false true = false ∧ f false (some true) true false false true = false ∧
+    f true (some true) false false false false = false ∧ f true (some true) false false false true = true ∧ f true (some true) false true false false = true ∧ f true (some true) false false true false = true := by
   decide
 
 /-- Befund: Ämter und Sozialversicherung müssen auf Anfrage auch Gesundheitsdaten geben und dürfen es von sich aus, wenn sie für die Prüfung nötig sind. Für andere gilt diese Bestimmung nicht. -/
