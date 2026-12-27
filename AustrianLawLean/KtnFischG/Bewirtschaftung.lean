@@ -65,6 +65,8 @@ KLVwG-297/2/2014; keine ändert eine Rechnung dieses Moduls; zu § 39: nicht mod
 
 ## Nicht modelliert
 
+* § 2 Abs 2 (ausgenommene künstliche Wasseransammlungen für Zucht oder in eingefriedeten Gärten und Anlagen): Alle
+  Funktionen setzen ein Gewässer im Geltungsbereich voraus.
 * § 20 (ordnungsgemäße Bewirtschaftung, Wertungen), § 22 Abs 1, 4 bis 7 (Pflichtbesatz, Genetik, Mitteilung, Aufhebung).
 * § 23 Abs 2 Satz 3 und 4 (Voraussetzungen und Befristung der Bewilligung als Wertung der Behörde), Abs 3 (IAS-Verordnung).
 * § 35 Abs 4 lit d mit Abs 11 bis 13 nur als Bewilligung; Abs 6 bis 10 (Verordnungen).
