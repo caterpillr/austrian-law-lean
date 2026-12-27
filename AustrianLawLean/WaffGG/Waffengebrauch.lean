@@ -31,15 +31,16 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 2 bis 14 W
 * **Eine rechtswidrige Festnahme rechtfertigt keine Waffe** (`waffgg_einsatz_grund`).
 * **Offensichtlich zu viel ist verboten, außer bei Notwehr** (`waffgg_einsatz_mass`): Bei ihr nennt § 6 Abs 1 diese Abwägung nicht; dort begrenzt schon § 3 StGB, was notwendig und angemessen ist.
 * **Erst auf die Reifen, dann auf den Menschen** (`waffgg_einsatz_mass`): Reicht die Wirkung auf eine Sache, darf die Polizei die Waffe nicht gegen Menschen richten.
-* **Elektroschockwaffen stehen nicht in der Liste** (`waffgg_dienstwaffe`): § 3 nennt sie nicht ausdrücklich. Für die Justizwache zählt das Strafvollzugsgesetz sie seit 1. September 2025 zu den Schusswaffen (§ 105 Abs 2 Z 3 StVG), für die Polizei fehlt so ein Satz. Das Modell antwortet `offen`.
+* **Elektroschockwaffen stehen nicht in der Liste** (`waffgg_dienstwaffe`): § 3 nennt sie nicht ausdrücklich. Für die Justizwache zählt das Strafvollzugsgesetz ‚Distanz-Elektroimpulswaffen‘, also Taser, seit 1. September 2025 zu den Schusswaffen (§ 105 Abs 2 Z 3 StVG). Geräte, die man an den Körper halten muss, nennt es nicht. Für die Polizei fehlt so ein Satz. Das Modell antwortet `offen`.
 
 ## Auslegung
 
 * **Passiver Widerstand:** § 2 Z 2 verlangt keinen aktiven Widerstand. Die Regierungsvorlage 497 der Beilagen, XI. GP, schreibt, die Polizei werde ‚manchmal auch genötigt sein, einen bloß passiven Widerstand durch Waffenanwendung zu überwinden‘. Verhältnismäßig muss es trotzdem sein.
+* **Die Liste der Dienstwaffen ist abschließend:** Der Ausschussbericht 1193 der Beilagen, XI. GP, sagt, die Waffenarten seien ‚taxativ aufgezählt‘, damit die Behörden nicht von sich aus gefährlichere einführen. Offen ist beim Taser also nur, ob er unter ‚Schusswaffen‘ fällt.
 * **Schonend heißt** nach der Regierungsvorlage zum Beispiel, mit dem Einsatzstock möglichst auf die Arme und nicht auf den Kopf zu schlagen und bei der Verfolgung eines Autos zuerst auf die Reifen zu schießen.
 * **Andere Einsätze der Waffe:** Schießübungen und der Gnadenschuss für ein schwer verletztes Tier fallen nach der Regierungsvorlage nicht unter das Gesetz.
 * **Wie es damals aussah:** Es zählt, was den Polizisten im Einsatz geeignet scheinen durfte (§§ 4 und 5), nicht das Wissen von später.
-* **Beschwerde:** Gegen einen Waffeneinsatz kann man sich binnen sechs Wochen beim Landesverwaltungsgericht beschweren (§ 88 SPG, `VwGVG.Beschwerde`). Handelt die Polizei auf Anordnung der Staatsanwaltschaft, gelten die Beschwerde gegen die gerichtliche Bewilligung (14 Tage, § 88 StPO) und der Einspruch (sechs Wochen, § 106 StPO). Ersatz für Unbeteiligte: `PolBEG.Anspruch`.
+* **Beschwerde:** Gegen einen Waffeneinsatz kann man sich binnen sechs Wochen beim Landesverwaltungsgericht beschweren (§ 88 SPG, `VwGVG.Beschwerde`). Handelt die Polizei auf Anordnung der Staatsanwaltschaft, geht gegen das Vorgehen der Einspruch bei der Staatsanwaltschaft (sechs Wochen, § 106 StPO), außer sie überschreitet die Anordnung offenkundig: Dann bleibt es beim Landesverwaltungsgericht (OGH RS0128498, siehe `StPO.EinspruchRechtsverletzung`). Die Beschwerde binnen 14 Tagen richtet sich nur gegen die gerichtliche Bewilligung selbst (`SPG.Beschwerde`). Ersatz für Unbeteiligte: `PolBEG.Anspruch`.
 
 ## Zeitlicher Bereich
 
@@ -53,7 +54,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 2 bis 14 W
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 4, 5, 6, 9 WaffGG, OGH RS0082525, 12 Os 176/73, 13 Os 117/86, 1 Ob 9/95, VwGH 2006/01/0182, 2004/01/0547, 2003/09/0040, VfGH B1156/89 | `waffgg_geltung`, `waffgg_dienstwaffe`, `waffgg_ersatzwaffe`, `waffgg_einsatz_grund`, `waffgg_einsatz_mass`
+-- Modultabelle: §§ 1, 2, 3, 4, 5, 6, 9 WaffGG, OGH RS0082525, 12 Os 176/73, 13 Os 117/86, 1 Ob 9/95, VwGH 2006/01/0182, 2004/01/0547, 2003/09/0040, VfGH B1156/89 | `waffgg_geltung`, `waffgg_dienstwaffe`, `waffgg_ersatzwaffe`, `waffgg_vorgehen`, `waffgg_einsatz_grund`, `waffgg_einsatz_mass`
 
 namespace AustrianLawLean.WaffGG.Waffengebrauch
 
@@ -110,9 +111,25 @@ def Waffenart.istDienstwaffe (w : Waffenart) (zugeteilt : Bool) : Wertung := und
   | .elektroschock => offen
   | .anderes => nein)
 
-/-- § 9: Darf der Polizist diese Waffe oder dieses Mittel nehmen? Eine Dienstwaffe ja, etwas anderes nur, wenn keine geeignet scheinende Dienstwaffe da ist. Die übrigen Regeln gelten genauso.
+/-- Was die §§ 3 und 9 zur Wahl des Mittels sagen. -/
+inductive Mittelwahl where
+  /-- Die §§ 3 und 9 stehen nicht entgegen. Erlaubt ist der Einsatz damit noch nicht, die §§ 2 und 4 bis 8 gelten genauso. -/
+  | nichtGehindert
+  /-- Eine geeignet scheinende Dienstwaffe ist da, also darf er nichts anderes nehmen. -/
+  | gehindert
+  /-- Weder Waffe noch Mittel mit gleicher Wirkung: Davon handelt § 9 nicht. -/
+  | keineWaffenwirkung
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 9: Darf der Polizist gerade dieses Mittel wählen? Eine Dienstwaffe ja. Eine andere Waffe oder ein Mittel, das wie eine Waffe wirkt (`wirktWieWaffe`), nur, wenn keine geeignet scheinende Dienstwaffe da ist.
     * @key p9/t1 -/
-def mittelErlaubt (istDienstwaffe geeigneteDienstwaffeVorhanden : Wertung) : Wertung := oder istDienstwaffe (nicht geeigneteDienstwaffeVorhanden)
+def mittelwahl (istDienstwaffe wirktWieWaffe geeigneteDienstwaffeVorhanden : Wertung) : Mittelwahl := match istDienstwaffe, wirktWieWaffe, geeigneteDienstwaffeVorhanden with
+  | ja, _, _ => .nichtGehindert
+  | nein, nein, _ => .keineWaffenwirkung
+  | _, ja, nein => .nichtGehindert
+  | nein, ja, ja => .gehindert
+  | _, _, _ => .offen
 
 /-! ## Warum und wie (§§ 2, 4, 5, 6) -/
 
@@ -184,6 +201,21 @@ structure Einsatz where
   schonend : Wertung
   deriving DecidableEq, Repr
 
+/-- Wie die Waffe gegen einen Menschen eingesetzt wird, ohne den Grund. Die Felder entsprechen denen von `Einsatz`. -/
+structure Vorgehen where
+  mildere : MildereMittel
+  schwaechsteGeeigneteWaffe : Wertung
+  /-- § 6 Abs 1 Satz 1: Zweck ist nur, angriffs-, widerstands- oder fluchtunfähig zu machen. -/
+  nurUnfaehigMachen : Wertung
+  /-- § 6 Abs 2 Satz 2: Der Zweck ist durch Wirkung auf Sachen zu erreichen. -/
+  sachwirkungReicht : Wertung
+  schadenOffensichtlichZuGross : Wertung
+  schonend : Wertung
+  deriving DecidableEq, Repr
+
+/-- Dieses Vorgehen aus einem bestimmten Grund. Das Ziel ist immer ein Mensch. -/
+def Vorgehen.alsEinsatz (v : Vorgehen) (a : Anlass) : Einsatz := ⟨a, v.mildere, v.schwaechsteGeeigneteWaffe, .mensch v.nurUnfaehigMachen v.sachwirkungReicht, v.schadenOffensichtlichZuGross, v.schonend⟩
+
 /-- § 6 Abs 1 Satz 2: Bleibt der Schaden im Verhältnis? Bei Notwehr prüft das schon § 3 StGB.
     * @key p6/abs1/satz2 -/
 def Einsatz.verhaeltnisGewahrt (e : Einsatz) : Wertung := if e.anlass.istNotwehr then ja else nicht e.schadenOffensichtlichZuGross
@@ -196,6 +228,9 @@ def Einsatz.erlaubt (e : Einsatz) : Wertung :=
 
 /-- Beispiel: Ein Mann schlägt auf eine Frau ein und hört trotz Aufforderung nicht auf. Ein Polizist setzt den Einsatzstock gegen seinen Arm ein. -/
 def beispielEinsatz : Einsatz := ⟨.notwehr ja, ⟨nein, ja⟩, ja, .mensch ja nein, nein, ja⟩
+
+/-- Dasselbe Vorgehen ohne den Grund. -/
+def beispielVorgehen : Vorgehen := ⟨⟨nein, ja⟩, ja, ja, nein, nein, ja⟩
 
 /-- Das Gesetz ermächtigt Polizisten im Dienst, andere Bedienstete nur mit eigener Ermächtigung zum Zwang, Private gar nicht. -/
 theorem waffgg_geltung :
@@ -210,10 +245,20 @@ theorem waffgg_dienstwaffe :
     Waffenart.elektroschock.istDienstwaffe true = offen ∧ Waffenart.elektroschock.istDienstwaffe false = nein ∧ Waffenart.anderes.istDienstwaffe true = nein := by
   decide
 
-/-- Hat der Polizist keine geeignete Dienstwaffe zur Hand, darf er etwas anderes nehmen, etwa die Waffe des Angreifers. -/
+/-- Hat der Polizist keine geeignete Dienstwaffe zur Hand, darf er zu etwas anderem greifen, etwa zur Waffe des Angreifers. Ob er sie einsetzen darf, sagen erst die übrigen Regeln. -/
 theorem waffgg_ersatzwaffe :
-    mittelErlaubt nein nein = ja ∧ mittelErlaubt nein ja = nein ∧ mittelErlaubt ja ja = ja ∧ mittelErlaubt offen ja = offen ∧ mittelErlaubt offen nein = ja := by
+    mittelwahl nein ja nein = .nichtGehindert ∧ mittelwahl nein ja ja = .gehindert ∧ mittelwahl ja ja ja = .nichtGehindert ∧ mittelwahl nein nein nein = .keineWaffenwirkung ∧
+    mittelwahl offen ja ja = .offen ∧ mittelwahl offen ja nein = .nichtGehindert ∧ mittelwahl nein offen nein = .offen ∧ mittelwahl nein ja offen = .offen := by
   decide
+
+/-- Jede Angabe des Vorgehens kommt an der richtigen Stelle der allgemeinen Regeln an. -/
+theorem waffgg_vorgehen :
+    beispielVorgehen.alsEinsatz (.notwehr ja) = beispielEinsatz ∧ (∀ a, (beispielVorgehen.alsEinsatz a).anlass = a) ∧
+    { beispielVorgehen with nurUnfaehigMachen := nein }.alsEinsatz (.festnahme ja) = { beispielEinsatz with anlass := .festnahme ja, ziel := .mensch nein nein } ∧
+    { beispielVorgehen with sachwirkungReicht := ja }.alsEinsatz (.festnahme ja) = { beispielEinsatz with anlass := .festnahme ja, ziel := .mensch ja ja } ∧
+    { beispielVorgehen with schadenOffensichtlichZuGross := ja, schwaechsteGeeigneteWaffe := offen, schonend := nein }.alsEinsatz (.festnahme ja) =
+      { beispielEinsatz with anlass := .festnahme ja, schadenOffensichtlichZuGross := ja, schwaechsteGeeigneteWaffe := offen, schonend := nein } := by
+  refine ⟨by decide, fun _ => rfl, by decide, by decide, by decide⟩
 
 /-- Befund: Ohne einen der fünf Gründe ist jeder Einsatz verboten. Bei Widerstand und Festnahme muss die Polizei selbst rechtmäßig handeln. -/
 theorem waffgg_einsatz_grund :

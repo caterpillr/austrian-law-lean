@@ -5554,6 +5554,7 @@ import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenverbot
+import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffGG.HundUndEinheit
 import AustrianLawLean.WaffGG.Lebensgefahr
 import AustrianLawLean.WaffGG.Waffengebrauch

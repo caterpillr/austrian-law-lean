@@ -19,7 +19,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 10 bis 14 
 
 ## Befunde
 
-* **Bei bloß passivem Widerstand kein Hund** (`waffgg_hund`): Wer sich nur hinsetzt oder schwer macht, gegen den ist der scharfe Einsatz verboten. Das ist strenger als bei den Dienstwaffen (§ 2 Z 2).
+* **Passiver Widerstand allein genügt nie für den Hund** (`waffgg_hund`): Sich hinsetzen oder schwer machen ist kein Grund für den scharfen Einsatz. Das ist strenger als bei den Dienstwaffen (§ 2 Z 2).
 * **Strenger auch bei der Flucht** (`waffgg_hund`): Ein kleiner Verdacht oder eine Verwaltungsübertretung genügt nicht; allgemein gefährlich muss der Verdächtige anders als beim Schuss aber nicht sein.
 * **Ohne Weisung keine Waffe der Einheit** (`waffgg_einheit`), außer bei Gefahr im Verzug.
 * **Eine Weisung ohne Angabe der Waffenart ist mangelhaft** (`waffgg_einheit`).
@@ -27,8 +27,8 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 10 bis 14 
 ## Auslegung
 
 * **Scharfer Einsatz:** Nach der Regierungsvorlage 497 der Beilagen, XI. GP, ist es der ‚Einsatz des Diensthundes ohne Maulkorb‘ auf den Befehl „Faß!“.
-* **Der Einsatz ist nicht automatisch lebensgefährlich:** Der Ausschussbericht 1193 der Beilagen, XI. GP, geht davon aus und betont, dass alle allgemeinen Regeln gelten, vor allem die §§ 4 und 6. Führt er im Einzelfall doch zu Lebensgefahr, sagt § 10 nichts zu den §§ 7 und 8.
-* **Einzelne Polizisten in der Gruppe:** Setzt ein Polizist die Waffe aus eigenem Entschluss ein, gelten die Regeln für geschlossene Einheiten nach der Regierungsvorlage nicht.
+* **Lebensgefahr:** Der Ausschussbericht 1193 der Beilagen, XI. GP, nimmt an, dass ‚der Diensthundeeinsatz erwiesenermaßen kein lebensgefährdender Einsatz ist‘, und betont, dass alle allgemeinen Regeln gelten, vor allem die §§ 4 und 6. Führt er im Einzelfall doch zu Lebensgefahr, sagt § 10 nichts zu den §§ 7 und 8.
+* **Mehrere Polizisten sind noch keine Einheit:** Kommen sie bloß am Ort zusammen, ohne eine geschlossene Einheit zu bilden, gelten die §§ 12 bis 14 nach der Regierungsvorlage nicht. In der Einheit handelt der Einzelne dagegen ‚nicht auf Grund eigener Verantwortung, sondern auf Kommando‘; die Ausnahme ist die Notwehr.
 * **Mängel der Weisung:** Welche Folge ein übergangenes Anhören des Kommandanten hat, sagt das Gesetz nicht. Das Modell nennt nur, ob die Weisung alles einhält.
 
 ## Zeitlicher Bereich
@@ -44,7 +44,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 10 bis 14 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 11, 12, 13, 14 WaffGG, VfGH B1172/87 | `waffgg_hund`, `waffgg_einheit`, `waffgg_einheit_erst_warnen`, `waffgg_einheit_notwehr`
+-- Modultabelle: §§ 10, 11, 12, 13, 14 WaffGG, VfGH B1172/87 | `waffgg_hund`, `waffgg_hund_mass`, `waffgg_einheit`, `waffgg_einheit_erst_warnen`, `waffgg_einheit_notwehr`
 
 namespace AustrianLawLean.WaffGG.HundUndEinheit
 
@@ -57,8 +57,8 @@ open Grundlagen.WertungSchnittstelle
 /-- § 10: Der Grund, den Hund auf einen Menschen zu hetzen. -/
 inductive Hundeinsatz where
   | notwehr (gerecht : Wertung)
-  /-- `aktivGewaltsam`: Der Widerstand gegen die Staatsgewalt ist aktiv und gewaltsam, nicht nur passiv. -/
-  | widerstand (aktivGewaltsam : Wertung)
+  /-- `aktivGewaltsam`: Der Widerstand gegen die Staatsgewalt ist aktiv und gewaltsam, nicht nur passiv. `sollVereiteln`, `amtshandlungRechtmaessig`: wie in § 2 Z 2, der sinngemäß gilt. -/
+  | widerstand (aktivGewaltsam sollVereiteln amtshandlungRechtmaessig : Wertung)
   /-- Rechtmäßige Festnahme oder Flucht aus rechtmäßiger Haft. -/
   | verdaechtiger (rechtmaessig : Wertung) (tat : Lebensgefahr.Tat)
   /-- Ebenso bei einem Geisteskranken, der für Menschen oder Eigentum allgemein gefährlich ist. -/
@@ -71,14 +71,21 @@ inductive Hundeinsatz where
     * @key p10/z2
     * @key p10/z3 -/
 def Hundeinsatz.grundReicht : Hundeinsatz → Wertung
-  | .notwehr w | .widerstand w => w
+  | .notwehr w | .widerstand w _ _ => w
   | .verdaechtiger r tat => und r tat.schwerGenug
   | .geisteskrank r krank gefaehrlich => und r (und krank gefaehrlich)
   | .andererGrund => nein
 
-/-- § 10 Einleitung: Darf der Hund auf einen Menschen gehetzt werden? Die allgemeinen Regeln (§§ 2 bis 6) gelten sinngemäß; `allgemein` ist ihr Ergebnis nach `Waffengebrauch.Einsatz.erlaubt`.
+/-- Der allgemeine Grund nach § 2, der zu dem Hundeeinsatz gehört. -/
+def Hundeinsatz.anlass : Hundeinsatz → Waffengebrauch.Anlass
+  | .notwehr w => .notwehr w
+  | .widerstand _ soll recht => .widerstand soll recht
+  | .verdaechtiger r _ | .geisteskrank r _ _ => .festnahme r
+  | .andererGrund => .andererGrund
+
+/-- § 10 Einleitung: Darf der Hund auf einen Menschen gehetzt werden? Die allgemeinen Regeln (§§ 2 bis 6) gelten sinngemäß, siehe `Waffengebrauch.Einsatz.erlaubt`.
     * @key p10/t1 -/
-def Hundeinsatz.erlaubt (h : Hundeinsatz) (allgemein : Waffengebrauch.Einsatz) : Wertung := und h.grundReicht allgemein.erlaubt
+def Hundeinsatz.erlaubt (h : Hundeinsatz) (v : Waffengebrauch.Vorgehen) : Wertung := und h.grundReicht (v.alsEinsatz h.anlass).erlaubt
 
 /-! ## Geschlossene Einheit (§§ 11 bis 14) -/
 
@@ -113,23 +120,29 @@ def richtigEntschieden (weisung : Option Weisung) (weisungKommtZuSpaet gefahrImV
   | some w => ofBool w.ordnungsgemaess
   | none => und (ofBool kommandantEntscheidet) (und weisungKommtZuSpaet gefahrImVerzug)
 
-/-- § 14: Darf der Einsatz schon angeordnet werden? `anderesErfolglos`: Alle erfolgversprechenden Möglichkeiten sind gescheitert, vor allem wiederholte Aufforderung und wiederholte Warnung.
+/-- § 14: Steht diese Bestimmung der Anordnung nicht mehr entgegen? `ja` erlaubt den Einsatz noch nicht: Die §§ 2 und 4 bis 8 und die Weisung nach § 12 müssen dazukommen. `anderesErfolglos`: Alle erfolgversprechenden Möglichkeiten sind gescheitert, vor allem wiederholte Aufforderung und wiederholte Warnung.
     * @key p14/t1 -/
-def darfAngeordnetWerden (anderesErfolglos gefahrImVerzug : Wertung) : Wertung := oder anderesErfolglos gefahrImVerzug
+def anordnungNichtVerfrueht (anderesErfolglos gefahrImVerzug : Wertung) : Wertung := oder anderesErfolglos gefahrImVerzug
 
-/-- § 12 Abs 2: Darf ein einzelner Polizist der Einheit die Waffe einsetzen? Entweder ist der Einsatz der Einheit richtig entschieden, oder er handelt in Notwehr.
+/-- § 12 Abs 2: Scheitert der Waffeneinsatz eines einzelnen Polizisten der Einheit nicht schon daran, dass die Weisung fehlt? Entweder ist der Einsatz der Einheit richtig entschieden, oder er handelt in Notwehr. `ja` erlaubt den Einsatz noch nicht, alle übrigen Regeln gelten auch für ihn.
     * @key p12/abs2 -/
-def einzelnerDarf (richtigEntschieden gerechteNotwehr : Wertung) : Wertung := oder richtigEntschieden gerechteNotwehr
+def scheitertNichtAnWeisung (richtigEntschieden gerechteNotwehr : Wertung) : Wertung := oder richtigEntschieden gerechteNotwehr
 
-/-- Befund: Bei passivem Widerstand oder kleinen Taten ist der scharfe Hundeeinsatz verboten. Die allgemeinen Regeln gelten zusätzlich. -/
+/-- Befund: Bei passivem Widerstand oder kleinen Taten ist der scharfe Hundeeinsatz verboten. Die allgemeinen Regeln gelten zusätzlich; mit Einsatzstock statt Hund kann passiver Widerstand genügen. -/
 theorem waffgg_hund :
-    let e := Waffengebrauch.beispielEinsatz
-    let w := { e with anlass := .widerstand ja ja }
-    let f := { e with anlass := .festnahme ja }
-    (Hundeinsatz.notwehr ja).erlaubt e = ja ∧ (Hundeinsatz.notwehr nein).erlaubt e = nein ∧ (Hundeinsatz.widerstand ja).erlaubt w = ja ∧ (Hundeinsatz.widerstand nein).erlaubt w = nein ∧ w.erlaubt = ja ∧
-    (Hundeinsatz.verdaechtiger ja ⟨true, true, 13, ja⟩).erlaubt f = ja ∧ (Hundeinsatz.verdaechtiger ja ⟨true, true, 12, ja⟩).erlaubt f = nein ∧ (Hundeinsatz.verdaechtiger nein ⟨true, true, 13, ja⟩).erlaubt f = nein ∧
-    (Hundeinsatz.geisteskrank ja ja ja).erlaubt f = ja ∧ (Hundeinsatz.geisteskrank ja ja nein).erlaubt f = nein ∧ (Hundeinsatz.geisteskrank ja nein ja).erlaubt f = nein ∧ (Hundeinsatz.geisteskrank nein ja ja).erlaubt f = nein ∧
-    Hundeinsatz.andererGrund.erlaubt e = nein ∧ (Hundeinsatz.notwehr ja).erlaubt { e with mildere := ⟨nein, nein⟩ } = nein := by
+    let v := Waffengebrauch.beispielVorgehen
+    (Hundeinsatz.notwehr ja).erlaubt v = ja ∧ (Hundeinsatz.notwehr nein).erlaubt v = nein ∧ (Hundeinsatz.widerstand ja ja ja).erlaubt v = ja ∧ (Hundeinsatz.widerstand nein ja ja).erlaubt v = nein ∧
+    (Hundeinsatz.widerstand ja nein ja).erlaubt v = nein ∧ (Hundeinsatz.widerstand ja ja nein).erlaubt v = nein ∧ (v.alsEinsatz (.widerstand ja ja)).erlaubt = ja ∧
+    (Hundeinsatz.verdaechtiger ja ⟨true, true, 13, ja⟩).erlaubt v = ja ∧ (Hundeinsatz.verdaechtiger ja ⟨true, true, 12, ja⟩).erlaubt v = nein ∧ (Hundeinsatz.verdaechtiger nein ⟨true, true, 13, ja⟩).erlaubt v = nein ∧
+    (Hundeinsatz.geisteskrank ja ja ja).erlaubt v = ja ∧ (Hundeinsatz.geisteskrank ja ja nein).erlaubt v = nein ∧ (Hundeinsatz.geisteskrank ja nein ja).erlaubt v = nein ∧ (Hundeinsatz.geisteskrank nein ja ja).erlaubt v = nein ∧
+    Hundeinsatz.andererGrund.erlaubt v = nein ∧ (Hundeinsatz.notwehr ja).erlaubt { v with mildere := ⟨nein, nein⟩ } = nein := by
+  decide
+
+/-- Ein offensichtlich zu großer Schaden verbietet den Hund außer bei Notwehr. Die Gründe des § 10 selbst verlangen schon eine rechtmäßige Festnahme. -/
+theorem waffgg_hund_mass :
+    let v := { Waffengebrauch.beispielVorgehen with schadenOffensichtlichZuGross := ja }
+    (Hundeinsatz.notwehr ja).erlaubt v = ja ∧ (Hundeinsatz.widerstand ja ja ja).erlaubt v = nein ∧ (Hundeinsatz.verdaechtiger ja ⟨true, true, 13, ja⟩).erlaubt v = nein ∧ (Hundeinsatz.geisteskrank ja ja ja).erlaubt v = nein ∧
+    (Hundeinsatz.verdaechtiger nein ⟨true, true, 13, ja⟩).grundReicht = nein ∧ (Hundeinsatz.geisteskrank nein ja ja).grundReicht = nein ∧ Hundeinsatz.andererGrund.grundReicht = nein ∧ Hundeinsatz.andererGrund.anlass = .andererGrund := by
   decide
 
 /-- Befund: Die Einheit braucht eine vollständige Weisung der Behörde. Nur bei Gefahr im Verzug entscheidet der Kommandant selbst. -/
@@ -143,12 +156,12 @@ theorem waffgg_einheit :
 
 /-- Zuerst muss alles andere gescheitert sein, außer bei Gefahr im Verzug. -/
 theorem waffgg_einheit_erst_warnen :
-    darfAngeordnetWerden ja nein = ja ∧ darfAngeordnetWerden nein nein = nein ∧ darfAngeordnetWerden nein ja = ja ∧ darfAngeordnetWerden offen nein = offen := by
+    anordnungNichtVerfrueht ja nein = ja ∧ anordnungNichtVerfrueht nein nein = nein ∧ anordnungNichtVerfrueht nein ja = ja ∧ anordnungNichtVerfrueht offen nein = offen := by
   decide
 
-/-- In Notwehr darf sich jeder Polizist der Einheit auch ohne Weisung verteidigen, sonst nicht. -/
+/-- Ohne Weisung bleibt dem einzelnen Polizisten der Einheit nur die Notwehr. -/
 theorem waffgg_einheit_notwehr :
-    einzelnerDarf nein ja = ja ∧ einzelnerDarf nein nein = nein ∧ einzelnerDarf ja nein = ja := by
+    scheitertNichtAnWeisung nein ja = ja ∧ scheitertNichtAnWeisung nein nein = nein ∧ scheitertNichtAnWeisung ja nein = ja := by
   decide
 
 end AustrianLawLean.WaffGG.HundUndEinheit

@@ -42,13 +42,13 @@ open WaffGG
 /-- Fahren ohne Führerschein: nicht gerichtlich strafbar, dringender Verdacht. -/
 def ohneFuehrerschein : Lebensgefahr.Tat := ⟨false, true, 0, ja⟩
 
-/-- Die Festnahme selbst ist rechtmäßig, Nachlaufen allein hat nicht gereicht. -/
-def festnahme : Waffengebrauch.Einsatz := ⟨.festnahme ja, ⟨nein, ja⟩, ja, .mensch ja nein, nein, ja⟩
+/-- Nachlaufen allein hat nicht gereicht. **Angenommen:** Die übrigen allgemeinen Regeln sind eingehalten. -/
+def vorgehen : Waffengebrauch.Vorgehen := ⟨⟨nein, ja⟩, ja, ja, nein, nein, ja⟩
 
-/-- Der Schuss auf Nina. **Angenommen:** Unbeteiligte sind nicht in Gefahr. -/
+/-- Der Schuss auf Nina. Die Festnahme selbst ist rechtmäßig. **Angenommen:** Unbeteiligte sind nicht in Gefahr. -/
 def schussAufNina : Lebensgefahr.Schuss where
-  einsatz := festnahme
-  fall := .verdaechtiger ohneFuehrerschein nein
+  fall := .verdaechtiger ja ohneFuehrerschein nein ⟨nein, nein⟩
+  vorgehen := vorgehen
   warnung := ⟨.zuruf nein, ja, ja, false⟩
   mitSchusswaffe := true
   gegenMenge := false
@@ -68,18 +68,18 @@ theorem flucht_warnung :
 
 /-- Variante B: Die Festnahme erlaubt den Hund nur bei einer schweren Vorsatztat. -/
 theorem flucht_hund :
-    (HundUndEinheit.Hundeinsatz.verdaechtiger ja ohneFuehrerschein).erlaubt festnahme = nein := by
+    (HundUndEinheit.Hundeinsatz.verdaechtiger ja ohneFuehrerschein).erlaubt vorgehen = nein := by
   decide
 
 /-- Variante C. **Angenommen:** Der Schuss ist das einzige Mittel, um den Angriff abzuwehren. Könnte der Polizist sich anders in Sicherheit bringen, wäre er nicht unbedingt erforderlich. -/
 theorem flucht_angriff :
-    let c := { schussAufNina with einsatz := { festnahme with anlass := .notwehr ja, mildere := ⟨ja, nein⟩ }, fall := .notwehr ja ja, unbedingtErforderlich := ja }
+    let c := { schussAufNina with vorgehen.mildere := ⟨ja, nein⟩, fall := .notwehr ja ja, unbedingtErforderlich := ja }
     c.erlaubt = ja ∧ { c with unbedingtErforderlich := nein }.erlaubt = nein := by
   decide
 
-/-- Variante D. **Angenommen:** Der Mann ist allgemein gefährlich, der Schuss ist unbedingt erforderlich, und ein Warnschuss geht voraus. -/
+/-- Variante D. **Angenommen:** Der Mann ist allgemein gefährlich, auch für Leib und Leben, der Schuss ist unbedingt erforderlich, und ein Warnschuss geht voraus. -/
 theorem flucht_mordverdacht :
-    let d := { schussAufNina with fall := .verdaechtiger Lebensgefahr.beispielMordverdacht ja, warnung := ⟨.warnschuss, ja, ja, false⟩, unbedingtErforderlich := ja }
+    let d := { schussAufNina with fall := .verdaechtiger ja Lebensgefahr.beispielMordverdacht ja ⟨ja, ja⟩, warnung := ⟨.warnschuss, ja, ja, false⟩, unbedingtErforderlich := ja }
     d.erlaubt = ja ∧ { d with warnung := schussAufNina.warnung }.erlaubt = nein := by
   decide
 
