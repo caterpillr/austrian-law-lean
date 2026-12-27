@@ -1602,6 +1602,7 @@ import AustrianLawLean.Faelle.Lehrling
 import AustrianLawLean.Faelle.Leiharbeit
 import AustrianLawLean.Faelle.Lenkerauskunft
 import AustrianLawLean.Faelle.Lohnpfaendung
+import AustrianLawLean.Faelle.LuftdruckgewehrZumGeburtstag
 import AustrianLawLean.Faelle.Mediationsvergleich
 import AustrianLawLean.Faelle.Mietshaus
 import AustrianLawLean.Faelle.Mietwagenurlaub
@@ -2452,6 +2453,7 @@ import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
 import AustrianLawLean.Fragen.Waffen
+import AustrianLawLean.Fragen.Waffenbesitz
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -5572,12 +5574,17 @@ import AustrianLawLean.VZKG.Kontowechsel
 import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
+import AustrianLawLean.WaffG.BesitzUndFuehren
 import AustrianLawLean.WaffG.Dokumente
+import AustrianLawLean.WaffG.Drittstaatsangehoerige
+import AustrianLawLean.WaffG.Jugendliche
 import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Meldungen
 import AustrianLawLean.WaffG.Registrierung
+import AustrianLawLean.WaffG.SportschuetzeUndSchiessstaette
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
+import AustrianLawLean.WaffG.Waffenbegriff
 import AustrianLawLean.WaffG.Waffenverbot
 import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffGG.HundUndEinheit
