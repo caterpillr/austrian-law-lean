@@ -37,6 +37,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §57a` mit Abs 1, 4, 5 und 5a beim 
 * @nicht-modelliert 10011384/p57a/abs5/satz3: Vermerk im Gutachten.
 * @nicht-modelliert 10011384/p57a/abs6/satz2: Wo das Pickerl klebt.
 * @nicht-modelliert 10011384/p57a/abs8: Verordnung über Durchführung und Aussehen.
+* @nicht-modelliert 10011384/p57a/abs9/satz4: Anmerkung des RIS, dass Abs 10 aufgehoben ist.
 * Prüfstellen und Hersteller der Plaketten: `KFG.Pruefstellen`. Datenbank: `KFG.Plakettendatenbank`.
 
 Keine Rechtsauskunft. Siehe README.

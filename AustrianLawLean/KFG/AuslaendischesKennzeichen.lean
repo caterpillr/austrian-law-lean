@@ -39,7 +39,7 @@ Ausschussbericht 581 der Beilagen XXVIII. GP, S. 11 und 12, zu §§ 79 und 132 A
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10011384/p62/abs3/satz3: Stichproben bei Fahrzeugen aus dem EWR.
+* @nicht-modelliert 10011384/p62/abs3/satz2: Stichproben bei Fahrzeugen aus dem EWR.
 * @nicht-modelliert 10011384/p62/abs4: Fahrzeuge ausländischer Staaten und Körperschaften.
 * @nicht-modelliert 10011384/p62/abs5: Unfallmeldungen an den Versicherungsverband.
 * @nicht-modelliert 10011384/p82/abs1a: Übereinkommen über Probekennzeichen.
@@ -106,20 +106,23 @@ def jahresende (a : Auto) : Datum :=
 /-- Gilt für das Auto die Übergangsfrist von zehn Monaten? -/
 def zehnMonate (a : Auto) : Bool := a.ukraineSchutz && Datum.le a.ersteEinbringung ukraineStichtag
 
-/-- § 82 Abs 8 Satz 2 bis 4, § 132 Abs 38 Satz 2: Letzter erlaubter Tag, wenn der Standort in Österreich liegt. Danach sind Zulassungsschein und Kennzeichentafeln abzuliefern.
+/-- § 82 Abs 8 Satz 2 und 3, § 132 Abs 38 Satz 2: Letzter erlaubter Tag, wenn der Standort in Österreich liegt.
     * @key 10011384/p82/abs8/satz2
-    * @key 10011384/p82/abs8/satz3
-    * @key 10011384/p82/abs8/satz4 -/
+    * @key 10011384/p82/abs8/satz3 -/
 def monatsende (a : Auto) : Datum := if zehnMonate a then ukraineStichtag.plusMonate 10 else a.ersteEinbringung.plusMonate 1
 
-/-- § 82 Abs 8 Satz 2 bis 6: Fahren am Tag `heute` bei Standort in Österreich. `glaubhaft`: Die Zulassung war im ersten Monat nicht möglich.
-    * @key 10011384/p82/abs8/satz5
-    * @key 10011384/p82/abs8/satz6 -/
+/-- § 82 Abs 8 Satz 2 bis 5: Fahren am Tag `heute` bei Standort in Österreich. `glaubhaft`: Die Zulassung war im ersten Monat nicht möglich.
+    * @key 10011384/p82/abs8/satz5 -/
 def beiStandortHier (a : Auto) (glaubhaft : Bool) (heute : Datum) : Wertung :=
   if Datum.le heute (monatsende a) then .ja
   else if !glaubhaft then .nein
   else if zehnMonate a then (if Datum.le heute (ukraineStichtag.plusMonate 11) then .offen else .nein)
   else if Datum.le heute (a.ersteEinbringung.plusMonate 2) then .ja else .nein
+
+/-- § 82 Abs 8 Satz 4 und 6: Sind Zulassungsschein und Kennzeichentafeln am Tag `heute` abzuliefern, wenn der Standort in Österreich liegt und das Auto hier nicht zugelassen ist?
+    * @key 10011384/p82/abs8/satz4
+    * @key 10011384/p82/abs8/satz6 -/
+def abliefern (a : Auto) (glaubhaft : Bool) (heute : Datum) : Wertung := (beiStandortHier a glaubhaft heute).nicht
 
 /-- §§ 79 und 82 Abs 8: Darf das Auto am Tag `heute` in Österreich noch fahren? `none`: vor der letzten Einreise, vor dem 24. April 2014 (andere Regel für die Ausreise) oder bei ukrainischen Kennzeichen vor dem 30. Juli 2026 (damals ohne Jahresfrist). -/
 def darfFahren (v : Verwender) (gegenbeweis : Wertung) (a : Auto) (glaubhaft : Bool) (heute : Datum) : Option Wertung :=
@@ -209,8 +212,7 @@ def gedeckt (d : Deckung) : Bool := d != .keine
 /-- § 62 Abs 2 und 3: Ist die Einreise an der Grenze zu verhindern? Bei Fahrzeugen aus dem EWR nicht.
     * @key 10011384/p62/abs2/satz1
     * @key 10011384/p62/abs2/satz2
-    * @key 10011384/p62/abs3/satz1
-    * @key 10011384/p62/abs3/satz2 -/
+    * @key 10011384/p62/abs3/satz1 -/
 def einreiseVerhindern (ausEwr : Bool) (d : Deckung) (karteVorgewiesen : Bool) : Bool :=
   !ausEwr && match d with
     | .unterstellt | .grenzversicherung => false
@@ -266,8 +268,9 @@ theorem ukraine_neu_eingebracht :
     monatsende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2026, 8, 31⟩ ∧ jahresende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2027, 7, 31⟩ ∧ monatsende ⟨true, ⟨2026, 7, 30⟩, ⟨2026, 7, 30⟩⟩ = ⟨2027, 5, 30⟩ ∧
     jahresende ⟨true, ⟨2022, 4, 1⟩, ⟨2027, 1, 5⟩⟩ = ⟨2028, 1, 5⟩ := by decide +kernel
 
-/-- **Folgen:** Tafeln und Schein sind ohne Entschädigung abzuliefern, und die Finanz erfährt davon. -/
-theorem auslandsauto_folgen : entschaedigungFuerAblieferung = false ∧ meldungAnFinanz true = true ∧ meldungAnFinanz false = false := by decide
+/-- **Folgen:** Nach dem Monat sind Tafeln und Schein ohne Entschädigung abzuliefern, und die Finanz erfährt davon. -/
+theorem auslandsauto_folgen :
+    abliefern auto false ⟨2027, 4, 10⟩ = .nein ∧ abliefern auto false ⟨2027, 4, 11⟩ = .ja ∧ abliefern auto true ⟨2027, 4, 11⟩ = .nein ∧ abliefern auto true ⟨2027, 5, 11⟩ = .ja ∧ entschaedigungFuerAblieferung = false ∧ meldungAnFinanz true = true ∧ meldungAnFinanz false = false := by decide +kernel
 
 /-- **Zulassung im Ausland:** Ein gültiges ausländisches Probe- oder Zollkennzeichen reicht. Aus einem Staat ohne Abkommen sind nur drei Tage nach dem Tag der Einreise erlaubt. -/
 theorem auslaendische_zulassung (e h : Datum) :

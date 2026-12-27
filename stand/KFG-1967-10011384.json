@@ -47,7 +47,9 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
-        "AustrianLawLean/KFG/Begutachtung.lean"
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Pickerlpruefung.lean",
+        "AustrianLawLean/KFG/Pruefstellen.lean"
       ]
     },
     {
@@ -572,6 +574,215 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/KFG/Zulassungsschein.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40190163",
+      "hash": "sha256:d29b61a7fa5e62067a2b5514a6ad670c2d710e5a87fd56011e80f859c2bb58ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Pruefstellen.lean",
+        "AustrianLawLean/KFG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "57b",
+      "dokumentnummer": "NOR40069746",
+      "hash": "sha256:63b6402671636e0eb8a92b2327c040ca0b53eb674045571777756161a5d4725a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Pruefstellen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40279589",
+      "hash": "sha256:dac4444d6505c0c0d01c05b7f7f4beaabdca9556a57dd74df02104481be6cb8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40277034",
+      "hash": "sha256:81142ea49111c342037fccb048fadc39ae5e56273e6ce726b8659d14b5d9a474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40277035",
+      "hash": "sha256:4c0d80aaf3deea082b910d3582186a296d86aba371b24fc321cd808e69a97b55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Unterwegskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "57c",
+      "dokumentnummer": "NOR40279591",
+      "hash": "sha256:b13193ba92aa1611a933d717fc8512f96a99c969f2bafc0b2541baa9266bffbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Plakettendatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40180870",
+      "hash": "sha256:90efa9f08bd19eb34783dd0ebf7acc2c57fc6a346c275e9b678b824de996edda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Versicherungsanzeige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40256451",
+      "hash": "sha256:569d3c764ae12f5bf20cea895ec131426931b67fd1e44e1d9634c1cbcdcead1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40279592",
+      "hash": "sha256:4a00daa2be24a9a2fcee24acd7044b72aa6a85a78046d59b66d7dc907e521628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40277038",
+      "hash": "sha256:e15fad083d5a09d7fd273b420961d557465ef6e08c725b5321d5fb50677213d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40213184",
+      "hash": "sha256:79d69cff49d296ec458d8f9dd3af315c19b1ea9ae5ef1707b0b87d3cd841baab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40109530",
+      "hash": "sha256:a8e7444927e5126e47be3213421fc5453efdc152c4f1f1fdf8e51e735a4c133c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40147626",
+      "hash": "sha256:b5ffdb121d8b08a6ac472a6cd348f26c7ee87ed1a4d908da67b443ce5e3ea162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40030634",
+      "hash": "sha256:fc5fb9cd62f825a45c2b708ea7b0fb14edc80a10f971be283982cdaaeeedaeb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/InsAusland.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40277037",
+      "hash": "sha256:f4bca96ae25b5a6b80b1a70718fe73697dc134dbd6e120d692129572a2bf46cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/InsAusland.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40277039",
+      "hash": "sha256:17e8de992033d2fef14948faad3201c7611e277e8aea07c334e5187389012c95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/InsAusland.lean"
       ]
     }
   ],
