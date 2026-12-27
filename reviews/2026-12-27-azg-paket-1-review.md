@@ -171,3 +171,52 @@ c) `.nurAusnahmen` (über 12 bzw. 60) verschweigt das Ablehnungsrecht, obwohl es
 ## Nicht geprüft
 
 Bau, Gate, Mutation, Axiome; `site/build.py` nicht ausgeführt (Diff nur Zusätze); Bild `site/dot/ueberstunden.svg` nicht gerendert; 9ObA51/26d, 9ObA31/20d, 9ObA159/95 nicht gelesen; VwGH zu §§ 7, 9, 11 nicht gelesen; EuGH (kein Ergebnis dieses Pakets hängt erkennbar daran); Materialien zu BGBl I 53/2018 nicht gelesen (für K2.3 a wären sie einschlägig).
+
+## Erledigung
+
+Stand 27. Dezember 2026. Alle 35 Befunde wurden am Normtext geprüft; keiner war unbegründet.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | `saisonbetrieb` verlangt den Jahreszeitenwechsel vor beiden Ziffern; Grenzsatz. |
+| K1.2 | Verkürzung zulässig ab `max schichtlaenge 8` Stunden; unter acht nie. |
+| K1.3 | Kurzpausen werden nicht abgezogen und nicht addiert. |
+| K1.4 | `ausgleichGeld` fragt, ob das Arbeitsverhältnis beendet ist; laufend `none`. |
+| K1.5 | Ohne Kollektivvertrag keine eigene Wochengrenze (`none`), mit ihm 56. |
+| K1.6 | § 20 Abs 1 lit a und b als Eingabe vor § 7 Abs 6 und § 9 (Modul, Baum, Seiten, Frage, Befunde-Seite). Die Anzeige und der Rest des § 20 bleiben Paket 3. |
+| K1.7 | Arbeitsbereitschaft im Amt fragt nach Nachtarbeitnehmern (§ 12a Abs 7). |
+| K2.1 | Antwort ‚Nicht unbedingt‘ mit Notfall und den Stunden bis zur Schwelle. |
+| K2.2 | Vorschlag übernommen. |
+| K2.3 | a) Ohne Grund ablehnbar sind die Stunden über der Schwelle (`ohneGrundAblehnbareStunden`), gestützt auf die Begründung zu AA-34; die weitere Lesart steht als Wortlautfrage. b) Der Baum fragt zuerst, ob es Überstunden sind. c) Das Kästchen über zwölf bzw. 60 nennt das Ablehnungsrecht. |
+| K2.4 | ‚Werden Sie deshalb gekündigt‘. |
+| K2.5 | Die Ausnahmen stehen im ersten Kasten. |
+| K2.6 | `ruhezeitGastOk` verwendet `Ruhezeiten.taeglicheRuhezeit`. |
+| K2.7 | Stichtag 1. September 2018, davor `offen`. |
+| K2.8 | Stichtage 2008 bzw. 2018 an den Entscheidungsfunktionen, Dateiköpfe berichtigt; reine Hilfsrechnungen sind als undatiert genannt. |
+| K2.9 | Bei Arbeitsbereitschaft mit Schnitt über 48 `offen`, mit Spannung. |
+| K2.10 | Z 6 wird nicht angewendet, wenn Z 1 greift. |
+| K2.11 | Zweck ‚längere zusammenhängende Freizeit‘ ist Eingabe. |
+| K2.12 | Regelungsebenen für Handel und Freizeitverteilung berichtigt. |
+| K2.13 | Es wird nur ausgegeben, was keine Überstunde ist. |
+| K2.14 | Bei unzulässiger Überschreitung `none`. |
+| K3.1 | Nachtarbeitnehmer und Nachtschwerarbeiter sind Eingaben. |
+| K3.2 | ‚Nicht unter Abs 4‘ ist Eingabe; zehn Stunden durch Kollektivvertrag bei Handel und Durchrechnung. |
+| K3.3 | Unmögliche Eingaben werden nicht mehr mit `ja` beantwortet. |
+| K3.4 | `zweiterArzt` und `benachteiligungVerboten` rechnen; neu `zeitausgleich`; `@key` des § 10 Abs 4 an die rechnende Funktion. |
+| K3.5 | § 32c Abs 10 genannt und in `gleitzeitTag` als Eingabe. |
+| K3.6 | Umbenannt in `normalarbeitszeitImGrundfall`; Berichtssatz berichtigt. |
+| K3.7 | Grenztests ergänzt. |
+| K4.1 | Begründungen berichtigt. |
+| K4.2 | Zweiter Satz des Rechtssatzes und Reichweite der Kette ergänzt. |
+| K4.3 | Ergänzt. |
+| K4.4 | Die Aussage zum KJBG ist gestrichen. |
+| K4.5 | Verlangen und geeigneter Arbeitsplatz genannt. |
+| K4.6 | Zwei Arbeitsverhältnisse stehen in der Frage. |
+| K4.7 | Zeile auf `site/altersgrenzen.md`. |
+
+Aus der Durchsicht nachgetragen: OLG Innsbruck 15 Ra 28/25t und OGH 9ObA3/08v.
+
+Offen:
+* § 7 Abs 6: nur die Stunden über der Schwelle oder die ganze verlangte Überstundenarbeit (Wortlautfrage).
+* § 20 außer der Ausnahme nach Abs 1 (Paket 3).
+* Fassungen vor den Stichtagen werden nicht nachgerechnet.
