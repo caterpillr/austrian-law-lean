@@ -19,14 +19,11 @@ dass die Person in der Schutzzeit ist, setzt die Funktion voraus. Kündigung und
 
 -- Modultabelle: § 10 Abs 7 MSchG (einvernehmliche Auflösung in der Schutzzeit nur schriftlich) | `aufloesung_ohne_schriftform_unwirksam`
 
-/-! @nicht-modelliert 10008464/p10/abs1: Kündigungsschutz.
-    @nicht-modelliert 10008464/p10/abs1a: Fehlgeburt.
-    @nicht-modelliert 10008464/p10/abs2: Bekanntgabe nach der Kündigung.
-    @nicht-modelliert 10008464/p10/abs3: Zustimmung des Gerichts.
-    @nicht-modelliert 10008464/p10/abs4: Kündigung während Karenz und Teilzeit.
-    @nicht-modelliert 10008464/p10/abs5: Wiederaufnahme nach Stilllegung.
-    @nicht-modelliert 10008464/p10/abs6: Rechtsunwirksamkeit der Kündigung.
-    @nicht-modelliert 10008464/p10/abs8: Freie Dienstnehmerinnen. -/
+/-! @nicht-modelliert 10008464/p10/abs1: Kündigungsschutz, gerechnet in `MSchG.Mutterschutz.kuendigung`.
+    @nicht-modelliert 10008464/p10/abs1a: Fehlgeburt, gerechnet in `MSchG.Mutterschutz.kuendigung`.
+    @nicht-modelliert 10008464/p10/abs2: Bekanntgabe nach der Kündigung, gerechnet in `MSchG.Mutterschutz.kuendigung`.
+    @nicht-modelliert 10008464/p10/abs3: Zustimmung des Gerichts, `MSchG.Mutterschutz.gerichtlicheZustimmungErteilbar`.
+    @nicht-modelliert 10008464/p10/abs6: Rechtsunwirksamkeit der Kündigung, in `MSchG.Mutterschutz.kuendigung`. -/
 
 namespace AustrianLawLean.MSchG.Aufloesung
 

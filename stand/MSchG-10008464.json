@@ -16,9 +16,11 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MSchG/Meldungen.lean",
+        "AustrianLawLean/MSchG/VerboteneArbeiten4.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
@@ -34,9 +36,10 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MSchG/Meldungen.lean"
+        "AustrianLawLean/MSchG/VerboteneArbeiten4.lean"
       ]
     },
     {
@@ -51,11 +54,13 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Aufloesung.lean",
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean",
         "AustrianLawLean/MSchG/Entlassungsschutz.lean",
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
-        "AustrianLawLean/MSchG/Aufloesung.lean"
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
       ]
     },
     {
@@ -211,6 +216,214 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40052548",
+      "hash": "sha256:149b1b31bfa0247f1d10a822a5ea1b5b51038c5b7251a1eda987eb53b1ab6c39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40242808",
+      "hash": "sha256:c772b434a6c27784661fe86ddabfcfbfaf9cbbf6ce55e005760796d7a399d6e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR12110925",
+      "hash": "sha256:d3fa559a271e5bcd920a17ac5242bc758e86cd28cc6d15f6e15e70ee22f5040b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40057688",
+      "hash": "sha256:0e990b3e8788b119ae490c2f16c38c0d919d0275ef2f2c75331e78e4ddc0383f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/VerboteneArbeiten4.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40196034",
+      "hash": "sha256:31ebe0bc8dd2283eedf924643183fd7b253a905e2304cd834f04d9fdeeea88e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/ArbeitszeitStillen6.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12099214",
+      "hash": "sha256:d245599b442c4dd01a24183d313a744431dd38729263833f06df130ed1707963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/ArbeitszeitStillen6.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR12110930",
+      "hash": "sha256:b0b1a5cd02d33c440fad680eec6cb07d8d5f95b5ece7be68690a3980c187a91b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/ArbeitszeitStillen6.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12110931",
+      "hash": "sha256:cab60ac4d0603e7a08e46c18f68e4471302877205f0afbde42fa76911205ca34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/ArbeitszeitStillen6.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR12099217",
+      "hash": "sha256:a93c7688cd1535498c87bd24b6e047848991d3e88c41522a2357f9ca4002274a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40052554",
+      "hash": "sha256:3684fd790aac6990617504931135082ac95793054e2acd5f83fa0e24ba74dc55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12117700",
+      "hash": "sha256:4307b5b6690663e3fa5b3379cfcd60cc296a8cb52a06db85c54172cc5c3331ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40178132",
+      "hash": "sha256:b90e67955108e3fd02cfab49e3dda1008bddf1d0b9f7d5ffa822f5c9f790d5b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40245223",
+      "hash": "sha256:49a42a0147e29a81cb231da346d784f432b547860464051ad39de75e0799042c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/GeltungGefahren1.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240545",
+      "hash": "sha256:e31d806593081b2f740084d1b268d34dd4fbdbb4e69c5a9f4829169e1ca406f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/VerboteneArbeiten4.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40196035",
+      "hash": "sha256:f54e2688c09699c0de7557ce1a0ea560263be1e2360818a6cc3283301fa9976c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/ArbeitszeitStillen6.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40262511",
+      "hash": "sha256:b74580e7301710c9d04a30f546fdb90c60e2e9c61379f1298fc5c66dadcf9b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/BefristungEntgelt10.lean"
       ]
     }
   ]

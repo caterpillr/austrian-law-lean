@@ -2335,6 +2335,7 @@ import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
+import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
@@ -3599,13 +3600,18 @@ import AustrianLawLean.MRG.VeraenderungErsatz
 import AustrianLawLean.MRG.Verfahren
 import AustrianLawLean.MRG.Vollziehung
 import AustrianLawLean.MRG.Wertsicherung
+import AustrianLawLean.MSchG.ArbeitszeitStillen6
 import AustrianLawLean.MSchG.Aufloesung
+import AustrianLawLean.MSchG.BefristungEntgelt10
+import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.Entlassungsschutz
+import AustrianLawLean.MSchG.GeltungGefahren1
 import AustrianLawLean.MSchG.KarenzSchutz
 import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
+import AustrianLawLean.MSchG.VerboteneArbeiten4
 import AustrianLawLean.MTDG.Anerkennung
 import AustrianLawLean.MTDG.Ausuebung
 import AustrianLawLean.MTDG.Berechtigung
