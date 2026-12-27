@@ -52,3 +52,7 @@ Neue Seite `reisevertraege.html`, Gruppe „Andere Länder“. Daten: `seiten.re
 * Verträge, deren Titel schon „Diplomaten- und Dienstpässe“ nennt, sind großteils nicht durchgelesen.
 * Ein Abkommen mit „Working Holiday“ im Titel steht nicht im Verzeichnis; die Seite sagt dazu nichts.
 * Kein Vollbau, kein Gate, keine Linkprüfung der gebauten Webseite, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `545d72024`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
