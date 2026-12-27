@@ -351,7 +351,8 @@ theorem hinterlegung_ein_jahr :
 /-- **Neu hinterlegt:** Dann läuft wieder ein Jahr. Wer am 12. November 2027 neu hinterlegt, muss bis Montag, 13. November 2028, abholen oder neu hinterlegen, weil der 12. ein Sonntag ist. War die neue Hinterlegung zu spät, hilft sie nicht. -/
 theorem neue_hinterlegung_neues_jahr :
     zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 13⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 14⟩ = .nein ∧
-    zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 13⟩) ⟨2028, 1, 1⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 12, 1⟩) ⟨2027, 11, 12⟩ = .ja := by decide +kernel
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 13⟩) ⟨2028, 1, 1⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 12, 1⟩) ⟨2027, 11, 12⟩ = .ja ∧
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 12, 1⟩) ⟨2027, 11, 15⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.abgeholt ⟨2027, 12, 1⟩) ⟨2027, 11, 15⟩ = .nein := by decide +kernel
 
 /-- **Frühjahr 2020:** Endete das Jahr am 13. März 2020, war die Zulassung danach erloschen. Endete es am 16. März, ist es offen, ebenso bei der Ersatztafel. -/
 theorem hinterlegung_2020_offen :
