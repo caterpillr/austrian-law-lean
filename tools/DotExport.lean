@@ -8,6 +8,7 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.StPO.DiagrammAblauf
 import AustrianLawLean.StPO.DiagrammHaft
 import AustrianLawLean.StPO.DiagrammRechtsmittel
@@ -80,6 +81,7 @@ def beispiele : List (String × Diagramm) :=
     ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm),
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
+    ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

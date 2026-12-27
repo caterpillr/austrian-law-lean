@@ -3,8 +3,8 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Betretungs- und Annäherungsverbot zum Schutz vor Gewalt (§ 38a SPG, § 25 Abs 4 SPG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. SPG § 38a (`NOR40235793`), SPG § 25
-(`NOR40229126`). Gesetzesnummer des Sicherheitspolizeigesetzes: 10005792.
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), § 38a (`NOR40235793`), § 25
+(`NOR40229126`).
 
 Zitate:
 * **§ 38a Abs 1 SPG:** „Die Organe des öffentlichen Sicherheitsdienstes sind ermächtigt, einem
@@ -107,9 +107,11 @@ einschließlich dem Endtag.
 * Die Voraussetzungen im Einzelnen: Was „bestimmte Tatsachen“ und ein „gefährlicher Angriff“ sind
   (§ 16 SPG), ist ein Parameter (`Lage.angriffAnzunehmen`); siehe `SPG.GefaehrlicherAngriff`. Verhältnismäßigkeit (Abs 3 Satz 1): siehe
   `SPG.Verhaeltnismaessigkeit`.
-* Die weiteren Pflichten bei der Anordnung (Abs 2 Z 1 bis 5: Schlüsselabnahme, Abgabestelle,
-  Information), die Verständigung von Jugendhilfe und Opferschutzeinrichtung (Abs 4), die Dokumentation
-  (Abs 6), die Aufhebung durch die Sicherheitsbehörde (Abs 7 Satz 2 und 3), das Verfahren zur Ladung.
+* Die weiteren Pflichten bei der Anordnung (Abs 2, 3 Satz 1 und 4), die Aufhebung durch die Sicherheitsbehörde (Abs 7 Satz 2 und 3): siehe `SPG.BetretungsverbotAblauf`. Das Verfahren zur Ladung.
+* @nicht-modelliert p25/abs1/satz1, p25/abs1/satz2, p25/abs2: Vorbeugende Beratung der Bevölkerung, Sicherheitsforen und Förderung von Vorhaben.
+* @nicht-modelliert p25/abs3/satz1, p25/abs3/satz2, p25/abs4/satz1: Verträge mit Opferschutzeinrichtungen und Beratungsstellen.
+* @nicht-modelliert p38a/abs9/satz3: Mitteilung der Entscheidung über Ausnahmen an den Gefährdeten.
+* @nicht-modelliert p38a/abs11/satz1, p38a/abs11/satz4: Bereithalten der Schlüssel und Erlag beim Gericht.
 * Die Obergrenze bei Zurückziehung: der Wortlaut des Abs 10 Satz 2 nennt keine (`ende` nimmt den
   Wortlaut, das Modell gibt für diesen Fall keine Höchstgrenze). Das Verbot kann im Modell dann länger
   dauern als vier Wochen (`ende 0 (.zurueckgezogen 10 40) = 40`) und damit länger als das vorläufige
@@ -162,29 +164,36 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- § 38a Abs 1 SPG: Das Verbot darf angeordnet werden, wenn ein Angriff anzunehmen ist und ein
-    Gefährdeter in der Wohnung wohnt. -/
+    Gefährdeter in der Wohnung wohnt.
+    * @key p38a/abs1/satz1 -/
 def darfAnordnen (l : Lage) : Bool := l.angriffAnzunehmen && l.gefaehrdeterWohnt
 
 /-- § 38a Abs 1 SPG: Liegt ein Ort im Verbotsbereich (Umkreis von hundert Metern)? Das Modell nimmt
-    die Entfernung (in Metern) als gegeben; „im Umkreis von hundert Metern“ heißt hier höchstens 100. -/
+    die Entfernung (in Metern) als gegeben; „im Umkreis von hundert Metern“ heißt hier höchstens 100.
+    Dasselbe Maß gilt für die Annäherung an den Gefährdeten.
+    * @key p38a/abs1/satz2 -/
 def imVerbotsbereich (entfernung : Nat) : Bool := decide (entfernung ≤ radiusMeter)
 
 /-- § 38a Abs 2 Z 6, Abs 5 Satz 1 SPG: Wer sich bei aufrechtem Verbot im Verbotsbereich aufhält, ist
     wegzuweisen (Abs 2 Z 6) bzw. wegzuweisen ermächtigt (Abs 5 Satz 1). Das Modell sagt nur, ob die
-    Wegweisung offensteht. -/
+    Wegweisung offensteht.
+    * @key p38a/abs5/satz1 -/
 def wegweisungMoeglich (verbotAufrecht : Bool) (entfernung : Nat) : Bool :=
   verbotAufrecht && imVerbotsbereich entfernung
 
 /-- § 38a Abs 9 SPG: Die Sicherheitsbehörde darf auf Antrag eine örtliche oder zeitliche Ausnahme
     festlegen bei zwingender Notwendigkeit, wenn keine schutzwürdigen Interessen des Gefährdeten
-    entgegenstehen; für die Wohnung nie. -/
+    entgegenstehen; für die Wohnung nie.
+    * @key p38a/abs9/satz1
+    * @key p38a/abs9/satz2 -/
 def ausnahmeZulaessig (zwingendNotwendig begruendeterAntrag schutzwuerdigeInteressen betrifftWohnung :
     Bool) : Bool :=
   zwingendNotwendig && begruendeterAntrag && !schutzwuerdigeInteressen && !betrifftWohnung
 
 /-- § 38a Abs 3 Satz 2 SPG: Der Gefährder darf den Verbotsbereich nur in Gegenwart eines Organs
     aufsuchen, sofern keine Ausnahme nach Abs 9 vorliegt. `ausnahme` heißt: eine Ausnahme nach
-    Abs 9 deckt den Besuch. -/
+    Abs 9 deckt den Besuch.
+    * @key p38a/abs3/satz2 -/
 def darfBereichAufsuchen (ausnahme organAnwesend : Bool) : Bool := ausnahme || organAnwesend
 
 /-- Das Verhältnis zum Gericht für die Dauer nach § 38a Abs 10 SPG. -/
@@ -202,7 +211,10 @@ inductive Gericht where
 /-- § 38a Abs 10 SPG: Letzter Tag des Verbots, angeordnet am Tag `a`. Zwei Wochen (14 Tage); mit
     rechtzeitiger Information des Gerichts bis zur Zustellung der Entscheidung, höchstens vier
     Wochen; bei Zurückziehung mit der Kenntnis, frühestens nach zwei Wochen. Nach Abs 12 ohne
-    Verschiebung nach § 33 Abs 2 AVG. -/
+    Verschiebung nach § 33 Abs 2 AVG.
+    * @key p38a/abs10/satz1
+    * @key p38a/abs10/satz2
+    * @key p38a/abs12 -/
 def ende (a : Tag) : Gericht → Nat
   | .keinAntrag => a + 14
   | .antrag info z => if info ≤ a + 14 then min z (a + 28) else a + 14
@@ -230,7 +242,8 @@ def aufrecht (a : Tag) (g : Gericht) (heute : Tag) : Bool := decide (a ≤ heute
     der Anordnung (§ 32 Abs 1 AVG: der Tag der Anordnung zählt nicht). -/
 def kontaktfristEnde (a : Tag) : Tag := a + 5
 
-/-- § 25 Abs 4 SPG: Die Beratung soll mindestens sechs Beratungsstunden umfassen. -/
+/-- § 25 Abs 4 SPG: Die Beratung soll mindestens sechs Beratungsstunden umfassen.
+    * @key p25/abs4/satz2 -/
 def mindestBeratungsstunden : Nat := 6
 
 /-- Was der Gefährder bei der Gewaltpräventionsberatung getan hat. -/
@@ -254,7 +267,9 @@ inductive BeratungsFolge where
   | verspaetet
   deriving DecidableEq, Repr
 
-/-- § 38a Abs 8 SPG. -/
+/-- § 38a Abs 8 SPG.
+    * @key p38a/abs8/satz1
+    * @key p38a/abs8/satz3 -/
 def beratungsFolge (a : Tag) (aufgehoben : Bool) (b : Beratung) : BeratungsFolge :=
   if aufgehoben then .entfaellt
   else match b.kontakt with
@@ -264,23 +279,28 @@ def beratungsFolge (a : Tag) (aufgehoben : Bool) (b : Beratung) : BeratungsFolge
       else if k ≤ kontaktfristEnde a then .erfuellt else .verspaetet
 
 /-- § 38a Abs 8 Satz 2 SPG: Die erste Beratung findet längstens binnen 14 Tagen ab Kontaktaufnahme
-    statt. -/
+    statt.
+    * @key p38a/abs8/satz2 -/
 def beratungRechtzeitig (kontakt ersteBeratung : Tag) : Bool := decide (ersteBeratung ≤ kontakt + 14)
 
-/-- § 38a Abs 7 Satz 1 SPG: Die Überprüfung durch die Sicherheitsbehörde binnen drei Tagen. -/
+/-- § 38a Abs 7 Satz 1 SPG: Die Überprüfung durch die Sicherheitsbehörde binnen drei Tagen.
+    * @key p38a/abs7/satz1 -/
 def ueberpruefungRechtzeitig (a pruefung : Tag) : Bool := decide (pruefung ≤ a + 3)
 
 /-- § 38a Abs 5 Satz 2 SPG: Genügt die Liste der Kontrolltage der Pflicht, das Verbot zumindest einmal
-    in den ersten drei Tagen der Geltung zu kontrollieren? (Zählung siehe „Nicht modelliert“.) -/
+    in den ersten drei Tagen der Geltung zu kontrollieren? (Zählung siehe „Nicht modelliert“.)
+    * @key p38a/abs5/satz2 -/
 def kontrolleGenuegt (a : Tag) (kontrollen : List Tag) : Bool :=
   kontrollen.any fun t => decide (a ≤ t ∧ t ≤ a + 3)
 
 /-- § 38a Abs 11 Satz 2 SPG: Die Schlüssel können einem sonstigen Verfügungsberechtigten ausgefolgt
-    werden, wenn sie zwei Wochen nach der nachweislichen Information nicht abgeholt wurden. -/
+    werden, wenn sie zwei Wochen nach der nachweislichen Information nicht abgeholt wurden.
+    * @key p38a/abs11/satz2 -/
 def anAndereAusfolgbar (info heute : Tag) : Bool := decide (info + 14 < heute)
 
 /-- § 38a Abs 11 Satz 3 SPG: Die Schlüssel gelten sechs Wochen nach Aufhebung oder Beendigung als
-    verfallen. -/
+    verfallen.
+    * @key p38a/abs11/satz3 -/
 def schluesselVerfallen (beendigung heute : Tag) : Bool := decide (beendigung + 42 < heute)
 
 /-! ## Beispiele -/
