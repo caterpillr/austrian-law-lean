@@ -14,7 +14,7 @@ und auch <a href="#ohne-vertrag">ohne Vertrag</a> ist Hilfe möglich. Ob jemand 
 
 <!-- THEMA_TABELLE rechtshilfe -->
 
-Außerdem:
+### Weitere Verträge
 
 <!-- THEMA_WEITERE rechtshilfe -->
 
@@ -32,6 +32,7 @@ Außerdem:
 
 Zwischen den Mitgliedstaaten gelten in Strafsachen eigene Regeln, darunter der Europäische Haftbefehl. In Österreich stehen sie im
 [Bundesgesetz über die justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union (EU-JZG)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003339).
+In Zivilsachen gelten EU-Verordnungen, etwa über Zustellung, Beweisaufnahme und die Anerkennung von Urteilen.
 Ältere zweiseitige Verträge mit Mitgliedstaaten stehen oft noch im RIS; wie weit sie neben dem EU-Recht gelten, sagt die Tabelle nicht.
 
 ## Ohne Vertrag
@@ -42,15 +43,19 @@ wohl aber die Gegenseitigkeit: „Einem ausländischen Ersuchen darf nur entspro
 ersuchende Staat einem gleichartigen österreichischen Ersuchen entsprechen würde.“ (§ 3 Abs. 1 ARHG). Dazu kommen weitere
 Voraussetzungen und Ablehnungsgründe.
 
-## Nachfolgestaaten Jugoslawiens
+## Nachfolgestaaten Jugoslawiens und der Sowjetunion
 
 Bei Slowenien, Kroatien, Bosnien und Herzegowina, Montenegro, Nordmazedonien und dem Kosovo führt das RIS die Verträge, die Österreich
 mit Jugoslawien geschlossen hat, je Staat eigens, mit derselben Fundstelle. Der Vertragstext ist derselbe; Staatsbezeichnungen und
-einzelne Stellen, etwa die zugelassenen Sprachen, sind angepasst.
+einzelne Stellen, etwa die zugelassenen Sprachen, sind angepasst. Unter „Serbien“
+führt das RIS diese Verträge nicht, sondern unter „Bundesrepublik Jugoslawien“; sie stehen deshalb bei den früheren Staaten.
+
+Der Vertrag mit der Sowjetunion über Zivilsachen steht auch bei Russland, der Ukraine und Tadschikistan.
 
 ## Mehrseitige Übereinkommen
 
-Diese Übereinkommen gelten zwischen mehreren Staaten. Welche Staaten dabei sind, steht beim jeweiligen Übereinkommen.
+Diese Übereinkommen gelten zwischen mehreren Staaten. Welche Staaten dabei sind, steht beim jeweiligen Übereinkommen. Bei den Zivilsachen
+ist es eine Auswahl.
 
 <!-- THEMA_MEHRSEITIG rechtshilfe -->
 

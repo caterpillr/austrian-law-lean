@@ -865,7 +865,7 @@
    "id": "reisen",
    "name": "Reisen, Visum und Aufenthalt",
    "worum": "Sichtvermerke, Grenzübertritt, Rückübernahme",
-   "muster": "Sichtvermerk|(?i:visum|visa)|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen"
+   "muster": "Sichtvermerk|(?i:visum|visa)|Abkommen über den Personenverkehr|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen"
   },
   {
    "id": "arbeit",
@@ -883,7 +883,7 @@
    "id": "verkehr",
    "name": "Straße, Bahn und Schifffahrt",
    "worum": "Güter- und Personenverkehr, Grenzbahnhöfe, Brücken",
-   "muster": "Straßenverkehr|(?i:straße)|Güterverkehr|Personenverkehr|Personen- und Güter|Beförderung|Eisenbahn|Bahn\\b|Bahnhof|Schiffahrt|Schifffahrt|Schiffs|Binnenschiff|Binnenwasserstraßen|Kraftfahr|Führerschein|Verkehr auf der|Durchgangsverkehr|Transit(?!ursprung)|Autobahn|Brücke|(?i:tunnel)|Hafens|Verkehrsunfäll|Postdienste|Amateurfunk"
+   "muster": "Straßenverkehr|(?i:straße)|Güterverkehr|Personenverkehr|Personen- und Güter|Beförderung|Eisenbahn|Bahn\\b|Bahnhof|(?i:schiff?fahrt)|Schiffs|Binnenschiff|Binnenwasserstraßen|Kraftfahr|Führerschein|Verkehr auf der|Durchgangsverkehr|Transit(?!ursprung)|Autobahn|Brücke|(?i:tunnel)|Hafens|Verkehrsunfäll"
   },
   {
    "id": "handel",
@@ -901,7 +901,7 @@
    "id": "polizei",
    "name": "Polizei und Sicherheit",
    "worum": "Polizeiliche Zusammenarbeit, Geheimschutz, Militär",
-   "muster": "(?i:polizei)|Kriminalität|Terror|Sicherheit|Suchtmittel|Suchtgift|Drogen|Menschenhandel|Verbrechen|Straftaten|Erträge aus|Militär|militär|Streitkräfte|Truppen|Verteidigung|Verschlusssachen|klassifizierte|Geheim|Schutz von Informationen|Rüstung|Bundesheer|BMLV|NATO|KFOR|United Nations Interim|Resolute|RECAMP|Gefängnispersonal|Häftlinge|Kontaktdienststelle|Gemeinsamen? Zentrum|chemischer Waffen"
+   "muster": "(?i:polizei)|Kriminalität|Terror|(?<!(?i:nukleare) )(?<!(?i:nuklearen) )Sicherheit|Suchtmittel|Suchtgift|Drogen|Menschenhandel|Verbrechen|Straftaten|Erträge aus|Militär|militär|Streitkräfte|Truppen|Verteidigung|Verschlusssachen|klassifizierte|Geheim|Schutz von Informationen|Rüstung|Bundesheer|BMLV|NATO|KFOR|United Nations Interim|Resolute|RECAMP|Gefängnispersonal|Häftlinge|Kontaktdienststelle|Gemeinsamen? Zentrum|chemischer Waffen"
   },
   {
    "id": "katastrophe",
@@ -933,7 +933,41 @@
   "20000056": "rechtshilfe",
   "10002980": "sonstiges",
   "20002217": "diplomaten",
-  "20006784": "kultur"
+  "20006784": "kultur",
+  "20003041": "handel",
+  "20003043": "handel",
+  "20000924": "handel",
+  "20002840": "handel",
+  "10006811": "handel",
+  "10007903": "handel",
+  "20003042": "handel",
+  "10007124": "handel",
+  "10007134": "handel",
+  "10007149": "handel",
+  "20000115": "handel",
+  "10006162": "handel",
+  "10006075": "handel",
+  "10006167": "handel",
+  "10004121": "handel",
+  "10011466": "verkehr",
+  "10011525": "verkehr",
+  "10003878": "verkehr",
+  "10011446": "verkehr",
+  "10011418": "verkehr",
+  "10008094": "soziales",
+  "10010399": "soziales",
+  "20006042": "soziales",
+  "10008199": "soziales",
+  "10008202": "soziales",
+  "20003786": "kultur",
+  "10009262": "kultur",
+  "10009267": "kultur",
+  "10002848": "polizei",
+  "20000041": "polizei",
+  "20005587": "polizei",
+  "20007471": "katastrophe",
+  "20004556": "diplomaten",
+  "20004187": "diplomaten"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -2349,6 +2383,60 @@
      "spalte": "ueberstellung",
      "name": "Übereinkommen über die Überstellung verurteilter Personen – Zusatzprotokoll",
      "fundstelle": "BGBl. III Nr. 26/2001"
+    },
+    {
+     "nr": "10001958",
+     "spalte": "zivil",
+     "name": "Haager Prozessübereinkommen 1954",
+     "fundstelle": "BGBl. Nr. 91/1957"
+    },
+    {
+     "nr": "20011273",
+     "spalte": "zivil",
+     "name": "Haager Zustellungsübereinkommen",
+     "fundstelle": "BGBl. III Nr. 137/2020"
+    },
+    {
+     "nr": "10002118",
+     "spalte": "zivil",
+     "name": "Befreiung ausländischer öffentlicher Urkunden von der Beglaubigung (Apostille)",
+     "fundstelle": "BGBl. Nr. 27/1968"
+    },
+    {
+     "nr": "10002558",
+     "spalte": "zivil",
+     "name": "Befreiung bestimmter Urkunden von der Beglaubigung",
+     "fundstelle": "BGBl. Nr. 239/1982"
+    },
+    {
+     "nr": "10002016",
+     "spalte": "zivil",
+     "name": "Anerkennung und Vollstreckung ausländischer Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 200/1961"
+    },
+    {
+     "nr": "10002154",
+     "spalte": "zivil",
+     "name": "Geltendmachung von Unterhaltsansprüchen im Ausland",
+     "fundstelle": "BGBl. Nr. 316/1969"
+    },
+    {
+     "nr": "10002015",
+     "spalte": "zivil",
+     "name": "Haager Unterhaltsvollstreckungsübereinkommen",
+     "fundstelle": "BGBl. Nr. 294/1961"
+    },
+    {
+     "nr": "10002877",
+     "spalte": "zivil",
+     "name": "Haager Kindesentführungsübereinkommen",
+     "fundstelle": "BGBl. Nr. 512/1988"
+    },
+    {
+     "nr": "10002713",
+     "spalte": "zivil",
+     "name": "Europäisches Sorgerechtsübereinkommen",
+     "fundstelle": "BGBl. Nr. 321/1985"
     }
    ]
   }

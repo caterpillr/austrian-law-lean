@@ -25,22 +25,22 @@ Lean: `AustrianLawLean/Gruppen/Rechtshilfevertraege.lean` und die erzeugte `…D
 |---|---|---|
 | Rechtshilfe und Auslieferung | 42 | 166 |
 | Steuern und Zoll | 92 | 188 |
-| Soziale Sicherheit | 50 | 136 |
-| Reisen, Visum und Aufenthalt | 89 | 182 |
+| Soziale Sicherheit | 51 | 141 |
+| Reisen, Visum und Aufenthalt | 90 | 187 |
 | Arbeit und Jugendaustausch | 15 | 22 |
 | Luftverkehr | 108 | 157 |
-| Straße, Bahn und Schifffahrt | 47 | 179 |
-| Investitionen und Handel | 93 | 286 |
-| Kultur, Bildung und Forschung | 42 | 146 |
-| Polizei und Sicherheit | 40 | 95 |
-| Katastrophenhilfe | 16 | 29 |
-| Grenze und Gewässer | 11 | 101 |
-| Diplomaten und Konsulate | 13 | 57 |
-| Sonstiges | 47 | 151 |
+| Straße, Bahn und Schifffahrt | 41 | 172 |
+| Investitionen und Handel | 95 | 301 |
+| Kultur, Bildung und Forschung | 42 | 149 |
+| Polizei und Sicherheit | 39 | 90 |
+| Katastrophenhilfe | 19 | 38 |
+| Grenze und Gewässer | 9 | 99 |
+| Diplomaten und Konsulate | 13 | 59 |
+| Sonstiges | 39 | 126 |
 
 146 heutige Staaten (1 690 Verträge), 5 frühere (79), 29 Organisationen (96), EU und Einrichtungen (17), mehrere Partner (13).
 Rechtshilfeseite: 163 Verträge in vier Spalten (Zivil 91, Strafsachen 31, Auslieferung 28, Überstellung 14 Einträge), 3 darunter,
-13 mehrseitige Übereinkommen. Lean: 164 Einträge.
+22 mehrseitige Übereinkommen (davon 9 zu Zivilsachen, Auswahl). Lean: 164 Einträge.
 
 ## Am Text geprüft
 
@@ -73,3 +73,11 @@ Rechtshilfeseite: 163 Verträge in vier Spalten (Zivil 91, Strafsachen 31, Ausli
 * Ob Unionsrecht einen zweiseitigen Vertrag verdrängt, ist nicht geprüft.
 * Kein Vollbau, kein Gate, keine Linkprüfung der gebauten Webseite, keine Sichtprüfung am Handy.
 * Weitere Themenseiten (Steuern und Zoll, Soziale Sicherheit, Reisen): nur Daten und Markdown (Kopf des Werkzeugs).
+
+## Durchsicht vor dem Merge
+
+* Themen nachgezogen: 34 Einzelzuordnungen (vor allem Investitionsschutz mit gekürztem Titel, bisher „Sonstiges“); Donauschifffahrt bei
+  „Straße, Bahn und Schifffahrt“, nukleare Sicherheit bei „Katastrophenhilfe“, Abkommen über den Personenverkehr bei „Reisen“,
+  Amateurfunk nicht mehr bei „Straße, Bahn und Schifffahrt“.
+* Rechtshilfe: neun mehrseitige Übereinkommen zu Zivilsachen ergänzt (Fundstellen aus dem RIS), Hinweis auf EU-Verordnungen in Zivilsachen,
+  Hinweis, warum Serbien nur bei den früheren Staaten steht, und auf den Vertrag mit der Sowjetunion.
