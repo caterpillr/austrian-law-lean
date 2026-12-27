@@ -267,6 +267,7 @@ DIAGRAMM_SEITEN = [
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [

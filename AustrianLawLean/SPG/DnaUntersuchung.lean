@@ -5,7 +5,7 @@ import AustrianLawLean.SPG.Erkennungsdienst
 
 Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 27. Dezember 2026. § 67 (`NOR40202139`) und § 70 (`NOR40202142`) in Kraft ab 25. Mai 2018.
 
-* **Strenger als bei Fingerabdrücken:** Es muss um ein Sexualdelikt gehen oder um eine vorsätzliche Tat, für die mindestens bis zu einem Jahr Haft droht.
+* **Strenger als bei Fingerabdrücken:** Es muss um ein Sexualdelikt gehen oder um eine vorsätzliche Tat, bei der die Höchststrafe mindestens ein Jahr beträgt.
 * **Dazu eine Prognose für genau diesen Menschen:** Zu befürchten sind weitere gefährliche Angriffe, bei denen er DNA-Spuren hinterlässt.
 * **Nur zum Wiedererkennen:** Das Labor darf keine Krankheiten oder Eigenschaften untersuchen und erfährt den Namen nicht.
 * **Unverdächtige:** nur, soweit es nötig ist, um vorhandene DNA-Spuren auszuwerten.
@@ -20,6 +20,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 67 und 70 SPG.
 * **VfGH G76/12** (Dokumentnummer `JFR_20130312_13G00076_01`): Die frühere Fassung war verfassungswidrig, weil sie »selbst Vorsatztaten der leichtesten Vermögenskriminalität« erfasste.
 * **OGH 3 Ob 2/12h** (Dokumentnummer `JJR_20120118_OGH0002_0030OB00002_12H0000_001`): Solche DNA-Daten dürfen »nicht zur Verwertung in einem Abstammungsverfahren ausgefolgt werden«.
 * **VwGH 2006/01/0369** (Dokumentnummer `JWR_2006010369_20080904X01`): Die Auswertung von Spuren auf einem Glas im Auftrag des Gerichts war »keine der Sicherheitspolizei zurechenbare erkennungsdienstliche Maßnahme«.
+* **EuGH C-205/21, C-80/23, C-371/24:** Die Behörde muss für jeden Einzelfall prüfen, ob genetische Daten unbedingt erforderlich sind (`SPG/Erkennungsdienst`).
 
 ## Befunde
 
@@ -31,11 +32,13 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 67 und 70 SPG.
 
 * **DNA nur zur Identität** (§ 65 Abs 3): § 67 nennt diesen Fall nicht. Weil § 67 für DNA die speziellere Regel ist (VwGH Ra 2021/01/0267), antwortet das Modell `nein`.
 * **Sexualdelikt:** Dafür verlangt das Gesetz keine Mindeststrafe.
+* **Unbedingt erforderlich:** wie bei Fingerabdrücken eine Voraussetzung jeder Abnahme (§ 51 Abs 1 SPG, § 39 DSG, Art 10 der Richtlinie (EU) 2016/680).
+* **Vermisste und Leichen:** Aufforderung und Bescheid gibt es für sie nicht (`schritt = none`).
 * **Aufklärung einer Tat:** Für den Vergleich mit einer Tatortspur gilt die Strafprozessordnung (`StPO/IdentitaetKoerperlicheUntersuchung`), nicht § 67.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Sie gilt so seit 25. Mai 2018.
+* Das Modell gibt die geltende Fassung wieder. Sie gilt so seit 25. Mai 2018; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -45,7 +48,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 67 und 70 SPG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 67, 70 SPG; VfGH E3481/2022, G76/12; VwGH Ro 2022/04/0002, Ra 2021/01/0267; OGH 3 Ob 2/12h | `spg_dna_strafdrohung`, `spg_dna_prognose`, `spg_dna_andere`, `spg_dna_ablauf`, `spg_dna_labor`, `spg_dna_spurenevidenz`
+-- Modultabelle: §§ 67, 70 SPG; VfGH E3481/2022, G76/12; VwGH Ro 2022/04/0002, Ra 2021/01/0267; EuGH C-205/21; OGH 3 Ob 2/12h | `spg_dna_strafdrohung`, `spg_dna_prognose`, `spg_dna_andere`, `spg_dna_ablauf`, `spg_dna_labor`, `spg_dna_spurenevidenz`
 
 namespace AustrianLawLean.SPG.DnaUntersuchung
 
@@ -94,12 +97,14 @@ def Dnaanlass.traegt : Dnaanlass → Wertung
   | .vermisst b tatsachen => b.vermisstenspuren tatsachen
   | .leiche fest spuren vonIhm => anLeiche fest spuren vonIhm
 
-/-- §§ 67, 29: Darf die Polizei die DNA ermitteln? -/
-def darfErmitteln (a : Dnaanlass) (verhaeltnismaessig : Wertung) : Wertung := und a.traegt verhaeltnismaessig
+/-- §§ 67, 29, 51 Abs 1: Darf die Polizei die DNA ermitteln? `unbedingtErforderlich`: wie bei `Erkennungsdienst.darfBehandeln`. -/
+def darfErmitteln (a : Dnaanlass) (unbedingtErforderlich : Wertung) : Wertung := und a.traegt unbedingtErforderlich
 
-/-- § 67 Abs 1 Satz 3: Der Ablauf bei Verdächtigen und Unverdächtigen ist derselbe wie bei Fingerabdrücken (§§ 65 Abs 4, 77).
+/-- § 67 Abs 1 Satz 3: Der Ablauf bei Verdächtigen und Unverdächtigen ist derselbe wie bei Fingerabdrücken (§§ 65 Abs 4, 77). Für Vermisste und Leichen gibt es keinen solchen Ablauf (`none`).
     * @key p67/abs1/satz3 -/
-def schritt (a : Dnaanlass) (verhaeltnismaessig : Wertung) (aufgefordertMitGrund machtMit : Bool) (wo : Aufenthalt) : Schritt := naechsterSchritt (darfErmitteln a verhaeltnismaessig) aufgefordertMitGrund machtMit wo
+def schritt (a : Dnaanlass) (unbedingtErforderlich : Wertung) (aufgefordertMitGrund machtMit : Bool) (wo : Aufenthalt) : Option Schritt := match a with
+  | .vermisst .. | .leiche .. => none
+  | _ => some (naechsterSchritt (darfErmitteln a unbedingtErforderlich) aufgefordertMitGrund machtMit wo)
 
 /-! ## Labor -/
 
@@ -170,7 +175,7 @@ theorem spg_dna_strafdrohung :
     darfErmitteln (.verdacht { beispielDna with hoechststrafe := none }) ja = ja ∧ darfErmitteln (.verdacht { beispielDna with hoechststrafe := some 6, sexualdelikt := ja }) ja = ja := by
   decide
 
-/-- Befund: Verdacht, weitere Angriffe und Spuren dabei: Fehlt eines, ist die Abnahme nicht erlaubt. Auch hier muss sie verhältnismäßig sein. -/
+/-- Befund: Verdacht, weitere Angriffe und Spuren dabei: Fehlt eines, ist die Abnahme nicht erlaubt. Auch hier muss sie unbedingt erforderlich und verhältnismäßig sein. -/
 theorem spg_dna_prognose :
     darfErmitteln (.verdacht { beispielDna with weitereAngriffe := nein }) ja = nein ∧ darfErmitteln (.verdacht { beispielDna with dabeiSpuren := nein }) ja = nein ∧
     darfErmitteln (.verdacht { beispielDna with lage := ⟨nein, false, ja⟩ }) ja = nein ∧ darfErmitteln (.verdacht { beispielDna with lage := ⟨ja, false, nein⟩ }) ja = nein ∧
@@ -183,10 +188,12 @@ theorem spg_dna_andere :
     darfErmitteln (.vermisst .suizid ja) ja = ja ∧ darfErmitteln (.vermisst .anderes ja) ja = nein ∧ darfErmitteln (.leiche nein nein nein) ja = ja ∧ darfErmitteln (.leiche ja nein nein) ja = nein := by
   decide
 
-/-- Zuerst die Aufforderung mit Grund, dann der Bescheid. Trägt der Anlass nicht, gibt es keinen. -/
+/-- Zuerst die Aufforderung mit Grund, dann der Bescheid. Trägt der Anlass nicht, gibt es keinen. Bei Vermissten und Leichen gibt es diesen Ablauf nicht. -/
 theorem spg_dna_ablauf :
-    schritt (.verdacht beispielDna) ja false false .inFreiheit = .auffordern ∧ schritt (.verdacht beispielDna) ja true false .inFreiheit = .bescheid ∧
-    schritt (.verdacht beispielDna) ja true false .zurVernehmungDa = .pflichtOhneBescheid ∧ schritt (.verdacht { beispielDna with hoechststrafe := some 6 }) ja true false .inFreiheit = .nichtErlaubt := by
+    schritt (.verdacht beispielDna) ja false false .inFreiheit = some .auffordern ∧ schritt (.verdacht beispielDna) ja true false .inFreiheit = some .bescheid ∧
+    schritt (.verdacht beispielDna) ja true false .zurVernehmungDa = some .pflichtOhneBescheid ∧ schritt (.verdacht { beispielDna with hoechststrafe := some 6 }) ja true false .inFreiheit = some .nichtErlaubt ∧
+    schritt (.spurenAussortieren ja ja ja) ja false false .inFreiheit = some .auffordern ∧ schritt .nurIdentitaet ja false false .inFreiheit = some .nichtErlaubt ∧
+    schritt (.vermisst .suizid ja) ja true false .inFreiheit = none ∧ schritt (.leiche nein nein nein) ja true false .inFreiheit = none := by
   decide
 
 /-- Nur zum Wiedererkennen. Das Labor bekommt das ganze Material, aber keinen Namen, und muss es bei Löschung vernichten. -/

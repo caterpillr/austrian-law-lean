@@ -19,12 +19,15 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 54 SPG.
 
 ## Befunde
 
-* **Abgleich nur mit dem Kennzeichen** (`spg_kennzeichen_abgleich`): Type, Marke und Farbe darf die Polizei erfassen, aber nicht automatisch mit den Fahndungslisten abgleichen.
+* **Abgleich nur mit dem Kennzeichen** (`spg_kennzeichen_abgleich`): Type, Marke und Farbe darf die Polizei erfassen, aber nicht automatisch gleich nach der Erfassung mit den Fahndungslisten abgleichen.
 * **Sechs Wochen, dann neu prüfen** (`spg_kennzeichen_ort`): So lange gilt eine Risikoanalyse höchstens. Ob danach eine neue zum selben Ergebnis kommen darf, sagt das Gesetz nicht.
 
 ## Auslegung
 
 * **Innerhalb einer Woche:** Das Modell bekommt die Stunden am selben Ort in einer Woche als Eingabe. Genau 72 Stunden sind noch nicht länger als 72 Stunden.
+* **Menschen im Bild:** Unkenntlich machen muss die Polizei sie nach der Erfassung. Unterbleibt es, verletzt sie diese Pflicht; das Modell schließt daraus nicht, dass schon die Erfassung verboten war. Ließen sich Menschen technisch vermeiden, ist offen, ob die Erfassung erlaubt ist.
+* **Späterer Abgleich:** Satz 3 regelt nur den automatischen Abgleich unmittelbar nach der Erfassung. Ob ein späterer erlaubt ist, sagt er nicht; das Modell antwortet `offen`. Daten ohne Treffer sind ohnehin zu löschen.
+* **Risikoanalyse:** Das Gesetz verlangt nur, dass sie durchgeführt wurde. Welches Ergebnis sie haben muss, sagt es nicht.
 * **Löschen:** Für Daten ohne Treffer nennt Abs 4b keine Frist. Das Modell sagt nur, dass sie zu löschen sind.
 
 ## Zeitlicher Bereich
@@ -57,23 +60,25 @@ inductive Merkmal where
   | farbe
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 4b Satz 1 und 2: Darf die Polizei so erfassen? `personImBild`: Das System erfasst auch Personen. `vermeidbar`: Das wäre technisch auszuschließen. `unkenntlich`: Die Personen werden ohne unnötigen Verzug und nicht rückführbar unkenntlich gemacht.
-    * @key p54/abs4b/satz1
-    * @key p54/abs4b/satz2 -/
-def darfErfassen (zurFahndung : Bool) (personImBild vermeidbar unkenntlich : Wertung) : Wertung :=
-  und (ofBool zurFahndung) (oder (nicht personImBild) (und (nicht vermeidbar) unkenntlich))
+/-- § 54 Abs 4b Satz 1: Darf die Polizei verdeckt Kennzeichen und Fahrzeugmerkmale erfassen? `personImBild`: Das System erfasst auch Personen. `vermeidbar`: Das wäre technisch auszuschließen; dann ist die Antwort offen.
+    * @key p54/abs4b/satz1 -/
+def darfErfassen (zurFahndung : Bool) (personImBild vermeidbar : Wertung) : Wertung :=
+  und (ofBool zurFahndung) (oder (nicht (und personImBild vermeidbar)) offen)
 
-/-- § 54 Abs 4b Satz 3: Darf dieses Merkmal automatisch mit den Fahndungslisten abgeglichen werden? `sofort`: zeitlich unmittelbar nach der Erfassung.
+/-- § 54 Abs 4b Satz 2: Ist die Polizei mit Personen im Bild richtig umgegangen? Sie muss sie ohne unnötigen Verzug und nicht rückführbar unkenntlich machen.
+    * @key p54/abs4b/satz2 -/
+def personenGeschuetzt (personImBild ohneVerzug nichtRueckfuehrbar : Wertung) : Wertung :=
+  oder (nicht personImBild) (und ohneVerzug nichtRueckfuehrbar)
+
+/-- § 54 Abs 4b Satz 3: Darf dieses Merkmal automatisch mit den Fahndungslisten abgeglichen werden? `sofort`: zeitlich unmittelbar nach der Erfassung; für einen späteren Abgleich sagt der Satz nichts.
     * @key p54/abs4b/satz3 -/
-def darfAbgleichen (sofort : Bool) : Merkmal → Bool
-  | .kennzeichen => sofort
-  | _ => false
+def darfAbgleichen (sofort : Bool) (m : Merkmal) : Wertung := if sofort then ofBool (m == .kennzeichen) else offen
 
 /-- Letzter Tag, an dem die Risikoanalyse gilt.
     * @key p54/abs4b/satz5 -/
 def risikoanalyseGiltBis (erstellt : Datum) : Datum := plusTage erstellt 42
 
-/-- § 54 Abs 4b Satz 4: Darf das Gerät an diesem Tag so lange an dieser Stelle stehen? `stundenInDerWoche`: innerhalb einer Woche an derselben Örtlichkeit. `risikoanalyse`: Tag, an dem eine ortsbezogene Risikoanalyse mit dem Ergebnis erstellt wurde, dass der Einsatz hier nötig ist.
+/-- § 54 Abs 4b Satz 4: Darf das Gerät an diesem Tag so lange an dieser Stelle stehen? `stundenInDerWoche`: innerhalb einer Woche an derselben Örtlichkeit. `risikoanalyse`: Tag, an dem eine ortsbezogene Risikoanalyse für diese Stelle durchgeführt wurde.
     * @key p54/abs4b/satz4 -/
 def standortErlaubt (stundenInDerWoche : Nat) (durchzugsroute : Bool) (risikoanalyse : Option Datum) (tag : Datum) : Bool :=
   decide (stundenInDerWoche ≤ 72) || durchzugsroute || match risikoanalyse with
@@ -84,15 +89,15 @@ def standortErlaubt (stundenInDerWoche : Nat) (durchzugsroute : Bool) (risikoana
     * @key p54/abs4b/satz6 -/
 def mussLoeschen (treffer : Bool) : Bool := !treffer
 
-/-- Nur zur Fahndung; Menschen im Bild müssen unkenntlich werden. -/
+/-- Nur zur Fahndung; Menschen im Bild müssen danach unkenntlich werden, rasch und endgültig. -/
 theorem spg_kennzeichen_erfassen :
-    darfErfassen true nein nein nein = ja ∧ darfErfassen false nein nein nein = nein ∧ darfErfassen true ja nein ja = ja ∧ darfErfassen true ja nein nein = nein ∧
-    darfErfassen true ja ja ja = nein ∧ darfErfassen true ja nein offen = offen := by
+    darfErfassen true nein nein = ja ∧ darfErfassen false nein nein = nein ∧ darfErfassen true ja nein = ja ∧ darfErfassen true ja ja = offen ∧ darfErfassen true nein ja = ja ∧ darfErfassen false ja ja = nein ∧
+    personenGeschuetzt nein nein nein = ja ∧ personenGeschuetzt ja ja ja = ja ∧ personenGeschuetzt ja nein ja = nein ∧ personenGeschuetzt ja ja nein = nein ∧ personenGeschuetzt ja offen ja = offen := by
   decide
 
-/-- Befund: Automatisch abgleichen darf die Polizei nur das Kennzeichen, und nur sofort. -/
+/-- Befund: Gleich nach der Erfassung darf die Polizei automatisch nur das Kennzeichen abgleichen. Ein späterer Abgleich ist nicht geregelt. -/
 theorem spg_kennzeichen_abgleich :
-    darfAbgleichen true .kennzeichen = true ∧ darfAbgleichen false .kennzeichen = false ∧ darfAbgleichen true .type = false ∧ darfAbgleichen true .marke = false ∧ darfAbgleichen true .farbe = false := by
+    darfAbgleichen true .kennzeichen = ja ∧ darfAbgleichen false .kennzeichen = offen ∧ darfAbgleichen true .type = nein ∧ darfAbgleichen true .marke = nein ∧ darfAbgleichen true .farbe = nein := by
   decide
 
 /-- Befund: Bis 72 Stunden in der Woche überall; darüber nur auf Durchzugsrouten oder bis zu sechs Wochen nach einer Risikoanalyse. -/

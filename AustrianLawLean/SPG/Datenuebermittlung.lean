@@ -66,8 +66,8 @@ inductive Weitergabe where
   /-- Durch Medien oder eigene Veröffentlichung. `voraussetzungen71`: Die Voraussetzungen des § 71 Abs 3 Z 1 liegen vor. -/
   | veroeffentlichung (voraussetzungen71 : Wertung)
   | forschungUndStatistik
-  /-- An Teilnehmer einer Fallkonferenz. `verpflichtet`: Sie wurden über die Pflicht zur Vertraulichkeit informiert. -/
-  | fallkonferenz (verpflichtet : Bool)
+  /-- An Teilnehmer einer Fallkonferenz. `nach22Abs2`: Es ist eine sicherheitspolizeiliche Fallkonferenz nach § 22 Abs 2. -/
+  | fallkonferenz (nach22Abs2 : Wertung)
   /-- An andere, zum Beispiel an Nachbarn oder den Arbeitgeber. -/
   | andere
   deriving DecidableEq, Repr
@@ -82,15 +82,19 @@ inductive Weitergabe where
     * @key p56/abs1/z6
     * @key p56/abs1/z7
     * @key p56/abs1/z9/satz1
-    * @key p56/abs1/z9/satz2
     * @key p56/abs4 -/
 def Weitergabe.erlaubt : Weitergabe → Wertung
   | .einwilligung a b w => ofBool ((a || !b) && !w)
   | .behoerde g w s r => und (oder (ofBool g) w) (oder (ofBool s) (nicht r))
-  | .beratungsstelle w | .bedrohter w | .lebenswichtigesInteresse w | .veroeffentlichung w => w
+  | .beratungsstelle w | .bedrohter w | .lebenswichtigesInteresse w | .veroeffentlichung w | .fallkonferenz w => w
   | .forschungUndStatistik => ja
-  | .fallkonferenz v => ofBool v
   | .andere => nein
+
+/-- § 56 Abs 1 Z 9 Satz 2: Muss die Polizei die Empfänger informieren, dass sie die Daten vertraulich behandeln müssen? Unterbleibt es, sagt das Gesetz nicht, dass die Weitergabe unzulässig war. Für andere Empfänger nennt es diese Pflicht nicht.
+    * @key p56/abs1/z9/satz2 -/
+def Weitergabe.vertraulichkeitMitteilen : Weitergabe → Wertung
+  | .fallkonferenz w => w
+  | _ => offen
 
 /-- Was bei einem Betretungsverbot mitgeteilt werden kann. -/
 inductive Angabe where
@@ -172,14 +176,14 @@ def FussballAngabe.erlaubt (begruendeteNachfrage : Bool) : FussballAngabe → Bo
     * @key p56/abs5/s1/satz4 -/
 def mussVerstaendigen (anFussballverband : Bool) : Option Bool := if anFussballverband then some true else none
 
-/-- § 56 Abs 5: Letzter Tag, an dem die Verbände die Daten noch haben dürfen. `verbot`: Beginn und Ende eines Stadionverbots.
+/-- § 56 Abs 5: Letzter Tag, an dem die Verbände die Daten noch haben dürfen. `verbot`: Tag, an dem ein Stadionverbot verhängt wurde, und sein Ende.
     * @key p56/abs5/s1/satz2
     * @key p56/abs5/s1/satz3 -/
 def letzterTag (uebermittelt : Datum) (verbot : Option (Datum × Datum)) : Datum :=
   let halb := plusMonate uebermittelt 6
   let zwei := plusJahre uebermittelt 2
   match verbot with
-  | some (beginn, ende) => if le beginn halb then (if le ende zwei then ende else zwei) else halb
+  | some (verhaengt, ende) => if le verhaengt halb then (if le ende zwei then ende else zwei) else halb
   | none => halb
 
 /-- Wem die Polizei Daten geben darf. -/
@@ -188,7 +192,7 @@ theorem spg_uebermitteln :
     (Weitergabe.behoerde true nein false nein).erlaubt = ja ∧ (Weitergabe.behoerde false ja false nein).erlaubt = ja ∧ (Weitergabe.behoerde false nein false nein).erlaubt = nein ∧ (Weitergabe.behoerde true nein false ja).erlaubt = nein ∧
     (Weitergabe.behoerde true nein true ja).erlaubt = ja ∧ (Weitergabe.beratungsstelle ja).erlaubt = ja ∧ (Weitergabe.beratungsstelle nein).erlaubt = nein ∧ (Weitergabe.bedrohter ja).erlaubt = ja ∧ (Weitergabe.bedrohter offen).erlaubt = offen ∧
     (Weitergabe.lebenswichtigesInteresse ja).erlaubt = ja ∧ (Weitergabe.lebenswichtigesInteresse nein).erlaubt = nein ∧ (Weitergabe.veroeffentlichung ja).erlaubt = ja ∧ (Weitergabe.veroeffentlichung nein).erlaubt = nein ∧
-    Weitergabe.forschungUndStatistik.erlaubt = ja ∧ (Weitergabe.fallkonferenz true).erlaubt = ja ∧ (Weitergabe.fallkonferenz false).erlaubt = nein ∧ Weitergabe.andere.erlaubt = nein := by
+    Weitergabe.forschungUndStatistik.erlaubt = ja ∧ (Weitergabe.fallkonferenz ja).erlaubt = ja ∧ (Weitergabe.fallkonferenz nein).erlaubt = nein ∧ (Weitergabe.fallkonferenz ja).vertraulichkeitMitteilen = ja ∧ (Weitergabe.bedrohter ja).vertraulichkeitMitteilen = offen ∧ Weitergabe.andere.erlaubt = nein := by
   decide
 
 /-- Befund: Schule oder Kindergarten erfahren Namen und Dauer, nicht den Vorfall. -/

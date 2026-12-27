@@ -9,7 +9,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 * **Kein Verdacht mehr:** Dann muss die Polizei von sich aus löschen, außer konkrete Umstände lassen weitere gefährliche Angriffe befürchten.
 * **Nach einer Verurteilung:** Feste Fristen gibt es erst mit 80 oder fünf Jahre nach dem Tod. Vorher zählt, ob die Speicherung noch verhältnismäßig ist.
-* **Unter 14 bei der Tat:** nach drei Jahren, wenn nichts dazukommt.
+* **Fingerabdrücke und Fotos von Kindern:** War jemand bei der Abnahme noch strafunmündig, also unter 14, sind sie nach drei Jahren zu löschen, wenn keine weitere Behandlung dazukommt. Ob das auch für DNA gilt, ist offen.
 * **Selbst beantragen:** Wer meint, dass seine Daten zu Unrecht gespeichert sind, kann die Löschung nach dem Datenschutzgesetz verlangen.
 
 ## Rechtsprechung
@@ -22,22 +22,30 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 73 und 74 SPG.
 * **VwGH 2000/01/0233** (Dokumentnummer `JWR_2000010233_20011002X01`), zur alten Rechtslage: Es ist ein Unterschied, ob der Verdacht widerlegt oder nur nicht bewiesen ist. Das Gericht unterscheidet zwischen »einer evidenten Entkräftung der Verdachtslage einerseits und zwischen einer bloßen "Nicht-Erweisbarkeit" andererseits«.
 * **VwGH 2007/21/0508** (Dokumentnummer `JWR_2007210508_20080228X01`): Aus der Anzeige allein »oder aus einer Verdachtslage« darf die Behörde keine Schlüsse auf künftige Straftaten ziehen. Sie muss die Tat näher darstellen.
 
+Unionsrecht: Art 5 und 10 der Richtlinie (EU) 2016/680, dazu der EuGH (CELLAR, abgefragt am 27. Dezember 2026):
+
+* **EuGH (Große Kammer) 30. 1. 2024, C-118/22 (Direktor na Glavna direktsia „Natsionalna politsia“), ECLI:EU:C:2024:97:** Biometrische und genetische Daten Verurteilter dürfen nicht allgemein bis zum Tod gespeichert bleiben, wenn niemand regelmäßig prüfen muss, ob das noch nötig ist, und der Betroffene keine Löschung verlangen kann.
+* **EuGH 20. 11. 2025, C-57/23 (Policejní prezidium), ECLI:EU:C:2025:905:** Eine Höchstdauer muss das Gesetz nicht nennen. Es braucht aber angemessene Fristen für eine regelmäßige Prüfung, ob die weitere Speicherung unbedingt erforderlich ist.
+
 ## Befunde
 
 * **Einstellung des Verfahrens löscht nicht von selbst** (`spg_ed_loeschen_verdacht`): Entscheidend ist, ob noch ein Verdacht besteht, nicht wie das Verfahren endete.
 * **Verurteilte** (`spg_ed_loeschen_verurteilt`): Bei ihnen gilt der Verdacht als fortbestehend. Deshalb greift die Löschung wegen weggefallenen Verdachts nicht.
 * **Abwägung im Einzelfall** (`spg_ed_loeschen_abwaegung`): Auch Verurteilte können Löschung verlangen, wenn die Speicherung nicht mehr verhältnismäßig ist.
+* **Kein Speichern bis zum Tod ohne Prüfung:** § 73 selbst verlangt nach einer Verurteilung keine regelmäßige Prüfung. Sie folgt aus § 63 Abs 2 SPG: Bleiben automatisiert verarbeitete Daten sechs Jahre unverändert, muss die Behörde prüfen, ob sie noch gebraucht werden (`SPG/Richtigstellung`). Löschung kann man nach § 45 DSG verlangen (`NOR40201411`). Ob sechs Jahre im Sinn des EuGH angemessen sind, ist nicht entschieden.
 * **Nur bei weggefallenem Verdacht wird man verständigt** (`spg_ed_verstaendigung`).
 
 ## Auslegung
 
 * **Fristen:** Das Modell löscht an dem Tag, an dem die Jahre voll sind.
+* **Kinder** (§ 73 Abs 1 Z 2): Es zählt das Alter bei der Behandlung, nicht bei der Tat. Strafmündig ist man erst nach Ablauf des 14. Geburtstags (OGH RS0103987, `Grundlagen/Lebensalter`).
+* **DNA von Kindern:** Z 2 nennt nur Behandlungen nach § 65 Abs 1. Für DNA nach § 67 könnte man ihn entsprechend anwenden; das Modell antwortet `offen`.
 * **Antrag nach dem Datenschutzgesetz:** § 74 regelt nur Daten, die man freiwillig abgegeben hat. Die Absätze für Verdächtige hat der VfGH 2013 aufgehoben. Für sie gilt § 45 DSG; dieses Modul rechnet ihn nicht.
 * **Vermisste, die tot gefunden wurden** (§ 73 Abs 4): fünf Jahre ab der Feststellung des Todes.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Beide Bestimmungen zusammen gelten so seit 25. Mai 2018.
+* Das Modell gibt die geltende Fassung wieder. Beide Bestimmungen zusammen gelten so seit 25. Mai 2018; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -71,11 +79,11 @@ inductive Ausgang where
 /-- Gespeicherte Fingerabdrücke, Fotos oder DNA. -/
 structure Daten where
   herkunft : Herkunft
+  /-- Es ist DNA, nicht Fingerabdruck oder Foto. -/
+  dna : Bool
   geboren : Datum
   /-- Tag der letzten erkennungsdienstlichen Behandlung oder Ermittlung. -/
   zuletzt : Datum
-  /-- Bei der Tat noch nicht 14. -/
-  strafunmuendig : Bool
   gestorben : Option Datum
   verdachtslage : Verdachtslage
   /-- Konkrete Umstände lassen befürchten, dass er gefährliche Angriffe begehen wird. -/
@@ -95,11 +103,15 @@ structure Daten where
 def Daten.alterOderTod (d : Daten) (tag : Datum) : Bool :=
   (vollendetAmAnfang d.geboren tag 80 && le (plusJahre d.zuletzt 5) tag) || (match d.gestorben with | some t => le (plusJahre t 5) tag | none => false)
 
+/-- § 73 Abs 1 Z 2: Muss sie die Daten löschen, weil der Verdächtige bei der letzten Behandlung strafunmündig war und seither drei Jahre vergangen sind? Für DNA ist das offen.
+    * @key p73/abs1/z2 -/
+def Daten.vomKind (d : Daten) (tag : Datum) : Wertung :=
+  und (ofBool (!vollendetNachAblauf d.geboren d.zuletzt 14 && le (plusJahre d.zuletzt 3) tag)) (if d.dna then offen else ja)
+
 /-- § 73 Abs 1, VfGH G76/12: Muss sie die Daten nach §§ 65 und 67 unabhängig vom einzelnen Anlass löschen, wegen Alters, Todes oder weil die Speicherung im Einzelfall nicht mehr verhältnismäßig ist? -/
 def Daten.allgemeinerGrund (d : Daten) (tag : Datum) : Wertung := oder (ofBool (d.alterOderTod tag)) (nicht d.speichernVerhaeltnismaessig)
 
 /-- § 73 Abs 1 und 4 bis 6: Muss die Polizei die Daten an diesem Tag von sich aus löschen?
-    * @key p73/abs1/z2
     * @key p73/abs1/z4
     * @key p73/abs1/z5
     * @key p73/abs1/z6
@@ -108,7 +120,7 @@ def Daten.allgemeinerGrund (d : Daten) (tag : Datum) : Wertung := oder (ofBool (
     * @key p73/abs6 -/
 def Daten.vonAmtsWegenLoeschen (d : Daten) (tag : Datum) : Wertung := match d.herkunft with
   | .verdacht =>
-    oder (oder (d.allgemeinerGrund tag) (ofBool (d.strafunmuendig && le (plusJahre d.zuletzt 3) tag))) (und (nicht d.verdachtslage.besteht) (nicht d.konkreteGefahr))
+    oder (oder (d.allgemeinerGrund tag) (d.vomKind tag)) (und (nicht d.verdachtslage.besteht) (nicht d.konkreteGefahr))
   | .spurenAussortieren => oder (d.allgemeinerGrund tag) (match d.nochImDienst with | some imDienst => ofBool (!imDienst) | none => d.funktionErfuellt)
   | .identitaet _ => oder (d.allgemeinerGrund tag) d.funktionErfuellt
   | .vermisst => match d.ausgang with
@@ -116,7 +128,7 @@ def Daten.vonAmtsWegenLoeschen (d : Daten) (tag : Datum) : Wertung := match d.he
     | .lebendGefunden => ja
     | .totGefunden festgestellt => ofBool (le (plusJahre festgestellt 5) tag)
   | .leicheIdentitaet | .leicheSpuren => oder (ofBool (le (plusJahre d.zuletzt 5) tag)) d.funktionErfuellt
-  | .antrag | .vorsorge => ofBool (match d.gestorben with | some t => le t tag | none => false)
+  | .antrag _ | .vorsorge => ofBool (match d.gestorben with | some t => le t tag | none => false)
 
 /-- § 73 Abs 3 Satz 1: Muss die Polizei den Betroffenen von der Löschung verständigen? `keinVerdachtMehr`: gelöscht nach Abs 1 Z 4. Für andere Löschungen sagt der Satz nichts.
     * @key p73/abs3/satz1 -/
@@ -132,7 +144,7 @@ inductive Loeschweg where
 /-- § 74 Abs 3: Welchen Weg gibt es, die Löschung selbst zu verlangen? Eigene Fotos kann man sich ausfolgen lassen.
     * @key p74/abs3 -/
 def loeschweg : Herkunft → Loeschweg
-  | .antrag | .vorsorge => .aufAntrag
+  | .antrag _ | .vorsorge => .aufAntrag
   | _ => .datenschutzgesetz
 
 inductive Loeschart where
@@ -148,7 +160,7 @@ def loeschschritte (nurZuTerminen : Bool) : List Loeschart := if nurZuTerminen t
 /-! ## Sätze -/
 
 /-- Fingerabdrücke eines Verdächtigen, geboren 1. 5. 1990, abgenommen am 1. 3. 2026. -/
-def beispielDaten : Daten := ⟨.verdacht, ⟨1990, 5, 1⟩, ⟨2026, 3, 1⟩, false, none, ⟨ja, false, ja⟩, nein, ja, nein, none, .nochVermisst⟩
+def beispielDaten : Daten := ⟨.verdacht, false, ⟨1990, 5, 1⟩, ⟨2026, 3, 1⟩, none, ⟨ja, false, ja⟩, nein, ja, nein, none, .nochVermisst⟩
 
 /-- Befund: Besteht kein Verdacht mehr, ist zu löschen, außer es besteht konkrete Gefahr. Bleibt der Verdacht offen, ist auch das Ergebnis offen. -/
 theorem spg_ed_loeschen_verdacht :
@@ -174,9 +186,12 @@ theorem spg_ed_loeschen_alter :
     { beispielDaten with gestorben := some ⟨2030, 6, 1⟩ }.vonAmtsWegenLoeschen ⟨2035, 5, 31⟩ = nein ∧ { beispielDaten with gestorben := some ⟨2030, 6, 1⟩ }.vonAmtsWegenLoeschen ⟨2035, 6, 1⟩ = ja := by
   decide +kernel
 
-/-- Bei Kindern unter 14 nach drei Jahren ohne neue Behandlung. -/
+/-- Befund: War der Verdächtige bei der Abnahme noch nicht 14, ist nach drei Jahren ohne neue Behandlung zu löschen. Der 14. Geburtstag selbst zählt noch dazu, der Tag danach nicht. Für DNA ist es offen. -/
 theorem spg_ed_loeschen_kind :
-    { beispielDaten with geboren := ⟨2013, 5, 1⟩, strafunmuendig := true }.vonAmtsWegenLoeschen ⟨2029, 2, 28⟩ = nein ∧ { beispielDaten with geboren := ⟨2013, 5, 1⟩, strafunmuendig := true }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = ja := by
+    { beispielDaten with geboren := ⟨2013, 5, 1⟩ }.vonAmtsWegenLoeschen ⟨2029, 2, 28⟩ = nein ∧ { beispielDaten with geboren := ⟨2013, 5, 1⟩ }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = ja ∧
+    { beispielDaten with geboren := ⟨2012, 3, 1⟩ }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = ja ∧ { beispielDaten with geboren := ⟨2012, 2, 29⟩ }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = nein ∧
+    { beispielDaten with geboren := ⟨2012, 2, 28⟩ }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = nein ∧
+    { beispielDaten with geboren := ⟨2013, 5, 1⟩, dna := true }.vonAmtsWegenLoeschen ⟨2029, 2, 28⟩ = nein ∧ { beispielDaten with geboren := ⟨2013, 5, 1⟩, dna := true }.vonAmtsWegenLoeschen ⟨2029, 3, 1⟩ = offen := by
   decide +kernel
 
 /-- Daten Unverdächtiger sind zu löschen, sobald sie nicht mehr gebraucht werden, die von Mitarbeitern, sobald sie die Arbeit nicht mehr regelmäßig ausüben. -/
@@ -203,8 +218,8 @@ theorem spg_ed_verstaendigung : verstaendigen true true = ja ∧ verstaendigen t
 
 /-- Freiwillig Abgegebenes löscht die Polizei auf Antrag oder nach dem Tod. Für alles andere gibt es das Datenschutzgesetz. -/
 theorem spg_ed_loeschen_antrag :
-    loeschweg .antrag = .aufAntrag ∧ loeschweg .vorsorge = .aufAntrag ∧ loeschweg .verdacht = .datenschutzgesetz ∧ loeschweg (.identitaet true) = .datenschutzgesetz ∧
-    { beispielDaten with herkunft := .antrag }.vonAmtsWegenLoeschen ⟨2070, 5, 1⟩ = nein ∧ { beispielDaten with herkunft := .vorsorge, gestorben := some ⟨2030, 6, 1⟩ }.vonAmtsWegenLoeschen ⟨2030, 6, 1⟩ = ja ∧
+    loeschweg (.antrag true) = .aufAntrag ∧ loeschweg .vorsorge = .aufAntrag ∧ loeschweg .verdacht = .datenschutzgesetz ∧ loeschweg (.identitaet true) = .datenschutzgesetz ∧
+    { beispielDaten with herkunft := .antrag true }.vonAmtsWegenLoeschen ⟨2070, 5, 1⟩ = nein ∧ { beispielDaten with herkunft := .vorsorge, gestorben := some ⟨2030, 6, 1⟩ }.vonAmtsWegenLoeschen ⟨2030, 6, 1⟩ = ja ∧
     { beispielDaten with herkunft := .vorsorge, gestorben := some ⟨2030, 6, 1⟩ }.vonAmtsWegenLoeschen ⟨2030, 5, 31⟩ = nein := by
   decide +kernel
 

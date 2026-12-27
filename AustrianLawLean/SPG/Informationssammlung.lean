@@ -21,7 +21,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 57 und 58 SPG.
 
 ## Befunde
 
-* **Eine Lücke bei Verfügungen des Pflegschaftsgerichts** (`spg_ekis_luecke`): § 57 Abs 1 Z 8a erlaubt den Eintrag, wenn ein Gericht zum Wohl eines Menschen verfügt hat (§ 259 Abs 4 ABGB). In der Liste der Sperrfristen des § 58 Abs 1 fehlt dieser Fall. Die Erläuterungen zur Regierungsvorlage (1103 BlgNR XXVII. GP) sagen dazu nichts. Es bleibt die allgemeine Pflicht des § 63 zu löschen, was nicht mehr benötigt wird.
+* **Eine Lücke bei Verfügungen des Pflegschaftsgerichts** (`spg_ekis_luecke`): § 57 Abs 1 Z 8a erlaubt den Eintrag, wenn ein Gericht zum Wohl eines Menschen verfügt hat (§ 259 Abs 4 ABGB). In der Liste der Sperrfristen des § 58 Abs 1 fehlt dieser Fall. Die Erläuterungen zur Regierungsvorlage (1103 BlgNR XXVII. GP) sagen dazu nichts. Es bleibt die allgemeine Pflicht des § 63 zu löschen, was nicht mehr benötigt wird. Dazu kommt die Prüfung nach § 58 Abs 2: Ändert sich sechs Jahre nichts, ist der Eintrag drei Monate später zu sperren, wenn niemand bestätigt, dass der Grund weiter besteht.
 * **Ein Freispruch löscht nicht alles sofort** (`spg_ekis_sperre`): Gesperrt wird, wenn kein Verdacht mehr besteht. Auch dann bleiben die Daten zwei Jahre lang gesperrt gespeichert.
 * **Früher löschen** (`spg_ekis_vorzeitig`): Wer das beantragt, hat Anspruch darauf, dass die Behörde seinen Fall abwägt.
 * **Sperren nach einem Haftbefehl** (`spg_ekis_sperre`): Er bleibt nach dem Widerruf noch zwei Jahre sichtbar.
@@ -30,7 +30,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 57 und 58 SPG.
 ## Auslegung
 
 * **Fristen:** Das Modell sperrt an dem Tag, an dem die Jahre voll sind. Steht im Gesetz keine Frist, sperrt es am Tag des Ereignisses.
-* **Z 2 (befürchtete schwere Straftat):** Nach einem Jahr ist zu sperren, außer der Grund besteht weiter. Dann nennt das Gesetz keinen neuen Zeitpunkt.
+* **Z 2 (befürchtete schwere Straftat):** Das Gesetz sagt „spätestens ein Jahr nach der Aufnahme“, außer der Grund besteht weiter. Das Modell nennt den spätesten Tag. Früher sperren darf die Behörde, und nach § 63 muss sie löschen, was sie nicht mehr braucht. Besteht der Grund nach einem Jahr weiter, nennt das Gesetz keinen neuen Zeitpunkt; das Modell nimmt den Tag, an dem er wegfällt.
 * **Prüfpflicht:** § 58 Abs 2 nennt „7 bis 9“. Das Modell zählt Z 8a dazu, weil sie dazwischen steht.
 
 ## Zeitlicher Bereich
@@ -148,7 +148,7 @@ structure Verlauf where
   veranstaltungsende : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 1: Ab welchem Tag ist der Eintrag nach dem bisherigen Verlauf gesperrt? `none`: noch nicht, oder das Gesetz nennt für diesen Grund nichts. Beim ausländischen Sportfall ist an diesem Tag zu löschen.
+/-- § 58 Abs 1: Ab welchem Tag ist der Eintrag nach dem bisherigen Verlauf gesperrt? `none`: noch nicht, oder das Gesetz nennt für diesen Grund nichts. Beim ausländischen Sportfall ist an diesem Tag zu löschen. Bei einer befürchteten schweren Straftat (Z 2) ist es der späteste Tag; früher zu sperren ist erlaubt.
     * @key p58/abs1/satz1
     * @key p58/abs1/z1
     * @key p58/abs1/z2
