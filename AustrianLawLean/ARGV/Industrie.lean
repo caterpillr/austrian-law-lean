@@ -28,6 +28,7 @@ Keine.
 * **Bedingungen je Buchstabe (`bedingungen_je_buchstabe`):** Was der Text bei einem Buchstaben verlangt, verlangt auch die
   Zeile.
 * **Jahreszeiten auf den Tag (`industrie_saisonen`):** Der erste und der letzte Tag zählen mit, der Tag davor und danach nicht.
+* **Kampagne (`kampagne_und_witterung`):** Die Kartoffelzeilen und die Rübenverladung gelten nur in der Kampagne.
 
 ## Annahmen
 
@@ -44,7 +45,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage ARG-VO, Abschnitte II bis X (Zeilen je Buchstabe) | `polycarbonat_grenzen`, `bedingungen_je_buchstabe`, `industrie_saisonen`, `zeilen_industrie`, `zeiten_industrie`
+-- Modultabelle: Anlage ARG-VO, Abschnitte II bis X (Zeilen je Buchstabe) | `polycarbonat_grenzen`, `bedingungen_je_buchstabe`, `industrie_saisonen`, `zeilen_industrie`, `zeiten_industrie`, `kampagne_und_witterung`
 
 set_option autoImplicit false
 
@@ -545,6 +546,19 @@ def aetzalkalien : Posten :=
     @key anl1/z9/lita, anl1/z9/litb, anl1/z9/litc, anl1/z9/litd -/
 def ammoniak : Posten :=
   { abschnitt := 9, code := 90, lits := [10, 20, 30, 40] }
+/-- IX Z 15: Aufschluss-, Extraktions- und Reduktionsanlagen für Bor, Molybdän, Nickel und seltene Erden.
+    @key anl1/z15/satz1 -/
+def seltenmetalle : Posten :=
+  { abschnitt := 9, code := 150 }
+/-- IX Z 15: Sinteranlagen, soweit sie mit Reduktionsöfen in Verbindung stehen. @key anl1/z15/satz1 -/
+def sinteranlagen : Posten :=
+  { abschnitt := 9, code := 150, forderungen := [[.reduktionsofenVerbunden]] }
+/-- IX Z 57: Aufschwefeln und Schmelzen der Reaktionsgemische für Reibbelag-Additive. @key anl1/z57 -/
+def reibbelagAdditive : Posten :=
+  { abschnitt := 9, code := 570 }
+/-- IX Z 57: vor- und nachgeschaltete Prozesse, die unbedingt notwendig sind. @key anl1/z57 -/
+def reibbelagNebenprozesse : Posten :=
+  { abschnitt := 9, code := 570, forderungen := [[.unbedingt]] }
 /-- IX Z 22 lit a, c, d, e: verdichtete oder verflüssigte Gase.
     @key anl1/z22/lita/satz1, anl1/z22/litc, anl1/z22/litd, anl1/z22/lite -/
 def gaseGase : Posten :=
@@ -666,7 +680,7 @@ def postenIndustrie : List Posten :=
    verarbeitungMarillen, verarbeitungPilze, verarbeitungSonstiges, saefte, zichorie, rohfeigen, kaffeeExtrakt,
    biergaerung, sudhaus, bierAusflug, bierVeranstaltung, melasseUebernahme, alkoholMaischen, alkoholKnollen,
    hefeUebernahme, hefeGaerung, hefeVerpackung, weinkellerei, quellwasser, bandtabak, schwefel, salpeter,
-   aetzalkalien, ammoniak, gaseGase, kohlensaeure, organischeSaeuren, andereSaeuren, harnstoff, rohtorf,
+   aetzalkalien, ammoniak, seltenmetalle, sinteranlagen, reibbelagAdditive, reibbelagNebenprozesse, gaseGase, kohlensaeure, organischeSaeuren, andereSaeuren, harnstoff, rohtorf,
    mehrzweckanlagen, blutderivate, petrochemie, spinnstoffe, kunststoffAnlagen, kunststoffRecycling,
    kunststoffStillstand, polycarbonat, impraegnieren, meiler, erdoelLager, erdoelAnlagen, isoliermaterial,
    probenentnahme, energieBetrieb, energieAbschaltung, muellabfuhr, kanalStoerung, klaeranlage]
@@ -738,8 +752,9 @@ theorem zeilen_industrie :
       [[.nurUebernahmeOderLagern, .kontinuierlicherStofffluss]]), (8140, []), (8150, []), (8160, []), (8160, []),
       (8160, []), (8180, []), (8180, []), (8180, [[.ausflugsgebietOderBad]]), (8180, [[.genehmigteVeranstaltung]]),
       (8220, [[.kampagne]]), (8220, []), (8220, []), (8230, [[.kampagne]]), (8230, []), (8230, []), (8250, []),
-      (8260, []), (8280, [[.kontinuitaet]]), (9010, []), (9020, []), (9070, []), (9090, []), (9220, []), (9220, []),
-      (9240, []), (9240, [[.kontinuitaet]]), (9260, []), (9270, [[.witterung]]), (9300, [[.kontinuitaet]]), (9310,
+      (8260, []), (8280, [[.kontinuitaet]]), (9010, []), (9020, []), (9070, []), (9090, []), (9150, []), (9150,
+      [[.reduktionsofenVerbunden]]), (9570, []), (9570, [[.unbedingt]]), (9220, []), (9220, []), (9240, []), (9240,
+      [[.kontinuitaet]]), (9260, []), (9270, [[.witterung]]), (9300, [[.kontinuitaet]]), (9310,
       [[.nichtVerhinderbar], [.biologischOderChemischNotwendig]]), (9320, []), (9350, []), (9400,
       [[.durchsatzOderAnheizzeit]]), (9400, [[.durchsatzOderAnheizzeit], [.kontinuierlicherStofffluss]]), (9401,
       [[.betriebsstillstandAuftraggeber]]), (9410, [[.massgenauigkeit]]), (9420, []), (9460,
@@ -870,5 +885,13 @@ theorem zeiten_industrie :
       none, { jahr := 2019, monat := 4, tag := 16 }, some 2), (9420, [], [], some 4, none,
       { jahr := 2019, monat := 4, tag := 16 }, none), (9580, [], [], none, none,
       { jahr := 2025, monat := 10, tag := 18 }, none)] := by decide +kernel
+
+/-- **Satz (Kampagne):** Kartoffelstärke nur während der Kartoffelkampagne, Abwasser ganzjährig; das Verladen der Rüben
+    braucht Witterung und Kampagne. -/
+theorem kampagne_und_witterung :
+    [kartoffelstaerke, kartoffeldauer, kartoffelAbwasser].map
+        (fun p => zulaessig p .ja (fun _ => .nein) none ⟨2027, 1, 3⟩ 600 none) = [some .nein, some .nein, some .ja]
+    ∧ zulaessig zuckerVerladung .ja (fun k => if k = .witterung then .nein else .ja) none ⟨2027, 1, 3⟩ 600 none = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.ARGV

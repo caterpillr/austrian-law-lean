@@ -227,12 +227,15 @@ theorem strafe_nach_arg :
   decide
 
 /-- **Satz (Personengruppen):** Am Sonntag im Gastgewerbe: Erwachsene ja; Jugendliche offen; die werdende Mutter ohne
-    Ausnahme nach § 7 MSchG nein, mit Gastgewerbe-Ausnahme ja; am Samstag, 2. Jänner 2027, bleibt das Ja auch ohne Ausnahme. -/
+    Ausnahme nach § 7 MSchG nein, mit Gastgewerbe-Ausnahme ja; am Samstag, 2. Jänner 2027, bleibt das Ja auch ohne Ausnahme. Unmögliche Zahlen lassen es offen. -/
 theorem argv_personengruppen :
     [Personengruppe.erwachsen, .jugendlich, .werdendOderStillend AustrianLawLean.MSchG.ArbeitszeitStillen6.ohneAusnahme,
      .werdendOderStillend { AustrianLawLean.MSchG.ArbeitszeitStillen6.ohneAusnahme with brancheZ1 := true }].map
         (fun w => antwortArgv ⟨2027, 1, 3⟩ [] .keine w gastgewerbe .ja (fun _ => .ja) none 600 none)
       = [some .ja, some .offen, some .nein, some .ja]
+    ∧ antwortArgv ⟨2027, 1, 3⟩ [] .keine (.werdendOderStillend
+        { AustrianLawLean.MSchG.ArbeitszeitStillen6.ohneAusnahme with dienstnehmer := 3, gleichartigeAndere := 3 })
+        gastgewerbe .ja (fun _ => .ja) none 600 none = some .offen
     ∧ antwortArgv ⟨2027, 1, 2⟩ [] .keine (.werdendOderStillend AustrianLawLean.MSchG.ArbeitszeitStillen6.ohneAusnahme)
         gastgewerbe .ja (fun _ => .ja) none 600 none = some .ja := by decide +kernel
 

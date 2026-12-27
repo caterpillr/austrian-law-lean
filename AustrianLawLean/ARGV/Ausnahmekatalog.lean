@@ -54,7 +54,7 @@ VIII Z 15 steht im RIS als Ziffer ‚1.‘ mit dem Text ‚juni bis 15. Dezember
 ## Nicht modelliert
 
 * Die Beschreibung der Tätigkeiten selbst; sie ist eine Angabe des Aufrufers.
-* @nicht-modelliert anl1/z5a, anl1/z29/satz2, anl1/z32/satz1, anl1/z33, anl1/z34, anl1/z35/satz1, anl1/z36, anl1/z37, anl1/z38, anl1/z39, anl1/z43, anl1/z44, anl1/z45, anl1/z47/satz1, anl1/z48, anl1/z49, anl1/z50, anl1/z52, anl1/z53, anl1/z54, anl1/z55, anl1/z56, anl1/z57: Diese Ziffern haben weder Buchstaben noch eine Zeitangabe oder
+* @nicht-modelliert anl1/z5a, anl1/z29/satz2, anl1/z32/satz1, anl1/z33, anl1/z34, anl1/z35/satz1, anl1/z36, anl1/z37, anl1/z38, anl1/z39, anl1/z43, anl1/z44, anl1/z45, anl1/z47/satz1, anl1/z48, anl1/z49, anl1/z50, anl1/z52, anl1/z53, anl1/z54, anl1/z55, anl1/z56: Diese Ziffern haben weder Buchstaben noch eine Zeitangabe oder
   Bedingung (bei anderen Schlüsseln nur die Überschrift). Sie stehen nur im Katalog; ob eine Arbeit unter die Beschreibung
   fällt, ist eine Angabe des Aufrufers.
 * @nicht-modelliert anl1/z8/satz2: Der Satz ‚9. Ammoniak,‘ ist die Überschrift der nächsten Ziffer, die im RIS unter

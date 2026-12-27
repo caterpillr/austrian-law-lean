@@ -287,6 +287,10 @@ theorem christbaum_raender :
       zulaessig christbaum .ja (fun _ => .ja) none ⟨2027, 12, 18⟩ (20 * 60 - 1) none)
       = ((some .ja, some .nein, some .nein), (some .offen, some .nein, some .nein), some .ja) := by decide +kernel
 
+/-- **Satz (Buchstaben der Verkaufsorte):** Die dreizehn Orte tragen der Reihe nach die Buchstaben a bis m. -/
+theorem verkaufsorte_buchstaben :
+    Verkaufsort.alle.map Verkaufsort.lit = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130] := by decide
+
 /-- **Satz (Sonntagsverkauf):** Der Verkauf im Museum ist an Sonn- und Feiertagen erfasst, an einem gewöhnlichen Samstag
     nicht; die Trafik braucht die alte Verschleißzeit, im Theater braucht es den Sachbezug. -/
 theorem sonntagsverkauf_nur_sonn_und_feiertag :

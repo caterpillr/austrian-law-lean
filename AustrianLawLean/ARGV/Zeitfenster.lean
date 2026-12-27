@@ -257,7 +257,7 @@ inductive Merkmal where
   | kontinuierlicheWaermebehandlung | automatikOderGrossguss | nurUebernahmeOderLagern | kontinuierlicherStofffluss
   | mehrereRuhetage | abgabestellenVerkehr | nichtBauwirtschaft | sachbezug | ortLangegg | nichtInBadErfasst
   | imBewilligtenZeitraum | nichtVerhinderbar | biologischOderChemischNotwendig | betriebsstillstandAuftraggeber
-  | sofortigerAnschluss
+  | sofortigerAnschluss | reduktionsofenVerbunden
   deriving DecidableEq, Repr
 
 /-- Eine Zeile der Anlage, so weit sie gerechnet wird. `forderungen` ist eine Liste von Bedingungen, die alle vorliegen
@@ -451,6 +451,8 @@ theorem zulaessig_raender :
       = [some .nein, some .ja, some .ja]
     ∧ zulaessig { abschnitt := 5, code := 40, mehrAls := some 152 } .ja (fun _ => .ja) (some 153) ⟨2027, 1, 3⟩ 600 none
       = some .ja
+    ∧ zulaessig { abschnitt := 5, code := 40, mehrAls := some 152, forderungen := [[.dringend]] } .ja (fun _ => .nein)
+      (some 153) ⟨2027, 1, 3⟩ 600 none = some .nein
     ∧ (zulaessig { abschnitt := 1, code := 10, fenster := [{ tag := .samstag, von := 600, bis := 700 }],
                     zweifel := [{ tag := .samstag, von := 700 }] } .ja (fun _ => .ja) none ⟨2027, 1, 2⟩ 599 none,
        zulaessig { abschnitt := 1, code := 10, fenster := [{ tag := .samstag, von := 600, bis := 700 }],

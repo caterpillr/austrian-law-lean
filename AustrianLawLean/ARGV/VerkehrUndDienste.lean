@@ -39,6 +39,8 @@ Keine.
 * **Studiengänge (`studiengang_grenzen`):** Höchstens zwei Sonntage je Semester und Studiengang, sechs je Person und Jahr;
   Privatuniversitäten erst seit dem 18. Oktober 2025.
 * **Call Center (`callcenter_erlaubte_taetigkeiten`):** Nur für gesetzlich erlaubte Tätigkeiten.
+* **Eigene Voraussetzungen (`ziviltechniker_und_expressgut`):** Ziviltechniker lit a und lit b, Expressgut, Spielbanken,
+  Ausspielungen und Abdecker haben je eigene Bedingungen.
 
 ## Annahmen
 
@@ -54,7 +56,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage XI bis XVI ARG-VO, OGH RS0051786 | `gastgewerbe_ohne_uhrzeit`, `fahrschule_samstag`, `friseur_nur_bad_bahnhof`, `makler_sonntage`, `studiengang_grenzen`, `callcenter_erlaubte_taetigkeiten`
+-- Modultabelle: Anlage XI bis XVI ARG-VO, OGH RS0051786 | `gastgewerbe_ohne_uhrzeit`, `fahrschule_samstag`, `friseur_nur_bad_bahnhof`, `makler_sonntage`, `studiengang_grenzen`, `callcenter_erlaubte_taetigkeiten`, `ziviltechniker_und_expressgut`
 
 set_option autoImplicit false
 
@@ -318,6 +320,9 @@ def notarDringend : Posten :=
 def nationalbankForschung : Posten := { abschnitt := 16, code := 150, lits := [10] }
 /-- XVI Z 15 lit b: dringende Aufgaben im öffentlichen Interesse. @key anl1/z15/litb -/
 def nationalbankAufgaben : Posten := { abschnitt := 16, code := 150, lits := [20], forderungen := [[.dringendImOeffentlichenInteresse]] }
+/-- XVI Z 15 lit b: die damit unmittelbar zusammenhängenden Tätigkeiten, soweit unbedingt nötig. @key anl1/z15/litb -/
+def nationalbankNebentaetigkeiten : Posten :=
+  { abschnitt := 16, code := 150, lits := [20], forderungen := [[.dringendImOeffentlichenInteresse], [.unbedingt]] }
 /-- XVI Z 15 lit c Sublit aa: Informationsveranstaltungen am Samstag bis 19 Uhr, höchstens zwölf Samstage je Person.
     @key anl1/z15/litc/satz1, anl1/z15/litc/litaa -/
 def nationalbankSamstag : Posten :=
@@ -391,7 +396,7 @@ def postenDienste : List Posten :=
    medizinprodukte, pastoral, sozialdienst, fotograf, rauchfangStoerung, rauchfangBetrieb, bewachung, friseurBadSamstag,
    friseurHallenbadSonntag, friseurBahnhof, immobilienVersammlung, immobilienVermittlung, pflichtpruefung, ziviltechniker, ziviltechnikerMessung,
    pannendienst, pannenErsatzteile, reparaturStoerung, rolltreppe, schneeraeumung, uhren, weihnachtsMontage,
-   weihnachtsDemontage, notarAuftrag, notarDringend, nationalbankForschung, nationalbankAufgaben, nationalbankSamstag,
+   weihnachtsDemontage, notarAuftrag, notarDringend, nationalbankForschung, nationalbankAufgaben, nationalbankNebentaetigkeiten, nationalbankSamstag,
    nationalbankSonntag, wahlen, interessenvertretung, buakKontrolle, kreditunternehmenAbschluss, bankenIzw,
    kreditkartenVerwertung, journaldienstVerkehr, callCenter, boersegeschaefte, echtzeitPruefung, callShop, hotelKosmetik,
    wetterdienst, familienVorbereitung, familienUebergabe, familienAnleitung, familienErhebung, vollzugKrise,
@@ -483,12 +488,13 @@ theorem zeilen_dienste :
       [[.behoerdlichBewilligt], [.imBewilligtenZeitraum]]), (16130, [[.behoerdlichBewilligt],
       [.imBewilligtenZeitraum]]), (16140, [[.unaufschiebbar], [.voruebergehend], [.gesetzlicherAuftrag]]), (16140,
       [[.unaufschiebbar], [.voruebergehend], [.dringendAussergewoehnlich], [.nichtAusserhalbMoeglich,
-      .unzumutbarZuVerschieben]]), (16150, []), (16150, [[.dringendImOeffentlichenInteresse]]), (16150, []), (16150,
-      []), (16160, [[.unbedingt]]), (16170, [[.gesetzlicheAufgabe]]), (16171, []), (16180, [[.unaufschiebbar]]),
-      (16190, [[.internationalerWerktag]]), (16200, []), (16220, [[.erhoehtesAufkommen], [.einMitarbeiter]]),
-      (16230, [[.erlaubteTaetigkeiten]]), (16240, [[.nichtAnWerktagen]]), (16241, [[.unbedingt],
-      [.nichtAnWerktagen]]), (16250, []), (16260, [[.erforderlich], [.hotelOderWellness], [.nichtInBadErfasst]]),
-      (16270, [[.unbedingt]]), (16280, [[.unbedingt]]), (16280, []), (16280, [[.nichtAusserhalbMoeglich]]), (16280,
+      .unzumutbarZuVerschieben]]), (16150, []), (16150, [[.dringendImOeffentlichenInteresse]]), (16150,
+      [[.dringendImOeffentlichenInteresse], [.unbedingt]]), (16150, []), (16150, []), (16160, [[.unbedingt]]),
+      (16170, [[.gesetzlicheAufgabe]]), (16171, []), (16180, [[.unaufschiebbar]]), (16190,
+      [[.internationalerWerktag]]), (16200, []), (16220, [[.erhoehtesAufkommen], [.einMitarbeiter]]), (16230,
+      [[.erlaubteTaetigkeiten]]), (16240, [[.nichtAnWerktagen]]), (16241, [[.unbedingt], [.nichtAnWerktagen]]),
+      (16250, []), (16260, [[.erforderlich], [.hotelOderWellness], [.nichtInBadErfasst]]), (16270, [[.unbedingt]]),
+      (16280, [[.unbedingt]]), (16280, []), (16280, [[.nichtAusserhalbMoeglich]]), (16280,
       [[.richterAuftragOderBesondereUmstaende]]), (16290, [[.notwendig]]), (16290, []), (16300, [[.notwendig],
       [.hausdurchsuchungInRuhe]]), (16300, [[.notwendig], [.terminInRuhe]])] := by decide +kernel
 
@@ -572,5 +578,16 @@ theorem blockseminar_raender :
         (fun p => blockseminar p.1 .ja .ja p.2 600 (some 1) (some 1)) = [some .ja, some .nein, some .ja]
     ∧ blockseminar false .nein .ja ⟨2027, 1, 3⟩ 600 (some 1) (some 1) = some .nein
     ∧ blockseminar false .ja .nein ⟨2027, 1, 3⟩ 600 (some 1) (some 1) = some .nein := by decide +kernel
+
+/-- **Satz (Ziviltechniker und Expressgut):** Eine private Messung außerhalb der Bauwirtschaft braucht keinen öffentlichen
+    Auftrag (lit b), Tätigkeiten nach lit a schon; Expressgut geht nur zu und von den Abgabestellen des Verkehrs. -/
+theorem ziviltechniker_und_expressgut :
+    [ziviltechniker, ziviltechnikerMessung].map (fun p => zulaessig p .ja
+        (fun k => if k = .auftragOderOeffentlichesInteresse then .nein else .ja) none ⟨2027, 1, 3⟩ 600 none)
+      = [some .nein, some .ja]
+    ∧ zulaessig gueterExpress .ja (fun k => if k = .abgabestellenVerkehr then .nein else .ja) none ⟨2027, 1, 3⟩ 600 none
+      = some .nein
+    ∧ [spielbanken, ausspielungen, abdecker].map (fun p => zulaessig p .ja (fun _ => .nein) none ⟨2027, 1, 3⟩ 600 none)
+      = [some .nein, some .nein, some .nein] := by decide +kernel
 
 end AustrianLawLean.ARGV
