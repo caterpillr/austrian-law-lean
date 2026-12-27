@@ -119,6 +119,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean"
       ]
     },
@@ -132,6 +133,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean"
       ]
     },
@@ -145,6 +147,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean"
       ]
     },
@@ -424,6 +427,184 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/MSchG/BefristungEntgelt10.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40178146",
+      "hash": "sha256:c3819b5e345d97e48b617585132552ca07ea2c182496ac471796e4668bb3c363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/AdoptionKarenzRechte15c.lean"
+      ],
+      "historisch": [
+        "NOR40154092"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15e",
+      "dokumentnummer": "NOR40022209",
+      "hash": "sha256:0064b5eaaa872c09dcd5300772bea0fdebc9ecfcc58dce2162e8143cb02421cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/AdoptionKarenzRechte15c.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15g",
+      "dokumentnummer": "NOR40119796",
+      "hash": "sha256:ac3220cc63b02ef692080efa0aa78479f1d312057aebce09d36e8439fe232c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/AdoptionKarenzRechte15c.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15k",
+      "dokumentnummer": "NOR40178141",
+      "hash": "sha256:f5e11b6066baef3c2fc01dab07f047cc087036ee3825e698f96fc1c2fd5f5a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
+        "AustrianLawLean/MSchG/TeilzeitVerfahren15k.lean"
+      ],
+      "historisch": [
+        "NOR40052562"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15o",
+      "dokumentnummer": "NOR40154095",
+      "hash": "sha256:508ece608cfeec9cb5232997f60a8179e7b59edf874ebab119d452030b69c33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15p",
+      "dokumentnummer": "NOR40052567",
+      "hash": "sha256:6c145c78b24b6e26903f3a7fec4ab56e7f50e003957fcef0e8691a83c0c81612",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15r",
+      "dokumentnummer": "NOR40111599",
+      "hash": "sha256:59994c01cf9f29b141e1d70c9ea557135f855bdc89d3e1fce1e8562aa3f67813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15m",
+      "dokumentnummer": "NOR40255818",
+      "hash": "sha256:98383001a1d761c72b77e98459939f9a385fb02ae21b9ba883c6d9815edd3a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean"
+      ],
+      "historisch": [
+        "NOR40052564"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15q",
+      "dokumentnummer": "NOR40255820",
+      "hash": "sha256:c66aa1c664c801324ac2938e34a9087a838314729abc7441e9094ffff581f47d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean"
+      ],
+      "historisch": [
+        "NOR40154096"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15l",
+      "dokumentnummer": "NOR40255817",
+      "hash": "sha256:11891b62c562c3eb0bd941f72cc91c7024c59a3b0a266a873309775386ad1bd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
+        "AustrianLawLean/MSchG/TeilzeitVerfahren15k.lean"
+      ],
+      "historisch": [
+        "NOR40178142"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40274675",
+      "hash": "sha256:999913465d6676ccbe168112c0f3ce9d9cbc6c205a7d9b5674f913477ef07d39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "NOR40262512",
+      "hash": "sha256:cb17e5968f203776e21d409408618b7a980cf67a150cb5a5da1cfa445ea99fe5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/AdoptionKarenzRechte15c.lean"
+      ],
+      "historisch": [
+        "NOR40022210",
+        "NOR40215892",
+        "NOR40255814"
       ]
     }
   ]
