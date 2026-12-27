@@ -11,7 +11,7 @@ Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), g
 
 ## Rechtsprechung
 
-@@RS16
+Gesucht am 27. Dezember 2026 in der Judikatur des VwGH (Norm `FamLAG 1967 §16`) und des VfGH (`FamilienlastenausgleichsG §16`): kein Treffer zu dieser Bestimmung.
 
 ## Befunde
 
@@ -26,8 +26,7 @@ Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), g
 ## Nicht modelliert
 
 * Wie hoch der Anpassungsfaktor eines Jahres ist (§ 108f ASVG).
-
-@nicht-modelliert p16/abs2: Kundmachung der neuen Beträge bis 15. November
+* @nicht-modelliert 10008220/p16/abs2: Kundmachung der neuen Beträge bis 15. November
 
 Keine Rechtsauskunft. Siehe README.
 -/

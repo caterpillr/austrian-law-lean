@@ -16,7 +16,14 @@ Die Meldepflicht und die Rückzahlung rechnet `FLAG.Rueckforderung`, die Beträg
 
 ## Rechtsprechung
 
-@@RSAUS
+Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §7`, `§10a` bis `§15`, `§27` bis `§29`) und des VfGH (`FamilienlastenausgleichsG`, dieselben Paragraphen). Gelesen sind die ersten Treffer, nicht alle.
+
+* **VwGH Ra 2025/16/0088** (`ECLI:AT:VWGH:2025:RA2025160088.L01`): Zahlt das Finanzamt antragsgemäß, ergeht »lediglich eine Mitteilung (§ 12 FLAG 1967), die nicht rechtskraftfähig ist«. Eine »spätere Aberkennung« ist daher möglich.
+* **VwGH Ra 2024/16/0025** (`ECLI:AT:VWGH:2024:RA2024160025.L05`): Die Stattgabe eines Antrags »erfolgt durch deren Gewährung (Auszahlung)«.
+* **VwGH Ra 2022/16/0035** (Dokumentnummer `JWR_2022160035_20240905L02`): Ein abweisender Bescheid wirkt »bis zur Änderung der Sach- oder Rechtslage«. Ein neuer Antrag für dieselbe Zeit ist sonst zurückzuweisen.
+* **VwGH Ra 2023/16/0018** (`ECLI:AT:VWGH:2026:RA2023160018.L01`): Das Gesetz geht davon aus, »dass ein Kind nur einem Haushalt angehören kann«. Nur wenn das Kind dem gemeinsamen Haushalt beider Eltern angehört, regelt § 2a den Vorrang.
+* **VwGH 97/13/0185** (Dokumentnummer `JWR_1997130185_19971210X02`): Für die Rückforderung zählt nur die »objektive Unrechtmäßigkeit des Bezuges«. Auf ein Verschulden kommt es höchstens bei der Strafe nach § 29 an.
+* **VwGH 2000/11/0214** (Dokumentnummer `JWR_2000110214_20010920X01`): Unpfändbar ist die Forderung. Vom Guthaben auf dem Konto ist nur der Teil geschützt, »der der Zeit von der Pfändung bis zum nächsten Zahlungstermin der Familienbeihilfe entspricht«. Es ging um Sozialhilfe-Ersatz; der Satz zur Pfändung war dafür nicht tragend.
 
 ## Befunde
 
@@ -25,24 +32,24 @@ Die Meldepflicht und die Rückzahlung rechnet `FLAG.Rueckforderung`, die Beträg
 
 ## Auslegung
 
+* **Volljährig** ist man mit 18 (§ 21 Abs 2 ABGB).
 * **Teilweise Ablehnung:** „nicht oder nicht vollinhaltlich“ heißt, dass schon ein Monat oder ein Cent weniger als beantragt einen Bescheid verlangt.
-* **Unpfändbar:** § 27 Abs 2 verweist noch auf § 290 Abs 1 Z 9 EO. Ob Ausnahmen für Unterhalt gelten, regelt die Exekutionsordnung; das Modell gibt nur die Regel wieder.
+* **Unpfändbar** ist nach § 27 Abs 2 und § 290 Abs 1 Z 9 EO der Anspruch gegen das Finanzamt. Was gilt, wenn das Geld schon auf dem Konto liegt, regelt § 292i EO, siehe `EO.Kontenschutz292i`.
 
 ## Nicht modelliert
 
 * Welche Daten zwischen den Behörden fließen (§ 46a).
 * Die Beschwerde gegen den Bescheid; siehe `BAO.Beschwerde`.
-
-@nicht-modelliert p1: Ziel des Gesetzes
-@nicht-modelliert p10a/abs2: Datenverkehr zwischen Behörden
-@nicht-modelliert p11/abs3: Kosten der Auszahlung trägt der Bund
-@nicht-modelliert p14/abs4: Höhe des überwiesenen Betrags, wie § 8
-@nicht-modelliert p15/abs2: Mittel aus dem COVID-19-Krisenbewältigungsfonds
+* @nicht-modelliert 10008220/p1/t1: Ziel des Gesetzes
+* @nicht-modelliert 10008220/p10a/abs2: Datenverkehr zwischen Behörden
+* @nicht-modelliert 10008220/p11/abs3: Kosten der Auszahlung trägt der Bund
+* @nicht-modelliert 10008220/p14/abs4: Höhe des überwiesenen Betrags, wie § 8
+* @nicht-modelliert 10008220/p15/abs2: Mittel aus dem COVID-19-Krisenbewältigungsfonds
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 10a bis 15, 27 bis 29 FLAG 1967: Auszahlung, Bescheid, Konto des Kindes, Strafe | `flag_nur_eine_person`, `flag_ohne_antrag`, `flag_bescheid`, `flag_konto_des_kindes`, `flag_widerruf_nur_zukunft`, `flag_steuerfrei`, `flag_strafe`, `flag_strafe_verjaehrt`, `flag_covid_verlaengerung`
+-- Modultabelle: §§ 7, 10a bis 15, 27 bis 29 FLAG 1967: Auszahlung, Bescheid, Konto des Kindes, Strafe | `flag_nur_eine_person`, `flag_ohne_antrag`, `flag_bescheid`, `flag_konto_des_kindes`, `flag_widerruf_nur_zukunft`, `flag_steuerfrei`, `flag_strafe`, `flag_strafrahmen`, `flag_auszahlungsweg`, `flag_strafe_verjaehrt`, `flag_covid_verlaengerung`
 
 namespace AustrianLawLean.FLAG.Auszahlung
 
@@ -54,7 +61,7 @@ open Grundlagen.WertungSchnittstelle
 /-! ### Eine Person je Kind, Antrag und Bescheid (§§ 7, 10a, 12, 13) -/
 
 /-- § 7: Wie viele Personen bekommen die Beihilfe für dasselbe Kind, wenn so viele die Voraussetzungen erfüllen?
-    * @key 10008220/p7 -/
+    * @key 10008220/p7/t1 -/
 def empfaenger (berechtigte : Nat) : Nat := min berechtigte 1
 
 /-- § 10a Abs 1: Darf das Finanzamt nach der Geburt ohne Antrag auszahlen? Es „kann“, es muss nicht.
@@ -82,11 +89,20 @@ def informieren (eingestellt begruendetesErsuchen : Bool) : Bool := eingestellt 
 
 /-! ### Auf welches Konto? (§§ 11, 14) -/
 
-/-- § 11 Abs 1 und 2: Wie wird ausgezahlt? Das Konto darf auch im Ausland sein.
+/-- Wie das Finanzamt auszahlt. -/
+inductive Auszahlungsweg where
+  | girokonto (inland : Bool)
+  /-- `gruende`: Es gibt berücksichtigungswürdige Umstände. -/
+  | baranweisung (gruende : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 1 und 2: Ist dieser Weg für die monatliche Zahlung vorgesehen? Das Konto darf auch im Ausland sein.
     * @key 10008220/p11/abs1
     * @key 10008220/p11/abs2/satz1
     * @key 10008220/p11/abs2/satz2 -/
-def baranweisung (beruecksichtigungswuerdig : Wertung) : Wertung := beruecksichtigungswuerdig
+def Auszahlungsweg.vorgesehen : Auszahlungsweg → Wertung
+  | .girokonto _ => ja
+  | .baranweisung gruende => gruende
 
 /-- Wer die Überweisung auf das Konto des Kindes beantragt. -/
 inductive Antragsteller where
@@ -127,10 +143,10 @@ inductive Zugriff where
   deriving DecidableEq, Repr
 
 /-- §§ 12a, 27, 28: Alles davon ist ausgeschlossen.
-    * @key 10008220/p12a
+    * @key 10008220/p12a/t1
     * @key 10008220/p27/abs1
     * @key 10008220/p27/abs2
-    * @key 10008220/p28 -/
+    * @key 10008220/p28/t1 -/
 def Zugriff.zulaessig : Zugriff → Bool
   | .einkommensteuer | .andereAbgaben | .pfaendung | .verfahrensgebuehren | .alsEinkommenDesKindes => false
 
@@ -148,13 +164,23 @@ inductive Verschulden where
 def strafbar (zuUnrecht : Bool) (v : Verschulden) (strengerStrafbar : Wertung) : Wertung :=
   und (ofBool (zuUnrecht && (v == .grobFahrlaessig || v == .vorsatz))) (nicht strengerStrafbar)
 
-/-- § 29 Abs 1: Höchststrafe: Euro und Tage Arrest. Beides zusammen nur bei besonders erschwerenden Umständen.
-    * @key 10008220/p29/abs1/satz1
-    * @key 10008220/p29/abs1/s1/satz2 -/
-def beideStrafen (besondersErschwerend : Wertung) : Wertung := besondersErschwerend
+/-- Eine Strafe: Geld in Euro, Arrest in Tagen oder beides. -/
+inductive Strafe where
+  | geld (euro : Nat)
+  | arrest (tage : Nat)
+  | beides (euro tage : Nat)
+  deriving DecidableEq, Repr
 
 /-- Höchste Geldstrafe in Euro. -/
 def hoechststrafeEuro : Nat := 360
+
+/-- § 29 Abs 1: Liegt diese Strafe im Rahmen? Höchstens 360 Euro oder zwei Wochen Arrest; beides zusammen nur bei besonders erschwerenden Umständen.
+    * @key 10008220/p29/abs1/satz1
+    * @key 10008220/p29/abs1/s1/satz2 -/
+def Strafe.imRahmen (besondersErschwerend : Wertung) : Strafe → Wertung
+  | .geld euro => ofBool (decide (euro ≤ hoechststrafeEuro))
+  | .arrest tage => ofBool (decide (tage ≤ 14))
+  | .beides euro tage => und (ofBool (decide (euro ≤ hoechststrafeEuro) && decide (tage ≤ 14))) besondersErschwerend
 
 /-- § 29 Abs 2: Ist die Verfolgung verjährt? `tatEnde`: Tag, an dem das strafbare Verhalten aufhörte (§ 31 VStG).
     * @key 10008220/p29/abs2 -/
@@ -197,6 +223,17 @@ theorem flag_steuerfrei (z : Zugriff) : z.zulaessig = false := by cases z <;> rf
 /-- Strafbar ist nur grobe Fahrlässigkeit oder Vorsatz, und nur, wenn zu viel bezogen wurde. Droht anderswo eine strengere Strafe, gilt diese. -/
 theorem flag_strafe :
     strafbar true .grobFahrlaessig nein = ja ∧ strafbar true .vorsatz nein = ja ∧ strafbar true .leichtFahrlaessig nein = nein ∧ strafbar true .keines nein = nein ∧ strafbar false .vorsatz nein = nein ∧ strafbar true .vorsatz ja = nein ∧ strafbar true .vorsatz offen = offen := by
+  decide
+
+/-- Höchstens 360 Euro oder zwei Wochen Arrest. Beides zusammen gibt es nur bei besonders erschwerenden Umständen. -/
+theorem flag_strafrahmen :
+    Strafe.imRahmen nein (.geld 360) = ja ∧ Strafe.imRahmen ja (.geld 361) = nein ∧ Strafe.imRahmen nein (.arrest 14) = ja ∧ Strafe.imRahmen ja (.arrest 15) = nein ∧
+    Strafe.imRahmen nein (.beides 360 14) = nein ∧ Strafe.imRahmen ja (.beides 360 14) = ja ∧ Strafe.imRahmen ja (.beides 361 14) = nein ∧ Strafe.imRahmen ja (.beides 360 15) = nein ∧ Strafe.imRahmen offen (.beides 100 1) = offen := by
+  decide
+
+/-- Die Beihilfe kommt auf ein Konto im In- oder Ausland, bar nur aus berücksichtigungswürdigen Gründen. -/
+theorem flag_auszahlungsweg :
+    [Auszahlungsweg.girokonto true, .girokonto false, .baranweisung nein, .baranweisung offen, .baranweisung ja].map (·.vorgesehen) = [ja, ja, nein, offen, ja] := by
   decide
 
 /-- Nach drei Jahren ist die Verfolgung verjährt. -/
