@@ -100,7 +100,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 69, 70, 71 HG | `grenze_zwei_semester`, `drittstaat_ab_erstem_semester`, `mehrfach_nur_einmal`, `beurlaubt_kein_beitrag`
+-- Modultabelle: §§ 69, 70, 71 HG | `grenze_zwei_semester`, `mehrfach_nur_einmal`, `studienbeihilfe_genuegt`, `z6_z7_nur_abs1`
 
 namespace AustrianLawLean.HG.Beitrag
 
@@ -336,7 +336,7 @@ example : nachzuzahlen true false = true ∧ nachzuzahlen true true = false ∧ 
 /-- § 71 Abs 5 Satz 1 HG: Beurlaubte zahlen keinen Studienbeitrag. `beitrag` ist, was sonst anfiele. -/
 def mitBeurlaubung (beitrag : Nat) (beurlaubt : Bool) : Nat := if beurlaubt then 0 else beitrag
 
-/-- **Befund:** Wer beurlaubt ist, zahlt nichts, was immer sonst anfiele. -/
+/-- Wer beurlaubt ist, zahlt nichts (ausgewiesen: entfaltet nur `mitBeurlaubung`). -/
 theorem beurlaubt_kein_beitrag (b : Nat) : mitBeurlaubung b true = 0 := rfl
 
 /-- § 71 Abs 5 Satz 2 HG: Ist ein bereits bezahlter Beitrag auf Antrag rückzuerstatten? Beurlaubung während des
