@@ -56,7 +56,7 @@ Treffer. Die Entscheidungstexte wurden nicht durchsucht.
 
 * §§ 82 und 83 (Vorhaben, Zahlungsmittelreserve: Nachweise und Pflichten ohne Frist), § 84 Abs 2 (fiktive Annuität für
   endfällige Darlehen), §§ 85 bis 87 (Gewährung von Darlehen, Haftungen, Verpfändung: Wertungen), § 88 (Finanzplan:
-  vier Folgejahre), § 90 Abs 2 und 4, §§ 91, 93 Abs 2, 3, 5 und 6 (Übermittlung, Kundmachung), § 95 Abs 1 bis 3 und 5,
+  vier Folgejahre), § 90 Abs 2 und 4, §§ 91, 93 Abs 2, 3, 5 und 6 (Übermittlung, Kundmachung), § 95 Abs 1 bis 3, Abs 4 Satz 1 und 2 (Beschluss und Bedeckung) und Abs 5,
   § 96 Abs 1 bis 3, §§ 99 bis 107 (Buchführung), § 108 Abs 2 bis 6, §§ 110 bis 113 (Kassenprüfung: ‚in jedem dritten
   Monat‘ lässt offen, wie die Abstände zu zählen sind).
 
@@ -172,8 +172,8 @@ example : voranschlagRechtzeitigBeschlossen 2028 ⟨2027, 12, 31⟩ = some .ja �
 
 /-- § 94: Ist der Bürgermeister am `tag` zu den Mittelverwendungen und zur Einbringung der Abgaben nach Abs 1 berechtigt?
 `voranschlagBeschlossen`: an diesem Tag liegt der Beschluss vor; `vereinigung`: nach einer Vereinigung von Gemeinden
-(§ 4). `tag` liegt im Finanzjahr `finanzjahr`. Ob die einzelne Ausgabe erforderlich ist, prüft
-`ausgabeImProvisorium` nicht mit. -/
+(§ 4). `tag` liegt im Finanzjahr `finanzjahr`. Ob die einzelne Ausgabe erforderlich ist, prüft diese Funktion nicht; das
+tut `ausgabeImProvisorium`. -/
 def provisoriumLaeuft (finanzjahr : Nat) (voranschlagBeschlossen vereinigung : Bool) (tag : Datum) : Option Bool :=
   if finanzjahr < 2020 ∨ tag.jahr ≠ finanzjahr then none
   else some
@@ -190,9 +190,11 @@ theorem provisorium_endet_mit_dem_vierteljahr (j : Nat) (b : Bool) (t : Datum) (
   · simp [h]
 
 /-- § 94 Abs 1 lit a: die einzelne Mittelverwendung im Provisorium ist nur gedeckt, wenn sie bei sparsamster
-Wirtschaftsführung erforderlich ist. -/
-def ausgabeImProvisorium (laeuft : Bool) (erforderlich : Wertung) : Wertung :=
-  if laeuft then erforderlich else .nein
+Wirtschaftsführung erforderlich ist. Ist der Voranschlag beschlossen, sagt § 94 nichts (`offen`); ist das Provisorium ohne
+Beschluss abgelaufen, gibt § 94 keine Berechtigung. -/
+def ausgabeImProvisorium (beschlossen laeuft : Bool) (erforderlich : Wertung) : Wertung :=
+  if beschlossen then .offen
+  else if laeuft then erforderlich else .nein
 
 /-- Beispiel: Im Jahr 2027 ist der 31. März ein Mittwoch. -/
 example : provisoriumLaeuft 2027 false false ⟨2027, 3, 31⟩ = some true ∧
@@ -200,7 +202,8 @@ example : provisoriumLaeuft 2027 false false ⟨2027, 3, 31⟩ = some true ∧
     provisoriumLaeuft 2027 false true ⟨2027, 7, 1⟩ = some false ∧ provisoriumLaeuft 2027 true true ⟨2027, 1, 5⟩ = some false ∧
     provisoriumLaeuft 2021 false true ⟨2021, 5, 1⟩ = some false ∧ provisoriumLaeuft 2022 false true ⟨2022, 5, 1⟩ = some true ∧
     provisoriumLaeuft 2027 false false ⟨2026, 3, 1⟩ = none ∧
-    ausgabeImProvisorium true .ja = .ja ∧ ausgabeImProvisorium true .offen = .offen ∧ ausgabeImProvisorium false .ja = .nein := by
+    ausgabeImProvisorium false true .ja = .ja ∧ ausgabeImProvisorium false true .offen = .offen ∧
+    ausgabeImProvisorium false false .ja = .nein ∧ ausgabeImProvisorium true false .ja = .offen := by
   decide +kernel
 
 /-! ## §§ 95 bis 98: Ausführung, Nachtrag und Dringlichkeit -/
@@ -235,9 +238,11 @@ def nachtragPflicht (ausgleichNurDurchAenderung erheblicheUnveranschlagt : Wertu
   | _ => .offen
 
 /-- § 98: Darf der Bürgermeister ohne vorherigen Beschluss leisten? Nötig: besondere Dringlichkeit, vorheriger Beschluss
-nicht möglich, Abwehr eines schweren Schadens. -/
-def buergermeisterDarfLeisten (besondersDringlich beschlussNichtMoeglich schwererSchadenAbgewehrt : Wertung) : Wertung :=
-  Wertung.und besondersDringlich (Wertung.und beschlussNichtMoeglich schwererSchadenAbgewehrt)
+nicht möglich, Abwehr eines schweren Schadens, und nur „im unerlässlichen Ausmaß“. -/
+def buergermeisterDarfLeisten (besondersDringlich beschlussNichtMoeglich schwererSchadenAbgewehrt
+    imUnerlaesslichenAusmass : Wertung) : Wertung :=
+  Wertung.und besondersDringlich
+    (Wertung.und beschlussNichtMoeglich (Wertung.und schwererSchadenAbgewehrt imUnerlaesslichenAusmass))
 
 /-- Ein Ja zum Nachtrag braucht einen der beiden Fälle. -/
 theorem nachtrag_nur_mit_fall (a b : Wertung) (h : nachtragPflicht a b = .ja) : a = .ja ∨ b = .ja := by
@@ -245,8 +250,9 @@ theorem nachtrag_nur_mit_fall (a b : Wertung) (h : nachtragPflicht a b = .ja) : 
 
 /-- Beispiel. -/
 example : nachtragPflicht .ja .nein = .ja ∧ nachtragPflicht .nein .ja = .ja ∧ nachtragPflicht .nein .nein = .offen ∧
-    nachtragPflicht .offen .nein = .offen ∧ buergermeisterDarfLeisten .ja .ja .ja = .ja ∧
-    buergermeisterDarfLeisten .ja .nein .offen = .nein ∧ buergermeisterDarfLeisten .offen .ja .ja = .offen := by decide
+    nachtragPflicht .offen .nein = .offen ∧ buergermeisterDarfLeisten .ja .ja .ja .ja = .ja ∧
+    buergermeisterDarfLeisten .ja .nein .offen .ja = .nein ∧ buergermeisterDarfLeisten .offen .ja .ja .ja = .offen ∧
+    buergermeisterDarfLeisten .ja .ja .ja .nein = .nein := by decide
 
 /-! ## § 108: Rechnungsabschluss -/
 

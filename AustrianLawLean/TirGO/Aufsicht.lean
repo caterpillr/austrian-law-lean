@@ -11,6 +11,10 @@ Bestimmungen (Dokumentnummern `LTI…`):
 
 * **§ 109 Abs 1** (`LTI40042545`): Bürgermeister, Bürgermeister-Stellvertreter, „sonstige zur Anordnung Bevollmächtigte, der
   Amtsleiter, der Finanzverwalter und Kassenbedienstete“ dürfen dem Überprüfungsausschuss nicht angehören.
+* **§ 86 Abs 2** (`LTI40042530`): Haftungen „nur dann“, wenn „befristet“ und der Betrag „ziffernmäßig bestimmt“.
+* **§§ 118 Abs 1, 119 Abs 2, 121 Abs 2** (`LTI40017078`, `LTI40056184`, `LTI40037805`): Einberufung „innerhalb einer
+  Woche“, Sitzung „innerhalb von zwei Wochen“, Mitteilung der Maßnahmen „innerhalb von drei Monaten“, Aufhebung „Nach dem
+  Ablauf von drei Jahren“ nicht mehr zulässig.
 * **§ 123** (`LTI40056185`): Genehmigungsvorbehalt. Abs 1 lit a: Darlehen, Kassenstärker, Leasing über unbewegliche Sachen,
   Baurechtsverträge samt Mietverträgen, Schuldübernahme, Umwandlung, Haftungen, Gewährung von Darlehen, „sofern die gewährten
   Darlehen im Einzelfall 10 v. H.“ der Erträge übersteigen; lit b wirtschaftliche Unternehmen; lit c Gesellschaftsanteile.
@@ -50,11 +54,11 @@ Modell der Tag des Beschlusses (Lesart: eine Übergangsregel wurde nicht gefunde
 ## Nicht modelliert
 
 * § 109 Abs 2 (Prüfungsumfang, Abberufung), § 123 Abs 3 Satz 2 (Befristung, Bedingungen, Auflagen), § 126 Abs 2, 4 und 5
-  (Rechtsfolgen, Kosten), §§ 114 bis 122, 124, 125, 127 und 128 (Aufsicht im Übrigen).
+  (Rechtsfolgen, Kosten), §§ 114 bis 117, 120, 122, 124, 125, 127 und 128, § 118 Abs 2 und 3, § 119 Abs 1 und 3, § 121 Abs 1 (Aufsicht im Übrigen).
 
 -/
 
--- Modultabelle: §§ 109, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen`
+-- Modultabelle: §§ 86, 109, 118, 119, 121, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen`
 
 namespace AustrianLawLean.TirGO.Aufsicht
 
@@ -103,7 +107,8 @@ inductive Beschluss where
   | schuldUmwandlung
   | haftung
   | darlehenGewaehrung (betrag ertraege : Nat)
-  | unternehmenErrichtungErweiterung (wesentlich : Wertung)
+  | unternehmenErrichtung
+  | unternehmenErweiterung (wesentlich : Wertung)
   | unternehmenBeitritt
   | gesellschaftsanteilErwerb
   | unternehmenAuflassung
@@ -123,10 +128,10 @@ def pflicht (b : Beschluss) (tag : Datum) : Option Pflicht :=
   seit beginn tag
     (match b with
      | .darlehenAufnahme | .kassenstaerkerAufnahme | .leasingUnbeweglich | .schuldUebernahme | .schuldUmwandlung | .haftung
-     | .unternehmenBeitritt | .gesellschaftsanteilErwerb => .genehmigung
+     | .unternehmenErrichtung | .unternehmenBeitritt | .gesellschaftsanteilErwerb => .genehmigung
      | .baurechtMitMiete => if Datum.le ⟨2026, 11, 14⟩ tag then .genehmigung else .keine
      | .darlehenGewaehrung betrag ertraege => if imAnteil betrag ertraege 1 10 then .keine else .genehmigung
-     | .unternehmenErrichtungErweiterung w =>
+     | .unternehmenErweiterung w =>
        match w with
        | .ja => .genehmigung
        | .nein => .keine
@@ -145,8 +150,10 @@ example : pflicht .baurechtMitMiete ⟨2026, 11, 13⟩ = some .keine ∧ pflicht
     pflicht (.darlehenGewaehrung 100000 1000000) ⟨2027, 1, 1⟩ = some .keine ∧
     pflicht (.darlehenGewaehrung 100001 1000000) ⟨2027, 1, 1⟩ = some .genehmigung ∧
     pflicht .darlehenAufnahme ⟨2027, 1, 1⟩ = some .genehmigung ∧ pflicht .haftung ⟨2027, 1, 1⟩ = some .genehmigung ∧
-    pflicht (.unternehmenErrichtungErweiterung .offen) ⟨2027, 1, 1⟩ = some .offen ∧
-    pflicht (.unternehmenErrichtungErweiterung .nein) ⟨2027, 1, 1⟩ = some .keine ∧
+    pflicht .unternehmenErrichtung ⟨2027, 1, 1⟩ = some .genehmigung ∧
+    pflicht (.unternehmenErweiterung .ja) ⟨2027, 1, 1⟩ = some .genehmigung ∧
+    pflicht (.unternehmenErweiterung .offen) ⟨2027, 1, 1⟩ = some .offen ∧
+    pflicht (.unternehmenErweiterung .nein) ⟨2027, 1, 1⟩ = some .keine ∧
     pflicht .anteilVeraeusserung ⟨2027, 1, 1⟩ = some .anzeige ∧ pflicht .darlehenAufnahme ⟨2019, 12, 31⟩ = none := by
   decide +kernel
 
@@ -193,5 +200,55 @@ example : aufzuloesen .ja .nein .nein = .ja ∧ aufzuloesen .nein .nein .ja = .j
     beiratsvorschlagRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧
     beiratsvorschlagRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
     beiratsvorschlagRechtzeitig ⟨2019, 3, 1⟩ ⟨2019, 3, 2⟩ = none := by decide +kernel
+
+/-! ## § 86 Abs 2: Haftungen -/
+
+/-- § 86 Abs 2: Haftungen dürfen nur übernommen werden, wenn sie befristet sind und der Betrag ziffernmäßig bestimmt ist.
+Fehlt eines, nein; mit beidem gelten noch § 86 Abs 1 (§ 85 sinngemäß) und die Verordnung nach Abs 3: `offen`. -/
+def haftungUebernehmbar (befristet betragBestimmt : Bool) (tag : Datum) : Option Wertung :=
+  seit beginn tag (if befristet && betragBestimmt then .offen else .nein)
+
+/-- Beispiel. -/
+example : haftungUebernehmbar true true ⟨2027, 1, 4⟩ = some .offen ∧ haftungUebernehmbar false true ⟨2027, 1, 4⟩ = some .nein ∧
+    haftungUebernehmbar true false ⟨2027, 1, 4⟩ = some .nein ∧ haftungUebernehmbar true true ⟨2019, 1, 4⟩ = none := by
+  decide +kernel
+
+/-! ## §§ 118, 119 und 121: Fristen der Aufsicht -/
+
+/-- § 118 Abs 1 Satz 1: Einberufung auf Verlangen der Aufsichtsbehörde innerhalb einer Woche. -/
+def einberufungRechtzeitig (verlangen einberufung : Datum) : Option Wertung :=
+  seit beginn verlangen (binnenTagen verlangen einberufung 7)
+
+/-- § 118 Abs 1 Satz 2: die Sitzung innerhalb von zwei Wochen nach der Zustellung des Verlangens. -/
+def aufsichtsSitzungRechtzeitig (zustellung sitzung : Datum) : Option Wertung :=
+  seit beginn zustellung (binnenTagen zustellung sitzung 14)
+
+/-- § 119 Abs 2 letzter Satz: Mitteilung der Maßnahmen innerhalb von drei Monaten. Der Satz nennt keinen Beginn; rechtzeitig
+ab der Übermittlung des Ergebnisses ist sicher rechtzeitig, später `offen` (ein späterer Beginn, etwa die Beratung im
+Gemeinderat, ist nicht ausgeschlossen). -/
+def massnahmenMitgeteilt (uebermittlung mitteilung : Datum) : Option Wertung :=
+  seit beginn uebermittlung
+    (match binnenMonaten uebermittlung mitteilung 3 with
+     | .ja => .ja
+     | _ => .offen)
+
+/-- § 121 Abs 2: Nach dem Ablauf von drei Jahren ab Erlassung ist die Aufhebung nach § 68 Abs 4 Z 1 AVG nicht mehr
+zulässig. Vorher entscheidet dieser Absatz nichts. -/
+def aufhebungNachAbs4Z1 (erlassung aufhebung : Datum) : Option Wertung :=
+  seit beginn aufhebung
+    (match binnenMonaten erlassung aufhebung 36 with
+     | .nein => .nein
+     | _ => .offen)
+
+/-- Beispiel. -/
+example : einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧
+    einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
+    aufsichtsSitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    aufsichtsSitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
+    massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧
+    massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = some .offen ∧
+    aufhebungNachAbs4Z1 ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    aufhebungNachAbs4Z1 ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    aufhebungNachAbs4Z1 ⟨2015, 3, 1⟩ ⟨2019, 3, 2⟩ = none := by decide +kernel
 
 end AustrianLawLean.TirGO.Aufsicht
