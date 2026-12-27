@@ -41,12 +41,18 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
+        "AustrianLawLean/FLAG/BeitragsAusnahmen.lean",
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
         "AustrianLawLean/WKG/Kammerumlage.lean"
       ],
       "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text; NOR40279691 (ab 2028-01-01, BGBl. I Nr. 62/2026): Abs 4 lit f (Altersausnahme ab 60) aufgehoben, § 55 Abs 72 Z 2 (NOR40280955); im Modell ab dem Kalenderjahr 2028 nicht mehr angewendet (Dienstgeberbeitrag.beitrag)",
       "bekannt": [
         "NOR40279691"
+      ],
+      "historisch": [
+        "NOR40188452",
+        "NOR40254092",
+        "NOR40259144"
       ]
     },
     {
@@ -166,6 +172,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/FLAG/Anpassung.lean",
+        "AustrianLawLean/FLAG/BeitragsAusnahmen.lean",
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
         "AustrianLawLean/FLAG/Lehrlingsfahrten.lean",
         "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
