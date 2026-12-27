@@ -45,6 +45,13 @@ Pflichtversicherten und Kostenersatz nach Abs 5; keine entscheidet die Verbindun
 * Die Bemessungsgrundlage des Krankengelds nach § 12 Abs 2 Satz 2 und 3 (Höchstbeitragsgrundlage nach § 45 Abs 1 und
   § 54 Abs 1 ASVG).
 
+## Stellen ohne Modell
+
+@nicht-modelliert 10008113/p12/abs3: Ermessen: „kann … gewähren“
+@nicht-modelliert 10008113/p12/abs4: Ermessen: „kann … bewilligen“ nach Befunden und Gutachten
+@nicht-modelliert 10008113/p12/abs5: Kostenersatz zwischen Bund und Krankenversicherungsträgern; kein Anspruch der Person, die Kosten selbst nennt das Gesetz nicht
+@nicht-modelliert 10008113/p12/abs6: Ermächtigung zu Pauschbeträgen; ihre Höhe steht nicht im Gesetz
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

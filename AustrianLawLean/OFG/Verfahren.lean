@@ -52,8 +52,34 @@ antragstellenden Person (nicht gerechnet).
   Zuständigkeit ohne Rechenregel.
 * § 11b (Pfändung und Abtretung: die Frist der Zustimmungsfiktion ist sprachlich nicht eindeutig), § 16 Abs 1 und 2 (Verweis
   auf das KOVG, Nichtigkeit).
-* § 18 Abs 1 bis 5, 7 bis 9, 11, 16 bis 21 (Übergang alter Bescheide, Zuständigkeitswechsel 2012) und die Rückwirkungsregeln
-  des § 18 Abs 13 Satz 3 und Abs 15.
+* § 18 Abs 1 bis 5, 7 bis 9, 11, 16 bis 21 (Übergang alter Bescheide, Zuständigkeitswechsel 2012).
+
+## Stellen ohne Modell
+
+@nicht-modelliert 10008113/p3/t1: Aufgehoben (Anmerkung zu Abs 1)
+@nicht-modelliert 10008113/p3/abs2/satz3: Nachweislast des Antragstellers ohne eigene Regel; die Voraussetzungen des § 1 sind anderswo Eingaben
+@nicht-modelliert 10008113/p3/abs3: Befugnis zur gemeinsamen Geltendmachung; Zuständigkeit ohne Rechenregel
+@nicht-modelliert 10008113/p3/abs4: Zuständigkeit des Bundesamts
+@nicht-modelliert 10008113/p16/abs1: Verweis auf das Verfahren des Kriegsopferversorgungsgesetzes 1957, das hier nicht modelliert ist
+@nicht-modelliert 10008113/p16/abs2: Nichtigkeitsdrohung ohne eigenes Verfahren; setzt die materielle Prüfung des Bescheids voraus
+@nicht-modelliert 10008113/p18/abs1: Übergang vom Opferfürsorgegesetz 1945 ohne heutige Rechenregel
+@nicht-modelliert 10008113/p18/abs2: Übergang vom Opferfürsorgegesetz 1945 ohne heutige Rechenregel
+@nicht-modelliert 10008113/p18/abs3: Übergang vom Opferfürsorgegesetz 1945 ohne heutige Rechenregel
+@nicht-modelliert 10008113/p18/abs4: Übergang vom Opferfürsorgegesetz 1945 ohne heutige Rechenregel
+@nicht-modelliert 10008113/p18/abs5: Übergang vom Opferfürsorgegesetz 1945 ohne heutige Rechenregel
+@nicht-modelliert 10008113/p18/abs6/satz2: Erhöhung bereits zuerkannter Renten von Amts wegen; die Höhe folgt § 11 Abs 5
+@nicht-modelliert 10008113/p18/abs7: Kein Anspruch auf neuerliche Entscheidung über eine alte Beihilfe (§ 11 Abs 7); Härteausgleich nicht im Modell
+@nicht-modelliert 10008113/p18/abs8: Überleitungsfiktion für früher zuerkannte Ansprüche; keine Frist und kein Betrag
+@nicht-modelliert 10008113/p18/abs9: Überleitungsfiktion für früher zuerkannte Ansprüche; keine Frist und kein Betrag
+@nicht-modelliert 10008113/p18/abs11: Überleitungsfiktion für früher zuerkannte Ansprüche; keine Frist und kein Betrag
+@nicht-modelliert 10008113/p18/abs13/satz1: Amtswegige Überleitung der Beihilfe in die Hinterbliebenenrente; die Rente selbst ist in diesem Modul nicht geregelt
+@nicht-modelliert 10008113/p18/abs13/satz2: Umdeutung offener Anträge; keine Frist und kein Betrag
+@nicht-modelliert 10008113/p18/abs16: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
+@nicht-modelliert 10008113/p18/abs17: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
+@nicht-modelliert 10008113/p18/abs18: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
+@nicht-modelliert 10008113/p18/abs19: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
+@nicht-modelliert 10008113/p18/abs20: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
+@nicht-modelliert 10008113/p18/abs21: Zuständigkeitsübergang 2012 (Länder an das Bundesamt) und Vollziehung; keine Rechtsfolge für Anspruch oder Höhe im Modell
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -69,7 +95,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 3 Abs 2 OFG: Stelle, bei der der Antrag (Amtsbescheinigung, Opferausweis, orthopädische Versorgung, Sterbegeld)
 eingebracht werden darf. `ausland`: dauernder Aufenthalt im Ausland; `vertretung`: bei der österreichischen Vertretungsbehörde
 des Aufenthaltsbereichs. Sonst ist es das Bundesamt für Soziales und Behindertenwesen. `none` vor dem 1. April 2012 (§ 19
-Abs 15: Zuständigkeit des Bundesamtes; davor der Landeshauptmann, nicht modelliert). -/
+Abs 15: Zuständigkeit des Bundesamtes; davor der Landeshauptmann, nicht modelliert).
+@key 10008113/p3/abs2/satz1
+@key 10008113/p3/abs2/satz2 -/
 def einbringungZulaessig (stichtag : Datum) (ausland vertretung : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2012, 4, 1⟩ then none else some (!vertretung || ausland)
 
@@ -83,7 +111,8 @@ theorem einbringung_werte :
 Auszahlung? Ende nach § 32 Abs 2 AVG (gleiche Tageszahl) und § 33 Abs 2 AVG. `none`: Auszahlung vor dem 1. 1. 2014 (frühere
 Fassung nicht gelesen). Bis zum unverlängerten Ende ist der Antrag jedenfalls rechtzeitig; danach `offen`, wenn das verschobene Ende
 in die COVID-19-Fristenunterbrechung (22. März bis 30. April 2020) reicht (ob sie diese Antragsfrist erfasst, ist nicht
-geprüft). Ein Antrag vor der Auszahlung ist `offen` (‚nach der Auszahlung‘). **Lesart:** Die Frist rechnet ab dem Auszahlungstag. -/
+geprüft). Ein Antrag vor der Auszahlung ist `offen` (‚nach der Auszahlung‘). **Lesart:** Die Frist rechnet ab dem Auszahlungstag.
+@key 10008113/p16/abs3 -/
 def neubemessungRechtzeitig (k : Fristkalender) (auszahlung antrag : Datum) : Option Wertung :=
   if Datum.lt auszahlung ⟨2014, 1, 1⟩ then none
   else if Datum.lt antrag auszahlung then some .offen
@@ -154,14 +183,27 @@ def inFrist (k : Fristkalender) (f : Fenster) (antrag : Datum) : Wertung :=
     if Datum.lt antrag beginn then .offen
     else (Regel.avg33.ende k (Datum.toTag (rechnerischesEnde f))).rechtzeitig (Datum.toTag antrag)
 
-/-- § 18 Abs 6, 10, 12 und 14 OFG: ab wann die Leistung gewährt wird, wenn der Antrag am Tag `antrag` eingebracht ist und
+/-- § 18 Abs 6, 10, 12, 13 Satz 3 und 14 OFG (Abs 13 Satz 3 hat Frist und Stichtag wie Abs 12, Fenster `.abs12`): ab wann die Leistung gewährt wird, wenn der Antrag am Tag `antrag` eingebracht ist und
 die Voraussetzungen ab dem Monat `voraussetzungen` (Jahr × 12 + Monat) vorliegen. @key 10008113/p18/abs6
-@key 10008113/p18/abs10 @key 10008113/p18/abs12 @key 10008113/p18/abs14 -/
+@key 10008113/p18/abs10 @key 10008113/p18/abs12 @key 10008113/p18/abs14
+@key 10008113/p18/abs13/satz3 -/
 def leistungAbMonat (k : Fristkalender) (f : Fenster) (antrag : Datum) (voraussetzungen : Nat) : Rueckwirkung :=
   match inFrist k f antrag with
   | .ja => .ab (max voraussetzungen (fruehesterMonat f))
   | .nein => .keine
   | .offen => .offen
+
+/-- § 18 Abs 15 OFG: Monat (Jahr × 12 + Monat), ab dem die Opferrente nach der Änderung des KOVG durch BGBl. I Nr. 16/2008
+gebührt, wenn der Antrag vor dem Inkrafttreten (1. Jänner 2008) eingebracht und das Verfahren noch nicht rechtskräftig
+abgeschlossen war; `voraussetzungen`: Monat, ab dem die Voraussetzungen vorliegen. `none`: Abs 15 ist nicht anzuwenden.
+@key 10008113/p18/abs15 -/
+def opferrenteAbAnhaengig (antragVorher rechtskraeftig : Bool) (voraussetzungen : Nat) : Option Nat :=
+  if antragVorher && !rechtskraeftig then some (max voraussetzungen (fruehesterMonat .abs14)) else none
+
+theorem anhaengiges_verfahren :
+    opferrenteAbAnhaengig true false (2000 * 12 + 1) = some (2008 * 12 + 1) ∧
+    opferrenteAbAnhaengig true false (2008 * 12 + 5) = some (2008 * 12 + 5) ∧
+    opferrenteAbAnhaengig true true 0 = none ∧ opferrenteAbAnhaengig false false 0 = none := by decide
 
 /-- Kalender mit Neujahr 2009 als Feiertag. -/
 def kalender : Fristkalender := { freieTage := [Datum.toTag ⟨2009, 1, 1⟩] }

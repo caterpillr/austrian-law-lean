@@ -65,6 +65,22 @@ sind Eingaben. (2) „doppeltes Ausmaß“ zählt die Haftmonate zweimal, auch b
   Berechtigung hat) und die Vermerke auf dem Gewerbeschein.
 * § 9 Abs 2 (der besondere Freibetrag nur einmal) und dessen Höhe (EStG).
 
+## Stellen ohne Modell
+
+@nicht-modelliert 10008113/p5a/abs1: Verweis: die Ansprüche auf Pflegegeld richten sich nach dem BPGG
+@nicht-modelliert 10008113/p6/t1: Einleitung der Maßnahmen ohne eigene Rechtsfolge
+@nicht-modelliert 10008113/p6/z1/satz2: Die Rücksichtswürdigkeit gilt als gegeben; die Dispensregeln der Gewerbeordnung, für die sie zählt, sind nicht im Modell
+@nicht-modelliert 10008113/p6/z1/satz3: Lokalbedarfsprüfung nach einer früheren Fassung der Gewerbeordnung; ohne sie wäre ein Modell nur die Weitergabe einer Eingabe
+@nicht-modelliert 10008113/p6/z1/satz5: Dauerpflicht mit den Rechtsfolgen des § 15, der nicht in diesem Modul steht
+@nicht-modelliert 10008113/p6/z1/satz6: Vermerk auf der Amtsbescheinigung; keine Rechtsfolge für den Anspruch
+@nicht-modelliert 10008113/p6/z1/satz7: Wortlaut des Vermerks auf dem Gewerbeschein
+@nicht-modelliert 10008113/p6/z1/satz10: Verbot der bedingten Zurücklegung; die Zurücklegung von Gewerbeberechtigungen ist nicht im Modell
+@nicht-modelliert 10008113/p6/z2: Vorrang bei Vergaben ohne Rechenregel; Auswahlverfahren nicht im Modell
+@nicht-modelliert 10008113/p6/z3: Vorrang bei Dienstposten; Auswahlverfahren nicht im Modell
+@nicht-modelliert 10008113/p6/z4: Bevorzugte Vermittlung und Verweis auf das Behinderteneinstellungsgesetz, das hier nicht modelliert ist
+@nicht-modelliert 10008113/p6/z5/satz3: Anhörung der Kommission vor einer Ermessensleistung
+@nicht-modelliert 10008113/p7/abs2: Bevorzugung nach § 29 Tabakmonopolgesetz ohne Zahl
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -92,7 +108,8 @@ structure Pflegefall where
   deriving Repr
 
 /-- § 5a Abs 2 und 3 OFG: Anspruch auf die monatliche Leistung in Höhe eines Pflegegeldes am `stichtag`. `none`: nur das
-Kriterium des § 502 Abs 5 ASVG, vor dem 1. 1. 2026, oder `stichtag` vor dem 1. 3. 2002. @key 10008113/p5a/abs2 -/
+Kriterium des § 502 Abs 5 ASVG, vor dem 1. 1. 2026, oder `stichtag` vor dem 1. 3. 2002. @key 10008113/p5a/abs2
+@key 10008113/p5a/abs3 -/
 def pflegeleistung (stichtag : Datum) (f : Pflegefall) : Option Wertung :=
   let grund := f.bpggPerson && f.aufenthaltAusland && f.antrag
   if Datum.lt stichtag ⟨2002, 3, 1⟩ then none
@@ -117,7 +134,8 @@ theorem pflege_ohne_antrag_oder_inland :
     pflegeleistung ⟨2026, 5, 1⟩ { auswanderin with bpggVoraussetzungen := .offen } = some .offen := by decide
 
 /-- § 6 Z 1 OFG: Gewerbeschein auf Grund der Amtsbescheinigung oder des Opferausweises für eine Gesellschaft: gleiche
-Zeichnungs- und Vertretungsbefugnis und mindestens 50 % Gewinnbeteiligung (`gewinnProzent`). -/
+Zeichnungs- und Vertretungsbefugnis und mindestens 50 % Gewinnbeteiligung (`gewinnProzent`).
+@key 10008113/p6/z1/satz4 -/
 def gesellschaftZulaessig (gleicheVertretung : Bool) (gewinnProzent : Nat) : Bool :=
   gleicheVertretung && decide (50 ≤ gewinnProzent)
 
@@ -127,7 +145,10 @@ theorem gesellschaft_grenze :
 
 /-- § 6 Z 1 OFG: gewerbliche Begünstigung: nur einmal; nicht, wenn der Lebensunterhalt in anderer Weise ausreichend gesichert
 erscheint (`gesichert`) oder zwingende gesetzliche Bestimmungen oder das öffentliche Interesse die Nachsicht ausschließen
-(`ausgeschlossen`). `ausweis`: Amtsbescheinigung oder Opferausweis. -/
+(`ausgeschlossen`). `ausweis`: Amtsbescheinigung oder Opferausweis.
+@key 10008113/p6/z1/satz1
+@key 10008113/p6/z1/satz8
+@key 10008113/p6/z1/satz9 -/
 def gewerbeBeguenstigung (ausweis schonBeansprucht : Bool) (gesichert ausgeschlossen : Wertung) : Wertung :=
   if !ausweis || schonBeansprucht then .nein else Wertung.und gesichert.nicht ausgeschlossen.nicht
 
@@ -147,7 +168,9 @@ inductive Zweck where
 anrechenbar (RS0071009; sonst `none`, Z 6 ordnet dafür nichts an); `erfasst`: Haft aus den in Z 6 genannten Gründen in 1933 bis
 1938 oder 1938 bis 1945 (nicht NSDAP, nicht Heimatschutz Kammerhofer) durch Gericht oder Polizei; `unwuerdig`: die Haft
 geht auf Handlungen zurück, die den Betroffenen der Begünstigung unwürdig erscheinen lassen; `hoehere`: höhere Anrechnung wegen
-Dienstunfähigkeit oder Tod durch die Haft. `none`: Unwürdigkeit nicht entschieden. -/
+Dienstunfähigkeit oder Tod durch die Haft. `none`: Unwürdigkeit nicht entschieden.
+@key 10008113/p6/z6/satz1
+@key 10008113/p6/z6/satz2 -/
 def haftAnrechnung (zweck : Zweck) (anrechenbar erfasst : Bool) (unwuerdig : Wertung) (hoehere : Bool) (monate : Nat) :
     Option Nat :=
   if !anrechenbar then none
@@ -170,7 +193,8 @@ example : haftAnrechnung .vorrueckung true true .offen false 12 = none ∧
 
 /-- § 7 Abs 1 OFG: Zahl der an Bewerber mit Amtsbescheinigung zu vergebenden Geschäftsstellen: ein Viertel, höchstens die Zahl
 der zu berücksichtigenden Anbote geeigneter Bewerber. `none`, wenn die Zahl nicht durch vier teilbar ist und die Anbote über die
-ganze Zahl der Viertel hinausgehen (Rundung nicht geregelt). -/
+ganze Zahl der Viertel hinausgehen (Rundung nicht geregelt).
+@key 10008113/p7/abs1 -/
 def viertel (stellen anbote : Nat) : Option Nat :=
   if anbote ≤ stellen / 4 then some anbote
   else if stellen % 4 = 0 then some (stellen / 4)
