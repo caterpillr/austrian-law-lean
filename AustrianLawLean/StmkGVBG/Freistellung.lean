@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz Steiermark (GVBG 1962): Sonderurlaub, Karenzurlaub, Pflegefreistellung, Familienhospiz und Frühkarenzurlaub
@@ -331,16 +332,11 @@ def fruehkarenzAdoption (geburt uebernahme beginn : Datum) (tage : Nat) (haushal
   else some (!schonBeansprucht && haushalt && decide (tage = 28) && decide (beginn = uebernahme)
     && Datum.lt uebernahme (Datum.plusJahre geburt 2))
 
-/-- Der Tag, der zwei Monate vor `d` liegt (gleiche Monatszahl, sonst der letzte Tag des Zielmonats). -/
-def zweiMonateVor (d : Datum) : Datum :=
-  let m := d.jahr * 12 + (d.monat - 1) - 2
-  ⟨m / 12, m % 12 + 1, min d.tag (Datum.tageImMonat (m / 12) (m % 12 + 1))⟩
-
 /-- § 31a Abs 4: Ist die Bekanntgabe am `tag` für die Geburt mit voraussichtlichem Termin `termin` rechtzeitig? Bis zum
 vorangehenden Werktag vor dem rechnerischen Tag `ja`, nach dem rechnerischen Tag `nein`, dazwischen und bei fehlendem
 Monatstag `offen`. Kalenderrechnung ohne Geltungsbeginn; die Fassungen prüfen die aufrufenden Funktionen. -/
 def bekanntgabeRechtzeitig (k : Fristende.Fristkalender) (termin tag : Datum) : Wertung :=
-  let d := zweiMonateVor termin
+  let d := DatumZurueck.monateZurueck termin 2
   if Datum.lt d tag then .nein
   else if d.tag < termin.tag then .offen
   else if tag.toTag ≤ Fristende.vorangehenderWerktag k d.toTag then .ja
