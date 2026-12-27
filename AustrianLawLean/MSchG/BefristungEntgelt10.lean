@@ -360,6 +360,11 @@ inductive Entgelt where
   | ruhtDienstrecht
   deriving DecidableEq, Repr
 
+/-- § 22a: Ruht der Anspruch nach § 14 Abs 2? Nur bei Freistellung nach § 3 Abs 3 und einem Anspruch nach § 13d GehG
+    oder § 24b VBG; `beamtinOderVertragsbedienstete`: gehört die Dienstnehmerin zum Kreis des § 22a? -/
+def ruhtNach22a (beamtinOderVertragsbedienstete : Wertung) (freistellung3Abs3 anspruch13dOder24b : Bool) : Wertung :=
+  if freistellung3Abs3 && anspruch13dOder24b then beamtinOderVertragsbedienstete else .nein
+
 /-- Geltungsbeginn der Fassung des § 14. -/
 def fassungSeit : Datum := ⟨2024, 7, 5⟩
 
@@ -376,7 +381,7 @@ def entgeltAnspruch (tag : Datum) (anlass : Anlass) (folge : Folge) (sozialleist
     | .freistellung3Abs3, .aenderung => none
     | .freistellung3Abs3, .keineMoeglichkeit =>
       some (if sozialleistungBeziehbar then .ruhtSozialleistung
-        else if dienstrechtsAnspruch then .ruhtDienstrecht else .schnittVorVerbot)
+        else if ruhtNach22a .ja true dienstrechtsAnspruch = .ja then .ruhtDienstrecht else .schnittVorVerbot)
     | _, _ => some (if sozialleistungBeziehbar then .ruhtSozialleistung else .schnittVorAenderung)
 
 theorem mschg_entgelt_nur_aufgezaehlt :
