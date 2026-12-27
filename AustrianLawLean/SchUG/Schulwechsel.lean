@@ -122,6 +122,7 @@ inductive Nachweis8 where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 3 und 6: Ist die 8. Schulstufe erfolgreich abgeschlossen, sodass der Schüler in die erste Stufe einer mittleren oder höheren Schule kann?
+    * @key 10009600/p28/abs3/satz1
     * @key 10009600/p28/abs3/z1
     * @key 10009600/p28/abs3/z2
     * @key 10009600/p28/abs3/s1

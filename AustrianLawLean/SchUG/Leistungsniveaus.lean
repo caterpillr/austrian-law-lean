@@ -29,11 +29,14 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p31b/abs2/satz1: Welche Lehrer die Zuordnung vornehmen.
 * @nicht-modelliert 10009600/p31b/abs2/satz2: Zuordnung durch einen einzelnen Lehrer.
 * @nicht-modelliert 10009600/p31b/abs3/satz2: Prüfer und Beisitzer.
-* @nicht-modelliert 10009600/p31b/abs3/satz3: Prüfer, wenn nur ein Lehrer das Fach unterrichtet.
-* @nicht-modelliert 10009600/p31b/abs3/satz4: Wer die Prüfung beurteilt.
+* @nicht-modelliert 10009600/p31b/abs3/z1: Prüfer.
+* @nicht-modelliert 10009600/p31b/abs3/z2: Beisitzer.
+* @nicht-modelliert 10009600/p31b/abs3/s1/satz1: Prüfer, wenn nur ein Lehrer das Fach unterrichtet.
+* @nicht-modelliert 10009600/p31b/abs3/s1/satz2: Wer die Prüfung beurteilt.
 * @nicht-modelliert 10009600/p31b/abs6: Wer während des Jahres über den Wechsel entscheidet.
 * @nicht-modelliert 10009600/p31b/abs7/satz2: Bekanntgabe am folgenden Schultag.
-* @nicht-modelliert 10009600/p31c/satz1: Allgemeine Sonderschule: Förderung in einer anderen Schulstufe in Deutsch und Mathematik.
+* @nicht-modelliert 10009600/p31c/t1/satz1: Allgemeine Sonderschule: Förderung in einer anderen Schulstufe in Deutsch und Mathematik.
+* @nicht-modelliert 10009600/p31c/t1/satz4: Fundstelle im Gesetzestext.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,8 +83,8 @@ def anmeldungRechtzeitig (ganzjaehrigeBerufsschule : Bool) (bekanntgabe anmeldun
   (anmeldeschluss ganzjaehrigeBerufsschule bekanntgabe).rechtzeitig anmeldung.toTag
 
 /-- § 31b Abs 3 Satz 5 und 6: In welchem Niveau wird der Schüler unterrichtet, der sich zur Aufnahmsprüfung angemeldet hat? `ergebnis`: `none`, solange es noch keines gibt.
-    * @key 10009600/p31b/abs3/satz5
-    * @key 10009600/p31b/abs3/satz6 -/
+    * @key 10009600/p31b/abs3/s1/satz3
+    * @key 10009600/p31b/abs3/s1/satz4 -/
 def nachAnmeldung (zugeordnet : Niveau) (ergebnis : Option Bool) : Niveau :=
   match ergebnis with
   | none | some true => .hoeheres
@@ -122,8 +125,8 @@ inductive AndereStufe where
   deriving DecidableEq, Repr
 
 /-- § 31c Satz 2 und 3: Dürfen die Eltern ihr Kind in der Allgemeinen Sonderschule für Deutsch oder Mathematik in einer anderen Stufe anmelden? Die Schulkonferenz muss feststellen, dass es dort besser gefördert wird. In die niedrigere Stufe geht es nur, wenn sonst ein „Nicht genügend“ zu erwarten ist.
-    * @key 10009600/p31c/satz2
-    * @key 10009600/p31c/satz3 -/
+    * @key 10009600/p31c/t1/satz2
+    * @key 10009600/p31c/t1/satz3 -/
 def andereStufeErlaubt (s : AndereStufe) (bessereFoerderung fuenferZuErwarten : Wertung) : Wertung :=
   und bessereFoerderung (if s = .naechstniedrigere then fuenferZuErwarten else .ja)
 

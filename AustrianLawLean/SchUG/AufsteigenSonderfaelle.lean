@@ -32,11 +32,13 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10009600/p25/abs3/satz3: Wechsel der Schulstufe während des Jahres (§ 17 Abs 5) und Aufsteigen an Sonderschulen (§ 20 Abs 8).
+* @nicht-modelliert 10009600/p25/abs1: Aufsteigen im Regelfall; das rechnet `SchUG.Aufsteigen`.
+* @nicht-modelliert 10009600/p25/abs2: Aufsteigen mit einem „Nicht genügend“; das rechnet `SchUG.Aufsteigen`.
+* @nicht-modelliert 10009600/p25/abs3/satz4: Wechsel der Schulstufe während des Jahres (§ 17 Abs 5) und Aufsteigen an Sonderschulen (§ 20 Abs 8).
 * @nicht-modelliert 10009600/p25/abs5b: Lehrplan des Berufsvorbereitungsjahres im neunten Schuljahr, wenn das für Schüler mit Förderbedarf besser ist.
 * @nicht-modelliert 10009600/p25/abs6: Die Schulkonferenz entscheidet, ob der Schüler geeignet ist.
 * @nicht-modelliert 10009600/p25/abs7: Eine Prüfung über häuslichen Unterricht zählt wie ein Zeugnis.
-* @nicht-modelliert 10009600/p25/abs10/satz4: Mitteilung an die Eltern.
+* @nicht-modelliert 10009600/p25/abs10/z2/satz2: Mitteilung an die Eltern.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,7 +62,8 @@ inductive Anfangsstufe where
 
 /-- § 25 Abs 3: Steigt das Kind auf? Nach der ersten Stufe immer. Nach der zweiten mit zwei oder mehr „Nicht genügend“ nur, wenn die Schulkonferenz feststellt, dass es dem Unterricht folgen kann (`voraussetzungen`) und keine Überforderung zu befürchten ist. `deutschfoerderung`: Das Kind war in einer Deutschförderklasse oder in einem Deutschförderkurs; dann gelten Abs 5c und 5d.
     * @key 10009600/p25/abs3/satz1
-    * @key 10009600/p25/abs3/satz2 -/
+    * @key 10009600/p25/abs3/satz2
+    * @key 10009600/p25/abs3/satz3 -/
 def volksschulanfang (s : Anfangsstufe) (deutschfoerderung : Bool) (fuenfer : Nat) (voraussetzungen keineUeberforderung : Wertung) : Option Wertung :=
   if deutschfoerderung then none
   else match s with
@@ -72,8 +75,7 @@ def zaehltNichtFuerFuenfte : List String :=
   ["Musik", "Kunst und Gestaltung", "Technik und Design", "Ernährung und Haushalt", "Bewegung und Sport"]
 
 /-- § 25 Abs 4: Steigt der Schüler einer Sonderschule (Grundschule) auf? In die fünfte Stufe zählen Musik, Zeichnen, Werken, Haushalt und Sport nicht. Ein „Nicht genügend“ im selben Fach wie im Vorjahr schadet hier nicht.
-    * @key 10009600/p25/abs4/satz1
-    * @key 10009600/p25/abs4/satz2 -/
+    * @key 10009600/p25/abs4 -/
 def sonderschule (inDieFuenfte wiederholt : Bool) (z : Zeugnis) (konferenz : Bool) : Aufstieg :=
   let zaehlend := if inDieFuenfte then z.filter (fun g => !zaehltNichtFuerFuenfte.contains g.name) else z
   aufsteigen ⟨.grundschule, wiederholt, false⟩ (zaehlend.map fun g => { g with ngImVorjahr := false }) konferenz
@@ -105,7 +107,6 @@ inductive Deutschfoerderung where
 
 /-- § 25 Abs 5c und 5d: Kommt der Schüler nächstes Jahr in die nächste Schulstufe? Nach einem Deutschförderkurs mit lauter positiven Noten ja. Sonst entscheidet die Klassenkonferenz oder Schulkonferenz (`feststellung`). `z`: die Noten in der Schulbesuchsbestätigung.
     * @key 10009600/p25/abs5c/satz2
-    * @key 10009600/p25/abs5c/satz3
     * @key 10009600/p25/abs5d -/
 def nachDeutschfoerderung (d : Deutschfoerderung) (z : Zeugnis) (feststellung : Wertung) : Wertung :=
   if d = .kurs ∧ alleBeurteilt z = true ∧ anzahlNG z = 0 then .ja else feststellung
@@ -164,7 +165,7 @@ def Semesterfach.negative (f : Semesterfach) : Nat := f.negativImWinter.toNat + 
     * @key 10009600/p25/abs10/satz2
     * @key 10009600/p25/abs10/satz3
     * @key 10009600/p25/abs10/z1
-    * @key 10009600/p25/abs10/z2 -/
+    * @key 10009600/p25/abs10/z2/satz1 -/
 def semestriert (fs : List Semesterfach) (konferenz : Wertung) (schonEinmal : Bool) : Wertung :=
   let betroffen := fs.filter (fun f => decide (0 < f.negative))
   let zahl := (fs.map Semesterfach.negative).sum

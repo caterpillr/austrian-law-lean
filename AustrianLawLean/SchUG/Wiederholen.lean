@@ -32,11 +32,13 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p26a/abs1/s1: Einstufungsprüfung und Untersuchung im Zweifel.
 * @nicht-modelliert 10009600/p26a/abs2/s1: Einstufungsprüfung und Untersuchung im Zweifel.
 * @nicht-modelliert 10009600/p26a/abs3: Bekanntgabe der Entscheidung.
+* @nicht-modelliert 10009600/p27/abs1: Wiederholen, wer nicht aufsteigen darf; das rechnet `SchUG.Aufsteigen`.
 * @nicht-modelliert 10009600/p27/abs2/satz4: Der Schüler darf trotz Bewilligung aufsteigen; er war schon vorher dazu berechtigt.
 * @nicht-modelliert 10009600/p27/abs2/satz5: Zeugnis über die wiederholte Stufe.
 * @nicht-modelliert 10009600/p27/abs2/satz6: Für das Aufsteigen zählt das günstigere Zeugnis. Das ändert nichts, weil der Schüler schon berechtigt war.
 * @nicht-modelliert 10009600/p27/abs2/satz7: Der Lernbegleiter in der Klassenkonferenz.
 * @nicht-modelliert 10009600/p27/abs2/satz8: Antrag durch den Lernbegleiter.
+* @nicht-modelliert 10009600/p27/abs3: Kein Wiederholen über die Höchstdauer hinaus; das rechnet `SchUG.Aufsteigen`.
 * @nicht-modelliert 10009600/p27/abs4: Befreiung von Fächern, die schon Gegenstand einer Vorprüfung waren.
 
 Keine Rechtsauskunft. Siehe README.
@@ -108,9 +110,11 @@ inductive Nahtstelle where
   deriving DecidableEq, Repr
 
 /-- § 26a Abs 1 und 2: Ist der frühere Wechsel möglich? Der Schüler braucht ein Zeugnis mit ausgezeichnetem Erfolg. Die Klassenkonferenz muss erwarten, dass er mithält, und eine Überforderung darf nicht zu befürchten sein. Ohne Schulbesuch in Österreich entfällt im Fall des Abs 1 das Zeugnis.
+    * @key 10009600/p26a/abs1/satz1
     * @key 10009600/p26a/abs1/z1
     * @key 10009600/p26a/abs1/z2
     * @key 10009600/p26a/abs1/z3
+    * @key 10009600/p26a/abs2/satz1
     * @key 10009600/p26a/abs2/z1
     * @key 10009600/p26a/abs2/z2
     * @key 10009600/p26a/abs2/z3 -/
@@ -143,6 +147,7 @@ structure Freiwillig where
     * @key 10009600/p27/abs2/satz1
     * @key 10009600/p27/abs2/satz2
     * @key 10009600/p27/abs2/satz3
+    * @key 10009600/p27/abs2a/satz1
     * @key 10009600/p27/abs2a/z1
     * @key 10009600/p27/abs2a/z2
     * @key 10009600/p27/abs2a/z3 -/

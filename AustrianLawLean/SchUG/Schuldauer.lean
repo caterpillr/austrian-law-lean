@@ -33,6 +33,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p32/abs3a: Berufsschule nach dem Ende der Lehre, mit Zustimmung und Bewilligung.
 * @nicht-modelliert 10009600/p32/abs7: Welche früheren Schuljahre mitzählen; sie sind Eingabe.
 * @nicht-modelliert 10009600/p33/abs1: Ende mit dem Abschluss der letzten Schulstufe.
+* @nicht-modelliert 10009600/p33/abs2/satz1: Einleitung der Aufzählung.
 * @nicht-modelliert 10009600/p33/abs2/lita: Ende mit der schriftlichen Abmeldung.
 * @nicht-modelliert 10009600/p33/abs2/litb: Ende der Berufsschule mit der Lehre.
 * @nicht-modelliert 10009600/p33/abs2/litc: Unentschuldigtes Fernbleiben; das rechnet `SchUG.Fernbleiben`.
