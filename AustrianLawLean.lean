@@ -1964,6 +1964,7 @@ import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
+import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -5444,9 +5445,16 @@ import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBergfG.Anerkennung
+import AustrianLawLean.VbgBergfG.Ausflugsverkehr
 import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
+import AustrianLawLean.VbgBergfG.Fuehrerpflichten
+import AustrianLawLean.VbgBergfG.Geltungsbereich
+import AustrianLawLean.VbgBergfG.SchulBetrieb
 import AustrianLawLean.VbgBergfG.Schulen
+import AustrianLawLean.VbgBergfG.Strafen
+import AustrianLawLean.VbgBergfG.Verband
 import AustrianLawLean.VbgBergfG.Wanderfuehrer
 import AustrianLawLean.VbgBestG.Bestimmung
 import AustrianLawLean.VbgBestG.Fristen
