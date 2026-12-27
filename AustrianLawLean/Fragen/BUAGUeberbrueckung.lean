@@ -34,23 +34,24 @@ theorem frage_betrag : Ueberbrueckungsgeld.monatsbetragCent 1800 = 305100 := by 
 theorem frage_nebeneinkommen : Ueberbrueckungsgeld.ruht { Ueberbrueckungsgeld.beispielMonat with andereEinkuenfteCent := 55122 } = false := by decide
 
 /-- **Frage:** Ich nehme das Überbrückungsgeld nicht und arbeite weiter. Bekomme ich beim Pensionsantritt etwas dafür?
-    **Antwort:** Ja. Sie bekommen die Hälfte dessen, was Sie sonst bekommen hätten, Ihr Arbeitgeber 30 Prozent. Bei 3 051 Euro im Monat und zwölf Monaten sind das 18 306 Euro für Sie (§ 13m Abs 1 und 2 BUAG). Angenommen ist: Sie sind Jahrgang 1964, erfüllen die Voraussetzungen des Überbrückungsgeldes und haben keine geförderte Vereinbarung über eine verkürzte Arbeitszeit (§ 19 BUAG). -/
+    **Antwort:** Ja. Sie bekommen die Hälfte dessen, was Sie sonst bekommen hätten, Ihr Arbeitgeber 30 Prozent. Bei 3 051 Euro im Monat und zwölf Monaten sind das 18 306 Euro für Sie (§ 13m Abs 1 und 2 BUAG). Angenommen ist: Sie gehen am 1. Juli 2026 in Pension, sind Jahrgang 1964, erfüllen die Voraussetzungen des Überbrückungsgeldes und haben keine geförderte Vereinbarung über eine verkürzte Arbeitszeit (§ 19 BUAG). -/
 theorem frage_abgeltung :
-    UeberbrueckungsAbgeltung.abgeltungCent 1964 305100 12 0 .arbeitnehmer false = some 1830600 := by decide
+    UeberbrueckungsAbgeltung.abgeltungCent ⟨2026, 7, 1⟩ 1964 305100 12 0 .arbeitnehmer false = some 1830600 := by decide
 
 /-- **Frage:** Kann ich die Abgeltung noch ein Jahr nach meinem Pensionsantritt vom 1. Juli 2025 beantragen?
-    **Antwort:** Ja. Die Frist sind zwölf Monate, sie endet am 1. Juli 2026. Am 2. Juli 2026 ist es zu spät (§ 13n Abs 4 BUAG). -/
-theorem frage_abgeltungsfrist : UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 7, 1⟩ ⟨2026, 7, 1⟩ = some .ja ∧
-    UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 7, 1⟩ ⟨2026, 7, 2⟩ = some .nein := by decide +kernel
+    **Antwort:** Ja. Die Frist sind zwölf Monate, sie endet am 1. Juli 2026. Am 2. Juli 2026 ist es zu spät, außer Ihr Arbeitgeber hat für dieses Arbeitsverhältnis rechtzeitig beantragt: Dann muss die Kasse auch Ihnen Ihren Teil gewähren (§ 13n Abs 4 BUAG). -/
+theorem frage_abgeltungsfrist : UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 7, 1⟩ ⟨2026, 7, 1⟩ false = some .ja ∧
+    UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 7, 1⟩ ⟨2026, 7, 2⟩ false = some .nein ∧
+    UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 7, 1⟩ ⟨2026, 7, 2⟩ true = some .ja := by decide +kernel
 
 /-- **Frage:** Mein Arbeitsverhältnis endete Mitte Dezember 2025 und ich habe im Jahr 25 Anwartschaftswochen gesammelt. Bekomme ich die Winterfeiertage trotzdem voll abgegolten?
-    **Antwort:** Nein. Mit 20 bis 25 Wochen sind es 75 Prozent, und vom Feiertagsentgelt werden vorher 30 Prozent abgezogen (§ 13j Abs 1 Z 2 und 4 BUAG). Bei 18 Euro, 39 Wochenstunden und vier Tagen sind das 353,81 Euro. -/
+    **Antwort:** Nein. Mit 20 bis 25 Wochen sind es 75 Prozent, und vom Feiertagsentgelt werden vorher 30 Prozent abgezogen (§ 13j Abs 1 Z 2 und 4 BUAG). Bei 18 Euro, 39 Wochenstunden und vier Tagen sind das 353,81 Euro. Angenommen ist: Sie haben aus keinem anderen Arbeitsverhältnis Anspruch auf Feiertagsentgelt. -/
 theorem frage_winterfeiertage :
     Winterfeiertage.ersatzCent 1800 2340 { Winterfeiertage.beispielErsatzfall with anwartschaftswochen := 25 } = 35381 := by decide
 
 /-- **Frage:** Zahlt der Arbeitgeber auch im Jänner den Zuschlag für die Winterfeiertage?
     **Antwort:** Nein. Der Zuschlag fällt nur von April bis November an (§ 13k Abs 1 BUAG). -/
-theorem frage_zuschlag_jaenner : Zuschlaege.feiertagszuschlagCent ⟨2026, 1⟩ 1800 = some 0 := by decide
+theorem frage_zuschlag_jaenner : Zuschlaege.feiertagszuschlagCent ⟨2026, 1⟩ 1800 39 39 39 = some 0 := by decide
 
 /-- **Frage:** Wir haben fünf Arbeiter nicht bei der Bauarbeiterkasse gemeldet. Ist das eine einzige Verwaltungsübertretung?
     **Antwort:** Nein. Jeder Arbeitnehmer zählt gesondert, je 1 000 bis 10 000 Euro, im Wiederholungsfall 2 000 bis 20 000 Euro (§ 32 Abs 1 BUAG). Angenommen ist: Die Tat ist weder gerichtlich strafbar noch eine Übertretung nach dem Lohn- und Sozialdumping-Bekämpfungsgesetz. -/

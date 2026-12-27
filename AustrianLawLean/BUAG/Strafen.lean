@@ -13,7 +13,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Beträge und die Zählung je Arbeitnehmer in der modellierten Form gelten seit 1. Jänner 2017 (§ 40 Abs 32), davor `none`. Die 2026 erweiterte Z 2 des Abs 2 (Ablichtungen und weitere Unterlagen nach § 23a) ist nur auf Sachverhalte nach dem 1. September 2026 anzuwenden (§ 40 Abs 51); für frühere Tattage gibt `strafrahmen` bei `.weitereUnterlagen` `none`.
+Die Beträge und die Zählung je Arbeitnehmer in der modellierten Form gelten seit 1. Jänner 2017 (§ 40 Abs 32), davor `none`. Die 2026 erweiterte Z 2 des Abs 2 (Ablichtungen und weitere Unterlagen nach § 23a) ist nur auf Sachverhalte nach dem 1. September 2026 anzuwenden (§ 40 Abs 51); für frühere Tattage gibt `strafrahmen` bei `.weitereUnterlagen` `none`. Abs 4 nennt die §§ 26 bis 29 LSD-BG seit 1. April 2021; davor verwies er auf § 7b Abs 8 und § 7i AVRAG (`NOR40185933`), was das Modell nicht abbildet.
 
 ## Rechtsprechung
 
@@ -79,27 +79,21 @@ structure Rahmen where
   uebertretungen : Nat
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 1, 2 und 4: Der Rahmen für `tat` am Tattag `tag` mit `arbeitnehmer` betroffenen Arbeitnehmern. `none`, wenn die modellierte Fassung nicht gilt, oder `some ⟨0, 0, 0⟩`, wenn die Tat wegen einer gerichtlichen Strafbarkeit oder §§ 26 bis 29 LSD-BG nicht nach § 32 strafbar ist. -/
+/-- § 32 Abs 1, 2 und 4: Der Rahmen für `tat` am Tattag `tag` mit `arbeitnehmer` betroffenen Arbeitnehmern. `none`, wenn die modellierte Fassung nicht gilt (auch: `lsdbg` vor dem 1. April 2021, als Abs 4 noch auf §§ 7b Abs 8 und 7i AVRAG verwies), oder `some ⟨0, 0, 0⟩`, wenn die Tat wegen einer gerichtlichen Strafbarkeit oder §§ 26 bis 29 LSD-BG nicht nach § 32 strafbar ist. -/
 def strafrahmen (tag : Datum) (tat : Tat) (wiederholung gerichtlich lsdbg : Bool) (arbeitnehmer : Nat) : Option Rahmen :=
   if tag.jahr < 2017 then none
   else if tat = .weitereUnterlagen ∧ AustrianLawLean.Grundlagen.Datum.le tag ⟨2026, 9, 1⟩ then none
+  else if lsdbg && AustrianLawLean.Grundlagen.Datum.lt tag ⟨2021, 4, 1⟩ then none
   else if gerichtlich || lsdbg then some ⟨0, 0, 0⟩
   else some ⟨if wiederholung then 2000 else 1000, if wiederholung then 20000 else 10000, if jeArbeitnehmer tat then arbeitnehmer else 1⟩
 
 /-- § 32 Abs 1: Im Wiederholungsfall sind Mindest- und Höchststrafe doppelt so hoch. -/
 theorem wiederholung_doppelt (tag : Datum) (t : Tat) (g l : Bool) (n : Nat) (a b : Rahmen)
     (ha : strafrahmen tag t false g l n = some a) (hb : strafrahmen tag t true g l n = some b) : b.min = 2 * a.min ∧ b.max = 2 * a.max := by
-  by_cases h1 : tag.jahr < 2017
-  · simp [strafrahmen, h1] at ha
-  · by_cases h2 : t = .weitereUnterlagen ∧ AustrianLawLean.Grundlagen.Datum.le tag ⟨2026, 9, 1⟩
-    · simp [strafrahmen, h1, h2] at ha
-    · by_cases h3 : (g || l) = true
-      · simp only [strafrahmen, h1, h2, h3, ite_false, ite_true, Option.some.injEq] at ha hb
-        rw [← ha, ← hb]
-        exact ⟨rfl, rfl⟩
-      · simp only [strafrahmen, h1, h2, h3, ite_false, ite_true, Option.some.injEq, Bool.false_eq_true] at ha hb
-        rw [← ha, ← hb]
-        exact ⟨rfl, rfl⟩
+  unfold strafrahmen at ha hb
+  repeat' split at ha
+  all_goals simp_all
+  all_goals (subst_vars; simp)
 
 /-- § 32 Abs 1 Satz 2: Bei Meldepflichten und Lohnaufzeichnungen wird je Arbeitnehmer bestraft. -/
 theorem je_arbeitnehmer (n : Nat) : (strafrahmen ⟨2026, 10, 1⟩ .meldung22 false false false n).map (·.uebertretungen) = some n := by

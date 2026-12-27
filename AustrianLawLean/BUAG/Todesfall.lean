@@ -103,9 +103,9 @@ inductive Zuordnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 3c: Wer bekommt den Anspruch, wenn der Antrag am Tag `eingang` einlangt (`none`: keiner gestellt)? Ohne Antrag in der Frist fällt er in die Verlassenschaft. -/
-def zuordnung (todestag : Datum) (eingang : Option Datum) (k : Fristkalender := argKalender) : Option Zuordnung :=
-  if AustrianLawLean.Grundlagen.Datum.lt todestag fassungAb then none
+/-- § 3c: Wer bekommt den Anspruch, wenn der Antrag am Tag `eingang` einlangt (`none`: keiner gestellt)? Ohne Antrag in der Frist fällt er in die Verlassenschaft. `none` auch, wenn es weder Ehegatten noch Partner noch Kinder gibt (`angehoerigeVorhanden`): dazu sagt der Text nichts. -/
+def zuordnung (todestag : Datum) (angehoerigeVorhanden : Bool) (eingang : Option Datum) (k : Fristkalender := argKalender) : Option Zuordnung :=
+  if AustrianLawLean.Grundlagen.Datum.lt todestag fassungAb || !angehoerigeVorhanden then none
   else match eingang with
     | none => some .verlassenschaft
     | some e => (antragRechtzeitig todestag e k).map fun
@@ -116,8 +116,8 @@ def zuordnung (todestag : Datum) (eingang : Option Datum) (k : Fristkalender := 
 /-- Beispiele (Grenzen auf beiden Seiten): Ein Ehegatte und zwei Kinder: je ein Drittel; zwei „Ehegatten“ zählen als einer; ohne Angehörige keine Antwort; vor April 2021 keine Antwort. Tod am 12. Mai 2026: Antrag bis 12. August 2026, am 13. ist er zu spät. -/
 theorem beispiel_todesfall :
     anteilNenner ⟨2026, 5, 12⟩ 1 2 = some 3 ∧ anteilNenner ⟨2026, 5, 12⟩ 2 0 = some 1 ∧ anteilNenner ⟨2026, 5, 12⟩ 0 0 = none ∧ anteilNenner ⟨2021, 3, 31⟩ 1 0 = none ∧
-    zuordnung ⟨2026, 5, 12⟩ (some ⟨2026, 8, 12⟩) = some .angehoerige ∧ zuordnung ⟨2026, 5, 12⟩ (some ⟨2026, 8, 13⟩) = some .verlassenschaft ∧
-    zuordnung ⟨2026, 5, 12⟩ none = some .verlassenschaft ∧ zuordnung ⟨2021, 3, 31⟩ none = none ∧
+    zuordnung ⟨2026, 5, 12⟩ true (some ⟨2026, 8, 12⟩) = some .angehoerige ∧ zuordnung ⟨2026, 5, 12⟩ true (some ⟨2026, 8, 13⟩) = some .verlassenschaft ∧
+    zuordnung ⟨2026, 5, 12⟩ true none = some .verlassenschaft ∧ zuordnung ⟨2021, 3, 31⟩ true none = none ∧ zuordnung ⟨2026, 5, 12⟩ false (some ⟨2026, 8, 12⟩) = none ∧
     geht .winterfeiertage true = true ∧ geht .winterfeiertage false = false ∧ geht .ueberbrueckungsgeld false = true := by
   decide +kernel
 
