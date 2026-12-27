@@ -78,6 +78,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Befristeter Führerschein läuft ab</b>
     <span>Darf ich weiterfahren, solange der neue noch nicht da ist? Entscheidungsbaum zum § 8 des Führerscheingesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/fsg-ausland.html">
+    <b>Ausländischer Führerschein</b>
+    <span>Darf ich damit in Österreich fahren? Entscheidungsbaum zum § 23 des Führerscheingesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/dienstplan.html">
     <b>Mein Dienstplan wurde geändert</b>
     <span>Muss ich das hinnehmen? Entscheidungsbaum zu den §§ 19b und 19c des Arbeitszeitgesetzes.</span>
