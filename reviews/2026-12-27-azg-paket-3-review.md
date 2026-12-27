@@ -205,3 +205,7 @@ Ohne Gate und ohne Vollbau. Gebaut mit `--wfail`: die geänderten Module und ihr
 einzelne Wochen ab 1. Jänner 2018); sie töten vier. Die übrigen acht ändern das Ergebnis nicht: vertauschte Argumente einer symmetrischen
 Funktion (2), ein unerreichbarer Grenztag (1), Startwerte eines Höchstwerts ohne Wirkung (3), `kvKannAbweichen` und `auswaertig` sind
 dieselbe Funktion (2). Die Funktionen der Fragen wurden nicht mutiert.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `4b329b499`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
