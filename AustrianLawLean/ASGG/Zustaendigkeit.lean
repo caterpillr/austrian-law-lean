@@ -31,8 +31,6 @@ Die Gerichtsstände in Arbeitsrechtssachen (§ 4 ASGG) stehen in `DHG.Arbeitsger
 
 * @nicht-modelliert p2/abs1: Berufung der ordentlichen Gerichte und Verweis auf die Vorschriften für bürgerliche Rechtssachen, keine eigene Rechenregel.
 * @nicht-modelliert p2/abs4: Anwendung der Vorschriften für die Landesgerichte auf das Arbeits- und Sozialgericht Wien.
-* @nicht-modelliert p7/abs2: Gerichte für Versicherte ohne Wohnsitz und gewöhnlichen Aufenthalt im Inland.
-* @nicht-modelliert p7/abs3: Wechsel des Wohnsitzes während des Verfahrens.
 * @nicht-modelliert p39/abs1: beschleunigtes Verfahren, Verfahrensvorschrift.
 * @nicht-modelliert p39/abs2: Sonderregeln für unvertretene Parteien.
 * @nicht-modelliert p39/abs3: kein Vertretungszwang in erster Instanz; nur zitiert, keine Rechenregel.
@@ -40,7 +38,7 @@ Die Gerichtsstände in Arbeitsrechtssachen (§ 4 ASGG) stehen in `DHG.Arbeitsger
 * @nicht-modelliert p39/abs5: Verfahrenshilfe.
 * @nicht-modelliert p39/abs6: Ausfertigung von Befund und Gutachten.
 * @nicht-modelliert p39/abs7: Zustellung an gesetzliche Interessenvertretungen.
-Von § 7 Abs 4 nicht modelliert: die Entscheidung eines ausländischen Insolvenzgerichts (dann Arbeits- und Sozialgericht Wien); `sozialZustaendig` gibt dafür `none`, wie für Versicherte ohne Wohnsitz im Inland (Abs 2).
+Versicherte ohne Wohnsitz im Inland (§ 7 Abs 2), der Umzug während des Verfahrens (Abs 3) und die Entscheidung eines ausländischen Insolvenzgerichts (Abs 4 Satz 2) stehen in `ASGG.Wohnsitzausland7`; `sozialZustaendig` gibt dafür weiterhin `none`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
