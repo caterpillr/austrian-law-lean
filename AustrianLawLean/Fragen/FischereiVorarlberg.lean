@@ -15,64 +15,67 @@ namespace AustrianLawLean.Fragen.FischereiVorarlberg
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.VbgFischG
 
-/-- **Frage:** Der Weg zum Bach führt nur über eine eingezäunte Wiese. Sie haben eine Erlaubnis zum Fischen. Dürfen Sie einfach
-darüber gehen? **Antwort:** Nein. Ein eingefriedetes Grundstück darf erst nach Verständigung des Eigentümers betreten werden (§ 23
-Abs 3); mit Verständigung ja, wenn es keinen
-jedermann zugänglichen Weg oder nur einen unzumutbar langen Umweg gibt, und nur schonend und im notwendigen Ausmaß. Verweigert der
-Eigentümer, entscheidet die Behörde (§ 23 Abs 4). -/
+/-- **Frage:** In Vorarlberg führt der Weg zum Bach nur über eine eingezäunte Wiese. Sie haben eine Erlaubnis zum Fischen. Dürfen Sie
+einfach darüber gehen?
+**Antwort:** Nein. Ein eingefriedetes Grundstück darf erst nach Verständigung des Eigentümers betreten werden (§ 23 Abs 3); mit
+Verständigung ja, wenn es keinen jedermann zugänglichen Weg oder nur einen unzumutbar langen Umweg gibt, und nur schonend und im
+notwendigen Ausmaß. Verweigert der Eigentümer, entscheidet die Behörde (§ 23 Abs 4). -/
 theorem frage_eingezaeunte_wiese :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten { Erlaubnis.musterLage with eingefriedet := true } = some nein ∧
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten
       { Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some ja := by decide
 
-/-- **Frage:** Darf man dort auch mit dem Auto über das fremde Feld zum Wasser fahren? **Antwort:** § 23 gibt
-Fischfangberechtigten kein Recht dazu, nur das Betreten; das Befahren erlaubt er nur dem Bewirtschafter. Ein anderes Recht, etwa eine Zustimmung,
-ist nicht geprüft. -/
+/-- **Frage:** Darf man in Vorarlberg zum Fischen auch mit dem Auto über das fremde Feld zum Wasser fahren?
+**Antwort:** Nein, nicht nach dem Fischereigesetz: Es gibt Fischfangberechtigten nur das Betreten, das Befahren nur dem Bewirtschafter
+des Reviers (§ 23 Abs 1 und 2). Ein anderes Recht, etwa die Zustimmung des Eigentümers, ist nicht geprüft. -/
 theorem frage_mit_dem_auto :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .befahren Erlaubnis.musterLage = none ∧
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .bewirtschafter .befahren Erlaubnis.musterLage = some ja := by decide
 
-/-- **Frage:** Sie haben eine Jahreserlaubnis ohne Lichtbild. Reicht sie allein beim Kontrollieren? **Antwort:** Nein. Dazu kommen ein
-amtlicher Lichtbildausweis und der Fischerausweis (§ 12 Abs 5). -/
+/-- **Frage:** Sie haben in Vorarlberg eine Jahreserlaubnis ohne Lichtbild. Reicht sie allein beim Kontrollieren?
+**Antwort:** Nein. Dazu kommen ein amtlicher Lichtbildausweis und der Fischerausweis (§ 12 Abs 5). -/
 theorem frage_nur_die_erlaubnis :
     Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .lichtbildausweis false false 365 = some ja ∧
     Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false 365 = some ja ∧
     Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false 7 = some nein := by decide
 
-/-- **Frage:** Darf im Forellenbach Regenbogenforelle eingesetzt werden, wenn die Bachforelle dort heimisch ist und der Bewirtschafter
-eine Bewilligung hat? **Antwort:** Nein. § 16 Abs 3 verbietet das ohne Ausnahme. -/
+/-- **Frage:** Darf in Vorarlberg die Regenbogenforelle in einen Bach eingesetzt werden, in dem die Bachforelle ihren natürlichen Lebensraum
+hat, wenn der Bewirtschafter eine Bewilligung hat?
+**Antwort:** Nein. § 16 Abs 3 verbietet das ohne Ausnahme. -/
 theorem frage_regenbogenforelle : Bewirtschaftung.darfAussetzen ⟨2026, 6, 1⟩ Bewirtschaftung.mitBewilligung = some nein := by decide
 
-/-- **Frage:** Der Bewirtschafter lässt in einem Gewässer gar nicht fischen. Bewirtschaftet er es trotzdem nachhaltig? **Antwort:**
-Ja, soweit keine besonderen Verhältnisse Maßnahmen erfordern (§ 17 Abs 1); erfordern sie welche, nein, solange auch der Bestand nicht
-passt. -/
+/-- **Frage:** Der Bewirtschafter lässt in einem Vorarlberger Gewässer gar nicht fischen. Bewirtschaftet er es trotzdem nachhaltig?
+**Antwort:** Ja, soweit keine besonderen Verhältnisse Maßnahmen erfordern (§ 17 Abs 1); erfordern sie welche, nein, solange auch der
+Bestand nicht passt. -/
 theorem frage_gar_nicht_fischen :
     Bewirtschaftung.nachhaltig nein ja nein = ja ∧ Bewirtschaftung.nachhaltig nein ja ja = nein := by decide
 
-/-- **Frage:** Ein Fischereiaufseher will Ihren Rucksack und Ihr Auto durchsuchen. Darf er auch Sie selbst abtasten? **Antwort:**
-Nein. § 22 Abs 3 lit c nennt mitgeführte Geräte, Behältnisse und Transportmittel, nicht die Person; das Auto und den Rucksack darf er
-bei einer angehaltenen Person durchsuchen. -/
+/-- **Frage:** Ein Vorarlberger Fischereiaufseher will Ihren Rucksack und Ihr Auto durchsuchen. Darf er auch Sie selbst abtasten?
+**Antwort:** Nein. § 22 Abs 3 lit c nennt mitgeführte Geräte, Behältnisse und Transportmittel, nicht die Person; das Auto und den
+Rucksack darf er bei einer angehaltenen Person durchsuchen. -/
 theorem frage_aufseher_durchsuchung :
     Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .koerper true = some nein ∧
     Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .behaeltnis true = some ja ∧
     Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .transportmittel true = some ja := by decide
 
-/-- **Frage:** Ihr Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen? **Antwort:** Nein, wenn er nicht entzogen wurde, kein
-abgelaufener Jugendausweis ist und Sie die Eignung damals nach dem früheren § 13 Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
+/-- **Frage:** Ihr Vorarlberger Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen?
+**Antwort:** Nein, wenn er nicht entzogen wurde, kein abgelaufener Jugendausweis ist und Sie die Eignung damals nach dem früheren § 13
+Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
 theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true false false = some true := by decide
 
-/-- **Frage:** Eine Behörde lässt eine geschützte Fischart mit Bescheid fangen und stellt den Bescheid am 1. Juni 2026 ins Internet.
-Die Art ist nach der FFH-Richtlinie
-geschützt. Kann eine anerkannte Umweltorganisation noch am 13. Juli Beschwerde erheben? **Antwort:** Ja. Der Bescheid gilt zwei Wochen nach Beginn der
-Veröffentlichung als zugestellt, von da läuft die vierwöchige Frist bis 13. Juli (§ 29b Abs 2, § 7 Abs 4 VwGVG). -/
+/-- **Frage:** Eine Vorarlberger Behörde lässt eine geschützte Fischart mit Bescheid fangen und stellt den Bescheid am 1. Juni 2026 ins
+Internet. Die Art ist nach der FFH-Richtlinie geschützt. Kann eine anerkannte Umweltorganisation noch am 13. Juli Beschwerde erheben?
+**Antwort:** Ja. Der Bescheid gilt zwei Wochen nach Beginn der Veröffentlichung als zugestellt, von da läuft die vierwöchige Frist bis
+13. Juli (§ 29b Abs 2, § 7 Abs 4 VwGVG). -/
 theorem frage_beschwerde_umweltorganisation :
     Verfahren.beschwerdeberechtigt ⟨2026, 6, 1⟩ true (.ausnahme15 true) = some true ∧
     Verfahren.beschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 6, 1⟩ =
       some (AustrianLawLean.Grundlagen.Datum.toTag ⟨2026, 7, 13⟩) := by decide +kernel
 
-/-- **Frage:** Der Verpächter will das Revier neu abgrenzen lassen, der Pachtvertrag läuft bis 31. März 2030 und der Pächter stimmt nicht
-zu. Kann die Änderung schon 2027 wirken? **Antwort:** Nein. Sie darf erst nach Ende des Pachtverhältnisses wirksam werden (§ 7 Abs 4);
-ab 1. April 2030 steht § 7 Abs 4 nicht mehr entgegen. -/
+/-- **Frage:** Der Verpächter will ein Vorarlberger Fischereirevier neu abgrenzen lassen, der Pachtvertrag läuft bis 31. März 2030 und der
+Pächter stimmt nicht zu. Kann die Änderung schon 2027 wirken?
+**Antwort:** Nein. Sie darf erst nach Ende des Pachtverhältnisses wirksam werden (§ 7 Abs 4); ab 1. April 2030 steht § 7 Abs 4 nicht
+mehr entgegen. -/
 theorem frage_revieraenderung_bei_pacht :
     Bewirtschaftung.aenderungWirksamAm ⟨2027, 1, 1⟩ [⟨2030, 3, 31⟩] = some nein ∧
     Bewirtschaftung.aenderungWirksamAm ⟨2030, 4, 1⟩ [⟨2030, 3, 31⟩] = some ja := by decide

@@ -16,61 +16,61 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.MTDG
 
 /-- **Frage:** Ihre Zahnärztin ordnet Ergotherapie an. Darf der Ergotherapeut danach behandeln?
-**Antwort:** Nein. Die Ergotherapie braucht eine ärztliche Anordnung; die zahnärztliche nennt das Gesetz dort nicht (Lesart). Das gilt
-außerhalb der Prävention; von Verordnungen nach § 12 abgesehen. -/
+**Antwort:** Nein. Die Ergotherapie braucht eine ärztliche Anordnung; die zahnärztliche nennt das Gesetz dort nicht (§ 11 Abs 1,
+Lesart). Das gilt außerhalb der Prävention; von Verordnungen nach § 12 abgesehen. -/
 theorem frage_zahnarzt_ergotherapie :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein := by decide +kernel
 
 /-- **Frage:** Dieselbe Zahnärztin ordnet Physiotherapie an (nicht bloß eine allgemeine Überweisung). Darf die Physiotherapeutin behandeln?
-**Antwort:** Ja, was die Anordnung betrifft: Für die Physiotherapie genügt auch die zahnärztliche Anordnung. -/
+**Antwort:** Ja, was die Anordnung betrifft: Für die Physiotherapie genügt auch die zahnärztliche Anordnung (§ 20 Abs 1). -/
 theorem frage_zahnarzt_physiotherapie :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.zahnarzt, false⟩) = some .ja := by decide +kernel
 
 /-- **Frage:** Sie bekommen nur eine allgemeine Überweisung „Physiotherapie“ vom Arzt. Reicht das?
-**Antwort:** Offen. Das Gesetz verlangt eine ärztliche Anordnung und sagt nicht, wie genau sie sein muss. Zum früheren Gesetz hat der
-Oberste Gerichtshof gesagt, eine bloß allgemeine Überweisung sei keine Anordnung. -/
+**Antwort:** Offen. Das Gesetz verlangt eine ärztliche oder zahnärztliche Anordnung (§ 20 Abs 1) und sagt nicht, wie genau sie sein
+muss. Zum früheren Gesetz hat der Oberste Gerichtshof gesagt, eine bloß allgemeine Überweisung sei keine Anordnung (RS0106558). -/
 theorem frage_ueberweisung :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.arzt, true⟩) = some .offen := by decide +kernel
 
 /-- **Frage:** Eine Physiotherapeutin bietet einen Rückenkurs zur Vorbeugung an, ohne dass ein Arzt ihn angeordnet hat. Darf sie das?
-**Antwort:** Ja, was die Anordnung betrifft: In Gesundheitsförderung und Prävention braucht sie keine. -/
+**Antwort:** Ja, was die Anordnung betrifft: In Gesundheitsförderung, Primär- und Sekundärprävention braucht sie keine (§ 20 Abs 2). -/
 theorem frage_praevention :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie true none = some .ja := by decide +kernel
 
 /-- **Frage:** Darf ein Radiologietechnologe zur Vorsorge ohne ärztliche oder zahnärztliche Anordnung röntgen?
-**Antwort:** Nein, nach diesem Gesetz: Für die Radiologietechnologie gibt es die Ausnahme für die Prävention nicht. Andere Vorschriften,
-etwa zum Strahlenschutz, sind hier nicht geprüft. -/
+**Antwort:** Nein, nach diesem Gesetz: Für die Radiologietechnologie gibt es die Ausnahme für die Prävention nicht (§ 23 Abs 1). Andere
+Vorschriften, etwa zum Strahlenschutz, sind hier nicht geprüft. -/
 theorem frage_roentgen :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .radiologietechnologie true none = some .nein := by decide +kernel
 
 /-- **Frage:** Darf eine Diätologin heute ein Medikament verordnen?
-**Antwort:** Offen. Das hängt davon ab, ob eine Verordnung der Gesundheitsministerin oder des Gesundheitsministers dieses Mittel
-erlaubt; ob es eine solche Verordnung gibt, wurde nicht geprüft. -/
+**Antwort:** Offen. Das hängt davon ab, ob eine Verordnung der Gesundheitsministerin oder des Gesundheitsministers dieses Mittel erlaubt
+(§ 7 Abs 2 Z 4, § 9); ob es eine solche Verordnung gibt, wurde nicht geprüft. -/
 theorem frage_verordnen :
     Anordnung.verordnenOhneAnordnung ⟨2026, 12, 28⟩ = some .offen := by decide +kernel
 
 /-- **Frage:** Durfte sie das schon im Juli 2025?
-**Antwort:** Nein, nach diesem Gesetz: Die Befugnis zu verordnen gilt erst seit 1. September 2025. -/
+**Antwort:** Nein, nach diesem Gesetz: Die Befugnis zu verordnen gilt erst seit 1. September 2025 (§ 60 Abs 2). -/
 theorem frage_verordnen_frueher :
     Anordnung.verordnenOhneAnordnung ⟨2025, 7, 1⟩ .ja = some .nein := by decide +kernel
 
 /-- **Frage:** Ein Patient bricht im Behandlungsraum zusammen, kein Arzt ist da. Darf die Logopädin mit einem halbautomatischen
 Defibrillator helfen?
-**Antwort:** Ja. Das gehört zur Notfallkompetenz; die Verständigung eines Arztes muss sie sofort veranlassen. -/
+**Antwort:** Ja. Das gehört zur Notfallkompetenz (§ 26); die Verständigung eines Arztes muss sie sofort veranlassen. -/
 theorem frage_defibrillator :
     Notfall.sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true (.defibrillation true) false = some .ja ∧
     Notfall.verstaendigungZuVeranlassen ⟨2026, 12, 28⟩ true = some .ja := by decide +kernel
 
 /-- **Frage:** Darf jemand ohne Ausbildung als Physiotherapeut Tiere physiotherapeutisch behandeln, ohne gegen den Vorbehalt des
 MTD-Gesetzes zu verstoßen?
-**Antwort:** Ja, was diesen Vorbehalt betrifft: Er gilt nur für die Humanmedizin. Andere Gesetze, etwa zur Tiermedizin, sind nicht
-geprüft. -/
+**Antwort:** Ja, was diesen Vorbehalt betrifft: Er gilt nur für die Humanmedizin (§ 2 Abs 2). Andere Gesetze, etwa zur Tiermedizin, sind
+nicht geprüft. -/
 theorem frage_tiere : Vorbehalt.vorbehalten ⟨2026, 12, 28⟩ false none = some false := by decide +kernel
 
 /-- **Frage:** Darf eine Ergotherapeutin für ihre Klientin eine Schiene selbst herstellen?
-**Antwort:** Ja, was den Kompetenzbereich betrifft: Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört dazu, wenn sie im Rahmen des ergotherapeutischen Prozesses
-seine Ziele erreichen soll. Die
-Behandlung selbst braucht außerhalb der Prävention eine ärztliche Anordnung. -/
+**Antwort:** Ja, was den Kompetenzbereich betrifft: Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört dazu, wenn
+sie im Rahmen des ergotherapeutischen Prozesses dessen Ziele erreichen soll (§ 10 Abs 2 Z 5). Die Behandlung selbst braucht außerhalb
+der Prävention eine ärztliche Anordnung (§ 11 Abs 1). -/
 theorem frage_schiene :
     Kompetenzen.imKompetenzbereich ⟨2026, 12, 28⟩ .ergotherapie (.hilfsmittelHerstellen true true) = some .ja := by decide +kernel
 

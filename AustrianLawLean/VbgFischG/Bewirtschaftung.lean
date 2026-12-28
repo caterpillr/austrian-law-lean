@@ -218,7 +218,8 @@ def bewilligungErteilbar (stichtag : Datum) (ungefaehrdet zieleGewahrt : Wertung
 example : bewilligungErteilbar ⟨2026, 3, 1⟩ ja ja = some ja ∧ bewilligungErteilbar ⟨2026, 3, 1⟩ nein ja = some nein ∧
     bewilligungErteilbar ⟨2019, 9, 4⟩ ja nein = some nein ∧ bewilligungErteilbar ⟨2019, 9, 3⟩ ja ja = none := by decide
 
-/-- § 16: Dürfen die Fische ausgesetzt werden? Alle Schranken des Abs 1 bis 3 zugleich.
+/-- § 16: Dürfen die Fische ausgesetzt werden? Alle Schranken des Abs 1 bis 3 zugleich. `ja` heißt nur, dass § 16 nicht entgegensteht
+(„dürfen nur“); Bewilligungen nach anderen Gesetzen sind nicht geprüft.
 
 @key 20000571/p16/abs1
 @key 20000571/p16/abs2
