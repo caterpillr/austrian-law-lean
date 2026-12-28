@@ -199,7 +199,7 @@ theorem lkw_bus_bremsen :
 theorem anhaenger_bremsart :
     bremsartReicht ⟨3500, false, false⟩ 2000 3500 .auflaufbremse = true ∧ bremsartReicht ⟨3501, false, false⟩ 2000 3500 .auflaufbremse = false ∧ bremsartReicht ⟨3500, false, true⟩ 2000 3500 .auflaufbremse = false ∧ bremsartReicht ⟨9000, true, false⟩ 5000 9000 .auflaufbremse = true ∧
     bremsartReicht ⟨8000, true, false⟩ 5000 8000 .unabhaengig = true ∧ bremsartReicht ⟨8001, true, false⟩ 5000 8000 .unabhaengig = false ∧ bremsartReicht ⟨3000, false, false⟩ 5000 3000 .unabhaengig = false ∧
-    bremsartReicht ⟨750, false, false⟩ 1426 750 .keine = true ∧ bremsartReicht ⟨750, false, false⟩ 1425 750 .keine = false ∧ bremsartReicht ⟨751, false, false⟩ 3000 700 .keine = false ∧ bremsartReicht ⟨1500, true, false⟩ 1500 1500 .keine = true ∧ bremsartReicht ⟨1500, false, false⟩ 1500 1500 .keine = false ∧ bremsartReicht ⟨9000, false, true⟩ 7000 9000 .mitBetriebsbremse = true ∧
+    bremsartReicht ⟨750, false, false⟩ 1426 750 .keine = true ∧ bremsartReicht ⟨750, false, false⟩ 1425 750 .keine = false ∧ bremsartReicht ⟨750, false, false⟩ 1400 700 .keine = true ∧ bremsartReicht ⟨751, false, false⟩ 3000 700 .keine = false ∧ bremsartReicht ⟨1500, true, false⟩ 1500 1500 .keine = true ∧ bremsartReicht ⟨1500, false, false⟩ 1500 1500 .keine = false ∧ bremsartReicht ⟨9000, false, true⟩ 7000 9000 .mitBetriebsbremse = true ∧
     anhaengerAlleRaeder 5000 false false = false ∧ anhaengerAlleRaeder 5001 false false = true ∧ anhaengerAlleRaeder 1000 true false = true ∧ anhaengerAlleRaeder 700 true true = false := by decide
 
 /-- **Anhänger reißt ab:** Über 1.500 kg muss er von selbst bremsen. Darunter genügt ein Sicherungsseil, wenn er eine Achse hat oder zwei eng beieinander. -/

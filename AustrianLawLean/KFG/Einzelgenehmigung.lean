@@ -225,7 +225,7 @@ theorem genehmigung_bleibt :
 theorem gewicht_auf_antrag :
     gewichtAufAntrag .uebliches 4000 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4375 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4376 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4500 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4000 18000 4001 = .nein ∧ gewichtAufAntrag .uebliches 20000 18000 18001 = .nein ∧
     gewichtAufAntrag .schulfahrzeug 10000 18000 6000 = .ja ∧ gewichtAufAntrag .schulfahrzeug 10000 18000 5999 = .nein ∧ gewichtAufAntrag .schausteller 10000 18000 3000 = .ja ∧ gewichtAufAntrag .schausteller 10000 18000 2999 = .nein ∧
-    gewichtAufAntrag .anhaenger 3500 18000 2800 = .ja ∧ gewichtAufAntrag .anhaenger 3500 18000 2100 = .offen ∧ gewichtAufAntrag .anhaenger 3500 18000 2099 = .nein ∧ gewichtAufAntrag .anhaenger 3510 18000 2200 = .nein ∧ gewichtAufAntrag .uebliches 3500 18000 2100 = .nein := by decide
+    gewichtAufAntrag .anhaenger 3500 18000 2800 = .ja ∧ gewichtAufAntrag .anhaenger 3500 18000 2100 = .offen ∧ gewichtAufAntrag .anhaenger 3500 18000 2099 = .nein ∧ gewichtAufAntrag .anhaenger 3510 18000 2200 = .nein ∧ gewichtAufAntrag .anhaenger 3501 18000 2101 = .nein ∧ gewichtAufAntrag .uebliches 3500 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 20000 18000 18000 = .ja ∧ gewichtAufAntrag .uebliches 3500 18000 2100 = .nein := by decide
 
 /-- **Auslaufende Serie:** Eine Ausnahme ist nur in der erlaubten Stückzahl und aus dringenden Gründen möglich. Sie kostet 50, 75 oder 100 Euro. -/
 theorem auslaufende_serie :

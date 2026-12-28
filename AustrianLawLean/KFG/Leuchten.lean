@@ -282,7 +282,7 @@ theorem leuchten_vorne :
 
 /-- **Nebelschlussleuchte und Rückfahrscheinwerfer:** eine oder zwei. Eine einzelne Nebelschlussleuchte darf nicht rechts sitzen. -/
 theorem nebelschlussleuchte_platz :
-    nebelschlussleuchtenRichtig true [.links] = true ∧ nebelschlussleuchtenRichtig true [.mitte] = true ∧ nebelschlussleuchtenRichtig true [.rechts] = false ∧ nebelschlussleuchtenRichtig true [.links, .rechts] = true ∧ nebelschlussleuchtenRichtig true [.rechts, .links] = true ∧ nebelschlussleuchtenRichtig true [.links, .mitte] = false ∧ nebelschlussleuchtenRichtig true [.mitte, .rechts] = false ∧
+    nebelschlussleuchtenRichtig true [.links] = true ∧ nebelschlussleuchtenRichtig true [.mitte] = true ∧ nebelschlussleuchtenRichtig true [.rechts] = false ∧ nebelschlussleuchtenRichtig true [.links, .rechts] = true ∧ nebelschlussleuchtenRichtig true [.rechts, .links] = true ∧ nebelschlussleuchtenRichtig true [.links, .mitte] = false ∧ nebelschlussleuchtenRichtig true [.mitte, .rechts] = false ∧ nebelschlussleuchtenRichtig true [.rechts, .mitte] = false ∧ nebelschlussleuchtenRichtig true [.links, .links] = false ∧
     nebelschlussleuchtenRichtig true [.links, .mitte, .rechts] = false ∧ nebelschlussleuchtenRichtig true [] = false ∧ nebelschlussleuchtenRichtig false [] = true ∧
     rueckfahrscheinwerferRichtig true 1 = true ∧ rueckfahrscheinwerferRichtig true 2 = true ∧ rueckfahrscheinwerferRichtig true 0 = false ∧ rueckfahrscheinwerferRichtig true 3 = false ∧ rueckfahrscheinwerferRichtig false 0 = true := by decide
 

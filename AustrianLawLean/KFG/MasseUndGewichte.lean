@@ -272,7 +272,7 @@ theorem lkw_gewicht :
 
 /-- **Bus und Anhänger:** Bus mit zwei Achsen 19,5 Tonnen, Gelenkbus 28, Einachsanhänger 10, größere Anhänger 18 oder 24. -/
 theorem bus_und_anhaenger_gewicht :
-    hoechstgewicht (.omnibus 2 .einfach false 500) = some 19500 ∧ hoechstgewicht (.omnibus 3 .doppeltMitLuft false 0) = some 26000 ∧ hoechstgewicht .gelenkkraftfahrzeug = some 38000 ∧ hoechstgewicht (.gelenkbusDreiAchsen 0) = some 28000 ∧ hoechstgewicht (.gelenkbusDreiAchsen 1200) = some 29000 ∧
+    hoechstgewicht (.omnibus 2 .einfach false 500) = some 19500 ∧ hoechstgewicht (.omnibus 3 .doppeltMitLuft false 0) = some 26000 ∧ hoechstgewicht (.omnibus 4 .doppeltBis9500 false 0) = some 32000 ∧ hoechstgewicht .gelenkkraftfahrzeug = some 38000 ∧ hoechstgewicht (.gelenkbusDreiAchsen 0) = some 28000 ∧ hoechstgewicht (.gelenkbusDreiAchsen 1200) = some 29000 ∧
     hoechstgewicht .einachsanhaenger = some 10000 ∧ hoechstgewicht (.anhaenger 2 false) = some 18000 ∧ hoechstgewicht (.anhaenger 3 false) = some 24000 ∧ hoechstgewicht (.anhaenger 3 true) = some 24000 ∧ hoechstgewicht (.anhaenger 4 true) = some 32000 ∧ hoechstgewicht (.anhaenger 4 false) = some 24000 ∧ hoechstgewicht .sattelOderStarrdeichsel = none ∧
     mitHilfsaggregat 18000 400 = 18400 ∧ mitHilfsaggregat 18000 1400 = 19000 := by decide
 
