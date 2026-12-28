@@ -60,6 +60,7 @@ OGH-Rechtssätze zu `ASGG §9`, abgefragt am 28. Dezember 2026 (4 Treffer); `Arb
 * Der Vorrang des Unionsrechts, etwa Art 20 bis 23 der Verordnung (EU) Nr. 1215/2012, ist nur Eingabe (‚anderes bestimmt‘): Bei Auslandsbezug ist er nie zu verneinen, ohne Art 23 geprüft zu haben.
 * Die weiteren Voraussetzungen der Vereinbarung selbst (§ 104 JN, `JN.Zustaendigkeit`; §§ 577 ff ZPO). Für Schiedsverfahren in Arbeitsrechtssachen nach § 50 Abs 1 verlangt § 618 ZPO außerdem Regeln des § 617 sinngemäß, etwa die eigene Urkunde (`ZPO.Verbrauchersachen617`). ‚Nicht ausgeschlossen‘ heißt also nicht ‚wirksam‘.
 * Die Heilung der Unzuständigkeit durch Einlassen rechnet `JN.Zustaendigkeit.einlassungHeilt` (§ 104 Abs 3 JN, auf den § 38 Abs 1 Satz 2 ASGG verweist; Satz `asgg_einlassung_heilt`), samt Vertretung oder Belehrung; § 40 Abs 3 ASGG und der Vorbehalt des anderen Rechts sind nicht gerechnet. Bei Auslandsbezug gilt für die Einlassung Art 26 der Verordnung (EU) Nr. 1215/2012, nicht gerechnet.
+* @nicht-modelliert 10000813/p38/abs1-5: § 38 folgt in einem späteren Paket; hier nur der Verweis des Abs 1 Satz 2 auf die Heilung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
