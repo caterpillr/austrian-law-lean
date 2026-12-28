@@ -115,3 +115,40 @@ Vorschlag: rechnen oder Satzschlüssel mit Grund als `@nicht-modelliert`.
 * Eigene Judikatursuche: Kontingent von 12 Abrufen verbraucht, fast ganz für §§ 49a und 54. Zu §§ 37, 51, 58 nicht selbst gesucht und keine Entscheidung im Volltext gelesen. OLG, VfGH, VwGH, LVwG nicht abgefragt. RS0085750 nicht geöffnet. Von 9ObA99/15x nur Auszüge.
 * Ob der Basiszinssatz für die ganze Verzugsdauer fest bleibt: nach Wortlaut so, Rechtsprechung dazu nicht gesucht.
 * Frühere Fassungen der §§ 25 bis 34, 54, 58 und Materialien.
+
+## Erledigung
+
+Alle 18 Befunde am Normtext geprüft; alle tragen. Keiner wurde abgelehnt.
+
+* **K1-1** Neue Eingaben `derselbeSachverhalt` und `imWirkungsbereich` (`ASGG.Feststellung54.gehemmt`), 8ObA1/05p zitiert. `.nein`: keine Hemmung. Beispiel: `asgg_hemmung_voraussetzungen` (1. 6. 2027 statt Ende August). Fristen-Seite, Frage und Befund nennen die Bedingungen.
+* **K1-2** Beide Lesarten gerechnet (`endeAblaufshemmung`, `endeFortlaufshemmung`), dazwischen `offen`; Spannung ‚Ablaufhemmung oder Fortlaufhemmung‘. Beispiel: `asgg_hemmung_ablauf_oder_fortlauf` (1. 3. bis 1. 6. 2028).
+* **K1-3** RS0085749 und RS0085750 gelesen. Antrag nach Abs 2 mit Formalentscheidung hemmt, bei der Klage nach Abs 1 `offen`, ebenso ein Ende ohne Entscheidung (Rücknahme, Vergleich). Beispiel: `asgg_hemmung_formalentscheidung`.
+* **K1-4** Dauer als Tage, Wochen oder Monate (`Dauer`); die kürzere ursprüngliche Frist zählt ab Verfahrensende. Beispiel: `asgg_hemmung_kurze_frist` (sechs Wochen: 12. 7. 2027; vierzehn Tage: 14. 6. 2027).
+* **K1-5** Verglichen wird mit dem nach § 903 ABGB verschobenen Ende; ein Ablauf am Samstag, 27. 2. 2027, wird durch ein Verfahren ab Montag gehemmt. Es zählen nur Verfahrenstage ab dem ersten Fristtag.
+* **K2-1** § 26 Abs 4 mit Zuordnung (`ladungZulaessig`), § 30 Abs 3 Halbsatz (`strafeNebenEnthebung`), § 54 Abs 3 Satz 2 (`andereDuerfenStellungNehmen`), § 58a Abs 1 Satz 2 (drei Funktionen), § 59 Abs 1 Z 1 und 5, § 448 Z 1 und 2 ZPO (`einspruchOhneAnwalt448`; kein vorhandenes Modul rechnete ihn). § 32 Z 1 und § 54 Abs 4 Satz 1 als `@nicht-modelliert` mit Grund. Die Einspruchsfrist steht schon auf der Fristen-Seite (§ 248 ZPO).
+* **K2-2** `entschaedigungZ2Cent`; Worttabelle im Paketbericht berichtigt.
+* **K2-3** Eingabe `arbeitsrechtssacheNach50Abs1`; Beispiel in `asgg_drei_arbeitnehmer`.
+* **K2-4** `nichtGeregeltDurchParagraf42`; § 37 Abs 2 GebAG gelesen, der Weg über den Verzicht auf Amtsgelder bleibt offen.
+* **K2-5** Fristen-Seite, Frage und Befund mit den drei Bedingungen.
+* **K3-1** § 38 Abs 1 Satz 2, Abs 3 bis 5 und § 59 Abs 2 (ab 1. 10. 2012, § 98 Abs 27) mit Stichtag, davor `none`.
+* **K3-2** `asgg_ablehnung_laienrichter34`.
+* **K3-3** `ZPO.Kostenersatz41` (§ 58a Abs 4, nur § 41), § 58a Abs 2 und 3, § 37 Abs 3 Satz 2 mit § 261 Abs 3 ZPO (`rechtsmittelwegBesetzungsbeschluss`; nach RS0134144 und RS0046274 gilt die Unanfechtbarkeit analog § 45 JN hier nicht), `zpoAusgeschlossen44` und `berufungsgrundMitParagraf44` (§ 501 ZPO), `zpoAnzuwenden59`.
+* **K4** Fragen ohne Paragrafen mit klarer Antwort zuerst (freie Dienstnehmer: möglicher Arbeitsvertrag, keine höheren Zinsen), Berufungsfrage nennt Österreich, Fehlerseite (§§ 260, 261 ZPO seit 4. 8. 2015, am RIS geprüft; RS0085489 schwächer), Klammersatz zu RS0042176 als eigene Erklärung, `stand/` für § 261 und § 448 ZPO.
+
+Dazu: die überholten Sätze in `Senat10`, `Vereinbarungen9` und `Wohnsitzausland7` berichtigt; `LaienrichterAmt25.entsendbar` an Paket 1 angepasst; `Grundlagen.Ablaufhemmung.spaetestes` herausgezogen (Verhalten von `ende` unverändert). Kein veröffentlichtes Ergebnis geändert, keine Zeile in `CORRECTIONS.md`.
+
+**Nachgeholte Rechtssatzsuche** (Justiz, ohne Textsuche): `ASGG §37` 34 Treffer, `§51` 26, `§58` 11, alle aufgelistet; einzeln gelesen RS0040259, RS0112481, RS0085567, RS0046274, RS0085574, RS0043996, RS0085549 (§ 37), RS0107145 (§ 51), RS0109658, RS0109949, RS0113226 (§ 58). Die übrigen Treffer sind nicht im Wortlaut gelesen. VwGH und VfGH nicht abgefragt.
+
+**Mutation** (`tools/mutiere.py -j 1`):
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| `Feststellung54` | 86 | 80 | 69 | 11 |
+| `Zustaendigkeitsmangel37` | 100 | 80 | 80 | 0 |
+| `KostenVerfahren58` | 95 | 79 | 79 | 0 |
+| `LaienrichterAmt25` | 77 | 68 | 65 | 3 |
+| `Ablaufhemmung` | 13 | 11 | 9 | 2 |
+
+Gleichwertig sind die vertauschten Argumente von `Wertung.und`/`oder`, `stellungnahmeEnde` mit anderer Karfreitagsangabe, `le` statt `lt` in `mindestEnde` und `spaetestes` und `endeAblaufshemmung` statt `mindestEnde` in `endeFortlaufshemmung`. Die übrigen (Karfreitag in `verschoben` und `Ablaufhemmung.ende`, Grenztage in `gehemmt` und `fristende`) haben danach neue Prüffälle bekommen (`asgg_hemmung_grenztage`); der Mutationslauf wurde danach nicht wiederholt. Für Definitionen ohne gültigen Mutanten vier Mutanten von Hand (`ladungZulaessig`, `strafeNebenEnthebung`, `aufwandersatzNachZpo`, `ablaufTag`), alle getötet.
+
+**Offen:** Die Unterbrechung 2020 (COVID-19) ist bei § 54 Abs 5 nicht gerechnet und im Kopf genannt. Für die Fortlaufshemmung zählen alle Verfahrenstage ab dem ersten Fristtag (auch nach dem ursprünglichen Ablauf, weil die Frist ruht). Gate, Vollbau, Axiom-Prüfung, Linkcheck und Webseitenbau sind nicht gelaufen.

@@ -20,6 +20,7 @@ import AustrianLawLean.FSG.DiagrammProbezeit
 import AustrianLawLean.FSG.DiagrammAuslandsfuehrerschein
 import AustrianLawLean.FSG.DiagrammAbnahme39
 import AustrianLawLean.FSG.DiagrammFuehrerscheinZurueck
+import AustrianLawLean.FSGGV.DiagrammAnfall
 import AustrianLawLean.FSG.DiagrammBefristung
 import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
@@ -115,6 +116,7 @@ def beispiele : List (String × Diagramm) :=
     ("fsg-ausland", FSG.DiagrammAuslandsfuehrerschein.diagramm),
     ("fsg-abnahme", FSG.DiagrammAbnahme39.diagramm),
     ("fsg-zurueck", FSG.DiagrammFuehrerscheinZurueck.diagramm),
+    ("anfall", FSGGV.DiagrammAnfall.diagramm),
     ("dienstplan", AZG.DiagrammDienstplan.diagramm),
     ("krank-im-urlaub", UrlG.DiagrammKrankImUrlaub.diagramm),
     ("fingerabdruecke-pflicht", SPG.DiagrammFingerabdruecke.pflichtDiagramm),

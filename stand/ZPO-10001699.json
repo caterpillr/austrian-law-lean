@@ -3305,7 +3305,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/ZPO/Prozesseinreden260.lean"
+        "AustrianLawLean/ZPO/Prozesseinreden260.lean",
+        "AustrianLawLean/ASGG/Zustaendigkeitsmangel37.lean"
       ]
     },
     {
@@ -5692,7 +5693,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Bezirksgericht443.lean"
+        "AustrianLawLean/ZPO/Bezirksgericht443.lean",
+        "AustrianLawLean/ASGG/KostenVerfahren58.lean"
       ]
     },
     {

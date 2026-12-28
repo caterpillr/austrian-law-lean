@@ -28,6 +28,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Gutachten.lean",
+        "AustrianLawLean/FSGGV/Herz10.lean",
         "AustrianLawLean/FSGGV/Zucker.lean"
       ]
     },
@@ -136,6 +137,237 @@
       "dateien": [
         "AustrianLawLean/FSGGV/Zucker.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40200968",
+      "hash": "sha256:9be2f80cd764011b802aef9a29c8ab8d03891c1f27b37a2c61b60bab9be45908",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Herz10.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40131380",
+      "hash": "sha256:5cc0b6d4b423a07f2e8bb4d5816a0240777ba1669af76819a34cdc7cb3c5d240",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Anfaelle12.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40131385",
+      "hash": "sha256:f296388063e0be1dae83fb22757535144de64edced354a0d6de0e76fadbf092e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Anfaelle12.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40200970",
+      "hash": "sha256:c7bd63f8a000c10d1b0c358a260cb9cb5f081f2d2a1fa49afb237d7f0d932941",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Anfaelle12.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40037067",
+      "hash": "sha256:21477a5beea988bcc33b4c2b77f4ed83c1329ef1dc698f0d2be748404bc58054",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Psyche13.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40037068",
+      "hash": "sha256:241fe50d86c6616a6e796aac1dae1809dee778c5ab63737bea9ecd1fdd03280d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Psyche13.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40037069",
+      "hash": "sha256:c9a4f40902a69ab2213192904bec041b4c944fefbd39dc9da573177eefc8e723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Psyche13.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12158018",
+      "hash": "sha256:c17bc9ab9253fd6532c98477ee5efe12b9bc6f69bedc0f4e479ba98ddd7f6e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Psyche13.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40186034",
+      "hash": "sha256:2435d7901afbd2b8153d6f4a048ac049391c9f00e7862eb5f583c27dd5afe0e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Verkehrspsychologie17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40200971",
+      "hash": "sha256:8d6b157b1579592b7eee49e853dd841b2561bbcd23d19ea4547e8030f5082b14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Verkehrspsychologie17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40186036",
+      "hash": "sha256:7b0bc67aac63f36907ee91d832dd91f02dd739fd9a0170e2ecdcc97c99312480",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Verkehrspsychologie17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40264475",
+      "hash": "sha256:15aea451a1336a65dabbf21102a2bcad88791eb60338b315b0e60855a1ffbd5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Verkehrspsychologie17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40264476",
+      "hash": "sha256:ccfa83ea2e9713ea4110d14d6e6245d1666a9394262d12a3d461fb4817905c56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Verkehrspsychologie17.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40216796",
+      "hash": "sha256:655271b94abddea7b04e75aa67db9d48507ed26e89fe7a8f57f510fc84dfc8b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/AerzteKosten22.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40264477",
+      "hash": "sha256:9c857cc810d4b5220863498dc96261f34f67c91e12d5adc8cde766b239c69fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/AerzteKosten22.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40264478",
+      "hash": "sha256:a36286921c49882718e78225aae58871b4b105d3f71d152e2d7623d9e03614d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/AerzteKosten22.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40264479",
+      "hash": "sha256:da4a25e31069d3d106ae9da57bc23583c0507cc6595d15076a9fdbb5eed574b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSGGV/AerzteKosten22.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40131386",
+      "dateien": [
+        "AustrianLawLean/FSGGV/AerzteKosten22.lean"
       ]
     }
   ],

@@ -76,6 +76,7 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   geht sie verloren, haben Sie keine Auskunft erteilt. Werden Sie mündlich gefragt, antworten Sie sofort.
 * **Abschussplan (Jagd):** In Wien legen Jagdausübungsberechtigte den Abschussplan bis 31. März jedes Jahres dem Magistrat vor, in Kärnten geben sie ihn bis 1. März des ersten von zwei Jahren der Hegeringleitung bekannt ([§ 75 Wiener Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008260/LWI40008260.html), [§ 57 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020202/LKT40020202.html), [Modell](AustrianLawLean/WrJagdG/Abschuss.lean)).
 * **Abschussliste (Jagd):** Bis 15. Jänner des Folgejahres in Salzburg (für Wild ohne Abschussplan) an die Jägerschaft und in Kärnten an die Hegeringleitung, in Wien bis 31. Jänner an den Magistrat ([§ 63 Salzburger Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40019253/LSB40019253.html), [§ 59 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020204/LKT40020204.html), [§ 79 Wiener Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008265/LWI40008265.html), [Modell](AustrianLawLean/KtnJG/Abschuss.lean)).
+* **Fischerei:** In Salzburg geben Inhaber einer Jahresfischerkarte das Fangverzeichnis bis 31. Jänner des Folgejahres dem Bewirtschafter, in Kärnten zeigt der Pächter einen Pachtvertrag binnen zwei Wochen der Bezirksverwaltungsbehörde an ([§ 10 Salzburger Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004129/LSB40004129.html), [§ 15 Kärntner Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40001742/LKT40001742.html), [Modell](AustrianLawLean/SbgFischG/Bewirtschaftung.lean)).
 * **Schule:** Der Widerspruch geht schriftlich an die Schule, nicht per E-Mail. Bei Externistenprüfungen geht er an die Prüfungskommission. Begründen müssen Sie ihn nicht. Schicken Sie ihn mit der Post, zählt
   der Tag der Aufgabe. Ist der fünfte Tag der Karfreitag, handeln Sie bis dahin: Ob die Frist dann länger dauert, ist offen.
 * **Beschwerde gegen den Bescheid über den Widerspruch:** Nach einer Wiederholungsprüfung haben Sie nur fünf Tage. Darf Ihr Kind aus einem anderen Grund nicht
@@ -126,9 +127,12 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Auto und Kennzeichen:** Verkaufen Sie Ihr Auto, müssen Sie es spätestens am Tag der Übergabe abmelden
   ([§ 43 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277026/NOR40277026.html), [Modell](AustrianLawLean/KFG/Abmeldung.lean)). Sind die Kennzeichentafeln weg, dürfen Sie
   mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Den Verlust müssen Sie sofort anzeigen. Rechnen Sie den Tag des Verlusts mit
-  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Die Zulassungsstelle muss einen
+  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Genauso lange ersetzt die
+  Bestätigung über die Verlustanzeige einen verlorenen Zulassungsschein ([§ 102](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/VorDerFahrt.lean)). Die Zulassungsstelle muss einen
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).
+* **Winterreifen:** Liegt auf der Straße Schnee, Matsch oder Eis, brauchen Sie am Auto von 1. November bis 15. April Winterreifen auf allen Rädern
+  ([§ 102 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/Winterreifen.lean)). Liegt überall Schnee, genügen auch Schneeketten auf zwei Antriebsrädern.
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
@@ -137,6 +141,15 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
   ([§ 4b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277399/NOR40277399.html)). Die vier Monate für die Nachschulung gelten nicht, wenn sie bei einer Entziehung angeordnet wird: Dann gilt die Frist im
   Bescheid, und die Entziehung endet nicht vor der Nachschulung ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html)).
+
+* **Gemeindebudget in Salzburg und Tirol:** In Salzburg liegen der Entwurf des Voranschlags und der Rechnungsabschluss je eine Woche zur
+  Einsicht auf; in dieser Woche können Gemeindemitglieder schriftlich Anregungen zum Entwurf oder Einwendungen gegen den Abschluss
+  einbringen ([§ 57](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032160/LSB40032160.html) und
+  [§ 60 Sbg. GdO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032161/LSB40032161.html)). Die Woche läuft ab der
+  Veröffentlichung, die an der Amtstafel kundgemacht wird. In Tirol sind es je zwei Wochen ab Beginn der Auflage im
+  Gemeindeamt, die öffentlich kundgemacht wird:
+  Gemeindebewohner können schriftlich Einwendungen erheben ([§ 93](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056181/LTI40056181.html), für den
+  Rechnungsabschluss [§ 108 Abs 5 TGO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050188/LTI40050188.html)). Für die Städte mit eigenem Statut gilt das nicht.
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
@@ -325,6 +338,12 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   ([§ 26 AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206209/NOR40206209.html) · [Modell](AustrianLawLean/AZG/Aufzeichnungen25.lean)).
   Auch der Anspruch auf die Aufzeichnungen selbst kann nach dem Kollektivvertrag verfallen.
 
+* **Tiroler Gemeindedienst, Vordienstzeiten:** Teilen Sie frühere Zeiten binnen drei Monaten nach der Belehrung darüber mit, und
+  weisen Sie sie binnen einem Jahr nach der Belehrung nach; sonst zählen sie nicht ([§ 44 Abs 8 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055642/LTI40055642.html), für Gesundheits- und
+  Sozialberufe in Spitälern und Heimen [§ 124 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053091/LTI40053091.html)). Das
+  Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt; sonst gibt es die Erstattung erst ab
+  dem Monat nach dem Ansuchen (bei einem Ansuchen am Monatsersten ab diesem Tag) ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
 
@@ -340,6 +359,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Nach einem Betretungsverbot länger geschützt bleiben: einstweilige Verfügung so früh beantragen, dass das Gericht die Polizei noch rechtzeitig verständigt | 2 Wochen | Anordnung durch die Polizei | rückt nicht | Das Verbot endet | [§ 38a SPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html) · [Modell](AustrianLawLean/SPG/Betretungsverbot.lean) |
 | Familienbeihilfe rückwirkend beantragen: So weit zurück zahlt das Finanzamt | 5 Jahre | rückwärts vom Beginn des Monats, in dem Sie den Antrag stellen | rückt nicht | Ältere Monate sind verloren | [§ 10 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40169865/NOR40169865.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
 | Dem Finanzamt melden, wenn die Familienbeihilfe wegfallen kann oder sich Name oder Anschrift ändert | 1 Monat | Tag, an dem Sie davon erfahren | nächster Werktag, auch nach dem 24.12. | Zu viel Bezahltes zurückzahlen; bei Vorsatz oder grober Fahrlässigkeit auch eine Strafe | [§ 25 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217811/NOR40217811.html) · [Modell](AustrianLawLean/FLAG/Rueckforderung.lean) |
+| Als Kind oder früherer Ehegatte eines verstorbenen ÖBB-Beamten die Versorgung beantragen | 6 Monate | Tod des Beamten | nicht sicher, früher handeln | Die Versorgung gibt es erst ab dem Antrag, nicht ab dem Tod | [§ 16 BB-PG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235236/NOR40235236.html) · [§ 18](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40160121/NOR40160121.html) · [Modell](AustrianLawLean/BBPG/Waisen.lean) · [Modell](AustrianLawLean/BBPG/Hinterbliebene.lean) |
+| Als Witwe oder Witwer eines ÖBB-Beamten die Erhöhung beantragen, wenn die Voraussetzungen erst später erfüllt sind | 1 Jahr | Tag, an dem die Voraussetzungen erfüllt sind | hier nicht geprüft, früher handeln | Die Erhöhung gibt es erst ab dem Monat des Antrags | [§ 14b BB-PG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40104575/NOR40104575.html) · [Modell](AustrianLawLean/BBPG/Witwen.lean) |
 
 * **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod.
 * **Höheres Leistungsniveau:** Wer im nächsten Schuljahr in einem Fach ins höhere Niveau will, beantragt das spätestens vier Wochen vor Ende des
@@ -376,6 +397,16 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
   Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
   ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
+* **Prüfung an der Pädagogischen Hochschule:** Hatte eine negativ beurteilte Prüfung einen schweren Mangel, beantragen Sie binnen vier Wochen
+  ab der Bekanntgabe der Note ihre Aufhebung: bei Bekanntgabe am Montag, 11. Jänner 2027, bis Montag, 8. Februar. Die Unterlagen und
+  Protokolle verlangen Sie binnen sechs Monaten ab der Bekanntgabe. Haben Sie die Wiederholung eines Praktikums nicht bestanden, weil Sie ohne
+  eigenes Verschulden gefehlt haben, beantragen Sie mit Nachweisen binnen zwei Wochen ab der Beurteilung eine weitere Wiederholung
+  ([§ 43a HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232425/NOR40232425.html), [§ 44](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232442/NOR40232442.html), [Modell](AustrianLawLean/HG/Pruefungen.lean)).
+* **Studienbeitrag und Beurlaubung an der Pädagogischen Hochschule:** Die Beurlaubung beantragen Sie bis zum Beginn des Semesters, für das
+  Sommersemester 2027 bis Montag, 1. März; bei Krankheit, Schwangerschaft, Betreuungspflichten oder Behinderung, die unvorhergesehen und
+  unabwendbar eintreten, auch noch während des Semesters. Den Erlass des Studienbeitrags beantragen Sie vor Beginn des Semesters, für das
+  Sommersemester 2027 bis Sonntag, 28. Februar, für das Wintersemester bis 30. September, wenn die Hochschule nichts anderes regelt
+  ([§ 58 HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232444/NOR40232444.html), [§ 4 Studienbeitragsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html), [Modell](AustrianLawLean/HG/Beitrag.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
@@ -396,8 +427,8 @@ beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
 | Andere Forderungen, wenn Gesetz oder Vertrag nichts Kürzeres bestimmt | 30 Jahre | erste Möglichkeit, das Recht auszuüben | nächster Werktag, der 24.12. zählt | Das Recht ist verjährt | [§ 1478 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019224/NOR12019224.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungKlage.lean) |
 
 * **Lohn, Miete und Honorare** verjähren in drei Jahren ([§ 1486 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html)).
-* **Betriebsrat klagt auf Feststellung:** Solange dieses Verfahren läuft, sind alle Fristen, um Ihren Anspruch geltend zu machen, gehemmt. Danach
-  bleiben mindestens drei Monate, bei einer kürzeren ursprünglichen Frist nur diese ([§ 54 Abs 5 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12015045/NOR12015045.html), [Modell](AustrianLawLean/ASGG/Feststellung54.lean)).
+* **Betriebsrat klagt auf Feststellung** (für mindestens drei Betroffene): Beruht Ihr Anspruch auf demselben Sachverhalt und kommt die Klage
+  vor Ablauf Ihrer Frist, ist die Frist gehemmt. Nach dem Ende bleiben zumindest drei Monate, bei einer kürzeren ursprünglichen Frist diese ([§ 54 Abs 5 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12015045/NOR12015045.html), [Modell](AustrianLawLean/ASGG/Feststellung54.lean)).
 * **Kürzer** kann es beim Schadenersatz sein: Gegen den Staat (Amtshaftung) ist spätestens nach 10 Jahren Schluss
   ([§ 6 AHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html)), und Ansprüche aus Produkthaftung erlöschen 10 Jahre, nachdem das Produkt in den Verkehr gebracht wurde
   ([§ 13 PHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html)).

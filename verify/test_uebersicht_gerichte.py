@@ -135,7 +135,7 @@ SOLL_FRAGEN: dict[str, str] = {
 # Lesen am RIS); `--summen` gibt die Werte aus.
 SOLL_ZEILEN: list[str] = [
     "bfc81d2d9f", "1b7ea1b2c0", "4a42dd4ade", "a823bae92b", "24207ab91d", "ad5416730a", "52de2a9081", "d8f6f4df5f",
-    "5736fce069", "a36577e346", "f5ae633ca8", "0391f811d6", "c045d74770", "5939944a56", "c398bada74", "13c9716344",
+    "5736fce069", "a36577e346", "f5ae633ca8", "0391f811d6", "c045d74770", "5939944a56", "c398bada74", "312dd2e96e",
     "ac6c5e7742", "5a024b45bc", "d0de59cc1b", "5061c31883", "f23df22d28", "6fda782b76", "0264203aae", "eb8343884f",
     "3fbca8b674", "f85d448d0a", "7b3d62ca7d", "d1c00c63e2", "e75b5bb7e4", "05144ef827", "41764983e7", "2ef2d6337f",
     "e8921cbb29", "768d56af28",

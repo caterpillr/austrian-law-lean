@@ -20,12 +20,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-OGH-Rechtssätze zu `ASGG §51` (26 Treffer), `ASGG §52` (4), `ASGG §53` (4) und `ASGG §55` (0), abgefragt am 28. Dezember 2026; je die ersten zehn gelesen, VwGH und VfGH nicht abgefragt.
+OGH-Rechtssätze zu `ASGG §51` (26 Treffer), `ASGG §52` (4), `ASGG §53` (4) und `ASGG §55` (0), abgefragt am 28. Dezember 2026; je die ersten zehn gelesen, VwGH und VfGH nicht abgefragt. Zu § 51 alle 26 aufgelistet und RS0107145 einzeln gelesen.
 * § 51 Abs 3 Z 2, OGH **RS0086121** (`ECLI:AT:OGH0002:1989:RS0086121`, 9ObA43/89): Entscheidend ist die wirtschaftliche Unselbständigkeit, also die Abhängigkeit von einem oder mehreren bestimmten Auftraggebern. Wertung.
 * § 51 Abs 3 Z 2, OGH **RS0085540** (`ECLI:AT:OGH0002:1995:RS0085540`, 7Ob510/95): »Bei der Abgrenzung der arbeitnehmerähnlichen Personen im Sinn des § 51 Abs 3 Z 2 ASGG von den selbständigen Unternehmern lässt sich in Grenzfällen keine allgemeine gültige Regel aufstellen. Es sind vielmehr die Umstände des Einzelfalles maßgeblich.«
 * § 51 Abs 3 Z 2, OGH **RS0085501** (`ECLI:AT:OGH0002:1988:RS0085501`, 9ObA41/88): »Es genügt zufolge des § 51 Abs 3 Z 2 ASGG für die Qualifikation einer bürgerlichen Rechtsstreitigkeit als Arbeitsrechtssache, wenn auf Seiten des Klägers lediglich Arbeitnehmerähnlichkeit vorlag. Ob zwischen den Parteien ein Arbeitsvertrag im engeren Sinn abgeschlossen wurde, ist für die Frage der Gerichtsbesetzung ohne Belang.«
 * § 51, OGH **RS0086024** (`ECLI:AT:OGH0002:1995:RS0086024`, 8ObA246/95): »Ein angestellter Geschäftsführer ist ungeachtet seiner gesellschaftsrechtlichen Minderheitsbeteiligung als Arbeitnehmer im Sinne des § 51 ASGG anzusehen.«
 * § 51 Abs 1, OGH **RS0085508** (`ECLI:AT:OGH0002:1988:RS0085508`, 9ObA502/88): § 51 Abs 1 erweitert den Rechtsweg für Ansprüche aus einem öffentlich-rechtlichen Dienstverhältnis nicht. Der Rechtsweg ist hier nicht gerechnet.
+* § 51 Abs 3 Z 2, OGH **RS0107145** (`ECLI:AT:OGH0002:1997:RS0107145`, 8ObS69/97y): »Ein Amateurfußballspieler, der nach der Vereinbarung mit seinem Sportklub neben einer geringfügigen Punkteprämie nur eine Aufwandsentschädigung erhalten hat, ist nicht arbeitnehmerähnlich (§ 48 ASGG).« Beispiel zur Wertung `wirtschaftlichUnselbstaendig`.
 * § 52, OGH **RS0121052** (`ECLI:AT:OGH0002:2006:RS0121052`, 2Ob41/05a): »Der Direktanspruch gegen den Haftpflichtversicherer gemäß § 26 KHVG beruht auf einem gesetzlichen Schuldbeitritt, der nicht zu einer Rechtsnachfolge im Sinn des § 52 ASGG führt.« Die Rolle ist Eingabe.
 * § 53 Abs 1, OGH **RS0086236** (`ECLI:AT:OGH0002:1989:RS0086236`, 9ObA251/89): »Die Personalvertretung einer Gemeinde ist Organ der Arbeitnehmerschaft der Gemeinde im Sinne des § 53 Abs 1 ASGG und zur Erhebung einer Klage gemäß § 54 Abs 1 ASGG in Angelegenheiten, die Vertragsbedienstete betreffen, legitimiert.«
 
