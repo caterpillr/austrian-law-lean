@@ -349,6 +349,7 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/StmkJagdG/Abschuss.lean",
+        "AustrianLawLean/StmkJagdG/Strafen.lean",
         "AustrianLawLean/StmkJagdG/Verbote.lean"
       ]
     },
@@ -363,7 +364,93 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/StmkJagdG/Abschuss.lean"
+        "AustrianLawLean/StmkJagdG/Abschuss.lean",
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean",
+        "AustrianLawLean/StmkJagdG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40032039",
+      "hash": "sha256:c27d1ad6e4b935f474522f80ab32a6cdc6d3a92a66cebf46f8b9deb7b2577c90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40018197",
+      "hash": "sha256:cbcb1581f4365eccee33961c413ea52b070cf0b334b52f6010c7990805b81d67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "82f",
+      "dokumentnummer": "LST40018234",
+      "hash": "sha256:af4ec5a084653ecfd03bfe45dad7bdd7f9dcd0a9d38ebbb89edafb81bb8e03a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "LST40016375",
+      "hash": "sha256:f135190389ff66f8492da3f90ec1dc74e4f0b7dfb0d9678201e70b2bcea975f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LST40012155",
+      "hash": "sha256:c6780df483849578f3e09461d24d34ef6161453914c761ece97c7cc8b534e2f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LST40012158",
+      "hash": "sha256:c9c26a523130bba895c9f9e607cf8aca736a7def7280e995b0907318f3074a39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Strafen.lean"
       ]
     }
   ],
@@ -406,6 +493,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StmkJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Strafen.lean"
       ]
     }
   ]
