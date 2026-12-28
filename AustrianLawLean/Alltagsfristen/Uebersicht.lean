@@ -44,6 +44,8 @@ import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
 import AustrianLawLean.StmkGVBG.Aufnahme
+import AustrianLawLean.SbgGVBG.Vorrueckung
+import AustrianLawLean.SbgGVBG.Bezug
 import AustrianLawLean.SbgKBBG.Tageseltern
 import AustrianLawLean.SbgKBBG.Bewilligung
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
@@ -398,6 +400,10 @@ inductive Zeile
   | stmkDienstantritt
   | stmkDienstpruefung
   | stmkStrafregisterauskunft
+  | sbgGemVordienstMitteilen
+  | sbgGemVordienstNachweis
+  | sbgGemAnspruch
+  | sbgGemKlage
   | buagTodesfall
   | buagAbgeltung
   | buagWinterfeiertage
@@ -547,6 +553,10 @@ def dauer : Zeile → Dauer
   | .stmkDienstantritt => .wochen 2
   | .stmkDienstpruefung => .jahre 2
   | .stmkStrafregisterauskunft => .monate 1
+  | .sbgGemVordienstMitteilen => .monate 3
+  | .sbgGemVordienstNachweis => .jahre 1
+  | .sbgGemAnspruch => .jahre 3
+  | .sbgGemKlage => .monate 3
   | .buagTodesfall => .monate 3
   | .buagAbgeltung => .jahre 1
   | .buagWinterfeiertage => .jahre 3
@@ -787,6 +797,9 @@ inductive Beginn
   | ausfertigung
   | dienstantritt
   | erstesAntreten
+  | belehrungVordienst
+  | leistungOderAufwand
+  | ablehnungOderZwoelfMonate
   | uebergabeMandat
   | bekanntgabe
   | zustellungUrteil
@@ -991,6 +1004,9 @@ def beginn : Zeile → Beginn
   | .stmkDienstantritt => .dienstantritt
   | .stmkDienstpruefung => .erstesAntreten
   | .stmkStrafregisterauskunft => .ausfertigung
+  | .sbgGemVordienstMitteilen | .sbgGemVordienstNachweis => .belehrungVordienst
+  | .sbgGemAnspruch => .leistungOderAufwand
+  | .sbgGemKlage => .ablehnungOderZwoelfMonate
   | .vbgBauschaden => .kenntnisEintritt
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
@@ -1231,7 +1247,7 @@ def frei : Zeile → Frei
   | .beihilfeMelden => .auchHeiligabend
   | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
-  | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
+  | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .sbgGemVordienstMitteilen | .sbgGemVordienstNachweis | .sbgGemAnspruch | .sbgGemKlage | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
@@ -2337,6 +2353,22 @@ theorem dauer_passt_stmk_gemeindedienst :
     StmkGVBG.Aufnahme.wiederholungZulaessig .keine argKalender ⟨2027, 1, 12⟩ ⟨2029, 1, 13⟩ 1 = some .nein ∧
     StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ((dauer .stmkStrafregisterauskunft).ab ⟨2027, 1, 12⟩) = true ∧
     StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = false := by decide +kernel
+
+/-- Gemeindedienst Salzburg (§§ 76 Abs 5, 87 Abs 1 und 5 Gem-VBG): Am Ende der Dauer ist die Mitteilung, der Nachweis, die
+    Geltendmachung bzw. die Klage rechtzeitig, am Tag danach nicht mehr. -/
+theorem dauer_passt_sbg_gemeindedienst :
+    SbgGVBG.Vorrueckung.mitteilungRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sbgGemVordienstMitteilen).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    SbgGVBG.Vorrueckung.mitteilungRechtzeitig ⟨2027, 1, 12⟩ (((dauer .sbgGemVordienstMitteilen).ab ⟨2027, 1, 12⟩).plusTage 1) =
+      some .nein ∧
+    SbgGVBG.Vorrueckung.nachweisRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sbgGemVordienstNachweis).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    SbgGVBG.Vorrueckung.nachweisRechtzeitig ⟨2027, 1, 12⟩ (((dauer .sbgGemVordienstNachweis).ab ⟨2027, 1, 12⟩).plusTage 1) =
+      some .nein ∧
+    SbgGVBG.Bezug.nichtVerjaehrt ⟨2027, 1, 11⟩ ((dauer .sbgGemAnspruch).ab ⟨2027, 1, 11⟩) = some .ja ∧
+    SbgGVBG.Bezug.nichtVerjaehrt ⟨2027, 1, 11⟩ (((dauer .sbgGemAnspruch).ab ⟨2027, 1, 11⟩).plusTage 3) = some .nein ∧
+    SbgGVBG.Bezug.unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 12⟩) (some ((dauer .sbgGemKlage).ab ⟨2027, 1, 12⟩))
+      ⟨2028, 12, 31⟩ = some .ja ∧
+    SbgGVBG.Bezug.unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 12⟩)
+      (some (((dauer .sbgGemKlage).ab ⟨2027, 1, 12⟩).plusTage 1)) ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
 
 /-- Vorarlberg § 38 Abs 7: Bei Kenntnis am 12. Jänner 2027 ist die Geltendmachung am 12. Jänner 2029 rechtzeitig, am 16. nicht mehr;
     die Festsetzung ist binnen eines Jahres nach der Geltendmachung zu beantragen (Satz 2). -/
