@@ -98,14 +98,14 @@ so ist ihre erstmalige Betriebsbewilligung davor erteilt worden. (6) Eine bereit
   versäumten Frist).
 * Die Änderung des Zeitpunktes, von dem die Fristen laufen, nach einer grundlegenden Erneuerung (§ 49a Abs 3) und die
   Ausnahmen für vor dem 3. Mai 2004 in Betrieb genommene Seilbahnen (§ 49a Abs 8), soweit § 4 SeilGV sie nicht regelt.
-* Die wiederkehrenden Überprüfungen nach § 49 (fünfjährige Zeitabstände) und die Abtragung (§ 52).
+* Die wiederkehrenden Überprüfungen nach § 49 stehen in `SeilbG.Betrieb`; die Abtragung (§ 52) ist nicht modelliert.
 * Übergang: Nach § 120 Abs 1 gelten die beim Inkrafttreten des Gesetzes für bereits in Betrieb befindliche Seilbahnen erteilten
   Konzessionen als solche nach diesem Gesetz. Die Hemmung der Fristen der §§ 27 Z 2 und 28 Abs 1 und 3 in der COVID-19-Krise
   (§ 121: Fristen, die nach dem 13. März 2020 abgelaufen wären, bis 30. April 2020; eine Verlängerung durch Verordnung bis
   längstens 31. Dezember 2021 war möglich, nicht geprüft) ist nicht berücksichtigt; die Funktionen gelten nicht für
   Fristen, die davon betroffen sind.
-* Anwendungsbereich und Begriffsbestimmungen (§§ 1 bis 3, darunter in § 2 die Schlepplifte): Was eine Seilbahn oder ein
-  Schlepplift ist, ist Eingabe.
+* Anwendungsbereich und Arten (§§ 2, 3, 5, 6) stehen in `SeilbG.Anlage`: Was eine Seilbahn oder ein Schlepplift ist, ist
+  in diesem Modul Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
