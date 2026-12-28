@@ -163,3 +163,7 @@ Nachgezogen wurden die Prüfsummen der Alltagsseiten, dazu in zwei Tests die Lis
 ## Gate
 
 Volles Gate am 28. Dezember 2026 auf `e32bcfcfb`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `86a259224`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
