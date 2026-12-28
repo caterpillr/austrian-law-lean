@@ -261,6 +261,62 @@
         "AustrianLawLean/VbgJagdG/Grund.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LVB40007413",
+      "hash": "sha256:2abc1ff5ae6e2339b6e997aed72de2c00274f396257fdbcd8b32ddd162de9153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LVB40011806",
+      "hash": "sha256:c228372b01c7478327a93ccb59aa00ba3c307e0a27ccfdd2683100d38005d1ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LVB40041915",
+      "hash": "sha256:96ec54ff96c920b9cde1e58fd99bc67cc984f858e40457c7c6acb01b79f6eed2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LVB40045704",
+      "hash": "sha256:751c157b276f2f4460fa59c0e63178564f19a7a6f81d86f6777007b7fe5cfcb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -270,6 +326,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VbgJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Vlbg 1988 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Vlbg 1988 §68",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Strafen.lean"
       ]
     }
   ]

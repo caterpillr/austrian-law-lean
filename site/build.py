@@ -2070,6 +2070,7 @@ FRAGEN_GRUPPE = {
     "WildschadenWest": 4,  # AustrianLawLean/Fragen/WildschadenWest.lean
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
+    "Jagdschutz": 4,  # AustrianLawLean/Fragen/Jagdschutz.lean (Jagdschutz und Jagdstrafen Stmk, Tirol, Vbg)
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
