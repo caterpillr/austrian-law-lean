@@ -146,7 +146,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BgldStrG/Anrainer.lean"
+        "AustrianLawLean/BgldStrG/Anrainer.lean",
+        "AustrianLawLean/BgldStrG/Benuetzung.lean"
       ],
       "land": "Burgenland",
       "historisch": [
@@ -180,6 +181,219 @@
         "AustrianLawLean/BgldStrG/Anrainer.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40005847",
+      "hash": "sha256:8ec6e92aa2a39c4fe794cb4bc581f1a24536eaa06717af083549201f72fca3e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40005848",
+      "hash": "sha256:30dc364bb8f0a0e04252dd120cefaa1bb931d860fa95eaf8d1e14f10ef9a4a74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40005850",
+      "hash": "sha256:b2e79d207d41137d290b71481ef73d5245cd2ce6f8cd3683e7a5b5e142a1dce8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40005851",
+      "hash": "sha256:28bbd1bd06bc34b3ec83c61f4c227c71f9b345bce434c655b7dd40c399d6a07c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40028077",
+      "hash": "sha256:4134ecb0c1bb07a53c8042f3e3f43601e921a759139706dad8b71d0a2f2cd779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ],
+      "historisch": [
+        "LBG40007623"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40028078",
+      "hash": "sha256:8e40ee7c69b0a98b1eb039121d0ffa161bda86c7f5557e249f264632db812331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40028082",
+      "hash": "sha256:e79d213b0d3333ae4301711ca231200eb1712426dbd39264571e9e320fd7dbf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Baulast.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40005855",
+      "hash": "sha256:af2fe177e4a3ea2777c451f8a5e985387f98760d9218866a22c49fbde565f0f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40005856",
+      "hash": "sha256:e7b6d7bbb7759d7f5e457bddebf18cbdefa43ea1b3147d1269602782b663baf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40005857",
+      "hash": "sha256:aea7bd9e23a07333b6ad7e93aef48519a7707145a25ee3cc9021606449b5cfa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40005858",
+      "hash": "sha256:08d53a3bdd38e484423713b509331e39ee25cba78b253ddbe84738da803b617b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40005859",
+      "hash": "sha256:847a5740d0850352a0ffb2d0e9f7e4e33e7ab06283ea894f1cba35cac75cdbbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40005860",
+      "hash": "sha256:24ea2d3722fb111214f96f7182a39d0680fc43f79e54d309bc8cb33fadf232d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Gueterweg.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40005863",
+      "hash": "sha256:c1800caeaee393abb5e96d3bbd67782de7602b9de804e7850f8ca31a149e0a5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG40005874",
+      "hash": "sha256:af370e3db59f614cb6d48483a9791cfae73f94007c4d4f345fa17c83e8419102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Benuetzung.lean"
+      ]
     }
   ]
 }
