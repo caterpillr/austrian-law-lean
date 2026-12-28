@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Tiroler Gemeindeordnung 2001, Gesetzesnummer 20000101, Fassung vom 28. Dezember 2026, CC BY 4.0:
 § 129 (`LTI40046614`), § 133 (`LTI40050189`), § 134 (`LTI40017094`), § 135 (`LTI40056186`, seit 14. November 2026; davor `LTI40049782`), § 136 (`LTI40017096`),
-§ 137 (`LTI40017098`), § 138 (`LTI40017099`), § 141 (`LTI40042550`, seit 12. Juli 2019), § 142 (`LTI40033553`), § 142a (`LTI40050190`).
+§ 137 (`LTI40017098`), § 138 (`LTI40017099`), § 141 (`LTI40042550`, seit 12. Juli 2019), § 142 (`LTI40033553`).
 
 Zitate:
 * **§ 129 Abs 1:** „wenn dies a) bei einem Gemeindeverband, der Angelegenheiten der Hoheitsverwaltung besorgen soll, die Funktion der beteiligten
