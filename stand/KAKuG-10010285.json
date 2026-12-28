@@ -164,15 +164,133 @@
       "kurz": "KAKuG",
       "gesetzesnummer": "10010285",
       "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40211919",
+      "hash": "sha256:b0f9030c212885cf6a4da00ace21abd2d749d59956a57c00b3f602f664d75150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40120525",
+      "hash": "sha256:1d3f6ab1280ab24fc82c5e832002c04cf6d588f2151439c57c597991138017de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
       "nummer": "5a",
       "dokumentnummer": "NOR40203839",
       "hash": "sha256:634e3c269b422c9217a411fa154f6e0da4950bc5f9b99564998cb8a6c17c85e4",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KAKuG/Aufnahme.lean"
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Patientenrechte.lean"
       ],
       "notiz": "Wartezeiten (Sonderfächer, elektive Operationen)"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40211920",
+      "hash": "sha256:67a60a1e4484a199cbc421131270d9298acfc21ce28766fb3d23461cd5d299ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40120533",
+      "hash": "sha256:5f41f6edbc1c9edcf210180fc46e33a37318147ae23e743de2e4aff1f5855dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40211921",
+      "hash": "sha256:3f006c4b6052e79dca4fe3393f8a0b642882a2a2b764ee9b548e3f701a0aa701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Betriebsformen.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40179626",
+      "hash": "sha256:885bf9313190ff0135f26b5039a8b8d50d3da6e8d2b4589f8e33347dc218c4c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40179627",
+      "hash": "sha256:292dc088a8af2b0b9a251daf7e19276a704ea73b2454185ffadb02e99a03a8cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40112688",
+      "hash": "sha256:cca122f066249cc350841896808a2145d6b49e9a4bbdf06816f0d7a4c0599bf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40179628",
+      "hash": "sha256:57696242b6d2d045df9ce089422971311f4add9b7cc1c2407c6c91ac69791667",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
     },
     {
       "kurz": "KAKuG",
@@ -567,6 +685,246 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KAKuG/OrganeUndAusland.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aenderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Patientenrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Patientenrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Patientenrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §5c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Betriebsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Betriebsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Betriebsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §6a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §7b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Leitung.lean"
       ]
     },
     {
