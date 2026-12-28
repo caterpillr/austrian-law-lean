@@ -52,7 +52,7 @@ theorem gewerbliche_pruefung_fuer_unternehmer :
     Anerkennung.anerkennung .unternehmer .anderePruefung false true .teilweise ⟨2026, 12, 1⟩ = .bescheidTeilweise := by decide
 
 /-- **Ich darf nur selbst unterrichten, habe Lehrkräfte angezeigt, und die Behörde antwortet nicht. Darf ich sie nach vier Wochen
-    einsetzen?** Ja (§ 6 Abs 1c Tiroler Schischulgesetz); Beispiel: vollständige Anzeige am 2. März 2026, Einsatz ab 31. März 2026. -/
+    einsetzen?** Ja, wenn die Anzeige vollständig belegt war (§ 6 Abs 1c Tiroler Schischulgesetz); Beispiel: vollständige Anzeige am 2. März 2026, Einsatz ab 31. März 2026. -/
 theorem schweigen_der_behoerde :
     Gebiete.lehrkraefteErlaubt Fristende.kalender2026 ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 31⟩ = .ja := by decide
 

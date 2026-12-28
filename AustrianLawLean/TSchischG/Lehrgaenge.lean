@@ -47,6 +47,9 @@ Das Gesetz trat nach § 59 Abs 1 mit dem Ablauf des Kundmachungstages in Kraft; 
 30. September 2010 verlangten § 21 Abs 4 (RIS `LTI40044407`) nur die Landesschilehrerprüfung, § 23 Abs 4 (`LTI40044409`) die
 Diplomschilehrerprüfung ohne Bereich und § 33 Abs 3 (`LTI40044411`) die Diplomschilehrerprüfung. Vor dem 1. Oktober 2010 antwortet das Modell
 für diese drei Lehrgänge mit `offen` (ältere Fassungen nicht modelliert); vor dem 3. Februar 1995 bei allen.
+`folge` (§ 35, gelesene Fassung ab 30. Juli 2020, `LTI40044650`) kennt keinen Stichtag und gibt nur diese Fassung wieder. Ob anerkannte
+(§ 37) oder gleichgehaltene (§ 58 Abs 2) Prüfungen als „bestanden“ in den `Nachweise`n zählen, prüft dieses Modul nicht: Der Aufrufer
+setzt das Feld.
 
 ## Rechtsprechung
 
@@ -115,7 +118,7 @@ Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SchischulG Tir 1995‘ bei V
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17 bis 33, § 35 Tiroler Schischulgesetz 1995 | `anwaerterlehrgang_vor_dem_sechzehnten`, `diplom_ohne_eignung`, `diplom_snowboard_braucht_snowboardlehrer`, `landeslehrgang_braucht_anwaerterpruefung`, `ablehnung_nur_bei_nein`
+-- Modultabelle: §§ 17 bis 33, § 35 Tiroler Schischulgesetz 1995 | `anwaerterlehrgang_vor_dem_sechzehnten`, `diplom_snowboard_braucht_snowboardlehrer`, `landeslehrgang_braucht_anwaerterpruefung`, `ablehnung_nur_bei_nein`
 
 namespace AustrianLawLean.TSchischG.Lehrgaenge
 
@@ -301,7 +304,7 @@ theorem diplom_snowboard_braucht_snowboardlehrer (n : Nachweise) (h : n.snowboar
     erfuellt (.diplomschilehrer .snowboard) n = .nein := by
   simp [erfuellt, Wertung.ofBool, h]
 
-/-- **Satz (§§ 21, 23, 32a):** Die Diplom- und Führerlehrgänge hängen nicht von Schulpflicht, Eignung oder Zeugnis ab. -/
+/-- **Satz (§§ 21, 23, 32a):** Die Diplom- und Führerlehrgänge hängen nicht von Schulpflicht, Eignung oder Zeugnis ab. Ausgewiesen: entfaltet die Definition. -/
 theorem diplom_ohne_eignung (b : Bereich) (n : Nachweise) (s z : Bool) (e : Wertung) :
     erfuellt (.diplomschilehrer b) { n with schulpflichtBeendet := s, eignung := e, zeugnis := z } = erfuellt (.diplomschilehrer b) n ∧
     erfuellt (.schifuehrer b) { n with schulpflichtBeendet := s, eignung := e, zeugnis := z } = erfuellt (.schifuehrer b) n ∧

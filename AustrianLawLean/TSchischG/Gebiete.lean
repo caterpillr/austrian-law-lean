@@ -85,7 +85,7 @@ Behörde); die Tage zwischen dem rechnerischen und dem verschobenen Ende sind `o
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4, § 6 Abs 1a, 1c, 4, § 7 Tiroler Schischulgesetz 1995 | `lehrkraefte_nach_fristablauf`, `untersagung_in_frist`, `kinderbetreuung_unterricht`, `zusammenlegung_braucht_grund`
+-- Modultabelle: § 4, § 6 Abs 1a, 1c, 4, § 7 Tiroler Schischulgesetz 1995 | `lehrkraefte_nach_fristablauf`, `untersagung_in_frist`, `zusammenlegung_braucht_grund`
 
 namespace AustrianLawLean.TSchischG.Gebiete
 
@@ -99,10 +99,21 @@ open AustrianLawLean.Grundlagen.Fristende
 def zusammenlegungZulaessig (besserBetreuung wenigBetriebe zusammenhaengend : Wertung) : Wertung :=
   Wertung.oder besserBetreuung (Wertung.oder wenigBetriebe zusammenhaengend)
 
+/-- Wie weit eine Verordnung nach § 4 Abs 2 das Gemeindegebiet erfasst. Bei `teilweise` bildet der Rest weiter ein Schischulgebiet
+    („soweit“), das ganze Gemeindegebiet für sich aber nicht mehr; das Ergebnis dafür ist `offen`. -/
+inductive Zusammenfassung where
+  | keine
+  | teilweise
+  | ganz
+  deriving DecidableEq, Repr
+
 /-- § 4 Abs 1: Ist das Gemeindegebiet ein Schischulgebiet für sich? Nur ohne Zusammenfassung durch Verordnung.
 
     @key 10000183/p4/abs1 -/
-def gemeindeIstGebiet (durchVerordnungZusammengefasst : Bool) : Bool := !durchVerordnungZusammengefasst
+def gemeindeIstGebiet : Zusammenfassung → Wertung
+  | .keine => .ja
+  | .teilweise => .offen
+  | .ganz => .nein
 
 /-- **Satz (§ 4 Abs 2):** Steht fest, dass keiner der drei Gründe vorliegt, ist eine Zusammenfassung nicht zulässig; liegt einer vor, ist
     sie zulässig. -/
@@ -141,18 +152,22 @@ def fristende (k : Fristkalender) (beginn : Datum) : Ende :=
 /-- Fassungsbeginn des gelesenen § 6. -/
 def gelesenAb : Datum := ⟨2012, 1, 1⟩
 
-/-- § 2 Abs 1 Z 2 Verwaltungsrechtliches COVID-19-Begleitgesetz (NOR40222503): Die Zeit vom 22. März bis 30. April 2020 wird in
-    Entscheidungsfristen nicht eingerechnet. Liegt die Vierwochenfrist in diesem Zeitraum, rechnet das Modell sie nicht (**Lesart:** die
-    Frist des § 6 ist eine Entscheidungsfrist; keine Rechtsprechung gesucht). -/
+/-- § 2 Abs 1 Verwaltungsrechtliches COVID-19-Begleitgesetz (NOR40222503): Die Zeit vom 22. März bis 30. April 2020 wird in
+    Entscheidungsfristen nicht eingerechnet (Z 2), und im Anwendungsbereich der Z 2 verlängert sich die Entscheidungsfrist um sechs Wochen, eine
+    kürzere nur um ihre eigene Dauer. Ob die Verlängerung auch Fristen trifft, die nach dem 30. April 2020 begonnen haben, ist nicht geprüft;
+    das Modell nimmt deshalb alle Fristen als berührt, die bis 31. Dezember 2020 (Außerkrafttreten der gelesenen Fassung) begonnen und den
+    22. März 2020 erreicht haben (**Lesart:** die Frist des § 6 ist eine Entscheidungsfrist; keine Rechtsprechung gesucht). -/
 def covidBeruehrt (k : Fristkalender) (beginn : Datum) : Bool :=
-  Datum.le beginn ⟨2020, 4, 30⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ (fristende k beginn).spaet)
+  Datum.le beginn ⟨2020, 12, 31⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ (fristende k beginn).spaet)
 
-/-- Die Lage ohne Entscheidung der Behörde: vor dem Fristablauf `nein`, danach `ja`, dazwischen `offen`. Berührt die Frist die
-    COVID-Unterbrechung, bleibt sie bis zum ungehemmten frühesten Ende `nein` und ist erst nach dem ungehemmten spätesten Ende zuzüglich 45
-    Tagen (40 Tage Unterbrechung samt Verschiebung am Fristende) `ja`, dazwischen `offen`. -/
+/-- Die Lage ohne Entscheidung der Behörde: bis zum rechnerischen Ende `nein` (eine Unterbrechung oder Verlängerung macht die Frist nie
+    kürzer), danach bis zum spätesten Ende `offen`, danach `ja`. Berührt die Frist die COVID-Unterbrechung, bleibt sie länger `offen`: `ja`
+    erst nach dem 30. Juni 2020 und nach dem um die vier Wochen verlängerten Ende. -/
 def ohneEntscheidung (k : Fristkalender) (beginn tag : Datum) : Wertung :=
   if tag.toTag ≤ (fristende k beginn).frueh then .nein
-  else if (fristende k beginn).spaet + (if covidBeruehrt k beginn then 45 else 0) < tag.toTag then .ja
+  else if covidBeruehrt k beginn then
+    (if Datum.toTag ⟨2020, 6, 30⟩ < tag.toTag ∧ (fristende k beginn).spaet + 28 < tag.toTag then .ja else .offen)
+  else if (fristende k beginn).spaet < tag.toTag then .ja
   else .offen
 
 /-- Die Lage bei einer Untersagung am Tag `am`: bis zum Vortag wie ohne Entscheidung; ab `am` `nein`, wenn sie in der Frist liegt,
@@ -217,8 +232,9 @@ theorem lehrkraefte_frist_beispiele :
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 6, 1⟩) ⟨2026, 3, 10⟩ = .nein ∧
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 6, 1⟩) ⟨2026, 4, 15⟩ = .ja ∧
     lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2020, 4, 8⟩ = .offen ∧
-    lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2020, 3, 11⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2021, 3, 1⟩ = .ja ∧
-    lehrkraefteErlaubt k ⟨2020, 5, 4⟩ .keine ⟨2020, 6, 30⟩ = .ja := by decide
+    lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2020, 4, 7⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2026, 1, 1⟩ = .ja ∧
+    lehrkraefteErlaubt k ⟨2020, 5, 4⟩ .keine ⟨2020, 6, 1⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2020, 5, 4⟩ .keine ⟨2020, 6, 30⟩ = .offen ∧
+    lehrkraefteErlaubt k ⟨2021, 1, 4⟩ .keine ⟨2021, 3, 1⟩ = .ja := by decide
 
 /-! ## Rechte der Schischulinhaber (§ 7) -/
 
@@ -276,7 +292,7 @@ theorem sonstige_nicht_fuer_unterricht (g : Wertung) (stichtag : Datum) (h : Dat
   simp [darfHeranziehen, h]
 
 /-- **Satz (§ 7 Abs 2 Satz 2):** Kinderbetreuungspersonen sind für das Führen nicht genannt; für den Unterricht hängt es an den Maßgaben des
-    § 10 (`offen`). -/
+    § 10 (`offen`). Ausgewiesen: entfaltet die Definition. -/
 theorem kinderbetreuung_unterricht :
     darfHeranziehen .kinderbetreuungsperson .unterricht ⟨2026, 1, 1⟩ = .offen ∧
     darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum ⟨2026, 1, 1⟩ = .nein := by
@@ -287,7 +303,7 @@ theorem schischulrechte_beispiele :
     recht .anlagen none ⟨2026, 1, 1⟩ = .ja ∧ recht .anlagen (some .nein) ⟨2026, 1, 1⟩ = .nein ∧
     recht .anlagen none ⟨2010, 9, 30⟩ = .offen ∧ recht .unterricht none ⟨2010, 9, 30⟩ = .ja ∧
     recht .unterricht (some .ja) ⟨2010, 9, 30⟩ = .offen ∧ recht .fuehrenFreierSchiraum (some .offen) ⟨2026, 1, 1⟩ = .offen ∧
-    gemeindeIstGebiet false = true ∧ gemeindeIstGebiet true = false ∧
+    gemeindeIstGebiet .keine = .ja ∧ gemeindeIstGebiet .teilweise = .offen ∧ gemeindeIstGebiet .ganz = .nein ∧
     darfHeranziehen (.sonstige .ja) .anlagen ⟨2026, 1, 1⟩ = .ja ∧ darfHeranziehen (.sonstige .ja) .anlagen ⟨2010, 9, 30⟩ = .offen ∧
     darfHeranziehen .lehrkraft .fuehrenFreierSchiraum ⟨2026, 1, 1⟩ = .offen ∧
     recht .unterricht none ⟨1995, 2, 2⟩ = .offen ∧ recht .unterricht none ⟨1995, 2, 3⟩ = .ja ∧
