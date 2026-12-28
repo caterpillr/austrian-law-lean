@@ -4,12 +4,14 @@ import AustrianLawLean.StKJHG.Erziehungshilfen
 import AustrianLawLean.StKJHG.Adoption
 import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.StKJHG.Anwaltschaft
+import AustrianLawLean.ABGB.KjhtAufgaben
+import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
 
 /-!
 # Fragen: Kinder- und Jugendhilfe in der Steiermark
 
 Beispielfragen an die Module `StKJHG/Zustaendigkeit`, `Einrichtungen`, `Erziehungshilfen`, `Adoption`, `Kostentragung` und
-`Anwaltschaft`. Die Antworten gelten im Modell, für die genannten Angaben und für die geltende Fassung (28. 12. 2026).
+`Anwaltschaft`; zur Gefahr im Verzug auch an `ABGB/KjhtAufgaben` und `AussStrG/VorlaeufigeMassnahmenKjht`. Die Antworten gelten im Modell, für die genannten Angaben und für die geltende Fassung (28. 12. 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -20,11 +22,16 @@ open AustrianLawLean.StKJHG
 
 /-- **Frage:** Die Jugendhilfe in der Steiermark will Ihr Kind außerhalb der Familie unterbringen. Sie sind nicht einverstanden.
 Kann sie das ohne Gericht mit einem Bescheid anordnen?
-**Antwort:** Nein. Die Erziehungshilfe wird nicht mit Bescheid angeordnet. Ohne Ihre Zustimmung muss die Jugendhilfe bei Gericht
-die nötigen Verfügungen beantragen. Bei Gefahr im Verzug handelt sie sofort und stellt den Antrag beim Gericht. -/
+**Antwort:** Nein. Ohne Ihre Zustimmung muss die Jugendhilfe bei Gericht die nötigen Verfügungen beantragen. Bei Gefahr im Verzug
+handelt sie sofort und muss unverzüglich, spätestens binnen acht Tagen, zum Gericht. Sie können dann binnen vier Wochen ab Beginn beim Gericht
+prüfen lassen, ob die Maßnahme zulässig ist. -/
 theorem frage_stmk_ohne_zustimmung :
     Erziehungshilfen.grundlage ⟨2026, 3, 1⟩ false false false false = some .gerichtsantrag ∧
-    Erziehungshilfen.grundlage ⟨2026, 3, 1⟩ true false false false = some .sofortUndAntrag := by
+    Erziehungshilfen.grundlage ⟨2026, 3, 1⟩ true false false false = some .sofortUndAntrag ∧
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsfristEnde107a1 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ =
+      (⟨2026, 3, 30⟩ : Datum).toTag ∧
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsrecht107a1 ⟨2026, 3, 2⟩ true .betroffenObsorge = some .besteht ∧
+    ABGB.KjhtAufgaben.antragRechtzeitig 9 .ja = .nein := by
   decide
 
 /-- **Frage:** Sie sind mit der Hilfe der steirischen Jugendhilfe einverstanden und haben das mündlich zugesagt. Reicht das?
@@ -42,7 +49,7 @@ theorem frage_stmk_zwei_fachkraefte :
     Erziehungshilfen.einschaetzungOrdnungsgemaess ⟨2026, 3, 1⟩ 1 = some false := by
   decide
 
-/-- **Frage:** Der Hilfeplan Ihres Kindes wurde am 15. März 2025 zuletzt überprüft. Heute ist der 1. Februar 2027. Ist die
+/-- **Frage:** Der Hilfeplan der steirischen Jugendhilfe für Ihr Kind wurde am 15. März 2025 zuletzt überprüft. Heute ist der 1. Februar 2027. Ist die
 jährliche Überprüfung versäumt?
 **Antwort:** Ja. Das ganze Jahr 2026 ist ohne Überprüfung verstrichen. -/
 theorem frage_stmk_jahresueberpruefung :

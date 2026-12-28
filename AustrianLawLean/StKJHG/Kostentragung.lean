@@ -20,6 +20,10 @@ nach Maßgabe des § 43 Kostenzuschüsse gewährt.“ Abs 3: „Die Inanspruchna
 kann ein Kostenzuschuss gewährt werden, wenn damit eine eigenständige Wahrnehmung der Pflege und Erziehung zur Förderung der
 Entwicklung des Kindes oder des Jugendlichen erwartet werden kann.“
 
+§ 43 Abs 1 Satz 1: „Die Landesregierung hat durch Verordnung zu bestimmen, für welche Präventivhilfen ein Kostenzuschuss gewährt
+werden kann.“ Abs 5 Satz 1: „Die gemäß Abs. 1 und 3 antragsberechtigten Personen sind verpflichtet, jede Änderung der
+Voraussetzungen für die Zuerkennung eines Kostenzuschusses unverzüglich zu melden.“
+
 § 43 Abs 3 Satz 3: „Als Höchstgrenze für die Gewährung von Kostenzuschüssen gilt das durch Verordnung gemäß § 34 Abs. 3
 festgelegte Pflegekindergeld.“ Abs 4: „Ein Kostenzuschuss wird erst ab Antragstellung gewährt.“
 
@@ -45,11 +49,14 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 * **Ab Antragstellung.** Der Tag des Antrags zählt mit.
 * **Rückerstattung.** Zurückzuerstatten ist, was *durch* die Verletzung der Meldepflicht zu Unrecht empfangen wurde. Für Beträge,
   die aus anderen Gründen zu Unrecht gezahlt wurden, ordnet Abs 5 nichts an (`none`).
-* **Wer melden muss.** Abs 5 nennt die nach ‚Abs. 1 und 3‘ Antragsberechtigten. Abs 1 der geltenden Fassung kennt keine
-  Antragsberechtigten, der Antrag steht in Abs 2. Nach dem Wortlaut trifft die Pflicht Antragsteller nach Abs 2 nicht; die
-  Gegenlesart (ein bei der Umstellung der Absätze nicht angepasster Verweis, gemeint ist Abs 2) ist möglich. `rueckerstattung`
-  gibt für Abs 2 `none`, nicht `nein`. Bis 18. 12. 2017 stand der Antrag des Kindes und der Unterhaltspflichtigen in Abs 1
-  (`LST40014829`); damals erfasste der Verweis alle Antragsteller.
+* **Wer melden muss.** Abs 5 nennt die nach ‚Abs. 1 und 3‘ Antragsberechtigten. Abs 1 der geltenden Fassung ist eine reine
+  Verordnungsermächtigung ohne Antragsberechtigte, der Antrag steht in Abs 2. Die Gegenlesart (ein bei der Umstellung der
+  Absätze nicht angepasster Verweis, gemeint ist Abs 2) ist deutlich stärker, weil der Verweis sonst ins Leere geht. Weil der
+  Wortlaut Antragsteller nach Abs 2 aber nicht nennt, geben `meldepflicht` und `rueckerstattung` für sie `offen` bzw. `none`,
+  nicht `nein`. Bis 18. 12. 2017 stand der Antrag des Kindes und der Unterhaltspflichtigen in Abs 1 (`LST40014829`); damals
+  erfasste der Verweis alle Antragsteller.
+* **Andere Rückforderung.** `none` betrifft nur § 43 Abs 5. Zu Unrecht Empfangenes kann außerdem nach Bereicherungsrecht
+  zurückverlangt werden (Privatwirtschaftsverwaltung); das ist nicht modelliert.
 
 ## Geltungsbeginn
 
@@ -136,6 +143,13 @@ Zeitraum wie dieses. Ein höherer Betrag wird gedeckelt.
 def zuschussHoechstens (tag : Datum) (pflegekindergeldCent betragCent : Nat) : Option Nat :=
   if Datum.lt tag ⟨2013, 12, 31⟩ then none else some (min betragCent pflegekindergeldCent)
 
+/-- § 43 Abs 5 Satz 1: Muss jede Änderung der Voraussetzungen unverzüglich gemeldet werden? `antragNachAbs3`: wie bei
+`rueckerstattung`. Ja für Antragsteller nach Abs 3 und bis 18. 12. 2017 für alle; für Antragsteller nach Abs 2 seit 19. 12. 2017
+`offen` (siehe Lesarten). `offen` vor dem 31. 12. 2013. -/
+def meldepflicht (tag : Datum) (antragNachAbs3 : Bool) : Wertung :=
+  if Datum.lt tag ⟨2013, 12, 31⟩ then .offen
+  else if antragNachAbs3 || Datum.lt tag ⟨2017, 12, 19⟩ then .ja else .offen
+
 /-- § 43 Abs 5: Rückerstattung. `antragNachAbs3`: der Empfänger war nach Abs 3 antragsberechtigt (bis 18. 12. 2017 ohne
 Bedeutung: Der Verweis auf Abs 1 und 3 erfasste damals alle Antragsteller). `some true`: der Betrag wurde durch Verletzung der
 Meldepflicht zu Unrecht empfangen; `none`: Abs 5 ordnet nach seinem Wortlaut nichts an (nicht zu Unrecht, nicht durch die
@@ -203,6 +217,12 @@ example : rueckerstattung ⟨2026, 1, 1⟩ false true true = none := by decide
 example : rueckerstattung ⟨2017, 12, 18⟩ false true true = some true := by decide
 example : rueckerstattung ⟨2017, 12, 19⟩ false true true = none := by decide
 example : rueckerstattung ⟨2013, 12, 30⟩ true true true = none := by decide
+example : meldepflicht ⟨2026, 1, 1⟩ true = .ja := by decide
+example : meldepflicht ⟨2026, 1, 1⟩ false = .offen := by decide
+example : meldepflicht ⟨2017, 12, 18⟩ false = .ja := by decide
+example : meldepflicht ⟨2017, 12, 19⟩ false = .offen := by decide
+example : meldepflicht ⟨2013, 12, 30⟩ true = .offen := by decide
+example : meldepflicht ⟨2013, 12, 31⟩ false = .ja := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .vereinbarung = some true := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .sonstiges = none := by decide
 

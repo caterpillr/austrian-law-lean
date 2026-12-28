@@ -43,7 +43,8 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 
 * LVwG Steiermark 40.14-2407/2025 (11. 7. 2025), ECLI:AT:LVWGST:2025:LVwG.40.14.2407.2025.5 (Rechtssatz): »Nach der
   Rechtsprechung des VwGH ist die Jugendwohlfahrtsbehörde bei der Gewährung von Hilfen zur Erziehung nicht zu hoheitlichem
-  Einschreiten ermächtigt.« (VwGH 93/11/0221, 2011/11/0055, beide zum Jugendwohlfahrtsrecht vor diesem Gesetz). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
+  Einschreiten ermächtigt.« (VwGH 93/11/0221 zum Jugendwohlfahrtsrecht vor diesem Gesetz; der Rechtssatz nennt daneben 2011/11/0055; unter dieser Zahl steht im RIS eine
+  Entscheidung zum Tiroler Krankenanstaltenrecht, gemeint ist offenbar 2011/11/0005, siehe unten). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
   Zustimmung ist nach § 30 Abs 1 das Gericht anzurufen (`grundlage`).
 * VwGH 2011/11/0005 (26. 6. 2012), ECLI:AT:VWGH:2012:2011110005.X02 (Rechtssatz, zum Jugendwohlfahrtsgesetz 1991): Bei der
   Gewährung von Hilfen zur Erziehung schreitet die Behörde nicht hoheitlich ein; die Verwaltungsverfahrensgesetze gelten
@@ -70,6 +71,13 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 sich nur in Abs 4 (‚Daten‘ statt ‚personenbezogene Daten‘), der nicht modelliert ist. § 50 Abs 1: Hilfen
 zur Erziehung nach dem 5. Abschnitt StJWG 1991 sind als Erziehungshilfen weiterzuführen, Vereinbarungen nach § 38 Abs 1 StJWG
 1991 „bleiben aufrecht und gelten als Vereinbarungen gemäß § 29“ (`grundlage` mit `vereinbarungBesteht`).
+
+## Fristen neben diesem Gesetz (nicht hier gerechnet)
+
+* § 211 Abs 1 ABGB: Bei Gefahr im Verzug beantragt der Träger die gerichtliche Entscheidung unverzüglich, jedenfalls innerhalb
+  von acht Tagen (`ABGB.KjhtAufgaben`).
+* § 107a AußStrG: Das Kind oder die Person, in deren Obsorge eingegriffen wurde, kann die vorläufige Maßnahme binnen vier
+  Wochen nach ihrem Beginn prüfen lassen, nach ihrem Ende binnen drei Monaten (`AussStrG.VorlaeufigeMassnahmenKjht`).
 
 ## Nicht modelliert
 
@@ -129,7 +137,7 @@ inductive Art where
 
 /-- § 27 Abs 1 und § 28 Abs 1: Art der Erziehungshilfe. Ist die Gefährdung zu Hause abwendbar, gilt § 27; ist sie nur außerhalb
 abwendbar, § 28 (nur bei Betrauung zur Gänze). Ein gefährdetes Kindeswohl ist auch nicht gewährleistet: Für § 27 genügt eines
-von beiden. -/
+von beiden. Vorausgesetzt ist, dass es um Kinder oder Jugendliche geht (§§ 27, 28); das Alter wird nicht geprüft. -/
 def art (stichtag : Datum) (l : Lage) : Art :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else match l.abwendbarZuHause with
@@ -162,7 +170,8 @@ inductive Grundlage where
 
 /-- §§ 29 und 30, § 50 Abs 1: Auf welcher Grundlage wird gewährt? `vereinbarungBesteht`: eine schriftlich geschlossene und nicht
 schriftlich aufgekündigte Vereinbarung, auch eine alte nach § 38 Abs 1 StJWG 1991. Bei Gefahr im Verzug ist sofort zu
-gewähren; sonst entscheiden Vereinbarung und Zustimmung. `none` vor dem 31. 12. 2013. -/
+gewähren; sonst entscheiden Vereinbarung und Zustimmung. Vorausgesetzt ist, dass die Erziehungshilfe notwendig ist (§ 30 Abs 1); das
+prüft die Funktion nicht. `none` vor dem 31. 12. 2013. -/
 def grundlage (stichtag : Datum) (gefahrImVerzug zustimmung schriftlich vereinbarungBesteht : Bool) : Option Grundlage :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else some (if gefahrImVerzug then
@@ -185,9 +194,9 @@ def fehlendeAngaben (angaben : List Pflichtangabe) : List Pflichtangabe :=
   pflichtangaben.filter (fun a => !angaben.contains a)
 
 /-- § 26 Abs 2: Ist die jährliche Überprüfung am Tag `heute` eingehalten? `letzte`: Tag der letzten Überprüfung (bzw. der
-Erstellung des Plans). Bis zum Jahrestag ja, nach Ablauf eines ganzen Kalenderjahres ohne Überprüfung nein, dazwischen offen. -/
+Erstellung des Plans). Liegt `heute` davor, `offen` (unmögliche Angabe). Bis zum Jahrestag ja, nach Ablauf eines ganzen Kalenderjahres ohne Überprüfung nein, dazwischen offen. -/
 def jahresueberpruefung (letzte heute : Datum) : Wertung :=
-  if Datum.lt letzte ⟨2013, 12, 31⟩ then .offen
+  if Datum.lt letzte ⟨2013, 12, 31⟩ || Datum.lt heute letzte then .offen
   else if Datum.le heute (Datum.plusJahre letzte 1) then .ja
   else if letzte.jahr + 1 < heute.jahr then .nein
   else .offen
@@ -243,11 +252,14 @@ example : grundlage ⟨2026, 3, 1⟩ true false false true = some .sofortAntragO
 example : fehlendeAngaben [.obsorgeUmfang, .hilfe] = [.erwarteteDauer] := by decide
 example : fehlendeAngaben pflichtangaben = [] := by decide
 /-! Grenztage der Jahresüberprüfung nach der Überprüfung am 15. 3. 2025. -/
+example : jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2025, 3, 14⟩ = .offen := by decide +kernel
 example : jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .ja := by decide +kernel
 example : jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2026, 3, 16⟩ = .offen := by decide +kernel
 example : jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2026, 12, 31⟩ = .offen := by decide +kernel
 example : jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
 example : jahresueberpruefung ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .ja := by decide +kernel
 example : jahresueberpruefung ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .offen := by decide +kernel
+example : jahresueberpruefung ⟨2013, 12, 31⟩ ⟨2013, 12, 31⟩ = .ja := by decide +kernel
+example : jahresueberpruefung ⟨2013, 12, 30⟩ ⟨2014, 1, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StKJHG.Erziehungshilfen

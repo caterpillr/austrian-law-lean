@@ -100,9 +100,10 @@ def akteneinsicht (stichtag : Datum) (a : Aufgabe) : Option Bool :=
     | .besonders => some true
     | .allgemein => none
 
-/-- § 40 Abs 4: Ist die Berichtspflicht am Tag `heute` eingehalten? `letzter`: Tag des letzten Berichts. -/
+/-- § 40 Abs 4: Ist die Berichtspflicht am Tag `heute` eingehalten? `letzter`: Tag des letzten Berichts. Liegt `heute`
+davor, `offen` (unmögliche Angabe). -/
 def berichtspflichtEingehalten (letzter heute : Datum) : Wertung :=
-  if Datum.lt letzter ⟨2013, 12, 31⟩ then .offen
+  if Datum.lt letzter ⟨2013, 12, 31⟩ || Datum.lt heute letzter then .offen
   else if Datum.le heute (Datum.plusJahre letzter 2) then .ja
   else if letzter.jahr + 2 < heute.jahr then .nein
   else .offen
@@ -136,8 +137,11 @@ example : entgeltZulaessig 0 = true := by decide
 example : entgeltZulaessig 500 = false := by decide
 example : akteneinsicht ⟨2026, 1, 1⟩ .besonders = some true := by decide
 example : akteneinsicht ⟨2026, 1, 1⟩ .allgemein = none := by decide
+example : berichtspflichtEingehalten ⟨2024, 6, 1⟩ ⟨2024, 5, 31⟩ = .offen := by decide +kernel
 example : berichtspflichtEingehalten ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja := by decide +kernel
 example : berichtspflichtEingehalten ⟨2024, 6, 1⟩ ⟨2026, 6, 2⟩ = .offen := by decide +kernel
 example : berichtspflichtEingehalten ⟨2024, 6, 1⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+example : berichtspflichtEingehalten ⟨2013, 12, 31⟩ ⟨2013, 12, 31⟩ = .ja := by decide +kernel
+example : berichtspflichtEingehalten ⟨2013, 12, 30⟩ ⟨2014, 1, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StKJHG.Anwaltschaft
