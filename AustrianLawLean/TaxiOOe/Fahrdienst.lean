@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 32 Abs 1: Die Verordnung trat mit Ablauf des Kundmachungstages in Kraft (laut RIS seit 15. Mai 2021). § 32 Abs 2: § 8 erst ab
 1. Jänner 2022. § 32 Abs 3: § 16 ab 1. Jänner 2026. Die Fassung des § 8 vor LGBl. Nr. 111/2023 ist nicht gelesen; die Funktion zu § 8
-gibt für Tage vor dem 1. Jänner 2024 `none` (LGBl. Nr. 111/2023 ist im Dezember 2023 kundgemacht).
+gibt bei einem Stichtag vor 2024 `none` (LGBl. Nr. 111/2023 ist im Dezember 2023 kundgemacht).
 
 ## Rechtsprechung
 
@@ -82,9 +82,9 @@ theorem repraesentation_genau :
 /-- § 8 Abs 1 und 2: Für die neue Verwendung oder Zulassung als Taxi gilt Euro 6; bis Ablauf des 31. Dezember 2025 ausgenommen
 waren Fahrzeuge ausschließlich für Fahrten nach § 14 Abs 1a Z 2 bis 4 GelverkG. Vor dem 1. Jänner 2024 `none` (frühere Fassung nicht
 gelesen). -/
-def euro6BeiNeuzulassung (tag : Datum) (nurSchuelerUndCo : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2024, 1, 1⟩ then none
-  else some (!(nurSchuelerUndCo && Datum.le tag ⟨2025, 12, 31⟩))
+def euro6BeiNeuzulassung (stichtag : Datum) (nurSchuelerUndCo : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2024, 1, 1⟩ then none
+  else some (!(nurSchuelerUndCo && Datum.le stichtag ⟨2025, 12, 31⟩))
 
 theorem euro6_ausnahme_endet :
     euro6BeiNeuzulassung ⟨2025, 12, 31⟩ true = some false ∧ euro6BeiNeuzulassung ⟨2026, 1, 1⟩ true = some true ∧
@@ -94,9 +94,9 @@ theorem euro6_ausnahme_endet :
 /-- § 3 Abs 2 mit § 31 Abs 1: Klimaanlage Pflicht, außer ein bei Inkrafttreten schon als Taxi verwendetes Fahrzeug ohne sie bis
 Ablauf des 31. Dezember 2023. Für Fahrzeuge mit Ausnahmebewilligung des Landeshauptmanns nach der alten Verordnung sagt § 31 Abs 2
 nichts Zusätzliches zur Klimaanlage (Abs 1 bleibt unberührt). Vor dem 15. Mai 2021 `none`. -/
-def klimaanlagePflicht (tag : Datum) (altbestand : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2021, 5, 15⟩ then none
-  else some (!(altbestand && Datum.le tag ⟨2023, 12, 31⟩))
+def klimaanlagePflicht (stichtag : Datum) (altbestand : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2021, 5, 15⟩ then none
+  else some (!(altbestand && Datum.le stichtag ⟨2023, 12, 31⟩))
 
 theorem klima_altbestand_ausgelaufen :
     klimaanlagePflicht ⟨2023, 12, 31⟩ true = some false ∧ klimaanlagePflicht ⟨2024, 1, 1⟩ true = some true ∧
@@ -104,8 +104,8 @@ theorem klima_altbestand_ausgelaufen :
   decide
 
 /-- Ab dem 1. Jänner 2024 ist die Antwort für jeden Bestand „Pflicht“. -/
-theorem klima_ab_2024 (tag : Datum) (h1 : Datum.lt tag ⟨2021, 5, 15⟩ = false) (h2 : Datum.le tag ⟨2023, 12, 31⟩ = false)
-    (alt : Bool) : klimaanlagePflicht tag alt = some true := by
+theorem klima_ab_2024 (stichtag : Datum) (h1 : Datum.lt stichtag ⟨2021, 5, 15⟩ = false) (h2 : Datum.le stichtag ⟨2023, 12, 31⟩ = false)
+    (alt : Bool) : klimaanlagePflicht stichtag alt = some true := by
   cases alt <;> simp [klimaanlagePflicht, h1, h2]
 
 example : klimaanlagePflicht ⟨2026, 12, 27⟩ true = some true :=

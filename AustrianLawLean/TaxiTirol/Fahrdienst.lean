@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.TaxiTirol.Betrieb
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Tiroler Personenbeförderungs-Betriebsordnung 2020: Auskunft, Zahlung, Sitzplätze, Großveranstaltungen, Schülertransporte, Strafen
@@ -27,8 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 22: in Kraft seit 1. Jänner 2021. Die Änderungen durch VBl. Tirol Nr. 118/2023 und Nr. 114/2024 sind eingearbeitet; welche
-Bestimmungen sie betreffen und wie sie vorher lauteten, ist nicht gelesen. Die Funktionen ohne Stichtag geben den gelesenen Text
-wieder.
+Bestimmungen sie betreffen und wie sie vorher lauteten, ist nicht gelesen. Die Funktionen zu § 3 Abs 6, § 15 Abs 2 und § 21 Abs 2 geben bei einem Stichtag
+vor 2025 `none`; die übrigen haben keinen Stichtag und geben nur den gelesenen Text wieder.
 
 ## Rechtsprechung
 
@@ -60,6 +61,15 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.TaxiTirol.Fahrdienst
 
+open AustrianLawLean.Grundlagen (Datum)
+
+/-! ## Fassung (Stichtag) -/
+
+/-- Vor dem 1. Jänner 2025 ist der gelesene Text nicht sicher der damals geltende (VBl. Tirol Nr. 114/2024, ältere Fassungen nicht
+gelesen). Die Funktionen mit Stichtag geben dann `none`. -/
+def vorGelesenerFassung (stichtag : Datum) : Bool :=
+  Datum.lt stichtag ⟨2025, 1, 1⟩
+
 /-! ## Auskunft und Heranwinken (§ 2 Abs 4 und 7) -/
 
 /-- § 2 Abs 4 Satz 2: Außerhalb des Tarifgebiets ist der Fahrpreis unaufgefordert mitzuteilen, außer er wurde schon bei der Bestellung
@@ -90,11 +100,12 @@ theorem anwerben_tirol :
 /-- § 3 Abs 6 lit a und b: ausgenommen sind Fahrzeuge, die ausschließlich für Fahrten auf ärztliche Transportanweisung und/oder
 Schülerbeförderung dienen (a) oder ausschließlich für im Voraus bezahlte Fahrten (b). Eine Mischung aus a und b fällt unter keine
 lit (Lesart: die lit sind je für sich ausschließlich). -/
-def bargeldlosPflicht (nurTransportanweisungOderSchueler nurVorkasse : Bool) : Bool :=
-  !(nurTransportanweisungOderSchueler || nurVorkasse)
+def bargeldlosPflicht (stichtag : Datum) (nurTransportanweisungOderSchueler nurVorkasse : Bool) : Option Bool :=
+  if vorGelesenerFassung stichtag then none else some (!(nurTransportanweisungOderSchueler || nurVorkasse))
 
 theorem bargeldlos_tirol :
-    bargeldlosPflicht false false = true ∧ bargeldlosPflicht true false = false ∧ bargeldlosPflicht false true = false := by
+    bargeldlosPflicht ⟨2026, 1, 1⟩ false false = some true ∧ bargeldlosPflicht ⟨2026, 1, 1⟩ true false = some false ∧
+      bargeldlosPflicht ⟨2025, 1, 1⟩ false true = some false ∧ bargeldlosPflicht ⟨2024, 12, 31⟩ false false = none := by
   decide
 
 /-! ## Mietfahrzeuge (§ 4 Abs 3) -/
@@ -150,25 +161,30 @@ angrenzenden Gemeinden oder demselben Verwaltungsbezirk auffahren. `some true`: 
 als 3 000 oder von weiter weg; `none`: Taxis der Standortgemeinde, für sie gilt Abs 1 (siehe
 `Betrieb.bereithaltenZulaessig`). Ob das Taxi ohne Standplatz
 auffahren darf, sagt § 14 Abs 3 (1 500). -/
-def auffahrenHerkunft (h : Herkunft) (erwartet : Nat) : Option Bool :=
-  match h with
+def auffahrenHerkunft (stichtag : Datum) (h : Herkunft) (erwartet : Nat) : Option Bool :=
+  if vorGelesenerFassung stichtag then none else match h with
   | .standortgemeinde => none
   | .angrenzendeGemeinde | .selberBezirk => some (decide (3000 < erwartet))
   | .weiterWeg => some false
 
 theorem grossveranstaltung_3000 :
-    auffahrenHerkunft .angrenzendeGemeinde 3001 = some true ∧ auffahrenHerkunft .angrenzendeGemeinde 3000 = some false ∧
-      auffahrenHerkunft .selberBezirk 3001 = some true ∧ auffahrenHerkunft .weiterWeg 100000 = some false ∧
-      auffahrenHerkunft .standortgemeinde 100 = none := by
+    auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3001 = some true ∧
+      auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3000 = some false ∧
+      auffahrenHerkunft ⟨2025, 1, 1⟩ .selberBezirk 3001 = some true ∧
+      auffahrenHerkunft ⟨2026, 1, 1⟩ .weiterWeg 100000 = some false ∧
+      auffahrenHerkunft ⟨2026, 1, 1⟩ .standortgemeinde 100 = none ∧
+      auffahrenHerkunft ⟨2024, 12, 31⟩ .selberBezirk 5000 = none := by
   decide
 
 /-- Über der Schwelle bleibt die Erlaubnis bestehen (monoton in der Zahl der Erwarteten). -/
-theorem grossveranstaltung_monoton (h : Herkunft) (n m : Nat) (hnm : n ≤ m) (hn : auffahrenHerkunft h n = some true) :
-    auffahrenHerkunft h m = some true := by
-  cases h <;> simp [auffahrenHerkunft] at hn ⊢ <;> omega
+theorem grossveranstaltung_monoton (stichtag : Datum) (h : Herkunft) (n m : Nat) (hnm : n ≤ m)
+    (hn : auffahrenHerkunft stichtag h n = some true) : auffahrenHerkunft stichtag h m = some true := by
+  unfold auffahrenHerkunft at hn ⊢
+  cases hv : vorGelesenerFassung stichtag <;> simp [hv] at hn ⊢
+  cases h <;> simp at hn ⊢ <;> omega
 
-example : auffahrenHerkunft .selberBezirk 5000 = some true :=
-  grossveranstaltung_monoton .selberBezirk 3001 5000 (by decide) (by decide)
+example : auffahrenHerkunft ⟨2026, 1, 1⟩ .selberBezirk 5000 = some true :=
+  grossveranstaltung_monoton ⟨2026, 1, 1⟩ .selberBezirk 3001 5000 (by decide) (by decide)
 
 /-! ## Verhalten auf Standplätzen (§ 16 Abs 2) -/
 
@@ -218,15 +234,17 @@ inductive Uebertretung where
 /-- § 21 Abs 2: Höchststrafe in Euro, wenn der Unternehmer die genannte Übertretung begeht; `none`: § 21 Abs 2 gibt für diesen Fall
 keinen Rahmen (nach Abs 1 gilt das Gelegenheitsverkehrs-Gesetz 1996, hier nicht gelesen). Abs 2 gilt ‚abgesehen von‘ den Fällen des
 § 15 GelverkG. -/
-def hoechststrafeEuro (unternehmer : Bool) : Uebertretung → Option Nat
-  | .paragraph4 => if unternehmer then some 7267 else none
-  | .ausnahmegenehmigungNichtMitgefuehrt => if unternehmer then some 7267 else none
-  | .andere => none
+def hoechststrafeEuro (stichtag : Datum) (unternehmer : Bool) (u : Uebertretung) : Option Nat :=
+  if vorGelesenerFassung stichtag then none else match u with
+    | .paragraph4 => if unternehmer then some 7267 else none
+    | .ausnahmegenehmigungNichtMitgefuehrt => if unternehmer then some 7267 else none
+    | .andere => none
 
 theorem strafrahmen_tirol :
-    hoechststrafeEuro true .paragraph4 = some 7267 ∧
-      hoechststrafeEuro true .ausnahmegenehmigungNichtMitgefuehrt = some 7267 ∧ hoechststrafeEuro true .andere = none ∧
-      hoechststrafeEuro false .paragraph4 = none := by
+    hoechststrafeEuro ⟨2026, 1, 1⟩ true .paragraph4 = some 7267 ∧
+      hoechststrafeEuro ⟨2026, 1, 1⟩ true .ausnahmegenehmigungNichtMitgefuehrt = some 7267 ∧
+      hoechststrafeEuro ⟨2026, 1, 1⟩ true .andere = none ∧ hoechststrafeEuro ⟨2026, 1, 1⟩ false .paragraph4 = none ∧
+      hoechststrafeEuro ⟨2024, 12, 31⟩ true .paragraph4 = none := by
   decide
 
 end AustrianLawLean.TaxiTirol.Fahrdienst

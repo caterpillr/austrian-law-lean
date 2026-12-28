@@ -48,7 +48,7 @@ open AustrianLawLean.TaxiTirol.Fahrdienst in
 **Antwort:** Ja, bei mehr als 3 000 erwarteten Personen dürfen Taxis aus angrenzenden Gemeinden und demselben Bezirk auffahren.
 Bei genau 3 000 nicht. -/
 theorem frage_tirol_konzert :
-    auffahrenHerkunft .angrenzendeGemeinde 3500 = some true ∧ auffahrenHerkunft .angrenzendeGemeinde 3000 = some false := by
+    auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3500 = some true ∧ auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3000 = some false := by
   decide
 
 open AustrianLawLean.TaxiTirol.Fahrdienst in

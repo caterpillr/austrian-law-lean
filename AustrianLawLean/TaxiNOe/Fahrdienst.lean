@@ -91,8 +91,8 @@ def bestand (f : Fahrzeug) : Bool :=
 /-- § 4 Z 4 und 5: Muss das Fahrzeug Euro 6, Klimaanlage und Heizung haben? Vor dem 1. März 2022 `none`. Z 4 gilt für neu
 zugelassene Fahrzeuge; für andere ohne Bestandsschutz nach Z 5 sagt sie nichts (`none`), ebenso für Fahrzeuge außerhalb des
 Art 2. -/
-def euro6Pflicht (tag : Datum) (f : Fahrzeug) : Option Bool :=
-  if Datum.lt tag ⟨2022, 3, 1⟩ then none
+def euro6Pflicht (stichtag : Datum) (f : Fahrzeug) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 3, 1⟩ then none
   else if f.ausgenommeneArt || bestand f then some false
   else if !f.neuZugelassen || !f.fahrzeugArt2 then none
   else some true
@@ -110,8 +110,8 @@ theorem bestand_standortwechsel :
 
 /-- § 4 Z 6: Ein digitales Navigationssystem mit aktuellem Kartenmaterial muss mitgeführt werden, außer bei Schülertransporten.
 Vor dem 1. März 2022 `none`. -/
-def navigationPflicht (tag : Datum) (schuelertransport : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2022, 3, 1⟩ then none else some (!schuelertransport)
+def navigationPflicht (stichtag : Datum) (schuelertransport : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 3, 1⟩ then none else some (!schuelertransport)
 
 theorem navigation :
     navigationPflicht ⟨2022, 3, 1⟩ false = some true ∧ navigationPflicht ⟨2022, 3, 1⟩ true = some false ∧
@@ -122,8 +122,8 @@ theorem navigation :
 
 /-- § 6 Abs 1: Beleg, wenn der gesamte Fahrpreis vom Fahrgast direkt nach der Fahrt zu leisten ist, außer der Fahrgast verzichtet.
 In anderen Fällen (Vorkasse, Rechnung) sagt der Spiegelstrich nichts (`none`). Vor dem 1. März 2022 `none`. -/
-def belegPflicht (tag : Datum) (gesamtpreisDirektNachFahrt verzicht : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2022, 3, 1⟩ then none
+def belegPflicht (stichtag : Datum) (gesamtpreisDirektNachFahrt verzicht : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 3, 1⟩ then none
   else if gesamtpreisDirektNachFahrt then some (!verzicht) else none
 
 theorem beleg_verzicht :
@@ -205,8 +205,8 @@ theorem umherfahren_noe :
 
 /-- § 20: hinten eine grüne quadratische Tafel, 150 mm Seitenlänge, 10 mm Umrandung, ‚G‘ 75 mm hoch. Vor dem 1. März 2022 `none`;
 bei abweichenden Maßen `some false`; Farbe nicht geprüft (`none`). -/
-def gaestewagenTafel (tag : Datum) (seiteMm randMm buchstabeMm : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2022, 3, 1⟩ then none
+def gaestewagenTafel (stichtag : Datum) (seiteMm randMm buchstabeMm : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 3, 1⟩ then none
   else if seiteMm = 150 ∧ randMm = 10 ∧ buchstabeMm = 75 then none else some false
 
 theorem gaestewagen_noe :
