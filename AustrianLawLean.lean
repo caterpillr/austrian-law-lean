@@ -1998,6 +1998,7 @@ import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.Fragen.BestattungSalzburgRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BetraegeDesJahres
 import AustrianLawLean.Fragen.Betriebsrat
@@ -4358,10 +4359,13 @@ import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
 import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
+import AustrianLawLean.SbgLBG.Anlagen
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
+import AustrianLawLean.SbgLBG.Totenbeschau
+import AustrianLawLean.SbgLBG.Ueberfuehrung
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
