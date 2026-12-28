@@ -18,14 +18,14 @@ Wie viel Geld es gibt und wie es auf die Länder verteilt wird, steht in `KAKuG/
 Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu diesen Paragrafen, dazu „Bundesgesundheitsagentur“ in den Entscheidungstexten.
 
 * **VwGH 2. 8. 2019, Ra 2017/11/0021:** Der Österreichische Strukturplan Gesundheit ist ein Gutachten und für sich allein nicht verbindlich. Passt ein Spital nicht zum Plan, muss man die Bewilligung deshalb nicht verweigern. Heute steht das Wort »objektiviertes Sachverständigengutachten« in § 59k Z 1.
-* **VfGH 30. 6. 2022, G 334/2021 ua, V 265/2021:** Der VfGH hob Teile der Regel auf, mit der Teile des Strukturplans durch Verordnung verbindlich wurden, und dazu die Verordnung.
+* **VfGH 30. 6. 2022, G 334/2021 ua, V 265/2021:** Der VfGH hob Teile der Regel auf, mit der Teile des Strukturplans durch Verordnung verbindlich wurden, und dazu die Verordnung. Wie es heute geregelt ist, steht im Gesundheits-Zielsteuerungsgesetz und ist hier nicht geprüft.
 * **VfGH 26. 2. 2011, A 13/09:** Die Verordnung nach § 56 über den Ersatz für Unikliniken gab es damals noch nicht. Bund und Land durften den Ersatz deshalb vereinbaren.
 
 ## Zweifel
 
 * **Geld für den laufenden Betrieb (§ 59f Abs 3 Z 3):** Erlaubt ist er »bis zu dem in Z 2 für das jeweilige Jahr festgelegte Höchstausmaß«. Z 2 nennt aber Mindestbeträge für Reformen, keine Höchstbeträge. Sicher erlaubt ist nur, was unter beiden Grenzen bleibt: unter dem Rest nach Abzug des Mindestbetrags und unter dem Betrag in Z 2 selbst. Dazwischen ist das Ergebnis `offen`.
 * **Jahr 2024:** Z 2 nennt für 2024 keinen Betrag. Das Ergebnis ist `offen`.
-* **Erspartes Geld im Jahr 2028 (§ 59f Abs 4 Z 4):** Erlaubt ist es nur bis 150 Prozent des Betrags für 2024, das sind 825 Millionen Euro. Offen ist, ob diese Grenze für das Ersparte allein gilt oder zusammen mit dem Geld für 2028.
+* **Erspartes Geld im Jahr 2028 (§ 59f Abs 4 Z 4):** Erlaubt ist es nur bis 150 Prozent des Betrags für 2024. Das sind 825 Millionen Euro bei Ambulanzen und Reformen und 450 Millionen bei Praxen. Offen ist, ob diese Grenze für das Ersparte allein gilt oder zusammen mit dem Geld für 2028.
 * **Zählung in § 59f Abs 3 Z 2:** Auf lit c folgt lit e, eine lit d fehlt.
 
 ## Nicht modelliert
@@ -175,21 +175,22 @@ theorem geld_fuer_laufenden_betrieb :
     fuerBetriebErlaubt 2026 300000000 0 = .ja ∧ fuerBetriebErlaubt 2026 303500000 0 = .offen ∧ fuerBetriebErlaubt 2026 303500001 0 = .nein ∧ fuerBetriebErlaubt 2026 303500001 1 = .offen ∧ fuerBetriebErlaubt 2026 303500002 1 = .nein ∧
     fuerBetriebErlaubt 2025 150000000 0 = .ja ∧ fuerBetriebErlaubt 2025 150000001 0 = .offen ∧ fuerBetriebErlaubt 2027 279400000 0 = .ja ∧ fuerBetriebErlaubt 2027 279400001 0 = .nein ∧ fuerBetriebErlaubt 2024 1 0 = .offen := by decide
 
-/-- § 59f Abs 4 Z 4: Darf man im letzten Jahr der Laufzeit, 2028, so viel erspartes Geld zusätzlich verwenden? Die Grenze sind 150 Prozent des Betrags für 2024.
+/-- § 59f Abs 4 Z 4: Darf man im letzten Jahr der Laufzeit, 2028, so viel erspartes Geld zusätzlich verwenden, in Euro? Die Grenze sind 150 Prozent des Betrags für 2024. Für das Geld für Medikamente sagt der Absatz nichts, dort ist es `offen`.
     * @key 10010285/p59f/abs4/z4 -/
-def erspartesIm2028 (erspart : Nat) : Wertung :=
-  let grenze := zusatzgeld .ambulanzen 2024 * 150 / 100
-  if erspart + zusatzgeld .ambulanzen 2028 ≤ grenze then .ja else if erspart ≤ grenze then .offen else .nein
+def erspartesIm2028 (z : Zweck) (erspart : Nat) : Wertung :=
+  let grenze := zusatzgeld z 2024 * 150 / 100
+  if z = .medikamente then .offen else if erspart + zusatzgeld z 2028 ≤ grenze then .ja else if erspart ≤ grenze then .offen else .nein
 
-/-- **Erspartes Geld im letzten Jahr:** Bis 168,5 Millionen Euro ist es sicher erlaubt, über 825 Millionen sicher nicht. -/
+/-- **Erspartes Geld im letzten Jahr:** Für Ambulanzen und Reformen sind bis 168,5 Millionen Euro sicher erlaubt, mehr als 825 Millionen sicher nicht. Für Praxen sind es 150 und 450 Millionen. -/
 theorem erspartes_geld_im_letzten_jahr :
-    erspartesIm2028 168500000 = .ja ∧ erspartesIm2028 168500001 = .offen ∧ erspartesIm2028 825000000 = .offen ∧ erspartesIm2028 825000001 = .nein := by decide
+    erspartesIm2028 .ambulanzen 168500000 = .ja ∧ erspartesIm2028 .ambulanzen 168500001 = .offen ∧ erspartesIm2028 .ambulanzen 825000000 = .offen ∧ erspartesIm2028 .ambulanzen 825000001 = .nein ∧
+    erspartesIm2028 .niedergelassen 150000000 = .ja ∧ erspartesIm2028 .niedergelassen 150000001 = .offen ∧ erspartesIm2028 .niedergelassen 450000001 = .nein ∧ erspartesIm2028 .medikamente 0 = .offen := by decide
 
 /-! ## Andere Töpfe (§§ 59e, 59f Abs 2, 59g) -/
 
 /-- § 59f Abs 2 Z 2: Was müssen die Krankenkassen selbst zahlen, wenn der Ausbau der Kassenpraxen über die ganze Laufzeit so viel kostet, in Euro? Es zahlt die Kasse, bei der die Kosten anfallen.
     * @key 10010285/p59f/abs2/z2 -/
-def kassenZahlenSelbst (kosten : Nat) : Nat := kosten - ([2024, 2025, 2026, 2027, 2028].map (zusatzgeld .niedergelassen)).sum
+def kassenZahlenSelbst (kosten : Nat) : Nat := kosten - (laufzeit.map (zusatzgeld .niedergelassen)).sum
 
 /-- **Ausbau der Kassenpraxen:** Was über 1,5 Milliarden Euro hinausgeht, zahlen die Kassen. -/
 theorem ausbau_ueber_dem_budget : kassenZahlenSelbst 1600000000 = 100000000 ∧ kassenZahlenSelbst 1500000000 = 0 ∧ kassenZahlenSelbst 1000000000 = 0 := by decide

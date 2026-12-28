@@ -31,8 +31,8 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu diesen Para
 ## Nicht modelliert
 
 * @nicht-modelliert 10010285/p57/abs1/satz1: Der Bund zahlt für öffentliche und gemeinnützige private Spitäler, allgemeine Beschreibung.
-* @nicht-modelliert 10010285/p57/abs1/z1: Anteil an den gemeinschaftlichen Steuern, deren Höhe das Gesetz nicht nennt.
-* @nicht-modelliert 10010285/p57/abs1/z2: Zweiter Anteil an diesen Steuern, Höhe ebenfalls nicht genannt.
+* @nicht-modelliert 10010285/p57/abs1/z1: 0,453115 Prozent bestimmter gemeinsamer Steuern. Wie viel Geld das ist, hängt von den Einnahmen ab.
+* @nicht-modelliert 10010285/p57/abs1/z2: Weitere 0,411633 Prozent dieser Steuern.
 * @nicht-modelliert 10010285/p57/abs3: Fester Jahresbetrag der Sozialversicherung, ohne Bedingung.
 * @nicht-modelliert 10010285/p57/abs4/satz1: Einleitung der Beiträge an die Fonds.
 * @nicht-modelliert 10010285/p57/abs4/z1: Der erste Anteil geht ganz an die Fonds.
@@ -101,7 +101,7 @@ inductive Kosten where
 def bundErsetzt (uniklinik : Bool) (k : Kosten) (durchUnterricht : Wertung) : Wertung :=
   if uniklinik && k != .andere then durchUnterricht else .nein
 
-/-- **Mehrkosten der Uniklinik:** Der Bund zahlt, was durch Unterricht und Forschung zusätzlich anfällt, aber nicht die Behandlung selbst. -/
+/-- **Mehrkosten der Uniklinik:** Der Bund zahlt, was durch Unterricht und Forschung zusätzlich anfällt. Für andere Kosten sieht § 55 keinen Ersatz vor. -/
 theorem mehrkosten_der_uniklinik :
     [Kosten.errichtungUndAusbau, .betrieb, .personFuerUnterricht].all (fun k => bundErsetzt true k .ja == .ja && bundErsetzt true k .nein == .nein && bundErsetzt false k .ja == .nein) = true ∧ bundErsetzt true .andere .ja = .nein := by decide
 
@@ -137,10 +137,13 @@ def zusatzgeld (z : Zweck) (jahr : Nat) : Nat :=
       | _ => 656500000
     | .medikamente => 3000000
 
+/-- Die Jahre, für die es das zusätzliche Geld gibt. -/
+def laufzeit : List Nat := [2024, 2025, 2026, 2027, 2028]
+
 /-- **Zusätzliches Geld bis 2028:** 1,5 Milliarden Euro für Praxen außerhalb der Spitäler, 3 016,9 Millionen für Ambulanzen und Reformen, 15 Millionen für Medikamente. Das sind genau die Summen, die das Gesetz nennt. -/
 theorem zusaetzliches_geld_bis_2028 :
-    ([2024, 2025, 2026, 2027, 2028].map (zusatzgeld .niedergelassen)).sum = 1500000000 ∧ ([2024, 2025, 2026, 2027, 2028].map (zusatzgeld .ambulanzen)).sum = 3016900000 ∧ ([2024, 2025, 2026, 2027, 2028].map (zusatzgeld .medikamente)).sum = 15000000 ∧
-    [2024, 2025, 2026, 2027, 2028].map (zusatzgeld .ambulanzen) = [550000000, 577500000, 603500000, 629400000, 656500000] ∧
+    (laufzeit.map (zusatzgeld .niedergelassen)).sum = 1500000000 ∧ (laufzeit.map (zusatzgeld .ambulanzen)).sum = 3016900000 ∧ (laufzeit.map (zusatzgeld .medikamente)).sum = 15000000 ∧
+    laufzeit.map (zusatzgeld .ambulanzen) = [550000000, 577500000, 603500000, 629400000, 656500000] ∧
     [Zweck.niedergelassen, .ambulanzen, .medikamente].all (fun z => zusatzgeld z 2023 == 0 && zusatzgeld z 2029 == 0) = true := by decide
 
 /-! ## Schlüssel für die Länder (§§ 57 Abs 2 und 4, 59) -/

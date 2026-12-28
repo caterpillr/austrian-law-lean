@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.SpitalUndBundesgeld
 open KAKuG.Bundesgeld in
 /-- **Frage:** Wie viel zusätzliches Geld gibt der Bund in Österreich für Spitalsambulanzen und Arztpraxen? **Antwort:** Von 2024 bis 2028 zusammen gut 4,5 Milliarden Euro (§ 57 Abs 1a KAKuG). Davon gehen rund drei Milliarden an Spitalsambulanzen und Reformen und 1,5 Milliarden an den Bereich außerhalb der Spitäler. Im Jahr 2026 sind es 603,5 Millionen für Ambulanzen und Reformen und 300 Millionen für Praxen. Für neue Medikamente kommen drei Millionen im Jahr dazu. -/
 theorem frage_zusaetzliches_geld :
-    ([2024, 2025, 2026, 2027, 2028].map (fun j => zusatzgeld .ambulanzen j + zusatzgeld .niedergelassen j)).sum = 4516900000 ∧ zusatzgeld .ambulanzen 2026 = 603500000 ∧ zusatzgeld .niedergelassen 2026 = 300000000 ∧ zusatzgeld .medikamente 2026 = 3000000 := by decide
+    (laufzeit.map (fun j => zusatzgeld .ambulanzen j + zusatzgeld .niedergelassen j)).sum = 4516900000 ∧ zusatzgeld .ambulanzen 2026 = 603500000 ∧ zusatzgeld .niedergelassen 2026 = 300000000 ∧ zusatzgeld .medikamente 2026 = 3000000 := by decide
 
 open KAKuG.Bundesgeld in
 /-- **Frage:** Wie viel vom zusätzlichen Geld für Spitalsambulanzen bekommt mein Bundesland in Österreich? **Antwort:** Das legt ein fester Schlüssel fest (§ 59 Abs 12 KAKuG). Im Jahr 2026 sind es in Millionen Euro rund 156,8 für Wien, 102,3 für Oberösterreich, 87,5 für Niederösterreich, 86,5 für die Steiermark, 48,1 für Tirol, 44,1 für Kärnten, 38,9 für Salzburg, 24,4 für Vorarlberg und 14,9 für das Burgenland. Das Geld geht an den Landesgesundheitsfonds, nicht direkt an ein Spital. -/
@@ -26,7 +26,7 @@ theorem frage_geld_fuer_laufenden_betrieb :
     mindestensFuerReformen 2026 = some 300000000 ∧ fuerBetriebErlaubt 2026 300000000 0 = .ja ∧ fuerBetriebErlaubt 2026 303500000 0 = .offen ∧ fuerBetriebErlaubt 2026 303500001 0 = .nein ∧ fuerBetriebErlaubt 2026 303500001 1 = .offen := by decide
 
 open KAKuG.Bundesgeld in
-/-- **Frage:** Was passiert in Österreich, wenn sich ein Land nicht an die Pläne für die Spitäler hält? **Antwort:** Bei einem maßgeblichen Verstoß muss die Bundesgesundheitsagentur dem Land einen Teil des Geldes vorenthalten (§ 59c KAKuG). Das gilt auch bei Verstößen gegen Vorgaben zu Qualität und Dokumentation. Sie zahlt wieder, sobald das Land oder sein Gesundheitsfonds nachweislich das Nötige getan hat. Betroffen ist nur einer von mehreren Töpfen, das Spital muss Sie weiter nach den üblichen Regeln behandeln. -/
+/-- **Frage:** Was passiert in Österreich, wenn sich ein Land nicht an die Pläne für die Spitäler hält? **Antwort:** Bei einem maßgeblichen Verstoß muss die Bundesgesundheitsagentur dem Land einen Teil des Geldes vorenthalten (§ 59c KAKuG). Das gilt auch bei Verstößen gegen Vorgaben zu Qualität und Dokumentation. Sie zahlt wieder, sobald das Land oder sein Gesundheitsfonds nachweislich das Nötige getan hat. Betroffen ist nur einer von mehreren Töpfen. -/
 theorem frage_land_haelt_plaene_nicht_ein :
     zurueckhalten .ja .nein = .ja ∧ zurueckhalten .ja .ja = .nein ∧ zurueckhalten .nein .nein = .nein ∧ topfanteil .z5 = 4914 := by decide
 

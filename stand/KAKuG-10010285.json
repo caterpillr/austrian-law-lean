@@ -1178,6 +1178,9 @@
       "art": "§",
       "nummer": "55",
       "dokumentnummer": "NOR40179637",
+      "hash": "sha256:ca560838b3d3d83e1a5012e9581713560814d8212652eaaf583d03883c6c5dd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1188,6 +1191,9 @@
       "art": "§",
       "nummer": "56",
       "dokumentnummer": "NOR40179638",
+      "hash": "sha256:f5a9155bd32742741f9cba0b8f8b82ffbf92510cda159c8387fe1d81fde75dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1198,6 +1204,9 @@
       "art": "§",
       "nummer": "56a",
       "dokumentnummer": "NOR40190594",
+      "hash": "sha256:0bc9add1afa5ac923ee78ffe8e044f6e0e3e735fdba5efa75f84bb89deef6cba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1208,6 +1217,9 @@
       "art": "§",
       "nummer": "57",
       "dokumentnummer": "NOR40258578",
+      "hash": "sha256:fe0bc0975a17ea624a0baddd01c7ed9fc516644be6555dd913e18c5f5cb74140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1218,6 +1230,9 @@
       "art": "§",
       "nummer": "57a",
       "dokumentnummer": "NOR40241869",
+      "hash": "sha256:0fe602371a224efb32c3f3df4c6602e7e3a135d5615881a3f377c507730bd2da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1228,6 +1243,9 @@
       "art": "§",
       "nummer": "58",
       "dokumentnummer": "NOR40093970",
+      "hash": "sha256:e4b15dea826e9c03e0f230bf10f73412aeb1c6ed04188353e398145c75c15e61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1238,6 +1256,9 @@
       "art": "§",
       "nummer": "59",
       "dokumentnummer": "NOR40258579",
+      "hash": "sha256:c1cbf61cc69484d0195b63553434af014eb31699e213df9e5c4fb5eea978b794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1248,6 +1269,9 @@
       "art": "§",
       "nummer": "59a",
       "dokumentnummer": "NOR40190597",
+      "hash": "sha256:ef8e263b7e5eaa5c37737170b9b9b3daab90aec6228ead535ee057da4b58d1b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1271,6 +1295,9 @@
       "art": "§",
       "nummer": "59c",
       "dokumentnummer": "NOR40150357",
+      "hash": "sha256:15acd49133411869c4dc245d3156e0eae75a450f01524b758d6a9024670a6011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgeld.lean"
       ]
@@ -1281,6 +1308,9 @@
       "art": "§",
       "nummer": "59d",
       "dokumentnummer": "NOR40258580",
+      "hash": "sha256:5839e3eaa30ef6ac92ad253418fe77dd85dd4678a362dccb0c2ad17cf14e4f45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1291,6 +1321,9 @@
       "art": "§",
       "nummer": "59e",
       "dokumentnummer": "NOR40258581",
+      "hash": "sha256:3b3aa3f9b1b1712ac106c8b48938a5e940eea850ffb6f87f55dc847d3404512a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1301,6 +1334,9 @@
       "art": "§",
       "nummer": "59f",
       "dokumentnummer": "NOR40258582",
+      "hash": "sha256:1b39bd4ddbd842a8feefeb437e743599502092592f78f623ada849724970a282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1311,6 +1347,9 @@
       "art": "§",
       "nummer": "59g",
       "dokumentnummer": "NOR40258583",
+      "hash": "sha256:794d1d5e80b70410dd0dc033a6afe02ce48aea882faed1d2cf85fbcb1042fd71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1321,6 +1360,9 @@
       "art": "§",
       "nummer": "59h",
       "dokumentnummer": "NOR40190600",
+      "hash": "sha256:4a9ec2bfc23f497157b0d496bce223963491d3e38f140762e0135a8563a31f9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1331,6 +1373,9 @@
       "art": "§",
       "nummer": "59i",
       "dokumentnummer": "NOR40190601",
+      "hash": "sha256:1fabc3bc465c7420ba70247621dd38ce5b5980486bda396b513451bd4f563dd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1341,6 +1386,9 @@
       "art": "§",
       "nummer": "59j",
       "dokumentnummer": "NOR40190602",
+      "hash": "sha256:bd2814c1c5e277631db9eb57a256e7be76ff14bd3491d786d2cb79b3a65dcdca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
@@ -1351,6 +1399,9 @@
       "art": "§",
       "nummer": "59k",
       "dokumentnummer": "NOR40190603",
+      "hash": "sha256:584204d77fe338a0496400c3cee6815cfce8cca7f3bf85d0c69acd1fb0390d57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KAKuG/Bundesgesundheitsagentur.lean"
       ]
