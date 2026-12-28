@@ -900,7 +900,7 @@ theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : w
     omega
 
 /-- Zeilen ‚Lehrling zum Berufskraftfahrer‘ (§ 6 Abs 5 FSG), Geburtstag am 15. 1. 2010: Fahrschule ab 16½, Fahrstunden (§ 122a Abs 7 KFG) und Theorieprüfung ab dem
-    17. Geburtstag, praktische Prüfung ab 17 Jahren und 8 Monaten; einen Tag davor jeweils nicht. -/
+    17. Geburtstag, praktische Prüfung ab 17 Jahren und 8 Monaten, mit L17 die Fahrschule für B ab 15½; einen Tag davor jeweils nicht. -/
 theorem lehrling_berufskraftfahrer_grenzen :
     FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2026, 7, 14⟩ .B {} true = nein ∧
     FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2026, 7, 15⟩ .B {} true = ja ∧
@@ -910,14 +910,17 @@ theorem lehrling_berufskraftfahrer_grenzen :
     FSG.Mindestalter6.lehrlingPruefungAlterErfuellt true ⟨2010, 1, 15⟩ ⟨2027, 9, 14⟩ = nein ∧
     FSG.Mindestalter6.lehrlingPruefungAlterErfuellt true ⟨2010, 1, 15⟩ ⟨2027, 9, 15⟩ = ja ∧
     KFG.Lehrfahrten.ausbildungDarfBeginnen false ⟨2010, 1, 15⟩ ⟨2026, 7, 15⟩ = ja ∧ KFG.Lehrfahrten.ausbildungDarfBeginnen true ⟨2010, 1, 15⟩ ⟨2027, 1, 14⟩ = nein ∧
-    KFG.Lehrfahrten.ausbildungDarfBeginnen true ⟨2010, 1, 15⟩ ⟨2027, 1, 15⟩ = ja := by
+    KFG.Lehrfahrten.ausbildungDarfBeginnen true ⟨2010, 1, 15⟩ ⟨2027, 1, 15⟩ = ja ∧
+    FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2025, 7, 14⟩ .B { l17 := true } true = nein ∧ FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2025, 7, 15⟩ .B { l17 := true } true = ja := by
   decide +kernel
 
 /-- Zeile ‚Übungsfahrten mit den Eltern‘ (§ 122 KFG), Geburtstag am 15. 1. 2010: ab 17½ für den Auto-Führerschein, einen Tag davor nicht; mit L17 ab 15½. Der Begleiter hat den Führerschein seit sieben Jahren. -/
 theorem uebungsfahrt_grenzen :
     KFG.Uebungsfahrten.altGenug { KFG.Uebungsfahrten.kind with geburt := ⟨2010, 1, 15⟩ } ⟨2027, 7, 14⟩ = nein ∧ KFG.Uebungsfahrten.altGenug { KFG.Uebungsfahrten.kind with geburt := ⟨2010, 1, 15⟩ } ⟨2027, 7, 15⟩ = ja ∧
     KFG.Uebungsfahrten.altGenug { KFG.Uebungsfahrten.kind with geburt := ⟨2010, 1, 15⟩, art := .l17 } ⟨2025, 7, 14⟩ = nein ∧ KFG.Uebungsfahrten.altGenug { KFG.Uebungsfahrten.kind with geburt := ⟨2010, 1, 15⟩, art := .l17 } ⟨2025, 7, 15⟩ = ja ∧
-    KFG.Uebungsfahrten.begleiterErfuellt KFG.Uebungsfahrten.mutter ⟨2027, 2, 28⟩ = nein ∧ KFG.Uebungsfahrten.begleiterErfuellt KFG.Uebungsfahrten.mutter ⟨2027, 3, 1⟩ = ja := by
+    KFG.Uebungsfahrten.begleiterErfuellt KFG.Uebungsfahrten.mutter ⟨2027, 2, 28⟩ = nein ∧ KFG.Uebungsfahrten.begleiterErfuellt KFG.Uebungsfahrten.mutter ⟨2027, 3, 1⟩ = ja ∧
+    KFG.Uebungsfahrten.begleiterErfuellt { KFG.Uebungsfahrten.mutter with naheverhaeltnis := nein } ⟨2027, 3, 1⟩ = nein ∧ KFG.Uebungsfahrten.begleiterErfuellt { KFG.Uebungsfahrten.mutter with gelenktDreiJahre := nein } ⟨2027, 3, 1⟩ = nein ∧
+    KFG.Uebungsfahrten.zustimmungGeklaert { KFG.Uebungsfahrten.kind with geburt := ⟨2011, 6, 10⟩, art := .l17 } [KFG.Uebungsfahrten.onkel] ⟨2026, 12, 10⟩ = offen := by
   decide +kernel
 
 /-- Zeile „24: Freifahrt endet“: Lehrlinge fahren noch bis zum Ende des Monats frei, in dem sie 24 werden. In der Schule zählt das Alter am Beginn des Schuljahres: Mit 23 gibt es die Bestätigung noch, mit 24 nicht mehr. -/

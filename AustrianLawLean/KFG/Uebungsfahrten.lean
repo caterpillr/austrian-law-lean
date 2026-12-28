@@ -10,7 +10,8 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Begleiter:** Er braucht den Führerschein für die Klasse seit mindestens sieben Jahren, muss die letzten drei Jahre gefahren sein, dem Fahrschüler nahestehen und darf kein Geld nehmen. Zwei Vormerkungen oder eine Strafe wegen eines schweren Delikts schließen ihn aus.
 * **Alkohol:** höchstens 0,1 Promille, für beide.
 * **Mitnehmen:** Bescheid und Lichtbildausweis, der Begleiter seinen Führerschein. Vorne und hinten am Auto sind die Tafeln „L“ und „Übungsfahrt“ nötig, oder die Tafel für L17.
-* **1 000 km,** dann eine Beobachtungsfahrt und die Perfektionsschulung in der Fahrschule. Die Bewilligung gilt höchstens 18 Monate, und es gibt sie nur einmal.
+* **1 000 km,** dann eine Beobachtungsfahrt und die Perfektionsschulung in der Fahrschule. Die Bewilligung gilt höchstens 18 Monate, und für denselben Führerschein gibt es sie nur einmal.
+* **L17 unter 18:** Ist kein Begleiter erziehungsberechtigt, braucht die Fahrschule eine Zustimmungserklärung der Erziehungsberechtigten (§ 19 Abs 2 FSG).
 * **Seit wann:** Die Fassung gilt seit 1. Mai 2023. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
@@ -21,6 +22,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §122` 2 Treffer
 
 * **„besonderen Naheverhältnis“:** Das Gesetz sagt nicht, ob Freunde oder Nachbarn genügen. Eingabe des Modells.
 * **Klassen mit schwerem Anhänger (BE, CE):** Abs 1 spricht von einer „Lenkberechtigung für Kraftwagen“. Ob das auch Züge mit Anhänger meint, ist offen.
+* **„nur einmal“:** Abs 3 erlaubt die Bewilligung „einem Bewerber um eine Lenkberechtigung nur einmal“. Ob das den Menschen oder das einzelne Verfahren meint, sagt er nicht. Wer früher für eine andere Klasse, als L17 oder in einem früheren Verfahren eine Bewilligung hatte, bekommt im Modell `offen`.
+* **Fehlende Zustimmung bei L17:** Sie ist der Fahrschule vorzulegen. Unter den Voraussetzungen für die Bewilligung (§ 122 Abs 2) steht sie nicht. Ob die Behörde ohne sie bewilligen muss, ist daher `offen`.
 * **Zweite Bewilligung mit ausländischem Führerschein:** Abs 3 erlaubt nur eine Bewilligung. Ob das auch für die eigene Bewilligung nach Abs 4 zählt, ist offen.
 * **Letzter Tag der 18 Monate:** Ob eine Bewilligung „für nicht länger als 18 Monate“ am gleichnamigen Tag noch gelten darf oder am Tag davor enden muss, sagt das Gesetz nicht. Dieser eine Tag ist `offen` (`bescheidDauerErlaubt`), wie bei den Bewilligungen für ein Jahr (`KFG.Beladung.hoechstensEinJahr`). Es zählt ohnehin der Tag, der im Bescheid steht.
 * **Drei Jahre Protokoll:** Das Gesetz sagt nicht, ab wann gerechnet wird. Das Modell rechnet ab der Abgabe in der Fahrschule.
@@ -36,7 +39,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §122` 2 Treffer
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 122 KFG: Übungsfahrten mit privatem Begleiter (Voraussetzungen, 18 Monate, 1 000 km, Papiere, L-Tafel, Alkohol, Entzug der Bewilligung) | `uebungsfahrt_begleiter_sieben_jahre`, `uebungsfahrt_bewerber`, `uebungsfahrt_unterwegs`, `uebungsfahrt_entzug`
+-- Modultabelle: § 122 KFG: Übungsfahrten mit privatem Begleiter (Voraussetzungen, 18 Monate, 1 000 km, Papiere, L-Tafel, Alkohol, Entzug der Bewilligung) | `uebungsfahrt_begleiter_sieben_jahre`, `uebungsfahrt_bewerber`, `uebungsfahrt_l17_zustimmung`, `uebungsfahrt_unterwegs`, `uebungsfahrt_entzug`
 
 namespace AustrianLawLean.KFG.Uebungsfahrten
 
@@ -63,6 +66,15 @@ def klasseMoeglich (a : Art) (k : Klasse) : Wertung :=
   | .AM | .A1 | .A2 | .A | .A_dreiraedrig => .nein
   | .BE | .C1E | .CE | .D1E | .DE => .offen
 
+/-- Ob es schon einmal eine Bewilligung für Übungsfahrten gab. -/
+inductive Frueher where
+  | keine
+  /-- Für dieselbe Lenkberechtigung, im selben Verfahren. -/
+  | dieselbe
+  /-- Für eine andere Klasse, als L17 statt gewöhnlich (oder umgekehrt) oder in einem früheren Verfahren. -/
+  | andere
+  deriving DecidableEq, Repr
+
 /-- Wer den Führerschein machen will. -/
 structure Bewerber where
   geburt : Datum
@@ -80,8 +92,9 @@ structure Bewerber where
   einweisungMitBegleiter : Bool
   /-- Der Führerschein ist gerade entzogen. -/
   fuehrerscheinEntzogen : Bool
-  /-- Es gab schon einmal eine Bewilligung für Übungsfahrten. -/
-  schonBewilligt : Bool
+  schonBewilligt : Frueher
+  /-- Die Erziehungsberechtigten haben der Fahrschule eine Zustimmungserklärung vorgelegt (zählt nur bei L17). -/
+  zustimmung : Bool
   deriving DecidableEq, Repr
 
 /-- § 122 Abs 2 Z 1 lit a: Ist der Bewerber alt genug? Höchstens sechs Monate dürfen auf das Mindestalter fehlen. Bei L17 geht es schon mit 15½ (§ 19 Abs 1 FSG).
@@ -114,6 +127,8 @@ structure Begleiter where
   schweresDelikt : Bool
   /-- Zahl seiner Vormerkungen im Führerscheinregister, die noch zählen. -/
   vormerkungen : Nat
+  /-- Er ist erziehungsberechtigt für den Bewerber (zählt nur bei L17). -/
+  erziehungsberechtigt : Bool
   deriving DecidableEq, Repr
 
 /-- § 122 Abs 2 Z 2: Darf er am `tag` als Begleiter eingetragen werden?
@@ -126,15 +141,19 @@ def begleiterErfuellt (g : Begleiter) (tag : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool (g.berechtigtSeit.any (fun d => Datum.le (d.plusJahre 7) tag) && !g.schweresDelikt && decide (g.vormerkungen < 2)))
     (Wertung.und g.gelenktDreiJahre g.naheverhaeltnis)
 
-/-- § 122 Abs 1, 2 und 3: Muss die Behörde die Bewilligung erteilen? Im Antrag stehen ein oder zwei Begleiter. Eine zweite Bewilligung gibt es nach Abs 3 nicht; ob eine frühere Bewilligung auch bei Abs 4 schadet, ist offen.
+/-- § 19 Abs 2 Satz 2 FSG: Ist bei L17 geklärt, dass die Erziehungsberechtigten einverstanden sind? Nötig nur, wenn der Bewerber minderjährig und kein Begleiter erziehungsberechtigt ist (`FSG.Vorgezogen19.zustimmungNoetig`). Fehlt die Zustimmung, ist das Ergebnis `offen` (siehe Zweifel). -/
+def zustimmungGeklaert (b : Bewerber) (begleiter : List Begleiter) (tag : Datum) : Wertung :=
+  if b.art != .l17 || b.zustimmung || FSG.Vorgezogen19.zustimmungNoetig b.geburt tag (begleiter.any (·.erziehungsberechtigt)) == .nein then .ja else .offen
+
+/-- § 122 Abs 1, 2 und 3, bei L17 mit § 19 Abs 2 FSG: Muss die Behörde die Bewilligung erteilen? Im Antrag stehen ein oder zwei Begleiter. Für dieselbe Lenkberechtigung gibt es nach Abs 3 keine zweite Bewilligung. Bei einer anderen früheren Bewilligung und bei Abs 4 ist das offen.
     * @key 10011384/p122/abs1/satz4
     * @key 10011384/p122/abs2/satz1
     * @key 10011384/p122/abs4/satz1
     * @key 10012723/p19/abs2/satz1 -/
 def bewilligen (b : Bewerber) (begleiter : List Begleiter) (tag : Datum) : Wertung :=
-  let frueher : Wertung := if !b.schonBewilligt then .ja else if b.art == .auslaendischerSchein then .offen else .nein
+  let frueher : Wertung := match b.schonBewilligt with | .keine => .ja | .andere => .offen | .dieselbe => if b.art == .auslaendischerSchein then .offen else .nein
   if begleiter.isEmpty || 2 < begleiter.length then .nein else
-  Wertung.und (Wertung.und (klasseMoeglich b.art b.klasse) frueher)
+  Wertung.und (Wertung.und (klasseMoeglich b.art b.klasse) (Wertung.und frueher (zustimmungGeklaert b begleiter tag)))
     (Wertung.und (bewerberErfuellt b tag) (begleiter.foldr (fun g w => Wertung.und (begleiterErfuellt g tag) w) .ja))
 
 /-- § 122 Abs 3 Satz 1 und Abs 4 Satz 1: Bis wann darf die Bewilligung höchstens gelten? Im Bescheid kann ein früherer Tag stehen.
@@ -197,6 +216,12 @@ structure Fahrt where
   papiereLenker : Bool
   /-- Der Begleiter hat seinen Führerschein mit. -/
   papiereBegleiter : Bool
+  /-- Das Fahrtenprotokoll wird geführt. Bei Abs 4 (ausländischer Führerschein) ist keines nötig. -/
+  protokoll : Bool
+  /-- Der Begleiter hat seine Lenkberechtigung noch. -/
+  begleiterBerechtigt : Bool
+  /-- Der Begleiter erfüllt seine Pflichten auf der Fahrt, etwa daneben zu sitzen und bei Gefahr einzugreifen (`KFG.Schulfahrten.hatPflicht`). -/
+  begleiterPflichten : Bool
   tafelVorne : Tafel
   tafelHinten : Tafel
   deriving DecidableEq, Repr
@@ -205,15 +230,17 @@ structure Fahrt where
     * @key 10011384/p122/abs6/satz3 -/
 def alkoholInOrdnung (f : Fahrt) : Bool := !uebersteigt f.alkoholLenker .nullKommaEins && !uebersteigt f.alkoholBegleiter .nullKommaEins
 
-/-- § 122 Abs 1, 6, 7 und 8: Hält die Fahrt die Regeln über Übungsfahrten ein? Fahrkönnen und Verhalten im Verkehr prüft das Modell nicht.
+/-- § 122 Abs 1 und 5 bis 8: Hält die Fahrt die Regeln über Übungsfahrten ein? Fahrkönnen und Verhalten im Verkehr prüft das Modell nicht.
     * @key 10011384/p122/abs1/satz1
     * @key 10011384/p122/abs1/satz5
     * @key 10011384/p122/abs3/satz2
     * @key 10011384/p122/abs6/satz1
     * @key 10011384/p122/abs8/satz1
-    * @key 10012723/p19/abs2/satz3 -/
+    * @key 10012723/p19/abs2/satz3
+    * @key 10012723/p19/abs2/satz4 -/
 def fahrtRichtig (f : Fahrt) : Bool :=
   f.bewilligtBis.any (fun b => Datum.le f.tag b) && f.begleiterAusBescheid && !f.begleiterBezahlt && f.auflagenEingehalten && alkoholInOrdnung f && f.papiereLenker && f.papiereBegleiter &&
+  (f.protokoll || f.art == .auslaendischerSchein) && f.begleiterBerechtigt && f.begleiterPflichten &&
   richtigGekennzeichnet f.art f.tafelVorne f.tafelHinten
 
 /-! ### Weg zur Prüfung -/
@@ -262,7 +289,7 @@ def entziehen (v : Verstoesse) : Bool :=
 /-! ### Sätze -/
 
 /-- Beispiel: Führerschein B seit 1. März 2020, fährt regelmäßig, Elternteil, unbestraft. -/
-def mutter : Begleiter := ⟨some ⟨2020, 3, 1⟩, .ja, .ja, false, 0⟩
+def mutter : Begleiter := ⟨some ⟨2020, 3, 1⟩, .ja, .ja, false, 0, true⟩
 
 /-- **Begleiter:** sieben Jahre Führerschein, Fahrpraxis, Naheverhältnis, kein schweres Delikt, höchstens eine Vormerkung. -/
 theorem uebungsfahrt_begleiter_sieben_jahre :
@@ -272,7 +299,7 @@ theorem uebungsfahrt_begleiter_sieben_jahre :
     begleiterErfuellt { mutter with vormerkungen := 1 } ⟨2027, 3, 1⟩ = .ja ∧ begleiterErfuellt { mutter with vormerkungen := 2 } ⟨2027, 3, 1⟩ = .nein := by decide
 
 /-- Beispiel: geboren am 10. Juni 2009, will den B-Führerschein, Fahrschulteil und Einweisung sind erledigt. -/
-def kind : Bewerber := ⟨⟨2009, 6, 10⟩, .gewoehnlich, .B, {}, .ja, .ja, true, true, false, false⟩
+def kind : Bewerber := ⟨⟨2009, 6, 10⟩, .gewoehnlich, .B, {}, .ja, .ja, true, true, false, .keine, false⟩
 
 /-- **Bewerber:** ab 17½ für B, als L17 ab 15½, und nur mit dem Fahrschulteil. Mit einem ausländischen Führerschein genügt die Einweisung. -/
 theorem uebungsfahrt_bewerber :
@@ -283,12 +310,21 @@ theorem uebungsfahrt_bewerber :
     bewerberErfuellt { kind with gesund := .offen } ⟨2026, 12, 10⟩ = .offen ∧ bewerberErfuellt { kind with verkehrszuverlaessig := .nein } ⟨2026, 12, 10⟩ = .nein ∧
     bewerberErfuellt { kind with klasse := .C } ⟨2027, 6, 10⟩ = .nein ∧ bewerberErfuellt { kind with klasse := .C, ausnahmen := { qualifikationCD := true } } ⟨2027, 6, 10⟩ = .ja ∧ bewerberErfuellt { kind with ausnahmen := { l17 := true } } ⟨2026, 12, 9⟩ = .nein := by decide
 
-/-- **Bewilligung:** ein oder zwei Begleiter, und jeder muss passen. Ein zweites Mal gibt es sie nicht. Für Motorräder gibt es keine. -/
+/-- **Bewilligung:** ein oder zwei Begleiter, und jeder muss passen. Für denselben Führerschein gibt es sie kein zweites Mal. Für Motorräder gibt es keine. -/
 theorem uebungsfahrt_bewilligung :
     bewilligen kind [mutter] ⟨2027, 3, 1⟩ = .ja ∧ bewilligen kind [mutter, mutter] ⟨2027, 3, 1⟩ = .ja ∧ bewilligen kind [mutter, mutter, mutter] ⟨2027, 3, 1⟩ = .nein ∧ bewilligen kind [] ⟨2027, 3, 1⟩ = .nein ∧
-    bewilligen kind [mutter, { mutter with vormerkungen := 2 }] ⟨2027, 3, 1⟩ = .nein ∧ bewilligen { kind with schonBewilligt := true } [mutter] ⟨2027, 3, 1⟩ = .nein ∧
-    bewilligen { kind with schonBewilligt := true, art := .auslaendischerSchein } [mutter] ⟨2027, 3, 1⟩ = .offen ∧ bewilligen { kind with klasse := .A1 } [mutter] ⟨2027, 3, 1⟩ = .nein ∧
+    bewilligen kind [mutter, { mutter with vormerkungen := 2 }] ⟨2027, 3, 1⟩ = .nein ∧ bewilligen { kind with schonBewilligt := .dieselbe } [mutter] ⟨2027, 3, 1⟩ = .nein ∧ bewilligen { kind with schonBewilligt := .andere } [mutter] ⟨2027, 3, 1⟩ = .offen ∧
+    bewilligen { kind with schonBewilligt := .dieselbe, art := .auslaendischerSchein } [mutter] ⟨2027, 3, 1⟩ = .offen ∧ bewilligen { kind with klasse := .A1 } [mutter] ⟨2027, 3, 1⟩ = .nein ∧
     bewilligen { kind with fahrschulteilFertig := false } [mutter] ⟨2027, 3, 1⟩ = .nein := by decide
+
+/-- Beispiel: ein Onkel mit denselben Voraussetzungen, aber nicht erziehungsberechtigt. -/
+def onkel : Begleiter := { mutter with erziehungsberechtigt := false }
+
+/-- **L17 mit dem Onkel:** Unter 18 braucht es die Zustimmung der Erziehungsberechtigten, außer einer von ihnen begleitet mit. Ab 18 und bei gewöhnlichen Übungsfahrten verlangt § 19 FSG sie nicht. -/
+theorem uebungsfahrt_l17_zustimmung :
+    let l17 : Bewerber := { kind with geburt := ⟨2010, 6, 10⟩, art := .l17 }
+    bewilligen l17 [onkel] ⟨2027, 3, 1⟩ = .offen ∧ bewilligen { l17 with zustimmung := true } [onkel] ⟨2027, 3, 1⟩ = .ja ∧ bewilligen l17 [mutter] ⟨2027, 3, 1⟩ = .ja ∧ bewilligen l17 [onkel, mutter] ⟨2027, 3, 1⟩ = .ja ∧
+    bewilligen { l17 with geburt := ⟨2009, 3, 1⟩ } [onkel] ⟨2027, 3, 1⟩ = .ja ∧ bewilligen { l17 with geburt := ⟨2009, 3, 2⟩ } [onkel] ⟨2027, 3, 1⟩ = .offen ∧ bewilligen { l17 with art := .gewoehnlich, geburt := ⟨2009, 6, 10⟩ } [onkel] ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-- **Klassen:** Übungsfahrten gibt es für Auto, Lkw, Bus und Traktor, nicht für Moped und Motorrad. L17 gibt es nur für B. -/
 theorem uebungsfahrt_klassen :
@@ -304,13 +340,14 @@ theorem uebungsfahrt_achtzehn_monate :
 
 /-- Beispiel: eine Übungsfahrt, bei der alles stimmt. -/
 def fahrtBeispiel : Fahrt :=
-  ⟨.gewoehnlich, ⟨2027, 5, 1⟩, some ⟨2028, 9, 1⟩, true, false, true, .blut 0, .blut 0, true, true, .lUndUebungsfahrt, .lUndUebungsfahrt⟩
+  ⟨.gewoehnlich, ⟨2027, 5, 1⟩, some ⟨2028, 9, 1⟩, true, false, true, .blut 0, .blut 0, true, true, true, true, true, .lUndUebungsfahrt, .lUndUebungsfahrt⟩
 
-/-- **Unterwegs:** Begleiter aus dem Bescheid, unbezahlt, beide höchstens 0,1 Promille, beide mit Papieren, Tafeln vorne und hinten. -/
+/-- **Unterwegs:** Begleiter aus dem Bescheid, unbezahlt, mit aufrechtem Führerschein, beide höchstens 0,1 Promille, beide mit Papieren, Fahrtenprotokoll, Tafeln vorne und hinten. -/
 theorem uebungsfahrt_unterwegs :
     fahrtRichtig fahrtBeispiel = true ∧ fahrtRichtig { fahrtBeispiel with tag := ⟨2028, 9, 1⟩ } = true ∧ fahrtRichtig { fahrtBeispiel with tag := ⟨2028, 9, 2⟩ } = false ∧
     fahrtRichtig { fahrtBeispiel with bewilligtBis := none } = false ∧ fahrtRichtig { fahrtBeispiel with begleiterAusBescheid := false } = false ∧ fahrtRichtig { fahrtBeispiel with begleiterBezahlt := true } = false ∧
     fahrtRichtig { fahrtBeispiel with auflagenEingehalten := false } = false ∧ fahrtRichtig { fahrtBeispiel with papiereLenker := false } = false ∧ fahrtRichtig { fahrtBeispiel with papiereBegleiter := false } = false ∧
+    fahrtRichtig { fahrtBeispiel with protokoll := false } = false ∧ fahrtRichtig { fahrtBeispiel with protokoll := false, art := .auslaendischerSchein } = true ∧ fahrtRichtig { fahrtBeispiel with begleiterBerechtigt := false } = false ∧ fahrtRichtig { fahrtBeispiel with begleiterPflichten := false } = false ∧
     fahrtRichtig { fahrtBeispiel with alkoholLenker := .blut 10, alkoholBegleiter := .atemluft 5 } = true ∧ fahrtRichtig { fahrtBeispiel with alkoholLenker := .blut 11 } = false ∧
     fahrtRichtig { fahrtBeispiel with alkoholBegleiter := .blut 11 } = false ∧ fahrtRichtig { fahrtBeispiel with alkoholBegleiter := .atemluft 6 } = false := by decide
 

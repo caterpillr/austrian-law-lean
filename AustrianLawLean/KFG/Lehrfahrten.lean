@@ -10,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Fahrzeug:** während der Grundausbildung nur ein Schulfahrzeug, danach auch ein Lkw des Betriebs. Vorne und hinten stehen „L“ und „Lehrfahrt“.
 * **Alkohol:** höchstens 0,1 Promille, für beide.
 * **Beginn:** Das KFG lässt die Theorie ab 16 zu, das Führerscheingesetz aber erst ab 16½. Es gilt die spätere Grenze.
+* **L17 daneben:** Für das Auto kann auch ein Lehrling L17 wählen. Dann beginnt die Ausbildung in der Fahrschule samt Fahrten schon mit 15½ (§ 19 FSG, `FSG.Mindestalter6`).
 * **Seit wann:** Die Fassung gilt seit 7. März 2019, davor ohne wesentlichen Unterschied (Vergleich mit dem 6. März 2019). § 6 Abs 5 FSG rechnet das Modell ab 1. März 2017.
 
 ## Rechtsprechung
@@ -69,7 +70,7 @@ def bewilligungZusteht (l : Lehrling) (tag : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool (l.lehrverhaeltnis && FSG.Mindestalter6.lehrfahrtAlterErfuellt l.geburt tag && l.theoriepruefungBestanden && !l.entzugsgrund))
     (Wertung.und l.reif l.gesund)
 
-/-- § 122a Abs 7 mit § 6 Abs 5 Z 1 FSG: Darf die Ausbildung für die Klasse B oder C am `tag` beginnen? Das KFG verlangt für die Theorie 16 und für die Praxis 17 Jahre, das FSG für beides mindestens 16½. Beide Grenzen gelten.
+/-- § 122a Abs 7 mit § 6 Abs 5 Z 1 FSG: Darf die Ausbildung für Lehrfahrten in der Klasse B oder C am `tag` beginnen? L17 ist ein eigener Weg und hier nicht gemeint. Das KFG verlangt für die Theorie 16 und für die Praxis 17 Jahre, das FSG für beides mindestens 16½. Beide Grenzen gelten.
     * @key 10011384/p122a/abs7 -/
 def ausbildungDarfBeginnen (praktisch : Bool) (geburt tag : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool (Datum.vollendetAmAnfang geburt tag (if praktisch then 17 else 16))) (FSG.Mindestalter6.ausbildungAlterErfuellt geburt tag .B {} true)
@@ -117,12 +118,12 @@ def tafelRichtig (t : Tafel) : Wertung :=
   | .ausbildungsfahrt => .offen
   | .lUndUebungsfahrt | .keine => .nein
 
-/-- § 122a Abs 1 letzter Teil, Abs 3 Satz 2 und Abs 5 Satz 4: Dürfen die beiden so losfahren? Lernfahrausweis und, wenn nötig, die Bewilligung des Ausbildners sind mit, und beide haben höchstens 0,1 Promille (für den Lehrling § 6 Abs 3 FSG).
+/-- § 122a Abs 1 letzter Teil, Abs 3 Satz 2 und Abs 5 Satz 4: Dürfen die beiden so losfahren? Fahrzeug und Tafel passen, Lernfahrausweis und, wenn nötig, die Bewilligung des Ausbildners sind mit, und beide haben höchstens 0,1 Promille (für den Lehrling § 6 Abs 3 FSG).
     * @key 10011384/p122a/abs1/s1/satz2
     * @key 10011384/p122a/abs3/satz2
     * @key 10011384/p122a/abs5/satz4 -/
-def losfahrenErlaubt (lernfahrausweisMit : Bool) (a : Ausbildner) (bewilligungMit : Bool) (lehrling ausbildner : Messung) : Bool :=
-  lernfahrausweisMit && darfBegleiten a && (a.fahrlehrer || bewilligungMit) && !uebersteigt lehrling .nullKommaEins && !uebersteigt ausbildner .nullKommaEins
+def losfahrenErlaubt (lernfahrausweisMit : Bool) (a : Ausbildner) (bewilligungMit : Bool) (lehrling ausbildner : Messung) (fahrzeugPasst : Bool) (tafel : Tafel) : Wertung :=
+  Wertung.und (Wertung.ofBool (fahrzeugPasst && lernfahrausweisMit && darfBegleiten a && (a.fahrlehrer || bewilligungMit) && !uebersteigt lehrling .nullKommaEins && !uebersteigt ausbildner .nullKommaEins)) (tafelRichtig tafel)
 
 /-- Wo die Grundausbildung stattfindet. -/
 inductive Ort where
@@ -169,9 +170,10 @@ theorem lehrfahrt_fahrzeug :
 
 /-- **Losfahren:** Papiere mit, beide höchstens 0,1 Promille. -/
 theorem lehrfahrt_losfahren :
-    losfahrenErlaubt true ⟨false, true, false⟩ true (.blut 10) (.atemluft 5) = true ∧ losfahrenErlaubt true ⟨false, true, false⟩ false (.blut 0) (.blut 0) = false ∧ losfahrenErlaubt true ⟨true, false, false⟩ false (.blut 0) (.blut 0) = true ∧
-    losfahrenErlaubt false ⟨true, false, false⟩ true (.blut 0) (.blut 0) = false ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 11) (.blut 0) = false ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 0) (.blut 11) = false ∧
-    losfahrenErlaubt true ⟨false, false, false⟩ true (.blut 0) (.blut 0) = false := by decide
+    losfahrenErlaubt true ⟨false, true, false⟩ true (.blut 10) (.atemluft 5) true .lUndLehrfahrt = .ja ∧ losfahrenErlaubt true ⟨false, true, false⟩ false (.blut 0) (.blut 0) true .lUndLehrfahrt = .nein ∧ losfahrenErlaubt true ⟨true, false, false⟩ false (.blut 0) (.blut 0) true .lUndLehrfahrt = .ja ∧
+    losfahrenErlaubt false ⟨true, false, false⟩ true (.blut 0) (.blut 0) true .lUndLehrfahrt = .nein ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 11) (.blut 0) true .lUndLehrfahrt = .nein ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 0) (.blut 11) true .lUndLehrfahrt = .nein ∧
+    losfahrenErlaubt true ⟨false, false, false⟩ true (.blut 0) (.blut 0) true .lUndLehrfahrt = .nein ∧
+    losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 0) (.blut 0) false .lUndLehrfahrt = .nein ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 0) (.blut 0) true .keine = .nein ∧ losfahrenErlaubt true ⟨true, false, false⟩ true (.blut 0) (.blut 0) true .ausbildungsfahrt = .offen := by decide
 
 /-- **Grundausbildung:** in der Fahrschule oder im eigenen Betrieb mit Ermächtigung. -/
 theorem lehrling_grundausbildung :

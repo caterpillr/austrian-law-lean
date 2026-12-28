@@ -14,7 +14,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/HG/Erloeschen.lean"
+        "AustrianLawLean/HG/Erloeschen.lean",
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ],
+      "historisch": [
+        "NOR40150427",
+        "NOR40196581",
+        "NOR40232426"
       ]
     },
     {
@@ -40,8 +46,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/HG/Zulassung.lean",
-        "AustrianLawLean/HG/Anerkennung.lean"
+        "AustrianLawLean/HG/Anerkennung.lean",
+        "AustrianLawLean/HG/Beurlaubung.lean",
+        "AustrianLawLean/HG/Zulassung.lean"
       ]
     },
     {
@@ -81,8 +88,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/HG/Beurlaubung.lean",
         "AustrianLawLean/HG/Erloeschen.lean",
         "AustrianLawLean/HG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR40237296"
       ]
     },
     {
@@ -122,7 +133,170 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/HG/Erloeschen.lean"
+        "AustrianLawLean/HG/Beitrag.lean",
+        "AustrianLawLean/HG/Beurlaubung.lean",
+        "AustrianLawLean/HG/Erloeschen.lean",
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40232425",
+      "hash": "sha256:0d7551f8051424b804fa5a0d9fc22c4da4cff7779959ce3e41c9dee6f9b299da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ],
+      "historisch": [
+        "NOR40196629"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40261649",
+      "hash": "sha256:8f7ab3388b6446ba45f92a87618577ae7b4c2d2807f9ae78b151a6351ceee65f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40237290",
+      "hash": "sha256:f5fdeb55b383bc0b22a155c0d28500b6c13a958b506bed9c096b6fb9465ed6a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40237326",
+      "hash": "sha256:10dd596876fa21b3b126bfb2069d320629398e70924661bbbab3d772d62d9603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40232450",
+      "hash": "sha256:0d1764c346e7fd8a33e5c9228f8d61b5ad355d59ec6e9182aad523bbcd05b9b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40232412",
+      "hash": "sha256:2a547ce9fc1c19aef6d3cd3b6cf7e4a412e6c2c62dcfd5a579971e0c7ecaace3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beurlaubung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40232444",
+      "hash": "sha256:18a712c1440d9329fec170d285f8b5143f93f8194818e54b4a44b1f7e698d5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beurlaubung.lean"
+      ],
+      "historisch": [
+        "NOR40232437"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40282031",
+      "hash": "sha256:d756de874debaf6f26260251bf6025ac9d1321e4e4ad0d9d7ddb4e68bfd6357e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beurlaubung.lean"
+      ],
+      "historisch": [
+        "NOR40237322"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40261648",
+      "hash": "sha256:35fb5c377ff45f5dcffe8c5db5adc0a50ca5ecf40f8c0176033e427da0135ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40261661",
+      "hash": "sha256:0554cac721715cfd2a4086e8691e387ef98c375a6ed3c35aead0d13f4179d0e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/HG/Beitrag.lean"
+      ],
+      "historisch": [
+        "NOR40224763"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HG §44",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/HG/Pruefungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HG §58",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/HG/Beurlaubung.lean"
       ]
     }
   ]

@@ -31,8 +31,7 @@ Nicht abgefragt.
 
 ## Nicht modelliert
 
-* Die Bewilligung der Ausbildungsfahrten, der Begleiter und die Tafel am Auto (Abs 2 Satz 1, 3 und 5 mit § 122 KFG): siehe `KFG/Uebungsfahrten`.
-* @nicht-modelliert 10012723/p19/abs2/satz4: Fahrtenprotokoll.
+* Die Bewilligung der Ausbildungsfahrten, der Begleiter, das Fahrtenprotokoll und die Tafel am Auto (Abs 2 Satz 1 und 3 bis 5 mit § 122 KFG): siehe `KFG/Uebungsfahrten`.
 * @nicht-modelliert 10012723/p19/abs3/satz4: gleichmäßige Verteilung der Fahrten (‚möglichst‘).
 * @nicht-modelliert 10012723/p19/abs4/satz1: Verordnungsermächtigung.
 * @nicht-modelliert 10012723/p19/abs4/z1: Form der Antragstellung und Ausbildungsberechtigung.

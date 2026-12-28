@@ -141,10 +141,11 @@ inductive Erhebungsstelle where
 def erhebungDurch (wegenUebertretung strafbehoerdeIstBezirkOderLpd : Bool) : Erhebungsstelle :=
   if wegenUebertretung && strafbehoerdeIstBezirkOderLpd then .strafbehoerde else .sonstZustaendige
 
-/-- § 123 Abs 5: Darf die gefragte Stelle die Auskunft verweigern? Bund, Länder, Gemeinden, AMS und Sozialversicherung nicht, wenn die Behörde fragt und die Daten für Maßnahmen nach dem KFG von Bedeutung sein können.
+/-- § 123 Abs 5: Muss die Stelle der Behörde Auskunft geben? Behörden von Bund, Ländern und Gemeinden, AMS und Sozialversicherung müssen es, wenn die Behörde fragt und die Daten für Maßnahmen nach dem KFG von Bedeutung sein können. Ohne Anfrage dürfen sie Daten übermitteln, müssen aber nicht. Für andere Stellen und andere Daten sagt Abs 5 nichts (`offen`).
     * @key 10011384/p123/abs5/satz1
     * @key 10011384/p123/abs5/satz2 -/
-def mussAuskunftGeben (genannteStelle angefragt bedeutsam : Bool) : Bool := genannteStelle && angefragt && bedeutsam
+def mussAuskunftGeben (genannteStelle angefragt bedeutsam : Bool) : Wertung :=
+  if !(genannteStelle && bedeutsam) then .offen else Wertung.ofBool angefragt
 
 /-! ### Kontrollkarten (§ 123a) -/
 
@@ -196,7 +197,7 @@ theorem parkraumueberwachung_pickerl :
 /-- **Lenkererhebung:** per Brief oder Telefon, durch die Behörde, die auch straft. -/
 theorem lenkererhebung_weg :
     erhebungswegRichtig .schriftlich false = true ∧ erhebungswegRichtig .telefonisch false = true ∧ erhebungswegRichtig .persoenlich false = false ∧ erhebungswegRichtig .persoenlich true = true ∧
-    erhebungDurch true true = .strafbehoerde ∧ erhebungDurch true false = .sonstZustaendige ∧ erhebungDurch false true = .sonstZustaendige ∧ mussAuskunftGeben true true true = true ∧ mussAuskunftGeben false true true = false ∧ mussAuskunftGeben true false true = false ∧ mussAuskunftGeben true true false = false := by decide
+    erhebungDurch true true = .strafbehoerde ∧ erhebungDurch true false = .sonstZustaendige ∧ erhebungDurch false true = .sonstZustaendige ∧ mussAuskunftGeben true true true = .ja ∧ mussAuskunftGeben false true true = .offen ∧ mussAuskunftGeben true false true = .nein ∧ mussAuskunftGeben true true false = .offen := by decide
 
 /-- **Kontrollkarten:** Jede Kontrollstelle hat ihren eigenen Besteller. -/
 theorem kontrollkarte_besteller :

@@ -7,9 +7,9 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 * **Fahren lernen** darf man nur in der Fahrschule oder in einem der gesetzlichen Sonderfälle, etwa bei Übungsfahrten mit Bewilligung oder L17. Auch ein Freund, der nichts verlangt, darf Ihnen das Fahren auf der Straße sonst nicht beibringen.
 * **Mit Führerschein auffrischen:** Gegen Geld darf das nur eine Fahrschule. Bezahlte Fahrtechnikkurse brauchen eine Ermächtigung des Landeshauptmanns.
-* **Eine Fahrschule eröffnen** darf man ab 27, mit technischer Ausbildung, als Fahrschullehrer mit fünf Jahren Erfahrung (mit Studium drei) und nur als Mensch, nicht als Firma.
+* **Eine Fahrschule eröffnen** darf man ab 27, mit technischer Ausbildung, als Fahrschullehrer mit fünf Jahren Erfahrung (mit Studium drei, mit HTL-Matura ist das offen) und nur als Mensch, nicht als Firma.
 * **Zwei Standorte** darf eine Person leiten, wenn sie höchstens 50 km auseinanderliegen.
-* **Nach dem Tod** des Inhabers dürfen Ehegatten weiterführen, Kinder bis 30.
+* **Nach dem Tod** des Inhabers dürfen Ehegatten weiterführen, Kinder bis 30. Für Verlassenschaft, Insolvenzmasse und Zwangsverwalter verweist das Gesetz auf die Gewerbeordnung.
 * **Seit wann:** § 109 gilt in dieser Fassung seit 30. Juli 2026, inhaltlich gleich schon am Tag davor. §§ 108 und 111 gelten seit 1. Jänner 2024, § 108a seit 7. März 2019, § 110 seit 26. Februar 2013. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
@@ -26,6 +26,9 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §108` 20 Treffe
 ## Zweifel
 
 * **Fahrtechnikkurs in der Fahrschule:** § 108 erlaubt Fahrschulen das Vertiefen vorhandener Kenntnisse, § 108a verlangt für besondere Fahrfertigkeiten eine Ermächtigung. Wo die Grenze liegt, ist offen.
+* **HTL-Matura und drei Jahre Erfahrung:** Lit h genügen drei Jahre „für Besitzer eines in der lit. e angeführten Diplome“. Lit e nennt Studien, das Diplom einer Fachhochschule und auch die „Reife- oder Diplomprüfung“ einer HTL. Ob diese ein „Diplom“ in diesem Sinn ist, sagt das Gesetz nicht. Mit HTL allein und drei bis unter fünf Jahren ist das Ergebnis `offen`.
+* **Führerschein aus anderen Gründen entzogen:** § 108 Abs 2 verbietet Fahrstunden nur beim Entzug aus gesundheitlichen Gründen. Sonst ist die Lehrberechtigung zu entziehen (§ 116 Abs 10). Was bis dahin gilt, ist `offen`.
+* **Fortführen nach der Gewerbeordnung:** § 108 Abs 3 lässt § 41 GewO „sinngemäß“ gelten. Dieser nennt auch die Verlassenschaft, die Insolvenzmasse, Zwangsverwalter und Kinder von Wahlkindern (`GewO.Fortbetrieb41`). Wie weit das bei Fahrschulen reicht, ist `offen`. Beim Ehegatten verlangt § 41 GewO, dass der Betrieb von Todes wegen auf ihn übergeht. § 108 nennt diese Bedingung nicht, das Modell prüft sie nicht.
 * **Eingetragene Partner:** § 108 Abs 3 nennt nur den Ehegatten, verweist aber auch auf die Regeln der Gewerbeordnung über das Fortführen. Ergebnis `offen`.
 * **Vier Monate** nach § 109 Abs 5: Das Gesetz nennt keinen Beginn. Das Modell rechnet ab dem vollständigen Antrag.
 * **Vertrauenswürdig, leistungsfähig, Leitung zu erwarten:** Eingaben des Modells. Nach VwGH 89/11/0187 (23. 1. 1990) musste der Inhaber mehr als die Hälfte seiner Arbeitskraft für die Leitung verwenden. Seit 2024 nennt § 113 Abs 1 auch Kontrollmechanismen und digitale Büroorganisation. Ob der Maßstab noch gilt, ist nicht entschieden.
@@ -35,14 +38,14 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §108` 20 Treffe
 * @nicht-modelliert 10011384/p108/abs3/satz2: Betrieb erst nach Genehmigung, siehe `KFG.Fahrschulbetrieb`.
 * @nicht-modelliert 10011384/p108/abs3/satz3: Die Bewilligung nennt die Klassen.
 * @nicht-modelliert 10011384/p108/abs3/satz5: Der Tod des Inhabers ist der Behörde sofort zu melden.
-* @nicht-modelliert 10011384/p108/abs3/satz6: Regeln der Gewerbeordnung über das Fortführen.
+* @nicht-modelliert 10011384/p108/abs3/satz6: Regeln der Gewerbeordnung über das Fortführen (`offen`, siehe Zweifel).
 * @nicht-modelliert 10011384/p108/abs4: Verordnung.
 * @nicht-modelliert 10011384/p108a/abs2: Verordnung.
 * @nicht-modelliert 10011384/p109/abs1/litg/satz4: Fahrpraxis mit Lkw zählt bei Bussen und umgekehrt.
 * @nicht-modelliert 10011384/p109/abs1/lith/satz2: Hinweis des RIS auf aufgehobene Buchstaben.
 * @nicht-modelliert 10011384/p109/abs2/satz2: Die Befreiung gilt in ganz Österreich.
 * @nicht-modelliert 10011384/p109/abs2/satz3: Hinweis des RIS auf den aufgehobenen Abs 3.
-* @nicht-modelliert 10011384/p109/abs4/satz1: Erfahrung aus anderen Tätigkeiten als Ausbildner.
+* @nicht-modelliert 10011384/p109/abs4/satz1: Erfahrung aus anderen Tätigkeiten als Ausbildner. Sie zählt in der Eingabe `erfahrungMonate` mit.
 * @nicht-modelliert 10011384/p109/abs4/lita: Ausbildner an Landwirtschaftsschulen und HTL.
 * @nicht-modelliert 10011384/p109/abs4/litb: Ausbildner bei Behörden.
 * @nicht-modelliert 10011384/p109/abs4/litc: Ausbildner beim Bundesheer.
@@ -84,6 +87,9 @@ inductive Anbieter where
   | ermaechtigt
   /-- Einer der Sonderfälle im Gesetz: Übungsfahrten, L17, Lehrfahrten, Landwirtschaftsschulen und HTL, Behörden, Bundesheer, Moped (§§ 119 bis 122a KFG, § 18 FSG). -/
   | sonderfall
+  /-- Kurse für Leute mit Führerschein, die das FSG eigens regelt: Nachschulung bei einer ermächtigten Stelle (§ 4 Abs 9) und praktische Ausbildung für leichte Motorräder mit dem B-Führerschein (§ 2 Abs 1 Z 5 lit c). -/
+  | kursNachFsg
+  /-- Niemand davon. -/
   | andere
   deriving DecidableEq, Repr
 
@@ -94,9 +100,9 @@ def unterrichtErlaubt (a : Angebot) (w : Anbieter) (gegenGeld : Bool) : Wertung 
   match a, w with
   | .fuehrerscheinAusbildung, .fahrschule | .fuehrerscheinAusbildung, .sonderfall => .ja
   | .fuehrerscheinAusbildung, _ => .nein
-  | .auffrischung, .fahrschule => .ja
+  | .auffrischung, .fahrschule | .auffrischung, .kursNachFsg => .ja
   | .fahrtechnik, .ermaechtigt => .ja
-  | .fahrtechnik, .fahrschule | .auffrischung, .ermaechtigt | .auffrischung, .sonderfall | .fahrtechnik, .sonderfall => if gegenGeld then .offen else .ja
+  | .fahrtechnik, .fahrschule | .auffrischung, .ermaechtigt | .auffrischung, .sonderfall | .fahrtechnik, .sonderfall | .fahrtechnik, .kursNachFsg => if gegenGeld then .offen else .ja
   | .auffrischung, .andere | .fahrtechnik, .andere => Wertung.ofBool (!gegenGeld)
 
 /-- § 108a Abs 1 Satz 2 und 3: Hat er Anspruch auf die Ermächtigung für Fahrtechnikkurse? Fällt eine Voraussetzung weg, ist sie zu widerrufen.
@@ -116,11 +122,21 @@ inductive Lehrende where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 108 Abs 2 Satz 1 und 3: Darf die Person in der Fahrschule praktischen Unterricht geben? `ausGesundheitEntzogen`: Ihre Lenkberechtigung ist gerade aus gesundheitlichen Gründen entzogen. Bei Fahrlehrern fällt dann die Berechtigung selbst weg (§ 116 Abs 10).
+/-- Zustand des eigenen Führerscheins. -/
+inductive Schein where
+  | gueltig
+  /-- Entzogen, weil die Person gesundheitlich nicht geeignet ist. -/
+  | entzogenGesundheit
+  /-- Aus anderen Gründen entzogen, etwa wegen Alkohols. -/
+  | entzogenSonst
+  deriving DecidableEq, Repr
+
+/-- § 108 Abs 2 Satz 1 und 3: Darf die Person in der Fahrschule praktischen Unterricht geben? Bei einem Entzug aus gesundheitlichen Gründen nicht; Fahrlehrern ist dann auch die Berechtigung zu entziehen (§ 116 Abs 10). Bei einem anderen Entzug ist es offen (siehe Zweifel).
     * @key 10011384/p108/abs2/satz1
     * @key 10011384/p108/abs2/satz3 -/
-def darfPraktischUnterrichten (l : Lehrende) (ausGesundheitEntzogen : Bool) : Bool :=
-  !ausGesundheitEntzogen && (match l with | .besitzer e => e | .andere => false | _ => true)
+def darfPraktischUnterrichten (l : Lehrende) (s : Schein) : Wertung :=
+  if (match l with | .besitzer e => !e | .andere => true | _ => false) then .nein else
+  match s with | .gueltig => .ja | .entzogenGesundheit => .nein | .entzogenSonst => .offen
 
 /-- § 108 Abs 2 Satz 2: Darf ein Schüler in der Fahrschule schon anfangen? Es dürfen höchstens sechs Monate auf das Mindestalter fehlen. L17, Moped und Lehrlinge haben eigene Regeln (`FSG.Mindestalter6`, `KFG.Lehrfahrten`).
     * @key 10011384/p108/abs2/satz2 -/
@@ -134,7 +150,9 @@ inductive Hinterbliebene where
   /-- Eingetragener Partner. § 108 nennt ihn nicht (siehe Zweifel). -/
   | eingetragenerPartner
   | kind (geburt : Datum)
-  /-- Enkel, Geschwister und andere. -/
+  /-- Wen nur die Gewerbeordnung nennt: Verlassenschaft, Insolvenzmasse, Zwangsverwalter oder Zwangspächter, Kinder von Wahlkindern (siehe Zweifel). -/
+  | nurNachGewerbeordnung
+  /-- Alle übrigen, etwa Geschwister und Enkel. -/
   | andere
   deriving DecidableEq, Repr
 
@@ -143,7 +161,7 @@ inductive Hinterbliebene where
 def fortfuehrungErlaubt (h : Hinterbliebene) (tag : Datum) : Wertung :=
   match h with
   | .ehegatte => .ja
-  | .eingetragenerPartner => .offen
+  | .eingetragenerPartner | .nurNachGewerbeordnung => .offen
   | .kind g => Wertung.ofBool (!Datum.vollendetAmAnfang g tag 30)
   | .andere => .nein
 
@@ -174,11 +192,11 @@ structure Antragsteller where
   nurKlasseF : Bool
   /-- Zahl seiner Strafen wegen schwerer Verstöße gegen das Kraftfahr- oder Verkehrsrecht. -/
   schwereVerstoesse : Nat
-  /-- Monate als Fahrschullehrer in den letzten zehn Jahren, in Theorie und Praxis. Ob eine Teilzeit genügt, ist damit nicht gesagt. -/
+  /-- Monate Erfahrung in den letzten zehn Jahren, als Fahrschullehrer (Theorie und Praxis) oder als Ausbildner von Lenkern an einer Landwirtschaftsschule, HTL oder Fachschule, bei Behörden oder beim Bundesheer (Abs 4). Ob eine Teilzeit genügt, ist damit nicht gesagt. -/
   erfahrungMonate : Nat
   deriving DecidableEq, Repr
 
-/-- § 109 Abs 1: Erfüllt er am `tag` die persönlichen Voraussetzungen? Eine einzelne Strafe wegen eines schweren Verstoßes schadet nach lit g noch nicht (VwGH), kann aber die Vertrauenswürdigkeit kosten.
+/-- § 109 Abs 1: Erfüllt er am `tag` die persönlichen Voraussetzungen? Eine einzelne Strafe wegen eines schweren Verstoßes schadet nach lit g noch nicht (VwGH), kann aber die Vertrauenswürdigkeit kosten. Mit HTL allein und drei bis unter fünf Jahren Erfahrung ist es offen (siehe Zweifel).
     * @key 10011384/p109/abs1/satz1
     * @key 10011384/p109/abs1/lita
     * @key 10011384/p109/abs1/litb
@@ -194,9 +212,9 @@ structure Antragsteller where
 def persoenlichErfuellt (a : Antragsteller) (tag : Datum) : Wertung :=
   let seminar := a.lehrplanseminar || a.nurKlasseF || decide (3 ≤ a.fahrpraxisJahre)
   let fest := a.ewrBuerger && Datum.vollendetAmAnfang a.geburt tag 27 && (a.diplom || a.htl || a.befreit) && a.fahrschullehrer &&
-    decide (3 ≤ a.fuehrerscheinJahre) && decide (1 ≤ a.fahrpraxisJahre) && seminar && decide (a.schwereVerstoesse < 2) &&
-    decide ((if a.diplom then 36 else 60) ≤ a.erfahrungMonate)
-  Wertung.und (Wertung.ofBool fest) (Wertung.und a.vertrauenswuerdig (Wertung.und a.leistungsfaehig a.leitungGesichert))
+    decide (3 ≤ a.fuehrerscheinJahre) && decide (1 ≤ a.fahrpraxisJahre) && seminar && decide (a.schwereVerstoesse < 2)
+  let erfahrung : Wertung := if 60 ≤ a.erfahrungMonate then .ja else if a.erfahrungMonate < 36 then .nein else if a.diplom then .ja else if a.htl then .offen else .nein
+  Wertung.und (Wertung.und (Wertung.ofBool fest) erfahrung) (Wertung.und a.vertrauenswuerdig (Wertung.und a.leistungsfaehig a.leitungGesichert))
 
 /-- § 108 Abs 3 Satz 1, § 110 Abs 1 und § 111 Abs 1 Satz 1: Bekommt er die Bewilligung für einen Standort? Räume, Übungsplatz und Geld für Personal, Lehrmittel und Autos müssen gesichert sein. Das wird für jeden Standort neu geprüft (VwGH Ra 2022/11/0014).
     * @key 10011384/p108/abs3/satz1
@@ -234,13 +252,13 @@ inductive Ergaenzung where
   | taetigkeitOderLehrgang (monate : Nat)
   deriving DecidableEq, Repr
 
-/-- § 109 Abs 6 bis 8: Was ist nachzuholen? Ist die Ausbildung zu kurz, die fehlende Zeit; weicht der Inhalt ab, ein Anpassungslehrgang oder eine Eignungsprüfung.
+/-- § 109 Abs 6 bis 8: Was darf die Behörde höchstens als Bedingung vorschreiben? Nichts, wenn die Ausbildung nach Fähigkeiten und Kenntnissen gleichwertig ist. Sonst „kann“ sie die fehlende Zeit verlangen, wenn die Ausbildung kürzer war, und einen Anpassungslehrgang oder eine Eignungsprüfung, wenn der Inhalt abweicht.
     * @key 10011384/p109/abs6
     * @key 10011384/p109/abs7/satz1
     * @key 10011384/p109/abs7/satz2
     * @key 10011384/p109/abs8/satz3 -/
-def nachzuholen (verlangtMonate nachgewiesenMonate : Nat) (inhaltWeichtAb : Bool) : Ergaenzung :=
-  if nachgewiesenMonate < verlangtMonate then
+def hoechstensVerlangt (gleichwertig : Bool) (verlangtMonate nachgewiesenMonate : Nat) (inhaltWeichtAb : Bool) : Ergaenzung :=
+  if gleichwertig then .nichts else if nachgewiesenMonate < verlangtMonate then
     if inhaltWeichtAb then .taetigkeitOderLehrgang (verlangtMonate - nachgewiesenMonate) else .taetigkeit (verlangtMonate - nachgewiesenMonate)
   else if inhaltWeichtAb then .lehrgangOderPruefung else .nichts
 
@@ -255,30 +273,32 @@ theorem fahrunterricht_nur_fahrschule :
     unterrichtErlaubt .fuehrerscheinAusbildung .andere false = .nein ∧ unterrichtErlaubt .fuehrerscheinAusbildung .andere true = .nein ∧ unterrichtErlaubt .fuehrerscheinAusbildung .ermaechtigt true = .nein ∧
     unterrichtErlaubt .fuehrerscheinAusbildung .fahrschule true = .ja ∧ unterrichtErlaubt .fuehrerscheinAusbildung .sonderfall false = .ja ∧
     unterrichtErlaubt .auffrischung .andere false = .ja ∧ unterrichtErlaubt .auffrischung .andere true = .nein ∧ unterrichtErlaubt .auffrischung .fahrschule true = .ja ∧
+    unterrichtErlaubt .auffrischung .kursNachFsg true = .ja ∧ unterrichtErlaubt .fuehrerscheinAusbildung .kursNachFsg true = .nein ∧
     unterrichtErlaubt .fahrtechnik .andere true = .nein ∧ unterrichtErlaubt .fahrtechnik .andere false = .ja ∧ unterrichtErlaubt .fahrtechnik .ermaechtigt true = .ja ∧
-    [(Angebot.fahrtechnik, Anbieter.fahrschule), (.auffrischung, .ermaechtigt), (.auffrischung, .sonderfall), (.fahrtechnik, .sonderfall)].all (fun p => unterrichtErlaubt p.1 p.2 true == .offen && unterrichtErlaubt p.1 p.2 false == .ja) = true ∧
+    [(Angebot.fahrtechnik, Anbieter.fahrschule), (.auffrischung, .ermaechtigt), (.auffrischung, .sonderfall), (.fahrtechnik, .sonderfall), (.fahrtechnik, .kursNachFsg)].all (fun p => unterrichtErlaubt p.1 p.2 true == .offen && unterrichtErlaubt p.1 p.2 false == .ja) = true ∧
     ermaechtigungZusteht .ja .ja = .ja ∧ ermaechtigungZusteht .nein .ja = .nein ∧ ermaechtigungZusteht .ja .nein = .nein ∧ ermaechtigungZusteht .offen .ja = .offen := by decide
 
 /-- **In der Fahrschule** unterrichten nur Leute mit Berechtigung. Ist der Führerschein aus gesundheitlichen Gründen weg, gibt es keine Fahrstunden. -/
 theorem fahrschule_wer_unterrichtet :
-    [Lehrende.besitzer true, .leiter, .fahrschullehrer, .fahrlehrer, .assistentInAusbildung].all (fun l => darfPraktischUnterrichten l false && !darfPraktischUnterrichten l true) = true ∧
-    darfPraktischUnterrichten (.besitzer false) false = false ∧ darfPraktischUnterrichten .andere false = false ∧
+    [Lehrende.besitzer true, .leiter, .fahrschullehrer, .fahrlehrer, .assistentInAusbildung].all (fun l => darfPraktischUnterrichten l .gueltig == .ja && darfPraktischUnterrichten l .entzogenGesundheit == .nein && darfPraktischUnterrichten l .entzogenSonst == .offen) = true ∧
+    darfPraktischUnterrichten (.besitzer false) .gueltig = .nein ∧ darfPraktischUnterrichten (.besitzer false) .entzogenSonst = .nein ∧ darfPraktischUnterrichten .andere .gueltig = .nein ∧
     schuelerAltGenug ⟨2009, 6, 10⟩ ⟨2026, 12, 9⟩ 18 = .nein ∧ schuelerAltGenug ⟨2009, 6, 10⟩ ⟨2026, 12, 10⟩ 18 = .ja := by decide
 
-/-- **Nach dem Tod des Inhabers** dürfen Ehegatten weiterführen, Kinder bis zum Tag vor dem 30. Geburtstag, Enkel nicht. -/
+/-- **Nach dem Tod des Inhabers** dürfen Ehegatten weiterführen, Kinder bis zum Tag vor dem 30. Geburtstag, Geschwister nicht. Für die Verlassenschaft ist es offen. -/
 theorem fahrschule_nach_tod :
     fortfuehrungErlaubt .ehegatte ⟨2027, 1, 1⟩ = .ja ∧ fortfuehrungErlaubt (.kind ⟨1997, 5, 4⟩) ⟨2027, 5, 3⟩ = .ja ∧ fortfuehrungErlaubt (.kind ⟨1997, 5, 4⟩) ⟨2027, 5, 4⟩ = .nein ∧
-    fortfuehrungErlaubt .eingetragenerPartner ⟨2027, 1, 1⟩ = .offen ∧ fortfuehrungErlaubt .andere ⟨2027, 1, 1⟩ = .nein := by decide
+    fortfuehrungErlaubt .eingetragenerPartner ⟨2027, 1, 1⟩ = .offen ∧ fortfuehrungErlaubt .nurNachGewerbeordnung ⟨2027, 1, 1⟩ = .offen ∧ fortfuehrungErlaubt .andere ⟨2027, 1, 1⟩ = .nein := by decide
 
 /-- Beispiel: 27 Jahre am 1. Jänner 2027, HTL, Fahrschullehrer mit fünf Jahren Erfahrung. -/
 def htlFahrlehrer : Antragsteller :=
   ⟨true, ⟨2000, 1, 1⟩, .ja, .ja, .ja, false, true, false, true, 3, 3, false, false, 0, 60⟩
 
-/-- **Fahrschule eröffnen:** ab 27, mit technischer Ausbildung, als Fahrschullehrer mit fünf Jahren Erfahrung (mit Studium drei). -/
+/-- **Fahrschule eröffnen:** ab 27, mit technischer Ausbildung, als Fahrschullehrer mit fünf Jahren Erfahrung (mit Studium drei; ob das auch mit HTL-Matura reicht, ist offen). -/
 theorem fahrschule_voraussetzungen :
     persoenlichErfuellt htlFahrlehrer ⟨2026, 12, 31⟩ = .nein ∧ persoenlichErfuellt htlFahrlehrer ⟨2027, 1, 1⟩ = .ja ∧ persoenlichErfuellt { htlFahrlehrer with ewrBuerger := false } ⟨2027, 1, 1⟩ = .nein ∧
     persoenlichErfuellt { htlFahrlehrer with htl := false } ⟨2027, 1, 1⟩ = .nein ∧ persoenlichErfuellt { htlFahrlehrer with htl := false, befreit := true } ⟨2027, 1, 1⟩ = .ja ∧
-    persoenlichErfuellt { htlFahrlehrer with erfahrungMonate := 59 } ⟨2027, 1, 1⟩ = .nein ∧ persoenlichErfuellt { htlFahrlehrer with htl := false, diplom := true, erfahrungMonate := 36 } ⟨2027, 1, 1⟩ = .ja ∧
+    persoenlichErfuellt { htlFahrlehrer with erfahrungMonate := 59 } ⟨2027, 1, 1⟩ = .offen ∧ persoenlichErfuellt { htlFahrlehrer with erfahrungMonate := 36 } ⟨2027, 1, 1⟩ = .offen ∧ persoenlichErfuellt { htlFahrlehrer with erfahrungMonate := 35 } ⟨2027, 1, 1⟩ = .nein ∧
+    persoenlichErfuellt { htlFahrlehrer with htl := false, befreit := true, erfahrungMonate := 59 } ⟨2027, 1, 1⟩ = .nein ∧ persoenlichErfuellt { htlFahrlehrer with htl := false, diplom := true, erfahrungMonate := 36 } ⟨2027, 1, 1⟩ = .ja ∧
     persoenlichErfuellt { htlFahrlehrer with diplom := true, erfahrungMonate := 35 } ⟨2027, 1, 1⟩ = .nein ∧ persoenlichErfuellt { htlFahrlehrer with fahrschullehrer := false } ⟨2027, 1, 1⟩ = .nein ∧
     persoenlichErfuellt { htlFahrlehrer with fuehrerscheinJahre := 2 } ⟨2027, 1, 1⟩ = .nein := by decide
 
@@ -301,9 +321,10 @@ theorem fahrschule_standorte :
     leitungMoeglich 1 0 = true ∧ leitungMoeglich 1 90000 = true ∧ leitungMoeglich 2 50000 = true ∧ leitungMoeglich 2 50001 = false ∧ leitungMoeglich 3 0 = false ∧
     weitererStandortMoeglich true false = true ∧ weitererStandortMoeglich false false = false ∧ weitererStandortMoeglich true true = false := by decide
 
-/-- **Ausbildung aus dem EWR:** Fehlende Zeit wird nachgeholt, abweichender Inhalt mit Lehrgang oder Prüfung ergänzt. Die Behörde hat vier Monate. -/
+/-- **Ausbildung aus dem EWR:** Ist sie nicht gleichwertig, darf die Behörde fehlende Zeit nachholen lassen und bei abweichendem Inhalt Lehrgang oder Prüfung verlangen. Die Behörde hat vier Monate. -/
 theorem fahrschule_ewr_ausbildung :
-    nachzuholen 60 60 false = .nichts ∧ nachzuholen 60 48 false = .taetigkeit 12 ∧ nachzuholen 60 60 true = .lehrgangOderPruefung ∧ nachzuholen 60 48 true = .taetigkeitOderLehrgang 12 ∧ nachzuholen 60 72 false = .nichts ∧
+    hoechstensVerlangt false 60 60 false = .nichts ∧ hoechstensVerlangt false 60 48 false = .taetigkeit 12 ∧ hoechstensVerlangt false 60 60 true = .lehrgangOderPruefung ∧ hoechstensVerlangt false 60 48 true = .taetigkeitOderLehrgang 12 ∧
+    hoechstensVerlangt false 60 72 false = .nichts ∧ hoechstensVerlangt true 60 48 true = .nichts ∧
     anerkennungBis ⟨2027, 1, 15⟩ = ⟨2027, 5, 15⟩ := by decide
 
 end AustrianLawLean.KFG.Fahrschulbewilligung

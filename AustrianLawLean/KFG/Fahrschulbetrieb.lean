@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fahrschulbewilligung
 
 /-!
 # Betrieb einer Fahrschule: Preise, Autos, Leitung, Entzug (§§ 112, 113 und 115 KFG)
@@ -25,6 +24,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §112` 5 Treffer
 
 * **Mehr als sechs Wochen:** Das Modell zählt Tage, also ab dem 43. Tag.
 * **Umbau nach drei Wochen:** Was gilt, wenn die Behörde nach Beginn des Umbaus doch ablehnt, sagt das Gesetz nicht. Das Modell nimmt an, dass es dann nicht mehr erlaubt ist.
+* **Lehrer oder Autos von anderen Firmen:** Abs 1a regelt nur Verträge mit einer eigens „dafür errichteten“ Gesellschaft. Was bei einem gewöhnlichen Leasing- oder Verleihunternehmen gilt, sagt er nicht (`offen`).
 * **Wann die Preise leicht auffindbar sind,** ist Eingabe des Modells.
 
 ## Nicht modelliert
@@ -92,14 +92,16 @@ structure Leihgesellschaft where
   geschaeftsfuehrungBeiFahrschulen : Bool
   deriving DecidableEq, Repr
 
-/-- § 112 Abs 1, 1a: Wird der Betrieb genehmigt? Räume, Lehrmittel und Autos sind da und überprüft, das Personal ist gesichert. Kommen Lehrer oder Autos von einer Leihgesellschaft, muss diese in der Hand von Fahrschulen sein.
+/-- § 112 Abs 1, 1a: Wird der Betrieb genehmigt? Räume, Lehrmittel und Autos sind da und überprüft, das Personal ist gesichert. Kommen Lehrer oder Autos von einer eigens dafür errichteten Gesellschaft, muss diese in der Hand von Fahrschulen sein. Bei anderen Vertragspartnern ist es offen (siehe Zweifel).
     * @key 10011384/p112/abs1/satz1
     * @key 10011384/p112/abs1/satz2
     * @key 10011384/p112/abs1/satz3
     * @key 10011384/p112/abs1a -/
-def betriebGenehmigen (vorhanden autosRichtig personalGesichert ueberprueft : Bool) (leihe : Option Leihgesellschaft) : Bool :=
-  vorhanden && autosRichtig && personalGesichert && ueberprueft &&
-  leihe.all (fun g => g.dafuerErrichtet && g.mehrheitBeiFahrschulen && g.geschaeftsfuehrungBeiFahrschulen)
+def betriebGenehmigen (vorhanden autosRichtig personalGesichert ueberprueft : Bool) (leihe : Option Leihgesellschaft) : Wertung :=
+  Wertung.und (Wertung.ofBool (vorhanden && autosRichtig && personalGesichert && ueberprueft))
+    (match leihe with
+    | none => .ja
+    | some g => if g.dafuerErrichtet then Wertung.ofBool (g.mehrheitBeiFahrschulen && g.geschaeftsfuehrungBeiFahrschulen) else .offen)
 
 /-- Was die Behörde zu einem Umbau gesagt hat. -/
 inductive Antwort where
@@ -108,7 +110,7 @@ inductive Antwort where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 112 Abs 4 Satz 1: Darf die Fahrschule am `heute` Schulräume oder Übungsplatz ändern? Mit Zustimmung, oder vorläufig, wenn die Behörde drei Wochen lang nicht entschieden hat.
+/-- § 112 Abs 4 Satz 1: Darf die Fahrschule am `heute` Schulräume oder Übungsplatz ändern? Mit Zustimmung, oder vorläufig, wenn die Behörde drei Wochen lang nicht entschieden hat. Zwei Lesarten des Modells: Die drei Wochen sind 21 Tage ab dem Tag des Ansuchens, ohne Verlängerung an freien Tagen. Und eine spätere Ablehnung beendet das vorläufige Recht.
     * @key 10011384/p112/abs4/satz1 -/
 def umbauErlaubt (antrag heute : Datum) (a : Antwort) : Bool :=
   match a with
@@ -120,8 +122,8 @@ def umbauErlaubt (antrag heute : Datum) (a : Antwort) : Bool :=
 
 /-- Warum der Inhaber die Fahrschule nicht selbst leitet. -/
 inductive Grund where
-  /-- Er ist so viele Tage abwesend, etwa krank oder auf Reisen. -/
-  | abwesend (tage : Nat)
+  /-- Er ist so viele Tage abwesend. `selbstGewaehlt`: Er hat das selbst zu vertreten, etwa bei einer Reise, anders als bei Krankheit. -/
+  | abwesend (tage : Nat) (selbstGewaehlt : Bool)
   /-- Die Behörde hat ihm die Leitung untersagt (§ 115 Abs 3). -/
   | untersagt
   /-- Er führt die Fahrschule nach einem Todesfall fort. `erfuelltP109`: Er erfüllt selbst die Voraussetzungen. -/
@@ -138,21 +140,21 @@ inductive Grund where
     * @key 10011384/p113/abs2/z4 -/
 def leiterNoetig (g : Grund) : Bool :=
   match g with
-  | .abwesend t => decide (42 < t)
+  | .abwesend t _ => decide (42 < t)
   | .untersagt => true
   | .fortfuehrung e => !e
   | .keiner => false
 
-/-- § 113 Abs 1a Satz 1, Abs 3, 3a und 4: Wird der Leiter bewilligt? Es braucht einen Anlass, eine geeignete Person mit höchstens einer anderen Fahrschule und einen schriftlichen Vertrag. `willSichEntziehen`: Der Inhaber will sich mit langen oder wiederholten, selbst gewählten Abwesenheiten der eigenen Leitung entziehen.
+/-- § 113 Abs 1a Satz 1, Abs 3, 3a und 4: Wird der Leiter bewilligt? Es braucht einen Anlass, eine geeignete Person mit höchstens einer anderen Fahrschule und einen schriftlichen Vertrag. Zwei Standorte dürfen höchstens 50 km auseinanderliegen (§ 111 Abs 1, `entfernungMeter`). `willSichEntziehen`: Der Inhaber will sich mit langen oder wiederholten Abwesenheiten der eigenen Leitung entziehen. Das zählt nur, wenn er die Abwesenheit selbst zu vertreten hat.
     * @key 10011384/p113/abs1a/satz1
     * @key 10011384/p113/abs3
     * @key 10011384/p113/abs3a/satz1
     * @key 10011384/p113/abs3a/satz2
     * @key 10011384/p113/abs4/satz1
     * @key 10011384/p113/abs4/satz2 -/
-def leiterBewilligen (g : Grund) (weitererStandort erfuelltP109 schonLeiterBerechtigt : Bool) (andereFahrschulen : Nat) (schriftlicherVertrag : Bool) (willSichEntziehen : Wertung) : Wertung :=
-  let sperre : Wertung := match g with | .abwesend _ => Wertung.nicht willSichEntziehen | _ => .ja
-  Wertung.und (Wertung.ofBool ((leiterNoetig g || weitererStandort) && (erfuelltP109 || schonLeiterBerechtigt) && decide (andereFahrschulen < 2) && schriftlicherVertrag))
+def leiterBewilligen (g : Grund) (weitererStandort erfuelltP109 schonLeiterBerechtigt : Bool) (andereFahrschulen entfernungMeter : Nat) (schriftlicherVertrag : Bool) (willSichEntziehen : Wertung) : Wertung :=
+  let sperre : Wertung := match g with | .abwesend _ true => Wertung.nicht willSichEntziehen | _ => .ja
+  Wertung.und (Wertung.ofBool ((leiterNoetig g || weitererStandort) && (erfuelltP109 || schonLeiterBerechtigt) && Fahrschulbewilligung.leitungMoeglich (andereFahrschulen + 1) entfernungMeter && schriftlicherVertrag))
     (if weitererStandort then .ja else sperre)
 
 /-- Um welche Pflicht es geht. -/
@@ -236,11 +238,11 @@ theorem fahrschule_schulfahrzeug :
 /-- Beispiel: eine Gesellschaft, die Fahrschulen gehört und von ihnen geführt wird. -/
 def fahrschulGmbH : Leihgesellschaft := ⟨true, true, true⟩
 
-/-- **Genehmigung:** Alles muss da und überprüft sein. Eine Leihgesellschaft ist nur erlaubt, wenn sie in der Hand von Fahrschulen ist. -/
+/-- **Genehmigung:** Alles muss da und überprüft sein. Eine eigens errichtete Leihgesellschaft muss in der Hand von Fahrschulen sein; bei einer gewöhnlichen Leasingfirma ist es offen. -/
 theorem fahrschule_betriebsgenehmigung :
-    betriebGenehmigen true true true true none = true ∧ betriebGenehmigen false true true true none = false ∧ betriebGenehmigen true false true true none = false ∧ betriebGenehmigen true true false true none = false ∧ betriebGenehmigen true true true false none = false ∧
-    betriebGenehmigen true true true true (some fahrschulGmbH) = true ∧ betriebGenehmigen true true true true (some { fahrschulGmbH with mehrheitBeiFahrschulen := false }) = false ∧
-    betriebGenehmigen true true true true (some { fahrschulGmbH with geschaeftsfuehrungBeiFahrschulen := false }) = false ∧ betriebGenehmigen true true true true (some { fahrschulGmbH with dafuerErrichtet := false }) = false := by decide
+    betriebGenehmigen true true true true none = .ja ∧ betriebGenehmigen false true true true none = .nein ∧ betriebGenehmigen true false true true none = .nein ∧ betriebGenehmigen true true false true none = .nein ∧ betriebGenehmigen true true true false none = .nein ∧
+    betriebGenehmigen true true true true (some fahrschulGmbH) = .ja ∧ betriebGenehmigen true true true true (some { fahrschulGmbH with mehrheitBeiFahrschulen := false }) = .nein ∧
+    betriebGenehmigen true true true true (some { fahrschulGmbH with geschaeftsfuehrungBeiFahrschulen := false }) = .nein ∧ betriebGenehmigen true true true true (some { fahrschulGmbH with dafuerErrichtet := false }) = .offen := by decide
 
 /-- **Umbau:** Schweigt die Behörde drei Wochen, darf die Fahrschule vorläufig umbauen, ab dem Tag danach. -/
 theorem fahrschule_umbau_drei_wochen :
@@ -248,14 +250,15 @@ theorem fahrschule_umbau_drei_wochen :
 
 /-- **Fahrschulleiter:** nötig, wenn der Inhaber länger als sechs Wochen fehlt. Der Leiter haftet dann für das Kraftfahrrecht, der Inhaber weiter für das Geschäft. -/
 theorem fahrschule_leiter :
-    leiterNoetig (.abwesend 42) = false ∧ leiterNoetig (.abwesend 43) = true ∧ leiterNoetig .untersagt = true ∧ leiterNoetig (.fortfuehrung false) = true ∧ leiterNoetig (.fortfuehrung true) = false ∧ leiterNoetig .keiner = false ∧
+    leiterNoetig (.abwesend 42 false) = false ∧ leiterNoetig (.abwesend 43 false) = true ∧ leiterNoetig (.abwesend 43 true) = true ∧ leiterNoetig .untersagt = true ∧ leiterNoetig (.fortfuehrung false) = true ∧ leiterNoetig (.fortfuehrung true) = false ∧ leiterNoetig .keiner = false ∧
     verantwortlich true .kraftfahrrecht = .leiter ∧ verantwortlich true .wirtschaft = .besitzer ∧ verantwortlich false .kraftfahrrecht = .besitzer ∧ verantwortlich false .wirtschaft = .besitzer := by decide
 
-/-- **Bewilligung des Leiters:** nur mit Anlass, Eignung, schriftlichem Vertrag und höchstens einer anderen Fahrschule. Wer sich nur drücken will, bekommt keinen. -/
+/-- **Bewilligung des Leiters:** nur mit Anlass, Eignung, schriftlichem Vertrag und höchstens einer anderen Fahrschule im Umkreis von 50 km. Wer sich nur drücken will, bekommt keinen; wer krank ist, schon. -/
 theorem fahrschule_leiter_bewilligung :
-    leiterBewilligen (.abwesend 60) false true false 0 true .nein = .ja ∧ leiterBewilligen (.abwesend 60) false true false 0 true .ja = .nein ∧ leiterBewilligen (.abwesend 60) false true false 0 true .offen = .offen ∧
-    leiterBewilligen (.abwesend 30) false true false 0 true .nein = .nein ∧ leiterBewilligen .keiner true true false 0 true .nein = .ja ∧ leiterBewilligen (.abwesend 10) true true false 0 true .ja = .ja ∧ leiterBewilligen .untersagt false true false 0 true .ja = .ja ∧
-    leiterBewilligen .untersagt false false true 1 true .nein = .ja ∧ leiterBewilligen .untersagt false false false 0 true .nein = .nein ∧ leiterBewilligen .untersagt false true false 2 true .nein = .nein ∧ leiterBewilligen .untersagt false true false 0 false .nein = .nein := by decide
+    leiterBewilligen (.abwesend 60 true) false true false 0 0 true .nein = .ja ∧ leiterBewilligen (.abwesend 60 true) false true false 0 0 true .ja = .nein ∧ leiterBewilligen (.abwesend 60 true) false true false 0 0 true .offen = .offen ∧
+    leiterBewilligen (.abwesend 30 true) false true false 0 0 true .nein = .nein ∧ leiterBewilligen .keiner true true false 0 0 true .nein = .ja ∧ leiterBewilligen (.abwesend 10 true) true true false 0 0 true .ja = .ja ∧ leiterBewilligen .untersagt false true false 0 0 true .ja = .ja ∧
+    leiterBewilligen .untersagt false false true 1 0 true .nein = .ja ∧ leiterBewilligen .untersagt false false false 0 0 true .nein = .nein ∧ leiterBewilligen .untersagt false true false 2 0 true .nein = .nein ∧ leiterBewilligen .untersagt false true false 0 0 false .nein = .nein ∧
+    leiterBewilligen (.abwesend 60 false) false true false 0 0 true .ja = .ja ∧ leiterBewilligen .untersagt false true false 1 50000 true .nein = .ja ∧ leiterBewilligen .untersagt false true false 1 50001 true .nein = .nein ∧ leiterBewilligen .untersagt false true false 0 90000 true .nein = .ja := by decide
 
 /-- **Stillstand:** Nach einem Jahr ohne Beginn oder mehr als sechs Monaten Pause ist die Bewilligung weg. -/
 theorem fahrschule_stillstand :

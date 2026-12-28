@@ -175,7 +175,7 @@ def vonLenkzeitenAusgenommen (z : Zweck) (gewerblicherTransport : Bool) : Bool :
 /-- In welchem Vierteljahr ein Tag liegt (1 bis 4). -/
 def vierteljahr (d : Datum) : Nat := (d.monat + 2) / 3
 
-/-- § 114 Abs 6a: Hat die Fahrschule in einem Kalenderjahr oft genug Schulungen für Übungsfahrten angeboten? In jedem Vierteljahr mindestens eine.
+/-- § 114 Abs 6a: Hat die Fahrschule in einem Kalenderjahr oft genug Schulungen für Übungsfahrten angeboten? In jedem Vierteljahr mindestens eine. Lesart des Modells: Gemeint sind die Kalendervierteljahre (Jänner bis März und so weiter), nicht je drei Monate ab dem letzten Termin.
     * @key 10011384/p114/abs6a -/
 def schulungenReichen (jahr : Nat) (termine : List Datum) : Bool :=
   [1, 2, 3, 4].all (fun q => termine.any (fun t => t.jahr == jahr && vierteljahr t == q))
