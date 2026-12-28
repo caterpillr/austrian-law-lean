@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Sanitätergesetz: Strafbestimmungen (§ 53) und Strafrahmen
@@ -27,8 +28,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
 ## Geltungsbeginn
 
 Modelliert ist die Fassung vom 28. Dezember 2026, mit den Beträgen in Euro, wie sie der Wortlaut nennt. Abruf der Fassung vom
-1. Jänner 2020: § 53 hat dieselbe Dokumentnummer (`NOR40027494`), also unveränderten Wortlaut. Die Funktionen haben keinen Stichtag;
-sie rechnen mit diesen Beträgen für jede Tat.
+1. Jänner 2020: § 53 hat dieselbe Dokumentnummer (`NOR40027494`), also unveränderten Wortlaut. Die Funktion `hoechstbetragAb` gilt für Taten ab dem
+Inkrafttreten am 1. Juli 2002 (§ 64 Abs 1 SanG); davor gibt sie `none`. Die Beträge gelten für jede Tat danach.
 
 ## Lesarten
 
@@ -117,12 +118,20 @@ def hoechstbetragTat (v : Verstoss) (u : Umstaende) : Rahmen :=
     | .nein => basisRahmen v u
     | .offen => ⟨(basisRahmen v u).niedrig, 40000⟩
 
+/-- Inkrafttreten des Sanitätergesetzes: 1. Juli 2002 (§ 64 Abs 1 SanG). Taten davor sind nach den Übergangsbestimmungen zu beurteilen
+(nicht modelliert). -/
+def inkrafttreten : Datum := ⟨2002, 7, 1⟩
+
 /-- Strafrahmen nach § 53, wenn die Tatsachen zum Verstoß passen. `none`: der Verstoß nach Abs 2 setzt einen unberechtigten
 Heranziehenden voraus; ist das nach den Tatsachen nicht so, liegt dieser Tatbestand nicht vor, und das Modell nennt keinen
 Strafrahmen für ihn. Kein Betrag wird dann erfunden. -/
 def hoechstbetrag (v : Verstoss) (u : Umstaende) : Option Rahmen :=
   if v = .heranziehenDurchUnberechtigten ∧ u.zieherUnberechtigt = false then none
   else some (hoechstbetragTat v u)
+
+/-- Strafrahmen nur für Taten ab dem Inkrafttreten (Tatag am 1. Juli 2002 oder später); davor `none` (offen), kein Betrag. -/
+def hoechstbetragAb (tatag : Datum) (v : Verstoss) (u : Umstaende) : Option Rahmen :=
+  if Datum.lt tatag inkrafttreten then none else hoechstbetrag v u
 
 /-! ## Beispiele: jeder Ausgang erreicht -/
 
@@ -196,5 +205,11 @@ theorem heranziehen_ueberschneidung_bereich (u : Umstaende) (h : u.zieherUnberec
     hoechstbetragTat .heranziehenUnberechtigter u = ⟨3600, 20000⟩ := by
   have hv' : ¬ 2 ≤ u.vorstrafen := by omega
   simp [hoechstbetragTat, basisRahmen, h, hv', hg]
+
+/-- Tat am 30. Juni 2002 (vor dem Inkrafttreten): kein Strafrahmen nach diesem Gesetz. -/
+example : hoechstbetragAb ⟨2002, 6, 30⟩ .taetigkeitOhneBerechtigung ⟨.nein, 0, false⟩ = none := by decide
+
+/-- Tat am 1. Juli 2002 (ab dem Inkrafttreten): 3 600 Euro. -/
+example : hoechstbetragAb ⟨2002, 7, 1⟩ .taetigkeitOhneBerechtigung ⟨.nein, 0, false⟩ = some ⟨3600, 3600⟩ := by decide
 
 end AustrianLawLean.SanG.Strafen

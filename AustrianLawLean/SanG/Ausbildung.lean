@@ -61,6 +61,9 @@ inductive Ausbildung where
   | notfallkompetenz
   deriving DecidableEq, Repr
 
+/-- Inkrafttreten des Sanitätergesetzes: 1. Juli 2002 (§ 64 Abs 1 SanG). -/
+def inkrafttreten : Datum := ⟨2002, 7, 1⟩
+
 /-- Höchstdauer in Monaten nach § 29 Abs 1 bis 3. -/
 def hoechstdauerMonate : Ausbildung → Nat
   | .rettungssanitaeter => 30
@@ -71,6 +74,11 @@ def hoechstdauerMonate : Ausbildung → Nat
 in Monaten endet. Gerechnet mit `plusMonate` und `vortag`; die Klemmregel von `plusMonate` (Monatsende) gilt. -/
 def imRahmen (a : Ausbildung) (beginn ende : Datum) : Bool :=
   Datum.le beginn ende && Datum.le ende (Datum.vortag (Datum.plusMonate beginn (hoechstdauerMonate a)))
+
+/-- Lesart: Ausbildungen, die vor dem Inkrafttreten begonnen wurden, richten sich nach den Übergangsbestimmungen (§§ 55 bis 62,
+nicht modelliert). Ab dem Inkrafttreten (Beginn am 1. Juli 2002 oder später) gilt `imRahmen`; davor ist `none` (offen). -/
+def imRahmenAb (beginn ende : Datum) (a : Ausbildung) : Option Bool :=
+  if Datum.lt beginn inkrafttreten then none else some (imRahmen a beginn ende)
 
 /-! ## Beispiele und Grenzen (beidseitig) -/
 
@@ -100,5 +108,11 @@ example : imRahmen .notfallsanitaeter ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = fals
 
 /-- Grenze Rettungssanitäter: 30. Juni 2029 zulässig, 1. Juli 2029 nicht. -/
 example : imRahmen .rettungssanitaeter ⟨2027, 1, 1⟩ ⟨2029, 7, 1⟩ = false := by decide
+
+/-- Vor dem Inkrafttreten (Beginn 30. Juni 2002) ist die Frage offen: `none`. -/
+example : imRahmenAb ⟨2002, 6, 30⟩ ⟨2003, 1, 1⟩ .rettungssanitaeter = none := by decide
+
+/-- Ab dem Inkrafttreten (Beginn 1. Juli 2002) gilt die Höchstdauer: 30 Monate bis 31. Dezember 2004 sind zulässig. -/
+example : imRahmenAb ⟨2002, 7, 1⟩ ⟨2004, 12, 31⟩ .rettungssanitaeter = some true := by decide
 
 end AustrianLawLean.SanG.Ausbildung

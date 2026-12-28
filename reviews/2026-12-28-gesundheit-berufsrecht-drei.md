@@ -71,4 +71,6 @@ Keine Rechtsauskunft. Siehe README.
 | 14 | Behoben: § 55 Abs 3 steht unter „Nicht modelliert“, `stichtag` gilt für diese Personen nicht. |
 | 15 | Behoben: Befunde und Lesarten neu formuliert; Rechtsprechung: Abfragen mit 0 Treffern sind benannt. |
 
+Nachtrag (zeit im Gate): Geltungsbeginn je Modul als Funktion mit Datum. SanG § 64 Abs 1 (Inkrafttreten 1. Juli 2002): `SanG.Ausbildung.imRahmenAb`, `SanG.Strafen.hoechstbetragAb`. KTG § 36 Abs 1 (Inkrafttreten 1. Jänner 1999): `KardioG.Berufsberechtigung.ausschlussgrundAbs2Ab`. `KardioG.Ausbildung.anerkennbarVorInkraft` nimmt Beginn und Ende statt einer Monatszahl (volle Kalendermonate, Lesart).
+
 Ergebnis Gate: siehe PR.md.
