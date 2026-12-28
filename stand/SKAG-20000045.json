@@ -185,7 +185,200 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
+        "AustrianLawLean/SKAG/Aufsicht.lean",
         "AustrianLawLean/SKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40000942",
+      "hash": "sha256:74fe863afa94502e3580cffffb90cbb8bc3c5389c81ea24d285ebc2d11cce353",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40028692",
+      "hash": "sha256:c76dffb5e3e8bc805c779ee2b4c5359c8a618f16136e317d4e1ffad14f8e9365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40016842",
+      "hash": "sha256:9e7c5cfb3b47258464518ba3954d354be790008abf9cc5e82ff9371d8ef86bba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40012557",
+      "hash": "sha256:5dc5aae451e99b5357edb8ce239f71be30b530a465f73cb5bec92eea9884a11e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40028695",
+      "hash": "sha256:c48374b53cac05c4c279e255d331a01bc9ece12fa69d53d6f7ba240c4c25003e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40016844",
+      "hash": "sha256:f323cf8002805f1a9775b778b9e10234bd5439bda6b20d8033249302da596207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LSB40014391",
+      "hash": "sha256:12c443c8ce3408658d23c0d5cfb67ebae2e392497dd08c337c0ac04f83664a2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40023161",
+      "hash": "sha256:e0dbbe99ad9c1754acef9dc03d99c4d1ee066447a19cb52e229c2b2365cab51c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40028706",
+      "hash": "sha256:3d3b57187cc35fc40a6f06f1d94ca53958c55b6f86dd9c37985d51f948329324",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "LSB40023163",
+      "hash": "sha256:f76adef72ee9188baae513b12686942c26dc9231e599f66befa36fd1fb599c13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "51b",
+      "dokumentnummer": "LSB40007045",
+      "hash": "sha256:a99aa7b5c8e32891dd8fa4253de27e3852caed166ad9a6a65aa826a64e1b3e95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40003377",
+      "hash": "sha256:2fe0a63742b65c8176444158c23a157d1c8b4d971521859c39ac0de4f5b797e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LSB40001029",
+      "hash": "sha256:d4d731c66931d8d03480b6268e4d181ff0556b0b7d2e26eca5199410abc2c3ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SKAG/Aufsicht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SKAG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SKAG/Bewilligung.lean"
       ]
     }
   ]

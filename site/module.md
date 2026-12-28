@@ -3529,7 +3529,10 @@
 | [`OoeJagdG/Verbote.lean`](AustrianLawLean/OoeJagdG/Verbote.lean) | §§ 56, 60, 61, 89 Oö. Jagdgesetz 2024: Nachtjagd, Schrot- und Kugelschuss auf Schalenwild, Fütterung 100 m, Fallen, Bewegungsjagd | `posten_auf_schwarzwild`, `schwarzwild_nachtzielhilfe_ohne_seuche` |
 | [`OoeJagdG/Wild.lean`](AustrianLawLean/OoeJagdG/Wild.lean) | §§ 42, 63, 64 Oö. Jagdgesetz 2024 | `ganzjaehrig_geschont_kein_ersatz`, `abgelehnte_schutzmassnahme_verliert`, `wechselwild_rueckgriff_nur_bei_fehlenden_vorkehrungen` |
 | [`OoeJSchG/QuerschnittAllaussagen.lean`](AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean) | §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw` |
+| [`OoeKAG/Aufsicht.lean`](AustrianLawLean/OoeKAG/Aufsicht.lean) | §§ 37, 96 Oö. KAG 1997 (Gemeinnützigkeit, Strafen) | `gemeinnuetzig_grenze`, `ueber_viertel_nie` |
 | [`OoeKAG/Betrieb.lean`](AustrianLawLean/OoeKAG/Betrieb.lean) | §§ 41a, 42, 75 bis 77, 89 Oö. KAG (Arzneimittelkommission, Abgangsdeckung, Gemeindebeiträge, Fortbetrieb) | `hoechstdeckung` |
+| [`OoeKAG/Bewilligung.lean`](AustrianLawLean/OoeKAG/Bewilligung.lean) | §§ 4 Abs 5, 5, 6, 27a, 98 Oö. KAG 1997 (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `bedarf_unerheblich`, `zu_kleine_summe` |
+| [`OoeKAG/Dienste.lean`](AustrianLawLean/OoeKAG/Dienste.lean) | §§ 16, 18, 18a, 18b Oö. KAG 1997 (Hygiene, Ethikkommission, Schutzgruppen, Blutdepot) | `hygiene_grenze` |
 | [`OoeKAG/Gebuehren.lean`](AustrianLawLean/OoeKAG/Gebuehren.lean) | §§ 51, 53 bis 56 Oö. KAG (Pflegegebühren, Ärztehonorar, Zahlungspflicht, Rechnung, Zinsen, Einspruch) | `zinsen_erst_nach_sechs_wochen` |
 | [`OoeKAG/Kostenbeitrag.lean`](AustrianLawLean/OoeKAG/Kostenbeitrag.lean) | § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `ooe_hoechstens_2026` |
 | [`OoeKAG/Patient.lean`](AustrianLawLean/OoeKAG/Patient.lean) | §§ 20 Abs 5, 21, 46, 48, 49 Oö. KAG (Auskunft, Aufbewahrung, Einsicht, Aufnahme, Entlassung, Obduktion) | `unabweisbar_muss_aufgenommen` |
@@ -3932,7 +3935,10 @@
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
 | [`SJG/Aufenthalt.lean`](AustrianLawLean/SJG/Aufenthalt.lean) | §§ 25, 26, 33, 40 S.JG (Gasthaus, Übernachten, Veranstaltungen, Strafbarkeit) | `tabak_ab_16_straffrei` |
+| [`SKAG/Aufsicht.lean`](AustrianLawLean/SKAG/Aufsicht.lean) | §§ 42, 93 SKAG (Gemeinnützigkeit, Strafen) | `gemeinnuetzig_grenze`, `strafe_faelle` |
 | [`SKAG/Betrieb.lean`](AustrianLawLean/SKAG/Betrieb.lean) | §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert` |
+| [`SKAG/Bewilligung.lean`](AustrianLawLean/SKAG/Bewilligung.lean) | §§ 6, 7, 10, 11, 12, 13, 20a SKAG (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `errichtung_lesart` |
+| [`SKAG/Dienste.lean`](AustrianLawLean/SKAG/Dienste.lean) | §§ 28, 30, 30a, 51b SKAG (Hygiene, Ethikkommission, Schutzgruppen, Blutdepot) | `blutdepot_faelle` |
 | [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
@@ -4175,7 +4181,10 @@
 | [`StGG/Volksstaemme.lean`](AustrianLawLean/StGG/Volksstaemme.lean) | Art 19 StGG (Gleichberechtigung der Volksstämme): Lesarten der Fortgeltung (VfGH B160/52 und B251/61 „derogiert“, B161/58 „dahingestellt“, RIS „Geltung fraglich“), nie anwendbar `ja`; Spannung Höchstgericht | `keine_lesart_ja`, `nie_ableitbar`, `derogiert_ableitung_nein`, `rechtsprechung_strenger` |
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
+| [`StKAG/Aufsicht.lean`](AustrianLawLean/StKAG/Aufsicht.lean) | §§ 51, 115 StKAG (Gemeinnützigkeit, Strafen) | `gemeinnuetzig_grenze`, `strafe_faelle` |
 | [`StKAG/Betrieb.lean`](AustrianLawLean/StKAG/Betrieb.lean) | §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu` |
+| [`StKAG/Bewilligung.lean`](AustrianLawLean/StKAG/Bewilligung.lean) | §§ 4, 6, 15, 16, 17 StKAG (Errichtung, Betrieb, Zurücknahme, Erlöschen, Haftpflicht) | `erloeschen_grenzen`, `errichtung_lesart` |
+| [`StKAG/Dienste.lean`](AustrianLawLean/StKAG/Dienste.lean) | §§ 26, 28, 32 bis 34 StKAG (Hygiene, Ethikkommission, Blutdepot, Schutzgruppen) | `schutzgruppen_faelle` |
 | [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
