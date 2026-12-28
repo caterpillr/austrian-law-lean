@@ -63,13 +63,14 @@ Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, L
 
 § 2 gilt in der modellierten Fassung seit 3. Jänner 2024, § 9 seit 1. Jänner 2024, § 5a seit 21. Mai 2026; vorher `offen`. Die
 früheren Fassungen sind nicht verglichen. Nach Art. II Abs 2 LGBl. Nr. 32/2010 sind bei Inkrafttreten anhängige Verfahren nach dem
-alten Recht zu führen; solche Verfahren liegen vor den Stichtagen. Die Grenze „1. Mai 2004“ in § 2 Abs 3 lit f wird nicht geprüft.
+alten Recht zu führen; solche Verfahren liegen vor den Stichtagen. Zur Fassung LGBl. Nr. 32/2026: Art. II Abs 2 lässt bis zum erstmaligen Angebot der Integrationserklärung keine fehlende
+Bereitschaft annehmen; das ist nicht modelliert und gehört in die Wertung `integrationVerweigert`. Die Grenze „1. Mai 2004“ in § 2 Abs 3 lit f wird nicht geprüft.
 
 ## Befunde
 
-* **Nur Asylwerber haben einen Rechtsanspruch (`nur_asylwerber`):** § 9 Abs 2; über die anderen Gruppen wird privatwirtschaftlich
+* **Nur Asylwerber haben einen Rechtsanspruch (`nur_asylwerber`):** § 9 Abs 2, während `anspruch` die Zielgruppen des § 2 meint; über die anderen Gruppen wird privatwirtschaftlich
   entschieden (Abs 3).
-* **Ausschluss geht vor (`ausschluss_geht_vor`):** Versorgung beim Bund oder in einem anderen Land und Zuweisung in ein anderes Land
+* **Ausschluss geht vor (`ausschluss_geht_vor`, bewiesen für die Unterbringung):** Versorgung beim Bund oder in einem anderen Land und Zuweisung in ein anderes Land
   schließen aus.
 * **Zulassungsverfahren:** Ausschluss, außer das Land nimmt einen Asylwerber im Einzelfall auf (§ 2 Abs 5a); bei anderen Gruppen
   hilft die Aufnahme nicht.
@@ -92,7 +93,7 @@ alten Recht zu führen; solche Verfahren liegen vor den Stichtagen. Die Grenze �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 1 bis 6, § 3 Abs 3a, § 5a Abs 1 bis 3a, § 9 Abs 2 und 3 K-GrvG | `nur_asylwerber`, `ausschluss_geht_vor`, `ausreise_mit_ruecknahme_offen`, `ohne_ermahnung_kein_integrationsgrund`, `notversorgung_schuetzt`
+-- Modultabelle: § 2 Abs 1 bis 6, § 5a Abs 1 bis 3a, § 9 Abs 2 und 3 K-GrvG | `nur_asylwerber`, `ausschluss_geht_vor`, `ausreise_mit_ruecknahme_offen`, `ohne_ermahnung_kein_integrationsgrund`, `notversorgung_schuetzt`
 
 namespace AustrianLawLean.KGrvG.Gesetz
 
@@ -143,7 +144,7 @@ structure Fall where
   ausgereist : Bool
   /-- § 2 Abs 6: Österreich ist durch internationale Normen zur Rücknahme verpflichtet. -/
   rueckuebernahmepflicht : Bool
-  /-- § 2 Abs 5 Z 1: in einer Betreuungseinrichtung des Bundes oder eines anderen Landes untergebracht. -/
+  /-- § 2 Abs 5 Z 1: in einer Betreuungseinrichtung des Bundes oder eines anderen Landes tatsächlich untergebracht und dort versorgt. -/
   betreuungAnders : Bool
   /-- § 2 Abs 5 Z 2: einem anderen Bundesland zugewiesen. -/
   zugewiesenAnders : Bool
@@ -156,7 +157,7 @@ structure Fall where
 
 /-- § 2 Abs 5 Z 1 und 2: Ausschluss aus den Tatsachen. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
-  f.betreuungAnders || f.zugewiesenAnders || f.ohneZuweisung
+  f.betreuungAnders || f.zugewiesenAnders || (f.ohneZuweisung && !f.zulassungsverfahren)
 
 /-- § 2 Abs 5 Z 2 (Zulassungsverfahren) mit § 2 Abs 5a: ein Ausschluss, außer das Land nimmt einen Asylwerber (lit a) im
     Einzelfall auf. Abs 5a gilt nur für lit a; die Voraussetzungen der Aufnahme (Zuständigkeitsverfahren, Überlastung der
@@ -178,13 +179,17 @@ def heute : Datum := ⟨2026, 12, 28⟩
 
 /-- § 2 Abs 1 bis 6, § 9 Abs 2 erster Satz: Anspruch auf Grundversorgung nach den Zielgruppen. Ein feststehender Ausschluss,
     das Ruhen, eine Ausreise ohne Rücknahmepflicht oder eine fehlende Schutzgruppe ergibt `nein`. Eine Ausreise mit
-    Rücknahmepflicht sagt der Text nicht; das ergibt `offen`. -/
+    Rücknahmepflicht sagt der Text nicht; das ergibt `offen`, soweit nicht eine andere Voraussetzung feststehend fehlt. Fehlt im
+    Zulassungsverfahren die Zuweisung, ist offen, ob die Aufnahme nach Abs 5a auch diesen Ausschluss verdrängt. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2 then offen
   else if ausschlussFeststeht f || f.angehalten || (f.ausgereist && !f.rueckuebernahmepflicht)
       || !f.wohnsitzKaernten || !schutzFeststehend f.schutz then nein
-  else if f.ausgereist then offen
-  else und f.unterstuetzungswuerdig (und f.hilfsbeduerftig (nicht (zulassungAusschluss f)))
+  else
+    let voraussetzungen := und f.unterstuetzungswuerdig (und f.hilfsbeduerftig (nicht (zulassungAusschluss f)))
+    -- Ob Abs 5a auch den Ausschluss „ohne Zuweisung beantragt“ verdrängt, sagt der Text nicht.
+    let mitZuweisung := if f.ohneZuweisung then und offen voraussetzungen else voraussetzungen
+    if f.ausgereist then und offen mitZuweisung else mitZuweisung
 
 /-- § 9 Abs 2 erster Satz („nur für … lit. a“): Der Rechtsanspruch ist die notwendige Bedingung, die Gruppe muss lit a sein. -/
 def rechtsanspruchMoeglich : Kategorie → Bool
@@ -218,8 +223,10 @@ theorem ausreise_ohne_ruecknahme_endet (stichtag : Datum) (ht : Datum.lt stichta
     Modell gibt `offen`. -/
 theorem ausreise_mit_ruecknahme_offen (stichtag : Datum) (ht : Datum.lt stichtag stand2 = false) (f : Fall) (h1 : f.ausgereist = true)
     (h2 : f.rueckuebernahmepflicht = true) (h3 : ausschlussFeststeht f = false) (h4 : f.angehalten = false)
-    (h5 : f.wohnsitzKaernten = true) (h6 : schutzFeststehend f.schutz = true) : anspruch stichtag f = offen := by
-  simp [anspruch, ht, h1, h2, h3, h4, h5, h6]
+    (h5 : f.wohnsitzKaernten = true) (h6 : schutzFeststehend f.schutz = true) (h7 : f.unterstuetzungswuerdig = ja)
+    (h8 : f.hilfsbeduerftig = ja) (h9 : f.zulassungsverfahren = false) (h10 : f.ohneZuweisung = false) :
+    anspruch stichtag f = offen := by
+  simp [anspruch, zulassungAusschluss, ht, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, ofBool, und, nicht]
 
 /-- Beispiel: Asylwerber mit Wohnsitz in Kärnten, unterstützungswürdig und hilfsbedürftig: Anspruch steht zu. -/
 def beispielAsylwerber : Fall :=
@@ -267,7 +274,8 @@ structure Verhalten where
   arbeitskraftVerweigert : Wertung
   /-- § 5a Abs 3: Verhältnismäßigkeit im Einzelfall (Wertung). -/
   verhaeltnismaessig : Wertung
-  /-- § 5a Abs 2: medizinische Notversorgung oder unbedingt erforderliche Behandlung von Krankheiten gefährdet. -/
+  /-- § 5a Abs 2: Die geplante Maßnahme würde die medizinische Notversorgung oder die unbedingt erforderliche Behandlung von
+      Krankheiten gefährden. -/
   notversorgungGefaehrdet : Bool
   /-- § 5a Abs 3a: schriftliche Ermahnung erfolgt. -/
   ermahnt : Bool
@@ -304,12 +312,13 @@ theorem drei_tage_kein_ausloeser : ausloeser { beispielRuhig with abwesendTage :
   decide
 
 /-- **Satz (Ohne Ermahnung kein Integrationsgrund):** Ohne vorherige Ermahnung trägt die Verweigerung der Integration nichts. -/
-theorem ohne_ermahnung_kein_integrationsgrund (v : Verhalten) (h : v.ermahnt = false) :
-    und (ofBool v.ermahnt) v.integrationVerweigert = nein := by
-  simp [ofBool, und, h]
+theorem ohne_ermahnung_kein_integrationsgrund :
+    ausloeser { beispielRuhig with integrationVerweigert := ja } = nein ∧
+    ausloeser { beispielRuhig with integrationVerweigert := ja, ermahnt := true } = ja := by
+  decide
 
-/-- **Satz (Notversorgung schützt):** Würden die medizinische Notversorgung oder die unbedingt erforderliche Behandlung
-    gefährdet, ist keine Maßnahme geboten, auch wenn ein Auslöser vorliegt (§ 5a Abs 2). -/
+/-- **Satz (Notversorgung schützt):** Würde die geplante Maßnahme die medizinische Notversorgung oder die unbedingt erforderliche Behandlung
+    gefährden, ist diese Maßnahme nicht geboten (eine mildere, die beides wahrt, ist damit nicht beurteilt), auch wenn ein Auslöser vorliegt (§ 5a Abs 2). -/
 theorem notversorgung_schuetzt (stichtag : Datum) (ht : Datum.lt stichtag stand5a = false) (v : Verhalten)
     (h : v.notversorgungGefaehrdet = true) : massnahmeGeboten stichtag v = nein := by
   have h' : ofBool (!v.notversorgungGefaehrdet) = nein := by simp [ofBool, h]

@@ -53,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Tir. Grundversorgungsgesetz‘: beim VwGH und VfGH keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage
+Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Tir. Grundversorgungsgesetz‘: bei VwGH, VfGH und LVwG keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage
 nichts verzeichnet.
 
 ## Geltungsbeginn
@@ -67,9 +67,9 @@ Leistungen weiter zu gewähren (nicht modelliert).
 * **Rechtsanspruch nur für c bis e:** § 2 Abs 5 und 6, und nur für einen Teil der Leistungen.
 * **Vier Monate:** Asylberechtigte nur während der ersten vier Monate; besondere Titel ohne diese Grenze (§ 4 lit a, Lesart der
   Satzgliederung).
-* **Vermutete Notlage:** Bei lit e gilt sie bis zum Beweis des Gegenteils.
-* **Keine Notlage (`ausschluss_geht_vor`):** Versorgung beim Bund, Ablehnung, nicht genutzte Unterkunft oder Abwesenheit von mehr
-  als drei Tagen (§ 2 Abs 10).
+* **Vermutete Notlage:** Der Schlussteil des § 4 gilt für alle Gruppen: Die Notlage wird vermutet, bis der Gegenbeweis geführt ist.
+* **Keine Notlage (`ausschluss_geht_vor`):** Der Satz beweist es für die Versorgung beim Bund oder in einem anderen Land; § 2 Abs 10
+  nennt daneben Ablehnung, nicht genutzte Unterkunft und Verlassen für mehr als drei Tage.
 * **Ausreise:** Sie beendet die Versorgung, außer eine der drei Ausnahmen des § 2 Abs 9 greift.
 * **Kostenersatz:** Für Leistungen vor der Volljährigkeit nie (§ 10 Abs 3); Einkommen aus eigener Arbeit zählt bei d und e nicht nach
   lit a.
@@ -87,7 +87,7 @@ Leistungen weiter zu gewähren (nicht modelliert).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 2, 3, 5 bis 10, § 4 lit b bis e, § 10 Abs 1, § 12 Abs 1, § 21 Abs 2, § 21a Abs 3 Tiroler GVG | `ausschluss_geht_vor`, `verjaehrung_drei_jahre`
+-- Modultabelle: § 2 Abs 2, 3, 5 bis 10, § 4 lit a bis e, § 10 Abs 1, § 12 Abs 1, § 21 Abs 2, § 21a Abs 3 Tiroler GVG | `ausschluss_geht_vor`, `verjaehrung_drei_jahre`
 
 namespace AustrianLawLean.TirGrvG.Gesetz
 
@@ -126,15 +126,15 @@ structure Fall where
   gruppe : Gruppe
   /-- § 2 Abs 3: Hauptwohnsitz oder, mangels eines solchen, Aufenthalt in Tirol. -/
   inTirol : Bool
-  /-- § 4: Notlage (Wertung); bei Gruppe e nur als Vermutung, siehe `notlageVermutung`. -/
-  notlage : Wertung
-  /-- § 4 lit e: Beweis des Gegenteils der vermuteten Notlage (Wertung). -/
+  /-- § 4 letzter Satz: Beweis des Gegenteils der vermuteten Notlage (Wertung). -/
   gegenbeweis : Wertung
   /-- § 2 Abs 10: Unterbringung beim Bund oder in einem anderen Land, mit Versorgung. -/
   betreuungAnders : Bool
   /-- § 2 Abs 10: angebotene Leistung abgelehnt. -/
   leistungAbgelehnt : Bool
-  /-- § 2 Abs 10: Unterkunft nicht genutzt oder unbegründet und ohne Abmeldung verlassen, Tage. -/
+  /-- § 2 Abs 10: eine geeignete Unterkunft wird nicht in Anspruch genommen (ohne Frist). -/
+  unterkunftNichtGenutzt : Bool
+  /-- § 2 Abs 10: Unterkunft unbegründet oder ohne begründete Abmeldung verlassen, Tage. -/
   abwesendTage : Nat
   /-- § 2 Abs 8: angehalten. -/
   angehalten : Bool
@@ -149,18 +149,18 @@ structure Fall where
   /-- § 21a Abs 3: ausreichende Mittel für einen Rechtsvertreter. -/
   ausreichendeMittel : Bool
 
-/-- § 4 lit e: Die Notlage wird vermutet, bis der Gegenbeweis geführt ist. Ohne Gegenbeweis `ja`, mit Gegenbeweis `nein`. -/
+/-- § 4 letzter Satz (Schlussteil zu lit a bis e): Die Notlage wird vermutet, bis der Gegenbeweis geführt ist. Ohne Gegenbeweis `ja`, mit Gegenbeweis `nein`. -/
 def notlageVermutung (gegenbeweis : Wertung) : Wertung :=
   nicht gegenbeweis
 
-/-- **Satz (Notlage bei lit e):** Ist der Gegenbeweis geführt, besteht die vermutete Notlage nicht mehr. -/
+/-- **Satz (Vermutete Notlage):** Ist der Gegenbeweis geführt, besteht die vermutete Notlage nicht mehr. -/
 theorem notlage_vermutung (w : Wertung) (h : w = ja) : notlageVermutung w = nein := by
   simp [notlageVermutung, h, nicht]
 
-/-- § 2 Abs 10: Keine Notlage bei Unterbringung beim Bund oder in einem anderen Land, bei Ablehnung einer Leistung oder bei mehr
-    als drei Tagen ohne begründete Abmeldung. -/
+/-- § 2 Abs 10: Keine Notlage bei Unterbringung beim Bund oder in einem anderen Land, bei Ablehnung einer Leistung bei Nichtnutzung einer geeigneten
+    Unterkunft oder wenn sie für mehr als drei Tage ohne Grund oder begründete Abmeldung verlassen wird. -/
 def keineNotlageAusschluss (f : Fall) : Bool :=
-  f.betreuungAnders || f.leistungAbgelehnt || decide (f.abwesendTage > 3)
+  f.betreuungAnders || f.leistungAbgelehnt || f.unterkunftNichtGenutzt || decide (f.abwesendTage > 3)
 
 /-- § 2 Abs 9: Die Grundversorgung endet mit dem nicht nur kurzfristigen Verlassen, außer die Ausreise dient der Versorgung oder
     Österreich ist zur Rückübernahme verpflichtet (Tatsachen); berücksichtigungswürdige Umstände sind eine Wertung. Das Ergebnis
@@ -168,9 +168,9 @@ def keineNotlageAusschluss (f : Fall) : Bool :=
 def ausreiseEndet (f : Fall) : Wertung :=
   und (ofBool (f.nichtNurKurz && !f.zurDurchfuehrung && !f.rueckuebernahme)) (nicht f.beruecksichtigungswuerdig)
 
-/-- Die Notlage: bei Gruppe e nur als Vermutung (§ 4 letzter Satz), sonst die Wertung des Falls. -/
+/-- Die Notlage: für alle Gruppen des § 4 vermutet, bis der Gegenbeweis geführt ist. -/
 def notlageWert (f : Fall) : Wertung :=
-  if f.gruppe = .abgeschlossenSchutz then notlageVermutung f.gegenbeweis else f.notlage
+  notlageVermutung f.gegenbeweis
 
 /-- §§ 2, 4, 10, 21 und 21a gelten in der Fassung LGBl. Nr. 61/2026 seit 8. August 2026. -/
 def stand61 : Datum := ⟨2026, 8, 8⟩
@@ -208,8 +208,8 @@ example : rechtsanspruchMoeglich (.asylberechtigt 1) = false ∧ rechtsanspruchM
 
 /-- Beispiel: Ein Asylwerber (Gruppe c) in Tirol mit Notlage. -/
 def beispielAsylwerber : Fall :=
-  { gruppe := .asylwerber, inTirol := true, notlage := ja, gegenbeweis := nein, betreuungAnders := false,
-    leistungAbgelehnt := false, abwesendTage := 0, angehalten := false, nichtNurKurz := false,
+  { gruppe := .asylwerber, inTirol := true,  gegenbeweis := nein, betreuungAnders := false,
+    leistungAbgelehnt := false, unterkunftNichtGenutzt := false, abwesendTage := 0, angehalten := false, nichtNurKurz := false,
     zurDurchfuehrung := false, beruecksichtigungswuerdig := nein, rueckuebernahme := false,
     ausreichendeMittel := false }
 
@@ -219,9 +219,9 @@ example : grundversorgung ⟨2026, 8, 7⟩ beispielAsylwerber = offen ∧ grundv
 example : grundversorgung heute { beispielAsylwerber with gruppe := .asylberechtigt 3 } = ja ∧
     grundversorgung heute { beispielAsylwerber with gruppe := .asylberechtigt 4 } = nein := by decide
 example : grundversorgung heute { beispielAsylwerber with gruppe := .abgeschlossenSchutz } = ja := by decide
-example : grundversorgung heute { beispielAsylwerber with gruppe := .abgeschlossenSchutz, gegenbeweis := ja } = nein := by decide
-example : grundversorgung heute { beispielAsylwerber with gruppe := .abgeschlossenSchutz, gegenbeweis := offen } = offen := by
-  decide
+example : grundversorgung heute { beispielAsylwerber with gegenbeweis := ja } = nein := by decide
+example : grundversorgung heute { beispielAsylwerber with gegenbeweis := offen } = offen := by decide
+example : grundversorgung heute { beispielAsylwerber with unterkunftNichtGenutzt := true } = nein := by decide
 
 /-- § 2 Abs 10: Die Grenze für die Abwesenheit liegt bei mehr als drei Tagen. -/
 example : keineNotlageAusschluss { beispielAsylwerber with abwesendTage := 3 } = false := by decide

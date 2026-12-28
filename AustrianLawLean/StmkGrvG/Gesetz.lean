@@ -43,7 +43,7 @@ Zitate (wörtlich, Auszüge):
 * **§ 11 Abs 2 (LST40035944):** „Die Rückersatzansprüche verjähren, wenn seit Ablauf des Kalenderjahres, in dem die Leistung erbracht
   worden ist, mehr als fünf Jahre verstrichen sind.“
 * **§ 13 Abs 2 und 3 (LST40035946), Auszug:** Information „innerhalb von 15 Tagen ab Leistungsgewährung“; die Landesregierung
-  entscheidet mit Bescheid bei Verweigerung oder Einstellung der Leistungen nach § 4 Z 1, 2, 3 oder 11 für Gruppen nach § 2 Z 4 lit a
+  entscheidet mit Bescheid unter anderem bei Verweigerung oder Einstellung der Leistungen nach § 4 Z 1, 2, 3 oder 11 für Gruppen nach § 2 Z 4 lit a
   und d.
 * **§ 14 Abs 1 (LST40035947):** Unentgeltliche Rechtsberatung „wenn der Leistungsberechtigte nicht über ausreichende finanzielle Mittel
   verfügt, um selbst für eine Rechtsberatung und Rechtsvertretung zu sorgen.“
@@ -93,7 +93,7 @@ verglichen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Z 2 und Z 4, § 3 Abs 1 und 2, § 6 Abs 8, § 7 Abs 1 bis 3, § 8, § 11 Abs 2, § 14 Abs 1, § 15 StGVG | `ausschluss_geht_vor`, `abwesenheit_24_stunden`, `zweimal_einstellung`, `verjaehrung_fuenf_jahre`, `anzeige_drei_werktage`
+-- Modultabelle: § 2 Z 2 und Z 4, § 3 Abs 1 und 2, § 7 Abs 1 bis 3, § 8, § 11 Abs 2, § 14 Abs 1, § 15 StGVG | `ausschluss_geht_vor`, `abwesenheit_24_stunden`, `zweimal_einstellung`, `verjaehrung_fuenf_jahre`, `anzeige_drei_werktage`
 
 namespace AustrianLawLean.StmkGrvG.Gesetz
 
@@ -183,7 +183,7 @@ theorem ausschluss_geht_vor (stichtag : Datum) (ht : Datum.lt stichtag stand43 =
 theorem kenntnis_endet_schutz (n : Bool) (h : n = true) : schutzFeststehend (.antragsteller n) = false := by
   simp [schutzFeststehend, h]
 
-/-- **Satz (Flüchtlinge in vier Monaten):** Die Schutzgruppe lit f gilt im dritten vollendeten Monat, im vierten nicht mehr. -/
+/-- **Satz (Flüchtlinge in vier Monaten):** Nach drei vollendeten Monaten gilt die Schutzgruppe lit f, nach vier nicht mehr. -/
 theorem fluechtling_vier_monate : schutzFeststehend (.fluechtling 3) = true ∧ schutzFeststehend (.fluechtling 4) = false := by
   decide
 
@@ -201,13 +201,14 @@ example : anspruch heute { beispielAntragsteller with schutz := .nichtAbschiebba
 example : anspruch heute { beispielAntragsteller with schutz := .nichtAbschiebbar, schuldhaftNichtabschiebbar := offen }
     = offen := by decide
 
-/-- § 7 Abs 1 Z 1: „länger als 24 Stunden“ ohne begründete Abmeldung verlassen. -/
-def abwesenheitAusloeser (stichtag : Datum) (stunden : Nat) : Wertung :=
-  if Datum.lt stichtag stand43 then offen else ofBool (decide (stunden > 24))
+/-- § 7 Abs 1 Z 1: „länger als 24 Stunden“ ohne begründete Abmeldung verlassen; die Dauer in Minuten. -/
+def abwesenheitAusloeser (stichtag : Datum) (minuten : Nat) (begruendetAbgemeldet : Bool) : Wertung :=
+  if Datum.lt stichtag stand43 then offen else ofBool (decide (minuten > 24 * 60) && !begruendetAbgemeldet)
 
-/-- **Satz (24 Stunden):** Bei genau 24 Stunden Abwesenheit fehlt der Auslöser, ab 25 Stunden liegt er vor. -/
-theorem abwesenheit_24_stunden : abwesenheitAusloeser heute 24 = nein ∧ abwesenheitAusloeser heute 25 = ja ∧
-    abwesenheitAusloeser ⟨2026, 6, 11⟩ 25 = offen := by
+/-- **Satz (24 Stunden):** Bei genau 24 Stunden Abwesenheit fehlt der Auslöser, eine Minute länger liegt er vor, außer bei
+    begründeter Abmeldung. -/
+theorem abwesenheit_24_stunden : abwesenheitAusloeser heute 1440 false = nein ∧ abwesenheitAusloeser heute 1441 false = ja ∧
+    abwesenheitAusloeser heute 1500 true = nein ∧ abwesenheitAusloeser ⟨2026, 6, 11⟩ 1500 false = offen := by
   decide
 
 /-- § 7 Abs 2: Sind alle weiteren materiellen Leistungen einzustellen? Ja in den Fällen des Abs 1 Z 5 (`ordnung`) und Z 12
@@ -222,14 +223,18 @@ theorem zweimal_einstellung : einstellungPflicht heute false false 1 = nein ∧ 
     einstellungPflicht heute false true 0 = ja ∧ einstellungPflicht ⟨2026, 6, 11⟩ false true 0 = offen := by
   decide
 
-/-- § 7 Abs 3: Voraussetzungen einer Einstellung oder Einschränkung: ein Auslöser, Verhältnismäßigkeit und Anhörung (soweit ohne
-    Aufschub möglich). Rechtskräftige Bescheide und Beschwerden aus der Zeit vor `stand43` folgen § 24 (`offen`). -/
-def massnahmeGeboten (stichtag : Datum) (angehoertOderUnmoeglich : Bool) (verhaeltnismaessig ausloeser : Wertung) : Wertung :=
-  if Datum.lt stichtag stand43 then offen else und ausloeser (und (ofBool angehoertOderUnmoeglich) verhaeltnismaessig)
+/-- § 7 Abs 3: Darf eine Einstellung oder Einschränkung jetzt verfügt werden? Verlangt sind ein Auslöser, Verhältnismäßigkeit und
+    die vorangehende Anhörung (soweit ohne Aufschub möglich). `nein` bei fehlender Anhörung heißt nur: noch nicht; die Pflicht
+    des Abs 1 bleibt. `altesBeschwerdeverfahren`: Beschwerde gegen eine vor dem 12. Juni 2026 erlassene Entscheidung, dort
+    gilt § 7 Abs 1 alter Fassung (§ 24 Abs 3, `offen`). -/
+def massnahmeZulaessig (stichtag : Datum) (altesBeschwerdeverfahren angehoertOderUnmoeglich : Bool)
+    (verhaeltnismaessig ausloeser : Wertung) : Wertung :=
+  if Datum.lt stichtag stand43 || altesBeschwerdeverfahren then offen
+  else und ausloeser (und (ofBool angehoertOderUnmoeglich) verhaeltnismaessig)
 
-example : massnahmeGeboten heute false ja ja = nein := by decide
-example : massnahmeGeboten heute true ja offen = offen := by decide
-example : massnahmeGeboten heute true ja ja = ja := by decide
+example : massnahmeZulaessig heute false false ja ja = nein := by decide
+example : massnahmeZulaessig heute false true ja offen = offen := by decide
+example : massnahmeZulaessig heute false true ja ja = ja := by decide
 
 /-- § 8: Die Unterstützung ruht bei Anhaltung für mindestens 24 Stunden. -/
 def ruhenAusloeser (stichtag : Datum) (stunden : Nat) : Wertung :=

@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Oö. Grundversorgungsgesetz 2006‘: beim VwGH und VfGH keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser
+Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Oö. Grundversorgungsgesetz 2006‘: bei VwGH, VfGH und LVwG keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser
 Abfrage nichts verzeichnet.
 
 ## Geltungsbeginn
@@ -58,8 +58,10 @@ Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998; ob und wie diese Ve
 * **Pflicht, kein Anspruch auf eine Form:** § 1 Abs 1 verpflichtet das Land; Abs 2 sagt, dass kein Anspruch auf eine bestimmte Form
   oder einen bestimmten Ort besteht. Ob die Hilfe einklagbar ist, regelt das Gesetz nicht.
 * **Wohnsitz und Aufenthalt (`wohnsitz_und_aufenthalt`):** Beides ist verlangt.
-* **Keine Ausschlüsse im Landesgesetz:** Versorgung durch den Bund oder ein anderes Land steht nicht als Ausschluss im Gesetz; der
-  Personenkreis kommt aus Art. 2 Abs 1 der Grundversorgungsvereinbarung und ist Eingabe.
+* **Keine zwingenden Ausschlüsse im Landesgesetz:** Fehlende Zuweisung an Oberösterreich (§ 3 Abs 2 Z 2) und die
+  Leistungspflicht eines Dritten (Z 11) sind dort Verweigerungsgründe (nicht modelliert); der Personenkreis kommt aus Art. 2
+  Abs 1 der Grundversorgungsvereinbarung und ist Eingabe. Für Asylwerber sieht § 4 bei Verweigerung, Einschränkung und Entzug
+  Bescheid und Beschwerde vor.
 * **Sozialhilfe (`sozialhilfe_ausschluss`):** Ausschluss für den Personenkreis, außer Asylberechtigte und § 8 AsylG.
 * **Integrationserklärung (`integration_nur_nach_ermahnung`):** Pflicht zur Maßnahme nur nach nachweislicher Ermahnung.
 * **Medizinische Versorgung (`massnahme_medizin_zuerst`):** Ohne sie ist eine Maßnahme nicht zulässig (§ 3 Abs 7).
@@ -70,6 +72,7 @@ Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998; ob und wie diese Ve
 
 ## Nicht modelliert
 
+* § 6 zweiter Satz (Ausnahme beim Massenzustrom) bei der Rechtsberatung.
 * Die Gründe des § 3 Abs 2 (Z 1 bis 10) im Einzelnen, § 3 Abs 3 bis 5 und 8.
 * § 2 Abs 5 (Grundversorgung im Einzelfall auf privatrechtlicher Grundlage).
 * Kostenbeitrag und Anrechnung (§ 5 Abs 1, 3, 4), § 6 (Vertriebene), § 7 Abs 2 (Anrechnung), §§ 8 und 9.
@@ -77,7 +80,7 @@ Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998; ob und wie diese Ve
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 und 2, § 2 Abs 1 und 4, § 3 Abs 2a, 6 und 7, § 4 Abs 4, § 5 Abs 2, § 7 Abs 1 und 2 Oö. GVG 2006 | `sozialhilfe_ausschluss`, `integration_nur_nach_ermahnung`, `massnahme_medizin_zuerst`, `wohnsitz_und_aufenthalt`
+-- Modultabelle: § 1 Abs 1 und 2, § 2 Abs 1 und 4, § 3 Abs 2a, 6 und 7, § 4 Abs 4, § 5 Abs 2, § 7 Abs 1 Oö. GVG 2006 | `sozialhilfe_ausschluss`, `integration_nur_nach_ermahnung`, `massnahme_medizin_zuerst`, `wohnsitz_und_aufenthalt`
 
 namespace AustrianLawLean.OOeGrvG.Gesetz
 
