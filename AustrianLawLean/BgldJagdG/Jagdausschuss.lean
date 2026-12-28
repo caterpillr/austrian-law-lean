@@ -82,7 +82,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BgldJagdG.Jagdausschuss
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender endeAvgOderArt5 rechtzeitigAvgOderArt5)
 open AustrianLawLean.Grundlagen.Datum (vollendetBisAblauf vollendetAmAnfang)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
@@ -102,12 +102,13 @@ def stimmen (flaeche : Nat) : Nat :=
 
 /-- § 23 Abs 3: Wählbarkeit. `ausgeschlossen`: eine Verurteilung, die nach § 18 Gemeindewahlordnung 1992 ausschlösse. Das 18. Lebensjahr
     muss vor dem 1. Jänner des Wahljahres vollendet sein, also spätestens mit Ablauf des 31. Dezember davor. -/
-def waehlbar (mitglied : Bool) (geburt : Datum) (wahljahr : Nat) (ausgeschlossen : Bool) : Bool :=
-  mitglied && vollendetBisAblauf geburt ⟨wahljahr - 1, 12, 31⟩ 18 && !ausgeschlossen
+def waehlbar (mitglied : Bool) (geburt : Datum) (wahljahr : Nat) (ausgeschlossen : Bool) : Option Bool :=
+  if wahljahr < 2017 then none
+  else some (mitglied && vollendetBisAblauf geburt ⟨wahljahr - 1, 12, 31⟩ 18 && !ausgeschlossen)
 
 /-- § 27 Abs 2 Z 1: Stimmrecht einer natürlichen Person: 18. Lebensjahr spätestens am Tag vor der Wahl vollendet. -/
-def stimmberechtigt (mitglied : Bool) (geburt wahltag : Datum) : Bool :=
-  mitglied && vollendetAmAnfang geburt wahltag 18
+def stimmberechtigt (mitglied : Bool) (geburt wahltag : Datum) : Option Bool :=
+  if Datum.lt wahltag giltAb then none else some (mitglied && vollendetAmAnfang geburt wahltag 18)
 
 /-- § 25 Abs 1 und 4: Die Wahlliste ist binnen vier Wochen nach der Feststellung des Jagdgebietes anzulegen; die Auflage muss binnen einer
     weiteren Woche beginnen. `listeRechtzeitig` und `auflageRechtzeitig` prüfen den Tag; freie Endtage nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
@@ -116,15 +117,21 @@ def listeRechtzeitig (feststellung tag : Datum) : Option Wertung :=
   if Datum.lt feststellung giltAb then none
   else some (rechtzeitigAvgOderArt5 (feststellung.plusTage 28) tag)
 
-/-- § 25 Abs 4: Beginn der Auflage binnen einer Woche nach Ablauf der vier Wochen. -/
+/-- § 25 Abs 4: Beginn der Auflage binnen einer Woche nach Ablauf der vier Wochen. Endet die Vierwochenfrist erst an einem verschobenen Tag,
+    ist offen, ob die Woche ab dort läuft. -/
 def auflageRechtzeitig (feststellung beginn : Datum) : Option Wertung :=
   if Datum.lt feststellung giltAb then none
-  else some (rechtzeitigAvgOderArt5 (feststellung.plusTage 35) beginn)
+  else
+    let schub := (endeAvgOderArt5 (feststellung.plusTage 28)).spaet - (feststellung.plusTage 28).toTag
+    some (if rechtzeitigAvgOderArt5 (feststellung.plusTage 35) beginn = ja then ja
+      else if rechtzeitigAvgOderArt5 (feststellung.plusTage (35 + schub)) beginn = nein then nein
+      else offen)
 
-/-- § 26 Abs 1: Zwischen Ausschreibung und Durchführung liegen wenigstens vier Wochen. -/
-def ausschreibungReicht (ausschreibung wahltag : Datum) : Option Bool :=
+/-- § 26 Abs 1: Zwischen Ausschreibung und Durchführung liegen wenigstens vier Wochen. Liegen genau 27 volle Tage dazwischen (Wahl am 28. Tag),
+    ist offen, ob das genügt. -/
+def ausschreibungReicht (ausschreibung wahltag : Datum) : Option Wertung :=
   if Datum.lt ausschreibung giltAb then none
-  else some (Datum.le (ausschreibung.plusTage 28) wahltag)
+  else some (if Datum.le (ausschreibung.plusTage 29) wahltag then ja else if Datum.le (ausschreibung.plusTage 28) wahltag then offen else nein)
 
 /-- § 26 Abs 2: Wahlvorschlag am Tag `eingang` rechtzeitig, spätestens am neunten Tag vor dem Wahltag. Zurückberechnet: Fällt der neunte Tag
     auf einen freien Tag, ist zwischen ihm und dem vorangehenden Werktag offen. -/
@@ -148,11 +155,14 @@ def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
   else some (rechtzeitigAvgOderArt5 (verlautbarung.plusTage 14) eingang)
 
 /-- § 30 Abs 1: Die erste Sitzung ist binnen acht Tagen nach Ablauf der Anfechtungsfrist oder nach der endgültigen Entscheidung (`ab`)
-    einzuberufen und binnen weiterer acht Tage abzuhalten. Die Tage zählen hier ab dem Tag der Einberufung (**Lesart**: die weiteren acht Tage
-    laufen ab der Einberufung, nicht ab dem Ende der ersten acht Tage). -/
+    einzuberufen und binnen weiterer acht Tage abzuhalten. Ob die weiteren acht Tage ab der Einberufung oder ab dem Ende der ersten acht Tage
+    laufen, ist offen: Wo die beiden Lesarten auseinandergehen, ist das Ergebnis `offen`. `none` für eine Sitzung vor der Einberufung. -/
 def ersteSitzungRechtzeitig (ab einberufen sitzung : Datum) : Option Wertung :=
-  if Datum.lt ab giltAb then none
-  else some (und (rechtzeitigAvgOderArt5 (ab.plusTage 8) einberufen) (rechtzeitigAvgOderArt5 (einberufen.plusTage 8) sitzung))
+  if Datum.lt ab giltAb || Datum.lt sitzung einberufen then none
+  else
+    let abEinberufung := rechtzeitigAvgOderArt5 (einberufen.plusTage 8) sitzung
+    let abFristende := rechtzeitigAvgOderArt5 (ab.plusTage 16) sitzung
+    some (und (rechtzeitigAvgOderArt5 (ab.plusTage 8) einberufen) (if abEinberufung = abFristende then abEinberufung else offen))
 
 /-- § 30 Abs 5: Ladung spätestens am dritten Tag vor der Sitzung. `erschienenRechtzeitig` heilt den Ladungsmangel für die erschienene Person.
     Zurückberechnet, siehe `vorschlagRechtzeitig`. -/
@@ -177,7 +187,7 @@ def abgewaehlt (mitglieder ja' : Nat) : Option Bool :=
 def verlangenBindet (mitglieder verlangende gegenstaende : Nat) : Bool :=
   decide (0 < mitglieder) && decide (mitglieder ≤ 3 * verlangende) && decide (verlangende ≤ mitglieder) && decide (0 < gegenstaende)
 
-/-- § 30 Abs 6: Einberufung binnen acht Tagen ab Verlangen, Sitzung binnen weiterer acht Tage (Lesart wie bei Abs 1). -/
+/-- § 30 Abs 6: Einberufung binnen acht Tagen ab Verlangen, Sitzung binnen weiterer acht Tage (beide Lesarten wie bei Abs 1). -/
 def verlangteSitzungRechtzeitig (verlangen einberufen sitzung : Datum) : Option Wertung := ersteSitzungRechtzeitig verlangen einberufen sitzung
 
 /-- § 30 Abs 8: Ausschluss von Beratung und Beschlussfassung. `betrifftSelbst`: Befreiung von einer Verpflichtung, Vorteil, Rechtsgeschäft oder
@@ -255,10 +265,23 @@ theorem wahlliste_fristen :
     auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 8⟩ = some ja ∧ auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 9⟩ = some nein ∧
     listeRechtzeitig ⟨2017, 4, 30⟩ ⟨2017, 5, 1⟩ = none := by decide +kernel
 
-/-- § 26 Abs 1: genau vier Wochen reichen, ein Tag weniger nicht. -/
+/-- § 26 Abs 1: Ab 28 vollen Zwischentagen sicher, bei 27 offen, bei 26 nicht. -/
 theorem ausschreibung_grenze :
-    ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ = some true ∧ ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 3, 31⟩ = some false := by
+    ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ = some ja ∧ ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ = some offen ∧
+    ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 3, 31⟩ = some nein := by
   decide +kernel
+
+/-- § 25 Abs 4: Feststellung am 2. Mai 2030: Die vier Wochen enden am Feiertag 30. Mai, also erst am 31. Mai; der 7. Juni ist darum für die
+    Auflage offen, der 8. Juni zu spät (er ist ein Samstag vor Pfingsten). -/
+theorem auflage_nach_feiertag :
+    auflageRechtzeitig ⟨2030, 5, 2⟩ ⟨2030, 6, 6⟩ = some ja ∧ auflageRechtzeitig ⟨2030, 5, 2⟩ ⟨2030, 6, 7⟩ = some offen ∧
+    auflageRechtzeitig ⟨2030, 5, 2⟩ ⟨2030, 6, 8⟩ = some nein := by decide +kernel
+
+/-- § 30 Abs 1: Einberufen am 6. März 2030, Sitzung am 18. März: nach der Lesart ab der Einberufung zu spät, nach der ab dem Ende der ersten
+    acht Tage rechtzeitig, darum offen. Eine Sitzung vor der Einberufung gibt `none`. -/
+theorem erste_sitzung_lesarten :
+    ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 6⟩ ⟨2030, 3, 18⟩ = some offen ∧
+    ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ ⟨2030, 3, 1⟩ = none := by decide +kernel
 
 /-- § 26 Abs 2: Wahltag Mittwoch 10. April 2030: der neunte Tag davor ist Montag, der 1. April. Wahltag Dienstag 9. April 2030: Der neunte
     Tag ist Sonntag, der 31. März; Samstag (30. März) noch rechtzeitig, am Sonntag offen. -/

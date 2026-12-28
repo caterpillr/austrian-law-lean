@@ -55,6 +55,9 @@ keine Entscheidung gibt.
 
 ## Befunde
 
+* **Der Beginn der Jagdperiode ist eine Eingabe.** § 12 Abs 2 regelt das Jagdjahr, nicht den ersten Tag der Periode; § 12 Abs 1 (neun Jahre)
+  gilt seit 1. Februar 2023. Die Fristen „vor Beginn der neuen Jagdperiode“ rechnen ab dem eingegebenen Tag.
+
 * **Die Schwelle für eine andere Verwendung des Pachtbetrags wurde 2024 leichter erreichbar (`andere_verwendung_alt_neu`):** Vier
   Ja-Stimmen von sechs abgegebenen bei sieben Mitgliedern genügen seit 4. Juli 2024, davor nicht.
 * **Bei der Aufteilung wird nie mehr als der Reinbetrag verteilt (`verteilt_nie_mehr`):** Mit Abrunden auf ganze Cent (**Lesart**) bleibt
@@ -87,28 +90,30 @@ def giltAb : Datum := ⟨2017, 5, 1⟩
 /-- § 50 in der geltenden Fassung. -/
 def neu50 : Datum := ⟨2024, 7, 4⟩
 
-/-- § 47 Abs 1 und § 48 Abs 1: zwei Monate vor Beginn der Jagdperiode am 1. Jänner `jahr` (§ 12 Abs 2: Jagdjahr = Kalenderjahr):
-    der 1. November des Vorjahrs. -/
-def zweiMonateVorPeriode (jahr : Nat) : Datum := ⟨jahr - 1, 11, 1⟩
+/-- § 47 Abs 1 und § 48 Abs 1: zwei Monate vor dem ersten Tag `beginn` der Jagdperiode. Wann die Periode beginnt, sagt § 12 nicht (Abs 2
+    regelt nur das Jagdjahr); der Tag ist darum eine Eingabe. -/
+def zweiMonateVorPeriode (beginn : Datum) : Datum :=
+  if beginn.monat ≤ 2 then ⟨beginn.jahr - 1, beginn.monat + 10, beginn.tag⟩ else ⟨beginn.jahr, beginn.monat - 2, beginn.tag⟩
 
-/-- „spätestens bis zwei Monate vor Beginn“ ist zurückberechnet: Der 1. November ist ein Feiertag, darum ist zwischen dem vorangehenden Werktag
-    und ihm offen; verschoben wird nie auf den nächsten Werktag. -/
-def bisZweiMonateVor (jahr : Nat) (tag : Datum) : Wertung :=
-  (Fristfunktion.rueckwaerts.ende (argKalender .offen) (zweiMonateVorPeriode jahr).toTag).rechtzeitig tag.toTag
+/-- „spätestens bis zwei Monate vor Beginn“ ist zurückberechnet: Fällt der Tag auf einen freien Tag (etwa den 1. November), ist zwischen dem
+    vorangehenden Werktag und ihm offen; verschoben wird nie auf den nächsten Werktag. -/
+def bisZweiMonateVor (beginn tag : Datum) : Wertung :=
+  (Fristfunktion.rueckwaerts.ende (argKalender .offen) (zweiMonateVorPeriode beginn).toTag).rechtzeitig tag.toTag
 
-/-- § 47 Abs 1: Ist die Kaution am Tag `erlag` rechtzeitig? Wird die Anzeige der Verpachtung erst nach dem 1. November rechtswirksam
-    (`wirksam`), läuft eine Frist von zwei Wochen ab dann, sonst gilt der 1. November. `periodenjahr` ist das erste Jahr der neuen Periode. -/
-def kautionRechtzeitig (periodenjahr : Nat) (wirksam erlag : Datum) : Option Wertung :=
+/-- § 47 Abs 1: Ist die Kaution am Tag `erlag` rechtzeitig? Wird die Anzeige der Verpachtung erst nach diesem Tag rechtswirksam
+    (`wirksam`), läuft eine Frist von zwei Wochen ab dann, sonst gilt dieser Tag. `beginn` ist der erste Tag der neuen Periode. -/
+def kautionRechtzeitig (beginn wirksam erlag : Datum) : Option Wertung :=
   if Datum.lt wirksam giltAb then none
-  else if Datum.lt (zweiMonateVorPeriode periodenjahr) wirksam then some (rechtzeitigAvgOderArt5 (wirksam.plusTage 14) erlag)
-  else some (bisZweiMonateVor periodenjahr erlag)
+  else if Datum.lt (zweiMonateVorPeriode beginn) wirksam then some (rechtzeitigAvgOderArt5 (wirksam.plusTage 14) erlag)
+  else some (bisZweiMonateVor beginn erlag)
 
 /-- § 48 Abs 1: erster Pachtbetrag am Tag `erlag` rechtzeitig (zwei Monate vor Beginn der Periode). -/
-def ersterPachtbetragRechtzeitig (periodenjahr : Nat) (erlag : Datum) : Wertung := bisZweiMonateVor periodenjahr erlag
+def ersterPachtbetragRechtzeitig (beginn erlag : Datum) : Option Wertung :=
+  if Datum.lt beginn giltAb then none else some (bisZweiMonateVor beginn erlag)
 
 /-- § 48 Abs 1: jeder folgende Pachtbetrag bis 15. Jänner des Jagdjahres. -/
-def folgePachtbetragRechtzeitig (jagdjahr : Nat) (erlag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 ⟨jagdjahr, 1, 15⟩ erlag
+def folgePachtbetragRechtzeitig (jagdjahr : Nat) (erlag : Datum) : Option Wertung :=
+  if jagdjahr < 2018 then none else some (rechtzeitigAvgOderArt5 ⟨jagdjahr, 1, 15⟩ erlag)
 
 /-- § 47 Abs 5, § 48 Abs 2 und 3, § 58 Abs 5: die Zweiwochenfristen (Ergänzung der Kaution, Zahlungsauftrag, Nachzahlung, Anzeige der
     Auflösung). -/
@@ -222,16 +227,17 @@ def eigenjagdAnzeigeRechtzeitig (abschluss anzeige : Datum) (unterOderWeiter : B
 
 /-- § 47 Abs 1: Die Anzeige wird früh wirksam: bis 31. Oktober 2031 sicher, am 1. November offen. Wird sie erst am 1. Dezember 2031 wirksam: bis 15. Dezember. -/
 theorem kaution_fristen :
-    kautionRechtzeitig 2032 ⟨2031, 6, 2⟩ ⟨2031, 10, 31⟩ = some ja ∧ kautionRechtzeitig 2032 ⟨2031, 6, 2⟩ ⟨2031, 11, 1⟩ = some offen ∧
-    kautionRechtzeitig 2032 ⟨2031, 6, 2⟩ ⟨2031, 11, 2⟩ = some nein ∧
-    kautionRechtzeitig 2032 ⟨2031, 12, 1⟩ ⟨2031, 12, 15⟩ = some ja ∧ kautionRechtzeitig 2032 ⟨2031, 12, 1⟩ ⟨2031, 12, 16⟩ = some nein := by
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 10, 31⟩ = some ja ∧ kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 1⟩ = some offen ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 2⟩ = some nein ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 15⟩ = some ja ∧ kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 16⟩ = some nein := by
   decide +kernel
 
 /-- § 48 Abs 1: der erste Betrag bis zwei Monate vor Beginn (31. Oktober 2031 sicher, 1. November offen), die folgenden bis 15. Jänner. -/
 theorem pachtbetrag_fristen :
-    ersterPachtbetragRechtzeitig 2032 ⟨2031, 10, 31⟩ = ja ∧ ersterPachtbetragRechtzeitig 2032 ⟨2031, 11, 1⟩ = offen ∧
-    ersterPachtbetragRechtzeitig 2032 ⟨2031, 11, 2⟩ = nein ∧
-    folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 15⟩ = ja ∧ folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 16⟩ = nein := by decide +kernel
+    ersterPachtbetragRechtzeitig ⟨2032, 2, 1⟩ ⟨2031, 12, 1⟩ = some ja ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 10, 31⟩ = some ja ∧ ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 11, 1⟩ = some offen ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 11, 2⟩ = some nein ∧
+    folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 15⟩ = some ja ∧ folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 16⟩ = some nein := by decide +kernel
 
 /-- § 47 Abs 5: zwei Wochen ab der Aufforderung am 4. März 2030. -/
 theorem zwei_wochen :
