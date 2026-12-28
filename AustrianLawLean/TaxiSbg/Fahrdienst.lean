@@ -34,15 +34,14 @@ Funktionen mit Stichtag geben für frühere Tage `none`; frühere Fassungen sind
 
 ## Rechtsprechung
 
-Siehe `AustrianLawLean.TaxiSbg.Betrieb`; zu den hier modellierten §§ 2, 3, 11, 12, 14, 19, 29, 30, 32, 33, 36, 37, 41 und 44 ist
-keine Entscheidung bekannt, die über den Wortlaut hinausgeht.
+Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
+`AustrianLawLean.TaxiSbg.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
 
 ## Befunde
 
-* **Ein Elektrotaxi aus dem Bestand braucht auch nach dem 1. Juli 2021 keine Klimaanlage (`klima_bestand_elektro`):** § 2 Abs 6 nimmt
-  Bestandsfahrzeuge von der Klimaanlage aus, Abs 7 verlangt sie ab 1. Juli 2021 doch; Abs 8 nimmt Elektro-, Hybrid- und
-  Erdgasfahrzeuge aber von „Abs 5 bis 7“ aus, also auch von der Nachrüstpflicht des Abs 7. Die Ausnahme des Abs 6 bleibt nach diesem
-  Wortlaut bestehen. Ein neues Elektrotaxi braucht die Klimaanlage nach Abs 4.
+* **Auch der Altbestand braucht seit Juli 2021 eine Klimaanlage (`klima_auch_bestand`):** § 2 Abs 6 nimmt Bestandsfahrzeuge von
+  der Klimaanlage aus, Abs 7 verlangt sie ab 1. Juli 2021 doch. Für Elektro-, Hybrid- und Erdgasfahrzeuge gilt Abs 6 nach Abs 8
+  („Abs 5 bis 7 gelten nicht“) gar nicht, sie haben also keine Befreiung von Abs 4. Offen bleibt nur die Ausnahme nach Abs 9.
 * **Alte Mietwagen müssen die Mindestmaße und den Gepäckplatz nicht erfüllen (`mietwagen_2020`):** § 15 Abs 4 und § 19 Abs 2
   gelten bei bisherigem Zulassungsinhaber bis zur ersten Abmeldung oder Aufhebung; `AustrianLawLean.TaxiSbg.Betrieb.masseSbg`
   und `tuerenSbg` sagen das für Fahrzeuge ohne Bestandsschutz.
@@ -54,14 +53,15 @@ vorlag (Eingabe).
 
 ## Nicht modelliert
 
-§ 2 Abs 2 und 3 (Zustand, Sauberkeit: Wertungen), die Bestätigung der Interessenvertretung nach § 2 Abs 5 Satz 2, § 14 Abs 2 und 4,
-§ 15 Abs 3, § 44 Abs 1 bis 2 und 4 bis 9, 11 bis 15, § 4 bis § 7 und § 9 bis § 10 (Verhalten, Fundsachen, Krankentransport), § 17,
-§ 18, § 20, § 22, § 23, § 25 (Kleidung), § 31, § 38 und § 39, § 41 Abs 1, § 42, § 43a und 43b.
+§ 2 Abs 2 und 3 (Zustand, Sauberkeit: Wertungen), § 11 Abs 2 (Einschalten der Blinkanlage), § 13 (Rauchverbot bei Schülertransporten,
+schon von § 3 erfasst), § 33 Abs 2, 3 und 5, die Bestätigung der Interessenvertretung nach § 2 Abs 5 Satz 2, § 14 Abs 2 und 4,
+§ 15 Abs 3, § 44 Abs 1 bis 2 und 4 bis 9, 11 bis 15, § 4 bis § 7 und § 10 (Verhalten, Fundsachen, Krankentransport), § 17,
+§ 18, § 20, § 22, § 23, § 25 (Kleidung), § 31, § 38 und § 39, § 41 Abs 1, § 43a und 43b.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 12, 14, 15, 19, 33, 36, 37, 41, 44 Sbg. Taxi-BO: Bestandsschutz, Euro-Norm, Begutachtung, Schülertransport, Fahrdienst | `klima_bestand_elektro`, `mietwagen_2020`, `begutachtung_ein_jahr`
+-- Modultabelle: §§ 2, 3, 9, 11, 12, 14, 15, 19, 29, 30, 32, 33, 36, 37, 41, 44 Sbg. Taxi-BO: Bestandsschutz, Euro-Norm, Begutachtung, Schülertransport, Fahrdienst | `klima_auch_bestand`, `mietwagen_2020`, `begutachtung_ein_jahr`
 
 namespace AustrianLawLean.TaxiSbg.Fahrdienst
 
@@ -82,38 +82,39 @@ structure Fahrzeug where
 def bestandsschutz (f : Fahrzeug) : Bool :=
   f.bestandsfahrzeug && !f.seitherAbgemeldet
 
-/-- § 2 Abs 4 bis 8: Muss das Fahrzeug am Stichtag eine funktionsfähige Heizung und Klimaanlage haben? Vor dem 1. April 2023 ist die
-Regel nicht modelliert (`none`). Ein Bestandsfahrzeug mit alternativem Antrieb bleibt auch nach Abs 7 befreit (Abs 8). -/
-def klimaanlagePflicht (stichtag : Datum) (f : Fahrzeug) : Option Bool :=
-  if Datum.lt stichtag ⟨2023, 4, 1⟩ then none
-  else some (!(bestandsschutz f && f.alternativAntrieb))
+/-- § 2 Abs 4 und 6 bis 9: Muss das Fahrzeug am Stichtag eine funktionsfähige Heizung und Klimaanlage haben? Abs 4 verlangt sie;
+die Befreiung des Abs 6 für Bestandsfahrzeuge endet für Verbrennungsfahrzeuge mit Abs 7 (1. Juli 2021) und gilt für Elektro-,
+Hybrid- und Erdgasfahrzeuge nach Abs 8 nicht. Es bleibt die Ausnahme des Landeshauptmanns nach Abs 9 (`ausnahmeLH`). Vor dem
+1. April 2023 ist die Regel nicht modelliert (`none`). -/
+def klimaanlagePflicht (stichtag : Datum) (ausnahmeLH : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 4, 1⟩ then none else some (!ausnahmeLH)
 
-/-- § 2 Abs 5 bis 8: die Mindest-Emissionsklasse (6, 5 oder keine). Vor dem 1. April 2023 `none`; `some 0`: keine Vorgabe. -/
-def mindestEuro (stichtag : Datum) (f : Fahrzeug) : Option Nat :=
+/-- § 2 Abs 5 bis 9: die Mindest-Emissionsklasse (6, 5 oder 0 für keine Vorgabe). Vor dem 1. April 2023 `none`. Die Ausnahme des
+Landeshauptmanns (Abs 9) hebt die Vorgabe auf. -/
+def mindestEuro (stichtag : Datum) (f : Fahrzeug) (ausnahmeLH : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2023, 4, 1⟩ then none
-  else if f.alternativAntrieb then some 0
+  else if f.alternativAntrieb || ausnahmeLH then some 0
   else if bestandsschutz f then some 5
   else some 6
 
-theorem klima_bestand_elektro :
-    klimaanlagePflicht ⟨2026, 12, 27⟩ ⟨true, false, true⟩ = some false ∧
-      klimaanlagePflicht ⟨2026, 12, 27⟩ ⟨true, false, false⟩ = some true ∧
-      klimaanlagePflicht ⟨2026, 12, 27⟩ ⟨false, false, true⟩ = some true ∧
-      klimaanlagePflicht ⟨2026, 12, 27⟩ ⟨true, true, true⟩ = some true := by
+theorem klima_auch_bestand :
+    klimaanlagePflicht ⟨2023, 4, 1⟩ false = some true ∧ klimaanlagePflicht ⟨2026, 12, 27⟩ true = some false ∧
+      klimaanlagePflicht ⟨2023, 3, 31⟩ false = none := by
   decide
 
 theorem euro_bestand :
-    mindestEuro ⟨2023, 4, 1⟩ ⟨true, false, false⟩ = some 5 ∧ mindestEuro ⟨2023, 3, 31⟩ ⟨true, false, false⟩ = none ∧
-      mindestEuro ⟨2026, 12, 27⟩ ⟨true, true, false⟩ = some 6 ∧ mindestEuro ⟨2026, 12, 27⟩ ⟨false, false, false⟩ = some 6 ∧
-      mindestEuro ⟨2026, 12, 27⟩ ⟨false, false, true⟩ = some 0 := by
+    mindestEuro ⟨2023, 4, 1⟩ ⟨true, false, false⟩ false = some 5 ∧ mindestEuro ⟨2023, 3, 31⟩ ⟨true, false, false⟩ false = none ∧
+      mindestEuro ⟨2026, 12, 27⟩ ⟨true, true, false⟩ false = some 6 ∧ mindestEuro ⟨2026, 12, 27⟩ ⟨false, false, false⟩ false = some 6 ∧
+      mindestEuro ⟨2026, 12, 27⟩ ⟨false, false, true⟩ false = some 0 ∧ mindestEuro ⟨2026, 12, 27⟩ ⟨false, false, false⟩ true = some 0 := by
   decide
 
-/-- Wer einmal abgemeldet wurde, braucht wieder Euro 6 (für jeden Stichtag seit dem 1. April 2023). -/
+/-- Wer einmal abgemeldet wurde, braucht wieder Euro 6 (ohne alternativen Antrieb und Ausnahme, für jeden Stichtag seit dem
+1. April 2023). -/
 theorem abgemeldet_euro6 (stichtag : Datum) (h : Datum.lt stichtag ⟨2023, 4, 1⟩ = false) (b : Bool) :
-    mindestEuro stichtag ⟨b, true, false⟩ = some 6 := by
+    mindestEuro stichtag ⟨b, true, false⟩ false = some 6 := by
   cases b <;> simp [mindestEuro, bestandsschutz, h]
 
-example : mindestEuro ⟨2024, 1, 1⟩ ⟨true, true, false⟩ = some 6 :=
+example : mindestEuro ⟨2024, 1, 1⟩ ⟨true, true, false⟩ false = some 6 :=
   abgemeldet_euro6 ⟨2024, 1, 1⟩ (by decide) true
 
 /-! ## Bargeldlose Zahlung (§ 2 Abs 10) -/
@@ -145,6 +146,16 @@ theorem konsum_sbg :
     konsumErlaubtSbg .speisen = some false ∧ konsumErlaubtSbg .getraenke = some false ∧
       konsumErlaubtSbg .rauchen = some false ∧ konsumErlaubtSbg .suchtgift = some false ∧
       konsumErlaubtSbg .telefonieren = none := by
+  decide
+
+/-! ## Tiere auf Sitzplätzen (§ 9) -/
+
+/-- § 9: Ohne Zustimmung des Lenkers dürfen Tiere nicht auf Sitzplätzen untergebracht werden (`some false`); mit ihr sagt § 9
+nichts (`none`). Ob das Tier überhaupt befördert wird, regeln §§ 8 und 30. -/
+def tierAufSitzplatzSbg (lenkerStimmtZu : Bool) : Option Bool :=
+  if lenkerStimmtZu then none else some false
+
+theorem tier_sitz_sbg : tierAufSitzplatzSbg false = some false ∧ tierAufSitzplatzSbg true = none := by
   decide
 
 /-! ## Schülertransporte (§§ 11 und 12) -/
@@ -182,15 +193,15 @@ theorem tafel_abdecken :
 /-! ## Begutachtung (§ 14 Abs 1 und 3) -/
 
 /-- § 14 Abs 1: Die letzte Einzelgenehmigung, Überprüfung oder Begutachtung darf am Stichtag nicht länger als ein Jahr zurückliegen
-(bis einschließlich Jahrestag). Vor dem 1. April 2023 `none`. -/
-def verwendbarSbg (stichtag letztePruefung : Datum) : Option Bool :=
+(bis einschließlich Jahrestag). `true` betrifft nur diese Voraussetzung, nicht die übrige Verwendbarkeit. Vor dem 1. April 2023 `none`. -/
+def pruefungAktuellSbg (stichtag letztePruefung : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 4, 1⟩ then none
   else some (Datum.le stichtag (letztePruefung.plusJahre 1))
 
 theorem begutachtung_ein_jahr :
-    verwendbarSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ verwendbarSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false ∧
-      verwendbarSbg ⟨2025, 2, 28⟩ ⟨2024, 2, 29⟩ = some true ∧ verwendbarSbg ⟨2025, 3, 1⟩ ⟨2024, 2, 29⟩ = some false ∧
-      verwendbarSbg ⟨2023, 3, 31⟩ ⟨2023, 3, 1⟩ = none := by
+    pruefungAktuellSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ pruefungAktuellSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false ∧
+      pruefungAktuellSbg ⟨2025, 2, 28⟩ ⟨2024, 2, 29⟩ = some true ∧ pruefungAktuellSbg ⟨2025, 3, 1⟩ ⟨2024, 2, 29⟩ = some false ∧
+      pruefungAktuellSbg ⟨2023, 3, 31⟩ ⟨2023, 3, 1⟩ = none := by
   decide
 
 /-- § 14 Abs 3: Liegt die erste Zulassung länger als vier Jahre zurück, ist jährlich eine Begutachtung auf die Anforderungen der §§ 2
@@ -223,22 +234,25 @@ structure Bestand where
 def mietwagenAusnahme (b : Bestand) : Bool :=
   b.mietwagenVor2021 && b.bisherigerInhaber && !b.abgemeldet
 
-/-- § 15, § 19 (mit § 16) gelten für das Fahrzeug nicht: alter Mietwagen (§ 15 Abs 4, § 19 Abs 2) oder Fahrzeug nach § 44 Abs 3. -/
+/-- §§ 15 und 19 gelten für das Fahrzeug nicht: alter Mietwagen (§ 15 Abs 4, § 19 Abs 2) oder Fahrzeug nach § 44 Abs 3
+(dort auch § 16). -/
 def masseAusgenommen (b : Bestand) : Bool :=
   mietwagenAusnahme b || b.mietOderGaestewagen1994
 
-/-- § 15 Abs 2 lit d (Kofferraum 400 l) gilt nicht: ausgenommen nach `masseAusgenommen` oder § 44 Abs 10. -/
-def kofferraumPflicht (b : Bestand) : Bool :=
-  !(masseAusgenommen b || b.gewerblich2006)
+/-- § 15 Abs 2 lit d (Kofferraum 400 l) gilt nicht: ausgenommen nach `masseAusgenommen`, § 44 Abs 10 oder durch die Ausnahme des
+Landeshauptmanns nach § 42 (`ausnahmeLH`). -/
+def kofferraumPflicht (b : Bestand) (ausnahmeLH : Bool) : Bool :=
+  !(masseAusgenommen b || b.gewerblich2006 || ausnahmeLH)
 
-/-- Muss das Fahrzeug nach § 19 Abs 1 Platz für mindestens 75 kg Gepäck haben, und hat es ihn? `some true`: erfüllt oder ausgenommen. -/
+/-- § 19 Abs 1: Platz für mindestens 75 kg Gepäck. `true`: erfüllt oder nach `masseAusgenommen` nicht erforderlich. -/
 def gepaeckplatzErfuellt (b : Bestand) (platzKg : Nat) : Bool :=
   masseAusgenommen b || 75 ≤ platzKg
 
 theorem mietwagen_2020 :
     masseAusgenommen ⟨true, true, false, false, false⟩ = true ∧ masseAusgenommen ⟨true, false, false, false, false⟩ = false ∧
       masseAusgenommen ⟨true, true, true, false, false⟩ = false ∧ masseAusgenommen ⟨false, true, false, true, false⟩ = true ∧
-      kofferraumPflicht ⟨false, true, false, false, true⟩ = false ∧ kofferraumPflicht ⟨false, true, false, false, false⟩ = true := by
+      kofferraumPflicht ⟨false, true, false, false, true⟩ false = false ∧ kofferraumPflicht ⟨false, true, false, false, false⟩ false = true ∧
+      kofferraumPflicht ⟨false, true, false, false, false⟩ true = false := by
   decide
 
 theorem gepaeck_75 :
@@ -263,39 +277,44 @@ theorem mitbefoerderung :
       mitbefoerderungErlaubt false false false = false ∧ mitbefoerderungErlaubt true false true = true := by
   decide
 
-/-- § 32 Abs 2: elektronisch erzeugter Beleg mit Kennzeichen bei Barzahlung oder Kartenzahlung; andere Zahlungsarten nennt der Absatz
-nicht (`none`). Ausnahmen von der Registrierkassenpflicht (Satz 2) sind nicht geprüft. -/
+/-- § 32 Abs 2: elektronisch erzeugter Beleg mit Kennzeichen bei Barzahlung, Kredit- oder Bankomatkarte oder vergleichbaren
+Zahlungsformen (Eingabe `barOderKarte`); sonst nennt der Absatz nichts (`none`). Ausnahmen von der Registrierkassenpflicht (Satz 2) sind nicht geprüft. -/
 def belegPflicht (barOderKarte : Bool) : Option Bool :=
   if barOderKarte then some true else none
 
 /-! ## Fahrpreisanzeiger im Betrieb (§ 33 Abs 4 und 6) -/
 
 /-- § 33 Abs 4: Einschalten bei einem fernmündlichen Auftrag am Auftragsort; ist eine Bestellzeit vereinbart, erst zu diesem
-Zeitpunkt. Zeiten in Minuten ab Mitternacht desselben Tages; `true`: das Einschalten zu diesem Zeitpunkt ist zulässig. Lesart:
-bei vereinbarter Bestellzeit nicht früher als sie; ohne sie erst bei Erreichen des Auftragsorts. -/
-def einschaltenZulaessig (amAuftragsort : Bool) (bestellzeit : Option Nat) (zeit : Nat) : Bool :=
-  match bestellzeit with
-  | none => amAuftragsort
-  | some b => amAuftragsort && b ≤ zeit
+Zeitpunkt. Zeiten in Minuten ab Mitternacht desselben Tages. Regelt der Tarif nach § 14 GelverkG Abweichendes, gilt er nach § 44
+Abs 15 bis zur Anpassung weiter (`none`). Lesart: ohne Bestellzeit erst bei Erreichen des Auftragsorts, mit ihr nicht früher. -/
+def einschaltenZulaessig (tarifRegeltAnders amAuftragsort : Bool) (bestellzeit : Option Nat) (zeit : Nat) : Option Bool :=
+  if tarifRegeltAnders then none
+  else match bestellzeit with
+    | none => some amAuftragsort
+    | some b => some (amAuftragsort && decide (b ≤ zeit))
 
 theorem einschalten_bestellzeit :
-    einschaltenZulaessig true (some 600) 599 = false ∧ einschaltenZulaessig true (some 600) 600 = true ∧
-      einschaltenZulaessig true none 0 = true ∧ einschaltenZulaessig false none 0 = false := by
+    einschaltenZulaessig false true (some 600) 599 = some false ∧ einschaltenZulaessig false true (some 600) 600 = some true ∧
+      einschaltenZulaessig false true none 0 = some true ∧ einschaltenZulaessig false false none 0 = some false ∧
+      einschaltenZulaessig true false none 0 = none := by
   decide
 
 /-! ## Umherfahren, Heranwinken, Herbeirufen (§ 36 Abs 1 bis 3, § 37 Abs 3) -/
 
 /-- § 36 Abs 1 und 2: Umherfahren, um Fahrgäste zu gewinnen, ist nicht gestattet; wer auf der Fahrt zu einem Standplatz in der
 Standortgemeinde angehalten wird, darf aufnehmen. `some true`: nach § 36 Abs 2 erlaubt; `some false`: Umherfahren zum Gewinnen;
-sonst `none`. -/
-def aufnehmenAufDerFahrt (inStandortgemeinde zumStandplatz angehalten umherfahrenZumGewinnen : Bool) : Option Bool :=
-  if umherfahrenZumGewinnen then some false
+sonst `none`. `anwerben`: Anwerben auf Standplätzen, bei Haltestellen, Bahnhöfen, Flughäfen, vor Gastgewerbebetrieben,
+Geschäftslokalen oder Veranstaltungsorten (§ 36 Abs 1). -/
+def aufnehmenAufDerFahrt (inStandortgemeinde zumStandplatz angehalten umherfahrenZumGewinnen anwerben : Bool) :
+    Option Bool :=
+  if umherfahrenZumGewinnen || anwerben then some false
   else if inStandortgemeinde && zumStandplatz && angehalten then some true
   else none
 
 theorem heranwinken_sbg :
-    aufnehmenAufDerFahrt true true true false = some true ∧ aufnehmenAufDerFahrt false true true false = none ∧
-      aufnehmenAufDerFahrt true true true true = some false ∧ aufnehmenAufDerFahrt true false true false = none := by
+    aufnehmenAufDerFahrt true true true false false = some true ∧ aufnehmenAufDerFahrt false true true false false = none ∧
+      aufnehmenAufDerFahrt true true true true false = some false ∧ aufnehmenAufDerFahrt true true true false true = some false ∧
+      aufnehmenAufDerFahrt true false true false false = none := by
   decide
 
 /-- § 36 Abs 3: Fahrten dürfen durch Ankündigung nur angeboten werden, wenn das Taxi gleichzeitig bereitgehalten wird (`some false`

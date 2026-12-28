@@ -28,7 +28,7 @@ open AustrianLawLean.TaxiSbg.Fahrdienst in
 /-- **Frage:** Mein Salzburger Taxi ist am 1. März 2025 zuletzt begutachtet worden. Darf ich es am 1. März 2026 noch verwenden?
 **Antwort:** Ja, nach unserer Lesart. Am 2. März 2026 nicht mehr. -/
 theorem frage_sbg_begutachtung :
-    verwendbarSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ verwendbarSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false := by
+    pruefungAktuellSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ pruefungAktuellSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false := by
   decide
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
@@ -36,9 +36,9 @@ open AustrianLawLean.TaxiSbg.Fahrdienst in
 Erdgasfahrzeug. Reicht in Salzburg heute Euro 5? **Antwort:** Ja. Nach einer Abmeldung nicht mehr. Die Klimaanlage braucht das
 Fahrzeug seit Juli 2021 trotzdem. -/
 theorem frage_sbg_euro :
-    mindestEuro ⟨2026, 12, 27⟩ ⟨true, false, false⟩ = some 5 ∧
-      mindestEuro ⟨2026, 12, 27⟩ ⟨true, true, false⟩ = some 6 ∧
-      klimaanlagePflicht ⟨2026, 12, 27⟩ ⟨true, false, false⟩ = some true := by
+    mindestEuro ⟨2026, 12, 27⟩ ⟨true, false, false⟩ false = some 5 ∧
+      mindestEuro ⟨2026, 12, 27⟩ ⟨true, true, false⟩ false = some 6 ∧
+      klimaanlagePflicht ⟨2026, 12, 27⟩ false = some true := by
   decide
 
 /-! ## Tirol -/
@@ -62,13 +62,13 @@ theorem frage_tirol_hund :
 
 open AustrianLawLean.TaxiOOe.Fahrdienst in
 /-- **Frage:** Darf mein kleiner Hund in Oberösterreich im Taxi auf den Sitz? **Antwort:** Nein, außer er sitzt in einem für Tiere
-geeigneten Transportbehälter. Assistenzhunde sind ausgenommen. -/
+geeigneten Transportbehälter. Ausgenommen sind Assistenzhunde, auf deren Begleitung Sie angewiesen sind. -/
 theorem frage_ooe_hund :
-    tierAufSitzplatz false false = false ∧ tierAufSitzplatz true false = true := by
+    tierAufSitzplatz false false false = false ∧ tierAufSitzplatz true false false = true := by
   decide
 
 open AustrianLawLean.TaxiOOe.Fahrdienst in
-/-- **Frage:** Mein Taxi dient nur Schülerfahrten. Muss ein ab 2026 neu zugelassenes Fahrzeug in Oberösterreich Euro 6 erfüllen?
+/-- **Frage:** Mein Taxi dient nur der Schülerbeförderung. Muss ein ab 2026 neu zugelassenes Fahrzeug in Oberösterreich Euro 6 erfüllen?
 **Antwort:** Ja. Die Ausnahme für solche Fahrzeuge galt nur bis Ende 2025. -/
 theorem frage_ooe_euro6 :
     euro6BeiNeuzulassung ⟨2026, 1, 1⟩ true = some true ∧ euro6BeiNeuzulassung ⟨2025, 12, 31⟩ true = some false := by
@@ -88,7 +88,7 @@ open AustrianLawLean.TaxiNOe.Fahrdienst in
 bekommen. Muss es jetzt Euro 6 erfüllen? **Antwort:** Nein. Ein neues Kennzeichen beendet die Ausnahme für den bisherigen
 Zulassungsinhaber nicht. -/
 theorem frage_noe_bestand :
-    euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, true, false, false, true⟩ = some false := by
+    euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .neuesKennzeichen, false, true⟩ = some false := by
   decide
 
 end AustrianLawLean.Fragen.TaxiFahrdienst

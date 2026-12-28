@@ -32,15 +32,15 @@ gibt für Tage vor dem 1. Jänner 2024 `none` (LGBl. Nr. 111/2023 ist im Dezembe
 
 ## Rechtsprechung
 
-Siehe `AustrianLawLean.TaxiOOe.Betrieb`; zu den hier modellierten Bestimmungen ist keine Entscheidung bekannt, die über den Wortlaut
-hinausgeht.
+Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
+`AustrianLawLean.TaxiOOe.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
 
 ## Befunde
 
 * **Ein Repräsentationsfahrzeug für eine lange, im Voraus vereinbarte Fahrt fällt ganz aus der Verordnung (`repraesentation_genau`):**
   § 1 Abs 2 nimmt Z-8-Fahrten von mehr als einer Stunde mit dafür vorgesehenen Fahrzeugen, auf ausdrücklichen Wunsch vereinbart und
   geplant, aus, soweit sie die Bestimmungen nicht erfüllen. Genau eine Stunde genügt nicht.
-* **Ab 2026 gilt Euro 6 auch für reine Schüler-, Behinderten- und Krankentaxis (`euro6_ausnahme_endet`):** Die Ausnahme des § 8 Abs 2
+* **Ab 2026 gilt Euro 6 auch für reine Schülertaxis und die übrigen Fahrten nach § 14 Abs 1a Z 2 bis 4 GelverkG (`euro6_ausnahme_endet`):** Die Ausnahme des § 8 Abs 2
   lief mit Ablauf des 31. Dezember 2025 aus; `§ 8` betrifft nur die neue Verwendung oder Zulassung, nicht vorhandene Fahrzeuge.
 * **Die Klimaanlagen-Ausnahme für den Altbestand ist mit dem 31. Dezember 2023 ausgelaufen (`klima_altbestand_ausgelaufen`).**
 
@@ -50,12 +50,13 @@ dem Eintreffen beim Unternehmer oder Lenker eingelangt ist, ist eine Tatsache (�
 
 ## Nicht modelliert
 
-§ 2, § 4, § 5, § 9, § 12, § 14, § 16, § 17 Abs 2, § 20, § 22 (Anwerben), § 23 Abs 3 bis 7, § 25, § 29, § 30, § 33, Anlage 1.
+§ 2, § 4, § 5, § 7 (Ausnahme des Landeshauptmanns von § 6), § 21 Abs 1 und 3, § 28 Abs 3 (Einschalten der Warnleuchten) und die Regel
+zum Abdecken der Tafeln, § 9, § 12, § 14, § 16, § 17 Abs 2, § 20, § 22 (Anwerben), § 23 Abs 3 bis 7, § 25, § 29, § 30, § 33, Anlage 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 7, 8, 10, 13, 18, 19, 21, 23, 24, 26, 28, 31 Oö. Taxi-BO: Ausnahmen, Übergang, Ausstattung, Tiere, Schülertransport | `repraesentation_genau`, `euro6_ausnahme_endet`, `tiere_sitzplatz`
+-- Modultabelle: §§ 1, 3, 7, 8, 10, 13, 18, 19, 23, 24, 26, 28, 31 Oö. Taxi-BO: Ausnahmen, Übergang, Ausstattung, Tiere, Schülertransport | `repraesentation_genau`, `euro6_ausnahme_endet`, `tiere_sitzplatz`
 
 namespace AustrianLawLean.TaxiOOe.Fahrdienst
 
@@ -176,12 +177,14 @@ theorem aufnahme_ooe : aufnahmeAusserhalb false = some false ∧ aufnahmeAusserh
 
 /-! ## Tiere (§ 26 Abs 2 und 3) -/
 
-/-- § 26 Abs 3: Tiere nicht auf Sitzplätzen, außer in geeigneten Transportbehältern oder Assistenzhunde nach Abs 2. -/
-def tierAufSitzplatz (transportbehaelter assistenzhund : Bool) : Bool :=
-  transportbehaelter || assistenzhund
+/-- § 26 Abs 3: Tiere nicht auf Sitzplätzen, außer in geeigneten Transportbehältern oder als Assistenzhunde nach Abs 2 letzter Satz,
+auf deren Begleitung die Person angewiesen ist. -/
+def tierAufSitzplatz (transportbehaelter assistenzhund angewiesen : Bool) : Bool :=
+  transportbehaelter || (assistenzhund && angewiesen)
 
 theorem tiere_sitzplatz :
-    tierAufSitzplatz false false = false ∧ tierAufSitzplatz true false = true ∧ tierAufSitzplatz false true = true := by
+    tierAufSitzplatz false false false = false ∧ tierAufSitzplatz true false false = true ∧
+      tierAufSitzplatz false true true = true ∧ tierAufSitzplatz false true false = false := by
   decide
 
 /-- § 26 Abs 2 Satz 2: Für Assistenzhunde, auf die die Person angewiesen ist, besteht Beförderungspflicht; sonst beurteilt der Lenker
