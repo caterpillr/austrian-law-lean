@@ -1888,6 +1888,7 @@ FRAGEN_GRUPPE = {
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
     "BPraesStimmabgabe": 7,
     "SchuelerbeihilfeEinkommen": 2,
+    "Schulbegriff": 2,  # AustrianLawLean/Fragen/Schulbegriff.lean (Schülerbeihilfe: Schule, Schüler, Wohnort)
     "KKBBGFoerderung": 2,  # AustrianLawLean/Fragen/KKBBGFoerderung.lean (Förderung, Tagesbetreuung in Kärnten)
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Arbeitsgericht": 2,  # AustrianLawLean/Fragen/Arbeitsgericht.lean (ASGG §§ 7, 9 bis 11a, 24)
@@ -2062,6 +2063,7 @@ FRAGEN_GRUPPE = {
     "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
+    "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
     "StrassenVbgKtnRest": 3,  # AustrianLawLean/Fragen/StrassenVbgKtnRest.lean (Zufahrt, Zaun, Wanderweg, Straßenbeitrag)
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)
     "VertragsbediensteteBeendigung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBeendigung.lean (Landes-Vertragsbedienstete)

@@ -2521,6 +2521,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulalltag
 import AustrianLawLean.Fragen.SchulAufsteigen
+import AustrianLawLean.Fragen.Schulbegriff
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
@@ -2566,6 +2567,7 @@ import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.StrassenAnrainerOst
 import AustrianLawLean.Fragen.StrassenEnteignung
+import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
 import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenPflichten
@@ -4222,6 +4224,7 @@ import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeStrG.Kosten
 import AustrianLawLean.NOeStrG.Sondernutzung
+import AustrianLawLean.NOeStrG.Wiederherstellung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
@@ -4352,6 +4355,7 @@ import AustrianLawLean.OoeSHG.Rueckerstattung
 import AustrianLawLean.OoeSHG.Verjaehrung
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
+import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.OoeStrG.Enteignung
 import AustrianLawLean.OoeStrG.Pflichten
 import AustrianLawLean.OoeStrG.Strafen
@@ -4612,6 +4616,7 @@ import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Anrainer
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Benuetzung
+import AustrianLawLean.SbgStrG.Einmuendungen
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
 import AustrianLawLean.SbgVAG.Anmeldung
@@ -4639,8 +4644,10 @@ import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Einkommen
+import AustrianLawLean.SchBG.Heimgruende
 import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.SchBG.Rueckzahlung
+import AustrianLawLean.SchBG.Schulbegriff
 import AustrianLawLean.SchBG.Unterrichtsmonate
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
@@ -5478,6 +5485,7 @@ import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirStrG.Bausperre
 import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
