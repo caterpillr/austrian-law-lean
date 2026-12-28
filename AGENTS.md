@@ -609,7 +609,7 @@ prüfbar und aussagekräftig** ist:
      Inhaltsverzeichnis innerhalb einer Seite und für Verweise auf eine bestimmte Stelle (eine Frage, einen Paragraphen, eine Fundstelle).
    * **Suche:** Seiten (Titel, Name im Menü, Stichwörter), einzelne Fragen und Paragraphen („§ 1319a ABGB“); Regeln in `web/src/lib/suchkern.ts`,
      Test `web/test/suche.test.ts`. Jede neue Hauptseite bekommt in `site/suche.json` die Wörter, die Leute tippen, die aber nicht im Titel
-     stehen („Angeln“ für „Jagen und Fischen“).
+     stehen („Angeln“ für „Fischen“).
    * **Wort „Bestimmung“ (Haralds Entscheidung 17. 12. 2026):** Auf der Webseite heißen die gezählten Einheiten des RIS (Paragraph, Artikel,
      Anlage, Kopf „§ 0“) **Bestimmungen**, nicht „Dokumente“ (z. B. „9 528 von 269 513 Bestimmungen“); auf `gesetze.html` und `karte.html` steht einmal, was das heißt.
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.

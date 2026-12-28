@@ -228,7 +228,8 @@ selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
 selbsttest test_uebersicht_meldepflichten.py
 selbsttest test_uebersicht_fristen.py
-selbsttest test_uebersicht_jagd-fischerei.py
+selbsttest test_uebersicht_fischen.py
+selbsttest test_uebersicht_jagen.py
 selbsttest test_uebersicht_waffen.py
 selbsttest test_uebersicht_formvorschriften.py
 selbsttest test_uebersicht_nationalratswahl.py

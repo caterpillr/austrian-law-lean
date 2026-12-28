@@ -86,9 +86,9 @@ zu den hier abgebildeten Bestimmungen dieses Gesetzes nichts gefunden, was eine 
 * @nicht-modelliert 20000571/p9/abs5: Anzeige von Bestellung und Abberufung; keine Frist außer „unverzüglich“.
 * @nicht-modelliert 20000571/p10/abs3: Verständigung der Behörde; keine Frist außer „unverzüglich“.
 * @nicht-modelliert 20000571/p18/abs3: Ausnahmebewilligung; Eingabe `ausnahme`.
-* @nicht-modelliert 20000571/p31/abs1: Fortbestand alter Eigenreviere.
-* @nicht-modelliert 20000571/p31/abs2: Alte Pachtreviere bilden Gemeinschaftsreviere.
-* @nicht-modelliert 20000571/p31/abs3: Alte Zuweisungen.
+* @nicht-modelliert 20000571/p31/abs1: hier nicht; siehe `VbgFischG.Verfahren.ueberleitung`.
+* @nicht-modelliert 20000571/p31/abs2: hier nicht; siehe `VbgFischG.Verfahren.ueberleitung`.
+* @nicht-modelliert 20000571/p31/abs3: hier nicht; siehe `VbgFischG.Verfahren.ueberleitung`.
 * @nicht-modelliert 20000571/p31/abs4: Änderungen wegen vor 2001 weggefallener Voraussetzungen.
 * @nicht-modelliert 20000571/p31/abs6: Übergang der Mittel der Fischereirevierausschüsse.
 * Die fachliche Eignung zur Bewirtschaftung nach § 8 Abs 2 (Verordnung der Landesregierung): Eingabe als Wertung.

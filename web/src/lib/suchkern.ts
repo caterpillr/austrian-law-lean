@@ -1,6 +1,6 @@
 // Regeln der Suche, ohne DOM (web/src/scripts/suche.ts, Test: web/test/suche.test.ts).
 // Eine Seite hat Titel, Bereich und Stichwörter (site/suche.json). Wörter zählen vorne im Wort mehr als mittendrin: „angeln“ soll
-// „Jagen und Fischen“ finden (Stichwort) und nicht zuerst „mangeln“.
+// „Fischen“ finden (Stichwort) und nicht zuerst „mangeln“.
 import { flach } from '../scripts/text.ts';
 
 export interface Seite { titel: string; pfad: string; bereich: string; stichworte?: string }

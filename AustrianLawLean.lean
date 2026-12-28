@@ -2195,6 +2195,7 @@ import AustrianLawLean.Fragen.FischereiPachtKtnSbg
 import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
+import AustrianLawLean.Fragen.FischereiVorarlberg
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurTeilungKtn
@@ -2451,6 +2452,7 @@ import AustrianLawLean.Fragen.MitbestimmungImKonzern
 import AustrianLawLean.Fragen.MitfahrenUndLadung
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.MtdBerufsausuebung
+import AustrianLawLean.Fragen.MtdKompetenzen
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.MusikschulenFoerderung
 import AustrianLawLean.Fragen.Mutterschutz
@@ -4122,10 +4124,14 @@ import AustrianLawLean.MSchG.StrafenUebergang35
 import AustrianLawLean.MSchG.TeilzeitVerfahren15k
 import AustrianLawLean.MSchG.VerboteneArbeiten4
 import AustrianLawLean.MTDG.Anerkennung
+import AustrianLawLean.MTDG.Anordnung
 import AustrianLawLean.MTDG.Ausuebung
 import AustrianLawLean.MTDG.Berechtigung
 import AustrianLawLean.MTDG.Dienstleistung
+import AustrianLawLean.MTDG.Kompetenzen
+import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
+import AustrianLawLean.MTDG.Vorbehalt
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.Meldungen
@@ -6064,9 +6070,13 @@ import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgCampG.Errichtung
 import AustrianLawLean.VbgCampG.Strafen
 import AustrianLawLean.VbgCampG.Verfahren
+import AustrianLawLean.VbgFischG.Aufseher
 import AustrianLawLean.VbgFischG.Aufsicht
+import AustrianLawLean.VbgFischG.Bewirtschaftung
+import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFischG.Revier
+import AustrianLawLean.VbgFischG.Verfahren
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Funktionen
