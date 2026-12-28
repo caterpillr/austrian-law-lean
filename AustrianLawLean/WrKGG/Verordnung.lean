@@ -40,8 +40,10 @@ antworten für frühere Tage als die gelesene Fassung mit `none`; die übrigen b
 
 Abgefragt am 28. Dezember 2026 im RIS (Suchwort „Kindergartenverordnung“): beim VwGH drei Entscheidungen (zwei zum Widerruf nach
 § 11 WKGG, eine zum Zivildienst), beim VfGH keine, beim Landesverwaltungsgericht Wien vier (drei zum Widerruf oder zur Schließung,
-eine zum Trägerwechsel; nur VGW-122/008/403/2020 gelesen, siehe `WrKGG.Aufsicht`). Keine gelesene Entscheidung legt §§ 2, 3 oder 9
-WKGVO aus; die Modelle dieser Datei sind Verordnungswortlaut.
+eine zum Trägerwechsel), alle vier gelesen. Zu § 3 Abs 4 WKGVO: **LVwG Wien 27. 4. 2018, VGW-101/073/13330/2017**
+(ECLI:AT:LVWGWI:2018:VGW.101.073.13330.2017) liest die Aufzählung der Umstände wegen „insbesondere“ als nicht abschließend und
+verneint die Eignung eines Obmanns mangels Vertrauenswürdigkeit; das bestätigt den Wortlaut (`geeignet` mit `gewaehr = .nein`).
+Keine gelesene Entscheidung legt §§ 2 oder 9 aus.
 
 ## Befunde
 

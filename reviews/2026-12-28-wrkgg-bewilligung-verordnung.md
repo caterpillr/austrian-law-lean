@@ -128,3 +128,8 @@ Jeder Fund wurde gegen Code und Text geprüft.
 | Revision gegen VGW-122/008/403/2020 | im Kopf von `Aufsicht` ergänzt |
 | Stellen-Schlüssel | entfernt (freiwillig): die Gesetzesnummer `20000264` trifft im Werkzeug eine Vorarlberger Verordnung |
 
+Nachtrag: Nach dem Review wurden die drei noch ungelesenen Entscheidungen des Landesverwaltungsgerichts Wien
+(VGW-101/056/8034/2015, VGW-122/043/11295/2018, VGW-101/073/13330/2017) gelesen. Sie bestätigen den zwingenden Widerruf und die
+nicht abschließende Aufzählung in § 3 Abs 4 WKGVO; ergänzt wurde bei `Behebung`, dass ohne angemessene Frist aus Z 2 und 3 nicht
+zu widerrufen ist. Die Anlagen 1 bis 3 zum WKGG liegen im RIS nur als PDF vor und wurden nicht gelesen.
+
