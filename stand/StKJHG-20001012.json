@@ -47,7 +47,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/StKJHG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LST40014828"
       ]
     },
     {
@@ -75,7 +79,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/StKJHG/Zustaendigkeit.lean"
       ]
     },
     {
@@ -89,6 +94,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/StKJHG/Adoption.lean",
         "AustrianLawLean/StKJHG/JungeErwachsene.lean"
       ]
     },
@@ -174,6 +180,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StKJHG/Adoption.lean",
         "AustrianLawLean/StKJHG/Auskunft.lean"
       ]
     },
@@ -202,7 +209,260 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StKJHG/Einrichtungen.lean",
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean",
         "AustrianLawLean/StKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40014792",
+      "hash": "sha256:fb604ef9c7b9c3654384200e9be2f1b8de92516e57f4bc369e6f7c0f50adaaa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40022781",
+      "hash": "sha256:29c14d978a17f3d48d57019d2e78373d6319060f21fa820bb5b42ccc12837653",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Einrichtungen.lean"
+      ],
+      "historisch": [
+        "LST40014793"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40014795",
+      "hash": "sha256:2ad9d1192c79a249f22844d6fe8f2103e9c015066a7d8f9e3d75b7432a606df7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40014818",
+      "hash": "sha256:939f34c8b9b35c8920a0958d11d93ef9f7c53827f01d7c7033bfe18cc7d72e17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40014810",
+      "hash": "sha256:4d4ba6d3e3c244b95c447a322d18e0373dbed3cd216b8e9b994b5122f1eb8b39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40022784",
+      "hash": "sha256:bf34562d660858d6df6e786d3c814fa39835b2e65f92dc1881c87b3f47d55c13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ],
+      "historisch": [
+        "LST40014811"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40014812",
+      "hash": "sha256:dcf61355c897c51e9c2e369f117370286c2817814940e05bd0670285e3c34fc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40014813",
+      "hash": "sha256:37ba89916b9ab7e7a7e04af24a5020624bd67ecc75f4af2caf80437f61881f03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40014814",
+      "hash": "sha256:053179e0b4cd6e42420cd48ae7d91940548194a94d4ad29afcba775131d45c81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40014815",
+      "hash": "sha256:85c42ac5aafe015b29fd1d2b7d78bbe62e1191692fdf99c86c1ea5edc675e065",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40014816",
+      "hash": "sha256:20862a4708554f8869f3d8a79cadef092f249d3a48ba77eac9f04f28ab318755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Erziehungshilfen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40014823",
+      "hash": "sha256:534082387d3159518b722e876094b4fe744bb79a78b06769a7272a75550aae81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40014824",
+      "hash": "sha256:2199e241a0ce8dc5a6474531e887809935c0e6ad83331119199d0f0bc1bdc867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40031267",
+      "hash": "sha256:5f0f1fb54d93209e9ad52e9028fa314ce0621846997009290e1cdfc82a1391b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LST40014829",
+        "LST40022295"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LST40014831",
+      "hash": "sha256:c3028fb46118016b2074dc686332e000eda17334bb8dc93ca83ce76c0fe3435a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40017790",
+      "hash": "sha256:cf26951bb8049e5cbe0cb1bd98e032fe1daa98cb24ccc5a0fcf1b74234a3d01a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Anwaltschaft.lean"
+      ],
+      "historisch": [
+        "LST40014825"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40014826",
+      "hash": "sha256:2050baac8cd3750c1fce18499e3b6708f049cdd3e54b745d35e246190040613a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Anwaltschaft.lean"
       ]
     }
   ],
@@ -221,6 +481,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StKJHG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Einrichtungen.lean"
       ]
     }
   ]

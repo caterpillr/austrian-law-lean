@@ -2311,6 +2311,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -4944,10 +4945,16 @@ import AustrianLawLean.StKAG.Betrieb
 import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
+import AustrianLawLean.StKJHG.Adoption
+import AustrianLawLean.StKJHG.Anwaltschaft
 import AustrianLawLean.StKJHG.Auskunft
+import AustrianLawLean.StKJHG.Einrichtungen
+import AustrianLawLean.StKJHG.Erziehungshilfen
 import AustrianLawLean.StKJHG.JungeErwachsene
+import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
+import AustrianLawLean.StKJHG.Zustaendigkeit
 import AustrianLawLean.StLSG.Hundekunde
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StLSG.Tatbestaende
