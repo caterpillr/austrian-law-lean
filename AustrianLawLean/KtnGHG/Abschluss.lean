@@ -35,6 +35,9 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 
 ## Lesarten
 
+* **Eine Woche Auflage (§ 54 Abs 3):** Sieben Kalendertage ab dem ersten Auflagetag, ohne Verschiebung auf einen Werktag (bloßer
+  Zeitablauf); am siebenten Tag selbst ist es `offen`. Gegenlesart: Endet die Woche an einem freien Tag, läuft sie bis zum
+  nächsten Werktag.
 * **30. April:** Ob § 33 AVG oder ein anderer Satz die Frist bei einem freien Tag verschiebt, sagt § 54 nicht; zwischen dem
   30. April und dem nächsten Werktag ist es `offen`.
 * **Zehn Jahre:** Der Jahrestag des Beschlusses selbst ist `offen`.

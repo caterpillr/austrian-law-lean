@@ -68,12 +68,12 @@ inductive Geschaeft where
   /-- Gründung, Auflösung, wesentliche Vertragsänderung oder Beitritt bei einer Gesellschaft. -/
   | gesellschaft (gruendungAufloesungBeitritt aenderungWesentlich : Bool)
 
-/-- § 104 Abs 1 bis 3: Bedarf das Geschäft am Tag `tag` der Genehmigung der Landesregierung? -/
-def genehmigungNoetig (g : Geschaeft) (tag : Datum) : Option Bool :=
-  seit ⟨2023, 1, 1⟩ tag (match g with
+/-- § 104 Abs 1 bis 3: Bedarf das Geschäft am Tag `stichtag` der Genehmigung der Landesregierung? -/
+def genehmigungNoetig (g : Geschaeft) (stichtag : Datum) : Option Bool :=
+  seit ⟨2023, 1, 1⟩ stichtag (match g with
     | .darlehen l f k => !(l || f || k)
     | .haftung => true
-    | .liegenschaft m e a => m && !a && Datum.le tag (e.plusJahre 20)
+    | .liegenschaft m e a => m && !a && Datum.le stichtag (e.plusJahre 20)
     | .gesellschaft gr ae => gr || ae)
 
 /-- Ein Förderdarlehen braucht keine Genehmigung. -/
@@ -81,7 +81,7 @@ theorem foerderdarlehen_frei (l k : Bool) : genehmigungNoetig (.darlehen l true 
   cases l <;> cases k <;> decide +kernel
 
 /-- Eine Haftung braucht immer die Genehmigung (seit 2023). -/
-theorem haftung_immer (tag : Datum) (h : Datum.le ⟨2023, 1, 1⟩ tag = true) : genehmigungNoetig .haftung tag = some true := by
+theorem haftung_immer (stichtag : Datum) (h : Datum.le ⟨2023, 1, 1⟩ stichtag = true) : genehmigungNoetig .haftung stichtag = some true := by
   simp [genehmigungNoetig, seit, h]
 
 example : genehmigungNoetig (.darlehen false false false) ⟨2027, 3, 1⟩ = some true ∧
@@ -119,8 +119,8 @@ structure Versagung where
 
 /-- § 104 Abs 4: Ist die Genehmigung zu versagen? Z 3 gilt nur für Haftungen, Z 4 nur für Liegenschaften, Z 5 nur für
 Gesellschaften. Die Aufgabengefährdung nach Z 2 zweiter Halbsatz ist eine jedenfalls unverhältnismäßige Belastung. -/
-def zuVersagen (g : Geschaeft) (befristet betragBestimmt : Bool) (v : Versagung) (tag : Datum) : Option Wertung :=
-  seit ⟨2023, 1, 1⟩ tag
+def zuVersagen (g : Geschaeft) (befristet betragBestimmt : Bool) (v : Versagung) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2023, 1, 1⟩ stichtag
     ((v.gesetzVerletzt.oder (v.belastungUnverhaeltnismaessig.oder v.aufgabenNichtGewaehrleistet)).oder
       (match g with
        | .haftung => (Wertung.ofBool (!haftungsVoraussetzungen befristet betragBestimmt)).oder
@@ -130,8 +130,8 @@ def zuVersagen (g : Geschaeft) (befristet betragBestimmt : Bool) (v : Versagung)
        | .darlehen .. => .nein))
 
 /-- Eine unbefristete Haftung ist zu versagen. -/
-theorem haftung_unbefristet_versagt (b : Bool) (v : Versagung) (tag : Datum) (h : Datum.le ⟨2023, 1, 1⟩ tag = true) :
-    zuVersagen .haftung false b v tag = some .ja := by
+theorem haftung_unbefristet_versagt (b : Bool) (v : Versagung) (stichtag : Datum) (h : Datum.le ⟨2023, 1, 1⟩ stichtag = true) :
+    zuVersagen .haftung false b v stichtag = some .ja := by
   simp only [zuVersagen, seit, h, ite_true, haftungsVoraussetzungen, Bool.false_and, Bool.not_false, Wertung.ofBool]
   cases v.gesetzVerletzt <;> cases v.belastungUnverhaeltnismaessig <;> cases v.aufgabenNichtGewaehrleistet <;>
     cases v.leistungsfaehigkeitGefaehrdet <;> cases v.obergrenzeUeberschritten <;> rfl
@@ -155,8 +155,8 @@ theorem ohne_genehmigung_unwirksam : wirksam true false = false ∧ wirksam true
 
 /-- § 104 Abs 7: Ist die Genehmigung eines investiven Einzelvorhabens zu versagen? Unverhältnismäßige Belastung oder schwerer
 wirtschaftlicher Nachteil oder nicht gewährleistete Bedeckung. -/
-def vorhabenZuVersagen (belastung nachteil bedeckungFehlt : Wertung) (tag : Datum) : Option Wertung :=
-  seit ⟨2023, 1, 1⟩ tag (belastung.oder (nachteil.oder bedeckungFehlt))
+def vorhabenZuVersagen (belastung nachteil bedeckungFehlt : Wertung) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2023, 1, 1⟩ stichtag (belastung.oder (nachteil.oder bedeckungFehlt))
 
 example : vorhabenZuVersagen .nein .nein .nein ⟨2027, 3, 1⟩ = some .nein ∧
     vorhabenZuVersagen .nein .nein .ja ⟨2027, 3, 1⟩ = some .ja ∧

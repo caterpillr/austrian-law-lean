@@ -70,8 +70,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KtnGHG.Voranschlag (Traeger)
 
 /-- Antwort nur ab dem 1. Jänner 2020 und nicht für Klagenfurt und Villach. -/
-def giltAm {α : Type} (t : Traeger) (tag : Datum) (x : α) : Option α :=
-  if t = .klagenfurtOderVillach ∨ Datum.lt tag ⟨2020, 1, 1⟩ then none else some x
+def giltAm {α : Type} (t : Traeger) (stichtag : Datum) (x : α) : Option α :=
+  if t = .klagenfurtOderVillach ∨ Datum.lt stichtag ⟨2020, 1, 1⟩ then none else some x
 
 /-- Wie eine Anschaffung einzuordnen ist. -/
 inductive Investitionsart where
@@ -86,13 +86,13 @@ def ueberEinzelgrenze (t : Traeger) (abschnitt92 kosten : Nat) : Bool :=
   decide (25000000 < kosten) || (t == .gemeinde && decide (abschnitt92 * 5 < kosten * 100))
 
 /-- Unter der Grenze der sonstigen Investition liegt `kosten` (Cent) nicht: 1000 Euro, vor dem 18. November 2023 400 Euro. -/
-def sonstigeUntergrenze (tag : Datum) : Nat := if Datum.lt tag ⟨2023, 11, 18⟩ then 40000 else 100000
+def sonstigeUntergrenze (stichtag : Datum) : Nat := if Datum.lt stichtag ⟨2023, 11, 18⟩ then 40000 else 100000
 
 /-- § 15 Abs 2 und 3: Einordnung einer Anschaffung. -/
-def einordnung (t : Traeger) (abschnitt92 kosten : Nat) (tag : Datum) : Option Investitionsart :=
-  giltAm t tag
+def einordnung (t : Traeger) (abschnitt92 kosten : Nat) (stichtag : Datum) : Option Investitionsart :=
+  giltAm t stichtag
     (if ueberEinzelgrenze t abschnitt92 kosten then .einzelvorhaben
-     else if sonstigeUntergrenze tag < kosten then .sonstige else .keine)
+     else if sonstigeUntergrenze stichtag < kosten then .sonstige else .keine)
 
 /-- Bei einer Gemeinde mit kleinen Abgaben reicht ein Cent über dem Zwanzigstel. -/
 theorem einzel_grenze_klein (a k : Nat) (h : a * 5 < k * 100) : ueberEinzelgrenze .gemeinde a k = true := by
@@ -118,9 +118,9 @@ example : einordnung .gemeinde 100000000 5000000 ⟨2027, 3, 1⟩ = some .sonsti
 /-- § 104 Abs 6 K-AGO: Bedarf das investive Einzelvorhaben der Genehmigung der Landesregierung? Bei Gemeinden über zehn Prozent
 der Abgaben oder über 1 000 000 Euro, bei Verbänden nur über 1 000 000 Euro. Vor dem 1. Jänner 2023 `none` (die damalige Fassung
 des § 104 ist nicht modelliert). -/
-def genehmigungspflichtig (t : Traeger) (abschnitt92 kosten : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ⟨2023, 1, 1⟩ then none
-  else giltAm t tag (ueberEinzelgrenze t abschnitt92 kosten &&
+def genehmigungspflichtig (t : Traeger) (abschnitt92 kosten : Nat) (stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  else giltAm t stichtag (ueberEinzelgrenze t abschnitt92 kosten &&
     (decide (100000000 < kosten) || (t == .gemeinde && decide (abschnitt92 * 10 < kosten * 100))))
 
 example : genehmigungspflichtig .gemeinde 100000000 10000000 ⟨2027, 3, 1⟩ = some false ∧
