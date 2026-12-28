@@ -27,7 +27,8 @@ nichts gefunden.
 ## Geltungsbeginn
 
 `sperreBesteht` und die übrigen Funktionen mit Stichtag geben an jedem Tag vor dem Beginn der modellierten Fassung `none`: § 59 vor dem 1. 3.
-1998, § 60 vor dem 1. 1. 2024, § 75a vor dem 1. 5. 2017. Frühere Fassungen sind nicht ausgewertet.
+1998, § 60 vor dem 1. 1. 2024, § 75a vor dem 1. 5. 2017. `zuVerordnen`, `verordnungGilt`, `zulassung`, `beseitigungAufzutragen` und
+`zuzuerkennen` haben keinen Stichtag und beschreiben nur die modellierte Fassung. Frühere Fassungen sind nicht ausgewertet.
 
 ## Spannungen
 
@@ -152,6 +153,8 @@ def verordnungGilt (wirksam : Datum) (rechtskraft : Option Datum) (s : Datum) : 
 
 /-- Woraus die Sperre folgt. -/
 structure Sperre where
+  /-- Die Straße (Abs 9: öffentliche Wege und Privatstraßen ohne Feststellung sind nicht erfasst). -/
+  strasse : Strasse
   /-- Beginn der Wirksamkeit einer Verordnung nach Abs 1, `none`: keine erlassen. -/
   verordnung : Option Datum
   /-- Der Grundstücksteil liegt in der künftigen Trasse einer Straße der Anlage 3 (Abs 1 Satz 2). -/
@@ -162,13 +165,17 @@ structure Sperre where
   bewilligungWirksam : Wertung
 
 /-- **§ 60 Abs 1 Satz 2, Abs 7 und 8**: Gelten am Tag `s` die Verbote des Abs 4? `none`: vor der modellierten Fassung.
-    Ab der Rechtskraft der Straßenbaubewilligung gelten Abs 4 bis 6 während deren Wirksamkeit sinngemäß (Abs 8).
+    Ab der Rechtskraft der Straßenbaubewilligung gelten Abs 4 bis 6 während deren Wirksamkeit sinngemäß (Abs 8). Die Sperre für eine
+    Trasse der Anlage 3 nennt kein Ende: Ist die Bewilligung nicht (mehr) wirksam, bleibt dort `offen`, ob die gesetzliche Sperre
+    weiter besteht. Auf öffentliche Wege und Privatstraßen ohne Feststellung sind Abs 1 bis 8 nicht anzuwenden (Abs 9).
     @key 20000250/p60/abs1/satz2
     @key 20000250/p60/abs8 -/
 def sperreBesteht (g : Sperre) (s : Datum) : Option Wertung :=
   if Datum.lt s giltAb then none
   else some <|
-    if (match g.rechtskraft with | some r => Datum.le r s | none => false) then g.bewilligungWirksam
+    if !erfasst g.strasse then nein
+    else if (match g.rechtskraft with | some r => Datum.le r s | none => false) then
+      (if g.anlage3Trasse then oder g.bewilligungWirksam offen else g.bewilligungWirksam)
     else if g.anlage3Trasse then ja
     else match g.verordnung with
       | some w => verordnungGilt w g.rechtskraft s
@@ -176,21 +183,25 @@ def sperreBesteht (g : Sperre) (s : Datum) : Option Wertung :=
 
 /-- **Für eine Trasse der Anlage 3 läuft keine Fünfjahresfrist**: Vor der Rechtskraft der Straßenbaubewilligung besteht die Sperre an
     jedem Tag der Fassung. -/
-theorem anlage3_ohne_frist (g : Sperre) (s : Datum) (h : g.anlage3Trasse = true) (hr : g.rechtskraft = none)
+theorem anlage3_ohne_frist (g : Sperre) (s : Datum) (he : erfasst g.strasse = true) (h : g.anlage3Trasse = true)
+    (hr : g.rechtskraft = none)
     (hs : Datum.lt s giltAb = false) : sperreBesteht g s = some ja := by
-  simp [sperreBesteht, h, hr, hs]
+  simp [sperreBesteht, he, h, hr, hs]
 
-example : sperreBesteht ⟨none, true, none, nein⟩ ⟨2040, 1, 1⟩ = some ja :=
-  anlage3_ohne_frist _ _ rfl rfl (by decide)
+example : sperreBesteht ⟨.landesstrasse, none, true, none, nein⟩ ⟨2040, 1, 1⟩ = some ja :=
+  anlage3_ohne_frist _ _ rfl rfl rfl (by decide)
 example : verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 2⟩ = nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 3⟩ = ja
     ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 2⟩ = ja ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = offen
     ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = nein
     ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2025, 12, 31⟩ = ja
     ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = nein := by decide
-example : sperreBesteht ⟨some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, ja⟩ ⟨2027, 1, 1⟩ = some ja
-    ∧ sperreBesteht ⟨some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, nein⟩ ⟨2027, 1, 1⟩ = some nein
-    ∧ sperreBesteht ⟨none, false, none, ja⟩ ⟨2027, 1, 1⟩ = some nein
-    ∧ sperreBesteht ⟨none, true, none, ja⟩ ⟨2023, 12, 31⟩ = none := by decide
+example : sperreBesteht ⟨.landesstrasse, some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, ja⟩ ⟨2027, 1, 1⟩ = some ja
+    ∧ sperreBesteht ⟨.landesstrasse, some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, nein⟩ ⟨2027, 1, 1⟩ = some nein
+    ∧ sperreBesteht ⟨.landesstrasse, none, true, some ⟨2025, 1, 1⟩, nein⟩ ⟨2027, 1, 1⟩ = some offen
+    ∧ sperreBesteht ⟨.landesstrasse, none, true, some ⟨2025, 1, 1⟩, ja⟩ ⟨2027, 1, 1⟩ = some ja
+    ∧ sperreBesteht ⟨.oeffentlicherWeg, none, true, none, ja⟩ ⟨2027, 1, 1⟩ = some nein
+    ∧ sperreBesteht ⟨.landesstrasse, none, false, none, ja⟩ ⟨2027, 1, 1⟩ = some nein
+    ∧ sperreBesteht ⟨.landesstrasse, none, true, none, ja⟩ ⟨2023, 12, 31⟩ = none := by decide
 
 /-! ## § 60 Abs 4 und 6: Verbot, Ausnahme und Beseitigung -/
 
@@ -206,7 +217,8 @@ inductive Vorhaben where
 /-- Die Tatsachen zu Abs 4. -/
 structure Bau where
   art : Vorhaben
-  /-- Mit der Ausführung wurde vor der Sperre in rechtlich zulässiger Weise begonnen (letzter Satz). -/
+  /-- Mit der Ausführung wurde vor der Sperre in rechtlich zulässiger Weise begonnen (letzter Satz; der Satz nennt die Sperre durch
+      Verordnung, für die Trassen der Anlage 3 und nach Abs 8 ist das eine **Analogie**). -/
   vorherBegonnen : Bool
   /-- lit a: Erschwert oder verteuert das Vorhaben den geplanten Bau erheblich bzw. wesentlich? -/
   erschwert : Wertung
@@ -280,7 +292,8 @@ inductive Zweck where
 /-- Ab diesem Tag gilt die modellierte Fassung des § 59. -/
 def giltAb59 : Datum := ⟨1998, 3, 1⟩
 
-/-- **§ 59 Abs 1**: Muss das Betreten nach § 59 geduldet werden? `betroffen`: das Grundstück ist von einem Bauvorhaben mit Ansuchen
+/-- **§ 59 Abs 1**: Muss das Betreten nach § 59 geduldet werden? Für die Art des Betretens gilt nach Abs 2 § 58 Abs 2 erster und
+    dritter Satz sinngemäß (Schonung, schriftliche Mitteilung); das rechnet die Funktion nicht. `betroffen`: das Grundstück ist von einem Bauvorhaben mit Ansuchen
     nach § 41 oder von einem Enteignungsantrag betroffen. `none`: § 59 ordnet für diesen Fall nichts an (andere Titel, etwa § 58,
     bleiben möglich) oder der Tag liegt vor der Fassung.
     @key 20000250/p59/abs1 -/
