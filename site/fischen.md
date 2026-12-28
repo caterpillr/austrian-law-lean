@@ -29,6 +29,9 @@ Für alle gilt:
 | Vorarlberg | Keine Landeskarte: Erlaubnis des Bewirtschafters. Länger als zwei Wochen nur mit Fischerausweis (Prüfung). | Unter 7 keine Erlaubnis. | Bis 2 Wochen ohne Ausweis; die Erlaubnis mitführen, ohne Foto auch einen Lichtbildausweis. | [§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045593/LVB40045593.html) · [Modell](AustrianLawLean/VbgFischG/Fischkarte.lean) |
 | Wien | Fischer- oder Gastkarte, dazu Lizenz. Wiener Fischereiprüfung oder gleichwertig. | Karte ab 14. 6 bis 13 mit Gestattung und unter Aufsicht Erwachsener, die fischen dürfen; ohne eigene Lizenz. | 30 Tage, nur für genannte Gewässer. | [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015034/LWI40015034.html), [§ 28a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016219/LWI40016219.html), [§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015036/LWI40015036.html), [§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015037/LWI40015037.html), [§ 55](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008688/LWI40008688.html) · [Modell](AustrianLawLean/WrFischG/Fischkarte.lean), [Modell 2](AustrianLawLean/WrFischG/Aufsicht.lean) |
 
+In Vorarlberg bekommen Kinder unter 16 einen Fischerausweis nur befristet: Er gilt bis zum Ende des Kalenderjahres, in dem sie 16
+werden ([§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045594/LVB40045594.html) · [Modell](AustrianLawLean/VbgFischG/Fischkarte.lean)).
+
 <!-- SVG:fischen-darf-ich|Entscheidungsbaum: Darf ich hier fischen? -->
 
 ## Fischen mit Behinderung ohne Karte
@@ -39,13 +42,10 @@ fischen. Andere Länder sind hier nicht erfasst.
 | Land | Voraussetzung | Gesetz |
 |---|---|---|
 | Kärnten | Eigener Erlaubnisschein, in Begleitung einer voll handlungsfähigen Person mit gültiger Karte und Erlaubnisschein. | [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011424/LKT40011424.html) · [Modell](AustrianLawLean/KtnFischG/Eignung.lean) |
-| Salzburg | In Begleitung einer entscheidungsfähigen, volljährigen Person, die dort fischen darf und Erlaubnisse vergeben kann (Fischereiausübungsberechtigter). | [§ 15](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023721/LSB40023721.html) · [Modell](AustrianLawLean/SbgFischG/Eignung.lean) |
+| Salzburg | In Begleitung einer entscheidungsfähigen, volljährigen Person mit gültiger Fischerkarte und Erlaubnis des Bewirtschafters. Den Nachweis der Behinderung mitnehmen, etwa ein ärztliches Attest. | [§ 15](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023721/LSB40023721.html) · [Modell](AustrianLawLean/SbgFischG/Eignung.lean) |
 | Tirol | Bei körperlicher oder psychischer Einschränkung: schriftliche Zustimmung des Fischereiausübungsberechtigten und Begleitung, die selbst rechtmäßig fischt. | [§ 28](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045334/LTI40045334.html) · [Modell](AustrianLawLean/TirFischG/Gastkarte.lean) |
 | Vorarlberg | Eine Erlaubnis für mehr als zwei Wochen ist auch ohne Fischerausweis möglich, aber nur zum Fischen in Begleitung einer fachlich geeigneten Person. Die Erlaubnis vermerkt das. | [§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045593/LVB40045593.html) · [Modell](AustrianLawLean/VbgFischG/Fischkarte.lean) |
 | Wien | Keine Fischerkarte nötig, wenn eine volljährige Person mit Fischerkarte und Lizenz beim Angeln assistiert, höchstens einer Person zur selben Zeit. Als Nachweis gilt zum Beispiel ein ärztliches Attest. | [§ 27a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012565/LWI40012565.html) · [Modell](AustrianLawLean/WrFischG/Lizenz.lean) |
-
-In Vorarlberg bekommen Kinder unter 16 einen Fischerausweis nur befristet: Er gilt bis zum Ende des Kalenderjahres, in dem sie 16
-werden ([§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045594/LVB40045594.html) · [Modell](AustrianLawLean/VbgFischG/Fischkarte.lean)).
 
 ## Über fremden Grund zum Wasser
 
@@ -53,7 +53,7 @@ Mit den folgenden Rechten dürfen Sie Grundstücke anderer betreten. Sie gelten 
 Länder ist diese Frage hier nicht erfasst.
 
 * **Vorarlberg:** Wenn das Wasser auf einem allgemein zugänglichen Weg gar nicht oder nur mit unzumutbar langem Umweg erreichbar ist,
-  dürfen Sie fremde Grundstücke und Anlagen im nötigen Ausmaß zu Fuß betreten, nicht befahren. Schonen Sie den Eigentümer. Ist das
+  dürfen Sie fremde Grundstücke und Anlagen im nötigen Ausmaß zu Fuß betreten, nicht befahren. Gehen Sie dabei so schonend wie möglich vor. Ist das
   Grundstück eingefriedet, verständigen Sie den Eigentümer vorher. Weigert sich der Eigentümer, entscheidet die Behörde
   ([§ 23](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40007525/LVB40007525.html) · [Modell](AustrianLawLean/VbgFischG/Erlaubnis.lean)).
 * **Wien:** Lizenznehmer und Fischereiausübungsberechtigte dürfen zum Fischen Ufer- und wasserführende Grundstücke im unumgänglich
@@ -62,17 +62,20 @@ Länder ist diese Frage hier nicht erfasst.
 
 ## Strafen
 
-Höchstbeträge der Geldstrafe. Für das Burgenland sind die Strafen hier nicht erfasst.
+Höchstbeträge der Geldstrafe. Für das Burgenland sind die Strafen hier nicht erfasst. Neben der Geldstrafe können Sie Gerät und
+Fang verlieren (Verfall). Wann das droht, regelt jedes Land anders. In der Steiermark zum Beispiel muss die Behörde den Verfall
+aussprechen, wenn jemand ohne Fischerkarte, Gastkarte oder Erlaubnisschein fischt
+([§ 26a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40016607/LST40016607.html) · [Modell](AustrianLawLean/StmkFischG/Fangregeln.lean)).
 
 | Land | Ohne nötige Karte oder Erlaubnis fischen | Papiere nicht dabei oder nicht vorgezeigt | Gesetz |
 |---|---|---|---|
 | Kärnten | 4 000 € | 2 000 € | [§ 63](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016982/LKT40016982.html) · [Modell](AustrianLawLean/KtnFischG/Eignung.lean) |
 | Niederösterreich | 7 000 € | 7 000 € | [§ 36](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40032637/LNO40032637.html) · [Modell](AustrianLawLean/NOeFischG/Fischereirecht.lean) |
-| Oberösterreich | 10 000 €; Gegenstände können verfallen | 2 200 € | [§ 48](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025096/LOO40025096.html) · [Modell](AustrianLawLean/OoeFischG/Schonzeit.lean) |
+| Oberösterreich | 10 000 € | 2 200 € | [§ 48](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025096/LOO40025096.html) · [Modell](AustrianLawLean/OoeFischG/Schonzeit.lean) |
 | Salzburg | 5 000 € | 5 000 € | [§ 51](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023740/LSB40023740.html) · [Modell](AustrianLawLean/SbgFischG/Eignung.lean) |
 | Steiermark | 2 200 € | hier nicht erfasst | [§ 26](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035346/LST40035346.html) · [Modell](AustrianLawLean/StmkFischG/Fischerkarte.lean) |
 | Tirol | 5 000 € | 2 000 € | [§ 62](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045368/LTI40045368.html) · [Modell](AustrianLawLean/TirFischG/Gastkarte.lean) |
-| Vorarlberg | 5 000 €; Gerät und Fang können verfallen | 1 000 € | [§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045598/LVB40045598.html) · [Modell](AustrianLawLean/VbgFischG/Aufsicht.lean) |
+| Vorarlberg | 5 000 € | 1 000 € | [§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045598/LVB40045598.html) · [Modell](AustrianLawLean/VbgFischG/Aufsicht.lean) |
 | Wien | 1 400 €, bei erschwerenden Umständen 2 100 € | 1 400 €, bei erschwerenden Umständen 2 100 € | [§ 64](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015044/LWI40015044.html) · [Modell](AustrianLawLean/WrFischG/Aufsicht.lean) |
 
 ## Schonzeiten

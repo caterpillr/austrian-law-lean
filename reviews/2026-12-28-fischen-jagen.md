@@ -39,3 +39,10 @@ Kein Modell vorhanden, daher auf der Seite nichts behauptet:
 * Fremde Grundstücke (Wege der Jagdausübenden über fremden Grund) stehen nicht auf der Seite; vergleichbare Modelle gibt es nicht für
   alle Länder.
 * Jagdkarte bei Behinderung und Jagd für Jugendliche über das Mindestalter hinaus sind nicht dargestellt.
+
+## Nachgelesen am Normtext
+
+Strafen (acht Länder), Behinderung (Kärnten, Salzburg, Tirol, Wien) und § 39 Wiener Fischereigesetz am Gesetzestext nachgelesen. Zwei Stellen berichtigt:
+
+* **Salzburg:** Die Begleitperson braucht eine gültige Fischerkarte und die Erlaubnis des Bewirtschafters (§ 2 Z 6). Sie muss keine Erlaubnisse vergeben können. Den Nachweis der Behinderung muss man mitführen (§ 15 Abs 3 Z 2).
+* **Verfall:** Die Tabelle nannte ihn nur bei Oberösterreich und Vorarlberg, es gibt ihn aber in allen neun Ländern, mit verschiedenen Voraussetzungen. Jetzt steht er als allgemeiner Hinweis über der Tabelle, mit der Steiermark als Beispiel (§ 26a).
