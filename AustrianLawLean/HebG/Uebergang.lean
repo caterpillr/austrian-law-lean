@@ -46,6 +46,9 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §‘ 56 und 61a bei Justiz, VwG
   Absätze des § 62a (Inkrafttreten; die Stichtage stehen bei den Funktionen der anderen Module).
 * Die Landesausführungsgesetze zu § 56.
 * @nicht-modelliert 10010804/p61/abs2: Beiträge bis zur Beitragsordnung.
+* @nicht-modelliert 10010804/p62a: Inkrafttreten der Novellen; modelliert ist nur Abs 6 Z 4 Satz 2.
+* § 56 Abs 1 Satz 1 (Praxen sind keine Krankenanstalten) und Abs 4 Satz 1 (regelmäßige Überprüfung durch den Amtsarzt) sind
+  nicht gerechnet.
 
 -/
 
@@ -186,8 +189,9 @@ example : ergaenzungsausbildungRechtzeitig ⟨2011, 1, 1⟩ = false := by decide
 /-! ## § 62a Abs 6 Z 4: Ausbildungen an Hebammenakademien -/
 
 /-- § 62a Abs 6 Z 4: Vor dem Ablauf des Tages der Kundmachung des BGBl. I Nr. 197/2013 (*Lesart*: 26. September 2013) begonnene
-Akademieausbildungen sind nach den bis dahin geltenden Bestimmungen fortzusetzen und abzuschließen.
-@key 10010804/p62a -/
+Akademieausbildungen sind nach den bis dahin geltenden Bestimmungen fortzusetzen und abzuschließen. Gilt nur für noch laufende
+Ausbildungen: Ein Abschluss ist keine Eingabe.
+@key 10010804/p62a/abs6/z4/satz2 -/
 def akademieAusbildungNachAltemRecht (beginn : Datum) : Bool := !Datum.lt ⟨2013, 9, 26⟩ beginn
 
 example : akademieAusbildungNachAltemRecht ⟨2013, 9, 26⟩ = true := by decide +kernel

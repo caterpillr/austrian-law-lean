@@ -43,7 +43,9 @@ theorem frage_ohne_berechtigung :
     **Antwort:** Nein. Die Pflicht steht seit 30. Oktober 2019 in § 6a, und Z 4 nennt § 6 und § 7 Abs 1, aber nicht § 6a
     (§ 54a Abs 1 Z 4 Hebammengesetz). Ob der Verstoß trotzdem über § 6 Abs 1 strafbar ist, ist offen. -/
 theorem frage_anzeige :
-    Strafen.genannt .neu (Strafen.anzeigeAnordnung ⟨2026, 12, 29⟩) = false := by
+    Strafen.genannt .neu (Strafen.anzeigeAnordnung ⟨2026, 12, 29⟩) = false ∧
+    Strafen.befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .offen := by
+  refine ⟨?_, by decide +kernel⟩
   rw [Strafen.anzeige_2019_nicht_mehr_genannt]; decide +kernel
 
 /-- **Frage:** Darf eine Hebammenpraxis sechs Betten haben?
@@ -53,7 +55,8 @@ theorem frage_betten : Uebergang.bettenzahlImRahmen ⟨2026, 12, 29⟩ 6 = some 
 
 /-- **Frage:** Bei Ihrer Praxis wurden Hygienemängel festgestellt, aber noch nicht zur Behebung mit Frist aufgetragen. Wird die
     Bewilligung schon zurückgenommen?
-    **Antwort:** Nein. Zurückzunehmen ist sie erst, wenn die aufgetragene Frist versäumt wurde (§ 56 Abs 4 Hebammengesetz). -/
+    **Antwort:** Nein. Zurückzunehmen ist sie erst, wenn die aufgetragene Frist versäumt wurde (§ 56 Abs 4 Hebammengesetz; eine Grundsatzbestimmung, die
+    die Landesgesetze ausführen). -/
 theorem frage_maengel : Uebergang.bewilligungZurueckzunehmen ⟨2026, 12, 29⟩ .ja false .nein = some .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.HebammenZugang

@@ -38,9 +38,11 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 ## Befunde
 
 * § 10 verlangt fünf Voraussetzungen zugleich; `ohne_eintragung_nicht_nach_p10` zeigt, dass ohne Eintragung in das
-  Hebammenregister keine Berechtigung nach § 10 besteht (§§ 17 und 21 bleiben davon unberührt).
+  Hebammenregister keine Berechtigung nach § 10 besteht (§§ 17 und 21 bleiben davon unberührt). *Annahme:* ‚eingetragen‘ heißt
+  ohne wirksamen Verzicht (§ 42d) und ohne Entziehung (§ 22).
   `eingetragen_nach_42a_berechtigt`: Liegen am Stichtag alle Voraussetzungen der Eintragung nach § 42a Abs 6 sicher vor und ist
-  die Person eingetragen, ist sie nach § 10 berechtigt.
+  die Person eingetragen, ist sie nach § 10 berechtigt (unter der Voraussetzung: kein Dienstverhältnis unter dem AuslBG; der
+  Satz folgt fast unmittelbar aus den Definitionen).
 * § 12 Abs 2a ist eine Aufzählung von sechs Bedingungen, die alle erfüllt sein müssen; eine feststehende Gegenbedingung (etwa
   eine automatische Anerkennung) schließt den partiellen Zugang aus (`automatische_anerkennung_schliesst_teilzugang_aus`).
 * § 1 Abs 2 gewährt die Führung der Ausbildungsbezeichnung nur Staatsangehörigen des EWR und der Schweiz. Für andere sagt
@@ -49,6 +51,7 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 ## Nicht modelliert
 
 * Die Verordnungen nach § 11 Abs 3 und § 12 Abs 3 (Katalog der Nachweise und Kompetenzen).
+* § 16 Abs 1: das Lichtbild auf dem Ausweis; `ausweisVollstaendig` prüft nur die Angaben des Abs 2.
 * § 2 Abs 1 und 2 (Tätigkeitsbereich: Aufzählung), Abs 3 (Unberührtheit anderer Gesetze).
 * § 11 Abs 3 und 4 (Verordnung, Aufgaben der AQ Austria).
 * § 12 Abs 1 und 2 (Anerkennung nach der Richtlinie 2005/36/EG, Anhang V), Abs 5 (Unterlagen; das Höchstalter der Nachweise
@@ -96,7 +99,8 @@ structure Berufsvoraussetzungen where
   qualifiziert : Wertung := .offen
   /-- § 10 Z 4: notwendige Sprachkenntnisse. -/
   sprachkundig : Wertung := .offen
-  /-- § 10 Z 5: in das Hebammenregister eingetragen. -/
+  /-- § 10 Z 5: in das Hebammenregister eingetragen. *Annahme:* ohne wirksamen Verzicht (§ 42d) und ohne Entziehung der
+  Berechtigung (§ 22). -/
   eingetragen : Bool
 
 /-- § 10: die Berechtigung aus den fünf Voraussetzungen. Andere Wege bildet die Funktion nicht ab: § 17 Abs 1 (Fortbildung mit
@@ -149,7 +153,7 @@ example : berechtigtNachP10 ⟨2026, 12, 29⟩ { musterVoraussetzungen with eing
 
 /-- § 10 und § 42a Abs 6: Wer nach den Voraussetzungen der Eintragung (`HebG.Gremium.eintragung`, kein Dienstverhältnis unter dem
 AuslBG) sicher einzutragen war und eingetragen ist, ist berechtigtNachP10. Die Eintragung prüft Eignung und Vertrauenswürdigkeit
-zusammen. -/
+zusammen. Ausgewiesen: folgt fast unmittelbar aus den Definitionen. -/
 theorem eingetragen_nach_42a_berechtigt (s : Datum) (v : Berufsvoraussetzungen) (a : Wertung)
     (hs : Datum.lt s ⟨2022, 5, 25⟩ = false) (hs' : Datum.lt s ⟨2018, 7, 1⟩ = false)
     (he : Gremium.eintragung s v.handlungsfaehig (Wertung.und v.gesundheitlichGeeignet v.vertrauenswuerdig) v.qualifiziert
@@ -308,6 +312,12 @@ example : empfangRechtzeitigBestaetigt ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some 
 example : empfangRechtzeitigBestaetigt ⟨2026, 4, 2⟩ ⟨2026, 5, 4⟩ = some .offen := by decide +kernel
 example : empfangRechtzeitigBestaetigt ⟨2026, 4, 2⟩ ⟨2026, 5, 5⟩ = some .nein := by decide +kernel
 example : empfangRechtzeitigBestaetigt ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ = none := by decide +kernel
+/-! Monatsende: Ab 31. Jänner 2028 ist der 29. Februar der letzte Tag; ab 31. Jänner 2026 der Samstag, 28. Februar, offen bis
+Montag, 2. März. -/
+example : empfangRechtzeitigBestaetigt ⟨2028, 1, 31⟩ ⟨2028, 2, 29⟩ = some .ja := by decide +kernel
+example : empfangRechtzeitigBestaetigt ⟨2028, 1, 31⟩ ⟨2028, 3, 1⟩ = some .nein := by decide +kernel
+example : empfangRechtzeitigBestaetigt ⟨2026, 1, 31⟩ ⟨2026, 3, 2⟩ = some .offen := by decide +kernel
+example : empfangRechtzeitigBestaetigt ⟨2026, 1, 31⟩ ⟨2026, 3, 3⟩ = some .nein := by decide +kernel
 
 /-! ## § 13: Qualifikationsnachweise von außerhalb des EWR -/
 

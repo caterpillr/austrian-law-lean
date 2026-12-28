@@ -23,7 +23,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 Die Funktionen rechnen ab dem 4. Juli 2008 (Tag laut RIS); davor `none`. Maßgeblich ist der Tag der Tat. Die Fassung bis zum
 24. Mai 2022 nennt in Z 4 nicht § 12 Abs 2b Z 2 und enthält die Subsidiarität gegenüber gerichtlich strafbaren Handlungen
-selbst; ab dem 25. Mai 2022 folgt sie aus § 22 Abs 1 VStG.
+selbst; ab dem 25. Mai 2022 folgt sie aus § 22 Abs 1 VStG. Eine Pflicht, die es am Tag der Tat noch nicht gab (§ 6a vor dem
+30. Oktober 2019, § 9a vor dem 25. Oktober 2013, § 12 Abs 2b Z 2 vor dem 25. Mai 2022), ergibt ‚nicht erfasst‘.
+
+*Annahme:* Bei § 1 Abs 2 VStG (`NOR40147705`: Die Strafe richtet sich nach dem Recht zur Zeit der Tat, außer das Recht zur Zeit
+der Entscheidung wäre in seiner Gesamtauswirkung günstiger) gibt es keinen Tag der Entscheidung; der Günstigkeitsvergleich ist
+nicht gerechnet.
 
 ## Rechtsprechung
 
@@ -45,6 +50,8 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §54a‘ bei Justiz, VwGH und LV
 ## Nicht modelliert
 
 * Verschulden (§ 5 VStG), Verjährung (§ 31 VStG, siehe `VStG.Verjaehrung`), Strafbemessung (§ 19 VStG), Verfall.
+* § 1 Abs 2 VStG (günstigeres Recht zur Zeit der Entscheidung): Etwa bei einer unterlassenen Anzeige vom 29. Oktober 2019, über
+  die heute entschieden wird, kann das spätere Recht günstiger sein.
 * § 54a Abs 3 (die Geldstrafen fließen dem Österreichischen Hebammengremium zu), § 54 (außer Kraft).
 * Die Verordnungen nach dem HebG, deren Verletzung Z 5 erfasst.
 * @nicht-modelliert 10010804/p54a/abs3: Verwendung der Geldstrafen.
@@ -101,6 +108,14 @@ inductive Anordnung where
   | p42cAbs1
   | p51
   deriving DecidableEq
+
+/-- Gab es die Pflicht am Tag `tag` schon? § 6a seit 30. Oktober 2019, § 9a seit 25. Oktober 2013 (§ 62a Abs 6 Z 3),
+§ 12 Abs 2b Z 2 seit 25. Mai 2022 (§ 62a Abs 13). Die übrigen nennt schon Z 4 in der Fassung ab 2008 bzw. § 3. -/
+def besteht (tag : Datum) : Anordnung → Bool
+  | .p6aAnzeige => !Datum.lt tag ⟨2019, 10, 30⟩
+  | .p9aAufklaerung => !Datum.lt tag ⟨2013, 10, 25⟩
+  | .p12Abs2bZ2 => !Datum.lt tag ⟨2022, 5, 25⟩
+  | _ => true
 
 /-- § 54a Abs 1 Z 4: Nennt die Fassung die Bestimmung?
 @key 10010804/p54a/abs1/z4 -/
@@ -160,6 +175,12 @@ def erfuellt (f : Fassung) : Tatbestand → Wertung
     if genannt f a then z else if a = .p3Beiziehung then .nein else Wertung.und z .offen
   | .verordnung z => z
 
+/-- Wie `erfuellt`, aber eine Pflicht, die es am Tag der Tat noch nicht gab, kann nicht verletzt werden. -/
+def erfuelltAm (tag : Datum) (f : Fassung) (t : Tatbestand) : Wertung :=
+  match t with
+  | .zuwiderhandeln a _ => if besteht tag a then erfuellt f t else .nein
+  | _ => erfuellt f t
+
 /-- Ergebnis für § 54a. -/
 inductive Befund where
   /-- Verwaltungsübertretung, Geldstrafe bis zum genannten Betrag in Euro -/
@@ -172,11 +193,12 @@ inductive Befund where
   deriving DecidableEq
 
 /-- § 54a Abs 1 (mit § 22 Abs 1 VStG bzw. dem Vorbehalt der alten Fassung): Befund für die Tat am Tag `stichtag`. Feststehend nicht
-erfüllte Tatbestände schlagen offene Fragen zur gerichtlichen Strafbarkeit.
+erfüllte Tatbestände schlagen offene Fragen zur gerichtlichen Strafbarkeit. Maßgeblich ist das Recht am Tag der Tat; ein günstigeres
+späteres Recht (§ 1 Abs 2 VStG) ist nicht gerechnet.
 @key 10010804/p54a/abs1/satz1 -/
 def befund (stichtag : Datum) (t : Tatbestand) (gerichtlichStrafbar : Wertung) : Option Befund :=
   (fassung stichtag).map fun f =>
-    match erfuellt f t with
+    match erfuelltAm stichtag f t with
     | .nein => .nichtErfasst
     | e => match gerichtlichStrafbar, e with
       | .ja, _ => .gerichtlich
@@ -191,18 +213,19 @@ theorem nicht_genannt_nie_uebertretung (tag : Datum) (a : Anordnung) (z g : Wert
   cases hf : fassung tag with
   | none => simp
   | some f =>
-    simp [erfuellt, h f hf]
-    cases a <;> cases z <;> cases g <;> simp [Wertung.und]
+    simp [erfuelltAm, erfuellt, h f hf]
+    cases besteht tag a <;> cases a <;> cases z <;> cases g <;> simp [Wertung.und]
 
-/-- Für eine nach dem HebG berechtigte Person ist Z 1 und 2 nie erfüllt. -/
+/-- Ist die ausübende bzw. herangezogene Person nach dem HebG berechtigt, sind Z 1 und 2 nicht erfüllt. (Wer selbst berechtigt ist
+und eine nicht berechtigte Person heranzieht, fällt unter Z 2: Die Eingaben betreffen die ausübende Person.) -/
 theorem berechtigt_nicht_erfasst (tag : Datum) (f : Fassung) (t a g : Wertung)
     (hf : fassung tag = some f) : befund tag (.ohneBerechtigung t .ja a) g = some .nichtErfasst := by
-  cases t <;> cases a <;> simp [befund, hf, erfuellt, Wertung.und, Wertung.nicht]
+  cases t <;> cases a <;> simp [befund, hf, erfuelltAm, erfuellt, Wertung.und, Wertung.nicht]
 
 /-- Ist das Verhalten gerichtlich strafbar und eine Ziffer nicht sicher unerfüllt, ist es keine Verwaltungsübertretung. -/
 theorem gerichtlich_geht_vor (tag : Datum) (f : Fassung) (t : Tatbestand) (hf : fassung tag = some f)
-    (he : erfuellt f t ≠ .nein) : befund tag t .ja = some .gerichtlich := by
-  cases h : erfuellt f t <;> simp [befund, hf, h] at he ⊢
+    (he : erfuelltAm tag f t ≠ .nein) : befund tag t .ja = some .gerichtlich := by
+  cases h : erfuelltAm tag f t <;> simp [befund, hf, h] at he ⊢
 
 /-- § 54a Abs 1: Ein Befund mit Strafe nennt immer den Höchstbetrag von 3 600 Euro. -/
 theorem uebertretung_nur_bis_3600 (tag : Datum) (t : Tatbestand) (g : Wertung) (n : Nat)
@@ -212,7 +235,7 @@ theorem uebertretung_nur_bis_3600 (tag : Datum) (t : Tatbestand) (g : Wertung) (
   | none => rw [hf] at h; simp at h
   | some f =>
     rw [hf] at h
-    cases he : erfuellt f t <;> cases g <;> simp [he, hoechststrafeHebG] at h <;> exact h.symm
+    cases he : erfuelltAm tag f t <;> cases g <;> simp [he, hoechststrafeHebG] at h <;> exact h.symm
 
 example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .offen := by decide +kernel
 example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .nein) .nein = some .nichtErfasst := by decide +kernel
@@ -228,7 +251,10 @@ example : befund ⟨2026, 12, 29⟩ (.bezeichnung .ja) .ja = some .gerichtlich :
   gerichtlich_geht_vor _ .neu _ (by decide +kernel) (by decide)
 example : befund ⟨2026, 12, 29⟩ (.verordnung .ja) .offen = some .offen := by decide +kernel
 example : befund ⟨2026, 12, 29⟩ (.verordnung .nein) .offen = some .nichtErfasst := by decide +kernel
-example : befund ⟨2022, 5, 24⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some .offen := by decide +kernel
+example : befund ⟨2022, 5, 24⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2019, 10, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2013, 10, 24⟩ (.zuwiderhandeln .p9aAufklaerung .ja) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2013, 10, 25⟩ (.zuwiderhandeln .p9aAufklaerung .ja) .nein = some .offen := by decide +kernel
 example : befund ⟨2022, 5, 25⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some (.uebertretung 3600) := by decide +kernel
 example : befund ⟨2008, 7, 3⟩ (.verordnung .ja) .nein = none := by decide +kernel
 example : ∀ n, befund ⟨2026, 12, 29⟩ (.verordnung .ja) .nein = some (.uebertretung n) → n = 3600 :=
