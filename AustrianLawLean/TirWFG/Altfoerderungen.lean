@@ -20,7 +20,14 @@ Zitate (wörtlich, Auszüge in „…“):
 ## Geltungsbeginn
 
 Die Funktionen nehmen den Tag der Beurteilung und antworten vor dem 1. Oktober 2017 (Fassung `LTI40040209`) mit `none`. Das Gesetz selbst
-ist am 1. Oktober 1991 in Kraft getreten (`inkrafttreten`); auf diesen Tag stellt Abs 3 ab.
+ist am 1. Oktober 1991 in Kraft getreten (`inkrafttreten`); auf diesen Tag stellt Abs 3 ab. Die Fassung vom 30. September 2017 weicht nur in einer zitierten Fundstelle ab.
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eigenmittelersatzdarlehen‘ und ‚Eigenmittelersatzdarlehen Tirol‘ (drei
+Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
+Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
+Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
 
 ## Lesarten
 

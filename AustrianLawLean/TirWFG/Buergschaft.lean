@@ -26,6 +26,15 @@ Zitate (wörtlich, Auszüge in „…“):
 § 12 antwortet ab dem 1. Juli 2012, § 22 ab dem 21. Dezember 2012, davor `none`. § 45 Abs 9 wendet § 12 Abs 3 und § 22 Abs 3 und 4 auch auf
 frühere Förderungen an (`TirWFG.Altfoerderungen`).
 
+Die frühere Fassung des § 12 (30. Juni 2012) sprach von Darlehen statt Kredit, sonst gleich.
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eigenmittelersatzdarlehen‘ und ‚Eigenmittelersatzdarlehen Tirol‘ (drei
+Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
+Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
+Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
+
 ## Lesarten
 
 * **„nicht länger als drei Jahre … zurückliegen“:** Ein vor genau drei Jahren fälliger Rückstand ist noch gedeckt (§ 902 Abs 2 ABGB analog).
