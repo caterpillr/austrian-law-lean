@@ -45,6 +45,7 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.FSG.Meldungen
+import AustrianLawLean.FSGPV.Pruefungsgebuehr15
 import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.AZG.Zeitguthaben19e
@@ -179,7 +180,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -218,6 +219,7 @@ inductive Zeile
   | zweitePhaseMotorrad
   | stufenAnordnung
   | theoriepruefung
+  | pruefungsabsage
   | vorlaeufigerFuehrerschein
   | verlustBestaetigung
   | feststellungsbescheid
@@ -396,6 +398,7 @@ def dauer : Zeile → Dauer
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
   | .theoriepruefung => .monate 18
+  | .pruefungsabsage => .tage 1
   | .vorlaeufigerFuehrerschein => .wochen 4
   | .verlustBestaetigung => .wochen 8
   | .feststellungsbescheid => .wochen 2
@@ -560,6 +563,7 @@ inductive Beginn
   | stichtag
   /-- Rückwärts vom Wahltag gerechnet. -/
   | rueckwaertsWahltag
+  | rueckwaertsPruefungstag
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -614,6 +618,7 @@ def beginn : Zeile → Beginn
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
   | .theoriepruefung => .bestandeneTheorie
+  | .pruefungsabsage => .rueckwaertsPruefungstag
   | .vorlaeufigerFuehrerschein => .aushaendigung
   | .verlustBestaetigung => .abhandenkommen
   | .feststellungsbescheid => .praktischePruefung
@@ -702,7 +707,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .buagUeberbrueckung => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .buagUeberbrueckung | .pruefungsabsage => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -712,6 +717,13 @@ theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Da
     FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e ∧
     FSG.Mehrphasen4a.anordnungsFristEnde a = (dauer .stufenAnordnung).ab a := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Absage der praktischen Fahrprüfung: ein Tag vorher um zwölf Uhr ist rechtzeitig, eine Minute später nicht (Beispiel: Prüfung am 10. Dezember 2026). -/
+theorem wirkt_pruefungsabsage :
+    FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 720 true = .ja ∧
+    FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 721 true = .nein ∧
+    frei .pruefungsabsage = .offen := by
+  decide +kernel
 
 /-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle
     (Theorieprüfung ab dem 1. Oktober 2006). -/
