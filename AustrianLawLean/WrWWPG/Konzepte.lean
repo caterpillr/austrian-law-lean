@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.WrWWPG.Strafen
 
 /-!
-# Wiener Wohn- und Pflegeheimgesetz (WWPG): Betriebsbeschreibung, Heimordnung, Konzepte (§§ 7, 8, 9 Abs 2 bis 4, 11 Abs 2 und 3, 13 Abs 2 bis 4, 18 WWPG)
+# Wiener Wohn- und Pflegeheimgesetz (WWPG): Betriebsbeschreibung, Heimordnung, Konzepte (§§ 7, 8, 9 Abs 2 bis 4, 11 Abs 2 und 3, 13 Abs 2 bis 4 WWPG)
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz (CC BY 4.0),
 Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: §§ 7, 8, 9, 11, 13 `LWI40005160`, `LWI40005161`,
@@ -112,7 +112,8 @@ theorem liste_nur_wenn_taetig :
     fehlend .medizinischesKonzept false [1, 2, 3, 5] = [] ∧ fehlend .medizinischesKonzept true [1, 2, 3, 5] = [4] ∧
       fehlend .therapeutischesKonzept false [1, 2, 3] = [] ∧ fehlend .therapeutischesKonzept true [1, 2, 3] = [4] := by decide
 
-/-- **Die Heimordnung mit allen sechs Ziffern** ist vollständig; ohne Aufnahme und Beendigung (Z 1) fehlt genau diese. -/
+/-- **Die Heimordnung mit allen sechs Ziffern** ist vollständig; ohne Aufnahme und Beendigung (Z 1) fehlt genau diese
+    (ausgewiesen: rechnet nur die Liste nach). -/
 theorem heimordnung_ohne_fehlende :
     fehlend .heimordnung false [1, 2, 3, 4, 5, 6] = [] ∧ fehlend .heimordnung false [2, 3, 4, 5, 6] = [1] := by decide
 
@@ -139,7 +140,7 @@ def allgemeinheitEinsicht : Schrift → Bool
   | .betriebsbeschreibung | .heimordnung => true
   | _ => false
 
-/-- **Nur zwei Schriften gehören auf die Homepage**, und auch nur, wenn es eine gibt. -/
+/-- **Nur zwei Schriften gehören auf die Homepage**, und auch nur, wenn es eine gibt (ausgewiesen: entfaltet nur die Definition). -/
 theorem homepage_nur_zwei (s : Schrift) (h : Bool) :
     homepagePflicht s h = true ↔ h = true ∧ (s = .betriebsbeschreibung ∨ s = .heimordnung) := by
   cases s <;> cases h <;> simp [homepagePflicht]

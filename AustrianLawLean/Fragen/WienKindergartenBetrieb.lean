@@ -18,7 +18,7 @@ open WrKGG.Bewilligung in
 /-- **Frage:** Ein Träger hat in Wien einen Kindergarten eröffnet, ohne eine Bewilligung zu haben. Darf er weiterbetreiben, bis er den Antrag nachgereicht hat?
     **Antwort:** Nein: Kindergärten dürfen nach § 5 Abs 1 WKGG nur mit Bewilligung betrieben werden, und ohne sie hat die Behörde nach Abs 4 die Schließung zu verfügen. Annahme: Es gibt auch keine Bewilligung aus der Zeit des früheren Kindertagesheimgesetzes (§ 16 Abs 2). -/
 theorem frage_ohne_bewilligung :
-    betriebslage false false = .schliessung ∧ betriebslage false true = .zulaessig := by
+    betriebslage false false = .schliessung ∧ betriebslage false true = .keineSchliessungNachAbs4 := by
   decide
 
 open WrKGG.Bewilligung in
@@ -54,7 +54,7 @@ theorem frage_elternabend_jahr :
 
 open WrKGG.Verordnung in
 /-- **Frage:** In einer Wiener Familiengruppe für Kinder bis zum Schuleintritt sind drei Kinder unter drei Jahren. Dürfen 22 Kinder gleichzeitig betreut werden?
-    **Antwort:** Nein: Bei mehr als zwei Kindern unter drei Jahren sind es nach § 2 Abs 2 Z 4 WKGVO höchstens 20; 22 nur, wenn nicht mehr als zwei unter drei sind. -/
+    **Antwort:** Nein: Bei mehr als zwei Kindern unter drei Jahren sind es nach § 2 Abs 2 Z 4 WKGVO höchstens 20; 22 nur, wenn nicht mehr als zwei unter drei sind. Annahme: keine vorübergehende Ausnahme nach § 11 Abs 3 WKGG und kein Projekt nach § 3 Abs 1b. -/
 theorem frage_familiengruppe :
     eingehalten ⟨2027, 1, 1⟩ (.regel .familieBisSchulpflicht) 22 3 = some false ∧
     eingehalten ⟨2027, 1, 1⟩ (.regel .familieBisSchulpflicht) 22 2 = some true := by
@@ -75,7 +75,7 @@ theorem frage_flaeche :
   decide
 
 open WrKGG.Raeume in
-/-- **Frage:** Wir haben eine Küchenzelle mit einer 2 m hohen Abtrennung. Dürfen wir darin das Mittagessen kochen?
+/-- **Frage:** Wir haben eine Küchenzelle mit einer fest montierten, geschlossenen, 2 m hohen Abtrennung. Dürfen wir darin das Mittagessen kochen?
     **Antwort:** Nein: Die Küchenzelle genügt als Küche (§ 4 Abs 6 Z 1 WKGVO), das Kochen von Speisen ist darin aber nach § 8 Abs 5 nicht gestattet. -/
 theorem frage_kuechenzelle :
     kuecheReicht (.zelle 200) = true ∧ kochenGestattet (.zelle 200) = false := by

@@ -24,7 +24,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Annahmen (Lesarten):
 (1) Die Jahresfrist der Überprüfung (§ 28 Abs 2) rechnet das Modell vom Tag der letzten Überprüfung mit `Datum.plusJahre`. Ob
     sich ihr Ende an einem freien Tag verschiebt, sagt das Gesetz nicht: Am Jahrestag selbst ist sie noch gewahrt, danach nicht.
-    Fällt der Jahrestag auf einen freien Tag, ist der nächste Werktag offen (`ueberpruefungUeberfaellig`).
+    Ob auch eine Prüfung nach Beschwerde die Jahresfrist neu beginnen lässt, sagt der Text nicht; das Modell nimmt jede
+    Überprüfung. Fällt der Jahrestag auf einen freien Tag, ist der nächste Werktag offen (`ueberpruefungUeberfaellig`).
 (2) ‚Kann … untersagen‘ (§ 22 Abs 5) und ‚können … zugelassen werden‘ (§ 24 Abs 1) sind Ermessen: Liegen die Voraussetzungen vor,
     ist das Ergebnis `offen`; fehlt eine, `nein`. Die Pflichten des § 28 Abs 6 und des § 24 Abs 3 sind „hat“ und „ist“.
 (3) § 22 Abs 5 nennt Aufnahme, Erweiterung und „sonstige wesentliche Änderung“, nicht die wesentliche Einschränkung, nicht die
@@ -53,7 +54,8 @@ Nicht abgefragt: die Suche nach dem Gesetzestitel bei LVwG und VfGH.
 
 ## Nicht modelliert
 
-Die Zulassung unter Aufträgen (§ 22 Abs 8, Ermessen), die Zustellungen an den Sozialhilfeträger (§ 22 Abs 10, § 23 Abs 4,
+Der Mängelauftrag selbst mit seiner Frist (§ 28 Abs 4), die Überprüfungsbefugnisse (§ 28 Abs 3), § 24 Abs 6, die
+Zulassung unter Aufträgen (§ 22 Abs 8, Ermessen), die Zustellungen an den Sozialhilfeträger (§ 22 Abs 10, § 23 Abs 4,
 § 24 Abs 5, § 28 Abs 9 und 10), die Beschwerden an das Verwaltungsgericht Wien, die Unterlagen bei Erweiterung und Änderung (§ 22 Abs 3), die
 Auflagen nach § 28 Abs 5 und die
 Geschäftsordnung (§ 29 Abs 5 und 6). Von § 32 ist nur Abs 9 gerechnet: Die Fristen der Abs 1 bis 7 für die beim
@@ -135,8 +137,13 @@ theorem untersagen_bei_nicht_behebbar (b : Befundlage) (hm : b.maengel = true) (
   cases br <;> cases t <;> cases g <;> simp_all [zuUntersagen, Wertung.und, Wertung.oder, Wertung.nicht, ofBool]
 
 /-- **Leichte Mängel allein** und ohne unmittelbare Gefahr führen nicht zur Untersagung. -/
-theorem leichte_maengel_kein_verbot :
-    zuUntersagen musterLeichteMaengel = .nein := by decide
+theorem leichte_maengel_kein_verbot (b : Befundlage) (hs : b.schwerwiegend = .nein) (hg : b.unmittelbareGefahr = .nein) :
+    zuUntersagen b = .nein := by
+  obtain ⟨m, s, bh, br, t, g⟩ := b
+  subst hs hg
+  cases m <;> cases bh <;> cases br <;> cases t <;> decide
+
+example : zuUntersagen musterLeichteMaengel = .nein := by decide
 
 example : zuUntersagen { musterLeichteMaengel with schwerwiegend := .ja } = .nein ∧
     zuUntersagen { musterLeichteMaengel with schwerwiegend := .ja, trotzAuftragNichtBehoben := true } = .ja ∧
@@ -145,28 +152,31 @@ example : zuUntersagen { musterLeichteMaengel with schwerwiegend := .ja } = .nei
     zuUntersagen { musterLeichteMaengel with schwerwiegend := .offen, behebbar := .nein } = .offen := by decide
 
 /-- § 28 Abs 7: Ein Untersagungsbescheid ist aufzuheben, wenn auf Grund neuerlicher Überprüfung oder vorgelegter Unterlagen
-    feststeht, dass der Grund weggefallen ist. -/
-def aufzuheben (neuUeberprueft unterlagenVorgelegt grundWeggefallen : Bool) : Bool :=
-  (neuUeberprueft || unterlagenVorgelegt) && grundWeggefallen
+    feststeht, dass der Grund weggefallen ist. `behebungsunterlagenVorgelegt`: vorgelegte Unterlagen, aus denen die
+    Mängelbehebung hervorgeht. -/
+def aufzuheben (neuUeberprueft behebungsunterlagenVorgelegt grundWeggefallen : Bool) : Bool :=
+  (neuUeberprueft || behebungsunterlagenVorgelegt) && grundWeggefallen
 
 example : aufzuheben true false true = true ∧ aufzuheben false true true = true ∧ aufzuheben false false true = false ∧
     aufzuheben true true false = false := by decide
 
 /-! ## Unterlagen der Anzeige (§ 22 Abs 2 und 5) -/
 
-/-- § 22 Abs 2: die Ziffern der Unterlagen bei der Aufnahme. Z 2 (Verlässlichkeit) nur, wenn es sich um natürliche Personen
-    handelt. -/
-def unterlagenAufnahme (natuerlichePersonen : Bool) : List Nat :=
-  if natuerlichePersonen then [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] else [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+/-- § 22 Abs 2: die Ziffern der Unterlagen bei der Aufnahme. Z 2 (Verlässlichkeit) nur für natürliche Personen: den Heimträger, wenn
+    er eine ist, und die für ihn handelnden natürlichen Personen (auch bei einer juristischen Person). -/
+def unterlagenAufnahme (traegerNatuerlich handelndeNatuerlich : Bool) : List Nat :=
+  if traegerNatuerlich || handelndeNatuerlich then [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  else [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 /-- Die fehlenden Ziffern bei der Aufnahme. -/
-def fehlendeUnterlagen (natuerlichePersonen : Bool) (vorgelegt : List Nat) : List Nat :=
-  (unterlagenAufnahme natuerlichePersonen).filter (fun z => !vorgelegt.contains z)
+def fehlendeUnterlagen (traegerNatuerlich handelndeNatuerlich : Bool) (vorgelegt : List Nat) : List Nat :=
+  (unterlagenAufnahme traegerNatuerlich handelndeNatuerlich).filter (fun z => !vorgelegt.contains z)
 
-/-- **Verlässlichkeitsnachweis nur bei natürlichen Personen.** -/
+/-- **Verlässlichkeitsnachweis auch bei der Gesellschaft mit handelnder Person.** -/
 theorem verlaesslichkeit_nur_natuerliche :
-    fehlendeUnterlagen false [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = [] ∧
-      fehlendeUnterlagen true [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = [2] := by decide
+    fehlendeUnterlagen false false [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = [] ∧
+      fehlendeUnterlagen false true [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = [2] ∧
+      fehlendeUnterlagen true false [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = [2] := by decide
 
 /-- § 22 Abs 5: Kann der Magistrat die angezeigte Maßnahme wegen fehlender Unterlagen untersagen? Nur Aufnahme, Erweiterung und
     sonstige wesentliche Änderung (Annahme 3), nach fruchtlosem Ablauf einer angemessenen Frist; dann Ermessen (`offen`). -/
@@ -175,7 +185,7 @@ def untersagungWegenUnterlagen (m : Massnahme) (unterlagenFehlen fristFruchtlos 
   | .aufnahme | .erweiterung | .sonstigeAenderung => if unterlagenFehlen && fristFruchtlos then .offen else .nein
   | .wesentlicheEinschraenkung | .einstellung | .traegerwechsel => .nein
 
-/-- **Die wesentliche Einschränkung** ist in Abs 5 nicht genannt. -/
+/-- **Die wesentliche Einschränkung** ist in Abs 5 nicht genannt (ausgewiesen: entfaltet nur die Definition). -/
 theorem einschraenkung_nicht_nach_abs5 (u f : Bool) :
     untersagungWegenUnterlagen .wesentlicheEinschraenkung u f = .nein := rfl
 
@@ -185,9 +195,9 @@ example : untersagungWegenUnterlagen .aufnahme true true = .offen ∧ untersagun
 
 /-! ## Innovative Modelle (§ 24) -/
 
-/-- § 24 Abs 1: Kann ein abweichendes Modell zugelassen werden? Nur wenn glaubhaft gemacht ist, dass die Ziele gleichermaßen
+/-- § 24 Abs 1: Kann ein abweichendes Modell zugelassen werden? Vorausgesetzt ist ein Antrag („auf Antrag“). Nur wenn glaubhaft gemacht ist, dass die Ziele gleichermaßen
     erreicht werden; dann Ermessen (`offen`, Annahme 2). -/
-def modellZulassbar (glaubhaft : Wertung) : Wertung := und glaubhaft .offen
+def modellZulassbar (antrag : Bool) (glaubhaft : Wertung) : Wertung := und (ofBool antrag) (und glaubhaft .offen)
 
 /-- § 24 Abs 3: Die Bewilligung ist zurückzunehmen, wenn die Ziele trotz Auflagen nicht erreicht werden und auch mit weiteren Auflagen
     nicht zu erwarten ist, dass sie erreicht werden. -/
@@ -197,7 +207,7 @@ def bewilligungZurueckzunehmen (zieleVerfehlt weitereAuflagenHelfenNicht : Wertu
 /-- § 24 Abs 2: Weitere Auflagen sind vorzuschreiben, wenn sie notwendig und geeignet sind. -/
 def auflagenVorzuschreiben (notwendig geeignet : Wertung) : Wertung := und notwendig geeignet
 
-example : modellZulassbar .nein = .nein ∧ modellZulassbar .ja = .offen ∧ bewilligungZurueckzunehmen .ja .ja = .ja ∧
+example : modellZulassbar true .nein = .nein ∧ modellZulassbar true .ja = .offen ∧ modellZulassbar false .ja = .nein ∧ bewilligungZurueckzunehmen .ja .ja = .ja ∧
     bewilligungZurueckzunehmen .ja .nein = .nein ∧ auflagenVorzuschreiben .ja .nein = .nein ∧
     auflagenVorzuschreiben .ja .ja = .ja := by decide
 
@@ -224,8 +234,8 @@ def besetzt (k : Kommission) : Bool :=
 /-- § 29 Abs 4: Die Vorsitzende hat einzuberufen, wenn mindestens die Hälfte der Mitglieder es verlangt. -/
 def aufVerlangenEinzuberufen (verlangende mitglieder : Nat) : Bool := decide (mitglieder ≤ 2 * verlangende)
 
-/-- § 29 Abs 4: Mindestens zweimal pro Jahr ist einzuberufen. -/
-def sitzungenGenuegen (imJahr : Nat) : Bool := decide (2 ≤ imJahr)
+/-- § 29 Abs 4: „mindestens zweimal pro Jahr“. Ob auch „regelmäßig“ einberufen wurde, prüft die Funktion nicht. -/
+def mindestensZweiSitzungen (imJahr : Nat) : Bool := decide (2 ≤ imJahr)
 
 /-- **Die Hälfte genügt:** Von sechs Mitgliedern genügen drei, zwei nicht; von sieben erst vier. -/
 theorem verlangen_haelfte :
@@ -234,7 +244,7 @@ theorem verlangen_haelfte :
 
 example : besetzt ⟨2, 2, 1, 1, 6⟩ = true ∧ besetzt ⟨1, 2, 1, 1, 6⟩ = false ∧ besetzt ⟨2, 1, 1, 1, 6⟩ = false ∧
     besetzt ⟨2, 2, 0, 1, 6⟩ = false ∧ besetzt ⟨2, 2, 1, 0, 6⟩ = false ∧ besetzt ⟨2, 2, 1, 1, 5⟩ = false ∧
-    sitzungenGenuegen 2 = true ∧ sitzungenGenuegen 1 = false := by decide
+    mindestensZweiSitzungen 2 = true ∧ mindestensZweiSitzungen 1 = false := by decide
 
 /-! ## Mit Stichtag, bestehende Heime -/
 

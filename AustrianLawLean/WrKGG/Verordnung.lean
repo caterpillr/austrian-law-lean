@@ -50,7 +50,7 @@ Keine gelesene Entscheidung legt §§ 2 oder 9 aus.
 * **Die Familiengruppe wächst von 20 auf 22 Kinder, wenn höchstens zwei unter drei sind (`familie_grenze`).**
 * **Kürzere Betreuungszeit kürzt das Ausmaß im selben Verhältnis (`verkuerzt_grenze`):** Bei sechs statt acht Stunden genügen drei
   Viertel des vorgeschriebenen Ausmaßes. **Lesart:** „im entsprechenden Ausmaß“ heißt verhältnisgleich.
-* **Die Eignungsausschlüsse sind nur Beispiele (`ausschluss_geht_vor`):** Liegt ein genannter Umstand vor, ist die Person
+* **Die Eignungsausschlüsse sind nur Beispiele (`eignung_ausschluss_geht_vor`):** Liegt ein genannter Umstand vor, ist die Person
   ungeeignet; liegt keiner vor, bleibt die Eignung eine Wertung („insbesondere“).
 
 ## Nicht modelliert
@@ -63,7 +63,7 @@ Aus § 9 sind Betten, Ausstattung und Personal der Nacht (Abs 2 bis 4) nicht mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3 und 9 WKGVO | `familie_grenze`, `eingehalten_monoton`, `verkuerzt_grenze`, `ausschluss_geht_vor`, `uebernachtung_gdw`
+-- Modultabelle: §§ 2, 3 und 9 WKGVO | `familie_grenze`, `eingehalten_monoton`, `verkuerzt_grenze`, `eignung_ausschluss_geht_vor`, `uebernachtung_gdw`
 
 namespace AustrianLawLean.WrKGG.Verordnung
 
@@ -241,7 +241,7 @@ def geeignet (stichtag : Datum) (u : Umstaende) (gewaehr : Wertung) : Option Wer
     | .ja => if u.erkrankung == .nein && u.strafsache == .nein then .ja else .offen
 
 /-- **Satz:** Jeder feststehende Umstand schließt aus, was immer sonst gilt. -/
-theorem ausschluss_geht_vor (t : Datum) (u : Umstaende) (w : Wertung) (ht : Datum.lt t ⟨2024, 9, 1⟩ = false)
+theorem eignung_ausschluss_geht_vor (t : Datum) (u : Umstaende) (w : Wertung) (ht : Datum.lt t ⟨2024, 9, 1⟩ = false)
     (h : u.erkrankung = .ja ∨ u.strafsache = .ja ∨ u.waffengesetzVormerkung = true ∨
       (u.istTraeger = true ∧ u.insolvenzdatei = true)) : geeignet t u w = some .nein := by
   unfold geeignet
@@ -252,7 +252,7 @@ def musterUmstaende : Umstaende :=
   { erkrankung := .nein, strafsache := .nein, waffengesetzVormerkung := false, insolvenzdatei := false, istTraeger := false }
 
 example : geeignet ⟨2027, 1, 1⟩ { musterUmstaende with waffengesetzVormerkung := true } .ja = some .nein :=
-  ausschluss_geht_vor _ _ _ (by decide) (Or.inr (Or.inr (Or.inl rfl)))
+  eignung_ausschluss_geht_vor _ _ _ (by decide) (Or.inr (Or.inr (Or.inl rfl)))
 
 /-- Die Insolvenzdatei zählt nur beim Träger; ohne Umstand entscheidet die Wertung; vor dem 1. September 2024 keine Antwort. -/
 example : geeignet ⟨2024, 9, 1⟩ musterUmstaende .ja = some .ja ∧ geeignet ⟨2027, 1, 1⟩ musterUmstaende .offen = some .offen ∧
@@ -301,7 +301,7 @@ def musterFachkraft : Fachkraft :=
 
 /-- **Satz (Grenzen der Fortbildung):** 16 und 4 genügen, 15 oder 3 nicht; im Jahr der Bestellung braucht die Beauftragte 10,
     danach 4 Einheiten Kinderschutz; ÖGS B2 nur bei den genannten Kindern. -/
-theorem fortbildung_grenzen :
+theorem fachkraft_fortbildung_grenzen :
     fachkraftErfuellt ⟨2027, 1, 1⟩ musterFachkraft = some true ∧
     fachkraftErfuellt ⟨2027, 1, 1⟩ { musterFachkraft with einheitenImJahr := 15 } = some false ∧
     fachkraftErfuellt ⟨2027, 1, 1⟩ { musterFachkraft with kinderschutzInDreiJahren := 3 } = some false ∧
@@ -314,15 +314,15 @@ theorem fortbildung_grenzen :
 /-! ## Betreuung zwischen 20 und 6 Uhr (§ 9) -/
 
 /-- § 9 Abs 1: Übernachten darf nur, wer den Kindergarten auch außerhalb dieser Zeit regelmäßig besucht, und die Geschwister
-    solcher Kinder. -/
-def uebernachtungZulaessig (besuchtAuchTagsueber geschwisterEinesSolchen : Bool) : Bool :=
-  besuchtAuchTagsueber || geschwisterEinesSolchen
+    solcher Kinder. Das ist eine notwendige Bedingung: Fehlt beides, `nein`; sonst `offen`, weil Abs 1 allein nichts erlaubt. -/
+def uebernachtungNachAbs1 (besuchtAuchTagsueber geschwisterEinesSolchen : Bool) : Wertung :=
+  if besuchtAuchTagsueber || geschwisterEinesSolchen then .offen else .nein
 
-/-- **Satz:** Eines von beiden genügt. -/
-theorem uebernachtung_gdw (a b : Bool) : uebernachtungZulaessig a b = true ↔ a = true ∨ b = true := by
+/-- **Satz:** Ausgeschlossen ist genau, wer weder selbst besucht noch Geschwister eines solchen Kindes ist. -/
+theorem uebernachtung_gdw (a b : Bool) : uebernachtungNachAbs1 a b = .nein ↔ a = false ∧ b = false := by
   cases a <;> cases b <;> decide
 
-/-- § 9 Abs 5: „Die maximale ununterbrochene Aufenthaltsdauer eines Kindes im Kindergarten darf 32 Stunden nicht überschreiten.“
+/-- Grenze nach § 9 Abs 5 (`true`: innerhalb der 32 Stunden, mehr sagt die Funktion nicht): „Die maximale ununterbrochene Aufenthaltsdauer eines Kindes im Kindergarten darf 32 Stunden nicht überschreiten.“
     Ab 21. Dezember 2022, davor `none`. -/
 def aufenthaltZulaessig (stichtag : Datum) (minuten : Nat) : Option Bool :=
   if Datum.le ⟨2022, 12, 21⟩ stichtag then some (decide (minuten ≤ 32 * 60)) else none

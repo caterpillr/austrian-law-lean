@@ -69,7 +69,8 @@ Eignung nach § 3 Abs 4 WKGVO fehlte. Das wendet den Wortlaut an (`traegerwechse
 
 ## Nicht modelliert
 
-Die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, die Bewilligungspflicht von Änderungen und ihr Umfang (§ 6, reine Tatfrage der Abweichung), die
+Die Bewilligung auf Antrag (§ 5 Abs 1 Satz 2 und Abs 2), die Trägerwechsel-Folgen des § 8 Abs 4, die Regelung des § 16 Abs 5,
+die Managementausbildung (§ 16 Abs 7), die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, die Bewilligungspflicht von Änderungen und ihr Umfang (§ 6, reine Tatfrage der Abweichung), die
 Inhalte der Unterlagen nach § 10 im Einzelnen, die Sonderauskünfte (§ 10a), die Verordnung nach § 9 (`WrKGG.Verordnung`), die
 Verfolgung der Übertretungen (VStG) und das Verbesserungsverfahren bei fehlenden Angaben (§ 13 Abs 3 AVG).
 
@@ -78,7 +79,7 @@ Projekte mit Abweichungen von der Verordnung (§ 3 Abs 1b WKGG) sind nicht berü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 8, 10, 16 Abs 2 und 7 WKGG | `schliessung_ohne_bewilligung`, `antrag_vollstaendig_gdw`, `schliessung_zwei_monate_grenze`, `traegerwechsel_unterlagen`
+-- Modultabelle: §§ 5, 7, 8, 10, 16 Abs 2 und 7 WKGG | `schliessung_ohne_bewilligung`, `kindergarten_antrag_vollstaendig_gdw`, `schliessung_zwei_monate_grenze`, `traegerwechsel_unterlagen`
 
 namespace AustrianLawLean.WrKGG.Bewilligung
 
@@ -89,16 +90,17 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Folge des Betriebs eines Kindergartens nach § 5 Abs 1 Satz 1 und Abs 4. -/
 inductive Betriebslage where
-  /-- Die Bewilligung liegt vor. -/
-  | zulaessig
+  /-- Eine Bewilligung ist aufrecht: Abs 4 verlangt keine Schließung. Ob der Betrieb sonst zulässig ist, sagt das nicht. -/
+  | keineSchliessungNachAbs4
   /-- § 5 Abs 4: Die Behörde hat mit Bescheid die Schließung zu verfügen. -/
   | schliessung
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 1 Satz 1 und Abs 4: „Kindergärten dürfen nur mit Bewilligung der Behörde betrieben werden.“ Bewilligungen nach dem
-    früheren Kindertagesheimrecht gelten als Bewilligungen nach § 5 (§ 16 Abs 2). -/
+    früheren Kindertagesheimrecht gelten als Bewilligungen nach § 5 (§ 16 Abs 2). Die Eingaben meinen eine aufrechte (nicht
+    widerrufene oder erloschene) Bewilligung. -/
 def betriebslage (bewilligt altbewilligung : Bool) : Betriebslage :=
-  if bewilligt || altbewilligung then .zulaessig else .schliessung
+  if bewilligt || altbewilligung then .keineSchliessungNachAbs4 else .schliessung
 
 /-- **Satz:** Betrieb ohne eine der beiden Bewilligungen führt zur Schließung, mit einer von ihnen nicht. -/
 theorem schliessung_ohne_bewilligung (b a : Bool) : betriebslage b a = .schliessung ↔ b = false ∧ a = false := by
@@ -184,7 +186,7 @@ def fehlend (a : Antrag) : List Antragsteil := alleAntragsteile.filter (fun t =>
 def antragVollstaendig (a : Antrag) : Bool := (fehlend a).isEmpty
 
 /-- **Satz:** Der Antrag ist genau dann vollständig, wenn jede der zehn Ziffern erfüllt ist. -/
-theorem antrag_vollstaendig_gdw (a : Antrag) : antragVollstaendig a = true ↔ ∀ t, teilErfuellt a t = true := by
+theorem kindergarten_antrag_vollstaendig_gdw (a : Antrag) : antragVollstaendig a = true ↔ ∀ t, teilErfuellt a t = true := by
   unfold antragVollstaendig fehlend
   rw [List.isEmpty_iff, List.filter_eq_nil_iff]
   constructor
@@ -293,14 +295,19 @@ def traegerwechsel : Wertung → Wechselfolge
 
 example : traegerwechsel .nein = .untersagen ∧ traegerwechsel .ja = .keineUntersagung := by decide
 
-/-! ## Übergang: Kinderschutzkonzept und Managementausbildung (§ 16 Abs 7) -/
+/-! ## Übergang: Kinderschutzkonzept (§ 16 Abs 7) -/
 
-/-- § 16 Abs 7: Für am Stichtag bereits bewilligte Standorte war das Kinderschutzkonzept „bis spätestens 31. Dezember 2023“ zu
-    erstellen und umzusetzen. -/
-def kinderschutzkonzeptFristgerecht (umgesetzt : Datum) : Bool := Datum.le umgesetzt ⟨2023, 12, 31⟩
+/-- § 16 Abs 7: Für bereits bewilligte Standorte war das Kinderschutzkonzept „bis spätestens 31. Dezember 2023“ zu erstellen und
+    umzusetzen. `none`: Der Standort war nicht schon bewilligt, Abs 7 gilt für ihn nicht. Der 31. Dezember 2023 war ein Sonntag;
+    ob die Frist sich verschiebt, sagt der Text nicht (**Lesart**): 1. und 2. Jänner 2024 sind `offen`. -/
+def kinderschutzkonzeptFristgerecht (bereitsBewilligt : Bool) (umgesetzt : Datum) : Option Wertung :=
+  if !bereitsBewilligt then none
+  else some (if Datum.le umgesetzt ⟨2023, 12, 31⟩ then .ja else if Datum.le umgesetzt ⟨2024, 1, 2⟩ then .offen else .nein)
 
-/-- **Satz:** Der 31. Dezember 2023 ist noch fristgerecht, der 1. Jänner 2024 nicht. -/
+/-- **Satz:** Der 31. Dezember 2023 ist fristgerecht, der 2. Jänner 2024 offen, der 3. nicht mehr. -/
 theorem kinderschutz_grenze :
-    kinderschutzkonzeptFristgerecht ⟨2023, 12, 31⟩ = true ∧ kinderschutzkonzeptFristgerecht ⟨2024, 1, 1⟩ = false := by decide
+    kinderschutzkonzeptFristgerecht true ⟨2023, 12, 31⟩ = some .ja ∧ kinderschutzkonzeptFristgerecht true ⟨2024, 1, 2⟩ = some .offen ∧
+    kinderschutzkonzeptFristgerecht true ⟨2024, 1, 3⟩ = some .nein ∧ kinderschutzkonzeptFristgerecht false ⟨2023, 1, 1⟩ = none := by
+  decide
 
 end AustrianLawLean.WrKGG.Bewilligung

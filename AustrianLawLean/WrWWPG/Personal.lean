@@ -106,7 +106,7 @@ def zuBestellen (h : Heimart) : Funktion → Bool
   | _ => true
 
 /-- **Ein Wohnheim braucht nach diesem Gesetz keine Pflegedienstleitung**, Pflegeheim und Pflegestation schon; die übrigen vier
-    Funktionen braucht jedes Heim. -/
+    Funktionen braucht jedes Heim (ausgewiesen: entfaltet nur die Definition). -/
 theorem wohnheim_ohne_pflegedienstleitung :
     zuBestellen .wohnheim .pflegedienstleitung = false ∧ zuBestellen .pflegeheim .pflegedienstleitung = true ∧
       zuBestellen .pflegestation .pflegedienstleitung = true ∧

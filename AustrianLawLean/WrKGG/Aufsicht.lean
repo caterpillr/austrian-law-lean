@@ -67,6 +67,17 @@ Wien vier Entscheidungen; Norm ‚KindergartenG Wien 2019 §11‘ beim VwGH ohne
   des Verfahrens auf (Berichtigung des mündlich verkündeten Erkenntnisses); auf welchen Zeitpunkt ein Widerrufsgrund zu beurteilen
   ist, entscheiden sie nicht.
 
+## Spannungen
+
+### Verspätete Behebung vor der Entscheidung: die Entscheidungen begründen verschieden
+**Art:** Gerichte
+
+**Wortlaut:** § 11 Abs 1 Z 2 WKGG: „sofern diese Mängel nicht binnen einer vom Magistrat festzusetzenden angemessenen Frist behoben werden“ (`LWI40015681`)
+
+**Rechtsprechung:** LVwG Wien, ECLI:AT:LVWGWI:2020:VGW.122.008.403.2020, 21. 9. 2020 (Z 2): Es komme darauf an, ob die Behebung innerhalb der gesetzten Frist erfolgt; der Mangel bestand dort auch noch bei der Entscheidung. LVwG Wien, ECLI:AT:LVWGWI:2020:VGW.122.043.11295.2018, 11. 2. 2020 (Z 3): Nach Ablauf der Frist, aber vor dem Bescheid behoben; der Widerrufsgrund lag bei Erlassung des Bescheides nicht (mehr) vor.
+
+**Modell:** `Behebung.verspaetetBehoben` gibt für Z 2 und Z 3 `Folge.strittig`, und `zuWiderrufen` ist dann `offen`, wenn kein anderer Grund feststeht.
+
 ## Befunde
 
 * **Vier der sechs Widerrufsgründe lassen Zeit zur Behebung oder knüpfen an eine Dauer (`widerruf`):** Lebensgefahr muss sofort
@@ -98,9 +109,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Stand der Behebung eines Mangels mit Frist oder Behebungspflicht. -/
 inductive Behebung where
-  /-- Sofort (Z 1) bzw. innerhalb der gesetzten Frist (Z 2, 3) behoben; verspätete Behebung zählt als `unterblieben`
-      (**Lesart**, gestützt auf VGW-122/008/403/2020). -/
+  /-- Innerhalb der gesetzten Frist behoben. -/
   | behoben
+  /-- Erst nach Ablauf der Frist, aber vor der Entscheidung behoben: Die Entscheidungen gehen auseinander (siehe
+      „Spannungen“). -/
+  | verspaetetBehoben
   /-- Die vom Magistrat gesetzte angemessene Frist läuft noch, oder es wurde noch keine angemessene Frist gesetzt (Z 2, 3;
       VGW-122/043/11295/2018). -/
   | fristLaeuft
@@ -129,6 +142,8 @@ inductive Folge where
   | widerruf
   /-- Die Behebungsfrist läuft noch: Aus diesem Grund ist (noch) nicht zu widerrufen. -/
   | abwarten
+  /-- Verspätete Behebung: Ob der Grund noch trägt, ist offen. -/
+  | strittig
   /-- Der Tatbestand der Ziffer ist nicht erfüllt. -/
   | keinGrund
   deriving DecidableEq, Repr
@@ -145,17 +160,28 @@ def widerruf : Grund → Folge
     | .behoben => .keinGrund
     | .fristLaeuft => .abwarten
     | .unterblieben => .widerruf
+    | .verspaetetBehoben => .strittig
   | .auflagenVerstoss => .widerruf
   | .stillstand a b => if laengerAlsSechsMonate a b then .widerruf else .keinGrund
   | .insolvenz e m => if e || m then .widerruf else .keinGrund
 
-/-- § 11 Abs 1: Die Bewilligung ist zu widerrufen, wenn mindestens ein Grund vorliegt. -/
-def zuWiderrufen (gruende : List Grund) : Bool := gruende.any (fun g => widerruf g == .widerruf)
+/-- § 11 Abs 1: Die Bewilligung ist zu widerrufen, wenn mindestens ein Grund vorliegt; steht keiner fest, ist aber einer strittig,
+    ist es offen. -/
+def zuWiderrufen (gruende : List Grund) : Wertung :=
+  if gruende.any (fun g => widerruf g == .widerruf) then .ja
+  else if gruende.any (fun g => widerruf g == .strittig) then .offen else .nein
 
 /-- **Satz:** Ein weiterer Grund hebt einen Widerruf nie auf. -/
-theorem widerruf_monoton (g : Grund) (gs : List Grund) (h : zuWiderrufen gs = true) : zuWiderrufen (g :: gs) = true := by
-  simp only [zuWiderrufen, List.any_cons, Bool.or_eq_true]
-  exact Or.inr h
+theorem kindergarten_widerruf_monoton (g : Grund) (gs : List Grund) (h : zuWiderrufen gs = .ja) :
+    zuWiderrufen (g :: gs) = .ja := by
+  have h' : gs.any (fun g => widerruf g == .widerruf) = true := by
+    unfold zuWiderrufen at h
+    split at h
+    · assumption
+    · split at h <;> cases h
+  unfold zuWiderrufen
+  rw [List.any_cons, h', Bool.or_true]
+  rfl
 
 /-- **Satz:** Ein Verstoß gegen Auflagen führt ohne Behebungsfrist zum Widerruf, eine fehlende Voraussetzung bei laufender Frist
     nicht. -/
@@ -170,14 +196,15 @@ theorem stillstand_grenze :
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 1⟩) = .keinGrund ∧
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 2⟩) = .widerruf := by decide
 
-example : zuWiderrufen [.voraussetzungen .fristLaeuft] = false ∧ zuWiderrufen [.voraussetzungen .fristLaeuft, .auflagenVerstoss] = true := by
+example : zuWiderrufen [.voraussetzungen .fristLaeuft] = .nein ∧ zuWiderrufen [.voraussetzungen .fristLaeuft, .auflagenVerstoss] = .ja ∧
+    zuWiderrufen [.voraussetzungen .verspaetetBehoben] = .offen ∧ zuWiderrufen [.paedagogik .verspaetetBehoben, .auflagenVerstoss] = .ja := by
   decide
 
 /-- § 11 Abs 1 an einem `stichtag`: vor dem 3. März 2018 `none` (frühere Fassung nicht gelesen). -/
-def zuWiderrufenAm (stichtag : Datum) (gruende : List Grund) : Option Bool :=
+def zuWiderrufenAm (stichtag : Datum) (gruende : List Grund) : Option Wertung :=
   if Datum.le ⟨2018, 3, 3⟩ stichtag then some (zuWiderrufen gruende) else none
 
-example : zuWiderrufenAm ⟨2018, 3, 3⟩ [.auflagenVerstoss] = some true ∧
+example : zuWiderrufenAm ⟨2018, 3, 3⟩ [.auflagenVerstoss] = some .ja ∧
     zuWiderrufenAm ⟨2018, 3, 2⟩ [.auflagenVerstoss] = none := by decide
 
 /-! ## Keine aufschiebende Wirkung (§ 11 Abs 2) -/

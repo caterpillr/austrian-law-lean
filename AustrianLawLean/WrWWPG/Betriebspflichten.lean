@@ -22,14 +22,16 @@ Annahmen (Lesarten):
     ist, ist eine Wertung.
 (2) Ob nach anderem Recht (Datenschutz, HeimAufG, Strafprozess) eine Offenbarung zulässig oder verboten ist, ist nicht geprüft;
     die Funktion sagt nur, ob die Pflicht des § 25 Abs 1 entgegensteht.
-(4) § 4 Abs 2 Z 7 gibt ein Recht auf eine Vertrauensperson, die in wesentlichen Belangen zu verständigen ist. Ob das eine
-    Auskunftspflicht nach § 25 Abs 2 Z 1 ist, sagt der Text nicht: Die Mitteilung an sie ist in diesem Fall `offen`.
 (3) Bei der Aufnahme „nach einem Aufenthalt in einer Krankenanstalt“ gilt § 26 Abs 1; die Weitergabe ist für den Heimträger
     kostenlos und nur „auf dessen Anfrage“ geschuldet.
+(4) § 4 Abs 2 Z 7 gibt ein Recht auf eine Vertrauensperson, die in wesentlichen Belangen zu verständigen ist. Ob das eine
+    Auskunftspflicht nach § 25 Abs 2 Z 1 ist, sagt der Text nicht: Die Mitteilung an sie ist in diesem Fall `offen`.
 
 ## Geltungsbeginn
 
-Die RIS-Dokumente dieser Bestimmungen führen als Inkrafttreten den 1. Jänner 2014. Seither wurde das Gesetz durch LGBl Nr
+Das RIS führt die gelesenen Dokumente ab verschiedenen Tagen: § 21 (`LWI40010632`) ab 25. Juli 2015, §§ 25 und 26
+(`LWI40012847`, `LWI40012848`) ab 29. September 2018. Für §§ 25 und 26 antwortet das Modell dennoch ab 1. Jänner 2014, weil LGBl
+Nr 49/2018 dort nur den Wortlaut und den Datenschutzverweis änderte (**Lesart**). Seither wurde das Gesetz durch LGBl Nr
 30/2015 (nur § 21), 49/2018 (§§ 17, 25 und 26, sprachlich und im Datenschutzverweis) und 30/2020 (§ 2) geändert. § 21 gilt in der Fassung LGBl Nr 30/2015 (ausgegeben am 24. Juli 2015); das RIS führt sie ab dem 25. Juli 2015, ab diesem Tag antwortet das Modell dazu. Die Funktionen
 mit `stichtag` geben für frühere Tage `none`; die Fassungen vor 2014 sind nicht gelesen.
 

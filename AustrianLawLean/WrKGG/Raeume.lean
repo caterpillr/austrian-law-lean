@@ -33,7 +33,7 @@ Siehe `WrKGG.Verordnung`: Keine gelesene Entscheidung legt §§ 4 bis 8 oder 10 
 
 ## Befunde
 
-* **Die Fläche begrenzt die Gruppe zusätzlich zur Höchstzahl (`flaeche_grenze`, `hoechstens_nach_beidem`):** Eine
+* **Die Fläche begrenzt die Gruppe zusätzlich zur Höchstzahl (`gruppenflaeche_grenze`, `hoechstens_nach_beidem`):** Eine
   Kindergartengruppe mit 25 Kindern braucht mindestens 75 m² bespielbare Bodenfläche.
 * **Familiengruppe ohne Kinder unter zwei Jahren braucht keinen Wickeltisch (`wickel_folge`):** Es genügt die Auflage, der Kübel und
   das Desinfektionsmittel.
@@ -52,7 +52,7 @@ sinngemäße Anwendung in Schulgebäuden (§ 9a); der Widerruf der Nachsicht und
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 8 und 10 WKGVO | `flaeche_grenze`, `hoechstens_nach_beidem`, `wickel_folge`, `nachsicht_gdw`, `raeume_gdw`
+-- Modultabelle: §§ 4 bis 8 und 10 WKGVO | `gruppenflaeche_grenze`, `hoechstens_nach_beidem`, `wickel_folge`, `nachsicht_gdw`, `raeume_gdw`
 
 namespace AustrianLawLean.WrKGG.Raeume
 
@@ -69,7 +69,7 @@ def flaecheReicht (stichtag : Datum) (flaecheDm2 kinder : Nat) : Option Bool :=
   if Datum.le ⟨2003, 7, 9⟩ stichtag then some (decide (300 * kinder ≤ flaecheDm2)) else none
 
 /-- **Satz:** 25 Kinder brauchen 75 m²; 74,99 m² genügen nicht. -/
-theorem flaeche_grenze :
+theorem gruppenflaeche_grenze :
     flaecheReicht ⟨2027, 1, 1⟩ 7500 25 = some true ∧ flaecheReicht ⟨2027, 1, 1⟩ 7499 25 = some false ∧
     flaecheReicht ⟨2003, 7, 8⟩ 9000 1 = none := by decide
 
@@ -101,7 +101,8 @@ def kuecheReicht : Kueche → Bool
   | .zelle h => decide (200 ≤ h)
   | .keine => false
 
-/-- § 8 Abs 5: „Das Kochen von Speisen ist in Küchenzellen (§ 4 Abs. 6 Z 1) nicht gestattet.“ -/
+/-- § 8 Abs 5: „Das Kochen von Speisen ist in Küchenzellen (§ 4 Abs. 6 Z 1) nicht gestattet.“ Das `false` für gar keine Kochgelegenheit folgt nicht aus Abs 5, sondern daraus,
+    dass es dort nichts zum Kochen gibt. -/
 def kochenGestattet : Kueche → Bool
   | .kueche => true
   | _ => false

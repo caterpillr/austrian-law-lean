@@ -35,9 +35,11 @@ open WrWWPG.Betriebspflichten in
 /-- **Frage:** Darf das Wiener Pflegeheim Ihrer Tante ohne deren Zustimmung sagen, wie es ihr geht?
     **Antwort:** Nein, nicht allein deshalb, weil Sie verwandt sind. Die Verschwiegenheit entfällt nur aus den Gründen des
     Gesetzes, etwa wenn Ihre Tante zustimmt oder eine gesetzliche Auskunftspflicht besteht. Gemeint ist: Es liegt keiner dieser
-    Gründe vor; andere Gesetze sind nicht geprüft. -/
+    Gründe vor; andere Gesetze sind nicht geprüft. Geht es um die Verständigung Ihrer Tante als namhaft gemachter
+    Vertrauensperson in wesentlichen Belangen (§ 4 Abs 2 Z 7), ist die Antwort offen. -/
 theorem frage_auskunft_angehoerige :
-    befreit musterOhneGrund = .nein ∧ befreit { musterOhneGrund with entbunden := true } = .ja := by decide
+    befreit musterOhneGrund = .nein ∧ befreit { musterOhneGrund with entbunden := true } = .ja ∧
+      befreit { musterOhneGrund with vertrauenspersonWesentlich := true } = .offen := by decide
 
 open WrWWPG.Aufsicht in
 /-- **Frage:** Ein Wiener Pflegeheim hat schwere Mängel, die es nicht beheben will. Muss der Magistrat den Betrieb untersagen?
