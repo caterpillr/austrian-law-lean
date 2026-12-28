@@ -39,7 +39,7 @@ Ein Anspruch auf eine gleichartige ausländische Beihilfe aus einem EU- oder EWR
 aus (VO (EG) 883/2004, siehe `FLAG/Ausland.lean`): Sind die übrigen Voraussetzungen erfüllt, gibt `anspruch` `none`. Ein
 Anspruch aus einem anderen Staat schließt aus (§ 4 Abs 1).
 
-Lebt die Waise selbst ständig in einem EWR-Staat, ist das nach § 53 Abs 1 Satz 2 „nach Maßgabe der gemeinschaftsrechtlichen
+Lebt die Waise selbst ständig in einem EWR-Staat, ist das nach § 53 Abs 1 Satz 2 (`NOR40246368`) „nach Maßgabe der gemeinschaftsrechtlichen
 Bestimmungen dem ständigen Aufenthalt eines Kindes in Österreich gleichzuhalten“. Was daraus folgt, rechnet das Modell nicht
 (`ortGenuegt`: offen).
 
