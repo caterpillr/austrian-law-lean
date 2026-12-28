@@ -82,8 +82,9 @@ Wiederholungen nach altem Recht sind dabei nicht erfasst (ebenso `kompensationsn
 * @nicht-modelliert 10010057/p42/abs9: Aufgabenstellung und Prüfungsform; die schriftliche Form hängt an Schularbeiten im Lehrplan.
 * @nicht-modelliert 10010057/p42/abs12: Protokoll und sinngemäße Anwendung der §§ 20, 24, 35, 36, 38 bis 40; wie weit § 40 neben
   Abs 10 reicht, ist nicht geprüft.
-* @nicht-modelliert 10010057/p36/abs2/satz1: Antrag auf Zulassung und dessen Zurücknahme.
-* @nicht-modelliert 10010057/p36/abs2/satz2: Zeitpunkt der zulässigen Zurücknahme.
+* @nicht-modelliert 10010057/p36/abs2/satz1: Jede Zulassung nur auf Antrag; als zusätzliche Voraussetzung bei `zulassungsvoraussetzungen` genannt.
+* @nicht-modelliert 10010057/p36/abs2/satz2: Zulassung zur mündlichen Kompensationsprüfung auf Antrag nach negativer Klausurarbeit;
+  `kompensationsnoteMoeglich` setzt die abgelegte Kompensationsprüfung voraus.
 * @nicht-modelliert 10010057/p38/abs2/satz1: Zuständigkeit für die Beurteilung der abschließenden Arbeit.
 * @nicht-modelliert 10010057/p38/abs5/satz1: Festsetzung aus Teilbeurteilungen durch die Kommission.
 * @nicht-modelliert 10010057/p40/abs3/satz2: Übergangsregeln in der Prüfungsordnung bei geänderten standardisierten Gebieten.
@@ -97,7 +98,6 @@ Wiederholungen nach altem Recht sind dabei nicht erfasst (ebenso `kompensationsn
   hier nicht geführt.
 * Prüfungskommission (§ 34), Aufgabenstellung und Prüfungsvorgang (§ 37), Zeugnisse (§ 39), Zusatzprüfungen (§ 41).
 * Die Prüfungsfenster des § 35 Abs 2 (Wochen des Schuljahres nach Schulzeitrecht) und die Vorprüfungstermine (Abs 1).
-* Die Übergangsfrist von drei Jahren des § 40 Abs 3 für geänderte Prüfungsvorschriften.
 
 ## Keine Lücke behauptet
 

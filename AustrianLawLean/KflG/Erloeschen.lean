@@ -37,7 +37,8 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 
 ## Annahmen (Lesart)
 
-* **Beginn der sechs Monate (§ 28 Abs 1):** Der Text nennt keinen Tag. Eingabe ist der Tag, an dem das Fortbetriebsrecht beginnt (bei der Verlassenschaft der Todestag, §§ 41 bis 43 GewO 1994, nicht modelliert).
+* **Beginn der sechs Monate (§ 28 Abs 1):** Der Text nennt keinen Tag. Eingabe ist der Tag, an dem das Fortbetriebsrecht beginnt (§§ 41 bis 43 GewO 1994, nicht modelliert). Für den
+  Fortbetrieb durch die Verlassenschaft nennt Abs 1 diese Frist nicht: Sie gilt für das Fortbetriebsrecht „einer natürlichen Person“.
 * **Wochenende am Fristende:** An das Ende knüpft eine Handlung (Bestellung des Verkehrsleiters), ob Art 5 EuFrÜb oder § 903 ABGB das Ende verschiebt, sagt der Text nicht: Das Ende liegt zwischen dem rechnerischen und dem verschobenen
   Tag (`Ende.offen`), dazwischen ist das Ergebnis `offen`.
 * **Verlängerung:** Ob sie vom Ende der sechs Monate läuft (Beginn 31. August: bis 28. Mai) oder mit diesen zusammen eine Frist von neun Monaten ist
