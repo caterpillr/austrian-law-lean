@@ -22,23 +22,24 @@ Nicht abgefragt. Dieses Modul stützt sich auf keinen Rechtssatz; die Abfrage be
 
 ## Befunde
 
-* **Entgangener Gewinn ist nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn ohne Ausnahme aus. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
+* **Entgangener Gewinn ist nach Abs 1 nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn für die Leistungsverpflichteten nach §§ 25, 26 aus. Für den Personenschaden nach Abs 2 sagt der Text dazu nichts. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
 * **Eigenschutz schließt den Schaden aus (`anspruch_eigenschutz_schliesst_aus`)**: Diente die Maßnahme ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten selbst oder seinen Angehörigen, besteht der Anspruch nach Abs 1 nicht. Das Gesetz sagt „überwiegend“; ob das im Einzelfall zutrifft, ist eine Eingabe.
 * **Teilweise Abgeltung bei Personenschaden (`Anspruch.besteht`, Beispiel)**: Ist der Schaden an Leben oder Gesundheit anderweitig abgegolten, hat das Land nur den Rest zu ersetzen (Abs 2 „nur insoweit“). Das Modell antwortet dann `offen`, weil der Rest nicht berechnet wird.
 * **Anmeldefrist (`anmeldungRechtzeitig`)**: Die Anmeldung ist binnen drei Monaten ab Kenntnis zu machen, „bei sonstigem Verlust“. Das Modell rechnet das Ende als gleichnamigen Tag des dritten Monats danach (Lesart: Klemmregel wie in § 32 Abs 2 AVG, `Datum.plusMonate`). Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt, sagt das Gesetz nicht. Dazwischen ist das Ergebnis `offen`, nie ein einzelner Tag.
-* **Weg zur Bezirksverwaltungsbehörde (`bvgWegOffen`)**: Erst nach sechs Monaten ab Anmeldung ohne Übereinkunft ist der Weg zur Bezirksverwaltungsbehörde eröffnet. Ist eine Übereinkunft erzielt, ist der Weg nicht eröffnet; vor Ablauf der sechs Monate ohne Übereinkunft bleibt es `offen`.
+* **Weg zur Bezirksverwaltungsbehörde (`bvbWegOffen`)**: Erst nach sechs Monaten ab Anmeldung ohne Übereinkunft ist der Weg zur Bezirksverwaltungsbehörde eröffnet. Ist eine Übereinkunft erzielt, ist der Weg nicht eröffnet; vor Ablauf der sechs Monate ohne Übereinkunft bleibt es `offen`.
 
 ## Geltungsbeginn
 
-Die Fristen des § 29 Abs 3 gelten in der Fassung, die mit LGBl. Nr. 79/2013 am 1. Jänner 2014 in Kraft trat (§ 36 Abs 4 in der RIS-Fassung gelesen). Für Kenntnis bis 31. Dezember 2013 rechnet das Modell nicht (`offen`, Stichtag im Modul `anmeldungRechtzeitig` und `bvgWegOffen`). Gelesen: §§ 25, 26, 29, 36 im RIS-Volltext.
+Die Fristen des § 29 Abs 3 gelten in der Fassung, die mit LGBl. Nr. 79/2013 am 1. Jänner 2014 in Kraft trat (§ 36 Abs 4 in der RIS-Fassung gelesen). Für Kenntnis bis 31. Dezember 2013 rechnet das Modell nicht (`offen`, Stichtag im Modul `anmeldungRechtzeitig` und `bvbWegOffen`). Gelesen: §§ 25, 26, 29, 36 im RIS-Volltext.
 
 ## Nicht modelliert
 
+* Die Subsidiarität nach § 29 Abs 1 letzter Satz (das Land leistet nur „mangels anderer Entschädigungs- bzw. Leistungsverpflichteter“): als Eingabe nicht erfasst; das Modell sagt `ja` gegenüber dem Land, ohne Rangprüfung.
 * Die Höhe der Entschädigung (Schadloshaltung, Verweis auf das Eisenbahn-Enteignungsentschädigungsgesetz in § 29 Abs 3 Satz 3) und das Verfahren der Bezirksverwaltungsbehörde (Bescheid).
 * § 25 Abs 3 (Bescheinigung über die Inanspruchnahme) und § 25 Abs 4, § 26 (Unterkunft, Aufhebung), § 27 (Dienstleistungen, Mindestalter 16 Jahre, Zumutbarkeit), § 28 (Schonung, Rückstellung von Hilfsmitteln, militärische Sachen) und § 30 (Kostenersatz an Gemeinden; Ermessen der Landesregierung).
 * § 29 Abs 4 (mutwillig veranlasster Einsatz: Kostenersatz nach zivilrechtlichen Vorschriften). Die Strafbestimmungen stehen in `BgldKHG/Strafen.lean`.
 * Der Beginn der Dreimonatsfrist, wenn die Kenntnis erst nach dem Ereignis entsteht; was „Kenntnis“ bedeutet (Wertung).
-* Die Zuständigkeit nach dem Sprengel (`Sprengel`), der Inhalt der Anmeldung und die Schriftlichkeit (keine Prüfung).
+* Die Zuständigkeit nach dem Sprengel (die Bezirksverwaltungsbehörde des Sprengels der Handlung), der Inhalt der Anmeldung und die Schriftlichkeit (keine Prüfung).
 * Frühere Fassungen dieser Paragraphen (Änderungen LGBl. Nr. 79/2013 zu § 25 Abs 4, § 26 Abs 2 und § 29 Abs 3, in Kraft 1. Jänner 2014): Die Fristen rechnet das Modell nach der Fassung ab 1. Jänner 2014. Für Kenntnis bis 31. Dezember 2013 antwortet es `offen` (`anmeldung_vor_2014_offen`); der Inhalt der älteren Fassung ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -83,7 +84,7 @@ def Anspruch.besteht (a : Anspruch) : Wertung :=
   | .schaden => if a.eigenschutz then .nein else .ja
   | .personenschaden => if a.abgegolten then .offen else .ja
 
-/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. -/
+/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. Der Ausschluss steht in Abs 1 für die Leistungsverpflichteten nach §§ 25, 26; Abs 2 nennt den Gewinn nicht, das Modell rechnet für ihn nichts anderes. -/
 theorem anspruch_entgangener_gewinn_nie (e ab : Bool) :
     Anspruch.besteht ⟨.entgangenerGewinn, e, ab⟩ = .nein := rfl
 
@@ -118,13 +119,13 @@ theorem anmeldung_vor_2014_offen (anmeldung : Datum) :
     anmeldungRechtzeitig ⟨2013, 12, 31⟩ anmeldung = .offen := by
   simp [anmeldungRechtzeitig, Datum.le, stichtag]
 
-/-- § 29 Abs 3 Satz 2: Der Weg zur Bezirksverwaltungsbehörde steht nach sechs Monaten ab Anmeldung offen, wenn keine
-    Übereinkunft erzielt wurde. `einigung` ist der Stand am Tag `heute` (Tatsache, Pflichtangabe). Ist eine Übereinkunft da,
+/-- § 29 Abs 3 Satz 2: Der Weg zur Bezirksverwaltungsbehörde steht nach Ablauf von sechs Monaten ab Anmeldung offen, wenn keine
+    Übereinkunft erzielt wurde (am letzten Tag der sechs Monate ist eine Übereinkunft noch möglich). Ob die Anmeldung rechtzeitig war, prüft `anmeldungRechtzeitig`; hier ist sie vorausgesetzt. `einigung` ist der Stand am Tag `heute` (Tatsache, Pflichtangabe). Ist eine Übereinkunft da,
     ist der Weg `nein`. Vor Ablauf der sechs Monate ohne Übereinkunft ist es `offen`. -/
-def bvgWegOffen (anmeldung heute : Datum) (einigung : Bool) : Wertung :=
+def bvbWegOffen (anmeldung heute : Datum) (einigung : Bool) : Wertung :=
   if Datum.le anmeldung stichtag then .offen
   else if einigung then .nein
-  else if Datum.le (anmeldung.plusMonate 6) heute then .ja
+  else if Datum.lt (anmeldung.plusMonate 6) heute then .ja
   else .offen
 
 /-- Die Frist endet am 30. April 2027 (Freitag, Werktag): am 30. April rechtzeitig, am 1. Mai (Feiertag) nicht mehr. -/
@@ -143,8 +144,8 @@ theorem anmeldung_sonntag_ende :
     anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 11⟩ = .nein := by decide +kernel
 
 /-- Nicht-Leerheit für die Weg-Frage: ohne Übereinkunft, nach sechs Monaten: ja; mit Übereinkunft: nein; davor: offen. -/
-example : bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ false = .ja ∧
-    bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 9⟩ false = .offen ∧
-    bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ true = .nein := by decide +kernel
+example : bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ false = .ja ∧
+    bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ false = .offen ∧
+    bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ true = .nein := by decide +kernel
 
 end AustrianLawLean.BgldKHG.Entschaedigung
