@@ -44,6 +44,9 @@ Justiz 0): keine Entscheidung zu den hier modellierten Bestimmungen.
 
 ## Lesarten
 
+* § 3 Abs 1 lit c, „in allen übrigen Fällen“: Gemeint sein können nur Sterbeorte außerhalb von Wohnung und Anstalt oder auch der Fall,
+  dass in der Wohnung keine Person der lit a vorhanden ist. Bei der zweiten Lesart trifft die Pflicht den Finder, bei der ersten nennt der
+  Text niemanden; das Modell führt den Finder als offene Lesart (`finderNachLesart`).
 * „innerhalb eines Monats vor Eintritt des Todes“ (§ 4 Abs 1): ab dem Tag mit derselben Zahl im Monat vor dem Todestag einschließlich,
   fehlt diese Zahl, ab dem Monatsletzten; der Text nennt keine Zählweise. An diesem
   Tag ist nichts zu tun (bloßer Zeitraum), er rückt daher im Modell an keinen Werktag.
@@ -137,8 +140,8 @@ def wohnungsReihe : List Anzeiger :=
 /-- Ergebnis des § 3 Abs 1. -/
 inductive Anzeigepflicht where
   | trifft (a : Anzeiger)
-  /-- Keine der Personen der lit a ist vorhanden; darüber sagt der Text nichts. -/
-  | niemandGenannt
+  /-- Tod in der Wohnung, keine Person der lit a vorhanden: Ob lit c („in allen übrigen Fällen“) dann den Finder trifft, ist offen. -/
+  | finderNachLesart
   /-- Tod in einer öffentlichen Krankenanstalt: § 3 Abs 1 erfasst ihn nicht. -/
   | nichtNachAbs1
   deriving DecidableEq, Repr
@@ -149,17 +152,21 @@ def anzeigepflichtig (stichtag : Datum) (oeffentlicheKrankenanstalt : Bool) (ort
   ab inKraft3 stichtag <|
     if oeffentlicheKrankenanstalt then .nichtNachAbs1 else
     match ort with
-    | .wohnung => (wohnungsReihe.find? vorhanden).elim .niemandGenannt .trifft
+    | .wohnung => (wohnungsReihe.find? vorhanden).elim .finderNachLesart .trifft
     | .anstalt => .trifft .anstaltsleiter
     | .sonst => .trifft .finder
 
-/-- § 3 Abs 3: Bei Totgeburten und Fehlgeburten sind beigezogener Arzt und beigezogene Hebamme anzeigepflichtig, unabhängig davon, ob
-    ein anderer schon angezeigt hat. -/
-def totgeburtAnzeige (stichtag : Datum) (beigezogen bereitsAngezeigt : Bool) : Option Bool :=
-  ab inKraft3 stichtag (let _ := bereitsAngezeigt; beigezogen)
+/-- Die nach § 3 Abs 3 Beigezogenen. -/
+inductive Beigezogen where
+  | arzt
+  | hebamme
+  deriving DecidableEq, Repr
 
-/-- **§ 3 Abs 3:** Ob schon ein anderer angezeigt hat, ändert an der Pflicht nichts. -/
-theorem totgeburt_unabhaengig (d : Datum) (b : Bool) : totgeburtAnzeige d b true = totgeburtAnzeige d b false := rfl
+/-- § 3 Abs 3: Wer muss eine Totgeburt oder Fehlgeburt anzeigen? Der beigezogene Arzt und die beigezogene Hebamme, „ohne Rücksicht
+    darauf, ob die Anzeige bereits von einer anderen Person erstattet wurde oder hätte erstattet werden sollen“; eine frühere
+    Anzeige ist deshalb keine Eingabe. -/
+def totgeburtAnzeigepflichtige (stichtag : Datum) (arztBeigezogen hebammeBeigezogen : Bool) : Option (List Beigezogen) :=
+  ab inKraft3 stichtag ((if arztBeigezogen then [.arzt] else []) ++ (if hebammeBeigezogen then [.hebamme] else []))
 
 /-! ## § 4: Behandelnder Arzt -/
 
@@ -344,9 +351,11 @@ theorem todesfallanzeige_faelle :
     anzeigepflichtig ⟨2005, 6, 30⟩ false .wohnung (fun _ => true) = none ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ false .anstalt (fun _ => false) = some (.trifft .anstaltsleiter) ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ false .sonst (fun _ => false) = some (.trifft .finder) ∧
-    anzeigepflichtig ⟨2026, 1, 1⟩ false .wohnung (fun _ => false) = some .niemandGenannt ∧
+    anzeigepflichtig ⟨2026, 1, 1⟩ false .wohnung (fun _ => false) = some .finderNachLesart ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ true .wohnung (fun _ => true) = some .nichtNachAbs1 ∧
-    totgeburtAnzeige ⟨2026, 1, 1⟩ true true = some true ∧ totgeburtAnzeige ⟨2026, 1, 1⟩ false false = some false := by decide
+    totgeburtAnzeigepflichtige ⟨2026, 1, 1⟩ true true = some [.arzt, .hebamme] ∧
+    totgeburtAnzeigepflichtige ⟨2026, 1, 1⟩ false true = some [.hebamme] ∧
+    totgeburtAnzeigepflichtige ⟨2026, 1, 1⟩ true false = some [.arzt] ∧ totgeburtAnzeigepflichtige ⟨2005, 6, 30⟩ true true = none := by decide
 
 theorem beschauer_faelle :
     beschauer ⟨2026, 1, 1⟩ true false false false = some .amtsarztBvb ∧

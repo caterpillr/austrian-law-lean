@@ -38,6 +38,19 @@
       "kurz": "SanG",
       "gesetzesnummer": "20001744",
       "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40221520",
+      "hash": "sha256:69f28d9c59c2721fc82838d46707a9578220448cba0cf17817c039a33c8e01e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "site/fristen.md"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
       "nummer": "29",
       "dokumentnummer": "NOR40027470",
       "hash": "sha256:9ff7b35f0774f6721430c185efa149c98dd02e520bd6509aea5b44106602d9e2",
@@ -45,6 +58,19 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/SanG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40027492",
+      "hash": "sha256:c4e48a794dad933c3ac4f4f75debac14fe2f4700af8299431dfcf72226a1b757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "site/fristen.md"
       ]
     },
     {

@@ -34,6 +34,8 @@ import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
 import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.SbgLBG.Grab
+import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
@@ -2663,6 +2665,23 @@ theorem grabstein_hinweis :
     VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false false = some .nein ∧
     VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false false = some .ja ∧
     VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true false = some .nein := by
+  decide +kernel
+
+/-- § 33 Abs 1 und 2 Salzburger Leichen- und Bestattungsgesetz: sechs Monate für die anderweitige Beisetzung; Grabgegenstände verfallen
+nach schriftlicher Aufforderung und drei Jahren Lagerung. -/
+theorem grabstein_salzburg_hinweis :
+    SbgLBG.Grab.gemeinschaftsgrabZulaessig ⟨2027, 7, 2⟩ ⟨2027, 1, 1⟩ false = some .ja ∧
+    SbgLBG.Grab.gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2027, 1, 1⟩ false = some .nein ∧
+    SbgLBG.Grab.verfallen ⟨2030, 1, 5⟩ ⟨2027, 1, 1⟩ true false = some .ja ∧
+    SbgLBG.Grab.verfallen ⟨2029, 12, 31⟩ ⟨2027, 1, 1⟩ true false = some .nein := by
+  decide +kernel
+
+/-- §§ 14 Abs 2 und 15 Abs 2 SanG: Fortbildung und Rezertifizierung dürfen noch in der Toleranzfrist nachgeholt werden; das späte
+Ende ist offen. -/
+theorem sanitaeter_rezertifizierung_hinweis :
+    SanG.Berufsberechtigung.toleranzRechtzeitig true ⟨2026, 12, 20⟩ ⟨2027, 12, 31⟩ = .ja ∧
+    SanG.Berufsberechtigung.toleranzRechtzeitig true ⟨2026, 12, 20⟩ ⟨2028, 1, 1⟩ = .offen ∧
+    SanG.Berufsberechtigung.toleranzRechtzeitig true ⟨2026, 12, 20⟩ ⟨2030, 2, 1⟩ = .nein := by
   decide +kernel
 
 /-- § 38 Abs 2 NÖ Bestattungsgesetz: Die Verlängerungsgebühr ist bis zum Ende der ablaufenden Benützungsdauer zu entrichten. -/

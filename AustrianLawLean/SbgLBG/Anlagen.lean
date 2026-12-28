@@ -385,7 +385,7 @@ theorem enteignung_covid :
 /-- Grenzen: Antrag 2. März 2026 (Ende 2. Juni 2026, Dienstag); Antrag 28. Februar 2026 (Ende 28. Mai, Donnerstag); Antrag 14. März 2026
     (Ende 14. Juni, ein Sonntag: am 15. Juni `offen`, ab 16. Juni eingetreten). Ein Altantrag
     vom 5. Jänner 2009 läuft ab 28. Dezember 2009 (§ 49 Abs 1); das Ende 28. März 2010 ist ein Sonntag. -/
-theorem fiktion_grenzen :
+theorem sbg_fiktion_grenzen :
     fiktion ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ none = some .nein ∧ fiktion ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ none = some .ja ∧
     fiktion ⟨2026, 3, 14⟩ ⟨2026, 6, 14⟩ none = some .nein ∧ fiktion ⟨2026, 3, 14⟩ ⟨2026, 6, 15⟩ none = some .offen ∧
     fiktion ⟨2026, 3, 14⟩ ⟨2026, 6, 16⟩ none = some .ja ∧

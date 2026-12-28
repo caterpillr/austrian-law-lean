@@ -58,9 +58,9 @@ def mindestdauerMonate (vollzeit : Bool) : Option Nat :=
 
 /-- § 35 Abs 1 (Lesart), nur die Ausbildung: eine vor dem Inkrafttreten (1. Jänner 1999) abgeschlossene Ausbildung ist anzuerkennen,
 wenn sie mindestens 18 volle Monate dauerte (Ende am Tag vor dem 18. Monatstag nach dem Beginn oder später). Endete sie nicht vor dem
-Inkrafttreten: `none`. `some false` sagt nichts über eine Anerkennung auf Grund einer Tätigkeit als Kardiotechniker. -/
+Inkrafttreten oder liegt das Ende vor dem Beginn (unmöglich): `none`. `some false` sagt nichts über eine Anerkennung auf Grund einer Tätigkeit als Kardiotechniker. -/
 def anerkennbarVorInkraft (beginn ende : Datum) : Option Bool :=
-  if Datum.lt ende ⟨1999, 1, 1⟩ then some (Datum.le (Datum.vortag (Datum.plusMonate beginn 18)) ende) else none
+  if Datum.le beginn ende && Datum.lt ende ⟨1999, 1, 1⟩ then some (Datum.le (Datum.vortag (Datum.plusMonate beginn 18)) ende) else none
 
 /-! ## Beispiele und Grenzen (beidseitig) -/
 
@@ -75,6 +75,15 @@ example : anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1998, 5, 31⟩ = some false 
 
 /-- Endet die Ausbildung erst mit dem Inkrafttreten oder später: `none`. -/
 example : anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1999, 1, 1⟩ = none := by decide
+
+/-- Ende vor dem Beginn ist unmöglich: keine Antwort. -/
+example : anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1997, 1, 1⟩ = none := by decide
+
+/-- Letzter Tag vor dem Inkrafttreten: noch erfasst. -/
+example : anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1998, 12, 31⟩ = some true := by decide
+
+/-- Beginn und Ende am selben Tag: möglich, aber zu kurz. -/
+example : anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1998, 1, 1⟩ = some false := by decide
 
 /-! ## Sätze -/
 
