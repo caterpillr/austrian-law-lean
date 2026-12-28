@@ -31,6 +31,7 @@ Gesucht am 28. Dezember 2026 in den Rechtssätzen und im Volltext: VwGH, OGH und
 * **Bewilligung oder Betrieb genau am Stichtag:** Ob das noch „bisher“ ist, sagt das Gesetz nicht. Das Ergebnis ist `offen`.
 * **Unterbrochener Betrieb und neuer Eigentümer:** Ob ein Spital den alten Schutz damit verliert, ist nicht geregelt und hier nicht modelliert.
 * **Umwandlung zu spät:** Welche Folgen das hat, sagt das Bundesgesetz nicht. Das Modell nennt nur den letzten Tag. Ob er sich an einem freien Tag verschiebt, ist `offen`.
+* **Verweis ins Leere:** § 65 Abs 4h verweist für Satellitendepartments auf § 2a Abs 5 Z 1 lit a. Diese Bestimmung hob BGBl. I Nr. 13/2019 auf. Was mit Satellitendepartments geschieht, regelt § 65b Abs 11.
 * **Verfahren vor dem 1. März 2011:** Das Gesetz sagt „jedenfalls“ nur für spätere. Für frühere entscheidet das Land, das Ergebnis ist `offen`.
 * **Beginn des Jahres für die Versicherung:** Das Gesetz stellt auf das Inkrafttreten der Novelle ab. Ob das im Land der Tag des Landesgesetzes ist, bleibt ungeklärt. Der Tag ist deshalb eine Eingabe.
 
@@ -106,7 +107,7 @@ def weiterhinGemeinnuetzig (s : Altspital) : Wertung :=
 /-- **Altes gemeinnütziges Privatspital:** Es darf auch nur Betten der Sonderklasse haben. Ein neues Spital mit denselben Betten ist nicht gemeinnützig. Ohne passende Satzung oder ohne die übrigen Merkmale hilft das Alter nicht. -/
 theorem altes_privatspital_bleibt_gemeinnuetzig :
     let heute : OeffentlicheSpitaeler.Spital := ⟨.ja, .ja, .ja, .ja, .ja, true, 100, 100⟩
-    weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, heute⟩ = .ja ∧ OeffentlicheSpitaeler.gemeinnuetzig heute = .nein ∧
+    weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, heute⟩ = .ja ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with bettenGesamt := 2, bettenSonderklasse := 2 }⟩ = .ja ∧ OeffentlicheSpitaeler.gemeinnuetzig heute = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1970, 1, 1⟩, stichtagWien, .ja, heute⟩ = .nein ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .nein, heute⟩ = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with ohneGewinnabsicht := .nein }⟩ = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with personalNimmtKeinGeld := false }⟩ = .nein := by decide
@@ -171,7 +172,7 @@ theorem alte_departments_umwandeln :
     [Alteinrichtung.unfallDepartment, .kieferDepartment, .basisversorgung, .unfallSatellit, .plastischeChirurgie].all (fun a => umwandlungszeitVorbei a ⟨2010, 1, 1⟩ ⟨2026, 12, 28⟩ == .ja) = true ∧
     [⟨2021, 1, 1⟩, ⟨2021, 1, 2⟩, ⟨2021, 1, 4⟩, ⟨2021, 1, 5⟩].map (umwandlungszeitVorbei .unfallSatellit ⟨2016, 1, 1⟩) = [.nein, .offen, .offen, .ja] ∧
     [⟨2015, 12, 31⟩, ⟨2016, 1, 1⟩].map (umwandlungszeitVorbei .kieferDepartment ⟨2010, 1, 1⟩) = [.nein, .ja] ∧
-    [⟨2020, 1, 1⟩, ⟨2020, 1, 3⟩].map (umwandlungszeitVorbei .basisversorgung ⟨2010, 1, 1⟩) = [.nein, .ja] ∧
+    [⟨2020, 1, 1⟩, ⟨2020, 1, 2⟩, ⟨2020, 1, 3⟩].map (umwandlungszeitVorbei .basisversorgung ⟨2010, 1, 1⟩) = [.nein, .offen, .ja] ∧
     umwandlungszeitVorbei .kieferDepartment ⟨2012, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ umwandlungszeitVorbei .kieferDepartment ⟨2011, 12, 31⟩ ⟨2026, 1, 1⟩ = .ja ∧
     umwandlungszeitVorbei .basisversorgung ⟨2017, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ umwandlungszeitVorbei .basisversorgung ⟨2016, 12, 31⟩ ⟨2026, 1, 1⟩ = .ja ∧
     umwandlungszeitVorbei .plastischeChirurgie ⟨2018, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ umwandlungszeitVorbei .plastischeChirurgie ⟨2017, 12, 31⟩ ⟨2026, 1, 1⟩ = .ja ∧
