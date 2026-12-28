@@ -55,7 +55,7 @@ theorem frauenhaus_zaehlt_nicht :
     **Antwort:** Nein. Ohne eigene Regel kann nur zum Jahresende mit vier Monaten Frist gekündigt werden, also bis 31. August
     (§ 60 Abs 4 Oö. SHG). Bei Verletzung der Vereinbarung oder von Arbeits- oder Sozialversicherungsrecht geht es jederzeit. -/
 theorem kuendigung_im_september :
-    kuendigungWirksam false false ⟨2026, 9, 15⟩ ⟨2026, 12, 31⟩ = some false ∧
-      kuendigungWirksam true false ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ = some true := by decide
+    kuendigungWirksam false false ⟨2026, 9, 15⟩ ⟨2026, 12, 31⟩ = some .nein ∧
+      kuendigungWirksam true false ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.OoeSozialhilfeTraeger
