@@ -7,13 +7,15 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 10000420, § 30a (`LOO40000928`, seit 1. 7. 1998), § 30c (`LOO40019075`, seit 1. 1. 2019), § 30d (`LOO40000931`,
-seit 1. 7. 1998), Abruf vom 28. Dezember 2026.
+seit 1. 7. 1998), § 69a (`LOO40000933`, seit 1. 7. 1998), Abruf vom 28. Dezember 2026.
 Quelle aller Zitate: RIS, CC BY 4.0.
 
 Zitate:
 * **§ 30a Abs 1**: „wobei das Ausmaß seiner Dienstverpflichtung 50% der regelmäßigen Wochendienstzeit nicht überschreiten darf.“
 * **§ 30d Abs 2 Z 2**: „durch Gewährung der erforderlichen freien Zeit bis zum Höchstausmaß von 90 Stunden je Kalenderjahr, bei
   Bürgermeistern bis zum Höchstausmaß von 180 Stunden je Kalenderjahr“.
+* **§ 69a Abs 2**: „dass bei Vertragslehrern die Gewährung der erforderlichen freien Zeit bis zum Höchstausmaß von 45
+  Unterrichtsstunden, bei Bürgermeistern bis zu 90 Unterrichtsstunden möglich ist.“
 * **§ 30d Abs 3**, Satz 2: „Dienstfreistellung darf nur in vollen Stunden gewährt werden.“
 * **§ 30d Abs 5**: „soll im Monatsdurchschnitt eines Kalenderhalbjahres acht Stunden, bei Bürgermeistern 16 Stunden nicht
   überschreiten. Die Dienstfreistellung soll im Monatsdurchschnitt eines Kalenderhalbjahres 78 Stunden nicht überschreiten.“
@@ -25,13 +27,13 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 30d: je 0 Treffer. Nach Wortlaut in den Entscheidungstexten wurde nicht gesucht. Zu §§ 30a und 30c wurde nicht abgefragt.
+Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 30d: je 0 Treffer. Nach Wortlaut in den Entscheidungstexten wurde nicht gesucht. Ebenso zu §§ 30a, 30c und 69a (LVwG ab 2014): je 0 Treffer.
 
 ## Befunde
 
 * **Mandatare in Nationalrat, Bundesrat und Landtag arbeiten höchstens halb**: Eine Freistellung unter 50 % genügt dem § 30a Abs 1 nicht
   (`freistellung_beispiele`).
-* **Bürgermeister bekommen die doppelte freie Zeit**: 180 statt 90 Stunden im Kalenderjahr, anteilig je begonnenem Monat
+* **Bürgermeister bekommen die doppelte freie Zeit**: 180 statt 90 Stunden im Kalenderjahr (Vertragslehrer: 90 statt 45 Unterrichtsstunden), anteilig je begonnenem Monat
   (`freieZeit_beispiele`).
 
 ## Lesarten
@@ -45,10 +47,11 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 30d: j
 
 ## Nicht modelliert
 
-* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt.
+* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt und die nicht
+  Verwaltungspraktikantin oder Verwaltungspraktikant ist (§ 72a Abs 3 nimmt §§ 15 bis 20, 28 und 30 bis 30d aus).
 
 * § 30a Abs 2, 4 und 5 (Festlegung des Prozentsatzes, Zuweisung eines Arbeitsplatzes, Entscheidung), § 30b (freie Zeit für die
-  Bewerbung: ‚erforderlich‘ ohne Zahl), § 30d Abs 4 (keine erhebliche Beeinträchtigung), die Folgen für Urlaub und Vorrückung.
+  Bewerbung: ‚erforderlich‘ ohne Zahl), § 69a Abs 1, die Folgen für Urlaub und Vorrückung.
 -/
 
 -- Modultabelle: §§ 30a, 30c, 30d OÖ LVBG, Mandate: 50 %, 90 und 180 Stunden | `freistellung_beispiele`, `freieZeit_beispiele`
@@ -66,9 +69,9 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 def freistellungGenuegt (stichtag : Datum) (prozent : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨1998, 7, 1⟩ = true ∨ 100 < prozent then none else some (decide (50 ≤ prozent))
 
-/-- § 30a Abs 3 Z 1 und 2: außer Dienst unter Entfall der Bezüge auf Antrag oder bei Ablehnung des zugewiesenen Arbeitsplatzes.
+/-- § 30a Abs 3 Z 1 und 2 (Nationalrat, Bundesrat, Landtag): außer Dienst unter Entfall der Bezüge auf Antrag oder bei Ablehnung des zugewiesenen Arbeitsplatzes.
     @key 10000420/p30a/abs3 -/
-def ausserDienstNationalrat (beantragt lehntZuweisungAb : Bool) : Bool :=
+def ausserDienstMandat (beantragt lehntZuweisungAb : Bool) : Bool :=
   beantragt || lehntZuweisungAb
 
 /-- § 30a Abs 3 letzter Satz: im Fall der Ablehnung ab dem Monatsersten nach Ablauf von zwei Monaten ab der Angelobung. -/
@@ -82,34 +85,38 @@ inductive Funktion where
   | rechnungshofNationalratVolksanwaltschaft
   | landesregierungLandesrechnungshof
   | europaParlamentOderKommission
-  | landtagsPraesidentOderKlubobmann
+  | ersterLandtagsPraesidentOderKlubobmann
   | sonstige
   deriving DecidableEq
 
-/-- § 30c: außer Dienst für die Dauer der Funktion. Für Landtagspräsidium und Klubobleute nur ohne Erklärung nach § 2 Abs 3 Oö.
+/-- § 30c: außer Dienst für die Dauer der Funktion. Für die Erste Präsidentin bzw. den Ersten Präsidenten des Landtags und Klubobleute nur ohne Erklärung nach § 2 Abs 3 Oö.
     Landes-Bezügegesetz 1998.
     @key 10000420/p30c -/
 def ausserDienstHoheFunktion (stichtag : Datum) (f : Funktion) (erklaerungAbgegeben : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2019, 1, 1⟩ = true then none
   else some (match f with
     | .sonstige => false
-    | .landtagsPraesidentOderKlubobmann => !erklaerungAbgegeben
+    | .ersterLandtagsPraesidentOderKlubobmann => !erklaerungAbgegeben
     | _ => true)
 
-/-- § 30d Abs 2 Z 2 und Abs 6: die freie Zeit in Stunden je Kalenderjahr: 90, für Bürgermeister 180, bei kürzerer Ausübung ein
+/-- § 30d Abs 2 Z 2, Abs 6 und § 69a Abs 2: die freie Zeit in Stunden je Kalenderjahr: 90, für Bürgermeister 180 (Vertragslehrer:
+    45 bzw. 90 Unterrichtsstunden), bei kürzerer Ausübung ein
     Zwölftel je begonnenem Monat. `none`: mehr als zwölf Monate oder Stichtag vor dem 1. 7. 1998.
-    @key 10000420/p30d/abs6 -/
-def freieZeit (stichtag : Datum) (buergermeister : Bool) (begonneneMonate : Nat) : Option Rat :=
+    @key 10000420/p30d/abs6
+    @key 10000420/p69a/abs2
+    @nicht-modelliert 10000420/p69a/abs1: Schuljahr statt Kalenderjahr bei § 30a Abs 2, dort nicht modelliert -/
+def freieZeit (stichtag : Datum) (vertragslehrer buergermeister : Bool) (begonneneMonate : Nat) : Option Rat :=
   if Datum.lt stichtag ⟨1998, 7, 1⟩ = true ∨ 12 < begonneneMonate then none
-  else some (((if buergermeister = true then 180 else 90) * begonneneMonate : Nat) / (12 : Rat))
+  else some (((if buergermeister = true then 2 else 1) * (if vertragslehrer = true then 45 else 90) * begonneneMonate : Nat) / (12 : Rat))
 
-/-- § 30d Abs 1 und 2: ist die Dienstfreistellung zu gewähren? Auf Ansuchen mit anteiliger Bezugskürzung, wenn weder
-    Dienstplanerleichterungen noch die freie Zeit genügen. `ja` heißt: zu gewähren.
+/-- § 30d Abs 1, 2 und 4: ist die Dienstfreistellung zu gewähren? Auf Ansuchen mit anteiliger Bezugskürzung, wenn weder
+    Dienstplanerleichterungen noch die freie Zeit genügen und der Dienstbetrieb nicht erheblich beeinträchtigt wird. `ja` heißt: zu
+    gewähren.
     @key 10000420/p30d/abs1
     @key 10000420/p30d/abs2
-    @nicht-modelliert 10000420/p30d/abs4: keine erhebliche Beeinträchtigung des Dienstbetriebs, ohne Zahl -/
-def freistellungZuGewaehren (ansuchenMitKuerzung : Bool) (genuegtAnderes : Wertung) : Wertung :=
-  if ansuchenMitKuerzung = true then genuegtAnderes.nicht else .nein
+    @key 10000420/p30d/abs4 -/
+def freistellungZuGewaehren (ansuchenMitKuerzung : Bool) (genuegtAnderes beeintraechtigt : Wertung) : Wertung :=
+  if ansuchenMitKuerzung = true then genuegtAnderes.nicht.und beeintraechtigt.nicht else .nein
 
 /-- § 30d Abs 3: die Freistellung verkürzt sich um die gewährte freie Zeit und wird nur in vollen Stunden gewährt.
     @key 10000420/p30d/abs3 -/
@@ -141,33 +148,35 @@ def wocheZulaessig (monatsdurchschnittStunden wocheStunden : Nat) : Bool :=
 theorem freistellung_beispiele :
     freistellungGenuegt ⟨2026, 1, 1⟩ 49 = some false ∧ freistellungGenuegt ⟨2026, 1, 1⟩ 50 = some true ∧
     freistellungGenuegt ⟨2026, 1, 1⟩ 101 = none ∧ freistellungGenuegt ⟨1998, 6, 30⟩ 60 = none ∧
-    ausserDienstNationalrat false false = false ∧ ausserDienstNationalrat false true = true ∧
+    ausserDienstMandat false false = false ∧ ausserDienstMandat false true = true ∧
     wirksamBeiAblehnung ⟨2026, 3, 15⟩ = ⟨2026, 6, 1⟩ ∧ wirksamBeiAblehnung ⟨2026, 11, 1⟩ = ⟨2027, 2, 1⟩ ∧
     wirksamBeiAblehnung ⟨2026, 10, 31⟩ = ⟨2027, 1, 1⟩ := by decide +kernel
 
 /-- § 30c: die Funktionen und die Erklärung. -/
 theorem funktion_beispiele :
     ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .europaParlamentOderKommission false = some true ∧
-    ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .landtagsPraesidentOderKlubobmann false = some true ∧
-    ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .landtagsPraesidentOderKlubobmann true = some false ∧
+    ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .ersterLandtagsPraesidentOderKlubobmann false = some true ∧
+    ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .ersterLandtagsPraesidentOderKlubobmann true = some false ∧
     ausserDienstHoheFunktion ⟨2019, 1, 1⟩ .landesregierungLandesrechnungshof true = some true ∧
     ausserDienstHoheFunktion ⟨2026, 1, 1⟩ .sonstige false = some false ∧
     ausserDienstHoheFunktion ⟨2018, 12, 31⟩ .bundesPraesidentRegierungStaatssekretaer false = none := by decide
 
 /-- § 30d Abs 2, 3, 5 und 6: freie Zeit, Freistellung in vollen Stunden, Sollwerte und Wochenhälfte. -/
 theorem freieZeit_beispiele :
-    freieZeit ⟨2026, 1, 1⟩ false 12 = some 90 ∧ freieZeit ⟨2026, 1, 1⟩ true 12 = some 180 ∧
-    freieZeit ⟨2026, 1, 1⟩ false 5 = some (75 / 2 : Rat) ∧ freieZeit ⟨2026, 1, 1⟩ true 13 = none ∧ freieZeit ⟨1998, 6, 30⟩ true 1 = none ∧
-    freistellungZuGewaehren true .nein = .ja ∧ freistellungZuGewaehren true .ja = .nein ∧ freistellungZuGewaehren false .nein = .nein ∧
-    freistellungZuGewaehren true .offen = .offen ∧ freistellungStunden 100 90 = 10 ∧ freistellungStunden 80 90 = 0 ∧
+    freieZeit ⟨2026, 1, 1⟩ false false 12 = some 90 ∧ freieZeit ⟨2026, 1, 1⟩ false true 12 = some 180 ∧
+    freieZeit ⟨2026, 1, 1⟩ false false 5 = some (75 / 2 : Rat) ∧ freieZeit ⟨2026, 1, 1⟩ false true 13 = none ∧ freieZeit ⟨1998, 6, 30⟩ false true 1 = none ∧
+    freieZeit ⟨2026, 1, 1⟩ true false 12 = some 45 ∧ freieZeit ⟨2026, 1, 1⟩ true true 12 = some 90 ∧
+    freistellungZuGewaehren true .nein .nein = .ja ∧ freistellungZuGewaehren true .ja .nein = .nein ∧
+    freistellungZuGewaehren false .nein .nein = .nein ∧ freistellungZuGewaehren true .nein .ja = .nein ∧
+    freistellungZuGewaehren true .offen .nein = .offen ∧ freistellungStunden 100 90 = 10 ∧ freistellungStunden 80 90 = 0 ∧
     sollGewahrt (.freieZeit false) 48 = true ∧ sollGewahrt (.freieZeit false) 49 = false ∧ sollGewahrt (.freieZeit true) 96 = true ∧
     sollGewahrt .freistellung 468 = true ∧ sollGewahrt .freistellung 469 = false ∧ wocheZulaessig 78 39 = true ∧
     wocheZulaessig 78 40 = false := by decide +kernel
 
 /-- § 30d Abs 2 Z 2 und Abs 6: Für jede Zahl begonnener Monate haben Bürgermeister doppelt so viel freie Zeit. -/
-theorem buergermeister_doppelt : ∀ n : Fin 13,
-    freieZeit ⟨2026, 1, 1⟩ true n.val = (freieZeit ⟨2026, 1, 1⟩ false n.val).map (fun a => 2 * a) := by decide +kernel
+theorem buergermeister_doppelt : ∀ (l : Bool) (n : Fin 13),
+    freieZeit ⟨2026, 1, 1⟩ l true n.val = (freieZeit ⟨2026, 1, 1⟩ l false n.val).map (fun a => 2 * a) := by decide +kernel
 
-example : freieZeit ⟨2026, 1, 1⟩ true 7 = (freieZeit ⟨2026, 1, 1⟩ false 7).map (fun a => 2 * a) := buergermeister_doppelt 7
+example : freieZeit ⟨2026, 1, 1⟩ true true 7 = (freieZeit ⟨2026, 1, 1⟩ true false 7).map (fun a => 2 * a) := buergermeister_doppelt true 7
 
 end AustrianLawLean.OoeLVBG.Mandat

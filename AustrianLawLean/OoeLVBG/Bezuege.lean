@@ -37,10 +37,17 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu §§ 13 u
 * **Die Leistungszulage zählt zu den 10 %.** Fällt sie weg, wird nur der Rest bis 10 % zusätzlich gekürzt (`kuerzung_beispiele`).
 * **Fünf-Prozent-Kürzung endet spätestens nach fünf Jahren**, auch wenn die Prüfung nie bestanden wird (`pruefung_beispiele`).
 
+## Übergang
+
+§ 81 Abs 1: Wer die Voraussetzungen des § 15 Abs 5 schon vor der Novelle 2009 erfüllt hat, wird ab deren Inkrafttreten für die dort
+vorgesehene Dauer gekürzt; dann ist als `beginn` dieser Tag einzusetzen.
+
 ## Lesarten
 
 * **§ 15 Abs 4:** „Einzurechnen“: Der Entfall der Leistungszulage ist ein Teil der 10 %. Ist die Leistungszulage selbst höher als 10 %
-  des Bezugs, sagt der Satz nichts über eine Rückzahlung: Das Modell gibt dann keinen zusätzlichen Abzug und `offen` über die Gesamthöhe.
+  des Bezugs, sagt der Satz nichts über eine Rückzahlung: `abzugBeurteilung` gibt dann keinen zusätzlichen Abzug; über die Gesamthöhe sagt es
+  nichts.
+* `monatsbezugCent` ist die Bezugsgröße des § 15 Abs 4 ohne Kinderbeihilfe, einschließlich der Leistungszulage vor ihrem Entfall (Lesart).
 * **§ 15 Abs 5:** „nach Ablauf von fünf Jahren“: Der letzte gekürzte Tag ist der Tag vor dem fünften Jahrestag des Beginns. Ob die Kürzung am
   Tag der erfolgreichen Prüfung noch gilt, ist offen.
 * **§ 80 Abs 7:** Die Übergangsregel betrifft nur, wer beim Inkrafttreten oder binnen sechs Monaten eine solche Beurteilung hatte
@@ -49,7 +56,8 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu §§ 13 u
 
 ## Nicht modelliert
 
-* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt.
+* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt und die nicht
+  Verwaltungspraktikantin oder Verwaltungspraktikant ist (§ 72a Abs 3 nimmt §§ 15 bis 20, 28 und 30 bis 30d aus).
 
 * § 13 Abs 1 bis 3 (Meldung der Verhinderung, Glaubhaftmachung, Untersuchung), der zumutbare Zeitraum für die Bescheinigung (Wertung; `saeumig`
   ist Eingabe), § 15 Abs 1a und 2 (Zusammensetzung des Monatsbezugs), § 16 bis § 19 (Einreihung, Überstellung), das Verfahren der
@@ -100,6 +108,22 @@ def abzugBeurteilung (stichtag : Datum) (gg2001 : Bool) (monatsbezugCent leistun
 /-- § 15 Abs 4 Satz 2: Beginn der Kürzung am Monatsersten nach der Festsetzung der Beurteilung. -/
 def kuerzungAb (festsetzung : Datum) : Datum :=
   if festsetzung.monat = 12 then ⟨festsetzung.jahr + 1, 1, 1⟩ else ⟨festsetzung.jahr, festsetzung.monat + 1, 1⟩
+
+/-- § 15 Abs 4 Satz 2: besteht die Kürzung am `tag`? Ab `ab` bis zu dem Monatsersten, der auf die nächste ‚entsprechend‘ lautende
+    Beurteilung folgt; an diesem Tag selbst offen. `naechste`: der Tag dieser Beurteilung, `none`, solange es keine gibt.
+    @key 10000420/p15/abs4 -/
+def kuerzungBesteht (ab : Datum) (naechste : Option Datum) (tag : Datum) : Wertung :=
+  if Datum.lt tag ab = true then .nein
+  else match naechste with
+    | none => .ja
+    | some n => if Datum.lt tag (kuerzungAb n) = true then .ja else if tag = kuerzungAb n then .offen else .nein
+
+/-- § 15 Abs 4: Beginn und Ende der 10-%-Kürzung. -/
+theorem kuerzungBesteht_beispiele :
+    kuerzungBesteht ⟨2026, 4, 1⟩ none ⟨2026, 3, 31⟩ = .nein ∧ kuerzungBesteht ⟨2026, 4, 1⟩ none ⟨2030, 1, 1⟩ = .ja ∧
+    kuerzungBesteht ⟨2026, 4, 1⟩ (some ⟨2027, 2, 10⟩) ⟨2027, 2, 28⟩ = .ja ∧
+    kuerzungBesteht ⟨2026, 4, 1⟩ (some ⟨2027, 2, 10⟩) ⟨2027, 3, 1⟩ = .offen ∧
+    kuerzungBesteht ⟨2026, 4, 1⟩ (some ⟨2027, 2, 10⟩) ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 
 /-- § 80 Abs 7: Ab wann die Kürzung bei einer Beurteilung im Übergang von 2007 erstmals wirkt: ab 1. 1. 2009, wenn die Person beim
     Inkrafttreten oder binnen sechs Monaten eine solche Beurteilung hatte.

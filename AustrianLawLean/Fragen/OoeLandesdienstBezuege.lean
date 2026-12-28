@@ -27,12 +27,12 @@ open AustrianLawLean.OoeLVBG.Zuteilung in
 Dienststelle zuteilen, obwohl der Dienstbetrieb auch anders aufrechterhalten werden könnte?
     **Antwort:** Nein. Ohne Zustimmung sind es höchstens 13 Wochen (§ 10a Abs 2); darüber nur, wenn der Betrieb anders nicht
     aufrechtzuerhalten ist (Abs 3). Gezählt werden im Modell Kalendertage. -/
-theorem frage_ooe_zuteilung_92_tage : zulaessig { muster with tageImJahr := 92, tageGesamt := 92 } = some .nein := by decide
+theorem frage_ooe_zuteilung_92_tage : zulaessig { muster with tageJeKalenderjahr := [92] } = some .nein := by decide
 
 open AustrianLawLean.OoeLVBG.Bezuege in
 /-- **Frage:** Kostet eine Dienstbeurteilung „nicht entsprechend“ 10 Prozent zusätzlich zur entfallenen Leistungszulage?
     **Antwort:** Nein. Der Entfall der Leistungszulage wird in die 10 Prozent eingerechnet (§ 15 Abs 4); zum Beispiel bleibt bei 3 000 Euro
-    Bezug und 200 Euro entfallener Zulage ein Abzug von 100 Euro. Gilt für Bedienstete, auf die das Oö. GG 2001 nicht anzuwenden ist. -/
+    Bezug (ohne Kinderbeihilfe, die Zulage vor ihrem Entfall mitgerechnet) und 200 Euro entfallener Zulage ein Abzug von 100 Euro. Gilt für Bedienstete, auf die das Oö. GG 2001 nicht anzuwenden ist. -/
 theorem frage_ooe_kuerzung_leistungszulage : abzugBeurteilung ⟨2026, 12, 28⟩ false 300000 20000 = some 10000 := by decide +kernel
 
 open AustrianLawLean.OoeLVBG.Bezuege in
