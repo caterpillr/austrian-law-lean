@@ -26,7 +26,8 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH/OGH-Rechtssätze, RIS-Normsuche vom 28. 12. 2026 (`Vbg Straßengesetz § 56`, `§ 58c`): 0 Treffer.
+RIS-Normsuche vom 28. 12. 2026 in den Rechtssätzen (OGH: `Vbg Straßengesetz § 56`; VwGH und VfGH: `Vlbg StraßenG`): kein Rechtssatz zu
+§§ 53 bis 57. Die Treffer des VfGH betreffen andere Bestimmungen oder frühere Stammfassungen. Entscheidungstexte nicht durchsucht.
 
 ## Geltungsbeginn
 
@@ -153,9 +154,6 @@ inductive Unterlage where
   | laermkarte
   | aktionsplan
   deriving DecidableEq, Repr
-
-/-- Ab diesem Tag gilt § 55 Abs 6 Satz 2 (LGBl. Nr. 4/2022). -/
-def verschiebungAb : Datum := ⟨2022, 7, 1⟩
 
 /-- Fällt die Überprüfung eines Aktionsplans, der am `ausgearbeitet` fertig war, in das Jahr 2023 und greift der Aufschub? -/
 def aufgeschoben (u : Unterlage) (ausgearbeitet : Datum) : Bool :=
