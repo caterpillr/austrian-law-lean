@@ -1,0 +1,239 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Faire-Wettbewerbsbedingungen-Gesetz (FWBG), 2. Abschnitt: Zahlungsfristen, Stornierung, Anwendungsbereich und Verbot unlauterer Handelspraktiken
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Gesetzesnummer 10002393, Fassung vom 28. Dezember 2026 (Abruf für diese Sitzung), CC BY 4.0. Dokumentnummern (NOR):
+§ 5a `NOR40240057`, § 5b `NOR40240058`, § 5c `NOR40240059`, § 5g `NOR40240063`, Anhang I `NOR40240067`, Anhang II `NOR40240068`,
+§ 11 `NOR40271391`. Der Abschnitt geht auf die Richtlinie (EU) 2019/633 zurück (Umsetzung; der Richtlinientext ist hier nicht Maßstab).
+Die Fassung ist die geltende; § 5a Abs 2 Z 6 ist laut RIS-Anmerkung mit Ablauf des 30. Dezember 2025 außer Kraft. Die Fassung des
+Anhangs I und § 5c stammt aus dem Bundesgesetz BGBl. I Nr. 239/2021; sie gilt nach § 11 Abs 5 seit dem Tag nach der Kundmachung.
+Liefervereinbarungen, die davor abgeschlossen wurden, mussten bis zum 1. Mai 2022 angepasst sein (§ 11 Abs 5 Satz 3). Das Modell
+rechnet nur Sachverhalte nach dieser Fassung.
+
+## Rechtsprechung
+
+Keine im Modell. Die Abfragen unter dem Gesetzestitel und dem Kürzel ‚FWBG‘ (Justiz, VwGH, VfGH; Rechtssätze und Entscheidungstexte)
+ergaben keine Treffer. Das RIS warnt, dass in der Justiz-Suche neuere Entscheidungen fehlen. Kartellgerichtliche Entscheidungen zu § 5c
+sind nicht abgefragt. Null Treffer heißen nur, dass unter dieser Abfrage nichts verzeichnet ist.
+
+## Geltungsbeginn
+
+Die Fassung des Anhangs I und des § 5c stammt aus dem Bundesgesetz BGBl. I Nr. 239/2021; sie gilt nach § 11 Abs 5 seit dem Tag nach der
+Kundmachung (der Tag steht nicht im hier abgerufenen Text). Liefervereinbarungen, die davor geschlossen wurden, mussten bis zum
+1. Mai 2022 angepasst sein (§ 11 Abs 5 Satz 3). Das Modell gibt deshalb für Zahlungen, Stornierungen, den Anwendungsbereich und das Verbot
+vor dem 1. Mai 2022 `offen` (Stichtag konservativ gewählt, `zahlungZulaessigAbStichtag`, `stornoKurzfristig`, `abschnittAnwendbarAm`).
+Der Anwendungsbereich ohne Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025) gibt für Lieferanten über 350 Mio. Euro bis zu diesem Tag
+`offen`, weil die außer Kraft getretene Z 6 nicht abgerufen ist.
+
+## Lesarten
+
+* Zahlungsfrist (Anhang I Z 1): Ob die Frist auf einem freien Tag auf den nächsten Werktag rückt, sagt der Text nicht. Das Modell
+  rechnet beide Enden (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`).
+* Lieferzeitraum (Anhang I Z 1, letzter Teil): „ist … anzunehmen, dass die vereinbarten Lieferzeiträume einen Monat nicht überschreiten“.
+  Das Modell liest die Fiktion so, dass der Lieferzeitraum spätestens einen Monat nach seinem Beginn endet; die Frist läuft dann von diesem
+  Ende. Ob der Satz so zu lesen ist, ist eine Lesart.
+* Stornierung (Anhang I Z 2): Die Regel gilt nur für verderbliche Erzeugnisse. Weniger als 30 Tage vor der Lieferung gilt in jedem Fall als
+  kurzfristig. Darüber hinaus entscheidet der Maßstab „nach vernünftigem Ermessen“ (nicht modelliert), das Modell sagt dafür `offen`, nie `nein`.
+* § 5g Abs 8, zweiter Satz: Ob eine Auskunft nach einem Bescheid (Abs 7) und eine unrichtige Auskunft nach Abs 8 Satz 1 zugleich
+  vorliegen, gilt der höhere Strafsatz (75 000 Euro). Das ist eine Lesart, weil der Text die beiden Sätze nicht gegeneinander abgrenzt.
+
+## Befunde
+
+* `zahlung_grenze_regelmaessig_verderblich`: Bei regelmäßiger Lieferung verderblicher Erzeugnisse, Lieferzeitraum-Ende 4. Mai 2026,
+  endet die Zahlungsfrist am 3. Juni 2026. Am 4. Juni (Fronleichnam) ist die Zahlung verboten, weil die Frist am 3. Juni endet und nicht
+  verschoben wird; der Feiertag wirkt darauf nicht.
+* `zahlung_spaeterer_zeitpunkt`: Legt der Lieferant den Betrag am 20. Mai fest, ist der spätere Zeitpunkt maßgeblich (Ende am 19. Juni).
+  Legt dagegen der Käufer den Betrag fest, zählt diese Festlegung nicht (letzter Satz der Z 1): die Frist endet am 3. Juni.
+* `storno_29_tage`: Eine Stornierung 29 Tage vor der Lieferung ist `ja` kurzfristig, 30 Tage vorher `offen`, nie `nein`.
+* `abschnitt_grenzen`: Die Umsatzgrenzen sind genau gezogen (Lieferant 2 Mio. Euro und Käufer 2 Mio. Euro: nicht erfasst; ein Cent mehr
+  beim Käufer: erfasst). Ist der Käufer nicht in der EU niedergelassen (Eingabe), gilt der Abschnitt nicht.
+* `verbot_nie_offen`: Das Verbot nach § 5c Abs 1 ist für die Praktiken der Anhänge nie `offen`, sobald die Tatfrage (entspricht dem
+  Anhang) beantwortet ist.
+* `auskunft_strafe`: Ohne Bescheid nach Abs 7 ist nur eine unrichtige oder irreführende Auskunft strafbar (25 000 Euro); nach einem
+  Bescheid jede fehlende, unvollständige oder unrichtige (75 000 Euro).
+
+## Nicht modelliert
+
+* § 1 bis § 4 (Verhaltensweisen unter Unternehmern, Lieferpflicht, Versorgungspflicht): Wertungen (‚sachlich gerechtfertigt‘,
+  ‚Nahversorgung gefährdet‘), keine Zahl oder Frist. § 8 Abs 1 (Geldstrafe bis 2 180 Euro für Verstöße gegen § 5 Abs 1 und 2, Verweis auf
+  § 370 GewO 1973) ist nicht formalisiert: der Betrag ist in der Fassung des RIS genannt, seine Aktualität ist nicht geprüft.
+* § 5a Abs 2 Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025): Anm. des RIS; der Wortlaut ist im RIS-Text nicht enthalten.
+* § 5a Abs 3 (Dienstleistungen nach den Anhängen) und § 5b (Begriffe, Jahresumsatz nach Empfehlung 2003/361/EG): Eingabe, nicht formalisiert.
+* § 5c Abs 3 (Ausnahmen für Schulprogramme, Gesundheitsbehörden, Weinmusterverträge) und Anhang I Z 6 Satz 2: Eingabe `ausnahme` in
+  `verbotNach5c`, deren Voraussetzungen nicht formalisiert sind. § 5c Abs 2 (Wertaufteilungsklausel, Verzug nach UGB) und Abs 5 (Nichtigkeit): nicht modelliert.
+* Anhang I Z 3 bis 11 und Anhang II Z 1 bis 6: Tatbestände, die als Tatfrage in die Eingabe gehen; keine Zahl und keine Frist,
+  außer den oben genannten. Die Tatbestände sind nicht formalisiert.
+* § 5g Abs 1 bis 7 und 9 (Verfahren vor der Ermittlungsbehörde, Rechtsmittelfristen, einstweilige Verfügungen): § 5g Abs 7 (zwei
+  Wochen für den Antrag auf aufschiebende Wirkung) wäre rechenbar; nicht geprüft.
+* § 6 (Kartellgericht, Geldbuße bis 500 000 Euro, Bemessung), § 7 (Verfahren, Gerichtsgebühr 70 bis 3 500 Euro), § 5d bis § 5f
+  (Erstanlaufstelle, Schlichtung): Organisation und Bemessung; nicht formalisiert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 5a, 5c, 5g, 11 und Anhang I, II FWBG (Zahlungsfristen, Stornierung, Anwendungsbereich, Verbot unlauterer Praktiken) | `zahlung_grenze_regelmaessig_verderblich`, `abschnitt_grenzen`
+namespace AustrianLawLean.FWBG.Wettbewerb
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Die Tatsachen einer Liefervereinbarung für die Zahlungsfrist (Anhang I Z 1). Alle Felder sind Eingaben. -/
+structure Zahlungsfall where
+  /-- Regelmäßige Lieferung nach der Liefervereinbarung (lit a) oder keine (lit b). -/
+  regelmaessig : Bool
+  /-- Verderbliche Agrar- und Lebensmittelerzeugnisse (30 statt 60 Tage). -/
+  verderblich : Bool
+  /-- Beginn des vereinbarten Lieferzeitraums (lit a; für die Fiktion eines Monats). -/
+  lieferzeitraumBeginn : Datum
+  /-- Ende des vereinbarten Lieferzeitraums, in dem geliefert wurde (lit a). -/
+  lieferzeitraumEnde : Datum
+  /-- Tag der Lieferung (lit b). -/
+  lieferung : Datum
+  /-- Tag, an dem der zu zahlende Betrag festgelegt wurde. -/
+  festlegung : Datum
+  /-- Der Käufer legt den zu zahlenden Betrag fest (letzter Satz der Z 1). -/
+  vonKaeuferFestgelegt : Bool
+
+/-- Anhang I Z 1 lit a (30 oder 60 Tage). -/
+def zahlungsTage (f : Zahlungsfall) : Nat :=
+  if f.verderblich then 30 else 60
+
+/-- Beginn der Zahlungsfrist. Basis: Ende des Lieferzeitraums (lit a) oder Tag der Lieferung (lit b). Ohne Festlegung durch den Käufer
+    zählt der spätere der beiden Zeitpunkte (Basis und Festlegung); legt der Käufer den Betrag fest, bleibt es bei der Basis. -/
+def zahlungsBeginn (f : Zahlungsfall) : Datum :=
+  -- Lesart (Anhang I Z 1, letzter Teil): Der Lieferzeitraum gilt als höchstens einen Monat lang, also endet er spätestens einen Monat nach seinem Beginn.
+  let ende := if Datum.le f.lieferzeitraumEnde (Datum.plusMonate f.lieferzeitraumBeginn 1)
+    then f.lieferzeitraumEnde else Datum.plusMonate f.lieferzeitraumBeginn 1
+  let basis := if f.regelmaessig then ende else f.lieferung
+  if f.vonKaeuferFestgelegt then basis
+  else if Datum.le basis f.festlegung then f.festlegung
+  else basis
+
+/-- Der rechnerische letzte Tag der Zahlungsfrist: Beginn plus 30 bzw. 60 Tage. -/
+def zahlungsRechnerisch (f : Zahlungsfall) : Datum :=
+  Datum.plusTage (zahlungsBeginn f) (zahlungsTage f)
+
+/-- Anhang I Z 1: Eine Zahlung ‚mehr als 30 Tage‘ (bzw. 60) nach dem Beginn ist verboten. `ja`: die Zahlung am Tag `zahlung`
+    ist zulässig (bis zum rechnerischen Tag). `nein`: nach dem Tag, an dem die Frist endet (auch verschoben). Dazwischen `offen`
+    (Lesart der Verschiebung). -/
+def zahlungZulaessig (f : Zahlungsfall) (zahlung : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (zahlungsRechnerisch f) zahlung
+
+/-- Anhang I in der Fassung BGBl. I Nr. 239/2021 gilt für Zahlungen ab dem 1. Mai 2022 (Stichtag der Anpassungsfrist, § 11 Abs 5 Satz 3).
+    Lesart: Ältere Vereinbarungen mussten bis dahin angepasst sein; eine Zahlung davor ist `offen`, danach gilt die Antwort aus `zahlungZulaessig`. -/
+def zahlungZulaessigAbStichtag (f : Zahlungsfall) (zahlung : Datum) : Wertung :=
+  if Datum.lt zahlung ⟨2022, 5, 1⟩ then .offen else zahlungZulaessig f zahlung
+
+/-- Anhang I Z 2 gilt nur für verderbliche Erzeugnisse (`verderblich`), sonst `offen` (nicht geregelt). Eine Stornierung weniger als
+    30 Tage vor der Lieferung gilt in jedem Fall als kurzfristig (`ja`). Sonst bleibt der Maßstab „nach vernünftigem Ermessen“ offen.
+    Vor dem 1. Mai 2022 `offen` (Stichtag, siehe Dateikopf). -/
+def stornoKurzfristig (verderblich : Bool) (lieferung storno : Datum) : Wertung :=
+  if !verderblich then .offen
+  else if Datum.lt storno ⟨2022, 5, 1⟩ then .offen
+  else if Datum.le storno lieferung && Datum.lt lieferung (Datum.plusTage storno 30) then .ja else .offen
+
+/-- § 5a Abs 2 Z 1 bis 5 (ohne Z 6, siehe `abschnittAnwendbarAm`), Beträge in Cent. Die Umsätze sind Eingaben (nach Empfehlung 2003/361/EG).
+    `inEU`: Lieferant oder Käufer ist in der EU niedergelassen (Abs 3, eines von beiden genügt; Eingabe).
+    `oeffentlicherKaeufer`: Abs 4 erfasst dann alle Lieferanten bis 350 Mio. Euro. -/
+def abschnittAnwendbar (inEU oeffentlicherKaeufer : Bool) (lieferant kaeufer : Nat) : Bool :=
+  inEU &&
+  (if oeffentlicherKaeufer then decide (lieferant ≤ 35000000000)
+   else (decide (lieferant ≤ 200000000) && decide (200000000 < kaeufer))
+     || (decide (200000000 < lieferant) && decide (lieferant ≤ 1000000000) && decide (1000000000 < kaeufer))
+     || (decide (1000000000 < lieferant) && decide (lieferant ≤ 5000000000) && decide (5000000000 < kaeufer))
+     || (decide (5000000000 < lieferant) && decide (lieferant ≤ 15000000000) && decide (15000000000 < kaeufer))
+     || (decide (15000000000 < lieferant) && decide (lieferant ≤ 35000000000) && decide (35000000000 < kaeufer)))
+
+/-- Vereinbarungen vor dem 1. Mai 2022 sind `offen` (Geltungsbeginn, oben), auch wenn die neue Frist sonst `ja` sagen würde. -/
+theorem zahlung_altvertrag :
+    zahlungZulaessigAbStichtag ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2022, 4, 30⟩ = .offen ∧
+    zahlungZulaessigAbStichtag ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 6, 4⟩ = .nein := by decide
+
+/-- § 5c Abs 1 und 3: Der Tatbestand (die Praktik entspricht dem Anhang) ist eine Eingabe. Anhang I ist verboten, außer eine Ausnahme
+    trifft zu (`ausnahme`: § 5c Abs 3 für Z 1 lit a, oder Anhang I Z 6 Satz 2; Eingabe). Anhang II ist verboten, außer die Praktik ist
+    klar und eindeutig vereinbart (`vereinbart`). `nein`: nicht verboten nach § 5c Abs 1. -/
+inductive Anhang where
+  | eins
+  | zwei
+
+def verbotNach5c (anhang : Anhang) (vereinbart ausnahme : Bool) : Wertung :=
+  match anhang with
+  | .eins => if ausnahme then .nein else .ja
+  | .zwei => if vereinbart then .nein else .ja
+
+/-- § 5g Abs 8 (Geldstrafe bei Auskünften, Cent): 75 000 Euro nach einem Bescheid nach Abs 7 bei keiner, unvollständigen oder
+    unrichtigen Auskunft; sonst 25 000 Euro bei einer unrichtigen oder irreführenden Auskunft. `none`: dieser Absatz trifft es nicht. -/
+def auskunftsStrafeHoechst (nachBescheid keineOderUnvollstaendig unrichtigOderIrrefuehrend : Bool) : Option Nat :=
+  if nachBescheid && (keineOderUnvollstaendig || unrichtigOderIrrefuehrend) then some 7500000
+  else if unrichtigOderIrrefuehrend then some 2500000
+  else none
+
+/-- Ein Lieferzeitraum-Ende am 4. Mai 2026 (Montag), verderbliche Ware, regelmäßige Lieferung: die Frist endet am 3. Juni 2026. -/
+theorem zahlung_grenze_regelmaessig_verderblich :
+    zahlungZulaessig ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 6, 3⟩ = .ja ∧
+    zahlungZulaessig ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 6, 4⟩ = .nein := by decide
+
+/-- Legt der Lieferant am 20. Mai fest, endet die Frist am 19. Juni. Legt der Käufer fest, bleibt das Ende am 3. Juni. -/
+theorem zahlung_spaeterer_zeitpunkt :
+    zahlungZulaessig ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 20⟩, false⟩ ⟨2026, 6, 19⟩ = .ja ∧
+    zahlungZulaessig ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 20⟩, false⟩ ⟨2026, 6, 20⟩ = .nein ∧
+    zahlungZulaessig ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 20⟩, true⟩ ⟨2026, 6, 4⟩ = .nein := by decide
+
+/-- Lit b (keine regelmäßige Lieferung, nicht verderblich): 60 Tage ab der Lieferung am 4. Mai 2026 enden am 3. Juli 2026. -/
+theorem zahlung_lit_b :
+    zahlungZulaessig ⟨false, false, ⟨2026, 5, 4⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 7, 3⟩ = .ja ∧
+    zahlungZulaessig ⟨false, false, ⟨2026, 5, 4⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 7, 4⟩ = .nein := by decide
+
+/-- Stornierung 29 Tage vor der Lieferung ist kurzfristig, 30 Tage vorher ist es `offen`, nie `nein`. -/
+theorem storno_29_tage :
+    stornoKurzfristig true ⟨2026, 6, 10⟩ ⟨2026, 5, 12⟩ = .ja ∧
+    stornoKurzfristig true ⟨2026, 6, 10⟩ ⟨2026, 5, 11⟩ = .offen ∧
+    stornoKurzfristig false ⟨2026, 6, 10⟩ ⟨2026, 5, 12⟩ = .offen := by decide
+
+/-- Anwendungsbereich mit Stichtag: vor dem 1. Mai 2022 `offen`; Lieferanten über 350 Mio. Euro bis zum 30. Dezember 2025 `offen`
+    (Z 6 war damals in Kraft, ihr Wortlaut ist nicht abgerufen); danach `ja` oder `nein` nach Z 1 bis 5 und Abs 4. -/
+def abschnittAnwendbarAm (stichtag : Datum) (inEU oeffentlicherKaeufer : Bool) (lieferant kaeufer : Nat) : Wertung :=
+  if Datum.lt stichtag ⟨2022, 5, 1⟩ then .offen
+  else if Datum.le stichtag ⟨2025, 12, 30⟩ && decide (35000000000 < lieferant) then .offen
+  else if abschnittAnwendbar inEU oeffentlicherKaeufer lieferant kaeufer then .ja else .nein
+
+theorem abschnitt_am :
+    abschnittAnwendbarAm ⟨2021, 12, 1⟩ true false 200000000 200000001 = .offen ∧
+    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true false 35000000001 1000000001 = .offen ∧
+    abschnittAnwendbarAm ⟨2026, 1, 1⟩ true false 35000000001 1000000001 = .nein ∧
+    abschnittAnwendbarAm ⟨2026, 1, 1⟩ true false 200000001 1000000001 = .ja := by decide
+
+/-- Die Umsatzgrenzen sind genau gezogen: 2 Mio. Euro beim Lieferanten und 2 Mio. Euro beim Käufer sind nicht erfasst; ein Cent mehr
+    beim Käufer ist erfasst. Ein Lieferant über 2 Mio. Euro und ein Käufer über 10 Mio. Euro sind erfasst (Z 2). -/
+theorem abschnitt_grenzen :
+    abschnittAnwendbar true false 200000000 200000001 = true ∧
+    abschnittAnwendbar true false 200000000 200000000 = false ∧
+    abschnittAnwendbar true false 200000001 1000000001 = true ∧
+    abschnittAnwendbar true false 200000001 1000000000 = false ∧
+    abschnittAnwendbar true true 35000000000 0 = true ∧
+    abschnittAnwendbar true true 35000000001 0 = false ∧
+    abschnittAnwendbar false false 200000000 200000001 = false := by decide
+
+/-- Das Verbot nach § 5c Abs 1 ist nie `offen`, sobald die Tatfrage beantwortet ist. -/
+theorem verbot_nie_offen (a : Anhang) (v w : Bool) : verbotNach5c a v w ≠ .offen := by
+  cases a <;> cases v <;> cases w <;> decide
+
+/-- § 5c Abs 1: Anhang I ist verboten, Anhang II nur ohne klare Vereinbarung. -/
+theorem verbot_beispiele :
+    verbotNach5c .eins false false = .ja ∧
+    verbotNach5c .eins false true = .nein ∧
+    verbotNach5c .zwei true false = .nein ∧
+    verbotNach5c .zwei false false = .ja := by decide
+
+/-- § 5g Abs 8: ohne Bescheid nur unrichtige oder irreführende Auskünfte (25 000 Euro); nach einem Bescheid auch fehlende oder
+    unvollständige (75 000 Euro). -/
+theorem auskunft_strafe :
+    auskunftsStrafeHoechst false true false = none ∧
+    auskunftsStrafeHoechst false false true = some 2500000 ∧
+    auskunftsStrafeHoechst true true false = some 7500000 ∧
+    auskunftsStrafeHoechst true false false = none := by decide
+
+end AustrianLawLean.FWBG.Wettbewerb
