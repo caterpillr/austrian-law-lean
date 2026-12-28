@@ -937,8 +937,10 @@ import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
+import AustrianLawLean.BgldWFG.Foerderungswerber
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
+import AustrianLawLean.BgldWFG.Uebernahme
 import AustrianLawLean.BglGVG.Auslaender
 import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
@@ -2593,6 +2595,7 @@ import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.WohnbauAusnahmen
 import AustrianLawLean.Fragen.WohnbauBestand
 import AustrianLawLean.Fragen.Wohnbaufoerderung
+import AustrianLawLean.Fragen.WohnbaufoerderungFoerderbar
 import AustrianLawLean.Fragen.WohnbaufoerderungKaernten
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
 import AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
@@ -4140,8 +4143,10 @@ import AustrianLawLean.OoeTanzG.Betrieb
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeTourismusG.Campieren
 import AustrianLawLean.OoeWBFG.Beihilfe
+import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.OoeWBFG.Kuendigung
+import AustrianLawLean.OoeWBFG.Voraussetzungen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung

@@ -942,8 +942,10 @@
 | [`BgldStrG/Enteignung.lean`](AustrianLawLean/BgldStrG/Enteignung.lean) | §§ 28, 30, 31 Burgenländisches Straßengesetz 2005 (Mindestentschädigung bei Wohnung oder Betrieb, Vollzug, Rückübereignung) | `ausfuehrungsfrist_hoechstens_ein_jahr`, `ersatz_mindestens` |
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
+| [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
+| [`BgldWFG/Uebernahme.lean`](AustrianLawLean/BgldWFG/Uebernahme.lean) | §§ 7, 8 Bgld. WFG 2018 | `umstaende_verlangen_sicherstellung` |
 | [`BglGVG/Auslaender.lean`](AustrianLawLean/BglGVG/Auslaender.lean) | §§ 2, 3, 11, 12 Bgld. GVG (Ausländer, Gleichstellung, Genehmigung) | `gleichgestellte_frei`, `zehn_jahre` |
 | [`BglGVG/Erwerber.lean`](AustrianLawLean/BglGVG/Erwerber.lean) | §§ 2, 4, 5 Bgld. GVG 2007 | `ein_anteil_genuegt`, `angehoerigenAusnahme` |
 | [`BglGVG/Genehmigung.lean`](AustrianLawLean/BglGVG/Genehmigung.lean) | §§ 4, 5 Bgld. GVG 2007 | `ergebnis`, `versagen_wenn_keine_voraussetzung`, `untersagen_geht_vor` |
@@ -3418,8 +3420,10 @@
 | [`OoeTanzG/Bewilligung.lean`](AustrianLawLean/OoeTanzG/Bewilligung.lean) | §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss` |
 | [`OoeTourismusG/Campieren.lean`](AustrianLawLean/OoeTourismusG/Campieren.lean) | Campieren: Verordnung der Gemeinde, Duldung ohne Gewinnabsicht (§ 76 Oö. TourismusG) | `ooe_duldung` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
+| [`OoeWBFG/FoerderbarePerson.lean`](AustrianLawLean/OoeWBFG/FoerderbarePerson.lean) | § 2 Z 12 und 13, § 6 Abs 9 bis 14 Oö. WBFG 1993 | `gleichbehandelt_ohne_nachweise`, `ausnahmen_nicht_fuer_hauptwohnsitz` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
 | [`OoeWBFG/Kuendigung.lean`](AustrianLawLean/OoeWBFG/Kuendigung.lean) | §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `verbot_nur_darlehen`, `mindestanteil_partner_ohne_gleichstellung`, `bauzuschuss_nur_bei_auflagen` |
+| [`OoeWBFG/Voraussetzungen.lean`](AustrianLawLean/OoeWBFG/Voraussetzungen.lean) | § 6 Abs 2, 3, 6, §§ 11 bis 13, 16 Abs 1, 17 Oö. WBFG 1993 | `eigenheim_ohne_flaechengrenze`, `beispiel_traeger_unterschied` |
 | [`ORFBeitrG/Befreiung.lean`](AustrianLawLean/ORFBeitrG/Befreiung.lean) | §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026` |
 | [`ORFBeitrG/Beitragspflicht.lean`](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) | §§ 2, 3, 4, 6, 7, 8 ORFBeitrG, § 31 Abs 19 ORF-G, VwGH Ra 2025/15/0009, Ra 2025/15/0014 | `einmal_je_adresse`, `betriebsstaette_verdraengt_privatpflicht`, `fassungen_unterschiedlich`, `deckel_100`, `staffelung_monoton` |
 | [`ORFBeitrG/Meldung.lean`](AustrianLawLean/ORFBeitrG/Meldung.lean) | § 9 Abs 1, 5 ORF-Beitrags-Gesetz 2024 | `orf_meldung_beispiele` |
