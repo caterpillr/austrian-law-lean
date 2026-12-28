@@ -66,6 +66,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean",
         "AustrianLawLean/KFG/Begutachtung.lean",
         "AustrianLawLean/KFG/Kennzeichen.lean"
       ],
@@ -85,6 +86,7 @@
       "notiz": "Nur Abs 51 Z 2 (Inkrafttreten § 57a Abs 3 am 19. Mai 2027) ist zitiert.",
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Inkrafttreten.lean",
         "AustrianLawLean/KFG/Strafrahmen.lean",
         "AustrianLawLean/KFG/Zulassungsstelle.lean"
       ]
@@ -2034,6 +2036,162 @@
       "dateien": [
         "AustrianLawLean/KFG/Typenschein.lean"
       ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40029623",
+      "hash": "sha256:7695cede17bee8c0def0f87d31de596d97ac9449d73f8d5c314f6523c8704ff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40277060",
+      "hash": "sha256:6566dc80057c0bea2aa9393ba214b814ee425987ee13a6508581c8df721db8eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "131a",
+      "dokumentnummer": "NOR40277061",
+      "hash": "sha256:b63f189f18a11be0a529446a39450122e7b8259b722deffd4e7bd699a309c4d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "NOR40277062",
+      "hash": "sha256:053e1130e597b8f7f976a03ec6f99c35d19f132e2fac3655e385b3feef03872f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40277059",
+      "hash": "sha256:6f8b456b23012d7763727880cda3de6c0e8c3d98318e9f465f87ff700f3fa462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40251930",
+      "hash": "sha256:eea5c0b28039ec32bdd347e9558bbaf6cd726a4b88bddebfd90c207023b28c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40089399",
+      "hash": "sha256:eb5b9818221e054da1f2651798cead9b8796447442fb1da4555738cb60250562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12147272",
+      "hash": "sha256:ffc18ded535bccdb9a3c98c07c233d11e589ef8623ce08c03e42766f07b769cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40026766",
+      "hash": "sha256:871e27a63788272d460d5f227dca453f747f15817d597adc98fc91489ed73234",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR40251934",
+      "hash": "sha256:9cdc8d6a0100143ba364c0e59730f54875e1026be443fca1baf3357e8b0aff53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "134b",
+      "dokumentnummer": "NOR40213209",
+      "hash": "sha256:82941e9f02921902015a1a36daae93837b43a10b58640c5116a5d1c6ba53fd2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40277065",
+      "hash": "sha256:37954d983bb0addc22660197af164033cc9032edc786d41a8be0e33a64fbf960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2531,6 +2689,7 @@
       "norm": "KFG 1967 §134",
       "gericht": "Vwgh",
       "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean",
         "AustrianLawLean/KFG/Strafrahmen.lean"
       ]
     },
@@ -3087,6 +3246,318 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Fahrzeugteile.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §124",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §124",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §124",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §125",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §125",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §127",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §127",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §127",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §128",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §128",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §128",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §129",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §129",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §129",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §130",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §130",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §130",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §131b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Beiraete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §132",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §132",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §132",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §133",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §133",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §133",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/AlteFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §135",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §135",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §135",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §136",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §136",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §136",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Inkrafttreten.lean"
       ]
     }
   ]

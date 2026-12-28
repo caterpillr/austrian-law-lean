@@ -127,16 +127,27 @@ Einstufung nach Anhang III der Richtlinie wird als Parameter übernommen.
 ## Nicht modelliert
 
 * Die Tatbestände selbst (Lenk- und Ruhezeiten, Kontrollgerät, Verordnung (EG) Nr. 561/2006, (EU) Nr.
-  165/2014, AETR), Anhang III der Richtlinie 2006/22/EG, Abs 1a (Tatort bei Auslandsfahrten), Abs 1d
-  (Reifenkennzeichnung), Abs 3c und 3d (siehe `KFG/Strafen`), Abs 4 Satz 2 und 3 (Beschlagnahme nach § 37a
+  165/2014, AETR), Anhang III der Richtlinie 2006/22/EG, Abs 3c und 3d (siehe `KFG/Strafen`), Abs 4 Satz 2 und 3 (Beschlagnahme nach § 37a
   VStG; Lenker als Vertreter siehe `KFG/Strafen`).
 * Der Kostenersatz nach §§ 58 Abs 4, 101 Abs 7, 102 Abs 12, Verhältnismäßigkeit (Abs 4a Satz 2), der
   Verfall im Verfahren, Strafbemessung, Verjährung und Kumulation.
 
+* @nicht-modelliert 10011384/p134/abs1a/s1/satz2: Tatort ist der Ort der Kontrolle in Österreich.
+* @nicht-modelliert 10011384/p134/abs1c/z2: Hersteller müssen den Prüfstellen technische Angaben liefern.
+* @nicht-modelliert 10011384/p134/abs1c/s1/satz2: Auch der Versuch ist strafbar.
+* @nicht-modelliert 10011384/p134/abs1d: Falsche Kennzeichnung von Reifen kostet bis 10 000 Euro.
+* @nicht-modelliert 10011384/p134/abs3a/satz1: Aufzeichnungen des Fahrtschreibers sind Beweise für zu hohes Tempo.
+* @nicht-modelliert 10011384/p134/abs3a/z2/satz2: § 2 Abs 1 VStG bleibt unberührt.
+* @nicht-modelliert 10011384/p134/abs3b/satz1: Messungen nach der StVO zählen auch für das Tempo nach dem KFG.
+* @nicht-modelliert 10011384/p134/abs3b/satz2: Tatort der Abschnittskontrolle ist die Messstrecke.
+* @nicht-modelliert 10011384/p134/abs3b/satz4: Zuständig ist die Behörde am Ende der Messstrecke.
+* @nicht-modelliert 10011384/p134/abs4a/satz2: Schonung der Person und Verhältnismäßigkeit.
+* @nicht-modelliert 10011384/p134/abs4b/satz2: Verfahren nach § 37 VStG.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 134 Abs 1 bis 8, § 135 Abs 51 KFG | `mindeststrafe_monoton`, `sofortkassa_ueber_vstg_grenze`, `sicherheit_novelle`, `sicherheit_beendet_alles`
+-- Modultabelle: § 134 Abs 1 bis 8, § 135 Abs 51 KFG | `lenkzeit_im_ausland`, `mindeststrafe_monoton`, `sofortkassa_ueber_vstg_grenze`, `sicherheit_novelle`, `sicherheit_beendet_alles`
 
 namespace AustrianLawLean.KFG.Strafrahmen
 
@@ -160,7 +171,11 @@ inductive Schwere where
   deriving DecidableEq, Repr
 
 /-- § 134 Abs 1b Satz 2 KFG: Mindeststrafe in Euro. Für geringfügige und nicht eingestufte Verstöße nennt
-    Abs 1b keine (0 heißt: keine Mindeststrafe aus Abs 1b). -/
+    Abs 1b keine (0 heißt: keine Mindeststrafe aus Abs 1b).
+    * @key 10011384/p134/abs1b/satz1
+    * @key 10011384/p134/abs1b/satz2
+    * @key 10011384/p134/abs1b/satz3
+    * @key 10011384/p134/abs1b/satz4 -/
 def mindeststrafeEuro : Schwere → Nat
   | .nichtEingestuft => 0
   | .geringfuegig => 0
@@ -200,13 +215,37 @@ theorem mindeststrafe_monoton (a b : Schwere) (h : a.rang ≤ b.rang) :
 theorem mindeststrafe_unter_hoechststrafe (s : Schwere) : mindeststrafeEuro s ≤ hoechststrafeEuro := by
   cases s <;> decide
 
+/-! ## Taten von Lkw- und Buslenkern im Ausland (Abs 1a) -/
+
+/-- § 134 Abs 1a KFG: Wird ein Verstoß gegen die Regeln für Fahrpersonal (Lenkzeiten, Kontrollgerät) in Österreich
+    bestraft, obwohl er im Ausland begangen wurde? `imGeltungsbereich`: auf einer Strecke, für die diese Regeln
+    gelten. Nicht, wenn der Verstoß in Österreich nicht mehr andauert und der Lenker nachweist, dass er
+    dafür schon im Ausland bestraft wurde.
+    * @key 10011384/p134/abs1a/satz1
+    * @key 10011384/p134/abs1a/z1
+    * @key 10011384/p134/abs1a/z2
+    * @key 10011384/p134/abs1a/z3
+    * @key 10011384/p134/abs1a/z4
+    * @key 10011384/p134/abs1a/s1/satz1
+    * @key 10011384/p134/abs1a/s1/satz3 -/
+def auslandstatBestraft (fahrpersonalregel imGeltungsbereich dauertAn auslandsstrafeNachgewiesen : Bool) : Bool :=
+  fahrpersonalregel && imGeltungsbereich && (dauertAn || !auslandsstrafeNachgewiesen)
+
+/-- Beispiele: Zu lange Lenkzeit im Ausland wird auch in Österreich bestraft, außer sie ist vorbei und im
+    Ausland schon bestraft. Für andere Verstöße gilt Abs 1a nicht. -/
+theorem lenkzeit_im_ausland :
+    auslandstatBestraft true true false false = true ∧ auslandstatBestraft true true false true = false ∧
+    auslandstatBestraft true true true true = true ∧ auslandstatBestraft true false true false = false ∧
+    auslandstatBestraft false true true false = false := by
+  decide
+
 /-! ## Sofortkassa (Abs 3) -/
 
 /-- Die Übertretungen, für die Abs 3 etwas bestimmt. -/
 inductive Delikt where
-  /-- Übertretung des § 4 Abs 7a (Unfall: Hilfeleistung und Verständigung). -/
+  /-- Übertretung des § 4 Abs 7a (zu schwere oder zu lange Kombination aus Fahrzeug und Anhänger). -/
   | par4Abs7a
-  /-- Übertretung des § 101 Abs 1 lit a (Beladung, Ladung). -/
+  /-- Übertretung des § 101 Abs 1 lit a (Überladung). -/
   | par101Abs1litA
   /-- § 102 Abs 3 vierter Satz mit Abs 3c oder Abs 4: ungebührliche Lärmerregung durch gesteuerte
       Fehlzündungen oder schlagartiges Abblasen von Überdruck. -/
@@ -214,14 +253,17 @@ inductive Delikt where
   deriving DecidableEq, Repr
 
 /-- § 134 Abs 3 KFG: Strafrahmen (von, bis) in Euro. Bei den Fehlzündungen 300 bis 10 000 Euro, sonst der
-    allgemeine Rahmen des Abs 1. -/
+    allgemeine Rahmen des Abs 1.
+    * @key 10011384/p134/abs3/satz2 -/
 def rahmen : Delikt → Nat × Nat
   | .par4Abs7a => (0, 10000)
   | .par101Abs1litA => (0, 10000)
   | .fehlzuendung => (300, 10000)
 
 /-- § 134 Abs 3 KFG: Kann die Geldstrafe sofort eingehoben werden (§ 50 VStG)? Bei § 4 Abs 7a und § 101
-    Abs 1 lit a bis 210 Euro, bei den Fehlzündungen genau 300 Euro. -/
+    Abs 1 lit a bis 210 Euro, bei den Fehlzündungen genau 300 Euro.
+    * @key 10011384/p134/abs3/satz1
+    * @key 10011384/p134/abs3/satz3 -/
 def sofortkassaMoeglich (d : Delikt) (euro : Nat) : Bool :=
   match d with
   | .par4Abs7a => decide (euro ≤ 210)
@@ -253,12 +295,17 @@ theorem sofortkassa_ueber_vstg_grenze :
 
 /-- § 134 Abs 3a Satz 2 KFG: Gilt der Ort der Aushändigung des Schaublattes oder der Kontrolle als Tatort?
     Wenn die Übertretung mit dem Kontrollgerät festgestellt wurde und nicht früher als zwei Stunden (120
-    Minuten) vor der Aushändigung oder Kontrolle begangen wurde. -/
+    Minuten) vor der Aushändigung oder Kontrolle begangen wurde.
+    * @key 10011384/p134/abs3a/satz2
+    * @key 10011384/p134/abs3a/z1
+    * @key 10011384/p134/abs3a/z2/satz1 -/
 def tatortAushaendigung (mitKontrollgeraetFestgestellt : Bool) (minutenVorAushaendigung : Nat) : Bool :=
   mitKontrollgeraetFestgestellt && decide (minutenVorAushaendigung ≤ 120)
 
 /-- § 134 Abs 3a Satz 2 und Abs 3b Satz 3 KFG: Mehrere derartige Übertretungen in dieser Zeit (bzw. auf
-    der Messstrecke im Messzeitraum) sind als eine zu ahnden. -/
+    der Messstrecke im Messzeitraum) sind als eine zu ahnden.
+    * @key 10011384/p134/abs3a/z2/satz1
+    * @key 10011384/p134/abs3b/satz3 -/
 def zuAhndende (anzahl : Nat) : Nat := min anzahl 1
 
 /-- Beispiele: Eine Übertretung vor 119 oder 120 Minuten: Ort der Aushändigung; vor 121 nicht; ohne
@@ -302,12 +349,14 @@ theorem sicherheit_novelle :
 /-! ## Fahrtunterbrechung und Beschlagnahme (Abs 4a, 4b) -/
 
 /-- § 134 Abs 4a KFG: Darf die Fortsetzung der Fahrt verhindert werden? Solange die festgesetzte
-    vorläufige Sicherheit (oder der Kostenersatz) nicht geleistet ist. -/
+    vorläufige Sicherheit (oder der Kostenersatz) nicht geleistet ist.
+    * @key 10011384/p134/abs4a/satz1 -/
 def fortsetzungVerhindern (sicherheitFestgesetzt geleistet : Bool) : Bool :=
   sicherheitFestgesetzt && !geleistet
 
 /-- § 134 Abs 4b KFG: Darf die Behörde das Fahrzeug als Sicherheit beschlagnahmen? Wenn die Unterbrechung
-    nicht innerhalb von 72 Stunden aufgehoben wurde (hier: sie dauert nach so vielen Stunden noch an). -/
+    nicht innerhalb von 72 Stunden aufgehoben wurde (hier: sie dauert nach so vielen Stunden noch an).
+    * @key 10011384/p134/abs4b/satz1 -/
 def beschlagnahmeMoeglich (stundenUnterbrochen : Nat) (nochUnterbrochen : Bool) : Bool :=
   nochUnterbrochen && decide (72 < stundenUnterbrochen)
 
@@ -337,7 +386,10 @@ inductive Gegenstand where
   deriving DecidableEq, Repr
 
 /-- § 134 Abs 6 bis 8 KFG: Ist der Gegenstand für verfallen zu erklären? Kraftstoffe nur, wenn nicht auf
-    andere Weise sichergestellt werden kann, dass sie nicht zum Verbraucher gelangen; die anderen immer. -/
+    andere Weise sichergestellt werden kann, dass sie nicht zum Verbraucher gelangen; die anderen immer.
+    * @key 10011384/p134/abs6
+    * @key 10011384/p134/abs7
+    * @key 10011384/p134/abs8 -/
 def verfallen (g : Gegenstand) (andereWeiseSichergestellt : Bool) : Bool :=
   match g with
   | .kraftstoff => !andereWeiseSichergestellt
@@ -353,7 +405,11 @@ theorem verfall_beispiele :
 /-! ## Hersteller (Abs 1c) -/
 
 /-- § 134 Abs 1c Satz 3 KFG: Die Strafdrohung (10 000 Euro) bezieht sich auf jedes einzelne Fahrzeug; die
-    Summe der Höchststrafen bei so vielen Fahrzeugen. -/
+    Summe der Höchststrafen bei so vielen Fahrzeugen.
+    * @key 10011384/p134/abs1c/satz1
+    * @key 10011384/p134/abs1c/z1
+    * @key 10011384/p134/abs1c/s1/satz1
+    * @key 10011384/p134/abs1c/s1/satz3 -/
 def herstellerHoechstEuro (fahrzeuge : Nat) : Nat := hoechststrafeEuro * fahrzeuge
 
 /-- Befund: Bei drei Fahrzeugen 30 000 Euro Strafdrohung insgesamt; mehr Fahrzeuge erhöhen sie nie
