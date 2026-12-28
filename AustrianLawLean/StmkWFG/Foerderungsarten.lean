@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Steiermärkisches Wohnbauförderungsgesetz 1993: Grenzen der Förderungsarten (§§ 10, 11, 15, 16, 27 bis 30, 38 bis 39a, 42 bis 44)
@@ -75,6 +75,7 @@ namespace AustrianLawLean.StmkWFG.Foerderungsarten
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
 /-- Wiederverlautbarte Fassung: Untergrenze für Paragraphen ohne Novellenvermerk. -/
 def fassungWv : Datum := ⟨1993, 1, 1⟩
@@ -206,7 +207,8 @@ structure Rueckstand where
 
 /-- Liegt der Rückstand höchstens die zulässigen Jahre vor der Geltendmachung? Lesart: Genau drei bzw. ein Jahr zurück zählt noch. -/
 def erfasst (b : Buergschaft) (geltendmachung : Datum) (r : Rueckstand) : Bool :=
-  Datum.le r.faellig geltendmachung && Datum.le geltendmachung (Datum.plusJahre r.faellig (rueckstandsJahre b))
+  Datum.le r.faellig geltendmachung &&
+    Datum.le (monateZurueck geltendmachung (12 * rueckstandsJahre b)) r.faellig
 
 /-- Summe der erfassten Rückstände. -/
 def erfassteRueckstaende (b : Buergschaft) (geltendmachung : Datum) (rs : List Rueckstand) : Nat :=
