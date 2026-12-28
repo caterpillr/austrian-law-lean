@@ -58,3 +58,24 @@ Kürzel: **W** = `StWUG/Wohnunterstuetzung.lean`, **V** = `StWUGDVO/Verordnung.l
 | 13 | Behoben: Frage 2 enthält `gewaehrt` = true und den Höchstbetrag als Satz. |
 | 14 | Behoben: Bemessung als 2.370 Euro geteilt durch 1,3, rund 1.823 Euro. |
 | 15 | Behoben: § 8c und § 8d ohne Übergangsbezeichnung. |
+
+## Nachprüfung
+
+Zwei weitere unabhängige Durchsichten des überarbeiteten Stands: eine am Gesetzestext mit eigener Blindrechnung (die drei Fragen
+und die Stichtage stimmen mit dem Modell überein), eine nur über die Lean-Aussagen. Seit dem ersten Durchgang heißen
+`gewaehrt` nun `bemessungNichtEntgegen`, `gesetzAb2024` nun `gesetzAm`; `lage_nicht_zurueck` ist durch `lage_monoton` ersetzt.
+
+| Kl | Fund | Erledigung |
+|---|---|---|
+| 1 | Der zitierte Satz zu VfGH G31/2017 stammt aus der Äußerung der Landesregierung | Ersetzt durch den Satz aus den Erwägungen (IV.2.2.4) |
+| 1 | „Genau an der Obergrenze gibt es noch eine Förderung“, obwohl die Formel 0 ergibt | Doc berichtigt, Beispiel: 0 Euro, nicht gewährt |
+| 1 | Befund zum Inkrafttreten von § 4 Abs 10 Z 2 ungenau | Neu gefasst (§ 10 Abs 12, DVO § 8 Abs 13) |
+| 2 | Unmögliche Haushalte lieferten ein Ergebnis | `Haushalt.moeglich`; `bemessungNichtEntgegen` gibt dort `none` |
+| 2 | `besonders` missverständlich; Einschränkung auf Angehörige beim Teiler unmarkiert | Docstrings und „Modell“ berichtigt, als Lesart genannt |
+| 2 | Alte Gesetzesgrenzen auch für Stichtage ab 2025 | `gesetzAm` nur für 1. Mai bis 31. Dezember 2024 |
+| 2 | Höchstbetrag des Gesetzes mit Grenzen der Verordnung ohne Definition | `verordnungMitGesetzHoechstbetrag`; `hoechstbetrag_weicht_ab` |
+| 2 | Vermögen und weitere Einkünfte in den Antworten nicht genannt | Ergänzt |
+| 3 | Monotonie nur in einer Richtung bewiesen | `lage_monoton` für alle Lagen |
+| 3 | Wortlautfrage stand unter „Befunde“; weitere Formulierungen | Unter „Spannungen“ als Wortlautfrage; berichtigt |
+
+`lage`, `teiler` und `foerderungFloor` setzen einen möglichen Haushalt voraus und prüfen ihn nicht selbst.

@@ -37,29 +37,31 @@ Modelle nehmen beide Fassungen als Parameter (`Grenzen`). Beträge in Cent.
 
 ## Geltungsbeginn
 
-Die Fassung vom 28. Dezember 2026 gilt für Förderungen ab dem 1. April 2026 (§ 4 in der Fassung LST40035859). Die Beträge des
+§ 4 steht in der Fassung LST40035859, in Kraft seit dem 1. April 2026 (§ 10 Abs 13). Die Beträge des
 § 4 Abs 6 bis 8 gelten in der Fassung ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024); für frühere Jahre ist nichts modelliert.
-`gesetzAb2024 stichtag` liefert deshalb `none` vor dem 1. Mai 2024. Die Werte `gesetz.untergrenze` und `gesetz.obergrenze`
+`gesetzAm stichtag` liefert die Beträge des Gesetzes nur vom 1. Mai bis 31. Dezember 2024, also bevor die
+jährliche Änderung der Grenzen durch Verordnung einsetzt (ab dem Jahr 2025, § 4 Abs 10 Z 2 und 3), sonst `none`. Die Werte `gesetz.untergrenze` und `gesetz.obergrenze`
 sind die im Gesetz stehenden; angewendet werden seit 2025 die nach § 4 Abs 10 Z 2 und 3 jährlich geänderten Beträge der
 Verordnung (`StWUGDVO/Verordnung.lean`).
 Übergangsbestimmungen (§ 8a, § 8b) sind nicht modelliert; anhängige Verfahren laufen nach der alten Fassung weiter.
 
 ## Modell
 
-Ein Haushalt besteht aus Erwachsenen (Förderungswerber mitgezählt, Lesart), Minderjährigen und Personen mit dem Merkmal des
-§ 4 Abs 4 Z 4 (jede Person einmal, auch wenn sie beide Merkmale hat; Lesart). Als „Personen“ des Höchstbetrags (§ 4 Abs 6)
+Ein Haushalt besteht aus Erwachsenen (Förderungswerber mitgezählt, Lesart) und Minderjährigen. `besonders` zählt davon die
+Personen mit dem Merkmal des § 4 Abs 4 Z 4; der Wert 0,8 kommt zum Wert der Person dazu (jede Person einmal, auch wenn sie beide
+Merkmale hat; Lesart). Als „Personen“ des Höchstbetrags (§ 4 Abs 6)
 zählen Volljährige und Minderjährige zusammen (Lesart). Die Teiler sind in Zehntel gerechnet (`0,5` ist 5),
 damit alle Rechnungen in ganzen Zahlen bleiben.
 
 Die Freibeträge für minderjährige Personen (DVO § 2 Abs 2a) werden vom Haushaltseinkommen abgezogen, bevor es geteilt wird
 (Lesart: die Verordnung nennt den Abzug vor der Bemessung; die Reihenfolge ist nicht ausdrücklich geregelt).
-Rundung: Die Entscheidung über die 10-Euro-Grenze wird exakt getroffen (`einkommenNichtEntgegen`). Eine Rundung der Höhe auf Cent ist nicht
+Rundung: Die Entscheidung über die 10-Euro-Grenze wird exakt getroffen (`bemessungNichtEntgegen`). Eine Rundung der Höhe auf Cent ist nicht
 geregelt; `foerderungFloor` rundet nur zur Anzeige ab.
 
 ## Rechtsprechung
 
 * VfGH 28. 9. 2017, G31/2017 (ECLI:AT:VFGH:2017:G31.2017), zur Stammfassung: Der Antrag auf Aufhebung von Teilen des § 4 wurde
-  abgewiesen bzw. zurückgewiesen. Zur Rechtsnatur: ECLI:AT:VFGH:2017:G31.2017 »Als Selbstbindungsgesetz räumt das StWUG den Förderungswerberinnen/Förderungswerbern keine subjektiven Rechte ein und entfaltet folglich keine Außenwirkung.«
+  abgewiesen bzw. zurückgewiesen. Zur Rechtsnatur (Erwägungen, IV.2.2.4): ECLI:AT:VFGH:2017:G31.2017 »Das StWUG stellt daher ein Selbstbindungs- oder Statutargesetz dar, das zunächst nur die Verwaltung binden soll«
   Damals standen die Beträge noch in der Verordnung; heute nennt § 4 Abs 6 bis 8 sie selbst. Wie sich das auf den Höchstbetrag
   der Verordnung auswirkt, sagt die Entscheidung nicht.
 
@@ -68,9 +70,9 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
 
 ## Befunde
 
-* Die Beträge des Gesetzes in § 4 Abs 6 bis 8 stehen in der Fassung ab dem 1. Mai 2024 (LGBl. Nr. 44/2024, § 10 Abs 10).
-  Nach § 10 Abs 12 StWUG (LGBl. Nr. 116/2025) trat § 4 Abs 10 Z 2 (Änderung der Untergrenze durch Verordnung) am 1. Jänner 2026
-  in Kraft; die Verordnung setzt die Grenzen seit demselben Tag fest (DVO § 8 Abs 13).
+* Die Beträge des Gesetzes in § 4 Abs 6 bis 8 stehen in der Fassung ab dem 1. Mai 2024 (LGBl. Nr. 44/2024, § 10 Abs 10). Die
+  geltenden Grenzen der Verordnung stehen seit dem 1. Jänner 2026 (DVO § 8 Abs 13); § 4 Abs 10 Z 2 gilt seit diesem Tag in der
+  Fassung LGBl. Nr. 116/2025 (§ 10 Abs 12).
 * Das Gesetz und die Verordnung unterscheiden sich beim Höchstbetrag (§ 4 Abs 6 gegen DVO § 5); siehe die Verordnung.
 * Ein Anspruch besteht nicht (§ 1 Abs 2); das Modell sagt nur, ob Einkommen, 10-Euro-Grenze und Wohnungskosten der Förderung
   entgegenstehen, nie dass sie gewährt wird.
@@ -94,11 +96,19 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
 * § 7 (Meldepflichten binnen zwei Wochen, Rückzahlung über 10 Euro), § 8 (Datenverarbeitung), § 8a und § 8b (Übergangsbestimmungen zu
   LGBl. 13/2017 und 44/2024): nicht modelliert. § 8c (Rückwirkung von Verordnungen) und § 8d (personenbezogene Bezeichnungen)
   haben keine Rechtsfolge für die Berechnung.
-* Rundung (keine Regel im Gesetz) und die Beträge vor dem 1. Jänner 2025: nicht modelliert.
+* Rundung (keine Regel im Gesetz) und die Beträge vor dem 1. Mai 2024: nicht modelliert.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Höchstbetrag: § 4 Abs 6 StWUG und § 5 StWUG-DVO nennen für dieselbe Personenzahl verschiedene Beträge (eine Person: 188,25 und
+  196,91 Euro). § 4 Abs 10 ermächtigt zur Änderung der Unter- und Obergrenze und zu näheren Bestimmungen, den Höchstbetrag nennt er
+  nicht. Das Modell führt beide (`verordnung` und `verordnungMitGesetzHoechstbetrag` in `StWUGDVO/Verordnung.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 3 bis 9 StWUG, § 5 Abs 2 StWUG | `lage_nicht_zurueck`, Beispiele zur Untergrenze und Obergrenze
+-- Modultabelle: § 4 Abs 3, 4, 6 bis 9 StWUG, § 5 Abs 2 StWUG | `lage_monoton`, Beispiele zur Untergrenze und Obergrenze
 
 namespace AustrianLawLean.StWUG.Wohnunterstuetzung
 
@@ -106,13 +116,18 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- Tatsachen eines Haushalts für § 4 Abs 4 (Pflichtfelder, keine Voreinstellungen). -/
 structure Haushalt where
-  /-- volljährige Personen im Haushalt, Förderungswerber eingeschlossen (§ 4 Abs 4 Z 2); nur Angehörige nach § 36a AVG zählen
-  nach § 4 Abs 3, Nicht-Angehörige sind nicht erfasst (Eingabe, nicht geprüft) -/
+  /-- volljährige Personen im Haushalt, Förderungswerber eingeschlossen (§ 4 Abs 4 Z 2). Lesart: gezählt werden die Angehörigen
+  nach § 36a AVG, deren Einkommen § 4 Abs 3 zusammenrechnet; ob andere Mitbewohner zählen, sagt § 4 Abs 4 nicht ausdrücklich. -/
   erwachsene : Nat
   /-- minderjährige Personen im Haushalt (§ 4 Abs 4 Z 3, DVO § 2 Abs 2a) -/
   minderjaehrige : Nat
-  /-- Personen mit erhöhter Familienbeihilfe oder Behindertenpass (§ 4 Abs 4 Z 4), je Person einmal -/
+  /-- davon (unter `erwachsene` oder `minderjaehrige` schon gezählt): Personen mit erhöhter Familienbeihilfe oder Behindertenpass
+  (§ 4 Abs 4 Z 4), je Person einmal -/
   besonders : Nat
+
+/-- Mögliche Eingabe: mindestens eine volljährige Person (§ 2 Abs 1) und nicht mehr Personen mit Merkmal als Personen. -/
+def Haushalt.moeglich (h : Haushalt) : Bool :=
+  decide (1 ≤ h.erwachsene) && decide (h.besonders ≤ h.erwachsene + h.minderjaehrige)
 
 /-- Teiler des § 4 Abs 4 in Zehntel: 0,5 für den Haushalt, 0,5 je volljähriger Person, 0,3 je minderjähriger
 Person, 0,8 je Person mit dem Merkmal der Z 4. -/
@@ -172,7 +187,7 @@ def lage (g : Grenzen) (h : Haushalt) (einkommen : Nat) : Lage :=
   else .anteilig
 
 /-- Förderung in Cent vor Begrenzung durch die Wohnungskosten, nach der Formel des DVO § 6 (abgerundet, nur zur Anzeige:
-die Entscheidung über die 10-Euro-Grenze trifft `einkommenNichtEntgegen` exakt; der abgerundete Wert kann 10,00 Euro zeigen, obwohl der exakte
+die Entscheidung über die 10-Euro-Grenze trifft `bemessungNichtEntgegen` exakt; der abgerundete Wert kann 10,00 Euro zeigen, obwohl der exakte
 Wert darüber liegt, zum Beispiel bei 1.661,12 Euro nach der Verordnung).
 Im Bereich `anteilig` gilt: Höchstbetrag mal (Obergrenze − Bemessungseinkommen) durch (Obergrenze − Untergrenze). -/
 def foerderungFloor (g : Grenzen) (h : Haushalt) (einkommen : Nat) : Nat :=
@@ -183,11 +198,11 @@ def foerderungFloor (g : Grenzen) (h : Haushalt) (einkommen : Nat) : Nat :=
   | .volleFoerderung => hb
   | .anteilig => hb * (g.obergrenze * teiler h - e * 10) / (teiler h * (g.obergrenze - g.untergrenze))
 
-/-- Förderung nach § 5 Abs 2 und § 4 Abs 9: Die Förderung ist nur zu gewähren, wenn sie 10 Euro monatlich übersteigt, und
-höchstens in Höhe der Wohnungskosten. `true` heißt nur: Einkommen, 10-Euro-Grenze und Wohnungskosten stehen nicht entgegen
-(die übrigen Voraussetzungen sind nicht geprüft, ein Rechtsanspruch besteht nach § 1 Abs 2 nicht). Die Prüfung `> 1000` gilt für den exakten Wert (Kreuzmultiplikation), nicht für den
-abgerundeten. -/
-def einkommenNichtEntgegen (g : Grenzen) (h : Haushalt) (einkommen wohnkosten : Nat) : Bool :=
+/-- § 5 Abs 2 und § 4 Abs 9: Die Förderung ist nicht zu gewähren, wenn sie 10 Euro monatlich nicht übersteigt, und höchstens in
+Höhe der Wohnungskosten zu gewähren. `some true` heißt nur: Einkommen, 10-Euro-Grenze und Wohnungskosten stehen nicht entgegen
+(die übrigen Voraussetzungen sind nicht geprüft, ein Rechtsanspruch besteht nach § 1 Abs 2 nicht); `none` bei unmöglichem
+Haushalt. Die Prüfung `> 1000` gilt für den exakten Wert (Kreuzmultiplikation), nicht für den abgerundeten. -/
+def bemessungNichtEntgegen (g : Grenzen) (h : Haushalt) (einkommen wohnkosten : Nat) : Option Bool :=
   let e := bemessbaresEinkommen h einkommen
   let hb := g.hoechstbetrag (h.erwachsene + h.minderjaehrige)
   let exakt : Bool :=
@@ -195,15 +210,17 @@ def einkommenNichtEntgegen (g : Grenzen) (h : Haushalt) (einkommen wohnkosten : 
     | .ueberObergrenze => false
     | .volleFoerderung => hb > 1000
     | .anteilig => hb * (g.obergrenze * teiler h - e * 10) > 1000 * (teiler h * (g.obergrenze - g.untergrenze))
-  exakt && wohnkosten > 1000
+  if h.moeglich then some (exakt && wohnkosten > 1000) else none
 
-/-- Gesetzliche Beträge am Stichtag (Tag der Förderung): ab dem 1. Mai 2024 die Fassung nach § 10 Abs 10; davor `none`
-(nicht modelliert). -/
-def gesetzAb2024 (stichtag : Datum) : Option Grenzen :=
-  if Datum.le ⟨2024, 5, 1⟩ stichtag then some gesetz else none
+/-- Beträge des Gesetzes am Stichtag: vom 1. Mai 2024 (§ 10 Abs 10) bis 31. Dezember 2024, also bevor die Grenzen jährlich durch
+Verordnung geändert werden (§ 4 Abs 10 Z 2 und 3, ab dem Jahr 2025); sonst `none`. -/
+def gesetzAm (stichtag : Datum) : Option Grenzen :=
+  if Datum.le ⟨2024, 5, 1⟩ stichtag && Datum.le stichtag ⟨2024, 12, 31⟩ then some gesetz else none
 
-example : (gesetzAb2024 ⟨2024, 4, 30⟩).isNone = true := by decide
-example : (gesetzAb2024 ⟨2024, 5, 1⟩).isSome = true := by decide
+example : (gesetzAm ⟨2024, 4, 30⟩).isNone = true := by decide
+example : (gesetzAm ⟨2024, 5, 1⟩).isSome = true := by decide
+example : (gesetzAm ⟨2024, 12, 31⟩).isSome = true := by decide
+example : (gesetzAm ⟨2025, 1, 1⟩).isNone = true := by decide
 
 /-! ## Beispiele und Grenzen (auf beiden Seiten jeder Grenze) -/
 
@@ -222,45 +239,48 @@ example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 1
 /-- Ein Cent über der Untergrenze beginnt der anteilige Bereich. -/
 example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 121797 = .anteilig := by decide
 
-/-- Genau an der Obergrenze (1.414,00 Euro) gibt es noch eine Förderung, ein Cent darüber nicht mehr. -/
+/-- Genau an der Obergrenze (1.414,00 Euro) ist die Obergrenze noch nicht überschritten, die Formel ergibt aber 0 Euro, und
+damit wird nach § 5 Abs 2 nichts gewährt; ein Cent darüber ist die Obergrenze überschritten. -/
 example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 141400 = .anteilig := by decide
 example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 141401 = .ueberObergrenze := by decide
+example : foerderungFloor gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 141400 = 0 ∧
+    bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 141400 50000 = some false := by decide
 
-/-- Nicht-Leerheit: Eine Person mit 1.300 Euro Einkommen liegt im anteiligen Bereich und erhält eine Förderung über 10 Euro. -/
-example : einkommenNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 130000 50000 = true := by decide
+/-- Unmögliche Haushalte geben kein Ergebnis. -/
+example : bemessungNichtEntgegen gesetz { erwachsene := 0, minderjaehrige := 0, besonders := 0 } 0 50000 = none := by decide
+example : bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 5 } 0 50000 = none := by decide
+
+/-- Nicht-Leerheit: Bei einer Person mit 1.300 Euro Einkommen ergibt die Bemessung nach den Gesetzesbeträgen mehr als 10 Euro. -/
+example : bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 130000 50000 = some true := by decide
 
 /-- Nicht-Leerheit der Gegenseite: Über der Obergrenze keine Förderung. -/
-example : einkommenNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 150000 50000 = false := by decide
+example : bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 150000 50000 = some false := by decide
 
 /-- § 5 Abs 2 und § 4 Abs 9: Die Förderung muss 10 Euro übersteigen und ist durch die Wohnungskosten begrenzt. Bei
 Wohnungskosten von genau 10,00 Euro wird nichts gewährt, bei 10,01 Euro schon (volle Förderung, Einkommen unter der
 Untergrenze). -/
-example : einkommenNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 0 1000 = false := by decide
-example : einkommenNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 0 1001 = true := by decide
+example : bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 0 1000 = some false := by decide
+example : bemessungNichtEntgegen gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 0 1001 = some true := by decide
 
 /-! ## Sätze -/
 
-/-- Ist die Lage bei einem Einkommen anteilig, ist sie bei einem höheren Einkommen nicht die volle Lage (Einkommen vergleichen
-bei gleichem Haushalt). Nur diese Richtung ist bewiesen; dass ein höheres Einkommen eine schlechtere Lage ergibt, ist hier
-nicht gesagt. -/
-theorem lage_nicht_zurueck (g : Grenzen) (h : Haushalt) (a b : Nat) (hab : a ≤ b)
-    (ha : lage g h a = .anteilig) : lage g h b ≠ .volleFoerderung := by
+/-- Ordnung der Lagen: 0 volle, 1 anteilige, 2 keine Förderung. -/
+def Lage.rang : Lage → Nat
+  | .volleFoerderung => 0
+  | .anteilig => 1
+  | .ueberObergrenze => 2
+
+/-- Bei gleichem Haushalt und gleichen Grenzen verbessert ein höheres Einkommen die Lage nie (für jede Wahl der Grenzen). -/
+theorem lage_monoton (g : Grenzen) (h : Haushalt) (a b : Nat) (hab : a ≤ b) :
+    (lage g h a).rang ≤ (lage g h b).rang := by
   have hm : bemessbaresEinkommen h a * 10 ≤ bemessbaresEinkommen h b * 10 :=
     Nat.mul_le_mul_right 10 (Nat.sub_le_sub_right hab _)
-  simp only [lage] at ha ⊢
-  split at ha
-  · simp at ha
-  · split at ha
-    · simp at ha
-    · split
-      · simp
-      · split
-        · exfalso
-          omega
-        · simp
+  simp only [lage]
+  repeat' split
+  all_goals simp only [Lage.rang]
+  all_goals omega
 
-/-- Ein Nicht-Leerheits-Beispiel für `lage_nicht_zurueck` (mit den Grenzen des Gesetzes, die Lage 1.217,96 / 1.217,97 Euro):
-ein Cent mehr schiebt den Haushalt aus dem vollen in den anteiligen Bereich. -/
+/-- Anwendung von `lage_monoton` (Grenzen des Gesetzes, 1.217,96 und 1.217,97 Euro): ein Cent mehr schiebt den Haushalt aus dem vollen in den anteiligen Bereich. -/
 example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 121796 = .volleFoerderung ∧
     lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 121797 = .anteilig := by decide
 

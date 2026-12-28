@@ -24,23 +24,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Der Höchstbetrag des § 5 gilt ab dem 1. Jänner 2025, die Grenzen nach § 4 Abs 1 und 2 ab dem 1. Jänner 2026. Die Grenzen sind
 nach § 4 Abs 10 Z 2 und 3 StWUG zu Beginn jedes Kalenderjahres zu ändern, Verordnungen können nach § 8c StWUG rückwirkend in
 Kraft gesetzt werden. `grenzenAm` antwortet deshalb nur für das Jahr 2026 und liefert `none` davor und ab dem 1. Jänner 2027
-(am 28. Dezember 2026 zeigte die Fassung zum 2. Jänner 2027 noch keine neuen Beträge). Vor 2026 (Verordnungsfassungen 2017 bis 2024 nicht
-modelliert, siehe § 8 der Verordnung). Übergangsbestimmungen (§ 6b bis § 6i) sind im Modul nicht geregelt.
+(am 28. Dezember 2026 zeigte die Fassung zum 2. Jänner 2027 noch keine neuen Beträge). Frühere Fassungen
+der Verordnung, auch die von 2025, sind nicht modelliert.
+Die Übergangsbestimmungen (§ 6b bis § 6i, zu den Novellen LGBl. Nr. 17/2019 bis 102/2025) sind nicht modelliert.
 
 ## Stand der Beträge
 
-Der Höchstbetrag in § 5 gilt seit dem 1. Jänner 2025 (LGBl. Nr. 135/2024). Untergrenze und Obergrenze in § 4 gelten seit
-dem 1. Jänner 2026 (LGBl. Nr. 102/2025). Die Verordnung setzt für diese beiden Grenzen die Anpassung nach § 4 Abs 10 Z 2 und 3
-StWUG um; der Höchstbetrag ist dort nicht als Gegenstand der Verordnung genannt. Die Beträge des Gesetzes (§ 4 Abs 6 bis 8)
-weichen davon ab. Für die Grenzen gelten die Beträge der Verordnung; welcher Höchstbetrag gilt, bleibt eine offene Frage
-(`StWUG/Wohnunterstuetzung.lean`, „Befunde“).
+Der Höchstbetrag in § 5 gilt seit dem 1. Jänner 2025 (LGBl. Nr. 135/2024), Untergrenze und Obergrenze in § 4 seit dem 1. Jänner
+2026 (LGBl. Nr. 102/2025). Für die Grenzen gelten die Beträge der Verordnung; welcher Höchstbetrag gilt, ist eine offene
+Wortlautfrage (`StWUG/Wohnunterstuetzung.lean`, „Spannungen“).
 
 ## Befunde
 
-* **Spannung Gesetz gegen Verordnung beim Höchstbetrag** (die Grenzen selbst sind durch die Verordnung angepasst). § 4 Abs 6 StWUG und § 5 StWUG-DVO nennen für jede Personenzahl
-  verschiedene Beträge (eine Person: 188,25 gegen 196,91 Euro). § 4 Abs 10 StWUG ermächtigt die Verordnung zur Anpassung von Untergrenze und
-  Obergrenze (Z 2, 3), daneben zu näheren Bestimmungen (Z 1); den Höchstbetrag nennt er nicht. Die Modelle führen beide Fassungen nebeneinander; `hoechstbetrag` der Verordnung ist nicht die Lesart des Gesetzes.
-  Eine Entscheidung darüber trifft das Modell nicht.
+* **Zwei Höchstbeträge.** Für jede Haushaltsgröße von einer bis acht Personen nennt § 5 StWUG-DVO einen anderen Betrag als § 4
+  Abs 6 StWUG (`hoechstbetrag_weicht_ab`). Eine Entscheidung darüber trifft das Modell nicht.
 * **Fassung nach dem Datum.** Das Modell kennt nur die Fassung vom 28. Dezember 2026. Die Grenzen vor dem 1. Jänner 2026 (§ 8 Abs 13)
   und die Regel für Verfahren, die am 31. Dezember 2025 anhängig waren (§ 6i), sind nicht modelliert.
 
@@ -51,16 +48,16 @@ weichen davon ab. Für die Grenzen gelten die Beträge der Verordnung; welcher H
   enthalten.
 * § 3 (Vermögen, Freibetrag von 10.000 Euro pro Haushalt): nicht modelliert.
 * § 6 (Berechnung der Höhe im Einzelfall): die Formel steht in `StWUG/Wohnunterstuetzung.lean` (`foerderungFloor`); die
-  Prozentrechnung nach Z 3 wird dort exakt vorgenommen, die Rundung ist nicht geregelt.
+  Höhe wird dort abgerundet angezeigt, nur die 10-Euro-Grenze wird exakt geprüft.
 * § 6a (Nachweis von Deutschkenntnissen, Integrationsprüfung, Schulabschlüsse): Tatsache außerhalb des Modells.
-* § 6b bis § 6i (Übergangsbestimmungen zu den Novellen 2017 bis 2025): nicht modelliert. Nach § 8 Abs 14 treten § 6b bis § 6h mit
+* § 6b bis § 6i (Übergangsbestimmungen zu den Novellen LGBl. Nr. 17/2019 bis 102/2025): nicht modelliert. Nach § 8 Abs 14 treten § 6b bis § 6h mit
   1. April 2026 außer Kraft; § 6i (Verfahren, die am 31. Dezember 2025 anhängig sind, nach der Fassung LGBl. Nr. 135/2024) bleibt.
 * § 7 (Inkrafttreten) und § 8 (Inkrafttreten der Novellen): nur die Daten sind oben zitiert; die Fassungsgeschichte der
-  Beträge vor 2025 ist nicht modelliert.
+  Grenzen vor 2026 und des Höchstbetrags vor 2025 ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 1 und 2, § 5 StWUG-DVO (Grenzen und Höchstbetrag seit 2025/2026) | `verordnung`, Spannung zum Gesetz
+-- Modultabelle: § 4 Abs 1 und 2, § 5 StWUG-DVO (Grenzen und Höchstbetrag seit 2025/2026) | `verordnung`, `hoechstbetrag_weicht_ab`
 
 namespace AustrianLawLean.StWUGDVO.Verordnung
 
@@ -91,6 +88,13 @@ example : (grenzenAm ⟨2025, 12, 31⟩).isNone = true := by decide
 example : (grenzenAm ⟨2026, 1, 1⟩).isSome = true := by decide
 example : (grenzenAm ⟨2026, 12, 31⟩).isSome = true := by decide
 example : (grenzenAm ⟨2027, 1, 1⟩).isNone = true := by decide
+
+/-- Die offene zweite Lesart: Grenzen der Verordnung, Höchstbetrag des Gesetzes (§ 4 Abs 6 StWUG). -/
+def verordnungMitGesetzHoechstbetrag : Grenzen :=
+  { verordnung with hoechstbetrag := gesetz.hoechstbetrag }
+
+/-- Von einer bis acht Personen weichen die Höchstbeträge der Verordnung und des Gesetzes ab. -/
+theorem hoechstbetrag_weicht_ab : ∀ n < 9, 1 ≤ n → verordnung.hoechstbetrag n ≠ gesetz.hoechstbetrag n := by decide
 
 /-! ## Beispiele -/
 
