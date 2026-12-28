@@ -27,7 +27,9 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag, das Jahr oder den Beginn der Hilfe und antworten vor dem ersten Tag der gerechneten Fassung mit `none`:
+Funktionen, die einen Fall datieren (Ersatzpflicht, Fenster, Anzeige, Anerkennung, Antrag, Verjährung, Vorauszahlungen), nehmen den Tag,
+das Jahr oder den Beginn der Hilfe und antworten vor dem ersten Tag der gerechneten Fassung mit `none` oder `offen`; die übrigen Rechenregeln
+(Freibetrag, Aufenthaltsarten, Sonderfälle) haben keine Datumssperre und gelten für die genannten Fassungen:
 
 * § 40 Abs 2 und 3 ab dem Verwaltungsjahr 2020 (die Kostenarten des Abs 2 gelten in dieser Form seit LGBl. Nr. 35/2020); § 40 Abs 4 (juristische
   Personen des Privatrechts) seit 1. Jänner 2025, ohne Übergangsregel.
@@ -41,7 +43,8 @@ Die Funktionen nehmen den Tag, das Jahr oder den Beginn der Hilfe und antworten 
 
 * **‚Außer Betracht‘ verlängert das Fenster (§ 41 Abs 3).** Die ausgenommenen Zeiten zählen nicht mit, und das Sechsmonatsfenster reicht um
   sie weiter zurück (`fensterBeginn`). Im festen Fenster wäre das Ergebnis, das der VwGH in Ro 2014/10/0012 bestätigt hat, nicht möglich
-  (`neutrale_zeit_wels`). Der VwGH hat die Fensterrechnung nicht eigens erörtert.
+  (`neutrale_zeit_wels`). Der VwGH hat die Fensterrechnung nicht eigens erörtert. `hilfe` ist der Beginn der Hilfe (§ 41 Abs 2: ein
+  späterer Aufenthaltswechsel ändert nichts).
 * Aufenthalte außerhalb Oberösterreichs von genau zwei Jahren, die Hilfe genau drei oder sechs Monate später: `offen`.
 * § 43 Abs 1 und Abs 3: Ende nach § 33 AVG und nach Art 5 EuFrÜb, bei Abweichung `offen`; Frühjahr 2020 nach den COVID-19-Regeln, deren
   Anwendung hier nicht entschieden ist.
@@ -54,10 +57,11 @@ Die Funktionen nehmen den Tag, das Jahr oder den Beginn der Hilfe und antworten 
   Regelungszweck spricht für die Qualifizierung solcher Aufenthalte als neutrale Zeit.« Die Unterbringung in einer Einrichtung für von Gewalt
   Betroffene bleibt außer Betracht, auch wenn nicht das zuständige Land, sondern ein regionaler Träger die Einrichtung herangezogen hat
   (`neutrale_zeit_gleich_wer`, `neutrale_zeit_wels`). Die Entscheidung erging zu § 41 Abs 3 Z 8 in der Fassung mit dem Verweis auf das
-  Oö. BMSG.
+  Oö. BMSG und zu Kosten der vollen Erziehung nach dem Oö. Jugendwohlfahrtsgesetz (§§ 41 bis 44 kraft Verweisung).
 * **VwGH 26. 2. 2002, 2001/11/0011** (ECLI:AT:VWGH:2002:2001110011.X01): Die Fristen des § 43 Abs 1 und des § 44 Abs 1 sind keine bloßen
   Ordnungsfristen. Sie bestätigt den Wortlaut, den `kostenErsatzfaehig` und `antrag44Rechtzeitig` rechnen.
-* Abfragen beim VwGH je Norm (§§ 41, 43, 44) und beim LVwG Oberösterreich, 28. Dezember 2026: nur die beiden Entscheidungen; LVwG ohne Treffer.
+* Abfragen je Norm (§§ 41, 43, 44) beim VwGH und beim LVwG Oberösterreich, 28. Dezember 2026: beim VwGH nur die beiden Entscheidungen;
+  die LVwG-Suche zeigte keine Treffer (ob sie die Schreibweise der Norm erfasst, ist nicht geprüft).
 
 ## Befunde
 
@@ -66,10 +70,12 @@ Die Funktionen nehmen den Tag, das Jahr oder den Beginn der Hilfe und antworten 
 * **Schweigen ist Anerkennung (`schweigen_ist_anerkennung`):** Lehnt der andere Träger erst nach sechs Monaten ab, gilt der Anspruch schon als
   anerkannt.
 * **Neutrale Zeit (`neutrale_zeit_wels`):** Ein Frauenhausaufenthalt von vier Monaten zählt nicht; das Fenster reicht entsprechend weiter zurück.
-* **Pflegebedürftige chronisch Kranke zählen mit (`chronisch_krank_zaehlt`):** Abs 3 Z 8 nennt von den spezifischen Wohnformen nur lit a und b.
+* **Wohnform für pflegebedürftige chronisch Kranke (`chronisch_krank_zaehlt`):** Abs 3 Z 8 nennt lit c nicht. Ist sie nicht
+  stationär, zählt der Aufenthalt mit; ist sie stationär, bleibt er nach Z 1 außer Betracht.
 
 ## Nicht modelliert
 
+* § 70 Abs 6: Der nach dem Oö. SHG 1973 feststehende Kostenträger bleibt verpflichtet, bis die Hilfe drei Monate unterbrochen ist.
 * § 40 Abs 1 und 1a (Kosten, Sozialberatungsstellen), welche Kostenarten zu den 40 % gehören, Rundung und Bescheid der Landesregierung.
 * § 42 Abs 3 (Antragsteller bei Aufnahme nach § 31 Abs 4).
 * Verweise anderer Gesetze auf §§ 41 bis 44 (etwa das frühere Oö. Jugendwohlfahrtsgesetz) mit eigenen Maßgaben.
@@ -207,8 +213,9 @@ inductive Aufenthalt where
   | gewaltschutzwohnen (vomLand : Bool)
   /-- Z 8 in Verbindung mit § 12 Abs 2 Z 2 lit b: Wohnform für Wohnungslose. -/
   | wohnungslosenwohnen
-  /-- § 12 Abs 2 Z 2 lit c (pflegebedürftige chronisch Kranke): in Abs 3 nicht genannt. -/
-  | chronischKrankenwohnen
+  /-- § 12 Abs 2 Z 2 lit c (pflegebedürftige chronisch Kranke): in Abs 3 Z 8 nicht genannt; `stationaer`: ob es eine stationäre
+      Einrichtung im Sinn der Z 1 ist. -/
+  | chronischKrankenwohnen (stationaer : Wertung)
   /-- Jeder andere Aufenthalt, etwa die eigene Wohnung. -/
   | sonstiger
 
@@ -220,12 +227,14 @@ def bleibtAusserBetracht : Aufenthalt → Wertung
   | .gewaltschutzwohnen _ | .wohnungslosenwohnen => .ja
   | .auswaerts von bis =>
     if Datum.lt bis (von.plusJahre 2) then .ja else if Datum.le bis (von.plusJahre 2) then .offen else .nein
-  | .chronischKrankenwohnen | .sonstiger => .nein
+  | .chronischKrankenwohnen s => s
+  | .sonstiger => .nein
 
-/-- **Z 8 nennt nur lit a und b:** Die Wohnform für pflegebedürftige chronisch Kranke zählt mit. -/
+/-- **Z 8 nennt nur lit a und b:** Die Wohnform für pflegebedürftige chronisch Kranke zählt mit, wenn sie nicht stationär ist. -/
 theorem chronisch_krank_zaehlt :
     bleibtAusserBetracht (.gewaltschutzwohnen true) = .ja ∧ bleibtAusserBetracht .wohnungslosenwohnen = .ja ∧
-      bleibtAusserBetracht .chronischKrankenwohnen = .nein := by decide
+      bleibtAusserBetracht (.chronischKrankenwohnen .nein) = .nein ∧ bleibtAusserBetracht (.chronischKrankenwohnen .ja) = .ja := by
+  decide
 
 /-- **Zwei Jahre außerhalb Oberösterreichs:** Vom 1. März 2024 bis 28. Februar 2026 bleibt außer Betracht, bis 2. März 2026 nicht mehr. -/
 example : bleibtAusserBetracht (.auswaerts ⟨2024, 3, 1⟩ ⟨2026, 2, 28⟩) = .ja ∧
@@ -254,15 +263,17 @@ def aufenthaltErfuellt (tageImFenster : Nat) : Wertung := Wertung.ofBool (decide
 
 example : aufenthaltErfuellt 150 = .ja ∧ aufenthaltErfuellt 149 = .nein := by decide
 
-/-- **Frauenhauszeit verlängert das Fenster** (Rechtsprechungssatz zu VwGH Ro 2014/10/0012, ECLI:AT:VWGH:2014:RO2014100012.J01): Hilfe ab
-    11. Juli 2011 war älteres Recht; gerechnet mit den Tagen des Sachverhalts, verschoben um genau sieben Jahre (Hilfe ab 11. Juli 2018):
-    im Bezirk bis 9. März, im Frauenhaus 10. März bis 10. Juli (123 Tage). Ohne Verlängerung lägen nur 58 Tage im Fenster; mit ihr
-    beginnt es am 10. September 2017, und es sind 181 Tage. -/
+/-- **Die neutrale Zeit verlängert das Fenster** (Folgerung aus dem Ergebnis von VwGH Ro 2014/10/0012, ECLI:AT:VWGH:2014:RO2014100012.J01;
+    die Fensterrechnung hat der VwGH nicht erörtert). Die Entscheidung betraf die Kosten voller Erziehung nach dem Oö.
+    Jugendwohlfahrtsgesetz, für die die §§ 41 bis 44 kraft Verweisung galten. Ihre Daten, um sieben Jahre verschoben: im Bezirk bis
+    9. März 2018, in der Einrichtung vom 10. März bis 15. Juli (127 Tage), Hilfe ab 15. Juli (die Entscheidung nennt auch den 11. Juli als
+    Beginn des Pflegegeldes). Ohne Verlängerung lägen nur 54 Tage im Fenster; mit ihr beginnt es am 10. September 2017, und es sind
+    181 Tage. -/
 theorem neutrale_zeit_wels :
-    fensterBeginn ⟨2018, 7, 11⟩ 123 = some ⟨2017, 9, 10⟩ ∧
-      (Datum.toTag ⟨2018, 3, 10⟩ - Datum.toTag (monateZurueck ⟨2018, 7, 11⟩ 6) = 58) ∧
+    fensterBeginn ⟨2018, 7, 15⟩ 127 = some ⟨2017, 9, 10⟩ ∧
+      (Datum.toTag ⟨2018, 3, 10⟩ - Datum.toTag (monateZurueck ⟨2018, 7, 15⟩ 6) = 54) ∧
       (Datum.toTag ⟨2018, 3, 10⟩ - Datum.toTag ⟨2017, 9, 10⟩ = 181) ∧
-      aufenthaltErfuellt 58 = .nein ∧ aufenthaltErfuellt 181 = .ja := by decide +kernel
+      aufenthaltErfuellt 54 = .nein ∧ aufenthaltErfuellt 181 = .ja := by decide +kernel
 
 /-- § 41 Abs 1: Ersatzpflicht dem Grunde nach für eine am `hilfe` geleistete Hilfe. Nur für Hilfen mit Rechtsanspruch und für
     übernommene Bestattungskosten; vor 2018 `none`. -/
@@ -277,15 +288,17 @@ example : ersatzpflicht41 ⟨2026, 1, 1⟩ true false .ja = some .ja ∧ ersatzp
     ersatzpflicht41 ⟨2017, 12, 31⟩ true false .ja = none := by decide +kernel
 
 /-- § 41 Abs 2 Satz 1: Die Pflicht dauert, solange die hilfesuchende Person Anspruch auf soziale Hilfe hat oder eine solche erhält;
-    ein Aufenthaltswechsel nach Einsetzen der Hilfe berührt sie nicht.
+    ein Aufenthaltswechsel nach Einsetzen der Hilfe berührt sie nicht. `erloschen`: Satz 2 (`pflichtErloschen`).
     @key p41/abs2/satz1 -/
-def pflichtDauert (anspruch erhaelt _aufenthaltswechsel : Bool) : Bool := anspruch || erhaelt
+def pflichtDauert (anspruch erhaelt _aufenthaltswechsel : Bool) (erloschen : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (anspruch || erhaelt)) erloschen.nicht
 
 /-- **Ein Umzug nach Beginn der Hilfe ändert nichts.** -/
-theorem aufenthaltswechsel_unerheblich (a e : Bool) : pflichtDauert a e true = pflichtDauert a e false := by rfl
+theorem aufenthaltswechsel_unerheblich (a e : Bool) (x : Wertung) : pflichtDauert a e true x = pflichtDauert a e false x := by rfl
 
-example : pflichtDauert true false true = true ∧ pflichtDauert false true false = true ∧ pflichtDauert false false false = false := by
-  decide
+example : pflichtDauert true false true .nein = .ja ∧ pflichtDauert false true false .nein = .ja ∧
+    pflichtDauert false false false .nein = .nein ∧ pflichtDauert true false false .ja = .nein ∧
+    pflichtDauert true false false .offen = .offen := by decide
 
 /-- § 41 Abs 2 Satz 2: Die Pflicht endet, wenn mindestens drei Monate keine Hilfe geleistet wurde. `letzteHilfe` ist der letzte
     Leistungstag, `tag` der Tag der nächsten Leistung. Genau drei Monate später ist die Zählweise offen (**Lesart**).
@@ -342,30 +355,35 @@ inductive Sonderfall where
 deriving DecidableEq
 
 /-- § 42 Abs 1 und 2: `saeugling` nach Abs 1; `untergebracht`: Minderjähriger bei anderen Personen als den Eltern oder in einem Heim;
-    `greift41`: § 41 ergibt eine Ersatzpflicht. Abs 2 gilt nur, wenn weder Abs 1 noch § 41 gilt. **Lesart:** Abs 1 geht § 41 vor
+    `greift41`: § 41 ergibt eine Ersatzpflicht (§ 31 Abs 4, § 42 Abs 3 ist nicht berücksichtigt). Abs 2 gilt nur, wenn weder Abs 1 noch § 41 gilt. **Lesart:** Abs 1 geht § 41 vor
     (Sonderfall).
     @key p42/abs2
     @nicht-modelliert p42/abs3: Antragsteller bei Aufnahme nach § 31 Abs 4 (mit Verweis auf § 41). -/
-def sonderfall (saeugling : Wertung) (untergebracht greift41 : Bool) : Sonderfall :=
+def sonderfall (saeugling : Wertung) (untergebracht : Bool) (greift41 : Wertung) : Sonderfall :=
   match saeugling with
   | .ja => .traegerDerMutter
   | .offen => .offen
-  | .nein => if greift41 then .nach41 else if untergebracht then .herkunftsbereich else .leistender
+  | .nein =>
+    match greift41 with
+    | .ja => .nach41
+    | .offen => .offen
+    | .nein => if untergebracht then .herkunftsbereich else .leistender
 
 /-- **Abs 2 tritt hinter Abs 1 und § 41 zurück.** -/
-theorem unterbringung_nachrangig (s : Wertung) (u g : Bool) (h : sonderfall s u g = .herkunftsbereich) :
-    s = .nein ∧ u = true ∧ g = false := by
+theorem unterbringung_nachrangig (s g : Wertung) (u : Bool) (h : sonderfall s u g = .herkunftsbereich) :
+    s = .nein ∧ u = true ∧ g = .nein := by
   cases s <;> cases u <;> cases g <;> simp_all [sonderfall]
 
-example : sonderfall .ja true true = .traegerDerMutter ∧ sonderfall .nein true true = .nach41 ∧
-    sonderfall .nein true false = .herkunftsbereich ∧ sonderfall .nein false false = .leistender ∧
-    sonderfall .offen true true = .offen := by decide
+example : sonderfall .ja true .ja = .traegerDerMutter ∧ sonderfall .nein true .ja = .nach41 ∧
+    sonderfall .nein true .nein = .herkunftsbereich ∧ sonderfall .nein false .nein = .leistender ∧
+    sonderfall .offen true .ja = .offen ∧ sonderfall .nein true .offen = .offen := by decide
 
 /-! ## Anzeige und Anerkennung (§ 43) -/
 
 /-- § 43 Abs 1: Anzeige längstens innerhalb von sechs Monaten ab Beginn der Hilfeleistung. Gerechnet nach § 33 Abs 2 AVG und nach
     Art 5 EuFrÜb (stimmen sie nicht überein: `offen`), mit den im Frühjahr 2020 nicht eingerechneten Tagen. Für Hilfen ab 1999.
-    @key p43/abs1 -/
+    @key p43/abs1/satz1
+    @nicht-modelliert p43/abs1/satz2: Änderungen der Umstände innerhalb von sechs Monaten mitteilen. -/
 def anzeigeRechtzeitig (beginn anzeige : Datum) : Wertung :=
   if Datum.lt beginn giltAb42 then .offen else
   Grundlagen.HemmungFruehjahr2020.beideEnden
@@ -384,9 +402,14 @@ theorem anzeige_sechs_monate :
     Monate vor der Anzeige ist offen (**Lesart**: Rückwärtsfrist).
     @key p43/abs2 -/
 def kostenErsatzfaehig (beginn anzeige kostentag : Datum) : Wertung :=
-  let spaet : Wertung :=
+  -- Zurück oder vorwärts gezählt kann der Grenztag am Monatsende verschieden sein: dann offen.
+  let vor : Wertung :=
     if Datum.lt anzeige (kostentag.plusMonate 6) then .ja
     else if Datum.le anzeige (kostentag.plusMonate 6) then .offen else .nein
+  let zurueck : Wertung :=
+    if Datum.lt (monateZurueck anzeige 6) kostentag then .ja
+    else if Datum.le (monateZurueck anzeige 6) kostentag then .offen else .nein
+  let spaet : Wertung := if vor = zurueck then vor else .offen
   match anzeigeRechtzeitig beginn anzeige with
   | .ja => .ja
   | .nein => spaet
@@ -398,7 +421,8 @@ theorem verspaetete_anzeige :
     kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 10, 12⟩ ⟨2026, 4, 13⟩ = .ja ∧
       kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 10, 12⟩ ⟨2026, 4, 12⟩ = .offen ∧
       kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 10, 12⟩ ⟨2026, 4, 11⟩ = .nein ∧
-      kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 7, 2⟩ ⟨2026, 1, 2⟩ = .ja := by decide +kernel
+      kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 7, 2⟩ ⟨2026, 1, 2⟩ = .ja ∧
+      kostenErsatzfaehig ⟨2026, 1, 2⟩ ⟨2026, 8, 31⟩ ⟨2026, 2, 28⟩ = .offen := by decide +kernel
 
 /-- Die Antwort des angezeigten Trägers. -/
 inductive Antwort where
@@ -425,7 +449,7 @@ deriving DecidableEq
     den COVID-19-Regeln oder `offen` gerechnet.
     @key p43/abs3 -/
 def stand (einlangen : Datum) (antwort : Option (Antwort × Datum)) (tag : Datum) : Anspruchsstand :=
-  if Datum.lt einlangen giltAb42 || (Datum.lt ⟨2019, 9, 21⟩ einlangen && Datum.lt einlangen ⟨2020, 5, 1⟩) then .offen else
+  if Datum.lt einlangen giltAb42 || (Datum.lt ⟨2019, 9, 20⟩ einlangen && Datum.lt einlangen ⟨2020, 5, 1⟩) then .offen else
   let frist := einlangen.plusMonate 6
   let erklaert : Option (Antwort × Wertung) :=
     antwort.bind fun (a, am) => if Datum.le am tag then some (a, rechtzeitigAvgOderArt5 frist am) else none
@@ -456,7 +480,7 @@ theorem schweigen_ist_anerkennung :
     @key p44/abs1/satz1
     @nicht-modelliert p44/abs1/satz2: Zuständigkeit der Landesregierung für sonstige Streitigkeiten, ohne weitere Voraussetzung. -/
 def antrag44Rechtzeitig (einlangen antrag : Datum) : Wertung :=
-  if Datum.lt einlangen giltAb42 || (Datum.lt ⟨2019, 7, 21⟩ einlangen && Datum.lt einlangen ⟨2020, 5, 1⟩) then .offen else
+  if Datum.lt einlangen giltAb42 || (Datum.lt ⟨2019, 7, 20⟩ einlangen && Datum.lt einlangen ⟨2020, 5, 1⟩) then .offen else
   let erste := endeAvgOderArt5 (einlangen.plusMonate 6)
   let frueh := rechtzeitigAvgOderArt5 ((Datum.ofTag erste.frueh).plusMonate 2) antrag
   let spaet := rechtzeitigAvgOderArt5 ((Datum.ofTag erste.spaet).plusMonate 2) antrag

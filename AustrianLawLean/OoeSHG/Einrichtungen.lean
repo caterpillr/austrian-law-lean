@@ -24,7 +24,8 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 * §§ 64a bis 64f und § 65 in der gerechneten Fassung seit dem 1. Oktober 2020 (LGBl. Nr. 82/2020, Art. IV Abs 1: mit Ablauf des Tages der
-  Kundmachung am 30. September 2020); die Funktionen antworten für frühere Tage mit `none`.
+  Kundmachung am 30. September 2020); Funktionen, die eine Tat, Meldung oder Untersagung datieren, antworten für frühere Tage mit `none` oder `offen`; die
+  Prüfung der Projektvoraussetzungen, die Berichtsfrist und der Strafrahmen `rahmenCent` haben keine Datumssperre.
 * **Übergang (Art. IV Abs 3 LGBl. Nr. 82/2020):** Schon bestehende, nicht anerkannte und nicht ausgenommene Einrichtungen hatten die
   Meldung nach § 64b Abs 1 binnen drei Monaten nach dem Inkrafttreten nachzuholen (`meldungBestehendRechtzeitig`).
 * § 60 Abs 4: seit 1. Jänner 1999 unverändert.
@@ -76,25 +77,30 @@ def giltAb64 : Datum := ⟨2020, 10, 1⟩
 
 /-- § 60 Abs 4: Kündigung am `tag`, wirksam am `zum`. Bei Verletzung der Vereinbarung oder arbeits- und sozialversicherungsrechtlicher
     Vorschriften jederzeit. Sonst, wenn die Vereinbarung nichts Weiteres bestimmt (`eigeneRegel = false`), zum Jahresende mit
-    viermonatiger Frist: zum 31. Dezember, erklärt bis 31. August. Mit eigener Regel: `none` (die Regel der Vereinbarung). Vor 1999 `none`.
+    viermonatiger Frist: zum 31. Dezember, Zugang der Erklärung (`tag`) bis 31. August; ist der 31. August ein freier Tag, ist der folgende
+    Werktag `offen` (**Lesart**). Mit eigener Regel: `none` (die Regel der Vereinbarung). Vor 1999 `none`.
     @key p60/abs4
     @nicht-modelliert p60/abs1: Vereinbarungen müssen Zielen und Grundsätzen entsprechen (Wertung ohne Rechtsfolge im Absatz).
     @nicht-modelliert p60/abs2: Mindestinhalte der Vereinbarung (Liste ohne Rechtsfolge im Absatz).
     @nicht-modelliert p60/abs3: kostendeckendes Entgelt und Verordnungsermächtigung. -/
-def kuendigungWirksam (verletzung eigeneRegel : Bool) (tag zum : Datum) : Option Bool :=
+def kuendigungWirksam (verletzung eigeneRegel : Bool) (tag zum : Datum) : Option Wertung :=
   if Datum.lt tag ⟨1999, 1, 1⟩ then none
-  else if verletzung then some (Datum.le tag zum)
+  else if verletzung then some (Wertung.ofBool (Datum.le tag zum))
   else if eigeneRegel then none
-  else some (decide (zum.monat = 12 ∧ zum.tag = 31) && Datum.le tag ⟨zum.jahr, 8, 31⟩)
+  else if decide (zum.monat = 12 ∧ zum.tag = 31) then
+    some (rechtzeitigMitOderOhneVerschiebung ⟨zum.jahr, 8, 31⟩ tag)
+  else some .nein
 
 /-- **Vier Monate zum Jahresende:** bis 31. August, ab 1. September nur mehr zum Ende des folgenden Jahres. -/
 theorem vier_monate_zum_jahresende :
-    kuendigungWirksam false false ⟨2026, 8, 31⟩ ⟨2026, 12, 31⟩ = some true ∧
-      kuendigungWirksam false false ⟨2026, 9, 1⟩ ⟨2026, 12, 31⟩ = some false ∧
-      kuendigungWirksam false false ⟨2026, 9, 1⟩ ⟨2027, 12, 31⟩ = some true ∧
-      kuendigungWirksam false false ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = some false ∧
-      kuendigungWirksam true false ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-      kuendigungWirksam false true ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = none := by decide
+    kuendigungWirksam false false ⟨2026, 8, 31⟩ ⟨2026, 12, 31⟩ = some .ja ∧
+      kuendigungWirksam false false ⟨2026, 9, 1⟩ ⟨2026, 12, 31⟩ = some .nein ∧
+      kuendigungWirksam false false ⟨2026, 9, 1⟩ ⟨2027, 12, 31⟩ = some .ja ∧
+      kuendigungWirksam false false ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
+      kuendigungWirksam true false ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+      kuendigungWirksam false true ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = none ∧
+      kuendigungWirksam false false ⟨2025, 9, 1⟩ ⟨2025, 12, 31⟩ = some .offen ∧
+      kuendigungWirksam false false ⟨2025, 9, 2⟩ ⟨2025, 12, 31⟩ = some .nein := by decide +kernel
 
 /-! ## Meldepflichtige Einrichtungen (§ 64a Abs 1) -/
 
@@ -187,9 +193,9 @@ theorem bestehende_drei_monate :
 def darfUntersagen (ohneMeldung auftragNichtFristgemaess zutrittVerweigert : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb64 then none else some (ohneMeldung || auftragNichtFristgemaess || zutrittVerweigert)
 
-/-- **Ein Mangel allein genügt nicht:** Erst wenn der Behebungsauftrag (Abs 1) nicht fristgemäß befolgt wird. Ausgewiesen (entfaltet
+/-- **Nach Abs 2 braucht die Untersagung einen der drei Gründe** (Abs 3 bei ernstlicher Gefährdung ist nicht modelliert): Erst wenn der Behebungsauftrag (Abs 1) nicht fristgemäß befolgt wird. Ausgewiesen (entfaltet
     `darfUntersagen`). -/
-theorem ohne_grund_keine_untersagung : darfUntersagen false false false ⟨2026, 1, 1⟩ = some false := by rfl
+theorem abs2_ohne_grund : darfUntersagen false false false ⟨2026, 1, 1⟩ = some false := by rfl
 
 example : darfUntersagen true false false ⟨2026, 1, 1⟩ = some true ∧ darfUntersagen false true false ⟨2026, 1, 1⟩ = some true ∧
     darfUntersagen false false true ⟨2026, 1, 1⟩ = some true ∧ darfUntersagen true false false ⟨2020, 9, 30⟩ = none := by decide
@@ -198,6 +204,7 @@ example : darfUntersagen true false false ⟨2026, 1, 1⟩ = some true ∧ darfU
     Tag verschiebt, ist offen).
     @key p64e/abs3/satz2 -/
 def bescheidInFrist (massnahmen bescheid : Datum) : Wertung :=
+  if Datum.lt massnahmen giltAb64 then .offen else
   rechtzeitigMitOderOhneVerschiebung (massnahmen.plusTage 28) bescheid
 
 example : bescheidInFrist ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ bescheidInFrist ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = .nein := by
@@ -222,9 +229,9 @@ structure Projekt where
     @nicht-modelliert p64f/abs1: Heime als innovative Projekte mit Bewilligung auf Antrag.
     @nicht-modelliert p64f/abs2: Beilagen des Antrags.
     @nicht-modelliert p64f/abs3: Sachverständige.
-    @nicht-modelliert p64f/abs6: Beginn und Ende der Errichtung in der Bewilligung.
+    @nicht-modelliert p64f/abs6: Anzeige von Beginn, Ende und Betriebsaufnahme an die Landesregierung.
     @nicht-modelliert p64f/abs8: Folgen des Erfahrungsberichts, abhängig von Wertungen zur Zielerreichung.
-    @nicht-modelliert p64f/abs9: Umbauten und Zubauten.
+    @nicht-modelliert p64f/abs9: Geltung für Umbauten.
     @nicht-modelliert p64f/abs10: sinngemäße Anwendung von § 63 Abs 3 bis 5 und § 64. -/
 def zuGenehmigen (p : Projekt) : Wertung :=
   if p.nurStandardabweichung then .nein
