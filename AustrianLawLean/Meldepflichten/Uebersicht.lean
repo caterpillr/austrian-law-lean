@@ -72,6 +72,7 @@ import AustrianLawLean.SbgGVBG.Freistellung
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
@@ -692,6 +693,13 @@ Fischereigesetz 2002). -/
 theorem fischen_ausfang_gast_sbg :
     SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧
     SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true := by decide
+
+/-- Eingefriedetes Grundstück in Vorarlberg: erst nach Verständigung des Eigentümers betreten (§ 23 Abs 3 Vbg. Fischereigesetz). -/
+theorem fischen_verstaendigung_vbg :
+    VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten
+      { VbgFischG.Erlaubnis.musterLage with eingefriedet := true } = some .nein ∧
+    VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten
+      { VbgFischG.Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some .ja := by decide
 
 /-- Rauchfangkehrer in Niederösterreich beauftragt oder gewechselt: der Gemeinde unverzüglich bekannt geben (§ 17 Abs 3
 NÖ FG 2015). -/

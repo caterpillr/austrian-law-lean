@@ -6,11 +6,17 @@ import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.SbgFischG.Fischkarte
-import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.VbgFischG.Fischkarte
+import AustrianLawLean.VbgFischG.Erlaubnis
+import AustrianLawLean.VbgFischG.Aufsicht
+import AustrianLawLean.SbgFischG.Eignung
+import AustrianLawLean.NOeFischG.Fischereirecht
+import AustrianLawLean.OoeFischG.Schonzeit
+import AustrianLawLean.WrFischG.Lizenz
+import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.BgldJagdG.Grund
@@ -42,14 +48,14 @@ import AustrianLawLean.WrJagdG.Grund
 import AustrianLawLean.WrJagdG.Jagdkarte
 
 /-!
-# Jagen und Fischen in den Bundesländern: die Tabellen der Übersichtsseite
+# Fischen und Jagen in den Bundesländern: die Tabellen der Übersichtsseiten
 
-Die Seite `jagd-fischerei.html` stellt die neun Fischerei- und Jagdgesetze nebeneinander. Dieses Modul rechnet nichts neu: Jede
+Die Seiten `fischen.html` und `jagen.html` stellen die neun Fischerei- und Jagdgesetze nebeneinander. Dieses Modul rechnet nichts neu: Jede
 Zahl der Tabellen ist hier an die Funktion des Landesmoduls gebunden. Die Quellen mit Wortlaut und RIS-Nummer stehen in den
 Landesmodulen.
 
 Fassung: keine eigene Norm; siehe die Landesmodule.
-Nur auf der Seite verlinkt: § 27 K-FG (`LKT40001754`) und § 55 Wiener Fischereigesetz (`LWI40008688`).
+Nur auf den Seiten verlinkt: § 27 K-FG (`LKT40001754`) und § 55 Wiener Fischereigesetz (`LWI40008688`).
 
 ## Rechtsprechung
 
@@ -65,12 +71,14 @@ Keine eigene; siehe die Module der Länder.
 
 ## Nicht modelliert
 
-* Weitere Voraussetzungen der Karten (Verlässlichkeit, Abgaben, Versagungsgründe), Gebühren, Schonzeiten und Strafen.
+* Weitere Voraussetzungen der Karten (Verlässlichkeit, Abgaben, Versagungsgründe), Gebühren und Schonzeiten.
+* Burgenland: keine Strafen; Steiermark: kein Betrag für nicht mitgeführte Papiere (`fischStrafe_werte`).
+* Betreten fremder Grundstücke zum Fischen gibt es nur für Vorarlberg und Wien, den Jugend-Fischerausweis nur für Vorarlberg.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Jagen und Fischen aller neun Länder im Überblick (Übersichtsseite) | `kind_niederoesterreich`, `fristen_werte`, `nahe_haus_ruht`
+-- Modultabelle: Fischen und Jagen aller neun Länder im Überblick (Übersichtsseiten) | `kind_niederoesterreich`, `fristen_werte`, `nahe_haus_ruht`
 
 namespace AustrianLawLean.JagdFischerei.Uebersicht
 
@@ -198,6 +206,87 @@ theorem gast_tirol (beginn tag : Datum) (h : TirFischG.vorInkrafttreten beginn =
 theorem gast_wien :
     WrFischG.Aufsicht.gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some ja ∧
       WrFischG.Aufsicht.gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ = some nein := by decide +kernel
+
+/-! ## Behinderung, fremde Grundstücke, Strafen -/
+
+/-- Kärnten § 25 Abs 2b: ohne eigene Karte nur mit eigenem Erlaubnisschein und in berechtigter Begleitung. -/
+theorem behinderung_kaernten (s p : Bool) :
+    KtnFischG.behinderungAusnahme true true true true = true ∧ KtnFischG.behinderungAusnahme true false s p = false ∧
+      KtnFischG.behinderungAusnahme true true false p = false := by
+  cases s <;> cases p <;> decide
+
+/-- Salzburg § 15 Abs 3 Z 2: ohne Karte nur in Begleitung eines Berechtigten. -/
+theorem behinderung_salzburg : SbgFischG.ohneKarteZ2Z3 true false true = true ∧
+    SbgFischG.ohneKarteZ2Z3 true false false = false := by decide
+
+/-- Tirol § 28 Abs 2 lit b: bei Einschränkung mit Zustimmung und Begleitung in jedem Alter. -/
+theorem behinderung_tirol (geb tag : Datum) (h : TirFischG.vorInkrafttreten tag = false) :
+    TirFischG.begleitfischen geb tag ja true true = ja := TirFischG.begleitfischen_einschraenkung geb tag h
+
+/-- Vorarlberg § 12 Abs 2 und 5: lange Erlaubnis ohne Ausweis nur mit Begleitvermerk, dann nur in Begleitung. -/
+theorem behinderung_vorarlberg :
+    VbgFischG.erlaubnisAbs2Erfuellt 30 21 false true = true ∧ VbgFischG.erlaubnisAbs2Erfuellt 30 21 false false = false ∧
+      VbgFischG.Erlaubnis.begleitungErfuellt ⟨2026, 12, 28⟩ true false = some false ∧
+      VbgFischG.Erlaubnis.begleitungErfuellt ⟨2026, 12, 28⟩ true true = some true := by decide
+
+/-- Wien § 27a: ohne Fischerkarte mit Assistenz (hier mit Lizenz), höchstens eine Person zur selben Zeit. -/
+theorem behinderung_wien :
+    WrFischG.Lizenz.ausweise ⟨2026, 12, 28⟩ ⟨false, false, false, true, true, false⟩ = some ja ∧
+      WrFischG.Lizenz.assistenzGrenzeEingehalten ⟨2026, 12, 28⟩ 1 = some false := by decide
+
+/-- Vorarlberg § 14 Abs 1 Satz 3: Der unter 16 ausgestellte Ausweis gilt bis zum Ende des Jahres, in dem man 16 wird. -/
+theorem jugendausweis_vorarlberg :
+    VbgFischG.satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 12, 31⟩ = ja ∧
+      VbgFischG.satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = nein :=
+  ⟨VbgFischG.ausweis_unter_sechzehn_laeuft_zum_jahresende.1, VbgFischG.ausweis_unter_sechzehn_laeuft_zum_jahresende.2.1⟩
+
+/-- Vorarlberg § 23: Fischende dürfen zu Fuß betreten, nicht befahren; eingefriedet erst nach Verständigung. -/
+theorem betreten_vorarlberg :
+    VbgFischG.Erlaubnis.inanspruchnahme ⟨2026, 12, 28⟩ .fischfangberechtigte .betreten VbgFischG.Erlaubnis.musterLage = some ja ∧
+      VbgFischG.Erlaubnis.inanspruchnahme ⟨2026, 12, 28⟩ .fischfangberechtigte .befahren VbgFischG.Erlaubnis.musterLage = none ∧
+      VbgFischG.Erlaubnis.inanspruchnahme ⟨2026, 12, 28⟩ .fischfangberechtigte .betreten
+        { VbgFischG.Erlaubnis.musterLage with eingefriedet := true } = some nein ∧
+      VbgFischG.Erlaubnis.inanspruchnahme ⟨2026, 12, 28⟩ .fischfangberechtigte .betreten
+        { VbgFischG.Erlaubnis.musterLage with sonstNichtZumutbar := nein } = some nein := by decide
+
+/-- Wien § 39: Lizenznehmer dürfen zum Fischen betreten, nicht befahren; eingefriedet erst nach Anmeldung. -/
+theorem betreten_wien :
+    WrFischG.Nachbarn.zugangsrecht ⟨2026, 12, 28⟩ WrFischG.Nachbarn.muster = some ja ∧
+      WrFischG.Nachbarn.zugangsrecht ⟨2026, 12, 28⟩ { WrFischG.Nachbarn.muster with befahren := true, geeigneterWeg := true }
+        = some nein ∧
+      WrFischG.Nachbarn.zugangsrecht ⟨2026, 12, 28⟩ { WrFischG.Nachbarn.muster with eingefriedet := true } = some nein ∧
+      WrFischG.Nachbarn.zugangsrecht ⟨2026, 12, 28⟩
+        { WrFischG.Nachbarn.muster with eingefriedet := true, angemeldet := true } = some ja := by decide
+
+/-- Höchstbetrag in Euro: (Fischen ohne nötige Karte oder Erlaubnis, Papiere nicht dabei oder nicht vorgezeigt); `none`:
+    hier nicht erfasst. Wien: ohne erschwerende Umstände (siehe `fischStrafe_wien_erschwerend`). -/
+def fischStrafe : Bundesland → Option (Nat × Option Nat)
+  | .burgenland => none
+  | .kaernten => some (KtnFischG.Uebertretung.ohneKarte.hoechststrafeCent / 100,
+      some (KtnFischG.Uebertretung.nichtMitfuehren.hoechststrafeCent / 100))
+  | .niederoesterreich => some (NOeFischG.Fischereirecht.hoechststrafe / 100,
+      some (NOeFischG.Fischereirecht.hoechst .dokumenteNichtMitgefuehrt / 100))
+  | .oberoesterreich => some (OoeFischG.Schonzeit.hoechst .ohneLegitimation / 100,
+      some (OoeFischG.Schonzeit.hoechst .legitimationNichtMitgefuehrt / 100))
+  | .salzburg => (SbgFischG.hoechststrafeSbgCent ⟨2026, 12, 28⟩).map fun c => (c / 100, some (c / 100))
+  | .steiermark => some (StmkFischG.Fischerkarte.hoechststrafeCent / 100, none)
+  | .tirol => some (TirFischG.Uebertretung.ohneKarte.hoechststrafeCent / 100,
+      some (TirFischG.Uebertretung.vorweisen.hoechststrafeCent / 100))
+  | .vorarlberg => (VbgFischG.Aufsicht.hoechststrafe ⟨2026, 12, 28⟩ false .c).map
+      fun c => (c, VbgFischG.Aufsicht.hoechststrafe ⟨2026, 12, 28⟩ false .l)
+  | .wien => (WrFischG.Aufsicht.hoechststrafe ⟨2026, 12, 28⟩ WrFischG.Aufsicht.musterTat).map fun c => (c, some c)
+
+/-- Die Werte der Strafentabelle; der Test der Seite liest sie hier. -/
+theorem fischStrafe_werte (land : Bundesland) :
+    fischStrafe land = (match land with
+      | .burgenland => none | .kaernten => some (4000, some 2000) | .niederoesterreich => some (7000, some 7000)
+      | .oberoesterreich => some (10000, some 2200) | .salzburg => some (5000, some 5000) | .steiermark => some (2200, none)
+      | .tirol => some (5000, some 2000) | .vorarlberg => some (5000, some 1000) | .wien => some (1400, some 1400)) := by
+  cases land <;> decide +kernel
+
+theorem fischStrafe_wien_erschwerend :
+    WrFischG.Aufsicht.hoechststrafe ⟨2026, 12, 28⟩ { WrFischG.Aufsicht.musterTat with erschwerend := true } = some 2100 := by
+  decide +kernel
 
 /-! ## Jagen -/
 

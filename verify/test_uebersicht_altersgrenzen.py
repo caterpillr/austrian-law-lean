@@ -31,7 +31,7 @@ SOLL = [
     ("schulbeginn", "§ 2 Schulpflichtgesetz", "NOR40197105", "SchPflG/Schulpflicht", "30bca3152b"),
     ("familienbeihilfeSchulstart", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "9e22c89fee"),
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
-    ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "d0a39247a4"),
+    ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "3eb2e5bfad"),
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
     ("tirHerabsetzungKind", "§ 32 G-VBG", "LTI40051646", "TirGVBG/Herabsetzung", "03c65035b9"),
     ("radKindersitz", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Radverkehr", "80ed9c1502"),
@@ -102,7 +102,7 @@ SOLL = [
     ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "e106e1b76c"),
     ("segelschein", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU) + Pilotenverordnung (EU)", "02018R1976-20211115 02018R0395-20211115 02011R1178-20260430", "ZLPV/Mindestalter", "26d66b6ca0"),
     ("fernpilot", "Art 9 Drohnenverordnung (EU)", "02019R0947-20250501", "ZLPV/Mindestalter", "14cbd3b8ab"),
-    ("jagdkarte", "Jagdgesetze der Länder", "", "Altersgrenzen/Uebersicht", "b41acc1013"),
+    ("jagdkarte", "Jagdgesetze der Länder", "", "Altersgrenzen/Uebersicht", "6b1a959c11"),
     ("tattoo", "§ 2 Piercing- und Tätowierverordnung", "NOR40100339", "GewO/Koerper", "f022a52ed4"),
     ("schoenheit", "§ 7 Ästhetik-Operationen-Gesetz", "NOR40205124", "AesthOpG/Altersgrenze", "f716efc834"),
     ("feuerwerkF2", "§ 15 + § 38 Pyrotechnikgesetz", "NOR40113770 NOR40167843", "PyroTG/Altersgrenzen", "a21d60d702"),
@@ -118,6 +118,7 @@ SOLL = [
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
+    ("jugendfischerausweisVbg", "§ 14 Vorarlberger Fischereigesetz", "LVB40045594", "VbgFischG/Fischkarte", "69b3deaf0f"),
     ("schilehrerSalzburg", "§ 17 + § 18 + § 18a + § 18b Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437 LSB40015438", "SbgSSchG/Ausbildung SbgSSchG/Snowboard", "a3f2f9db4f"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
     ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
@@ -237,7 +238,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "017f6c421e01bbf8"
+REST = "8d156097808ddec0"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
@@ -260,7 +261,7 @@ ANKER = {"Fischereigesetze der Länder": "#feuerwehr-jagd-und-fischerei", "Feuer
          "Gemeindewahlordnungen der Länder": "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde": "wahlen-land-gemeinde.html",
          "Tabelle": "#regelpensionsalter-der-frauen"}
 # Verweise in den Tabellen auf andere Seiten, deren Linktext anderswo auf einen Abschnitt zeigt
-ZEILEN_ANKER = {"Fischereigesetze der Länder": "jagd-fischerei.html#fischen", "Jagdgesetze der Länder": "jagd-fischerei.html#jagen",
+ZEILEN_ANKER = {"Fischereigesetze der Länder": "fischen.html", "Jagdgesetze der Länder": "jagen.html",
                 "neun Jugendschutzgesetze": "jugendschutz.html#wie-lange-darf-man-allein-drauen-sein"}
 LAND = "https://www.ris.bka.gv.at/Dokumente/Landesnormen/"
 
@@ -366,7 +367,7 @@ if ist_rest != REST:
     fehler.append(f"Text außerhalb der Tabellen nach Alter geändert ({ist_rest} statt {REST})")
 
 # Ländertabelle: jede Zelle gegen die Zahl im Modul (`feuerwehrAlter`) und die hier festgehaltene Nummer. Jagd- und
-# Fischerkarte stehen auf site/jagd-fischerei.md; ihre Zahlen müssen zu `jagdAlter` und `fischAlter` passen.
+# Fischerkarte stehen auf site/jagen.md und site/fischen.md; ihre Zahlen müssen zu `jagdAlter` und `fischAlter` passen.
 LAENDER = [("Burgenland", "burgenland", "LBG40021940"), ("Kärnten", "kaernten", "LKT40015519"),
            ("Niederösterreich", "niederoesterreich", "LNO40080361"), ("Oberösterreich", "oberoesterreich", "LOO40025506"),
            ("Salzburg", "salzburg", "LSB40020768"), ("Steiermark", "steiermark", "LST40036512"), ("Tirol", "tirol", "LTI40048029"),
@@ -392,17 +393,17 @@ for z, (titel, land, nummer) in zip(land_ist, LAENDER):
     if z != soll_zellen:
         fehler.append(f"{titel}: Ländertabelle {z} statt {soll_zellen}")
 
-JF = (ROOT / "site/jagd-fischerei.md").read_text(encoding="utf-8")
-jagen, fischen = JF[JF.index("## Jagen"):], JF[JF.index("## Fischen"):JF.index("## Jagen")]
+jagen = (ROOT / "site/jagen.md").read_text(encoding="utf-8")
+fischen = (ROOT / "site/fischen.md").read_text(encoding="utf-8")
 for titel, land, _ in LAENDER:
     jagd = re.search(rf"^\| {titel} \| [^|]+ \| (\d+)", jagen, re.M)
     if not jagd or zahlen["jagdAlter"][land] != f"some {jagd[1]}":
-        fehler.append(f"{titel}: Jagdalter auf jagd-fischerei.md passt nicht zum Modul")
+        fehler.append(f"{titel}: Jagdalter auf jagen.md passt nicht zum Modul")
     fisch = re.search(rf"^\| {titel} \| [^|]+ \| ([^|]+) \|", fischen, re.M)
     wert = zahlen["fischAlter"][land]
     muster = {"niederoesterreich": r"Unter 14", "vorarlberg": rf"Unter {wert.split()[-1]} keine Erlaubnis"}
     if not fisch or not re.search(muster.get(land, rf"Karte ab {wert.split()[-1]}\b"), fisch[1]):
-        fehler.append(f"{titel}: Fischeralter auf jagd-fischerei.md passt nicht zum Modul")
+        fehler.append(f"{titel}: Fischeralter auf fischen.md passt nicht zum Modul")
 kurs = re.search(r"def fischerkursMindestalter : Nat := (\d+)",
                  (ROOT / "AustrianLawLean/NOeFischG/Fischerkarte.lean").read_text(encoding="utf-8"))
 if not kurs or f"Fischerkurs erst ab {kurs[1]} zu" not in SEITE:
