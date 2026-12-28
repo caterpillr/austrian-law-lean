@@ -98,6 +98,8 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p33a/abs1: Veranstaltungen des Jägerverbandes und Teilnahmeberechtigung: Organisation.
 * @nicht-modelliert 10000088/p33a/abs3: Anerkennung anderer Veranstaltungen nach Gleichwertigkeit.
 * @nicht-modelliert 10000088/p33a/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 10000088/p34/abs1/satz1: Die Frist von vier Wochen ab Einlangen des Vorschlags wird nicht gerechnet; die Voraussetzungen
+  stehen in `bestellungZuErteilen`.
 * @nicht-modelliert 10000088/p34/abs3: Angelobung, Abzeichen und Ausweis.
 * @nicht-modelliert 10000088/p34/abs4: Tragen des Abzeichens und Vorweisen des Ausweises.
 * @nicht-modelliert 10000088/p34/abs5: Sinngemäße Geltung für den selbst bestellten Jagdausübungsberechtigten: Die Funktionen unterscheiden nicht, wer bestellt ist.
@@ -165,6 +167,19 @@ def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool
     @key 10000088/p34/abs1/lita -/
 def verlaesslich (regelfall : Bool) (ausserVerhaeltnis sonstVerlaesslich : Wertung) : Wertung :=
   Wertung.und (if regelfall then ausserVerhaeltnis else .ja) sonstVerlaesslich
+
+/-- § 34 Abs 1 lit a bis c: Ist die vorgeschlagene Person zu bestellen? Alle Voraussetzungen müssen vorliegen: jene nach
+    § 32 Abs 1 (`voraussetzungenP32`), kein Widerspruch zu Abs 2 (`keinWiderspruchAbs2`) und, nur bei einem gemeinsamen Organ
+    nach § 31 Abs 1 vierter Satz (`gemeinsam = some w`), der hinreichende Schutz der Jagd (`w`). Die Frist von vier Wochen ist
+    nicht gerechnet.
+    @key 10000088/p34/abs1/litb
+    @key 10000088/p34/abs1/litc -/
+def bestellungZuErteilen (voraussetzungenP32 keinWiderspruchAbs2 : Wertung) (gemeinsam : Option Wertung) : Wertung :=
+  Wertung.und (Wertung.und voraussetzungenP32 keinWiderspruchAbs2) (gemeinsam.getD .ja)
+
+/-- Ein Widerspruch zu Abs 2 schließt die Bestellung aus; beim gemeinsamen Organ kommt der Schutz der Jagd dazu. -/
+example : bestellungZuErteilen .ja .nein none = .nein ∧ bestellungZuErteilen .ja .ja (some .offen) = .offen ∧
+    bestellungZuErteilen .ja .ja none = .ja := by decide
 
 /-- § 32 Abs 3: Ist die Person fachlich geeignet? `pruefung` ist der Tag der Prüfung oder anerkannten Ausbildung, `fortbildung`
     der Tag einer Fortbildungsveranstaltung nach § 33a. **Lesart:** „mehr als drei Jahre vor der Bestellung“ ist erst nach dem
@@ -242,6 +257,8 @@ inductive Tier where
 /-- § 35 Abs 2 lit c: Darf das Organ das Tier töten? Hunde: wildernd, oder außer der Einwirkung und offensichtlich eine Gefahr
     für das Wild; der erkennbare Diensthund nie. Katzen: mehr als 1 000 Meter vom nächsten bewohnten Haus oder wildernd.
     **Lesart:** Der Schutz des Satz 2 gilt für jeden Hund, auf den seine Merkmale zutreffen, auch für einen wildernden.
+    **Annahme:** Handelnde Person ist ein nach § 31 Abs 1 und 2 mit § 34 Abs 1 bestelltes Jagdschutzorgan (für andere § 35 Abs 5).
+    @key 10000088/p35/abs2/satz1
     @key 10000088/p35/abs2/litc -/
 def toetenZulaessig (t : Tier) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAbAugust2024 then none

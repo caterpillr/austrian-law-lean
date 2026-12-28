@@ -66,6 +66,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 20000567/p51/abs1: Einrichtung eines ständigen Jagdschutzdienstes: Aufgabenzuweisung ohne Zahl oder Frist.
+* @nicht-modelliert 20000567/p51/abs4/satz1: Die Dauer richtet sich nach dem Jagdpachtverhältnis; eine eigene Zahl oder Grenze nennt der
+  Satz nicht.
 * @nicht-modelliert 20000567/p51/abs5: Angelobung, Ausweis und Abzeichen.
 * @nicht-modelliert 20000567/p52/abs2: Prüfungskommission.
 * @nicht-modelliert 20000567/p52/abs5: Verordnungsermächtigung.
@@ -123,6 +125,28 @@ def widerrufZwingend (voraussetzungenP52 mehrfachVerletzt : Bool) (tag : Datum) 
 def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb51 then none
   else some (decide (min 72 nutzungMonate ≤ dienstMonate) && decide (dienstMonate ≤ nutzungMonate))
+
+/-- § 51 Abs 4 Satz 3: Darf das Jagdschutzorgan vorzeitig enthoben werden? Gegen seinen Willen ist die Zustimmung der
+    Behörde nötig: ohne sie `nein`. Sonst `offen`, denn der Satz nennt nur diese eine Voraussetzung. `none` vor dem
+    Geltungsbeginn.
+    @key 20000567/p51/abs4/satz3 -/
+def enthebungZulaessig (gegenWillen behoerdeStimmtZu : Bool) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb51 then none
+  else some (if gegenWillen && !behoerdeStimmtZu then .nein else .offen)
+
+/-- § 51 Abs 4 Satz 4: Hat die Behörde der vorzeitigen Enthebung zuzustimmen (nach Anhören des Jagdverfügungsberechtigten)?
+    `entgegenstehend`: Die Enthebung erfolgt aus Gründen, die dem öffentlichen Interesse an einem wirksamen Jagdschutzdienst
+    entgegenstehen. Stehen sie nicht entgegen, `ja`; sonst `offen`, denn der Satz regelt diesen Fall nicht. `none` vor dem
+    Geltungsbeginn.
+    @key 20000567/p51/abs4/satz4 -/
+def zustimmungZuErteilen (entgegenstehend : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb51 then none
+  else some (match entgegenstehend with
+    | .nein => .ja
+    | _ => .offen)
+
+example : enthebungZulaessig true false ⟨2026, 1, 1⟩ = some .nein ∧ enthebungZulaessig true true ⟨2026, 1, 1⟩ = some .offen ∧
+    zustimmungZuErteilen .nein ⟨2026, 1, 1⟩ = some .ja ∧ zustimmungZuErteilen .ja ⟨2026, 1, 1⟩ = some .offen := by decide
 
 /-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
     bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`). `ja` heißt nur, dass diese Voraussetzungen des

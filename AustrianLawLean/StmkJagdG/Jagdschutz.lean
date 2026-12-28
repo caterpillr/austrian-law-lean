@@ -73,6 +73,12 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
+* @nicht-modelliert 20000850/p34/abs2/satz1: Zuständigkeit und Antragsverfahren; die persönlichen Voraussetzungen stehen in
+  `bestellbar`.
+* @nicht-modelliert 20000850/p34/abs2/satz2: Verweis auf das StAOG, das nicht modelliert ist; seine Voraussetzungen sind in `bestellbar`
+  die Wertung `staog`.
+* @nicht-modelliert 20000850/p35/abs1/satz1: Einleitungssatz; die Befugnisse nach § 7 StAOG sind nicht modelliert, die eigenen stehen
+  je Ziffer.
 * @nicht-modelliert 20000850/p34/abs3: Verzeichnis der Bezirksverwaltungsbehörde und Meldung von Veränderungen ohne Frist in Tagen.
 * @nicht-modelliert 20000850/p34/abs8: Verordnungsermächtigung; die Zulassung zur Prüfung (nur Pächterfähige) ist nicht modelliert.
 * @nicht-modelliert 20000850/p34/abs10: Weiterbildungskurse und Verordnungsermächtigung.
@@ -152,6 +158,16 @@ def bestellbar (k : Kandidat) (antrag : Datum) : Option Wertung :=
   if Datum.lt antrag giltAb then none
   else some (Wertung.und (Wertung.und (.ofBool (eignungAbs4 k)) (pruefungsnachweis k antrag)) k.staog)
 
+/-- § 34 Abs 2 Satz 4: Kann die Eigentümerin, der Eigentümer, die Pächterin oder der Pächter selbst als Jagdaufsichtsorgan
+    bestellt werden? Zusätzlich zu den Voraussetzungen (`voraussetzungen`, siehe `bestellbar`) dürfen keine Bedenken obwalten.
+    `none` vor dem 6. Februar 2024.
+    @key 20000850/p34/abs2/satz4 -/
+def selbstbestellungMoeglich (keineBedenken voraussetzungen : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb then none else some (Wertung.und keineBedenken voraussetzungen)
+
+example : selbstbestellungMoeglich .nein .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    selbstbestellungMoeglich .offen .ja ⟨2026, 1, 1⟩ = some .offen := by decide
+
 /-- § 34 Abs 2 Satz 5: Sind für ein Jagdgebiet von `hektar` Hektar tunlichst Berufsjäger heranzuziehen? Die Grenze ist „über
     2.500 Hektar“; darunter verlangt der Text nichts. `none` vor dem 6. Februar 2024.
     @key 20000850/p34/abs2/satz5 -/
@@ -212,6 +228,30 @@ def altbestellungErloschen (bestellung : Datum) (teilnahme bescheinigt : Option 
 def festnahmeZulaessig (aufFrischerTat bekannt weistAus sofortFeststellbar : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag novelle2015 then none
   else some (aufFrischerTat && !bekannt && !weistAus && !sofortFeststellbar)
+
+/-- § 35 Abs 1 Z 4: Darf eine Person, die nach Z 3 festgenommen werden darf und durch Flucht entzieht, auch außerhalb des
+    Aufsichtsgebiets verfolgt und festgenommen werden? Nur im Geltungsbereich des Gesetzes. `none` vor dem 6. Februar 2015.
+    @key 20000850/p35/abs1/z4 -/
+def verfolgungFestnahmeZulaessig (nachZ3 entziehtDurchFlucht imGeltungsbereich : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag novelle2015 then none else some (nachZ3 && entziehtDurchFlucht && imGeltungsbereich)
+
+/-- § 35 Abs 1 Z 5: Darf das Organ einer auf frischer Tat betretenen Person Sachen vorläufig abnehmen? Nur solche, die von der
+    Tat herrühren oder zu ihrer Verübung bestimmt sind. `none` vor dem 6. Februar 2015.
+    @key 20000850/p35/abs1/z5 -/
+def abnahmeFrischeTat (aufFrischerTat ausTatOderBestimmt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag novelle2015 then none else some (aufFrischerTat && ausTatOderBestimmt)
+
+/-- § 35 Abs 1 Z 6: Darf das Organ auch ohne Betreten auf frischer Tat abnehmen? Die Person muss verdächtig erscheinen, im
+    beaufsichtigten Jagdgebiet eine strafbare Handlung verübt zu haben, die Sachen müssen allem Anschein nach daher rühren oder
+    dazu bestimmt sein, und die Mitnahme darf nicht gerechtfertigt werden. `none` vor dem 6. Februar 2015.
+    @key 20000850/p35/abs1/z6 -/
+def abnahmeVerdacht (verdaechtig anscheinendAusTat mitnahmeGerechtfertigt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag novelle2015 then none else some (verdaechtig && anscheinendAusTat && !mitnahmeGerechtfertigt)
+
+/-- Flucht über das Aufsichtsgebiet hinaus und die beiden Abnahmen. -/
+example : verfolgungFestnahmeZulaessig true true false ⟨2026, 1, 1⟩ = some false ∧
+    abnahmeFrischeTat true true ⟨2026, 1, 1⟩ = some true ∧ abnahmeVerdacht true true true ⟨2026, 1, 1⟩ = some false ∧
+    abnahmeVerdacht true true false ⟨2026, 1, 1⟩ = some true := by decide
 
 /-- § 35 Abs 1 Z 2: Darf das Organ Gepäck und Fahrzeuge durchsuchen? Bei Betreten auf frischer Tat einer nach diesem Gesetz
     strafbaren Handlung oder sonst bei dringendem Verdacht einer Verwaltungsübertretung nach diesem Gesetz.
