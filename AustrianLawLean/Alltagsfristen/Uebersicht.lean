@@ -39,6 +39,8 @@ import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.LPachtG.Kern
+import AustrianLawLean.NOeLVBG.Sonderurlaub
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.SbgKBBG.Tageseltern
 import AustrianLawLean.SbgKBBG.Bewilligung
@@ -345,6 +347,7 @@ inductive Zeile
   | grundverkehrAntrag
   | tkgRufnummer
   | abgbRueckgriff
+  | landpachtVerlaengerung
   | versRuecktritt
   | erstpraemie
   | folgepraemie
@@ -402,6 +405,7 @@ inductive Zeile
   | karenzVerlaengern
   | karenzNachAblehnung
   | papamonat
+  | noeFruehkarenz
   | wiedereingliederungAntreten
   | sbgWiedereingliederungAntreten
   | abfertigungErklaerung
@@ -639,6 +643,7 @@ def dauer : Zeile → Dauer
   | .seilbahnPruefung => .jahre 5
   | .seilbahnPruefungVerlaengerung => .wochen 4
   | .sbgPflegekarenzAntrag => .monate 2
+  | .noeFruehkarenz => .monate 2
   | .abfertigungErklaerung => .monate 6
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
@@ -677,6 +682,7 @@ def dauer : Zeile → Dauer
   | .ioRekurs => .tage 14
   | .tkgRufnummer => .monate 1
   | .abgbRueckgriff => .monate 3
+  | .landpachtVerlaengerung => .monate 2
   | .versPolizze => .monate 1
   | .versGruppe => .monate 1
   | .versHaftpflicht => .wochen 1
@@ -936,6 +942,7 @@ inductive Beginn
   | ausscheidenGruppe
   | eintrittHaftungstatsachen
   | vertragsende
+  | rueckwaertsPachtende
   | erfuellungGewaehrleistung
   | absendungKopie
   /-- § 16 Abs 5 Bgld. RettungsG nennt keinen Beginn; die Zeile rechnet als Lesart ab dem Einsatztag. -/
@@ -1072,10 +1079,11 @@ def beginn : Zeile → Beginn
   | .stmkWohnbelege => .foerderansuchen
   | .karenzMelden => .entbindung
   | .karenzNachAblehnung => .rechtskraft
-  | .papamonat => .geburtstermin
   | .seilbahnPruefung => .betriebsbewilligung
   | .seilbahnPruefungVerlaengerung => .rueckwaertsHalbjahresEnde
   | .sbgPflegekarenzAntrag => .rueckwaertsGewollterBeginn
+  | .papamonat | .noeFruehkarenz => .geburtstermin
+  | .landpachtVerlaengerung => .rueckwaertsPachtende
   | .aufteilung => .rechtskraftScheidung
   | .kjhtMassnahme => .beginnMassnahme
   | .kjhtMassnahmeBeendet => .endeMassnahme
@@ -1181,6 +1189,7 @@ inductive Frei
 
 def frei : Zeile → Frei
   | .sbgTageselternBeginn => .offen
+  | .landpachtVerlaengerung | .noeFruehkarenz => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
   | .kovgKrankengeld | .kovgRuhen => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
@@ -2352,6 +2361,16 @@ theorem dauer_passt_stmk_wohnbelege :
     StWUG.Wohnunterstuetzung.belegeRechtzeitig ⟨2027, 1, 11⟩ ((dauer .stmkWohnbelege).ab ⟨2027, 1, 11⟩) = some .ja ∧
     StWUG.Wohnunterstuetzung.belegeRechtzeitig ⟨2027, 1, 11⟩
       (Datum.ofTag (((dauer .stmkWohnbelege).ab ⟨2027, 1, 11⟩).toTag + 1)) = some .nein := by decide +kernel
+
+/-- Landpacht (§ 10 Abs 1 Z 1 LPachtG) und Frühkarenz im NÖ Landesdienst (§ 49 Abs 6 NÖ LVBG), zurückgerechnet: Die Dauer vor dem
+    Ende bzw. Geburtstermin passt, am letzten sicheren Tag ist die Erklärung rechtzeitig, danach nicht mehr. -/
+theorem dauer_passt_pacht_und_fruehkarenz :
+    (dauer .landpachtVerlaengerung).ab ⟨2027, 1, 31⟩ = ⟨2027, 3, 31⟩ ∧
+    LPachtG.antragZ1 ⟨2027, 3, 31⟩ ⟨2027, 1, 30⟩ = .ja ∧
+    LPachtG.antragZ1 ⟨2027, 3, 31⟩ ⟨2027, 2, 1⟩ = .nein ∧
+    (dauer .noeFruehkarenz).ab ⟨2027, 4, 15⟩ = ⟨2027, 6, 15⟩ ∧
+    NOeLVBG.Sonderurlaub.absichtRechtzeitig argKalender ⟨2027, 6, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧
+    NOeLVBG.Sonderurlaub.absichtRechtzeitig argKalender ⟨2027, 6, 15⟩ ⟨2027, 4, 16⟩ = some .nein := by decide +kernel
 
 /-! ## Ein Beispiel je Lebensbereich -/
 
