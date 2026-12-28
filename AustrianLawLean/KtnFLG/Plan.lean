@@ -55,6 +55,8 @@ Zu §§ 26, 28, 29, 33 und 37 ist keine eigene Abfrage gemacht.
 
 * **Nachteilsausgleich nur auf Antrag:** § 30 Abs 1 K-FLG verlangt den Antrag; § 27a Abs 1 Bgld. FLG nennt keinen
   (`BgldFLG.Plan.nachteilsausgleich`).
+* **Übernahme ohne vorläufige Übernahme:** Ist keine angeordnet, zählt die spätere Übernahme; der Rechtssatz 95/07/0034 sagt dazu
+  nichts.
 * **Eigentum am Tag der Rechtskraft:** „mit der Rechtskraft“ wird als ‚ab dem Tag des Eintritts der Rechtskraft‘ gelesen.
 * **Teilabfindungsausweis:** nur nötig, soweit Teilabfindungen nicht schon im Abfindungsausweis stehen.
 * **Abschluss und Kataster:** § 37 nennt nur das Grundbuch; die Richtigstellung des Katasters gehört nach § 36 Abs 1 zum Vollzug.
@@ -153,8 +155,9 @@ example : wertabschlag ⟨2026, 12, 28⟩ .ja .ja .nein .ja = .nein :=
 
 /-! ## Rechtsprechung zur Übernahme -/
 
-/-- VwGH 95/07/0034 (ECLI:AT:VWGH:1997:1995070034.X01): Ist eine vorläufige Übernahme angeordnet, ist sie die Übernahme im
-Sinne des § 27 Abs 1; sonst die spätere. -/
+/-- VwGH 95/07/0034 (ECLI:AT:VWGH:1997:1995070034.X01): Ist eine vorläufige Übernahme angeordnet, ist sie die Übernahme im Sinne
+des § 27 Abs 1. Für den Fall ohne Anordnung sagt der Rechtssatz nichts; dass dann die Eingabe `spaeter` gilt, ist eine Lesart
+des Modells. -/
 def massgeblicheUebernahme (vorlaeufig spaeter : Option Datum) : Option Datum :=
   match vorlaeufig with
   | some v => some v
@@ -163,8 +166,11 @@ def massgeblicheUebernahme (vorlaeufig spaeter : Option Datum) : Option Datum :=
 /-- Rechtsprechungssatz: Eine Änderung nach der vorläufigen Übernahme ist in Geld auszugleichen, auch wenn sie vor der
 endgültigen liegt. -/
 theorem vorlaeufige_zaehlt :
-    bodenwertaenderung ⟨2026, 12, 28⟩ ⟨2026, 6, 1⟩ (massgeblicheUebernahme (some ⟨2026, 5, 1⟩) (some ⟨2026, 9, 1⟩)) = some .inGeld ∧
-    bodenwertaenderung ⟨2026, 12, 28⟩ ⟨2026, 6, 1⟩ (massgeblicheUebernahme none (some ⟨2026, 9, 1⟩)) = some .imWert := by
+    bodenwertaenderung ⟨2026, 12, 28⟩ ⟨2026, 6, 1⟩ (massgeblicheUebernahme (some ⟨2026, 5, 1⟩) (some ⟨2026, 9, 1⟩)) = some .inGeld := by
+  decide
+
+/-- Lesart ohne angeordnete vorläufige Übernahme: Es zählt die spätere Übernahme. -/
+example : bodenwertaenderung ⟨2026, 12, 28⟩ ⟨2026, 6, 1⟩ (massgeblicheUebernahme none (some ⟨2026, 9, 1⟩)) = some .imWert := by
   decide
 
 /-! ## § 28: Anpassung der Geldausgleiche -/
