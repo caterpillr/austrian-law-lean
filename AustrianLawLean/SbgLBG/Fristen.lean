@@ -56,9 +56,9 @@ betrifft eine Enteignung nach § 27, nicht § 19 oder § 20. Die Regel des § 19
 
 ## Nicht modelliert
 
-* Die Totenbeschau nach § 6 Abs 1 „so rasch wie möglich“, die Anzeige nach § 3 und der Totenbeschaubefund (§ 19 Abs 5: die Verwaltung
-  der Bestattungsanlage lässt die Beerdigung nur zu, wenn ihr eine Ausfertigung des Totenbeschaubefundes vorliegt).
-  Das ist eine Tatsache, die das Modell nicht erfasst.
+* Die Totenbeschau nach § 6 Abs 1 „so rasch wie möglich“; die Anzeige nach § 3 und der Totenbeschaubefund stehen in
+  `SbgLBG/Totenbeschau.lean`. Nach § 19 Abs 5 lässt die Verwaltung der Bestattungsanlage die Beerdigung nur zu, wenn ihr eine
+  Ausfertigung des Befundes vorliegt; diese Tatsache erfasst das Modell nicht.
 * Bestimmung der Bestattungsart und des Bestattungsortes (§ 15 Abs 1 bis 3), Vorsorge für die Bestattung (§ 16), Kosten.
 * Die Ausnahmen selbst: Das Modell nennt ihren Ausgang als Wertung, nicht als Rechtsfolge.
 * Erdbestattung nur auf Friedhöfen oder genehmigten Begräbnisstätten (§ 19 Abs 1 und 2), die Feuerbestattungsanlage und
