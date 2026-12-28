@@ -1,9 +1,12 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Steiermärkisches Wohnunterstützungsgesetz (StWUG): Haushaltseinkommen und Höhe der Förderung (§ 4)
 
 Fassung: RIS, Landesrecht Steiermark, StWUG (Gesetzesnummer `20001325`), Fassung vom 28. Dezember 2026 (letzte Änderung
-LGBl. Nr. 26/2026). Stammfassung LGBl. Nr. 106/2016. Die Dokumentnummern (`LST…`) der zitierten Fassungen stehen noch nicht im
-Stand; sie werden beim Eintrag nachgetragen.
+LGBl. Nr. 26/2026). Stammfassung LGBl. Nr. 106/2016. Dokumentnummern der zitierten Fassungen (RIS, Fassung vom 28. Dezember 2026): § 4 `LST40035859`
+(ab 1. April 2026), § 5 `LST40022836` (ab 10. Juli 2018), § 10 `LST40035862` (ab 21. März 2026), § 4 Abs 6 bis 8 in der Fassung
+ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 
@@ -31,6 +34,13 @@ Untergrenze und Obergrenze sind nach § 4 Abs 10 Z 2 und 3 StWUG durch die Lande
 (StWUG-DVO, § 4 Abs 1 und 2, seit 1. Jänner 2026). Für die Grenzen gelten deshalb die Beträge der Verordnung. Der Höchstbetrag
 (§ 4 Abs 6 StWUG gegen § 5 StWUG-DVO) ist nicht Gegenstand der Anpassungsermächtigung; welcher Betrag gilt, bleibt offen, und die
 Modelle nehmen beide Fassungen als Parameter (`Grenzen`). Beträge in Cent.
+
+## Geltungsbeginn
+
+Die Fassung vom 28. Dezember 2026 gilt für Förderungen ab dem 1. April 2026 (§ 4 in der Fassung LST40035859). Die Beträge des
+§ 4 Abs 6 bis 8 gelten in der Fassung ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024); für frühere Jahre ist nichts modelliert.
+`gesetzAb2024 stichtag` liefert deshalb `none` vor dem 1. Mai 2024.
+Übergangsbestimmungen (§ 8a, § 8b) sind nicht modelliert; anhängige Verfahren laufen nach der alten Fassung weiter.
 
 ## Modell
 
@@ -75,6 +85,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 4 Abs 3 bis 9 StWUG, § 5 Abs 2 StWUG | `lage_nicht_zurueck`, Beispiele zur Untergrenze und Obergrenze
 
 namespace AustrianLawLean.StWUG.Wohnunterstuetzung
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Tatsachen eines Haushalts für § 4 Abs 4 (Pflichtfelder, keine Voreinstellungen). -/
 structure Haushalt where
@@ -167,6 +179,14 @@ def gewaehrt (g : Grenzen) (h : Haushalt) (einkommen wohnkosten : Nat) : Bool :=
     | .volleFoerderung => hb > 1000
     | .anteilig => hb * (g.obergrenze * teiler h - e * 10) > 1000 * (teiler h * (g.obergrenze - g.untergrenze))
   exakt && wohnkosten > 1000
+
+/-- Gesetzliche Beträge am Stichtag (Tag der Förderung): ab dem 1. Mai 2024 die Fassung nach § 10 Abs 10; davor `none`
+(nicht modelliert). -/
+def gesetzAb2024 (stichtag : Datum) : Option Grenzen :=
+  if Datum.le ⟨2024, 5, 1⟩ stichtag then some gesetz else none
+
+example : (gesetzAb2024 ⟨2024, 4, 30⟩).isNone = true := by decide
+example : (gesetzAb2024 ⟨2024, 5, 1⟩).isSome = true := by decide
 
 /-! ## Beispiele und Grenzen (auf beiden Seiten jeder Grenze) -/
 

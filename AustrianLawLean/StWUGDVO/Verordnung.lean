@@ -4,7 +4,8 @@ import AustrianLawLean.StWUG.Wohnunterstuetzung
 # Stmk. Wohnunterstützungsgesetz-Durchführungsverordnung (StWUG-DVO): Grenzen und Höchstbetrag
 
 Fassung: RIS, Landesrecht Steiermark, StWUG-DVO (Gesetzesnummer `20001326`), Fassung vom 28. Dezember 2026. Stammfassung
-LGBl. Nr. 108/2016; zuletzt geändert durch LGBl. Nr. 28/2026. Die Dokumentnummern (`LST…`) fehlen noch im Stand.
+LGBl. Nr. 108/2016; zuletzt geändert durch LGBl. Nr. 28/2026. Dokumentnummern (RIS, Fassung vom 28. Dezember 2026): § 4 `LST40035431` (ab 1. Jänner 2026), § 5 `LST40033410` (ab 1. Jänner
+2025), § 2 `LST40032602` (ab 1. Mai 2024), § 6 `LST40020294` (ab 1. September 2016), § 8 `LST40035909` (ab 1. April 2026).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 
@@ -17,6 +18,12 @@ Zitate (wörtlich, RIS, CC BY 4.0):
   Kraft.“ und „In der Fassung der Verordnung LGBl. Nr. 102/2025 treten § 1 Z 13, § 4 und § 6i mit 1. Jänner 2026 in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Der Höchstbetrag des § 5 gilt ab dem 1. Jänner 2025, die Grenzen nach § 4 Abs 1 und 2 ab dem 1. Jänner 2026. Vor diesen Tagen
+gibt es keine Antwort aus diesem Modul: `grenzenAm` liefert `none` für frühere Stichtage (Verordnungsfassungen 2017 bis 2024 nicht
+modelliert, siehe § 8 der Verordnung). Übergangsbestimmungen (§ 6b bis § 6i) sind im Modul nicht geregelt.
 
 ## Stand der Beträge
 
@@ -56,6 +63,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StWUGDVO.Verordnung
 
 open AustrianLawLean.StWUG.Wohnunterstuetzung
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Grenzen und Höchstbeträge nach der Verordnung (in Cent): Untergrenze 1.308,39 Euro und Obergrenze 1.680,00 Euro nach § 4
 Abs 1 und 2 (seit 1. Jänner 2026), Höchstbetrag nach § 5 (seit 1. Jänner 2025). -/
@@ -71,6 +79,13 @@ def verordnung : Grenzen where
     | 6 => 30520
     | 7 => 31504
     | _ => 32489
+
+/-- Grenzen der Verordnung am Stichtag: ab dem 1. Jänner 2026 die Fassung von LGBl. Nr. 102/2025 (Grenzen), davor `none`. -/
+def grenzenAm (stichtag : Datum) : Option Grenzen :=
+  if Datum.le ⟨2026, 1, 1⟩ stichtag then some verordnung else none
+
+example : (grenzenAm ⟨2025, 12, 31⟩).isNone = true := by decide
+example : (grenzenAm ⟨2026, 1, 1⟩).isSome = true := by decide
 
 /-! ## Beispiele -/
 
