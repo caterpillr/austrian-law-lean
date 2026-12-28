@@ -340,6 +340,7 @@ import AustrianLawLean.AGesVG.Verhuellungsverbot
 import AustrianLawLean.AGesVG.Versammlung
 import AustrianLawLean.AGesVG.Vollziehung
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.AIDSG.AIDS
 import AustrianLawLean.AKG.Umlage
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Abstimmungsergebnis128
@@ -1203,6 +1204,7 @@ import AustrianLawLean.BWAG.Abgabe
 import AustrianLawLean.BWG.Bankgeheimnis
 import AustrianLawLean.BWG.Bankgeschaefte
 import AustrianLawLean.BWG.Sparbuch
+import AustrianLawLean.ConHG.Hilfeleistungen
 import AustrianLawLean.DHG.Arbeitsgericht
 import AustrianLawLean.DHG.Fristen
 import AustrianLawLean.DHG.Haftung
@@ -2566,6 +2568,7 @@ import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
+import AustrianLawLean.Fragen.Seuchen
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitBranchen
@@ -2937,6 +2940,7 @@ import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GesAusG.Abfindung
 import AustrianLawLean.GesAusG.Voraussetzungen
 import AustrianLawLean.GesAusG.Vorbereitung
+import AustrianLawLean.GeschlKG.Geschlechtskrankheiten
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376
@@ -5446,6 +5450,8 @@ import AustrianLawLean.TaxiNOe.Betrieb
 import AustrianLawLean.TaxiOOe.Betrieb
 import AustrianLawLean.TaxiSbg.Betrieb
 import AustrianLawLean.TaxiTirol.Betrieb
+import AustrianLawLean.TBG.Meldeverordnung
+import AustrianLawLean.TBG.Tuberkulose
 import AustrianLawLean.TBO.Querschnitt
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
