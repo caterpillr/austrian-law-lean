@@ -75,7 +75,7 @@ unter öffentlichen Straßen) und die Auflagen in Satz 5 fehlten. Die Rechtssät
   ist (ECLI:AT:VWGH:1998:1997050340.X05) »jedenfalls von einer Beeinträchtigung der gefahrlosen Benützbarkeit der Straße iSd § 18 Abs 1 OÖ LStG 1991 auszugehen«; ein Weidezaun mit festem Betonfundament ist (ECLI:AT:VWGH:2004:2003050202.X04) »geeignet, die Benützbarkeit derselben im besonderen Maße zu beeinträchtigen«.
   Das Modell verallgemeinert das nicht; die Beeinträchtigung bleibt Eingabe.
 * **VwGH 2006/05/0060, Rechtssätze X01 und X03 (ECLI:AT:VWGH:2008:2006050060.X01, ECLI:AT:VWGH:2008:2006050060.X03; Erkenntnis vom 23. 6. 2008):** X01 betrifft den Bestandsschutz des Abs 3: Wird ein Zaun unter Verwendung des alten Betonsockels neu hergestellt
-  und ändert sich die Ausführung oberhalb des Sockels zur Gänze, ist das eine Neuerrichtung. X03 (ECLI:AT:VWGH:2008:2006050060.X03) sagt, dass »ortsübliche Einfriedungen vom Anwendungsbereich des § 18 Abs. 2 StrG nicht ausgenommen sind«. Beides betrifft Abs 2 und Abs 3 (nicht modelliert); für Abs 1 sagt X03 nichts, ein Schluss wäre Analogie.
+  und ändert sich die Ausführung oberhalb des Sockels zur Gänze, ist das eine Neuerrichtung. X03 (ECLI:AT:VWGH:2008:2006050060.X03) sagt, dass »ortsübliche Einfriedungen vom Anwendungsbereich des § 18 Abs. 2 StrG nicht ausgenommen sind«. Beides betrifft Abs 2 und Abs 3 (siehe `OoeStrG.Bauwerksverfahren`); für Abs 1 sagt X03 nichts, ein Schluss wäre Analogie.
 * **Übrige gesichtete Rechtssätze, für das Modell ohne Aussage:** 2007/05/0132 X03 (kein Nachbarrecht auf Verkehrsverhältnisse, ECLI:AT:VWGH:2008:2007050132.X03: »nicht zu jenen Bestimmungen, die dem Interesse des Nachbarn dienen«), 2006/05/0060 X02 und X04, AW 2006/05/0020 (aufschiebende Wirkung), 2003/05/0161 X03 (Vollstreckung).
 * **Bebauungsplan:** Der Gerichtshof prüft in 99/05/0137 eigens, dass kein Bebauungsplan den Abstand festlegt; das Modell führt den Bebauungsplan als Wertung (Frage, ob er für die Stelle etwas anderes festlegt).
 
@@ -111,10 +111,9 @@ unter öffentlichen Straßen) und die Auflagen in Satz 5 fehlten. Die Rechtssät
   rechnet nur mit dem Abstand neben dem Straßenrand. Das Ergebnis `keineZustimmungNoetig` heißt deshalb nur ‚nach Satz 1 nicht‘.
 * **Merkmale der Wertungen:** Das Modell prüft nicht, ob die Beeinträchtigungen vorliegen (Schutzgüter des § 13 Abs 1, nach VwGH 97/05/0340 mit nachvollziehbaren Feststellungen).
 * **Welche Straße unter § 40a Abs 1 oder § 8 Abs 2 Z 3 fällt:** Tatsache, die das Modell als Eingabe nimmt (`Strasse`); was ein Bebauungsplan stattdessen festlegt, rechnet es nicht.
-* **§ 18 Abs 1 Satz 4 und 5 (Vertrag, Frist von sechs Wochen, Bescheid):** Wird die Zustimmung nicht oder nicht binnen sechs Wochen
-  erteilt, entscheidet die Behörde über die Zulässigkeit; das Modell sagt darüber nichts.
-* **§ 18 Abs 3 (Bestand):** Bauwerke, die nach früherem Recht rechtmäßig errichtet wurden, bleiben unberührt; nicht prüfbar ohne Baugeschichte (VwGH 2006/05/0060 zur Neuerrichtung).
-* **§ 19 (Bäume und Wald) und § 20 (Anschlüsse)** stehen in `OoeStrG.Anrainer`; **§ 21 (sonstige Anrainerverpflichtungen)** ist nicht modelliert.
+* **§ 18 Abs 1 Satz 4 (vertragliche Rahmenbedingungen):** nicht modelliert. Satz 5 (sechs Wochen, Bescheid der Behörde), Abs 2
+  (Beseitigung) und Abs 3 (Bestand) stehen in `OoeStrG.Bauwerksverfahren`.
+* **§ 19 (Bäume und Wald) und § 20 (Anschlüsse)** stehen in `OoeStrG.Anrainer`; **§ 21 (sonstige Anrainerverpflichtungen)** steht in `OoeStrG.Pflichten`.
 * **Bauordnung und Baurecht des Landes:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 

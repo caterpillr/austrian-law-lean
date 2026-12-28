@@ -62,7 +62,7 @@ Berufung an den unabhängigen Verwaltungssenat). §§ 57 und 57b gelten in diese
 * @nicht-modelliert 20000250/p58/abs5: Zuordnung von Rechten an die Gemeinde bei fehlender Straßeninteressentschaft
 * § 53 Abs 2 (Gebot der Schonung), Abs 4 Satz 2 (einmalige Geldleistung nach § 65, siehe `AustrianLawLean.TirStrG.Enteignungsverfahren`).
 * § 55 (Beiträge auf Grund besonderer Titel), § 56 Abs 3, 4 und 6 (Festsetzung, Auskünfte, Eintreibung).
-* § 57a (Technik der Einhebung); § 59 (Duldung des Betretens zur Beweisaufnahme und Kennzeichnung) und § 60 (Bausperre).
+* § 57a (Technik der Einhebung); § 59 und § 60 stehen in `TirStrG.Bausperre`.
 * § 58 Abs 2 Satz 3 und 4, Abs 3 Satz 2, Abs 5 (Interessentenstraße).
 -/
 
