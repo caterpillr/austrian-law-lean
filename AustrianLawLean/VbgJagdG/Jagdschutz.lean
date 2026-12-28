@@ -1,0 +1,213 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Vorarlberger Jagdgesetz: Jagdschutzdienst (§§ 51 bis 53 Vlbg. JagdG)
+
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000567, Abruf 28. Dezember 2026. Dokumentnummern: § 51 (`LVB40007413`),
+§ 52 (`LVB40011806`), § 53 (`LVB40041915`).
+
+Zitate (wörtlich):
+* **§ 51 Abs 2 (Satz 4):** „In einem Jagdgebiet mit mehr als 1800 ha anrechenbarer Fläche (§ 6) muss mindestens ein
+  vollbeschäftigtes Jagdschutzorgan (Berufsjäger) bestellt sein, es sei denn, es fallen Aufgaben des Jagdschutzdienstes nur in
+  geringem Umfang an.“
+* **§ 51 Abs 4 (Satz 1 und 2):** „Das Jagdschutzorgan ist für die Dauer des Jagdpachtverhältnisses zu bestellen. Wenn der
+  Jagdverfügungsberechtigte die Jagd selbst nutzt, ist es für mindestens sechs Jahre, höchstens aber für die Dauer der
+  Jagdnutzung in Dienst zu stellen.“
+* **§ 51 Abs 6 (Satz 1, Bedingungen):** „wenn er die Voraussetzungen gemäß § 52 erfüllt, das Jagdgebiet eine anrechenbare Fläche
+  von weniger als 500 ha aufweist und Aufgaben des Jagdschutzdienstes nur in geringem Umfang anfallen.“
+* **§ 52 Abs 1 (Satz 2):** „Ein Jagdschutzorgan darf nicht für mehr als 1800 ha anrechenbare Fläche (§ 6) zuständig sein, es sei
+  denn, es handelt sich um ein vollbeschäftigtes Jagdschutzorgan (Berufsjäger) oder es fallen Aufgaben des Jagdschutzdienstes
+  nur in geringem Umfang an.“
+* **§ 52 Abs 3:** „Personen zugelassen werden, die das 18. Lebensjahr vollendet und zwei Ausbildungsjahre in einem von der Behörde
+  für die Ausbildung von Jagdschutzorganen zugelassenen Jagdbetrieb abgeleistet haben.“
+* **§ 52 Abs 4 (Satz 3):** „Die Jagdschutzprüfung kann höchstens zweimal wiederholt werden, wobei zwischen der ersten und zweiten
+  Wiederholungsprüfung eine Wartezeit von mindestens einem Jahr einzuhalten ist.“
+* **§ 53 Abs 4:** „Das Jagdschutzorgan darf nur Personen festnehmen, die es entgegen § 32 Abs. 1 jagend oder mit Jagdbeute
+  antrifft, wenn sie ihm unbekannt sind, sich nicht ausweisen und ihre Identität auch sonst nicht sofort feststellbar ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 51 in der gelesenen Fassung gilt seit 1. Oktober 2008, § 52 seit 13. Mai 2016, § 53 seit 8. Dezember 2021. Die Funktionen mit
+einem Tag als Eingabe geben davor `none`; `freilassen` hat keinen. Vor dem Gesetz bestellte Organe gelten weiter (§ 69 Abs 5).
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (VwGH, je Bestimmung): § 51 zwei Rechtssätze, § 52 keiner, § 53 einer.
+
+* VwGH 22. November 2016, Ra 2016/03/0089, ECLI:AT:VWGH:2016:RA2016030089.L01: Zu den Dienstpflichten gehört, Übertretungen im
+  beaufsichtigten Gebiet anzuzeigen (§ 53 Abs 1; nicht modelliert).
+* Der zweite Rechtssatz zu § 51 (92/03/0238, 1994) betrifft das Verfahren; er ändert hier nichts.
+
+## Befunde
+
+* **Berufsjäger erst über 1 800 Hektar (`berufsjaeger_grenze`), Befreiung von der Bestellpflicht nur unter 500 Hektar
+  (`entbindung_grenze`).**
+* **Ein Organ darf höchstens 1 800 Hektar betreuen, außer als Berufsjäger oder bei geringem Aufwand (`flaeche_grenze`).**
+
+## Annahmen
+
+Die Befugnisse nach § 53 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe.
+
+## Nicht modelliert
+
+* § 51 Abs 4 Satz 1, 3 und 4 (Bestellung für die Pachtdauer, vorzeitige Enthebung nur mit Zustimmung der Behörde).
+* Die Verlässlichkeit und körperliche und geistige Eignung (Abs 1 lit c, d): Wertung `eignung`.
+* Das Töten von Hunden und Katzen durch das Jagdschutzorgan (§ 34).
+* Prüfungskommission, Prüfungsstoff und Verordnung (§ 52 Abs 2, 4 und 5), Anerkennung nach Abs 6.
+* § 51 Abs 2 im Übrigen (Zahl und Beschäftigungsausmaß nach Größe und Wildbestand: Ermessen), Abs 5 (Angelobung, Ausweis),
+  § 53 Abs 1 und 2 (Aufgaben ohne eigene Zahl), Abs 3 und 5 über die Festnahme hinaus.
+
+Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 20000567/p51/abs1: Einrichtung eines ständigen Jagdschutzdienstes: Aufgabenzuweisung ohne Zahl oder Frist.
+-/
+
+-- Modultabelle: §§ 51 bis 53 Vlbg. JagdG | `flaeche_grenze`, `wiederholung_grenze`
+
+namespace AustrianLawLean.VbgJagdG.Jagdschutz
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Beginn der Fassung des § 51. -/
+def ab51 : Datum := ⟨2008, 10, 1⟩
+
+/-- Beginn der Fassung des § 52. -/
+def ab52 : Datum := ⟨2016, 5, 13⟩
+
+/-- Beginn der Fassung des § 53. -/
+def ab53 : Datum := ⟨2021, 12, 8⟩
+
+/-- § 51 Abs 2 Satz 4: Muss ein Berufsjäger bestellt sein? Über 1 800 Hektar anrechenbarer Fläche, außer die Aufgaben fallen
+    nur in geringem Umfang an.
+    @key 20000567/p51/abs2 -/
+def berufsjaegerPflicht (hektar : Nat) (geringerUmfang : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab51 then none else some (decide (1800 < hektar) && !geringerUmfang)
+
+/-- § 51 Abs 6: Kann die Behörde den Berechtigten von der Bestellpflicht entbinden? Er muss die Voraussetzungen des § 52
+    erfüllen, das Gebiet weniger als 500 Hektar haben und der Aufwand gering sein. „kann“: Ermessen der Behörde.
+    @key 20000567/p51/abs6 -/
+def entbindungZulaessig (hektar : Nat) (voraussetzungenP52 geringerUmfang : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab51 then none else some (voraussetzungenP52 && decide (hektar < 500) && geringerUmfang)
+
+/-- § 51 Abs 3 Satz 2 und 3: Ist die Genehmigung zu erteilen? Die Voraussetzungen des § 52 und die Zustimmung des
+    Jagdverfügungsberechtigten; eine aus unsachlichen Gründen verweigerte Zustimmung ersetzt die Behörde.
+    @key 20000567/p51/abs3 -/
+def genehmigungZuErteilen (voraussetzungenP52 zustimmung verweigerungUnsachlich : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab51 then none else some (voraussetzungenP52 && (zustimmung || verweigerungUnsachlich))
+
+/-- § 51 Abs 3 Satz 4: Ist die Genehmigung zu widerrufen? Die Voraussetzungen fehlen oder die Pflichten werden mehrfach
+    verletzt.
+    @key 20000567/p51/abs3 -/
+def widerrufZwingend (voraussetzungenP52 mehrfachVerletzt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab51 then none else some (!voraussetzungenP52 || mehrfachVerletzt)
+
+/-- § 51 Abs 4 Satz 2: Bei Selbstnutzung ist das Organ für mindestens sechs Jahre, höchstens aber für die Dauer der
+    Jagdnutzung in Dienst zu stellen. Ist die Jagdnutzung kürzer als sechs Jahre, gilt die kürzere Dauer. `dienstMonate` und
+    `nutzungMonate` in Monaten.
+    @key 20000567/p51/abs4/satz2 -/
+def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab51 then none
+  else some (decide (min 72 nutzungMonate ≤ dienstMonate) && decide (dienstMonate ≤ nutzungMonate))
+
+/-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
+    bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`).
+    @key 20000567/p52/abs1/satz1 -/
+def bestellbar (oesterreicher jagdkarte verfuegbar pruefung : Bool) (eignung : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag ab52 then none
+  else some (Wertung.und (.ofBool (oesterreicher && jagdkarte && verfuegbar && pruefung)) eignung)
+
+/-- § 52 Abs 1 Satz 2: Darf ein Organ für diese Fläche zuständig sein? Bis 1 800 Hektar jedes, darüber nur Berufsjäger oder
+    bei geringem Umfang.
+    @key 20000567/p52/abs1/satz2 -/
+def flaecheZulaessig (hektar : Nat) (berufsjaeger geringerUmfang : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab52 then none else some (decide (hektar ≤ 1800) || berufsjaeger || geringerUmfang)
+
+/-- § 52 Abs 3: Zulassung zur Jagdschutzprüfung: 18 Jahre vollendet und zwei Ausbildungsjahre (nach Abs 6 anerkannte zählen mit).
+    @key 20000567/p52/abs3 -/
+def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab52 then none else some (decide (18 ≤ alter) && decide (2 ≤ ausbildungsjahre))
+
+/-- § 52 Abs 4 Satz 3: Ist die Wiederholung am Tag `tag` zulässig? `antritte` sind die bisherigen Antritte (ohne Antritt gibt es keine Wiederholung; fehlt beim zweiten das Datum,
+    `none`); die erste
+    Wiederholung ist der zweite Antritt, höchstens zwei Wiederholungen. Vor der zweiten Wiederholung ist mindestens ein Jahr
+    seit der ersten (`ersteWiederholung`) zu warten. **Lesart:** Das Jahr ist am Jahrestag erfüllt.
+    @key 20000567/p52/abs4 -/
+def wiederholungZulaessig (antritte : Nat) (ersteWiederholung : Option Datum) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab52 then none
+  else match antritte, ersteWiederholung with
+    | 0, _ => some false
+    | 1, _ => some true
+    | 2, some e => some (Datum.le (Datum.plusJahre e 1) tag)
+    | 2, none => none
+    | _, _ => some false
+
+/-- § 53 Abs 4: Darf das Organ festnehmen? Nur wer entgegen § 32 Abs 1 jagend oder mit Jagdbeute angetroffen wird, unbekannt
+    ist, sich nicht ausweist und nicht sofort feststellbar ist.
+    @key 20000567/p53/abs4 -/
+def festnahmeZulaessig (jagendOderMitBeute bekannt weistAus sofortFeststellbar : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab53 then none else some (jagendOderMitBeute && !bekannt && !weistAus && !sofortFeststellbar)
+
+/-- § 53 Abs 5 Satz 2: Freilassung oder Rückgabe, wenn der Grund vor der Übergabe wegfällt.
+    @key 20000567/p53/abs5 -/
+def freilassen (grundEntfallen schonUebergeben : Bool) : Bool := grundEntfallen && !schonUebergeben
+
+/-! ## Sätze -/
+
+/-- 1 800 Hektar verlangen noch keinen Berufsjäger, 1 801 schon, außer bei geringem Umfang. -/
+theorem berufsjaeger_grenze :
+    berufsjaegerPflicht 1800 false ⟨2026, 1, 1⟩ = some false ∧ berufsjaegerPflicht 1801 false ⟨2026, 1, 1⟩ = some true ∧
+    berufsjaegerPflicht 5000 true ⟨2026, 1, 1⟩ = some false ∧ berufsjaegerPflicht 1801 false ⟨2008, 9, 30⟩ = none := by
+  decide +kernel
+
+/-- Entbindung nur unter 500 Hektar. -/
+theorem entbindung_grenze :
+    entbindungZulaessig 499 true true ⟨2026, 1, 1⟩ = some true ∧ entbindungZulaessig 500 true true ⟨2026, 1, 1⟩ = some false ∧
+    entbindungZulaessig 100 false true ⟨2026, 1, 1⟩ = some false ∧ entbindungZulaessig 100 true false ⟨2026, 1, 1⟩ = some false := by
+  decide +kernel
+
+/-- Das Organ darf 1 800 Hektar betreuen, mehr nur als Berufsjäger oder bei geringem Umfang. -/
+theorem flaeche_grenze :
+    flaecheZulaessig 1800 false false ⟨2026, 1, 1⟩ = some true ∧ flaecheZulaessig 1801 false false ⟨2026, 1, 1⟩ = some false ∧
+    flaecheZulaessig 1801 true false ⟨2026, 1, 1⟩ = some true ∧ flaecheZulaessig 1801 false true ⟨2026, 1, 1⟩ = some true := by
+  decide +kernel
+
+/-- Sechs Jahre Mindestdauer, außer die Jagdnutzung dauert selbst kürzer; länger als die Nutzung nie. -/
+theorem dauer_grenzen :
+    dienstDauerZulaessig 72 120 ⟨2026, 1, 1⟩ = some true ∧ dienstDauerZulaessig 71 120 ⟨2026, 1, 1⟩ = some false ∧
+    dienstDauerZulaessig 36 36 ⟨2026, 1, 1⟩ = some true ∧ dienstDauerZulaessig 121 120 ⟨2026, 1, 1⟩ = some false := by
+  decide +kernel
+
+/-- Die zweite Wiederholung erst ein Jahr nach der ersten, eine dritte nie. -/
+theorem wiederholung_grenze :
+    wiederholungZulaessig 2 (some ⟨2025, 5, 10⟩) ⟨2026, 5, 9⟩ = some false ∧
+    wiederholungZulaessig 2 (some ⟨2025, 5, 10⟩) ⟨2026, 5, 10⟩ = some true ∧
+    wiederholungZulaessig 3 (some ⟨2020, 1, 1⟩) ⟨2026, 5, 10⟩ = some false ∧
+    wiederholungZulaessig 1 none ⟨2026, 5, 10⟩ = some true ∧
+    wiederholungZulaessig 2 none ⟨2026, 5, 10⟩ = none := by decide +kernel
+
+/-- Feststehende Ausschlüsse schlagen die offene Eignung. -/
+theorem feststehend_nein (e : Wertung) (tag : Datum) (h : Datum.lt tag ab52 = false) (o j v : Bool) :
+    bestellbar o j v false e tag = some .nein := by
+  simp [bestellbar, h, Wertung.und, Wertung.ofBool]
+
+example : bestellbar true true true true .offen ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+example : genehmigungZuErteilen true false true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : genehmigungZuErteilen true false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : widerrufZwingend true false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : widerrufZwingend false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : pruefungsZulassung 18 2 ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : pruefungsZulassung 17 2 ⟨2026, 1, 1⟩ = some false ∧ pruefungsZulassung 30 1 ⟨2026, 1, 1⟩ = some false := by
+  decide +kernel
+example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : festnahmeZulaessig false false false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : festnahmeZulaessig true true false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : freilassen true false = true ∧ freilassen true true = false := by decide
+
+end AustrianLawLean.VbgJagdG.Jagdschutz
