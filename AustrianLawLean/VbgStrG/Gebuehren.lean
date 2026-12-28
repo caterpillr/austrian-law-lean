@@ -183,17 +183,18 @@ inductive Strasse where
   deriving DecidableEq, Repr
 
 /-- **§ 58b Abs 1, 2 und § 30 Abs 2 Satz 2**: Steht § 58b der Einhebung von diesem Benützer nicht entgegen? `ja` heißt nur das:
-    Abs 3 bis 7, der Kostendeckel und auf Genossenschafts- und Privatstraßen die Genehmigung (§ 58e) kommen dazu. Auf Landes- und
-    Gemeindestraßen erlaubt Abs 1 die Einhebung für Kraftfahrzeuge; für andere Fahrzeuge sagt er nichts (`offen`).
+    Abs 3 bis 7, der Kostendeckel und auf Genossenschafts- und Privatstraßen die Genehmigung (§ 58e) kommen dazu. `offen` ohne
+    Kraftfahrzeug (§ 58a lit a und b kennen beide Gebühren nur für Kraftfahrzeuge, Abs 2 spricht von Fahrzeugen; nur Mitglieder
+    sind auf Genossenschaftsstraßen jedenfalls ausgenommen) und auf einer Privatstraße, die nicht dem Kraftfahrzeugverkehr gewidmet
+    ist: Dort gilt der 12. Abschnitt samt § 58b nicht, er erlaubt und verbietet nichts.
     @key 20000752/p58b/abs1
     @key 20000752/p58b/abs2
     @key 20000752/p30/abs2/satz2 -/
 def einhebungNichtAusgeschlossen (tag : Datum) (s : Strasse) (kraftfahrzeug : Bool) : Option Wertung :=
   seit ab2024 tag (match s with
-    | .landesOderGemeinde maut w =>
-        if maut then .nein else Wertung.und (if kraftfahrzeug then .ja else .offen) w
-    | .genossenschaft r m => .ofBool (!r && !m)
-    | .privat r w => .ofBool (!r && w))
+    | .landesOderGemeinde maut w => if !kraftfahrzeug then .offen else if maut then .nein else w
+    | .genossenschaft r m => if m then .nein else if !kraftfahrzeug then .offen else .ofBool (!r)
+    | .privat r w => if !w || !kraftfahrzeug then .offen else .ofBool (!r))
 
 /-- **§ 58b Abs 4**: Dürfen für denselben Abschnitt und dieselbe Fahrzeugklasse beide Arten zugleich verlangt werden? Nie.
     @key 20000752/p58b/abs4 -/
@@ -213,7 +214,8 @@ inductive Merkmal where
   | staatsangehoerigkeit
   | niederlassung
   | zulassung
-  | ausgangOderZiel
+  /-- Ausgangs- oder Zielpunkt der Fahrt; lit d nennt nur die Fahrt eines Verkehrsunternehmers. -/
+  | ausgangOderZiel (verkehrsunternehmer : Bool)
   | anderes
   deriving DecidableEq, Repr
 
@@ -226,15 +228,22 @@ inductive Merkmal where
     @nicht-modelliert 20000752/p58g/abs1: Weg der Registerabfrage über die Nationale Kontaktstelle.
     @nicht-modelliert 20000752/p58g/abs2: Inhalt nach der Richtlinie (EU) 2019/520 (nicht gelesen) und Sprache des Schreibens.
     @nicht-modelliert 20000752/p58g/abs4: Die Bezirkshauptmannschaft wendet im Strafverfahren Abs 1 und 2 sinngemäß an, nicht Abs 3. -/
-def nachAbs5Verboten (tag : Datum) (m : Merkmal) : Option Bool := seit ab2024 tag (m != .anderes)
+def nachAbs5Verboten (tag : Datum) (m : Merkmal) : Option Bool :=
+  seit ab2024 tag (match m with
+    | .staatsangehoerigkeit | .niederlassung | .zulassung => true
+    | .ausgangOderZiel verkehrsunternehmer => verkehrsunternehmer
+    | .anderes => false)
 
 /-! ## Genehmigung (§§ 58e und 68) -/
 
-/-- **§ 58e Abs 1**: Braucht die Gebühr eine Genehmigung der Behörde? Auf Genossenschafts- und öffentlichen Privatstraßen.
+/-- **§ 58e Abs 1**: Braucht die Gebühr eine Genehmigung der Behörde nach dieser Bestimmung? Auf Genossenschaftsstraßen und auf
+    öffentlichen Privatstraßen, die dem Kraftfahrzeugverkehr gewidmet sind; auf anderen gilt § 58e nicht (§ 30 Abs 2 Satz 2), `false`
+    heißt dort nicht, dass eine Gebühr erlaubt wäre.
     @key 20000752/p58e/abs1 -/
 def genehmigungNoetig (tag : Datum) : Strasse → Option Bool
   | .landesOderGemeinde _ _ => seit ab2024 tag false
-  | _ => seit ab2024 tag true
+  | .genossenschaft _ _ => seit ab2024 tag true
+  | .privat _ kfzGewidmet => seit ab2024 tag kfzGewidmet
 
 /-- **§ 58e Abs 2**: Ist die Genehmigung zu erteilen? Wenn die Vorgaben des § 58b Abs 1 bis 5 und 7 (`vorgaben`), die Höhe nach § 58b Abs 6
     und bei Benützungsgebühren § 58c (`hoehe`) und das System nach § 58d (`system`) stimmen. `nein` heißt nur: keine Pflicht nach Abs 2.
@@ -288,7 +297,7 @@ example : tarifImDeckel ⟨2026, 1, 1⟩ .schweresNutzfahrzeug .tag 2000 100000 
   by rw [tagestarif_deckel_schwer _ (by decide)]; decide
 example : tarifImDeckel ⟨2026, 1, 1⟩ .schweresNutzfahrzeug .tag 2001 100000 = some (some false) := by decide
 
-/-- **Kein Deckel ist im schweren Nutzfahrzeug strenger als im leichten: Wo beide eine Zahl haben, ist die des schweren kleiner.** -/
+/-- **Wo beide eine Zahl haben, ist der Deckel für schwere Nutzfahrzeuge strenger als der für Personenkraftwagen.** -/
 theorem deckel_schwer_strenger (z : Zeitraum) (s l : Nat) (hs : deckelProzent .schweresNutzfahrzeug z = some s)
     (hl : deckelProzent .personenkraftwagen z = some l) : s < l := by
   cases z <;> simp [deckelProzent] at hs hl <;> omega
@@ -336,11 +345,14 @@ example : einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.landesOderGemeinde fal
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.landesOderGemeinde true .ja) true = some .nein ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.landesOderGemeinde false .nein) true = some .nein ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.landesOderGemeinde false .ja) false = some .offen ∧
-    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft false false) false = some .ja ∧
+    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft false false) true = some .ja ∧
+    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft false false) false = some .offen ∧
+    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft false true) false = some .nein ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft false true) true = some .nein ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.genossenschaft true false) true = some .nein ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.privat false true) true = some .ja ∧
-    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.privat false false) true = some .nein ∧
+    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.privat false false) true = some .offen ∧
+    einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.privat false true) false = some .offen ∧
     einhebungNichtAusgeschlossen ⟨2026, 1, 1⟩ (.privat true true) true = some .nein := by decide
 example : doppelteErhebungZulaessig true true = false ∧ doppelteErhebungZulaessig true false = true ∧
     doppelteErhebungZulaessig false true = true := by decide
@@ -349,6 +361,7 @@ example : einnahmenImDeckel ⟨2026, 1, 1⟩ false 1000 1000 300 = some true ∧
     einnahmenImDeckel ⟨2026, 1, 1⟩ true 700 1000 300 = some true ∧
     einnahmenImDeckel ⟨2026, 1, 1⟩ true 701 1000 300 = some false := by decide
 example : genehmigungNoetig ⟨2026, 1, 1⟩ (.privat false true) = some true ∧
+    genehmigungNoetig ⟨2026, 1, 1⟩ (.privat false false) = some false ∧
     genehmigungNoetig ⟨2026, 1, 1⟩ (.genossenschaft false false) = some true ∧
     genehmigungNoetig ⟨2026, 1, 1⟩ (.landesOderGemeinde false .ja) = some false := by decide
 example : genehmigungZuErteilen ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ genehmigungZuErteilen ⟨2026, 1, 1⟩ .ja .ja .nein = some .nein ∧
@@ -362,7 +375,8 @@ example : ersatzgebuehrZulaessig ⟨2026, 1, 1⟩ 10000 = some true ∧ ersatzge
     schritteAusgeschlossen true = some true ∧ schritteAusgeschlossen false = none := by decide
 
 example : nachAbs5Verboten ⟨2026, 1, 1⟩ .staatsangehoerigkeit = some true ∧ nachAbs5Verboten ⟨2026, 1, 1⟩ .niederlassung = some true ∧
-    nachAbs5Verboten ⟨2026, 1, 1⟩ .zulassung = some true ∧ nachAbs5Verboten ⟨2026, 1, 1⟩ .ausgangOderZiel = some true ∧
+    nachAbs5Verboten ⟨2026, 1, 1⟩ .zulassung = some true ∧ nachAbs5Verboten ⟨2026, 1, 1⟩ (.ausgangOderZiel true) = some true ∧
+    nachAbs5Verboten ⟨2026, 1, 1⟩ (.ausgangOderZiel false) = some false ∧
     nachAbs5Verboten ⟨2026, 1, 1⟩ .anderes = some false := by decide
 
 end AustrianLawLean.VbgStrG.Gebuehren

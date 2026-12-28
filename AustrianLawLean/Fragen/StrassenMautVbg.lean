@@ -46,9 +46,9 @@ theorem frage_vbg_weg_zwanzig_jahre :
     AustrianLawLean.VbgStrG.Widmung.stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja
       (some ⟨.unmissverstaendlich, ⟨2026, 3, 1⟩, false⟩) = some .nein := by decide
 
-/-- **Frage:** Ihre Gemeinde in Vorarlberg will, dass das Land die Hälfte der Erhaltung des Gehsteigs an der Landesstraße im Ort zahlt. Muss
+/-- **Frage:** Ihre Gemeinde in Vorarlberg will, dass das Land die Hälfte der Erhaltung des erforderlichen Gehsteigs an der Landesstraße im Ort zahlt. Muss
 es das ohne Vereinbarung?
-**Antwort:** Nein. Gehsteige im Ortsgebiet an Landesstraßen zahlt in Vorarlberg zur Gänze die Gemeinde, Bau und Erhaltung (§ 14 Abs 2
+**Antwort:** Nein. Die erforderlichen Gehsteige im Ortsgebiet an Landesstraßen zahlt in Vorarlberg zur Gänze die Gemeinde, Bau und Erhaltung (§ 14 Abs 2
 Straßengesetz). -/
 theorem frage_vbg_gehsteig_kosten :
     AustrianLawLean.VbgStrG.Planung.gemeindeAnteil ⟨2026, 6, 1⟩ .gehsteigErhaltung = some 100 := by decide
