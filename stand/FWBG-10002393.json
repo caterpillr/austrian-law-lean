@@ -1,0 +1,93 @@
+{
+  "gesetzesnummer": "10002393",
+  "indizes": [
+    "26/01 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40240057",
+      "hash": "sha256:cd866a6e9f897f7d601bbf0c9d113013c6302c5717047f711e0247ac2e7c32f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40240058",
+      "hash": "sha256:aff327d7cb0ab70856e8584caaf27bf442ddc725509c00e2d06392a203e400e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40240059",
+      "hash": "sha256:8a7f91f799613563d3778077c8785afa04b8c2f3a225b2309fab64df81503cf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "§",
+      "nummer": "5g",
+      "dokumentnummer": "NOR40240063",
+      "hash": "sha256:f9f98cd2d540657531b546078a915d30995be30601e7ba3615089d6e0466d352",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240067",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40240068",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    },
+    {
+      "kurz": "FWBG",
+      "gesetzesnummer": "10002393",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40271391",
+      "hash": "sha256:fa022e6137fe42f3fc639a4a9ae622ef60acf262ee8428660f961650836d000e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FWBG/Wettbewerb.lean"
+      ]
+    }
+  ]
+}

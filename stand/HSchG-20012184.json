@@ -1,0 +1,123 @@
+{
+  "gesetzesnummer": "20012184",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40251224",
+      "ohne_normtext": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40251203",
+      "hash": "sha256:3b917c5a9e56fc9d5e1de0883af7b30d46f93415291254236fb8a0f440b2ad48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40251204",
+      "hash": "sha256:2e631503168906888fa869f1c22ceaaa9814bd5fdc8280639dac4a733462cb5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40251206",
+      "hash": "sha256:4f8ca1f424e2ed4b900e7aa23597f0907332ddb53566cd76565f882d3525baca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40251208",
+      "hash": "sha256:dbe8510154aaf782eec3e3534010e7927b2787203a20cbf34860dae0543c8560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40251212",
+      "hash": "sha256:d38ad5560c55a67d09503b2a9465f5cb34b98b7733e41642a3de3335ab671cee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40251218",
+      "hash": "sha256:121fb964545bbdc5d964840c90c7b7f9dccc5c8411724c1d160a1b2855e82ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40251219",
+      "hash": "sha256:8d387516a9ee9de02c94ba68502b22edbd201d189766864e36eb81028c6e3a58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "HSchG",
+      "gesetzesnummer": "20012184",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40263634",
+      "hash": "sha256:f29227b14956d77e2101782c721a122a964cea8535c1e1b653901674b1ca1c5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ]
+    }
+  ]
+}
