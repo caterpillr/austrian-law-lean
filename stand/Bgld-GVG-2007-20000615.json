@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BglGVG/Ausnahmen.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Ziel)"
@@ -308,6 +309,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/Ausnahmen.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean"
       ]
     },
@@ -323,6 +325,16 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Bgld. GVG 2007 §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Ausnahmen.lean"
       ]
     }
   ]

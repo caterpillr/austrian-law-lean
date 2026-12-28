@@ -55,16 +55,13 @@ nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 
 * § 8 Abs 4 Z 1 im Einzelnen (die Voraussetzungen der §§ 4 und 7): als Wertung `waereFuerInlaenderZulaessig`; § 4 in
   `OoeGVG.Genehmigung`.
-* § 1 Abs 3 (Ausnahmen vom Geltungsbereich: Eisenbahnbuch, Liegenschaftsteilung, Bodenreform, Förderung).
+* § 1 Abs 3 (Ausnahmen vom Geltungsbereich) steht in `OoeGVG.Ausnahmen`, ebenso § 2 Abs 6 bis 8.
 * § 10 Abs 2 bis 5 (Inhalt und Form des Antrags).
 * Der Inhalt von EWR-Abkommen und Staatsverträgen: Die Freiheit und das Entgegenstehen sind Eingaben.
 * @nicht-modelliert p2/abs1: Begriff der land- und forstwirtschaftlichen Grundstücke; die Art ist Eingabe (`Grundstueck`).
 * @nicht-modelliert p2/abs2: Begriff der Baugrundstücke; die Art ist Eingabe.
 * @nicht-modelliert p2/abs3: Begriff der sonstigen Grundstücke; die Art ist Eingabe.
 * @nicht-modelliert p2/abs5: Hauptwohnsitz, nur für andere Abschnitte.
-* @nicht-modelliert p2/abs6: Begriff des Freizeitwohnsitzes; die Absicht ist Eingabe.
-* @nicht-modelliert p2/abs7: nahe Angehörige, für andere Abschnitte.
-* @nicht-modelliert p2/abs8: Lebensgefährten, für andere Abschnitte.
 * @nicht-modelliert p9/abs3: Nachweis durch den Erwerber; die Voraussetzungen sind als nachgewiesen eingegeben.
 
 Keine Rechtsauskunft. Siehe README.

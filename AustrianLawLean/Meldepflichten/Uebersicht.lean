@@ -5,6 +5,7 @@ import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
@@ -740,5 +741,27 @@ NÖ FG 2015). -/
 theorem haus_rauchfang_nichtbenuetzung_noe :
     NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧
     NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true := by decide +kernel
+
+/-- Ziviltechniker: Dienstverhältnis, Gewerbe oder Ruhen binnen zwei Wochen schriftlich der Landeskammer anzeigen (§§ 12 Abs 5 und
+    7, 16 Abs 6 ZTG 2019); 1. März 2027: der 15. März ist rechtzeitig, der 16. nicht. -/
+theorem arbeit_ziviltechniker_ruhen :
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Ziviltechniker: Dauert die Stellvertretung länger als ein Jahr, ist beim Präsidenten der Landeskammer um Genehmigung
+    anzusuchen (§ 21 Abs 4 ZTG 2019). -/
+theorem arbeit_ziviltechniker_vertretung :
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some true := by decide +kernel
+
+/-- Ziviltechniker: Verlegung des Kanzleisitzes binnen zwei Wochen anzeigen (§ 13 Abs 2 ZTG 2019). -/
+theorem arbeit_ziviltechniker_sitz :
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Ziviltechniker: Die Wiederaufnahme nach dem Ruhen ist vorher anzuzeigen (§ 16 Abs 9 ZTG 2019). -/
+theorem arbeit_ziviltechniker_wiederaufnahme :
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

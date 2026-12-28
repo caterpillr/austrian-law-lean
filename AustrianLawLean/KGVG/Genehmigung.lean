@@ -25,8 +25,8 @@ Zitate (wörtlich, RIS):
   Grundstückes zum Gegenstand hat, sofern sich darauf kein landwirtschaftliches Wohn- oder Wirtschaftsgebäude befindet
   und hiedurch die insgesamt verpachtete oder überlassene Fläche das Ausmaß von 2 ha nicht übersteigt; […] j) sich auf
   Grundstücke bezieht, die für Zwecke des öffentlichen Verkehrs, öffentlicher Ver- oder Entsorgung, öffentlicher
-  Wasserbauten oder sonst der öffentlichen Verwaltung bestimmt sind.“ (lit d: Ehegatten, lit e bis i: Verwandte,
-  Miteigentümer, Ausgedinge, Enteignung; nicht im Einzelnen modelliert.)
+  Wasserbauten oder sonst der öffentlichen Verwaltung bestimmt sind.“ (lit d bis i: Ehegatten, Partner,
+  Verwandte, Miteigentümer, Ausgedinge, Enteignung; in `KGVG.Ausnahmen`.)
 * **§ 8 Abs 3:** „Eine Genehmigung ist weiters nicht erforderlich, wenn das Rechtsgeschäft die Vergrößerung eines bereits
   im Eigentum des Erwerbers stehenden Grundstückes nach § 3 zum Gegenstand hat, sofern a) der Grundstückskauf nur zu
   Zwecken der Arrondierung oder zur Schaffung von Zufahrten, Parkplätzen u. ä. erfolgen soll und b) das Ausmaß des nach
@@ -76,10 +76,10 @@ Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das
 
 Inzwischen abgebildet, auch wenn unten noch genannt: `KGVG.Erwerber` (§§ 3, 5, 5a, § 10 Abs 4).
 
-* § 8 Abs 2 lit a zweiter Fall (Geh-, Fahr-, Bringungs- und Leitungsrechte, Feld-, Wald- oder Weidedienstbarkeiten,
-  Forstnutzungsrechte und Gebäudedienstbarkeiten) ist nicht als eigenes Feld modelliert; `agrarverfahren` deckt nur den Agrarverfahren-Fall.
-* § 8 Abs 1 lit b bis d im Einzelnen (Übergaben nach § 8 Abs 2 lit d bis i, Ausgedinge, Enteignung), § 8 Abs 2 lit a
-  und lit b als Verfahrenstatbestände (Agrarverfahren, Liegenschaftsteilungsgesetz): nur als Eingabe-Tatsachen, ohne
+* § 8 Abs 2 lit a zweiter Fall und lit d bis i (Dienstbarkeiten, Ehegatten, Partner, Verwandte, Miteigentum, Ausgedinge,
+  Enteignung) stehen in `KGVG.Ausnahmen`; `ergebnis` hier kennt sie nicht und kann dort `.versagen` oder `.offen` sagen,
+  wo das Gesetz befreit.
+* § 8 Abs 2 lit a erster Fall und lit b (Agrarverfahren, Liegenschaftsteilungsgesetz): nur als Eingabe-Tatsachen, ohne
   Prüfung ihrer Voraussetzungen.
 * § 10 Abs 1 Satz 2 (Bergbau, Sand und Schotter), § 10 Abs 2 lit d bis j und l (Entfernung des Wohnsitzes,
   Großgrundbesitz, Flurbereinigung, Enklaven, Waldgrundstücke, Flächenwidmung, Vollerwerb mit Verkehrswert).
@@ -171,7 +171,8 @@ inductive Ergebnis where
 /-- Ergebnis: Vorrang feststehender Ausnahme, dann Versagung (ein Grund des § 10 Abs 2 reicht, oder Abs 1 ist verneint:
     „zu genehmigen, wenn es … nicht widerspricht“), dann Genehmigung, sonst offen. § 10 Abs 1 Satz 2 (vorübergehender
     Bergbau, Sand oder Schotter: „Ein Widerspruch liegt jedenfalls nicht vor“) ist nicht modelliert; `ergebnis` gibt
-    für diese Fälle kein verlässliches Ergebnis. -/
+    für diese Fälle kein verlässliches Ergebnis. Die Ausnahmen des § 8 Abs 2 lit d bis i und die Dienstbarkeiten
+    prüft erst `KGVG.Ausnahmen.ergebnis`. -/
 def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
   if !genehmigungspflichtFestgestellt r then .frei
   else

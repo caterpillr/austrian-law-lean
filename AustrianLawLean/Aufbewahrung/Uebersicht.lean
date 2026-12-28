@@ -21,6 +21,7 @@ import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.FMedG.Aufzeichnungen
+import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.KFG.Fahrtschreiber
 import AustrianLawLean.KFG.HistorischeFahrzeuge
 import AustrianLawLean.KFG.TachoUndKilometerstand
@@ -114,6 +115,7 @@ inductive Zeile
   | psychologie
   | psychotherapie
   | rechtsanwalt
+  | ziviltechniker
   | mediator
   | fortpflanzung
   | organspende
@@ -162,6 +164,7 @@ def jahre : Zeile → Nat
   | .psychologie => 10
   | .psychotherapie => 10
   | .rechtsanwalt => 5
+  | .ziviltechniker => 30
   | .mediator => 7
   | .fortpflanzung => 30
   | .organspende => 30
@@ -196,7 +199,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung, .organspende, .blutdepot].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .ziviltechniker, .mediator, .fortpflanzung, .organspende, .blutdepot].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -301,6 +304,14 @@ theorem zahl_organspende :
 theorem zahl_blutdepot :
     KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot)) = .ja ∧
     KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot))) = .offen := by
+  decide +kernel
+
+/-- § 15 Abs 1 ZTG: öffentliche Urkunden mindestens 30 Jahre. Ab wann, sagt der Satz nicht; das Modell rechnet ab der
+    Ausfertigung. -/
+theorem zahl_ziviltechniker :
+    ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)).toTag - 1)) none
+      = .nein ∧
+    ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)) none = .offen := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/

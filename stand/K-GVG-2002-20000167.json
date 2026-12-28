@@ -47,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/KGVG/Ausnahmen.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 lit a bis d, Abs 2 lit a, b, c, j (Auszug), Abs 3"
@@ -332,6 +333,16 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KGVG/Erwerber.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-GVG 2002 §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KGVG/Ausnahmen.lean"
       ]
     }
   ]
