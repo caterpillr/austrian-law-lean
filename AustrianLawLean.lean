@@ -1964,6 +1964,7 @@ import AustrianLawLean.FLAG.Studienzeit
 import AustrianLawLean.FLAG.Ueberbrueckung
 import AustrianLawLean.FLAG.Verlaengerung
 import AustrianLawLean.FLAG.Waisen
+import AustrianLawLean.FLAG.WaisenVolljaehrig
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
@@ -2163,6 +2164,7 @@ import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.FamilienbeihilfeAntrag
 import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
+import AustrianLawLean.Fragen.FamilienbeihilfeWaisen
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe

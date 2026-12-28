@@ -1986,6 +1986,7 @@ FRAGEN_GRUPPE = {
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "FamilienbeihilfeVerlaengerung": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeVerlaengerung.lean
+    "FamilienbeihilfeWaisen": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeWaisen.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "FMedGVerfahren": 1,  # AustrianLawLean/Fragen/FMedGVerfahren.lean
