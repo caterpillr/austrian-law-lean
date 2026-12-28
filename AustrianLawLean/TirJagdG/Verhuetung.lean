@@ -40,8 +40,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Tir §52"`, Vwgh: 17 Treffer,
 Alle gelesenen Rechtssätze ergingen zu früheren Fassungen.
 * VwGH 2011/03/0177 vom 18. September 2013 (`ECLI:AT:VWGH:2013:2011030177.X05`): Maßnahmen nach § 52 dürfen nur erlassen
   werden, wenn die Voraussetzungen vorliegen und von der Behörde geprüft wurden.
-* VwGH 2003/03/0184 vom 4. Mai 2006 (`ECLI:AT:VWGH:2006:2003030184.X01`), zum Jagdgesetz 1983 (dort „Auflassung von
-  Futterplätzen“, Abs 4 Satz 2 wie heute): Daraus folge, dass die Auflassung nur angeordnet werden darf, wenn die Wildschäden
+* VwGH 2003/03/0184 vom 4. Mai 2006 (`ECLI:AT:VWGH:2006:2003030184.X01`), zum Jagdgesetz 1983 (dort ‚Auflassung von
+  Futterplätzen‘, Abs 4 Satz 2 wie heute): Daraus folge, dass die Auflassung nur angeordnet werden darf, wenn die Wildschäden
   auf die ungünstige Lage des Futterplatzes zurückzuführen sind. Weil der Satz zur früheren Fassung erging, führt das Modell die
   Auflassung ohne festgestellte ungünstige Lage als `offen` (`massnahmeZulaessig`, `.auflassung`).
 * VwGH 92/03/0266 vom 15. Juni 1994 (`ECLI:AT:VWGH:1994:1992030266.X01`), zum Jagdgesetz 1983: Es kommt auf die im
