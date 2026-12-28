@@ -53,3 +53,9 @@ Nachgelesen: § 12 (nur Aufsicht), § 45a (Verweisungsfassungen), § 47a (Umsetz
 | 12 | Doc-Kommentar nennt das Anbieten gewerblicher Dienste. |
 | 13 | Sätze als ausgewiesen gekennzeichnet. |
 | 14 | §§ 14 bis 16 unter „Nicht modelliert“ genannt. |
+
+## Nachtrag: Schlussdurchsicht (KI-Agent, 28. 12. 2026)
+
+Alle Definitionen in `Totenbeschau`, `Ueberfuehrung` und `Anlagen` noch einmal Satz für Satz gegen den Gesetzestext gelesen, auch die
+Korrekturen dieser Durchsicht: keine Abweichung im Ergebnis. Geändert: Der Kommentar zu `verguetung_bestellter_arzt` sagte mehr als der
+Satz; die Antworten nennen jetzt die Bestimmung, die zur Bewilligungsfiktion auch die daneben geltenden Vorschriften (§ 25 Abs 4).

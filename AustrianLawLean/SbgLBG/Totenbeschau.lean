@@ -403,8 +403,8 @@ theorem totenbeschau_obduktion_faelle :
     aufzubewahren ⟨2026, 1, 1⟩ ⟨2027, 1, 31⟩ ⟨2037, 1, 31⟩ 2026 = some .offen ∧
     aufzubewahren ⟨2026, 1, 1⟩ ⟨2027, 1, 31⟩ ⟨2037, 2, 1⟩ 2026 = some .nein := by decide
 
-/-- **§ 11:** Für den von der Gemeinde bestellten Arzt gilt ab 1. April 2023 das Doppelte, davor das 3,5-fache des Tarifs, für
-    Amts- und Sprengelärzte stets der einfache Tarif. -/
+/-- **§ 11:** Ab 1. April 2023 bekommt der von der Gemeinde bestellte Arzt das Doppelte des Tarifs, der Amts- oder Sprengelarzt den
+    einfachen (die Zeit davor: `totenbeschau_verguetung_grenzen`). -/
 theorem verguetung_bestellter_arzt (d : Datum) (t : Nat) (h : Datum.le inKraft11b d = true) (h' : Datum.le inKraft11a d = true) :
     verguetung d .gemeindebestellt t = some (2 * (t : Rat)) ∧ verguetung d .amtsOderSprengelarzt t = some (t : Rat) := by
   simp [verguetung, ab, h, h']

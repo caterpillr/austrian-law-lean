@@ -54,7 +54,6 @@ Inkrafttreten am 1. Juli 2002 (§ 64 Abs 1 SanG); davor gibt sie `none`. Die Bet
 
 * **Die Abs-4-Verstöße (Verordnungen) bleiben bei 3 600 Euro, auch wenn Abs 3 zutrifft (`verordnung_hoechstens_3600`).** Abs 3 nennt nur
   die Taten nach Abs 1 und 2; wer eine Verordnungsanordnung verletzt, kann nach diesem Gesetz nicht über 3 600 Euro hinaus bestraft werden.
-* **Die Obergrenze ist in jedem Fall 40 000 Euro (`hoechstbetrag_hoch_le`).**
 * **Bei Überschneidung der Tatbestände bleibt die Lesart offen (`heranziehen_ueberschneidung_bereich`):** Der Bereich zeigt die
   offene Lesart; er wird nicht gewählt.
 

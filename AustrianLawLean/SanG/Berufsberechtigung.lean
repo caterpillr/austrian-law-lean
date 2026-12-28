@@ -39,7 +39,8 @@ Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verl�
   des Erlangungsmonats mitzählt; die Lesart steht in `stichtag`.
 * **Toleranzfrist (§ 15 Abs 2):** ‚der zwölfte auf den Stichtag folgende Kalendermonat‘ wird als der Kalendermonat gelesen, der
   zwölf Monate nach dem Monat des Stichtags liegt; die Frist endet an dessen letztem Tag (`toleranzEnde`). Die Gegenlesart, der
-  Stichtagsmonat zähle mit, ergäbe ein Ende einen Monat früher (Beispiel: Stichtag 1. 1. 2027 gäbe 31. 12. 2027 statt 31. 1. 2028).
+  Stichtagsmonat zähle mit, ergibt ein Ende einen Monat früher (`toleranzEndeStreng`; Beispiel: Stichtag 1. 1. 2027 ergibt 31. 12. 2027
+  statt 31. 1. 2028). `ja` gibt das Modell nur bis zu diesem strengen Ende, im Monat danach `offen`.
   Der Wortlaut „ohne Wirkung für den Lauf der Frist“ ist nicht eindeutig, ob die Nachfrist an diesem Stichtag oder an der
   nächsten Periode hängt; das Modell wählt den Stichtag.
 * **Verschiebung des Endes:** Fällt das Ende der Toleranzfrist auf einen Samstag, Sonntag oder Feiertag, sagt der Wortlaut nicht, ob es auf
@@ -49,7 +50,7 @@ Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verl�
   sagt dazu nichts (Lesart).
 * **Nachfrist an welcher Periode (offen):** Die Befristung läuft »jeweils« zwei Jahre ab dem Stichtag. Am ersten Stichtag gelesen, liegt ihr
   Ende noch im ersten der beiden Jahre; liest man sie nach dem Ende der Periode, endet sie 36 Monate nach dem Monat des
-  ersten Stichtags (`toleranzEndeNachPeriode`). Der Wortlaut entscheidet das nicht: bis zum frühen Ende `ja`, bis zum späten `offen`,
+  ersten Stichtags (`toleranzEndeNachPeriode`). Der Wortlaut entscheidet das nicht: bis zum strengen Ende `ja`, bis zum späten `offen`,
   danach `nein`. Beispiel: Erlangung 20. Dezember 2026, Nachweis 1. Februar 2028 ist `offen`, am 1. Februar 2030 `nein`.
 * **Zählung der Monate:** Der Monat wird als Index `Jahr·12 + (Monat − 1)` gerechnet; damit ist jede Monatsrechnung eine Addition
   und keine Schaltjahrsrechnung von Hand.
@@ -62,7 +63,7 @@ Wortlaut gebildet.
 
 ## Befunde
 
-* **Zwischen dem frühen und dem späten Ende der Nachfrist legt der Text das Ergebnis nicht fest (`toleranz_grenze`).**
+* **Zwischen dem strengen und dem späten Ende der Nachfrist legt der Text das Ergebnis nicht fest (`toleranz_grenze`).**
 
 ## Nicht modelliert
 
@@ -104,9 +105,13 @@ def stichtag (erlangt : Datum) : Datum :=
   monatserster (monatsIndex erlangt + 1)
 
 /-- § 15 Abs 2 (Lesart): letzter Tag des zwölften Kalendermonats nach dem Monat des Stichtags. Gegenlesart (nicht gewählt):
-der Monat des Stichtags zählt als erster Monat, dann endet die Frist einen Monat früher (`monatsletzter (monatsIndex sticht + 11)`). -/
+der Monat des Stichtags zählt als erster Monat, dann endet die Frist einen Monat früher (`toleranzEndeStreng`). -/
 def toleranzEnde (sticht : Datum) : Datum :=
   monatsletzter (monatsIndex sticht + 12)
+
+/-- § 15 Abs 2, strengste Lesart: Der Monat des Stichtags zählt als erster der zwölf Kalendermonate. -/
+def toleranzEndeStreng (sticht : Datum) : Datum :=
+  monatsletzter (monatsIndex sticht + 11)
 
 /-- § 15 Abs 2, Gegenlesart: Die Nachfrist liegt nach dem Ende der ersten Zweijahresperiode, also bis zum Ende des zwölften
 Kalendermonats nach dem nächsten Stichtag (24 + 12 Monate nach dem Monat des ersten Stichtags). -/
@@ -114,12 +119,12 @@ def toleranzEndeNachPeriode (sticht : Datum) : Datum :=
   monatsletzter (monatsIndex sticht + 36)
 
 /-- § 15 Abs 2: fällt ein Nachweis nach § 14 Abs 2 Z 1 und 2 am Tag `t` in die erste Toleranzfrist (erstmalige Erlangung, kein
-anderer Stichtag)? `offen` bei Erlangung vor dem 1. Juli 2002 (§ 64 Abs 1). Sonst `ja` bis zum frühen Ende (`toleranzEnde`); danach
+anderer Stichtag)? `offen` bei Erlangung vor dem 1. Juli 2002 (§ 64 Abs 1). Sonst `ja` bis zum strengen Ende (`toleranzEndeStreng`); danach
 `offen`, wenn die Erlangung bis zum 21. März 2021 liegt (§ 64 Abs 9 Satz 3, nicht berechnet) oder das späte Ende der Gegenlesart samt
 Verschiebung noch nicht vorbei ist; erst dann `nein`. `nein` sagt nichts über die Folge (§ 26: Ruhen, nicht modelliert). -/
 def toleranzRechtzeitig (erlangt t : Datum) : Wertung.Wertung :=
   if Datum.lt erlangt ⟨2002, 7, 1⟩ then .offen
-  else if Datum.le t (toleranzEnde (stichtag erlangt)) then .ja
+  else if Datum.le t (toleranzEndeStreng (stichtag erlangt)) then .ja
   else if Datum.le erlangt ⟨2021, 3, 21⟩ then .offen
   else match Fristende.rechtzeitigMitOderOhneVerschiebung (toleranzEndeNachPeriode (stichtag erlangt)) t with
     | .nein => .nein
@@ -145,10 +150,12 @@ example : toleranzEnde ⟨2027, 2, 1⟩ = ⟨2028, 2, 29⟩ := by decide
 /-- Stichtag 1. Februar 2028: Ende am 28. Februar 2029 (kein Schaltjahr). -/
 example : toleranzEnde ⟨2028, 2, 1⟩ = ⟨2029, 2, 28⟩ := by decide
 
-/-- Grenzen: Erlangung 20. Dezember 2026. Am 31. Jänner 2028 `ja`, am 1. Februar 2028 und am 31. Jänner 2030 `offen`, am
-1. Februar 2030 `nein`. -/
+/-- Grenzen: Erlangung 20. Dezember 2026. Am 31. Dezember 2027 `ja`, am 1. und am 31. Jänner 2028 (Zählung der Monate), am
+1. Februar 2028 und am 31. Jänner 2030 (Periode) `offen`, am 1. Februar 2030 `nein`. -/
 theorem toleranz_grenze :
-    toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2028, 1, 31⟩ = .ja ∧
+    toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2027, 12, 31⟩ = .ja ∧
+      toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2028, 1, 1⟩ = .offen ∧
+      toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2028, 1, 31⟩ = .offen ∧
       toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2028, 2, 1⟩ = .offen ∧
       toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2030, 1, 31⟩ = .offen ∧
       toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2030, 2, 1⟩ = .nein := by

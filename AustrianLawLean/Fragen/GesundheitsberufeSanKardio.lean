@@ -15,11 +15,11 @@ namespace AustrianLawLean.Fragen.GesundheitsberufeSanKardio
 /-! ## Sanitäter: Berufsberechtigung und Ausbildung -/
 
 open AustrianLawLean.SanG.Berufsberechtigung in
-/-- **Frage:** Ich bin seit 20. Dezember 2026 erstmals Rettungssanitäter. Sind Fortbildung und Rezertifizierung am 31. Jänner 2028
+/-- **Frage:** Ich bin seit 20. Dezember 2026 erstmals Rettungssanitäter. Sind Fortbildung und Rezertifizierung am 31. Dezember 2027
 noch innerhalb der Toleranzfrist?
 **Antwort:** Ja. Die Frist zählt ab dem 1. Jänner 2027, und selbst nach der strengsten Zählung reicht die Toleranzfrist bis zum
-31. Jänner 2028 (§ 15 Abs 1 und 2 SanG). -/
-theorem frage_toleranz_sanitaeter : toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2028, 1, 31⟩ = .ja := by decide
+31. Dezember 2027 (§ 15 Abs 1 und 2 SanG). Für spätere Tage legt sich das Modell nicht fest. -/
+theorem frage_toleranz_sanitaeter : toleranzRechtzeitig ⟨2026, 12, 20⟩ ⟨2027, 12, 31⟩ = .ja := by decide
 
 open AustrianLawLean.SanG.Ausbildung in
 /-- **Frage:** Ich mache die Ausbildung zum Notfallsanitäter in Teilen, vom 1. Jänner 2027 bis zum 31. Dezember 2028. Ist das noch

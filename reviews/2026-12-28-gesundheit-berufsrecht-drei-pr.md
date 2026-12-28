@@ -92,3 +92,11 @@ Keine Rechtsauskunft. Siehe README.
 | 10 | Nicht ergänzt: § 27 ist nicht modelliert, die Übersichtsseite verlangt einen Satz |
 | 11 | Fragen in Alltagssprache neu gefasst |
 | 12 | Zeile in `site/befunde.md` neu gefasst |
+
+## Nachtrag: Schlussdurchsicht (KI-Agent, 28. 12. 2026)
+
+* `toleranzRechtzeitig` gab für den Monat zwischen der strengen Zählung (der Monat des Stichtags zählt mit) und der gewählten ein
+  sicheres `ja`, obwohl der Modulkopf die strenge Zählung als Gegenlesart nennt. Jetzt `ja` nur bis zum strengen Ende
+  (`toleranzEndeStreng`), danach `offen`; Frage und Grenzfälle angepasst.
+* Befundtext zu Sanitätern gekürzt und an die offene Nachfrist angepasst; der Befund zur Obergrenze von 40 000 Euro gestrichen, weil
+  er nur den Gesetzestext wiederholt.
