@@ -428,6 +428,8 @@ beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
 | Andere Forderungen, wenn Gesetz oder Vertrag nichts Kürzeres bestimmt | 30 Jahre | erste Möglichkeit, das Recht auszuüben | nächster Werktag, der 24.12. zählt | Das Recht ist verjährt | [§ 1478 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019224/NOR12019224.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungKlage.lean) |
 
 * **Lohn, Miete und Honorare** verjähren in drei Jahren ([§ 1486 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html)).
+* **Betriebsrat klagt auf Feststellung** (für mindestens drei Betroffene): Beruht Ihr Anspruch auf demselben Sachverhalt und kommt die Klage
+  vor Ablauf Ihrer Frist, ist die Frist gehemmt. Nach dem Ende bleiben zumindest drei Monate, bei einer kürzeren ursprünglichen Frist diese ([§ 54 Abs 5 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12015045/NOR12015045.html), [Modell](AustrianLawLean/ASGG/Feststellung54.lean)).
 * **Kürzer** kann es beim Schadenersatz sein: Gegen den Staat (Amtshaftung) ist spätestens nach 10 Jahren Schluss
   ([§ 6 AHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html)), und Ansprüche aus Produkthaftung erlöschen 10 Jahre, nachdem das Produkt in den Verkehr gebracht wurde
   ([§ 13 PHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html)).

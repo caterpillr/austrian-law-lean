@@ -1,6 +1,7 @@
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.ASGG.Feststellung54
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -1757,6 +1758,17 @@ theorem jagd_abschussplan_und_liste :
     WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
+
+/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Bei demselben Sachverhalt bleiben nach dem Ende zumindest drei Monate, bei
+    einer kürzeren ursprünglichen Frist diese; sonst läuft die Frist normal (§ 54 Abs 5 ASGG). -/
+theorem arbeit_feststellungsklage_hemmt_verfall :
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩ } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 8, 31⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with fristbeginn := ⟨2027, 1, 29⟩, dauer := .wochen 6 } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩, derselbeSachverhalt := .nein } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩)) := by
+  decide +kernel
 
 /-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
     Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
