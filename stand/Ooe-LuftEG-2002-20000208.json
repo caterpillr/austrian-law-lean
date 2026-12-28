@@ -1,0 +1,72 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000208",
+  "indizes": [
+    "61 Luftreinhaltung, Lärmschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40026797",
+      "hash": "sha256:5e1cb146676f5e81f1ec590de31ed877991910c7fd6870a7faf087d5d43187e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LOO40021774"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 gegen die Fassung vom 1. 6. 2025 abgeglichen",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "LOO40026799",
+      "hash": "sha256:971704b4ae97d5685be0fa688178bf3e57adbfe4cfd923cf3e2c6c28f576e224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LOO40021781"
+      ],
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40015433",
+      "hash": "sha256:03ccc1ce27c5a6c6d35b9ba01f79d961a404b1f9023c8faeee3bfa214b677eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Kehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40004209",
+      "hash": "sha256:a2bac89fa103cdebe711853bdff29eb7e92d52f3185f5b0951ac4be831ded4a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Kehrpflicht.lean"
+      ]
+    }
+  ]
+}

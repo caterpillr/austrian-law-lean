@@ -1922,6 +1922,13 @@ FRAGEN_GRUPPE = {
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
+    "NoeVaterKarenzurlaub": 2,  # AustrianLawLean/Fragen/NoeVaterKarenzurlaub.lean (NÖ VKUG 2000)
+    "FeZG": 3,  # AustrianLawLean/Fragen/FeZG.lean (FeZG §§ 3, 5, 10 und FeZGV §§ 1, 2: Telefonzuschuss)
+    "HebammenZugang": 1,  # AustrianLawLean/Fragen/HebammenZugang.lean
+    "FeuerpolizeiHeizung": 3,  # AustrianLawLean/Fragen/FeuerpolizeiHeizung.lean (Heizungs- und Klimaanlagen, Kehrpflicht in Bgld., Oö., Sbg., Wien)
+    "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
+    "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean
+    "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
