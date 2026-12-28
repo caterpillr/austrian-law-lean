@@ -217,6 +217,20 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196055/NOR40196055.html',
      'AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean',
      '· · ·'),
+    ('', 'Als Arbeitgeber: Prüfbefunde für Kran, Hebebühne, Stapler, Tor und andere prüfpflichtige Arbeitsmittel',
+     'bis das Arbeitsmittel ausgeschieden wird',
+     'Prüfung', 'Pflicht',
+     '§ 37 ASchG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026128/NOR40026128.html',
+     'AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean',
+     '· · ·'),
+    ('', 'Als Arbeitgeber: Verzeichnis der Beschäftigten, die krebserzeugenden oder ähnlich gefährlichen Stoffen ausgesetzt sind',
+     'bis zum Ende der Einwirkung, dann an die Unfallversicherung geben',
+     'Beginn der Einwirkung', 'Pflicht',
+     '§ 47 ASchG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40170196/NOR40170196.html',
+     'AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean',
+     '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
      'nennt das Gesetz nicht', 'Einsicht, die erste Kopie gratis',
@@ -309,7 +323,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 29
+ERSTE_BERUFSZEILE = 31
 
 fehler: list[str] = []
 

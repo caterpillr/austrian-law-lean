@@ -85,6 +85,7 @@ import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.ASchG.Mitsprache
+import AustrianLawLean.ASchG.ArbeitsmittelPruefung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
@@ -297,6 +298,7 @@ inductive Zeile
   | bvKasseBeitritt
   | bvKasseAufforderung
   | sicherheitsvertrauensperson
+  | arbeitsmittelPruefen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -447,6 +449,7 @@ def dauer : Zeile → Dauer
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
   | .sicherheitsvertrauensperson => .wochen 8
+  | .arbeitsmittelPruefen => .monate 15
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -684,6 +687,7 @@ def beginn : Zeile → Beginn
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
+  | .arbeitsmittelPruefen => .letztePruefung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -731,7 +735,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1097,6 +1101,12 @@ theorem wirkt_abfertigung :
 /-- Sicherheitsvertrauensperson nachbesetzen: acht Wochen (§ 7 der Verordnung über die Sicherheitsvertrauenspersonen). -/
 theorem wirkt_sicherheitsvertrauensperson :
     ASchG.Mitsprache.nachbesetzenBis ⟨2027, 1, 11⟩ false = (dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Arbeitsmittel prüfen: 15 Monate, aber nie über das nächste Jahresende hinaus (§ 8 der Arbeitsmittelverordnung). -/
+theorem wirkt_arbeitsmittelPruefen :
+    ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 1, 11⟩ = (dauer .arbeitsmittelPruefen).ab ⟨2027, 1, 11⟩ ∧
+    ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 11, 5⟩ = ⟨2028, 12, 31⟩ := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

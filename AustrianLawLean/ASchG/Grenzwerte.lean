@@ -1,0 +1,131 @@
+import AustrianLawLean.ASchG.ArbeitsmittelPruefung
+
+/-!
+# Grenzwerte in der Luft am Arbeitsplatz und Messungen (§§ 45, 46 ASchG)
+
+Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 45 (`NOR12108942`), § 46 (`NOR40170533`).
+
+Dazu aus der Grenzwerteverordnung 2025 (BGBl. II Nr. 253/2001): § 28 (`NOR40135104`), § 29 (`NOR40135105`).
+
+* **MAK-Wert:** Bis zu diesem Wert schadet der Stoff im Allgemeinen nicht. Er darf nicht überschritten werden.
+* **TRK-Wert:** gilt für Stoffe, bei denen es keinen sicheren Wert gibt. Er muss immer so weit wie möglich unterschritten werden.
+* **Kein Grenzwert:** Dann muss die Belastung so gering wie möglich sein.
+* **Messen:** nötig, wenn ein Stoff mit Grenzwert vorkommt oder nicht sicher auszuschließen ist. Es geht auch ohne Messung, wenn Vergleichsdaten zeigen, dass der Wert unterschritten wird.
+* **Wieder messen:** Liegt das Ergebnis zwischen dem halben und dem ganzen Grenzwert, mindestens einmal im Kalenderjahr und längstens nach 15 Monaten.
+* **Seit wann:** § 45 gilt in dieser Fassung seit 1. Jänner 1995, § 46 seit 30. Juni 2006.
+
+## Rechtsprechung
+
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §45` und `§46`. Keine Treffer.
+
+## Zweifel
+
+* **Welcher Wert:** Die Grenzwerte stehen in Anhang I der Grenzwerteverordnung und sind hier Eingabe. Für kurze Spitzen gibt es eigene Kurzzeitwerte. Sie sind nicht modelliert.
+* **Schwangere und Stillende:** Für sie kann auch ein eingehaltener MAK-Wert zu hoch sein (§ 2 Abs 2 der Grenzwerteverordnung).
+* **Abstände verlängern:** Nach zwei guten Kontrollmessungen hintereinander darf der Abstand verdoppelt werden, nach einer weiteren kann die Kontrolle entfallen (§ 29 Abs 2). Ob das auch für die jährliche Kontrolle nach Abs 4 gilt, sagt die Verordnung nicht. Das Modell nennt dort nur den jährlichen Abstand.
+
+## Nicht modelliert
+
+* @nicht-modelliert 10008910/p45/abs1: Begriff des MAK-Werts.
+* @nicht-modelliert 10008910/p45/abs2: Begriff des TRK-Werts.
+* @nicht-modelliert 10008910/p45/abs3/satz2: den MAK-Wert möglichst weit unterschreiten (nur anzustreben).
+* @nicht-modelliert 10008910/p45/abs5: Maßnahmen für Zwischenfälle vorher festlegen.
+* @nicht-modelliert 10008910/p46/abs3: Fachkunde und Einrichtung für Messungen.
+* @nicht-modelliert 10008910/p46/abs4: Anforderungen an das Messverfahren.
+* @nicht-modelliert 10008910/p46/abs5: Messverfahren bei Explosions- und Brandgefahr.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 45, 46 ASchG, §§ 28, 29 Grenzwerteverordnung: MAK-Wert, TRK-Wert, wann und wie oft gemessen wird | `mak_wert_nicht_ueberschreiten`, `trk_wert_moeglichst_weit_darunter`, `kontrollmessung_jaehrlich`
+
+namespace AustrianLawLean.ASchG.Grenzwerte
+
+open Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
+
+/-- Grenzwert für einen gesundheitsgefährdenden Stoff, in einer beliebigen festen Einheit. -/
+inductive Grenzwert where
+  /-- Maximale Arbeitsplatz-Konzentration. -/
+  | mak (wert : Nat)
+  /-- Technische Richtkonzentration. -/
+  | trk (wert : Nat)
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- § 45 Abs 3 Satz 1, Abs 4 und Abs 7: Ist die gemessene Belastung zulässig? `weiterSenkbar`: Sie ließe sich noch verringern.
+    * @key 10008910/p45/abs3/satz1
+    * @key 10008910/p45/abs4
+    * @key 10008910/p45/abs7 -/
+def belastungOk (g : Grenzwert) (gemessen : Nat) (weiterSenkbar : Wertung) : Wertung :=
+  match g with
+  | .mak wert => Wertung.ofBool (gemessen ≤ wert)
+  | .trk wert => Wertung.und (Wertung.ofBool (gemessen < wert)) weiterSenkbar.nicht
+  | .keiner => weiterSenkbar.nicht
+
+/-- § 45 Abs 6: Darf jemand nach einem Zwischenfall arbeiten, solange der Grenzwert überschritten ist? `notwendigeArbeit`: Reparatur oder andere notwendige Arbeit.
+    * @key 10008910/p45/abs6 -/
+def arbeitBeiUeberschreitung (notwendigeArbeit dauerKurz schutzausruestung : Bool) : Bool := notwendigeArbeit && dauerKurz && schutzausruestung
+
+/-- § 46 Abs 1 mit § 28 Abs 1 und 5 der Grenzwerteverordnung: Muss gemessen werden? `ausgeschlossen`: Der Stoff mit Grenzwert kommt sicher nicht vor. `durchVergleichNachgewiesen`: Vergleichsdaten zeigen repräsentativ, dass der Wert unterschritten wird.
+    * @key 10008910/p46/abs1 -/
+def messungNoetig (ausgeschlossen : Bool) (durchVergleichNachgewiesen : Wertung) : Wertung :=
+  if ausgeschlossen then .nein else durchVergleichNachgewiesen.nicht
+
+/-- § 46 Abs 2: Muss bei explosions- oder brandgefährlichen Stoffen gemessen werden?
+    * @key 10008910/p46/abs2 -/
+def messungBeiBrandgefahr (inVerwendung : Bool) (gefaehrlicheKonzentrationAusgeschlossen : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool inVerwendung) gefaehrlicheKonzentrationAusgeschlossen.nicht
+
+/-- Was nach einer Messung zu tun ist. -/
+inductive Folge where
+  /-- Ursache suchen, Abhilfe schaffen und neu messen. -/
+  | abhilfeUndNeuMessen
+  /-- Ursache suchen und Abhilfe schaffen. -/
+  | abhilfe
+  /-- Mindestens einmal im Kalenderjahr, längstens nach 15 Monaten wieder messen. -/
+  | jaehrlich
+  /-- In angemessenen Abständen wieder messen, die im Sicherheitsdokument festzulegen sind. -/
+  | angemessen
+  deriving DecidableEq, Repr
+
+/-- § 46 Abs 6 und 7 mit § 29 Abs 4 Z 1 der Grenzwerteverordnung: Was folgt aus der ersten Messung eines Tagesmittelwerts?
+    * @key 10008910/p46/abs6
+    * @key 10008910/p46/abs7 -/
+def nachMessung (gemessen grenzwert : Nat) : Folge :=
+  if grenzwert < gemessen then .abhilfeUndNeuMessen else if grenzwert ≤ 2 * gemessen then .jaehrlich else .angemessen
+
+/-- § 46 Abs 8: Was folgt aus einer Messung bei Explosions- oder Brandgefahr? `none`: nichts weiter.
+    * @key 10008910/p46/abs8 -/
+def nachMessungBrandgefahr (gefaehrlicheKonzentration : Bool) : Option Folge := if gefaehrlicheKonzentration then some .abhilfe else none
+
+/-- § 29 Abs 4 der Grenzwerteverordnung: letzter Tag für die nächste jährliche Kontrollmessung. Die Regel ist dieselbe wie bei der Prüfung von Arbeitsmitteln. -/
+def kontrollmessungBis (letzte : Datum) : Datum := ArbeitsmittelPruefung.naechstePruefungBis letzte
+
+/-- **MAK-Wert:** Genau am Grenzwert ist es noch erlaubt, darüber nicht. -/
+theorem mak_wert_nicht_ueberschreiten : belastungOk (.mak 20) 20 .ja = .ja ∧ belastungOk (.mak 20) 21 .nein = .nein := by decide
+
+/-- **TRK-Wert:** Er genügt nicht. Lässt sich die Belastung weiter senken, muss das geschehen. -/
+theorem trk_wert_moeglichst_weit_darunter :
+    belastungOk (.trk 20) 19 .nein = .ja ∧ belastungOk (.trk 20) 19 .ja = .nein ∧ belastungOk (.trk 20) 20 .nein = .nein ∧ belastungOk (.trk 20) 5 .offen = .offen := by decide
+
+/-- **Kein Grenzwert:** Dann muss die Belastung so gering wie möglich sein. -/
+theorem ohne_grenzwert_so_gering_wie_moeglich : belastungOk .keiner 5 .ja = .nein ∧ belastungOk .keiner 5 .nein = .ja := by decide
+
+/-- **Nach einem Zwischenfall:** Nur wer reparieren muss, darf hinein, kurz und mit Schutzausrüstung. -/
+theorem zwischenfall_nur_notwendige_arbeit :
+    arbeitBeiUeberschreitung true true true = true ∧ arbeitBeiUeberschreitung false true true = false ∧ arbeitBeiUeberschreitung true false true = false ∧ arbeitBeiUeberschreitung true true false = false := by decide
+
+/-- **Wann messen:** wenn ein Stoff mit Grenzwert nicht sicher auszuschließen ist, außer Vergleichsdaten genügen. -/
+theorem messen_ausser_vergleichsdaten_genuegen :
+    messungNoetig false .nein = .ja ∧ messungNoetig false .ja = .nein ∧ messungNoetig true .nein = .nein ∧
+    messungBeiBrandgefahr true .nein = .ja ∧ messungBeiBrandgefahr true .ja = .nein ∧ messungBeiBrandgefahr false .nein = .nein := by decide
+
+/-- **Nach der Messung:** Über dem Grenzwert sofort handeln und neu messen. Ab dem halben Grenzwert jährlich kontrollieren. -/
+theorem kontrollmessung_jaehrlich :
+    nachMessung 21 20 = .abhilfeUndNeuMessen ∧ nachMessung 20 20 = .jaehrlich ∧ nachMessung 10 20 = .jaehrlich ∧ nachMessung 9 20 = .angemessen ∧
+    kontrollmessungBis ⟨2026, 3, 10⟩ = ⟨2027, 6, 10⟩ ∧ kontrollmessungBis ⟨2026, 11, 5⟩ = ⟨2027, 12, 31⟩ := by decide +kernel
+
+/-- **Brandgefahr:** Ist die Konzentration gefährlich, ist sofort Abhilfe nötig. -/
+theorem brandgefahr_sofort_abhilfe : nachMessungBrandgefahr true = some .abhilfe ∧ nachMessungBrandgefahr false = none := by decide
+
+end AustrianLawLean.ASchG.Grenzwerte

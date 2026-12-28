@@ -27,6 +27,7 @@ import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -272,6 +273,10 @@ theorem arbeit_krankmeldung :
 /-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
 theorem arbeit_unfall :
     ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true := by decide
+
+/-- Krebserzeugende Stoffe vor dem Beginn, Keime der Gruppen 2 bis 4 mindestens 30 Tage vorher dem Arbeitsinspektorat (ASchG § 42 Abs 5 und 6). -/
+theorem arbeit_gefaehrliche_stoffe :
+    ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

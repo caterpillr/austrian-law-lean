@@ -427,6 +427,215 @@
       "kurz": "ASchG",
       "gesetzesnummer": "10008910",
       "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12108930",
+      "hash": "sha256:80454645aaa08d171ba1079fb2f49dcbb8069f34ac00759ddd9507cdd08e3f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12108931",
+      "hash": "sha256:e3bd738d8012937a51192d198377189fbd0a25b6931189291a18281087e9ab98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40026127",
+      "hash": "sha256:750986c5828930fea8c53fcf9dc2ea127e19eef8f1ec35d93bf323a6df54092c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12108933",
+      "hash": "sha256:d8fa32ed150059fa2a7c361120ed8da60978b4c9d9039a72302567dba3896660",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40026128",
+      "hash": "sha256:beb37f4041d06b0316c46f7bfdd4af9d16af29b1dfef826c036c6924a7e245f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12108935",
+      "hash": "sha256:fd174a89a30ba7f893828c4992fc47774dd127defbc736d69067e2a423666517",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40144398",
+      "hash": "sha256:6cb4f2ff32d331dd4c3c47212676f65bde6cdaf3de72bf575a572227514abd07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40170191",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ],
+      "bekannt": [
+        "NOR40170211"
+      ],
+      "notiz": "Fassung bis 31.05.2027; ab 01.06.2027 NOR40170211, es fallen nur Abs. 2a, 3a und 4a weg (verglichen am 28.12.2026)"
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40170192",
+      "hash": "sha256:b5280f0aff1bc60a7d2b2767527829b1faf8dc015663d8673aa3c41f222038bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40170193",
+      "hash": "sha256:357e6d14dc151926c3b74cb39436329a3d4f9aec40ce510d3b30aacc91673bb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40170194",
+      "hash": "sha256:67ba27161e428690844e546447f40d93ff3ee2b5a29f7c98feff1835cc7e26e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40170195",
+      "hash": "sha256:e4704816ccd4a2ec9856178a162653c75c62439a784fff68677d027fc591cee9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12108942",
+      "hash": "sha256:48e30b0cce210f2d8173b20a6488fc6f89be014e0149e465fcf249a89a3d6abc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40170533",
+      "hash": "sha256:d4610855ef7e6baf54a49a461c68ddb96e8e4974a3250be41e473a13e854a0ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40170196",
+      "hash": "sha256:c60d77097bf33a9db6ff17c21df560819d86c785743576ffdd459552831e0fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40144399",
+      "hash": "sha256:155672a9e08aa5600e413097fe1b2e4fb0145d71f5a300495440d63bf67c221c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
       "nummer": "67",
       "dokumentnummer": "NOR40144429",
       "hash": "sha256:4cfd7fda1e03cfdb3dcec60a0584df2928fe5a7907bcbb403d6e2e7296f35555",
@@ -1237,6 +1446,390 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
       ]
     },
     {
