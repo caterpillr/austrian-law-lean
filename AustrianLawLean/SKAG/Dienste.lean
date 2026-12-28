@@ -58,22 +58,23 @@ inductive Hygieneperson where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 und 2: Darf diese Person bestellt werden? Eine Zentralkrankenanstalt braucht einen Facharzt; der Hygienebeauftragte braucht
-    Grundausbildung und Fortbildung oder eine gleichwertige Qualifikation (Abs 2). -/
+    Grundausbildung und Fortbildung oder eine gleichwertige Qualifikation (Abs 2). Vorausgesetzt ist, dass die Person als Arzt bzw.
+    Zahnarzt berufsberechtigt und fachlich geeignet ist; das prüft die Funktion nicht. -/
 def bestellbarGeltend (art : Art) (p : Hygieneperson) (ausbildungOderGleichwertig : Bool) : Bool :=
   match p with
   | .facharzt => true
   | .beauftragter => art != .zentralkrankenanstalt && ausbildungOderGleichwertig
 
 /-- § 28 Abs 1 letzter Satz und Abs 3: Hauptberuflich sind in der Zentralkrankenanstalt der Krankenhaushygieniker und die Hygienefachkraft
-    tätig. -/
-def hauptberuflichGeltend (art : Art) : Bool := art == .zentralkrankenanstalt
+    tätig. Außerhalb davon „richtet sich“ das Ausmaß „im Einzelfall nach der Größe und dem Leistungsangebot“ (`offen`). -/
+def hauptberuflichGeltend (art : Art) : Wertung := if art == .zentralkrankenanstalt then .ja else .offen
 
 theorem hygiene_faelle :
     bestellbarGeltend .zentralkrankenanstalt .facharzt false = true
     ∧ bestellbarGeltend .zentralkrankenanstalt .beauftragter true = false
     ∧ bestellbarGeltend .sonstigeBettenfuehrend .beauftragter true = true
     ∧ bestellbarGeltend .sonstigeBettenfuehrend .beauftragter false = false
-    ∧ hauptberuflichGeltend .zentralkrankenanstalt = true ∧ hauptberuflichGeltend .sonstigeBettenfuehrend = false := by decide
+    ∧ hauptberuflichGeltend .zentralkrankenanstalt = .ja ∧ hauptberuflichGeltend .sonstigeBettenfuehrend = .offen := by decide
 
 /-- § 30a Abs 1 Z 1: Kinderschutzgruppen in Anstalten mit bettenführenden Abteilungen oder sonstigen Organisationseinheiten für Kinder- und
     Jugendheilkunde oder Kinderchirurgie. Kinder- und Jugendpsychiatrie nennt die Ziffer nicht. Nach Abs 2 kann eine Gewaltschutzgruppe an die Stelle beider
@@ -140,7 +141,7 @@ def bestellbar (stichtag : Datum) (art : Art) (p : Hygieneperson) (ausbildungOde
   fassungAb ⟨2019, 12, 1⟩ stichtag (bestellbarGeltend art p ausbildungOderGleichwertig)
 
 /-- `hauptberuflichGeltend` ab dem 1. 12. 2019. -/
-def hauptberuflich (stichtag : Datum) (art : Art) : Option Bool :=
+def hauptberuflich (stichtag : Datum) (art : Art) : Option Wertung :=
   fassungAb ⟨2019, 12, 1⟩ stichtag (hauptberuflichGeltend art)
 
 /-- `kinderschutzgruppePflichtGeltend` ab dem 1. 12. 2019. -/

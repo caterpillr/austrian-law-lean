@@ -56,8 +56,8 @@ def kinderschutzgruppePflichtGeltend (kinderheilkunde kinderchirurgie kinderpsyc
   (kinderheilkunde || kinderchirurgie || kinderpsychiatrie) && !gewaltschutzgruppe
 
 /-- § 34 Abs 1 und 4: Opferschutzgruppen für volljährige Betroffene häuslicher Gewalt in Anstalten mit dem Leistungsangebot der Akut- und
-    Erstversorgung im ambulanten und stationären Bereich. „im ambulanten und stationären Bereich“ wird als Angebot in beiden Bereichen
-    oder in einem davon gelesen; nur in einem Bereich ist es offen. -/
+    Erstversorgung im ambulanten und stationären Bereich. Ob „im ambulanten und stationären Bereich“ beide Bereiche verlangt, lässt
+    der Text nicht erkennen: Angebot in beiden `ja`, nur in einem `offen`, in keinem `nein`. -/
 def opferschutzgruppePflichtGeltend (akutAmbulant akutStationaer kinderschutzgruppeKannUebernehmen gewaltschutzgruppe : Bool) : Wertung :=
   if kinderschutzgruppeKannUebernehmen || gewaltschutzgruppe then .nein
   else if akutAmbulant && akutStationaer then .ja

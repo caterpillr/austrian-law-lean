@@ -46,6 +46,8 @@ Bundes (RIS), CC BY 4.0.
 * Veränderung, Verpachtung, Sperre (§§ 14 bis 18), Verfahren und Parteien (§§ 8, 9).
 * Abänderung bei überholten Auflagen (§ 13 Abs 3a) und Anpassung an den Krankenanstaltenplan (§ 4 Abs 4).
 * § 20a Abs 3 und 4.
+* Militärische Krankenanstalten (§ 78a): Sie brauchen zur Errichtung keine Bewilligung; die Funktionen setzen eine nicht militärische Anstalt voraus.
+* Die Anzeige der Errichtung durch einen Krankenversicherungsträger (§ 11 Abs 2).
 -/
 
 -- Modultabelle: §§ 6, 7, 10, 11, 12, 13, 20a SKAG (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `errichtung_lesart`
@@ -96,21 +98,25 @@ def voraussetzungen (a : Antrag) : Wertung :=
   und (persoenlich a) <| und (if a.nurNichtErstattungsfaehig then .ja else a.bedarf) <|
   und (ofBool a.anlageGesichert) a.gebaeudeGeeignet
 
-/-- § 7 Abs 1 lit d: Läuft ein Vergabeverfahren der Sozialversicherung oder wird es binnen drei Monaten eingeleitet, braucht es die
+/-- Lesart ‚gebundene Entscheidung‘: § 7 Abs 1 lit d: Läuft ein Vergabeverfahren der Sozialversicherung oder wird es binnen drei Monaten eingeleitet, braucht es die
     Vertragszusage. Anders als in Oberösterreich ordnet der Text keine Unterbrechung an; solange das Ergebnis aussteht, ist offen, was
     geschieht. Fehlt eine andere Voraussetzung, ist zu versagen. -/
-def errichtungGeltend (a : Antrag) : Errichtung :=
+def errichtungGebunden (a : Antrag) : Errichtung :=
   match voraussetzungen a, a.vergabe with
   | .nein, _ => .versagen
   | _, .keineZusage => .versagen
   | .ja, .keines | .ja, .zusage => .erteilen
   | _, _ => .offen
 
-/-- Gegenlesart: Der Text sagt nur „darf nur erteilt werden, wenn“ (notwendige Bedingungen). `errichtungGeltend` liest die Entscheidung als gebunden und
-    gibt `erteilen`, wenn alle Voraussetzungen vorliegen; nach dem bloßen Wortlaut bliebe das offen. -/
+/-- Der Wortlaut sagt nur „darf nur erteilt werden, wenn“ (notwendige Bedingungen). Liegen alle Voraussetzungen vor, folgt daraus allein noch nicht, dass zu
+    erteilen ist. -/
 def nachWortlaut : Errichtung → Errichtung
   | .erteilen => .offen
   | e => e
+
+/-- Die Antwort nach dem Wortlaut: Eine fehlende Voraussetzung führt zum Versagen, sind alle erfüllt, bleibt es `offen`. Die Lesart, dass
+    dann zu erteilen ist, steht getrennt in `errichtungGebunden`. -/
+def errichtungGeltend (a : Antrag) : Errichtung := nachWortlaut (errichtungGebunden a)
 
 def musterAntrag : Antrag :=
   { bewerber := .physischePerson, personOhneBedenken := .ja, zurErrichtungBerufen := .ja, gesetzmaessigerBetriebZuErwarten := .ja,
@@ -118,19 +124,19 @@ def musterAntrag : Antrag :=
     vergabe := .keines }
 
 theorem errichtung_faelle :
-    errichtungGeltend musterAntrag = .erteilen
-    ∧ errichtungGeltend { musterAntrag with personOhneBedenken := .nein } = .versagen
-    ∧ errichtungGeltend { musterAntrag with bedarf := .nein } = .versagen
-    ∧ errichtungGeltend { musterAntrag with bedarf := .nein, nurNichtErstattungsfaehig := true } = .erteilen
-    ∧ errichtungGeltend { musterAntrag with anlageGesichert := false } = .versagen
-    ∧ errichtungGeltend { musterAntrag with gebaeudeGeeignet := .offen } = .offen
-    ∧ errichtungGeltend { musterAntrag with vergabe := .ohneErgebnis } = .offen
-    ∧ errichtungGeltend { musterAntrag with vergabe := .keineZusage } = .versagen
-    ∧ errichtungGeltend { musterAntrag with vergabe := .zusage } = .erteilen
-    ∧ errichtungGeltend { musterAntrag with bewerber := .juristischePerson, personOhneBedenken := .nein } = .erteilen
-    ∧ errichtungGeltend { musterAntrag with bewerber := .juristischePerson, zurErrichtungBerufen := .nein } = .versagen
-    ∧ errichtungGeltend { musterAntrag with bewerber := .juristischePerson, gesetzmaessigerBetriebZuErwarten := .offen } = .offen
-    ∧ errichtungGeltend { musterAntrag with bewerber := .gebietskoerperschaft, personOhneBedenken := .nein, zurErrichtungBerufen := .nein } = .erteilen := by decide
+    errichtungGebunden musterAntrag = .erteilen
+    ∧ errichtungGebunden { musterAntrag with personOhneBedenken := .nein } = .versagen
+    ∧ errichtungGebunden { musterAntrag with bedarf := .nein } = .versagen
+    ∧ errichtungGebunden { musterAntrag with bedarf := .nein, nurNichtErstattungsfaehig := true } = .erteilen
+    ∧ errichtungGebunden { musterAntrag with anlageGesichert := false } = .versagen
+    ∧ errichtungGebunden { musterAntrag with gebaeudeGeeignet := .offen } = .offen
+    ∧ errichtungGebunden { musterAntrag with vergabe := .ohneErgebnis } = .offen
+    ∧ errichtungGebunden { musterAntrag with vergabe := .keineZusage } = .versagen
+    ∧ errichtungGebunden { musterAntrag with vergabe := .zusage } = .erteilen
+    ∧ errichtungGebunden { musterAntrag with bewerber := .juristischePerson, personOhneBedenken := .nein } = .erteilen
+    ∧ errichtungGebunden { musterAntrag with bewerber := .juristischePerson, zurErrichtungBerufen := .nein } = .versagen
+    ∧ errichtungGebunden { musterAntrag with bewerber := .juristischePerson, gesetzmaessigerBetriebZuErwarten := .offen } = .offen
+    ∧ errichtungGebunden { musterAntrag with bewerber := .gebietskoerperschaft, personOhneBedenken := .nein, zurErrichtungBerufen := .nein } = .erteilen := by decide
 
 /-- § 10 Abs 2: Die im Bescheid gesetzte Frist für den Beginn der Ausführung darf nicht mehr als zwei Jahre betragen. -/
 def beginnfristZulaessigGeltend (monate : Nat) : Bool := decide (monate ≤ 24)
@@ -162,13 +168,21 @@ structure Betriebsantrag where
   versicherungErforderlich : Bool
   versicherungNachgewiesen : Bool
 
-/-- § 12 Abs 1 und 2: Ein Sozialversicherungsträger braucht nur lit b, c, e, f und g. -/
-def betriebGeltend (sozialversicherungstraeger : Bool) (a : Betriebsantrag) : Wertung :=
+/-- § 12 Abs 1 und 2, Lesart ‚gebundene Entscheidung‘ (`ja`: alle Voraussetzungen liegen vor): Ein Sozialversicherungsträger braucht nur lit b, c, e, f und g. -/
+def betriebGebunden (sozialversicherungstraeger : Bool) (a : Betriebsantrag) : Wertung :=
   let kern := und a.ausstattungSicher <| und a.strukturqualitaetErfuellt <| und a.anstaltsordnungGenehmigbar <|
     und a.leitungenBestellt a.personalGlaubhaft
   if sozialversicherungstraeger then kern
   else und (ofBool a.errichtungsbewilligung) <| und a.bedingungenErfuellt <|
     und kern (ofBool (!a.versicherungErforderlich || a.versicherungNachgewiesen))
+
+/-- Die Antwort nach dem Wortlaut: Für Sozialversicherungsträger ordnet § 12 Abs 2 an, dass zu erteilen ist. Sonst sagt Abs 1 nur „darf
+    nur erteilt werden, wenn“: Fehlt eine Voraussetzung, `nein`; sind alle erfüllt, `offen`. -/
+def betriebGeltend (sozialversicherungstraeger : Bool) (a : Betriebsantrag) : Wertung :=
+  if sozialversicherungstraeger then betriebGebunden true a
+  else match betriebGebunden false a with
+    | .ja => .offen
+    | w => w
 
 def musterBetrieb : Betriebsantrag :=
   { errichtungsbewilligung := true, ausstattungSicher := .ja, strukturqualitaetErfuellt := .ja, bedingungenErfuellt := .ja,
@@ -176,17 +190,22 @@ def musterBetrieb : Betriebsantrag :=
     versicherungNachgewiesen := true }
 
 theorem betrieb_faelle :
-    betriebGeltend false musterBetrieb = .ja
-    ∧ betriebGeltend false { musterBetrieb with errichtungsbewilligung := false } = .nein
-    ∧ betriebGeltend false { musterBetrieb with bedingungenErfuellt := .nein } = .nein
-    ∧ betriebGeltend true { musterBetrieb with bedingungenErfuellt := .nein, errichtungsbewilligung := false } = .ja
-    ∧ betriebGeltend false { musterBetrieb with versicherungNachgewiesen := false } = .nein
-    ∧ betriebGeltend true { musterBetrieb with versicherungNachgewiesen := false } = .ja
-    ∧ betriebGeltend true { musterBetrieb with ausstattungSicher := .nein } = .nein
-    ∧ betriebGeltend true { musterBetrieb with strukturqualitaetErfuellt := .nein } = .nein
-    ∧ betriebGeltend true { musterBetrieb with anstaltsordnungGenehmigbar := .nein } = .nein
-    ∧ betriebGeltend true { musterBetrieb with leitungenBestellt := .offen } = .offen
-    ∧ betriebGeltend true { musterBetrieb with personalGlaubhaft := .nein } = .nein := by decide
+    betriebGebunden false musterBetrieb = .ja
+    ∧ betriebGebunden false { musterBetrieb with errichtungsbewilligung := false } = .nein
+    ∧ betriebGebunden false { musterBetrieb with bedingungenErfuellt := .nein } = .nein
+    ∧ betriebGebunden true { musterBetrieb with bedingungenErfuellt := .nein, errichtungsbewilligung := false } = .ja
+    ∧ betriebGebunden false { musterBetrieb with versicherungNachgewiesen := false } = .nein
+    ∧ betriebGebunden true { musterBetrieb with versicherungNachgewiesen := false } = .ja
+    ∧ betriebGebunden true { musterBetrieb with ausstattungSicher := .nein } = .nein
+    ∧ betriebGebunden true { musterBetrieb with strukturqualitaetErfuellt := .nein } = .nein
+    ∧ betriebGebunden true { musterBetrieb with anstaltsordnungGenehmigbar := .nein } = .nein
+    ∧ betriebGebunden true { musterBetrieb with leitungenBestellt := .offen } = .offen
+    ∧ betriebGebunden true { musterBetrieb with personalGlaubhaft := .nein } = .nein := by decide
+
+theorem betrieb_lesart :
+    betriebGebunden false musterBetrieb = .ja ∧ betriebGeltend false musterBetrieb = .offen
+    ∧ betriebGeltend true musterBetrieb = .ja
+    ∧ betriebGeltend false { musterBetrieb with versicherungNachgewiesen := false } = .nein := by decide
 
 /-- Inkrafttreten des § 20a (1. Juni 2011, § 97 Abs 11 SKAG). -/
 def versicherungAb : Datum := ⟨2011, 6, 1⟩
@@ -242,7 +261,9 @@ def bewilligungNoetigGeltend (krankenversicherungstraeger : Bool) : Bool := !kra
 
 theorem versicherungstraeger_ohne_bewilligung : bewilligungNoetigGeltend true = false ∧ bewilligungNoetigGeltend false = true := by decide
 
-theorem errichtung_lesart : nachWortlaut (errichtungGeltend musterAntrag) ≠ errichtungGeltend musterAntrag := by decide
+theorem errichtung_lesart :
+    errichtungGebunden musterAntrag = .erteilen ∧ errichtungGeltend musterAntrag = .offen
+    ∧ errichtungGeltend { musterAntrag with anlageGesichert := false } = .versagen := by decide
 
 /-! ## Mit Stichtag
 
