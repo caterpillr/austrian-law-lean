@@ -59,9 +59,11 @@ keine Entscheidung.
 
 ## Nicht modelliert
 
-Die einzelnen Rechte des § 4 Abs 2 (Katalog von Ansprüchen ohne Zahl), § 4 Abs 1, 3 und 4, § 5 Abs 2, 4, 6 und 7, § 7 und § 8
-(Inhalt der Betriebsbeschreibung und Heimordnung), § 9 bis § 16, § 17 außer Abs 6, § 18, § 20, § 21, § 24 bis § 26 und § 28 bis § 30. Die Anzeigen stehen in
-`WrWWPG.Anzeige`, die Strafen in `WrWWPG.Strafen`.
+Die einzelnen Rechte des § 4 Abs 2 (Katalog von Ansprüchen ohne Zahl), § 4 Abs 1, 3 und 4, § 5 Abs 2, 4, 6 und 7, § 17 außer
+Abs 6 und § 30. Die Anzeigen stehen in `WrWWPG.Anzeige`, die Strafen in `WrWWPG.Strafen`, §§ 7 bis 15 in
+`WrWWPG.Konzepte` und `WrWWPG.Personal`, §§ 21, 25 und 26 in `WrWWPG.Betriebspflichten`, §§ 24, 28
+und 29 in `WrWWPG.Aufsicht`; § 16 (bauliche Grundsätze, darunter bis zu
+Vierbettzimmer), § 18 (Qualitätsarbeit ohne Zahl) und § 20 (Fortbildung, Supervision) sind nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/

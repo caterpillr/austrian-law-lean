@@ -382,6 +382,7 @@ prüfbar und aussagekräftig** ist:
      (die Gesamtfassung hat sie mehrmals oder stand/ kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
      Fehler. Der Text kommt immer aus dem Dokument dieser Dokumentnummer, nie aus einem anderen Artikel gleicher Nummer
      (`python3 tools/saetze.py ABGB art10@NOR12160107`). Alte Änderungsgesetze zählen in solchen Artikeln Ziffern: `z3/abs1/satz2`.
+     Bei Landesnormen steht dort die Landes-Dokumentnummer, z. B. `@LVB…`.
      In stand/ sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
      Dokumentnummer, wenn dessen Text einer der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht. Früher fälschlich als ältere
      Fassung gefaltete Einträge trennt `python3 tools/integrieren.py [--trocken] --entfalten`.
