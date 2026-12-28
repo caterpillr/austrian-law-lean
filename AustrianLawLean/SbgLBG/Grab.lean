@@ -66,7 +66,7 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 ## Rechtsprechung
 
 * **VwGH 25. 2. 2003, 2001/11/0129** (ECLI:AT:VWGH:2003:2001110129.X00): Enteignung nach § 27 für eine Friedhofserweiterung; die
-  Gemeinde muss keinen zweiten Friedhof errichten. § 27 ist nicht modelliert.
+  Gemeinde muss keinen zweiten Friedhof errichten. § 27 steht in `SbgLBG/Anlagen.lean`.
 * **VwGH 21. 11. 2006, 2003/11/0191** (ECLI:AT:VWGH:2006:2003110191.X00): Kostenersatz in dieser Enteignung (§ 27 in Verbindung
   mit § 44 EisbEG). Nicht modelliert.
 

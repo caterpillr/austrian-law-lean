@@ -56,8 +56,9 @@ Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verl�
 
 ## Rechtsprechung
 
-Abgefragt am 28. 12. 2026: `Sanitätergesetz` bei Vwgh und Lvwg, Rechtssätze und Entscheidungstexte: 0 Treffer. Die Befristung
-nach § 14 Abs 2 und die Toleranzfrist nach § 15 Abs 2 sind aus dem Wortlaut modelliert.
+Keine Entscheidung angeführt. Abfragen am 28. 12. 2026 (`Sanitätergesetz`, Vwgh und Lvwg): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
+Entscheidungen führt. Die Modelle sind aus
+dem Wortlaut gebildet.
 
 ## Befunde
 

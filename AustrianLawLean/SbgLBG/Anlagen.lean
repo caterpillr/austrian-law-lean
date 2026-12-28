@@ -35,7 +35,9 @@ keine Beisetzungen.
 
 ## Rechtsprechung
 
-Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026).
+Zu § 27 (Enteignung) und dem Kostenersatz dazu gibt es VwGH 25. 2. 2003, 2001/11/0129, und VwGH 21. 11. 2006, 2003/11/0191,
+wiedergegeben in `SbgLBG/Grab.lean`; keine der beiden entscheidet eine der hier modellierten Fragen anders. Für die übrigen Bestimmungen ist die Suche noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
+Entscheidungen führt.
 
 ## Lesarten
 

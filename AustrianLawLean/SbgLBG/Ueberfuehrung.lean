@@ -32,7 +32,8 @@ Bedenken; für frühere Tage geben die Funktionen `none`.
 
 ## Rechtsprechung
 
-Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026).
+Keine Entscheidung angeführt. Abfragen der RIS-Rechtssätze (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
+Entscheidungen führt.
 
 ## Lesarten
 

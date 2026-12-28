@@ -39,7 +39,8 @@ das 3,5-fache ab 1. Juni 2018 (§ 49 Abs 6), das 2-fache ab 1. April 2023 (§ 49
 
 ## Rechtsprechung
 
-Keine: Die Abfragen der RIS-Rechtssätze zum Gesetz (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026) ergaben je 0 Treffer.
+Keine Entscheidung angeführt. Abfragen der RIS-Rechtssätze (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
+Entscheidungen führt.
 
 ## Lesarten
 
