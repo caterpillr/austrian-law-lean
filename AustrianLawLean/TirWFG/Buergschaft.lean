@@ -1,0 +1,159 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.DatumOrdnung
+
+/-!
+# Tiroler Wohnbauförderungsgesetz 1991: Bürgschaft und Sicherstellung des Kredits (§§ 12, 22 TWFG 1991)
+
+Fassung: RIS, Landesrecht Tirol, Wohnbauförderungsgesetz 1991 (Gesetzesnummer 20000205), Fassung vom 28. Dezember 2026:
+§ 12 (`LTI40033761`, in Kraft seit 1. Juli 2012), § 22 (`LTI40034645`, seit 21. Dezember 2012).
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Zitate (wörtlich, Auszüge in „…“):
+* **§ 12 Abs 2 (Auszug):** „auf Rückstände jedoch nur insoweit, als sie nicht länger als drei Jahre vom Zeitpunkt der Geltendmachung des
+  Anspruches aus der Bürgschaft zurückliegen“.
+* **§ 12 Abs 3:** „Eine Bürgschaft darf nur unter der Voraussetzung übernommen werden, dass eine Zahlung aus der Bürgschaft erst erfolgt, wenn
+  der Kreditgläubiger gegen den Kreditschuldner einen Exekutionstitel erwirkt hat, seit dem Eintritt der Vollstreckbarkeit sechs Monate
+  verstrichen sind und der Kreditgläubiger die Bedingungen der Bürgschaftserklärung erfüllt hat. In begründeten Ausnahmefällen kann von der
+  Voraussetzung der Erwirkung eines Exekutionstitels abgesehen werden.“
+* **§ 22 Abs 1 Satz 2:** „Ist die sofortige Einverleibung eines Pfandrechtes nicht möglich oder nicht zweckmäßig, so kann bis zur Einverleibung
+  eine entsprechende Treuhanderklärung eines Notars oder eines Rechtsanwaltes als Sicherstellung angenommen werden.“
+* **§ 22 Abs 3 (Auszug):** „Das Land Tirol darf den Vorrang für Pfandrechte zur Sicherstellung anderer Kredite nur einräumen, wenn diese Kredite
+  oder zu deren Umfinanzierung vorgesehene Kredite nach dem der Erstzusicherung zugrunde liegenden Finanzierungsplan zur Finanzierung des
+  Objektes einschließlich der Grundkosten erforderlich sind und die Sicherstellung des Förderungskredits gegeben ist.“
+
+## Geltungsbeginn
+
+§ 12 antwortet ab dem 1. Juli 2012, § 22 ab dem 21. Dezember 2012, davor `none`. § 45 Abs 9 wendet § 12 Abs 3 und § 22 Abs 3 und 4 auch auf
+frühere Förderungen an (`TirWFG.Altfoerderungen`).
+
+## Lesarten
+
+* **„nicht länger als drei Jahre … zurückliegen“:** Ein vor genau drei Jahren fälliger Rückstand ist noch gedeckt (§ 902 Abs 2 ABGB analog).
+  Der Tag der Fälligkeit des Rückstands ist der Bezugstag (**Lesart**).
+* **„seit dem Eintritt der Vollstreckbarkeit sechs Monate verstrichen“:** am Tag sechs Monate danach noch nicht, erst am folgenden. Ein bloßer
+  Zeitablauf, ein Wochenende verschiebt nichts.
+* **Absehen vom Exekutionstitel:** „kann“ lässt die übrigen Voraussetzungen unberührt; ohne Titel gibt es keine Vollstreckbarkeit, aus der die
+  sechs Monate laufen könnten. Das Modell antwortet dann `offen`.
+
+## Befunde
+
+* **Die Höchstfrist für Rückstände läuft rückwärts vom Tag der Geltendmachung** (`rueckstand_grenze`): Wer später aus der Bürgschaft fordert,
+  verliert ältere Raten.
+
+## Nicht modelliert
+
+* § 12 Abs 1 Satz 1 („können“ übernommen werden) und Abs 2 im Übrigen: Zinsen und Verzugszinsen sind ohne zeitliche Grenze gedeckt, der
+  Höchstbetrag ist der förderbare Kredit (Eingabe).
+* § 22 Abs 2 (Aufteilung bei Eigentumswohnungen auf die Anteile bis zur Einverleibung) und Abs 4 (Entfall bis zu einer festgelegten Höhe).
+* Ob eine Sicherstellung „gegeben“ oder „geeignet“ ist: Wertungen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 12, 22 TWFG 1991 | `rueckstandGedeckt`, `zahlungNachBedingung`, `vorrangEinraeumbar`
+
+namespace AustrianLawLean.TirWFG.Buergschaft
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Beginn der geltenden Fassung des § 12 (`LTI40033761`). -/
+def fassung12 : Datum := ⟨2012, 7, 1⟩
+
+/-- Beginn der geltenden Fassung des § 22 (`LTI40034645`). -/
+def fassung22 : Datum := ⟨2012, 12, 21⟩
+
+/-- § 12 Abs 2: Deckt die Bürgschaft den Rückstand, der an `faellig` fällig war, wenn der Anspruch aus ihr an `geltend` erhoben wird?
+    `none` vor der Fassung und für einen noch nicht fälligen Betrag.
+    @key 20000205/p12/abs2 -/
+def rueckstandGedeckt (faellig geltend : Datum) : Option Bool :=
+  if Datum.lt geltend fassung12 || Datum.lt geltend faellig then none
+  else some (Datum.le geltend (Datum.plusJahre faellig 3))
+
+/-- Die Lage beim Verlangen auf Zahlung aus der Bürgschaft. -/
+structure Verlangen where
+  /-- Exekutionstitel gegen den Kreditschuldner vorhanden, seit diesem Tag vollstreckbar. -/
+  vollstreckbarSeit : Option Datum
+  /-- Von der Voraussetzung des Titels wurde abgesehen (begründeter Ausnahmefall). -/
+  vomTitelAbgesehen : Bool
+  /-- Bedingungen der Bürgschaftserklärung erfüllt. -/
+  bedingungenErfuellt : Bool
+
+/-- § 12 Abs 3: Darf nach den Voraussetzungen der Bürgschaft am Tag `heute` gezahlt werden? `ja` heißt: die drei Voraussetzungen sind erfüllt.
+    @key 20000205/p12/abs3 -/
+def zahlungNachBedingung (heute : Datum) (v : Verlangen) : Option Wertung :=
+  if Datum.lt heute fassung12 then none
+  else some <|
+    if !v.bedingungenErfuellt then .nein
+    else
+      match v.vollstreckbarSeit with
+      | some t => Wertung.ofBool (Datum.lt (Datum.plusMonate t 6) heute)
+      | none => if v.vomTitelAbgesehen then .offen else .nein
+
+/-- § 12 Abs 1 Satz 2: Die Bürgschaft setzt einen Kredit voraus, der § 6 Abs 5 entspricht (dessen Prüfung: `Kreditbedingungen.kreditZulaessig`).
+    @key 20000205/p12/abs1 -/
+def kreditBuergschaftsfaehig (kreditEntsprichtPar6Abs5 : Bool) : Bool := kreditEntsprichtPar6Abs5
+
+/-- Die Sicherstellung des Förderungskredits (§ 22 Abs 1 und 5). -/
+inductive Sicherstellung where
+  | pfandrecht
+  | treuhanderklaerung
+  /-- Andere Weise, etwa Hinterlegung einer Pfandbestellungsurkunde oder Bankgarantie. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 1 und 5: Genügt die Form der Sicherstellung? Ohne grundbücherliches Eigentum oder Baurecht gilt Abs 5 (andere geeignete Weise).
+    Die Treuhanderklärung genügt nur vorläufig, wenn die sofortige Einverleibung nicht möglich oder nicht zweckmäßig ist.
+    @key 20000205/p22/abs1
+    @key 20000205/p22/abs5 -/
+def sicherstellungZulaessig (heute : Datum) (grundbuecherlicherEigentuemer sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
+    (s : Sicherstellung) (geeignet : Wertung) : Option Wertung :=
+  if Datum.lt heute fassung22 then none
+  else some <|
+    if grundbuecherlicherEigentuemer then
+      match s with
+      | .pfandrecht => .ja
+      | .treuhanderklaerung => Wertung.ofBool sofortigeEinverleibungUnmoeglichOderUnzweckmaessig
+      | .andere => .nein
+    else
+      match s with
+      | .andere => geeignet
+      | .treuhanderklaerung => .offen
+      | .pfandrecht => .offen
+
+/-- § 22 Abs 3: Darf das Land den Vorrang für ein anderes Pfandrecht einräumen?
+    @key 20000205/p22/abs3 -/
+def vorrangEinraeumbar (heute : Datum) (nachErstfinanzierungsplanErforderlich sicherstellungGegeben : Wertung) : Option Wertung :=
+  if Datum.lt heute fassung22 then none
+  else some (Wertung.und nachErstfinanzierungsplanErforderlich sicherstellungGegeben)
+
+/-! ## Beispiele und Sätze -/
+
+def heute2026 : Datum := ⟨2026, 12, 28⟩
+
+theorem rueckstand_grenze :
+    rueckstandGedeckt ⟨2023, 5, 2⟩ ⟨2026, 5, 2⟩ = some true ∧ rueckstandGedeckt ⟨2023, 5, 2⟩ ⟨2026, 5, 3⟩ = some false ∧
+    rueckstandGedeckt ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none ∧ rueckstandGedeckt ⟨2008, 1, 1⟩ ⟨2012, 6, 30⟩ = none := by decide
+
+def musterVerlangen : Verlangen :=
+  { vollstreckbarSeit := some ⟨2026, 3, 10⟩, vomTitelAbgesehen := false, bedingungenErfuellt := true }
+
+theorem sechs_monate_grenze :
+    zahlungNachBedingung ⟨2026, 9, 10⟩ musterVerlangen = some .nein ∧
+    zahlungNachBedingung ⟨2026, 9, 11⟩ musterVerlangen = some .ja ∧
+    zahlungNachBedingung heute2026 { musterVerlangen with bedingungenErfuellt := false } = some .nein ∧
+    zahlungNachBedingung heute2026 { musterVerlangen with vollstreckbarSeit := none } = some .nein ∧
+    zahlungNachBedingung heute2026 { musterVerlangen with vollstreckbarSeit := none, vomTitelAbgesehen := true } = some .offen := by
+  decide
+
+theorem sicherstellung_beispiele :
+    sicherstellungZulaessig heute2026 true false .pfandrecht .offen = some .ja ∧
+    sicherstellungZulaessig heute2026 true false .treuhanderklaerung .offen = some .nein ∧
+    sicherstellungZulaessig heute2026 true true .treuhanderklaerung .offen = some .ja ∧
+    sicherstellungZulaessig heute2026 true true .andere .ja = some .nein ∧
+    sicherstellungZulaessig heute2026 false false .andere .ja = some .ja ∧
+    sicherstellungZulaessig heute2026 false false .pfandrecht .ja = some .offen ∧
+    vorrangEinraeumbar heute2026 .ja .ja = some .ja ∧ vorrangEinraeumbar heute2026 .ja .nein = some .nein ∧
+    kreditBuergschaftsfaehig false = false := by decide
+
+end AustrianLawLean.TirWFG.Buergschaft
