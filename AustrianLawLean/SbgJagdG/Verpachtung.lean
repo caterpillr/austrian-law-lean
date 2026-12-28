@@ -60,7 +60,7 @@ namespace AustrianLawLean.SbgJagdG.Verpachtung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion rechtzeitigMitOderOhneVerschiebung rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion rechtzeitigAvgOderArt5)
 
 /-- Beginn der Fassungen der §§ 28 bis 33. -/
 def seit2015 : Datum := ⟨2015, 3, 1⟩
@@ -70,22 +70,24 @@ def seit2025 : Datum := ⟨2025, 1, 1⟩
 /-- Frist einer Leistung aus dem Pachtverhältnis: § 903 ABGB bzw. Art 5 EuFrÜb (**Lesart**: zivilrechtliche Frist; beim
 Karfreitag offen). -/
 def bisZivil (ende tag : Datum) : Wertung :=
-  (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
+  if Datum.lt ende ⟨2000, 1, 1⟩ then .offen else
+    (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
 
 /-! ## Versteigerung (§§ 28 und 29) -/
 
 /-- § 28 Abs 2 Satz 2: Die Pachtbedingungen sind spätestens vier Monate vor Beginn der nächsten Periode vorzulegen; die
-Periode beginnt am 1. Jänner `beginnJahr` (**Lesart**: letzter Tag 31. August des Vorjahres; ob ein Ende am Wochenende
-vorrückt, ist offen). -/
+Periode beginnt am 1. Jänner `beginnJahr` (**Lesart**: letzter Tag 31. August des Vorjahres). Zurückberechnete Frist: nie
+später; an einem freien Tag bis zum vorangehenden offen. -/
 def pachtbedingungenRechtzeitig (beginnJahr : Nat) (vorgelegt : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung ⟨beginnJahr - 1, 8, 31⟩ vorgelegt
+  if Datum.lt vorgelegt ⟨2000, 1, 1⟩ then .offen else
+    (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 8, 31⟩ : Datum).toTag).rechtzeitig vorgelegt.toTag
 
 /-- § 28 Abs 2 Satz 3: Ausrufpreis, wenn die Behörde ihn festlegt: ausgehend von 75 % des bisherigen Pachtzinses (Cent,
 abgerundet; „unter Bedachtnahme“ auf die Verhältnisse kann die Behörde abweichen). -/
 def ausrufpreisAusgang (bisherCent : Nat) : Nat := bisherCent * 75 / 100
 
 /-- § 28 Abs 5: Anschlag mindestens zwei Wochen vor dem Versteigerungstermin (Tage ohne den Anschlagtag). -/
-def anschlagAusreichend (anschlag termin : Datum) : Bool := decide (anschlag.toTag + 14 ≤ termin.toTag)
+def anschlagAusreichend (anschlag termin : Datum) : Bool := Datum.le (Datum.plusTage anschlag 14) termin
 
 /-- § 29 Abs 2: Zulassung als Bieter. -/
 structure Bieter where
@@ -110,9 +112,11 @@ def zuschlagMoeglich (ausrufCent : Nat) (anbote : List Nat) : Bool := anbote.any
 /-! ## Freies Übereinkommen (§ 30) -/
 
 /-- § 30 Abs 1: Der Beschluss muss spätestens sechs Monate vor Beginn der nächsten Periode (1. Jänner `beginnJahr`)
-angezeigt sein (**Lesart**: letzter Tag 30. Juni des Vorjahres). Zu spät: Versteigerung. -/
+angezeigt sein (**Lesart**: letzter Tag 30. Juni des Vorjahres; zurückberechnet wie bei § 28 Abs 2). Zu spät:
+Versteigerung. -/
 def beschlussRechtzeitig (beginnJahr : Nat) (angezeigt : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung ⟨beginnJahr - 1, 6, 30⟩ angezeigt
+  if Datum.lt angezeigt ⟨2000, 1, 1⟩ then .offen else
+    (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 6, 30⟩ : Datum).toTag).rechtzeitig angezeigt.toTag
 
 /-- Die Widersprüche gegen den Beschluss: Zahl der Eigentümer (Miteigentümer einer Fläche zählen als eine Stimme, § 30
 Abs 3 Satz 2) und ihre Fläche (bei Miteigentum nur der Anteil) in Hektar. -/
@@ -165,8 +169,8 @@ def kautionRechtzeitig (abschluss geleistet : Datum) : Wertung := bisZivil (Datu
 
 /-- § 32 Abs 4: Muss die Kaution ergänzt werden? Ja, wenn sie infolge ihrer Verwendung unter den jährlichen Pachtzins
 gesunken ist. Liegt sie aus anderem Grund darunter (etwa höherer Pachtzins), sagt der Absatz nichts (`offen`). -/
-def ergaenzungNoetig (kautionCent jahreszinsCent : Nat) (durchVerwendung : Bool) : Wertung :=
-  if kautionCent < jahreszinsCent then (if durchVerwendung then .ja else .offen) else .nein
+def ergaenzungNoetig (kautionCent zinsCent : Nat) (durchVerwendung : Bool) : Wertung :=
+  if kautionCent < zinsCent then (if durchVerwendung then .ja else .offen) else .nein
 
 /-- § 32 Abs 4: Ergänzung auf die ursprüngliche Höhe binnen vier Wochen nach schriftlicher Aufforderung (**Annahme**: die
 Aufforderung der Jagdkommission war schriftlich). -/
