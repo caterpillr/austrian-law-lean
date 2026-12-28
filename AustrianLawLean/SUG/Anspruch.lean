@@ -159,7 +159,6 @@ structure Fakten where
 /-- Anspruch dem Grunde nach (§ 1 Abs 1). Vor 2011 `offen`, ab dem 1. Jänner 2036 geltend gemacht `nein`, bei
     fehlender fester Voraussetzung `nein`, sonst Alter und Vermittelbarkeit. `ja` sagt nichts über Ruhen (§ 2).
     @key 10008279/p1/abs1
-    @nicht-modelliert 10008279/p1/t1: Beachte zu § 1 (Stichtag, im Kopf unter Geltungsbeginn; Lesart Antragstag)
     @nicht-modelliert 10008279/p1/abs2: Bedachtnahmen bei der Zumutbarkeit, Teil der Wertung keineBeschaeftigungVermittelbar
     @nicht-modelliert 10008279/art5: Inkrafttreten und Übergang alter Fälle; gerechnet werden nur Abs 25 (Stichtag) und Abs 30 (Ende 2036) -/
 def anspruch (f : Fakten) : Wertung :=
@@ -203,8 +202,12 @@ example : anspruch { beispiel with wartezeit := false } = nein := by decide
 theorem ab_2036_nein (f : Fakten) (h : lt f.antragstag { jahr := 2036, monat := 1, tag := 1 } = false) :
     anspruch f = nein := by
   have h11 : lt f.antragstag geltungsbeginn2011 = false := by
-    simp [lt, geltungsbeginn2011] at h ⊢
-    omega
+    have hj : 2036 ≤ f.antragstag.jahr := by
+      simp [lt] at h
+      omega
+    have h1 : ¬ f.antragstag.jahr < 2011 := by omega
+    have h2 : f.antragstag.jahr ≠ 2011 := by omega
+    simp [lt, geltungsbeginn2011, h1, h2]
   simp [anspruch, h, h11]
 
 example : anspruch { beispiel with antragstag := { jahr := 2036, monat := 1, tag := 1 } } = nein := by decide
