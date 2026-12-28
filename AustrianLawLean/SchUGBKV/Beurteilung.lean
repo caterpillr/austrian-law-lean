@@ -52,7 +52,8 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Kolloquium‘ (VwGH, 3 Treff
 **Annahmen (Lesarten):** (1) § 28 Abs 1 Satz 2 und Abs 2 Satz 2 nehmen nur Wiederholungen; der erste Antritt zum Kolloquium
 nach § 23 Abs 1 bleibt. (2) Im ersten Halbjahr gibt es kein vorangegangenes; unter 10 Wochenstunden bleibt das Ergebnis offen.
 (3) Bei einer Höheren Lehranstalt für Pflege und Sozialbetreuung ohne den Praktikumsnachweis nach § 36 Abs 1 lässt der Satzbau
-des § 32 Abs 1 Z 4 offen, ob das ein eigener Endigungsgrund ist: `offen`.
+des § 32 Abs 1 Z 4 offen, ob das ein eigener Endigungsgrund ist: `offen`. (4) § 27 Abs 2 Satz 2 erfasst nur das unverschuldete
+Versäumnis (`versaeumnisfolge`: mit Verschulden `none`).
 
 **Verweis in § 27 Abs 1:** Er nennt für die Befreiung ‚§ 13 Abs. 4‘; in der gelesenen Fassung steht die Befreiung in § 13 Abs 5,
 Abs 4 betrifft Wahlmöglichkeiten. Das Modell nimmt die Befreiung als Eingabe, gleich wo sie steht.
@@ -291,7 +292,7 @@ theorem halbjahre_lesarten :
       mindestausmass (some 10) 10 = .ja ∧ mindestausmass (some 4) 5 = .nein := by decide
 
 /-- Für alle Stundenzahlen: Wer in beiden Halbjahren je 10 Wochenstunden hat, dessen Schulbesuch endet nicht nach Z 4,
-    auch ohne Rücksichtsgründe. -/
+    auch ohne Rücksichtsgründe. Ausgenommen davon ist die Höhere Lehranstalt für Pflege und Sozialbetreuung ohne Praktikumsnachweis (Annahme (3)). -/
 theorem je_zehn_kein_ende (v d : Nat) (hv : 10 ≤ v) (hd : 10 ≤ d) (r : Wertung) :
     endeZ4 (some v) d r false = .nein := by
   cases r <;> simp [endeZ4, mindestausmass, erreichtJeHalbjahr, hv, hd, Wertung.und, Wertung.nicht]
@@ -322,19 +323,19 @@ example : aufforderungVorgeschrieben 14 false = false ∧ aufforderungVorgeschri
 
 /-- @key 10010057/p32/abs1/z6
     § 32 Abs 1 Z 6: Ist die Eigenschaft am Tag `heute` wegen Fernbleibens beendet? Die zwei Wochen ab der Zustellung der
-    Aufforderung; fällt ihr Ende nach der Regel `r` auf einen freien Tag, ist die Verschiebung offen. `gerechtfertigt` und
+    Aufforderung; fällt ihr Ende auf einen freien Tag, rückt es nach der Regel `r` (Art 5 EuFrÜb). `gerechtfertigt` und
     `erklaert` (Erklärung, ob man bleiben will): in der Frist abgegeben; bei nur einem von beiden ist offen, ob die Frist
     ‚ungenützt‘ abläuft. -/
 def endeFernbleiben (r : Regel) (k : Fristkalender) (zustellung heute : Datum) (gerechtfertigt erklaert : Bool)
     (ruecksicht : Wertung) : Wertung :=
   let t := Datum.toTag zustellung + 14
-  let ablauf := Wertung.nicht ((Ende.aus t (r.verschiebe k true t)).rechtzeitig (Datum.toTag heute))
+  let ablauf := Wertung.nicht ((r.ende k t).rechtzeitig (Datum.toTag heute))
   let grund := Wertung.und ablauf (Wertung.nicht ruecksicht)
   if gerechtfertigt && erklaert then .nein else if gerechtfertigt || erklaert then Wertung.und .offen grund else grund
 
 /-- Zustellung Sonntag, 7. Juni 2026: Der 14. Tag ist wieder ein Sonntag. -/
 example : endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 21⟩ false false .nein = .nein ∧
-    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 22⟩ false false .nein = .offen ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 22⟩ false false .nein = .nein ∧
     endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ false false .nein = .ja ∧
     endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ true false .nein = .offen ∧
     endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ true true .nein = .nein ∧

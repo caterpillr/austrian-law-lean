@@ -48,11 +48,12 @@ example :
     **Antwort:** Ja, bis 24, wie bei Kindern mit Eltern (§ 6 Abs 2 lit k FLAG). -/
 example : anspruch musterLage musterWaise musterPerson (.freiwilligendienst (.dienst .sozialjahr)) = some .ja := by decide
 
-/-- **Frage:** Sie sind Vollwaise, haben am 20. Juni 2026 die Schule abgeschlossen und wollen noch nicht weiterlernen. Gibt es die
+/-- **Frage:** Sie sind Vollwaise, haben am 20. Juni 2026 die Schule abgeschlossen und wollen nicht weiterlernen. Gibt es die
     Familienbeihilfe im November 2026?
 
     **Antwort:** Nein, aus dem Buchstaben für die Zeit nach der Schule nicht: Ohne weitere Ausbildung reicht er nur vier Monate
-    nach dem Abschluss (§ 6 Abs 2 lit b FLAG). -/
+    nach dem Abschluss. Wer die Ausbildung zum frühestmöglichen Zeitpunkt später beginnt, ist anders zu beurteilen
+    (§ 6 Abs 2 lit b FLAG). -/
 example :
     anspruch { musterLage with stichtag := ⟨2026, 11, 1⟩ } musterWaise musterPerson (.nachSchule (some ⟨2026, 6, 20⟩) .keine)
       = some .nein := by decide

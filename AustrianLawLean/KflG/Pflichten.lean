@@ -121,7 +121,7 @@ theorem grenzzone_grenze :
 /-- Die Fassung des § 40 gilt ab dem 14. Februar 2013. -/
 def fassung40 : Datum := ⟨2013, 2, 14⟩
 
-/-- § 40 Abs 3 Satz 1 KflG: Braucht ein vorübergehend außer Verkehr gesetztes Fahrzeug vor der Inbetriebnahme eine Zwischenüberprüfung? -/
+/-- § 40 Abs 3 Satz 1 KflG: Braucht ein vorübergehend außer Verkehr gesetztes Fahrzeug vor der Inbetriebnahme eine Zwischenüberprüfung? `false` heißt nur: nicht nach Abs 3; die Zwischenüberprüfung nach § 40 Abs 1 bleibt. -/
 def pruefungVorInbetriebnahme (letzte inbetriebnahme : Datum) : Option Bool :=
   if !(Datum.le fassung40 inbetriebnahme) then none
   else some (Datum.lt (letzte.plusMonate 3) inbetriebnahme)
@@ -212,20 +212,22 @@ example : anzuzeigen (.stoerung 1440 .nein) = .nein ∧ anzuzeigen (.stoerung 14
 
 /-- § 32b Abs 1 und 2 KflG: Kann die Beschwerde am Tag `tag` eingebracht werden? `verstossGegenVO181`: die Beschwerde wird wegen eines behaupteten Verstoßes gegen ein Ge- oder Verbot der VO (EU)
 Nr. 181/2011 geführt (Abs 1); `befasst`: der Fahrgast hat den Berechtigungsinhaber befasst; `einigungGescheitert`: es ist zu keiner Einigung gekommen;
-`eingang`: Tag des Eingangs der Beschwerde; `beantwortet`: es liegt eine endgültige Beantwortung vor. Nach Ablauf der drei Monate ohne Antwort ist sie zulässig. -/
-def beschwerdeZulaessig (verstossGegenVO181 : Wertung) (befasst einigungGescheitert beantwortet : Bool) (eingang tag : Datum) : Option Wertung :=
+`eingang`: Tag des Eingangs der Beschwerde beim Unternehmen; `antwortAm`: Tag der endgültigen Beantwortung (`none`: keine). Nach Ablauf der drei Monate ohne Antwort in der Frist ist sie zulässig; eine spätere Antwort ändert daran nichts, eine Antwort zwischen rechnerischem und verschobenem Ende ist offen. -/
+def beschwerdeZulaessig (verstossGegenVO181 : Wertung) (befasst einigungGescheitert : Bool) (antwortAm : Option Datum) (eingang tag : Datum) : Option Wertung :=
   if !(Datum.le ⟨2015, 5, 28⟩ eingang) || Datum.lt tag ⟨2000, 1, 1⟩ then none else
   let t := Datum.toTag (eingang.plusMonate 3)
   let ende := Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet
-  some (Wertung.und verstossGegenVO181 (Wertung.und (Wertung.ofBool befasst) (Wertung.oder (Wertung.ofBool einigungGescheitert) (Wertung.und (Wertung.ofBool (!beantwortet)) (ende.rechtzeitig (Datum.toTag tag)).nicht))))
+  some (Wertung.und verstossGegenVO181 (Wertung.und (Wertung.ofBool befasst) (Wertung.oder (Wertung.ofBool einigungGescheitert) (Wertung.und (match antwortAm with | none => Wertung.ja | some a => (ende.rechtzeitig (Datum.toTag a)).nicht) (ende.rechtzeitig (Datum.toTag tag)).nicht))))
 
 /-- Eingang am 10. März 2026: Am 10. Juni ist die Frist noch offen, am 11. Juni darf man sich beschweren. Ohne Befassung des Unternehmens oder ohne behaupteten Verstoß gegen die Verordnung nie. Vor der Fassung `none`. -/
 theorem beschwerde_grenzen :
-    beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .nein ∧ beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja ∧
-    beschwerdeZulaessig .ja true true true ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ = some .ja ∧ beschwerdeZulaessig .ja true false true ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
-    beschwerdeZulaessig .ja false true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
-    beschwerdeZulaessig .nein true true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧ beschwerdeZulaessig .offen true true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .offen ∧
-    beschwerdeZulaessig .ja true true false ⟨2015, 5, 27⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
+    beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .nein ∧ beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja ∧
+    beschwerdeZulaessig .ja true true (some ⟨2026, 3, 15⟩) ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ = some .ja ∧
+    beschwerdeZulaessig .ja true false (some ⟨2026, 6, 10⟩) ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    beschwerdeZulaessig .ja true false (some ⟨2026, 7, 10⟩) ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .ja ∧
+    beschwerdeZulaessig .ja false true none ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    beschwerdeZulaessig .nein true true none ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧ beschwerdeZulaessig .offen true true none ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .offen ∧
+    beschwerdeZulaessig .ja true true none ⟨2015, 5, 27⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
 
 /-! ## Strafrahmen und Haftung (§ 47 Abs 2, 4 und 8) -/
 

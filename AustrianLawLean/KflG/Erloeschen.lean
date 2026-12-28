@@ -33,14 +33,15 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 * VwGH 18. 2. 2015, 2012/03/0128 (ECLI:AT:VWGH:2015:2012030128.X01): »§ 29 Abs 1 KflG 1999 sieht zwar vor, dass im Fall der Wiedererteilung der bisherige Konzessionsinhaber in Konkurrenz mit einem anderen Konzessionswerber bei sonst gleichem Angebot vor allem zu berücksichtigen ist.« Das Anhörungsrecht des § 5 gilt
   trotzdem auch im Verfahren über die Wiedererteilung (Verfahren: Modul `AustrianLawLean.KflG.Konzession`).
 * VwGH 8. 9. 2011, 2011/03/0102 (ECLI:AT:VWGH:2011:2011030102.X07), zur damaligen Rechtslage: Will der Inhaber die Linie eigenwirtschaftlich führen, wird die Konzession nur im Verfahren nach § 5 (in Verbindung mit § 29) neu erteilt, unabhängig vom Ausgang eines Vergabeverfahrens.
-* Für §§ 24, 27 und 28 fand die Normsuche (`KflG 1999 §24`, `§27`, `§28`; VwGH, 28. 12. 2026) keinen Rechtssatz. Treffer der Wortsuche zu § 28 in Entscheidungstexten sind nicht gelesen.
+* Für §§ 24, 27 und 28 fand die Normsuche (`KflG 1999 §24`, `§27`, `§28`; VwGH, 28. 12. 2026) keinen Rechtssatz. Die Normsuche erfasst nicht jede Entscheidung; Treffer der Wortsuche zu § 28 in Entscheidungstexten sind nicht gelesen.
 
 ## Annahmen (Lesart)
 
 * **Beginn der sechs Monate (§ 28 Abs 1):** Der Text nennt keinen Tag. Eingabe ist der Tag, an dem das Fortbetriebsrecht beginnt (bei der Verlassenschaft der Todestag, §§ 41 bis 43 GewO 1994, nicht modelliert).
 * **Wochenende am Fristende:** An das Ende knüpft eine Handlung (Bestellung des Verkehrsleiters), ob Art 5 EuFrÜb oder § 903 ABGB das Ende verschiebt, sagt der Text nicht: Das Ende liegt zwischen dem rechnerischen und dem verschobenen
   Tag (`Ende.offen`), dazwischen ist das Ergebnis `offen`.
-* **Verlängerung:** Sie läuft vom rechnerischen Ende der sechs Monate (Beginn 31. August: sechs Monate bis 28. Februar, drei weitere bis 28. Mai).
+* **Verlängerung:** Ob sie vom Ende der sechs Monate läuft (Beginn 31. August: bis 28. Mai) oder mit diesen zusammen eine Frist von neun Monaten ist
+  (bis 31. Mai), sagt der Text nicht; dazwischen `offen`.
 * **Geschäftsunfähigkeit (§ 28 Abs 2):** Die Behörde „kann“ die Frist „um drei Monate“ verlängern; eine kürzere Verlängerung nennt der Satz nicht (`none`). Die Eingabe `sachwalter` setzt voraus, dass der Inhaber die Funktion des
   Verkehrsleiters innehatte.
 * **§ 29:** „vor allem zu berücksichtigen“ ist ein Vorrang bei sonst gleichem Angebot, keine Pflicht zur Erteilung; treffen Abs 1 und Abs 2 auf verschiedene Werber zu, ordnet der Text keine Reihenfolge an (`.offen`).
@@ -54,6 +55,7 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 ## Nicht modelliert
 
 * Die §§ 41 bis 43 GewO 1994 (wer das Fortbetriebsrecht hat), das Ermessen bei der Verlängerung, § 26 (Amtshilfe).
+* § 29 Abs 2 Satz 2.
 * § 25 (Widerruf): Modul `AustrianLawLean.KflG.Konzession`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -144,8 +146,9 @@ Das Ende liegt zwischen dem rechnerischen und dem nach Art 5 EuFrÜb verschobene
 def weiterfuehrungOhneVerkehrsleiter (wer : Weiterfuehrung) (beginn tag : Datum) (verlaengerungMonate : Nat) : Option Wertung :=
   if !(Datum.le fassungAb beginn) || Datum.lt tag ⟨2000, 1, 1⟩ || !verlaengerungZulaessig wer verlaengerungMonate then none
   else
-    let t := Datum.toTag ((beginn.plusMonate 6).plusMonate verlaengerungMonate)
-    some ((Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet).rechtzeitig (Datum.toTag tag))
+    let t1 := Datum.toTag ((beginn.plusMonate 6).plusMonate verlaengerungMonate)
+    let t2 := Datum.toTag (beginn.plusMonate (6 + verlaengerungMonate))
+    some ((Ende.aus (min t1 t2) (Regel.zivilrecht.ende argKalender (max t1 t2)).spaet).rechtzeitig (Datum.toTag tag))
 
 /-- Beginn 10. März 2026 (Dienstag): Am 10. September 2026 (Donnerstag) noch zulässig, am 11. nicht mehr; mit drei Monaten Verlängerung bis 10. Dezember 2026. Mehr als drei Monate gibt es nicht, beim Sachwalter auch nicht einen. -/
 theorem fortbetrieb_grenzen :
@@ -155,9 +158,11 @@ theorem fortbetrieb_grenzen :
     weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2015, 5, 27⟩ ⟨2015, 6, 1⟩ 0 = none := by
   decide +kernel
 
-/-- Monatsende: Nach Beginn am 31. August 2026 enden die sechs Monate am 28. Februar 2027 und die Verlängerung am 28. Mai 2027 (Freitag), nicht am 31. Mai. -/
+/-- Monatsende: Nach Beginn am 31. August 2026 reicht die Frist sicher bis 28. Mai 2027 (sechs Monate, dann drei). Ob sie als neun Monate bis
+    31. Mai 2027 läuft, ordnet der Text nicht an: dazwischen `offen`, danach `nein`. -/
 theorem fortbetrieb_monatsende :
-    weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2026, 8, 31⟩ ⟨2027, 5, 28⟩ 3 = some .ja ∧ weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2026, 8, 31⟩ ⟨2027, 5, 31⟩ 3 = some .nein := by
+    weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2026, 8, 31⟩ ⟨2027, 5, 28⟩ 3 = some .ja ∧ weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2026, 8, 31⟩ ⟨2027, 5, 31⟩ 3 = some .offen ∧
+    weiterfuehrungOhneVerkehrsleiter .fortbetrieb ⟨2026, 8, 31⟩ ⟨2027, 6, 1⟩ 3 = some .nein := by
   decide +kernel
 
 /-- Endet die Frist an einem Sonntag (Beginn 14. März 2025, Ende 14. September 2025), ist der folgende Montag offen. -/

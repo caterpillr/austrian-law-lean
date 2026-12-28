@@ -1,6 +1,8 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Kraftfahrlinien: Zulassung zum Beruf, Zuverlässigkeit, Verkehrsleiter, Befreiung (§§ 8, 9, 10a, 12 KflG)
 
@@ -47,18 +49,20 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 
 ## Nicht modelliert
 
+* § 10a Abs 2.
 * § 8a (Gemeinschaftslizenz: Muster und Seriennummern), § 10 (Prüfung zur fachlichen Eignung), § 11 (finanzielle Leistungsfähigkeit nach Art 7 VO (EG) Nr. 1071/2009; hier Eingabe), § 9 Abs 3 (Meldestellen).
 * Die Berufszulassung nach der VO (EG) Nr. 1071/2009 selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 10a und 12 KflG (Zulassung zum Beruf des Personenkraftverkehrsunternehmers, Zuverlässigkeit, Verkehrsleiter, Befreiung von der Staatsbürgerschaft) | `strafe_grenzen`, `verkehrsleiter_juristische_person`, `zulassung_braucht_alle_vier`
+-- Modultabelle: §§ 8, 9, 10a und 12 KflG (Zulassung zum Beruf des Personenkraftverkehrsunternehmers, Zuverlässigkeit, Verkehrsleiter, Befreiung von Staatsbürgerschaft und Inlandssitz) | `strafe_grenzen`, `verkehrsleiter_juristische_person`, `zulassung_braucht_alle_vier`
 
 namespace AustrianLawLean.KflG.Berufszugang
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
 
 /-- § 8 in der Fassung BGBl. I Nr. 32/2013 gilt ab dem 14. Februar 2013. -/
 def fassungAb : Datum := ⟨2013, 2, 14⟩
@@ -81,10 +85,13 @@ def liegenVor (stichtag : Datum) (v : Voraussetzungen) : Option Wertung :=
 def zuEntziehen (stichtag : Datum) (v : Voraussetzungen) (fristenFruchtlosAbgelaufen : Bool) : Option Wertung :=
   (liegenVor stichtag v).map fun w => Wertung.und w.nicht (Wertung.ofBool fristenFruchtlosAbgelaufen)
 
-/-- § 8 Abs 2 KflG: Ist am Tag `tag` die nächste Überprüfung schon überfällig? Eine Überprüfung im Rahmen der Gemeinschaftslizenz zählt. -/
-def ueberpruefungUeberfaellig (letzteUeberpruefung tag : Datum) : Option Bool :=
+/-- § 8 Abs 2 KflG: Ist am Tag `tag` die nächste Überprüfung schon überfällig? Eine Überprüfung im Rahmen der Gemeinschaftslizenz zählt. Endet
+    die Fünfjahresfrist an einem freien Tag, ist die Verschiebung offen. -/
+def ueberpruefungUeberfaellig (letzteUeberpruefung tag : Datum) : Option Wertung :=
   if !(Datum.le fassungAb tag) then none
-  else some (Datum.lt (letzteUeberpruefung.plusJahre 5) tag)
+  else
+    let t := Datum.toTag (letzteUeberpruefung.plusJahre 5)
+    some ((Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet).rechtzeitig (Datum.toTag tag)).nicht
 
 /-- Ohne eine der vier Voraussetzungen gibt es kein „ja“. -/
 theorem zulassung_braucht_alle_vier (t : Datum) (v : Voraussetzungen) (h : liegenVor t v = some .ja) :
@@ -104,7 +111,8 @@ example : liegenVor ⟨2026, 3, 1⟩ musterVoraussetzungen = some .ja ∧ liegen
 example : zuEntziehen ⟨2026, 3, 1⟩ { musterVoraussetzungen with finanzielleLeistungsfaehigkeit := .nein } true = some .ja ∧
     zuEntziehen ⟨2026, 3, 1⟩ { musterVoraussetzungen with finanzielleLeistungsfaehigkeit := .nein } false = some .nein ∧
     zuEntziehen ⟨2026, 3, 1⟩ musterVoraussetzungen true = some .nein := by decide
-example : ueberpruefungUeberfaellig ⟨2021, 3, 10⟩ ⟨2026, 3, 10⟩ = some false ∧ ueberpruefungUeberfaellig ⟨2021, 3, 10⟩ ⟨2026, 3, 11⟩ = some true := by decide
+example : ueberpruefungUeberfaellig ⟨2021, 3, 10⟩ ⟨2026, 3, 10⟩ = some .nein ∧ ueberpruefungUeberfaellig ⟨2021, 3, 10⟩ ⟨2026, 3, 11⟩ = some .ja ∧
+    ueberpruefungUeberfaellig ⟨2021, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen := by decide +kernel
 
 /-! ## Zuverlässigkeit (§ 9 Abs 2) -/
 
@@ -182,13 +190,13 @@ inductive Befreiung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 12 Satz 1 KflG: Befreiung vom Erfordernis der Staatsbürgerschaft. -/
+/-- § 12 Satz 1 KflG: Befreiung von den Erfordernissen des § 7 Abs 1 Z 2 erster Satz (österreichische Staatsbürgerschaft und Sitz im Inland). -/
 def befreiung : Wertung → Befreiung
   | .ja => .imErmessen
   | .nein => .nichtZulaessig
   | .offen => .offen
 
-/-- § 12 Satz 2 KflG: Ist eine Person, die nicht Staatsangehörige einer EWR-Vertragspartei ist, Inländern gleichgestellt? Nur gegen Nachweis der formellen Reziprozität; `none` für EWR-Staatsangehörige (nicht Gegenstand des Satzes). -/
+/-- § 12 Satz 2 KflG: Ist eine Person, die nicht Staatsangehörige einer EWR-Vertragspartei ist, Inländern gleichgestellt? Nur gegen Nachweis der formellen Reziprozität; `none` für EWR-Staatsangehörige (nicht Gegenstand des Satzes). `false` heißt nur: nicht nach § 12. -/
 def gleichgestellt (ewrStaatsangehoerig reziprozitaetNachgewiesen : Bool) : Option Bool :=
   if ewrStaatsangehoerig then none else some reziprozitaetNachgewiesen
 

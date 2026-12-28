@@ -95,7 +95,8 @@ Abgefragt mit `ris.py judikatur … --gericht Vwgh` (Rechtssätze): „FamLAG 19
 * § 2 Abs 10 Satz 3 nimmt „Personen, deren Kind“ erheblich behindert ist aus; ob das die erheblich behinderte Person mit
   Eigenanspruch selbst erfasst, sagt der Wortlaut nicht: `offen`.
 * Die Angabe `erheblichBehindert` ist die Feststellung nach § 8 Abs 5 und 6 (`FLAG.Ausschluss`, `FLAG.ErhoehteBeihilfe`).
-* § 5 Abs 3 („für Kinder, die sich ständig im Ausland aufhalten“) gilt neben dem Wohnsitz nach § 6 Abs 1 lit a.
+* § 5 Abs 3 („für Kinder, die sich ständig im Ausland aufhalten“) gilt neben dem Wohnsitz nach § 6 Abs 1 lit a. Nach § 53 Abs 1
+  steht der Aufenthalt in einem EWR-Staat dem in Österreich gleich; für die Schweiz bleibt das Ergebnis `offen`.
 * Alle Angaben meinen den abgefragten Monat: Die Beihilfe läuft bis zum Ende des Monats, in dem eine Voraussetzung wegfällt
   oder ein Ausschließungsgrund hinzukommt (§ 10 Abs 2), ein neuer Ausschluss ist also erst ab dem Folgemonat anzugeben.
 * „Vollendung“ eines Lebensjahres und die Monate: wie in `FLAG.Verlaengerung`.
@@ -125,7 +126,7 @@ Abs 2. Die Verlängerung wird nicht gerechnet, nur als `offen` geführt, wo das 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 6 Abs 2, 3 und 5 FLAG 1967: volljährige Vollwaisen und Kinder ohne überwiegenden Unterhalt der Eltern | `litD_haushalt_statt_unterhalt`, `strafvollzug_vollwaise_nie_ja`, `ab25_nur_litD`
+-- Modultabelle: § 6 Abs 2, 3 und 5 FLAG 1967: volljährige Vollwaisen und Kinder ohne überwiegenden Unterhalt der Eltern | `strafvollzug_vollwaise_nie_ja`, `ab25_nur_litD`
 
 namespace AustrianLawLean.FLAG.WaisenVolljaehrig
 
@@ -154,8 +155,8 @@ structure Behinderungsfall where
 structure Person where
   /-- Erheblich behindert (§ 8 Abs 5), für lit b und g und für § 2 Abs 10 Satz 3. -/
   erheblichBehindert : Bool
-  /-- § 5 Abs 3. -/
-  staendigImAusland : Bool
+  /-- § 5 Abs 3 und § 53 Abs 1: wo sich die Person ständig aufhält. -/
+  aufenthalt : Ausland.Aufenthalt
 
 /-- Der Buchstabe des § 6 Abs 2 mit seinen Tatsachen. In `Dienstfall.litLBezogenVor24` ist hier die Beihilfe nach lit k gemeint
     (§ 6 Abs 2 lit f letzter Satz). -/
@@ -262,16 +263,18 @@ def unterhaltVorbehalt (w : AnspruchLage) : Grund → Wertung
   | .erwerbsunfaehig _ => .ja
   | _ => if vollwaise w.vater w.mutter && (w.unterhaltGanzOeffentlich || w.strafvollzug) then .offen else .ja
 
-/-- § 6 Abs 1 lit a bis c, § 2 Abs 8 und § 5 Abs 3: Inland, kein Unterhalt vom Ehegatten, keine andere Person, Lebensmittelpunkt, dazu die
-    Staatsangehörigkeit (§ 3).
+def aufenthaltErgebnis : Ausland.Aufenthalt → Wertung
+  | .inland | .ewrStaat => .ja
+  | .schweiz => .offen
+  | .drittstaat => .nein
 
-    @key 10008220/p6/abs1/lita
-    @key 10008220/p6/abs1/litb
-    @key 10008220/p6/abs1/litc
-    @key 10008220/p5/abs3 -/
-def abs1 (w : AnspruchLage) (p : Person) : Bool :=
-  w.wohnsitzOderAufenthaltInland && w.staatsangehoerigkeitErfuellt && !w.unterhaltVomEhegattenZuLeisten &&
-  !w.andererPersonZuGewaehren && w.lebensmittelpunktInland && !p.staendigImAusland
+/-- Die gemeinsamen Voraussetzungen des Abs 1 mit § 5 Abs 3; der EWR-Aufenthalt steht dem Inland gleich (§ 53 Abs 1 Satz 2), für
+    die Schweiz bleibt es offen.
+
+    @key 10008220/p53/abs1/satz2 -/
+def abs1 (w : AnspruchLage) (p : Person) : Wertung :=
+  (Wertung.ofBool (w.wohnsitzOderAufenthaltInland && w.staatsangehoerigkeitErfuellt && !w.unterhaltVomEhegattenZuLeisten &&
+  !w.andererPersonZuGewaehren && w.lebensmittelpunktInland)).und (aufenthaltErgebnis p.aufenthalt)
 
 /-- § 2 Abs 10 Satz 2 und 3: Grundversorgung schließt aus; bei erheblicher Behinderung offen. -/
 def grundversorgungErgebnis (w : AnspruchLage) (erheblichBehindert : Bool) : Wertung :=
@@ -294,7 +297,7 @@ def anspruch (l : Lage) (w : AnspruchLage) (p : Person) (g : Grund) : Option Wer
       (w.grundversorgung && l.stichtag.lt Waisen.abGrundversorgung) then none
   else (buchstabe l w p g).map fun b =>
     auslandErgebnis w.auslandsbeihilfeAnspruch
-      ((((b.und (wieVollwaise w g)).und (unterhaltVorbehalt w g)).und (Wertung.ofBool (abs1 w p))).und
+      ((((b.und (wieVollwaise w g)).und (unterhaltVorbehalt w g)).und (abs1 w p)).und
         (grundversorgungErgebnis w (p.erheblichBehindert || g.istLitD)))
 
 /-! ## Einkommen (Abs 3) -/
@@ -317,7 +320,7 @@ def jahresbeihilfeNachEinkommenCent (jahr beihilfeCent : Nat) (e : Ausschluss.Ja
 private theorem und_nein (a : Wertung) : a.und .nein = .nein := by cases a <;> rfl
 private theorem nein_und (a : Wertung) : Wertung.nein.und a = .nein := by cases a <;> rfl
 
-/-- **Satz (Eigener Haushalt statt Unterhaltsbedingung):** Führt die Person sicher einen eigenständigen Haushalt, ist das
+/-- **Satz (Eigener Haushalt statt Unterhaltsbedingung, ausgewiesen: entfaltet die Definition):** Führt die Person sicher einen eigenständigen Haushalt, ist das
     Ergebnis der lit d dasselbe, ob die öffentliche Hand den Unterhalt ganz trägt oder nicht; für jeden Monat und jede
     Behinderung.
 
@@ -348,11 +351,11 @@ theorem strafvollzug_vollwaise_nie_ja (l : Lage) (w : AnspruchLage) (p : Person)
   have hu : unterhaltVorbehalt w g = .offen := by
     cases g <;> simp_all [unterhaltVorbehalt, Grund.istLitD]
   have key : ∀ b : Wertung, auslandErgebnis w.auslandsbeihilfeAnspruch
-      ((((b.und (wieVollwaise w g)).und (unterhaltVorbehalt w g)).und (Wertung.ofBool (abs1 w p))).und
+      ((((b.und (wieVollwaise w g)).und (unterhaltVorbehalt w g)).und (abs1 w p)).und
         (grundversorgungErgebnis w (p.erheblichBehindert || g.istLitD))) ≠ .ja := by
     intro b
     have h := und_ne_ja _ (grundversorgungErgebnis w (p.erheblichBehindert || g.istLitD))
-      (und_ne_ja _ (Wertung.ofBool (abs1 w p)) (hu ▸ und_offen_ne_ja (b.und (wieVollwaise w g))))
+      (und_ne_ja _ (abs1 w p) (hu ▸ und_offen_ne_ja (b.und (wieVollwaise w g))))
     unfold auslandErgebnis
     split
     · exact h
@@ -413,11 +416,11 @@ def musterLage : Lage := ⟨.amGeburtstag, ⟨2005, 3, 15⟩, ⟨2026, 12, 1⟩,
 def musterWaise : AnspruchLage :=
   ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, true, none, true, false⟩
 
-/-- Muster: nicht erheblich behindert, nicht ständig im Ausland. -/
-def musterPerson : Person := ⟨false, false⟩
+/-- Muster: nicht erheblich behindert, ständig im Inland. -/
+def musterPerson : Person := ⟨false, .inland⟩
 
 /-- Muster: erheblich behindert. -/
-def musterBehindert : Person := ⟨true, false⟩
+def musterBehindert : Person := ⟨true, .inland⟩
 
 /-- Muster: Studium im zweiten Jahr mit Nachweis. -/
 def musterStudium : Ausbildungsfall := ⟨.ja, true, .ja, false, true⟩
@@ -439,7 +442,7 @@ example :
 
 /-- Die gemeinsamen Voraussetzungen: andere Person bekommt die Beihilfe, Ehegattenunterhalt, kein Inland: `nein`. Ein
     Kind, dessen Eltern nicht überwiegend zahlen, steht wie die Waise; zahlen sie überwiegend, nicht. Vollwaise im
-    Strafvollzug `offen`; ständiger Auslandsaufenthalt `nein`; Grundversorgung bei erheblicher Behinderung `offen`. Ausländische Beihilfe:
+    Strafvollzug `offen`; ständiger Aufenthalt im Drittstaat `nein`, im EWR wie im Inland, in der Schweiz `offen`; Grundversorgung bei erheblicher Behinderung `offen`. Ausländische Beihilfe:
     Drittstaat `nein`, Schweiz `offen`. Voll öffentlich erhalten: bei der Vollwaise `offen`, sonst `nein`. -/
 example :
     let g : Grund := .ausbildung musterStudium
@@ -451,7 +454,9 @@ example :
     anspruch musterLage { k with elternLeistenUeberwiegend := true } musterPerson g = some .nein ∧
     anspruch musterLage { k with strafvollzug := true } musterPerson g = some .nein ∧
     anspruch musterLage { musterWaise with strafvollzug := true } musterPerson g = some .offen ∧
-    anspruch musterLage musterWaise ⟨false, true⟩ g = some .nein ∧
+    anspruch musterLage musterWaise ⟨false, .drittstaat⟩ g = some .nein ∧
+    anspruch musterLage musterWaise ⟨false, .ewrStaat⟩ g = some .ja ∧
+    anspruch musterLage musterWaise ⟨false, .schweiz⟩ g = some .offen ∧
     anspruch musterLage { musterWaise with grundversorgung := true } musterBehindert g = some .offen ∧
     anspruch musterLage { musterWaise with auslandsbeihilfeAnspruch := some .drittstaat } musterPerson g = some .nein ∧
     anspruch musterLage { musterWaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } musterPerson g = some .offen ∧

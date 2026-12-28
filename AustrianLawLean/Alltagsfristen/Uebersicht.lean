@@ -1212,9 +1212,9 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
   | .bgldRettungEntschaedigung => .offen
-  | .schulwiderspruch => .ohneHeiligabend
+  | .schulwiderspruch | .schugbkvWiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .schugbkvWiderspruch | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkWohnbelege | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkWohnbelege | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -2203,13 +2203,13 @@ theorem dauer_passt_schulbeschwerde :
   decide +kernel
 
 /-- Widerspruch an einer Schule für Berufstätige (§ 62 Abs 1 und 2 SchUG-BKV): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner
-    2027; fällt der fünfte Tag auf Samstag, 16. Jänner, ist der letzte Tag offen zwischen diesem und dem Montag. -/
+    2027; fällt der fünfte Tag auf Samstag, 16. Jänner, ist es derselbe Montag. Der 24. Dezember bleibt der letzte Tag. -/
 theorem dauer_passt_schugbkvWiderspruch :
     SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2027, 1, 13⟩ =
       .am ((dauer .schugbkvWiderspruch).ab ⟨2027, 1, 13⟩).toTag ∧
-    SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2027, 1, 11⟩ =
-      .offen (tagNr 2027 1 16) (tagNr 2027 1 18) ∧
-    frei .schugbkvWiderspruch = .offen := by decide +kernel
+    SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
+    some (SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 12, 19⟩) =
+      (frei .schugbkvWiderspruch).nachHeiligabend.map .am := by decide +kernel
 
 /-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
 theorem frei_passt_grundverkehr :

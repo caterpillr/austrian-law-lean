@@ -32,14 +32,15 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Widerspruch‘ (VwGH, 1 Tref
 
 ## Befunde
 
-* **Fünf Tage, die am Sonntag enden (`widerspruch_sonntag`):** Bei Zustellung am 1. Juli 2025 ist der 6. Juli ein Sonntag. Am
-  Montag, dem 7. Juli, gibt das Modell `offen`: § 61 Abs 1 schließt für Entscheidungen der Schulorgane das AVG aus, und ob das
-  Ende sich verschiebt, sagt der Text nicht.
+* **Fünf Tage, die am Sonntag enden (`widerspruch_sonntag`):** Bei Zustellung am 1. Juli 2025 ist der 6. Juli ein Sonntag; der
+  Widerspruch am Montag, dem 7. Juli, ist nach Art 5 EuFrÜb rechtzeitig, am 8. Juli verspätet.
 * **Die E-Mail wahrt die Frist nie (`email_nie`):** an keinem Tag.
 
-**Annahmen (Lesarten):** (1) Der Tag der Verkündung oder Zustellung wird nicht mitgezählt. (2) Die Verschiebung eines Endes auf
-einem freien Tag ist offen: bis zum rechnerischen Tag `ja`, nach dem nächsten Werktag (Regel und Kalender sind Eingaben) `nein`.
-(3) Bei den Entscheidungsfristen des § 63 ist die Verschiebung eines Endes auf einem freien Tag ebenso offen.
+**Annahmen (Lesarten):** (1) Der Tag der Verkündung oder Zustellung wird nicht mitgezählt. (2) Das Ende der Widerspruchsfrist (und damit der
+Frist für das Verlangen nach § 61 Abs 3) rückt nach Art 5 EuFrÜb vom freien Tag auf den nächsten Werktag (Regel und Kalender sind
+Eingaben).
+(3) Bei den Entscheidungsfristen des § 63 lässt das Modell die Verschiebung eines Endes auf einem freien Tag offen (für die
+Schulbehörde und das Verwaltungsgericht käme § 33 Abs 2 AVG in Betracht; nicht entschieden).
 (4) Ein Widerspruch an die falsche Stelle: innerhalb der Frist `offen` (der Text nennt nur die richtige).
 
 ## Geltungsbeginn
@@ -49,7 +50,7 @@ Z 3 nur § 62 Abs 3; der daran hängende Kolloquiumsfall der Behördenfrist gibt
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10010057/p61/abs1: Ausschluss des AVG für Entscheidungen der Schulorgane; Grund der offenen Fristverschiebung.
+* @nicht-modelliert 10010057/p61/abs1: Ausschluss des AVG für Entscheidungen der Schulorgane.
 * @nicht-modelliert 10010057/p61/abs2: Ermittlungsverfahren.
 * @nicht-modelliert 10010057/p61/abs3/satz1: Mündlich oder schriftlich, beides zulässig.
 * Zustellung elektronisch (§ 61a).
@@ -78,11 +79,12 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- @key 10010057/p62/abs1/satz2, 10010057/p62/abs2
-    Das Ende der Widerspruchsfrist: fünf Tage nach Verkündung oder Zustellung (`beginn`); fällt das rechnerische Ende nach der
-    Regel `r` auf einen freien Tag, ist der letzte Tag offen zwischen diesem und dem nächsten Werktag. -/
+    Das Ende der Widerspruchsfrist: fünf Tage nach Verkündung oder Zustellung (`beginn`); fällt das rechnerische Ende auf einen
+    freien Tag, rückt es nach der Regel `r` (für die gesetzliche Frist Art 5 EuFrÜb, das nach Art 1 auch im Verwaltungsrecht gilt,
+    wie `SchUG.Widerspruch.fristende`). Wird nach mündlicher Verkündung eine Ausfertigung verlangt (§ 61 Abs 3), beginnt die Frist
+    mit deren Zustellung (§ 62 Abs 2); `beginn` ist dann dieser Tag. -/
 def widerspruchsEnde (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
-  let t := Datum.toTag beginn + 5
-  Ende.aus t (r.verschiebe k true t)
+  r.ende k (Datum.toTag beginn + 5)
 
 /-- @key 10010057/p62/abs1
     Wahrt der Widerspruch die Frist und Form? Schriftlich, nicht per E-Mail, innerhalb der Frist, bei der Schule bzw. bei
@@ -98,16 +100,16 @@ def widerspruchGewahrt (r : Regel) (k : Fristkalender) (beginn eingebracht : Dat
 theorem email_nie (r : Regel) (k : Fristkalender) (b e : Datum) (s : Bool) : widerspruchGewahrt r k b e .email s = .nein := by
   simp [widerspruchGewahrt]
 
-/-- Zustellung Dienstag, 1. Juli 2025: Am 6. (Sonntag) rechtzeitig, am 7. offen, am 8. verspätet (Kalender ohne Feiertage). -/
+/-- Zustellung Dienstag, 1. Juli 2025: Am 6. (Sonntag) und 7. rechtzeitig, am 8. verspätet (Kalender ohne Feiertage). -/
 theorem widerspruch_sonntag :
     widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 6⟩ .schriftlich true = .ja ∧
-      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .offen ∧
+      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .ja ∧
       widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 8⟩ .schriftlich true = .nein := by
   decide +kernel
 
 /-- Endet die Frist an einem Werktag, steht das Ende fest; bei der falschen Stelle bleibt es offen. -/
 example : widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 12⟩ .schriftlich true = .ja ∧
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 13⟩ .schriftlich true = .offen ∧
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 13⟩ .schriftlich true = .ja ∧
     widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 8⟩ .schriftlich true = .ja ∧
     widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 9⟩ .schriftlich true = .nein ∧
     widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 8⟩ .schriftlich false = .offen := by
@@ -158,7 +160,7 @@ def zustaendigkeitUebergang (fristAbgelaufen schriftlicherAntrag : Bool) (nurVer
 
 /-- @key 10010057/p63/abs3, 10010057/p63/abs4
     Ende der Entscheidungsfrist der Schulbehörde: drei Monate nach Einbringung; in den Fällen des § 62 Abs 3 drei Wochen nach
-    Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. -/
+    Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. § 61 Abs 1 schließt das AVG nur für die Schulorgane aus; ob das Ende hier nach § 33 Abs 2 AVG rückt, ist nicht entschieden (`offen`). -/
 def behoerdenfristEnde (r : Regel) (k : Fristkalender) (kolloquiumsfall : Bool) (eingang : Datum) : Ende :=
   let t := Datum.toTag (if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3)
   Ende.aus t (r.verschiebe k true t)

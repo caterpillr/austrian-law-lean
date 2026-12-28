@@ -43,12 +43,12 @@ theorem frage_verkauf : Erloeschen.uebertragungAm ⟨2026, 3, 1⟩ .verkauf .ja 
 /-- **Frage:** Ich habe mich wegen einer Busfahrt beim Unternehmen beschwert und mein Fahrgastrecht aus der EU-Busverordnung 181/2011 sei verletzt worden, und seit über drei Monaten nichts gehört. Kann ich zur Agentur für Passagier- und Fahrgastrechte gehen?
 **Antwort:** Ja, nach Ablauf von drei Monaten ab Eingang ohne endgültige Antwort. Dieser Weg steht nur bei behaupteten Verstößen gegen die VO (EU) Nr. 181/2011 offen (§ 32b Abs 1 und 2 KflG). -/
 theorem frage_beschwerde_ohne_antwort :
-    Pflichten.beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja := by decide +kernel
+    Pflichten.beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Darf ich mich schon zwei Wochen nach meiner Beschwerde an die Agentur wenden, wenn das Unternehmen noch nicht geantwortet hat?
 **Antwort:** Nein, die drei Monate laufen noch. Angenommen ist, dass die Einigung nicht schon gescheitert ist (§ 32b Abs 2 KflG). -/
 theorem frage_beschwerde_zu_frueh :
-    Pflichten.beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 3, 24⟩ = some .nein := by decide +kernel
+    Pflichten.beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 3, 24⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Eine Buslinie fällt 24 Stunden aus, sonst ist nichts Besonderes passiert. Muss das Unternehmen das der Aufsichtsbehörde anzeigen?
 **Antwort:** Nein, nach Z 2 erst bei Störungen von mehr als 24 Stunden; angenommen ist, dass das Vorkommnis auch nicht von besonderer Bedeutung nach Z 3 ist (§ 42 Abs 1 KflG). -/

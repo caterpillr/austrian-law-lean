@@ -41,7 +41,7 @@ Die §§ 33 bis 35 gelten in dieser Fassung seit 1. Jänner 2024 (BGBl. I Nr. 20
   Verhandlung, auch bei einer Verkehrsfläche der Gemeinde (`gemeinde_ohne_rechtliches_interesse`). Die geltende Fassung lädt die Gemeinde weiterhin nur zur Verhandlung.
 * VwGH 18. 11. 2003, 2002/03/0157 (ECLI:AT:VWGH:2003:2002030157.X02): Auflagen zur baulichen Ausgestaltung einer neu festgesetzten Haltestelle belasten nur den Berechtigungsinhaber.
 * VwGH 20. 12. 2017, Ra 2016/03/0116 (ECLI:AT:VWGH:2017:RA2016030116.L02): Rufbusverkehr nach § 38 Abs 1a braucht eine Änderung der Konzession und ist nicht auf den öffentlichen Nahverkehr beschränkt (Abs 1a ist nicht modelliert).
-* Für §§ 34 und 35 fand die Normsuche (`KflG 1999 §34`, `§35`; VwGH, 28. 12. 2026) keinen Rechtssatz. Treffer der Wortsuche zu § 34 in Entscheidungstexten sind nicht gelesen.
+* Für §§ 34 und 35 fand die Normsuche (`KflG 1999 §34`, `§35`; VwGH, 28. 12. 2026) keinen Rechtssatz. Die Normsuche erfasst nicht jede Entscheidung; Treffer der Wortsuche zu § 34 in Entscheidungstexten sind nicht gelesen.
 
 ## Annahmen (Lesart)
 
@@ -61,6 +61,7 @@ Die §§ 33 bis 35 gelten in dieser Fassung seit 1. Jänner 2024 (BGBl. I Nr. 20
 
 * Die Ladung zur Verhandlung (§ 33 Abs 1 Satz 2), die Genehmigung der Mitbenützung selbst (Ermessen), die Verhandlung dazu („sachlich gerechtfertigt und erforderlich“).
 * § 35 Abs 1 bis 3 (Übergangsfristen von zwei und zehn Jahren ab 1. Jänner 2000, abgelaufen) und die Meldungen nach § 35 Abs 1, 4 und 5.
+* Die einheitliche Bezeichnung zusammengefasster Haltestellen (§ 33 Abs 3).
 * Der Hinweis auf die Rufbusbedienung auf dem Zeichen (§ 38 Abs 1 Satz 3).
 * § 34 Abs 2 Satz 1 (zulässige Zusatzangaben als Aufzählung); ob ein Zeichen „gut sichtbar“ ist, ist Eingabe.
 
@@ -123,13 +124,13 @@ def neuFestsetzungNoetig (stichtag : Datum) (konzessionNach23Abs3 schonGenehmigt
 
 /-! ## Stellung der Gemeinde -/
 
-/-- § 33 Abs 1 Satz 2 KflG, VwGH 2002/03/0157: Hat die Gemeinde ein rechtliches Interesse am Vorgang? Entschieden ist nur die Festsetzung; sonst `none`. -/
+/-- Ausgewiesen (gibt den Rechtssatz wieder). § 33 Abs 1 Satz 2 KflG, VwGH 2002/03/0157: Hat die Gemeinde ein rechtliches Interesse am Vorgang? Entschieden ist nur die Festsetzung; sonst `none`. -/
 def rechtlichesInteresseDerGemeinde (v : Vorgang) : Option Bool :=
   match v with
   | .festsetzung => some false
   | _ => none
 
-/-- **Rechtsprechungssatz** (VwGH 2002/03/0157, ECLI:AT:VWGH:2003:2002030157.X01, zur früheren Fassung): Die Ladung gibt der Gemeinde kein rechtliches Interesse an der Festsetzung; für die Auflassung ist damit nichts gesagt. -/
+/-- **Rechtsprechungssatz, ausgewiesen** (entfaltet nur die Definition; VwGH 2002/03/0157, ECLI:AT:VWGH:2003:2002030157.X01, zur früheren Fassung): Die Ladung gibt der Gemeinde kein rechtliches Interesse an der Festsetzung; für die Auflassung ist damit nichts gesagt. -/
 theorem gemeinde_ohne_rechtliches_interesse :
     rechtlichesInteresseDerGemeinde .festsetzung = some false ∧ rechtlichesInteresseDerGemeinde .auflassung = none := by decide
 
@@ -220,8 +221,9 @@ theorem zeichen_grenzen :
 inductive Zeichenpflicht where
   /-- Zeichen entfernen. -/
   | entfernen
-  /-- Entfernen oder als ungültig kennzeichnen (vorübergehende Betriebseinstellung). -/
-  | entfernenOderKennzeichnen
+  /-- Als ungültig kennzeichnen (vorübergehende Betriebseinstellung). Lesart nach dem Satzbau; ob statt dessen auch das Entfernen genügt, sagt der
+      Text nicht. -/
+  | kennzeichnen
   /-- Übergang der Genehmigung nach § 33 Abs 1b: keine dieser Pflichten. -/
   | keineWegenUebergang
   /-- Keiner der genannten Anlässe. -/
@@ -234,7 +236,7 @@ def zeichenpflicht (stichtag : Datum) (berechtigungErloschen aufgelassen voruebe
   if !inFassung stichtag then none
   else if uebergangNach33Abs1b then some .keineWegenUebergang
   else if berechtigungErloschen || aufgelassen then some .entfernen
-  else if voruebergehendEingestellt then some .entfernenOderKennzeichnen
+  else if voruebergehendEingestellt then some .kennzeichnen
   else some .keinAnlass
 
 /-- Der Übergang der Genehmigung schließt die Abbaupflicht des bisherigen Unternehmers aus, auch wenn seine Berechtigung erloschen ist. -/
@@ -293,7 +295,7 @@ example : kostenanteil 10000 4 = some 2500 := by decide +kernel
 example : zusammenzufassen ⟨2026, 3, 1⟩ true .ja .nein = some .ja ∧ zusammenzufassen ⟨2026, 3, 1⟩ true .ja .ja = some .nein ∧
     zusammenzufassen ⟨2026, 3, 1⟩ true .offen .nein = some .offen ∧ zusammenzufassen ⟨2026, 3, 1⟩ false .ja .nein = some .nein := by decide
 example : ausgestaltungVorschreibbar ⟨2026, 3, 1⟩ .ja .ja true = some .nein ∧ ausgestaltungVorschreibbar ⟨2026, 3, 1⟩ .ja .ja false = some .ja := by decide
-example : zeichenpflicht ⟨2026, 3, 1⟩ true false false false = some .entfernen ∧ zeichenpflicht ⟨2026, 3, 1⟩ false false true false = some .entfernenOderKennzeichnen ∧
+example : zeichenpflicht ⟨2026, 3, 1⟩ true false false false = some .entfernen ∧ zeichenpflicht ⟨2026, 3, 1⟩ false false true false = some .kennzeichnen ∧
     zeichenpflicht ⟨2026, 3, 1⟩ false false false false = some .keinAnlass := by decide
 
 /-- § 38 Abs 2 KflG am Stichtag; die Fassung gilt seit 1. Jänner 2024. -/

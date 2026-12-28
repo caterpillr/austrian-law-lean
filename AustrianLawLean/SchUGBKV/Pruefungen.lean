@@ -55,7 +55,8 @@ beiden Tagen: bei 15 Tagen Abstand sicher, bei genau 14 Tagen (13 volle Tage daz
 (`NOR40282018`, nicht gelesen). Die Dreijahresregel des § 38 Abs 2 gilt in der Fassung der Novelle BGBl. I Nr. 105/2026 erst für
 abschließende Prüfungen ab dem Haupttermin 2027 (§ 69): `arbeitStandStichtag` gibt für frühere Haupttermine `none`. § 42 Abs 10
 steht so in der Fassung ab 3. Dezember 2026 und in der unmittelbar vorigen (`NOR40235389`, ab 25. August 2021).
-§ 38 Abs 6 ist für Haupttermine ab 2017 geführt (`gesamtStichtag`). § 35 Abs 4 (ebenso in `NOR40196897`) seit 16. September
+§ 38 Abs 6 ist für Haupttermine ab 2017 geführt (`gesamtStichtag`); ein nach § 69 Abs 9 durch Verordnung späterer Haupttermin und
+Wiederholungen nach altem Recht sind dabei nicht erfasst (ebenso `kompensationsnoteStichtag`). § 35 Abs 4 (ebenso in `NOR40196897`) seit 16. September
 2017 (`mindestabstandStichtag`); § 36 seit 1. November 2022 (`zulassungStichtag`).
 
 ## Nicht modelliert
@@ -268,8 +269,9 @@ def externistenAnBerufstaetigenformNichtAusgeschlossen (vergleichbareTagesform :
 
 /-- @key 10010057/p42/abs7, 10010057/p42/abs8
     § 42 Abs 7 und 8: Aufnahmsvoraussetzungen der Ausbildung; bei praktischer Unterweisung im Lehrplan zusätzlich der Nachweis
-    der Fertigkeiten. -/
-def externistenZulassung (aufnahmsvoraussetzungen praktisch fertigkeitenNachgewiesen : Bool) : Bool :=
+    der Fertigkeiten. Notwendige Voraussetzungen, keine Zulassung: Der Schlussteil des Abs 1, die Zulassungsprüfungen (Abs 5) und Abs 12
+    sind nicht geprüft. -/
+def externistenZulassungVoraussetzungen (aufnahmsvoraussetzungen praktisch fertigkeitenNachgewiesen : Bool) : Bool :=
   aufnahmsvoraussetzungen && (!praktisch || fertigkeitenNachgewiesen)
 
 /-- @key 10010057/p42/abs11
@@ -278,8 +280,8 @@ def externistenZulassung (aufnahmsvoraussetzungen praktisch fertigkeitenNachgewi
 def externistenBefreiung (antrag zeugnisNachweis : Bool) : Bool := antrag && zeugnisNachweis
 
 example : externistenAnBerufstaetigenformNichtAusgeschlossen true = false ∧ externistenAnBerufstaetigenformNichtAusgeschlossen false = true ∧
-    externistenZulassung true true false = false ∧ externistenZulassung true true true = true ∧
-    externistenZulassung true false false = true ∧ externistenZulassung false false true = false ∧
+    externistenZulassungVoraussetzungen true true false = false ∧ externistenZulassungVoraussetzungen true true true = true ∧
+    externistenZulassungVoraussetzungen true false false = true ∧ externistenZulassungVoraussetzungen false false true = false ∧
     externistenBefreiung true true = true ∧ externistenBefreiung false true = false ∧
     externistenBefreiung true false = false := by decide
 
@@ -293,16 +295,16 @@ def alteVorschriftenStichtag (r : Regel) (k : Fristkalender) (standardisiert : B
     Option Wertung :=
   if Datum.le ⟨2021, 12, 31⟩ wiederholung then alteVorschriften r k standardisiert erstesAntreten wiederholung else none
 
-def externistenZulassungStichtag (antrag : Datum) (voraussetzungen praktisch nachgewiesen : Bool) : Option Bool :=
-  abTag ⟨2021, 8, 25⟩ antrag (externistenZulassung voraussetzungen praktisch nachgewiesen)
+def externistenZulassungVoraussetzungenStichtag (antrag : Datum) (voraussetzungen praktisch nachgewiesen : Bool) : Option Bool :=
+  abTag ⟨2021, 8, 25⟩ antrag (externistenZulassungVoraussetzungen voraussetzungen praktisch nachgewiesen)
 
 example : vorgezogenStichtag ⟨2017, 9, 15⟩ true true true true = none ∧
     vorgezogenStichtag ⟨2017, 9, 16⟩ true true true true = some true ∧
     kompensationsnoteStichtag 2016 3 = none ∧ kompensationsnoteStichtag 2017 3 = some true ∧
     alteVorschriftenStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2018, 1, 1⟩ ⟨2021, 1, 1⟩ = none ∧
     alteVorschriftenStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2023, 1, 1⟩ ⟨2024, 1, 1⟩ = some .ja ∧
-    externistenZulassungStichtag ⟨2021, 8, 24⟩ true false false = none ∧
-    externistenZulassungStichtag ⟨2021, 8, 25⟩ true false false = some true := by decide +kernel
+    externistenZulassungVoraussetzungenStichtag ⟨2021, 8, 24⟩ true false false = none ∧
+    externistenZulassungVoraussetzungenStichtag ⟨2021, 8, 25⟩ true false false = some true := by decide +kernel
 
 /-! ## Termine (§§ 35 Abs 4, 38 Abs 2) -/
 
@@ -324,7 +326,7 @@ def arbeitNichtBeurteilt (r : Regel) (k : Fristkalender) (terminEnde erfolgt : D
   let t := Datum.toTag (Datum.plusJahre terminEnde 3)
   Wertung.nicht ((Ende.aus t (r.verschiebe k true t)).rechtzeitig (Datum.toTag erfolgt))
 
-/-- Wie `arbeitNichtBeurteilt`, nur für abschließende Prüfungen ab dem Haupttermin 2027 (`haupttermin`: Jahr). -/
+/-- Wie `arbeitNichtBeurteilt`, nur für abschließende Prüfungen ab dem Haupttermin 2027 (`haupttermin`: Jahr). Maßgeblich ist der Haupttermin des erstmaligen Antretens (§ 69 Abs 25). -/
 def arbeitStandStichtag (r : Regel) (k : Fristkalender) (haupttermin : Nat) (terminEnde erfolgt : Datum) : Option Wertung :=
   if 2027 ≤ haupttermin then some (arbeitNichtBeurteilt r k terminEnde erfolgt) else none
 

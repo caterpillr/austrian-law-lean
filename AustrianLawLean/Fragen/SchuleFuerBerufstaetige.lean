@@ -40,7 +40,7 @@ theorem frage_zehn_stunden : endeZ4 (some 4) 6 .nein false = .offen := by decide
     SchUG-BKV). -/
 theorem frage_auszeichnung : gesamt ⟨3, 2, 1, 0, 0, 0⟩ = some .gut := by decide
 
-/-- **Frage:** Sie sind einer Teilprüfung der abschließenden Prüfung ohne Rechtfertigung ferngeblieben und haben nie
+/-- **Frage:** Sie sind einer Teilprüfung der abschließenden Prüfung ohne Rechtfertigung und ohne zulässige Zurücknahme des Antrags ferngeblieben und haben nie
     wiederholt: Haben Sie noch drei Wiederholungen?
     **Antwort:** Nein, noch zwei (§ 36 Abs 2 und § 40 Abs 1 SchUG-BKV). -/
 theorem frage_fernbleiben : verbleibendeWiederholungen 0 1 = 2 := by decide
@@ -53,10 +53,10 @@ theorem frage_email :
 
 /-- **Frage:** Die Entscheidung wurde Ihnen am Dienstag, 1. Juli 2025, zugestellt. Reicht der schriftliche Widerspruch am
     Montag, 7. Juli?
-    **Antwort:** Offen. Der fünfte Tag ist ein Sonntag, und ob sich das Ende verschiebt, sagt das Gesetz nicht (§ 62 Abs 1 und 2
-    SchUG-BKV). Sicher ist der Freitag davor. -/
+    **Antwort:** Ja. Der fünfte Tag ist ein Sonntag, die Frist rückt nach Art 5 EuFrÜb auf den Montag (§ 62 Abs 1 und 2
+    SchUG-BKV). -/
 theorem frage_widerspruch_montag :
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .offen := by
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .ja := by
   decide +kernel
 
 /-- **Frage:** Sie wurden in einem Modul gar nicht beurteilt, weil Sie zur angeordneten Leistungsfeststellung nicht gekommen

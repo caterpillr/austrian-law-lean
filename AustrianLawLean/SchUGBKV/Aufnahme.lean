@@ -67,7 +67,7 @@ def abTag {α : Type} (grenze tag : Datum) (x : α) : Option α := if Datum.le g
 
 /-- @key 10010057/p5/abs1
     § 5 Abs 1: gesetzliche Voraussetzungen, Eignung, keine sperrende Beendigung einer gleichen Ausbildung (Z 3, siehe
-    `SchUGBKV.Dauer.sperrtErneuteAufnahme`). -/
+    `SchUGBKV.Dauer.sperrtErneuteAufnahme`). Die Ablehnung aus Platzgründen (§ 7 Abs 2) ist nicht geprüft. -/
 def ordentlich (voraussetzungen eignung gesperrt : Bool) : Bool := voraussetzungen && eignung && !gesperrt
 
 /-- Was jemand bei der Anmeldung mitbringt. -/
