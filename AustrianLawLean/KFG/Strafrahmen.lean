@@ -202,7 +202,7 @@ theorem mindeststrafe_beispiele :
     strafeImRahmen .schwer 200 = true ∧ strafeImRahmen .schwer 199 = false ∧
     strafeImRahmen .sehrSchwer 300 = true ∧ strafeImRahmen .sehrSchwer 299 = false ∧
     strafeImRahmen .schwerst 400 = true ∧ strafeImRahmen .schwerst 399 = false ∧
-    strafeImRahmen .geringfuegig 1 = true ∧ strafeImRahmen .nichtEingestuft 1 = true ∧
+    strafeImRahmen .geringfuegig 0 = true ∧ strafeImRahmen .nichtEingestuft 1 = true ∧
     strafeImRahmen .schwerst 10001 = false := by
   decide
 
@@ -273,9 +273,9 @@ def sofortkassaMoeglich (d : Delikt) (euro : Nat) : Bool :=
 /-- Beispiele: alle Ausgänge. -/
 theorem sofortkassa_beispiele :
     sofortkassaMoeglich .par4Abs7a 210 = true ∧ sofortkassaMoeglich .par4Abs7a 211 = false ∧
-    sofortkassaMoeglich .par101Abs1litA 100 = true ∧
+    sofortkassaMoeglich .par101Abs1litA 210 = true ∧ sofortkassaMoeglich .par101Abs1litA 211 = false ∧
     sofortkassaMoeglich .fehlzuendung 300 = true ∧ sofortkassaMoeglich .fehlzuendung 299 = false ∧
-    rahmen .fehlzuendung = (300, 10000) := by
+    rahmen .fehlzuendung = (300, 10000) ∧ rahmen .par4Abs7a = (0, 10000) ∧ rahmen .par101Abs1litA = (0, 10000) := by
   decide
 
 /-- Befund: Die Sofortkassa nach Abs 3 geht über die allgemeine Grenze der Organstrafverfügung von 90

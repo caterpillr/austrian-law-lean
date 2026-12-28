@@ -186,7 +186,7 @@ theorem rueckfall_beispiele :
     schaerfsteZulaessige 1 true = .geldOderFreiheitsstrafe ∧
     schaerfsteZulaessige 2 true = .geldUndFreiheitsstrafe ∧
     schaerfsteZulaessige 5 false = .nurGeldstrafe ∧
-    geldstrafeImRahmen 10000 = true ∧ geldstrafeImRahmen 10001 = false := by
+    geldstrafeImRahmen 10000 = true ∧ geldstrafeImRahmen 10001 = false ∧ ersatzfreiheitsstrafeWochen = 6 := by
   decide
 
 /-- Befund: Mehr Vorstrafen machen die schärfste zulässige Strafe nie milder. -/
