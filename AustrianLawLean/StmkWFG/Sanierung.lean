@@ -48,7 +48,7 @@ genannten Rechtssatz zu § 47 keine Treffer.
 * **§ 22 Z 3 nennt keinen Höchstbetrag, obwohl der nächste Satz von einem spricht.** Der Text erlaubt, den „in Z 3 angeführten Betrag“ bei
   ökologischen Maßnahmen zu übersteigen, und nennt danach den „Betrag in der Höhe von 2550 Euro pro Quadratmeter Nutzfläche“; Z 3 selbst
   enthält nur Prozentsätze. Das Modell prüft deshalb keinen Höchstbetrag.
-* **Am Tag vor Ablauf von 30 Jahren ist das Gebäude zu jung** (`dreissig_jahre_grenze`).
+* **Am Tag vor Ablauf von 30 Jahren ist das Gebäude zu jung** (`dreissig_jahre_grenze_stmk_wfg`).
 
 ## Nicht modelliert
 
@@ -71,7 +71,7 @@ genannten Rechtssatz zu § 47 keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22–25, 47, 49, 50 Stmk WFG 1993 | `graz_ohne_ausnahmefall_offen`, `dreissig_jahre_grenze`, `eigenheim_ohne_zusicherung`
+-- Modultabelle: §§ 22–25, 47, 49, 50 Stmk WFG 1993 | `graz_ohne_ausnahmefall_offen`, `dreissig_jahre_grenze_stmk_wfg`, `eigenheim_ohne_zusicherung`
 
 namespace AustrianLawLean.StmkWFG.Sanierung
 
@@ -312,7 +312,7 @@ theorem graz_ohne_ausnahmefall_offen :
     ∀ g ∈ [11, 25, 30], grundkostenanteil ⟨true, true, 3, false, true, g, 100, .nein, true, true⟩ = .offen := by decide
 
 /-- Am Tag vor dem 30. Jahrestag ist das Gebäude zu jung, am Jahrestag nicht mehr. -/
-theorem dreissig_jahre_grenze :
+theorem dreissig_jahre_grenze_stmk_wfg :
     dreissigJahre ⟨1996, 6, 2⟩ ⟨2026, 6, 1⟩ = false ∧ dreissigJahre ⟨1996, 6, 1⟩ ⟨2026, 6, 1⟩ = true := by decide +kernel
 
 /-- Ein nicht fertiges, ohne wesentliche Unterbrechung gebautes Eigenheim darf ohne Zusicherung in Bau sein; bei `andere` Vorhaben (etwa

@@ -215,7 +215,7 @@ theorem zweiter_beschluss :
 
 /-- § 38 Abs 1: Das höhere Gebot eines Nichtzugelassenen oder ohne Leggeld zählt nicht; unter dem Ausrufpreis ist die Versteigerung
     ergebnislos; genau der Ausrufpreis genügt. -/
-theorem zuschlag_beispiele :
+theorem zuschlag_beispiele_bgld_jagd :
     zuschlag 1000 [⟨1200, true, true⟩, ⟨5000, false, true⟩, ⟨4000, true, false⟩] = some 1200 ∧
     zuschlag 1000 [⟨999, true, true⟩] = none ∧ zuschlag 1000 [⟨1000, true, true⟩] = some 1000 ∧ zuschlag 1000 [] = none := by decide
 

@@ -27,14 +27,14 @@ open BgldJagdG.Jagdausschuss in
 /-- **Frage:** Sie wollen als Mitglied der Jagdgenossenschaft das Wahlergebnis des Jagdausschusses anfechten. Die Verlautbarung war am
     4. März 2030. Genügt ein Schreiben, das am 19. März einlangt?
     **Antwort:** Nein. Nach dem Burgenländischen Jagdgesetz: Die zwei Wochen enden am 18. März. -/
-theorem frage_wahlanfechtung :
+theorem frage_wahlanfechtung_bgld_jagd :
     anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ = some nein ∧ anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ = some ja := by
   decide +kernel
 
 open BgldJagdG.Jagdausschuss in
 /-- **Frage:** Zum siebenköpfigen Jagdausschuss kommen die Obfrau und drei weitere Mitglieder. Ist er beschlussfähig?
     **Antwort:** Offen. Nach dem Burgenländischen Jagdgesetz: „Außer dem Vorsitz mindestens die Hälfte der Mitglieder“ kann drei oder vier weitere Personen verlangen. -/
-theorem frage_beschlussfaehig : beschlussfaehig 7 3 = some offen := by decide
+theorem frage_beschlussfaehig_bgld_jagd : beschlussfaehig 7 3 = some offen := by decide
 
 /-! ## Pachtgeld -/
 
@@ -85,7 +85,7 @@ theorem frage_hund_150_meter :
 open BgldJagdG.Jagdschutz in
 /-- **Frage:** Darf ein als solcher erkennbarer Assistenzhund, der kurz davongelaufen ist, getötet werden, wenn er wildert?
     **Antwort:** Nein, solange er für seine Aufgaben verwendet wird und nur vorübergehend entlaufen ist. -/
-theorem frage_assistenzhund : toetenDurchOrgan ⟨true, true, 500, true, true⟩ = nein := by decide
+theorem frage_assistenzhund_bgld_jagd : toetenDurchOrgan ⟨true, true, 500, true, true⟩ = nein := by decide
 
 open BgldJagdG.Jagdschutz in
 /-- **Frage:** Sie jagen allein in einem fremden Revier, ohne Begleitung, mit gültiger Jagdkarte. Reicht die Jagdkarte?
@@ -96,7 +96,7 @@ theorem frage_erlaubnisschein :
 open BgldJagdG.Jagdschutz in
 /-- **Frage:** Sie sind durch die Prüfung zum Jagdschutzorgan dreimal gefallen. Dürfen Sie ein viertes Mal antreten?
     **Antwort:** Nein. Nach dem Burgenländischen Jagdgesetz: Die Wiederholung ist nur zweimal zulässig; bei der Beizjagdprüfung wären es drei Wiederholungen. -/
-theorem frage_vierter_antritt :
+theorem frage_vierter_antritt_bgld_jagd :
     antrittZulaessig 2 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some nein ∧ antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some ja := by
   decide +kernel
 

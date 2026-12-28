@@ -312,7 +312,7 @@ theorem bestellung_grenzen :
     bestellungsdauerZulaessig 109 = false ∧ wohnsitzZulaessig false true = true ∧ wohnsitzZulaessig false false = false := by decide
 
 /-- § 72: Am 19. Geburtstag ist das Alter erreicht, am Tag davor nicht; nach Entziehung drei Jahre Sperre. -/
-theorem bestaetigung_grenzen :
+theorem bestaetigung_grenzen_bgld_jagd :
     bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨2011, 3, 4⟩, true, true, true, false, none⟩ = some true ∧
     bestaetigungsfaehig ⟨2030, 3, 3⟩ ⟨true, ⟨2011, 3, 4⟩, true, true, true, false, none⟩ = some false ∧
     bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, some ⟨2027, 3, 3⟩⟩ = some true ∧

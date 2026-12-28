@@ -191,7 +191,7 @@ theorem streichung_zulaessig (m b : Nat) :
   exact Nat.min_eq_left (of_decide_eq_true h)
 
 /-- **Satz (Grenzen):** fünf Unterschriften je Mandat, doppelte Liste, fünf Buchstaben, 36 Landeskandidaten, mehr als die Hälfte. -/
-theorem grenzen :
+theorem grenzen_bgld_ltwo :
     unterstuetzt 5 0 24 = false ∧ unterstuetzt 5 0 25 = true ∧ unterstuetzt 5 1 0 = true ∧
     listeZulaessig 5 10 = true ∧ listeZulaessig 5 11 = false ∧
     kurzbezeichnungLaengeZulaessig 5 = true ∧ kurzbezeichnungLaengeZulaessig 6 = false ∧

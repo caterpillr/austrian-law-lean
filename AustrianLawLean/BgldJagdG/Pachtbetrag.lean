@@ -63,7 +63,7 @@ keine Entscheidung gibt.
 * **Bei der Aufteilung wird nie mehr als der Reinbetrag verteilt (`verteilt_nie_mehr`):** Mit Abrunden auf ganze Cent (**Lesart**) bleibt
   die Summe der Anteile höchstens der Pachtbetrag abzüglich der Kosten und des nach § 50 Abs 2 gewidmeten Betrags.
 * **Bei Verschulden haftet die frühere Pächterin oder der frühere Pächter für den Ausfall nicht, wenn die Jagd freihändig
-  neu verpachtet wird (`haftung_faelle`);** für die Kosten bis zur Neuverpachtung nach dem Wortlaut des ersten Satzes wohl schon.
+  neu verpachtet wird (`haftung_faelle_bgld_jagd`);** für die Kosten bis zur Neuverpachtung nach dem Wortlaut des ersten Satzes wohl schon.
 
 ## Nicht modelliert
 
@@ -75,7 +75,7 @@ keine Entscheidung gibt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 47 bis 58 Burgenländisches Jagdgesetz 2017: Kaution, Fälligkeit, Aufteilung des Pachtbetrags, andere Verwendung (Stand 2024), Tod der Pächterin oder des Pächters, Haftung | `verteilt_nie_mehr`, `andere_verwendung_alt_neu`, `haftung_faelle`
+-- Modultabelle: §§ 47 bis 58 Burgenländisches Jagdgesetz 2017: Kaution, Fälligkeit, Aufteilung des Pachtbetrags, andere Verwendung (Stand 2024), Tod der Pächterin oder des Pächters, Haftung | `verteilt_nie_mehr`, `andere_verwendung_alt_neu`, `haftung_faelle_bgld_jagd`
 
 namespace AustrianLawLean.BgldJagdG.Pachtbetrag
 
@@ -267,7 +267,7 @@ theorem kaution_rueckgabe :
   decide +kernel
 
 /-- § 50 Abs 1: Die Verwaltungskosten werden zuerst abgezogen; ruhende Flächen zählen nicht. -/
-theorem verteilung_beispiel :
+theorem verteilung_beispiel_bgld_jagd :
     reinbetrag 100000 20000 30000 10000 = some 80000 ∧ reinbetrag 1000 0 901 100 = none ∧
     mitzaehlend [(10000, false), (50000, true), (20000, false)] = [10000, 20000] ∧
     anteile 80000 [10000, 20000] = [26666, 53333] := by decide
@@ -296,7 +296,7 @@ example : (anteile 100 [1, 1, 1]).sum ≤ 100 := verteilt_nie_mehr 100 [1, 1, 1]
 example : anteile 100 [1, 1, 1] = [33, 33, 33] := by decide
 
 /-- § 50 Abs 2: Bei 12 345,00 Euro Pacht genügen 1 234,50 Euro sicher, 1 200 Euro sind offen (Rundung), 1 199,99 Euro genügen nicht. -/
-theorem zehntel_grenzen :
+theorem zehntel_grenzen_bgld_jagd :
     zehntelErfuellt 2030 1234500 123450 = some ja ∧ zehntelErfuellt 2030 1234500 120000 = some offen ∧
     zehntelErfuellt 2030 1234500 119999 = some nein ∧ zehntelErfuellt 2030 1234500 123449 = some offen ∧
     zehntelErfuellt 2017 1234500 123450 = none := by decide
@@ -349,7 +349,7 @@ theorem erben_hoechstzahl :
     Definition). -/
 theorem ausfall_freihaendig (kosten ausfall : Nat) : (haftungNachAufloesung true true kosten ausfall).ausfall = 0 := rfl
 
-theorem haftung_faelle :
+theorem haftung_faelle_bgld_jagd :
     haftungNachAufloesung true false 500 900 = ⟨500, 900⟩ ∧ haftungNachAufloesung true true 500 900 = ⟨500, 0⟩ ∧
     haftungNachAufloesung false false 500 900 = ⟨0, 0⟩ := by decide
 

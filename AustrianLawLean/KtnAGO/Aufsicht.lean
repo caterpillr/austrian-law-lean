@@ -73,7 +73,7 @@ nicht abgefragt.
 ## Befunde
 
 * **Ersatzvornahme ohne Dringlichkeit nie (`ersatzvornahme_ohne_notwendigkeit`).** Ein abgelaufener Auftrag allein genügt nicht.
-* **Die Aufsichtsbeschwerde hat sieben Sperren (`anonym_nie`, `genehmigungssache_nie`).** Unter anderem anonym und Angelegenheiten,
+* **Die Aufsichtsbeschwerde hat sieben Sperren (`anonym_nie_ktn_ago`, `genehmigungssache_nie`).** Unter anderem anonym und Angelegenheiten,
   die einer Genehmigung bedürfen.
 
 ## Nicht modelliert
@@ -82,7 +82,7 @@ nicht abgefragt.
 Auflösung, Beirat, Sitzungsgeld), § 15 Abs 1, 2, 4, 7 bis 9 (Form der Kundmachung). § 104 steht in `KtnAGO.Genehmigung`.
 -/
 
--- Modultabelle: §§ 15, 93 Abs 3, 98, 98a, 99, 100, 101, 102 Abs 3, 103, 104a K-AGO | `bescheid_nach_drei_jahren_unzustaendig`, `ersatzvornahme_ohne_notwendigkeit`, `anonym_nie`
+-- Modultabelle: §§ 15, 93 Abs 3, 98, 98a, 99, 100, 101, 102 Abs 3, 103, 104a K-AGO | `bescheid_nach_drei_jahren_unzustaendig`, `ersatzvornahme_ohne_notwendigkeit`, `anonym_nie_ktn_ago`
 
 namespace AustrianLawLean.KtnAGO.Aufsicht
 
@@ -335,7 +335,7 @@ def weiterBehandeln (b : Beschwerde) (stichtag : Datum) : Option Wertung :=
         && !b.gerichtsOderVerwaltungsverfahren)).und (b.offenbarMutwillig.nicht.und (unbedeutend b).nicht))
 
 /-- Eine anonyme Beschwerde wird nie weiter behandelt, gleich wie die übrigen Angaben sind. -/
-theorem anonym_nie (b : Beschwerde) (h : b.anonym = true) (s : Datum) : weiterBehandeln b s ≠ some .ja := by
+theorem anonym_nie_ktn_ago (b : Beschwerde) (h : b.anonym = true) (s : Datum) : weiterBehandeln b s ≠ some .ja := by
   unfold weiterBehandeln seit
   split
   · simp [h, Wertung.ofBool, Wertung.und]

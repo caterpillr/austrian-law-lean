@@ -154,7 +154,7 @@ theorem vor_giltAb_offen :
 
 /-- **Satz (Ausschreibung, § 1 Abs 3):** Sonntag, 19. Jänner 2025, mit Stichtag am Tag der Ausschreibung ist zulässig; ein Montag ohne
     Ruhetag nicht, ein Stichtag vor der Ausschreibung nicht. -/
-theorem ausschreibung_grenzen :
+theorem ausschreibung_grenzen_bgld_ltwo :
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 19⟩ false = .ja ∧
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 29⟩ ⟨2025, 1, 19⟩ false = .nein ∧
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 20⟩ false = .nein ∧

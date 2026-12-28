@@ -223,7 +223,7 @@ theorem ohne_vorzug (parteien : List Nat) (p : Nat) :
 
 /-- **Satz (Höchstzahlen, § 61 Abs 3 Z 4 und 5):** Zwei Stimmen auf der Landesliste machen nur diese ungültig, vier auf der
     Wahlkreisliste nur jene. -/
-theorem hoechstzahlen :
+theorem hoechstzahlen_bgld_ltwo :
     innerhalbHoechstzahl ⟨[], [1], [1, 1, 1]⟩ = [1, 1, 1, 1] ∧ innerhalbHoechstzahl ⟨[], [1, 1], [1, 1, 1]⟩ = [1, 1, 1] ∧
     innerhalbHoechstzahl ⟨[], [1], [1, 1, 1, 1]⟩ = [1] := by
   decide
@@ -243,7 +243,7 @@ theorem ueberzahl :
 
 /-- **Satz (Kuvert, § 61 Abs 6, § 62):** leeres Kuvert ungültig, gleiche Parteien zählen einmal, verschiedene gar nicht, ein
     ungültiger Zettel neben einem gültigen schadet nicht. -/
-theorem kuvert_faelle :
+theorem kuvert_faelle_bgld_ltwo :
     kuvert [] = .ungueltig ∧ kuvert [⟨[1], [], []⟩, ⟨[1], [], []⟩] = .gueltig 1 ∧
     kuvert [⟨[1], [], []⟩, ⟨[2], [], []⟩] = .ungueltig ∧ kuvert [⟨[1], [], []⟩, ⟨[1, 2], [], []⟩] = .gueltig 1 ∧
     kuvert [⟨[], [1, 1], []⟩] = .offen 1 := by

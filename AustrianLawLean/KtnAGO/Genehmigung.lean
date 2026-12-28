@@ -159,7 +159,7 @@ example : zuVersagen .haftung true true ⟨.nein, .nein, .nein, .nein, .nein, .n
 def wirksam (genehmigungspflichtig genehmigt : Bool) : Bool := !genehmigungspflichtig || genehmigt
 
 /-- Ohne Genehmigung ist ein genehmigungspflichtiges Geschäft unwirksam (ausgewiesen: folgt aus der Definition). -/
-theorem ohne_genehmigung_unwirksam : wirksam true false = false ∧ wirksam true true = true ∧ wirksam false false = true := by
+theorem ohne_genehmigung_unwirksam_ktn_ago : wirksam true false = false ∧ wirksam true true = true ∧ wirksam false false = true := by
   decide
 
 /-- § 104 Abs 7: Ist die Genehmigung eines investiven Einzelvorhabens zu versagen? Unverhältnismäßige Belastung oder schwerer

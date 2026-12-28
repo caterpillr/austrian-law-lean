@@ -69,7 +69,7 @@ keine Entscheidung gibt.
   2 ha in zwei Händen zu je 1 ha zwei Stimmen. Über 50 ha kommt nichts mehr dazu (`stimmen_deckel`).
 * **Ab mehr als 2 ha ist die Stimmenzahl doppelt die Zahl der angefangenen 5 ha (`stimmen_je_fuenf`).** Das ist die Staffel des § 23 Abs 2
   in einer Formel.
-* **Wie groß „die Hälfte“ beim Beschluss ist, lässt der Text offen (`beschlussfaehig_offen`):** „außer dem Vorsitz mindestens die Hälfte
+* **Wie groß „die Hälfte“ beim Beschluss ist, lässt der Text offen (`beschlussfaehig_offen_bgld_jagd`):** „außer dem Vorsitz mindestens die Hälfte
   der Mitglieder“ kann die Hälfte aller Mitglieder oder die Hälfte der Mitglieder ohne den Vorsitz meinen. Bei sieben Mitgliedern ist der
   Ausschuss mit dem Vorsitz und drei weiteren Teilnehmern danach beschlussfähig oder nicht.
 
@@ -84,7 +84,7 @@ keine Entscheidung gibt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22 bis 31 Burgenländisches Jagdgesetz 2017: Stimmen nach Fläche, Wahlfristen, 30-Prozent-Schwelle, Ladung und Beschlussfähigkeit des Jagdausschusses | `teilung_mehr_stimmen`, `stimmen_je_fuenf`, `beschlussfaehig_offen`
+-- Modultabelle: §§ 22 bis 31 Burgenländisches Jagdgesetz 2017: Stimmen nach Fläche, Wahlfristen, 30-Prozent-Schwelle, Ladung und Beschlussfähigkeit des Jagdausschusses | `teilung_mehr_stimmen`, `stimmen_je_fuenf`, `beschlussfaehig_offen_bgld_jagd`
 
 namespace AustrianLawLean.BgldJagdG.Jagdausschuss
 
@@ -236,7 +236,7 @@ def giltAlsWeigerung (aufgefordert : Bool) (sitzungen : List Bool) : Wertung :=
 example : mitgliederzahl 1 = some 7 ∧ mitgliederzahl 3 = some 9 ∧ mitgliederzahl 0 = none := by decide
 
 /-- § 23 Abs 2: Die Staffel an den Grenzen (1 ha = 10 000 m²). -/
-theorem staffel_grenzen :
+theorem staffel_grenzen_bgld_jagd :
     stimmen 0 = 0 ∧ stimmen 20000 = 1 ∧ stimmen 20001 = 2 ∧ stimmen 50000 = 2 ∧ stimmen 50001 = 4 ∧ stimmen 100000 = 4 ∧
     stimmen 100001 = 6 ∧ stimmen 150000 = 6 ∧ stimmen 450000 = 18 ∧ stimmen 450001 = 20 ∧ stimmen 500000 = 20 ∧ stimmen 900000 = 20 := by
   decide
@@ -256,7 +256,7 @@ theorem stimmen_je_fuenf (a : Nat) (h : 20000 < a) : stimmen a = min 20 (2 * ((a
 example : stimmen 123456 = min 20 (2 * ((123456 + 49999) / 50000)) := stimmen_je_fuenf 123456 (by omega)
 
 /-- § 23 Abs 2: Mehr Fläche gibt nie weniger Stimmen. -/
-theorem stimmen_monoton (a b : Nat) (h : a ≤ b) : stimmen a ≤ stimmen b := by
+theorem stimmen_monoton_bgld_jagd (a b : Nat) (h : a ≤ b) : stimmen a ≤ stimmen b := by
   unfold stimmen
   split
   · omega
@@ -264,14 +264,14 @@ theorem stimmen_monoton (a b : Nat) (h : a ≤ b) : stimmen a ≤ stimmen b := b
     simp only [hb, ite_false]
     split <;> split <;> omega
 
-example : stimmen 30000 ≤ stimmen 70000 := stimmen_monoton _ _ (by omega)
+example : stimmen 30000 ≤ stimmen 70000 := stimmen_monoton_bgld_jagd _ _ (by omega)
 
 /-- § 23 Abs 2: Dieselbe Fläche in zwei Händen kann mehr Stimmen haben als in einer: zweimal 1 ha gegen einmal 2 ha. -/
 theorem teilung_mehr_stimmen : stimmen 10000 + stimmen 10000 = 2 ∧ stimmen 20000 = 1 := by decide
 
 /-- § 23 Abs 3 und § 27 Abs 2 Z 1: Wählbar ist, wer am 1. Jänner 2012 geboren ist, bei der Wahl 2030; am 2. Jänner 2012 Geborene nicht.
     Stimmen darf, wer am Tag vor der Wahl 18 ist. -/
-theorem alter_grenzen :
+theorem alter_grenzen_bgld_jagd :
     waehlbar true false ⟨2012, 1, 1⟩ 2030 false = true ∧ waehlbar true false ⟨2012, 1, 2⟩ 2030 false = false ∧
     waehlbar true false ⟨1980, 1, 1⟩ 2030 true = false ∧ waehlbar false false ⟨1980, 1, 1⟩ 2030 false = false ∧
     waehlbar false true ⟨1980, 1, 1⟩ 2030 false = true ∧
@@ -285,7 +285,7 @@ theorem wahlliste_fristen :
     auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧ auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 20⟩ = some offen := by decide +kernel
 
 /-- § 26 Abs 1: Ab 28 vollen Zwischentagen sicher, bei 27 offen, bei 26 nicht. -/
-theorem ausschreibung_grenze :
+theorem ausschreibung_grenze_bgld_jagd :
     ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ = some ja ∧ ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ = some offen ∧
     ausschreibungReicht ⟨2030, 3, 4⟩ ⟨2030, 3, 31⟩ = some nein := by
   decide +kernel
@@ -311,7 +311,7 @@ theorem vorschlag_frist :
     vorschlagRechtzeitig ⟨2030, 4, 9⟩ ⟨2030, 4, 1⟩ = some nein := by decide +kernel
 
 /-- § 26 Abs 4: genau 30 % genügen für die Wahl; darunter oder ohne Vorschlag übernimmt der Gemeinderat. -/
-theorem dreissig_prozent :
+theorem dreissig_prozent_bgld_jagd :
     gemeinderatUebernimmt 1 30 100 = some false ∧ gemeinderatUebernimmt 1 29 100 = some true ∧
     gemeinderatUebernimmt 0 100 100 = some true ∧ gemeinderatUebernimmt 1 101 100 = none := by decide
 
@@ -327,7 +327,7 @@ example : gemeinderatUebernimmt 0 7 10 = some true := ohne_vorschlag_gemeinderat
 example : anfechtungsbefugt true false = true ∧ anfechtungsbefugt false true = true ∧ anfechtungsbefugt false false = false := by decide
 
 /-- § 28 Abs 2: Verlautbarung am 4. März 2030: letzter Tag ist der 18. März. -/
-theorem anfechtung_frist :
+theorem anfechtung_frist_bgld_jagd :
     anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ = some ja ∧ anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ = some nein := by
   decide +kernel
 
@@ -348,7 +348,7 @@ theorem ladung_frist :
     ladungWirksam ⟨2030, 3, 14⟩ ⟨2030, 3, 11⟩ true false false = some nein := by decide +kernel
 
 /-- § 30 Abs 5: Sieben Mitglieder: Vorsitz und vier weitere sind beschlussfähig, Vorsitz und drei weitere offen, Vorsitz und zwei nicht. -/
-theorem beschlussfaehig_offen :
+theorem beschlussfaehig_offen_bgld_jagd :
     beschlussfaehig 7 4 = some ja ∧ beschlussfaehig 7 3 = some offen ∧ beschlussfaehig 7 2 = some nein ∧ beschlussfaehig 7 7 = none := by
   decide
 
@@ -366,7 +366,7 @@ theorem befangenheit_grad :
     ausgeschlossen true none = true ∧ ausgeschlossen false none = false := by decide
 
 /-- § 30 Abs 10: Bei Gleichstand entscheidet die Stimme der Obfrau oder des Obmannes. -/
-theorem gleichstand_vorsitz :
+theorem gleichstand_vorsitz_bgld_jagd :
     beschlossen 3 3 true = true ∧ beschlossen 3 3 false = false ∧ beschlossen 4 3 false = true ∧ beschlossen 3 4 true = false ∧
     beschlossen 0 0 true = false := by decide
 

@@ -45,7 +45,7 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 
 ## Befunde
 
-* **Die Erhöhung für „die zweite im Haushalt lebende nahestehende Person“ hat zwei Lesarten** (`lesarten_unterscheiden`): Gemeint sein kann die
+* **Die Erhöhung für „die zweite im Haushalt lebende nahestehende Person“ hat zwei Lesarten** (`lesarten_unterscheiden_stmk_wfg`): Gemeint sein kann die
   zweite nahestehende Person oder die zweite Person im Haushalt, also die erste nahestehende. Bei genau einer nahestehenden Person liegen die
   Grenzen um die Hälfte des Grundbetrags auseinander; das Modell antwortet dazwischen mit `offen`.
 * **Ab 4.000 Euro über der Grenze bleibt keine Förderung** (`ab_4000_keine_foerderung`): fünf Stufen zu je 20 Prozentpunkten.
@@ -81,7 +81,7 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Z 9, 12, 13 Stmk WFG 1993 | `lesarten_unterscheiden`, `ab_4000_keine_foerderung`, `angefangene_stufe_offen`
+-- Modultabelle: § 2 Z 9, 12, 13 Stmk WFG 1993 | `lesarten_unterscheiden_stmk_wfg`, `ab_4000_keine_foerderung`, `angefangene_stufe_offen`
 
 namespace AustrianLawLean.StmkWFG.Beguenstigte
 
@@ -231,7 +231,7 @@ def jungfamilie (stichtag : Datum) (h : Haushalt) : Option Bool :=
 /-! ## Sätze -/
 
 /-- Die beiden Lesarten geben bei genau einer nahestehenden Person verschiedene Grenzen. -/
-theorem lesarten_unterscheiden :
+theorem lesarten_unterscheiden_stmk_wfg :
     grenzeCent betraegeGesetzestext false 1 .zweiteNahestehende = 3000000
       ∧ grenzeCent betraegeGesetzestext false 1 .zweitePersonImHaushalt = 4500000 := by decide
 
