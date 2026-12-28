@@ -2566,6 +2566,7 @@ import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulbegriff
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.Fragen.SchuleFuerBerufstaetige
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
 import AustrianLawLean.Fragen.SchulLeben
 import AustrianLawLean.Fragen.SchulMatura
@@ -4792,7 +4793,11 @@ import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUG.Wiederholen
 import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.SchUG.Zeugnisse
+import AustrianLawLean.SchUGBKV.Aufnahme
+import AustrianLawLean.SchUGBKV.Beurteilung
 import AustrianLawLean.SchUGBKV.Dauer
+import AustrianLawLean.SchUGBKV.Pruefungen
+import AustrianLawLean.SchUGBKV.Verfahren
 import AustrianLawLean.Schutzgebiete.Beispiele
 import AustrianLawLean.Schutzgebiete.Formen
 import AustrianLawLean.Schutzgebiete.Uebersicht

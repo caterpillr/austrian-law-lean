@@ -2145,6 +2145,7 @@ FRAGEN_GRUPPE = {
     "FlurTeilungKtn": 2,  # AustrianLawLean/Fragen/FlurTeilungKtn.lean (Landesrecht: Agrargemeinschaften in Kärnten)
     "Schuelervertretung": 2,  # AustrianLawLean/Fragen/Schuelervertretung.lean (wie Schulrecht)
     "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
+    "SchuleFuerBerufstaetige": 2,  # AustrianLawLean/Fragen/SchuleFuerBerufstaetige.lean (wie Schulrecht)
     "NOeLandesbedienstete": 2,  # AustrianLawLean/Fragen/NOeLandesbedienstete.lean (wie Vertragsbedienstete)
     "ZivildienstBezuege": 7,  # AustrianLawLean/Fragen/ZivildienstBezuege.lean
     "ZivildienstAustritt": 7,  # AustrianLawLean/Fragen/ZivildienstAustritt.lean
