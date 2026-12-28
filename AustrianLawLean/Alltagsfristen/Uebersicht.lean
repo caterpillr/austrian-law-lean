@@ -42,6 +42,8 @@ import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.StVO.Abschleppen
 import AustrianLawLean.KFG.Kennzeichentafeln
+import AustrianLawLean.KFG.Pickerlpruefung
+import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.BAO.Saeumnis
@@ -121,7 +123,7 @@ Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag)
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
-Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, hinterlegte Kennzeichen, Karenz, Papamonat, Grundverkehr) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, hinterlegte Kennzeichen, ausländisches Kennzeichen, schwerer Mangel beim Pickerl, Karenz, Papamonat, Grundverkehr) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
 
 ## Rechtsprechung
 
@@ -186,6 +188,8 @@ inductive Zeile
   | lenkerauskunft
   | abschleppen
   | kennzeichenHinterlegt
+  | auslandskennzeichen
+  | pickerlMangel
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
@@ -349,6 +353,8 @@ def dauer : Zeile → Dauer
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .kennzeichenHinterlegt => .jahre 1
+  | .auslandskennzeichen => .monate 1
+  | .pickerlMangel => .monate 2
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
@@ -469,6 +475,8 @@ inductive Beginn
   | rechtskraft
   | aufforderungAbholen
   | hinterlegungKennzeichen
+  | autoErstmalsHier
+  | pickerlNichtBestanden
   | anordnungNachschulung
   | anordnungStufen
   | bestandeneTheorie
@@ -547,6 +555,8 @@ def beginn : Zeile → Beginn
   | .lenkerauskunft => .zustellung
   | .abschleppen => .aufforderungAbholen
   | .kennzeichenHinterlegt => .hinterlegungKennzeichen
+  | .auslandskennzeichen => .autoErstmalsHier
+  | .pickerlMangel => .pickerlNichtBestanden
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
   | .schulwiderspruch => .zustellungOderVerkuendung
@@ -638,7 +648,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1663,6 +1673,24 @@ theorem dauer_passt_kennzeichen :
     KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ .nichts ((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩) = .ja ∧
     KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ .nichts (((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩).plusTage 1) = .nein ∧
     KFG.Kennzeichentafeln.zulassungAufrecht ⟨2026, 12, 24⟩ .nichts ⟨2027, 12, 27⟩ = .offen ∧ (frei .kennzeichenHinterlegt).nachHeiligabend = none := by
+  decide +kernel
+
+/-- **Satz:** Auto mit ausländischem Kennzeichen, Wohnsitz in Österreich: Am 10. März 2027 zum ersten Mal hier, mit dem Ende der Dauer in der
+    Tabelle noch erlaubt, am Tag danach nicht mehr. Schwerer Mangel beim Pickerl ebenso, solange das alte Pickerl gilt. -/
+theorem dauer_passt_auslandskennzeichen :
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ((dauer .auslandskennzeichen).ab ⟨2027, 3, 10⟩) = some .ja ∧
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false (((dauer .auslandskennzeichen).ab ⟨2027, 3, 10⟩).plusTage 1) = some .nein ∧
+    KFG.Pickerlpruefung.weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ((dauer .pickerlMangel).ab ⟨2027, 3, 10⟩) = some .ja ∧
+    KFG.Pickerlpruefung.weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ (((dauer .pickerlMangel).ab ⟨2027, 3, 10⟩).plusTage 1) = some .nein ∧
+    (frei .auslandskennzeichen).nachHeiligabend = none ∧ (frei .pickerlMangel).nachHeiligabend = none := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu ausländischen Kennzeichen: mit Wohnsitz im Ausland ein Jahr ab der letzten Einreise; ukrainische Kennzeichen, die schon
+    vor dem 30. Juli 2026 hier waren, mit Hauptwohnsitz in Österreich bis 30. Mai 2027, sonst bis 30. Juli 2027. -/
+theorem auslandskennzeichen_hinweis :
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntImAusland .nein KFG.AuslaendischesKennzeichen.auto false ⟨2028, 3, 10⟩ = some .ja ∧ KFG.AuslaendischesKennzeichen.darfFahren .wohntImAusland .nein KFG.AuslaendischesKennzeichen.auto false ⟨2028, 3, 11⟩ = some .nein ∧
+    KFG.AuslaendischesKennzeichen.monatsende KFG.AuslaendischesKennzeichen.ukrainischesAuto = ⟨2027, 5, 30⟩ ∧ KFG.AuslaendischesKennzeichen.jahresende KFG.AuslaendischesKennzeichen.ukrainischesAuto = ⟨2027, 7, 30⟩ ∧
+    KFG.Pickerlpruefung.weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = some .nein := by
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
