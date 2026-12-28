@@ -28,7 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Zeitlicher Geltungsbereich
 
 Seit 1. Jänner 2025 (§ 67 Abs 1), Stammfassung. Die Funktionen rechnen das geltende Recht; für frühere Sachverhalte gilt das
-Psychotherapiegesetz BGBl. Nr. 361/1990 (nicht modelliert). Die Funktionen mit Datum geben für Tage vor 2025 `none`.
+Psychotherapiegesetz BGBl. Nr. 361/1990 (nicht modelliert). `bescheinigungFrisch`, `meldungDeckt`, `bekanntgabeGenuegt` und
+`beginnZulaessigAm` geben für Tage vor 2025 `none`; die Fristen der Behörde rechnen das geltende Recht ohne diese Prüfung.
 
 ## Lesarten
 
@@ -37,9 +38,13 @@ Psychotherapiegesetz BGBl. Nr. 361/1990 (nicht modelliert). Die Funktionen mit D
 * **Online ohne Aufenthalt:** Die Meldung nach Abs 2 verlangt der Text vor Tätigkeiten, „die einen vorübergehenden Aufenthalt im
   Bundesgebiet“ erfordern; Abs 7 Z 2 lässt den Beginn „nach vollständiger Meldung“ zu. Ohne Aufenthalt und ohne Meldung ist der
   Beginn `offen`.
+* **Ohne eingeleitete Nachprüfung:** Abs 7 Z 2 („ansonsten“) lässt nach der vollständigen Meldung beginnen. Gegenlesart: erst
+  abwarten, ob die Behörde binnen der Monatsfrist des Abs 4 unterrichtet. Das Modell folgt dem Wortlaut der Z 2
+  (`schweigen_offen`: ohne Nachprüfung `ja`, bei laufender `nein`).
+* **Jahrestag (§ 34 Abs 3):** Am Jahrestag der Meldung gilt das Zwölfmonatsjahr noch als nicht abgelaufen.
 * **Schweigen der Behörde (Abs 7 Z 1):** Der Text verweist auf die „in Abs. 5 angeführten Fristen“; Abs 5 nennt nur die
-  Monatsfrist für die Eignungsprüfung, die Fristen für die Entscheidung stehen in Abs 4 (Seite „Fehler“). Nach deren Ablauf ohne
-  Entscheidung ist der Beginn `offen`.
+  Monatsfrist für die Eignungsprüfung, die Fristen für die Entscheidung stehen in Abs 4 (Seite „Fehler“). Nach Ablauf der
+  Fristen des Abs 4 ohne Entscheidung ist der Beginn `offen`, ebenso wenn die Eignungsprüfung nicht fristgerecht ermöglicht wird.
 * **Fristen:** Die Monats- und Zweimonatsfrist der Behörde und die Vorlagefrist des § 36 können an einem freien Tag enden; ob sie
   sich verschieben (vorwärts) oder vorverlegen (rückwärts), ist `offen`.
 
@@ -101,8 +106,11 @@ inductive Nachpruefung where
   | fristAbgelaufen
   /-- positive Entscheidung (auch nach bestandener Eignungsprüfung). -/
   | positiv
-  /-- wesentlicher Unterschied, Eignungsprüfung nicht bestanden oder noch offen. -/
+  /-- wesentlicher Unterschied, Eignungsprüfung fristgerecht angeboten (nicht bestanden oder noch offen) oder die Monatsfrist
+  des Abs 5 läuft noch. -/
   | wesentlicherUnterschied
+  /-- wesentlicher Unterschied, die Behörde hat die Eignungsprüfung nicht binnen eines Monats ermöglicht. -/
+  | pruefungNichtAngeboten
   deriving DecidableEq
 
 /-- Die Lage beim Beginn. -/
@@ -125,7 +133,7 @@ def beginnZulaessig (b : Beginn) : Wertung :=
     if !b.meldungVollstaendig then (if b.aufenthalt then .nein else .offen)
     else match b.nachpruefung with
       | .keine | .positiv => .ja
-      | .fristAbgelaufen => .offen
+      | .fristAbgelaufen | .pruefungNichtAngeboten => .offen
       | .laeuft | .wesentlicherUnterschied => .nein
   Wertung.oder (if b.nachpruefung = .keine then b.dringend else .nein) regel
 
@@ -143,7 +151,7 @@ def meldungDeckt (letzte tag : Datum) (wesentlicheAenderung : Bool) : Option Wer
   else if wesentlicheAenderung || Datum.lt tag letzte then some .nein
   else
     let kalenderjahr : Bool := tag.jahr == letzte.jahr
-    let zwoelfMonate : Bool := Datum.lt tag (letzte.plusMonate 12)
+    let zwoelfMonate : Bool := Datum.le tag (letzte.plusMonate 12)
     some (if kalenderjahr && zwoelfMonate then .ja else if !kalenderjahr && !zwoelfMonate then .nein else .offen)
 
 /-- § 34 Abs 4: Unterrichtung über die Nachprüfung (oder die Verzögerungsgründe) binnen eines Monats nach vollständiger Meldung.
@@ -185,10 +193,10 @@ def lehrendeBerechtigt (qualifikationEwr sitzImEwrAusland imRahmenAusbildungsein
   Wertung.und (Wertung.ofBool (qualifikationEwr && sitzImEwrAusland && imRahmenAusbildungseinrichtung))
     (Wertung.und zweckLehre voruebergehend)
 
-/-- § 36 Abs 2: Die Bekanntgabe durch die Ausbildungseinrichtung geschah bis längstens eine Woche vor Aufnahme, schriftlich und
+/-- § 36 Abs 2: Die Bekanntgabe durch die zur Vertretung der Ausbildungseinrichtung Berufenen (`durchEinrichtung`) geschah bis längstens eine Woche vor Aufnahme, schriftlich und
     mit Zeitpunkt, Dauer, Ort und Inhalt. `none` vor 2025.
     @key 20012578/p36/abs2 -/
-def bekanntgabeGenuegt (aufnahme bekanntgabe : Datum) (schriftlich zeitpunkt dauer ort inhalt : Bool) : Option Wertung :=
+def bekanntgabeGenuegt (aufnahme bekanntgabe : Datum) (durchEinrichtung schriftlich zeitpunkt dauer ort inhalt : Bool) : Option Wertung :=
   if Datum.lt aufnahme inkraft || aufnahme.jahr ≤ 2000 then none
   else
     let spaetester := aufnahme.toTag - 7
@@ -196,7 +204,7 @@ def bekanntgabeGenuegt (aufnahme bekanntgabe : Datum) (schriftlich zeitpunkt dau
       if Datum.lt (Datum.ofTag spaetester) bekanntgabe then .nein
       else if Datum.le bekanntgabe (Datum.ofTag (vorangehenderTagAvg (argKalender .offen) spaetester)) then .ja
       else .offen
-    some (Wertung.und (Wertung.ofBool (schriftlich && zeitpunkt && dauer && ort && inhalt)) frist)
+    some (Wertung.und (Wertung.ofBool (durchEinrichtung && schriftlich && zeitpunkt && dauer && ort && inhalt)) frist)
 
 /-! ## Sätze -/
 
@@ -207,12 +215,14 @@ theorem ohne_meldung_kein_beginn :
     beginnZulaessig ⟨true, true, .nein, .keine⟩ = .ja ∧
     beginnZulaessig ⟨false, false, .nein, .keine⟩ = .offen := by decide
 
-/-- Bei Nachprüfung: positiv ja, laufend nein, Unterschied nein, Schweigen nach Fristablauf offen. -/
+/-- Bei Nachprüfung: positiv ja, laufend nein, Unterschied nein, Schweigen nach Fristablauf und nicht angebotene Prüfung offen.
+    Ohne eingeleitete Nachprüfung genügt nach der Lesart im Kopf die vollständige Meldung. -/
 theorem schweigen_offen :
     beginnZulaessig ⟨true, true, .nein, .positiv⟩ = .ja ∧
     beginnZulaessig ⟨true, true, .nein, .laeuft⟩ = .nein ∧
     beginnZulaessig ⟨true, true, .nein, .wesentlicherUnterschied⟩ = .nein ∧
-    beginnZulaessig ⟨true, true, .nein, .fristAbgelaufen⟩ = .offen := by decide
+    beginnZulaessig ⟨true, true, .nein, .fristAbgelaufen⟩ = .offen ∧
+    beginnZulaessig ⟨true, true, .nein, .pruefungNichtAngeboten⟩ = .offen := by decide
 
 /-- Ohne Aufenthalt, ohne Meldung, ohne Dringlichkeit: nie sicher ja. -/
 theorem ohne_aufenthalt_nie_sicher (n : Nachpruefung) : beginnZulaessig ⟨false, false, .nein, n⟩ = .offen := by
@@ -226,7 +236,8 @@ theorem bescheinigung_zwoelf_monate :
 
 example : meldungDeckt ⟨2027, 2, 1⟩ ⟨2027, 12, 31⟩ false = some .ja ∧
     meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 1, 15⟩ false = some .offen ∧
-    meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ false = some .nein ∧
+    meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ false = some .offen ∧
+    meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ false = some .nein ∧
     meldungDeckt ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ true = some .nein := by decide +kernel
 
 example : unterrichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
@@ -237,16 +248,18 @@ example : unterrichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
 
 example : eignungspruefungAnzubieten .ja .ja = .ja ∧ eignungspruefungAnzubieten .ja .nein = .nein := by decide
 
+example : bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ false true true true true true = some .nein := by decide +kernel
+
 /-- § 36 Abs 2: Tätigkeit am Montag, 15. März 2027: bis Montag, 8. März, ja; am 9. März nein. -/
 theorem bekanntgabe_woche :
-    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ true true true true true = some .ja ∧
-    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 9⟩ true true true true true = some .nein ∧
-    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ true true true true false = some .nein := by decide +kernel
+    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ true true true true true true = some .ja ∧
+    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 9⟩ true true true true true true = some .nein ∧
+    bekanntgabeGenuegt ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ true true true true true false = some .nein := by decide +kernel
 
 /-- Fällt der siebte Tag davor auf einen Sonntag (7. März 2027), ist dieser Tag offen und Freitag, 5. März, sicher. -/
 theorem bekanntgabe_sonntag :
-    bekanntgabeGenuegt ⟨2027, 3, 14⟩ ⟨2027, 3, 7⟩ true true true true true = some .offen ∧
-    bekanntgabeGenuegt ⟨2027, 3, 14⟩ ⟨2027, 3, 5⟩ true true true true true = some .ja := by decide +kernel
+    bekanntgabeGenuegt ⟨2027, 3, 14⟩ ⟨2027, 3, 7⟩ true true true true true true = some .offen ∧
+    bekanntgabeGenuegt ⟨2027, 3, 14⟩ ⟨2027, 3, 5⟩ true true true true true true = some .ja := by decide +kernel
 
 example : ohneEintragungMoeglich ⟨true, .ja, .ja, true⟩ = .ja ∧ ohneEintragungMoeglich ⟨false, .ja, .ja, true⟩ = .nein ∧
     ohneEintragungMoeglich ⟨true, .ja, .offen, true⟩ = .offen := by decide

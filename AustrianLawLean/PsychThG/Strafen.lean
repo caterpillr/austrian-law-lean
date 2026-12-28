@@ -51,7 +51,7 @@ nicht modelliert).
   genügen. Ob je eine wegen Ausübung und wegen Heranziehung zusammenzählen, lässt der Wortlaut offen (`offen`). Die Erhöhung
   gilt nach dem Wortlaut für jede Tat nach Abs 1 oder 2, auch wenn die Vorstrafen aus der anderen Gruppe stammen. Ob sie auch
   eine Tat nach Abs 4 erfasst, ist `offen`. Gezählt werden nur nicht getilgte Strafen (§ 55 VStG, `VStG.TilgungAnsprueche55`);
-  Strafen nach dem Gesetz von 1990 sind nicht gezählt (die Eingabe `altrecht` macht das Ergebnis dann `offen`).
+  Ob Strafen nach dem Gesetz von 1990 zählen, ist `offen` (Eingabe `altstrafen`).
 * **Mindeststrafe (§ 55 Abs 5):** 250 Euro „abweichend von §§ 10 und 13“ VStG. Dass § 20 VStG (Unterschreitung bis zur Hälfte)
   daneben gilt, folgt daraus, dass Abs 5 ihn nicht nennt: Ein Betrag von 125 bis unter 250 Euro ist `offen` (§ 20 ist eine
   Ermessensentscheidung), darunter `nein`. `PsychThG.Berechtigung.imStrafrahmenPThG` rechnet für die Titelstrafe nur den
@@ -76,7 +76,7 @@ Abgefragt am 28. Dezember 2026 beim OGH und beim VwGH mit den Normbezeichnungen 
 
 ## Nicht modelliert
 
-* Die Bemessung (§ 19 VStG), die Verjährung (§ 31 VStG, `VStG.Verjaehrung`), die Ersatzfreiheitsstrafe und die Haftung juristischer
+* Verschulden und Rechtfertigung (§§ 5, 6 VStG), die Bemessung (§ 19 VStG), die Verjährung (§ 31 VStG, `VStG.Verjaehrung`), die Ersatzfreiheitsstrafe und die Haftung juristischer
   Personen (§ 9 VStG).
 * Welche Tätigkeiten §§ 6 und 7 umschreiben und wann eine Ausübung berufsmäßig ist: Eingaben.
 * § 55 Abs 4 Z 1 (Bezeichnungsrecht) im Einzelnen: `PsychThG.Berechtigung`. Der Inhalt der Verordnungen (Z 4).
@@ -123,15 +123,15 @@ structure Vorstrafen where
   heranziehung : Nat
   /-- wegen unbefugter Ausübung einer Tätigkeit der §§ 6 und 7. -/
   taetigkeit : Nat
-  /-- Es gibt nicht getilgte Strafen nach dem Psychotherapiegesetz BGBl. Nr. 361/1990. -/
-  altrecht : Bool
+  /-- Zahl der nicht getilgten Strafen nach dem Psychotherapiegesetz BGBl. Nr. 361/1990. -/
+  altstrafen : Nat
 
-/-- § 55 Abs 3: „bereits zweimal“. Zählen Ausübung und Heranziehung nur zusammen auf zwei, ist es `offen`, ebenso bei Strafen
-    nach altem Recht.
+/-- § 55 Abs 3: „bereits zweimal“. Zählen Ausübung und Heranziehung nur zusammen auf zwei, ist es `offen`, ebenso wenn erst
+    Strafen nach altem Recht die Zwei erreichen.
     @key 20012578/p55/abs3 -/
 def wiederholt (v : Vorstrafen) : Wertung :=
   if 2 ≤ v.ausuebung || 2 ≤ v.heranziehung || 2 ≤ v.taetigkeit then .ja
-  else if 2 ≤ v.ausuebung + v.heranziehung || v.altrecht then .offen
+  else if 2 ≤ v.ausuebung + v.heranziehung + v.altstrafen || 2 ≤ v.taetigkeit + v.altstrafen then .offen
   else .nein
 
 /-- Die Obergrenze, wenn feststeht, ob Gefahr entstanden ist und ob Abs 3 greift. -/
@@ -180,11 +180,12 @@ structure Umstaende where
   /-- § 22 Abs 1 VStG: Die Tat bildet auch den Tatbestand einer gerichtlich strafbaren Handlung. -/
   gerichtlichStrafbar : Wertung := .offen
 
-/-- Ist eine Tat als Verwaltungsübertretung strafbar? Die Zuwiderhandlung selbst (bei Abs 4) ist vorausgesetzt. Der Versuch ist
-    strafbar (Abs 6), ändert hier also nichts. `none` für frühere Tage (bei der Meldepflicht für Tage, die älter als der 1. Oktober 2026 sind).
+/-- Ist eine Tat als Verwaltungsübertretung strafbar? Die Zuwiderhandlung selbst (bei Abs 4) ist vorausgesetzt; Verschulden,
+    Rechtfertigung (§§ 5, 6 VStG) und Verjährung sind als gegeben bzw. nicht eingetreten angenommen. Der Versuch ist ebenso
+    strafbar (Abs 6, `versuch_ebenso`). `none` für frühere Tage (bei der Meldepflicht für Tage, die älter als der 1. Oktober 2026 sind).
     @key 20012578/p55/abs6
     @key 20012578/p63/abs3 -/
-def strafbar (t : Tat) (u : Umstaende) (tag : Datum) : Option Wertung :=
+def strafbar (t : Tat) (u : Umstaende) (tag : Datum) (_versuch : Bool) : Option Wertung :=
   if Datum.lt tag (if t = .meldungAusscheiden then inkraft17 else inkraft) then none
   else
     let tb : Wertung := match t with
@@ -242,7 +243,7 @@ def werbungDurchDritteVerboten (veranlasstOderBeihilfe : Bool) (werbungVerboten 
 /-! ## Sätze -/
 
 /-- Muster: keine Vorstrafen. -/
-def ohneVorstrafen : Vorstrafen := { ausuebung := 0, heranziehung := 0, taetigkeit := 0, altrecht := false }
+def ohneVorstrafen : Vorstrafen := { ausuebung := 0, heranziehung := 0, taetigkeit := 0, altstrafen := 0 }
 
 /-- § 55 Abs 1 Satz 2: Die Gefahr hebt von 15 000 auf 25 000 Euro. -/
 theorem gefahr_hebt_abs1 :
@@ -264,10 +265,11 @@ theorem wiederholung_abs1 :
     hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with ausuebung := 2 } = .bis 25000 ∧
     hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with heranziehung := 2 } = .bis 25000 ∧
     hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with ausuebung := 1, heranziehung := 1 } = .offenZwischen 15000 25000 ∧
-    hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with altrecht := true } = .offenZwischen 15000 25000 := by
+    hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with altstrafen := 2 } = .offenZwischen 15000 25000 ∧
+    hoechstmass .unbefugteAusuebung .nein { ohneVorstrafen with altstrafen := 1 } = .bis 15000 := by
   decide
 
-/-- Bei Berufspflichten, Bezeichnung und Verordnung spielt die Gefahr keine Rolle (§ 55 Abs 4). -/
+/-- Bei Berufspflichten und Bezeichnung spielt die Gefahr keine Rolle (§ 55 Abs 4; entfaltet nur die Definition). -/
 theorem gefahr_unerheblich_abs4 (g g' : Wertung) (v : Vorstrafen) :
     hoechstmass .berufspflicht g v = hoechstmass .berufspflicht g' v ∧
     hoechstmass .bezeichnungsrecht g v = hoechstmass .bezeichnungsrecht g' v := by
@@ -282,33 +284,54 @@ theorem mindeststrafe_grenzen :
     betragImRahmen (.offenZwischen 15000 25000) 25001 = .nein := by
   decide
 
-/-- § 63 Abs 3: Vor 2025 keine Antwort, am 1. Jänner 2025 schon. -/
-theorem vor_2025_keine_antwort (t : Tat) (u : Umstaende) : strafbar t u ⟨2024, 12, 31⟩ = none := by
-  cases t <;> rfl
+/-- § 63 Abs 3: Bis zum Inkrafttreten gibt es keine Antwort. -/
+theorem vor_2025_keine_antwort (t : Tat) (u : Umstaende) (tag : Datum) (v : Bool)
+    (h : Datum.lt tag (if t = .meldungAusscheiden then inkraft17 else inkraft) = true) : strafbar t u tag v = none := by
+  simp [strafbar, h]
 
-/-- Wer berechtigt war, ist nach Abs 1 und 2 nicht strafbar, was auch immer sonst gilt. -/
-theorem berechtigt_nicht_strafbar (b g : Wertung) (t : Tat)
+example : strafbar .berufspflicht {} ⟨2024, 12, 31⟩ false = none :=
+  vor_2025_keine_antwort _ _ _ _ (by decide)
+
+/-- Abs 6: Der Versuch ist ebenso strafbar wie die vollendete Tat. -/
+theorem versuch_ebenso (t : Tat) (u : Umstaende) (tag : Datum) : strafbar t u tag true = strafbar t u tag false := rfl
+
+example : strafbar .berufspflicht { gerichtlichStrafbar := .nein } ⟨2027, 1, 1⟩ true = some .ja := by decide
+
+/-- Wer berechtigt war, ist nach Abs 1 und 2 an keinem Tag sicher oder offen strafbar. -/
+theorem berechtigt_nicht_strafbar (b g : Wertung) (t : Tat) (tag : Datum) (v : Bool)
     (ht : t = .unbefugteAusuebung ∨ t = .unbefugteHeranziehung ∨ t = .unbefugteTaetigkeit) :
-    strafbar t ⟨.ja, b, g⟩ ⟨2027, 3, 1⟩ = some .nein := by
-  rcases ht with h | h | h <;> subst h <;> cases b <;> cases g <;> rfl
+    strafbar t ⟨.ja, b, g⟩ tag v = none ∨ strafbar t ⟨.ja, b, g⟩ tag v = some .nein := by
+  rcases ht with h | h | h <;> subst h <;> by_cases hd : Datum.lt tag inkraft = true <;> cases b <;> cases g <;>
+    simp [strafbar, hd, Wertung.und, Wertung.nicht]
+
+example : strafbar .unbefugteAusuebung ⟨.ja, .ja, .nein⟩ ⟨2027, 3, 1⟩ false = some .nein := by decide
 
 /-- Gerichtliche Strafbarkeit verdrängt die Verwaltungsstrafe (§ 22 Abs 1 VStG). -/
 theorem gericht_verdraengt :
-    strafbar .berufspflicht { gerichtlichStrafbar := .ja } ⟨2027, 3, 1⟩ = some .nein ∧
-    strafbar .berufspflicht { gerichtlichStrafbar := .nein } ⟨2027, 3, 1⟩ = some .ja ∧
-    strafbar .berufspflicht { gerichtlichStrafbar := .offen } ⟨2027, 3, 1⟩ = some .offen := by
+    strafbar .berufspflicht { gerichtlichStrafbar := .ja } ⟨2027, 3, 1⟩ false = some .nein ∧
+    strafbar .berufspflicht { gerichtlichStrafbar := .nein } ⟨2027, 3, 1⟩ false = some .ja ∧
+    strafbar .berufspflicht { gerichtlichStrafbar := .offen } ⟨2027, 3, 1⟩ false = some .offen := by
   decide
 
-/-- Die unterlassene Meldung ist wegen des Verweises auf Abs 5 nie sicher strafbar; vor dem 1. Oktober 2026 gibt es keine
-    Antwort. -/
+/-- Die unterlassene Meldung ist wegen des Verweises auf Abs 5 nie sicher strafbar. -/
+theorem meldung_nie_sicher (u : Umstaende) (tag : Datum) (v : Bool) : strafbar .meldungAusscheiden u tag v ≠ some .ja := by
+  obtain ⟨b, m, g⟩ := u
+  by_cases hd : Datum.lt tag inkraft17 = true <;> cases g <;> simp [strafbar, hd, Wertung.und, Wertung.nicht]
+
+/-- Am 1. Oktober 2026 ist die unterlassene Meldung offen, am Tag davor gibt es keine Antwort. -/
 theorem meldung_strafbarkeit_offen :
-    strafbar .meldungAusscheiden { gerichtlichStrafbar := .nein } ⟨2026, 10, 1⟩ = some .offen ∧
-    strafbar .meldungAusscheiden { gerichtlichStrafbar := .nein } ⟨2026, 9, 30⟩ = none ∧
+    strafbar .meldungAusscheiden { gerichtlichStrafbar := .nein } ⟨2026, 10, 1⟩ false = some .offen ∧
+    strafbar .meldungAusscheiden { gerichtlichStrafbar := .nein } ⟨2026, 9, 30⟩ false = none ∧
     ausscheidenGemeldet false .ja = .nein ∧ ausscheidenGemeldet true .offen = .offen ∧
     zuStreichen true false = true := by
   decide
 
-/-- § 49: Nichtig genau bei einer Vergütung für die Zuweisung, an der eine der beiden Personengruppen handelt. -/
+/-- Bei Ausscheiden ist zu streichen, ob gemeldet wurde oder nicht. -/
+theorem streichung_ohne_meldung (a g : Bool) : zuStreichen a g = zuStreichen a true := rfl
+
+example : zuStreichen true false = true := by decide
+
+/-- § 49 (entfaltet nur die Definition): Nichtig genau bei einer Vergütung für die Zuweisung, an der eine der beiden Personengruppen handelt. -/
 theorem provision_nichtig_gdw (v : Verguetung) :
     nichtig v = true ↔ v.fuerZuweisung = true ∧ (v.berufsangehoerige = true ∨ v.sonstigePerson = true) := by
   simp [nichtig]

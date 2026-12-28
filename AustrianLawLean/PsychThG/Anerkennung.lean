@@ -31,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Zeitlicher Geltungsbereich
 
 Seit 1. Jänner 2025 (§ 67 Abs 1), Stammfassung. Die Funktionen rechnen das geltende Recht; frühere Verfahren nach dem
-Psychotherapiegesetz BGBl. Nr. 361/1990 sind nicht modelliert. Die Funktionen mit Datum geben für Anträge vor 2025 `none`.
+Psychotherapiegesetz BGBl. Nr. 361/1990 sind nicht modelliert. `bestaetigungRechtzeitig`, `entscheidungRechtzeitig` und `zugangAm`
+geben vor 2025 `none`; die übrigen Funktionen rechnen das geltende Recht ohne diese Prüfung.
 
 ## Lesarten
 
@@ -42,12 +43,11 @@ Psychotherapiegesetz BGBl. Nr. 361/1990 sind nicht modelliert. Die Funktionen mi
   rechtzeitig; eine Verschiebung eines freien letzten Tages ist `offen`.
 * **Sprachnachweis (§ 32 Abs 2):** Der Nachweis „kann entfallen“; ob die Behörde dann darauf verzichten muss, ist offen. Anders
   als § 24 Abs 5 (`PsychThG.Eintragung`), wo die Sprachkenntnisse als nachgewiesen gelten.
-* **Partieller Zugang:** Nur „die Anwendung von Ausgleichsmaßnahmen der Anforderung … gleichkäme, das vollständige
-  Ausbildungsprogramm … zu durchlaufen“ (Z 1) ist eine Wertung.
+* **Partieller Zugang:** Die Voraussetzungen der Z 1 bis 3 sind Wertungen.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 beim OGH und beim VwGH mit ‚PThG 2024 §28‘, ‚§38‘ und ‚§39‘: keine Treffer. Die Judikatur zum
+Abgefragt am 28. Dezember 2026 beim OGH und beim VwGH mit ‚PThG 2024 §28‘, ‚§29‘, ‚§32‘, ‚§33‘ und ‚§35‘: keine Treffer. Die Judikatur zum
 Vorgängergesetz wurde nur zu § 13 (Titel) im Modul `PsychThG.Berechtigung` herangezogen.
 
 ## Befunde
@@ -69,7 +69,6 @@ Vorgängergesetz wurde nur zu § 13 (Titel) im Modul `PsychThG.Berechtigung` her
 * @nicht-modelliert 20012578/p30/abs1: Begriff der Eignungsprüfung.
 * @nicht-modelliert 20012578/p30/abs2: Sachgebiete.
 * @nicht-modelliert 20012578/p31/abs2: Bestätigung.
-* @nicht-modelliert 20012578/p33/abs2: die §§ 27 bis 31 gelten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -117,11 +116,15 @@ def entscheidungRechtzeitig (vollstaendigEingelangt entschieden : Datum) : Optio
 def neueNachweiseNoetig (aussetzungsantrag fortsetzungsantrag : Datum) : Bool :=
   Datum.lt (aussetzungsantrag.plusMonate 6) fortsetzungsantrag
 
-/-- § 28 Abs 5 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen? Ohne Fortsetzungsantrag nach Ablauf von zwei Jahren.
+/-- § 28 Abs 5 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen? Ja, wenn die zwei Jahre abgelaufen sind und kein
+    rechtzeitiger Fortsetzungsantrag vorliegt; ein verspäteter Antrag hindert die Einstellung nicht. `antrag` ist der Tag des
+    Fortsetzungsantrags, `none`: keiner gestellt.
     @key 20012578/p28/abs5/s1 -/
-def einzustellen (aussetzungsantrag tag : Datum) (fortsetzungBeantragt : Bool) : Wertung :=
-  if fortsetzungBeantragt then .nein
-  else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (aussetzungsantrag.plusJahre 2) tag)
+def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Wertung :=
+  let ende := aussetzungsantrag.plusJahre 2
+  match antrag with
+  | some a => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende a)
+  | none => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende tag)
 
 /-- § 28 Abs 6: Berechtigt ist erst, wer eingetragen ist; die erfüllte Ausgleichsmaßnahme eröffnet nur den Antrag.
     @key 20012578/p28/abs6 -/
@@ -183,11 +186,13 @@ def sprachkenntnisseNachgewiesen (s : Sprache) : Wertung :=
 
 /-! ## Partieller Berufszugang (§ 33) -/
 
-/-- § 33 Abs 1: Die Behörde „hat“ zu gewähren, wenn alle Voraussetzungen erfüllt sind.
-    @key 20012578/p33/abs1 -/
-def partiellerZugang (teilQualifikationVollDort : Bool)
+/-- § 33 Abs 1 und 2: Die Behörde „hat“ zu gewähren, wenn alle Voraussetzungen erfüllt sind. Nach Abs 2 gelten die §§ 27 bis 31,
+    daher auch die vollständigen Unterlagen des § 28 Abs 1.
+    @key 20012578/p33/abs1
+    @key 20012578/p33/abs2 -/
+def partiellerZugang (u : Unterlagen) (teilQualifikationVollDort : Bool)
     (ausgleichWaereVolleAusbildung taetigkeitenTrennbar keineAllgemeininteressen : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool teilQualifikationVollDort)
+  Wertung.und (Wertung.ofBool (vollstaendig u && teilQualifikationVollDort))
     (Wertung.und ausgleichWaereVolleAusbildung (Wertung.und taetigkeitenTrennbar keineAllgemeininteressen))
 
 /-- § 33 Abs 3: unter der Bezeichnung des Herkunftsstaats mit Hinweis, gegebenenfalls zusätzlich der deutschen Bezeichnung laut
@@ -232,7 +237,7 @@ example : zugangAm ⟨2024, 12, 31⟩ .masterPsychotherapie true = none ∧
 
 /-! ## Sätze -/
 
-/-- Berechtigt ist, wer eingetragen ist, gleich was sonst erfüllt ist. -/
+/-- Berechtigt ist, wer eingetragen ist, gleich was sonst erfüllt ist (entfaltet nur die Definition). -/
 theorem berechtigt_erst_mit_eintragung (a : Bool) :
     berechtigtZurAusuebung a false = false ∧ berechtigtZurAusuebung a true = true := ⟨rfl, rfl⟩
 
@@ -247,8 +252,9 @@ theorem aussetzung_sechs_monate :
 
 /-- Zwei Jahre ab dem Aussetzungsantrag (15. Jänner 2027 bis 15. Jänner 2029, einem Montag). -/
 theorem einstellung_zwei_jahre :
-    einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ false = .nein ∧ einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ false = .ja ∧
-    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ true = .nein := by decide +kernel
+    einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ none = .nein ∧ einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ none = .ja ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 15⟩) = .nein ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 16⟩) = .ja := by decide +kernel
 
 /-- Vier Monate ab den vollständigen Unterlagen: 1. März bis 1. Juli 2027. -/
 theorem vier_monate :
@@ -268,8 +274,9 @@ example : nachweiseFrisch ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 2⟩ = .
 example : sprachkenntnisseNachgewiesen ⟨true, .nein, false⟩ = .ja ∧ sprachkenntnisseNachgewiesen ⟨false, .nein, true⟩ = .offen ∧
     sprachkenntnisseNachgewiesen ⟨false, .nein, false⟩ = .nein := by decide
 
-example : partiellerZugang true .ja .ja .ja = .ja ∧ partiellerZugang true .ja .nein .ja = .nein ∧
-    partiellerZugang false .ja .ja .ja = .nein := by decide
+example : partiellerZugang ⟨true, true, true, true, true, true⟩ true .ja .ja .ja = .ja ∧ partiellerZugang ⟨true, true, true, true, true, true⟩ true .ja .nein .ja = .nein ∧
+    partiellerZugang ⟨true, true, true, true, true, true⟩ false .ja .ja .ja = .nein ∧
+    partiellerZugang ⟨true, true, false, true, true, true⟩ true .ja .ja .ja = .nein := by decide
 example : partiellPflichtenErfuellt true true false false true = true ∧ partiellPflichtenErfuellt true true true false true = false := by
   decide
 

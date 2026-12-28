@@ -66,10 +66,12 @@ Berufssitz nach dem Gesetz von 1990 wurde nicht untersucht.
 
 ## Nicht modelliert
 
+* Aus anderen Teilen des Gesetzes, mit Rechtsfolgen, in keinem Modul abgebildet: § 23 Abs 4 (fakultative Daten), Abs 6 und 10
+  (Aufbewahrung und Löschung), § 64 (Vernichtung von Dokumentationen nach dem Gesetz von 1990) und § 65 (Verständigungs- und
+  Auskunftspflichten der Behörden und Gerichte).
+
 * @nicht-modelliert 20012578/p37/abs1: Begriff der Berufsausübung, Verweis auf §§ 6 und 7.
 * @nicht-modelliert 20012578/p37/abs3: Einzel-, Paar- oder Gruppensetting: erlaubt, ohne Voraussetzung.
-* @nicht-modelliert 20012578/p38/abs4: besondere Anforderungen, Erreichbarkeit und bestmöglicher barrierefreier Zugang: Wertungen
-  ohne eigenes Maß.
 * @nicht-modelliert 20012578/p52/abs2/satz2: Feststellung durch Bescheid der Landeshauptfrau bzw. des Landeshauptmanns und
   Benachrichtigung.
 * @nicht-modelliert 20012578/p52/abs5: Wahrnehmung von Amts wegen.
@@ -101,7 +103,7 @@ structure Praxis where
     den behaltenen Altbestand von mehr als zwei.
     @key 20012578/p37/abs2
     @key 20012578/p59/abs2 -/
-def praxisZulaessig (p : Praxis) : Wertung :=
+def ortsZahlZulaessig (p : Praxis) : Wertung :=
   if p.berufssitze + p.arbeitsorte == 0 then .nein
   else if p.berufssitze ≤ 2 then .ja
   else if p.berufssitze2024 < p.berufssitze then .nein
@@ -119,6 +121,14 @@ def berufssitzErfordernisErfuellt (freiberuflich voruebergehendeDienstleistung :
     @key 20012578/p38/abs3 -/
 def ortGeeignet (ausgestattet : Wertung) (getrenntVomWohnbereich : Wertung) : Wertung :=
   Wertung.und ausgestattet getrenntVomWohnbereich
+
+/-- § 38 Abs 4: besondere Anforderungen der Behandlung, Präsenz und Erreichbarkeit, bestmöglicher barrierefreier Zugang.
+    @key 20012578/p38/abs4 -/
+def sitzAnforderungen (genuegtBehandlung erreichbar barrierefrei : Wertung) : Wertung :=
+  Wertung.und genuegtBehandlung (Wertung.und erreichbar barrierefrei)
+
+example : sitzAnforderungen .ja .ja .ja = .ja ∧ sitzAnforderungen .ja .ja .offen = .offen ∧
+    sitzAnforderungen .nein .ja .ja = .nein := by decide
 
 /-- § 38 Abs 5: Kennzeichnung mit Name, Berufsbezeichnung und Cluster („zumindest“).
     @key 20012578/p38/abs5 -/
@@ -174,29 +184,31 @@ def giltAlsBeendet (p : Praxis) (aufgefordert mitgeteilt : Bool) : Bool :=
   p.berufssitze + p.arbeitsorte == 0 && aufgefordert && !mitgeteilt
 
 /-- § 52 Abs 3, 4: Nach der Streichung sind die Daten zehn Jahre aufzubewahren, länger, wenn der Schutz der öffentlichen
-    Gesundheit es erfordert. Ergebnis ist der frühestmögliche Tag des Fristablaufs.
+    Gesundheit es erfordert. Ergebnis ist der frühestmögliche Tag des Fristablaufs. Streichung und nichtöffentliche Evidenz selbst sind nicht
+    abgebildet.
     @key 20012578/p52/abs3
     @key 20012578/p52/abs4 -/
 def aufbewahrungsendeNachStreichung (gestrichen : Datum) : Datum := gestrichen.plusJahre 10
 
 /-! ## Mit Stichtag -/
 
-/-- `praxisZulaessig` für den Tag `stichtag`; `none` vor dem Inkrafttreten. -/
-def praxisZulaessigAm (stichtag : Datum) (p : Praxis) : Option Wertung :=
-  if Datum.lt stichtag inkraft then none else some (praxisZulaessig p)
+/-- `ortsZahlZulaessig` für den Tag `stichtag`; `none` vor dem Inkrafttreten. -/
+def ortsZahlZulaessigAm (stichtag : Datum) (p : Praxis) : Option Wertung :=
+  if Datum.lt stichtag inkraft then none else some (ortsZahlZulaessig p)
 
 /-- `onlineZulaessig` für eine Leistung am Tag `stichtag`; `none` vor dem Inkrafttreten. -/
 def onlineZulaessigAm (stichtag : Datum) (o : Online) : Option Wertung :=
   if Datum.lt stichtag inkraft then none else some (onlineZulaessig o)
 
-example : praxisZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false⟩ = none ∧
-    praxisZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false⟩ = some .ja ∧
+example : ortsZahlZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false⟩ = none ∧
+    ortsZahlZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false⟩ = some .ja ∧
     onlineZulaessigAm ⟨2024, 12, 31⟩ ⟨.telefon, .ja, true, .ja⟩ = none ∧
     onlineZulaessigAm ⟨2025, 1, 1⟩ ⟨.telefon, .ja, true, .ja⟩ = some .offen := by decide
 
 /-! ## Sätze -/
 
-/-- Freiberuflich ohne Berufssitz geht nicht, auch mit Arbeitsort; vorübergehende Dienstleistung braucht keinen. -/
+/-- Freiberuflich ohne Berufssitz geht nicht, auch mit Arbeitsort; vorübergehende Dienstleistung braucht keinen (entfaltet nur
+    die Definition). -/
 theorem ohne_berufssitz_nicht (n m : Nat) (b : Bool) :
     berufssitzErfordernisErfuellt true false ⟨0, n, m, b⟩ = false ∧
     berufssitzErfordernisErfuellt true true ⟨0, n, m, b⟩ = true ∧
@@ -205,10 +217,10 @@ theorem ohne_berufssitz_nicht (n m : Nat) (b : Bool) :
 
 /-- Zwei Berufssitze ja, drei neue nein; drei alte bleiben, vier statt drei nicht. -/
 theorem berufssitze_grenzen :
-    praxisZulaessig ⟨2, 3, 0, false⟩ = .ja ∧ praxisZulaessig ⟨3, 0, 2, false⟩ = .nein ∧
-    praxisZulaessig ⟨3, 0, 3, false⟩ = .ja ∧ praxisZulaessig ⟨4, 0, 3, false⟩ = .nein ∧
-    praxisZulaessig ⟨3, 0, 4, true⟩ = .offen ∧ praxisZulaessig ⟨0, 1, 0, false⟩ = .ja ∧
-    praxisZulaessig ⟨0, 0, 3, false⟩ = .nein := by decide
+    ortsZahlZulaessig ⟨2, 3, 0, false⟩ = .ja ∧ ortsZahlZulaessig ⟨3, 0, 2, false⟩ = .nein ∧
+    ortsZahlZulaessig ⟨3, 0, 3, false⟩ = .ja ∧ ortsZahlZulaessig ⟨4, 0, 3, false⟩ = .nein ∧
+    ortsZahlZulaessig ⟨3, 0, 4, true⟩ = .offen ∧ ortsZahlZulaessig ⟨0, 1, 0, false⟩ = .ja ∧
+    ortsZahlZulaessig ⟨0, 0, 3, false⟩ = .nein := by decide
 
 /-- Ohne Notwendigkeit oder ohne Einvernehmen keine Online-Psychotherapie, was auch sonst gilt. -/
 theorem online_ohne_notwendigkeit (o : Online) (h : o.notwendig = .nein ∨ o.einvernehmen = false) :
