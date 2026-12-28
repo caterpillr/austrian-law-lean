@@ -1,3 +1,5 @@
+import AustrianLawLean.NOeJagdG.Abschuss
+import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
@@ -56,6 +58,8 @@ import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.OoeJagdG.Abschuss
+import AustrianLawLean.VbgJagdG.Abschuss
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -486,5 +490,27 @@ theorem jagd_krankes_wild_sbg :
 /-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
 theorem jagd_krankes_wild_ktn :
     KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
+
+/-- Abschussmeldung in Oberösterreich: zwei Wochen (§ 46 Abs 1 Oö. Jagdgesetz 2024). -/
+theorem jagd_abschuss_ooe :
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 15⟩ = some .ja ∧
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 16⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Vorarlberg: eine Woche (§ 42 Abs 2 Jagdgesetz). -/
+theorem jagd_abschuss_vbg :
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein := by decide +kernel
+
+/-- Unverzüglich in Niederösterreich: Schalenwild in die Abschussliste, krankes Wild über die Verfügung hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 74 Abs 1, 83 Abs 5, 84 Abs 2 NÖ JagdG). -/
+theorem jagd_unverzueglich_noe :
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false false = [.abschussliste] ∧
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
+
+/-- Unverzüglich im Burgenland: jedes Wild in die Abschussliste, krankes Wild über den Plan hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 84 Abs 3, 85 Abs 1 Bgld. Jagdgesetz 2017). -/
+theorem jagd_unverzueglich_bgld :
+    BgldJagdG.Abschuss.unverzueglicheMeldungen false = [.abschussliste] ∧
+    BgldJagdG.Abschuss.unverzueglicheMeldungen true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht
