@@ -66,7 +66,8 @@ betrifft die Zusammensetzung eines Verbandsvorstandes und entscheidet keine der 
   Zeitablauf, an dem keine Handlung hängt, wird nicht verschoben. Ob nach einem Einspruch die vier und sechs Wochen noch laufen,
   sagt der Text nicht: `offen`.
 * **Zwei Monate (§ 31 Abs 1 lit c):** Ein Zeitraum vom ersten bis zum letzten versäumten Tag ist zwei Monate lang, wenn er den
-  Tag mit derselben Zahl zwei Monate später erreicht. Endet er genau einen Tag davor, ist das Ergebnis `offen`.
+  Tag mit derselben Zahl zwei Monate später erreicht. Endet er genau einen Tag davor, ist das Ergebnis `offen`. Liegen die
+  versäumten Tage näher beisammen, gilt nur dann `nein`, wenn vor Ablauf der zwei Monate wieder teilgenommen wurde.
 * **Aufforderung nach § 27 Abs 3:** § 31 Abs 1 lit c nennt sie nicht als Voraussetzung, § 27 Abs 3 verlangt sie mit Hinweis auf
   diese Rechtsfolge. Ohne sie ist der Grund des Fernbleibens `offen`.
 * **Verzicht:** ‚Eigenhändig unterschrieben‘ und ‚schriftlich‘ sind Tatsachen der Eingabe.
@@ -130,13 +131,19 @@ theorem nichtig_unterbleibt_nie (tag ende : Datum) : wahlUnterbleibt .aufloesung
 
 /-- § 20 Abs 2 mit § 37 Abs 1 und 2: Selbstauflösung: beschlussfähig (in der zweiten Sitzung mit der Hälfte) und zwei Drittel der Anwesenden (Enthaltung gilt nach § 39 Abs 2
 als Ablehnung). -/
-def aufloesungBeschlossen (ja anwesend mitglieder : Nat) (vorsitzAnwesend zweiteSitzung : Bool) : Wertung :=
-  Wertung.und (AustrianLawLean.KtnAGO.Vorstand.beschlussfaehig anwesend mitglieder vorsitzAnwesend zweiteSitzung)
-    (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend))
+def aufloesungBeschlossen (tag endeWahlabschnitt : Datum) (ja anwesend mitglieder : Nat) (vorsitzAnwesend zweiteSitzung : Bool) :
+    Option Wertung :=
+  seit beginn19 tag
+    (if Datum.lt endeWahlabschnitt tag then .nein else
+      Wertung.und (AustrianLawLean.KtnAGO.Vorstand.beschlussfaehig anwesend mitglieder vorsitzAnwesend zweiteSitzung)
+        (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend)))
 
 /-- 14 von 21 Anwesenden bei 23 Mitgliedern reichen, 13 nicht. -/
-example : aufloesungBeschlossen 14 21 23 true false = .ja ∧ aufloesungBeschlossen 13 21 23 true false = .nein ∧
-    aufloesungBeschlossen 12 12 23 true false = .nein ∧ aufloesungBeschlossen 12 12 23 true true = .ja := by decide +kernel
+example : aufloesungBeschlossen ⟨2026, 6, 1⟩ ⟨2027, 2, 28⟩ 14 21 23 true false = some .ja ∧
+    aufloesungBeschlossen ⟨2026, 6, 1⟩ ⟨2027, 2, 28⟩ 13 21 23 true false = some .nein ∧
+    aufloesungBeschlossen ⟨2026, 6, 1⟩ ⟨2027, 2, 28⟩ 12 12 23 true false = some .nein ∧
+    aufloesungBeschlossen ⟨2026, 6, 1⟩ ⟨2027, 2, 28⟩ 12 12 23 true true = some .ja ∧
+    aufloesungBeschlossen ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ 14 21 23 true false = some .nein := by decide +kernel
 
 /-! ## Erste Sitzung (§ 21) -/
 
@@ -155,10 +162,13 @@ def einberufungRechtzeitig (w : Wahl) (einberufen : Datum) : Option Wertung :=
     (if w.nichtig || w.einspruch then .offen else binnenTagen w.wahltag einberufen 28)
 
 /-- § 21 Abs 1 Satz 2: Die Einberufung hat so zu erfolgen, dass der Gemeinderat innerhalb von sechs Wochen nach der Wahl zur
-ersten Sitzung zusammentreten kann; gerechnet wird der Tag der Sitzung. Bei Nichtigerklärung oder Einspruch `offen`. -/
+ersten Sitzung zusammentreten kann; gerechnet wird der Tag der Sitzung. Ein späterer Sitzungstag allein zeigt nicht, dass zu spät
+einberufen wurde (der Text sagt ‚kann‘): dann `offen`, ebenso bei Nichtigerklärung oder Einspruch. -/
 def ersteSitzungRechtzeitig (w : Wahl) (sitzung : Datum) : Option Wertung :=
   seit beginn21 w.wahltag
-    (if w.nichtig || w.einspruch then .offen else binnenTagen w.wahltag sitzung 42)
+    (if w.nichtig || w.einspruch then .offen else match binnenTagen w.wahltag sitzung 42 with
+      | .nein => .offen
+      | antwort => antwort)
 
 /-- Nach Nichtigerklärung der Wahl ist auch eine frühe Einberufung weder rechtzeitig noch verspätet. -/
 example : einberufungRechtzeitig ⟨⟨2027, 2, 28⟩, false, true⟩ ⟨2027, 3, 10⟩ = some .offen := by decide +kernel
@@ -339,6 +349,8 @@ structure Mitglied where
   ferngeblieben : Option (Datum × Datum)
   /-- Innerhalb dieses Zeitraumes wurde an einer Sitzung teilgenommen; dann ist er nicht „ununterbrochen“. -/
   dazwischenTeilgenommen : Bool
+  /-- Die nächste nach dem letzten versäumten Tag wieder besuchte Sitzung; `none`: keine bekannt. -/
+  naechsteTeilnahme : Option Datum
   triftigerGrund : Wertung
   /-- Schriftliche Aufforderung des Bürgermeisters nach § 27 Abs 3 mit Hinweis auf die Rechtsfolgen. -/
   aufgefordert : Bool
@@ -349,12 +361,26 @@ def verzoegert (m : Mitglied) : Wertung :=
   | some (a, b) => Wertung.und (zweiMonate a b) m.schuldhaft
   | none => .nein
 
+/-- § 31 Abs 1 lit c: Zeitraum ohne Teilnahme. Liegen die versäumten Tage weniger als zwei Monate auseinander, steht `nein` nur
+fest, wenn vor Ablauf der zwei Monate wieder teilgenommen wurde. -/
+def zeitraumOhneTeilnahme (von bis_ : Datum) (naechste : Option Datum) : Wertung :=
+  match zweiMonate von bis_ with
+  | .nein => match naechste with
+    | some t => if Datum.lt bis_ t && Datum.lt t (von.plusMonate 2) then .nein else .offen
+    | none => .offen
+  | antwort => antwort
+
+/-- Versäumt am 15. Jänner und 1. März 2027: mit Teilnahme am 10. März nein, erst am 3. Mai offen. -/
+example : zeitraumOhneTeilnahme ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 10⟩) = .nein ∧
+    zeitraumOhneTeilnahme ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 5, 3⟩) = .offen ∧
+    zeitraumOhneTeilnahme ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ none = .offen := by decide +kernel
+
 /-- § 31 Abs 1 lit c zweiter Fall, für den eingegebenen Zeitraum: Er muss ununterbrochen sein. -/
 def abwesend (m : Mitglied) : Wertung :=
   match m.ferngeblieben with
   | some (a, b) =>
       if m.dazwischenTeilgenommen then .nein
-      else Wertung.und (Wertung.und (zweiMonate a b) (Wertung.nicht m.triftigerGrund))
+      else Wertung.und (Wertung.und (zeitraumOhneTeilnahme a b m.naechsteTeilnahme) (Wertung.nicht m.triftigerGrund))
         (if m.aufgefordert then .ja else .offen)
   | none => .nein
 
@@ -366,7 +392,7 @@ def verlustGrund (stichtag : Datum) (m : Mitglied) : Option Wertung :=
 
 /-- Beispieldaten: ein Mitglied, das zwei Monate ohne triftigen Grund fehlte. -/
 def musterFern : Mitglied :=
-  ⟨false, false, false, none, .offen, some (⟨2027, 1, 10⟩, ⟨2027, 3, 10⟩), false, .nein, true⟩
+  ⟨false, false, false, none, .offen, some (⟨2027, 1, 10⟩, ⟨2027, 3, 10⟩), false, none, .nein, true⟩
 
 example : verlustGrund ⟨2027, 3, 11⟩ musterFern = some .ja ∧
     verlustGrund ⟨2027, 3, 11⟩ { musterFern with triftigerGrund := .ja } = some .nein ∧

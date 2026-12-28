@@ -72,7 +72,8 @@ Frage, wer für die Gemeinde Beschwerde erhebt; die modellierte Mehrheit nach Ab
 
 ## Nicht modelliert
 
-* § 28 (Rechte der Mitglieder, Akteneinsicht); § 29 Abs 4 und 5 (Höhe der Bezüge: Eingabe), Abs 7 bis 10 (Reisegebühren),
+* § 28 (Rechte der Mitglieder; darunter das Zuhören in fremden Ausschüssen, nicht für Vorstandsmitglieder im
+  Kontrollausschuss, und die Akteneinsicht ab Bekanntgabe der Tagesordnung, nicht bei Befangenheit); § 29 Abs 4 und 5 (Höhe der Bezüge: Eingabe), Abs 7 bis 10 (Reisegebühren),
   Abs 13 (Volkszahl), Abs 14 (Anpassung).
 * § 41 Abs 2 (Reihenfolge der Abstimmung), Abs 5 (Katalog der Geschäftsordnungsanträge); § 41a Abs 2 und 3; § 44
   (Ordnungsbestimmungen); § 47 Abs 2; § 48 Abs 1, 3 und 4; § 49 Abs 1, 4 und 7; § 50 Abs 1 bis 4.
@@ -114,6 +115,7 @@ den nach Abs 14 angepassten. -/
 def imRahmen (stichtag : Datum) (r : Rahmen) (betrag : Nat) : Option Bool :=
   seit beginn29 stichtag (decide (r.mindestens ≤ betrag ∧ betrag ≤ r.hoechstens))
 
+/-- Gerechnet gegen die Stammbeträge, nicht gegen die angepassten Beträge des Jahres. -/
 example : imRahmen ⟨2026, 1, 1⟩ (stammRahmen 5000) 17000 = some true ∧ imRahmen ⟨2026, 1, 1⟩ (stammRahmen 5000) 17001 = some false ∧
     imRahmen ⟨2026, 1, 1⟩ (stammRahmen 5000) 6999 = some false ∧ imRahmen ⟨2024, 12, 20⟩ (stammRahmen 5000) 10000 = none := by
   decide +kernel
@@ -127,10 +129,10 @@ inductive Funktion where
   deriving DecidableEq, Repr
 
 /-- § 29 Abs 2 Satz 5 und Abs 3: doppeltes Ausmaß. `bezugsberechtigt`: Anspruch auf einen Bezug nach Abs 4 bis 6 oder als
-Bürgermeister; dann gebührt kein Sitzungsgeld. -/
-def sitzungsgeld (stichtag : Datum) (betrag : Nat) (f : Funktion) (bezugsberechtigt : Bool) : Option Nat :=
+Bürgermeister; dann gebührt kein Sitzungsgeld. `teilgenommen`: an dieser Sitzung als Mitglied (Ersatzmitglied) teilgenommen. -/
+def sitzungsgeld (stichtag : Datum) (betrag : Nat) (f : Funktion) (bezugsberechtigt teilgenommen : Bool) : Option Nat :=
   seit beginn29 stichtag
-    (if bezugsberechtigt then 0 else match f with
+    (if bezugsberechtigt || !teilgenommen then 0 else match f with
       | .mitglied => betrag
       | .vorstandInVorstandssitzung | .ausschussObmann => 2 * betrag)
 
@@ -146,9 +148,10 @@ theorem ersatz_einmal (n m betrag : Nat) (hn : 0 < n) (hm : 0 < m) :
 
 example : sitzungsgelderJeSitz 3 10000 = sitzungsgelderJeSitz 1 10000 := ersatz_einmal 3 1 10000 (by decide) (by decide)
 
-example : sitzungsgeld ⟨2026, 1, 1⟩ 10000 .ausschussObmann false = some 20000 ∧
-    sitzungsgeld ⟨2026, 1, 1⟩ 10000 .mitglied false = some 10000 ∧
-    sitzungsgeld ⟨2026, 1, 1⟩ 10000 .vorstandInVorstandssitzung true = some 0 := by decide +kernel
+example : sitzungsgeld ⟨2026, 1, 1⟩ 10000 .ausschussObmann false true = some 20000 ∧
+    sitzungsgeld ⟨2026, 1, 1⟩ 10000 .mitglied false true = some 10000 ∧
+    sitzungsgeld ⟨2026, 1, 1⟩ 10000 .mitglied false false = some 0 ∧
+    sitzungsgeld ⟨2026, 1, 1⟩ 10000 .vorstandInVorstandssitzung true true = some 0 := by decide +kernel
 
 /-- § 29 Abs 6: Wird die Funktion nicht während des vollen Monats ausgeübt, je Tag ein Dreißigstel, in Cent als Bruch. -/
 def anteiligerBezug (bezug tage : Nat) (vollerMonat : Bool) : Rat :=

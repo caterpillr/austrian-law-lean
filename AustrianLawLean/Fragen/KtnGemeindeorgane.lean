@@ -62,7 +62,7 @@ theorem frage_ktn_haftung_uebertragen :
 **Antwort:** Nein. Haben Sie keinen Anspruch auf einen Bezug, bekommen Sie als Obmann das Doppelte (im Modell für die Sitzung Ihres
 Ausschusses), auch wenn Sie mehrere Obmannfunktionen ausüben; mit Anspruch auf einen Bezug gebührt gar kein Sitzungsgeld. -/
 theorem frage_ktn_sitzungsgeld_obmann :
-    AustrianLawLean.KtnAGO.Fragerecht.sitzungsgeld ⟨2026, 1, 1⟩ 10000 .ausschussObmann false = some 20000 := by
+    AustrianLawLean.KtnAGO.Fragerecht.sitzungsgeld ⟨2026, 1, 1⟩ 10000 .ausschussObmann false true = some 20000 := by
   decide +kernel
 
 /-- **Frage:** Sie haben in Kärnten diesen Monat schon zwei Fragen für die Fragestunde eingebracht. Muss der Bürgermeister eine

@@ -87,8 +87,8 @@ Abfragen wie in `KtnAGO/Mandate.lean` (28. Dezember 2026), dazu § 34 bei VwGH, 
 
 * § 26 Abs 2a (Obmänner der übrigen Ausschüsse nach dem Verhältniswahlrecht), Abs 3 Satz 2 (Verweis auf § 24), Abs 6, 7, 9 bis 11a,
   13, 14 und § 26a.
-* § 34 Abs 1 bis 3, 5, 7, 8 (Zuständigkeit, Richtlinien, Straßenpolizei, besondere Aufgaben); Abs 4 letzter Satz (Herabsetzung der
-  Obergrenze durch die Geschäftsordnung): die Obergrenze ist die des Gesetzes.
+* § 34 Abs 1 bis 3, 5, 7, 8 (Zuständigkeit, Richtlinien, Straßenpolizei, besondere Aufgaben); ob und auf welchen Betrag die
+  Geschäftsordnung die Obergrenze herabsetzt (Abs 4 letzter Satz), ist eine Eingabe.
 -/
 
 -- Modultabelle: §§ 26, 34 Abs 4 und 6 K-AGO (Ausschüsse, Obmann des Kontrollausschusses, Übertragung) | `nie_buergermeisterpartei`, `luecke_abs5a`, `abs6_nie`
@@ -141,10 +141,12 @@ def kontrollGroesse (stichtag : Datum) (gemeinderaete : Nat) : Option (Option Na
 example : kontrollGroesse ⟨2026, 6, 1⟩ 23 = some (some 6) ∧ kontrollGroesse ⟨2027, 3, 1⟩ 23 = none := by decide +kernel
 
 /-- § 26 Abs 2 Satz 3: Eine Partei mit mindestens zwei Mitgliedern, die nicht vertreten ist, darf ein weiteres Mitglied nennen. -/
-def weiteresKontrollmitglied (mandate : Nat) (vertreten : Bool) : Bool := decide (2 ≤ mandate) && !vertreten
+def weiteresKontrollmitglied (stichtag : Datum) (mandate : Nat) (vertreten : Bool) : Option Bool :=
+  in26 stichtag (decide (2 ≤ mandate) && !vertreten)
 
-example : weiteresKontrollmitglied 2 false = true ∧ weiteresKontrollmitglied 1 false = false ∧
-    weiteresKontrollmitglied 5 true = false := by decide
+example : weiteresKontrollmitglied ⟨2026, 6, 1⟩ 2 false = some true ∧ weiteresKontrollmitglied ⟨2026, 6, 1⟩ 1 false = some false ∧
+    weiteresKontrollmitglied ⟨2026, 6, 1⟩ 5 true = some false ∧ weiteresKontrollmitglied ⟨2027, 3, 1⟩ 2 false = none := by
+  decide +kernel
 
 /-- § 26 Abs 1 Satz 4: Veränderung oder Verringerung während der Amtsperiode nur mit Zustimmung aller betroffenen
 anspruchsberechtigten Parteien. Geprüft ist nur diese notwendige Bedingung („nur dann, wenn“). -/
@@ -161,7 +163,7 @@ structure Partei where
   /-- Stimmen bei der Gemeinderatswahl. -/
   stimmen : Nat
   imVorstand : Bool
-  /-- Recht auf Wahlvorschlag für ein Vorstandsmitglied (Abs 5a). -/
+  /-- Recht auf Wahlvorschlag für ein Vorstandsmitglied (Ersatzmitglied), Abs 5a. -/
   vorstandsanspruch : Bool
   /-- Rang des Anteils an der Verwaltung, kleiner ist weniger. -/
   anteil : Nat
@@ -383,6 +385,9 @@ structure Aufgabe where
   /-- Summe des Abschnittes 92 im zweitvorangegangenen Finanzjahr in Cent. -/
   abgaben92 : Nat
   bedeckt : Bool
+  /-- § 34 Abs 4 letzter Satz: von der Geschäftsordnung herabgesetzte Obergrenze je Einzelfall in Cent; `none`: nicht
+  herabgesetzt. -/
+  grenzeGeschaeftsordnung : Option Nat
 
 /-- § 34 Abs 4 Satz 2: übersteigt fünf Prozent. -/
 def ueberFuenfProzent (mittel abgaben : Nat) : Bool := decide (abgaben < 20 * mittel)
@@ -392,7 +397,8 @@ die Wertung „im Interesse der Zweckmäßigkeit, Raschheit, Einfachheit und Kos
 def uebertragbar (stichtag : Datum) (a : Aufgabe) (zweckmaessig : Wertung) : Option Wertung :=
   seit beginn34 stichtag
     (if a.art = .sonstige && a.nichtbehoerdlich && a.eigenerWirkungsbereich && !a.anderemOrganUebertragen &&
-        !ueberFuenfProzent a.mittel a.abgaben92 && a.bedeckt then zweckmaessig else .nein)
+        !ueberFuenfProzent a.mittel a.abgaben92 &&
+        a.grenzeGeschaeftsordnung.all (fun g => decide (a.mittel ≤ g)) && a.bedeckt then zweckmaessig else .nein)
 
 /-- § 34 Abs 6: Die vier genannten Angelegenheiten sind nie übertragbar, gleich wie klein die Summe ist. -/
 theorem abs6_nie (t : Datum) (a : Aufgabe) (z : Wertung) (h : a.art ≠ .sonstige) : uebertragbar t a z ≠ some .ja := by
@@ -403,12 +409,13 @@ theorem abs6_nie (t : Datum) (a : Aufgabe) (z : Wertung) (h : a.art ≠ .sonstig
 example : ueberFuenfProzent 50000 1000000 = false ∧ ueberFuenfProzent 50001 1000000 = true := by decide
 
 /-- Beispieldaten: eine kleine, bedeckte, nichtbehördliche Aufgabe. -/
-def musterAufgabe : Aufgabe := ⟨.sonstige, true, true, false, 40000, 1000000, true⟩
+def musterAufgabe : Aufgabe := ⟨.sonstige, true, true, false, 40000, 1000000, true, none⟩
 
 example : uebertragbar ⟨2026, 6, 1⟩ musterAufgabe .ja = some .ja ∧
     uebertragbar ⟨2026, 6, 1⟩ musterAufgabe .offen = some .offen ∧
     uebertragbar ⟨2026, 6, 1⟩ { musterAufgabe with bedeckt := false } .ja = some .nein ∧
     uebertragbar ⟨2026, 6, 1⟩ { musterAufgabe with art := .haftung } .ja = some .nein ∧
+    uebertragbar ⟨2026, 6, 1⟩ { musterAufgabe with grenzeGeschaeftsordnung := some 30000 } .ja = some .nein ∧
     uebertragbar ⟨2022, 12, 31⟩ musterAufgabe .ja = none := by decide +kernel
 
 end AustrianLawLean.KtnAGO.Ausschuesse
