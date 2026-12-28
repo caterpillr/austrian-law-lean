@@ -122,7 +122,8 @@
         "AustrianLawLean/FLAG/Ausschluss.lean",
         "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
-        "AustrianLawLean/FLAG/Kalender.lean"
+        "AustrianLawLean/FLAG/Kalender.lean",
+        "AustrianLawLean/FLAG/WaisenVolljaehrig.lean"
       ]
     },
     {
