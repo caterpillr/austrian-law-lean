@@ -4590,10 +4590,14 @@
 | [`TirVAG/Untersagung.lean`](AustrianLawLean/TirVAG/Untersagung.lean) | §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `vier_tage_grenzen`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre` |
 | [`TirVAG/Veranstalter.lean`](AustrianLawLean/TirVAG/Veranstalter.lean) | §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_grenze` |
 | [`TirVAG/Vollzug.lean`](AustrianLawLean/TirVAG/Vollzug.lean) | §§ 8, 10, 25, 26, 32, 33 Abs 2 Tiroler Veranstaltungsgesetz (Zuständigkeit, Einstellung, Räumung, Auflagen, Verfall) | `einstellung_gruende`, `bezirk_schlaegt_gemeinde` |
+| [`TirWFG/Altfoerderungen.lean`](AustrianLawLean/TirWFG/Altfoerderungen.lean) | § 45 Abs 1 bis 5, 8, 9 TWFG 1991 | `regelQuelle`, `loeschungAlt`, `verwaltungskostenbeitrag` |
 | [`TirWFG/Beihilfe.lean`](AustrianLawLean/TirWFG/Beihilfe.lean) | §§ 11, 17 Abs 4 TWFG 1991 | `anspruchsvoraussetzungen`, `ueber_viertel_immer_belastet`, `einstellungsGrund` |
+| [`TirWFG/Buergschaft.lean`](AustrianLawLean/TirWFG/Buergschaft.lean) | §§ 12, 22 TWFG 1991 | `rueckstandGedeckt`, `zahlungNachBedingung`, `vorrangEinraeumbar` |
 | [`TirWFG/Eigentum.lean`](AustrianLawLean/TirWFG/Eigentum.lean) | §§ 9 Abs 4, 25, 26, 33, 45 Abs 9 und 10 TWFG 1991 | `loeschungsAnspruch`, `nachlassHoechstens`, `beguenstigt_sperrt_fuenf_jahre` |
 | [`TirWFG/Foerderungswerber.lean`](AustrianLawLean/TirWFG/Foerderungswerber.lean) | §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze` |
 | [`TirWFG/Gleichstellung.lean`](AustrianLawLean/TirWFG/Gleichstellung.lean) | §§ 2 Abs 12, 17 Abs 3 bis 7, 17a TWFG 1991 | `ewr_ohne_wartefrist`, `nachkomme_bis_21` |
+| [`TirWFG/Gremien.lean`](AustrianLawLean/TirWFG/Gremien.lean) | §§ 37, 38, 40, 41, 42 TWFG 1991 | `vorschlagsrechte`, `beschlussfaehig`, `fachausschuss_ohne_vorsitz` |
+| [`TirWFG/Kreditbedingungen.lean`](AustrianLawLean/TirWFG/Kreditbedingungen.lean) | §§ 6, 23 Abs 3 und 4, 31, 32 TWFG 1991 | `kreditZulaessig`, `fixzins_ohne_deckel`, `hoechstsatz_negativer_euribor` |
 | [`TirWFG/Kuendigung.lean`](AustrianLawLean/TirWFG/Kuendigung.lean) | §§ 23, 24, 45 Abs 9 TWFG 1991 | `kuendigungsPflicht`, `faelligstellungMoeglich`, `vorwohnung_eigentum` |
 | [`TirWFG/Nutzung.lean`](AustrianLawLean/TirWFG/Nutzung.lean) | § 18 Abs 3 bis 5 TWFG 1991 | `ausnahme_nie_ausgeschlossen`, `miete_ohne_staatsbuergerschaft` |
 | [`TJG/Aufenthalt.lean`](AustrianLawLean/TJG/Aufenthalt.lean) | §§ 14, 16 TJG (Veranstaltungen, Gasträume, Nächtigung) | `kinder_begleitet_bis_24`, `gasthaus_kind_allein_nie` |

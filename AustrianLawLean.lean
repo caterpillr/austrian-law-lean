@@ -2535,6 +2535,7 @@ import AustrianLawLean.Fragen.TirGemeindedienst
 import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
+import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -5336,10 +5337,14 @@ import AustrianLawLean.TirVAG.Pflichten
 import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
+import AustrianLawLean.TirWFG.Altfoerderungen
 import AustrianLawLean.TirWFG.Beihilfe
+import AustrianLawLean.TirWFG.Buergschaft
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TirWFG.Gleichstellung
+import AustrianLawLean.TirWFG.Gremien
+import AustrianLawLean.TirWFG.Kreditbedingungen
 import AustrianLawLean.TirWFG.Kuendigung
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TJG.Aufenthalt
