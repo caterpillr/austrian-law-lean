@@ -15,3 +15,7 @@ Die geänderten Rechnungen zu §§ 11, 35 und 45 und die Verweise in §§ 49 bis
 ## Rest
 
 * Die Materialien zu § 33a und die Rechtsprechung zu § 27 Abs 7 sind nicht durchgesehen.
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `c18cb76be`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
