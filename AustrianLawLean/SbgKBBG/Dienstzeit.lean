@@ -48,8 +48,8 @@ Keine Entscheidung zur gruppenarbeitsfreien Dienstzeit oder zum Urlaub gefunden.
 ## Befunde
 
 * Kindergartengruppen mit höchstens 16 Plätzen geben der Gruppenführung dieselben Stunden wie große Gruppen (`kindergarten_wie_gross`).
-* Bei gleicher Gruppengröße und gleichem Einsatz gibt ein größeres Ausmaß nie eine kleinere Grundzahl
-  (`mehr_ausmass_nie_weniger`).
+* In der Zeile für die pädagogischen Fachkräfte (Abs 1 und 2, ohne die Grundzahl des Abs 2a) gibt bei gleicher Gruppengröße und gleichem
+  Einsatz ein größeres Ausmaß nie eine kleinere Grundzahl (`mehr_ausmass_nie_weniger`).
 
 ## Geltungsbeginn
 

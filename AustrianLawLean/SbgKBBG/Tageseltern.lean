@@ -48,7 +48,9 @@ Jahren sind auf die Höchstzahlen gemäß Z 1 und 2 anzurechnen.“
 * **Grundausbildung offen bei anderem Abschluss** (§ 37c Abs 6): Der Wortlaut verlangt die Bedingung, wenn „die Grundausbildung für Tageseltern (§ 37a Abs 1
   Z 1) nicht abgeschlossen“ ist, auch wenn die Person über den Abschluss nach Z 2 fachlich geeignet ist. Das Modell antwortet dort `offen`.
 * **Vollendung des 14. Lebensjahres** (§ 42 Abs 1a): Für am 1. September Geborene hängt das Kinderbetreuungsjahr davon ab, ob das Lebensjahr
-  am Geburtstag oder schon mit Ablauf des Vortags vollendet ist. Beide Lesarten werden gerechnet.
+  am Geburtstag oder schon mit Ablauf des Vortags vollendet ist. Beide Lesarten werden gerechnet. Für die frühere spricht § 4 Z 3 lit a:
+  Kind ist, wer ‚zu Beginn des jeweiligen Kinderbetreuungsjahres‘ das 14. Lebensjahr noch nicht vollendet hat; wie das neben § 42 Abs 1a wirkt,
+  entscheidet das Modell nicht.
 
 ## Rechtsprechung
 
@@ -321,7 +323,8 @@ def standorteZulaessig (anzahl : Nat) : Bool := decide (anzahl ≤ 2)
 
 example : standorteZulaessig 2 = true ∧ standorteZulaessig 3 = false := by decide
 
-/-- § 39 Abs 1: Untersagung „innerhalb eines Monats, gerechnet ab dem Zeitpunkt der Anzeige“, wenn die Voraussetzungen nicht vorliegen. -/
+/-- § 39 Abs 1: Untersagung „innerhalb eines Monats, gerechnet ab dem Zeitpunkt der Anzeige“, wenn die Voraussetzungen nicht vorliegen. Das Gesetz sagt „hat … zu untersagen“; § 37c Abs 5 (Auflagen) ist „sinngemäß anzuwenden“
+    und nicht mitgerechnet. -/
 def darfUntersagen (anzeige tag : Datum) (voraussetzungen : Wertung) : Wertung :=
   voraussetzungen.nicht.und (rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 1) tag)
 
@@ -356,8 +359,9 @@ def alterRegel (b : Belegung) : Wertung :=
   if n ≤ 4 then .ja
   else if 6 < n then .nein
   else if b.aeltere == 0 then (if b.eigeneSchulpflichtig == 0 then .nein else .offen)
+  else if b.juengere == 0 then .offen
   else if b.juengereGanztags && b.aeltereGanztags then .nein
-  else if b.juengere == 0 || b.juengereGanztags || b.aeltereGanztags then .offen
+  else if b.juengereGanztags || b.aeltereGanztags then .offen
   else .ja
 
 /-- **§ 42 Abs 1** ohne abweichende Festlegung im Bescheid: Z 1 oder 2 und höchstens zwei Kinder mit IE. -/
@@ -369,6 +373,9 @@ def zahlZulaessigMitBescheid (b : Belegung) (bescheid : Option Nat) : Wertung :=
   match bescheid with
   | none => zahlZulaessig b
   | some n => Wertung.ofBool (decide (b.mitIE ≤ 2) && decide (anzahl b ≤ n))
+
+/-- Nur ältere Kinder: offen, gleich welcher Wert bei den jüngeren steht. -/
+example : zahlZulaessig ⟨0, 6, 0, true, true, 0, 0⟩ = .offen ∧ zahlZulaessig ⟨0, 6, 0, false, true, 0, 0⟩ = .offen := by decide
 
 /-- Vier kleine Kinder; fünf kleine; sechs mit zwei Schulkindern halbtags; ein eigenes Kind zählt. -/
 example : zahlZulaessig ⟨4, 0, 0, true, false, 0, 0⟩ = .ja ∧ zahlZulaessig ⟨5, 0, 0, false, false, 0, 0⟩ = .nein ∧

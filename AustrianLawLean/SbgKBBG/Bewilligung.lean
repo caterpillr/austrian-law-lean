@@ -54,9 +54,7 @@ Keine Entscheidung zu den hier gerechneten Bestimmungen gefunden.
 ## Befunde
 
 * Die Frist von fünf Monaten für den Antrag auf Genehmigung eines Wechsels des Rechtsträgers (§ 10 Abs 1) hat keine Nachsicht wie § 9 Abs 2.
-* Die Nachsicht bei den Unterlagen privater Rechtsträger (§ 9 Abs 4 letzter Satz) erfasst die Z 1 bis 3, nie das Finanzkonzept der Z 4
-  (`finanzkonzept_immer`).
-* Ein öffentlicher Rechtsträger braucht die persönlichen und wirtschaftlichen Voraussetzungen nicht (`oeffentlich_ohne_paragraph7`).
+* Die Nachsicht bei den Unterlagen privater Rechtsträger (§ 9 Abs 4 letzter Satz) erfasst die Z 1 bis 3, nie das Finanzkonzept der Z 4.
 * Verurteilung der Z 1, gerichtliche Aufsicht und Tätigkeitsverbot (§ 7 Abs 3) wirken auch, wenn eine Prognose oder Wertung offen ist (`feststehend_schlaegt_offen`).
 
 ## Geltungsbeginn
@@ -71,10 +69,11 @@ Funktionen ohne `stichtag` beschreiben den am 28. Dezember 2026 geltenden Text.
 Ansprechperson), die inhaltlichen Anforderungen an Ausweichräumlichkeiten (§ 10c Abs 2), die Anzeige eines Wechsels vertretungsbefugter Personen und der
 Betriebsleitung (§ 10 Abs 2 erster Satz und Abs 3), die Anzeige von Einstellung und Wiederaufnahme (§ 11 Abs 3), die Frist von sechs
 Monaten für ein Betriebskonzept bei Altgenehmigungen (§ 80 Abs 3 Z 1), Auflagen im Rahmen der Aufsicht (§§ 58 ff), die
-Ausnahmen des § 9 Abs 9 als Ermessen der Behörde über die Wertung hinaus.
+Ausnahmen des § 9 Abs 9 als Ermessen der Behörde über die Wertung hinaus, § 9 Abs 6 zweiter Satz (die Prüfung nach § 7 kann entfallen)
+und § 10 Abs 2 zweiter Satz (Untersagung nach der Anzeige).
 -/
 
--- Modultabelle: §§ 6, 7, 9, 10, 10a, 10b, 10c, 11 und 14a S. KBBG 2019 (Salzburg): Genehmigung, Zuverlässigkeit, Antrags- und Entscheidungsfristen, Ruhen | `frueher_nie_schlechter`, `feststehend_schlaegt_offen`, `finanzkonzept_immer`
+-- Modultabelle: §§ 6, 7, 9, 10, 10a, 10b, 10c, 11 und 14a S. KBBG 2019 (Salzburg): Genehmigung, Zuverlässigkeit, Antrags- und Entscheidungsfristen, Ruhen | `frueher_nie_schlechter`, `feststehend_schlaegt_offen`
 
 namespace AustrianLawLean.SbgKBBG.Bewilligung
 
@@ -400,7 +399,7 @@ def beilageErlassbar (b : Beilage) (schonGenehmigtUndNichtAufgelassen : Bool) : 
   | .finanzkonzept => .nein
   | _ => if schonGenehmigtUndNichtAufgelassen then .offen else .nein
 
-/-- Das Finanzkonzept ist nie erlassbar. -/
+/-- Das Finanzkonzept ist nie erlassbar (ausgewiesen: entfaltet die Definition). -/
 theorem finanzkonzept_immer (s : Bool) : beilageErlassbar .finanzkonzept s = .nein := rfl
 
 example : beilageErlassbar .finanzkonzept true = .nein ∧ beilageErlassbar .identitaet true = .offen ∧

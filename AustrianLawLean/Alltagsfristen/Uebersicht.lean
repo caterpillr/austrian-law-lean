@@ -691,7 +691,7 @@ def dauer : Zeile → Dauer
   | .bpggBescheid => .wochen 4
   | .studMeldung => .wochen 2
   | .studAusland => .monate 3
-  | .sbgTageselternBeginn => .jahre 5
+  | .sbgTageselternBeginn => .jahre 1
   | .abgbNichtabstammung => .jahre 2
   | .abgbObsorgeWiderruf => .wochen 8
   | .eheAufhebung => .jahre 1
@@ -2211,11 +2211,13 @@ theorem frei_passt_vertragsbedienstete_laender :
     SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
     (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
 
-/-- Tageseltern Salzburg (§ 37d S. KBBG): Wurde die Betreuung nie aufgenommen, ist die Genehmigung am letzten Tag der Dauer noch
-    aufrecht und am Tag danach erloschen (ohne Verschiebung gerechnet; die Gegenlesart verschiebt nach § 33 Abs 2 AVG). -/
+/-- Tageseltern Salzburg (§ 38c Z 1 S. KBBG): Wurde in den genehmigten Räumen nie betreut, ist ihre Genehmigung am letzten Tag der Dauer
+    noch aufrecht und am Tag danach erloschen (ohne Verschiebung gerechnet; die Gegenlesart verschiebt nach § 33 Abs 2 AVG). -/
 theorem dauer_passt_sbg_tageseltern :
-    SbgKBBG.Tageseltern.genehmigungErloschen ((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩) false ⟨2027, 1, 4⟩ .nieAufgenommen = some .nein ∧
-    SbgKBBG.Tageseltern.genehmigungErloschen ⟨2032, 1, 5⟩ false ⟨2027, 1, 4⟩ .nieAufgenommen = some .ja := by decide +kernel
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen ((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .nein ∧
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen (((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩).plusTage 1) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .ja := by decide +kernel
 
 /-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
     rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei

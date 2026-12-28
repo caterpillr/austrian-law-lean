@@ -35,8 +35,9 @@ theorem frage_wiederaufnahme_nach_fuenf_jahren :
 
 open AustrianLawLean.SbgKBBG.Dienstzeit in
 /-- **Frage:** Eine gruppenführende Pädagogin arbeitet Vollzeit in einer öffentlichen Kindergartengruppe in Salzburg mit nur 12 Plätzen.
-    Stehen ihr wöchentlich mindestens 7 Stunden ohne Gruppenarbeit zu?
-    **Antwort:** Ja. Im Kindergarten gelten unabhängig von der Zahl der Plätze die Werte der großen Gruppen (§ 32 Abs 2). -/
+    Sind für die Gruppenführung wöchentlich mindestens 7 Stunden ohne Gruppenarbeit vorgesehen?
+    **Antwort:** Ja. Im Kindergarten gelten unabhängig von der Zahl der Plätze die Werte der großen Gruppen (§ 32 Abs 2). Die Stunden stehen
+    je Gruppe zu; der Rechtsträger teilt sie zu und kann ein Jahreskontingent festlegen (§ 32 Abs 3). -/
 theorem frage_kindergarten_sieben_stunden :
     gruppenarbeitsfrei ⟨2027, 1, 4⟩ true ⟨true, 12⟩ .gruppenfuehrend 10000 0 = some (.genau 7) := by
   decide
