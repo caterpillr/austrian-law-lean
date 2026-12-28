@@ -99,6 +99,7 @@ example : verwirklicht ⟨2026, 1, 1⟩ (.verordnung true) = some true := by dec
 example : verwirklicht ⟨2026, 1, 1⟩ (.medaille true false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.medaille true true) = some false := by decide +kernel
 example : verwirklicht ⟨2022, 12, 31⟩ (.vorschrift true) = none := by decide +kernel
+example : verwirklicht ⟨2023, 1, 1⟩ (.vorschrift true) = some true := by decide +kernel
 example : hoechststrafe ⟨2023, 1, 1⟩ = some 200000 := by decide +kernel
 example : hoechststrafe ⟨2022, 12, 31⟩ = none := by decide +kernel
 

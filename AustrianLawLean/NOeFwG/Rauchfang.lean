@@ -258,6 +258,8 @@ example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false true .ja = some .ja := by d
 example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false true .offen = some .offen := by decide +kernel
 example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false false .nein = some .ja := by decide +kernel
 example : bekanntgabeErfuellt ⟨2015, 1, 1⟩ true false .ja = none := by decide +kernel
+example : bekanntgabeErfuellt ⟨2016, 1, 1⟩ true false .ja = some .ja := by decide +kernel
+example : nichtbenuetzungAngezeigt ⟨2016, 1, 1⟩ true true = some true := by decide +kernel
 example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ true false = some false := by decide +kernel
 example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ true true = some true := by decide +kernel
 example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ false false = some true := by decide +kernel

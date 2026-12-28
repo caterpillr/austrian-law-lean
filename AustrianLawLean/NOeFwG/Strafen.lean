@@ -217,6 +217,9 @@ example : verwirklicht ⟨2026, 1, 1⟩ (.alarm true) = some true := by decide +
 example : verwirklicht ⟨2026, 1, 1⟩ (.abzeichen true true) = some false := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.abzeichen true false) = some true := by decide +kernel
 example : verwirklicht ⟨2015, 1, 1⟩ (.alarm true) = none := by decide +kernel
+example : verwirklicht ⟨2016, 1, 1⟩ (.alarm true) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.sicherheitswache false false) = some false := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.geraete true false) = some true := by decide +kernel
 example : AustrianLawLean.NOeFwG.Pflichten.hoechststrafe ⟨2026, 1, 1⟩ = some (1000000, 14) := by decide +kernel
 
 end AustrianLawLean.NOeFwG.Strafen
