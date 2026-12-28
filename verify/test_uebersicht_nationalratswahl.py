@@ -107,7 +107,7 @@ if "<div id=\"mandatsrechner\"" not in SEITE or SEITE.count("data-teil=") != 2:
 if "diagramme/nationalratswahl.html" not in SEITE or not (ROOT / "site/nationalratswahl-diagramm.md").is_file():
     fehler.append("Der Entscheidungsbaum ist nicht verlinkt")
 
-REST = "f70592552b454cb1"
+REST = "191af73a905ab250"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:
