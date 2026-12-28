@@ -1,7 +1,11 @@
+import AustrianLawLean.NOeJagdG.Abschuss
+import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
+import AustrianLawLean.KFG.AmSteuer
+import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
@@ -54,12 +58,16 @@ import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.OoeJagdG.Abschuss
+import AustrianLawLean.VbgJagdG.Abschuss
+import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.NOeFwG.Rauchfang
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
 
 Die Seite `meldepflichten.html` ordnet nach dem Ereignis (Umzug, Geburt, Heirat, Arbeit, Leistungen, Todesfall, Fund und
-Verlust, Jagd), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
+Verlust, Haus und Wohnung, Jagd, Fischen), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
 an den Grenzen aus, auf die sich die Zelle „Bis wann“ stützt. Quellen mit Wortlaut und RIS-Nummer stehen in den
 Gesetzesmodulen. Ohne Satz bleiben nur Zeilen, deren Inhalt ein RIS-Verweis ist (Abmeldung nach einem Tod).
 
@@ -136,6 +144,11 @@ theorem umzug_versicherung : ASVG.Meldungen.meldeFrist .sonstige .wohnsitz = .wo
 
 /-- Schule: Eltern melden eine erhebliche Änderung der Angaben unverzüglich (SchUG § 61 Abs 3). -/
 theorem umzug_schule : SchUG.Eltern.meldung true true = some .unverzueglich := by decide
+
+/-- Auto mit ausländischem Kennzeichen: Fahren ohne Zulassung nur einen Monat ab der ersten Einbringung, hier am 10. März 2027 (KFG § 82 Abs 8). -/
+theorem umzug_auslandsauto :
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 10⟩ = some .ja ∧
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 11⟩ = some .nein := by decide +kernel
 
 /-! ## Kind -/
 
@@ -427,6 +440,10 @@ theorem verlust_unverzueglich :
 theorem verlust_zulassungsschein :
     KFG.Zulassungsschein.neuBeantragen ⟨true, false, false⟩ = true ∧ KFG.Zulassungsschein.alterSchein true = .abliefern := by decide
 
+/-- Unfall mit einem geborgten Auto: unverzüglich dem Zulassungsbesitzer melden; mit dem eigenen Auto und ohne fremden Anhänger nicht (KFG § 102 Abs 7). -/
+theorem unfall_geborgtes_auto :
+    KFG.AmSteuer.unfallMelden false none = true ∧ KFG.AmSteuer.unfallMelden true none = false := by decide
+
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :
     WaffG.WaffenFinden.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ .ja = .ja ∧ WaffG.WaffenFinden.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ .ja = .nein ∧
@@ -475,5 +492,51 @@ theorem jagd_krankes_wild_sbg :
 /-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
 theorem jagd_krankes_wild_ktn :
     KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
+
+/-- Abschussmeldung in Oberösterreich: zwei Wochen (§ 46 Abs 1 Oö. Jagdgesetz 2024). -/
+theorem jagd_abschuss_ooe :
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 15⟩ = some .ja ∧
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 16⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Vorarlberg: eine Woche (§ 42 Abs 2 Jagdgesetz). -/
+theorem jagd_abschuss_vbg :
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein := by decide +kernel
+
+/-- Unverzüglich in Niederösterreich: Schalenwild in die Abschussliste, krankes Wild über die Verfügung hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 74 Abs 1, 83 Abs 5, 84 Abs 2 NÖ JagdG). -/
+theorem jagd_unverzueglich_noe :
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false false = [.abschussliste] ∧
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
+
+/-- Unverzüglich im Burgenland: jedes Wild in die Abschussliste, krankes Wild über den Plan hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 84 Abs 3, 85 Abs 1 Bgld. Jagdgesetz 2017). -/
+theorem jagd_unverzueglich_bgld :
+    BgldJagdG.Abschuss.unverzueglicheMeldungen false = [.abschussliste] ∧
+    BgldJagdG.Abschuss.unverzueglicheMeldungen true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
+
+/-- Fangverzeichnis in Salzburg: bis 31. Jänner des folgenden Jahres (§ 10 Abs 1 Sbg. Fischereigesetz 2002). -/
+theorem fischen_fangverzeichnis_sbg :
+    SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 1, 31⟩ = some .ja ∧
+    SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 2, 1⟩ = some .nein := by decide +kernel
+
+/-- Ausfang mit der Gastfischerkarte in Salzburg: nach Beendigung des Fischfanges mitteilen (§ 10 Abs 1 Sbg.
+Fischereigesetz 2002). -/
+theorem fischen_ausfang_gast_sbg :
+    SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧
+    SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true := by decide
+
+/-- Rauchfangkehrer in Niederösterreich beauftragt oder gewechselt: der Gemeinde unverzüglich bekannt geben (§ 17 Abs 3
+NÖ FG 2015). -/
+theorem haus_rauchfang_bekanntgabe_noe :
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ true false .nein = some .nein ∧
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja := by decide +kernel
+
+/-- Länger als ein Jahr unbenützte Feuerstätte in Niederösterreich: dem Rauchfangkehrer schriftlich anzeigen (§ 18 Abs 2
+NÖ FG 2015). -/
+theorem haus_rauchfang_nichtbenuetzung_noe :
+    NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧
+    NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

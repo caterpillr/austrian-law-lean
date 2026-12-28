@@ -67,8 +67,8 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
-* § 1 (Geltungsbereich), § 2 (Begriffe) und § 3 (Konzessionspflicht): ob die Tätigkeit konzessionspflichtig ist, wird nicht
-  geprüft.
+* § 1 (Geltungsbereich, siehe `VbgBergfG.Geltungsbereich`), § 2 (Begriffe) und § 3 (Konzessionspflicht): ob die Tätigkeit
+  konzessionspflichtig ist, prüft dieses Modul nicht.
 * Die Unterscheidung nach Bergführer, Canyoning-Führer und Sportkletterlehrer: § 4 Abs 1 nennt die drei Konzessionen mit denselben
   Voraussetzungen, das Modell gilt für alle drei. Die Prüfungen (§§ 5 bis 7), die Anerkennung (§§ 10, 11) und das Verfahren nach
   § 4 Abs 5 bis 7 (ärztliches Zeugnis, Unionsbürger, Drittstaaten, drei Monate Höchstalter der Nachweise): `Antrag.geeignet` und
@@ -76,7 +76,8 @@ keine Entdeckung.
 * Die Verurteilungen selbst (Art, Gericht, Tilgung) sind Eingaben. Das Modell nimmt die Tilgung nach dem Tilgungsgesetz 1972 als Tatsache.
 * § 18 Abs 2 (Widerruf): dieses Modul nimmt das Datum des Widerrufs nach lit b oder c als Eingabe; die Gründe stehen in
   `VbgBergfG.Befugnis`.
-* Die Ausnahmen für den Ausflugsverkehr (§ 21) und die Verordnungen (Ausbildungskurse, Ausweise, Haftpflicht, Ausflugsverkehr).
+* Der Ausflugsverkehr (§ 21) steht in `VbgBergfG.Ausflugsverkehr`; die Verordnungen (Ausbildungskurse, Ausweise, Haftpflicht,
+  Ausflugsverkehr) sind nicht gelesen.
 * Die Übergangsbestimmungen: § 47 lässt Berechtigungen aus früherem Recht weitergelten (nach der Bergführerordnung zugelassene Sommer- und
   Winterbergführer als konzessionierte Bergführer, Winterbergführer nach Abs 2 nur November bis Mai; Canyoning-Führer mit Prüfung vor dem
   26. Juni 2002; Regeln für Wanderführer und Sportlehrer). Dieses Modul prüft nur neue Anträge (einiges davon steht in

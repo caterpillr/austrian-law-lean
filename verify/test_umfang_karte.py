@@ -299,16 +299,53 @@ class Ausgabe(unittest.TestCase):
         stand = {"normen": [norm("1", "NOR1", "ABC")]}
         gruppen = [inst("g", "1", "NOR1", "NOR2"), inst("g", "2", "NOR5", "NOR6")]
         svg = uk.zeichnen(umfang_klein(), stand, gruppen)
-        self.assertIn("Anteil an allen Bestimmungen: 4 von 17", svg)
-        self.assertIn("Anteil am Regelungsgehalt (Ziel): 4 von 17", svg)
+        self.assertIn("Erfasst: 4 von 17 Bestimmungen", svg)
         self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
         self.assertIn("Darunter 3 Bestimmungen in 2 kleinen Vorschriften, die als Gruppe erfasst sind", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
-        self.assertIn("Anteil an allen Bestimmungen: 1 von 17", ohne)
+        self.assertIn("Erfasst: 1 von 17 Bestimmungen", ohne)
+        self.assertNotIn("Nicht mitgezählt", svg, "ohne Verträge und Kataloge keine blaue Zone")
         self.assertNotIn('class="m q"', ohne)
+
+    def test_was_nicht_mitzaehlt_in_eigener_zone(self) -> None:
+        """Verträge und Kataloge stehen blau in ihrer eigenen Zone und in keiner Gesamtmenge, auch wenn etwas davon im Modell ist."""
+        umfang = {"stand": "2026-12-09", "gesetze": [*umfang_klein()["gesetze"], {**gesetz("8", 30), "typ": "Vertrag – Frankreich"},
+                                                     {**gesetz("9", 5), "typ": "K (Geltungsbereich)"}]}
+        eintrag = {"kreis": "Bund", "gesetzesnummer": "1", "art": "katalog", "zahl": 3, "status": "eingestuft", "grundlage": "dokumentliste"}
+        katalog = {"eintraege": [eintrag], "staatsvertraege_im_ziel": []}
+        stand = {"normen": [norm("1", "NOR1", "ABC"), norm("8", "NOR8")]}
+        svg = uk.zeichnen(umfang, stand, [], katalog)
+        self.assertIn("Erfasst: 1 von 14 Bestimmungen (7,14 %) in 1 von 4 Gesetzen", svg)
+        self.assertIn("35 in Staatsverträgen und 3 in Lehrplänen und anderen Katalogen", svg)
+        self.assertIn(">Bund · 4 Bestimmungen<" if ">Bund · 4 Bestimmungen<" in svg else ">Bund · 4<", svg)
+        d = uk.karte_daten(umfang, stand, None, [], katalog, {"8": "a.html", "99": "b.html"})
+        self.assertEqual([(z[1], z[3], z[4]) for z in d["gesetze"] if z[0] == "Bund"], [("1", 1, 1), ("2", 2, 0), ("3", 1, 0)])
+        self.assertEqual([(z[1], z[3], z[4]) for z in d["nicht"]], [("1", 3, 0), ("8", 30, 1), ("9", 5, 0)])
+        self.assertEqual(d["v"], {"a.html": ["8"]}, "Nr. 99 steht nicht im RIS")
+
+    def test_echte_daten_teilen_sich_ohne_rest(self) -> None:
+        d = uk.karte_daten(UMFANG, stand_daten.laden(ROOT))
+        z = d["z"]
+        self.assertEqual((sum(g[4] for g in d["gesetze"]), sum(g[3] for g in d["gesetze"])), (z["gehalt"]["x"], z["gehalt"]["n"]))
+        self.assertEqual(sum(g[3] for g in d["nicht"]), z["vertraege"] + z["katalog"] + z["vordruck"])
+        self.assertEqual(sum(g[3] for g in (*d["gesetze"], *d["nicht"])), sum(g["dokumente"] for g in UMFANG["gesetze"]))
+        self.assertTrue(all(0 <= g[6] <= g[4] <= g[3] > 0 for g in (*d["gesetze"], *d["nicht"])))
+        typ = {g["gesetzesnummer"]: g for g in UMFANG["gesetze"] if g["kreis"] == "Bund"}
+        im_ziel = {e["gesetzesnummer"] for e in uk.katalog_daten.laden()["staatsvertraege_im_ziel"]}
+        self.assertEqual([g[1] for g in d["gesetze"] if g[0] == "Bund" and uk.katalog_daten.vertrag(typ[g[1]]) and g[1] not in im_ziel], [])
+
+    def test_verzeichnis_deckt_die_seiten(self) -> None:
+        import laendervertraege as lv
+        v = lv.verzeichnet()
+        self.assertTrue({g["gesetzesnummer"] for g in lv.zweiseitige()} <= set(v))
+        seiten: dict[str, set[str]] = {}   # ein mehrseitiges Übereinkommen kann auf mehreren Seiten stehen
+        for s in lv.daten()["seiten"].values():
+            for nr in (*s["eintraege"], *(m["nr"] for m in s.get("mehrseitig", []))):
+                seiten.setdefault(nr, set()).add(s["datei"])
+        self.assertEqual({nr: v.get(nr) for nr, wo in seiten.items() if v.get(nr) not in wo}, {})
 
     def test_svg_winzige_gruppen_kaesten(self) -> None:
         """Kleine Gruppen-Kästen ohne Titel stehen je Farbe in einem `<path>`, nicht je Kasten in einem `<rect>`."""

@@ -171,10 +171,10 @@ class Texte(unittest.TestCase):
     def test_vordrucke_nur_wenn_abgezogen(self) -> None:
         for vordruck, soll in ((0, False), (4, True)):
             z = {**self.Z, "vordruck": vordruck}
-            self.assertEqual("Vordrucke" in kt.ohne_text(z), soll)
-            seite = kt.seite(z, datei(), GESETZE)
-            self.assertEqual("Katalogen und Vordrucken" in seite, soll)
-        self.assertNotIn("Kataloge", kt.ohne_text({**self.Z, "katalog": 0}))
+            self.assertEqual("in Vordrucken" in kt.nicht_text(z), soll)
+            self.assertIn(kt.nicht_text(z), kt.seite(z, datei(), GESETZE))
+        self.assertNotIn("Katalogen", kt.nicht_text({**self.Z, "katalog": 0}))
+        self.assertEqual(kt.nicht_text({**self.Z, "katalog": 0, "vertraege": 0}), "")
 
     def test_offene_faelle_und_stundentafeln_nur_wenn_da(self) -> None:
         ohne = kt.seite(self.Z, datei(), GESETZE)
@@ -251,13 +251,14 @@ class EchteDaten(unittest.TestCase):
 
     def test_karte_bild_und_seite_dieselben_zahlen(self) -> None:
         karte = uk.karte_daten(self.umfang, self.stand)
-        self.assertEqual((karte["z"], karte["o"]), (self.z, kt.ohne_text(self.z)))
+        self.assertEqual((karte["z"], karte["o"]), (self.z, kt.nicht_text(self.z)))
         bild = uk.zeichnen(self.umfang, self.stand)
         seite = kt.seite(self.z, self.katalog, self.umfang["gesetze"])
-        for a in (self.z["alle"], self.z["gehalt"]):
-            for text in (bild, seite):
-                self.assertIn(f"{uk._z(a['x'])} von {uk._z(a['n'])}", text)
-        self.assertIn(kt.ohne_text(self.z), bild)
+        a, alle = self.z["gehalt"], self.z["alle"]
+        for text in (bild, seite):
+            self.assertIn(f"{uk._z(a['x'])} von {uk._z(a['n'])}", text)
+            self.assertIn(kt.nicht_text(self.z), text)
+            self.assertNotIn(uk._z(alle["n"]), text, "nur die Zielmenge, nicht alle Bestimmungen im RIS")
 
 
 if __name__ == "__main__":

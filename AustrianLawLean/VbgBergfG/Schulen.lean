@@ -58,11 +58,10 @@ kein Treffer.
 
 ## Nicht modelliert
 
-* § 27 Abs 1, 3 Satz 2 zweiter Halbsatz (Verantwortung), Abs 4 (Name) und Abs 6 (Bezeichnungsschutz; die Übertretung nennt § 46
-  Abs 1 lit j).
-* § 28 (Leitung und Anzeigen), § 29 Abs 1 bis 3 (Lehrkräfte, Anwärter), §§ 30 bis 32 (Pflichten, Versicherung, Lehrstoff).
-* § 33 Abs 1 (Verzicht), Abs 4 (Übergang auf die übrigen Inhaber) und Abs 5 (Anhörung).
-* § 34 (Ausflugsverkehr): Berechtigungen nach § 21 oder § 23 Abs 4; `VbgBergfG.Wanderfuehrer.ausflugZulaessig`.
+* § 27 Abs 1, 3 Satz 2 zweiter Halbsatz (Verantwortung) und Abs 4 (Name).
+* §§ 27 Abs 6, 28, 29 Abs 1 bis 3, 31 und 33 Abs 4 stehen in `VbgBergfG.SchulBetrieb`; § 30, § 32 (Lehrstoff, Katalog),
+  § 33 Abs 1 (Verzicht) und Abs 5 (Anhörung) sind nicht modelliert.
+* § 34 (Ausflugsverkehr) steht in `VbgBergfG.Ausflugsverkehr`.
 * § 48 Abs 4 (Erleichterung für Sportkletterschulen): `VbgBergfG.Befugnis.erleichterungKletterschule`.
 
 Keine Rechtsauskunft. Siehe README.

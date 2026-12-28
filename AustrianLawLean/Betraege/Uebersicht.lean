@@ -1,3 +1,5 @@
+import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pensionsanpassung2027
@@ -18,6 +20,7 @@ import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Schuelerfreifahrt
+import AustrianLawLean.FSGGV.AerzteKosten22
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -179,6 +182,16 @@ def schulfahrtbeihilfe : Jahr → List Nat
 def lehrlingsfahrten : Jahr → List Nat
   | .j2026 => [10000, 10001].filterMap (FLAG.Lehrlingsfahrten.lehrbetriebCent ⟨2026, 7, 1⟩ · 3)
   | .j2027 => [10000, 10001].filterMap (FLAG.Lehrlingsfahrten.lehrbetriebCent ⟨2027, 7, 1⟩ · 3)
+
+/-- Studienbeitrag je Semester an Pädagogischen Hochschulen und Universitäten in Cent: der Regelbetrag und der Betrag für Studierende aus
+    Drittstaaten mit Aufenthaltsberechtigung für Studierende (§ 69 HG, § 91 UG). -/
+def studienbeitrag : Jahr → List Nat
+  | _ => [HG.Beitrag.beitragCent, HG.Beitrag.beitragDrittstaatCent]
+
+/-- **Satz:** An der Universität gelten dieselben Beträge wie an der Pädagogischen Hochschule. -/
+theorem studienbeitrag_universitaet_wie_hochschule :
+    UG.Studienbeitrag.beitragStandardCent = HG.Beitrag.beitragCent ∧
+    UG.Studienbeitrag.beitragDrittstaatCent = HG.Beitrag.beitragDrittstaatCent := by decide
 
 /-- Heimbeihilfe je Schuljahr, das im genannten Jahr beginnt: Grundbetrag in Cent. -/
 def heimbeihilfe : Jahr → List Nat
@@ -355,6 +368,16 @@ def orfBeitrag : Jahr → List Nat
   | .j2026 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2026).toList
   | .j2027 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2027).toList
 
+/-- Ärztliches Gutachten für den Führerschein beim sachverständigen Arzt (§ 23 Abs 1 FSG-GV): Gruppe 1 und Gruppe 2, in Cent. -/
+def fuehrerscheinGutachten : Jahr → List Nat
+  | .j2026 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2026, 7, 1⟩ · false false)
+  | .j2027 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2027, 7, 1⟩ · false false)
+
+/-- Volle verkehrspsychologische Untersuchung ohne Umsatzsteuer (§ 23 Abs 3 FSG-GV), in Cent. -/
+def verkehrspsychologie : Jahr → List Nat
+  | .j2026 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2026, 7, 1⟩ .voll).toList
+  | .j2027 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2027, 7, 1⟩ .voll).toList
+
 theorem zeileGeringfuegigkeit : geringfuegigkeit .j2026 = [55110] ∧ geringfuegigkeit .j2027 = [55110] := by decide
 theorem zeileHoechstbeitragsgrundlage : hoechstbeitragsgrundlage .j2026 = [693000] ∧ hoechstbeitragsgrundlage .j2027 = [741000] := by decide
 theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j2027 = [790] := by decide
@@ -376,6 +399,7 @@ theorem zeileHeimbeihilfe : heimbeihilfe .j2026 = [231500] ∧ heimbeihilfe .j20
 theorem zeileFreifahrtEigenanteil : freifahrtEigenanteil .j2026 = [2960] ∧ freifahrtEigenanteil .j2027 = [2960] := by decide
 theorem zeileSchulfahrtbeihilfe : schulfahrtbeihilfe .j2026 = [3000, 4500] ∧ schulfahrtbeihilfe .j2027 = [3000, 4500] := by decide
 theorem zeileLehrlingsfahrten : lehrlingsfahrten .j2026 = [2400, 3600] ∧ lehrlingsfahrten .j2027 = [2400, 3600] := by decide
+theorem zeileStudienbeitrag : studienbeitrag .j2026 = [36336, 72672] ∧ studienbeitrag .j2027 = [36336, 72672] := by decide
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
@@ -410,5 +434,7 @@ theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ z
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
+theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
+theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
 
 end AustrianLawLean.Betraege.Uebersicht

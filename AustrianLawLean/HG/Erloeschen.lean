@@ -111,6 +111,13 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 * **Behinderung nach § 3 BGStG (§ 63a Abs 5):** Ob eine Behinderung im Sinn des § 3 BGStG vorliegt, ist als
   `Wertung` Eingabe des Aufrufers.
 
+## Geltung des Ausscheidens aus dem Dienst (§ 59 Abs 1 Z 9)
+
+`gruende` rechnet Z 9 in der Fassung BGBl. I Nr. 105/2026 (seit 3. Dezember 2026, § 80 Abs 27 HG): jedes Ausscheiden
+außer durch Zeitablauf. Vor diesem Tag erlosch die Zulassung nur bei Entlassung oder Kündigung durch den Dienstgeber;
+für solche Fälle ist das Feld `ausgeschieden` nach `HG.Beurlaubung.ausscheidenLoescht` zu setzen. Auch die Regel zum
+Zeitpunkt (Ende des Semesters, `erloeschenZ9`) steht erst seit diesem Tag im Gesetz.
+
 ## Nicht modelliert
 
 * Die Ausnahme des ersten Semesters von der Meldung der Fortsetzung (§ 55 Abs 1 Satz 2: ‚mit Ausnahme des ersten
@@ -456,11 +463,11 @@ theorem praktikum_ohne_antrag :
 def erloeschenZ9 (ausscheiden semesterEnde : Datum) (vorzeitigeAufloesungVBG : Bool) : Datum :=
   if vorzeitigeAufloesungVBG then ausscheiden else semesterEnde
 
-/-- Beispiele: Scheidet die Lehrerin am 15. November 2026 aus (das Semester endet am 28. Februar 2027), erlischt
-    die Zulassung am 28. Februar 2027; bei vorzeitiger Auflösung am 15. November 2026. -/
+/-- Beispiele: Scheidet die Lehrerin am 15. Dezember 2026 aus (das Semester endet am 28. Februar 2027), erlischt
+    die Zulassung am 28. Februar 2027; bei vorzeitiger Auflösung am 15. Dezember 2026. -/
 theorem beispiel_z9 :
-    erloeschenZ9 ⟨2026, 11, 15⟩ ⟨2027, 2, 28⟩ false = ⟨2027, 2, 28⟩ ∧
-    erloeschenZ9 ⟨2026, 11, 15⟩ ⟨2027, 2, 28⟩ true = ⟨2026, 11, 15⟩ := by
+    erloeschenZ9 ⟨2026, 12, 15⟩ ⟨2027, 2, 28⟩ false = ⟨2027, 2, 28⟩ ∧
+    erloeschenZ9 ⟨2026, 12, 15⟩ ⟨2027, 2, 28⟩ true = ⟨2026, 12, 15⟩ := by
   decide
 
 /-! ## Meldung der Fortsetzung des Studiums (§ 55) -/

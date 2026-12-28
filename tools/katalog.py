@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Kataloge und Vordrucke (`site/katalog.json`) und die beiden Kennzahlen „wie weit ist das Projekt“ (AGENTS.md Abschnitt 1).
+"""Kataloge und Vordrucke (`site/katalog.json`) und die Kennzahl „wie weit ist das Projekt“ (AGENTS.md Abschnitt 1).
 
-* **Anteil am Regelungsgehalt** (Ziel): ohne Bestimmungen, die als Katalog oder Vordruck eingestuft sind, ohne Staatsverträge und
-  ohne Kundmachungen über deren Geltungsbereich (RIS-Typ `Vertrag – …` und `K (Geltungsbereich)`), außer dem, was in
-  `staatsvertraege_im_ziel` steht: ganze Verträge (EMRK samt Protokollen) oder, mit `bestimmungen`, nur die genannten Bestimmungen
-  im Verfassungsrang (Zähler und Nenner nur diese).
-* **Anteil an allen Bestimmungen**: alles, was in `site/umfang.json` steht.
+Gezählt wird der **Regelungsgehalt** (Ziel). Was nicht nachgebaut wird, zählt weder im Zähler noch im Nenner: Bestimmungen, die als
+Katalog oder Vordruck eingestuft sind, Staatsverträge und Kundmachungen über deren Geltungsbereich (RIS-Typ `Vertrag – …` und
+`K (Geltungsbereich)`), außer dem, was in `staatsvertraege_im_ziel` steht: ganze Verträge (EMRK samt Protokollen) oder, mit
+`bestimmungen`, nur die genannten Bestimmungen im Verfassungsrang (Zähler und Nenner nur diese).
 
 Nur Einträge mit `status: "eingestuft"` werden abgezogen; `aufteilung offen` zählt bis zur Prüfung als Regelungsgehalt. Je Gesetz
 sind mehrere Einträge möglich (z. B. Katalog und Vordruck). Gezählt wird je Bestimmung im RIS: eine Anlage mit Stundentafel und
 Lehrstoff ist eine Bestimmung; `rahmen_offen` hält fest, was darin trotzdem zu formalisieren ist. `bekannte_luecken` sind
 Vorschriften mit Katalogteil, die noch ohne Zahl sind.
-Beide Zahlen rechnet nur `kennzahlen` (Karte, Bild und Seite verwenden sie).
+Die Zahlen rechnet nur `aufteilung` (Karte, Bild und Seite verwenden sie).
 
-    python3 tools/katalog.py      # prüft die Datei und zeigt beide Kennzahlen
+    python3 tools/katalog.py      # prüft die Datei und zeigt die Zahlen
 
 Nur Standardbibliothek.
 """
@@ -61,36 +60,48 @@ def vertrag(g: dict) -> bool:
     return typ.startswith("Vertrag") or typ == "K (Geltungsbereich)"
 
 
-def kennzahlen(gesetze: list[dict], im_modell: dict[tuple[str, str], int], katalog: dict,
-               dokumente: dict[tuple[str, str], set[str]] | None = None) -> dict:
-    """Beide Anteile als Zähler `x` (im Modell) und Nenner `n`; `im_modell` ist je Gesetz die Zahl der Bestimmungen im Modell
-    (`umfang_karte.Deckung.anzahl`), `dokumente` die Nummern dazu (`Deckung.dokumente`, nur für Verträge mit `bestimmungen`
-    nötig). Dazu, was beim Regelungsgehalt abgezogen wird (`vertraege`, `katalog`, `vordruck`)."""
+def aufteilung(gesetze: list[dict], im_modell: dict[tuple[str, str], int], katalog: dict,
+               dokumente: dict[tuple[str, str], set[str]] | None = None) -> list[tuple[dict, int, int, dict[str, int]]]:
+    """Je Gesetz: was zum Ziel zählt (`n`), wie viel davon im Modell ist (`x`) und was nicht mitzählt (`vertraege`, `katalog`,
+    `vordruck` → Zahl; leer, wenn alles zählt). `im_modell` ist je Gesetz die Zahl der Bestimmungen im Modell
+    (`umfang_karte.Deckung.anzahl`), `dokumente` die Nummern dazu (`Deckung.dokumente`, nur für Verträge mit `bestimmungen` nötig)."""
     abzug = eingestuft(katalog)
     im_ziel = {schluessel(e): e for e in katalog["staatsvertraege_im_ziel"]}
-    z = {"alle": {"x": 0, "n": 0}, "gehalt": {"x": 0, "n": 0}, "vertraege": 0, "katalog": 0, "vordruck": 0}
+    aus = []
     for g in gesetze:
         k = (g["kreis"], g["gesetzesnummer"])
         docs, da = g["dokumente"], im_modell.get(k, 0)
-        z["alle"]["n"] += docs
-        z["alle"]["x"] += min(da, docs)
         if vertrag(g):
             ziel = im_ziel.get(k)
             if ziel is None:
-                z["vertraege"] += docs
+                aus.append((g, 0, 0, {"vertraege": docs}))
                 continue
             if "bestimmungen" in ziel:
                 nummern = {b["dokumentnummer"] for b in ziel["bestimmungen"]}
-                z["vertraege"] += docs - len(nummern)
-                z["gehalt"]["n"] += len(nummern)
-                z["gehalt"]["x"] += len(nummern & (dokumente or {}).get(k, set()))
+                rest = docs - len(nummern)
+                aus.append((g, len(nummern), len(nummern & (dokumente or {}).get(k, set())), {"vertraege": rest} if rest else {}))
                 continue
+        nicht: dict[str, int] = {}
         for e in abzug.get(k, []):
             weg = min(e["zahl"], docs)
-            z[e["art"]] += weg
+            nicht[e["art"]] = nicht.get(e["art"], 0) + weg
             docs -= weg
-        z["gehalt"]["n"] += docs
-        z["gehalt"]["x"] += min(da, docs)
+        aus.append((g, docs, min(da, docs), nicht))
+    return aus
+
+
+def kennzahlen(gesetze: list[dict], im_modell: dict[tuple[str, str], int], katalog: dict,
+               dokumente: dict[tuple[str, str], set[str]] | None = None) -> dict:
+    """Die Summen aus `aufteilung` als Zähler `x` (im Modell) und Nenner `n`: `gehalt` ist das Ziel (nur das zeigt die Webseite),
+    `alle` der ganze Bestand im RIS (zur Kontrolle). Dazu, was nicht mitzählt (`vertraege`, `katalog`, `vordruck`)."""
+    z = {"alle": {"x": 0, "n": 0}, "gehalt": {"x": 0, "n": 0}, "vertraege": 0, "katalog": 0, "vordruck": 0}
+    for g, n, x, nicht in aufteilung(gesetze, im_modell, katalog, dokumente):
+        z["alle"]["n"] += g["dokumente"]
+        z["alle"]["x"] += min(im_modell.get((g["kreis"], g["gesetzesnummer"]), 0), g["dokumente"])
+        z["gehalt"]["n"] += n
+        z["gehalt"]["x"] += x
+        for art, zahl in nicht.items():
+            z[art] += zahl
     return z
 
 
@@ -98,10 +109,11 @@ def _liste(teile: list[str]) -> str:
     return teile[0] if len(teile) == 1 else ", ".join(teile[:-1]) + " und " + teile[-1]
 
 
-def ohne_text(z: dict) -> str:
-    """Was der Regelungsgehalt nicht mitzählt, aus den Zahlen (Kataloge und Vordrucke nur, wenn welche abgezogen sind)."""
-    teile = [name for name, zahl in (("Kataloge", z["katalog"]), ("Vordrucke", z["vordruck"])) if zahl]
-    return "ohne " + _liste(teile + ["die meisten Staatsverträge samt Geltungsbereich"])
+def nicht_text(z: dict) -> str:
+    """Was nicht zum Ziel zählt, mit Zahlen (nur, was es gibt; ohne Punkt am Ende)."""
+    teile = [f"{_zahl(zahl)} {name}" for name, zahl in (("in Staatsverträgen", z["vertraege"]), ("in Lehrplänen und anderen Katalogen", z["katalog"]),
+                                                          ("in Vordrucken", z["vordruck"])) if zahl]
+    return "Nicht mitgezählt sind Bestimmungen, die nicht nachgebaut werden: " + _liste(teile) if teile else ""
 
 
 def ris_link(e: dict) -> str:
@@ -133,18 +145,11 @@ def seite(z: dict, katalog: dict, gesetze: list[dict]) -> str:
 
     abgezogen = [e for e in katalog["eintraege"] if e["status"] == "eingestuft"]
     offen = [e for e in katalog["eintraege"] if e["status"] != "eingestuft"]
-    abzug = []
-    arten = [name for name, zahl in (("Katalogen", z["katalog"]), ("Vordrucken", z["vordruck"])) if zahl]
-    if arten:
-        abzug.append(f"{_zahl(z['katalog'] + z['vordruck'])} Bestimmungen aus {_liste(arten)}")
-    abzug.append(f"{_zahl(z['vertraege'])} aus Staatsverträgen und Kundmachungen über ihren Geltungsbereich")
     im_ziel = list(dict.fromkeys(e["anzeige"] for e in katalog["staatsvertraege_im_ziel"]))
-    teile = [
-        f"**Anteil am Regelungsgehalt (Ziel): {prozent(z['gehalt'])}** ({_zahl(z['gehalt']['x'])} von {_zahl(z['gehalt']['n'])} "
-        f"Bestimmungen). **Anteil an allen Bestimmungen: {prozent(z['alle'])}** ({_zahl(z['alle']['x'])} von {_zahl(z['alle']['n'])}).",
-        f"Für den Regelungsgehalt abgezogen sind {_liste(abzug)}. Von den Staatsverträgen zählt trotzdem mit, was im "
-        f"Verfassungsrang steht und hier geprüft ist: {_liste(im_ziel)}.",
-    ]
+    teile = [f"**Erfasst: {prozent(z['gehalt'])}** ({_zahl(z['gehalt']['x'])} von {_zahl(z['gehalt']['n'])} Bestimmungen)."]
+    if nicht_text(z):
+        teile.append(nicht_text(z) + ".")
+    teile.append(f"Von den Staatsverträgen zählt trotzdem mit, was im Verfassungsrang steht und hier geprüft ist: {_liste(im_ziel)}.")
     tafeln = [e for e in abgezogen if e.get("rahmen_offen") == "Stundentafel"]
     if tafeln:
         teile.append("Manche Lehrplan-Anlagen enthalten neben dem Lehrstoff auch Stundentafeln. Die sollen noch erfasst werden, "

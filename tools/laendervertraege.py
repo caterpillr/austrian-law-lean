@@ -82,6 +82,16 @@ def thema_von(g: dict) -> str:
     return "sonstiges"
 
 
+def verzeichnet() -> dict[str, str]:
+    """Gesetzesnummer → Seite, auf der der Vertrag steht: alle zweiseitigen und die auf den Themenseiten genannten mehrseitigen.
+    Das ist ein Verzeichnis (Partner, Thema, Fundstelle), kein Modell; die Umfangskarte zeigt sie in eigener Farbe."""
+    d = daten()
+    datei = {t["id"]: d["seiten"][t.get("seite") or t["auf_seite"]]["datei"] for t in d["themen"] if t.get("seite") or t.get("auf_seite")}
+    aus = {m["nr"]: s["datei"] for s in d["seiten"].values() for m in s.get("mehrseitig", [])}
+    aus.update({g["gesetzesnummer"]: datei.get(thema_von(g), "vertraege.html") for g in zweiseitige()})
+    return aus
+
+
 def eintrag(g: dict) -> dict:
     """Zuordnung der RIS-Bezeichnung: `art` (land, frueher, org, eu, mehrere) und `name` bzw. `partner`."""
     d = daten()
