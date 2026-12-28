@@ -8,8 +8,8 @@ Wortlaut aus dem RIS (Landesrecht Tirol, Gesetzesnummer 20000439), CC BY 4.0.
 
 **Fassung:** § 18 (`LTI40049363`, ab 1. September 2023; davor `LTI40047732`, 1. September 2022 bis 31. August 2023, mit einer
 Prüffrist von vier statt zehn Wochen); § 31a (`LTI40049070`, ab 11. März 2023). Die Funktionen mit `stichtag` geben vor
-dem Beginn der gelesenen Fassung `none`; auch § 18 Abs 1 wird vor dem 1. September 2023 nicht gerechnet. Künftige
-Fassungen sind nicht geprüft.
+dem Beginn der gelesenen Fassung `none`; auch § 18 Abs 1 wird vor dem 1. September 2023 nicht gerechnet. Die Fassungslisten des RIS
+(gespeichert am 28. Dezember 2026) nennen zu §§ 18 und 31a keine spätere Fassung.
 
 § 18 Abs 1: „Um die Inklusion aller in einer Gruppe betreuten Kinder zu sichern, ist der Personalstand in
 Kinderbetreuungsgruppen während der Kernzeit (§ 11 Abs. 3) durch das jeweils erforderliche Ausmaß an Stützstunden zu
@@ -42,8 +42,9 @@ Fassungen im RIS; die Übergangs- und Inkrafttretensbestimmungen der Novellen se
 Entscheidungen zu §§ 18 und 31a wurden nicht gefunden. Stand der Suche (28. Dezember 2026): LVwG mit ‚Kinderbildungs- und
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
-Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Die Abfrage nach der Norm liefert zu
-diesem Gesetz nichts und ist kein Beleg.
+Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
+(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
 
 ## Befunde
 
@@ -59,6 +60,7 @@ diesem Gesetz nichts und ist kein Beleg.
 * § 18 Abs 1: dass die Verstärkung nur ‚während der Kernzeit (§ 11 Abs. 3)‘ zu leisten ist.
 * § 18 Abs 2 Satz 2 und Abs 3: Inhalt der Anzeige und der Situationsanalyse (nur ob sie vollständig und befürwortend
   sind, als Eingaben); das „jeweils erforderliche Ausmaß“ der Stützstunden.
+* § 18 Abs 2 Satz 1: die Pflicht zur unverzüglichen Anzeige für jedes Kinderbetreuungsjahr.
 * § 19 (Aufgaben der Integrationsgruppen): ohne Rechenregel; ihre Größe steht in `TKBG.Gruppen`, ihre Besetzung in
   `TKBG.Personal`.
 * § 31a lit a Z 1 bis 3 als Katalog der anerkannten Stellen; ob ein Zeugnis das Niveau belegt, ist Eingabe.
@@ -125,7 +127,7 @@ def stuetzstundenAm (stichtag : Datum) (v : Voraussetzungen) : Option Wertung :=
   if Datum.lt stichtag beginn18 then none else some (stuetzstundenPflicht v)
 
 /-- § 18 Abs 4 und 5: Stand einer Anzeige am Tag `heute`. `vollstaendig`: Tag, an dem die Anzeige vollständig vorlag;
-`untersagung`: Erlassung eines untersagenden Bescheids; `zustimmung`: schriftlich ausdrücklich zugestimmt. Die Frist ist
+`untersagung`: Erlassung eines untersagenden Bescheids; `zustimmung`: schriftlich ausdrücklich zugestimmt oder genehmigender Bescheid. Die Frist ist
 zehn Wochen (70 Tage). `none`: vor `beginn18` oder bei unmöglichen Angaben. -/
 def anzeigeStand (vollstaendig : Datum) (untersagung : Option Datum) (zustimmung : Bool) (heute : Datum) :
     Option Stand :=
@@ -156,7 +158,8 @@ def deutschNachgewiesen : Sprachbeleg → Wertung
   | .sonstiger => .offen
   | .keiner => .nein
 
-/-- § 31a: Darf eine Person, die keine pädagogische Fachkraft ist, in der frühen sprachlichen Förderung eingesetzt
+/-- § 31a: `ja` heißt nur, dass § 31a nicht entgegensteht (die übrigen Anforderungen an das Personal prüft die Funktion
+nicht). Darf eine Person, die keine pädagogische Fachkraft ist, in der frühen sprachlichen Förderung eingesetzt
 werden? `fachkraft`: Sie ist pädagogische Fachkraft (dann gilt § 31a nicht). `lehrgang`: Qualifikation entsprechend dem
 Lehrgang (lit b). -/
 def sprachfoerderungErlaubt (fachkraft : Bool) (beleg : Sprachbeleg) (lehrgang : Bool) : Wertung :=
@@ -188,14 +191,14 @@ theorem stuetzstunden_lesarten :
   decide
 
 /-- Ohne befürwortende Analyse besteht die Pflicht nie, was immer die übrigen Umstände sind. -/
-theorem ohne_analyse_nein (v : Voraussetzungen) (h : v.analyseBefuerwortend = false) :
+theorem ohne_situationsanalyse_nein (v : Voraussetzungen) (h : v.analyseBefuerwortend = false) :
     stuetzstundenPflicht v = .nein := by
   unfold stuetzstundenPflicht stuetzstundenNach
   rw [h]
   cases litB .konstellationAllein v <;> cases litB .auftragFuerBeide v <;>
     cases v.keineAnderenMassnahmen <;> decide
 
-example : stuetzstundenPflicht { analyseBefuerwortend := false } = .nein := ohne_analyse_nein _ rfl
+example : stuetzstundenPflicht { analyseBefuerwortend := false } = .nein := ohne_situationsanalyse_nein _ rfl
 
 /-- Steht fest, dass andere Maßnahmen genügen, besteht die Pflicht nie. -/
 theorem andere_massnahmen_nein (v : Voraussetzungen) (h : v.keineAnderenMassnahmen = .nein) :

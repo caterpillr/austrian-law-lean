@@ -9,7 +9,8 @@ Wortlaut aus dem RIS (Landesrecht Tirol, Gesetzesnummer 20000439), CC BY 4.0.
 
 **Fassung:** § 11 (`LTI40049361`, ab 1. September 2023; davor `LTI40047728`, 1. September 2022 bis 31. August 2023, mit Stufen in ganzen
 Stunden ‚von 31 bis 35‘ und ‚von 36 bis 45‘, und `LTI40038798`, 2016 bis 2022, mit Randzeit je Tag). Die Funktionen mit
-`stichtag` geben vor dem 1. September 2023 `none`. Künftige Fassungen sind nicht geprüft.
+`stichtag` geben vor dem 1. September 2023 `none`. Die Fassungslisten des RIS
+(gespeichert am 28. Dezember 2026) nennen zu § 11 keine spätere Fassung.
 
 § 11 Abs 2: „Die Wochenöffnungszeit hat, soweit kein höherer zeitlicher Betreuungsbedarf in der jeweiligen Gemeinde
 besteht, in Kinderkrippen- und in Kindergartengruppen mindestens 20 Stunden, in Hortgruppen mindestens 15 Stunden zu
@@ -37,8 +38,9 @@ Fassungen im RIS; die Übergangs- und Inkrafttretensbestimmungen der Novellen se
 Entscheidungen zu § 11 wurden nicht gefunden. Stand der Suche (28. Dezember 2026): LVwG mit ‚Kinderbildungs- und
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
-Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Die Abfrage nach der Norm liefert zu
-diesem Gesetz nichts und ist kein Beleg.
+Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
+(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
 
 ## Befunde
 
@@ -129,7 +131,7 @@ theorem randzeit_stichtag :
   decide
 
 /-- Grenzen der Mindestöffnung: 20 Stunden für Krippe und Kindergarten, 15 für den Hort. -/
-theorem wochen_grenzen :
+theorem tkbg_wochen_grenzen :
     wocheAusreichend .kindergarten 1199 false = .nein ∧ wocheAusreichend .kindergarten 1200 false = .ja ∧
       wocheAusreichend .krippe 1200 false = .ja ∧ wocheAusreichend .hort 899 false = .nein ∧
       wocheAusreichend .hort 900 false = .ja ∧ wocheAusreichend .kindergarten 1200 true = .offen := by
@@ -139,7 +141,7 @@ theorem wochen_grenzen :
 theorem mittagessen_grenze : mittagessenPflicht 780 = false ∧ mittagessenPflicht 781 = true := by decide
 
 /-- Die Stufen der Randzeit, jeweils auf beiden Seiten der Grenze. -/
-theorem randzeit_stufen :
+theorem tkbg_randzeit_stufen :
     randzeitHoechstens (30 * 60) = 300 ∧ randzeitHoechstens (30 * 60 + 1) = 600 ∧
       randzeitHoechstens (35 * 60) = 600 ∧ randzeitHoechstens (35 * 60 + 1) = 900 ∧
       randzeitHoechstens (45 * 60) = 900 ∧ randzeitHoechstens (45 * 60 + 1) = 1200 := by

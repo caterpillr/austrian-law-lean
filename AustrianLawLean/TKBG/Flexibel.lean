@@ -11,7 +11,8 @@ Wortlaut aus dem RIS (Landesrecht Tirol, Gesetzesnummer 20000439), CC BY 4.0.
 **Fassung:** § 2 (`LTI40049360`); § 15 (`LTI40047731`, ab 1. September 2022); § 21 (`LTI40051529`, ab 16. November 2024; in den gerechneten Sätzen gleich
 wie `LTI40050767`, ab 10. Juli 2024; davor `LTI40047733`, wonach Schulkinder in Kindergartengruppen während des
 Kindergartenjahres ‚erst ab 11.30 Uhr‘ aufgenommen werden durften); § 21a (`LTI40047755`, ab 1. September 2022, die einzige
-Fassung); § 49 (`LTI40053196`). Die Funktionen mit `stichtag` geben vorher `none`. Künftige Fassungen sind nicht geprüft.
+Fassung); § 49 (`LTI40053196`). Die Funktionen mit `stichtag` geben vorher `none`. Die Fassungslisten des RIS
+(gespeichert am 28. Dezember 2026) nennen zu §§ 15, 21, 21a und 49 keine spätere Fassung.
 
 § 15 Abs 2: „Die Landesregierung hat die Genehmigung befristet sowie erforderlichenfalls unter Bedingungen und/oder
 Auflagen zu erteilen, wenn“ „a) die Beschreibung von den Bestimmungen dieses Gesetzes nur insoweit abweicht, als dies im
@@ -66,8 +67,9 @@ Fassungen im RIS; die Übergangs- und Inkrafttretensbestimmungen der Novellen se
 Entscheidungen zu §§ 15, 21 und 21a wurden nicht gefunden. Stand der Suche (28. Dezember 2026): LVwG mit ‚Kinderbildungs- und
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
-Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Die Abfrage nach der Norm liefert zu
-diesem Gesetz nichts und ist kein Beleg.
+Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
+(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
 
 ## Befunde
 
@@ -83,6 +85,8 @@ diesem Gesetz nichts und ist kein Beleg.
 
 * § 15 Abs 1 (Inhalt der Beschreibung), Abs 3 (Förderung, ‚kann‘); der Entzug eines Versuchs (§ 42 Abs 4).
 * § 21 Abs 2 und 3 (Aufgaben, ‚nach Möglichkeit‘), Abs 8 (gemeindeübergreifende Gruppen ohne weitere Genehmigung).
+* § 21 Abs 1 letzter Satz (keine Überschreitung der Gruppengröße nach § 10 Abs 4), Abs 6 letzter Satz (Auflage einer
+  zusätzlichen Assistenzkraft) und Abs 9 (Entzug nach Wegfall einer Voraussetzung).
 * § 21a Abs 2 (im Übrigen Kindergartenrecht); die Personaleinsatzregeln außer der dritten Person ab dem 17. Kind; bei
   Wald-Integrationsgruppen die Grenze von drei Kindern mit erhöhtem Förderbedarf (§ 10 Abs 1 lit d).
 * **Lesart zu § 21a Abs 3 lit f:** ‚bei mehrgruppigen Einrichtungen‘ wird nur auf den Bürobereich bezogen, nicht auf den
@@ -110,7 +114,7 @@ def beginn21a : Datum := ⟨2022, 9, 1⟩
 /-! ## Kinderbetreuungsversuch (§ 15 Abs 2) -/
 
 /-- § 15 Abs 2: Ist die (befristete) Genehmigung zu erteilen? `nurSoweitErforderlich`: lit a; `aufgabeNichtGefaehrdet`:
-lit b. **Lesart:** `nein` heißt, dass aus diesem Satz keine Pflicht zur Genehmigung folgt (die Voraussetzungen werden
+lit b. Beide Eingaben berücksichtigen mögliche Bedingungen und Auflagen. **Lesart:** `nein` heißt, dass aus diesem Satz keine Pflicht zur Genehmigung folgt (die Voraussetzungen werden
 auch als notwendig gelesen); ob die Behörde dann versagen muss, sagt der Satz nicht. -/
 def versuchZuGenehmigen (nurSoweitErforderlich aufgabeNichtGefaehrdet : Wertung) : Wertung :=
   Wertung.und nurSoweitErforderlich aufgabeNichtGefaehrdet
@@ -169,7 +173,7 @@ def anzeigeRechtzeitig (beginn anzeige : Datum) : Wertung :=
   if beginn.jahr < 2000 then .offen else spaetestens (monateZurueck beginn 2) anzeige
 
 /-- § 21 Abs 6 und 7: Stand der Anzeige, zwei Monate nach vollständigem Vorliegen. `none`: vor `beginn21` oder bei
-unmöglichen Angaben. -/
+unmöglichen Angaben. `zustimmung` steht auch für einen genehmigenden Bescheid. -/
 def anzeigeStand (vollstaendig : Datum) (untersagung : Option Datum) (zustimmung : Bool) (heute : Datum) :
     Option Stand :=
   if Datum.lt vollstaendig beginn21 || angabenUnmoeglich vollstaendig untersagung zustimmung heute then none
@@ -216,7 +220,7 @@ structure Waldraeume where
   /-- lit f: Bürobereich. -/
   buero : Bool
 
-/-- § 21a Abs 3: Sind alle räumlichen Mindestanforderungen erfüllt? `gruppen`: Zahl der Gruppen (mindestens 1). Büro
+/-- § 21a Abs 3: Sind alle räumlichen Mindestanforderungen erfüllt? `gruppen`: Zahl aller Gruppen der Einrichtung (mindestens 1). Büro
 nur bei mehr als einer Gruppe. Die Flächen der lit a, b, d, e gelten je Gruppe: die Eingaben sind die kleinsten. -/
 def waldraeumeErfuellt (gruppen : Nat) (r : Waldraeume) : Bool :=
   r.gebaeude && decide (4600 ≤ r.innenraum) && decide (600 ≤ r.rueckzug) && decide (r.rueckzug ≤ r.innenraum) &&
@@ -258,8 +262,14 @@ theorem versuch_wertungen :
       versuchZuGenehmigen .nein .offen = .nein ∧ versuchZuGenehmigen .ja .offen = .offen := by
   decide
 
+/-- § 21 Abs 4: Aufgaben und Räume sind beide nötig. -/
+theorem alterserweiterung_beide_voraussetzungen :
+    einrichtungZulaessig .ja .ja = .ja ∧ einrichtungZulaessig .ja .nein = .nein ∧
+      einrichtungZulaessig .nein .offen = .nein ∧ einrichtungZulaessig .ja .offen = .offen := by
+  decide
+
 /-- § 21 Abs 1: Krippe nimmt keine Schulkinder, Hort keine Krippenkinder, der Kindergarten beide. -/
-theorem aufnahme_grenzen :
+theorem tkbg_aufnahme_grenzen :
     aufnahmeZulaessig .krippe .kindergartenalter = true ∧ aufnahmeZulaessig .krippe .schulalter = false ∧
       aufnahmeZulaessig .hort .kindergartenalter = true ∧ aufnahmeZulaessig .hort .krippenalter = false ∧
       aufnahmeZulaessig .kindergarten .krippenalter = true ∧ aufnahmeZulaessig .kindergarten .schulalter = true := by
@@ -273,7 +283,7 @@ theorem unter_zwei_nur_krippe :
 
 /-- § 2 Abs 7 lit a und b auf beiden Seiten der Grenze: 6 oder 7 von 20 Plätzen (unter einem Drittel), 9 oder 10 von 20
 (unter der Hälfte). -/
-theorem anteil_grenzen :
+theorem tkbg_anteil_grenzen :
     anteilZulaessig true 6 20 = true ∧ anteilZulaessig true 7 20 = false ∧ anteilZulaessig false 9 20 = true ∧
       anteilZulaessig false 10 20 = false := by
   decide

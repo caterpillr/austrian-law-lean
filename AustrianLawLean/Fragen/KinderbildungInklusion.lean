@@ -25,7 +25,7 @@ open AustrianLawLean.TKBG.Oeffnungszeiten in
 /-- **Frage:** Darf ein Tiroler Kindergarten am 27. Dezember 2026 öffnen?
     **Antwort:** Nein. Der 27. Dezember 2026 ist ein Sonntag; an Sonntagen und gesetzlichen Feiertagen ist geschlossen
     zu halten. -/
-theorem frage_sonntag : geschlossenZuHalten ⟨2026, 12, 27⟩ false = true := by decide
+theorem frage_kindergarten_sonntag : geschlossenZuHalten ⟨2026, 12, 27⟩ false = true := by decide
 
 open AustrianLawLean.TKBG.Inklusion in
 /-- **Frage:** Reicht in Tirol eine außergewöhnlich belastende Gruppe allein für Stützstunden, wenn die Analyse
@@ -41,7 +41,13 @@ open AustrianLawLean.TKBG.Inklusion in
 /-- **Frage:** Ein Erhalter hat am 1. September 2026 die Gruppe mit erhöhtem Unterstützungsbedarf vollständig angezeigt
     und bis 11. November 2026 nichts gehört. Gilt sie als genehmigt?
     **Antwort:** Ja. Die zehn Wochen sind am 10. November abgelaufen. -/
-theorem frage_fiktion : anzeigeStand ⟨2026, 9, 1⟩ none false ⟨2026, 11, 11⟩ = some .genehmigt := by decide
+theorem frage_stuetzstunden_fiktion : anzeigeStand ⟨2026, 9, 1⟩ none false ⟨2026, 11, 11⟩ = some .genehmigt := by decide
+
+open AustrianLawLean.TKBG.Inklusion in
+/-- **Frage:** Darf in Tirol jemand ohne pädagogische Fachausbildung mit Sprachdiplom C1, aber ohne den Lehrgang, in der
+    frühen sprachlichen Förderung eingesetzt werden?
+    **Antwort:** Nein. § 31a verlangt neben den Deutschkenntnissen auch die Qualifikation entsprechend dem Lehrgang. -/
+theorem frage_sprachfoerderung_ohne_lehrgang : sprachfoerderungErlaubt false .diplom false = .nein := by decide
 
 open AustrianLawLean.TKBG.Flexibel in
 /-- **Frage:** Darf ein zweijähriges Kind in eine Tiroler Waldkindergartengruppe?

@@ -9,7 +9,8 @@ Wortlaut aus dem RIS (Landesrecht Tirol, Gesetzesnummer 20000439), CC BY 4.0.
 
 **Fassung:** § 43 (`LTI40049366`, ab 1. September 2023; davor `LTI40042458`, ohne Risikoanalyse); § 44 (`LTI40029312`, ab
 1. September 2010, die einzige Fassung; Abs 4 nach § 51 Abs 2 ab 1. Jänner 2011); § 49 (`LTI40053196`). Die Funktionen mit
-`stichtag` oder `jahr` geben vorher `none`. Künftige Fassungen sind nicht geprüft.
+`stichtag` oder `jahr` geben vorher `none`. Die Fassungslisten des RIS
+(gespeichert am 28. Dezember 2026) nennen zu §§ 43, 44 und 49 keine spätere Fassung.
 
 § 43 Abs 1: „Die Tagesbetreuung von Kindern bedarf einer Genehmigung der Bezirksverwaltungsbehörde. Die Genehmigung ist zu
 erteilen, wenn aufgrund der Eignung der betreuenden Personen und der Beschaffenheit der für die Unterbringung der Kinder
@@ -46,17 +47,19 @@ Fassungen im RIS; die Übergangs- und Inkrafttretensbestimmungen der Novellen se
 Entscheidungen zu §§ 43 und 44 wurden nicht gefunden. Stand der Suche (28. Dezember 2026): LVwG mit ‚Kinderbildungs- und
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
-Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Die Abfrage nach der Norm liefert zu
-diesem Gesetz nichts und ist kein Beleg.
+Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
+(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
 
 ## Befunde
 
 * **Bei der Tagesbetreuung genügt der Wegfall einer Voraussetzung für den Entzug.** Bei Einrichtungen verlangt § 42 Abs 3
   lit a zusätzlich, dass die Stilllegung nicht unverzüglich erfolgt; § 43 Abs 3 übernimmt nur dessen Z 1
   (`entzug_ohne_stilllegung`).
-* **Wörtlich gerechnet tragen die Gemeinden weniger als 35 v. H., wenn auch Kinder ohne Hauptwohnsitz in einer Gemeinde
-  betreut werden.** Der Stundensatz teilt durch alle in Tirol geleisteten Stunden, verteilt wird nach Hauptwohnsitz in
-  einer Gemeinde (`anteil_ohne_tiroler_wohnsitz`); siehe ‚Spannungen‘.
+* **Nach der Rechenregel tragen die Gemeinden zum Beispiel weniger als 35 v. H., wenn auch Kinder ohne Hauptwohnsitz in
+  einer Gemeinde betreut werden.** Der Stundensatz teilt durch alle in Tirol geleisteten Stunden, verteilt wird nach
+  Hauptwohnsitz in einer Gemeinde (`anteil_ohne_tiroler_wohnsitz`). Das setzt die Lesart voraus, dass auch die
+  Gemeindestunden des vierten Satzes solche der Betreuung in Tirol sind; siehe ‚Spannungen‘.
 
 ## Spannungen
 
@@ -79,7 +82,7 @@ diesem Gesetz nichts und ist kein Beleg.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43, 44, 49 Abs 5 und 19 TKBG (Tirol): Genehmigung und Aufsicht der Tagesbetreuung, Förderung, Gemeindebeitrag | `genehmigungZuErteilen`, `gemeindeBeitrag`, `entzug_ohne_stilllegung`
+-- Modultabelle: §§ 43, 44, 49 Abs 5 und 19 TKBG (Tirol): Genehmigung und Aufsicht der Tagesbetreuung, Förderung, Gemeindebeitrag | `genehmigungZuErteilen`, `gemeindeBeitrag`, `tagesbetreuung_entzug_grenzen`
 
 namespace AustrianLawLean.TKBG.Tagesbetreuung
 
@@ -92,12 +95,15 @@ def beginn43 : Datum := ⟨2023, 9, 1⟩
 /-- § 43 Abs 1 Satz 2 und 3: Ist die Genehmigung (allenfalls mit Bedingungen oder Auflagen) zu erteilen?
 `betreuungGewaehrleistet`: aufgrund Personen und Räumen ist eine ordnungsgemäße Betreuung gewährleistet; `risikoanalyse`:
 eine verordnungsgemäße Risikoanalyse ist vorgelegt; `auflageGenuegt`: eine Bedingung oder Auflage kann die Erfüllung
-dieser Erfordernisse sicherstellen. Eine Nachsicht nach Abs 2 ist in diesen Eingaben zu berücksichtigen.
+dieser Erfordernisse sicherstellen. Eine Nachsicht nach Abs 2 ist in diesen Eingaben zu berücksichtigen. Ohne vorgelegte Analyse ist auch bei abhelfender
+Auflage nur `offen`: Satz 2 verlangt, dass die Analyse ‚vorgelegt wird‘, und ob eine Auflage das ersetzt, sagt der Text
+nicht.
 **Lesart:** `nein` heißt, dass keine Pflicht zur Erteilung besteht (die Voraussetzungen werden auch als notwendig
 gelesen). -/
 def genehmigungZuErteilen (betreuungGewaehrleistet : Wertung) (risikoanalyse : Bool) (auflageGenuegt : Wertung) :
     Wertung :=
-  Wertung.oder (Wertung.und betreuungGewaehrleistet (Wertung.ofBool risikoanalyse)) auflageGenuegt
+  Wertung.oder (Wertung.und betreuungGewaehrleistet (Wertung.ofBool risikoanalyse))
+    (Wertung.und auflageGenuegt (if risikoanalyse then .ja else .offen))
 
 /-- § 43 Abs 2 letzter Satz: Voraussetzungen der Nachsicht von den Anforderungen der Verordnung. `ja` heißt nur, dass die
 Landesregierung sie erteilen **kann** (Ermessen); `antrag` ist Voraussetzung. -/
@@ -172,24 +178,26 @@ theorem stichtage_43_44 :
   decide +kernel
 
 /-- Ohne Risikoanalyse und ohne abhelfende Bedingung oder Auflage besteht keine Pflicht zur Erteilung. -/
-theorem ohne_analyse_nein (w : Wertung) : genehmigungZuErteilen w false .nein = .nein := by cases w <;> rfl
+theorem ohne_risikoanalyse_nein (w : Wertung) : genehmigungZuErteilen w false .nein = .nein := by cases w <;> rfl
 
-example : genehmigungZuErteilen .ja false .nein = .nein := ohne_analyse_nein .ja
+example : genehmigungZuErteilen .ja false .nein = .nein := ohne_risikoanalyse_nein .ja
 
-/-- Mit Risikoanalyse entscheidet die Wertung über die Betreuung; kann eine Auflage abhelfen, ist zu erteilen. -/
+/-- Mit Risikoanalyse entscheidet die Wertung über die Betreuung; kann eine Auflage abhelfen, ist zu erteilen. Ohne
+Analyse bleibt es auch bei abhelfender Auflage `offen`. -/
 theorem mit_analyse :
     genehmigungZuErteilen .ja true .nein = .ja ∧ genehmigungZuErteilen .nein true .nein = .nein ∧
       genehmigungZuErteilen .offen true .nein = .offen ∧ genehmigungZuErteilen .nein true .ja = .ja ∧
-      genehmigungZuErteilen .ja false .offen = .offen := by
+      genehmigungZuErteilen .ja false .offen = .offen ∧
+      genehmigungZuErteilen .ja false .ja = .offen := by
   decide
 
-/-- Nachsicht: Antrag, Unzumutbarkeit und kein Gefahr für das Kindeswohl, jedes ist nötig. -/
+/-- Nachsicht: Antrag, Unzumutbarkeit und keine Gefahr für das Kindeswohl, jedes ist nötig. -/
 theorem nachsicht_bedingungen :
     nachsichtMoeglich true .ja .ja = .ja ∧ nachsichtMoeglich false .ja .ja = .nein ∧
       nachsichtMoeglich true .nein .ja = .nein ∧ nachsichtMoeglich true .ja .nein = .nein := by
   decide
 
-/-- **Entzug ohne Stilllegungspflicht:** Fällt eine Voraussetzung weg, ist die Genehmigung der Tagesbetreuung zu
+/-- **Entzug ohne Stilllegungspflicht** (entfaltet die Definition von `entzug`): Fällt eine Voraussetzung weg, ist die Genehmigung der Tagesbetreuung zu
 entziehen. Die Gegenlage bei Einrichtungen (`TKBG.Errichtung.Lage.voraussetzungWeg`) setzt zusätzlich voraus, dass die
 Stilllegung nach § 14 Abs 2 nicht unverzüglich erfolgt ist. -/
 theorem entzug_ohne_stilllegung (l : Lage) (h : l.voraussetzungWeg = true) : entzug l = .ja := by
@@ -204,7 +212,7 @@ example : entzug
   entzug_ohne_stilllegung _ rfl
 
 /-- Ohne Tatbestand keine Entziehung; ein nicht erfüllter Auftrag braucht erhebliche Mängel. -/
-theorem entzug_grenzen :
+theorem tagesbetreuung_entzug_grenzen :
     entzug { voraussetzungWeg := false, aufsichtWiederholtVereitelt := false, auftragNichtErfuellt := false,
              soErheblich := .ja, unbehebbar := .nein, erheblichUnmittelbar := .ja } = .nein ∧
     entzug { voraussetzungWeg := false, aufsichtWiederholtVereitelt := false, auftragNichtErfuellt := true,
@@ -222,7 +230,7 @@ theorem foerderung_nur_mit_beitrag : foerderungGewaehrbar false = .nein ∧ foer
   decide
 
 /-- Beispiel: Aufwand 1 000 000 €, 100 000 Stunden, 2 000 davon von Kindern einer Gemeinde: 7 000 €. -/
-theorem beitrag_beispiel : gemeindeBeitrag 100000000 100000 2000 = some 700000 := by decide +kernel
+theorem gemeindebeitrag_beispiel : gemeindeBeitrag 100000000 100000 2000 = some 700000 := by decide +kernel
 
 /-- Zum Beispiel: Werden alle 100 000 Stunden von Kindern mit Hauptwohnsitz in zwei Gemeinden geleistet (30 000 und
 70 000), ergeben die Beiträge zusammen den Gesamtbetrag. -/
@@ -241,7 +249,7 @@ theorem anteil_ohne_tiroler_wohnsitz :
 theorem beitrag_unmoeglich : gemeindeBeitrag 100 0 0 = none ∧ gemeindeBeitrag 100 10 11 = none := by decide +kernel
 
 /-- § 49 Abs 5: Grenze 1. September 2010. -/
-theorem altbewilligung_grenze :
+theorem altbewilligung_tagesbetreuung_grenze :
     altbewilligungGilt true ⟨2010, 9, 1⟩ = .ja ∧ altbewilligungGilt true ⟨2010, 9, 2⟩ = .offen ∧
       altbewilligungGilt false ⟨1995, 1, 1⟩ = .offen := by
   decide
