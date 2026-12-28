@@ -108,6 +108,21 @@ def besteht (s : Stand) (z : Ziel) : Prop := nummer z ∈ gliederung s z
 theorem verweis_alt_ja_heute_nein (z : Ziel) : besteht .alt z ∧ ¬ besteht .heute z := by
   cases z <;> (unfold besteht gliederung nummer; decide)
 
+/-- Die Gliederung der Ziele am alten Stand und die verwiesenen Nummern, je Ziel wie am Text abgelesen. -/
+theorem gliederung_alt_je_ziel :
+    (gliederung .alt .p48abs3, nummer .p48abs3) = ([1, 2, 3], 3) ∧
+    (gliederung .alt .p62abs1, nummer .p62abs1) = ([1, 2, 3], 1) ∧
+    (gliederung .alt .p62abs2, nummer .p62abs2) = ([1, 2, 3], 2) ∧
+    (gliederung .alt .bao57abs4, nummer .bao57abs4) = ([1, 2, 3, 4], 4) ∧
+    (gliederung .alt .p57litb, nummer .p57litb) = ([1, 2], 2) ∧
+    (gliederung .alt .p66abs1Umrechnung, nummer .p66abs1Umrechnung) = ([1], 1) ∧
+    (gliederung .alt .p10abs7z2, nummer .p10abs7z2) = ([1, 2], 2) := by
+  decide
+
+/-- § 57 BAO hat auch heute Absätze (1 bis 3), aber keinen Abs 4; die anderen Ziele haben heute keine der Nummern. -/
+theorem gliederung_heute_bao : gliederung .heute .bao57abs4 = [1, 2, 3] := by
+  decide
+
 /-- Jeder dieser Verweise ist teilweise leer: am alten Stand hatte er ein Ziel, heute nicht. -/
 theorem verweis_teilweise_leer (z : Ziel) : TeilweiseLeer besteht z :=
   ⟨⟨.heute, (verweis_alt_ja_heute_nein z).2⟩, ⟨.alt, (verweis_alt_ja_heute_nein z).1⟩⟩
