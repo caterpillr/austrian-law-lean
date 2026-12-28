@@ -50,7 +50,7 @@ Entscheidungen führt.
   (Ausnahmen für die Kriegsgräberfürsorge: Ermessen).
 -/
 
--- Modultabelle: §§ 17, 18, 22, 23 Abs 3 Salzburger Leichen- und Bestattungsgesetz 1986, Leichenhalle und Überführung | `halle_grenze`, `aufbahrung_erst_nach_beschau`
+-- Modultabelle: §§ 17, 18, 22, 23 Abs 3 Salzburger Leichen- und Bestattungsgesetz 1986, Leichenhalle und Überführung | `zustimmung_nur_bei_bedenken`
 
 namespace AustrianLawLean.SbgLBG.Ueberfuehrung
 
@@ -91,6 +91,7 @@ def verstaendigungErfuellt (stichtag : Datum) (verstaendigt : Bool) (rechtzeitig
 def bewilligungNachEnterdigung (stichtag : Datum) (imNahbereich : Bool) : Option Wertung :=
   ab inKraft22 stichtag (if imNahbereich then .ja else .offen)
 
+/-- § 17 Abs 3 an der Grenze (ausgewiesen: Beispiele zur Definition). -/
 theorem halle_grenze :
     obduktionsraumVorsehen ⟨2026, 1, 1⟩ 5001 false true = some true ∧
     obduktionsraumVorsehen ⟨2026, 1, 1⟩ 5000 false true = some false ∧
@@ -106,7 +107,7 @@ theorem zustimmung_nur_bei_bedenken (d : Datum) (h : Datum.le inKraft1986 d = tr
 
 example : versagungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein := (zustimmung_nur_bei_bedenken _ (by decide)).1
 
-/-- **§ 18:** Vor der Totenbeschau hilft keine Zustimmung. -/
+/-- **§ 18:** Vor der Totenbeschau hilft keine Zustimmung (ausgewiesen: entfaltet die Definition). -/
 theorem aufbahrung_erst_nach_beschau (d : Datum) (z : Bool) (h : Datum.le inKraft1986 d = true) :
     aufbahrungAusserhalb d false z = some false := by
   simp [aufbahrungAusserhalb, ab, h]

@@ -81,6 +81,7 @@ diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
   nicht modelliert.
 * § 33 Abs 2 Sätze 1 bis 4 (Aufforderung und Lagerung der Gegenstände im Übrigen).
 * § 23 Abs 4 (Ausnahmen für die staatliche Kriegsgräberfürsorge), § 32 Abs 3 und § 33 Abs 3 (Schließung und Auflassung).
+* § 14 (Bestattungspflicht: nur Erd- oder Feuerbestattung) und § 16 sind nicht modelliert; § 15 steht in `SbgLBG/Bestimmung.lean`.
 * §§ 34 bis 38 und 41 bis 45 stehen in `SbgLBG/Anlagen.lean`; §§ 45a, 47 und 48 sind nicht modelliert.
 -/
 

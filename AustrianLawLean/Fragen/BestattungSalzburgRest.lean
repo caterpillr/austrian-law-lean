@@ -55,7 +55,8 @@ theorem frage_hallengebuehr : hallenTage ⟨2026, 5, 4⟩ 7 3 = some 4 := by dec
 /-- **Frage:** Braucht man in Salzburg eine Bewilligung, um eine enterdigte Leiche von einem Friedhof in eine weiter entfernte
 Gemeinde zu überführen?
 **Antwort:** Offen. Innerhalb der eigenen und der angrenzenden Gemeinden verlangt das Gesetz die Bewilligung ausdrücklich. Für
-weitere Strecken verweist es auf eine Regel, die seit 2004 selbst keine Bewilligung mehr vorsieht. -/
+weitere Strecken verweist es auf eine Regel, die seit 2004 selbst keine Bewilligung mehr vorsieht. Das Ausgraben selbst braucht
+immer eine Bewilligung, außer eine Behörde hat es angeordnet. -/
 theorem frage_ueberfuehrung_enterdigt :
     bewilligungNachEnterdigung ⟨2026, 5, 4⟩ true = some .ja ∧ bewilligungNachEnterdigung ⟨2026, 5, 4⟩ false = some .offen := by decide
 
