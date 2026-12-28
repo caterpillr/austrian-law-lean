@@ -189,8 +189,8 @@ def wirdGewaehrt (lage : Dauerlage) (gedeckt : Wertung) (ende vf tag : Datum) : 
     | .selberVersicherungsfall => ja
     | .neuNachEnde =>
       if vf.le ende then offen else und gedeckt
-        (if tag.toTag ≤ ende.toTag + 182 ∧ tag.toTag ≤ vf.toTag + 181 then ja
-         else if tag.toTag > ende.toTag + 182 ∧ tag.toTag > vf.toTag + 181 then nein
+        (if tag.toTag ≤ ende.toTag + 182 then ja
+         else if tag.toTag > vf.toTag + 181 then nein
          else offen)
 
 /-- Neuer Fall 20 Tage nach Ende: in den ersten 26 Wochen ja, zwischen den beiden Lesarten offen, danach nein; derselbe Fall ohne
@@ -377,5 +377,15 @@ theorem asvg_tumorzuschuss_nur_ambulant (a b : Bool) :
     andereVertragspartner true true = some .zuschussNachSatzung ∧ andereVertragspartner true false = some .erstattungWie131a ∧
     andereVertragspartner false b = none := by
   cases a <;> cases b <;> decide
+
+/-! ## Weitere Grenzfälle -/
+
+/-- Versicherungsfall am Tag nach dem Ende: Beide Lesarten der 26 Wochen fallen zusammen. -/
+example : wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 29⟩ = ja ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ = nein ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 10, 18⟩ = offen := by decide +kernel
+
+example : geschuldet nein ja nein = nein ∧ transportMoeglich nein ja ja = nein ∧
+    gleichgestellt .physiotherapie ⟨true, true, false, 1, false⟩ ⟨2020, 1, 1⟩ = some ja := by decide +kernel
 
 end AustrianLawLean.ASVG.Krankenbehandlung133

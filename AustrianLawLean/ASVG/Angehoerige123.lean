@@ -245,4 +245,10 @@ theorem asvg_ausschluss_schlaegt (v k a : Wertung) :
     anspruch v k ja a = nein ∧ anspruch v k a ja = nein ∧ anspruch ja ja nein nein = ja := by
   cases v <;> cases k <;> cases a <;> decide
 
+/-! ## Weitere Grenzfälle -/
+
+example : hausgemeinschaft nein ja nein = ja ∧ hausgemeinschaft nein nein ja = ja ∧ hausgemeinschaft nein nein nein = nein ∧
+    kreis .ehegatteOderPartner nein nein nein = ja ∧ haushaltsfuehrend ⟨.imKreis, 10, ja, nein, nein, nein, nein⟩ = ja ∧
+    pflegend .verwandt 3 ja ja nein = nein ∧ durchSatzung ja ja nein = nein ∧ anspruch nein ja nein nein = nein := by decide
+
 end AustrianLawLean.ASVG.Angehoerige123

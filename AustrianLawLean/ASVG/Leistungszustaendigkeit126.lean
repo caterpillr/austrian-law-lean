@@ -218,4 +218,11 @@ def erstattungHeilbehelf (kosten inlandKosten : Nat) : Nat := min kosten inlandK
 theorem asvg_heilbehelf_inland_kappt (k i : Nat) : erstattungHeilbehelf k i ≤ i ∧ erstattungHeilbehelf k i ≤ k := by
   simp [erstattungHeilbehelf, Nat.min_le_left, Nat.min_le_right]
 
+/-! ## Weitere Grenzfälle -/
+
+example : hbgTag 2027 = some 24700 := by decide
+
+/-- Endet die Monatsfrist am Karfreitag (3. April 2026), ist offen, ob sie auf den Dienstag nach Ostern rückt. -/
+example : meldungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 7⟩ = offen := by decide +kernel
+
 end AustrianLawLean.ASVG.Leistungszustaendigkeit126

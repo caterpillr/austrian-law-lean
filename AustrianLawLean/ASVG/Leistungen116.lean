@@ -288,4 +288,12 @@ theorem asvg_mehrleistung_sechs_monate (m : Nat) :
   unfold mehrleistung
   split <;> simp
 
+/-! ## Weitere Grenzfälle -/
+
+example : leistungen .frueherkennung = [.jugendlichenuntersuchung, .vorsorgeuntersuchung] ∧
+    leistungen .krankheit = [.krankenbehandlung, .hauskrankenpflege, .anstaltspflege] ∧
+    leistungen .arbeitsunfaehigkeit = [.krankengeld, .rehabilitationsgeld] ∧
+    leistungen .wiedereingliederung = [.wiedereingliederungsgeld] ∧
+    leistungen .mutterschaft = [.beistand, .heilmittelMutterschaft, .pflegeMutterschaft, .wochengeld] := by decide
+
 end AustrianLawLean.ASVG.Leistungen116

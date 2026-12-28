@@ -395,4 +395,29 @@ theorem asvg_dreia_selbstversicherung_beendet (g : Grund) :
     entfaellt g .keine true = true ∧ entfaellt g .keine false = false := by
   cases g <;> decide
 
+/-! ## Weitere Grenzfälle -/
+
+example : gedecktAbs1 ⟨2017, 8, 1⟩ ⟨2017, 7, 1⟩ = ja ∧ gedecktAbs1 ⟨2017, 8, 1⟩ ⟨2017, 6, 30⟩ = offen := by decide +kernel
+
+/-- Endet die Versicherung am Samstag, 12. Dezember 2026, ist der Sonntag noch gedeckt. -/
+example : gedecktAbs1 ⟨2026, 12, 12⟩ ⟨2026, 12, 13⟩ = ja := by decide +kernel
+
+example : fristende ⟨true, 200, 100, ja, ⟨2026, 3, 31⟩, none, 10, 43⟩ = ⟨2026, 5, 23⟩ := by decide +kernel
+
+example : covidFrist ⟨2020, 3, 22⟩ = true ∧ covidFrist ⟨2020, 3, 21⟩ = false ∧ covidFrist ⟨2020, 4, 30⟩ = true ∧
+    covidFrist ⟨2020, 5, 1⟩ = false ∧ covidFrist ⟨2019, 4, 1⟩ = false ∧ covidFrist ⟨2021, 4, 1⟩ = false := by decide
+
+example : gedecktZ2 ⟨true, 200, 100, ja, ⟨2020, 2, 28⟩, none, 0, 0⟩ ja ⟨2020, 3, 10⟩ = offen := by decide +kernel
+
+example : mindestdauer ⟨2026, 5, 1⟩ ⟨2026, 4, 1⟩ = nein ∧
+    mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨2026, 8, 12⟩ 0 .sonst none = some ja ∧
+    mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨2026, 3, 1⟩ 36 .sonst none = some ja ∧
+    mutterschaft ⟨2026, 1, 1⟩ ⟨2026, 2, 10⟩ ⟨2026, 8, 13⟩ 12 .sonst none = some ja ∧
+    mutterschaft ⟨2026, 1, 1⟩ ⟨2026, 2, 10⟩ ⟨2026, 8, 12⟩ 12 .sonst none = some nein := by decide +kernel
+
+/-- Abs 3a und COVID-19: offen nur, wenn der letzte Tag in die Hemmungszeit fällt. -/
+example : gedecktDreia true ⟨2020, 3, 20⟩ ⟨2020, 4, 1⟩ nein .krankheit = ja ∧
+    gedecktDreia true ⟨2020, 2, 8⟩ ⟨2020, 3, 1⟩ nein .krankheit = ja ∧
+    gedecktDreia true ⟨2020, 3, 1⟩ ⟨2020, 3, 10⟩ nein .krankheit = offen := by decide +kernel
+
 end AustrianLawLean.ASVG.Schutzfrist122

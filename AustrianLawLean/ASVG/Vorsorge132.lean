@@ -185,4 +185,10 @@ theorem asvg_pandemie_nur_bei_who (w : Wertung) :
 
 theorem asvg_fsme_nur_zuschuss : durchfuehrung .fsmeImpfung = .zuschuss ∧ durchfuehrung .pandemieImpfung = .traeger := by decide
 
+/-! ## Weitere Grenzfälle -/
+
+example : jugendlich ⟨2011, 3, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2025, 7, 1⟩) = true ∧
+    jugendlich ⟨2011, 3, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 3, 1⟩) = true ∧
+    durchfuehrung .humangenetisch = .traeger ∧ durchfuehrung .sonstigeVordringliche = .zuschuss := by decide +kernel
+
 end AustrianLawLean.ASVG.Vorsorge132

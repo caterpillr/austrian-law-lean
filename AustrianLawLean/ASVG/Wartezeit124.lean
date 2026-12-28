@@ -173,4 +173,16 @@ theorem asvg_anstalt_nur_soweit_erhalten (e : Wertung) :
     keinAnspruchInAnstalt nein e = nein ∧ keinAnspruchInAnstalt ja nein = nein ∧ keinAnspruchInAnstalt ja ja = ja := by
   cases e <;> decide
 
+/-! ## Weitere Grenzfälle -/
+
+example : anrechenbar .krankenfuersorge = true ∧ tage [⟨1, 30, .krankenversicherung⟩] 1 10 = 10 ∧
+    ohneWartezeit false false = false ∧ ohneWartezeit true false = true ∧ ohneWartezeit false true = true := by decide
+
+/-- Die Verlängerung der zwölf Monate (Abs 2 Satz 2) holt ältere Zeiten herein; 100 Tage unmittelbar davor genügen. -/
+example :
+    let ab := Datum.toTag ⟨2025, 7, 1⟩
+    wartezeitEntfaellt ⟨2026, 7, 1⟩ 50 false [⟨ab - 50, ab + 131, .krankenversicherung⟩] = true ∧
+    wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨ab - 50, ab + 131, .krankenversicherung⟩] = false ∧
+    wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨ab + 265, ab + 364, .krankenversicherung⟩] = true := by decide +kernel
+
 end AustrianLawLean.ASVG.Wartezeit124
