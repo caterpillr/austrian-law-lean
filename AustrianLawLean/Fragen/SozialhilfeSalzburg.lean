@@ -55,13 +55,13 @@ theorem vierzig_naechte_weg : Heim.bezahlteNaechte 40 = 35 := by decide
 /-- **Frage:** Ich habe bei der Salzburger Sozialhilfe nichts verschwiegen, aber hätte merken müssen, dass zu viel gezahlt wird. Muss ich das zurückzahlen?
     **Antwort:** Ja, wenn feststeht, dass Sie es erkennen mussten (§ 50 Abs 2 Satz 2). Eine Absicht braucht es nicht. Raten oder eine Nachsicht sind
     unter den Voraussetzungen des Abs 3 möglich. -/
-theorem erkennen_muessen :
+theorem frage_erkennen_muessen_sbgshg :
     Rueckerstattung.rueckerstattung true ⟨false, false, false, .ja⟩ = .ja := by decide
 
 /-- **Frage:** Kann jemand meinen Anspruch auf Sozialhilfe in Salzburg pfänden?
     **Antwort:** Den Anspruch nicht: Ansprüche auf Leistungen der Sozialhilfe können nicht übertragen, gepfändet oder verpfändet werden
     (§ 49). Für Geld, das schon auf Ihrem Konto liegt, sagt § 49 nichts; dafür gilt das Exekutionsrecht. -/
-theorem nicht_pfaendbar : Rueckerstattung.wirksam true .pfaendung = .nein := by decide
+theorem nicht_pfaendbar_sbgshg : Rueckerstattung.wirksam true .pfaendung = .nein := by decide
 
 /-- **Frage:** Droht mir für erschlichene Sozialhilfe in Salzburg eine Haftstrafe?
     **Antwort:** Nein, nicht als Hauptstrafe nach diesem Gesetz für Taten ab dem 18. Juli 2020: § 50 Abs 5 droht nur eine Geldstrafe bis
@@ -71,7 +71,7 @@ theorem keine_haft : Rueckerstattung.strafrahmen ⟨2026, 3, 1⟩ = some ⟨2200
 
 /-- **Frage:** Wir sind eine Salzburger Gemeinde. Müssen wir die Vorschüsse auf unseren Sozialhilfebeitrag von selbst überweisen?
     **Antwort:** Nein, nur auf Verlangen des Landes. Dann sind je 22,5 vH zum 15. Februar, Mai, August und November fällig (§ 41). -/
-theorem vorschuss_nur_auf_verlangen :
+theorem vorschuss_nur_auf_verlangen_sbgshg :
     Kostentragung.vorschussFaellig false ⟨2026, 5, 15⟩ = false ∧ Kostentragung.vorschussFaellig true ⟨2026, 5, 15⟩ = true := by decide
 
 end AustrianLawLean.Fragen.SozialhilfeSalzburg

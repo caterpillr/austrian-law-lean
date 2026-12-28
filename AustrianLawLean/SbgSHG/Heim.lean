@@ -41,7 +41,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §17" --gericht Vwgh` (29 T
 
 ## Befunde
 
-* **35 Nächte (`abwesenheit_grenze`):** Bis zur 35. Nacht zahlt der Träger weiter, ab der 36. nicht. Gelesen wird, dass nur die
+* **35 Nächte (`abwesenheit_grenze_sbgshg`):** Bis zur 35. Nacht zahlt der Träger weiter, ab der 36. nicht. Gelesen wird, dass nur die
   Nächte über 35 ausfallen (Lesart; nach dem Satzbau wäre auch ‚die ganze Abwesenheit‘ vertretbar, `abwesenheit_lesarten`).
 * **Rundung (`rundung_kaufmaennisch`, `rundung_zwei_lesarten`):** Bei der Valorisierung wird ab 5 Cent auf 10 Cent aufgerundet,
   darunter abgerundet. Ob das für den Gesamtbetrag oder für jeden der beiden Teile (70 und 30 vH) gilt, sagt der Text nicht; die
@@ -64,7 +64,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §17" --gericht Vwgh` (29 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 17 S.SHG (Heimaufnahme, 35 Nächte Abwesenheit, Investitionsbetrag, Valorisierung, Vertragspflicht) | `abwesenheit_grenze`, `rundung_kaufmaennisch`, `erweiterung_grenzen`
+-- Modultabelle: § 17 S.SHG (Heimaufnahme, 35 Nächte Abwesenheit, Investitionsbetrag, Valorisierung, Vertragspflicht) | `abwesenheit_grenze_sbgshg`, `rundung_kaufmaennisch`, `erweiterung_grenzen`
 
 namespace AustrianLawLean.SbgSHG.Heim
 
@@ -88,7 +88,7 @@ def aufnahme (zustimmung unfaehig besonderePflege seniorenheim mindeststandards 
   zustimmung && (unfaehig || besonderePflege) && (!seniorenheim || mindeststandards)
 
 /-- Alle drei Voraussetzungen, je beide Seiten. -/
-theorem aufnahme_grenzen :
+theorem aufnahme_grenzen_sbgshg :
     aufnahme true true false true true = true ∧ aufnahme true false true true true = true ∧
     aufnahme false true true true true = false ∧ aufnahme true false false true true = false ∧
     aufnahme true true false true false = false ∧ aufnahme true true false false false = true := by decide
@@ -101,7 +101,7 @@ def bezahlteNaechte (naechte : Nat) : Nat := min naechte 35
 def bezahlteNaechteStreng (naechte : Nat) : Nat := if naechte ≤ 35 then naechte else 0
 
 /-- Grenze: 35 Nächte ganz bezahlt, die 36. nicht. -/
-theorem abwesenheit_grenze :
+theorem abwesenheit_grenze_sbgshg :
     bezahlteNaechte 35 = 35 ∧ bezahlteNaechte 36 = 35 ∧ bezahlteNaechte 0 = 0 ∧ bezahlteNaechte 100 = 35 := by decide
 
 /-- Bis 35 Nächte stimmen die Lesarten überein, darüber nicht. -/
@@ -138,7 +138,7 @@ def valorisiert (tarif lohn vpi : Rat) : Int := runde10 (tarif * (7 / 10) * lohn
 def valorisiertTeile (tarif lohn vpi : Rat) : Int := runde10 (tarif * (7 / 10) * lohn) + runde10 (tarif * (3 / 10) * vpi)
 
 /-- Ohne Änderung bleibt ein auf 10 Cent glatter Tarif gleich; bei 3 vH Lohn und 2 vH Preisen sind es 2,7 vH. -/
-theorem valorisierung_beispiele :
+theorem valorisierung_beispiele_sbgshg :
     valorisiert 10000 1 1 = 10000 ∧ valorisiert 10000 (103 / 100) (102 / 100) = 10270 := by decide +kernel
 
 /-- Die beiden Lesarten der Rundung können um 10 Cent abweichen: Tarif 10,16 Euro, Lohnfaktor 1,03. -/

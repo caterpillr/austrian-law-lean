@@ -191,7 +191,7 @@ def musterLage : Lage :=
     euNeuNichtErwerbstaetig := false, visumEinreise := false, schutzbeduerftig := false }
 
 /-- Jeder Ausgang wird erreicht. -/
-theorem anspruch_beispiele :
+theorem anspruch_beispiele_sbgshg :
     anspruch ⟨2026, 12, 1⟩ musterLage = .anspruch ∧
     anspruch ⟨2026, 12, 1⟩ { musterLage with inSalzburg := false } = .nichtInSalzburg ∧
     anspruch ⟨2026, 12, 1⟩ { musterLage with sugAnspruch := true } = .sozialunterstuetzung ∧

@@ -86,7 +86,7 @@ Entscheidung ist älter als § 22a; ob Eltern aus dem Vermittlungsauftrag einen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 Abs 12, 22, 22a TKBG (Tirol): ganztägiges Angebot, Vermittlungsauftrag der Gemeinde ab zwei Jahren, Erfüllung | `unterjaehrig_kein_auftrag`, `angebot_grenzen`
+-- Modultabelle: §§ 2 Abs 12, 22, 22a TKBG (Tirol): ganztägiges Angebot, Vermittlungsauftrag der Gemeinde ab zwei Jahren, Erfüllung | `unterjaehrig_kein_auftrag`, `angebot_grenzen_tkbg`
 
 namespace AustrianLawLean.TKBG.Versorgung
 
@@ -226,7 +226,7 @@ private def meldung (tag : Datum) : Anmeldung.Meldung := ⟨2027, tag, false, .a
 
 /-- § 22a Abs 1 für 2027/28: wer bis 31. August 2028 zwei wird; am 1. September 2026 geboren ist es offen, einen Tag
     später nicht mehr. -/
-theorem alter_grenze :
+theorem alter_grenze_tkbg :
     vermittlungsauftrag ⟨2026, 8, 31⟩ true (meldung ⟨2027, 1, 15⟩) = some .besteht ∧
       vermittlungsauftrag ⟨2026, 9, 1⟩ true (meldung ⟨2027, 1, 15⟩) = some .offen ∧
       vermittlungsauftrag ⟨2026, 9, 2⟩ true (meldung ⟨2027, 1, 15⟩) = some .nachAbs1Nicht ∧
@@ -255,7 +255,7 @@ theorem meldungsart :
 
 /-- § 22a Abs 2: in der Gemeinde erfüllt; weiter weg nur mit Zustimmung; Waldkindergarten nur mit Zustimmung; bei
     offener Entfernung offen. -/
-theorem erfuellung_beispiele :
+theorem erfuellung_beispiele_tkbg :
     erfuellt ⟨.einrichtung, true, .nein, false, false⟩ = .ja ∧
       erfuellt ⟨.einrichtung, false, .nein, false, false⟩ = .nein ∧
       erfuellt ⟨.einrichtung, false, .nein, true, false⟩ = .ja ∧
@@ -285,7 +285,7 @@ example : koordinierungSpaetestens 2027 false = some ⟨2027, 3, 31⟩ ∧ koord
 
 /-- § 2 Abs 12 an den Grenzen: 45 Stunden (2700 Minuten), vier Tage zu 9 1/2 Stunden, eine Unterbrechung von 35
     Tagen und Mittagessen. -/
-theorem angebot_grenzen :
+theorem angebot_grenzen_tkbg :
     let t := [570, 570, 570, 570, 420]
     ganztaegig ⟨.ja, [35], 2700, t, true⟩ = .ja ∧
       ganztaegig ⟨.ja, [36], 2700, t, true⟩ = .nein ∧
@@ -300,7 +300,7 @@ theorem angebot_grenzen :
   decide
 
 /-- Am Tag vor dem Geltungsbeginn offen, am ersten Tag nach dem Text. -/
-theorem stichtag_grenzen :
+theorem stichtag_grenzen_tkbg :
     erfuelltAm ⟨2025, 11, 30⟩ ⟨.einrichtung, true, .ja, false, false⟩ = .offen ∧
       erfuelltAm ⟨2025, 12, 1⟩ ⟨.einrichtung, true, .ja, false, false⟩ = .ja ∧
       ganztaegigAm ⟨2023, 8, 31⟩ ⟨.ja, [], 2700, [570, 570, 570, 570], true⟩ = .offen ∧

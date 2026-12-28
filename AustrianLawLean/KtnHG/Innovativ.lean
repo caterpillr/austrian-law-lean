@@ -50,7 +50,7 @@ Die Form der Bewilligung (Bescheid, Nennung der abweichenden Bestimmungen, Aufla
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18a K-HG (innovative Projekte, alternative Wohnformen; Landesrecht Kärnten) | `befristung_grenze`, `nie_unter_mindestpersonal`, `vier_jahre_grenze`, `aberkennung_braucht_beides`
+-- Modultabelle: § 18a K-HG (innovative Projekte, alternative Wohnformen; Landesrecht Kärnten) | `befristung_grenze_ktnheim`, `nie_unter_mindestpersonal`, `vier_jahre_grenze`, `aberkennung_braucht_beides`
 
 namespace AustrianLawLean.KtnHG.Innovativ
 
@@ -68,7 +68,7 @@ def befristungZulaessig (beginn ende : Datum) : Bool :=
   Datum.le ende (beginn.plusJahre 5)
 
 /-- **Grenze:** fünf Jahre ja, ein Tag mehr nein. -/
-theorem befristung_grenze :
+theorem befristung_grenze_ktnheim :
     befristungZulaessig ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = true ∧ befristungZulaessig ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = false := by
   decide +kernel
 

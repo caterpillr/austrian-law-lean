@@ -78,14 +78,14 @@ theorem frage_reihung :
 open AustrianLawLean.TKBG.Besuch in
 /-- **Frage:** Endet in Tirol die Aufsichtspflicht des Kindergartens, sobald Ihr Kindergartenkind allein zur Tür hinausgeht?
     **Antwort:** Nein. Bei nicht schulpflichtigen Kindern endet sie erst mit der Übergabe an die Eltern oder Bevollmächtigte. -/
-theorem frage_aufsicht :
+theorem frage_aufsicht_tkbg :
     aufsichtBeendet false .verlaesstEinrichtung = false ∧ aufsichtBeendet false .anEltern = true := by
   decide
 
 open AustrianLawLean.TKBG.Besuch in
 /-- **Frage:** Reicht es in Tirol, wenn Ihr Kind im Betreuungsjahr fünf einzelne Wochen außerhalb des Kindergartens ist?
     **Antwort:** Nein. Zusammen mindestens fünf Wochen, davon mindestens zwei durchgehend. -/
-theorem frage_wochen :
+theorem frage_wochen_tkbg :
     ausserhalbGenuegt [7, 7, 7, 7, 7] = false ∧ ausserhalbGenuegt [14, 7, 7, 7] = true := by
   decide
 

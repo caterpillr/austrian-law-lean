@@ -36,7 +36,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BUAG §13i"` und `"BUAG §13j
 
 ## Befunde
 
-* Der Winterfeiertag zählt nur an Wochentagen: Fällt der 25. Dezember auf einen Samstag oder Sonntag, zählt er nicht (`beispiel_tage`: im Winter 2021/22 ist von den vier Tagen nur der 6. Jänner ein Wochentag, im Winter 2025/26 sind es alle vier).
+* Der Winterfeiertag zählt nur an Wochentagen: Fällt der 25. Dezember auf einen Samstag oder Sonntag, zählt er nicht (`beispiel_tage_buag`: im Winter 2021/22 ist von den vier Tagen nur der 6. Jänner ein Wochentag, im Winter 2025/26 sind es alle vier).
 * Der ersatzweise Anspruch des Arbeitnehmers beginnt erst bei 14 Anwartschaftswochen und steigt in zwei Stufen; er ist nie höher als 70% dessen, was derselbe Lohn und dieselben Tage dem Arbeitgeber ohne Pauschbetrag brächten (`ersatz_hoechstens_siebzig_prozent`).
 
 ## Nicht modelliert
@@ -78,7 +78,7 @@ theorem anzahl_hoechstens (j : Nat) (kv : List Tag) : anzahlTage j kv ≤ 4 + kv
   omega
 
 /-- Beispiele (Nicht-Leerheit): Im Winter 2025/26 (25. 12. 2025 Donnerstag, 26. 12. Freitag, 1. 1. 2026 Donnerstag, 6. 1. Dienstag) sind alle vier Tage Wochentage, im Winter 2021/22 nur der 6. Jänner (Donnerstag); der 24. Dezember 2025 (Mittwoch) als kollektivvertraglich freier Tag zählt dazu. -/
-theorem beispiel_tage :
+theorem beispiel_tage_buag :
     anzahlTage 2025 [] = 4 ∧ anzahlTage 2021 [] = 1 ∧ anzahlTage 2025 [tagNr 2025 12 24] = 5 ∧ anzahlTage 2022 [tagNr 2022 12 24] = 2 := by
   decide
 
@@ -172,7 +172,7 @@ def beispielErsatzfall : Ersatzfall :=
   { beendetVorOderWaehrend := true, anderesFeiertagsentgelt := false, anwartschaftswochen := 26, tageOhneRefundierung := 4 }
 
 /-- Beispiele (Grenzen auf beiden Seiten): 26 Wochen geben 471,74 Euro, 25 Wochen 353,81, 20 Wochen 353,81, 19 Wochen 235,87, 14 Wochen 235,87, 13 Wochen nichts; mit anderem Feiertagsentgelt nichts. -/
-theorem beispiel_ersatz :
+theorem beispiel_ersatz_buag :
     ersatzCent 2025 1800 2340 beispielErsatzfall = some 47174 ∧
     ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 25 } = some 35381 ∧
     ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 20 } = some 35381 ∧

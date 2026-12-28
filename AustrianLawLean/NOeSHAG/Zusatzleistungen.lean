@@ -187,7 +187,7 @@ theorem durch_par14_ausgeschlossen (tag : Datum) (a : Ansuchen) (h : gilt tag = 
 
 def musterHeizgeraet : Ansuchen := ⟨.wohnbedarf, true, true, false, .ja, .ja⟩
 
-theorem zusatzleistung_beispiele :
+theorem zusatzleistung_beispiele_noesag :
     zusatzleistung ⟨2026, 1, 1⟩ musterHeizgeraet = some .moeglich ∧
       zusatzleistung ⟨2026, 1, 1⟩ { musterHeizgeraet with sachleistung := false } = some .offen ∧
       zusatzleistung ⟨2026, 1, 1⟩ { musterHeizgeraet with zweck := .lebensunterhalt, sachleistung := false }

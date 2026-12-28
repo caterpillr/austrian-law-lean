@@ -218,7 +218,7 @@ theorem suspendierung_beispiele :
       suspendierungGedeckt false true .ja = .nein ∧ suspendierungGedeckt true false .ja = .nein := by
   decide
 
-theorem aufenthalt_beispiele : aufenthaltZulaessig 2700 2700 = true ∧ aufenthaltZulaessig 2701 2700 = false := by
+theorem aufenthalt_beispiele_tkbg : aufenthaltZulaessig 2700 2700 = true ∧ aufenthaltZulaessig 2701 2700 = false := by
   decide
 
 /-- 35 Tage mit einem Block von 14 genügen; 34 nicht; fünf einzelne Wochen ohne zwei durchgehende nicht. -/
@@ -228,7 +228,7 @@ theorem ausserhalb_grenzen :
       ausserhalbGenuegt [] = false := by
   decide
 
-theorem versammlung_beispiele :
+theorem versammlung_beispiele_tkbg :
     versammlungenGenuegen 2 = true ∧ versammlungenGenuegen 1 = false ∧
       ankuendigungRechtzeitig ⟨2027, 9, 1⟩ ⟨2027, 9, 15⟩ = some true ∧
       ankuendigungRechtzeitig ⟨2027, 9, 2⟩ ⟨2027, 9, 15⟩ = some false ∧
@@ -245,14 +245,14 @@ theorem eltern_beispiele :
   decide
 
 /-- Für nicht schulpflichtige Kinder endet die Aufsicht nur mit Übergabe, für schulpflichtige mit dem Verlassen. -/
-theorem aufsicht_beispiele :
+theorem aufsicht_beispiele_tkbg :
     aufsichtBeendet false .anEltern = true ∧ aufsichtBeendet false .anBevollmaechtigte = true ∧
       aufsichtBeendet false .anAndere = false ∧ aufsichtBeendet false .verlaesstEinrichtung = false ∧
       aufsichtBeendet true .verlaesstEinrichtung = true ∧ aufsichtBeendet true .anEltern = false ∧
       aufsichtBeendet true .bleibt = false := by
   decide
 
-theorem stichtag_grenzen :
+theorem stichtag_grenzen_tkbg :
     suspendierungGedecktAm ⟨2010, 8, 31⟩ true true .ja = .offen ∧ suspendierungGedecktAm ⟨2010, 9, 1⟩ true true .ja = .ja ∧
       aufsichtBeendetAm ⟨2025, 8, 31⟩ false .anEltern = none ∧ aufsichtBeendetAm ⟨2025, 9, 1⟩ false .anEltern = some true := by
   decide

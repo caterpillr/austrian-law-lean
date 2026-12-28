@@ -61,7 +61,7 @@ sonst mit ihnen in Familiengemeinschaft lebenden unterhaltsberechtigten Angehör
   `gruppenNachWortlaut` dem Text.
 * **Aufrunden (`fortschreiben_grenze`, `ungerundet_weiterrechnen`):** Die Neufestsetzung rundet auf 50 Cent auf, rechnet aber im
   Folgejahr mit dem ungerundeten Betrag weiter; mit dem gerundeten Betrag kann ein höherer Satz herauskommen.
-* **Wohnfläche (`flaeche_stufen`):** 40, 55, 70 m² für eine, zwei, drei Personen, ab der vierten je 10 m² mehr.
+* **Wohnfläche (`flaeche_stufen_sbgshg`):** 40, 55, 70 m² für eine, zwei, drei Personen, ab der vierten je 10 m² mehr.
 
 ## Nicht modelliert
 
@@ -79,7 +79,7 @@ Leere. Die Regel ist nicht gerechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 12a S.SHG (Richtsätze, Sonderzahlungen, Fortschreibung, Wohnnutzfläche, Höchstaufwand) | `wortlaut_luecke_und_doppelung`, `ungerundet_weiterrechnen`, `flaeche_stufen`
+-- Modultabelle: §§ 12, 12a S.SHG (Richtsätze, Sonderzahlungen, Fortschreibung, Wohnnutzfläche, Höchstaufwand) | `wortlaut_luecke_und_doppelung`, `ungerundet_weiterrechnen`, `flaeche_stufen_sbgshg`
 
 namespace AustrianLawLean.SbgSHG.Richtsatz
 
@@ -186,7 +186,7 @@ def flaeche : Nat → Option Nat
   | n + 4 => some (80 + 10 * n)
 
 /-- Die Stufen: 40, 55, 70, 80, 90. -/
-theorem flaeche_stufen :
+theorem flaeche_stufen_sbgshg :
     flaeche 0 = none ∧ flaeche 1 = some 40 ∧ flaeche 2 = some 55 ∧ flaeche 3 = some 70 ∧ flaeche 4 = some 80 ∧
     flaeche 5 = some 90 := by decide
 

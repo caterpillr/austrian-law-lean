@@ -23,7 +23,7 @@ theorem frage_anspruch : Ueberbrueckungsgeld.anspruch Ueberbrueckungsgeld.beispi
 
 /-- **Frage:** Im Gesetz steht, das Überbrückungsgeld gibt es höchstens zwölf Monate. Stimmt das für eine Zuerkennung im Jahr 2026?
     **Antwort:** Nein. Eine Verordnung verlängert die Höchstdauer auf 18 Monate für alle, denen es ab dem 1. Jänner 2016 zuerkannt wird (§ 1 und § 2 BUAG-Überbrückungsgeldverordnung). -/
-theorem frage_dauer : Ueberbrueckungsgeld.hoechstMonate ⟨2026, 3, 2⟩ = some 18 := by decide
+theorem frage_dauer_buag : Ueberbrueckungsgeld.hoechstMonate ⟨2026, 3, 2⟩ = some 18 := by decide
 
 /-- **Frage:** Mein kollektivvertraglicher Stundenlohn ist 18 Euro. Sind das im Monat rund 3 051 Euro Überbrückungsgeld?
     **Antwort:** Ja. Es ist das 169,5-fache des Stundenlohns, ohne den Zuschlag von 20 Prozent (§ 13l Abs 2 BUAG). Angenommen ist Vollzeit. -/
