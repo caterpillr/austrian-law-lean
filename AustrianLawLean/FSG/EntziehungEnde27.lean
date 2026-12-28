@@ -97,7 +97,10 @@ structure Dauer where
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 3 zweiter Satz: zwei Wochen je eingetragener Vormerkung, außer bei Entziehungen nach § 7 Abs 3 Z 14 und 15. Er gilt auch in den Sonderfällen des § 26 Abs 1, 2 und 3 („sinngemäß anzuwenden“), dort ohne die Untergrenze von drei Monaten. Ergebnis in Wochen; vor dem 1. Juli 2005: `none`.
-    * @key 10012723/p25/abs3/satz2 -/
+    * @key 10012723/p25/abs3/satz2
+    * @key 10012723/p26/abs1/s1/satz3
+    * @key 10012723/p26/abs2/z7/satz2
+    * @key 10012723/p26/abs3/s1/satz4 -/
 def verlaengerungWochen (tag : Datum) (vormerkungen : Nat) (z14oder15 : Bool) : Option Nat :=
   if tag.lt stand2005 then none else some (if z14oder15 then 0 else 2 * vormerkungen)
 

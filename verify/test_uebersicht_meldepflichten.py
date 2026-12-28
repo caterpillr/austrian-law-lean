@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 13, 7, 7, 7, 7, 24, 2, 10, 2]
+ZEILEN_JE_ABSCHNITT = [11, 13, 7, 7, 7, 13, 24, 2, 10, 2]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -70,6 +70,12 @@ AUS_MODUL = {
     (5, 5): ("tod_kind", "+ 31)", "31 Tagen"),
     (5, 6): ("tod_miete", "verzichtetBinnen14Tagen := true", "binnen 14 Tagen"),
     (5, 7): ("tod_lebensversicherung", "⟨2026, 10, 10⟩ false = .nein", "binnen drei Tagen"),
+    (5, 8): ("tod_noe", "true true = some false", "unverzüglich"),
+    (5, 9): ("tod_ooe", ".leitungEinrichtung", "unverzüglich"),
+    (5, 10): ("tod_vbg", ".unverzueglich", "unverzüglich"),
+    (5, 11): ("tod_noe_bestattung", "some .naheAngehoerige", "vorher"),
+    (5, 12): ("tod_noe_denkmal", "⟨2026, 3, 31⟩ = some .nein", "vier Wochen"),
+    (5, 13): ("tod_bgld_grabarbeit", "true true false = some false", "vorher anmelden"),
     (6, 1): ("fund_anzeige", "1001 false false = true", "10 Euro"),
     (6, 2): ("fund_schenkung", "tagNr 2026 4 15", "drei Monaten"),
     (6, 3): ("verlust_unverzueglich", "FSG.Meldungen.verlustFrist = .unverzueglich", "höchstens acht Wochen"),
@@ -170,6 +176,12 @@ SOLL_SAETZE = {
     "fund_tier": "VersVG.Tier.mussMelden true true false = true ∧ VersVG.Tier.mussMelden true false true = true ∧ VersVG.Tier.mussMelden true false false = false ∧ VersVG.Tier.mussMelden false true true = false",
     "fund_schiff": "VersVG.Schiff.mussMelden true true false = true ∧ VersVG.Schiff.mussMelden true false false = false ∧ VersVG.Schiff.mussMelden false true true = false",
     "tod_lebensversicherung": "VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 9⟩ false = .ja ∧ VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 10⟩ false = .nein ∧ VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ true = .ja ∧ VersVG.Leben.meldepflichtiger true true = .berechtigter",
+    "tod_noe": "NOeBestG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true false = some true ∧ NOeBestG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true true = some false",
+    "tod_ooe": "OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) ∧ OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .einrichtung (fun _ => true) = some (some .leitungEinrichtung)",
+    "tod_vbg": "VbgBestG.Leiche.todfallsanzeige ⟨2026, 3, 1⟩ false true false false false = some ⟨.angehoerigeImHaushalt, [.buergermeisterSterbeort, .totenbeschauer], .unverzueglich⟩",
+    "tod_noe_bestattung": "NOeBestG.Grabstellen.bestattungAnzeigenVon ⟨2026, 3, 1⟩ false = some .benuetzungsberechtigte ∧ NOeBestG.Grabstellen.bestattungAnzeigenVon ⟨2026, 3, 1⟩ true = some .naheAngehoerige",
+    "tod_noe_denkmal": "NOeBestG.Grabstellen.untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧ NOeBestG.Grabstellen.untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein",
+    "tod_bgld_grabarbeit": "BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true false false = some true ∧ BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true true false = some false",
     "fund_haftpflicht": "VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .vorfall ⟨2026, 10, 6⟩ ⟨2026, 10, 13⟩ false = .ja ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .forderung ⟨2026, 10, 6⟩ ⟨2026, 10, 14⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .verfahren ⟨2026, 10, 5⟩ ⟨2026, 10, 12⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.mussMelden .forderung [.vorfall] = .ja",
     "fund_geschaedigt": "VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ ⟨2026, 10, 20⟩ false (.text true) = .ja ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ ⟨2026, 10, 21⟩ false (.text true) = .offen ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ true ⟨2026, 10, 5⟩ ⟨2026, 10, 19⟩ ⟨2026, 10, 19⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2010, 1, 1⟩ false ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ ⟨2026, 10, 6⟩ true (.text true) = .nein",
     "fund_unfall": "VersVG.Anzeige.anzeigeFrist = .unverzueglich ∧ VersVG.Unfall.meldepflichtiger false = .kunde ∧ VersVG.Unfall.meldepflichtiger true = .dritter ∧ VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 1⟩, false, false, false, false⟩ = some .ja ∧ VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, false, false, false, false⟩ = some .nein",
@@ -197,9 +209,9 @@ SOLL_SAETZE = {
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "5e3c3bbf0c"
+SOLL_REST = "10ca22a33e"
 
 
 def summe(s: str) -> str:

@@ -50,7 +50,7 @@ SOLL_TABELLEN = [
     [
         ["Burgenland", "Totenbeschauer [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020386/LBG40020386.html)", "Leichenpass der Bezirksverwaltungsbehörde [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020407/LBG40020407.html)"],
         ["Kärnten", "Bürgermeister [§ 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000274/LKT12000274.html)", "Bewilligung der Bezirksverwaltungsbehörde, wenn die Leiche Kärnten verlässt [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40013039/LKT40013039.html)"],
-        ["Niederösterreich", "Gemeinde, Totenbeschauer oder Bestatter [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40009923/LNO40009923.html)", "internationales Abkommen; beide Gemeinden werden schriftlich verständigt [§ 18](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014731/LNO40014731.html)"],
+        ["Niederösterreich", "Gemeinde, Totenbeschauer oder Bestatter, unverzüglich (nicht bei Tod im Spital) [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40009923/LNO40009923.html)", "internationales Abkommen; beide Gemeinden werden schriftlich verständigt [§ 18](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014731/LNO40014731.html)"],
         ["Oberösterreich", "Totenbeschauer oder Gemeindeamt [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024865/LOO40024865.html)", "internationale Abkommen [§ 22](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024881/LOO40024881.html)"],
         ["Salzburg", "Totenbeschauer [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40006754/LSB40006754.html)", "für das Ausland nicht eigens geregelt [§ 22](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40005715/LSB40005715.html)"],
         ["Steiermark", "Gemeinde oder Totenbeschauer [§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000205/LST40000205.html)", "Bewilligung der Bezirksverwaltungsbehörde [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000226/LST40000226.html)"],
@@ -60,7 +60,7 @@ SOLL_TABELLEN = [
     ],
 ]
 # SHA-256 (10 Stellen) des Textes außerhalb der Tabellen.
-SOLL_REST = "53bd912044"
+SOLL_REST = "68ba1ea988"
 
 fehler: list[str] = []
 

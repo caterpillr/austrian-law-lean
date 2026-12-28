@@ -93,6 +93,10 @@ Ra 2015/11/0069 und Ra 2015/11/0055. Das Modell setzt deshalb nur den Wortlaut u
 Z 14 oder 15 folgt, gilt die allgemeine Regel des § 25 FSG (hier nicht gerechnet, die Dauer
 steht in `FSG/EntziehungEnde27`).
 
+* **VwGH Ra 2015/11/0069** (15. Oktober 2015, `ECLI:AT:VWGH:2015:RA2015110069.L01`): Für die zwei Jahre ist
+  nicht auf den Abstand zur Entscheidung abzustellen, »sondern auf die zwischen den Delikten liegende Zeit«.
+  So rechnet das Modell.
+
 ## Befunde
 
 * **Drei Delikte, drei Jahre (`fenster_verlaengert_sich`):** Delikte am 15. Jänner 2027 und 15. Dezember 2028 und ein
@@ -113,12 +117,14 @@ der Kalendertag des Delikts (§ 30a Abs 1: die Eintragung „gilt ab dem Zeitpun
 
 ## Nicht modelliert
 
-* Welche Delikte vorzumerken sind (die Liste in § 30a Abs 2 ist zitiert, aber der Aufrufer entscheidet, ob eine
-  Vormerkung vorliegt), Rechtskraft und Eintragung (§ 30a Abs 1 Satz 3 bis 5), Löschung (§ 30a Abs 5), § 30a Abs 4
-  Satz 3 und 4.
+* Welche Delikte vorzumerken sind, Rechtskraft, Eintragung, Löschung und § 30a Abs 4 Satz 3 und 4 stehen in
+  `FSG/Vormerkdelikte30a`.
 * Die Fenster für § 25 Abs 3 Satz 2 FSG.
-* Welche besondere Maßnahme die Behörde wählt (§ 30b Abs 3, Ermessen), die Entziehung bei Nichtbefolgung (§ 30b Abs 5)
-  und die Verlängerung der Entziehungsdauer nach § 25 Abs 3 Satz 2 FSG.
+* @nicht-modelliert 10012723/p30a/abs3: Dass mehrere Delikte in Tateinheit als eine Vormerkung zählen, ist Sache
+  des Aufrufers, der das Register führt; das Modell rechnet nur die Maßnahme nach § 30b Abs 1 Z 1.
+* Welche besondere Maßnahme angeordnet wird (§ 30b Abs 3, § 13f FSG-DV) steht in `FSG/BesondereMassnahmen13a`,
+  die Entziehung bei Nichtbefolgung (§ 30b Abs 5) in `FSG/Massnahmen24`.
+* Die Verlängerung der Entziehungsdauer nach § 25 Abs 3 Satz 2 FSG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -219,11 +225,14 @@ def erfasstAb : Datum := ⟨2005, 7, 1⟩
 /-- § 41 Abs 10: Die Verlängerung auf drei Jahre gilt erst für Delikte ab diesem Tag. -/
 def dreiJahreAb : Datum := ⟨2011, 3, 1⟩
 
-/-- § 43 Abs 14: Das Delikt ist nicht vor dem 1. Juli 2005 begangen (Anwendung, siehe Kopf). -/
+/-- § 43 Abs 14: Das Delikt ist nicht vor dem 1. Juli 2005 begangen (Anwendung, siehe Kopf).
+@key 10012723/p43/abs14/satz2 -/
 def erfasst (d : Datum) : Bool := Datum.le erfasstAb d
 
 /-- § 41 Abs 10: Gilt für das erste Delikt `a` und das dritte `c` die Verlängerung auf drei Jahre? `ja` ab dem 1. März 2011 begangen;
-    `nein`, wenn auch `c` davor liegt, oder wenn die zwei Jahre ab `a` am 1. März 2011 schon vorbei waren (Satz 2); sonst `offen`. -/
+    `nein`, wenn auch `c` davor liegt, oder wenn die zwei Jahre ab `a` am 1. März 2011 schon vorbei waren (Satz 2); sonst `offen`.
+@key 10012723/p41/abs10/satz1
+@key 10012723/p41/abs10/satz2 -/
 def verlaengerung (a c : Datum) : Wertung :=
   if Datum.le dreiJahreAb a then ja
   else if Datum.lt c dreiJahreAb then nein
@@ -297,7 +306,9 @@ def paare : List Datum → List (Datum × Datum)
 def irgendeine (l : List Wertung) : Wertung := l.foldr oder nein
 
 /-- § 7 Abs 3 Z 14 mit § 30a Abs 4 für zwei frühere Delikte `a`, `b` und das neue `c`: `b` binnen zwei Jahren nach `a` und `c` nicht vor `b`; `c` binnen zwei
-    Jahren nach `a`, oder die Verlängerung gilt (§ 41 Abs 10) und `c` liegt binnen drei Jahren. `a` muss erfasst sein. -/
+    Jahren nach `a`, oder die Verlängerung gilt (§ 41 Abs 10) und `c` liegt binnen drei Jahren. `a` muss erfasst sein.
+@key 10012723/p30a/abs4/satz1
+@key 10012723/p30a/abs4/satz2 -/
 def z14W (a b c : Datum) : Wertung :=
   und (ofBool (erfasst a && Datum.le b c))
     (und (binnenW 2 a b) (oder (binnenW 2 a c) (und (verlaengerung a c) (binnenW 3 a c))))
@@ -337,7 +348,14 @@ def oben (r : Register) (d : NeuesDelikt) : Folge :=
   folgeAus (decide (dritteW r d.datum ≠ nein)) r.massnahmeBereits d.mehrereInTateinheit
     (decide (zweiteW r d.datum ≠ nein)) (d.nachschulungAngeordnet || d.begleitendeMassnahme)
 
-/-- Folge eines neuen Vormerkdelikts nach §§ 30a, 30b, 41 Abs 10, 43 Abs 14 und § 7 Abs 3 Z 14 und 15 FSG. -/
+/-- Folge eines neuen Vormerkdelikts nach §§ 30a, 30b, 41 Abs 10, 43 Abs 14 und § 7 Abs 3 Z 14 und 15 FSG.
+@key 10012723/p30b/abs1/satz1
+@key 10012723/p30b/abs1/z1
+@key 10012723/p30b/abs1/z2
+@key 10012723/p30b/abs2/satz1
+@key 10012723/p30b/abs2/z1
+@key 10012723/p30b/abs2/z2
+@key 10012723/p30b/abs2/z3 -/
 def folge (r : Register) (d : NeuesDelikt) : Folge :=
   if erfasst d.datum then
     folgeW (dritteW r d.datum) r.massnahmeBereits d.mehrereInTateinheit (zweiteW r d.datum)

@@ -1,6 +1,44 @@
 {
   "judikatur": [
     {
+      "norm": "NÖ BestattungsG 2007",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean",
+        "AustrianLawLean/NOeBestG/Gebuehren.lean",
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/NOeBestG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "NÖ BestattungsG 2007",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean",
+        "AustrianLawLean/NOeBestG/Gebuehren.lean",
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/NOeBestG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "TaxiBetriebsO NÖ",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TaxiNOe/Betrieb.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "PersonenbeförderungsbetriebsO Tir 2020",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ],
+      "gesichtet": []
+    },
+    {
       "gesichtet": [
         "JWR_1982140007_19821109X01@2026-12-27",
         "JWR_1992140004_19950919X02@2026-12-27",
@@ -3242,6 +3280,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KtnHG/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö LeichenbestattungsG 1985 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld. LBwG 2019 §33",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
       ]
     }
   ]

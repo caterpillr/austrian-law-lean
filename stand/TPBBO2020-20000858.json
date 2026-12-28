@@ -1,0 +1,177 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000858",
+  "indizes": [
+    "7001 Mietwagengewerbe, Taxigewerbe"
+  ],
+  "normen": [
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40050136",
+      "hash": "sha256:b7843bd1af1d4837ac7646ade860c271a34ad40ab9d1a9d7accaf9a990232d84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40050130",
+      "hash": "sha256:95d82b44ee60eea76d22b3412f363399c2261c45646716bdf87d572e82ee68d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40051545",
+      "hash": "sha256:c0bf33fa84d6d9753ea70c8a75e067a04b295f3459aacefb5756785a3a9d5389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40050131",
+      "hash": "sha256:9b7ff096470142f78c471760be1a85cc5b79a964931d01c18a8bbc387aafabd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40045425",
+      "hash": "sha256:382fd1bfcddbb14bd428a9eeaffd20b56e84f4bbc87785dc8592da6cdb6f88b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40045426",
+      "hash": "sha256:c9544c03aed59f3f908f2aad325ca1fe84ece62f0d8c0662d86277bbc85e4d3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40045427",
+      "hash": "sha256:ca5d25bf7a1906a0adea66d2261618b58927a4bcb021018cf968fd97c09c3231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40050132",
+      "hash": "sha256:b119c696aaeebf35ba808faf83648a7d9ab8eabd732982e1b0269130a6383280",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40050133",
+      "hash": "sha256:90d3119878c00102724e94251b7a11440079108b79df2171558579579097cd7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40045432",
+      "hash": "sha256:621d97506a0b47162185536a74217fba7e3186309facba168b49a47ba8af74e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40050134",
+      "hash": "sha256:99d8b1da631eee5664e05ad0d317b7f8470a0a29594d23f643678353359244cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TPBBO2020",
+      "gesetzesnummer": "20000858",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40045434",
+      "hash": "sha256:734e202cc27b2e366a9b7427430a0db9ccb46cf044ca688488c68ca685b009f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiTirol/Betrieb.lean"
+      ]
+    }
+  ]
+}
