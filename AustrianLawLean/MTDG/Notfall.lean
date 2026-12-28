@@ -28,9 +28,10 @@ Notfallregeln wurde kein Rechtssatz gefunden.
 ## Befunde
 
 * **Eine Verletzung der Pflicht, Ärztinnen oder Ärzte beizuziehen, ist strafbar, die Notfall- und Informationsregeln sind es nach § 57 Abs 1 Z 4
-  nicht (`nur_32_strafbar`):** § 57 Abs 1 Z 4 nennt § 32, aber weder § 26 noch § 33.
-* **Steht eine Ärztin oder ein Arzt zur Verfügung, gibt § 26 nichts (`arzt_verfuegbar_nichts_aus_26`):** Die Sofortmaßnahmen
-  gelten „solange und soweit“ keine Ärztin und kein Arzt zur Verfügung steht.
+  nicht:** § 57 Abs 1 Z 4 nennt § 32, aber weder § 26 noch § 33.
+* **Steht eine Ärztin oder ein Arzt zur Verfügung, gibt § 26 Abs 1 Z 2 nichts:** Die lebensrettenden Sofortmaßnahmen gelten
+  „solange und soweit“ keine Ärztin und kein Arzt zur Verfügung steht. Die Maßnahmen nach Z 1 (Erkennen und Einschätzen von
+  Notfällen) stehen nicht unter diesem Vorbehalt und sind nicht modelliert.
 
 ## Annahmen
 
@@ -41,17 +42,17 @@ Notfallregeln wurde kein Rechtssatz gefunden.
 ## Nicht modelliert
 
 * @nicht-modelliert 20012653/p26/abs1/satz1-2: Einleitung: die Angehörigen verfügen über die Notfallkompetenz.
-* @nicht-modelliert 20012653/p26/abs1/z1: Erkennen und Einschätzen von Notfällen, ohne Voraussetzung.
+* @nicht-modelliert 20012653/p26/abs1/z1: Erkennen und Einschätzen von Notfällen und Setzen entsprechender Maßnahmen, ohne Voraussetzung.
 * @nicht-modelliert 20012653/p32/abs1: Gewissenhaftigkeit ohne Schwelle.
 * @nicht-modelliert 20012653/p32/abs2: Fortbildung ohne Schwelle; Stunden in `MTDG/Pflichten.lean`.
 * @nicht-modelliert 20012653/p33/abs1: Zusammenarbeit ‚erforderlichenfalls‘, ohne Voraussetzung.
-* § 26 Abs 1 Z 1 (Erkennen und Einschätzen von Notfällen), § 32 Abs 1 und 2 (Gewissenhaftigkeit, Fortbildung: ohne Schwelle; die
+* § 26 Abs 1 Z 1 (Erkennen und Einschätzen von Notfällen und Setzen entsprechender Maßnahmen), § 32 Abs 1 und 2 (Gewissenhaftigkeit, Fortbildung: ohne Schwelle; die
   Fortbildungsstunden in `MTDG/Pflichten.lean`), § 33 Abs 1 (Zusammenarbeit ‚erforderlichenfalls‘).
 * Pflichten aus anderen Gesetzen (etwa die allgemeine Hilfeleistungspflicht, § 95 StGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 26, 32 Abs 3, 33 Abs 2 MTD-Gesetz 2024 | `arzt_verfuegbar_nichts_aus_26`, `nur_32_strafbar`
+-- Modultabelle: §§ 26, 32 Abs 3, 33 Abs 2 MTD-Gesetz 2024 | Grenzbeispiele zum 1. September 2024; Sofortmaßnahmen mit und ohne verfügbare Ärztin oder Arzt
 
 namespace AustrianLawLean.MTDG.Notfall
 
@@ -82,7 +83,7 @@ def genannteSofortmassnahme : Massnahme → Bool
 /-- § 26 Abs 1 Z 2: darf die Maßnahme nach der Notfallkompetenz eigenverantwortlich (ohne Anordnung) durchgeführt werden?
 `notfall`: liegt ein Notfall vor? Ohne Notfall gibt die Notfallkompetenz nichts. `lebensrettend`: ist eine nicht genannte Maßnahme im
 Fall eine lebensrettende Sofortmaßnahme? Die genannten sind es im Notfall (§ 26 Abs 2, *Lesart*).
-`arztVerfuegbar`: steht eine Ärztin oder ein Arzt zur Verfügung? Dann gibt diese Kompetenz nichts („solange und soweit“); andere
+`arztVerfuegbar`: steht eine Ärztin oder ein Arzt zur Verfügung? Dann gibt Z 2 nichts („solange und soweit“); andere
 Befugnisse, etwa aus einer Anordnung, sind damit nicht geprüft. `none` vor dem 1. September 2024.
 @key 20012653/p26/abs1/z2
 @key 20012653/p26/abs2 -/
@@ -97,13 +98,13 @@ Arztes zu veranlassen. `none` vor dem 1. September 2024. -/
 def verstaendigungZuVeranlassen (stichtag : Datum) (sofortmassnahmeDurchgefuehrt : Bool) : Option Wertung :=
   abStichtag inkrafttreten stichtag (if sofortmassnahmeDurchgefuehrt then .ja else .offen)
 
-/-- Ausgewiesen: Steht eine Ärztin oder ein Arzt zur Verfügung, gibt die Notfallkompetenz nichts, gleich welche Maßnahme. -/
-theorem arzt_verfuegbar_nichts_aus_26 (tag : Datum) (n : Bool) (m : Massnahme) (l : Wertung)
+/-- Ausgewiesen: Steht eine Ärztin oder ein Arzt zur Verfügung, gibt § 26 Abs 1 Z 2 nichts, gleich welche Maßnahme. -/
+theorem arzt_verfuegbar_nichts_aus_26_z2 (tag : Datum) (n : Bool) (m : Massnahme) (l : Wertung)
     (h : Datum.lt tag inkrafttreten = false) : sofortmassnahmeErlaubt tag n m true l = some .nein := by
   simp [sofortmassnahmeErlaubt, abStichtag, h]
 
 /-- Ohne Notfall gibt die Notfallkompetenz nichts, auch keine genannte Maßnahme. -/
-theorem ohne_notfall_nichts_aus_26 (tag : Datum) (m : Massnahme) (a : Bool) (l : Wertung)
+theorem ohne_notfall_nichts_aus_26_z2 (tag : Datum) (m : Massnahme) (a : Bool) (l : Wertung)
     (h : Datum.lt tag inkrafttreten = false) : sofortmassnahmeErlaubt tag false m a l = some .nein := by
   simp [sofortmassnahmeErlaubt, abStichtag, h]
 

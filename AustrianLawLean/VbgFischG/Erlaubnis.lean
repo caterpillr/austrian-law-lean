@@ -89,7 +89,7 @@ def standAusweis : Datum := ⟨2017, 1, 1⟩
 
 /-- § 12 Abs 1: Ist die Ausübung des Fischfangs in einem Fischereirevier gedeckt? Der Bewirtschafter braucht für den eigenen Fang
 keine Erlaubnis; alle anderen brauchen eine, die der Bewirtschafter erteilt hat. `none`: außerhalb eines Fischereireviers regelt § 12
-Abs 1 nichts, ebenso vor dem 1. Jänner 2026 (frühere Fassung nicht abgebildet).
+Abs 1 nichts. `true` heißt nur, dass § 12 Abs 1 nicht entgegensteht (Schonzeiten, Fischerausweis und anderes sind nicht geprüft). `none` ebenso vor dem 1. Jänner 2026 (frühere Fassung nicht abgebildet).
 
 @key 20000571/p12/abs1 -/
 def fischfangGedeckt (stichtag : Datum) (imRevier istBewirtschafter erlaubnisVomBewirtschafter : Bool) : Option Bool :=
@@ -259,7 +259,8 @@ example : hoechstbetragCent [20, 30] = some (10506 / 5) := by decide +kernel
 example : hoechstbetragCent [-10] = none := by decide
 example : hoechstbetragCent [20, -10] = none := by decide +kernel
 
-/-- § 14 Abs 2: Ist der verlangte Betrag zulässig? Verwaltungsabgaben des Landes sind nicht zu entrichten (Satz 1); der Verband darf
+/-- § 14 Abs 2: Ist der verlangte Betrag zulässig? Die leere Liste heißt: keine Indexänderung seit dem Ausgangsbetrag; ohne die
+Änderungen bis zum Tag der Einhebung ist das kein Höchstbetrag von heute. Verwaltungsabgaben des Landes sind nicht zu entrichten (Satz 1); der Verband darf
 einen Kostenersatz bis zum Höchstbetrag einheben (Satz 2 und 3). `indexaenderungen` wie bei `hoechstbetragCent`. -/
 def kostenersatzZulaessig (betragCent : Nat) (indexaenderungen : List Int) : Option Bool :=
   (hoechstbetragCent indexaenderungen).map fun h => decide (((betragCent : Int) : Rat) ≤ h)
@@ -310,18 +311,19 @@ example : entzugsBehoerde ⟨2026, 3, 1⟩ false = some .bregenz ∧ entzugsBeho
 
 /-- § 32b Abs 2: Ein vor dem 1. Jänner 2022 ausgestellter Ausweis einer Person, die die fachliche Eignung nach § 13 Abs 3 (alte
 Zählung) nachgewiesen hatte, gilt weiterhin als Nachweis der fachlichen Eignung zur Ausübung des Fischfangs. `abgelaufen`: Der
-Ausweis hat seine Gültigkeit nach § 14 Abs 1 letzter Satz verloren; ob er dann noch als Nachweis gilt, sagt § 32b nicht (`none`).
+Ausweis hat seine Gültigkeit nach § 14 Abs 1 letzter Satz verloren; ob er dann noch als Nachweis gilt, sagt § 32b nicht (`none`). `entzogen`: nach § 14 Abs 4 entzogen; auch dafür sagt § 32b nichts (`none`).
 `none` auch, wenn die Regel den Ausweis nicht erfasst.
 
 @key 20000571/p32b/abs2
 @nicht-modelliert 20000571/p32b/abs1: Inkrafttreten der Novelle und Verordnungserlassung.
 @nicht-modelliert 20000571/p34/abs1: Inkrafttreten; als Stichtag `standErlaubnis` verwendet. -/
-def altausweisGiltAlsNachweis (ausstellung : Datum) (eignungNachAltemAbs3 abgelaufen : Bool) : Option Bool :=
-  if Datum.lt ausstellung ⟨2022, 1, 1⟩ && eignungNachAltemAbs3 && !abgelaufen then some true else none
+def altausweisGiltAlsNachweis (ausstellung : Datum) (eignungNachAltemAbs3 abgelaufen entzogen : Bool) : Option Bool :=
+  if Datum.lt ausstellung ⟨2022, 1, 1⟩ && eignungNachAltemAbs3 && !abgelaufen && !entzogen then some true else none
 
-example : altausweisGiltAlsNachweis ⟨2021, 12, 31⟩ true false = some true ∧
-    altausweisGiltAlsNachweis ⟨2022, 1, 1⟩ true false = none ∧ altausweisGiltAlsNachweis ⟨2018, 5, 1⟩ true true = none ∧
-    altausweisGiltAlsNachweis ⟨2015, 5, 1⟩ false false = none := by decide
+example : altausweisGiltAlsNachweis ⟨2021, 12, 31⟩ true false false = some true ∧
+    altausweisGiltAlsNachweis ⟨2022, 1, 1⟩ true false false = none ∧ altausweisGiltAlsNachweis ⟨2018, 5, 1⟩ true true false = none ∧
+    altausweisGiltAlsNachweis ⟨2015, 5, 1⟩ false false false = none ∧
+    altausweisGiltAlsNachweis ⟨2018, 5, 1⟩ true false true = none := by decide
 
 /-! ## Fremde Grundstücke und Anlagen (§ 23) -/
 

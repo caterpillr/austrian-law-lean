@@ -33,6 +33,7 @@ Die §§ 5, 8, 11, 14, 17, 20 und 23 gelten seit 1. September 2024 (§ 60 Abs 1)
   Anordnung bestimmt das Ob und das Wie; die Anordnungsverantwortung bleibt beim Arzt, die Durchführungsverantwortung bei der oder dem
   Angehörigen des Berufs. Der Rechtssatz erging zum alten Gesetz, das dieselben Worte ‚ärztlicher Anordnung‘ verwendete.
 * RW0000478 (OLG Wien 7Ra54/10b, 7. 6. 2010, ebenfalls zum alten Gesetz): ebenso, die Anordnung muss das Ob und das Wie umfassen.
+* Von den Treffern der Suche ‚MTD-Gesetz Anordnung‘ sind nur diese Rechtssätze und 10ObS91/26v als Text gelesen.
 * 10ObS91/26v (OGH, 15. 9. 2026) nennt die freiberufliche Ausübung nach § 28 Abs 2 MTD-Gesetz; zur Anordnung sagt er nichts Neues.
 
 ## Spannungen
@@ -157,7 +158,8 @@ example : anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.za
 /-! ## Weiterverordnen und Verordnen ohne Anordnung (§§ 6, 9, 12, 15, 18, 21, 24) -/
 
 /-- **Weiterverordnen** nach ärztlicher oder zahnärztlicher Anordnung (Z 1 der Verordnungsermächtigungen), für alle sieben Berufe.
-`anordnung`: wer angeordnet hat; ärztlich und zahnärztlich zählen gleich (`weiterverordnen_zahnarzt_wie_arzt`).
+`anordnung`: die Anordnung; ärztlich und zahnärztlich zählen gleich (`weiterverordnen_zahnarzt_wie_arzt`), eine bloße generelle
+Überweisung bleibt wie bei `anordnungGenuegt` offen.
 `erfasst`: Die Verordnung erlaubt dieses Mittel in diesem Bereich. Ohne Anordnung `nein` (das ist dann die Z 2). `none` vor dem
 1. September 2024, `nein` vor dem 1. September 2025.
 @key 20012653/p6/z1
@@ -167,9 +169,12 @@ example : anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.za
 @key 20012653/p18/z1
 @key 20012653/p21/z1
 @key 20012653/p24/z1 -/
-def weiterverordnen (stichtag : Datum) (anordnung : Option Anordner) (erfasst : Wertung := .offen) : Option Wertung :=
+def weiterverordnen (stichtag : Datum) (anordnung : Option Anordnung) (erfasst : Wertung := .offen) : Option Wertung :=
   abStichtag inkrafttreten stichtag
-    (if Datum.lt stichtag verordnungAb then .nein else Wertung.und (Wertung.ofBool anordnung.isSome) erfasst)
+    (if Datum.lt stichtag verordnungAb then .nein else
+      Wertung.und (match anordnung with
+        | none => .nein
+        | some x => if x.nurGenerelleUeberweisung then .offen else .ja) erfasst)
 
 /-- **Verordnen und Verabreichen ohne Anordnung** (Z 2): allein nach der Verordnung.
 @key 20012653/p6/z2
@@ -184,24 +189,27 @@ def verordnenOhneAnordnung (stichtag : Datum) (erfasst : Wertung := .offen) : Op
 
 /-- Für die Weiterverordnung zählt die zahnärztliche Anordnung wie die ärztliche, auch für Ergotherapie und Orthoptik (§§ 12 und
 18 Z 1). -/
-theorem weiterverordnen_zahnarzt_wie_arzt (tag : Datum) (w : Wertung) :
-    weiterverordnen tag (some .zahnarzt) w = weiterverordnen tag (some .arzt) w := rfl
+theorem weiterverordnen_zahnarzt_wie_arzt (tag : Datum) (w : Wertung) (g : Bool) :
+    weiterverordnen tag (some ⟨.zahnarzt, g⟩) w = weiterverordnen tag (some ⟨.arzt, g⟩) w := rfl
 
 /-- Eine zahnärztliche Anordnung genügt in Ergotherapie und Orthoptik nicht zum Behandeln, für die Weiterverordnung nach einer
 Verordnung aber schon. -/
 theorem zahnarzt_nur_weiterverordnung :
     anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein ∧
     anordnungGenuegt ⟨2026, 12, 28⟩ .orthoptik false (some ⟨.zahnarzt, false⟩) = some .nein ∧
-    weiterverordnen ⟨2026, 12, 28⟩ (some .zahnarzt) .ja = some .ja := by decide +kernel
+    weiterverordnen ⟨2026, 12, 28⟩ (some ⟨.zahnarzt, false⟩) .ja = some .ja := by decide +kernel
 
-/-- Die Lesart am Beispiel: Zählte die zahnärztliche Anordnung als ärztliche, gäbe die Ergotherapie `ja` statt `nein`. -/
+/-- Die Lesart am Beispiel: Dieselbe Anordnung genügt in der Ergotherapie vom Arzt, vom Zahnarzt nicht. Die Gegenlesart, die die
+zahnärztliche Anordnung als ärztliche zählt, gäbe auch dort `ja`. -/
 theorem zahnarzt_lesarten :
-    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) ≠
-      anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.arzt, false⟩) := by decide +kernel
+    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein ∧
+    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.arzt, false⟩) = some .ja := by decide +kernel
 
-example : weiterverordnen ⟨2025, 8, 31⟩ (some .arzt) .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ (some .arzt) .ja = some .ja ∧
-    weiterverordnen ⟨2025, 9, 1⟩ none .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ (some .zahnarzt) = some .offen ∧
-    weiterverordnen ⟨2024, 8, 31⟩ (some .arzt) .ja = none ∧ verordnenOhneAnordnung ⟨2025, 9, 1⟩ .nein = some .nein := by
+example : weiterverordnen ⟨2025, 8, 31⟩ (some ⟨.arzt, false⟩) .ja = some .nein ∧
+    weiterverordnen ⟨2025, 9, 1⟩ (some ⟨.arzt, false⟩) .ja = some .ja ∧
+    weiterverordnen ⟨2025, 9, 1⟩ (some ⟨.arzt, true⟩) .ja = some .offen ∧
+    weiterverordnen ⟨2025, 9, 1⟩ none .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ (some ⟨.zahnarzt, false⟩) = some .offen ∧
+    weiterverordnen ⟨2024, 8, 31⟩ (some ⟨.arzt, false⟩) .ja = none ∧ verordnenOhneAnordnung ⟨2025, 9, 1⟩ .nein = some .nein := by
   decide +kernel
 
 /-! ## Aufsicht und Weiterdelegation (§ 5 Abs 2, § 20 Abs 3, § 23 Abs 2) -/
@@ -214,7 +222,7 @@ inductive Assistenz where
   deriving DecidableEq, Repr
 
 /-- Nennt das MTD-Gesetz für diesen Beruf die Befugnis zur Aufsicht über diese Assistenz? Die Voraussetzungen des jeweils verwiesenen
-Gesetzes (§ 6 und § 10 MABG, § 5 MMHmG) sind damit nicht geprüft. `false` heißt „hier nicht genannt“.
+Gesetzes (§ 6 und § 10 MABG, § 5 MMHmG) sind damit nicht geprüft. `false` heißt ‚hier nicht genannt‘.
 @key 20012653/p5/abs2/satz1
 @key 20012653/p23/abs2/satz1
 @key 20012653/p20/abs3 -/

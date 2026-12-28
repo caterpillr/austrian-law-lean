@@ -36,7 +36,8 @@ Dauer der Veröffentlichung nehmen keinen Tag und rechnen nur die gelesene Fassu
   Unterbrechung der Fristen vom 22. März bis 30. April 2020 gibt das Modell `none`.
 * **Vier Wochen Veröffentlichung (§ 29a Abs 2):** Ob der Tag des Beginns mitzählt, sagt der Text nicht: Bei 27 Tagen Abstand `offen`.
 * **Beschwerdefrist:** Vier Wochen nach der Zustellfiktion (§ 7 VwGVG), zusammen sechs Wochen ab Beginn der Veröffentlichung.
-* **§ 32a:** Die sechs Wochen laufen ab dem 4. September 2019, dem Inkrafttretensdatum, das das RIS für § 32a führt.
+* **§ 32a:** Die sechs Wochen laufen ab dem 4. September 2019, dem Inkrafttretensdatum, das das RIS für § 32a führt. Dass die Beschwerde keine aufschiebende Wirkung hat, ist nicht modelliert.
+* **Fassung von § 29b Abs 1:** Das Modell wählt sie nach dem Tag des Bescheids.
 
 ## Rechtsprechung
 
@@ -85,7 +86,8 @@ Abs 2 AVG sie verlängert: zwischen dem rechnerischen und dem verschobenen Ende 
 (Vorfassung nicht gelesen), bei einer Antwort vor dem Verlangen und wenn die Frist die COVID-19-Unterbrechung vom 22. März bis 30.
 April 2020 berührt.
 
-@key 20000571/p28/abs3 -/
+@key 20000571/p28/abs3/satz3
+@nicht-modelliert 20000571/p28/abs3/satz1-2: Aufsicht und Weisungsrecht ohne Rechenfolge. -/
 def auskunftRechtzeitig (verlangen erteilt : Datum) (unverzueglich : Wertung) : Option Wertung :=
   if Datum.lt verlangen standNovelle2019 || Datum.lt erteilt verlangen || verlangen.jahr < 2000 ||
       GrundverkehrFrist.beruehrt2020 verlangen (Datum.plusTage verlangen 14) then none else
@@ -109,8 +111,8 @@ def beiratSitze : List (String × Nat) :=
   [("Vorsitz: zuständiges Mitglied der Landesregierung", 1), ("Fischereiverband", 2), ("Landwirtschaftskammer", 1),
     ("Naturschutzanwalt", 1), ("Fischereiberechtigte", 2), ("Bewirtschafter", 2)]
 
-/-- Der Beirat hat neun stimmberechtigte Mitglieder. -/
-theorem beirat_neun : (beiratSitze.map (·.2)).sum = 9 := by decide
+/- Der Beirat hat neun stimmberechtigte Mitglieder. -/
+example : (beiratSitze.map (·.2)).sum = 9 := by decide
 
 /-- § 29 Abs 3 Satz 1: Werden die Mitglieder dieser Gruppe (Index in `beiratSitze`) auf fünf Jahre bestellt? Nur lit b, c, e und f.
 
@@ -145,11 +147,15 @@ def ersatzmitgliedZuBestellen (i : Nat) : Bool := aufFuenfJahreBestellt i
 
 example : ersatzmitgliedZuBestellen 1 = true ∧ ersatzmitgliedZuBestellen 0 = false := by decide
 
-/-- @key 20000571/p29/abs5 -/
-def erlischtVorzeitig (i : Nat) (g : Grund) : Bool := aufFuenfJahreBestellt i && g != .verhinderung
+/-- § 29 Abs 5: Erlischt die Mitgliedschaft vor Ablauf der Amtsperiode? Für die Mitglieder nach Abs 2 lit b, c, e und f durch
+Verzicht, Tod oder Abberufung; Verhinderung führt zur Vertretung durch das Ersatzmitglied (Abs 4). `none` für andere Mitglieder,
+über die Abs 5 nichts sagt.
+@key 20000571/p29/abs5 -/
+def erlischtVorzeitig (i : Nat) (g : Grund) : Option Bool :=
+  if aufFuenfJahreBestellt i then some (g != .verhinderung) else none
 
-example : erlischtVorzeitig 1 .verzicht = true ∧ erlischtVorzeitig 2 .tod = true ∧ erlischtVorzeitig 5 .abberufung = true ∧
-    erlischtVorzeitig 1 .verhinderung = false ∧ erlischtVorzeitig 0 .tod = false := by decide
+example : erlischtVorzeitig 1 .verzicht = some true ∧ erlischtVorzeitig 2 .tod = some true ∧
+    erlischtVorzeitig 5 .abberufung = some true ∧ erlischtVorzeitig 1 .verhinderung = some false ∧ erlischtVorzeitig 0 .tod = none := by decide
 
 /-! ## Verordnungserlassung (§ 29a) -/
 
@@ -158,7 +164,8 @@ example : erlischtVorzeitig 1 .verzicht = true ∧ erlischtVorzeitig 2 .tod = tr
 Abs 4, die nur dem Artenschutz dient und deren Zweck das Anhörungsverfahren vereiteln könnte, kann die Veröffentlichung entfallen
 (`darfEntfallen = ja`): dann besteht keine Pflicht (`nein`), veröffentlicht werden darf trotzdem.
 
-@key 20000571/p29a/abs2
+@key 20000571/p29a/abs2/satz1
+@nicht-modelliert 20000571/p29a/abs2/satz2: Hinweis in der Veröffentlichung auf das Recht zur Stellungnahme.
 @key 20000571/p29a/abs3 -/
 def veroeffentlichungPflicht (stichtag : Datum) (erfassteVerordnung ffhArt : Bool) (darfEntfallen : Wertung) : Option Wertung :=
   if Datum.lt stichtag standPortal then none else some (und (ofBool (erfassteVerordnung && ffhArt)) (nicht darfEntfallen))
@@ -272,7 +279,7 @@ def altBeschwerdeEnde : Datum := Datum.plusTage standNovelle2019 42
 
 /-- Der letzte Tag war Mittwoch, der 16. Oktober 2019. (Ausgewiesen: rechnet die Frist aus.)
 
-@key 20000571/p32a -/
+@key 20000571/p32a/t1/satz2 -/
 theorem altBeschwerdeEnde_oktober : altBeschwerdeEnde = ⟨2019, 10, 16⟩ := by decide +kernel
 
 /-- § 32a Satz 1: War einer anerkannten Umweltorganisation (§ 29b Abs 3) gegen den Altbescheid die nachträgliche Beschwerde eröffnet
@@ -280,7 +287,9 @@ theorem altBeschwerdeEnde_oktober : altBeschwerdeEnde = ⟨2019, 10, 16⟩ := by
 FFH-Art. Ein nach dem 20. Dezember 2017 erlassener, noch nicht rechtskräftiger Bescheid ist `offen`: „zu diesem Zeitpunkt“ kann den
 20. Dezember 2017 oder das Inkrafttreten meinen. `none`: kein Altbescheid (ab der Novelle erlassen) oder Rechtskraft vor Erlassung.
 
-@key 20000571/p32a -/
+@key 20000571/p32a/t1/satz1
+@nicht-modelliert 20000571/p32a/t1/satz3: keine aufschiebende Wirkung der Beschwerde.
+@nicht-modelliert 20000571/p32a/t1/satz4-6: Akteneinsicht bis zum Ende der Beschwerdefrist; Vermerk der Fassung. -/
 def altBescheidAnfechtbar (anerkannt : Bool) (b : AltBescheid) : Option Wertung :=
   if Datum.le standNovelle2019 b.erlassen || (b.rechtskraft.any fun r => Datum.lt r b.erlassen) then none else
     some <| if !anerkannt || !b.ffhArt then nein else

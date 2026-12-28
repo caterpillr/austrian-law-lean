@@ -68,9 +68,10 @@ geprüft. -/
 theorem frage_tiere : Vorbehalt.vorbehalten ⟨2026, 12, 28⟩ false none = some false := by decide +kernel
 
 /-- **Frage:** Darf eine Ergotherapeutin für ihre Klientin eine Schiene selbst herstellen?
-**Antwort:** Ja, was den Kompetenzbereich betrifft: Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört dazu. Die
+**Antwort:** Ja, was den Kompetenzbereich betrifft: Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört dazu, wenn sie im Rahmen des ergotherapeutischen Prozesses
+seine Ziele erreichen soll. Die
 Behandlung selbst braucht außerhalb der Prävention eine ärztliche Anordnung. -/
 theorem frage_schiene :
-    Kompetenzen.imKompetenzbereich ⟨2026, 12, 28⟩ .ergotherapie (.hilfsmittelHerstellen true) = some .ja := by decide +kernel
+    Kompetenzen.imKompetenzbereich ⟨2026, 12, 28⟩ .ergotherapie (.hilfsmittelHerstellen true true) = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.MtdKompetenzen

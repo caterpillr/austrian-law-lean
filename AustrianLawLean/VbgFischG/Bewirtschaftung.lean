@@ -34,6 +34,8 @@ Teil seit 1. Jänner 2017 (seit 4. September 2019 nennt Abs 2 zusätzlich die Be
 * **Letzter Tag der Pacht (§ 7 Abs 4):** Satz 1 verlangt „nach Beendigung“, Satz 2 nennt den Zeitpunkt der Beendigung; eine
   Änderung am letzten Tag selbst ist `offen`.
 * **Nichtausübung (§ 17 Abs 1 Satz 2):** Der Satz gibt eine hinreichende Bedingung; aus ihrem Fehlen folgt nichts.
+* **Passender Bestand (§ 17 Abs 1):** Entspricht der Bestand den Verhältnissen, ist die Pflicht erfüllt, auch wenn besondere
+  Verhältnisse vorliegen; ob diese darüber hinaus Maßnahmen verlangen, regelt der Text nicht ausdrücklich.
 
 ## Rechtsprechung
 
@@ -49,6 +51,7 @@ Landesverwaltungsgerichte zur Norm ‚Vlbg FischereiG‘, Landesverwaltungsgeric
 
 ## Nicht modelliert
 
+* § 4 (Fischereirecht: Privatrecht, Grundbuch, Erwerb): kein hier gerechnetes Ergebnis.
 * § 1 Abs 1 (Geltung der Fischerei nach diesem Gesetz), § 7 Abs 1 und 2 (Festlegung und Änderung durch Bescheid), Abs 3 Satz 2
   (kein Anspruch auf eine Zuweisung), § 11 (Führung des Katasters, Einsichtsrecht für jedermann während der Amtsstunden).
 * § 15 Abs 3 bis 5 (Verordnung: Geräte, Schonzeiten, Mindestfangmaße, Ausnahmen) und § 2 (Ziele).
@@ -106,7 +109,7 @@ example : Revier.revierart false (erfuelltRevier nein ja) = some .zuweisung := u
 
 /-- § 7 Abs 4: Darf eine Änderung im Bestand oder in der Abgrenzung am Tag `wirksam` wirksam werden? `pachtEnden` sind die Enden der
 Pachtverhältnisse der betroffenen verpachteten Reviere, deren Pächter nicht zugestimmt haben. Nach dem letzten Ende ja, vor ihm nein.
-Am letzten Tag selbst ist offen: Satz 1 verlangt „nach Beendigung“, Satz 2 den „Zeitpunkt“, in dem das letzte Pachtverhältnis
+`ja` heißt nur: § 7 Abs 4 steht nicht entgegen; die übrigen Voraussetzungen der Änderung sind nicht geprüft. Am letzten Tag selbst ist offen: Satz 1 verlangt „nach Beendigung“, Satz 2 den „Zeitpunkt“, in dem das letzte Pachtverhältnis
 endet. -/
 def nachPachtende (wirksam : Datum) : List Datum → Wertung
   | [] => ja
@@ -294,7 +297,8 @@ example : vorschreibungAufzuheben ja nein nein = ja ∧ vorschreibungAufzuheben 
 /-! ## Fischzuchtanlagen und Angelteiche (§ 19) -/
 
 /-- § 19 Abs 1: Darf die Anlage betrieben werden? Einrichtungen, Betriebsmittel, ausreichende Wasserversorgung und keine zu erwartende
-Beeinträchtigung von Fischgewässern.
+Beeinträchtigung von Fischgewässern. Der Satz nennt notwendige Voraussetzungen („nur betrieben werden, wenn“): `ja` heißt nur,
+dass § 19 Abs 1 nicht entgegensteht; andere Bewilligungen sind nicht geprüft.
 
 @key 20000571/p19/abs1 -/
 def anlageBetreibbar (stichtag : Datum) (einrichtungen betriebsmittel wasserversorgung keineBeeintraechtigung : Wertung) :
@@ -310,7 +314,8 @@ example : anlageBetreibbar ⟨2026, 3, 1⟩ ja ja ja ja = some ja ∧ anlageBetr
 /-- § 19 Abs 2 Satz 2: Muss der Betreiber des Angelteichs die Person unterweisen und anhalten? Wer keine Kenntnisse über das Angeln
 hat.
 
-@key 20000571/p19/abs2 -/
+@key 20000571/p19/abs2/satz2
+@nicht-modelliert 20000571/p19/abs2/satz1: Sorge für den Tierschutz ohne eigene Schwelle; als Teil der Wertung `abs2Erfuellt` in `anlageMassnahmen`. -/
 def unterweisungNoetig (stichtag : Datum) (angelteich kenntnisse : Bool) : Option Bool :=
   if Datum.lt stichtag standAnlagen then none else some (angelteich && !kenntnisse)
 

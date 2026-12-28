@@ -59,7 +59,7 @@ Entscheidung ist eingearbeitet.
 * @nicht-modelliert 20012653/p59/abs2: Fortbestand alter Bescheide.
 * @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren.
 * @nicht-modelliert 20012653/p59/abs4: Mehr als zwei Berufssitze im Bestand.
-* § 59 Abs 6 (alte Sonderausbildungen) steht in `MTDG/Kompetenzen.lean`.
+* § 59 Abs 6 (alte Sonderausbildungen) steht in `MTDG/Ausuebung.lean`.
 
 * @nicht-modelliert 20012653/p34/abs3/satz3: Weiterführung der Dokumentation durch eine weiterbetreuende Person mit Zustimmung.
 * § 27 Abs 2 (nicht vertrauenswürdig nach Vorsatzverurteilung zu mehr als einem Jahr mit Rückfallbefürchtung): im Modell Teil der

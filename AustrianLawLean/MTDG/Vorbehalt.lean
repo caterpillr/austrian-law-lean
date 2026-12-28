@@ -25,7 +25,7 @@ Die §§ 2 und 3 gelten seit 1. September 2024 (§ 60 Abs 1). Funktionen mit ein
 
 ## Befunde
 
-* **§ 2 behält die Tätigkeiten den Berechtigten nur in der Humanmedizin vor (`nur_humanmedizin`):** In der Tiermedizin greift der Vorbehalt nach seinem
+* **§ 2 behält die Tätigkeiten den Berechtigten nur in der Humanmedizin vor:** In der Tiermedizin greift der Vorbehalt nach seinem
   Wortlaut nicht.
 
 ## Annahmen
@@ -47,7 +47,7 @@ berechtigen, ist die Eingabe `berechtigtFuerTaetigkeit` in `MTDG.Ausuebung.ueber
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 2 Abs 2 und 3, § 3 Abs 3 und 4 MTD-Gesetz 2024 | `nur_humanmedizin`, `vorbehalt_gdw`
+-- Modultabelle: § 2 Abs 2 und 3, § 3 Abs 3 und 4 MTD-Gesetz 2024 | Tiermedizin außerhalb des Vorbehalts; Gegenbeispiele je Voraussetzung der weiteren Bezeichnungen
 
 namespace AustrianLawLean.MTDG.Vorbehalt
 
@@ -93,6 +93,8 @@ structure Ausbildungsbezeichnung where
   ewrOderSchweizStaatsangehoerig : Bool
   anerkanntNach44 : Bool
   inHeimatstaatRechtmaessig : Bool
+  /-- Geführt wird die Bezeichnung in der Sprache dieses Staates. -/
+  inSpracheDesStaates : Bool
   /-- Z 1: nicht ident mit einer Berufsbezeichnung nach § 1 Abs 1. -/
   nichtIdent : Bool
   /-- Z 1: nicht verwechselbar mit einer Bezeichnung, die in Österreich eine zusätzliche Ausbildung voraussetzt. -/
@@ -103,7 +105,7 @@ structure Ausbildungsbezeichnung where
 /-- § 3 Abs 3: darf die Ausbildungsbezeichnung geführt werden? `nein` heißt: nicht nach Abs 3.
 @key 20012653/p3/abs3 -/
 def ausbildungsbezeichnungNachAbs3 (a : Ausbildungsbezeichnung) : Bool :=
-  a.ewrOderSchweizStaatsangehoerig && a.anerkanntNach44 && a.inHeimatstaatRechtmaessig && a.nichtIdent && a.nichtVerwechselbar && a.stelleAngefuehrt
+  a.ewrOderSchweizStaatsangehoerig && a.anerkanntNach44 && a.inHeimatstaatRechtmaessig && a.inSpracheDesStaates && a.nichtIdent && a.nichtVerwechselbar && a.stelleAngefuehrt
 
 /-- § 3 Abs 4: Eine Zusatzbezeichnung neben der Berufsbezeichnung darf führen, wer eine Sonderausbildung für Spezialaufgaben (§ 32
 MTD-Gesetz 1992) oder eine Spezialisierung (§ 43) absolviert hat; sie muss darauf hinweisen. `false` heißt: nicht nach Abs 4.
@@ -111,13 +113,14 @@ MTD-Gesetz 1992) oder eine Spezialisierung (§ 43) absolviert hat; sie muss dara
 def zusatzbezeichnungNachAbs4 (sonderausbildungAbsolviert spezialisierungAbsolviert hinweisend : Bool) : Bool :=
   (sonderausbildungAbsolviert || spezialisierungAbsolviert) && hinweisend
 
-example : ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, true, true⟩ = true ∧
-    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, true, false⟩ = false ∧
-    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, false, true, true⟩ = false ∧
-    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, false, true⟩ = false ∧
-    ausbildungsbezeichnungNachAbs3 ⟨true, false, true, true, true, true⟩ = false ∧
-    ausbildungsbezeichnungNachAbs3 ⟨true, true, false, true, true, true⟩ = false ∧
-    ausbildungsbezeichnungNachAbs3 ⟨false, true, true, true, true, true⟩ = false ∧
+example : ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, true, true, true⟩ = true ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, true, true, false⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, false, true, true⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, true, true, false, true⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, false, true, true, true, true, true⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, true, true, false, true, true, true⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨true, true, false, true, true, true, true⟩ = false ∧
+    ausbildungsbezeichnungNachAbs3 ⟨false, true, true, true, true, true, true⟩ = false ∧
     zusatzbezeichnungNachAbs4 false true true = true ∧ zusatzbezeichnungNachAbs4 true false true = true ∧
     zusatzbezeichnungNachAbs4 false false true = false ∧ zusatzbezeichnungNachAbs4 true true false = false := by decide
 

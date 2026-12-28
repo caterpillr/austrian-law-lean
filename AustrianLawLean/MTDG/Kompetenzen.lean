@@ -2,23 +2,22 @@ import AustrianLawLean.MTDG.Berechtigung
 import AustrianLawLean.HebG.Pflichten
 
 /-!
-# Kompetenzbereiche, Verordnung von Arzneimitteln und Spezialisierung (§§ 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 43, 59 Abs 6, 60 Abs 1 und 2 MTD-Gesetz 2024)
+# Kompetenzbereiche, Verordnung von Arzneimitteln und Spezialisierung (§§ 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 43, 60 Abs 1 und 2 MTD-Gesetz 2024)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, verglichen mit den Fassungen vom 1. September 2024 und 1. September 2025.
 Bundesgesetz über die gehobenen medizinisch-therapeutisch-diagnostischen Gesundheitsberufe (MTD-Gesetz 2024), BGBl. I Nr. 100/2024,
 Gesetzesnummer `20012653`. Dokumentnummern: § 4 (`NOR40264121`), § 6 (`NOR40264011`), § 7 (`NOR40264072`), § 9 (`NOR40264014`),
 § 10 (`NOR40264073`), § 12 (`NOR40264017`), § 13 (`NOR40264074`), § 15 (`NOR40264020`), § 16 (`NOR40264075`), § 18 (`NOR40264023`),
-§ 19 (`NOR40264076`), § 21 (`NOR40264026`), § 22 (`NOR40264077`), § 24 (`NOR40264029`), § 43 (`NOR40264048`), § 59 (`NOR40264064`),
+§ 19 (`NOR40264076`), § 21 (`NOR40264026`), § 22 (`NOR40264077`), § 24 (`NOR40264029`), § 43 (`NOR40264048`),
 § 60 (`NOR40264065`).
 
 Zitate (am 28. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 4 Abs 2 Z 3 MTD-Gesetz 2024:** „die Verabreichung von Arzneimitteln und die Anwendung von Medizinprodukten im Bereich des funktionsdiagnostischen Prozesses;“
-* **§ 10 Abs 2 Z 5 MTD-Gesetz 2024:** „die Entwicklung, Mitentwicklung, Herstellung und Adaptierung von Hilfsmitteln, einschließlich Schienen, Heilbehelfen und Medizinprodukten bzw. assistierenden Technologien für jene Personen, die von dem/der Berufsangehörigen behandelt werden.“
-* **§ 19 Abs 2 Z 5 MTD-Gesetz 2024:** „die Mitentwicklung und Anpassung von Hilfsmitteln für jene Personen, die von dem/der Berufsangehörigen behandelt werden.“
+* **§ 10 Abs 2 Z 5 MTD-Gesetz 2024:** „im Rahmen des ergotherapeutischen Prozesses zwecks Erreichung der darin festgelegten Ziele die Entwicklung, Mitentwicklung, Herstellung und Adaptierung von Hilfsmitteln, einschließlich Schienen, Heilbehelfen und Medizinprodukten bzw. assistierenden Technologien für jene Personen, die von dem/der Berufsangehörigen behandelt werden.“
+* **§ 19 Abs 2 Z 5 MTD-Gesetz 2024:** „im Rahmen des physiotherapeutischen Prozesses zwecks Erreichung der darin festgelegten Ziele die Mitentwicklung und Anpassung von Hilfsmitteln für jene Personen, die von dem/der Berufsangehörigen behandelt werden.“
 * **§ 22 Abs 2 Z 3 MTD-Gesetz 2024:** „die Verabreichung von Arzneimitteln, einschließlich der Anwendung von Kontrastmitteln und Radiopharmaka, sowie die Anwendung von Medizinprodukten;“
 * **§ 6 Z 2 MTD-Gesetz 2024:** „welche Arzneimittel (einschließlich Verabreichungsform) und Medizinprodukte ohne ärztliche oder zahnärztliche Anordnung verordnen und verabreichen dürfen.“
 * **§ 43 Abs 1 MTD-Gesetz 2024:** „im Mindestumfang von 60 ECTS-Anrechnungspunkte angeboten werden.“
-* **§ 59 Abs 6 MTD-Gesetz 2024:** „dürfen bis 31. Dezember 2029 nach den vor Inkrafttreten dieses Bundesgesetzes geltenden Regelungen weiterhin durchgeführt und abgeschlossen werden.“
 * **§ 60 Abs 2 MTD-Gesetz 2024:** „treten mit 1. September 2025 in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
@@ -36,12 +35,14 @@ Zu den Kompetenzbereichen des MTD-Gesetzes 2024 wurde kein Rechtssatz gefunden. 
 sieht die Anwendung von Kontrastmitteln im radiologisch-technischen Dienst nur in Zusammenarbeit mit einem anwesenden Arzt vor. Er
 erging zum alten Gesetz; § 22 Abs 2 Z 3 nennt keine Anwesenheit. Der Rechtssatz wird nicht in die Funktionen übernommen.
 
+Von den Treffern der Suche ‚MTD-Gesetz Anordnung‘ sind nur 10ObS91/26v und RS0106558 als Text gelesen.
+
 ## Befunde
 
-* **Hilfsmittel: Ergotherapie mehr als Physiotherapie (`hilfsmittel_herstellen_nur_ergotherapie_genannt`):** Herstellung und Entwicklung
+* **Hilfsmittel: Ergotherapie mehr als Physiotherapie:** Herstellung und Entwicklung
   von Hilfsmitteln nennt das Gesetz nur für die Ergotherapie, für die Physiotherapie nur Mitentwicklung und Anpassung. Daraus folgt
   kein Verbot; das Modell lässt das Ungenannte offen.
-* **Ein Verweis in § 60 geht ins Leere (`verweis_orthoptik_ohne_folge`):** § 60 Abs 1 und 2 nennen in ihrer Aufzählung ‚16 Abs. 4 Z 4‘. § 16 hat nur zwei
+* **Ein Verweis in § 60 geht ins Leere:** § 60 Abs 1 und 2 nennen in ihrer Aufzählung ‚16 Abs. 4 Z 4‘. § 16 hat nur zwei
   Absätze; gemeint ist offenbar § 16 Abs 2 Z 4 (so auch die Anmerkung der RIS-Fassung vom 1. September 2024). Nach dem Wortlaut wäre
   § 16 Abs 2 Z 4 schon seit 1. September 2024 in Kraft. Für die Antwort des Modells ändert das nichts, weil die Verordnungsermächtigung
   des § 18, auf die Z 4 verweist, jedenfalls erst seit 1. September 2025 gilt.
@@ -72,10 +73,11 @@ Aufrufers (Voreinstellung `.offen`); ob eine solche Verordnung erlassen ist, wur
 * §§ 4, 7, 10, 13, 16, 19 und 22 Abs 1 (allgemeine Umschreibung des Berufs) und die Schritte des Berufsprozesses im Einzelnen (Katalog).
 * § 25 (allgemeine Kompetenzen; Katalog, ihre Ausnahme von der Strafe steht in `MTDG/Vorbehalt.lean`).
 * § 42 (Ausbildungen).
+* § 59 Abs 6 (alte Sonderausbildungen) steht in `MTDG/Ausuebung.lean` (`alteSonderausbildungZulaessig`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 43, 59 Abs 6, 60 Abs 1 und 2 MTD-Gesetz 2024 | `hilfsmittel_herstellen_nur_ergotherapie_genannt`, `verweis_orthoptik_ohne_folge`
+-- Modultabelle: §§ 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 43, 60 Abs 1 und 2 MTD-Gesetz 2024 | Grenzbeispiele zum 1. September 2025; Ergotherapie und Physiotherapie bei Hilfsmitteln
 
 namespace AustrianLawLean.MTDG.Kompetenzen
 
@@ -104,17 +106,18 @@ inductive Leistung where
   | medizinprodukteAnwenden (funktionsdiagnostisch : Bool)
   /-- § 22 Abs 2 Z 3: Anwendung von Kontrastmitteln und Radiopharmaka. -/
   | kontrastmittelRadiopharmaka
-  /-- Z 5: Entwicklung von Hilfsmitteln für Personen, die man selbst behandelt. -/
-  | hilfsmittelEntwickeln (fuerEigeneBehandelte : Bool)
+  /-- Z 5: Entwicklung von Hilfsmitteln für Personen, die man selbst behandelt. `imProzessFuerZiele`: im Rahmen des ergo- bzw.
+  physiotherapeutischen Prozesses zwecks Erreichung der darin festgelegten Ziele (gilt für alle vier Arten). -/
+  | hilfsmittelEntwickeln (fuerEigeneBehandelte imProzessFuerZiele : Bool)
   /-- Z 5: Mitentwicklung von Hilfsmitteln. -/
-  | hilfsmittelMitentwickeln (fuerEigeneBehandelte : Bool)
+  | hilfsmittelMitentwickeln (fuerEigeneBehandelte imProzessFuerZiele : Bool)
   /-- Z 5: Herstellung von Hilfsmitteln. -/
-  | hilfsmittelHerstellen (fuerEigeneBehandelte : Bool)
+  | hilfsmittelHerstellen (fuerEigeneBehandelte imProzessFuerZiele : Bool)
   /-- Z 5: Adaptierung (Ergotherapie) oder Anpassung (Physiotherapie) von Hilfsmitteln. -/
-  | hilfsmittelAnpassen (fuerEigeneBehandelte : Bool)
+  | hilfsmittelAnpassen (fuerEigeneBehandelte imProzessFuerZiele : Bool)
   deriving DecidableEq, Repr
 
-/-- Nennt der Kompetenzbereich des Berufs die Tätigkeit ausdrücklich? `false` heißt nur „nicht genannt“, nicht „verboten“.
+/-- Nennt der Kompetenzbereich des Berufs die Tätigkeit ausdrücklich? `false` heißt nur ‚nicht genannt‘, nicht ‚verboten‘.
 @key 20012653/p4/abs2/z1
 @key 20012653/p4/abs2/z2
 @key 20012653/p4/abs2/z3
@@ -146,12 +149,12 @@ def genannt : Beruf → Leistung → Bool
   | _, .arzneimittelVerabreichen _ => true
   | _, .medizinprodukteAnwenden _ => true
   | .radiologietechnologie, .kontrastmittelRadiopharmaka => true
-  | .ergotherapie, .hilfsmittelEntwickeln e => e
-  | .ergotherapie, .hilfsmittelMitentwickeln e => e
-  | .ergotherapie, .hilfsmittelHerstellen e => e
-  | .ergotherapie, .hilfsmittelAnpassen e => e
-  | .physiotherapie, .hilfsmittelMitentwickeln e => e
-  | .physiotherapie, .hilfsmittelAnpassen e => e
+  | .ergotherapie, .hilfsmittelEntwickeln e p => e && p
+  | .ergotherapie, .hilfsmittelMitentwickeln e p => e && p
+  | .ergotherapie, .hilfsmittelHerstellen e p => e && p
+  | .ergotherapie, .hilfsmittelAnpassen e p => e && p
+  | .physiotherapie, .hilfsmittelMitentwickeln e p => e && p
+  | .physiotherapie, .hilfsmittelAnpassen e p => e && p
   | _, _ => false
 
 /-- Gehört die Tätigkeit zum Kompetenzbereich des Berufs? Genannt: `ja`. Nicht genannt: `offen`, weil die Listen mit ‚Hiezu gehören‘
@@ -162,16 +165,16 @@ def imKompetenzbereich (stichtag : Datum) (b : Beruf) (l : Leistung) : Option We
 /-- Ausgewiesen (liest die Liste aus): Herstellung und Entwicklung von Hilfsmitteln nennt das Gesetz nur für die Ergotherapie; Mitentwicklung und Anpassung auch für die
 Physiotherapie; für die anderen fünf Berufe keines davon. -/
 theorem hilfsmittel_herstellen_nur_ergotherapie_genannt (b : Beruf) :
-    (genannt b (.hilfsmittelHerstellen true) = true ↔ b = .ergotherapie) ∧
-    (genannt b (.hilfsmittelEntwickeln true) = true ↔ b = .ergotherapie) ∧
-    (genannt b (.hilfsmittelMitentwickeln true) = true ↔ b = .ergotherapie ∨ b = .physiotherapie) ∧
-    (genannt b (.hilfsmittelAnpassen true) = true ↔ b = .ergotherapie ∨ b = .physiotherapie) := by
+    (genannt b (.hilfsmittelHerstellen true true) = true ↔ b = .ergotherapie) ∧
+    (genannt b (.hilfsmittelEntwickeln true true) = true ↔ b = .ergotherapie) ∧
+    (genannt b (.hilfsmittelMitentwickeln true true) = true ↔ b = .ergotherapie ∨ b = .physiotherapie) ∧
+    (genannt b (.hilfsmittelAnpassen true true) = true ↔ b = .ergotherapie ∨ b = .physiotherapie) := by
   cases b <;> decide
 
 /-- Ausgewiesen: Hilfsmittel für Personen, die man nicht selbst behandelt, nennt für keinen Beruf eine Ziffer. -/
 theorem hilfsmittel_nur_fuer_eigene (b : Beruf) :
-    genannt b (.hilfsmittelEntwickeln false) = false ∧ genannt b (.hilfsmittelMitentwickeln false) = false ∧
-    genannt b (.hilfsmittelHerstellen false) = false ∧ genannt b (.hilfsmittelAnpassen false) = false := by
+    genannt b (.hilfsmittelEntwickeln false true) = false ∧ genannt b (.hilfsmittelMitentwickeln false true) = false ∧
+    genannt b (.hilfsmittelHerstellen false true) = false ∧ genannt b (.hilfsmittelAnpassen false true) = false := by
   cases b <;> decide
 
 /-- Ausgewiesen: Die Verabreichung von Arzneimitteln außerhalb des funktionsdiagnostischen Prozesses ist für alle Berufe außer der Biomedizinischen
@@ -181,7 +184,7 @@ theorem verabreichen_ausserhalb_funktionsdiagnostik (b : Beruf) :
   cases b <;> decide
 
 example : imKompetenzbereich ⟨2026, 12, 28⟩ .radiologietechnologie .kontrastmittelRadiopharmaka = some .ja ∧
-    imKompetenzbereich ⟨2026, 12, 28⟩ .physiotherapie (.hilfsmittelHerstellen true) = some .offen ∧
+    imKompetenzbereich ⟨2026, 12, 28⟩ .physiotherapie (.hilfsmittelHerstellen true true) = some .offen ∧
     imKompetenzbereich ⟨2024, 8, 31⟩ .physiotherapie .berufsprozess = none ∧
     imKompetenzbereich ⟨2024, 9, 1⟩ .physiotherapie .berufsprozess = some .ja := by decide +kernel
 
@@ -189,7 +192,8 @@ example : imKompetenzbereich ⟨2026, 12, 28⟩ .radiologietechnologie .kontrast
 
 /-- Darf die berufsangehörige Person ein Arzneimittel oder Medizinprodukt **verordnen**? `erfasst`: Die Verordnung der
 Gesundheitsministerin oder des Gesundheitsministers nach §§ 6, 9, 12, 15, 18, 21 oder 24 erlaubt dieses Mittel in diesem Bereich.
-Vor dem 1. September 2025 gilt Z 4 nicht: `nein` nach diesem Gesetz (andere Befugnisse sind damit nicht geprüft). Vor dem
+Zu `erfasst` gehört auch die Grenze, die die Z 4 des Berufs selbst nennt (etwa
+§ 4 Abs 2 Z 4: nur im Bereich des funktionsdiagnostischen Prozesses). Vor dem 1. September 2025 gilt Z 4 nicht: `nein` nach diesem Gesetz (andere Befugnisse sind damit nicht geprüft). Vor dem
 1. September 2024 `none`.
 @key 20012653/p6
 @key 20012653/p9
@@ -233,27 +237,14 @@ example : verordnenNachVerordnung ⟨2025, 8, 31⟩ .ja = some .nein ∧ verordn
     verordnenNachVerordnung ⟨2025, 9, 1⟩ = some .offen ∧ verordnenNachVerordnung ⟨2024, 8, 31⟩ .ja = none ∧
     verordnenNachVerordnung ⟨2024, 9, 1⟩ .ja = some .nein := by decide +kernel
 
-/-! ## § 43 und § 59 Abs 6: Spezialisierungen und alte Sonderausbildungen -/
+/-! ## § 43: Spezialisierungen -/
 
 /-- § 43 Abs 1: Eine Spezialisierung hat mindestens 60 ECTS-Anrechnungspunkte.
 @key 20012653/p43/abs1 -/
 def spezialisierungUmfangReicht (ects : Nat) : Bool := decide (60 ≤ ects)
 
-/-- § 59 Abs 6: Eine nach § 32 MTD-Gesetz 1992 bewilligte Sonderausbildung darf bis 31. Dezember 2029 weiter nach altem Recht
-durchgeführt und abgeschlossen werden. `none` vor dem 1. September 2024; für eine nicht bewilligte Sonderausbildung sagt der Absatz
-nichts (`offen`). *Lesart:* Der Tag ist ein reiner Ablauf ohne Verschiebung.
-@key 20012653/p59/abs6 -/
-def alteSonderausbildungWeiter (stichtag : Datum) (bewilligt : Bool) : Option Wertung :=
-  abStichtag inkrafttreten stichtag
-    (if bewilligt then Wertung.ofBool (Datum.le stichtag ⟨2029, 12, 31⟩) else .offen)
-
 example : spezialisierungUmfangReicht 59 = false ∧ spezialisierungUmfangReicht 60 = true := by decide
-example : alteSonderausbildungWeiter ⟨2029, 12, 31⟩ true = some .ja ∧ alteSonderausbildungWeiter ⟨2030, 1, 1⟩ true = some .nein ∧
-    alteSonderausbildungWeiter ⟨2027, 1, 1⟩ false = some .offen ∧ alteSonderausbildungWeiter ⟨2024, 8, 31⟩ true = none := by
-  decide +kernel
-
 example : genannt .physiotherapie .assessmentScreening = true ∧ genannt .diaetologie (.medizinprodukteAnwenden false) = true ∧
-    genannt .biomedizinischeAnalytik (.medizinprodukteAnwenden false) = false ∧
-    alteSonderausbildungWeiter ⟨2025, 1, 1⟩ true = some .ja := by decide +kernel
+    genannt .biomedizinischeAnalytik (.medizinprodukteAnwenden false) = false := by decide +kernel
 
 end AustrianLawLean.MTDG.Kompetenzen

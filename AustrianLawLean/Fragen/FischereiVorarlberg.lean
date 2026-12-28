@@ -17,7 +17,9 @@ open AustrianLawLean.VbgFischG
 
 /-- **Frage:** Der Weg zum Bach führt nur über eine eingezäunte Wiese. Sie haben eine Erlaubnis zum Fischen. Dürfen Sie einfach
 darüber gehen? **Antwort:** Nein. Ein eingefriedetes Grundstück darf erst nach Verständigung des Eigentümers betreten werden (§ 23
-Abs 3); mit Verständigung ja, wenn es keinen zumutbaren, jedermann zugänglichen Weg gibt. -/
+Abs 3); mit Verständigung ja, wenn es keinen
+jedermann zugänglichen Weg oder nur einen unzumutbar langen Umweg gibt, und nur schonend und im notwendigen Ausmaß. Verweigert der
+Eigentümer, entscheidet die Behörde (§ 23 Abs 4). -/
 theorem frage_eingezaeunte_wiese :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten { Erlaubnis.musterLage with eingefriedet := true } = some nein ∧
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten
@@ -55,9 +57,9 @@ theorem frage_aufseher_durchsuchung :
     Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .behaeltnis true = some ja ∧
     Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .transportmittel true = some ja := by decide
 
-/-- **Frage:** Ihr Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen? **Antwort:** Nein, wenn es kein
+/-- **Frage:** Ihr Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen? **Antwort:** Nein, wenn er nicht entzogen wurde, kein
 abgelaufener Jugendausweis ist und Sie die Eignung damals nach dem früheren § 13 Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
-theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true false = some true := by decide
+theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true false false = some true := by decide
 
 /-- **Frage:** Eine Behörde lässt eine geschützte Fischart mit Bescheid fangen und stellt den Bescheid am 1. Juni 2026 ins Internet.
 Die Art ist nach der FFH-Richtlinie
@@ -70,7 +72,7 @@ theorem frage_beschwerde_umweltorganisation :
 
 /-- **Frage:** Der Verpächter will das Revier neu abgrenzen lassen, der Pachtvertrag läuft bis 31. März 2030 und der Pächter stimmt nicht
 zu. Kann die Änderung schon 2027 wirken? **Antwort:** Nein. Sie darf erst nach Ende des Pachtverhältnisses wirksam werden (§ 7 Abs 4);
-ab 1. April 2030 ja. -/
+ab 1. April 2030 steht § 7 Abs 4 nicht mehr entgegen. -/
 theorem frage_revieraenderung_bei_pacht :
     Bewirtschaftung.aenderungWirksamAm ⟨2027, 1, 1⟩ [⟨2030, 3, 31⟩] = some nein ∧
     Bewirtschaftung.aenderungWirksamAm ⟨2030, 4, 1⟩ [⟨2030, 3, 31⟩] = some ja := by decide
