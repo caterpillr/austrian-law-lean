@@ -16,6 +16,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 4 Abs 1 und 3, § 7a und § 7b haben seit 1. Oktober 2022 diese Gliederung (§ 16 Abs 5), § 4 Abs 1 seit 1. März 2024 und § 4 Abs 3 seit 1. August 2026 die heutige Fassung; diese Funktionen nehmen einen Stichtag. Anhängige Verfahren führen die bisherigen Vorschriften (§ 16 Abs 6 und 11). Die Funktionen ohne Stichtag (§ 4 Abs 4, §§ 5 und 7 Abs 1) rechnen die heutige Fassung und sind höchstens auf Sachverhalte ab 1. Juli 2013 anzuwenden.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. Wie in `SbgCampG.Uebergang`: zu den §§ 4, 5 und 7a, 7b keine gelesene Entscheidung; acht Treffer des LVwG Salzburg nicht gelesen.

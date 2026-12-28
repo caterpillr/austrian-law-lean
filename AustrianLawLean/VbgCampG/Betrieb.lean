@@ -16,6 +16,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen sind die §§ 20 bis 25 (Übergang und Inkrafttreten). §§ 8, 10 und 11 werden in der Fassung seit 11. Juli 2026 gerechnet, §§ 13, 17 und 18 seit 1. Jänner 2014 (ältere Fassungen nicht modelliert). Jede Funktion nimmt einen Stichtag und gibt davor `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. Wie in `VbgCampG.Errichtung`; zu den §§ 8, 10, 11, 13, 17 und 18 keine gelesene Entscheidung.

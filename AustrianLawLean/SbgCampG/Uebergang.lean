@@ -17,6 +17,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen ist § 16 im Ganzen: Gesetz seit 1. Juli 2013 (Abs 1), die Novelle LGBl Nr 52/2022 seit 1. Oktober 2022 (Abs 5), die Novelle LGBl Nr 64/2026 seit 1. August 2026 (Abs 10). Die Funktionen nehmen den Tag als Eingabe und geben vor dem Beginn der jeweiligen Regel `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. VwGH, Suche „Salzburger Campingplatzgesetz“: ein Treffer zum Gesetz vor 2013 (11258/77, nur Trefferliste); Justiz: kein Treffer; LVwG: 12 Treffer, davon gelesen nur LVwG Salzburg 405-3/509/1/12-2019 (Begriff Zelt, betrifft § 13) und LVwG Vorarlberg LVwG-1-345/2025-R21; die übrigen nicht gelesen. Zu § 16 nichts Gelesenes.
