@@ -118,3 +118,13 @@ sagen.
 | K3-1, K3-2, K3-3 | In Docstring bzw. „Nicht modelliert“ ausgewiesen. |
 | K4-1 bis K4-5 | Texte angepasst. |
 | K4-6 | Bgld §§ 9 und 15 gehören nicht zu den hier beanspruchten Voraussetzungen (Abgabenbefreiung, Endabrechnung) und bleiben unmodelliert. |
+
+## Nachtrag: abschließende Durchsicht
+
+Die Korrekturen aus der Erledigung und alle neuen Funktionen noch einmal neben den Gesetzestext gelegt. Zwei Änderungen:
+
+- Burgenland, § 13 Abs 1 Z 3: Gemeinden und gemeinnützige Bauvereinigungen haben wie natürliche Personen die ‚Schaffung von
+  Wohnraum‘ (lit d) in der Liste. Errichtung von Eigenheimen und Gruppenwohnbauten sowie Sanierung ganzer Wohnhäuser und von
+  Gruppenwohnbauten durch sie sind deshalb `offen` statt `nein` (`genanntOffen`), mit Beispielen.
+- Der Befund auf der Webseite nannte für Oberösterreich nur Staatsbürger und Gleichgestellte; jetzt steht dort auch der Weg
+  für sonstige Personen (§ 6 Abs 9 Z 1 bis 3).

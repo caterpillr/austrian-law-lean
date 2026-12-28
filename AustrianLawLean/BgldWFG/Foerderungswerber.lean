@@ -159,11 +159,15 @@ def genannt : Werber → Massnahme → Bool → Bool
       || m == .errichtungDienstnehmerwohnungen || m == .sanierungDienstnehmerwohnungen
   | .gemeinnuetzigeJuristischePerson, m, _ => m == .errichtungWohnheime || m == .sanierungWohnheime
 
-/-- § 13 Abs 1 Z 1 lit b: Ob die ‚Schaffung von Wohnraum‘ durch eine natürliche Person auch die Errichtung von Wohnungen und
-    Reihenhäusern umfasst, sagt das Gesetz nicht (offene **Lesart**). -/
+/-- § 13 Abs 1 Z 1 lit b und Z 3 lit d: Ob die ‚Schaffung von Wohnraum‘ auch die Errichtung der dort sonst nicht genannten
+    Bauten umfasst (bei natürlichen Personen Wohnungen und Reihenhäuser, bei Gemeinden und gemeinnützigen Bauvereinigungen
+    Eigenheime und Gruppenwohnbauten), sagt das Gesetz nicht; ebenso, ob die Sanierung von Wohnungen (Z 3 lit c) die eines
+    ganzen Wohnhauses einschließt (offene **Lesarten**). -/
 def genanntOffen : Werber → Massnahme → Bool
   | .natuerlichePerson, m =>
     m == .errichtungWohnungen || m == .errichtungReihenhaeuser || m == .errichtungDienstnehmerwohnungen
+  | .gemeindeOderGemeinnuetzigeBauvereinigung, m =>
+    m == .errichtungEigenheim || m == .errichtungGruppenwohnbau || m == .sanierungGruppenwohnbau || m == .sanierungWohnhaeuser
   | _, _ => false
 
 /-- Staatsangehörigkeit und Status einer natürlichen Person. -/
@@ -196,14 +200,14 @@ inductive Sitz where
     Maßnahme gefördert werden? `status` ist der Status der natürlichen Person bzw. der
     Mitglieder der Gemeinschaft, `sitz` der Sitz der juristischen Person. `gesamtschuldUndEigentum`: nur für die
     Interessensgemeinschaft (Gesamtschuldverhältnis, Gebäude im Eigentum der Mitglieder). `offen`: Interessensgemeinschaft
-    Gleichgestellter. `none` vor dem 1. September 2018.
+    Gleichgestellter und die Fälle von `genanntOffen`. `none` vor dem 1. September 2018.
     @key 20001187/p13 -/
 def werberZulaessig (w : Werber) (m : Massnahme) (zurUebertragung gesamtschuldUndEigentum : Bool) (status : Status)
     (sitz : Sitz) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag seit then none
   else some (
     if !genannt w m zurUebertragung then
-      if genanntOffen w m && gleich status then .offen else .nein
+      if genanntOffen w m && (w != .natuerlichePerson || gleich status) then .offen else .nein
     else match w with
       | .natuerlichePerson => Wertung.ofBool (gleich status)
       | .interessensgemeinschaft =>
@@ -377,6 +381,12 @@ example : werberZulaessig .natuerlichePerson .errichtungWohnheime false false .o
     = some .nein := by decide
 example : werberZulaessig .gemeindeOderGemeinnuetzigeBauvereinigung .sanierungWohnheime false false .sonstige .inland
     ⟨2027, 1, 11⟩ = some .ja := by decide
+example : werberZulaessig .gemeindeOderGemeinnuetzigeBauvereinigung .sanierungWohnhaeuser false false .sonstige .inland
+    ⟨2027, 1, 11⟩ = some .offen := by decide
+example : werberZulaessig .gemeindeOderGemeinnuetzigeBauvereinigung .errichtungEigenheim false false .sonstige .inland
+    ⟨2027, 1, 11⟩ = some .offen := by decide
+example : werberZulaessig .gemeindeOderGemeinnuetzigeBauvereinigung .ankaufEigenheimOderWohnung false false .sonstige
+    .inland ⟨2027, 1, 11⟩ = some .nein := by decide
 example : werberZulaessig .bautraeger .errichtungReihenhaeuser true false .sonstige .euStaat ⟨2027, 1, 11⟩
     = some .ja := by decide
 example : werberZulaessig .bautraeger .errichtungReihenhaeuser false false .sonstige .inland ⟨2027, 1, 11⟩

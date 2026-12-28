@@ -92,13 +92,13 @@ inductive Abstimmung where
 
 /-- § 9 Abs 2 Satz 2: ob das Recht nach dieser Bestimmung möglich ist: aktive Mitglieder, bei der Wahl des
 Ortsfeuerwehrkommandanten auch die Reserve. Die Wahlen auf Abschnitts-, Bezirks- und Landesebene sind eigens geregelt
-(§§ 61 bis 63 Abs 1: es wählen Kommandanten); für sie gibt die Funktion nur bei fehlender aktiver Mitgliedschaft `nein`,
-sonst `offen`. Für die Stellvertreterwahl gelten die Abs 1 bis 4 sinngemäß (§ 59 Abs 5 Satz 1), also wählt auch die Reserve. -/
+(§§ 61 bis 63 Abs 1: es wählen Kommandanten, darunter Betriebsfeuerwehrkommandanten, die nicht Mitglied einer
+Freiwilligen Feuerwehr sein müssen); für sie ist das Ergebnis immer `offen`. Für die Stellvertreterwahl gelten die Abs 1 bis 4 sinngemäß (§ 59 Abs 5 Satz 1), also wählt auch die Reserve. -/
 def wahlrecht (aktiv reserve : Bool) (a : Abstimmung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAb then none
   else some (match a with
     | .ortskommandant | .stellvertreter => Wertung.ofBool (aktiv || reserve)
-    | .verbandskommandant => if aktiv then .offen else .nein
+    | .verbandskommandant => .offen
     | .sonstige => Wertung.ofBool aktiv)
 
 /-! ## Jugendgruppe (§§ 10, 11) -/
@@ -165,6 +165,7 @@ theorem einsatz_und_wahlrecht :
     wahlrecht false true .stellvertreter ⟨2026, 1, 1⟩ = some .ja ∧
     wahlrecht true false .sonstige ⟨2026, 1, 1⟩ = some .ja ∧
     wahlrecht true false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
+    wahlrecht false false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
     wahlrecht false false .ortskommandant ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
 
 theorem jugend_grenzen_ktn :

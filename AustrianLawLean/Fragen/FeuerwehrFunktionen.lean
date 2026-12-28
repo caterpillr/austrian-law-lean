@@ -55,7 +55,7 @@ theorem frage_ooe_austritt :
     OoeFwG.Funktionen.austrittWirksamAm ⟨2027, 3, 1⟩ = some ⟨2027, 3, 29⟩ := by decide +kernel
 
 /-- **Frage:** Ich bin in Kärnten 1961 geboren und möchte nach 65 in der Reserve bleiben. Kann ich das 2030?
-    **Antwort:** Ja, mit meiner Zustimmung bis zum Ablauf des Jahres des 70. Lebensjahres, hier 2031 (§ 9 Abs 1
+    **Antwort:** Ja, mit Ihrer Zustimmung bis zum Ablauf des Jahres des 70. Lebensjahres, hier 2031 (§ 9 Abs 1
 K-FWG 2021). -/
 theorem frage_ktn_reserve :
     KtnFwG.Funktionen.reserveBisSiebzig true 1961 2030 ⟨2030, 1, 1⟩ = some true := by decide +kernel

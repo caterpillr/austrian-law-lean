@@ -138,3 +138,10 @@ RIS-Abfragen.
 | 8 | Unverändert: die Funktionen geben eine Tatbestandsvoraussetzung wieder; kein Befund stützt sich auf sie. |
 | 9 | Ergänzt. |
 | 10 | Keine Zeile: die neuen Fristen treffen Feuerwehrorgane, Verbände und Betriebe, nicht Privatpersonen im Alltag. |
+
+## Nachtrag: abschließende Durchsicht
+
+Alle neuen Funktionen der fünf Module noch einmal neben den Gesetzestext gelegt. Eine Korrektur: In Kärnten antwortet
+`wahlrecht` für die Wahlen auf Abschnitts-, Bezirks- und Landesebene jetzt immer `offen`. Dort wählen auch
+Betriebsfeuerwehrkommandanten (§§ 61 bis 63 Abs 1), die nicht aktive Mitglieder einer Freiwilligen Feuerwehr sein müssen; das
+frühere `nein` ohne aktive Mitgliedschaft war also zu sicher.
