@@ -340,6 +340,200 @@
       "dateien": [
         "AustrianLawLean/KtnStrG/Benuetzung.lean"
       ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011337",
+      "hash": "sha256:2c3af4250aa7160e2f80a621bb1bb8e01e66db0f05b05be259791f26ff30094c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Einreihung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LKT40011393",
+      "hash": "sha256:8ebc6556f04c27ce68c74b941f66035027a97f92ddf1fa02f8f4b3f9e752e2b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Einreihung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40018180",
+      "hash": "sha256:0e502add32cded0b6fdf34743621e763484481f2c64d5256e6b401d870f0914b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011350"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40011359",
+      "hash": "sha256:c307e4b87dba9ed251418edf4c6ab9a2d8726c08308b1124d77353a1c049ebfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40018183",
+      "hash": "sha256:a99a609e09ed4784801a97927e931aba07fd4f8f251e10cde6906be15962e006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011358"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40018184",
+      "hash": "sha256:d307a3f8e08bc411dee7bf4435f4452543d822ce23f6f2b6e0ac3b329e6e16be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011360"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40018187",
+      "hash": "sha256:9af7089fd3bd8dabf2ab5ee007f6c9a58cdf9ddae2b472add3aa361cba262c2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011367"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "LKT40019959",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LKT40018170",
+      "hash": "sha256:a2e7ac37892b8682d5fce2e17df1587397540e763daafd505e18a868d627d00e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Tunnel.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40011399",
+      "hash": "sha256:84e315625d228185cadb13ec2d8c07d26acf1a0b9e425e957850ff13be43cfe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LKT40011400",
+      "hash": "sha256:e03b4babb4c6b787a5f6fbb185680b1d72e4b4d653f02dfd41fba5b62cdd7853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LKT40011401",
+      "hash": "sha256:076d6b2b7df3d05b665b17bf1eb6b3c2c0121a561e35c95b13242bdb508fb083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40015079",
+      "hash": "sha256:cf130b08cac15e2b3010129044c9dca502a5de4cc49cb014509e3b8659661848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Laerm.lean"
+      ],
+      "historisch": [
+        "LKT40011402"
+      ]
     }
   ],
   "judikatur": [

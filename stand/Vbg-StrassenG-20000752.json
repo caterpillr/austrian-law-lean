@@ -340,6 +340,23 @@
       "dateien": [
         "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40041435",
+      "hash": "sha256:df602144e15b32e8b3ad29b8440b5ce7ce7c41c6a3cbaa820cb1f6231bb72e3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LVB40009698"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Tunnel.lean"
+      ]
     }
   ],
   "judikatur": [

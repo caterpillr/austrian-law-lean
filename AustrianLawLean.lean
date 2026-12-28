@@ -2638,6 +2638,7 @@ import AustrianLawLean.Fragen.StrassenAnrainerOst
 import AustrianLawLean.Fragen.StrassenEnteignung
 import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
+import AustrianLawLean.Fragen.StrassenKosten
 import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenPflichten
 import AustrianLawLean.Fragen.StrassenRest
@@ -3960,11 +3961,15 @@ import AustrianLawLean.KtnSSchG.Strafen
 import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnStrG.Benuetzung
+import AustrianLawLean.KtnStrG.Einreihung
 import AustrianLawLean.KtnStrG.Enteignung
+import AustrianLawLean.KtnStrG.Kostentragung
+import AustrianLawLean.KtnStrG.Laerm
 import AustrianLawLean.KtnStrG.Pflichten
 import AustrianLawLean.KtnStrG.Rechte
 import AustrianLawLean.KtnStrG.Schutz
 import AustrianLawLean.KtnStrG.Strafen
+import AustrianLawLean.KtnStrG.Tunnel
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Betrieb
 import AustrianLawLean.KtnVAG.Geltung
@@ -6155,6 +6160,7 @@ import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung
 import AustrianLawLean.VbgStrG.Erhaltung
 import AustrianLawLean.VbgStrG.Pflichten
+import AustrianLawLean.VbgStrG.Tunnel
 import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgStrG.Zustimmung
 import AustrianLawLean.VbgVAG.Bewilligung
