@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10009106",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "STZ-VO",
+      "gesetzesnummer": "10009106",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40153543",
+      "hash": "sha256:172a5d05082ed026c61c4e8efdff819f2dd373de5dbf79b3bcc25e9352370976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "STZ-VO",
+      "gesetzesnummer": "10009106",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12115248",
+      "hash": "sha256:2b0a0de372260fb772b2b588555543fb5fd97235431fc6f97f315d01ccc143ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "STZ-VO",
+      "gesetzesnummer": "10009106",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12115250",
+      "hash": "sha256:91970456c6bced6bdf456b5a88d40307971a8b459ac0688f3af93beccfb4c435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    }
+  ]
+}

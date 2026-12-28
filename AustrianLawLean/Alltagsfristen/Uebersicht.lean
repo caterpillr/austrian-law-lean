@@ -108,6 +108,10 @@ import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.ASchG.ArbeitsmittelPruefung
 import AustrianLawLean.ASchG.Grenzwerte
 import AustrianLawLean.ASchG.Bildschirmarbeit
+import AustrianLawLean.ASchG.Arbeitsstaettenbewilligung
+import AustrianLawLean.ASchG.Betreuungswahl
+import AustrianLawLean.ASchG.Praeventivdienste
+import AustrianLawLean.ASchG.Praeventivpflichten
 import AustrianLawLean.ASchG.Gesundheitsuntersuchungen
 import AustrianLawLean.ASchG.Schutzausruestung
 import AustrianLawLean.BMSVG.KassenAuswahl9
@@ -352,6 +356,10 @@ inductive Zeile
   | hoertestWiederholen
   | absturzUebung
   | absturzAusruestungPruefen
+  | begehungArbeitsstaette
+  | unternehmermodellWeiterbildung
+  | stellungnahmePraeventivfachkraft
+  | arbeitsstaetteEroeffnen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -537,6 +545,10 @@ def dauer : Zeile → Dauer
   | .hoertestWiederholen => .jahre 5
   | .absturzUebung => .jahre 1
   | .absturzAusruestungPruefen => .jahre 1
+  | .begehungArbeitsstaette => .jahre 1
+  | .unternehmermodellWeiterbildung => .jahre 3
+  | .stellungnahmePraeventivfachkraft => .wochen 4
+  | .arbeitsstaetteEroeffnen => .jahre 5
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -655,6 +667,8 @@ inductive Beginn
   | letzteUntersuchung
   | letzteUnterweisung
   | letzteUebung
+  | letzteBegehung
+  | mitteilungArbeitsinspektorat
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -837,6 +851,10 @@ def beginn : Zeile → Beginn
   | .hoertestWiederholen => .letzteUntersuchung
   | .absturzUebung => .letzteUebung
   | .absturzAusruestungPruefen => .letztePruefung
+  | .begehungArbeitsstaette => .letzteBegehung
+  | .unternehmermodellWeiterbildung => .letzteAuffrischung
+  | .stellungnahmePraeventivfachkraft => .mitteilungArbeitsinspektorat
+  | .arbeitsstaetteEroeffnen => .erteilungBewilligung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -891,7 +909,7 @@ def frei : Zeile → Frei
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .begehungArbeitsstaette | .unternehmermodellWeiterbildung | .stellungnahmePraeventivfachkraft | .arbeitsstaetteEroeffnen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1315,6 +1333,29 @@ theorem wirkt_hoertestWiederholen :
 theorem wirkt_absturzAusruestung :
     (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.uebungMonate true none) = (dauer .absturzUebung).ab ⟨2027, 1, 11⟩ ∧ ASchG.Schutzausruestung.uebungMonate true (some 48) = 36 ∧
     (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.absturzPruefungMonate none) = (dauer .absturzAusruestungPruefen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Begehung: einmal in jedem Kalenderjahr ab 11 Beschäftigten, einmal in zwei bis 10, einmal in drei nur mit Büroplätzen (§ 77a Abs 2 ASchG). Wer ein Jahr nach der letzten wieder begeht, hält das Kalenderjahr ein. -/
+theorem wirkt_begehungArbeitsstaette :
+    [11, 50].map (fun n => ASchG.Praeventivdienste.begehungsintervall { regelmaessig := n }) = [some 1, some 1] ∧
+    ASchG.Praeventivdienste.begehungsintervall { regelmaessig := 10 } = some 2 ∧ ASchG.Praeventivdienste.begehungsintervall { regelmaessig := 10, nurBuero := true } = some 3 ∧
+    ASchG.Praeventivdienste.begehungRechtzeitig 1 2027 ((dauer .begehungArbeitsstaette).ab ⟨2027, 1, 11⟩).jahr = true := by
+  decide +kernel
+
+/-- Weiterbildung im Unternehmermodell: spätestens nach drei Jahren (§ 78b Abs 3 Z 2 ASchG). -/
+theorem wirkt_unternehmermodellWeiterbildung :
+    ASchG.Betreuungswahl.weiterbildungBis ⟨2027, 1, 11⟩ = (dauer .unternehmermodellWeiterbildung).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Stellungnahme an das Arbeitsinspektorat: vier Wochen (§ 87 Abs 4 ASchG). -/
+theorem wirkt_stellungnahmePraeventivfachkraft :
+    ASchG.Praeventivpflichten.reaktion false ⟨2027, 1, 11⟩ = .stellungnahmeBis ((dauer .stellungnahmePraeventivfachkraft).ab ⟨2027, 1, 11⟩) := by
+  decide +kernel
+
+/-- Arbeitsstättenbewilligung: Am letzten Tag der fünf Jahre gilt sie noch, am Tag danach ist sie erloschen (§ 92 Abs 4 ASchG). -/
+theorem wirkt_arbeitsstaetteEroeffnen :
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ ((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩) = .nein ∧
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ (Datum.ofTag (((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩).toTag + 1)) = .ja := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

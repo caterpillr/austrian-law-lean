@@ -133,7 +133,8 @@ theorem betreuung_waechst :
     Praeventivdienste.begehungsintervall { regelmaessig := 20 } = some 1 ∧
     Praeventivdienste.begehungRechtzeitig 1 2024 2026 = false ∧
     Praeventivdienste.begehungRechtzeitig 1 2025 2026 = true ∧
-    Praeventivdienste.erstbegehungDurch { regelmaessig := 20 } = .sicherheitsfachkraftUndArbeitsmediziner ∧
+    Praeventivdienste.begehungRichtigBesetzt { regelmaessig := 20 } true .ja ⟨true, true, false⟩ = .ja ∧
+    Praeventivdienste.begehungRichtigBesetzt { regelmaessig := 20 } true .ja ⟨false, true, false⟩ = .nein ∧
     Praeventivdienste.betreuung { regelmaessig := 52, lehrlingeUndBegBehinderte := 3 } = .begehungen ∧
     Praeventivdienste.betreuung { regelmaessig := 55, lehrlingeUndBegBehinderte := 2 }
       = .praeventionszeit := by

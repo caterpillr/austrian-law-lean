@@ -32,6 +32,7 @@ import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
 import AustrianLawLean.ASchG.Fachkenntnisse
+import AustrianLawLean.ASchG.Meldungen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -305,6 +306,14 @@ theorem arbeit_stoffe_neu_melden :
 /-- Umstände, die zum Entzug eines Nachweises führen könnten, etwa des Staplerscheins (ASchG § 63 Abs 5). Eine Frist nennt das Gesetz nicht. -/
 theorem arbeit_nachweis_entzug :
     ASchG.Fachkenntnisse.melden true .ja = .ja ∧ ASchG.Fachkenntnisse.melden true .nein = .nein ∧ ASchG.Fachkenntnisse.melden false .ja = .nein := by decide
+
+/-- Bauarbeiten über fünf Arbeitstage: eine Woche vorher, bei schwach gebundenem Asbest unabhängig von der Dauer (ASchG § 97). -/
+theorem arbeit_baustelle :
+    ASchG.Meldungen.zuMelden ⟨6, .anderes, false, .keine, .nein⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨5, .anderes, false, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.zuMelden ⟨1, .anderes, false, .keine, .ja⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨20, .maler, true, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.meldenBis ⟨2027, 4, 12⟩ false = ⟨2027, 4, 5⟩ := by decide +kernel
+
+/-- Tödlicher oder schwerer Arbeitsunfall: sofort dem Arbeitsinspektorat, außer die Sicherheitsbehörden werden verständigt (ASchG § 98 Abs 1). -/
+theorem arbeit_schwerer_unfall :
+    ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .toedlicherArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall true = false := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

@@ -8,6 +8,19 @@
       "kurz": "BauV",
       "gesetzesnummer": "10008904",
       "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40079303",
+      "hash": "sha256:46610ec07ebf9af166562209f0a716509044186adb064a5859c713e28f4098c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BauV",
+      "gesetzesnummer": "10008904",
+      "art": "§",
       "nummer": "34",
       "dokumentnummer": "NOR40161939",
       "hash": "sha256:bb6f5a56de830f8a5b1ad7904534664ea9b77abc99fdc1d27e074a2a2e3873dc",
