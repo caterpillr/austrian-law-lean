@@ -32,17 +32,17 @@ Zitate (wörtlich, RIS):
   nicht rechtzeitig (§ 3 Abs. 1) erstattet.“
 
 Rechtsprechung (Quelle, kein Rechtssatz): Das Landesgericht Feldkirch (2 R 382/01v) sagt, nach § 2 AIDSG sei nur die manifeste
-Erkrankung an AIDS meldepflichtig, nicht die HIV-Infektion; das ist der Wortlaut des § 2 Abs 1 Z 1. Der OGH (14 Os 106/23d) bezieht
-sich in einer Rechtsrüge auf § 2 Abs 1 Z 1 AIDSG. Der OGH 14 Os 19/16z nennt HIV neben Hepatitis C unter den »beschränkt anzeige- oder meldepflichtigen Krankheiten« und verweist dabei auf das AIDS-Gesetz. Das passt nicht zum Wortlaut des § 2 Abs 1 Z 1; die
-Stelle bleibt als offene Spannung stehen und wird nicht als Bestätigung gezählt. Die Verordnungen nach § 1 Abs 2 und § 3 Abs 3
+Erkrankung an AIDS meldepflichtig, nicht die HIV-Infektion; das ist der Wortlaut des § 2 Abs 1 Z 1. Der OGH (14 Os 106/23d) verwirft eine Rechtsrüge, die für § 178 StGB eine meldepflichtige AIDS-Erkrankung verlangte.
+Die Verordnungen nach § 1 Abs 2 und § 3 Abs 3
 (Infektionsnachweis, Indikatorerkrankungen, Meldeformular) sind nicht gelesen.
 
 Lesarten des Modells:
 * **Feststehen der Diagnose** (§ 3 Abs 1) ist die Tatsache des Befunds (Eingabe).
-* **Wochenfrist** (§ 3 Abs 1): sieben Kalendertage nach dem Tag des Feststehens. Ob ein Ende am Wochenende oder an einem Feiertag
-  verschoben wird, sagt der Text nicht: das Modell gibt zwischen den beiden Enden `offen`.
+* **Wochenfrist** (§ 3 Abs 1): sieben Kalendertage nach dem Tag des Feststehens. Ein Ende am Samstag, Sonntag oder Feiertag rückt
+  auf den nächsten Werktag (Art 5 EuFrÜb, VwGH 95/18/0786 für materiellrechtliche Fristen des Verwaltungsrechts; die Anwendung
+  auf § 3 ist eine Lesart).
 * **Untersuchungsabstand** (§ 4 Abs 2, „in Abständen von drei Monaten“): als Höchstabstand gelesen, die nächste Untersuchung ist
-  spätestens drei Kalendermonate nach der letzten fällig. Die Verschiebung des Endes ist ebenso offen wie bei § 3.
+  spätestens drei Kalendermonate nach der letzten fällig. Ein freies Fristende rückt wie bei § 3 nach Art 5 EuFrÜb (Lesart).
 * **Vorstrafen** (§ 9 Abs 2): „zweimal … innerhalb der letzten drei Jahre“ wird als Zahl früherer rechtskräftiger Bestrafungen
   nach Abs 1 gezählt; die Eingabe ist diese Zahl, das Modell prüft die Rechtskraft nicht.
 * **Gerichtszuständigkeit**: § 9 Abs 1 gilt „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
@@ -57,7 +57,7 @@ Abs 2 und 2a am 7. Dezember 2003) ist gelesen; § 6 selbst ist nicht modelliert.
 
 ## Befunde
 
-* **Nur die manifeste Erkrankung ist meldepflichtig** (nach dem Wortlaut; der OGH 14 Os 19/16z sieht es anders, siehe oben). HIV-Infektion ohne AIDS-Erkrankung ist nicht meldepflichtig
+* **Nur die manifeste Erkrankung ist meldepflichtig** (nach dem Wortlaut). HIV-Infektion ohne AIDS-Erkrankung ist nicht meldepflichtig
   (`hiv_ohne_aids_nicht_meldepflichtig`); der Todesfall zählt nur mit AIDS-Erkrankung im Zeitpunkt des Todes (`todesfall_ohne_aids`).
 * **Der Spitalsarzt meldet nicht selbst.** Nach dem Wortlaut des § 2 Abs 2 Z 2 melden in Krankenanstalten nur der ärztliche Leiter,
   nicht die übrigen Ärzte; ein angestellter Arzt ist nicht verpflichtet (`angestellter_arzt_nicht_melder`). Totenbeschauer und
@@ -131,10 +131,9 @@ def meldeberechtigtePflicht : Rolle → Bool
   | .prosektor => true
 
 /-- § 3 Abs 1 AIDSG: Meldung innerhalb einer Woche nach Feststehen der Diagnose (`diagnose`), Eingang am Tag `eingang`.
-Das Ende ist der siebte Tag nach der Diagnose; ob es am Wochenende oder an einem Feiertag verschoben wird, ist offen
-(`Grundlagen.Fristende`, beide Lesarten). -/
+Das Ende ist der siebte Tag nach der Diagnose; ein freier letzter Tag rückt nach Art 5 EuFrÜb (Lesart, siehe Kopf). -/
 def meldungRechtzeitig (diagnose eingang : Datum) : Wertung.Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage diagnose 7) eingang
+  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage diagnose 7).toTag).rechtzeitig eingang.toTag
 
 /-- Das Untersuchungsergebnis nach § 4 Abs 2 AIDSG. -/
 inductive Untersuchungsergebnis where
@@ -148,10 +147,10 @@ der Untersuchung nicht eindeutig negativ ist. Keine Untersuchung reicht für das
 def gewerblichVerboten (hivNachgewiesen : Bool) (u : Untersuchungsergebnis) : Bool :=
   hivNachgewiesen || (u == .nichtEindeutig)
 
-/-- § 4 Abs 2 AIDSG (Lesart): die nächste Untersuchung ist spätestens drei Kalendermonate nach der letzten fällig; ob das Ende an
-einem freien Tag verschoben wird, ist offen (zwischen den beiden Enden `offen`). -/
+/-- § 4 Abs 2 AIDSG (Lesart): die nächste Untersuchung ist spätestens drei Kalendermonate nach der letzten fällig; ein freies
+Fristende rückt nach Art 5 EuFrÜb (Lesart). -/
 def untersuchungRechtzeitig (letzte heute : Datum) : Wertung.Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate letzte 3) heute
+  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusMonate letzte 3).toTag).rechtzeitig heute.toTag
 
 /-- Der Strafrahmen einer Verwaltungsübertretung nach § 9 AIDSG. -/
 inductive Strafrahmen where

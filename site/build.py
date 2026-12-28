@@ -455,7 +455,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
     1: "AesthOpG EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG UbG HeimAufG AMG ApothekenG BSG GSG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG TKJHG StKJHG "
-       "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG",
+       "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG AIDSG CHlG GeschlKG TBG",
     2: "AMPFG AMSG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
        "WrKGG WrJSchG OoeLVBG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
@@ -1910,6 +1910,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
+    "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)

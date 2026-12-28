@@ -19,29 +19,27 @@ Zitat (wörtlich, RIS):
 Rechtsprechung: Zur Verordnung wurde im RIS keine Entscheidung gefunden (OGH, VwGH, VfGH und BVwG: 0 Treffer zum Titel).
 
 Lesarten des Modells:
-* **Fristende:** Der Text sagt nichts dazu, ob ein Ende am Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt.
-  Die Meldung ist keine Verfahrenshandlung, daher ist offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt, und ob überhaupt verschoben
-  wird. Das Modell rechnet beides (`Fristende.rechtzeitigMitOderOhneVerschiebung`) und gibt zwischen den beiden Enden `offen`.
+* **Fristende:** Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Art 5 EuFrÜb, den der VwGH
+  14. 12. 1995, 95/18/0786, auf materiellrechtliche Fristen des Verwaltungsrechts anwendet). Die Anwendung auf diese Meldefrist ist
+  eine Lesart; die Verordnung selbst sagt dazu nichts.
 * **Diagnose:** „Stellung der Diagnose“ ist der Tag, den der Befund nennt (Tatsache der Eingabe).
 * **Zählweise:** drei Kalendertage nach dem Tag der Diagnose; der Diagnosetag selbst zählt nicht.
-* **Zeitlicher Geltungsbereich:** Für Diagnosen vor dem 1. Mai 2017 sagt diese Verordnung nichts; das Ergebnis ist dann `offen`
-  (die Vorgängerverordnung von 1969 ist nicht gelesen).
-* **§ 5 Abs 1 TBG** (`NOR40185411`, Fassung ab 31. Juli 2016) nennt ebenfalls drei Tage nach der Diagnose für „die Meldung“, ohne
-  § 3 oder § 4 zu nennen. Ob diese Meldung dieselbe ist wie die der Verordnung, sagt der Text nicht. Deshalb bleibt die Zeit vom
-  31. Juli 2016 bis 30. April 2017 `offen`; das Modell rechnet § 5 nicht als eigene Regel.
+* **Zeitlicher Geltungsbereich:** § 5 Abs 1 TBG (`NOR40185411`, ab 31. Juli 2016) ordnet für die Meldung drei Tage nach der Diagnose
+  an; § 1 Abs 1 der Verordnung wiederholt das für die Meldung nach § 3. `meldung` rechnet darum ab Diagnosen vom 31. Juli 2016.
 
 ## Geltungsbeginn
 
 Die Verordnung gilt seit 1. Mai 2017 (§ 2 gelesen; die Durchführungsverordnung von 1969 tritt mit Ablauf des 30. April 2017
-außer Kraft). Für Diagnosen davor gibt `meldung` `offen`; die Vorgängerregel ist nicht gelesen.
+außer Kraft). Die Frist von drei Tagen steht seit 31. Juli 2016 in § 5 Abs 1 TBG. Für Diagnosen davor gibt `meldung` `offen`; die
+frühere Regel ist nicht gelesen.
 
 ## Befunde
 
-* **Ein Samstag als letzter Tag ist offen, kein Ja.** Diagnose am 10. Juni 2026 (Mittwoch): das rechnerische Ende ist der 13. Juni
-  (Samstag). Eine Meldung am 13. Juni ist nach beiden Lesarten rechtzeitig; eine am 15. Juni (Montag) ist offen (`samstag_ende_offen`).
+* **Ein Samstag als letzter Tag rückt auf den Montag.** Diagnose am 10. Juni 2026 (Mittwoch): das rechnerische Ende ist der 13. Juni
+  (Samstag); eine Meldung am 15. Juni ist rechtzeitig, am 16. Juni nicht (`samstag_ende_montag`).
 * **Ein Freitag als letzter Tag gilt ohne Verschiebung.** Am Samstag danach ist die Meldung nicht mehr rechtzeitig
   (`freitag_ende_nein_am_samstag`).
-* **Vor dem Inkrafttreten nichts Sicheres** (`vor_inkraft_offen`).
+* **Vor dem 31. Juli 2016 nichts Sicheres** (`vor_inkraft_offen`).
 
 ## Nicht modelliert
 
@@ -53,38 +51,40 @@ außer Kraft). Für Diagnosen davor gibt `meldung` `offen`; die Vorgängerregel 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 1 und § 2 TBG-MeldeV | `meldung`, `samstag_ende_offen`
+-- Modultabelle: § 1 und § 2 TBG-MeldeV | `meldung`, `samstag_ende_montag`
 
 namespace AustrianLawLean.TBG.Meldeverordnung
 
 open AustrianLawLean.Grundlagen
 
-/-- Der Tag, ab dem die Verordnung gilt (§ 2: 1. Mai 2017). -/
-def inkrafttreten : Datum := ⟨2017, 5, 1⟩
+/-- Der Tag, ab dem die Dreitagesfrist gilt (§ 5 Abs 1 TBG: 31. Juli 2016; die Verordnung wiederholt sie ab 1. Mai 2017). -/
+def fristGiltAb : Datum := ⟨2016, 7, 31⟩
 
 /-- § 1 Abs 1: drei Tage nach der Stellung der Diagnose. -/
 def meldefristTage : Nat := 3
 
-/-- Ob eine Meldung am Tag `eingang` rechtzeitig ist, wenn die Diagnose am Tag `diagnose` gestellt wurde (§ 1 Abs 1).
-Für Diagnosen vor dem 1. Mai 2017 ist das Ergebnis `offen`: die Verordnung gilt dann nicht, die Vorgängerregel ist nicht gelesen. -/
+/-- Ob eine Meldung am Tag `eingang` rechtzeitig ist, wenn die Diagnose am Tag `diagnose` gestellt wurde (§ 5 Abs 1 TBG, § 1 Abs 1
+TBG-MeldeV). Ein freier letzter Tag rückt nach Art 5 EuFrÜb (Lesart, siehe Kopf). Diagnosen vor dem 31. Juli 2016: `offen`. -/
 def meldung (diagnose eingang : Datum) : Wertung.Wertung :=
-  if !Datum.le inkrafttreten diagnose then .offen
-  else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage diagnose meldefristTage) eingang
+  if !Datum.le fristGiltAb diagnose then .offen
+  else ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender
+    (Datum.plusTage diagnose meldefristTage).toTag).rechtzeitig eingang.toTag
 
 /-! ## Sätze -/
 
-/-- Diagnose am Mittwoch, 10. Juni 2026: das rechnerische Ende ist der Samstag, 13. Juni. Am Montag, 15. Juni, ist die Meldung
-offen: das hängt davon ab, ob das Ende verschoben wird. -/
-theorem samstag_ende_offen : meldung ⟨2026, 6, 10⟩ ⟨2026, 6, 15⟩ = .offen := by decide
+/-- Diagnose am Mittwoch, 10. Juni 2026: das rechnerische Ende ist Samstag, der 13. Juni. Am Montag, 15. Juni, ist die Meldung
+rechtzeitig, am 16. Juni nicht. -/
+theorem samstag_ende_montag : meldung ⟨2026, 6, 10⟩ ⟨2026, 6, 15⟩ = .ja ∧ meldung ⟨2026, 6, 10⟩ ⟨2026, 6, 16⟩ = .nein := by decide
 
-/-- Freitag als letzter Tag: am Samstag danach ist die Meldung nach beiden Lesarten verspätet (ohne Verschiebung, da der
-Freitag kein freier Tag ist). Diagnose am 9. Juni 2026, Ende Freitag 12. Juni, Meldung Samstag 13. Juni. -/
+/-- Freitag als letzter Tag (kein freier Tag): am Samstag danach ist die Meldung verspätet. Diagnose am 9. Juni 2026, Ende Freitag
+12. Juni, Meldung Samstag 13. Juni. -/
 theorem freitag_ende_nein_am_samstag : meldung ⟨2026, 6, 9⟩ ⟨2026, 6, 13⟩ = .nein := by decide
 
 /-- Am letzten Tag der Frist ist die Meldung rechtzeitig (Freitag 12. Juni, Diagnose 9. Juni). -/
 theorem freitag_ende_ja : meldung ⟨2026, 6, 9⟩ ⟨2026, 6, 12⟩ = .ja := by decide
 
-/-- Vor dem Inkrafttreten (Diagnose am 30. April 2017) ist das Ergebnis offen; am 1. Mai 2017 gilt die Verordnung. -/
-theorem vor_inkraft_offen : meldung ⟨2017, 4, 30⟩ ⟨2017, 5, 1⟩ = .offen := by decide
+/-- Diagnose am 30. Juli 2016: `offen`; ab dem 31. Juli 2016 gilt die Frist. -/
+theorem vor_inkraft_offen :
+    meldung ⟨2016, 7, 30⟩ ⟨2016, 8, 1⟩ = .offen ∧ meldung ⟨2016, 7, 31⟩ ⟨2016, 8, 1⟩ = .ja := by decide
 
 end AustrianLawLean.TBG.Meldeverordnung

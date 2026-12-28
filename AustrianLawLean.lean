@@ -1223,7 +1223,7 @@ import AustrianLawLean.BWG.Bankgeheimnis
 import AustrianLawLean.BWG.Bankgeschaefte
 import AustrianLawLean.BWG.Sparbuch
 import AustrianLawLean.BZG.Betriebszeiten
-import AustrianLawLean.ConHG.Hilfeleistungen
+import AustrianLawLean.CHlG.Hilfeleistungen
 import AustrianLawLean.DHG.Arbeitsgericht
 import AustrianLawLean.DHG.Fristen
 import AustrianLawLean.DHG.Haftung

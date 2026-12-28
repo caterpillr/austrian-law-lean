@@ -24,6 +24,8 @@ Zitate (wörtlich, RIS):
 * **§ 10 Abs 2:** „Ist der Erkrankte (zu Überwachende) nach den Vorschriften über die Sozialversicherung krankenversichert (als
   Angehöriger mitversichert), so hat der Träger der Sozialversicherung alle aus der Behandlung und Überwachung erwachsende Kosten zu
   tragen, auch wenn dem Erkrankten im Einzelfall ein Anspruch auf die Leistung nicht zusteht.“
+* **§ 12 Abs 1 VStG** (`NOR40024043`): „Eine längere als eine sechswöchige Freiheitsstrafe darf nicht verhängt werden.“ Die
+  sechs und zwei Monate Arrest des § 12 GeschlKG sind darum heute auf sechs Wochen begrenzt.
 * **§ 12 Abs 1:** „[…] werden […] als Verwaltungsübertretung von der Bezirksverwaltungsbehörde […] mit Geld bis zu 360 Euro oder mit
   Arrest bis zu sechs Monaten bestraft.“ **§ 12 Abs 2:** „[…] mit Geld bis zu 70 Euro oder mit Arrest bis zu zwei Monaten bestraft.“
 
@@ -36,9 +38,9 @@ Lesarten des Modells:
 * **Anzeigepflichtig** (§ 10 Abs 1 und 2) ist eine Eingabe: das Gesetz nennt die Krankheiten in § 1, sagt aber nicht, welche davon
   anzeigepflichtig sind; das Modell rechnet § 10 nur dann, wenn die Eingabe es bejaht.
 * **Mittellos** (§ 10 Abs 1) ist eine Tatsache der Eingabe, die das Gesetz nicht definiert.
-* **Nachweisfrist** (§ 7): „längstens innerhalb von zwei Wochen“ ist eine Höchstfrist. Die Verschiebung des Endes an einem freien
-  Tag ist nicht geregelt; das Modell gibt zwischen den beiden Enden `offen`.
-
+* **Nachweisfrist** (§ 7): „längstens innerhalb von zwei Wochen“. Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den
+  nächsten Werktag (Art 5 EuFrÜb, den der VwGH 14. 12. 1995, 95/18/0786, auf materiellrechtliche Fristen des Verwaltungsrechts
+  anwendet; die Anwendung auf § 7 ist eine Lesart).
 
 ## Geltungsbeginn
 
@@ -49,15 +51,14 @@ Euro-Beträgen (`NOR40021262`); `strafrahmenAm` gibt für Verstöße davor `none
 
 * **Die Meldepflicht hängt an der Weiterverbreitung oder dem Entziehen.** Ohne Kenntnis des Arztes entsteht keine Pflicht; mit
   Entziehen ist sie gegeben, ganz gleich wie die Befürchtung ausfällt (`meldepflicht_bei_entziehen`, `keine_kenntnis_keine_pflicht`).
-* **Die Nachweisfrist nach dem Militär: ein Ende am Samstag ist offen.** Das Ergebnis am letzten Tag ist ja, danach
-  nein; an einem Samstag als Ende ist es offen (`militaer_frist_samstag`).
+* **Die Nachweisfrist nach dem Militär.** Ein Ende an einem Samstag rückt auf den nächsten Werktag (`militaer_frist_samstag`).
 * **Kosten gelten nur für anzeigepflichtige Krankheiten.** Bei einer anzeigepflichtigen Krankheit folgen sie der Krankenversicherung,
   nicht der Mittellosigkeit allein: ein krankenversicherter Angehöriger wird vom Träger der Sozialversicherung versorgt, auch ohne
   Anspruch im Einzelfall; der Fürsorgeverband trägt nur bei Mittellosigkeit und fehlender Versicherung (`kosten_versichert_sv`,
   `kosten_mittellos_fuersorge`). Nicht mittellos und nicht versichert: der Text sagt nichts (`kosten_nicht_geregelt`). Nicht
   anzeigepflichtig: `kosten_nicht_anzeigepflichtig`.
-* **Strafen nach § 12 hängen am Verbot.** Verstöße gegen § 9 Abs 1 bis 360 Euro oder sechs Monate Arrest, sonstige Verstöße bis 70 Euro
-  oder zwei Monate Arrest (`strafrahmen_verbot_hoeher`).
+* **Strafen nach § 12 hängen am Verbot.** Verstöße gegen § 9 Abs 1 bis 360 Euro, sonstige Verstöße bis 70 Euro
+  (`strafrahmen_verbot_hoeher`); Arrest in beiden Fällen höchstens sechs Wochen (§ 12 VStG).
 
 ## Nicht modelliert
 
@@ -114,9 +115,9 @@ theorem meldepflicht_bei_entziehen :
 theorem meldepflicht_befuerchtung_offen : meldepflicht ⟨true, false, .offen⟩ = .offen := rfl
 
 /-- Ob der Nachweis nach der Militärentlassung rechtzeitig ist (§ 7: längstens zwei Wochen nach der Entlassung `entlassung`,
-Nachweis am Tag `nachweis`). Ende ist der vierzehnte Tag danach; Verschiebung offen. -/
+Nachweis am Tag `nachweis`). Ende ist der vierzehnte Tag danach; ein freier letzter Tag rückt nach Art 5 EuFrÜb (Lesart, siehe Kopf). -/
 def militaerNachweisRechtzeitig (entlassung nachweis : Datum) : Wertung.Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage entlassung 14) nachweis
+  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage entlassung 14).toTag).rechtzeitig nachweis.toTag
 
 /-- § 7 (Beispiel): Entlassung am Donnerstag, 1. Oktober 2026; Ende am Donnerstag, 15. Oktober: rechtzeitig am 15. Oktober. -/
 theorem militaer_frist_donnerstag : militaerNachweisRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .ja := by decide
@@ -124,9 +125,10 @@ theorem militaer_frist_donnerstag : militaerNachweisRechtzeitig ⟨2026, 10, 1�
 /-- § 7: am Tag nach dem Ende (16. Oktober 2026) ist der Nachweis verspätet, da der 15. ein Donnerstag und kein freier Tag ist. -/
 theorem militaer_frist_nach_ende : militaerNachweisRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ = .nein := by decide
 
-/-- § 7: Entlassung am Samstag, 1. August 2026; das rechnerische Ende ist der Samstag, 15. August. Am Montag, 17. August, ist der
-Nachweis offen: rechtzeitig, wenn das Ende auf den Montag verschoben wird, sonst verspätet. -/
-theorem militaer_frist_samstag : militaerNachweisRechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 8, 17⟩ = .offen := by decide
+/-- § 7: Entlassung am Samstag, 1. August 2026; das rechnerische Ende ist Samstag, der 15. August. Der Nachweis am Montag, 17. August,
+ist rechtzeitig, am 18. August nicht. -/
+theorem militaer_frist_samstag : militaerNachweisRechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 8, 17⟩ = .ja ∧
+    militaerNachweisRechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 8, 18⟩ = .nein := by decide
 
 /-- Wer die Kosten trägt (§ 10). -/
 inductive Kostentraeger where
@@ -156,17 +158,17 @@ theorem kosten_nicht_geregelt : kostentraeger true false false = .nichtGeregelt 
 /-- § 10 Abs 1 nennt nur die anzeigepflichtige Krankheit: ist sie es nicht, sagt der Text nichts (Beispiel). -/
 theorem kosten_nicht_anzeigepflichtig : kostentraeger false true true = .nichtGeregelt := rfl
 
-/-- Der Strafrahmen nach § 12 Abs 1 und 2: Geld in Cent und Arrest in Monaten. -/
+/-- Der Strafrahmen nach § 12 Abs 1 und 2: Geld in Cent und Arrest in Wochen (Höchstsätze, mit § 12 VStG). -/
 structure Strafrahmen where
   geldCent : Nat
-  arrestMonate : Nat
+  arrestWochen : Nat
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 1: Verstoß gegen § 9 Abs 1: bis 360 Euro oder bis sechs Monate Arrest. -/
+/-- § 12 Abs 1: Verstoß gegen § 9 Abs 1: bis 360 Euro oder Arrest; der Wortlaut nennt sechs Monate, § 12 VStG begrenzt auf sechs Wochen. -/
 def strafrahmenVerbot : Strafrahmen := ⟨36000, 6⟩
 
-/-- § 12 Abs 2: sonstige Vorschriften: bis 70 Euro oder bis zwei Monate Arrest. -/
-def strafrahmenSonst : Strafrahmen := ⟨7000, 2⟩
+/-- § 12 Abs 2: sonstige Vorschriften: bis 70 Euro oder Arrest; der Wortlaut nennt zwei Monate, § 12 VStG begrenzt auf sechs Wochen. -/
+def strafrahmenSonst : Strafrahmen := ⟨7000, 6⟩
 
 /-- Ab wann die Euro-Beträge des § 12 gelten (`NOR40021262`). -/
 def geltungsbeginnStrafe : Datum := ⟨2002, 1, 1⟩
@@ -175,10 +177,10 @@ def geltungsbeginnStrafe : Datum := ⟨2002, 1, 1⟩
 def strafrahmenAm (tat : Datum) (s : Strafrahmen) : Option Strafrahmen :=
   if Datum.le geltungsbeginnStrafe tat then some s else none
 
-/-- § 12: der Verstoß gegen das Verbot des § 9 Abs 1 hat den höheren Strafrahmen (Satz). -/
+/-- § 12: Der Verstoß gegen das Verbot des § 9 Abs 1 hat die höhere Geldstrafe; der Arrest ist in beiden Fällen auf sechs Wochen begrenzt. -/
 theorem strafrahmen_verbot_hoeher :
     strafrahmenSonst.geldCent < strafrahmenVerbot.geldCent ∧
-    strafrahmenSonst.arrestMonate < strafrahmenVerbot.arrestMonate := by
+    strafrahmenSonst.arrestWochen = 6 ∧ strafrahmenVerbot.arrestWochen = 6 := by
   decide
 
 /-- § 12 (Fassung ab 1. Januar 2002): vor dem Stichtag kein Rahmen im Modell, danach der des Verbots. -/

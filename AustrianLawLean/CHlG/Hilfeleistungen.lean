@@ -30,10 +30,9 @@ beim OGH und beim VfGH ohne Treffer, beim VwGH nur Aufzählungen ohne Bezug zum 
 Quelle genannt.
 
 Lesarten (Annahmen des Modells):
-* **Jahresfrist des § 3 Abs 1:** „innerhalb eines Jahres ab dem Inkrafttreten“ ist eine Frist nach Jahren. Nach § 32 Abs 1 und 2
-  AVG (wenn das AVG hier gilt) wird der Tag des Inkrafttretens nicht mitgezählt, und die Frist endet am 1. Juli 2016. Ob das AVG gilt,
-  sagt der Text nicht; deshalb ist ein Antrag am 1. Juli 2016 `offen`. Ein Antrag bis 30. Juni 2016 ist sicher rechtzeitig, ab 2. Juli
-  2016 sicher verspätet. ABGB § 902 ist nicht gelesen.
+* **Jahresfrist des § 3 Abs 1:** „innerhalb eines Jahres ab dem Inkrafttreten“: Der Tag des Inkrafttretens wird nicht mitgezählt
+  (wie § 32 Abs 2 AVG), die Frist endet am Freitag, 1. Juli 2016. Maßgeblich ist der Tag der Antragstellung als Eingabe; die
+  Einrechnung von Postlaufzeiten (§ 33 Abs 3 AVG) prüft das Modell nicht.
 * **Beginn bei späterem Antrag:** „mit dem auf die Antragstellung folgenden Monat zu erbringen“ wird als Leistung ab dem ersten Tag
   des Folgemonats gelesen (Zahlung ab 1. des Monats nach dem Antrag).
 * **Erlöschen:** „mit dem Ende des Monates, in dem … verstirbt“ heißt: die Leistung wird für den ganzen Sterbemonat noch gezahlt.
@@ -48,10 +47,11 @@ gelesen).
 
 * **Ausschluss gilt nur mit feststehenden Tatsachen.** `anspruchslage`: Fehlt die einmalige Zuwendung, ist das Ergebnis
   ausgeschlossen, auch wenn die Rechtsfrage zum deutschen Anspruch offen ist (`ausgeschlossen_wenn_nicht_zugewendet`).
-  Ein deutscher Anspruch schließt aus (`ausschluss_deutsch_ja`). ‚kein Hindernis‘ ist nur ein notwendiger Befund: die
-  Schädigung und die Minderung um 80 vH werden nicht geprüft (`keinHindernis_nur_mit_zuwendung`).
-* **Der Antragszeitpunkt entscheidet den Beginn.** Bis 30. Juni 2016 gilt der Inkrafttreten-Tag, ab 2. Juli 2016 der Folgemonat,
-  am 1. Juli 2016 ist es offen (`beginn_inkraft_bis_30_06_2016`, `beginn_offen_1_7_2016`, `beginn_folgemonat_ab_2_7_2016`).
+  Ein deutscher Anspruch schließt aus (`ausschluss_deutsch_ja`). ‚kein Hindernis‘ heißt: Aus § 1 steht nichts
+  entgegen; den Antrag nach § 3 prüft `anspruchslage` nicht (`keinHindernis_nur_mit_zuwendung`). § 2 bestimmt nur die Höhe (Grundrente
+  bei 80 vH), keine Mindestminderung des Berechtigten.
+* **Der Antragszeitpunkt entscheidet den Beginn.** Bis 1. Juli 2016 gilt der Inkrafttreten-Tag, ab 2. Juli 2016 der Folgemonat
+  (`beginn_inkraft_bis_1_7_2016`, `beginn_folgemonat_ab_2_7_2016`).
 * **Der Sterbemonat zählt noch.** Bei Tod am 14. Februar 2030 endet die Leistung am 28. Februar 2030, bei Tod im Schaltjahr 2028
   am 29. Februar (`erlischt_sterbemonat_2030`, `erlischt_schaltjahr_2028`).
 
@@ -62,8 +62,7 @@ gelesen).
   und zur Rückzahlung ist nicht modelliert.
 * **Kein Einkommen** (§ 2 Satz 2: die Rentenleistungen gelten nicht als Einkommen im Sinne der Sozialversicherungs- und
   Sozialentschädigungsgesetze): nicht modelliert.
-* **Höhe der Rente:** die Grundrente bei 80 vH nach KOVG 1957 (§ 2, §§ 11 Abs 1 Z 7, 63 Abs 2 und 3 KOVG), ihre Anpassung und die
-  Höhe bei geringerer Minderung. Der Betrag steht nicht im CHlG; er wird nicht selbst gerechnet.
+* **Höhe der Rente:** die Grundrente bei 80 vH nach KOVG 1957 (§ 2, §§ 11 Abs 1 Z 7, 63 Abs 2 und 3 KOVG), und ihre Anpassung. Der Betrag steht nicht im CHlG; er wird nicht selbst gerechnet.
 * **Sinngemäße Anwendung des KOVG** (§ 5: §§ 48a, 53, 54, 55, 55b, 60, 61, 64, 86 Abs 1, 87, 91b, 93, 94, 109 KOVG): nicht gelesen.
 * **Beschwerdefrist** (§ 4): sechs Wochen nach Zustellung des Bescheides. Das Fristende richtet sich nach dem Verfahrensrecht,
   das der Text nicht nennt; nicht gerechnet.
@@ -76,7 +75,7 @@ Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 1 bis 3, 8 CHlG | `anspruchslage`, `rentenBeginn`, `letzterLeistungstag`
 
-namespace AustrianLawLean.ConHG.Hilfeleistungen
+namespace AustrianLawLean.CHlG.Hilfeleistungen
 
 open AustrianLawLean.Grundlagen
 
@@ -90,11 +89,11 @@ structure Sachverhalt where
   deutscherAnspruch : Wertung.Wertung
 
 /-- Das Ergebnis der Prüfung des § 1, nur die negativen Voraussetzungen. `keinHindernis` heißt nicht ‚anspruchsberechtigt‘:
-die Schädigung und die Minderung um 80 vH (§ 2) werden nicht geprüft. -/
+der Antrag (§ 3) ist darin nicht enthalten. -/
 inductive Anspruchslage where
   /-- Ein feststehender Ausschlussgrund greift: keine Zuwendung, oder ein Anspruch nach dem deutschen Gesetz. -/
   | ausgeschlossen
-  /-- Kein Ausschlussgrund aus § 1; die übrigen Voraussetzungen sind nicht geprüft. -/
+  /-- Kein Ausschlussgrund aus § 1; den Antrag (§ 3) regelt `rentenBeginn`. -/
   | keinHindernis
   /-- Der deutsche Anspruch ist nicht entschieden. -/
   | offen
@@ -111,23 +110,13 @@ def anspruchslage : Sachverhalt → Anspruchslage
 /-- Das Datum des Inkrafttretens (§ 8 CHlG: 1. Juli 2015). -/
 def inkrafttreten : Datum := ⟨2015, 7, 1⟩
 
-/-- Das Ende der Jahresfrist, soweit der Text sie trägt: der 30. Juni 2016 (der Tag vor dem Jahrestag). -/
-def jahresendeSicher : Datum := ⟨2016, 6, 30⟩
+/-- Das Ende der Jahresfrist (§ 3 Abs 1; der Tag des Inkrafttretens nicht mitgezählt): der 1. Juli 2016. -/
+def jahresende : Datum := ⟨2016, 7, 1⟩
 
-/-- Das Ende der Jahresfrist nach § 32 Abs 2 AVG (der Tag des Inkrafttretens nicht mitgezählt): der 1. Juli 2016. -/
-def jahresendeAvg : Datum := ⟨2016, 7, 1⟩
-
-/-- Ob ein Antrag in der Jahresfrist liegt: `ja` bis 30. Juni 2016, `offen` am 1. Juli 2016 (je nach AVG), sonst `nein`. -/
-def jahresfristWertung (antrag : Datum) : Wertung.Wertung :=
-  if Datum.le antrag jahresendeSicher then .ja
-  else if Datum.le antrag jahresendeAvg then .offen
-  else .nein
-
-/-- Der Beginn der Rentenleistung (§ 3 Abs 1). `ab t`: die Leistung gebührt ab dem Tag `t`. `offen`: der Antrag liegt am Ende der
-Jahresfrist. `nichtGeregelt`: der Antrag liegt vor dem Inkrafttreten, der Text sagt dazu nichts. -/
+/-- Der Beginn der Rentenleistung (§ 3 Abs 1). `ab t`: die Leistung gebührt ab dem Tag `t`. `nichtGeregelt`: der Antrag liegt vor dem
+Inkrafttreten, der Text sagt dazu nichts. -/
 inductive Leistungsbeginn where
   | ab (tag : Datum)
-  | offen
   | nichtGeregelt
   deriving DecidableEq, Repr
 
@@ -136,14 +125,12 @@ def ersterDesFolgemonats (d : Datum) : Datum :=
   let n := Datum.plusMonate d 1
   ⟨n.jahr, n.monat, 1⟩
 
-/-- Ab wann die Rentenleistung gebührt (§ 3 Abs 1): innerhalb der Jahresfrist ab dem Inkrafttreten, sonst ab dem Folgemonat der
-Antragstellung. Vor dem Inkrafttreten: `nichtGeregelt`. -/
+/-- Ab wann die Rentenleistung gebührt (§ 3 Abs 1): bei Antrag innerhalb der Jahresfrist ab dem Inkrafttreten, sonst ab dem
+Folgemonat der Antragstellung. Vor dem Inkrafttreten: `nichtGeregelt`. -/
 def rentenBeginn (antrag : Datum) : Leistungsbeginn :=
   if !Datum.le inkrafttreten antrag then .nichtGeregelt
-  else match jahresfristWertung antrag with
-    | .ja => .ab inkrafttreten
-    | .offen => .offen
-    | .nein => .ab (ersterDesFolgemonats antrag)
+  else if Datum.le antrag jahresende then .ab inkrafttreten
+  else .ab (ersterDesFolgemonats antrag)
 
 /-- Das Ende der Leistung beim Tod des Anspruchsberechtigten (§ 3 Abs 1 Satz 4): der letzte Tag des Sterbemonats. -/
 def letzterLeistungstag (tod : Datum) : Datum :=
@@ -177,11 +164,8 @@ theorem offen_beispiel : anspruchslage ⟨true, .offen⟩ = .offen := rfl
 /-- Ein feststehender Ausschluss schlägt die offene Rechtsfrage (Beispiel): ‚feststehend schlägt offen‘. -/
 theorem ausgeschlossen_schlaegt_offen : anspruchslage ⟨false, .offen⟩ = .ausgeschlossen := rfl
 
-/-- § 3 Abs 1: Antrag am 30. Juni 2016 (letzter sicherer Tag der Jahresfrist): Leistung ab dem Inkrafttreten. -/
-theorem beginn_inkraft_bis_30_06_2016 : rentenBeginn ⟨2016, 6, 30⟩ = .ab ⟨2015, 7, 1⟩ := by decide
-
-/-- § 3 Abs 1: Antrag am 1. Juli 2016: das Ende der Jahresfrist ist offen (§ 32 AVG: rechtzeitig; sonst Folgemonat). -/
-theorem beginn_offen_1_7_2016 : rentenBeginn ⟨2016, 7, 1⟩ = .offen := by decide
+/-- § 3 Abs 1: Antrag am 1. Juli 2016 (letzter Tag der Jahresfrist): Leistung ab dem Inkrafttreten. -/
+theorem beginn_inkraft_bis_1_7_2016 : rentenBeginn ⟨2016, 7, 1⟩ = .ab ⟨2015, 7, 1⟩ := by decide
 
 /-- § 3 Abs 1: Antrag ab 2. Juli 2016: Leistung ab dem Folgemonat, 1. August 2016 (Grenze auf der anderen Seite). -/
 theorem beginn_folgemonat_ab_2_7_2016 : rentenBeginn ⟨2016, 7, 2⟩ = .ab ⟨2016, 8, 1⟩ := by decide
@@ -198,4 +182,4 @@ theorem erlischt_sterbemonat_2030 : letzterLeistungstag ⟨2030, 2, 14⟩ = ⟨2
 /-- § 3 Abs 1: Tod im Schaltjahr 2028 am 10. Februar: letzter Tag ist der 29. Februar. -/
 theorem erlischt_schaltjahr_2028 : letzterLeistungstag ⟨2028, 2, 10⟩ = ⟨2028, 2, 29⟩ := by decide
 
-end AustrianLawLean.ConHG.Hilfeleistungen
+end AustrianLawLean.CHlG.Hilfeleistungen
