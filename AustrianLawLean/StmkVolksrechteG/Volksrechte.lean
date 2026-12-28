@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Steiermärkisches Volksrechtegesetz (Gesetzesnummer 20000542), Gesamtfassung in Kraft am 29. Dezember 2026, abgerufen am
 28. Dezember 2026, CC BY 4.0. Fassung je Bestimmung: § 14 `LST40008983`, § 16 `LST40008985`, § 18 `LST40008987`, § 20 `LST40008989`,
 § 22 `LST40008991`, § 40 `LST40009009`, § 42 `LST40009011`, § 52 `LST40017350`, § 55 `LST40009024`, § 58 `LST40009027`, § 59 `LST40017351`,
-§ 61 `LST40009029`, § 63 `LST40009031`, § 66 `LST40009034`, § 70 `LST40009038`, § 190 `LST40009153`. Dazu Art 72 Stmk. L-VG 2010 `LST40017342`.
+§ 61 `LST40009029`, § 63 `LST40009031`, § 66 `LST40009034`, § 70 `LST40009038`, § 81 `LST40009049`, § 190 `LST40009153`. Dazu Art 72 Stmk. L-VG 2010 `LST40017342`.
 
 Wortlaut (Auszug):
 
@@ -99,14 +99,14 @@ Für die modellierten Bestimmungen liegt damit keine Rechtsprechung vor, die ein
 * § 57 (Unterschriften mehrerer Anträge werden zusammengezählt): nicht modelliert, die Eingabe ist die Summe.
 * §§ 41, 43 bis 45 (Antrag, Verordnung und Verfahren nach dem Volksbegehren; § 40 ist modelliert), §§ 53, 54, 56, 57 (Information, Antrag, Mehrfachanträge), § 61 bis § 62 (Verordnung, Auflage),
   § 64 (Bundesregierung: Einspruch oder Zustimmung; die Anordnung wird zurückgestellt oder unterbleibt), §§ 65 bis 77 ohne § 67 Abs 2 (`auflageRechtzeitig`) und § 70 (`gueltig`): Abstimmungsverfahren, Ermittlung, Feststellung. Ausnahme nach Art 72 Abs 2 und 3 L-VG (§ 52 Abs 2) ist keine Eingabe; nichtamtliche Zettel nicht modelliert.
-* §§ 78 bis 81 (Ergebnis, Einspruch binnen vier Wochen mit mindestens 200 Stimmberechtigten, Entscheidung, Kundmachung des Gesetzes):
-  nicht modelliert.
+* §§ 78 bis 80 (Ergebnis, Einspruch binnen vier Wochen mit mindestens 200 Stimmberechtigten, Entscheidung) und von § 81 alles außer der
+  Frage, welcher Beschluss kundzumachen ist (`kundzumachen`): nicht modelliert.
 * §§ 82 bis 195 (Volksbefragung, Gemeindeebene, Kosten, Strafen): nicht modelliert, ausgenommen die Fristregel des § 190.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen`
+-- Modultabelle: §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 81, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
@@ -202,7 +202,9 @@ def abstimmungstagStmk (kundmachung tag : AustrianLawLean.Grundlagen.Datum) (fei
 
 /-- § 67 Abs 2: die Stimmlisten liegen spätestens am 21. Tag nach der Kundmachung der Verordnung auf (Ende nach `fristende`). -/
 def auflageRechtzeitig (kundmachung auflage : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le auflage (fristende (AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 21)))
+  if kundmachung.jahr < 2000 then .offen
+  else Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le kundmachung auflage &&
+    AustrianLawLean.Grundlagen.Datum.le auflage (fristende (AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 21)))
 
 /-- § 70 Abs 1: die Kategorien eines Stimmzettels (`nichtamtlich` ist ein anderer als der amtliche Stimmzettel, `unklar` fasst die Fälle zusammen, in denen nicht eindeutig erkennbar ist, ob „ja“ oder
     „nein“ gestimmt wurde). -/

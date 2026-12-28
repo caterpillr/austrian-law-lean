@@ -102,7 +102,7 @@ zur Anfechtung. Eine Abfrage beim Justiz entfällt (Volksabstimmung nach Landesr
   Wahlrecht zum Landtag bis zum Tag der Abstimmung, Eingabe), § 11 (Stimmlisten; Abs 3: Auflage spätestens am 21. Tag, nicht modelliert) und § 12 Abs 2 bis 4 (nur § 12 Abs 1 Zeitpunkt modelliert),
   § 13 und § 14 (Abstimmungsverfahren, Form der Stimmzettel), § 14a (Kuverts), § 15 Abs 3 und § 16 Abs 2 (mehrere Zettel), § 17 bis § 20 (Ermittlung und
   Kundmachung), § 23 (Strafen: Verwaltungsübertretung, bis 220 Euro), §§ 89 bis 91 LTWO 1995 (über § 24; nur die Fristregel des § 88 ist modelliert), § 25 (Inkrafttreten).
-* Die Verweise auf die Landtagswahlordnung 1995 (§§ 2, 11, 13, 17, 24) sind nicht geprüft.
+* Die Verweise auf die Landtagswahlordnung 1995 (§§ 2, 11, 13, 17) sind nicht geprüft.
 * § 9 Abs 2 verweist auf § 4 (sinngemäß): nicht gesondert modelliert.
 
 Keine Rechtsauskunft. Siehe README.

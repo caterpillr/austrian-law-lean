@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung vom 1. Mai 2026 (§ 25, `LOO40026797`) und § 31a Abs 1 in der Fassung `LOO40026799`. Abs 1 Z 1 bis 3 des § 25 und § 31a Abs 1 wurden gegen die Fassung vom 1. Juni 2025 abgeglichen und stimmen überein. Die Fassungen vom 1. Juni 2025 gelten seit dem 11. Dezember 2020; das ist der Stichtag. Älter ist der Wortlaut nicht geprüft: `feuerungsRhythmusFassung` und `klimaPruefungFassung` liefern mit `vorStichtag = true` `offen`, und die Sätze `fassung_offen` zeigen beide Seiten.
+Modelliert ist die Fassung vom 1. Mai 2026 (§ 25, `LOO40026797`) und § 31a Abs 1 in der Fassung `LOO40026799`. Abs 1 Z 1 bis 3 des § 25 und § 31a Abs 1 wurden gegen die Fassung vom 1. Juni 2025 abgeglichen und stimmen überein. Dieser Wortlaut gilt seit dem 11. Dezember 2020; das ist der Stichtag. Älter ist der Wortlaut nicht geprüft: `feuerungsRhythmusFassung` und `klimaPruefungFassung` liefern mit `vorStichtag = true` `offen`, und die Sätze `fassung_offen` zeigen beide Seiten.
 
 ## Rechtsprechung
 

@@ -15,7 +15,7 @@ namespace AustrianLawLean.Fragen.FeuerpolizeiHeizung
 /-! ## Heizungsanlagen und Klimaanlagen: Überprüfung nach Landesrecht -/
 
 /-- **Frage:** Muss eine Klimaanlage mit 12 kW in Burgenland seit 13. Oktober 2021 alle drei Jahre überprüft werden?
-    **Antwort:** Ja, nach § 39 Abs 1 der Burgenländischen Heizungs- und Klimaanlagenverordnung 2019 („ab 12 kW“, dreijährig). Für Sachverhalte vor dem 13. Oktober 2021 ist die Antwort offen (damals nur Klimaanlagen „mehr als 12 kW“). -/
+    **Antwort:** Ja, nach § 39 Abs 1 der Burgenländischen Heizungs- und Klimaanlagenverordnung 2019 („ab 12 kW“, dreijährig). Vor dem 13. Oktober 2021 waren nur Klimaanlagen mit ‚mehr als 12 kW‘ erfasst, genau 12 kW also nicht. -/
 theorem frage_bgld_12kw_ja :
     AustrianLawLean.BgldHKV.Ueberpruefung.klimaWaermepumpePruefung 12000 false = .jahre 3 := by
   decide

@@ -159,7 +159,7 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 2 bis 4: Minuten Freizeit für `minuten` geleisteten Dienst, wenn in Freizeit ausgeglichen wird. `mitGeld`: die
-dritte Variante (1 : 1 und zusätzlich Geld). Zeiten nach Abs 6 (`abs6`) sind stets 1 : 1 auszugleichen (Lesart: auch an Sonn-
+dritte Variante (1 : 1 und zusätzlich Geld). Zeiten nach Abs 6 (`abs6`) sind, außer bei Empfängen (§ 92 Abs 7), 1 : 1 auszugleichen (Lesart: auch an Sonn-
 und Feiertagen und trotz Verwendungszulage, weil sie kein Mehrdienst sind). Sonst kein Freizeitausgleich (`some 0`) an Sonn- und Feiertagen, wenn die Mehrleistung mit
 der Verwendungszulage abgegolten ist (`abgegolten`, § 70 Abs 4, ein Grenzwert des Zulagenkatalogs ist nicht überschritten) und
 für die Teilnahme an Empfängen und gesellschaftlichen Veranstaltungen (`empfang`, § 92 Abs 7). `none` vor 2023.

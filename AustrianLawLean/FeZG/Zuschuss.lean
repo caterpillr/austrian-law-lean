@@ -62,7 +62,7 @@ Stichtag. Geprüft: § 16 Abs 1 bis 8 (Inkrafttreten 1. 1. 2001 und die Einzelfa
 ## Befunde
 
 * Der Bezug einer Leistung allein genügt nicht: Übersteigt das Haushalts-Nettoeinkommen den Richtsatz um mehr als 12 %,
-  hat keine natürliche Person einen Anspruch (`ueber_grenze_kein_anspruch`). Heime (Abs 3) haben keine Einkommensgrenze.
+  hat keine natürliche Person einen Anspruch. Heime (Abs 3) haben keine Einkommensgrenze.
 * Ein Doppelbezug schließt den Anspruch auch dann aus, wenn alle Wertungen offen sind (`doppelbezug_schliesst_aus`).
 
 ## Nicht modelliert
@@ -81,8 +81,8 @@ Stichtag. Geprüft: § 16 Abs 1 bis 8 (Inkrafttreten 1. 1. 2001 und die Einzelfa
   Fälle ohne Wirkung.
 * **§ 16:** Inkrafttreten nur als Modellgrenze (`nachFassung2024`); die Fassungen 2002, 2014, 2016, 2019, 2021 sind nicht
   nachgerechnet.
-* **Frühere Fassung (vor 1. 1. 2024):** kein Ergebnis (`nichtGeregelt`), auch nicht die Einkommensgrenze der
-  Gehörlosen von 2010 bis 2023.
+* **Frühere Fassung (vor 1. 1. 2024):** kein Ergebnis (`nichtGeregelt`), auch nicht die damalige
+  Einkommensgrenze für Z 1 bis 8.
 
 ## Rechtsprechung
 
@@ -92,7 +92,7 @@ Stichtag. Geprüft: § 16 Abs 1 bis 8 (Inkrafttreten 1. 1. 2001 und die Einzelfa
 * Abfrage `judikatur "FernsprechentgeltzuschussG 2001"`: Vwgh 10 Treffer, Lvwg, Vfgh, Justiz je 0.
 -/
 
--- Modultabelle: § 3 Abs 1 und 2, § 5, § 10 Abs 2, § 13 FeZG, Verwaltungsgerichtshof 2. 9. 2026 (Richtsatz) | `doppelbezug_schliesst_aus`, `ueber_grenze_kein_anspruch`, `befristung_hoechstens_fuenf_jahre`
+-- Modultabelle: § 3 Abs 1 und 2, § 5, § 10 Abs 2, § 13 FeZG, Verwaltungsgerichtshof 2. 9. 2026 (Richtsatz) | `doppelbezug_schliesst_aus`, `befristung_hoechstens_fuenf_jahre`
 
 namespace AustrianLawLean.FeZG
 
@@ -219,7 +219,7 @@ theorem offene_wertung_bleibt_offen (l : Lage)
   simp [anspruch, anspruchWertung, pruefeFuer, pruefeAbs2, pruefeAbs1, Grund.erfuellt, h1, h2, h3, h4, h6, he,
     Wertung.und, Wertung.ofBool]
 
-/-- § 3 Abs 2 Schlussteil: Über der Grenze hat keine Gruppe außer dem Heim (Abs 3) einen Anspruch. -/
+/-- Ausgewiesen: entfaltet nur die Definition. § 3 Abs 2 Schlussteil: Über der Grenze hat keine Gruppe außer dem Heim (Abs 3) einen Anspruch. -/
 theorem ueber_grenze_kein_anspruch (l : Lage) (g : Grund) (hg : ∀ z t, g ≠ .heim z t)
     (h : 112 * l.richtsatzCent < 100 * l.einkommenCent) (hf : l.nachFassung2024 = true) :
     anspruch l g = .kein := by

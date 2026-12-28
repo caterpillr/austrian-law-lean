@@ -12,7 +12,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 32 Abs 3 und § 36 Abs 1 sind nach der Gesamtfassung vom 28. Dezember 2026 modelliert. Ältere Fassungen sind nicht gegen den Wortlaut geprüft; deshalb liefert `dichtheitFrist` mit `vorStichtag = true` `offen` (Satz `vorStichtag_offen`).
+§ 32 Abs 3 und § 36 Abs 1 sind nach der Gesamtfassung vom 28. Dezember 2026 modelliert. Ältere Fassungen sind nicht gegen den Wortlaut geprüft; deshalb liefert `dichtheitFrist` mit `vorStichtag = true` `offen`.
 
 ## Rechtsprechung
 
@@ -20,8 +20,8 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Oö. Luftreinhalte- und Energ
 
 ## Befunde
 
-* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck wird nur halb so oft auf Dichtheit geprüft wie einer im Überdruck (ausgewiesen, `unterdruck_laenger`). Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
-* **Anzeige nur bei Beauftragung oder Wechsel.** Die Meldung an die Behörde ist für die erste Beauftragung und jeden Wechsel fällig, sonst nicht (ausgewiesen, `anzeige_nur_bei_beauftragung`). Das Wort „unverzüglich“ ist ohne Frist im Text; es wird nicht als Tagesfrist gerechnet.
+* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck wird nur halb so oft auf Dichtheit geprüft wie einer im Überdruck. Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
+* **Anzeige nur bei Beauftragung oder Wechsel.** Die Meldung an die Behörde ist für die erste Beauftragung und jeden Wechsel fällig, sonst nicht. Das Wort „unverzüglich“ ist ohne Frist im Text; es wird nicht als Tagesfrist gerechnet.
 
 ## Nicht modelliert
 
@@ -33,7 +33,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Oö. Luftreinhalte- und Energ
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 | `vorStichtag_offen`
+-- Modultabelle: §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 (Dichtheit, Anzeige) | —
 
 namespace AustrianLawLean.OoeLuftEG.Kehrpflicht
 
@@ -62,7 +62,7 @@ inductive Frist where
 def dichtheitFrist (vorStichtag : Bool) (d : Druckbereich) : Frist :=
   if vorStichtag then .offen else .jahre (dichtheitJahre d)
 
-/-- Stichtag: vor dem Stichtag offen, danach die Fristen des § 32 Abs 3. -/
+/-- Ausgewiesen: entfaltet nur die Definition. Stichtag: vor dem Stichtag offen, danach die Fristen des § 32 Abs 3. -/
 theorem vorStichtag_offen :
     dichtheitFrist true .unterdruck = .offen ∧
     dichtheitFrist false .unterdruck = .jahre 10 := by

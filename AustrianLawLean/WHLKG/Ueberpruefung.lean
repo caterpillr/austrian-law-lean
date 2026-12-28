@@ -13,7 +13,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist § 30 in der Fassung `LWI40018235` (Abruf vom 28. Dezember 2026); Abs 1 und 3 sind gegen die Fassung vom 1. Juni 2025 (`LWI40014760`) abgeglichen und stimmen überein. Älter als diese Fassung ist der Wortlaut nicht geprüft: `klimaDreiJahreFassung` liefert mit `vorStichtag = true` `offen`.
+Modelliert ist § 30 in der Fassung `LWI40018235` (Abruf vom 28. Dezember 2026); Abs 1 und 3 sind gegen die Fassung vom 1. Juni 2025 (`LWI40014760`) abgeglichen und stimmen überein. § 30 Abs 7 verwies in der Vorgängerfassung auf die Kriterien des § 31a, seit dem 15. Juli 2026 auf § 23a. `klimaDreiJahreFassung` liefert deshalb mit
+`vorStichtag = true` (Sachverhalt vor dem 15. Juli 2026) `offen`.
 
 ## Rechtsprechung
 
@@ -30,7 +31,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- Lüftun
 
 * § 30 Abs 2 (Leistungen der dreijährigen Überprüfung: Sichtprüfung, Funktionsprüfung, Reinigung, Anlagedaten, Kälteverdichter), Abs 3 Leistungen im Einzelnen, Anlagenprotokoll nach Abs 1 Satz 2 und der Nachweis über die Vorlage an die Behörde.
 * Das Wort „zugänglich“ (nicht zugängliche Teile sind nicht Gegenstand der Pflicht), „fachkundige Person“ (§ 31) und die Nennleistung bei kombinierten Klima- und Lüftungsanlagen; die Leistung ist hier als Zahl in Watt eingegeben.
-* § 23a (Inspektion, in der Fassung `LWI40018232` seit dem 15. Juli 2026 Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre. (`LWI40014759`, 14. Juli 2021 bis 14. Juli 2026). § 23a ist nicht modelliert; das Modell verlangt nur das Ergebnis, ob seine Kriterien eingehalten werden.
+* § 23a (Inspektion, in der Fassung `LWI40018232` seit dem 15. Juli 2026 Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre (bis 14. Juli 2026). § 23a ist nicht modelliert; das Modell verlangt nur das Ergebnis, ob seine Kriterien eingehalten werden.
 * Schlussbestimmungen der Verordnungsermächtigung (§ 32) und die Notifikation (§ 37) wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -65,11 +66,11 @@ def klimaDreiJahre (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
 def klimaZwoelfJahre (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
   if 12000 < leistungW then abzueglichAbs7 kriterien23a (.jahre 12) else .nichtGeregelt
 
-/-- Wie `klimaDreiJahre`, mit Stichtag 1. Juni 2025 (Fassung vorher nicht geprüft): Sachverhalte davor sind `offen`. -/
+/-- Wie `klimaDreiJahre`, mit Stichtag 15. Juli 2026 (Abs 7 verwies davor auf § 31a): Sachverhalte davor sind `offen`. -/
 def klimaDreiJahreFassung (vorStichtag : Bool) (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
   if vorStichtag then .offen else klimaDreiJahre leistungW kriterien23a
 
-/-- Stichtag 1. Juni 2025: davor offen, danach die Grenze des geprüften Wortlauts. -/
+/-- Stichtag 15. Juli 2026: davor offen, danach die Grenze des geprüften Wortlauts. -/
 theorem fassung_offen_wien :
     klimaDreiJahreFassung true 20000 .nein = .offen ∧
     klimaDreiJahreFassung false 20000 .nein = .jahre 3 := by
