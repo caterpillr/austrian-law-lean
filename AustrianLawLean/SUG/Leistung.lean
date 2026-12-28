@@ -8,7 +8,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Sonderunterstützungsgesetz (SUG), Gesetzesnummer `10008279`, Stand 28. Dezember 2026, CC BY 4.0:
 § 2 (`NOR40009822`, ab 1. Jänner 2001), § 5 (`NOR40124850`, ab 1. Jänner 2011), § 7 (`NOR40210887`, ab 1. Jänner
-2020), § 10 (`NOR40210890`), § 13 (`NOR40108836`, ab 1. August 2009), § 18 (`NOR40210893`).
+2020), § 10 (`NOR40210890`), § 13 (`NOR40108836`, ab 1. August 2009), § 18 (`NOR40210893`);
+Allgemeines Sozialversicherungsgesetz (Gesetzesnummer `10008147`), § 105 (`NOR40270808`).
 
 Zitate:
 * § 2: „Weiters ruht die Sonderunterstützung während des Zeitraumes, für den Kündigungsentschädigung oder eine
