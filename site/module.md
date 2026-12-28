@@ -1005,6 +1005,8 @@
 | [`BgldKBBG/Gruppen.lean`](AustrianLawLean/BgldKBBG/Gruppen.lean) | § 13 Bgld. KBBG 2009 (Burgenland): Höchstzahlen je Gruppe mit eineinhalbfacher Zählung, drei unter drei, drei mit Förderbedarf, Überschreitung, Herabsetzung | `kiga_grenzen`, `bgld_ueberschreitung_grenzen` |
 | [`BgldKBBG/Personal.lean`](AustrianLawLean/BgldKBBG/Personal.lean) | §§ 14 und 32 Bgld. KBBG 2009 (Burgenland): Assistenzstunden je Gruppe, sechs Kinder in der Krippen-Randzeit, Vertretung der Fachkraft zwölf bzw. 40 Tage, Fortbildung | `assistenz_stunden`, `vertretung_tage` |
 | [`BgldKFBG/Kulturfoerderungsbeitrag.lean`](AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean) | §§ 1 bis 3 Bgld. KFBG 2024, VwGH Ra 2025/15/0014 | `rundung_hoechstens_fuenf_cent`, `abgabe_privat`, `monatsrundung_vs_jahr` |
+| [`BgldKHG/Entschaedigung.lean`](AustrianLawLean/BgldKHG/Entschaedigung.lean) | §§ 25, 29 Bgld. Katastrophenhilfegesetz | `anspruch_eigenschutz_schliesst_aus`, `anmeldung_sonntag_ende` |
+| [`BgldKHG/Strafen.lean`](AustrianLawLean/BgldKHG/Strafen.lean) | § 35 Bgld. Katastrophenhilfegesetz | `vu_gerichtlich_strafbar_nein`, `hoechstbetrag_cent` |
 | [`BgldLBG/Anlagen.lean`](AustrianLawLean/BgldLBG/Anlagen.lean) | §§ 30, 31, 33, 34 Bgld. LBwG 2019, LVwG Burgenland | `ruhefrist_nie_unter_zehn`, `familiengrab_offen_fuer_alle`, `auftraggeber_ohne_vorsatz_nicht` |
 | [`BgldLBG/Aussen.lean`](AustrianLawLean/BgldLBG/Aussen.lean) | § 23 Burgenländisches Leichen- und Bestattungswesengesetz (Urne außerhalb des Friedhofs) | `nicht_in_gewaesser` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
@@ -4857,6 +4859,8 @@
 | [`TirKAG/Gebuehren.lean`](AustrianLawLean/TirKAG/Gebuehren.lean) | §§ 30, 40a, 41, 43 und 44 Tir KAG (Sonderklasse, Begleitgebühr, Honorare, Einbringung) | `pool_bei_mindestanteil`, `verzugszinsen_grenze_tir` |
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirKAG/Patient.lean`](AustrianLawLean/TirKAG/Patient.lean) | §§ 15, 33 bis 38 und 59 Tir KAG (Aufbewahrung, Aufnahme, Entlassung, Obduktion, Ambulanz) | `entlassung_faelle_tir`, `aufnahme_faelle_tir` |
+| [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `hoechstbetrag_cent` |
+| [`TirKKMG/Verguetung.lean`](AustrianLawLean/TirKKMG/Verguetung.lean) | § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `Anspruch.besteht`, `antrag_grenze` |
 | [`TirLFG/Kosten.lean`](AustrianLawLean/TirLFG/Kosten.lean) | §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele` |
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
 | [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
@@ -5351,6 +5355,8 @@
 | [`VbgKBBG/Personal.lean`](AustrianLawLean/VbgKBBG/Personal.lean) | §§ 14 Abs 3 und 4, 15 Abs 1 und 2, 16 Abs 1 bis 5, 18 Abs 4, 19 Abs 1, 47 Abs 8 und 9 Vbg KBBG: Assistenzalter, Leitungsausbildung in drei Jahren, Verlässlichkeit, Zeugnisalter, Befähigung je Gruppe und Fassung, Anerkennungsfristen, Fortbildungsstunden | `assistenzAlterErfuellt`, `leitungBefaehigungErfuellt`, `befaehigt`, `fortbildungStunden` |
 | [`VbgKBBG/Strafen.lean`](AustrianLawLean/VbgKBBG/Strafen.lean) | § 46 Vbg KBBG und §§ 30, 47 KJH-G: welche Pflichtverstöße strafbar sind, 2.000 Euro und 440 Euro, Tageseltern schon vor 2027 nach dem KJH-G | `uebertretung`, `strafrahmenCent`, `tageselternUebertretung` |
 | [`VbgKBBG/Versorgung.lean`](AustrianLawLean/VbgKBBG/Versorgung.lean) | §§ 6 Abs 3 bis 5, 24 Abs 3, 25 Abs 1, 29 Abs 1 Vbg KBBG: Versorgungsauftrag ab zwei, drei und bis zur vierten Schulstufe, Rahmenzeit, kein Rechtsanspruch, Aufforderung zur Sprachprüfung, Anmeldefrist zwischen März und Juni | `versorgung`, `sprachpruefungAuffordern`, `anmeldefristVorgabenErfuellt` |
+| [`VbgKHG/Entschaedigung.lean`](AustrianLawLean/VbgKHG/Entschaedigung.lean) | §§ 25, 35 Vbg. Katastrophenhilfegesetz | `hoechstbetrag_stunde_grenze`, `geltendmachung_grenze` |
+| [`VbgKHG/Strafen.lean`](AustrianLawLean/VbgKHG/Strafen.lean) | § 36 Vbg. Katastrophenhilfegesetz | `uebertretung_ohne_verschulden_nein`, `hoechstbetrag_cent` |
 | [`VbgKJG/Uebertretung.lean`](AustrianLawLean/VbgKJG/Uebertretung.lean) | § 21 Abs 2 Vbg. KJG | `zu_hause_keine_uebertretung` |
 | [`VbgLSG/Draussen.lean`](AustrianLawLean/VbgLSG/Draussen.lean) | Lärm (§§ 1, 2), Betteln (§ 7) und Bewilligung (§ 8) im Vbg. LSG | `vbg_stilles_betteln`, `vbg_haus_zu_haus` |
 | [`VbgLSG/Hundehaltung.lean`](AustrianLawLean/VbgLSG/Hundehaltung.lean) | § 6 Vorarlberger Landes-Sicherheitsgesetz, Kampfhunde-Verordnung | `vbg_nur_spielplaetze` |

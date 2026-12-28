@@ -1000,6 +1000,8 @@ import AustrianLawLean.BgldKBBG.Betrieb
 import AustrianLawLean.BgldKBBG.Gruppen
 import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
+import AustrianLawLean.BgldKHG.Entschaedigung
+import AustrianLawLean.BgldKHG.Strafen
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -2370,6 +2372,7 @@ import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
 import AustrianLawLean.Fragen.Katastrophenfonds
+import AustrianLawLean.Fragen.Katastrophenhilfe
 import AustrianLawLean.Fragen.KatFGFeuerwehr
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
@@ -5673,6 +5676,8 @@ import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
+import AustrianLawLean.TirKKMG.Strafen
+import AustrianLawLean.TirKKMG.Verguetung
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
@@ -6168,6 +6173,8 @@ import AustrianLawLean.VbgKBBG.Gruppen
 import AustrianLawLean.VbgKBBG.Personal
 import AustrianLawLean.VbgKBBG.Strafen
 import AustrianLawLean.VbgKBBG.Versorgung
+import AustrianLawLean.VbgKHG.Entschaedigung
+import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
 import AustrianLawLean.VbgLSG.Draussen
