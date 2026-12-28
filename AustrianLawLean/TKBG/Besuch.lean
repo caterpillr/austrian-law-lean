@@ -252,7 +252,7 @@ theorem aufsicht_beispiele_tkbg :
       aufsichtBeendet true .bleibt = false := by
   decide
 
-theorem stichtag_grenzen_tkbg :
+theorem stichtag_grenzen_tkbg_besuch :
     suspendierungGedecktAm ⟨2010, 8, 31⟩ true true .ja = .offen ∧ suspendierungGedecktAm ⟨2010, 9, 1⟩ true true .ja = .ja ∧
       aufsichtBeendetAm ⟨2025, 8, 31⟩ false .anEltern = none ∧ aufsichtBeendetAm ⟨2025, 9, 1⟩ false .anEltern = some true := by
   decide

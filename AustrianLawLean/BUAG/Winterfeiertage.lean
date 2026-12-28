@@ -172,7 +172,7 @@ def beispielErsatzfall : Ersatzfall :=
   { beendetVorOderWaehrend := true, anderesFeiertagsentgelt := false, anwartschaftswochen := 26, tageOhneRefundierung := 4 }
 
 /-- Beispiele (Grenzen auf beiden Seiten): 26 Wochen geben 471,74 Euro, 25 Wochen 353,81, 20 Wochen 353,81, 19 Wochen 235,87, 14 Wochen 235,87, 13 Wochen nichts; mit anderem Feiertagsentgelt nichts. -/
-theorem beispiel_ersatz_buag :
+theorem beispiel_ersatz_winterfeiertage :
     ersatzCent 2025 1800 2340 beispielErsatzfall = some 47174 ∧
     ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 25 } = some 35381 ∧
     ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 20 } = some 35381 ∧
