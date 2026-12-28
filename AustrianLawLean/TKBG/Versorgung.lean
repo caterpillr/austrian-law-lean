@@ -300,7 +300,7 @@ theorem angebot_grenzen_tkbg :
   decide
 
 /-- Am Tag vor dem Geltungsbeginn offen, am ersten Tag nach dem Text. -/
-theorem stichtag_grenzen_tkbg :
+theorem stichtag_grenzen_tkbg_versorgung :
     erfuelltAm ⟨2025, 11, 30⟩ ⟨.einrichtung, true, .ja, false, false⟩ = .offen ∧
       erfuelltAm ⟨2025, 12, 1⟩ ⟨.einrichtung, true, .ja, false, false⟩ = .ja ∧
       ganztaegigAm ⟨2023, 8, 31⟩ ⟨.ja, [], 2700, [570, 570, 570, 570], true⟩ = .offen ∧

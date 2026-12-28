@@ -475,7 +475,7 @@ example : vorrang true (muster false false false (.beiEinemElternteil .keines) �
   decide
 
 /-- Am 30. November 2025 antwortet das Modell nicht, am 1. Dezember nach dem Text. -/
-theorem stichtag_grenzen_tkbg :
+theorem stichtag_grenzen_tkbg_aufnahme :
     let x := muster false true false (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩
     let y := muster false false false (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩
     abs6LaesstZuAm ⟨2025, 11, 30⟩ ⟨false, true, .ja, false, false⟩ = .offen ∧

@@ -189,7 +189,7 @@ theorem neues_arbeitsverhaeltnis_kuerzt (t d : Nat) : ersatzTage t (some d) ≤ 
   exact Nat.min_le_left _ _
 
 /-- Beispiele (§ 9): 18 Werktage offen, beantragt 10, davon 4 binnen sechs Monaten verfallend: 10 abzugelten; beantragt 0: 4 abzugelten; beantragt 30: höchstens 18. Beginnt nach 6 Werktagen ein neues BUAG-Arbeitsverhältnis: 6 von 10; nach 12: 10. -/
-theorem beispiel_ersatz_buag :
+theorem beispiel_ersatz :
     abzugeltendeTage 18 10 4 = 10 ∧ abzugeltendeTage 18 0 4 = 4 ∧ abzugeltendeTage 18 30 4 = 18 ∧
     ersatzTage 10 (some 6) = 6 ∧ ersatzTage 10 (some 12) = 10 ∧ ersatzTage 10 none = 10 ∧
     ersatzleistungCent 935999 30 10 = urlaubsentgeltCent 935999 30 10 ∧ anforderbar false = false ∧ anforderbar true = true := by
