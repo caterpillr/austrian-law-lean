@@ -624,6 +624,7 @@ import AustrianLawLean.AStG.Stellen
 import AustrianLawLean.AStG.Verfahren
 import AustrianLawLean.AStG.VerfahrenAllaussagen
 import AustrianLawLean.AStG.Verjaehrungshemmung
+import AustrianLawLean.ASVG.Anstaltspflege144
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
@@ -632,13 +633,18 @@ import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.Inland3
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.KrankengeldLuecken138
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
+import AustrianLawLean.ASVG.Rehabilitationsgeld143a
+import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Teilversicherung7
@@ -647,7 +653,9 @@ import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.VersicherungsBeginn10
 import AustrianLawLean.ASVG.VersicherungsEnde11
 import AustrianLawLean.ASVG.Vollversicherung4
+import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.ASVG.Wochengeld
+import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
 import AustrianLawLean.AsylG.Familienverfahren
 import AustrianLawLean.AsylG.Schutzstatus
@@ -2358,6 +2366,7 @@ import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.KrankenanstaltenOoe
 import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.KrankenanstaltenTirol
+import AustrianLawLean.Fragen.KrankengeldUndSpital
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen

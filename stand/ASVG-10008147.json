@@ -380,6 +380,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
@@ -396,6 +397,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
     },
@@ -410,6 +412,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
@@ -425,6 +428,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
     },
@@ -716,6 +720,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
       ],
@@ -731,6 +736,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
       ],
@@ -760,6 +766,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
       ],
@@ -835,6 +842,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Grundsatzbestimmung, Aufnahmepflicht der Krankenanstalten (Z 1); zitiert zu Issue #128 (ErläutRV 546 BlgNR XVII. GP)."
@@ -1484,6 +1492,396 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40061065",
+      "hash": "sha256:e9ec92b858e3dafd39aef565e82e432cb505fec9f1956749b7f0d3306d1fc49c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Heilbehelfe137.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40021964",
+      "hash": "sha256:6297b19d2add8822a05a196bfec4d3bf75d314d8dcc5aba26b974fc1dae87833",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Heilbehelfe137.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR12093624",
+      "hash": "sha256:d9cfc2c727e6c3164b93a500f0070100aca4404000d2ef3cdcbbcd5ce9bf963a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40034240",
+      "hash": "sha256:255556c6d3a55989a399e40b7a7b52c884ff4b35d2c9e32cb7a16d64af8da2c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/KrankengeldLuecken138.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143a",
+      "dokumentnummer": "NOR40206241",
+      "hash": "sha256:29910fef73da9affd902def86f5d58166c27bf261dae5d794e4c8a05bb9f4b28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143b",
+      "dokumentnummer": "NOR40147038",
+      "hash": "sha256:38f91afd529c490da0a95290f1d7825ead43ed0c361475ca6add5d5084e4f8b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143c",
+      "dokumentnummer": "NOR40211070",
+      "hash": "sha256:38fe7917e6228e8afcfc3d802cf697bebfacd014890b45b26de7467a295b3fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "255b",
+      "dokumentnummer": "NOR40206242",
+      "hash": "sha256:ff2ed7d92178b50c337b04780019d7b8bfbc88494c824981e68b51a94647327e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40211071",
+      "hash": "sha256:04ffe6e3e200cc874e0433499d2d69c5627aaa9d685a427f7cab4e367e7fd1d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40061173",
+      "hash": "sha256:1bd37f9143bea5b4c88f0c94cdb8524f87d6c761d24b5bae4a4c6f41366b3c99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40252084",
+      "hash": "sha256:1003d641f64e0029e2e5c0e1beb52fb06fa4382afcdde5be0060eab7a1068bdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40061176",
+      "hash": "sha256:57c955b0b3eed498341a021e3508c57202f4099c681629524c5f13710d07b18a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "150a",
+      "dokumentnummer": "NOR12093635",
+      "hash": "sha256:1d7823f5769cf4d9b534abc093ee1cf4b224261027108ed04d1e098c9eacb537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40049396",
+      "hash": "sha256:c05780e2a87f2df352a7fe7ad019e3076355c25153d51ae62472ff0a7dadab8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40211205",
+      "hash": "sha256:ef5cee1b2289385ecfd9cb92be1a31a6c11b756d34b34cfd3a948174b8bf8c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Anstaltspflege144.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40211073",
+      "hash": "sha256:b791adc1c38b0b6247da919b7ebb89f715a70ed0796d8380217877f9be417d3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Zahn153.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "153a",
+      "dokumentnummer": "NOR40211074",
+      "hash": "sha256:72c6f0a4b8d94076d344923ac936681e93a77f213a2e713139d594e74bba49ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Zahn153.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "154a",
+      "dokumentnummer": "NOR40264346",
+      "hash": "sha256:828358e318c6d1bf80a84d21e566d75950b257d9a4304a8c2d7a7fca4a15bf0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehaKur154a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "154b",
+      "dokumentnummer": "NOR40150944",
+      "hash": "sha256:54add3ab0452025e8b5ee19b9d35429bffdf01880bae932a3db30d7b0b6bb2f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehaKur154a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40264347",
+      "hash": "sha256:9b13141addcff21f2c7faa7bd7630ed623f2c0e2b6baf03b9182a2a1d3c781ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehaKur154a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40150953",
+      "hash": "sha256:ce601a38fd0ad902a92f8f472d3d4f6f9884dcf73db842b17623991b8fa872dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehaKur154a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40178777",
+      "hash": "sha256:a641caa8bb3efad8456263d87c34fd480e1b96811f61257a755d71aa31463370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40263013",
+      "hash": "sha256:9cc9d447120df06e392201b74da2caafcec1b1701e254bec0c2c58930bc71742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40264348",
+      "hash": "sha256:fe5e59b41068382e67cc04716a5ebb0218c6e28788d4e12499ec2de5612fcb05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR12093647",
+      "hash": "sha256:b4021d94f12ca955a430a545d52c2ecd1b6da612ef4018742fe5b19726a6582b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40178778",
+      "hash": "sha256:dc0075c6c0f0095a610de4f59f4a77f9416a5d705eec47b90cc17a77d4eeb185",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR12093654",
+      "hash": "sha256:e794dd454a0c70cab76428f60a606ec33d2584162036ce38d7c6bb2884eb6db6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR40262584",
+      "hash": "sha256:7bc0099b067d1c7e9b8fd3db1890c030ef9c1b80ab5938316e94f16ff451b119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Mutterschaft157.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143d",
+      "dokumentnummer": "NOR40270810",
+      "hash": "sha256:8615a1845959589b1a0fec49a78533deea4be4a2697064a462c683d8c3d3ceec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "669",
+      "dokumentnummer": "NOR40196122",
+      "hash": "sha256:93f97ea44b92b2ea6b9ed7c4a2c55f101b802f0001d49deea4416653e158dfa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
       ]
     }
   ],
