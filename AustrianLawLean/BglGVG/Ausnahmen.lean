@@ -31,6 +31,16 @@ Die Funktionen mit `stichtag` sagen vor dem 1. Jänner 2014 `none` (§ 2 gilt se
 Frühere Fassungen sind nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor dem Inkrafttreten das Grundverkehrsgesetz
 1995 an.
 
+## Rechtsprechung
+
+* LVwG Burgenland 17. 1. 2022, E 124/10/2021.004/006, Rechtssatz 1 (ECLI:AT:LVWGBU:2022:E.124.10.2021.004.006): Eine
+  Wiese nur zu pflegen, damit sie nicht verholzt, ist keine landwirtschaftliche Nutzung, wenn weder pflanzliche
+  Erzeugnisse gewonnen werden noch die Wiese einem Betrieb als Weide dient. Ein solches Grundstück ist mit
+  `Nutzung.andere` anzugeben. Der Entscheidungstext ist nicht gelesen.
+
+Abgefragt am 28. 12. 2026: ‚GVG Bgld 2007 §1‘ und ‚§2‘: VwGH kein Treffer; LVwG zu § 2 die genannte Entscheidung; LVwG zu
+§ 1 und OGH nicht abgefragt.
+
 ## Lesarten
 
 * § 2 Abs 2 und Abs 5 verweisen aufeinander. Gelesen wird so: Gewidmetes Bauland ist immer Baugrundstück (Z 1); ein

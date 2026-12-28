@@ -33,6 +33,12 @@ Zitate (wörtlich, RIS):
 Die Funktionen mit `stichtag` (Tag des Vertragsabschlusses) sagen vor dem 7. Mai 2019 `none` (§ 39 Abs 3: für früher
 geschlossene Geschäfte gilt die frühere Fassung).
 
+## Rechtsprechung
+
+Keine zu den hier modellierten Ausnahmen gefunden. Abgefragt am 28. 12. 2026, ‚GVG NÖ 2007 §5‘: VwGH kein Treffer; LVwG
+Niederösterreich zwei Entscheidungen, eine zu § 5 Abs 1 Z 5 (LVwG-AV-868/001-2016), eine zur Grundversorgung
+(LVwG-AV-634/001-2016). OGH nicht abgefragt; zu §§ 2 bis 4 nicht gesucht.
+
 ## Lesarten
 
 * § 3 Z 1: Die Widmung ist auch bei ausgesetzter Bewirtschaftung nötig. Ein Grundstück, das nie zu einem Betrieb gehörte

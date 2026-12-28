@@ -34,6 +34,11 @@ Die Funktionen mit `stichtag` (Tag des Rechtsgeschäfts) sagen vor dem 28. Juli 
 (§ 2) `none`: Ab diesen Tagen führt das RIS die geltende Fassung. Frühere Fassungen sind nicht modelliert. Rechtstitel
 von vor dem 1. Dezember 1994 nimmt § 36 Abs 3 ganz aus.
 
+## Rechtsprechung
+
+Keine zu den hier modellierten Regeln gefunden. Abgefragt am 28. 12. 2026, ‚GVG OÖ 1994 §1‘ und ‚§2‘, nur VwGH: je ein
+Rechtssatz (Ra 2021/11/0032 zu Auflagen; 97/16/0035 zu § 2 Abs 2 in einer alten Fassung). LVwG und OGH nicht abgefragt.
+
 ## Lesarten
 
 * § 2 Abs 7: Die Beziehung wird von der Person aus gesehen, deren Angehöriger gesucht ist (beim § 4 Abs 1 lit d von der
