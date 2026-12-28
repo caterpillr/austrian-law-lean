@@ -1,0 +1,294 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Wiener Kindergartengesetz: Bewilligung, Änderung, Auflagen und Meldepflichten (§§ 5 bis 8, 10, 16 WKGG)
+
+Fassung: RIS, Fassung vom 14. Dezember 2026, CC BY 4.0. Wiener Kindergartengesetz – WKGG, LGBl. für Wien Nr. 17/2003, zuletzt
+geändert durch LGBl. für Wien Nr. 26/2025 (Gesetzesnummer `20000263`).
+FASSUNGSZEILE
+
+Zitate:
+* **§ 5 Abs 1 Satz 1 WKGG:** „Kindergärten dürfen nur mit Bewilligung der Behörde betrieben werden.“
+* **§ 5 Abs 4 WKGG:** „Wird ein Kindergarten ohne Bewilligung betrieben, so hat die Behörde mit Bescheid die Schließung
+  des Kindergartens zu verfügen.“
+* **§ 16 Abs 2 WKGG (Anfang und Ende):** „Bewilligungen für Kindergärten, die auf Grund des § 5 des Gesetzes betreffend
+  die Regelung des Kindertagesheimwesens“
+* **§ 6 Satz 1 WKGG:** „Jede Änderung des Kindergartens, die eine Abweichung von dem der seinerzeitigen Bewilligung
+  zugrunde gelegten Zustand bewirkt, bedarf einer Bewilligung im Sinne des § 5.“
+* **§ 7 Satz 2 WKGG:** „Die Behörde hat solche Auflagen nicht vorzuschreiben, wenn sie unverhältnismäßig sind, vor allem
+  wenn der mit der Erfüllung der Auflagen verbundene Aufwand außer Verhältnis zu dem mit den Auflagen angestrebten
+  Erfolg steht.“
+* **§ 8 Abs 1 WKGG:** „Jede die Dauer von zwei Monaten überschreitende oder dauernde Schließung des Kindergartens, jede
+  Änderung der Bezeichnung des Kindergartens, jedes die Trägerin oder den Träger des Kindergartens betreffende
+  Insolvenzeröffnungsverfahren und jede Änderung der Trägerin oder des Trägers des Kindergartens oder der Leiterin oder
+  des Leiters des Kindergartens sind der Behörde von der Trägerin oder vom Träger des Kindergartens unverzüglich
+  anzuzeigen. Die Anzeige der Änderung der Trägerin oder des Trägers des Kindergartens hat Unterlagen gemäß § 10 Z 2, 6,
+  7 und 9 zu enthalten.“
+* **§ 8 Abs 2 WKGG:** „Wird eine Änderung der Trägerin oder des Trägers angezeigt, obwohl die Voraussetzungen nicht
+  gegeben sind, so hat die Behörde dies mit Bescheid festzustellen und die Änderung der Trägerin oder des Trägers zu
+  untersagen.“
+* **§ 8 Abs 3 WKGG:** „Die Trägerin oder der Träger des Kindergartens, deren Organe, die Leiterin oder der Leiter sowie
+  die Betreuungspersonen haben der Behörde den Verdacht, dass betreute Kinder misshandelt, gequält oder vernachlässigt
+  worden sind, sexuelle Übergriffe stattgefunden haben oder ihr Wohl in anderer Weise gefährdet ist, unverzüglich zu
+  melden.“
+* **§ 10 Z 2 WKGG:** „Unterlagen über die Eigentums- oder sonstigen Rechtsverhältnisse an den in Betracht kommenden
+  Liegenschaften; bei Bestandverträgen ist dem Antrag eine Abschrift des Bestandvertrages anzuschließen, aus dem ein
+  längerfristiges Nutzungsrecht hervorgeht,“
+* **§ 10 Z 9 WKGG (Anfang):** „Einen Businessplan über mindestens die ersten 3 Betriebsjahre, der folgende Abschnitte
+  enthält:“
+* **§ 16 Abs 7 WKGG:** „Die Trägerin oder der Träger des Kindergartens hat das Kinderschutzkonzept gemäß § 1a Abs. 2 für
+  jene Standorte, die bereits über eine Bewilligung gemäß § 5 verfügen, bis spätestens 31. Dezember 2023 zu erstellen
+  und umzusetzen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+GELTUNG
+
+## Rechtsprechung
+
+RECHTSPRECHUNG
+
+## Befunde
+
+* **Ohne Bewilligung wird geschlossen (`schliessung_ohne_bewilligung`):** Die Behörde hat die Schließung zu verfügen, ohne
+  Ermessen und ohne Frist zur Nachholung.
+* **Drei Jahre Businessplan (`businessplan_drei_jahre`):** Zwei Jahre genügen nicht, drei genügen.
+* **Schließung: erst über zwei Monate (`schliessung_zwei_monate_grenze`):** Genau zwei Monate sind noch nicht anzuzeigen, ein
+  Tag mehr schon.
+
+## Nicht modelliert
+
+Die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, der Umfang der Bewilligung einer Änderung nach § 6 Satz 2, die
+Inhalte der Unterlagen nach § 10 im Einzelnen, die Sonderauskünfte (§ 10a), die Verordnung nach § 9 (`WrKGG.Verordnung`), die
+Verfolgung der Übertretungen (VStG) und das Verbesserungsverfahren bei fehlenden Angaben (§ 13 Abs 3 AVG).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 5 bis 8, 10, 16 Abs 2 und 7 WKGG | `schliessung_ohne_bewilligung`, `antrag_vollstaendig_gdw`, `schliessung_zwei_monate_grenze`, `traegerwechsel_unterlagen`
+
+namespace AustrianLawLean.WrKGG.Bewilligung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Bewilligung (§§ 5 und 6) -/
+
+/-- Folge des Betriebs eines Kindergartens nach § 5 Abs 1 Satz 1 und Abs 4. -/
+inductive Betriebslage where
+  /-- Die Bewilligung liegt vor. -/
+  | zulaessig
+  /-- § 5 Abs 4: Die Behörde hat mit Bescheid die Schließung zu verfügen. -/
+  | schliessung
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 Satz 1 und Abs 4: „Kindergärten dürfen nur mit Bewilligung der Behörde betrieben werden.“ Bewilligungen nach dem
+    früheren Kindertagesheimrecht gelten als Bewilligungen nach § 5 (§ 16 Abs 2).
+    @key 20000263/p5/abs1/satz1
+    @key 20000263/p5/abs4
+    @key 20000263/p16/abs2 -/
+def betriebslage (bewilligt altbewilligung : Bool) : Betriebslage :=
+  if bewilligt || altbewilligung then .zulaessig else .schliessung
+
+/-- **Satz:** Betrieb ohne eine der beiden Bewilligungen führt zur Schließung, mit einer von ihnen nicht. -/
+theorem schliessung_ohne_bewilligung (b a : Bool) : betriebslage b a = .schliessung ↔ b = false ∧ a = false := by
+  cases b <;> cases a <;> decide
+
+/-- § 6 Satz 1: Eine Änderung bedarf einer Bewilligung, wenn sie eine Abweichung von dem der seinerzeitigen Bewilligung
+    zugrunde gelegten Zustand bewirkt. Die Abweichung ist eine Tatsache.
+    @key 20000263/p6/t1/satz1 -/
+def aenderungBewilligungspflichtig (abweichungVomBewilligtenZustand : Bool) : Bool := abweichungVomBewilligtenZustand
+
+/-! ## Zusätzliche Auflagen (§ 7) -/
+
+/-- Folge nach § 7. -/
+inductive Auflagenfolge where
+  | vorschreiben
+  | nichtVorschreiben
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 7: Sind die Kinder trotz Einhaltung der Auflagen nicht hinreichend geschützt (`ungeschuetzt`), hat die Behörde die
+    erforderlichen Auflagen vorzuschreiben, nicht aber unverhältnismäßige (`unverhaeltnismaessig`). Beides sind Wertungen; steht
+    eine Voraussetzung fest, dass sie fehlt, ist die andere gleichgültig.
+    @key 20000263/p7 -/
+def zusatzauflagen (ungeschuetzt unverhaeltnismaessig : Wertung) : Auflagenfolge :=
+  match ungeschuetzt, unverhaeltnismaessig with
+  | .nein, _ => .nichtVorschreiben
+  | _, .ja => .nichtVorschreiben
+  | .ja, .nein => .vorschreiben
+  | _, _ => .offen
+
+/-- **Satz:** Vorzuschreiben ist genau dann, wenn feststeht, dass die Kinder nicht hinreichend geschützt sind, und feststeht,
+    dass die Auflage nicht unverhältnismäßig ist. -/
+theorem zusatzauflagen_vorschreiben_gdw (u v : Wertung) :
+    zusatzauflagen u v = .vorschreiben ↔ u = .ja ∧ v = .nein := by
+  cases u <;> cases v <;> decide
+
+example : zusatzauflagen .ja .nein = .vorschreiben ∧ zusatzauflagen .ja .ja = .nichtVorschreiben ∧
+    zusatzauflagen .nein .offen = .nichtVorschreiben ∧ zusatzauflagen .offen .nein = .offen := by decide
+
+/-! ## Antrag (§ 10) -/
+
+/-- § 10 Z 1 bis 10: die Bestandteile des Antrags. -/
+inductive Antragsteil where
+  | lageUndAusmass
+  | rechtsverhaeltnisse
+  | bezeichnungUndGruppen
+  | raeume
+  | freiflaechen
+  | eignungPersonal
+  | konzept
+  | befunde
+  | businessplan
+  | kinderschutzkonzept
+  deriving DecidableEq, Repr
+
+/-- § 10 Z 1 bis 10 als Liste in der Reihenfolge des Gesetzes. -/
+def alleAntragsteile : List Antragsteil :=
+  [.lageUndAusmass, .rechtsverhaeltnisse, .bezeichnungUndGruppen, .raeume, .freiflaechen, .eignungPersonal, .konzept,
+   .befunde, .businessplan, .kinderschutzkonzept]
+
+/-- § 10 Z 9: „Einen Businessplan über mindestens die ersten 3 Betriebsjahre“. -/
+def businessplanJahreReichen (betriebsjahre : Nat) : Bool := decide (3 ≤ betriebsjahre)
+
+/-- **Satz:** Zwei Jahre genügen nicht, drei genügen. -/
+theorem businessplan_drei_jahre : businessplanJahreReichen 2 = false ∧ businessplanJahreReichen 3 = true := by decide
+
+/-- § 10: Angaben eines Antrags. `beigelegt` sagt je Ziffer, ob sie vorliegt; `bestandvertrag` und `abschriftMitLangemRecht`
+    betreffen Z 2 Halbsatz 2. -/
+structure Antrag where
+  beigelegt : Antragsteil → Bool
+  businessplanJahre : Nat
+  bestandvertrag : Bool
+  /-- Abschrift des Bestandvertrages liegt bei und zeigt ein längerfristiges Nutzungsrecht. -/
+  abschriftMitLangemRecht : Bool
+
+/-- § 10 Z 2 und Z 9: Ein Teil ist erfüllt, wenn er beiliegt; bei Z 2 braucht ein Bestandvertrag die Abschrift, bei Z 9 muss
+    der Plan drei Jahre umfassen.
+    @key 20000263/p10 -/
+def teilErfuellt (a : Antrag) (t : Antragsteil) : Bool :=
+  a.beigelegt t &&
+    match t with
+    | .rechtsverhaeltnisse => !a.bestandvertrag || a.abschriftMitLangemRecht
+    | .businessplan => businessplanJahreReichen a.businessplanJahre
+    | _ => true
+
+/-- § 10: Die Ziffern, die fehlen oder nicht genügen. -/
+def fehlend (a : Antrag) : List Antragsteil := alleAntragsteile.filter (fun t => !teilErfuellt a t)
+
+/-- § 10 Einleitungssatz: Der Antrag enthält alle Bestandteile. -/
+def antragVollstaendig (a : Antrag) : Bool := (fehlend a).isEmpty
+
+/-- **Satz:** Der Antrag ist genau dann vollständig, wenn jede der zehn Ziffern erfüllt ist. -/
+theorem antrag_vollstaendig_gdw (a : Antrag) : antragVollstaendig a = true ↔ ∀ t, teilErfuellt a t = true := by
+  unfold antragVollstaendig fehlend
+  rw [List.isEmpty_iff, List.filter_eq_nil_iff]
+  constructor
+  · intro h t
+    have := h t (by cases t <;> simp [alleAntragsteile])
+    simpa using this
+  · intro h t _
+    simp [h t]
+
+/-- Beispiel: ein vollständiger Antrag mit Mietvertrag. -/
+def musterAntrag : Antrag :=
+  { beigelegt := fun _ => true, businessplanJahre := 3, bestandvertrag := true, abschriftMitLangemRecht := true }
+
+example : antragVollstaendig musterAntrag = true := by decide
+
+/-- Ohne Abschrift des Bestandvertrages fehlt Z 2, mit einem Businessplan über zwei Jahre Z 9. -/
+example : fehlend { musterAntrag with abschriftMitLangemRecht := false, businessplanJahre := 2 } =
+    [.rechtsverhaeltnisse, .businessplan] := by decide
+
+/-! ## Anzeige- und Meldepflichten (§ 8) -/
+
+/-- § 8 Abs 1 und 3: Ereignisse, an die eine Anzeige oder Meldung anknüpft. -/
+inductive Ereignis where
+  /-- Schließung; `ende = none` heißt dauernd. -/
+  | schliessung (beginn : Datum) (ende : Option Datum)
+  | bezeichnungGeaendert
+  | insolvenzEroeffnungsverfahren
+  | traegerGeaendert
+  | leitungGeaendert
+  /-- § 8 Abs 3: Verdacht, dass betreute Kinder misshandelt, gequält oder vernachlässigt wurden, sexuelle Übergriffe
+      stattgefunden haben oder ihr Wohl in anderer Weise gefährdet ist. -/
+  | verdachtKindeswohl
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 1: „Jede die Dauer von zwei Monaten überschreitende oder dauernde Schließung“. Eine befristete Schließung
+    überschreitet zwei Monate, wenn ihr Ende nach dem Tag liegt, der zwei Monate nach dem Beginn kommt (**Lesart** der
+    Monatszählung, `Datum.plusMonate`).
+    @key 20000263/p8/abs1/satz1
+    @key 20000263/p8/abs3 -/
+def anzeigepflichtig : Ereignis → Bool
+  | .schliessung _ none => true
+  | .schliessung b (some e) => Datum.lt (Datum.plusMonate b 2) e
+  | _ => true
+
+/-- **Satz (Grenze der zwei Monate):** Von 1. März bis 1. Mai sind es zwei Monate (keine Anzeige), bis 2. Mai mehr. -/
+theorem schliessung_zwei_monate_grenze :
+    anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩)) = false ∧
+    anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 2⟩)) = true ∧
+    anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ none) = true := by decide
+
+/-- § 8 Abs 1 und 3: wer anzeigen oder melden muss. -/
+inductive Person where
+  | traeger
+  | organ
+  | leitung
+  | betreuungsperson
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 1 („von der Trägerin oder vom Träger“) und Abs 3 (Träger, Organe, Leitung und Betreuungspersonen). -/
+def meldepflichtig (p : Person) (e : Ereignis) : Bool :=
+  match e with
+  | .verdachtKindeswohl => true
+  | _ => p == .traeger
+
+/-- **Satz:** Den Verdacht muss jede der vier Personen melden, eine Schließung oder Änderung nur der Träger. -/
+theorem meldepflichtig_gdw (p : Person) (e : Ereignis) :
+    meldepflichtig p e = true ↔ e = .verdachtKindeswohl ∨ p = .traeger := by
+  cases e <;> cases p <;> simp [meldepflichtig]
+
+/-- § 8 Abs 1 Satz 2: „Die Anzeige der Änderung der Trägerin oder des Trägers des Kindergartens hat Unterlagen gemäß § 10 Z 2,
+    6, 7 und 9 zu enthalten.“
+    @key 20000263/p8/abs1/satz2 -/
+def traegerwechselUnterlagen : List Antragsteil := [.rechtsverhaeltnisse, .eignungPersonal, .konzept, .businessplan]
+
+/-- **Satz:** Die vier Unterlagen sind die Ziffern 2, 6, 7 und 9 der Liste des § 10. -/
+theorem traegerwechsel_unterlagen :
+    traegerwechselUnterlagen = [1, 5, 6, 8].filterMap (fun i => alleAntragsteile[i]?) := by decide
+
+/-- Folge nach § 8 Abs 2. -/
+inductive Wechselfolge where
+  | keineUntersagung
+  | untersagen
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 2: Wird der Trägerwechsel angezeigt, obwohl die Voraussetzungen nicht gegeben sind, hat die Behörde dies
+    festzustellen und den Wechsel zu untersagen.
+    @key 20000263/p8/abs2 -/
+def traegerwechsel : Wertung → Wechselfolge
+  | .ja => .keineUntersagung
+  | .nein => .untersagen
+  | .offen => .offen
+
+example : traegerwechsel .nein = .untersagen ∧ traegerwechsel .ja = .keineUntersagung := by decide
+
+/-! ## Übergang: Kinderschutzkonzept und Managementausbildung (§ 16 Abs 5 und 7) -/
+
+/-- § 16 Abs 7: Für am Stichtag bereits bewilligte Standorte war das Kinderschutzkonzept „bis spätestens 31. Dezember 2023“ zu
+    erstellen und umzusetzen.
+    @key 20000263/p16/abs7 -/
+def kinderschutzkonzeptFristgerecht (umgesetzt : Datum) : Bool := Datum.le umgesetzt ⟨2023, 12, 31⟩
+
+/-- **Satz:** Der 31. Dezember 2023 ist noch fristgerecht, der 1. Jänner 2024 nicht. -/
+theorem kinderschutz_grenze :
+    kinderschutzkonzeptFristgerecht ⟨2023, 12, 31⟩ = true ∧ kinderschutzkonzeptFristgerecht ⟨2024, 1, 1⟩ = false := by decide
+
+end AustrianLawLean.WrKGG.Bewilligung
