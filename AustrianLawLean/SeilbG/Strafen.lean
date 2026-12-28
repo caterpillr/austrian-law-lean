@@ -20,6 +20,11 @@ Zitate (Wortlaut RIS):
 * **§ 114 in der Fassung bis 30. November 2018 (`NOR40046242`):** „mit einer Geldstrafe bis zu 10 000 €, zu bestrafen.“
 * **§ 122 Abs 1:** „Die Strafbestimmungen gemäß Abschnitt 20 dieses Bundesgesetzes sind ab 3. Mai 2004 anzuwenden.“
 
+## Geltungsbeginn
+
+Gelesen: § 122 (Inkrafttreten). Modelliert sind die Strafsätze ab dem 3. Mai 2004 (§ 122 Abs 1) in den Fassungen bis
+30. November 2018 und seit dem 1. Dezember 2018 (BGBl. I Nr. 79/2018); `stichtag` ist der Tag der Tat.
+
 ## Rechtsprechung
 
 VwGH, Normsuche ‚SeilbG 2003 §‘ 113 und 114 (28. Dezember 2026): keine Treffer. Zu den §§ 115 und 116 nicht gesucht.
@@ -107,10 +112,10 @@ def rahmenAlt : Uebertretung → Rahmen
 /-- §§ 113 bis 116 nach dem Tattag (§ 1 Abs 2 VStG: Es gilt das Recht zur Zeit der Tat). Die Pflicht zur Generalrevision
 (§ 49a) gilt erst seit dem 1. November 2024 (§ 122 Abs 4 Z 2); für frühere Tattage meint `ueberpruefungsPflicht` die §§ 49
 und 51. Die Fassung des § 113 Abs 2 bis 13. November 2007 (`NOR40046241`) nannte Verordnungen nicht. -/
-def strafrahmen (u : Uebertretung) (tattag : Datum) : Rahmen :=
-  if Datum.lt tattag ⟨2004, 5, 3⟩ then .nichtModelliert
-  else if u = .verordnungsVerstoss && Datum.lt tattag ⟨2007, 11, 14⟩ then .keinTatbestand
-  else if Datum.lt tattag ⟨2018, 12, 1⟩ then rahmenAlt u
+def strafrahmen (u : Uebertretung) (stichtag : Datum) : Rahmen :=
+  if Datum.lt stichtag ⟨2004, 5, 3⟩ then .nichtModelliert
+  else if u = .verordnungsVerstoss && Datum.lt stichtag ⟨2007, 11, 14⟩ then .keinTatbestand
+  else if Datum.lt stichtag ⟨2018, 12, 1⟩ then rahmenAlt u
   else .bisCent (hoechststrafeCent u)
 
 /-- Keine Übertretung des geltenden Gesetzes geht über 50 000 Euro hinaus. -/
