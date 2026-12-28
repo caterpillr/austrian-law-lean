@@ -1131,6 +1131,10 @@ im Modell, keine Rechtsauskunft.
 - **Neues Ambulatorium: Ob Wahlärzte als Konkurrenz zählen, ist seit 2024 unklar.** Eine Stelle nennt nur Anbieter mit Kassenvertrag, eine andere alle mit erstattungsfähigen Leistungen (§ 3a Abs 2 und 3 KAKuG).
 - **Krebs mit 14 bis 17: Referenzzentren für Kinder und für Erwachsene sind möglich.** Bei Herzchirurgie oder schweren Verletzungen liegt die Grenze dagegen bei 14 (§ 2c KAKuG).
 - **Unterlagen zur Organspende: mindestens 30 Jahre.** Wann die Zeit beginnt, sagt das Gesetz nicht (§§ 3e und 3f KAKuG).
+- **Notfallstation: höchstens 36 Stunden.** Danach folgt eine andere Station oder die Entlassung. Was gilt, wenn es länger dauert, sagt das Gesetz nicht (§ 6 Abs 7 KAKuG).
+- **Fehler im Privatspital: Auch die Versicherung lässt sich direkt klagen.** Private Häuser müssen mit mindestens zwei Millionen Euro je Schadensfall versichert sein (§ 5c KAKuG).
+- **Schwangerschaftsabbruch: Eine Anstaltsordnung darf einen straflosen Abbruch nicht verbieten.** Sie darf auch niemanden benachteiligen, der daran nicht mitwirken will (§ 6 Abs 3 KAKuG).
+- **Spital verkaufen, verpachten oder umbenennen: nur mit Bewilligung des Landes.** Das gilt auch für Ambulatorien (§ 5 KAKuG).
 - **Schischulen in Tirol: Nicht jede Pflicht trägt eine Strafe.** Das Tiroler Schischulgesetz bestraft weder eine fehlende Betriebsordnung noch die unterlassene Meldung eines Unfalls durch den Inhaber. Zu anderen Gesetzen sagt das nichts.
 - **Bestattung in der Steiermark und in Kärnten.** Aschen mehrerer Verstorbener dürfen Sie in beiden Ländern nicht vermischen, in Kärnten nennen die Strafbestimmungen den Verstoß aber nicht. In der Steiermark droht fürs Begraben außerhalb eines Friedhofs vielleicht keine Strafe, weil das Gesetz auf die falsche Regel verweist.
 - **Studentenheim: Entgelt, Heimstatut und Schlichtung.** Mitten im Studienjahr darf das Heim nur wegen höherer Tarife, Steuern oder Gebühren mehr verlangen, und auch das nur, wenn es vereinbart ist. Gibt es eine Heimvertretung, können Sie den Schlichter erst rufen, wenn auch mit ihr keine Einigung gelingt.
