@@ -285,11 +285,19 @@ theorem arbeit_sicherheitsvertrauensperson :
 
 /-- Krebserzeugende Stoffe vor dem Beginn, Keime der Gruppen 2 bis 4 mindestens 30 Tage vorher dem Arbeitsinspektorat (ASchG § 42 Abs 5 und 6). -/
 theorem arbeit_gefaehrliche_stoffe :
-    ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
+    ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
 
 /-- Arbeiten mit Asbeststaub vor jedem Beginn dem Arbeitsinspektorat melden, mit Ausnahmen für geringe Belastung (Grenzwerteverordnung § 22). -/
 theorem arbeit_asbest :
     ASchG.ArbeitsstoffeErsetzen.asbestMelden .nein .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.asbestMelden .ja .ja .ja = .nein := by decide
+
+/-- Zwischenfälle, durch die Beschäftigte Keimen der Gruppen 3 oder 4 deutlich stärker ausgesetzt waren (Verordnung biologische Arbeitsstoffe § 11 Abs 4). -/
+theorem arbeit_keime_zwischenfall :
+    ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .drei .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .vier .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .zwei .ja = .nein := by decide
+
+/-- Neue Meldung nach wesentlichen Änderungen bei Keimen (ASchG § 42 Abs 6) und bei deutlich mehr Asbeststaub (Grenzwerteverordnung § 22 Abs 2). -/
+theorem arbeit_stoffe_neu_melden :
+    ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .nein = .nein ∧ ASchG.ArbeitsstoffeErsetzen.asbestNeuMelden .ja .ja = .ja := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

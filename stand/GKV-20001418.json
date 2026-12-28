@@ -82,6 +82,19 @@
       "dateien": [
         "AustrianLawLean/ASchG/Grenzwerte.lean"
       ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40079295",
+      "hash": "sha256:833a69f7bd28183a51ce3c182298d51097dd1b57d4669bdcddaca73f3344a172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
     }
   ]
 }

@@ -11,9 +11,9 @@ Ab 1. Juni 2027 gilt die Fassung `NOR40170211`. Beide sind verglichen: Es fallen
 * **Vier Gruppen:** explosionsgefährlich, brandgefährlich, gesundheitsgefährdend und biologisch.
 * **Einstufung:** Maßgeblich sind die Gefahrenklassen der CLP-Verordnung der EU, auch wenn der Stoff selbst nicht danach eingestuft ist.
 * **Alte Einstufung:** Bis 31. Mai 2027 genügt es auch, wenn der Stoff nach dem alten Chemikalienrecht gefährlich ist.
-* **Biologische Stoffe:** Bakterien, Viren und Ähnliches in vier Risikogruppen. Nur Gruppe 1 kann harmlos sein, und nur wenn das bei der Gefahrenermittlung festgestellt wurde.
+* **Biologische Stoffe:** Bakterien, Viren und Ähnliches in vier Risikogruppen. Nur Gruppe 1 kann harmlos sein, und nur wenn die Gefahrenermittlung ergibt, dass kein Risiko für die Gesundheit erkennbar ist. Ein Schimmel, der Allergien auslöst, bleibt gefährlich, auch wenn er zur Gruppe 1 gehört.
 * **Menge egal:** Ein gefährlicher Stoff bleibt gefährlich, auch wenn nur wenig davon verwendet wird.
-* **Seit wann:** § 40 gilt in dieser Fassung seit 1. Juni 2015.
+* **Seit wann:** § 40 gilt in dieser Fassung seit 1. Juni 2015. Für frühere Tage sagt das Modell `nichtGeprueft`.
 
 ## Rechtsprechung
 
@@ -33,7 +33,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 40 ASchG: gefährliche Arbeitsstoffe nach Gefahrenklassen, Risikogruppen, alte Einstufung nur bis 31. Mai 2027 | `gefahrenklasse_macht_gefaehrlich`, `alte_einstufung_bis_mai_2027`, `biologisch_nur_gruppe_eins_harmlos`
+-- Modultabelle: § 40 ASchG: gefährliche Arbeitsstoffe nach Gefahrenklassen, Risikogruppen, alte Einstufung nur bis 31. Mai 2027 | `gefahrenklasse_macht_gefaehrlich`, `alte_einstufung_bis_mai_2027`, `biologisch_nur_ohne_risiko_harmlos`
 
 namespace AustrianLawLean.ASchG.Arbeitsstoffe
 
@@ -56,7 +56,7 @@ inductive Klasse where
   | explosiv
   /-- Klasse 2.2 -/
   | entzuendbaresGas
-  /-- Klasse 2.3. `stoffdatenErgebenEs`: Bei Kategorie 2 ergeben anerkannte Stoffdaten, dass die alte Bestimmung passt. -/
+  /-- Klasse 2.3, Kategorie 1 bis 3. Kategorie 3 ist nicht entzündbar. `stoffdatenErgebenEs`: Bei Kategorie 2 ergeben anerkannte Stoffdaten, dass die alte Bestimmung passt. -/
   | aerosol (kat : Nat) (stoffdatenErgebenEs : Bool)
   /-- Klasse 2.4 -/
   | oxidierendesGas
@@ -113,17 +113,19 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 2, 3, 4 und 7: In welche Gruppe fällt die Gefahrenklasse?
+    `none`: Diese Klasse macht den Stoff nicht gefährlich. Das betrifft Aerosole der Kategorie 3, weil sie nicht entzündbar sind.
     * @key 10008910/p40/abs2
     * @key 10008910/p40/abs3
     * @key 10008910/p40/abs4
     * @key 10008910/p40/abs7 -/
-def gruppe : Klasse → Gruppe
-  | .explosiv => .explosionsgefaehrlich
-  | .selbstzersetzlich t | .peroxid t => if t = .A ∨ t = .B then .explosionsgefaehrlich else .brandgefaehrlich
-  | .oxidierendesGas | .oxidierendFluessigOderFest | .entzuendbaresGas | .aerosol _ _ | .entzuendbareFluessigkeit _
-  | .entzuendbarerFeststoff | .pyrophor | .selbsterhitzend | .mitWasserEntzuendbar _ => .brandgefaehrlich
-  | .gasUnterDruck | .metallkorrosiv => .sonstGefaehrlich
-  | _ => .gesundheitsgefaehrdend
+def gruppe : Klasse → Option Gruppe
+  | .explosiv => some .explosionsgefaehrlich
+  | .selbstzersetzlich t | .peroxid t => if t = .A ∨ t = .B then some .explosionsgefaehrlich else some .brandgefaehrlich
+  | .aerosol kat _ => if kat = 1 ∨ kat = 2 then some .brandgefaehrlich else none
+  | .oxidierendesGas | .oxidierendFluessigOderFest | .entzuendbaresGas | .entzuendbareFluessigkeit _
+  | .entzuendbarerFeststoff | .pyrophor | .selbsterhitzend | .mitWasserEntzuendbar _ => some .brandgefaehrlich
+  | .gasUnterDruck | .metallkorrosiv => some .sonstGefaehrlich
+  | _ => some .gesundheitsgefaehrdend
 
 /-- Risikogruppen biologischer Arbeitsstoffe (§ 40 Abs 5), von harmlos bis sehr gefährlich.
     * @key 10008910/p40/abs5/satz2
@@ -153,25 +155,36 @@ inductive Stoff where
   | radioaktiv
   /-- Staub, der nicht giftig ist, aber die Atmung beeinträchtigen kann. -/
   | biologischInert
-  /-- Mikroorganismus, Zellkultur oder Ähnliches. `ermittelt`: Ergebnis der Gefahrenermittlung, `none`: noch keines. -/
-  | biologisch (ermittelt : Option Risikogruppe)
+  /-- Mikroorganismus, Zellkultur oder Ähnliches. `ermittelt`: Ergebnis der Gefahrenermittlung, `none`: noch keines. `keinRisikoErkennbar`: Sie hat auch ergeben, dass kein Risiko für die Gesundheit der Beschäftigten erkennbar ist, etwa durch Allergien. Das zählt nur bei Gruppe 1. -/
+  | biologisch (ermittelt : Option Risikogruppe) (keinRisikoErkennbar : Bool)
   /-- Nichts davon trifft zu. -/
   | keineGefahr
   deriving DecidableEq, Repr
 
-/-- § 40: Welche gefährliche Gruppe hat der Stoff an diesem Tag? `none`: nicht gefährlich im Sinn des Gesetzes. Für Tage vor 1. Juni 2015 gilt das Modell nicht.
+/-- Ergebnis nach § 40. -/
+inductive Einstufung where
+  | gefaehrlich (g : Gruppe)
+  /-- Nicht gefährlich im Sinn des Gesetzes. -/
+  | nichtGefaehrlich
+  /-- Der Tag liegt vor dem 1. Juni 2015. Die damalige Fassung ist nicht modelliert. -/
+  | nichtGeprueft
+  deriving DecidableEq, Repr
+
+/-- § 40: Ist der Stoff an diesem Tag gefährlich, und in welcher Gruppe?
     * @key 10008910/p40/abs1/satz1
     * @key 10008910/p40/abs2a
     * @key 10008910/p40/abs3a
     * @key 10008910/p40/abs4a
     * @key 10008910/p40/abs4b -/
-def gefahr (tag : Datum) : Stoff → Option Gruppe
-  | .clp k => some (gruppe k)
-  | .nurAltesRecht g => if tag.le ⟨2027, 5, 31⟩ && g ∈ [Gruppe.explosionsgefaehrlich, .brandgefaehrlich, .gesundheitsgefaehrdend] then some g else none
-  | .fibrogen | .radioaktiv | .biologischInert => some .gesundheitsgefaehrdend
-  | .biologisch (some .eins) => none
-  | .biologisch _ => some .biologisch
-  | .keineGefahr => none
+def gefahr (tag : Datum) (s : Stoff) : Einstufung :=
+  if !(⟨2015, 6, 1⟩ : Datum).le tag then .nichtGeprueft else match s with
+  | .clp k => match gruppe k with
+    | some g => .gefaehrlich g
+    | none => .nichtGefaehrlich
+  | .nurAltesRecht g => if tag.le ⟨2027, 5, 31⟩ && g ∈ [Gruppe.explosionsgefaehrlich, .brandgefaehrlich, .gesundheitsgefaehrdend] then .gefaehrlich g else .nichtGefaehrlich
+  | .fibrogen | .radioaktiv | .biologischInert => .gefaehrlich .gesundheitsgefaehrdend
+  | .biologisch ermittelt keinRisikoErkennbar => if ermittelt = some .eins ∧ keinRisikoErkennbar then .nichtGefaehrlich else .gefaehrlich .biologisch
+  | .keineGefahr => .nichtGefaehrlich
 
 /-- Begriffe in älteren Verordnungen (§ 40 Abs 8). -/
 inductive AlterBegriff where
@@ -220,40 +233,46 @@ def alteBestimmungGilt : AlterBegriff → Klasse → Bool
   | _, _ => false
 
 /-- **Gefahrenklasse genügt:** Sprengstoff ist explosionsgefährlich, Benzin brandgefährlich, Säure auf der Haut gesundheitsgefährdend. Auch Druckgas zählt. -/
-theorem gefahrenklasse_macht_gefaehrlich (tag : Datum) :
-    gefahr tag (.clp .explosiv) = some .explosionsgefaehrlich ∧ gefahr tag (.clp (.entzuendbareFluessigkeit 2)) = some .brandgefaehrlich ∧
-    gefahr tag (.clp (.haut 1)) = some .gesundheitsgefaehrdend ∧ gefahr tag (.clp .gasUnterDruck) = some .sonstGefaehrlich ∧ gefahr tag .keineGefahr = none := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+theorem gefahrenklasse_macht_gefaehrlich :
+    gefahr ⟨2026, 12, 28⟩ (.clp .explosiv) = .gefaehrlich .explosionsgefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.clp (.entzuendbareFluessigkeit 2)) = .gefaehrlich .brandgefaehrlich ∧
+    gefahr ⟨2026, 12, 28⟩ (.clp (.haut 1)) = .gefaehrlich .gesundheitsgefaehrdend ∧ gefahr ⟨2026, 12, 28⟩ (.clp .gasUnterDruck) = .gefaehrlich .sonstGefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ .keineGefahr = .nichtGefaehrlich := by decide
+
+/-- **Vor dem 1. Juni 2015:** Für diese Zeit gibt das Modell keine Antwort. -/
+theorem vor_juni_2015_nicht_geprueft :
+    gefahr ⟨2015, 5, 31⟩ (.clp .explosiv) = .nichtGeprueft ∧ gefahr ⟨2015, 5, 31⟩ .keineGefahr = .nichtGeprueft ∧ gefahr ⟨2015, 6, 1⟩ (.clp .explosiv) = .gefaehrlich .explosionsgefaehrlich := by decide
+
+/-- **Spraydose mit nicht entzündbarem Inhalt:** Kategorie 3 ist nicht brandgefährlich, die Kategorien 1 und 2 schon. Andere Gefahren des Inhalts sind eigens zu prüfen. -/
+theorem nicht_entzuendbares_aerosol :
+    gefahr ⟨2026, 12, 28⟩ (.clp (.aerosol 3 false)) = .nichtGefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.clp (.aerosol 1 false)) = .gefaehrlich .brandgefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.clp (.aerosol 2 false)) = .gefaehrlich .brandgefaehrlich := by decide
 
 /-- **Typ A und B:** Selbstzersetzliche Stoffe und Peroxide dieser Typen gelten als explosionsgefährlich, die übrigen als brandgefährlich. -/
 theorem peroxide_nach_typ :
-    gruppe (.peroxid .A) = .explosionsgefaehrlich ∧ gruppe (.peroxid .B) = .explosionsgefaehrlich ∧ gruppe (.peroxid .C) = .brandgefaehrlich ∧
-    gruppe (.selbstzersetzlich .B) = .explosionsgefaehrlich ∧ gruppe (.selbstzersetzlich .G) = .brandgefaehrlich := by decide
+    gruppe (.peroxid .A) = some .explosionsgefaehrlich ∧ gruppe (.peroxid .B) = some .explosionsgefaehrlich ∧ gruppe (.peroxid .C) = some .brandgefaehrlich ∧
+    gruppe (.selbstzersetzlich .B) = some .explosionsgefaehrlich ∧ gruppe (.selbstzersetzlich .G) = some .brandgefaehrlich := by decide
 
 /-- **Brandgefährlich:** entzündbare und oxidierende Stoffe aller Art. Metallkorrosive Stoffe sind auf andere Weise gefährlich. -/
 theorem brandgefaehrliche_klassen :
-    [Klasse.oxidierendesGas, .oxidierendFluessigOderFest, .entzuendbaresGas, .aerosol 1 false, .entzuendbarerFeststoff, .pyrophor, .selbsterhitzend, .mitWasserEntzuendbar 1].all (fun k => gruppe k == .brandgefaehrlich) = true ∧
-    gruppe .metallkorrosiv = .sonstGefaehrlich := by decide
+    [Klasse.oxidierendesGas, .oxidierendFluessigOderFest, .entzuendbaresGas, .aerosol 1 false, .entzuendbarerFeststoff, .pyrophor, .selbsterhitzend, .mitWasserEntzuendbar 1].all (fun k => gruppe k == some .brandgefaehrlich) = true ∧
+    gruppe .metallkorrosiv = some .sonstGefaehrlich := by decide
 
 /-- **Gesundheitsgefährdend:** giftige, reizende, krebserzeugende und allergieauslösende Stoffe. -/
 theorem gesundheitsgefaehrdende_klassen :
-    [Klasse.akutToxisch 4, .augen 2, .sensibilisierend, .erbgutveraendernd, .krebserzeugend, .fortpflanzungsgefaehrdend, .organeEinmalig 3, .organeWiederholt 2, .aspiration].all (fun k => gruppe k == .gesundheitsgefaehrdend) = true := by decide
+    [Klasse.akutToxisch 4, .augen 2, .sensibilisierend, .erbgutveraendernd, .krebserzeugend, .fortpflanzungsgefaehrdend, .organeEinmalig 3, .organeWiederholt 2, .aspiration].all (fun k => gruppe k == some .gesundheitsgefaehrdend) = true := by decide
 
 /-- **Alte Einstufung:** Ist ein Stoff nur nach dem alten Chemikalienrecht gefährlich, zählt das bis 31. Mai 2027. -/
 theorem alte_einstufung_bis_mai_2027 :
-    gefahr ⟨2027, 5, 31⟩ (.nurAltesRecht .gesundheitsgefaehrdend) = some .gesundheitsgefaehrdend ∧ gefahr ⟨2027, 6, 1⟩ (.nurAltesRecht .gesundheitsgefaehrdend) = none ∧
-    gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .brandgefaehrlich) = some .brandgefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .explosionsgefaehrlich) = some .explosionsgefaehrlich ∧
-    gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .biologisch) = none := by decide
+    gefahr ⟨2027, 5, 31⟩ (.nurAltesRecht .gesundheitsgefaehrdend) = .gefaehrlich .gesundheitsgefaehrdend ∧ gefahr ⟨2027, 6, 1⟩ (.nurAltesRecht .gesundheitsgefaehrdend) = .nichtGefaehrlich ∧
+    gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .brandgefaehrlich) = .gefaehrlich .brandgefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .explosionsgefaehrlich) = .gefaehrlich .explosionsgefaehrlich ∧
+    gefahr ⟨2026, 12, 28⟩ (.nurAltesRecht .biologisch) = .nichtGefaehrlich := by decide
 
 /-- **Staub und Strahlung:** Radioaktive Stoffe und lungenschädliche Stäube sind immer gesundheitsgefährdend, auch ungiftiger Staub. -/
-theorem staub_und_strahlung (tag : Datum) :
-    gefahr tag .radioaktiv = some .gesundheitsgefaehrdend ∧ gefahr tag .fibrogen = some .gesundheitsgefaehrdend ∧ gefahr tag .biologischInert = some .gesundheitsgefaehrdend := by
-  exact ⟨rfl, rfl, rfl⟩
+theorem staub_und_strahlung :
+    gefahr ⟨2026, 12, 28⟩ .radioaktiv = .gefaehrlich .gesundheitsgefaehrdend ∧ gefahr ⟨2026, 12, 28⟩ .fibrogen = .gefaehrlich .gesundheitsgefaehrdend ∧ gefahr ⟨2027, 6, 1⟩ .biologischInert = .gefaehrlich .gesundheitsgefaehrdend := by decide
 
-/-- **Viren und Bakterien:** Nur wenn die Ermittlung Gruppe 1 ergibt, sind sie nicht gefährlich. Ohne Ermittlung gelten sie als gefährlich. -/
-theorem biologisch_nur_gruppe_eins_harmlos (tag : Datum) :
-    gefahr tag (.biologisch (some .eins)) = none ∧ gefahr tag (.biologisch (some .zwei)) = some .biologisch ∧ gefahr tag (.biologisch (some .vier)) = some .biologisch ∧ gefahr tag (.biologisch none) = some .biologisch := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+/-- **Viren, Bakterien, Schimmel:** Harmlos sind sie nur in Gruppe 1 und nur, wenn die Ermittlung kein Gesundheitsrisiko erkennen lässt. Ein Schimmel der Gruppe 1, der Allergien auslöst, ist gefährlich. Ohne Ermittlung gelten alle als gefährlich. -/
+theorem biologisch_nur_ohne_risiko_harmlos :
+    gefahr ⟨2026, 12, 28⟩ (.biologisch (some .eins) true) = .nichtGefaehrlich ∧ gefahr ⟨2026, 12, 28⟩ (.biologisch (some .eins) false) = .gefaehrlich .biologisch ∧
+    gefahr ⟨2026, 12, 28⟩ (.biologisch (some .zwei) true) = .gefaehrlich .biologisch ∧ gefahr ⟨2027, 6, 1⟩ (.biologisch (some .vier) false) = .gefaehrlich .biologisch ∧ gefahr ⟨2026, 12, 28⟩ (.biologisch none true) = .gefaehrlich .biologisch := by decide
 
 /-- **Alte Brandregeln:** Die alten Begriffe entzündlich, leicht entzündlich und hochentzündlich entsprechen bei Flüssigkeiten den Kategorien 3, 2 und 1. -/
 theorem alte_begriffe_fluessigkeit :

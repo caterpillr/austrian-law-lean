@@ -7,9 +7,10 @@ Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltend
 
 * **Arbeitsmittel:** alles, womit gearbeitet wird, von der Leiter bis zum Kran. Zur Benutzung gehören auch Transport, Reparatur und Putzen.
 * **Kaufen:** Hat eine Maschine die vorgeschriebene Kennzeichnung, darf sich der Arbeitgeber darauf verlassen, solange er nichts anderes weiß.
-* **Benutzen:** nur wie vom Hersteller vorgesehen, nach der Bedienungsanleitung und mit allen Schutzeinrichtungen.
+* **Benutzen:** nur wenn das Arbeitsmittel für die Arbeit geeignet ist, wie vom Hersteller vorgesehen, nach der Bedienungsanleitung und mit allen Schutzeinrichtungen.
 * **Beschädigt:** Kann ein Schaden die Sicherheit beeinträchtigen, darf niemand mehr damit arbeiten.
-* **Umgebaut oder neu kombiniert:** nur nach einer Gefahrenanalyse.
+* **Umgebaut oder neu kombiniert:** nur nach einer Gefahrenanalyse. Geeignet muss das Arbeitsmittel trotzdem sein.
+* **Nahe an Freileitungen:** Aufstellen und Benutzen nur mit Maßnahmen gegen gefährliches Annähern und Stromschlag.
 * **Gefährliche Arbeitsmittel:** nur für Beschäftigte, die eigens damit beauftragt sind.
 * **Seit wann:** § 35 gilt in dieser Fassung seit 1. Jänner 2002, § 33 seit 1. Jänner 1995. Frühere Zeiten sind nicht geprüft.
 
@@ -24,6 +25,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
+* **Umbau und Angaben des Herstellers:** § 35 Abs 1 Z 1 verlangt, dass das Arbeitsmittel geeignet und vom Hersteller für diese Arbeit vorgesehen ist. Abs 2 und 4 lassen Änderungen und Kombinationen zu, die der Hersteller nicht vorsieht. Das Modell versteht das so, dass dort nur die Vorgabe des Herstellers zurücktritt, nicht die Eignung. Ausdrücklich steht das nicht im Gesetz.
 * **Gefährliches Arbeitsmittel:** § 36 beschreibt es nur allgemein. Welche dazugehören, legt eine Verordnung fest (§ 39 Abs 1 Z 2). Das ist hier Eingabe.
 * **Führen von Staplern und Kranen:** Die Arbeitsmittelverordnung verlangt dafür eine Fahrbewilligung des Arbeitgebers (§ 33 der Verordnung). Sie ist nicht Teil dieses Modells.
 
@@ -42,7 +44,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 33 bis 36, 38, 39 ASchG: Maschinen und Werkzeug nur in Ordnung, nach Anleitung und mit Schutzeinrichtungen benutzen | `beschaedigt_nicht_benutzen`, `umbau_nur_nach_gefahrenanalyse`, `kennzeichnung_genuegt_beim_kauf`
+-- Modultabelle: §§ 33 bis 36, 38, 39 ASchG: Maschinen und Werkzeug nur in Ordnung, nach Anleitung und mit Schutzeinrichtungen benutzen | `beschaedigt_nicht_benutzen`, `umbau_ersetzt_eignung_nicht`, `kennzeichnung_genuegt_beim_kauf`
 
 namespace AustrianLawLean.ASchG.Arbeitsmittel
 
@@ -114,7 +116,9 @@ def aufstellungOk (a : Aufstellung) : Bool :=
 
 /-- Wie ein Arbeitsmittel benutzt werden soll. -/
 structure Einsatz where
-  /-- Geeignet und vom Hersteller für diese Arbeit und Bedingungen vorgesehen. -/
+  /-- Für diese Arbeit und unter diesen Bedingungen geeignet, bei Umbau oder Kombination im neuen Zustand. -/
+  geeignet : Bool
+  /-- Vom Hersteller für diese Arbeit und Bedingungen vorgesehen. -/
   vorgesehen : Bool
   /-- Bedienungsanleitung und elektrotechnische Vorschriften werden eingehalten. -/
   nachAnleitung : Bool
@@ -124,6 +128,8 @@ structure Einsatz where
   schutzFunktioniert : Bool
   /-- Ein festgestellter Schaden kann die Sicherheit beeinträchtigen. Ohne Schaden `nein`. -/
   schadenGefaehrlich : Wertung
+  /-- Unter oder nahe einer Freileitung: Maßnahmen verhindern gefährliches Annähern und Stromschlag. Sonst `true`. -/
+  freileitungGesichert : Bool
   /-- Stärker verändert, als der Hersteller vorsieht. -/
   veraendert : Bool
   /-- Mit anderen Arbeitsmitteln kombiniert, ohne dass die Hersteller das vorsehen. -/
@@ -134,13 +140,14 @@ structure Einsatz where
   vertraeglich : Bool
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 1, 2 und 4: Darf damit gearbeitet werden? Ob das Arbeitsmittel geprüft sein muss, steht in `ASchG.ArbeitsmittelPruefung`. Bei einer Kombination oder Änderung ersetzt die Gefahrenanalyse die Vorgabe des Herstellers.
+/-- § 35 Abs 1, 2 und 4, § 34 Abs 4: Darf damit gearbeitet werden? Ob das Arbeitsmittel geprüft sein muss, steht in `ASchG.ArbeitsmittelPruefung`. Bei einer Kombination oder Änderung tritt nur die Vorgabe des Herstellers zurück (Auslegung, siehe Zweifel). Geeignet sein muss das Arbeitsmittel immer.
+    * @key 10008910/p34/abs4
     * @key 10008910/p35/abs1
     * @key 10008910/p35/abs2
     * @key 10008910/p35/abs4 -/
 def benutzungErlaubt (e : Einsatz) : Wertung :=
   Wertung.und e.schadenGefaehrlich.nicht (Wertung.ofBool (
-    (e.vorgesehen || e.veraendert || e.kombiniert) && e.nachAnleitung && e.schutzVerwendet && e.schutzFunktioniert &&
+    e.geeignet && e.freileitungGesichert && (e.vorgesehen || e.veraendert || e.kombiniert) && e.nachAnleitung && e.schutzVerwendet && e.schutzFunktioniert &&
     (!e.veraendert || e.gefahrenanalyse) && (!e.kombiniert || (e.gefahrenanalyse && e.vertraeglich))))
 
 /-- § 35 Abs 5: Ist ein stillgelegtes Arbeitsmittel ordentlich gesichert? Entweder hat es noch alle Schutzeinrichtungen, oder es ist zerlegt, unzugänglich oder funktionsunfähig.
@@ -186,19 +193,28 @@ theorem aufstellung_alle_voraussetzungen :
 
 /-- **Beschädigt:** Kann der Schaden die Sicherheit beeinträchtigen oder funktioniert der Schutz nicht, darf niemand damit arbeiten. Ein bloßer Kratzer stört nicht. -/
 theorem beschaedigt_nicht_benutzen :
-    benutzungErlaubt ⟨true, true, true, true, .nein, false, false, false, false⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, .ja, false, false, false, false⟩ = .nein ∧
-    benutzungErlaubt ⟨true, true, true, false, .nein, false, false, false, false⟩ = .nein ∧ benutzungErlaubt ⟨true, true, true, true, .offen, false, false, false, false⟩ = .offen := by decide
+    benutzungErlaubt ⟨true, true, true, true, true, .nein, true, false, false, false, false⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, true, .ja, true, false, false, false, false⟩ = .nein ∧
+    benutzungErlaubt ⟨true, true, true, true, false, .nein, true, false, false, false, false⟩ = .nein ∧ benutzungErlaubt ⟨true, true, true, true, true, .offen, true, false, false, false, false⟩ = .offen := by decide
 
 /-- **Anleitung und Schutz:** Ohne Schutzeinrichtung, gegen die Anleitung oder für eine nicht vorgesehene Arbeit ist die Benutzung verboten. -/
 theorem nur_nach_anleitung :
-    benutzungErlaubt ⟨false, true, true, true, .nein, false, false, false, false⟩ = .nein ∧ benutzungErlaubt ⟨true, false, true, true, .nein, false, false, false, false⟩ = .nein ∧
-    benutzungErlaubt ⟨true, true, false, true, .nein, false, false, false, false⟩ = .nein := by decide
+    benutzungErlaubt ⟨true, false, true, true, true, .nein, true, false, false, false, false⟩ = .nein ∧ benutzungErlaubt ⟨true, true, false, true, true, .nein, true, false, false, false, false⟩ = .nein ∧
+    benutzungErlaubt ⟨true, true, true, false, true, .nein, true, false, false, false, false⟩ = .nein := by decide
 
 /-- **Umbau und Kombination:** Beides geht nur nach einer Gefahrenanalyse, eine Kombination auch nur, wenn sich die Geräte vertragen. -/
 theorem umbau_nur_nach_gefahrenanalyse :
-    benutzungErlaubt ⟨false, true, true, true, .nein, true, false, true, false⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, .nein, true, false, false, false⟩ = .nein ∧
-    benutzungErlaubt ⟨false, true, true, true, .nein, false, true, true, true⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, .nein, false, true, true, false⟩ = .nein ∧
-    benutzungErlaubt ⟨true, true, true, true, .nein, false, true, false, true⟩ = .nein := by decide
+    benutzungErlaubt ⟨true, false, true, true, true, .nein, true, true, false, true, false⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, true, .nein, true, true, false, false, false⟩ = .nein ∧
+    benutzungErlaubt ⟨true, false, true, true, true, .nein, true, false, true, true, true⟩ = .ja ∧ benutzungErlaubt ⟨true, true, true, true, true, .nein, true, false, true, true, false⟩ = .nein ∧
+    benutzungErlaubt ⟨true, true, true, true, true, .nein, true, false, true, false, true⟩ = .nein := by decide
+
+/-- **Umbau macht nichts geeignet:** Taugt die umgebaute oder kombinierte Maschine nicht für die Arbeit, hilft auch eine Gefahrenanalyse nicht. -/
+theorem umbau_ersetzt_eignung_nicht :
+    benutzungErlaubt ⟨false, false, true, true, true, .nein, true, true, false, true, false⟩ = .nein ∧ benutzungErlaubt ⟨false, false, true, true, true, .nein, true, false, true, true, true⟩ = .nein ∧
+    benutzungErlaubt ⟨false, true, true, true, true, .nein, true, false, false, false, false⟩ = .nein := by decide
+
+/-- **Freileitung:** Neben einer ungesicherten Freileitung darf auch mit einem sonst einwandfreien Kran nicht gearbeitet werden. -/
+theorem freileitung_nur_gesichert :
+    benutzungErlaubt ⟨true, true, true, true, true, .nein, false, false, false, false, false⟩ = .nein ∧ benutzungErlaubt ⟨true, true, true, true, true, .nein, true, false, false, false, false⟩ = .ja := by decide
 
 /-- **Stillgelegt:** Eine alte Maschine ohne Schutz darf nicht einfach herumstehen. -/
 theorem stillgelegte_maschine_sichern :

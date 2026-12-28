@@ -99,6 +99,7 @@ import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Arbeitsraeume
 import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.ASchG.ArbeitsmittelPruefung
+import AustrianLawLean.ASchG.Grenzwerte
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
@@ -326,6 +327,8 @@ inductive Zeile
   | arbeitsunfallMelden
   | ersthelferAuffrischung
   | arbeitsmittelPruefen
+  | elektrogeraetePruefen
+  | grenzwertKontrollmessung
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -487,6 +490,8 @@ def dauer : Zeile → Dauer
   | .arbeitsunfallMelden => .tage 5
   | .ersthelferAuffrischung => .jahre 4
   | .arbeitsmittelPruefen => .monate 15
+  | .elektrogeraetePruefen => .jahre 5
+  | .grenzwertKontrollmessung => .monate 15
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -599,6 +604,7 @@ inductive Beginn
   | ausscheidenFachverwendung
   | erteilungBewilligung
   | letztePruefung
+  | letzteMessung
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -750,6 +756,8 @@ def beginn : Zeile → Beginn
   | .arbeitsunfallMelden => .arbeitsunfall
   | .ersthelferAuffrischung => .letzteAuffrischung
   | .arbeitsmittelPruefen => .letztePruefung
+  | .elektrogeraetePruefen => .letztePruefung
+  | .grenzwertKontrollmessung => .letzteMessung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -802,7 +810,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1185,6 +1193,17 @@ theorem wirkt_ersthelferAuffrischung :
 theorem wirkt_arbeitsmittelPruefen :
     ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 1, 11⟩ = (dauer .arbeitsmittelPruefen).ab ⟨2027, 1, 11⟩ ∧
     ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 11, 5⟩ = ⟨2028, 12, 31⟩ := by
+  decide +kernel
+
+/-- Bewegliche Elektrogeräte mit Schutzleiter: fünf Jahre (§ 9 Abs 2 der Elektroschutzverordnung 2012). -/
+theorem wirkt_elektrogeraetePruefen :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.ArbeitsmittelPruefung.elektrischMonate .gewoehnlich) = (dauer .elektrogeraetePruefen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Kontrollmessung zwischen halbem und ganzem Grenzwert: 15 Monate, aber nie über das nächste Jahresende hinaus (§ 29 Abs 4 der Grenzwerteverordnung). -/
+theorem wirkt_grenzwertKontrollmessung :
+    ASchG.Grenzwerte.nachMessung false 15 20 = .jaehrlich ∧
+    ASchG.Grenzwerte.kontrollmessungBis ⟨2027, 1, 11⟩ = (dauer .grenzwertKontrollmessung).ab ⟨2027, 1, 11⟩ := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

@@ -7,11 +7,11 @@ Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltend
 
 Dazu aus der Grenzwerteverordnung 2025 (BGBl. II Nr. 253/2001): § 11 (`NOR40020037`). Aus der Verordnung biologische Arbeitsstoffe (BGBl. II Nr. 237/1998): § 5 (`NOR12115744`).
 
-* **Reihenfolge:** zuerst wenig Stoff, wenige Leute und kurze Zeit. Dann Dämpfe absaugen, dann lüften. Maske und Handschuhe kommen erst, wenn das nicht reicht.
+* **Reihenfolge:** zuerst wenig Stoff, wenige Leute und kurze Zeit. Dann Dämpfe dort absaugen, wo sie entstehen. Gelingt das nicht vollständig, kommt das Lüften dazu. Maske und Handschuhe kommen erst, wenn das nicht reicht.
 * **Geschlossenes System:** Krebserzeugende und ähnlich gefährliche Stoffe dürfen nur darin verwendet werden, wenn das technisch möglich ist.
 * **Kennzeichnung:** Behälter und sichtbare Rohre mit gefährlichen Stoffen müssen gut sichtbar beschriftet sein. Ohne Kennzeichnung darf der Stoff nicht verwendet werden.
 * **Impfung:** Besteht ein Risiko durch Keime, gegen die es einen wirksamen Impfstoff gibt, muss der Arbeitgeber die Impfung anbieten.
-* **Seit wann:** beide Paragrafen gelten in dieser Fassung seit 1. Juni 2015.
+* **Seit wann:** beide Paragrafen gelten in dieser Fassung seit 1. Juni 2015. Frühere Zeiten sind nicht geprüft.
 
 ## Rechtsprechung
 
@@ -21,6 +21,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 * **Kennzeichnung nicht möglich:** § 44 Abs 2 erlaubt dann Information und Unterweisung statt der Beschriftung. Abs 5 verbietet aber jeden Stoff, der „nicht gemäß Abs. 2 gekennzeichnet“ ist. Ob die Ausnahme auch für Abs 5 gilt, ist `offen`.
 * **Krebsverdacht (Kategorie 2):** Geschlossenes System und Zutrittsverbot gelten dafür nicht (§ 11 der Grenzwerteverordnung).
+* **Zutritt bei anderen Stoffen:** § 44 Abs 4 nennt nur krebserzeugende und ähnlich gefährliche Stoffe. Bei anderen, etwa Sprengstoff, können andere Vorschriften den Zutritt verbieten. Sie sind nicht geprüft, das Ergebnis ist `offen`.
 
 ## Nicht modelliert
 
@@ -31,7 +32,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 43, 44 ASchG: erst absaugen und lüften, dann Schutzmaske, Kennzeichnung von Behältern und Lagern | `maske_erst_zuletzt`, `ohne_kennzeichnung_nicht_verwenden`, `impfung_anbieten`
+-- Modultabelle: §§ 43, 44 ASchG: erst absaugen und lüften, dann Schutzmaske, Kennzeichnung von Behältern und Lagern | `maske_erst_zuletzt`, `teilweise_absaugen_und_lueften`, `ohne_kennzeichnung_nicht_verwenden`, `impfung_anbieten`
 
 namespace AustrianLawLean.ASchG.ArbeitsstoffeSchutz
 
@@ -48,8 +49,10 @@ structure Lage where
   aufDasNoetigsteBeschraenkt : Wertung
   /-- Trotz dieser Maßnahmen werden gefährliche Gase, Dämpfe oder Schwebstoffe frei. -/
   wirdFrei : Wertung
-  /-- Sie lassen sich an der Austrittsstelle vollständig erfassen (absaugen). -/
+  /-- Sie lassen sich nach dem Stand der Technik an der Austrittsstelle erfassen (absaugen), wenigstens zum Teil. -/
   absaugenMoeglich : Wertung
+  /-- Das Absaugen erfasst sie vollständig. -/
+  vollstaendigErfasst : Wertung
   /-- Alle technischen Maßnahmen zusammen schützen ausreichend. -/
   technischAusreichend : Wertung
   deriving DecidableEq, Repr
@@ -63,7 +66,7 @@ inductive Massnahme where
   | schutzausruestung
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 2: Ist diese Maßnahme (noch) zu treffen?
+/-- § 43 Abs 2: Ist diese Maßnahme (noch) zu treffen? Lüften ersetzt das Absaugen nicht, sondern kommt dazu (Z 6).
     * @key 10008910/p43/abs2/satz1
     * @key 10008910/p43/abs2/z1
     * @key 10008910/p43/abs2/z2
@@ -74,7 +77,7 @@ inductive Massnahme where
 def zuTreffen (l : Lage) : Massnahme → Wertung
   | .beschraenken => l.aufDasNoetigsteBeschraenkt.nicht
   | .absaugen => Wertung.und l.wirdFrei l.absaugenMoeglich
-  | .lueften => Wertung.und l.wirdFrei l.absaugenMoeglich.nicht
+  | .lueften => Wertung.und l.wirdFrei (Wertung.und l.absaugenMoeglich l.vollstaendigErfasst).nicht
   | .schutzausruestung => l.technischAusreichend.nicht
 
 /-- § 43 Abs 3: Ist bei Wartung oder Reinigung mit stark erhöhter Belastung genug getan?
@@ -86,26 +89,30 @@ def sonderarbeitOk (technikAusgeschoepft dauerKurz schutzausruestung nurNoetigeL
     * @key 10008910/p43/abs4/satz2 -/
 def impfungAnbieten (risiko : Wertung) (wirksamerImpfstoff : Bool) : Wertung := Wertung.und (Wertung.ofBool wirksamerImpfstoff) risiko
 
-/-- § 44 Abs 2 und 5: Darf ein gefährlicher Stoff aus diesem Behälter verwendet werden? `kennzeichnungMoeglich`: Stoff und Arbeitsvorgang lassen eine Beschriftung zu. `andersInformiert`: Die Beschäftigten sind auf andere Weise ausreichend informiert und unterwiesen.
+/-- § 44 Abs 2 und 5: Ist die Verwendung eines gefährlichen Stoffs verboten, weil der Behälter nicht gekennzeichnet ist? `nein` heißt nur, dass dieses Verbot nicht greift. Der Stoff kann aus anderen Gründen verboten sein, etwa nach § 42. `kennzeichnungMoeglich`: Stoff und Arbeitsvorgang lassen eine Beschriftung zu. `andersInformiert`: Die Beschäftigten sind auf andere Weise ausreichend informiert und unterwiesen.
     * @key 10008910/p44/abs2
     * @key 10008910/p44/abs5 -/
-def verwendungErlaubt (gekennzeichnet kennzeichnungMoeglich andersInformiert : Bool) : Wertung :=
-  if gekennzeichnet then .ja else if !kennzeichnungMoeglich && andersInformiert then .offen else .nein
+def verbotOhneKennzeichnung (gekennzeichnet kennzeichnungMoeglich andersInformiert : Bool) : Wertung :=
+  if gekennzeichnet then .nein else if !kennzeichnungMoeglich && andersInformiert then .offen else .ja
 
 /-- § 44 Abs 3 Satz 2: Muss ein Lagerraum oder Schrank am Zugang gekennzeichnet sein?
     * @key 10008910/p44/abs3/satz2 -/
 def lagerKennzeichnen (erheblicheMenge behaelterAusreichendGekennzeichnet : Wertung) : Wertung := Wertung.und erheblicheMenge behaelterAusreichendGekennzeichnet.nicht
 
-/-- § 44 Abs 4 mit § 11 der Grenzwerteverordnung: Dürfen diese Beschäftigten in den Bereich?
+/-- § 44 Abs 4 mit § 11 der Grenzwerteverordnung: Muss der Arbeitgeber diese Beschäftigten vom Bereich fernhalten? Bei Stoffen, die Abs 4 nicht nennt, ist das für Unbefugte `offen`. Für Befugte gilt dieses Verbot nicht.
     * @key 10008910/p44/abs4 -/
-def zutrittErlaubt (s : Stoffart) (befugt : Bool) : Bool := !streng s || befugt
+def zutrittsverbot (s : Stoffart) (befugt : Bool) : Wertung := if befugt then .nein else if streng s then .ja else .offen
 
-/-- **Maske zuletzt:** Reichen Absaugung und Lüftung, braucht es keine Schutzausrüstung. Lässt sich der Dampf absaugen, ist abzusaugen, sonst zu lüften. -/
+/-- **Maske zuletzt:** Reichen Absaugung und Lüftung, braucht es keine Schutzausrüstung. -/
 theorem maske_erst_zuletzt :
-    zuTreffen ⟨.ja, .ja, .ja, .ja⟩ .absaugen = .ja ∧ zuTreffen ⟨.ja, .ja, .ja, .ja⟩ .lueften = .nein ∧ zuTreffen ⟨.ja, .ja, .ja, .ja⟩ .schutzausruestung = .nein ∧
-    zuTreffen ⟨.ja, .ja, .nein, .nein⟩ .absaugen = .nein ∧ zuTreffen ⟨.ja, .ja, .nein, .nein⟩ .lueften = .ja ∧ zuTreffen ⟨.ja, .ja, .nein, .nein⟩ .schutzausruestung = .ja ∧
-    zuTreffen ⟨.ja, .nein, .ja, .ja⟩ .absaugen = .nein ∧ zuTreffen ⟨.ja, .nein, .nein, .ja⟩ .lueften = .nein ∧
-    zuTreffen ⟨.nein, .nein, .ja, .ja⟩ .beschraenken = .ja ∧ zuTreffen ⟨.ja, .nein, .ja, .ja⟩ .beschraenken = .nein := by decide
+    zuTreffen ⟨.ja, .ja, .ja, .ja, .ja⟩ .absaugen = .ja ∧ zuTreffen ⟨.ja, .ja, .ja, .ja, .ja⟩ .lueften = .nein ∧ zuTreffen ⟨.ja, .ja, .ja, .ja, .ja⟩ .schutzausruestung = .nein ∧
+    zuTreffen ⟨.ja, .ja, .nein, .nein, .nein⟩ .absaugen = .nein ∧ zuTreffen ⟨.ja, .ja, .nein, .nein, .nein⟩ .lueften = .ja ∧ zuTreffen ⟨.ja, .ja, .nein, .nein, .nein⟩ .schutzausruestung = .ja ∧
+    zuTreffen ⟨.ja, .nein, .ja, .ja, .ja⟩ .absaugen = .nein ∧ zuTreffen ⟨.ja, .nein, .nein, .nein, .ja⟩ .lueften = .nein ∧
+    zuTreffen ⟨.nein, .nein, .ja, .ja, .ja⟩ .beschraenken = .ja ∧ zuTreffen ⟨.ja, .nein, .ja, .ja, .ja⟩ .beschraenken = .nein := by decide
+
+/-- **Nur teilweise absaugbar:** Dann ist trotzdem abzusaugen, was geht, und zusätzlich zu lüften. -/
+theorem teilweise_absaugen_und_lueften :
+    zuTreffen ⟨.ja, .ja, .ja, .nein, .ja⟩ .absaugen = .ja ∧ zuTreffen ⟨.ja, .ja, .ja, .nein, .ja⟩ .lueften = .ja ∧ zuTreffen ⟨.ja, .ja, .ja, .offen, .ja⟩ .lueften = .offen := by decide
 
 /-- **Geschlossenes System:** Pflicht für krebserzeugende Stoffe, wenn es technisch geht. Nicht für Stoffe unter bloßem Krebsverdacht. -/
 theorem krebserzeugend_nur_geschlossen :
@@ -120,13 +127,13 @@ theorem impfung_anbieten : impfungAnbieten .ja true = .ja ∧ impfungAnbieten .j
 
 /-- **Ohne Kennzeichnung nicht verwenden:** Säure in einer unbeschrifteten Flasche ist tabu. Lässt sich ein Behälter nicht beschriften, ist die Rechtslage offen. -/
 theorem ohne_kennzeichnung_nicht_verwenden :
-    verwendungErlaubt true true false = .ja ∧ verwendungErlaubt false true true = .nein ∧ verwendungErlaubt false false false = .nein ∧ verwendungErlaubt false false true = .offen := by decide
+    verbotOhneKennzeichnung true true false = .nein ∧ verbotOhneKennzeichnung false true true = .ja ∧ verbotOhneKennzeichnung false false false = .ja ∧ verbotOhneKennzeichnung false false true = .offen := by decide
 
 /-- **Lager:** Bei größeren Mengen muss die Tür beschriftet sein, außer die Behälter sind es schon. -/
 theorem lager_kennzeichnen : lagerKennzeichnen .ja .nein = .ja ∧ lagerKennzeichnen .ja .ja = .nein ∧ lagerKennzeichnen .nein .nein = .nein := by decide
 
-/-- **Zutritt:** Wo krebserzeugende Stoffe verwendet werden, dürfen nur Befugte hinein. -/
+/-- **Zutritt:** Wo krebserzeugende Stoffe verwendet werden, dürfen nur Befugte hinein. Bei anderen gefährlichen Stoffen ist das offen. -/
 theorem zutritt_nur_befugte :
-    zutrittErlaubt .krebserzeugend false = false ∧ zutrittErlaubt .krebserzeugend true = true ∧ zutrittErlaubt .andererGefaehrlicher false = true ∧ zutrittErlaubt .krebsverdacht false = true := by decide
+    zutrittsverbot .krebserzeugend false = .ja ∧ zutrittsverbot .krebserzeugend true = .nein ∧ zutrittsverbot .andererGefaehrlicher false = .offen ∧ zutrittsverbot .krebsverdacht false = .offen := by decide
 
 end AustrianLawLean.ASchG.ArbeitsstoffeSchutz
