@@ -44,10 +44,10 @@ open AustrianLawLean.SbgJagdG.Paechter in
 theorem frage_gmbh : pachtfaehig ⟨2026, 1, 1⟩ (.juristisch true) ⟨.nein, false⟩ = some .ja := by decide
 
 open AustrianLawLean.SbgJagdG.Paechter in
-/-- **Frage:** Von zwei Mitgliedern einer Jagdgesellschaft scheidet eines aus, der Verpächter stimmt einer Fortsetzung nicht
-    zu. Läuft die Pacht weiter?
+/-- **Frage:** Von zwei Mitgliedern einer Jagdgesellschaft scheidet eines mit Zustimmung des Verpächters aus; der Fortsetzung durch das
+    andere stimmt er nicht zu. Läuft die Pacht weiter?
     **Antwort:** Nein, sie ist erloschen. -/
-theorem frage_gesellschaft : ausscheiden ⟨2026, 1, 1⟩ 1 true false = some .erloschen := by decide
+theorem frage_gesellschaft : ausscheiden ⟨2026, 1, 1⟩ 1 .ja false = some .erloschen := by decide
 
 open AustrianLawLean.SbgJagdG.Pachtende in
 /-- **Frage:** Der Pächter zahlt den Pachtzins nicht. Kann die Jagdbehörde die Pacht ohne Antrag von Jägerschaft oder
@@ -56,13 +56,13 @@ open AustrianLawLean.SbgJagdG.Pachtende in
 theorem frage_aufloesung : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := by decide
 
 open AustrianLawLean.SbgJagdG.Pachtende in
-/-- **Frage:** Der Pächter ist am 2. März 2026 gestorben. Die Vertretung des Nachlasses erklärt am 3. Juni, die Pacht
+/-- **Frage:** Der Pächter ist am 2. März 2026 gestorben. Die Vertretung des Nachlasses erklärt am 3. Juni schriftlich, die Pacht
     fortsetzen zu wollen, und zeigt einen Jagdleiter an. Rechtzeitig?
     **Antwort:** Nein, die drei Monate endeten am 2. Juni. -/
-theorem frage_tod : pachtBleibtVorlaeufig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true = .nein := by decide +kernel
+theorem frage_tod : pachtBleibtVorlaeufig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true true = .nein := by decide +kernel
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Die Kaution ist am Montag, 2. März 2026, mit dem Pachtvertrag fällig geworden. Der Pächter leistet sie am 30. März.
+/-- **Frage:** Der Pachtvertrag wurde am Montag, 2. März 2026, geschlossen. Der Pächter leistet die Kaution am 30. März.
     Rechtzeitig?
     **Antwort:** Ja, das sind genau vier Wochen ab Abschluss. -/
 theorem frage_kaution : kautionRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja := by decide +kernel
