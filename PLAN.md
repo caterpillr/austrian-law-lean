@@ -337,6 +337,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 - **Nationalratswahl (28. 12. 2026):** Mandatsrechner (D’Hondt mit Grundmandaten), Seite `nationalratswahl.md` und zwei Entscheidungsbäume
   (wählen, kandidieren) sind da; Bericht `reviews/2026-12-28-nationalratswahl.md`. Offen aus der NRWO: Wahlbehörden, Auszählung,
   Niederschriften (§§ 99, 103 bis 105) und Wiederholungswahl.
+- **Jagen und Fischen trennen (28. 12. 2026):** Aus `jagd-fischerei.html` werden zwei Seiten, „Fischen“ und „Jagen“ (Regel: eigene Seiten
+  statt Sprungmarken), je mit den neun Ländern, Schonzeiten und Fragen. Beim Fischen ergänzen, was schon modelliert ist, vor allem aus PR #1510
+  (Vorarlberg: Betreten fremder Grundstücke, Befugnisse der Aufseher). Nach dem Merge von PR #1510.
 - **Idee für später, zurückgestellt: Schilling-Beträge (28. 12. 2026):** Eine kleine Liste von Beträgen, die im geltenden Recht noch in
   Schilling stehen und heute noch wirken (Freigrenzen, Strafrahmen), mit Umrechnung in Euro. Ohne Gedenkmünzen, alte Budgets und
   Übergangsrecht. Der Nutzen ist derzeit nicht zu sehen, daher nicht begonnen. Anlass: das Register von Offenes Recht.
