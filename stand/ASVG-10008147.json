@@ -705,6 +705,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
       ],
@@ -992,6 +993,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/ASVG/Angehoerige123.lean",
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
       ],
       "notiz": "Abs 4 (Angehörige: Altersgrenzen)"
@@ -1427,6 +1429,270 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASVG/Formalversicherung21.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40190880",
+      "hash": "sha256:02e2919e372c01d4bb868eca553c6888d138b95f41caf51b9ff4fed32ccd7772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40264343",
+      "hash": "sha256:cecef656481b2d14d829aa70ca4afa2b0ea3f680dfe5d3d640bc20a2a30efe39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12093598",
+      "hash": "sha256:3cd8609f5d27a07037dcaa2ef927565caa15c7fd0fa277f6588608a043dc5f6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "120a",
+      "dokumentnummer": "NOR40178764",
+      "hash": "sha256:7111ef633a1ea6d16fdba55d91cadf0e915aba1716c0fa28a5dcad2961884328",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40178765",
+      "hash": "sha256:c54fb3d92f9ab310e2beb77d081b5794f43e9a6172d69131069247f9356dff94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungen116.lean",
+        "AustrianLawLean/ASVG/Wartezeit124.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40190883",
+      "hash": "sha256:8a6c648ed59e0cfccd1cfa49d3513f5f8ac1a6369b5a8ad66a851d4ae5555b47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Schutzfrist122.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40178768",
+      "hash": "sha256:67da59e9a894f88b781bcdc8b9b72c812bdbc795568a9f02d75867bc47e38efa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wartezeit124.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR12093605",
+      "hash": "sha256:a007696992db6792e00749b110115431fffd44e7f1865d62b1b2cbf33cfe5b01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungszustaendigkeit126.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12093606",
+      "hash": "sha256:db7c8813abf94e8959627a063f87f642be6430213c2328137d07cf73c8b209f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungszustaendigkeit126.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40061148",
+      "hash": "sha256:a5ba8ca80196b34851e6d5f54c27d6319752126af84283553e22289f98e99c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungszustaendigkeit126.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40094989",
+      "hash": "sha256:75bc32186b17a72592a36843ab48620258a1c89fafd12ec583a3b428263bd40f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungszustaendigkeit126.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12093613",
+      "hash": "sha256:65472495262769de33cbba0909ce5d6562b99621f206834f5b2e815ad3636812",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Vorsorge132.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40211066",
+      "hash": "sha256:74e3787253940fc3c4c3c3afa72cbb69c9d2d783ab1b08d0d5bd2a0b1ccda165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean",
+        "AustrianLawLean/ASVG/Vorsorge132.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "132b",
+      "dokumentnummer": "NOR40211067",
+      "hash": "sha256:2a39a44c3ebe05be1b30bfa41449ecbe6dff4e2c235e1ffaaef38523a909932c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean",
+        "AustrianLawLean/ASVG/Vorsorge132.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "132c",
+      "dokumentnummer": "NOR40210917",
+      "hash": "sha256:9d0bd3cc9d571f2471223b9f82f19e07142b836d978a71350839ba2593c458ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean",
+        "AustrianLawLean/ASVG/Vorsorge132.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "131a",
+      "dokumentnummer": "NOR40196134",
+      "hash": "sha256:eab500debbd066ce96b6548e28e99c516d9a2a3ddcea4dc8ad170f840e6d585d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "NOR40061150",
+      "hash": "sha256:4410dced664a0d747dae057f1512fed37b3536af10c29c9ec808bf3ed52c6ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40121012",
+      "hash": "sha256:42b79e6268db7bc8bc71622a93c347bd0491a5fac5e27c28a2043abf652d4591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40276434",
+      "hash": "sha256:0099a5c333dd075dff9dce9355c37e40feb60b24364f94a60b016d56f3842a48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40265288",
+      "hash": "sha256:2a06d112602553f3eef37e44da64ac9319010b0651177983cdaa7686136c7585",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
       ]
     },
     {

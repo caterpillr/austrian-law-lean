@@ -624,6 +624,7 @@ import AustrianLawLean.AStG.Stellen
 import AustrianLawLean.AStG.Verfahren
 import AustrianLawLean.AStG.VerfahrenAllaussagen
 import AustrianLawLean.AStG.Verjaehrungshemmung
+import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.ASVG.Anstaltspflege144
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
@@ -637,8 +638,11 @@ import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.Inland3
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
+import AustrianLawLean.ASVG.Krankenbehandlung133
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.KrankengeldLuecken138
+import AustrianLawLean.ASVG.Leistungen116
+import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.Pensionsanpassung2027
@@ -647,12 +651,15 @@ import AustrianLawLean.ASVG.Rehabilitationsgeld143a
 import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Unfallversicherungsbeitrag
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.VersicherungsBeginn10
 import AustrianLawLean.ASVG.VersicherungsEnde11
 import AustrianLawLean.ASVG.Vollversicherung4
+import AustrianLawLean.ASVG.Vorsorge132
+import AustrianLawLean.ASVG.Wartezeit124
 import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
@@ -2210,6 +2217,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeAufsicht
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
+import AustrianLawLean.Fragen.GemeindedienstStmkAufnahme
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
 import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
@@ -2366,6 +2374,7 @@ import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.KrankenanstaltenOoe
 import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.KrankenanstaltenTirol
+import AustrianLawLean.Fragen.Krankenbehandlung
 import AustrianLawLean.Fragen.KrankengeldUndSpital
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
@@ -2528,6 +2537,7 @@ import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulenPflichten
 import AustrianLawLean.Fragen.SchischulVerband
+import AustrianLawLean.Fragen.SchischulVerbandSalzburg
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.SchlechtwetterVerfahren
 import AustrianLawLean.Fragen.Schoeffen
@@ -4628,8 +4638,12 @@ import AustrianLawLean.SbgSSchG.Befugnis
 import AustrianLawLean.SbgSSchG.Begleiter
 import AustrianLawLean.SbgSSchG.Betrieb
 import AustrianLawLean.SbgSSchG.Erloeschen
+import AustrianLawLean.SbgSSchG.Kontrolle
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
+import AustrianLawLean.SbgSSchG.Snowboard
 import AustrianLawLean.SbgSSchG.Strafen
+import AustrianLawLean.SbgSSchG.Uebergang
+import AustrianLawLean.SbgSSchG.Verband
 import AustrianLawLean.SbgStrG.Anrainer
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Benuetzung
@@ -5026,6 +5040,8 @@ import AustrianLawLean.StmkGO.Mandate
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
 import AustrianLawLean.StmkGVBG.Aufloesung
+import AustrianLawLean.StmkGVBG.Aufnahme
+import AustrianLawLean.StmkGVBG.Befreiung
 import AustrianLawLean.StmkGVBG.Bezug
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVBG.Ende
@@ -5034,6 +5050,7 @@ import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.StmkGVBG.Teilzeit
 import AustrianLawLean.StmkGVBG.Urlaub
 import AustrianLawLean.StmkGVBG.Verbrauch
+import AustrianLawLean.StmkGVBG.Zulagen
 import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag

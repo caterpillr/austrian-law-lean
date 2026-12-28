@@ -1,7 +1,8 @@
 # Verträge mit anderen Ländern
 
 Mit welchem Land hat Österreich worüber einen Vertrag? Die Listen zeigen die <!-- VERTRAEGE_ZWEISEITIG --> Verträge, die das
-Rechtsinformationssystem (RIS) nicht als mehrseitig führt und als geltend ausweist, nach Thema und nach Land.
+Rechtsinformationssystem (RIS) nicht als mehrseitig führt und als geltend ausweist, nach [Thema](#themen) und nach
+[Land](#lander). Zu jedem Thema gibt es eine eigene Seite mit den Fundstellen.
 
 <div class="warnung">
 <b>Vieles steht nicht hier.</b> Viele Fragen regeln mehrseitige Übereinkommen (<!-- VERTRAEGE_MEHRSEITIG --> im RIS) oder das Recht

@@ -6,6 +6,7 @@ import AustrianLawLean.TirJagdG.Jagdschutz
 import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StmkWFG.Beguenstigte
+import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.ZDG.Widerruf
 import AustrianLawLean.ZDG.Erloeschen
@@ -24,6 +25,7 @@ import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
@@ -205,7 +207,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -320,9 +322,15 @@ inductive Zeile
   | stmkBezug
   | stmkHausstand
   | kuendigungsanfechtung
+  | krankenschutzNachJob
+  | krankenschutzNachVersicherung
+  | wochengeldNachJob
   | noeAnfechtung
   | ooeAnfechtung
   | sbgAnfechtung
+  | stmkDienstantritt
+  | stmkDienstpruefung
+  | stmkStrafregisterauskunft
   | buagTodesfall
   | buagAbgeltung
   | buagWinterfeiertage
@@ -416,9 +424,15 @@ def dauer : Zeile → Dauer
   | .mietzinsUeberpruefung => .jahre 3
   | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
+  | .krankenschutzNachJob => .wochen 6
+  | .krankenschutzNachVersicherung => .wochen 6
+  | .wochengeldNachJob => .wochen 32
   | .noeAnfechtung => .monate 1
   | .ooeAnfechtung => .monate 6
   | .sbgAnfechtung => .monate 6
+  | .stmkDienstantritt => .wochen 2
+  | .stmkDienstpruefung => .jahre 2
+  | .stmkStrafregisterauskunft => .monate 1
   | .buagTodesfall => .monate 3
   | .buagAbgeltung => .jahre 1
   | .buagWinterfeiertage => .jahre 3
@@ -572,6 +586,8 @@ inductive Beginn
   /-- Kenntnis; war man durch den Zwang an der Beschwerde gehindert, das Ende der Behinderung. -/
   | kenntnisOderFreiheit
   | ausfertigung
+  | dienstantritt
+  | erstesAntreten
   | uebergabeMandat
   | bekanntgabe
   | zustellungUrteil
@@ -657,6 +673,8 @@ inductive Beginn
   | beginnMassnahme
   | endeMassnahme
   | endeArbeitsverhaeltnis
+  | endePflichtversicherung
+  | endeAnspruchsberechtigung
   | beginnErstesArbeitsverhaeltnis
   | todAnwartschaft
   | antragsmonat
@@ -706,6 +724,9 @@ def beginn : Zeile → Beginn
   | .wohnungszusage => .zusage
   | .kuendigungsanfechtung | .sbgAnfechtung => .zugangKuendigung
   | .noeAnfechtung | .ooeAnfechtung => .zugangBeendigung
+  | .stmkDienstantritt => .dienstantritt
+  | .stmkDienstpruefung => .erstesAntreten
+  | .stmkStrafregisterauskunft => .ausfertigung
   | .vbgBauschaden => .kenntnisEintritt
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
@@ -801,6 +822,8 @@ def beginn : Zeile → Beginn
   | .kjhtMassnahmeBeendet => .endeMassnahme
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
+  | .krankenschutzNachJob | .wochengeldNachJob => .endePflichtversicherung
+  | .krankenschutzNachVersicherung => .endeAnspruchsberechtigung
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
@@ -836,6 +859,8 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .stmkDienstantritt | .stmkDienstpruefung => .offen
+  | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
@@ -854,7 +879,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
-  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
   | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
@@ -900,6 +925,25 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Krankenschutz nach dem Ende der Pflichtversicherung (§ 122 Abs 2 Z 2 ASVG): Die Fachfunktion rechnet die sechs Wochen der Tabelle
+    ohne Verschiebung vom freien Tag. -/
+theorem wirkt_krankenschutzNachJob (a : Datum) :
+    ASVG.Schutzfrist122.fristende ⟨true, 365, 365, Grundlagen.Wertung.Wertung.ja, a, none, 0, 0⟩ = (dauer .krankenschutzNachJob).ab a := rfl
+
+/-- § 122 Abs 3a ASVG: Die Schutzfrist der Fachfunktion endet mit dem letzten Tag der Tabelle. -/
+theorem wirkt_krankenschutzNachVersicherung :
+    ASVG.Schutzfrist122.gedecktDreia true ⟨2026, 3, 31⟩ ((dauer .krankenschutzNachVersicherung).ab ⟨2026, 3, 31⟩) .nein .krankheit
+        = .ja ∧
+    ASVG.Schutzfrist122.gedecktDreia true ⟨2026, 3, 31⟩ (((dauer .krankenschutzNachVersicherung).ab ⟨2026, 3, 31⟩).plusTage 1) .nein
+        .krankheit = .nein := by decide +kernel
+
+/-- § 122 Abs 3 ASVG: Die 32 Wochen der Fachfunktion sind die Dauer der Tabelle, der Versicherungsfall am letzten Tag zählt noch. -/
+theorem wirkt_wochengeldNachJob :
+    ASVG.Schutzfrist122.mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ((dauer .wochengeldNachJob).ab ⟨2025, 12, 31⟩) 12 .sonst none
+        = some .ja ∧
+    ASVG.Schutzfrist122.mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ (((dauer .wochengeldNachJob).ab ⟨2025, 12, 31⟩).plusTage 1) 12
+        .sonst none = some .nein := by decide +kernel
 
 /-- Heeresfahrlehrer (§ 116 Abs 5 KFG): Die Fachfunktion rechnet mit der Dauer der Tabelle. -/
 theorem wirkt_heeresfahrlehrer (a b : Datum) :
@@ -1794,6 +1838,17 @@ theorem frei_passt_vertragsbedienstete_laender :
     OoeLVBG.Beendigung.klageEnde false ⟨2026, 6, 24⟩ ⟨2026, 9, 30⟩ = (frei .ooeAnfechtung).nachHeiligabend.map .am ∧
     SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
     (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
+
+/-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
+    rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei
+    Dienstantritt und Prüfung auf den nächsten Werktag rückt, ist offen). -/
+theorem dauer_passt_stmk_gemeindedienst :
+    StmkGVBG.Aufnahme.vertragAusserKraft .keine argKalender true ⟨2027, 1, 12⟩ (some ((dauer .stmkDienstantritt).ab ⟨2027, 1, 12⟩)) .ja = .nein ∧
+    StmkGVBG.Aufnahme.vertragAusserKraft .keine argKalender true ⟨2027, 1, 12⟩ (some ⟨2027, 1, 27⟩) .ja = .ja ∧
+    StmkGVBG.Aufnahme.wiederholungZulaessig .keine argKalender ⟨2027, 1, 12⟩ ((dauer .stmkDienstpruefung).ab ⟨2027, 1, 12⟩) 1 = some .ja ∧
+    StmkGVBG.Aufnahme.wiederholungZulaessig .keine argKalender ⟨2027, 1, 12⟩ ⟨2029, 1, 13⟩ 1 = some .nein ∧
+    StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ((dauer .stmkStrafregisterauskunft).ab ⟨2027, 1, 12⟩) = true ∧
+    StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = false := by decide +kernel
 
 /-- Vorarlberg § 38 Abs 7: Bei Kenntnis am 12. Jänner 2027 ist die Geltendmachung am 12. Jänner 2029 rechtzeitig, am 16. nicht mehr;
     die Festsetzung ist binnen eines Jahres nach der Geltendmachung zu beantragen (Satz 2). -/
