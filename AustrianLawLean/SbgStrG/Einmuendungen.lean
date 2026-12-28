@@ -125,8 +125,7 @@ example : strassenrechtsbehoerdeEntscheidet ⟨2026, 1, 1⟩ true true = some tr
 /-! ## § 16: Vorarbeiten -/
 
 /-- **§ 16 Abs 1 Satz 3**: Dürfen die bewilligten Arbeiten beginnen? Ohne Bewilligung nicht; hat der Betroffene eine Sicherstellung
-    verlangt und ist sie nicht geleistet, `offen` (siehe `## Spannungen`).
-    @key 10000206/p16@LSB12002278/abs1/satz3 -/
+    verlangt und ist sie nicht geleistet, `offen` (siehe `## Spannungen`). -/
 def beginnZulaessig (bewilligt sicherstellungVerlangt sicherstellungGeleistet : Bool) : Wertung :=
   if !bewilligt then nein
   else if sicherstellungVerlangt && !sicherstellungGeleistet then offen
@@ -136,8 +135,7 @@ example : beginnZulaessig false false false = nein ∧ beginnZulaessig true fals
     ∧ beginnZulaessig true true true = ja ∧ beginnZulaessig true true false = offen := by decide
 
 /-- **§ 16 Abs 3**: Darf die Behörde Vorarbeiten auf diesem Grundstück bewilligen? Besteht für dessen Zweck ein Enteignungsrecht nach
-    einem anderen Gesetz, nur im Einvernehmen. `offen`: Die Bewilligung liegt im Ermessen (Abs 1 ‚kann‘).
-    @key 10000206/p16@LSB12002278/abs3 -/
+    einem anderen Gesetz, nur im Einvernehmen. `offen`: Die Bewilligung liegt im Ermessen (Abs 1 ‚kann‘). -/
 def bewilligungMoeglich (anderesEnteignungsrecht einvernehmen : Bool) : Wertung :=
   if anderesEnteignungsrecht && !einvernehmen then nein else offen
 
@@ -146,8 +144,7 @@ example : bewilligungMoeglich true false = nein ∧ bewilligungMoeglich true tru
 
 /-- **§ 16 Abs 2 Satz 5**: Ist der Bescheid am `tag` hinsichtlich der Höhe außer Kraft? Nur durch eine Anrufung binnen der sechs Monate
     (`SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig`; dass eine verspätete nichts bewirkt, ist **Lesart**); `anrufung` ist deren Tag,
-    `none`: keine. Eine Anrufung vor der Zustellung bewirkt nichts.
-    @key 10000206/p16@LSB12002278/abs2/satz5 -/
+    `none`: keine. Eine Anrufung vor der Zustellung bewirkt nichts. -/
 def bescheidHoeheAusserKraft (k : Fristkalender) (zustellung : Datum) (anrufung : Option Datum) (tag : Datum) : Option Wertung :=
   match anrufung with
   | none => some nein
