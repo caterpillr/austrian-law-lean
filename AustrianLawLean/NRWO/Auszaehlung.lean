@@ -156,7 +156,12 @@ structure Summen where
     @key 10001199/p90/abs1/z2
     @key 10001199/p90/abs1/z3
     @key 10001199/p90/abs1/z4
-    @key 10001199/p90/abs1/satz9 -/
+    @key 10001199/p90/abs1/satz9
+    @key 10001199/p96/abs4/satz1
+    @key 10001199/p96/abs4/z1
+    @key 10001199/p96/abs4/z2
+    @key 10001199/p96/abs4/z3
+    @key 10001199/p96/abs4/z4 -/
 def summen (ungueltig : Nat) (parteien : List Nat) : Summen :=
   ⟨ungueltig + parteien.sum, ungueltig, parteien.sum⟩
 
@@ -179,7 +184,7 @@ def sofortmeldungAn (inSprengelEingeteilt : Bool) : Meldeziel :=
     @key 10001199/p86/abs4
     @key 10001199/p99/abs4
     @key 10001199/p103/abs4 -/
-def niederschriftVollstaendig (alleUnterschrieben grundAngegeben : Bool) : Bool := alleUnterschrieben || grundAngegeben
+def unterschriftenErfordernisErfuellt (alleUnterschrieben grundAngegeben : Bool) : Bool := alleUnterschrieben || grundAngegeben
 
 /-- § 85 Abs 5: Auf Wunsch bekommen Wahlbeobachter eine unterfertigte Zusammenstellung der örtlichen Behörde.
     @key 10001199/p85/abs5
@@ -195,16 +200,23 @@ def blaueKuvertsZuPruefen (nurFuerWahlkartenwaehler : Bool) : Bool := !nurFuerWa
     @key 10001199/p85/abs9 -/
 def sofortUebermitteln (heuteMitNiederschriftSichergestellt : Bool) : Bool := !heuteMitNiederschriftSichergestellt
 
-/-- § 86 Abs 5: Die Gemeindeergebnisse nach Sprengeln werden am Wahltag, jedoch nicht vor 17.00 Uhr, veröffentlicht.
-    `minute` seit Mitternacht; an anderen Tagen nicht geregelt.
+/-- § 86 Abs 5: In Gemeinden mit Wahlsprengeln (Gemeindewahlbehörde) und in Statutarstädten außer Wien
+    (Bezirkswahlbehörde) ist am Wahltag nach Bildung der Niederschriften, jedoch nicht vor 17.00 Uhr, für die
+    Veröffentlichung der Gemeindeergebnisse nach Sprengeln zu sorgen. `some true`: die Pflicht ist fällig; `some false`:
+    noch nicht. Für andere Gemeinden und andere Tage sagt der Absatz nichts (`none`). `minute` seit Mitternacht.
     @key 10001199/p86/abs5 -/
-def veroeffentlichungZulaessig (wahltag tag minute : Nat) : Option Bool :=
-  if tag != wahltag then none else some (decide (17 * 60 ≤ minute))
+def veroeffentlichungFaellig (mitSprengelnOderStatutarstadtAusserWien niederschriftenGebildet : Bool)
+    (wahltag tag minute : Nat) : Option Bool :=
+  if tag != wahltag || !mitSprengelnOderStatutarstadtAusserWien then none
+  else some (niederschriftenGebildet && decide (17 * 60 ≤ minute))
 
 theorem veroeffentlichung_grenze (w : Nat) :
-    veroeffentlichungZulaessig w w (17 * 60 - 1) = some false ∧ veroeffentlichungZulaessig w w (17 * 60) = some true ∧
-    veroeffentlichungZulaessig w (w + 1) (18 * 60) = none := by
-  simp [veroeffentlichungZulaessig]
+    veroeffentlichungFaellig true true w w (17 * 60 - 1) = some false ∧
+    veroeffentlichungFaellig true true w w (17 * 60) = some true ∧
+    veroeffentlichungFaellig true false w w (18 * 60) = some false ∧
+    veroeffentlichungFaellig false true w w (18 * 60) = none ∧
+    veroeffentlichungFaellig true true w (w + 1) (18 * 60) = none := by
+  simp [veroeffentlichungFaellig]
 
 /-! ## Verschiebung und Ausfall (§ 87) -/
 
@@ -232,8 +244,10 @@ def beigeSofortWeiter (wahlaktNochAmWahltagUebermittelbar : Bool) : Option Bool 
 
 /-! ## Briefwahl am Tag nach der Wahl (§ 90) -/
 
-/-- § 90 Abs 1 Satz 1: Ab dem Tag nach der Wahl, 9.00 Uhr, prüft die Bezirkswahlbehörde Briefwahlkarten. Vorher darf
-    nicht begonnen werden (VfGH WI6/2016 zum gleich gebauten § 14a BPräsWG).
+/-- § 90 Abs 1 Satz 1: Ab dem Tag nach der Wahl, 9.00 Uhr, prüft die Bezirkswahlbehörde die Briefwahlkarten, die bei ihr
+    geblieben sind oder danach einlangten. Die nach § 40 Abs 6 (samt den nach § 60 Abs 4 weitergeleiteten) bei der
+    Gemeinde vorsortierten Wahlkarten prüft dagegen die örtliche Wahlbehörde schon am Wahltag nach Wahlschluss
+    (§ 84 Abs 3, `geprueft .oertlich`). Vorher darf die Bezirkswahlbehörde nicht beginnen (VfGH WI6/2016 zum gleich gebauten § 14a BPräsWG).
     @key 10001199/p90/abs1/satz1 -/
 def briefwahlAuszaehlbar (wahltag tag minute : Nat) : Bool :=
   decide (wahltag + 1 < tag) || (tag == wahltag + 1 && decide (9 * 60 ≤ minute))
@@ -274,11 +288,11 @@ theorem hilfskraefte_faelle :
     hilfskraftZulaessig .vorbereitung true false = true ∧ hilfskraftZulaessig .vorbereitung false false = false := by
   decide
 
-theorem ablauf_faelle :
+theorem nrwo_ablauf_faelle :
     stimmabgabeSchliessen true false = false ∧ darfBleiben .wahlzeuge = true ∧ darfBleiben .waehler = false ∧
     abgleichStimmt 800 200 1000 = true ∧ abgleichStimmt 801 200 1000 = false ∧ grundAnzugeben 90 10 100 = false ∧
     grundAnzugeben 90 9 100 = true ∧ sofortmeldungAn true = .gemeindewahlbehoerde ∧
-    niederschriftVollstaendig false false = false ∧ blaueKuvertsZuPruefen true = false ∧
+    unterschriftenErfordernisErfuellt false false = false ∧ blaueKuvertsZuPruefen true = false ∧
     sofortUebermitteln false = true ∧ ersatzweg true .ja = .ja ∧ ersatzweg false .ja = .nein ∧
     verspaeteteZaehlenAm 100 = 115 ∧ unterVerschluss true = some true ∧
     beigeSofortWeiter false = some true ∧ beigeSofortWeiter true = none ∧
@@ -290,7 +304,7 @@ theorem nrwo_auszaehlung_randfaelle :
     geprueft .oertlich 1 = true ∧ geprueft .oertlich 4 = true ∧ geprueft .oertlich 5 = false ∧
     geprueft .oertlich 6 = true ∧ geprueft .oertlich 9 = true ∧ geprueft .oertlich 10 = false ∧
     geprueft .oertlich 0 = false ∧ geprueft .bezirk 10 = false ∧
-    niederschriftVollstaendig false true = true ∧ niederschriftVollstaendig true false = true ∧
+    unterschriftenErfordernisErfuellt false true = true ∧ unterschriftenErfordernisErfuellt true false = true ∧
     zusammenstellungAufWunsch true true = true ∧ zusammenstellungAufWunsch false true = false ∧
     unterVerschluss true = some true ∧ unterVerschluss false = none := by decide
 

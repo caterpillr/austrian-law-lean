@@ -57,6 +57,8 @@ Die Zahl der Beisitzer ist die im Text genannte; § 10 Abs 5 wird als Unvereinba
 * @nicht-modelliert 10001199/p7/abs2: Zuweisung von Hilfskräften und Kostentragung.
 * @nicht-modelliert 10001199/p8/abs4: Ein nach Landesrecht eingesetzter Organwalter handelt an Stelle des
   Bürgermeisters; Vertretungsregel ohne Voraussetzungen im Text.
+* @nicht-modelliert 10001199/p9/abs1/satz1: Je Wahlsprengel eine Sprengelwahlbehörde; die Zahl ist die der Sprengel, keine
+  weitere Regel.
 * @nicht-modelliert 10001199/p10/abs1: Wo Bezirkswahlbehörden bestehen und ihre örtliche Zuständigkeit: Organisation.
 * @nicht-modelliert 10001199/p10/abs4: Sitz der Bezirkswahlbehörde.
 * @nicht-modelliert 10001199/p11/abs1: Einsetzung und Sitz der Landeswahlbehörde.
@@ -112,11 +114,13 @@ inductive Rolle where
 
 /-- § 6 Abs 3: Mitglied kann nur sein, wer das Wahlrecht zum Nationalrat besitzt; wer es nicht mehr hat, scheidet aus.
     Satz 3 stellt die nicht den Vorsitz führenden Stellvertreter und die Ersatzbeisitzer den Mitgliedern gleich,
-    die Rolle ändert also nichts (`rolle_unerheblich`).
+    die Rolle ändert also nichts (`rolle_unerheblich`). Ohne Wahlrecht ist die Antwort `some false`; mit Wahlrecht
+    ist sie offen (`none`), weil § 6 Abs 6, § 10 Abs 5 und § 12 Abs 3 weiter einschränken.
     @key 10001199/p6/abs3/satz1
     @key 10001199/p6/abs3/satz2
     @key 10001199/p6/abs3/satz3 -/
-def mitgliedZulaessig (_r : Rolle) (wahlberechtigt : Bool) : Bool := wahlberechtigt
+def mitgliedZulaessig (_r : Rolle) (wahlberechtigt : Bool) : Option Bool :=
+  if wahlberechtigt then none else some false
 
 theorem rolle_unerheblich (r s : Rolle) (w : Bool) : mitgliedZulaessig r w = mitgliedZulaessig s w := rfl
 
@@ -181,16 +185,11 @@ def stellvertreterOertlich (zahl : Nat) (reihenfolgeBestimmt : Bool) : Bool :=
     @key 10001199/p12/abs4 -/
 def stellvertreterHoeher (zahl : Nat) (reihenfolgeBestimmt : Bool) : Bool := decide (2 ≤ zahl) && reihenfolgeBestimmt
 
-theorem stellvertreter_grenzen :
+theorem nrwo_stellvertreter_grenzen :
     stellvertreterOertlich 0 true = false ∧ stellvertreterOertlich 1 false = true ∧
     stellvertreterOertlich 2 false = false ∧ stellvertreterOertlich 2 true = true ∧
     stellvertreterOertlich 3 true = false ∧ stellvertreterHoeher 1 true = false ∧ stellvertreterHoeher 2 true = true ∧
     stellvertreterHoeher 2 false = false := by decide
-
-/-- § 9 Abs 1: In Gemeinden mit Wahlsprengeln ist je Sprengel eine Sprengelwahlbehörde einzusetzen.
-    @key 10001199/p9/abs1/satz1 -/
-def sprengelbehoerdenEinzusetzen (inSprengelEingeteilt : Bool) (sprengel : Nat) : Nat :=
-  if inSprengelEingeteilt then sprengel else 0
 
 /-- § 9 Abs 1 Satz 2: Außerhalb Wiens kann in einem der Sprengel auch die Gemeindewahlbehörde die Geschäfte der
     Sprengelwahlbehörde versehen. `bereitsSo` ist die Zahl der Sprengel, in denen sie es schon tut. In Wien sagt
@@ -200,7 +199,6 @@ def gemeindebehoerdeAlsSprengel (wien : Bool) (bereitsSo : Nat) : Option Bool :=
   if wien then none else some (bereitsSo == 0)
 
 theorem sprengel_faelle :
-    sprengelbehoerdenEinzusetzen true 4 = 4 ∧ sprengelbehoerdenEinzusetzen false 4 = 0 ∧
     gemeindebehoerdeAlsSprengel false 0 = some true ∧ gemeindebehoerdeAlsSprengel false 1 = some false ∧
     gemeindebehoerdeAlsSprengel true 0 = none := by decide
 
@@ -287,10 +285,10 @@ theorem vorsitz_faelle :
     vorsitzZustaendig true .ja .ja = .nein ∧ vorsitzZustaendig true .nein .nein = .ja ∧
     geloebnisAbgelegt false true = true ∧ geloebnisAbgelegt false false = false := by decide
 
-/-- Die im Text genannten Zahlen und Fälle: zwei Richter, die aufgezählten §§ und das Wahlrecht als einzige Bedingung
+/-- Die im Text genannten Zahlen und Fälle: zwei Richter, die aufgezählten §§ und das Wahlrecht als notwendige Bedingung
     der Mitgliedschaft. -/
 theorem nrwo_behoerden_randfaelle :
     bundRichter = 2 ∧ terminParagrafen = [13, 14, 16, 39, 47, 61, 106, 109, 111, 112] ∧
-    mitgliedZulaessig .beisitzer true = true ∧ mitgliedZulaessig .beisitzer false = false := by decide
+    mitgliedZulaessig .beisitzer true = none ∧ mitgliedZulaessig .beisitzer false = some false := by decide
 
 end AustrianLawLean.NRWO.Wahlbehoerden

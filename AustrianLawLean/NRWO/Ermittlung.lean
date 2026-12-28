@@ -50,6 +50,8 @@ Die VfGH-Rechtssätze zu diesen Paragraphen nicht abgefragt.
 * @nicht-modelliert 10001199/p96/abs2/satz7: Gründe in der Niederschrift.
 * @nicht-modelliert 10001199/p96/abs2/satz8: Einlegen in das Behältnis.
 * @nicht-modelliert 10001199/p96/abs3: Hinzufügen der Kuverts aus anderen Wahlkreisen.
+* @nicht-modelliert 10001199/p96/abs4/z5: Eigene Zahl der ungültigen und nicht zuordenbaren Stimmen aus Kuverts ohne
+  amtlichen Stimmzettel; sie wird nur festgestellt. Die Summen nach Z 1 bis 4 rechnet `NRWO.Auszaehlung.summen`.
 * @nicht-modelliert 10001199/p96/abs5/satz1: Zusammenfassen und Bekanntgeben.
 * @nicht-modelliert 10001199/p96/abs5/satz2: Vorzugsstimmen der Bundesparteiliste (Protokoll).
 * @nicht-modelliert 10001199/p96/abs6: Prüfung, Richtigstellung und endgültige Ermittlung, Veröffentlichung in Wien.
@@ -111,30 +113,17 @@ def landesPruefung (ziffer : Nat) : Bool := geprueft .bezirk ziffer
 
 theorem landes_wie_bezirk : landesPruefung 5 = true ∧ landesPruefung 9 = true ∧ landesPruefung 10 = false := by decide
 
-/-- § 96 Abs 4 Z 1 bis 5: Summen wie in § 84 Abs 5; dazu die ungültigen und nicht zuordenbaren Stimmen aus Kuverts ohne
-    amtlichen Stimmzettel.
-    @key 10001199/p96/abs4/satz1
-    @key 10001199/p96/abs4/z1
-    @key 10001199/p96/abs4/z2
-    @key 10001199/p96/abs4/z3
-    @key 10001199/p96/abs4/z4
-    @key 10001199/p96/abs4/z5 -/
-def landesSummen (ungueltig ohneAmtlichenStimmzettel : Nat) (parteien : List Nat) : Summen × Nat :=
-  (summen ungueltig parteien, ohneAmtlichenStimmzettel)
-
-theorem landessummen_faelle : (landesSummen 3 2 [10, 5]).1 = ⟨18, 3, 15⟩ ∧ (landesSummen 3 2 [10, 5]).2 = 2 := by decide
-
 /-- § 105 Abs 1: Die Landeswahlbehörde verlautbart Ergebnisse, gewählte und nicht gewählte Bewerber und die nicht
     zugewiesenen Mandate, an der Amtstafel und im Internet mit dem Zeitpunkt des Anschlags.
     @key 10001199/p105/abs1/satz1
     @key 10001199/p105/abs1/satz2
     @key 10001199/p105/abs1/satz3 -/
-def verlautbarungVollstaendig (amtstafel internet zeitpunktAngegeben : Bool) : Bool :=
+def verlautbarungsFormGewahrt (amtstafel internet zeitpunktAngegeben : Bool) : Bool :=
   amtstafel && internet && zeitpunktAngegeben
 
 theorem verlautbarung_faelle :
-    verlautbarungVollstaendig true true true = true ∧ verlautbarungVollstaendig true false true = false ∧
-    verlautbarungVollstaendig true true false = false ∧ vorlaeufigZaehlt true true = false ∧ vorlaeufigZaehlt false true = true := by
+    verlautbarungsFormGewahrt true true true = true ∧ verlautbarungsFormGewahrt true false true = false ∧
+    verlautbarungsFormGewahrt true true false = false ∧ vorlaeufigZaehlt true true = false ∧ vorlaeufigZaehlt false true = true := by
   decide
 
 /-- § 113: Den Wahlschein, der zum Eintritt in den Nationalrat berechtigt, erhält jeder gewählte oder nach § 111

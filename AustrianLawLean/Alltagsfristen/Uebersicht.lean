@@ -155,6 +155,7 @@ import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.NRWO.Waehlerverzeichnis
 import AustrianLawLean.NRWO.Wahlkarte
+import AustrianLawLean.NRWO.Vorbereitung
 import AustrianLawLean.NRWO.Beschluesse
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
@@ -293,6 +294,7 @@ inductive Zeile
   | waehlerverzeichnisBeschwerde
   | wahlkarteAntrag
   | wahlbehoerdeEntschaedigungAntrag
+  | wahlkartenAuskunft
   | zivildienstWiderruf
   | zivildienstAufnahme
   | zivildienstErklaerungSperre
@@ -548,6 +550,7 @@ def dauer : Zeile → Dauer
   | .waehlerverzeichnisBeschwerde => .tage 2
   | .wahlkarteAntrag => .tage 4
   | .wahlbehoerdeEntschaedigungAntrag => .monate 3
+  | .wahlkartenAuskunft => .tage 29
   | .zivildienstWiderruf => .tage 14
   | .zivildienstAufnahme => .monate 12
   | .zivildienstErklaerungSperre => .jahre 1
@@ -998,6 +1001,7 @@ def beginn : Zeile → Beginn
   | .waehlerverzeichnisBeschwerde => .zustellung
   | .wahlkarteAntrag => .rueckwaertsWahltag
   | .wahlbehoerdeEntschaedigungAntrag => .wahltag
+  | .wahlkartenAuskunft => .wahltag
   | .zivildienstWiderruf => .zustellung
   | .zivildienstAufnahme => .rechtskraft
   | .zivildienstErklaerungSperre => .widerrufZivildienst
@@ -1159,7 +1163,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
-  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .wahlbehoerdeEntschaedigungAntrag | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .wahlbehoerdeEntschaedigungAntrag | .wahlkartenAuskunft | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
   | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
@@ -1988,6 +1992,15 @@ theorem dauer_passt_wahlbehoerde_entschaedigung :
     NRWO.Beschluesse.antragRechtzeitig ⟨2024, 9, 29⟩ (tagNr 2024 12 29) = some true ∧
     NRWO.Beschluesse.antragRechtzeitig ⟨2024, 9, 29⟩ (tagNr 2024 12 30) = some false ∧
     (frei .wahlbehoerdeEntschaedigungAntrag).nachHeiligabend = none := by decide
+
+/-- Wahlkarte: Auskunft der Gemeinde, ob eine ausgestellt wurde, bis zum 29. Tag nach dem Wahltag (§ 40 Abs 1 NRWO). -/
+theorem dauer_passt_wahlkarten_auskunft (w : Nat) :
+    dauer .wahlkartenAuskunft = .tage 29 ∧
+    NRWO.Vorbereitung.wahlkartenAuskunft w (w + (dauer .wahlkartenAuskunft).zahl) true true = some true ∧
+    NRWO.Vorbereitung.wahlkartenAuskunft w (w + (dauer .wahlkartenAuskunft).zahl + 1) true true = none ∧
+    (frei .wahlkartenAuskunft).nachHeiligabend = none :=
+  have g := NRWO.Vorbereitung.nrwo_wahlkarten_auskunft w
+  ⟨rfl, g.1, g.2.1, rfl⟩
 
 /-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
     nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/

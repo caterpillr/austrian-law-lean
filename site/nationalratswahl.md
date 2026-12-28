@@ -212,10 +212,11 @@ Beisitzer schlagen die Parteien vor, die sich an der Wahlbewerbung beteiligen wo
 Stichtag ([§ 14](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12013911/NOR12013911.html); [Modell](AustrianLawLean/NRWO/Beisitzer.lean)). Wer das Wahlrecht hat und in der Sitzgemeinde der Behörde seinen
 Hauptwohnsitz hat, muss das Ehrenamt annehmen ([§ 6](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271263/NOR40271263.html)).
 
-Für die Arbeit am Wahltag sowie am ersten und vierten Tag danach gibt es eine Entschädigung, wenn die Tätigkeit in vollem
-Umfang ausgeübt wird: in einem Wahllokal 33, 66 oder 100 Euro, je nach Öffnungsdauer, für Auswertungen von Wahlkarten zur
-Briefwahl über zwei Stunden in anderen Behörden 50 Euro. Die Beträge ändern sich mit dem Verbraucherpreisindex, sobald er
-um mehr als zehn Prozent abweicht ([§ 20](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250820/NOR40250820.html); [Modell](AustrianLawLean/NRWO/Beschluesse.lean)).
+Für die Arbeit am Wahltag sowie am ersten und vierten Tag danach gibt es eine Entschädigung, wenn Sie die Tätigkeit in vollem
+Umfang ausüben: im Wahllokal oder in einer besonderen Wahlbehörde 33, 66 oder 100 Euro, je nach Dauer. In einer Bezirks-,
+Landes- oder Bundeswahlbehörde gibt es 50 Euro, wenn Sie mehr als zwei Stunden Wahlkarten der Briefwahl auswerten. Die Beträge
+ändern sich mit dem Verbraucherpreisindex, sobald er um mehr als zehn Prozent vom Stand Jänner 2024 (oder vom zuletzt
+verwendeten Stand) abweicht ([§ 20](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250820/NOR40250820.html); [Modell](AustrianLawLean/NRWO/Beschluesse.lean)).
 
 Kommt die Behörde trotz ordnungsgemäßer Einberufung nicht beschlussfähig zusammen und kann die Amtshandlung nicht warten,
 führt der Wahlleiter sie selbst durch ([§ 18](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12013915/NOR12013915.html)). Der
@@ -227,8 +228,9 @@ Ermächtigung im Vorhinein scheidet für Amtshandlungen aus, die unmittelbar der
 | Wann | Was passiert | Bestimmung |
 |---|---|---|
 | Wahltag, nach Schluss | Stimmen werden gezählt; im Wahllokal bleiben Behörde, Hilfskräfte, Vertrauenspersonen, Wahlzeugen und akkreditierte Personen | [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
-| Wahltag, ab 17 Uhr | Gemeindeergebnisse dürfen veröffentlicht werden | [§ 86](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250861/NOR40250861.html) |
-| 1 Tag danach, ab 9 Uhr | Bezirkswahlbehörde prüft und zählt die Wahlkarten der Briefwahl | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
+| Wahltag, nach Schluss | Örtliche Wahlbehörde zählt Wahlkarten der Briefwahl mit, die bis zum zweiten Tag vor der Wahl bei Gemeinde oder Bezirkswahlbehörde waren und bei der Gemeinde vorsortiert wurden | [§ 40](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250835/NOR40250835.html), [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
+| Wahltag, frühestens 17 Uhr | Ergebnisse der Gemeinden mit Wahlsprengeln und der Städte mit eigenem Statut (außer Wien) werden veröffentlicht, sobald die Niederschriften fertig sind | [§ 86](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250861/NOR40250861.html) |
+| 1 Tag danach, ab 9 Uhr | Bezirkswahlbehörde prüft und zählt die übrigen Wahlkarten der Briefwahl | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
 | 4 Tage danach, ab 9 Uhr | Landeswahlbehörde prüft die aus anderen Ländern weitergeleiteten Wahlkarten | [§ 96](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250866/NOR40250866.html) |
 | 15 Tage danach | Zahl der verspäteten Wahlkarten wird festgestellt | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
 
@@ -238,9 +240,9 @@ Die Ergebnisse werden in Niederschriften festgehalten und weitergemeldet ([Model
 
 Muss das Abstimmungsverfahren ganz oder teilweise wiederholt werden, schreibt die Bundesregierung die Wiederholungswahl
 unverzüglich aus, für einen Sonntag oder Feiertag ([§ 116](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188352/NOR40188352.html)). In der Regel ist wahlberechtigt, wer im abgeschlossenen
-Wählerverzeichnis der ersten Wahl stand, und die Wahlbehörden bleiben so zusammengesetzt wie damals. Anderes gilt, wenn die
-Verordnung einen neuen Stichtag bestimmt, weil Behörden neu zu bestellen oder Verzeichnisse neu zu erstellen oder aufzulegen
-sind ([§ 116](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188352/NOR40188352.html), [§ 117](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014014/NOR12014014.html)). Werden nicht alle Wahlkreise wiederholt, kann mit
+Wählerverzeichnis der ersten Wahl stand, und die Wahlbehörden bleiben so zusammengesetzt wie damals. Sind Verzeichnisse neu
+zu erstellen, gilt das für die Wähler nicht. Sind Behörden neu zu bestellen, gilt es nicht für die Zusammensetzung. Außerdem
+bindet die Rechtsansicht des Verfassungsgerichtshofs ([§ 115](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014012/NOR12014012.html), [§ 116](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188352/NOR40188352.html), [§ 117](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014014/NOR12014014.html)). Werden nicht alle Wahlkreise wiederholt, kann mit
 Wahlkarte im ganzen Bundesgebiet und im Ausland gewählt werden ([§ 116](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188352/NOR40188352.html); [Modell](AustrianLawLean/NRWO/Wiederholung.lean)).
 
 ## Was nicht dabei ist

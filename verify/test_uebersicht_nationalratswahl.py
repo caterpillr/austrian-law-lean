@@ -92,7 +92,7 @@ if "some 5000" not in euwo or "50 Euro" not in SEITE:
     fehler.append("Entschädigung 50 Euro")
 for text in ("in der Sprengelwahlbehörde drei, in der Gemeinde-, Bezirks- und Landeswahlbehörde je neun",
              "Bundeswahlbehörde 17, davon zwei Richter", "bis zum zehnten Tag nach dem\nStichtag",
-             "| 1 Tag danach, ab 9 Uhr |", "| Wahltag, ab 17 Uhr |", "| 4 Tage danach, ab 9 Uhr |", "| 15 Tage danach |"):
+             "| 1 Tag danach, ab 9 Uhr |", "| Wahltag, frühestens 17 Uhr |", "| 4 Tage danach, ab 9 Uhr |", "| 15 Tage danach |"):
     if text not in SEITE:
         fehler.append(f"Fehlt: {text!r}")
 AUS = LEAN("NRWO/Auszaehlung")
@@ -127,7 +127,7 @@ if "<div id=\"mandatsrechner\"" not in SEITE or SEITE.count("data-teil=") != 2:
 if "diagramme/nationalratswahl.html" not in SEITE or not (ROOT / "site/nationalratswahl-diagramm.md").is_file():
     fehler.append("Der Entscheidungsbaum ist nicht verlinkt")
 
-REST = "8cfcd00a9345ddb7"
+REST = "fc75dff4f66366c1"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:

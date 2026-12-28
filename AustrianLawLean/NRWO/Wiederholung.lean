@@ -40,7 +40,8 @@ dafür ‚nicht geregelt‘.
 * @nicht-modelliert 10001199/p114/abs2/z5/satz2: Gültigkeit nach den einschlägigen Wahlordnungen (Verweis).
 * @nicht-modelliert 10001199/p114/abs2/z6: Unterlagen verbleiben beim Wahlakt der Nationalratswahl.
 * @nicht-modelliert 10001199/p115/abs1: Sinngemäße Anwendung der Hauptstücke I bis VI und VIII (Verweis).
-* @nicht-modelliert 10001199/p115/abs2: Bindung der Wahlbehörden an Feststellungen und Rechtsanschauung des VfGH.
+* @nicht-modelliert 10001199/p115/abs2: Bindung der Wahlbehörden an Feststellungen und Rechtsanschauung des VfGH; ob
+  sie abweichen, ist Eingabe von `wahlberechtigtWiederholung`.
 * @nicht-modelliert 10001199/p116/abs2/satz4: Angabe der Wahlkreise in der Verordnung.
 * @nicht-modelliert 10001199/p117/t1/satz1: Vorbehalt der §§ 115 Abs 2 und 116 Abs 2.
 * @nicht-modelliert 10001199/p117/z2: Dieselbe Einteilung in Wahlsprengel.
@@ -97,7 +98,7 @@ theorem vereinigung_grenze : vereinigungZulaessig 200 100 = true ∧ vereinigung
 def ausfolgung (nurNationalratsberechtigt : Bool) (andereWahlen : Nat) : Nat × Nat × Bool :=
   if nurNationalratsberechtigt then (1, 1, true) else (1 + andereWahlen, 1, false)
 
-theorem ausfolgung_faelle : ausfolgung true 2 = (1, 1, true) ∧ ausfolgung false 2 = (3, 1, false) := by decide
+theorem nrwo_ausfolgung_faelle : ausfolgung true 2 = (1, 1, true) ∧ ausfolgung false 2 = (3, 1, false) := by decide
 
 /-! ## Wiederholungswahl (§§ 116 bis 121) -/
 
@@ -128,22 +129,25 @@ theorem wiederholung_neues_recht :
 def wahlkarteUeberall (nichtAlleWahlkreise : Bool) : Option Bool := if nichtAlleWahlkreise then some true else none
 
 /-- § 117 Z 1: Wahlberechtigt ist nur, wer im abgeschlossenen Verzeichnis der wiederholten Wahl stand. Sind nach § 116
-    Abs 2 neue Verzeichnisse zu erstellen, gilt Z 1 nicht (`none`). Die neue Lage (etwa ein inzwischen 16 gewordener)
-    ändert nichts.
+    Abs 2 neue Verzeichnisse zu erstellen, gilt Z 1 nicht (`none`). Weicht die Rechtsanschauung oder Feststellung des
+    Verfassungsgerichtshofs davon ab (§ 115 Abs 2), ist die Frage nach Z 1 allein nicht zu entscheiden (`none`). Die
+    neue Lage (etwa ein inzwischen 16 gewordener) ändert nichts.
     @key 10001199/p117/z1/satz1
     @key 10001199/p117/z1/satz2
     @key 10001199/p118/abs1/satz1 -/
-def wahlberechtigtWiederholung (verzeichnisseNeu imAltenVerzeichnis _heuteWahlberechtigt : Bool) : Option Bool :=
-  if verzeichnisseNeu then none else some imAltenVerzeichnis
+def wahlberechtigtWiederholung (verzeichnisseNeu erkenntnisWeichtAb imAltenVerzeichnis _heuteWahlberechtigt : Bool) :
+    Option Bool :=
+  if verzeichnisseNeu || erkenntnisWeichtAb then none else some imAltenVerzeichnis
 
 /-- Ob jemand heute wahlberechtigt wäre, ändert nichts. -/
-theorem heutige_lage_unerheblich (n a : Bool) :
-    wahlberechtigtWiederholung n a true = wahlberechtigtWiederholung n a false := rfl
+theorem heutige_lage_unerheblich (n v a : Bool) :
+    wahlberechtigtWiederholung n v a true = wahlberechtigtWiederholung n v a false := rfl
 
 theorem nrwo_keine_nachzuegler :
-    wahlberechtigtWiederholung false false true = some false ∧
-    wahlberechtigtWiederholung false true false = some true ∧
-    wahlberechtigtWiederholung true false true = none := by decide
+    wahlberechtigtWiederholung false false false true = some false ∧
+    wahlberechtigtWiederholung false false true false = some true ∧
+    wahlberechtigtWiederholung true false false true = none ∧
+    wahlberechtigtWiederholung false true true true = none := by decide
 
 /-- § 118 Abs 3 und 4: Die Gemeindewahlbehörde (in Wien der Magistrat) bestimmt Sprengelbehörde und Wahlzeit der
     Wahlkartenwähler und macht sie kund, spätestens am fünften Tag vor dem Wahltag.
@@ -152,7 +156,7 @@ theorem nrwo_keine_nachzuegler :
     @key 10001199/p118/abs4/satz2 -/
 def wahlkartenFestsetzungBis (wahltag : Nat) : Nat := wahltag - 5
 
-theorem festsetzung_grenze (t : Nat) : wahlkartenFestsetzungBis (t + 5) = t := by simp [wahlkartenFestsetzungBis]
+theorem nrwo_festsetzung_grenze (t : Nat) : wahlkartenFestsetzungBis (t + 5) = t := by simp [wahlkartenFestsetzungBis]
 
 /-- § 120 Abs 4: Abs 1 bis 3 gelten nur, wenn bei der Behörde Wahlkartenwähler gewählt haben; gab niemand ein Kuvert
     ab, ist das in einer Niederschrift festzuhalten.
@@ -167,11 +171,12 @@ def vorlaeufigFuerAndereWahlkreise (nurEinzelneWahlkreise : Bool) : Bool := !nur
 
 /-! ## Schluss (§§ 122, 124, 125, 127) -/
 
-/-- § 122 Abs 1: Schriftliche Anbringen nach den zur Verfügung stehenden technischen Mitteln, soweit nichts anderes
-    bestimmt ist; dann gilt die andere Bestimmung (`none`).
+/-- § 122 Abs 1: Schriftliche Anbringen können nach Maßgabe der zur Verfügung stehenden technischen Mittel eingebracht
+    werden, soweit nichts anderes bestimmt ist; das ist dann erlaubt (`some true`). Ohne solche Mittel oder bei anderer
+    Bestimmung sagt der Absatz nichts, er verbietet den schriftlichen Weg nicht (`none`).
     @key 10001199/p122/abs1 -/
-def anbringenZulaessig (mittelVerfuegbar anderesBestimmt : Bool) : Option Bool :=
-  if anderesBestimmt then none else some mittelVerfuegbar
+def technischesAnbringenEroeffnet (mittelVerfuegbar anderesBestimmt : Bool) : Option Bool :=
+  if mittelVerfuegbar && !anderesBestimmt then some true else none
 
 /-- § 122 Abs 2: Dasselbe für Sofortmeldungen, wenn so die schnellste Art gewährleistet ist.
     @key 10001199/p122/abs2 -/
@@ -223,11 +228,11 @@ def erfassende (wirksamAb tag : Nat) : Erfassende :=
 theorem gemischtes_faelle (w : Nat) :
     gemeinsamZulaessig true = some true ∧ wahlkarteUeberall true = some true ∧
     nurVermerk 0 = true ∧ nurVermerk 2 = false ∧ vorlaeufigFuerAndereWahlkreise true = false ∧
-    anbringenZulaessig true true = none ∧
-    anbringenZulaessig false false = some false ∧ sofortmeldungElektronisch true false = false ∧
+    technischesAnbringenEroeffnet true true = none ∧ technischesAnbringenEroeffnet true false = some true ∧
+    technischesAnbringenEroeffnet false false = none ∧ sofortmeldungElektronisch true false = false ∧
     abgabenfrei true = some true ∧ abgabenfrei false = none ∧ erfassende w w = .neueBehoerde ∧
     erfassende (w + 1) w = .behoerdeAmKuenftigenOrt := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩ <;> simp [erfassende]
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩ <;> simp [erfassende]
 
 theorem nrwo_wiederholung_randfaelle :
     gemeinsamZulaessig true = some true ∧ gemeinsamZulaessig false = none ∧ wahlkarteUeberall true = some true ∧

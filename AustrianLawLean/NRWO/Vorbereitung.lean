@@ -41,8 +41,9 @@ Paragraphen dieses Moduls nicht abgefragt.
 
 ## Annahmen
 
-Die Verbotszone und die Wahlsprengel rechnet `NRWO.Wahlhandlung`. Fristen laufen nach § 123 ohne Hemmung. Die
-Reserve der Stimmzettel wird als Bruchteil gerechnet; wie gerundet wird, sagt der Text nicht (beide Werte).
+Die Verbotszone und die Wahlsprengel rechnet `NRWO.Wahlhandlung`. Fristen laufen nach § 123 ohne Hemmung. Der
+Bedarf an Stimmzetteln ist die Zahl der Wahlberechtigten samt Reserve; wie die Reserve gerundet wird, sagt der Text
+nicht (beide Werte).
 
 ## Nicht modelliert
 
@@ -70,6 +71,12 @@ Reserve der Stimmzettel wird als Bruchteil gerechnet; wie gerundet wird, sagt de
 * @nicht-modelliert 10001199/p40/abs6/satz3: Niederschrift.
 * @nicht-modelliert 10001199/p40/abs7/satz1: Statusabfrage „soweit technisch möglich“; die Identifizierung steht in
   `identifiziert`.
+* @nicht-modelliert 10001199/p34/abs1: Abschließen des Verzeichnisses nach Ende des Verfahrens: Pflicht ohne weitere
+  Voraussetzung.
+* @nicht-modelliert 10001199/p34/abs2/satz2: Aktualisierter Ausdruck: Ablauf ohne Rechtsfolge.
+* @nicht-modelliert 10001199/p54/t1/satz1: Eignung des Lokals: Wertung ohne weitere Regel.
+* @nicht-modelliert 10001199/p75/abs2/satz9: Schraffierung des Vorzugsstimmenfelds: Gestaltung, sie folgt allein daraus, ob
+  die Bundeswahlbehörde einen Bundeswahlvorschlag veröffentlicht hat.
 * @nicht-modelliert 10001199/p54/t1/satz3: Warteraum „womöglich“.
 * @nicht-modelliert 10001199/p54/t1/satz4: Aushang der Wahlvorschläge nach § 49 Abs 6 und § 106 Abs 7 (Verweise).
 * @nicht-modelliert 10001199/p55/t1/satz1: Ein Wahllokal je Sprengel „in der Regel“.
@@ -149,12 +156,6 @@ def datenschutzrecht : Recht → Option Bool
   | .einschraenkung => some false
   | .auskunft => none
 
-/-- § 34 Abs 1 und 2 Satz 2: Nach Ende des Berichtigungs- und Beschwerdeverfahrens ist das Verzeichnis abzuschließen
-    und ein aktualisierter Ausdruck herzustellen.
-    @key 10001199/p34/abs1
-    @key 10001199/p34/abs2/satz2 -/
-def abzuschliessen (verfahrenBeendet : Bool) : Option Bool := if verfahrenBeendet then some true else none
-
 /-- § 34 Abs 2 Satz 1, 3 und 4: Das Verzeichnis liegt der Wahl zugrunde; im letzten Ausdruck steht in ‚Anmerkung‘
     bei Wahlkartenwählern das Wort ‚Wahlkarte‘, die Zeile hervorgehoben.
     @key 10001199/p34/abs2/satz1
@@ -190,16 +191,15 @@ def aufenthaltsgemeindeVerstaendigen (besuchDurchBesondereBehoerde ausserhalbEin
 def sofortStimmen (persoenlichAusgefolgt : Bool) : Option Bool := if persoenlichAusgefolgt then some true else none
 
 /-- § 40 Abs 6 Satz 1: Die Gemeindewahlbehörde stellt am zweiten Tag vor dem Wahltag nach 17.00 Uhr die Zahl der
-    Briefwahlkarten fest und sortiert vor. Vor diesem Zeitpunkt am selben Tag nicht; um Punkt 17.00 Uhr offen; an
-    anderen Tagen sagt der Satz nichts.
+    Briefwahlkarten fest und sortiert vor. ‚Nach 17.00 Uhr‘ ist erst nach 17.00 Uhr erfüllt; an anderen Tagen sagt der
+    Satz nichts.
     @key 10001199/p40/abs6/satz1 -/
 def vorsortierungZulaessig (wahltag tag minute : Nat) : Option Bool :=
   if tag + 2 != wahltag then none
-  else if minute = 17 * 60 then none
   else some (decide (17 * 60 < minute))
 
 theorem vorsortierung_grenzen (t : Nat) :
-    vorsortierungZulaessig (t + 2) t (17 * 60 - 1) = some false ∧ vorsortierungZulaessig (t + 2) t (17 * 60) = none ∧
+    vorsortierungZulaessig (t + 2) t (17 * 60 - 1) = some false ∧ vorsortierungZulaessig (t + 2) t (17 * 60) = some false ∧
     vorsortierungZulaessig (t + 2) t (17 * 60 + 1) = some true ∧
     vorsortierungZulaessig (t + 2) (t + 1) (18 * 60) = none := by
   simp [vorsortierungZulaessig]
@@ -281,12 +281,12 @@ theorem kostenbeitrag_zurueck : rueckerstattung false = some 43500 ∧ rueckerst
 
 /-! ## Wahllokal und Wahlzeit (§§ 54 bis 56, 59) -/
 
-/-- § 54 Satz 1 und 2: Geeignetes Lokal; die Gemeinde stellt Tische für Behörde, Wahlzeugen und Wahlbeobachter,
-    Urne und Wahlzellen.
-    @key 10001199/p54/t1/satz1
+/-- § 54 Satz 2: Die Gemeinde hat die Einrichtungsstücke beizustellen: Tisch für die Behörde, in dessen Nähe einen für
+    die Wahlzeugen, Urne, Wahlzellen und einen Tisch für die Wahlbeobachter. Ist eines davon nicht da, ist die Pflicht
+    nicht erfüllt. Die Eignung des Lokals (Satz 1) ist eine eigene Frage.
     @key 10001199/p54/t1/satz2 -/
-def lokalGeeignet (geeignet : Wertung) (tischBehoerde tischZeugen urne wahlzellen tischBeobachter : Bool) : Wertung :=
-  if tischBehoerde && tischZeugen && urne && wahlzellen && tischBeobachter then geeignet else .nein
+def einrichtungBeigestellt (tischBehoerde tischZeugen urne wahlzellen tischBeobachter : Bool) : Bool :=
+  tischBehoerde && tischZeugen && urne && wahlzellen && tischBeobachter
 
 /-- § 55 Satz 3: Ein gemeinsames Lokal für mehrere Sprengel, wenn Raum für die Behörden und die gleichzeitigen
     Wahlhandlungen und Warteräume da sind.
@@ -331,7 +331,7 @@ inductive Kuvert where
 def kuvert (wahlkartenwaehlerVorBehoerde fallAbs2von70 : Bool) : Kuvert :=
   if wahlkartenwaehlerVorBehoerde && !fallAbs2von70 then .beige else .blau
 
-theorem kuvert_faelle : kuvert true false = .beige ∧ kuvert true true = .blau ∧ kuvert false false = .blau := by
+theorem nrwo_wahlkuvert_faelle : kuvert true false = .beige ∧ kuvert true true = .blau ∧ kuvert false false = .blau := by
   decide
 
 /-- § 64 Abs 2: Verwaltungsübertretung, wer Worte, Bemerkungen oder Zeichen auf Wahlkuverts anbringt, wenn darin keine
@@ -355,20 +355,20 @@ theorem format_grenze :
     mindestensA3 297 420 = true ∧ mindestensA3 420 297 = true ∧ mindestensA3 296 420 = false ∧
     mindestensA3 297 419 = false := by decide
 
-/-- § 75 Abs 2 Satz 9: Bei Parteien ohne veröffentlichten Bundeswahlvorschlag ist das Feld für die Vorzugsstimme auf der
-    Bundesparteiliste schraffiert.
-    @key 10001199/p75/abs2/satz9 -/
-def bundesfeldSchraffiert (bundeswahlvorschlagVeroeffentlicht : Bool) : Bool := !bundeswahlvorschlagVeroeffentlicht
+/-- § 75 Abs 3 Satz 1: Die Behörden bekommen Stimmzettel nach der endgültigen Zahl `n` der Wahlberechtigten, zuzüglich
+    15 % Reserve. Wie die Reserve gerundet wird, sagt der Text nicht: abgerundet und aufgerundet.
+    @key 10001199/p75/abs3/satz1 -/
+def stimmzettelBedarf (n : Nat) : Nat × Nat := (n + n * 15 / 100, n + (n * 15 + 99) / 100)
 
-/-- § 75 Abs 3 Satz 1 und 2: Zahl der Stimmzettel samt Reserve (15 % an die Behörden, weitere 5 % an die
-    Bezirksverwaltungsbehörden) bei `n` endgültig Wahlberechtigten: abgerundet und aufgerundet.
-    @key 10001199/p75/abs3/satz1
+/-- § 75 Abs 3 Satz 2: Eine weitere Reserve von 5 % ist den Bezirksverwaltungsbehörden zur Verfügung zu stellen
+    (abgerundet, aufgerundet).
     @key 10001199/p75/abs3/satz2 -/
-def stimmzettelBedarf (n prozent : Nat) : Nat × Nat := (n * prozent / 100, (n * prozent + 99) / 100)
+def weitereReserve (n : Nat) : Nat × Nat := (n * 5 / 100, (n * 5 + 99) / 100)
 
 theorem reserve_faelle :
-    stimmzettelBedarf 1000 15 = (150, 150) ∧ stimmzettelBedarf 1001 15 = (150, 151) ∧
-    stimmzettelBedarf 1000 5 = (50, 50) := by decide
+    stimmzettelBedarf 1000 = (1150, 1150) ∧ stimmzettelBedarf 1001 = (1151, 1152) ∧
+    weitereReserve 1000 = (50, 50) ∧ weitereReserve 1001 = (50, 51) ∧
+    weitereReserve 10000 = (500, 500) := by decide
 
 /-- § 77 Abs 1: Verwendbar ist nur der amtliche Stimmzettel, den der Wahlleiter mit dem Kuvert übergeben hat.
     @key 10001199/p77/abs1 -/
@@ -394,22 +394,22 @@ theorem tat_unerheblich (u s : Bool) : uebertretung u .herstellenOderVerteilen s
 def verfallMoeglich (unbefugtHergestelltOderAehnlich : Bool) : Option Bool :=
   if unbefugtHergestelltOderAehnlich then some true else none
 
-theorem stimmzettel_faelle :
+theorem nrwo_stimmzettel_faelle :
     stimmzettelVerwendbar true true = true ∧ stimmzettelVerwendbar true false = false ∧
     stimmzettelVerwendbar false true = false ∧ uebertretung true .kennzeichnen false = true ∧
     uebertretung true .kennzeichnen true = false ∧ verfallMoeglich true = some true ∧
-    stimmzettelHerstellbar true false = false ∧ bundesfeldSchraffiert false = true ∧
+    stimmzettelHerstellbar true false = false ∧
     kuvertUebertretung true false = true ∧ kuvertUebertretung true true = false := by decide
 
 theorem verzeichnis_faelle :
     ordnung false ≠ ordnung true ∧ datenschutzrecht .widerspruch = some false ∧ datenschutzrecht .auskunft = none ∧
-    anmerkung true = some ("Wahlkarte", true) ∧ anmerkung false = none ∧ abzuschliessen false = none ∧
+    anmerkung true = some ("Wahlkarte", true) ∧ anmerkung false = none ∧
     sofortStimmen true = some true ∧ sofortStimmen false = none ∧
     aufenthaltsgemeindeVerstaendigen true false = false ∧ identifiziert true false true = false ∧
     identifiziert false false true = true := by decide
 
 theorem lokal_und_namen_faelle :
-    lokalGeeignet .ja true true true true true = .ja ∧ lokalGeeignet .ja true true true false true = .nein ∧
+    einrichtungBeigestellt true true true true true = true ∧ einrichtungBeigestellt true true true false true = false ∧
     gemeinsamesLokalZulaessig true false = false ∧
     kurzbezeichnungStreichen true false false = true ∧ kurzbezeichnungStreichen true false true = false ∧
     namenslisteEingebracht true false = false ∧ namenslisteEingebracht true true = true ∧
@@ -417,11 +417,10 @@ theorem lokal_und_namen_faelle :
 
 theorem nrwo_vorbereitung_randfaelle :
     ordnung true = "nach Sprengeln, Ortschaften, Straßen und Hausnummern" ∧ datenschutzrecht .einschraenkung = some false ∧
-    abzuschliessen true = some true ∧ abzuschliessen false = none ∧
     aufenthaltsgemeindeVerstaendigen true true = true ∧ aufenthaltsgemeindeVerstaendigen false true = false ∧
     gemeinsamesLokalZulaessig true true = true ∧ gemeinsamesLokalZulaessig false true = false ∧
     stimmzettelHerstellbar true true = true ∧ stimmzettelHerstellbar false true = false ∧
     mindestensA3 420 297 = true ∧ mindestensA3 419 297 = false ∧ mindestensA3 420 296 = false ∧
-    stimmzettelBedarf 1 1 = (0, 1) ∧ verfallMoeglich false = none := by decide
+    stimmzettelBedarf 1 = (1, 2) ∧ verfallMoeglich false = none := by decide
 
 end AustrianLawLean.NRWO.Vorbereitung

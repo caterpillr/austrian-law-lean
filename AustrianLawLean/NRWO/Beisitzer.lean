@@ -45,7 +45,9 @@ zur Anfechtung 1995 ohne Aussage zur Berufung im Rechtssatz) und ‚NRWO §19‘
 ## Lesarten
 
 Bei § 15 Abs 3 Satz 3 und 4 sind die Sitze die nicht dem richterlichen Beruf entstammenden (17 weniger 2); die
-kleinen im Nationalrat vertretenen Parteien nominieren alle, wenn sie dürfen. Die Stimmenstärke ist ein Parameter.
+kleinen im Nationalrat vertretenen Parteien nominieren alle, wenn sie dürfen. Die Stimmenstärke ist ein Parameter. Nominiert eine kleine Partei in
+der Bundeswahlbehörde nicht, bleibt ihr Sitz in der ‚verbleibenden Anzahl‘ für die übrigen. Ein Gleichstand am letzten
+Sitz gibt `none`, bis das Los gezogen ist.
 
 ## Nicht modelliert
 
@@ -57,6 +59,10 @@ kleinen im Nationalrat vertretenen Parteien nominieren alle, wenn sie dürfen. D
 * @nicht-modelliert 10001199/p15/abs4/satz5: Sinngemäße Anwendung anderer Bestimmungen (Verweis; die Entschädigung nach
   § 20 rechnet `NRWO.Beschluesse`).
 * @nicht-modelliert 10001199/p16/abs2/satz1: Gelöbnis mit denselben Worten oder Zeichen wie in § 13 Abs 2.
+* @nicht-modelliert 10001199/p16/abs2/satz2: Auch später Berufene geloben; die Pflicht hat keine weitere Voraussetzung als
+  die Berufung.
+* @nicht-modelliert 10001199/p19/abs4: Entspricht die Zusammensetzung nicht mehr der Stärke, sind die Änderungen
+  durchzuführen; die Bedingung ist zugleich die Rechtsfolge, gerechnet wird nach § 15 Abs 3 (`verteilung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,7 +98,7 @@ theorem vorschlaege_mit_ersatz (a : Nat) : (zuVorschlagen a).1 = (zuVorschlagen 
 
 /-- § 14 Abs 2: Nur Personen, die § 6 Abs 3 entsprechen (Wahlrecht zum Nationalrat).
     @key 10001199/p14/abs2 -/
-def vorschlagbar (wahlrecht : Bool) : Bool := Wahlbehoerden.mitgliedZulaessig .beisitzer wahlrecht
+def vorschlagbar (wahlrecht : Bool) : Option Bool := Wahlbehoerden.mitgliedZulaessig .beisitzer wahlrecht
 
 /-- Wer die Vorschläge bekommt. -/
 inductive Wahlleiter where
@@ -180,37 +186,6 @@ theorem berufung_faelle :
     berufendeStelle .bund = .bundesregierung ∧ berufendeStelle .land = .bundeswahlleiter ∧
     berufendeStelle .bezirk = .landeswahlleiter ∧ berufendeStelle .gemeinde = .bezirkswahlleiter := by decide
 
-/-- § 15 Abs 3 Satz 1 und 2: Verteilung der Beisitzer nach d’Hondt auf die Stimmenstärke der letzten
-    Nationalratswahl im Bereich; wer die Berufung nicht (rechtzeitig) beantragt hat, bekommt keine, und die Stellen
-    werden nicht weiter verteilt.
-    @key 10001199/p15/abs3/satz1
-    @key 10001199/p15/abs3/satz2 -/
-def verteilung (n sitze : Nat) (stimmen : Nat → Nat) (beantragt : Nat → Bool) : List Nat :=
-  (List.range n).map fun i => if beantragt i then NRWO.Mandatsverteilung.dhondt n sitze stimmen i else 0
-
-/-- Die Zahl der auf die Parteien zu verteilenden Sitze der Bundeswahlbehörde: 17 weniger die 2 Richter. -/
-def bundesSitze : Nat := beisitzer .bund - bundRichter
-
-/-- § 15 Abs 3 Satz 3 und 4: In der Bundeswahlbehörde nominiert jede im Nationalrat vertretene Partei ohne
-    d’Hondt-Anspruch einen Beisitzer; der Rest wird nach d’Hondt auf die übrigen verteilt (deren Stimmen allein).
-    @key 10001199/p15/abs3/satz3
-    @key 10001199/p15/abs3/satz4 -/
-def bundesverteilung (n : Nat) (stimmen : Nat → Nat) (imNationalrat : Nat → Bool) : List Nat :=
-  let klein := fun i => imNationalrat i && NRWO.Mandatsverteilung.dhondt n bundesSitze stimmen i == 0
-  let k := ((List.range n).filter klein).length
-  let rest := fun i => if klein i then 0 else stimmen i
-  (List.range n).map fun i => if klein i then 1 else NRWO.Mandatsverteilung.dhondt n (bundesSitze - k) rest i
-
-/-- Beispiel: drei Parteien mit 2000, 1700 und 100 Stimmen (die dritte im Nationalrat). Ohne die Sonderregel hätte die
-    dritte keinen der 15 Sitze; mit ihr bekommt sie einen, die übrigen 14 gehen nach d’Hondt 8 und 6. -/
-def beispielStimmen : Nat → Nat
-  | 0 => 2000 | 1 => 1700 | 2 => 100 | _ => 0
-
-theorem bundesverteilung_beispiel :
-    bundesverteilung 3 beispielStimmen (fun _ => true) = [8, 6, 1] ∧
-    verteilung 3 bundesSitze beispielStimmen (fun _ => true) = [8, 7, 0] ∧
-    verteilung 3 9 beispielStimmen (fun i => i != 1) = [5, 0, 0] := by decide +kernel
-
 /-- § 15 Abs 6: Gleicher Anspruch heißt gleicher nächster Quotient; dann entscheidet das Los, das der Wahlleiter nach
     Ladung der Vertrauensleute zieht. `s` Stimmen, `m` schon erhaltene Sitze.
     @key 10001199/p15/abs6 -/
@@ -218,23 +193,94 @@ def losNoetig (s1 m1 s2 m2 : Nat) : Bool := s1 * (m2 + 1) == s2 * (m1 + 1)
 
 theorem los_faelle : losNoetig 300 2 200 1 = true ∧ losNoetig 300 2 201 1 = false := by decide
 
+/-- § 15 Abs 6 am letzten Sitz: Gibt es nach d’Hondt eine Partei `i` mit Sitz und eine Partei `j`, deren nächster
+    Quotient gleich dem letzten zugeteilten von `i` ist, und betrifft der Gleichstand das Ergebnis (`betrifft i j`)? -/
+def losUmSitz (n sitze : Nat) (stimmen : Nat → Nat) (betrifft : Nat → Nat → Bool) : Bool :=
+  let m := NRWO.Mandatsverteilung.dhondt n sitze stimmen
+  (List.range n).any fun i => (List.range n).any fun j =>
+    i != j && decide (0 < m i) && decide (0 < stimmen i) && losNoetig (stimmen i) (m i - 1) (stimmen j) (m j) &&
+      betrifft i j
+
+/-- Der Gleichstand am letzten Sitz: nur zwischen Parteien mit Stimmen, und nur, wenn er das Ergebnis betrifft. -/
+theorem los_um_sitz_faelle :
+    losUmSitz 2 1 (fun _ => 100) (fun i _ => i == 0) = true ∧ losUmSitz 2 1 (fun _ => 100) (fun i _ => i == 1) = false ∧
+    losUmSitz 2 1 (fun _ => 1) (fun _ _ => true) = true ∧ losUmSitz 2 1 (fun _ => 0) (fun _ _ => true) = false ∧
+    losUmSitz 2 1 (fun i => if i == 0 then 100 else 50) (fun _ _ => true) = false := by decide +kernel
+
+/-- § 15 Abs 3 Satz 1 und 2: Verteilung der Beisitzer nach d’Hondt auf die Stimmenstärke der letzten
+    Nationalratswahl im Bereich; wer die Berufung nicht (rechtzeitig) beantragt hat, bekommt keine, und die Stellen
+    werden nicht weiter verteilt. Entscheidet über einen Sitz das Los (Abs 6), steht das Ergebnis noch nicht fest
+    (`none`).
+    @key 10001199/p15/abs3/satz1
+    @key 10001199/p15/abs3/satz2 -/
+def verteilung (n sitze : Nat) (stimmen : Nat → Nat) (beantragt : Nat → Bool) : Option (List Nat) :=
+  if losUmSitz n sitze stimmen (fun i j => beantragt i || beantragt j) then none
+  else some ((List.range n).map fun i => if beantragt i then NRWO.Mandatsverteilung.dhondt n sitze stimmen i else 0)
+
+/-- Die Zahl der auf die Parteien zu verteilenden Sitze der Bundeswahlbehörde: 17 weniger die 2 Richter. -/
+def bundesSitze : Nat := beisitzer .bund - bundRichter
+
+/-- § 15 Abs 3 Satz 3 und 4: In der Bundeswahlbehörde kann jede im Nationalrat vertretene wahlwerbende Partei ohne
+    d’Hondt-Anspruch einen Beisitzer nominieren; der Rest wird nach d’Hondt auf die übrigen verteilt (deren Stimmen
+    allein). Auch hier gilt Satz 2: Wer nicht beantragt oder nominiert, bekommt nichts, und `beantragt` ist Eingabe.
+    Entscheidet das Los (Abs 6), steht das Ergebnis noch nicht fest (`none`).
+    @key 10001199/p15/abs3/satz3
+    @key 10001199/p15/abs3/satz4 -/
+def bundesverteilung (n : Nat) (stimmen : Nat → Nat) (imNationalrat beantragt : Nat → Bool) : Option (List Nat) :=
+  let erste := NRWO.Mandatsverteilung.dhondt n bundesSitze stimmen
+  let klein := fun i => imNationalrat i && erste i == 0
+  let nominiert := fun i => klein i && beantragt i
+  let k := ((List.range n).filter nominiert).length
+  let rest := fun i => if klein i then 0 else stimmen i
+  if losUmSitz n bundesSitze stimmen (fun _ j => erste j == 0 && imNationalrat j) ||
+      losUmSitz n (bundesSitze - k) rest (fun i j => beantragt i || beantragt j) then none
+  else some ((List.range n).map fun i =>
+    if klein i then (if beantragt i then 1 else 0)
+    else if beantragt i then NRWO.Mandatsverteilung.dhondt n (bundesSitze - k) rest i else 0)
+
+/-- Beispiel: drei Parteien mit 2000, 1700 und 100 Stimmen (die dritte im Nationalrat). Ohne die Sonderregel hätte die
+    dritte keinen der 15 Sitze; mit ihr bekommt sie einen, die übrigen 14 gehen nach d’Hondt 8 und 6. -/
+def beispielStimmen : Nat → Nat
+  | 0 => 2000 | 1 => 1700 | 2 => 100 | _ => 0
+
+theorem bundesverteilung_beispiel :
+    bundesverteilung 3 beispielStimmen (fun _ => true) (fun _ => true) = some [8, 6, 1] ∧
+    bundesverteilung 3 beispielStimmen (fun _ => true) (fun i => i != 2) = some [8, 7, 0] ∧
+    verteilung 3 bundesSitze beispielStimmen (fun _ => true) = some [8, 7, 0] ∧
+    verteilung 3 9 beispielStimmen (fun i => i != 1) = some [5, 0, 0] ∧
+    verteilung 2 3 (fun _ => 100) (fun _ => true) = none := by decide +kernel
+
+/-- Gleichstände: Er zählt, wenn er eine Partei betrifft, die beantragt hat, oder ob eine kleine Partei doch einen
+    d’Hondt-Sitz hätte. -/
+theorem los_beisitzer_faelle :
+    verteilung 2 1 (fun _ => 100) (fun i => i == 1) = none ∧
+    bundesverteilung 2 (fun i => if i == 0 then 5 else 0) (fun _ => true) (fun _ => true) = some [14, 1] ∧
+    bundesverteilung 16 (fun _ => 100) (fun _ => true) (fun i => i == 15) = none ∧
+    bundesverteilung 2 (fun _ => 100) (fun _ => true) (fun _ => false) = some [0, 0] ∧
+    bundesverteilung 2 (fun _ => 100) (fun _ => true) (fun i => i == 0) = none ∧
+    bundesverteilung 3 (fun i => if i == 0 then 200 else if i == 1 then 100 else 1) (fun _ => true) (fun _ => true) = none ∧
+    bundesverteilung 3 beispielStimmen (fun _ => true) (fun i => i != 1) = some [8, 0, 1] := by decide +kernel
+
 /-- § 15 Abs 4 Satz 1 und 2: Höchstzahl der Vertrauenspersonen, die eine Partei in eine Wahlbehörde entsenden darf,
     wenn sie keinen Anspruch auf einen Beisitzer hat: zwei, wenn sie im Nationalrat mit mindestens drei Mitgliedern
     vertreten ist; in Landes- und Bundeswahlbehörde auch eine im Nationalrat nicht vertretene. Hat sie einen
-    Beisitzer-Anspruch oder liegt keiner der Fälle vor, gibt der Absatz kein Recht (`none`).
+    Beisitzer-Anspruch, beteiligt sie sich nicht an der Wahlwerbung (§ 14 Abs 1) oder liegt keiner der Fälle vor,
+    gibt der Absatz kein Recht (`none`).
     @key 10001199/p15/abs4/satz1
     @key 10001199/p15/abs4/satz2
     @key 10001199/p6/abs5 -/
-def vertrauenspersonenHoechstens (beisitzerAnspruch : Bool) (abgeordnete : Nat) (b : Behoerde) : Option Nat :=
-  if beisitzerAnspruch then none
+def vertrauenspersonenHoechstens (beteiligtSich beisitzerAnspruch : Bool) (abgeordnete : Nat) (b : Behoerde) :
+    Option Nat :=
+  if !beteiligtSich || beisitzerAnspruch then none
   else if 3 ≤ abgeordnete then some 2
   else if abgeordnete = 0 ∧ (b = .land ∨ b = .bund) then some 2
   else none
 
 theorem vertrauenspersonen_faelle :
-    vertrauenspersonenHoechstens false 3 .gemeinde = some 2 ∧ vertrauenspersonenHoechstens false 2 .bund = none ∧
-    vertrauenspersonenHoechstens false 0 .land = some 2 ∧ vertrauenspersonenHoechstens false 0 .bezirk = none ∧
-    vertrauenspersonenHoechstens true 5 .bund = none := by decide
+    vertrauenspersonenHoechstens true false 3 .gemeinde = some 2 ∧
+    vertrauenspersonenHoechstens true false 2 .bund = none ∧ vertrauenspersonenHoechstens true false 0 .land = some 2 ∧
+    vertrauenspersonenHoechstens true false 0 .bezirk = none ∧ vertrauenspersonenHoechstens true true 5 .bund = none ∧
+    vertrauenspersonenHoechstens false false 0 .land = none := by decide
 
 /-- § 15 Abs 4 Satz 4: Vertrauenspersonen nehmen an den Verhandlungen ohne Stimmrecht teil.
     @key 10001199/p15/abs4/satz4 -/
@@ -257,10 +303,6 @@ theorem konstituierung_grenzen (s : Nat) :
     konstituierungRechtzeitig .sprengel false s (s + 22) = none ∧
     konstituierungRechtzeitig .land true s (s + 22) = none := by
   simp [konstituierungRechtzeitig, imFristende_eq]
-
-/-- § 16 Abs 2 Satz 2: Auch wer nach der konstituierenden Sitzung berufen wird, hat zu geloben.
-    @key 10001199/p16/abs2/satz2 -/
-def gelobtPflichtig (beisitzerOderErsatz : Bool) : Option Bool := if beisitzerOderErsatz then some true else none
 
 /-! ## Änderungen in der Zusammensetzung (§ 19, § 127b) -/
 
@@ -296,18 +338,29 @@ theorem verlust_faelle :
 def neuAufteilen (mandateVerloren nationalratsparteiOhneNominierung : Bool) : Bool :=
   mandateVerloren || nationalratsparteiOhneNominierung
 
-/-- § 19 Abs 4: Passt die Zusammensetzung nach der Wahl nicht mehr zu § 15 Abs 3, sind die Änderungen durchzuführen.
-    @key 10001199/p19/abs4 -/
-def anpassungNoetig (entsprichtParteienstaerke : Bool) : Bool := !entsprichtParteienstaerke
-
 /-- § 19 Abs 5 Satz 1: Bei Änderungen nach Abs 4 beginnt der Fristenlauf mit dem 30. Tag nach dem Wahltag.
     @key 10001199/p19/abs5/satz1 -/
 def fristbeginnNachWahl (wahltag : Nat) : Nat := wahltag + 30
 
-/-- § 19 Abs 5 Satz 2 und 3: Nachreichen dürfen auch Parteien, die ihr Recht nach § 14 Abs 1 nicht oder nicht voll
-    genutzt haben; vor Bundespräsidenten- und Europawahlen, Volksabstimmungen und -befragungen vom Stichtag bis zum
-    zehnten Tag danach.
-    @key 10001199/p19/abs5/satz2
+/-- § 19 Abs 5 Satz 2: Bei Änderungen nach Abs 4 können im Fristenlauf auch Parteien die Berufung beantragen, die ihr
+    Vorschlagsrecht innerhalb der Frist des § 14 Abs 1 nicht oder nicht vollständig genutzt haben. Der Fristenlauf
+    beginnt mit dem 30. Tag nach dem Wahltag (Satz 1) und dauert wie die Frist des § 14 Abs 1 zehn Tage. Für Parteien,
+    die ihr Recht voll genutzt haben, gibt Satz 2 nichts (`none`).
+    @key 10001199/p19/abs5/satz2 -/
+def nachreichenNachWahl (nichtOderNichtVollGenutzt : Bool) (wahltag tag : Nat) : Option Bool :=
+  if nichtOderNichtVollGenutzt then
+    some (decide (fristbeginnNachWahl wahltag ≤ tag) && imFristende (fristbeginnNachWahl wahltag) 10 tag)
+  else none
+
+theorem nachreichen_nach_wahl_grenzen (w : Nat) :
+    nachreichenNachWahl true w (w + 29) = some false ∧ nachreichenNachWahl true w (w + 30) = some true ∧
+    nachreichenNachWahl true w (w + 40) = some true ∧ nachreichenNachWahl true w (w + 41) = some false ∧
+    nachreichenNachWahl false w (w + 30) = none := by
+  have h : ¬ w + 30 ≤ w + 29 := by omega
+  simp [nachreichenNachWahl, fristbeginnNachWahl, imFristende_eq, h]
+
+/-- § 19 Abs 5 Satz 3: Vor Bundespräsidenten- und Europawahlen, Volksabstimmungen und -befragungen besteht ein solches
+    Vorschlagsrecht vom Stichtag bis zum zehnten Tag danach.
     @key 10001199/p19/abs5/satz3 -/
 def nachreichenVorAndererWahl (stichtag tag : Nat) : Bool := stichtag ≤ tag && imFristende stichtag 10 tag
 
@@ -337,18 +390,18 @@ theorem gebietsfristen_reihenfolge (t : Nat) :
     (gebietsfristen t).1 < (gebietsfristen t).2.1 ∧ (gebietsfristen t).2.1 < (gebietsfristen t).2.2 ∧
     (gebietsfristen t).2.2 = t + 30 := by simp [gebietsfristen]
 
-theorem aenderung_faelle :
+theorem nrwo_aenderung_faelle :
     neuerVorschlagNoetig true false = true ∧ neuerVorschlagNoetig true true = false ∧
     darfZurueckziehen false true = true ∧ darfZurueckziehen false false = false ∧
-    neuAufteilen false true = true ∧ anpassungNoetig true = false ∧
+    neuAufteilen false true = true ∧
     bleibtImAmt false false = true ∧ bleibtImAmt false true = false ∧
     beruecksichtigt false true = true ∧ beruecksichtigt false false = false ∧ aenderbar false = some true ∧
-    vorschlagbar true = true ∧ stimmrecht true = some false ∧ gelobtPflichtig true = some true := by decide
+    vorschlagbar true = none ∧ vorschlagbar false = some false ∧ stimmrecht true = some false := by decide
 
 theorem nrwo_beisitzer_randfaelle :
     behandlung false .offen 100 = .unterschriftenGenuegen ∧ aenderbar false = some true ∧ aenderbar true = none ∧
-    stimmrecht true = some false ∧ stimmrecht false = none ∧ gelobtPflichtig true = some true ∧
-    gelobtPflichtig false = none ∧ neuAufteilen false false = false ∧ neuAufteilen true false = true ∧
+    stimmrecht true = some false ∧ stimmrecht false = none ∧
+    neuAufteilen false false = false ∧ neuAufteilen true false = true ∧
     gebietsfristen 0 = (10, 20, 30) := by decide
 
 end AustrianLawLean.NRWO.Beisitzer

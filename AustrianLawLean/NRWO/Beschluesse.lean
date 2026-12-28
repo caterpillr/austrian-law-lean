@@ -22,7 +22,8 @@ unaufschiebbare Amtshandlungen vornehmen, zu deren Vornahme ihn die Wahlbehörde
 für eine Tätigkeit bis zu drei Stunden in einer besonderen Wahlbehörde;“
 
 §§ 17 Abs 1 und 3 und 20 gelten in der Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024 (§ 129
-Abs 14). §§ 17, 20 und 20a stimmen mit §§ 7, 9 und 9a EuWO überein; die Funktionen sind von dort übernommen
+Abs 14). §§ 17 und 20a stimmen mit §§ 7 und 9a EuWO überein, § 20 mit § 9 EuWO bis auf Abs 1 Z 4: Die NRWO erfasst dort alle
+Wahlbehörden außer den örtlichen, die EuWO nur die Bezirkswahlbehörden. Die Funktionen sind von dort übernommen
 (`EuWO.Wahlbehoerden`), die Zusammensetzung ist nach § 15 NRWO.
 
 ## Rechtsprechung
@@ -62,7 +63,7 @@ namespace AustrianLawLean.NRWO.Beschluesse
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.BPraesWG.Briefwahl (inkrafttreten)
-open AustrianLawLean.EuWO.Wahlbehoerden (Art Lage Taetigkeit Beobachter Befugnis)
+open AustrianLawLean.EuWO.Wahlbehoerden (Art Lage Beobachter Befugnis)
 
 /-! ## Beschlüsse (§ 17) -/
 
@@ -125,16 +126,33 @@ theorem nrwo_keine_ermaechtigung_fuer_auszaehlung :
 
 /-! ## Entschädigung (§ 20) -/
 
+/-- Wo das Mitglied tätig ist (§ 20 Abs 1). Dauern in Minuten. -/
+inductive Taetigkeit where
+  /-- Örtliche Wahlbehörde; `offen` ist die Öffnungsdauer des Wahllokals. -/
+  | oertlich (offen : Nat)
+  /-- Besondere Wahlbehörde; `dauer` ist die Dauer der Tätigkeit. -/
+  | besondere (dauer : Nat)
+  /-- Andere nicht örtliche Wahlbehörde (Bezirks-, Landes-, Bundeswahlbehörde), die Briefwahlkarten auswertet;
+      `dauer` der Auswertung. -/
+  | nichtOertlich (dauer : Nat)
+  deriving DecidableEq, Repr
+
 /-- § 20 Abs 1 Z 1 bis 4: Grundbetrag in Cent für die am Wahltag sowie am ersten und vierten Tag danach in vollem
-    Umfang ausgeübte Tätigkeit, ohne die Anpassung nach Abs 2. Auch Vertrauenspersonen (§ 15 Abs 4 letzter Satz).
+    Umfang ausgeübte Tätigkeit, ohne die Anpassung nach Abs 2. Z 4 gilt für alle Wahlbehörden außer den örtlichen
+    (die Europawahlordnung nennt dort nur die Bezirkswahlbehörden; gerechnet wird mit ihrer Funktion). Auch
+    Vertrauenspersonen (§ 15 Abs 4 letzter Satz).
     @key 10001199/p20/abs1 -/
 def entschaedigung (wahltag : Nat) (t : Taetigkeit) (tagNachWahl : Nat) (vollerUmfang : Bool) : Option Nat :=
-  EuWO.Wahlbehoerden.entschaedigung wahltag t tagNachWahl vollerUmfang
+  EuWO.Wahlbehoerden.entschaedigung wahltag
+    (match t with
+      | .oertlich m => .oertlich m
+      | .besondere m => .besondere m
+      | .nichtOertlich m => .bezirk m) tagNachWahl vollerUmfang
 
 theorem nrwo_entschaedigung_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
     entschaedigung w (.oertlich 180) 0 true = some 3300 ∧ entschaedigung w (.oertlich 360) 0 true = some 6600 ∧
-    entschaedigung w (.oertlich 361) 0 true = some 10000 ∧ entschaedigung w (.bezirk 121) 1 true = some 5000 ∧
-    entschaedigung w (.bezirk 120) 1 true = none ∧ entschaedigung w (.oertlich 600) 2 true = none := by
+    entschaedigung w (.oertlich 361) 0 true = some 10000 ∧ entschaedigung w (.nichtOertlich 121) 1 true = some 5000 ∧
+    entschaedigung w (.nichtOertlich 120) 1 true = none ∧ entschaedigung w (.oertlich 600) 2 true = none := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [entschaedigung, EuWO.Wahlbehoerden.entschaedigung, EuWO.Wahlbehoerden.satzNachDauer, h']
 
@@ -189,7 +207,7 @@ theorem beobachter_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
   refine ⟨?_, ?_, ?_, rfl, rfl, rfl⟩ <;>
     simp [darfSelbststaendig, EuWO.Wahlbehoerden.darfSelbststaendig, h'] <;> decide
 
-theorem beschluss_faelle : angenommen 3 3 true = true ∧ angenommen 3 3 false = false ∧
+theorem nrwo_beschluss_faelle : angenommen 3 3 true = true ∧ angenommen 3 3 false = false ∧
     ersatzZaehlt true true = true ∧ ersatzZaehlt false true = false ∧
     angepasst 3300 1000 1100 = some 3300 ∧ angepasst 3300 1000 1101 = some 3633 := by decide
 
