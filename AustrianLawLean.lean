@@ -2607,6 +2607,7 @@ import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
 import AustrianLawLean.Fragen.SpitalKostenUndSchliessung
+import AustrianLawLean.Fragen.SpitalPatientenUndKontrolle
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -3575,13 +3576,18 @@ import AustrianLawLean.KAKuG.HygieneUndTechnik
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankenakte
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KAKuG.Kuranstalten
 import AustrianLawLean.KAKuG.Leitung
 import AustrianLawLean.KAKuG.OeffentlicheSpitaeler
 import AustrianLawLean.KAKuG.OhneWohnsitz
 import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.KAKuG.Patientenrechte
+import AustrianLawLean.KAKuG.PrivateSpitaeler
 import AustrianLawLean.KAKuG.Psychiatrie
+import AustrianLawLean.KAKuG.SanitaereAufsicht
+import AustrianLawLean.KAKuG.SchadenersatzUndGericht
 import AustrianLawLean.KAKuG.Spitalsaufenthalt
+import AustrianLawLean.KAKuG.UnterrichtUndHonorar
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
 import AustrianLawLean.KartG.Abstellung
