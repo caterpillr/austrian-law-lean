@@ -2060,6 +2060,7 @@ import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
+import AustrianLawLean.Fragen.FeuerwehrFunktionen
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
 import AustrianLawLean.Fragen.FHGOrganisation
@@ -3577,6 +3578,7 @@ import AustrianLawLean.KtnFLG.Teilung
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.KtnFLG.Wirkungen
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnFwG.Funktionen
 import AustrianLawLean.KtnFwG.Mitglieder
 import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnGBWO.Wahlrecht
@@ -3942,6 +3944,7 @@ import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
+import AustrianLawLean.NOeFwG.Funktionen
 import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
 import AustrianLawLean.NOeGO.Aufsicht
@@ -4059,6 +4062,7 @@ import AustrianLawLean.OoeFLG.Abfindung
 import AustrianLawLean.OoeFLG.Verfahren
 import AustrianLawLean.OoeFLG.Wirkungen
 import AustrianLawLean.OoeFwG.Dienstpflicht
+import AustrianLawLean.OoeFwG.Funktionen
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGO.Aufsicht
@@ -4734,6 +4738,7 @@ import AustrianLawLean.StmkBZG.Zucht
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFwG.Dienstpflicht
+import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.StmkFwG.Mitglieder
 import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGO.Aufsicht
@@ -5622,6 +5627,7 @@ import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFischG.Revier
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
+import AustrianLawLean.VbgFwG.Funktionen
 import AustrianLawLean.VbgFwG.Mitglieder
 import AustrianLawLean.VbgFwG.Pflichten
 import AustrianLawLean.VbgGWG.Wahlrecht

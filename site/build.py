@@ -1977,7 +1977,7 @@ FRAGEN_GRUPPE = {
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "MusikschulenFoerderung": 5,  # AustrianLawLean/Fragen/MusikschulenFoerderung.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4, "BienenWanderung": 4,
-    "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
+    "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
