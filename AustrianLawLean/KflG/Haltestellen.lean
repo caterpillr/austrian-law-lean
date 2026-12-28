@@ -41,14 +41,14 @@ Die §§ 33 bis 35 gelten in dieser Fassung seit 1. Jänner 2024 (BGBl. I Nr. 20
   Verhandlung, auch bei einer Verkehrsfläche der Gemeinde (`gemeinde_ohne_rechtliches_interesse`). Die geltende Fassung lädt die Gemeinde weiterhin nur zur Verhandlung.
 * VwGH 18. 11. 2003, 2002/03/0157 (ECLI:AT:VWGH:2003:2002030157.X02): Auflagen zur baulichen Ausgestaltung einer neu festgesetzten Haltestelle belasten nur den Berechtigungsinhaber.
 * VwGH 20. 12. 2017, Ra 2016/03/0116 (ECLI:AT:VWGH:2017:RA2016030116.L02): Rufbusverkehr nach § 38 Abs 1a braucht eine Änderung der Konzession und ist nicht auf den öffentlichen Nahverkehr beschränkt (Abs 1a ist nicht modelliert).
-* Für §§ 34 und 35 fand die Normsuche (`KflG 1999 §34`, `§35`; VwGH, 28. 12. 2026) keinen Rechtssatz.
+* Für §§ 34 und 35 fand die Normsuche (`KflG 1999 §34`, `§35`; VwGH, 28. 12. 2026) keinen Rechtssatz. Treffer der Wortsuche zu § 34 in Entscheidungstexten sind nicht gelesen.
 
 ## Annahmen (Lesart)
 
 * **Höhe des Zeichens (§ 34 Abs 3):** „mindestens 0,30 m, die Höhe des unteren Randes … 2,40 m zu betragen“: Ob „mindestens“ auch für die Höhe gilt, sagt der Satzbau nicht sicher. Unter 2,40 m ist die Vorgabe verfehlt, genau 2,40 m
   erfüllt sie, darüber ist das Ergebnis offen (`Masspruefung.offen`).
-* **Ein Jahr (§ 35 Abs 4):** Gerechnet ab dem Tag der Wiedererteilung wie ein Jahr nach § 902 Abs 2 ABGB; fällt der letzte Tag auf ein Wochenende oder einen Feiertag, rückt er nach Art 5 EuFrÜb (`Regel.zivilrecht`): **Lesart**,
-  dass diese Regel für die Pflicht gilt.
+* **Ein Jahr (§ 35 Abs 4):** Gerechnet ab dem Tag der Wiedererteilung wie ein Jahr nach § 902 Abs 2 ABGB; ob Art 5 EuFrÜb oder § 903 ABGB ein Ende am Wochenende oder Feiertag
+  verschiebt, sagt der Text nicht: Zwischen rechnerischem und verschobenem Tag ist das Ergebnis `offen`.
 * **„Nicht erforderlich“ (§ 33 Abs 1 letzter Satz):** Der Satz bezieht sich auf Überprüfung und Auflassung. Dass dort eine Verhandlung trotzdem stattfinden darf, ist damit nicht ausgeschlossen.
 
 ## Befunde
@@ -61,6 +61,7 @@ Die §§ 33 bis 35 gelten in dieser Fassung seit 1. Jänner 2024 (BGBl. I Nr. 20
 
 * Die Ladung zur Verhandlung (§ 33 Abs 1 Satz 2), die Genehmigung der Mitbenützung selbst (Ermessen), die Verhandlung dazu („sachlich gerechtfertigt und erforderlich“).
 * § 35 Abs 1 bis 3 (Übergangsfristen von zwei und zehn Jahren ab 1. Jänner 2000, abgelaufen) und die Meldungen nach § 35 Abs 1, 4 und 5.
+* Der Hinweis auf die Rufbusbedienung auf dem Zeichen (§ 38 Abs 1 Satz 3).
 * § 34 Abs 2 Satz 1 (zulässige Zusatzangaben als Aufzählung); ob ein Zeichen „gut sichtbar“ ist, ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -191,7 +192,7 @@ inductive Masspruefung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1 bis 3 KflG. -/
+/-- § 34 Abs 1 bis 3 KflG. Der Rufbushinweis (§ 38 Abs 1 KflG) ist nicht geprüft. -/
 def zeichenPruefung (stichtag : Datum) (z : Zeichen) : Option Masspruefung :=
   if !inFassung stichtag then none
   else if !z.vonBeidenSeitenErkennbar || !z.mitBezeichnung || decide (z.bezeichnungMm < z.hinweisMm) || !z.gutSichtbarQuer
@@ -227,7 +228,8 @@ inductive Zeichenpflicht where
   | keinAnlass
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 4 KflG. -/
+/-- § 34 Abs 4 KflG für den Unternehmer, dessen Berechtigung oder Haltestelle endet. `uebergangNach33Abs1b`: Die Genehmigung ist von ihm auf einen Nachfolger übergegangen; lässt der Nachfolger die Haltestelle später auf, ist die Eingabe
+für ihn `false`. -/
 def zeichenpflicht (stichtag : Datum) (berechtigungErloschen aufgelassen voruebergehendEingestellt uebergangNach33Abs1b : Bool) : Option Zeichenpflicht :=
   if !inFassung stichtag then none
   else if uebergangNach33Abs1b then some .keineWegenUebergang
@@ -235,7 +237,7 @@ def zeichenpflicht (stichtag : Datum) (berechtigungErloschen aufgelassen voruebe
   else if voruebergehendEingestellt then some .entfernenOderKennzeichnen
   else some .keinAnlass
 
-/-- Ein Übergang der Genehmigung schließt die Abbaupflicht aus, was immer sonst vorliegt. -/
+/-- Der Übergang der Genehmigung schließt die Abbaupflicht des bisherigen Unternehmers aus, auch wenn seine Berechtigung erloschen ist. -/
 theorem uebergang_schuetzt_zeichen (t : Datum) (h : inFassung t = true) (e a v : Bool) :
     zeichenpflicht t e a v true = some .keineWegenUebergang := by
   simp [zeichenpflicht, h]
@@ -243,12 +245,14 @@ theorem uebergang_schuetzt_zeichen (t : Datum) (h : inFassung t = true) (e a v :
 /-- § 35 Abs 4 Satz 1 KflG: Sind die Haltestellen am Tag `erneuert` rechtzeitig erneuert? `anlass`: Wiedererteilung, Verlängerung oder Erneuerung der Genehmigung. `none` vor der Fassung. -/
 def erneuerungRechtzeitig (anlass erneuert : Datum) : Option Wertung :=
   if !inFassung anlass || Datum.lt erneuert ⟨2000, 1, 1⟩ then none
-  else some ((Regel.zivilrecht.ende argKalender (Datum.toTag (anlass.plusJahre 1))).rechtzeitig (Datum.toTag erneuert))
+  else
+    let t := Datum.toTag (anlass.plusJahre 1)
+    some ((Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet).rechtzeitig (Datum.toTag erneuert))
 
-/-- Anlass 4. März 2026: Am 4. März 2027 (Donnerstag) ist noch rechtzeitig, am 5. März nicht mehr. Anlass 14. März 2025: Der 14. März 2026 ist ein Samstag, rechtzeitig bis Montag, 16. März. -/
+/-- Anlass 4. März 2026: Am 4. März 2027 (Donnerstag) ist noch rechtzeitig, am 5. März nicht mehr. Anlass 14. März 2025: Der 14. März 2026 ist ein Samstag: bis dahin rechtzeitig, am Montag, 16. März, offen, am 17. März verspätet. -/
 theorem erneuerung_grenzen :
     erneuerungRechtzeitig ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ = some .ja ∧ erneuerungRechtzeitig ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ = some .nein ∧
-    erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 16⟩ = some .ja ∧ erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 14⟩ = some .ja ∧ erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen ∧ erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     erneuerungRechtzeitig ⟨2023, 6, 1⟩ ⟨2024, 6, 1⟩ = none := by
   decide +kernel
 
