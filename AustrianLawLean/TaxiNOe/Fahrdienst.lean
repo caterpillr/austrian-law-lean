@@ -52,7 +52,7 @@ Verordnung‘ in Z 5 wird als 1. März 2022 (LGBl. Nr. 14/2022) gelesen.
 
 § 4 Z 1 bis 3 (Ausstattung ohne Zahl), § 5, § 6 Abs 1 im Übrigen und Abs 2 (Ausschluss: Personen und Gepäck sind Wertungen, Tiere und Assistenzhunde stehen in
 `Betrieb.tierAusschliessbar`), § 9 (Einschalten der Blinkanlage), § 10 (Rauchverbot bei Schülertransporten), § 7, § 11, § 11a,
-§ 12 Abs 1, § 13, § 15 bis § 17, § 19, § 21.
+§ 12 Abs 1, § 13 (kürzester Weg), § 15 bis § 17, § 19, § 21.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -159,14 +159,11 @@ theorem tafel_abdecken_noe :
 /-! ## Fahrpreisanzeiger (§ 12 Abs 2 und 3) -/
 
 /-- § 12 Abs 2 Satz 2: Wird ein Auftrag an ein nicht am Standplatz befindliches Taxi weitergeleitet, so ist in der Entfernung von
-der Aufnahmestelle einzuschalten, die der Entfernung zwischen Aufnahmestelle und nächstgelegenem Standplatz entspricht: die
-Restentfernung in Metern beim Einschalten. Sätze der Tarifverordnung gehen vor (hier nicht geprüft). -/
-def einschaltAbstandMeter (standplatzZurAufnahmestelle : Nat) : Nat :=
-  standplatzZurAufnahmestelle
-
-/-- Wer weiter vom Fahrgast entfernt einschaltet als der nächste Standplatz liegt, ist zu früh. -/
+der Aufnahmestelle einzuschalten, die der Entfernung zwischen Aufnahmestelle und nächstgelegenem Standplatz entspricht. Wer beim
+Einschalten (`restEntfernung`, in Metern) weiter vom Fahrgast entfernt ist, ist zu früh. Sätze der Tarifverordnung gehen vor
+(hier nicht geprüft). -/
 def einschaltenNichtZuFrueh (restEntfernung standplatzZurAufnahmestelle : Nat) : Bool :=
-  restEntfernung ≤ einschaltAbstandMeter standplatzZurAufnahmestelle
+  restEntfernung ≤ standplatzZurAufnahmestelle
 
 theorem einschalten_noe :
     einschaltenNichtZuFrueh 500 500 = true ∧ einschaltenNichtZuFrueh 501 500 = false := by

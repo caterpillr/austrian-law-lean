@@ -49,6 +49,10 @@ Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH): keine Entscheidung zu § 5
 * Die Jahresfrist des Abs 6 läuft „ab ihrer Anerkennung“; bis zu ihrem Ende ist zu handeln. Fällt der letzte Tag auf einen
   Samstag, Sonntag oder Feiertag, verschiebt er sich auf den nächsten Werktag (Art 5 EuFrÜb wie § 33 Abs 2 AVG). Wo die beiden
   Regeln auseinandergehen (24. Dezember, Karfreitag), ist das Ergebnis `offen`.
+* Die Jahresfrist verlangt, dass ein Vertrag „gemäß § 6 abgeschlossen“ ist, der nach § 6 Abs 3 zur Rechtswirksamkeit der
+  Genehmigung bedarf. Ob eine Genehmigung nach Fristablauf genügt, ist `offen`.
+* § 2 Z 9 beschreibt den Standort. Die Funktion `standortZulaessig` sagt daher nur, wann er der Beschreibung widerspricht (`nein`), sonst
+  `offen`.
 * Die drei in Abs 8 genannten Organisationen „gelten“ kraft Gesetzes als anerkannt. Ob Abs 6 (Voraussetzungen der Erteilung,
   Auflagen der Anerkennungsentscheidung, Jahresfrist) auch für sie gilt, sagt das Gesetz nicht: Liegt ein Grund vor, `offen`.
 
@@ -165,8 +169,8 @@ structure Stand where
   anerkanntAm : Datum
   /-- Tag, an dem der erste Vertrag nach § 6 mit einer Gemeinde abgeschlossen wurde; `none`: bisher keiner. -/
   ersterGemeindevertrag : Option Datum
-  /-- Dieser Vertrag ist von der Landesregierung genehmigt (§ 6 Abs 3). -/
-  vertragGenehmigt : Bool
+  /-- Tag, an dem die Landesregierung diesen Vertrag genehmigt hat (§ 6 Abs 3); `none`: noch nicht. -/
+  genehmigtAm : Option Datum
   /-- Eine Voraussetzung für die Erteilung ist weggefallen. -/
   voraussetzungWeggefallen : Wertung
   /-- Bedingungen oder Auflagen wurden wiederholt nicht erfüllt. -/
@@ -176,15 +180,24 @@ structure Stand where
 def Stand.fristEnde (s : Stand) : Datum := Datum.plusJahre s.anerkanntAm 1
 
 /-- Abs 6 Satz 2, erster Fall: Hat die Organisation am Prüfungstag `heute` die Jahresfrist versäumt? Vor dem Ende der Frist steht
-    das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. Ein rechtzeitig geschlossener, aber nicht genehmigter
-    Vertrag ist nach § 6 Abs 3 noch nicht rechtswirksam; ob er die Frist wahrt, ist nach ihrem Ablauf `offen`. -/
+    das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. Ein rechtzeitig geschlossener, aber nicht oder erst
+    nach Fristablauf genehmigter Vertrag war nach § 6 Abs 3 bei Fristende nicht rechtswirksam; ob er die Frist wahrt, ist nach
+    ihrem Ablauf `offen`. Eine Genehmigung nach dem Prüfungstag zählt noch nicht. -/
 def Stand.vertragVersaeumt (s : Stand) (heute : Datum) : Wertung :=
   let abgelaufen : Wertung := Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde heute)
   match s.ersterGemeindevertrag with
   | some v =>
     if Datum.le v heute then
       match Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde v) with
-      | .nein => if s.vertragGenehmigt then .nein else Wertung.und .offen abgelaufen
+      | .nein =>
+        match s.genehmigtAm with
+        | some g =>
+          if Datum.le g heute then
+            match rechtzeitigAvgOderArt5 s.fristEnde g with
+            | .ja => .nein
+            | _ => Wertung.und .offen abgelaufen
+          else Wertung.und .offen abgelaufen
+        | none => Wertung.und .offen abgelaufen
       | w => w
     else abgelaufen
   | none => abgelaufen
@@ -222,14 +235,18 @@ theorem frist_vertrag_spaet (s : Stand) (heute v : Datum) (hk : s.kraftGesetzes 
   cases s.voraussetzungWeggefallen <;> cases s.wiederholtAuflagenVerletzt <;> rfl
 
 /-- Muster: anerkannt am 1. März 2025 (ein Samstag; die Frist endet rechnerisch am Sonntag, 1. März 2026). -/
-def musterStand : Stand := ⟨false, ⟨2025, 3, 1⟩, none, true, .nein, .nein⟩
+def musterStand : Stand := ⟨false, ⟨2025, 3, 1⟩, none, none, .nein, .nein⟩
 
 example : musterStand.widerruf ⟨2026, 2, 28⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2026, 3, 1⟩ = .keinGrund := by decide +kernel
 /-- Montag, 2. März 2026: das verschobene Ende; die Frist läuft noch. -/
 example : musterStand.widerruf ⟨2026, 3, 2⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2026, 3, 3⟩ = .zuWiderrufen := by decide +kernel
-example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 1⟩ }.widerruf ⟨2026, 6, 1⟩ = .keinGrund := by decide +kernel
+example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 1⟩, genehmigtAm := some ⟨2026, 3, 1⟩ }.widerruf ⟨2026, 6, 1⟩
+    = .keinGrund := by decide +kernel
+/-- Rechtzeitig geschlossen, aber erst nach Ablauf der Jahresfrist genehmigt: `offen`. -/
+example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 1⟩, genehmigtAm := some ⟨2026, 4, 1⟩ }.widerruf ⟨2026, 6, 1⟩
+    = .offen := by decide +kernel
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 3⟩ }.widerruf ⟨2026, 6, 1⟩ = .zuWiderrufen :=
   frist_vertrag_spaet _ _ ⟨2026, 3, 3⟩ rfl (by decide +kernel) (by decide +kernel) rfl (by decide +kernel) (by decide +kernel)
 /-- Ein erst später geschlossener Vertrag führt nicht schon vorher zum Widerruf. -/
@@ -242,11 +259,18 @@ example : musterStand.widerruf ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +
 /-- Anerkennung aus 2020: die Jahresfrist des neuen Gesetzes wird nicht rückwirkend angewandt. -/
 example : { musterStand with anerkanntAm := ⟨2020, 3, 1⟩ }.widerruf ⟨2025, 6, 1⟩ = .offen := by decide +kernel
 /-- Rechtzeitig geschlossen, aber nicht genehmigt: `offen`. -/
-example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, vertragGenehmigt := false }.widerruf ⟨2026, 6, 1⟩ = .offen := by
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, genehmigtAm := none }.widerruf ⟨2026, 6, 1⟩ = .offen := by
   decide +kernel
 
+/-- Eine Genehmigung, die erst nach dem Prüfungstag kommt, zählt noch nicht: während der Frist ist nichts versäumt, nach ihrem
+    Ablauf ist es `offen`. -/
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, genehmigtAm := some ⟨2025, 8, 1⟩ }.widerruf ⟨2025, 7, 1⟩
+    = .keinGrund := by decide +kernel
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, genehmigtAm := some ⟨2026, 7, 1⟩ }.widerruf ⟨2026, 6, 1⟩
+    = .offen := by decide +kernel
+
 /-- Derselbe Vertrag, solange die Jahresfrist noch läuft: Versäumt ist nichts. -/
-example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, vertragGenehmigt := false }.widerruf ⟨2025, 7, 1⟩ = .keinGrund := by
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, genehmigtAm := none }.widerruf ⟨2025, 7, 1⟩ = .keinGrund := by
   decide +kernel
 
 /-! ## § 5 Abs 9: Abschlusspflicht -/
@@ -281,13 +305,14 @@ example : abschlusspflicht ⟨2025, 3, 1⟩ .gemeinde false true true = .nein :=
 
 /-! ## § 2 Z 9 und § 5 Abs 10: Standorte -/
 
-/-- § 2 Z 9: Ein Standort hat mindestens ein Einsatzfahrzeug und höchstens drei Rettungsorganisationen. Lesart: Schon die zweite
-    Organisation setzt den ‚Bedarf‘ voraus (Wertung `bedarf`). -/
+/-- § 2 Z 9 als Grenze: `nein`, wenn ein Standort kein Einsatzfahrzeug oder mehr als drei Rettungsorganisationen hätte, sonst
+    höchstens `offen`: § 2 Z 9 beschreibt den Standort, welche Orte Standorte sind, legt erst die Verordnung fest (§ 5 Abs 2).
+    Lesart: Schon die zweite Organisation setzt den ‚Bedarf‘ voraus (Wertung `bedarf`). -/
 def standortZulaessig (fahrzeuge organisationen : Nat) (bedarf : Wertung) : Wertung :=
   if fahrzeuge = 0 then .nein
   else if 3 < organisationen then .nein
-  else if organisationen ≤ 1 then .ja
-  else bedarf
+  else if organisationen ≤ 1 then .offen
+  else Wertung.und bedarf .offen
 
 /-- Mehr als drei Organisationen an einem Standort sind nie zulässig, auch nicht bei Bedarf. -/
 theorem hoechstens_drei (f n : Nat) (b : Wertung) (h : 3 < n) : standortZulaessig f n b = .nein := by
@@ -297,9 +322,10 @@ theorem hoechstens_drei (f n : Nat) (b : Wertung) (h : 3 < n) : standortZulaessi
   · simp
 
 example : standortZulaessig 2 4 .ja = .nein := hoechstens_drei 2 4 .ja (by decide)
-example : standortZulaessig 1 3 .ja = .ja := rfl
+example : standortZulaessig 1 3 .ja = .offen := rfl
+example : standortZulaessig 1 2 .nein = .nein := rfl
 example : standortZulaessig 0 1 .ja = .nein := rfl
-example : standortZulaessig 1 1 .nein = .ja := rfl
+example : standortZulaessig 1 1 .nein = .offen := rfl
 example : standortZulaessig 1 2 .offen = .offen := rfl
 
 /-- § 5 Abs 10: Ein zusätzlicher Standort einer Gemeinde oder eines Gemeindeverbands: auf eigene Kosten, nur durch Vertrag mit einer

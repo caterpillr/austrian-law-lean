@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen (Datum)
 /-! ## Salzburg -/
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
-/-- **Frage:** Darf ich als Fahrgast in einem Salzburger Taxi eine Semmel essen oder Wasser trinken? **Antwort:** Nein. § 3
+/-- **Frage:** Dürfen Sie als Fahrgast in einem Salzburger Taxi eine Semmel essen oder Wasser trinken? **Antwort:** Nein. § 3
 der Salzburger Taxi-Betriebsordnung verbietet Speisen und Getränke in den Fahrzeugen, ebenso das Rauchen. -/
 theorem frage_sbg_essen :
     konsumErlaubtSbg .speisen = some false ∧ konsumErlaubtSbg .getraenke = some false ∧
@@ -26,16 +26,16 @@ theorem frage_sbg_essen :
   decide
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
-/-- **Frage:** Mein Salzburger Taxi ist am 1. März 2025 zuletzt begutachtet worden. Darf ich es am 1. März 2026 noch verwenden?
-**Antwort:** Die Jahresfrist ist an diesem Tag nach unserer Lesart noch gewahrt, am 2. März 2026 nicht mehr. Die übrigen
+/-- **Frage:** Ihr Salzburger Taxi ist am 1. März 2025 zuletzt begutachtet worden. Dürfen Sie es am 1. März 2026 noch verwenden?
+**Antwort:** Ja. Die Jahresfrist ist in Salzburg an diesem Tag noch gewahrt, am 2. März 2026 nicht mehr. Die übrigen
 Anforderungen der Salzburger Verordnung gelten daneben. -/
 theorem frage_sbg_begutachtung :
     pruefungAktuellSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ pruefungAktuellSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false := by
   decide
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
-/-- **Frage:** Mein Fahrzeug war schon vor Juli 2019 als Taxi, Mietwagen oder Gästewagen zugelassen und wurde seither nie abgemeldet. Es ist kein Elektro-, Hybrid- oder
-Erdgasfahrzeug. Reicht in Salzburg heute Euro 5? **Antwort:** Ja. Nach einer Abmeldung nicht mehr. Eine Klimaanlage braucht das
+/-- **Frage:** Ihr Fahrzeug war schon vor Juli 2019 als Taxi, Mietwagen oder Gästewagen zugelassen und wurde seither nie abgemeldet. Es ist
+kein Elektro-, Hybrid- oder Erdgasfahrzeug. Reicht in Salzburg heute Euro 5? **Antwort:** Ja. Nach einer Abmeldung nicht mehr. Eine Klimaanlage braucht das
 Fahrzeug heute trotzdem. -/
 theorem frage_sbg_euro :
     mindestEuro ⟨2026, 12, 27⟩ ⟨true, false, false⟩ false = some 5 ∧
@@ -55,7 +55,7 @@ theorem frage_tirol_konzert :
   decide
 
 open AustrianLawLean.TaxiTirol.Fahrdienst in
-/-- **Frage:** Ich fahre in Tirol mit meinem Assistenzhund, auf dessen Begleitung ich angewiesen bin. Muss mich das Taxi mitnehmen?
+/-- **Frage:** Sie fahren in Tirol mit einem Assistenzhund, auf dessen Begleitung Sie angewiesen sind. Muss Sie das Taxi mitnehmen?
 **Antwort:** Wegen des Hundes darf es Sie in Tirol nicht abweisen. Die allgemeinen Grenzen der Beförderungspflicht (§ 10)
 bleiben. -/
 theorem frage_tirol_hund :
@@ -65,15 +65,15 @@ theorem frage_tirol_hund :
 /-! ## Oberösterreich -/
 
 open AustrianLawLean.TaxiOOe.Fahrdienst in
-/-- **Frage:** Darf mein kleiner Hund in Oberösterreich im Taxi auf den Sitz? **Antwort:** Nein, außer er sitzt in einem für Tiere
+/-- **Frage:** Darf Ihr kleiner Hund in Oberösterreich im Taxi auf den Sitz? **Antwort:** Nein, außer er sitzt in einem für Tiere
 geeigneten Transportbehälter. Ausgenommen sind Assistenzhunde, auf deren Begleitung Sie angewiesen sind. -/
-theorem frage_ooe_hund :
+theorem frage_ooe_hund_taxi :
     tierAufSitzplatz false false false = false ∧ tierAufSitzplatz true false false = true ∧
       tierAufSitzplatz false true true = true := by
   decide
 
 open AustrianLawLean.TaxiOOe.Fahrdienst in
-/-- **Frage:** Mein Taxi dient nur der Schülerbeförderung. Muss ein ab 2026 neu zugelassenes Fahrzeug in Oberösterreich Euro 6 erfüllen?
+/-- **Frage:** Ihr Taxi dient nur der Schülerbeförderung. Muss ein ab 2026 neu zugelassenes Fahrzeug in Oberösterreich Euro 6 erfüllen?
 **Antwort:** Ja. Die Ausnahme für solche Fahrzeuge galt nur bis Ende 2025. -/
 theorem frage_ooe_euro6 :
     euro6BeiNeuzulassung ⟨2026, 1, 1⟩ true = some true ∧ euro6BeiNeuzulassung ⟨2025, 12, 31⟩ true = some false := by
@@ -82,16 +82,16 @@ theorem frage_ooe_euro6 :
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.TaxiNOe.Fahrdienst in
-/-- **Frage:** Muss mir der Taxilenker in Niederösterreich einen Beleg geben, wenn ich gleich nach der Fahrt alles bezahle?
+/-- **Frage:** Muss Ihnen der Taxilenker in Niederösterreich einen Beleg geben, wenn Sie gleich nach der Fahrt alles bezahlen?
 **Antwort:** Ja, außer Sie verzichten darauf. -/
 theorem frage_noe_beleg :
     belegPflicht ⟨2026, 1, 1⟩ true false = some true ∧ belegPflicht ⟨2026, 1, 1⟩ true true = some false := by
   decide
 
 open AustrianLawLean.TaxiNOe.Fahrdienst in
-/-- **Frage:** Mein altes Taxi in Niederösterreich war am 1. März 2022 schon im Einsatz und hat nur ein neues Kennzeichen
+/-- **Frage:** Ihr altes Taxi in Niederösterreich war am 1. März 2022 schon im Einsatz und hat nur ein neues Kennzeichen
 bekommen. Muss es jetzt Euro 6 erfüllen? **Antwort:** Nein. Ein neues Kennzeichen beendet die Ausnahme für den bisherigen
-Zulassungsinhaber nicht. Als Stichtag der Ausnahme lesen wir den 1. März 2022 (Inkrafttreten der geltenden Fassung). -/
+Zulassungsinhaber nicht. Maßgeblich ist, dass es am 1. März 2022 schon im Einsatz war. -/
 theorem frage_noe_bestand :
     euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .neuesKennzeichen, false, true⟩ = some false := by
   decide

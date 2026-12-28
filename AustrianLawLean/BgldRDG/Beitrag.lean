@@ -177,7 +177,7 @@ def nachAnrechnung (beitragCent leistungenCent : Nat) : Option Nat :=
   if leistungenCent ≤ beitragCent then some (beitragCent - leistungenCent) else none
 
 /-- Die Anrechnung erhöht den Beitrag nie. -/
-theorem anrechnung_nie_mehr (b l r : Nat) (h : nachAnrechnung b l = some r) : r ≤ b := by
+theorem rettungsbeitrag_anrechnung_nie_mehr (b l r : Nat) (h : nachAnrechnung b l = some r) : r ≤ b := by
   unfold nachAnrechnung at h
   split at h
   · cases h
@@ -185,7 +185,7 @@ theorem anrechnung_nie_mehr (b l r : Nat) (h : nachAnrechnung b l = some r) : r 
   · cases h
 
 example : nachAnrechnung 1000 400 = some 600 := rfl
-example : (600 : Nat) ≤ 1000 := anrechnung_nie_mehr 1000 400 600 rfl
+example : (600 : Nat) ≤ 1000 := rettungsbeitrag_anrechnung_nie_mehr 1000 400 600 rfl
 example : nachAnrechnung 1000 1000 = some 0 := rfl
 example : nachAnrechnung 1000 1001 = none := rfl
 

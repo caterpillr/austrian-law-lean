@@ -18,6 +18,9 @@ Zitate (wörtlich):
 * **§ 8 Abs 2:** „Ausgenommen von der Bestimmung des Abs. 1 sind bis zum Ablauf des 31. Dezember 2025 Kraftfahrzeuge, die ausschließlich für Fahrten gemäß § 14 Abs. 1a Z 2 bis 4 des Gelegenheitsverkehrs-Gesetzes 1996 eingesetzt werden.“
 * **§ 10 Abs 1:** „mit einer Schriftgröße von mindestens 4 mm“
 * **§ 13 Abs 2:** „Sportbekleidung, wie insbesondere Jogging- und Trainingsanzüge, darf nicht getragen werden.“
+* **§ 18 Abs 1:** „Die Lenkerin oder der Lenker hat den kürzestmöglichen Weg zum Fahrziel zu wählen, wenn nicht der Fahrgast etwas anderes bestimmt.“
+* **§ 18 Abs 2:** „preislich oder zeitlich günstiger ist“
+* **§ 18 Abs 3:** „auf Verlangen des Fahrgastes Auskunft über die Fahrstrecke, die voraussichtliche Zeitdauer der Fahrt, den voraussichtlichen Fahrpreis sowie über den Tarif zu geben“
 * **§ 26 Abs 2 Satz 2:** „Für Assistenzhunde, auf deren Begleitung die zu befördernde Person angewiesen ist, besteht eine Beförderungspflicht sowie keine Maulkorb- und Leinenpflicht.“
 * **§ 26 Abs 3:** „Tiere dürfen nicht auf Sitzplätzen befördert werden, sofern sie nicht in speziell zur Beförderung von Tieren geeigneten Transportbehältern untergebracht sind.“
 * **§ 31 Abs 1:** „nicht über eine Klimaanlage verfügen, dürfen bis zum Ablauf des 31. Dezember 2023 weiter verwendet werden.“
@@ -146,6 +149,35 @@ def essenTrinkenFahrgast (waehrendDerFahrt : Bool) : Option Bool :=
   if waehrendDerFahrt then some false else none
 
 theorem essen_nur_fahrt : essenTrinkenFahrgast true = some false ∧ essenTrinkenFahrgast false = none := by
+  decide
+
+/-! ## Fahrtstrecke und Auskunft (§ 18 Abs 1 bis 3) -/
+
+/-- § 18 Abs 1: der kürzestmögliche Weg, außer der Fahrgast bestimmt etwas anderes. -/
+def kuerzesterWegPflicht (fahrgastBestimmtAnderes : Bool) : Bool :=
+  !fahrgastBestimmtAnderes
+
+example : kuerzesterWegPflicht false = true ∧ kuerzesterWegPflicht true = false := by decide
+
+/-- § 18 Abs 2: Ist anzunehmen, dass eine andere Strecke für den Fahrgast preislich oder zeitlich günstiger ist, hat der Lenker ihn
+zu informieren, damit er die Strecke bestimmt. `some true` in diesem Fall; sonst `none` (Abs 2 sagt nur, wann informiert werden
+muss). -/
+def streckenHinweisPflicht (preislichGuenstiger zeitlichGuenstiger : Bool) : Option Bool :=
+  if preislichGuenstiger || zeitlichGuenstiger then some true else none
+
+theorem strecken_hinweis :
+    streckenHinweisPflicht true false = some true ∧ streckenHinweisPflicht false true = some true ∧
+      streckenHinweisPflicht false false = none := by
+  decide
+
+/-- § 18 Abs 3: Innerhalb von Tarifgebieten Auskunft über Strecke, Dauer, Preis und Tarif auf Verlangen. `some true` dann, sonst
+`none` (außerhalb gilt Abs 4; § 14 Abs 1b und 1c GelverkG bleiben unberührt, nicht modelliert). -/
+def streckenAuskunftPflicht (imTarifgebiet verlangt : Bool) : Option Bool :=
+  if imTarifgebiet && verlangt then some true else none
+
+theorem strecken_auskunft :
+    streckenAuskunftPflicht true true = some true ∧ streckenAuskunftPflicht true false = none ∧
+      streckenAuskunftPflicht false true = none := by
   decide
 
 /-! ## Preisauskunft und Mitbeförderung (§ 18 Abs 4 und 5) -/

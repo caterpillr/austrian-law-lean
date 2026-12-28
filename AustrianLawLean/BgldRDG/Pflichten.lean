@@ -33,9 +33,11 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 
 * Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich auf den nächsten Werktag (Art 5 EuFrÜb wie
   § 33 Abs 2 AVG); am 24. Dezember und Karfreitag gehen die Regeln auseinander (`offen`). Ob rechtzeitiges Absenden genügt (vgl. § 33 Abs 3 AVG), sagt § 16 Abs 5 nicht: Wurde der Anspruch bis zum Ende aufgegeben oder ist das unbekannt, ist ein späteres Einlangen `offen`.
+  Im überörtlichen Dienst ist es immer `offen`, im besonderen Dienst das ganze Ergebnis.
 * § 16 Abs 5 Satz 2 nennt für den überörtlichen Dienst nur „der gleiche Anspruch auf Entschädigung“ und wiederholt weder den
-  Schadenersatz noch die vier Wochen. Das Modell liest „solche Ansprüche“ als Verweis auf beide samt der Frist.
-* ‚Schriftlich‘: Fehlt die Schriftform, ist der Anspruch nicht geltend gemacht.
+  Schadenersatz noch die vier Wochen. Ob „solche Ansprüche“ beide
+  samt der Frist meint, lässt das Modell offen: Innerhalb der 28 Tage ist der Anspruch in jeder Lesart gewahrt, danach `offen`.
+* ‚Schriftlich‘: Fehlt die Schriftform oder der richtige Adressat, ist der Anspruch in diesen beiden Diensten nicht geltend gemacht.
 * Für den besonderen Rettungsdienst nennt Abs 5 keinen Adressaten: `offen`.
 
 ## Rechtsprechung
@@ -196,36 +198,48 @@ example : adressat .besonders = none := rfl
 def fristEnde (beginn : Datum) : Datum := Datum.plusTage beginn 28
 
 /-- Ob der Anspruch, am Tag `eingang` beim Adressaten eingelangt, gewahrt ist. `bisEndeAufgegeben`: Er wurde bis zum Fristende
-    zur Beförderung aufgegeben. Ob das genügt (vgl. § 33 Abs 3 AVG), sagt § 16 Abs 5 nicht: Bei späterem Einlangen ist nur ein
-    feststehend nicht rechtzeitig aufgegebener Anspruch `nein`, sonst `offen`. -/
-def anspruchGewahrt (beginn eingang : Datum) (schriftlich beimRichtigen : Bool) (bisEndeAufgegeben : Wertung) : Wertung :=
+    zur Beförderung aufgegeben. Ob das genügt (vgl. § 33 Abs 3 AVG), sagt § 16 Abs 5 nicht: Bei späterem Einlangen ist im
+    örtlichen Rettungsdienst nur ein feststehend nicht rechtzeitig aufgegebener Anspruch `nein`, sonst `offen`. Die vier Wochen
+    nennt nur Satz 1 für den örtlichen Dienst; im überörtlichen Dienst ist ein späteres Einlangen `offen` (ob ‚der gleiche
+    Anspruch‘ die Frist mitnimmt, steht nicht fest). Zum besonderen Rettungsdienst sagt Abs 5 nichts (`offen`). -/
+def anspruchGewahrt (bereich : Einsatzbereich) (beginn eingang : Datum) (schriftlich beimRichtigen : Bool)
+    (bisEndeAufgegeben : Wertung) : Wertung :=
   if vorInkrafttreten beginn then .offen
-  else if !schriftlich || !beimRichtigen then .nein
-  else match rechtzeitigAvgOderArt5 (fristEnde beginn) eingang with
-    | .nein => match bisEndeAufgegeben with
-      | .nein => .nein
-      | _ => .offen
-    | w => w
+  else match adressat bereich with
+    | none => .offen
+    | some _ =>
+      if !schriftlich || !beimRichtigen then .nein
+      else match rechtzeitigAvgOderArt5 (fristEnde beginn) eingang with
+        | .nein => match bereich, bisEndeAufgegeben with
+          | .oertlich, .nein => .nein
+          | _, _ => .offen
+        | w => w
 
-/-- Ohne Schriftform ist der Anspruch nicht gewahrt, auch wenn er früh einlangt. -/
+/-- Im örtlichen und überörtlichen Dienst ist ein nicht schriftlicher Anspruch nicht gewahrt, auch wenn er früh einlangt. -/
 theorem muendlich_nicht_gewahrt (b e : Datum) (r : Bool) (w : Wertung) (h : vorInkrafttreten b = false) :
-    anspruchGewahrt b e false r w = .nein := by
+    anspruchGewahrt .oertlich b e false r w = .nein ∧ anspruchGewahrt .ueberoertlich b e false r w = .nein := by
   unfold anspruchGewahrt
-  simp [h]
+  simp [h, adressat]
 
 /-- Einsatz am 2. März 2026: vier Wochen enden am Montag, 30. März. -/
 example : fristEnde ⟨2026, 3, 2⟩ = ⟨2026, 3, 30⟩ := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true .offen = .nein := muendlich_nicht_gewahrt _ _ _ _ (by decide +kernel)
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true false .offen = .nein := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
+/-- Dasselbe späte Einlangen beim Land oder im besonderen Dienst: `offen`. -/
+example : anspruchGewahrt .ueberoertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .nein = .offen := by decide +kernel
+example : anspruchGewahrt .besonders ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .nein = .offen := by decide +kernel
+example : anspruchGewahrt .ueberoertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .nein = .ja := by decide +kernel
+example : anspruchGewahrt .besonders ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false false .nein = .offen := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true .offen = .nein :=
+  (muendlich_nicht_gewahrt _ _ _ _ (by decide +kernel)).1
+example : anspruchGewahrt .ueberoertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true false .offen = .nein := by decide +kernel
 /-- Fällt das Ende auf einen Samstag (28. März 2026), genügt der Montag, 30. März. -/
-example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
-example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
-example : anspruchGewahrt ⟨2024, 6, 30⟩ ⟨2024, 7, 2⟩ true true .nein = .offen := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2024, 6, 30⟩ ⟨2024, 7, 2⟩ true true .nein = .offen := by decide +kernel
 
 /-- Spät eingelangt, Aufgabetag unbekannt: `offen`. -/
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .offen = .offen := by decide +kernel
+example : anspruchGewahrt .oertlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .offen = .offen := by decide +kernel
 
 /-- Die Lesart ‚Beginn an einem beliebigen Tag ab dem Einsatz‘: Wer binnen 28 Tagen ab dem Einsatztag einlangt, ist auch bei einem
     späteren Beginn im Rahmen dessen rechnerischer Frist. -/

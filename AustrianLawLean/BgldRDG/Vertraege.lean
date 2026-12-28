@@ -22,6 +22,13 @@ Zitate:
 
 Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); die Funktionen mit `stichtag` geben davor `offen` oder `nichtGeregelt`.
 
+## Beurkundung
+
+§ 6 Abs 3 Satz 2 und 3 verweisen für die schriftliche Genehmigung auf § 87 Abs 4 der Burgenländischen Gemeindeordnung 2003
+(LGBl. Nr. 55/2003; gelesen am 28. Dezember 2026). Danach werden genehmigungspflichtige Rechtsgeschäfte der Gemeinde, die in
+Schriftform abzuschließen sind, Dritten gegenüber erst durch die Beurkundung der Genehmigung auf dem Schriftstück rechtswirksam.
+Die Rettungsorganisation ist im Verhältnis zur Gemeinde Dritte: Ohne diese Beurkundung ist der Vertrag ihr gegenüber nicht wirksam.
+
 ## Lesarten
 
 * Die Pflichtinhalte sind in § 6 Abs 2 und § 7 Abs 3 ‚jedenfalls‘ zu regeln; fehlt einer, entspricht der Vertrag der Gemeinde
@@ -40,9 +47,8 @@ Organisation übertragen darf; das ist auf § 6 nicht übertragen (nicht modelli
 
 ## Nicht modelliert
 
-* Die Wirkung der Genehmigung gegenüber Dritten (§ 6 Abs 3 mit § 87 Abs 4 der Burgenländischen Gemeindeordnung: Beurkundung der
-  Genehmigung auf dem Vertrag).
-
+* Ob § 87 Abs 4 der Burgenländischen Gemeindeordnung auch für den Gemeindeverband gilt: Ohne Beurkundung bleibt sein Vertrag
+  `offen`.
 * Die Verlautbarungen (§ 6 Abs 4, § 7 Abs 4), die Verständigung des Landes „umgehend“ (§ 6 Abs 5, ohne Maß).
 * § 4 Abs 4 (Einsatzdokumentation), § 8 (Richtlinien), die Voraussetzung des § 7 Abs 1, dass die Organisation die Aufgaben
   „voraussichtlich gewährleistet“.
@@ -51,7 +57,7 @@ Organisation übertragen darf; das ist auf § 6 nicht übertragen (nicht modelli
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6 und 7 Bgld. RettungsG 2024 (Vertragspflicht, Pflichtinhalte, Genehmigung, Dreimonatsfrist, Vergabe des überörtlichen Dienstes) | `ohne_genehmigung_unwirksam`, `gefahr_in_verzug_frei`
+-- Modultabelle: §§ 3, 4, 6 und 7 Bgld. RettungsG 2024 (Vertragspflicht, Pflichtinhalte, Genehmigung, Dreimonatsfrist, Vergabe des überörtlichen Dienstes) | `rettungsvertrag_ohne_genehmigung_unwirksam`, `gefahr_in_verzug_frei`
 
 namespace AustrianLawLean.BgldRDG.Vertraege
 
@@ -98,6 +104,10 @@ structure Gemeindevertrag where
   /-- § 6 Abs 3: Die Erfüllung der Aufgaben ist durch den Vertrag offensichtlich nicht gewährleistet. -/
   aufgabenOffensichtlichGefaehrdet : Wertung
   genehmigt : Bool
+  /-- § 87 Abs 4 Bgld. GemO: Die Genehmigung ist auf dem Schriftstück beurkundet. -/
+  beurkundet : Bool
+  /-- Den Vertrag schließt ein Gemeindeverband, nicht eine einzelne Gemeinde. -/
+  gemeindeverband : Bool
 
 /-- Ob die Genehmigung zu versagen ist (§ 6 Abs 3 Satz 3). -/
 def Gemeindevertrag.zuVersagen (v : Gemeindevertrag) : Wertung :=
@@ -112,33 +122,43 @@ theorem fehlender_inhalt_versagt (v : Gemeindevertrag) (h : v.inhalte.vollstaend
 inductive Wirksamkeit
   | wirksam
   | unwirksam
+  /-- Genehmigt, aber die Genehmigung ist nicht auf dem Vertrag beurkundet: der Organisation gegenüber nicht wirksam. -/
+  | nichtGegenueberOrganisation
   /-- Genehmigt, obwohl ein Versagungsgrund besteht oder bestehen kann: Was dann gilt, sagt § 6 nicht. -/
   | offen
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 und 3: Ohne Genehmigung ist der Vertrag nicht rechtswirksam. Ist er genehmigt, obwohl die Schriftform fehlt oder
-    die Partnerin nicht anerkannt ist, sagt § 6 nicht, was gilt (`offen`). -/
+/-- § 6 Abs 1 und 3: Ohne Genehmigung ist der Vertrag nicht rechtswirksam, ohne Beurkundung der Genehmigung auf dem Schriftstück
+    ist der Vertrag der Gemeinde der Organisation gegenüber nicht wirksam (§ 87 Abs 4 GemO; beim Gemeindeverband `offen`). Ist er
+    genehmigt, obwohl die Schriftform fehlt oder die Partnerin nicht anerkannt ist, sagt § 6 nicht, was gilt (`offen`). -/
 def Gemeindevertrag.wirksamkeit (v : Gemeindevertrag) (stichtag : Datum) : Wirksamkeit :=
   if vorInkrafttreten stichtag then .nichtGeregelt
   else if !v.genehmigt then .unwirksam
+  else if !v.beurkundet then (if v.gemeindeverband then .offen else .nichtGegenueberOrganisation)
   else if !v.schriftlich || !v.mitAnerkannter then .offen
   else match v.zuVersagen with
     | .nein => .wirksam
     | _ => .offen
 
 /-- § 6 Abs 3 Satz 1: Ohne Genehmigung ist der Vertrag unwirksam, auch wenn er alle Inhalte hat. -/
-theorem ohne_genehmigung_unwirksam (v : Gemeindevertrag) (s : Datum) (hs : vorInkrafttreten s = false) (h : v.genehmigt = false) :
+theorem rettungsvertrag_ohne_genehmigung_unwirksam (v : Gemeindevertrag) (s : Datum) (hs : vorInkrafttreten s = false) (h : v.genehmigt = false) :
     v.wirksamkeit s = .unwirksam := by
   unfold Gemeindevertrag.wirksamkeit
   simp [hs, h]
 
-/-- Muster: genehmigter, vollständiger Vertrag. -/
-def musterVertrag : Gemeindevertrag := ⟨true, true, musterInhalte, .nein, true⟩
+/-- Muster: genehmigter, beurkundeter, vollständiger Vertrag einer Gemeinde. -/
+def musterVertrag : Gemeindevertrag := ⟨true, true, musterInhalte, .nein, true, true, false⟩
+
+/-- Die Genehmigung allein genügt der Organisation gegenüber nicht. -/
+example : { musterVertrag with beurkundet := false }.wirksamkeit ⟨2025, 3, 1⟩ = .nichtGegenueberOrganisation := by decide +kernel
+example : { musterVertrag with beurkundet := false, gemeindeverband := true }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by
+  decide +kernel
+example : { musterVertrag with gemeindeverband := true }.wirksamkeit ⟨2025, 3, 1⟩ = .wirksam := by decide +kernel
 
 example : musterVertrag.wirksamkeit ⟨2025, 3, 1⟩ = .wirksam := by decide +kernel
 example : { musterVertrag with genehmigt := false }.wirksamkeit ⟨2025, 3, 1⟩ = .unwirksam :=
-  ohne_genehmigung_unwirksam _ _ (by decide +kernel) rfl
+  rettungsvertrag_ohne_genehmigung_unwirksam _ _ (by decide +kernel) rfl
 example : { musterVertrag with schriftlich := false }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel
 example : { musterVertrag with mitAnerkannter := false }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel
 example : { musterVertrag with aufgabenOffensichtlichGefaehrdet := .offen }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel

@@ -323,12 +323,13 @@ example : ankuendigungZulaessig true false = some true ∧ ankuendigungZulaessig
     ankuendigungZulaessig false true = none := by decide
 
 /-- § 37 Abs 3: Am Standplatz angenommene Aufträge sind mit den dortigen Taxis auszuführen; nicht anwesende dürfen nur
-herbeigerufen werden, wenn kein oder nicht genügend geeignete Taxis dort sind. -/
-def herbeirufenZulaessig (geeigneteAmStandplatz benoetigt : Nat) : Bool :=
-  geeigneteAmStandplatz < benoetigt
+herbeigerufen werden, wenn kein oder nicht genügend geeignete Taxis dort sind. Grenze (‚nur dann gestattet, wenn‘): `some false`, wenn
+genug geeignete Taxis dort sind; sonst `none`. -/
+def herbeirufenZulaessig (geeigneteAmStandplatz benoetigt : Nat) : Option Bool :=
+  if geeigneteAmStandplatz < benoetigt then none else some false
 
 theorem herbeirufen :
-    herbeirufenZulaessig 0 1 = true ∧ herbeirufenZulaessig 1 1 = false ∧ herbeirufenZulaessig 1 2 = true := by
+    herbeirufenZulaessig 0 1 = none ∧ herbeirufenZulaessig 1 1 = some false ∧ herbeirufenZulaessig 1 2 = none := by
   decide
 
 /-! ## Gästewagen (§ 41 Abs 2) -/
