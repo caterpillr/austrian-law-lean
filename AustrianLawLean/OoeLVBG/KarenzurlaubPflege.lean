@@ -20,11 +20,12 @@ Zitate:
 
 ## Geltungsbeginn
 
-Alle Funktionen nehmen den Stichtag (Beginn des Karenzurlaubs bzw. Tag des Antrags) und geben vor dem 1. Dezember 2011 `none`.
+Die Anspruchs- und Fristfunktionen nehmen den Stichtag (Beginn des Karenzurlaubs, Tag des Antrags bzw. Wegfall) und geben vor
+dem 1. Dezember 2011 `none`.
 
 ## Rechtsprechung
 
-Nicht gesucht: Modelliert sind die Voraussetzungen des Wortlauts; die Wertungen der Pflege sind Eingaben.
+Abgefragt am 28. 12. 2026 (‚Oö. LVBG §49‘ bei Justiz und VwGH, nur Rechtssätze, keine Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
@@ -33,25 +34,25 @@ Nicht gesucht: Modelliert sind die Voraussetzungen des Wortlauts; die Wertungen 
 
 ## Lesarten
 
-* „bis zur Vollendung des 40. Lebensjahres“: Am 40. Geburtstag besteht der Anspruch nicht mehr. Ein am 29. Februar geborenes Kind:
-  am 28. Februar eines Nichtschaltjahres `offen`.
+* „bis zur Vollendung des 40. Lebensjahres“: Am 40. Geburtstag besteht der Anspruch nicht mehr.
 * Abs 2 sagt, wann die Arbeitskraft gänzlich beansprucht ist, je nach Abschnitt des Alters. Für Abs 1a ist die gänzliche
   Beanspruchung eine Wertung.
-* Abs 4 (Meldung binnen zwei Wochen) verschiebt sich offen nach Art 5 EuFrÜb: bis Tag 14 `ja`, nach dem verschobenen Ende `nein`,
-  dazwischen `offen`. Der Fristlauf beginnt mit dem Wegfall.
+* Abs 4 (Meldung binnen zwei Wochen): Der Fristlauf beginnt mit dem Wegfall. Welche Regel ein Fristende am Wochenende oder
+  Feiertag verschiebt, sagt das Gesetz nicht; sie ist Eingabe (`regel`, etwa Art 5 EuFrÜb oder § 903 ABGB).
 
 ## Nicht modelliert
 
 * Ob die erhöhte Familienbeihilfe und das Pflegegeld zustehen (FLAG, BPGG): Eingaben.
-* Abs 6: Die vorzeitige Beendigung liegt im Ermessen („kann“).
+* § 49a (Pflegekarenz) ist eine eigene Bestimmung mit anderen Voraussetzungen (`OoeLVBG.Familienfreistellung`); dieses Modul
+  rechnet nur den Karenzurlaub nach § 49.
 * Die COVID-19-Sonderregeln für Fristen vom Frühjahr 2020.
 * @nicht-modelliert 10000420/p49/abs1/satz2: Der gemeinsame Haushalt besteht bei zeitweiliger Heilbehandlung weiter: gehört zur
   Eingabe `haushalt`.
 -/
 
--- Modultabelle: § 49 Oö. LVBG (Pflegekarenz: Kind bis 40, Angehörige ab Pflegestufe 3, Antragsfrist, Anrechnung) | `vierzigster_geburtstag`, `nahe_stufe_drei`
+-- Modultabelle: § 49 Oö. LVBG (Karenzurlaub zur Pflege: Kind bis 40, Angehörige ab Pflegestufe 3, Antragsfrist, Anrechnung) | `vierzigster_geburtstag`, `nahe_stufe_drei`
 
-namespace AustrianLawLean.OoeLVBG.Pflegekarenz
+namespace AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
@@ -76,8 +77,7 @@ def gaenzlichBeansprucht : Lebensphase → Wertung
 
 /-- Ob das Kind am Tag `tag` das 40. Lebensjahr noch nicht vollendet hat. -/
 def unter40 (geburt stichtag : Datum) : Wertung :=
-  if geburt.monat == 2 && geburt.tag == 29 && stichtag == Datum.plusJahre geburt 40 && stichtag.tag == 28 then .offen
-  else Wertung.ofBool (Datum.lt stichtag (Datum.plusJahre geburt 40))
+  Wertung.ofBool (Datum.lt stichtag (Datum.plusJahre geburt 40))
 
 /-- § 49 Abs 1: Anspruch auf Karenzurlaub zur Pflege eines behinderten Kindes. `antrag`: Ansuchen; `haushalt`: gemeinsamer
 Haushalt; `erhoehteBeihilfe`: erhöhte Familienbeihilfe nach § 8 Abs 4 FLAG.
@@ -118,23 +118,24 @@ def antragFristgerecht (stichtag beginn : Datum) : Option Wertung :=
 
 /-- § 49 Abs 4: ob die Meldung des Wegfalls einer Voraussetzung rechtzeitig ist (zwei Wochen ab dem Wegfall).
 @key 10000420/p49/abs4 -/
-def meldungRechtzeitig (stichtag meldung : Datum) : Option Wertung :=
+def meldungRechtzeitig (regel : Regel) (stichtag meldung : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨2011, 12, 1⟩ then none
-  else some ((Regel.zivilrecht.ende (argKalender .offen) (stichtag.toTag + 14)).rechtzeitig meldung.toTag)
+  else some ((regel.ende (argKalender .offen) (stichtag.toTag + 14)).rechtzeitig meldung.toTag)
 
 /-- § 49 Abs 5 Satz 2: die für die Vorrückung beim Wiederantritt wirksame Zeit in Tagen (Hälfte). Für Rechte, die von der
 Dauer des Dienstverhältnisses abhängen, zählt nichts (Satz 1).
 @key 10000420/p49/abs5 -/
 def fuerVorrueckung (karenzTage : Nat) : Rat := (karenzTage : Rat) / 2
 
-/-- § 49 Abs 5 Satz 1: für dienstzeitabhängige Rechte zählt die Karenz nicht. -/
-def fuerDienstzeitrechte (_karenzTage : Nat) : Nat := 0
+/-- § 49 Abs 5 Satz 1: Für Rechte, die von der Dauer des Dienstverhältnisses abhängen, zählt die Karenz nicht: von den Tagen
+seit Beginn werden die Karenztage abgezogen. -/
+def dienstzeitTage (gesamtTage karenzTage : Nat) : Nat := gesamtTage - karenzTage
 
-/-- § 49 Abs 6: vorzeitige Beendigung nur, wenn der Grund weggefallen ist, eine Härte besteht und keine wichtigen dienstlichen
+/-- § 49 Abs 6: vorzeitige Beendigung nur auf Antrag und nur, wenn der Grund weggefallen ist, eine Härte besteht und keine wichtigen dienstlichen
 Interessen entgegenstehen; die Befugnis („kann“) führt nie zu `ja`.
 @key 10000420/p49/abs6 -/
-def vorzeitigBeendbar (grundWeg haerte keineInteressen : Wertung) : Wertung :=
-  Wertung.und grundWeg (Wertung.und haerte (Wertung.und keineInteressen .offen))
+def vorzeitigBeendbar (antrag grundWeg haerte keineInteressen : Wertung) : Wertung :=
+  Wertung.und antrag (Wertung.und grundWeg (Wertung.und haerte (Wertung.und keineInteressen .offen)))
 
 /-- Muster: ein Kind, 8 Jahre alt, in der Schulpflicht, schulunfähig und befreit. -/
 def musterPhase : Lebensphase := .waehrendSchulpflicht .ja .ja .nein
@@ -196,25 +197,25 @@ theorem antragsfrist :
     antragFristgerecht ⟨2027, 7, 2⟩ ⟨2027, 9, 1⟩ = some .nein ∧
     antragFristgerecht ⟨2027, 8, 1⟩ ⟨2027, 10, 1⟩ = some .offen := by decide +kernel
 
-/-- **Meldung binnen zwei Wochen:** Wegfall am Montag, 1. März 2027: rechtzeitig am 15. März, verspätet am 16. März. Endet die
-Frist an einem Samstag, ist die Frage bis zum Montag offen. -/
+/-- **Meldung binnen zwei Wochen:** Wegfall am Montag, 1. März 2027: rechtzeitig am 15. März, verspätet am 16. März. Wegfall am
+Samstag, 6. März: Das Ende am Samstag, 20. März, rückt nach Art 5 EuFrÜb auf Montag, 22. März; nach § 903 ABGB (Samstag ist
+Werktag) bleibt es stehen. -/
 theorem meldefrist :
-    meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
-    meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
-    meldungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 20⟩ = some .ja ∧
-    meldungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = some .ja ∧
-    meldungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
+    meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
+    meldungRechtzeitig .art5 ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = some .ja ∧
+    meldungRechtzeitig .art5 ⟨2027, 3, 6⟩ ⟨2027, 3, 23⟩ = some .nein ∧
+    meldungRechtzeitig .abgb903 ⟨2027, 3, 6⟩ ⟨2027, 3, 20⟩ = some .ja ∧
+    meldungRechtzeitig .abgb903 ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = some .nein := by decide +kernel
 
-/-- **Die Hälfte für die Vorrückung, nichts für dienstzeitabhängige Rechte.** -/
-theorem haelfte (t : Nat) : fuerVorrueckung t = (t : Rat) / 2 ∧ fuerDienstzeitrechte t = 0 := ⟨rfl, rfl⟩
+/-- **Die Hälfte für die Vorrückung, nichts für dienstzeitabhängige Rechte:** 730 Tage Karenz in 2 000 Tagen. -/
+theorem haelfte_beispiel : fuerVorrueckung 730 = 365 ∧ dienstzeitTage 2000 730 = 1270 := by
+  unfold fuerVorrueckung dienstzeitTage; exact ⟨by decide +kernel, rfl⟩
 
-/-- Zum Beispiel: 730 Tage Karenz wirken mit 365 Tagen für die Vorrückung. -/
-theorem haelfte_beispiel : fuerVorrueckung 730 = 365 ∧ fuerDienstzeitrechte 730 = 0 := by
-  unfold fuerVorrueckung fuerDienstzeitrechte; exact ⟨by decide +kernel, rfl⟩
-
-/-- **Vorzeitige Beendigung:** nie zugesichert, ausgeschlossen, wenn eine Voraussetzung fehlt. -/
+/-- **Vorzeitige Beendigung:** nie zugesichert, ausgeschlossen, wenn Antrag oder eine Voraussetzung fehlt. -/
 theorem vorzeitig :
-    vorzeitigBeendbar .ja .ja .ja = .offen ∧ vorzeitigBeendbar .nein .ja .ja = .nein ∧
-      vorzeitigBeendbar .ja .nein .ja = .nein ∧ vorzeitigBeendbar .ja .ja .nein = .nein := by decide
+    vorzeitigBeendbar .ja .ja .ja .ja = .offen ∧ vorzeitigBeendbar .nein .ja .ja .ja = .nein ∧
+      vorzeitigBeendbar .ja .nein .ja .ja = .nein ∧ vorzeitigBeendbar .ja .ja .nein .ja = .nein ∧
+      vorzeitigBeendbar .ja .ja .ja .nein = .nein := by decide
 
-end AustrianLawLean.OoeLVBG.Pflegekarenz
+end AustrianLawLean.OoeLVBG.KarenzurlaubPflege

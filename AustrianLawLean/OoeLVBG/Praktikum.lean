@@ -24,19 +24,23 @@ Die Funktionen nehmen den Tag der Aufnahme, des Anspruchs bzw. der Erklärung un
 
 ## Rechtsprechung
 
-Nicht gesucht: Modelliert sind die Zahlen und Fallgruppen des Wortlauts.
+Abgefragt am 28. 12. 2026 (‚Oö. LVBG §72b und §72c‘ bei Justiz und VwGH, nur Rechtssätze, keine Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
-* **Keine Pflegekarenz, kein Freijahr, kein Urlaubsvorgriff** (`ausgenommen_beispiele`): § 72a Abs 3 nimmt §§ 24 bis 28, 38 bis 40
+* **Kein Karenzurlaub zur Pflege, kein Freijahr, kein Urlaubsvorgriff** (`ausgenommen_beispiele`): § 72a Abs 3 nimmt §§ 24 bis 28, 38 bis 40
   und 48 bis 50 aus.
-* **Nach 20 Krankheitstagen endet der Anspruch** auf den Ausbildungsbeitrag (`krank_hoechstens_zwanzig`).
+* **Ohne Dienstunfall höchstens 20 Krankheitstage** Ausbildungsbeitrag, Fortsetzungserkrankungen mitgerechnet
+  (`krank_hoechstens_zwanzig`).
 
 ## Lesarten
 
 * „in den ersten vier Monaten … zwei Arbeitstage pro Monat“ für jeden begonnenen Kalendermonat; ab dem fünften Monat ist der
   Gesamtanspruch von 20 Arbeitstagen erreicht.
-* § 72a Abs 3: ‚§§ 55a bis 60‘ nennt die §§ 60a bis 60g nicht; ob sie ausgenommen sind, ist `offen`.
+* § 72a Abs 3 wendet nur den 1. Abschnitt an: Die Abschnitte 1a (§§ 60a bis 60g) und 2 (§§ 61 bis 72) gelten nicht; für die
+  Bestimmungen ab § 73 ist es `offen`.
+* § 29 Abs 6 (Dienstunfall: Leistungen über die Zeiträume hinaus) ist für Praktikantinnen und Praktikanten nicht ausgenommen; wie
+  er zur Höchstdauer von 20 Tagen steht, ist `offen`.
 * Eine Erklärung, die nicht schriftlich ist, beendet nach § 72c Abs 1 Z 2 und 3 nicht; in der Probezeit genügt jede Erklärung. Ob
   eine Erklärung mit weniger als zehn Arbeitstagen Frist später wirkt oder unwirksam ist, sagt das Gesetz nicht: `offen`.
 
@@ -47,7 +51,6 @@ Nicht gesucht: Modelliert sind die Zahlen und Fallgruppen des Wortlauts.
 * § 72a Abs 3: die „sinngemäße“ Anwendung der übrigen Bestimmungen.
 * @nicht-modelliert 10000420/p72b/abs2/satz1: Kinderbeihilfe und Fahrtkostenzuschuss richten sich nach dem Oö. LGG.
 * @nicht-modelliert 10000420/p72b/abs2/satz2: Reisegebührenvorschrift.
-* @nicht-modelliert 10000420/p72b/abs2/satz4: Verweis auf § 15 Abs 3 und § 21 Abs 2.
 * @nicht-modelliert 10000420/p72c/abs3: Beendigung des karenzierten Dienstverhältnisses mit.
 * @nicht-modelliert 10000420/p72c/abs4: Landesbeamtinnen und Landesbeamte.
 -/
@@ -73,38 +76,44 @@ theorem aufnahme_grenzen :
     aufnehmbar ⟨2026, 1, 1⟩ .nein 6 = some .nein ∧ aufnehmbar ⟨2005, 5, 31⟩ .ja 6 = none := by decide
 
 /-- § 72a Abs 3: ob eine Bestimmung des 1. Abschnitts (§ `n` mit Buchstabe `z`) für Praktikantinnen und Praktikanten
-**ausgenommen** ist. Für § 29 ist es `offen`, weil nur die Abs 2, 3 und 9 ausgenommen sind; ebenso für §§ 60a bis 60g.
-Über 60 hinaus `nein` (andere Abschnitte).
+**nicht** gilt. Für § 29 ist es `offen`, weil nur die Abs 2, 3 und 9 ausgenommen sind. §§ 60a bis 60g und 61 bis 72 liegen in
+anderen Abschnitten (`ja`), §§ 72a bis 72c sind dieser Abschnitt (`nein`), ab § 73 `offen`.
 @key 10000420/p72a/abs3 -/
 def ausgenommen (n : Nat) (z : String) : Wertung :=
-  if n == 29 || (n == 60 && z != "") then .offen
+  if n == 29 || 73 ≤ n then .offen
+  else if 61 ≤ n then Wertung.ofBool (!(n == 72 && z != ""))
   else Wertung.ofBool
     ((n == 10 && (z == "" || z == "a")) || (15 ≤ n && n ≤ 20 && z == "") || n == 22 && z == "" ||
       (24 ≤ n && n ≤ 28) || (30 ≤ n && n ≤ 30 && (z == "" || z == "a" || z == "b" || z == "c" || z == "d")) ||
       (32 ≤ n && n ≤ 36) || (38 ≤ n && n ≤ 41) || n == 45 || (48 ≤ n && n ≤ 50) || (n == 53 && z == "") ||
       (n == 54 && z == "") || (n == 55 && z == "a") || (56 ≤ n && n ≤ 60))
 
-/-- Die Pflegekarenz (§ 49), das Freijahr (§ 25b), der Urlaubsvorgriff (§ 40) und die Vorrückung (§ 22) gelten nicht; die
+/-- Der Karenzurlaub zur Pflege (§ 49), das Freijahr (§ 25b), der Urlaubsvorgriff (§ 40) und die Vorrückung (§ 22) gelten nicht; die
 Unterbrechung des Urlaubs (§ 43), die Geschenkannahme (§ 9a) und § 55 gelten. -/
 theorem ausgenommen_beispiele :
     ausgenommen 49 "" = .ja ∧ ausgenommen 25 "b" = .ja ∧ ausgenommen 40 "" = .ja ∧ ausgenommen 22 "" = .ja ∧
     ausgenommen 43 "" = .nein ∧ ausgenommen 9 "a" = .nein ∧ ausgenommen 55 "" = .nein ∧ ausgenommen 55 "a" = .ja ∧
-    ausgenommen 23 "a" = .nein ∧ ausgenommen 60 "f" = .offen ∧ ausgenommen 60 "" = .ja ∧ ausgenommen 10 "b" = .nein ∧ ausgenommen 29 "" = .offen := by
+    ausgenommen 23 "a" = .nein ∧ ausgenommen 60 "f" = .ja ∧ ausgenommen 60 "" = .ja ∧ ausgenommen 10 "b" = .nein ∧
+    ausgenommen 29 "" = .offen ∧ ausgenommen 62 "" = .ja ∧ ausgenommen 72 "" = .ja ∧ ausgenommen 72 "b" = .nein ∧
+    ausgenommen 74 "" = .offen := by
   decide
 
 /-- § 72b Abs 1: monatlicher Ausbildungsbeitrag, 74 % des Gehalts LD 16 Stufe 1 (`gehaltCent`, Rundung nicht geregelt).
 @key 10000420/p72b/abs1 -/
 def ausbildungsbeitrag (gehaltCent : Nat) : Rat := (gehaltCent : Rat) * 74 / 100
 
-/-- § 72b Abs 2 Satz 3: Sonderzahlung je Kalendervierteljahr, 50 % des Ausbildungsbeitrags und der Kinderbeihilfe des Monats der
-Auszahlung.
-@key 10000420/p72b/abs2/satz3 -/
-def sonderzahlung (beitragCent kinderbeihilfeCent : Rat) : Rat := (beitragCent + kinderbeihilfeCent) / 2
+/-- § 72b Abs 2 Satz 3 und 4: Sonderzahlung je Kalendervierteljahr, 50 % des Ausbildungsbeitrags und der Kinderbeihilfe des
+Monats der Auszahlung; nach dem sinngemäß geltenden § 15 Abs 3 nur der entsprechende Teil, wenn nicht das ganze Vierteljahr der
+volle Anspruch bestand (`anteil`, 1 = ganz).
+@key 10000420/p72b/abs2/satz3
+@key 10000420/p72b/abs2/satz4 -/
+def sonderzahlung (beitragCent kinderbeihilfeCent anteil : Rat) : Rat := (beitragCent + kinderbeihilfeCent) / 2 * anteil
 
-/-- Zum Beispiel: Gehalt 3 000 Euro, Beitrag 2 220 Euro, Sonderzahlung bei 30 Euro Kinderbeihilfe 1 125 Euro. -/
+/-- Zum Beispiel: Gehalt 3 000 Euro, Beitrag 2 220 Euro, Sonderzahlung bei 30 Euro Kinderbeihilfe 1 125 Euro, für zwei von
+drei Monaten 750 Euro. -/
 theorem bezug_beispiel :
-    ausbildungsbeitrag 300000 = 222000 ∧ sonderzahlung 222000 3000 = 112500 := by
-  unfold ausbildungsbeitrag sonderzahlung; exact ⟨by decide +kernel, by decide +kernel⟩
+    ausbildungsbeitrag 300000 = 222000 ∧ sonderzahlung 222000 3000 1 = 112500 ∧ sonderzahlung 222000 3000 (2 / 3) = 75000 := by
+  unfold ausbildungsbeitrag sonderzahlung; exact ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- § 72b Abs 3 und 4: Urlaubsanspruch in Arbeitstagen nach `begonnenMonate` begonnenen Kalendermonaten; bei Karenzierten
 (§ 48 bzw. Landesbeamte) gilt Abs 3 nicht (`none`).
@@ -120,25 +129,36 @@ theorem urlaub_grenzen :
     urlaubTage ⟨2026, 1, 1⟩ false 1 = some 2 ∧ urlaubTage ⟨2026, 1, 1⟩ false 4 = some 8 ∧
     urlaubTage ⟨2026, 1, 1⟩ false 5 = some 20 ∧ urlaubTage ⟨2026, 1, 1⟩ true 5 = none := by decide
 
-/-- § 72b Abs 5 mit § 29 Abs 1: Tage des Ausbildungsbeitrags und der Kinderbeihilfe bei Krankheit oder Unfall: höchstens 20
-Kalendertage; bei Vorsatz oder grober Fahrlässigkeit keiner.
+/-- § 72b Abs 5 mit § 29 Abs 1, 5 und 6: Tage des Ausbildungsbeitrags und der Kinderbeihilfe bei Krankheit oder Unfall:
+höchstens 20 Kalendertage. `vorher` sind die Tage einer früheren Verhinderung, als deren Fortsetzung diese nach Abs 5 gilt. Bei
+Vorsatz oder grober Fahrlässigkeit keiner. Über 20 Tage hinaus ist es bei einem Dienstunfall (Abs 6) nicht geregelt (`none`).
 @key 10000420/p72b/abs5 -/
-def krankTage (stichtag : Datum) (vorsatzOderGrob : Wertung) (kalenderTage : Nat) : Option (Option Nat) :=
-  if Datum.lt stichtag ⟨2005, 6, 1⟩ then none
+def krankTage (tag : Datum) (vorsatzOderGrob dienstunfall : Wertung) (vorher kalenderTage : Nat) : Option (Option Nat) :=
+  if Datum.lt tag ⟨2005, 6, 1⟩ then none
   else some (match vorsatzOderGrob with
     | .ja => some 0
-    | .nein => some (min kalenderTage 20)
-    | .offen => none)
+    | .offen => none
+    | .nein =>
+      if vorher + kalenderTage ≤ 20 then some kalenderTage
+      else match dienstunfall with
+        | .nein => some (20 - vorher)
+        | _ => none)
 
-/-- **Nie mehr als 20 Tage.** -/
-theorem krank_hoechstens_zwanzig (t : Datum) (v : Wertung) (n m : Nat) (h : krankTage t v n = some (some m)) : m ≤ 20 := by
+/-- **Ohne Dienstunfall nie mehr als 20 Tage**, frühere Tage derselben Verhinderung eingerechnet. -/
+theorem krank_hoechstens_zwanzig (t : Datum) (v : Wertung) (vorher n m : Nat)
+    (h : krankTage t v .nein vorher n = some (some m)) : m ≤ 20 := by
   unfold krankTage at h
   split at h
   · cases h
-  cases v <;> simp at h <;> omega
+  cases v
+  · simp at h; omega
+  · simp only [Option.some.injEq] at h
+    split at h <;> simp at h <;> omega
+  · simp at h
 
-example : krankTage ⟨2026, 1, 1⟩ .nein 25 = some (some 20) ∧ krankTage ⟨2026, 1, 1⟩ .nein 7 = some (some 7) ∧
-    krankTage ⟨2026, 1, 1⟩ .ja 7 = some (some 0) ∧ krankTage ⟨2026, 1, 1⟩ .offen 7 = some none := by decide
+example : krankTage ⟨2026, 1, 1⟩ .nein .nein 0 25 = some (some 20) ∧ krankTage ⟨2026, 1, 1⟩ .nein .nein 15 10 = some (some 5) ∧
+    krankTage ⟨2026, 1, 1⟩ .nein .nein 0 7 = some (some 7) ∧ krankTage ⟨2026, 1, 1⟩ .nein .ja 0 25 = some none ∧
+    krankTage ⟨2026, 1, 1⟩ .ja .nein 0 7 = some (some 0) ∧ krankTage ⟨2026, 1, 1⟩ .offen .nein 0 7 = some none := by decide
 
 /-- § 72b Abs 6: Für Vertragsbedienstete, die für das Praktikum karenziert waren, zählt die Zeit beim Wiederantritt zur Gänze.
 @key 10000420/p72b/abs6 -/
