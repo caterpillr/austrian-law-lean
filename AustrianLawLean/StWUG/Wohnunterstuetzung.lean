@@ -1,11 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Steiermärkisches Wohnunterstützungsgesetz (StWUG): Haushaltseinkommen und Höhe der Förderung (§ 4)
 
 Fassung: RIS, Landesrecht Steiermark, StWUG (Gesetzesnummer `20001325`), Fassung vom 28. Dezember 2026 (letzte Änderung
 LGBl. Nr. 26/2026). Stammfassung LGBl. Nr. 106/2016. Dokumentnummern der zitierten Fassungen (RIS, Fassung vom 28. Dezember 2026): § 4 `LST40035859`
-(ab 1. April 2026), § 5 `LST40022836` (ab 10. Juli 2018), § 10 `LST40035862` (ab 21. März 2026), § 4 Abs 6 bis 8 in der Fassung
+(ab 1. April 2026), § 5 `LST40022836` (ab 10. Juli 2018), § 7 `LST40035860` (ab 1. April 2026), § 10 `LST40035862` (ab 21. März 2026), § 4 Abs 6 bis 8 in der Fassung
 ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
@@ -25,6 +27,8 @@ Zitate (wörtlich, RIS, CC BY 4.0):
   Betriebskosten einschließlich Heizung, begrenzt.“
 * **§ 5 Abs 2 Satz 2:** „Eine Förderung ist jedenfalls nicht zu gewähren, wenn die Bemessung ergibt, dass sie 10 Euro monatlich
   nicht übersteigt.“
+* **§ 7 Abs 2 Satz 1:** „Förderungswerber sind verpflichtet, sämtliche Tatsachen, die eine Änderung der Höhe oder den Verlust der
+  Förderung zur Folge haben können, innerhalb von zwei Wochen nach deren Bekanntwerden zu melden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -93,7 +97,8 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
   die Frist ist eine offene Frage zum Werktag.
 * § 5 Abs 2 Satz 1 (Entscheidung binnen drei Monaten), § 6 Abs 1 und 3 (höchstens ein Jahr; Erlöschen), § 2 Abs 1 und 2
   (Alter, mehr als fünf Jahre Hauptwohnsitz).
-* § 7 (Meldepflichten binnen zwei Wochen, Rückzahlung über 10 Euro), § 8 (Datenverarbeitung), § 8a und § 8b (Übergangsbestimmungen zu
+* § 7 Abs 1 (Nachweis der Wohnungskosten), § 7 Abs 2 Satz 2 (Einstellung, Neuberechnung) und § 7 Abs 3 (Rückzahlung über
+  10 Euro), § 8 (Datenverarbeitung), § 8a und § 8b (Übergangsbestimmungen zu
   LGBl. 13/2017 und 44/2024): nicht modelliert. § 8c (Rückwirkung von Verordnungen) und § 8d (personenbezogene Bezeichnungen)
   haben keine Rechtsfolge für die Berechnung.
 * Rundung (keine Regel im Gesetz) und die Beträge vor dem 1. Mai 2024: nicht modelliert.
@@ -102,17 +107,22 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* Meldefrist (§ 7 Abs 2): Ob die zwei Wochen sich verlängern, wenn der letzte Tag ein Samstag, Sonntag oder Feiertag ist, sagt das
+  Gesetz nicht; `meldungRechtzeitig` bleibt für diese Tage offen.
 * Höchstbetrag: § 4 Abs 6 StWUG und § 5 StWUG-DVO nennen für dieselbe Personenzahl verschiedene Beträge (eine Person: 188,25 und
   196,91 Euro). § 4 Abs 10 ermächtigt zur Änderung der Unter- und Obergrenze und zu näheren Bestimmungen, den Höchstbetrag nennt er
-  nicht. Das Modell führt beide (`verordnung` und `verordnungMitGesetzHoechstbetrag` in `StWUGDVO/Verordnung.lean`).
+  nicht. § 5 der Verordnung trat am 1. Mai 2024 außer Kraft (DVO § 8 Abs 11), am selben Tag kam der Höchstbetrag ins Gesetz
+  (§ 10 Abs 10); seit dem 1. Jänner 2025 gibt es § 5 der Verordnung wieder (DVO § 8 Abs 12). Das Modell führt beide (`verordnung` und `verordnungMitGesetzHoechstbetrag` in `StWUGDVO/Verordnung.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 3, 4, 6 bis 9 StWUG, § 5 Abs 2 StWUG | `lage_monoton`, Beispiele zur Untergrenze und Obergrenze
+-- Modultabelle: § 4 Abs 3, 4, 6 bis 9 StWUG, § 5 Abs 2, § 7 Abs 2 StWUG | `lage_monoton`, `meldung_grenzen`, Beispiele zur Untergrenze und Obergrenze
 
 namespace AustrianLawLean.StWUG.Wohnunterstuetzung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Tatsachen eines Haushalts für § 4 Abs 4 (Pflichtfelder, keine Voreinstellungen). -/
 structure Haushalt where
@@ -222,6 +232,23 @@ example : (gesetzAm ⟨2024, 5, 1⟩).isSome = true := by decide
 example : (gesetzAm ⟨2024, 12, 31⟩).isSome = true := by decide
 example : (gesetzAm ⟨2025, 1, 1⟩).isNone = true := by decide
 
+/-- § 7 Abs 2 Satz 1: Meldung „innerhalb von zwei Wochen“ nach dem Bekanntwerden einer Tatsache, die die Höhe ändern oder zum Verlust
+der Förderung führen kann (ob sie das kann, ist vorausgesetzt). Fällt der 14. Tag auf einen Samstag, Sonntag oder Feiertag, ist
+die Zeit bis zum nächsten Werktag offen. `none` vor dem 1. April 2026 (§ 10 Abs 13; ältere Fassung nicht modelliert). -/
+def meldungRechtzeitig (bekannt meldung : Datum) : Option Wertung :=
+  if Datum.lt bekannt ⟨2026, 4, 1⟩ then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage bekannt 14) meldung)
+
+/-- Grenzen der Meldefrist: bekannt am Montag, 11. Jänner 2027: der 25. ist rechtzeitig, der 26. nicht. Bekannt am Samstag,
+9. Jänner 2027: Der 14. Tag ist Samstag, der 23.; am Montag, dem 25., ist es offen, am 26. zu spät. -/
+theorem meldung_grenzen :
+    meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein ∧
+    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 23⟩ = some .ja ∧
+    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 25⟩ = some .offen ∧
+    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 26⟩ = some .nein ∧
+    meldungRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = none := by decide +kernel
+
 /-! ## Beispiele und Grenzen (auf beiden Seiten jeder Grenze) -/
 
 /-- Ein Erwachsener allein: Teiler 1,0 (Haushalt 0,5 und eine volljährige Person 0,5). -/
@@ -284,6 +311,5 @@ theorem lage_monoton (g : Grenzen) (h : Haushalt) (a b : Nat) (hab : a ≤ b) :
 example : lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 121796 = .volleFoerderung ∧
     lage gesetz { erwachsene := 1, minderjaehrige := 0, besonders := 0 } 121797 = .anteilig := by decide
 
-/-- Der Höchstbetrag des Gesetzes für eine Person (18.825 Cent) ist kleiner als der der Verordnung ab 2025
-(19.691 Cent); der Unterschied ist offen (siehe `StWUGDVO/Verordnung.lean`). -/
+/-- Der Höchstbetrag des Gesetzes für eine Person: 188,25 Euro (zum Betrag der Verordnung siehe `StWUGDVO/Verordnung.lean`). -/
 example : gesetz.hoechstbetrag 1 = 18825 := by decide

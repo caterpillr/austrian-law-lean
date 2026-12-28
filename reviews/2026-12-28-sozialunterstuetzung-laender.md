@@ -79,3 +79,16 @@ und die Stichtage stimmen mit dem Modell überein), eine nur über die Lean-Auss
 | 3 | Wortlautfrage stand unter „Befunde“; weitere Formulierungen | Unter „Spannungen“ als Wortlautfrage; berichtigt |
 
 `lage`, `teiler` und `foerderungFloor` setzen einen möglichen Haushalt voraus und prüfen ihn nicht selbst.
+
+## Schlussprüfung
+
+Gesetz und Verordnung noch einmal Satz für Satz gegen die Module gelesen (alle Höchstbeträge, vier Grenzen, Teiler, Freibeträge,
+Formel des § 6 DVO, Inkrafttreten § 10 StWUG und § 8 DVO), dazu das VfGH-Zitat am Entscheidungstext.
+
+| Kl | Fund | Erledigung |
+|---|---|---|
+| 2 | Die Meldepflicht des § 7 Abs 2 (zwei Wochen) fehlte im Modell und auf der Übersichtsseite | `meldungRechtzeitig` mit `meldung_grenzen`; Zeile in `site/meldepflichten.md`, Satz `leistungen_wohnunterstuetzung_stmk` |
+| 3 | Zur Wortlautfrage „zwei Höchstbeträge“ fehlte die Vorgeschichte: § 5 DVO trat am 1. Mai 2024 außer Kraft und seit 1. Jänner 2025 wieder in Kraft | Im Kopf von `StWUG/Wohnunterstuetzung.lean` ergänzt (DVO § 8 Abs 11 und 12) |
+| 3 | Ein Docstring verglich mit der Verordnung, das Beispiel nannte nur den Betrag des Gesetzes | Docstring gekürzt |
+
+Der Satz `meldung_grenzen` und die Zeile der Übersicht kamen erst in der Schlussprüfung dazu; die beiden Durchsichten davor haben sie nicht gesehen.
