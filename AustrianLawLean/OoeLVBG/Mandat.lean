@@ -41,7 +41,9 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 30d: j
 * Die Sollwerte des Abs 5 sind keine harten Grenzen: Ein Überschreiten ist nicht schon unzulässig (`sollGewahrt` sagt nur, ob der Sollwert
   eingehalten ist).
 * § 30a Abs 3: „von dem auf den Ablauf von zwei Monaten folgenden Monatsersten beginnend vom Tag der Angelobung“: Die zwei Monate
-  laufen ab der Angelobung; außer Dienst ab dem Monatsersten danach.
+  laufen ab der Angelobung; außer Dienst ab dem Monatsersten danach. Sie enden hier am Tag mit derselben Zahl (Angelobung am 1. November:
+  1. Jänner, außer Dienst ab 1. Februar). Zählt man den Tag der Angelobung mit, wäre es bei einer Angelobung an einem Monatsersten schon
+  der 1. Jänner; das entscheidet der Text nicht ausdrücklich.
 * § 30d Abs 2: Die Freistellung mit Bezugskürzung ist erst zu gewähren, wenn weder Dienstplanerleichterungen noch die freie Zeit genügen
   (Eingabe `genuegtAnderes`).
 

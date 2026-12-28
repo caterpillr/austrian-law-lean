@@ -48,9 +48,9 @@ theorem sbg_baufrist : SKAG.Bewilligung.erloschenWegenNichtbeginns ⟨2026, 3, 9
     **Antwort:** Nein. Dann wird für dieses Spital keine Kommission nach dem Salzburger Gesetz errichtet. -/
 theorem sbg_uni_ethik : SKAG.Dienste.landeskommissionZustaendig ⟨2026, 12, 28⟩ true true = some false := by decide
 
-/-- **Frage:** Ein privates Spital in der Steiermark hat am 9. März 2020 die Errichtungsbewilligung bekommen und am 11. März 2025 noch keine Betriebsbewilligung; eine Verlängerung wurde nicht beantragt. Ist die Errichtungsbewilligung erloschen?
+/-- **Frage:** Ein privates Spital in der Steiermark hat am 9. März 2021 die Errichtungsbewilligung bekommen und am 11. März 2026 noch keine Betriebsbewilligung; eine Verlängerung wurde nicht beantragt. Ist die Errichtungsbewilligung erloschen?
     **Antwort:** Ja. In der Steiermark erlischt sie nach fünf Jahren ohne Betriebsbewilligung. -/
-theorem stmk_fuenf_jahre : StKAG.Betrieb.erloschen ⟨2020, 3, 9⟩ ⟨2025, 3, 11⟩ none 5 .keiner = .ja := by decide +kernel
+theorem stmk_fuenf_jahre : StKAG.Betrieb.erloschen ⟨2021, 3, 9⟩ ⟨2026, 3, 11⟩ none 5 .keiner = .ja := by decide +kernel
 
 /-- **Frage:** Muss ein Spital in der Steiermark mit Kinder- und Jugendpsychiatrie, aber ohne Kinderheilkunde und Kinderchirurgie und ohne Gewaltschutzgruppe, eine Kinderschutzgruppe haben?
     **Antwort:** Ja. Die Steiermark nennt die Kinder- und Jugendpsychiatrie ausdrücklich. -/
