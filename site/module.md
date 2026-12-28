@@ -932,6 +932,7 @@
 | [`BgldGO/Aufsicht.lean`](AustrianLawLean/BgldGO/Aufsicht.lean) | §§ 86, 86b, 87 und 89 bis 93 Bgld. GemO (Burgenland, Aufsicht) | `innehalten_braucht_beides`, `nichtigkeit_ohne_frist_der_gemo`, `unter_haelfte_muss` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
 | [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
+| [`BgldGO/Haushaltsfuehrung.lean`](AustrianLawLean/BgldGO/Haushaltsfuehrung.lean) | §§ 68 bis 73 Bgld. GemO 2003 (Burgenland): Provisorium, Nachtrag, Anordnung, Darlehen, Haftungen | `mit_provisorium_keine_ermaechtigung`, `operativ_ohne_konsolidierung_ausgeschlossen` |
 | [`BgldGO/Kontrolle.lean`](AustrianLawLean/BgldGO/Kontrolle.lean) | §§ 49, 78, 92a, 93 BgldGO (Burgenland) | `befangen_seitenlinie`, `obmann_opposition`, `aufloesung_pflicht_haelfte` |
 | [`BgldGO/Mandate.lean`](AustrianLawLean/BgldGO/Mandate.lean) | §§ 15, 15a, 16, 19, 32 BgldGO (Burgenland) | `gemeinderat_grenzen`, `ortsausschuss_grenzen`, `funktionsdauer_vorjahr` |
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
@@ -3385,6 +3386,7 @@
 | [`NOeGO/Aufsicht.lean`](AustrianLawLean/NOeGO/Aufsicht.lean) | §§ 86, 88 bis 94 NÖ GemO (Niederösterreich, Aufsicht) | `beschluss_muss`, `innehalten_eines_genuegt`, `nach_sechs_monaten_sicher` |
 | [`NOeGO/Gemeinderat.lean`](AustrianLawLean/NOeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `noe_beschluss_gleichstand_abgelehnt` |
 | [`NOeGO/Haushalt.lean`](AustrianLawLean/NOeGO/Haushalt.lean) | §§ 73, 79, 83, 84 und 90 NÖ GO (Niederösterreich) | `bis_zehn_prozent_sicher`, `ueber_zehn_immer`, `verkauf_unter_wert_nicht_befreit` |
+| [`NOeGO/Haushaltsfuehrung.lean`](AustrianLawLean/NOeGO/Haushaltsfuehrung.lean) | §§ 73 bis 78 NÖ GO (Niederösterreich): Haushaltsführung ohne Voranschlag, Durchführung, Darlehen, Haftungen | `darlehen_nur_investiv`, `haftung_ohne_leistungsfaehigkeit_ausgeschlossen` |
 | [`NOeGO/Sitzung.lean`](AustrianLawLean/NOeGO/Sitzung.lean) | §§ 45 Abs 2, 46, 50, 52, 53 NÖ GdO 1973 | `frist_getrennt`, `mitwirkung_ohne_folge` |
 | [`NOeGO/Volksrechte.lean`](AustrianLawLean/NOeGO/Volksrechte.lean) | §§ 16, 16a, 16b, 63 bis 66 NÖ GemO | `anordnungspflicht_beharren_offen` |
 | [`NOeGO/Vorstand.lean`](AustrianLawLean/NOeGO/Vorstand.lean) | §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden` |
@@ -4209,6 +4211,7 @@
 | [`StmkGO/Aufsicht.lean`](AustrianLawLean/StmkGO/Aufsicht.lean) | §§ 98a, 100 bis 103 Stmk. GemO (Steiermark, Aufsicht) | `beschluss_nach_drei_jahren_nicht_nach_100a`, `bescheid_nach_drei_jahren_gesperrt`, `anonym_nie_stmk` |
 | [`StmkGO/Gemeinderat.lean`](AustrianLawLean/StmkGO/Gemeinderat.lean) | §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `stmk_vorlauf_woche`, `stmk_vorlauf_geheilt`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `stmk_beschluss_gleichstand_abgelehnt` |
 | [`StmkGO/Haushalt.lean`](AustrianLawLean/StmkGO/Haushalt.lean) | §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie_ab_2027` |
+| [`StmkGO/Haushaltsfuehrung.lean`](AustrianLawLean/StmkGO/Haushaltsfuehrung.lean) | §§ 76, 77, 79, 79a, 80 und 81 Stmk. GemO 1967 (Steiermark): vorläufige Haushaltsführung, Vollzug, Darlehen | `anderes_ausgeschlossen`, `interesse_fehlt_vertrag_bleibt` |
 | [`StmkGO/Kontrolle.lean`](AustrianLawLean/StmkGO/Kontrolle.lean) | §§ 86a, 101c, 103 StmkGO (Steiermark) | `buergermeisterpartei_kein_vorschlagsrecht`, `strafe_amtspflicht`, `aufloesung_braucht_vertretenmuessen` |
 | [`StmkGO/Mandate.lean`](AustrianLawLean/StmkGO/Mandate.lean) | §§ 15, 20, 22, 23, 24, 29, 31, 32a StmkGO (Steiermark) | `vorstandssitze_beispiel`, `engere_wahl_gleichstand`, `verzicht_grenzen` |
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |
