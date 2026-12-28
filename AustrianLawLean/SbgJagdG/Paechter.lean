@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Salzburger Jagdgesetz 1993: Jagdkommission, Jagdpächter, Jagdgesellschaft, Jagdleiter und Unterverpachtung (§§ 20, 21, 25 bis 27, 35)
@@ -58,6 +59,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SbgJagdG.Paechter
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 25 in der geltenden Fassung. -/
@@ -98,7 +100,7 @@ structure Sitzung where
 /-- § 21 Abs 3 Satz 1: Gültigkeit eines Beschlusses: schriftliche Einladung mit den Gegenständen eine Woche vorher (**Lesart**:
 sieben Tage zwischen Einladung und Sitzung) und mindestens die Hälfte anwesend. -/
 def beschlussfaehig (s : Sitzung) : Bool :=
-  s.vomVorsitzenden && s.schriftlich && s.mitGegenstaenden && decide (s.einladung.toTag + 7 ≤ s.sitzung.toTag) && decide (s.mitglieder ≤ 2 * s.anwesend)
+  s.vomVorsitzenden && s.schriftlich && s.mitGegenstaenden && Datum.le (Datum.plusTage s.einladung 7) s.sitzung && decide (s.mitglieder ≤ 2 * s.anwesend)
 
 /-- § 21 Abs 3 Satz 2 und 3: Stimmenmehrheit der abgegebenen Ja- und Nein-Stimmen (**Lesart**: Enthaltungen zählen nicht);
 bei Gleichstand entscheidet die Meinung, der der Vorsitzende beigetreten ist. -/
@@ -182,9 +184,9 @@ def ausscheiden (stichtag : Datum) (verbleibende : Nat) (geeignet : Wertung) (ve
 def mitgliedAusschliessbar (verweigerungsgrund karteBis31Maerz : Bool) : Bool := verweigerungsgrund || !karteBis31Maerz
 
 /-- § 26 Abs 7 Satz 4: Haftet ein ausgeschiedenes Mitglied für den Pachtzinsausfall nach § 37 Abs 3 nicht mehr? Wer
-mindestens drei Jahre vor der Auflösung oder durch Tod ausgeschieden ist (**Lesart**: drei Jahre nach Jahrestag). -/
+mindestens drei Jahre vor der Auflösung oder durch Tod ausgeschieden ist (**Lesart**: von der Auflösung drei Jahre zurückgerechnet, der Jahrestag zählt noch). -/
 def ausgeschiedenHaftungsfrei (ausgeschieden aufloesung : Datum) (durchTod : Bool) : Bool :=
-  durchTod || Datum.le (Datum.plusJahre ausgeschieden 3) aufloesung
+  durchTod || Datum.le ausgeschieden (monateZurueck aufloesung 36)
 
 /-! ## Jagdleiter (§ 27) und Unterverpachtung (§ 35) -/
 

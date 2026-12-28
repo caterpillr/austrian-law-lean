@@ -144,3 +144,9 @@ Die vier Module und die Fragendatei stehen noch nicht in `AustrianLawLean.lean`,
 | 20 | Annahme in den Docstrings |
 
 Zum Hinweis „Vor dem Commit“: Das Einpflegen folgt im Integrationsschritt.
+
+Nachtrag nach dem Prüflauf (nach der Durchsicht geändert, nur durch Beispiele geprüft): Die zurückgerechneten Fristen in
+`vorpachtantragRechtzeitig`, `pachtbedingungenRechtzeitig` und `beschlussRechtzeitig` rücken nicht mehr nach hinten
+(Fristfunktion für Anbringen an eine Behörde), `ausgeschiedenHaftungsfrei` rechnet von der Auflösung zurück, und
+`beschlussfaehig`, `anschlagAusreichend` und `bisZivil` zählen Tage ohne eigene Rechnung mit Tageszahlen bzw. geben für
+Daten vor 2000 `offen`.
