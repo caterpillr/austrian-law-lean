@@ -37,9 +37,10 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 
 ## Befunde
 
-* § 10 verlangt fünf Voraussetzungen zugleich; `ohne_eintragung_nicht_berechtigt` zeigt, dass ohne Eintragung in das
-  Hebammenregister keine Berufsberechtigung besteht, und `eingetragen_nach_42a_berechtigt`, dass eine nach § 42a Abs 6 ergangene
-  Eintragung zusammen mit ihrem Bestehen die Berechtigung ergibt.
+* § 10 verlangt fünf Voraussetzungen zugleich; `ohne_eintragung_nicht_nach_p10` zeigt, dass ohne Eintragung in das
+  Hebammenregister keine Berechtigung nach § 10 besteht (§§ 17 und 21 bleiben davon unberührt).
+  `eingetragen_nach_42a_berechtigt`: Liegen am Stichtag alle Voraussetzungen der Eintragung nach § 42a Abs 6 sicher vor und ist
+  die Person eingetragen, ist sie nach § 10 berechtigt.
 * § 12 Abs 2a ist eine Aufzählung von sechs Bedingungen, die alle erfüllt sein müssen; eine feststehende Gegenbedingung (etwa
   eine automatische Anerkennung) schließt den partiellen Zugang aus (`automatische_anerkennung_schliesst_teilzugang_aus`).
 * § 1 Abs 2 gewährt die Führung der Ausbildungsbezeichnung nur Staatsangehörigen des EWR und der Schweiz. Für andere sagt
@@ -51,7 +52,7 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 * § 2 Abs 1 und 2 (Tätigkeitsbereich: Aufzählung), Abs 3 (Unberührtheit anderer Gesetze).
 * § 11 Abs 3 und 4 (Verordnung, Aufgaben der AQ Austria).
 * § 12 Abs 1 und 2 (Anerkennung nach der Richtlinie 2005/36/EG, Anhang V), Abs 5 (Unterlagen; das Höchstalter der Nachweise
-  steht in `HebG.Gremium`), Abs 6 Satz 2 (Entscheidungsfristen, ebenda), Abs 7 (Meldung gefälschter Nachweise).
+  steht in `HebG.Gremium`), Abs 6 (Mitteilung fehlender Unterlagen; die Entscheidungsfristen stehen ebenda), Abs 7 (Meldung gefälschter Nachweise).
 * § 16 Abs 3 (Verordnung über Form und Inhalt).
 * @nicht-modelliert 10010804/p1/abs1: Berufsbezeichnung: steht in `HebG.Berechtigung`.
 * @nicht-modelliert 10010804/p1/abs3: Verbot der Führung: steht in `HebG.Berechtigung` (für die Hauptbezeichnung).
@@ -94,56 +95,67 @@ structure Berufsvoraussetzungen where
   /-- § 10 Z 5: in das Hebammenregister eingetragen. -/
   eingetragen : Bool
 
-/-- § 10: alle fünf Voraussetzungen.
+/-- § 10: die Berechtigung aus den fünf Voraussetzungen. Andere Wege bildet die Funktion nicht ab: § 17 Abs 1 (Fortbildung mit
+Bewilligung, `HebG.Ausuebung`) und § 21 Abs 1 (vorübergehende Dienstleistung ohne Eintragung). Ein `nein` heißt nur ‚nicht nach
+§ 10‘. Ist die Person eingetragen und fehlt eine Voraussetzung, ist das Ergebnis `offen`: § 22 Abs 1 verlangt dann die
+Entziehung, was dafür spricht, dass die Berechtigung bis zum Bescheid besteht (*Lesart* dagegen: § 10 allein). Die vorläufige
+Untersagung der Ausübung (§ 22a) ist nicht berücksichtigt.
 @key 10010804/p10 -/
-def berufsberechtigt (stichtag : Datum) (v : Berufsvoraussetzungen) : Option Wertung :=
+def berechtigtNachP10 (stichtag : Datum) (v : Berufsvoraussetzungen) : Option Wertung :=
   abStichtag ⟨2018, 7, 1⟩ stichtag
-    (Wertung.und v.handlungsfaehig (Wertung.und v.gesundheitlichGeeignet (Wertung.und v.vertrauenswuerdig
-      (Wertung.und v.qualifiziert (Wertung.und v.sprachkundig (if v.eingetragen then .ja else .nein))))))
+    (if v.eingetragen then
+      match Wertung.und v.handlungsfaehig (Wertung.und v.gesundheitlichGeeignet (Wertung.und v.vertrauenswuerdig
+        (Wertung.und v.qualifiziert v.sprachkundig))) with
+      | .ja => .ja
+      | _ => .offen
+     else .nein)
 
 /-- Muster: alles erfüllt. -/
 def musterVoraussetzungen : Berufsvoraussetzungen := ⟨.ja, .ja, .ja, .ja, .ja, true⟩
 
-/-- § 10 Z 5: Ohne Eintragung besteht keine Berechtigung, was immer die anderen Voraussetzungen ergeben. -/
-theorem ohne_eintragung_nicht_berechtigt (s : Datum) (v : Berufsvoraussetzungen) (hs : Datum.lt s ⟨2018, 7, 1⟩ = false)
-    (h : v.eingetragen = false) : berufsberechtigt s v = some .nein := by
+/-- § 10 Z 5: Ohne Eintragung besteht keine Berechtigung nach § 10, was immer die anderen Voraussetzungen ergeben. -/
+theorem ohne_eintragung_nicht_nach_p10 (s : Datum) (v : Berufsvoraussetzungen) (hs : Datum.lt s ⟨2018, 7, 1⟩ = false)
+    (h : v.eingetragen = false) : berechtigtNachP10 s v = some .nein := by
   obtain ⟨a, b, c, d, e, f⟩ := v
   subst h
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [berufsberechtigt, abStichtag, hs, Wertung.und]
+  simp [berechtigtNachP10, abStichtag, hs]
 
 /-- § 10: ‚ja‘ genau dann, wenn alle fünf Voraussetzungen feststehen. -/
 theorem berechtigt_ja_gdw (s : Datum) (v : Berufsvoraussetzungen) (hs : Datum.lt s ⟨2018, 7, 1⟩ = false) :
-    berufsberechtigt s v = some .ja ↔
+    berechtigtNachP10 s v = some .ja ↔
       v.handlungsfaehig = .ja ∧ v.gesundheitlichGeeignet = .ja ∧ v.vertrauenswuerdig = .ja ∧ v.qualifiziert = .ja ∧
         v.sprachkundig = .ja ∧ v.eingetragen = true := by
   obtain ⟨a, b, c, d, e, f⟩ := v
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
-    simp [berufsberechtigt, abStichtag, hs, Wertung.und]
+    simp [berechtigtNachP10, abStichtag, hs, Wertung.und]
 
-example : berufsberechtigt ⟨2026, 12, 29⟩ musterVoraussetzungen = some .ja := by decide +kernel
-example : berufsberechtigt ⟨2018, 6, 30⟩ musterVoraussetzungen = none := by decide +kernel
-example : berufsberechtigt ⟨2018, 7, 1⟩ musterVoraussetzungen = some .ja := by decide +kernel
-example : berufsberechtigt ⟨2026, 12, 29⟩ { musterVoraussetzungen with vertrauenswuerdig := .offen } = some .offen := by
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ musterVoraussetzungen = some .ja := by decide +kernel
+example : berechtigtNachP10 ⟨2018, 6, 30⟩ musterVoraussetzungen = none := by decide +kernel
+example : berechtigtNachP10 ⟨2018, 7, 1⟩ musterVoraussetzungen = some .ja := by decide +kernel
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ { musterVoraussetzungen with vertrauenswuerdig := .offen } = some .offen := by
   decide +kernel
-example : berufsberechtigt ⟨2026, 12, 29⟩ { musterVoraussetzungen with vertrauenswuerdig := .offen, eingetragen := false }
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ { musterVoraussetzungen with vertrauenswuerdig := .offen, eingetragen := false }
     = some .nein := by decide +kernel
+/-! Eingetragen, aber nicht (mehr) vertrauenswürdig: offen bis zur Entziehung. -/
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ { musterVoraussetzungen with vertrauenswuerdig := .nein } = some .offen := by
+  decide +kernel
 /-- Anwendung auf konkrete Daten: nicht eingetragen. -/
-example : berufsberechtigt ⟨2026, 12, 29⟩ { musterVoraussetzungen with eingetragen := false } = some .nein :=
-  ohne_eintragung_nicht_berechtigt _ _ (by decide +kernel) rfl
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ { musterVoraussetzungen with eingetragen := false } = some .nein :=
+  ohne_eintragung_nicht_nach_p10 _ _ (by decide +kernel) rfl
 
 /-- § 10 und § 42a Abs 6: Wer nach den Voraussetzungen der Eintragung (`HebG.Gremium.eintragung`, kein Dienstverhältnis unter dem
-AuslBG) sicher einzutragen war und eingetragen ist, ist berufsberechtigt. Die Eintragung prüft Eignung und Vertrauenswürdigkeit
+AuslBG) sicher einzutragen war und eingetragen ist, ist berechtigtNachP10. Die Eintragung prüft Eignung und Vertrauenswürdigkeit
 zusammen. -/
 theorem eingetragen_nach_42a_berechtigt (s : Datum) (v : Berufsvoraussetzungen) (a : Wertung)
     (hs : Datum.lt s ⟨2022, 5, 25⟩ = false) (hs' : Datum.lt s ⟨2018, 7, 1⟩ = false)
     (he : Gremium.eintragung s v.handlungsfaehig (Wertung.und v.gesundheitlichGeeignet v.vertrauenswuerdig) v.qualifiziert
-      v.sprachkundig false a = some .ja) (h : v.eingetragen = true) : berufsberechtigt s v = some .ja := by
+      v.sprachkundig false a = some .ja) (h : v.eingetragen = true) : berechtigtNachP10 s v = some .ja := by
   obtain ⟨p, q, r, t, u, f⟩ := v
   subst h
   cases p <;> cases q <;> cases r <;> cases t <;> cases u <;>
-    simp [Gremium.eintragung, berufsberechtigt, abStichtag, hs, hs', Wertung.und] at he ⊢
+    simp [Gremium.eintragung, berechtigtNachP10, abStichtag, hs, hs', Wertung.und] at he ⊢
 
-example : berufsberechtigt ⟨2026, 12, 29⟩ musterVoraussetzungen = some .ja :=
+example : berechtigtNachP10 ⟨2026, 12, 29⟩ musterVoraussetzungen = some .ja :=
   eingetragen_nach_42a_berechtigt _ _ .nein (by decide +kernel) (by decide +kernel) (by decide +kernel) rfl
 
 /-! ## § 11: Qualifikationsnachweis aus dem Inland -/
@@ -178,6 +190,7 @@ example : inlandsnachweisGilt ⟨2026, 12, 29⟩ (.fhBachelor .ja .ja .offen) = 
 example : inlandsnachweisGilt ⟨2026, 12, 29⟩ (.fhBachelor .ja .nein .ja) = some .nein :=
   ohne_hebammenleitung_kein_nachweis _ _ _ (by decide +kernel)
 example : inlandsnachweisGilt ⟨2013, 9, 26⟩ .akademie = none := by decide +kernel
+example : inlandsnachweisGilt ⟨2013, 9, 27⟩ .akademie = some .ja := by decide +kernel
 
 /-- § 11 Abs 2a: Die Urkunde nach Abs 2 hat die Bezeichnung ‚Hebamme‘ und den Hinweis auf Anhang V Nr 5.5.2 zu enthalten.
 @key 10010804/p11/abs2a -/
@@ -276,7 +289,8 @@ example : teilPflichtenErfuellt ⟨2026, 12, 29⟩ ⟨true, .ja, true, false⟩ 
 example : teilPflichtenErfuellt ⟨2026, 12, 29⟩ ⟨false, .nein, false, true⟩ = some .nein := by decide +kernel
 
 /-- § 12 Abs 6 Satz 1: Der Empfang der Unterlagen ist innerhalb eines Monats ab Einlangen zu bestätigen. Fällt das Ende auf
-einen freien Tag, ist die Verschiebung nicht angeordnet, der Fall ist dazwischen `offen` (*Lesart*).
+einen freien Tag, ist die Verschiebung nicht angeordnet, der Fall ist dazwischen `offen` (*Lesart*). Die im selben Satz verlangte
+Mitteilung, welche Unterlagen fehlen, bildet die Funktion nicht ab.
 @key 10010804/p12/abs6/satz1 -/
 def empfangRechtzeitigBestaetigt (eingelangt bestaetigt : Datum) : Option Wertung :=
   if Datum.lt bestaetigt eingelangt then none
@@ -323,6 +337,7 @@ example : auslandsurkundeGilt ⟨2026, 12, 29⟩ ⟨.ja, .ja, .nein, .nein⟩ = 
 example : auslandsurkundeGilt ⟨2026, 12, 29⟩ ⟨.ja, .nein, .ja, .ja⟩ = some .ja := by decide +kernel
 example : auslandsurkundeGilt ⟨2026, 12, 29⟩ ⟨.ja, .nein, .ja, .nein⟩ = some .nein := by decide +kernel
 example : auslandsurkundeGilt ⟨2012, 2, 29⟩ ⟨.ja, .ja, .ja, .ja⟩ = none := by decide +kernel
+example : auslandsurkundeGilt ⟨2012, 3, 1⟩ ⟨.ja, .ja, .ja, .ja⟩ = some .ja := by decide +kernel
 example : auslandsurkundeGilt ⟨2026, 12, 29⟩ ⟨.ja, .ja, .ja, .nein⟩
     = abStichtag ⟨2012, 3, 1⟩ ⟨2026, 12, 29⟩ (Wertung.und .ja .ja) := ohne_bedingungen_nur_abs1 _ _ rfl
 
@@ -336,6 +351,8 @@ def ausweisAuszustellen (stichtag : Datum) (berechtigt : Wertung) (antrag : Bool
 example : ausweisAuszustellen ⟨2026, 12, 29⟩ .ja true = some .ja := by decide +kernel
 example : ausweisAuszustellen ⟨2026, 12, 29⟩ .ja false = some .nein := by decide +kernel
 example : ausweisAuszustellen ⟨2026, 12, 29⟩ .offen true = some .offen := by decide +kernel
+example : ausweisAuszustellen ⟨2022, 5, 24⟩ .ja true = none := by decide +kernel
+example : ausweisAuszustellen ⟨2022, 5, 25⟩ .ja true = some .ja := by decide +kernel
 
 /-- § 16 Abs 2 Z 1 bis 5. -/
 inductive Ausweisangabe where
@@ -391,6 +408,8 @@ theorem ohne_lehranstalt_nicht_gestattet (s : Datum) (a : Ausbildungstitel) (hs 
   simp [ausbildungstitelGestattet, abStichtag, hs, h]
 
 example : ausbildungstitelGestattet ⟨2026, 12, 29⟩ musterTitel = some .ja := by decide +kernel
+example : ausbildungstitelGestattet ⟨2022, 5, 24⟩ musterTitel = none := by decide +kernel
+example : ausbildungstitelGestattet ⟨2022, 5, 25⟩ musterTitel = some .ja := by decide +kernel
 example : ausbildungstitelGestattet ⟨2026, 12, 29⟩ { musterTitel with lehranstaltAngegeben := false } = some .nein :=
   ohne_lehranstalt_nicht_gestattet _ _ (by decide +kernel) rfl
 example : ausbildungstitelGestattet ⟨2026, 12, 29⟩ { musterTitel with ewrOderSchweiz := false } = some .nein := by decide +kernel

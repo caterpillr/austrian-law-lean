@@ -36,18 +36,22 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §54a‘ bei Justiz, VwGH und LV
   ‚§ 6‘ erfasst. Seit dem 30. Oktober 2019 steht sie mit den weiteren Anzeigefällen in § 6a, den § 54a Abs 1 Z 4 weder in der
   Fassung bis 2022 noch in der geltenden nennt. Ebenso ist die Aufklärungspflicht des § 9a nicht genannt, nur § 9.
   Festgehalten ist der Wortlaut; ob dahinter eine Absicht steht, sagt der Text nicht, und andere Strafnormen sind nicht geprüft
-  (*Lesart*: ‚§ 6‘ und ‚§ 9‘ meinen nicht auch § 6a und § 9a).
+  (*Lesart*: ‚§ 6‘ und ‚§ 9‘ meinen nicht auch § 6a und § 9a). Ob ein Verstoß dennoch erfasst ist, weil Z 4 den ganzen § 6
+  nennt und § 6 Abs 1 die Berufsausübung ‚unter Einhaltung der hiefür geltenden Vorschriften‘ verlangt, lässt das Modell
+  `offen`.
+* § 61d Abs 1 Z 2 nennt für die Anzeige noch ‚§ 6 Abs. 5‘, obwohl die Anzeigepflicht seit 2019 in § 6a steht.
 * § 3 (Beiziehungspflicht der Schwangeren) ist in Z 4 nicht genannt.
 
 ## Nicht modelliert
 
 * Verschulden (§ 5 VStG), Verjährung (§ 31 VStG, siehe `VStG.Verjaehrung`), Strafbemessung (§ 19 VStG), Verfall.
 * § 54a Abs 3 (die Geldstrafen fließen dem Österreichischen Hebammengremium zu), § 54 (außer Kraft).
-* Die Verordnungen nach dem HebG, deren Verletzung Z 5 erfasst.* @nicht-modelliert 10010804/p54a/abs3: Verwendung der Geldstrafen.
+* Die Verordnungen nach dem HebG, deren Verletzung Z 5 erfasst.
+* @nicht-modelliert 10010804/p54a/abs3: Verwendung der Geldstrafen.
 
 -/
 
--- Modultabelle: § 54a HebG | `anzeige_2019_nicht_mehr_genannt`, `partielle_aufklaerung_erst_seit_2022`
+-- Modultabelle: § 54a HebG | `gerichtlich_geht_vor`, `nicht_genannt_nie_uebertretung`
 
 namespace AustrianLawLean.HebG.Strafen
 
@@ -112,7 +116,8 @@ example : genannt .neu .p5 = true ∧ genannt .neu .p3Beiziehung = false := by d
 def anzeigeAnordnung (tag : Datum) : Anordnung :=
   if Datum.lt tag ⟨2019, 10, 30⟩ then .p6 else .p6aAnzeige
 
-/-- Die Anzeige bei Unterschiebung oder Aussetzung: bis 29. Oktober 2019 von Z 4 genannt, seither in beiden Fassungen nicht. -/
+/-- Die Anzeige bei Unterschiebung oder Aussetzung: bis 29. Oktober 2019 von Z 4 genannt, seither in beiden Fassungen nicht.
+Entfaltet nur `genannt` und `anzeigeAnordnung`. -/
 theorem anzeige_2019_nicht_mehr_genannt (tag : Datum) (f : Fassung) :
     genannt f (anzeigeAnordnung tag) = Datum.lt tag ⟨2019, 10, 30⟩ := by
   unfold anzeigeAnordnung
@@ -125,14 +130,14 @@ example : genannt .alt (anzeigeAnordnung ⟨2019, 10, 30⟩) = false := by
 example : genannt .neu (anzeigeAnordnung ⟨2026, 12, 29⟩) = false := by
   rw [anzeige_2019_nicht_mehr_genannt]; decide +kernel
 
-/-- § 12 Abs 2b Z 2 (Aufklärung beim partiellen Zugang) ist erst in der Fassung ab 2022 genannt. -/
+/-- § 12 Abs 2b Z 2 (Aufklärung beim partiellen Zugang) ist erst in der Fassung ab 2022 genannt. Entfaltet nur `genannt`. -/
 theorem partielle_aufklaerung_erst_seit_2022 (f : Fassung) : genannt f .p12Abs2bZ2 = true ↔ f = .neu := by
   cases f <;> simp [genannt]
 
 /-- Die Tatbestände des § 54a Abs 1. -/
 inductive Tatbestand where
   /-- Z 1 (Tätigkeit ohne Berechtigung) und Z 2 (Heranziehen einer nicht berechtigten Person). -/
-  | ohneBerechtigung (heranziehen : Bool) (berechtigtNachHebG berechtigtNachAnderem : Wertung)
+  | ohneBerechtigung (taetigkeit berechtigtNachHebG berechtigtNachAnderem : Wertung)
   /-- Z 3: Tätigkeit unter der Berufsbezeichnung oder Führen der Bezeichnung ohne Berechtigung. -/
   | bezeichnung (fuehrtOderTaetigOhneBerechtigung : Wertung)
   /-- Z 4: Zuwiderhandeln gegen eine Anordnung oder ein Verbot. -/
@@ -140,23 +145,26 @@ inductive Tatbestand where
   /-- Z 5: Zuwiderhandeln gegen eine Verordnung nach dem HebG. -/
   | verordnung (zuwidergehandelt : Wertung)
 
-/-- Erfüllt das Verhalten eine Ziffer? Z 1 und 2: berechtigt weder nach dem HebG noch nach anderen Vorschriften. Z 4: nur bei
-einer genannten Bestimmung.
+/-- Erfüllt das Verhalten eine Ziffer? Z 1 und 2: Tätigkeit ausgeübt (Z 1) bzw. Person zu ihr herangezogen (Z 2), und diese ist
+weder nach dem HebG noch nach anderen Vorschriften berechtigt. Z 4: eine genannte Bestimmung. Bei einer nicht genannten Pflicht
+der Hebamme bleibt offen, ob der Verstoß über § 6 Abs 1 (‚unter Einhaltung der hiefür geltenden Vorschriften‘) erfasst ist; § 3
+ist eine Pflicht der Schwangeren und daher nicht erfasst.
 @key 10010804/p54a/abs1/z1
 @key 10010804/p54a/abs1/z2
 @key 10010804/p54a/abs1/z3
 @key 10010804/p54a/abs1/z5 -/
 def erfuellt (f : Fassung) : Tatbestand → Wertung
-  | .ohneBerechtigung _ h a => Wertung.und h.nicht a.nicht
+  | .ohneBerechtigung t h a => Wertung.und t (Wertung.und h.nicht a.nicht)
   | .bezeichnung b => b
-  | .zuwiderhandeln a z => if genannt f a then z else .nein
+  | .zuwiderhandeln a z =>
+    if genannt f a then z else if a = .p3Beiziehung then .nein else Wertung.und z .offen
   | .verordnung z => z
 
 /-- Ergebnis für § 54a. -/
 inductive Befund where
   /-- Verwaltungsübertretung, Geldstrafe bis zum genannten Betrag in Euro -/
   | uebertretung (bisEuro : Nat)
-  /-- die Tat fällt in die Zuständigkeit der Gerichte; keine Verwaltungsübertretung nach § 54a -/
+  /-- die Tat ist gerichtlich strafbar; keine Verwaltungsübertretung nach § 54a -/
   | gerichtlich
   /-- § 54a erfasst das Verhalten nicht; über andere Strafnormen sagt das nichts -/
   | nichtErfasst
@@ -171,24 +179,30 @@ def befund (stichtag : Datum) (t : Tatbestand) (gerichtlichStrafbar : Wertung) :
     match erfuellt f t with
     | .nein => .nichtErfasst
     | e => match gerichtlichStrafbar, e with
-      | .ja, .ja => .gerichtlich
+      | .ja, _ => .gerichtlich
       | .nein, .ja => .uebertretung hoechststrafeHebG
       | _, _ => .offen
 
-/-- § 54a Abs 1 Z 4: Eine nicht genannte Bestimmung ergibt nie eine Übertretung nach Z 4. -/
-theorem nicht_genannt_nicht_erfasst (tag : Datum) (f : Fassung) (a : Anordnung) (z g : Wertung) (hf : fassung tag = some f)
-    (h : genannt f a = false) : befund tag (.zuwiderhandeln a z) g = some .nichtErfasst := by
-  simp [befund, hf, erfuellt, h]
+/-- § 54a Abs 1 Z 4: Eine nicht genannte Bestimmung ergibt nach dem Modell nie eine Übertretung (`offen` oder nicht erfasst). -/
+theorem nicht_genannt_nie_uebertretung (tag : Datum) (a : Anordnung) (z g : Wertung) (n : Nat)
+    (h : ∀ f, fassung tag = some f → genannt f a = false) :
+    befund tag (.zuwiderhandeln a z) g ≠ some (.uebertretung n) := by
+  unfold befund
+  cases hf : fassung tag with
+  | none => simp
+  | some f =>
+    simp [erfuellt, h f hf]
+    cases a <;> cases z <;> cases g <;> simp [Wertung.und]
 
-/-- Für eine nach dem HebG oder nach anderen Vorschriften berechtigte Person ist Z 1 und 2 nie erfüllt. -/
-theorem berechtigt_nicht_erfasst (tag : Datum) (f : Fassung) (heranziehen : Bool) (a g : Wertung)
-    (hf : fassung tag = some f) : befund tag (.ohneBerechtigung heranziehen .ja a) g = some .nichtErfasst := by
-  cases a <;> simp [befund, hf, erfuellt, Wertung.und, Wertung.nicht]
+/-- Für eine nach dem HebG berechtigte Person ist Z 1 und 2 nie erfüllt. -/
+theorem berechtigt_nicht_erfasst (tag : Datum) (f : Fassung) (t a g : Wertung)
+    (hf : fassung tag = some f) : befund tag (.ohneBerechtigung t .ja a) g = some .nichtErfasst := by
+  cases t <;> cases a <;> simp [befund, hf, erfuellt, Wertung.und, Wertung.nicht]
 
-/-- Ein gerichtlich strafbares Verhalten, das eine Ziffer erfüllt, ist keine Verwaltungsübertretung. -/
+/-- Ist das Verhalten gerichtlich strafbar und eine Ziffer nicht sicher unerfüllt, ist es keine Verwaltungsübertretung. -/
 theorem gerichtlich_geht_vor (tag : Datum) (f : Fassung) (t : Tatbestand) (hf : fassung tag = some f)
-    (he : erfuellt f t = .ja) : befund tag t .ja = some .gerichtlich := by
-  simp [befund, hf, he]
+    (he : erfuellt f t ≠ .nein) : befund tag t .ja = some .gerichtlich := by
+  cases h : erfuellt f t <;> simp [befund, hf, h] at he ⊢
 
 /-- § 54a Abs 1: Ein Befund mit Strafe nennt immer den Höchstbetrag von 3 600 Euro. -/
 theorem uebertretung_nur_bis_3600 (tag : Datum) (t : Tatbestand) (g : Wertung) (n : Nat)
@@ -200,18 +214,21 @@ theorem uebertretung_nur_bis_3600 (tag : Datum) (t : Tatbestand) (g : Wertung) (
     rw [hf] at h
     cases he : erfuellt f t <;> cases g <;> simp [he, hoechststrafeHebG] at h <;> exact h.symm
 
-example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .nichtErfasst :=
-  nicht_genannt_nicht_erfasst _ .neu _ _ _ (by decide +kernel) rfl
+example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .offen := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .nein) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p3Beiziehung .ja) .nein = some .nichtErfasst := by decide +kernel
 example : befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p9 .ja) .nein = some (.uebertretung 3600) := by decide +kernel
-example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung false .ja .nein) .nein = some .nichtErfasst :=
+example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung .ja .ja .nein) .nein = some .nichtErfasst :=
   berechtigt_nicht_erfasst _ .neu _ _ _ (by decide +kernel)
-example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung false .nein .nein) .nein = some (.uebertretung 3600) := by decide +kernel
-example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung true .nein .offen) .nein = some .offen := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung .ja .nein .nein) .nein = some (.uebertretung 3600) := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung .nein .nein .nein) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.ohneBerechtigung .ja .nein .offen) .nein = some .offen := by decide +kernel
+example : befund ⟨2026, 12, 29⟩ (.verordnung .offen) .ja = some .gerichtlich := by decide +kernel
 example : befund ⟨2026, 12, 29⟩ (.bezeichnung .ja) .ja = some .gerichtlich :=
-  gerichtlich_geht_vor _ .neu _ (by decide +kernel) rfl
+  gerichtlich_geht_vor _ .neu _ (by decide +kernel) (by decide)
 example : befund ⟨2026, 12, 29⟩ (.verordnung .ja) .offen = some .offen := by decide +kernel
 example : befund ⟨2026, 12, 29⟩ (.verordnung .nein) .offen = some .nichtErfasst := by decide +kernel
-example : befund ⟨2022, 5, 24⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some .nichtErfasst := by decide +kernel
+example : befund ⟨2022, 5, 24⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some .offen := by decide +kernel
 example : befund ⟨2022, 5, 25⟩ (.zuwiderhandeln .p12Abs2bZ2 .ja) .nein = some (.uebertretung 3600) := by decide +kernel
 example : befund ⟨2008, 7, 3⟩ (.verordnung .ja) .nein = none := by decide +kernel
 example : ∀ n, befund ⟨2026, 12, 29⟩ (.verordnung .ja) .nein = some (.uebertretung n) → n = 3600 :=

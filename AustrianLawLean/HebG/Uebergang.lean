@@ -21,7 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 ## Geltungsbeginn
 
-§§ 55, 56 und 61 gelten seit dem 29. April 1994 (Tag laut RIS); die Funktionen geben davor `none`. § 56 ist eine
+§§ 55, 56 und 61 gelten seit dem 29. April 1994 (Tag laut RIS); die Funktionen mit Stichtag geben davor `none`. Die Funktionen
+zu § 55 Satz 2, § 61 Abs 1, § 61a und § 62a haben keinen Stichtag. § 56 ist eine
 Grundsatzbestimmung: Er bindet die Landesgesetze, die Ergebnisse sind also der Rahmen, nicht das Landesrecht. § 61a gilt in der
 Fassung ab dem 1. Juli 2008. § 62a Abs 6 Z 4 (Ausbildungen an Hebammenakademien) knüpft an den Ablauf des Tages der Kundmachung
 des BGBl. I Nr. 197/2013 an; das Modell liest ihn aus dem Inkrafttretensdatum der Dokumente (27. September 2013), also als
@@ -43,7 +44,8 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §‘ 56 und 61a bei Justiz, VwG
   Akademien, Niederlassungsbewilligungen als Bewilligungen: reine Gleichstellung), § 60 (Fristen der ersten Wahlen 1994), § 61
   Abs 2 (Beiträge bis zur Beitragsordnung), § 61b bis § 61d (Unionsrecht, Verweise, Datenverarbeitung), § 62 und die übrigen
   Absätze des § 62a (Inkrafttreten; die Stichtage stehen bei den Funktionen der anderen Module).
-* Die Landesausführungsgesetze zu § 56.* @nicht-modelliert 10010804/p61/abs2: Beiträge bis zur Beitragsordnung.
+* Die Landesausführungsgesetze zu § 56.
+* @nicht-modelliert 10010804/p61/abs2: Beiträge bis zur Beitragsordnung.
 
 -/
 
@@ -113,6 +115,7 @@ def nachAltemAusbildungsrecht (nach1963Begonnen : Bool) (abschluss : Option Datu
 
 example : nachAltemAusbildungsrecht true none = true := by decide +kernel
 example : nachAltemAusbildungsrecht true (some ⟨1994, 4, 28⟩) = false := by decide +kernel
+example : nachAltemAusbildungsrecht true (some ⟨1994, 4, 29⟩) = true := by decide +kernel
 example : nachAltemAusbildungsrecht true (some ⟨1995, 6, 30⟩) = true := by decide +kernel
 example : nachAltemAusbildungsrecht false none = false := by decide +kernel
 
