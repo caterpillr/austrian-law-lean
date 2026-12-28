@@ -22,14 +22,19 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 32a Satz 2:** „Die Beschwerde ist binnen sechs Wochen ab dem Inkrafttreten der Novelle LGBl.Nr. 67/2019 einzureichen und hat
   keine aufschiebende Wirkung.“
 
-**Geltungsbeginn.** § 29a Abs 2 und § 29b Abs 2 mit dem Veröffentlichungsportal gelten seit 1. Juli 2022 (§ 33 Abs 2), § 29b Abs 1
-in der geltenden Fassung seit 16. Juli 2025; davor verlangten beide Entscheidungsarten eine nach der FFH-Richtlinie geschützte Art.
-§ 29 in der gelesenen Fassung seit 1. Jänner 2022. Davor geben die Funktionen `none`.
+## Geltungsbeginn
 
-**Lesarten.**
-* **Auskunftsfrist (§ 28 Abs 3):** ‚Unverzüglich‘ ist eine Wertung; die zwei Wochen sind die Obergrenze, gerechnet nach §§ 32 und 33
-  AVG (materiellrechtliche oder verfahrensrechtliche Frist: hier letzteres angenommen). Für die Unterbrechung der Fristen vom
-  22. März bis 30. April 2020 gibt das Modell `none`.
+§ 29a Abs 2 und § 29b Abs 2 mit dem Veröffentlichungsportal gelten seit 1. Juli 2022 (§ 33 Abs 2), § 29b Abs 1
+in der geltenden Fassung seit 16. Juli 2025; davor verlangten beide Entscheidungsarten eine nach der FFH-Richtlinie geschützte Art.
+§ 29 in der gelesenen Fassung seit 1. Jänner 2022. Funktionen mit einem Tag der Handlung oder Entscheidung geben davor `none`. Die Funktionen zum Beirat (§ 29) und zur
+Dauer der Veröffentlichung nehmen keinen Tag und rechnen nur die gelesene Fassung.
+
+## Lesarten
+
+* **Auskunftsfrist (§ 28 Abs 3):** ‚Unverzüglich‘ ist eine Wertung; die zwei Wochen sind die Obergrenze (§ 32 AVG). Ob ein Ende an
+  einem freien Tag nach § 33 Abs 2 AVG verschoben wird, ist offen: Zwischen rechnerischem und verschobenem Ende `offen`. Für die
+  Unterbrechung der Fristen vom 22. März bis 30. April 2020 gibt das Modell `none`.
+* **Vier Wochen Veröffentlichung (§ 29a Abs 2):** Ob der Tag des Beginns mitzählt, sagt der Text nicht: Bei 27 Tagen Abstand `offen`.
 * **Beschwerdefrist:** Vier Wochen nach der Zustellfiktion (§ 7 VwGVG), zusammen sechs Wochen ab Beginn der Veröffentlichung.
 * **§ 32a:** Die sechs Wochen laufen ab dem 4. September 2019, dem Inkrafttretensdatum, das das RIS für § 32a führt.
 
@@ -43,12 +48,15 @@ abgefragt).
 
 * **Umweltbeschwerde seit Juli 2025 anders (`bewilligung16_wechsel_2025`):** Bei Bewilligungen nach § 16 Abs 2 kommt es nicht mehr
   auf eine FFH-Art an, sondern auf die Verordnung (EU) Nr. 1143/2014.
-* **Sechs Wochen (`beschwerde_sechs_wochen_nach_beginn`):** Die Beschwerde der Umweltorganisation endet rechnerisch sechs Wochen
-  nach Beginn der Veröffentlichung (vor Verschiebung auf den nächsten Werktag).
-* **Fehler im Verfahren schadet der Verordnung nicht (§ 29a Abs 4, `verordnungsmangel_unerheblich`).**
+* **Sechs Wochen (`beschwerde_sechs_wochen_nach_beginn`):** Zum Beispiel: Bei Veröffentlichung ab 1. Juni 2026 läuft die Beschwerde
+  der Umweltorganisation bis 13. Juli.
+* **Mangel der Anhörung schadet der Verordnung nicht (§ 29a Abs 4, `verordnungsmangel_unerheblich`):** Das gilt für unterlassene
+  Übermittlung, Anhörung und Veröffentlichung, nicht für andere Fehler.
 
 ## Nicht modelliert
 
+* § 29 Abs 2 lit a bis f nur als Zahl der Sitze; § 29 Abs 4 nur die Pflicht zum Ersatzmitglied; § 29a Abs 1 (Anhörung), § 29b Abs 2
+  Satz 1 und 3 (Veröffentlichung, Akteneinsicht), § 33 Abs 1 und 2 (Inkrafttreten, als Stichtage verwendet).
 * § 28 Abs 1, 2 und 4 (Interessenvertretung, Aufgaben, Landwirtschaftskammergesetz) und die Weisungen nach Abs 3 Satz 2.
 * § 29 Abs 1, 6 und 7 (Befassung, Geschäftsführung, Geschäftsordnung), Abs 8 (Entschädigung durch Verordnung).
 * § 24 (Beitragspflicht des Bewirtschafters; Höhe und Termin in `VbgFischG.Revier`), § 32 Abs 2 bis 7 und § 34 Abs 1.
@@ -72,22 +80,27 @@ def standBeschwerde2025 : Datum := ⟨2025, 7, 16⟩
 /-! ## Auskunftspflicht des Verbandes (§ 28 Abs 3) -/
 
 /-- § 28 Abs 3 Satz 3: Wurde die Auskunft der Landesregierung rechtzeitig erteilt? „unverzüglich, längstens aber binnen zwei Wochen“:
-`nein` nach Ablauf der zwei Wochen, `offen` innerhalb (dort kommt es auch auf die Unverzüglichkeit an, Wertung `unverzueglich`). Das
-Ende der zwei Wochen ist nach § 33 Abs 2 AVG verschoben (Lesart: Die Frist des Verbandes gegenüber der Aufsicht ist wie eine
-verfahrensrechtliche gerechnet). `none` vor dem 4. September 2019 (Vorfassung nicht gelesen) und wenn die Frist die Zeit der
-COVID-19-Unterbrechung vom 22. März bis 30. April 2020 berührt.
+nach Ablauf der zwei Wochen `nein`; bis dahin die Wertung `unverzueglich`. Endet die Frist an einem freien Tag, ist offen, ob § 33
+Abs 2 AVG sie verlängert: zwischen dem rechnerischen und dem verschobenen Ende höchstens `offen`. `none` vor dem 4. September 2019
+(Vorfassung nicht gelesen), bei einer Antwort vor dem Verlangen und wenn die Frist die COVID-19-Unterbrechung vom 22. März bis 30.
+April 2020 berührt.
 
 @key 20000571/p28/abs3 -/
-def auskunftRechtzeitig (k : Fristkalender) (verlangen erteilt : Datum) (unverzueglich : Wertung) : Option Wertung :=
-  if Datum.lt verlangen standNovelle2019 || GrundverkehrFrist.beruehrt2020 verlangen (Datum.plusTage verlangen 14) then none else
-    some (und ((Regel.avg33.ende k (Datum.toTag (Datum.plusTage verlangen 14))).rechtzeitig (Datum.toTag erteilt)) unverzueglich)
+def auskunftRechtzeitig (verlangen erteilt : Datum) (unverzueglich : Wertung) : Option Wertung :=
+  if Datum.lt verlangen standNovelle2019 || Datum.lt erteilt verlangen || verlangen.jahr < 2000 ||
+      GrundverkehrFrist.beruehrt2020 verlangen (Datum.plusTage verlangen 14) then none else
+    some (und (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verlangen 14) erteilt) unverzueglich)
 
-example : auskunftRechtzeitig kalender2026 ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ ja = some ja ∧
-    auskunftRechtzeitig kalender2026 ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ ja = some nein ∧
-    auskunftRechtzeitig kalender2026 ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ nein = some nein ∧
-    auskunftRechtzeitig kalender2026 ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ offen = some offen ∧
-    auskunftRechtzeitig kalender2026 ⟨2019, 9, 3⟩ ⟨2019, 9, 4⟩ ja = none ∧
-    auskunftRechtzeitig kalender2026 ⟨2020, 3, 20⟩ ⟨2020, 3, 21⟩ ja = none := by decide +kernel
+example : auskunftRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ ja = some ja ∧
+    auskunftRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ ja = some nein ∧
+    auskunftRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ nein = some nein ∧
+    auskunftRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ offen = some offen ∧
+    auskunftRechtzeitig ⟨2026, 5, 30⟩ ⟨2026, 6, 13⟩ ja = some ja ∧
+    auskunftRechtzeitig ⟨2026, 5, 30⟩ ⟨2026, 6, 15⟩ ja = some offen ∧
+    auskunftRechtzeitig ⟨2026, 5, 30⟩ ⟨2026, 6, 16⟩ ja = some nein ∧
+    auskunftRechtzeitig ⟨2019, 9, 3⟩ ⟨2019, 9, 4⟩ ja = none ∧
+    auskunftRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ ja = none ∧
+    auskunftRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 3, 21⟩ ja = none := by decide +kernel
 
 /-! ## Fischereibeirat (§ 29) -/
 
@@ -113,6 +126,25 @@ inductive Grund where
   | verzicht | tod | abberufung | verhinderung
   deriving DecidableEq, Repr
 
+/-- § 29 Abs 4 Satz 2: Für welche Gruppen (Index in `beiratSitze`) ist in gleicher Weise ein Ersatzmitglied zu bestellen? lit b, c, e
+und f.
+
+@key 20000571/p29/abs4
+@nicht-modelliert 20000571/p28/abs1: Bestimmung der Interessenvertretung.
+@nicht-modelliert 20000571/p28/abs2: Aufgaben des Verbandes und Verordnungsermächtigung.
+@nicht-modelliert 20000571/p28/abs4: Verweis auf das unberührte Landwirtschaftskammergesetz.
+@nicht-modelliert 20000571/p29/abs1: Befassung des Beirats.
+@nicht-modelliert 20000571/p29/abs2: Zusammensetzung; als Liste `beiratSitze` geführt.
+@nicht-modelliert 20000571/p29/abs6: Geschäftsführung.
+@nicht-modelliert 20000571/p29/abs7: Verordnung über die Geschäftsordnung.
+@nicht-modelliert 20000571/p29/abs8: Entschädigung nach Verordnung.
+@nicht-modelliert 20000571/p29a/abs1: Anhörung vor Erlassung; die Folge ihres Unterbleibens steht in Abs 4.
+@nicht-modelliert 20000571/p33/abs1: Inkrafttreten.
+@nicht-modelliert 20000571/p33/abs2: Inkrafttreten; als Stichtag `standPortal` verwendet. -/
+def ersatzmitgliedZuBestellen (i : Nat) : Bool := aufFuenfJahreBestellt i
+
+example : ersatzmitgliedZuBestellen 1 = true ∧ ersatzmitgliedZuBestellen 0 = false := by decide
+
 /-- @key 20000571/p29/abs5 -/
 def erlischtVorzeitig (i : Nat) (g : Grund) : Bool := aufFuenfJahreBestellt i && g != .verhinderung
 
@@ -124,12 +156,12 @@ example : erlischtVorzeitig 1 .verzicht = true ∧ erlischtVorzeitig 2 .tod = tr
 /-- § 29a Abs 2 und 3: Muss der Entwurf veröffentlicht werden? Bei einer Verordnung nach § 15 Abs 3 oder 4 oder § 16 Abs 2
 (`erfassteVerordnung`), deren Gegenstand eine nach der FFH-Richtlinie geschützte Art ist; bei einer Ausnahmeverordnung nach § 15
 Abs 4, die nur dem Artenschutz dient und deren Zweck das Anhörungsverfahren vereiteln könnte, kann die Veröffentlichung entfallen
-(`darfEntfallen`): dann `offen`, ob sie erfolgt, liegt im Ermessen.
+(`darfEntfallen = ja`): dann besteht keine Pflicht (`nein`), veröffentlicht werden darf trotzdem.
 
 @key 20000571/p29a/abs2
 @key 20000571/p29a/abs3 -/
-def veroeffentlichungPflicht (tag : Datum) (erfassteVerordnung ffhArt : Bool) (darfEntfallen : Wertung) : Option Wertung :=
-  if Datum.lt tag standPortal then none else some (und (ofBool (erfassteVerordnung && ffhArt)) (nicht darfEntfallen))
+def veroeffentlichungPflicht (stichtag : Datum) (erfassteVerordnung ffhArt : Bool) (darfEntfallen : Wertung) : Option Wertung :=
+  if Datum.lt stichtag standPortal then none else some (und (ofBool (erfassteVerordnung && ffhArt)) (nicht darfEntfallen))
 
 example : veroeffentlichungPflicht ⟨2026, 3, 1⟩ true true nein = some ja ∧
     veroeffentlichungPflicht ⟨2026, 3, 1⟩ true true ja = some nein ∧
@@ -138,19 +170,22 @@ example : veroeffentlichungPflicht ⟨2026, 3, 1⟩ true true nein = some ja ∧
     veroeffentlichungPflicht ⟨2022, 7, 1⟩ true true offen = some offen ∧
     veroeffentlichungPflicht ⟨2022, 6, 30⟩ true true nein = none := by decide
 
-/-- § 29a Abs 2 Satz 1: Die Veröffentlichung dauert mindestens vier Wochen. -/
-def veroeffentlichungLangGenug (beginn ende : Datum) : Bool := Datum.le (Datum.plusTage beginn 28) ende
+/-- § 29a Abs 2 Satz 1: Dauert die Veröffentlichung mindestens vier Wochen? Ab 28 Tagen Abstand ja; bei 27 Tagen `offen` (ob der
+Tag des Beginns mitzählt, sagt der Text nicht), darunter nein. -/
+def veroeffentlichungLangGenug (beginn ende : Datum) : Wertung :=
+  if Datum.le (Datum.plusTage beginn 28) ende then ja else if Datum.le (Datum.plusTage beginn 27) ende then offen else nein
 
-example : veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = true ∧
-    veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 29⟩ = false := by decide +kernel
+example : veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = ja ∧
+    veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 29⟩ = offen ∧
+    veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 28⟩ = nein := by decide +kernel
 
 /-- § 29a Abs 4: Ist die Verordnung trotz eines Mangels wirksam? `sonstWirksam`: ihre Wirksamkeit aus allen anderen Gründen; ob
 Übermittlung, Anhörung oder Veröffentlichung unterblieben sind (`verfahrensmangel`), ändert daran nichts. `none` vor dem 1. Juli 2022
-(Vorfassung nicht gelesen). `tag`: Tag der Kundmachung.
+(Vorfassung nicht gelesen). `stichtag`: Tag der Kundmachung.
 
 @key 20000571/p29a/abs4 -/
-def verordnungWirksam (tag : Datum) (sonstWirksam : Wertung) (verfahrensmangel : Bool) : Option Wertung :=
-  if Datum.lt tag standPortal then none else some (if verfahrensmangel then sonstWirksam else sonstWirksam)
+def verordnungWirksam (stichtag : Datum) (sonstWirksam : Wertung) (verfahrensmangel : Bool) : Option Wertung :=
+  if Datum.lt stichtag standPortal then none else some (if verfahrensmangel then sonstWirksam else sonstWirksam)
 
 /-- Der Mangel ist für die Wirksamkeit unerheblich. -/
 theorem verordnungsmangel_unerheblich (tag : Datum) (w : Wertung) :
@@ -210,9 +245,11 @@ def zustellfiktion (beginn : Datum) : Datum := Datum.plusTage beginn 14
 /-- § 29b Abs 2 mit § 7 Abs 4 VwGVG: Letzter Tag der Beschwerdefrist von vier Wochen ab der Zustellfiktion. `none` vor dem 1. Juli
 2022.
 
-@key 20000571/p29b/abs2 -/
+@key 20000571/p29b/abs2/satz2
+@nicht-modelliert 20000571/p29b/abs2/satz1: Pflicht der Behörde zur Veröffentlichung.
+@nicht-modelliert 20000571/p29b/abs2/satz3: Akteneinsicht ab Beginn der Veröffentlichung. -/
 def beschwerdeEnde (k : Kalender) (beginn : Datum) : Option AustrianLawLean.AVG.Fristen.Tag :=
-  if Datum.lt beginn standPortal then none else
+  if Datum.lt beginn standPortal || beginn.jahr < 2000 then none else
     some (VwGVG.Beschwerde.beschwerdefristEnde k .bescheid (Datum.toTag (zustellfiktion beginn)))
 
 /-- Veröffentlicht ab Montag, 1. Juni 2026: zugestellt mit 15. Juni, Beschwerde bis Montag, 13. Juli. -/
@@ -238,22 +275,27 @@ def altBeschwerdeEnde : Datum := Datum.plusTage standNovelle2019 42
 @key 20000571/p32a -/
 theorem altBeschwerdeEnde_oktober : altBeschwerdeEnde = ⟨2019, 10, 16⟩ := by decide +kernel
 
-/-- § 32a Satz 1: War gegen den Altbescheid die nachträgliche Beschwerde eröffnet (bis `altBeschwerdeEnde`)? Rechtskraft nach dem 20. Dezember 2017, oder am
-20. Dezember 2017 erlassen und noch nicht rechtskräftig; nur bei FFH-Art. Ein nach dem 20. Dezember 2017 erlassener, noch nicht
-rechtskräftiger Bescheid ist `offen`: „zu diesem Zeitpunkt“ kann den 20. Dezember 2017 oder das Inkrafttreten meinen.
+/-- § 32a Satz 1: War einer anerkannten Umweltorganisation (§ 29b Abs 3) gegen den Altbescheid die nachträgliche Beschwerde eröffnet
+(bis `altBeschwerdeEnde`)? Rechtskraft nach dem 20. Dezember 2017, oder damals erlassen und noch nicht rechtskräftig; nur bei
+FFH-Art. Ein nach dem 20. Dezember 2017 erlassener, noch nicht rechtskräftiger Bescheid ist `offen`: „zu diesem Zeitpunkt“ kann den
+20. Dezember 2017 oder das Inkrafttreten meinen. `none`: kein Altbescheid (ab der Novelle erlassen) oder Rechtskraft vor Erlassung.
 
 @key 20000571/p32a -/
-def altBescheidAnfechtbar (b : AltBescheid) : Wertung :=
-  if !b.ffhArt then nein else
-    match b.rechtskraft with
-    | some r => ofBool (Datum.lt ⟨2017, 12, 20⟩ r)
-    | none => if Datum.le b.erlassen ⟨2017, 12, 20⟩ then ja else offen
+def altBescheidAnfechtbar (anerkannt : Bool) (b : AltBescheid) : Option Wertung :=
+  if Datum.le standNovelle2019 b.erlassen || (b.rechtskraft.any fun r => Datum.lt r b.erlassen) then none else
+    some <| if !anerkannt || !b.ffhArt then nein else
+      match b.rechtskraft with
+      | some r => ofBool (Datum.lt ⟨2017, 12, 20⟩ r)
+      | none => if Datum.le b.erlassen ⟨2017, 12, 20⟩ then ja else offen
 
-example : altBescheidAnfechtbar ⟨⟨2017, 1, 1⟩, some ⟨2017, 12, 21⟩, true⟩ = ja ∧
-    altBescheidAnfechtbar ⟨⟨2017, 1, 1⟩, some ⟨2017, 12, 20⟩, true⟩ = nein ∧
-    altBescheidAnfechtbar ⟨⟨2017, 12, 20⟩, none, true⟩ = ja ∧
-    altBescheidAnfechtbar ⟨⟨2018, 1, 1⟩, none, true⟩ = offen ∧
-    altBescheidAnfechtbar ⟨⟨2017, 1, 1⟩, some ⟨2018, 1, 1⟩, false⟩ = nein := by decide
+example : altBescheidAnfechtbar true ⟨⟨2017, 1, 1⟩, some ⟨2017, 12, 21⟩, true⟩ = some ja ∧
+    altBescheidAnfechtbar true ⟨⟨2017, 1, 1⟩, some ⟨2017, 12, 20⟩, true⟩ = some nein ∧
+    altBescheidAnfechtbar true ⟨⟨2017, 12, 20⟩, none, true⟩ = some ja ∧
+    altBescheidAnfechtbar true ⟨⟨2018, 1, 1⟩, none, true⟩ = some offen ∧
+    altBescheidAnfechtbar true ⟨⟨2017, 1, 1⟩, some ⟨2018, 1, 1⟩, false⟩ = some nein ∧
+    altBescheidAnfechtbar false ⟨⟨2017, 12, 20⟩, none, true⟩ = some nein ∧
+    altBescheidAnfechtbar true ⟨⟨2024, 1, 1⟩, some ⟨2024, 3, 1⟩, true⟩ = none ∧
+    altBescheidAnfechtbar true ⟨⟨2017, 1, 1⟩, some ⟨2016, 1, 1⟩, true⟩ = none := by decide
 
 /-! ## Alte Verfahren und alte Reviere (§ 31 Abs 1 bis 3, § 33 Abs 3) -/
 

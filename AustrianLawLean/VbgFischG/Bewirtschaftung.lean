@@ -23,11 +23,14 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 19 Abs 2 Satz 2:** „Er hat Personen, die keine Kenntnisse über die Fischerei mit Angelgeräten haben, entsprechend zu
   unterweisen und anzuhalten.“
 
-**Geltungsbeginn.** §§ 5 und 11 gelten seit 1. Jänner 2001, § 7 in der gelesenen Fassung seit 1. Jänner 2014, § 16 im gerechneten
+## Geltungsbeginn
+
+§§ 5 und 11 gelten seit 1. Jänner 2001, § 7 in der gelesenen Fassung seit 1. Jänner 2014, § 16 im gerechneten
 Teil seit 1. Jänner 2017 (seit 4. September 2019 nennt Abs 2 zusätzlich die Bedingungen der Bewilligung), §§ 15 und 19 seit
 4. September 2019. § 17 ist seit 2001 im gerechneten Teil gleich. Wo ein Tag Eingabe ist und davor liegt: `none`.
 
-**Lesarten.**
+## Lesarten
+
 * **Letzter Tag der Pacht (§ 7 Abs 4):** Satz 1 verlangt „nach Beendigung“, Satz 2 nennt den Zeitpunkt der Beendigung; eine
   Änderung am letzten Tag selbst ist `offen`.
 * **Nichtausübung (§ 17 Abs 1 Satz 2):** Der Satz gibt eine hinreichende Bedingung; aus ihrem Fehlen folgt nichts.
@@ -46,6 +49,8 @@ Landesverwaltungsgerichte zur Norm ‚Vlbg FischereiG‘, Landesverwaltungsgeric
 
 ## Nicht modelliert
 
+* § 1 Abs 1 (Geltung der Fischerei nach diesem Gesetz), § 7 Abs 1 und 2 (Festlegung und Änderung durch Bescheid), Abs 3 Satz 2
+  (kein Anspruch auf eine Zuweisung), § 11 (Führung des Katasters, Einsichtsrecht für jedermann während der Amtsstunden).
 * § 15 Abs 3 bis 5 (Verordnung: Geräte, Schonzeiten, Mindestfangmaße, Ausnahmen) und § 2 (Ziele).
 * Die Verordnung nach § 16 Abs 2 selbst: Ob sie eine Art erfasst, ist Eingabe.
 * Auflagen, Bedingungen und Befristungen in den Bescheiden (§ 17 Abs 2, § 19 Abs 3).
@@ -88,13 +93,16 @@ def erfuelltRevier (zusammenhaengend bewirtschaftbar : Wertung) : Wertung := und
 example : erfuelltRevier ja ja = ja ∧ erfuelltRevier ja nein = nein ∧ erfuelltRevier nein ja = nein ∧
     erfuelltRevier offen ja = offen := by decide
 
-/-- § 6 Abs 1 und 2 mit § 5 Abs 2: Ein Fischgewässer, dessen Zusammenhang oder Bewirtschaftbarkeit fehlt, bildet weder ein Eigen- noch
-ein Gemeinschaftsrevier; es ist einem benachbarten Revier zuzuweisen (§ 6 Abs 3). -/
-theorem unbewirtschaftbar_wird_zugewiesen (ungeteilt : Bool) (z : Wertung) :
-    Revier.revierart ungeteilt (erfuelltRevier z nein) = Revier.revierart ungeteilt nein := by
-  cases z <;> rfl
+/-- § 6 Abs 1 bis 3 mit § 5 Abs 2: Ein Fischgewässer, dessen Zusammenhang oder Bewirtschaftbarkeit fehlt, bildet weder ein Eigen-
+noch ein Gemeinschaftsrevier; es ist einem benachbarten Revier zuzuweisen. -/
+theorem unbewirtschaftbar_wird_zugewiesen (ungeteilt : Bool) (z b : Wertung) (h : z = nein ∨ b = nein) :
+    Revier.revierart ungeteilt (erfuelltRevier z b) = some .zuweisung := by
+  rcases h with rfl | rfl
+  · cases b <;> rfl
+  · cases z <;> rfl
 
-example : Revier.revierart true (erfuelltRevier ja nein) = Revier.revierart true nein := unbewirtschaftbar_wird_zugewiesen _ _
+example : Revier.revierart true (erfuelltRevier ja nein) = some .zuweisung := unbewirtschaftbar_wird_zugewiesen _ _ _ (Or.inr rfl)
+example : Revier.revierart false (erfuelltRevier nein ja) = some .zuweisung := unbewirtschaftbar_wird_zugewiesen _ _ _ (Or.inl rfl)
 
 /-- § 7 Abs 4: Darf eine Änderung im Bestand oder in der Abgrenzung am Tag `wirksam` wirksam werden? `pachtEnden` sind die Enden der
 Pachtverhältnisse der betroffenen verpachteten Reviere, deren Pächter nicht zugestimmt haben. Nach dem letzten Ende ja, vor ihm nein.
@@ -133,25 +141,19 @@ theorem laufende_pacht_hindert (w e : Datum) (es : List Datum) (he : e ∈ es) (
 example : nachPachtende ⟨2027, 6, 1⟩ [⟨2026, 1, 1⟩, ⟨2028, 1, 1⟩] = nein :=
   laufende_pacht_hindert _ ⟨2028, 1, 1⟩ _ (by simp) (by decide) (by decide)
 
-/-- § 7 Abs 3: Hat der Fischereiberechtigte Anspruch darauf, dass seinem Revier ein Gewässer nach § 6 Abs 3 zugewiesen wird? Nein;
-Parteistellung im Verfahren hat er.
+/-- § 7 Abs 3 Satz 1: Parteistellung des Fischereiberechtigten im Verfahren zur Festlegung. `none`: Über andere Personen sagt der
+Satz nichts.
 
-@key 20000571/p7/abs3 -/
-def anspruchAufZuweisung (_berechtigter : Bool) : Bool := false
+@key 20000571/p7/abs3/satz1
+@nicht-modelliert 20000571/p7/abs3/satz2: Verneinung eines Rechtsanspruchs auf Zuweisung ohne Voraussetzung.
+@nicht-modelliert 20000571/p1/abs1: Verweis auf die Bestimmungen des Gesetzes im Ganzen.
+@nicht-modelliert 20000571/p7/abs1: Festlegung durch Bescheid und seine Geltungsdauer.
+@nicht-modelliert 20000571/p7/abs2: Pflicht zur Änderung bei Wegfall der Voraussetzungen.
+@nicht-modelliert 20000571/p11/abs1: Führung und Inhalt des Fischereikatasters.
+@nicht-modelliert 20000571/p11/abs2: Einsichtsrecht für jedermann während der Amtsstunden. -/
+def parteistellung (fischereiberechtigt : Bool) : Option Bool := if fischereiberechtigt then some true else none
 
-/-- § 7 Abs 3 Satz 1: Parteistellung des Fischereiberechtigten im Verfahren zur Festlegung. -/
-def parteistellung (fischereiberechtigt : Bool) : Bool := fischereiberechtigt
-
-example : anspruchAufZuweisung true = false ∧ parteistellung true = true ∧ parteistellung false = false := by decide
-
-/-! ## Fischereikataster (§ 11) -/
-
-/-- § 11 Abs 2: Einsicht hat jeder, während der Amtsstunden; Abschriften und Kopien auf eigene Kosten.
-
-@key 20000571/p11/abs2 -/
-def katasterEinsicht (waehrendAmtsstunden : Bool) : Bool := waehrendAmtsstunden
-
-example : katasterEinsicht true = true ∧ katasterEinsicht false = false := by decide
+example : parteistellung true = some true ∧ parteistellung false = none := by decide
 
 /-! ## Weidgerechtigkeit und Aussetzen von Fischen (§§ 15 und 16) -/
 
@@ -159,8 +161,8 @@ example : katasterEinsicht true = true ∧ katasterEinsicht false = false := by 
 allgemein als geeignet angesehenen Geräten und Methoden ausgeübt wird (lit b).
 
 @key 20000571/p15/abs1 -/
-def weidgerecht (tag : Datum) (kundeUndTierschutz geraeteUndMethoden : Wertung) : Option Wertung :=
-  if Datum.lt tag standAnlagen then none else some (und kundeUndTierschutz geraeteUndMethoden)
+def weidgerecht (stichtag : Datum) (kundeUndTierschutz geraeteUndMethoden : Wertung) : Option Wertung :=
+  if Datum.lt stichtag standAnlagen then none else some (und kundeUndTierschutz geraeteUndMethoden)
 
 example : weidgerecht ⟨2026, 3, 1⟩ ja ja = some ja ∧ weidgerecht ⟨2026, 3, 1⟩ nein ja = some nein ∧
     weidgerecht ⟨2026, 3, 1⟩ ja nein = some nein ∧ weidgerecht ⟨2019, 9, 4⟩ ja offen = some offen ∧
@@ -175,9 +177,9 @@ dem 4. September 2019.
 @nicht-modelliert 20000571/p15/abs3: Verordnungsermächtigung; Schonzeiten, Mindestfangmaße und Geräte stehen in der Verordnung.
 @nicht-modelliert 20000571/p15/abs4: Ermächtigung, in der Verordnung Ausnahmen vorzusehen.
 @nicht-modelliert 20000571/p15/abs5: Nebenbestimmungen einer Ausnahmebewilligung nach der Verordnung. -/
-def schonendeAusuebung (tag : Datum) (schutz bestand naturschutz : Wertung) (ffhArt14 : Bool) (erhaltungszustandGewahrt : Wertung) :
+def schonendeAusuebung (stichtag : Datum) (schutz bestand naturschutz : Wertung) (ffhArt14 : Bool) (erhaltungszustandGewahrt : Wertung) :
     Option Wertung :=
-  if Datum.lt tag standAnlagen then none else
+  if Datum.lt stichtag standAnlagen then none else
     some (und schutz (und bestand (und naturschutz (if ffhArt14 then erhaltungszustandGewahrt else ja))))
 
 example : schonendeAusuebung ⟨2026, 3, 1⟩ ja ja ja false nein = some ja ∧
@@ -202,6 +204,17 @@ structure Besatz where
   bewilligungNoetig : Bool
   bewilligt : Bool
 
+/-- § 16 Abs 2 Satz 2: Darf die Bewilligung nach der Verordnung erteilt werden? Nur, wenn Lebensräume und einheimische Arten im
+Gewässer nicht gefährdet werden (`ungefaehrdet`) und die Ziele des § 2 gewahrt bleiben. `none` vor dem 4. September 2019 (die
+Vorfassung nennt die Bedingungen nicht). In `Besatz` ist `bewilligt` die erteilte Bewilligung.
+
+@key 20000571/p16/abs2 -/
+def bewilligungErteilbar (stichtag : Datum) (ungefaehrdet zieleGewahrt : Wertung) : Option Wertung :=
+  if Datum.lt stichtag standAnlagen then none else some (und ungefaehrdet zieleGewahrt)
+
+example : bewilligungErteilbar ⟨2026, 3, 1⟩ ja ja = some ja ∧ bewilligungErteilbar ⟨2026, 3, 1⟩ nein ja = some nein ∧
+    bewilligungErteilbar ⟨2019, 9, 4⟩ ja nein = some nein ∧ bewilligungErteilbar ⟨2019, 9, 3⟩ ja ja = none := by decide
+
 /-- § 16: Dürfen die Fische ausgesetzt werden? Alle Schranken des Abs 1 bis 3 zugleich.
 
 @key 20000571/p16/abs1
@@ -214,8 +227,8 @@ def besatzZulaessig (b : Besatz) : Wertung :=
     (nicht (und (ofBool b.regenbogenforelle) b.bachforellenraum))
 
 /-- § 16 für einen Besatz am Tag `tag`; `none` vor dem 1. Jänner 2017. -/
-def darfAussetzen (tag : Datum) (b : Besatz) : Option Wertung :=
-  if Datum.lt tag standBesatz then none else some (besatzZulaessig b)
+def darfAussetzen (stichtag : Datum) (b : Besatz) : Option Wertung :=
+  if Datum.lt stichtag standBesatz then none else some (besatzZulaessig b)
 
 def musterBesatz : Besatz := ⟨ja, ja, false, false, nein, false, false, false, false⟩
 
@@ -284,9 +297,9 @@ example : vorschreibungAufzuheben ja nein nein = ja ∧ vorschreibungAufzuheben 
 Beeinträchtigung von Fischgewässern.
 
 @key 20000571/p19/abs1 -/
-def anlageBetreibbar (tag : Datum) (einrichtungen betriebsmittel wasserversorgung keineBeeintraechtigung : Wertung) :
+def anlageBetreibbar (stichtag : Datum) (einrichtungen betriebsmittel wasserversorgung keineBeeintraechtigung : Wertung) :
     Option Wertung :=
-  if Datum.lt tag standAnlagen then none else
+  if Datum.lt stichtag standAnlagen then none else
     some (und einrichtungen (und betriebsmittel (und wasserversorgung keineBeeintraechtigung)))
 
 example : anlageBetreibbar ⟨2026, 3, 1⟩ ja ja ja ja = some ja ∧ anlageBetreibbar ⟨2026, 3, 1⟩ nein ja ja ja = some nein ∧
@@ -298,8 +311,8 @@ example : anlageBetreibbar ⟨2026, 3, 1⟩ ja ja ja ja = some ja ∧ anlageBetr
 hat.
 
 @key 20000571/p19/abs2 -/
-def unterweisungNoetig (tag : Datum) (angelteich kenntnisse : Bool) : Option Bool :=
-  if Datum.lt tag standAnlagen then none else some (angelteich && !kenntnisse)
+def unterweisungNoetig (stichtag : Datum) (angelteich kenntnisse : Bool) : Option Bool :=
+  if Datum.lt stichtag standAnlagen then none else some (angelteich && !kenntnisse)
 
 example : unterweisungNoetig ⟨2026, 3, 1⟩ true false = some true ∧ unterweisungNoetig ⟨2026, 3, 1⟩ true true = some false ∧
     unterweisungNoetig ⟨2019, 9, 4⟩ false false = some false ∧ unterweisungNoetig ⟨2019, 9, 3⟩ true false = none := by decide
@@ -307,8 +320,8 @@ example : unterweisungNoetig ⟨2026, 3, 1⟩ true false = some true ∧ unterwe
 /-- § 19 Abs 3: Die Behörde hat Maßnahmen vorzuschreiben, wenn der Betreiber den Pflichten nach Abs 1 oder 2 nicht nachkommt.
 
 @key 20000571/p19/abs3 -/
-def anlageMassnahmen (tag : Datum) (abs1Erfuellt abs2Erfuellt : Wertung) : Option Wertung :=
-  if Datum.lt tag standAnlagen then none else some (nicht (und abs1Erfuellt abs2Erfuellt))
+def anlageMassnahmen (stichtag : Datum) (abs1Erfuellt abs2Erfuellt : Wertung) : Option Wertung :=
+  if Datum.lt stichtag standAnlagen then none else some (nicht (und abs1Erfuellt abs2Erfuellt))
 
 example : anlageMassnahmen ⟨2026, 3, 1⟩ ja ja = some nein ∧ anlageMassnahmen ⟨2026, 3, 1⟩ ja nein = some ja ∧
     anlageMassnahmen ⟨2026, 3, 1⟩ nein ja = some ja ∧ anlageMassnahmen ⟨2019, 9, 4⟩ ja offen = some offen ∧
