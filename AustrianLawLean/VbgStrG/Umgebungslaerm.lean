@@ -138,7 +138,8 @@ def planTermin : Gruppe → Datum
   | .ballungsraum => ⟨2013, 6, 30⟩
 
 /-- Ist eine Handlung am `tag` bis zum Termin `ende` („bis spätestens“) erfolgt? Bis zum Termin ja, danach bis zum nächsten Werktag offen
-    (ob der Termin an einem freien Tag rückt, sagt das Gesetz nicht; **Lesart** mit Gegenlesart), später nein. -/
+    (ob der Termin an einem freien Tag rückt, sagt das Gesetz nicht; **Lesart** mit Gegenlesart), später nein. Angenommen ist der Rahmen
+    der Verschiebung des Zivilrechts (`Regel.zivilrecht`). -/
 def bisSpaetestens (k : Fristkalender) (ende tag : Datum) : Wertung :=
   if tag.jahr < 2000 then .ja -- liegt vor jedem Termin; Tageszahlen erst ab 2000
   else (Ende.aus ende.toTag (Regel.zivilrecht.ende k ende.toTag).spaet).rechtzeitig tag.toTag
@@ -160,26 +161,29 @@ inductive Unterlage where
   | aktionsplan
   deriving DecidableEq, Repr
 
-/-- Fällt die Überprüfung eines Aktionsplans, der am `ausgearbeitet` fertig war, in das Jahr 2023 und greift der Aufschub? -/
-def aufgeschoben (u : Unterlage) (ausgearbeitet : Datum) : Bool :=
-  u == .aktionsplan && (ausgearbeitet.plusJahre 5).jahr == 2023
+/-- Fällt die am `faellig` gebotene Überprüfung eines Aktionsplans in das Jahr 2023, sodass der Aufschub greift? -/
+def aufgeschoben (u : Unterlage) (faellig : Datum) : Bool :=
+  u == .aktionsplan && faellig.jahr == 2023
 
-/-- **§ 54 Abs 5, § 55 Abs 6**: Ist eine Überprüfung am `tag` noch rechtzeitig? Spätestens fünf Jahre nach der Ausarbeitung (ob das Ende
-    an einem freien Tag rückt, ist offen). Die für 2023 gebotene Überprüfung eines Aktionsplans hat 2024 stattzufinden: 2024 ja, 2023 offen,
-    später nein. Für Lärmkarten gibt es keinen Aufschub. `none` für eine Unterlage aus der Zeit vor 2013.
+/-- **§ 54 Abs 5, § 55 Abs 6**: Ist die `n`-te Überprüfung am `tag` noch rechtzeitig? Spätestens `5 · n` Jahre nach der Ausarbeitung
+    (**Lesart**: Die Fünfjahresschritte zählen ab der Ausarbeitung; eine Überarbeitung, die als neue Ausarbeitung gilt, gibt der Aufrufer
+    als `ausgearbeitet` an). Ob das Ende an einem freien Tag rückt, ist offen. Die für 2023 gebotene Überprüfung eines Aktionsplans hat 2024
+    stattzufinden: 2024 ja, 2023 offen, später nein. Für Lärmkarten gibt es keinen Aufschub. `none` für `n = 0` oder wenn die Überprüfung
+    schon vor 2013 fällig war.
     @key 20000752/p54/abs5
     @key 20000752/p55/abs6 -/
-def ueberpruefungRechtzeitig (k : Fristkalender) (u : Unterlage) (ausgearbeitet tag : Datum) : Option Wertung :=
-  if ausgearbeitet.lt ⟨2013, 1, 1⟩ then none
+def ueberpruefungRechtzeitig (k : Fristkalender) (u : Unterlage) (ausgearbeitet : Datum) (n : Nat) (tag : Datum) : Option Wertung :=
+  let faellig := ausgearbeitet.plusJahre (5 * n)
+  if n == 0 || faellig.lt ⟨2013, 1, 1⟩ then none
   else some (
-    if aufgeschoben u ausgearbeitet then
+    if aufgeschoben u faellig then
       if tag.jahr == 2024 then .ja else if tag.jahr == 2023 then .offen else if tag.jahr < 2023 then .ja else .nein
-    else bisSpaetestens k (ausgearbeitet.plusJahre 5) tag)
+    else bisSpaetestens k faellig tag)
 
 /-! ## Anhörung (§ 56) -/
 
 /-- **§ 56 Abs 1**: Dauerte die Veröffentlichung (oder früher die Auflage) von `beginn` bis `ende` lang genug? Ab 18. 2. 2021 mindestens vier
-    Wochen, davor mindestens ein Monat. Ein `ende` vor `beginn` ergibt `nein`. Bei genau 28 Kalendertagen (bzw. am Tag vor dem Monatstag)
+    Wochen, davor mindestens ein Monat (**Lesart**: Die Fassung richtet sich nach dem Beginn). Ein `ende` vor `beginn` ergibt `nein`. Bei genau 28 Kalendertagen (bzw. am Tag vor dem Monatstag)
     ist offen, ob der erste Tag zählt. `none` vor 2013.
     @key 20000752/p56/abs1/satz1
     @nicht-modelliert 20000752/p56/abs1/satz2: Hinweis auf die Stellungnahme (Form). -/
@@ -196,10 +200,11 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- **§ 56 Abs 2 und 3**: Ist eine Stellungnahme zu würdigen und beim Beschluss zu berücksichtigen? Jede Person, schriftlich, während der
-    Veröffentlichung. Zu mündlichen oder verspäteten Stellungnahmen sagt das Gesetz nichts (`none`).
+    Veröffentlichung. Zu mündlichen oder verspäteten Stellungnahmen sagt das Gesetz nichts (innerer Wert `none`). `none` für eine
+    Veröffentlichung vor 2013.
     @key 20000752/p56/abs2 -/
-def stellungnahme (form : Form) (beginn ende tag : Datum) : Option Bool :=
-  if form == .schriftlich && beginn.le tag && tag.le ende then some true else none
+def stellungnahme (form : Form) (beginn ende tag : Datum) : Option (Option Bool) :=
+  seit beginn (if form == .schriftlich && beginn.le tag && tag.le ende then some true else none)
 
 /-! ## Maßnahmen und Umweltprüfung (§§ 55 Abs 4, 57) -/
 
@@ -272,21 +277,27 @@ example : planRechtzeitig (argKalender .offen) .ueberDrei ⟨2013, 6, 30⟩ = .j
 example : planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 18⟩ = .ja ∧
     planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 19⟩ = .nein := by decide
 
-example : ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ ⟨2024, 5, 2⟩ = some .ja ∧
-    ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ ⟨2023, 5, 2⟩ = some .offen ∧
-    ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ ⟨2025, 1, 2⟩ = some .nein := by decide
-example : ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2018, 3, 1⟩ ⟨2023, 3, 1⟩ = some .ja ∧
-    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2018, 3, 1⟩ ⟨2024, 5, 2⟩ = some .nein ∧
-    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2012, 3, 1⟩ ⟨2017, 3, 1⟩ = none := by decide
+example : ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ 1 ⟨2024, 5, 2⟩ = some .ja ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ 1 ⟨2023, 5, 2⟩ = some .offen ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2018, 3, 1⟩ 1 ⟨2025, 1, 2⟩ = some .nein := by decide
+example : ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2018, 3, 1⟩ 1 ⟨2023, 3, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2018, 3, 1⟩ 1 ⟨2024, 5, 2⟩ = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2007, 3, 1⟩ 1 ⟨2012, 3, 1⟩ = none := by decide
+
+-- Plan von 2013: die zweite Überprüfung war 2023 geboten und darf 2024 erfolgen. Vor 2013 fällig: nicht modelliert.
+example : ueberpruefungRechtzeitig (argKalender .offen) .aktionsplan ⟨2013, 6, 1⟩ 2 ⟨2024, 3, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2007, 5, 1⟩ 1 ⟨2012, 1, 1⟩ = none ∧
+    ueberpruefungRechtzeitig (argKalender .offen) .laermkarte ⟨2018, 3, 1⟩ 0 ⟨2019, 1, 1⟩ = none := by decide
 
 example : anhoerung ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ = some .ja ∧ anhoerung ⟨2023, 9, 4⟩ ⟨2023, 10, 1⟩ = some .offen ∧
     anhoerung ⟨2023, 9, 4⟩ ⟨2023, 9, 30⟩ = some .nein := by decide +kernel
 example : anhoerung ⟨2019, 2, 1⟩ ⟨2019, 3, 1⟩ = some .ja ∧ anhoerung ⟨2019, 2, 1⟩ ⟨2019, 2, 27⟩ = some .nein ∧
     anhoerung ⟨2012, 2, 1⟩ ⟨2012, 4, 1⟩ = none := by decide +kernel
 
-example : stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 10, 2⟩ = some true ∧
-    stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 10, 3⟩ = none ∧
-    stellungnahme .muendlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 9, 10⟩ = none := by decide
+example : stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 10, 2⟩ = some (some true) ∧
+    stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 10, 3⟩ = some none ∧
+    stellungnahme .muendlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 9, 10⟩ = some none ∧
+    stellungnahme .schriftlich ⟨2010, 9, 4⟩ ⟨2010, 10, 4⟩ ⟨2010, 9, 10⟩ = none := by decide
 
 example : massnahmeNichtEntgegen tag2023 false false = some false ∧ massnahmeNichtEntgegen tag2023 false true = some true ∧
     massnahmeNichtEntgegen tag2023 true false = some true ∧ massnahmeNichtEntgegen ⟨2012, 1, 1⟩ true true = none := by decide
