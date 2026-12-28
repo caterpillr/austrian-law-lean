@@ -76,12 +76,12 @@ diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
 ## Nicht modelliert
 
-* §§ 1 bis 18, §§ 19 bis 22 (Totenbeschau, Obduktion, Bestattungsarten; Fristen in `SbgLBG/Fristen.lean`), § 23 Abs 2 bis 4,
-  §§ 24 bis 27 und § 28 Abs 1 und 3 (Bestattungsanlagen), § 29 Abs 1, 2 und 5, § 30 (Arten der Grabstellen).
+* §§ 1 bis 13 stehen in `SbgLBG/Totenbeschau.lean`, §§ 17, 18, 22 und 23 Abs 3 in `SbgLBG/Ueberfuehrung.lean`, §§ 24 bis
+  28 in `SbgLBG/Anlagen.lean`, Fristen in `SbgLBG/Fristen.lean`; § 29 Abs 1, 2 und 5 und § 30 (Arten der Grabstellen) sind
+  nicht modelliert.
 * § 33 Abs 2 Sätze 1 bis 4 (Aufforderung und Lagerung der Gegenstände im Übrigen).
-* § 23 Abs 4 (Ausnahmen für die staatliche Kriegsgräberfürsorge), § 34 (ältere Benutzungsrechte: unbestimmte gelten bis zur
-  Schließung oder Auflassung).
-* § 32 Abs 3 und § 33 Abs 3 (Schließung und Auflassung), §§ 34 bis 37, 41 bis 45a (Gebühren), §§ 47 bis 49.
+* § 23 Abs 4 (Ausnahmen für die staatliche Kriegsgräberfürsorge), § 32 Abs 3 und § 33 Abs 3 (Schließung und Auflassung).
+* §§ 34 bis 38 und 41 bis 45 stehen in `SbgLBG/Anlagen.lean`; §§ 45a, 47 bis 49 sind nicht modelliert.
 -/
 
 -- Modultabelle: §§ 23, 29, 31, 32, 33, 39, 40 Salzburger Leichen- und Bestattungsgesetz 1986 | `ruhefrist_verlaengern`, `nachfolge`, `vertreter_aeltester`
