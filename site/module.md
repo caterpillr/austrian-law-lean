@@ -2905,14 +2905,20 @@
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
 | [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
 | [`KOVG/Elternrente.lean`](AustrianLawLean/KOVG/Elternrente.lean) | §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen` |
+| [`KOVG/Fassungen.lean`](AustrianLawLean/KOVG/Fassungen.lean) | KOVG, Geltungsbeginn der heutigen Fassungen | `kovg_vor_der_fassung` |
 | [`KOVG/Frist.lean`](AustrianLawLean/KOVG/Frist.lean) | KOVG, Fristen über die Unterbrechung 2020 | `raender` |
+| [`KOVG/Heilfuersorge.lean`](AustrianLawLean/KOVG/Heilfuersorge.lean) | §§ 23, 24, 26, 27, 31, 60 KOVG, Heilfürsorge | `kovg_26_wochen`, `kovg_ersatz_nie_ueber_kosten` |
+| [`KOVG/Krankengeld.lean`](AustrianLawLean/KOVG/Krankengeld.lean) | § 28 KOVG, Krankengeld | `kovg_krankengeld_deckel`, `kovg_krankengeld_einkommensgrenze` |
 | [`KOVG/Krankenversicherung.lean`](AustrianLawLean/KOVG/Krankenversicherung.lean) | §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `kovg_gruppen`, `hauptversicherter_faelle`, `kovg_anzeige_faelle` |
 | [`KOVG/Leistungsbeginn.lean`](AustrianLawLean/KOVG/Leistungsbeginn.lean) | §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `kovg_rueckersatz_grenzen`, `kovg_auszahlung_beispiele`, `kovg_zahlung_bis_monatsende` |
 | [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
+| [`KOVG/Orthopaedie.lean`](AustrianLawLean/KOVG/Orthopaedie.lean) | §§ 32, 49 KOVG, orthopädische Versorgung und Reisekosten | `kovg_fahrtklasse_monoton`, `kovg_reisekosten_grenzen` |
 | [`KOVG/Pflegezulage.lean`](AustrianLawLean/KOVG/Pflegezulage.lean) | §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025` |
+| [`KOVG/Rehabilitation.lean`](AustrianLawLean/KOVG/Rehabilitation.lean) | §§ 8, 21, 22, 22a, 22b KOVG, Ausbildung, Versicherung und Zuschüsse | `kovg_jugend_mindestens`, `kovg_zuschuss_ohne_voraussetzung` |
 | [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat` |
 | [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `voraussetzungenAbs2_iff` |
+| [`KOVG/Ruhen.lean`](AustrianLawLean/KOVG/Ruhen.lean) | § 29 KOVG, Ruhen während der Heilbehandlung | `kovg_einstellung_vierter_monat`, `kovg_weiterzahlung_drei_monate` |
 | [`KOVG/Schwerstbeschaedigt.lean`](AustrianLawLean/KOVG/Schwerstbeschaedigt.lean) | § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `eine_kleine_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger` |
 | [`KOVG/Sterbefall.lean`](AustrianLawLean/KOVG/Sterbefall.lean) | §§ 46b bis 48a, 113k KOVG, VwGH 91/09/0194 | `sterbegeld_entfaellt`, `ohne_vierteljahr_offen`, `kovg_reihenfolge_beispiele` |
 | [`KOVG/Verfahren.lean`](AustrianLawLean/KOVG/Verfahren.lean) | §§ 86, 87, 92, 93 KOVG, Bescheide, Anmeldung, Vertretung und Rechtsmittel | `nachzahlung_drei_jahre`, `sechs_wochen_rechtsmittel` |
