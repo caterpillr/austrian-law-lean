@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 28. Dezember 2026, CC BY 4.0:
-§ 1 (`LSB40010901`), § 2 (`LSB40020414`), § 3 (`LSB40006754`), § 4 (`LSB40005713`), § 5 (`LSB40026408`), § 7 (`LSB40010903`),
+§ 1 (`LSB40010901`), § 2 (`LSB40020414`), § 3 (`LSB40006754`), § 4 (`LSB40005713`), § 5 (`LSB40026408`), § 6 (`LSB12005867`), § 7 (`LSB40010903`),
 § 8 (`LSB40010904`), § 9 (`LSB40009070`), § 10 (`LSB12005871`), § 11 (`LSB40027106`), § 13 (`LSB12005874`).
 Frühere Fassungen, gelesen: § 5 am 30. November 2022 (`LSB12005866`), § 11 am 31. Mai 2018 (`LSB40010905`) und am 31. März 2023
 (`LSB40021523`), § 2 am 31. Dezember 2017 (`LSB40017229`).
@@ -20,6 +20,7 @@ Frühere Fassungen, gelesen: § 5 am 30. November 2022 (`LSB12005866`), § 11 am
 * **§ 5 Abs 1:** „Bis zur Vornahme der Totenbeschau ist der Verstorbene am Sterbe- oder Fundort zu belassen.“ und „Der Transport vor der
   Totenbeschau darf nur zur nächstgelegenen verfügbaren und entsprechend ausgestatteten Leichenhalle (Leichenkammer) gemäß § 17
   vorgenommen werden.“
+* **§ 6 Abs 2:** „Hievon kann nur dann abgesehen werden, wenn keinerlei Zweifel am Eintritt des Todes und an der Todesursache bestehen.“
 * **§ 9 Abs 2:** „In den Fällen, in denen eine Leiche aus strafverfahrensrechtlichen oder sanitätspolizeilichen Gründen behördlich
   sichergestellt wurde, darf der Totenbeschaubefund erst ausgestellt werden, wenn die in Betracht kommende Behörde die Leiche zur
   Bestattung freigegeben hat.“
@@ -32,7 +33,7 @@ Frühere Fassungen, gelesen: § 5 am 30. November 2022 (`LSB12005866`), § 11 am
 ## Geltungsbeginn
 
 Jede Funktion führt den Beginn der geprüften Fassung und gibt davor `none`: § 2 und § 5 ab 2018 bzw. 1. Dezember 2022, § 3 ab
-1. Juli 2005, § 4 ab 1. Jänner 2004, §§ 7 und 8 ab 1. September 2009, § 9 ab 29. Dezember 2007, §§ 10 und 13 ab 1. Oktober 1986.
+1. Juli 2005, § 4 ab 1. Jänner 2004, § 6 ab 1. Oktober 1986, §§ 7 und 8 ab 1. September 2009, § 9 ab 29. Dezember 2007, §§ 10 und 13 ab 1. Oktober 1986.
 Vor dem 1. Dezember 2022 war ein Transport nur mit Zustimmung des Totenbeschauers erlaubt. § 11 lit a Z 2 kennt zwei Faktoren:
 das 3,5-fache ab 1. Juni 2018 (§ 49 Abs 6), das 2-fache ab 1. April 2023 (§ 49 Abs 9).
 
@@ -42,8 +43,10 @@ Keine: Die Abfragen der RIS-Rechtssätze zum Gesetz (VwGH, LVwG, VfGH, Justiz, 2
 
 ## Lesarten
 
-* „innerhalb eines Monats vor Eintritt des Todes“ (§ 4 Abs 1): ab dem Tag einen Kalendermonat vor dem Todestag einschließlich; der
-  Text nennt keine Zählweise.
+* „innerhalb eines Monats vor Eintritt des Todes“ (§ 4 Abs 1): ab dem Tag mit derselben Zahl im Monat vor dem Todestag einschließlich,
+  fehlt diese Zahl, ab dem Monatsletzten; der Text nennt keine Zählweise. An diesem
+  Tag ist nichts zu tun (bloßer Zeitraum), er rückt daher im Modell an keinen Werktag.
+* § 5: Ein Transport verändert die Lage. In den Fällen des Abs 2 setzt er daher einen wichtigen Grund voraus (Anwendung).
 * Das Jahr, in dem die Aufbewahrungsfrist des § 10 Abs 3 beginnt, nennt der Text nur mit „jährlich abzuschließen“: gezählt wird ab
   dem Ablauf des Kalenderjahres.
 * § 13 Abs 1: Ist der Wille nicht ausdrücklich erklärt, aber eindeutig erkennbar, ist offen, ob das eine „Willenserklärung“ ist;
@@ -52,9 +55,12 @@ Keine: Die Abfragen der RIS-Rechtssätze zum Gesetz (VwGH, LVwG, VfGH, Justiz, 2
 
 ## Nicht modelliert
 
-* Verfahren und Vordrucke: Auskünfte und Behandlungsschein über § 4 Abs 1 hinaus, § 6 Abs 2 und 3, Formulare (§ 9 Abs 1), § 12.
+* Verfahren und Vordrucke: Auskünfte und Behandlungsschein über § 4 Abs 1 hinaus, § 6 Abs 3, Formulare (§ 9 Abs 1), § 12.
+* § 13 Abs 1 Sätze 2 bis 4: Verständigung des Amtsarztes, sein Anwesenheitsrecht und die zeitliche Vorsorge (Ordnungspflichten ohne
+  im Text genannte Rechtsfolge).
 * § 8 Abs 3, 4 und 6 (Niederschrift, Reinigung, Teilöffnung), § 13 Abs 2 und 3 über die Verweisung hinaus.
-* Die Höhe der Gebührensätze nach dem Gemeindesanitätsgesetz und für gerichtliche Obduktionen (Eingaben).
+* Die Höhe des Gebührensatzes nach dem Gemeindesanitätsgesetz ist eine Eingabe; die Vergütung für gerichtliche Obduktionen
+  (§ 11 lit b) ist nicht modelliert.
 -/
 
 -- Modultabelle: §§ 1 bis 13 Salzburger Leichen- und Bestattungsgesetz 1986, Totenbeschau und Obduktion | `anzeige_reihenfolge`, `verguetung_bestellter_arzt`
@@ -124,16 +130,24 @@ inductive Anzeiger where
 def wohnungsReihe : List Anzeiger :=
   [.angehoerigeImHaushalt, .wohnungsgenossenOderPfleger, .wohnungsinhaber, .hausbesitzerOderVerwalter]
 
-/-- § 3 Abs 1: Wen trifft die Anzeigepflicht? Außerhalb öffentlicher Krankenanstalten; `vorhanden` nennt die vorhandenen Personen.
-    `none` im Ergebnis innen heißt: keine der Gruppen ist vorhanden, darüber sagt der Text nichts. -/
+/-- Ergebnis des § 3 Abs 1. -/
+inductive Anzeigepflicht where
+  | trifft (a : Anzeiger)
+  /-- Keine der Personen der lit a ist vorhanden; darüber sagt der Text nichts. -/
+  | niemandGenannt
+  /-- Tod in einer öffentlichen Krankenanstalt: § 3 Abs 1 erfasst ihn nicht. -/
+  | nichtNachAbs1
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 1: Wen trifft die Anzeigepflicht? `vorhanden` nennt die vorhandenen Personen. -/
 def anzeigepflichtig (stichtag : Datum) (oeffentlicheKrankenanstalt : Bool) (ort : Sterbeort) (vorhanden : Anzeiger → Bool) :
-    Option (Option Anzeiger) :=
+    Option Anzeigepflicht :=
   ab inKraft3 stichtag <|
-    if oeffentlicheKrankenanstalt then none else
+    if oeffentlicheKrankenanstalt then .nichtNachAbs1 else
     match ort with
-    | .wohnung => wohnungsReihe.find? vorhanden
-    | .anstalt => some .anstaltsleiter
-    | .sonst => some .finder
+    | .wohnung => (wohnungsReihe.find? vorhanden).elim .niemandGenannt .trifft
+    | .anstalt => .trifft .anstaltsleiter
+    | .sonst => .trifft .finder
 
 /-- § 3 Abs 3: Bei Totgeburten und Fehlgeburten sind beigezogener Arzt und beigezogene Hebamme anzeigepflichtig, unabhängig davon, ob
     ein anderer schon angezeigt hat. -/
@@ -145,9 +159,15 @@ theorem totgeburt_unabhaengig (d : Datum) (b : Bool) : totgeburtAnzeige d b true
 
 /-! ## § 4: Behandelnder Arzt -/
 
+/-- Der Tag einen Monat vor `d`; fehlt die Tageszahl in diesem Monat, der Monatsletzte (Lesart im Kopf). -/
+def monatVorher (d : Datum) : Datum :=
+  let jahr := if d.monat = 1 then d.jahr - 1 else d.jahr
+  let monat := if d.monat = 1 then 12 else d.monat - 1
+  ⟨jahr, monat, min d.tag (Datum.tageImMonat jahr monat)⟩
+
 /-- § 4 Abs 1: War der Arzt „innerhalb eines Monats vor Eintritt des Todes“ behandelnd (Lesart der Zählweise im Kopf)? -/
 def behandelnderArzt (stichtag behandlung tod : Datum) : Option Bool :=
-  ab inKraft4 stichtag (Datum.le tod (behandlung.plusMonate 1) && Datum.le behandlung tod)
+  ab inKraft4 stichtag (Datum.le (monatVorher tod) behandlung && Datum.le behandlung tod)
 
 /-! ## § 5: Transport vor der Totenbeschau -/
 
@@ -161,17 +181,33 @@ structure Bestaetigung where
 def Bestaetigung.vollstaendig (b : Bestaetigung) : Bool :=
   b.schriftlich && b.todFestgestellt && b.keineZweifelNatuerlich && b.keineMeldepflichtigeKrankheit
 
-/-- § 5 Abs 1: Darf der Verstorbene vor der Totenbeschau befördert werden? Nur mit vollständiger Bestätigung und nur zur
-    nächstgelegenen verfügbaren und ausgestatteten Leichenhalle. -/
-def transportVorBeschau (stichtag : Datum) (b : Bestaetigung) (zielNaechsteHalle : Bool) : Option Bool :=
-  ab inKraft5 stichtag (b.vollstaendig && zielNaechsteHalle)
+/-- § 5: Darf der Verstorbene vor der Totenbeschau befördert werden? Nur mit vollständiger Bestätigung und nur zur nächstgelegenen
+    verfügbaren und ausgestatteten Leichenhalle (Abs 1); bei plötzlichem, gewaltsamem oder verdächtigem Tod außerdem nur bei einem
+    wichtigen Grund (Abs 2). -/
+def transportVorBeschau (stichtag : Datum) (b : Bestaetigung) (zielNaechsteHalle ploetzlichGewaltsamVerdaechtig : Bool)
+    (wichtigerGrund : Wertung) : Option Wertung :=
+  ab inKraft5 stichtag
+    (und (ofBool (b.vollstaendig && zielNaechsteHalle)) (if ploetzlichGewaltsamVerdaechtig then wichtigerGrund else .ja))
 
 /-- § 5 Abs 2: Bei plötzlichem, gewaltsamem oder verdächtigem Tod ist die Lage zu belassen, außer bei Wiederbelebung oder sonstigen
     wichtigen Gründen. `none` innen: kein Fall des Abs 2. -/
-def lageBelassen (stichtag : Datum) (verdaechtig wiederbelebung : Bool) (andererWichtigerGrund : Wertung) : Option (Option Wertung) :=
+def lageBelassen (stichtag : Datum) (ploetzlichGewaltsamVerdaechtig wiederbelebung : Bool) (andererWichtigerGrund : Wertung) :
+    Option (Option Wertung) :=
   ab inKraft5 stichtag <|
-    if !verdaechtig then none else
+    if !ploetzlichGewaltsamVerdaechtig then none else
     some (nicht (oder (ofBool wiederbelebung) andererWichtigerGrund))
+
+/-! ## § 6 Abs 2: Beschau am entkleideten Verstorbenen -/
+
+/-- § 6 Abs 2: Darf davon abgesehen werden? „nur dann … wenn“: Bei Zweifeln nein; ohne Zweifel sagt „kann“ nicht, dass abzusehen
+    ist (`offen`). -/
+def entkleidenEntbehrlich (stichtag : Datum) (zweifelTod zweifelUrsache : Wertung) : Option Wertung :=
+  ab inKraft1986 stichtag (und (und (nicht zweifelTod) (nicht zweifelUrsache)) .offen)
+
+theorem entkleiden_faelle :
+    entkleidenEntbehrlich ⟨2026, 1, 1⟩ .ja .nein = some .nein ∧ entkleidenEntbehrlich ⟨2026, 1, 1⟩ .nein .ja = some .nein ∧
+    entkleidenEntbehrlich ⟨2026, 1, 1⟩ .nein .nein = some .offen ∧ entkleidenEntbehrlich ⟨1986, 9, 30⟩ .nein .nein = none := by
+  decide
 
 /-! ## §§ 7 und 8: Anzeige an die Bezirksverwaltungsbehörde und Obduktion -/
 
@@ -220,9 +256,10 @@ inductive Empfaenger where
   | anzeigenderTotenbeschauer
   deriving DecidableEq, Repr
 
-def befundEmpfaenger (stichtag : Datum) (obduktion : Bool) : Option (List Empfaenger) :=
+/-- § 9 Abs 1: Wer bekommt eine Ausfertigung? `anzeigeErstattet`: ein Totenbeschauer hat die Anzeige nach § 7 Abs 1 erstattet. -/
+def befundEmpfaenger (stichtag : Datum) (obduktion anzeigeErstattet : Bool) : Option (List Empfaenger) :=
   ab inKraft9 stichtag <|
-    if obduktion then [.bestattungssorge, .amtsarzt, .anzeigenderTotenbeschauer] else [.bestattungssorge, .amtsarzt]
+    if obduktion && anzeigeErstattet then [.bestattungssorge, .amtsarzt, .anzeigenderTotenbeschauer] else [.bestattungssorge, .amtsarzt]
 
 /-! ## § 10: Aufbewahrung -/
 
@@ -281,21 +318,21 @@ def privatObduktion (stichtag : Datum) (arztBerechtigt : Bool) (wille : Wille) (
     trifft sie diese, gleich wer sonst da ist. -/
 theorem anzeige_reihenfolge (d : Datum) (v : Anzeiger → Bool) (hd : Datum.le inKraft3 d = true)
     (h : v .angehoerigeImHaushalt = true) :
-    anzeigepflichtig d false .wohnung v = some (some .angehoerigeImHaushalt) := by
+    anzeigepflichtig d false .wohnung v = some (.trifft .angehoerigeImHaushalt) := by
   simp [anzeigepflichtig, ab, hd, wohnungsReihe, h]
 
 /-- Anwendung: ein Fall im Jahr 2026. -/
-example : anzeigepflichtig ⟨2026, 5, 1⟩ false .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) :=
+example : anzeigepflichtig ⟨2026, 5, 1⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) :=
   anzeige_reihenfolge _ _ (by decide) rfl
 
 theorem anzeige_faelle :
     anzeigepflichtig ⟨2005, 7, 1⟩ false .wohnung (fun a => a == .wohnungsinhaber || a == .hausbesitzerOderVerwalter)
-      = some (some .wohnungsinhaber) ∧
+      = some (.trifft .wohnungsinhaber) ∧
     anzeigepflichtig ⟨2005, 6, 30⟩ false .wohnung (fun _ => true) = none ∧
-    anzeigepflichtig ⟨2026, 1, 1⟩ false .anstalt (fun _ => false) = some (some .anstaltsleiter) ∧
-    anzeigepflichtig ⟨2026, 1, 1⟩ false .sonst (fun _ => false) = some (some .finder) ∧
-    anzeigepflichtig ⟨2026, 1, 1⟩ false .wohnung (fun _ => false) = some none ∧
-    anzeigepflichtig ⟨2026, 1, 1⟩ true .wohnung (fun _ => true) = some none ∧
+    anzeigepflichtig ⟨2026, 1, 1⟩ false .anstalt (fun _ => false) = some (.trifft .anstaltsleiter) ∧
+    anzeigepflichtig ⟨2026, 1, 1⟩ false .sonst (fun _ => false) = some (.trifft .finder) ∧
+    anzeigepflichtig ⟨2026, 1, 1⟩ false .wohnung (fun _ => false) = some .niemandGenannt ∧
+    anzeigepflichtig ⟨2026, 1, 1⟩ true .wohnung (fun _ => true) = some .nichtNachAbs1 ∧
     totgeburtAnzeige ⟨2026, 1, 1⟩ true true = some true ∧ totgeburtAnzeige ⟨2026, 1, 1⟩ false false = some false := by decide
 
 theorem beschauer_faelle :
@@ -312,17 +349,24 @@ theorem behandelnder_grenze :
     behandelnderArzt ⟨2026, 3, 15⟩ ⟨2026, 2, 15⟩ ⟨2026, 3, 15⟩ = some true ∧
     behandelnderArzt ⟨2026, 3, 15⟩ ⟨2026, 2, 14⟩ ⟨2026, 3, 15⟩ = some false ∧
     behandelnderArzt ⟨2026, 3, 15⟩ ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ = some false ∧
+    behandelnderArzt ⟨2026, 3, 31⟩ ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ = some true ∧
+    behandelnderArzt ⟨2026, 3, 31⟩ ⟨2026, 2, 27⟩ ⟨2026, 3, 31⟩ = some false ∧
+    behandelnderArzt ⟨2026, 5, 31⟩ ⟨2026, 4, 30⟩ ⟨2026, 5, 31⟩ = some true ∧
+    behandelnderArzt ⟨2026, 1, 15⟩ ⟨2025, 12, 15⟩ ⟨2026, 1, 15⟩ = some true ∧
     behandelnderArzt ⟨2003, 12, 31⟩ ⟨2003, 12, 30⟩ ⟨2003, 12, 31⟩ = none := by decide
 
 /-- **§ 5 Abs 1:** Fehlt eines der vier Merkmale der Bestätigung oder das richtige Ziel, ist der Transport unzulässig. -/
 theorem transport_faelle :
-    transportVorBeschau ⟨2022, 12, 1⟩ ⟨true, true, true, true⟩ true = some true ∧
-    transportVorBeschau ⟨2022, 11, 30⟩ ⟨true, true, true, true⟩ true = none ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨false, true, true, true⟩ true = some false ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, false, true, true⟩ true = some false ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, false, true⟩ true = some false ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ true = some false ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ false = some false ∧
+    transportVorBeschau ⟨2022, 12, 1⟩ ⟨true, true, true, true⟩ true false .nein = some .ja ∧
+    transportVorBeschau ⟨2022, 11, 30⟩ ⟨true, true, true, true⟩ true false .nein = none ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨false, true, true, true⟩ true false .ja = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, false, true, true⟩ true false .ja = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, false, true⟩ true false .ja = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ true false .ja = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ false false .ja = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .nein = some .nein ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .ja = some .ja ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .offen = some .offen ∧
     lageBelassen ⟨2026, 1, 1⟩ true false .nein = some (some .ja) ∧
     lageBelassen ⟨2026, 1, 1⟩ true true .nein = some (some .nein) ∧
     lageBelassen ⟨2026, 1, 1⟩ true false .ja = some (some .nein) ∧
@@ -339,8 +383,9 @@ theorem obduktion_faelle :
     raumBeistellen ⟨2026, 1, 1⟩ false = some false ∧
     befundAusstellen ⟨2026, 1, 1⟩ true false = some false ∧ befundAusstellen ⟨2026, 1, 1⟩ true true = some true ∧
     befundAusstellen ⟨2026, 1, 1⟩ false false = some true ∧
-    befundEmpfaenger ⟨2026, 1, 1⟩ false = some [.bestattungssorge, .amtsarzt] ∧
-    befundEmpfaenger ⟨2026, 1, 1⟩ true = some [.bestattungssorge, .amtsarzt, .anzeigenderTotenbeschauer] ∧
+    befundEmpfaenger ⟨2026, 1, 1⟩ false true = some [.bestattungssorge, .amtsarzt] ∧
+    befundEmpfaenger ⟨2026, 1, 1⟩ true false = some [.bestattungssorge, .amtsarzt] ∧
+    befundEmpfaenger ⟨2026, 1, 1⟩ true true = some [.bestattungssorge, .amtsarzt, .anzeigenderTotenbeschauer] ∧
     aufbewahrenBis ⟨2026, 1, 1⟩ 2026 = some ⟨2036, 12, 31⟩ := by decide
 
 /-- **§ 11:** Für den von der Gemeinde bestellten Arzt gilt ab 1. April 2023 das Doppelte, davor das 3,5-fache des Tarifs, für
