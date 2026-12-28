@@ -33,14 +33,20 @@ berührt, sagt er nicht (**Lesart**: § 23 Abs 2 gilt für die Bestellung ab 6. 
 
 ## Rechtsprechung
 
-Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §15"`: Justiz 0 Treffer; `"§23"`: Vwgh 5 Treffer), 28. Dezember 2026.
+Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §15"`: Justiz 0, Vwgh 10 Treffer; `"§23"`: Vwgh 5 Treffer),
+28. Dezember 2026.
+* VwGH 0179/78 vom 29. Mai 1978 (`ECLI:AT:VWGH:1978:1978000179.X01`), zum Jagdgesetz 1954: »Der Tatbestand des Ausscheiders
+  bzw der Auswechslung im Sinne des § 15 Abs 8 d. Stmk. Jagdgesetzes 1954 bezieht sich auf die Mitgliedschaft zur
+  Jagdgesellschaft.«
+* VwGH 0179/78 (`ECLI:AT:VWGH:1978:1978000179.X02`), zum Jagdgesetz 1954: Ob die Tatbestände erfüllt sind, richtet sich nach
+  den zivilrechtlichen Beziehungen im Gesellschaftsverhältnis. Das Modell nimmt Ausscheiden und Auswechslung als Tatsache.
 * VwGH Ra 2021/03/0305 vom 6. Dezember 2021 (`ECLI:AT:VWGH:2021:RA2021030305.L01`): Ein Recht auf Bestellung eines
   Jagdverwalters kommt gegebenenfalls dem Jagdberechtigten zu, dessen Jagdausübungsrecht an die Bestellung gebunden ist.
   Die Fälle (etwa Gemeinden und Agrargemeinschaften mit nicht verpachteter Eigenjagd) sind hier nicht gerechnet.
 
 ## Befunde
 
-* **Schweigen heißt Erlöschen:** Wird bei der Auswechslung von Jagdgesellschaftern die Zustimmung oder die Genehmigung versagt,
+* **Versagung beendet die Pacht, bis dahin haftet das alte Mitglied:** Wird bei der Auswechslung von Jagdgesellschaftern die Zustimmung oder die Genehmigung versagt,
   erlischt nach Abs 8 Satz 2 das Pachtverhältnis; solange eine Entscheidung fehlt, ist der Ausgang offen und die alte solidarische
   Haftung bleibt (`haftung_bis_zur_genehmigung`).
 
@@ -158,15 +164,22 @@ def auswechslung (am : Datum) (vergroessert : Bool) (gemeinderat behoerde : Ents
       | .erteilt, .erteilt => .wirksam
       | _, _ => .schwebend
 
-/-- @key 20000850/p15/abs8/satz3 Haftet ein ausgeschiedenes Mitglied, das im Gesellschaftsvertrag angeführt ist, noch solidarisch?
-    Bis zur Erteilung der Genehmigung „jedenfalls“. Nach der Genehmigung sagt der Satz nichts (`offen`). `none` vor dem 6. Februar
-    2015. -/
-def ausgeschiedenHaftet (am : Datum) (genehmigt : Bool) : Option Wertung :=
-  if Datum.lt am beginn15 then none else some (if genehmigt then .offen else .ja)
+/-- @key 20000850/p15/abs8/satz3 Haftet ein ausgeschiedenes Mitglied, das im Gesellschaftsvertrag angeführt ist, noch
+    solidarisch? Bei der Gemeindejagd bis zur Erteilung der Genehmigung „jedenfalls“; nach der Genehmigung sagt der Satz nichts
+    (`offen`). Für die Eigenjagd `offen` (**Lesart** wie bei `auswechslung`). `none` vor dem 6. Februar 2015. -/
+def ausgeschiedenHaftet (am : Datum) (j : Jagdart) (genehmigt : Bool) : Option Wertung :=
+  if Datum.lt am beginn15 then none
+  else some <| match j with
+    | .gemeindejagd => if genehmigt then .offen else .ja
+    | .eigenjagd => .offen
 
-/-- Wer eine Anzeige über ein Ausscheiden erhalten muss (Abs 8 Satz 1). -/
-def ausscheidenAngezeigt (am : Datum) (gemeinde behoerde : Bool) : Option Bool :=
-  if Datum.lt am beginn15 then none else some (gemeinde && behoerde)
+/-- @key 20000850/p15/abs8/satz1 Ist das Ausscheiden angezeigt? Bei einer Gemeindejagd der Gemeinde **und** der
+    Bezirksverwaltungsbehörde; für die Eigenjagd verlangt der Satz nichts (`offen`). `none` vor dem 6. Februar 2015. -/
+def ausscheidenAngezeigt (am : Datum) (j : Jagdart) (gemeinde behoerde : Bool) : Option Wertung :=
+  if Datum.lt am beginn15 then none
+  else some <| match j with
+    | .gemeindejagd => Wertung.ofBool (gemeinde && behoerde)
+    | .eigenjagd => .offen
 
 /-! ## Bestellung von Amts wegen und Aufwandersatz (§ 23 Abs 2) -/
 
@@ -189,7 +202,7 @@ def aufwandersatzPflicht (aufforderung : Datum) (namhaft : Option Datum) (amtswe
 
 /-- Solange die Genehmigung nicht erteilt ist, haftet das ausgeschiedene Mitglied weiter. -/
 theorem haftung_bis_zur_genehmigung (am : Datum) (h : Datum.lt am beginn15 = false) :
-    ausgeschiedenHaftet am false = some .ja ∧ ausgeschiedenHaftet am true = some .offen := by
+    ausgeschiedenHaftet am .gemeindejagd false = some .ja ∧ ausgeschiedenHaftet am .gemeindejagd true = some .offen := by
   simp [ausgeschiedenHaftet, h]
 
 /-- Wirksam ist der Wechsel nur, wenn beide Entscheidungen erteilt sind und der Mitgliederstand nicht wächst. -/
@@ -215,8 +228,12 @@ example : zulassbar ⟨2026, 1, 1⟩ .gemeinde .eigenjagd true = some true ∧
     verwalterGeeignet true 5 = true ∧ verwalterGeeignet true 4 = false ∧ verwalterGeeignet false 9 = false ∧
     solidarhaftung ⟨2026, 1, 1⟩ .gemeindejagd = some .ja ∧ solidarhaftung ⟨2026, 1, 1⟩ .eigenjagd = some .offen ∧
     solidarhaftung ⟨2015, 2, 5⟩ .gemeindejagd = none ∧
-    ausscheidenAngezeigt ⟨2026, 1, 1⟩ true true = some true ∧ ausscheidenAngezeigt ⟨2026, 1, 1⟩ true false = some false ∧
-    ausscheidenAngezeigt ⟨2026, 1, 1⟩ false true = some false := by decide
+    ausscheidenAngezeigt ⟨2026, 1, 1⟩ .gemeindejagd true true = some .ja ∧
+    ausscheidenAngezeigt ⟨2026, 1, 1⟩ .gemeindejagd true false = some .nein ∧
+    ausscheidenAngezeigt ⟨2026, 1, 1⟩ .gemeindejagd false true = some .nein ∧
+    ausscheidenAngezeigt ⟨2026, 1, 1⟩ .eigenjagd false false = some .offen ∧
+    ausgeschiedenHaftet ⟨2026, 1, 1⟩ .eigenjagd false = some .offen ∧
+    ausscheidenAngezeigt ⟨2015, 2, 5⟩ .gemeindejagd true true = none := by decide
 
 example : verwalterwechsel ⟨2026, 1, 1⟩ false = some .erlischt :=
   (neuer_verwalter_nur_mit_voraussetzungen _ (by decide) _).2 rfl
@@ -234,7 +251,7 @@ example :
 example : (false, Entscheidung.erteilt, Entscheidung.erteilt).1 = false :=
   (wirksam_nur_mit_beiden ⟨2026, 1, 1⟩ false .erteilt .erteilt (by decide)).1
 
-example : ausgeschiedenHaftet ⟨2026, 1, 1⟩ false = some .ja := (haftung_bis_zur_genehmigung _ (by decide)).1
+example : ausgeschiedenHaftet ⟨2026, 1, 1⟩ .gemeindejagd false = some .ja := (haftung_bis_zur_genehmigung _ (by decide)).1
 
 /-- Aufforderung Montag, 1. Juni 2026: Ein Monat endet am Mittwoch, 1. Juli. Aufforderung 1. August 2026: Ende Dienstag,
     1. September. Aufforderung 15. Juli 2026: rechnerisch Samstag, 15. August (Feiertag), verschoben auf Montag, 17. August. -/

@@ -27,24 +27,26 @@ theorem frage_zaun_nach_kultursicherung :
 
 /-- **Frage:** Darf ich in der Steiermark am 1. August in meinem Ribiselgarten mit blinden Schreckschüssen Wild vertreiben?
     **Antwort:** Nein: In Beerenobstanlagen ist das vom 15. März bis 31. Juli erlaubt (§ 62 Abs 2 Stmk. Jagdgesetz), in
-    Weingärten vom 1. September bis 15. November. Klappern und Wildscheuchen bleiben erlaubt. -/
+    Weingärten vom 1. September bis 15. November; außerhalb dieser Zeit gibt § 62 die Befugnis nicht. Angenommen ist, dass
+    kein artenschutzrechtlich geschütztes Wild betroffen ist. Klappern und Wildscheuchen bleiben erlaubt. -/
 theorem frage_schreckschuss_ribisel :
-    StmkJagdG.Vorkehrungen.schreckschuss ⟨2026, 8, 1⟩ .beerenobst = some false ∧
-    StmkJagdG.Vorkehrungen.schreckschuss ⟨2026, 7, 31⟩ .beerenobst = some true := by
+    StmkJagdG.Vorkehrungen.schreckschuss ⟨2026, 8, 1⟩ .beerenobst true false false = some false ∧
+    StmkJagdG.Vorkehrungen.schreckschuss ⟨2026, 7, 31⟩ .beerenobst true false false = some true := by
   decide
 
 /-- **Frage:** Der Schiedsrichter hat in der Steiermark keinen Wildschaden festgestellt. Muss die Jagd seine Kosten bezahlen?
     **Antwort:** Nein: Dann trägt sie, wer den Antrag gestellt hat (§ 71 Abs 4 Stmk. Jagdgesetz), außer man einigt sich anders. -/
 theorem frage_schiedsrichterkosten :
-    StmkJagdG.Schadensverfahren.kosten false = .antragsteller := rfl
+    StmkJagdG.Schadensverfahren.kosten ⟨2026, 6, 1⟩ false = some .antragsteller := by
+  decide
 
 /-- **Frage:** Aus einem Wildgatter in der Steiermark ist am 1. August 2026 ein Damhirsch ausgebrochen, der Halter hat es am
     selben Tag gemeldet. Muss die Jagd ihn schon am 1. September erlegen?
-    **Antwort:** Nein: Erst nach Ablauf der 42 Tage (§ 66 Stmk. Jagdgesetz), hier ab dem 13. September. Stein- und Gamswild und
-    führende Stücke sind ausgenommen. -/
+    **Antwort:** Nein: Erst nach Ablauf der 42 Tage (§ 66 Stmk. Jagdgesetz), hier ab dem 13. September. Angenommen ist, dass der
+    Ausbruch nachweislich ist; Stein- und Gamswild ist ausgenommen, innehabende und führende Stücke sind zu schonen. -/
 theorem frage_damhirsch :
-    StmkJagdG.Schadensverfahren.abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ true false false = some .nein ∧
-    StmkJagdG.Schadensverfahren.abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ true false false = some .ja := by
+    StmkJagdG.Schadensverfahren.abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 1⟩ true false false = some .nein ∧
+    StmkJagdG.Schadensverfahren.abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ true false false = some .ja := by
   decide +kernel
 
 /-- **Frage:** Unsere Jagdgesellschaft hat eine Gemeindejagd in der Steiermark gepachtet. Ich bin ausgeschieden, die Genehmigung
@@ -52,7 +54,7 @@ theorem frage_damhirsch :
     **Antwort:** Ja: Bis zur Genehmigung bleibt die solidarische Haftung aller im Gesellschaftsvertrag angeführten Mitglieder
     aufrecht (§ 15 Abs 8 Stmk. Jagdgesetz). Wird die Zustimmung oder Genehmigung versagt, erlischt das Pachtverhältnis. -/
 theorem frage_ausgeschieden_haftung :
-    StmkJagdG.Pachtbindung.ausgeschiedenHaftet ⟨2026, 1, 1⟩ false = some .ja ∧
+    StmkJagdG.Pachtbindung.ausgeschiedenHaftet ⟨2026, 1, 1⟩ .gemeindejagd false = some .ja ∧
     StmkJagdG.Pachtbindung.auswechslung ⟨2026, 1, 1⟩ false .erteilt .versagt = some .pachtErlischt := by
   decide
 

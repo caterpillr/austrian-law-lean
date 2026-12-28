@@ -39,19 +39,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 66 (ausgebrochenes Schalenwild) gilt in der modellierten Fassung erst ab 7. Juli 2026 (LGBl Nr 61/2026, § 84 Abs 26), § 71 ab
 14. Mai 2025, § 73 ab 6. Februar 2024, § 68 ab 6. Februar 2015. §§ 82g bis 82j enthalten keine Übergangsregel zu diesen
-Bestimmungen. Vor dem jeweiligen Beginn: `none`.
+Bestimmungen. Vor dem jeweiligen Beginn: `none`; auch für Ausbrüche vor dem 7. Juli 2026 gibt `abschussPflicht` `none`.
 
 ## Rechtsprechung
 
-Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §66"` und `"§71"`: je 0 Treffer; `"§70"`: 1 Treffer, Justiz),
-28. Dezember 2026.
+Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §66"`: Justiz 0, Vwgh 1 Treffer (82/03/0252, zum Gesetz 1954, nicht
+verwendet); `"§71"`: Justiz 0, Vwgh 0 Treffer; `"§70"`: Justiz 1 Treffer), 28. Dezember 2026.
 * OGH 4Ob52/84 vom 8. Mai 1984, RS0063099 (`ECLI:AT:OGH0002:1984:RS0063099`), zum Jagdgesetz 1954: Das Schiedsgericht und dessen
   Verfahren erstrecken sich nur auf die Ersatzansprüche gegen den zur Jagdausübung Berechtigten.
 
 ## Befunde
 
-* **Kein Jagdgesetz-Ersatz mehr für Ausbrüche:** Seit dem 7. Juli 2026 nennt § 66 keine Ersatzpflicht für Schäden durch
-  ausgebrochenes Schalenwild mehr, nur Mitteilung, Abschuss und Meldung. Ein anderer Anspruch (ABGB) ist damit nicht geprüft.
+* **Keine eigene Ersatzregel mehr in § 66:** Seit dem 7. Juli 2026 regelt § 66 nur Mitteilung, Abschuss und Meldung. Ob
+  ausgebrochenes Wild unter die allgemeine Ersatzpflicht des § 64 Abs 1 lit b fällt, ist offen und hier nicht gerechnet; ein
+  anderer Anspruch (ABGB) ist nicht geprüft.
 * **42 Tage ohne genannten Beginn:** Satz 2 sagt „nach Ablauf der Frist von 42 Tagen“, ohne zu sagen, wann sie beginnt. Das Modell
   rechnet ab Ausbruch und ab Mitteilung und gibt dazwischen `offen` (`abschusspflicht_offen_zwischen_beginnen`).
 
@@ -60,7 +61,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §66"` und `"§71"`: je 
 * § 65 (Wechselwild ersetzt, wo der Schaden entstand: keine Rechnung), § 67 (Rückgriff gegen den unmittelbar Schuldtragenden),
   § 69 (Bewertungsgrundsätze im Wald), § 70 (Bestellung der Schiedsrichter), § 71 Abs 2 Satz 1 (Verständigung: in
   `StmkJagdG.Wildschaden`), Abs 3, Abs 4 Satz 2 und 3 (Exekutionstitel, Gebühren des Schiedsrichters), § 73 Satz 2 (Kosten der einstweiligen
-  Verfügung).
+  Verfügung), § 68 Abs 1 (ortsüblicher Marktpreis: keine Rechnung).
 * Ob dem Schiedsrichter das Einhalten der Frist „nicht zumutbar“ war, ob ein Ausbruch „nachweislich“ ist, ob eine einstweilige
   Verfügung „notwendig“ ist: Wertungen, als Eingaben.
 * Die Fristenunterbrechungen des Jahres 2020 wegen COVID-19: nicht gelesen und nicht gerechnet.
@@ -68,7 +69,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §66"` und `"§71"`: je 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 66, 68, 71, 73 Steiermärkisches Jagdgesetz 1986 | `kosten_nach_befund`, `abschusspflicht_offen_zwischen_beginnen`
+-- Modultabelle: §§ 66, 68, 71, 73 Steiermärkisches Jagdgesetz 1986 | `zahlung_nur_mit_anerkennung`, `abschusspflicht_offen_zwischen_beginnen`
 
 namespace AustrianLawLean.StmkJagdG.Schadensverfahren
 
@@ -94,14 +95,15 @@ def bis (ende tag : Datum) : Wertung :=
     sind Daten; **Lesart**: die 42 Tage beginnen nach dem Ausbruch, Gegenlesart: erst mit der Mitteilung. Bis zum 42. Tag nach dem
     Ausbruch `nein` (beide Lesarten), nach dem 42. Tag nach der Mitteilung `ja`, dazwischen `offen`. `innehabendOderFuehrend`:
     die Schonung gilt „jedoch“, also `nein` für solche Stücke (**Lesart**). Stein- und Gamswild ist ausgenommen; nicht nachweislich
-    ausgebrochenes Wild: `nein` nach diesem Satz. `none` vor dem 7. Juli 2026 oder bei einer Mitteilung vor dem Ausbruch. -/
-def abschussPflicht (ausbruch mitteilung am : Datum) (nachweislich steinOderGams innehabendOderFuehrend : Bool) :
-    Option Wertung :=
-  if Datum.lt am beginn66 || Datum.lt ausbruch beginn66 || Datum.lt mitteilung ausbruch then none
+    ausgebrochenes Wild: `nein` nach diesem Satz. Wurde nicht mitgeteilt (`mitteilung = none`), bleibt es nach dem 42. Tag
+    `offen`. `none` vor dem 7. Juli 2026 oder bei einer Mitteilung vor dem Ausbruch. -/
+def abschussPflicht (ausbruch : Datum) (mitteilung : Option Datum) (am : Datum)
+    (nachweislich steinOderGams innehabendOderFuehrend : Bool) : Option Wertung :=
+  if Datum.lt am beginn66 || Datum.lt ausbruch beginn66 || mitteilung.any (fun m => Datum.lt m ausbruch) then none
   else some <|
     if !nachweislich || steinOderGams || innehabendOderFuehrend then .nein
     else if Datum.le am (ausbruch.plusTage 42) then .nein
-    else if Datum.lt (mitteilung.plusTage 42) am then .ja
+    else if mitteilung.any (fun m => Datum.lt (m.plusTage 42) am) then .ja
     else .offen
 
 /-- Ist ein Tag ein Sonntag oder gesetzlicher Feiertag nach dem ARG, oder (nach `samstagFrei`) ein Samstag? -/
@@ -167,9 +169,16 @@ def besichtigungRechtzeitig (zugang : Datum) (hindernisWeg : Option Datum) (besi
     | none => some (bis (zugang.plusTage 14) besichtigt)
     | some w => if Datum.lt w zugang then none else some (bis (w.plusTage 14) besichtigt)
 
-/-- @key 20000850/p71/abs2/satz5 Ist die Verständigung des Schiedsrichters vor der Ernte rechtzeitig? Spätestens eine Woche
-    vor dem voraussichtlichen Erntetag (rückwärts berechnet: das Ende an einem freien Tag ist offen). Eine Rechtsfolge der
-    Verspätung nennt der Satz nicht; `none` vor dem 14. Mai 2025. -/
+/-- @key 20000850/p71/abs2/satz4 Wird die Schadenshöhe erst unmittelbar vor der Ernte festgesetzt? Im Fall des § 68, wenn bei
+    der Erstbesichtigung ein Jagd- oder Wildschaden festgestellt wurde; wurde keiner festgestellt, sagt der Satz nichts
+    (`offen`). Außerhalb des § 68 `nein` (Satz 2: Festsetzung bei der Besichtigung). `none` vor dem 14. Mai 2025. -/
+def festsetzungErstVorErnte (am : Datum) (fallDes68 schadenBeiErstbesichtigung : Bool) : Option Wertung :=
+  if Datum.lt am beginn71 then none
+  else some (if fallDes68 then (if schadenBeiErstbesichtigung then .ja else .offen) else .nein)
+
+/-- @key 20000850/p71/abs2/satz5 Im Fall des Satzes 4: Ist die Verständigung des Schiedsrichters vor der Ernte rechtzeitig?
+    Spätestens eine Woche vor dem voraussichtlichen Erntetag (rückwärts berechnet: das Ende an einem freien Tag ist offen).
+    Eine Rechtsfolge der Verspätung nennt der Satz nicht; `none` vor dem 14. Mai 2025. -/
 def ernteverstaendigungRechtzeitig (ernte verstaendigt : Datum) : Option Wertung :=
   if Datum.lt verstaendigt beginn71 then none
   else if ernte.jahr < 2000 then some .offen
@@ -177,13 +186,32 @@ def ernteverstaendigungRechtzeitig (ernte verstaendigt : Datum) : Option Wertung
 
 /-! ## Bezahlung und Kosten (§ 71 Abs 4) -/
 
-/-- @key 20000850/p71/abs4/satz1 Ist der anerkannte Betrag rechtzeitig bezahlt? 14 Tage ab der späteren der beiden
-    Anerkennungen (**Lesart** für ‚weiteren‘). `none` vor dem 14. Mai 2025. -/
-def zahlungRechtzeitig (jaegerAnerkannt geschaedigteAnerkannt bezahlt : Datum) : Option Wertung :=
-  if Datum.lt jaegerAnerkannt beginn71 || Datum.lt geschaedigteAnerkannt beginn71 then none
-  else
+/-- Ergebnis zur Zahlung nach Abs 4 Satz 1. -/
+inductive Zahlung where
+  /-- Die Zahlungsfrist läuft: rechtzeitig (`ja`), verspätet (`nein`) oder offen. -/
+  | frist (rechtzeitig : Wertung)
+  /-- Nicht beide haben binnen 14 Tagen anerkannt: Satz 1 ordnet keine Zahlungsfrist an (Abs 5: Rechtsweg). -/
+  | satzGreiftNicht
+  deriving DecidableEq, Repr
+
+/-- @key 20000850/p71/abs4/satz1 Ist der festgesetzte Betrag rechtzeitig bezahlt? Voraussetzung: Beide haben die Schadenshöhe
+    binnen 14 Tagen schriftlich anerkannt (**Lesart**: ab der Verständigung `verstaendigt` nach Abs 3). Für die „weiteren 14
+    Tage“ gibt es zwei Lesarten: ab der späteren Anerkennung oder anschließend an die ersten 14 Tage (Tag 28 nach der
+    Verständigung). Rechtzeitig nach der ersten ist `ja`, verspätet auch nach der zweiten `nein`, dazwischen `offen`. `none` vor
+    dem 14. Mai 2025 oder bei einer Anerkennung vor der Verständigung. -/
+def zahlungRechtzeitig (verstaendigt jaegerAnerkannt geschaedigteAnerkannt bezahlt : Datum) : Option Zahlung :=
+  if Datum.lt verstaendigt beginn71 || Datum.lt jaegerAnerkannt verstaendigt ||
+      Datum.lt geschaedigteAnerkannt verstaendigt then none
+  else some <|
+    let anerkannt := (bis (verstaendigt.plusTage 14) jaegerAnerkannt).und (bis (verstaendigt.plusTage 14) geschaedigteAnerkannt)
     let spaeter := if Datum.lt jaegerAnerkannt geschaedigteAnerkannt then geschaedigteAnerkannt else jaegerAnerkannt
-    some (bis (spaeter.plusTage 14) bezahlt)
+    match anerkannt with
+    | .nein => .satzGreiftNicht
+    | .offen => .frist .offen
+    | .ja => .frist <|
+      if bis (spaeter.plusTage 14) bezahlt = .ja then .ja
+      else if bis (verstaendigt.plusTage 28) bezahlt = .nein then .nein
+      else .offen
 
 /-- Wer die Kosten des Schiedsrichters trägt. -/
 inductive Traeger where
@@ -195,9 +223,10 @@ inductive Traeger where
 
 /-- @key 20000850/p71/abs4/satz4 Kostentragung: Wurde ein Jagd- oder Wildschaden festgestellt, die oder der
     Jagdausübungsberechtigte, andernfalls wer den Antrag gestellt hat. Eine abweichende Einigung geht vor (Abs 4 Satz 5: erst wenn
-    keine Einigung zustande kommt, setzt die Behörde fest). -/
-def kosten (schadenFestgestellt : Bool) : Traeger :=
-  if schadenFestgestellt then .jagdausuebungsberechtigte else .antragsteller
+    keine Einigung zustande kommt, setzt die Behörde fest). `none` vor dem 14. Mai 2025. -/
+def kosten (am : Datum) (schadenFestgestellt : Bool) : Option Traeger :=
+  if Datum.lt am beginn71 then none
+  else some (if schadenFestgestellt then .jagdausuebungsberechtigte else .antragsteller)
 
 /-- Wer die Kosten festsetzt. -/
 inductive Festsetzung where
@@ -207,8 +236,10 @@ inductive Festsetzung where
   | behoerde
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p71/abs4/satz5 Ohne einvernehmliche Regelung setzt die Bezirksverwaltungsbehörde die Kosten fest. -/
-def kostenfestsetzung (einig : Bool) : Festsetzung := if einig then .einvernehmlich else .behoerde
+/-- @key 20000850/p71/abs4/satz5 Ohne einvernehmliche Regelung setzt die Bezirksverwaltungsbehörde die Kosten fest. `none` vor
+    dem 14. Mai 2025. -/
+def kostenfestsetzung (am : Datum) (einig : Bool) : Option Festsetzung :=
+  if Datum.lt am beginn71 then none else some (if einig then .einvernehmlich else .behoerde)
 
 /-! ## Einstweilige Verfügung (§ 73) -/
 
@@ -220,21 +251,28 @@ def einstweiligeVerfuegungZulaessig (am : Datum) (notwendig : Wertung) : Option 
 
 /-! ## Sätze -/
 
-/-- Die Kostenlast folgt allein dem Befund des Schiedsrichters. -/
-theorem kosten_nach_befund : kosten true = .jagdausuebungsberechtigte ∧ kosten false = .antragsteller := ⟨rfl, rfl⟩
+/-- Haben nicht beide fristgerecht anerkannt, entsteht keine Zahlungsfrist, wann immer bezahlt wird. -/
+theorem zahlung_nur_mit_anerkennung (v j g b : Datum) (h : (Datum.lt v beginn71 || Datum.lt j v || Datum.lt g v) = false)
+    (hn : bis (v.plusTage 14) j = .nein ∨ bis (v.plusTage 14) g = .nein) :
+    zahlungRechtzeitig v j g b = some .satzGreiftNicht := by
+  have ha : (bis (v.plusTage 14) j).und (bis (v.plusTage 14) g) = .nein := by
+    rcases hn with hn | hn
+    · rw [hn]; cases bis (v.plusTage 14) g <;> rfl
+    · rw [hn]; cases bis (v.plusTage 14) j <;> rfl
+  simp [zahlungRechtzeitig, h, ha]
 
 /-- Liegt die Mitteilung nach dem Ausbruch, ist der Zeitraum zwischen den beiden Lesarten des Beginns `offen`: hier 42 Tage nach
     dem Ausbruch `nein`, 43 `offen`, 53 (43 nach der Mitteilung) `ja`. -/
 theorem abschusspflicht_offen_zwischen_beginnen :
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 11⟩ ⟨2026, 9, 12⟩ true false false = some .nein ∧
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 11⟩ ⟨2026, 9, 13⟩ true false false = some .offen ∧
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 11⟩ ⟨2026, 9, 22⟩ true false false = some .offen ∧
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 11⟩ ⟨2026, 9, 23⟩ true false false = some .ja := by
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 9, 12⟩ true false false = some .nein ∧
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 9, 13⟩ true false false = some .offen ∧
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 9, 22⟩ true false false = some .offen ∧
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 9, 23⟩ true false false = some .ja := by
   decide +kernel
 
 /-- Stein- und Gamswild sowie nicht nachweislich ausgebrochenes und schonbedürftiges Wild fallen nie unter die Pflicht des
     Satzes 2. -/
-theorem ausnahmen_ohne_pflicht (a m t : Datum) (n s i : Bool) (h : n = false ∨ s = true ∨ i = true)
+theorem ausnahmen_ohne_pflicht (a : Datum) (m : Option Datum) (t : Datum) (n s i : Bool) (h : n = false ∨ s = true ∨ i = true)
     (w : Wertung) (hr : abschussPflicht a m t n s i = some w) : w = .nein := by
   unfold abschussPflicht at hr
   split at hr
@@ -246,14 +284,14 @@ theorem ausnahmen_ohne_pflicht (a m t : Datum) (n s i : Bool) (h : n = false ∨
 
 /-! ## Beispiele -/
 
-example : abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ true false false = some .ja ∧
-    abschussPflicht ⟨2026, 7, 6⟩ ⟨2026, 7, 6⟩ ⟨2026, 9, 13⟩ true false false = none ∧
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 7, 31⟩ ⟨2026, 9, 13⟩ true false false = none := by decide +kernel
+example : abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ true false false = some .ja ∧
+    abschussPflicht ⟨2026, 7, 6⟩ (some ⟨2026, 7, 6⟩) ⟨2026, 9, 13⟩ true false false = none ∧
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 7, 31⟩) ⟨2026, 9, 13⟩ true false false = none := by decide +kernel
 
-example : abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ true true false = some .nein := by decide +kernel
-example : abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ false false false = some .nein ∧
-    abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ true false true = some .nein := by decide +kernel
-example (w : Wertung) (h : abschussPflicht ⟨2026, 8, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 13⟩ true true false = some w) : w = .nein :=
+example : abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ true true false = some .nein := by decide +kernel
+example : abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ false false false = some .nein ∧
+    abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ true false true = some .nein := by decide +kernel
+example (w : Wertung) (h : abschussPflicht ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 9, 13⟩ true true false = some w) : w = .nein :=
   ausnahmen_ohne_pflicht _ _ _ _ _ _ (.inr (.inl rfl)) w h
 
 /-- Abschuss am Montag, 3. August 2026: Ohne Samstage ist der 7. Werktag Mittwoch, 12. August (Mariä Himmelfahrt am 15. fällt
@@ -269,7 +307,16 @@ example : mitteilungErfuellt ⟨2026, 8, 1⟩ true true = some true ∧ mitteilu
     mitteilungErfuellt ⟨2026, 8, 1⟩ false true = some false ∧ mitteilungErfuellt ⟨2026, 7, 6⟩ true true = none ∧
     massgebend ⟨2026, 1, 1⟩ false false = some .sofort ∧ massgebend ⟨2026, 1, 1⟩ true false = some .ernteverlust ∧
     massgebend ⟨2026, 1, 1⟩ true true = some .spaetereFeststellung ∧ massgebend ⟨2015, 2, 5⟩ true true = none ∧
-    kostenfestsetzung true = .einvernehmlich ∧ kostenfestsetzung false = .behoerde := by decide
+    kostenfestsetzung ⟨2026, 1, 1⟩ true = some .einvernehmlich ∧ kostenfestsetzung ⟨2026, 1, 1⟩ false = some .behoerde ∧
+    kostenfestsetzung ⟨2025, 5, 13⟩ true = none ∧ kosten ⟨2026, 1, 1⟩ true = some .jagdausuebungsberechtigte ∧
+    kosten ⟨2026, 1, 1⟩ false = some .antragsteller ∧ kosten ⟨2025, 5, 13⟩ true = none ∧
+    festsetzungErstVorErnte ⟨2026, 1, 1⟩ true true = some .ja ∧ festsetzungErstVorErnte ⟨2026, 1, 1⟩ true false = some .offen ∧
+    festsetzungErstVorErnte ⟨2026, 1, 1⟩ false true = some .nein ∧ festsetzungErstVorErnte ⟨2025, 5, 13⟩ true true = none := by
+  decide
+
+/-- Ohne Mitteilung: bis zum 42. Tag `nein`, danach `offen`. -/
+example : abschussPflicht ⟨2026, 8, 1⟩ none ⟨2026, 9, 12⟩ true false false = some .nein ∧
+    abschussPflicht ⟨2026, 8, 1⟩ none ⟨2027, 1, 1⟩ true false false = some .offen := by decide +kernel
 
 /-- Zugang Montag, 1. Juni 2026: Ende Montag, 15. Juni. Mit einem Hinderungsgrund bis 10. Juni endet die Frist am 24. Juni. -/
 example :
@@ -289,12 +336,19 @@ example :
     ernteverstaendigungRechtzeitig ⟨2026, 8, 30⟩ ⟨2026, 8, 23⟩ = some .offen ∧
     ernteverstaendigungRechtzeitig ⟨2026, 8, 30⟩ ⟨2026, 8, 24⟩ = some .nein := by decide +kernel
 
-/-- Anerkennungen am 1. und am 5. Juni 2026: Die Zahlungsfrist endet am Freitag, 19. Juni (14 Tage nach der späteren). -/
+/-- Verständigung Montag, 1. Juni 2026, Anerkennungen am 1. und 5. Juni: nach der ersten Lesart endet die Zahlungsfrist am
+    19. Juni, nach der zweiten am 29. Juni. Anerkennung erst am 16. Juni: Satz 1 greift nicht. -/
 example :
-    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some .ja ∧
-    zahlungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 19⟩ = some .ja ∧
-    zahlungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ = some .nein ∧
-    zahlungRechtzeitig ⟨2025, 5, 13⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ = none := by decide +kernel
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some (.frist .ja) ∧
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ = some (.frist .offen) ∧
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some (.frist .offen) ∧
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some (.frist .nein) ∧
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 16⟩ ⟨2026, 6, 17⟩ = some .satzGreiftNicht ∧
+    zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = none ∧
+    zahlungRechtzeitig ⟨2025, 5, 13⟩ ⟨2025, 5, 14⟩ ⟨2025, 5, 14⟩ ⟨2025, 5, 20⟩ = none := by decide +kernel
+
+example (b : Datum) : zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ ⟨2026, 6, 1⟩ b = some .satzGreiftNicht :=
+  zahlung_nur_mit_anerkennung _ _ _ _ (by decide) (.inl (by decide +kernel))
 
 example : einstweiligeVerfuegungZulaessig ⟨2026, 1, 1⟩ .ja = some .ja ∧ einstweiligeVerfuegungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein ∧
     einstweiligeVerfuegungZulaessig ⟨2024, 2, 5⟩ .ja = none := by decide
