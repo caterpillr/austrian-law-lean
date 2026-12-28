@@ -72,7 +72,12 @@ def verstoss : Verhalten → Bool
   | .berauscht kannGefaehrden bringtInGefahr => kannGefaehrden || bringtInGefahr
   | _ => true
 
-/-- § 130 Abs 4: Kann der Verstoß bestraft werden? Nur nach Aufklärung und nachweislicher schriftlicher Aufforderung. Falsche Benutzung ist nur bei Gefahr für andere strafbar, ein Rausch nur, wenn man sich oder andere dadurch in Gefahr bringt (Z 5). Den Beinaheunfall nennt Z 6 nicht. -/
+/-- § 130 Abs 4: Kann der Verstoß bestraft werden? Nur nach Aufklärung und nachweislicher schriftlicher Aufforderung. Falsche Benutzung ist nur bei Gefahr für andere strafbar, ein Rausch nur, wenn man sich oder andere dadurch in Gefahr bringt (Z 5). Den Beinaheunfall nennt Z 6 nicht.
+    * @key 10008910/p130/abs4/z1
+    * @key 10008910/p130/abs4/z3
+    * @key 10008910/p130/abs4/z4
+    * @key 10008910/p130/abs4/z5
+    * @key 10008910/p130/abs4/z6 -/
 def strafbar (v : Verhalten) (aufgeklaert schriftlichAufgefordert : Bool) : Bool :=
   verstoss v && aufgeklaert && schriftlichAufgefordert && (match v with
     | .arbeitsmittelFalsch gefahrFuerAndere => gefahrFuerAndere

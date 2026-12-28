@@ -184,7 +184,8 @@ def bestellbar (istArbeitnehmer voraussetzungenErfuellt verantwortlicherBeauftra
 
 /-- § 130 Abs 1 Z 12 (erster Fall): Die Nichtbestellung ist als Verwaltungsübertretung nach dieser
     Ziffer nur strafbar, wenn die Pflicht besteht und regelmäßig mehr als 50 Arbeitnehmer beschäftigt
-    werden. Andere Ziffern sind nicht berücksichtigt. -/
+    werden. Andere Ziffern sind nicht berücksichtigt.
+    * @key 10008910/p130/abs1/z12 -/
 def strafbarNachZ12 (s : Stelle) (bestellt : Bool) : Bool :=
   pflicht s && !bestellt && decide (50 < s.arbeitnehmer)
 

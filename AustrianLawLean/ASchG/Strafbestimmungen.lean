@@ -52,6 +52,11 @@ Z 19). Beides bleibt außerhalb des Modells (siehe `VStG/`). Für Z 5 siehe `ASc
 * Die übrigen Ziffern des Abs 1, Abs 3, 5 bis 7, die Ziffern des Abs 4 (außer als Beispiele), die Frage,
   wer Täter ist (§ 9 VStG), Verschulden, Verjährung, außerordentliche Strafmilderung (§ 20 VStG),
   Ersatzfreiheitsstrafe und Strafbemessung im Rahmen (§ 19 VStG).
+* @nicht-modelliert 10008910/p130/abs3: Strafe für Überlasser und Beschäftiger bei Leiharbeit.
+* @nicht-modelliert 10008910/p130/abs4/z2: Arbeitnehmer prüft Arbeitsmittel vor der Inbetriebnahme nicht.
+* @nicht-modelliert 10008910/p130/abs5: Verstöße gegen weitergeltende alte Bestimmungen und Bescheide.
+* @nicht-modelliert 10008910/p130/abs6: Strafen für sicherheitstechnische und arbeitsmedizinische Zentren.
+* @nicht-modelliert 10008910/p130/abs7: Tatort bei Verstößen im Ausland.
 * Die Strafbarkeit der Nichtbestellung von Sicherheitsvertrauenspersonen (Z 12) steht in
   `ASchG/Sicherheitsvertrauenspersonen`.
 
@@ -103,7 +108,10 @@ def taeter : Verstoss → Taeter
   | _ => .arbeitgeber
 
 /-- Rahmen der Geldstrafe in Euro (untere, obere Grenze) nach Täter und Wiederholung (§ 130 Abs 1 und 4).
-    „Bis 250 €“ heißt untere Grenze 0. -/
+    „Bis 250 €“ heißt untere Grenze 0.
+    * @key 10008910/p130/abs1/satz1
+    * @key 10008910/p130/abs2
+    * @key 10008910/p130/abs4/satz1 -/
 def rahmenVon : Taeter → Bool → Nat × Nat
   | .arbeitgeber, false => (166, 8324)
   | .arbeitgeber, true => (333, 16659)
