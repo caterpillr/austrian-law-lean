@@ -29,8 +29,8 @@ theorem frage_stmk_metallsarg :
   decide
 
 /-- **Frage:** Und in Kärnten: Darf der Metallsarg in ein Erdgrab?
-**Antwort:** Ja, in Kärnten sind für Erdgräber dicht schließende Särge aus Holz, Metall oder gleichwertigem verrottbarem
-Material vorgesehen, die den Zerfall nicht behindern und ungefährlich sind. -/
+**Antwort:** Ja, wenn er dicht schließt, den Zerfall nicht behindert und ungefährlich ist. In Kärnten sind für Erdgräber
+Särge aus Holz, Metall oder gleichwertigem verrottbarem Material vorgesehen. -/
 theorem frage_ktn_metallsarg :
     AustrianLawLean.KtnBStG.Anlagen.sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .metall true true .offen .ja = some .ja := by decide
 
@@ -44,27 +44,28 @@ theorem frage_ktn_familie :
     AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 5) = some .offen := by decide
 
 /-- **Frage:** Darf man in Kärnten eine Urne bei Ihnen zu Hause abgeben?
-**Antwort:** Nein, nicht allein deshalb. Ausgefolgt werden darf sie nur an den Rechtsträger einer Bestattungsanlage, an ein
+**Antwort:** Nein, nicht allein deshalb. In Kärnten darf sie nur an den Rechtsträger einer Bestattungsanlage, an ein
 befugtes Bestattungsunternehmen oder, bei einer Beisetzung außerhalb Kärntens, an eine Person mit vergleichbarer
-behördlicher Bewilligung. -/
+behördlicher Bewilligung ausgefolgt werden. -/
 theorem frage_ktn_urne :
     AustrianLawLean.KtnBStG.Anlagen.urneAusfolgen ⟨2026, 3, 1⟩ .sonst = some false := by decide
 
 /-- **Frage:** Ein Friedhof in Kärnten wurde 2019 noch vor dem 1. August aufgelassen, die letzte Erdbestattung war 2010. Musste
 der Bürgermeister die Umbettung anordnen?
-**Antwort:** Ja, nach dem damaligen Recht. Ab dem 1. August 2019 steht diese Pflicht nicht mehr im Gesetz. -/
+**Antwort:** Ja, nach dem damaligen Kärntner Recht. Bei Auflassungen seit dem 1. August 2019 muss in Kärnten zuerst der
+Betreiber selbst Leichenreste und Urnen in eine andere Anlage bringen; tut er das nicht, trägt es ihm der Bürgermeister auf. -/
 theorem frage_ktn_umbettung_alt :
-    AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
-    AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = some false := by decide +kernel
+    AustrianLawLean.KtnBStG.Anlagen.umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
+    AustrianLawLean.KtnBStG.Anlagen.sorgeFuerReste ⟨2019, 8, 1⟩ false false = some .buergermeister := by decide +kernel
 
 /-- **Frage:** Ein kirchlicher Friedhof in der Steiermark will Sie nicht aufnehmen, weil Sie einen anderen Glauben haben. Am
 Sterbeort gibt es weder einen Friedhof Ihrer Religionsgemeinschaft noch einen Gemeindefriedhof. Darf er das?
-**Antwort:** Nein, seine Friedhofsordnung darf Sie dann nicht ausschließen, auch ohne Familiengrab. -/
+**Antwort:** Nein, in der Steiermark darf seine Friedhofsordnung Sie dann nicht ausschließen, auch ohne Familiengrab. -/
 theorem frage_stmk_ausschluss :
     AustrianLawLean.StmkLBG.Friedhof.ausschlussVerboten ⟨2026, 3, 1⟩ true true false false false = some true := by decide
 
 /-- **Frage:** Ein Behandlungsbericht kommt in Kärnten erst nach dem Totenbeschauschein. Ist das rechtzeitig?
-**Antwort:** Nein, er muss spätestens vor der Ausstellung des Scheins beim Totenbeschauer sein. -/
+**Antwort:** Nein, in Kärnten muss er spätestens vor der Ausstellung des Scheins beim Totenbeschauer sein. -/
 theorem frage_ktn_bericht :
     AustrianLawLean.KtnBStG.Anzeige.berichtRechtzeitig ⟨2026, 3, 1⟩ 20 (some 10) = some false := by decide
 

@@ -50,7 +50,8 @@ fragt nach dem Tag der Errichtung bzw. Einbringung und lässt anhängige Verfahr
 
 ## Befunde
 
-* **Seit 27. Februar 2026 genügt für eine neue Aufbahrungshalle die Anzeige (`halle_anzeige_statt_bewilligung`).**
+* **Seit 27. Februar 2026 braucht eine neue Aufbahrungshalle nach diesem Gesetz nur noch eine Anzeige; sonstige gesetzliche
+  Erfordernisse bleiben (`halle_anzeige_statt_bewilligung`).**
 * **Fehlt am Sterbeort sowohl ein Friedhof der eigenen Kirche als auch ein Gemeindefriedhof, darf ein konfessioneller
   Friedhof Andersgläubige nicht ausschließen (`kein_ausschluss_ohne_alternative`, ausgewiesen).**
 
@@ -65,6 +66,11 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
   `StmkLBG.Grab`).
 * § 37 Satz 2 (würdiger Platz).
 * § 40 Abs 3 Satz 1 und 2 (Gestaltung und Größe der Aufbahrungshalle bzw. Leichenkammer; Zahl ‚ortsüblich‘).
+
+@nicht-modelliert 20000024/p36/abs3/satz2: freiwillige Inhalte der Friedhofsordnung
+@nicht-modelliert 20000024/p40/abs1/satz2: Lage nahe der Bestattungsanlage, unbestimmt
+@nicht-modelliert 20000024/p40/abs3/satz1: Gestaltung der Aufbahrungshalle, unbestimmt
+@nicht-modelliert 20000024/p40/abs3/satz2: Beschaffenheit der Leichenkammer, unbestimmt
 -/
 
 -- Modultabelle: §§ 36, 37, 39, 40 StLBG (Steiermark) | `halle_anzeige_statt_bewilligung`, `ordnung_bewilligung_nur_mit_inhalt`, `kein_ausschluss_ohne_alternative` (ausgewiesen)

@@ -67,7 +67,7 @@ Gegenstand der Novelle LGBl. Nr. 87/2013 (§ 46a Abs 1 nennt nur § 12 Abs 1) un
 
 * **Die Totgeburt zeigt die Ärztin oder Hebamme an, auch wenn schon angezeigt wurde
   (`totgeburt_aerztin_immer`, ausgewiesen).**
-* **Bei einer Haushaltsperson tritt die Anzeigepflicht der Wohnungsinhaberin zurück (`rang_nach_frueherem`).**
+* **Kann eine Person aus dem Haushalt unverzüglich anzeigen, muss es die Wohnungsinhaberin nicht (`rang_nach_frueherem`).**
 
 ## Rechtsprechung
 
@@ -76,7 +76,7 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 
 ## Nicht modelliert
 
-* § 5 Abs 1 Satz 1 im Übrigen (Unentgeltlichkeit), § 5 Abs 2 (Auskünfte; keine Zahl oder Frist), § 7 Abs 1
+* § 5 Abs 1 Satz 1, § 5 Abs 2 (Auskünfte; keine Zahl oder Frist), § 7 Abs 1
   (‚ehestmöglich‘, ohne Zahl) und Abs 3 (medizinische Feststellungen).
 * § 4 Abs 1: ‚unverzüglich‘, die Zuständigkeit der Gemeinde und die Pflicht von Gemeinde und Polizei, die
   Totenbeschau sofort zu verständigen.
@@ -91,6 +91,16 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 @nicht-modelliert 20000024/p12/abs1: Zuständigkeit für die Anordnung und Kostentragung, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p13/abs1: Anforderungen an den Obduktionsraum, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p13/abs4: Vernähen und Reinigen der Leiche, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p4/abs1/satz1: unverzügliche Anzeige an die Gemeinde, ohne Zahl oder Frist
+@nicht-modelliert 20000024/p4/abs1/satz2: Verständigung der Totenbeschau durch die Gemeinde, ohne Zahl oder Frist
+@nicht-modelliert 20000024/p5/abs1/satz1: unverzügliche und unentgeltliche Übermittlung des Behandlungsscheins, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p10/abs2/satz1: amtliches Formblatt, ohne eigene Rechtsfolge
+@nicht-modelliert 20000024/p10/abs2/satz3: Anmerkung zur Fassung, kein Regelungsgehalt
+@nicht-modelliert 20000024/p12/abs2/satz3: Verständigung und Teilnahmerecht bei der Obduktion, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs3/satz1: Inhalt der Obduktionsniederschrift, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs3/satz2: Fertigung der Niederschrift, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs3/satz3: Bekanntgabe der Todesursache nach gerichtlicher oder sanitätspolizeilicher Obduktion, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs3/satz4: Abschrift der Niederschrift in den übrigen Fällen, in diesem Paket nicht modelliert
 -/
 
 -- Modultabelle: §§ 4, 5, 7, 10, 11, 12, 13, 14, 15 StLBG (Steiermark) | `rang_nach_frueherem`, `protokoll_zehn_jahre`, `totgeburt_aerztin_immer` (ausgewiesen)
