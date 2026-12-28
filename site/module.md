@@ -1031,6 +1031,7 @@
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
 | [`BgldWFG/Uebernahme.lean`](AustrianLawLean/BgldWFG/Uebernahme.lean) | §§ 7, 8 Bgld. WFG 2018 | `umstaende_verlangen_sicherstellung` |
 | [`BglGVG/Auslaender.lean`](AustrianLawLean/BglGVG/Auslaender.lean) | §§ 2, 3, 11, 12 Bgld. GVG (Ausländer, Gleichstellung, Genehmigung) | `gleichgestellte_frei`, `zehn_jahre` |
+| [`BglGVG/Ausnahmen.lean`](AustrianLawLean/BglGVG/Ausnahmen.lean) | §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `hof_ist_landwirtschaft`, `ausgenommene_arten` |
 | [`BglGVG/Erwerber.lean`](AustrianLawLean/BglGVG/Erwerber.lean) | §§ 2, 4, 5 Bgld. GVG 2007 | `ein_anteil_genuegt`, `angehoerigenAusnahme` |
 | [`BglGVG/Genehmigung.lean`](AustrianLawLean/BglGVG/Genehmigung.lean) | §§ 4, 5 Bgld. GVG 2007 | `ergebnis`, `versagen_wenn_keine_voraussetzung`, `untersagen_geht_vor` |
 | [`BglGVG/Verfahren.lean`](AustrianLawLean/BglGVG/Verfahren.lean) | §§ 6 bis 34 Bgld. GVG 2007 (Fristen, Zwangsversteigerung, Strafen) | `interessenten_nur_bei_eintritt`, `versagung_nach_vier_monaten_unzulaessig` |
@@ -2930,6 +2931,7 @@
 | [`KGEG/Hoehe.lean`](AustrianLawLean/KGEG/Hoehe.lean) | § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`, `uebergang_grenzen` |
 | [`KGG/Konsulargebuehren.lean`](AustrianLawLean/KGG/Konsulargebuehren.lean) | KGG 1992 und Konsulargebührentarif (Tarifposten 1 bis 7 und 9, Befreiungen nach § 2, Zuschlag von 50 Prozent außerhalb der Dienstzeit), keine Rechtsprechung | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `zuschlag_exakt`, `asyl_visum_nicht_befreit`, `express_kind_nicht_geburtsbefreit`, `passgebuehr_wie_gebG`, `grundbetrag_durch_100_teilbar` |
 | [`KGVG/Auslaender.lean`](AustrianLawLean/KGVG/Auslaender.lean) | §§ 6, 7, 13, 15 K-GVG (Ausländer, Ausnahmen, Genehmigungsgründe) | `kgvg_sitz_im_ausland`, `arrondierung`, `widmung_offen` |
+| [`KGVG/Ausnahmen.lean`](AustrianLawLean/KGVG/Ausnahmen.lean) | § 8 Abs 2 K-GVG 2002 (Familie, Miteigentum, Ausgedinge) | `feld_zwischen_ehegatten`, `verwandte_nur_ganzer_betrieb` |
 | [`KGVG/Erwerber.lean`](AustrianLawLean/KGVG/Erwerber.lean) | §§ 3, 5, 5a, 10 K-GVG | `ktn_eines_von_beiden`, `cousin_angehoerig` |
 | [`KGVG/Genehmigung.lean`](AustrianLawLean/KGVG/Genehmigung.lean) | §§ 2, 3, 8, 10 K-GVG 2002 | `ergebnis`, `spekulation_versagt`, `ausnahmeFestgestellt` |
 | [`KGVG/Verfahren.lean`](AustrianLawLean/KGVG/Verfahren.lean) | §§ 9 bis 37 K-GVG (Fristen, Preisgrenze, Versteigerung, Strafen) | `preisgrenze_hoechstens_zehn_prozent`, `kgvg_schweigen_gilt_als_genehmigung` |
@@ -3473,6 +3475,7 @@
 | [`NOeGO/Vorstand.lean`](AustrianLawLean/NOeGO/Vorstand.lean) | §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden` |
 | [`NOeGRWO/Wahlrecht.lean`](AustrianLawLean/NOeGRWO/Wahlrecht.lean) | §§ 17, 20 NÖ GRWO, §§ 20, 26 NÖ GO, §§ 20, 40 STROG (Gemeindewahl NÖ) | `noe_buergermeister_vom_gemeinderat`, `noe_eu_buerger_waehlen` |
 | [`NoeGVG/Auslaender.lean`](AustrianLawLean/NoeGVG/Auslaender.lean) | §§ 3 Z 6, 15, 17, 19 NÖ GVG (Ausländer, Gleichstellung, Genehmigung) | `noegvg_sitz_im_ausland`, `ohne_interesse_und_wohnsitz_nie` |
+| [`NoeGVG/Ausnahmen.lean`](AustrianLawLean/NoeGVG/Ausnahmen.lean) | §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `ausnahme_auch_bei_umgehung`, `teilung_nur_eigentum` |
 | [`NoeGVG/Erwerber.lean`](AustrianLawLean/NoeGVG/Erwerber.lean) | §§ 3, 5, 6, 36, 38 NÖ GVG 2007 | `noe_verlangt_ausbildung`, `noe_kaution_mindestens_bgld` |
 | [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1` |
 | [`NoeGVG/Verfahren.lean`](AustrianLawLean/NoeGVG/Verfahren.lean) | §§ 10 bis 40 NÖ GVG (Fristen, Interessenten, Ausländer, Versteigerung, Strafen) | `strafe_schliesst_aus`, `schweigen_laesst_zu` |
@@ -3607,6 +3610,7 @@
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
 | [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
 | [`OoeGVG/Auslaender.lean`](AustrianLawLean/OoeGVG/Auslaender.lean) | §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_immer_ausgenommen`, `halbe_organe_genuegen` |
+| [`OoeGVG/Ausnahmen.lean`](AustrianLawLean/OoeGVG/Ausnahmen.lean) | §§ 1 Abs 3, 2 Abs 6 bis 8 Oö. GVG 1994 | `cousin_nicht`, `zwei_geschwister_nicht`, `ausserhalb_frei` |
 | [`OoeGVG/Erwerber.lean`](AustrianLawLean/OoeGVG/Erwerber.lean) | §§ 4, 5 Oö. GVG 1994 | `anteil_zwei_hektar_fuenfzehn_prozent`, `verspaetetes_anbot_zaehlt_nicht` |
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`OoeGVG/Verfahren.lean`](AustrianLawLean/OoeGVG/Verfahren.lean) | §§ 7 bis 36 Oö. GVG (Freizeitwohnsitze, Fristen, Versteigerung, Strafen) | `nahe_angehoerige_nur_nach_zehn_jahren`, `ooegvg_schweigen_gilt_als_genehmigung` |
@@ -6009,7 +6013,12 @@
 | [`ZPO/ZustellungOeffentlichKurator.lean`](AustrianLawLean/ZPO/ZustellungOeffentlichKurator.lean) | §§ 112, 115 bis 119 ZPO, OGH RS0112829, RS0132838 | `direktuebersendung_wortlaut_und_rechtsprechung`, `glaubhaft_wortlaut_und_rechtsprechung`, `kurator_wortlaut_und_rechtsprechung`, `loeschfrist_beispiele` |
 | [`ZPO/Zustellungsbevollmaechtigter.lean`](AustrianLawLean/ZPO/Zustellungsbevollmaechtigter.lean) | §§ 97 bis 100, 103, 106 ZPO, OGH RS0127044, RS0129144, RS0006072 | `hinweis_wortlaut_und_rechtsprechung`, `unionsrecht_wortlaut_und_rechtsprechung`, `gegner_wortlaut_und_rechtsprechung`, `klage_pflicht_und_wirksamkeit` |
 | [`ZPO/ZustellungZivilprozess.lean`](AustrianLawLean/ZPO/ZustellungZivilprozess.lean) | §§ 87 bis 93 ZPO, OGH RS0102241, RS0134844, RS0035634 | `vorschrift_monoton`, `rechtsmittel_wortlaut_und_rechtsprechung`, `edikt_wortlaut_und_rechtsprechung`, `partei_wortlaut_und_rechtsprechung` |
+| [`ZTG/Ausuebung.lean`](AustrianLawLean/ZTG/Ausuebung.lean) | §§ 9, 11, 12, 13, 15, 21 ZTG 2019 (Eid, Dienstverhältnisse, Gewerbe, Anzeigefristen, Aufbewahrung) | `darfAusueben_gdw`, `dienst_bei_zt_unschaedlich`, `beurkundung_angehoerige_nie`, `anzeige_grenzen`, `aufbewahrung_dreissig_jahre` |
 | [`ZTG/Befugnis.lean`](AustrianLawLean/ZTG/Befugnis.lean) | §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `praxis_unter_halb_ohne_kurzarbeit_nie_ja`, `praxis_kurzarbeit_verhaeltnismaessig`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus` |
+| [`ZTG/Disziplinar.lean`](AustrianLawLean/ZTG/Disziplinar.lean) | §§ 36, 74, 94, 95, 97, 105, 108, 110 ZTG 2019 (Geldstrafen, Disziplinarstrafen, Verfolgungsverjährung, Ladung) | `verfolgbar_gdw`, `nachsicht_nur_geld_und_untersagung`, `strafe_ueber_hoechstmass_nie` |
+| [`ZTG/Erloeschen.lean`](AustrianLawLean/ZTG/Erloeschen.lean) | § 16 ZTG 2019 (Erlöschen, Aberkennung, Ruhen, Verzicht) | `verzicht_nie_vor_einlangen`, `konkurs_im_ersten_jahr_offen`, `konkurs_plan_rettet`, `aberkennung_gdw` |
+| [`ZTG/Gesellschaft.lean`](AustrianLawLean/ZTG/Gesellschaft.lean) | §§ 25, 27 bis 30, 37a, 37c, 37f ZTG 2019 (Gesellschafter, Anteile, Organe, Prokura, Erlöschen) | `halb_genuegt`, `treuhand_nie`, `prokura_nie`, `ersatzfrist_grenzen` |
+| [`ZTG/Kammer.lean`](AustrianLawLean/ZTG/Kammer.lean) | §§ 91, 117 ZTG 2019 (Bundeskammerumlage, Pensionssicherungsbeitrag) | `beitrag_stetig`, `beitrag_monoton`, `beitrag_hoechstens_viertel` |
 | [`ZustG/Ausland.lean`](AustrianLawLean/ZustG/Ausland.lean) | §§ 11, 12 ZustG (Zustellung ausländischer Dokumente im Inland, Annahmeerklärung binnen drei Tagen) | `mit_uebersetzung_unbeschraenkt`, `zaehlungen_weichen_ab_gdw`, `grenze_dritter_tag`, `grenze_vierter_tag` |
 | [`ZustG/ElektronischeZustellung.lean`](AustrianLawLean/ZustG/ElektronischeZustellung.lean) | §§ 28, 28b, 34, 36, 37, 37a ZustG (elektronische Zustellung, Abmeldung, Bereithaltungsfrist), § 26 Abs 2, § 35 Abs 7, VwGH Ro 2023/02/0017, Ra 2020/22/0102, Ra 2024/02/0006 | `mit_nachweis_gdw`, `adressierbar_gdw`, `abmeldung_lesarten_ein_tag`, `bereithaltung_lesarten_ein_tag`, `zustellung_am_bereithaltungstag` |
 | [`ZustG/Empfaenger.lean`](AustrianLawLean/ZustG/Empfaenger.lean) | § 13 Abs 1 und 3 ZustG (Zustellung an die angeordnete Person), § 2 Z 1, § 9 ZustG, VwGH 90/16/0187, Ra 2023/13/0048, OGH RS0083681 | `ohne_anordnung_gleich`, `lesarten_weichen_ab_gdw`, `ersetzung_ignoriert_empfaenger`, `empfaenger_zuerst_ignoriert_anordnung` |

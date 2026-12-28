@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 13, 8, 13, 12, 18, 27, 2, 10, 3]
+ZEILEN_JE_ABSCHNITT = [11, 13, 8, 15, 12, 18, 27, 2, 10, 3]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -64,6 +64,8 @@ AUS_MODUL = {
     (3, 11): ("arbeit_dienstreise_erkrankung", "⟨2026, 12, 2⟩ = .ja", "binnen einem Monat"),
     (3, 12): ("arbeit_ooe_bescheinigung", "bescheinigungNoetig true 4 false = true", "zumutbaren Zeitraumes"),
     (3, 13): ("arbeit_ooe_nebenbeschaeftigung", "[40001] false = some true", "vor der Aufnahme"),
+    (3, 14): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 16⟩ = some .nein", "innerhalb von zwei Wochen"),
+    (3, 15): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 15⟩ = some .ja", "innerhalb von zwei Wochen"),
     (4, 1): ("familienbeihilfe_meldefrist", "tagNr 2026 12 4", "binnen eines Monats"),
     (4, 2): ("leistungen_kbg", "+ 14) .ja = .ja", "zwei Wochen nach dem Ereignis"),
     (4, 3): ("leistungen_pflegegeld", "tagNr 2026 12 30", "binnen vier Wochen"),
@@ -140,6 +142,7 @@ SOLL_NUR_RIS = {(5, 2), (5, 18)}
 
 # Die Aussagen aller Sätze wörtlich (Leerraum zusammengezogen): Wer eine Konjunktion streicht oder ändert, fällt hier auf.
 SOLL_SAETZE = {
+    "arbeit_ziviltechniker_ruhen": "ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧ ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein",
     "tod_stmk": "StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt (fun _ => true) .anstaltsleitung = some .ja ∧ StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => true) (.stufe .angehoerigeImHaushalt) = some .ja",
     "tod_ktn": "KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort ∧ KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ false (fun _ => true) = some (.gruppe .angehoerige) ∧ KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ true (fun _ => true) = some .leitung",
     "tod_stmk_totgeburt": "StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true",
@@ -249,7 +252,7 @@ SOLL_SAETZE = {
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
 SOLL_REST = "10ca22a33e"
 
