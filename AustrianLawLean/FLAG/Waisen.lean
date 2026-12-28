@@ -39,6 +39,10 @@ Ein Anspruch auf eine gleichartige ausländische Beihilfe aus einem EU- oder EWR
 aus (VO (EG) 883/2004, siehe `FLAG/Ausland.lean`): Sind die übrigen Voraussetzungen erfüllt, gibt `anspruch` `none`. Ein
 Anspruch aus einem anderen Staat schließt aus (§ 4 Abs 1).
 
+Lebt die Waise selbst ständig in einem EWR-Staat, ist das nach § 53 Abs 1 Satz 2 (`NOR40246368`) „nach Maßgabe der gemeinschaftsrechtlichen
+Bestimmungen dem ständigen Aufenthalt eines Kindes in Österreich gleichzuhalten“. Was daraus folgt, rechnet das Modell nicht
+(`ortGenuegt`: offen).
+
 ## Geltungsbeginn
 
 Rechnet ab dem 1. Jänner 2026 (§ 55 Abs 69 Z 2: § 6 Abs 3 in der neuen Fassung), davor `none`. § 6 Abs 5 und 6 in der Fassung
@@ -99,25 +103,18 @@ die Kinder- und Jugendhilfe trägt.
 * @nicht-modelliert 10008220/p2/abs8/satz2: Begriff des Mittelpunkts der Lebensinteressen: Eingabe `lebensmittelpunktInland`.
 * @nicht-modelliert 10008220/p2/abs10/satz1: Ausschluss der Person selbst; beim Eigenanspruch ist sie das Kind (Satz 2).
 * @nicht-modelliert 10008220/p2/abs10/satz3: Ausnahme bei erheblicher Behinderung, nicht modelliert.
-* @nicht-modelliert 10008220/p6/abs2: Volljährige Vollwaisen (Ausbildung, Dienst, Behinderung): `anspruch` gibt dafür `none`.
 * @nicht-modelliert 10008220/p6/abs7: COVID-Verlängerung der Anspruchsdauer für Volljährige, nicht modelliert.
-* Die Volljährigen nach § 6 Abs 2 (lit a bis k, Ausbildung, Präsenz- und Zivildienst, Behinderung) und die
-  COVID-Verlängerung nach Abs 7: Die Funktion beantwortet nur Minderjährige (`volljaehrig` gibt `none`).
-* @nicht-modelliert 10008220/p6/abs5/satz2: Erheblich behinderte Kinder mit eigenständigem Haushalt: Die Bestimmung betrifft
-  Kinder nach § 2 Abs 1 lit c, also Volljährige, die `anspruch` nicht beantwortet.
+* Die Volljährigen nach § 6 Abs 2 stehen in `FLAG.WaisenVolljaehrig`; die Funktion hier beantwortet nur Minderjährige
+  (`volljaehrig` gibt `none`). Die COVID-Verlängerung nach Abs 7 ist nicht modelliert.
+* § 6 Abs 5 Satz 2 (erheblich behinderte Kinder mit eigenständigem Haushalt) betrifft Volljährige: `FLAG.WaisenVolljaehrig`.
 * @nicht-modelliert 10008220/p6/abs3/satz3: Ausschluss des § 10 Abs 2 bei der Einkommenskürzung, nicht modelliert.
-* @nicht-modelliert 10008220/p6/abs3/satz4: Außer Ansatz bleibende Einkommen (lit a bis e): Das Einkommen ist eine Eingabe.
-* @nicht-modelliert 10008220/p6/abs3/lita: Einkommen außerhalb von Anspruchszeiträumen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litb: Lehrlingsentschädigungen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litc: Waisenpensionen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litd: Ausgleichs- und Ergänzungszulagen: Teil der Eingabe Einkommen.
 * @nicht-modelliert 10008220/p6/abs3/lite: Pauschalentschädigungen nach dem Heeresgebührengesetz: Teil der Eingabe Einkommen.
 * Die Ausnahme vom Ausschluss der Grundversorgung bei erheblicher Behinderung (§ 2 Abs 10 Satz 3), der Wohnsitzbegriff
   (BAO § 26), die Ausnahmen der Einkommensermittlung in § 6 Abs 3 lit a bis e, das Alter nach § 10 Abs 2 (`FLAG/Kalender.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 6 Abs 1, 3 bis 6 FLAG 1967: Vollwaisen und Kinder ohne überwiegenden Unterhalt | `sozialwaise_wie_vollwaise`, `wortlaut_und_rechtsprechung`
+-- Modultabelle: § 6 Abs 1, 3 bis 6 FLAG 1967: Vollwaisen und Kinder ohne überwiegenden Unterhalt | `sozialwaise_wie_vollwaise`, `wortlaut_und_rechtsprechung`, `waise_im_ewr_offen`
 
 namespace AustrianLawLean.FLAG.Waisen
 
@@ -189,21 +186,36 @@ def voraussetzungen (l : AnspruchLage) : Bool :=
   (vollwaise l.vater l.mutter || sozialwaise l) && l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
   !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && l.lebensmittelpunktInland && !l.grundversorgung
 
-/-- § 6 Abs 1 und 5 mit § 2 Abs 8 und 10: Anspruch eines Minderjährigen. `none`: vor dem 1. Jänner 2026, volljährig (Abs 2 nicht
-    modelliert), eine Vollwaise, deren Unterhalt zur Gänze die öffentliche Hand trägt (offen, siehe Spannungen),
-    Grundversorgung vor dem 17. Oktober 2026, oder eine ausländische Beihilfe aus EU, EWR oder der Schweiz, wenn sonst alles
-    erfüllt ist.
+/-- Genügt der Ort? Im Inland braucht es Wohnsitz oder gewöhnlichen Aufenthalt (§ 6 Abs 1 lit a) und den Lebensmittelpunkt (§ 2
+    Abs 8); der ständige Aufenthalt in einem Drittstaat schließt aus (§ 5 Abs 3). Einen EWR-Staat stellt § 53 Abs 1 Satz 2 dem
+    Inland ‚nach Maßgabe‘ des Unionsrechts gleich: Fehlen die Inlandsmerkmale, bleibt es offen (`none`), für die Schweiz immer. -/
+def ortGenuegt (aufenthalt : Ausland.Aufenthalt) (l : AnspruchLage) : Option Bool :=
+  let inland := l.wohnsitzOderAufenthaltInland && l.lebensmittelpunktInland
+  match aufenthalt with
+  | .inland => some inland
+  | .ewrStaat => if inland then some true else none
+  | .schweiz => none
+  | .drittstaat => some false
+
+/-- § 6 Abs 1 und 5 mit § 2 Abs 8 und 10: Anspruch eines Minderjährigen; `aufenthalt` ist der ständige Aufenthalt. `none`: vor dem
+    1. Jänner 2026, volljährig (dann `FLAG.WaisenVolljaehrig.anspruch`), eine Vollwaise, deren Unterhalt zur Gänze die öffentliche
+    Hand trägt (offen, siehe Spannungen), Grundversorgung vor dem 17. Oktober 2026, oder, wenn sonst alles erfüllt ist, ein
+    offener Ort (`ortGenuegt`) oder eine ausländische Beihilfe aus EU, EWR oder der Schweiz.
 
     @key 10008220/p6/abs1
     @key 10008220/p2/abs8/satz1
     @key 10008220/p2/abs10/satz2 -/
-def anspruch (stichtag : Datum) (l : AnspruchLage) : Option Bool :=
+def anspruch (stichtag : Datum) (aufenthalt : Ausland.Aufenthalt) (l : AnspruchLage) : Option Bool :=
   if Datum.lt stichtag abFassung || l.volljaehrig || (vollwaise l.vater l.mutter && l.unterhaltGanzOeffentlich) ||
       (l.grundversorgung && Datum.lt stichtag abGrundversorgung) then none
-  else match l.auslandsbeihilfeAnspruch with
-    | none => some (voraussetzungen l)
-    | some .drittstaat => some false
-    | some .euEwrSchweiz => if voraussetzungen l then none else some false
+  else
+    let ort := ortGenuegt aufenthalt l
+    if !voraussetzungen { l with wohnsitzOderAufenthaltInland := true, lebensmittelpunktInland := true } || ort == some false then
+      some false
+    else match l.auslandsbeihilfeAnspruch with
+      | none => ort
+      | some .drittstaat => some false
+      | some .euEwrSchweiz => none
 
 /-- § 6 Abs 3: Die Jahresbeihilfe der Waise nach Abzug des übersteigenden Einkommens (wie § 5 Abs 1).
 
@@ -220,54 +232,70 @@ def wortlautUnterhalt (ganzKjh ganzSonstigOeffentlich : Bool) : Bool := !ganzKjh
 theorem sozialwaise_wie_vollwaise (s : Datum) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
     (h : l.volljaehrig = false) (hz : sozialwaise l = true)
     (hg : l.grundversorgung = false) (ha : l.auslandsbeihilfeAnspruch = none) :
-    anspruch s l = some (l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
+    anspruch s .inland l = some (l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
       !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren &&
       l.lebensmittelpunktInland && !l.grundversorgung) := by
-  have ho : l.unterhaltGanzOeffentlich = false := by
-    simp [sozialwaise] at hz; exact hz.1.2
-  simp [anspruch, voraussetzungen, hs, h, hz, ho, hg, ha, Bool.and_assoc]
+  simp only [sozialwaise, Bool.and_eq_true, Bool.not_eq_true'] at hz
+  obtain ⟨⟨he, ho⟩, hv⟩ := hz
+  simp only [anspruch, ortGenuegt, voraussetzungen, sozialwaise, hs, h, he, ho, hv, hg, ha]
+  cases l.wohnsitzOderAufenthaltInland <;> cases l.lebensmittelpunktInland <;> cases l.staatsangehoerigkeitErfuellt <;>
+    cases l.unterhaltVomEhegattenZuLeisten <;> cases l.andererPersonZuGewaehren <;> simp
 
 /-- Die Ausnahme des Abs 6 trifft die Vollwaisen nicht. -/
-theorem strafvollzug_nur_sozialwaise (s : Datum) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
+theorem strafvollzug_nur_sozialwaise (s : Datum) (a : Ausland.Aufenthalt) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
     (h : l.volljaehrig = false) (hv : vollwaise l.vater l.mutter = true) :
-    anspruch s { l with strafvollzug := true } = anspruch s { l with strafvollzug := false } := by
-  simp [anspruch, voraussetzungen, hs, h, hv]
+    anspruch s a { l with strafvollzug := true } = anspruch s a { l with strafvollzug := false } := by
+  simp [anspruch, ortGenuegt, voraussetzungen, hs, h, hv]
 
 /-- Nach dem Wortlaut genügte, dass eine Quelle nicht alles trägt; nach der Rechtsprechung schließt die gänzliche Tragung aus. -/
 theorem wortlaut_und_rechtsprechung :
     wortlautUnterhalt true false = true ∧
-    anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, none, true, false⟩ = some false := by
+    anspruch ⟨2026, 12, 25⟩ .inland ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, none, true, false⟩ = some false := by
   decide
 
 /-- Eine Vollwaise mit Wohnsitz im Inland. -/
 def musterVollwaise : AnspruchLage := ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, false, none, true, false⟩
 
-example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some true := by decide
-example : anspruch ⟨2025, 12, 31⟩ musterVollwaise = none := by decide
-example : anspruch ⟨2026, 1, 1⟩ musterVollwaise = some true := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with staatsangehoerigkeitErfuellt := false } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with auslandsbeihilfeAnspruch := some .drittstaat } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } = none := by decide
-example : anspruch ⟨2026, 12, 25⟩ { ({ musterVollwaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } : AnspruchLage)
+example : anspruch ⟨2026, 12, 25⟩ .inland musterVollwaise = some true := by decide
+example : anspruch ⟨2025, 12, 31⟩ .inland musterVollwaise = none := by decide
+example : anspruch ⟨2026, 1, 1⟩ .inland musterVollwaise = some true := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with staatsangehoerigkeitErfuellt := false } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with auslandsbeihilfeAnspruch := some .drittstaat } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } = none := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { ({ musterVollwaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } : AnspruchLage)
     with wohnsitzOderAufenthaltInland := false } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with volljaehrig := true } = none := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with wohnsitzOderAufenthaltInland := false } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with unterhaltVomEhegattenZuLeisten := true } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with andererPersonZuGewaehren := true } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false, none, true, false⟩ = some false := by
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with volljaehrig := true } = none := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with wohnsitzOderAufenthaltInland := false } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with unterhaltVomEhegattenZuLeisten := true } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with andererPersonZuGewaehren := true } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false, none, true, false⟩ = some false := by
   decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with lebensmittelpunktInland := false } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with grundversorgung := true } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
-example : anspruch ⟨2026, 10, 16⟩ { musterVollwaise with grundversorgung := true } = none := by decide
-example : anspruch ⟨2026, 10, 17⟩ { musterVollwaise with grundversorgung := true } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with lebensmittelpunktInland := false } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with grundversorgung := true } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
+example : anspruch ⟨2026, 10, 16⟩ .inland { musterVollwaise with grundversorgung := true } = none := by decide
+example : anspruch ⟨2026, 10, 17⟩ .inland { musterVollwaise with grundversorgung := true } = some false := by decide
+
+/-- Eine minderjährige Vollwaise, die ständig im EWR lebt und im Inland weder Wohnsitz noch Lebensmittelpunkt hat: offen, nicht
+    `false`; in einem Drittstaat kein Anspruch. Fehlt eine andere Voraussetzung, bleibt es überall beim Nein. -/
+theorem waise_im_ewr_offen :
+    let ausland : AnspruchLage := { musterVollwaise with wohnsitzOderAufenthaltInland := false, lebensmittelpunktInland := false }
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat ausland = none ∧ anspruch ⟨2026, 12, 25⟩ .schweiz ausland = none ∧
+    anspruch ⟨2026, 12, 25⟩ .drittstaat ausland = some false ∧ anspruch ⟨2026, 12, 25⟩ .inland ausland = some false ∧
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat musterVollwaise = some true ∧ anspruch ⟨2026, 12, 25⟩ .schweiz musterVollwaise = none ∧
+    anspruch ⟨2026, 12, 25⟩ .drittstaat musterVollwaise = some false ∧
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat { ausland with andererPersonZuGewaehren := true } = some false ∧
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat { musterVollwaise with wohnsitzOderAufenthaltInland := false } = none ∧
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat { musterVollwaise with lebensmittelpunktInland := false } = none ∧
+    anspruch ⟨2026, 12, 25⟩ .ewrStaat { ausland with auslandsbeihilfeAnspruch := some .drittstaat } = some false := by decide
+
 example : vollwaise .nichtFestgestellt .verschollen = true ∧ vollwaise .verstorben .lebtBekannt = false ∧
     vollwaise .lebtBekannt .verstorben = false := by decide
 example : sozialwaise { musterVollwaise with strafvollzug := true } = false := by decide
-example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := true } =
-    anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := false } :=
-  strafvollzug_nur_sozialwaise _ _ (by decide) rfl (by decide)
-example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some (true && true && !false && !false && true && !false) :=
+example : anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with strafvollzug := true } =
+    anspruch ⟨2026, 12, 25⟩ .inland { musterVollwaise with strafvollzug := false } :=
+  strafvollzug_nur_sozialwaise _ _ _ (by decide) rfl (by decide)
+example : anspruch ⟨2026, 12, 25⟩ .inland musterVollwaise = some (true && true && !false && !false && true && !false) :=
   sozialwaise_wie_vollwaise _ _ (by decide) rfl (by decide) rfl rfl
 example : jahresbeihilfeCent 240480 17212 true = 240480 ∧ jahresbeihilfeCent 240480 17312 true = 230480 ∧
     jahresbeihilfeCent 240480 30000 false = 240480 := by decide

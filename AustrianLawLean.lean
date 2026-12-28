@@ -1980,6 +1980,7 @@ import AustrianLawLean.FLAG.Studienzeit
 import AustrianLawLean.FLAG.Ueberbrueckung
 import AustrianLawLean.FLAG.Verlaengerung
 import AustrianLawLean.FLAG.Waisen
+import AustrianLawLean.FLAG.WaisenVolljaehrig
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
@@ -2183,6 +2184,7 @@ import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.FamilienbeihilfeAntrag
 import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
+import AustrianLawLean.Fragen.FamilienbeihilfeWaisen
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
@@ -2410,6 +2412,7 @@ import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
+import AustrianLawLean.Fragen.Kraftfahrlinien
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.KrankenanstaltenBewilligung
@@ -2599,6 +2602,7 @@ import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulbegriff
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.Fragen.SchuleFuerBerufstaetige
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
 import AustrianLawLean.Fragen.SchulLeben
 import AustrianLawLean.Fragen.SchulMatura
@@ -3756,8 +3760,12 @@ import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.KFG.Zusatzlichter
 import AustrianLawLean.KFG.Zustaendigkeit
+import AustrianLawLean.KflG.Berufszugang
 import AustrianLawLean.KflG.Betrieb
+import AustrianLawLean.KflG.Erloeschen
+import AustrianLawLean.KflG.Haltestellen
 import AustrianLawLean.KflG.Konzession
+import AustrianLawLean.KflG.Pflichten
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
@@ -4894,7 +4902,11 @@ import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUG.Wiederholen
 import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.SchUG.Zeugnisse
+import AustrianLawLean.SchUGBKV.Aufnahme
+import AustrianLawLean.SchUGBKV.Beurteilung
 import AustrianLawLean.SchUGBKV.Dauer
+import AustrianLawLean.SchUGBKV.Pruefungen
+import AustrianLawLean.SchUGBKV.Verfahren
 import AustrianLawLean.Schutzgebiete.Beispiele
 import AustrianLawLean.Schutzgebiete.Formen
 import AustrianLawLean.Schutzgebiete.Uebersicht
