@@ -73,6 +73,12 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 
+/-- Fassungsbeginn der §§ 53, 54 und 57 (Neukundmachung). -/
+def ab2013 : Datum := ⟨2013, 1, 1⟩
+
+/-- Wert nur ab 1. 1. 2013, sonst `none`. -/
+def seit {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt ab2013 then none else some x
+
 /-! ## Einstufung der Straßen und Termine (§§ 53 bis 55) -/
 
 /-- Welche Hauptverkehrsstraßen oder Gebiete eine Pflicht trifft. -/
@@ -91,11 +97,11 @@ inductive Gruppe where
     @key 20000752/p53/abs2/satz1
     @nicht-modelliert 20000752/p53/abs1/satz2: Bekanntgabe durch die Gemeinden.
     @nicht-modelliert 20000752/p53/abs2/satz2: Bekanntgabe durch die Gemeinden. -/
-def ueberSchwelle (g : Gruppe) (kfzImJahr : Nat) : Option Bool :=
-  match g with
-  | .ueberSechs => some (decide (6000000 < kfzImJahr))
-  | .ueberDrei => some (decide (3000000 < kfzImJahr))
-  | .ballungsraum => none
+def ueberSchwelle (stichtag : Datum) (g : Gruppe) (verkehr : Nat) : Option (Option Bool) :=
+  seit stichtag (match g with
+    | .ueberSechs => some (decide (6000000 < verkehr))
+    | .ueberDrei => some (decide (3000000 < verkehr))
+    | .ballungsraum => none)
 
 /-- **§ 53 Abs 1 bis 3**: Termin der Feststellung.
     @key 20000752/p53/abs1/satz1
@@ -128,7 +134,8 @@ def planTermin : Gruppe → Datum
 /-- Ist eine Handlung am `tag` bis zum Termin `ende` („bis spätestens“) erfolgt? Bis zum Termin ja, danach bis zum nächsten Werktag offen
     (ob der Termin an einem freien Tag rückt, sagt das Gesetz nicht; **Lesart** mit Gegenlesart), später nein. -/
 def bisSpaetestens (k : Fristkalender) (ende tag : Datum) : Wertung :=
-  (Ende.aus ende.toTag (Regel.zivilrecht.ende k ende.toTag).spaet).rechtzeitig tag.toTag
+  if tag.jahr < 2000 then .ja -- liegt vor jedem Termin; Tageszahlen erst ab 2000
+  else (Ende.aus ende.toTag (Regel.zivilrecht.ende k ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- **§ 54 Abs 1**: Liegt die erste Lärmkarte der Gruppe rechtzeitig vor? -/
 def karteRechtzeitig (k : Fristkalender) (g : Gruppe) (tag : Datum) : Wertung := bisSpaetestens k (karteTermin g) tag
@@ -196,7 +203,8 @@ def stellungnahme (form : Form) (beginn ende tag : Datum) : Option Bool :=
 /-- **§ 55 Abs 4**: Darf eine Maßnahme in den Aktionsplan aufgenommen werden? Fällt sie nicht in die Zuständigkeit des Landes, nur mit
     Zustimmung der betroffenen Stelle. `true` heißt nur, dass Abs 4 nicht entgegensteht.
     @key 20000752/p55/abs4 -/
-def massnahmeNichtEntgegen (landZustaendig zustimmung : Bool) : Bool := landZustaendig || zustimmung
+def massnahmeNichtEntgegen (stichtag : Datum) (landZustaendig zustimmung : Bool) : Option Bool :=
+  seit stichtag (landZustaendig || zustimmung)
 
 /-- Die Angaben zur Umweltprüfung eines Aktionsplans. -/
 structure Plan where
@@ -224,16 +232,16 @@ def pflichtAbs1 (p : Plan) : Wertung :=
     @key 20000752/p57/abs3/satz1
     @key 20000752/p57/abs4/satz1
     @nicht-modelliert 20000752/p57/abs3/satz2: Verweis auf die Umwelterheblichkeitsprüfung nach § 9 Abs 2; das Ergebnis ist die Eingabe `erheblich`. -/
-def umweltpruefung (p : Plan) : Wertung :=
-  Wertung.oder (pflichtAbs1 p)
-    (Wertung.und (Wertung.und p.rahmenVorhaben p.erheblich) (Wertung.ofBool (!p.verordnungAusnahme)))
+def umweltpruefung (stichtag : Datum) (p : Plan) : Option Wertung :=
+  seit stichtag (Wertung.oder (pflichtAbs1 p)
+    (Wertung.und (Wertung.und p.rahmenVorhaben p.erheblich) (Wertung.ofBool (!p.verordnungAusnahme))))
 
 /-- **Geringfügigkeit befreit nur von Abs 1**: Setzt der Plan einen Rahmen für Vorhaben, hat er voraussichtlich erhebliche Auswirkungen und
     nimmt ihn keine Verordnung aus, so ist er zu prüfen, auch wenn er nur geringfügig geändert wird. -/
-theorem geringfuegig_befreit_nicht_von_abs3 (p : Plan) (hr : p.rahmenVorhaben = .ja) (he : p.erheblich = .ja)
-    (hv : p.verordnungAusnahme = false) : umweltpruefung p = .ja := by
-  unfold umweltpruefung pflichtAbs1
-  rw [hr, he, hv]
+theorem geringfuegig_befreit_nicht_von_abs3 (tag : Datum) (ht : tag.lt ab2013 = false) (p : Plan) (hr : p.rahmenVorhaben = .ja) (he : p.erheblich = .ja)
+    (hv : p.verordnungAusnahme = false) : umweltpruefung tag p = some .ja := by
+  unfold umweltpruefung seit pflichtAbs1
+  rw [ht, hr, he, hv]
   cases p.uvpRahmen <;> cases p.europaschutz <;> cases p.geringfuegigOderKlein <;> rfl
 
 /-- Ein Aktionsplan, der geringfügig geändert wird, ein Europaschutzgebiet berührt, keinen Rahmen für Vorhaben setzt. -/
@@ -241,9 +249,11 @@ def musterKlein : Plan := ⟨.nein, .ja, .ja, .nein, .ja, false⟩
 
 /-! ## Beispiele -/
 
-example : ueberSchwelle .ueberSechs 6000000 = some false ∧ ueberSchwelle .ueberSechs 6000001 = some true ∧
-    ueberSchwelle .ueberDrei 3000000 = some false ∧ ueberSchwelle .ueberDrei 3000001 = some true ∧
-    ueberSchwelle .ballungsraum 9 = none := by decide
+def tag2023 : Datum := ⟨2023, 5, 1⟩
+
+example : ueberSchwelle tag2023 .ueberSechs 6000000 = some (some false) ∧ ueberSchwelle tag2023 .ueberSechs 6000001 = some (some true) ∧
+    ueberSchwelle tag2023 .ueberDrei 3000000 = some (some false) ∧ ueberSchwelle tag2023 .ueberDrei 3000001 = some (some true) ∧
+    ueberSchwelle tag2023 .ballungsraum 9 = some none ∧ ueberSchwelle ⟨2012, 12, 31⟩ .ueberDrei 9 = none := by decide
 
 example : mitteilungBis .ueberSechs = ⟨2005, 6, 30⟩ ∧ mitteilungBis .ueberDrei = ⟨2008, 12, 30⟩ := by decide
 
@@ -274,15 +284,16 @@ example : stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023,
     stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 10, 3⟩ = none ∧
     stellungnahme .muendlich ⟨2023, 9, 4⟩ ⟨2023, 10, 2⟩ ⟨2023, 9, 10⟩ = none := by decide
 
-example : massnahmeNichtEntgegen false false = false ∧ massnahmeNichtEntgegen false true = true ∧
-    massnahmeNichtEntgegen true false = true := by decide
+example : massnahmeNichtEntgegen tag2023 false false = some false ∧ massnahmeNichtEntgegen tag2023 false true = some true ∧
+    massnahmeNichtEntgegen tag2023 true false = some true ∧ massnahmeNichtEntgegen ⟨2012, 1, 1⟩ true true = none := by decide
 
-example : umweltpruefung musterKlein = .nein := by decide
-example : umweltpruefung { musterKlein with geringfuegigOderKlein := .nein } = .ja := by decide
-example : umweltpruefung { musterKlein with rahmenVorhaben := .ja } = .ja := by decide
-example : umweltpruefung { musterKlein with rahmenVorhaben := .ja, verordnungAusnahme := true } = .nein := by decide
-example : umweltpruefung { musterKlein with europaschutz := .offen, geringfuegigOderKlein := .nein } = .offen := by decide
-example : umweltpruefung ⟨.nein, .nein, .ja, .ja, .ja, false⟩ = .ja :=
-  geringfuegig_befreit_nicht_von_abs3 _ rfl rfl rfl
+example : umweltpruefung tag2023 musterKlein = some .nein := by decide
+example : umweltpruefung tag2023 { musterKlein with geringfuegigOderKlein := .nein } = some .ja := by decide
+example : umweltpruefung tag2023 { musterKlein with rahmenVorhaben := .ja } = some .ja := by decide
+example : umweltpruefung tag2023 { musterKlein with rahmenVorhaben := .ja, verordnungAusnahme := true } = some .nein := by decide
+example : umweltpruefung tag2023 { musterKlein with europaschutz := .offen, geringfuegigOderKlein := .nein } = some .offen := by decide
+example : umweltpruefung ⟨2012, 6, 1⟩ musterKlein = none := by decide
+example : umweltpruefung tag2023 ⟨.nein, .nein, .ja, .ja, .ja, false⟩ = some .ja :=
+  geringfuegig_befreit_nicht_von_abs3 _ (by decide) _ rfl rfl rfl
 
 end AustrianLawLean.VbgStrG.Umgebungslaerm
