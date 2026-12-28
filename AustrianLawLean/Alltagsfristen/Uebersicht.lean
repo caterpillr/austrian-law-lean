@@ -16,6 +16,7 @@ import AustrianLawLean.VbgBestG.Grab
 import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
@@ -54,6 +55,7 @@ import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.FSGPV.Pruefungsgebuehr15
@@ -219,6 +221,8 @@ inductive Zeile
   | organmandat
   | vorstellung
   | vorlageantrag
+  | sozialhilfeBeschwerdeBgld
+  | sozialhilfeBescheidBgld
   | finanzamtBeschwerde
   | finanzamtVorlage
   | arbeitnehmerveranlagung
@@ -339,6 +343,8 @@ inductive Zeile
   | anfechtungIrrtum
   | rekursAusserstreit
   | aufteilung
+  | kjhtMassnahme
+  | kjhtMassnahmeBeendet
   | betretungsverbot
   | beihilfeRueckwirkend
   | beihilfeMelden
@@ -374,6 +380,8 @@ def dauer : Zeile → Dauer
   | .organmandat => .wochen 2
   | .vorstellung => .wochen 2
   | .vorlageantrag => .wochen 2
+  | .sozialhilfeBeschwerdeBgld => .wochen 4
+  | .sozialhilfeBescheidBgld => .monate 2
   | .finanzamtBeschwerde => .monate 1
   | .finanzamtVorlage => .monate 1
   | .arbeitnehmerveranlagung => .jahre 5
@@ -498,6 +506,8 @@ def dauer : Zeile → Dauer
   | .selbstFreiwillig => .jahre 1
   | .selbstErklaerung => .monate 6
   | .aufteilung => .jahre 1
+  | .kjhtMassnahme => .wochen 4
+  | .kjhtMassnahmeBeendet => .monate 3
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
   | .beihilfeMelden => .monate 1
@@ -628,6 +638,8 @@ inductive Beginn
   | geburtstermin
   | rechtskraftScheidung
   | anordnung
+  | beginnMassnahme
+  | endeMassnahme
   | endeArbeitsverhaeltnis
   | beginnErstesArbeitsverhaeltnis
   | todAnwartschaft
@@ -643,12 +655,14 @@ inductive Beginn
   | einlangenAnsuchen
   | letzteKursbestaetigung
   | fortbildungsfristBeginn
+  | leistungOderAenderung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
-  | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag => .zustellung
+  | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
+  | .sozialhilfeBescheidBgld => .leistungOderAenderung
   | .anonymverfuegung => .ausfertigung
   | .organmandat => .uebergabeMandat
   | .finanzamtBeschwerde | .finanzamtVorlage => .bekanntgabe
@@ -748,6 +762,8 @@ def beginn : Zeile → Beginn
   | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
   | .aufteilung => .rechtskraftScheidung
+  | .kjhtMassnahme => .beginnMassnahme
+  | .kjhtMassnahmeBeendet => .endeMassnahme
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
@@ -789,9 +805,10 @@ inductive Frei
 
 def frei : Zeile → Frei
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
-  | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung => .auchHeiligabend
+  | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
   | .rekursAusserstreit => .ohneHeiligabend
+  | .kjhtMassnahme | .kjhtMassnahmeBeendet => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
   | .mietzinsUeberpruefung | .wohnungszusage | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum
@@ -810,7 +827,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1270,6 +1287,18 @@ theorem dauer_passt_firma :
     UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = some .nein ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ((dauer .jahresabschlussEinreichen).ab ⟨2026, 12, 31⟩) = .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein := by decide +kernel
+
+/-- § 43 Abs 2 und § 42 Abs 1 und 6 Bgld. SHG 2024: Die beiden Zeilen zur Sozialhilfe, auch mit dem 24. Dezember, und dass es
+    außer bei Unterbringung und Sucht Leistungen frühestens ab dem Antrag gibt. -/
+theorem dauer_passt_sozialhilfe_bgld :
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sozialhilfeBeschwerdeBgld).ab ⟨2027, 1, 12⟩) = .ja ∧
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 10⟩ = .nein ∧
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = .ja ∧ frei .sozialhilfeBeschwerdeBgld = .auchHeiligabend ∧
+    BgldSHG.Verfahren.bescheidVerlangenRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sozialhilfeBescheidBgld).ab ⟨2027, 1, 12⟩) = .ja ∧
+    BgldSHG.Verfahren.bescheidVerlangenRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 13⟩ = .nein ∧
+    BgldSHG.Verfahren.fruehesterTag .bestattung ⟨2027, 1, 12⟩ = some ⟨2027, 1, 12⟩ ∧
+    BgldSHG.Verfahren.fruehesterTag .unterbringung ⟨2027, 1, 12⟩ = none ∧
+    BgldSHG.Verfahren.fruehesterTag .sucht ⟨2027, 1, 12⟩ = none := by decide +kernel
 
 /-! ## Der 24. Dezember 2026 (Donnerstag) -/
 
@@ -2075,6 +2104,14 @@ theorem grabverlaengerung_hinweis :
     NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2027, 12, 31⟩ = some .ja ∧
     NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2028, 1, 10⟩ = some .nein := by
   decide +kernel
+
+/-- Vorläufige Maßnahme der Jugendhilfe (§ 107a AußStrG): vier Wochen ab Beginn, nach ihrem Ende drei Monate. Beginn am Montag,
+    11. Jänner 2027, letzter Tag Montag, 8. Februar; Ende am Dienstag, 12. Jänner, letzter Tag Montag, 12. April. -/
+theorem dauer_passt_kjht_massnahme :
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsfristEnde107a1 Grundlagen.Fristende.kalender2026 ⟨2027, 1, 11⟩ =
+      ((dauer .kjhtMassnahme).ab ⟨2027, 1, 11⟩).toTag ∧
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsfristEnde107a2 Grundlagen.Fristende.kalender2026 ⟨2027, 1, 12⟩ =
+      ((dauer .kjhtMassnahmeBeendet).ab ⟨2027, 1, 12⟩).toTag := by decide +kernel
 
 /-- § 50 Abs 1 Vorarlberger Bestattungsgesetz: fällig einen Monat nach Zustellung des Bescheides. -/
 theorem friedhofsgebuehr_hinweis :

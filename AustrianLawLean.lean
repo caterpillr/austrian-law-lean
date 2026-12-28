@@ -984,8 +984,11 @@ import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Strafen
+import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
+import AustrianLawLean.BgldSHG.Leistungen
+import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BgldStrG.Anrainer
 import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Baulast
@@ -2328,6 +2331,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -2547,6 +2551,7 @@ import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialgericht
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
+import AustrianLawLean.Fragen.SozialhilfeBurgenland
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
@@ -4964,10 +4969,16 @@ import AustrianLawLean.StKAG.Betrieb
 import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
+import AustrianLawLean.StKJHG.Adoption
+import AustrianLawLean.StKJHG.Anwaltschaft
 import AustrianLawLean.StKJHG.Auskunft
+import AustrianLawLean.StKJHG.Einrichtungen
+import AustrianLawLean.StKJHG.Erziehungshilfen
 import AustrianLawLean.StKJHG.JungeErwachsene
+import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
+import AustrianLawLean.StKJHG.Zustaendigkeit
 import AustrianLawLean.StLSG.Hundekunde
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StLSG.Tatbestaende

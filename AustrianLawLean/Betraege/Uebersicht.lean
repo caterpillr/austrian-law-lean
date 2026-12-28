@@ -1,4 +1,5 @@
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.KFG.Autoimport
@@ -477,5 +478,12 @@ theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verk
 theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide
 theorem zeileFuehrerscheinVerlaengerung : fuehrerscheinVerlaengerung .j2026 = [1600] ∧ fuehrerscheinVerlaengerung .j2027 = [1600] := by decide
 theorem zeileVerkehrscoaching : verkehrscoaching .j2026 = [3300, 6600] ∧ verkehrscoaching .j2027 = [3300, 6600] := by decide
+
+/-- § 10 Abs 3 Bgld. SHG 2024: Das Schonvermögen ist das Sechsfache des Höchstsatzes (hier Eingabe 1 000 Euro): 6 000 Euro bleiben
+    frei, darüber wird gezählt, und erst seit dem 30. Dezember 2025. -/
+theorem schonvermoegen_bgld :
+    BgldSHG.Anspruch.ueberSchonvermoegenCent ⟨2025, 12, 30⟩ 600000 100000 = some 0 ∧
+    BgldSHG.Anspruch.ueberSchonvermoegenCent ⟨2026, 1, 15⟩ 700000 100000 = some 100000 ∧
+    BgldSHG.Anspruch.ueberSchonvermoegenCent ⟨2025, 12, 29⟩ 600000 100000 = none := by decide
 
 end AustrianLawLean.Betraege.Uebersicht

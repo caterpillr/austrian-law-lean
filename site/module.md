@@ -989,8 +989,11 @@
 | [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal`, `bgld_angezeigt_ab_2027` |
 | [`BgldRDG/Kosten.lean`](AustrianLawLean/BgldRDG/Kosten.lean) | § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang` (beide liest die Definition ab) |
 | [`BgldRDG/Strafen.lean`](AustrianLawLean/BgldRDG/Strafen.lean) | § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor_bgld_rettung`, `nichtGeregelt_vor_inkrafttreten` |
+| [`BgldSHG/Anspruch.lean`](AustrianLawLean/BgldSHG/Anspruch.lean) | §§ 6, 7, 9 bis 13 Bgld. SHG 2024 (persönliche Voraussetzungen, Einkommen, Lebensunterhalt, Bestattungskosten, Darlehen) | `sechs_monate_ohne_anspruch`, `kostenbeitrag_hoechstens_kosten` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
+| [`BgldSHG/Leistungen.lean`](AustrianLawLean/BgldSHG/Leistungen.lean) | §§ 15 bis 17, 19, 33 Bgld. SHG 2024 (Unterbringung, Suchtkranke, Förderung pflegender Personen, Frauen- und Sozialhäuser) | `selbstbehalt_antiton`, `fachkraft_nie_haeufiger` |
+| [`BgldSHG/Verfahren.lean`](AustrianLawLean/BgldSHG/Verfahren.lean) | §§ 21, 38, 39, 42, 43, 48 Bgld. SHG 2024 (Ruhen, Antrag, Zuständigkeit, Fristen, Beschwerde, Neubemessung) | `strafhaft_ruht_nie_mit_anspruch`, `minderung_nie_vor_juli` |
 | [`BgldStrG/Anrainer.lean`](AustrianLawLean/BgldStrG/Anrainer.lean) | §§ 3, 24, 33, 34, 35, 41 Bgld. StraßenG 2005 (stillschweigende Widmung, Planungsgebiet, Nachbarpflichten, Anschlüsse, Strafen) | `zwanzig_jahre_grenze`, `sachschaden_ohne_verschulden`, `bgld_strafe_vorrang` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
 | [`BgldStrG/Baulast.lean`](AustrianLawLean/BgldStrG/Baulast.lean) | §§ 7, 10 bis 14, 42 Abs 2 Bgld. Straßengesetz 2005 (Baulast, Ortsgebiet, Winterdienst, Mehrkosten) | `winterdienstEntfallMoeglich_gdw`, `gehsteig_geteilt`, `grenzstrasse_haelften` |
@@ -4195,10 +4198,16 @@
 | [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
+| [`StKJHG/Adoption.lean`](AustrianLawLean/StKJHG/Adoption.lean) | §§ 36 Abs 1, 3 bis 5, 37, 38 StKJHG | `stkjhg_vorstrafe_schliesst_eignung_aus`, `stkjhg_vermittlung_nur_traeger` |
+| [`StKJHG/Anwaltschaft.lean`](AustrianLawLean/StKJHG/Anwaltschaft.lean) | §§ 39, 40 StKJHG | `stkjhg_ohne_neubestellung_weiter` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
+| [`StKJHG/Einrichtungen.lean`](AustrianLawLean/StKJHG/Einrichtungen.lean) | §§ 7, 9, 32, 50 Abs 3 bis 5 StKJHG | `stkjhg_ein_fehlendes_merkmal_nicht_geeignet`, `stkjhg_widerruf_geht_maengeln_vor`, `stkjhg_ohne_antrag_keine_bewilligung` |
+| [`StKJHG/Erziehungshilfen.lean`](AustrianLawLean/StKJHG/Erziehungshilfen.lean) | §§ 24 bis 30, 50 Abs 1 StKJHG | `stkjhg_keine_hilfe_ohne_hilfeplan`, `stkjhg_ohne_zustimmung_nie_vereinbarung` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
+| [`StKJHG/Kostentragung.lean`](AustrianLawLean/StKJHG/Kostentragung.lean) | §§ 42, 43, 45 StKJHG | `stkjhg_beratung_immer_unentgeltlich`, `stkjhg_zuschuss_nie_vor_antrag`, `stkjhg_zuschuss_hoechstens_pflegekindergeld` |
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
 | [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
+| [`StKJHG/Zustaendigkeit.lean`](AustrianLawLean/StKJHG/Zustaendigkeit.lean) | §§ 4, 6 StKJHG | `stkjhg_ohne_bezug_nein`, `stkjhg_gefahr_genuegt_aufenthalt` |
 | [`StLSG/Hundekunde.lean`](AustrianLawLean/StLSG/Hundekunde.lean) | § 1 Stmk. Hundekundenachweis-Verordnung | `stmk_hundekunde_vier_stunden` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
 | [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung` |
