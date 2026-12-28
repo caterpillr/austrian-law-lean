@@ -55,7 +55,7 @@ theorem schweigen_der_behoerde :
     Gebiete.lehrkraefteErlaubt Fristende.kalender2026 ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 31⟩ = .ja := by decide
 
 /-- **Darf die Schischule Kinderbetreuungspersonen auch auf geführten Touren im freien Schiraum einsetzen?** Nein: § 7 Abs 2 nennt sie nur für
-    den Unterricht. -/
+    den Unterricht, und § 10 Abs 1 nur zum Unterweisen von Kindern bis zum 7. Lebensjahr auf Pisten und Loipen. -/
 theorem betreuer_auf_tour :
     Gebiete.darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum = .nein := by decide
 
