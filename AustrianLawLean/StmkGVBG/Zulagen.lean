@@ -18,8 +18,8 @@ vorübergehende Verwendung ununterbrochen länger als einen Monat dauert.“
 
 **§ 21a GVBG (LST40027502).** Abs 3: Die Verwendungsentschädigung nach Abs 1 Z 1 ist „mit zwei Vorrückungsbeträgen der
 Entlohnungsgruppe zu bemessen“. Abs 4: Sie darf bei Abs 1 Z 2 „100%“ und bei Abs 2 „80 %“ des Gehaltes der Gehaltsstufe 2 der
-Dienstklasse V nicht übersteigen, zusammen 100 %. Abs 6: bei selbst zu vertretender Abberufung tritt die niedrigere an die
-Stelle oder sie entfällt, „für die Zeit nach dem Ablauf des Monats“. Abs 7: sonst wird sie eingestellt, und ohne neue
+Dienstklasse V nicht übersteigen, zusammen 100 %. Abs 6: bei selbst zu vertretender Abberufung oder wenn eine befristete
+Bestellung ohne Weiterbestellung endet, tritt die niedrigere an die Stelle oder sie entfällt, „für die Zeit nach dem Ablauf des Monats“. Abs 7: sonst wird sie eingestellt, und ohne neue
 Verwendungsentschädigung gebührt eine Ergänzungszulage „ab einem mindestens dreijährigen Bezug der Verwendungsentschädigung im
 Ausmaß von 75 %“ und „ab einem mindestens sechsjährigen Bezug der Verwendungsentschädigung im Ausmaß von 100 %“, die „mit
 nachfolgenden Vorrückungen, Überstellungen, Zulagen und Verwendungsentschädigungen gegenzurechnen“ ist. Abs 8: nicht zu
@@ -44,11 +44,13 @@ davor `none`; § 19 Abs 5 (ab 1. Dezember 1972) und § 23 haben keinen Stichtag.
 * **Dienstklasse V, Gehaltsstufe 2:** Der Bezugsbetrag in Cent ist Eingabe.
 * **Sonderzahlung:** Die Hälfte wird nach § 20 Abs 3 auf zehn Cent gerundet. Wie der „entsprechende Teil“ zu bemessen ist, sagt
   der Text nicht (`none`).
-* **Länger als ein Monat:** Ab dem 1. einer Frist gerechnet dauert die Verwendung länger, wenn sie mindestens bis zum
+* **Länger als ein Monat:** Vom ersten Tag an gerechnet dauert die Verwendung länger, wenn sie mindestens bis zum
   entsprechenden Tag des Folgemonats reicht. Fehlt dieser Tag (Beginn am Monatsende), ist der Fall offen.
-* **Dreijähriger Bezug:** 36 Monate, sechsjähriger 72 Monate.
+* **Drei und sechs Jahre Bezug:** vollendet, wenn der Tag nach dem letzten Bezugstag den entsprechenden Jahrestag des Beginns
+  erreicht.
 * **Abs 6 ohne niedrigere neue Entschädigung:** Ist die neue gleich hoch oder höher, ordnet Abs 6 nichts an (`none`).
-* **Urlaubsvertretung (Abs 10):** Ob die 29 Tage auch Tage der Urlaubsvertretung zählen, ist offen.
+* **Urlaubsvertretung (Abs 10):** Fällt ein Teil der Tage in eine Urlaubsvertretung, ist offen, ob und wofür eine Abgeltung
+  gebührt.
 
 ## Rechtsprechung
 
@@ -57,9 +59,8 @@ keine. Wortsuchen und das Landesverwaltungsgericht wurden nicht abgefragt.
 
 ## Befunde
 
-* **Deckel bei zwei Verwendungsentschädigungen (`zusammen_hoechstens_basis`):** Auch wenn jede für sich zulässig ist, dürfen
-  beide zusammen das Gehalt der Dienstklasse V, Gehaltsstufe 2 nicht übersteigen.
-* **Ergänzungszulage (`ergaenzung_monoton`):** Ein längerer Bezug verkleinert sie nie.
+* **Standesamt (`promille_monoton`):** Der Satz der Aufwandsentschädigung sinkt mit mehr Einwohnern nie.
+* **Ergänzungszulage (`sechs_jahre_nie_weniger`):** Der sechsjährige Bezug bringt nie weniger als der dreijährige.
 
 ## Nicht modelliert
 
@@ -68,12 +69,24 @@ keine. Wortsuchen und das Landesverwaltungsgericht wurden nicht abgefragt.
   Zuwendungen).
 * § 21a Abs 1 Z 1 und 2 und Abs 2 (ob die Voraussetzungen dauernd vorliegen und ob der Gemeinderat sie feststellt), Abs 5, Abs 9
   (Bemessung bei Teilzeit).
+@nicht-modelliert 20001642/p17/abs1: Aufzählung der Bezüge; die Zurechnung der Zulagen zum Monatsentgelt steht in den Docstrings.
+@nicht-modelliert 20001642/p17/abs3: Benachteiligungsverbot mit Verweis auf das StLGBG 2023.
+@nicht-modelliert 20001642/p19/abs1: Entlohnungsgruppen (Katalog).
+@nicht-modelliert 20001642/p19/abs2: Begriffe der Arbeiterverwendungen.
+@nicht-modelliert 20001642/p19/abs3: Tabelle, die nach § 19a durch Verordnung geändert wird.
+@nicht-modelliert 20001642/p19/abs4: Verwendungszulage durch Gemeinderatsbeschluss bis 8 vH, Ermessen.
+@nicht-modelliert 20001642/p21a/abs1: Voraussetzungen, die der Gemeinderat feststellt.
+@nicht-modelliert 20001642/p21a/abs2: Ermessen („kann“) bei besonderer Belastung; nur der Deckel des Abs 4 ist modelliert.
+@nicht-modelliert 20001642/p21a/abs5: Einstellung oder Neubemessung bei Überstellung oder Änderung, ohne Maß.
+@nicht-modelliert 20001642/p21a/abs9: Bemessung bei herabgesetzter Beschäftigung, Wertung.
+@nicht-modelliert 20001642/p21b/abs2: Volle Höhe bei Teilzeit; Verweis auf MSchG und EKUG.
+* § 21b Abs 3 Satz 1 (Zuerkennung der Trauungsentschädigung: „kann“, nur ohne andere Abgeltung).
 * § 21b Abs 2 (volle Höhe bei Teilzeit; Verweis auf das MSchG und das EKUG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17 Abs 2, 19 Abs 5, 21a, 21b, 23 GVBG (Steiermark) | `zusammen_hoechstens_basis`, `ergaenzung_monoton`, `abgeltung_deckel`
+-- Modultabelle: §§ 17 Abs 2, 19 Abs 5, 21a, 21b, 23 GVBG (Steiermark) | `sechs_jahre_nie_weniger`, `promille_monoton`
 
 namespace AustrianLawLean.StmkGVBG.Zulagen
 
@@ -82,7 +95,7 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Sonderzahlung (§ 17 Abs 2) -/
 
-/-- § 17 Abs 2: Sonderzahlung in Cent für ein Vierteljahr mit ununterbrochen vollem Monatsentgelt und Kinderzulage; `none`
+/-- § 17 Abs 2: `entgelt` umfasst nach § 17 Abs 1 auch Dienstzulagen und Ergänzungszulage. Sonderzahlung in Cent für ein Vierteljahr mit ununterbrochen vollem Monatsentgelt und Kinderzulage; `none`
 sonst (der „entsprechende Teil“ ist nicht bestimmt) und vor dem 20. August 2002. `entgelt`, `kinder`: Beträge des Monats der
 Auszahlung.
 
@@ -133,7 +146,7 @@ Dienstklasse V, Gehaltsstufe 2, samt Teuerungszulage.
 def imRahmen (basis z2 a2 : Nat) : Bool :=
   decide (z2 ≤ basis) && decide (a2 * 100 ≤ basis * 80) && decide (z2 + a2 ≤ basis)
 
-/-- Im Rahmen ist die Summe nie höher als die Basis. -/
+/-- Ausgewiesen (folgt aus der Definition): Im Rahmen ist die Summe nie höher als die Basis. -/
 theorem zusammen_hoechstens_basis (basis z2 a2 : Nat) (h : imRahmen basis z2 a2 = true) : z2 + a2 ≤ basis := by
   simp [imRahmen] at h; omega
 
@@ -157,23 +170,29 @@ def nichtZuVertreten : Grund → Wertung
   | .krankheitVorsatz => .offen
   | .anderer => .offen
 
-/-- § 21a Abs 6: Verwendungsentschädigung für die Zeit nach dem Monat der selbst zu vertretenden Abberufung. `neu`: für die neue
+/-- § 21a Abs 6: Verwendungsentschädigung für die Zeit nach dem Monat der selbst zu vertretenden Abberufung oder des Ablaufs
+einer befristeten Bestellung ohne Weiterbestellung. `neu`: für die neue
 Verwendung vorgesehene, `none` wenn keine. `none` als Ergebnis: Abs 6 ordnet nichts an.
 
 @key 20001642/p21a/abs6 -/
-def nachSelbstVertretener (alt : Nat) (neu : Option Nat) : Option Nat :=
+def nachAbberufungOderAblauf (alt : Nat) (neu : Option Nat) : Option Nat :=
   match neu with
   | none => some 0
   | some n => if n < alt then some n else none
 
-/-- § 21a Abs 7: Ergänzungszulage in Cent nach nicht zu vertretender Abberufung, ab dem folgenden Monatsersten. `monate`: Dauer
-des bisherigen Bezugs; `neueVorgesehen`: für die neue Verwendung ist eine Entschädigung vorgesehen.
+/-- § 21a Abs 7: Wurde die Entschädigung vom `beginn` bis einschließlich `letzterTag` mindestens `n` Jahre bezogen? -/
+def mindestensJahre (beginn letzterTag : Datum) (n : Nat) : Bool := (beginn.plusJahre n).le letzterTag.folgetag
+
+/-- § 21a Abs 7: Ergänzungszulage in Cent (nach § 20 Abs 3 auf zehn Cent gerundet) nach nicht zu vertretender Abberufung, ab
+dem folgenden Monatsersten. `dreiJahre`, `sechsJahre`: Mindestbezug erreicht (`mindestensJahre`); `neueVorgesehen`: für die neue
+Verwendung ist eine Entschädigung vorgesehen; `befristungAbgelaufen`: die befristete Bestellung endete ohne Weiterbestellung
+(dann gilt Abs 6, nicht Abs 7).
 
 @key 20001642/p21a/abs7 -/
-def ergaenzung (alt monate : Nat) (neueVorgesehen : Bool) : Nat :=
-  if neueVorgesehen then 0
-  else if 72 ≤ monate then alt
-  else if 36 ≤ monate then alt * 75 / 100
+def ergaenzung (alt : Nat) (dreiJahre sechsJahre neueVorgesehen befristungAbgelaufen : Bool) : Nat :=
+  if neueVorgesehen || befristungAbgelaufen then 0
+  else if sechsJahre then Bezug.aufZehnCent alt
+  else if dreiJahre then Bezug.aufZehnCent (alt * 75 / 100)
   else 0
 
 /-- § 21a Abs 7 letzter Satz: die Ergänzungszulage nach Gegenrechnung späterer Erhöhungen.
@@ -181,22 +200,21 @@ def ergaenzung (alt monate : Nat) (neueVorgesehen : Bool) : Nat :=
 @key 20001642/p21a/abs7 -/
 def ergaenzungRest (zulage spaetereErhoehungen : Nat) : Nat := zulage - spaetereErhoehungen
 
-/-- Ein längerer Bezug verkleinert die Ergänzungszulage nie. -/
-theorem ergaenzung_monoton (alt m n : Nat) (neu : Bool) (h : m ≤ n) : ergaenzung alt m neu ≤ ergaenzung alt n neu := by
-  unfold ergaenzung
-  cases neu
-  · simp only [Bool.false_eq_true, ↓reduceIte]
-    repeat' split
-    all_goals omega
-  · simp
+/-- Der sechsjährige Bezug bringt nie weniger als der dreijährige allein. -/
+theorem sechs_jahre_nie_weniger (alt : Nat) (neu ab : Bool) :
+    ergaenzung alt true false neu ab ≤ ergaenzung alt true true neu ab := by
+  unfold ergaenzung Bezug.aufZehnCent
+  cases neu <;> cases ab <;> simp
+  omega
 
-/-- § 21a Abs 10: Gebührt eine Verwendungsabgeltung? `tage`: aufeinander folgende Kalendertage insgesamt, `urlaubsTage`: davon
-Vertretung eines Bediensteten auf Erholungsurlaub.
+/-- § 21a Abs 10: Gebührt eine Verwendungsabgeltung für Dienste nach Abs 1 oder 2? `dauernd`: die Dienste werden dauernd
+geleistet (dann keine Abgeltung); `tage`: aufeinander folgende Kalendertage insgesamt, `urlaubsTage`: davon Vertretung eines
+Bediensteten auf Erholungsurlaub.
 
 @key 20001642/p21a/abs10 -/
-def abgeltungGebuehrt (tage urlaubsTage : Nat) : Wertung :=
-  if tage < 29 || tage ≤ urlaubsTage then .nein
-  else if 29 ≤ tage - urlaubsTage then .ja
+def abgeltungGebuehrt (dauernd : Bool) (tage urlaubsTage : Nat) : Wertung :=
+  if dauernd || tage < 29 || tage ≤ urlaubsTage then .nein
+  else if urlaubsTage = 0 then .ja
   else .offen
 
 /-- § 21a Abs 10: Höchstbetrag der Abgeltung neben der eigenen Entschädigung des ständigen Arbeitsplatzes.
@@ -204,7 +222,7 @@ def abgeltungGebuehrt (tage urlaubsTage : Nat) : Wertung :=
 @key 20001642/p21a/abs10 -/
 def abgeltungHoechstens (voruebergehend eigene : Nat) : Nat := voruebergehend - eigene
 
-/-- Abgeltung am Deckel und eigene Entschädigung zusammen übersteigen die des vorübergehenden Arbeitsplatzes nicht, wenn die
+/-- Ausgewiesen (folgt aus der Definition): Abgeltung am Deckel und eigene Entschädigung zusammen übersteigen die des vorübergehenden Arbeitsplatzes nicht, wenn die
 eigene nicht schon höher ist. -/
 theorem abgeltung_deckel (v e : Nat) (h : e ≤ v) : abgeltungHoechstens v e + e = v := by
   unfold abgeltungHoechstens; omega
@@ -236,7 +254,7 @@ theorem promille_monoton (a b : Nat) (h : a ≤ b) : promille a ≤ promille b :
 
 /-! ## Teilbeschäftigung (§ 23) -/
 
-/-- § 23: der Teil des Monatsentgelts, der der Arbeitszeit entspricht (Cent, ungerundet).
+/-- § 23: der Teil des Monatsentgelts (samt Dienst- und Ergänzungszulagen, § 17 Abs 1), der der Arbeitszeit entspricht (Cent, ungerundet).
 
 @key 20001642/p23 -/
 def teilentgelt (voll : Nat) (stunden vollzeit : Nat) : Option Rat :=
@@ -263,14 +281,17 @@ example : imRahmen 300000 300000 0 = true ∧ imRahmen 300000 0 240000 = true �
     imRahmen 300000 200000 200000 = false := by decide
 example : 100000 + 200000 ≤ 300000 := zusammen_hoechstens_basis 300000 100000 200000 (by decide)
 example : nichtZuVertreten .organisation = .ja ∧ nichtZuVertreten .anderer = .offen := by decide
-example : nachSelbstVertretener 50000 none = some 0 ∧ nachSelbstVertretener 50000 (some 30000) = some 30000 ∧
-    nachSelbstVertretener 50000 (some 60000) = none := by decide
-example : ergaenzung 100000 35 false = 0 ∧ ergaenzung 100000 36 false = 75000 ∧ ergaenzung 100000 71 false = 75000 ∧
-    ergaenzung 100000 72 false = 100000 ∧ ergaenzung 100000 72 true = 0 := by decide
-example : ergaenzung 100000 36 false ≤ ergaenzung 100000 72 false := ergaenzung_monoton _ _ _ _ (by decide)
+example : nachAbberufungOderAblauf 50000 none = some 0 ∧ nachAbberufungOderAblauf 50000 (some 30000) = some 30000 ∧
+    nachAbberufungOderAblauf 50000 (some 60000) = none := by decide
+example : mindestensJahre ⟨2020, 1, 1⟩ ⟨2022, 12, 31⟩ 3 = true ∧ mindestensJahre ⟨2020, 1, 1⟩ ⟨2022, 12, 30⟩ 3 = false ∧
+    mindestensJahre ⟨2020, 1, 1⟩ ⟨2025, 12, 31⟩ 6 = true ∧ mindestensJahre ⟨2020, 1, 1⟩ ⟨2025, 12, 30⟩ 6 = false := by decide
+example : ergaenzung 100000 false false false false = 0 ∧ ergaenzung 100000 true false false false = 75000 ∧
+    ergaenzung 100000 true true false false = 100000 ∧ ergaenzung 100000 true true true false = 0 ∧
+    ergaenzung 100000 true true false true = 0 ∧ ergaenzung 100007 true false false false = 75010 := by decide
+example : ergaenzung 100000 true false false false ≤ ergaenzung 100000 true true false false := sechs_jahre_nie_weniger _ _ _
 example : ergaenzungRest 75000 20000 = 55000 ∧ ergaenzungRest 75000 80000 = 0 := by decide
-example : abgeltungGebuehrt 28 0 = .nein ∧ abgeltungGebuehrt 29 0 = .ja ∧ abgeltungGebuehrt 40 40 = .nein ∧
-    abgeltungGebuehrt 40 20 = .offen := by decide
+example : abgeltungGebuehrt false 28 0 = .nein ∧ abgeltungGebuehrt false 29 0 = .ja ∧ abgeltungGebuehrt false 40 40 = .nein ∧
+    abgeltungGebuehrt false 40 1 = .offen ∧ abgeltungGebuehrt true 1000 0 = .nein := by decide
 example : abgeltungHoechstens 50000 20000 + 20000 = 50000 := abgeltung_deckel 50000 20000 (by decide)
 example : promille 1500 = 15 ∧ promille 1501 = 25 ∧ promille 3000 = 25 ∧ promille 3001 = 40 ∧ promille 10000 = 40 ∧
     promille 10001 = 55 := by decide

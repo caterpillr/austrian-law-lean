@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz Steiermark (GVBG 1962): Aufnahme (§§ 2 bis 4a, 7, 9b, 15)
@@ -21,15 +22,15 @@ Gemeinderat von den im Abs. 1 lit. a und b festgesetzten Voraussetzungen Nachsic
 unfähig sind“, sowie die „wegen eines Verbrechens überhaupt oder wegen eines Vergehens oder einer Übertretung aus Gewinnsucht
 oder gegen die öffentliche Sittlichkeit verurteilt worden sind“. Z 2: Entlassung aus einem öffentlichen Dienstverhältnis auf
 Grund eines Strafurteils oder Disziplinarerkenntnisses. Z 3: beschränkte Handlungsfähigkeit „aus einem anderen Grund als dem
-der Minderjährigkeit“. Abs 2: Wer die Aufnahme durch ungültige Dokumente oder Verschweigen erschlichen hat, „ist er zu
-entlassen“, wenn die Umstände nach Abs 1 ausschließen.
+der Minderjährigkeit“. Abs 2: Zu entlassen ist, wer die Aufnahme „durch Vorweis ungültiger
+Dokumente oder durch Verschweigung von Umständen erschlichen hat, die nach Abs. 1 die Aufnahme ausschließen“.
 
 **§ 4 GVBG (LST40027479).** Abs 1: Ehegatte, Verwandte in gerader Linie, „Seitenverwandte und Verschwägerte bis zum dritten
 Grad“ und Wahlverwandte eines Gemeindeorgans dürfen nicht aufgenommen werden, wenn sie diesem „dienstlich unmittelbar über- oder
 untergeordnet“ oder seiner unmittelbaren Kontrolle unterstellt wären. Abs 2: Entsteht das Hindernis später, ist durch Versetzung
 abzuhelfen; sonst hat der Bürgermeister dafür zu sorgen, dass die dienstlichen Belange nicht beeinträchtigt werden. Abs 3: „Ein
 Mitglied des Gemeinderates kann während seiner Funktionsdauer in der betreffenden Gemeinde nicht als Vertragsbediensteter
-aufgenommen werden.“ **§ 4a GVBG (LST40027480):** hoheitliche Verwendungen „sind österreichischen Staatsbürgern zuzuweisen.“
+aufgenommen werden.“ **§ 4a GVBG (LST40027480):** Verwendungen mit hoheitlichen Aufgaben und der Wahrnehmung allgemeiner Belange des Staates „sind österreichischen Staatsbürgern zuzuweisen.“
 
 **§ 7 GVBG (LST40027483).** Abs 2: Bei Verzug tritt der Dienstvertrag außer Kraft, „es sei denn, dass innerhalb von 2 Wochen,
 gerechnet von dem für den Dienstantritt vertraglich vorgesehenen Tag bzw. vom letzten Tag der für den Dienstantritt
@@ -45,17 +46,21 @@ Vorlage der entsprechenden Urkunden anzuzeigen.“
 
 ## Geltungsbeginn
 
-§§ 2, 7 Abs 5 und 9b stehen in der seit dem 14. Oktober 2020 geltenden Fassung (§ 43 Abs 17, LGBl. Nr. 90/2020). Die
-Prüfungen dieses Moduls rechnen einheitlich ab diesem Tag und geben davor `none`, auch für §§ 3, 4, 4a, 7 Abs 2 und 4 und 15,
-für die § 43 keine spätere Änderung nennt oder ein früheres Datum (§ 4a: 1. Jänner 1994, § 43 Abs 10; § 15: 25. September 2010,
+§§ 2 Abs 1a, 7 Abs 5 und 9b stehen in der seit dem 14. Oktober 2020 geltenden Fassung (§ 43 Abs 17, LGBl. Nr. 90/2020). Die
+Funktionen mit Datumsprüfung (`darfAufgenommenWerden`, `wiederholungZulaessig`, `anzeigeRechtzeitig`) rechnen ab diesem Tag
+und geben davor `none`; die übrigen nehmen kein Datum und gelten für die geltende Fassung. Für §§ 3, 4, 4a, 7 Abs 2 und 4 und 15
+nennt § 43 keine spätere Änderung oder ein früheres Datum (§ 4a: 1. Jänner 1994, § 43 Abs 10; § 15: 25. September 2010,
 § 43 Abs 14). Frühere Fassungen sind nicht gelesen.
 
 ## Lesarten
 
 * **Nachsicht und § 4a:** § 2 Abs 2 erlaubt Nachsicht von lit a, § 4a sagt „ausschließlich“ Österreichern zuzuweisen. Ob die
   Nachsicht bei einer hoheitlichen Verwendung wirkt, ist offen.
-* **Geburtstag am 29. Februar:** Ob das 18. Lebensjahr in einem Gemeinjahr am 28. Februar oder am 1. März vollendet ist, ist
-  am 28. Februar offen.
+* **18. Lebensjahr:** ab Beginn des Geburtstags (§§ 902 und 903 ABGB); nach einem Geburtstag am 29. Februar im Gemeinjahr am
+  28. Februar.
+* **§ 3 Abs 2:** Der Relativsatz ‚die nach Abs. 1 die Aufnahme ausschließen‘ gehört nach dem Satzbau nur zu den verschwiegenen
+  Umständen; die Erschleichung mit ungültigen Dokumenten führt ohne weiteres zur Entlassung. Die Gegenlesart verlangt auch dort
+  einen Grund nach Abs 1.
 * **Verschwägerte:** „bis zum dritten Grad“ gilt für Seitenverwandte und Verschwägerte.
 * **Fristen:** Welche Verschiebung das Ende einer Frist des § 7 Abs 2, § 9b Abs 3 oder § 15 trifft, ist Parameter (`Fristende.Regel`).
 * **Sonderurlaub:** „20 Wochenstunden“ als Gesamtausmaß von 20 Stunden bei Vollzeit.
@@ -72,8 +77,7 @@ den hier modellierten Paragraphen), VwGH und VfGH keine. Wortsuchen und das Land
 
 * **Minderjährige (`minderjaehrige_nur_mit_nachsicht`):** Die Klausel über die Zustimmung des gesetzlichen Vertreters wirkt nur,
   wenn der Gemeinderat vom Mindestalter Nachsicht erteilt hat, weil lit b das vollendete 18. Lebensjahr verlangt.
-* **Ausländische Staatsangehörige mit Nachsicht (`hoheitlich_trotz_nachsicht_offen`):** Für hoheitliche Verwendungen lässt das
-  Modell die Nachsicht offen.
+* **Dienstprüfung (`keine_dritte_wiederholung`):** Nach zwei Wiederholungen ist unabhängig vom Datum keine weitere zulässig.
 
 ## Nicht modelliert
 
@@ -83,11 +87,16 @@ den hier modellierten Paragraphen), VwGH und VfGH keine. Wortsuchen und das Land
 * § 7 Abs 1, 3 und 5 (Vorrückungsstichtag nach dem Recht der Landesvertragsbediensteten); ob § 7 Abs 4 dem Unionsrecht
   entspricht, ist nicht geprüft.
 * § 9b Abs 1 und 2 (Inhalt der Prüfung, Ersetzung durch vergleichbare Prüfungen).
+@nicht-modelliert 20001642/p7/abs1: Beginn laut Dienstvertrag, Eingabe.
+@nicht-modelliert 20001642/p7/abs3: Militärdienst als Dienstzeit, ohne Rechnung in diesem Modul.
+@nicht-modelliert 20001642/p7/abs5: Vorrückungsstichtag nach dem Recht der Landesvertragsbediensteten.
+@nicht-modelliert 20001642/p9b/abs1: Ziel und Teile der Prüfung.
+@nicht-modelliert 20001642/p9b/abs2: Wirkung und Ersetzung durch vergleichbare Prüfungen, Tatsache.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 bis 4a, 7, 9b, 15 GVBG (Steiermark) | `minderjaehrige_nur_mit_nachsicht`, `hoheitlich_trotz_nachsicht_offen`, `verurteilung_verbrechen_schliesst_aus`
+-- Modultabelle: §§ 2 bis 4a, 7, 9b, 15 GVBG (Steiermark) | `minderjaehrige_nur_mit_nachsicht`, `verurteilung_verbrechen_schliesst_aus`, `keine_dritte_wiederholung`
 
 namespace AustrianLawLean.StmkGVBG.Aufnahme
 
@@ -111,7 +120,7 @@ inductive Staat where
 
 /-- § 2 Abs 1 lit a und Abs 2 mit § 4a: Erfüllt die Staatsangehörigkeit die Voraussetzung? `hoheitlich`: Verwendung nach § 4a.
 
-@key 20001642/p2/abs1/lit_a
+@key 20001642/p2/abs1
 @key 20001642/p4a -/
 def staatsangehoerigkeit (s : Staat) (hoheitlich nachsicht : Bool) : Wertung :=
   match s, hoheitlich, nachsicht with
@@ -122,23 +131,17 @@ def staatsangehoerigkeit (s : Staat) (hoheitlich nachsicht : Bool) : Wertung :=
   | .sonstige, false, true => .ja
   | .sonstige, false, false => .nein
 
-/-- § 2 Abs 1 lit b: Ist das 18. Lebensjahr am `tag` vollendet? Am 28. Februar eines Gemeinjahres nach einem Geburtstag am
-29. Februar offen.
+/-- § 2 Abs 1 lit b: Ist das 18. Lebensjahr am `stichtag` vollendet? Nach §§ 902 und 903 ABGB ab Beginn des Geburtstags; nach
+einem Geburtstag am 29. Februar im Gemeinjahr am 28. Februar (`Datum.vollendetAmAnfang`).
 
-@key 20001642/p2/abs1/lit_b -/
-def achtzehnVollendet (geburt tag : Datum) : Wertung :=
-  let g := geburt.plusJahre 18
-  if geburt.monat = 2 ∧ geburt.tag = 29 ∧ g.tag = 28 ∧ tag = g then .offen
-  else Wertung.ofBool (g.le tag)
+@key 20001642/p2/abs1 -/
+def achtzehnErreicht (geburt stichtag : Datum) : Bool := Datum.vollendetAmAnfang geburt stichtag 18
 
 /-- § 2 Abs 1 lit c: volle Handlungsfähigkeit; bei Minderjährigen die Zustimmung des gesetzlichen Vertreters.
 
-@key 20001642/p2/abs1/lit_c -/
-def handlungsfaehigkeit (volljaehrig : Wertung) (voll : Wertung) (zustimmungVertreter : Bool) : Wertung :=
-  match volljaehrig with
-  | .ja => voll
-  | .nein => Wertung.ofBool zustimmungVertreter
-  | .offen => if zustimmungVertreter then (if voll = .ja then .ja else .offen) else (if voll = .nein then .nein else .offen)
+@key 20001642/p2/abs1 -/
+def handlungsfaehigkeit (volljaehrig : Bool) (voll : Wertung) (zustimmungVertreter : Bool) : Wertung :=
+  if volljaehrig then voll else Wertung.ofBool zustimmungVertreter
 
 /-- Die Tatsachen und Wertungen einer Bewerbung (§ 2 Abs 1 und 2). -/
 structure Bewerbung where
@@ -172,23 +175,24 @@ structure Bewerbung where
 @key 20001642/p2/abs2 -/
 def darfAufgenommenWerden (b : Bewerbung) (tag : Datum) : Option Wertung :=
   if tag.lt seit2020 then none else
-  let volljaehrig := achtzehnVollendet b.geburt tag
-  let alter := if b.nachsichtAlter then Wertung.ja else volljaehrig
+  let volljaehrig := achtzehnErreicht b.geburt tag
+  let alter := Wertung.ofBool (b.nachsichtAlter || volljaehrig)
   some <| Wertung.und (staatsangehoerigkeit b.staat b.hoheitlich b.nachsichtStaat) <| Wertung.und alter <|
     Wertung.und (handlungsfaehigkeit volljaehrig b.handlungsfaehig b.zustimmungVertreter) <| Wertung.und b.eignung <| Wertung.und b.vorleben <|
     Wertung.und (Wertung.nicht b.ausschliessung) (Wertung.nicht b.hindernis)
 
-/-- Ausländische Person mit Nachsicht in einer Verwendung nach § 4a: die Staatsangehörigkeit bleibt offen. -/
+/-- Ausgewiesen (folgt aus der Definition): Ausländische Person mit Nachsicht in einer Verwendung nach § 4a: die
+Staatsangehörigkeit bleibt offen. -/
 theorem hoheitlich_trotz_nachsicht_offen (s : Staat) (h : s ≠ .oesterreich) : staatsangehoerigkeit s true true = .offen := by
   cases s <;> first | rfl | exact absurd rfl h
 
 /-- Ohne Nachsicht vom Alter wird eine Person, die das 18. Lebensjahr nicht vollendet hat, nie aufgenommen: Die Zustimmung des
 gesetzlichen Vertreters allein hilft nicht. -/
 theorem minderjaehrige_nur_mit_nachsicht (b : Bewerbung) (tag : Datum) (ht : tag.lt seit2020 = false)
-    (hn : b.nachsichtAlter = false) (ha : achtzehnVollendet b.geburt tag = .nein) :
+    (hn : b.nachsichtAlter = false) (ha : achtzehnErreicht b.geburt tag = false) :
     darfAufgenommenWerden b tag = some .nein := by
   have h : ∀ x y : Wertung, Wertung.und x (Wertung.und .nein y) = .nein := by intro x y; cases x <;> cases y <;> rfl
-  simp [darfAufgenommenWerden, ht, hn, ha, h]
+  simp [darfAufgenommenWerden, ht, hn, ha, h, Wertung.ofBool]
 
 /-! ## Strafregister (§ 2 Abs 1a) -/
 
@@ -225,7 +229,8 @@ inductive Tat where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1: Ausschließung. `verurteilung`: `none` ohne Verurteilung; `getilgt` nach dem Tilgungsgesetz (nicht gelesen).
+/-- § 3 Abs 1: Ausschließung. `entlassenAusOeffDienst`: auf Grund eines Strafurteils oder Disziplinarerkenntnisses aus einem öffentlichen Dienstverhältnis
+entlassen; `verurteilung`: `none` ohne Verurteilung; `getilgt` nach dem Tilgungsgesetz (nicht gelesen).
 
 @key 20001642/p3/abs1 -/
 def ausschliessung (verurteilung : Option Tat) (getilgt amtsunfaehig entlassenAusOeffDienst beschraenktNichtMinderjaehrig : Bool) :
@@ -240,16 +245,17 @@ def ausschliessung (verurteilung : Option Tat) (getilgt amtsunfaehig entlassenAu
 theorem verurteilung_verbrechen_schliesst_aus (a e b : Bool) : ausschliessung (some .verbrechen) false a e b = .ja := by
   cases a <;> cases e <;> cases b <;> rfl
 
-/-- § 3 Abs 2: Ist wegen erschlichener Aufnahme zu entlassen? `ausschliessend`: Die verschwiegenen Umstände schließen nach Abs 1
+/-- § 3 Abs 2: Ist wegen erschlichener Aufnahme zu entlassen? `dokumente`: durch Vorweis ungültiger Dokumente erschlichen;
+`verschwiegen`: durch Verschweigen von Umständen erschlichen; `ausschliessend`: die verschwiegenen Umstände schließen nach Abs 1
 aus.
 
 @key 20001642/p3/abs2 -/
-def entlassungsPflicht (erschlichen : Bool) (ausschliessend : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool erschlichen) ausschliessend
+def entlassungsPflicht (dokumente verschwiegen : Bool) (ausschliessend : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool dokumente) (Wertung.und (Wertung.ofBool verschwiegen) ausschliessend)
 
 /-! ## Aufnahmehindernisse (§ 4) -/
 
-/-- § 4 Abs 1: Verhältnis zum Gemeindeorgan. Die eingetragene Partnerschaft steht nach § 1b der Ehe gleich. -/
+/-- § 4 Abs 1: Verhältnis zum Gemeindeorgan. Auf eingetragene Partnerschaften ist § 4 Abs 1 nach § 1b sinngemäß anzuwenden. -/
 inductive Verhaeltnis where
   /-- Ehe oder eingetragene Partnerschaft. -/
   | ehe
@@ -305,9 +311,9 @@ def gemeinderatGesperrt (mitglied dieseGemeinde : Bool) : Bool := mitglied && di
 
 /-! ## Dienstantritt und Vordienstzeiten (§ 7) -/
 
-/-- Verschiebung des Fristendes `tag` nach der Regel `r` und Vergleich mit dem Tag der Handlung. -/
+/-- Verschiebung des Fristendes `tag` nach der Regel `r` und Vergleich mit dem Tag der Handlung. Vor 2000 offen. -/
 def fristgerecht (r : Fristende.Regel) (k : Fristende.Fristkalender) (ende handlung : Datum) : Wertung :=
-  (r.ende k ende.toTag).rechtzeitig handlung.toTag
+  if ende.jahr < 2000 ∨ handlung.jahr < 2000 then .offen else (r.ende k ende.toTag).rechtzeitig handlung.toTag
 
 /-- § 7 Abs 2: Tritt der Dienstvertrag wegen Verzugs außer Kraft? `vorgesehen`: der vereinbarte Tag des Dienstantritts oder der
 letzte Tag der vorgesehenen Frist; `gerechtfertigt`: Tag der Rechtfertigung, `none` ohne eine.
@@ -351,12 +357,14 @@ theorem keine_dritte_wiederholung (r : Fristende.Regel) (k : Fristende.Fristkale
 /-- § 9b Abs 4: Sonderurlaub zur Vorbereitung in Stunden (einmalig). `woche`: eigene, `vollzeit`: volle Wochendienstzeit.
 
 @key 20001642/p9b/abs4 -/
-def pruefungsUrlaub (schonBeansprucht : Bool) (woche vollzeit : Nat) : Rat :=
-  if schonBeansprucht || vollzeit = 0 then 0 else (20 : Rat) * (min woche vollzeit : Nat) / (vollzeit : Nat)
+def pruefungsUrlaub (schonBeansprucht : Bool) (woche vollzeit : Nat) : Option Rat :=
+  if vollzeit = 0 || vollzeit < woche then none else
+  some (if schonBeansprucht then 0 else (20 : Rat) * (woche : Nat) / (vollzeit : Nat))
 
 /-! ## Personenstand (§ 15) -/
 
-/-- § 15: Ist die Anzeige einer Änderung des Personenstands rechtzeitig (binnen zwei Wochen)?
+/-- § 15: Ist die Anzeige einer Änderung des Personenstands rechtzeitig (binnen zwei Wochen)? Annahme: Die entsprechenden
+Urkunden liegen bei.
 
 @key 20001642/p15 -/
 def anzeigeRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (aenderung anzeige : Datum) : Option Wertung :=
@@ -390,9 +398,9 @@ example : staatsangehoerigkeit .gleichgestellt true false = .nein := by decide
 example : staatsangehoerigkeit .sonstige true true = .offen := hoheitlich_trotz_nachsicht_offen .sonstige (by decide)
 example : darfAufgenommenWerden { muster with geburt := ⟨2010, 1, 1⟩, zustimmungVertreter := true } ⟨2027, 1, 4⟩
     = some .nein := minderjaehrige_nur_mit_nachsicht _ _ (by decide) rfl (by decide)
-example : achtzehnVollendet ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ = .offen := by decide
-example : achtzehnVollendet ⟨2008, 2, 29⟩ ⟨2026, 3, 1⟩ = .ja := by decide
-example : achtzehnVollendet ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ = .nein := by decide
+example : achtzehnErreicht ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ = true := by decide
+example : achtzehnErreicht ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ = false := by decide
+example : achtzehnErreicht ⟨2009, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧ achtzehnErreicht ⟨2009, 1, 2⟩ ⟨2027, 1, 1⟩ = false := by decide
 example : auskunftAktuell ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ = true := by decide
 example : auskunftAktuell ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ = false := by decide
 example : nachweise true = [.auskunft, .bescheinigungKinder] ∧ nachweise false = [.auskunft] := by decide
@@ -402,8 +410,9 @@ example : ausschliessung (some .gewinnsucht) true false false false = .offen := 
 example : ausschliessung (some .sittlichkeit) false false false false = .ja := by decide
 example : ausschliessung (some .sonstige) false false false false = .nein := by decide
 example : ausschliessung none false false true false = .ja := by decide
-example : entlassungsPflicht true .ja = .ja ∧ entlassungsPflicht false .ja = .nein ∧ entlassungsPflicht true .offen = .offen := by
-  decide
+example : entlassungsPflicht true false .nein = .ja ∧ entlassungsPflicht false true .ja = .ja ∧
+    entlassungsPflicht false true .nein = .nein ∧ entlassungsPflicht false true .offen = .offen ∧
+    entlassungsPflicht false false .ja = .nein := by decide
 example : aufnahmehindernis (.seite 3) true false = true := by decide
 example : aufnahmehindernis (.seite 4) true true = false := by decide
 example : aufnahmehindernis (.schwaegerschaft 2) false true = true := by decide
@@ -425,8 +434,9 @@ example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ 
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ 1 = some .nein := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ 2 = some .nein :=
   keine_dritte_wiederholung _ _ _ _ 2 (by decide) (by decide)
-example : pruefungsUrlaub false 20 40 = 10 := by decide +kernel
-example : pruefungsUrlaub false 40 40 = 20 ∧ pruefungsUrlaub true 40 40 = 0 := by decide +kernel
+example : pruefungsUrlaub false 20 40 = some 10 := by decide +kernel
+example : pruefungsUrlaub false 40 40 = some 20 ∧ pruefungsUrlaub true 40 40 = some 0 ∧
+    pruefungsUrlaub false 41 40 = none := by decide +kernel
 example : anzeigeRechtzeitig .art5 (Fristende.argKalender) ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja := by decide +kernel
 example : anzeigeRechtzeitig .art5 (Fristende.argKalender) ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
