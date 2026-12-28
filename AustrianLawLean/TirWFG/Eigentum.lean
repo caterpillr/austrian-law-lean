@@ -41,12 +41,15 @@ Wohnungen mit einem Kredit „in gleicher Höhe wie für ein Eigenheim“. § 45
 Abs 5. Die Frist der Endabrechnung gilt seit 1. Jänner 2024 mit „übermitteln“ statt „vorlegen“, sonst unverändert. Die Fassung des § 33 gilt seit
 1. Juli 2012. `kreditbedingungenZulaessig`, `unterlage`, `endabrechnungsEnde` und `nachlassZuBeruecksichtigen` nehmen keinen Stichtag und geben
 nur die geltende Fassung wieder. `kreditbedingungenZulaessig`, `unterlage` und `endabrechnungsEnde` betreffen nur Förderungen nach dem
-TWFG 1991 (§ 45 Abs 9 nennt weder § 9 noch § 26).
+TWFG 1991 (§ 45 Abs 9 nennt weder § 9 Abs 4 noch § 26).
 
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026: `ris.py judikatur` ‚Veräußerungsverbot Wohnbauförderung Tirol Zustimmung‘ (Justiz, Rechtssätze: kein Treffer).
 Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
+Nachtrag vom 28. Dezember 2026: Das OLG Innsbruck (17. April 2025, 1 R 7/25a, ECLI:AT:OLG0819:2025:00100R00007.25A.0417.000, zweite Instanz)
+geht davon aus, dass nach Ablauf von acht Jahren und voller Rückzahlung die Einwilligung zur Löschung nach § 25 Abs 5 nicht mehr im Ermessen
+des Landes steht.
 
 ## Lesarten
 
@@ -74,6 +77,8 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
 
 ## Nicht modelliert
 
+* § 45 Abs 1 bis 5, 8 und 9 (welches Recht für frühere Förderungen gilt, darunter die Löschung bei offenem Eigenmittelersatzdarlehen):
+  `TirWFG.Altfoerderungen`.
 * § 25 Abs 1 (wann ein Verbot einzuverleiben ist), Abs 4 (Bedingungen der Zustimmung: Rückzahlung, neuer Tilgungsplan, Eigenmittel bei Begründung
   von Wohnungseigentum) und Abs 6 (Belastungsverbot bei Bauvereinigungen und juristischen Personen).
 * § 33 Abs 1: Staffelung je nach Alter der Zusicherung, gleichzeitige Rückzahlung aller Kredite, befristete Aktionen; die Höhe unter zehn Jahren.
@@ -87,19 +92,10 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
 * @nicht-modelliert 20000205/p25/abs4: Ermessen und Bedingungen der Zustimmung (Rückzahlung, Tilgungsplan, Eigenmittel nach § 7).
 * @nicht-modelliert 20000205/p25/abs6: Belastungsverbot bei Bauvereinigungen und juristischen Personen.
 * @nicht-modelliert 20000205/p26/abs3: Inhalt der Endabrechnung.
-* @nicht-modelliert 20000205/p45/abs9/satz1: modelliert ist nur, dass § 25 Abs 2 und 3 auch für frühere Förderungen gelten (`zustimmung`)
-  und dass § 23 Abs 4 bis 6 im Kündigungsmodul angewendet werden (`Kuendigung`); die übrigen Verweise nicht.
-* @nicht-modelliert 20000205/p45/abs9/satz2: Fortgeltung weiterer Bestimmungen für Förderungen früheren Rechts und nach dem Wohnhaussanierungsgesetz.
+* @nicht-modelliert 20000205/p45/abs9/satz1: in diesem Modul nur § 25 Abs 2 und 3 für frühere Förderungen (`zustimmung`); die Liste steht in
+  `TirWFG.Altfoerderungen`.
+* @nicht-modelliert 20000205/p45/abs9/satz2: Eintritt in eine frühere Förderung im Ausmaß der nach diesem Gesetz zulässigen Förderung.
 * @nicht-modelliert 20000205/p33/abs2/satz1: Löschung des Pfandrechts nach der begünstigten Rückzahlung; ein Vollzugsschritt ohne Frist oder Betrag.
-* @nicht-modelliert 20000205/p45/abs1: Fortgeltung der früheren Gesetze; in den Funktionen nur als `Recht.frueher` berücksichtigt.
-* @nicht-modelliert 20000205/p45/abs2: Endabrechnung und Eigenmittelersatzdarlehen früherer Förderungen.
-* @nicht-modelliert 20000205/p45/abs3: Zugesagte Förderungen beim Inkrafttreten; Übergang der Gewährung.
-* @nicht-modelliert 20000205/p45/abs4: Fortgeltung von Bestimmungen des Gesetzes 1954.
-* @nicht-modelliert 20000205/p45/abs5: Beihilfen für bundesgeförderte Wohnungen; in `Beihilfe.Antrag.gefoerdert` nur als Teil der Eingabe.
-* @nicht-modelliert 20000205/p45/abs6: Organe.
-* @nicht-modelliert 20000205/p45/abs7: Auflösung eines Fonds.
-* @nicht-modelliert 20000205/p45/abs8: Recht des Tiroler Landeswohnbaufonds samt Verwaltungskostenbeitrag; nicht Gegenstand dieses Pakets.
-* @nicht-modelliert 20000205/p45/abs11: Verweisungen in anderen Gesetzen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

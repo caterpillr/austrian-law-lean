@@ -1,3 +1,5 @@
+import AustrianLawLean.OoeLVBG.Bezuege
+import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
@@ -80,6 +82,10 @@ import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
+import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.KtnBStG.Anzeige
+import AustrianLawLean.KtnBStG.Totenbeschau
+import AustrianLawLean.StmkLBG.Totenbeschau
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -280,6 +286,21 @@ theorem heirat_pension : ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2 :
 theorem arbeit_krankmeldung :
     EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7 := by decide
 
+/-- Landesdienst Oberösterreich (§ 13 Abs 4, 5 Oö. LVBG): ärztliche Bescheinigung bei mehr als drei Arbeitstagen oder auf Verlangen;
+sonst entfallen die Bezüge, außer unabwendbare Hindernisse sind glaubhaft. -/
+theorem arbeit_ooe_bescheinigung :
+    OoeLVBG.Bezuege.bescheinigungNoetig true 4 false = true ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 3 false = false ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 1 true = true ∧
+    OoeLVBG.Bezuege.bezuegeEntfallen .ja .nein = .ja := by decide
+
+/-- Landesdienst Oberösterreich (§ 14 Abs 4 Oö. LVBG): Ansuchen vor der Aufnahme, wenn die Entgelte zusammen 400 Euro im Monat
+übersteigen (nicht Konsiliarfachärzte). -/
+theorem arbeit_ooe_nebenbeschaeftigung :
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] false = some true ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40000] false = some false ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] true = some false := by decide
+
 /-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
 theorem arbeit_unfall :
     ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true := by decide
@@ -460,6 +481,25 @@ theorem tod_noe_denkmal :
 /-- § 33 Abs 5 Z 4 Bgld. Leichen- und Bestattungswesengesetz: Wer die Arbeit selbst ausführt, muss vorher angemeldet haben. -/
 theorem tod_bgld_grabarbeit :
     BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true false false = some true ∧ BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true true false = some false := by decide
+
+/-- § 4 Abs 3 StLBG (Steiermark): in einer Anstalt die Leitung, am Wohnsitz zuerst die Angehörigen im Haushalt. -/
+theorem tod_stmk :
+    StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt (fun _ => true) .anstaltsleitung = some .ja ∧ StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => true) (.stufe .angehoerigeImHaushalt) = some .ja := by decide
+
+/-- §§ 1 und 2 K-BStG (Kärnten): beim Bürgermeister des Sterbeorts, sonst des Fundorts; zuerst die Angehörigen, in einer Anstalt die Leitung. -/
+theorem tod_ktn :
+    KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ false (fun _ => true) = some (.gruppe .angehoerige) ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ true (fun _ => true) = some .leitung := by decide
+
+/-- § 4 Abs 4 StLBG (Steiermark): Bei Tot- und Fehlgeburten zeigt die beigezogene Ärztin, der Arzt oder die Hebamme an. -/
+theorem tod_stmk_totgeburt :
+    StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true := by decide
+
+/-- § 25 StLBG (Steiermark): Die Überführung wird angezeigt; enterdigt oder ins Ausland braucht sie eine Bewilligung. -/
+theorem tod_stmk_ueberfuehrung :
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false false = some ⟨true, false, false, false⟩ ∧
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false true = some ⟨false, false, true, false⟩ := by decide
 
 /-! ## Fund, Schenkung, Verlust -/
 

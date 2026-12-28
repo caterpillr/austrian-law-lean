@@ -26,7 +26,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 * **„vorübergehend im Wochenend- und Feiertagsdienst“:** In großen Spitälern genügt Rufbereitschaft am Wochenende nur vorübergehend. Wie lange das ist, sagt das Gesetz nicht. Die Funktionen verlangen dafür eine Wertung.
 * **Wochenklinik:** Z 6 verweist auf die Rufbereitschaft nach Z 3 und 4 und lässt außerhalb der Öffnungszeiten die Anwesenheit entfallen, wenn die Weiterbetreuung gesichert ist. Ob dann noch eine Rufbereitschaft nötig ist, sagt Z 6 nicht klar. Ohne sie ist das Ergebnis `offen`.
 * **Kleine Einheiten während der Öffnungszeit:** Z 5 und 7 erlauben den Verzicht nur außerhalb der Öffnungszeiten. Das Modell schließt daraus, dass der Facharzt sonst da sein muss.
-* **Neue Methoden:** Abs 2 erlaubt nur anerkannte Methoden, § 8c regelt aber die Anwendung neuer Methoden. Wie beides zusammenpasst, sagt das Gesetz nicht. Eine neue Methode nach Befassung der Ethikkommission ist deshalb `offen`.
+* **Neue Methoden:** Abs 2 erlaubt nur anerkannte Methoden, § 8c regelt aber die Anwendung neuer Methoden. Wie beides zusammenpasst, sagt das Gesetz nicht. Eine neue Methode nach Befassung der Ethikkommission ist deshalb `offen`. Offen ist auch, ob das Spital die Beurteilung der Kommission abwarten muss.
 
 ## Nicht modelliert
 

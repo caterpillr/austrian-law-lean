@@ -1,3 +1,4 @@
+import AustrianLawLean.KOVG.Rehabilitation
 import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.HG.Beitrag
@@ -148,6 +149,14 @@ def rehaZuzahlung : Jahr → List Nat
   | .j2027 => (ASVG.RehaKur154a.zuzahlungTag 2027 1).toList ++ (ASVG.RehaKur154a.zuzahlungTag 2027 3).toList
 
 theorem zeileRehaZuzahlung : rehaZuzahlung .j2026 = [1106, 2687] ∧ rehaZuzahlung .j2027 = [1157, 2811] := by decide
+
+/-- Höchstzuschüsse der Kriegsopferversorgung (§§ 22a, 22b KOVG), ohne Rechtsanspruch: Lenkerberechtigung, Wohnungsadaptierung,
+Gründung, in Cent. -/
+def kovgZuschuss : Jahr → List Nat
+  | _ => [(KOVG.Rehabilitation.hoechstbetragCent .lenkerberechtigung).getD 0,
+      (KOVG.Rehabilitation.hoechstbetragCent .wohnung).getD 0, (KOVG.Rehabilitation.hoechstbetragCent .gruendung).getD 0]
+
+theorem zeileKovgZuschuss : kovgZuschuss .j2026 = [50871, 1090093, 726728] ∧ kovgZuschuss .j2027 = [50871, 1090093, 726728] := by decide
 
 /-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
 def zuverdienstSchutzfrist : Jahr → List Nat
