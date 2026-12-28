@@ -23,6 +23,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
+* **Ohne ernste und unmittelbare Gefahr:** § 3 Abs 3 Z 3 regelt nur, wann nicht wieder gearbeitet werden soll. Ist die Gefahr vorbei, sagt er nichts; andere Gründe können dagegen sprechen. Ergebnis `offen`.
 * **Begründete Ausnahmefälle:** Wann trotz ernster Gefahr weitergearbeitet werden darf, sagt § 3 Abs 3 Z 3 nicht. Ergebnis `offen`.
 * **Weggehen ohne Anweisung:** § 3 verpflichtet den Arbeitgeber. Welche Folgen das Weggehen im Arbeitsvertrag hat, steht nicht im ASchG und ist hier nicht geprüft.
 
@@ -35,6 +36,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 * @nicht-modelliert 10008910/p3/abs5: Arbeitgeber, die selbst mitarbeiten, dürfen niemanden gefährden.
 * @nicht-modelliert 10008910/p6/abs1: Eignung beim Übertragen von Aufgaben berücksichtigen.
 * @nicht-modelliert 10008910/p6/abs5/satz1: Rücksicht auf behinderte Arbeitnehmer.
+* @nicht-modelliert 10008910/p7/z2: Risiken abschätzen, die sich nicht vermeiden lassen. Zur Beurteilung der Gefahren siehe `ASchG.Gefahrenermittlung`.
 * @nicht-modelliert 10008910/p7/z4: Faktor Mensch.
 * @nicht-modelliert 10008910/p7/z4a: Gestaltung der Aufgaben und Abläufe.
 * @nicht-modelliert 10008910/p7/z5: Stand der Technik.
@@ -70,9 +72,9 @@ structure Gefahr where
     * @key 10008910/p3/abs3/z2 -/
 def weggehenErmoeglichen (g : Gefahr) : Bool := g.ernst && g.unmittelbar && !g.vermeidbar
 
-/-- § 3 Abs 3 Z 3: Darf nach dem Weggehen wieder gearbeitet werden? `gefahrBesteht`: Eine ernste und unmittelbare Gefahr besteht noch. `ausnahmeBehauptet`: Jemand beruft sich auf einen begründeten Ausnahmefall.
+/-- § 3 Abs 3 Z 3: Darf man nach dem Weggehen auffordern, wieder zu arbeiten? Besteht keine ernste und unmittelbare Gefahr mehr, steht dieses Verbot nicht im Weg, sagt aber auch sonst nichts (`offen`). `gefahrBesteht`: Eine ernste und unmittelbare Gefahr besteht noch. `ausnahmeBehauptet`: Jemand beruft sich auf einen begründeten Ausnahmefall.
     * @key 10008910/p3/abs3/z3 -/
-def weiterarbeiten (gefahrBesteht ausnahmeBehauptet : Bool) : Wertung := if !gefahrBesteht then .ja else if ausnahmeBehauptet then .offen else .nein
+def weiterarbeiten (gefahrBesteht ausnahmeBehauptet : Bool) : Wertung := if gefahrBesteht && !ausnahmeBehauptet then .nein else .offen
 
 /-- § 3 Abs 6: Ist für die Aufsicht vor Ort gesorgt? `genugAnwesend`: Der Arbeitgeber ist selbst im nötigen Umfang dort. `beauftragt`: Er hat jemanden beauftragt. `geeignet`: Diese Person ist geeignet.
     * @key 10008910/p3/abs6 -/
@@ -91,9 +93,9 @@ def zugangErlaubt (gefahrenbereich ausreichendAngewiesen : Bool) : Bool := !gefa
     * @key 10008910/p6/abs3/satz2 -/
 def wegenGesundheitVerboten (besondereGefahr : Wertung) (bekannt : Bool) : Wertung := Wertung.und (Wertung.ofBool bekannt) besondereGefahr
 
-/-- § 6 Abs 4: Darf eine Frau eine Arbeit machen, die für Frauen eine spezifische Gefahr bewirken kann? `bedingungenVermeidenGefahr`: Bedingungen oder Einschränkungen vermeiden diese Gefahr.
+/-- § 6 Abs 4: Verbietet dieser Absatz, eine Frau mit der Arbeit zu beschäftigen? `spezifischeGefahr`: Die Arbeit kann für Frauen eine spezifische Gefahr bewirken. Andere Verbote, etwa der Mutterschutz, sind hier nicht geprüft. `bedingungenVermeidenGefahr`: Bedingungen oder Einschränkungen vermeiden diese Gefahr.
     * @key 10008910/p6/abs4 -/
-def arbeitFuerFrauenErlaubt (spezifischeGefahr bedingungenVermeidenGefahr : Wertung) : Wertung := Wertung.oder spezifischeGefahr.nicht bedingungenVermeidenGefahr
+def fuerFrauenVerboten (spezifischeGefahr bedingungenVermeidenGefahr : Wertung) : Wertung := Wertung.und spezifischeGefahr bedingungenVermeidenGefahr.nicht
 
 /-- Was das Arbeitsinspektorat bei einer Gefahr für behinderte Arbeitnehmer tut. -/
 inductive Bescheid where
@@ -118,10 +120,9 @@ inductive Massnahme where
   | individuell
   deriving DecidableEq, Repr
 
-/-- § 7 Z 1, 2, 3 und 8: Welche Maßnahme zuerst kommt. `moeglich`: Welche davon in Betracht kommen. Den Vorrang vor dem Schutz Einzelner nennt Z 8 ausdrücklich; die übrige Reihenfolge folgt der Aufzählung.
+/-- § 7 Z 1, 3 und 8: Welche Maßnahme zuerst kommt. `moeglich`: Welche davon in Betracht kommen. Den Vorrang vor dem Schutz Einzelner nennt Z 8 ausdrücklich; die übrige Reihenfolge folgt der Aufzählung.
     * @key 10008910/p7/t1/satz1
     * @key 10008910/p7/z1
-    * @key 10008910/p7/z2
     * @key 10008910/p7/z3
     * @key 10008910/p7/z8 -/
 def zuerst (moeglich : Massnahme → Bool) : Option Massnahme := [Massnahme.vermeiden, .anDerQuelle, .kollektiv, .individuell].find? moeglich
@@ -133,10 +134,10 @@ def pruefpflichtErfuellt (regelmaessigGeprueft mangel unverzueglichBehoben : Boo
 /-- **Kosten:** Für Schutzmaßnahmen dürfen Beschäftigte keinen Cent zahlen. -/
 theorem sicherheit_zahlt_arbeitgeber : beitragErlaubt true 0 = .ja ∧ beitragErlaubt true 1 = .nein ∧ beitragErlaubt false 1 = .offen := by decide
 
-/-- **Gefahr:** Ist die Gefahr ernst, unmittelbar und nicht vermeidbar, muss man weggehen können. Fehlt eines davon, gilt diese Regel nicht. -/
+/-- **Gefahr:** Ist die Gefahr ernst, unmittelbar und nicht vermeidbar, muss man weggehen können. Fehlt eines davon, gilt diese Regel nicht. Solange die ernste Gefahr besteht, darf niemand zurückgeschickt werden. -/
 theorem bei_gefahr_weggehen :
     weggehenErmoeglichen ⟨true, true, false⟩ = true ∧ weggehenErmoeglichen ⟨false, true, false⟩ = false ∧ weggehenErmoeglichen ⟨true, false, false⟩ = false ∧ weggehenErmoeglichen ⟨true, true, true⟩ = false ∧
-    weiterarbeiten true false = .nein ∧ weiterarbeiten true true = .offen ∧ weiterarbeiten false false = .ja := by decide
+    weiterarbeiten true false = .nein ∧ weiterarbeiten true true = .offen ∧ weiterarbeiten false false = .offen := by decide
 
 /-- **Aufsicht und Zeichen:** Ist der Arbeitgeber nicht genug vor Ort, braucht es eine beauftragte Person. Schilder braucht es, wenn anderes nicht reicht. -/
 theorem aufsicht_und_zeichen :
@@ -149,7 +150,7 @@ theorem anfallsleiden_und_arbeit :
 
 /-- **Frauen und Menschen mit Behinderung:** Frauen dürfen eine für sie besonders gefährliche Arbeit nur machen, wenn Bedingungen die Gefahr vermeiden. Für behinderte Arbeitnehmer greift das Arbeitsinspektorat mit Bescheid ein. -/
 theorem besondere_gefahr_fuer_gruppen :
-    arbeitFuerFrauenErlaubt .ja .nein = .nein ∧ arbeitFuerFrauenErlaubt .ja .ja = .ja ∧ arbeitFuerFrauenErlaubt .nein .nein = .ja ∧
+    fuerFrauenVerboten .ja .nein = .ja ∧ fuerFrauenVerboten .ja .ja = .nein ∧ fuerFrauenVerboten .nein .nein = .nein ∧ fuerFrauenVerboten .ja .offen = .offen ∧
     bescheidBeiBehinderung true = .untersagenOderBedingungen ∧ bescheidBeiBehinderung false = .keiner := by decide
 
 /-- **Helm zuletzt:** Solange ein Geländer möglich ist, genügt der Gurt für den Einzelnen nicht. -/

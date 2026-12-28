@@ -89,6 +89,8 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.Arbeitsraeume
 import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
@@ -308,6 +310,8 @@ inductive Zeile
   | bvKasseBeitritt
   | bvKasseAufforderung
   | sicherheitsvertrauensperson
+  | arbeitsunfallMelden
+  | ersthelferAuffrischung
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -464,6 +468,8 @@ def dauer : Zeile → Dauer
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
   | .sicherheitsvertrauensperson => .wochen 8
+  | .arbeitsunfallMelden => .tage 5
+  | .ersthelferAuffrischung => .jahre 4
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -571,6 +577,8 @@ inductive Beginn
   | erteilungBewilligung
   | letztePruefung
   | ausscheidenSicherheitsvertrauensperson
+  | arbeitsunfall
+  | letzteAuffrischung
   | verstaendigungProbe
   | bekanntgabeReservierung
   | ersteZuweisungWunschkennzeichen
@@ -711,6 +719,8 @@ def beginn : Zeile → Beginn
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
+  | .arbeitsunfallMelden => .arbeitsunfall
+  | .ersthelferAuffrischung => .letzteAuffrischung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -760,7 +770,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1123,9 +1133,20 @@ theorem wirkt_abfertigung :
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
   decide +kernel
 
-/-- Sicherheitsvertrauensperson nachbesetzen: acht Wochen (§ 7 der Verordnung über die Sicherheitsvertrauenspersonen). -/
+/-- Sicherheitsvertrauensperson nachbesetzen: acht Wochen (§§ 6 und 7 der Verordnung über die Sicherheitsvertrauenspersonen), am Tag danach zu spät. -/
 theorem wirkt_sicherheitsvertrauensperson :
-    ASchG.Mitsprache.nachbesetzenBis ⟨2027, 1, 11⟩ false = (dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩ := by
+    ASchG.Mitsprache.nachbesetzenBis ⟨2027, 1, 11⟩ false = (dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩ ∧
+    ASchG.Mitsprache.rechtzeitigNachbesetzt ⟨2027, 1, 11⟩ false ((dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩) = .ja := by
+  decide +kernel
+
+/-- Arbeitsunfall der Unfallversicherung melden: fünf Tage (§ 363 Abs 1 ASVG); danach ist es offen. -/
+theorem wirkt_arbeitsunfallMelden :
+    ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 1, 11⟩ = (dauer .arbeitsunfallMelden).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/
+theorem wirkt_ersthelferAuffrischung :
+    ASchG.Arbeitsraeume.auffrischungBis ⟨2027, 1, 11⟩ false = (dauer .ersthelferAuffrischung).ab ⟨2027, 1, 11⟩ := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

@@ -6,10 +6,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 12 (`NOR12108909`), § 14 (`NOR40026121`).
 
 * **Wann:** vor dem ersten Arbeitstag an der neuen Stelle, bei Versetzung und bei neuen Maschinen, Stoffen oder Verfahren.
-* **Wie:** in der Arbeitszeit, verständlich und mit Nachweis. Wer nicht gut genug Deutsch kann, muss in seiner Sprache oder einer anderen verständlichen Sprache unterwiesen werden.
+* **Wie:** in der Arbeitszeit, verständlich, dem Erfahrungsstand angepasst und mit Nachweis. Wer nicht gut genug Deutsch kann, muss in seiner Sprache oder einer anderen verständlichen Sprache unterwiesen werden.
 * **Verstanden:** Der Arbeitgeber muss sich davon überzeugen, dass die Unterweisung verstanden wurde.
 * **Einzelne nicht informieren:** Das geht nur bei der Information, nicht bei der Unterweisung, und nur wenn es eine Sicherheitsvertrauensperson oder einen Betriebsrat gibt und deren Information genügt.
-* **Seit wann:** § 14 gilt in dieser Fassung seit 1. Jänner 2002, § 12 seit 1. Jänner 1995.
+* **Seit wann:** § 14 gilt in dieser Fassung seit 1. Jänner 2002, § 12 seit 1. Jänner 1995. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
 
@@ -31,7 +31,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 * @nicht-modelliert 10008910/p12/abs2/satz2: Wiederholen der Information.
 * @nicht-modelliert 10008910/p12/abs5/satz3: Aushang.
 * @nicht-modelliert 10008910/p12/abs6/satz2: Maßstab für das Entfallen der Information.
-* @nicht-modelliert 10008910/p12/abs7: Information aller, wenn es keine Vertretung gibt. Siehe `ASchG.Mitsprache`.
+* @nicht-modelliert 10008910/p12/abs7: Gibt es keine Vertretung, sind alle über die Angelegenheiten des § 11 Abs 7 zu informieren und bekommen dessen Unterlagen. Welche Unterlagen das sind, steht in `ASchG.Mitsprache.einsicht`.
 * @nicht-modelliert 10008910/p14/abs1/satz1: allgemeine Pflicht zur Unterweisung.
 * @nicht-modelliert 10008910/p14/abs1/satz4: Beiziehen von Fachleuten.
 * @nicht-modelliert 10008910/p14/abs3/satz1: Ausrichtung auf den Arbeitsplatz.
@@ -79,12 +79,16 @@ def unterweisungNoetig : Anlass → Wertung
 /-- Wie eine Information oder Unterweisung abgelaufen ist. -/
 structure Ablauf where
   inDerArbeitszeit : Bool
-  /-- Vor Aufnahme der Tätigkeit, nicht erst danach. -/
+  /-- Zum Zeitpunkt, den der Anlass verlangt. Die Information und die erste Unterweisung: vor Aufnahme der Tätigkeit. Sonst: bei der Versetzung oder Änderung, nach dem Unfall oder zum Termin der Wiederholung. -/
   rechtzeitig : Bool
   /-- Der Arbeitnehmer kann ausreichend Deutsch. -/
   kannDeutsch : Bool
   /-- Sie war in seiner Muttersprache oder in einer anderen Sprache, die er versteht. -/
   verstaendlicheSprache : Bool
+  /-- Sie war in verständlicher Form, etwa ohne unverständlichen Fachtext. -/
+  verstaendlicheForm : Wertung
+  /-- Sie war dem Erfahrungsstand angepasst. Das verlangt nur § 14, nicht § 12. -/
+  angepasst : Wertung
   /-- Der Arbeitgeber hat sich vergewissert, dass sie verstanden wurde. -/
   verstandenGeprueft : Bool
   /-- Ein Nachweis lag vor, bevor etwas passiert ist oder kontrolliert wurde. -/
@@ -97,7 +101,7 @@ structure Ablauf where
     * @key 10008910/p12/abs4/satz1
     * @key 10008910/p12/abs4/satz2
     * @key 10008910/p12/abs4/satz3 -/
-def informationOk (a : Ablauf) : Bool := a.inDerArbeitszeit && a.rechtzeitig && (a.kannDeutsch || a.verstaendlicheSprache) && a.verstandenGeprueft
+def informationOk (a : Ablauf) : Wertung := Wertung.und (Wertung.ofBool (a.inDerArbeitszeit && a.rechtzeitig && (a.kannDeutsch || a.verstaendlicheSprache) && a.verstandenGeprueft)) a.verstaendlicheForm
 
 /-- § 14 Abs 1 Satz 2 und 3, Abs 4, Abs 5 Satz 1: Ist die Unterweisung der Form nach in Ordnung? Sie darf auch schriftlich sein. Der Inhalt ist nicht geprüft.
     * @key 10008910/p14/abs1/satz2
@@ -106,7 +110,7 @@ def informationOk (a : Ablauf) : Bool := a.inDerArbeitszeit && a.rechtzeitig && 
     * @key 10008910/p14/abs4/satz2
     * @key 10008910/p14/abs4/satz3
     * @key 10008910/p14/abs5/satz1 -/
-def unterweisungOk (a : Ablauf) : Bool := informationOk a && a.nachweisVorhanden
+def unterweisungOk (a : Ablauf) : Wertung := Wertung.und (Wertung.und (informationOk a) a.angepasst) (Wertung.ofBool a.nachweisVorhanden)
 
 /-- § 12 Abs 3 und 6: Muss jeder Einzelne informiert werden? `unmittelbareGefahr`: Er kann einer unmittelbaren erheblichen Gefahr ausgesetzt sein, dann immer und unverzüglich. `vertretung`: Es gibt eine Sicherheitsvertrauensperson oder ein Belegschaftsorgan. `vertretungInformiert`: Sie wurde informiert. `reicht`: Das genügt zur wirksamen Gefahrenverhütung.
     * @key 10008910/p12/abs3
@@ -138,12 +142,17 @@ theorem unterweisung_vor_beginn :
 
 /-- **Nachweis:** Ohne Nachweis, der schon vorher da war, ist die Unterweisung nicht in Ordnung. Für die bloße Information verlangt das Gesetz keinen. -/
 theorem unterweisung_nur_mit_nachweis :
-    unterweisungOk ⟨true, true, true, false, true, true⟩ = true ∧ unterweisungOk ⟨true, true, true, false, true, false⟩ = false ∧ informationOk ⟨true, true, true, false, true, false⟩ = true := by decide
+    unterweisungOk ⟨true, true, true, false, .ja, .ja, true, true⟩ = .ja ∧ unterweisungOk ⟨true, true, true, false, .ja, .ja, true, false⟩ = .nein ∧ informationOk ⟨true, true, true, false, .ja, .nein, true, false⟩ = .ja := by decide
 
 /-- **Sprache:** Wer nicht genug Deutsch kann, muss in einer Sprache unterwiesen werden, die er versteht. In der Freizeit, zu spät oder ohne Rückfrage geht es auch nicht. -/
 theorem unterweisung_in_verstaendlicher_sprache :
-    unterweisungOk ⟨true, true, false, false, true, true⟩ = false ∧ unterweisungOk ⟨true, true, false, true, true, true⟩ = true ∧
-    unterweisungOk ⟨false, true, true, true, true, true⟩ = false ∧ unterweisungOk ⟨true, false, true, true, true, true⟩ = false ∧ unterweisungOk ⟨true, true, true, true, false, true⟩ = false := by decide
+    unterweisungOk ⟨true, true, false, false, .ja, .ja, true, true⟩ = .nein ∧ unterweisungOk ⟨true, true, false, true, .ja, .ja, true, true⟩ = .ja ∧
+    unterweisungOk ⟨false, true, true, true, .ja, .ja, true, true⟩ = .nein ∧ unterweisungOk ⟨true, false, true, true, .ja, .ja, true, true⟩ = .nein ∧ unterweisungOk ⟨true, true, true, true, .ja, .ja, false, true⟩ = .nein := by decide
+
+/-- **Verständlich auch auf Deutsch:** Ein unverständlicher Fachtext genügt niemandem. Die Unterweisung muss auch zur Erfahrung passen, etwa bei einem Lehrling. -/
+theorem unterweisung_verstaendlich_und_angepasst :
+    informationOk ⟨true, true, true, true, .nein, .ja, true, true⟩ = .nein ∧ unterweisungOk ⟨true, true, true, true, .nein, .ja, true, true⟩ = .nein ∧ unterweisungOk ⟨true, true, true, true, .ja, .nein, true, true⟩ = .nein ∧
+    unterweisungOk ⟨true, true, true, true, .offen, .ja, true, true⟩ = .offen ∧ unterweisungOk ⟨true, true, true, true, .ja, .offen, true, true⟩ = .offen := by decide
 
 /-- **Nur die Vertretung informieren:** Das genügt nur, wenn es eine gibt, sie informiert ist und das zum Schutz reicht. Bei unmittelbarer erheblicher Gefahr muss jeder Einzelne informiert werden. -/
 theorem information_ueber_vertretung :
