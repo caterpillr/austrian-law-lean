@@ -1892,6 +1892,7 @@ FRAGEN_GRUPPE = {
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Arbeitsgericht": 2,  # AustrianLawLean/Fragen/Arbeitsgericht.lean (ASGG §§ 7, 9 bis 11a, 24)
     "Sozialgericht": 7,  # AustrianLawLean/Fragen/Sozialgericht.lean (ASGG §§ 61 bis 89: Klage gegen die Versicherung, erstes Urteil)
+    "ArbeitsgerichtVertretung": 2,  # AustrianLawLean/Fragen/ArbeitsgerichtVertretung.lean (ASGG § 40: wer darf vertreten)
     "ArbeitsprozessGeld": 2,  # AustrianLawLean/Fragen/ArbeitsprozessGeld.lean (ASGG §§ 44, 49a, 51, 54, 58)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
@@ -2075,8 +2076,9 @@ FRAGEN_GRUPPE = {
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
     "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "FuehrerscheinKrankheit": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "FuehrerscheinMachen": 6, "FuehrerscheinVerloren": 6, "FuehrerscheinAbnahme": 6, "FuehrerscheinAusland": 6, "FuehrerscheinEntzug": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
-    "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "WohnbaufoerderungFoerderbar": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "FuehrerscheinKrankheit": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "Fuehrerscheinpruefung": 6, "FuehrerscheinMachen": 6, "FuehrerscheinVerloren": 6, "FuehrerscheinAbnahme": 6, "FuehrerscheinAusland": 6, "FuehrerscheinEntzug": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "WohnbaufoerderungFoerderbar": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungFoerderbar.lean
     "FischereiPachtKtnSbg": 4,  # AustrianLawLean/Fragen/FischereiPachtKtnSbg.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean

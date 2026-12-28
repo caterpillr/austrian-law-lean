@@ -54,6 +54,249 @@
         "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
       ],
       "notiz": "nur Tage des Inkrafttretens (Abs 11, 13 bis 16)"
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40147284",
+      "hash": "sha256:465d9a04e3cdbbf11cd2cd8c181f51c7475b6d8a502bc591e844bb586d33e020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Theoriepruefung1.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40172203",
+      "hash": "sha256:13cf2fd2bb25f49ba2e0bcd4f8f57e600f1dc0fa45d17def4066214a9c652567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Theoriepruefung1.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40172204",
+      "hash": "sha256:d0a86024cce8cda90f00e8d34976226651ba0f0c3c11c784c06d4e74303955dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Praxispruefung6.lean",
+        "AustrianLawLean/FSGPV/Pruefungsgebuehr15.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40140897",
+      "hash": "sha256:2770d6f94b1c751aebe04fd8d1af3221fcf600ceec821e5911903b72d9f07b23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40140898",
+      "hash": "sha256:62c414ef43271499252f05de3869cfab0cc5ae503501cc3cb703c5de574ef7e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40140900",
+      "hash": "sha256:2c0ac0f2ea1f23d56b03eff4bf788f0e291bcb46549d11119f26971759c2c71a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40140901",
+      "hash": "sha256:b80d573f5a89809d7c8a9124e9860efb9d46d8606496891fc036ef5ab705c7a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40216798",
+      "hash": "sha256:455bfb520cd0d7be2ed1a416976ad3fbc135dc66acd112f6b83b0aee7bf56648",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Theoriepruefung1.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40147282",
+      "hash": "sha256:4b16f6a181aa6a3e9a4406d3bb31f98a6f280218865d1d63b3f57b0c0d468808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Theoriepruefung1.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40226744",
+      "hash": "sha256:ad10a4ecff8241035245ed96da394999b2cd12833bc2b3fb1b8935d73860ce72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Theoriepruefung1.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40140902",
+      "hash": "sha256:dd632fca29ac5663a8361b1902e5fcd24828a74b7c24d7013e43c3d154d62985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Praxispruefung6.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40156564",
+      "hash": "sha256:729f13d234fd59bc78822fab31631f8b24fe2933a31c1bd06dfeef3b1f0eb580",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Pruefungsgebuehr15.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40075611",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Pruefungsgebuehr15.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216801",
+      "hash": "sha256:152b2a67e422a6e22db27b2da6ed2be5abdaebc817be38eb47381fc543bfa788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40147287",
+      "hash": "sha256:b8594982803cb1f6f5f83860940d096612ca449e11cdaf2fcc4b7373e8d7cfbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40226747",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40226748",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40140911",
+      "dateien": [
+        "AustrianLawLean/FSGPV/PrueferAusbildung8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218387",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Praxispruefung6.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40172207",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Praxispruefung6.lean"
+      ]
     }
   ]
 }
