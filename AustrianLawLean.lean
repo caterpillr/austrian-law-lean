@@ -2214,6 +2214,7 @@ import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Jagdpacht
+import AustrianLawLean.Fragen.JagdPachtWildschaden
 import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
@@ -4792,7 +4793,10 @@ import AustrianLawLean.StmkJagdG.Grund
 import AustrianLawLean.StmkJagdG.Jagdgebiet
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkJagdG.Pacht
+import AustrianLawLean.StmkJagdG.Pachtbindung
+import AustrianLawLean.StmkJagdG.Schadensverfahren
 import AustrianLawLean.StmkJagdG.Verbote
+import AustrianLawLean.StmkJagdG.Vorkehrungen
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkKBBG.Besuchspflicht
 import AustrianLawLean.StmkKBBG.Betrieb
@@ -5212,7 +5216,9 @@ import AustrianLawLean.TirJagdG.Grund
 import AustrianLawLean.TirJagdG.Jagdgebiet
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirJagdG.Pacht
+import AustrianLawLean.TirJagdG.Pachtbindung
 import AustrianLawLean.TirJagdG.Verbote
+import AustrianLawLean.TirJagdG.Verhuetung
 import AustrianLawLean.TirJagdG.Wildschaden
 import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
