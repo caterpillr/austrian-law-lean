@@ -968,8 +968,11 @@ import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Strafen
+import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
+import AustrianLawLean.BgldSHG.Leistungen
+import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BgldStrG.Anrainer
 import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Baulast
@@ -2528,6 +2531,7 @@ import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialgericht
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
+import AustrianLawLean.Fragen.SozialhilfeBurgenland
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
