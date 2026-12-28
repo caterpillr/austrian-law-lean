@@ -750,6 +750,19 @@
       "kurz": "KAKuG",
       "gesetzesnummer": "10010285",
       "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40060874",
+      "hash": "sha256:43b2a17bb16659b9fdc0d7a03c6daadcad570c7c64c458697c4f925c3c652056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
       "nummer": "27a",
       "dokumentnummer": "NOR40190593",
       "hash": "sha256:1ee1f7761845165aa57d3c25d5b83e1d3cf3e1b6a4b8bc7559ebcac12ec3374f",
@@ -763,6 +776,137 @@
         "AustrianLawLean/SKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Kostenbeitrag je Verpflegstag, höchstens 28 Tage; Lesart: 0,73 Euro je Verpflegstag"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40211930",
+      "hash": "sha256:4f909c038ff0ff90b29730b8042a16bc1a64bc4c827ad0171b9ef7b7eb093463",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40060879",
+      "hash": "sha256:a637c9db18f507af6f4d683d53242a828f1dd4fbbf26ab28cd8b5f1773d60ce2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40211931",
+      "hash": "sha256:1558bd71bc29cdf26237b1defbf9b1b9cbee28666f90172a36667d6a93d8456c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/OhneWohnsitz.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40060881",
+      "hash": "sha256:162aa717fb6c644c5f782a3a5eb0419f2c451a0d6b62fccdc42f23aa1d4a8cbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12130385",
+      "hash": "sha256:fd3fe29e5f82034a1485cf029afd11094867988dd77e7eac976fbf3001f4377e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40060882",
+      "hash": "sha256:f0fca75b4fa402aacefe5acc7aa28ca61d4921353bb6975ae7a95f36146b0c6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12130387",
+      "hash": "sha256:b9c7188a0153e436fa1b9833aecafda0d3512b9887e24a7d7c31f193bee8ca89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40060883",
+      "hash": "sha256:e801c4ceb828f8129352a1e6221da4c6d5587e639a638f2c3b40ae106a107c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40060884",
+      "hash": "sha256:c650a443ed4f456279220acd0528f11a9a05ea3d63a1d8abb57edd1d447c3e23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12130390",
+      "hash": "sha256:ba2c59944fbe929e5ecf123bc9bb5bd7677baf3a0d100fa60a0f15eb1742e3b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
     },
     {
       "kurz": "KAKuG",
@@ -880,6 +1024,7 @@
       "dateien": [
         "AustrianLawLean/KAKuG/Ambulanz.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean",
         "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ]
     },
@@ -2285,6 +2430,30 @@
     },
     {
       "gesichtet": [],
+      "norm": "KAKuG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "KAKuG §27a",
       "gericht": "Justiz",
       "dateien": [
@@ -2293,6 +2462,265 @@
     },
     {
       "gesichtet": [],
+      "norm": "KAKuG §27a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/OhneWohnsitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/OhneWohnsitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §29",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/OhneWohnsitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §30",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §32",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §34",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §35",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Finanzierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "KAKuG §37",
       "gericht": "Vwgh",
       "dateien": [
@@ -2490,6 +2918,7 @@
       "dateien": [
         "AustrianLawLean/KAKuG/Ambulanz.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean",
         "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ]
     },
@@ -2500,6 +2929,7 @@
       "dateien": [
         "AustrianLawLean/KAKuG/Ambulanz.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean",
         "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ]
     },
@@ -2510,6 +2940,7 @@
       "dateien": [
         "AustrianLawLean/KAKuG/Ambulanz.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Gebuehren.lean",
         "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ]
     },

@@ -11,7 +11,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Verluste:** Spitalsbezirk, Sprengel und Land müssen zusammen mindestens die Hälfte des Betriebsabgangs decken.
 * **Schließen:** Ein öffentliches Spital muss ohne Unterbrechung offen sein. Zusperren darf es nur mit Genehmigung der Landesregierung.
 * **Öffentlicher Status:** Fällt eine Voraussetzung weg, muss das Land ihn entziehen. Mit der Bewilligung des Spitals geht er von selbst verloren.
-* **Private Spitäler:** § 40 nennt aus diesen Paragrafen nur § 35 Abs 3, die Anzeige vor einer Schließung.
+* **Private Spitäler:** § 40 nennt aus diesen Paragrafen nur § 35 Abs 3, die Anzeige vor einer Schließung. § 28 Abs 2 gilt nach seinem Wortlaut auch für gemeinnützige private.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 27b gilt in dieser Fassung seit 16. Jänner 2019, §§ 28, 34 und 35 seit 31. Dezember 2004, § 36 seit 31. Dezember 1996, §§ 31 und 33 seit 8. Jänner 1957. Frühere Zeiten sind nicht geprüft.
 
@@ -26,6 +26,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §27
 
 ## Zweifel
 
+* **Gemeinnützige private Fondsspitäler:** § 40 nennt § 27b für sie nicht. § 28 Abs 2 regelt aber für sie nur, was nicht über den Fonds abgerechnet wird. Das Modell wendet § 27b deshalb auch auf sie an.
 * **Unterbrechung ohne Genehmigung:** § 35 Abs 2 verlangt sie nur bei Spitälern unter wirtschaftlicher Aufsicht. Für andere kann das Land eine Anzeige vorsehen. Ohne solche Regel ist das Ergebnis `offen`.
 * **Private Spitäler unter wirtschaftlicher Aufsicht:** § 35 Abs 2 spricht von allen Spitälern unter dieser Aufsicht, § 40 nennt für private aber nur Abs 3. Das Ergebnis ist `offen`.
 
@@ -102,13 +103,14 @@ theorem nicht_versichert_entscheidet_land :
     abrechnung .oeffentlich ⟨true, false⟩ true false false = some .landesgesundheitsfonds ∧ abrechnung .oeffentlich ⟨false, true⟩ true false false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨false, false⟩ true false false = some .pflegegebuehr ∧
     abrechnung .oeffentlich ⟨true, true⟩ false true false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨true, false⟩ false true false = some .pflegegebuehr ∧ abrechnung .sonstigesPrivat ⟨true, true⟩ false true false = none := by decide
 
-/-- § 27b Abs 5 Satz 1: Sind diese Voraussetzungen erfüllt, damit das Spital Geld nach der Vereinbarung über die Gesundheitsfinanzierung bekommt? `planung`: Es entspricht den Zielen des Österreichischen Strukturplans und den Verordnungen dazu. `dokumentation`: Es erfüllt die Pflichten nach dem Dokumentationsgesetz.
+/-- § 27b Abs 5 Satz 1: Sind diese Voraussetzungen erfüllt, damit das Spital Geld nach der Vereinbarung über die Gesundheitsfinanzierung bekommt? `planung`: Es entspricht den Zielen des Österreichischen Strukturplans und den Verordnungen dazu. `dokumentation`: Es erfüllt die Pflichten nach dem Dokumentationsgesetz. Für private Spitäler, die nicht gemeinnützig sind, ist es `offen`.
     * @key 10010285/p27b/abs5/satz1 -/
-def mittelVoraussetzungen (planung dokumentation : Wertung) : Wertung := und planung dokumentation
+def mittelVoraussetzungen (s : Gebuehren.Spital) (planung dokumentation : Wertung) : Wertung :=
+  if s = .sonstigesPrivat then .offen else und planung dokumentation
 
 /-- **Geld nur mit Plan und Daten:** Fehlt eines von beiden, bekommt das Spital keine Mittel. -/
 theorem geld_nur_mit_plan_und_daten :
-    mittelVoraussetzungen .ja .ja = .ja ∧ mittelVoraussetzungen .nein .ja = .nein ∧ mittelVoraussetzungen .ja .nein = .nein := by decide
+    mittelVoraussetzungen .oeffentlich .ja .ja = .ja ∧ mittelVoraussetzungen .gemeinnuetzig .nein .ja = .nein ∧ mittelVoraussetzungen .oeffentlich .ja .nein = .nein ∧ mittelVoraussetzungen .sonstigesPrivat .ja .ja = .offen := by decide
 
 /-! ## Betriebsabgang (§ 34) -/
 

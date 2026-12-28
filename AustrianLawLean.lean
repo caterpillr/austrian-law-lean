@@ -2604,6 +2604,7 @@ import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
+import AustrianLawLean.Fragen.SpitalKostenUndSchliessung
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -3564,6 +3565,8 @@ import AustrianLawLean.KAKuG.Betriebsformen
 import AustrianLawLean.KAKuG.Bewilligung
 import AustrianLawLean.KAKuG.BlutUndMuttermilch
 import AustrianLawLean.KAKuG.Ethikkommission
+import AustrianLawLean.KAKuG.Finanzierung
+import AustrianLawLean.KAKuG.Gebuehren
 import AustrianLawLean.KAKuG.Gewaltschutz
 import AustrianLawLean.KAKuG.Haftpflicht
 import AustrianLawLean.KAKuG.HygieneUndTechnik
@@ -3572,6 +3575,7 @@ import AustrianLawLean.KAKuG.Krankenakte
 import AustrianLawLean.KAKuG.Krankengeschichte
 import AustrianLawLean.KAKuG.Leitung
 import AustrianLawLean.KAKuG.OeffentlicheSpitaeler
+import AustrianLawLean.KAKuG.OhneWohnsitz
 import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.KAKuG.Patientenrechte
 import AustrianLawLean.KAKuG.Psychiatrie
