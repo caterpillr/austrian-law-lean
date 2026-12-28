@@ -161,8 +161,12 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BgldJagdG/Abschuss.lean",
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean",
         "AustrianLawLean/BgldJagdG/Jagdgebiet.lean",
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean",
         "AustrianLawLean/BgldJagdG/Pacht.lean",
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean",
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean",
         "AustrianLawLean/BgldJagdG/Wildschaden.lean"
       ]
     },
@@ -303,7 +307,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldJagdG/Pacht.lean"
+        "AustrianLawLean/BgldJagdG/Pacht.lean",
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
       ]
     },
     {
@@ -401,7 +406,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldJagdG/Pacht.lean"
+        "AustrianLawLean/BgldJagdG/Pacht.lean",
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
       ]
     },
     {
@@ -443,7 +449,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldJagdG/Pacht.lean"
+        "AustrianLawLean/BgldJagdG/Pacht.lean",
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
       ]
     },
     {
@@ -543,6 +550,432 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BgldJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40018910",
+      "hash": "sha256:6e9c385e24a93e091362078b7cc3c57edbccf86a4056b78cab933e336badeb96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40018911",
+      "hash": "sha256:26811f7f1e743baee30c2506163b9fb9c188ab2e0fb946d16e63b68e43ef2979",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40023478",
+      "hash": "sha256:3d73be8f762c384dc4efe5202c1a129b9e8693caeb2d560b29275d92ad48069f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40018914",
+      "hash": "sha256:203d701d3711a20641387d065b22a26e1424ad45c19c69566b51e076b9c62602",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40023388",
+      "hash": "sha256:a2de4b48174f640c856de8ba77144115bd12edaff445fae233fd815bbb27948d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40018916",
+      "hash": "sha256:08a6096366df00fc4de5ef6c9187bb74e79b6e8e67b3cf4b242bead3aac3bc78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40023389",
+      "hash": "sha256:82234b9d20253ec14be1788cb7ea75a08e72dc661a94f48f1e33e3a51e658f5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40018919",
+      "hash": "sha256:4a8d55864d63591e6b6b1c65c0b789a239aa0d43f2565d8465c1038de585ddbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG40026683",
+      "hash": "sha256:822c88ac01ef596970b71978a74ed68f9f076c3a2588c389507d4be0595449d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG40024530",
+      "hash": "sha256:7a1598b98a8c5e62e2f97d141266a09ad96c55f0c8a804c6b495356fb567be3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40018930",
+      "hash": "sha256:746273b86f0be9a7a99063bd204420ea3f5fdab6d688ac390d449691e223a5bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG40018931",
+      "hash": "sha256:5eb7750ad9087ab245551868c4ac73dcc95255a0b42144281817b5283986e7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LBG40023479",
+      "hash": "sha256:7b534b87dd8c759f2f9ab5b3dcfb5ef7ec40a320a1a8ac9fcd4ea8c78162ac58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LBG40018933",
+      "hash": "sha256:6887b117c4149e76154ca219301bdf7c6857756cff37162ed620afcc04f18d18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LBG40018934",
+      "hash": "sha256:c5bb0ae463e6d09dfbb18ff406cbe9b2ad750cd746127ee768006d3153c2dd26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LBG40018936",
+      "hash": "sha256:65c23bb8a744306dffafb0dfee39ad850df2f453f1559000e2870944ffe461a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LBG40026684",
+      "hash": "sha256:741ed491b545782ce62f54049cb8806697c176c35c9e9b591f3e9569263fa9fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
+      ],
+      "historisch": [
+        "LBG40023390"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LBG40018943",
+      "hash": "sha256:dd431e1fd19f0613f0fe5a00d2a43cade794453c5913ecf20a605b81fc64b16c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LBG40018945",
+      "hash": "sha256:1d9d4e3fa62853c1a5bd27b7706878d2b23893958ec9caaa4abadc7e86295af9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Pachtbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LBG40018954",
+      "hash": "sha256:cfa3774b10abe13269ecb01d32b0988bfb4b16469a2793446a7d4e11d6319f73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LBG40024662",
+      "hash": "sha256:b07364e2f0872e93209b4d8e50b0c2c44d4e9bf332254987a61bba8e497ea5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LBG40026687",
+      "hash": "sha256:da7ab7f4842a9c5f81ffc831787804ab000879431a369e5c36ca6abb8a22f494",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LBG40018959",
+      "hash": "sha256:ba594c0f0f0126ca66ed11d3f58c434d7055ed85203cf416c812987e18d39cd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LBG40018960",
+      "hash": "sha256:1d32b8c8fad5a66caf400445449e5670bb5adaa5796bfdc37d778758cfc6a0f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LBG40024664",
+      "hash": "sha256:352586646e84ffafa54111069a3ced71b1caf40bc2b902ad9021c3642ad324f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LBG40024665",
+      "hash": "sha256:eab9df603f002031fcde4518f65e83c398eb62eda2879c43e68cc69a15551baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ],
+      "historisch": [
+        "LBG40023396"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LBG40026688",
+      "hash": "sha256:9349711ae391439d9f5a42401cdf1a2e5b54e7045b9486753d26e04920e6cd33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LBG40018964",
+      "hash": "sha256:b622435398245614a684e8dbd5a2a16f69a6b3a984ed2b86b1615ff4adda7264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LBG40018965",
+      "hash": "sha256:d399dbea99a68796b28b3d34e6bffdf2395a87f95670d1a61569c441327902ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40018929",
+      "hash": "sha256:76a7a3889b18a3710b6d8515ce08945b80be175a3bab5b10229c8d97d61754a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Versteigerung.lean"
       ]
     }
   ]
