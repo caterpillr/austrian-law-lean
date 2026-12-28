@@ -1,0 +1,239 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Salzburger Jagdgesetz 1993: Neufeststellung, Teilung, Jagdeinschluss, Vorpachtrecht und Abrundung (§§ 15 bis 18)
+
+Fassung: RIS, geltende Fassung am 28. Dezember 2026 (CC BY 4.0). Jagdgesetz 1993 (Gesetzesnummer 10000930): § 15
+(`LSB40016896`, seit 1. März 2015), § 16 (`LSB12008341`, seit 1. Jänner 1994), § 17 (`LSB40023011`, seit 16. Oktober 2019),
+§ 18 (`LSB40016898`, seit 1. März 2015).
+
+* **§ 15 Abs 2 (Auszug):** „Jedenfalls ist ein Übersichtsplan des Jagdgebietes oder der Änderung im Katastermaßstab und ein Grundbuchauszug, der nicht älter als sechs Monate sein darf, vorzulegen.“
+* **§ 15 Abs 6 (Auszug):** „Stimmen alle betroffenen Jagdgebietsinhaber und Jagdinhaber den Änderungen zu, können diese auch mit einem Zeitpunkt während der laufenden Jagdperiode in Wirksamkeit gesetzt werden.“
+* **§ 16 Abs 1 (Auszug):** „wenn die Fläche der sich ergebenden Gemeinschaftsjagdgebiete für eine zweckmäßige Ausübung der Jagd geeignet ist, diese Teile untereinander räumlich klar abtrennbar und jeweils mindestens 300 ha groß sind.“
+* **§ 17 Abs 1 (Auszug):** „Diese Änderungen werden mit Beginn der nächstfolgenden Jagdperiode wirksam, wenn der Antrag bis spätestens sechs Monate vor Ablauf der laufenden Jagdperiode bei der Behörde einlangt.“
+* **§ 17 Abs 2 (Auszug):** „Ein Jagdeinschluß ist gegeben, wenn ein das Ausmaß von 115 ha nicht erreichender Teil eines Gemeinschaftsjagdgebietes entweder“
+* **§ 17 Abs 3 Z 1 (Auszug):** „a) sein (ihr) Eigentumsanteil oder Miteigentumsanteil an der Fläche des Jagdeinschlusses mindestens ein Drittel beträgt und b) das Eigenjagdgebiet zusammenhängend zumindest an ein Fünftel des Umfangs des Jagdeinschlusses grenzt;“
+* **§ 18 Abs 3:** „Durch die Abrundung, den Austausch oder die Angliederung von Jagdgebietsteilen dürfen die betroffenen Jagdgebiete nach Vornahme der Abrundung oder des Austausches nicht unter ein Mindestausmaß von 115 ha herabgesetzt werden.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Jagdperiode
+
+§ 5: neun Jahre, Jagdjahr gleich Kalenderjahr. § 162 Abs 12: Die 2019 laufende Jagdperiode begann am 1. Jänner 2016; die
+folgende beginnt daher am 1. Jänner 2025 und endet am 31. Dezember 2033.
+
+## Geltungsbeginn
+
+Das Gesetz trat am 1. Jänner 1994 in Kraft (§ 161 Abs 1). Jede Funktion mit `stichtag` rechnet nur ab dem Beginn der hier
+zitierten Fassung und sagt davor `none`; die früheren Fassungen (etwa § 17 Abs 3 vor dem 16. Oktober 2019) sind nicht
+modelliert. § 17 Abs 3 einer früheren Fassung hat der VfGH aufgehoben (VfSlg 15.579/1999; VwGH 2000/03/0246).
+
+## Rechtsprechung
+
+Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 2026.
+VwGH Ra 2018/03/0035, ECLI:AT:VWGH:2018:RA2018030035.L06.1: Ein bloßer Punktzusammenhang ändert nichts daran, dass die Flächen
+einen Jagdeinschluss bilden; dort auch: Längenzüge bewirken keine vollständige Umschließung. Umschlossen heißt in
+`jagdeinschluss` also: ohne Längenzug, ein Punktzusammenhang ist ohne Bedeutung (Eingabe `umschlossen`).
+VwGH Ra 2018/03/0035, ECLI:AT:VWGH:2018:RA2018030035.L12: Die Eignung zur Mitbewirtschaftung ist kein Zuteilungskriterium
+(`vorpachtberechtigt` kennt sie nicht).
+VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01: Eine Abrundung darf nur für die laufende Jagdperiode verfügt werden, und
+für eine Abrundung nach § 18 Abs 2 während der laufenden Periode braucht es keinen einvernehmlichen Antrag
+(`abrundung_ohne_einvernehmen`). Die Entscheidung erging zur Fassung vor dem 1. März 2015.
+
+## Befunde
+
+* **Ein Jagdeinschluss beginnt unter 115 ha** (`einschluss_grenze`), und dieselbe Zahl ist die Untergrenze für die
+  Abrundung (`abrundung_grenze`).
+* **Zwei gleich starke Bewerber lässt das Modell offen** (`vorpacht_gleichstand`): § 17 Abs 3a entscheidet nach Anteil,
+  dann nach der längeren Grenze; sind beide gleich, sagt der Text nichts.
+* **Der Antrag auf Änderung des Vorpachtrechts am 30. Juni** wirkt für eine am 31. Dezember endende Periode noch für die
+  nächste (`vorpachtantrag_grenze`, **Lesart**: sechs Monate vor Ablauf sind 1. Juli bis 31. Dezember).
+
+## Nicht modelliert
+
+* § 12 bis § 14 (Zusammenhang und Bildung der Gebiete), § 15a (Verfahren von Amts wegen), § 15 Abs 3 bis 5 und 7.
+* § 16 Abs 2 bis 4 (Vereinigung, Verfügung von Amts wegen, Anhörungen).
+* § 17 Abs 3 Z 2 und 3 (Agrargemeinschaft): nur als Eingabe `erfuellt` eines Bewerbers; Abs 5 bis 8 (Beschwerde,
+  Vertragsinhalt, Zutritt, Übergang).
+* § 18 Abs 1 Satz 1 und 2 und Abs 2 (Austausch und Pachtzins).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 15 bis 18 Salzburger Jagdgesetz 1993 (Teilung, Jagdeinschluss, Vorpachtrecht, Abrundung) | `einschluss_grenze`, `vorpacht_gleichstand`
+
+namespace AustrianLawLean.SbgJagdG.Jagdgebiet
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Ab wann die Fassungen von 2015 und 2019 gelten. -/
+def seit2015 : Datum := ⟨2015, 3, 1⟩
+/-- § 17 in der geltenden Fassung. -/
+def seit2019 : Datum := ⟨2019, 10, 16⟩
+
+/-- § 15 Abs 2: Der Grundbuchauszug darf nicht älter als sechs Monate sein. Vorgelegt am `vorlage`, ausgestellt am
+`ausgestellt` (**Lesart**: sechs Monate nach Kalendermonaten, der Tag sechs Monate nach der Ausstellung zählt noch). -/
+def auszugAktuell (stichtag ausgestellt vorlage : Datum) : Option Bool :=
+  if Datum.lt stichtag seit2015 then none else some (Datum.le vorlage (Datum.plusMonate ausgestellt 6))
+
+/-- § 16 Abs 1: eine Fläche, die durch die Teilung entsteht. -/
+structure Teil where
+  /-- Größe in Hektar (abgerundet). -/
+  ha : Nat
+  /-- Räumlich abgesondert gelegen (nur für die Ausnahme von 300 ha). -/
+  abgesondert : Bool
+  /-- Keine jagdbetriebliche Beeinträchtigung für eines der entstehenden Gebiete (nur für die Ausnahme). -/
+  ohneBeeintraechtigung : Wertung
+
+/-- § 16 Abs 1: erfüllt ein Teil die Größe: ab 300 ha ja; ab 115 ha nur abgesondert und ohne Beeinträchtigung. -/
+def Teil.gross (t : Teil) : Wertung :=
+  if 300 ≤ t.ha then .ja
+  else if 115 ≤ t.ha && t.abgesondert then t.ohneBeeintraechtigung
+  else .nein
+
+/-- § 16 Abs 1: Darf die Jagdbehörde auf Antrag teilen? `ja` heißt nur, dass die Voraussetzungen erfüllt sind (die Behörde
+„kann“). `geeignet` und `abtrennbar` sind Wertungen. -/
+def teilungMoeglich (antrag : Bool) (geeignet abtrennbar : Wertung) (teile : List Teil) : Wertung :=
+  (Wertung.ofBool antrag).und <| geeignet.und <| abtrennbar.und <| teile.foldr (fun t w => t.gross.und w) .ja
+
+/-- § 17 Abs 2: Jagdeinschluss: unter 115 ha und ganz von Eigenjagden umschlossen oder teils von ihnen, sonst von den
+Gemeindegrenzen umgrenzt. `umschlossen` ist ohne Längenzüge zu verstehen (VwGH Ra 2018/03/0035). -/
+def jagdeinschluss (ha : Nat) (umschlossen teilsGemeindegrenze : Bool) : Bool :=
+  decide (ha < 115) && (umschlossen || teilsGemeindegrenze)
+
+/-- § 17 Abs 3 und 3a: ein angrenzendes Eigenjagdgebiet als Bewerber um das Vorpachtrecht. -/
+structure Bewerber where
+  /-- Kennung. -/
+  nr : Nat
+  /-- Eigentums- oder Miteigentumsanteil an der Fläche des Einschlusses in Hektar. -/
+  anteilHa : Nat
+  /-- Zusammenhängende gemeinsame Grenze mit dem Einschluss in Metern. -/
+  grenzeM : Nat
+  /-- Die Voraussetzungen der Z 2 oder 3 (Agrargemeinschaft) sind erfüllt. -/
+  erfuellt : Bool
+
+/-- § 17 Abs 3 Z 1 lit a und b (oder Z 2 bzw. 3 über `erfuellt`): Anteil mindestens ein Drittel, Grenze mindestens ein
+Fünftel des Umfangs. -/
+def qualifiziert (flaecheHa umfangM : Nat) (b : Bewerber) : Bool :=
+  b.erfuellt || (decide (flaecheHa ≤ 3 * b.anteilHa) && decide (umfangM ≤ 5 * b.grenzeM))
+
+/-- Die Bewerber mit dem größten Wert `f`. -/
+def beste (f : Bewerber → Nat) (l : List Bewerber) : List Bewerber :=
+  l.filter fun b => l.all fun c => f c ≤ f b
+
+/-- § 17 Abs 3 und 3a: Wem steht das Vorpachtrecht zu? Ein einziges umgrenzendes Eigenjagdgebiet: dessen Inhaber. Sonst unter
+den Qualifizierten der größte Anteil, dann die längere Grenze; ohne Qualifizierte die längste Grenze. `none` heißt: Das Modell
+weiß es nicht (kein Bewerber oder Gleichstand in allen Merkmalen). -/
+def vorpachtberechtigt (stichtag : Datum) (flaecheHa umfangM : Nat) : List Bewerber → Option Nat
+  | [] => none
+  | [b] => if Datum.lt stichtag seit2019 then none else some b.nr
+  | l =>
+    if Datum.lt stichtag seit2019 then none else
+      let q := l.filter (qualifiziert flaecheHa umfangM)
+      let k := if q.isEmpty then beste (·.grenzeM) l else beste (·.grenzeM) (beste (·.anteilHa) q)
+      match k with
+      | [b] => some b.nr
+      | _ => none
+
+/-- § 17 Abs 1: der letzte Tag für den Antrag, wenn die laufende Jagdperiode am 31. Dezember `endJahr` endet (**Lesart**:
+30. Juni; ob ein Ende am Wochenende vorrückt, ist offen). -/
+def vorpachtantragRechtzeitig (endJahr : Nat) (eingelangt : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung ⟨endJahr, 6, 30⟩ eingelangt
+
+/-- § 17 Abs 1: Wirkt die Änderung schon in der nächsten Jagdperiode (`ja`) oder erst in der übernächsten (`nein`)? -/
+def aenderungNaechstePeriode (endJahr : Nat) (eingelangt : Datum) : Wertung :=
+  vorpachtantragRechtzeitig endJahr eingelangt
+
+/-- § 15 Abs 6: Die Feststellung wirkt in der laufenden Periode nur, wenn alle betroffenen Jagdgebietsinhaber und
+Jagdinhaber zustimmen; sonst ab der nächsten. `none` vor dem 1. März 2015 (frühere Fassung: gemeinsamer Antrag). -/
+def inLaufenderPeriodeMoeglich (stichtag : Datum) (zustimmungen : List Bool) : Option Bool :=
+  if Datum.lt stichtag seit2015 then none else some (!zustimmungen.isEmpty && zustimmungen.all id)
+
+/-- § 18 Abs 2 iVm § 15 Abs 6: Ist eine Wirkung in der laufenden Periode möglich? Für die Abrundung ohne Zustimmung aller
+(VwGH 2012/03/0132), für die übrigen Feststellungen nur mit ihr. -/
+def laufendePeriodeOffen (stichtag : Datum) (abrundung : Bool) (zustimmungen : List Bool) : Option Bool :=
+  (inLaufenderPeriodeMoeglich stichtag zustimmungen).map (abrundung || ·)
+
+/-- § 18 Abs 3: Kein betroffenes Jagdgebiet darf nach der Abrundung unter 115 ha sinken (Größen nachher in Hektar). -/
+def abrundungZulaessig (nachherHa : List Nat) : Bool :=
+  nachherHa.all fun h => 115 ≤ h
+
+/-- § 18 Abs 1: Die Jagdbehörde kann eine angezeigte Vereinbarung bei Verstoß gegen Abs 3 binnen zwei Monaten für
+ungültig erklären (**Lesart**: Beginn mit dem Einlangen der Anzeige). `nein`, wenn kein Verstoß vorliegt. -/
+def ungueltigErklaerungNochMoeglich (angezeigt heute : Datum) (nachherHa : List Nat) : Wertung :=
+  (Wertung.ofBool !(abrundungZulaessig nachherHa)).und
+    (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate angezeigt 2) heute)
+
+/-! ## Sätze und Beispiele -/
+
+/-- § 17 Abs 2: Bei 115 ha ist es kein Einschluss mehr, bei 114 ha schon. -/
+theorem einschluss_grenze : jagdeinschluss 114 true false = true ∧ jagdeinschluss 115 true false = false := by decide
+
+/-- Ohne Umschließung und ohne Gemeindegrenze gibt es keinen Einschluss, wie klein die Fläche auch ist. -/
+theorem einschluss_braucht_umgrenzung (ha : Nat) : jagdeinschluss ha false false = false := by simp [jagdeinschluss]
+
+/-- § 18 Abs 3: 115 ha reichen, 114 ha nicht; ein einziges zu kleines Gebiet genügt für die Unzulässigkeit. -/
+theorem abrundung_grenze : abrundungZulaessig [115, 400] = true ∧ abrundungZulaessig [400, 114] = false := by decide
+
+/-- § 17 Abs 3a: Sind Anteil und Grenze gleich, gibt das Modell keinen Berechtigten an. -/
+theorem vorpacht_gleichstand :
+    vorpachtberechtigt ⟨2026, 1, 1⟩ 90 1000 [⟨1, 40, 300, false⟩, ⟨2, 40, 300, false⟩] = none := by decide
+
+/-- Der größte Anteil geht vor der längsten Grenze (Z 1 vor Z 2 des Abs 3a). -/
+example : vorpachtberechtigt ⟨2026, 1, 1⟩ 90 1000 [⟨1, 45, 250, false⟩, ⟨2, 40, 700, false⟩] = some 1 := by decide
+/-- Bei gleichem Anteil entscheidet die längere Grenze. -/
+example : vorpachtberechtigt ⟨2026, 1, 1⟩ 90 1000 [⟨1, 40, 250, false⟩, ⟨2, 40, 700, false⟩] = some 2 := by decide
+/-- Erfüllt niemand die Voraussetzungen (ein Drittel, ein Fünftel), so geht es nach der längsten Grenze. -/
+example : vorpachtberechtigt ⟨2026, 1, 1⟩ 90 1000 [⟨1, 29, 250, false⟩, ⟨2, 10, 190, false⟩, ⟨3, 0, 560, false⟩] = some 3 := by
+  decide
+/-- Die Grenzen der Qualifikation: ein Drittel und ein Fünftel sind erreicht, ein Hektar und ein Meter weniger nicht. -/
+example : qualifiziert 90 1000 ⟨1, 30, 200, false⟩ = true ∧ qualifiziert 90 1000 ⟨1, 29, 200, false⟩ = false ∧
+    qualifiziert 90 1000 ⟨1, 30, 199, false⟩ = false := by decide
+/-- Vor dem 16. Oktober 2019 rechnet das Modell nicht. -/
+example : vorpachtberechtigt ⟨2019, 10, 15⟩ 90 1000 [⟨1, 45, 250, false⟩] = none ∧
+    vorpachtberechtigt ⟨2019, 10, 16⟩ 90 1000 [⟨1, 45, 250, false⟩] = some 1 := by decide
+
+/-- § 16 Abs 1: 300 ha je Teil genügen; 299 ha nur, wenn der Teil abgesondert liegt und nicht beeinträchtigt. -/
+example : teilungMoeglich true .ja .ja [⟨300, false, .offen⟩, ⟨500, false, .offen⟩] = .ja ∧
+    teilungMoeglich true .ja .ja [⟨299, false, .ja⟩, ⟨500, false, .offen⟩] = .nein ∧
+    teilungMoeglich true .ja .ja [⟨115, true, .ja⟩, ⟨500, false, .offen⟩] = .ja ∧
+    teilungMoeglich true .ja .ja [⟨114, true, .ja⟩] = .nein ∧
+    teilungMoeglich true .ja .ja [⟨115, true, .offen⟩] = .offen ∧
+    teilungMoeglich false .ja .ja [⟨500, false, .ja⟩] = .nein := by decide
+
+/-- § 17 Abs 1: am 30. Juni rechtzeitig, am 1. Juli nicht mehr. Die Jagdperiode, die am 1. Jänner 2025 begann (§ 162
+Abs 12 und § 5), endet am 31. Dezember 2033; der 30. Juni 2033 ist ein Donnerstag. -/
+theorem vorpachtantrag_grenze :
+    aenderungNaechstePeriode 2033 ⟨2033, 6, 30⟩ = .ja ∧ aenderungNaechstePeriode 2033 ⟨2033, 7, 1⟩ = .nein := by
+  decide +kernel
+
+/-- § 15 Abs 2: Sechs Monate nach der Ausstellung zählen noch, der Tag danach nicht. -/
+example : auszugAktuell ⟨2026, 9, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some true ∧
+    auszugAktuell ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some false ∧
+    auszugAktuell ⟨2015, 2, 28⟩ ⟨2015, 1, 1⟩ ⟨2015, 2, 28⟩ = none := by decide
+
+/-- § 15 Abs 6: eine Gegenstimme verhindert die Wirkung in der laufenden Periode. -/
+example : inLaufenderPeriodeMoeglich ⟨2026, 1, 1⟩ [true, true] = some true ∧
+    inLaufenderPeriodeMoeglich ⟨2026, 1, 1⟩ [true, false] = some false ∧
+    inLaufenderPeriodeMoeglich ⟨2026, 1, 1⟩ [] = some false ∧ inLaufenderPeriodeMoeglich ⟨2015, 2, 28⟩ [true] = none ∧
+    inLaufenderPeriodeMoeglich ⟨2015, 3, 1⟩ [true] = some true := by decide
+
+/-- Rechtsprechungssatz (VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01): Die Abrundung braucht für die laufende
+Periode kein Einvernehmen, auch wenn jemand widerspricht; eine Neufeststellung braucht es. -/
+theorem abrundung_ohne_einvernehmen (z : List Bool) :
+    laufendePeriodeOffen ⟨2026, 1, 1⟩ true z = some true ∧
+    laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, false] = some false := by
+  refine ⟨?_, by decide⟩
+  have h : Datum.lt ⟨2026, 1, 1⟩ seit2015 = false := by decide
+  simp [laufendePeriodeOffen, inLaufenderPeriodeMoeglich, h]
+example : laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, true] = some true ∧
+    laufendePeriodeOffen ⟨2015, 2, 28⟩ true [] = none := by decide
+
+/-- § 18 Abs 1: Zwei Monate nach der Anzeige noch möglich, danach nicht; ohne Verstoß nie. -/
+example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [100, 500] = .ja ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [100, 500] = .nein ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [200, 500] = .nein := by decide +kernel
+
+end AustrianLawLean.SbgJagdG.Jagdgebiet
