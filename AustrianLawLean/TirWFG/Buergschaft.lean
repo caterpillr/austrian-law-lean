@@ -58,7 +58,6 @@ Zivilrechtsregel, nicht nach dem AVG.
 
 * § 12 Abs 1 Satz 1 („können“ übernommen werden) und Abs 2 im Übrigen: Zinsen und Verzugszinsen sind ohne zeitliche Grenze gedeckt, der
   Höchstbetrag ist der förderbare Kredit (Eingabe).
-* § 22 Abs 2 (Aufteilung bei Eigentumswohnungen auf die Anteile bis zur Einverleibung) und Abs 4 (Entfall bis zu einer festgelegten Höhe).
 * Ob eine Sicherstellung „gegeben“ oder „geeignet“ ist: Wertungen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -148,6 +147,23 @@ def vorrangEinraeumbar (stichtag : Datum) (nachErstfinanzierungsplanErforderlich
   if Datum.lt stichtag fassung22 then none
   else some (Wertung.und nachErstfinanzierungsplanErforderlich sicherstellungGegeben)
 
+/-- § 22 Abs 2: Ist das Pfandrecht für den Kreditteil der Wohnung rechtzeitig auf dem Anteil einverleibt? Spätestens zugleich mit dem
+    Wohnungseigentum.
+    @key 20000205/p22/abs2 -/
+def anteilspfandRechtzeitig (stichtag wohnungseigentum pfandrecht : Datum) : Option Bool :=
+  if Datum.lt stichtag fassung22 then none else some (!Datum.lt wohnungseigentum pfandrecht)
+
+/-- § 22 Abs 4: Darf die grundbücherliche Sicherstellung entfallen? `grenzeCent` ist die festgelegte Höhe (`none`: nichts festgelegt, dazu
+    sagt Abs 4 nichts). Über der Höhe sagt Abs 4 ebenfalls nichts (`none`). Bis zur Höhe entfällt sie, außer besondere Umstände sprechen
+    dagegen.
+    @key 20000205/p22/abs4 -/
+def grundbuchEntbehrlich (stichtag : Datum) (grenzeCent : Option Nat) (kreditCent : Nat) (besondereUmstaende : Wertung) : Option Wertung :=
+  if Datum.lt stichtag fassung22 then none
+  else
+    match grenzeCent with
+    | none => none
+    | some g => if g < kreditCent then none else some besondereUmstaende.nicht
+
 /-! ## Beispiele und Sätze -/
 
 def heute2026 : Datum := ⟨2026, 12, 28⟩
@@ -183,5 +199,13 @@ theorem sicherstellung_beispiele :
     vorrangEinraeumbar heute2026 .ja .ja = some .ja ∧ vorrangEinraeumbar heute2026 .ja .nein = some .nein ∧
     kreditBuergschaftsfaehig heute2026 true Kreditbedingungen.musterKredit = some true ∧
     kreditBuergschaftsfaehig heute2026 false Kreditbedingungen.musterKredit = none := by decide
+
+theorem anteil_und_entfall :
+    anteilspfandRechtzeitig heute2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some true ∧
+    anteilspfandRechtzeitig heute2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ = some false ∧
+    grundbuchEntbehrlich heute2026 (some 1000000) 1000000 .nein = some .ja ∧
+    grundbuchEntbehrlich heute2026 (some 1000000) 1000000 .ja = some .nein ∧
+    grundbuchEntbehrlich heute2026 (some 1000000) 1000001 .nein = none ∧
+    grundbuchEntbehrlich heute2026 none 1 .nein = none := by decide
 
 end AustrianLawLean.TirWFG.Buergschaft

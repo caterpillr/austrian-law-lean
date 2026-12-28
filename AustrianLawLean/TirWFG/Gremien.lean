@@ -56,9 +56,25 @@ Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modell
 
 ## Nicht modelliert
 
-* § 37 Abs 3, 4, 5, 7, 9 und 10, § 38 Abs 6 bis 8 (Vertretung, Stellvertreter, Gelöbnis, Amtsdauer, Reisekosten, Öffentlichkeit).
-* § 36 und § 39 (Aufgaben ohne Schwelle), § 42 Abs 2 bis 4, 8 und 9.
-* Die Videokonferenz (§ 38 Abs 2): zugeschaltete Mitglieder gelten als anwesend und gehen in die Zahl der Anwesenden ein.
+* § 36 und § 39 (Aufgaben ohne Schwelle).
+* @nicht-modelliert 20000205/p37/abs3: Ersatzmitglieder und wer wen vertritt; an der Zahl der Sitze, an Fristen und Mehrheiten ändert das nichts.
+* @nicht-modelliert 20000205/p37/abs4: Bestellung und Reihenfolge der zwei Stellvertreter; in die Beschlußfähigkeit geht nur ein, ob ein Stellvertreter da ist.
+* @nicht-modelliert 20000205/p37/abs5: Gelöbnis; das Gesetz knüpft keine Rechtsfolge daran.
+* @nicht-modelliert 20000205/p37/abs7: Amtsdauer nach der des Landtags und Weiterführung bis zur Neubestellung; keine eigene Zahl oder Frist.
+* @nicht-modelliert 20000205/p37/abs9: Nachbestellung für die restliche Amtsdauer; Organisationsakt ohne Frist.
+* @nicht-modelliert 20000205/p37/abs10: Ehrenamt; die Höhe der Reisevergütung steht in den Vorschriften für Landesbeamte, die volle Tagesgebühr ist nicht nachgebildet.
+* @nicht-modelliert 20000205/p38/abs2/satz1: Zulassung der Videokonferenz; die Wirkung auf die Anwesenheit steht in lit a.
+* @nicht-modelliert 20000205/p38/abs2/litb: Ordnungsvorschrift über die Unterlagen ohne genannte Rechtsfolge.
+* @nicht-modelliert 20000205/p38/abs2/litc: Inhalt der Niederschrift.
+* @nicht-modelliert 20000205/p38/abs2/litd: Zuschaltung beigezogener Personen ohne Stimmrecht.
+* @nicht-modelliert 20000205/p38/abs6: Nichtöffentlichkeit und Beiziehung ohne Stimmrecht; zählt weder für Beschlußfähigkeit noch für Mehrheit.
+* @nicht-modelliert 20000205/p38/abs7: Auftrag zu einer Geschäftsordnung; ihr Inhalt steht nicht im Gesetz.
+* @nicht-modelliert 20000205/p38/abs8: Kanzleiarbeiten.
+* @nicht-modelliert 20000205/p40/abs3: Bestellung eines Stellvertreters; ob er da ist, ist Eingabe der Beschlußfähigkeit.
+* @nicht-modelliert 20000205/p42/abs1: Einrichtung und Aufgabe des Fachausschusses.
+* @nicht-modelliert 20000205/p42/abs2: Besetzung nach benannten Stellen; keine Schwelle außer der Beschlußfähigkeit nach Abs 5 hängt daran.
+* @nicht-modelliert 20000205/p42/abs8: Mitteilung ermittelter Änderungen; keine Frist außer „unverzüglich“ und keine Rechtsfolge.
+* @nicht-modelliert 20000205/p42/abs9: Geschäftsführung und Kanzleiarbeiten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,7 +98,9 @@ inductive Gremium where
   deriving DecidableEq, Repr
 
 /-- Gesamtzahl für die d'Hondt-Rechnung samt Vorsitzendem (§§ 37 Abs 2, 40 Abs 2: elf bzw. fünf, also zehn bzw. vier weitere Mitglieder); beim Fachausschuß gibt es kein
-    Vorschlagsrecht der Parteien. -/
+    Vorschlagsrecht der Parteien.
+    @key 20000205/p37/abs1
+    @key 20000205/p40/abs1 -/
 def gesamtzahl : Gremium → Option Nat
   | .beirat => some 11
   | .kuratorium => some 5
@@ -121,9 +139,17 @@ def vorschlagRechtzeitig (k : Fristkalender) (neuwahl erstattet : Datum) : Optio
   (vorschlagEnde k neuwahl).map fun e => e.rechtzeitig (Datum.toTag erstattet)
 
 /-- § 37 Abs 6 und 8: Muss die Landesregierung die Bestellung widerrufen? Wer die Wählbarkeit zum Landtag verliert.
-    @key 20000205/p37/abs8 -/
+    @key 20000205/p37/abs8
+    @key 20000205/p40/abs4 -/
 def widerrufPflicht (stichtag : Datum) (waehlbarZumLandtag : Bool) : Option Bool :=
   if Datum.lt stichtag fassung2024 then none else some (!waehlbarZumLandtag)
+
+/-- § 37 Abs 6 (nach § 40 Abs 4 auch für das Kuratorium): Darf die Person als weiteres Mitglied oder Ersatzmitglied bestellt werden? `false`
+    heißt: nein; `true` heißt nur, dass Abs 6 nicht entgegensteht.
+    @key 20000205/p37/abs6
+    @key 20000205/p40/abs4 -/
+def bestellungNichtAusgeschlossen (stichtag : Datum) (waehlbarZumLandtag : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none else some waehlbarZumLandtag
 
 /-- § 37 Abs 8: Wirksamkeit eines schriftlichen Verzichts: mit dem Einlangen, außer die Erklärung nennt einen späteren Zeitpunkt. Ein früher
     genannter Zeitpunkt ist nicht geregelt (`none`), ein mündlicher Verzicht wirkt nicht.
@@ -135,7 +161,8 @@ def verzichtWirksamAm (schriftlich : Bool) (eingelangt : Datum) (genannt : Optio
     | none => some eingelangt
     | some t => if Datum.lt t eingelangt then none else some t
 
-/-- Mindestzahl der Sitzungen im Jahr (§ 38 Abs 1, § 41 Abs 1, § 42 Abs 3). -/
+/-- Mindestzahl der Sitzungen im Jahr (§ 38 Abs 1, § 41 Abs 1, § 42 Abs 3).
+    @key 20000205/p42/abs3 -/
 def mindestSitzungenJaehrlich : Gremium → Nat
   | .beirat => 1
   | .kuratorium => 4
@@ -168,7 +195,10 @@ structure Sitzung where
   /-- Weitere anwesende Mitglieder (ohne Vorsitzenden und den vertretenden Stellvertreter). -/
   weitere : Nat
 
-/-- § 38 Abs 3, § 41 Abs 2, § 42 Abs 5: Beschlußfähigkeit.
+/-- § 38 Abs 3, § 41 Abs 2, § 42 Abs 5: Beschlußfähigkeit. Per Video Zugeschaltete gelten als anwesend (§ 38 Abs 2 lit a, nach § 42 Abs 4
+    auch im Fachausschuß) und sind in `Sitzung.weitere` mitzuzählen.
+    @key 20000205/p38/abs2/lita
+    @key 20000205/p42/abs4
     @key 20000205/p38/abs3
     @key 20000205/p41/abs2
     @key 20000205/p42/abs5 -/
@@ -193,7 +223,8 @@ def angenommen (ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Bool :=
     ist die Zahl der Mitglieder außer dem Vorsitzenden, denen der Antrag zugeht. Ob die Stimme des Vorsitzenden mitzählt, sagt Abs 5 nicht:
     Das Modell antwortet nur, wenn beide Lesarten gleich ausgehen. `none` auch, wenn kein dringender Fall vorliegt (dann nennt Abs 5 keinen
     Umlaufweg) oder mehr Stimmen als Adressaten angegeben sind.
-    @key 20000205/p38/abs5 -/
+    @key 20000205/p38/abs5
+    @key 20000205/p42/abs7 -/
 def umlaufAngenommen (dringend : Bool) (uebrige ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
   if !dringend || uebrige < ja + nein + enthaltung then none
   else
@@ -260,6 +291,7 @@ theorem verzicht_beispiele :
     verzichtWirksamAm true ⟨2026, 2, 3⟩ (some ⟨2026, 3, 1⟩) = some ⟨2026, 3, 1⟩ ∧
     verzichtWirksamAm true ⟨2026, 2, 3⟩ (some ⟨2026, 2, 2⟩) = none ∧
     verzichtWirksamAm false ⟨2026, 2, 3⟩ none = none ∧
-    widerrufPflicht sitzung2026 false = some true ∧ widerrufPflicht sitzung2026 true = some false := by decide
+    widerrufPflicht sitzung2026 false = some true ∧ widerrufPflicht sitzung2026 true = some false ∧
+    bestellungNichtAusgeschlossen sitzung2026 false = some false ∧ bestellungNichtAusgeschlossen sitzung2026 true = some true := by decide
 
 end AustrianLawLean.TirWFG.Gremien
