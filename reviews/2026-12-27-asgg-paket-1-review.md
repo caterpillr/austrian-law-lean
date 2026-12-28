@@ -100,3 +100,35 @@ Vorschlag: `none` bei `abgegeben < fuer`; `vorige` nur als echte Amtszeit vor od
 * Judikatur: Kontingent von 12 Abrufen verbraucht (OGH-Listen zu §§ 7, 9, 11a, 37; drei Rechtssätze zu § 11a; eine Volltextsuche zu § 9; VwGH § 24; Volltexte 11Ra44/25g und 9Nc38/22w). Keine Volltexte zu §§ 7, 11a, 11b, 37; 8ObA65/12k, 9ObA207/97z nicht nachgelesen; OLG, VfGH, LVwG nicht gezielt gesucht.
 * Die Einordnungen der übrigen Rechtssätze ohne wörtliches Zitat (etwa RS0134732, RS0122493, RS0089164, RG0000195, RW0000755, RS0133522, RS0120142) sind **nicht** einzeln am Text geprüft. RW0000755 („muss allein verhandeln“, § 11b sagt „kann“) sollte der Autor nachlesen.
 * EuGVVO nicht selbst in CELLAR gelesen (Wiedergabe aus 11Ra44/25g). Anlage 1 (Berufsgruppen) nicht gelesen.
+
+## Erledigung
+
+Alle 17 Befunde am Normtext geprüft; alle tragen.
+
+| Befund | Erledigung | Beispiel |
+|---|---|---|
+| K1-1 | `FreierBeruf` (lit a bis i) und `hatLandesWahlkoerper`; `wahlkoerper` nimmt den Beruf als viertes Argument. Die übrigen Berufsgruppen haben die Falle nicht (1, 5 bis 7 mit Landeskörpern; 3 und 8 nach § 19 Abs 4; 9 nach § 19 Abs 5). | `asgg_freie_berufe_ohne_landesvertretung` |
+| K1-2 | EU-Recht in Kopf, Docstrings, Befund, Frage und `site/befunde.md`; Spannung (Art Unionsrecht) mit OLG Linz 11Ra44/25g (selbst gelesen, Art 23 bei CELLAR). | `asgg_klausel_auslandsbezug` |
+| K2-1 | §§ 20 und 21 wurden nach der Stammfassung geändert (die 2000 geltende Fassung zuletzt durch BGBl. Nr. 624/1994), § 19 Abs 4 Z 1 nicht. Spannung (Art Novelle); das Modell folgt §§ 20 und 21. | `asgg_wahlkoerper_arbeitgeber`, `asgg_wahlkoerper_arbeitnehmer` |
+| K2-2 | Neue Angelegenheit `zurueckweisungRechtsmittel` (beim OGH Dreiersenat, RS0102028, RS0123565); Rekurs beim OGH in der Sache: `none`. | `asgg_ogh_rekurs_zurueckweisung` |
+| K2-3 | `einzigerVorschlagGewaehlt` gibt `none` bei mehr Ja-Stimmen als abgegebenen; die abgelaufene Amtszeit folgt aus dem Stichtag (`alterPasst`, `voraussetzungen24` ohne Argument `vorige`). | `asgg_wahlgrenzen`, `asgg_lesarten_amtszeit` |
+| K2-4 | `@nicht-modelliert p23/t1/satz1` mit Grund. | |
+| K3-1 | 9Nc38/22w (selbst gelesen) im Kopf von `Vereinbarungen9`. | |
+| K3-2 | Antwort und Befund: sofort einwenden. Heilung über `JN.Zustaendigkeit.einlassungHeilt` (§ 104 Abs 3 JN, samt Belehrung). | `asgg_einlassung_heilt` |
+| K3-3 | `zulaessig`, `keineNichtigkeitNachAbs4`: Klagetag ab 2003; § 5e: Klagetag ab 1. 8. 2023 (`offen` davor). `ohneLaienrichter`: Tag der Tagsatzung ab 2003, nicht Klagetag, weil Art XI Abs 2 BGBl. I Nr. 76/2002 (am BGBl gelesen) nur § 11a nennt, § 11b also nach Abs 1 am 1. 1. 2003 in Kraft trat. | `asgg_klage_vor_2003_offen`, `asgg_verschmelzung_stichtag` |
+| K3-4 | Als Lesart im Kopf von `Laienrichter15`. | |
+| K3-5 | `NOR12011269`, `NOR12016424`, `NOR40030099` im Kopf und in `stand/` unter `historisch`. | |
+| K4 | Gerichte-Seite ohne ‚etwa‘ und mit Ausnahme Insolvenz-Entgelt; fünf Antworten neu (Österreich, ohne Paragrafen; Einzelrichterfrage auf das Urteil zugeschnitten; Ruhestand wie in § 24 Z 3); `stand/` § 7: `NOR40119934` als `dokumentnummer`, `NOR40279872` unter `bekannt`. | |
+
+**Rechtsprechung aus der Liste ‚Nicht geprüft‘:** RW0000755, RS0134732, RS0122493, RS0089164, RG0000193, RG0000195, RS0133522, RS0120142 am Text gelesen. Berichtigt: RG0000193 und RG0000195 sind vom OLG Graz, nicht Innsbruck; RW0000755 steht jetzt im Wortlaut (der Vorsitzende verhandelt allein, wenn er nach § 11b vorgeht). Die übrigen Einordnungen stimmen.
+
+**Geänderte Namen und Signaturen** (für Paket 2):
+
+* `Laienrichter15.voraussetzungen24 stichtag bewerber` und `alterPasst geburt stichtag`: ohne `vorige` (betrifft `LaienrichterAmt25.entsendbar`).
+* `Laienrichter15.wahlkoerper berufsgruppe ebene land beruf`; neu `FreierBeruf`, `hatLandesWahlkoerper`.
+* `Senat10.zulaessig klage instanz angelegenheit : Option (List Besetzung)`; `keineNichtigkeitNachAbs4 klage … : Option Bool`; `ohneLaienrichter tag … : Option (Option Besetzung)`; neu `besetzungen11a`, `klageAb11a`, `tagsatzungAb11b`, `Angelegenheit.zurueckweisungRechtsmittel`.
+* `Gerichtsstand5.zustaendig klage …`, `inlaendischeGerichtsbarkeit klage …`; neu `klageAb5e`, `stichtagOrgan`.
+
+**Mutation** (geänderte und neue Definitionen, `-j 1`): `Laienrichter15` 59 gültige, 59 getötet; `Gerichtsstand5` 23 gültige, 23 getötet; `Senat10` 61 gültige, 60 getötet, 1 gleichwertig (`tagsatzungAb11b` durch `klageAb11a` ersetzt: beide der 1. 1. 2003). Für `zulaessig` erzeugt das Werkzeug keinen gültigen Mutanten; ein Mutant von Hand (Stichtag weggelassen) bricht den Bau.
+
+**Offen:** § 40 Abs 3 ASGG und Art 26 VO (EU) Nr. 1215/2012 (Einlassung) sind nicht gerechnet; die Vorfassungen des § 5e und der §§ 11a, 11b sind nicht gelesen; 9Nc19/14i nicht gelesen. Kein Gate, kein Vollbau.

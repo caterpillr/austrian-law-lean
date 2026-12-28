@@ -38,19 +38,16 @@
       "gesetzesnummer": "10000813",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40279872",
+      "dokumentnummer": "NOR40119934",
       "dateien": [
         "AustrianLawLean/ASGG/Wohnsitzausland7.lean",
         "AustrianLawLean/ASGG/Zustaendigkeit.lean",
         "AustrianLawLean/DHG/Arbeitsgericht.lean",
         "site/gerichte.md"
       ],
-      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit, Abs 2 bis 4 in ASGG/Wohnsitzausland7 modelliert, beide Fassungen (Abgleich 28. 12. 2026)",
+      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit, Abs 2 bis 4 in ASGG/Wohnsitzausland7 modelliert, beide Fassungen (Abgleich 28. 12. 2026)",
       "bekannt": [
-        "NOR40119934"
-      ],
-      "historisch": [
-        "NOR40119934"
+        "NOR40279872"
       ]
     },
     {
@@ -264,6 +261,11 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASGG/Vereinbarungen9.lean"
+      ],
+      "historisch": [
+        "NOR12011269",
+        "NOR12016424",
+        "NOR40030099"
       ]
     },
     {
@@ -485,6 +487,19 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40124904",
+      "hash": "sha256:8c2a621a3c3fa8b17194caf51be71a21b3962dd1e4f448c4b94d8ae84c4c1bf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Vereinbarungen9.lean"
       ]
     }
   ],

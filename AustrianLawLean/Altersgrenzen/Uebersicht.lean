@@ -2098,17 +2098,18 @@ theorem geschworene_ab (g : Datum) (j : Nat) :
 
 /-- § 24 Z 1 ASGG: Wer als fachkundige Laienrichterin oder Laienrichter gewählt werden kann, hat 24 vollendet, gemessen am Stichtag
     (ob Wahl oder Amtsbeginn zählt, sagt der Text nicht). -/
-theorem laienrichterArbeit_ab (geb stichtag : Datum) (vorige : ASGG.Laienrichter15.Amtszeit)
-    (h : ASGG.Laienrichter15.alterPasst geb stichtag vorige = true) :
+theorem laienrichterArbeit_ab (geb stichtag : Datum)
+    (h : ASGG.Laienrichter15.alterPasst geb stichtag = true) :
     Datum.vollendetAmAnfang geb stichtag (alter .laienrichterArbeit) = true := by
   simp only [ASGG.Laienrichter15.alterPasst, Bool.and_eq_true] at h
   exact h.1
 
 /-- § 24 Z 1 ASGG: Ab 65 nur, wenn der 65. Geburtstag in der zuletzt abgelaufenen Amtszeit liegt. -/
-theorem laienrichterArbeitEnde_ab (geb stichtag : Datum) (vorige : ASGG.Laienrichter15.Amtszeit)
+theorem laienrichterArbeitEnde_ab (geb stichtag : Datum)
     (h : Datum.vollendetAmAnfang geb stichtag (alter .laienrichterArbeitEnde) = true)
-    (hv : (Datum.le vorige.von (Datum.geburtstag geb 65) && Datum.le (Datum.geburtstag geb 65) vorige.bis_) = false) :
-    ASGG.Laienrichter15.alterPasst geb stichtag vorige = false := by
+    (hv : ((ASGG.Laienrichter15.vorigeAmtszeit stichtag).any fun v =>
+      Datum.le v.von (Datum.geburtstag geb 65) && Datum.le (Datum.geburtstag geb 65) v.bis_) = false) :
+    ASGG.Laienrichter15.alterPasst geb stichtag = false := by
   have h' : Datum.vollendetAmAnfang geb stichtag 65 = true := h
   simp [ASGG.Laienrichter15.alterPasst, h', hv]
 
