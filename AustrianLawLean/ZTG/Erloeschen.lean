@@ -27,7 +27,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das ZTG 2019 gilt seit 1. Juli 2019 (§ 115 Abs 1). § 16 lautet in den RIS-Fassungen vom 1. Juli 2019, vom 27. Juli 2021 und in der
 geltenden gleich. Die datierten Funktionen (`…Am`) geben für Ereignisse vor dem 1. Juli 2019 `none`; die Regeln ohne Datum beschreiben
-den Text.
+den Text. Am 1. Juli 2019 anhängige Verfahren nach dem ZTG 1993 werden nach diesem fortgeführt (§ 117 Abs 11); `abzuerkennenAm`
+fragt deshalb nach dem Beginn des Verfahrens.
 
 ## Rechtsprechung
 
@@ -260,9 +261,10 @@ example : imRuhenZulaessig .wettbewerb = true := (ruhen_wettbewerb _).2 rfl
 /-- § 16 Abs 1 für ein Ereignis am `tag` (Einlangen, Rechtskraft, Eröffnung, Tod). -/
 def erlischtAm (tag : Datum) (g : Grund) : Option Wertung := if giltAm tag then some (erlischt g) else none
 
-/-- § 16 Abs 2 für eine am `tag` festgestellte Lage. -/
-def abzuerkennenAm (tag : Datum) (l : Aberkennungslage) : Option Bool :=
-  if giltAm tag then some (abzuerkennen l) else none
+/-- § 16 Abs 2 in einem am `verfahrensbeginn` eingeleiteten Aberkennungsverfahren; am 1. Juli 2019 anhängige Verfahren laufen nach
+    dem ZTG 1993 weiter (§ 117 Abs 11): `none`. -/
+def abzuerkennenAm (verfahrensbeginn : Datum) (l : Aberkennungslage) : Option Bool :=
+  if giltAm verfahrensbeginn then some (abzuerkennen l) else none
 
 /-- § 16 Abs 7 und 8 am Tag `tag`. -/
 def imRuhenZulaessigAm (tag : Datum) (t : Taetigkeit) : Option Bool :=

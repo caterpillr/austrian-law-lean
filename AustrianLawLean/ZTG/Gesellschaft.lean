@@ -16,6 +16,7 @@ Verglichen mit der RIS-Fassung vom 27. Juli 2021: Damals mussten die Geschäftsf
 halten (ohne Stimmrechtsregel), ein Prokuraverbot fehlte, interdisziplinäre Gesellschaften waren nicht als Gesellschafter genannt und die
 §§ 37a bis 37f gab es nicht. Gesellschafter, Anteile, Organe und Prokura beurteilt das Modell daher nur für Tage ab dem 28. Juli 2021
 (`fassung2021`), davor `none`. § 25 hat die Dokumentnummer von 2019; das Ersatzfristmodell rechnet ab dem 1. Juli 2019.
+Die Regeln ohne Datum (`gesellschafterRegel`, `zugelassen`) beschreiben den geltenden Text, nicht frühere Sachverhalte.
 
 Zitate (wörtlich, Auszug):
 * **§ 25 Abs 1 ZTG** (Auszug): „Die Befugnis erlischt: 1. mit Verlust der Rechtsfähigkeit oder 2. sechs Monate nach dem Wegfall einer

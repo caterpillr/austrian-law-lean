@@ -111,3 +111,15 @@ Nachgelesen: §§ 18 bis 20 (nicht wirkungslos, siehe 1.3), § 14 (keine Rechnun
 | K3 Prokura | `vertretungsmacht` mit `prokura_ohne_wirkung`. |
 | K3 § 117 Abs 11 | Stichtag nur noch auf § 115 Abs 1 gestützt. |
 | K4 Prosa | Docstrings, Befunde, Annahmen und „Nicht modelliert“ berichtigt. |
+
+## Zweite Prüfung: Fassungen und Geltungsbeginn
+
+Ein zweiter, unabhängiger Prüfer verglich §§ 16, 27, 29, 37a bis 37f, 91, 94, 95, 110 und 117 in den RIS-Fassungen vom 1. Juli 2019, vom
+27. Juli 2021 und in der geltenden und prüfte die datierten Funktionen. Die Angaben „gleich“ und „geändert“ treffen zu.
+
+| Befund | Was geschehen ist |
+|---|---|
+| Verfahrensfristen nach dem auslösenden Tag statt nach der Anhängigkeit (§ 117 Abs 12), Ladung ohne Datum | `ablehnungRechtzeitigAm`, `ladungRechtzeitigAm`, `ausfertigungRechtzeitigAm` fragen nach dem Tag der Einleitung. |
+| Aberkennung in am 1. Juli 2019 anhängigen Verfahren (§ 117 Abs 11) | `abzuerkennenAm` fragt nach dem Beginn des Verfahrens; im Modulkopf genannt. |
+| Kammerumlage vor Konstituierung der neuen Organe (§ 117 Abs 9) | `anteilAm` hat die Tatsache `konstituiert`. |
+| Undatierte Regeln in `Gesellschaft.lean` ohne Hinweis | Satz im Modulkopf. |
