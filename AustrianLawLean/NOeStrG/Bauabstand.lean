@@ -61,8 +61,7 @@ die Befunde stützen sich auf den Wortlaut.
   Bezirksverwaltungsbehörde, § 2 Z 2) über die Ausnahmebewilligung; der Straßenerhalter hat dort Parteistellung. Die Entscheidung rechnet das Modell
   nicht. Ob eine Versagung nachweislich ist, sagt der Aufrufer.
 * **§ 13b Abs 1 bis 2 für Ortsbereiche:** Innerhalb des Ortsbereichs gilt § 13b nicht; was dort gilt (Bauordnung, Verordnung), bleibt außen vor.
-* **§ 13b Abs 4 und 5 (Beseitigung, Ersitzungsverbot):** Die Behörde ordnet auf Antrag die Beseitigung eines vorschriftswidrigen Zustands an;
-  eine Ersitzung von Rechten an Straßengrund und Straßenbauwerken ist ausgeschlossen. Beides ist nicht modelliert.
+* **§ 13b Abs 4 und 5 (Beseitigung, Ersitzungsverbot):** stehen in `NOeStrG.Wiederherstellung`.
 * **§ 13a und § 6 (Landesstraßenbaugebiet, Verordnung über Planungsgebiete):** Eine Verordnung oder Bewilligung nach § 12 legt eigene Flächen fest
   und ist ein anderes Regime (Einlösung nach § 13a Abs 2). Das Modell führt sie nicht.
 * **§ 14 (Duldung, Verpflichtungen der Grundeigentümer):** Eigene Pflichten neben dem Bauverbot, nicht geprüft.

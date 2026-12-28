@@ -14,6 +14,7 @@ import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.StKJHG.Kostentragung
@@ -378,6 +379,17 @@ theorem leistungen_stmk_kostenzuschuss :
     StKJHG.Kostentragung.meldepflicht ⟨2027, 1, 11⟩ false = .offen := by decide
 
 
+
+/-- Selbstversicherung bei Pflege eines behinderten Kindes: Den Wegfall der erhöhten Familienbeihilfe binnen zwei Wochen
+    anzeigen (ASVG § 18a Abs 6). -/
+theorem leistungen_selbstversicherung_kindpflege :
+    ASVG.FreiwilligeVersicherung16.wegfallAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    ASVG.FreiwilligeVersicherung16.wegfallAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+
+/-- Selbstversicherung bei Pflege naher Angehöriger: Das Ende der Pflege binnen zwei Wochen melden (ASVG § 18b Abs 4). -/
+theorem leistungen_selbstversicherung_pflege :
+    ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
 /-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
     wäre (S.SHG § 50 Abs 1). -/
