@@ -37,8 +37,9 @@ betreffenden Schriftstücke zustellen (Zustellungen modelliert das Modul nicht).
 ## Befunde
 
 * **Eine juristische Person braucht keinen Jagdschein, aber einen Jagdleiter** (`juristische_person_ohne_karte`).
-* **Zwei Mitglieder sind die Untergrenze der Jagdgesellschaft:** bleibt nur eines, ist die Pacht erloschen, kann aber
-  fortgesetzt werden (`gesellschaft_rest_eins`).
+* **Zwei Mitglieder sind die Untergrenze der Jagdgesellschaft:** bleibt nur eines, ist die Pacht erloschen. Fortsetzen kann es
+  sie nur, wenn es die Voraussetzung des § 25 Abs 2 erfüllt und (seit 4. Mai 2024) der Verpächter zustimmt
+  (`gesellschaft_rest_eins`).
 * **Die Jagdkommission ohne Ortsausschuss hat acht Mitglieder** (`kommission_ohne_ortsausschuss`).
 
 ## Nicht modelliert
@@ -218,8 +219,10 @@ def ueberlassungNichtVerboten : Ueberlassung → Bool
   | .ganz j => j
   | .teil k g => k && g
 
-/-- § 35 Abs 2 Satz 2: Genehmigt wird, wenn der Übernehmer zur Jagdpacht geeignet ist und keine Bedenken bestehen. -/
-def genehmigungZuErteilen (geeignet bedenken : Wertung) : Wertung := geeignet.und bedenken.nicht
+/-- § 35 Abs 2: Genehmigt wird nur mit Zustimmung der Jagdkommission (Satz 1), wenn der Übernehmer zur Jagdpacht geeignet ist
+und keine Bedenken bestehen (Satz 2). -/
+def genehmigungZuErteilen (kommissionStimmtZu : Bool) (geeignet bedenken : Wertung) : Wertung :=
+  (Wertung.ofBool kommissionStimmtZu).und (geeignet.und bedenken.nicht)
 
 /-! ## Sätze und Beispiele -/
 
@@ -279,6 +282,7 @@ example : jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) f
     stellvertreterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja false = some .nein ∧
     ueberlassungNichtVerboten (.ganz false) = false ∧ ueberlassungNichtVerboten (.ganz true) = true ∧
     ueberlassungNichtVerboten (.teil true false) = false ∧ ueberlassungNichtVerboten (.teil true true) = true ∧
-    genehmigungZuErteilen .ja .nein = .ja ∧ genehmigungZuErteilen .ja .ja = .nein := by decide
+    genehmigungZuErteilen true .ja .nein = .ja ∧ genehmigungZuErteilen true .ja .ja = .nein ∧
+    genehmigungZuErteilen false .ja .nein = .nein := by decide
 
 end AustrianLawLean.SbgJagdG.Paechter

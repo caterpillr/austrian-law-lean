@@ -56,7 +56,9 @@ Wirkung während der laufenden Periode zu, wenn alle betroffenen Jagdgebietsinha
 * **Ein Jagdeinschluss beginnt unter 115 ha** (`einschluss_grenze`), und dieselbe Zahl ist die Untergrenze für die
   Abrundung (`abrundung_grenze`).
 * **Zwei gleich starke Bewerber lässt das Modell offen** (`vorpacht_gleichstand`): § 17 Abs 3a entscheidet nach Anteil,
-  dann nach der längeren Grenze; sind beide gleich, sagt der Text nichts.
+  dann nach der längeren Grenze. Sind beide gleich, ist offen, ob der letzte Satz des Absatzes (Reihenfolge nach der Länge der
+  Grenze über alle angrenzenden Eigenjagden, also auch über solche ohne die Voraussetzungen) weiterhilft; das Modell gibt dann
+  niemanden an (**Lesart**).
 * **Der Antrag auf Änderung des Vorpachtrechts am 30. Juni** wirkt für eine am 31. Dezember endende Periode noch für die
   nächste (`vorpachtantrag_grenze`, **Lesart**: sechs Monate vor Ablauf sind 1. Juli bis 31. Dezember).
 
@@ -105,9 +107,10 @@ def Teil.gross (t : Teil) : Wertung :=
   else .nein
 
 /-- § 16 Abs 1: Darf die Jagdbehörde auf Antrag teilen? `ja` heißt nur, dass die Voraussetzungen erfüllt sind (die Behörde
-„kann“). `geeignet` und `abtrennbar` sind Wertungen. -/
+„kann“). `geeignet` und `abtrennbar` sind Wertungen. Eine Teilung ergibt mindestens zwei Gebiete. `nein` ohne Antrag heißt nur:
+nicht auf Antrag nach Abs 1 (§ 16 Abs 3, Teilung von Amts wegen, ist nicht modelliert). -/
 def teilungMoeglich (antrag : Bool) (geeignet abtrennbar : Wertung) (teile : List Teil) : Wertung :=
-  (Wertung.ofBool antrag).und <| geeignet.und <| abtrennbar.und <| teile.foldr (fun t w => t.gross.und w) .ja
+  (Wertung.ofBool (antrag && decide (2 ≤ teile.length))).und <| geeignet.und <| abtrennbar.und <| teile.foldr (fun t w => t.gross.und w) .ja
 
 /-- § 17 Abs 2: Jagdeinschluss: unter 115 ha und ganz von Eigenjagden umschlossen oder teils von ihnen, sonst von den
 Gemeindegrenzen umgrenzt. `umschlossen` ist ohne Längenzüge zu verstehen (VwGH Ra 2018/03/0035). -/
@@ -136,7 +139,8 @@ def beste (f : Bewerber → Nat) (l : List Bewerber) : List Bewerber :=
 
 /-- § 17 Abs 3 und 3a: Wem steht das Vorpachtrecht zu? Ein einziges umgrenzendes Eigenjagdgebiet: dessen Inhaber. Sonst unter
 den Qualifizierten der größte Anteil, dann die längere Grenze; ohne Qualifizierte die längste Grenze. `none` heißt: Das Modell
-weiß es nicht (kein Bewerber oder Gleichstand in allen Merkmalen). -/
+weiß es nicht (kein Bewerber oder Gleichstand in allen Merkmalen; ob dann der letzte Satz des Abs 3a mit der Reihenfolge nach
+der Grenzlänge über alle Bewerber greift, bleibt offen). -/
 def vorpachtberechtigt (stichtag : Datum) (flaecheM2 umfangM : Nat) : List Bewerber → Option Nat
   | [] => none
   | [b] => if Datum.lt stichtag seit2019 then none else some b.nr
@@ -172,10 +176,10 @@ def laufendePeriodeOffen (stichtag : Datum) (abrundung : Bool) (zustimmungen : L
     if alle then .ja else if abrundung then .offen else .nein
 
 /-- § 18 Abs 3: Ist das Mindestausmaß gewahrt? Kein betroffenes Jagdgebiet darf durch die Abrundung unter 115 ha
-herabgesetzt werden (Paare aus Größe vorher und nachher in Hektar, abgerundet). Ein schon kleineres Gebiet, das nicht
+herabgesetzt werden (Paare aus Größe vorher und nachher in Quadratmetern). Ein schon kleineres Gebiet, das nicht
 verkleinert wird, wird nicht herabgesetzt. `true` heißt nicht, dass die Abrundung im Übrigen zulässig ist. -/
 def mindestmassGewahrt (gebiete : List (Nat × Nat)) : Bool :=
-  gebiete.all fun g => decide (115 ≤ g.2) || decide (g.1 ≤ g.2)
+  gebiete.all fun g => decide (1150000 ≤ g.2) || decide (g.1 ≤ g.2)
 
 /-- § 18 Abs 1: Die Jagdbehörde kann eine angezeigte Vereinbarung bei Verstoß gegen Abs 3 binnen zwei Monaten für
 ungültig erklären (**Lesart**: Beginn mit dem Einlangen der Anzeige). `nein`, wenn kein Verstoß vorliegt. -/
@@ -193,8 +197,9 @@ theorem einschluss_braucht_umgrenzung (ha : Nat) : jagdeinschluss ha false false
 
 /-- § 18 Abs 3: Herabsetzen auf 115 ha ist möglich, auf 114 ha nicht; ein schon kleineres Gebiet, das nicht verkleinert
 wird, verstößt nicht. -/
-theorem abrundung_grenze : mindestmassGewahrt [(200, 115), (400, 485)] = true ∧
-    mindestmassGewahrt [(400, 486), (200, 114)] = false ∧ mindestmassGewahrt [(100, 100)] = true := by decide
+theorem abrundung_grenze : mindestmassGewahrt [(2000000, 1150000), (4000000, 4850000)] = true ∧
+    mindestmassGewahrt [(4000000, 4860000), (2000000, 1149999)] = false ∧
+    mindestmassGewahrt [(1000000, 1000000)] = true ∧ mindestmassGewahrt [(1009000, 1001000)] = false := by decide
 
 /-- § 17 Abs 3a: Sind Anteil und Grenze gleich, gibt das Modell keinen Berechtigten an. -/
 theorem vorpacht_gleichstand :
@@ -219,8 +224,9 @@ example : teilungMoeglich true .ja .ja [⟨300, false, .offen⟩, ⟨500, false,
     teilungMoeglich true .ja .ja [⟨299, false, .ja⟩, ⟨500, false, .offen⟩] = .nein ∧
     teilungMoeglich true .ja .ja [⟨115, true, .ja⟩, ⟨500, false, .offen⟩] = .ja ∧
     teilungMoeglich true .ja .ja [⟨114, true, .ja⟩] = .nein ∧
-    teilungMoeglich true .ja .ja [⟨115, true, .offen⟩] = .offen ∧
-    teilungMoeglich false .ja .ja [⟨500, false, .ja⟩] = .nein := by decide
+    teilungMoeglich true .ja .ja [⟨115, true, .offen⟩, ⟨500, false, .ja⟩] = .offen ∧
+    teilungMoeglich true .ja .ja [⟨500, false, .ja⟩] = .nein ∧
+    teilungMoeglich false .ja .ja [⟨500, false, .ja⟩, ⟨500, false, .ja⟩] = .nein := by decide
 
 /-- § 17 Abs 1: am 30. Juni rechtzeitig, am 1. Juli nicht mehr. Die Jagdperiode, die am 1. Jänner 2025 begann (§ 162
 Abs 12 und § 5), endet am 31. Dezember 2033; der 30. Juni 2033 ist ein Donnerstag. -/
@@ -252,8 +258,8 @@ example : laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, true] = some .ja �
     laufendePeriodeOffen ⟨2015, 2, 28⟩ true [] = none := by decide
 
 /-- § 18 Abs 1: Zwei Monate nach der Anzeige noch möglich, danach nicht; ohne Verstoß nie. -/
-example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [(200, 100), (400, 500)] = .ja ∧
-    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [(200, 100), (400, 500)] = .nein ∧
-    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [(300, 200), (400, 500)] = .nein := by decide +kernel
+example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [(2000000, 1000000), (4000000, 5000000)] = .ja ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [(2000000, 1000000), (4000000, 5000000)] = .nein ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [(3000000, 2000000), (4000000, 5000000)] = .nein := by decide +kernel
 
 end AustrianLawLean.SbgJagdG.Jagdgebiet

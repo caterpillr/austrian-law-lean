@@ -30,7 +30,7 @@ Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 20
 
 * **`aufloesbar` liest § 37 Abs 1 als Befugnis** (**Lesart**): Satz 1 sagt „kann“, Satz 2 „Die Auflösung hat über Antrag […] zu
   erfolgen“; das ließe sich auch als Pflicht lesen. Das Modell sagt nur, dass aufgelöst werden kann.
-* **Die Gründe lit b bis e verfolgt die Behörde nur auf Antrag** (`zahlung_nur_auf_antrag`).
+* **Die Gründe lit b bis e verfolgt die Behörde nur auf Antrag** (`lit_b_bis_e_nur_auf_antrag`).
 * **Mit Jagdleiter wird wegen der Betriebsgründe (lit g bis j) nur bei Mitverantwortung des Pächters aufgelöst**
   (`mit_jagdleiter_mitverantwortung`).
 
@@ -45,7 +45,7 @@ Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 20
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36 bis 40 Salzburger Jagdgesetz 1993 (Tod des Pächters, Auflösung, frei werdende Jagd, Eigenjagd) | `zahlung_nur_auf_antrag`, `mit_jagdleiter_mitverantwortung`
+-- Modultabelle: §§ 36 bis 40 Salzburger Jagdgesetz 1993 (Tod des Pächters, Auflösung, frei werdende Jagd, Eigenjagd) | `lit_b_bis_e_nur_auf_antrag`, `mit_jagdleiter_mitverantwortung`
 
 namespace AustrianLawLean.SbgJagdG.Pachtende
 
@@ -179,10 +179,10 @@ def eigenjagdZuVersteigern (stichtag : Datum) (gr : Grund) (auftragVorher : Bool
 /-! ## Sätze und Beispiele -/
 
 /-- § 37 Abs 1: lit b bis e nur auf Antrag, die übrigen auch von Amts wegen. -/
-theorem zahlung_nur_auf_antrag (gr : Grund) (h : gr = .b ∨ gr = .c ∨ gr = .d ∨ gr = .e) :
+theorem lit_b_bis_e_nur_auf_antrag (gr : Grund) (h : gr = .b ∨ gr = .c ∨ gr = .d ∨ gr = .e) :
     aufloesbar ⟨2026, 1, 1⟩ gr .amts false .ja = some .nein ∧ aufloesbar ⟨2026, 1, 1⟩ gr .antrag false .ja = some .ja := by
   rcases h with h | h | h | h <;> subst h <;> decide
-example : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := (zahlung_nur_auf_antrag .d (Or.inr (Or.inr (Or.inl rfl)))).1
+example : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := (lit_b_bis_e_nur_auf_antrag .d (Or.inr (Or.inr (Or.inl rfl)))).1
 
 /-- § 37 Abs 1 letzter Satz: Mit Jagdleiter entscheidet bei lit g bis j die Mitverantwortung. -/
 theorem mit_jagdleiter_mitverantwortung (gr : Grund) (hg : gr.betrieb = true) (w : Wertung) :

@@ -21,21 +21,22 @@ open AustrianLawLean.SbgJagdG.Jagdgebiet in
 theorem frage_jagdeinschluss : jagdeinschluss 114 true false = true ∧ jagdeinschluss 115 true false = false := by decide
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Die Jagdkommission will die Gemeinschaftsjagd ohne Versteigerung vergeben. Von zehn Grundeigentümern
+/-- **Frage:** Die Jagdkommission in Salzburg will die Gemeinschaftsjagd ohne Versteigerung vergeben. Von zehn Grundeigentümern
     widersprechen fünf binnen vier Wochen. Gilt die Zustimmung als erteilt?
     **Antwort:** Nein, schon die Hälfte der Eigentümer genügt, um sie zu verhindern. -/
 theorem frage_widerspruch : zustimmungErteilt ⟨10, 5, 100, 0⟩ = false := by decide
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Bei der Versteigerung der Gemeinschaftsjagd bietet niemand. Der Ausrufpreis war 4 000 Euro. Wird mit
+/-- **Frage:** Bei der Versteigerung einer Gemeinschaftsjagd in Salzburg bietet niemand. Der Ausrufpreis war 4 000 Euro. Wird mit
     demselben Preis neu ausgeschrieben?
     **Antwort:** Nein, mit der Hälfte, also 2 000 Euro. -/
 theorem frage_ausrufpreis : neuerAusrufpreis 400000 = 200000 := by decide
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Ein Grundeigentümer hat 2026 einen Anteil am Pachtzins von 6,99 Euro und begehrt ihn nicht rechtzeitig. Bekommt
+/-- **Frage:** Ein Grundeigentümer in Salzburg hat 2026 einen Anteil am Pachtzins von 6,99 Euro und begehrt ihn nicht binnen acht Wochen. Bekommt
     er ihn noch?
-    **Antwort:** Nein, Anteile unter 7 Euro verfallen, wenn sie nicht rechtzeitig begehrt werden. -/
+    **Antwort:** Nein, Anteile unter 7 Euro verfallen, wenn sie nicht binnen
+    acht Wochen begehrt werden. -/
 theorem frage_verfall : anteilVerfaellt ⟨2026, 1, 1⟩ 699 false = some true := by decide
 
 open AustrianLawLean.SbgJagdG.Paechter in
@@ -44,25 +45,25 @@ open AustrianLawLean.SbgJagdG.Paechter in
 theorem frage_gmbh : pachtfaehig ⟨2026, 1, 1⟩ (.juristisch true) ⟨.nein, false⟩ = some .ja := by decide
 
 open AustrianLawLean.SbgJagdG.Paechter in
-/-- **Frage:** Von zwei Mitgliedern einer Jagdgesellschaft scheidet eines mit Zustimmung des Verpächters aus; der Fortsetzung durch das
+/-- **Frage:** Von zwei Mitgliedern einer Jagdgesellschaft in Salzburg scheidet eines mit Zustimmung des Verpächters aus; der Fortsetzung durch das
     andere stimmt er nicht zu. Läuft die Pacht weiter?
     **Antwort:** Nein, sie ist erloschen. -/
 theorem frage_gesellschaft : ausscheiden ⟨2026, 1, 1⟩ 1 .ja false = some .erloschen := by decide
 
 open AustrianLawLean.SbgJagdG.Pachtende in
-/-- **Frage:** Der Pächter zahlt den Pachtzins nicht. Kann die Jagdbehörde die Pacht ohne Antrag von Jägerschaft oder
+/-- **Frage:** Der Pächter einer Jagd in Salzburg zahlt den Pachtzins nicht. Kann die Jagdbehörde die Pacht ohne Antrag von Jägerschaft oder
     Jagdkommission auflösen?
     **Antwort:** Nein, bei diesem Grund nur auf Antrag. -/
 theorem frage_aufloesung : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := by decide
 
 open AustrianLawLean.SbgJagdG.Pachtende in
-/-- **Frage:** Der Pächter ist am 2. März 2026 gestorben. Die Vertretung des Nachlasses erklärt am 3. Juni schriftlich, die Pacht
+/-- **Frage:** Der Pächter einer Jagd in Salzburg ist am 2. März 2026 gestorben. Die Vertretung des Nachlasses erklärt am 3. Juni schriftlich, die Pacht
     fortsetzen zu wollen, und zeigt einen Jagdleiter an. Rechtzeitig?
     **Antwort:** Nein, die drei Monate endeten am 2. Juni. -/
 theorem frage_tod : pachtBleibtVorlaeufig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true true = .nein := by decide +kernel
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Der Pachtvertrag wurde am Montag, 2. März 2026, geschlossen. Der Pächter leistet die Kaution am 30. März.
+/-- **Frage:** Ein Jagdpachtvertrag in Salzburg wurde am Montag, 2. März 2026, geschlossen. Der Pächter leistet die Kaution am 30. März.
     Rechtzeitig?
     **Antwort:** Ja, das sind genau vier Wochen ab Abschluss. -/
 theorem frage_kaution : kautionRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja := by decide +kernel
