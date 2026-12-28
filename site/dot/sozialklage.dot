@@ -1,0 +1,25 @@
+digraph "Ihr Antrag wurde abgelehnt oder nicht erledigt: was nun?\nUnsicher bei einer Frage? Nachfragen, bevor Sie entscheiden." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ihr Antrag wurde abgelehnt oder nicht erledigt: was nun?\nUnsicher bei einer Frage? Nachfragen, bevor Sie entscheiden."; labelloc=t; fontname="Helvetica";
+  "bescheid" [label="Haben Sie schon einen Bescheid\nder Versicherung?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Haben Sie schon einen Bescheid der Versicherung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#dbe9f7"];
+  "pension" [label="Geht es um eine Pension\noder um Pflegegeld?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Geht es um eine Pension oder um Pflegegeld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "kranken" [label="Geht es um eine Leistung\nder Krankenversicherung?\n(z. B. Krankengeld)", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Geht es um eine Leistung der Krankenversicherung? (z. B. Krankengeld)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "drei" [label="Sind seit Ihrem Antrag\ndrei Monate vorbei?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Sind seit Ihrem Antrag drei Monate vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "sechs" [label="Sind seit Ihrem Antrag\nsechs Monate vorbei?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Sind seit Ihrem Antrag sechs Monate vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "b-drei" [label="Klage beim Arbeits- und\nSozialgericht oder bei der\nVersicherung: binnen 3 Monaten\nab Zustellung.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Klage beim Arbeits- und Sozialgericht oder bei der Versicherung: binnen 3 Monaten ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-vier" [label="Klage beim Arbeits- und\nSozialgericht oder bei der\nVersicherung: binnen 4 Wochen\nab Zustellung.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Klage beim Arbeits- und Sozialgericht oder bei der Versicherung: binnen 4 Wochen ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-saeumnis" [label="Sie können jetzt klagen,\nauch ohne Bescheid\n(Säumnisklage).", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Sie können jetzt klagen, auch ohne Bescheid (Säumnisklage).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-warten" [label="Noch nicht klagen.\nWarten Sie die Zeit ab.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Noch nicht klagen. Warten Sie die Zeit ab.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "bescheid" -> "pension" [label="ja"];
+  "bescheid" -> "kranken" [label="nein"];
+  "pension" -> "b-drei" [label="ja"];
+  "pension" -> "b-vier" [label="nein"];
+  "kranken" -> "drei" [label="ja"];
+  "kranken" -> "sechs" [label="nein"];
+  "drei" -> "b-saeumnis" [label="ja"];
+  "drei" -> "b-warten" [label="nein"];
+  "sechs" -> "b-saeumnis" [label="ja"];
+  "sechs" -> "b-warten" [label="nein"];
+}

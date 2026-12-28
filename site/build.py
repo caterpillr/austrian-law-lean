@@ -1888,6 +1888,7 @@ FRAGEN_GRUPPE = {
     "KKBBGFoerderung": 2,  # AustrianLawLean/Fragen/KKBBGFoerderung.lean (Förderung, Tagesbetreuung in Kärnten)
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Arbeitsgericht": 2,  # AustrianLawLean/Fragen/Arbeitsgericht.lean (ASGG §§ 7, 9 bis 11a, 24)
+    "Sozialgericht": 7,  # AustrianLawLean/Fragen/Sozialgericht.lean (ASGG §§ 61 bis 89: Klage gegen die Versicherung, erstes Urteil)
     "ArbeitsprozessGeld": 2,  # AustrianLawLean/Fragen/ArbeitsprozessGeld.lean (ASGG §§ 44, 49a, 51, 54, 58)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,

@@ -14,6 +14,7 @@ import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
 import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.ASGG.DiagrammKlage67
 import AustrianLawLean.AZG.DiagrammAmSteuer
 import AustrianLawLean.FSG.DiagrammProbezeit
 import AustrianLawLean.FSG.DiagrammAuslandsfuehrerschein
@@ -107,6 +108,7 @@ def beispiele : List (String × Diagramm) :=
     ("elternteilzeit", MSchG.DiagrammElternteilzeit.diagramm),
     ("sonntagsarbeit", ARG.DiagrammSonntagsarbeit.diagramm),
     ("ueberstunden", AZG.DiagrammUeberstunden.diagramm),
+    ("sozialklage", ASGG.DiagrammKlage67.diagramm),
     ("amsteuer", AZG.DiagrammAmSteuer.diagramm),
     ("probefuehrerschein", FSG.DiagrammProbezeit.diagramm),
     ("fsg-befristung", FSG.DiagrammBefristung.diagramm),

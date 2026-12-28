@@ -97,6 +97,8 @@ SOLL_SAETZE: dict[str, str] = {
         ": gewaltschutz 1 1 = some .bg ∧ EO.Verfuegungsgericht387.zustaendig387 .gleichrangig .wortlaut .wohnung382b (.prozessAnhaengig 5) EO.Verfuegungsgericht387.musterOrte387 5 = .besteht ∧ AHG.Haftung.zustaendig ⟨7, true⟩ 7 = true ∧ AHG.Haftung.zustaendig ⟨7, true⟩ 8 = false",
     "Gerichte/Uebersicht.gericht_ausnahmen":
         ": BVG.Gemeinde.instanzenzug false = .zweistufig ∧ BVG.Gemeinde.instanzenzug true = .ausgeschlossen ∧ VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true 75000 false 40000 = .revisionAusgeschlossen ∧ VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true 75001 false 40000 = .greiftNicht ∧ VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true 75000 false 40001 = .greiftNicht ∧ VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true 75000 true 40000 = .greiftNicht ∧ JGG.Zustaendigkeit.geschworenengericht27 16 stand .zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧ JGG.Zustaendigkeit.geschworenengericht27 20 stand .zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧ JGG.Zustaendigkeit.geschworenengericht27 15 stand .zehnBisZwanzigOderLebenslang .nein = some (.geregelt .nein)",
+    "Gerichte/Uebersicht.sozialversicherung_fristen":
+        ": ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧ ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧ ASGG.Sozialklage67.wartezeitMonate true = 3",
     "Gerichte/Uebersicht.fristen_liste":
         ": VwGVG.Beschwerde.beschwerdefristWochen .bescheid = 4 ∧ BAO.Beschwerde.monatsfristEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 3) = AVG.Fristen.tagNr 2027 1 4 ∧ BFAVG.Beschwerde.beschwerdefrist .artikel67Abs7a = .tage 10 ∧ BFAVG.Beschwerde.beschwerdefrist .ueberstellungsentscheidung = .wochen 2 ∧ VStG.Strafverfahren.rechtsbehelfsfristWochen .einspruch = some 2 ∧ ZPO.Notfristen464.einspruchsfristRechnerisch 100 = 128 ∧ StPO.Beendigung.anmeldefristTage .bezirksgericht .berufung = some 3 ∧ StPO.Beendigung.anmeldefristTage .landesgerichtKollegial .nichtigkeitsbeschwerde = some 3 ∧ ZPO.Besitzstoerung454.klageFristgerecht .zivilrecht Grundlagen.Fristende.kalender2026 (AVG.Fristen.tagNr 2026 11 11) (AVG.Fristen.tagNr 2026 12 11) = .ja ∧ ZPO.Besitzstoerung454.klageFristgerecht .zivilrecht Grundlagen.Fristende.kalender2026 (AVG.Fristen.tagNr 2026 11 11) (AVG.Fristen.tagNr 2026 12 12) = .nein ∧ ArbVG.Kuendigungsanfechtung.letzterTag .zustimmung .arbeitnehmer 0 = some 14",
     "Gerichte/Diagramm.gericht_weg_pruefung":
@@ -138,7 +140,7 @@ SOLL_ZEILEN: list[str] = [
     "3fbca8b674", "f85d448d0a", "7b3d62ca7d", "d1c00c63e2", "e75b5bb7e4", "05144ef827", "41764983e7", "2ef2d6337f",
     "e8921cbb29", "768d56af28",
 ]
-SOLL_REST = "6c81602df1"
+SOLL_REST = "95f695a1d8"
 SOLL_LISTE = "46be3fe134"
 # Gerichte je Art und Land in der Liste.
 SOLL_ANZAHL = {

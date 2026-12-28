@@ -190,6 +190,9 @@ im Modell, keine Rechtsauskunft.
 - **Ja: Aus Bosnien und Herzegowina, Nordmazedonien, Kroatien und Slowenien wird ab 2027 in Klagenfurt geklagt, bis Ende 2026 in Graz.** Das betrifft Versicherte ohne Wohnsitz und gewöhnlichen Aufenthalt in Österreich in Sozialrechtssachen (§ 7 Abs 2 Z 4 ASGG).
 - **Ja: Zahlt der Arbeitgeber zu spät, sind die Zinsen meist viel höher als vier Prozent.** Für Forderungen aus dem Arbeitsverhältnis sind es 9,2 Prozentpunkte über dem Basiszinssatz des Tages nach der Fälligkeit. Wer aus einer vertretbaren Rechtsansicht nicht zahlt, schuldet nur vier Prozent (§ 49a ASGG).
 - **Nein: Während der Feststellungsklage des Betriebsrats läuft die Verfallsfrist nicht weiter.** Nach dem Ende bleiben mindestens drei Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). Die Klage muss die Voraussetzungen des § 54 erfüllen.
+- **Nein: Wer gegen den Bescheid klagt, verliert die schon zuerkannte Leistung nicht.** Was der Bescheid der Sozialversicherung zugesprochen hat, gilt in Österreich bei Leistungen wie Pension oder Pflegegeld als anerkannt und wird während des Verfahrens weiter gezahlt. Das gilt nicht, wenn die Versicherung wegen geänderter Verhältnisse neu entscheidet, und nicht für Streit über Rückzahlungen.
+- **Nein: Wer den Streit gegen die Sozialversicherung verliert, zahlt deren Kosten nicht.** Die Versicherung trägt ihre Kosten selbst, außer bei Mutwillen, Verschleppung oder Irreführung. Gerichtsgebühren fallen nicht an. Den eigenen Anwalt ersetzt das Gericht beim vollen Verlust nur nach Billigkeit.
+- **Ja: Gewinnt man den Kündigungsstreit in erster Instanz, muss der Arbeitgeber das laufende Gehalt trotz Berufung zahlen.** Das Urteil ist schon vollstreckbar; verliert man später, ist das Geld mit Zinsen zurückzuzahlen. Für die Kündigungsentschädigung gilt das nicht.
 
 ## 3. Wohnen und Bauen
 
