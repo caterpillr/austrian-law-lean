@@ -305,7 +305,7 @@ inductive Angelegenheit where
 /-- § 30 Abs 5: Ist die Angelegenheit der Vollversammlung vorbehalten (lit a bis g)? Alles Übrige besorgt nach Abs 10 der Vorstand, soweit
     es nicht dem Vorsitzenden vorbehalten ist.
 
-    @key 10001085/p30/abs5 -/
+    @key 10001085/p30/abs5 10001085/p30/abs10 -/
 def Angelegenheit.vorbehaltenVersammlung : Angelegenheit → Bool
   | .sonstige => false
   | _ => true
