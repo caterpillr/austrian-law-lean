@@ -1,4 +1,8 @@
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.NOeBestG.Grabstellen
+import AustrianLawLean.NOeBestG.Gebuehren
+import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.ASGG.Feststellung54
@@ -1784,6 +1788,27 @@ theorem ph_studienbeitrag_hinweis :
     HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
+
+/-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen
+(nicht für von der Gemeinde beigestellte). -/
+theorem grabstein_hinweis :
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 1⟩) false = some .bleibtDerPerson ∧
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 2⟩) false = some .gemeinde ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false false = some .nein ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false false = some .ja ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true false = some .nein := by
+  decide +kernel
+
+/-- § 38 Abs 2 NÖ Bestattungsgesetz: Die Verlängerungsgebühr ist bis zum Ende der ablaufenden Benützungsdauer zu entrichten. -/
+theorem grabverlaengerung_hinweis :
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2027, 12, 31⟩ = some .ja ∧
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2028, 1, 10⟩ = some .nein := by
+  decide +kernel
+
+/-- § 50 Abs 1 Vorarlberger Bestattungsgesetz: fällig einen Monat nach Zustellung des Bescheides. -/
+theorem friedhofsgebuehr_hinweis :
+    VbgBestG.Gebuehren.faellig ⟨2027, 3, 1⟩ = some (.am (⟨2027, 4, 1⟩ : Datum).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

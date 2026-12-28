@@ -414,6 +414,13 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Sie keine Bewilligung, müssen Sie sie spätestens nach zwölf Monaten abgeben, nach einer Ablehnung binnen zwei Wochen. Für Waffen, die
   Ihnen schon vor dem 28. April 2026 gehört haben, ist das hier nicht geprüft
   ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
+* **Grabstein nach dem Ende des Grabrechts:** In Niederösterreich entfernen Sie ihn binnen vier Monaten ab der Kundmachung der Gemeinde, sonst
+  gehört er der Gemeinde. In Vorarlberg haben Sie drei Monate ab dem Erlöschen, danach entfernt die Gemeinde ihn auf Ihre Kosten; das gilt nicht
+  für Grabsteine, die die Gemeinde beigestellt hat ([§ 29 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 40 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005436/LVB40005436.html), [Modell](AustrianLawLean/NOeBestG/Grabstellen.lean), [Modell](AustrianLawLean/VbgBestG/Grab.lean)).
+* **Grab verlängern in Niederösterreich:** Die Gemeinde verständigt Sie mindestens sechs Monate vor dem Ablauf. Die Gebühr für die Verlängerung
+  zahlen Sie bis zum Ende der laufenden Zeit, sonst erlischt Ihr Recht am Grab ([§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 38 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046261/LNO40046261.html), [Modell](AustrianLawLean/NOeBestG/Gebuehren.lean)).
+* **Friedhofsgebühr in Vorarlberg:** Sie ist einen Monat nach der Zustellung des Bescheides zu zahlen. Kommt er am Montag, 1. März 2027, ist das
+  Donnerstag, 1. April ([§ 50 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005441/LVB40005441.html), [Modell](AustrianLawLean/VbgBestG/Gebuehren.lean)).
 
 **Beispiel:** Ein Angehöriger ist am 12. März 2026 gestorben, Sie haben die nötigen Tatsachen bald gewusst. Die drei Jahre für den Pflichtteil
 beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
