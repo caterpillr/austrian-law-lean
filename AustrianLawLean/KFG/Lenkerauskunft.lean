@@ -141,6 +141,7 @@ objektiv erfüllt; ob Verschulden vorliegt (§ 5 VStG), ist nicht modelliert.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011384/p103/abs2/satz4: Vorrang vor dem Recht, die Auskunft zu verweigern (Verfassungsbestimmung).
 * Der Inhalt der Anfrage (bestimmter Zeitpunkt, Kennzeichen, Ort; Fehler dabei) und Zustellung, die
   Beweiswürdigung der Behörde (Ra 2017/02/0091), die verstärkte Mitwirkung bei Lenkern im Ausland
   (98/17/0363), die Aufbewahrungsdauer der Aufzeichnungen, Tatort und Verjährung (siehe
@@ -228,7 +229,9 @@ structure Auskunft where
 /-- § 103 Abs 2 Satz 1 und 2 KFG mit VwGH Ra 2024/16/0005: Genügt der Inhalt der Auskunft? Sie muss
     widerspruchsfrei und richtig sein und entweder eine eindeutig bezeichnete Person mit Namen und
     Anschrift nennen, oder niemandem überlassen angeben, oder die auskunftspflichtige Person
-    ausreichend bezeichnen. -/
+    ausreichend bezeichnen.
+    * @key 10011384/p103/abs2/satz1
+    * @key 10011384/p103/abs2/satz2 -/
 def inhaltGenuegt (a : Auskunft) : Bool :=
   a.widerspruchsfrei && a.richtig &&
     match a.inhalt with
@@ -259,7 +262,8 @@ def fristTag (x : Auskunft) : Tag := x.postaufgabe.getD x.einlangen
     einlangen; die Wiedereinsetzung (`wiedereingesetzt`) heilt die Versäumung; bei mündlicher
     Aufforderung entscheidet `unverzueglich` (Parameter). Dass die Auskunft einlangt, setzt das Modell
     voraus (`some`); sonst `nichtErteilt`. Der Tatbestand ist bei jedem anderen Ergebnis als `erfuellt`
-    objektiv erfüllt (Ra 2026/11/0032, `.L02`). -/
+    objektiv erfüllt (Ra 2026/11/0032, `.L02`).
+    * @key 10011384/p103/abs2/satz3 -/
 def beurteile (k : Kalender) (a : Anfrage) (auskunft : Option Auskunft) (unverzueglich : Bool)
     (wiedereingesetzt : Bool) : Ergebnis :=
   match auskunft with
