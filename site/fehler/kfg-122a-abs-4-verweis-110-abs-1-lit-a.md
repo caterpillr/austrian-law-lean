@@ -3,7 +3,7 @@ titel: KFG § 122a Abs 4 verweist auf „§ 110 Abs. 1 lit. a“, § 110 Abs 1 h
 bestimmung: § 122a Abs 4 Kraftfahrgesetz 1967 (KFG 1967), Lehrfahrten von Lehrlingen zum Berufskraftfahrer, mit § 110 Abs 1 KFG (Fahrschulbewilligung)
 art: Verweis auf das falsche Ziel (Gliederung des Ziels später geändert, Verweis nicht nachgezogen)
 issue: 1010
-modul: AustrianLawLean/FSG/Mindestalter.lean
+modul: AustrianLawLean/KFG/Lehrfahrten.lean
 kurz: Betriebe mit den „im § 110 Abs. 1 lit. a angeführten sachlichen Voraussetzungen“ dürfen Lehrlinge ausbilden; § 110 Abs 1 ist seit 26. 2. 2013 ein Satz ohne Litera, der den Inhalt der früheren lit. a trägt.
 ---
 
@@ -37,4 +37,4 @@ Nicht durchgesehen. Rechtsprechung: keine zu § 122a gefunden (RIS-Abfrage nach 
 
 ## Was das Modell tut
 
-Lehrfahrten nach § 122a KFG und die Fahrschulbewilligung nach § 110 KFG sind nicht modelliert. Das Modul `FSG.Mindestalter` rechnet die Altersgrenzen der Lenkberechtigung einschließlich der Sonderregel für Lehrlinge zum Berufskraftfahrer (§ 6 Abs 5 FSG) und ist das thematisch nächste; es trägt die Stelle nicht. Das Modell ändert den Gesetzestext nicht. Issue #1010 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`, Abschnitt 3 Nr. 13).
+`KFG.Lehrfahrten` (`grundausbildungErlaubt`) nimmt die Ermächtigung des Betriebs als Eingabe. Welche sachlichen Voraussetzungen der Betrieb genau braucht, rechnet das Modell nicht. Dasselbe gilt für zwei andere veraltete Verweise in § 122a: Abs 2 nennt die „Fahrlehrerberechtigung (§ 117)“, Abs 4 „§ 116 bzw. § 117“. Seit 1. Jänner 2024 steht die Berechtigung der Fahrlehrer in § 116, § 117 regelt nur mehr den Fahrlehrerausweis. Issue #1010 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`, Abschnitt 3 Nr. 13).

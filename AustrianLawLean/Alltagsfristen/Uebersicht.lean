@@ -49,6 +49,8 @@ import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.KFG.VorDerFahrt
+import AustrianLawLean.KFG.Uebungsfahrten
+import AustrianLawLean.KFG.Fahrlehrer
 import AustrianLawLean.KFG.Winterreifen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
@@ -218,6 +220,8 @@ inductive Zeile
   | lenkberechtigungLkw
   | internationalFuehrerschein
   | heeresFuehrerschein
+  | heeresFahrlehrer
+  | uebungsfahrten
   | spitalRueckstandTirol
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
@@ -385,6 +389,8 @@ def dauer : Zeile → Dauer
   | .lenkberechtigungLkw => .jahre 5
   | .internationalFuehrerschein => .jahre 3
   | .heeresFuehrerschein => .jahre 1
+  | .heeresFahrlehrer => .jahre 1
+  | .uebungsfahrten => .monate 18
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -502,6 +508,8 @@ inductive Beginn
   | einreise
   | behoerdlicheEntscheidung
   | ausscheiden
+  | ausscheidenFachverwendung
+  | erteilungBewilligung
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
@@ -590,6 +598,8 @@ def beginn : Zeile → Beginn
   | .lenkberechtigungLkw => .behoerdlicheEntscheidung
   | .internationalFuehrerschein => .ausfertigung
   | .heeresFuehrerschein => .ausscheiden
+  | .heeresFahrlehrer => .ausscheidenFachverwendung
+  | .uebungsfahrten => .erteilungBewilligung
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
@@ -658,11 +668,11 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -689,6 +699,16 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Heeresfahrlehrer (§ 116 Abs 5 KFG): Die Fachfunktion rechnet mit der Dauer der Tabelle. -/
+theorem wirkt_heeresfahrlehrer (a b : Datum) :
+    KFG.Fahrlehrer.heeresfahrlehrerRechtzeitig a b = Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .heeresFahrlehrer).ab a) b := rfl
+
+/-- Übungsfahrten mit den Eltern und L17: Die Bewilligung gilt höchstens so lange wie in der Tabelle (§ 122 Abs 3 KFG); am Tag danach ist die Fahrt nicht mehr erlaubt. -/
+theorem wirkt_uebungsfahrten (a : Datum) :
+    KFG.Uebungsfahrten.hoechstensBis .gewoehnlich a = (dauer .uebungsfahrten).ab a ∧ KFG.Uebungsfahrten.hoechstensBis .l17 a = (dauer .uebungsfahrten).ab a ∧
+    KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 1⟩ } = true ∧ KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 2⟩ } = false := by
+  exact ⟨rfl, rfl, by decide, by decide⟩
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
     Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;
