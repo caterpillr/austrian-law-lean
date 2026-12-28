@@ -27,7 +27,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Wie in `WrTanzG.Betrieb`: vor dem 5. März 2025 antworten die Funktionen mit `none`; frühere Fassungen sind nicht modelliert.
+Wie in `WrTanzG.Betrieb`: vor dem 5. März 2025 antworten die Funktionen mit `none`; frühere Fassungen sind nicht modelliert. Für am 5. März 2025 anhängige Verfahren gilt die
+frühere Fassung weiter (§ 31 Abs 4), und vor diesem Tag anerkannte Qualifikationen behalten ihre Gültigkeit (§ 31 Abs 3); beides ist in diesen
+Funktionen nicht abgebildet (`WrTanzG.Betrieb.verfahrenAltesRecht`).
 
 ## Rechtsprechung
 
@@ -36,18 +38,20 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 ## Befunde
 
-* **B1 reicht immer (`wr_b1_genuegt`):** Wer das Sprachniveau B1 nachweist, erfüllt die Sprachanforderung; ohne den Nachweis ist offen.
-* **Eignungsprüfung wechselt nach sechs Monaten den Ort (`wr_pruefung_zustaendig`):** Danach prüft die Behörde, nicht mehr die Prüfungskommission.
+* **B1 reicht immer (`wr_b1_genuegt`):** Wer das Sprachniveau B1 nachweist, erfüllt die Sprachanforderung; ohne den Nachweis entscheidet die Wertung,
+  welches Niveau der Beruf verlangt.
+* **Nach sechs Monaten wechselt die Zuständigkeit für die Eignungsprüfung (`wr_pruefung_zustaendig`):** Danach prüft die Behörde, nicht mehr die
+  Prüfungskommission.
 * **Ein Jahr Praxis entfällt bei reglementiertem Beruf (`wr_dienstleistung_beispiele`):** Das Jahr in zehn Jahren wird nur verlangt, wenn der Beruf im
   Niederlassungsstaat nicht reglementiert ist.
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 6 Abs 2):* Ein Sechservorschlag bringt zwei der drei weiteren Mitglieder, ein Dreiervorschlag das dritte; die Berufung des Vorsitzes folgt
   keinem Vorschlag. Der Wortlaut des Satzes zum Vorsitz ist verstümmelt (er endet nach ‚Anhörung‘ ohne Angabe, wer gehört wird).
-* *Fristen:* Die Vier-Wochen- und Sechs-Monats-Frist werden nicht verschoben; am rechnerischen Ende ist die Frist offen, danach abgelaufen (**Lesart**).
+* *Fristen:* Ob das Ende der Vier-Wochen-, Sechs-Monats- und Drei-Monats-Frist auf den nächsten Werktag rückt, sagt das Gesetz nicht: Zwischen
+  rechnerischem und verschobenem Ende ist offen (`GrundverkehrFrist.behoerdenfrist`).
 * *Lesart (§ 20 Abs 2 Z 1):* ‚ein Jahr in Vollzeit oder in Teilzeit entsprechend‘ = mindestens zwölf Vollzeitmonate.
-* *Lesart (§ 22 Abs 4):* Am dritten Monatstag nach Ausstellung ist die Bescheinigung noch nicht älter als drei Monate; liegt das Ende an einem freien
-  Tag, ist der Zwischenraum offen.
+* *Lesart (§ 22 Abs 4):* An dem Tag, der drei Monate nach der Ausstellung liegt, ist die Bescheinigung noch nicht älter als drei Monate.
 
 ## Nicht modelliert
 
@@ -95,41 +99,68 @@ structure Kommission where
   ausSechservorschlag : Nat
   /-- Weitere Mitglieder aus dem Dreiervorschlag der Arbeiterkammer. -/
   ausDreiervorschlag : Nat
+  /-- Weitere Mitglieder, die die Landesregierung ohne Vorschlag berufen hat. -/
+  ohneVorschlag : Nat
+  /-- Die Wirtschaftskammer war säumig und wurde angehört. -/
+  wkSaeumigAngehoert : Bool
+  /-- Die Arbeiterkammer war säumig und wurde angehört. -/
+  akSaeumigAngehoert : Bool
   /-- Zahl der Ersatzmitglieder (für den Vorsitz und jedes Mitglied). -/
   ersatz : Nat
+  /-- Alle sind aus dem Kreis fachlich geeigneter Personen. -/
+  fachlichGeeignet : Bool
+  /-- Dauer der Bestellung in Jahren. -/
+  bestelltAufJahre : Nat
   deriving Repr, DecidableEq
 
-/-- § 6 Abs 2: ein Vorsitz, drei weitere Mitglieder (zwei aus dem Sechser-, eines aus dem Dreiervorschlag), je ein Ersatzmitglied. -/
+/-- § 6 Abs 2: ein Vorsitz und drei weitere Mitglieder, fachlich geeignet, auf fünf Jahre bestellt, je ein Ersatzmitglied. Zwei stammen aus dem
+Sechser-, eines aus dem Dreiervorschlag; ist eine Stelle säumig (und angehört), beruft die Landesregierung insoweit ohne Vorschlag. -/
 def kommissionOrdnungsgemaess (stichtag : Datum) (k : Kommission) : Option Bool :=
   inFassung stichtag
-    (k.vorsitz == 1 && k.ausSechservorschlag == 2 && k.ausDreiervorschlag == 1 && k.ersatz == k.vorsitz + k.ausSechservorschlag + k.ausDreiervorschlag)
+    (k.vorsitz == 1 && k.ausSechservorschlag + k.ausDreiervorschlag + k.ohneVorschlag == 3 &&
+      (k.ausSechservorschlag == 2 || (k.wkSaeumigAngehoert && decide (k.ausSechservorschlag < 2))) &&
+      (k.ausDreiervorschlag == 1 || (k.akSaeumigAngehoert && k.ausDreiervorschlag == 0)) &&
+      k.ersatz == k.vorsitz + 3 && k.fachlichGeeignet && k.bestelltAufJahre == 5)
 
-/-- Die vorgeschriebene Kommission hat vier Mitglieder und vier Ersatzmitglieder; jede Abweichung ist ein Mangel. -/
+/-- Muster: vollständig besetzt nach beiden Vorschlägen. -/
+def beispielKommission : Kommission :=
+  { vorsitz := 1, ausSechservorschlag := 2, ausDreiervorschlag := 1, ohneVorschlag := 0, wkSaeumigAngehoert := false,
+    akSaeumigAngehoert := false, ersatz := 4, fachlichGeeignet := true, bestelltAufJahre := 5 }
+
+/-- Ohne Säumnis zählt jede Abweichung; nach Säumnis der Arbeiterkammer oder der Wirtschaftskammer darf ohne Vorschlag berufen werden. -/
 theorem wr_kommission_faelle :
-    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨1, 2, 1, 4⟩ = some true ∧ kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨1, 3, 0, 4⟩ = some false ∧
-    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨2, 2, 1, 5⟩ = some false ∧ kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨1, 2, 1, 3⟩ = some false ∧
-    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨1, 1, 1, 3⟩ = some false ∧ kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ ⟨1, 2, 2, 5⟩ = some false := by
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ beispielKommission = some true ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with ausSechservorschlag := 3, ausDreiervorschlag := 0 } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with vorsitz := 2 } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with ersatz := 3 } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with ausDreiervorschlag := 0, ohneVorschlag := 1 } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩
+      { beispielKommission with ausDreiervorschlag := 0, ohneVorschlag := 1, akSaeumigAngehoert := true } = some true ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩
+      { beispielKommission with ausSechservorschlag := 0, ohneVorschlag := 2, wkSaeumigAngehoert := true } = some true ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with fachlichGeeignet := false } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with bestelltAufJahre := 4 } = some false := by
   decide
 
-/-- § 6 Abs 2: Darf die Landesregierung ohne Vorschlag berufen? Ja nach Ablauf der vier Wochen ohne Vorschlag (nach Anhörung der säumigen Stelle);
-am letzten Tag der Frist offen. -/
-def berufungOhneVorschlag (stichtag aufforderung heute : Datum) (vorschlagErstattet angehoert : Bool) : Option Wertung :=
+/-- § 6 Abs 2: Darf die Landesregierung ohne Vorschlag berufen? Ja, wenn die vier Wochen ohne fristgerechten Vorschlag abgelaufen sind (nach
+Anhörung der säumigen Stelle). Ein verspäteter Vorschlag ist kein fristgerechter. -/
+def berufungOhneVorschlag (stichtag aufforderung heute : Datum) (fristgerechtErstattet angehoert : Bool) : Option Wertung :=
   inFassung stichtag <|
-    let ende := Datum.plusTage aufforderung 28
-    if vorschlagErstattet || !angehoert then .nein
-    else if Datum.lt ende heute then .ja else if Datum.lt heute ende then .nein else .offen
+    Wertung.und (Wertung.ofBool (!fristgerechtErstattet && angehoert))
+      (Wertung.nicht (GrundverkehrFrist.behoerdenfrist aufforderung (Datum.plusTage aufforderung 28) heute))
 
-/-- Aufforderung am Montag, 1. 3. 2027: Am 29. 3. ist der 28. Tag (offen), am 30. 3. darf berufen werden. -/
+/-- Aufforderung am Montag, 1. 3. 2027: Der 28. Tag, der 29. 3., ist Ostermontag (noch nein); am 30. 3. ist offen, ob die Frist bis dahin lief,
+am 31. 3. darf berufen werden. -/
 theorem wr_vorschlagsfrist_grenze :
-    berufungOhneVorschlag ⟨2027, 3, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ false true = some .nein ∧
-    berufungOhneVorschlag ⟨2027, 3, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ false true = some .offen ∧
-    berufungOhneVorschlag ⟨2027, 3, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ false true = some .ja ∧
-    berufungOhneVorschlag ⟨2027, 3, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ true true = some .nein ∧
-    berufungOhneVorschlag ⟨2027, 3, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ false false = some .nein := by decide +kernel
+    berufungOhneVorschlag ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ false true = some .nein ∧
+    berufungOhneVorschlag ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ false true = some .offen ∧
+    berufungOhneVorschlag ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ false true = some .ja ∧
+    berufungOhneVorschlag ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true true = some .nein ∧
+    berufungOhneVorschlag ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ false false = some .nein := by decide +kernel
 
 /-! ## Belege bei wiederholter Anzeige (§ 8 Abs 4) -/
 
-/-- § 8 Abs 4: Müssen die Belege nach Abs 2 Z 1 und 2 neuerlich vorgelegt werden? Nein, wenn sie in den letzten fünf Jahren Teil einer
+/-- § 8 Abs 4: Müssen die Belege nach Abs 2 Z 1 und 2 neuerlich vorgelegt werden? `stichtag` ist der Tag der neuen Anzeige. Nein, wenn sie in den letzten fünf Jahren Teil einer
 rechtswirksamen Anzeige waren, sich nichts geändert hat und die Behörde nicht zweifelt. Am fünften Jahrestag ist offen. -/
 def belegeNeuVorzulegen (stichtag fruehereAnzeige : Datum) (rechtswirksam geaendert zweifel : Bool) : Option Wertung :=
   inFassung stichtag <|
@@ -189,40 +220,47 @@ def persoenlichErfasst : Person → Bool
   | .sonstige => false
 
 /-- § 20: Ist zu genehmigen? Entweder ein Nachweis, der in einem Staat des § 16 Abs 1 Z 2 oder 3 für die Tätigkeit erforderlich ist und von dessen
-Behörde stammt (Abs 1), oder, in einem Staat ohne Reglementierung, mindestens zwölf Vollzeitmonate Ausübung in den letzten zehn Jahren samt
-behördlichem Nachweis der Fähigkeiten (Abs 2). -/
-def genehmigungZuErteilen (stichtag : Datum) (p : Person) (nachweisErforderlichUndBehoerdlich : Bool) (vollzeitMonateInZehnJahren : Nat)
-    (nachweisBehoerdlich : Bool) : Option Bool :=
+Behörde stammt (Abs 1), oder, wenn der Beruf dort nicht reglementiert ist (Abs 2 Z 1), mindestens zwölf Vollzeitmonate Ausübung in den letzten
+zehn Jahren samt behördlichem Nachweis der Fähigkeiten (Abs 2). -/
+def genehmigungZuErteilen (stichtag : Datum) (p : Person) (nachweisErforderlichUndBehoerdlich dortReglementiert : Bool)
+    (vollzeitMonateInZehnJahren : Nat) (nachweisBehoerdlich : Bool) : Option Bool :=
   inFassung stichtag <|
-    persoenlichErfasst p && (nachweisErforderlichUndBehoerdlich || (decide (12 ≤ vollzeitMonateInZehnJahren) && nachweisBehoerdlich))
+    persoenlichErfasst p && (nachweisErforderlichUndBehoerdlich ||
+      (!dortReglementiert && decide (12 ≤ vollzeitMonateInZehnJahren) && nachweisBehoerdlich))
 
-/-- Zwölf Monate genügen, elf nicht; ohne Nachweis hilft die Praxis nicht; wer nicht erfasst ist, bekommt auf diesem Weg nichts. -/
+/-- Zwölf Monate genügen, elf nicht; ist der Beruf dort reglementiert oder fehlt der Nachweis, hilft die Praxis nicht; wer nicht erfasst ist,
+bekommt auf diesem Weg nichts. -/
 theorem wr_genehmigung_grenze :
-    genehmigungZuErteilen ⟨2027, 1, 1⟩ .oesterreichOderEu false 12 true = some true ∧
-    genehmigungZuErteilen ⟨2027, 1, 1⟩ .oesterreichOderEu false 11 true = some false ∧
-    genehmigungZuErteilen ⟨2027, 1, 1⟩ .gleichgestellt false 12 false = some false ∧
-    genehmigungZuErteilen ⟨2027, 1, 1⟩ .gleichgestellt true 0 false = some true ∧
-    genehmigungZuErteilen ⟨2027, 1, 1⟩ .sonstige true 120 true = some false := by decide
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .oesterreichOderEu false false 12 true = some true ∧
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .oesterreichOderEu false false 11 true = some false ∧
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .oesterreichOderEu false true 120 true = some false ∧
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .gleichgestellt false false 12 false = some false ∧
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .gleichgestellt true true 0 false = some true ∧
+    genehmigungZuErteilen ⟨2027, 1, 1⟩ .sonstige true true 120 true = some false := by decide
 
 /-! ## Ausgleichsmaßnahmen (§ 21) -/
 
 /-- § 21 Abs 1: Darf eine Ausgleichsmaßnahme vorgeschrieben werden? Z 1: wesentlich andere Fächer; Z 2: Tätigkeiten des Tanzmeisters fehlen im
-Herkunftsstaat und die Tanzlehrprüfung umfasst wesentlich andere Fächer. Voraussetzung nach Abs 2 ist außerdem, dass Berufserfahrung und
-anerkanntes Lernen die Unterschiede nicht ganz ausgleichen (`ausgeglichen`). -/
-def ausgleichVorschreibbar (stichtag : Datum) (andereFaecher taetigkeitFehlt pruefungAndereFaecher ausgeglichen : Bool) : Option Bool :=
-  inFassung stichtag ((andereFaecher || (taetigkeitFehlt && pruefungAndereFaecher)) && !ausgeglichen)
+Herkunftsstaat und die Tanzlehrprüfung umfasst wesentlich andere Fächer. Nach Abs 2 dürfen Berufserfahrung und anerkanntes Lernen die
+Unterschiede nicht ganz ausgleichen (`ausgeglichen`), und die Verhältnismäßigkeit ist zu wahren (Wertung). -/
+def ausgleichVorschreibbar (stichtag : Datum) (andereFaecher taetigkeitFehlt pruefungAndereFaecher ausgeglichen : Bool)
+    (verhaeltnismaessig : Wertung) : Option Wertung :=
+  inFassung stichtag
+    (Wertung.und (Wertung.ofBool ((andereFaecher || (taetigkeitFehlt && pruefungAndereFaecher)) && !ausgeglichen)) verhaeltnismaessig)
 
 /-- § 21 Abs 1: Anpassungslehrgang höchstens drei Jahre. -/
 def lehrgangDauerZulaessig (stichtag : Datum) (monate : Nat) : Option Bool :=
   inFassung stichtag (decide (monate ≤ 36))
 
-/-- Z 2 braucht beide Merkmale; ausgeglichene Unterschiede schließen die Maßnahme aus; 36 Monate genügen, 37 sind zu lang. -/
+/-- Z 2 braucht beide Merkmale; ausgeglichene Unterschiede und Unverhältnismäßigkeit schließen die Maßnahme aus; 36 Monate genügen, 37 sind zu lang. -/
 theorem wr_ausgleich_faelle :
-    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true false false false = some true ∧
-    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false true false false = some false ∧
-    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false false true false = some false ∧
-    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false true true false = some true ∧
-    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true true true true = some false ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true false false false .ja = some .ja ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false true false false .ja = some .nein ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false false true false .ja = some .nein ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ false true true false .ja = some .ja ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true true true true .ja = some .nein ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true false false false .nein = some .nein ∧
+    ausgleichVorschreibbar ⟨2027, 1, 1⟩ true false false false .offen = some .offen ∧
     lehrgangDauerZulaessig ⟨2027, 1, 1⟩ 36 = some true ∧ lehrgangDauerZulaessig ⟨2027, 1, 1⟩ 37 = some false := by decide
 
 /-- Wer eine vorgeschriebene Eignungsprüfung abnimmt. -/
@@ -230,17 +268,22 @@ inductive Pruefer where
   | pruefungskommission | behoerde | offen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 5: Bis sechs Monate nach der Vorschreibung die Prüfungskommission, danach die Behörde; am letzten Tag offen. -/
+/-- § 21 Abs 5: Innerhalb von sechs Monaten nach der Vorschreibung die Prüfungskommission, danach die Behörde. -/
 def eignungspruefungZustaendig (stichtag vorgeschrieben heute : Datum) : Option Pruefer :=
   inFassung stichtag <|
-    let ende := Datum.plusMonate vorgeschrieben 6
-    if Datum.lt heute ende then .pruefungskommission else if Datum.lt ende heute then .behoerde else .offen
+    match GrundverkehrFrist.behoerdenfrist vorgeschrieben (Datum.plusMonate vorgeschrieben 6) heute with
+    | .ja => .pruefungskommission
+    | .nein => .behoerde
+    | .offen => .offen
 
-/-- Vorschreibung am Montag, 1. 3. 2027: am 31. 8. die Kommission, am 1. 9. offen, am 2. 9. die Behörde. -/
+/-- Vorschreibung am Montag, 1. 3. 2027: am 1. 9. (Mittwoch) noch die Kommission, am 2. 9. die Behörde. Vorschreibung am 5. 3. 2027: Das
+rechnerische Ende ist Sonntag, der 5. 9.; am 6. 9. ist offen, am 7. 9. die Behörde. -/
 theorem wr_pruefung_zustaendig :
-    eignungspruefungZustaendig ⟨2027, 9, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = some .pruefungskommission ∧
-    eignungspruefungZustaendig ⟨2027, 9, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some .offen ∧
-    eignungspruefungZustaendig ⟨2027, 9, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .behoerde := by decide +kernel
+    eignungspruefungZustaendig ⟨2027, 9, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some .pruefungskommission ∧
+    eignungspruefungZustaendig ⟨2027, 9, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .behoerde ∧
+    eignungspruefungZustaendig ⟨2027, 9, 7⟩ ⟨2027, 3, 5⟩ ⟨2027, 9, 5⟩ = some .pruefungskommission ∧
+    eignungspruefungZustaendig ⟨2027, 9, 7⟩ ⟨2027, 3, 5⟩ ⟨2027, 9, 6⟩ = some .offen ∧
+    eignungspruefungZustaendig ⟨2027, 9, 7⟩ ⟨2027, 3, 5⟩ ⟨2027, 9, 7⟩ = some .behoerde := by decide +kernel
 
 /-! ## Unterlagen und Berufsbezeichnung (§§ 22 Abs 4, 24) -/
 
@@ -253,26 +296,27 @@ theorem wr_bescheinigung_grenze :
     bescheinigungNichtZuAlt ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = some .ja ∧
     bescheinigungNichtZuAlt ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .nein := by decide +kernel
 
-/-- § 24: Nach der Anerkennung einer Qualifikation, die der Ausbildung nach § 9 Tanzlehrerprüfungsverordnung 1997 entspricht, darf der Titel
-„diplomierte Tanzmeisterin“ bzw. „diplomierter Tanzmeister“ geführt werden (Wertung der Entsprechung). -/
+/-- § 24: Nach der Anerkennung einer Qualifikation, die der Ausbildung nach § 9 Tanzlehrerprüfungsverordnung 1997 entspricht (Wertung), darf der
+Titel „diplomierte Tanzmeisterin“ bzw. „diplomierter Tanzmeister“ geführt werden. Ohne Anerkennung sagt § 24 nichts (`offen`). -/
 def titelFuehren (stichtag : Datum) (anerkannt : Bool) (entspricht : Wertung) : Option Wertung :=
-  inFassung stichtag (Wertung.und (Wertung.ofBool anerkannt) entspricht)
+  inFassung stichtag (if anerkannt then entspricht else .offen)
 
-/-- Ohne Anerkennung nie. -/
+/-- Nach der Anerkennung entscheidet die Entsprechung; ohne Anerkennung bleibt es offen. -/
 theorem wr_titel_faelle :
-    titelFuehren ⟨2027, 1, 1⟩ true .ja = some .ja ∧ titelFuehren ⟨2027, 1, 1⟩ false .ja = some .nein ∧
-    titelFuehren ⟨2027, 1, 1⟩ true .offen = some .offen := by decide
+    titelFuehren ⟨2027, 1, 1⟩ true .ja = some .ja ∧ titelFuehren ⟨2027, 1, 1⟩ true .nein = some .nein ∧
+    titelFuehren ⟨2027, 1, 1⟩ false .ja = some .offen ∧ titelFuehren ⟨2027, 1, 1⟩ true .offen = some .offen := by decide
 
 /-! ## Dienstleistungsfreiheit (§ 25) -/
 
 /-- § 25 Abs 2: Vorübergehender und gelegentlicher Unterricht ist in Bezug auf die Qualifikation zulässig, wenn die Person im Niederlassungsstaat
-berechtigt ist und, falls der Beruf dort nicht reglementiert ist, ihn in den letzten zehn Jahren mindestens ein Jahr ausgeübt hat (ist die Ausbildung
+berechtigt ist und, falls der Beruf dort nicht reglementiert ist, ihn in den letzten zehn Jahren mindestens ein Jahr dort rechtmäßig ausgeübt hat
+(`monateRechtmaessigInZehnJahren`) (ist die Ausbildung
 reglementiert, entfällt das Jahr). Die landesgesetzlichen Vorschriften gelten daneben (Abs 3). -/
 def dienstleistungZulaessig (stichtag : Datum) (vorruebergehend : Wertung) (imStaatBerechtigt berufOderAusbildungReglementiert : Bool)
-    (monateInZehnJahren : Nat) : Option Wertung :=
+    (monateRechtmaessigInZehnJahren : Nat) : Option Wertung :=
   inFassung stichtag <|
     Wertung.und vorruebergehend
-      (Wertung.ofBool (imStaatBerechtigt && (berufOderAusbildungReglementiert || decide (12 ≤ monateInZehnJahren))))
+      (Wertung.ofBool (imStaatBerechtigt && (berufOderAusbildungReglementiert || decide (12 ≤ monateRechtmaessigInZehnJahren))))
 
 /-- Ohne Reglementierung zwölf Monate; mit Reglementierung keine. -/
 theorem wr_dienstleistung_beispiele :

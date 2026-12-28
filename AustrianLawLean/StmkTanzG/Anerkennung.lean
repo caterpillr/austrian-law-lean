@@ -4,7 +4,7 @@ import AustrianLawLean.StmkTanzG.Betrieb
 # Steiermärkisches Tanzschulgesetz 2014: Fortbildung im Ausland, Anerkennung von Ausbildungen und Verband der Tanzlehrer
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 28. Dezember 2026 (LGBl. Nr. 65/2014, zuletzt geändert durch
-LGBl. Nr. 68/2025; § 12 und § 19 in der Fassung LGBl. Nr. 136/2016).
+LGBl. Nr. 68/2025; § 12 Abs 2 und § 19 Abs 2 in der Fassung LGBl. Nr. 136/2016).
 
 Zitate (Dokumentnummern `LST…`):
 * **§ 12 Abs 2** (`LST40020514`, Auszug): „gelten als Fortbildungslehrgänge nach diesem Gesetz und sind dem Verband zu melden.“
@@ -23,7 +23,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen mit Stichtag antworten mit `none` vor dem 24. Juni 2014 (§ 27 Abs 1); für §§ 12 und 19 vor dem 26. November 2016 (§ 27a Abs 1).
+Die Funktionen mit Stichtag antworten mit `none` vor dem 24. Juni 2014 (§ 27 Abs 1); für § 12 Abs 2 vor dem 26. November 2016 (§ 27a Abs 1). Auch § 19 Abs 4 antwortet erst ab diesem Tag: § 27a
+nennt ihn nicht, seine frühere Fassung ist aber nicht geprüft.
 
 ## Rechtsprechung
 
@@ -33,7 +34,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 ## Befunde
 
 * **Tanzlehrer ohne Tanzschule ohne Antrag (`stmk_mitglied_ohne_antrag`):** § 20 Abs 2 Z 2 zählt alle Tanzlehrer zu den ordentlichen Mitgliedern,
-  Abs 3 führt jene ohne Tanzschule erst auf Antrag als außerordentliche. Ohne Antrag lässt das Modell die Mitgliedsart offen.
+  Abs 3 führt jene ohne Tanzschule erst auf Antrag als außerordentliche. Ohne Antrag lässt das Modell die Mitgliedsart, das Stimmrecht und die Beitragspflicht offen.
 * **Stimmrecht und Beitrag laufen auseinander (`stmk_beitrag_ohne_stimme`):** Außerordentliche Mitglieder zahlen den Pflichtbeitrag, haben aber kein
   Stimmrecht.
 * **Vorstand mindestens sechs (`stmk_vorstand_grenze`):** Obfrau, Stellvertretung und mindestens vier weitere Mitglieder.
@@ -43,6 +44,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
   jedenfalls erfüllt, sonst `offen`. Es ist eine Pflicht zum Bedachtnehmen, keine Wirksamkeitsvoraussetzung.
 * *Lesart (§ 20 Abs 2, 3):* Wer in einer Tanzschule tätig ist, fällt nur unter Abs 2.
 * *Lesart (§ 23 Abs 5):* „nur“ nennt die Versagungsgründe abschließend.
+* *Lesart (§ 22 Abs 3):* „alle drei Jahre“ wird als dritter Jahrestag der letzten Wahl gerechnet; das Gesetz nennt keinen Tag.
 * *Lesart (§ 22 Abs 3 Satz 3):* „einfache Stimmenmehrheit“: mehr Ja- als Nein-Stimmen.
 
 ## Nicht modelliert
@@ -63,7 +65,7 @@ namespace AustrianLawLean.StmkTanzG.Anerkennung
 
 /-! ## Fortbildung und Anerkennung (§§ 12 Abs 2, 18, 19) -/
 
-/-- Fassung der §§ 12 und 19 (§ 27a Abs 1). -/
+/-- Fassung ab 26. November 2016 (§ 27a Abs 1; für § 19 Abs 4 vorsichtshalber, siehe Dateikopf). -/
 def ab2016 {α : Type} (stichtag : Datum) (x : α) : Option α :=
   if Datum.le fortbildungAb stichtag then some x else none
 
@@ -78,16 +80,16 @@ def anderesLandGleich (stichtag : Datum) (entsprichtPar11 : Wertung) (inVerordnu
   inFassung stichtag (Wertung.oder entsprichtPar11 (Wertung.ofBool inVerordnung))
 
 /-- § 19 Abs 4: Die in einem anderen Bundesland ausgesprochene Anerkennung eines Nachweises eines Staatsangehörigen nach Abs 2 gilt auch in der
-Steiermark. -/
-def anerkennungGiltInStmk (stichtag : Datum) (angehoerigNachAbs2 anderesLandAnerkannt : Bool) : Option Bool :=
-  ab2016 stichtag (angehoerigNachAbs2 && anderesLandAnerkannt)
+Steiermark. Für andere Fälle sagt Abs 4 nichts (`offen`). -/
+def anerkennungGiltInStmk (stichtag : Datum) (angehoerigNachAbs2 anderesLandAnerkannt : Bool) : Option Wertung :=
+  ab2016 stichtag (if angehoerigNachAbs2 && anderesLandAnerkannt then .ja else .offen)
 
 /-- Ohne Anforderungen und ohne Verordnung nicht gleichgehalten. -/
 theorem stmk_anerkennung_faelle :
     anderesLandGleich ⟨2027, 1, 1⟩ .ja false = some .ja ∧ anderesLandGleich ⟨2027, 1, 1⟩ .nein true = some .ja ∧
     anderesLandGleich ⟨2027, 1, 1⟩ .nein false = some .nein ∧ anderesLandGleich ⟨2027, 1, 1⟩ .offen false = some .offen ∧
-    anerkennungGiltInStmk ⟨2027, 1, 1⟩ true true = some true ∧ anerkennungGiltInStmk ⟨2027, 1, 1⟩ false true = some false ∧
-    anerkennungGiltInStmk ⟨2027, 1, 1⟩ true false = some false ∧ anerkennungGiltInStmk ⟨2016, 11, 25⟩ true true = none ∧
+    anerkennungGiltInStmk ⟨2027, 1, 1⟩ true true = some .ja ∧ anerkennungGiltInStmk ⟨2027, 1, 1⟩ false true = some .offen ∧
+    anerkennungGiltInStmk ⟨2027, 1, 1⟩ true false = some .offen ∧ anerkennungGiltInStmk ⟨2016, 11, 25⟩ true true = none ∧
     lehrgangZaehlt ⟨2027, 1, 1⟩ true = some .ja ∧ lehrgangZaehlt ⟨2027, 1, 1⟩ false = some .offen ∧
     lehrgangZaehlt ⟨2016, 11, 25⟩ true = none := by decide +kernel
 
@@ -129,17 +131,18 @@ def stimmrecht : Mitglied → Wertung
   | .offen => .offen
   | _ => .nein
 
-/-- § 20 Abs 5: Pflichtbeitrag der ordentlichen und außerordentlichen Mitglieder. Bei offener Mitgliedsart ist ordentlich oder außerordentlich offen;
-beide zahlen. -/
-def beitragspflichtig : Mitglied → Bool
-  | .ordentlich | .ausserordentlich | .offen => true
-  | .foerdernd | .keines => false
+/-- § 20 Abs 5: Pflichtbeitrag der ordentlichen und außerordentlichen Mitglieder. Bei offener Mitgliedsart ist offen, ob überhaupt eine
+Mitgliedschaft besteht (ohne Antrag keine außerordentliche), also auch der Beitrag. -/
+def beitragspflichtig : Mitglied → Wertung
+  | .ordentlich | .ausserordentlich => .ja
+  | .offen => .offen
+  | .foerdernd | .keines => .nein
 
 /-- Muster: geprüfte Lehrperson ohne Tanzschule. -/
 def lehrerOhneSchule : Person :=
   { inhaber := false, tanzlehrer := true, assistent := false, inTanzschuleTaetig := false, antrag := false, foerderer := false }
 
-/-- Ohne Antrag bleibt die Art offen, der Beitrag aber jedenfalls geschuldet; mit Antrag außerordentlich; in der Tanzschule ordentlich. -/
+/-- Ohne Antrag bleibt die Art offen; mit Antrag außerordentlich; in der Tanzschule ordentlich. -/
 theorem stmk_mitglied_ohne_antrag :
     mitgliedsart ⟨2027, 1, 1⟩ lehrerOhneSchule = some .offen ∧
     mitgliedsart ⟨2027, 1, 1⟩ { lehrerOhneSchule with antrag := true } = some .ausserordentlich ∧
@@ -151,8 +154,8 @@ theorem stmk_mitglied_ohne_antrag :
 
 /-- Wer zahlt, hat nicht notwendig Stimmrecht: außerordentliche Mitglieder zahlen und stimmen nicht; fördernde zahlen nicht. -/
 theorem stmk_beitrag_ohne_stimme :
-    beitragspflichtig .ausserordentlich = true ∧ stimmrecht .ausserordentlich = .nein ∧ beitragspflichtig .foerdernd = false ∧
-    stimmrecht .foerdernd = .nein ∧ stimmrecht .ordentlich = .ja ∧ beitragspflichtig .ordentlich = true := by decide
+    beitragspflichtig .ausserordentlich = .ja ∧ stimmrecht .ausserordentlich = .nein ∧ beitragspflichtig .foerdernd = .nein ∧
+    stimmrecht .foerdernd = .nein ∧ stimmrecht .ordentlich = .ja ∧ beitragspflichtig .ordentlich = .ja ∧ beitragspflichtig .offen = .offen := by decide
 
 /-! ## Verband: Vorstand und Wahl (§ 22 Abs 3) -/
 
@@ -213,14 +216,14 @@ theorem stmk_wahl_faelle :
 
 /-! ## Satzung (§ 23 Abs 5) -/
 
-/-- § 23 Abs 5: Darf die Landesregierung die Genehmigung versagen? Nur, wenn die Satzung gegen Gesetze verstößt oder die ordnungsgemäße Besorgung der
-Geschäfte nicht gewährleistet (beides Wertungen). -/
-def versagungZulaessig (stichtag : Datum) (gesetzwidrig ordnungNichtGewaehrleistet : Wertung) : Option Wertung :=
+/-- § 23 Abs 5: Liegt ein Versagungsgrund vor? Versagt werden darf nur, wenn die Satzung gegen Gesetze verstößt oder die ordnungsgemäße
+Besorgung der Geschäfte nicht gewährleistet (beides Wertungen). -/
+def versagungsgrundVorliegt (stichtag : Datum) (gesetzwidrig ordnungNichtGewaehrleistet : Wertung) : Option Wertung :=
   inFassung stichtag (Wertung.oder gesetzwidrig ordnungNichtGewaehrleistet)
 
 /-- Ohne die beiden Gründe darf nicht versagt werden. -/
 theorem stmk_satzung_faelle :
-    versagungZulaessig ⟨2027, 1, 1⟩ .nein .nein = some .nein ∧ versagungZulaessig ⟨2027, 1, 1⟩ .ja .nein = some .ja ∧
-    versagungZulaessig ⟨2027, 1, 1⟩ .nein .ja = some .ja ∧ versagungZulaessig ⟨2027, 1, 1⟩ .offen .nein = some .offen := by decide
+    versagungsgrundVorliegt ⟨2027, 1, 1⟩ .nein .nein = some .nein ∧ versagungsgrundVorliegt ⟨2027, 1, 1⟩ .ja .nein = some .ja ∧
+    versagungsgrundVorliegt ⟨2027, 1, 1⟩ .nein .ja = some .ja ∧ versagungsgrundVorliegt ⟨2027, 1, 1⟩ .offen .nein = some .offen := by decide
 
 end AustrianLawLean.StmkTanzG.Anerkennung

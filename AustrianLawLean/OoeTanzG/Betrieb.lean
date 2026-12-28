@@ -62,10 +62,9 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
 
 ## Nicht modelliert
 
-§ 1 (Anzeigepflicht, Formen; Gesellschafts- und Volkstanz), § 3 Abs 1 Sätze 2 und 3 (Prüfung, Qualifikationsniveau), § 4 Abs 2 (Datenverarbeitung), § 5
-(Anerkennung ausländischer Nachweise), § 6 Abs 1 und 2 (Eignung der Räume), § 7 Abs 3 (Anhörung), § 10 Abs 2 (gemeinschaftliche Ausübung, Verzicht),
-§ 11 Abs 2 (Verordnung), § 12 (Zuständigkeit), § 13 Abs 1 Z 1 (Unterricht ohne Berechtigung) und Z 4 (Verstoß gegen § 11 Abs 1), § 13 Abs 2 im
-Übrigen.
+§ 1 (Anzeigepflicht, Formen; Gesellschafts- und Volkstanz), § 3 Abs 1 Satz 3 (Qualifikationsniveau), § 4 Abs 2 (Datenverarbeitung), § 5
+(Anerkennung ausländischer Nachweise), § 6 Abs 1 und 2 (Eignung der Räume), § 7 Abs 3 (Anhörung), § 11 Abs 2 (Verordnung), § 12 (Zuständigkeit),
+§ 13 Abs 2 im Übrigen. § 3 Abs 1 Satz 2, § 10 Abs 2 und § 13 Abs 1 Z 1 und 4 stehen in `OoeTanzG.Befugnis`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
