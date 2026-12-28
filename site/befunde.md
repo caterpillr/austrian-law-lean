@@ -1206,3 +1206,4 @@ im Modell, keine Rechtsauskunft.
 - **Kärntner Heime.** Die Pflicht zur Qualitätssicherung trifft seit 1. Mai 2024 erst Einrichtungen ab zehn Plätzen; vom 12. November 2022 bis 30. April 2024 waren neue Einrichtungen schon ab sieben erfasst. Ob nach einer Teiluntersagung auch Bewohner der anderen Teile ausziehen müssen, lässt der Text offen.
 - **Tirol: Kinder- und Jugendhilfe.** § 28 Abs 3 des Tiroler Gesetzes verweist für die Registerauskünfte von Pflegewerbern noch auf die alte Gliederung des § 45; die Register stehen heute in § 46.
 - **18 statt 12 Monate Überbrückungsgeld.** Das Bauarbeiter-Urlaubs- und Abfertigungsgesetz nennt höchstens zwölf Monate; eine Verordnung verlängert das für Zuerkennungen ab 2016 auf 18 Monate.
+- **Gemeindedienst Steiermark: Zustimmung der Eltern genügt nicht.** Wer noch nicht 18 ist, kann nur aufgenommen werden, wenn der Gemeinderat vom Alter Nachsicht erteilt; die Zustimmung des gesetzlichen Vertreters allein reicht nicht.

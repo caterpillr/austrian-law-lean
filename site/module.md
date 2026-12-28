@@ -4153,6 +4153,8 @@
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |
 | [`StmkGO/Vorstand.lean`](AustrianLawLean/StmkGO/Vorstand.lean) | §§ 17 Abs 2 und 3, 18, 36 StmkGO | `stmk_misstrauen_offen_beispiel`, `stmk_aufloesung_streng`, `stmk_vorstand_grenzen` |
 | [`StmkGVBG/Aufloesung.lean`](AustrianLawLean/StmkGVBG/Aufloesung.lean) | §§ 8 Abs 4, 30, 33, 35 Abs 2, 36 Abs 3, 37 GVBG (Steiermark) | `stmk_entlassung_dreistufig`, `stmk_staatsbuergerschaft` |
+| [`StmkGVBG/Aufnahme.lean`](AustrianLawLean/StmkGVBG/Aufnahme.lean) | §§ 2 bis 4a, 7, 9b, 15 GVBG (Steiermark) | `minderjaehrige_nur_mit_nachsicht`, `verurteilung_verbrechen_schliesst_aus`, `keine_dritte_wiederholung` |
+| [`StmkGVBG/Befreiung.lean`](AustrianLawLean/StmkGVBG/Befreiung.lean) | §§ 25, 34 GVBG (Steiermark) | `ohne_kostentraeger_nein` |
 | [`StmkGVBG/Bezug.lean`](AustrianLawLean/StmkGVBG/Bezug.lean) | §§ 20, 21c, 21d, 21e, 32 GVBG (Steiermark) | `stmk_dreissigstel`, `stmk_auszahlungstag` |
 | [`StmkGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean) | §§ 8 Abs 4, 35 Abs 1, 36 Abs 1 GVBG (Steiermark) | `stmk_frist_monoton`, `stmk_begruendung_grenze`, `stmk_befristung_grenze` |
 | [`StmkGVBG/Ende.lean`](AustrianLawLean/StmkGVBG/Ende.lean) | §§ 27, 36 Abs 2, 38 GVBG (Steiermark) | `stmk_abfertigung_monoton`, `stmk_abfertigung_uebernahme`, `stmk_zwei_jahre_grenze` |
@@ -4161,6 +4163,7 @@
 | [`StmkGVBG/Teilzeit.lean`](AustrianLawLean/StmkGVBG/Teilzeit.lean) | §§ 13, 30e, 30f, 31 GVBG (Steiermark) | `stmk_karenz_anspruch_teilzeit_nicht`, `stmk_bildungsteilzeit_grenzen` |
 | [`StmkGVBG/Urlaub.lean`](AustrianLawLean/StmkGVBG/Urlaub.lean) | §§ 26, 26a Abs 2, 26b, 26h GVBG (Steiermark) | `stmk_urlaub_grenze`, `stmk_eintritt_hoechstens_jahr`, `stmk_verfall_ohne_aufklaerung_offen` |
 | [`StmkGVBG/Verbrauch.lean`](AustrianLawLean/StmkGVBG/Verbrauch.lean) | §§ 14 Abs 3, 26 Abs 4, 26e, 26f, 26g, 26i GVBG (Steiermark) | `stmk_verbrauch_grenze`, `stmk_erkrankung_grenze` |
+| [`StmkGVBG/Zulagen.lean`](AustrianLawLean/StmkGVBG/Zulagen.lean) | §§ 17 Abs 2, 19 Abs 5, 21a, 21b, 23 GVBG (Steiermark) | `sechs_jahre_nie_weniger`, `promille_monoton` |
 | [`StmkGVG/Genehmigung.lean`](AustrianLawLean/StmkGVG/Genehmigung.lean) | §§ 4 bis 8a und 10 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen, Versagung) | `interessent_versagt`, `nichtlandwirt_nur_ohne_interessenten` |
 | [`StmkGWO/Wahlrecht.lean`](AustrianLawLean/StmkGWO/Wahlrecht.lean) | §§ 3, 22, 23, 41 GWO Stmk (Wahlrecht, Wählbarkeit, Zahl der Gemeinderäte) | `anzahl_monoton`, `wahlrechtsausschluss_offen`, `stmk_anzahl_grenzen` |
 | [`StmkGWO/Wahlvorschlag.lean`](AustrianLawLean/StmkGWO/Wahlvorschlag.lean) | §§ 42, 95 GWO Stmk (Frist 37 Tage, Unterstützungserklärungen) | `unterstuetzung_monoton`, `stmk_unterstuetzung_grenzen`, `stmk_frist_karfreitag` |
