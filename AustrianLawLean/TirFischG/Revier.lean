@@ -169,7 +169,7 @@ def abs2Erfuellt (p : Ausuebender) (tag : Datum) : Wertung :=
   if Datum.vollendetAmAnfang p.geburt tag 18 && !p.vertreten && p.tirolerKarte then p.entscheidungsfaehig else nein
 
 /-- § 9 Abs 2 und 3: Über 130 ha stehende Wasserfläche braucht es zusätzlich fachliche Eignung und berufliche Ausübung.
-`none` für Tage vor dem 1. Jänner 2021. -/
+`none`, wenn das Gesetz am `tag` noch nicht galt. -/
 def darfAusueben (p : Ausuebender) (stehendeFlaecheQm : Nat) (tag : Datum) : Option Wertung :=
   if vorInkrafttreten tag then none
   else some <|
