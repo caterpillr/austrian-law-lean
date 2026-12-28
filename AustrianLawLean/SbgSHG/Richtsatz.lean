@@ -73,7 +73,7 @@ sonst mit ihnen in Familiengemeinschaft lebenden unterhaltsberechtigten Angehör
 * @nicht-modelliert p12a/abs2: die Höhe je Quadratmeter setzt die Verordnung für jeden Bezirk fest (Eingabe `jeQm`), der Deckel
   höchstens 15 vH darüber für Gemeinden steht in `gemeindeSatzZulaessig`.
 
-§ 12 Abs 3 verweist auf die ‚Voraussetzung gemäß § 9‘; § 9 ist seit LGBl. Nr. 64/2010 entfallen (`LSB40017318`), der Verweis geht ins
+§ 12 Abs 3 verweist auf die ‚Voraussetzung gemäß § 9‘; § 9 ist seit LGBl. Nr. 64/2010 entfallen (Fassung ab 1. September 2010), der Verweis geht ins
 Leere. Die Regel ist nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
