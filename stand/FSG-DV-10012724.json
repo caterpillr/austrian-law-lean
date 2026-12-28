@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/FSG/Umschreibung23.lean"
+        "AustrianLawLean/FSG/Umschreibung23.lean",
+        "AustrianLawLean/FSGDV/Auslandsklassen8.lean"
       ]
     },
     {
@@ -93,6 +94,221 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40146662",
+      "hash": "sha256:834a56972f10f896a928860785e7ed94448cf8b5d9a43952455fc8b77cc03634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Auslandsklassen8.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274490",
+      "hash": "sha256:d70b85b01a3219cfc1e7d4dc1808a984737844beb69c048b355b9ba06c985933",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264487",
+      "hash": "sha256:a395b0ebb60396065ca0bfee2a09d77b547ea0b67af38d452b5e819f833d086d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40191224",
+      "hash": "sha256:04b08c97be18ff3460a01a6e2f97c1a11c72f7454d170d48cbc0bc40536d4d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ],
+      "historisch": [
+        "NOR40146653"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40264488",
+      "hash": "sha256:f170cb4ced346f7a66a32ce8505294b0187279a92cb2558b1826fa6e86bcd51a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ],
+      "historisch": [
+        "NOR40223502"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40146655",
+      "hash": "sha256:3aeaac3b7d65ab80952ae9ce7cd33de0dc1ff058444ca4db8fdc0e49c3589a2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40274495",
+      "hash": "sha256:3f30302a6db4c105c3b0ca17630e4f82ec94f5fbe4db6d0b389017d9741a3a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean",
+        "AustrianLawLean/FSGDV/ErsteHilfe6.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40274491",
+      "hash": "sha256:6a6d2ddc4e6478f97ad6470ef7ceb33d8ea981b712f5ceac4151f4286f5b22c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/ErsteHilfe6.lean"
+      ],
+      "historisch": [
+        "NOR40228842"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40274492",
+      "hash": "sha256:f8c4dff57fb4c010effe5f66c5b930fc917697e321f41c7a4b2ee8ac9777f6d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Mopedpruefung11.lean"
+      ],
+      "historisch": [
+        "NOR40264490"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40216789",
+      "hash": "sha256:01ae013f2f38019ccab9ba74f74af325b8ea1b0dd64ecae9094c22d243033d3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/MotorradAusbildung7.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40228843",
+      "hash": "sha256:741e11c4aa20a85380763889d77e824f56de691950218f21a47bbdf89708c8da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/MotorradAusbildung7.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40109664",
+      "hash": "sha256:60b70ed10262df6bea5cc9c5e315f8d8860c2d6141c883c40f9db311f6e7ea1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Verkehrscoaching14.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40264493",
+      "hash": "sha256:749410df43a4bbaa1e85743bba048b0d1cdecbdf4e0c4d5648e9c235fcd2d912",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Verkehrscoaching14.lean"
+      ],
+      "historisch": [
+        "NOR40169663"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40156576",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264495",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264496",
+      "dateien": [
+        "AustrianLawLean/FSGDV/Codes2.lean"
       ]
     }
   ]

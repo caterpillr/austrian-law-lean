@@ -104,11 +104,11 @@ Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/201
 
 ## Nicht modelliert
 
-* Abs 1 Z 14 qualifiziert (§ 24 Abs 7: bis zum Zweifachen der Gewinne oder bis zu einer Million Euro) und die Haftung
-  juristischer Personen (Abs 8, 9), Verfall (Abs 2), Verjährung, Strafbemessung im Rahmen.
-* § 19 Abs 2 (geeignete Zutrittskontrolle), Abs 3 (Aufbewahrung von sieben Jahren), Abs 4, 7, 9; die Selbstsperre selbst
-  (Mitteilung, Datenübermittlung § 26); § 15 (Wettreglement), § 16 und § 20 (Wettbuch, Wettschein), § 17; § 21 bis 21c, 21e bis 21i
-  (Geldwäscheprävention außer der Schwelle des § 21d Abs 1 lit b); § 25 Abs 1 Z 2 und 3 und Abs 2 (verbotene Inhalte, Hunderennen).
+* § 24 Abs 7 bis 9 (höhere Strafe, juristische Personen): in `Betrieb`; Abs 2, 4 und 6: in `Aufsicht`. Verjährung und Strafbemessung
+  im Rahmen.
+* § 19 Abs 2 (geeignete Zutrittskontrolle), Abs 4, 7; die Selbstsperre selbst (Mitteilung; die Weitergabe der Daten steht in
+  `Aufsicht.weitergegeben`); §§ 15 bis 17 und 20 (in `Betrieb`); §§ 21 bis 21c (in `Geldwaesche`), 21d bis 21g (in `Sorgfalt`;
+  hier die Schwellen des § 21d Abs 1 lit b), 21h und 21i (Aufgaben der Behörde); § 25 Abs 1 Z 2 und 3 und Abs 2 (in `Verbote`).
 * Die technischen Anforderungen an Wettterminals (§ 13 Abs 2) und die Stilllegung von Wettterminals (§ 14).
 * Die Verlängerung der Öffnungszeiten auf Antrag aus Anlass internationaler sportlicher Großereignisse (§ 18 Abs 1 Satz 2):
   `betriebszeitErlaubt` gibt nur die Regelzeit des Satzes 1 wieder.

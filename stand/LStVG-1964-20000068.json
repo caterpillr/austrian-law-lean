@@ -171,6 +171,163 @@
       "dateien": [
         "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40000924",
+      "hash": "sha256:83b60f1a2eb22c8788de394e77a212a09c5331bbe21d450a0f5ff55841632c6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40000925",
+      "hash": "sha256:0ce623f691f775ab03bc7541f9b518c4da2950b205c0463f9507d68c85305bd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40000926",
+      "hash": "sha256:24b60fccaeac124b6f9a7613d06f7ef455e957b0012d2c86c7c2216bbd80a6f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40015416",
+      "hash": "sha256:1e42e2338b68c3afcd5c26c6e94086073aa7d3ef1025c9c51b15d30dcd69dae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Beitraege.lean"
+      ],
+      "historisch": [
+        "LST40000929"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40000935",
+      "hash": "sha256:0d80f9160ba91d1ac8443952b56cfbc3a03bf6532cc838cd5bd1797fd6ff744b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40000936",
+      "hash": "sha256:0b0a775083c6173d476d26ee62058060fbd9d750126feb5fd66d6c16106227de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40000937",
+      "hash": "sha256:9b73e3307885da65b3fecb9e8e0d02385c6489c8774c039387942dfc217ef3c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40000938",
+      "hash": "sha256:6cf099b24c4840a6df42ea42ee84d5f77d93c57274a89e913425f99eba3221fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40000939",
+      "hash": "sha256:e180ffa83392e89416565f64b5bacf48eaa485fc9b0f78ad6f33f9425c959b67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40000940",
+      "hash": "sha256:08023f6153de2dcf374954348918ba10e705142ae201d0def2d0ece4a78b5e75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40000943",
+      "hash": "sha256:7af39d2d95195d7635d16bb45c9cc8962e17d0123b37cf199a3180833640d359",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
     }
   ]
 }

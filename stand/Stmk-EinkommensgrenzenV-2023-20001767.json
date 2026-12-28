@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001767",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2023",
+      "gesetzesnummer": "20001767",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40031274",
+      "hash": "sha256:467d6c079bec7364a26e7878a4d45a33dea8e1c762744107645c45413d12103d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2023",
+      "gesetzesnummer": "20001767",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40031275",
+      "hash": "sha256:b9eebd19285851b29098fdf30d1fc348ddae1e512cebc12a36e0c4662bed8b6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    }
+  ]
+}
