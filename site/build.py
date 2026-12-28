@@ -1864,6 +1864,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
+    "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)

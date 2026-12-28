@@ -1,3 +1,4 @@
+import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
@@ -278,6 +279,7 @@ inductive Zeile
   | mieterAufwand
   | vermieterSchaden
   | kuendigungsanfechtung
+  | krankenschutzNachJob
   | noeAnfechtung
   | ooeAnfechtung
   | sbgAnfechtung
@@ -363,6 +365,7 @@ def dauer : Zeile → Dauer
   | .mietzinsUeberpruefung => .jahre 3
   | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
+  | .krankenschutzNachJob => .wochen 6
   | .noeAnfechtung => .monate 1
   | .ooeAnfechtung => .monate 6
   | .sbgAnfechtung => .monate 6
@@ -571,6 +574,7 @@ inductive Beginn
   | rechtskraftScheidung
   | anordnung
   | endeArbeitsverhaeltnis
+  | endePflichtversicherung
   | beginnErstesArbeitsverhaeltnis
   | todAnwartschaft
   | antragsmonat
@@ -677,6 +681,7 @@ def beginn : Zeile → Beginn
   | .aufteilung => .rechtskraftScheidung
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
+  | .krankenschutzNachJob => .endePflichtversicherung
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .abfertigungTod => .todAnwartschaft
@@ -723,7 +728,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
-  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .krankenschutzNachJob => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
@@ -766,6 +771,11 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Krankenschutz nach dem Ende der Pflichtversicherung (§ 122 Abs 2 Z 2 ASVG): Die Fachfunktion rechnet die sechs Wochen der Tabelle
+    ohne Verschiebung vom freien Tag. -/
+theorem wirkt_krankenschutzNachJob (a : Datum) :
+    ASVG.Schutzfrist122.fristende ⟨true, 365, 365, Grundlagen.Wertung.Wertung.ja, a, none, 0, 0⟩ = (dauer .krankenschutzNachJob).ab a := rfl
 
 /-- Heeresfahrlehrer (§ 116 Abs 5 KFG): Die Fachfunktion rechnet mit der Dauer der Tabelle. -/
 theorem wirkt_heeresfahrlehrer (a b : Datum) :

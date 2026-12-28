@@ -144,6 +144,7 @@ lässt das offen).
 
 ## Nicht modelliert
 
+* Fehlt ein abgeschlossener Beitragszeitraum, gilt nach Abs 1 Satz 2 der laufende; `basisMonat` rechnet ihn mit dem Feld `laufend`.
 * Satzungsregelungen nach Abs 2 (anderer Beitragszeitraum bei bestimmten Gruppen, z. B. geringfügig
   Beschäftigte nach § 21 Abs 1 Satzung ÖGK) und die Satzungen der anderen Träger, Lohn- und Gehaltserhöhungen nach Abs 1 letzter Satz
   (Eingabe), Rehabilitationsgeld (§ 143a), Wochengeld (§ 162; AP 92).

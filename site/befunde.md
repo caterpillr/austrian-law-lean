@@ -195,6 +195,10 @@ im Modell, keine Rechtsauskunft.
 - **Für eine Belehrung, die ein Gesetz durch das Arbeits- und Sozialgericht verlangt, können Sie in Österreich zu jedem dieser Gerichte gehen.** Wo Sie wohnen, ist egal. Gerichtsgebühren zahlen Sie dafür nicht (§ 92 ASGG).
 - **Bejaht das erste Urteil im Kündigungsstreit den Fortbestand und spricht es Gehalt zu, muss der Arbeitgeber trotz Berufung zahlen.** Wird das Urteil später geändert, ist das Geld mit Zinsen zurückzuzahlen. Für die Kündigungsentschädigung gilt das nicht.
 
+- **Sechs Wochen Krankenschutz nach dem Job gelten nur für Erwerbslose.** Wer nach der Pflichtversicherung sofort arbeitslos wird und vorher lange genug versichert war, ist für Krankheiten geschützt, die binnen sechs Wochen eintreten. Der letzte Tag rückt nicht auf einen Werktag, und eine neue Versicherung oder ein Gang ins Ausland beendet den Schutz. Ob der Samstag nach dem letzten Versicherungstag schon der nächste Arbeitstag ist, sagt das Gesetz nicht.
+- **Nach dem Versicherungsende zählt bei einer neuen Krankheit die Zeit.** Eine Krankheit, die vor dem Ende begonnen hat, wird ohne zeitliche Grenze weiter behandelt. Tritt sie erst nach dem Ende ein und greift der Schutz, gibt es die Behandlung höchstens 26 Wochen. Ab wann diese Wochen laufen, ab der Erkrankung oder ab dem Ende, lässt der Wortlaut offen.
+- **Dienstreise außerhalb Europas: Der Arbeitgeber zahlt, die Kasse deckelt.** Erkrankt jemand auf dienstlichem Auslandsaufenthalt, bekommt er die Leistungen vom Arbeitgeber, der den Fall binnen einem Monat melden muss. Die Kasse ersetzt je Behandlungstag höchstens 7,70 Euro für Heilmittel und 11,55 Euro für ärztliche Hilfe (2026). Den Rest trägt der Arbeitgeber; in der EU, im EWR, in der Schweiz und in Abkommensstaaten gelten andere Regeln.
+
 ## 3. Wohnen und Bauen
 
 - **Zwei Wege zum Ja.** Wohnungseigentümer beschließen mit der Mehrheit aller Anteile oder mit zwei Dritteln der
