@@ -253,9 +253,11 @@ example : zusage .gruendung false 1 0 = .ausgeschlossen := kovg_zuschuss_ohne_vo
 
 /-! ## Zum Stichtag -/
 
-/-- § 8: `einschaetzung` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung. -/
+/-- § 8: `einschaetzung` zum Stichtag (Tag, für den gefragt wird): `none`, wenn der Stichtag oder der gefragte Monat vor der
+heutigen Fassung liegt. -/
 def einschaetzungAm (stichtag : Grundlagen.Datum) (allgemein beruf : Nat) (geburt : Datum) (maennlich : Bool) (jahr monat : Nat) : Option Nat :=
-  Fassungen.gilt .p8 stichtag (einschaetzung allgemein beruf geburt maennlich jahr monat)
+  if Datum.lt ⟨jahr, monat, 1⟩ (Fassungen.seit .p8) then none
+  else Fassungen.gilt .p8 stichtag (einschaetzung allgemein beruf geburt maennlich jahr monat)
 
 example : einschaetzungAm ⟨1997, 12, 31⟩ 40 60 ⟨1970, 5, 5⟩ true 1997 12 = none := by decide
 
