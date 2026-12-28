@@ -99,18 +99,11 @@ die Kinder- und Jugendhilfe trägt.
 * @nicht-modelliert 10008220/p2/abs8/satz2: Begriff des Mittelpunkts der Lebensinteressen: Eingabe `lebensmittelpunktInland`.
 * @nicht-modelliert 10008220/p2/abs10/satz1: Ausschluss der Person selbst; beim Eigenanspruch ist sie das Kind (Satz 2).
 * @nicht-modelliert 10008220/p2/abs10/satz3: Ausnahme bei erheblicher Behinderung, nicht modelliert.
-* @nicht-modelliert 10008220/p6/abs2: Volljährige Vollwaisen (Ausbildung, Dienst, Behinderung): `anspruch` gibt dafür `none`.
 * @nicht-modelliert 10008220/p6/abs7: COVID-Verlängerung der Anspruchsdauer für Volljährige, nicht modelliert.
-* Die Volljährigen nach § 6 Abs 2 (lit a bis k, Ausbildung, Präsenz- und Zivildienst, Behinderung) und die
-  COVID-Verlängerung nach Abs 7: Die Funktion beantwortet nur Minderjährige (`volljaehrig` gibt `none`).
-* @nicht-modelliert 10008220/p6/abs5/satz2: Erheblich behinderte Kinder mit eigenständigem Haushalt: Die Bestimmung betrifft
-  Kinder nach § 2 Abs 1 lit c, also Volljährige, die `anspruch` nicht beantwortet.
+* Die Volljährigen nach § 6 Abs 2 stehen in `FLAG.WaisenVolljaehrig`; die Funktion hier beantwortet nur Minderjährige
+  (`volljaehrig` gibt `none`). Die COVID-Verlängerung nach Abs 7 ist nicht modelliert.
+* § 6 Abs 5 Satz 2 (erheblich behinderte Kinder mit eigenständigem Haushalt) betrifft Volljährige: `FLAG.WaisenVolljaehrig`.
 * @nicht-modelliert 10008220/p6/abs3/satz3: Ausschluss des § 10 Abs 2 bei der Einkommenskürzung, nicht modelliert.
-* @nicht-modelliert 10008220/p6/abs3/satz4: Außer Ansatz bleibende Einkommen (lit a bis e): Das Einkommen ist eine Eingabe.
-* @nicht-modelliert 10008220/p6/abs3/lita: Einkommen außerhalb von Anspruchszeiträumen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litb: Lehrlingsentschädigungen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litc: Waisenpensionen: Teil der Eingabe Einkommen.
-* @nicht-modelliert 10008220/p6/abs3/litd: Ausgleichs- und Ergänzungszulagen: Teil der Eingabe Einkommen.
 * @nicht-modelliert 10008220/p6/abs3/lite: Pauschalentschädigungen nach dem Heeresgebührengesetz: Teil der Eingabe Einkommen.
 * Die Ausnahme vom Ausschluss der Grundversorgung bei erheblicher Behinderung (§ 2 Abs 10 Satz 3), der Wohnsitzbegriff
   (BAO § 26), die Ausnahmen der Einkommensermittlung in § 6 Abs 3 lit a bis e, das Alter nach § 10 Abs 2 (`FLAG/Kalender.lean`).
@@ -189,8 +182,8 @@ def voraussetzungen (l : AnspruchLage) : Bool :=
   (vollwaise l.vater l.mutter || sozialwaise l) && l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
   !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && l.lebensmittelpunktInland && !l.grundversorgung
 
-/-- § 6 Abs 1 und 5 mit § 2 Abs 8 und 10: Anspruch eines Minderjährigen. `none`: vor dem 1. Jänner 2026, volljährig (Abs 2 nicht
-    modelliert), eine Vollwaise, deren Unterhalt zur Gänze die öffentliche Hand trägt (offen, siehe Spannungen),
+/-- § 6 Abs 1 und 5 mit § 2 Abs 8 und 10: Anspruch eines Minderjährigen. `none`: vor dem 1. Jänner 2026, volljährig (dann
+    `FLAG.WaisenVolljaehrig.anspruch`), eine Vollwaise, deren Unterhalt zur Gänze die öffentliche Hand trägt (offen, siehe Spannungen),
     Grundversorgung vor dem 17. Oktober 2026, oder eine ausländische Beihilfe aus EU, EWR oder der Schweiz, wenn sonst alles
     erfüllt ist.
 
