@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.OoeKAG.Bewilligung
 
@@ -217,8 +218,12 @@ inductive Verlaengerung where
   /-- Rechtskräftig um `jahre` Jahre verlängert. -/
   | bewilligt (am : Datum) (jahre : Nat)
 
-/-- § 16 Abs 2: Der Antrag muss mindestens drei Monate vor Ablauf eingebracht sein (Mindestabstand, am rechnerischen Tag gerechnet). -/
-def antragRechtzeitig (fristEnde am : Datum) : Bool := Datum.le (am.plusMonate 3) fristEnde
+/-- § 16 Abs 2: Der Antrag muss mindestens drei Monate vor Ablauf eingebracht sein: vom Fristende zurückgerechnet, ohne Verschiebung. -/
+def antragRechtzeitig (fristEnde am : Datum) : Bool := Datum.le am (DatumZurueck.monateZurueck fristEnde 3)
+
+/-- Drei Monate vor dem 28. Februar 2025 ist der 28. November 2024, nicht der 30. -/
+theorem antrag_monatsende :
+    antragRechtzeitig ⟨2025, 2, 28⟩ ⟨2024, 11, 28⟩ = true ∧ antragRechtzeitig ⟨2025, 2, 28⟩ ⟨2024, 11, 29⟩ = false := by decide +kernel
 
 /-- Ob bis `tag` die Frist mit Ende `ende` überschritten ist; `none` zwischen dem rechnerischen Ende und dem nächsten Werktag. -/
 def abgelaufen (ende tag : Datum) : Option Bool :=
