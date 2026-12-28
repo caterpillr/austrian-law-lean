@@ -809,6 +809,7 @@
 | [`AZG/UnionsLenkzeiten13a.lean`](AustrianLawLean/AZG/UnionsLenkzeiten13a.lean) | §§ 13a AZG, VO (EG) 561/2006 Art 4, 6 bis 10, 12 | `azg_vo_lenkzeit`, `azg_vo_pausen`, `azg_vo_ruhezeit`, `azg_vo_gelegenheit_offen`, `azg_vo_wochenruhe_spaetestens` |
 | [`AZG/Zeitguthaben19e.lean`](AustrianLawLean/AZG/Zeitguthaben19e.lean) | §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`, `azg_abbau_freier_tag` |
 | [`AZG/Zugpersonal18f.lean`](AustrianLawLean/AZG/Zugpersonal18f.lean) | §§ 18f, 18g, 18h, 18i, 18j, 18k AZG | `azg_grenzueberschreitend`, `azg_ruhefolge`, `azg_bahn_pausen`, `azg_fahrzeit` |
+| [`Baeckerei/Arbeitszeit.lean`](AustrianLawLean/Baeckerei/Arbeitszeit.lean) | §§ 2, 3, 5, 7, 8a, 8b, 9 BäckAG | `nachtNach8a`, `nachtNach8b`, `wochenendruheEingehalten`, `wochenende_frueh_nach_sonntag` |
 | [`BAG/Aufloesung.lean`](AustrianLawLean/BAG/Aufloesung.lean) | §§ 15, 15a BAG | `ohne_schriftform_nie_wirksam`, `minderjaehriger_braucht_zustimmung`, `termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation` |
 | [`BAG/Lehrvertrag.lean`](AustrianLawLean/BAG/Lehrvertrag.lean) | § 12 Abs 1 und 7 BAG (Lehrvertrag schriftlich; ohne Schriftform nicht nichtig) | `formmangel_nicht_nichtig`, `zustimmung_nur_minderjaehrig` |
 | [`BAO/Abaenderung300.lean`](AustrianLawLean/BAO/Abaenderung300.lean) | §§ 300, 305, 307 BAO, VwGH Ro 2015/15/0035 | `ohne_zustimmung_nichtig`, `aufhebung300_nie_pflicht`, `sperre_ab_vorlage`, `bao300_vorlageerinnerung`, `verbindung_wie_299` |
@@ -2771,6 +2772,7 @@
 | [`Jugendschutz/Ausgehzeiten.lean`](AustrianLawLean/Jugendschutz/Ausgehzeiten.lean) | Ordnung der neun Länder bei den Ausgehzeiten, Monotonie im Alter für alle Länder | `erlaubteZeit_monoton`, `standard_gleich`, `ooe_salzburg_unvergleichbar` |
 | [`Jugendschutz/AusgehzeitenGrenzminute.lean`](AustrianLawLean/Jugendschutz/AusgehzeitenGrenzminute.lean) | Grenzminute der Ausgehzeiten: Anfang und Ende der Sperrzeit als Lesart, sonst offen | `erlaubteZeitG_monoton`, `lesarten_gleich_ausser_grenzen`, `ooe_standard_nur_um_5` |
 | [`Jugendschutz/Uebersicht.lean`](AustrianLawLean/Jugendschutz/Uebersicht.lean) | Jugendschutz aller neun Länder im Überblick (Übersichtsseite) | `ausgehzeit_tabelle`, `begleitung_betraute`, `beutel_tabelle` |
+| [`KAAZG/Arbeitszeit.lean`](AustrianLawLean/KAAZG/Arbeitszeit.lean) | §§ 3, 4, 6, 7 KA-AZG | `tagesarbeitszeitEingehalten`, `wochenDurchschnittGrenze`, `ausnahme_nur_55_oder_52` |
 | [`KAKuG/Aenderungen.lean`](AustrianLawLean/KAKuG/Aenderungen.lean) | §§ 4, 5 KAKuG: Umbau, Erweiterung, Verkauf, Verpachtung und Umbenennung von Krankenanstalten | `verkauf_braucht_bewilligung`, `umbau_anzeigen` |
 | [`KAKuG/Aerztedienst.lean`](AustrianLawLean/KAKuG/Aerztedienst.lean) | § 8 KAKuG: Wann Ärzte und Fachärzte im Spital anwesend sein müssen, Ambulatorien für Therapie, anerkannte Methoden | `standardspital_in_der_nacht`, `therapieambulatorium_ohne_staendigen_arzt`, `nur_anerkannte_methoden` |
 | [`KAKuG/Ambulanz.lean`](AustrianLawLean/KAKuG/Ambulanz.lean) | §§ 24 Abs 5, 26 KAKuG: Wann die Spitalsambulanz behandeln muss, Vorsorge, Auslagerung, Abschlussbericht, VwGH Ra 2016/08/0114 | `ambulanz_muss_behandeln`, `ambulanz_nachbehandlung`, `ambulanz_auslagern` |
@@ -4057,6 +4059,7 @@
 | [`SchVG/Wahl.lean`](AustrianLawLean/SchVG/Wahl.lean) | §§ 7 Abs 4, 8 bis 20 SchVG (Wahl der Landesschülervertretung) | `punkte_ueberzaehlige_namen`, `sichere_mitglieder_le`, `anfechtung_gemischt_offen` |
 | [`SchZG/Schuljahr.lean`](AustrianLawLean/SchZG/Schuljahr.lean) | § 2 SchZG | `schulbeginn_fenster`, `fenster_aneinander` |
 | [`SeilbG/Konzession.lean`](AustrianLawLean/SeilbG/Konzession.lean) | §§ 27 Z 2, 28 Abs 1, 3, 4, 49a Abs 2 SeilbG, § 4 SeilGV, LVwG-2026/15/0885-5 | `verlaengerungsAntrag_gdw`, `einstellung_lesarten_offen`, `entscheidung_spaet_verlaengert_gdw`, `generalrevision_lvwg_tirol` |
+| [`SFBZG/Betriebszeiten.lean`](AustrianLawLean/SFBZG/Betriebszeiten.lean) | §§ 2, 4 BZG | `darfOffenhalten`, `strafeOffenhaltenHoechstens`, `persoenlich_rechtfertigt_nie_offenhalten`, `offenhalten_setzt_zulaessig` |
 | [`SHGG/Anrechnung.lean`](AustrianLawLean/SHGG/Anrechnung.lean) | §§ 3, 7 SH-GG (Anrechnung, Schonvermögen 600 %, Erwerbsfreibetrag) | `schonvermoegen_freibetrag`, `leistung_antiton`, `befristung_hoechstens_zwoelf` |
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |

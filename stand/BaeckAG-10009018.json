@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "10009018",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12112070",
+      "hash": "sha256:784fef3d2dfeb97d22c6bce634ff5f8b088af9284bb69d5e0aa3fdaa9b54b256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12112071",
+      "hash": "sha256:b93e955230cb8472f4f8598a64146270ef0d74f24b8e8e0a9822e8daf3d426d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12112073",
+      "hash": "sha256:c34d0ec2accd27cd3adff5290e7c23bc9409ee2cdacfc379070920417bc701ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40044455",
+      "hash": "sha256:1fd4fdc43424f0da0ad8dc4ce6c35ed8ce67e0868bcfec02a6d24a6e86f53cbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40034244",
+      "hash": "sha256:c367bf004e287551340d92b8dda1ea71ac690dfb1bc7465bad09d0046cf1fd72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40034245",
+      "hash": "sha256:8fd707467fc4e44ea05b769b74cc7cee33b32e7c58c79358450eaadd67a8f9ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12112077",
+      "hash": "sha256:ad03c16d4a00e8d427d72500c11611f2788b3599fd1de505f8033561124a059d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/Baeckerei/Arbeitszeit.lean"
+      ]
+    }
+  ]
+}
