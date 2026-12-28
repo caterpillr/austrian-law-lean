@@ -2279,6 +2279,7 @@ import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
+import AustrianLawLean.Fragen.KinderbildungInklusion
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -5355,11 +5356,15 @@ import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchsausnahmen
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Errichtung
+import AustrianLawLean.TKBG.Flexibel
 import AustrianLawLean.TKBG.Foerderung
 import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKBG.GruppenAusnahmen
+import AustrianLawLean.TKBG.Inklusion
+import AustrianLawLean.TKBG.Oeffnungszeiten
 import AustrianLawLean.TKBG.Personal
 import AustrianLawLean.TKBG.Strafen
+import AustrianLawLean.TKBG.Tagesbetreuung
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
