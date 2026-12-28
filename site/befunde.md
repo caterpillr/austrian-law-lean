@@ -1,8 +1,7 @@
 # Leicht übersehen
 
-Wer ein Gesetz Wort für Wort in Regeln übersetzt, stolpert über Dinge, die beim Lesen leicht untergehen: Stichtage, Rundungen, Grenzfälle, Lücken zwischen
-Gesetzen. Hier stehen diese Funde, nach Themen geordnet. Jeder hat eine eigene Seite mit den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten
-im Modell, keine Rechtsauskunft.
+Stichtage, Rundungen, Grenzfälle und Lücken zwischen Gesetzen, die beim Lesen leicht untergehen. Jeder Fund hat eine eigene Seite mit
+den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten im Modell, keine Rechtsauskunft.
 
 ## 1. Familie und Erbe
 
