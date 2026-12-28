@@ -46,6 +46,9 @@ geschlossene Geschäfte gilt die frühere Fassung).
   `NoeGVG.Auslaender`.
 * § 14: die Feststellung der Grundverkehrsbehörde, ob ein land- und forstwirtschaftliches Grundstück vorliegt. Liegt
   eine vor, gilt sie, nicht `landForst`.
+* @nicht-modelliert 20001061/p4/abs1: genehmigungspflichtige Rechtsgeschäfte, in `NoeGVG.Genehmigung`.
+* @nicht-modelliert 20001061/p5/abs2: Verbot von Umgehungshandlungen zur Erschleichung der Ausnahmen; ob eine vorliegt, ist Sache der
+  Behörde. Die Eingaben der Ausnahmen setzen voraus, dass sie nicht erschlichen sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,7 +127,9 @@ structure Objekt where
 
 /-- § 2: Gilt das Gesetz für das Rechtsgeschäft unter Lebenden?
 
-    @key p2/t1 -/
+    @key p2/t1
+    @key p2/z1
+    @key p2/z2 -/
 def giltFuer (o : Objekt) : Bool := o.lufGrundstueck || o.betriebsgebaeude || o.auslaendisch
 
 /-- Ausländische Personen sind mit jedem Grundstück und jeder Wohnung erfasst. -/
