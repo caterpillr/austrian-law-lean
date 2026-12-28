@@ -123,7 +123,8 @@ def vollversichert4 (g : Gruppe) (ausgenommen nurTeil : Bool) : Bool :=
 structure Verhaeltnis where
   /-- Persönliche und wirtschaftliche Abhängigkeit gegen Entgelt. -/
   abhaengigGegenEntgelt : Bool
-  /-- Die Merkmale der Abhängigkeit überwiegen die der Selbständigkeit (Satz 1 zweiter Halbsatz). -/
+  /-- Bei Beschäftigung gegen Entgelt überwiegen die Merkmale der Abhängigkeit die der Selbständigkeit (Satz 1 zweiter
+      Halbsatz). -/
   abhaengigkeitUeberwiegt : Bool
   /-- Entlohnung mit Dienstleistungsscheck. -/
   dienstleistungsscheck : Bool

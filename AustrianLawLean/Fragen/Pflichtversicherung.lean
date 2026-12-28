@@ -54,14 +54,14 @@ theorem frage_asvg_unbezahlter_urlaub :
 
 set_option maxRecDepth 10000 in
 open ASVG.VersicherungsEnde11 in
-/-- **Frage:** Ihr Dienstverhältnis in Österreich endet am 30. Juni 2026 und Sie bekommen fünf Urlaubstage ausbezahlt. Wie
-    lange sind Sie noch versichert?
-    **Antwort:** Bis 5. Juli 2026. Die Pflichtversicherung läuft für die Zeit der Urlaubsersatzleistung weiter (§ 11 Abs 2
+/-- **Frage:** Ihr Dienstverhältnis in Österreich endet am 30. Juni 2026 und Sie bekommen Urlaub ausbezahlt, der sieben
+    Kalendertage abdeckt. Wie lange sind Sie noch versichert?
+    **Antwort:** Bis 7. Juli 2026. Die Pflichtversicherung läuft für die Zeit der Urlaubsersatzleistung weiter (§ 11 Abs 2
     ASVG). Bei einer zusätzlichen Kündigungsentschädigung kommt zuerst diese, dann der Urlaub. Sind andere Zahlungen offen,
     kann sich das Ende verschieben. -/
 theorem frage_asvg_urlaub_ausbezahlt :
-    endeBeschaeftigung ⟨⟨2026, 6, 30⟩, none, 0, 0, 5, 0⟩ = some ⟨2026, 7, 5⟩ ∧
-    urlaubsersatzZeitraum ⟨⟨2026, 6, 30⟩, none, 0, 0, 5, 0⟩ = some (⟨2026, 7, 1⟩, ⟨2026, 7, 5⟩) := by
+    endeBeschaeftigung ⟨⟨2026, 6, 30⟩, none, 0, 0, 7, 0⟩ = some ⟨2026, 7, 7⟩ ∧
+    urlaubsersatzZeitraum ⟨⟨2026, 6, 30⟩, none, 0, 0, 7, 0⟩ = some (⟨2026, 7, 1⟩, ⟨2026, 7, 7⟩) := by
   decide
 
 /-! ## Selbstversicherung -/
@@ -72,8 +72,8 @@ open ASVG.FreiwilligeVersicherung16 in
     versichern, und bis wann?
     **Antwort:** Mit Antrag bei der Österreichischen Gesundheitskasse, wenn Sie im Inland wohnen und nicht pflichtversichert
     sind (§ 16 ASVG). Stellen Sie ihn binnen sechs Wochen, beginnt die Versicherung nahtlos am Tag nach dem Ende. Später
-    beginnt sie erst am Tag nach dem Antrag. Leistungen gibt es in der Regel erst nach drei Monaten Wartezeit (§ 124 ASVG),
-    außer Sie waren unmittelbar davor mindestens sechs Wochen oder in den letzten zwölf Monaten 26 Wochen versichert. -/
+    beginnt sie erst am Tag nach dem Antrag. Die Wartezeit auf Leistungen (§ 124 ASVG) entfällt, wenn Sie
+    unmittelbar davor mindestens sechs Wochen oder im Jahr davor 26 Wochen versichert oder mitversichert waren. -/
 theorem frage_asvg_mitversicherung_weg :
     selbstversicherungKv ⟨2026, 3, 31⟩ .allgemein true false false false = .ja ∧
     beginnKv .andere ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ false = some ⟨2026, 4, 1⟩ ∧
@@ -102,7 +102,7 @@ open ASVG.FreiwilligeVersicherung16 in
     behinderten Kindes oder eines Angehörigen gilt diese Frist nicht. Eine Mitversicherung oder andere Versicherung bleibt
     davon unberührt. -/
 theorem frage_asvg_nach_gewerbe :
-    beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ false = some ⟨2031, 3, 31⟩ ∧
+    beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ false = some ⟨2031, 4, 1⟩ ∧
     beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ true = some ⟨2026, 4, 11⟩ := by
   decide
 
@@ -110,9 +110,10 @@ set_option maxRecDepth 10000 in
 open ASVG.FreiwilligeVersicherung16 in
 /-- **Frage:** Sie hören in Österreich auf zu arbeiten. Können Sie in die Pensionsversicherung freiwillig weiter einzahlen?
     **Antwort:** Ja, wenn Sie in den letzten 24 Monaten mindestens zwölf oder in den letzten fünf Jahren jedes Jahr drei
-    Versicherungsmonate hatten und nicht pflichtversichert sind (§ 17 ASVG). Der Antrag ist bis zum Ende des sechsten Monats
-    nach dem Ausscheiden möglich, bei einem Ausscheiden im Jänner bis 31. Juli. Mit 60 Versicherungsmonaten geht er
-    jederzeit. -/
+    Versicherungsmonate hatten, zuletzt hier versichert waren, keine eigene Pension haben und nicht
+    pflichtversichert sind (§ 17 ASVG). Der Antrag ist bis zum Ende des sechsten Monats
+    nach dem Ausscheiden möglich, bei einem Ausscheiden im Jänner bis 31. Juli. Mit 60 Versicherungsmonaten (ohne die
+    Selbstversicherung nach § 16a) geht er jederzeit und ohne diese Mindestzeiten. -/
 theorem frage_asvg_weiterversicherung :
     weiterversicherung ⟨2026, 3, 1⟩ ⟨true, 12, false, false, false, true, false, false⟩ = .ja ∧
     weiterAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 31⟩ 0 false = .ja ∧
@@ -124,7 +125,8 @@ open ASVG.FreiwilligeVersicherung16 in
 /-- **Frage:** Sie pflegen in Österreich Ihr behindertes Kind zu Hause. Können Sie dafür Pensionszeiten erwerben?
     **Antwort:** Ja, mit einer Selbstversicherung in der Pensionsversicherung (§ 18a ASVG). Nötig sind erhöhte
     Familienbeihilfe, überwiegende Beanspruchung Ihrer Arbeitskraft und ein Wohnsitz im Inland. Sie geht längstens bis zum 40.
-    Geburtstag des Kindes und nur für eine Person. Sie darf nicht gleichzeitig mit einer eigenen Pension bestehen. -/
+    Geburtstag des Kindes und nur für eine Person. Eine eigene Pension, eine Ausnahme als öffentlich Bedienstete oder eine
+    andere Selbstversicherung wegen Pflege schließen sie aus. -/
 theorem frage_asvg_pflege_behindertes_kind :
     selbstversicherungKindPflege ⟨2026, 3, 1⟩ ⟨⟨2010, 1, 1⟩, true, true, true, true, false, false, false, false⟩ = .ja ∧
     selbstversicherungKindPflege ⟨2051, 1, 1⟩ ⟨⟨2010, 1, 1⟩, true, true, true, true, false, false, false, false⟩ = .nein := by
@@ -136,7 +138,7 @@ set_option maxRecDepth 10000 in
 open ASVG.Inland3 in
 /-- **Frage:** Ihre Firma in Österreich schickt Sie für drei Jahre nach Brasilien. Bleiben Sie hier versichert?
     **Antwort:** Nicht unbedingt. Nach dem ASVG ja, wenn die Firma ihren Sitz in Österreich hat und die Entsendung von
-    vornherein befristet ist, bis zu fünf Jahre (§ 3 Abs 2 lit d ASVG). Ein Abkommen über soziale Sicherheit mit dem Land
+    vornherein befristet ist und auf ihre Rechnung läuft, bis zu fünf Jahre (§ 3 Abs 2 lit d ASVG). Ein Abkommen über soziale Sicherheit mit dem Land
     geht aber vor, und ob es eines gibt, ist hier nicht geprüft. Innerhalb der EU und mit der Schweiz gilt die Verordnung
     (EG) Nr. 883/2004 mit 24 Monaten. -/
 theorem frage_asvg_entsendung :

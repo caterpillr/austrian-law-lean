@@ -62,7 +62,7 @@ inductive KrankenUnfallGruppe where
   | postProvision
   | bundesforsteForstarbeiter
   /-- Rechtsanwaltsanwärter und angestellte Rechtsanwälte, ohne Gesellschafter-Geschäftsführer einer RA-GmbH und ohne
-      Angehörige einer Versorgungseinrichtung nach § 50 Abs 4 RAO. -/
+      Rechtsanwälte (nicht Anwärter) in einer Versorgungseinrichtung nach § 50 Abs 4 RAO. -/
   | rechtsanwaltschaft (gesellschafterGeschaeftsfuehrer versorgungseinrichtung : Bool)
   | ziviltechnikerGeschaeftsfuehrer
   deriving DecidableEq, Repr

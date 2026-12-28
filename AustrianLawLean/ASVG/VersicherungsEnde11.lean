@@ -190,12 +190,23 @@ def ende12Roh : Ende12 → Datum
 /-- § 12: Ende ab 2026 (sonst offen). -/
 def ende12 (e : Ende12) : Option Datum := abStichtag ⟨2026, 1, 1⟩ (ende12Roh e) (ende12Roh e)
 
+/-- Die Unfall- und Pensionsversicherungen, nach denen § 12 Abs 6 unterscheidet. -/
+inductive PflichtZweig where
+  | unfallSelbstaendig
+  | unfallSonst
+  | pensionLitD
+  | pensionSonst
+  deriving DecidableEq, Repr
+
 /-- § 12 Abs 6: Welche Versicherungen mit Antritt des Präsenz- oder Ausbildungsdienstes bestehen bleiben: Die
     Unfallversicherung der selbständig Erwerbstätigen (§ 8 Abs 1 Z 3 lit a) und die Pensionsversicherung nach § 8 Abs 1
     Z 2 lit d; alle anderen Unfall- und Pensionsversicherungen enden.
     @key p12/abs6 -/
-def bleibtNachDienstantritt (unfallNachZ3litA pensionNachZ2litD unfall : Bool) : Bool :=
-  if unfall then unfallNachZ3litA else pensionNachZ2litD
+def bleibtNachDienstantritt : PflichtZweig → Bool
+  | .unfallSelbstaendig => true
+  | .unfallSonst => false
+  | .pensionLitD => true
+  | .pensionSonst => false
 
 /-- Befund (Frage ‚Drei Wochen unbezahlter Urlaub‘): Genau ein Monat hält, ein Tag mehr nicht. -/
 theorem asvg_urlaub_genau_ein_monat :
@@ -257,13 +268,14 @@ example :
     ende12 (.kbgOderFamilienzeitbonus ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
     ende12 (.dienstleistungsscheck ⟨2028, 2, 1⟩) = some ⟨2028, 2, 29⟩ ∧
     ende12 (.ereignis ⟨2025, 12, 31⟩) = none ∧
-    bleibtNachDienstantritt true false true = true := by
+    bleibtNachDienstantritt .unfallSelbstaendig = true := by
   decide
 
 set_option maxRecDepth 10000 in
 example :
-    bleibtNachDienstantritt true false false = false ∧
-    bleibtNachDienstantritt false true false = true := by
+    bleibtNachDienstantritt .unfallSonst = false ∧
+    bleibtNachDienstantritt .pensionSonst = false ∧
+    bleibtNachDienstantritt .pensionLitD = true := by
   decide
 
 set_option maxRecDepth 10000 in

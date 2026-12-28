@@ -46,7 +46,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Ende auf einen freien Tag, ist zwischen § 33 Abs 2 AVG und Art 5 Europäisches Fristenübereinkommen offen (`offen`).
 * ‚Sechs aufeinanderfolgende Kalendermonate‘ (§ 16 Abs 6) sind volle Kalendermonate, der Beginnmonat zählt nur, wenn die
   Selbstversicherung an seinem Ersten beginnt (Lesart).
-* „Frühestens 60 Kalendermonate nach dem Ausscheiden“ (§ 16 Abs 3 Z 2) rechnet das Modell taggenau (Lesart).
+* „Frühestens 60 Kalendermonate nach dem Ausscheiden“ (§ 16 Abs 3 Z 2) rechnet das Modell als 60 volle Monate:
+  frühester Beginn ist der Tag danach (Lesart).
 * Der 40. Geburtstag des Kindes: die Selbstversicherung nach § 18a besteht bis zum Vortag (Lesart von „bis zur Vollendung“).
 * Die Höchstgrenzen des § 18 Abs 3 stehen in § 227 Abs 1 Z 1.
 * ‚Nach Ablauf von drei Kalendermonaten nach dieser Beendigung‘ (§ 19a Abs 2 Z 2) sind die drei vollen Kalendermonate
@@ -125,9 +126,10 @@ def naechsterMonatserster (d : Datum) : Datum :=
 inductive KvPersonenkreis where
   /-- Abs 1: allgemein. -/
   | allgemein
-  /-- Abs 2 Z 1 bis 3: ordentliche Studierende, Vorbereitungslehrgänge, Studienberechtigung. -/
+  /-- Abs 2 Z 1 bis 3: ordentliche Studierende, Vorbereitungslehrgänge, Studienberechtigung (gewöhnlicher Aufenthalt statt
+      Wohnsitz, Schlussteil). -/
   | studierende
-  /-- Abs 2 Z 4: Diplomatische Akademie: gewöhnlicher Aufenthalt statt Wohnsitz. -/
+  /-- Abs 2 Z 4: Diplomatische Akademie (ebenfalls gewöhnlicher Aufenthalt). -/
   | diplomatischeAkademie
   /-- Abs 2a: Pflege eines behinderten Kindes; `voraussetzungen18a`: § 18a Abs 1 und 3 erfüllt. -/
   | pflegeKind (voraussetzungen18a : Bool)
@@ -135,8 +137,8 @@ inductive KvPersonenkreis where
   | pflegeAngehoeriger (naherAngehoeriger : Bool) (pflegegeldStufe : Nat) (ganzUeberwiegend : Bool)
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 bis 2b: Kann sich die Person selbstversichern? `inland`: Wohnsitz (bei der Diplomatischen Akademie
-    gewöhnlicher Aufenthalt) im Inland; `angehoerig`: anspruchsberechtigte Angehörige einer Pflichtversicherten.
+/-- § 16 Abs 1 bis 2b: Kann sich die Person selbstversichern? `inland`: Wohnsitz (bei den Gruppen des Abs 2 der
+    gewöhnliche Aufenthalt) im Inland; `angehoerig`: anspruchsberechtigte Angehörige einer Pflichtversicherten.
     @key p16/abs1, p16/abs2a/satz1, p16/abs2b/satz1 -/
 def selbstversicherungKv (tag : Datum) (p : KvPersonenkreis) (inland pflichtKv angehoerig schutzbeduerftig : Bool) : Wertung :=
   seit ⟨2026, 1, 1⟩ tag (.ofBool
@@ -170,7 +172,7 @@ def beginnKv (vorher : Vorversicherung) (ende antrag : Datum) (pflege : Bool) : 
         | .nein => some antrag.folgetag
         | .offen => none
     | .gsvgOderBsvg =>
-        let fruehestens := ende.plusMonate 60
+        let fruehestens := (ende.plusMonate 60).folgetag
         if !pflege && antrag.folgetag.lt fruehestens then some fruehestens else some antrag.folgetag
     | .keine => some antrag.folgetag) |>.join
 
@@ -202,8 +204,8 @@ def endeKv (beginn : Datum) (g : KvEndgrund) : Option Datum :=
          if m.lt (mindestEnde beginn) then mindestEnde beginn else m
      | .studienende s => monatsletzter (s.plusMonate 3))
 
-/-- § 16 Abs 6 Schlussteil: Nach einem Ende durch Austritt oder Rückstand ist ein neuer Antrag erst nach weiteren sechs
-    Monaten möglich.
+/-- § 16 Abs 6 Schlussteil: Letzter Tag der Sperre; nach einem Ende durch Austritt (ohne Angehörigeneigenschaft) oder
+    Rückstand ist ein neuer Antrag erst nach weiteren sechs Monaten möglich.
     @key p16/abs6/s1/satz1 -/
 def wiederantragKv (ende : Datum) : Datum := monatsletzter (ende.plusMonate 6)
 
@@ -266,7 +268,8 @@ structure Weiter where
   eigenerAnspruch : Bool
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 1, 2 und 6: Ist die Weiterversicherung zulässig? `60 Monate` ersetzen die Mindestmonate (Abs 6).
+/-- § 17 Abs 1, 2 und 6: Ist die Weiterversicherung zulässig? `60 Monate` ersetzen die Mindestmonate (Abs 6, Lesart: Abs 6
+    verlegt für diese Personen auch den 60-Monats-Zeitraum des Abs 3 vom Ausscheiden weg).
     @key p17/abs1/satz1, p17/abs1/z1/lita, p17/abs1/z1/litb, p17/abs1/z2, p17/abs1/s1, p17/abs2, p17/abs6 -/
 def weiterversicherung (tag : Datum) (w : Weiter) : Wertung :=
   seit ⟨2026, 1, 1⟩ tag
@@ -593,7 +596,7 @@ theorem asvg_kv_beginn_sechs_wochen :
 /-- Befund: Nach der GSVG- oder BSVG-Pflichtversicherung beginnt die Selbstversicherung frühestens 60 Monate später, bei Pflege
     sofort. -/
 theorem asvg_kv_gsvg_sechzig_monate :
-    beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ false = some ⟨2031, 3, 31⟩ ∧
+    beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ false = some ⟨2031, 4, 1⟩ ∧
     beginnKv .gsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ true = some ⟨2026, 4, 11⟩ := by
   decide
 
