@@ -44,7 +44,208 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BgldRDG/Beitrag.lean",
         "AustrianLawLean/BgldRDG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026271",
+      "hash": "sha256:674460f3515d1014cb1109421fd6fb6301a3291dd29c231f9eef1da0b30c192d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40026272",
+      "hash": "sha256:d560be1f104a694df3b6134c23972d014f6b37e0bcf89ab52a8d1d1f707b7af3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40026273",
+      "hash": "sha256:cf14b29cb418a678a8a06f67ef6a5f13f817115c131d4258dd1f951f92b06db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40026274",
+      "hash": "sha256:906affc14615491b12fab0e52166c137a2ffb32062c9b36c8410dbe81899a0ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40026275",
+      "hash": "sha256:3e5810d49235f2a120ef7efacd502eceddec4634e8f98831285e96655f7c5e05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40026276",
+      "hash": "sha256:7481d3cbdf7b38bccc32b944fa4a0a58dc10868e9318036b669cd7600b5049b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40026278",
+      "hash": "sha256:5ebff70a0879952a47e92b72baa5f7d44e46ef09c02197a68ab7ab2f3216d484",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Besonderer.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40026279",
+      "hash": "sha256:b3cd035158c37aa823768bf013d595f4f37a3326f9ec9a919945a1ea2c63fa68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Besonderer.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40026280",
+      "hash": "sha256:1ae482e3c37130b9d1af3aff8e01fc398d910731d25c8be1f6ae55cb729431f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Beirat.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40029851",
+      "hash": "sha256:d99891272cbfa3e8a82dd6a51944e2533ea8d92c756fce084a25ef5a3ddc4471",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Beitrag.lean"
+      ],
+      "historisch": [
+        "LBG40026281",
+        "LBG40028651"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40026283",
+      "hash": "sha256:1706e67955a366de34cd1b985edd49d9d54cae225e62a4005fe4704c0fe92956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Beirat.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40026284",
+      "hash": "sha256:2d2ad9c44fae64d13442476436a51e18d2518c73cf1f7382ec219554910a06f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40026285",
+      "hash": "sha256:e4fca3b2f2d9b1a0475cef90d3bbf5ea96cd271e31434fa30ff1ffcd8721e90e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40026286",
+      "hash": "sha256:cc2bffdef3391ee8f13330e17a7e3238722290f2ec037eb95f95e8318de41aca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Beirat.lean"
       ]
     }
   ]
