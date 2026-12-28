@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026. Gesetzesnummer 20001012. Dokumentnummern: § 24 `LST40014810`, § 25
-`LST40022784` (ab 10. 7. 2018), § 26 `LST40014812`, § 27 `LST40014813`, § 28 `LST40014814`, § 29 `LST40014815`, § 30
+`LST40022784` (ab 10. 7. 2018; davor `LST40014811`), § 26 `LST40014812`, § 27 `LST40014813`, § 28 `LST40014814`, § 29 `LST40014815`, § 30
 `LST40014816`, § 50 `LST40014836` (außer § 25 ab 31. 12. 2013). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Wortlaut
@@ -45,8 +45,11 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
   Rechtsprechung des VwGH ist die Jugendwohlfahrtsbehörde bei der Gewährung von Hilfen zur Erziehung nicht zu hoheitlichem
   Einschreiten ermächtigt.« (VwGH 93/11/0221, 2011/11/0055, beide zum Jugendwohlfahrtsrecht vor diesem Gesetz). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
   Zustimmung ist das Gericht anzurufen (`grundlage`).
-* Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
-  Steiermark‘: keine Entscheidung zu §§ 24 bis 30 über diesen Rechtssatz hinaus unter den angezeigten Treffern.
+* VwGH 2011/11/0005 (26. 6. 2012), ECLI:AT:VWGH:2012:2011110005.X02 (Rechtssatz, zum Jugendwohlfahrtsgesetz 1991): Bei der
+  Gewährung von Hilfen zur Erziehung schreitet die Behörde nicht hoheitlich ein; die Verwaltungsverfahrensgesetze gelten
+  insoweit nicht.
+* Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg) und `JWG Stmk 1991` (Vwgh): keine weitere Entscheidung
+  zu §§ 24 bis 30.
 
 ## Lesarten
 
@@ -60,8 +63,8 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 
 ## Geltungsbeginn
 
-§§ 24, 26 bis 30 seit 31. 12. 2013, § 25 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3 nennt § 25 Abs 4; die Funktionen zu § 25
-geben davor vorsichtshalber `offen` oder `none`). § 50 Abs 1: Hilfen
+§§ 24 bis 30 seit 31. 12. 2013. Die frühere Fassung des § 25 (`LST40014811`, bis 9. 7. 2018) wurde gelesen; sie unterscheidet
+sich nur in Abs 4 (‚Daten‘ statt ‚personenbezogene Daten‘), der nicht modelliert ist. § 50 Abs 1: Hilfen
 zur Erziehung nach dem 5. Abschnitt StJWG 1991 sind als Erziehungshilfen weiterzuführen, Vereinbarungen nach § 38 Abs 1 StJWG
 1991 „bleiben aufrecht und gelten als Vereinbarungen gemäß § 29“ (`grundlage` mit `vereinbarungBesteht`).
 
@@ -83,11 +86,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 aus gesetzlichen Mitteilungen, berufsrechtlichen Verpflichtungen oder glaubhaften Mitteilungen Dritter. Ausgewiesen: gibt bis
 auf den Stichtag die Eingabe weiter. -/
 def abklaerungPflicht (stichtag : Datum) (konkreterVerdacht : Wertung) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen else konkreterVerdacht
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen else konkreterVerdacht
 
 /-- § 25 Abs 6: Erfolgte die Gefährdungseinschätzung im Zusammenwirken von zumindest zwei Fachkräften? -/
 def einschaetzungOrdnungsgemaess (stichtag : Datum) (fachkraefte : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then none else some (decide (2 ≤ fachkraefte))
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then none else some (decide (2 ≤ fachkraefte))
 
 /-- § 24 Abs 1, § 50 Abs 1 Satz 1: Liegen die Voraussetzungen der Erziehungshilfe vor? Gefährdungsabklärung und Hilfeplan sind
 nötig; bei Gefahr im Verzug ist offen, ob beides schon vorliegen muss. Eine weiterzuführende Hilfe nach dem StJWG 1991
@@ -212,7 +215,7 @@ example : art ⟨2026, 3, 1⟩ ⟨.nein, .nein, .offen, true⟩ = .keine := by d
 example : art ⟨2026, 3, 1⟩ ⟨.ja, .ja, .offen, true⟩ = .offen := by decide
 example : art ⟨2013, 12, 30⟩ musterVoll = .offen := by decide
 example : abklaerungPflicht ⟨2026, 3, 1⟩ .ja = .ja := by decide
-example : abklaerungPflicht ⟨2018, 7, 9⟩ .ja = .offen := by decide
+example : abklaerungPflicht ⟨2013, 12, 30⟩ .ja = .offen := by decide
 example : einschaetzungOrdnungsgemaess ⟨2026, 3, 1⟩ 2 = some true := by decide
 example : einschaetzungOrdnungsgemaess ⟨2026, 3, 1⟩ 1 = some false := by decide
 example : voraussetzungen ⟨2026, 3, 1⟩ false false false false = .nein := by decide

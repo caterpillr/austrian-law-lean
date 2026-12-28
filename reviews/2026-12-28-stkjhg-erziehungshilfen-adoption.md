@@ -72,4 +72,16 @@ Inoffiziell, keine Rechtsauskunft. Erst Gesetzestext und eigene Antworten, dann 
 | K3-2, K3-3 | Docstring und „Nicht modelliert“ in `Kostentragung` ergänzt. |
 | K3-4 | Die Lesart ist nicht mehr im Code entschieden: `wohnsitzErfuellt` gibt für Hauptwohnsitz anderswo mit gewöhnlichem Aufenthalt in der Steiermark `offen`; Satz und Frage angepasst. |
 | K4-1 bis K4-5 | Köpfe zum Geltungsbeginn berichtigt, Identitäten als ausgewiesen markiert, Zeitraum der Beträge genannt, Frage zur Adoption nennt die private Einrichtung; Hinweis zum älteren Recht bei LVwG 40.14-2407/2025. |
-| Rechtsprechung unter „KJHG Stmk 2013“ | Siehe nächster Abschnitt. |
+| Rechtsprechung unter „KJHG Stmk 2013“ | Nachgeholt, siehe nächster Abschnitt. |
+
+## Nachtrag: Rechtsprechung und frühere Fassungen (28. 12. 2026)
+
+Abgefragt: Normen `KJHG Stmk 2013` (VwGH, LVwG) und `JWG Stmk 1991` (VwGH).
+
+* VwGH Ra 2020/11/0227: Bewilligung nach § 7 nur auf Antrag. Fehlte im Modell; neu `bewilligungMoeglich` mit Satz und Beispielen.
+* VwGH Ra 2017/11/0257: kein Bescheid über den Kostenzuschuss nach § 43 Abs 3; im Kopf von `Kostentragung` angeführt.
+* VwGH 2011/11/0005 und 2001/11/0158 (zum Gesetz von 1991): in `Erziehungshilfen` und `Einrichtungen` als solche gekennzeichnet.
+
+Frühere Fassungen der §§ 7, 25, 39, 42 und 43 wurden gelesen. Die bisherigen Stichtagsgrenzen waren zum Teil zu spät: §§ 7, 25
+und 39 gelten in den modellierten Punkten seit 31. 12. 2013; der Rückersatz nach § 42 Abs 2 galt schon vor 2024; die
+Höchstgrenze nach § 43 Abs 3 seit 19. 12. 2017. Im Modell berichtigt.

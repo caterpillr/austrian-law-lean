@@ -32,8 +32,10 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 
 ## Rechtsprechung
 
-* Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
-  Steiermark‘: keine Entscheidung zu §§ 43 oder 45 unter den angezeigten Treffern. Die OGH-Rechtssätze RS0134319 und RS0135490
+* VwGH Ra 2017/11/0257 (15. 12. 2017), ECLI:AT:VWGH:2017:RA2017110257.L03 (Rechtssatz): Über den Kostenzuschuss nach § 43 Abs 3
+  wird nicht mit Bescheid entschieden (Privatwirtschaftsverwaltung, § 5 Abs 2). Wer ihn begehrt, bekommt also keinen Bescheid;
+  das Modell kennt keinen.
+* Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg): keine Entscheidung zu § 45. Die OGH-Rechtssätze RS0134319 und RS0135490
   betreffen den Kostenersatz (§ 44, `StKJHG.JungeErwachsene`).
 
 ## Lesarten
@@ -46,9 +48,11 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 
 ## Geltungsbeginn
 
-§ 42 Abs 2 in dieser Fassung seit 1. 1. 2024 (§ 51a Abs 5), Abs 1 und 3 seit 31. 12. 2013. § 43 Abs 1 und 2 seit
-19. 12. 2017 (§ 51a Abs 2 Z 2), Abs 3 seit 1. 8. 2023 (§ 51a Abs 4), Abs 4 und 5 seit 31. 12. 2013. Vor diesen Tagen geben die
-Funktionen `offen` oder `none` (ältere Fassungen nicht gelesen).
+§ 42 seit 31. 12. 2013; Abs 2 in der heutigen Fassung seit 1. 1. 2024 (§ 51a Abs 5). Die frühere Fassung (`LST40014828`) wurde
+gelesen: Der Rückersatz nach § 44 galt schon, die Kosten trugen zunächst Sozialhilfeverbände oder Städte mit eigenem Statut.
+§ 43 Abs 2 in der heutigen Gestalt seit 19. 12. 2017 (davor, `LST40014829`, keine Anträge von Pflegepersonen nach Abs 1), die
+Höchstgrenze des Abs 3 seit 19. 12. 2017 (`LST40022295`, damals mit Verweis auf § 34 Abs 2), Abs 4 und 5 seit 31. 12. 2013.
+Vor diesen Tagen geben die Funktionen `offen` oder `none`.
 
 ## Nicht modelliert
 
@@ -88,15 +92,16 @@ inductive Traegt where
   | rueckersatzUnterhaltspflichtige
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1 bis 3: Wer trägt die Kosten? `none`: vor dem Geltungsbeginn der jeweiligen Fassung. -/
+/-- § 42 Abs 1 bis 3: Wer trägt die Kosten? Bis 31. 12. 2023 gingen die Kosten der vollen Erziehung und der jungen Erwachsenen
+zunächst an Sozialhilfeverbände oder Städte; der Rückersatz durch die Unterhaltspflichtigen galt schon damals. `none` vor dem
+31. 12. 2013. -/
 def kosten (stichtag : Datum) (l : Leistung) : Option Traegt :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else match l with
     | .praeventivBeratung => some .unentgeltlich
     | .sonstigePraeventivhilfe => some .inanspruchnehmende
     | .unterstuetzungDerErziehung => some .unentgeltlich
-    | .volleErziehung | .jungeErwachsene =>
-      if Datum.lt stichtag ⟨2024, 1, 1⟩ then none else some .rueckersatzUnterhaltspflichtige
+    | .volleErziehung | .jungeErwachsene => some .rueckersatzUnterhaltspflichtige
 
 /-- Antrag auf Kostenzuschuss (§ 43 Abs 2 und 4). -/
 structure Antrag where
@@ -121,9 +126,9 @@ def zuschussMoeglich (tag : Datum) (a : Antrag) : Wertung :=
 /-- § 43 Abs 3: Höchstbetrag des Zuschusses für frühere Pflegepersonen, denen das Gericht das Erziehungsrecht übertragen hat
 (Kind war in voller Erziehung bei ihnen): das durch Verordnung festgelegte Pflegekindergeld, beide Beträge für denselben
 Zeitraum wie dieses. Ein höherer Betrag wird gedeckelt.
-`none` vor dem 1. 8. 2023. -/
+`none` vor dem 19. 12. 2017. -/
 def zuschussHoechstens (tag : Datum) (pflegekindergeldCent betragCent : Nat) : Option Nat :=
-  if Datum.lt tag ⟨2023, 8, 1⟩ then none else some (min betragCent pflegekindergeldCent)
+  if Datum.lt tag ⟨2017, 12, 19⟩ then none else some (min betragCent pflegekindergeldCent)
 
 /-- § 43 Abs 5: Rückerstattung. `ja`: der Betrag wurde durch Verletzung der Meldepflicht zu Unrecht empfangen; `none`: Abs 5
 ordnet nichts an (nicht zu Unrecht oder nicht durch die Verletzung). -/
@@ -177,11 +182,11 @@ example : zuschussMoeglich ⟨2026, 3, 10⟩ { musterAntrag with antragsberechti
 example : zuschussMoeglich ⟨2026, 3, 10⟩ { musterAntrag with eigenstaendigkeitErwartet := .nein } = .nein := by decide
 example : zuschussHoechstens ⟨2026, 3, 10⟩ 60000 70000 = some 60000 := by decide
 example : zuschussHoechstens ⟨2026, 3, 10⟩ 60000 50000 = some 50000 := by decide
-example : zuschussHoechstens ⟨2023, 7, 31⟩ 60000 50000 = none := by decide
+example : zuschussHoechstens ⟨2017, 12, 18⟩ 60000 50000 = none := by decide
 example : kosten ⟨2026, 1, 1⟩ .unterstuetzungDerErziehung = some .unentgeltlich := by decide
 example : kosten ⟨2026, 1, 1⟩ .sonstigePraeventivhilfe = some .inanspruchnehmende := by decide
 example : kosten ⟨2026, 1, 1⟩ .volleErziehung = some .rueckersatzUnterhaltspflichtige := by decide
-example : kosten ⟨2023, 12, 31⟩ .jungeErwachsene = none := by decide
+example : kosten ⟨2023, 12, 31⟩ .jungeErwachsene = some .rueckersatzUnterhaltspflichtige := by decide
 example : kosten ⟨2013, 12, 30⟩ .praeventivBeratung = none := by decide
 example : rueckerstattung ⟨2026, 1, 1⟩ true true = some true := by decide
 example : rueckerstattung ⟨2026, 1, 1⟩ true false = none := by decide

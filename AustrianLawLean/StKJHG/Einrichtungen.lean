@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026. Gesetzesnummer 20001012. Dokumentnummern: § 7 `LST40022781` (ab
-10. 7. 2018), § 9 `LST40014795`, § 32 `LST40014818`, § 50 `LST40014836` (ab 31. 12. 2013). Quelle:
+10. 7. 2018; davor `LST40014793`), § 9 `LST40014795`, § 32 `LST40014818`, § 50 `LST40014836` (ab 31. 12. 2013). Quelle:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Wortlaut
@@ -39,8 +39,14 @@ Anleitung einer Fachkraft zulässig, sofern Art und Umfang der Tätigkeit keine 
 * LVwG Steiermark 40.14-2407/2025 (11. 7. 2025), ECLI:AT:LVWGST:2025:LVwG.40.14.2407.2025.5 (Rechtssatz): Nach den
   Erläuterungen ist unter anderem »die Bewilligung und Beaufsichtigung von privaten Kinder- und Jugendhilfeeinrichtungen« eine
   behördliche Aufgabe. Die Bewilligung ergeht mit Bescheid (§ 7 Abs 2).
-* Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
-  Steiermark‘: keine Entscheidung zu §§ 9, 32 oder den Voraussetzungen des § 7 unter den angezeigten Treffern.
+* VwGH Ra 2020/11/0227 (4. 5. 2023), ECLI:AT:VWGH:2023:RA2020110227.L01 (Rechtssatz): Obwohl § 7 keinen Antrag nennt, ergeht
+  die Bewilligung nur auf Antrag (Auslegung nach dem Grundsatzgesetz); festgestellt wird die Eignung nur für die Leistung, die
+  tatsächlich erbracht werden soll (`bewilligungMoeglich`).
+* VwGH 2001/11/0158 (14. 9. 2004), ECLI:AT:VWGH:2004:2001110158.X02 (Rechtssatz, zum früheren Jugendwohlfahrtsgesetz 1991):
+  Ein zwingend vorgesehener Mängelbehebungsbescheid kann nicht durch Empfehlungen ersetzt werden. Für § 7 Abs 5 nur eine
+  Analogie.
+* Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg) und `JWG Stmk 1991` (Vwgh): keine Entscheidung zu §§ 9
+  oder 32.
 
 ## Lesarten
 
@@ -51,8 +57,8 @@ Anleitung einer Fachkraft zulässig, sofern Art und Umfang der Tätigkeit keine 
 
 ## Geltungsbeginn
 
-§ 7 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3 nennt § 7 Abs 6). Die Funktionen mit Stichtag geben davor vorsichtshalber
-`offen` oder `none`, auch für die unveränderten Absätze. § 9, § 32 seit
+§ 7 seit 31. 12. 2013. Die frühere Fassung (`LST40014793`, bis 9. 7. 2018) wurde gelesen; sie unterscheidet sich nur in
+Abs 6 (Datenbank statt Dateisystem), der nicht modelliert ist. § 9, § 32 seit
 31. 12. 2013. § 50 Abs 3 und 4: Bewilligungen für Heime und sonstige Einrichtungen (§ 29 Abs 1 StJWG 1991) und
 Anerkennungen von Einrichtungen der freien Jugendwohlfahrt (§ 10a Abs 1) „bleiben aufrecht und gelten als Bewilligungen gemäß
 § 7 Abs. 2 und 3“; Abs 5: ältere Verträge gelten als Leistungsverträge (`altvertragGilt`).
@@ -65,7 +71,7 @@ Anerkennungen von Einrichtungen der freien Jugendwohlfahrt (§ 10a Abs 1) „ble
   Pilotprojekte).
 -/
 
--- Modultabelle: §§ 7, 9, 32, 50 Abs 3 bis 5 StKJHG | `stkjhg_ein_fehlendes_merkmal_nicht_geeignet`, `stkjhg_widerruf_geht_maengeln_vor`
+-- Modultabelle: §§ 7, 9, 32, 50 Abs 3 bis 5 StKJHG | `stkjhg_ein_fehlendes_merkmal_nicht_geeignet`, `stkjhg_widerruf_geht_maengeln_vor`, `stkjhg_ohne_antrag_keine_bewilligung`
 
 namespace AustrianLawLean.StKJHG.Einrichtungen
 
@@ -85,12 +91,17 @@ structure Merkmale where
 
 /-- § 7 Abs 3 Satz 1: Ist die Einrichtung geeignet? Fehlt eines der vier Merkmale, nein; sonst `offen` („insbesondere“). -/
 def geeignet (stichtag : Datum) (m : Merkmale) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else Wertung.und (Wertung.und (Wertung.und m.konzept m.personal) (Wertung.und m.raeume m.wirtschaft)) .offen
+
+/-- § 7 Abs 2 mit VwGH Ra 2020/11/0227: Kann die Bewilligung (Eignungsfeststellung) ergehen? Nur auf Antrag, und nur, wenn die
+Einrichtung geeignet ist. -/
+def bewilligungMoeglich (stichtag : Datum) (antrag : Bool) (m : Merkmale) : Wertung :=
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen else Wertung.und (.ofBool antrag) (geeignet stichtag m)
 
 /-- § 7 Abs 1: Darf der Träger die Einrichtung beauftragen? Zweckmäßigkeit und Eignung sind notwendig. -/
 def beauftragungZulaessig (stichtag : Datum) (zweckmaessig eignung : Wertung) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen else Wertung.und zweckmaessig eignung
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen else Wertung.und zweckmaessig eignung
 
 /-- § 7 Abs 4 Z 1 bis 4: Was im Leistungsvertrag festzulegen ist. -/
 inductive Vertragsinhalt where
@@ -125,7 +136,7 @@ inductive Aufsichtsfolge where
 
 /-- § 7 Abs 5 Satz 2 und 3. -/
 def aufsichtsfolge (stichtag : Datum) (voraussetzungenNochErfuellt : Wertung) (mangel : Bool) : Option Aufsichtsfolge :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then none
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else some (match voraussetzungenNochErfuellt with
     | .nein => .widerruf
     | .ja => if mangel then .maengelauftrag else .keine
@@ -137,14 +148,14 @@ adäquate Bewilligung nach einem anderen Gesetz haben (Abs 8).
 `ja` heißt: Der Träger kann absehen, muss es aber nicht. -/
 def absehenMoeglich (stichtag : Datum) (einzelperson : Bool) (berufsrechtlichGeeignet : Wertung)
     (betreutKinder : Bool) (adaequateAndereBewilligung : Wertung) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else Wertung.oder (Wertung.und (.ofBool einzelperson) berufsrechtlichGeeignet)
     (Wertung.und (.ofBool (!einzelperson && betreutKinder)) adaequateAndereBewilligung)
 
 /-- § 32 Abs 3: Darf der Träger eine eigene sozialpädagogische Einrichtung betreiben? Die Voraussetzungen für eine
 Eignungsfeststellung „müssen“ vorliegen. Ausgewiesen: gibt bis auf den Stichtag die Eingabe weiter. -/
 def eigeneEinrichtungZulaessig (stichtag : Datum) (eignung : Wertung) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen else eignung
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen else eignung
 
 /-- Wer eingesetzt wird (§ 9 Abs 1). -/
 structure Einsatz where
@@ -190,7 +201,7 @@ def altvertragGilt (art : Altbestand) (bestandBeimInkrafttreten : Bool) : Bool :
 /-! ## Sätze und Beispiele -/
 
 /-- Fehlt eines der vier Merkmale, ist die Einrichtung nicht geeignet, was immer für die anderen gilt. -/
-theorem stkjhg_ein_fehlendes_merkmal_nicht_geeignet (stichtag : Datum) (h : Datum.lt stichtag ⟨2018, 7, 10⟩ = false)
+theorem stkjhg_ein_fehlendes_merkmal_nicht_geeignet (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false)
     (m : Merkmale) (f : m.konzept = .nein ∨ m.personal = .nein ∨ m.raeume = .nein ∨ m.wirtschaft = .nein) :
     geeignet stichtag m = .nein := by
   obtain ⟨k, p, r, w⟩ := m
@@ -204,8 +215,18 @@ theorem stkjhg_merkmale_allein_nie_ja (stichtag : Datum) (m : Merkmale) : geeign
   · decide
   · cases k <;> cases p <;> cases r <;> cases w <;> decide
 
+/-- Ohne Antrag keine Bewilligung, auch wenn alle Merkmale vorliegen (VwGH Ra 2020/11/0227). -/
+theorem stkjhg_ohne_antrag_keine_bewilligung (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (m : Merkmale) :
+    bewilligungMoeglich stichtag false m = .nein := by
+  simp only [bewilligungMoeglich, h, Bool.false_eq_true, ite_false, Wertung.ofBool]
+  cases geeignet stichtag m <;> rfl
+
+example : bewilligungMoeglich ⟨2026, 1, 1⟩ false ⟨.ja, .ja, .ja, .ja⟩ = .nein :=
+  stkjhg_ohne_antrag_keine_bewilligung _ (by decide) _
+example : bewilligungMoeglich ⟨2026, 1, 1⟩ true ⟨.ja, .ja, .ja, .ja⟩ = .offen := by decide
+
 /-- Der Widerruf geht dem Mängelauftrag vor. -/
-theorem stkjhg_widerruf_geht_maengeln_vor (stichtag : Datum) (h : Datum.lt stichtag ⟨2018, 7, 10⟩ = false) (mangel : Bool) :
+theorem stkjhg_widerruf_geht_maengeln_vor (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (mangel : Bool) :
     aufsichtsfolge stichtag .nein mangel = some .widerruf := by
   simp [aufsichtsfolge, h]
 
@@ -215,7 +236,7 @@ def musterOhneRaeume : Merkmale := ⟨.ja, .ja, .nein, .ja⟩
 example : geeignet ⟨2026, 1, 1⟩ musterOhneRaeume = .nein :=
   stkjhg_ein_fehlendes_merkmal_nicht_geeignet ⟨2026, 1, 1⟩ (by decide) musterOhneRaeume (Or.inr (Or.inr (Or.inl rfl)))
 example : geeignet ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja⟩ = .offen := by decide
-example : geeignet ⟨2018, 7, 9⟩ musterOhneRaeume = .offen := by decide
+example : geeignet ⟨2013, 12, 30⟩ musterOhneRaeume = .offen := by decide
 example : beauftragungZulaessig ⟨2026, 1, 1⟩ .ja .nein = .nein := by decide
 example : beauftragungZulaessig ⟨2026, 1, 1⟩ .ja .ja = .ja := by decide
 example : vertragVollstaendig true pflichtinhalte = true := by decide
