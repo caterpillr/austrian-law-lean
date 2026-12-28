@@ -2149,6 +2149,7 @@ import AustrianLawLean.Fragen.FuehrerscheinEntzug
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinKrankheit
 import AustrianLawLean.Fragen.FuehrerscheinMachen
+import AustrianLawLean.Fragen.Fuehrerscheinpruefung
 import AustrianLawLean.Fragen.FuehrerscheinVerloren
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
@@ -2742,7 +2743,11 @@ import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Verkehrspsychologie17
 import AustrianLawLean.FSGGV.Zucker
+import AustrianLawLean.FSGPV.Praxispruefung6
+import AustrianLawLean.FSGPV.PrueferAusbildung8
 import AustrianLawLean.FSGPV.Pruefungsfahrzeug
+import AustrianLawLean.FSGPV.Pruefungsgebuehr15
+import AustrianLawLean.FSGPV.Theoriepruefung1
 import AustrianLawLean.FSVG.Beitrag
 import AustrianLawLean.FSVG.BeitragAllaussagen
 import AustrianLawLean.FSVG.Einbeziehung
