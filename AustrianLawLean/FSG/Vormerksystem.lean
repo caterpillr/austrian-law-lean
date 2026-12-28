@@ -120,6 +120,8 @@ der Kalendertag des Delikts (§ 30a Abs 1: die Eintragung „gilt ab dem Zeitpun
 * Welche Delikte vorzumerken sind, Rechtskraft, Eintragung, Löschung und § 30a Abs 4 Satz 3 und 4 stehen in
   `FSG/Vormerkdelikte30a`.
 * Die Fenster für § 25 Abs 3 Satz 2 FSG.
+* @nicht-modelliert 10012723/p30a/abs3: Dass mehrere Delikte in Tateinheit als eine Vormerkung zählen, ist Sache
+  des Aufrufers, der das Register führt; das Modell rechnet nur die Maßnahme nach § 30b Abs 1 Z 1.
 * Welche besondere Maßnahme angeordnet wird (§ 30b Abs 3, § 13f FSG-DV) steht in `FSG/BesondereMassnahmen13a`,
   die Entziehung bei Nichtbefolgung (§ 30b Abs 5) in `FSG/Massnahmen24`.
 * Die Verlängerung der Entziehungsdauer nach § 25 Abs 3 Satz 2 FSG.
@@ -274,8 +276,7 @@ def Folge.rang : Folge → Nat
   | .bestimmteTatsacheZ14 => 3
   | .offen => 0
 
-/-- Das neue Vormerkdelikt.
-@key 10012723/p30a/abs3 -/
+/-- Das neue Vormerkdelikt. -/
 structure NeuesDelikt where
   /-- Tag der Begehung. -/
   datum : Datum

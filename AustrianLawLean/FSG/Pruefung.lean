@@ -149,7 +149,7 @@ Die Texte beider Gruppen sind nach „Samstag“, „Sonntag“, „Feiertag“ 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 bis 13 FSG (Zulassung, Prüfungsfahrt, Wiederholung nach zwölf Tagen, vorläufiger Führerschein, Feststellungsantrag), VwGH 2000/11/0081, Ra 2020/11/0115 | `pruefungsfahrt_grenzen`, `wiederholung_grenzen`, `vorlaeufig_grenzen`, `wiedererteilung_grenzen`, `wiedererteilung_karfreitag`, `hemmung_41b_grenzen`, `feststellungsantrag_grenzen`
+-- Modultabelle: §§ 10 bis 13 FSG (Zulassung, Prüfungsfahrt, Wiederholung nach zwölf Tagen, vorläufiger Führerschein, Feststellungsantrag), VwGH 2000/11/0081, Ra 2020/11/0115 | `pruefungsfahrt_grenzen`, `wiederholung_grenzen`, `vorlaeufig_grenzen`, `wiedererteilung_grenzen`, `wiedererteilung_karfreitag`, `hemmung_41b_grenzen`, `fsg_41b_dokumente_gelten`, `feststellungsantrag_grenzen`
 
 namespace AustrianLawLean.FSG.Pruefung
 
@@ -164,10 +164,29 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffe
 
 /-- § 41b FSG: Kann eine Frist mit dem Beginn `beginn` und dem rechnerischen Ende `ende` gehemmt gewesen und am Tag `tag` deshalb noch offen sein? Die Frist endet nach dem 13. 3. 2020, begann bis zum 31. 5. 2020, und `tag` liegt höchstens
     83 Tage nach dem Ende: 79 Tage vom 14. 3. bis zum 31. 5. 2020 und vier für einen freien letzten Tag. **Annahme**: keine Verordnung nach § 41b Abs 2 (siehe Kopf).
-@key 10012723/p41b/abs1/satz1
 @key 10012723/p41b/abs1/satz2 -/
 def hemmung41bMoeglich (beginn ende tag : Datum) : Bool :=
   Datum.lt ⟨2020, 3, 13⟩ ende && Datum.le beginn ⟨2020, 5, 31⟩ && Datum.le tag (Datum.plusTage ende 83)
+
+/-- § 41b Abs 1 Satz 1: Hält § 41b ein Dokument, dessen Gültigkeit nach dem Ablauftag `ablauf` enden würde, am
+    Tag `tag` noch gültig? Nur für ein Ende nach dem 13. 3. 2020, nur danach bis längstens 31. 5. 2020 und nur
+    im Bundesgebiet, und nur wenn es wegen der COVID-19-Maßnahmen nicht verlängert werden konnte
+    (`verlaengerungVerhindert`). `nein` heißt: nicht durch diesen Satz. **Annahme**: keine Verordnung nach Abs 2.
+@key 10012723/p41b/abs1/satz1 -/
+def gilt41bWeiter (ablauf tag : Datum) (verlaengerungVerhindert : Wertung) (imBundesgebiet : Bool) : Wertung :=
+  if Datum.lt ⟨2020, 3, 13⟩ ablauf && Datum.lt ablauf tag && Datum.le tag ⟨2020, 5, 31⟩ && imBundesgebiet then
+    verlaengerungVerhindert
+  else .nein
+
+/-- Nur ein Ablauf nach dem 13. 3. 2020, nur bis 31. 5. 2020 und nur in Österreich. -/
+theorem fsg_41b_dokumente_gelten :
+    gilt41bWeiter ⟨2020, 3, 14⟩ ⟨2020, 5, 31⟩ .ja true = .ja ∧
+    gilt41bWeiter ⟨2020, 3, 14⟩ ⟨2020, 6, 1⟩ .ja true = .nein ∧
+    gilt41bWeiter ⟨2020, 3, 13⟩ ⟨2020, 3, 20⟩ .ja true = .nein ∧
+    gilt41bWeiter ⟨2020, 4, 1⟩ ⟨2020, 4, 1⟩ .ja true = .nein ∧
+    gilt41bWeiter ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ .offen true = .offen ∧
+    gilt41bWeiter ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ .ja false = .nein := by
+  decide
 
 /-- Eine Frist, in der jemand handeln muss (§ 10 Abs 4 Z 1): Ein freier letzter Tag rückt auf den nächsten Werktag, am Karfreitag ist das `offen`; nach dem Ende `offen`, wenn § 41b sie gehemmt haben kann. -/
 def handlungsfrist (beginn ende tag : Datum) : Wertung :=

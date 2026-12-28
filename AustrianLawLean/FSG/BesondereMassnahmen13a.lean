@@ -41,7 +41,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Lesarten
 
 * **Perfektionsfahrt.** § 13e Abs 1 verweist auf § 13a; gerechnet werden die zwei Unterrichtseinheiten
-  des § 13a Abs 2 und, mit dem Motorrad in Gruppen bis vier, die vier des Abs 3a.
+  des § 13a Abs 2 und, mit dem Motorrad in Gruppen bis vier, die vier des Abs 3a. Die Gruppengröße rechnet
+  `gruppeHoechstens` nur für das Motorrad (§ 13a Abs 3a: höchstens zwei, wahlweise bis vier).
+* **Zwei Delikte, eines ohne Zuordnung.** § 13f Abs 2 ordnet nur Delikte, die in Abs 1 stehen. Der gezogene
+  Anhänger steht nach dem Wortlaut der Z 3 (‚sofern ein Kraftfahrzeug … gelenkt wurde‘) nicht darin. Das Modell
+  nimmt dann die Maßnahme des anderen Delikts (**Lesart**; § 30b Abs 3 verlangt, den Unrechtsgehalt aller
+  Delikte zu bedenken). Beispiel: Anhänger und Rettungsgasse ergeben die Nachschulung
+  (`fsg_13f_zwei_delikte`). Auch der Zug aus Kraftfahrzeug und Anhänger zählt nicht als ‚gelenktes
+  Kraftfahrzeug mit Ladung‘.
 * **‚kann‘.** Ob bei mangelnder Fahrzeugbeherrschung statt der Perfektionsfahrt ein Fahrsicherheitstraining
   angeordnet wird, entscheidet die Behörde (`Zuordnung.perfektionsfahrtOderFahrsicherheitstraining`).
 
@@ -52,11 +59,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Anhänger (`fsg_anhaenger_ohne_massnahme`):** § 30a Abs 2 Z 12 erfasst auch den gezogenen Anhänger, die
-  Zuordnung in § 13f Abs 1 Z 3 nennt nur ein gelenktes Kraftfahrzeug: Für den Anhänger ordnet § 13f keine
-  Maßnahme zu.
+* **Anhänger (`fsg_anhaenger_massnahme_offen`):** Welcher Kurs beim gezogenen Anhänger mit schlecht gesicherter
+  Ladung oder mangelhaftem Zustand kommt, ist offen: Das Gesetz verlangt eine Maßnahme, die Verordnung nennt keine.
 * **Sofortmaßnahmen (`fsg_sofortmassnahmen_nie_zugeordnet`):** § 30b Abs 3 Z 5 FSG nennt Unterweisungen in
   lebensrettenden Sofortmaßnahmen, § 13f ordnet sie keinem Delikt zu.
+
+## Spannungen
+
+### Anhänger: Das Gesetz verlangt eine Maßnahme, die Verordnung nennt keine
+**Art:** Ergänzung
+
+**Wortlaut:** § 30b Abs 1 FSG: „Unbeschadet einer etwaigen Entziehung der Lenkberechtigung ist eine besondere
+Maßnahme gemäß Abs. 3 anzuordnen:“. § 30b Abs 3 FSG: „Die zu absolvierende Maßnahme ist von der Behörde
+festzusetzen, wobei darauf Bedacht zu nehmen ist, dass die Maßnahme geeignet ist, im Wesentlichen den
+Unrechtsgehalt der gesetzten Delikte aufzuarbeiten.“ § 13f Abs 1 Z 3 FSG-DV nennt beim Delikt des § 30a
+Abs 2 Z 12 nur den Fall, dass „ein Kraftfahrzeug gelenkt wurde“ (bei der Ladung: „mit nicht entsprechend
+gesicherter Beladung gelenkt wurde“).
+
+**Modell:** `FSG.BesondereMassnahmen13a.zuordnung` gibt für den gezogenen Anhänger `offen`: Vorgemerkt wird er,
+eine Maßnahme ist vorgesehen, welche, setzt die Behörde nach § 30b Abs 3 fest. Ob sie ohne Zuordnung in § 13f
+überhaupt anordnen muss, haben wir nicht entschieden gefunden.
 
 ## Nicht modelliert
 
@@ -69,7 +91,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10012724/p13a/abs3/z1-2: Aufteilung auf Fahrt und Gespräch.
 * @nicht-modelliert 10012724/p13a/abs3a/satz1: Einleitung der Inhalte für das Motorrad.
 * @nicht-modelliert 10012724/p13a/abs3a/z1-9: Inhalte für das Motorrad.
-* @nicht-modelliert 10012724/p13a/abs3a/s1/satz1: Gruppengröße der Motorradfahrt.
 * @nicht-modelliert 10012724/p13a/abs3a/s1/satz5-9: Gespräch, Funk, Fahrzeug und Begleitung.
 * @nicht-modelliert 10012724/p13b/abs1/satz1-5: Ausbildungsinhalt des Fahrsicherheitstrainings.
 * @nicht-modelliert 10012724/p13e/abs2/satz2: Theorieanteil und Themenliste.
@@ -99,7 +120,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 30b Abs 3 FSG, §§ 13a, 13b, 13e, 13f FSG-DV (Zuordnung und Umfang der besonderen Maßnahmen) | `fsg_anhaenger_ohne_massnahme`, `fsg_sofortmassnahmen_nie_zugeordnet`, `fsg_13f_niedrigere_ziffer`
+-- Modultabelle: § 30b Abs 3 FSG, §§ 13a, 13b, 13e, 13f FSG-DV (Zuordnung und Umfang der besonderen Maßnahmen) | `fsg_anhaenger_massnahme_offen`, `fsg_sofortmassnahmen_nie_zugeordnet`, `fsg_13f_niedrigere_ziffer`
 
 set_option autoImplicit false
 
@@ -166,8 +187,8 @@ inductive Zuordnung where
   | anordnen (massnahme : Massnahme)
   /-- Perfektionsfahrt; die Behörde kann stattdessen ein Fahrsicherheitstraining anordnen. -/
   | perfektionsfahrtOderFahrsicherheitstraining
-  /-- § 13f ordnet diesem Fall keine Maßnahme zu. -/
-  | nichtZugeordnet
+  /-- § 13f nennt keine Maßnahme; die Behörde setzt sie nach § 30b Abs 3 FSG fest. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 13f Abs 1: die Maßnahme zu einem Delikt.
@@ -183,7 +204,7 @@ def zuordnung : Anlass → Zuordnung
   | .technikOderLadung .ladungKraftfahrzeug => .anordnen .ladungssicherung
   | .technikOderLadung (.technikKraftfahrzeug kontrolle) =>
     .anordnen (if kontrolle then .fahrsicherheitstraining else .perfektionsfahrt)
-  | .technikOderLadung .anhaenger => .nichtZugeordnet
+  | .technikOderLadung .anhaenger => .offen
   | .pannenstreifen | .rettungsgasse => .anordnen .nachschulung
 
 /-- Rang der Gruppe in § 13f Abs 1 (1, 1a, 2, 3, 4), kleiner geht vor. -/
@@ -197,12 +218,13 @@ def gruppe : Anlass → Nat
 /-- § 13f Abs 2: die Maßnahme bei zwei verschiedenen Delikten, mit den Tattagen. Die niedrigere Gruppe
     geht vor; in derselben Gruppe mit verschiedenen Maßnahmen entscheidet das später begangene Delikt.
     Ist die Reihenfolge nicht feststellbar (gleicher Tag), ist das Ergebnis `none`. Ein Delikt ohne
-    Zuordnung bleibt außer Betracht.
+    Zuordnung bleibt neben einem zugeordneten außer Betracht (**Lesart**, siehe Kopf); sind beide ohne
+    Zuordnung, bleibt es `offen`.
 @key 10012724/p13f/abs2/satz1
 @key 10012724/p13f/abs2/satz2 -/
 def massnahmeBeiZwei (a b : Anlass) (tagA tagB : Datum) : Option Zuordnung :=
-  if zuordnung a = .nichtZugeordnet then some (zuordnung b)
-  else if zuordnung b = .nichtZugeordnet then some (zuordnung a)
+  if zuordnung a = .offen then some (zuordnung b)
+  else if zuordnung b = .offen then some (zuordnung a)
   else if gruppe a < gruppe b then some (zuordnung a)
   else if gruppe b < gruppe a then some (zuordnung b)
   else if zuordnung a = zuordnung b then some (zuordnung a)
@@ -224,10 +246,13 @@ theorem fsg_13f_niedrigere_ziffer :
     massnahmeBeiZwei .gefahrgutTunnel (.technikOderLadung (.technikKraftfahrzeug true))
       ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = none := by decide
 
-/-- Der Anhänger ist vorgemerkt, § 13f ordnet ihm aber keine Maßnahme zu. -/
-theorem fsg_anhaenger_ohne_massnahme :
-    AustrianLawLean.FSG.Vormerkdelikte30a.istVormerkdelikt (.technikOderLadung true true) = true ∧
-    zuordnung (.technikOderLadung .anhaenger) = .nichtZugeordnet := by decide
+/-- Der Anhänger ist vorgemerkt, die Maßnahme ist offen: Ein Kraftfahrzeug mit derselben Ladung bekäme den
+    Kurs zur Ladungssicherung. -/
+theorem fsg_anhaenger_massnahme_offen :
+    AustrianLawLean.FSG.Vormerkdelikte30a.istVormerkdelikt ⟨2027, 1, 1⟩ (.technikOderLadung true true)
+      = some true ∧
+    zuordnung (.technikOderLadung .anhaenger) = .offen ∧
+    zuordnung (.technikOderLadung .ladungKraftfahrzeug) = .anordnen .ladungssicherung := by decide
 
 /-- § 13f ordnet keinem Delikt die Unterweisung in lebensrettenden Sofortmaßnahmen zu. -/
 theorem fsg_sofortmassnahmen_nie_zugeordnet (a : Anlass) :
@@ -265,12 +290,16 @@ def unterrichtseinheiten (motorradGruppeBisVier : Bool) : Massnahme → Option N
   | .kindersicherung => some 4
   | .nachschulung | .sofortmassnahmen => none
 
-/-- Höchste Gruppengröße, wo die Verordnung eine nennt. -/
-def gruppeHoechstens : Massnahme → Option Nat
+/-- Höchste Gruppengröße, wo die Verordnung eine nennt. Bei der Perfektionsfahrt nur mit dem Motorrad
+    (§ 13a Abs 3a): höchstens zwei, auf Wahl der Teilnehmer bis vier. Beim Auto und für die Nachschulung und
+    die Sofortmaßnahmen: `none`.
+@key 10012724/p13a/abs3a/s1/satz1 -/
+def gruppeHoechstens (motorrad bisVierGewaehlt : Bool) : Massnahme → Option Nat
+  | .perfektionsfahrt => if motorrad then some (if bisVierGewaehlt then 4 else 2) else none
   | .fahrsicherheitstraining => some 12
   | .ladungssicherung => some 15
   | .kindersicherung => some 12
-  | _ => none
+  | .nachschulung | .sofortmassnahmen => none
 
 /-- Kindersicherung vier Einheiten (200 Minuten), Ladungssicherung acht (400 Minuten), Fahrsicherheit sechs
     in Gruppen bis zwölf. -/
@@ -280,7 +309,7 @@ theorem fsg_massnahmen_umfang :
     unterrichtseinheiten false .fahrsicherheitstraining = some 6 ∧
     unterrichtseinheiten false .perfektionsfahrt = some 2 ∧
     unterrichtseinheiten true .perfektionsfahrt = some 4 ∧
-    gruppeHoechstens .ladungssicherung = some 15 := by decide
+    gruppeHoechstens false false .ladungssicherung = some 15 := by decide
 
 /-- Die Zuordnung des § 13f Abs 1 für alle Fälle, mit den Gruppen (Ziffern 1, 1a, 2, 3, 4) in der Reihenfolge
     des Abs 2. -/
@@ -296,15 +325,20 @@ theorem fsg_13f_tabelle :
       .perfektionsfahrtOderFahrsicherheitstraining, .anordnen .perfektionsfahrt,
       .anordnen .perfektionsfahrt, .anordnen .ladungssicherung, .anordnen .ladungssicherung,
       .anordnen .ladungssicherung, .anordnen .fahrsicherheitstraining, .anordnen .perfektionsfahrt,
-      .nichtZugeordnet, .anordnen .nachschulung, .anordnen .nachschulung] ∧
+      .offen, .anordnen .nachschulung, .anordnen .nachschulung] ∧
     [Anlass.alkohol148, .alkohol204, .abstand, .kindersicherung, .schutzweg true, .vorrang true,
       .rotlicht true, .eisenbahnkreuzung, .verbot7e, .gefahrgutTunnel,
       .technikOderLadung .anhaenger, .pannenstreifen, .rettungsgasse].map gruppe
       = [0, 0, 0, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4] := by decide
 
-/-- Ein Delikt ohne Zuordnung bleibt außer Betracht, gleich an welcher Stelle; bei gleicher Maßnahme oder
-    klarer Gruppe kommt ein Ergebnis heraus. -/
+/-- Neben einem zugeordneten Delikt bleibt eines ohne Zuordnung außer Betracht, gleich an welcher Stelle
+    (**Lesart**); zweimal Anhänger bleibt `offen`. Bei gleicher Maßnahme oder klarer Gruppe kommt ein
+    Ergebnis heraus. -/
 theorem fsg_13f_zwei_delikte :
+    massnahmeBeiZwei (.technikOderLadung .anhaenger) (.technikOderLadung .anhaenger) ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩
+      = some .offen ∧
+    massnahmeBeiZwei (.technikOderLadung .anhaenger) .rettungsgasse ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩
+      = some (.anordnen .nachschulung) ∧
     massnahmeBeiZwei (.technikOderLadung .anhaenger) .kindersicherung ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩
       = some (.anordnen .kindersicherung) ∧
     massnahmeBeiZwei .kindersicherung (.technikOderLadung .anhaenger) ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩
@@ -318,10 +352,13 @@ theorem fsg_13f_zwei_delikte :
     massnahmeBeiZwei .eisenbahnkreuzung (.schutzweg true) ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩
       = some .perfektionsfahrtOderFahrsicherheitstraining := by decide
 
-/-- Gruppengrößen nach §§ 13b und 13e. -/
+/-- Gruppengrößen nach §§ 13a, 13b und 13e; die Motorradfahrt höchstens zwei, auf Wahl bis vier. -/
 theorem fsg_gruppengroessen :
     [Massnahme.nachschulung, .perfektionsfahrt, .fahrsicherheitstraining, .ladungssicherung,
-      .sofortmassnahmen, .kindersicherung].map gruppeHoechstens
-      = [none, none, some 12, some 15, none, some 12] := by decide
+      .sofortmassnahmen, .kindersicherung].map (gruppeHoechstens false false)
+      = [none, none, some 12, some 15, none, some 12] ∧
+    gruppeHoechstens true false .perfektionsfahrt = some 2 ∧
+    gruppeHoechstens true true .perfektionsfahrt = some 4 ∧
+    gruppeHoechstens false true .perfektionsfahrt = none := by decide
 
 end AustrianLawLean.FSG.BesondereMassnahmen13a

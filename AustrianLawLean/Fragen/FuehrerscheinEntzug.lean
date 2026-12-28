@@ -69,13 +69,17 @@ theorem frage_deutscher :
 
 /-- **Frage:** Sie haben in Österreich zum ersten Mal den Alkotest verweigert, können aber mit einem Befund beweisen, dass Sie
     nüchtern waren: Ist der Führerschein weg?
-    **Antwort:** Nein, nach dem Verwaltungsgerichtshof darf dann nicht entzogen werden. Nach dem Wortlaut des Gesetzes allein wären es
-    mindestens sechs Monate. Beim zweiten Mal binnen fünf Jahren hilft der Nachweis nicht. -/
+    **Antwort:** Nein, nach dem Verwaltungsgerichtshof darf dann nicht entzogen werden. Die Geldstrafe von 1.600 bis 5.900 Euro zahlen Sie
+    trotzdem. Ohne Nachweis sind es mindestens sechs Monate Entzug. Nach einer Verweigerung oder 1,6 Promille in den letzten fünf
+    Jahren hilft der Nachweis nicht, nach 1,2 Promille ist das offen. -/
 theorem frage_verweigert_nuechtern :
-    Entziehungsdauer26.entziehungBeiVerweigerung {} {} true = .unzulaessigNachVwGH ∧
-    Entziehungsdauer26.entziehungBeiVerweigerung {} {} false = .entziehung (.mindestens 6) ∧
-    Entziehungsdauer26.entziehungBeiVerweigerung { fruehereDelikteBinnenFuenfJahren := [.abs1] } {} true
-      = .entziehung (.mindestens 12) := by
+    Entziehungsdauer26.entziehungBeiVerweigerung ⟨2027, 1, 1⟩ {} {} true = some .unzulaessigNachVwGH ∧
+    Entziehungsdauer26.entziehungBeiVerweigerung ⟨2027, 1, 1⟩ {} {} false = some (.entziehung (.mindestens 6)) ∧
+    Entziehungsdauer26.entziehungBeiVerweigerung ⟨2027, 1, 1⟩ { fruehereDelikteBinnenFuenfJahren := [.abs1] } {} true
+      = some (.entziehung (.mindestens 12)) ∧
+    Entziehungsdauer26.entziehungBeiVerweigerung ⟨2027, 1, 1⟩ { fruehereDelikteBinnenFuenfJahren := [.abs1a] } {} true
+      = some (.offen (.mindestens 10)) ∧
+    AustrianLawLean.StVO.Alkohol.strafeVerweigerung true = .geldstrafe ⟨1600, 5900⟩ := by
   decide
 
 end AustrianLawLean.Fragen.FuehrerscheinEntzug

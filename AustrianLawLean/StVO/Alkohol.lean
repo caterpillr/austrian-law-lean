@@ -57,8 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Wie aus der gesetzlichen Dauer des § 26 die ausgesprochene Dauer wird (VwGH Ra 2025/11/0054,
   `ECLI:AT:VWGH:2026:RA2025110054.L01`, und Ra 2025/11/0097, `ECLI:AT:VWGH:2026:RA2025110097.L02`),
   steht in `FSG/Entziehung.lean`.
-* Verweigerung der Untersuchung, Entziehung erst nach Rechtskraft, Fristen nach Tattagen:
-  `FSG/Entziehungsdauer26.lean`.
+* Verweigerung der Untersuchung, Entziehung bei Geschwindigkeit nach § 26 Abs 3 erst nach dem Strafbescheid
+  erster Instanz, Fristen nach Tattagen: `FSG/Entziehungsdauer26.lean`.
 
 ## Befunde
 
@@ -385,7 +385,8 @@ def nurAbs2a (b : Begleitumstaende) : EntziehungsDauer :=
 
 /-- Gesetzliche Entziehungsdauer nach § 26 Abs 1, 2, 2a und 5 FSG für ein Alkoholdelikt, begangen
     beim Lenken oder Inbetriebnehmen eines **Kraftfahrzeugs** (für andere Fahrzeuge siehe
-    `entziehungsdauerNachStufe`). Liegen mehrere Vortaten vor, gilt die längste Mindestdauer, die eine
+    `entziehungsdauerNachStufe`). Setzt die geltende Fassung des § 26 voraus (ab 1. September 2026; einen
+    Tag nimmt die Funktion nicht). Liegen mehrere Vortaten vor, gilt die längste Mindestdauer, die eine
     von ihnen auslöst. `.abs1` steht auch für die Verweigerung (§ 99 Abs 1 lit b und c StVO).
 @key 10012723/p26/abs1/satz1
 @key 10012723/p26/abs1/satz2

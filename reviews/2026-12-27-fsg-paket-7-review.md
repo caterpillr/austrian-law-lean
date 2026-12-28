@@ -186,3 +186,43 @@ auch sonst (nur erstmalig). Fünf Jahre ab Begehung: am Jahrestag noch nicht ‚
   Entscheidung ungelesen.
 - Materialien zu BGBl. I Nr. 154/2021 und zur FSG-DV-Novelle nicht gelesen.
 - `site/dot/fsg-vormerkdelikt.svg` nicht angesehen.
+
+## Erledigung
+
+Alle Befunde wurden am Normtext (RIS, Fassung 28. 12. 2026) geprüft; alle tragen. Zu K1-3, K4-2 und K4-3 wurden
+Ra 2025/11/0140 (ganz) und Ro 2025/11/0004 (einschlägige Stellen) nachgelesen.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | `zuordnung` gibt für den Anhänger `offen` (§ 30b Abs 1 und 3 FSG). Beispiel: dieselbe Ladung am Kraftfahrzeug ergibt den Kurs zur Ladungssicherung (`fsg_anhaenger_massnahme_offen`). Kein anderes Delikt ist ohne Zuordnung. Bei zwei Delikten: zweimal Anhänger `offen`, Anhänger neben einem zugeordneten Delikt dessen Maßnahme, als Lesart benannt (Anhänger und Rettungsgasse: Nachschulung). Spannung mit Art ‚Ergänzung‘, Frage und Befunde-Seite mit Ladung und technischem Zustand. |
+| K1-2 | Nach einer Vortat nach § 99 Abs 1a (ohne Abs 1) ist mit Nachweis `offen` (sonst zehn Monate): am fünften Jahrestag `offen`, einen Tag später unzulässig (`fsg_verweigerung_nach_abs1a`). ‚Erstmalig‘ (Z 1, Abs 5) meint Übertretungen der gleichen Art. Nach Abs 1b gilt Z 1 (keine Ziffer für Abs 1 nach Abs 1b), als Lesart im Kopf. Mehrere Vortaten: Liegt eine nach Abs 1 darunter, gilt Z 2 (zwölf Monate), der Nachweis hilft nicht. |
+| K1-3 | Frage und Befunde-Seite neu: Strafe 1 600 bis 5 900 Euro (aus `StVO.Alkohol.strafeVerweigerung`, auch bei Nüchternheit), Nachweis nötig. Beispiel: ohne Nachweis sechs Monate, mit Nachweis keine Entziehung, Strafe in beiden Fällen. |
+| K2-1 | Zeile in `CORRECTIONS.md` um 1,6 ‰ nach 1,6 ‰ und 0,8 ‰ ergänzt. Beispiel: früher sechs, jetzt zwölf Monate. |
+| K2-2 | Kopf von `StVO/Alkohol`: erst nach dem Strafbescheid erster Instanz, nur § 26 Abs 3. |
+| K2-3 | `FruehereEntziehung` mit `wegenBestimmterTatsache`. Beispiel: eine gesundheitliche Entziehung schließt die später eingetragene Vormerkung nicht aus. Docstring: `true` heißt nur ‚nicht durch Sätze 3 und 4 ausgeschlossen‘. |
+| K2-4 | Diagrammseite ergänzt (Z 8, Gefährdung am Schutzweg, Satz 3 zweite Alternative, Satz 4). Beispiel: Pannenstreifen mit mehrspurigem Fahrzeug bei Behinderung wird vorgemerkt. |
+| K2-5 | `eintragung` gibt für Taten vor dem 1. 7. 2005 `some none` (keine Eintragung). Beispiel: 30. 6. 2005 keine, 1. 7. 2005 nicht beurteilt (vor der gelesenen Fassung). |
+| K3-1 | Satz 1 wird gerechnet (`gilt41bWeiter`); Satz 2 bleibt an `hemmung41bMoeglich`. |
+| K3-2 | `@key` an der Struktur entfernt, begründetes `@nicht-modelliert` in `FSG/Vormerksystem`. |
+| K3-3 | `fuenfJahreZurueck`, `vorgeschichte`, `entziehungBeiVerweigerung` ab 1. 9. 2026 (§ 26), `istVormerkdelikt`, `eintragung`, `loeschungNoetig` ab 1. 9. 2026 (§ 30a), davor `none`. Ohne Bestrafung ist die Löschung unabhängig davon nötig. `entziehungsdauer` in `StVO/Alkohol` nimmt keinen Tag (ältere Aufrufer); die vorausgesetzte Fassung steht im Docstring. |
+| K3-4 | `gruppeHoechstens` mit Motorrad und Wahl bis vier (zwei bzw. vier). Die Lesart zum Delikt ohne Zuordnung steht im Kopf. |
+| K3-5 | Eingabe `befristetNach17aAbs2`. Beispiel: sonst gleiche Befristung aus anderem Grund ist `offen`. |
+| K4-1 | Frage nennt Abstand bei Nachschulung oder begleitender Maßnahme und die Entziehung nach § 7 Abs 3 Z 15. |
+| K4-2 | Als obiter gekennzeichnet (Zurückweisungsbeschluss, kein Nachweis erbracht). |
+| K4-3 | Fundstelle: Punkt 4.1.2 des Beschlusses Ro 2025/11/0004. |
+| K4-4 | ‚Sie‘-Form. |
+
+Dazu: Zeile zur Vormerkungsfrist auf der Fristen-Seite samt Prüfsummen; Begründung zu § 43 Abs 11 genauer.
+
+**Geänderte Signaturen:** `zuordnung` (Konstruktor `nichtZugeordnet` heißt `offen`), `gruppeHoechstens`
+(motorrad, bisVierGewaehlt), `istVormerkdelikt` (Tattag, `Option Bool`), `eintragung` (`Option (Option …)`),
+`loeschungNoetig` (Tattag, `Option Bool`), `zaehltFuerEntziehungsdauer` (`Option FruehereEntziehung`),
+`fuenfJahreZurueck` und `vorgeschichte` (`Option`), `entziehungBeiVerweigerung` (Tattag, `Option`, Ausgang `offen`),
+`befristungEndetWieVorgesehen` (`befristetNach17aAbs2`).
+
+**Mutation** (`-j 1`, geänderte und neue Funktionen): 134 Mutanten, 114 gültig, alle getötet, keiner überlebt
+(20 ungültig). `istVormerkdelikt` hat keinen gültigen Mutanten (reine Weitergabe an `inDerListe` mit Stichtag).
+
+**Offen:** Ob der Nachweis nach einer Vortat mit 1,2 Promille hilft, und ob die Behörde beim Anhänger ohne
+Zuordnung anordnen muss, ist nicht entschieden gefunden. `site/build.py --check-only` lief hier nicht (Modul
+`markdown` fehlt). Kein Gate, kein Vollbau.

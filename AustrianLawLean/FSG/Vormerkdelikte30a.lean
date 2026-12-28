@@ -1,4 +1,5 @@
 import AustrianLawLean.FSG.Vormerksystem
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Welche Delikte vorgemerkt werden (§ 30a FSG)
@@ -53,6 +54,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Fassung der Z 12, die nur das gelenkte Fahrzeug erfasste; die geltende Fassung nennt auch den gezogenen
   Anhänger.
 
+## Stichtag
+
+Die Liste des § 30a wird ab dem 1. September 2026 gerechnet (Beginn der gelesenen Fassung, `NOR40277414`);
+für frühere Taten ist die Antwort `none` (nicht gelesen). Delikte vor dem 1. Juli 2005 zählen im
+Vormerksystem nach § 43 Abs 14 Satz 2 nicht.
+
 ## Befunde
 
 * Vorgemerkt wird erst nach rechtskräftiger Bestrafung (`fsg_vormerkung_erst_nach_rechtskraft`).
@@ -73,6 +80,11 @@ set_option autoImplicit false
 namespace AustrianLawLean.FSG.Vormerkdelikte30a
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
+open AustrianLawLean.FSG.Vormerksystem (erfasst)
+
+/-- Beginn der gelesenen Fassung des § 30a (`NOR40277414`). -/
+def fassung30aAb : Datum := ⟨2026, 9, 1⟩
 
 /-- Die Ziffern des § 30a Abs 2 (ohne die aufgehobene Z 3), in ihrer Reihenfolge. -/
 inductive Ziffer where
@@ -125,7 +137,20 @@ def Delikt.ziffer : Delikt → Ziffer
   | .technikOderLadung _ _ => .z12
   | .kindersicherung => .z13
 
-/-- Ist die Übertretung ein Vormerkdelikt nach § 30a Abs 2 FSG? Die Liste ist abschließend.
+/-- Erfüllt die Übertretung die Voraussetzungen einer Ziffer des § 30a Abs 2 (geltende Fassung)? -/
+def inDerListe : Delikt → Bool
+  | .schutzweg gefaehrdet => gefaehrdet
+  | .abstand gemessen ms => gemessen && decide (200 ≤ ms) && decide (ms < 400)
+  | .vorrang halt genoetigt => halt && genoetigt
+  | .rotlicht genoetigt => genoetigt
+  | .pannenstreifen mehrspurig behindert => mehrspurig && behindert
+  | .rettungsgasse mehrspurig behindert => mehrspurig || behindert
+  | .verbot7e imTunnel => imTunnel
+  | .technikOderLadung gefaehrdet erkennbar => gefaehrdet && erkennbar
+  | .alkohol148 | .alkohol204 | .gefahrgutTunnel | .eisenbahnkreuzung | .kindersicherung => true
+
+/-- Ist die am Tag `tat` begangene Übertretung ein Vormerkdelikt nach § 30a Abs 2 FSG? Die Liste ist
+    abschließend. Vor der gelesenen Fassung `none`.
 @key 10012723/p30a/abs2/satz1
 @key 10012723/p30a/abs2/z1
 @key 10012723/p30a/abs2/z2
@@ -140,27 +165,19 @@ def Delikt.ziffer : Delikt → Ziffer
 @key 10012723/p30a/abs2/z11
 @key 10012723/p30a/abs2/z12
 @key 10012723/p30a/abs2/z13 -/
-def istVormerkdelikt : Delikt → Bool
-  | .schutzweg gefaehrdet => gefaehrdet
-  | .abstand gemessen ms => gemessen && decide (200 ≤ ms) && decide (ms < 400)
-  | .vorrang halt genoetigt => halt && genoetigt
-  | .rotlicht genoetigt => genoetigt
-  | .pannenstreifen mehrspurig behindert => mehrspurig && behindert
-  | .rettungsgasse mehrspurig behindert => mehrspurig || behindert
-  | .verbot7e imTunnel => imTunnel
-  | .technikOderLadung gefaehrdet erkennbar => gefaehrdet && erkennbar
-  | .alkohol148 | .alkohol204 | .gefahrgutTunnel | .eisenbahnkreuzung | .kindersicherung => true
+def istVormerkdelikt (tat : Datum) (d : Delikt) : Option Bool :=
+  abStichtag fassung30aAb tat (inDerListe d)
 
 /-- 0,2 Sekunden zählen, 0,4 Sekunden nicht; ohne technisches Messgerät keine Vormerkung; in der
     Rettungsgasse genügt ein mehrspuriges Fahrzeug, ein einspuriges nur mit Behinderung. -/
 theorem fsg_abstand_grenzen :
-    istVormerkdelikt (.abstand true 199) = false ∧ istVormerkdelikt (.abstand true 200) = true ∧
-    istVormerkdelikt (.abstand true 399) = true ∧ istVormerkdelikt (.abstand true 400) = false ∧
-    istVormerkdelikt (.abstand false 300) = false ∧
-    istVormerkdelikt (.rettungsgasse true false) = true ∧
-    istVormerkdelikt (.rettungsgasse false false) = false ∧
-    istVormerkdelikt (.rettungsgasse false true) = true ∧
-    istVormerkdelikt (.pannenstreifen true false) = false := by decide
+    inDerListe (.abstand true 199) = false ∧ inDerListe (.abstand true 200) = true ∧
+    inDerListe (.abstand true 399) = true ∧ inDerListe (.abstand true 400) = false ∧
+    inDerListe (.abstand false 300) = false ∧
+    inDerListe (.rettungsgasse true false) = true ∧
+    inDerListe (.rettungsgasse false false) = false ∧
+    inDerListe (.rettungsgasse false true) = true ∧
+    inDerListe (.pannenstreifen true false) = false := by decide
 
 /-! ## Eintragung und Löschung (§ 30a Abs 1 und 5) -/
 
@@ -188,74 +205,97 @@ structure Eintragung where
 
 /-- Die Eintragung der Vormerkung: nur für ein Vormerkdelikt und erst nach rechtskräftiger Bestrafung; sie
     gilt ab dem Tag der Tat, auch wenn die Tat vor Gericht gehört (dann trägt die Behörde des
-    Hauptwohnsitzes ein).
+    Hauptwohnsitzes ein). `some none`: keine Eintragung, auch für Taten vor dem 1. Juli 2005 (§ 43 Abs 14
+    Satz 2). `none`: Taten vor der gelesenen Fassung des § 30a, die das Modell nicht beurteilt.
 @key 10012723/p30a/abs1/satz1
 @key 10012723/p30a/abs1/satz2
 @key 10012723/p30a/abs1/satz3
 @key 10012723/p30a/abs1/satz4 -/
 def eintragung (d : Delikt) (stand : Verfahrensstand) (vorGericht : Bool) (tattag : Datum) :
-    Option Eintragung :=
-  if istVormerkdelikt d && stand == .rechtskraeftigBestraft then
-    some ⟨tattag, if vorGericht then .hauptwohnsitzbehoerde else .verwaltungsstrafbehoerde⟩
-  else none
+    Option (Option Eintragung) :=
+  if !erfasst tattag || stand != .rechtskraeftigBestraft then some none
+  else (istVormerkdelikt tattag d).map fun vormerkbar =>
+    if vormerkbar then
+      some ⟨tattag, if vorGericht then .hauptwohnsitzbehoerde else .verwaltungsstrafbehoerde⟩
+    else none
 
-/-- Ohne Rechtskraft und bei Einstellung keine Eintragung; nach Bestrafung gilt sie ab dem Tattag. -/
+/-- Ohne Rechtskraft und bei Einstellung keine Eintragung; nach Bestrafung gilt sie ab dem Tattag. Für
+    Taten vor dem 1. Juli 2005 keine, zwischen diesem Tag und der gelesenen Fassung unbekannt. -/
 theorem fsg_vormerkung_erst_nach_rechtskraft :
-    eintragung .alkohol148 .anhaengig false ⟨2027, 3, 1⟩ = none ∧
-    eintragung .alkohol148 .eingestellt false ⟨2027, 3, 1⟩ = none ∧
+    eintragung .alkohol148 .anhaengig false ⟨2027, 3, 1⟩ = some none ∧
+    eintragung .alkohol148 .eingestellt false ⟨2027, 3, 1⟩ = some none ∧
     eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2027, 3, 1⟩
-      = some ⟨⟨2027, 3, 1⟩, .verwaltungsstrafbehoerde⟩ ∧
+      = some (some ⟨⟨2027, 3, 1⟩, .verwaltungsstrafbehoerde⟩) ∧
     eintragung .kindersicherung .rechtskraeftigBestraft true ⟨2027, 3, 1⟩
-      = some ⟨⟨2027, 3, 1⟩, .hauptwohnsitzbehoerde⟩ := by decide
+      = some (some ⟨⟨2027, 3, 1⟩, .hauptwohnsitzbehoerde⟩) ∧
+    eintragung (.schutzweg false) .rechtskraeftigBestraft false ⟨2027, 3, 1⟩ = some none ∧
+    eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2005, 6, 30⟩ = some none ∧
+    eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2005, 7, 1⟩ = none ∧
+    eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2026, 8, 31⟩ = none ∧
+    eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2026, 9, 1⟩
+      = some (some ⟨⟨2026, 9, 1⟩, .verwaltungsstrafbehoerde⟩) := by decide
 
 /-- § 30a Abs 5: Eine vorhandene Eintragung ist zu löschen, wenn sie zu Unrecht erfolgte, also wenn kein
     Vormerkdelikt vorliegt oder das Verfahren nicht zu einer Bestrafung geführt hat (VfGH B1744/06 für
-    die Einstellung).
+    die Einstellung). Ohne Bestrafung steht das fest; sonst vor der gelesenen Fassung `none`.
 @key 10012723/p30a/abs5 -/
-def loeschungNoetig (d : Delikt) (stand : Verfahrensstand) : Bool :=
-  !(istVormerkdelikt d && stand == .rechtskraeftigBestraft)
+def loeschungNoetig (d : Delikt) (stand : Verfahrensstand) (tattag : Datum) : Option Bool :=
+  if stand != .rechtskraeftigBestraft then some true
+  else (istVormerkdelikt tattag d).map (!·)
 
 /-- Nach Einstellung oder ohne Gefährdung am Schutzweg ist eine Eintragung zu löschen, nach Bestrafung
     für ein Vormerkdelikt nicht. -/
 theorem fsg_loeschung :
-    loeschungNoetig .alkohol148 .eingestellt = true ∧
-    loeschungNoetig (.schutzweg false) .rechtskraeftigBestraft = true ∧
-    loeschungNoetig .alkohol148 .rechtskraeftigBestraft = false := by decide
+    loeschungNoetig .alkohol148 .eingestellt ⟨2027, 1, 1⟩ = some true ∧
+    loeschungNoetig .alkohol148 .eingestellt ⟨2010, 1, 1⟩ = some true ∧
+    loeschungNoetig (.schutzweg false) .rechtskraeftigBestraft ⟨2027, 1, 1⟩ = some true ∧
+    loeschungNoetig .alkohol148 .rechtskraeftigBestraft ⟨2027, 1, 1⟩ = some false ∧
+    loeschungNoetig .alkohol148 .rechtskraeftigBestraft ⟨2010, 1, 1⟩ = none := by decide
 
 /-! ## Welche Vormerkungen noch zählen (§ 30a Abs 4 Sätze 3 und 4) -/
 
-/-- Zählt eine Vormerkung noch für eine spätere Entziehungsdauer? Nein, wenn sie schon einer Entziehung
-    nach § 7 Abs 3 Z 14 oder 15 oder einer Verlängerung nach § 25 Abs 3 zweiter Satz zugrunde lag (Satz 3),
-    und nein, wenn sie nach einer Entziehung eingetragen wurde, das Delikt aber davor begangen war
-    (Satz 4). `entzogenAm` ist der Tag dieser früheren Entziehung.
+/-- Eine frühere Entziehung der Lenkberechtigung. -/
+structure FruehereEntziehung where
+  /-- Der Tag der Entziehung. -/
+  am : Datum
+  /-- War sie wegen einer in § 7 Abs 3 genannten bestimmten Tatsache ausgesprochen? Nur dann gilt Satz 4. -/
+  wegenBestimmterTatsache : Bool
+  deriving DecidableEq, Repr
+
+/-- Ist eine Vormerkung für eine spätere Entziehungsdauer **nicht durch § 30a Abs 4 Sätze 3 und 4
+    ausgeschlossen**? Sie ist ausgeschlossen, wenn sie schon einer Entziehung nach § 7 Abs 3 Z 14 oder 15
+    oder einer Verlängerung nach § 25 Abs 3 zweiter Satz zugrunde lag (Satz 3), oder wenn sie nach einer
+    Entziehung wegen § 7 Abs 3 eingetragen wurde, das Delikt aber davor begangen war (Satz 4). `true`
+    heißt nicht, dass sie zählt: Der Zeitraum der Sätze 1 und 2 ist hier nicht geprüft.
 @key 10012723/p30a/abs4/satz3
 @key 10012723/p30a/abs4/satz4 -/
 def zaehltFuerEntziehungsdauer (tat eingetragen : Datum) (schonVerwertet : Bool)
-    (entzogenAm : Option Datum) : Bool :=
-  !schonVerwertet && !(match entzogenAm with
-    | some e => tat.lt e && e.lt eingetragen
+    (entzogen : Option FruehereEntziehung) : Bool :=
+  !schonVerwertet && !(match entzogen with
+    | some e => e.wegenBestimmterTatsache && tat.lt e.am && e.am.lt eingetragen
     | none => false)
 
-/-- Eine Vormerkung, die nach der Entziehung für eine Tat davor eingetragen wird, zählt für die Dauer
-    nicht mehr. -/
+/-- Eine Vormerkung, die nach der Entziehung für eine Tat davor eingetragen wird, ist ausgeschlossen, wenn
+    die Entziehung auf § 7 Abs 3 beruhte, bei einer anderen Entziehung (etwa gesundheitlich) nicht. -/
 theorem fsg_spaet_eingetragen :
-    zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 8, 1⟩ false (some ⟨2027, 5, 1⟩) = false ∧
-    zaehltFuerEntziehungsdauer ⟨2027, 6, 1⟩ ⟨2027, 8, 1⟩ false (some ⟨2027, 5, 1⟩) = true ∧
-    zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ false (some ⟨2027, 5, 1⟩) = true ∧
+    zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 8, 1⟩ false (some ⟨⟨2027, 5, 1⟩, true⟩) = false ∧
+    zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 8, 1⟩ false (some ⟨⟨2027, 5, 1⟩, false⟩) = true ∧
+    zaehltFuerEntziehungsdauer ⟨2027, 6, 1⟩ ⟨2027, 8, 1⟩ false (some ⟨⟨2027, 5, 1⟩, true⟩) = true ∧
+    zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ false (some ⟨⟨2027, 5, 1⟩, true⟩) = true ∧
     zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ true none = false := by decide
 
 /-- Jede Bedingung zählt für sich: Fehlt eine, ist es kein Vormerkdelikt. -/
 theorem fsg_jede_bedingung :
-    istVormerkdelikt (.vorrang true true) = true ∧ istVormerkdelikt (.vorrang true false) = false ∧
-    istVormerkdelikt (.vorrang false true) = false ∧
-    istVormerkdelikt (.technikOderLadung true true) = true ∧
-    istVormerkdelikt (.technikOderLadung true false) = false ∧
-    istVormerkdelikt (.technikOderLadung false true) = false ∧
-    istVormerkdelikt (.schutzweg true) = true ∧ istVormerkdelikt (.schutzweg false) = false ∧
-    istVormerkdelikt (.rotlicht true) = true ∧ istVormerkdelikt (.rotlicht false) = false ∧
-    istVormerkdelikt (.verbot7e true) = true ∧ istVormerkdelikt (.verbot7e false) = false ∧
-    istVormerkdelikt (.pannenstreifen true true) = true ∧
-    istVormerkdelikt (.pannenstreifen false true) = false ∧
+    inDerListe (.vorrang true true) = true ∧ inDerListe (.vorrang true false) = false ∧
+    inDerListe (.vorrang false true) = false ∧
+    inDerListe (.technikOderLadung true true) = true ∧
+    inDerListe (.technikOderLadung true false) = false ∧
+    inDerListe (.technikOderLadung false true) = false ∧
+    inDerListe (.schutzweg true) = true ∧ inDerListe (.schutzweg false) = false ∧
+    inDerListe (.rotlicht true) = true ∧ inDerListe (.rotlicht false) = false ∧
+    inDerListe (.verbot7e true) = true ∧ inDerListe (.verbot7e false) = false ∧
+    inDerListe (.pannenstreifen true true) = true ∧
+    inDerListe (.pannenstreifen false true) = false ∧
     zaehltFuerEntziehungsdauer ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ false none = true := by decide
 
 end AustrianLawLean.FSG.Vormerkdelikte30a

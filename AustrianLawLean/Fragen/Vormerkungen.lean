@@ -61,11 +61,15 @@ theorem frage_nachschulung_bei_z15 :
 
 /-- **Frage:** Sie haben in Österreich binnen zwei Jahren zum zweiten Mal ein Kind im Auto nicht vorschriftsgemäß gesichert und wurden
     beide Male rechtskräftig bestraft: Müssen Sie einen Kurs zur Kindersicherung machen?
-    **Antwort:** Ja, wenn die Behörde nicht aus anderen Gründen davon absieht (etwa weil eine Nachschulung oder begleitende Maßnahme
-    angeordnet wird). Beim zweiten zählenden Vormerkdelikt ordnet sie eine besondere Maßnahme an, und für die Kindersicherung ist
-    das ein Kurs. Er dauert vier Unterrichtseinheiten zu 50 Minuten an einem Halbtag. -/
+    **Antwort:** Ja, in der Regel: vier Unterrichtseinheiten zu 50 Minuten an einem Halbtag. Die Behörde verzichtet darauf, wenn sie eine
+    Nachschulung wegen der Probezeit oder eine begleitende Maßnahme anordnet. Wurde schon früher eine Maßnahme angeordnet oder davon
+    abgesehen, wird Ihnen stattdessen der Führerschein entzogen. -/
 theorem frage_kindersicherung_kurs :
     folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩, nachschulungAngeordnet := true }
+      = .abstandVonMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩], massnahmeBereits := true } { datum := ⟨2028, 1, 15⟩ }
+      = .bestimmteTatsacheZ15 ∧
     AustrianLawLean.FSG.BesondereMassnahmen13a.zuordnung .kindersicherung = .anordnen .kindersicherung ∧
     AustrianLawLean.FSG.BesondereMassnahmen13a.unterrichtseinheiten false .kindersicherung = some 4 := by
   decide
@@ -75,9 +79,9 @@ theorem frage_kindersicherung_kurs :
     **Antwort:** Nein. Vorgemerkt wird erst, wenn die Bestrafung rechtskräftig ist. Die Eintragung gilt dann aber ab dem Tag der Tat,
     und zwischen den Delikten wird nach den Tattagen gezählt. -/
 theorem frage_vormerkung_vor_rechtskraft :
-    AustrianLawLean.FSG.Vormerkdelikte30a.eintragung .alkohol148 .anhaengig false ⟨2027, 3, 1⟩ = none ∧
+    AustrianLawLean.FSG.Vormerkdelikte30a.eintragung .alkohol148 .anhaengig false ⟨2027, 3, 1⟩ = some none ∧
     AustrianLawLean.FSG.Vormerkdelikte30a.eintragung .alkohol148 .rechtskraeftigBestraft false ⟨2027, 3, 1⟩
-      = some ⟨⟨2027, 3, 1⟩, .verwaltungsstrafbehoerde⟩ := by
+      = some (some ⟨⟨2027, 3, 1⟩, .verwaltungsstrafbehoerde⟩) := by
   decide
 
 /-- **Frage:** Die Behörde in Österreich hat Ihnen wegen Vormerkdelikten eine Maßnahme vorgeschrieben, und Sie lassen die Frist
@@ -92,12 +96,12 @@ theorem frage_massnahme_versaeumt :
 
 /-- **Frage:** Sie haben in Österreich einen Anhänger mit nicht gesicherter Ladung gezogen und wurden dafür zum zweiten Mal binnen zwei
     Jahren vorgemerkt: Welchen Kurs müssen Sie machen?
-    **Antwort:** Offen. Vorgemerkt wird auch der gezogene Anhänger, und beim zweiten Delikt ist eine besondere Maßnahme vorgesehen.
-    Die Verordnung nennt bei der Ladung aber nur ein gelenktes Kraftfahrzeug und ordnet dem Anhänger keine Maßnahme zu. -/
+    **Antwort:** Offen. Das Gesetz verlangt beim zweiten Vormerkdelikt eine besondere Maßnahme. Die Verordnung nennt bei Ladung und
+    technischem Zustand aber nur das gelenkte Kraftfahrzeug. Welchen Kurs Sie machen, setzt die Behörde fest. -/
 theorem frage_anhaenger_massnahme :
-    AustrianLawLean.FSG.Vormerkdelikte30a.istVormerkdelikt (.technikOderLadung true true) = true ∧
+    AustrianLawLean.FSG.Vormerkdelikte30a.istVormerkdelikt ⟨2027, 1, 1⟩ (.technikOderLadung true true) = some true ∧
     folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩ } = .besondereMassnahme ∧
-    AustrianLawLean.FSG.BesondereMassnahmen13a.zuordnung (.technikOderLadung .anhaenger) = .nichtZugeordnet := by
+    AustrianLawLean.FSG.BesondereMassnahmen13a.zuordnung (.technikOderLadung .anhaenger) = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Vormerkungen

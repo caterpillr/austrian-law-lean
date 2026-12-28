@@ -48,7 +48,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10012723/p43/abs8: Inkrafttreten und Außerkrafttreten.
 * @nicht-modelliert 10012723/p43/abs9: Inkrafttreten und Außerkrafttreten.
 * @nicht-modelliert 10012723/p43/abs10: Inkrafttreten und Außerkrafttreten.
-* @nicht-modelliert 10012723/p43/abs11: Inkrafttreten und Außerkrafttreten.
+* @nicht-modelliert 10012723/p43/abs11: Inkrafttreten der §§ 35 Abs 1 und 36 Abs 1 (2002) und Übergangsregel,
+  nach der damals anhängige Verfahren nach der vorher geltenden Rechtslage weiterzuführen waren.
 * @nicht-modelliert 10012723/p43/abs12: Inkrafttreten und Außerkrafttreten.
 * @nicht-modelliert 10012723/p43/abs13: Inkrafttreten und Außerkrafttreten.
 * @nicht-modelliert 10012723/p43/abs15: Inkrafttreten und Außerkrafttreten.
@@ -101,19 +102,22 @@ theorem fsg_code120_stichtag :
     urspruenglicherUmfangBleibt ⟨2022, 2, 28⟩ = .ja ∧ urspruenglicherUmfangBleibt ⟨2022, 3, 1⟩ = .offen := by
   decide
 
-/-- Endet eine nach § 17a Abs 2 befristete Berechtigung der Klassen C oder D zum vorgesehenen Zeitpunkt?
-    Ja, wenn sie vor dem 1. September 2026 für weniger als fünf Jahre (hier: Monate) erteilt wurde; für die
+/-- Endet eine befristete Berechtigung der Klassen C oder D zum vorgesehenen Zeitpunkt? Ja, wenn sie
+    gemäß § 17a Abs 2 (`befristetNach17aAbs2`) vor dem 1. September 2026 für weniger als fünf Jahre (hier:
+    Monate) erteilt wurde; für die
     Verlängerung ist dann ein ärztliches Gutachten nach § 8 nötig. Sonst sagt der Absatz nichts (`offen`).
 @key 10012723/p41/abs16/satz1
 @key 10012723/p41/abs16/satz2 -/
-def befristungEndetWieVorgesehen (klasseCoderD : Bool) (erteilt : Datum) (befristungMonate : Nat) : Wertung :=
-  if klasseCoderD && erteilt.lt ⟨2026, 9, 1⟩ && decide (befristungMonate < 60) then .ja else .offen
+def befristungEndetWieVorgesehen (klasseCoderD befristetNach17aAbs2 : Bool) (erteilt : Datum)
+    (befristungMonate : Nat) : Wertung :=
+  if klasseCoderD && befristetNach17aAbs2 && erteilt.lt ⟨2026, 9, 1⟩ && decide (befristungMonate < 60) then .ja else .offen
 
 theorem fsg_kurz_befristet_stichtag :
-    befristungEndetWieVorgesehen true ⟨2026, 8, 31⟩ 24 = .ja ∧
-    befristungEndetWieVorgesehen true ⟨2026, 9, 1⟩ 24 = .offen ∧
-    befristungEndetWieVorgesehen true ⟨2026, 8, 31⟩ 60 = .offen ∧
-    befristungEndetWieVorgesehen true ⟨2026, 8, 31⟩ 59 = .ja ∧
-    befristungEndetWieVorgesehen false ⟨2026, 8, 31⟩ 24 = .offen := by decide
+    befristungEndetWieVorgesehen true true ⟨2026, 8, 31⟩ 24 = .ja ∧
+    befristungEndetWieVorgesehen true true ⟨2026, 9, 1⟩ 24 = .offen ∧
+    befristungEndetWieVorgesehen true true ⟨2026, 8, 31⟩ 60 = .offen ∧
+    befristungEndetWieVorgesehen true true ⟨2026, 8, 31⟩ 59 = .ja ∧
+    befristungEndetWieVorgesehen false true ⟨2026, 8, 31⟩ 24 = .offen ∧
+    befristungEndetWieVorgesehen true false ⟨2026, 8, 31⟩ 24 = .offen := by decide
 
 end AustrianLawLean.FSG.Uebergang41
