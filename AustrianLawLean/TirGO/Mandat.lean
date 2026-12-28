@@ -298,7 +298,8 @@ def einMonatVorher (d : Datum) : Datum :=
 
 /-- § 26 Abs 2: Ist die Erklärung „spätestens bis einen Monat vor dem beabsichtigten Beginn“ beim Gemeindeamt eingebracht? -/
 def erklaerungRechtzeitig (beginn eingebracht : Datum) : Wertung :=
-  (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (einMonatVorher beginn).toTag).rechtzeitig eingebracht.toTag
+  if eingebracht.jahr < 2000 ∨ beginn.jahr < 2001 then .offen
+  else (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (einMonatVorher beginn).toTag).rechtzeitig eingebracht.toTag
 
 /-- Ein Monat vor dem 1. März ist der 1. Februar, vor dem 31. März der 28. Februar (2027); der 3. Mai 2027 ist ein Montag, der 3. April 2027 ein
     Samstag (offen ab Freitag, 2. April). -/

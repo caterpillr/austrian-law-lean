@@ -56,6 +56,8 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
   wiederkehrenden Nutzung weniger als vierzig Jahre unbeanstandete Ausübung vor, ist sie nach diesem Satz nicht nachgewiesen.
 * **§ 70 Abs 2.** Die Rücksicht auf eigene Waldungen ist eine Abwägung: Übersteigt die Nutzung den Bedarf, ist sie unzulässig; bleibt sie auch
   nach Abzug des aus eigenen Waldungen Deckbaren im Rahmen, ist sie zulässig; dazwischen `offen` (ausgenommen die gegenteilige Übung).
+* **§ 70 Abs 1 und § 72 Abs 1, vierzig Jahre.** Gezählt bis zum vierzigsten Jahrestag; ob der Jahrestag selbst noch oder schon zählt, ist nicht
+  untersucht (**Lesart**: beim Nachweis genügt er, beim Beitrag liegt er noch in den letzten vierzig Jahren).
 * **§ 72 Abs 1.** ‚Ende Februar‘ ist der letzte Tag des Februar; fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
 
 ## Befunde
@@ -91,19 +93,22 @@ def beginn81 : Datum := ⟨2025, 7, 1⟩
 /-! ## § 70: Nutzungen des Gemeindegutes -/
 
 /-- § 70 Abs 1: Ist die Übung nachgewiesen? Durch geeignete Urkunden oder Bescheide, sonst durch unbeanstandete Nutzung: bei jährlich
-    wiederkehrender Nutzung während der letzten vierzig Jahre, sonst während eines der Art entsprechenden Zeitraums (Wertung). -/
-def uebungNachgewiesen (urkundeOderBescheid jaehrlich : Bool) (jahreUnbeanstandet : Nat) (angemessenerZeitraum : Wertung) : Wertung :=
+    wiederkehrender Nutzung während der letzten vierzig Jahre (`seit` ist der Beginn der ununterbrochen unbeanstandeten Ausübung), sonst während
+    eines der Art entsprechenden Zeitraums (Wertung). -/
+def uebungNachgewiesen (urkundeOderBescheid jaehrlich : Bool) (seit_ heute : Datum) (angemessenerZeitraum : Wertung) : Wertung :=
   if urkundeOderBescheid then .ja
-  else if jaehrlich then Wertung.ofBool (decide (40 ≤ jahreUnbeanstandet))
+  else if jaehrlich then Wertung.ofBool (Datum.le (seit_.plusJahre 40) heute)
   else angemessenerZeitraum
 
-/-- **Ohne Urkunde genügt bei jährlicher Nutzung erst das vierzigste unbeanstandete Jahr.** -/
-theorem uebung_vierzig (j : Nat) (w : Wertung) : uebungNachgewiesen false true j w = .ja ↔ 40 ≤ j := by
-  by_cases h : 40 ≤ j <;> simp [uebungNachgewiesen, Wertung.ofBool, h]
+/-- **Ohne Urkunde genügt bei jährlicher Nutzung erst der vierzigste Jahrestag des Beginns.** -/
+theorem uebung_vierzig (s h : Datum) (w : Wertung) : uebungNachgewiesen false true s h w = .ja ↔ Datum.le (s.plusJahre 40) h = true := by
+  cases hle : Datum.le (s.plusJahre 40) h <;> simp [uebungNachgewiesen, Wertung.ofBool, hle]
 
-example : uebungNachgewiesen false true 40 .nein = .ja := (uebung_vierzig 40 .nein).mpr (by omega)
-example : uebungNachgewiesen false true 39 .ja = .nein ∧ uebungNachgewiesen false true 40 .nein = .ja ∧
-    uebungNachgewiesen true true 0 .nein = .ja ∧ uebungNachgewiesen false false 3 .offen = .offen := by decide
+example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja :=
+  (uebung_vierzig ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein).mpr (by decide +kernel)
+example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧ uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja ∧
+    uebungNachgewiesen true true ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja ∧
+    uebungNachgewiesen false false ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by decide +kernel
 
 /-- § 70 Abs 1 letzter Satz: Besteht ein Anspruch auf gewerbliche Nutzung? Nur aus Privatrecht; dann entscheidet dieser Satz nicht
     selbst (`offen`), sonst nein. -/
@@ -141,12 +146,13 @@ example : weideBedarfGedeckt 9 8 = false ∧ weideBedarfGedeckt 0 0 = true := by
 
 /-- § 72 Abs 1 lit c: Darf der weitere Beitrag umgelegt werden? Nur wenn ein solcher in den letzten vierzig Jahren erhoben wurde.
     `none`: nie erhoben. -/
-def weitererBeitragUmlegbar (jahreSeitLetzterErhebung : Option Nat) : Bool :=
-  match jahreSeitLetzterErhebung with
-  | some j => decide (j ≤ 40)
+def weitererBeitragUmlegbar (letzteErhebung : Option Datum) (heute : Datum) : Bool :=
+  match letzteErhebung with
+  | some d => Datum.le heute (d.plusJahre 40)
   | none => false
 
-example : weitererBeitragUmlegbar (some 40) = true ∧ weitererBeitragUmlegbar (some 41) = false ∧ weitererBeitragUmlegbar none = false := by decide
+example : weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 1⟩ = true ∧ weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 2⟩ = false ∧
+    weitererBeitragUmlegbar none ⟨2027, 3, 1⟩ = false := by decide +kernel
 
 /-- § 72 Abs 1 Satz 2: Gesamtbetrag und Schlüssel für das Jahr `jahr` sind bis Ende Februar des Folgejahres festzusetzen. -/
 def festsetzungRechtzeitig (jahr : Nat) (festgesetzt : Datum) : Wertung :=
