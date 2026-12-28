@@ -71,7 +71,7 @@ open ASchG.ArbeitsstoffeErsetzen in
 theorem frage_bakterien_im_labor_melden : meldung (.biologisch .zwei) true true = .dreissigTageVorher ∧ meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
 
 open ASchG.ArbeitsstoffeErsetzen in
-/-- **Frage:** Unsere Firma soll in Österreich alte Asbestplatten entfernen. Müssen wir das vorher melden? **Antwort:** Ja, schriftlich beim Arbeitsinspektorat, vor jedem solchen Auftrag. Eine Ausnahme gibt es nur, wenn die Beschäftigten selten und wenig Staub ausgesetzt sind, der Grenzwert eingehalten wird der Asbest fest gebunden ist (etwa in Asbestzement) und die Platten unbeschädigt sind und bleiben (§ 22 Grenzwerteverordnung). -/
+/-- **Frage:** Unsere Firma soll in Österreich alte Asbestplatten entfernen. Müssen wir das vorher melden? **Antwort:** Ja, schriftlich beim Arbeitsinspektorat, vor jedem solchen Auftrag. Eine Ausnahme gibt es nur, wenn die Beschäftigten selten und wenig Staub ausgesetzt sind, der Grenzwert eingehalten wird, der Asbest fest gebunden ist (etwa in Asbestzement) und die Platten unbeschädigt sind und bleiben (§ 22 Grenzwerteverordnung). -/
 theorem frage_asbestplatten_melden : asbestMelden .nein .ja .ja = .ja ∧ asbestMelden .ja .ja .ja = .nein := by decide
 
 open ASchG.ArbeitsstoffeSchutz in

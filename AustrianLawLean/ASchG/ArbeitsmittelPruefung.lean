@@ -180,8 +180,8 @@ def benutzbar : Befund → Bool
 inductive Pruefung where
   /-- `kleinerKran`: Tragfähigkeit unter 50 kN und Lastmoment unter 100 kNm, sonst ohne Bedeutung. -/
   | abnahme (kleinerKran : Bool)
-  /-- `zuletztVonAussen`: In einem der drei vorigen Jahre hat eine Person nach § 7 Abs 3 oder 4 der Verordnung geprüft. -/
-  | jaehrlich (zuletztVonAussen : Bool)
+  /-- `vonAussenFaellig`: In den drei vorigen Jahren haben jedes Jahr nur Betriebsangehörige geprüft. Dann muss heuer eine Person nach § 7 Abs 3 oder 4 der Verordnung kommen (§ 8 Abs 4). Bei einem Gerät, das erst ein oder zwei Jahre im Betrieb ist, ist das noch nicht der Fall. -/
+  | jaehrlich (vonAussenFaellig : Bool)
   | nachVorfall
   /-- Nach dem Aufstellen an einem neuen Ort, ohne Arbeitskorb. -/
   | nachAufstellung
@@ -209,12 +209,12 @@ def darfPruefen (geeignetFachkundig : Bool) (g : Geraet) (art : Pruefung) (wer :
     if jaehrlichePruefung g = .nein then .offen
     else Wertung.ofBool (wer = .pruefstelle ∨ (wer = .hebeanlagenInspektion ∧ g ∉ [Geraet.kran, .mobilkran, .turmdrehkran, .fahrzeughebebuehne]))
   | .jaehrlich _, .pruefstelle | .jaehrlich _, .hebeanlagenInspektion => if jaehrlichePruefung g = .nein then .offen else .ja
-  | .jaehrlich zuletztVonAussen, wer =>
+  | .jaehrlich vonAussenFaellig, wer =>
     if jaehrlichePruefung g = .nein then .offen
     else match g with
       | .hubstapler _ true => .offen
-      | .hubstapler _ false => if wer = .fremdfirma ∨ zuletztVonAussen then .ja else .offen
-      | .kran | .mobilkran | .turmdrehkran | .fahrzeughebebuehne | .kraftbetriebenesTor => Wertung.ofBool (wer = .fremdfirma ∨ zuletztVonAussen)
+      | .hubstapler _ false => if wer = .fremdfirma ∨ !vonAussenFaellig then .ja else .offen
+      | .kran | .mobilkran | .turmdrehkran | .fahrzeughebebuehne | .kraftbetriebenesTor => Wertung.ofBool (wer = .fremdfirma ∨ !vonAussenFaellig)
       | _ => .ja
   | .nachAufstellung, _ => if pruefungNachAufstellung g .ja = .nein then .offen else .ja
 
@@ -291,17 +291,17 @@ theorem nach_vorfall_nicht_selbst_pruefen :
     [Geraet.ladebordwand, .kraftbetriebenesTor, .hubstapler false false, .anschlagmittel].map (fun g => darfPruefen true g .nachVorfall .hebeanlagenInspektion) = [.ja, .ja, .ja, .ja] ∧
     darfPruefen true .handwerkzeug .nachVorfall .pruefstelle = .offen := by decide
 
-/-- **Jährliche Prüfung im eigenen Betrieb:** Eigene Fachleute dürfen einen Kran oder ein elektrisches Tor prüfen, wenn mindestens jedes vierte Jahr eine Prüfstelle kommt. Bei Ladebordwand oder Hebekette gilt diese Einschränkung nicht. -/
+/-- **Jährliche Prüfung im eigenen Betrieb:** Eigene Fachleute dürfen einen Kran oder ein elektrisches Tor prüfen, aber höchstens drei Jahre hintereinander. Im vierten Jahr muss eine Prüfstelle kommen. Ein zwei Jahre alter Mobilkran, den bisher nur der Betrieb geprüft hat, darf also noch einmal intern geprüft werden. Bei Ladebordwand oder Hebekette gilt diese Einschränkung nicht. -/
 theorem jaehrlich_auch_eigene_fachleute :
-    [Geraet.kran, .mobilkran, .turmdrehkran, .fahrzeughebebuehne, .kraftbetriebenesTor].map (fun g => darfPruefen true g (.jaehrlich true) .betriebsangehoerig) = [.ja, .ja, .ja, .ja, .ja] ∧
-    [Geraet.kran, .mobilkran, .turmdrehkran, .fahrzeughebebuehne, .kraftbetriebenesTor].map (fun g => darfPruefen true g (.jaehrlich false) .betriebsangehoerig) = [.nein, .nein, .nein, .nein, .nein] ∧
-    darfPruefen true .kran (.jaehrlich false) .fremdfirma = .ja ∧ darfPruefen true .kran (.jaehrlich false) .pruefstelle = .ja ∧ darfPruefen true .kran (.jaehrlich false) .hebeanlagenInspektion = .ja ∧
-    darfPruefen true .ladebordwand (.jaehrlich false) .betriebsangehoerig = .ja ∧ darfPruefen true .handwerkzeug (.jaehrlich true) .betriebsangehoerig = .offen ∧ darfPruefen true .handwerkzeug (.jaehrlich true) .pruefstelle = .offen := by decide
+    [Geraet.kran, .mobilkran, .turmdrehkran, .fahrzeughebebuehne, .kraftbetriebenesTor].map (fun g => darfPruefen true g (.jaehrlich false) .betriebsangehoerig) = [.ja, .ja, .ja, .ja, .ja] ∧
+    [Geraet.kran, .mobilkran, .turmdrehkran, .fahrzeughebebuehne, .kraftbetriebenesTor].map (fun g => darfPruefen true g (.jaehrlich true) .betriebsangehoerig) = [.nein, .nein, .nein, .nein, .nein] ∧
+    darfPruefen true .kran (.jaehrlich true) .fremdfirma = .ja ∧ darfPruefen true .kran (.jaehrlich true) .pruefstelle = .ja ∧ darfPruefen true .kran (.jaehrlich true) .hebeanlagenInspektion = .ja ∧
+    darfPruefen true .ladebordwand (.jaehrlich true) .betriebsangehoerig = .ja ∧ darfPruefen true .handwerkzeug (.jaehrlich false) .betriebsangehoerig = .offen ∧ darfPruefen true .handwerkzeug (.jaehrlich false) .pruefstelle = .offen := by decide
 
-/-- **Stapler prüfen:** Eine Servicefirma darf den gewöhnlichen Stapler prüfen. Offen ist, ob eigene Leute das jahrelang allein dürfen und wer den Stapler mit mithebendem Fahrerplatz prüfen darf. -/
+/-- **Stapler prüfen:** Eine Servicefirma darf den gewöhnlichen Stapler prüfen. Drei Jahre hintereinander dürfen das auch eigene Fachleute. Offen ist, ob sie es länger allein dürfen und wer den Stapler mit mithebendem Fahrerplatz prüfen darf. -/
 theorem wer_den_stapler_prueft :
-    darfPruefen true (.hubstapler false false) (.jaehrlich false) .fremdfirma = .ja ∧ darfPruefen true (.hubstapler false false) (.jaehrlich true) .betriebsangehoerig = .ja ∧ darfPruefen true (.hubstapler false false) (.jaehrlich false) .betriebsangehoerig = .offen ∧
-    darfPruefen true (.hubstapler false true) (.jaehrlich true) .fremdfirma = .offen ∧ darfPruefen true (.hubstapler false true) (.jaehrlich false) .pruefstelle = .ja := by decide
+    darfPruefen true (.hubstapler false false) (.jaehrlich true) .fremdfirma = .ja ∧ darfPruefen true (.hubstapler false false) (.jaehrlich false) .betriebsangehoerig = .ja ∧ darfPruefen true (.hubstapler false false) (.jaehrlich true) .betriebsangehoerig = .offen ∧
+    darfPruefen true (.hubstapler false true) (.jaehrlich false) .fremdfirma = .offen ∧ darfPruefen true (.hubstapler false true) (.jaehrlich true) .pruefstelle = .ja := by decide
 
 /-- **Nach dem Aufstellen:** Hier genügt ein eigener fachkundiger Beschäftigter. -/
 theorem nach_aufstellung_eigene_fachleute :
