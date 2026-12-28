@@ -280,14 +280,14 @@ theorem vereinspacht_gdw (a b c d : Bool) :
     vereinspachtPruefung a b c d ≠ ja := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-/-- § 17 Abs 5: Mitpächter: jede Person muss die Voraussetzungen erfüllen. -/
-def mitpachtZulaessig (p : List Paechter) (tag : Datum) : Option Bool :=
+/-- § 17 Abs 5: Mitpächter: Erfüllt jede Person die Voraussetzungen? Der Pachtvertrag selbst (§§ 15 und 16) ist hier nicht geprüft. -/
+def mitpaechterGeeignet (p : List Paechter) (tag : Datum) : Option Bool :=
   abGeltung tag (!p.isEmpty && p.all (fun x => geeignet x tag == some true))
 
 theorem mitpacht_einer_reicht_nicht :
-    mitpachtZulaessig [musterPaechter, musterPaechter] ⟨2026, 3, 2⟩ = some true ∧
-    mitpachtZulaessig [] ⟨2026, 3, 2⟩ = some false ∧
-    mitpachtZulaessig [musterPaechter, { musterPaechter with karten := [(⟨2025, 3, 2⟩, ⟨2099, 12, 31⟩)] }] ⟨2026, 3, 2⟩ = some false := by
+    mitpaechterGeeignet [musterPaechter, musterPaechter] ⟨2026, 3, 2⟩ = some true ∧
+    mitpaechterGeeignet [] ⟨2026, 3, 2⟩ = some false ∧
+    mitpaechterGeeignet [musterPaechter, { musterPaechter with karten := [(⟨2025, 3, 2⟩, ⟨2099, 12, 31⟩)] }] ⟨2026, 3, 2⟩ = some false := by
   decide +kernel
 
 /-! ## Unterverpachtung und Auflösung (§§ 18, 19) -/

@@ -30,7 +30,7 @@ und das Prüfblatt. Zuerst eigene Antworten aus K-FG und Sbg FischereiG 2002, da
    „unbeachtet“, die Funktion liest ihn (`0 < personen`). Vorschlag: Satz für alle `p q > 0`, Doc berichtigen.
 9. **Geltungsbeginn:** `KtnFischG.Bewirtschaftung` und `SbgFischG.Pacht` sagen, jede Funktion mit Datum gebe davor `none`; `grundeigentuemerDuerfenFangen` und
    `unterpachtDauerPasst` tun es nicht. Vorschlag: `abGeltung` oder Kopf (und Prüfblatt) einschränken.
-10. **Klein:** `mitpachtZulaessig [] = true` (unmögliche Eingabe). `bewilligungMoeglich`: Doc sagt „auszuschließen“, § 11 Abs 2 sagt „zu erwarten“, die Ziele des § 1 fehlen.
+10. **Klein:** `mitpaechterGeeignet [] = true` (unmögliche Eingabe). `bewilligungMoeglich`: Doc sagt „auszuschließen“, § 11 Abs 2 sagt „zu erwarten“, die Ziele des § 1 fehlen.
     `uebertretung46` setzt „erhebliche“ Änderung durch technische Maßnahmen voraus, ohne das als Annahme zu nennen.
 11. **Prüfblatt, Einordnung:** Viele Zeilen „ohne Wirkung“ tragen dieselbe Begründung ohne Prüfung. K-FG §§ 25, 28 bis 32 haben gerechnete Regeln (modelliert in
     `KtnFischG.Eignung`), Sbg § 19 in `SbgFischG.Eignung`: richtig wäre „kein Ergebnis hier“.
