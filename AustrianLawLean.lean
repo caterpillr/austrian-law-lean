@@ -1855,6 +1855,8 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.FamZeitbG.Personenkreis
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
+import AustrianLawLean.FeZG.Zuschuss
+import AustrianLawLean.FeZGV.Hoehe
 import AustrianLawLean.FHG.Abschluss
 import AustrianLawLean.FHG.Akkreditierung
 import AustrianLawLean.FHG.Anerkennung
@@ -2174,6 +2176,7 @@ import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrFunktionen
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
+import AustrianLawLean.Fragen.FeZG
 import AustrianLawLean.Fragen.FHGOrganisation
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
