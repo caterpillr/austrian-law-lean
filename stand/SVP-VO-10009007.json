@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10009007",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "SVP-VO",
+      "gesetzesnummer": "10009007",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12111405",
+      "hash": "sha256:f5f31d4c026e41e589235fbdf6a4a38d824d3eaaea3edd585ae5fa40493eaf2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Mitsprache.lean"
+      ]
+    },
+    {
+      "kurz": "SVP-VO",
+      "gesetzesnummer": "10009007",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12111408",
+      "hash": "sha256:bdc750d68c6fd3eef4c12b47588a8503f9f56eafc7c06ec88a44d67fa1dbc98e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Mitsprache.lean"
+      ]
+    },
+    {
+      "kurz": "SVP-VO",
+      "gesetzesnummer": "10009007",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12111409",
+      "hash": "sha256:92867602a39271f31f23e70510d6d36e69a55057b3495981cc07e265b968eb12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Mitsprache.lean"
+      ]
+    }
+  ]
+}
