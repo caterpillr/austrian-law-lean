@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Landes-Vertragsbedienstetengesetz 2000, Gesetzesnummer 20000034, § 35 (`LSB40027289`, ab
-8. 7. 2023), § 35a (`LSB40027959`, ab 1. 3. 2023), § 35b (`LSB40027290`, ab 8. 7. 2023), § 36 (`LSB40020904`, ab 2. 2. 2018),
+8. 7. 2023), § 35a (`LSB40027959`, Abs 1 nach LGBl. Nr. 15/2024), § 35b (`LSB40027290`, ab 8. 7. 2023), § 36 (`LSB40020904`, ab 2. 2. 2018),
 § 37 (`LSB40009414`, ab 1. 6. 2008), § 38 (`LSB40020227`, ab 1. 11. 2017), Abruf vom 24. Dezember 2026. Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -32,6 +32,9 @@ Zitate:
 Die Funktionen mit `stichtag` geben vor dem Inkrafttreten der gelesenen Fassung und nach dem 30. 6. 2027 (§ 87 L-VBG, Außerkrafttreten)
 `none`.
 
+§ 35a Abs 1 in der Fassung LGBl. Nr. 15/2024 gilt nach § 87 Abs 28 Z 1 ab dem Monatsersten nach der Kundmachung; die Metadaten
+des RIS nennen für das Dokument den 1. 3. 2023. Das Modell antwortet erst ab dem 1. 3. 2024.
+
 ## Lesarten
 
 * **‚Bis zum achten Lebensjahr‘** (§ 35 Abs 4 Z 1): Ob die Ausnahme von der Zehnjahresgrenze mit dem siebenten oder dem achten
@@ -44,13 +47,19 @@ Die Funktionen mit `stichtag` geben vor dem Inkrafttreten der gelesenen Fassung 
   offen, ob schon der vorangehende Werktag der letzte ist.
   Die Bekanntgabefristen sind Ordnungsvorschriften ohne genannte Rechtsfolge; der Anspruch hängt im Modell nicht an ihnen.
 
+## Befunde
+
+* Die Zehnjahresgrenze des Karenzurlaubs endet mit dem Monatsletzten (`karenz_zehn_jahre`); die Zeiten nach § 36 Abs 4 Z 2 zählen
+  zusammen höchstens drei Jahre (`anrechnung_hoechstens_drei_jahre`).
+
 ## Nicht modelliert
 
+* Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 35 Abs 1 (Gewährungsermessen ‚kann‘) außer als Voraussetzung `zwingendeGruende`, Abs 2 (Organ einer zwischenstaatlichen
   Einrichtung: als kraft Gesetzes eintretender Urlaub zu übergeben), § 36 Abs 5 nur als Eingabe `angesucht`.
 * § 37 Abs 2 gilt nur für Karenz nach dem MSchG oder VKG; das MSchG und das VKG selbst (§ 72 L-VBG) sind nicht modelliert.
 * § 38 Abs 1 Satz über den vorübergehenden Aufenthalt außerhalb des Haushalts (Teil der Eingabe `imHaushalt`), Abs 2 letzter Satz
-  nur als `antragRechtzeitig`.
+  nur als `zweiMonateRechtzeitig`.
 -/
 
 -- Modultabelle: §§ 35, 35a, 35b, 36, 37, 38 L-VBG 2000 (Karenzurlaub und Anrechnung) | `karenz_zehn_jahre`, `anrechnung_hoechstens_drei_jahre`, `pflegekarenz_grenzen`
@@ -91,10 +100,10 @@ def zehnJahreAusgenommen (rechtsanspruch kraftGesetz kindbetreuung : Bool) (kind
 
 /-- § 35 Abs 3: letzter Tag, bis zu dem ein am `beginn` angetretener Karenzurlaub höchstens dauert, wenn `fruehereMonate` schon
 angerechnet sind: der letzte Tag des Kalendermonats, in dem zusammen zehn Jahre erreicht werden. `none`, wenn die Grenze schon
-erreicht ist oder `tag` außerhalb der Fassung liegt. Ausgenommene Urlaube (Abs 4) sind nicht zu übergeben. -/
-def spaetestesEnde (beginn : Datum) (fruehereMonate : Nat) : Option Datum :=
+erreicht ist, ein angebrochener früherer Monat vorliegt (`fruehereResttage`) oder der `beginn` außerhalb der Fassung liegt. Ausgenommene Urlaube (Abs 4) sind nicht zu übergeben. -/
+def spaetestesEnde (beginn : Datum) (fruehereMonate fruehereResttage : Nat) : Option Datum :=
   if !inFassung ⟨2023, 7, 8⟩ beginn then none
-  else if 120 ≤ fruehereMonate then none
+  else if 120 ≤ fruehereMonate || fruehereResttage ≠ 0 then none
   else
     let t := Datum.vortag (Datum.plusMonate beginn (120 - fruehereMonate))
     some ⟨t.jahr, t.monat, Datum.tageImMonat t.jahr t.monat⟩
@@ -105,8 +114,6 @@ structure Bildungskarenz where
   /-- § 35a Abs 1: Stehen zwingende dienstliche Gründe entgegen? -/
   zwingendeGruende : Wertung
   dauerMonate : Nat
-  /-- § 35a Abs 2: fällt in ein Beschäftigungsverbot, eine Karenz oder einen Präsenz-, Ausbildungs- oder Zivildienst. -/
-  inUnwirksamkeitszeit : Bool
   letzteRueckkehr : Option Datum
   beginn : Datum
 
@@ -119,14 +126,17 @@ def abstandEingehalten (rueckkehr : Option Datum) (beginn : Datum) : Wertung :=
     if Datum.lt beginn (Datum.plusJahre r 3) then .nein
     else if beginn = Datum.plusJahre r 3 then .offen else .ja
 
-/-- § 35a Abs 1 und 2: Darf eine Bildungskarenz vereinbart werden? Ein Anspruch folgt nicht. `none` außerhalb der Fassung. -/
+/-- § 35a Abs 1: Darf eine Bildungskarenz vereinbart werden? Ein Anspruch folgt nicht. `none` außerhalb der Fassung. -/
 def bildungskarenzVereinbar (b : Bildungskarenz) : Option Wertung :=
-  if !inFassung ⟨2023, 3, 1⟩ b.beginn then none
+  if !inFassung ⟨2024, 3, 1⟩ b.beginn then none
   else some <|
-    if !(decide (36 ≤ b.dienstMonate) && decide (2 ≤ b.dauerMonate) && decide (b.dauerMonate ≤ 12) &&
-        !b.inUnwirksamkeitszeit) || b.zwingendeGruende = .ja || abstandEingehalten b.letzteRueckkehr b.beginn = .nein then .nein
+    if !(decide (36 ≤ b.dienstMonate) && decide (2 ≤ b.dauerMonate) && decide (b.dauerMonate ≤ 12)) || b.zwingendeGruende = .ja || abstandEingehalten b.letzteRueckkehr b.beginn = .nein then .nein
     else if b.zwingendeGruende = .offen || abstandEingehalten b.letzteRueckkehr b.beginn = .offen then .offen
     else .ja
+
+/-- § 35a Abs 2: Die Vereinbarung ist nur für die Dauer eines in die Bildungskarenz fallenden Beschäftigungsverbots, einer Karenz
+oder eines Präsenz-, Ausbildungs- oder Zivildienstes unwirksam. `inSolcherZeit`: liegt der betrachtete Tag darin? -/
+def bildungskarenzWirksamAnDiesemTag (inSolcherZeit : Bool) : Bool := !inSolcherZeit
 
 /-- § 35b Abs 1: Hat der Vater (oder die betreffende Person) Anspruch auf den Frühkarenzurlaub vom `beginn` bis zum
 `letzterTag`? `endeVerbot`: letzter Tag des Beschäftigungsverbots der Mutter nach § 5 Abs 1 und 2 MSchG (oder der sinngemäß
@@ -145,7 +155,8 @@ def zweiMonateRechtzeitig (termin eingang : Datum) : Wertung :=
   (Fristfunktion.rueckwaerts.ende argKalender (monateZurueck termin 2).toTag).rechtzeitig eingang.toTag
 
 /-- § 36: welche Monate eines Karenzurlaubs für ein zeitabhängiges Recht zählen. `vorrueckung`: die Vorrückung in höhere
-Entlohnungsstufen (§ 53). `angesucht` nach Abs 5, `bisherAngerechnet` die nach Abs 6 anzurechnenden Monate aus Abs 4 Z 2. -/
+Entlohnungsstufen (§ 53). `angesucht` nach Abs 5, `bisherAngerechnet` die nach Abs 6 auf die drei
+Jahre anzurechnenden früheren Monate (alle berücksichtigten außer kraft Gesetzes eingetretenen und solchen mit Rechtsanspruch). -/
 def angerechneteMonate (art : Art) (vorrueckung angesucht : Bool) (monate bisherAngerechnet : Nat) : Nat :=
   match art with
   | .mschgVkg | .kraftGesetz => monate
@@ -195,18 +206,25 @@ def anspruchKind (stichtag : Datum) (angesucht imHaushalt erhoehteFamilienbeihil
   else some (angesucht && imHaushalt && erhoehteFamilienbeihilfe && decide (alter < 40) &&
     ganzBeansprucht p staendigePflege schulbefreit dauerndBettlaegerig)
 
-/-- § 38 Abs 1 Z 2 und 3: Pflege einer nahen Person (§ 41b Abs 1) mit Pflegegeld. `ganzeArbeitskraft`: gänzliche Beanspruchung in
-häuslicher Umgebung. `demenzOderMinderjaehrig` öffnet die niedrigere Stufe 1. `none` außerhalb der Fassung. -/
-def anspruchAngehoerige (stichtag : Datum) (angesucht angehoeriger ganzeArbeitskraft demenzOderMinderjaehrig : Bool)
-    (pflegegeldStufe : Nat) : Option Bool :=
-  if !inFassung ⟨2017, 11, 1⟩ stichtag then none
-  else some (angesucht && angehoeriger && ganzeArbeitskraft &&
-    (decide (3 ≤ pflegegeldStufe) || (demenzOderMinderjaehrig && decide (1 ≤ pflegegeldStufe))))
-
 /-- § 38 Abs 2 Sätze 1 und 2: Dauer und Häufigkeit des Karenzurlaubs nach Abs 1 Z 3. `bisherige` zählt die schon gewährten für
 diese Person, `stufeGestiegen` ist eine Erhöhung des Pflegebedarfs um mindestens eine Stufe. -/
 def pflegeDauerZulaessig (monate bisherige : Nat) (stufeGestiegen : Bool) : Bool :=
   decide (1 ≤ monate) && decide (monate ≤ 3) && (decide (bisherige = 0) || (decide (bisherige = 1) && stufeGestiegen))
+
+/-- § 38 Abs 1 Z 2 und 3, Abs 2: Pflege einer nahen Person (§ 41b Abs 1) mit Pflegegeld. `ganzeArbeitskraft`: gänzliche
+Beanspruchung in häuslicher Umgebung. Z 2 (Stufe 3 aufwärts) verlangt sie; Z 3 (Demenz oder Minderjährige ab Stufe 1) verweist auf
+‚gemäß Z 2‘, ob auch sie nötig ist, bleibt ohne sie offen. Für Z 3 gelten Dauer und Häufigkeit des Abs 2 (`monate`, `bisherige`,
+`stufeGestiegen`). `none` außerhalb der Fassung. -/
+def anspruchAngehoerige (stichtag : Datum) (angesucht angehoeriger ganzeArbeitskraft demenzOderMinderjaehrig : Bool)
+    (pflegegeldStufe monate bisherige : Nat) (stufeGestiegen : Bool) : Option Wertung :=
+  if !inFassung ⟨2017, 11, 1⟩ stichtag then none
+  else some <|
+    if !(angesucht && angehoeriger) then .nein
+    else if ganzeArbeitskraft && decide (3 ≤ pflegegeldStufe) then .ja
+    else if demenzOderMinderjaehrig && decide (1 ≤ pflegegeldStufe) &&
+        pflegeDauerZulaessig monate bisherige stufeGestiegen then
+      (if ganzeArbeitskraft then .ja else .offen)
+    else .nein
 
 /-- § 38 Abs 4: Meldung des Wegfalls binnen zwei Wochen. -/
 def meldungRechtzeitig (wegfall meldung : Datum) : Wertung :=
@@ -223,9 +241,9 @@ def vorzeitigeBeendigungMoeglich (beantragt grundWeggefallen haerte : Bool) (die
 /-- § 35 Abs 3 und 4: Ein am 15. 2. 2026 angetretener Urlaub mit 108 früheren Monaten endet spätestens am 28. 2. 2027; mit 119
 Monaten am 31. 3. 2026; mit 120 gibt es keinen. Bis sechs Jahre ausgenommen, bei sieben offen, ab acht nicht. -/
 theorem karenz_zehn_jahre :
-    spaetestesEnde ⟨2026, 2, 15⟩ 108 = some ⟨2027, 2, 28⟩ ∧ spaetestesEnde ⟨2026, 2, 15⟩ 119 = some ⟨2026, 3, 31⟩ ∧
-    spaetestesEnde ⟨2026, 3, 1⟩ 119 = some ⟨2026, 3, 31⟩ ∧ spaetestesEnde ⟨2026, 2, 15⟩ 120 = none ∧
-    spaetestesEnde ⟨2023, 7, 7⟩ 0 = none ∧
+    spaetestesEnde ⟨2026, 2, 15⟩ 108 0 = some ⟨2027, 2, 28⟩ ∧ spaetestesEnde ⟨2026, 2, 15⟩ 119 0 = some ⟨2026, 3, 31⟩ ∧
+    spaetestesEnde ⟨2026, 3, 1⟩ 119 0 = some ⟨2026, 3, 31⟩ ∧ spaetestesEnde ⟨2026, 2, 15⟩ 120 0 = none ∧
+    spaetestesEnde ⟨2023, 7, 7⟩ 0 0 = none ∧ spaetestesEnde ⟨2026, 2, 15⟩ 108 20 = none ∧
     zehnJahreAusgenommen false false true 6 = .ja ∧ zehnJahreAusgenommen false false true 7 = .offen ∧
     zehnJahreAusgenommen false false true 8 = .nein ∧ zehnJahreAusgenommen false false false 3 = .nein ∧
     zehnJahreAusgenommen true false false 12 = .ja ∧ zehnJahreAusgenommen false true false 12 = .ja := by
@@ -234,7 +252,7 @@ theorem karenz_zehn_jahre :
 /-- § 35a: zwei Monate und ein Jahr sind die Grenzen; drei Jahre Dienst; am dritten Jahrestag der Rückkehr offen; ein fester
 Mangel geht vor. -/
 theorem bildungskarenz_grenzen :
-    let b : Bildungskarenz := ⟨36, .nein, 2, false, none, ⟨2026, 3, 1⟩⟩
+    let b : Bildungskarenz := ⟨36, .nein, 2, none, ⟨2026, 3, 1⟩⟩
     bildungskarenzVereinbar b = some .ja ∧ bildungskarenzVereinbar { b with dauerMonate := 12 } = some .ja ∧
     bildungskarenzVereinbar { b with dauerMonate := 13 } = some .nein ∧
     bildungskarenzVereinbar { b with dauerMonate := 1 } = some .nein ∧
@@ -244,7 +262,8 @@ theorem bildungskarenz_grenzen :
     bildungskarenzVereinbar { b with letzteRueckkehr := some ⟨2023, 2, 28⟩ } = some .ja ∧
     bildungskarenzVereinbar { b with zwingendeGruende := .offen } = some .offen ∧
     bildungskarenzVereinbar { b with zwingendeGruende := .offen, dienstMonate := 1 } = some .nein ∧
-    bildungskarenzVereinbar { b with inUnwirksamkeitszeit := true } = some .nein ∧
+    bildungskarenzWirksamAnDiesemTag true = false ∧ bildungskarenzWirksamAnDiesemTag false = true ∧
+    bildungskarenzVereinbar { b with beginn := ⟨2024, 2, 29⟩ } = none ∧
     bildungskarenzVereinbar { b with beginn := ⟨2027, 7, 1⟩ } = none := by
   decide +kernel
 
@@ -309,10 +328,12 @@ theorem pflegekarenz_grenzen :
     anspruchKind ⟨2026, 3, 1⟩ true true true 3 .vorSchulpflicht false true true = some false ∧
     anspruchKind ⟨2026, 3, 1⟩ true true false 3 .vorSchulpflicht true false false = some false ∧
     anspruchKind ⟨2026, 3, 1⟩ true true true 25 .nachSchulpflicht false false true = some true ∧
-    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 3 = some true ∧
-    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 2 = some false ∧
-    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true true 1 = some true ∧
-    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true true 0 = some false ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 3 12 0 false = some .ja ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 2 2 0 false = some .nein ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true true 1 2 0 false = some .ja ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true false true 1 2 0 false = some .offen ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true true 1 4 0 false = some .nein ∧
+    anspruchAngehoerige ⟨2026, 3, 1⟩ true true true true 0 2 0 false = some .nein ∧
     pflegeDauerZulaessig 3 0 false = true ∧ pflegeDauerZulaessig 4 0 false = false ∧
     pflegeDauerZulaessig 1 1 false = false ∧ pflegeDauerZulaessig 1 1 true = true ∧
     pflegeDauerZulaessig 1 2 true = false ∧ pflegeDauerZulaessig 0 0 false = false := by

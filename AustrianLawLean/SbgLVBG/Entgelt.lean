@@ -40,9 +40,20 @@ geben die Funktionen mit `tag` `none`. Neue Dienstverhältnisse ab 2016 fallen u
 * **Letzter Tag der zwei Jahre**: Ob die Frist mit dem Vortag des Jahrestags oder mit dem Jahrestag endet, sagt der Text nicht. Wo
   beide Zählweisen verschiedene Termine ergeben, gibt `vorrueckungstermin` `none`.
 
+* **Haftkürzung** (§ 50 Abs 7): Ob der Freibetrag nur eine Untergrenze des gekürzten Bezugs ist oder ob nur der Teil darüber
+  gekürzt wird, sagt der Text nicht eindeutig; `haftbezug` gibt dann `none`.
+
+## Befunde
+
+* § 53 Abs 3 Satz 2 spricht vom ‚Vorrückungsstichtag‘, wo nach dem Zusammenhang der Vorrückungstermin passt (Lesart,
+  `nachfrist_wirkt`).
+* In beiden Lesarten der Haftkürzung bleibt der unpfändbare Freibetrag (`haft_nie_unter_freibetrag`).
+
 ## Nicht modelliert
 
-* § 50 Abs 2 und 6, § 53 Abs 4 und 5 (Beförderung nach Richtlinien), § 54 (Stichtage), § 55 Satz 2 (Verweis auf § 92 Abs 3a L-BG).
+* Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
+* § 50 Abs 2, 5 und 6, Abs 8 Sätze 2 bis 5 (Nebengebühren, Neuberechnung) und Abs 9; § 53 in der nach § 83 Abs 5 weiter
+  anzuwendenden Fassung vom 31. 12. 2003 (Eingaben `alteFassungWeiter`, `nichtZaehlendeZeiten`: dann kein Ergebnis); § 53 Abs 4 und 5 (Beförderung nach Richtlinien), § 54 (Stichtage), § 55 Satz 2 (Verweis auf § 92 Abs 3a L-BG).
 * Die Beträge der Entlohnungsschemata (§§ 45, 47, 47a: Verordnungen nach § 63), die Kinderzulage (§ 49) und die Auszahlung (§ 51).
 -/
 
@@ -66,14 +77,28 @@ def teilmonat (monatsCent jahr monat von bis_ : Nat) : Option Rat :=
   else some ((monatsCent : Rat) * ((bis_ - von + 1 : Nat) : Rat) / (tage : Rat))
 
 /-- § 50 Abs 3 Sätze 2 und 3: Anspruch für den `n`-ten Monat (ab 1) nach dem verschuldeten Austritt, in Cent. `erspart` ist die
-Summe aus Ersparnis, anderweitigem Erwerb und absichtlich Versäumtem in diesem Monat. -/
-def austrittsanspruch (n monatsCent erspartCent : Nat) : Nat :=
-  if n ≤ 3 then monatsCent else monatsCent - erspartCent
+Summe aus Ersparnis, anderweitigem Erwerb und absichtlich Versäumtem in diesem Monat. `bisEnde`: Monate bis zur Beendigung durch
+Zeitablauf oder ordnungsmäßige Kündigung des Dienstgebers; danach gebührt nichts. -/
+def austrittsanspruch (n bisEnde monatsCent erspartCent : Nat) : Nat :=
+  if n = 0 || bisEnde < n then 0
+  else if n ≤ 3 then monatsCent else monatsCent - erspartCent
 
-/-- § 50 Abs 7: Bezug während einer unbedingten Freiheitsstrafe. `bezugCent` ohne Kinderzulage, `freibetragCent` der unpfändbare
-Freibetrag nach §§ 291a ff EO (Eingabe). -/
-def haftbezug (bezugCent freibetragCent kinderzulageCent : Nat) : Rat :=
+/-- § 50 Abs 7, Lesart A: zwei Drittel, mindestens aber der unpfändbare Freibetrag (soweit der Bezug ihn erreicht). -/
+def haftbezugMindestens (bezugCent freibetragCent kinderzulageCent : Nat) : Rat :=
   max (2 * (bezugCent : Rat) / 3) (min (freibetragCent : Rat) (bezugCent : Rat)) + (kinderzulageCent : Rat)
+
+/-- § 50 Abs 7, Lesart B: gekürzt wird nur der Teil über dem unpfändbaren Freibetrag. -/
+def haftbezugUeberFreibetrag (bezugCent freibetragCent kinderzulageCent : Nat) : Rat :=
+  min (freibetragCent : Rat) (bezugCent : Rat) +
+    2 * ((bezugCent : Rat) - min (freibetragCent : Rat) (bezugCent : Rat)) / 3 + (kinderzulageCent : Rat)
+
+/-- § 50 Abs 7: Bezug während einer unbedingten Freiheitsstrafe; `bezugCent` ohne Kinderzulage, `freibetragCent` nach §§ 291a ff EO
+(Eingabe). Wo die beiden Lesarten auseinandergehen, `none`. -/
+def haftbezug (bezugCent freibetragCent kinderzulageCent : Nat) : Option Rat :=
+  if haftbezugMindestens bezugCent freibetragCent kinderzulageCent =
+      haftbezugUeberFreibetrag bezugCent freibetragCent kinderzulageCent then
+    some (haftbezugMindestens bezugCent freibetragCent kinderzulageCent)
+  else none
 
 /-- § 50 Abs 8 Satz 1: Monatsentgelt in der Rahmenzeit von `jahre` Kalenderjahren mit `freiMonate` Freistellung. -/
 def rahmenzeitEntgelt (monatsCent jahre freiMonate : Nat) : Option Rat :=
@@ -97,12 +122,15 @@ def ohneSatzZwei (ende : Datum) : Datum :=
   else if Datum.le ende ⟨ende.jahr, 7, 1⟩ then ⟨ende.jahr, 7, 1⟩
   else ⟨ende.jahr + 1, 1, 1⟩
 
-/-- § 53 Abs 1 und 3: Termin der `n`-ten Vorrückung nach dem Vorrückungsstichtag. Teilzeit zählt voll (Abs 2). `none`, wenn die
-Zählweise des letzten Tages den Termin ändert, bei `n = 0` oder außerhalb der Fassung. -/
-def vorrueckungstermin (stichtag : Datum) (n : Nat) : Option Datum :=
+/-- § 53 Abs 1 und 3: Termin der `n`-ten Vorrückung nach dem Vorrückungsstichtag. Teilzeit zählt voll (Abs 2).
+`alteFassungWeiter`: am Tag der Kundmachung von LGBl. Nr. 99/2012 im Dienst und kein Antrag nach § 83 Abs 3 oder 4 (dann gilt
+nach Abs 5 die Fassung vom 31. 12. 2003). `nichtZaehlendeZeiten`: Karenzurlaub oder ähnliches, der nach § 36 nicht für die
+Vorrückung zählt. `none` in diesen Fällen, wenn die Zählweise des letzten Tages den Termin ändert, bei `n = 0` oder außerhalb
+der Fassung. -/
+def vorrueckungstermin (stichtag : Datum) (n : Nat) (alteFassungWeiter nichtZaehlendeZeiten : Bool) : Option Datum :=
   let jahrestag := Datum.plusJahre stichtag (2 * n)
   let t := terminFuer (Datum.vortag jahrestag)
-  if n = 0 || t ≠ terminFuer jahrestag || !inFassung ⟨2017, 11, 1⟩ t then none
+  if alteFassungWeiter || nichtZaehlendeZeiten || n = 0 || t ≠ terminFuer jahrestag || !inFassung ⟨2017, 11, 1⟩ t then none
   else some t
 
 /-- § 41c: vor 2016 ohne Erklärung. -/
@@ -123,33 +151,43 @@ theorem teilmonat_ist_nicht_dreissigstel :
     teilmonat 310000 2026 3 1 1 ≠ some ((310000 : Rat) / 30) := by
   decide +kernel
 
-/-- § 50 Abs 3: In den ersten drei Monaten wird nichts angerechnet, ab dem vierten schon, nie unter null. -/
+/-- § 50 Abs 3: In den ersten drei Monaten wird nichts angerechnet, ab dem vierten schon, nie unter null, und nach dem Ende des
+Zeitraums gebührt nichts. -/
 theorem austritt_anrechnung :
-    austrittsanspruch 3 200000 50000 = 200000 ∧ austrittsanspruch 4 200000 50000 = 150000 ∧
-    austrittsanspruch 1 200000 500000 = 200000 ∧ austrittsanspruch 4 200000 500000 = 0 := by
+    austrittsanspruch 3 5 200000 50000 = 200000 ∧ austrittsanspruch 4 5 200000 50000 = 150000 ∧
+    austrittsanspruch 1 5 200000 500000 = 200000 ∧ austrittsanspruch 4 5 200000 500000 = 0 ∧
+    austrittsanspruch 5 5 200000 0 = 200000 ∧ austrittsanspruch 6 5 200000 0 = 0 ∧ austrittsanspruch 2 1 200000 0 = 0 := by
   decide
 
-/-- § 50 Abs 7: Der Bezug sinkt in der Haft nie unter den unpfändbaren Freibetrag (soweit er ihn erreicht). -/
-theorem haft_nie_unter_freibetrag (b f k : Nat) (h : f ≤ b) : (f : Rat) + k ≤ haftbezug b f k := by
-  unfold haftbezug
+/-- § 50 Abs 7: In beiden Lesarten bleibt mindestens der unpfändbare Freibetrag (soweit der Bezug ihn erreicht). -/
+theorem haft_nie_unter_freibetrag (b f k : Nat) (h : f ≤ b) :
+    (f : Rat) + k ≤ haftbezugMindestens b f k ∧ (f : Rat) + k ≤ haftbezugUeberFreibetrag b f k := by
   have h' : (f : Rat) ≤ (b : Rat) := by exact_mod_cast h
-  have : min (f : Rat) (b : Rat) = f := by
+  have hmin : min (f : Rat) (b : Rat) = f := by
     rw [Rat.min_def]; simp [h']
-  rw [this]
-  have hm : (f : Rat) ≤ max (2 * (b : Rat) / 3) (f : Rat) := by
+  constructor
+  · unfold haftbezugMindestens
+    rw [hmin]
+    refine Rat.add_le_add_right.mpr ?_
     rw [Rat.max_def]
     split
     · exact Rat.le_refl
     · exact Rat.le_of_lt (Rat.not_le.mp ‹_›)
-  exact Rat.add_le_add_right.mpr hm
+  · unfold haftbezugUeberFreibetrag
+    rw [hmin]
+    refine Rat.add_le_add_right.mpr ?_
+    grind
 
 /-- Beispiel zu `haft_nie_unter_freibetrag`. -/
-example : (120000 : Rat) + 0 ≤ haftbezug 150000 120000 0 := haft_nie_unter_freibetrag 150000 120000 0 (by decide)
+example : (120000 : Rat) + 0 ≤ haftbezugMindestens 150000 120000 0 :=
+  (haft_nie_unter_freibetrag 150000 120000 0 (by decide)).1
 
-/-- § 50 Abs 7: zwei Drittel von 3 000 Euro sind 2 000 Euro; bei einem Freibetrag von 2 500 Euro bleibt dieser; die Kinderzulage
-kommt ungekürzt dazu. -/
+/-- § 50 Abs 7: Ohne Freibetrag sind zwei Drittel von 3 000 Euro 2 000 Euro, dazu die Kinderzulage; mit 1 000 Euro Freibetrag
+gehen die Lesarten auseinander (2 000 oder 2 333,33 Euro); liegt der Bezug unter dem Freibetrag, bleibt er ganz. -/
 theorem haft_beispiele :
-    haftbezug 300000 100000 5000 = 205000 ∧ haftbezug 300000 250000 0 = 250000 ∧ haftbezug 90000 120000 0 = 90000 := by
+    haftbezug 300000 0 5000 = some 205000 ∧ haftbezug 300000 100000 0 = none ∧
+    haftbezugMindestens 300000 100000 0 = 200000 ∧ haftbezugUeberFreibetrag 300000 100000 0 = 700000 / 3 ∧
+    haftbezug 90000 120000 0 = some 90000 := by
   decide +kernel
 
 /-- § 50 Abs 8 und § 55: ein Jahr Freistellung in fünf Jahren kürzt um ein Fünftel; 30 von 40 Stunden sind drei Viertel. -/
@@ -163,10 +201,11 @@ theorem rahmenzeit_und_teilzeit :
 /-- § 53 Abs 3: Stichtag 1. 2. 2022, die zweite Vorrückung (Frist bis Ende Jänner 2026) erfolgt zum 1. 1. 2026; Stichtag
 1. 5. 2022 erst zum 1. 7. 2026. Am Stichtag 1. 4. 2022 hängt der Termin an der Zählweise. -/
 theorem vorrueckung_termine :
-    vorrueckungstermin ⟨2022, 2, 1⟩ 2 = some ⟨2026, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 5, 1⟩ 2 = some ⟨2026, 7, 1⟩ ∧
-    vorrueckungstermin ⟨2022, 4, 1⟩ 2 = none ∧ vorrueckungstermin ⟨2022, 4, 2⟩ 2 = some ⟨2026, 7, 1⟩ ∧
-    vorrueckungstermin ⟨2022, 10, 2⟩ 2 = some ⟨2027, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 2, 1⟩ 0 = none ∧
-    vorrueckungstermin ⟨2015, 2, 1⟩ 1 = none ∧ vorrueckungstermin ⟨2024, 1, 2⟩ 2 = none := by
+    vorrueckungstermin ⟨2022, 2, 1⟩ 2 false false = some ⟨2026, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 5, 1⟩ 2 false false = some ⟨2026, 7, 1⟩ ∧
+    vorrueckungstermin ⟨2022, 4, 1⟩ 2 false false = none ∧ vorrueckungstermin ⟨2022, 4, 2⟩ 2 false false = some ⟨2026, 7, 1⟩ ∧
+    vorrueckungstermin ⟨2022, 10, 2⟩ 2 false false = some ⟨2027, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 2, 1⟩ 0 false false = none ∧
+    vorrueckungstermin ⟨2015, 2, 1⟩ 1 false false = none ∧ vorrueckungstermin ⟨2024, 1, 2⟩ 2 false false = none ∧
+    vorrueckungstermin ⟨2022, 2, 1⟩ 2 true false = none ∧ vorrueckungstermin ⟨2022, 2, 1⟩ 2 false true = none := by
   decide +kernel
 
 /-- Die Nachfrist des Satzes 2 wirkt: eine Frist bis 15. 2. 2026 zählt zum 1. 1. 2026, ohne den Satz erst zum 1. 7. 2026. -/
