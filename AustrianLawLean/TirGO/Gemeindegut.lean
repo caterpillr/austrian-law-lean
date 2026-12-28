@@ -72,6 +72,7 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
 * § 70 Abs 2: Der Haus- oder Gutsbedarf selbst wird als Eingabe genommen. § 72 Abs 1: der Verteilungsschlüssel nach sachlichen Merkmalen.
 * § 73 Abs 3 (Bescheid, Anhörung der Landwirtschaftskammer); § 75 Abs 1 und 3; § 76; § 81 Abs 1 Form der Ausschreibung.
 * § 86 Abs 3 (Haftungsobergrenze durch Verordnung).
+* Genehmigung oder Anzeige nach § 123 (in `TirGO.Aufsicht`): „gedeckt“ und „zulässig“ heißen hier nur, dass die genannte Voraussetzung erfüllt ist.
 -/
 
 -- Modultabelle: §§ 70, 72, 73 Abs 2, 75 Abs 2, 81, 85, 86 Abs 2 und 87 TirGO 2001 | `weide_grenze`, `haftung_nur_befristet_beziffert`, `uebung_vierzig`
