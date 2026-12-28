@@ -294,11 +294,8 @@ DIAGRAMM_SEITEN = [
     ("site/fsg-auslandsfuehrerschein-diagramm.md", "diagramme/fsg-ausland.html"),
     ("site/fsg-fuehrerschein-abgenommen-diagramm.md", "diagramme/fsg-abnahme.html"),
     ("site/fsg-zurueck-diagramm.md", "diagramme/fsg-zurueck.html"),
-<<<<<<< HEAD
     ("site/fsg-vormerkdelikt-diagramm.md", "diagramme/fsg-vormerkdelikt.html"),
-=======
     ("site/anfall-diagramm.md", "diagramme/anfall.html"),
->>>>>>> main
     ("site/dienstplan-diagramm.md", "diagramme/dienstplan.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
