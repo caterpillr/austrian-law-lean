@@ -32,8 +32,8 @@ wieder.
 
 ## Rechtsprechung
 
-Siehe `AustrianLawLean.TaxiTirol.Betrieb`; zu den hier modellierten Bestimmungen ist keine Entscheidung bekannt, die über den
-Wortlaut hinausgeht.
+Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
+`AustrianLawLean.TaxiTirol.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
 
 ## Befunde
 
@@ -48,8 +48,10 @@ Wortlaut hinausgeht.
 ## Nicht modelliert
 
 § 2 Abs 1 bis 3, 4 Satz 1, 5 und 6 (Verhalten, Auskunft auf Verlangen, Weg, Fundsachen), § 3 Abs 1, 2 und 7, § 4 Abs 2 bis 4
-(Kennzeichentafeln, Anzeige, Mietvertrag; die Zahlenregel des Abs 3 steht in `mietfahrzeugZulaessig`), § 16 Abs 1, 4 und 5,
-§ 18 (sinngemäße Geltung für Gästewagen), § 19 Abs 2, § 6, § 13.
+(Kennzeichentafeln, Anzeige, Mietvertrag; die Zahlenregel des Abs 3 steht in `innerhalbKonzessionszahl`), § 16 Abs 1, 4 und 5,
+§ 18 (sinngemäße Geltung für Gästewagen), § 19 Abs 2, § 6, § 13, § 20 Abs 1 Sätze 2 und 3 (Abdecken bei anderen Fahrten) und Abs 2 (Alarmblinkanlage).
+§ 18: Für Gästewagen gilt § 3 Abs 1 bis 5 sinngemäß, also auch Euro 6 samt Bestand (`Betrieb.euro6Verwendbar`), hier nicht
+eigens geführt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,20 +99,20 @@ theorem bargeldlos_tirol :
 
 /-! ## Mietfahrzeuge (§ 4 Abs 3) -/
 
-/-- § 4 Abs 3 Satz 2: Mietfahrzeuge nur, wenn ihre Nutzung innerhalb der konzessionierten Zahl der Kraftfahrzeuge liegt. `eingesetzt`
+/-- § 4 Abs 3 Satz 2: Mietfahrzeuge nur, wenn ihre Nutzung innerhalb der konzessionierten Zahl der Kraftfahrzeuge liegt. `true` betrifft nur diese Zahlengrenze. `eingesetzt`
 ist die Zahl der gleichzeitig eingesetzten Fahrzeuge einschließlich der Mietfahrzeuge (Lesart: „innerhalb“ schließt die Zahl ein). -/
-def mietfahrzeugZulaessig (eingesetzt konzessioniert : Nat) : Bool :=
+def innerhalbKonzessionszahl (eingesetzt konzessioniert : Nat) : Bool :=
   eingesetzt ≤ konzessioniert
 
 theorem mietfahrzeug_grenze :
-    mietfahrzeugZulaessig 3 3 = true ∧ mietfahrzeugZulaessig 4 3 = false := by
+    innerhalbKonzessionszahl 3 3 = true ∧ innerhalbKonzessionszahl 4 3 = false := by
   decide
 
 /-! ## Mitbeförderung und Assistenzhunde (§§ 11 und 12) -/
 
 /-- § 12 Abs 1: Außer bei Einzelvergabe von Sitzplätzen dürfen andere Personen, Tiere oder Sachen nur mit Zustimmung des
 Auftraggebers mit (`some false` ohne sie); bei Einzelvergabe sagt der Absatz nichts (`none`). -/
-def mitfahrtOhneZustimmung (einzelvergabe zustimmung : Bool) : Option Bool :=
+def mitfahrtZulaessig (einzelvergabe zustimmung : Bool) : Option Bool :=
   if einzelvergabe then none else if zustimmung then some true else some false
 
 /-- § 12 Abs 3: Ein Assistenz- oder Therapiebegleithund nach § 39a BBG ist zu befördern, wenn die Person auf seine Begleitung
@@ -120,17 +122,18 @@ def assistenzhundBefoerderungsPflicht (hundNach39a angewiesen : Bool) : Option B
 
 theorem assistenzhund_tirol :
     assistenzhundBefoerderungsPflicht true true = some true ∧ assistenzhundBefoerderungsPflicht true false = none ∧
-      assistenzhundBefoerderungsPflicht false true = none ∧ mitfahrtOhneZustimmung false false = some false ∧
-      mitfahrtOhneZustimmung true false = none := by
+      assistenzhundBefoerderungsPflicht false true = none ∧ mitfahrtZulaessig false false = some false ∧
+      mitfahrtZulaessig true false = none := by
   decide
 
-/-- § 11 Satz 2: Alle verlangten Ziele sind anzufahren, außer die Zufahrt ist technisch oder rechtlich unmöglich oder den anderen
+/-- § 11 Satz 2: Bei Einzelvergabe von Sitzplätzen sind alle verlangten Ziele anzufahren, außer die Zufahrt ist technisch oder rechtlich unmöglich oder den anderen
 Fahrgästen nicht zumutbar. -/
-def zielAnzufahren (technischUnmoeglich rechtlichUnmoeglich andereUnzumutbar : Bool) : Bool :=
-  !(technischUnmoeglich || rechtlichUnmoeglich || andereUnzumutbar)
+def zielAnzufahren (einzelvergabe technischUnmoeglich rechtlichUnmoeglich andereUnzumutbar : Bool) : Option Bool :=
+  if !einzelvergabe then none else some (!(technischUnmoeglich || rechtlichUnmoeglich || andereUnzumutbar))
 
 theorem ziel_anzufahren :
-    zielAnzufahren false false false = true ∧ zielAnzufahren false false true = false := by
+    zielAnzufahren true false false false = some true ∧ zielAnzufahren true false false true = some false ∧
+      zielAnzufahren false false false false = none := by
   decide
 
 /-! ## Großveranstaltungen (§ 15 Abs 2) -/
@@ -143,8 +146,9 @@ inductive Herkunft where
   | weiterWeg
 
 /-- § 15 Abs 2: Bei Veranstaltungen mit mehr als 3 000 gleichzeitig erwarteten Besuchern oder Teilnehmern dürfen auch Taxis aus
-angrenzenden Gemeinden oder demselben Verwaltungsbezirk auffahren. `some true`: nach Abs 2 oder, für die Standortgemeinde, Abs 1
-(ohne Zahl und Zulassung, siehe `Betrieb.bereithaltenZulaessig`); `some false`: nach Abs 1 nicht. Ob das Taxi ohne Standplatz
+angrenzenden Gemeinden oder demselben Verwaltungsbezirk auffahren. `some true`: nach Abs 2; `some false`: bei nicht mehr
+als 3 000 oder von weiter weg; `none`: Taxis der Standortgemeinde, für sie gilt Abs 1 (siehe
+`Betrieb.bereithaltenZulaessig`). Ob das Taxi ohne Standplatz
 auffahren darf, sagt § 14 Abs 3 (1 500). -/
 def auffahrenHerkunft (h : Herkunft) (erwartet : Nat) : Option Bool :=
   match h with

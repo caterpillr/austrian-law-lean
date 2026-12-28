@@ -29,8 +29,8 @@ gelten seit 1. März 2022. Die Funktionen zu §§ 4, 6 und 20 geben für früher
 
 ## Rechtsprechung
 
-Siehe `AustrianLawLean.TaxiNOe.Betrieb` (VwGH 2010/02/0252 zu § 18 Abs 1); zu den hier modellierten Bestimmungen ist keine
-Entscheidung bekannt, die über den Wortlaut hinausgeht.
+Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
+`AustrianLawLean.TaxiNOe.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
 
 ## Befunde
 
@@ -46,13 +46,14 @@ seit dem 1. März 2022 zugelassenen; für vorher zugelassene, die schon eingeset
 
 ## Nicht modelliert
 
-§ 4 Z 1 bis 3 (Ausstattung ohne Zahl), § 5, § 6 Abs 1 im Übrigen und Abs 2 (Personen und Gepäck: Wertungen), § 7, § 11, § 11a,
+§ 4 Z 1 bis 3 (Ausstattung ohne Zahl), § 5, § 6 Abs 1 im Übrigen und Abs 2 (Ausschluss: Personen und Gepäck sind Wertungen, Tiere und Assistenzhunde stehen in
+`Betrieb.tierAusschliessbar`), § 9 (Einschalten der Blinkanlage), § 10 (Rauchverbot bei Schülertransporten), § 7, § 11, § 11a,
 § 12 Abs 1, § 13, § 15 bis § 17, § 19, § 21.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6, 8 bis 10, 12, 14, 18, 20 NÖ Taxi-BO: Bestand, Navigation, Beleg, Schülertransport, Fahrpreisanzeiger, Gästewagen | `bestand_standortwechsel`, `umherfahren_noe`, `beleg_verzicht`
+-- Modultabelle: §§ 4, 6, 8, 12, 14, 18, 20 NÖ Taxi-BO: Bestand, Navigation, Beleg, Schülertransport, Fahrpreisanzeiger, Gästewagen | `bestand_standortwechsel`, `umherfahren_noe`, `beleg_verzicht`
 
 namespace AustrianLawLean.TaxiNOe.Fahrdienst
 
@@ -60,37 +61,51 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Euro 6, Klimaanlage, Bestand (§ 4 Z 4 und 5) -/
 
-/-- Ein Fahrzeug für § 4 Z 4 und 5. `beiInkrafttretenEingesetzt`: am 1. März 2022 zugelassen und gewerblich zur Personenbeförderung
-eingesetzt; `bisherigerInhaber`; `abgemeldet`: seither abgemeldet, und zwar nicht wegen Standortverlegung in einen anderen Bezirk
-oder neuen Kennzeichens; `ausgenommeneArt`: historisch, Elektro, Hybrid, Erdgas oder Stretch-Limousine mit quer angeordneten Sitzen;
-`fahrzeugArt2`: Fahrzeug im Sinne des Art 2 der VO (EG) 715/2007. -/
+/-- Warum das Fahrzeug seit dem Inkrafttreten abgemeldet wurde. -/
+inductive Abmeldung where
+  | keine
+  | standortwechsel
+  | neuesKennzeichen
+  | sonst
+
+/-- Ein Fahrzeug für § 4 Z 4 und 5. `neuZugelassen`: seit dem 1. März 2022 neu zugelassen; `beiInkrafttretenEingesetzt`: am
+1. März 2022 zugelassen und gewerblich zur Personenbeförderung eingesetzt; `bisherigerInhaber`; `ausgenommeneArt`: historisch,
+Elektro, Hybrid, Erdgas oder Stretch-Limousine mit quer angeordneten Sitzen; `fahrzeugArt2`: Fahrzeug im Sinne des Art 2 der VO (EG)
+715/2007. -/
 structure Fahrzeug where
+  neuZugelassen : Bool
   beiInkrafttretenEingesetzt : Bool
   bisherigerInhaber : Bool
-  abgemeldet : Bool
+  abmeldung : Abmeldung
   ausgenommeneArt : Bool
   fahrzeugArt2 : Bool
 
-/-- § 4 Z 5: Weiterverwendung durch den bisherigen Zulassungsinhaber bis zur Abmeldung. -/
+/-- § 4 Z 5: Weiterverwendung durch den bisherigen Zulassungsinhaber bis zur Abmeldung; die Abmeldung wegen Standortverlegung in
+einen anderen Verwaltungsbezirk oder neuen Kennzeichens schadet nicht. -/
 def bestand (f : Fahrzeug) : Bool :=
-  f.beiInkrafttretenEingesetzt && f.bisherigerInhaber && !f.abgemeldet
+  f.beiInkrafttretenEingesetzt && f.bisherigerInhaber &&
+    (match f.abmeldung with
+     | .keine | .standortwechsel | .neuesKennzeichen => true
+     | .sonst => false)
 
-/-- § 4 Z 4 und 5: Muss das Fahrzeug Euro 6, Klimaanlage und Heizung haben? Vor dem 1. März 2022 `none`. Für Fahrzeuge außerhalb
-des Art 2 sagt Z 4 nichts zur Euro-Norm (Klimaanlage und Heizung: hier nicht geprüft, `none`). -/
+/-- § 4 Z 4 und 5: Muss das Fahrzeug Euro 6, Klimaanlage und Heizung haben? Vor dem 1. März 2022 `none`. Z 4 gilt für neu
+zugelassene Fahrzeuge; für andere ohne Bestandsschutz nach Z 5 sagt sie nichts (`none`), ebenso für Fahrzeuge außerhalb des
+Art 2. -/
 def euro6Pflicht (tag : Datum) (f : Fahrzeug) : Option Bool :=
   if Datum.lt tag ⟨2022, 3, 1⟩ then none
   else if f.ausgenommeneArt || bestand f then some false
-  else if !f.fahrzeugArt2 then none
+  else if !f.neuZugelassen || !f.fahrzeugArt2 then none
   else some true
 
 theorem bestand_standortwechsel :
-    euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, true, false, false, true⟩ = some false ∧
-      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, true, true, false, true⟩ = some true ∧
-      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, false, false, false, true⟩ = some true ∧
-      euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, false, false, true⟩ = some true ∧
-      euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, false, true, true⟩ = some false ∧
-      euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, false, false, false⟩ = none ∧
-      euro6Pflicht ⟨2022, 2, 28⟩ ⟨false, true, false, false, true⟩ = none := by
+    euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .standortwechsel, false, true⟩ = some false ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .neuesKennzeichen, false, true⟩ = some false ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .sonst, false, true⟩ = none ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, true, true, .sonst, false, true⟩ = some true ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, false, true, .keine, false, true⟩ = some true ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, false, false, .keine, true, true⟩ = some false ∧
+      euro6Pflicht ⟨2026, 12, 27⟩ ⟨true, false, false, .keine, false, false⟩ = none ∧
+      euro6Pflicht ⟨2022, 2, 28⟩ ⟨true, false, false, .keine, false, true⟩ = none := by
   decide
 
 /-- § 4 Z 6: Ein digitales Navigationssystem mit aktuellem Kartenmaterial muss mitgeführt werden, außer bei Schülertransporten.
@@ -114,21 +129,6 @@ def belegPflicht (tag : Datum) (gesamtpreisDirektNachFahrt verzicht : Bool) : Op
 theorem beleg_verzicht :
     belegPflicht ⟨2026, 1, 1⟩ true false = some true ∧ belegPflicht ⟨2026, 1, 1⟩ true true = some false ∧
       belegPflicht ⟨2026, 1, 1⟩ false false = none ∧ belegPflicht ⟨2022, 2, 28⟩ true false = none := by
-  decide
-
-/-! ## Ausschluss von Tieren und Assistenzhunde (§ 6 Abs 2) -/
-
-/-- § 6 Abs 2: Tiere dürfen ausgeschlossen werden, wenn sie nicht sicher in Behältnissen verwahrt sind oder Verkehr, Betrieb oder
-Fahrzeug gefährden können; für einen Assistenzhund, auf den die Person angewiesen ist, besteht Beförderungspflicht. Ein Tier, das
-sicher verwahrt und ungefährlich ist, ergibt `none` (Abs 2 nennt nur Befugnisse zum Ausschluss). -/
-def tierBefoerderung (assistenzhundAngewiesen sicherVerwahrt gefaehrdend : Bool) : Option Bool :=
-  if assistenzhundAngewiesen then some true
-  else if !sicherVerwahrt || gefaehrdend then some false
-  else none
-
-theorem tier_noe :
-    tierBefoerderung true false true = some true ∧ tierBefoerderung false false false = some false ∧
-      tierBefoerderung false true true = some false ∧ tierBefoerderung false true false = none := by
   decide
 
 /-! ## Schülertransporte (§§ 8 und 9) -/
