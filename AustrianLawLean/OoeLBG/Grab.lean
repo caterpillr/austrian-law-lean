@@ -54,11 +54,12 @@ Gesetzesnamen (keine Rechtssätze) sowie nach ‚Enterdigung‘.
 
 ## Nicht modelliert
 
-* §§ 1 bis 14 (Totenbeschau, Obduktion; § 10 Abs 5 nur die Reihenfolge, `festlegungsberechtigt`), § 15 und § 16 (Fristen in
-  `OoeLBG/Fristen.lean`, Aufbahrung), § 17 Abs 1.
-* § 18, § 26 Abs 3, das zivilrechtliche Totenfürsorgerecht; § 18 Abs 2 bis 4 (Totenbeschauschein, Begräbnisstätte außerhalb eines Friedhofs), § 19, § 20 Abs 1 bis 4, § 21 Abs 1 bis 3,
-  § 21a Abs 2 und 3 (Ausfolgung der Urne).
-* §§ 22 bis 25, 27 bis 29 (Überführung), §§ 30 bis 38b (Bestattungsanlagen, Friedhofsordnung, Behörden), §§ 40 bis 42.
+* Totenbeschau und Obduktion (§§ 1 bis 14) stehen in `OoeLBG.Totenbeschau`, Bestattungspflicht und Aufbahrung (§§ 15, 16) in
+  `OoeLBG.Pflicht` und `OoeLBG.Fristen`; § 17 Abs 1.
+* §§ 18 bis 20 (ohne die Teilasche des § 20 Abs 5, die hier steht), 22 bis 25, 27 und 29 stehen in `OoeLBG.Ueberfuehrung`, §§ 30
+  bis 36 in `OoeLBG.Anlagen`; § 28 ist nicht modelliert.
+* § 26 Abs 3, das zivilrechtliche Totenfürsorgerecht, § 21 Abs 1 bis 3, § 21a Abs 2 und 3 (Ausfolgung der Urne), §§ 38a, 38b,
+  40 bis 42.
 -/
 
 -- Modultabelle: §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden`

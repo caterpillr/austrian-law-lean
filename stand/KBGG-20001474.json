@@ -535,7 +535,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/WahlLeistungsart.lean"
+        "AustrianLawLean/KBGG/WahlLeistungsart.lean",
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
       ]
     },
     {

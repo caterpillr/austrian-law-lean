@@ -14,10 +14,17 @@ Verpassen Sie eine Frist, ist Ihr Recht meist verloren. Die Frist beginnt in der
 * **3 Tage:** Berufung oder Nichtigkeitsbeschwerde gegen ein Strafurteil anmelden ([§ 284](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267192/NOR40267192.html), [§ 466 StPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267205/NOR40267205.html)).
 * **2 Wochen:** Einspruch gegen eine Strafverfügung ([§ 49 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205647/NOR40205647.html)); Kündigung anfechten, mit Betriebsrat kann die Frist später beginnen ([§ 105 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html)).
 * **30 Tage:** Besitzstörungsklage, ab dem Tag, an dem Sie von der Störung erfahren ([§ 454 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020595/NOR12020595.html)).
-* **4 Wochen:** Einspruch gegen einen Zahlungsbefehl ([§ 248 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html)); Beschwerde gegen einen Bescheid ([§ 7 VwGVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html)); Klage gegen den Bescheid der Sozialversicherung ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
+* **4 Wochen:** Einspruch gegen einen Zahlungsbefehl ([§ 248 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html)); Beschwerde gegen einen Bescheid ([§ 7 VwGVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html)); Klage gegen den Bescheid der Sozialversicherung ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html), [Modell](AustrianLawLean/ASGG/Sozialklage67.lean)).
 * **1 Monat:** Beschwerde gegen einen Abgabenbescheid ([§ 245 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html), [ab 2027](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274688/NOR40274688.html)).
-* **3 Monate:** Klage gegen den Bescheid über Pension oder Pflegegeld ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
+* **3 Monate:** Klage gegen den Bescheid über Pension oder Pflegegeld ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html), [Modell](AustrianLawLean/ASGG/Sozialklage67.lean)).
 * **10 Tage oder 2 Wochen:** manche Bescheide in Asylsachen ([§ 16 BFA-VG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278188/NOR40278188.html)).
+
+**Antrag bei der Sozialversicherung abgelehnt oder nicht erledigt?** Verlangen Sie zuerst einen Bescheid. Ohne Bescheid können Sie nach sechs
+Monaten klagen, bei Leistungen der Krankenversicherung nach drei. Beim Krankengeld und anderen Leistungen, für die es nur auf Verlangen einen
+Bescheid gibt, zählt die Zeit ab diesem Verlangen ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html),
+[§ 367 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html)). Beim Kinderbetreuungsgeld muss zudem alles Nötige geklärt sein ([§ 27 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html)):
+
+<!-- SVG:sozialklage|Entscheidungsbaum: anderer Weg, Bescheid oder Säumnis, Rehabilitationsgeld, Pension oder Pflegegeld, Rückforderung, Kinderbetreuungsgeld, Krankenversicherung; drei Monate, vier Wochen oder Säumnisklage -->
 
 ## Streit unter Privaten, Familie und Nachlass
 

@@ -1,6 +1,12 @@
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.NOeBestG.Grabstellen
+import AustrianLawLean.NOeBestG.Gebuehren
+import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.ASGG.Feststellung54
+import AustrianLawLean.ASGG.Sozialklage67
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -163,14 +169,13 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Klagen gegen Bescheide der
-  Sozialversicherung (§ 67 ASGG), Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
   Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -1767,6 +1772,17 @@ theorem jagd_abschussplan_und_liste :
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
 
+/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Bei demselben Sachverhalt bleiben nach dem Ende zumindest drei Monate, bei
+    einer kürzeren ursprünglichen Frist diese; sonst läuft die Frist normal (§ 54 Abs 5 ASGG). -/
+theorem arbeit_feststellungsklage_hemmt_verfall :
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩ } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 8, 31⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with fristbeginn := ⟨2027, 1, 29⟩, dauer := .wochen 6 } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩, derselbeSachverhalt := .nein } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩)) := by
+  decide +kernel
+
 /-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
     Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
 theorem ph_pruefung_hinweis :
@@ -1781,6 +1797,35 @@ theorem ph_studienbeitrag_hinweis :
     HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
+
+/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
+    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
+theorem sozialversicherung_klage :
+    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
+    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
+    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
+  decide
+
+/-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen
+(nicht für von der Gemeinde beigestellte). -/
+theorem grabstein_hinweis :
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 1⟩) false = some .bleibtDerPerson ∧
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 2⟩) false = some .gemeinde ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false false = some .nein ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false false = some .ja ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true false = some .nein := by
+  decide +kernel
+
+/-- § 38 Abs 2 NÖ Bestattungsgesetz: Die Verlängerungsgebühr ist bis zum Ende der ablaufenden Benützungsdauer zu entrichten. -/
+theorem grabverlaengerung_hinweis :
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2027, 12, 31⟩ = some .ja ∧
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2028, 1, 10⟩ = some .nein := by
+  decide +kernel
+
+/-- § 50 Abs 1 Vorarlberger Bestattungsgesetz: fällig einen Monat nach Zustellung des Bescheides. -/
+theorem friedhofsgebuehr_hinweis :
+    VbgBestG.Gebuehren.faellig ⟨2027, 3, 1⟩ = some (.am (⟨2027, 4, 1⟩ : Datum).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

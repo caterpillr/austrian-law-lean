@@ -1,0 +1,107 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001151",
+  "indizes": [
+    "99 Sonstiges (Raumordnung, Bauwesen, Verkehr, Technik)"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40022219",
+      "hash": "sha256:dbf8e7a17c5be22d5939b09e55a440f9d3601540967ad26a2b6bca4ea40fc2c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40022224",
+      "hash": "sha256:85e793a19e7ade9471adb9dc0e3b7e85998f50529d59ab0aaea2aa6b637c8334",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40022226",
+      "hash": "sha256:9291f57d76fd8afdc70394d00bc87cdb953f379aebb72245ac39587f7221e259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40022228",
+      "hash": "sha256:abf61c5fb80afadb4a4d1e0f64c4634384b6586a88688ebde33063c51ad0edee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40022230",
+      "hash": "sha256:496db6feac0ceb01346e80dc0b8459df69236f30dcc2205e7cbf4bc83556e6bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40022234",
+      "hash": "sha256:1bfba54a98f359353241552adc02fa6ee636b04e8640bec6eae3789dc11ffb3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40022240",
+      "hash": "sha256:9dbd559a3fa323261e46f600165a51548d03a99222b3ee903bd9a9ccc0403431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    }
+  ]
+}

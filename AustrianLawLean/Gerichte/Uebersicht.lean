@@ -1,5 +1,6 @@
 import AustrianLawLean.ASGG.Wohnsitzausland7
 import AustrianLawLean.ASGG.Zustaendigkeit
+import AustrianLawLean.ASGG.Sozialklage67
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.BAO.Beschwerde
@@ -51,7 +52,7 @@ Die Seite `gerichte.html` stellt nebeneinander, welches Gericht in erster Instan
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Welches Gericht ist zuständig: erste und nächste Instanz je Anliegen (Übersichtsseite) | `tabelle_werte`, `fehlende_voraussetzungen`, `oertlich_zivil`, `oertlich_familie`, `oertlich_arbeit`, `oertlich_register`, `oertlich_straf`, `oertlich_sonder`, `gericht_ausnahmen`, `fristen_liste`
+-- Modultabelle: Welches Gericht ist zuständig: erste und nächste Instanz je Anliegen (Übersichtsseite) | `tabelle_werte`, `fehlende_voraussetzungen`, `oertlich_zivil`, `oertlich_familie`, `oertlich_arbeit`, `oertlich_register`, `oertlich_straf`, `oertlich_sonder`, `gericht_ausnahmen`, `fristen_liste`, `sozialversicherung_fristen`
 
 namespace AustrianLawLean.Gerichte.Uebersicht
 
@@ -367,7 +368,7 @@ theorem gericht_ausnahmen :
     JGG.Zustaendigkeit.geschworenengericht27 15 stand .zehnBisZwanzigOderLebenslang .nein = some (.geregelt .nein) := by
   decide
 
-/-- **Fristen, die die Seite nennt** (soweit ein Modul sie führt; die Klagefristen des § 67 ASGG stehen nur im Text): Beschwerde vier
+/-- **Fristen, die die Seite nennt** (die Klagefristen des § 67 ASGG stehen in `sozialversicherung_fristen`): Beschwerde vier
     Wochen (Abgaben ein Monat), in Asylsachen teils zehn Tage oder zwei Wochen, Einspruch gegen Strafverfügung zwei Wochen und gegen
     Zahlungsbefehl vier Wochen, Anmeldung der Rechtsmittel gegen ein Strafurteil drei Tage, Besitzstörungsklage dreißig Tage, Anfechtung
     der Kündigung durch Arbeitnehmer ohne Widerspruch des Betriebsrats 14 Tage. -/
@@ -384,6 +385,14 @@ theorem fristen_liste :
     ZPO.Besitzstoerung454.klageFristgerecht .zivilrecht Grundlagen.Fristende.kalender2026 (AVG.Fristen.tagNr 2026 11 11)
       (AVG.Fristen.tagNr 2026 12 12) = .nein ∧
     ArbVG.Kuendigungsanfechtung.letzterTag .zustimmung .arbeitnehmer 0 = some 14 := by
+  decide
+
+/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG): vier Wochen, bei Pension und Pflegegeld drei Monate; ohne Bescheid
+    Säumnisklage nach sechs Monaten, in der Krankenversicherung nach drei. -/
+theorem sozialversicherung_fristen :
+    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
+    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
+    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
   decide
 
 end AustrianLawLean.Gerichte.Uebersicht

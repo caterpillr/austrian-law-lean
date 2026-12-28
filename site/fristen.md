@@ -113,7 +113,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Sonntag oder Feiertag, reicht der nächste Werktag. In der semestrierten Oberstufe gibt es diese Wiederholung nicht
   ([§ 20 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html), [Modell](AustrianLawLean/SchUG/Jahresbeurteilung.lean)).
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
-  Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
+  Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten. Ohne Bescheid können Sie nach sechs Monaten klagen (Krankenversicherung:
+  drei). Verlangen Sie zuerst einen Bescheid: Gibt es ihn nur auf Verlangen, etwa beim Krankengeld, zählt die Zeit ab diesem Verlangen
+  ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html), [§ 367 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html), [Modell](AustrianLawLean/ASGG/Sozialklage67.lean)).
 * **Waffen nach der Reform 2026:** Haben Sie Ihr erstes Gewehr der Kategorie C erst ab 16. Oktober 2023 registriert und weder Jagdkarte noch
   Waffenpapier, beantragen Sie bis 28. April 2028 eine Waffenbesitzkarte oder geben das Gewehr einem Berechtigten. Dasselbe gilt für ältere
   Gewehre, wenn Sie am 28. April 2026 noch nicht 21 waren. Griffstücke und andere Teile, die erst seither zählen, melden Sie bis
@@ -138,6 +140,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
+* **Vormerkungen:** Die Folgen des Vormerksystems, etwa eine Nachschulung oder ein anderer Kurs, treten nur ein, wenn die Delikte innerhalb von zwei Jahren
+  begangen wurden. Kommt in diesen zwei Jahren ein zweites Delikt dazu, verlängert sich der Zeitraum auf drei Jahre. Das ist keine Frist zum Handeln
+  ([§ 30a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277414/NOR40277414.html), [Modell](AustrianLawLean/FSG/Vormerksystem.lean)).
 * **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
   Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).
   Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
@@ -415,6 +420,13 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Sie keine Bewilligung, müssen Sie sie spätestens nach zwölf Monaten abgeben, nach einer Ablehnung binnen zwei Wochen. Für Waffen, die
   Ihnen schon vor dem 28. April 2026 gehört haben, ist das hier nicht geprüft
   ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
+* **Grabstein nach dem Ende des Grabrechts:** In Niederösterreich entfernen Sie ihn binnen vier Monaten ab der Kundmachung der Gemeinde, sonst
+  gehört er der Gemeinde. In Vorarlberg haben Sie drei Monate ab dem Erlöschen, danach entfernt die Gemeinde ihn auf Ihre Kosten; das gilt nicht
+  für Grabsteine, die die Gemeinde beigestellt hat ([§ 29 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 40 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005436/LVB40005436.html), [Modell](AustrianLawLean/NOeBestG/Grabstellen.lean), [Modell](AustrianLawLean/VbgBestG/Grab.lean)).
+* **Grab verlängern in Niederösterreich:** Die Gemeinde verständigt Sie mindestens sechs Monate vor dem Ablauf. Die Gebühr für die Verlängerung
+  zahlen Sie bis zum Ende der laufenden Zeit, sonst erlischt Ihr Recht am Grab ([§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 38 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046261/LNO40046261.html), [Modell](AustrianLawLean/NOeBestG/Gebuehren.lean)).
+* **Friedhofsgebühr in Vorarlberg:** Sie ist einen Monat nach der Zustellung des Bescheides zu zahlen. Kommt er am Montag, 1. März 2027, ist das
+  Donnerstag, 1. April ([§ 50 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005441/LVB40005441.html), [Modell](AustrianLawLean/VbgBestG/Gebuehren.lean)).
 
 **Beispiel:** Ein Angehöriger ist am 12. März 2026 gestorben, Sie haben die nötigen Tatsachen bald gewusst. Die drei Jahre für den Pflichtteil
 beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
@@ -429,6 +441,8 @@ beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
 | Andere Forderungen, wenn Gesetz oder Vertrag nichts Kürzeres bestimmt | 30 Jahre | erste Möglichkeit, das Recht auszuüben | nächster Werktag, der 24.12. zählt | Das Recht ist verjährt | [§ 1478 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019224/NOR12019224.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungKlage.lean) |
 
 * **Lohn, Miete und Honorare** verjähren in drei Jahren ([§ 1486 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html)).
+* **Betriebsrat klagt auf Feststellung** (für mindestens drei Betroffene): Beruht Ihr Anspruch auf demselben Sachverhalt und kommt die Klage
+  vor Ablauf Ihrer Frist, ist die Frist gehemmt. Nach dem Ende bleiben zumindest drei Monate, bei einer kürzeren ursprünglichen Frist diese ([§ 54 Abs 5 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12015045/NOR12015045.html), [Modell](AustrianLawLean/ASGG/Feststellung54.lean)).
 * **Kürzer** kann es beim Schadenersatz sein: Gegen den Staat (Amtshaftung) ist spätestens nach 10 Jahren Schluss
   ([§ 6 AHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html)), und Ansprüche aus Produkthaftung erlöschen 10 Jahre, nachdem das Produkt in den Verkehr gebracht wurde
   ([§ 13 PHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html)).

@@ -14,6 +14,7 @@ import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
 import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.ASGG.DiagrammKlage67
 import AustrianLawLean.AZG.DiagrammAmSteuer
 import AustrianLawLean.FSG.DiagrammProbezeit
 import AustrianLawLean.FSG.DiagrammAuslandsfuehrerschein
@@ -21,6 +22,7 @@ import AustrianLawLean.FSG.DiagrammAbnahme39
 import AustrianLawLean.FSG.DiagrammFuehrerscheinZurueck
 import AustrianLawLean.FSGGV.DiagrammAnfall
 import AustrianLawLean.FSG.DiagrammBefristung
+import AustrianLawLean.FSG.DiagrammVormerkdelikt
 import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
@@ -108,12 +110,14 @@ def beispiele : List (String × Diagramm) :=
     ("elternteilzeit", MSchG.DiagrammElternteilzeit.diagramm),
     ("sonntagsarbeit", ARG.DiagrammSonntagsarbeit.diagramm),
     ("ueberstunden", AZG.DiagrammUeberstunden.diagramm),
+    ("sozialklage", ASGG.DiagrammKlage67.diagramm),
     ("amsteuer", AZG.DiagrammAmSteuer.diagramm),
     ("probefuehrerschein", FSG.DiagrammProbezeit.diagramm),
     ("fsg-befristung", FSG.DiagrammBefristung.diagramm),
     ("fsg-ausland", FSG.DiagrammAuslandsfuehrerschein.diagramm),
     ("fsg-abnahme", FSG.DiagrammAbnahme39.diagramm),
     ("fsg-zurueck", FSG.DiagrammFuehrerscheinZurueck.diagramm),
+    ("fsg-vormerkdelikt", FSG.DiagrammVormerkdelikt.diagramm),
     ("anfall", FSGGV.DiagrammAnfall.diagramm),
     ("dienstplan", AZG.DiagrammDienstplan.diagramm),
     ("krank-im-urlaub", UrlG.DiagrammKrankImUrlaub.diagramm),

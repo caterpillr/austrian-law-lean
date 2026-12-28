@@ -16,8 +16,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungLaender.lean",
         "AustrianLawLean/OoeLBG/Fristen.lean",
-        "AustrianLawLean/Fragen/BestattungLaender.lean"
+        "AustrianLawLean/OoeLBG/Pflicht.lean"
       ]
     },
     {
@@ -49,8 +50,9 @@
       "hash_stand": "2026-12-25",
       "land": "Oberösterreich",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
         "AustrianLawLean/OoeLBG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
       ]
     },
     {
@@ -127,9 +129,388 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/OoeLBG/Grab.lean"
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
       ],
       "notiz": "Abs 5: Reihenfolge der nächsten Angehörigen"
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40024393",
+      "hash": "sha256:464afe1467732af627a48c22f5264b7169c81a839fb7eee521d5c189077f8a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40024865",
+      "hash": "sha256:3ff71a9916a113dc0084b9b65ee66fad541c4ba4206172f56d1588b821c4d189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40024867",
+      "hash": "sha256:d4b3de27a9708a41b33366af9b60a591e036a2ee66958fbba04229b0f6b68bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40024868",
+      "hash": "sha256:6af70acbac92a66fb2d7770f4adc920742b25e68f0fda761e3ad8e43ec78e586",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40024869",
+      "hash": "sha256:5fe4f18efa0baa782bfc4494a0e550b1ad21a4139dba6b66c30f779aa44e6d43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024870",
+      "hash": "sha256:143ad62c7a7d4e0a27485ec88719f61d6ab20c8e600b88415ffacc418afbc070",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40024873",
+      "hash": "sha256:ba23b49f134861f558b7f2e746eba178e7024107024620492d5153379dcc1c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40024872",
+      "hash": "sha256:57c5dc7175f7ecc6a446d8588522f4a57b23498669799601d6af9bd52adaae73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO12002806",
+      "hash": "sha256:5e85b66ad8d6dc27524b6a022669a4c4a361db744666079a135584971cbc0e18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40003417",
+      "hash": "sha256:4d41e77d234a0780e17a0de337f6c09cc23588ba7355982790ee2674755a7419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40024875",
+      "hash": "sha256:a77f5a457db702e5aa6a3b8fc909cffcdbef5efc257690169575bc5768c60bc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40024877",
+      "hash": "sha256:405f4496be406ebef431cb39537ffc1f37d91b45c6cab0ec6394a246ce55af2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40024881",
+      "hash": "sha256:f203facc54502f664758811312ba6ef2b121b8bd8de48fde9a4bff95b73074cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40024882",
+      "hash": "sha256:2dfd853e6da1ddda74352d506f00ff400c56d66a9e73b4a8635cf5ec8ae8c59f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40024883",
+      "hash": "sha256:100ea8958137129c16e2581b808860e52b401e1a1b840399a182f1d0913b040f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40024884",
+      "hash": "sha256:282fa06d675a5b5f593e601e92f190a2492f010a28b2734e137a9166bea745c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40003420",
+      "hash": "sha256:f0e5e931e997b8c4ff4a6566dd3bfb39b6e019f4a24230bd4587a57e0cc2f279",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40003423",
+      "hash": "sha256:331ad7ee9d2f678f51c99cab73f30f6b31cc807a8cf84867fa0e7f698c9df8aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO12002824",
+      "hash": "sha256:44e6e1ca4cdf54e7cc68debf86f9a9bfac0fa0619fc71048b19d9258211c9c7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LOO40024886",
+      "hash": "sha256:5a04257a4e6c1354096edb6ff75e8d59a374006f6f0c53f968345b14eec8835e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40024887",
+      "hash": "sha256:4dfe551d81a02e58a00817ac58295f3bec624abb7c8bfce9320aa56a454bc10f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LOO40024888",
+      "hash": "sha256:368fdc3db6d324d0b1f4942475d27d975f279255b8fadb182f62ec691a4e66ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40010397",
+      "hash": "sha256:948013e5d75317c30c01cc245bc83d2ce38095767bff9e23df8531ff2fd22388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LOO40010401",
+      "hash": "sha256:796c97222ba4e3f4a64f512e1a1c85227696a005d15b56e3e00066a30d90092f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40010402",
+      "hash": "sha256:aacaccd8e67e7bea740dd7f231d10649c7ad8f009f9a2904b88cef5cd8dbc449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40003431",
+      "hash": "sha256:b94184c82a22eec06b65d1611896fa8eabf4f6965d6050f7f7e3b6e8601a34eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LOO12002833",
+      "hash": "sha256:83733a077ed48e410b4543ac806229635c9ec6385cdbe479f543eb31d1c390ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
     }
   ]
 }
