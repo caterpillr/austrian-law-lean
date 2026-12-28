@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean",
         "AustrianLawLean/VbgFischG/Fischkarte.lean"
       ]
     },
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean",
         "AustrianLawLean/VbgFischG/Fischkarte.lean"
       ]
     },
@@ -44,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean",
         "AustrianLawLean/VbgFischG/Fischkarte.lean"
       ],
       "notiz": "nur in den Befunden erwähnt (Schonzeiten und Mindestfangmaße durch Verordnung)"
@@ -129,6 +132,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VbgFischG/Aufseher.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"
       ],
       "historisch": [
@@ -146,6 +150,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VbgFischG/Aufseher.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"
       ]
     },
@@ -205,8 +210,262 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgFischG/Revier.lean"
+        "AustrianLawLean/VbgFischG/Revier.lean",
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40007497",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:7e3120d4992104141476435b45ecd71254c5f38114e033ae0beb424882c72dc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40007501",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:9157911f631fbd1f69f3dba707f521e1c8a4444b54f02b3c5f793cee7b30c81d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40007523",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:facbb779ef2af6c40a2bd5229cc29027fee4877a952425fa7d0e8302c46697fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40007506",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:7025d47d1c825d49c9e0a7986cd4c3716717971c0792a8841ce3c117575c5673",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40038848",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:67e779015a1777bb6265cadf4e8ca79db2856c9f6ac058106d5fef43461908ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40038849",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:a1e2dac6ca269fb3be3401521f5fde0796ebd93de3d035406cf3a579d8952c0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40038850",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Bewirtschaftung.lean"
+      ],
+      "hash": "sha256:bd92eae9c45b06e040c94672f8ead0d953869d87fb253ddbc80d2e4e59cb7b99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40045595",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Aufseher.lean"
+      ],
+      "hash": "sha256:084a58cdf548ab9b6f3a73a8fa38005f7261f9c11c833f36a7ca7a02daafab92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40007525",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean"
+      ],
+      "hash": "sha256:f71c41fca3d0f48c4a4ecf2502c9381384ee7700c1d1b84ec01cb78681f5a38a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40045597",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Aufseher.lean",
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean"
+      ],
+      "hash": "sha256:441dd3e0f2c849ad74f11afbe35bab3ce96e0562a8c5175fd39bd22da05047cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40038853",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:f5e1b00a7ebdd5d48f8c73f4b337830699b58109dd8c65d51527dbdeeaf2981a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40042194",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:2f204df9e2a876ff21392ccc12e139bc7d613c5d9bf20146dcac0558bcbe73cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LVB40042195",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:0898ea9f6e6c1bec951a3c0e02b31ddb47597e14236a5df40192f81f027be288",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29b",
+      "dokumentnummer": "LVB40045091",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:89fdad49c44afd58764815c7d821cba66dcbac577f44e11da3e398fef09fd77b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "LVB40038858",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:25b4db4c0ac5519c663df594bbd4da5abe6540a75546b84843939f1ae5f7d5fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LVB40041925",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean"
+      ],
+      "hash": "sha256:c33309a02ff14fe2604e06b26deda6e851e04c6426f8d7f509930eca5393a872",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LVB40042197",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Verfahren.lean"
+      ],
+      "hash": "sha256:bd8a31fc0d28ced7a3c0b8834671627defd40bc76890b167eafd23483e0945b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40045599",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Erlaubnis.lean"
+      ],
+      "hash": "sha256:df9a700f2a202c60aa6d873c586df354a3dd4e04c5ad5d7b6ffdad7f95a11547",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
     }
   ]
 }

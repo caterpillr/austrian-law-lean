@@ -53,7 +53,7 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20012653/p28/abs1: Umschreibung der Berufsausübung durch Verweis auf die Berufsbilder (§§ 4 bis 24): Katalog.
+* @nicht-modelliert 20012653/p28/abs1: Umschreibung der Berufsausübung durch Verweis auf die Berufsbilder (§§ 4 bis 24): die Ziffern und die Anordnung in `MTDG/Kompetenzen.lean` und `MTDG/Anordnung.lean`.
 * @nicht-modelliert 20012653/p28/abs3: Telemedizin: „kann erfolgen“ unter der Bedingung der Vertretbarkeit, Aufklärung; keine Zahl und keine Frist.
 * @nicht-modelliert 20012653/p30/abs1: Begriff des Berufssitzes (Ort); Tatsachenfrage, Eingabe.
 * @nicht-modelliert 20012653/p30/abs5/satz1: Pflicht, den Berufssitz hygienisch zu halten; die Folge eines Mangels steht in `massnahme`.
@@ -72,12 +72,11 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 * @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren: Eingabe `anhaengig` in `MTDG/Anerkennung.lean`.
 * @nicht-modelliert 20012653/p59/abs5: in `MTDG/Pflichten.lean`.
 * @nicht-modelliert 20012653/p60/abs1: Inkrafttreten am 1. September 2024: als `inkrafttreten` geführt.
-* @nicht-modelliert 20012653/p60/abs2: §§ 4 ff Z 4 (Verordnung von Arzneimitteln) erst ab 1. September 2025: Berufsbilder, nicht modelliert.
 * @nicht-modelliert 20012653/p60/abs3: Außerkrafttreten des MTD-Gesetzes 1992 mit Ausnahme seines § 3 Abs 5: Folge für das alte Gesetz.
 * @nicht-modelliert 20012653/p60/abs4: Außerkrafttreten von § 3 Abs 5 MTD-Gesetz 1992 am 31. August 2027: das alte Gesetz ist nicht gelesen.
 * @nicht-modelliert 20012653/p57/abs1/satz1: Strafrahmen bis 5 000 Euro: `MTDG.Berechtigung.hoechststrafeMTDG`.
 * @nicht-modelliert 20012653/p57/abs1/z3: Titelführung: `MTDG/Berechtigung.lean`.
-* §§ 25, 26 (Tätigkeiten, die § 57 Abs 1 Z 1 ausnimmt), die §§ 32 und 33 (Berufspflichten, Zusammenarbeit: ohne Schwelle).
+* § 25 (allgemeine Kompetenzen: Katalog). § 26 und die §§ 32 und 33 stehen in `MTDG/Notfall.lean`.
 * §§ 57 Abs 1 Z 1 in Verbindung mit anderen Gesetzen: ob eine andere gesetzliche Vorschrift berechtigt, ist Teil der Eingabe `berechtigt`.
 
 Keine Rechtsauskunft. Siehe README.

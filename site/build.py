@@ -2087,6 +2087,8 @@ FRAGEN_GRUPPE = {
     "PsychologenAnerkennung": 1,  # AustrianLawLean/Fragen/PsychologenAnerkennung.lean (PsychG §§ 12a bis 12j)
     "PsychotherapieAusbildung": 1,
     "MtdBerufsausuebung": 1,  # AustrianLawLean/Fragen/MtdBerufsausuebung.lean
+    "MtdKompetenzen": 1,  # AustrianLawLean/Fragen/MtdKompetenzen.lean
+    "FischereiVorarlberg": 4,  # AustrianLawLean/Fragen/FischereiVorarlberg.lean (Fischen in Vorarlberg)
     "BerufsreifepruefungLehrgang": 2,  # AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean
     "FSVGPensionsfonds": 2,  # AustrianLawLean/Fragen/FSVGPensionsfonds.lean
     "TirMindestsicherungVerfahren": 2,  # AustrianLawLean/Fragen/TirMindestsicherungVerfahren.lean
