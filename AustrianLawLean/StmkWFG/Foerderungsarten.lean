@@ -254,21 +254,22 @@ def rueckzahlungszinsBp (stichtag : Datum) (basiszinsBp : Int) : Option Int :=
 def zinsenzuschussEinzustellen (stichtag : Datum) (darlehenGekuendigt auflagenVerletzt : Bool) : Option Bool :=
   if Datum.lt stichtag fassung1999 then none else some (darlehenGekuendigt || auflagenVerletzt)
 
-/-- § 56 Zitat in `AustrianLawLean.StmkWFG.Kuendigung`: Fassung des § 47 Abs 8 ab dem 1. September 2016. -/
+/-- Beginn der gelesenen Fassung des § 47 (1. September 2016); für frühere Tage ist der Wortlaut nicht gelesen. -/
 def fassung47 : Datum := ⟨2016, 9, 1⟩
 
 /-- § 39a Abs 2: Beiträge sind zurückzuzahlen, wenn Bedingungen oder Auflagen nicht erfüllt werden; bei widmungswidriger Verwendung
     ordnet § 47 Abs 8 die Rückzahlung von Förderungen an.
     @key p39a/abs2 -/
 def beitragZurueck (stichtag : Datum) (auflagenVerletzt widmungswidrig : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung2024 then none else some (auflagenVerletzt || (widmungswidrig && !Datum.lt stichtag fassung47))
+  if Datum.lt stichtag fassung2024 then none else some (auflagenVerletzt || widmungswidrig)
 
 /-- § 15 Abs 2: Förderungsbeiträge sind bei Kündigungsgründen nach § 13 Abs 1 und 3 zurückzuzahlen (§ 13 in
     `AustrianLawLean.StmkWFG.Kuendigung`; hier die Tatsache, dass ein solcher Grund vorliegt) und bei widmungswidriger Verwendung
-    (§ 47 Abs 8).
+    (§ 47 Abs 8); ohne Grund nach § 13 ist eine widmungswidrige Verwendung vor dem 1. September 2016 `none`.
     @key p15/abs2 -/
 def errichtungsbeitragZurueck (stichtag : Datum) (grundNachParagraph13 widmungswidrig : Bool) : Option Bool :=
-  if Datum.lt stichtag fassungWv then none else some (grundNachParagraph13 || (widmungswidrig && !Datum.lt stichtag fassung47))
+  if Datum.lt stichtag fassungWv || (!grundNachParagraph13 && widmungswidrig && Datum.lt stichtag fassung47) then none
+  else some (grundNachParagraph13 || widmungswidrig)
 
 /-! ## Sätze -/
 
@@ -343,5 +344,7 @@ example : beitragZurueck ⟨2026, 1, 1⟩ true false = some true := by decide
 example : beitragZurueck ⟨2024, 7, 24⟩ true false = none := by decide
 example : errichtungsbeitragZurueck ⟨2026, 1, 1⟩ false false = some false := by decide
 example : errichtungsbeitragZurueck ⟨2026, 1, 1⟩ false true = some true := by decide
+example : errichtungsbeitragZurueck ⟨2010, 1, 1⟩ false true = none := by decide
+example : errichtungsbeitragZurueck ⟨2010, 1, 1⟩ true true = some true := by decide
 
 end AustrianLawLean.StmkWFG.Foerderungsarten

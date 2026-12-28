@@ -131,6 +131,7 @@ inductive Massnahme where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 2: Sind alle Mieter des Hauses an die Vereinbarung gebunden? `mietgegenstaende` sind die bei der Vereinbarung vermieteten.
+    Wird ein selbständiger Trakt gesondert saniert (§ 52 Abs 3), zählen die Mietgegenstände des Trakts.
     `none` vor dem 1. Jänner 1993 und bei mehr Zustimmungen als vermieteten Mietgegenständen. Ohne Mehrheit ist es `false`; die Vereinbarung bindet dann jedenfalls nicht nach Abs 2.
     @key p52/abs2 -/
 def alleMieterGebunden (stichtag : Datum) (m : Massnahme) (allgemeineTeile belastungNachAufteilung : Bool)
@@ -156,6 +157,8 @@ structure Sanierung where
   umfassendeSanierung : Bool
   /-- Neuvermietung der Wohnung nach der umfassenden Sanierung (Abs 6, von dem Abs 6a abweicht). -/
   neuvermietung : Bool
+  /-- Abs 6 letzter Satz: innerhalb der Laufzeit der Hauptförderung und nicht nur der Einbau eines Personenaufzugs gefördert. -/
+  innerhalbAbs6 : Bool
   /-- Tag der Gewährung der Förderung. -/
   gewaehrt : Datum
   /-- Volle Jahre seit Bezug der Wohnung. -/
@@ -164,9 +167,9 @@ structure Sanierung where
   erschwert : Wertung
 
 /-- Abs 6a: zwei Drittel des Richtwerts bei vorrangiger Beitragsförderung, abweichend von Abs 6, also bei der Neuvermietung nach einer
-    umfassenden Sanierung. -/
+    umfassenden Sanierung und nur im Geltungsbereich des Abs 6. -/
 def deckel6a (stichtag : Datum) (s : Sanierung) : Bool :=
-  !Datum.lt stichtag fassung2019 && s.vorrangigBeitraege && s.umfassendeSanierung && s.neuvermietung
+  !Datum.lt stichtag fassung2019 && s.vorrangigBeitraege && s.umfassendeSanierung && s.neuvermietung && s.innerhalbAbs6
 
 /-- Abs 8: zwei Drittel für ab 1. Jänner 2023 gewährte Förderungen umfassender Sanierungen und Assanierungen. -/
 def deckel8 (stichtag : Datum) (s : Sanierung) : Bool :=
@@ -174,7 +177,7 @@ def deckel8 (stichtag : Datum) (s : Sanierung) : Bool :=
 
 /-- § 52 Abs 6a, 7, 8: Liegt der Hauptmietzins unter den Höchstgrenzen (Cent je Quadratmeter)? `ja` und `nein` nach den anwendbaren
     Grenzen, `offen`, soweit es am erhöhten Schwierigkeitsgrad hängt. Die Abstellplätze sind nach Abs 8 nicht erfasst. Die Grenzen nach
-    Abs 6 sind nicht modelliert. `mietzins` ist ohne die daneben zulässige Erhaltungsrücklage; bei Abs 8 zählt die Küchen- und sonstige
+    Abs 6 sind nicht modelliert; wo Abs 6 ohne Abs 6a greift, ist die Antwort höchstens `offen`. `mietzins` ist ohne die daneben zulässige Erhaltungsrücklage; bei Abs 8 zählt die Küchen- und sonstige
     Erstausstattung mit. `none`, wenn keine der Grenzen anwendbar ist.
     @key p52/abs6a
     @key p52/abs7
@@ -189,7 +192,10 @@ def mietzinsSanierungZulaessig (stichtag : Datum) (s : Sanierung) (mietzins rich
       if !abs7 || innerhalb mietzins richtwert (1, 1) then .ja
       else if innerhalb mietzins richtwert (11, 10) then s.erschwert
       else .nein
-    some (Wertung.und w2 w7)
+    -- Greift Abs 6 ohne Abs 6a, kann die nicht modellierte Berechnung nach Abs 6 die Miete zusätzlich begrenzen.
+    let w6 : Wertung :=
+      if s.umfassendeSanierung && s.neuvermietung && s.innerhalbAbs6 && !deckel6a stichtag s then .offen else .ja
+    some (Wertung.und w2 (Wertung.und w7 w6))
 
 /-! ## Sätze -/
 
@@ -207,7 +213,7 @@ theorem drei_viertel_grenze :
 /-! ## Beispiele -/
 
 /-- Muster: Assanierung, 2024 gewährt, erschwert. -/
-def musterAssanierung : Sanierung := ⟨false, true, false, false, ⟨2024, 1, 1⟩, 0, .ja⟩
+def musterAssanierung : Sanierung := ⟨false, true, false, false, false, ⟨2024, 1, 1⟩, 0, .ja⟩
 
 example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ musterAssanierung 667 1000 = some .nein :=
   assanierung_ab_2023_zwei_drittel _ _ _ _ (by decide) (by decide)
@@ -220,10 +226,12 @@ example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ { musterAssanierung with g
     = some .ja := by decide
 example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ { musterAssanierung with gewaehrt := ⟨2022, 12, 31⟩, jahreSeitBezug := 15 } 2000 1000
     = none := by decide
-example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = some .nein := by decide
-example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, false, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
-example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, false, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
-example : mietzinsSanierungZulaessig ⟨2019, 2, 6⟩ ⟨true, false, true, true, ⟨2018, 1, 1⟩, 0, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, true, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = some .nein := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, true, false, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨false, true, true, true, true, ⟨2015, 1, 1⟩, 0, .ja⟩ 900 1000 = some .offen := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, false, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, false, true, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2019, 2, 6⟩ ⟨true, false, true, true, true, ⟨2018, 1, 1⟩, 0, .offen⟩ 700 1000 = none := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true true 10 = some (60, 100) := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true true 9 = some (2, 3) := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true false 50 = some (2, 3) := by decide

@@ -55,6 +55,9 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 
 * § 2 Z 1 bis 8, 11 und 14 (Begriffe Wohnung, Eigenheim, Nutzfläche, Familieneinkommen): Die Module nehmen sie als Eingabe.
 * § 2 Z 10 (Einkommensbegriff): Das Einkommen ist eine Zahl in Cent; was dazuzählt und was außer Ansatz bleibt, entscheidet der Aufrufer.
+* § 35 Abs 1 (V. Hauptstück): Bei der Förderung der Hausstandsgründung sind Familien mit drei oder mehr Kindern, Familien mit einem
+  behinderten Kind und Schwerbehinderte (mindestens 80 %) unter 40 den Jungfamilien gleichgestellt; `jungfamilie` prüft nur § 2 Z 13.
+  Die Jahresfrist des § 35 Abs 2 ist ebenfalls nicht modelliert.
 * Die Verlautbarungen über geänderte Beträge und die Durchführungsverordnung.
 * @nicht-modelliert 20000948/p2/t1: Einleitungssatz.
 * @nicht-modelliert 20000948/p2/z1: Begriff Wohnung (Nutzfläche); Eingabe.
@@ -178,6 +181,7 @@ def einkommenUnschaedlich : Nat × Nat → Wertung
 /-- § 2 Z 12: die vier Merkmale der begünstigten Person. `einkommen` ist das Ergebnis aus lit b; `verpflichtetZurNutzung` (lit c) und
     `verpflichtetZurAufgabe` (lit d, Aufgabe binnen sechs Monaten nach Bezug) sind die Erklärungen. Ohne die Verpflichtung zur Aufgabe
     kommt es auf die Ausnahme nach lit d Satz 2 an (`ausnahme`, das Ergebnis von `altwohnungBehalten`). `none` vor dem 1. Jänner 2002.
+    Wer keine bisherige Wohnung hat, muss nichts aufgeben: Die Eingabe zur Aufgabe ist dann `true`.
     @key p2/z12 -/
 def beguenstigt (stichtag : Datum) (volljaehrig : Bool) (einkommen : Wertung) (verpflichtetZurNutzung verpflichtetZurAufgabe : Bool)
     (ausnahme : Wertung) : Option Wertung :=
@@ -215,7 +219,7 @@ def unter (n : Nat) (geburt stichtag : Datum) : Bool :=
 def paarJung (a b stichtag : Datum) : Bool :=
   unter 40 a stichtag && unter 40 b stichtag && (unter 35 a stichtag || unter 35 b stichtag)
 
-/-- § 2 Z 13: Jungfamilie am Stichtag. `none` vor dem 25. Juli 2024.
+/-- § 2 Z 13: Jungfamilie am Stichtag (ohne die Gleichstellung nach § 35 Abs 1). `none` vor dem 25. Juli 2024.
     @key p2/z13 -/
 def jungfamilie (stichtag : Datum) (h : Haushalt) : Option Bool :=
   if Datum.lt stichtag fassungZ13 then none

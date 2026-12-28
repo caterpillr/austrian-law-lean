@@ -39,7 +39,7 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 * **Ohne Zustimmung des Landes hilft auch eine leerstehende Wohnung nicht** (`ohne_zustimmung_kein_abgehen`): Abs 3a macht seine Anwendung von
   der Zustimmung abhängig.
 * **Höchstens zwei Anwendungen je Wohnung** (`dritte_anwendung_nie`).
-* **Beim Kauf durch den bisherigen Mieter zählt die Lage beim Mietvertrag** (`kauf_durch_mieter_zaehlt_mietbeginn`).
+* **Beim Kauf durch den bisherigen Mieter zählt die Lage beim Mietvertrag** (`kauf_durch_mieter_zaehlt_mietbeginn`, ausgewiesen).
 
 ## Nicht modelliert
 
@@ -51,7 +51,7 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Stmk WFG 1993 | `ohne_zustimmung_kein_abgehen`, `dritte_anwendung_nie`, `kauf_durch_mieter_zaehlt_mietbeginn`
+-- Modultabelle: § 8 Stmk WFG 1993 | `ohne_zustimmung_kein_abgehen`, `dritte_anwendung_nie`
 
 namespace AustrianLawLean.StmkWFG.Nutzung
 
@@ -77,7 +77,8 @@ inductive Erwerber where
 
 /-- § 8 Abs 1 und 6: Darf die geförderte Wohnung in das Wohnungseigentum dieser Person übertragen werden? Eine natürliche Person muss
     sich außerdem verpflichten, ausschließlich diese Wohnung für ihr dringendes Wohnbedürfnis zu verwenden (`verpflichtet`, Abs 6).
-    `none` vor dem 1. Jänner 2024.
+    `beguenstigt` ist nach Abs 5 beim ersten Vertrag zu beurteilen; bei Übertragung an im selben Haushalt lebende nahestehende Personen
+    entfällt nach § 53 Abs 2a die Prüfung des Familieneinkommens. `none` vor dem 1. Jänner 2024.
     @key p8/abs1
     @key p8/abs6 -/
 def uebertragungZulaessig (stichtag : Datum) (e : Erwerber) (verpflichtet : Bool) : Option Bool :=
@@ -102,18 +103,23 @@ inductive Miete where
   | anBehindertenbetreuung (vermieterGemeindeOderGbv : Bool)
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 3 und 6: Zulässigkeit der Vermietung. Ohne die Verpflichtung des Mieters zur ausschließlichen Nutzung (`verpflichtet`,
-    Abs 6) ist sie unzulässig. Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
+/-- § 8 Abs 3 und 6: Zulässigkeit der Vermietung. Vermietung an eine Person ohne deren Verpflichtung zur ausschließlichen Nutzung
+    (`verpflichtet`, Abs 6) ist unzulässig; bei juristischen Mietern ist ohne sie `offen`. `ausnahme`: Von Abs 3 ist nach Abs 3a
+    abzusehen oder die Vermietung ist nach Abs 4 bewilligt; dann ist sie an nicht Begünstigte nicht ausgeschlossen (`offen`). Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
     Beschränkung auf Dienstnehmer entfällt, und die Bedingung „begünstigte Personen“ steht im Satz über die Dienstnehmer: `offen`.
     `none` vor dem 1. Jänner 2024.
     @key p8/abs3 -/
-def vermietungZulaessig (stichtag : Datum) (m : Miete) (verpflichtet : Bool) : Option Wertung :=
+def vermietungZulaessig (stichtag : Datum) (m : Miete) (verpflichtet ausnahme : Bool) : Option Wertung :=
   if Datum.lt stichtag fassung8 then none
-  else some (if !verpflichtet then .nein else match m with
-    | .anPerson b => if b then .ja else .nein
-    | .zurWeitergabeAnDienstnehmer v b => if v && b then .ja else .nein
-    | .anKoerperschaft v b => if !v then .nein else if b then .ja else .offen
-    | .anBehindertenbetreuung v => if v then .ja else .nein)
+  else
+    -- Abs 6 trifft den Mieter; bei juristischen Mietern sagt der Text nicht, wer sich verpflichtet.
+    let abs6 : Wertung := if verpflichtet then .ja else .offen
+    some (match m with
+      | .anPerson b =>
+        if !b && ausnahme then .offen else if b && verpflichtet then .ja else .nein
+      | .zurWeitergabeAnDienstnehmer v b => Wertung.und (if v && b then .ja else .nein) abs6
+      | .anKoerperschaft v b => Wertung.und (if !v then .nein else if b then .ja else .offen) abs6
+      | .anBehindertenbetreuung v => Wertung.und (if v then .ja else .nein) abs6)
 
 /-- Ergebnis des Abs 3a. -/
 inductive Absehen where
@@ -171,7 +177,7 @@ theorem dritte_anwendung_nie (s : Datum) (h : Datum.lt s fassung8a = false) (m n
 
 example : abgehen ⟨2026, 1, 1⟩ 12 true true 2 = some .nein := dritte_anwendung_nie _ (by decide) _ _ _ _ (by decide)
 
-/-- Beim Kauf durch den bisherigen Mieter ändert die Lage beim Kauf nichts am Ergebnis. -/
+/-- Beim Kauf durch den bisherigen Mieter ändert die Lage beim Kauf nichts am Ergebnis (ausgewiesen, folgt aus der Definition). -/
 theorem kauf_durch_mieter_zaehlt_mietbeginn (s : Datum) (mietbeginn : Bool) :
     bewerberEignung s .kaufDurchMieter mietbeginn true = bewerberEignung s .kaufDurchMieter mietbeginn false := rfl
 
@@ -186,16 +192,18 @@ example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv true) true = 
 example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv false) true = some false := by decide
 example : uebertragungZulaessig ⟨2026, 1, 1⟩ .sonstige true = some false := by decide
 example : uebertragungZulaessig ⟨2023, 12, 31⟩ .sonstige true = none := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) true = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true true) true = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer false true) true = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true false) true = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true true) true = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true false) true = some .offen := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft false true) true = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) true = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung false) true = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) true false = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true true) true false = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer false true) true false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true false) true false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true true) true false = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true false) true false = some .offen := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft false true) true false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) true false = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung false) true false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true true = some .offen := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) false false = some .offen := by decide
 example : abgehen ⟨2026, 1, 1⟩ 6 true true 1 = some .abzusehen := by decide
 example : abgehen ⟨2026, 1, 1⟩ 5 true true 0 = some .nein := by decide
 example : abgehen ⟨2026, 1, 1⟩ 6 false true 0 = some .nein := by decide
@@ -204,6 +212,6 @@ example : bewerberEignung ⟨2026, 1, 1⟩ .miete false true = some false := by 
 example : bewerberEignung ⟨2026, 1, 1⟩ .ersterVertragKaufOderAnwartschaft false true = some true := by decide
 example : bewerberEignung ⟨2023, 12, 31⟩ .miete true true = none := by decide
 example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) false = some false := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) false = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) false false = some .nein := by decide
 
 end AustrianLawLean.StmkWFG.Nutzung
