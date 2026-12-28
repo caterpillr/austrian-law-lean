@@ -6,7 +6,8 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001504, abgerufen am 28. Dezember 2026
 (letzte Änderung LGBl. Nr. 83/2026). Dokumentnummern (LST…): § 1 LST40036602 (ab 14. 9. 2026),
 § 2 LST40031021 (ab 11. 9. 2023), § 3 LST40031022 (ab 1. 1. 2024), § 5 LST40025153 und § 6 LST40025154
-(ab 14. 9. 2020), § 8 LST40036613 (ab 14. 9. 2026), § 13 LST40025161 (ab 14. 9. 2020).
+(ab 14. 9. 2020), § 8 LST40036613 (Fassung ab 14. 9. 2026; der Betrag des Abs 1 gilt seit 11. 9. 2023), § 13 LST40025161
+(ab 14. 9. 2020).
 
 § 5 Abs 1 StKBFG (Wortlaut, Auszug): „Die Mindestzahlen der eingeschriebenen Kinder haben in den einzelnen
 Gruppen zu betragen: a) Kinderkrippen: drei b) Kindergärten: zehn c) Horte: acht d) Kinderhäuser: 16
@@ -48,31 +49,43 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 8 (Pflichtjahr-Beitragsersatz, 150,54 Euro) ist in der Fassung vom 14. September 2026 (LGBl. Nr. 83/2026) ab diesem
-Tag geltend; vorher galt eine andere Fassung (LGBl. Nr. 71/2023), die nicht geprüft ist. §§ 5, 6 und 13 gelten laut
-RIS seit 14. September 2020, § 2 seit 11. September 2023, § 3 seit 1. Jänner 2024. Die Beträge sind nominal.
+§ 8 Abs 1 (Pflichtjahr-Beitragsersatz, 150,54 Euro) gilt laut § 29a Abs 1 Z 1 seit 11. September 2023 (LGBl. Nr. 71/2023).
+Die Fassung vom 14. September 2026 (LGBl. Nr. 83/2026) nennt in § 29a Abs 7 für § 8 nur Abs 3 (Aufbewahrung der Daten);
+der Betrag des Abs 1 ist danach nicht neu gefasst. §§ 5, 6 und 13 gelten laut RIS seit 14. September 2020, § 2 seit
+11. September 2023, § 3 seit 1. Jänner 2024. Die Beträge sind nominal; die Wertsicherung nach § 8 Abs 4 ist nicht gerechnet.
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Abgefragt am 28. Dezember 2026 (Landesverwaltungsgericht Steiermark). ‚Pflichtjahr UND Beitragsersatz‘: ein Treffer,
+ECLI:AT:LVWGST:2022:LVwG.41.25.7341.2022 (7. November 2022): Die Beschwerde gegen die Ablehnung einer Kostenerstattung für
+das Kindergartenjahr wird abgewiesen; die Entscheidung beschreibt den Beitragsersatz des StKBFG 2019 »pro vollem Betreuungsmonat
+für höchstens zehn Monate«. Sie bestätigt die Obergrenze von § 8 Abs 2, entscheidet aber keine der offenen Lesarten; ihr
+Gegenstand ist ein Anspruch der Eltern nach dem StKBBG, kein Anspruch der Erhalterin auf Beitragsersatz. ‚Baukosten UND
+Rückzahlung UND Steiermark‘ (ein Treffer, Tirol, nicht einschlägig) und ‚Kinderbildungs- UND -betreuungseinrichtung UND
+Steiermark‘ (10 Treffer, Normen des StKBBG, des BehindertenG und des SUG, keine zu § 13 StKBFG) geben zur Rückzahlung nichts her;
+§ 13 Abs 3 und 4 bleibt bei den Lesarten im Befund.
 
 ## Befunde
 
-* **Die Mindestzahl für den Ganztag ist kleiner als für die Gruppe.** Ein Kindergarten braucht zehn
-  eingeschriebene Kinder für die Förderung, für den Ganztag genügen fünf ganztags eingeschriebene. Nur
-  Kinder mit mindestens 40 Wochenstunden oder ausschließlich am Nachmittag zählen dafür
-  (`kindergarten_mindestzahl`, `ganztag_zaehlt_ab_40_stunden`).
+* **Beim Kindergarten ist die Mindestzahl für den Ganztag kleiner als für die Gruppe.** Die Gruppe braucht zehn
+  eingeschriebene Kinder für die Förderung, der Ganztag fünf ganztags eingeschriebene (`kindergarten_mindestzahl`,
+  `ganztag_fuenf`). Nur Kinder mit mindestens 40 Wochenstunden oder ausschließlich am Nachmittag zählen dafür
+  (`ganztag_zaehlt_ab_40_stunden`). Bei der Krippe ist die Zahl gleich (drei). Für die heilpädagogischen Gruppen
+  schweigt § 5 Abs 2 (`ganztag_heilpaed_nicht_geregelt`).
 * **Integrationsgruppen brauchen beide Zahlen.** Vier Kinder mit besonderen Erziehungsansprüchen allein
   genügen nicht; es müssen sechs ohne solche Ansprüche hinzukommen (`integration_beide_zahlen`).
 * **Eine zu kurze Öffnung senkt die Förderform, sie beendet sie nicht** (§ 6 Abs 2). Eine erweiterte
   Ganztagsgruppe mit elf Stunden am Tag gilt als Ganztagsgruppe (`oeffnung_naechstniedriger`).
 * **Der Pflichtjahr-Beitragsersatz ist bei höchstens zehn Monaten gedeckelt.** Die Summe bleibt auch bei
   mehr Betriebsmonaten bei zehn Monatsbeträgen (`pflichtjahr_hoechstens_zehn`).
-* **Unter 30 Wochenstunden regelt § 8 die Kostenfrage nicht.** Das Modell sagt dort „nicht geregelt“
-  und nicht „erlaubt“ (`kostenbeitrag_grenze_30`).
-* **Die Rückzahlung der Baukosten ist nur bei Stilllegung von mehr als zwei Jahren offen.** Bis zwei
-  Stilllegungsjahre bleibt die Pflicht aus, wenn insgesamt zehn Betriebsjahre erreicht werden; für
-  Stilllegungen über zwei Jahre schweigt der Text (`rueckzahlung_stilllegung_offen`).
+* **Unter 30 Wochenstunden regelt § 8 die Kostenfrage nicht.** Das Modell sagt dort ‚nicht geregelt‘
+  und nicht ‚erlaubt‘ (`kostenbeitrag_grenze_30`).
+* **Die Rückzahlung der Baukosten ist offen, wo der Text schweigt.** Mit zehn Betriebsjahren wird nichts
+  zurückgezahlt, bis zwei Stilllegungsjahre bleiben es so (`rueckzahlung_grenze`, `rueckzahlung_stilllegung_bis_zwei`).
+  Für eine Stilllegung von mehr als zwei Jahren schweigt der Text (`rueckzahlung_stilllegung_offen`). Unter zehn
+  Betriebsjahren ist die Rückzahlung anteilig (§ 13 Abs 3). Bei einer vorzeitigen Schließung von außen entfällt sie nach
+  § 13 Abs 4 nur, soweit die Liegenschaft nicht anderweitig genutzt werden kann; den Anteil nennt der Text nicht, also
+  `offen` (`rueckzahlung_vorzeitig_offen`).
 
 ## Nicht modelliert
 
@@ -81,8 +94,11 @@ Nicht abgefragt.
   ein Schema brauchen; nicht in diesem Modul.
 * **Wertsicherung** der Beträge (§ 2 Abs 3, § 3 Abs 2, § 8 Abs 4, § 28 Abs 3): alle Beträge gelten
   nominal, wie im Gesetzestext genannt; Anpassungen sind nicht geprüft.
-* **Einnahmen-Ausgaben-Prüfung und Bedarf** (§ 4 Abs 1 lit a und d) und die Voraussetzungen des StKBBG
-  (Personalausstattung, § 50 Abs 1 lit b, Heilpädagogische Gruppen mit sechs Stunden, § 6 Abs 1 Z 4).
+* **Einnahmen-Ausgaben-Prüfung und Bedarf** (§ 4 Abs 1 lit a und d); **Ausnahmegenehmigungen** der Landesregierung
+  (§ 4 Abs 1 lit b, Abs 4) sind eine Eingabe, das Modell rechnet ohne sie. Dazu die Voraussetzungen des StKBBG
+  (Personalausstattung, § 50 Abs 1 lit b, Heilpädagogische Gruppen mit sechs Stunden).
+* **Überbrückungshilfe** der Tagesmütter (§ 3 Abs 5 und 6: 5,69 Euro je Stunde, 100 bis 407 Betreuungsstunden im Monat),
+  **Nachmittagsbetreuung** (§ 1 Abs 7: 190 Euro monatlich) und **Ausschluss, Rückzahlung und Kürzung** (§ 4 Abs 2 bis 5).
 * **Baukosten-Förderung** (§§ 12 bis 15 ohne Rückzahlung): ohne Rechtsanspruch, nach Richtlinien.
 * **Fortbildung** (§ 23), **Modellversuche** (§ 23a), **Datenverarbeitung** (§ 24), **Übergangsbestimmungen**
   (§ 28, Entgelterhöhung 2020).
@@ -124,9 +140,18 @@ nur am Nachmittag. -/
 def ganztagsKind (wochenstunden : Nat) (nurNachmittag : Bool) : Bool :=
   decide (40 ≤ wochenstunden) || nurNachmittag
 
-/-- § 5 Abs 2 erster Satz: Mindestzahl der ganztags eingeschriebenen Kinder (Krippe drei, sonst fünf). -/
-def erfuelltGanztag (krippe : Bool) (ganztagsKinder : Nat) : Bool :=
-  decide ((if krippe then 3 else 5) ≤ ganztagsKinder)
+/-- § 5 Abs 2 erster Satz: Mindestzahl der ganztags eingeschriebenen Kinder. Krippe drei; Kindergarten, Hort,
+Kinderhaus und Alterserweiterte Gruppe fünf. Für die heilpädagogischen Gruppen (kooperativ, Integration,
+integrative Zusatzbetreuung) nennt der Text keine Zahl: `none`. -/
+def erfuelltGanztag : Gruppe → Nat → Option Bool
+  | .krippe, n => some (decide (3 ≤ n))
+  | .kindergarten, n => some (decide (5 ≤ n))
+  | .hort, n => some (decide (5 ≤ n))
+  | .kinderhaus, n => some (decide (5 ≤ n))
+  | .alterserweitert, n => some (decide (5 ≤ n))
+  | .kooperativ, _ => none
+  | .integration, _ => none
+  | .integrativeZusatz, _ => none
 
 /-- § 6 Abs 1: Öffnungsform. -/
 inductive Form where
@@ -173,7 +198,7 @@ inductive Kostenbeitrag where
 
 /-- § 8 Abs 1 Z 2: ab 30 Wochenstunden wird kein Kostenbeitrag eingehoben, außer in den Hauptferien
 (dort können Beiträge für jedes Ausmaß eingehoben werden). Ohne Pflichtjahr gilt § 8 nicht. Unter
-30 Wochenstunden schweigt § 8: „nicht geregelt“, nicht „erlaubt“. -/
+30 Wochenstunden schweigt § 8: ‚nicht geregelt‘, nicht ‚erlaubt‘. -/
 def kostenbeitrag (imPflichtjahr : Bool) (wochenstunden : Nat) (hauptferien : Bool) : Kostenbeitrag :=
   if !imPflichtjahr then .nichtVonDerRegelErfasst
   else if hauptferien then .befugtInHauptferien
@@ -185,8 +210,8 @@ geringen Kinderzahlen. -/
 def pflichtjahrAnspruch (gruppeFoerdert nurWegenKinderzahl : Bool) : Bool :=
   gruppeFoerdert || nurWegenKinderzahl
 
-/-- § 8 Abs 1: monatlicher Pflichtjahr-Beitragsersatz je Kind, 150,54 Euro in Cent (Grundbetrag; die
-Wertsicherung nach Abs 4 ist nicht gerechnet). -/
+/-- § 8 Abs 1: monatlicher Pflichtjahr-Beitragsersatz je Kind, 150,54 Euro in Cent. Das ist der Grundbetrag
+(nominal), nicht der Zahlbetrag: die Wertsicherung nach Abs 4 ist nicht gerechnet. -/
 def pflichtjahrBetragCent : Nat := 15054
 
 /-- § 8 Abs 2: höchstens zehn volle Betriebsmonate im Jahr. -/
@@ -203,12 +228,15 @@ inductive Rueckzahlung where
   | offen
   deriving DecidableEq
 
-/-- § 13 Abs 2 Z 3, Abs 3 und Abs 4. Reihenfolge: zuerst die Pflicht nach Abs 3 (weniger als zehn Jahre: anteilig), dann die Stilllegung. `betriebsJahre`: Jahre des Betriebs, `stilllegungJahre`:
-zusammenhängende Jahre ohne Betrieb. Lesart: „abgestuft nach Jahren aliquot“ heißt, dass jedes
-fehlende Betriebsjahr einem Zehntel entspricht. -/
+/-- § 13 Abs 2 Z 3, Abs 3 und Abs 4. `betriebsJahre`: Jahre des Betriebs, `stilllegungJahre`: zusammenhängende
+Jahre ohne Betrieb, `vorzeitigVonAussen`: Schließung, die nicht im Einflussbereich der Förderungswerberin liegt.
+Mit zehn Betriebsjahren gibt es nach Abs 3 keine Rückzahlung; bis zwei Stilllegungsjahre ändert das nichts, über zwei
+schweigt der Text (`offen`). Unter zehn Betriebsjahren ist anteilig zurückzuzahlen, jedes fehlende Betriebsjahr ein
+Zehntel (Lesart: ‚abgestuft nach Jahren aliquot‘). Bei vorzeitiger Schließung von außen entfällt die Rückzahlung nur
+insoweit, als die Liegenschaft nicht anderweitig genutzt werden kann; den Anteil nennt der Text nicht (`offen`). -/
 def rueckzahlung (betriebsJahre stilllegungJahre : Nat) (vorzeitigVonAussen : Bool) : Rueckzahlung :=
-  if vorzeitigVonAussen then .offen
-  else if 10 ≤ betriebsJahre then (if 2 < stilllegungJahre then .offen else .keine)
+  if 10 ≤ betriebsJahre then (if 2 < stilllegungJahre then .offen else .keine)
+  else if vorzeitigVonAussen then .offen
   else .anteilig (10 - betriebsJahre)
 
 /-- § 3 Abs 1: Förderung der Arbeitgeberin oder des Arbeitgebers von Tageseltern. -/
@@ -222,15 +250,25 @@ def tagesmutterBetragCent (stunden : Nat) : Nat := 388 * stunden
 /-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
 
-/-- Stichtag: der Betrag des § 8 Abs 1 (150,54 Euro) gilt laut RIS ab 14. September 2026; vor diesem Tag keine Aussage. -/
-def pflichtjahrSummeAm (stichtag volleMonate : Nat) : Option Nat :=
-  if stichtag < datumKey 2026 9 14 then none else some (pflichtjahrSumme volleMonate)
+/-- Stichtag: der Grundbetrag des § 8 Abs 1 (150,54 Euro) gilt laut § 29a Abs 1 Z 1 ab 11. September 2023;
+vor diesem Tag keine Aussage. Nominal, wie `pflichtjahrSumme`: die Wertsicherung nach Abs 4 ist nicht gerechnet. -/
+def pflichtjahrGrundbetragAm (stichtag volleMonate : Nat) : Option Nat :=
+  if stichtag < datumKey 2023 9 11 then none else some (pflichtjahrSumme volleMonate)
 
 /-! ## Sätze und Beispiele -/
 
 /-- Grenzen § 5 Abs 1 (Kindergarten): neun Kinder genügen nicht, zehn genügen. -/
 theorem kindergarten_mindestzahl : erfuelltMindestzahl .kindergarten 0 9 = false ∧
     erfuelltMindestzahl .kindergarten 0 10 = true := by decide
+
+/-- § 5 Abs 2: beim Kindergarten braucht der Ganztag fünf ganztags eingeschriebene Kinder, die Gruppe zehn
+eingeschriebene; vier reichen nicht, fünf genügen. -/
+theorem ganztag_fuenf : erfuelltGanztag .kindergarten 4 = some false ∧
+    erfuelltGanztag .kindergarten 5 = some true ∧ erfuelltGanztag .krippe 3 = some true := by decide
+
+/-- § 5 Abs 2 nennt die heilpädagogischen Gruppen nicht: der Text entscheidet nichts (`none`). -/
+theorem ganztag_heilpaed_nicht_geregelt : erfuelltGanztag .integration 9 = none ∧
+    erfuelltGanztag .kooperativ 0 = none := by decide
 
 /-- Grenzen § 5 Abs 2 (Ganztag): 40 Wochenstunden zählen, 39 nicht; die Nachmittagseinschreibung zählt immer. -/
 theorem ganztag_zaehlt_ab_40_stunden : ganztagsKind 39 false = false ∧ ganztagsKind 40 false = true ∧
@@ -272,8 +310,10 @@ theorem rueckzahlung_stilllegung_bis_zwei : rueckzahlung 10 2 false = .keine := 
 /-- § 13: über zwei Stilllegungsjahre schweigt der Text: offen. -/
 theorem rueckzahlung_stilllegung_offen : rueckzahlung 10 3 false = .offen := by decide
 
-/-- § 13 Abs 4: bei einer vorzeitigen Schließung von außen ist der Teilbetrag nicht berechnet: offen. -/
-example : rueckzahlung 4 0 true = .offen := by decide
+/-- § 13 Abs 4: bei einer vorzeitigen Schließung von außen unter zehn Betriebsjahren ist der Teilbetrag nicht
+berechnet: offen. Mit zehn Betriebsjahren gibt es keine Rückzahlung, die Abs 4 mindern könnte: keine. -/
+theorem rueckzahlung_vorzeitig_offen : rueckzahlung 4 0 true = .offen ∧ rueckzahlung 12 0 true = .keine := by
+  decide
 
 /-- § 3 Abs 1: 100 Stunden im Monat und mindestens fünf Wochenstunden je Kind. -/
 theorem tagesmutter_grenzen : tagesmutterFoerderungFestgestellt 99 5 true = false ∧
@@ -287,10 +327,10 @@ example : tagesmutterBetragCent 100 = 38800 := by decide
 theorem zuzahlung_nur_ganztag : zuzahlungCent .halbtag = none ∧ zuzahlungCent .ganztag = some 30000 := by
   decide
 
-/-- Stichtag: am 13. September 2026 noch keine Aussage, am 14. September 2026 gilt der Betrag. -/
-theorem pflichtjahr_stichtag : pflichtjahrSummeAm (datumKey 2026 9 13) 10 = none ∧
-    pflichtjahrSummeAm (datumKey 2026 9 14) 10 = some 150540 := by decide
+/-- Stichtag: am 10. September 2023 noch keine Aussage, am 11. September 2023 gilt der Grundbetrag. -/
+theorem pflichtjahr_stichtag : pflichtjahrGrundbetragAm (datumKey 2023 9 10) 10 = none ∧
+    pflichtjahrGrundbetragAm (datumKey 2023 9 11) 10 = some 150540 := by decide
 
 end AustrianLawLean.StKBFG.Betreuung
 
--- Modultabelle: § 2 Abs 1, § 3, § 5 Abs 1 und 2, § 6, § 8 Abs 1 und 2, § 13 Abs 3 StKBFG 2019 | `erfuelltMindestzahl`, `gebuehrt`, `kostenbeitrag`, `rueckzahlung`
+-- Modultabelle: § 2 Abs 1, § 3 Abs 1 und 2, § 5 Abs 1 und 2, § 6, § 8 Abs 1 und 2, § 13 Abs 3 und 4 StKBFG 2019 | `erfuelltMindestzahl`, `gebuehrt`, `kostenbeitrag`, `rueckzahlung`
