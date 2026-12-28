@@ -33,7 +33,7 @@ echte Rechnung tragen Sie <b>alle</b> Parteien ein, auch die kleinen: Die 4 % be
 
 Der Strich am Schieberegler ist die Vier-Prozent-Hürde. Liegt eine Partei darunter, kann sie mit einem **Grundmandat** trotzdem
 hineinkommen: Dafür muss sie in einem der 39 Regionalwahlkreise direkt ein Mandat gewinnen.
-Im Bild haben Grundmandate einen hellen Kern, offene Kreise werden gelost. Wie viele Grundmandate eine Partei hat, hängt vom Ergebnis
+Ringe im Bild sind Grundmandate, dünne Kreise werden gelost. Wie viele Grundmandate eine Partei hat, hängt vom Ergebnis
 jedes Wahlkreises ab: Die App nimmt sie nach den Stimmen an, bis Sie im Dialog der Partei eigene Zahlen eintragen.
 
 ## Ein Bundesland

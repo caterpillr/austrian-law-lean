@@ -141,7 +141,7 @@ for ort, text in (("Mandatsrechner", SEITE), ("Startseite", START)):
     if not satz or [z.replace("\u00a0", "") for z, _ in zeilen] != [t[0] for t in tupel(satz[0])] or ", ".join(m for _, m in zeilen) != satz[1]:
         fehler.append(f"{ort}: Beispielzeilen weichen von `rechner_beispiele` ab")
 
-REST = "d5b4ffba9fba7979"
+REST = "a4bf4c180e3755da"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:

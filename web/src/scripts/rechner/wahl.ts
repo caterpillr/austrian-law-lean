@@ -152,7 +152,7 @@ export function einrichten(wurzel: HTMLElement): void {
   function rechnen() {
     const ein = eingabe(ps), gesamt = ein.reduce((a, p) => a + p.stimmen, 0), e = drittes(ein);
     const mandate = e.art === 'verteilt' ? e.mandate : ps.map(() => 0);
-    // je Partei ein Block, die Grundmandate zuerst (heller Kern); geloste Sitze am Ende
+    // je Partei ein Block, die Grundmandate zuerst (Ringe); geloste Sitze am Ende
     const belegt = mandate.flatMap((m, i) => Array.from({ length: m }, (_, k) => {
       const g = k < ein[i]!.grundmandate; return [`p${i % 8}${g ? ' grund' : ''}`, `${ein[i]!.name}: ${g ? 'Grundmandat' : 'weiteres Mandat'}`];
     }));
@@ -166,7 +166,7 @@ export function einrichten(wurzel: HTMLElement): void {
     [...liste.children].forEach((z, i) => {
       const p = ein[i]!, unter = p.stimmen > 0 && 25 * p.stimmen < gesamt, draussen = !ueberSperrklausel(p.stimmen, gesamt, p.grundmandate);
       z.classList.toggle('draussen', draussen);
-      z.querySelector('.stimmen')!.textContent = `${zahl(p.stimmen)} Stimmen`;
+      z.querySelector('.stimmen')!.innerHTML = `${zahl(p.stimmen)}<span> Stimmen</span>`;
       z.querySelector<HTMLElement>('.stimmen')!.hidden = unter;
       const chip = z.querySelector<HTMLElement>('.chip')!; chip.hidden = !unter; chip.setAttribute('aria-pressed', String(p.grundmandate > 0));
       chip.setAttribute('aria-label', `${p.name}: Grundmandat`);
@@ -256,7 +256,7 @@ export function landEinrichten(wurzel: HTMLElement): void {
       const summe = ps.reduce((a, p) => a + p.regional[k]!, 0);
       [...s.querySelectorAll('li')].forEach((z, i) => {
         const st = ps[i]!.regional[k]!, m = e.zeilen[i]!.regional[k]!;
-        z.querySelector('.stimmen')!.textContent = `${zahl(st)} Stimmen`; z.querySelector('.prozent')!.textContent = prozent(st, summe);
+        z.querySelector('.stimmen')!.innerHTML = `${zahl(st)}<span> Stimmen</span>`; z.querySelector('.prozent')!.textContent = prozent(st, summe);
         z.querySelector('output')!.textContent = String(m);
         z.querySelector('input')!.setAttribute('aria-valuetext', `${zahl(st)} Stimmen, ${mehrzahl(m, 'Grundmandat', 'Grundmandate')}`);
       });
@@ -266,7 +266,7 @@ export function landEinrichten(wurzel: HTMLElement): void {
     streifen.setAttribute('aria-label', ps.map((p, i) => `${p.name}: ${mehrzahl(e.zeilen[i]!.grundmandate, 'Grundmandat', 'Grundmandate')}, ${e.zeilen[i]!.zweites} im zweiten Verfahren`).join('; '));
     const g = e.zeilen.reduce((a, z) => a + z.grundmandate, 0), zw = e.zeilen.reduce((a, z) => a + z.zweites, 0);
     const ohne = ps.filter((p, i) => !e.zeilen[i]!.teilnahme && p.regional.some(Boolean)).map((p) => p.name).join(' und ');
-    aus.innerHTML = `<b>Ein Mandat kostet hier ${zahl(e.wahlzahl)} Stimmen.</b> ${mehrzahl(g, 'Grundmandat', 'Grundmandate')} (heller Kern), ${zw} im zweiten Verfahren (ganz gefüllt), `
+    aus.innerHTML = `<b>Ein Mandat kostet hier ${zahl(e.wahlzahl)} Stimmen.</b> ${mehrzahl(g, 'Grundmandat', 'Grundmandate')} (Ringe), ${zw} im zweiten Verfahren (voll), `
       + `${mehrzahl(e.restmandate, 'Mandat bleibt', 'Mandate bleiben')} für die bundesweite Verteilung (grau).${ohne ? ` Am zweiten Verfahren nicht dabei: ${esc(ohne)}.` : ''}`;
   }
   const fokus = (i: number) => requestAnimationFrame(() => kreise.querySelectorAll<HTMLElement>('.name')[i]?.focus());

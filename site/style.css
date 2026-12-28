@@ -366,10 +366,17 @@ details > summary { cursor: pointer; }
 .parteien [hidden] { display: none; }
 .parteien output { font-size: 1.35rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--farbe); }
 .parteien .draussen output { color: var(--muted); }
-.parteien .chip { justify-self: end; padding: .2rem .65rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); background: none; border: 1px solid var(--accent);
+.parteien .chip { justify-self: end; white-space: nowrap; padding: .2rem .65rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); background: none; border: 1px solid var(--accent);
   border-radius: 999px; cursor: pointer; }
 .parteien .chip[aria-pressed=true] { color: var(--bg); background: var(--accent); }
 .parteien .chip[aria-pressed=true]::before { content: "✓ "; }
+.parteien { container-type: inline-size; }
+@container (max-width: 25rem) {
+  .parteien li { grid-template-columns: minmax(0, 1fr) auto 3.6rem 2.2rem; gap: 0 .4rem; }
+  .parteien .stimmen span, .parteien .name svg { display: none; }
+  .parteien .name span { text-decoration: underline dotted; text-underline-offset: .2em; }
+  .parteien .chip { padding: .2rem .5rem; font-size: .82rem; } .parteien .chip[aria-pressed=true]::before { content: none; }
+}
 .parteien .schiene { position: relative; grid-column: 1 / -1; display: block; }
 .parteien input { display: block; width: 100%; height: 1.7rem; margin: 0; accent-color: var(--farbe); cursor: pointer; }
 /* die Vier-Prozent-Hürde: --h ist der Anteil an der Skala; 8px ist der halbe Knopf des Reglers */
