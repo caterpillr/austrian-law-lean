@@ -39,4 +39,7 @@ Ob die aufgeschriebenen Regeln dem Gesetz entsprechen, lässt sich nicht beweise
 
 <!-- WAS_LEAN_BEWEIST_ZAHLEN -->
 
+Bei den Codezeilen sind Leerzeilen und Kommentare nicht mitgezählt. Die Kommentare im Lean-Code stehen in einer eigenen Zeile:
+Mit ihnen prüft man, ob der Code zum Gesetz passt.
+
 Rechtsstand <!-- STAND -->. Viele bewiesene Sätze heißen nicht, dass das Modell das Gesetz trifft.
