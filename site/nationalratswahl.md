@@ -204,4 +204,4 @@ Tragen Sie dann <b>alle</b> Parteien ein, auch kleine und eine Zeile für „Son
 ## Was nicht dabei ist
 
 Amtliche Wahlergebnisse zeigt diese Seite nicht. Wie die Wahlbehörden organisiert sind und wie sie ihre Ergebnisse protokollieren und
-weitermelden, steht in der NRWO, ist aber nur teilweise modelliert. Alle Module finden Sie unter [Gesetze](module.html).
+weitermelden, steht in der NRWO, ist aber nur teilweise modelliert. Alle Paragraphen stehen auf der Seite zur [NRWO](gesetze/nrwo.html).
