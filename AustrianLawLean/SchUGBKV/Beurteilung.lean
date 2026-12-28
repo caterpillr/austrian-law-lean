@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 im RIS: „SchUG-BKV Kolloquium“ (VwGH, 3 Treffer), „SchUG-BKV § 32“ (VwGH, 3), „SchUG-BKV“ (BVwG, 32).
+Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Kolloquium‘ (VwGH, 3 Treffer), ‚SchUG-BKV § 32‘ (VwGH, 3), ‚SchUG-BKV‘ (BVwG, 32).
 
 * BVwG 10. 2. 2023, W128 2259755-1, ECLI:AT:BVWG:2023:W128.2259755.1.00: bestätigt das Ende nach § 32 Abs 1 Z 4, weil das
   Mindestausmaß in einem Wintersemester und dem folgenden Sommersemester nicht erbracht war. Die Entscheidung sagt nicht, ob die
@@ -62,10 +62,13 @@ dieser Zeiträume kein Ergebnis (`none`). § 27 Abs 2 gilt in der gelesenen Fass
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10010057/p21/abs1: Die Gesamtwürdigung der Leistungen durch den Lehrer; kein Rechenweg.
+* @nicht-modelliert 10010057/p21/abs3: Wunsch nach einer Leistungsfeststellung, rechtzeitig zu stellen; wann rechtzeitig ist, sagt der Text nicht in Zahlen.
 * @nicht-modelliert 10010057/p23/abs2: Wer prüft.
 * @nicht-modelliert 10010057/p23/abs3: Terminwunsch, „nach Möglichkeit“.
 * @nicht-modelliert 10010057/p23/abs4: Prüfungsformen.
 * @nicht-modelliert 10010057/p23/abs5: Prüfungsstoff (Katalog).
+* @nicht-modelliert 10010057/p23/abs6: Wer beurteilt, und der Verweis auf § 20 Abs 3 bis 6 (dort nicht geführt).
 * @nicht-modelliert 10010057/p23/abs8: Zuhörer.
 * @nicht-modelliert 10010057/p23/abs9: Aufzeichnungen.
 
@@ -215,6 +218,24 @@ def versaeumnisStichtag (tag : Datum) (erfasst : Bool) (w v : Nat) (o n a : Bool
 
 example : versaeumnisStichtag ⟨2016, 8, 31⟩ true 2 9 true true true = none ∧
     versaeumnisStichtag ⟨2016, 9, 1⟩ true 2 9 true true true = some .kolloquium := by decide +kernel
+
+/-! ## Erfolgreicher Abschluss der Ausbildung (§ 27 Abs 1) -/
+
+/-- @key 10010057/p27/abs1
+    § 27 Abs 1: Eine Ausbildung mit abschließender Prüfung ist mit deren Bestehen abgeschlossen, eine ohne sie, wenn jedes Modul
+    positiv ist. `alleModulePositiv` berücksichtigt Befreiungen (§ 13 Abs 4) und Anrechnungen (§ 30) schon. -/
+def ausbildungAbgeschlossen (mitAbschliessenderPruefung alleModulePositiv pruefungBestanden : Bool) : Bool :=
+  if mitAbschliessenderPruefung then pruefungBestanden else alleModulePositiv
+
+/-- Mit abschließender Prüfung reichen positive Module allein nicht; ohne sie kommt es auf keine Prüfung an. -/
+example : ausbildungAbgeschlossen true true false = false ∧ ausbildungAbgeschlossen false true false = true ∧
+    ausbildungAbgeschlossen true false true = true ∧ ausbildungAbgeschlossen false false true = false := by decide
+
+def ausbildungAbgeschlossenStichtag (tag : Datum) (mit module bestanden : Bool) : Option Bool :=
+  abTag ⟨2016, 9, 1⟩ tag (ausbildungAbgeschlossen mit module bestanden)
+
+example : ausbildungAbgeschlossenStichtag ⟨2016, 8, 31⟩ false true false = none ∧
+    ausbildungAbgeschlossenStichtag ⟨2016, 9, 1⟩ false true false = some true := by decide +kernel
 
 /-! ## Ende des Schulbesuchs (§ 32 Abs 1 Z 4, 6) -/
 

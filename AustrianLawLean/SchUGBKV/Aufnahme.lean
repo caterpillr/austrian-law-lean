@@ -24,8 +24,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 im RIS: „SchUG-BKV“ (BVwG, 32 Treffer; die zehn neuesten gelesen), „SchUG-BKV Kolloquium“ und
-„SchUG-BKV § 32“ (VwGH, je 3). Keine der gelesenen Entscheidungen legt §§ 6 oder 7 aus.
+Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV‘ (BVwG, 32 Treffer; die zehn neuesten gelesen), ‚SchUG-BKV Kolloquium‘ und
+‚SchUG-BKV § 32‘ (VwGH, je 3). Keine der gelesenen Entscheidungen legt §§ 6 oder 7 aus.
 
 ## Befunde
 
@@ -41,6 +41,7 @@ Abgefragt am 28. Dezember 2026 im RIS: „SchUG-BKV“ (BVwG, 32 Treffer; die ze
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10010057/p7/abs2: Aufnahmsentscheidung nach selbst festzulegenden Kriterien des Schulleiters und ihre Bekanntmachung.
 * Einstufungsprüfung (§ 5 Abs 3), Aufnahmsverfahren mit Kriterien und Bekanntmachung (§ 7 Abs 2), Aufnahms- und
   Eignungsprüfungen (§§ 8 bis 10).
 * Die Beachtung des § 32 Abs 1 Z 5 bei der Aufnahme zu einzelnen Modulen (§ 6 Abs 2 Satz 1) als eigene Prüfung.

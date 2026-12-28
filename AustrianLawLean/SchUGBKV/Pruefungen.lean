@@ -2,7 +2,7 @@ import AustrianLawLean.SchUGBKV.Aufnahme
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# SchUG-BKV: abschließende Prüfungen (§§ 35, 36, 38 Abs 2 und 6, 40 Abs 1, 42 Abs 10)
+# SchUG-BKV: abschließende Prüfungen und Externistenprüfungen (§§ 35, 36, 38, 40, 42)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -32,8 +32,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 im RIS: „SchUG-BKV Abschlussprüfung“ (VwGH, 1 Treffer: Ro 2017/04/0015, betrifft das SchUG-BKV
-nicht in diesen Fragen), „SchUG-BKV Reifeprüfung Wiederholung“ (VwGH, 0 Treffer). Keine Entscheidung zur Gesamtbeurteilung
+Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Abschlussprüfung‘ (VwGH, 1 Treffer: Ro 2017/04/0015, betrifft das SchUG-BKV
+nicht in diesen Fragen), ‚SchUG-BKV Reifeprüfung Wiederholung‘ (VwGH, 0 Treffer). Keine Entscheidung zur Gesamtbeurteilung
 gefunden.
 
 ## Befunde
@@ -59,6 +59,23 @@ steht so in der Fassung ab 3. Dezember 2026 und in der unmittelbar vorigen (`NOR
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10010057/p35/abs1: Vorprüfungstermine, durch Verordnung und Schulbehörde festzulegen.
+* @nicht-modelliert 10010057/p35/abs2: Prüfungsfenster in Wochen des Schuljahres nach Schulzeitrecht, mit Verordnungsabweichung.
+* @nicht-modelliert 10010057/p35/abs4a: Ersatztermin durch Verordnung der Schulbehörde.
+* @nicht-modelliert 10010057/p35/abs5: Wiederantritt im selben Termin nur nach organisatorischer Möglichkeit.
+* @nicht-modelliert 10010057/p38/abs1: Zuständigkeit für die Beurteilung in der Vorprüfung.
+* @nicht-modelliert 10010057/p38/abs3: Zuständigkeit, Beurteilungsanleitungen und Verordnung zur Einrechnung der Unterrichtsleistungen.
+* @nicht-modelliert 10010057/p38/abs4: Wie Abs 3, für die mündliche Prüfung.
+* @nicht-modelliert 10010057/p40/abs2: Art der Wiederholungsaufgabe, Verordnung.
+* @nicht-modelliert 10010057/p40/abs4: Terminzuweisung auf Antrag.
+* @nicht-modelliert 10010057/p42/abs2: Stoffumfang (Katalog).
+* @nicht-modelliert 10010057/p42/abs3: Stoffumfang (Katalog).
+* @nicht-modelliert 10010057/p42/abs4: Stoffumfang (Katalog).
+* @nicht-modelliert 10010057/p42/abs5: Stoff der Zulassungsprüfungen und Prüfer; §§ 33 und 37 nicht geführt.
+* @nicht-modelliert 10010057/p42/abs6: Zusammensetzung der Prüfer und Kommissionen.
+* @nicht-modelliert 10010057/p42/abs9: Aufgabenstellung und Prüfungsform; die schriftliche Form hängt an Schularbeiten im Lehrplan.
+* @nicht-modelliert 10010057/p42/abs12: Protokoll und sinngemäße Anwendung der §§ 20, 24, 35, 36, 38 bis 40; wie weit § 40 neben
+  Abs 10 reicht, ist nicht geprüft.
 * Prüfungskommission (§ 34), Aufgabenstellung und Prüfungsvorgang (§ 37), Zeugnisse (§ 39), Zusatzprüfungen (§ 41).
 * Die Prüfungsfenster des § 35 Abs 2 (Wochen des Schuljahres nach Schulzeitrecht) und die Vorprüfungstermine (Abs 1).
 * Die Übergangsfrist von drei Jahren des § 40 Abs 3 für geänderte Prüfungsvorschriften.
@@ -68,7 +85,7 @@ steht so in der Fassung ab 3. Dezember 2026 und in der unmittelbar vorigen (`NOR
 Die Fassungen vor den genannten Tagen sind nicht geprüft.
 -/
 
--- Modultabelle: §§ 35, 36, 38 Abs 2 und 6, 40 Abs 1, 42 Abs 10 SchUG-BKV | `auszeichnung_braucht_ausgleich`, `genuegend_nur_bestanden`, `verbleibende_wiederholungen`
+-- Modultabelle: §§ 35 Abs 3 und 4, 36, 38 Abs 2, 5 und 6, 40 Abs 1 und 3, 42 Abs 1, 7, 8, 10 und 11 SchUG-BKV | `auszeichnung_braucht_ausgleich`, `genuegend_nur_bestanden`, `verbleibende_wiederholungen`
 
 namespace AustrianLawLean.SchUGBKV.Pruefungen
 
@@ -187,9 +204,82 @@ def wiederholungenStichtag (antritt : Datum) (w u : Nat) : Option Nat :=
 example : wiederholungenStichtag ⟨2022, 10, 31⟩ 0 0 = none ∧ wiederholungenStichtag ⟨2022, 11, 1⟩ 0 0 = some 3 ∧
     wiederholungenStichtag ⟨2027, 8, 31⟩ 1 0 = some 2 ∧ wiederholungenStichtag ⟨2027, 9, 1⟩ 1 0 = none := by decide +kernel
 
+/-! ## Vorgezogene Teilprüfungen und Kompensation (§§ 35 Abs 3, 38 Abs 5, 40 Abs 3) -/
+
+/-- @key 10010057/p35/abs3
+    § 35 Abs 3: Teilprüfungen vor dem ersten Hauptprüfungstermin auf Antrag, wenn die Unterrichtsgegenstände positiv
+    abgeschlossen sind oder in ihnen Modulprüfungen (§ 23a) bestanden wurden. -/
+def vorgezogenZulaessig (antrag gegenstaendePositiv modulpruefungen : Bool) : Bool :=
+  antrag && (gegenstaendePositiv || modulpruefungen)
+
+example : vorgezogenZulaessig true false true = true ∧ vorgezogenZulaessig true true false = true ∧
+    vorgezogenZulaessig false true true = false ∧ vorgezogenZulaessig true false false = false := by decide
+
+/-- @key 10010057/p38/abs5/satz2
+    § 38 Abs 5 Satz 2: Nach negativer Klausurarbeit und mündlicher Kompensationsprüfung lautet das Prüfungsgebiet auf
+    „Befriedigend“ (3), „Genügend“ (4) oder „Nicht genügend“ (5). -/
+def kompensationsnoteMoeglich (note : Nat) : Bool := decide (3 ≤ note) && decide (note ≤ 5)
+
+example : kompensationsnoteMoeglich 2 = false ∧ kompensationsnoteMoeglich 3 = true ∧ kompensationsnoteMoeglich 5 = true ∧
+    kompensationsnoteMoeglich 6 = false := by decide
+
+/-- @key 10010057/p40/abs3/satz1
+    § 40 Abs 3 Satz 1: Gelten für die Wiederholung einer Teilprüfung der Vorprüfung oder eines nicht standardisierten
+    Prüfungsgebiets noch die Prüfungsvorschriften des ersten Antretens? Drei Jahre ab dem ersten Antreten; die drei Tage nach
+    dem rechnerischen Ende sind `offen` (Verschiebung nicht geführt). -/
+def alteVorschriften (erstesAntreten wiederholung : Datum) : Wertung :=
+  if Datum.le wiederholung (Datum.plusJahre erstesAntreten 3) then .ja
+  else if Datum.le wiederholung (Datum.plusTage (Datum.plusJahre erstesAntreten 3) 3) then .offen
+  else .nein
+
+example : alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja ∧ alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = .offen ∧
+    alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 5⟩ = .nein := by decide +kernel
+
+/-! ## Externistenprüfungen (§ 42 Abs 1, 7, 8, 11) -/
+
+/-- @key 10010057/p42/abs1
+    § 42 Abs 1 letzter Satz: An Schulen und Sonderformen für Berufstätige nur, wenn es keinen vergleichbaren Lehrplan einer
+    Tagesform gibt. -/
+def externistenAnBerufstaetigenform (vergleichbareTagesform : Bool) : Bool := !vergleichbareTagesform
+
+/-- @key 10010057/p42/abs7, 10010057/p42/abs8
+    § 42 Abs 7 und 8: Aufnahmsvoraussetzungen der Ausbildung; bei praktischer Unterweisung im Lehrplan zusätzlich der Nachweis
+    der Fertigkeiten. -/
+def externistenZulassung (aufnahmsvoraussetzungen praktisch fertigkeitenNachgewiesen : Bool) : Bool :=
+  aufnahmsvoraussetzungen && (!praktisch || fertigkeitenNachgewiesen)
+
+/-- @key 10010057/p42/abs11
+    § 42 Abs 11: Befreiung von einem Prüfungsgebiet auf Antrag bei Nachweis durch Zeugnis einer öffentlichen Schule, einer
+    Schule mit Öffentlichkeitsrecht oder ein Externistenprüfungszeugnis. -/
+def externistenBefreiung (antrag zeugnisNachweis : Bool) : Bool := antrag && zeugnisNachweis
+
+example : externistenAnBerufstaetigenform true = false ∧ externistenAnBerufstaetigenform false = true ∧
+    externistenZulassung true true false = false ∧ externistenZulassung true true true = true ∧
+    externistenZulassung true false false = true ∧ externistenZulassung false false true = false ∧
+    externistenBefreiung true true = true ∧ externistenBefreiung false true = false ∧
+    externistenBefreiung true false = false := by decide
+
+def vorgezogenStichtag (antragstag : Datum) (antrag positiv module : Bool) : Option Bool :=
+  abTag ⟨2017, 9, 16⟩ antragstag (vorgezogenZulaessig antrag positiv module)
+
+def kompensationsnoteStichtag (haupttermin note : Nat) : Option Bool :=
+  if 2017 ≤ haupttermin then some (kompensationsnoteMoeglich note) else none
+
+def alteVorschriftenStichtag (erstesAntreten wiederholung : Datum) : Option Wertung :=
+  abTag ⟨2021, 12, 31⟩ wiederholung (alteVorschriften erstesAntreten wiederholung)
+
+def externistenZulassungStichtag (antrag : Datum) (voraussetzungen praktisch nachgewiesen : Bool) : Option Bool :=
+  abTag ⟨2021, 8, 25⟩ antrag (externistenZulassung voraussetzungen praktisch nachgewiesen)
+
+example : vorgezogenStichtag ⟨2017, 9, 15⟩ true true true = none ∧ vorgezogenStichtag ⟨2017, 9, 16⟩ true true true = some true ∧
+    kompensationsnoteStichtag 2016 3 = none ∧ kompensationsnoteStichtag 2017 3 = some true ∧
+    alteVorschriftenStichtag ⟨2018, 1, 1⟩ ⟨2021, 1, 1⟩ = none ∧ alteVorschriftenStichtag ⟨2023, 1, 1⟩ ⟨2024, 1, 1⟩ = some .ja ∧
+    externistenZulassungStichtag ⟨2021, 8, 24⟩ true false false = none ∧
+    externistenZulassungStichtag ⟨2021, 8, 25⟩ true false false = some true := by decide +kernel
+
 /-! ## Termine (§§ 35 Abs 4, 38 Abs 2) -/
 
-/-- @key 10010057/p35/abs4/satz2
+/-- @key 10010057/p35/abs4/s1
     § 35 Abs 4 letzter Satz: Zwischen letzter Klausurarbeit und Beginn der mündlichen Prüfung mindestens zwei Wochen.
     `tage` ist der Abstand der beiden Kalendertage. Ob der Zeitraum darüber hinaus ‚angemessen‘ ist, bleibt offen; ein `ja`
     sagt nur, dass das Mindestmaß eingehalten ist. -/
