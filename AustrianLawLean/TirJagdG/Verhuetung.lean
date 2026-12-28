@@ -31,28 +31,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 §§ 52, 52b, 52c und 52d gelten in der modellierten Fassung ab 1. April 2026 (LGBl Nr 17/2026). § 69 Abs 9 lässt ältere
-Verordnungen der Bezirksverwaltungsbehörden nach § 52b Abs 1 außer Kraft treten. Vor dem 1. April 2026: `none`.
+Verordnungen der Bezirksverwaltungsbehörden nach § 52b Abs 1 außer Kraft treten. Vor dem 1. April 2026: `none`. Die Hilfsprädikate `antragsberechtigt` und
+`befugt` und die Datumsrechnung `beiratFristende` haben keinen Stichtag; sie gehören zur selben Fassung.
 
 ## Rechtsprechung
 
 Abfrage der Rechtssätze (`ris.py judikatur "JagdG Tir §52"`, Vwgh: 17 Treffer, `"§52b"` Vfgh: 0 Treffer), 28. Dezember 2026.
 Alle gelesenen Rechtssätze ergingen zu früheren Fassungen.
-* VwGH 2011/03/0177 vom 18. September 2013 (`ECLI:AT:VWGH:2013:2011030177.X01`): Maßnahmen nach § 52 dürfen nur erlassen
+* VwGH 2011/03/0177 vom 18. September 2013 (`ECLI:AT:VWGH:2013:2011030177.X05`): Maßnahmen nach § 52 dürfen nur erlassen
   werden, wenn die Voraussetzungen vorliegen und von der Behörde geprüft wurden.
 * VwGH 92/03/0266 vom 15. Juni 1994 (`ECLI:AT:VWGH:1994:1992030266.X01`), zum Jagdgesetz 1983: Es kommt auf die im
   Zeitpunkt des Bescheids aufgetretenen Wildschäden an, auch wenn sie ein früherer Pächter verursacht hat.
-* VwGH Ra 2017/03/0104 vom 19. Juni 2018 (`ECLI:AT:VWGH:2018:RA2017030104.L02`): Die Voraussetzungen der Vogelschutzrichtlinie
-  sind bei der Abweichung nach § 52 Abs 1 unionsrechtlich zu beurteilen.
+* VwGH Ra 2017/03/0104 vom 19. Juni 2018 (`ECLI:AT:VWGH:2018:RA2017030104.L03`): Die Voraussetzungen der Vogelschutzrichtlinie
+  in § 52 Abs 1 sind eine unionsrechtliche Schadensumschreibung; der Begriff ‚Wildschäden‘ dort ist durch § 2 Abs 7 nicht
+  eingeschränkt.
 
 ## Befunde
 
 * **Akute Wolfsgefahr braucht keine Verständigung:** Die Entnahme nach Abs 1 hängt nur an der gegenwärtigen Gefahr auf
   Weide oder Alpschutzgebiet; Schadereignis, Verständigung und Verordnung spielen dort keine Rolle (`akut_ohne_verstaendigung`).
+* **Wildzaun nie ohne vier Jahre:** Haben sich die anderen Maßnahmen nicht als unzureichend erwiesen, ist der Zaunauftrag
+  unzulässig, gleich wie die übrigen Voraussetzungen ausgehen (`zaun_nie_ohne_unzulaenglichkeit`).
 * **Eine Verordnung nach § 52a schließt nur Abs 2 aus:** Abs 1 bleibt „unbeschadet“ (`verordnung_sperrt_nur_abs2`).
 
 ## Nicht modelliert
 
-* § 52 Abs 1a (Tierkrankheiten), Abs 6 und 7 (Mitteilung an die Landwirtschaftskammer, Beschwerde), Abs 1 lit b und c.
+* § 52 Abs 1a (Tierkrankheiten), Abs 6 und 7 (Mitteilung an die Landwirtschaftskammer, Beschwerde), Abs 1 lit b und c,
+  Abs 5 Satz 2 (sinngemäße Anwendung des § 43 Abs 2).
 * § 52a (besondere Verordnungen über Bären, Wölfe, Luchse, Goldschakale): Ermächtigung der Landesregierung; ihre Meldefristen.
 * § 52b Abs 3, 4, 6 und 7 (Inhalt der Verständigung und Bekanntmachung, Auftrag an Personen), Abs 10, § 52c Abs 1 bis 3 und 5,
   § 52d Abs 1 bis 3. Die zugelassenen Methoden (Abs 8) sind eine Wertung.
@@ -61,7 +66,7 @@ Alle gelesenen Rechtssätze ergingen zu früheren Fassungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 52b bis 52d Tiroler Jagdgesetz 2004 | `akut_ohne_verstaendigung`, `zaun_erst_nach_anderen`
+-- Modultabelle: §§ 52, 52b bis 52d Tiroler Jagdgesetz 2004 | `akut_ohne_verstaendigung`, `zaun_nie_ohne_unzulaenglichkeit`
 
 namespace AustrianLawLean.TirJagdG.Verhuetung
 
@@ -76,7 +81,8 @@ def beginn : Datum := ⟨2026, 4, 1⟩
 
 /-- @key 10000088/p52/abs1 Muss die Bezirksverwaltungsbehörde Abschüsse vorschreiben („hat … vorzuschreiben“)? Notwendig zur
     Verhütung ernster Schäden bei Wildschäden, keine andere zufriedenstellende Lösung, und kein Fall des § 52a oder § 52b.
-    Die Frage nach der Notwendigkeit und nach anderen Lösungen ist eine Wertung. `none` vor dem 1. April 2026. -/
+    Die Frage nach der Notwendigkeit und nach anderen Lösungen ist eine Wertung. `wildschadenAufgetreten` meint Wildschäden im
+    unionsrechtlich weiten Sinn (VwGH Ra 2017/03/0104), nicht nur die des § 2 Abs 7. `none` vor dem 1. April 2026. -/
 def abschussVorzuschreiben (am : Datum) (wildschadenAufgetreten fallBeiBaerWolfUsw : Bool)
     (notwendig keineAndereLoesung : Wertung) : Option Wertung :=
   if Datum.lt am beginn then none
@@ -112,14 +118,6 @@ inductive Massnahme where
   | wildzaun
   deriving DecidableEq, Repr
 
-/-- @key 10000088/p52/abs2 Ist eine Maßnahme des Abs 2 überhaupt zulässig? Bei waldgefährdenden Wildschäden, soweit
-    erforderlich; in Schutzwaldsanierungsgebieten auch, wenn das Sanierungsziel durch vermehrte Schäden gefährdet wird. `none`
-    vor dem 1. April 2026. -/
-def massnahmeZulaessig (am : Datum) (waldgefaehrdend schutzwaldsanierung sanierungszielGefaehrdet : Bool)
-    (erforderlich : Wertung) : Option Wertung :=
-  if Datum.lt am beginn then none
-  else some ((Wertung.ofBool (waldgefaehrdend || (schutzwaldsanierung && sanierungszielGefaehrdet))).und erforderlich)
-
 /-- @key 10000088/p52/abs4/satz3 Wildzäune (lit c) nur, wenn sich die vorgeschriebenen Maßnahmen nach Abs 1 oder Abs 2 lit a oder
     b **innerhalb** von vier Jahren als unzureichend erwiesen haben. `monate`: nach wie vielen Monaten sich das ergab, `none` gar
     nicht. **Lesart:** bis 48 Monate `ja`; später `offen`, weil der Satz auch als Beobachtungszeitraum gelesen werden kann. -/
@@ -128,6 +126,21 @@ def zaunVoraussetzung (am : Datum) (monate : Option Nat) : Option Wertung :=
   else some <| match monate with
     | none => .nein
     | some m => if m ≤ 48 then .ja else .offen
+
+/-- @key 10000088/p52/abs2 @key 10000088/p52/abs4/satz1 Darf diese Maßnahme des Abs 2 vorgeschrieben werden? Bei
+    waldgefährdenden Wildschäden (in Schutzwaldsanierungsgebieten auch, wenn das Sanierungsziel durch vermehrte Schäden
+    gefährdet wird), soweit erforderlich und verhältnismäßig ohne unzumutbare Erschwerung der Bewirtschaftung (Abs 4 Satz 1,
+    Wertung `verhaeltnismaessig`); Wildzäune zusätzlich nur nach `zaunVoraussetzung` (`monate`). `ja` heißt „zulässig“,
+    nicht „geboten“. `none` vor dem 1. April 2026. -/
+def massnahmeZulaessig (am : Datum) (waldgefaehrdend schutzwaldsanierung sanierungszielGefaehrdet : Bool)
+    (erforderlich verhaeltnismaessig : Wertung) (m : Massnahme) (monate : Option Nat) : Option Wertung :=
+  if Datum.lt am beginn then none
+  else some <|
+    let grund := ((Wertung.ofBool (waldgefaehrdend || (schutzwaldsanierung && sanierungszielGefaehrdet))).und
+      erforderlich).und verhaeltnismaessig
+    match m with
+    | .wildzaun => grund.und ((zaunVoraussetzung am monate).getD .offen)
+    | _ => grund
 
 /-- @key 10000088/p52/abs4/satz2 Müssen Maßnahmen nach lit b vorgeschrieben werden? Wenn die Schäden auf die ungünstige Lage
     einer Fütterungsanlage oder das Fehlen einer Fütterung zurückgehen (im Rahmen des Abs 2, also bei waldgefährdenden Schäden;
@@ -140,8 +153,8 @@ def fuetterungPflicht (am : Datum) (wegenFuetterung : Bool) : Option Wertung :=
     lit b zu dulden. -/
 def duldungEntfernung (am : Datum) : Option Bool := if Datum.lt am beginn then none else some true
 
-/-- Die zwingende Wartefrist auf die Stellungnahme des Bezirksjagdbeirats (Abs 3): längstens eine Woche ab der Aufforderung,
-    Ende nach § 33 Abs 2 AVG verschoben. -/
+/-- Die längste Frist für die Stellungnahme des Bezirksjagdbeirats (Abs 3, „binnen längstens einer Woche“): eine Woche ab der
+    Aufforderung, Ende nach § 33 Abs 2 AVG verschoben. Die Behörde kann eine kürzere Frist setzen. -/
 def beiratFristende (aufforderung : Datum) : Datum := fristendeAvg33 (aufforderung.plusTage 7)
 
 /-! ## Wolf ohne Verordnung (§ 52b Abs 1 und 2) -/
@@ -186,18 +199,23 @@ structure Ereignis where
 
 /-- @key 10000088/p52b/abs2 Entnahme nach einem Ereignis: keine Verordnung nach § 52a Abs 1 zur Wolfsentnahme für die
     betreffenden Jagdgebiete, Wolf binnen acht Wochen in der Umgebung, Verständigung und keine Bekanntmachung. **Lesart:** Die acht
-    Wochen sind ein Zeitablauf ohne Verschiebung (letzter Tag: Ereignis plus 56 Tage). `none` vor dem 1. April 2026. -/
+    Wochen enden rechnerisch mit dem Ereignistag plus 56 Tagen; weil an die Frist eine Handlung geknüpft ist, ist ein Tag
+    zwischen einem freien Fristende und dem nächsten Werktag `offen` (Verschiebung wie § 33 Abs 2 AVG, Gegenlesart: bloßer
+    Zeitablauf). `none` vor dem 1. April 2026. -/
 def entnahmeNachEreignis (am : Datum) (wer : Befugt) (verordnung52a : Bool) (e : Ereignis) (methodeZugelassen : Wertung) :
     Option Wertung :=
   if Datum.lt am beginn || Datum.lt e.tag beginn || Datum.lt am e.tag then none
   else some <|
-    (Wertung.ofBool (befugt wer && !verordnung52a && e.wolfInUmgebung && e.verstaendigt && !e.bekanntmachung &&
-      Datum.le am (e.tag.plusTage 56))).und methodeZugelassen
+    ((Wertung.ofBool (befugt wer && !verordnung52a && e.wolfInUmgebung && e.verstaendigt && !e.bekanntmachung)).und
+      (rechtzeitigMitOderOhneVerschiebung (e.tag.plusTage 56) am)).und methodeZugelassen
 
-/-- @key 10000088/p52b/abs9 Ist die Entnahme rechtzeitig gemeldet („längstens binnen 24 Stunden“) und das Tier rechtzeitig
-    übergeben (72 Stunden ab Meldung)? „Unverzüglich“ hat keine eigene Zahl. -/
-def meldungUndUebergabe (stundenBisMeldung stundenAbMeldungBisUebergabe : Nat) : Bool × Bool :=
-  (decide (stundenBisMeldung ≤ 24), decide (stundenAbMeldungBisUebergabe ≤ 72))
+/-- @key 10000088/p52b/abs9 Ist die Entnahme rechtzeitig gemeldet (erster Wert) und das Tier rechtzeitig übergeben
+    (zweiter)? Beides „unverzüglich, längstens“ binnen 24 Stunden bzw. 72 Stunden ab Meldung: Über der Höchstfrist `nein`,
+    sonst `offen`, weil „unverzüglich“ keine Zahl hat. `none` vor dem 1. April 2026. -/
+def meldungUndUebergabe (am : Datum) (stundenBisMeldung stundenAbMeldungBisUebergabe : Nat) : Option (Wertung × Wertung) :=
+  if Datum.lt am beginn then none
+  else some (if stundenBisMeldung ≤ 24 then .offen else .nein,
+    if stundenAbMeldungBisUebergabe ≤ 72 then .offen else .nein)
 
 /-- @key 10000088/p52c/abs4/satz1 @key 10000088/p52d/abs4/satz1 Ist ein Abschuss nach einer Verordnung zu Kormoranen, Gänsesägern,
     Reihern (§ 52c) oder Rabenkrähen (§ 52d) rechtzeitig gemeldet? Binnen zehn Tagen; ob ein Fristende an einem freien Tag auf den
@@ -220,15 +238,17 @@ theorem verordnung_sperrt_nur_abs2 (am : Datum) (e : Ereignis) (wer : Befugt) (w
   unfold entnahmeNachEreignis at h
   split at h
   · simp at h
-  · have hc : (befugt wer && !true && e.wolfInUmgebung && e.verstaendigt && !e.bekanntmachung &&
-        Datum.le am (e.tag.plusTage 56)) = false := by simp
+  · have hc : (befugt wer && !true && e.wolfInUmgebung && e.verstaendigt && !e.bekanntmachung) = false := by simp
     rw [hc] at h
-    exact (Option.some.inj h).symm
+    rw [← Option.some.inj h]
+    cases rechtzeitigMitOderOhneVerschiebung (e.tag.plusTage 56) am <;> rfl
 
-/-- Ohne nachgewiesene Unzulänglichkeit der anderen Maßnahmen gibt es keinen Wildzaunauftrag. -/
-theorem zaun_erst_nach_anderen (am : Datum) (h : Datum.lt am beginn = false) :
-    zaunVoraussetzung am none = some .nein := by
-  simp [zaunVoraussetzung, h]
+/-- Ohne nachgewiesene Unzulänglichkeit der anderen Maßnahmen ist ein Wildzaunauftrag nie zulässig, gleich wie die übrigen
+    Voraussetzungen ausgehen. -/
+theorem zaun_nie_ohne_unzulaenglichkeit (am : Datum) (h : Datum.lt am beginn = false) (w s z : Bool) (e v : Wertung) :
+    massnahmeZulaessig am w s z e v .wildzaun none = some .nein := by
+  simp only [massnahmeZulaessig, zaunVoraussetzung, h, Bool.false_eq_true, ↓reduceIte, Option.getD_some]
+  cases (w || (s && z)) <;> cases e <;> cases v <;> rfl
 
 /-! ## Beispiele -/
 
@@ -240,17 +260,21 @@ example : abschussVorzuschreiben ⟨2026, 5, 1⟩ true false .ja .ja = some .ja 
     antragsberechtigt .grundeigentuemer = true ∧ antragsberechtigt .obmann = true ∧ antragsberechtigt .berechtigte = true ∧
     antragsberechtigt .sonstige = false := by decide
 
-example : massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja = some .ja ∧
-    massnahmeZulaessig ⟨2026, 5, 1⟩ false true true .ja = some .ja ∧
-    massnahmeZulaessig ⟨2026, 5, 1⟩ false true false .ja = some .nein ∧
-    massnahmeZulaessig ⟨2026, 5, 1⟩ false false true .ja = some .nein ∧
-    massnahmeZulaessig ⟨2026, 3, 1⟩ true false false .ja = none ∧
+example : massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .einzelschutz none = some .ja ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ false true true .ja .ja .fuetterung none = some .ja ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ false true false .ja .ja .einzelschutz none = some .nein ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ false false true .ja .ja .einzelschutz none = some .nein ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .nein .einzelschutz none = some .nein ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .wildzaun (some 48) = some .ja ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .wildzaun (some 49) = some .offen ∧
+    massnahmeZulaessig ⟨2026, 3, 1⟩ true false false .ja .ja .einzelschutz none = none ∧
     zaunVoraussetzung ⟨2026, 5, 1⟩ (some 48) = some .ja ∧ zaunVoraussetzung ⟨2026, 5, 1⟩ (some 49) = some .offen ∧
     zaunVoraussetzung ⟨2026, 3, 1⟩ none = none ∧
     fuetterungPflicht ⟨2026, 5, 1⟩ true = some .ja ∧ fuetterungPflicht ⟨2026, 5, 1⟩ false = some .offen ∧
     duldungEntfernung ⟨2026, 5, 1⟩ = some true ∧ duldungEntfernung ⟨2026, 3, 1⟩ = none := by decide
 
-example : zaunVoraussetzung ⟨2026, 5, 1⟩ none = some .nein := zaun_erst_nach_anderen _ (by decide)
+example : massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .wildzaun none = some .nein :=
+  zaun_nie_ohne_unzulaenglichkeit _ (by decide) _ _ _ _ _
 
 /-- Aufforderung am Freitag, 1. Mai 2026 (Staatsfeiertag): die Woche endet am Freitag, 8. Mai. Aufforderung Samstag, 2. Mai:
     rechnerisch Samstag, 9. Mai, verschoben auf Montag, 11. Mai. -/
@@ -280,7 +304,14 @@ example : entnahmeAkut ⟨2026, 5, 2⟩ .jagdausuebungsberechtigt true true .off
 example (w : Wertung) (h : entnahmeNachEreignis ⟨2026, 5, 2⟩ .jagdschutzorgan true musterEreignis .ja = some w) : w = .nein :=
   verordnung_sperrt_nur_abs2 _ _ _ _ h
 
-example : meldungUndUebergabe 24 72 = (true, true) ∧ meldungUndUebergabe 25 73 = (false, false) := by decide
+example : meldungUndUebergabe ⟨2026, 5, 1⟩ 24 72 = some (.offen, .offen) ∧
+    meldungUndUebergabe ⟨2026, 5, 1⟩ 25 73 = some (.nein, .nein) ∧ meldungUndUebergabe ⟨2026, 3, 1⟩ 1 1 = none := by decide
+
+/-- Ereignis am Samstag, 2. Mai 2026: der 56. Tag ist Samstag, 27. Juni; am Montag, 29. Juni, ist es offen. -/
+example :
+    entnahmeNachEreignis ⟨2026, 6, 29⟩ .jagdschutzorgan false { musterEreignis with tag := ⟨2026, 5, 2⟩ } .ja = some .offen ∧
+    entnahmeNachEreignis ⟨2026, 6, 30⟩ .jagdschutzorgan false { musterEreignis with tag := ⟨2026, 5, 2⟩ } .ja = some .nein := by
+  decide +kernel
 
 /-- Abschuss am Dienstag, 5. Mai 2026: Fristende Freitag, 15. Mai. Abschuss am Mittwoch, 6. Mai: rechnerisch Samstag, 16. Mai;
     am Montag, 18. Mai, ist es offen. -/

@@ -42,7 +42,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Tir §19"`, `"TJG 2004 §18"`
 
 * § 18 Abs 1, 3 und 4 (in `TirJagdG.Pacht`); ob eine Auskunft „nicht möglich“ ist (Eingabe).
 * § 20a Abs 1 Satz 1 im Einzelnen (Verpflichtung zur Verpachtung nach § 11: Eingabe), Abs 2 Satz 5 (Aussetzung ist
-  unzulässig, wenn unverhältnismäßig: Wertung, Eingabe).
+  unzulässig, wenn unverhältnismäßig) und Satz 4 (die Versagungsgründe lit a und b im Einzelnen; ob versagt wurde, ist
+  Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -64,12 +65,13 @@ def inDreiWochen (verlangt tag : Datum) : Wertung :=
 /-- @key 10000088/p18/abs2 Darf der Verpächter am Tag `heute` die Auskunft von der Bezirksverwaltungsbehörde verlangen (auf
     Antrag)? Wenn er binnen drei Wochen keine Auskunft vom Pächter erhalten hat (`antwort`: Tag der Antwort) oder dies nicht
     möglich ist. Während der Frist `nein`, nach Ablauf `ja`; **Lesart**: eine verspätete Auskunft beseitigt den Anspruch
-    nicht. `none` vor dem 1. April 2022. -/
+    nicht. Eine Antwort nach `heute` zählt noch nicht. `none` vor dem 1. April 2022 und bei einer Antwort vor dem
+    Verlangen. -/
 def auskunftBeiBehoerde (verlangt : Datum) (antwort : Option Datum) (nichtMoeglich : Bool) (heute : Datum) : Option Wertung :=
-  if Datum.lt verlangt ⟨2022, 4, 1⟩ || Datum.lt heute verlangt then none
+  if Datum.lt verlangt ⟨2022, 4, 1⟩ || Datum.lt heute verlangt || antwort.any (fun a => Datum.lt a verlangt) then none
   else some <|
     if nichtMoeglich then .ja
-    else match antwort with
+    else match antwort.filter (fun a => Datum.le a heute) with
       | some a => (inDreiWochen verlangt a).nicht
       | none => (inDreiWochen verlangt heute).nicht
 
@@ -169,6 +171,8 @@ example :
     auskunftBeiBehoerde ⟨2026, 6, 1⟩ (some ⟨2026, 6, 22⟩) false ⟨2026, 7, 1⟩ = some .nein ∧
     auskunftBeiBehoerde ⟨2026, 6, 1⟩ (some ⟨2026, 6, 23⟩) false ⟨2026, 7, 1⟩ = some .ja ∧
     auskunftBeiBehoerde ⟨2026, 6, 1⟩ (some ⟨2026, 6, 2⟩) true ⟨2026, 6, 3⟩ = some .ja ∧
+    auskunftBeiBehoerde ⟨2026, 6, 1⟩ (some ⟨2026, 6, 23⟩) false ⟨2026, 6, 2⟩ = some .nein ∧
+    auskunftBeiBehoerde ⟨2026, 6, 1⟩ (some ⟨2026, 5, 31⟩) false ⟨2026, 7, 1⟩ = none ∧
     auskunftBeiBehoerde ⟨2022, 3, 31⟩ none false ⟨2022, 6, 1⟩ = none := by decide +kernel
 
 example : solidarhaftung ⟨2026, 1, 1⟩ .pachtzins = some .ja ∧ solidarhaftung ⟨2026, 1, 1⟩ .wildJagdschaden = some .ja ∧

@@ -35,7 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 62 gilt in der modellierten Fassung ab 6. Februar 2024 (LGBl Nr 21/2024). § 82g Z 3 lässt Wildschutzzäune, die bei diesem
 Inkrafttreten auf Waldflächen ohne Wiederbewaldung bestanden, für ihre technische Lebensdauer stehen. Vor dem 6. Februar 2024:
-`none`.
+`none`. `altzaunDarfBleiben` und `arbeitZulaessig` geben bis zum 28. November 2024 `none`: Gelesen ist § 82g erst in der
+Fassung ab 29. November 2024.
 
 ## Rechtsprechung
 
@@ -53,12 +54,15 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §62"`: Justiz 0 Treffer
   zwischen Verjüngungseinleitung und Kultursicherung eine Zaunbefugnis (`wald_nur_wiederbewaldung`); alte Zäune anderswo dürfen
   nach § 82g Z 3 nur ihre technische Lebensdauer über stehen, ohne Wiedererrichtung.
 * **Schutz eingezäunter Flächen auch in der Schonzeit:** Für Schalenwild, Feldhasen und Wildkaninchen in Wildschutzeinzäunungen,
-  die nicht ausgetrieben werden können, ist der Abschuss auch in der Schonzeit zulässig, für anderes Wild sagt der Satz nichts.
+  die nicht ausgetrieben werden können, ist der Abschuss auch in der Schonzeit zulässig, über den Abschussplan hinaus nur, wenn
+  erforderlich; für anderes Wild sagt der Satz nichts.
 
 ## Nicht modelliert
 
 * § 62 Abs 2 Satz 1 und 2 außer dem Hundeverbot (Arten des Fernhaltens), die Satz 4 verlangte Schonung beim Vertreiben
-  („tunlichst“), Abs 2 Satz 3 für Wild mit Artenschutz nur als Eingabe.
+  („tunlichst“), Abs 1 Satz 3 (Einzelschutz von
+  Forstpflanzen und Bäumen: Befugnis ohne Voraussetzung), Abs 3 Satz 2 (Information der Betroffenen); ob eine Ausnahme vom
+  Artenschutz erteilt ist, ist Eingabe.
 * Ob eine Vorkehrung zum Fangen eingerichtet oder verletzend ausgeführt ist (Wertung, Eingabe), die forstrechtliche Zulässigkeit
   eines Zauns (ForstG § 35), Ansprüche nach dem ABGB.
 * Ob der Zweck der Vorkehrungen durch ein Verschulden vereitelt wurde (Wertung; hier nur, ob dies dargetan ist).
@@ -90,13 +94,14 @@ structure Flaeche where
   kulturGesichert : Bool
   deriving DecidableEq, Repr
 
-/-- § 62 Abs 1 Satz 1 und 2: Darf der Grundeigentümer oder Grundbesitzer die Fläche am Tag `am` mit einem Wildschutzzaun
+/-- @key 20000850/p62/abs1/satz1-2 @nicht-modelliert 20000850/p62/abs1/satz3: Befugnis zum Einzelschutz ohne Voraussetzung.
+    § 62 Abs 1 Satz 1 und 2: Darf der Grundeigentümer oder Grundbesitzer die Fläche am Tag `am` mit einem Wildschutzzaun
     verwahren (und muss er ihn nicht wegen Kultursicherung entfernen)? `none` vor dem 6. Februar 2024. -/
 def zaunBefugnis (am : Datum) (f : Flaeche) : Option Bool :=
   if Datum.lt am beginn then none
   else some (!f.wald || (f.wiederbewaldung && f.verjuengungEingeleitet && !f.kulturGesichert))
 
-/-- @key 20000850/p62/abs1 § 62 Abs 1 Satz 4: Die Vorkehrungen (Zaun oder Einzelschutz) dürfen weder zum Fangen des Wildes
+/-- @key 20000850/p62/abs1/satz4 § 62 Abs 1 Satz 4: Die Vorkehrungen (Zaun oder Einzelschutz) dürfen weder zum Fangen des Wildes
     eingerichtet noch so ausgeführt sein, dass sich Wild verletzt oder verendet. -/
 def vorkehrungZulaessig (am : Datum) (zumFangen verletzend : Bool) : Option Bool :=
   if Datum.lt am beginn then none else some (!zumFangen && !verletzend)
@@ -137,17 +142,18 @@ inductive Kultur where
 def imJahresfenster (am : Datum) (von bis_ : Nat) : Bool :=
   decide (von ≤ 100 * am.monat + am.tag) && decide (100 * am.monat + am.tag ≤ bis_)
 
-/-- @key 20000850/p62/abs2/satz3 Darf hier mit blinden Schreckschüssen vertrieben werden? `some false` bei anderen Kulturen:
-    Satz 3 nennt die Befugnis nur für diese beiden (**Umkehrschluss** innerhalb des Satzes, die übrigen Mittel der Sätze 1 und 2
-    bleiben). `none` vor dem 6. Februar 2024. -/
-def schreckschuss (am : Datum) (k : Kultur) : Option Bool :=
+/-- @key 20000850/p62/abs2/satz3 Gibt § 62 die Befugnis, hier mit blinden Schreckschüssen zu vertreiben? Nur
+    Grundeigentümern, Grundbesitzern und von ihnen bestimmten Personen (`berechtigt`), nur in Weingärten und Beerenobstanlagen
+    im jeweiligen Zeitraum, und geschütztes Wild nur mit Ausnahme (Abs 2a). `some false` heißt: § 62 gibt die Befugnis nicht
+    (**Umkehrschluss** innerhalb des Satzes; die übrigen Mittel der Sätze 1 und 2 bleiben). `none` vor dem 6. Februar 2024. -/
+def schreckschuss (am : Datum) (k : Kultur) (berechtigt geschuetzt ausnahmeErteilt : Bool) : Option Bool :=
   if Datum.lt am beginn then none
-  else some <| match k with
+  else some <| berechtigt && (!geschuetzt || ausnahmeErteilt) && match k with
     | .weingarten => imJahresfenster am 901 1115
     | .beerenobst => imJahresfenster am 315 731
     | .andere => false
 
-/-- @key 20000850/p62/abs2/satz1 Abs 2 Satz 1: Fernhalten durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch
+/-- @key 20000850/p62/abs2/satz1 @key 20000850/p62/abs2a Abs 2 Satz 1: Fernhalten durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch
     ohne frei laufende Hunde; Abs 2a: artenschutzrechtlich geschütztes Wild nur mit Ausnahme. `none` vor dem 6. Februar 2024. -/
 def vertreiben (am : Datum) (freiLaufendeHunde geschuetzt ausnahmeErteilt : Bool) : Option Bool :=
   if Datum.lt am beginn then none
@@ -165,18 +171,27 @@ inductive Eindringling where
   | anderes
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p62/abs2/satz5 Darf das eingedrungene Wild auch in der Schonzeit und zusätzlich zum Abschussplan von der
-    oder dem Jagdausübungsberechtigten erlegt werden? Für anderes Wild sagt der Satz nichts (`offen`). `none` vor dem
-    6. Februar 2024. -/
+/-- @key 20000850/p62/abs2/satz5 Darf das eingedrungene Wild auch in der **Schonzeit** von der oder dem
+    Jagdausübungsberechtigten erlegt werden? Wenn es nicht ausgetrieben werden kann. Für anderes Wild sagt der Satz nichts
+    (`offen`). `none` vor dem 6. Februar 2024. -/
 def erlegenImZaun (am : Datum) (w : Eindringling) (austreibbar : Bool) : Option Wertung :=
   if Datum.lt am beginn then none
   else some <| match w with
     | .anderes => .offen
     | _ => Wertung.ofBool (!austreibbar)
 
+/-- @key 20000850/p62/abs2/satz5 Darf es auch **zusätzlich zum Abschussplan** erlegt werden? Zusätzlich zu den Voraussetzungen
+    von `erlegenImZaun` nur, „wenn erforderlich“ (Wertung). `none` vor dem 6. Februar 2024. -/
+def erlegenUeberAbschussplan (am : Datum) (w : Eindringling) (austreibbar : Bool) (erforderlich : Wertung) : Option Wertung :=
+  if Datum.lt am beginn then none
+  else some <| match w with
+    | .anderes => .offen
+    | _ => (Wertung.ofBool (!austreibbar)).und erforderlich
+
 /-! ## Zäune der Jagdausübungsberechtigten (Abs 3) -/
 
-/-- @key 20000850/p62/abs3 Darf die oder der Jagdausübungsberechtigte ein fremdes Grundstück im Jagdgebiet einzäunen? Unter
+/-- @key 20000850/p62/abs3/satz1 @key 20000850/p62/abs3/satz3 @nicht-modelliert 20000850/p62/abs3/satz2: Information der Betroffenen.
+    Darf die oder der Jagdausübungsberechtigte ein fremdes Grundstück im Jagdgebiet einzäunen? Unter
     sinngemäßer Anwendung des Abs 1 (im Wald nur Wiederbewaldungsflächen) und soweit Eigentümer oder Besitzer in der Benützung
     nicht beeinträchtigt sind. `none` vor dem 6. Februar 2024. -/
 def jaegerzaun (am : Datum) (f : Flaeche) (imJagdgebiet beeintraechtigtBenuetzung : Bool) : Option Bool :=
@@ -263,11 +278,26 @@ example :
 
 /-- Die Grenztage der beiden Fenster. -/
 example :
-    schreckschuss ⟨2026, 9, 1⟩ .weingarten = some true ∧ schreckschuss ⟨2026, 8, 31⟩ .weingarten = some false ∧
-    schreckschuss ⟨2026, 11, 15⟩ .weingarten = some true ∧ schreckschuss ⟨2026, 11, 16⟩ .weingarten = some false ∧
-    schreckschuss ⟨2026, 3, 15⟩ .beerenobst = some true ∧ schreckschuss ⟨2026, 3, 14⟩ .beerenobst = some false ∧
-    schreckschuss ⟨2026, 7, 31⟩ .beerenobst = some true ∧ schreckschuss ⟨2026, 8, 1⟩ .beerenobst = some false ∧
-    schreckschuss ⟨2026, 10, 1⟩ .andere = some false ∧ schreckschuss ⟨2023, 10, 1⟩ .weingarten = none := by decide
+    schreckschuss ⟨2026, 9, 1⟩ .weingarten true false false = some true ∧
+    schreckschuss ⟨2026, 8, 31⟩ .weingarten true false false = some false ∧
+    schreckschuss ⟨2026, 11, 15⟩ .weingarten true false false = some true ∧
+    schreckschuss ⟨2026, 11, 16⟩ .weingarten true false false = some false ∧
+    schreckschuss ⟨2026, 3, 15⟩ .beerenobst true false false = some true ∧
+    schreckschuss ⟨2026, 3, 14⟩ .beerenobst true false false = some false ∧
+    schreckschuss ⟨2026, 7, 31⟩ .beerenobst true false false = some true ∧
+    schreckschuss ⟨2026, 8, 1⟩ .beerenobst true false false = some false ∧
+    schreckschuss ⟨2026, 10, 1⟩ .andere true false false = some false ∧
+    schreckschuss ⟨2026, 10, 1⟩ .weingarten false false false = some false ∧
+    schreckschuss ⟨2026, 10, 1⟩ .weingarten true true false = some false ∧
+    schreckschuss ⟨2026, 10, 1⟩ .weingarten true true true = some true ∧
+    schreckschuss ⟨2023, 10, 1⟩ .weingarten true false false = none := by decide
+
+example : erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .schalenwild false .ja = some .ja ∧
+    erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .schalenwild false .nein = some .nein ∧
+    erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .feldhase false .offen = some .offen ∧
+    erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .wildkaninchen true .ja = some .nein ∧
+    erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .anderes false .ja = some .offen ∧
+    erlegenUeberAbschussplan ⟨2023, 4, 1⟩ .schalenwild false .ja = none := by decide
 
 example :
     vertreiben ⟨2026, 1, 1⟩ false false false = some true ∧ vertreiben ⟨2026, 1, 1⟩ true false false = some false ∧
