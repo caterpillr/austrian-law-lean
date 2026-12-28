@@ -94,6 +94,7 @@ import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.StWUG.Wohnunterstuetzung
 import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
@@ -522,6 +523,13 @@ theorem leistungen_selbstversicherung_kindpflege :
 theorem leistungen_selbstversicherung_pflege :
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+
+/-- Wohnunterstützung in der Steiermark: Jede Tatsache, die die Höhe ändern (auch erhöhen) oder zum Verlust führen kann, binnen zwei
+    Wochen nach dem Bekanntwerden (§ 7 Abs 2 StWUG); 11. Jänner 2027: der 25. ist rechtzeitig, der 26. nicht. Zur Rückzahlung über
+    10 Euro, auch trotz rechtzeitiger Meldung, § 7 Abs 3. -/
+theorem leistungen_wohnunterstuetzung_stmk :
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein := by decide +kernel
 
 /-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
     wäre (S.SHG § 50 Abs 1). -/
