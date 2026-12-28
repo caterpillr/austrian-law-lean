@@ -117,9 +117,10 @@ SOLL = [
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
     ("schilehrerSalzburg", "§ 17 + § 18 + § 18a Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437", "SbgSSchG/Ausbildung", "a62f484b5b"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
-    ("lehrlingFahrschule", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "f41e01ece5"),
+    ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "6bda9f8b4a"),
     ("lehrlingTheorie", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "08b831113b"),
+    ("uebungsfahrt", "§ 122 Kraftfahrgesetz + § 19 Führerscheingesetz", "NOR40251928 NOR40277409", "KFG/Uebungsfahrten", "2b84b25b56"),
     ("lehrlingPraxis", "§ 6 Führerscheingesetz + § 13 Führerscheingesetz", "NOR40188561 NOR40277339", "FSG/Mindestalter6", "93dea9d379"),
     ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "75d68ad211"),
     ("privatpilot", "Pilotenverordnung (EU) + § 3 ZLPV", "02011R1178-20260430 NOR40180637", "ZLPV/Mindestalter", "71c2476c93"),
@@ -187,6 +188,7 @@ SOLL = [
     ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "ba0e589f15"),
     ("freifahrtEnde", "§ 30k + § 30g Familienlastenausgleichsgesetz", "NOR40143525 NOR40124758", "FLAG/Schuelerfreifahrt", "972e4794a5"),
     ("fischereiausschussWien", "§ 32 Wiener Fischereigesetz", "LWI40015038", "WrFischG/Ausschuss", "068d26ca9f"),
+    ("laienrichterArbeit", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "653dbaa83b"),
     ("familienbeihilfeBehindert", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "7817e76716"),
     ("waffenbesitzkarte", "§ 21 Waffengesetz + § 47 Waffengesetz", "NOR40271908 NOR40271946", "WaffG/Dokumente WaffG/AusnahmenVomWaffengesetz", "428064ddc9"),
     ("adoption", "§ 193 ABGB", "NOR40168299", "ABGB/Adoption", "53f819d90e"),
@@ -218,6 +220,7 @@ SOLL = [
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
+    ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
     ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
     ("fingerabdruckLoeschungAlter", "§ 73 Sicherheitspolizeigesetz", "NOR40202144", "SPG/ErkennungsdienstLoeschung", "8281d933e5"),
 ]
@@ -226,7 +229,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "cf4519f5215c5c7c"
+REST = "26e82dba5eff47a2"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
