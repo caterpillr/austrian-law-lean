@@ -73,7 +73,8 @@ keine Treffer.
 
 ## Nicht modelliert
 
-* §§ 17 und 18 (allgemeine Pflichten, Weisungen), § 19 Abs 1 bis 2, 3a und 6, § 20 (Geheimhaltung), § 21 (Befangenheit), § 22a
+* § 26 Abs 1 für das Fordern und Sich-versprechen-Lassen, die Anzeigepflicht nach § 78 StPO (auf die § 19 Abs 3 verweist), §§ 17
+  und 18 (allgemeine Pflichten, Weisungen), § 19 Abs 1 bis 2, 3a und 6, § 20 (Geheimhaltung), § 21 (Befangenheit), § 22a
   (Benachteiligungsverbot), § 25 (Gutachten), § 16 Abs 1 und 2, § 16a Abs 2.
 @nicht-modelliert 20000153/p16/abs1: Verwendungen, die die österreichische Staatsbürgerschaft voraussetzen (Wertung).
 @nicht-modelliert 20000153/p16/abs2: Nachsicht von Erfordernissen, Verweis auf andere Vorschriften.
@@ -82,6 +83,7 @@ keine Treffer.
 @nicht-modelliert 20000153/p19/abs2: Organisationspflichten ohne Maß.
 @nicht-modelliert 20000153/p19/abs3a: Meldestellen nach dem Hinweisgeberschutzgesetz.
 @nicht-modelliert 20000153/p19/abs6: Hinwirken auf den Urlaubsverbrauch; die Folge steht in § 43.
+@nicht-modelliert 20000153/p23/abs1: Anbringen beim unmittelbaren Vorgesetzten, Grundregel zu Abs 2 ohne eigene Folge.
 @nicht-modelliert 20000153/p22/abs4: Daten und Beweismittel zu Abs 3 Z 7, ohne eigene Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,31 +136,35 @@ example : verwendungVerboten ⟨2014, 5, 31⟩ .verheiratet true true false = no
 /-! ## Befristete Führungsfunktionen (§ 16a Abs 1) -/
 
 /-- § 16a Abs 1: Sind die Befristungen (Dauer in Monaten, in ihrer Reihenfolge) zulässig? Höchstens zwei, zusammen höchstens fünf
-Jahre. `none` vor 2023.
+Jahre. `gdoFunktion`: eine Funktion nach den §§ 43 Abs 1 Z 1 lit e oder 51 Abs 3 GdO 2019, nur dafür gilt die Bestimmung
+(sonst `none`). `none` auch vor 2023.
 
 @key 20000153/p16a/abs1 -/
-def befristungenZulaessig (stichtag : Datum) (monate : List Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none else some (decide (monate.length ≤ 2) && decide (monate.sum ≤ 60))
+def befristungenZulaessig (stichtag : Datum) (gdoFunktion : Bool) (monate : List Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ || !gdoFunktion then none else some (decide (monate.length ≤ 2) && decide (monate.sum ≤ 60))
 
 /-- § 16a Abs 1 letzter Satz: Gilt die Betrauung nach Ablauf als unbefristet? Ohne schriftliche gegenteilige Mitteilung des
-Dienstgebers ja.
+Dienstgebers ja (der Text nennt hier die Leitungsfunktion). `none` wie bei `befristungenZulaessig`.
 
 @key 20000153/p16a/abs1 -/
-def giltAlsUnbefristet (schriftlicheGegenmitteilung : Bool) : Bool := !schriftlicheGegenmitteilung
+def giltAlsUnbefristet (stichtag : Datum) (gdoFunktion schriftlicheGegenmitteilung : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ || !gdoFunktion then none else some (!schriftlicheGegenmitteilung)
 
 /-- Drei Befristungen sind nie zulässig, wie kurz sie auch sind. -/
 theorem drei_befristungen_nie (stichtag : Datum) (a b c : Nat) (h : Datum.lt stichtag ⟨2023, 1, 1⟩ = false) :
-    befristungenZulaessig stichtag [a, b, c] = some false := by
+    befristungenZulaessig stichtag true [a, b, c] = some false := by
   simp [befristungenZulaessig, h]
 
-example : befristungenZulaessig ⟨2027, 1, 1⟩ [6, 6, 6] = some false := drei_befristungen_nie _ _ _ _ (by decide)
+example : befristungenZulaessig ⟨2027, 1, 1⟩ true [6, 6, 6] = some false := drei_befristungen_nie _ _ _ _ (by decide)
 
-example : befristungenZulaessig ⟨2027, 1, 1⟩ [30, 30] = some true := by decide +kernel
-example : befristungenZulaessig ⟨2027, 1, 1⟩ [30, 31] = some false := by decide +kernel
-example : befristungenZulaessig ⟨2027, 1, 1⟩ [1, 1, 1] = some false := by decide +kernel
-example : befristungenZulaessig ⟨2022, 12, 31⟩ [12] = none := by decide +kernel
-example : giltAlsUnbefristet false = true := by decide
-example : giltAlsUnbefristet true = false := by decide
+example : befristungenZulaessig ⟨2027, 1, 1⟩ true [30, 30] = some true := by decide +kernel
+example : befristungenZulaessig ⟨2027, 1, 1⟩ true [30, 31] = some false := by decide +kernel
+example : befristungenZulaessig ⟨2027, 1, 1⟩ true [1, 1, 1] = some false := by decide +kernel
+example : befristungenZulaessig ⟨2022, 12, 31⟩ true [12] = none := by decide +kernel
+example : befristungenZulaessig ⟨2027, 1, 1⟩ false [12] = none := by decide +kernel
+example : giltAlsUnbefristet ⟨2027, 1, 1⟩ true false = some true := by decide +kernel
+example : giltAlsUnbefristet ⟨2027, 1, 1⟩ true true = some false := by decide +kernel
+example : giltAlsUnbefristet ⟨2027, 1, 1⟩ false false = none := by decide +kernel
 
 /-! ## Anzeige- und Meldepflichten (§§ 19, 22) -/
 
@@ -272,7 +278,7 @@ inductive Geschenk where
   | nichtErfasst
   deriving DecidableEq, Repr
 
-/-- § 26: Einordnung eines Vorteils. `amtlich`: im Hinblick auf die amtliche Stellung; `ueblichGering`: orts- oder landesübliche
+/-- § 26: Einordnung eines angenommenen Geschenks (nicht eines geforderten oder versprochenen Vorteils). `amtlich`: im Hinblick auf die amtliche Stellung; `ueblichGering`: orts- oder landesübliche
 Aufmerksamkeit von geringem Wert (Abs 2); `ehren`: Ehrengeschenk (Abs 3). `none`, wenn eine Wertung offen ist, die das Ergebnis
 bestimmt.
 
