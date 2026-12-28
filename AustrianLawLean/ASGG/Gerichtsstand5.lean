@@ -1,9 +1,10 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Welches Gericht bei Betriebsratssachen, Zweigniederlassung und Zusammenhang (§§ 1, 5 bis 6 und 8 ASGG)
 
-Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 1 (`NOR12011261`), § 5 (`NOR12011265`), § 5a (`NOR12015021`), § 5b (`NOR12015967`), § 5c (`NOR40053910`), § 5d (`NOR40091868`), § 5e (`NOR40253142`), § 6 (`NOR12011266`), § 8 (`NOR12011268`). § 5e gilt in dieser Fassung für Klagen nach dem 31. Juli 2023 (§ 98 Abs 32); die Vorfassungen sind nicht gelesen.
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 1 (`NOR12011261`), § 5 (`NOR12011265`), § 5a (`NOR12015021`), § 5b (`NOR12015967`), § 5c (`NOR40053910`), § 5d (`NOR40091868`), § 5e (`NOR40253142`), § 6 (`NOR12011266`), § 8 (`NOR12011268`). § 5e gilt in dieser Fassung für Klagen nach dem 31. Juli 2023 (§ 98 Abs 32); die Vorfassungen sind nicht gelesen: Bei einer früher eingebrachten Klage nach § 5e geben `zustaendig` und `inlaendischeGerichtsbarkeit` `offen`.
 
 **Befund** (`asgg_betriebsrat_nur_am_betrieb`): Streit aus der Betriebsverfassung geht nur an das Gericht des Betriebs, beim Zentralbetriebsrat nur an das Gericht am Unternehmenssitz.
 
@@ -54,6 +55,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ASGG.Gerichtsstand5
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
@@ -115,6 +118,13 @@ def massgebend : Organ → Orte → List Nat
   | .verschmelzung, o => o.hervorgehendeSitz
   | .verschmelzung209, o => o.verschmelzungBeteiligteSitz
 
+/-- Ab diesem Klagetag gilt § 5e in der gelesenen Fassung (§ 98 Abs 32). -/
+def klageAb5e : Datum := ⟨2023, 8, 1⟩
+
+/-- Der Tag, ab dem die Regel des Organs gerechnet wird; die übrigen Organe haben keinen Stichtag. -/
+def stichtagOrgan (organ : Organ) (klage : Datum) (a : Ausgang) : Ausgang :=
+  if organ == .verschmelzung || organ == .verschmelzung209 then (abStichtag klageAb5e klage a).getD .offen else a
+
 /-- §§ 5 bis 5e: ‚nur‘ das Gericht am maßgebenden Ort ist örtlich zuständig (Zwangsgerichtsstand, RS0124963). Ohne solchen Ort im
     Inland sagen sie nichts (dann § 6).
     @key 10000813/p5/abs1
@@ -124,9 +134,10 @@ def massgebend : Organ → Orte → List Nat
     @key 10000813/p5c/abs1
     @key 10000813/p5d/abs1
     @key 10000813/p5e/abs1 -/
-def zustaendig (organ : Organ) (o : Orte) (gericht : Nat) : Ausgang :=
-  if (massgebend organ o).isEmpty then .nichtGeregelt
-  else if (massgebend organ o).contains gericht then .besteht else .ausgeschlossen
+def zustaendig (klage : Datum) (organ : Organ) (o : Orte) (gericht : Nat) : Ausgang :=
+  stichtagOrgan organ klage <|
+    if (massgebend organ o).isEmpty then .nichtGeregelt
+    else if (massgebend organ o).contains gericht then .besteht else .ausgeschlossen
 
 /-- Beispielorte: jede Liste hat ihren eigenen Sprengel. -/
 def musterOrte : Orte := ⟨[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]⟩
@@ -134,8 +145,8 @@ def musterOrte : Orte := ⟨[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]⟩
 /-- **Nur am maßgebenden Ort:** beim Zentralbetriebsrat der Unternehmenssitz, sonst der Betrieb; jedes andere Gericht ist
     ausgeschlossen. -/
 theorem asgg_betriebsrat_nur_am_betrieb :
-    zustaendig .zentralbetriebsrat musterOrte 1 = .besteht ∧ zustaendig .zentralbetriebsrat musterOrte 2 = .ausgeschlossen ∧
-    zustaendig .betriebsverfassungSonst musterOrte 2 = .besteht ∧ zustaendig .betriebsverfassungSonst musterOrte 1 = .ausgeschlossen := by
+    zustaendig ⟨2026, 12, 28⟩ .zentralbetriebsrat musterOrte 1 = .besteht ∧ zustaendig ⟨2026, 12, 28⟩ .zentralbetriebsrat musterOrte 2 = .ausgeschlossen ∧
+    zustaendig ⟨2026, 12, 28⟩ .betriebsverfassungSonst musterOrte 2 = .besteht ∧ zustaendig ⟨2026, 12, 28⟩ .betriebsverfassungSonst musterOrte 1 = .ausgeschlossen := by
   decide
 
 /-- §§ 5a bis 5e: jedes Organ hat seinen eigenen Ort. -/
@@ -148,9 +159,9 @@ theorem asgg_organ_orte :
 /-- § 5b Abs 1 Satz 2: Hat kein Unternehmen seinen Sitz in Österreich, zählt der Betrieb.
     @key 10000813/p5b/abs1/satz2 -/
 theorem asgg_betrieb_ersatzweise :
-    zustaendig .europaeischerBetriebsrat { musterOrte with unternehmenssitze5b := [] } 5 = .besteht ∧
-    zustaendig .europaeischerBetriebsrat musterOrte 5 = .ausgeschlossen ∧
-    zustaendig .europaeischerBetriebsrat { musterOrte with unternehmenssitze5b := [], betriebe5b := [] } 5 = .nichtGeregelt := by
+    zustaendig ⟨2026, 12, 28⟩ .europaeischerBetriebsrat { musterOrte with unternehmenssitze5b := [] } 5 = .besteht ∧
+    zustaendig ⟨2026, 12, 28⟩ .europaeischerBetriebsrat musterOrte 5 = .ausgeschlossen ∧
+    zustaendig ⟨2026, 12, 28⟩ .europaeischerBetriebsrat { musterOrte with unternehmenssitze5b := [], betriebe5b := [] } 5 = .nichtGeregelt := by
   decide
 
 /-- §§ 5b bis 5e, jeweils Abs 2: die inländische Gerichtsbarkeit ist ‚nur dann gegeben, wenn‘ der Sitz (die zentrale Leitung) im
@@ -161,19 +172,28 @@ theorem asgg_betrieb_ersatzweise :
     @key 10000813/p5c/abs2
     @key 10000813/p5d/abs2
     @key 10000813/p5e/abs2 -/
-def inlaendischeGerichtsbarkeit (organ : Organ) (sitzImInland angelegenheitZ2 : Bool) : Ausgang :=
-  if organ == .zentralbetriebsrat || organ == .betriebsverfassungSonst || organ == .konzernvertretung then .nichtGeregelt
-  else if sitzImInland || angelegenheitZ2 then .nichtGeregelt else .ausgeschlossen
+def inlaendischeGerichtsbarkeit (klage : Datum) (organ : Organ) (sitzImInland angelegenheitZ2 : Bool) : Ausgang :=
+  stichtagOrgan organ klage <|
+    if organ == .zentralbetriebsrat || organ == .betriebsverfassungSonst || organ == .konzernvertretung then .nichtGeregelt
+    else if sitzImInland || angelegenheitZ2 then .nichtGeregelt else .ausgeschlossen
 
 /-- Ohne Sitz im Inland und ohne Angelegenheit der Z 2 gibt es keine inländische Gerichtsbarkeit; § 5 und § 5a sagen dazu nichts. -/
 theorem asgg_gerichtsbarkeit_voraussetzung :
-    inlaendischeGerichtsbarkeit .europaeischeGesellschaft false false = .ausgeschlossen ∧
-    inlaendischeGerichtsbarkeit .europaeischeGenossenschaft true false = .nichtGeregelt ∧
-    inlaendischeGerichtsbarkeit .verschmelzung false true = .nichtGeregelt ∧
-    inlaendischeGerichtsbarkeit .europaeischerBetriebsrat false false = .ausgeschlossen ∧
-    inlaendischeGerichtsbarkeit .zentralbetriebsrat false false = .nichtGeregelt ∧
-    inlaendischeGerichtsbarkeit .betriebsverfassungSonst false false = .nichtGeregelt ∧
-    inlaendischeGerichtsbarkeit .konzernvertretung false false = .nichtGeregelt := by
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .europaeischeGesellschaft false false = .ausgeschlossen ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .europaeischeGenossenschaft true false = .nichtGeregelt ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .verschmelzung false true = .nichtGeregelt ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .europaeischerBetriebsrat false false = .ausgeschlossen ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .zentralbetriebsrat false false = .nichtGeregelt ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .betriebsverfassungSonst false false = .nichtGeregelt ∧
+    inlaendischeGerichtsbarkeit ⟨2026, 12, 28⟩ .konzernvertretung false false = .nichtGeregelt := by
+  decide
+
+/-- **§ 5e nur für Klagen nach dem 31. Juli 2023:** davor offen; die anderen Organe antworten ohne Stichtag. -/
+theorem asgg_verschmelzung_stichtag :
+    zustaendig ⟨2023, 7, 31⟩ .verschmelzung musterOrte 9 = .offen ∧ zustaendig ⟨2023, 8, 1⟩ .verschmelzung musterOrte 9 = .besteht ∧
+    zustaendig ⟨2023, 7, 31⟩ .verschmelzung209 musterOrte 10 = .offen ∧
+    inlaendischeGerichtsbarkeit ⟨2023, 7, 31⟩ .verschmelzung false false = .offen ∧
+    zustaendig ⟨2023, 7, 31⟩ .zentralbetriebsrat musterOrte 1 = .besteht := by
   decide
 
 /-- § 6: die Zweigniederlassung ist ‚auch‘ zuständig, aber nur, wenn im Inland keiner der Gerichtsstände der §§ 4 und 5 gegeben ist.

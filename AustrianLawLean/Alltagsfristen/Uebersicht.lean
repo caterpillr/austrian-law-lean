@@ -1,3 +1,5 @@
+import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.ASGG.Feststellung54
 import AustrianLawLean.ASGG.Sozialklage67
@@ -48,6 +50,8 @@ import AustrianLawLean.KFG.Pickerlpruefung
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.KFG.VorDerFahrt
+import AustrianLawLean.KFG.Winterreifen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.ZPO.Versaeumungsurteil396
@@ -97,6 +101,7 @@ import AustrianLawLean.FSG.Zuverlaessigkeit7
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.BglGVG.Verfahren
@@ -157,12 +162,14 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof. Sie stehen auf der Seite ohne Verweis auf ein Modell.
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den
+  Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen
+  auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -275,6 +282,8 @@ inductive Zeile
   | betretungsverbot
   | beihilfeRueckwirkend
   | beihilfeMelden
+  | bbpgVersorgungAntrag
+  | bbpgErhoehungAntrag
   | schadenersatz
   | vbgBauschaden
   | rechnungen
@@ -406,6 +415,8 @@ def dauer : Zeile → Dauer
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
   | .beihilfeMelden => .monate 1
+  | .bbpgVersorgungAntrag => .monate 6
+  | .bbpgErhoehungAntrag => .jahre 1
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -464,6 +475,8 @@ inductive Beginn
   | urlaubsjahrEnde
   | anspruchErhebbar
   | kenntnisTatsachen
+  | todBeamten
+  | voraussetzungErfuellt
   | teilzeitBeginn
   | karenzEnde
   | kenntnisScheidungsgrund
@@ -611,6 +624,8 @@ def beginn : Zeile → Beginn
   | .selbstErklaerung => .verfuegbarkeitSelbstaendige
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
+  | .bbpgVersorgungAntrag => .todBeamten
+  | .bbpgErhoehungAntrag => .voraussetzungErfuellt
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -640,8 +655,8 @@ def frei : Zeile → Frei
   | .noeAnfechtung | .ooeAnfechtung | .sbgAnfechtung => .ohneHeiligabend
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
-  | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
+  | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -1361,6 +1376,15 @@ theorem dauer_passt_familienbeihilfe :
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = some ((dauer .beihilfeMelden).ab ⟨2027, 1, 11⟩).toTag ∧
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩ = (frei .beihilfeMelden).nachHeiligabend := by decide +kernel
 
+/-- Hinterbliebene eines ÖBB-Beamten: Waisen und frühere Ehegatten beantragen binnen sechs Monaten (§ 16 Abs 13, § 18 Abs 2 BB-PG). Stirbt der
+    Beamte am Dienstag, 12. Jänner 2027, fällt die Versorgung bei einem Antrag am Montag, 12. Juli, mit 1. Februar an, am Tag danach erst mit
+    1. August. Endet die Frist an einem Sonntag (Tod am 11. Jänner), ist der Montag offen. -/
+theorem dauer_passt_hinterbliebene :
+    BBPG.Waisen.beginn ⟨2027, 1, 12⟩ ((dauer .bbpgVersorgungAntrag).ab ⟨2027, 1, 12⟩) = some ⟨2027, 2, 1⟩ ∧
+    BBPG.Waisen.beginn ⟨2027, 1, 12⟩ (Datum.ofTag (((dauer .bbpgVersorgungAntrag).ab ⟨2027, 1, 12⟩).toTag + 1)) = some ⟨2027, 8, 1⟩ ∧
+    BBPG.Waisen.beginn ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .bbpgVersorgungAntrag).ab ⟨2027, 1, 11⟩).toTag + 1)) = none ∧
+    frei .bbpgVersorgungAntrag = .offen := by decide +kernel
+
 /-- Widerspruch gegen eine Entscheidung der Schule (§§ 71, 74 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027; fällt der
     fünfte Tag auf Samstag, 16. Jänner, ist es derselbe Montag. Der 24. Dezember bleibt der letzte Tag. -/
 theorem dauer_passt_schulwiderspruch :
@@ -1695,12 +1719,19 @@ theorem auslandskennzeichen_hinweis :
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
-    bis 11. März, der 12. ist offen; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
+    bis 11. März, der 12. ist offen, ebenso die Bestätigung über den verlorenen Zulassungsschein; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
 theorem auto_kennzeichen_hinweis :
     KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = false ∧
     KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧
-    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true := by
+    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true ∧
+    KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = .ja ∧ KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = .offen := by
   decide +kernel
+
+/-- **Satz:** Der Hinweis zu Winterreifen: am Auto von 1. November bis 15. April, wenn Schnee, Matsch oder Eis auf der Straße liegt; auf geschlossener Schneedecke genügen Ketten. -/
+theorem winterreifen_hinweis :
+    KFG.Winterreifen.winterzeit .pkw ⟨2026, 10, 31⟩ = false ∧ KFG.Winterreifen.winterzeit .pkw ⟨2026, 11, 1⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 15⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 16⟩ = false ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .winterlich KFG.Winterreifen.sommerreifen = false ∧ KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .frei KFG.Winterreifen.sommerreifen = true ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .geschlosseneDecke ⟨false, false, 2⟩ = true := by decide
 
 /-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und
     Kärnten bis 15. Jänner, in Wien bis 31. Jänner des Folgejahres. -/
@@ -1723,5 +1754,21 @@ theorem sozialversicherung_klage :
     ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
     ASGG.Sozialklage67.wartezeitMonate true = 3 := by
   decide
+
+/-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
+    Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
+theorem ph_pruefung_hinweis :
+    HG.Pruefungen.antragsfristEnde44 ⟨2027, 1, 11⟩ = ⟨2027, 2, 8⟩ ∧ HG.Pruefungen.praktikumAntragEnde ⟨2027, 1, 11⟩ = ⟨2027, 1, 25⟩ ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 9⟩ = some .ja ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 13⟩ = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu Studienbeitrag und Beurlaubung: Beurlaubung für das Sommersemester 2027 bis Montag, 1. März; Erlass-Antrag bis
+    28. Februar, für das Wintersemester bis 30. September. -/
+theorem ph_studienbeitrag_hinweis :
+    HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
