@@ -74,7 +74,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+        "AustrianLawLean/TKJHG/Einrichtungen.lean",
+        "AustrianLawLean/TKJHG/Untersagung.lean"
       ]
     },
     {
@@ -88,7 +89,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+        "AustrianLawLean/TKJHG/Einrichtungen.lean",
+        "AustrianLawLean/TKJHG/Untersagung.lean"
       ]
     },
     {
@@ -116,7 +118,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/TKJHG/Akten.lean",
         "AustrianLawLean/TKJHG/Auskunft.lean"
+      ],
+      "historisch": [
+        "LTI40035481"
       ]
     },
     {
@@ -130,7 +136,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+        "AustrianLawLean/TKJHG/Einrichtungen.lean",
+        "AustrianLawLean/TKJHG/Untersagung.lean"
       ]
     },
     {
@@ -144,7 +151,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+        "AustrianLawLean/TKJHG/Einrichtungen.lean",
+        "AustrianLawLean/TKJHG/Untersagung.lean"
       ]
     },
     {
@@ -158,7 +166,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Pflege.lean"
+        "AustrianLawLean/TKJHG/Pflege.lean",
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
       ]
     },
     {
@@ -243,7 +252,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+        "AustrianLawLean/TKJHG/Einrichtungen.lean",
+        "AustrianLawLean/TKJHG/Untersagung.lean"
       ]
     },
     {
@@ -257,7 +267,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TKJHG/Pflege.lean"
+        "AustrianLawLean/TKJHG/Pflege.lean",
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
       ]
     },
     {
@@ -272,6 +283,137 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/TKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "LTI40045558",
+      "hash": "sha256:d95bf0eb526d651f528f7756bb20c6d799e0b9256884c7686457b22db7b46af1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Untersagung.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40035487",
+      "hash": "sha256:c5277eb3351e1e1c38be30843af4e68eff2e8b6d0b80c907dc6d9b23193376d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40045541",
+      "hash": "sha256:6caed35465b5a25cd7a9dcaf95b84c38526ab14fa714b555295bbea8b50d792c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40035489",
+      "hash": "sha256:643f309f44c0cf73f586a4973a2d43ac322fc4532ddbf5231812bc93407a784c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40035490",
+      "hash": "sha256:d6520fa7b1d960f7467a5f45938116bf31db43b1d1fb57f8131f72108e688b69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40035492",
+      "hash": "sha256:2f87200deac318c273e657ab89b5fad1b6ee3e41ca1681dec3db480992e75844",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40045543",
+      "hash": "sha256:0d7b1fa8eae3b0ce485920e56a88a8cd3b8ced3639c3337316c8d296afa26de0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LTI40045551",
+      "hash": "sha256:282778656785e539a638dd727b1d8dccaed9341c7041b5cc4606f19b3c9c7a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean",
+        "AustrianLawLean/TKJHG/Akten.lean"
+      ],
+      "historisch": [
+        "LTI40035509",
+        "LTI40042065"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40045552",
+      "hash": "sha256:9a7e8ce8cb684d199f2b239a8f5add56256172cf47a4d1bf7b198e0eef48f932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflegearten.lean"
       ]
     }
   ]

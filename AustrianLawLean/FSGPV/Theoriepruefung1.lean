@@ -1,7 +1,9 @@
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.FSGPV.Pruefungsgebuehr15
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Theoretische Fahrprüfung (§§ 1 bis 5 FSG-PV)
@@ -27,6 +29,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **VwGH 2009/11/0062** (28. April 2011, `ECLI:AT:VWGH:2011:2009110062.X00`): Die Identität nach § 3 Abs 5 und § 14 Abs 1 konnte dort auch mit einer Aufenthaltsberechtigungskarte nach § 36b AsylG 1997 nachgewiesen werden (Übergangsrecht für vor dem 1. Mai 2004 gestellte Asylanträge). Nicht modelliert.
 * Sonst ist zu §§ 1 bis 5 nichts gefunden: RIS-Abfrage der Norm ‚FSG-PV §1‘ (VwGH, auch ‚FSG-PV 1997 §1‘, und Landesverwaltungsgerichte) und ‚FSG-PV §1‘ bis ‚§5‘ (Justiz), je 0 Treffer außer dem OGH-Rechtssatz zu § 3.
 
+## Befunde
+
+* **Die mündliche Prüfung kostet zusätzlich:** Verwiesen wird auf den Betrag der praktischen Lkw- und Busprüfung, derzeit 90 Euro (`fsgpv_muendlich_kosten`).
+* **Ein USB-Stick braucht mindestens 32 MB:** Mit kleineren Sticks genügt die Ausstattung der Prüfungsstelle nicht (`fsgpv_stelle_faelle`).
+
 ## Spannungen
 
 **Wortlautfragen** (keine Entscheidung gefunden, deshalb keine Abweichung zwischen Wortlaut und Rechtsprechung):
@@ -34,11 +41,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 2 Abs 1 sagt nicht, was gilt, wenn die Hauptfrage falsch und die Zusatzfrage richtig ist: `zaehltHauptpunkte` gibt `offen`.
 * § 1 Abs 3 sagt nicht, ob jemand, der nur die Klasse AM beantragt, eine Theorieprüfung nach diesen Modulen ablegt. Die Klasse AM regelt § 18 FSG (`FSG/Moped18`).
 * § 11 Abs 6 FSG lässt die theoretische Prüfung 18 Monate gelten; § 1 Abs 3 Satz 2 behandelt jedes Modul als eigene Prüfung. Ob die 18 Monate je Modul laufen, ist nicht entschieden: welche Module noch zählen, ist Eingabe.
+* § 3 Abs 6 Satz 4 verweist für die Kosten auf § 15 Abs 1 Z 3; diese Ziffer nennt die praktische Prüfung für C und D. Ob je Prüfung oder je Modul, sagt der Text nicht.
+* § 3 Abs 5 Satz 6 sagt nicht, welche Tage Arbeitstage sind.
 * § 1 Abs 3 Satz 7: Modul A gilt für A1, A2 und A, ohne Ausnahme für den Aufstieg von A1 oder A2. Ohne Prüfung geht der Aufstieg nach § 18a FSG (`FSG/Motorrad18a`); dann stellt sich die Frage nach Modulen nicht.
 
 ## Annahmen
 
 * **Lesart:** ‚Erstbewerber‘ ist, wer außer AM keine Klasse besitzt (Satz 6 nimmt die Ausdehnung von AM ausdrücklich aus).
+* **Lesart:** Der Kostenersatz für den mündlichen Fahrprüfer ist einmal der Betrag der Z 3.
+* **Lesart:** ‚Arbeitstag‘ ist wie ein freier Tag nach dem Europäischen Fristenübereinkommen zu verstehen: Samstag, Sonntag und Feiertage zählen nicht.
 * Die Zahl der Themenbereiche in §§ 4 und 5 ist aus dem Text gezählt. Die Themen selbst sind Prüfungsstoff (Katalog, nur der Rahmen).
 
 ## Nicht modelliert
@@ -52,7 +63,6 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10012725/p3/abs2/s1: Verwahrung, Netzwerk und Räume (teils Sollbestimmung); Organisation.
 * @nicht-modelliert 10012725/p3/abs5/satz1: Bestellung der Aufsichtsperson.
 * @nicht-modelliert 10012725/p3/abs5/satz3-5: Ablauf an der Prüfungsstelle (Identität, Start, Einsammeln).
-* @nicht-modelliert 10012725/p3/abs5/satz6: Eintragung spätestens am nächsten Arbeitstag, Behördenfrist.
 * @nicht-modelliert 10012725/p3/abs5/satz7: Übermittlung des Antrags.
 * @nicht-modelliert 10012725/p3/abs5/satz9: Übermittlung an die Behörde.
 * @nicht-modelliert 10012725/p3/abs6/satz2: Wer die Fragen mündlich durchgeht; Organisation.
@@ -70,7 +80,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5 FSG-PV (Module je Klasse, Punkte, 80 Prozent, mündliche Prüfung, Prüfungsstelle) | `fsgpv_module_faelle`, `fsgpv_modul_grenze`, `fsgpv_frage_faelle`, `fsgpv_muendlich_faelle`, `fsgpv_theorie_grenzen`
+-- Modultabelle: §§ 1 bis 5 FSG-PV (Module je Klasse, Punkte, 80 Prozent, mündliche Prüfung, Prüfungsstelle) | `fsgpv_module_faelle`, `fsgpv_modul_grenze`, `fsgpv_frage_faelle`, `fsgpv_muendlich_faelle`, `fsgpv_muendlich_kosten`, `fsgpv_stelle_faelle`, `fsgpv_eintragung_grenzen`, `fsgpv_themenzahlen`, `fsgpv_theorie_grenzen`
 
 set_option autoImplicit false
 
@@ -80,6 +90,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.FSG.Klassen (Klasse)
+open AustrianLawLean.Grundlagen
 
 /-! ## Module (§ 1 Abs 3) -/
 
@@ -154,7 +165,7 @@ theorem fsgpv_module_faelle :
 
 /-! ## Punkte und Zeit (§§ 1 Abs 4, 2) -/
 
-/-- § 2 Abs 1 Satz 1: Ist eine Frage mit `richtige` richtigen Antworten richtig beantwortet, wenn davon `markiertRichtig` markiert wurden und `markiertFalsch` falsche? Unmögliche Eingaben (keine richtige Antwort, mehr richtige markiert als es gibt): `none`.
+/-- § 2 Abs 1 Satz 1 (gelesene Fassung ab 19. Jänner 2013): Ist eine Frage mit `richtige` richtigen Antworten richtig beantwortet, wenn davon `markiertRichtig` markiert wurden und `markiertFalsch` falsche? Unmögliche Eingaben (keine richtige Antwort, mehr richtige markiert als es gibt): `none`.
 
 * @key 10012725/p2/abs1/satz1 -/
 def frageRichtig (richtige markiertRichtig markiertFalsch : Nat) : Option Bool :=
@@ -166,7 +177,7 @@ theorem fsgpv_frage_faelle :
     frageRichtig 2 2 0 = some true ∧ frageRichtig 2 1 0 = some false ∧ frageRichtig 2 2 1 = some false ∧ frageRichtig 2 3 0 = none ∧ frageRichtig 0 0 0 = none := by
   decide
 
-/-- § 2 Abs 1 Sätze 2 und 3: Zählen die Punkte der Hauptfrage? Ist sie richtig, ja (auch bei falscher Zusatzfrage); ist beides falsch, nein; ist nur die Zusatzfrage richtig, sagt der Text nichts.
+/-- § 2 Abs 1 Sätze 2 und 3 (gelesene Fassung ab 19. Jänner 2013): Zählen die Punkte der Hauptfrage? Ist sie richtig, ja (auch bei falscher Zusatzfrage); ist beides falsch, nein; ist nur die Zusatzfrage richtig, sagt der Text nichts.
 
 * @key 10012725/p2/abs1/satz2
 * @key 10012725/p2/abs1/satz3 -/
@@ -209,11 +220,24 @@ def pruefungszeitMinuten (tag : Datum) (muendlich gehoerlosOderStarkSchwerhoerig
 def anspruchMuendlich (tag : Datum) (antrag psychGutachten : Wertung) : Wertung :=
   FSG.Stichtag.seit ⟨2020, 12, 1⟩ tag (und antrag psychGutachten)
 
-/-- § 3 Abs 6 Satz 4: Hat der Kandidat die zusätzlichen Kosten des Fahrprüfers zu ersetzen? Ja bei mündlicher Ablegung; die Höhe verweist auf § 15 Abs 1 Z 3 (`Pruefungsgebuehr15.tarifCent`).
+/-- § 3 Abs 6 Satz 4: Hat der Kandidat die zusätzlichen Kosten des Fahrprüfers zu ersetzen? Ja bei mündlicher Ablegung; die Höhe rechnet `kostenDesPrueferCent`.
 
 * @key 10012725/p3/abs6/satz4 -/
 def kostenDesPrueferZuErsetzen (tag : Datum) (muendlichBewilligt : Bool) : Wertung :=
   FSG.Stichtag.seit ⟨2020, 12, 1⟩ tag (ofBool muendlichBewilligt)
+
+/-- § 3 Abs 6 Satz 4: Kostenersatz in Cent für den beigestellten Fahrprüfer. **Lesart:** einmal der Betrag des § 15 Abs 1 Z 3, obwohl diese Ziffer die praktische Prüfung nennt. Ohne mündliche Form nichts; vor dem 1. Dezember 2020 `none`.
+
+* @key 10012725/p3/abs6/satz4 -/
+def kostenDesPrueferCent (tag : Datum) (muendlichBewilligt : Bool) : Option Nat :=
+  if Datum.lt tag ⟨2020, 12, 1⟩ then none
+  else if muendlichBewilligt then Pruefungsgebuehr15.tarifCent tag .lkwBus else some 0
+
+/-- Der Kostenersatz: 90 Euro bei mündlicher Form, sonst nichts; vor der gelesenen Fassung `none`. -/
+theorem fsgpv_muendlich_kosten :
+    kostenDesPrueferCent ⟨2026, 12, 28⟩ true = some 9000 ∧ kostenDesPrueferCent ⟨2026, 12, 28⟩ false = some 0 ∧
+    kostenDesPrueferCent ⟨2020, 12, 1⟩ true = some 9000 ∧ kostenDesPrueferCent ⟨2020, 11, 30⟩ true = none := by
+  decide +kernel
 
 /-- § 3 Abs 7: Ist eine geeignete Person beizustellen? Wenn wegen körperlicher Behinderung der Computer nicht bedient werden kann.
 
@@ -236,10 +260,12 @@ structure Pruefungsstelle where
   verwaltungscomputerMitInternet : Nat
   pruefplaetze : Nat
   usbSticks : Nat
+  /-- Kleinste Speicherkapazität der USB-Sticks in MB. -/
+  usbKapazitaetMB : Nat
   drucker : Nat
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 2 Z 1 bis 4: Erfüllt die Fahrschule die Ausstattung für die Ermächtigung? Mindestens ein Verwaltungscomputer, sechs Prüfplätze, ein USB-Stick je Platz, ein Drucker.
+/-- § 3 Abs 2 Z 1 bis 4: Erfüllt die Fahrschule die Ausstattung für die Ermächtigung? Mindestens ein Verwaltungscomputer, sechs Prüfplätze, ein USB-Stick mit zumindest 32 MB je Platz, ein Drucker.
 
 * @key 10012725/p3/abs2/satz1
 * @key 10012725/p3/abs2/z1
@@ -247,7 +273,7 @@ structure Pruefungsstelle where
 * @key 10012725/p3/abs2/z3
 * @key 10012725/p3/abs2/z4 -/
 def ausstattungErfuellt (tag : Datum) (p : Pruefungsstelle) : Wertung :=
-  FSG.Stichtag.seit ⟨2020, 12, 1⟩ tag (ofBool (decide (1 ≤ p.verwaltungscomputerMitInternet) && decide (6 ≤ p.pruefplaetze) && decide (p.pruefplaetze ≤ p.usbSticks) && decide (1 ≤ p.drucker)))
+  FSG.Stichtag.seit ⟨2020, 12, 1⟩ tag (ofBool (decide (1 ≤ p.verwaltungscomputerMitInternet) && decide (6 ≤ p.pruefplaetze) && decide (p.pruefplaetze ≤ p.usbSticks) && decide (32 ≤ p.usbKapazitaetMB) && decide (1 ≤ p.drucker)))
 
 /-- § 3 Abs 3: Darf die Landespolizeidirektion Wien ohne Ermächtigung eine Prüfungsstelle mit so vielen Plätzen einrichten (höchstens 15)?
 
@@ -273,17 +299,35 @@ def anzurechnen (tag : Datum) (pruefsummeRichtig : Bool) : Wertung := FSG.Sticht
 
 /-- Ausstattung an der Grenze, Wien 15 Plätze, Annahme, Aufsicht ab sechs, Prüfsumme. -/
 theorem fsgpv_stelle_faelle :
-    ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 6, 1⟩ = .ja ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 5, 5, 1⟩ = .nein ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 5, 1⟩ = .nein ∧
-    ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨0, 6, 6, 1⟩ = .nein ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 6, 0⟩ = .nein ∧
+    ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 6, 32, 1⟩ = .ja ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 5, 5, 32, 1⟩ = .nein ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 6, 31, 1⟩ = .nein ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 5, 32, 1⟩ = .nein ∧
+    ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨0, 6, 6, 32, 1⟩ = .nein ∧ ausstattungErfuellt ⟨2026, 12, 28⟩ ⟨1, 6, 6, 32, 0⟩ = .nein ∧
     wienStelleZulaessig ⟨2026, 12, 28⟩ 15 = .ja ∧ wienStelleZulaessig ⟨2026, 12, 28⟩ 16 = .nein ∧
     mussAnnehmen ⟨2026, 12, 28⟩ true true = .ja ∧ mussAnnehmen ⟨2026, 12, 28⟩ true false = .offen ∧ mussAnnehmen ⟨2026, 12, 28⟩ false true = .offen ∧
     aufsichtAnzufordern ⟨2026, 12, 28⟩ 6 = .ja ∧ aufsichtAnzufordern ⟨2026, 12, 28⟩ 5 = .offen ∧
     anzurechnen ⟨2026, 12, 28⟩ false = .nein ∧ anzurechnen ⟨2026, 12, 28⟩ true = .offen := by
   decide +kernel
 
+/-! ## Eintragung des Ergebnisses (§ 3 Abs 5) -/
+
+/-- § 3 Abs 5 Satz 6: Ist das Ergebnis rechtzeitig ins Führerscheinregister eingetragen? Spätestens am nächsten Arbeitstag nach der Prüfung (**Lesart:** freie Tage wie nach dem Europäischen Fristenübereinkommen; hängt das Ende am Karfreitag, `offen`). Ein Eintrag vor der Prüfung: `offen`.
+
+* @key 10012725/p3/abs5/satz6 -/
+def eintragungRechtzeitig (pruefung eintragung : Datum) : Wertung :=
+  if Datum.lt eintragung pruefung || Datum.lt pruefung ⟨2020, 12, 1⟩ then .offen
+  else (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (Datum.folgetag pruefung).toTag).rechtzeitig eintragung.toTag
+
+/-- Prüfung am Freitag, 11. Dezember 2026: Montag zählt noch, Dienstag nicht mehr. -/
+theorem fsgpv_eintragung_grenzen :
+    eintragungRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 14⟩ = .ja ∧ eintragungRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 15⟩ = .nein ∧
+    eintragungRechtzeitig ⟨2026, 12, 9⟩ ⟨2026, 12, 10⟩ = .ja ∧ eintragungRechtzeitig ⟨2026, 12, 9⟩ ⟨2026, 12, 11⟩ = .nein ∧
+    eintragungRechtzeitig ⟨2027, 3, 25⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    eintragungRechtzeitig ⟨2026, 12, 9⟩ ⟨2026, 12, 9⟩ = .ja ∧ eintragungRechtzeitig ⟨2026, 12, 9⟩ ⟨2026, 12, 8⟩ = .offen ∧
+    eintragungRechtzeitig ⟨2020, 12, 1⟩ ⟨2020, 12, 1⟩ = .ja ∧ eintragungRechtzeitig ⟨2020, 11, 30⟩ ⟨2020, 11, 30⟩ = .offen := by
+  decide +kernel
+
 /-! ## Rahmen des Prüfungsstoffs (§§ 4, 5) -/
 
-/-- §§ 4 und 5: Zahl der Themenbereiche je Modul (nur der Rahmen; die Themen sind Katalog). § 4: GW 15; § 5 Abs 1 bis 6: A 11, B 10, C 10, D 6, BE und E je 7, F 6.
+/-- §§ 4 und 5 (gelesene Fassungen NOR40147284 und NOR40172203): Zahl der Themenbereiche je Modul (nur der Rahmen; die Themen sind Katalog). § 4: GW 15; § 5 Abs 1 bis 6: A 11, B 10, C 10, D 6, BE und E je 7, F 6.
 
 * @key 10012725/p4/t1
 * @key 10012725/p5/abs1/satz1
@@ -317,7 +361,7 @@ theorem fsgpv_theorie_grenzen :
     anspruchMuendlich ⟨2020, 12, 1⟩ .ja .ja = .ja ∧
     kostenDesPrueferZuErsetzen ⟨2020, 12, 1⟩ true = .ja ∧ kostenDesPrueferZuErsetzen ⟨2020, 11, 30⟩ true = .offen ∧
     hilfspersonBeizustellen ⟨2020, 12, 1⟩ true false = .ja ∧ hilfspersonBeizustellen ⟨2020, 11, 30⟩ true false = .offen ∧
-    ausstattungErfuellt ⟨2020, 12, 1⟩ ⟨1, 6, 6, 1⟩ = .ja ∧ ausstattungErfuellt ⟨2020, 11, 30⟩ ⟨1, 6, 6, 1⟩ = .offen ∧
+    ausstattungErfuellt ⟨2020, 12, 1⟩ ⟨1, 6, 6, 32, 1⟩ = .ja ∧ ausstattungErfuellt ⟨2020, 11, 30⟩ ⟨1, 6, 6, 32, 1⟩ = .offen ∧
     wienStelleZulaessig ⟨2020, 12, 1⟩ 15 = .ja ∧ wienStelleZulaessig ⟨2020, 11, 30⟩ 15 = .offen ∧
     mussAnnehmen ⟨2020, 12, 1⟩ true true = .ja ∧ mussAnnehmen ⟨2020, 11, 30⟩ true true = .offen ∧
     aufsichtAnzufordern ⟨2020, 12, 1⟩ 6 = .ja ∧ aufsichtAnzufordern ⟨2020, 11, 30⟩ 6 = .offen ∧

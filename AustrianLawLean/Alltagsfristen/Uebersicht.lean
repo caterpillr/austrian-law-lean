@@ -5,7 +5,12 @@ import AustrianLawLean.VbgBestG.Grab
 import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
+import AustrianLawLean.BUAG.Winterfeiertage
+import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.ASGG.Feststellung54
+import AustrianLawLean.ASGG.Sozialklage67
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -169,14 +174,13 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Klagen gegen Bescheide der
-  Sozialversicherung (§ 67 ASGG), Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
   Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -270,6 +274,10 @@ inductive Zeile
   | noeAnfechtung
   | ooeAnfechtung
   | sbgAnfechtung
+  | buagTodesfall
+  | buagAbgeltung
+  | buagWinterfeiertage
+  | buagUeberbrueckung
   | urlaubVerjaehrt
   | kuendigungsentschaedigung
   | teilzeitAnkuendigen
@@ -351,6 +359,10 @@ def dauer : Zeile → Dauer
   | .noeAnfechtung => .monate 1
   | .ooeAnfechtung => .monate 6
   | .sbgAnfechtung => .monate 6
+  | .buagTodesfall => .monate 3
+  | .buagAbgeltung => .jahre 1
+  | .buagWinterfeiertage => .jahre 3
+  | .buagUeberbrueckung => .monate 2
   | .vbgBauschaden => .jahre 2
   | .urlaubVerjaehrt => .jahre 2
   | .kuendigungsentschaedigung => .monate 6
@@ -494,6 +506,10 @@ inductive Beginn
   | voraussetzungErfuellt
   | teilzeitBeginn
   | karenzEnde
+  | todArbeitnehmer
+  | pensionsantritt
+  | auszahlungMaerz
+  | rueckwaertsBezug
   | kenntnisScheidungsgrund
   | vertragsabschluss
   | kenntnisSchaden
@@ -577,6 +593,10 @@ def beginn : Zeile → Beginn
   | .kuendigungsentschaedigung => .anspruchErhebbar
   | .teilzeitAnkuendigen => .teilzeitBeginn
   | .karenzAustritt => .karenzEnde
+  | .buagTodesfall => .todArbeitnehmer
+  | .buagAbgeltung => .pensionsantritt
+  | .buagWinterfeiertage => .auszahlungMaerz
+  | .buagUeberbrueckung => .rueckwaertsBezug
   | .pflichtteil => .kenntnisTatsachen
   | .scheidungVerschulden => .kenntnisScheidungsgrund
   | .anfechtungIrrtum | .grundverkehrAntrag => .vertragsabschluss
@@ -675,7 +695,7 @@ def frei : Zeile → Frei
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
   | .mietzinsUeberpruefung | .wohnungszusage | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum
   | .schadenersatz | .rechnungen | .allgemeineVerjaehrung => .ohneHeiligabend
-  | .noeAnfechtung | .ooeAnfechtung | .sbgAnfechtung => .ohneHeiligabend
+  | .noeAnfechtung | .ooeAnfechtung | .sbgAnfechtung | .buagTodesfall | .buagAbgeltung | .buagWinterfeiertage => .ohneHeiligabend
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
@@ -687,7 +707,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .code111Anrechnung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .pruefungsabsage => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1523,6 +1543,30 @@ theorem dauer_passt_vbgBauschaden :
     VbgStrG.Enteignung.festsetzungRechtzeitig {} VbgStrG.Pflichten.ab2014 ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .ja ∧
     VbgStrG.Enteignung.festsetzungRechtzeitig {} VbgStrG.Pflichten.ab2014 ⟨2027, 3, 1⟩ ⟨2028, 3, 3⟩ = some .nein := by decide +kernel
 
+/-- Bauarbeiter (§§ 3c, 13n Abs 1, 4, 5 und 13j Abs 2 BUAG): Am Ende der Dauer ist der Antrag rechtzeitig bzw. der Anspruch nicht
+    verfallen, am Tag danach nicht mehr. Der Antrag auf Überbrückungsgeld wird rückwärts vom Beginn des Bezugs gerechnet. -/
+theorem dauer_passt_buag :
+    BUAG.Todesfall.antragRechtzeitig ⟨2027, 1, 12⟩ ((dauer .buagTodesfall).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    BUAG.Todesfall.antragRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ = some .nein ∧
+    BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2027, 1, 12⟩ ((dauer .buagAbgeltung).ab ⟨2027, 1, 12⟩) false = some .ja ∧
+    BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2027, 1, 12⟩ ⟨2028, 1, 13⟩ false = some .nein ∧
+    BUAG.Winterfeiertage.verfallen 2025 ((dauer .buagWinterfeiertage).ab (BUAG.Winterfeiertage.auszahlungBis 2025)).toTag = some .nein ∧
+    BUAG.Winterfeiertage.verfallen 2025 (tagNr 2029 3 16) = some .ja ∧
+    (dauer .buagUeberbrueckung).ab ⟨2027, 7, 1⟩ = ⟨2027, 9, 1⟩ ∧
+    BUAG.Ueberbrueckungsgeld.antragRechtzeitig ⟨2027, 9, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    BUAG.Ueberbrueckungsgeld.antragRechtzeitig ⟨2027, 9, 1⟩ ⟨2027, 7, 2⟩ = some .nein := by decide +kernel
+
+/-- Dieselben Fristen, wenn sie rechnerisch am 24. Dezember 2026 enden: Er bleibt der letzte Tag. Der Verfall der Winterfeiertage
+    endet immer an einem 15. März und steht darum nicht hier. -/
+theorem frei_passt_buag :
+    BUAG.Todesfall.antragRechtzeitig ⟨2026, 9, 24⟩ ⟨2026, 12, 24⟩ = some .ja ∧
+    BUAG.Todesfall.antragRechtzeitig ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ = some .nein ∧
+    (frei .buagTodesfall).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 12, 24⟩ ⟨2026, 12, 24⟩ false = some .ja ∧
+    BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 12, 24⟩ ⟨2026, 12, 28⟩ false = some .nein ∧
+    (frei .buagAbgeltung).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    (frei .buagUeberbrueckung).nachHeiligabend = none := by decide +kernel
+
 /-! ## Ein Beispiel je Lebensbereich -/
 
 /-- Die Lebensbereiche der Seite. -/
@@ -1812,6 +1856,14 @@ theorem ph_studienbeitrag_hinweis :
     HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
   decide +kernel
+
+/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
+    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
+theorem sozialversicherung_klage :
+    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
+    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
+    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
+  decide
 
 /-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen
 (nicht für von der Gemeinde beigestellte). -/

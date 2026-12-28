@@ -1,6 +1,7 @@
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
@@ -27,8 +28,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu § 15 ist nichts gefunden: RIS-Abfrage ‚FSG-PV §15‘ (VwGH, auch ‚FSG-PV 1997 §15‘, Landesverwaltungsgerichte, Justiz) je 0 Treffer. Volltextsuche ‚Fahrprüfung Gebühr nicht erschienen‘ (Landesverwaltungsgerichte, 20 Treffer) und ‚Fahrprüfungsverordnung Prüfungsgebühr‘ (VwGH, 1 Treffer):
-die Treffer sind nach Gericht und Normen durchgesehen, keiner führt § 15 FSG-PV an.
+* **LVwG Niederösterreich LVwG-AV-2204/001-2023** (14. August 2023, `ECLI:AT:LVWGNI:2023:LVwG.AV.2204.001.2023`): Ein Bewerber um die Klasse B war zweimal nicht angetreten und siebenmal durchgefallen; sein Antrag war 2021 abgewiesen worden. Die Behörde schrieb ihm mit Mandatsbescheid
+  vom 9. Mai 2023 die Prüfungsgebühren von 480 Euro vor (zweimal 30, siebenmal 60 Euro), das Gericht wies die Beschwerde ab. Es wendet § 15 Abs 1 Z 2, Abs 2 und Abs 5 an und stützt sich tragend auf § 11 Abs 6a FSG: »Die Gebühr ist entsprechend der klaren Gesetzesbestimmung (vgl. oben § 11 Abs. 6a FSG)
+  zweifelsfrei vom Kandidaten, somit vom Beschwerdeführer zu bezahlen.« § 6 Abs 14 erörtert es nicht, auch nicht, dass zwischen der letzten Prüfung (1. Juli 2021) und dem Bescheid mehr als 18 Monate lagen.
+* Sonst ist zu § 15 nichts gefunden: RIS-Abfrage ‚FSG-PV §15‘ (VwGH, auch ‚FSG-PV 1997 §15‘, Landesverwaltungsgerichte, Justiz) je 0 Treffer. Die Entscheidung oben führt im RIS nur § 11 Abs 6a FSG an und ist über die Volltextsuche ‚Fahrprüfung Prüfungsgebühr‘ (Landesverwaltungsgerichte) gefunden.
+
+## Befunde
+
+* **Wer die Prüfung nie besteht, zahlt trotzdem:** Vor dem Bestehen ist die Gebühr noch nicht zu entrichten, mit dem Bescheid aber schon (`fsgpv_nie_bestanden`).
+* **Die Stundung sagt nichts über die anderen Fälle:** Wo die Verordnung keine Stundung anordnet, ist offen, ob sie gilt (`fsgpv_stundung_grenzen`).
 
 ## Spannungen
 
@@ -37,6 +45,8 @@ die Treffer sind nach Gericht und Normen durchgesehen, keiner führt § 15 FSG-P
 * Zum Abbruch aus einem Grund des § 6 Abs 9 sagt § 15 nichts, auch nicht zur Absage, die rechtzeitig war; das Modell antwortet `none`.
 * Ob die 50 Prozent entfallen, wenn der Kandidat am Prüfungstag erkrankt, sagt die Verordnung nicht; sie nennt keine Ausnahme.
 * Endet die Absagefrist an einem freien Vortag (Montagsprüfung, Sonntag), ist unklar, ob sich etwas verschiebt: `offen`.
+* § 6 Abs 14 Satz 3 schiebt die Zahlung bis zum Bestehen auf; § 15 Abs 2 lässt die halbe Gebühr ‚einheben oder einbehalten‘. Ob Satz 3 auch für sie gilt, sagt der Text nicht.
+* Ob die Behörde nach Ablauf der 18 Monate (Satz 5) noch vorschreiben darf, sagt der Text nicht; ohne Bescheid ist die Fälligkeit dann `offen`.
 * § 15 Abs 3 nennt für Prüfer im Dienst 20 Prozent und deren Gebietskörperschaft 65 Prozent, für andere Prüfer 85 Prozent; bei beiden bleiben 15 Prozent nach Abs 4 beim Landeshauptmann.
 * § 6 Abs 14 Satz 4 nennt für die Stundung keinen Beginn der 18 Monate.
 
@@ -57,7 +67,7 @@ die Treffer sind nach Gericht und Normen durchgesehen, keiner führt § 15 FSG-P
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 15, § 6 Abs 14 FSG-PV (Beträge in Cent, Absage, halbe Gebühr, Aufteilung, Fälligkeit, Stundung) | `fsgpv_betraege`, `fsgpv_absage_grenzen`, `fsgpv_halb_faelle`, `fsgpv_aufteilung`, `fsgpv_absage_raender`
+-- Modultabelle: § 15, § 6 Abs 14 FSG-PV (Beträge in Cent, Absage, halbe Gebühr, Aufteilung, Fälligkeit, Stundung), LVwG-AV-2204/001-2023 | `fsgpv_betraege`, `fsgpv_absage_grenzen`, `fsgpv_halb_faelle`, `fsgpv_aufteilung`, `fsgpv_faelligkeit`, `fsgpv_nie_bestanden`, `fsgpv_stundung_grenzen`, `fsgpv_absage_raender`
 
 set_option autoImplicit false
 
@@ -69,6 +79,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.FSG.Klassen (Klasse)
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (seit abStichtag)
 
 /-- Seit wann die heutigen Beträge gelten. -/
 def beginn : Datum := ⟨2013, 1, 19⟩
@@ -159,6 +170,7 @@ inductive Ausgang where
 /-- § 15 Abs 1 und 2: Was ist in Cent geschuldet? Halbe Gebühr bei nicht rechtzeitiger Absage und bei Abbruch nach § 6 Abs 10 (auch ohne Verschulden); 135 Euro, wenn bei Grundqualifikation der Fahrzeugklassenteil nicht bestanden ist.
     Zur rechtzeitigen Absage und zum Abbruch nach Abs 9 sagt § 15 nichts (`none`).
 
+* @key 10012725/p15/abs2/satz1
 * @key 10012725/p15/abs2/satz2
 * @key 10012725/p15/abs2/satz3 -/
 def geschuldetCent (tag : Datum) (k : Klasse) (grundqualifikation : Bool) (a : Ausgang) : Option Nat :=
@@ -191,52 +203,61 @@ def theorieAufteilung (tag : Datum) : Option (Nat × Nat × Nat) :=
   (tarifCent tag .theorie).map fun g => (150, g * 20 / 100, g - 150 - g * 20 / 100)
 
 /-- § 15 Abs 3 Z 1 und 3, Abs 4: Aufteilung einer abgelegten praktischen Prüfung (Betrag in Cent): Prüfer, Gebietskörperschaft, Landeshauptmann. Im Dienst (Z 1 lit a): 20 Prozent Prüfer, 65 Prozent Gebietskörperschaft; sonst (lit b): 85 Prozent Prüfer.
+    Vor dem 19. Jänner 2013 galten 25 und 90 Prozent: `none`.
 
 * @key 10012725/p15/abs3/z1/lita
 * @key 10012725/p15/abs3/z1/litb
 * @key 10012725/p15/abs3/z3 -/
-def praxisAufteilung (betragCent : Nat) (imDienst : Bool) : Nat × Nat × Nat :=
+def praxisAufteilung (tag : Datum) (betragCent : Nat) (imDienst : Bool) : Option (Nat × Nat × Nat) :=
   let p := if imDienst then betragCent * 20 / 100 else betragCent * 85 / 100
   let g := if imDienst then betragCent * 65 / 100 else 0
-  (p, g, betragCent - p - g)
+  abStichtag beginn tag (p, g, betragCent - p - g)
 
-/-- § 15 Abs 3 Z 1 lit a: Höchstens 8 500 Euro im Jahr für die Gutachtertätigkeit im Dienst: Was ist von `neu` noch zu vergüten, wenn `bisher` (Cent) schon vergütet wurde? -/
-def jahresdeckelDienstCent (bisher neu : Nat) : Nat := min neu (850000 - bisher)
+/-- § 15 Abs 3 Z 1 lit a: Höchstens 8 500 Euro im Jahr für die Gutachtertätigkeit im Dienst: Was ist von `neu` noch zu vergüten, wenn `bisher` (Cent) schon vergütet wurde? Vor dem 19. Jänner 2013 galt ein anderer Deckel: `none`. -/
+def jahresdeckelDienstCent (tag : Datum) (bisher neu : Nat) : Option Nat := abStichtag beginn tag (min neu (850000 - bisher))
 
-/-- § 15 Abs 3 Z 2: Bei verfallener Gebühr (nicht rechtzeitig abgesagt) erhält der Prüfer außerhalb des Dienstes 25 Prozent für den Zeitaufwand, der im Dienst nichts; der Rest bleibt beim Landeshauptmann.
+/-- § 15 Abs 3 Z 2: Bei verfallener Gebühr (nicht rechtzeitig abgesagt) erhält der Prüfer außerhalb des Dienstes 25 Prozent für den Zeitaufwand, der im Dienst nichts; der Rest bleibt beim Landeshauptmann. Gelesen ab 19. Jänner 2013, davor `none`.
 
 * @key 10012725/p15/abs3/z2 -/
-def verfallenAufteilung (verfallenCent : Nat) (imDienst : Bool) : Nat × Nat :=
+def verfallenAufteilung (tag : Datum) (verfallenCent : Nat) (imDienst : Bool) : Option (Nat × Nat) :=
   let p := if imDienst then 0 else verfallenCent * 25 / 100
-  (p, verfallenCent - p)
+  abStichtag beginn tag (p, verfallenCent - p)
 
-/-- Aufteilung an den Beträgen: 60 Euro im Dienst 12 / 39 / 9, sonst 51 / 0 / 9; Theorie 1,50 / 1,10 / 2,90; verfallene 30 Euro 7,50 / 22,50; der Jahresdeckel. -/
+/-- Aufteilung an den Beträgen: 60 Euro im Dienst 12 / 39 / 9, sonst 51 / 0 / 9; Theorie 1,50 / 1,10 / 2,90; verfallene 30 Euro 7,50 / 22,50; der Jahresdeckel. Vor dem 19. Jänner 2013 `none` (damals 90 statt 85 Prozent). -/
 theorem fsgpv_aufteilung :
-    praxisAufteilung 6000 true = (1200, 3900, 900) ∧ praxisAufteilung 6000 false = (5100, 0, 900) ∧
+    praxisAufteilung ⟨2026, 12, 28⟩ 6000 true = some (1200, 3900, 900) ∧ praxisAufteilung ⟨2026, 12, 28⟩ 6000 false = some (5100, 0, 900) ∧
+    praxisAufteilung ⟨2013, 1, 19⟩ 6000 false = some (5100, 0, 900) ∧ praxisAufteilung ⟨2013, 1, 18⟩ 6000 false = none ∧
     theorieAufteilung ⟨2026, 12, 28⟩ = some (150, 110, 290) ∧ theorieAufteilung ⟨2012, 12, 1⟩ = none ∧
-    verfallenAufteilung 3000 false = (750, 2250) ∧ verfallenAufteilung 3000 true = (0, 3000) ∧
-    jahresdeckelDienstCent 849000 2000 = 1000 ∧ jahresdeckelDienstCent 0 1200 = 1200 ∧ jahresdeckelDienstCent 850000 1200 = 0 := by
+    verfallenAufteilung ⟨2026, 12, 28⟩ 3000 false = some (750, 2250) ∧ verfallenAufteilung ⟨2026, 12, 28⟩ 3000 true = some (0, 3000) ∧ verfallenAufteilung ⟨2013, 1, 18⟩ 3000 true = none ∧
+    jahresdeckelDienstCent ⟨2026, 12, 28⟩ 849000 2000 = some 1000 ∧ jahresdeckelDienstCent ⟨2026, 12, 28⟩ 0 1200 = some 1200 ∧ jahresdeckelDienstCent ⟨2026, 12, 28⟩ 850000 1200 = some 0 ∧
+    jahresdeckelDienstCent ⟨2013, 1, 18⟩ 0 1200 = none := by
   decide +kernel
 
 /-! ## Fälligkeit und Führerschein (§ 6 Abs 14, § 15 Abs 5) -/
 
-/-- § 6 Abs 14 Satz 3: Ist eine angefallene Gebühr schon zu entrichten? Erst, wenn eine praktische Fahrprüfung für diese oder eine andere Klasse bestanden ist; davor nach diesem Satz nicht.
+/-- § 6 Abs 14 Satz 3 und 5: Ist eine angefallene Gebühr an `heute` zu entrichten? Ja, sobald eine praktische Fahrprüfung für diese oder eine andere Klasse bestanden ist oder die Behörde die Gebühr mit Bescheid vorgeschrieben hat. Ohne beides ist sie bis
+    `vorschreibungSpaetestens` der letzten Fahrprüfung noch nicht zu entrichten (`nein`); danach ist es `offen`, denn die Verordnung sagt nicht, was ohne Bescheid gilt. Gelesen ist § 6 in der Fassung ab 1. Jänner 2016, davor `offen`.
 
-* @key 10012725/p6/abs14/satz3 -/
-def zuEntrichten (praktischBestandeneKlassen : List Klasse) : Wertung := ofBool (!praktischBestandeneKlassen.isEmpty)
+* @key 10012725/p6/abs14/satz3
+* @key 10012725/p6/abs14/satz5 -/
+def zuEntrichten (praktischBestandeneKlassen : List Klasse) (bescheidErlassen : Bool) (letztePruefung heute : Datum) : Wertung :=
+  seit ⟨2016, 1, 1⟩ heute
+    (if !praktischBestandeneKlassen.isEmpty || bescheidErlassen then .ja
+     else if Datum.le heute (Datum.plusMonate letztePruefung 18) then .nein else .offen)
 
-/-- § 6 Abs 14 Satz 5: Spätester Tag der Vorschreibung mit Bescheid: 18 Monate nach der letzten Fahrprüfung. Auch wer nie besteht, wird also zur Zahlung aufgefordert.
+/-- § 6 Abs 14 Satz 5: Spätester Tag der Vorschreibung mit Bescheid: 18 Monate nach der letzten Fahrprüfung. Auch wer nie besteht, wird also zur Zahlung aufgefordert. Gelesene Fassung ab 1. Jänner 2016.
 
 * @key 10012725/p6/abs14/satz5 -/
 def vorschreibungSpaetestens (letztePruefung : Datum) : Datum := Datum.plusMonate letztePruefung 18
 
-/-- § 6 Abs 14 Satz 4: Sind die Gebühren noch gestundet? Mehrere Klassen beantragt, nicht alle bestanden, kein sofortiger Führerschein gewünscht, und höchstens 18 Monate. Der Beginn der Monate ist Eingabe.
+/-- § 6 Abs 14 Satz 4: Sind die Gebühren nach diesem Satz gestundet? Mehrere Klassen beantragt, nicht alle bestanden, kein sofortiger Führerschein gewünscht: ja bis 18 Monate, danach nein (‚höchstens‘). Fehlt eine dieser Voraussetzungen, sagt Satz 4 nichts
+    (`offen`, es gilt Satz 3). Der Beginn der Monate ist Eingabe. Gelesene Fassung ab 1. Jänner 2016.
 
 * @key 10012725/p6/abs14/satz4 -/
-def gestundet (mehrereBeantragt alleBestanden sofortGewuenscht : Bool) (monateSeitBeginn : Nat) : Bool :=
-  mehrereBeantragt && !alleBestanden && !sofortGewuenscht && decide (monateSeitBeginn ≤ 18)
+def gestundet (mehrereBeantragt alleBestanden sofortGewuenscht : Bool) (monateSeitBeginn : Nat) : Wertung :=
+  if mehrereBeantragt && !alleBestanden && !sofortGewuenscht then ofBool (decide (monateSeitBeginn ≤ 18)) else .offen
 
-/-- § 6 Abs 14 Satz 1 mit Abs 11 Satz 4: Ist ein Kostenblatt auszuhändigen? Bei bestandener Prüfung ja; sind nicht alle beantragten Klassen bestanden und wird kein Führerschein gewünscht, nein. Ohne Bestehen sagt der Text nichts.
+/-- § 6 Abs 14 Satz 1 mit Abs 11 Satz 4: Ist ein Kostenblatt auszuhändigen? Bei bestandener Prüfung ja; sind nicht alle beantragten Klassen bestanden und wird kein Führerschein gewünscht, nein. Ohne Bestehen sagt der Text nichts. Gelesene Fassung ab 1. Jänner 2016.
 
 * @key 10012725/p6/abs14/satz1
 * @key 10012725/p6/abs11/satz4 -/
@@ -245,19 +266,31 @@ def kostenblattAushaendigen (beantragt bestanden : List Klasse) (fuehrerscheinGe
   else if beantragt.all bestanden.contains || fuehrerscheinGewuenscht then .ja
   else .nein
 
-/-- § 15 Abs 5 Satz 2: Darf der Führerschein hergestellt werden? Nicht, solange fällige Gebühren, auch für vorerst nicht erteilte Klassen, offen sind; sonst hängt es vom Übrigen ab.
+/-- § 15 Abs 5 Satz 2: Darf der Führerschein hergestellt werden? Nicht, solange fällige Gebühren, auch für vorerst nicht erteilte Klassen, offen sind; sonst hängt es vom Übrigen ab. Gelesene Fassung ab 3. Oktober 2013.
 
 * @key 10012725/p15/abs5/satz2 -/
 def herstellungErlaubt (offenCent : Nat) : Wertung := if offenCent == 0 then .offen else .nein
 
 /-- Fälligkeit, Stundung und Herstellung; 18 Monate nach der Prüfung am 10. Dezember 2026 ist der 10. Juni 2028. -/
 theorem fsgpv_faelligkeit :
-    zuEntrichten [] = .nein ∧ zuEntrichten [.A] = .ja ∧
+    zuEntrichten [.A] false ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = .ja ∧
     kostenblattAushaendigen [.B] [.B] false = .ja ∧ kostenblattAushaendigen [.A, .B] [.B] false = .nein ∧ kostenblattAushaendigen [.A, .B] [.B] true = .ja ∧
     kostenblattAushaendigen [.B] [] true = .offen ∧ kostenblattAushaendigen [.B] [.A] true = .offen ∧
     vorschreibungSpaetestens ⟨2026, 12, 10⟩ = ⟨2028, 6, 10⟩ ∧
-    gestundet true false false 18 = true ∧ gestundet true false false 19 = false ∧ gestundet true false true 0 = false ∧ gestundet true true false 0 = false ∧ gestundet false false false 0 = false ∧
     herstellungErlaubt 0 = .offen ∧ herstellungErlaubt 1 = .nein := by
+  decide +kernel
+
+/-- Wer nie besteht: am 10. Juni 2028, dem letzten Tag der 18 Monate nach der Prüfung vom 10. Dezember 2026, ist ohne Bescheid noch nichts zu entrichten, am Tag danach ist es offen, mit Bescheid ist zu zahlen. Vor 2016 ist nichts gelesen. -/
+theorem fsgpv_nie_bestanden :
+    zuEntrichten [] false ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = .nein ∧ zuEntrichten [] false ⟨2026, 12, 10⟩ ⟨2028, 6, 10⟩ = .nein ∧
+    zuEntrichten [] false ⟨2026, 12, 10⟩ ⟨2028, 6, 11⟩ = .offen ∧ zuEntrichten [] true ⟨2026, 12, 10⟩ ⟨2028, 6, 11⟩ = .ja ∧ zuEntrichten [] true ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = .ja ∧
+    zuEntrichten [] true ⟨2015, 6, 1⟩ ⟨2015, 12, 31⟩ = .offen ∧ zuEntrichten [.B] false ⟨2015, 6, 1⟩ ⟨2016, 1, 1⟩ = .ja := by
+  decide +kernel
+
+/-- Stundung an den Voraussetzungen und an den 18 Monaten: Fehlt eine Voraussetzung, sagt Satz 4 nichts. -/
+theorem fsgpv_stundung_grenzen :
+    gestundet true false false 0 = .ja ∧ gestundet true false false 18 = .ja ∧ gestundet true false false 19 = .nein ∧
+    gestundet true false true 0 = .offen ∧ gestundet true true false 0 = .offen ∧ gestundet false false false 0 = .offen := by
   decide +kernel
 
 /-! ## Grenzen der Uhrzeit und des Beginns -/

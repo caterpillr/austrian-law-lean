@@ -31,6 +31,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
+* **Für die Klasse F braucht es keine eigene Prüferprüfung**, nur für A, C und CE (`fsgpv_befaehigung_faelle`).
 * **Die Stundensummen stimmen.** Anlage 4 verteilt für die Klasse B 6 + 12 + 8 + 2 = 28 theoretische und 8 + 4 + 8 + 24 = 44 praktische Einheiten (`fsgpv_ue_anlage`), wie § 8 Abs 2 und 3; die Zahlen der anderen Klassen stimmen mit § 8 Abs 4 und 5 überein.
 
 ## Spannungen
@@ -67,6 +68,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10012725/p12/abs2/satz2-3: Inhalt und Ort der Auffrischung.
 * @nicht-modelliert 10012725/p12/abs3: Ankündigung und Ablauf der Audits.
 * @nicht-modelliert 10012725/p12/abs4/satz1: Gelegenheit zur Stellungnahme.
+* @nicht-modelliert 10012725/p12/abs4/satz2: Zusätzliche Weiterbildung vorschreiben und neuerliches Audit (Behördenweg, ‚erforderlichenfalls‘).
 * @nicht-modelliert 10012725/p12/abs4/satz4: Weitere Heranziehung nach Aussetzung.
 * @nicht-modelliert 10012725/p12/abs5: Unangekündigte Audits.
 * @nicht-modelliert 10012725/p12/abs6: Berichtspflicht über das Führerscheinregister.
@@ -123,33 +125,37 @@ theorem fsgpv_ue_anlage :
 
 /-! ## Befähigungsprüfung (§ 8 Abs 6 bis 9) -/
 
-/-- § 8 Abs 6 Schlussteil Sätze 2, 3 und 5: Braucht die weitere Klasse eine eigene Prüfung? A, C, CE ja; BE, D, DE nein (Ausbildung genügt). Werden C und CE angestrebt, genügt die CE-Prüfung. Andere Klassen: nicht geregelt.
+/-- § 8 Abs 6 Schlussteil Sätze 2, 3 und 5: Braucht die weitere Klasse eine eigene Prüfung? Nur A, C, CE (Satz 2: ‚nur‘); BE, D, DE und F nicht. Werden C und CE angestrebt, genügt die CE-Prüfung. Für andere Klassen (B ist die Grundklasse) nicht geregelt. Gelesen ab 1. Oktober 2019.
 
 * @key 10012725/p8/abs6/s1/satz2
 * @key 10012725/p8/abs6/s1/satz3
 * @key 10012725/p8/abs6/s1/satz5 -/
-def pruefungNoetig (ceAuchAngestrebt : Bool) (k : Klasse) : Wertung :=
-  match k with
-  | .A | .CE => .ja
-  | .C => ofBool (!ceAuchAngestrebt)
-  | .BE | .D | .DE => .nein
-  | _ => .offen
+def pruefungNoetig (tag : Datum) (ceAuchAngestrebt : Bool) (k : Klasse) : Wertung :=
+  seit ⟨2019, 10, 1⟩ tag
+    (match k with
+     | .A | .CE => .ja
+     | .C => ofBool (!ceAuchAngestrebt)
+     | .BE | .D | .DE | .F => .nein
+     | _ => .offen)
 
-/-- § 8 Abs 6 Schlussteil Satz 6: Darf ein B-Prüfer zu Prüfungen der Klasse F eingeteilt werden? Nicht ohne die Ausbildung nach Abs 4.
+/-- § 8 Abs 6 Schlussteil Satz 6: Darf ein B-Prüfer zu Prüfungen der Klasse F eingeteilt werden? Nicht ohne die Ausbildung nach Abs 4. Gelesen ab 1. Oktober 2019.
 
 * @key 10012725/p8/abs6/s1/satz6 -/
-def fEinteilungErlaubt (ausbildungFAbsolviert : Bool) : Wertung := if ausbildungFAbsolviert then .offen else .nein
+def fEinteilungErlaubt (tag : Datum) (ausbildungFAbsolviert : Bool) : Wertung := seit ⟨2019, 10, 1⟩ tag (if ausbildungFAbsolviert then .offen else .nein)
 
-/-- § 8 Abs 6 Z 1 und 2, Schlussteil Sätze 7 und 8: Genügt die Dauer der Teile? Klasse B: Theorie mindestens 45 Minuten (davon klassenspezifisch mindestens 30), Praxis mindestens 45. Bei weiteren Klassen entfällt der Teil Verkehrssinnbildung und die Praxis kann auf mindestens 30 Minuten verkürzt werden.
+/-- § 8 Abs 6 Z 1 und 2, Schlussteil Sätze 7 und 8: Genügt die Dauer der Teile? Klasse B: Theorie mindestens 45 Minuten, davon klassenspezifisch mindestens 30, Praxis mindestens 45; dazu das Fachgespräch Verkehrssinnbildung von ‚ca. 15 Minuten‘, ob es geführt wurde, ist eine Wertung (`verkehrssinnGespraech`), keine Minutengrenze.
+    Weitere Klassen: Dieser Teil entfällt, die Praxis darf auf mindestens 30 Minuten verkürzt werden; eine Theoriedauer nennt der Text nicht, daher ist bei genügender Praxis `offen`. Unmögliche Zahlen: `offen`. Gelesen ab 1. Oktober 2019.
 
 * @key 10012725/p8/abs6/satz3
 * @key 10012725/p8/abs6/z1
 * @key 10012725/p8/abs6/z2
 * @key 10012725/p8/abs6/s1/satz7
 * @key 10012725/p8/abs6/s1/satz8 -/
-def pruefungsdauerGenuegt (weitereKlasse : Bool) (theorieMinuten klassenMinuten praxisMinuten : Nat) : Bool :=
-  decide (30 ≤ klassenMinuten) && decide (klassenMinuten ≤ theorieMinuten) &&
-    (weitereKlasse || decide (45 ≤ theorieMinuten)) && decide ((if weitereKlasse then 30 else 45) ≤ praxisMinuten)
+def pruefungsdauerGenuegt (tag : Datum) (weitereKlasse : Bool) (theorieMinuten klassenMinuten praxisMinuten : Nat) (verkehrssinnGespraech : Wertung) : Wertung :=
+  seit ⟨2019, 10, 1⟩ tag
+    (if decide (theorieMinuten < klassenMinuten) then .offen
+     else if weitereKlasse then (if decide (30 ≤ praxisMinuten) then .offen else .nein)
+     else und (ofBool (decide (45 ≤ theorieMinuten) && decide (30 ≤ klassenMinuten) && decide (45 ≤ praxisMinuten))) verkehrssinnGespraech)
 
 /-- § 8 Abs 7 Satz 1: Darf ein nicht bestandener Teil wiederholt werden? Nach Ablauf von einem Monat.
 
@@ -179,10 +185,13 @@ def prueferPrueferVerguetungCent (gebuehrCent : Nat) (dienstzeitBediensteterAkti
 
 /-- Befähigungsprüfung: welche Klasse, wie lang, Wiederholung nach einem Monat, Theorie 18 Monate, Gebühren. -/
 theorem fsgpv_befaehigung_faelle :
-    pruefungNoetig false .C = .ja ∧ pruefungNoetig true .C = .nein ∧ pruefungNoetig true .CE = .ja ∧ pruefungNoetig false .D = .nein ∧ pruefungNoetig false .A = .ja ∧ pruefungNoetig false .F = .offen ∧
-    fEinteilungErlaubt false = .nein ∧ fEinteilungErlaubt true = .offen ∧
-    pruefungsdauerGenuegt false 45 30 45 = true ∧ pruefungsdauerGenuegt false 44 30 45 = false ∧ pruefungsdauerGenuegt false 45 29 45 = false ∧ pruefungsdauerGenuegt false 45 30 44 = false ∧
-    pruefungsdauerGenuegt true 30 30 30 = true ∧ pruefungsdauerGenuegt true 30 30 29 = false ∧ pruefungsdauerGenuegt false 45 46 45 = false ∧
+    pruefungNoetig ⟨2026, 12, 28⟩ false .C = .ja ∧ pruefungNoetig ⟨2026, 12, 28⟩ true .C = .nein ∧ pruefungNoetig ⟨2026, 12, 28⟩ true .CE = .ja ∧ pruefungNoetig ⟨2026, 12, 28⟩ false .D = .nein ∧ pruefungNoetig ⟨2026, 12, 28⟩ false .A = .ja ∧
+    pruefungNoetig ⟨2026, 12, 28⟩ false .F = .nein ∧ pruefungNoetig ⟨2026, 12, 28⟩ false .B = .offen ∧ pruefungNoetig ⟨2019, 10, 1⟩ false .F = .nein ∧ pruefungNoetig ⟨2019, 9, 30⟩ false .F = .offen ∧
+    fEinteilungErlaubt ⟨2026, 12, 28⟩ false = .nein ∧ fEinteilungErlaubt ⟨2026, 12, 28⟩ true = .offen ∧ fEinteilungErlaubt ⟨2019, 10, 1⟩ false = .nein ∧ fEinteilungErlaubt ⟨2019, 9, 30⟩ false = .offen ∧
+    pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 30 45 .ja = .ja ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 30 45 .nein = .nein ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 30 45 .offen = .offen ∧
+    pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 44 30 45 .ja = .nein ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 29 45 .ja = .nein ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 30 44 .ja = .nein ∧
+    pruefungsdauerGenuegt ⟨2026, 12, 28⟩ true 20 20 30 .nein = .offen ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ true 30 30 29 .ja = .nein ∧ pruefungsdauerGenuegt ⟨2026, 12, 28⟩ false 45 46 45 .ja = .offen ∧
+    pruefungsdauerGenuegt ⟨2019, 10, 1⟩ false 45 45 45 .ja = .ja ∧ pruefungsdauerGenuegt ⟨2019, 9, 30⟩ false 45 45 45 .ja = .offen ∧
     befaehigungWiederholbar ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = .nein ∧ befaehigungWiederholbar ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = .ja ∧ befaehigungWiederholbar ⟨2019, 9, 30⟩ ⟨2026, 1, 1⟩ = .offen ∧
     befaehigungTheorieGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 10⟩ = .ja ∧ befaehigungTheorieGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = .nein ∧
     befaehigungsGebuehrCent ⟨2026, 12, 28⟩ .B = some 40000 ∧ befaehigungsGebuehrCent ⟨2026, 12, 28⟩ .C = some 20000 ∧ befaehigungsGebuehrCent ⟨2026, 12, 28⟩ .D = none ∧
@@ -197,9 +206,9 @@ theorem fsgpv_befaehigung_faelle :
 def mitgliedQualifiziert (antrag : Klasse) (klassen : List Klasse) : Bool :=
   klassen.contains antrag || ((antrag == .D || antrag == .D1 || antrag == .DE || antrag == .D1E) && klassen.contains .CE) || (antrag == .F && klassen.contains .B)
 
-/-- § 9 Abs 1: Ist die Kommission ordentlich? Zwei Mitglieder, mindestens eines für die angestrebte Klasse qualifiziert. -/
+/-- § 9 Abs 1: Ist die Kommission ordentlich? Ohne zwei Mitglieder oder ohne ein für die angestrebte Klasse qualifiziertes nein; sonst `offen`, denn die Kommission braucht auch ‚besonders qualifizierte‘ Prüfer oder Sachverständige, die der Landeshauptmann aus dem Personalstand einer Gebietskörperschaft heranzieht (nicht Eingabe). -/
 def kommissionZulaessig (tag : Datum) (antrag : Klasse) (mitglieder : List (List Klasse)) : Wertung :=
-  seit ⟨2013, 1, 19⟩ tag (ofBool (mitglieder.length == 2 && mitglieder.any (mitgliedQualifiziert antrag)))
+  seit ⟨2013, 1, 19⟩ tag (if mitglieder.length == 2 && mitglieder.any (mitgliedQualifiziert antrag) then .offen else .nein)
 
 /-- § 9 Abs 2: Darf jemand Fahrprüferprüfer sein? Nur mit mindestens fünf Jahren Tätigkeit; darunter nein, sonst hängt es vom Übrigen ab.
 
@@ -236,7 +245,7 @@ theorem fsgpv_weiterbildung :
     theorieWeiterbildungErfuellt ⟨2026, 12, 28⟩ 16 16 0 = .nein ∧ theorieAngerechnet 0 20 20 = 16 ∧
     praxisWeiterbildungErfuellt ⟨2026, 12, 28⟩ 40 = .ja ∧ praxisWeiterbildungErfuellt ⟨2026, 12, 28⟩ 39 = .nein ∧
     heranziehungNachWeiterbildung ⟨2026, 12, 28⟩ false = .nein ∧ heranziehungNachWeiterbildung ⟨2026, 12, 28⟩ true = .offen ∧
-    kommissionZulaessig ⟨2026, 12, 28⟩ .D [[.CE], [.B]] = .ja ∧ kommissionZulaessig ⟨2026, 12, 28⟩ .C [[.B], [.B]] = .nein ∧ kommissionZulaessig ⟨2026, 12, 28⟩ .F [[.B], [.A]] = .ja ∧
+    kommissionZulaessig ⟨2026, 12, 28⟩ .D [[.CE], [.B]] = .offen ∧ kommissionZulaessig ⟨2026, 12, 28⟩ .C [[.B], [.B]] = .nein ∧ kommissionZulaessig ⟨2026, 12, 28⟩ .F [[.B], [.A]] = .offen ∧
     kommissionZulaessig ⟨2026, 12, 28⟩ .B [[.B]] = .nein ∧
     prueferPrueferAusgeschlossen ⟨2026, 12, 28⟩ 4 = .ja ∧ prueferPrueferAusgeschlossen ⟨2026, 12, 28⟩ 5 = .offen := by
   decide +kernel
@@ -260,7 +269,7 @@ def einteilung (tag : Datum) (befangen beruecksichtigungswuerdigeGruende : Wertu
     | .nein, .nein => .darfNichtAblehnen
     | .nein, .offen => .offen
 
-/-- § 11 Abs 4: Sind die Aufzeichnungen lange genug aufbewahrt, um vernichtet zu werden? Zumindest fünf Jahre lang sind sie aufzubewahren.
+/-- § 11 Abs 4: Wäre das Vernichten der Aufzeichnungen verfrüht? `ja`, wenn sie noch nicht fünf Jahre aufbewahrt sind (‚zumindest fünf Jahre‘); danach sagt der Satz nichts (`offen`).
 
 * @key 10012725/p11/abs4 -/
 def vernichtenVerfrueht (tag : Datum) (jahreAufbewahrt : Nat) : Wertung := seit ⟨2013, 1, 30⟩ tag (if jahreAufbewahrt < 5 then .ja else .offen)
@@ -271,24 +280,24 @@ def vernichtenVerfrueht (tag : Datum) (jahreAufbewahrt : Nat) : Wertung := seit 
 def verstaendigungsPflicht (tag : Datum) (ausbildungsmaengelGravierend ablaufNichtGewaehrleistet : Wertung) : Wertung :=
   seit ⟨2013, 1, 30⟩ tag (oder ausbildungsmaengelGravierend ablaufNichtGewaehrleistet)
 
-/-- § 12 Abs 2 Z 1 bis 3: Darf der Fahrprüfer als Auditor herangezogen werden? Mindestens fünf Jahre Prüfer, die Berechtigung für die auditierte Klasse (C reicht für D(D1) und DE(D1E), B für F) und die Auditorenausbildung.
+/-- § 12 Abs 2 Z 1 bis 3: Darf der Fahrprüfer als Auditor herangezogen werden? Ohne fünf Jahre als Prüfer, die Berechtigung für die auditierte Klasse (C reicht für D(D1) und DE(D1E), B für F) oder die Auditorenausbildung nein (‚nur‘). Sonst `offen`: Die Sätze sind notwendig, nicht hinreichend (etwa die Weiterbildung alle drei Jahre, `auditorWeiterbildungErfuellt`).
 
 * @key 10012725/p12/abs2/satz1
 * @key 10012725/p12/abs2/z1
 * @key 10012725/p12/abs2/z2
 * @key 10012725/p12/abs2/z3 -/
 def auditorZulaessig (tag : Datum) (jahrePruefer : Nat) (pruefKlassen : List Klasse) (auditKlasse : Klasse) (ausbildung : Bool) : Wertung :=
-  seit ⟨2013, 1, 19⟩ tag (ofBool (decide (5 ≤ jahrePruefer) && ausbildung &&
-    (pruefKlassen.contains auditKlasse || ((auditKlasse == .D || auditKlasse == .D1 || auditKlasse == .DE || auditKlasse == .D1E) && pruefKlassen.contains .C) || (auditKlasse == .F && pruefKlassen.contains .B))))
+  seit ⟨2013, 1, 19⟩ tag (if decide (5 ≤ jahrePruefer) && ausbildung &&
+    (pruefKlassen.contains auditKlasse || ((auditKlasse == .D || auditKlasse == .D1 || auditKlasse == .DE || auditKlasse == .D1E) && pruefKlassen.contains .C) || (auditKlasse == .F && pruefKlassen.contains .B))
+    then .offen else .nein)
 
 /-- § 12 Abs 2 Schlussteil Satz 1: Weiterbildung der Auditoren: acht Einheiten je Zeitraum von drei Jahren.
 
 * @key 10012725/p12/abs2/satz1 -/
 def auditorWeiterbildungErfuellt (tag : Datum) (einheitenImZeitraum : Nat) : Wertung := seit ⟨2013, 1, 19⟩ tag (ofBool (decide (8 ≤ einheitenImZeitraum)))
 
-/-- § 12 Abs 4 Sätze 2 und 3: Nach wiederholt gravierenden Mängeln darf der Prüfer nicht mehr herangezogen werden.
+/-- § 12 Abs 4 Satz 3: Werden auch beim neuerlichen Audit gravierende Mängel festgestellt, darf der Prüfer nicht mehr zu Gutachten herangezogen werden.
 
-* @key 10012725/p12/abs4/satz2
 * @key 10012725/p12/abs4/satz3 -/
 def heranziehungNachAudit (tag : Datum) (maengelErstesAudit maengelWiederholungsaudit : Wertung) : Wertung :=
   seit ⟨2013, 1, 19⟩ tag (if und maengelErstesAudit maengelWiederholungsaudit = .ja then .nein else .offen)
@@ -310,7 +319,7 @@ theorem fsgpv_pflichten :
     einteilung ⟨2026, 12, 28⟩ .offen .ja = .offen ∧ einteilung ⟨2012, 1, 1⟩ .ja .ja = .offen ∧
     vernichtenVerfrueht ⟨2026, 12, 28⟩ 4 = .ja ∧ vernichtenVerfrueht ⟨2026, 12, 28⟩ 5 = .offen ∧
     verstaendigungsPflicht ⟨2026, 12, 28⟩ .ja .nein = .ja ∧ verstaendigungsPflicht ⟨2026, 12, 28⟩ .nein .nein = .nein ∧
-    auditorZulaessig ⟨2026, 12, 28⟩ 5 [.C] .D true = .ja ∧ auditorZulaessig ⟨2026, 12, 28⟩ 4 [.C] .D true = .nein ∧ auditorZulaessig ⟨2026, 12, 28⟩ 5 [.B] .F true = .ja ∧
+    auditorZulaessig ⟨2026, 12, 28⟩ 5 [.C] .D true = .offen ∧ auditorZulaessig ⟨2026, 12, 28⟩ 4 [.C] .D true = .nein ∧ auditorZulaessig ⟨2026, 12, 28⟩ 5 [.B] .F true = .offen ∧
     auditorZulaessig ⟨2026, 12, 28⟩ 5 [.B] .C true = .nein ∧ auditorZulaessig ⟨2026, 12, 28⟩ 5 [.C] .C false = .nein ∧
     auditorWeiterbildungErfuellt ⟨2026, 12, 28⟩ 8 = .ja ∧ auditorWeiterbildungErfuellt ⟨2026, 12, 28⟩ 7 = .nein ∧
     heranziehungNachAudit ⟨2026, 12, 28⟩ .ja .ja = .nein ∧ heranziehungNachAudit ⟨2026, 12, 28⟩ .ja .nein = .offen ∧
@@ -325,12 +334,12 @@ theorem fsgpv_pruefer_grenzen :
     ueTheorie ⟨2019, 10, 1⟩ .B = some 28 ∧ ueTheorie ⟨2019, 9, 30⟩ .B = none ∧
     uePraxis ⟨2019, 10, 1⟩ .B = some 44 ∧ uePraxis ⟨2019, 9, 30⟩ .B = none ∧
     befaehigungsGebuehrCent ⟨2019, 10, 1⟩ .B = some 40000 ∧ befaehigungsGebuehrCent ⟨2019, 9, 30⟩ .B = none ∧
-    kommissionZulaessig ⟨2013, 1, 19⟩ .B [[.B], [.B]] = .ja ∧ kommissionZulaessig ⟨2013, 1, 18⟩ .B [[.B], [.B]] = .offen ∧
+    kommissionZulaessig ⟨2013, 1, 19⟩ .B [[.B], [.B]] = .offen ∧ kommissionZulaessig ⟨2013, 1, 19⟩ .B [[.B]] = .nein ∧ kommissionZulaessig ⟨2013, 1, 18⟩ .B [[.B]] = .offen ∧
     prueferPrueferAusgeschlossen ⟨2013, 1, 19⟩ 4 = .ja ∧ prueferPrueferAusgeschlossen ⟨2013, 1, 18⟩ 4 = .offen ∧
     theorieWeiterbildungErfuellt ⟨2013, 1, 19⟩ 32 0 0 = .ja ∧ theorieWeiterbildungErfuellt ⟨2013, 1, 18⟩ 32 0 0 = .offen ∧
     praxisWeiterbildungErfuellt ⟨2013, 1, 19⟩ 40 = .ja ∧ praxisWeiterbildungErfuellt ⟨2013, 1, 18⟩ 40 = .offen ∧
     heranziehungNachWeiterbildung ⟨2013, 1, 19⟩ false = .nein ∧ heranziehungNachWeiterbildung ⟨2013, 1, 18⟩ false = .offen ∧
-    auditorZulaessig ⟨2013, 1, 19⟩ 5 [.C] .C true = .ja ∧ auditorZulaessig ⟨2013, 1, 18⟩ 5 [.C] .C true = .offen ∧
+    auditorZulaessig ⟨2013, 1, 19⟩ 5 [.C] .C true = .offen ∧ auditorZulaessig ⟨2013, 1, 19⟩ 4 [.C] .C true = .nein ∧ auditorZulaessig ⟨2013, 1, 18⟩ 4 [.C] .C true = .offen ∧
     auditorWeiterbildungErfuellt ⟨2013, 1, 19⟩ 8 = .ja ∧ auditorWeiterbildungErfuellt ⟨2013, 1, 18⟩ 8 = .offen ∧
     heranziehungNachAudit ⟨2013, 1, 19⟩ .ja .ja = .nein ∧ heranziehungNachAudit ⟨2013, 1, 18⟩ .ja .ja = .offen ∧
     enthebungNachAbs1 ⟨2013, 1, 19⟩ .ja .nein = .ja ∧ enthebungNachAbs1 ⟨2013, 1, 18⟩ .ja .nein = .offen ∧
@@ -343,7 +352,7 @@ theorem fsgpv_pruefer_grenzen :
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].all (fun k => mitgliedQualifiziert k [k]) = true ∧
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].flatMap (fun k => ([.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun b => b != k && mitgliedQualifiziert k [b])).map (fun b => (k, b))) =
       [(.D1, .CE), (.D1E, .CE), (.D, .CE), (.DE, .CE), (.F, .B)] ∧
-    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].flatMap (fun k => ([.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun b => b != k && auditorZulaessig ⟨2026, 12, 28⟩ 5 [b] k true == .ja)).map (fun b => (k, b))) =
+    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].flatMap (fun k => ([.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun b => b != k && auditorZulaessig ⟨2026, 12, 28⟩ 5 [b] k true == .offen)).map (fun b => (k, b))) =
       [(.D1, .C), (.D1E, .C), (.D, .C), (.DE, .C), (.F, .B)] := by
   decide +kernel
 
