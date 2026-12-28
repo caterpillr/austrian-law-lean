@@ -2752,6 +2752,7 @@ import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
+import AustrianLawLean.Fragen.WienKindergartenBetrieb
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
@@ -2767,6 +2768,7 @@ import AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
 import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.Fragen.WohnbaufoerderungSteiermark
 import AustrianLawLean.Fragen.WohnbaufoerderungVier
+import AustrianLawLean.Fragen.WohnPflegeheimeWien
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
@@ -6598,9 +6600,13 @@ import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrKampierV.Verbot
+import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.WrKGG.Betrieb
+import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
+import AustrianLawLean.WrKGG.Raeume
+import AustrianLawLean.WrKGG.Verordnung
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
@@ -6641,7 +6647,11 @@ import AustrianLawLean.WrWettG.Verbote
 import AustrianLawLean.WrWettG.Voraussetzungen
 import AustrianLawLean.WrWWPG.Anwendungsbereich
 import AustrianLawLean.WrWWPG.Anzeige
+import AustrianLawLean.WrWWPG.Aufsicht
+import AustrianLawLean.WrWWPG.Betriebspflichten
 import AustrianLawLean.WrWWPG.Bewohner
+import AustrianLawLean.WrWWPG.Konzepte
+import AustrianLawLean.WrWWPG.Personal
 import AustrianLawLean.WrWWPG.Strafen
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar

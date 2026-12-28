@@ -128,7 +128,7 @@ def nor_zu_norm(kurz_oder_nr: str, nummer: str, art: str = "§") -> dict | None:
 # offenesrecht.at: dort `art101` für „Art. 10 § 1“ und `art10_0107` (letzte vier Ziffern der Dokumentnummer) für die
 # zweite und jede weitere gleich bezeichnete Bestimmung (AGENTS.md 3d).
 
-PID = r"(?:p\d+[a-z]*\d{0,2}|art\d+[a-oq-z]*(?:p\d+[a-z]*)?|anl\d+[a-z]*)(?:@NOR\d{8})?"
+PID = r"(?:p\d+[a-z]*\d{0,2}|art\d+[a-oq-z]*(?:p\d+[a-z]*)?|anl\d+[a-z]*)(?:@(?:NOR|L[A-Z]{2})\d{8})?"
 
 
 def bez_pid(bezeichnung: str) -> str:
