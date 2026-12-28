@@ -27,7 +27,8 @@ Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 1000
 
 § 17 gilt in dieser Fassung seit 28. Dezember 2009, §§ 18 und 23 seit 1. Oktober 1986, § 22 seit 1. Jänner 2004. Weil § 23 Abs 3
 auf § 22 verweist und nur dessen Fassung ab 2004 modelliert ist, beginnt `bewilligungNachEnterdigung` erst 2004. Davor verlangte
-§ 22 eine Bewilligung bei Überführung außerhalb des Landes; für frühere Tage geben die Funktionen `none`.
+§ 22 eine Bewilligung bei Überführung außerhalb des Landes und bei im Totenbeschaubefund vermerkten sanitätspolizeilichen
+Bedenken; für frühere Tage geben die Funktionen `none`.
 
 ## Rechtsprechung
 

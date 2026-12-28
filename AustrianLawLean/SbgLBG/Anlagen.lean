@@ -59,7 +59,7 @@ Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 
 * § 46 (`SbgLBG.Strafen`), § 45a, § 47, § 47a, § 48.
 -/
 
--- Modultabelle: §§ 24 bis 28, 34 bis 45 Salzburger Leichen- und Bestattungsgesetz 1986, Friedhöfe und Gebühren | `fiktion_nach_frist`, `gebuehrendeckel_monoton`
+-- Modultabelle: §§ 24 bis 28, 34 bis 45 Salzburger Leichen- und Bestattungsgesetz 1986, Friedhöfe und Gebühren | `friedhofsfiktion_nach_frist`, `gebuehrendeckel_monoton`
 
 namespace AustrianLawLean.SbgLBG.Anlagen
 
@@ -92,8 +92,9 @@ inductive Traeger where
   | sonstige (pietaetVerpflichtet : Bool)
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1: Wer darf eine Bestattungsanlage errichten und erhalten? -/
-def darfErrichten (stichtag : Datum) (t : Traeger) : Option Bool :=
+/-- § 24 Abs 1: Wer kommt als Träger einer Bestattungsanlage in Betracht? `true` ist noch keine Erlaubnis: Errichtung und
+    Erweiterung brauchen die Bewilligung nach § 25 Abs 1. -/
+def kommtAlsTraegerInBetracht (stichtag : Datum) (t : Traeger) : Option Bool :=
   ab inKraft24 stichtag <|
     match t with
     | .sonstige p => p
@@ -219,12 +220,16 @@ def beschlussNoetig (stichtag : Datum) (a : Anlage) (art : Beschlussart) (nachP2
 
 /-! ## §§ 34, 35, 43 Abs 2: Alte und erhaltenswerte Grabstellen -/
 
-/-- § 34: Bis wann gilt ein beim Inkrafttreten bestehendes Recht? `befristetBis` ist das Ende eines auf bestimmte Dauer erworbenen
-    Rechts, `geschlossen` der Tag der Schließung oder Auflassung. `none` innen: das Recht besteht noch ohne Ende. -/
-def altesRechtEnde (befristetBis geschlossen : Option Datum) : Option Datum :=
-  match befristetBis with
-  | some d => some d
-  | none => geschlossen
+/-- §§ 34, 32 Abs 1 lit a und c: Bis wann gilt ein beim Inkrafttreten bestehendes Recht? `befristetBis` ist das Ende eines auf
+    bestimmte Dauer erworbenen Rechts, `geschlossen` der Tag der Schließung oder Auflassung. Innen heißt `none`: das Recht besteht
+    noch ohne Ende. Außen heißt `none` (offen): Ein befristetes Recht auf einem Friedhof, der nicht von der Gemeinde ist, der vor
+    Fristablauf geschlossen wird; § 34 sagt „auf diese Dauer“, und die §§ 28 bis 33 gelten nur für Gemeindeanlagen. Entzug und
+    Verzicht (§ 32 Abs 1 lit b und d) sind nicht berücksichtigt. -/
+def altesRechtEnde (gemeindeFriedhof : Bool) (befristetBis geschlossen : Option Datum) : Option (Option Datum) :=
+  match befristetBis, geschlossen with
+  | some d, some c => if Datum.le d c then some (some d) else if gemeindeFriedhof then some (some c) else none
+  | some d, none => some (some d)
+  | none, c => some c
 
 /-- § 43 Abs 2: In den Fällen des § 34 gilt die Grabstellengebühr bis zum Ende des Rechts als abgegolten. -/
 def gebuehrAbgegolten (tag : Datum) (ende : Option Datum) : Option Bool :=
@@ -302,6 +307,7 @@ inductive Handlung where
   | laermenOderRadfahren
   | drucksortenVerteilen
   | warenFeilbieten
+  | gewerblicheDiensteAnbieten
   | abraumAblagern
   | gewerblicheArbeit (angemeldet : Bool)
   | rauchen (friedhofsbesucher : Bool)
@@ -318,9 +324,9 @@ def verboten (stichtag : Datum) (h : Handlung) : Option Bool :=
 
 /-! ## Sätze und Beispiele -/
 
-theorem anlagen_faelle :
-    darfErrichten ⟨2026, 1, 1⟩ (.sonstige false) = some false ∧ darfErrichten ⟨2026, 1, 1⟩ (.sonstige true) = some true ∧
-    darfErrichten ⟨2026, 1, 1⟩ .gemeinde = some true ∧ darfErrichten ⟨2009, 12, 27⟩ .gemeinde = none ∧
+theorem friedhofsanlagen_faelle :
+    kommtAlsTraegerInBetracht ⟨2026, 1, 1⟩ (.sonstige false) = some false ∧ kommtAlsTraegerInBetracht ⟨2026, 1, 1⟩ (.sonstige true) = some true ∧
+    kommtAlsTraegerInBetracht ⟨2026, 1, 1⟩ .gemeinde = some true ∧ kommtAlsTraegerInBetracht ⟨2009, 12, 27⟩ .gemeinde = none ∧
     gemeindeMussSorgen ⟨2026, 1, 1⟩ false = some true ∧ gemeindeMussSorgen ⟨2026, 1, 1⟩ true = some false ∧
     bewilligungErteilbar ⟨2026, 1, 1⟩ .errichtung .ja .nein = some .nein ∧
     bewilligungErteilbar ⟨2026, 1, 1⟩ .erweiterung .nein .ja = some .nein ∧
@@ -334,14 +340,14 @@ theorem anlagen_faelle :
 
 /-- **§ 25 Abs 3a:** Ist am `tag` kein Bescheid ergangen und die auch verschoben gerechnete Frist vorbei, gilt die Bewilligung als
     erteilt, wenn die Frist die COVID-Zeit 2020 nicht berührt. -/
-theorem fiktion_nach_frist (e t : Datum) (hab : Datum.le inKraft24 t = true)
+theorem friedhofsfiktion_nach_frist (e t : Datum) (hab : Datum.le inKraft24 t = true)
     (hc : covidBeruehrt e = false) (h : rechtzeitigMitOderOhneVerschiebung (fristTag e) t = .nein) :
     fiktion e t none = some .ja := by
   simp [fiktion, ab, hab, hc, h, nicht]
 
 /-- Anwendung: Antrag am 2. März 2026, kein Bescheid bis 1. Juli 2026. -/
 example : fiktion ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ none = some .ja :=
-  fiktion_nach_frist _ _ (by decide) (by decide +kernel) (by decide +kernel)
+  friedhofsfiktion_nach_frist _ _ (by decide) (by decide +kernel) (by decide +kernel)
 
 /-- Ein Antrag vom 10. Februar 2020 (Ende 10. Mai 2020) fällt in die COVID-Zeit: ein Ja wird `offen`, ein Nein bleibt. -/
 theorem fiktion_covid :
@@ -360,7 +366,7 @@ theorem fiktion_grenzen :
     fiktion ⟨2009, 1, 5⟩ ⟨2010, 3, 28⟩ none = some .nein ∧ fiktion ⟨2009, 1, 5⟩ ⟨2010, 3, 29⟩ none = some .offen ∧ fiktion ⟨2009, 1, 5⟩ ⟨2010, 3, 30⟩ none = some .ja ∧
     fiktion ⟨2009, 1, 5⟩ ⟨2009, 12, 27⟩ none = none := by decide +kernel
 
-theorem schliessung_faelle :
+theorem friedhofsschliessung_faelle :
     bestattungZulaessig ⟨2026, 1, 1⟩ true = some .nein ∧ bestattungZulaessig ⟨2026, 1, 1⟩ false = some .offen ∧
     bestattungZulaessig ⟨1993, 12, 31⟩ true = none ∧
     schliessungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein ∧ schliessungZulaessig ⟨2026, 1, 1⟩ .ja = some .offen ∧
@@ -384,8 +390,12 @@ theorem enteignung_fristen :
     aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ false true = some .offen := by decide +kernel
 
 theorem grabstellen_alt :
-    altesRechtEnde (some ⟨2001, 1, 1⟩) none = some ⟨2001, 1, 1⟩ ∧ altesRechtEnde none (some ⟨2030, 1, 1⟩) = some ⟨2030, 1, 1⟩ ∧
-    altesRechtEnde none none = none ∧
+    altesRechtEnde true (some ⟨2001, 1, 1⟩) none = some (some ⟨2001, 1, 1⟩) ∧
+    altesRechtEnde true none (some ⟨2030, 1, 1⟩) = some (some ⟨2030, 1, 1⟩) ∧
+    altesRechtEnde true (some ⟨2040, 1, 1⟩) (some ⟨2030, 1, 1⟩) = some (some ⟨2030, 1, 1⟩) ∧
+    altesRechtEnde true (some ⟨2001, 1, 1⟩) (some ⟨2030, 1, 1⟩) = some (some ⟨2001, 1, 1⟩) ∧
+    altesRechtEnde false (some ⟨2040, 1, 1⟩) (some ⟨2030, 1, 1⟩) = none ∧
+    altesRechtEnde true none none = some none ∧
     gebuehrAbgegolten ⟨2001, 1, 1⟩ (some ⟨2001, 1, 1⟩) = some true ∧ gebuehrAbgegolten ⟨2001, 1, 2⟩ (some ⟨2001, 1, 1⟩) = some false ∧
     gebuehrAbgegolten ⟨2026, 1, 1⟩ none = some true ∧
     uebertragbarErhaltenswert ⟨2026, 1, 1⟩ .ja false true = some .ja ∧ uebertragbarErhaltenswert ⟨2026, 1, 1⟩ .ja true true = some .nein ∧
@@ -421,11 +431,12 @@ theorem richtwert_fall :
     verlaengerungsRichtwert ⟨2026, 1, 1⟩ 50000 3 = some 15000 ∧ verlaengerungsRichtwert ⟨2026, 1, 1⟩ 50000 10 = some 50000 := by
   decide +kernel
 
-theorem ordnung_faelle :
+theorem friedhofsordnung_faelle :
     zulassungsPflicht ⟨2026, 1, 1⟩ true true true = some .ja ∧ zulassungsPflicht ⟨2026, 1, 1⟩ false false false = some .ja ∧
     zulassungsPflicht ⟨2026, 1, 1⟩ false true true = some .nein ∧ zulassungsPflicht ⟨2026, 1, 1⟩ false true false = some .offen ∧
     zulassungsPflicht ⟨2026, 1, 1⟩ false false true = some .offen ∧
-    verboten ⟨2026, 1, 1⟩ .tiereMitbringen = some true ∧ verboten ⟨2026, 1, 1⟩ (.rauchen false) = some false ∧
+    verboten ⟨2026, 1, 1⟩ .tiereMitbringen = some true ∧
+    verboten ⟨2026, 1, 1⟩ .gewerblicheDiensteAnbieten = some true ∧ verboten ⟨2026, 1, 1⟩ (.rauchen false) = some false ∧
     verboten ⟨2026, 1, 1⟩ (.rauchen true) = some true ∧ verboten ⟨2026, 1, 1⟩ (.gewerblicheArbeit true) = some false ∧
     verboten ⟨2026, 1, 1⟩ (.gewerblicheArbeit false) = some true := by decide
 

@@ -22,8 +22,8 @@ Modelliert ist die Fassung vom 28. Dezember 2026. § 35 ist eine Übergangsbesti
 
 * **„Teilzeitbeschäftigung entsprechend länger“:** Der Wortlaut nennt keine Zahl für die Teilzeit. Das Modell gibt dort `none` aus
   (weiß das Modell nicht), statt eine Dauer zu erfinden.
-* **Monate in § 35 Abs 1:** Gerechnet werden volle Kalendermonate vom Beginn der Ausbildung bis zu ihrem Ende (Lesart: ein angeschnittener
-  Monat zählt nicht). Eingaben sind Beginn und Ende; die Zählweise (Kalendermonate oder Vollzeitmonate) ist nicht geregelt.
+* **Monate in § 35 Abs 1:** Gerechnet werden volle Monate vom Beginn der Ausbildung bis zu ihrem Ende (Lesart: ein angeschnittener
+  Monat ab dem Tag des Beginns zählt nicht). Eingaben sind Beginn und Ende; die Zählweise (Kalendermonate oder Vollzeitmonate) ist nicht geregelt.
 
 ## Rechtsprechung
 
@@ -32,9 +32,7 @@ Wortlaut gebildet.
 
 ## Befunde
 
-* **Die Vollzeitdauer ist 18 Monate, die Teilzeitdauer ist nicht beziffert (`teilzeit_ohne_zahl`).** Das Modell sagt bei Teilzeit nichts über
-  die Dauer; ein Ergebnis wie „18 Monate“ wäre dort falsch.
-* **Die Anerkennung vor Inkrafttreten verlangt mindestens 18 Monate (`anerkennbar_grenze`).** Der Grenzfall 17 nicht, 18 ja.
+* Keine. Die Sätze unten geben die Grenzen des Wortlauts wieder.
 
 ## Nicht modelliert
 
@@ -44,8 +42,8 @@ Wortlaut gebildet.
   Zeit um das Inkrafttreten 1999 und ohne Wirkung für die heutige Rechtslage. Die Frist des § 35 Abs 4 ist keine Zählung, die das Modell
   ohne Lesart rechnen kann.
 * **§ 35 Abs 5 (Übernahme der Daten 2019):** nicht modelliert.
-* **§ 35 Abs 1 zweite Alternative (Tätigkeit als Kardiotechniker), „im Inland“ und „vor dem Inkrafttreten“:** nicht modelliert; die
-  Funktion nimmt Beginn und Ende der Ausbildung als Eingabe.
+* **§ 35 Abs 1 zweite Alternative (Tätigkeit als Kardiotechniker), ‚im Inland‘:** nicht modelliert. Eine Ausbildung, die nicht vor dem
+  1. Jänner 1999 endete, ergibt `none`.
 * **§ 34 (Strafbestimmungen: Geldstrafe bis zu 3 600 Euro; Versuch strafbar):** nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -59,10 +57,11 @@ open AustrianLawLean.Grundlagen
 def mindestdauerMonate (vollzeit : Bool) : Option Nat :=
   if vollzeit then some 18 else none
 
-/-- § 35 Abs 1 (Lesart): eine vor dem Inkrafttreten im Inland zurückgelegte Ausbildung ist anzuerkennen, wenn sie mindestens 18 volle
-Kalendermonate dauert: sie endet am Tag vor dem 18. Monatstag nach ihrem Beginn oder später. Eingaben sind Beginn und Ende. -/
-def anerkennbarVorInkraft (beginn ende : Datum) : Bool :=
-  Datum.le (Datum.vortag (Datum.plusMonate beginn 18)) ende
+/-- § 35 Abs 1 (Lesart), nur die Ausbildung: eine vor dem Inkrafttreten (1. Jänner 1999) abgeschlossene Ausbildung ist anzuerkennen,
+wenn sie mindestens 18 volle Monate dauerte (Ende am Tag vor dem 18. Monatstag nach dem Beginn oder später). Endete sie nicht vor dem
+Inkrafttreten: `none`. `some false` sagt nichts über eine Anerkennung auf Grund einer Tätigkeit als Kardiotechniker. -/
+def anerkennbarVorInkraft (beginn ende : Datum) : Option Bool :=
+  if Datum.lt ende ⟨1999, 1, 1⟩ then some (Datum.le (Datum.vortag (Datum.plusMonate beginn 18)) ende) else none
 
 /-! ## Beispiele und Grenzen (beidseitig) -/
 
@@ -72,21 +71,20 @@ example : mindestdauerMonate true = some 18 := by decide
 /-- Teilzeit: keine Zahl im Wortlaut, das Modell gibt `none`. -/
 example : mindestdauerMonate false = none := by decide
 
-/-- Grenze: 17 volle Monate (1. Jänner 1998 bis 31. Mai 1999) sind nicht anzuerkennen. -/
-example : anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 5, 31⟩ = false := by decide
+/-- Grenze: 17 volle Monate (1. Jänner 1997 bis 31. Mai 1998) sind nicht anzuerkennen. -/
+example : anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1998, 5, 31⟩ = some false := by decide
 
-/-- Grenze: 18 volle Monate (1. Jänner 1998 bis 30. Juni 1999) sind anzuerkennen. -/
-example : anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 6, 30⟩ = true := by decide
+/-- Endet die Ausbildung erst mit dem Inkrafttreten oder später: `none`. -/
+example : anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1999, 1, 1⟩ = none := by decide
 
 /-! ## Sätze -/
 
-/-- Grenze der Anerkennung (§ 35 Abs 1, Lesart): Endet die Ausbildung am 30. Juni 1999, sind es 18 volle Monate; am 29. Juni 1999 nicht. Ein späteres Ende bleibt anerkennbar. -/
+/-- Grenze der Anerkennung (§ 35 Abs 1, Lesart): Beginn 1. Jänner 1997, Ende 30. Juni 1998 sind 18 volle Monate, 29. Juni 1998 nicht. -/
 theorem anerkennbar_grenze :
-    anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 6, 30⟩ = true ∧ anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 7, 1⟩ = true ∧
-      anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 6, 29⟩ = false := by
+    anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1998, 6, 30⟩ = some true ∧ anerkennbarVorInkraft ⟨1997, 1, 1⟩ ⟨1998, 6, 29⟩ = some false := by
   decide
 
-/-- Teilzeit ergibt nie eine Zahl: `mindestdauerMonate` liefert nur für Vollzeit einen Wert (§ 20 „entsprechend länger“). -/
+/-- Ausgewiesen (entfaltet die Definition). Teilzeit ergibt nie eine Zahl: `mindestdauerMonate` liefert nur für Vollzeit einen Wert (§ 20 „entsprechend länger“). -/
 theorem teilzeit_ohne_zahl (n : Nat) : mindestdauerMonate false ≠ some n := by
   simp [mindestdauerMonate]
 

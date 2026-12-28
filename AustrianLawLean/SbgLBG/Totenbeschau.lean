@@ -55,6 +55,7 @@ Keine: Die Abfragen der RIS-Rechtssätze zum Gesetz (VwGH, LVwG, VfGH, Justiz, 2
 
 ## Nicht modelliert
 
+* § 1 (Totenbeschau vor jeder Bestattung; Abs 4: auch bei Totgeburten und Fehlgeburten).
 * Verfahren und Vordrucke: Auskünfte und Behandlungsschein über § 4 Abs 1 hinaus, § 6 Abs 3, Formulare (§ 9 Abs 1), § 12.
 * § 13 Abs 1 Sätze 2 bis 4: Verständigung des Amtsarztes, sein Anwesenheitsrecht und die zeitliche Vorsorge (Ordnungspflichten ohne
   im Text genannte Rechtsfolge).
@@ -183,11 +184,13 @@ def Bestaetigung.vollstaendig (b : Bestaetigung) : Bool :=
 
 /-- § 5: Darf der Verstorbene vor der Totenbeschau befördert werden? Nur mit vollständiger Bestätigung und nur zur nächstgelegenen
     verfügbaren und ausgestatteten Leichenhalle (Abs 1); bei plötzlichem, gewaltsamem oder verdächtigem Tod außerdem nur bei einem
-    wichtigen Grund (Abs 2). -/
+    wichtigen Grund (Abs 2). Sind diese Bedingungen erfüllt, ist das Ergebnis `offen`: „nur zulässig, wenn“ nennt notwendige,
+    nicht hinreichende Bedingungen. -/
 def transportVorBeschau (stichtag : Datum) (b : Bestaetigung) (zielNaechsteHalle ploetzlichGewaltsamVerdaechtig : Bool)
     (wichtigerGrund : Wertung) : Option Wertung :=
   ab inKraft5 stichtag
-    (und (ofBool (b.vollstaendig && zielNaechsteHalle)) (if ploetzlichGewaltsamVerdaechtig then wichtigerGrund else .ja))
+    (und (und (ofBool (b.vollstaendig && zielNaechsteHalle)) (if ploetzlichGewaltsamVerdaechtig then wichtigerGrund else .ja))
+      .offen)
 
 /-- § 5 Abs 2: Bei plötzlichem, gewaltsamem oder verdächtigem Tod ist die Lage zu belassen, außer bei Wiederbelebung oder sonstigen
     wichtigen Gründen. `none` innen: kein Fall des Abs 2. -/
@@ -284,8 +287,9 @@ def verguetung (leistung : Datum) (a : Arzt) (tarif : Nat) : Option Rat :=
     | .gemeindebestellt => if Datum.le inKraft11b leistung then 2 * (tarif : Rat) else 7 * (tarif : Rat) / 2
 
 /-- § 49 Abs 9: Die Stadt Salzburg darf Leistungen des § 11 lit a Z 2 ab 1. Jänner 2023 mit bis zu 120 Euro abgelten, bis eine
-    geänderte Gebührenvorschrift wirksam wird. `nein` sagt nichts über die reguläre Vergütung. -/
-def stadtAbgeltungZulaessig (leistung : Datum) (betragCent : Nat) (neueVorschriftWirksam : Bool) : Bool :=
+    geänderte Gebührenvorschrift wirksam wird. `false` heißt nur: die Ermächtigung deckt den Betrag nicht; sie sagt nichts
+    über die reguläre Vergütung. -/
+def stadtErmaechtigungDeckt (leistung : Datum) (betragCent : Nat) (neueVorschriftWirksam : Bool) : Bool :=
   Datum.le ⟨2023, 1, 1⟩ leistung && !neueVorschriftWirksam && decide (betragCent ≤ 12000)
 
 /-! ## § 13: Nicht behördlich angeordnete Obduktion -/
@@ -301,16 +305,17 @@ inductive Wille where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 1: Darf obduziert werden (außerhalb öffentlicher Krankenanstalten)? `angehoerige` ist das Ergebnis der sinngemäßen
-    Anwendung des § 15 Abs 1 zweiter Satz (`Bestimmung.bestimmung` mit der Zustimmung der berufenen Gruppe): `ja` = sie stimmt zu. -/
+    Anwendung des § 15 Abs 1 zweiter Satz (`Bestimmung.bestimmung` mit der Zustimmung der berufenen Gruppe): `ja` = sie stimmt zu. Ein `ja` gibt die Funktion nie: „darf nur … wenn“ nennt notwendige
+    Bedingungen. -/
 def privatObduktion (stichtag : Datum) (arztBerechtigt : Bool) (wille : Wille) (angehoerige : Wertung) : Option Wertung :=
   ab inKraft1986 stichtag <|
     if !arztBerechtigt then .nein else
     match wille with
-    | .erklaertDafuer => .ja
+    | .erklaertDafuer => .offen
     | .erklaertDagegen => .nein
     | .erkennbarDafuer => .offen
     | .erkennbarDagegen => .nein
-    | .nichtErkennbar => angehoerige
+    | .nichtErkennbar => und angehoerige .offen
 
 /-! ## Sätze und Beispiele -/
 
@@ -325,7 +330,7 @@ theorem anzeige_reihenfolge (d : Datum) (v : Anzeiger → Bool) (hd : Datum.le i
 example : anzeigepflichtig ⟨2026, 5, 1⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) :=
   anzeige_reihenfolge _ _ (by decide) rfl
 
-theorem anzeige_faelle :
+theorem todesfallanzeige_faelle :
     anzeigepflichtig ⟨2005, 7, 1⟩ false .wohnung (fun a => a == .wohnungsinhaber || a == .hausbesitzerOderVerwalter)
       = some (.trifft .wohnungsinhaber) ∧
     anzeigepflichtig ⟨2005, 6, 30⟩ false .wohnung (fun _ => true) = none ∧
@@ -357,7 +362,7 @@ theorem behandelnder_grenze :
 
 /-- **§ 5 Abs 1:** Fehlt eines der vier Merkmale der Bestätigung oder das richtige Ziel, ist der Transport unzulässig. -/
 theorem transport_faelle :
-    transportVorBeschau ⟨2022, 12, 1⟩ ⟨true, true, true, true⟩ true false .nein = some .ja ∧
+    transportVorBeschau ⟨2022, 12, 1⟩ ⟨true, true, true, true⟩ true false .nein = some .offen ∧
     transportVorBeschau ⟨2022, 11, 30⟩ ⟨true, true, true, true⟩ true false .nein = none ∧
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨false, true, true, true⟩ true false .ja = some .nein ∧
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, false, true, true⟩ true false .ja = some .nein ∧
@@ -365,14 +370,14 @@ theorem transport_faelle :
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ true false .ja = some .nein ∧
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ false false .ja = some .nein ∧
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .nein = some .nein ∧
-    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .ja = some .ja ∧
+    transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .ja = some .offen ∧
     transportVorBeschau ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ true true .offen = some .offen ∧
     lageBelassen ⟨2026, 1, 1⟩ true false .nein = some (some .ja) ∧
     lageBelassen ⟨2026, 1, 1⟩ true true .nein = some (some .nein) ∧
     lageBelassen ⟨2026, 1, 1⟩ true false .ja = some (some .nein) ∧
     lageBelassen ⟨2026, 1, 1⟩ false false .nein = some none := by decide
 
-theorem obduktion_faelle :
+theorem totenbeschau_obduktion_faelle :
     nachBeschau ⟨2026, 1, 1⟩ .ja false = some .befund ∧
     nachBeschau ⟨2026, 1, 1⟩ .nein false = some .anzeigeAnBvb ∧
     nachBeschau ⟨2026, 1, 1⟩ .nein true = some .selbstAmtsarzt ∧
@@ -399,15 +404,15 @@ example : verguetung ⟨2026, 1, 1⟩ .gemeindebestellt 4000 = some 8000 := by
   have := (verguetung_bestellter_arzt ⟨2026, 1, 1⟩ 4000 (by decide) (by decide)).1
   rw [this]; decide +kernel
 
-theorem verguetung_grenzen :
+theorem totenbeschau_verguetung_grenzen :
     verguetung ⟨2023, 3, 31⟩ .gemeindebestellt 4000 = some 14000 ∧
     verguetung ⟨2023, 4, 1⟩ .gemeindebestellt 4000 = some 8000 ∧
     verguetung ⟨2018, 6, 1⟩ .amtsOderSprengelarzt 4000 = some 4000 ∧
     verguetung ⟨2018, 5, 31⟩ .amtsOderSprengelarzt 4000 = none := by decide +kernel
 
 theorem stadt_abgeltung :
-    stadtAbgeltungZulaessig ⟨2023, 1, 1⟩ 12000 false = true ∧ stadtAbgeltungZulaessig ⟨2023, 1, 1⟩ 12001 false = false ∧
-    stadtAbgeltungZulaessig ⟨2022, 12, 31⟩ 12000 false = false ∧ stadtAbgeltungZulaessig ⟨2024, 1, 1⟩ 12000 true = false := by
+    stadtErmaechtigungDeckt ⟨2023, 1, 1⟩ 12000 false = true ∧ stadtErmaechtigungDeckt ⟨2023, 1, 1⟩ 12001 false = false ∧
+    stadtErmaechtigungDeckt ⟨2022, 12, 31⟩ 12000 false = false ∧ stadtErmaechtigungDeckt ⟨2024, 1, 1⟩ 12000 true = false := by
   decide
 
 /-- **§ 13 Abs 1:** Ohne berechtigten Arzt oder gegen den erklärten Willen ist die Obduktion nie zulässig, gleich was die
@@ -420,10 +425,10 @@ example : privatObduktion ⟨2026, 1, 1⟩ true .erklaertDagegen .ja = some .nei
   (obduktion_gegen_willen _ _ _ .ja (by decide)).1
 
 theorem obduktion_wille_faelle :
-    privatObduktion ⟨2026, 1, 1⟩ true .erklaertDafuer .nein = some .ja ∧
+    privatObduktion ⟨2026, 1, 1⟩ true .erklaertDafuer .nein = some .offen ∧
     privatObduktion ⟨2026, 1, 1⟩ true .erkennbarDafuer .ja = some .offen ∧
     privatObduktion ⟨2026, 1, 1⟩ true .erkennbarDagegen .ja = some .nein ∧
-    privatObduktion ⟨2026, 1, 1⟩ true .nichtErkennbar .ja = some .ja ∧
+    privatObduktion ⟨2026, 1, 1⟩ true .nichtErkennbar .ja = some .offen ∧
     privatObduktion ⟨2026, 1, 1⟩ true .nichtErkennbar .nein = some .nein ∧
     privatObduktion ⟨1986, 9, 30⟩ true .erklaertDafuer .ja = none := by decide
 

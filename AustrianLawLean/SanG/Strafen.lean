@@ -118,8 +118,8 @@ def hoechstbetragTat (v : Verstoss) (u : Umstaende) : Rahmen :=
     | .nein => basisRahmen v u
     | .offen => ⟨(basisRahmen v u).niedrig, 40000⟩
 
-/-- Inkrafttreten des Sanitätergesetzes: 1. Juli 2002 (§ 64 Abs 1 SanG). Taten davor sind nach den Übergangsbestimmungen zu beurteilen
-(nicht modelliert). -/
+/-- Inkrafttreten des Sanitätergesetzes: 1. Juli 2002 (§ 64 Abs 1 SanG). Für Taten davor galt dieses Gesetz nicht (früheres
+Recht, nicht modelliert). -/
 def inkrafttreten : Datum := ⟨2002, 7, 1⟩
 
 /-- Strafrahmen nach § 53, wenn die Tatsachen zum Verstoß passen. `none`: der Verstoß nach Abs 2 setzt einen unberechtigten

@@ -17,24 +17,24 @@ open AustrianLawLean.Grundlagen.Wertung Wertung
 /-- **Frage:** Ihr Angehöriger ist in Salzburg zu Hause gestorben. Darf ein Bestatter den Verstorbenen noch vor der Totenbeschau
 abholen, wenn ein Arzt schriftlich den Tod und eine zweifellos natürliche Ursache bestätigt, aber nichts zu meldepflichtigen
 Krankheiten schreibt?
-**Antwort:** Nein. Die Bestätigung muss auch erklären, dass der Tod nicht auf einer meldepflichtigen Erkrankung beruht. Mit
-vollständiger Bestätigung geht es, aber nur in die nächstgelegene geeignete Leichenhalle; nach einem plötzlichen oder gewaltsamen Tod
-nur, wenn zusätzlich ein wichtiger Grund das Verändern der Lage gebietet. -/
+**Antwort:** Nein. Die Bestätigung muss auch erklären, dass der Tod nicht auf einer meldepflichtigen Erkrankung beruht. Auch mit
+vollständiger Bestätigung kommt nur die nächstgelegene geeignete Leichenhalle in Frage; nach einem plötzlichen oder gewaltsamen Tod
+oder bei Verdacht fremden Verschuldens muss zusätzlich ein wichtiger Grund das Verändern der Lage gebieten. -/
 theorem frage_transport_vor_beschau :
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, false⟩ true false .nein = some .nein ∧
-    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true false .nein = some .ja ∧
+    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true false .nein = some .offen ∧
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ false false .nein = some .nein ∧
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true true .nein = some .nein := by decide
 
-/-- **Frage:** Ein Angehöriger ist in Ihrer gemeinsamen Wohnung gestorben. Muss der Vermieter den Tod dem Totenbeschauer melden,
+/-- **Frage:** Ein Angehöriger ist in Salzburg in Ihrer gemeinsamen Wohnung gestorben. Muss der Vermieter den Tod dem Totenbeschauer melden,
 obwohl Sie als Angehörige dort wohnen?
 **Antwort:** Nein. Die Pflicht trifft zuerst die Angehörigen im gemeinsamen Haushalt; Wohnungsinhaber und Hausbesitzer kommen erst
 dran, wenn keine früher genannte Person da ist. -/
-theorem frage_anzeige :
+theorem frage_todesanzeige_salzburg :
     anzeigepflichtig ⟨2026, 5, 4⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) :=
   anzeige_reihenfolge _ _ (by decide) rfl
 
-/-- **Frage:** Sie möchten einen verstorbenen Angehörigen bis zum Begräbnis zu Hause aufbahren. Darf der Totenbeschauer die
+/-- **Frage:** Sie möchten einen verstorbenen Angehörigen in Salzburg bis zum Begräbnis zu Hause aufbahren. Darf der Totenbeschauer die
 Zustimmung verweigern, nur weil er das unpassend findet?
 **Antwort:** Nein. Er darf nur bei sanitätspolizeilichen Bedenken ablehnen. Ohne seine Zustimmung geht es aber nicht. -/
 theorem frage_aufbahrung :
@@ -44,7 +44,7 @@ theorem frage_aufbahrung :
 2. März 2026 vollständig eingebracht wurde?
 **Antwort:** Ja, ab dem 3. Juni 2026: Ergeht bis dahin kein Bescheid, gilt die Bewilligung als erteilt. Am 2. Juni ist sie es noch
 nicht. -/
-theorem frage_fiktion :
+theorem frage_friedhofsfiktion :
     fiktion ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ none = some .ja ∧ fiktion ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ none = some .nein := by decide +kernel
 
 /-- **Frage:** Muss eine Salzburger Gemeinde bei der Benutzung der Leichenhalle auch die Tage verrechnen, an denen eine Leiche wegen
