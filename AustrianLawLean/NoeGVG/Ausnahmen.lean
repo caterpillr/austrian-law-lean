@@ -59,7 +59,7 @@ Niederösterreich zwei Entscheidungen, eine zu § 5 Abs 1 Z 5 (LVwG-AV-868/001-2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `ausnahme_auch_bei_umgehung`, `teilung_nur_eigentum`
+-- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `teilung_nur_eigentum`, `dienstbarkeit_nicht_bei_eigentum`
 
 namespace AustrianLawLean.NoeGVG.Ausnahmen
 

@@ -74,7 +74,7 @@ Rechtssatz (Ra 2021/11/0032 zu Auflagen; 97/16/0035 zu § 2 Abs 2 in einer alten
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 3, 2 Abs 6 bis 8 Oö. GVG 1994 | `cousin_nicht`, `zwei_geschwister_nicht`, `ausserhalb_frei`
+-- Modultabelle: §§ 1 Abs 3, 2 Abs 6 bis 8, 4 Abs 1 lit d Oö. GVG 1994 | `zwei_geschwister_nicht`, `ausserhalb_frei`
 
 namespace AustrianLawLean.OoeGVG.Ausnahmen
 

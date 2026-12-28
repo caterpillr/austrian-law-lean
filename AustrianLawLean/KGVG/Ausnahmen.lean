@@ -75,7 +75,7 @@ sowie Wahlkinder‘); diese Fassung ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2 K-GVG 2002 (Familie, Miteigentum, Ausgedinge) | `feld_zwischen_ehegatten`, `verwandte_nur_ganzer_betrieb`
+-- Modultabelle: § 8 Abs 2 K-GVG 2002 (Familie, Miteigentum, Ausgedinge) | `verwandte_nur_ganzer_betrieb`, `frei_bleibt_frei`
 
 namespace AustrianLawLean.KGVG.Ausnahmen
 

@@ -66,7 +66,7 @@ Abgefragt am 28. 12. 2026: ‚GVG Bgld 2007 §1‘ und ‚§2‘: VwGH kein Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `hof_ist_landwirtschaft`, `ausgenommene_arten`
+-- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `ausgenommene_arten`
 
 namespace AustrianLawLean.BglGVG.Ausnahmen
 
