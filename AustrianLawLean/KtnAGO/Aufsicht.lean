@@ -37,7 +37,7 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung (K-AGO), Gesetzesnummer 100002
 
 § 15 ab 1. Jänner 2017, § 99 ab 1. Februar 2015, § 100 und § 101 ab 1. Jänner 2014, § 103 ab 8. Oktober 2020, §§ 93 Abs 3,
 98a, 102 und 104a ab 1. Jänner 2023, §§ 96 und 98 ab 6. Oktober 1998. Die Funktionen nehmen den Tag der Maßnahme und geben für
-einen früheren Tag `none`. Ältere Fassungen sind nicht gelesen. Die K-AGO gilt nicht für Klagenfurt und Villach (eigene
+einen früheren Tag `none`; `innerhalbDreiJahre`, `unbedingtNotwendig` und `unbedeutend` prüfen den Beginn nicht. Ältere Fassungen sind nicht gelesen. Die K-AGO gilt nicht für Klagenfurt und Villach (eigene
 Stadtrechte); die Funktionen setzen eine Gemeinde nach der K-AGO voraus.
 
 ## Annahme zum Anwendungsbereich
@@ -53,9 +53,10 @@ umgesetzten Abs 3, 5 und 6. Zu § 100 zwei Entscheidungen des LVwG (nur Anfang g
 Rechtssicherheit ab), 2009/09/0104 (Zuständigkeit der Aufsichtsbehörde) und 2000/01/0111 (Vereinsauflösung). §§ 96, 98 und 102:
 nicht abgefragt.
 
-* **VwGH 20. November 2007, 2005/05/0161** (`ECLI:AT:VWGH:2007:2005050161.X04`): Die Aufhebung eines Bescheides ist eine
-  Ermessensentscheidung mit dem Gebot möglichster Schonung erworbener Rechte; wegen geringfügiger Rechtswidrigkeit darf nicht
-  in rechtskräftige Bescheide eingegriffen werden. Deshalb gibt `bescheidAufhebbar` die Verhältnismäßigkeit als Wertung an.
+* **VwGH 20. November 2007, 2005/05/0161** (`ECLI:AT:VWGH:2007:2005050161.X04`, ein Stammrechtssatz zur Tiroler Gemeindeordnung,
+  hier auf § 100 K-AGO angewandt): Das Ermessen dürfe nicht so geübt werden, »daß wegen jeder auch noch so geringfügigen
+  Rechtswidrigkeit in rechtskräftige Bescheide eingegriffen wird«. Deshalb gibt `bescheidAufhebbar` die Verhältnismäßigkeit als
+  Wertung an.
 
 ## Lesarten
 
@@ -163,8 +164,10 @@ inductive Aufhebungsgrund where
   | andererRechtsverstoss
   deriving DecidableEq, Repr
 
-/-- § 100 Abs 2: Sind nach Zustellung (bzw. Verkündung) `bescheidTag` mehr als drei Jahre vergangen? `ja` heißt: innerhalb. -/
-def innerhalbDreiJahre (bescheidTag tag : Datum) : Wertung := binnenMonaten bescheidTag tag 36
+/-- § 100 Abs 2: Liegt `tag` noch innerhalb von drei Jahren ab der Zustellung (bzw. Verkündung) `bescheidTag`? `ja` heißt:
+innerhalb. Für Zustellungen vor 2000, die der Kalender nicht trägt, ist die Frist ab dem vierten Folgejahr sicher vorbei. -/
+def innerhalbDreiJahre (bescheidTag tag : Datum) : Wertung :=
+  if bescheidTag.jahr < 2000 ∧ bescheidTag.jahr + 4 ≤ tag.jahr then .nein else binnenMonaten bescheidTag tag 36
 
 /-- § 100 Abs 1 und 2: Kann ein rechtskräftiger Bescheid am Tag `tag` aufgehoben werden? Rechtswidrig (`rechtsverstoss`,
 einschließlich Überschreitung des Wirkungsbereichs), verhältnismäßig nach § 96 Abs 3 (VwGH 2005/05/0161) und, bei Unzuständigkeit
@@ -177,13 +180,16 @@ def bescheidAufhebbar (g : Aufhebungsgrund) (rechtskraeftig : Bool) (rechtsverst
        | .zustaendigkeitOderZusammensetzung => innerhalbDreiJahre bescheidTag tag
        | .andererRechtsverstoss => .ja))))
 
-/-- Nach drei Jahren ist ein Bescheid wegen Unzuständigkeit nicht mehr aufhebbar, wie auch die Wertungen ausgehen. -/
-theorem bescheid_nach_drei_jahren_unzustaendig (r : Bool) (a b : Wertung) :
-    bescheidAufhebbar .zustaendigkeitOderZusammensetzung r a b ⟨2024, 1, 10⟩ ⟨2027, 2, 1⟩ = some .nein := by
-  have h : innerhalbDreiJahre ⟨2024, 1, 10⟩ ⟨2027, 2, 1⟩ = .nein := by decide +kernel
-  have hs : Datum.le ⟨2014, 1, 1⟩ ⟨2027, 2, 1⟩ = true := by decide +kernel
-  simp only [bescheidAufhebbar, seit, h, hs, ite_true]
-  cases r <;> cases a <;> cases b <;> rfl
+/-- Sind die drei Jahre vorbei, ist ein Bescheid wegen Unzuständigkeit nie aufhebbar, wie auch die Wertungen ausgehen. -/
+theorem bescheid_nach_drei_jahren_unzustaendig (r : Bool) (a b : Wertung) (z t : Datum)
+    (h : innerhalbDreiJahre z t = .nein) : bescheidAufhebbar .zustaendigkeitOderZusammensetzung r a b z t ≠ some .ja := by
+  unfold bescheidAufhebbar seit
+  split
+  · simp only [h]
+    cases r <;> cases a <;> cases b <;> decide
+  · simp
+
+example : innerhalbDreiJahre ⟨2024, 1, 10⟩ ⟨2027, 2, 1⟩ = .nein := by decide +kernel
 
 /-- Andere Rechtsverstöße binden keine drei Jahre. -/
 example : bescheidAufhebbar .andererRechtsverstoss true .ja .ja ⟨2015, 1, 10⟩ ⟨2027, 2, 1⟩ = some .ja ∧
@@ -203,7 +209,8 @@ def nichtigerklaerbar (grundLiegtVor : Wertung) (bescheidTag tag : Datum) : Opti
 example : nichtigerklaerbar .ja ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ = some .ja ∧
     nichtigerklaerbar .ja ⟨2024, 1, 10⟩ ⟨2027, 1, 11⟩ = some .offen ∧
     nichtigerklaerbar .ja ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ = some .nein ∧
-    nichtigerklaerbar .nein ⟨2024, 1, 10⟩ ⟨2024, 2, 1⟩ = some .nein := by decide +kernel
+    nichtigerklaerbar .nein ⟨2024, 1, 10⟩ ⟨2024, 2, 1⟩ = some .nein ∧
+    nichtigerklaerbar .ja ⟨1999, 1, 10⟩ ⟨2027, 1, 10⟩ = some .nein := by decide +kernel
 
 /-! ## § 101: Ersatzvornahme; § 102 Abs 3 -/
 
@@ -235,10 +242,19 @@ def ersatzvornahme (bauordnungsBescheid rechtsverordnung fristFruchtlos : Bool) 
     ((Wertung.ofBool fristFruchtlos).und
       (if rechtsverordnung then unbedingtNotwendigVerordnung n else unbedingtNotwendig n))
 
-/-- Ohne Notwendigkeit gibt es keine Ersatzvornahme, auch wenn die Frist fruchtlos abgelaufen ist. -/
-theorem ersatzvornahme_ohne_notwendigkeit (f : Bool) :
-    ersatzvornahme false false f ⟨.nein, .nein, .nein, .nein⟩ ⟨2027, 1, 4⟩ = some .nein := by
-  cases f <;> decide +kernel
+/-- Fehlt die unbedingte Notwendigkeit (nach Abs 3 bzw. bei Verordnungen nach Abs 4), gibt es keine Ersatzvornahme, auch wenn
+die Frist fruchtlos abgelaufen ist. -/
+theorem ersatzvornahme_ohne_notwendigkeit (bo rv f : Bool) (n : Notwendigkeit) (s : Datum)
+    (h : (if rv then unbedingtNotwendigVerordnung n else unbedingtNotwendig n) = .nein) :
+    ersatzvornahme bo rv f n s ≠ some .ja := by
+  unfold ersatzvornahme seit
+  split
+  · simp
+  · split
+    · rw [h]; cases f <;> decide
+    · simp
+
+example : unbedingtNotwendigVerordnung ⟨.ja, .nein, .nein, .nein⟩ = .nein := by decide
 
 example : ersatzvornahme false false true ⟨.nein, .ja, .nein, .nein⟩ ⟨2027, 1, 4⟩ = some .ja ∧
     ersatzvornahme false false true ⟨.nein, .nein, .ja, .nein⟩ ⟨2027, 1, 4⟩ = some .ja ∧

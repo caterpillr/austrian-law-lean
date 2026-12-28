@@ -42,7 +42,9 @@ Abs 1 lit d, Abs 1a, Abs 2 lit b und Abs 4 Z 1 und 4 und ist nicht modelliert.
 
 ## Nicht modelliert
 
-§ 104 Abs 1a (Änderungen wesentlicher Vertragsbestandteile: Eingabe `aenderungWesentlich`), Abs 3a Satz 2 zweiter Teil
+§ 104 Abs 1a (Änderungen wesentlicher Vertragsbestandteile bei Darlehen und Leasing), Abs 3a Satz 1 erster Teil (die Haftung muss
+als Ausfallsbürgschaft, Bürgschaft oder als Bürge und Zahler übernommen werden; das Modell setzt eine dieser Formen voraus),
+Abs 3a Satz 2 zweiter Teil
 (außerbudgetäre Einheiten), Abs 4a (Verordnung zu Haftungsobergrenzen), Abs 5 Satz 2 bis 4 (Urkunde, Grundbuch, Übergabe).
 -/
 

@@ -27,7 +27,8 @@ Quelle: RIS, Kärntner Gemeindehaushaltsgesetz (K-GHG), Gesetzesnummer 20000355,
 
 §§ 1 bis 22 sind am Tag nach der Kundmachung in Kraft getreten und erstmals für den Voranschlag 2020 anzuwenden. Die Funktionen
 nehmen den Tag der Investition und geben vor dem 1. Jänner 2020 `none`; die Grenze der sonstigen Investition ist vor dem 18.
-November 2023 400 Euro. Klagenfurt und Villach: `none` (§ 1 Abs 3).
+November 2023 400 Euro. Klagenfurt und Villach: `none` (§ 1 Abs 3). Funktionen ohne Träger und Tag (etwa `beginnBedingungen`,
+`ueberEinzelgrenze`) prüfen Beginn und Träger nicht.
 
 ## Rechtsprechung
 
