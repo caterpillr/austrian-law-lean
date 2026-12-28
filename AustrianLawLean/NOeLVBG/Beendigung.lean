@@ -44,6 +44,20 @@ Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach ‚Landes-Vertragsbedienstete
 Treffer. RS0029273 (Unverzüglichkeit der Kündigung von Vertragsbediensteten) ist im oberösterreichischen Modul zitiert und hier nicht
 gerechnet.
 
+Am 28. 12. 2026 in den Entscheidungstexten (Justiz) nach ‚NÖ LVBG‘ gesucht: **OGH 23. 9. 2025, 9 ObA 28/25w**
+(ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000) zu § 60 Abs 5 und § 63 Abs 6 (siehe Spannungen und Befunde).
+
+## Spannungen
+
+### Keine Entschädigung ohne Anfechtung, außer nach fristgerechter Anerkennung
+**Art:** Einschränkung
+
+**Wortlaut:** § 63 Abs 6 Satz 2: „Eine innerhalb dieser Frist nicht angefochtene Entlassung ist rechtswirksam und führt zum Ausschluss einer Entschädigung nach § 25 Abs. 3.“ (`LNO40058432`)
+
+**Rechtsprechung:** OGH 23. 9. 2025, 9 ObA 28/25w (ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000): »§ 63 Abs 6 Satz 2 zweiter Teil NÖ LVBG ist jedenfalls dann unanwendbar, wenn der Landesvertragsbedienstete – wie hier die Klägerin – bereits vor Ablauf der Frist des § 63 Abs 6 Satz 1 NÖ LVBG die Anerkennung der Beendigung gegen Entschädigung gewählt hat.«
+
+**Modell:** `entschaedigungAusgeschlossen` folgt der Entscheidung; bei späterer Anerkennung und bei einer Kündigung `offen`.
+
 ## Geltungsbeginn
 
 § 60 gilt in dieser Fassung seit 6. 1. 2026, in Abs 1 und 4 gleichlautend seit 16. 6. 2025; § 61 seit 17. 6. 2025 (lit i neu),

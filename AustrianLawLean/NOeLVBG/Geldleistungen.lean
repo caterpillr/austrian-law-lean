@@ -7,9 +7,11 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer `20000667`,
-§ 25 (`LNO40084198`), § 26 (`LNO40058388`), § 28 (`LNO40029062`), § 38 (`LNO40006136`). Quelle aller Zitate: RIS, CC BY 4.0.
+§ 25 (`LNO40084198`), § 26 (`LNO40058388`), § 28 (`LNO40029062`), § 38 (`LNO40006136`), für den Feiertagskalender
+§ 14a (`LNO40071248`). Quelle aller Zitate: RIS, CC BY 4.0.
 
 Zitate:
+* **§ 14a Abs 5:** „Als Feiertag im Sinne dieses Gesetzes gelten:“, darunter „15. November (Fest des Landespatrones)“.
 * **§ 25 Abs 1:** „Der Anspruch auf Geldleistungen beginnt mit dem Tag des Dienstantrittes.“
 * **§ 25 Abs 3:** „Wenn jedoch den Dienstgeber ein Verschulden an dem vorzeitigen Austritt des Vertragsbediensteten trifft, behält dieser
   seine vertragsmäßigen Ansprüche auf Geldleistungen für den Zeitraum, der bis zur Beendigung des Dienstverhältnisses durch Ablauf der
@@ -50,13 +52,13 @@ sind gleich; § 25 Abs 3 ist gleich. Neu ab 6. 1. 2026 (am 5. 1. 2026 noch nicht
 
 ## Lesarten
 
-* **Arbeitstag:** Das Modell nimmt Samstag, Sonntag und die gesetzlichen Feiertage des Kalenders als keine Arbeitstage. Der Karfreitag
-  ist seit 2019 kein gesetzlicher Feiertag (`Fristende.Regel.art5` ohne Karfreitag). Dienstfreie Tage des Landes (etwa der 24. Dezember
-  oder der Leopolditag am 15. November) sind nicht berücksichtigt; der 15. November ist der Landesfeiertag, ob er ‚kein Arbeitstag‘ ist, sagt das
-  Gesetz nicht. Ein Aufrufer mit anderem Arbeitstagsbegriff rechnet mit anderem Kalender.
+* **Arbeitstag:** Kein Arbeitstag sind Samstag, Sonntag, die gesetzlichen Feiertage und der 15. November, den § 14a Abs 5 für
+  dieses Gesetz als Feiertag nennt (`lvbgKalender`). Der Karfreitag ist Arbeitstag mit vier Stunden. Die Fassung des § 14a zum
+  1. Jänner 2015 nennt den 15. November ebenso.
 * **„Vier Wochen nach dem Eintreten“:** Das Ruhen beginnt am 29. Tag (Eintritt plus 28 Tage). Bei der Fortsetzung zählt der Beginn der
   früheren Verhinderung; eine neuerliche Verhinderung bis zum 28. Tag nach dem Wiederantritt ist Fortsetzung.
-* **§ 25 Abs 3:** Der Zeitraum wird in vollen Monaten gerechnet (Eingaben), die Einrechnung je Monat, nie über den Monatsbezug hinaus.
+* **§ 25 Abs 3:** Der Zeitraum wird in vollen Monaten gerechnet (Eingaben), die Einrechnung je Monat, nie über den Monatsbezug
+  hinaus. `zeitraum` und `anspruch` setzen voraus, dass den Dienstgeber ein Verschulden am vorzeitigen Austritt trifft.
 * **Vorschuss:** „Binnen längstens zehn Jahren“ heißt höchstens 120 Monatsraten.
 
 ## Rechtsprechung
@@ -65,12 +67,14 @@ Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚N�
 Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, befristet 1, Sonderzahlung 1 Justiz).
 
 * **OGH 23. 9. 2025, 9 ObA 28/25w** (ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000): Die Ansprüche nach § 25 Abs 3 zweiter und dritter
-  Satz stehen auch nach einer unberechtigten Entlassung offen, wenn sie gegen Entschädigung anerkannt wurde (§ 60 Abs 5); siehe
+  Satz stehen auch nach einer unberechtigten Entlassung offen, wenn sie innerhalb der Monatsfrist gegen Entschädigung anerkannt wurde (§ 60 Abs 5; ob die Anerkennung an die Frist gebunden
+  ist, ließ der OGH offen); siehe
   `NOeLVBG.Beendigung.entschaedigungAusgeschlossen`. `anspruch` rechnet die Höhe.
 
 ## Befunde
 
-* Die Sonderzahlung des vierten Vierteljahres ist am 15. November fällig, nicht im Dezember; sie bemisst sich nach dem Novemberbezug.
+* Die vierte Sonderzahlung wird nie am 15. November ausgezahlt: Der Tag ist nach § 14a Abs 5 Feiertag, § 26 Abs 2 verlegt auf
+  den vorhergehenden Arbeitstag. Dasselbe gilt für das Monatsentgelt für November (`fuenfzehnter_november_nie_arbeitstag` am Beispiel).
 * Von einem Arbeitgeberverschulden beim Austritt bleiben die ersten drei Monate des Zeitraums ohne jede Einrechnung.
 
 ## Nicht modelliert
@@ -79,11 +83,13 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
   § 40 gilt sinngemäß; die Funktion gibt dort `none`).
 * § 26 Abs 2 Satz 3 (Sonderzahlung beim Ausscheiden vor Quartalsende: binnen eines Monats), Abs 3 bis 5 (Entschädigungen, Konto,
   Überweisung ins Ausland, Aufschub).
+* § 25 Abs 3 bei Kündigungsfristen von einer oder zwei Wochen (§ 62 Abs 1, unter einem Jahr Dienstzeit): `zeitraum` kennt nur ganze
+  Monate.
 * § 28 Satz 2 (anteilige Sonderzahlung bei nicht durchgehendem Bezug: das Gesetz nennt keine Rechenregel).
 * Die Höhe der Zulagen; § 38 Abs 1 Sicherstellungen, Abs 2 (Geldaushilfe, Ermessen).
 -/
 
--- Modultabelle: §§ 25, 26, 28, 38 NÖ LVBG (Anfall und Ruhen, Auszahlungstage, Sonderzahlung, Vorschuss) | `auszahlung_nie_nach_15`, `austritt_mindestens_drei_monate`
+-- Modultabelle: §§ 25, 26, 28, 38 NÖ LVBG (Anfall und Ruhen, Auszahlungstage mit dem Feiertag 15. November, Sonderzahlung, Vorschuss) | `fuenfzehnter_november_nie_arbeitstag`, `austritt_bis_drei_monate_voll`
 
 namespace AustrianLawLean.NOeLVBG.Geldleistungen
 
@@ -95,17 +101,23 @@ def seit2015 : Datum := ⟨2015, 1, 1⟩
 
 /-! ## Auszahlung (§ 26) -/
 
+/-- § 14a Abs 5: der Kalender des NÖ LVBG, die gesetzlichen Feiertage und dazu der 15. November. -/
+def lvbgKalender : Fristende.Fristkalender :=
+  { Fristende.argKalender with
+    feiertagPraedikat := fun t =>
+      Fristende.argKalender.feiertagPraedikat t || ((Datum.ofTag t).monat == 11 && (Datum.ofTag t).tag == 15) }
+
 /-- Der Tag, an dem eine am `tag` fällige Leistung auszuzahlen ist: der Tag selbst, wenn er Arbeitstag ist, sonst der vorhergehende. -/
-def arbeitstagBis (k : Fristende.Fristkalender) (tag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
-  Fristende.rueckVerschiebeP (Fristende.Regel.art5.frei k false) AustrianLawLean.AVG.Fristen.maxVerschiebung tag.toTag
+def arbeitstagBis (tag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
+  Fristende.rueckVerschiebeP (Fristende.Regel.art5.frei lvbgKalender false) AustrianLawLean.AVG.Fristen.maxVerschiebung tag.toTag
 
 /-- § 26 Abs 1: Auszahlungstag des Monatsentgelts: der 15. oder der vorhergehende Arbeitstag, spätestens aber der letzte Tag des
 Dienstverhältnisses (`dienstende`). `none` vor dem Geltungsbeginn und für Monate, die erst nach dem Dienstende beginnen. -/
-def monatsentgeltTag (k : Fristende.Fristkalender) (jahr monat : Nat) (dienstende : Option Datum) :
+def monatsentgeltTag (jahr monat : Nat) (dienstende : Option Datum) :
     Option AustrianLawLean.AVG.Fristen.Tag :=
   if Datum.lt ⟨jahr, monat, 15⟩ seit2015 then none
   else
-    let t := arbeitstagBis k ⟨jahr, monat, 15⟩
+    let t := arbeitstagBis ⟨jahr, monat, 15⟩
     match dienstende with
     | none => some t
     | some e => if Datum.lt e ⟨jahr, monat, 1⟩ then none else some (min e.toTag t)
@@ -118,13 +130,14 @@ def sonderzahlungsMonat : Nat → Option Nat
   | 4 => some 11
   | _ => none
 
-/-- § 26 Abs 2: Auszahlungstag der Sonderzahlung eines Vierteljahres. -/
-def sonderzahlungTag (k : Fristende.Fristkalender) (jahr vierteljahr : Nat) : Option AustrianLawLean.AVG.Fristen.Tag :=
+/-- § 26 Abs 2: regulärer Auszahlungstag der Sonderzahlung eines Vierteljahres. Wer vor Quartalsende ausscheidet, für den gilt
+Abs 2 Satz 3 (nicht modelliert). -/
+def sonderzahlungTag (jahr vierteljahr : Nat) : Option AustrianLawLean.AVG.Fristen.Tag :=
   (sonderzahlungsMonat vierteljahr).bind (fun m =>
-    if Datum.lt ⟨jahr, m, 15⟩ seit2015 then none else some (arbeitstagBis k ⟨jahr, m, 15⟩))
+    if Datum.lt ⟨jahr, m, 15⟩ seit2015 then none else some (arbeitstagBis ⟨jahr, m, 15⟩))
 
 /-- Ein Auszahlungstag liegt nie nach dem 15. des Monats. -/
-theorem auszahlung_nie_nach_15 (k : Fristende.Fristkalender) (tag : Datum) : arbeitstagBis k tag ≤ tag.toTag := by
+theorem auszahlung_nie_nach_15 (tag : Datum) : arbeitstagBis tag ≤ tag.toTag := by
   unfold arbeitstagBis
   have h : ∀ (fr : AustrianLawLean.AVG.Fristen.Tag → Bool) (n t : Nat), Fristende.rueckVerschiebeP fr n t ≤ t := by
     intro fr n
@@ -138,34 +151,49 @@ theorem auszahlung_nie_nach_15 (k : Fristende.Fristkalender) (tag : Datum) : arb
       · exact Nat.le_refl _
   exact h _ _ _
 
+/-- § 14a Abs 5 mit § 26: Am Beispiel der Jahre 2027 (Montag) und 2028 (Mittwoch) wird vor dem 15. November gezahlt. -/
+theorem fuenfzehnter_november_nie_arbeitstag :
+    arbeitstagBis ⟨2027, 11, 15⟩ = Datum.toTag ⟨2027, 11, 12⟩ ∧ arbeitstagBis ⟨2028, 11, 15⟩ = Datum.toTag ⟨2028, 11, 14⟩ := by
+  decide +kernel
+
 -- 15. Mai 2027 ist ein Samstag: Zahlung am Freitag, dem 14.
-example : monatsentgeltTag Fristende.argKalender 2027 5 none = some (Datum.toTag ⟨2027, 5, 14⟩) := by decide +kernel
+example : monatsentgeltTag 2027 5 none = some (Datum.toTag ⟨2027, 5, 14⟩) := by decide +kernel
 -- 15. August 2027 ist ein Sonntag (und Feiertag): Freitag, der 13.
-example : monatsentgeltTag Fristende.argKalender 2027 8 none = some (Datum.toTag ⟨2027, 8, 13⟩) := by decide +kernel
-example : monatsentgeltTag Fristende.argKalender 2027 6 (some ⟨2027, 6, 7⟩) = some (Datum.toTag ⟨2027, 6, 7⟩) := by decide +kernel
-example : monatsentgeltTag Fristende.argKalender 2027 7 (some ⟨2027, 6, 7⟩) = none := by decide +kernel
-example : monatsentgeltTag Fristende.argKalender 2014 12 none = none := by decide
-example : sonderzahlungTag Fristende.argKalender 2027 4 = some (Datum.toTag ⟨2027, 11, 15⟩) := by decide +kernel
-example : sonderzahlungTag Fristende.argKalender 2027 1 = some (Datum.toTag ⟨2027, 3, 15⟩) := by decide +kernel
-example : sonderzahlungTag Fristende.argKalender 2027 5 = none := by decide
-example : arbeitstagBis Fristende.argKalender ⟨2027, 5, 15⟩ ≤ Datum.toTag ⟨2027, 5, 15⟩ := auszahlung_nie_nach_15 _ _
+example : monatsentgeltTag 2027 8 none = some (Datum.toTag ⟨2027, 8, 13⟩) := by decide +kernel
+example : monatsentgeltTag 2027 6 (some ⟨2027, 6, 7⟩) = some (Datum.toTag ⟨2027, 6, 7⟩) := by decide +kernel
+example : monatsentgeltTag 2027 7 (some ⟨2027, 6, 7⟩) = none := by decide +kernel
+example : monatsentgeltTag 2014 12 none = none := by decide
+example : sonderzahlungTag 2027 4 = some (Datum.toTag ⟨2027, 11, 12⟩) := by decide +kernel
+example : sonderzahlungTag 2027 1 = some (Datum.toTag ⟨2027, 3, 15⟩) := by decide +kernel
+example : sonderzahlungTag 2027 5 = none := by decide
+example : arbeitstagBis ⟨2027, 5, 15⟩ ≤ Datum.toTag ⟨2027, 5, 15⟩ := auszahlung_nie_nach_15 _
 
 /-! ## Sonderzahlung (§ 28) -/
 
-/-- § 28: Monat, nach dessen Bezügen sich die Sonderzahlung eines Vierteljahres bemisst: der Auszahlungsmonat, beim Ausscheiden
-(`ausscheidensMonat`) der Monat des Ausscheidens. -/
-def bemessungsMonat (vierteljahr : Nat) (ausscheidensMonat : Option Nat) : Option Nat :=
-  match ausscheidensMonat with
-  | some m => if (sonderzahlungsMonat vierteljahr).isSome then some m else none
-  | none => sonderzahlungsMonat vierteljahr
+/-- § 28: Monat, nach dessen Bezügen sich die Sonderzahlung eines Vierteljahres bemisst; `ausscheiden` ist der Tag des
+Ausscheidens. Der Monat des Ausscheidens tritt nur an die Stelle des Auszahlungsmonats, wenn die Zahlung beim Ausscheiden noch
+nicht fällig war; eine vorher ausgezahlte bleibt nach ihrem Monat bemessen (Lesart). `none` für Vierteljahre, die erst nach dem
+Ausscheiden beginnen, ohne das Vierteljahr 1 bis 4 und vor dem Geltungsbeginn. -/
+def bemessungsMonat (jahr vierteljahr : Nat) (ausscheiden : Option Datum) : Option Nat :=
+  (sonderzahlungsMonat vierteljahr).bind fun m =>
+    (sonderzahlungTag jahr vierteljahr).bind fun zahltag =>
+      match ausscheiden with
+      | none => some m
+      | some a =>
+          if Datum.lt a ⟨jahr, 3 * vierteljahr - 2, 1⟩ then none
+          else if decide (a.toTag ≤ zahltag) then some a.monat
+          else some m
 
 /-- § 28: Sonderzahlung bei durchgehend vollem Bezug: 50 vH der Bemessung, in halben Cent ohne Rundungsvorschrift, daher als
 Bruch. -/
 def sonderzahlung (bemessung : Nat) : Rat := (bemessung : Rat) / 2
 
-example : bemessungsMonat 4 none = some 11 := rfl
-example : bemessungsMonat 2 (some 5) = some 5 := rfl
-example : bemessungsMonat 0 (some 5) = none := rfl
+example : bemessungsMonat 2027 4 none = some 11 := by decide +kernel
+example : bemessungsMonat 2027 2 (some ⟨2027, 5, 31⟩) = some 5 := by decide +kernel
+-- Ausscheiden im November: die längst gezahlte erste Sonderzahlung bleibt nach dem März bemessen.
+example : bemessungsMonat 2027 1 (some ⟨2027, 11, 30⟩) = some 3 := by decide +kernel
+example : bemessungsMonat 2027 3 (some ⟨2027, 5, 31⟩) = none := by decide +kernel
+example : bemessungsMonat 2027 0 (some ⟨2027, 5, 31⟩) = none := by decide
 example : sonderzahlung 200001 = 200001 / 2 := rfl
 
 /-! ## Stunden und Teilmonate (§ 25 Abs 6) -/
@@ -202,12 +230,15 @@ def wirksamerEintritt (frueher : Option Verhinderung) (neu : Verhinderung) : Nat
   | some f => if neu.eintritt ≤ f.wiederantritt + 28 then f.eintritt else neu.eintritt
   | none => neu.eintritt
 
-/-- § 25 Abs 4: Ruht die pauschalierte Mehrdienstleistungsentschädigung am `tag`? `none` bei einem Dienstunfall (§ 40 gilt sinngemäß,
+/-- § 25 Abs 4: Ruht die pauschalierte Mehrdienstleistungsentschädigung am `tag`? Eine frühere Verhinderung „nur Erhaltung“, die vor
+dem 6. 1. 2026 begann, war damals kein Grund und beginnt keine Kette (Lesart). `none` bei einem Dienstunfall (§ 40 gilt sinngemäß,
 hier nicht modelliert). -/
 def ruht (frueher : Option Verhinderung) (v : Verhinderung) (tag : Nat) : Option Bool :=
   if v.dienstunfall then none
   else if v.nurErhaltung && decide (tag < Datum.toTag ⟨2026, 1, 6⟩) then some false
-  else some (decide (v.eintritt ≤ tag) && decide (wirksamerEintritt frueher v + 28 ≤ tag) && decide (tag < v.wiederantritt))
+  else
+    let frueher := frueher.filter (fun f => !(f.nurErhaltung && decide (f.eintritt < Datum.toTag ⟨2026, 1, 6⟩)))
+    some (decide (v.eintritt ≤ tag) && decide (wirksamerEintritt frueher v + 28 ≤ tag) && decide (tag < v.wiederantritt))
 
 example : ruht none ⟨1000, 1100, false, false⟩ 1027 = some false := rfl
 example : ruht none ⟨1000, 1100, false, false⟩ 1028 = some true := rfl
@@ -216,6 +247,9 @@ example : ruht (some ⟨900, 972, false, false⟩) ⟨1000, 1100, false, false�
 example : ruht (some ⟨900, 971, false, false⟩) ⟨1000, 1100, false, false⟩ 1000 = some false := rfl
 example : ruht none ⟨1000, 1100, true, false⟩ 1050 = none := rfl
 example : ruht none ⟨1000, 1100, false, true⟩ 1050 = some false := by decide +kernel
+-- Eine Erhaltungskur vom Dezember 2025 beginnt keine Kette.
+example : ruht (some ⟨Datum.toTag ⟨2025, 12, 1⟩, Datum.toTag ⟨2025, 12, 31⟩, false, true⟩)
+    ⟨Datum.toTag ⟨2026, 1, 10⟩, Datum.toTag ⟨2026, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 1, 15⟩) = some false := by decide +kernel
 
 /-! ## Austritt mit Verschulden des Dienstgebers (§ 25 Abs 3) -/
 
@@ -234,7 +268,7 @@ def anspruch (monatsbezug : Nat) (ersparnis : Nat → Nat) : Nat → Nat → Nat
       (if index < 3 then monatsbezug else monatsbezug - ersparnis index) + anspruch monatsbezug ersparnis (index + 1) n
 
 /-- § 25 Abs 3 letzter Satz: Bei höchstens drei Monaten Zeitraum wird nichts angerechnet: Der Anspruch ist der volle Bezug. -/
-theorem austritt_mindestens_drei_monate (b : Nat) (e : Nat → Nat) (n : Nat) (h : n ≤ 3) : anspruch b e 0 n = n * b := by
+theorem austritt_bis_drei_monate_voll (b : Nat) (e : Nat → Nat) (n : Nat) (h : n ≤ 3) : anspruch b e 0 n = n * b := by
   match n, h with
   | 0, _ => simp [anspruch]
   | 1, _ => simp [anspruch]
@@ -247,7 +281,7 @@ example : zeitraum (some 2) 4 = 2 := rfl
 example : anspruch 300000 (fun _ => 300000) 0 4 = 900000 := by decide
 example : anspruch 300000 (fun _ => 100000) 0 5 = 1300000 := by decide
 example : anspruch 300000 (fun _ => 500000) 0 4 = 900000 := by decide
-example : anspruch 300000 (fun _ => 300000) 0 3 = 3 * 300000 := austritt_mindestens_drei_monate _ _ _ (by decide)
+example : anspruch 300000 (fun _ => 300000) 0 3 = 3 * 300000 := austritt_bis_drei_monate_voll _ _ _ (by decide)
 
 /-! ## Vorschüsse (§ 38 Abs 1) -/
 
