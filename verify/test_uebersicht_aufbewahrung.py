@@ -210,6 +210,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279607/NOR40279607.html',
      'AustrianLawLean/KFG/TachoUndKilometerstand.lean',
      '· · ·'),
+    ('arbeitsunfall', 'Als Arbeitgeber: Aufzeichnungen über Arbeitsunfälle (tödliche und solche mit mehr als drei Kalendertagen Ausfall)',
+     'mindestens 5 Jahre aufheben',
+     'nennt das Gesetz nicht; das Modell zählt ab der Aufzeichnung', 'Pflicht',
+     '§ 16 ASchG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196055/NOR40196055.html',
+     'AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean',
+     '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
      'nennt das Gesetz nicht', 'Einsicht, die erste Kopie gratis',
@@ -302,7 +309,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 28
+ERSTE_BERUFSZEILE = 29
 
 fehler: list[str] = []
 

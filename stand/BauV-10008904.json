@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10008904",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "BauV",
+      "gesetzesnummer": "10008904",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40161939",
+      "hash": "sha256:bb6f5a56de830f8a5b1ad7904534664ea9b77abc99fdc1d27e074a2a2e3873dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "BauV",
+      "gesetzesnummer": "10008904",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12108465",
+      "hash": "sha256:0fb6c05ff70d7789a195d75dab00983e9c7543bfa3ee92652bf5270b3605a235",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "BauV",
+      "gesetzesnummer": "10008904",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12108466",
+      "hash": "sha256:10b322346b81092e8c1eefbefa1d7a9df36cf0782027cc6e136f7c1e56bba607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "BauV",
+      "gesetzesnummer": "10008904",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12108467",
+      "hash": "sha256:6ff08812a440f692c162cf556503eaa6c307c798b2cec4621b88fcf1a8c1d8bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    }
+  ]
+}
