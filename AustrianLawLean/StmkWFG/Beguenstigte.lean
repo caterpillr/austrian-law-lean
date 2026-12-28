@@ -56,6 +56,24 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 * § 2 Z 1 bis 8, 11 und 14 (Begriffe Wohnung, Eigenheim, Nutzfläche, Familieneinkommen): Die Module nehmen sie als Eingabe.
 * § 2 Z 10 (Einkommensbegriff): Das Einkommen ist eine Zahl in Cent; was dazuzählt und was außer Ansatz bleibt, entscheidet der Aufrufer.
 * Die Verlautbarungen über geänderte Beträge und die Durchführungsverordnung.
+* @nicht-modelliert 20000948/p2/t1: Einleitungssatz.
+* @nicht-modelliert 20000948/p2/z1: Begriff Wohnung (Nutzfläche); Eingabe.
+* @nicht-modelliert 20000948/p2/z2: entfallen.
+* @nicht-modelliert 20000948/p2/z3: geförderte Wohnung; Eingabe.
+* @nicht-modelliert 20000948/p2/z4: Begriff Eigenheim; Eingabe.
+* @nicht-modelliert 20000948/p2/z5: Begriff Wohnheim; Eingabe.
+* @nicht-modelliert 20000948/p2/z6: normale Ausstattung; technische Anforderung.
+* @nicht-modelliert 20000948/p2/z7: Berechnung der Nutzfläche; die Fläche ist Eingabe.
+* @nicht-modelliert 20000948/p2/z8: Baukostenanteil nach dem Berechnungsschlüssel, der nicht hier steht.
+* @nicht-modelliert 20000948/p2/z9/satz1: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/lita: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/litb: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/litc: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/litd: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/lite: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z9/litf: Aufzählung der Angehörigen; die Zahl der nahestehenden Personen ist Eingabe.
+* @nicht-modelliert 20000948/p2/z10: Einkommensbegriff; das Einkommen ist Eingabe in Cent.
+* @nicht-modelliert 20000948/p2/z11: Familieneinkommen als Summe; Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
