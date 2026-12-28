@@ -28,13 +28,13 @@ Die §§ 5, 8, 11, 14, 17, 20 und 23 gelten seit 1. September 2024 (§ 60 Abs 1)
 
 ## Rechtsprechung
 
-* RS0106558 (OGH 10Ob2348/96h, 3. 9. 1996, zu § 2 Abs 1 MTD-Gesetz 1992; in 9ObA75/22b vom 31. 8. 2022 mit ‚Vgl‘ zum GuKG
+* RS0106558 (OGH 10Ob2348/96h, 3. 9. 1996, ECLI:AT:OGH0002:1996:RS0106558, zu § 2 Abs 1 MTD-Gesetz 1992; in 9ObA75/22b vom 31. 8. 2022 mit ‚Vgl‘ zum GuKG
   aufgegriffen): »Unter ärztlicher Anordnung ist keine generelle Überweisung oder Zuweisung durch den behandelnden Arzt zu verstehen«. Die
   Anordnung bestimmt das Ob und das Wie; die Anordnungsverantwortung bleibt beim Arzt, die Durchführungsverantwortung bei der oder dem
   Angehörigen des Berufs. Der Rechtssatz erging zum alten Gesetz, das dieselben Worte ‚ärztlicher Anordnung‘ verwendete.
 * RW0000478 (OLG Wien 7Ra54/10b, 7. 6. 2010, ebenfalls zum alten Gesetz): ebenso, die Anordnung muss das Ob und das Wie umfassen.
 * Von den Treffern der Suche ‚MTD-Gesetz Anordnung‘ sind nur diese Rechtssätze und 10ObS91/26v als Text gelesen.
-* 10ObS91/26v (OGH, 15. 9. 2026) nennt die freiberufliche Ausübung nach § 28 Abs 2 MTD-Gesetz; zur Anordnung sagt er nichts Neues.
+* 10ObS91/26v (OGH, 15. 9. 2026, ECLI:AT:OGH0002:2026:010OBS00091.26V.0915.000) nennt die freiberufliche Ausübung nach § 28 Abs 2 MTD-Gesetz; zur Anordnung sagt er nichts Neues.
 
 ## Spannungen
 

@@ -21,7 +21,7 @@ Die §§ 2 und 3 gelten seit 1. September 2024 (§ 60 Abs 1). Funktionen mit ein
 
 ## Rechtsprechung
 
-* RS0118088 (OGH, ab 4Ob166/03w, zum Ärztevorbehalt und zum MTD-Gesetz 1992; T7 4Ob121/07h): »Wer gehobenen medizinisch-technischen Dienste (MTD-Gesetz) unterliegende Tätigkeiten ohne eine entsprechende Befugnis vornimmt, handelt sittenwidrig nach § 1 UWG.« Er erging zum alten Gesetz; das Lauterkeitsrecht ist hier nicht modelliert.
+* RS0118088 (OGH, ab 4Ob166/03w vom 23. 9. 2003, ECLI:AT:OGH0002:2003:RS0118088, zum Ärztevorbehalt und zum MTD-Gesetz 1992; T7 4Ob121/07h): »Wer gehobenen medizinisch-technischen Dienste (MTD-Gesetz) unterliegende Tätigkeiten ohne eine entsprechende Befugnis vornimmt, handelt sittenwidrig nach § 1 UWG.« Er erging zum alten Gesetz; das Lauterkeitsrecht ist hier nicht modelliert.
 
 ## Befunde
 
