@@ -37,13 +37,17 @@ Siehe `WrKGG.Verordnung`: Keine gelesene Entscheidung legt §§ 4 bis 8 oder 10 
   Kindergartengruppe mit 25 Kindern braucht mindestens 75 m² bespielbare Bodenfläche.
 * **Familiengruppe ohne Kinder unter zwei Jahren braucht keinen Wickeltisch (`wickel_folge`):** Es genügt die Auflage, der Kübel und
   das Desinfektionsmittel.
-* **Nachsicht nur für vier Bestimmungen und nur für Altbewilligungen (`nachsicht_gdw`).**
+* **Nachsicht nur auf Antrag, für vier Bestimmungen und nur für Altbewilligungen (`nachsicht_gdw`).**
 
 ## Nicht modelliert
 
-Die Schutz- und Hygienevorgaben ohne Zahl (§ 4 Abs 1, 2, 4 und 5, § 6 Abs 1, 3, 5 und 6, § 7 Abs 2 bis 4, § 8 Abs 2, 4 und 6), die
-Spielplatz-Ersatzlösung in verbautem Gebiet (§ 4 Abs 3), die Anordnung von Gruppenraum und Garderobe (§ 4 Abs 8), die sinngemäße
-Anwendung in Schulgebäuden (§ 9a), die Nachsicht von der Bodenfläche bis 31. Dezember 2012 (§ 16 Abs 3a WKGG).
+Die Schutz- und Hygienevorgaben in § 4 Abs 1, 2, 4 und 5, § 6 Abs 1, 5 und 6 und § 8 Abs 2, 4 und 6; die Spielgeräte-Prüfung und
+die Ersatzlösung für den Spielplatz (§ 4 Abs 3); Personaltoilette, Feuerlöscher und Verbandskästen (§ 4 Abs 7); die Anordnung von
+Gruppenraum und Garderobe (§ 4 Abs 8); Fenster und Heizkörper (§ 6 Abs 3 Satz 1 und 3); die 2 m hohen Trennwände und die
+Handtuchspender (§ 7 Abs 1 Z 1 und 3), die 1,5 m abwaschbarer Wand und die Lüftung (§ 7 Abs 2 und 3), die Töpfe statt Baby-WC in
+Kleinkindergruppen (§ 7 Abs 4, `toilettenMindestzahl` berücksichtigt das nicht); das Handwaschbecken der Küche (§ 8 Abs 1); die
+sinngemäße Anwendung in Schulgebäuden (§ 9a); der Widerruf der Nachsicht und die Nachsicht von der Bodenfläche bis 31. Dezember 2012
+(§ 16 Abs 3 und 3a WKGG); Projekte mit Abweichungen (§ 3 Abs 1b WKGG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,8 +64,7 @@ open AustrianLawLean.WrKGG.Verordnung (Gruppe Stufe hoechstzahl)
 /-! ## Raumgrößen (§ 5) -/
 
 /-- § 5: „Für jedes in einer Gruppe betreute Kind muss das Mindestausmaß an bespielbarer Bodenfläche 3 m2 betragen.“
-    `flaecheDm2` ist die bespielbare Bodenfläche in dm² einschließlich des Anteils am Bewegungsraum.
-    @key 20000264/p5/t1 -/
+    `flaecheDm2` ist die bespielbare Bodenfläche in dm² einschließlich des Anteils am Bewegungsraum. -/
 def flaecheReicht (stichtag : Datum) (flaecheDm2 kinder : Nat) : Option Bool :=
   if Datum.le ⟨2003, 7, 9⟩ stichtag then some (decide (300 * kinder ≤ flaecheDm2)) else none
 
@@ -98,8 +101,7 @@ def kuecheReicht : Kueche → Bool
   | .zelle h => decide (200 ≤ h)
   | .keine => false
 
-/-- § 8 Abs 5: „Das Kochen von Speisen ist in Küchenzellen (§ 4 Abs. 6 Z 1) nicht gestattet.“
-    @key 20000264/p8/abs5 -/
+/-- § 8 Abs 5: „Das Kochen von Speisen ist in Küchenzellen (§ 4 Abs. 6 Z 1) nicht gestattet.“ -/
 def kochenGestattet : Kueche → Bool
   | .kueche => true
   | _ => false
@@ -114,8 +116,7 @@ structure Raumbestand where
   /-- Z 5: „ausreichende“ Abstellfläche für Kinderwagen bzw. Rollstühle. -/
   abstellflaeche : Wertung
 
-/-- § 4 Abs 6 Z 1 bis 5, ab 10. Mai 2014.
-    @key 20000264/p4/abs6 -/
+/-- § 4 Abs 6 Z 1 bis 5, ab 10. Mai 2014. -/
 def raeumeErfuellt (stichtag : Datum) (r : Raumbestand) : Option Wertung :=
   if Datum.le ⟨2014, 5, 10⟩ stichtag then
     some (if kuecheReicht r.kueche && decide (r.gruppen ≤ r.gruppenraeume) && r.garderobe && r.sanitaerraum then r.abstellflaeche
@@ -156,24 +157,20 @@ example : raeumeErfuellt ⟨2027, 1, 1⟩ { musterBestand with kueche := .zelle 
 
 /-! ## Temperatur, Verglasung, Sanitärraum, Küche (§§ 6 bis 8) -/
 
-/-- § 6 Abs 2: Während der Öffnungszeit mindestens 21 °C; `zehntelGrad` in Zehntelgrad.
-    @key 20000264/p6/abs2 -/
+/-- § 6 Abs 2: Während der Öffnungszeit mindestens 21 °C; `zehntelGrad` in Zehntelgrad. -/
 def temperaturReicht (zehntelGrad : Nat) : Bool := decide (210 ≤ zehntelGrad)
 
 /-- § 6 Abs 3 Satz 2: Türen mit Glasflächen und bis zum Boden reichende Fenster sind bis 1,20 m bruchsicher zu verglasen oder
-    abzusichern; `gesichertBisCm` ist die Höhe der Sicherung.
-    @key 20000264/p6/abs3 -/
+    abzusichern; `gesichertBisCm` ist die Höhe der Sicherung. -/
 def glasGesichert (gesichertBisCm : Nat) : Bool := decide (120 ≤ gesichertBisCm)
 
-/-- § 7 Abs 1 Z 1: je Gruppe zwei Toiletten.
-    @key 20000264/p7/abs1 -/
+/-- § 7 Abs 1 Z 1: je Gruppe zwei Toiletten. -/
 def toilettenMindestzahl (gruppen : Nat) : Nat := 2 * gruppen
 
 /-- § 7 Abs 1 Z 2: Das Wasser der Waschtische darf 38 °C nicht überschreiten. -/
 def wasserZulaessig (zehntelGrad : Nat) : Bool := decide (zehntelGrad ≤ 380)
 
-/-- § 8 Abs 3: Geschirr im Geschirrspüler bei mindestens 65 °C; sonst Heißwasser und Desinfektion.
-    @key 20000264/p8/abs3 -/
+/-- § 8 Abs 3: Geschirr im Geschirrspüler bei mindestens 65 °C; sonst Heißwasser und Desinfektion. -/
 def geschirrReinigungZulaessig (spuelerGrad : Option Nat) (nichtSpuelbar heisswasserUndDesinfektion : Bool) : Bool :=
   if nichtSpuelbar then heisswasserUndDesinfektion else spuelerGrad.any (fun g => decide (65 ≤ g))
 
@@ -197,8 +194,7 @@ inductive Wickeln where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 4 Satz 1 und 4. **Lesart:** Satz 4 erleichtert die Pflicht des Satzes 1, betrifft also die Familiengruppe bis zur
-    Schulpflicht; die Familiengruppe von 3 bis 10 Jahren nennt Satz 1 nicht.
-    @key 20000264/p6/abs4 -/
+    Schulpflicht; die Familiengruppe von 3 bis 10 Jahren nennt Satz 1 nicht. -/
 def wickeln (g : Gruppe) (kinderUnterZwei : Nat) : Wickeln :=
   match g with
   | .regel .kleinkind => .tisch
@@ -234,20 +230,21 @@ inductive Vorschrift where
   deriving DecidableEq, Repr
 
 /-- § 10: Von den vier genannten Bestimmungen kann bei Kindergärten nach § 16 Abs 2 WKGG (Bewilligung aus der Zeit des
-    Kindertagesheimrechts) Nachsicht erteilt werden, wenn die Erfüllung wirtschaftlich unzumutbar ist. „kann“: `ja` heißt, die
-    Nachsicht ist möglich, nicht geschuldet.
-    @key 20000264/p10/t1 -/
-def nachsichtMoeglich (altbewilligung : Bool) (v : Vorschrift) (unzumutbar : Wertung) : Wertung :=
+    Kindertagesheimrechts) Nachsicht erteilt werden, wenn die Erfüllung wirtschaftlich unzumutbar ist, nach § 16 Abs 3 Satz 2
+    WKGG nur „auf Antrag“. „kann“: `ja` heißt, die
+    Nachsicht ist möglich, nicht geschuldet. -/
+def nachsichtMoeglich (antrag altbewilligung : Bool) (v : Vorschrift) (unzumutbar : Wertung) : Wertung :=
   match v with
   | .bodenflaeche | .hoechstzahl => .nein
-  | _ => if altbewilligung then unzumutbar else .nein
+  | _ => if antrag && altbewilligung then unzumutbar else .nein
 
-/-- **Satz:** Möglich genau bei Altbewilligung, einer der vier Bestimmungen und Unzumutbarkeit. -/
-theorem nachsicht_gdw (a : Bool) (v : Vorschrift) (u : Wertung) :
-    nachsichtMoeglich a v u = .ja ↔ a = true ∧ u = .ja ∧ v ≠ .bodenflaeche ∧ v ≠ .hoechstzahl := by
-  cases a <;> cases v <;> cases u <;> decide
+/-- **Satz:** Möglich genau auf Antrag, bei Altbewilligung, einer der vier Bestimmungen und Unzumutbarkeit. -/
+theorem nachsicht_gdw (g a : Bool) (v : Vorschrift) (u : Wertung) :
+    nachsichtMoeglich g a v u = .ja ↔ g = true ∧ a = true ∧ u = .ja ∧ v ≠ .bodenflaeche ∧ v ≠ .hoechstzahl := by
+  cases g <;> cases a <;> cases v <;> cases u <;> decide
 
-example : nachsichtMoeglich true .toiletten .ja = .ja ∧ nachsichtMoeglich true .bodenflaeche .ja = .nein ∧
-    nachsichtMoeglich false .toiletten .ja = .nein ∧ nachsichtMoeglich true .waschtische .offen = .offen := by decide
+example : nachsichtMoeglich true true .toiletten .ja = .ja ∧ nachsichtMoeglich false true .toiletten .ja = .nein ∧
+    nachsichtMoeglich true true .bodenflaeche .ja = .nein ∧ nachsichtMoeglich true false .toiletten .ja = .nein ∧
+    nachsichtMoeglich true true .waschtische .offen = .offen := by decide
 
 end AustrianLawLean.WrKGG.Raeume

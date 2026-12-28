@@ -23,8 +23,8 @@ theorem frage_ohne_bewilligung :
 
 open WrKGG.Bewilligung in
 open AustrianLawLean.Grundlagen in
-/-- **Frage:** Unser Wiener Kindergarten bleibt wegen eines Umbaus von 1. März bis 1. Mai 2027 geschlossen. Muss der Träger das der Behörde anzeigen? Und bei Schließung bis 2. Mai?
-    **Antwort:** Nein bis 1. Mai, Ja bis 2. Mai: Anzuzeigen ist nach § 8 Abs 1 WKGG eine Schließung, die die Dauer von zwei Monaten überschreitet oder dauernd ist. Annahme: Zwei Monate ab 1. März enden am 1. Mai (Zählung nach Monaten). -/
+/-- **Frage:** Unser Wiener Kindergarten ist wegen eines Umbaus ab 1. März 2027 geschlossen und öffnet am 1. Mai wieder. Muss der Träger das der Behörde anzeigen? Und wenn er erst am 2. Mai öffnet?
+    **Antwort:** Nein beim 1. Mai, Ja beim 2. Mai: Anzuzeigen ist nach § 8 Abs 1 WKGG eine Schließung, die die Dauer von zwei Monaten überschreitet oder dauernd ist. Annahme: Ab 1. März geschlossen und am 1. Mai wieder offen sind genau zwei Monate (Zählung nach Monaten). -/
 theorem frage_schliessung :
     anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩)) = false ∧
     anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 2⟩)) = true := by
@@ -32,7 +32,7 @@ theorem frage_schliessung :
 
 open WrKGG.Aufsicht in
 /-- **Frage:** Unser Kindergarten steht leer. Ist die Bewilligung nach genau sechs Monaten ohne Betrieb weg?
-    **Antwort:** Nein bei genau sechs Monaten: § 11 Abs 1 Z 5 WKGG verlangt, dass „länger als sechs Monate“ nicht betrieben wird; dann hat die Behörde zu widerrufen. Annahme: Stillstand ab 1. Februar 2027, sechs Monate enden am 1. August. -/
+    **Antwort:** Nein bei genau sechs Monaten: § 11 Abs 1 Z 5 WKGG verlangt, dass „länger als sechs Monate“ nicht betrieben wird; dann hat die Behörde zu widerrufen. Annahme: Stillstand ab 1. Februar 2027; wird am 1. August wieder betrieben, waren es genau sechs Monate, erst am 2. August mehr. -/
 theorem frage_stillstand :
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 1⟩) = .keinGrund ∧
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 2⟩) = .widerruf := by
@@ -40,13 +40,13 @@ theorem frage_stillstand :
 
 open WrKGG.Aufsicht in
 /-- **Frage:** Die Behörde widerruft die Bewilligung, weil Mängel das Leben der Kinder gefährden und nicht sofort behoben werden. Darf der Kindergarten offen bleiben, während die Beschwerde läuft?
-    **Antwort:** Nein: Beschwerden gegen einen Widerruf wegen Gefahr (§ 11 Abs 1 Z 1) oder Insolvenz (Z 6) haben nach § 11 Abs 2 WKGG keine aufschiebende Wirkung. Bei einem Widerruf allein wegen eines Verstoßes gegen Auflagen gilt das nicht. Annahme: Das Gericht erkennt nichts anderes zu; das bildet das Modell nicht ab. -/
+    **Antwort:** Nein: Beschwerden gegen einen Widerruf wegen Gefahr (§ 11 Abs 1 Z 1) oder Insolvenz (Z 6) haben nach § 11 Abs 2 WKGG keine aufschiebende Wirkung. Bei einem Widerruf allein wegen eines Verstoßes gegen Auflagen gilt das nicht. Ob im Einzelfall etwas anderes angeordnet werden kann, bildet das Modell nicht ab. -/
 theorem frage_beschwerde :
     beschwerdeOhneWirkung [.gefahr false] = true ∧ beschwerdeOhneWirkung [.auflagenVerstoss] = false := by
   decide
 
 open WrKGG.Aufsicht in
-/-- **Frage:** Beim Elternabend unseres Wiener Kindergartens war im Kindergartenjahr 2027/28 noch nichts, nur am 31. August 2027 hat es einen Abend gegeben. Zählt der für 2027/28?
+/-- **Frage:** Unser Wiener Kindergarten hatte am 31. August 2027 einen Elternabend. Zählt er für das Kindergartenjahr 2027/28?
     **Antwort:** Nein: Das Kindergartenjahr läuft nach § 4 Abs 2 WKGG vom 1. September bis 31. August; der 31. August 2027 gehört noch zu 2026/27. -/
 theorem frage_elternabend_jahr :
     elternabendImJahr 2027 [⟨2027, 8, 31⟩] = false ∧ elternabendImJahr 2026 [⟨2027, 8, 31⟩] = true := by
@@ -69,7 +69,7 @@ theorem frage_kurze_betreuung :
 
 open WrKGG.Raeume in
 /-- **Frage:** Unser Gruppenraum hat 60 m² bespielbare Fläche. Dürfen dort 25 Kindergartenkinder betreut werden?
-    **Antwort:** Nein: Jedes Kind braucht nach § 5 WKGVO mindestens 3 m², also reichen 60 m² für 20 Kinder, obwohl die Höchstzahl der Kindergartengruppe 25 ist. Annahme: Es kommt kein Anteil an einem Bewegungsraum dazu. -/
+    **Antwort:** Nein: Jedes Kind braucht nach § 5 WKGVO mindestens 3 m², also reichen 60 m² für 20 Kinder, obwohl die Höchstzahl der Kindergartengruppe 25 ist. Annahme: Die 60 m² sind die gesamte bespielbare Fläche; es kommt weder ein Anteil an einem Bewegungsraum noch sonstige Spielfläche dazu. -/
 theorem frage_flaeche :
     hoechstens (.regel .kindergarten) 0 6000 = 20 ∧ flaecheReicht ⟨2027, 1, 1⟩ 6000 25 = some false := by
   decide

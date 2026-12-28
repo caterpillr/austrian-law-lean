@@ -53,8 +53,7 @@ WKGVO aus; die Modelle dieser Datei sind Verordnungswortlaut.
 
 ## Nicht modelliert
 
-Die Aufgabe der Verordnung (§ 1), die Vertretung bei Ausfall des Personals (nicht geregelt), die Sammelgruppe an anderen Tageszeiten
-als Beginn und Schluss, die Inhalte der Fortbildung, das Inkrafttreten (§ 11) außer als Stichtag; Raum und Ausstattung in
+Die Aufgabe der Verordnung (§ 1), die Vertretung bei Ausfall des Personals (nicht geregelt), Projekte mit Abweichungen (§ 3 Abs 1b WKGG), die Inhalte der Fortbildung, das Inkrafttreten (§ 11) außer als Stichtag; Raum und Ausstattung in
 `WrKGG.Raeume`. Die vorübergehende Überschreitung der Höchstzahl nach einem Widerruf steht in `WrKGG.Aufsicht` (§ 11 Abs 3 WKGG),
 die Inklusion nach § 3c WKGG in `WrKGG.Betrieb`.
 Aus § 9 sind Betten, Ausstattung und Personal der Nacht (Abs 2 bis 4) nicht modelliert.
@@ -93,8 +92,7 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 2 Z 1 bis 7: die Höchstzahl gleichzeitig betreuter Kinder; `unterDrei` zählt nur in der Familiengruppe für Kinder bis
-    zum Beginn der Schulpflicht.
-    @key 20000264/p2/abs2 -/
+    zum Beginn der Schulpflicht. -/
 def hoechstzahl (g : Gruppe) (unterDrei : Nat) : Nat :=
   match g with
   | .regel .kleinkind => 15
@@ -166,8 +164,7 @@ def teil (q : Qualifikation) (stunden : Nat) : Posten := ⟨q, some stunden⟩
 
 /-- § 3 Abs 1 Z 1 bis 7 in der Fassung ab 1. September 2024. Bei Z 7 lit b lässt der Text „zwei Inklusive Hortpädagoginnen … oder
     zwei Inklusive Elementarpädagoginnen“ zu; das Modell führt jeden der beiden Posten mit der Wahl und verlangt nicht, dass beide
-    dieselbe Seite wählen (**Vereinfachung**).
-    @key 20000264/p3/abs1 -/
+    dieselbe Seite wählen (**Vereinfachung**). -/
 def mindestPosten : Gruppe → List Posten
   | .regel .kleinkind => [voll .elementar, voll .assistenz, teil .assistenz 15]
   | .regel .kindergarten => [voll .elementar, voll .assistenz]
@@ -194,8 +191,7 @@ theorem kleinkind_posten :
 /-- § 3 Abs 2: „In Gruppen mit einer geringeren Betreuungszeit als 8 Stunden am Tag verkürzt sich das vorgeschriebene
     Verwendungsausmaß der Betreuungspersonen im entsprechenden Ausmaß.“ Genügen `ist` Wochenstunden, wenn ohne Verkürzung `soll`
     vorgeschrieben sind und die Gruppe `betreuungsMinuten` am Tag offen ist? Das Stundenmaß einer Vollbeschäftigung ist Eingabe
-    (`soll`), die Verordnung nennt es nicht. **Lesart:** verhältnisgleich.
-    @key 20000264/p3/abs2 -/
+    (`soll`), die Verordnung nennt es nicht. **Lesart:** verhältnisgleich. -/
 def ausmassReicht (betreuungsMinuten soll ist : Nat) : Bool :=
   if 480 ≤ betreuungsMinuten then decide (soll ≤ ist) else decide (soll * betreuungsMinuten ≤ ist * 480)
 
@@ -206,8 +202,7 @@ theorem verkuerzt_grenze :
 
 /-- § 3 Abs 3 Satz 2: Eine einzige Betreuungsperson in der Sammelgruppe ist zu Beginn des Betriebes und vor der Schließung
     zulässig, wenn die Gruppe bloß eine geringe Anzahl Kinder umfasst (Wertung) und die Person eine nach § 3 Abs 2 Z 1 bis 5 WKGG
-    ist (Satz 1).
-    @key 20000264/p3/abs3 -/
+    ist (Satz 1). `nein` heißt: Diese Ausnahme von der Mindestbesetzung greift nicht. -/
 def sammelgruppeEinePerson (randzeit qualifiziert : Bool) (geringeAnzahl : Wertung) : Wertung :=
   if !randzeit || !qualifiziert then .nein else geringeAnzahl
 
@@ -234,8 +229,7 @@ structure Umstaende where
   istTraeger : Bool
 
 /-- § 3 Abs 4: Ein feststehender Umstand schließt aus; sonst entscheidet, ob die Person geeignet ist, die Entwicklung der Kinder
-    zu gewährleisten (`gewaehr`), denn die Liste ist „insbesondere“. Offene Umstände halten ein Ja offen.
-    @key 20000264/p3/abs4 -/
+    zu gewährleisten (`gewaehr`), denn die Liste ist „insbesondere“. Offene Umstände halten ein Ja offen. -/
 def geeignet (stichtag : Datum) (u : Umstaende) (gewaehr : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2024, 9, 1⟩ then none else some <|
   if u.erkrankung == .ja || u.strafsache == .ja || u.waffengesetzVormerkung || (u.istTraeger && u.insolvenzdatei) then .nein
@@ -244,18 +238,19 @@ def geeignet (stichtag : Datum) (u : Umstaende) (gewaehr : Wertung) : Option Wer
     | .offen => .offen
     | .ja => if u.erkrankung == .nein && u.strafsache == .nein then .ja else .offen
 
-/-- **Satz:** Waffengesetz-Vormerkung schließt aus, was immer sonst gilt. -/
+/-- **Satz:** Jeder feststehende Umstand schließt aus, was immer sonst gilt. -/
 theorem ausschluss_geht_vor (t : Datum) (u : Umstaende) (w : Wertung) (ht : Datum.lt t ⟨2024, 9, 1⟩ = false)
-    (h : u.waffengesetzVormerkung = true) : geeignet t u w = some .nein := by
+    (h : u.erkrankung = .ja ∨ u.strafsache = .ja ∨ u.waffengesetzVormerkung = true ∨
+      (u.istTraeger = true ∧ u.insolvenzdatei = true)) : geeignet t u w = some .nein := by
   unfold geeignet
-  simp [ht, h]
+  rcases h with h | h | h | ⟨h1, h2⟩ <;> simp [*]
 
 /-- Person ohne einen der Umstände. -/
 def musterUmstaende : Umstaende :=
   { erkrankung := .nein, strafsache := .nein, waffengesetzVormerkung := false, insolvenzdatei := false, istTraeger := false }
 
 example : geeignet ⟨2027, 1, 1⟩ { musterUmstaende with waffengesetzVormerkung := true } .ja = some .nein :=
-  ausschluss_geht_vor _ _ _ (by decide) rfl
+  ausschluss_geht_vor _ _ _ (by decide) (Or.inr (Or.inr (Or.inl rfl)))
 
 /-- Die Insolvenzdatei zählt nur beim Träger; ohne Umstand entscheidet die Wertung; vor dem 1. September 2024 keine Antwort. -/
 example : geeignet ⟨2024, 9, 1⟩ musterUmstaende .ja = some .ja ∧ geeignet ⟨2027, 1, 1⟩ musterUmstaende .offen = some .offen ∧
@@ -281,17 +276,16 @@ structure Fachkraft where
   /-- Unterrichtseinheiten Kinderschutz im laufenden Jahr (zählt für Beauftragte). -/
   kinderschutzImJahr : Nat
 
-/-- § 3 Abs 5 Z 1 und Abs 6: 16 Einheiten im Jahr, davon alle drei Jahre mindestens 4 zu Kinderschutz; Beauftragte absolvieren
-    statt dessen die Fortbildung nach § 1a Abs 3 WKGG (`Personal.kinderschutzSoll`), die in die 16 Einheiten eingerechnet ist.
-    @key 20000264/p3/abs6 -/
+/-- § 3 Abs 5 Z 1 und Abs 6: 16 Einheiten im Jahr, davon alle drei Jahre mindestens 4 zu Kinderschutz (**Lesart:** in den
+    letzten drei Jahren); Beauftragte absolvieren
+    statt dessen die Fortbildung nach § 1a Abs 3 WKGG (`Personal.kinderschutzSoll`), die in die 16 Einheiten eingerechnet ist. -/
 def fortbildungReicht (f : Fachkraft) : Bool :=
   decide (16 ≤ f.einheitenImJahr) &&
     match f.beauftragtSeit with
     | none => decide (4 ≤ f.kinderschutzInDreiJahren)
     | some n => decide (Personal.kinderschutzSoll n ≤ f.kinderschutzImJahr)
 
-/-- § 3 Abs 5 Z 2 und 3: Deutsch C1, bei den dort genannten Kindern zusätzlich ÖGS B2.
-    @key 20000264/p3/abs5 -/
+/-- § 3 Abs 5 Z 2 und 3: Deutsch C1, bei den dort genannten Kindern zusätzlich ÖGS B2. -/
 def spracheReicht (f : Fachkraft) : Bool := f.deutschC1 && (!f.betreutOegs || f.oegsB2)
 
 /-- § 3 Abs 5 ab 1. September 2024, davor `none`. -/
@@ -318,8 +312,7 @@ theorem fortbildung_grenzen :
 /-! ## Betreuung zwischen 20 und 6 Uhr (§ 9) -/
 
 /-- § 9 Abs 1: Übernachten darf nur, wer den Kindergarten auch außerhalb dieser Zeit regelmäßig besucht, und die Geschwister
-    solcher Kinder.
-    @key 20000264/p9/abs1 -/
+    solcher Kinder. -/
 def uebernachtungZulaessig (besuchtAuchTagsueber geschwisterEinesSolchen : Bool) : Bool :=
   besuchtAuchTagsueber || geschwisterEinesSolchen
 
@@ -328,8 +321,7 @@ theorem uebernachtung_gdw (a b : Bool) : uebernachtungZulaessig a b = true ↔ a
   cases a <;> cases b <;> decide
 
 /-- § 9 Abs 5: „Die maximale ununterbrochene Aufenthaltsdauer eines Kindes im Kindergarten darf 32 Stunden nicht überschreiten.“
-    Ab 21. Dezember 2022, davor `none`.
-    @key 20000264/p9/abs5 -/
+    Ab 21. Dezember 2022, davor `none`. -/
 def aufenthaltZulaessig (stichtag : Datum) (minuten : Nat) : Option Bool :=
   if Datum.le ⟨2022, 12, 21⟩ stichtag then some (decide (minuten ≤ 32 * 60)) else none
 

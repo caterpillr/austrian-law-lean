@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Wiener Kindergartengesetz: Bewilligung, Änderung, Auflagen und Meldepflichten (§§ 5 bis 8, 10, 16 WKGG)
+# Wiener Kindergartengesetz: Bewilligung, Änderung, Auflagen und Meldepflichten (§§ 5, 7, 8, 10, 16 WKGG)
 
 Fassung: RIS, Fassung vom 14. Dezember 2026, CC BY 4.0. Wiener Kindergartengesetz – WKGG, LGBl. für Wien Nr. 17/2003, zuletzt
 geändert durch LGBl. für Wien Nr. 26/2025 (Gesetzesnummer `20000263`).
@@ -65,26 +65,28 @@ ist keine gelesene Entscheidung gefunden. Das Landesverwaltungsgericht Wien hat 
 * **Ohne Bewilligung wird geschlossen (`schliessung_ohne_bewilligung`):** Die Behörde hat die Schließung zu verfügen, ohne
   Ermessen und ohne Frist zur Nachholung.
 * **Drei Jahre Businessplan (`businessplan_drei_jahre`):** Zwei Jahre genügen nicht, drei genügen.
-* **Schließung: erst über zwei Monate (`schliessung_zwei_monate_grenze`):** Genau zwei Monate sind noch nicht anzuzeigen, ein
-  Tag mehr schon.
+* **Schließung: erst über zwei Monate (`schliessung_zwei_monate_grenze`):** Genau zwei Monate (ab 1. März geschlossen, am 1. Mai wieder offen) sind nicht
+  anzuzeigen, ein Tag mehr schon.
 
 ## Nicht modelliert
 
-Die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, der Umfang der Bewilligung einer Änderung nach § 6 Satz 2, die
+Die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, die Bewilligungspflicht von Änderungen und ihr Umfang (§ 6, reine Tatfrage der Abweichung), die
 Inhalte der Unterlagen nach § 10 im Einzelnen, die Sonderauskünfte (§ 10a), die Verordnung nach § 9 (`WrKGG.Verordnung`), die
 Verfolgung der Übertretungen (VStG) und das Verbesserungsverfahren bei fehlenden Angaben (§ 13 Abs 3 AVG).
+
+Projekte mit Abweichungen von der Verordnung (§ 3 Abs 1b WKGG) sind nicht berücksichtigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 8, 10, 16 Abs 2 und 7 WKGG | `schliessung_ohne_bewilligung`, `antrag_vollstaendig_gdw`, `schliessung_zwei_monate_grenze`, `traegerwechsel_unterlagen`
+-- Modultabelle: §§ 5, 7, 8, 10, 16 Abs 2 und 7 WKGG | `schliessung_ohne_bewilligung`, `antrag_vollstaendig_gdw`, `schliessung_zwei_monate_grenze`, `traegerwechsel_unterlagen`
 
 namespace AustrianLawLean.WrKGG.Bewilligung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-! ## Bewilligung (§§ 5 und 6) -/
+/-! ## Bewilligung (§ 5) -/
 
 /-- Folge des Betriebs eines Kindergartens nach § 5 Abs 1 Satz 1 und Abs 4. -/
 inductive Betriebslage where
@@ -95,21 +97,13 @@ inductive Betriebslage where
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 1 Satz 1 und Abs 4: „Kindergärten dürfen nur mit Bewilligung der Behörde betrieben werden.“ Bewilligungen nach dem
-    früheren Kindertagesheimrecht gelten als Bewilligungen nach § 5 (§ 16 Abs 2).
-    @key 20000263/p5/abs1/satz1
-    @key 20000263/p5/abs4
-    @key 20000263/p16/abs2 -/
+    früheren Kindertagesheimrecht gelten als Bewilligungen nach § 5 (§ 16 Abs 2). -/
 def betriebslage (bewilligt altbewilligung : Bool) : Betriebslage :=
   if bewilligt || altbewilligung then .zulaessig else .schliessung
 
 /-- **Satz:** Betrieb ohne eine der beiden Bewilligungen führt zur Schließung, mit einer von ihnen nicht. -/
 theorem schliessung_ohne_bewilligung (b a : Bool) : betriebslage b a = .schliessung ↔ b = false ∧ a = false := by
   cases b <;> cases a <;> decide
-
-/-- § 6 Satz 1: Eine Änderung bedarf einer Bewilligung, wenn sie eine Abweichung von dem der seinerzeitigen Bewilligung
-    zugrunde gelegten Zustand bewirkt. Die Abweichung ist eine Tatsache.
-    @key 20000263/p6/t1/satz1 -/
-def aenderungBewilligungspflichtig (abweichungVomBewilligtenZustand : Bool) : Bool := abweichungVomBewilligtenZustand
 
 /-! ## Zusätzliche Auflagen (§ 7) -/
 
@@ -122,8 +116,7 @@ inductive Auflagenfolge where
 
 /-- § 7: Sind die Kinder trotz Einhaltung der Auflagen nicht hinreichend geschützt (`ungeschuetzt`), hat die Behörde die
     erforderlichen Auflagen vorzuschreiben, nicht aber unverhältnismäßige (`unverhaeltnismaessig`). Beides sind Wertungen; steht
-    eine Voraussetzung fest, dass sie fehlt, ist die andere gleichgültig.
-    @key 20000263/p7 -/
+    eine Voraussetzung fest, dass sie fehlt, ist die andere gleichgültig. -/
 def zusatzauflagen (ungeschuetzt unverhaeltnismaessig : Wertung) : Auflagenfolge :=
   match ungeschuetzt, unverhaeltnismaessig with
   | .nein, _ => .nichtVorschreiben
@@ -177,8 +170,7 @@ structure Antrag where
   abschriftMitLangemRecht : Bool
 
 /-- § 10 Z 2 und Z 9: Ein Teil ist erfüllt, wenn er beiliegt; bei Z 2 braucht ein Bestandvertrag die Abschrift, bei Z 9 muss
-    der Plan drei Jahre umfassen.
-    @key 20000263/p10 -/
+    der Plan drei Jahre umfassen. -/
 def teilErfuellt (a : Antrag) (t : Antragsteil) : Bool :=
   a.beigelegt t &&
     match t with
@@ -230,7 +222,7 @@ theorem kinderschutzkonzept_stichtag :
 
 /-- § 8 Abs 1 und 3: Ereignisse, an die eine Anzeige oder Meldung anknüpft. -/
 inductive Ereignis where
-  /-- Schließung; `ende = none` heißt dauernd. -/
+  /-- Schließung ab dem Tag `beginn`; `ende` ist der erste Tag, an dem wieder offen ist; `none` heißt dauernd. -/
   | schliessung (beginn : Datum) (ende : Option Datum)
   | bezeichnungGeaendert
   | insolvenzEroeffnungsverfahren
@@ -242,16 +234,14 @@ inductive Ereignis where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1: „Jede die Dauer von zwei Monaten überschreitende oder dauernde Schließung“. Eine befristete Schließung
-    überschreitet zwei Monate, wenn ihr Ende nach dem Tag liegt, der zwei Monate nach dem Beginn kommt (**Lesart** der
-    Monatszählung, `Datum.plusMonate`).
-    @key 20000263/p8/abs1/satz1
-    @key 20000263/p8/abs3 -/
+    überschreitet zwei Monate, wenn der erste Tag des Wiederbetriebs nach dem Tag liegt, der zwei Monate nach dem ersten
+    geschlossenen Tag kommt (**Lesart** der Monatszählung, `Datum.plusMonate`). -/
 def anzeigepflichtig : Ereignis → Bool
   | .schliessung _ none => true
   | .schliessung b (some e) => Datum.lt (Datum.plusMonate b 2) e
   | _ => true
 
-/-- **Satz (Grenze der zwei Monate):** Von 1. März bis 1. Mai sind es zwei Monate (keine Anzeige), bis 2. Mai mehr. -/
+/-- **Satz (Grenze der zwei Monate):** Geschlossen ab 1. März und am 1. Mai wieder offen sind es zwei Monate (keine Anzeige), erst am 2. Mai wieder offen mehr. -/
 theorem schliessung_zwei_monate_grenze :
     anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩)) = false ∧
     anzeigepflichtig (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 2⟩)) = true ∧
@@ -265,20 +255,23 @@ inductive Person where
   | betreuungsperson
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 („von der Trägerin oder vom Träger“) und Abs 3 (Träger, Organe, Leitung und Betreuungspersonen). -/
+/-- § 8 Abs 1 („von der Trägerin oder vom Träger“) und Abs 3 (Träger, Organe, Leitung und Betreuungspersonen). Ein Ereignis, das
+    nicht anzeigepflichtig ist (kurze Schließung), verpflichtet niemanden. -/
 def meldepflichtig (p : Person) (e : Ereignis) : Bool :=
-  match e with
-  | .verdachtKindeswohl => true
-  | _ => p == .traeger
+  anzeigepflichtig e && (e == .verdachtKindeswohl || p == .traeger)
 
-/-- **Satz:** Den Verdacht muss jede der vier Personen melden, eine Schließung oder Änderung nur der Träger. -/
+/-- **Satz:** Gemeldet werden muss nur ein anzeigepflichtiges Ereignis: der Verdacht von jeder der vier Personen, alles andere
+    nur vom Träger. -/
 theorem meldepflichtig_gdw (p : Person) (e : Ereignis) :
-    meldepflichtig p e = true ↔ e = .verdachtKindeswohl ∨ p = .traeger := by
-  cases e <;> cases p <;> simp [meldepflichtig]
+    meldepflichtig p e = true ↔ anzeigepflichtig e = true ∧ (e = .verdachtKindeswohl ∨ p = .traeger) := by
+  simp [meldepflichtig]
+
+/-- Eine Schließung von einem Tag meldet auch der Träger nicht; den Verdacht meldet auch die Betreuungsperson. -/
+example : meldepflichtig .traeger (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 3, 2⟩)) = false ∧
+    meldepflichtig .betreuungsperson .verdachtKindeswohl = true := by decide
 
 /-- § 8 Abs 1 Satz 2: „Die Anzeige der Änderung der Trägerin oder des Trägers des Kindergartens hat Unterlagen gemäß § 10 Z 2,
-    6, 7 und 9 zu enthalten.“
-    @key 20000263/p8/abs1/satz2 -/
+    6, 7 und 9 zu enthalten.“ -/
 def traegerwechselUnterlagen : List Antragsteil := [.rechtsverhaeltnisse, .eignungPersonal, .konzept, .businessplan]
 
 /-- **Satz:** Die vier Unterlagen sind die Ziffern 2, 6, 7 und 9 der Liste des § 10. -/
@@ -293,8 +286,7 @@ inductive Wechselfolge where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 2: Wird der Trägerwechsel angezeigt, obwohl die Voraussetzungen nicht gegeben sind, hat die Behörde dies
-    festzustellen und den Wechsel zu untersagen.
-    @key 20000263/p8/abs2 -/
+    festzustellen und den Wechsel zu untersagen. -/
 def traegerwechsel : Wertung → Wechselfolge
   | .ja => .keineUntersagung
   | .nein => .untersagen
@@ -302,11 +294,10 @@ def traegerwechsel : Wertung → Wechselfolge
 
 example : traegerwechsel .nein = .untersagen ∧ traegerwechsel .ja = .keineUntersagung := by decide
 
-/-! ## Übergang: Kinderschutzkonzept und Managementausbildung (§ 16 Abs 5 und 7) -/
+/-! ## Übergang: Kinderschutzkonzept und Managementausbildung (§ 16 Abs 7) -/
 
 /-- § 16 Abs 7: Für am Stichtag bereits bewilligte Standorte war das Kinderschutzkonzept „bis spätestens 31. Dezember 2023“ zu
-    erstellen und umzusetzen.
-    @key 20000263/p16/abs7 -/
+    erstellen und umzusetzen. -/
 def kinderschutzkonzeptFristgerecht (umgesetzt : Datum) : Bool := Datum.le umgesetzt ⟨2023, 12, 31⟩
 
 /-- **Satz:** Der 31. Dezember 2023 ist noch fristgerecht, der 1. Jänner 2024 nicht. -/
