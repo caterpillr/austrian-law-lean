@@ -229,6 +229,21 @@
         "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
       ],
       "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "LST40009153",
+      "hash": "sha256:aa82a40210dcb763caed80206fa65e6e8335f40bb0ca6fba7b889c2955486c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
     }
   ]
 }

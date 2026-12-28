@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Steiermärkisches Volksrechtegesetz (Gesetzesnummer 20000542), Gesamtfassung in Kraft am 29. Dezember 2026, abgerufen am
 28. Dezember 2026, CC BY 4.0. Fassung je Bestimmung: § 14 `LST40008983`, § 16 `LST40008985`, § 18 `LST40008987`, § 20 `LST40008989`,
 § 22 `LST40008991`, § 40 `LST40009009`, § 42 `LST40009011`, § 52 `LST40017350`, § 55 `LST40009024`, § 58 `LST40009027`, § 59 `LST40017351`,
-§ 61 `LST40009029`, § 63 `LST40009031`, § 66 `LST40009034`, § 70 `LST40009038`.
+§ 61 `LST40009029`, § 63 `LST40009031`, § 66 `LST40009034`, § 70 `LST40009038`, § 190 `LST40009153`. Dazu Art 72 Stmk. L-VG 2010 `LST40017342`.
 
 Wortlaut (Auszug):
 
@@ -34,6 +34,11 @@ Wortlaut (Auszug):
 * § 70 Abs 1: „Der Stimmzettel ist gültig, wenn ein amtlicher Stimmzettel verwendet wurde, und aus diesem eindeutig hervorgeht, ob der Abstimmende
   mit ja oder nein gestimmt hat.“
 
+* § 190: „Soweit nicht anderes bestimmt ist, gelten für die Berechnung von Fristen die §§ 32 und 33 des Allgemeinen
+  Verwaltungsverfahrensgesetzes 1991 – AVG, BGBl. Nr. 51, in der Fassung BGBl. I Nr. 10/2004.“
+* Art 72 Abs 7 Stmk. L-VG: „Gesetzesbeschlüsse, die nicht abgelehnt wurden, sind unter Berufung auf das Ergebnis der Volksabstimmung
+  kundzumachen.“
+
 ## Geltungsbeginn
 
 Modelliert ist die Fassung vom 29. Dezember 2026. Seit 1. Jänner 1987 (RIS „ab“) gelten § 14, § 18, § 20, § 42, § 58, § 63 und § 70, seit
@@ -42,17 +47,17 @@ Nur die mit `…Ab` gekennzeichneten Funktionen geben vor dem Datum `none`; die 
 
 ## Lesarten
 
-* **Entscheidung innerhalb von vier Wochen (§ 18 Abs 1, § 42, § 58):** Der Tag des Eingangs zählt nicht mit (Lesart). Die Verschiebung eines
-  Fristendes auf einen freien Tag ist offen (`rechtzeitigMitOderOhneVerschiebung`).
-* **Sechs Wochen nach Fassung (§ 52 Abs 2):** Der Tag der Fassung zählt nicht mit, das Ende ist der 42. Tag danach (Lesart). Hier wird ein
-  Höchstfrist-Satz ebenfalls nur mit offener Verschiebung geprüft.
+* **Fristen (§ 190):** §§ 32 und 33 AVG in der Fassung von 2004: Der Tag des Ereignisses zählt nicht mit; ein Ende an einem Samstag, Sonntag,
+  Feiertag oder Karfreitag rückt auf den nächsten Werktag (`fristende`; der 24. Dezember kam erst 2013 ins AVG und zählt nicht). Die Tage
+  des Postenlaufes werden nicht eingerechnet (§ 33 Abs 3 AVG): Die Eingabe ist der Tag der Postaufgabe oder Abgabe.
+* **Sechs Wochen nach Fassung (§ 52 Abs 2):** Das rechnerische Ende ist der 42. Tag danach.
 * **„Frühestens vier Wochen“ (§ 20):** Lesart: der 28. Tag nach der Kundmachung ist der früheste Tag des Beginns; der Beginn am 28. Tag selbst ist erlaubt.
 * **Ende der Eintragungsfrist (§ 20):** Acht Tage ab dem Samstag: der Beginn zählt mit, der achte Tag ist ein Samstag (Beginn + 7 Tage). Das Ende
   muss bis zum Ablauf von vier Monaten nach dem frühesten Beginn liegen (Monatsrechnung nach `Datum.plusMonate`). „Diesem Zeitpunkt“ kann die Kundmachung oder der früheste Beginn sein: beide Lesarten werden gerechnet; gehen sie verschieden aus, ist das Ergebnis `offen`.
-* **‚Drei Monate nach Kundmachung‘ (§ 63 Abs 1):** Monatsrechnung; der Tag des Ablaufs ist noch zulässig (Lesart: „innerhalb“).
-* **„Unbedingte Mehrheit der abgegebenen gültigen Stimmen“ (§ 52 Abs 1):** Mehr „ja“ als „nein“ unter den gültigen Stimmen. Bei
-  Gleichstand wird das Gesetz nicht angenommen (Lesart aus „unbedingte Mehrheit“, kein Rechtssatz dazu). Die Stimmberechtigten, nicht die
-  abgegebenen Stimmen, sind nicht Maßstab (anders als § 22 des Burgenländischen Volksabstimmungsgesetzes, siehe dort).
+* **‚Drei Monate nach Kundmachung‘ (§ 63 Abs 1):** Monatsrechnung; der Tag des Ablaufs ist noch zulässig (Lesart: „innerhalb“), der Tag der
+  Kundmachung nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist offen, ob § 190 das Fenster verlängert.
+* **„Unbedingte Mehrheit der abgegebenen gültigen Stimmen“ (§ 52 Abs 1):** angenommen bei mehr „ja“ als „nein“, abgelehnt bei mehr „nein“,
+  bei Gleichstand keines von beiden (Lesart). Maßstab sind die abgegebenen gültigen Stimmen, nicht die Stimmberechtigten.
 * **Wahltag (§ 63 Abs 2):** Ob an dem Tag eine Wahl stattfindet, ist eine Tatsache und Eingabe.
 * **Feiertag (§ 63 Abs 1):** Für einen Tag, der nicht Sonntag ist, entscheidet der gesetzliche Feiertag; das Modell übergibt ihn als Eingabe
   (ohne Voreinstellung; die Aufrufer geben `offen` ein).
@@ -72,34 +77,58 @@ Für die modellierten Bestimmungen liegt damit keine Rechtsprechung vor, die ein
   innerhalb der Vier-Monats-Grenze. Grenzen beidseitig (`eintragung_ende_grenze`): der 24. April 2027 ist zulässig, der 1. Mai 2027 offen (Lesart „diesem Zeitpunkt“), der 29. Mai 2027 nicht.
 * **Abstimmungstag (`abstimmungstagStmk`):** Drei Monate nach der Kundmachung ist der Sonntag 4. April 2027 noch zulässig, der 11. April 2027
   nicht (`abstimmungstag_frist_grenze`). Am Feiertag ist es eine Eingabe.
-* **Gleichstand (`gleichstand_nein`):** Bei gleich vielen gültigen „ja“ und „nein“ ist das Gesetz nach § 52 Abs 1 nicht angenommen, nach der Lesart.
+* **Gleichstand (`gleichstand_offen`):** Bei gleich vielen gültigen „ja“ und „nein“ ist das Gesetz nicht angenommen und nicht abgelehnt; ob es
+  kundzumachen ist, bleibt offen (siehe Wortlautfragen).
 * **Schwellen:** 17.000 für ein Volksbegehren (§ 14 Abs 3), 50.000 für Antrag und Abstimmung (§ 40, § 52 Abs 2, § 55), 50 Gemeinden (§ 52 Abs 2 lit b, § 59).
   Für 17.000 und 50.000 sind die Grenzen beidseitig gesichert (`volksbegehren_grenze`, `antrag_grenze`); die 50 Gemeinden sind nur über `gemeindenAntragGenugAb` geprüft.
+
+## Wortlautfragen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 81 ordnet die Kundmachung des angenommenen Beschlusses an, Art 72 Abs 7 L-VG die aller nicht abgelehnten. Bei Gleichstand ist der
+  Beschluss nicht angenommen; ob er abgelehnt ist, sagt keine der beiden Bestimmungen.
 
 ## Nicht modelliert
 
 * § 15 Abs 3 (Initiativrecht, 85.000 Unterstützer), § 14 Abs 1 und 2 (Ausschlüsse, Form), § 16 Abs 1 (1.700 Unterschriften und Nachreichfrist des § 18 Abs 3), § 16 Abs 2, §§ 46 bis 51 (Initiative, Gemeindeinitiative: gleiche Mechanik, nicht gesondert modelliert).
 * § 16 Abs 1 bis 6 (Form des Einleitungsantrags, Stimmrechtsbestätigung), § 17 (Antragslisten), § 19 (Verordnung), § 21 bis § 39 (Eintragungsverfahren,
   Zulassung, Einspruch, Ermittlung, Vorlage an den Landtag): Verfahrensregeln ohne eigene Rechtsfolge im Modell, mit Ausnahme der Frist und der Schwelle.
-* § 22 (Stimmrecht zur Eintragung, Stichtag am letzten Tag der Eintragungsfrist): Eingabe, nicht modelliert.
+* § 22 (Stimmrecht zur Eintragung, Stichtag am letzten Tag der Eintragungsfrist; Abs 2: Unterstützung des Einleitungsantrags zählt als
+  Eintragung): Eingabe, nicht modelliert.
+* § 57 (Unterschriften mehrerer Anträge werden zusammengezählt): nicht modelliert, die Eingabe ist die Summe.
 * §§ 41, 43 bis 45 (Antrag, Verordnung und Verfahren nach dem Volksbegehren; § 40 ist modelliert), §§ 53, 54, 56, 57 (Information, Antrag, Mehrfachanträge), § 61 bis § 62 (Verordnung, Auflage),
-  § 64 (Bundesregierung: Einspruch oder Zustimmung, Anordnung zurückgestellt), §§ 65 bis 77 ohne § 67 Abs 2 (`auflageRechtzeitig`) und § 70 (`gueltig`): Abstimmungsverfahren, Ermittlung, Feststellung. Ausnahme nach Art 72 Abs 2 und 3 L-VG (§ 52 Abs 2) ist keine Eingabe; nichtamtliche Zettel nicht modelliert.
-* §§ 82 bis 195 (Volksbefragung, Gemeindeebene, Kosten, Strafen): nicht modelliert.
+  § 64 (Bundesregierung: Einspruch oder Zustimmung; die Anordnung wird zurückgestellt oder unterbleibt), §§ 65 bis 77 ohne § 67 Abs 2 (`auflageRechtzeitig`) und § 70 (`gueltig`): Abstimmungsverfahren, Ermittlung, Feststellung. Ausnahme nach Art 72 Abs 2 und 3 L-VG (§ 52 Abs 2) ist keine Eingabe; nichtamtliche Zettel nicht modelliert.
+* §§ 78 bis 81 (Ergebnis, Einspruch binnen vier Wochen mit mindestens 200 Stimmberechtigten, Entscheidung, Kundmachung des Gesetzes):
+  nicht modelliert.
+* §§ 82 bis 195 (Volksbefragung, Gemeindeebene, Kosten, Strafen): nicht modelliert, ausgenommen die Fristregel des § 190.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 16, 18, 20, 40, 52, 55, 59, 63, 70 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_nein`
+-- Modultabelle: §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+
+/-! ## Fristende -/
+
+/-- § 190 mit § 33 Abs 2 AVG (Fassung BGBl. I Nr. 10/2004): Fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder den Karfreitag, ist der nächste Werktag der letzte Tag;
+der 24. Dezember zählt nicht dazu. Diese freien Tage sind dieselben wie in § 126 Abs 2 ZPO, daher die Regel `zpo126`. -/
+def fristende (rechnerisch : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.Grundlagen.Datum :=
+  AustrianLawLean.Grundlagen.Datum.ofTag (Regel.zpo126.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
+/-- Rechtzeitig ist eine Handlung am Tag `tag` zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. -/
+def binnen (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
+    AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
 
 /-- § 14 Abs 3: ein Volksbegehren liegt vor bei mindestens 17.000 Stimmberechtigten (Unterstützer sind Eingabe). -/
 def volksbegehrenSchwelle : Nat := 17000
 
-/-- § 40 Abs 1 und § 52 Abs 2 lit a sowie § 55 Abs 1: mindestens 50.000 Stimmberechtigte. -/
+/-- § 40 und § 52 Abs 2 lit a sowie § 55 Abs 1: mindestens 50.000 Stimmberechtigte. -/
 def antragSchwelle : Nat := 50000
 
 /-- § 52 Abs 2 lit b und § 59 Abs 1: mindestens 50 Gemeinden. -/
@@ -111,18 +140,18 @@ def volksbegehrenVorliegt (unterstuetzer : Nat) : Bool := decide (volksbegehrenS
 /-- § 55 Abs 1: der Antrag auf Volksabstimmung ist von mindestens 50.000 Stimmberechtigten unterzeichnet (Lesart: die Unterschriften sind gültig). -/
 def antragAufAbstimmungGenug (unterschriften : Nat) : Bool := decide (antragSchwelle ≤ unterschriften)
 
-/-- § 18 Abs 1 und § 58 Abs 1: Entscheidung über den Antrag innerhalb von vier Wochen; Lesart: der Tag des Eingangs zählt nicht mit. -/
-def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage eingang 28) entscheid
+/-- § 18 Abs 1, § 42 Abs 1 und § 58 Abs 1: Entscheidung über den Antrag innerhalb von vier Wochen (Ende nach `fristende`, nie vor dem
+    Eingang). -/
+def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung := binnen eingang 28 entscheid
 
 /-- § 52 Abs 2: Das Verlangen auf Volksabstimmung ist binnen sechs Wochen nach der Fassung des Gesetzesbeschlusses zu stellen
-    (42 Tage danach, Lesart; Verschiebung offen). -/
-def verlangenRechtzeitig (fassung einreichung : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage fassung 42) einreichung
+    (Annahme: ein Verlangen am Tag der Fassung folgt dem Beschluss). -/
+def verlangenRechtzeitig (fassung einreichung : AustrianLawLean.Grundlagen.Datum) : Wertung := binnen fassung 42 einreichung
 
 /-- § 20: Die Eintragungsfrist beginnt an einem Samstag (Wochentag 5), frühestens 28 Tage nach der Kundmachung der Verordnung (§ 19)
     und endet am achten Tag (Beginn + 7 Tage, ein Samstag). Das Ende muss spätestens vier Monate nach dem frühesten Beginn liegen (Monatsrechnung).
-    Die Bedingungen sind notwendig: sind sie alle erfüllt, ist der Beginn zulässig (`ja`); sonst `nein`. -/
+    Lesart „diesem Zeitpunkt“: `ja`, wenn das Ende auch in der engeren Frist ab der Kundmachung liegt; `offen`, wenn nur in der Frist ab
+    dem frühesten Beginn; sonst (auch ohne Samstag oder bei zu frühem Beginn) `nein`. -/
 def eintragungsbeginnZulaessig (kundmachung beginn : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   let frueh := AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 28
   let spaetA := AustrianLawLean.Grundlagen.Datum.plusMonate frueh 4
@@ -133,28 +162,46 @@ def eintragungsbeginnZulaessig (kundmachung beginn : AustrianLawLean.Grundlagen.
   else if AustrianLawLean.Grundlagen.Datum.le ende spaetA then .offen
   else .nein
 
-/-- § 40 Abs 1: Volksabstimmung auf Antrag des Zustellungsbevollmächtigten, wenn der Landtag innerhalb eines Jahres nicht entsprechend beschließt.
-    Der Antrag muss binnen drei Wochen nach Ablauf der Jahresfrist oder nach der Beschlussfassung gestellt werden (Lesart: das Ereignis ist eine Eingabe; der Text nennt Jahresfrist und Beschluss ohne Vorrang;
-    ist das Ereignis `ereignis`, drei Wochen = 21 Tage danach). -/
-def antragNachJahresfristRechtzeitig (ereignis einreichung : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage ereignis 21) einreichung
+/-- § 40: Volksabstimmung auf Antrag des Zustellungsbevollmächtigten, wenn der Landtag innerhalb eines Jahres nicht entsprechend beschließt.
+    Er ist binnen drei Wochen nach Ablauf der Jahresfrist oder nach der Beschlussfassung zu stellen (der Text nennt beide ohne Vorrang, das
+    Ereignis ist eine Eingabe); ein Verlangen davor ist `nein`. -/
+def antragNachJahresfristRechtzeitig (ereignis einreichung : AustrianLawLean.Grundlagen.Datum) : Wertung := binnen ereignis 21 einreichung
 
-/-- § 52 Abs 1: „unbedingte Mehrheit der abgegebenen gültigen Stimmen“ (Lesart: mehr „ja“ als „nein“). -/
-def unbedingteMehrheit (ja nein : Nat) : Bool := decide (nein < ja)
+/-- Ergebnis der Volksabstimmung nach § 52 Abs 1. -/
+inductive Ergebnis where
+  | angenommen
+  | abgelehnt
+  | weder
+  deriving DecidableEq, Repr
+
+/-- § 52 Abs 1: „unbedingte Mehrheit der abgegebenen gültigen Stimmen“. -/
+def ergebnis (ja nein : Nat) : Ergebnis :=
+  if nein < ja then .angenommen else if ja < nein then .abgelehnt else .weder
+
+/-- § 81 und Art 72 Abs 7 L-VG: kundzumachen ist der angenommene Beschluss, nicht der abgelehnte; bei Gleichstand `offen`. -/
+def kundzumachen (ja nein : Nat) : Wertung :=
+  match ergebnis ja nein with
+  | .angenommen => .ja
+  | .abgelehnt => .nein
+  | .weder => .offen
 
 /-- § 63 Abs 1 und Abs 2: Der Abstimmungstag ist ein Sonntag (Wochentag 6) oder ein gesetzlicher Feiertag (Eingabe `feiertag`), innerhalb von drei
     Monaten nach der Kundmachung der Verordnung, und kein Wahltag (Eingabe `wahltag`; dazu die Bundespräsidentenwahl, § 63 Abs 2). -/
 def abstimmungstagStmk (kundmachung tag : AustrianLawLean.Grundlagen.Datum) (feiertag wahltag : Wertung) : Wertung :=
-  let innerhalb := AustrianLawLean.Grundlagen.Datum.le kundmachung tag &&
-    AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusMonate kundmachung 3)
-  Wertung.und (Wertung.ofBool innerhalb)
+  let ende := AustrianLawLean.Grundlagen.Datum.plusMonate kundmachung 3
+  let innerhalb : Wertung :=
+    if !(AustrianLawLean.Grundlagen.Datum.lt kundmachung tag) then .nein
+    else if AustrianLawLean.Grundlagen.Datum.le tag ende then .ja
+    else if AustrianLawLean.Grundlagen.Datum.le tag (fristende ende) then .offen
+    else .nein
+  Wertung.und innerhalb
     (Wertung.und (if tag.wochentag = 6 then .ja else feiertag) (Wertung.nicht wahltag))
 
-/-- § 67 Abs 2: die Stimmlisten liegen spätestens am 21. Tag nach der Kundmachung der Verordnung auf (Höchstfrist, Verschiebung offen). -/
+/-- § 67 Abs 2: die Stimmlisten liegen spätestens am 21. Tag nach der Kundmachung der Verordnung auf (Ende nach `fristende`). -/
 def auflageRechtzeitig (kundmachung auflage : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 21) auflage
+  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le auflage (fristende (AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 21)))
 
-/-- § 70 Abs 1: die Kategorien eines Stimmzettels (`unklar` fasst die Fälle zusammen, in denen nicht eindeutig erkennbar ist, ob „ja“ oder
+/-- § 70 Abs 1: die Kategorien eines Stimmzettels (`nichtamtlich` ist ein anderer als der amtliche Stimmzettel, `unklar` fasst die Fälle zusammen, in denen nicht eindeutig erkennbar ist, ob „ja“ oder
     „nein“ gestimmt wurde). -/
 inductive Stimmzettel where
   | ja
@@ -162,6 +209,7 @@ inductive Stimmzettel where
   | beides
   | unbekennzeichnet
   | unklar
+  | nichtamtlich
   deriving DecidableEq, Repr
 
 /-- § 70 Abs 1: gültig ist der Zettel nur, wenn er eindeutig mit „ja“ oder „nein“ beantwortet ist. -/
@@ -184,9 +232,9 @@ def antragAufAbstimmungGenugAb (stichtag : AustrianLawLean.Grundlagen.Datum) (un
 def antragNachJahresfristAb (stichtag ereignis einreichung : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
   mitFassung ⟨2005, 10, 14⟩ stichtag (antragNachJahresfristRechtzeitig ereignis einreichung)
 
-/-- § 52 Abs 1 (Fassung seit 1. Jänner 2015): unbedingte Mehrheit. -/
-def unbedingteMehrheitAb (stichtag : AustrianLawLean.Grundlagen.Datum) (ja nein : Nat) : Option Bool :=
-  mitFassung ⟨2015, 1, 1⟩ stichtag (unbedingteMehrheit ja nein)
+/-- § 52 Abs 1 (Fassung seit 1. Jänner 2015). -/
+def ergebnisAb (stichtag : AustrianLawLean.Grundlagen.Datum) (ja nein : Nat) : Option Ergebnis :=
+  mitFassung ⟨2015, 1, 1⟩ stichtag (ergebnis ja nein)
 
 /-- § 52 Abs 2 (Fassung seit 1. Jänner 2015): sechs Wochen nach der Fassung. -/
 def verlangenRechtzeitigAb (stichtag fassung einreichung : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
@@ -198,7 +246,7 @@ def gemeindenAntragGenugAb (stichtag : AustrianLawLean.Grundlagen.Datum) (gemein
 
 /-- Beispiele der Fassungsgrenze: ein Verfahren im Jahr 2014 hat für § 52 keine Antwort, ab dem 1. Jänner 2015 schon. -/
 theorem fassung_grenze :
-    unbedingteMehrheitAb ⟨2014, 12, 31⟩ 51 50 = none ∧ unbedingteMehrheitAb ⟨2015, 1, 1⟩ 51 50 = some true := by
+    ergebnisAb ⟨2014, 12, 31⟩ 51 50 = none ∧ ergebnisAb ⟨2015, 1, 1⟩ 51 50 = some .angenommen := by
   decide +kernel
 
 /-! ## Beispiele und Sätze -/
@@ -209,11 +257,12 @@ theorem volksbegehren_grenze : volksbegehrenVorliegt 17000 = true ∧ volksbegeh
 /-- Grenze der Antrags-Schwelle: 50.000 reichen, 49.999 nicht. -/
 theorem antrag_grenze : antragAufAbstimmungGenug 50000 = true ∧ antragAufAbstimmungGenug 49999 = false := by decide
 
-/-- § 52 Abs 1: Gleichstand (50 zu 50) nimmt das Gesetz nicht an. -/
-theorem gleichstand_nein : unbedingteMehrheit 50 50 = false ∧ unbedingteMehrheit 51 50 = true := by decide
+/-- § 52 Abs 1: Gleichstand (50 zu 50) ist weder Annahme noch Ablehnung, die Kundmachung offen. -/
+theorem gleichstand_offen :
+    ergebnis 50 50 = .weder ∧ kundzumachen 50 50 = .offen ∧ kundzumachen 51 50 = .ja ∧ kundzumachen 50 51 = .nein := by decide
 
-/-- § 20: Ein Beginn am Samstag 22. Mai 2027 ist mit der Kundmachung am 4. Jänner 2027 zulässig (Ende am 29. Mai 2027, vier Monate nach dem
-    1. Februar 2027 ist der 1. Juni 2027). Am Samstag 29. Mai 2027 endet die Frist am 5. Juni, zu spät. -/
+/-- § 20 bei Kundmachung am 4. Jänner 2027: Beginn am Samstag 24. April `ja`, am 1. Mai `offen` (die beiden Lesarten gehen auseinander),
+    am 29. Mai `nein` (Ende 5. Juni). -/
 theorem eintragung_ende_grenze :
     eintragungsbeginnZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 24⟩ = .ja ∧ eintragungsbeginnZulaessig ⟨2027, 1, 4⟩ ⟨2027, 5, 1⟩ = .offen ∧
       eintragungsbeginnZulaessig ⟨2027, 1, 4⟩ ⟨2027, 5, 29⟩ = .nein := by
@@ -232,10 +281,11 @@ theorem abstimmungstag_frist_grenze :
 /-- § 63 Abs 2: an einem Wahltag ist die Abstimmung ausgeschlossen. -/
 theorem wahltag_ausgeschlossen : abstimmungstagStmk ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .ja = .nein := by decide +kernel
 
-/-- § 40 Abs 1: Antrag am 21. Tag nach dem Ereignis ist noch rechtzeitig, am 22. Tag nicht mehr (mit und ohne Verschiebung gleich, da kein
-    freier Tag betroffen ist: Montag 1. Februar 2027 ist 21 Tage nach dem Montag 11. Jänner 2027). -/
+/-- § 40: Antrag am 21. Tag nach dem Ereignis ist noch rechtzeitig, am 22. Tag nicht mehr (Montag 1. Februar 2027 ist 21 Tage nach dem
+    Montag 11. Jänner 2027); vor dem Ereignis `nein`. -/
 theorem antrag_drei_wochen :
-    antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 1⟩ = .ja ∧ antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 2⟩ = .nein := by
+    antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 1⟩ = .ja ∧ antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 2⟩ = .nein ∧
+      antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2026, 1, 1⟩ = .nein := by
   decide +kernel
 
 /-- § 70 Abs 1: eindeutig beantwortete Zettel sind gültig, der Zettel mit beiden Kreuzen nicht. -/
@@ -249,6 +299,13 @@ theorem verlangen_grenze :
 /-- § 18 Abs 1 (28 Tage): Eingang am 4. Jänner 2027, Entscheidung am 1. Februar ja, am 2. Februar nein. -/
 theorem entscheidung_grenze :
     entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein := by
+  decide +kernel
+
+/-- § 190: Zum Gesetzesbeschluss vom 25. März 2027 ist der 42. Tag Christi Himmelfahrt (6. Mai), das Verlangen am 7. Mai noch rechtzeitig,
+    am 10. Mai nicht; vor dem Beschluss `nein`. -/
+theorem verlangen_feiertag :
+    verlangenRechtzeitig ⟨2027, 3, 25⟩ ⟨2027, 5, 7⟩ = .ja ∧ verlangenRechtzeitig ⟨2027, 3, 25⟩ ⟨2027, 5, 10⟩ = .nein ∧
+    verlangenRechtzeitig ⟨2027, 3, 25⟩ ⟨2027, 3, 24⟩ = .nein := by
   decide +kernel
 
 /-- § 59 Abs 1: 50 Gemeinden reichen, 49 nicht (Fassung ab 1. Jänner 2015). -/

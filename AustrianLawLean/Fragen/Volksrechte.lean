@@ -2,13 +2,12 @@ import AustrianLawLean.BgldVolksabstG.Abstimmung
 import AustrianLawLean.StmkVolksrechteG.Volksrechte
 
 /-!
-# Fragen: Volksbegehren, Volksabstimmung und Volksbefragung in den Ländern Burgenland und Steiermark
+# Fragen: Volksbegehren und Volksabstimmung in den Ländern Burgenland und Steiermark
 
 Beispielfragen an die Module `BgldVolksabstG.Abstimmung` und `StmkVolksrechteG.Volksrechte`. Die Antworten gelten im
 Modell (siehe Dateikopf der Module, Stand der Fassungen am 29. Dezember 2026). Keine Rechtsauskunft. Siehe README.
 
-Der Gesetzesbeschluss des Landtags wird in allen drei Ländern erst nach der Abstimmung kundgemacht, wenn die Abstimmung ihn bestätigt.
-Die Fragen unten unterscheiden die Länder, weil die Schwellen und Fristen verschieden sind. Vorarlberg ist noch nicht formalisiert.
+Die Fragen unten unterscheiden die Länder, weil die Schwellen und Fristen verschieden sind.
 -/
 
 namespace AustrianLawLean.Fragen.Volksrechte
@@ -24,15 +23,15 @@ theorem frage_bgld_antrag : antragStattzugeben 12000 .ja = .ja ∧ antragStattzu
 
 open AustrianLawLean.BgldVolksabstG in
 /-- **Frage:** Im Burgenland stimmen von 10 Stimmberechtigten 3 mit „ja“ und 2 mit „nein“. Wird das Gesetz kundgemacht?
-    **Antwort:** Offen. Nach § 1 Abs 1 genügt die Mehrheit der abgegebenen Stimmen, nach § 22 die Mehrheit der Stimmberechtigten. Das Gesetz sagt
-    nicht, welche gilt, und das Modell gibt deshalb keine Antwort. -/
+    **Antwort:** Offen. Die Mehrheit der abgegebenen Stimmen (§ 1 Abs 1, Art 33 Abs 1 L-VG) ist nötig und hier erreicht; § 22 ordnet die
+    Kundmachung aber erst bei der Mehrheit der Stimmberechtigten an. -/
 theorem frage_bgld_mehrheit : kundmachungWortlaut 10 3 2 = .offen := by decide
 
 open AustrianLawLean.BgldVolksabstG in
 /-- **Frage:** Ist im Burgenland eine Anfechtung der Feststellung des Ergebnisses zulässig, wenn 199 Stimmberechtigte sie unterstützen und
     sie rechtzeitig eingebracht wird?
     **Antwort:** Nein, nach § 21 müssen mindestens 200 Stimmberechtigte die Anfechtung unterstützen. -/
-theorem frage_bgld_anfechtung : anfechtungZulaessig 199 .ja = .nein := by decide
+theorem frage_bgld_anfechtung : anfechtungFristUndUnterstuetzung 199 .ja = .nein := by decide
 
 /-! ## Steiermark: Volksbegehren und Volksabstimmung -/
 
@@ -51,8 +50,10 @@ theorem frage_stmk_abstimmungstag :
     abstimmungstagStmk ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .nein = .ja := by decide +kernel
 
 open AustrianLawLean.StmkVolksrechteG in
-/-- **Frage:** Ist in der Steiermark ein Gesetz angenommen, wenn bei der Volksabstimmung 50 gültige „ja“ und 50 gültige „nein“ abgegeben werden?
-    **Antwort:** Nein. Nach § 52 Abs 1 entscheidet die unbedingte Mehrheit der gültigen Stimmen, bei Gleichstand gibt es keine Mehrheit (Lesart). -/
-theorem frage_stmk_gleichstand : unbedingteMehrheit 50 50 = false := by decide
+/-- **Frage:** Wird in der Steiermark ein Gesetzesbeschluss kundgemacht, wenn bei der Volksabstimmung 50 gültige „ja“ und 50 gültige „nein“
+    abgegeben werden?
+    **Antwort:** Offen. Eine unbedingte Mehrheit (§ 52 Abs 1) gibt es nicht, angenommen ist er also nicht. Art 72 Abs 7 L-VG verlangt die
+    Kundmachung aller nicht abgelehnten Beschlüsse, sagt aber nicht, ob ein Beschluss bei Gleichstand abgelehnt ist. -/
+theorem frage_stmk_gleichstand : ergebnis 50 50 = .weder ∧ kundzumachen 50 50 = .offen := by decide
 
 end AustrianLawLean.Fragen.Volksrechte
