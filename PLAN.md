@@ -328,6 +328,12 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
 ### Querschnitt (laufend)
 
+- **TODO, zurückgestellt: Begriffs-Index (Haralds Idee, 28. 12. 2026):** Eine Seite „Begriffe von A bis Z“ unter „Alltag“ für seltene,
+  sprechende Fachwörter, die über mehrere kleine Gesetze verstreut sind (Beispiel: Dampfkessel), je Wort mit Links zu den Gesetzen.
+  Kandidaten automatisch finden: Wörter, die insgesamt selten sind, aber in etwa zwei bis sechs Gesetzen vorkommen. Danach von Hand
+  auswählen; nicht zu viele Wörter, nicht zu viele Gesetze je Wort, nichts, was schon eine eigene Übersichtsseite hat. Vorher klären, ob
+  der Index neben der Suche und den Übersichtsseiten überhaupt etwas bringt: zuerst nur die Kandidatenliste erzeugen und ansehen, erst
+  dann über die Seite entscheiden. Kein Termin.
 - **Vergleich mit ähnlichen Projekten (Haralds Idee, 9. 12. 2026):** Drei Projekte:
   [lean-us-law](https://github.com/lexifina/lean-us-law) (USA), [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law)
   (Kanada) und [dvns-law](https://github.com/dg996/dvns-law) (Italien, von Harald am 9. 12. 2026 nachgetragen).

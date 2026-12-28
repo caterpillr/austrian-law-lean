@@ -1,6 +1,6 @@
 # Darf ich diese Schusswaffe haben und mitnehmen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Diagramme](diagramme.md) · [Übersicht Waffen](waffen.html)
 
 In Österreich hängt die Antwort davon ab, welche Waffe es ist und welches Papier Sie haben. Der Baum folgt dem Waffengesetz in der Fassung seit 28. April 2026. „Mitnehmen“ heißt im Gesetz „führen“: Sie haben die Waffe außerhalb Ihrer Wohnung oder Ihres Betriebs griffbereit bei sich.
 
