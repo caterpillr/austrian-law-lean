@@ -42,9 +42,10 @@ für die Errichtung, Erhaltung und den Betrieb der Bestattungsanlage aufgewendet
 
 Die modellierten Stichtage je Paragraph: § 17, § 19 und § 27 ab 1. April 2012, § 20 (Umbettung nach Abs 7), § 21 und
 § 22 ab 1. Jänner 2014, § 18 seit 1. Jänner 1972 (im RIS eine Fassung; frühere Änderungen des Wortlauts bildet das
-Dokument nicht ab), § 23 ab 1. September 1999 (das RIS führt `LKT12000296` ab 1972, das Übergangsrecht zu LGBl. Nr. 50/1998,
+Dokument nicht ab), § 23 ab 2. September 1999 (das RIS führt `LKT12000296` ab 1972, das Übergangsrecht zu LGBl. Nr. 50/1998,
 Art III Abs 2, ließ aber mit Metall ausgelegte Holzsärge in ausgemauerten Grabstellen noch ein Jahr ab 1. September 1998
-zu; für die Zeit davor und das Übergangsjahr sagt das Modell nichts), § 23a ab 1. August 2019 (frühere Fassungen nicht gelesen), § 20
+zu; nach der Zählung des § 902 Abs 2 ABGB kann dieses Jahr den 1. September 1999 noch einschließen, als Lesart. Für die
+Zeit bis dahin sagt das Modell nichts), § 23a ab 1. August 2019 (frühere Fassungen nicht gelesen), § 20
 Abs 2 bis 4 ab 1. Jänner 2014. Für Tage davor sagt das Modell nichts (`none`). § 27 galt von 1. Jänner 1972 bis 31. März
 2012 in der Fassung `LKT12000300` (‚Grabstätten oder Urnennischen‘); das Modell rechnet sie nicht.
 
@@ -81,11 +82,19 @@ nach dem Recht des Stichtags, nicht den Bestand einer alten Bewilligung. LGBl. N
 * **Ein Metallsarg ist in Kärnten für das Erdgrab genannt, in der Steiermark nicht (`KtnBStG.Anlagen.sarg_erdgrab`,
   `StmkLBG.Ueberfuehrung.metallsarg_erde_gruft`).**
 
+## Rechtsprechung
+
+Wortsuche am 28. Dezember 2026 bei VwGH und LVwG nach ‚Kärntner Bestattungsgesetz‘: Keine Entscheidung legt eine Regel dieses
+Moduls aus. VwGH 24. 9. 2003, 2003/11/0079 (ECLI:AT:VWGH:2003:2003110079.X00) und 15. 7. 2003, 2003/05/0070 betreffen die
+Wiederaufnahme von Verfahren zu einem Bestattungsraum.
+
 ## Nicht modelliert
 
 * § 17 Abs 7 (Einäscherungsanlagen als Bestandteile) und Abs 8 (allgemeine Sorgepflichten des Rechtsträgers); § 19 Abs 4
   (Platz für Leichenteile und Gebeine), Abs 6 (Naturbestattungsflächen) und Abs 9 (Verordnung).
-* § 20 Abs 5 (Personenkreis im Bescheid) und Abs 7 im Übrigen (Auflagen, Nachnutzung der Grundfläche).
+* § 20 Abs 1 (Bewilligungspflicht), Abs 5 (Personenkreis im Bescheid), Abs 7 im Übrigen (Auflagen, Nachnutzung der
+  Grundfläche) und Abs 9 (später freigelegte Reste sind auf Kosten des Rechtsträgers zu bestatten); § 21 Abs 1 (Anzeige
+  der Fertigstellung); § 22 Abs 1 (jede Beisetzung in einer Sonderanlage braucht eine Bewilligung).
 * § 23 Abs 3 (Desinfektionsmittel nach dem ‚Stand der Wissenschaften‘), § 26 (Ordnung; Mindestdauer und Mitteilung
   stehen in `KtnBStG.Grab`), § 27 Abs 2 (Gebühren nach Bundesrecht), § 27a (Enteignung, `KtnBStG.Grab`).
 -/
@@ -110,7 +119,7 @@ def inKraft2019 : Datum := ⟨2019, 8, 1⟩
 def inKraft1972 : Datum := ⟨1972, 1, 1⟩
 
 /-- Ab diesem Tag rechnet das Modell § 23 (Ende des Übergangsjahres nach LGBl. Nr. 50/1998). -/
-def inKraft1999 : Datum := ⟨1999, 9, 1⟩
+def inKraft1999 : Datum := ⟨1999, 9, 2⟩
 
 /-- Ergebnis nur für Tage ab `beginn`. -/
 def ab {α : Type} (beginn stichtag : Datum) (f : α) : Option α :=
@@ -163,16 +172,19 @@ theorem familie_seitenlinie_grenze :
     familie ⟨2026, 3, 1⟩ (.verschwaegertSeitenlinie 3) = some .offen := by decide
 
 /-- § 17 Abs 1, 3 bis 5: Darf in dieser Anlage bestattet oder beigesetzt werden? `ort`: `none` heißt außerhalb einer
-Bestattungsanlage; `leiche`: eine Leiche (sonst Leichenasche); `zumKreis`: der Verstorbene gehört zum begrenzten
+Bestattungsanlage; `leiche`: eine Leiche (sonst Leichenasche); `naturbestattungsanlage`: der Friedhof dient ausschließlich
+Naturbestattungen (Abs 3 Satz 2); `zumKreis`: der Verstorbene gehört zum begrenzten
 Personenkreis. Ja heißt nur: § 17 steht nicht entgegen.
 @key 10000046/p17/abs1
+@key 10000046/p17/abs3
 @key 10000046/p17/abs4 -/
-def bestattungsortZulaessig (stichtag : Datum) (ort : Option Anlage) (leiche : Bool) (zumKreis : Wertung) :
+def bestattungsortZulaessig (stichtag : Datum) (ort : Option Anlage) (leiche naturbestattungsanlage : Bool)
+    (zumKreis : Wertung) :
     Option Wertung :=
   ab inKraft2012 stichtag <|
     match ort with
     | none => .nein
-    | some .friedhof => .ja
+    | some .friedhof => Wertung.ofBool (!(naturbestattungsanlage && leiche))
     | some .urnenstaette => Wertung.ofBool (!leiche)
     | some .sonderbestattungErdbestattung => zumKreis
     | some .sonderbestattungAsche => Wertung.und (Wertung.ofBool (!leiche)) zumKreis
@@ -333,7 +345,7 @@ theorem umbettungspflicht_entfallen :
     umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨1999, 8, 1⟩ = some true ∧
     umbettungNachAuflassung ⟨2013, 12, 31⟩ ⟨2010, 5, 5⟩ = none := by decide +kernel
 
-/-! ## § 20 Abs 8 und 9: Leichen- und Aschenreste -/
+/-! ## § 20 Abs 8: Leichen- und Aschenreste -/
 
 /-- Wer für die Reste zu sorgen hat. -/
 inductive Sorge where
@@ -394,7 +406,7 @@ def antragVollstaendig (stichtag : Datum) (angaben : List Beisetzungsangabe) : O
     [Beisetzungsangabe.letzteBeisetzung, .enterdigungenUndZusammenlegungen, .freieStellen, .tagDerBeisetzung,
       .versargungOderUrne].all (angaben.contains ·)
 
-/-- § 22 Abs 1 und 3: Ergebnis des Antrags auf Beisetzung in einer Sonderbestattungsanlage. `ohneDeckung`: die Beisetzung
+/-- § 22 Abs 3: Ergebnis des Antrags auf Beisetzung in einer Sonderbestattungsanlage. `ohneDeckung`: die Beisetzung
 hat in der Bewilligung nach der Art der Anlage keine Deckung; `sanitaetVerletzt`. Ja heißt: die Bewilligung darf nicht
 versagt werden.
 @key 10000046/p22/abs3 -/
@@ -475,7 +487,7 @@ def urneAusfolgen (stichtag : Datum) (e : UrnenEmpfaenger) : Option Bool :=
 
 /-! ## § 27: Entgelt -/
 
-/-- § 27 Abs 1: Überschreitet das Entgelt der Gemeinde die Grenze? `aufwandCent`: der zur Verzinsung und Tilgung
+/-- § 27 Abs 1: Hält das Entgelt der Gemeinde die Grenze ein? `aufwandCent`: der zur Verzinsung und Tilgung
 erforderliche Betrag, anteilig für diese Benützung (die Aufteilung regelt das Gesetz nicht).
 @key 10000046/p27/abs1 -/
 def entgeltZulaessig (stichtag : Datum) (entgeltCent aufwandCent : Nat) : Option Bool :=
@@ -504,13 +516,13 @@ example : absehen ⟨2026, 3, 1⟩ .friedhof .ja .nein = some .mussAbsehen ∧
     absehen ⟨2026, 3, 1⟩ .urnenstaette .nein .nein = some .erforderlich ∧
     absehen ⟨2026, 3, 1⟩ .urnenstaette .offen .ja = some .offen ∧
     absehen ⟨2026, 3, 1⟩ .sonderbestattungAsche .nein .nein = some .keinErfordernis := by decide
-example : bestattungsortZulaessig ⟨2026, 3, 1⟩ none true .ja = some .nein ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .friedhof) true .nein = some .ja ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .urnenstaette) true .ja = some .nein ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .urnenstaette) false .nein = some .ja ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungErdbestattung) true .offen = some .offen ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungAsche) true .ja = some .nein ∧
-    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungAsche) false .ja = some .ja := by decide
+example : bestattungsortZulaessig ⟨2026, 3, 1⟩ none true false .ja = some .nein ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .friedhof) true false .nein = some .ja ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .urnenstaette) true false .ja = some .nein ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .urnenstaette) false false .nein = some .ja ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungErdbestattung) true false .offen = some .offen ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungAsche) true false .ja = some .nein ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .sonderbestattungAsche) false false .ja = some .ja := by decide
 example : sorgeFuerReste ⟨2026, 3, 1⟩ true false = some .rechtstraeger ∧
     sorgeFuerReste ⟨2026, 3, 1⟩ false true = some .bescheidAnRechtstraeger ∧
     sorgeFuerReste ⟨2026, 3, 1⟩ false false = some .buergermeister ∧
@@ -565,7 +577,8 @@ example : sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .holz false true .ja .ja = som
     sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .anderesMaterial true true .ja .ja = some .ja ∧
     sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .holz true true .ja .nein = some .nein ∧
     sargZulaessig ⟨2026, 3, 1⟩ .ausgemauert .metallMitVerloetetenEinsaetzen true true .ja .offen = some .offen ∧
-    sargZulaessig ⟨1999, 8, 31⟩ .ausgemauert .holz true true .ja .ja = none ∧
+    sargZulaessig ⟨1999, 9, 1⟩ .ausgemauert .holz true true .ja .ja = none ∧
+    sargZulaessig ⟨1999, 9, 2⟩ .ausgemauert .holz true true .ja .ja = some .nein ∧
     sargZulaessig ⟨2026, 3, 1⟩ .sonstige .holz false false .ja .ja = some .offen ∧
     sargZulaessig ⟨2026, 3, 1⟩ .sonstige .metall true true .ja .nein = some .nein := by decide
 example : urneGenuegt ⟨2026, 3, 1⟩ true true false false .ja = some .ja ∧ urneGenuegt ⟨2026, 3, 1⟩ false true false false .ja = some .nein ∧
@@ -577,5 +590,8 @@ example : urneAusfolgen ⟨2026, 3, 1⟩ .rechtstraegerAnlage = some true ∧ ur
     urneAusfolgen ⟨2026, 3, 1⟩ .bewilligteAusserhalbKaerntens = some true ∧ urneAusfolgen ⟨2026, 3, 1⟩ .sonst = some false := by decide
 example : entgeltZulaessig ⟨2026, 3, 1⟩ 10000 10000 = some true ∧ entgeltZulaessig ⟨2026, 3, 1⟩ 10001 10000 = some false ∧
     entgeltZulaessig ⟨2012, 3, 31⟩ 1 10000 = none := by decide
+
+example : bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .friedhof) true true .ja = some .nein ∧
+    bestattungsortZulaessig ⟨2026, 3, 1⟩ (some .friedhof) false true .ja = some .ja := by decide
 
 end AustrianLawLean.KtnBStG.Anlagen

@@ -48,7 +48,8 @@ nur einzelne Körperhöhlen eröffnet oder operative Eingriffe an der Leiche dur
 Das Gesetz gilt seit 17. September 2010 (§ 46). Jede Funktion sagt für Tage davor nichts (`none`). § 10 Abs 1 gilt in
 der heutigen Fassung seit 10. Juli 2018 (die frühere Fassung `LST40000211` hat in Abs 2 dieselbe Frist), § 14 in der
 heutigen Fassung seit 1. Jänner 2014 (davor `LST40000215`: ‚gerichtliche oder sanitätspolizeiliche‘ Obduktion statt
-‚sanitätsbehördlich‘ oder gerichtlich angeordnet; `unterbrechen` rechnet in beiden Fassungen gleich).
+‚sanitätsbehördlich‘ oder gerichtlich angeordnet; `unterbrechen` rechnet in beiden Fassungen gleich). § 12 Abs 3 war nicht
+Gegenstand der Novelle LGBl. Nr. 87/2013 (§ 46a Abs 1 nennt nur § 12 Abs 1) und wird seit dem 17. September 2010 gerechnet.
 
 ## Lesarten
 
@@ -68,12 +69,20 @@ heutigen Fassung seit 1. Jänner 2014 (davor `LST40000215`: ‚gerichtliche oder
   (`totgeburt_aerztin_immer`, ausgewiesen).**
 * **Bei einer Haushaltsperson tritt die Anzeigepflicht der Wohnungsinhaberin zurück (`rang_nach_frueherem`).**
 
+## Rechtsprechung
+
+Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 28. Dezember 2026 bei VwGH und LVwG nach
+‚Leichenbestattungsgesetz‘ (ab 2014 zwei Treffer, beide LVwG Tirol; zur Norm Stmk keine).
+
 ## Nicht modelliert
 
 * § 5 Abs 1 Satz 1 im Übrigen (Unentgeltlichkeit), § 5 Abs 2 (Auskünfte; keine Zahl oder Frist), § 7 Abs 1
   (‚ehestmöglich‘, ohne Zahl) und Abs 3 (medizinische Feststellungen).
-* § 10 Abs 1 Satz 1 und Abs 2 Satz 1 (Eintragung, amtliches Formblatt), § 11 Abs 1 (Verordnung über die Formblätter).
-* § 12 Abs 1 (wer anordnet) und § 13 Abs 1, Abs 4 (Raum, Vernähen, Reinigen).
+* § 4 Abs 1: ‚unverzüglich‘, die Zuständigkeit der Gemeinde und die Pflicht von Gemeinde und Polizei, die
+  Totenbeschau sofort zu verständigen.
+* § 10 Abs 2 Satz 1 (amtliches Formblatt) und die monatliche Übergabe der Protokolle an die Gemeinde (Abs 2 Satz 2; die
+  zehnjährige Aufbewahrung ist modelliert), § 11 Abs 1 (Verordnung über die Formblätter).
+* § 12 Abs 1 (wer anordnet und wer die Kosten trägt) und § 13 Abs 1, Abs 4 (Raum, Vernähen, Reinigen).
 -/
 
 -- Modultabelle: §§ 4, 5, 7, 10, 11, 12, 13, 14, 15 StLBG (Steiermark) | `rang_nach_frueherem`, `protokoll_zehn_jahre`, `totgeburt_aerztin_immer` (ausgewiesen)
@@ -82,7 +91,7 @@ namespace AustrianLawLean.StmkLBG.Anzeige
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.StmkLBG.Grab (ab inKraft inKraft2014)
+open AustrianLawLean.StmkLBG.Grab (ab inKraft)
 
 /-! ## § 4: Todesfallsanzeige -/
 
@@ -126,15 +135,19 @@ inductive Anzeiger where
   | erstfinder
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3: Muss `a` anzeigen? `faehig` wie bei `pflichtigAmWohnsitz`.
+/-- § 4 Abs 3: Muss `a` anzeigen? `faehig` wie bei `pflichtigAmWohnsitz`. Ist am Wohnsitz niemand aus lit a vorhanden oder
+fähig, sagt der Text nicht, ob lit c (‚in allen übrigen Fällen‘) eingreift: Für den Erstfinder ist das `offen`.
 @key 20000024/p4/abs3 -/
-def anzeigepflichtig (stichtag : Datum) (ort : Sterbeort) (faehig : Stufe → Bool) (a : Anzeiger) : Option Bool :=
+def anzeigepflichtig (stichtag : Datum) (ort : Sterbeort) (faehig : Stufe → Bool) (a : Anzeiger) : Option Wertung :=
   ab inKraft stichtag <|
     match ort, a with
-    | .wohnsitz, .stufe s => (pflichtigAmWohnsitz stichtag faehig s).getD false
-    | .anstalt, .anstaltsleitung => true
-    | .sonst, .erstfinder => true
-    | _, _ => false
+    | .wohnsitz, .stufe s => Wertung.ofBool ((pflichtigAmWohnsitz stichtag faehig s).getD false)
+    | .wohnsitz, .erstfinder =>
+        if faehig .angehoerigeImHaushalt || faehig .wohnungsgenossenOderPflege || faehig .wohnungsinhaber ||
+          faehig .hausbesitzerOderVerwalter then .nein else .offen
+    | .anstalt, .anstaltsleitung => .ja
+    | .sonst, .erstfinder => .ja
+    | _, _ => .nein
 
 /-- § 4 Abs 4: Muss die beigezogene Ärztin, der Arzt oder die Hebamme anzeigen?
 @key 20000024/p4/abs4 -/
@@ -161,9 +174,9 @@ inductive Zugang where
   | nichtGenannt
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 und 2: Ist die Stelle vom Gesetz genannt? `aufgefunden`: Es geht um das Auffinden einer Leiche oder von
-Leichenteilen.
-@key 20000024/p4/abs1
+/-- § 4 Abs 1 Satz 1 und 3 und Abs 2: Ist die Stelle vom Gesetz genannt? `aufgefunden`: Es geht um das Auffinden einer Leiche
+oder von Leichenteilen. Die Frist (‚unverzüglich‘) und welche Gemeinde zuständig ist, rechnet das nicht.
+@key 20000024/p4/abs1/satz3
 @key 20000024/p4/abs2 -/
 def zugang (stichtag : Datum) (aufgefunden : Bool) (stelle : Stelle) : Option Zugang :=
   ab inKraft stichtag <|
@@ -238,22 +251,25 @@ def papierFormgerecht (stichtag : Datum) (vonBestatterAusgefuellt nachAngaben ei
 /-- § 12 Abs 3: Muss die Bezirksverwaltungsbehörde die Obduktion anordnen?
 @key 20000024/p12/abs3 -/
 def anordnungPflicht (stichtag : Datum) (notwendigFuerGesundheitsvorsorge andersNichtErreichbar : Wertung) : Option Wertung :=
-  ab inKraft2014 stichtag (Wertung.und notwendigFuerGesundheitsvorsorge andersNichtErreichbar)
+  ab inKraft stichtag (Wertung.und notwendigFuerGesundheitsvorsorge andersNichtErreichbar)
 
 /-- Wer für die Obduktion aufkommt. -/
 structure Obduktionslast where
-  /-- Raum und Hilfskraft unentgeltlich beizustellen. -/
-  raumUndHilfskraft : Bool
+  /-- Einen geeigneten Raum im Gemeindegebiet unentgeltlich beizustellen. -/
+  raum : Bool
+  /-- Eine geeignete Hilfskraft unentgeltlich beizustellen. -/
+  hilfskraft : Bool
   /-- Kosten der Überführung in den bereitgestellten Obduktionsraum zu tragen. -/
   ueberfuehrungskosten : Bool
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 2: die Last der Gemeinde, in der sich der Todesfall ereignet hat, bei behördlich angeordneter Obduktion.
-`raumVorhanden`: ein geeigneter Obduktionsraum im Gemeindegebiet. Ohne Anordnung trifft § 13 Abs 2 keine Last (`none`).
+`raumVorhanden`: ein geeigneter Obduktionsraum im Gemeindegebiet. Fehlt er, treten an die Stelle des Raums die Kosten der
+Überführung; die Hilfskraft bleibt. Ohne Anordnung trifft § 13 Abs 2 keine Last (`none`).
 @key 20000024/p13/abs2 -/
 def gemeindeLast (stichtag : Datum) (behoerdlichAngeordnet raumVorhanden : Bool) : Option Obduktionslast :=
   if behoerdlichAngeordnet then
-    ab inKraft stichtag ⟨raumVorhanden, !raumVorhanden⟩
+    ab inKraft stichtag ⟨raumVorhanden, true, !raumVorhanden⟩
   else none
 
 /-- § 14: Ist die Obduktion zu unterbrechen und die Behörde unverzüglich zu verständigen? Nur während der Obduktion;
@@ -303,11 +319,12 @@ example : pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .wohnungsinhaber = s
     pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .hausbesitzerOderVerwalter = some false ∧
     pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .angehoerigeImHaushalt = some false := by decide
 example : pflichtigAmWohnsitz ⟨2010, 9, 16⟩ ohneHaushalt .wohnungsinhaber = none := by decide
-example : anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt .anstaltsleitung = some true ∧
-    anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt (.stufe .wohnungsinhaber) = some false ∧
-    anzeigepflichtig ⟨2026, 3, 1⟩ .sonst ohneHaushalt .erstfinder = some true ∧
-    anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz ohneHaushalt .erstfinder = some false ∧
-    anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz ohneHaushalt (.stufe .wohnungsinhaber) = some true := by decide
+example : anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt .anstaltsleitung = some .ja ∧
+    anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt (.stufe .wohnungsinhaber) = some .nein ∧
+    anzeigepflichtig ⟨2026, 3, 1⟩ .sonst ohneHaushalt .erstfinder = some .ja ∧
+    anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz ohneHaushalt .erstfinder = some .nein ∧
+    anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => false) .erstfinder = some .offen ∧
+    anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz ohneHaushalt (.stufe .wohnungsinhaber) = some .ja := by decide
 example : beigezogenePflichtig ⟨2026, 3, 1⟩ false true false = some false ∧
     beigezogenePflichtig ⟨2026, 3, 1⟩ true false false = some false := by decide
 example : zugang ⟨2026, 3, 1⟩ false .gemeinde = some .angezeigt ∧ zugang ⟨2026, 3, 1⟩ false .totenbeschau = some .angezeigt ∧
@@ -330,8 +347,10 @@ example : papierFormgerecht ⟨2026, 3, 1⟩ true true true = some .ja ∧ papie
     papierFormgerecht ⟨2026, 3, 1⟩ true false true = some .offen ∧ papierFormgerecht ⟨2026, 3, 1⟩ true true false = some .nein := by
   decide
 example : anordnungPflicht ⟨2026, 3, 1⟩ .ja .ja = some .ja ∧ anordnungPflicht ⟨2026, 3, 1⟩ .ja .nein = some .nein ∧
-    anordnungPflicht ⟨2013, 12, 31⟩ .ja .ja = none := by decide
-example : gemeindeLast ⟨2026, 3, 1⟩ true true = some ⟨true, false⟩ ∧ gemeindeLast ⟨2026, 3, 1⟩ true false = some ⟨false, true⟩ ∧
+    anordnungPflicht ⟨2013, 12, 31⟩ .ja .ja = some .ja ∧
+    anordnungPflicht ⟨2010, 9, 16⟩ .ja .ja = none := by decide
+example : gemeindeLast ⟨2026, 3, 1⟩ true true = some ⟨true, true, false⟩ ∧
+    gemeindeLast ⟨2026, 3, 1⟩ true false = some ⟨false, true, true⟩ ∧
     gemeindeLast ⟨2026, 3, 1⟩ false true = none := by decide
 example : unterbrechen ⟨2026, 3, 1⟩ true .ja = some .ja ∧ unterbrechen ⟨2026, 3, 1⟩ true .nein = some .nein ∧
     unterbrechen ⟨2026, 3, 1⟩ false .ja = some .nein ∧ unterbrechen ⟨2009, 1, 1⟩ true .ja = none := by decide
