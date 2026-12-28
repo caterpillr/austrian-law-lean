@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Bäckereiarbeiter/innengesetz 1996 (Gesetzesnummer `10009018`), Stand 29. Dezember 2026, abgerufen am
+Fassung: RIS, Bäckereiarbeiter/innengesetz 1996 (Gesetzesnummer `10009018`), Stand 28. Dezember 2026, abgerufen am
 28. Dezember 2026. Dokumentnummern: § 2 `NOR12112070`, § 3 `NOR12112071`, § 5 `NOR12112073` (seit 1. 7. 1996),
 § 7 `NOR40044455` (seit 1. 7. 2003), § 8a `NOR40034244` (seit 1. 8. 2002), § 8b `NOR40034245` (seit 1. 8. 2002), § 9 `NOR12112077` (seit 1. 7. 1996).
 

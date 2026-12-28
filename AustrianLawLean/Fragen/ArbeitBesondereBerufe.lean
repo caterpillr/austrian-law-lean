@@ -7,7 +7,7 @@ import AustrianLawLean.BZG.Betriebszeiten
 
 Keine Rechtsauskunft. Siehe README.
 
-Die Fassungen sind die vom 29. Dezember 2026. Wo ein Gesetz schweigt, steht „Offen“, nie „Nein“. Die Lesarten
+Die Fassungen sind die vom 28. Dezember 2026. Wo ein Gesetz schweigt, steht „Offen“, nie „Nein“. Die Lesarten
 stehen im Kopf der jeweiligen Module.
 -/
 

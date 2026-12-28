@@ -31,8 +31,10 @@ Zitate (wörtlich, RIS):
 * **§ 9 Abs 3 AIDSG:** „[…] mit Geldstrafe bis zu 2 180 Euro zu bestrafen, wer die im § 2 Abs. 1 vorgesehene Meldung nicht oder
   nicht rechtzeitig (§ 3 Abs. 1) erstattet.“
 
-Rechtsprechung (Quelle, kein Rechtssatz): Das Landesgericht Feldkirch (2 R 382/01v) sagt, nach § 2 AIDSG sei nur die manifeste
-Erkrankung an AIDS meldepflichtig, nicht die HIV-Infektion; das ist der Wortlaut des § 2 Abs 1 Z 1. Der OGH (14 Os 106/23d) verwirft eine Rechtsrüge, die für § 178 StGB eine meldepflichtige AIDS-Erkrankung verlangte.
+Rechtsprechung (Quelle, kein Rechtssatz): Das Landesgericht Feldkirch (8. 1. 2002, 2 R 382/01v,
+ECLI:AT:LG00929:2002:00200R00382.01V.0108.000) sagt, nach § 2 AIDSG sei nur die manifeste
+Erkrankung an AIDS meldepflichtig, nicht die HIV-Infektion; das ist der Wortlaut des § 2 Abs 1 Z 1. Der OGH (28. 11. 2023, 14 Os 106/23d,
+ECLI:AT:OGH0002:2023:0140OS00106.23D.1128.000) verwirft eine Rechtsrüge, die für § 178 StGB eine meldepflichtige AIDS-Erkrankung verlangte.
 Die Verordnungen nach § 1 Abs 2 und § 3 Abs 3
 (Infektionsnachweis, Indikatorerkrankungen, Meldeformular) sind nicht gelesen.
 
@@ -42,7 +44,8 @@ Lesarten des Modells:
   auf den nächsten Werktag (Art 5 EuFrÜb, VwGH 95/18/0786 für materiellrechtliche Fristen des Verwaltungsrechts; die Anwendung
   auf § 3 ist eine Lesart).
 * **Untersuchungsabstand** (§ 4 Abs 2, „in Abständen von drei Monaten“): als Höchstabstand gelesen, die nächste Untersuchung ist
-  spätestens drei Kalendermonate nach der letzten fällig. Ein freies Fristende rückt wie bei § 3 nach Art 5 EuFrÜb (Lesart).
+  spätestens drei Kalendermonate nach der letzten fällig. Fällt dieser Tag auf einen freien Tag, sagt der Text nicht, ob der Höchstabstand
+  bis zum nächsten Werktag (Art 5 EuFrÜb) reicht: Zwischen dem rechnerischen Tag und diesem Werktag ist das Ergebnis `offen`.
 * **Vorstrafen** (§ 9 Abs 2): „zweimal … innerhalb der letzten drei Jahre“ wird als Zahl früherer rechtskräftiger Bestrafungen
   nach Abs 1 gezählt; die Eingabe ist diese Zahl, das Modell prüft die Rechtskraft nicht.
 * **Gerichtszuständigkeit**: § 9 Abs 1 gilt „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
@@ -64,7 +67,7 @@ Abs 2 und 2a am 7. Dezember 2003) ist gelesen; § 6 selbst ist nicht modelliert.
   Prosektor bleiben nach Z 3 verpflichtet (Rolle `totenbeschauer`, `prosektor`).
 * **Ohne Verbotsgrund kein Verbot.** Ein HIV-Nachweis oder ein nicht eindeutig negatives Ergebnis verbieten die gewerbsmäßige
   Tätigkeit; ein eindeutig negatives Ergebnis oder keine Untersuchung tun es nach § 4 Abs 1 nicht (`verbot_nur_mit_grund`).
-  Keine Untersuchung verletzt aber § 4 Abs 2 und ist nach § 9 Abs 1 Z 2 strafbar (der Strafrahmen ist als Text, nicht als Funktion modelliert).
+  Keine Untersuchung verletzt aber § 4 Abs 2 und ist nach § 9 Abs 1 Z 2 strafbar (Strafrahmen: `strafrahmenAbs1`).
 * **Die Strafe steigt beim dritten Mal.** Ab zwei früheren Bestrafungen in drei Jahren droht Freiheitsstrafe (§ 9 Abs 2).
 
 ## Nicht modelliert
@@ -148,11 +151,14 @@ der Untersuchung nicht eindeutig negativ ist. Keine Untersuchung reicht für das
 def gewerblichVerboten (hivNachgewiesen : Bool) (u : Untersuchungsergebnis) : Bool :=
   hivNachgewiesen || (u == .nichtEindeutig)
 
-/-- § 4 Abs 2 AIDSG (Lesart): die nächste Untersuchung ist spätestens drei Kalendermonate nach der letzten fällig; ein freies
-Fristende rückt nach Art 5 EuFrÜb (Lesart). -/
+/-- § 4 Abs 2 AIDSG (Lesart): die nächste Untersuchung ist spätestens drei Kalendermonate nach der letzten fällig (Höchstabstand). Fällt
+der Tag auf einen freien Tag, ist es bis zum nächsten Werktag nach Art 5 EuFrÜb `offen`, danach `nein`. -/
 def untersuchungRechtzeitig (letzte heute : Datum) : Wertung.Wertung :=
   if letzte.jahr < 2000 then .offen  -- Tageszählung erst ab 2000
-  else ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusMonate letzte 3).toTag).rechtzeitig heute.toTag
+  else
+    let rechnerisch := (Datum.plusMonate letzte 3).toTag
+    (Fristende.Ende.aus rechnerisch
+      ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender rechnerisch).spaet).rechtzeitig heute.toTag
 
 /-- Der Strafrahmen einer Verwaltungsübertretung nach § 9 AIDSG. -/
 inductive Strafrahmen where
@@ -222,6 +228,12 @@ theorem wochenfrist_grenze : meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8�
 
 /-- § 3 Abs 1: am Tag nach der Wochenfrist (9. Juni 2026) ist die Meldung nicht mehr rechtzeitig (Beispiel). -/
 theorem wochenfrist_verspaetet : meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = .nein := by decide
+
+/-- § 4 Abs 2: letzte Untersuchung am 1. Mai 2026; der Tag drei Monate später ist Samstag, der 1. August. Bis dahin `ja`, am Montag,
+3. August, `offen`, ab dem 4. August `nein`. -/
+theorem untersuchung_samstag_offen :
+    untersuchungRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 8, 1⟩ = .ja ∧ untersuchungRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 8, 3⟩ = .offen ∧
+    untersuchungRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 8, 4⟩ = .nein := by decide +kernel
 
 /-- § 9 Abs 2: die erste Bestrafung nach Abs 1 bleibt beim Geldstrafrahmen; ab zwei früheren Bestrafungen in drei Jahren droht Freiheit. -/
 theorem dritte_tat_freiheitsstrafe :

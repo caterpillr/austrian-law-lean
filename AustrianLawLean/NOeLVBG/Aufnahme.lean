@@ -79,7 +79,8 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 
 * Wer beim Ausscheiden höchstens das Gehalt nach Gehaltsklasse 5, Stufe 16 bezogen hat, ist vom Tätigkeitsverbot ausgenommen, gleich
   welche Entscheidungen vorher zu treffen waren.
-* Endet ein befristetes Verhältnis, auch vorzeitig, löst das das Verbot nie aus (§ 10 Abs 6 Z 5).
+* Läuft ein befristetes Verhältnis ab, löst das das Verbot nie aus (§ 10 Abs 6 Z 5). Bei vorzeitigem Ende gilt das nur nach der Lesart
+  des Modells (siehe Lesarten, dort auch die Gegenlesart).
 
 ## Nicht modelliert
 

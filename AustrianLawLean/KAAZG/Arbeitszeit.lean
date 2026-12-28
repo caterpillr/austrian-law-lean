@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Krankenanstalten-Arbeitszeitgesetz (Gesetzesnummer `10009051`), Stand 29. Dezember 2026,
+Fassung: RIS, Krankenanstalten-Arbeitszeitgesetz (Gesetzesnummer `10009051`), Stand 28. Dezember 2026,
 abgerufen am 28. Dezember 2026. Dokumentnummern: § 3 `NOR40165327` (seit 1. 1. 2015), § 4 `NOR40234838`
 (seit 1. 7. 2021), § 6 `NOR12113185` (seit 1. 1. 1997), § 7 `NOR40165329` (seit 1. 1. 2015).
 Frühere Fassungen der §§ 4 und 7 wichen ab (siehe „Geltungsbeginn“) und sind nicht modelliert: Die datierten Funktionen geben für
@@ -28,7 +28,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage im RIS (28. 12. 2026): „KA-AZG § 4“ im VwGH (10 Rechtssätze, 2007 bis 2026), Justiz 0 Treffer; Abfrage „KA-AZG“
 allgemein 14 Treffer. Die Rechtssätze betreffen fast alle die §§ 3, 4 und 12 (zitiert als KA-AZG 1997) und das
 Verwaltungsstrafrecht: § 12 Abs 1 Z 1 ist ein Ungehorsamsdelikt nach § 5 Abs 1 VStG, und der Arbeitgeber hat ein
-wirksames Kontrollsystem einzurichten (VwGH 2010/11/0079, 2010/11/0193).
+wirksames Kontrollsystem einzurichten (VwGH 17. 6. 2013, 2010/11/0079, ECLI:AT:VWGH:2013:2010110079.X13; 21. 8. 2014, 2010/11/0193,
+ECLI:AT:VWGH:2014:2010110193.X05). Der jüngste (VwGH 12. 2. 2026, Ra 2025/11/0035, ECLI:AT:VWGH:2026:RA2025110035.L01) betrifft die
+Stechuhr als Messung der Arbeitszeit.
 Eine Aussage zu den Grenzen der heutigen §§ 3 und 4 ist darin nicht enthalten. Die Lesarten unten sind eigene
 Lesarten, keine Rechtsprechung. Strafen nach § 12 sind nicht modelliert.
 

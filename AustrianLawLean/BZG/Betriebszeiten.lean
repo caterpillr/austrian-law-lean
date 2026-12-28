@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Sonn- und Feiertags-Betriebszeitengesetz (Gesetzesnummer `10006768`), Stand 29. Dezember 2026,
+Fassung: RIS, Sonn- und Feiertags-Betriebszeitengesetz (Gesetzesnummer `10006768`), Stand 28. Dezember 2026,
 abgerufen am 28. Dezember 2026. Dokumentnummern: § 2 `NOR12073785` (seit 1. 7. 1984, unverändert in der Fassung),
 § 4 `NOR40023662` (seit 1. 1. 2002; die Vorfassung 1984 bis 2001 ist nicht gelesen, das Modell gilt ab dem 1. 1. 2002).
 § 3 (Verordnungen der Landeshauptleute) ist nur als Eingabe modelliert: ob eine Verordnung besteht, ist eine Tatsache.
@@ -21,20 +21,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage im RIS (28. 12. 2026, „Sonn- und Feiertags-Betriebszeitengesetz“, Rechtssätze zu §§ 2 und 4): 12 Einträge
 (Rechtssätze, Hinweise und Einträge ohne Rechtssatz) aus weniger Entscheidungen. Verwendet oder gesichtet:
-* **VwGH 1992-05-25, 92/18/0155** (RS, Ausübung außerhalb der Betriebsstätte): Nach § 2 Abs 1 Z 4 lit b darf der
+* **VwGH 1992-05-25, 92/18/0155** (ECLI:AT:VWGH:1992:1992180155.X01; RS, Ausübung außerhalb der Betriebsstätte): Nach § 2 Abs 1 Z 4 lit b darf der
   Gewerbetreibende außerhalb der Betriebsstätte nur persönliche Tätigkeiten ausüben, die für unbeteiligte Dritte nicht als
   typische Tätigkeiten des Gewerbes erkennbar sind. Umgesetzt als `persoenlichAusserhalb (erkennbar : Bool)`.
-* **VwGH 1990-04-02, 90/19/0049** und **VwGH 1994-04-19, 93/11/0246** (RS, Verleih von Videokassetten): Der Verleih fällt nicht
+* **VwGH 1990-04-02, 90/19/0049** (ECLI:AT:VWGH:1990:1990190049.X01) und **VwGH 1994-04-19, 93/11/0246**
+  (ECLI:AT:VWGH:1994:1993110246.X01; RS, Verleih von Videokassetten): Der Verleih fällt nicht
   unter die Ausnahme des Abschnitts XIII Z 7 der Anlage zur ARG-V. Das Modell führt die Zulässigkeit nach Z 1 lit a deshalb
   als Eingabe (`arbeitsrecht`), nicht als Ergebnis einer Ausnahmeliste.
-* **VwGH 1987-08-11, 87/08/0134** (Hinweis, Videothek): keine Ausnahme nach Abschnitt XIV Z 2 der Anlage zur ARG-V; dieselbe Lesart.
-* **VwGH 1997-03-19, 96/11/0370**: kein Rechtssatz (nur Fundstelle zu § 2 Abs 1 und § 4 Abs 1 Z 1).
+* **VwGH 1987-08-11, 87/08/0134** (ECLI:AT:VWGH:1987:1987080134.X02; Hinweis, Videothek): keine Ausnahme nach Abschnitt XIV Z 2 der Anlage zur ARG-V; dieselbe Lesart.
+* **VwGH 1997-03-19, 96/11/0370** (ECLI:AT:VWGH:1997:1996110370.X01): kein Rechtssatz (nur Fundstelle zu § 2 Abs 1 und § 4 Abs 1 Z 1).
 
 Die Entscheidungen zu Videokassetten und Videotheken (90/19/0049, 93/11/0246, 87/08/0134) betreffen § 2 Abs 2 und § 4 Abs 1 Z 2:
 dort geht es um die Frage, ob der Verleih unter eine Ausnahme fällt, also um das Offenhalten; die Ausnahme selbst (Anlage zur
 ARG-V) ist hier nicht modelliert. Die Lesart, dass eine persönliche Tätigkeit kein Offenhalten rechtfertigt, folgt dem
-Wortlaut von § 2 Abs 2 und ist keine Rechtsprechung. 
-* **VwGH 2010-11-05, 2006/04/0171** (ebenso 2010/11/0226): »Eine Doppelbestrafung wird durch § 4 Sonn- und Feiertags-Betriebszeitengesetz (BZG) insofern ausgeschlossen, als nach der Subsidiaritätsklausel dieser Strafbestimmung (Geldstrafe bis zu EUR 726,--) die Tat nach dieser Bestimmung nur zu betrafen ist, wenn sie nicht nach anderen Vorschriften mit strengerer Strafe bedroht ist.« Umgesetzt als Eingabe `strengerRecht`.
+Wortlaut von § 2 Abs 2 und ist keine Rechtsprechung.
+* **VwGH 2010-11-05, 2006/04/0171** (ECLI:AT:VWGH:2010:2006040171.X01; ebenso 31. 1. 2011, 2010/11/0226, ECLI:AT:VWGH:2011:2010110226.X01): »Eine Doppelbestrafung wird durch § 4 Sonn- und Feiertags-Betriebszeitengesetz (BZG) insofern ausgeschlossen, als nach der Subsidiaritätsklausel dieser Strafbestimmung (Geldstrafe bis zu EUR 726,--) die Tat nach dieser Bestimmung nur zu betrafen ist, wenn sie nicht nach anderen Vorschriften mit strengerer Strafe bedroht ist.« Umgesetzt als Eingabe `strengerRecht`.
 
 ## Geltungsbeginn
 
