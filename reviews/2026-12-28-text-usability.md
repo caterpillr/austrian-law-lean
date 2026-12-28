@@ -156,3 +156,7 @@ Zitate, Typprüfung der Webseite. Nicht gelaufen ist der Vergleich der Rechner m
 aus Lean; an den Rechnern wurde nichts geändert. Im Browser angesehen: Startseite und je eine Seite der wichtigsten Arten, am Handy und breit.
 Nachgezogen wurden die Prüfsummen der Alltagsseiten, dazu in zwei Tests die Liste der Zahlwörter (Fristen) und der Wortlaut der Hinweiszeile
 (Jugendschutz).
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `e32bcfcfb`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
