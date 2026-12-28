@@ -84,6 +84,7 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §7“ (4 Treffer, alle gelesen) und „FSG
 * @nicht-modelliert p8/abs3/satz2-4: Zusätzliche Überprüfungen und Voraussetzungen bei einseitigem oder nicht überlappendem Defekt.
 * @nicht-modelliert p8/abs4/satz3-5: Zeitraum der augenärztlichen Kontrolle und Beobachtungsfahrt.
 * @nicht-modelliert p8/abs4/satz7: Augenschutz bei Fahrzeugen ohne Windschutzscheibe.
+* @nicht-modelliert p8/abs5/satz2: Höchstdauer von fünf Jahren beim Doppeltsehen in Gruppe 1 und Anwendung des Abs 4; die Funktion gibt nur, ob erteilbar ist.
 * @nicht-modelliert p8/abs6: Ermessen bei fortschreitender Augenkrankheit.
 * @nicht-modelliert p8/abs7: Verdacht auf andere Augenerkrankungen.
 
@@ -257,7 +258,8 @@ theorem einaeugig_teil_beispiele :
 
 /-- § 8 Abs 5 und 8: Doppeltsehen und Augenzittern (Nystagmus). Gruppe 2: nie. Gruppe 1: nur unter Bedingungen (befürwortende fachärztliche Stellungnahme; bei Doppeltsehen zusätzlich Auflage der Abdeckung und
     höchstens fünf Jahre); ohne Feststellung (`nein`) gilt die Regel nicht, nicht beurteilt: offen.
-    * @key p8/abs5, p8/abs8 -/
+    Die Voraussetzungen der Gruppe 1 (befürwortende Stellungnahme, Auflage der optischen Vorrichtung) sind nicht einzeln gerechnet.
+    * @key p8/abs5/satz1, p8/abs5/satz3, p8/abs8 -/
 def doppeltsehenOderNystagmus (g : Gruppe) (festgestellt : Wertung) : Teil :=
   match festgestellt with
   | .nein => .erfuellt

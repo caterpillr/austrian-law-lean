@@ -20,11 +20,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §10“ (4 Treffer, alle gelesen); LVwG zur Norm „FSG-GV 1997 §10“ (5 Treffer, nur die Trefferliste gesehen). Die vier Rechtssätze stammen aus Jahren vor der Fassung 2018 und betreffen die damaligen Absätze.
 
 * VwGH 14. 3. 2000, 99/11/0254 (ECLI:AT:VWGH:2000:1999110254.X01): Blutdruckanomalien sind »nach den übrigen Ergebnissen der ärztlichen Untersuchung, den möglichen Komplikationen und der daraus gegebenenfalls für die Sicherheit im Straßenverkehr erwachsenden Gefahr zu beurteilen.« Gemeint ist § 10 Abs 3 in der damaligen Fassung.
-* VwGH 29. 9. 2005, 2005/11/0120 (ECLI:AT:VWGH:2005:2005110120.X01): Ein einzelner Messwert von 170/104 widerlegt die fachärztliche Beurteilung nicht; Hypertonie wird in der Regel erst bei wiederholten Messungen diagnostiziert (Lenkberechtigung zu befristen).
+* VwGH 29. 9. 2005, 2005/11/0120 (ECLI:AT:VWGH:2005:2005110120.X01): Ein Messwert von 170/104 vermag »ohne Untersuchung der Umstände, die zu diesem Messergebnis führten, nicht von vornherein« die fachärztliche Beurteilung zu widerlegen; krankhafte Hypertonie wird in der Regel erst bei wiederholten Messungen diagnostiziert. Es ging darum, ob die Behörde die Lenkberechtigung befristen durfte.
 
 ## Befunde
 
-* **Befund:** Eine Erkrankung steht nur für die Gruppen im Klammerzusatz in der Liste (`herz_schweigt_offen`): Schrittmacher nur Gruppe 2, Defibrillator nach Abs 1 nur Gruppe 1. Für die andere Gruppe schweigt § 10, das Ergebnis ist `offen` (es bleiben § 5 Abs 1 Z 1 und § 3), nie ‚kein Problem‘.
+* **Befund:** Eine Erkrankung steht nur für die Gruppen im Klammerzusatz in der Liste (`herz_schweigt_offen`): Schrittmacher nur Gruppe 2, Defibrillator nach Abs 1 nur Gruppe 1. Für die andere Gruppe schweigt § 10, das Ergebnis ist `offen` (es bleiben § 5 Abs 1 Z 1, § 3 und, bei einem Implantat, das sich auf die Fahrtüchtigkeit auswirken kann, § 16 Abs 1: `FSGGV.Psyche13.implantat`), nie ‚kein Problem‘. Das betrifft vor allem den Schrittmacher beim Auto.
 * **Befund:** Bei Herzschwäche entscheidet das Stadium je Gruppe, ob Abs 1 oder Abs 2 gilt; in Gruppe 2, Stadium I oder II mit Ejektionsfraktion unter 35 %, nennt weder Abs 1 noch Abs 2 den Fall (`herz_nyha_tabelle`).
 * **Befund:** Die Grenzen sind verschieden gezogen: Aorta ‚übersteigt 5,5 cm‘, Blutdruck ‚≥ 180 oder ≥ 110‘, Long-QT ‚> 500 ms‘ (`herz_zahlen_grenzen`).
 
@@ -35,6 +35,8 @@ Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §10“ (4 Treffer,
 * Ein Aortendurchmesser über 5,5 cm in Gruppe 2 fällt unter Abs 1 Z 14; führt er zu einem Risiko einer Ruptur, fällt er auch unter Abs 2 Z 2. Das Modell verknüpft dann beide (strengere Folge).
 
 ## Annahmen
+
+* § 3 Abs 4 FSG-GV (Gruppe 1: Ausgleich durch erlangte Geübtheit bei Besitzern einer Lenkberechtigung, `FSGGV.Eignung.geuebtheit`) ist nicht mitgerechnet; ob Geübtheit eine Krankheit ausgleichen kann, entscheidet das Gutachten.
 
 * Ob eine Erkrankung wirksam behandelt ist, ob eine Stellungnahme befürwortet und ob ein besonderer Ausnahmefall vorliegt, sind Wertungen der Behörde und der Sachverständigen.
 * ‚Darf nur erteilt werden, wenn‘ ist eine notwendige Bedingung: Das Ergebnis `unterBedingungen` heißt ‚zulässig, die Behörde entscheidet nach dem Gutachten‘, nie ‚Sie bekommen den Führerschein‘.
@@ -71,6 +73,7 @@ inductive Absatz where
 
 /-- Die Folge je Stufe. Abs 1: nur bei wirksamer Behandlung und befürwortender Stellungnahme, Kontrollen erforderlichenfalls. Abs 2: nur in besonderen Ausnahmefällen mit befürwortender Stellungnahme und zwingender Auflage.
     Abs 3: nur mit befürwortender Stellungnahme, Kontrollen gegebenenfalls. Eine verfehlte Bedingung schließt aus, eine offene lässt offen.
+    `herz` erreicht `.abs3` nicht: Die Liste hat keine Position dazu, `herz` gibt dort immer `offen`.
     * @key p10/abs1/satz1, p10/abs2/satz1, p10/abs3/satz1-2 -/
 def folge (a : Absatz) (wirksam stellungnahme ausnahmefall : Wertung) : Ausgang :=
   match a with
@@ -136,7 +139,8 @@ def eintrag (a : Absatz) (z : Nat) (t : String) : Option Position :=
   (abs1Liste ++ abs2Liste).find? fun q => q.absatz = a ∧ q.ziffer = z ∧ q.teil = t
 
 /-- Der Ausgang für eine Position und eine Gruppe ab dem Stichtag: nennt der Klammerzusatz die Gruppe nicht, `offen`; die Kriterien der Ziffer (etwa Messwerte) sind vom Aufrufer zu prüfen.
-    Eine Position, die es nicht gibt, ist ebenfalls `offen`. -/
+    Eine Position, die es nicht gibt, ist ebenfalls `offen` (so auch jede Position nach Abs 3, es gibt keine in der Liste).
+    § 3 Abs 4 FSG-GV (Geübtheit bei Besitzern, Gruppe 1) ist nicht mitgerechnet. Bei einem Implantat (etwa Schrittmacher) gilt daneben § 16 Abs 1 (`FSGGV.Psyche13.implantat`). -/
 def herz (tag : Datum) (a : Absatz) (z : Nat) (t : String) (g : Gruppe) (wirksam stellungnahme ausnahmefall : Wertung) : Ausgang :=
   Ausgang.seit stand2018 tag
     (match eintrag a z t with
@@ -244,13 +248,6 @@ theorem herz_klappen_grenzen :
     klappeZwei .i 60 true false false false = true ∧ klappeZwei .i 60 false true false false = true ∧ klappeZwei .i 60 false true false true = false ∧
     klappeZwei .i 60 false false true true = true := by
   decide
-
-/-- § 2 Abs 1 Schlussteil zur zwingenden Auflage nach Abs 2: Sie ist allein unzulässig, mit Befristung und Nachuntersuchung nicht. -/
-theorem herz_kontrolle_nie_allein :
-    ∃ f, folge .abs2 .ja .ja .ja = .unterBedingungen f ∧
-      AustrianLawLean.FSGGV.Zucker.kontrolleOhneBefristung f.kontrollAuflage false false = true ∧
-      AustrianLawLean.FSGGV.Zucker.kontrolleOhneBefristung f.kontrollAuflage true true = false :=
-  ⟨_, rfl, by decide, by decide⟩
 
 /-- Die Listen Zeile für Zeile nach dem Gesetzestext: Stufe, Ziffer, Unterfall und die Gruppen des Klammerzusatzes. -/
 theorem herz_listen_nach_wortlaut :

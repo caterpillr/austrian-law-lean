@@ -5,10 +5,11 @@ import AustrianLawLean.FSGGV.Anfaelle12
 # Entscheidungsbaum ‚Ich hatte einen epileptischen Anfall: Wann darf ich wieder Auto fahren?‘
 
 Der Baum folgt § 12a FSG-GV (`NOR40131385`) und gilt nur für die Gruppe 1 (Auto, Motorrad, Moped) und die Fassung seit 1. Oktober 2011. Er sagt nie ‚Sie dürfen fahren‘: Die Behörde ‚kann‘ erteilen oder belassen, und nur unter den genannten Bedingungen.
+Die Stellungnahme wird zuerst gefragt, weil ohne sie kein Weg zu einer Erteilung führt.
 
 ## Befunde
 
-* **Befund:** Ein Blatt ‚möglich‘ erreicht man genau dann, wenn das Modell eine Erteilung unter Bedingungen ergibt (`fsggv_anfall_baum_wie_modell`).
+* **Befund:** Jedes Blatt (möglich, noch nicht, ohne Stellungnahme nicht, offen) stimmt mit dem Ergebnis der Funktionen des Moduls `Anfaelle12` überein (`fsggv_anfall_baum_wie_modell`).
 
 ## Nicht modelliert
 
@@ -34,25 +35,24 @@ inductive Blatt where
   | moeglich
   | ohneStellungnahme
   | wartenTherapie
-  | wartenSchlaf
   | wartenJahr
   | wartenHalbJahr
-  | vielleichtFrueher
+  | offen
   deriving DecidableEq, Repr
 
+/-- Je eine Antwort auf jede Frage des Baums. -/
 structure Lage where
+  stellungnahme : Bool
   beimAbsetzen : Bool
-  behandlungWirksam : Bool
-  dreiMonate : Bool
+  fruehereBehandlung : Bool
+  dreiMonateWirksam : Bool
+  mehrOderEpilepsie : Bool
   nurSchlafOderOhneBewusstsein : Bool
   einJahrSeitErstem : Bool
-  einziger : Bool
-  mehrOderEpilepsie : Bool
   einJahrFrei : Bool
   halbesJahrFrei : Bool
-  /-- Erkennbare, vermeidbare Ursache oder vom Facharzt befürwortete Verkürzung. -/
+  /-- Erkennbare, vermeidbare Ursache, die am Steuer unwahrscheinlich ist, oder vom Facharzt befürwortete Verkürzung. -/
   ausnahme : Bool
-  stellungnahme : Bool
 
 structure Frage where
   id : String
@@ -71,82 +71,98 @@ def auswerten (v : Lage) : Baum → Blatt
   | .blatt b => b
   | .frage f j n => if f.wert v then auswerten v j else auswerten v n
 
+def fragStellung : Frage := ⟨"gutachten", "Liegt eine befürwortende\nfachärztliche Stellungnahme vor?", Lage.stellungnahme⟩
 def fragAbsetzen : Frage := ⟨"absetzen", "Kam der Anfall, als Ihre Medikamente\ngeändert oder abgesetzt wurden?", Lage.beimAbsetzen⟩
-def fragTherapie : Frage := ⟨"therapie", "Nehmen Sie die frühere Behandlung\nwieder, und wirkt sie?", Lage.behandlungWirksam⟩
-def fragDrei : Frage := ⟨"drei", "Seither drei Monate\nohne Anfall?", Lage.dreiMonate⟩
+def fragTherapie : Frage := ⟨"therapie", "Nehmen Sie wieder die Behandlung,\ndie vorher gewirkt hat?", Lage.fruehereBehandlung⟩
+def fragDrei : Frage := ⟨"drei", "Wirkt sie, und seit dem Wiederbeginn\ndrei Monate ohne Anfall?", Lage.dreiMonateWirksam⟩
+def fragMehr : Frage := ⟨"mehrere", "Mehr als ein Anfall, oder\nEpilepsie im EEG oder MRT?", Lage.mehrOderEpilepsie⟩
 def fragSchlaf : Frage := ⟨"schlaf", "Nur im Schlaf, oder immer ohne Störung\nvon Bewusstsein und Handeln?", Lage.nurSchlafOderOhneBewusstsein⟩
 def fragJahrErster : Frage := ⟨"beobachtet", "Dieses Muster ein Jahr seit dem\nersten Anfall beobachtet?", Lage.einJahrSeitErstem⟩
-def fragEinziger : Frage := ⟨"einziger", "War es bisher\nnur ein Anfall?", Lage.einziger⟩
-def fragMehr : Frage := ⟨"mehrere", "Mehr als ein Anfall, oder\nEpilepsie festgestellt?", Lage.mehrOderEpilepsie⟩
 def fragJahr : Frage := ⟨"jahr", "Seit dem letzten Anfall\nein Jahr ohne Anfall?", Lage.einJahrFrei⟩
 def fragHalb : Frage := ⟨"halb", "Seit dem Anfall sechs\nMonate ohne Anfall?", Lage.halbesJahrFrei⟩
-def fragAusnahme : Frage := ⟨"ausnahme", "Vermeidbare Ursache erkennbar, oder\nbefürwortet der Facharzt weniger Zeit?", Lage.ausnahme⟩
-def fragStellung : Frage := ⟨"gutachten", "Liegt eine befürwortende\nfachärztliche Stellungnahme vor?", Lage.stellungnahme⟩
+def fragAusnahme : Frage := ⟨"ausnahme", "Ursache erkennbar, vermeidbar, am Steuer unwahrscheinlich?\nOder befürwortet der Facharzt weniger Zeit?", Lage.ausnahme⟩
 
-def stellungTeil : Baum := .frage fragStellung (.blatt .moeglich) (.blatt .ohneStellungnahme)
-def therapieTeil : Baum := .frage fragTherapie (.frage fragDrei stellungTeil (.blatt .wartenTherapie)) (.blatt .wartenTherapie)
-def erstTeil : Baum := .frage fragHalb stellungTeil (.frage fragAusnahme (.blatt .vielleichtFrueher) (.blatt .wartenHalbJahr))
-def mehrTeil : Baum := .frage fragJahr stellungTeil (.blatt .wartenJahr)
-def schlafTeil : Baum := .frage fragJahrErster stellungTeil (.frage fragEinziger erstTeil (.blatt .wartenSchlaf))
+def therapieTeil : Baum := .frage fragTherapie (.frage fragDrei (.blatt .moeglich) (.blatt .wartenTherapie)) (.blatt .offen)
+def erstTeil : Baum := .frage fragHalb (.blatt .moeglich) (.frage fragAusnahme (.blatt .offen) (.blatt .wartenHalbJahr))
+def schlafTeil : Baum := .frage fragJahrErster (.blatt .moeglich) (.blatt .wartenJahr)
+def wachTeil : Baum := .frage fragJahr (.blatt .moeglich) (.blatt .wartenJahr)
+def mehrTeil : Baum := .frage fragSchlaf schlafTeil wachTeil
 def anfallTeil : Baum := .frage fragMehr mehrTeil erstTeil
-def artTeil : Baum := .frage fragSchlaf schlafTeil anfallTeil
+def absetzenTeil : Baum := .frage fragAbsetzen therapieTeil anfallTeil
 
-def baum : Baum := .frage fragAbsetzen therapieTeil artTeil
+def baum : Baum := .frage fragStellung absetzenTeil (.blatt .ohneStellungnahme)
 
 def Blatt.text : Blatt → String
-  | .moeglich => "Möglich: Die Behörde kann erteilen\noder belassen, höchstens fünf Jahre,\nmit Kontrollen. Bis dahin nicht fahren."
+  | .moeglich => "Möglich: Die Behörde kann erteilen oder\nbelassen. In den ersten fünf Jahren nach dem\nAnfall befristet (höchstens fünf Jahre), mit\nKontrollen und amtsärztlicher Nachuntersuchung.\nBis dahin nicht fahren."
   | .ohneStellungnahme => "Nein. Ohne befürwortende\nfachärztliche Stellungnahme nicht."
-  | .wartenTherapie => "Noch nicht. Erst wieder wirksam\nbehandeln und drei Monate ohne Anfall."
-  | .wartenSchlaf => "Noch nicht. Erst ein Jahr\nBeobachtung seit dem ersten Anfall."
-  | .wartenJahr => "Noch nicht. Erst ein Jahr\nohne Anfall."
+  | .wartenTherapie => "Noch nicht. Erst drei Monate\nmit wirksamer früherer Behandlung\nohne Anfall."
+  | .wartenJahr => "Noch nicht. Erst ein\nvolles Jahr abwarten."
   | .wartenHalbJahr => "Noch nicht. Erst sechs Monate\nohne Anfall."
-  | .vielleichtFrueher => "Offen: Früher ist möglich, aber nur\nwenn die Behörde zustimmt.\nBis dahin nicht fahren."
-
-def Blatt.istJa : Blatt → Bool
-  | .moeglich => true
-  | _ => false
+  | .offen => "Offen: Das entscheidet der Einzelfall.\nBis die Behörde entschieden hat,\nnicht fahren."
 
 /-! ## Vergleich mit dem Modell -/
 
-/-- Die Lage als Aufruf des Modells mit Beispieldaten am 30. 6. 2027: Die Fragen nach der Zeit legen fest, ob Beginn oder letzter Anfall lang genug zurückliegen. -/
+/-- Die Antwort, die ein Blatt gibt. -/
+inductive Antwort where
+  | moeglich
+  | nochNicht
+  | ohneStellungnahme
+  | offen
+  deriving DecidableEq, Repr
+
+def Blatt.antwort : Blatt → Antwort
+  | .moeglich => .moeglich
+  | .ohneStellungnahme => .ohneStellungnahme
+  | .wartenTherapie | .wartenJahr | .wartenHalbJahr => .nochNicht
+  | .offen => .offen
+
+/-- Die Lage als Aufruf der Funktionen des Moduls, mit Beispieltagen am 30. 6. 2027: `alt` liegt lang genug zurück, `neu` nicht. Ein einzelner Anfall ist nicht provoziert und ohne EEG- oder MRT-Befund; ‚Ausnahme‘ ist eine
+    befürwortete Verkürzung. -/
 def modell (v : Lage) : Ausgang :=
   let tag : Datum := ⟨2027, 6, 30⟩
   let alt : Datum := ⟨2026, 1, 10⟩
   let neu : Datum := ⟨2027, 6, 1⟩
   let st := Wertung.ofBool v.stellungnahme
-  let aus := Wertung.ofBool v.ausnahme
   if v.beimAbsetzen then
-    nachTherapieAbbruch .eins alt (if v.dreiMonate then alt else neu) tag st (Wertung.ofBool v.behandlungWirksam)
-  else if v.nurSchlafOderOhneBewusstsein then
-    nurOhneBewusstsein v.einziger (if v.einJahrSeitErstem then alt else neu) (if v.halbesJahrFrei then ⟨2026, 12, 1⟩ else neu) tag st aus .nein
+    nachTherapieAbbruch .eins alt (if v.dreiMonateWirksam then alt else neu) tag st (Wertung.ofBool v.fruehereBehandlung) (Wertung.ofBool v.dreiMonateWirksam)
+  else if v.mehrOderEpilepsie then
+    if v.nurSchlafOderOhneBewusstsein then
+      nurOhneBewusstsein 2 2 .nein (if v.einJahrSeitErstem then alt else neu) neu tag st .nein .nein
+    else
+      nachAnfall .eins .mehrereOderEpilepsie (if v.einJahrFrei then alt else neu) tag st .nein .nein .ja .ja .ja .ja
   else
-    nachAnfall .eins (if v.mehrOderEpilepsie then .mehrereOderEpilepsie else .erstanfall)
-      (if (if v.mehrOderEpilepsie then v.einJahrFrei else v.halbesJahrFrei) then ⟨2026, 1, 10⟩ else neu) tag st aus .nein .ja .ja .ja .ja
+    nachAnfall .eins .erstanfall (if v.halbesJahrFrei then alt else neu) tag st .nein (Wertung.ofBool v.ausnahme) .ja .ja .ja .ja
 
-def istBedingt : Ausgang → Bool
-  | .unterBedingungen _ => true
-  | _ => false
+/-- Die Antwort des Modells: Ausschluss ohne Stellungnahme heißt ‚ohne Stellungnahme‘, sonst ‚noch nicht‘. -/
+def modellAntwort (v : Lage) : Antwort :=
+  match modell v with
+  | .unterBedingungen _ => .moeglich
+  | .offen => .offen
+  | .nichtErteilbar => if v.stellungnahme then .nochNicht else .ohneStellungnahme
 
-/-- **Satz:** Der Baum führt genau dann zu ‚möglich‘, wenn das Modell eine Erteilung unter Bedingungen ergibt. -/
-theorem fsggv_anfall_baum_wie_modell (a b c d e f g h i j k : Bool) :
-    (auswerten ⟨a, b, c, d, e, f, g, h, i, j, k⟩ baum).istJa = istBedingt (modell ⟨a, b, c, d, e, f, g, h, i, j, k⟩) := by
-  cases a
-  all_goals (cases d <;> cases k)
-  all_goals (cases b <;> cases c <;> cases e <;> cases f <;> cases g <;> cases h <;> cases i <;> cases j <;> rfl)
+/-- **Satz:** Jedes Blatt gibt dieselbe Antwort wie die Funktionen des Moduls. -/
+theorem fsggv_anfall_baum_wie_modell (a b c d e f g h i j : Bool) :
+    (auswerten ⟨a, b, c, d, e, f, g, h, i, j⟩ baum).antwort = modellAntwort ⟨a, b, c, d, e, f, g, h, i, j⟩ := by
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> cases g <;> cases h <;> cases i <;> cases j <;> rfl
+
+/-- Ein einzelner Schlafanfall ohne Befund folgt denselben Fragen wie ein einzelner Anfall im Wachsein: Nach sechs Monaten ohne Anfall lässt auch Abs 4 die Erteilung zu. -/
+theorem fsggv_anfall_schlaf_einzeln (halb ausnahme stellung : Bool) :
+    (nurOhneBewusstsein 1 1 .nein (if halb then ⟨2026, 1, 10⟩ else ⟨2027, 6, 1⟩) (if halb then ⟨2026, 1, 10⟩ else ⟨2027, 6, 1⟩) ⟨2027, 6, 30⟩ (Wertung.ofBool stellung) .nein (Wertung.ofBool ausnahme))
+      = nachAnfall .eins .erstanfall (if halb then ⟨2026, 1, 10⟩ else ⟨2027, 6, 1⟩) ⟨2027, 6, 30⟩ (Wertung.ofBool stellung) .nein (Wertung.ofBool ausnahme) .ja .ja .ja .ja := by
+  cases halb <;> cases ausnahme <;> cases stellung <;> rfl
 
 theorem fsggv_anfall_jedes_blatt :
-    [(⟨false, false, false, false, false, false, false, false, true, false, true⟩ : Lage), ⟨false, false, false, false, false, false, false, false, true, false, false⟩,
-      ⟨true, false, false, false, false, false, false, false, false, false, true⟩, ⟨false, false, false, true, false, false, false, false, false, false, true⟩,
-      ⟨false, false, false, false, false, false, true, false, false, false, true⟩, ⟨false, false, false, false, false, false, false, false, false, false, true⟩,
-      ⟨false, false, false, false, false, false, false, false, false, true, true⟩].map (auswerten · baum)
-      = [.moeglich, .ohneStellungnahme, .wartenTherapie, .wartenSchlaf, .wartenJahr, .wartenHalbJahr, .vielleichtFrueher] := by
+    [(⟨true, false, false, false, false, false, false, false, true, false⟩ : Lage), ⟨false, false, false, false, false, false, false, false, true, false⟩,
+      ⟨true, true, true, false, false, false, false, false, false, false⟩, ⟨true, false, false, false, true, false, false, false, false, false⟩,
+      ⟨true, false, false, false, false, false, false, false, false, false⟩, ⟨true, false, false, false, false, false, false, false, false, true⟩].map (auswerten · baum)
+      = [.moeglich, .ohneStellungnahme, .wartenTherapie, .wartenJahr, .wartenHalbJahr, .offen] := by
   decide +kernel
 
 /-! ## Die Zeichnung -/
 
 def blattId : Blatt → String
-  | .moeglich => "b-moeglich" | .ohneStellungnahme => "b-ohne" | .wartenTherapie => "b-therapie" | .wartenSchlaf => "b-schlaf"
-  | .wartenJahr => "b-jahr" | .wartenHalbJahr => "b-halb" | .vielleichtFrueher => "b-frueher"
+  | .moeglich => "b-moeglich" | .ohneStellungnahme => "b-ohne" | .wartenTherapie => "b-therapie"
+  | .wartenJahr => "b-jahr" | .wartenHalbJahr => "b-halb" | .offen => "b-offen"
 
 def Baum.kennung : Baum → String
   | .blatt b => blattId b
@@ -155,7 +171,7 @@ def Baum.kennung : Baum → String
 def knoten (id beschriftung : String) (art : Knotenart) : Knoten :=
   { id, beschriftung, art, url := docs `AustrianLawLean.FSGGV.Anfaelle12 `AustrianLawLean.FSGGV.Anfaelle12.nachAnfall, ris := risOderLeer "NOR40131385" }
 
-def blaetter : List Blatt := [.moeglich, .ohneStellungnahme, .wartenTherapie, .wartenSchlaf, .wartenJahr, .wartenHalbJahr, .vielleichtFrueher]
+def blaetter : List Blatt := [.moeglich, .ohneStellungnahme, .wartenTherapie, .wartenJahr, .wartenHalbJahr, .offen]
 
 def Baum.teilbaeume : Baum → List Baum
   | .blatt b => [.blatt b]
@@ -163,14 +179,14 @@ def Baum.teilbaeume : Baum → List Baum
 
 def Baum.frageKnoten : Baum → List Knoten
   | .blatt _ => []
-  | .frage f _ _ => [knoten f.id f.text (if f.id == "absetzen" then .anfang else .zwischen)]
+  | .frage f _ _ => [knoten f.id f.text (if f.id == "gutachten" then .anfang else .zwischen)]
 
 def Baum.pfeile : Baum → List Kante
   | .blatt _ => []
   | .frage f j n => [{ von := f.id, nach := j.kennung, beschriftung := "ja" }, { von := f.id, nach := n.kennung, beschriftung := "nein" }]
 
-def frageTeile : List Baum := [baum, therapieTeil, .frage fragDrei stellungTeil (.blatt .wartenTherapie), artTeil, schlafTeil,
-  .frage fragEinziger erstTeil (.blatt .wartenSchlaf), anfallTeil, mehrTeil, erstTeil, .frage fragAusnahme (.blatt .vielleichtFrueher) (.blatt .wartenHalbJahr), stellungTeil]
+def frageTeile : List Baum := [baum, absetzenTeil, therapieTeil, .frage fragDrei (.blatt .moeglich) (.blatt .wartenTherapie), anfallTeil, mehrTeil, schlafTeil, wachTeil, erstTeil,
+  .frage fragAusnahme (.blatt .offen) (.blatt .wartenHalbJahr)]
 
 def diagramm : Diagramm where
   titel := "Ich hatte einen epileptischen Anfall: Wann darf ich wieder Auto fahren?"
@@ -184,12 +200,12 @@ theorem fsggv_anfall_antwort_hat_pfeil :
       | .frage f _ _ => [(true, "ja"), (false, "nein")].all fun (w, text) => diagramm.kanten.any fun k => k.von == f.id && k.nach == (t.kind w).kennung && k.beschriftung == text) = true := by
   decide +kernel
 
-theorem fsggv_anfall_anfang : (diagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["absetzen"] := by decide +kernel
+theorem fsggv_anfall_anfang : (diagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["gutachten"] := by decide +kernel
 
 theorem fsggv_anfall_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel
 
 theorem fsggv_anfall_wohlgeformt : diagramm.Wohlgeformt := by decide +kernel
 
-theorem fsggv_anfall_ein_ja : blaetter.filter Blatt.istJa = [.moeglich] := by decide
+theorem fsggv_anfall_ein_ja : blaetter.filter (fun b => decide (b.antwort = .moeglich)) = [.moeglich] := by decide
 
 end AustrianLawLean.FSGGV.DiagrammAnfall

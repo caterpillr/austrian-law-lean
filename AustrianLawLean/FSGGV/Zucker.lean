@@ -224,8 +224,8 @@ def hoechstMonate : Gruppe → Nat
     Wachzustand, Wartefrist von 3 Monaten), Gruppe 2 nur bei allen fünf Voraussetzungen mit 36 Monaten und Auflage. Ohne Insulin oder Tabletten gilt Abs 4 für alle Zuckerkranken: Wiederholte schwere Hypoglykämie im
     Wachzustand ergibt Auflage und Wartefrist, eine Wahrnehmungsstörung die Auflage (jeweils ohne Höchstdauer, weil Abs 2 und 3 nur die Behandelten betreffen); nur wenn beides ausgeschlossen ist, bleibt es bei der
     schon vorliegenden Stellungnahme nach Abs 1 (`Folge` leer). Ist eines davon offen, bleibt der Ausgang offen. Erfasst ist nur die wiederholte schwere Hypoglykämie im Wachzustand (`wiederholteSchwereHypoglykaemieWach`);
-    die wiederholte schwere Hypoglykämie außerhalb des Wachzustands (Abs 4 Satz 1) ist nicht eigens modelliert.
-    * @key p11/abs1, p11/abs2, p11/abs4/satz1, p11/abs4/satz2 -/
+    die wiederholte schwere Hypoglykämie außerhalb des Wachzustands (Abs 4 Satz 1) rechnet `abs4Auflage`.
+    * @key p11/abs1, p11/abs2, p11/abs4/satz2 -/
 def entscheidung (e : Eingabe) : Ausgang :=
   match e.stellungnahmeBefuerwortend with
   | .nein => .nichtErteilbar
@@ -252,6 +252,23 @@ def entscheidung (e : Eingabe) : Ausgang :=
         | .ja => .unterBedingungen { hoechstMonate := some 36, kontrollAuflage := true }
         | .nein => .nichtErteilbar
         | .offen => .offen
+
+/-- § 11 Abs 4 Satz 1 für alle Zuckerkranken: Bei zwei schweren Hypoglykämien innerhalb von zwölf Monaten (ob im Wachzustand oder nicht) oder einer Wahrnehmungsstörung nur nach befürwortender Stellungnahme und unter der Auflage
+    der Kontrolluntersuchungen. Ohne eines davon sagt der Satz nichts.
+    * @key p11/abs4/satz1 -/
+def abs4Auflage (wiederholteSchwere wahrnehmungsstoerung stellungnahme : Wertung) : Ausgang :=
+  match oder wiederholteSchwere wahrnehmungsstoerung with
+  | .ja => match stellungnahme with
+    | .nein => .nichtErteilbar
+    | .offen => .offen
+    | .ja => .unterBedingungen { kontrollAuflage := true }
+  | _ => .offen
+
+theorem abs4_auflage_faelle :
+    abs4Auflage .ja .nein .ja = .unterBedingungen { kontrollAuflage := true } ∧ abs4Auflage .nein .ja .ja = .unterBedingungen { kontrollAuflage := true } ∧
+    abs4Auflage .ja .nein .nein = .nichtErteilbar ∧ abs4Auflage .ja .nein .offen = .offen ∧ abs4Auflage .nein .nein .ja = .offen ∧
+    abs4Auflage .offen .nein .ja = .offen := by
+  decide
 
 /-- Ohne befürwortende fachärztliche Stellungnahme (Abs 1) und ohne Entscheidung über sie ist nie etwas erteilbar: `nein` ergibt `nichtErteilbar`, `offen` bleibt `offen`. -/
 theorem entscheidung_offen_nie_erteilbar (e : Eingabe) :

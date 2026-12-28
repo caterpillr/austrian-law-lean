@@ -24,7 +24,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §12a“ (6 Treffer, alle gelesen); LVwG zur Norm „FSG-GV 1997 §12a“ (0 Treffer). Zu §§ 12 und 12b nicht gesondert abgefragt.
+Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §12a“ (6 Treffer, alle gelesen); LVwG zur Norm „FSG-GV 1997 §12a“ (0 Treffer), aber die Volltextsuche nach „FSG-GV §12a“ findet unter anderem LVwG Tirol 29. 6. 2018, LVwG-2018/31/0326-5 (ECLI:AT:LVWGTI:2018:LVwG.2018.31.0326.5; dort ohne ‚1997‘ erfasst, nicht näher gelesen). Zu §§ 12 und 12b nicht gesondert abgefragt.
 
 * VwGH 11. 4. 2022, Ra 2020/11/0222 (ECLI:AT:VWGH:2022:RA2020110222.L04): »Eine solche fachärztliche Stellungnahme hat in jedem einzelnen Fall der Erteilung bzw. Belassung einer Lenkberechtigung bei Vorliegen eines in § 12a FSG-GV 1997 geregelten Krankheitsbildes zu ergehen.«
 * VwGH 11. 4. 2022, Ra 2020/11/0222 (ECLI:AT:VWGH:2022:RA2020110222.L05): Während der ersten fünf Jahre nach einem Anfall gelten Auflage der Kontrolluntersuchungen und Befristung von höchstens fünf Jahren »kumulativen« Voraussetzungen, für Gruppe 1 und 2; dazu kommt nach § 2 Abs 1 die amtsärztliche Nachuntersuchung.
@@ -37,7 +37,8 @@ Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §12a“ (6 Treffer
 
 * **Befund:** Nach dem ersten Anfall sind es in Gruppe 1 sechs Monate, in Gruppe 2 fünf Jahre anfallsfrei; bei Epilepsie oder mehreren Anfällen ein Jahr bzw. zehn Jahre (`anfall_zeitraeume`).
 * **Befund:** Die Ausnahme ‚kann entfallen‘ (erkennbare, vermeidbare Ursache) und die Verkürzung im Einzelfall sind Ermessen: Vor Ablauf ist das Ergebnis dann `offen`, nie ‚Sie dürfen fahren‘ (`anfall_vor_ablauf`).
-* **Befund:** Nach Absetzen der Medikamente darf Gruppe 1 nach drei Monaten ab Wiederaufnahme wieder, Gruppe 2 gar nicht (`anfall_therapie`).
+* **Befund:** Nach Absetzen der Medikamente darf Gruppe 1 nach drei Monaten ab Wiederaufnahme der zuvor wirksamen Behandlung wieder, bei einer anderen Behandlung ist es offen, Gruppe 2 gar nicht (`anfall_therapie`).
+* **Befund:** Ein einzelner Anfall im Schlaf mit EEG- oder MRT-Befund braucht ein Jahr, ohne Befund genügen sechs Monate (`anfall_schlaf_epilepsie`).
 * **Befund:** Nach mehr als fünf anfallsfreien Jahren ordnet § 12a keine Auflage und keine Befristung mehr an, die Stellungnahme bleibt (`anfall_fuenf_jahre`, so der VwGH).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -49,6 +50,8 @@ Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §12a“ (6 Treffer
 
 ## Annahmen
 
+* § 3 Abs 4 FSG-GV (Gruppe 1: Ausgleich durch erlangte Geübtheit bei Besitzern einer Lenkberechtigung, `FSGGV.Eignung.geuebtheit`) ist hier nicht mitgerechnet; ob Geübtheit eine Krankheit ausgleichen kann, entscheidet das Gutachten.
+* **Lesart (Abs 4 und Abs 3):** Für ausschließlich Anfälle ohne Störung von Bewusstsein oder Handeln oder im Schlaf geht Abs 4 (ein Jahr Beobachtung ab dem ersten Anfall) dem Abs 3 vor, auch bei Epilepsie; früher geht es nur, wenn Abs 2 das erlaubt (ein einzelner Anfall ohne Epilepsie).
 * Wann ein Anfall ‚provoziert‘ ist, ob eine befürwortende Stellungnahme vorliegt und die Befunde der Gruppe 2 sind Wertungen.
 * **Lesart (Zählweise):** Eine anfallsfreie Zeit von n Monaten ist ab dem Folgetag des Tages erfüllt, dessen Zahl dem Beginn entspricht (`Zucker.fruehestensNach`, wie bei Einäugigkeit und Hypoglykämie). ‚Während der ersten fünf Jahre‘ schließt den fünften Jahrestag noch ein.
 * Der Zeitraum ist eine Wartezeit; sie rückt nicht auf den nächsten Werktag.
@@ -214,7 +217,7 @@ theorem anfall_fuenf_jahre :
     folgeNachAnfall ⟨2021, 3, 10⟩ ⟨2026, 3, 11⟩ = {} := by
   decide
 
-/-- Abs 1 bis 3 zusammen: Stellungnahme (Abs 1), anfallsfreie Zeit und für Gruppe 2 die besonderen Voraussetzungen; dann zulässig unter den Folgen der ersten fünf Jahre.
+/-- Abs 1 bis 3 zusammen: Stellungnahme (Abs 1), anfallsfreie Zeit und für Gruppe 2 die besonderen Voraussetzungen; dann zulässig unter den Folgen der ersten fünf Jahre. § 3 Abs 4 FSG-GV (Geübtheit bei Besitzern, Gruppe 1) ist nicht mitgerechnet.
     * @key p12a/abs1/satz1 -/
 def nachAnfall (g : Gruppe) (f : Fall) (letzter tag : Datum) (stellungnahme provoziert verkuerzung : Wertung) (nachbehandlung befund eeg ohneMed : Wertung) : Ausgang :=
   Ausgang.seit stand2011 tag
@@ -237,21 +240,50 @@ theorem anfall_vor_ablauf :
     nachAnfall .eins .erstanfall ⟨2011, 1, 1⟩ ⟨2011, 9, 30⟩ .ja .nein .nein .ja .ja .ja .ja = .offen := by
   decide
 
-/-- Abs 4 Satz 1: Ausschließlich Anfälle ohne Beeinträchtigung des Bewusstseins oder schlafgebundene, Gruppe 1: ein Jahr Beobachtung ab dem ersten Anfall, außer Abs 2 erlaubt es früher (nur ein Anfall: sechs Monate anfallsfrei). Sonst nicht.
+/-- Abs 4 Satz 1: Ausschließlich Anfälle ohne Beeinträchtigung des Bewusstseins oder schlafgebundene, Gruppe 1: ein Jahr Beobachtung ab dem ersten Anfall, außer Abs 2 erlaubt es früher. Abs 2 gilt nur für einen erstmaligen Anfall ohne
+    Epilepsie (Zuordnung `fall`); ein Schlafanfall mit EEG- oder MRT-Befund ist Epilepsie, da bleibt es beim Jahr. Sonst nicht. Unmögliche Angaben (kein Anfall, mehr nicht provozierte als Anfälle, ein einziger Anfall mit zwei Tagen,
+    letzter vor dem ersten oder nach heute, Zahl der nicht provozierten gegen die Angabe ‚provoziert‘) sind `offen`.
     * @key p12a/abs4/satz1 -/
-def nurOhneBewusstsein (einziger : Bool) (erster letzter tag : Datum) (stellungnahme provoziert verkuerzung : Wertung) : Ausgang :=
-  Ausgang.seit stand2011 tag
-    (nur (und stellungnahme
-      (if (fruehestensNach erster 12).le tag then .ja
-       else if einziger then zeitErfuellt .eins .erstanfall letzter tag provoziert verkuerzung else .nein))
-      (folgeNachAnfall letzter tag))
+def nurOhneBewusstsein (anfaelle nichtProvoziert : Nat) (eegOderMrt : Wertung) (erster letzter tag : Datum) (stellungnahme provoziert verkuerzung : Wertung) : Ausgang :=
+  if anfaelle = 0 ∨ anfaelle < nichtProvoziert ∨ (anfaelle = 1 ∧ erster ≠ letzter) ∨ letzter.lt erster ∨ tag.lt letzter ∨
+      (anfaelle = 1 ∧ nichtProvoziert = 1 ∧ provoziert = .ja) ∨ (nichtProvoziert = 0 ∧ provoziert = .nein) then .offen
+  else
+    Ausgang.seit stand2011 tag
+      (nur (und stellungnahme
+        (if (fruehestensNach erster 12).le tag then .ja
+         else match fall anfaelle nichtProvoziert eegOderMrt with
+           | some .erstanfall => zeitErfuellt .eins .erstanfall letzter tag provoziert verkuerzung
+           | some .mehrereOderEpilepsie => .nein
+           | none => und .offen (zeitErfuellt .eins .erstanfall letzter tag provoziert verkuerzung)))
+        (folgeNachAnfall letzter tag))
 
 theorem anfall_schlaf :
-    nurOhneBewusstsein false ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ .ja .nein .nein = .nichtErteilbar ∧
-    nurOhneBewusstsein false ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nurOhneBewusstsein true ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nurOhneBewusstsein true ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ .ja .nein .nein = .nichtErteilbar ∧
-    nurOhneBewusstsein false ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 11⟩ .nein .nein .nein = .nichtErteilbar := by
+    nurOhneBewusstsein 2 2 .nein ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ .ja .nein .nein = .nichtErteilbar ∧
+    nurOhneBewusstsein 2 2 .nein ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ .ja .nein .nein = .nichtErteilbar ∧
+    nurOhneBewusstsein 2 2 .nein ⟨2026, 3, 10⟩ ⟨2027, 1, 5⟩ ⟨2027, 3, 11⟩ .nein .nein .nein = .nichtErteilbar := by
+  decide
+
+/-- Der Schlafanfall mit EEG- oder MRT-Befund: Nach sechs Monaten noch nicht (ein Jahr), auch mit befürwortender Stellungnahme; nach dem Jahr ab dem ersten Anfall schon. Ohne Befund genügen sechs Monate; ist der Befund offen,
+    bleibt nach sechs Monaten auch die Antwort offen. -/
+theorem anfall_schlaf_epilepsie :
+    nurOhneBewusstsein 1 1 .ja ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ .ja .nein .nein = .nichtErteilbar ∧
+    nurOhneBewusstsein 1 1 .ja ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nurOhneBewusstsein 1 1 .offen ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 1 1 .offen ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ .ja .nein .nein = .nichtErteilbar := by
+  decide
+
+/-- Unmögliche Angaben sind `offen`, nie ein Ergebnis. -/
+theorem anfall_schlaf_unmoeglich :
+    nurOhneBewusstsein 0 0 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 1 2 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2026, 3, 10⟩ ⟨2027, 5, 1⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 2 2 .nein ⟨2027, 5, 1⟩ ⟨2026, 3, 10⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2027, 6, 2⟩ ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen ∧
+    nurOhneBewusstsein 1 1 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 6, 1⟩ .ja .ja .nein = .offen ∧
+    nurOhneBewusstsein 2 0 .nein ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 6, 1⟩ .ja .nein .nein = .offen := by
   decide
 
 /-- Abs 4 Satz 2: Gruppe 2 bei solchen Anfällen wie nach Abs 2 und 3 Gruppe 2.
@@ -265,22 +297,30 @@ theorem anfall_schlaf_gruppe_zwei :
   decide
 
 /-- Abs 5: Anfall bei Änderung oder Beendigung der Therapie. Gruppe 1: nach erneut drei anfallsfreien Monaten ab Wiederaufnahme der zuvor wirksamen Behandlung (ab dem letzten Anfall, wenn er danach war); Gruppe 2: nie.
+    Wird nicht die zuvor wirksame Behandlung wieder aufgenommen (`fruehereBehandlung`), sagt Abs 5 nichts und das Modell gibt `offen` (ohne befürwortende Stellungnahme bleibt es beim Ausschluss, Abs 1).
     * @key p12a/abs5/satz1-2 -/
-def nachTherapieAbbruch (g : Gruppe) (letzter wiederaufnahme tag : Datum) (stellungnahme behandlungWirksam : Wertung) : Ausgang :=
+def nachTherapieAbbruch (g : Gruppe) (letzter wiederaufnahme tag : Datum) (stellungnahme fruehereBehandlung behandlungWirksam : Wertung) : Ausgang :=
   Ausgang.seit stand2011 tag
     (match g with
       | .zwei => .nichtErteilbar
       | .eins =>
-        let beginn := if wiederaufnahme.lt letzter then letzter else wiederaufnahme
-        nur (und stellungnahme (und behandlungWirksam (ofBool ((fruehestensNach beginn 3).le tag)))) (folgeNachAnfall letzter tag))
+        match stellungnahme, fruehereBehandlung with
+        | .nein, _ => .nichtErteilbar
+        | _, .ja =>
+          let beginn := if wiederaufnahme.lt letzter then letzter else wiederaufnahme
+          nur (und stellungnahme (und behandlungWirksam (ofBool ((fruehestensNach beginn 3).le tag)))) (folgeNachAnfall letzter tag)
+        | _, _ => .offen)
 
 theorem anfall_therapie :
-    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ .ja .ja = .nichtErteilbar ∧
-    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nachTherapieAbbruch .eins ⟨2026, 4, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja = .nichtErteilbar ∧
-    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .nein = .nichtErteilbar ∧
-    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .nein .ja = .nichtErteilbar ∧
-    nachTherapieAbbruch .zwei ⟨2016, 3, 1⟩ ⟨2016, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja = .nichtErteilbar := by
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ .ja .ja .ja = .nichtErteilbar ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja .ja = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nachTherapieAbbruch .eins ⟨2026, 4, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja .ja = .nichtErteilbar ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja .nein = .nichtErteilbar ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .nein .ja .ja = .nichtErteilbar ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .nein .nein .ja = .nichtErteilbar ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .nein .ja = .offen ∧
+    nachTherapieAbbruch .eins ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .offen .ja = .offen ∧
+    nachTherapieAbbruch .zwei ⟨2016, 3, 1⟩ ⟨2016, 3, 10⟩ ⟨2026, 6, 11⟩ .ja .ja .ja = .nichtErteilbar := by
   decide
 
 /-- Abs 6: Noch kein Anfall, aber eine Gesundheitsstörung mit erhöhtem Anfallsrisiko: Gruppe 2 nur mit befürwortender fachärztlicher Stellungnahme. Für Gruppe 1 sagt Abs 6 nichts.
@@ -355,10 +395,10 @@ theorem apnoe_kontrollen :
 theorem anfall_stichtage :
     nervensystem ⟨2011, 10, 1⟩ .ja .ja = .unterBedingungen {} ∧ verschlechterung ⟨2011, 10, 1⟩ .ja = .unterBedingungen { kontrollAuflage := true } ∧
     nachAnfall .eins .erstanfall ⟨2011, 1, 10⟩ ⟨2011, 10, 1⟩ .ja .nein .nein .ja .ja .ja .ja = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nurOhneBewusstsein false ⟨2010, 1, 10⟩ ⟨2011, 1, 10⟩ ⟨2011, 10, 1⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nurOhneBewusstsein false ⟨2016, 1, 10⟩ ⟨2016, 1, 10⟩ ⟨2026, 3, 10⟩ .ja .nein .nein = .unterBedingungen {} ∧
-    nachTherapieAbbruch .eins ⟨2011, 1, 1⟩ ⟨2011, 1, 10⟩ ⟨2011, 10, 1⟩ .ja .ja = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
-    nachTherapieAbbruch .eins ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨2026, 1, 1⟩ .ja .ja = .unterBedingungen {} ∧
+    nurOhneBewusstsein 2 2 .nein ⟨2010, 1, 10⟩ ⟨2011, 1, 10⟩ ⟨2011, 10, 1⟩ .ja .nein .nein = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nurOhneBewusstsein 2 2 .nein ⟨2016, 1, 10⟩ ⟨2016, 1, 10⟩ ⟨2026, 3, 10⟩ .ja .nein .nein = .unterBedingungen {} ∧
+    nachTherapieAbbruch .eins ⟨2011, 1, 1⟩ ⟨2011, 1, 10⟩ ⟨2011, 10, 1⟩ .ja .ja .ja = .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true } ∧
+    nachTherapieAbbruch .eins ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨2026, 1, 1⟩ .ja .ja .ja = .unterBedingungen {} ∧
     erhoehtesRisiko ⟨2011, 10, 1⟩ .zwei .ja .ja = .unterBedingungen {} ∧ apnoeVerdacht ⟨2016, 9, 1⟩ .ja .ja = .unterBedingungen {} ∧
     apnoe ⟨2018, 3, 1⟩ .eins .schwer .ja .ja .ja = .unterBedingungen { kontrollAuflage := true, abstand := .hoechstens 36 } := by
   decide

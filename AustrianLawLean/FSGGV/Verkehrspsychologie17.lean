@@ -35,7 +35,8 @@ Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §17“ (51 Treffer
 ## Annahmen
 
 * Verdacht, Zweifel, Vermutung und die Zählung der Entziehungen innerhalb der fünf Jahre werden vorgegeben. Wie der Zeitraum von fünf Jahren zu rechnen ist, sagt die Verordnung nicht.
-* Die Antwort gilt ab 1. September 2016 (Stand der gelesenen Fassung); davor `offen`.
+* § 17: Die Antwort gilt ab 1. September 2016 (Stand der gelesenen Fassung); davor `offen`.
+* §§ 18 bis 21 haben kein Datum und antworten mit dem heutigen Text. Die gelesenen Fassungen gelten: § 18 Abs 4 seit 1. März 2018, § 18 Abs 5 und 5a, § 19 Abs 5 und § 20 Abs 1 seit 1. September 2016, § 20 Abs 2 seit 1. August 2024 (§ 25 Abs 6, 7 und 10).
 
 ## Nicht modelliert
 
@@ -44,6 +45,8 @@ Abgefragt am 27. Dezember 2026: VwGH zur Norm „FSG-GV 1997 §17“ (51 Treffer
 * @nicht-modelliert p18/abs1/satz2: Anforderung an die Verfahren.
 * @nicht-modelliert p18/abs4/satz3: Anmerkung zur Aufhebung des Abs 4a, kein Normtext.
 * @nicht-modelliert p18/abs6: Genehmigung der Testverfahren, Verwaltungsverfahren.
+* @nicht-modelliert p19/abs4/satz1: Pflicht, ein Handbuch zu hinterlegen, ohne Rechtsfolge im Einzelfall.
+* @nicht-modelliert p19/abs4/z1-4: Inhalte des Handbuchs, ohne Rechtsfolge im Einzelfall.
 * @nicht-modelliert p19/abs1: nur ermächtigte Stellen; Ermächtigung nach § 36 FSG.
 * @nicht-modelliert p19/abs3: Nachweis bei Vereinigungen.
 * @nicht-modelliert p19/abs5: Abgabe durch den verantwortlichen Psychologen.
@@ -144,21 +147,29 @@ def volleUntersuchungNachScreening (verdacht : Wertung) : Wertung :=
     * @key p18/abs5/satz1 -/
 def darfUebermittelt (entgelt bezahlt : Nat) : Bool := entgelt ≤ bezahlt
 
-/-- § 18 Abs 5 Satz 2: Innerhalb von zwölf Monaten nach der ersten Untersuchung nur auf ausdrückliche Anordnung der Behörde.
+/-- § 18 Abs 5 Satz 2: Innerhalb von zwölf Monaten nach der ersten Untersuchung „nur auf ausdrückliche Anordnung der Behörde“: ohne Anordnung nein, mit ihr ist damit allein noch nichts bejaht (`offen`).
     * @key p18/abs5/satz2 -/
 def zweiteUntersuchungZulaessig (innerhalbZwoelfMonate anordnung : Bool) : Wertung :=
-  if innerhalbZwoelfMonate then ofBool anordnung else .offen
+  if innerhalbZwoelfMonate && !anordnung then .nein else .offen
 
-/-- § 18 Abs 5a: Eine nicht schlüssige oder mangelhafte Stellungnahme wird zur Verbesserung zurückgestellt; die Verbesserung kostet nichts weiter.
-    * @key p18/abs5a/satz1, p18/abs5a/satz2 -/
+/-- § 18 Abs 5a Satz 1: Eine nicht schlüssige oder aus anderen Gründen mangelhafte Stellungnahme ist zur Verbesserung zurückzustellen. Ohne einen solchen Mangel sagt der Satz nichts.
+    * @key p18/abs5a/satz1 -/
+def zurueckzustellen (nichtSchluessig sonstMangelhaft : Wertung) : Wertung :=
+  match oder nichtSchluessig sonstMangelhaft with
+  | .ja => .ja
+  | _ => .offen
+
+/-- § 18 Abs 5a Satz 2: Die Verbesserung kostet nichts weiter.
+    * @key p18/abs5a/satz2 -/
 def verbesserungZusatzCent : Nat := 0
 
 theorem untersuchung_grenzen :
     darfExplorationFuehren true false false false = true ∧ darfExplorationFuehren false true true true = true ∧
     darfExplorationFuehren false true true false = false ∧ volleUntersuchungNachScreening .ja = .ja ∧
     volleUntersuchungNachScreening .nein = .offen ∧ darfUebermittelt 48000 47999 = false ∧ darfUebermittelt 48000 48000 = true ∧
-    zweiteUntersuchungZulaessig true false = .nein ∧ zweiteUntersuchungZulaessig true true = .ja ∧
-    zweiteUntersuchungZulaessig false false = .offen ∧ faehigkeiten.length = 5 ∧ merkmaleAnpassung.length = 6 := by decide
+    zweiteUntersuchungZulaessig true false = .nein ∧ zweiteUntersuchungZulaessig true true = .offen ∧
+    zweiteUntersuchungZulaessig false false = .offen ∧ zurueckzustellen .ja .nein = .ja ∧ zurueckzustellen .nein .ja = .ja ∧
+    zurueckzustellen .nein .nein = .offen ∧ zurueckzustellen .offen .nein = .offen ∧ faehigkeiten.length = 5 ∧ merkmaleAnpassung.length = 6 := by decide
 
 /-! ## §§ 19 bis 21 Untersuchungsstellen und Ausbildung -/
 
@@ -178,16 +189,18 @@ inductive Personalfolge where
 def nachAusscheiden (taetig : Nat) : Personalfolge :=
   if taetig < 3 then .ermaechtigungEntziehen else if taetig < 6 then .binnenZwoelfMonatenErgaenzen else .keine
 
-/-- § 19 Abs 4: Inhalte des Handbuchs; Intervision mindestens acht Stunden.
-    * @key p19/abs4/satz1, p19/abs4/z1, p19/abs4/z2, p19/abs4/z3, p19/abs4/z4, p19/abs4/z5 -/
+/-- § 19 Abs 4 Z 5: Erfahrungsaustausch und Intervision im Ausmaß von mindestens acht Stunden.
+    * @key p19/abs4/z5 -/
 def intervisionMindestStunden : Nat := 8
 
 /-- § 20 Abs 1 bis 3: Stunden der Ausbildung in einer Stelle, Theorie, Explorationsgespräche, Stellungnahmen, Jahre des Ausbildners.
-    * @key p20/abs1/satz1, p20/abs1/z1, p20/abs1/z2, p20/abs2/satz1, p20/abs2/satz2, p20/abs3/satz1 -/
+    Die vier Jahre des Ausbildners prüft `ausbildnerBefugt`.
+    * @key p20/abs1/satz1, p20/abs1/z1, p20/abs1/z2, p20/abs2/satz1, p20/abs2/satz2 -/
 def ausbildungErfuellt (berufsbezeichnung : Bool) (stundenStelle stundenTheorie explorationen stellungnahmen : Nat) : Bool :=
   berufsbezeichnung && 1600 ≤ stundenStelle && 160 ≤ stundenTheorie && 100 ≤ explorationen && 150 ≤ stellungnahmen
 
-/-- § 20 Abs 3: Ausbildner, wer seit mindestens vier Jahren selbständig Stellungnahmen abgibt. -/
+/-- § 20 Abs 3: Ausbildner, wer seit mindestens vier Jahren selbständig Stellungnahmen abgibt.
+    * @key p20/abs3/satz1 -/
 def ausbildnerBefugt (jahreSelbstaendig : Nat) : Bool := 4 ≤ jahreSelbstaendig
 
 /-- § 20 Abs 4: Jährlich mindestens acht Stunden Weiterbildung, ein Fall in der Intervision, eine Supervision.
