@@ -46,6 +46,8 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 
 * **Stimmabgabe:** Enthaltungen zählen als Nein; leere Stimmzettel werden nicht mitgezählt.
 * **‚Stimmenmehrheit‘** bei § 48 Abs 5 und § 52 Abs 5 ist mehr als die Hälfte der abgegebenen gültigen Stimmen.
+* **Einladungsfristen:** ‚Zumindest zwei (vier) Wochen vor‘ ist ein bloßer Mindestabstand zum Sitzungstag; er wird nicht auf
+  einen Werktag verschoben (Gegenlesart: § 33 Abs 2 AVG entsprechend).
 * **§ 55 Abs 5:** Verfahrenszeiten vor Gericht verlängern die Frist um die Zahl ihrer Tage.
 * **Vier Wochen (§ 59 Abs 3):** Ob § 33 Abs 2 AVG verschiebt, ist offen (`fristGewahrt`).
 
@@ -194,15 +196,17 @@ example : strafeImRahmen (.geldstrafe 50000) = true ∧ strafeImRahmen (.geldstr
 example : strafeImRahmen .strengerVerweis = true := by decide
 
 /-- § 55 Abs 5: Verfolgungs- oder Vollstreckungsfrist von drei Jahren, verlängert um die Tage vor den Gerichten. -/
-def dreiJahresFristOffen (beginn tag : Datum) (tageVorGericht : Nat) : Bool :=
-  decide (tag.toTag ≤ (beginn.plusJahre 3).toTag + tageVorGericht)
+def dreiJahresFristOffen (beginn tag : Datum) (tageVorGericht : Nat) : Option Bool :=
+  if beginn.jahr < 2000 ∨ tag.jahr < 2000 then none
+  else some (decide (tag.toTag ≤ (beginn.plusJahre 3).toTag + tageVorGericht))
 
 theorem verjaehrung_am_jahrestag :
-    dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 = true ∧ dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 5⟩ 0 = false := by
+    dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 = some true ∧ dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 5⟩ 0 = some false := by
   decide +kernel
 
-example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 14⟩ 10 = true := by decide +kernel
-example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 15⟩ 10 = false := by decide +kernel
+example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 14⟩ 10 = some true := by decide +kernel
+example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 15⟩ 10 = some false := by decide +kernel
+example : dreiJahresFristOffen ⟨1999, 5, 4⟩ ⟨2001, 5, 4⟩ 0 = none := by decide +kernel
 
 /-! ## § 56, § 59: Amtsdauer, Verzicht, Wahlprüfung -/
 

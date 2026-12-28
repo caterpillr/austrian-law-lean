@@ -75,12 +75,12 @@ theorem gast_nie_jahreslizenz : lizenzAn .jahr .gast = false ∧ lizenzAn .tag .
 example : lizenzAn .jahr .keine = false ∧ lizenzAn .tag .keine = false := by decide
 
 /-- § 30 Abs 1 Satz 3 und 4: die verbrauchten Lizenzeinheiten eines Reviers. -/
-def einheiten (jahreslizenzen tageslizenzen : Nat) (selbstAusuebung : Bool) : Nat :=
-  jahreslizenzen + 2 * tageslizenzen + (if selbstAusuebung then 1 else 0)
+def einheiten (anzahlA anzahlB : Nat) (selbstAusuebung : Bool) : Nat :=
+  anzahlA + 2 * anzahlB + (if selbstAusuebung then 1 else 0)
 
 /-- § 30 Abs 1 Satz 1: Eine weitere Lizenz darf nur im Rahmen der Höchstzahl erteilt werden. -/
-def erteilbar (art : Lizenzart) (hoechstzahl jahres tages : Nat) (selbst : Bool) : Bool :=
-  decide (einheiten jahres tages selbst + (match art with | .jahr => 1 | .tag => 2) ≤ hoechstzahl)
+def erteilbar (art : Lizenzart) (hoechstzahl anzahlA anzahlB : Nat) (selbst : Bool) : Bool :=
+  decide (einheiten anzahlA anzahlB selbst + (match art with | .jahr => 1 | .tag => 2) ≤ hoechstzahl)
 
 theorem tageslizenz_zaehlt_doppelt :
     einheiten 1 4 true = 10 ∧ erteilbar .tag 10 1 4 true = false ∧ erteilbar .jahr 10 1 3 true = true := by decide
