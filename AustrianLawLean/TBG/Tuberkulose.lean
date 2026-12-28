@@ -56,6 +56,7 @@ die Teil-Inkrafttretungen zu § 54 (2002, 2014, 2016, 2020) sind nur im Text ges
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 3 TBG | `meldepflichtig`, `meldepflichtigZu`, `erreger_allein_meldepflichtig`
 
 namespace AustrianLawLean.TBG.Tuberkulose
 

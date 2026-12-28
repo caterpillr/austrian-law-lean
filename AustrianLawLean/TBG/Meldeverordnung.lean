@@ -53,6 +53,7 @@ außer Kraft). Für Diagnosen davor gibt `meldung` `offen`; die Vorgängerregel 
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 1 und § 2 TBG-MeldeV | `meldung`, `samstag_ende_offen`
 
 namespace AustrianLawLean.TBG.Meldeverordnung
 

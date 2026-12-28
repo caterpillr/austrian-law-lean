@@ -81,6 +81,7 @@ Euro-Beträgen (`NOR40021262`); `strafrahmenAm` gibt für Verstöße davor `none
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 4, 7, 9, 10, 12 GeschlKG | `meldepflicht`, `militaerNachweisRechtzeitig`, `kostentraeger`, `strafrahmenAm`
 
 namespace AustrianLawLean.GeschlKG
 
