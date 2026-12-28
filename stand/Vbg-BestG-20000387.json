@@ -80,8 +80,9 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/VbgBestG/Anlagen.lean",
+        "AustrianLawLean/VbgBestG/Grab.lean"
       ]
     },
     {
@@ -95,8 +96,9 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/VbgBestG/Gebuehren.lean",
+        "AustrianLawLean/VbgBestG/Grab.lean"
       ]
     },
     {
@@ -110,8 +112,9 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/VbgBestG/Gebuehren.lean",
+        "AustrianLawLean/VbgBestG/Grab.lean"
       ]
     },
     {
@@ -125,8 +128,9 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/VbgBestG/Gebuehren.lean",
+        "AustrianLawLean/VbgBestG/Grab.lean"
       ]
     },
     {
@@ -170,8 +174,9 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/VbgBestG/Anlagen.lean",
+        "AustrianLawLean/VbgBestG/Grab.lean"
       ]
     },
     {
@@ -203,7 +208,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Bestimmung.lean"
+        "AustrianLawLean/VbgBestG/Bestimmung.lean",
+        "AustrianLawLean/VbgBestG/Leiche.lean"
       ],
       "notiz": "Abs 2 und 6: Bestimmungsrecht und Reihenfolge"
     },
@@ -218,9 +224,443 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgBestG/Bestimmung.lean"
+        "AustrianLawLean/VbgBestG/Bestimmung.lean",
+        "AustrianLawLean/VbgBestG/Leiche.lean"
       ],
       "notiz": "Abs 7: Urne außerhalb eines Friedhofes"
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40005452",
+      "hash": "sha256:53f87a62b43c8423110b7fdc40882139b456aa1c54a91041e34f662c44f2f213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40040926",
+      "hash": "sha256:b048e4deaad9ec24114075557b3275bfb17e5b8dfc2f5a3324ceef2df5708df5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ],
+      "historisch": [
+        "LVB40033023"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40040927",
+      "hash": "sha256:65697ae3349521b90bd4c5537515de6693ce57ff1107b8596bb37d94fe6a4b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40005458",
+      "hash": "sha256:a2255455cdaf411740a14fbbfb993dcf4603a2b3b928014f7d38989716d36595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40005460",
+      "hash": "sha256:8362fb0dd860cf1fc1b90c103dcbc3694fc4493409c13f3808d6d2b432b747b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40005462",
+      "hash": "sha256:2d8352b9958654f5244a6279bab0224a86bf745feb31b88661b0afe7856b2cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40033027",
+      "hash": "sha256:08b1e40f47903fa8f4d8c0eac4d4b5828bbe289e6980f4f1d6f5ac2f6b256e53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ],
+      "historisch": [
+        "LVB40005463"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40005428",
+      "hash": "sha256:7e9dc1b1f59f46050c1153e6c28cf1c25096734d116b3a17d7fed91cc3edafa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Leiche.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40005451",
+      "hash": "sha256:2c856f9ad786ef4a8de2812dd9b7968fc2ef3dc34c2a659c558cbf441bf93b4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40005469",
+      "hash": "sha256:e02b7cf64537a2702ec6ef93a2b0be85e1fc901ebeccf7a92b1b10b7d6dd3d33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40005470",
+      "hash": "sha256:861813d21e37df423b6e3c6a1019bc3bae1fb9bfccf84e54ad5a3250a641ead5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LVB40005430",
+      "hash": "sha256:5661b2cac5f609d19b24d3095f1887375860362d3a8640a4f8e7f2217af28c88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40005431",
+      "hash": "sha256:d08f35a40fd8a8023ae4f17f8d5362856d950f59de8d34129516fe4ce0aa36bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40005433",
+      "hash": "sha256:41e7e1514eae95fa9d5cf980829aa5b19cd908a1bba23c48cdfed18e62c7ad77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40005473",
+      "hash": "sha256:601c5ad29570d71a4298e861a03d1de4027459b5b5ea9f9827a7c074e24a1ec4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40005474",
+      "hash": "sha256:27850ae130e3f398146e666d944c097719a43b6cf9038f669d60a0fb8ee31c59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LVB40005443",
+      "hash": "sha256:a6d3508be5370166c07f798e07f495e93ed111fdf125ebae2cd5ede8c1635f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LVB40005444",
+      "hash": "sha256:5cd0f68d785f12d5675e221702196fc77467424b763c2f147f6aa7a09035e395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LVB40005445",
+      "hash": "sha256:6b446edfaf23f34a18124aafd331a68064eb9f4435c39a29a36737ba5feb1604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LVB40005447",
+      "hash": "sha256:6fe396f1b227258e98dad3b6f80f9229fdc33249fe0411713a53bc6f0985c7f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LVB40042293",
+      "hash": "sha256:60a158173ac1781bd714314d07dcb5724651118c36add1b62290937bdddc90fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LVB40005437",
+      "hash": "sha256:4d397280f78e96ce1e3a146667e5d9a9ba4ac2f3f52b1737a5edca1b1f629fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LVB40005476",
+      "hash": "sha256:5c6a4fa616b9996556384766024534cdd451611eaead0fde9e1fc62a9cca9dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ],
+      "historisch": [
+        "LVB40024496"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LVB40005477",
+      "hash": "sha256:2816ae39e12ca8583e9f2992043261a41375318a5c11734103383e1c1e84ded3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LVB40005478",
+      "hash": "sha256:3587b886eb63756842b1820ef5275faf672acddf9eefe974d346f339d2ddffd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LVB40005479",
+      "hash": "sha256:d1a25d3792a3f4630765b18a5463e083cb64b8018e2997be62f206d6dda23183",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LVB40005480",
+      "hash": "sha256:0eccb71edad78c6deeadccbf149b06252eef8d2e067f4af0f418d8a5a366f0e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LVB40005441",
+      "hash": "sha256:777ad1eff7dbe542fa2e59f88c5c1f4d88a880d5f63d7f04ca11c555c9aed54b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "gesetzesnummer": "20000387",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LVB40005442",
+      "hash": "sha256:c91772e1af0712e938beab482c93d1172eebad26ee9225367a85b0a7cddf6468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vbg. BestG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. BestG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Gebuehren.lean"
+      ]
     }
   ]
 }

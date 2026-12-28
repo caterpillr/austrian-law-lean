@@ -305,7 +305,12 @@ inductive Entziehung where
   deriving DecidableEq, Repr
 
 /-- Entziehung wegen Geschwindigkeitsüberschreitung nach § 7 Abs 3 Z 3 lit a und Z 4, § 26 Abs 2a
-    und 3 FSG. -/
+    und 3 FSG.
+@key 10012723/p26/abs3/satz1
+@key 10012723/p26/abs3/z1
+@key 10012723/p26/abs3/z2
+@key 10012723/p26/abs3/s1/satz1
+@key 10012723/p26/abs3/s1/satz2 -/
 def entziehung (s : Strassenart) (ueberschreitung : Nat) (u : Umstaende) : Entziehung :=
   let z3 := schwelleZ3 s < ueberschreitung
   let z4 := schwelle2e s < ueberschreitung && u.technischGemessen

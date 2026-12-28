@@ -58,7 +58,7 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG §24“ (658 Treffer, nur die er
 
 ## Nicht modelliert
 
-* Die Befugnis, ‚begleitende Maßnahmen‘ oder ein Gutachten auch ohne Pflichtfall anzuordnen (Ermessen), und § 26 Abs 4 Satz 2: Bei der ersten Entziehung nach § 26 Abs 3 sind außer für Probeführerscheinbesitzer keine begleitenden Maßnahmen zulässig.
+* Die Befugnis, ‚begleitende Maßnahmen‘ oder ein Gutachten auch ohne Pflichtfall anzuordnen (Ermessen). § 26 Abs 4 Satz 2 (keine begleitenden Maßnahmen bei der ersten Entziehung nach § 26 Abs 3 außer für Probeführerscheinbesitzer) steht in `FSG/Entziehungsdauer26`.
 * @nicht-modelliert 10012723/p24/abs3/satz1: Befugnis der Behörde im Einzelfall ohne Tatbestandsvoraussetzung (Ermessen).
 * @nicht-modelliert 10012723/p24/abs3/s1/satz2: Befugnis, im Gutachten Stellungnahmen aufzutragen (Ermessen).
 * @nicht-modelliert 10012723/p24/abs5: Ermächtigte Einrichtungen und Verordnungsermächtigung ohne Zahl, Frist oder Ausnahme.
@@ -355,20 +355,24 @@ inductive Anordnung where
   | coaching
   /-- § 24 Abs 4: rechtskräftiger Aufforderungsbescheid (Untersuchung, Befunde oder neue Fahrprüfung). -/
   | aufforderung (rechtskraeftig : Bool)
+  /-- § 30b Abs 5: besondere Maßnahme des Vormerksystems. -/
+  | besondereMassnahme30b
   deriving DecidableEq, Repr
 
-/-- Ist zu entziehen? Ja, wenn die Anordnung nicht befolgt wurde und die Frist abgelaufen ist; bei Nachschulung (Probeführerschein) und fehlender Stufe auch, wenn die Mitarbeit unterlassen wurde. Bei der Aufforderung nur, wenn der Bescheid rechtskräftig ist. Die Antwort gilt bis zur Befolgung.
+/-- Ist zu entziehen? Ja, wenn die Anordnung nicht befolgt wurde und die Frist abgelaufen ist; bei Nachschulung (Probeführerschein), fehlender Stufe und besonderer Maßnahme (§ 30b Abs 5) auch, wenn die Mitarbeit unterlassen wurde. Bei der Aufforderung nur, wenn der Bescheid rechtskräftig ist. Die Antwort gilt bis zur Befolgung.
     * @key 10012723/p24/abs3/s1/satz5
     * @key 10012723/p24/abs3/s1/satz6
     * @key 10012723/p24/abs3/s1/satz9
     * @key 10012723/p24/abs3/s1/satz10
-    * @key 10012723/p24/abs4/satz3 -/
+    * @key 10012723/p24/abs4/satz3
+    * @key 10012723/p30b/abs5 -/
 def entziehenBisBefolgung (a : Anordnung) (fristAbgelaufen mitarbeitUnterlassen befolgt : Bool) : Bool :=
   !befolgt && match a with
   | .nachschulungProbe => fristAbgelaufen || mitarbeitUnterlassen
   | .stufe _ => fristAbgelaufen || mitarbeitUnterlassen
   | .coaching => fristAbgelaufen
   | .aufforderung r => r && fristAbgelaufen
+  | .besondereMassnahme30b => fristAbgelaufen || mitarbeitUnterlassen
 
 theorem fsg_entziehen_bis_befolgung :
     entziehenBisBefolgung .coaching true false false = true ∧ entziehenBisBefolgung .coaching false true false = false ∧ entziehenBisBefolgung .coaching true false true = false ∧
@@ -376,7 +380,9 @@ theorem fsg_entziehen_bis_befolgung :
     entziehenBisBefolgung .nachschulungProbe false false false = false ∧ entziehenBisBefolgung .nachschulungProbe false true true = false ∧
     entziehenBisBefolgung (.aufforderung false) true false false = false ∧ entziehenBisBefolgung (.aufforderung true) true false false = true ∧
     entziehenBisBefolgung (.aufforderung true) false true false = false ∧ entziehenBisBefolgung (.stufe .B) true false false = true ∧
-    entziehenBisBefolgung (.stufe .B) false true false = true ∧ entziehenBisBefolgung (.stufe .B) false false false = false := by
+    entziehenBisBefolgung (.stufe .B) false true false = true ∧ entziehenBisBefolgung (.stufe .B) false false false = false ∧
+    entziehenBisBefolgung .besondereMassnahme30b false true false = true ∧ entziehenBisBefolgung .besondereMassnahme30b true false false = true ∧
+    entziehenBisBefolgung .besondereMassnahme30b true true true = false ∧ entziehenBisBefolgung .besondereMassnahme30b false false false = false := by
   decide
 
 /-- Abs 3 Schlussteil Satz 7 (nach Satz 6): Entzogen wird die Klasse der Stufe; trifft das B, gehen die schweren Klassen mit.

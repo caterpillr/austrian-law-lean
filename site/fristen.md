@@ -54,6 +54,8 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Lenkberechtigung für Lkw oder Bus (C, D) verlängern | 5 Jahre | Entscheidung der Behörde | rückt nicht | Die Berechtigung endet | [§ 17a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277407/NOR40277407.html) · [Modell](AustrianLawLean/FSG/Gueltigkeit17a.lean) |
 | Gültigkeit des internationalen Führerscheins nach dem Wiener Übereinkommen (ausgestellt ab dem 1. September 2026) | 3 Jahre | Datum der Ausfertigung | rückt nicht | Er gilt nicht mehr; nach den Übereinkommen von Paris und Genf schon nach einem Jahr. Wurde Ihr Schein vor dem 1. September 2026 ausgestellt, galt er nach altem Recht nur ein Jahr; ob er seither wieder gilt, ist offen | [§ 33 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277415/NOR40277415.html) · [Modell](AustrianLawLean/FSG/AndereDokumente32.lean) |
 | Mit dem Heeresführerschein den zivilen Führerschein beantragen | 1 Jahr | Ausscheiden aus Bundesheer oder Heeresverwaltung | nicht sicher, früher handeln | Kein Antrag mehr mit dem Heeresführerschein | [§ 22 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277347/NOR40277347.html) · [Modell](AustrianLawLean/FSG/Heer22.lean) |
+| Als Heeresfahrlehrer die zivile Fahrlehrberechtigung beantragen (Heeresfahrschullehrer brauchen dafür noch ein Ausbildungsmodul) | 1 Jahr | Ausscheiden aus der Fachverwendung beim Verteidigungsministerium | nicht sicher, früher handeln | Kein Antrag mehr ohne die gewöhnliche Ausbildung | [§ 116 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279601/NOR40279601.html) · [Modell](AustrianLawLean/KFG/Fahrlehrer.lean) |
+| Übungsfahrten mit Vater, Mutter oder einem anderen eingetragenen Begleiter, auch L17 (im Bescheid kann weniger stehen) | 18 Monate | Erteilung der Bewilligung | rückt nicht | Sie dürfen nicht mehr üben; für denselben Führerschein gibt es keine zweite Bewilligung | [§ 122 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251928/NOR40251928.html) · [Modell](AustrianLawLean/KFG/Uebungsfahrten.lean) |
 | Offene Rechnung eines Spitals in Tirol: Einspruch gegen den Rückstandsausweis (amtliche Aufstellung der Schuld, gegen Patient oder Begleitperson) | 2 Wochen | Zustellung | nicht sicher, früher handeln | Der Ausweis kann zwangsweise eingetrieben werden | [§ 43 Tir KAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40043619/LTI40043619.html) · [Modell](AustrianLawLean/TirKAG/Gebuehren.lean) |
 | Nationalratswahl: Sie fehlen im Wählerverzeichnis oder stehen falsch darin (Berichtigungsantrag bei der Gemeinde, solange das Verzeichnis aufliegt) | 30 Tage | Stichtag der Wahl | rückt nicht | Wer nicht im Verzeichnis steht, kann nicht wählen | [§ 28 NRWO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188340/NOR40188340.html) · [Modell](AustrianLawLean/NRWO/Waehlerverzeichnis.lean) |
 | Nationalratswahl: Beschwerde gegen die Entscheidung über das Wählerverzeichnis (schriftlich bei der Gemeinde) | 2 Tage | Zustellung | rückt nicht | Die Entscheidung bleibt bestehen | [§ 32 NRWO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152564/NOR40152564.html) · [Modell](AustrianLawLean/NRWO/Waehlerverzeichnis.lean) |
@@ -136,6 +138,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
+* **Vormerkungen:** Die Folgen des Vormerksystems, etwa eine Nachschulung oder ein anderer Kurs, treten nur ein, wenn die Delikte innerhalb von zwei Jahren
+  begangen wurden. Kommt in diesen zwei Jahren ein zweites Delikt dazu, verlängert sich der Zeitraum auf drei Jahre. Das ist keine Frist zum Handeln
+  ([§ 30a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277414/NOR40277414.html), [Modell](AustrianLawLean/FSG/Vormerksystem.lean)).
 * **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
   Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).
   Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
@@ -413,6 +418,13 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Sie keine Bewilligung, müssen Sie sie spätestens nach zwölf Monaten abgeben, nach einer Ablehnung binnen zwei Wochen. Für Waffen, die
   Ihnen schon vor dem 28. April 2026 gehört haben, ist das hier nicht geprüft
   ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
+* **Grabstein nach dem Ende des Grabrechts:** In Niederösterreich entfernen Sie ihn binnen vier Monaten ab der Kundmachung der Gemeinde, sonst
+  gehört er der Gemeinde. In Vorarlberg haben Sie drei Monate ab dem Erlöschen, danach entfernt die Gemeinde ihn auf Ihre Kosten; das gilt nicht
+  für Grabsteine, die die Gemeinde beigestellt hat ([§ 29 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 40 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005436/LVB40005436.html), [Modell](AustrianLawLean/NOeBestG/Grabstellen.lean), [Modell](AustrianLawLean/VbgBestG/Grab.lean)).
+* **Grab verlängern in Niederösterreich:** Die Gemeinde verständigt Sie mindestens sechs Monate vor dem Ablauf. Die Gebühr für die Verlängerung
+  zahlen Sie bis zum Ende der laufenden Zeit, sonst erlischt Ihr Recht am Grab ([§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 38 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046261/LNO40046261.html), [Modell](AustrianLawLean/NOeBestG/Gebuehren.lean)).
+* **Friedhofsgebühr in Vorarlberg:** Sie ist einen Monat nach der Zustellung des Bescheides zu zahlen. Kommt er am Montag, 1. März 2027, ist das
+  Donnerstag, 1. April ([§ 50 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005441/LVB40005441.html), [Modell](AustrianLawLean/VbgBestG/Gebuehren.lean)).
 
 **Beispiel:** Ein Angehöriger ist am 12. März 2026 gestorben, Sie haben die nötigen Tatsachen bald gewusst. Die drei Jahre für den Pflichtteil
 beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
@@ -427,6 +439,8 @@ beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.
 | Andere Forderungen, wenn Gesetz oder Vertrag nichts Kürzeres bestimmt | 30 Jahre | erste Möglichkeit, das Recht auszuüben | nächster Werktag, der 24.12. zählt | Das Recht ist verjährt | [§ 1478 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019224/NOR12019224.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungKlage.lean) |
 
 * **Lohn, Miete und Honorare** verjähren in drei Jahren ([§ 1486 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html)).
+* **Betriebsrat klagt auf Feststellung** (für mindestens drei Betroffene): Beruht Ihr Anspruch auf demselben Sachverhalt und kommt die Klage
+  vor Ablauf Ihrer Frist, ist die Frist gehemmt. Nach dem Ende bleiben zumindest drei Monate, bei einer kürzeren ursprünglichen Frist diese ([§ 54 Abs 5 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12015045/NOR12015045.html), [Modell](AustrianLawLean/ASGG/Feststellung54.lean)).
 * **Kürzer** kann es beim Schadenersatz sein: Gegen den Staat (Amtshaftung) ist spätestens nach 10 Jahren Schluss
   ([§ 6 AHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html)), und Ansprüche aus Produkthaftung erlöschen 10 Jahre, nachdem das Produkt in den Verkehr gebracht wurde
   ([§ 13 PHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html)).

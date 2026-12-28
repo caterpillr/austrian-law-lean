@@ -1208,6 +1208,279 @@
       "dateien": [
         "AustrianLawLean/KFG/Sonderfahrzeuge.lean"
       ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40251928",
+      "hash": "sha256:9facb91d2a64b82af3c3134f97e8c2b45615644ee2bb7dda3925ffcdc72fa329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Uebungsfahrten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "122a",
+      "dokumentnummer": "NOR40213201",
+      "hash": "sha256:19b07fcf6e0b99fc1d80e6477ba096994068aea1f56947b3c2a2b79b8f315583",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Lehrfahrten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40251916",
+      "hash": "sha256:9889038eb400c7be1512c0c2514b47a12e9c172615a2fc870dd3d2666d7978ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "108a",
+      "dokumentnummer": "NOR40213191",
+      "hash": "sha256:d5c3fa69dbd52d88154bee0c9e2da5bfd9a27e430b0174f9f74ef9b24d4f9552",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40279597",
+      "hash": "sha256:6e8d1d7dbcf4e20e17f36966320b1bbf3f295cf48fb00053f0e8ebf7fc6601c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40147637",
+      "hash": "sha256:0d3b38268e3c1d59d62c34222ab8d27fbbc8b616238f1e51a6475d59a5e9143d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40251917",
+      "hash": "sha256:05ea0fce2ae7e20300438d3c1b35d6e59b033781ad4b48feb5bc8e45d48f6eec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40279598",
+      "hash": "sha256:55776aae3a12691754a26a024b47086c952429b4a353a442c86ba62eaa873cfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40279599",
+      "hash": "sha256:930ea33f69a51de1bba5a86d3a044cf31ce6278d24d06b9e5917b457e4109eec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40251923",
+      "hash": "sha256:a9f94bdb9721ad32a79ced8acf7a0830aa8f5303e677e96c77a40bec916793d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40277052",
+      "hash": "sha256:72e526f6f80baafcc705dd5dbf0297a6bdeee1c56af8345ac1578b5e775f72fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Schulfahrten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40279601",
+      "hash": "sha256:3a5034eb8b7cfe56b04c837c0d31c1788a02d70e8f6a9ab3699bca9ad5082346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40277056",
+      "hash": "sha256:1637e79ec13780e8acdf84f07152c77c8147ec9214702181cf53af63a4d07a58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40251926",
+      "hash": "sha256:38111120836e60975263da8c14d9f6ada251c14580c1082621b6564d5a70fa0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40251927",
+      "hash": "sha256:a8ab4ed8146270346425b9025e06a8027fb97e2f14cf6f05cbf425b8fdef7fed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/AusbildungSonderfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40213199",
+      "hash": "sha256:2e724f7bd2dada5e55f8d4b808a43e813b0db36e3bf3b597c196c7a9bee71f58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/AusbildungSonderfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40213200",
+      "hash": "sha256:df3f35b648e3b33a7fabb83c1067e10feffc71bba69e823a452259937dec504a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/AusbildungSonderfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "114a",
+      "dokumentnummer": "NOR40277053",
+      "hash": "sha256:9f3e0b329875cf2ec5198aa6124bed4d470cc0aca2cdeb8bf1aabaf2c66e0bb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschuldatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "114b",
+      "dokumentnummer": "NOR40279600",
+      "hash": "sha256:4145c569187329c273d62a7808292bc5bc069066b4cadfed492dddee53ac3dca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschuldatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40279610",
+      "hash": "sha256:a8c60a84c276fd70daf967a640e9dc5557f17a54c306decb15f45ed2a46b4798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "123a",
+      "dokumentnummer": "NOR40279603",
+      "hash": "sha256:55c42899604cb3a76f13ee0235ca32cfff3303e9645e2b5bb7513147a2c02abc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Zustaendigkeit.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1514,6 +1787,190 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Mitfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §108",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §108",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §108a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §109",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §109",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §110",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §111",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §111",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §112",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §112",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §113",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §113",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §114",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Schulfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §114",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Schulfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §114",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Schulfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §115",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrschulbetrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §116",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §117",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §118",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrlehrer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §122",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Uebungsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §123",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §123",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zustaendigkeit.lean"
       ]
     },
     {
