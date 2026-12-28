@@ -72,7 +72,6 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 * @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren: Eingabe `anhaengig` in `MTDG/Anerkennung.lean`.
 * @nicht-modelliert 20012653/p59/abs5: in `MTDG/Pflichten.lean`.
 * @nicht-modelliert 20012653/p60/abs1: Inkrafttreten am 1. September 2024: als `inkrafttreten` geführt.
-* @nicht-modelliert 20012653/p60/abs2: §§ 4 ff Z 4 (Verordnung von Arzneimitteln) erst ab 1. September 2025: in `MTDG/Kompetenzen.lean`.
 * @nicht-modelliert 20012653/p60/abs3: Außerkrafttreten des MTD-Gesetzes 1992 mit Ausnahme seines § 3 Abs 5: Folge für das alte Gesetz.
 * @nicht-modelliert 20012653/p60/abs4: Außerkrafttreten von § 3 Abs 5 MTD-Gesetz 1992 am 31. August 2027: das alte Gesetz ist nicht gelesen.
 * @nicht-modelliert 20012653/p57/abs1/satz1: Strafrahmen bis 5 000 Euro: `MTDG.Berechtigung.hoechststrafeMTDG`.

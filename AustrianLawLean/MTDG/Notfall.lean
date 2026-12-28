@@ -22,7 +22,7 @@ Die §§ 26, 32 und 33 gelten seit 1. September 2024 (§ 60 Abs 1). Funktionen m
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 (Norm „MTD-Gesetz §2“, Suchworte „MTD-Gesetz“ und „MTD-Gesetz Anordnung“; Justiz, VwGH, VfGH): zu den
+Abgefragt am 28. Dezember 2026 (Norm ‚MTD-Gesetz §2‘, Suchworte ‚MTD-Gesetz‘ und ‚MTD-Gesetz Anordnung‘; Justiz, VwGH, VfGH): zu den
 Notfallregeln wurde kein Rechtssatz gefunden.
 
 ## Befunde
@@ -80,37 +80,45 @@ def genannteSofortmassnahme : Massnahme → Bool
   | .andere => false
 
 /-- § 26 Abs 1 Z 2: darf die Maßnahme nach der Notfallkompetenz eigenverantwortlich (ohne Anordnung) durchgeführt werden?
-`lebensrettend`: ist sie im Fall eine lebensrettende Sofortmaßnahme? (Die genannten sind es als Beispiel; andere sind eine Wertung.)
+`notfall`: liegt ein Notfall vor? Ohne Notfall gibt die Notfallkompetenz nichts. `lebensrettend`: ist eine nicht genannte Maßnahme im
+Fall eine lebensrettende Sofortmaßnahme? Die genannten sind es im Notfall (§ 26 Abs 2, *Lesart*).
 `arztVerfuegbar`: steht eine Ärztin oder ein Arzt zur Verfügung? Dann gibt diese Kompetenz nichts („solange und soweit“); andere
 Befugnisse, etwa aus einer Anordnung, sind damit nicht geprüft. `none` vor dem 1. September 2024.
 @key 20012653/p26/abs1/z2
 @key 20012653/p26/abs2 -/
-def sofortmassnahmeErlaubt (stichtag : Datum) (m : Massnahme) (arztVerfuegbar : Bool) (lebensrettend : Wertung := .offen) :
+def sofortmassnahmeErlaubt (stichtag : Datum) (notfall : Bool) (m : Massnahme) (arztVerfuegbar : Bool)
+    (lebensrettend : Wertung := .offen) :
     Option Wertung :=
   abStichtag inkrafttreten stichtag
-    (if arztVerfuegbar then .nein else if genannteSofortmassnahme m then .ja else lebensrettend)
+    (if !notfall || arztVerfuegbar then .nein else if genannteSofortmassnahme m then .ja else lebensrettend)
 
 /-- § 26 Abs 1 Z 2 letzter Halbsatz: Wer eine Sofortmaßnahme durchführt, hat die unverzügliche Verständigung einer Ärztin oder eines
 Arztes zu veranlassen. `none` vor dem 1. September 2024. -/
 def verstaendigungZuVeranlassen (stichtag : Datum) (sofortmassnahmeDurchgefuehrt : Bool) : Option Wertung :=
   abStichtag inkrafttreten stichtag (if sofortmassnahmeDurchgefuehrt then .ja else .offen)
 
-/-- Steht eine Ärztin oder ein Arzt zur Verfügung, gibt die Notfallkompetenz nichts, gleich welche Maßnahme. -/
-theorem arzt_verfuegbar_nichts_aus_26 (tag : Datum) (m : Massnahme) (l : Wertung)
-    (h : Datum.lt tag inkrafttreten = false) : sofortmassnahmeErlaubt tag m true l = some .nein := by
+/-- Ausgewiesen: Steht eine Ärztin oder ein Arzt zur Verfügung, gibt die Notfallkompetenz nichts, gleich welche Maßnahme. -/
+theorem arzt_verfuegbar_nichts_aus_26 (tag : Datum) (n : Bool) (m : Massnahme) (l : Wertung)
+    (h : Datum.lt tag inkrafttreten = false) : sofortmassnahmeErlaubt tag n m true l = some .nein := by
   simp [sofortmassnahmeErlaubt, abStichtag, h]
 
-/-- Eine genannte Maßnahme ist ohne verfügbaren Arzt erlaubt, auch wenn die Wertung offen ist. -/
+/-- Ohne Notfall gibt die Notfallkompetenz nichts, auch keine genannte Maßnahme. -/
+theorem ohne_notfall_nichts_aus_26 (tag : Datum) (m : Massnahme) (a : Bool) (l : Wertung)
+    (h : Datum.lt tag inkrafttreten = false) : sofortmassnahmeErlaubt tag false m a l = some .nein := by
+  simp [sofortmassnahmeErlaubt, abStichtag, h]
+
+/-- Ausgewiesen: Im Notfall ist eine genannte Maßnahme ohne verfügbaren Arzt erlaubt, unabhängig von der Wertung. -/
 theorem genannt_ohne_arzt_ja (tag : Datum) (m : Massnahme) (l : Wertung) (h : Datum.lt tag inkrafttreten = false)
-    (hm : genannteSofortmassnahme m = true) : sofortmassnahmeErlaubt tag m false l = some .ja := by
+    (hm : genannteSofortmassnahme m = true) : sofortmassnahmeErlaubt tag true m false l = some .ja := by
   simp [sofortmassnahmeErlaubt, abStichtag, h, hm]
 
-example : sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ (.defibrillation true) false = some .ja ∧
-    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ (.defibrillation false) false = some .offen ∧
-    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ .sauerstoff true = some .nein ∧
-    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ .andere false .nein = some .nein ∧
-    sofortmassnahmeErlaubt ⟨2024, 8, 31⟩ .sauerstoff false = none ∧
-    sofortmassnahmeErlaubt ⟨2024, 9, 1⟩ .sauerstoff false = some .ja ∧
+example : sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true (.defibrillation true) false = some .ja ∧
+    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true (.defibrillation false) false = some .offen ∧
+    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true .sauerstoff true = some .nein ∧
+    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true .andere false .nein = some .nein ∧
+    sofortmassnahmeErlaubt ⟨2024, 8, 31⟩ true .sauerstoff false = none ∧
+    sofortmassnahmeErlaubt ⟨2024, 9, 1⟩ true .sauerstoff false = some .ja ∧
+    sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ false .sauerstoff false = some .nein ∧
     verstaendigungZuVeranlassen ⟨2026, 12, 28⟩ true = some .ja ∧
     verstaendigungZuVeranlassen ⟨2026, 12, 28⟩ false = some .offen := by decide +kernel
 
@@ -127,7 +135,7 @@ def arztBeizuziehen (stichtag : Datum) (gefahr risiko : Bool) (jedeGenuegt : Wer
   abStichtag inkrafttreten stichtag
     (if gefahr && risiko then .ja else if gefahr || risiko then Wertung.oder jedeGenuegt .offen else .offen)
 
-/-- Treffen beide Ziffern zu, ist die Pflicht gegeben; trifft keine zu, sagt der Absatz nichts. -/
+/-- Ausgewiesen: Treffen beide Ziffern zu, ist die Pflicht gegeben; trifft keine zu, sagt der Absatz nichts. -/
 theorem beide_ziffern_ja_keine_offen (w : Wertung) :
     arztBeizuziehen ⟨2026, 12, 28⟩ true true w = some .ja ∧ arztBeizuziehen ⟨2026, 12, 28⟩ false false w = some .offen := by
   cases w <;> decide +kernel
@@ -149,7 +157,7 @@ example : informationspflichtErfuellt true true false true = some true ∧ infor
     informationspflichtErfuellt true true true false = some true ∧ informationspflichtErfuellt false true false false = none ∧
     informationspflichtErfuellt true false true true = none := by decide
 
-/-- Von den drei Regeln ist nach § 57 Abs 1 Z 4 nur die Verletzung des § 32 strafbar; § 26 und § 33 nennt Z 4 nicht. -/
+/-- Ausgewiesen: Von den drei Regeln ist nach § 57 Abs 1 Z 4 nur die Verletzung des § 32 strafbar; § 26 und § 33 nennt Z 4 nicht. -/
 theorem nur_32_strafbar :
     Ausuebung.nachZ4Strafbar 32 3 = true ∧ Ausuebung.nachZ4Strafbar 26 1 = false ∧ Ausuebung.nachZ4Strafbar 33 2 = false := by
   decide

@@ -6,7 +6,8 @@ import AustrianLawLean.MTDG.Kompetenzen
 Fassung: RIS, geltende Fassung am 28. Dezember 2026. Bundesgesetz über die gehobenen medizinisch-therapeutisch-diagnostischen
 Gesundheitsberufe (MTD-Gesetz 2024), BGBl. I Nr. 100/2024, Gesetzesnummer `20012653`. Dokumentnummern: § 5 (`NOR40264010`),
 § 8 (`NOR40264013`), § 11 (`NOR40264016`), § 14 (`NOR40264019`), § 17 (`NOR40264022`), § 20 (`NOR40264025`), § 23 (`NOR40264028`),
-§ 6 (`NOR40264011`), § 12 (`NOR40264017`), § 18 (`NOR40264023`).
+§ 6 (`NOR40264011`), § 9 (`NOR40264014`), § 12 (`NOR40264017`), § 15 (`NOR40264020`), § 18 (`NOR40264023`), § 21 (`NOR40264026`),
+§ 24 (`NOR40264029`).
 
 Zitate (am 28. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 5 Abs 1 MTD-Gesetz 2024:** „werden vorbehaltlich § 6 nach ärztlicher oder zahnärztlicher Anordnung eigenverantwortlich tätig.“
@@ -52,10 +53,13 @@ Die §§ 5, 8, 11, 14, 17, 20 und 23 gelten seit 1. September 2024 (§ 60 Abs 1)
 ## Annahmen
 
 * *Lesart:* ‚Ärztliche Anordnung‘ umfasst die zahnärztliche nicht, weil dasselbe Gesetz an anderen Stellen ‚ärztlicher oder zahnärztlicher‘
-  sagt (§§ 5, 8, 14, 20, 23).
+  sagt (§§ 5, 8, 14, 20, 23). Materialien nicht gelesen.
 * Eine bloße generelle Überweisung ist nach dem Wortlaut nicht geregelt; der Rechtssatz zum alten Gesetz verneint sie. Das Modell gibt
   dafür `.offen`.
 * ‚Gesundheitsförderung, Primär- und Sekundärprävention‘ ist eine Eingabe.
+* Die Anordnungsregeln gelten den Tätigkeiten der Kompetenzbereiche (§§ 4 bis 24); die allgemeinen Kompetenzen (§ 25) und die
+  Notfallkompetenz (§ 26) sind damit nicht beurteilt.
+* Beim Weiterdelegieren ist nicht geprüft, ob die Tätigkeit zum Tätigkeitsbereich der Assistenz nach dem MABG gehört.
 
 ## Nicht modelliert
 
@@ -100,6 +104,7 @@ def anordnungNoetig (b : Beruf) (praevention : Bool) : Bool :=
   | _ => !praevention
 
 /-- Nennt der Beruf die Anordnung dieser Person? Ergotherapie (§ 11) und Orthoptik (§ 17) nennen nur die ärztliche.
+*Lesart:* Die zahnärztliche Anordnung ist dort keine ärztliche (`zahnarzt_lesarten`).
 @key 20012653/p5/abs1
 @key 20012653/p8/abs1
 @key 20012653/p11/abs1
@@ -114,7 +119,7 @@ def anordnerPasst (b : Beruf) : Anordner → Bool
 /-- Darf die Tätigkeit nach den Regeln der Anordnung eigenverantwortlich ausgeübt werden? Braucht sie keine, `ja`; fehlt sie oder kommt
 sie von der falschen Person, `nein`; eine bloße generelle Überweisung bleibt `offen` (RS0106558 verneint sie zum alten Gesetz). `none` vor
 dem 1. September 2024. Ob die Person zur Berufsausübung berechtigt ist (§ 27) und ob die Tätigkeit zum Kompetenzbereich gehört, ist
-davon unabhängig. Die Verordnung nach §§ 6 ff kann Verabreichungen ohne Anordnung erlauben: `verordnenOhneAnordnung`. -/
+davon unabhängig. Die Verordnung nach §§ 6 ff kann Verabreichungen ohne Anordnung erlauben: `verordnenOhneAnordnung`. Gemeint sind Tätigkeiten der §§ 4 bis 24; die §§ 25 und 26 beurteilt die Funktion nicht. -/
 def anordnungGenuegt (stichtag : Datum) (b : Beruf) (praevention : Bool) (a : Option Anordnung) : Option Wertung :=
   abStichtag inkrafttreten stichtag
     (if anordnungNoetig b praevention then
@@ -130,12 +135,12 @@ theorem ohne_anordnung_nur_praevention (b : Beruf) (p : Bool) :
       p = true ∧ b ≠ .biomedizinischeAnalytik ∧ b ≠ .radiologietechnologie := by
   cases b <;> cases p <;> decide
 
-/-- Eine fehlende Anordnung ergibt ohne Präventionsbereich für jeden Beruf `nein`. -/
+/-- Ausgewiesen: Eine fehlende Anordnung ergibt ohne Präventionsbereich für jeden Beruf `nein`. -/
 theorem ohne_anordnung_nein (b : Beruf) :
     anordnungGenuegt ⟨2026, 12, 28⟩ b false none = some .nein := by
   cases b <;> decide +kernel
 
-/-- Die zahnärztliche Anordnung genügt genau für die Berufe außer Ergotherapie und Orthoptik. -/
+/-- Ausgewiesen: Die zahnärztliche Anordnung genügt genau für die Berufe außer Ergotherapie und Orthoptik. -/
 theorem zahnarzt_genuegt_gdw (b : Beruf) :
     anordnerPasst b .zahnarzt = true ↔ b ≠ .ergotherapie ∧ b ≠ .orthoptik := by
   cases b <;> decide
@@ -152,6 +157,7 @@ example : anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.za
 /-! ## Weiterverordnen und Verordnen ohne Anordnung (§§ 6, 9, 12, 15, 18, 21, 24) -/
 
 /-- **Weiterverordnen** nach ärztlicher oder zahnärztlicher Anordnung (Z 1 der Verordnungsermächtigungen), für alle sieben Berufe.
+`anordnung`: wer angeordnet hat; ärztlich und zahnärztlich zählen gleich (`weiterverordnen_zahnarzt_wie_arzt`).
 `erfasst`: Die Verordnung erlaubt dieses Mittel in diesem Bereich. Ohne Anordnung `nein` (das ist dann die Z 2). `none` vor dem
 1. September 2024, `nein` vor dem 1. September 2025.
 @key 20012653/p6/z1
@@ -161,9 +167,9 @@ example : anordnungGenuegt ⟨2026, 12, 28⟩ .physiotherapie false (some ⟨.za
 @key 20012653/p18/z1
 @key 20012653/p21/z1
 @key 20012653/p24/z1 -/
-def weiterverordnen (stichtag : Datum) (angeordnet : Bool) (erfasst : Wertung := .offen) : Option Wertung :=
+def weiterverordnen (stichtag : Datum) (anordnung : Option Anordner) (erfasst : Wertung := .offen) : Option Wertung :=
   abStichtag inkrafttreten stichtag
-    (if Datum.lt stichtag verordnungAb then .nein else Wertung.und (Wertung.ofBool angeordnet) erfasst)
+    (if Datum.lt stichtag verordnungAb then .nein else Wertung.und (Wertung.ofBool anordnung.isSome) erfasst)
 
 /-- **Verordnen und Verabreichen ohne Anordnung** (Z 2): allein nach der Verordnung.
 @key 20012653/p6/z2
@@ -176,16 +182,26 @@ def weiterverordnen (stichtag : Datum) (angeordnet : Bool) (erfasst : Wertung :=
 def verordnenOhneAnordnung (stichtag : Datum) (erfasst : Wertung := .offen) : Option Wertung :=
   Kompetenzen.verordnenNachVerordnung stichtag erfasst
 
-/-- Eine zahnärztliche Anordnung genügt in Ergotherapie und Orthoptik nicht zum Behandeln, aber eine Verordnung kann die
-Weiterverordnung nach ihr erlauben. -/
+/-- Für die Weiterverordnung zählt die zahnärztliche Anordnung wie die ärztliche, auch für Ergotherapie und Orthoptik (§§ 12 und
+18 Z 1). -/
+theorem weiterverordnen_zahnarzt_wie_arzt (tag : Datum) (w : Wertung) :
+    weiterverordnen tag (some .zahnarzt) w = weiterverordnen tag (some .arzt) w := rfl
+
+/-- Eine zahnärztliche Anordnung genügt in Ergotherapie und Orthoptik nicht zum Behandeln, für die Weiterverordnung nach einer
+Verordnung aber schon. -/
 theorem zahnarzt_nur_weiterverordnung :
     anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein ∧
     anordnungGenuegt ⟨2026, 12, 28⟩ .orthoptik false (some ⟨.zahnarzt, false⟩) = some .nein ∧
-    weiterverordnen ⟨2026, 12, 28⟩ true .ja = some .ja := by decide +kernel
+    weiterverordnen ⟨2026, 12, 28⟩ (some .zahnarzt) .ja = some .ja := by decide +kernel
 
-example : weiterverordnen ⟨2025, 8, 31⟩ true .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ true .ja = some .ja ∧
-    weiterverordnen ⟨2025, 9, 1⟩ false .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ true = some .offen ∧
-    weiterverordnen ⟨2024, 8, 31⟩ true .ja = none ∧ verordnenOhneAnordnung ⟨2025, 9, 1⟩ .nein = some .nein := by
+/-- Die Lesart am Beispiel: Zählte die zahnärztliche Anordnung als ärztliche, gäbe die Ergotherapie `ja` statt `nein`. -/
+theorem zahnarzt_lesarten :
+    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) ≠
+      anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.arzt, false⟩) := by decide +kernel
+
+example : weiterverordnen ⟨2025, 8, 31⟩ (some .arzt) .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ (some .arzt) .ja = some .ja ∧
+    weiterverordnen ⟨2025, 9, 1⟩ none .ja = some .nein ∧ weiterverordnen ⟨2025, 9, 1⟩ (some .zahnarzt) = some .offen ∧
+    weiterverordnen ⟨2024, 8, 31⟩ (some .arzt) .ja = none ∧ verordnenOhneAnordnung ⟨2025, 9, 1⟩ .nein = some .nein := by
   decide +kernel
 
 /-! ## Aufsicht und Weiterdelegation (§ 5 Abs 2, § 20 Abs 3, § 23 Abs 2) -/

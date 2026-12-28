@@ -16,8 +16,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.MTDG
 
 /-- **Frage:** Ihre Zahnärztin ordnet Ergotherapie an. Darf der Ergotherapeut danach behandeln?
-**Antwort:** Nein. Die Ergotherapie braucht eine ärztliche Anordnung; die zahnärztliche nennt das Gesetz dort nicht (Lesart). Außerhalb
-der Prävention und abgesehen von Verordnungen nach § 12. -/
+**Antwort:** Nein. Die Ergotherapie braucht eine ärztliche Anordnung; die zahnärztliche nennt das Gesetz dort nicht (Lesart). Das gilt
+außerhalb der Prävention; von Verordnungen nach § 12 abgesehen. -/
 theorem frage_zahnarzt_ergotherapie :
     Anordnung.anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein := by decide +kernel
 
@@ -58,7 +58,7 @@ theorem frage_verordnen_frueher :
 Defibrillator helfen?
 **Antwort:** Ja. Das gehört zur Notfallkompetenz; die Verständigung eines Arztes muss sie sofort veranlassen. -/
 theorem frage_defibrillator :
-    Notfall.sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ (.defibrillation true) false = some .ja ∧
+    Notfall.sofortmassnahmeErlaubt ⟨2026, 12, 28⟩ true (.defibrillation true) false = some .ja ∧
     Notfall.verstaendigungZuVeranlassen ⟨2026, 12, 28⟩ true = some .ja := by decide +kernel
 
 /-- **Frage:** Darf jemand ohne Ausbildung als Physiotherapeut Tiere physiotherapeutisch behandeln, ohne gegen den Vorbehalt des
@@ -68,7 +68,8 @@ geprüft. -/
 theorem frage_tiere : Vorbehalt.vorbehalten ⟨2026, 12, 28⟩ false none = some false := by decide +kernel
 
 /-- **Frage:** Darf eine Ergotherapeutin für ihre Klientin eine Schiene selbst herstellen?
-**Antwort:** Ja. Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört zu ihrem Kompetenzbereich. -/
+**Antwort:** Ja, was den Kompetenzbereich betrifft: Die Herstellung von Hilfsmitteln für selbst behandelte Personen gehört dazu. Die
+Behandlung selbst braucht außerhalb der Prävention eine ärztliche Anordnung. -/
 theorem frage_schiene :
     Kompetenzen.imKompetenzbereich ⟨2026, 12, 28⟩ .ergotherapie (.hilfsmittelHerstellen true) = some .ja := by decide +kernel
 
