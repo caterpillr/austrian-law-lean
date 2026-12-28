@@ -114,9 +114,11 @@ def achtWochen : Nat := 56
 
 /-- § 45 Abs 3 Satz 3 und 4 und Abs 4 Satz 3: Die Frist läuft `beginn` (Ablauf der Anzeigefrist bzw. Einlangen), die Behörde hat
     acht Wochen. `festsetzung` ist der Tag des Bescheids (`none`: keiner), `sonst` die Fiktion (`vorjahr` oder `angezeigt`). Ob
-    sich ein freies Ende der Behördenfrist verschiebt, ist offen (zwischen rechnerischem und verschobenem Ende `none`). -/
+    sich ein freies Ende der Behördenfrist verschiebt, ist offen (zwischen rechnerischem und verschobenem Ende `none`). `none` auch
+    für unmögliche Eingaben: `sonst` ist keine Fiktion oder der Bescheid liegt nach `heute`. -/
 def planGeltung (beginn heute : Datum) (festsetzung : Option Datum) (sonst : Geltung) : Option Geltung :=
-  if !Datum.le geltungAb beginn then none
+  if !Datum.le geltungAb beginn || sonst == .behoerde || sonst == .nochOffen then none
+  else if (match festsetzung with | some f => Datum.lt heute f | none => false) then none
   else
     let ende := Datum.plusTage beginn achtWochen
     match festsetzung with
@@ -154,7 +156,8 @@ def meldungSonstige (ereignis meldung : Datum) : Option Wertung :=
 inductive Tat where
   /-- Anzeige (§ 45 Abs 3) oder Meldung (§ 46 Abs 1) nicht oder verspätet (Abs 1 Z 12). -/
   | fristversaeumnis
-  /-- Sonst gegen §§ 45, 46 (Abs 2 Z 10). -/
+  /-- Sonst gegen §§ 45, 46 (Abs 2 Z 10). Nicht darunter fallen die Trophäenausfuhr nach § 46 Abs 8 (Abs 1 Z 13, bis 10 000 Euro)
+  und Anordnungen nach § 46 Abs 6 und 7 (Abs 2 Z 11). -/
   | planverstoss
   deriving DecidableEq, Repr
 
@@ -175,8 +178,9 @@ theorem hirschEntnahmeSchranke_monoton (s a s' a' : Nat) (hs : s ≤ s') (ha : a
 
 /-- § 45 Abs 3 und 4: Ein Bescheid ist nur innerhalb der acht Wochen wirksam. -/
 theorem spaeter_bescheid_weicht_der_fiktion (b h f : Datum) (s : Geltung) (hb : Datum.le geltungAb b = true)
+    (hs : s ≠ .behoerde ∧ s ≠ .nochOffen) (hh : Datum.lt h f = false)
     (hf : rechtzeitigMitOderOhneVerschiebung (Datum.plusTage b achtWochen) f = .nein) : planGeltung b h (some f) s = some s := by
-  simp [planGeltung, hb, hf]
+  simp [planGeltung, hb, hf, hs.1, hs.2, hh]
 
 /-- Fristen an der Grenze: 15. April 2028 ist ein Samstag. -/
 example :
@@ -192,7 +196,10 @@ example :
     planGeltung ⟨2027, 4, 15⟩ ⟨2027, 6, 11⟩ none .vorjahr = some .vorjahr ∧
     planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 10⟩) .angezeigt = some .behoerde ∧
     planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 11⟩) .angezeigt = some .angezeigt ∧
-    planGeltung ⟨2024, 3, 1⟩ ⟨2024, 7, 1⟩ none .vorjahr = none := by
+    planGeltung ⟨2024, 3, 1⟩ ⟨2024, 7, 1⟩ none .vorjahr = none ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ none .behoerde = none ∧ planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ none .nochOffen = none ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 2⟩) .vorjahr = none ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) .vorjahr = some .behoerde := by
   decide +kernel
 
 /-- Meldefristen. -/

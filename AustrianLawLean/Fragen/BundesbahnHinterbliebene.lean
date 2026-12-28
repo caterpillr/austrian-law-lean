@@ -25,11 +25,10 @@ theorem frage_unter_35 : anspruch musterfall ⟨2026, 6, 2⟩ = .nein := by deci
 
 open AustrianLawLean.BBPG.Witwen in
 /-- **Frage:** Ihr Einkommen in den letzten zwei Kalenderjahren war genau so hoch wie das Ihres verstorbenen Ehegatten, eines
-    Bundesbahnbeamten in Österreich (Tod 2026), und bei ihm liegt kein Grund vor, vier Jahre heranzuziehen (§ 14 Abs 3).
+    Bundesbahnbeamten in Österreich (Tod 2026), und es gibt keinen Grund, bei ihm vier statt zwei Jahre zu zählen.
     Beträgt der Prozentsatz für Ihre Witwen- oder Witwerversorgung 40?
-    **Antwort:** Ja. Bei gleichen Berechnungsgrundlagen sind es 40 Prozent, und zwar vom Ruhegenuss oder, bei
-    Parallelrechnung, von der Gesamtpension. Erhöhung und Verminderung nach §§ 14b und 14c BB-PG sind dabei nicht
-    berücksichtigt. -/
+    **Antwort:** Ja. Bei gleich hohem Einkommen sind es in Österreich 40 Prozent der Pension, die Ihr Ehegatte hatte oder
+    gehabt hätte. Ein Zuschlag bei kleinem und eine Kürzung bei hohem Einkommen sind dabei nicht berücksichtigt. -/
 theorem frage_gleiches_einkommen : prozentsatz ⟨2026, 1, 1⟩ 300000 300000 = some 4000 := by decide
 
 open AustrianLawLean.BBPG.Waisen in
@@ -37,7 +36,7 @@ open AustrianLawLean.BBPG.Waisen in
     nötigen Leistungsnachweis für das vorige Studienjahr erbracht und den Antrag gestellt. Steht Ihnen die Waisenversorgung zu?
     **Antwort:** Ja. Zwischen 18 und 27 gebührt sie in Österreich auf Antrag während einer Ausbildung. Reicht Ihr eigenes
     Einkommen zum Leben, ruht sie allerdings. -/
-theorem frage_waise_studium : anspruch musterkind ⟨2026, 6, 1⟩ = .ja := by decide
+theorem frage_waise_studium_bbpg : anspruch musterkind ⟨2026, 6, 1⟩ = .ja := by decide
 
 open AustrianLawLean.BBPG.Waisen in
 /-- **Frage:** Sie werden in Österreich 27 und studieren noch. Bekommen Sie die Waisenversorgung nach Ihrem Vater, einem

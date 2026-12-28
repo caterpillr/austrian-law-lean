@@ -18,6 +18,8 @@ Zitate:
   erfasst nicht die Jagd auf Wild im Sinn des § 57, Wildgänse, Wildenten und Schnepfen sowie auf den Auer- und Birkhahn;“
 * **§ 60 Abs 1 Z 11:** „das Erlegen von Schalenwild bei Futterplätzen in einem Umkreis von 100 m rund um die Fütterung und in Ruhezonen
   gemäß § 52;“
+* **§ 61 Abs 1:** „An Sonntagen und gesetzlichen Feiertagen sind Bewegungsjagden vor Beendigung des örtlichen
+  Vormittagsgottesdienstes untersagt, es sei denn, dass die Bejagung so erfolgt, dass der Gottesdienst dadurch nicht gestört wird.“
 * **§ 60 Abs 2:** „wenn diese 1. in den letzten drei Jahren durchgehend im Besitz einer gültigen Jagdkarte waren oder 2. einen vom Oö.
   Landesjagdverband abzuhaltenden Ausbildungskurs betreffend die Handhabung von Waffen mit künstlichen Nachtzielhilfen besucht haben.“
 * **§ 61 Abs 4:** „spätestens drei Stunden vor Beginn der Bewegungsjagd das betroffene Gebiet an öffentlichen Wegen und Straßen durch
@@ -30,6 +32,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine zitiert. Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze): ‚JagdG OÖ 2024 § 60‘ kein Treffer; ‚JagdG OÖ 2024‘ 11 Treffer
 (10 gelesen: §§ 9, 43, 45, 84), keiner zu den §§ 56, 60 oder 61. ‚JagdG OÖ 1964 § 61‘ 2 Treffer, beide zum Verfahren.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Bleischrot auf dem Weg zur Jagd: § 60 Abs 1 Z 15 beginnt mit ‚in oder im Umkreis von 100 m von Feuchtgebieten‘, lit b nennt dann
+  den Weg zur Jagd in Feuchtgebieten. Ob der Abstand auch für den Weg gilt, sagt der Wortlaut nicht: Weiter als 100 m weg ist das
+  Ergebnis `offen`.
 
 ## Befunde
 
@@ -48,8 +58,10 @@ nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
-* § 56 Abs 2, 3 und 5 (Ausnahmebewilligung, Aufstellungsorte, Verordnung), § 60 Abs 1 Z 3 (welche Waffen ‚nicht üblich‘ sind,
-  außer dem Magazin), Z 4, 6 bis 10, 13 bis 14, § 60 Abs 3 und 4 (Bewilligungen), § 61 Abs 2 und 3 (ruhende Jagd, Felder),
+* § 56 Abs 2, 3 und 5 (Ausnahmebewilligung, Aufstellungsorte, Verordnung), § 60 Abs 1 Z 3 außer Magazin und Nachtzielhilfe
+  (Waffen für Dauerfeuer, Luftdruckwaffen, abschraubbare Stutzen, Faustfeuerwaffen außer zum Fangschuss, Militärwaffen,
+  unkenntlich gemachte Gewehre, Armbrust, Pfeil und Bogen und sonst ‚nicht üblich‘ sind nicht gerechnet), Z 4, 6 bis 10, 13 bis 14,
+  § 60 Abs 3 und 4 (Bewilligungen), § 61 Abs 1 Satz 1 (Gefährdung, öffentliche Ruhe und Ordnung), Abs 2 und 3 (ruhende Jagd, Felder),
   § 57 Abs 3 (Besitzer).
 * Welche Tiere Wild im Sinn des § 57 sind (die Art ist Eingabe: `Wild.beutegreiferSonst`), Verschulden, Strafbemessung, Verfall.
 
@@ -130,7 +142,9 @@ def nachtzielhilfePerson (p : Schuetze) : Bool :=
     Ausbruch der Afrikanischen Schweinepest oder nach Abs 2; bei Füchsen und Stein- und Baummardern im Jänner und Februar; sonst nur
     bei Rotwild mit einer Bewilligung nach Z 5. `bewilligungFuerDiesesStueck`: Die Bewilligung erlaubt die Nachtzielhilfe und
     erfasst dieses Stück; nach Z 5 ist sie auf Kahlwild einzuschränken, außer der Zweck wird so nicht erreicht. Der
-    Nachtabschuss nur durch Jagdausübungsberechtigte oder Jagdschutzorgan ist Voraussetzung. -/
+    Nachtabschuss nur durch Jagdausübungsberechtigte oder Jagdschutzorgan ist Voraussetzung. Gerechnet sind nur Z 3 und 5: `true`
+    heißt nicht, dass künstliche Lichtquellen (Z 6, bei Wild aller Art) oder eine Zielbeleuchtung (Z 7, außer Lampen beim Schwarzwild)
+    erlaubt sind. -/
 def nachtzielhilfeErlaubt (w : Wild) (monat : Nat) (aspAusbruch bewilligungFuerDiesesStueck : Bool) (p : Schuetze) : Bool :=
   (bewilligungFuerDiesesStueck && w == .rotwild) || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
     (w == .fuchsSteinBaummarder && (monat == 1 || monat == 2))
@@ -142,13 +156,15 @@ def futterplatzVerbot (w : Wild) (meter : Nat) (ruhezone : Bool) : Bool :=
 /-- § 60 Abs 1 Z 12: Jagd von Kraftfahrzeugen (auch stehenden) und sich bewegenden anderen Fahrzeugen aus. -/
 def fahrzeugVerbot (kraftfahrzeug anderesFahrzeugInBewegung : Bool) : Bool := kraftfahrzeug || anderesFahrzeugInBewegung
 
-/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei): Verschießen (lit a) und Mitführen während der Jagd (`jagdDort`, lit b) in oder
-    bis 100 m um Feuchtgebiete; Mitführen auf dem Weg zur Jagd in Feuchtgebieten (`wegDorthin`) ohne Rücksicht auf den Abstand. Das
-    Mitführen ist nicht verboten, wenn dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der
-    Abstand, 0 darin. -/
-def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Bool :=
-  decide (1 ≤ bleiProzent) &&
-    ((decide (meter ≤ 100) && (verschiessen || (jagdDort && !nurAusserhalbDargelegt))) || (wegDorthin && !nurAusserhalbDargelegt))
+/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei): Verschießen (lit a) und Mitführen während der Jagd (`jagdDort`) oder auf dem
+    Weg zur Jagd in Feuchtgebieten (`wegDorthin`, lit b) in oder bis 100 m um Feuchtgebiete. Das Mitführen ist nicht verboten, wenn
+    dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. Auf dem Weg weiter als 100 m weg ist offen, ob der Abstand
+    des Einleitungssatzes gilt (siehe Spannungen). `meter` ist der Abstand, 0 darin. -/
+def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Wertung :=
+  if bleiProzent < 1 then .nein
+  else if decide (meter ≤ 100) && (verschiessen || ((jagdDort || wegDorthin) && !nurAusserhalbDargelegt)) then .ja
+  else if wegDorthin && !nurAusserhalbDargelegt then .offen
+  else .nein
 
 /-- Fanggeräte nach § 56 Abs 1. -/
 inductive Geraet where
@@ -173,6 +189,11 @@ def taeglicheKontrolleNoetig (elektronischGewaehrleistet : Bool) : Bool := !elek
 
 /-- § 61 Abs 4: Wurde das Gebiet spätestens drei Stunden vor Beginn der Bewegungsjagd kenntlich gemacht? -/
 def warnungRechtzeitig (stundenVorher : Nat) : Bool := decide (3 ≤ stundenVorher)
+
+/-- § 61 Abs 1 Satz 2: Bewegungsjagd an einem Sonntag oder gesetzlichen Feiertag vor Ende des örtlichen Vormittagsgottesdienstes.
+    Verboten, außer die Jagd stört den Gottesdienst nicht (`gestoert`). `nein` heißt nur: nicht nach diesem Satz. -/
+def bewegungsjagdVerboten (sonnOderFeiertag vorEndeGottesdienst : Bool) (gestoert : Wertung) : Wertung :=
+  if sonnOderFeiertag && vorEndeGottesdienst then gestoert else .nein
 
 /-- § 89 Abs 2: Geldstrafe bis 20 000 Euro (Z 16 und 19), Ersatzfreiheitsstrafe bis zwei Wochen. -/
 def strafrahmen : Nat × Nat := (20000, 14)
@@ -220,14 +241,22 @@ example :
     nachtzielhilfeErlaubt .rehwild 5 false true ⟨false, 0, false, false⟩ = false ∧
     nachtzielhilfeErlaubt .schwarzwild 5 true false ⟨false, 0, false, false⟩ = true ∧
     fahrzeugVerbot true false = true ∧ fahrzeugVerbot false true = true ∧ fahrzeugVerbot false false = false ∧
-    bleischrotVerbot 1 100 true true false true = true ∧ bleischrotVerbot 1 101 true true false false = false ∧ bleischrotVerbot 0 0 true true true false = false ∧
-    bleischrotVerbot 1 0 false true false true = false ∧ bleischrotVerbot 1 0 false true false false = true ∧ bleischrotVerbot 1 0 false false false false = false ∧
-    bleischrotVerbot 1 1000 false false true false = true ∧ bleischrotVerbot 1 1000 false false true true = false ∧ bleischrotVerbot 1 1000 false true false false = false ∧
+    bleischrotVerbot 1 100 true true false true = .ja ∧ bleischrotVerbot 1 101 true true false false = .nein ∧ bleischrotVerbot 0 0 true true true false = .nein ∧
+    bleischrotVerbot 1 0 false true false true = .nein ∧ bleischrotVerbot 1 0 false true false false = .ja ∧ bleischrotVerbot 1 0 false false false false = .nein ∧
+    bleischrotVerbot 1 100 false false true false = .ja ∧ bleischrotVerbot 1 101 false false true false = .offen ∧
+    bleischrotVerbot 1 1000 false false true true = .nein ∧ bleischrotVerbot 1 1000 false true false false = .nein ∧
     fangVerboten .tellereisen true false = true ∧ fangVerboten .tellereisen false true = false ∧ fangVerboten .schlinge false false = true ∧ fangVerboten .schlinge true false = false ∧
     fangVerboten .fangeisen true false = false ∧ fangVerboten .lebendfangfalle false false = false ∧
     taeglicheKontrolleNoetig false = true ∧ taeglicheKontrolleNoetig true = false ∧
     warnungRechtzeitig 3 = true ∧ warnungRechtzeitig 2 = false ∧ strafrahmen = (20000, 14) ∧
     modelliert ⟨2024, 4, 1⟩ = true ∧ modelliert ⟨2024, 3, 31⟩ = false := by
+  decide
+
+/-- § 61 Abs 1 Satz 2: am Sonntag vor Ende des Gottesdienstes nach der Störung, sonst nicht nach diesem Satz. -/
+theorem bewegungsjagd_am_sonntag :
+    bewegungsjagdVerboten true true .ja = .ja ∧ bewegungsjagdVerboten true true .nein = .nein ∧
+    bewegungsjagdVerboten true true .offen = .offen ∧ bewegungsjagdVerboten true false .ja = .nein ∧
+    bewegungsjagdVerboten false true .ja = .nein := by
   decide
 
 /-! ## Antwort für einen bestimmten Tag
@@ -267,7 +296,7 @@ def fahrzeugVerbotAm (stichtag : Datum) (kraftfahrzeug anderesFahrzeugInBewegung
   amStichtag stichtag (fahrzeugVerbot kraftfahrzeug anderesFahrzeugInBewegung)
 
 /-- `bleischrotVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
-def bleischrotVerbotAm (stichtag : Datum) (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Option Bool :=
+def bleischrotVerbotAm (stichtag : Datum) (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Option Wertung :=
   amStichtag stichtag (bleischrotVerbot bleiProzent meter verschiessen jagdDort wegDorthin nurAusserhalbDargelegt)
 
 /-- `fangVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
@@ -281,6 +310,10 @@ def taeglicheKontrolleNoetigAm (stichtag : Datum) (elektronischGewaehrleistet : 
 /-- `warnungRechtzeitig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def warnungRechtzeitigAm (stichtag : Datum) (stundenVorher : Nat) : Option Bool :=
   amStichtag stichtag (warnungRechtzeitig stundenVorher)
+
+/-- `bewegungsjagdVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def bewegungsjagdVerbotenAm (stichtag : Datum) (sonnOderFeiertag vorEndeGottesdienst : Bool) (gestoert : Wertung) : Option Wertung :=
+  amStichtag stichtag (bewegungsjagdVerboten sonnOderFeiertag vorEndeGottesdienst gestoert)
 
 /-- `strafrahmen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def strafrahmenAm (stichtag : Datum) : Option (Nat × Nat) :=

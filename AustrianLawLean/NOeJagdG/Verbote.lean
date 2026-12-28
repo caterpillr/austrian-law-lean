@@ -8,8 +8,13 @@ Fassung: RIS, Landesrecht Niederösterreich, NÖ Jagdgesetz 1974, Gesetzesnummer
 § 95 (`LNO40085812`), § 135 (`LNO40085859`).
 
 Zitate:
-* **§ 95 Abs 1 Z 1:** „ferner die Verwendung von halbautomatischen Waffen, deren Magazin mehr als zwei Patronen aufnehmen kann, sowie von
-  automatischen Waffen;“
+* **§ 95 Abs 1 Z 1:** „hiezu gehören Sportwaffen, aus denen Geschoße mit Luftdruck oder CO2 angetrieben werden, Zimmer- oder
+  Scheibenstutzen, Bogen, Armbrüste, Faustfeuerwaffen, Narkosewaffen und Munition, die für eine weidgerechte Bejagung des Wildes wegen
+  ihrer unzureichenden Wirkung ungeeignet ist; ferner die Verwendung solcher Waffen, die sich nicht in einem sicherheitstechnisch
+  einwandfreien Zustand befinden; ferner die Verwendung von halbautomatischen Waffen, deren Magazin mehr als zwei Patronen aufnehmen
+  kann, sowie von automatischen Waffen;“
+* **§ 95 Abs 3:** „die Verwendung von Narkosewaffen in Wildgehegen (§ 7), zum Schutz von Menschen, zum Schutz von Viehbeständen, für
+  wissenschaftliche Zwecke oder sonst im Interesse der Jagdwirtschaft zulassen“
 * **§ 95 Abs 1 Z 2:** „Schalenwild, Murmeltiere und Trapphahnen mit Schrot, Posten und gehacktem Blei sowie mit Randfeuerpatronen und mit
   Zentralfeuerpatronen, deren Hülsen kürzer als 40 mm sind oder deren Kaliberdurchmesser unter 5,5 mm liegt, zu beschießen; ausgenommen von
   diesem Verbot ist die Abgabe von Fangschüssen auf Schalenwild mit Schrot“
@@ -51,7 +56,8 @@ Tag geben nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
-* § 95 Abs 1 Z 1 (welche Waffen ‚nicht bestimmt‘ oder ‚unzureichend‘ sind), Z 4 (Geräteliste der Verordnung), Z 8 und 9 (Lockmittel,
+* § 95 Abs 1 Z 1: die waffenrechtlich verbotenen Waffen und andere als die aufgezählten ‚nicht bestimmten‘ Waffen; ob Munition
+  ungeeignet oder eine Waffe nicht einwandfrei ist, ist Eingabe. Z 4 (Geräteliste der Verordnung), Z 8 und 9 (Lockmittel,
   Fangmittel), § 95 Abs 2 Kastenfallen (Langwaffe auf gefangenes Schwarzwild), § 95 Abs 3 (Verordnungen über Mindestenergie, Narkosewaffen).
 * Die weiteren Tatbestände des § 135, Verjährung und Verschulden.
 
@@ -156,9 +162,46 @@ def faustfeuerFangschussAusgenommen (w : Wild) (e0Joule kaliberZehntelMm : Nat) 
 def schussVerboten (w : Wild) (nachwuchs : Bool) (s : Schuss) (faustfeuer : Bool) (e0Joule : Nat) : Bool :=
   !(faustfeuer && s.fangschuss && faustfeuerFangschussAusgenommen w e0Joule s.kaliberZehntelMm) && munitionVerbot w nachwuchs s
 
-/-- § 95 Abs 1 Z 1: Halbautomatische Waffe mit Magazin für mehr als zwei Patronen oder automatische Waffe. -/
-def waffeVerboten (halbautomatisch automatisch : Bool) (magazin : Nat) : Bool :=
-  automatisch || (halbautomatisch && decide (2 < magazin))
+/-- Die Waffenarten, die § 95 Abs 1 Z 1 aufzählt. -/
+inductive Waffenart where
+  /-- Sportwaffe mit Luftdruck- oder CO2-Antrieb. -/
+  | luftdruckCO2Sportwaffe
+  /-- Zimmer- oder Scheibenstutzen. -/
+  | zimmerScheibenstutzen
+  | bogen
+  | armbrust
+  | faustfeuerwaffe
+  | narkosewaffe
+  /-- Eine nicht aufgezählte Waffe. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Eine Waffe samt Munition, soweit § 95 Abs 1 Z 1 sie unterscheidet. -/
+structure Waffe where
+  art : Waffenart
+  halbautomatisch : Bool
+  automatisch : Bool
+  /-- Patronen, die das Magazin aufnehmen kann. -/
+  magazin : Nat
+  /-- Die Munition ist für eine weidgerechte Bejagung wegen ihrer unzureichenden Wirkung ungeeignet. -/
+  munitionUngeeignet : Wertung
+  /-- Die Waffe ist nicht in einem sicherheitstechnisch einwandfreien Zustand. -/
+  nichtEinwandfrei : Wertung
+
+/-- § 95 Abs 1 Z 1 mit Abs 2 und 3: Verbietet die Aufzählung diese Waffe? `narkoseZugelassen`: Eine Verordnung nach Abs 3 lässt die
+    Narkosewaffe für diese Verwendung zu. Der Fangschuss mit der Faustfeuerwaffe nach Abs 2 (`faustfeuerFangschussAusgenommen`) ist
+    ausgenommen. `nein` heißt nur: nicht wegen dieser Aufzählung, nie, dass die Waffe erlaubt ist; die waffenrechtlichen Verbote und
+    andere ‚nicht bestimmte‘ Waffen sind nicht gerechnet. Die Ausnahme des Abs 2 für Langwaffen auf in Kastenfallen gefangenes
+    Schwarzwild ist nicht gerechnet: Dort gilt ein `ja` nicht. -/
+def waffeVerboten (w : Wild) (x : Waffe) (fangschuss : Bool) (e0Joule kaliberZehntelMm : Nat) (narkoseZugelassen : Bool) : Wertung :=
+  if x.art == .faustfeuerwaffe && fangschuss && faustfeuerFangschussAusgenommen w e0Joule kaliberZehntelMm then .nein
+  else
+    let genannt := match x.art with
+      | .sonstige => false
+      | .narkosewaffe => !narkoseZugelassen
+      | _ => true
+    Wertung.oder (Wertung.ofBool (genannt || x.automatisch || (x.halbautomatisch && decide (2 < x.magazin))))
+      (Wertung.oder x.munitionUngeeignet x.nichtEinwandfrei)
 
 /-- Wer mit künstlicher Nachtzielhilfe jagen will (§ 95 Abs 4). -/
 structure Schuetze where
@@ -261,9 +304,26 @@ example :
     munitionVerbot .sonstiges false ⟨true, false, true, 0, 0, false, 0, false⟩ = false ∧
     faustfeuerFangschussAusgenommen .rehwild 250 85 = true ∧ faustfeuerFangschussAusgenommen .rehwild 249 85 = false ∧
     faustfeuerFangschussAusgenommen .rehwild 250 84 = false ∧ faustfeuerFangschussAusgenommen .haarraubwild 100 60 = true ∧
-    faustfeuerFangschussAusgenommen .sonstiges 500 90 = false ∧
-    waffeVerboten true false 2 = false ∧ waffeVerboten true false 3 = true ∧ waffeVerboten false true 1 = true ∧
-    waffeVerboten false false 5 = false := by
+    faustfeuerFangschussAusgenommen .sonstiges 500 90 = false := by
+  decide
+
+/-- § 95 Abs 1 Z 1: Bogen, Armbrust, Faustfeuerwaffe (außer Fangschuss), Narkosewaffe ohne Verordnung, ungeeignete Munition und
+    mangelhafter Zustand; eine nicht aufgezählte Waffe mit zwei Patronen trifft die Aufzählung nicht. -/
+theorem waffen_der_aufzaehlung_noe :
+    waffeVerboten .rehwild ⟨.bogen, false, false, 0, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.armbrust, false, false, 0, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.luftdruckCO2Sportwaffe, false, false, 0, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.zimmerScheibenstutzen, false, false, 0, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.faustfeuerwaffe, false, false, 0, .nein, .nein⟩ false 300 90 false = .ja ∧
+    waffeVerboten .rehwild ⟨.faustfeuerwaffe, false, false, 0, .nein, .nein⟩ true 250 85 false = .nein ∧
+    waffeVerboten .rehwild ⟨.faustfeuerwaffe, false, false, 0, .nein, .nein⟩ true 249 85 false = .ja ∧
+    waffeVerboten .rehwild ⟨.narkosewaffe, false, false, 0, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.narkosewaffe, false, false, 0, .nein, .nein⟩ false 0 0 true = .nein ∧
+    waffeVerboten .rehwild ⟨.sonstige, true, false, 2, .nein, .nein⟩ false 0 0 false = .nein ∧
+    waffeVerboten .rehwild ⟨.sonstige, true, false, 3, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.sonstige, false, true, 1, .nein, .nein⟩ false 0 0 false = .ja ∧
+    waffeVerboten .rehwild ⟨.sonstige, false, false, 5, .offen, .nein⟩ false 0 0 false = .offen ∧
+    waffeVerboten .rehwild ⟨.sonstige, false, false, 5, .nein, .ja⟩ false 0 0 false = .ja := by
   decide
 
 /-- Jagdhilfen, Treibjagd, Fütterung, Fahrzeuge, Drohnen. -/
@@ -333,8 +393,9 @@ def schussVerbotenAm (stichtag : Datum) (w : Wild) (nachwuchs : Bool) (s : Schus
   amStichtag stichtag (schussVerboten w nachwuchs s faustfeuer e0Joule)
 
 /-- `waffeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
-def waffeVerbotenAm (stichtag : Datum) (halbautomatisch automatisch : Bool) (magazin : Nat) : Option Bool :=
-  amStichtag stichtag (waffeVerboten halbautomatisch automatisch magazin)
+def waffeVerbotenAm (stichtag : Datum) (w : Wild) (x : Waffe) (fangschuss : Bool) (e0Joule kaliberZehntelMm : Nat)
+    (narkoseZugelassen : Bool) : Option Wertung :=
+  amStichtag stichtag (waffeVerboten w x fangschuss e0Joule kaliberZehntelMm narkoseZugelassen)
 
 /-- `jagdhilfeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def jagdhilfeVerbotenAm (stichtag : Datum) (w : Wild) (seuchenfall nachtzielhilfe : Bool) (p : Schuetze) : Option Bool :=

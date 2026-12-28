@@ -9,7 +9,10 @@ Fassung: RIS, Landesrecht Burgenland, Burgenländisches Jagdgesetz 2017, Gesetze
 Zitate:
 * **§ 93 Abs 2:** „dass das Tier unversehrt gefangen wird (Lebendfangfallen).“
 * **§ 93 Abs 3:** „zum Fangen von Haarraubwild für die Zeit von November bis einschließlich Februar“
-* **§ 95 Abs 1 Z 1:** „halbautomatischen oder automatischen Waffen, die mehr als zwei Patronen in das Magazin aufnehmen können;“
+* **§ 95 Abs 1 Z 1 lit a und b:** „Luftdruckwaffen, Armbrüsten, Bögen und Waffen, die für die jagdliche Verwendung nicht bestimmt
+  sind;“ und „Faustfeuerwaffen, ausgenommen für Fangschüsse;“
+* **§ 95 Abs 1 Z 1 lit c und d:** „halbautomatischen oder automatischen Waffen, die mehr als zwei Patronen in das Magazin aufnehmen
+  können;“ und „Gewehren, deren ursprüngliche Form so verändert wurde, dass sie als Gewehre unkenntlich sind;“
 * **§ 95 Abs 1 Z 3:** „Schalenwild mit Vollmantelgeschossen, Schrot, Posten oder gehacktem Blei oder mit Büchsenpatronen, deren Hülsen kürzer
   als 40 mm sind, zu beschießen;“
 * **§ 95 Abs 1 Z 4:** „während der Nachtzeit zu jagen, das ist in der Zeit von 90 Minuten nach Sonnenuntergang bis 90 Minuten vor
@@ -44,7 +47,7 @@ Tage `none`; die Funktionen ohne Tag geben nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
-* § 95 Abs 1 Z 1 lit a, b, d und e, Z 2 (ausreichend tötende Wirkung, Wertung), Z 5 bis 7, 9, 10, 14 bis 16, Abs 2 und 3
+* § 95 Abs 1 Z 1 lit e (Gift); ob eine Waffe für die jagdliche Verwendung nicht bestimmt ist, ist Eingabe. Z 2 (ausreichend tötende Wirkung, Wertung), Z 5 bis 7, 9, 10, 14 bis 16, Abs 2 und 3
   (Verordnung, Ausnahmen), § 93 Abs 4 bis 6
   (Fallenstellerkurs, Registrierung), § 97.
 * Die mobilen Hochstände am Waldrand nur mit den Zeit- und Abstandsgrenzen; Verschulden, Strafbemessung.
@@ -88,8 +91,35 @@ def nachtAusgenommen : Wild → Bool
 def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
   if nachtAusgenommen w then .nein else nachtzeitAb 90 seitUntergang bisAufgang
 
-/-- § 95 Abs 1 Z 1 lit c: halbautomatische oder automatische Waffe mit Magazin für mehr als zwei Patronen. `false` heißt nur: nicht nach dieser Ziffer. -/
-def waffeVerboten (halbOderVollautomatisch : Bool) (magazin : Nat) : Bool := halbOderVollautomatisch && decide (2 < magazin)
+/-- Die Waffenarten, die § 95 Abs 1 Z 1 lit a, b und d nennt. -/
+inductive Waffenart where
+  | luftdruckwaffe
+  | armbrust
+  | bogen
+  | faustfeuerwaffe
+  /-- Gewehr, dessen Form so verändert wurde, dass es als Gewehr unkenntlich ist. -/
+  | unkenntlichesGewehr
+  /-- Eine nicht genannte Waffe. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Eine Waffe, soweit § 95 Abs 1 Z 1 sie unterscheidet. -/
+structure Waffe where
+  art : Waffenart
+  halbOderVollautomatisch : Bool
+  /-- Patronen, die das Magazin aufnehmen kann. -/
+  magazin : Nat
+  /-- Für die jagdliche Verwendung nicht bestimmt. -/
+  nichtBestimmt : Wertung
+
+/-- § 95 Abs 1 Z 1 lit a bis d: Ist die Jagd mit dieser Waffe verboten? Die Faustfeuerwaffe ist für Fangschüsse nach lit b
+    ausgenommen. `nein` heißt nur: nicht nach lit a bis d, nie, dass die Waffe erlaubt ist. -/
+def waffeVerboten (x : Waffe) (fangschuss : Bool) : Wertung :=
+  let genannt := match x.art with
+    | .sonstige => false
+    | .faustfeuerwaffe => !fangschuss
+    | _ => true
+  Wertung.oder (Wertung.ofBool (genannt || (x.halbOderVollautomatisch && decide (2 < x.magazin)))) x.nichtBestimmt
 
 /-- § 95 Abs 1 Z 3: Schalenwild mit Vollmantel, Schrot, Posten, gehacktem Blei oder kurzen Büchsenpatronen (Hülse unter 40 mm). `false` heißt nur: nicht nach dieser Ziffer. -/
 def munitionVerbot (schalenwild vollmantel schrotPostenBlei buechsenpatrone : Bool) (huelseZehntelMm : Nat) : Bool :=
@@ -185,7 +215,6 @@ example :
     hochstandVerboten ⟨5, false, false, true, true, true, false, true⟩ = true ∧
     hochstandVerboten ⟨5, false, false, true, true, true, true, false⟩ = true ∧
     hochstandVerboten ⟨5, false, false, false, true, true, true, true⟩ = true ∧
-    waffeVerboten true 2 = false ∧ waffeVerboten true 3 = true ∧ waffeVerboten false 9 = false ∧
     munitionVerbot true false false true 400 = false ∧ munitionVerbot true false false true 399 = true ∧
     munitionVerbot true true false true 500 = true ∧ munitionVerbot true false true true 500 = true ∧
     munitionVerbot false true true true 0 = false ∧ munitionVerbot true false false false 20 = false ∧
@@ -197,6 +226,18 @@ example :
     fallenVerbot .toetend true false true 12 = true ∧ fallenVerbot .toetend true true false 12 = true ∧
     fallenVerbot .sonstige true true true 12 = true ∧ strafrahmen 17 = none ∧ strafrahmen 0 = none ∧
     modelliert ⟨2024, 7, 4⟩ = true ∧ modelliert ⟨2024, 7, 3⟩ = false := by
+  decide
+
+/-- § 95 Abs 1 Z 1: Armbrust, Bogen, Luftdruckwaffe und unkenntliches Gewehr sind verboten, die Faustfeuerwaffe außer für den
+    Fangschuss; das Magazin zählt ab der dritten Patrone. -/
+theorem waffen_der_aufzaehlung_bgld :
+    waffeVerboten ⟨.armbrust, false, 0, .nein⟩ false = .ja ∧ waffeVerboten ⟨.bogen, false, 0, .nein⟩ true = .ja ∧
+    waffeVerboten ⟨.luftdruckwaffe, false, 0, .nein⟩ false = .ja ∧
+    waffeVerboten ⟨.unkenntlichesGewehr, false, 0, .nein⟩ false = .ja ∧
+    waffeVerboten ⟨.faustfeuerwaffe, false, 0, .nein⟩ false = .ja ∧ waffeVerboten ⟨.faustfeuerwaffe, false, 0, .nein⟩ true = .nein ∧
+    waffeVerboten ⟨.faustfeuerwaffe, true, 3, .nein⟩ true = .ja ∧
+    waffeVerboten ⟨.sonstige, true, 2, .nein⟩ false = .nein ∧ waffeVerboten ⟨.sonstige, true, 3, .nein⟩ false = .ja ∧
+    waffeVerboten ⟨.sonstige, false, 9, .nein⟩ false = .nein ∧ waffeVerboten ⟨.sonstige, false, 9, .offen⟩ false = .offen := by
   decide
 
 /-! ## Antwort für einen bestimmten Tag
@@ -212,8 +253,8 @@ def nachtverbotAm (stichtag : Datum) (w : Wild) (seitUntergang bisAufgang : Nat)
   amStichtag stichtag (nachtverbot w seitUntergang bisAufgang)
 
 /-- `waffeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
-def waffeVerbotenAm (stichtag : Datum) (halbOderVollautomatisch : Bool) (magazin : Nat) : Option Bool :=
-  amStichtag stichtag (waffeVerboten halbOderVollautomatisch magazin)
+def waffeVerbotenAm (stichtag : Datum) (x : Waffe) (fangschuss : Bool) : Option Wertung :=
+  amStichtag stichtag (waffeVerboten x fangschuss)
 
 /-- `munitionVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def munitionVerbotAm (stichtag : Datum) (schalenwild vollmantel schrotPostenBlei buechsenpatrone : Bool) (huelseZehntelMm : Nat) : Option Bool :=

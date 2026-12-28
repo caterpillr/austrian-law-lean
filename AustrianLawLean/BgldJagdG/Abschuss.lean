@@ -15,6 +15,9 @@ Zitate:
 * **§ 82 Abs 4:** „Der so vorgelegte Abschussplan ist bei Rehwild zu erfüllen, sofern nach Zustimmung der Bezirksjägermeisterin oder des
   Bezirksjägermeisters die Bezirksverwaltungsbehörde den Parteien des Verfahrens nicht bis längstens 1. April eine Entscheidung über die
   Abschussverfügung zustellt.“
+* **§ 84 Abs 3:** „Die Erlegung ist unverzüglich nach dem Abschuss unter Darlegung der hiefür maßgebenden Gründe der
+  Bezirksverwaltungsbehörde bekannt zu geben“
+* **§ 85 Abs 1:** „in einer für jedes Jagdgebiet gesondert geführten Abschussliste unverzüglich zu verzeichnen.“
 * **§ 84 Abs 1:** „eine Übererfüllung des Mindestabschusses von 20% zulässig ist, wobei auf ganze Stücke aufzurunden ist. Jede
   Unterschreitung des Abschusses ist in der Abschussliste zu begründen.“
 * **§ 85 Abs 3:** „Die Eintragungen gemäß Abs. 1 sind unverzüglich vorzunehmen, können aber binnen 14 Tagen noch von der Jagdleiterin oder
@@ -56,6 +59,9 @@ begründen für faktisch weiter umfriedete Gebiete keine Sonderbehandlung bei de
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* Ob die Zustimmung der Bezirksjägermeisterin oder des Bezirksjägermeisters (§ 82 Abs 4) Bedingung dafür ist, dass der
+  Rehwildplan gilt. Nach der einen Lesart ist sie das; nach der Gegenlesart beschreibt ‚nach Zustimmung‘ nur, wann die Behörde
+  entscheidet. Ohne Zustimmung ist das Ergebnis `offen`, außer die Behörde hat rechtzeitig zugestellt.
 * Ob die Toleranz von 20 % je Gliederung (Klasse, Geschlecht) oder auf die Summe gerechnet wird; das Modell rechnet die Zahl, die
   man ihm gibt (§ 84 Abs 1 sagt „in Zahl und Gliederung“).
 
@@ -68,7 +74,7 @@ Eingabe. Vorher verfügte Abschusspläne nach § 82 Abs 6 behalten ihre Gültigk
 ## Nicht modelliert
 
 * § 82 Abs 3 und 5 (Inhalt, Genehmigung), Abs 7 bis 14 (Ermessen, gemeinsamer Plan, Auflagen, Änderung), § 84 Abs 2 bis 4
-  (Anrechnung; krankes Wild nur als `nachAbs3` in `erfuellung`, ohne die Voraussetzungen und die Meldung; Jagdjahreswechsel), § 85 Abs 1 und 2 (Inhalt), Abs 5, § 102, § 162 Abs 1 Z 10 und 11 (Erlegen einer im Plan nicht genehmigten Art, Fallen), Abs 3 bis 5.
+  (Anrechnung; krankes Wild nur als `nachAbs3` in `erfuellung`, ohne die Voraussetzungen; Jagdjahreswechsel), § 85 Abs 1 und 2 (Inhalt), Abs 5, § 102, § 162 Abs 1 Z 10 und 11 (Erlegen einer im Plan nicht genehmigten Art, Fallen), Abs 3 bis 5.
 * Verschulden, Strafbemessung; Verjährung außer dem Jahr des § 162 Abs 6.
 
 Keine Rechtsauskunft. Siehe README.
@@ -119,6 +125,8 @@ inductive Verfuegung where
   | nochOffen
   /-- § 82 Abs 4 gilt nur für Rehwild. -/
   | nichtGeregelt
+  /-- Ohne Zustimmung: Die Lesarten zum Gewicht der Zustimmung gehen auseinander. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Sachverhalt zu § 82 Abs 4. -/
@@ -136,21 +144,23 @@ structure Vorlage where
   zugestellt : Option Datum
   heute : Datum
 
-/-- § 82 Abs 4: Gilt der Rehwildplan? Fehlt die Unterschrift oder ist die Vorlage mangelhaft, verfügt die Behörde; ohne Zustimmung des
-    Bezirksjägermeisters sagt der Satz nichts (`nichtGeregelt`). `none`, wenn das Ende am 1. April an der Verschiebung hängt oder
-    vor der modellierten Fassung. -/
+/-- § 82 Abs 4: Gilt der Rehwildplan? Fehlt die Unterschrift oder ist die Vorlage mangelhaft, verfügt die Behörde. Ohne Zustimmung
+    des Bezirksjägermeisters ist es `offen`, außer die Behörde hat rechtzeitig zugestellt (**Lesart** und Gegenlesart, siehe
+    Spannungen). `none`, wenn das Ende am 1. April an der Verschiebung hängt, vor der modellierten Fassung oder wenn die Zustellung
+    nach `heute` liegt (unmöglich). -/
 def verfuegung (v : Vorlage) : Option Verfuegung :=
   if !Datum.le geltungAb v.heute || !Datum.le geltungAb ⟨v.jahr, 4, 1⟩ then none
+  else if (match v.zugestellt with | some z => Datum.lt v.heute z | none => false) then none
   else if v.wild ≠ .rehwild then some .nichtGeregelt
   else if !(v.ordnungsgemaess && v.beideUnterschrieben) then some .behoerde
   else match v.zugestellt with
     | some z =>
         match rechtzeitigMitOderOhneVerschiebung ⟨v.jahr, 4, 1⟩ z with
         | .ja => some .behoerde
-        | .nein => if v.zustimmungBjm then some .planGilt else some .nichtGeregelt
+        | .nein => if v.zustimmungBjm then some .planGilt else some .offen
         | .offen => none
     | none =>
-        if !v.zustimmungBjm then some .nichtGeregelt
+        if !v.zustimmungBjm then some .offen
         else match rechtzeitigMitOderOhneVerschiebung ⟨v.jahr, 4, 1⟩ v.heute with
           | .ja => some .nochOffen
           | .nein => some .planGilt
@@ -199,6 +209,26 @@ def unterschreitungStrafbar (art : Art) (festgesetzt erlegt : Nat) (triftigerGru
   | .mindestabschuss => if erlegt < festgesetzt then triftigerGrund.nicht else .nein
   | .hoechstabschuss => .nein
 
+/-- Wohin unverzüglich zu melden oder einzutragen ist. -/
+inductive Meldestelle where
+  /-- Verzeichnen in der Abschussliste (§ 85 Abs 1). -/
+  | abschussliste
+  /-- Bekanntgabe mit Gründen (§ 84 Abs 3). -/
+  | bezirksverwaltungsbehoerde
+  deriving DecidableEq, Repr
+
+/-- § 84 Abs 3 und § 85 Abs 1: Jedes erlegte, verendete oder gefallene Wild ist unverzüglich zu verzeichnen; `ausnahme`: ein krankes
+    oder verletztes Stück wurde nach § 84 Abs 3 über den Abschussplan hinaus oder in der Schonzeit erlegt, dann ist es auch der
+    Behörde bekannt zu geben. Das tierärztliche Gutachten bei Verletzung ist nicht gerechnet. -/
+def unverzueglicheMeldungen (ausnahme : Bool) : List Meldestelle :=
+  .abschussliste :: (if ausnahme then [.bezirksverwaltungsbehoerde] else [])
+
+/-- Die Liste immer, die Behörde bei der Ausnahme. -/
+theorem unverzuegliche_meldungen_bgld :
+    unverzueglicheMeldungen false = [.abschussliste] ∧
+    unverzueglicheMeldungen true = [.abschussliste, .bezirksverwaltungsbehoerde] := by
+  decide
+
 /-- § 162 Abs 2: Geldstrafe von 36 bis 1 800 Euro, Ersatzfreiheitsstrafe von 24 Stunden bis vier Wochen (hier in Tagen). -/
 def strafrahmenEuro : Nat × Nat := (36, 1800)
 def ersatzTage : Nat × Nat := (1, 28)
@@ -229,11 +259,16 @@ theorem obergrenze_monoton (a b : Nat) (h : a ≤ b) : a ≤ obergrenze a ∧ ob
 /-- § 82 Abs 4: Die Fiktion gibt es nur für Rehwild. -/
 theorem plan_gilt_nur_rehwild (v : Vorlage) (h : verfuegung v = some .planGilt) : v.wild = .rehwild := by
   unfold verfuegung at h
-  split at h
-  · exact absurd h (by simp)
-  · split at h
-    · exact absurd h (by simp)
-    · next hw => exact Decidable.of_not_not hw
+  repeat' split at h
+  all_goals simp_all
+
+/-- § 82 Abs 4: Donnerstag, 1. April 2027, ist der letzte Tag der Zustellung; vor der Fassung (Plan 2024) `none`. -/
+example :
+    verfuegung ⟨.rehwild, 2027, true, true, true, none, ⟨2027, 4, 1⟩⟩ = some .nochOffen ∧
+    verfuegung ⟨.rehwild, 2027, true, true, true, some ⟨2027, 4, 1⟩, ⟨2027, 4, 1⟩⟩ = some .behoerde ∧
+    verfuegung ⟨.rehwild, 2027, true, true, true, some ⟨2027, 4, 2⟩, ⟨2027, 5, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨.rehwild, 2025, true, true, true, none, ⟨2024, 7, 4⟩⟩ = some .nochOffen ∧
+    verfuegung ⟨.rehwild, 2024, true, true, true, none, ⟨2024, 8, 1⟩⟩ = none := by decide +kernel
 
 /-- Grenzfälle: 1. April 2029 ist der Ostersonntag, 2. April Ostermontag. -/
 example :
@@ -242,7 +277,11 @@ example :
     verfuegung ⟨.rehwild, 2027, true, true, true, some ⟨2027, 3, 1⟩, ⟨2027, 5, 1⟩⟩ = some .behoerde ∧
     verfuegung ⟨.rehwild, 2027, true, false, true, none, ⟨2027, 5, 1⟩⟩ = some .behoerde ∧
     verfuegung ⟨.rehwild, 2027, false, true, true, none, ⟨2027, 5, 1⟩⟩ = some .behoerde ∧
-    verfuegung ⟨.rehwild, 2027, true, true, false, none, ⟨2027, 5, 1⟩⟩ = some .nichtGeregelt ∧
+    verfuegung ⟨.rehwild, 2027, true, true, false, none, ⟨2027, 5, 1⟩⟩ = some .offen ∧
+    verfuegung ⟨.rehwild, 2027, true, true, false, none, ⟨2027, 3, 1⟩⟩ = some .offen ∧
+    verfuegung ⟨.rehwild, 2027, true, true, false, some ⟨2027, 3, 1⟩, ⟨2027, 5, 1⟩⟩ = some .behoerde ∧
+    verfuegung ⟨.rehwild, 2027, true, true, false, some ⟨2027, 4, 20⟩, ⟨2027, 5, 1⟩⟩ = some .offen ∧
+    verfuegung ⟨.rehwild, 2027, true, true, true, some ⟨2027, 3, 2⟩, ⟨2027, 3, 1⟩⟩ = none ∧
     verfuegung ⟨.sonstSchalenwild, 2027, true, true, true, none, ⟨2027, 5, 1⟩⟩ = some .nichtGeregelt ∧
     verfuegung ⟨.rehwild, 2029, true, true, true, some ⟨2029, 4, 3⟩, ⟨2029, 5, 1⟩⟩ = none ∧
     verfuegung ⟨.rehwild, 2024, true, true, true, none, ⟨2024, 7, 3⟩⟩ = none ∧
@@ -298,6 +337,10 @@ def begruendungNoetigAm (stichtag : Datum) (festgesetzt erlegt : Nat) : Option B
 /-- `unterschreitungStrafbar` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def unterschreitungStrafbarAm (stichtag : Datum) (art : Art) (festgesetzt erlegt : Nat) (triftigerGrund : Wertung) : Option Wertung :=
   amStichtag stichtag (unterschreitungStrafbar art festgesetzt erlegt triftigerGrund)
+
+/-- `unverzueglicheMeldungen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def unverzueglicheMeldungenAm (stichtag : Datum) (ausnahme : Bool) : Option (List Meldestelle) :=
+  amStichtag stichtag (unverzueglicheMeldungen ausnahme)
 
 /-- `jagdleiterAendert` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def jagdleiterAendertAm (stichtag : Datum) (tageSeitEintragung : Nat) : Option Bool :=

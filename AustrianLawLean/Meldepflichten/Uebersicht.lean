@@ -1,3 +1,5 @@
+import AustrianLawLean.NOeJagdG.Abschuss
+import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
@@ -493,5 +495,17 @@ theorem jagd_abschuss_ooe :
 theorem jagd_abschuss_vbg :
     VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧
     VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein := by decide +kernel
+
+/-- Unverzüglich in Niederösterreich: Schalenwild in die Abschussliste, krankes Wild über die Verfügung hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 74 Abs 1, 83 Abs 5, 84 Abs 2 NÖ JagdG). -/
+theorem jagd_unverzueglich_noe :
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false false = [.abschussliste] ∧
+    NOeJagdG.Abschuss.unverzueglicheMeldungen true false true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
+
+/-- Unverzüglich im Burgenland: jedes Wild in die Abschussliste, krankes Wild über den Plan hinaus auch an die
+    Bezirksverwaltungsbehörde (§§ 84 Abs 3, 85 Abs 1 Bgld. Jagdgesetz 2017). -/
+theorem jagd_unverzueglich_bgld :
+    BgldJagdG.Abschuss.unverzueglicheMeldungen false = [.abschussliste] ∧
+    BgldJagdG.Abschuss.unverzueglicheMeldungen true = [.abschussliste, .bezirksverwaltungsbehoerde] := by decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht

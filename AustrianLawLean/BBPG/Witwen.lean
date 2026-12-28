@@ -47,13 +47,14 @@ Rechtsprechung zum gleichlautenden § 15 PG 1965 betrifft das Einkommen und ist 
 
 * **Ab 2021 zählen auch halbe Prozentpunkte** (`alt_und_neu_beispiel`): Bei einem Anteil von 100,5 % ergibt die frühere
   Fassung 40 %, die heutige 39,85 %.
-* **Die Untergrenze des § 14b endet bei 60 % der Bemessung** (`erhoehung_hoechstens`): Die Erhöhung füllt das Einkommen
+* **Die Untergrenze des § 14b endet bei 60 % der Bemessung** (`witwenerhoehung_hoechstens`): Die Erhöhung füllt das Einkommen
   nicht in jedem Fall bis zum Grenzbetrag auf.
 
 ## Nicht modelliert
 
 * Das Einkommen nach § 14 Abs 3 bis 5 (Berechnungsgrundlagen sind Eingaben) und wann die Verminderung auf Krankheit oder
   Arbeitslosigkeit zurückgeht oder die Erwerbstätigkeit eingeschränkt war (Eingabe).
+* § 31 (Ruhen der Geldleistungen während einer Strafhaft von mehr als einem Monat).
 * § 14a (Versicherungsträger), § 14b Abs 2 und 3 (Beginn und Antrag der Erhöhung), § 14c Abs 2 und 3 (Beginn, Reihenfolge
   bei mehreren Bezügen), § 14d Abs 1 (Aufforderung), § 15 Abs 2.
 * Die jährliche Anpassung des Grenzbetrags des § 14b und die Höchstbeitragsgrundlage 2012: beide sind Eingaben.
@@ -63,7 +64,7 @@ Rechtsprechung zum gleichlautenden § 15 PG 1965 betrifft das Einkommen und ist 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13 bis 15, 70 Abs 2 BB-PG | `alt_und_neu_beispiel`, `erhoehung_hoechstens`, `verminderung_haelt_grenze`
+-- Modultabelle: §§ 13 bis 15, 70 Abs 2 BB-PG | `alt_und_neu_beispiel`, `witwenerhoehung_hoechstens`, `verminderung_haelt_grenze`
 
 namespace AustrianLawLean.BBPG.Witwen
 
@@ -85,7 +86,8 @@ def eheDauerte (heirat sterbetag : Datum) (n : Nat) : Wertung :=
 def altersunterschiedHoechstens (a b : Datum) (n : Nat) : Bool :=
   le b (plusJahre a n) && le a (plusJahre b n)
 
-/-- Sachverhalt für § 13. `fruehereEhe`: der Beamte hatte sich mit demselben Ehegatten wieder verehelicht (§ 13 Abs 4). -/
+/-- Sachverhalt für § 13. `fruehereEheMonate`: der Beamte hatte sich mit demselben Ehegatten wieder verehelicht (§ 13 Abs 4);
+die vollen Monate der früheren Ehezeiten zusammen (`none`: keine frühere Ehe). -/
 structure Fall where
   sterbetag : Datum
   geburtUeberlebend : Datum
@@ -100,19 +102,26 @@ structure Fall where
   kindImHaushalt : Bool
   eheImRuhestand : Bool
   wiederImDienststand : Bool
-  fruehereEhe : Bool
+  fruehereEheMonate : Option Nat
   /-- Tag der Rechtskraft einer Verurteilung nach § 13 Abs 5, falls es eine gibt. -/
   toetungsurteil : Option Datum
   /-- Tag, an dem der Anspruch nach § 20 Abs 1 oder 2 erloschen ist (Verzicht, Ablösung, Wiederverehelichung). Ein
   Wiederaufleben nach § 20 Abs 5 rechnet `anspruch` nicht. -/
   erloschenAm : Option Datum
 
-/-- Dauer der Ehe mit Zusammenrechnung (§ 13 Abs 4): Reicht die letzte Ehe allein nicht und gab es eine frühere mit
-demselben Ehegatten, ist das Ergebnis `offen`, weil die Zählweise der Summe nicht genannt ist. -/
+/-- Dauer der Ehe mit Zusammenrechnung (§ 13 Abs 4): `ja`, wenn die vollen Monate der letzten Ehe und der früheren zusammen
+`n` Jahre ergeben; `nein`, wenn auch angebrochene Monate (weniger als einer je Ehe) nicht reichen; dazwischen `offen`, weil die
+Zählweise der Summe nicht genannt ist. -/
 def dauer (f : Fall) (n : Nat) : Wertung :=
   match eheDauerte f.heirat f.sterbetag n with
   | .ja => .ja
-  | w => if f.fruehereEhe then .offen else w
+  | w =>
+    match f.fruehereEheMonate with
+    | none => w
+    | some m =>
+      if 12 * n ≤ m || le (plusMonate f.heirat (12 * n - m)) f.sterbetag then .ja
+      else if lt f.sterbetag (plusMonate f.heirat (12 * n - m - 1)) then .nein
+      else .offen
 
 /-- § 13 Abs 2: Alter von 35 Jahren am Sterbetag oder eine Ausnahme der lit a bis e. -/
 def alterAusreichend (f : Fall) : Wertung :=
@@ -200,7 +209,7 @@ def erhoeht (stichtag : Datum) (bezug sonstiges grenzbetrag bemessung : Nat) : O
     else bezug)
 
 /-- § 14b Abs 1 Satz 2: Der erhöhte Bezug übersteigt 60 % der Bemessung nie, wenn der unerhöhte sie nicht übersteigt. -/
-theorem erhoehung_hoechstens (t : Datum) (b s g bem x : Nat) (h : b ≤ genuss bem 6000) (hx : erhoeht t b s g bem = some x) :
+theorem witwenerhoehung_hoechstens (t : Datum) (b s g bem x : Nat) (h : b ≤ genuss bem 6000) (hx : erhoeht t b s g bem = some x) :
     x ≤ genuss bem 6000 := by
   unfold erhoeht at hx
   split at hx
@@ -272,11 +281,14 @@ def anrechnungAuf (kindNachgeboren : Bool) : Anrechnung :=
 def musterfall : Fall :=
   { sterbetag := ⟨2026, 6, 1⟩, geburtUeberlebend := ⟨1996, 3, 1⟩, geburtBeamter := ⟨1990, 3, 1⟩, heirat := ⟨2024, 5, 1⟩,
     ruhegenussAnspruch := true, dienstunfallTod := false, kindAusEhe := false, kindLegitimiert := false,
-    kindImHaushalt := false, eheImRuhestand := false, wiederImDienststand := false, fruehereEhe := false,
+    kindImHaushalt := false, eheImRuhestand := false, wiederImDienststand := false, fruehereEheMonate := none,
     toetungsurteil := none, erloschenAm := none }
 
+/-- § 13 Abs 4: ein Monat Ehe und 110 frühere Monate reichen für zehn Jahre nicht. -/
+example : dauer { musterfall with heirat := ⟨2026, 5, 1⟩, fruehereEheMonate := some 110 } 10 = .nein := by decide
+
 /-- § 13 Abs 2: Grenzen am 35. Geburtstag und am zehnten Jahrestag; mit Kind, Dienstunfall und früherer Ehe. -/
-theorem anspruch_beispiele :
+theorem witwen_anspruch_beispiele :
     anspruch musterfall ⟨2026, 7, 1⟩ = .nein ∧
     anspruch { musterfall with geburtUeberlebend := ⟨1991, 6, 1⟩ } ⟨2026, 7, 1⟩ = .ja ∧
     anspruch { musterfall with geburtUeberlebend := ⟨1991, 6, 2⟩ } ⟨2026, 7, 1⟩ = .nein ∧
@@ -285,7 +297,9 @@ theorem anspruch_beispiele :
     anspruch { musterfall with heirat := ⟨2016, 6, 1⟩ } ⟨2026, 7, 1⟩ = .ja ∧
     anspruch { musterfall with heirat := ⟨2016, 6, 2⟩ } ⟨2026, 7, 1⟩ = .offen ∧
     anspruch { musterfall with heirat := ⟨2016, 6, 3⟩ } ⟨2026, 7, 1⟩ = .nein ∧
-    anspruch { musterfall with fruehereEhe := true } ⟨2026, 7, 1⟩ = .offen ∧
+    anspruch { musterfall with fruehereEheMonate := some 95 } ⟨2026, 7, 1⟩ = .ja ∧
+    anspruch { musterfall with fruehereEheMonate := some 94 } ⟨2026, 7, 1⟩ = .offen ∧
+    anspruch { musterfall with fruehereEheMonate := some 93 } ⟨2026, 7, 1⟩ = .nein ∧
     anspruch { musterfall with kindAusEhe := true } ⟨2026, 5, 31⟩ = .nein ∧
     anspruch { musterfall with kindAusEhe := true, erloschenAm := some ⟨2026, 7, 1⟩ } ⟨2026, 7, 1⟩ = .nein ∧
     anspruch { musterfall with kindAusEhe := true, erloschenAm := some ⟨2026, 7, 2⟩ } ⟨2026, 7, 1⟩ = .ja ∧

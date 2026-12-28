@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.PG1965.Hinterbliebene
 import AustrianLawLean.BBPG.Witwen
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Bundesbahn-Pensionsgesetz (BB-PG): frühere Ehegatten, Wiederverehelichung und Abfertigung
@@ -30,13 +31,16 @@ Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokume
 **Lesart:** Für das Ende der sechs Monate des § 18 Abs 2 ist offen, ob es sich verschiebt; der Rahmen ist der des
 `Fristende`-Bausteins (§ 33 Abs 2 AVG oder keine Verschiebung).
 
+Die Fristenhemmung vom 22. März bis 30. April 2020 (§ 2 Abs 1 Z 1 COVID-19-VwBG) ist für diese Anträge nicht belegt: Wäre ein
+Antrag nur mit ihr rechtzeitig, gibt `beginn18` `none`.
+
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §18"`, `§20` und `§22` (Justiz, Vwgh und Vfgh): keine Rechtssätze.
 
 ## Befunde
 
-* **Unter einem Jahr Dienstzeit gibt es die einfache Berechnungsgrundlage, darüber das Zweifache je Jahr** (`abfertigung_beispiele`): Elf Monate
+* **Unter einem Jahr Dienstzeit gibt es die einfache Berechnungsgrundlage, darüber das Zweifache je Jahr** (`abfertigung_bbpg_beispiele`): Elf Monate
   ergeben die einfache, zwölf Monate die doppelte Berechnungsgrundlage. Ab sechs Monaten rundete § 6 Abs 2 schon auf ein
   Jahr; der besondere Satz des § 22 Abs 4 geht im Modell vor (**Lesart**).
 * **Mehrere frühere Ehegatten erhalten zusammen höchstens 60 %** (`gekuerzt_hoechstens`).
@@ -48,6 +52,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §18"`, `§20` und `§2
   (Unterhalt der Erben), Abs 8; die Ausnahmen der lit a und b von der Altersvoraussetzung des Abs 4a sind eine Eingabe.
 * § 20 Abs 1 und 2 (Verzicht, Ablösung, Verehelichung), Abs 6 (Anrechnung wie § 17 Abs 4); § 21 (Ablösung, Ermessen).
 * § 22 Abs 2 und 3 nur als Eingaben.
+* § 31 (Ruhen der Geldleistungen während einer Strafhaft von mehr als einem Monat).
 * Verschiebung eines Fristendes: offen zwischen rechnerischem und verschobenem Tag (`Fristende`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -74,11 +79,16 @@ def fruehererAnspruch (titel : Bool) (heirat eheEnde : Datum) (gesetzlicherUnter
   und (oder (ofBool titel) (und (eheDauerte heirat eheEnde 10) (ofBool gesetzlicherUnterhaltGezahlt))) bedingungen13
 
 /-- § 18 Abs 2: Tag, ab dem der Versorgungsgenuss gebührt. `none`, wenn offen ist, ob der Antrag binnen sechs Monaten
-kam, oder wenn der Sterbetag vor dem 1. August 2013 liegt. -/
+kam (auch wegen des Frühjahrs 2020), wenn der Sterbetag vor dem 1. August 2013 liegt oder wenn der Antrag vor dem Sterbetag
+liegt (unmöglich). -/
 def beginn18 (sterbetag antragstag : Datum) : Option Datum :=
-  if lt sterbetag ⟨2013, 8, 1⟩ then none
+  if lt sterbetag ⟨2013, 8, 1⟩ || lt antragstag sterbetag then none
   else
-    match Fristende.rechtzeitigMitOderOhneVerschiebung (plusMonate sterbetag 6) antragstag with
+    let ende := plusMonate sterbetag 6
+    let inDerFrist := GrundverkehrFrist.offenBis (Fristende.rechtzeitigMitOderOhneVerschiebung ende antragstag)
+      (GrundverkehrFrist.beruehrt2020 sterbetag ende)
+      (GrundverkehrFrist.endeMitOderOhne (GrundverkehrFrist.verlaengertAntrag sterbetag ende)) antragstag
+    match inDerFrist with
     | .ja => some (GehG.Bezuege.folgemonatserster sterbetag)
     | .nein => some (if antragstag.tag = 1 then antragstag else GehG.Bezuege.folgemonatserster antragstag)
     | .offen => none
@@ -149,7 +159,8 @@ dass § 6 Abs 2 hier gilt). -/
 def zurechnung19 (imDienststand : Bool) (dienstmonate : Nat) (arbeitsunfall : Bool) : Bool :=
   imDienststand && (arbeitsunfall || decide (5 ≤ (dienstmonate + 6) / 12))
 
-/-- § 20 Abs 3: Abfindung bei Wiederverehelichung: das Siebzigfache des Versorgungsbezugs ohne Ergänzungszulage. -/
+/-- § 20 Abs 3: Abfindung bei Wiederverehelichung: das Siebzigfache des Versorgungsbezugs ohne Ergänzungszulage. Nur für den
+überlebenden Ehegatten: Für frühere Ehegatten gilt § 20 Abs 3 bis 6 nicht (§ 18 Abs 1). -/
 def abfindung (bezug : Nat) : Nat := AustrianLawLean.PG1965.Hinterbliebene.abfindung bezug
 
 /-- § 20 Abs 4: Ende der neuen Ehe. -/
@@ -161,7 +172,7 @@ inductive EheEnde where
   | nichtig (schuldlos : Bool)
 
 /-- § 20 Abs 4 und 5: Tag, an dem der Versorgungsanspruch wieder auflebt; `none`, wenn er nicht wieder auflebt.
-Die sonstigen Voraussetzungen sind angenommen. -/
+Die sonstigen Voraussetzungen sind angenommen. Nur für den überlebenden Ehegatten, nicht für frühere Ehegatten (§ 18 Abs 1). -/
 def wiederaufleben (e : EheEnde) (erloschen aufloesung : Datum) : Option Datum :=
   let lebt := match e with
     | .tod => true
@@ -208,7 +219,7 @@ theorem abfertigung_dienststand_hoechstens (m bg : Nat) : abfertigungBetrag true
   · exact Nat.mul_le_mul_right bg (Nat.min_le_right _ _)
 
 /-- § 22: Grenzen bei 12 Monaten und beim Zwanzigfachen; Ruhestand; Waisen. -/
-theorem abfertigung_beispiele :
+theorem abfertigung_bbpg_beispiele :
     abfertigungBetrag true 11 200000 = 200000 ∧ abfertigungBetrag true 12 200000 = 400000 ∧
     abfertigungBetrag true 119 200000 = 4000000 ∧ abfertigungBetrag true 240 200000 = 4000000 ∧
     abfertigungBetrag false 240 200000 = 700000 ∧
@@ -251,8 +262,19 @@ theorem beginn_am_wochenende :
     beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 12⟩ = none ∧ beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 10⟩ = some ⟨2026, 5, 1⟩ ∧
     beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 13⟩ = some ⟨2026, 11, 1⟩ := by decide
 
+/-- § 18 Abs 2, Frühjahr 2020: Tod am 10. November 2019, sechs Monate bis 10. Mai 2020. Ein Antrag bis zum Fristende ist sicher
+rechtzeitig, bis zum um die 40 Tage verlängerten Ende (Freitag, 19. Juni 2020) offen, danach sicher zu spät; ein Antrag vor dem
+Tod ist unmöglich. -/
+theorem beginn_fruehjahr_2020 :
+    beginn18 ⟨2019, 11, 10⟩ ⟨2020, 5, 8⟩ = some ⟨2019, 12, 1⟩ ∧ beginn18 ⟨2019, 11, 10⟩ ⟨2020, 5, 12⟩ = none ∧
+    beginn18 ⟨2019, 11, 10⟩ ⟨2020, 6, 19⟩ = none ∧ beginn18 ⟨2019, 11, 10⟩ ⟨2020, 6, 22⟩ = some ⟨2020, 7, 1⟩ ∧
+    beginn18 ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none := by decide +kernel
+
+/-- § 18 Abs 2 in der Fassung seit 1. August 2013. -/
+example : beginn18 ⟨2013, 8, 1⟩ ⟨2013, 8, 1⟩ = some ⟨2013, 9, 1⟩ ∧ beginn18 ⟨2013, 7, 31⟩ ⟨2013, 8, 1⟩ = none := by decide +kernel
+
 /-- §§ 19 und 20: Beispiele. -/
-theorem weitere_beispiele :
+theorem zurechnung_abfindung_wiederaufleben :
     zurechnung19 true 54 false = true ∧ zurechnung19 true 53 false = false ∧ zurechnung19 true 1 true = true ∧
     zurechnung19 false 120 true = false ∧ abfindung 100000 = 7000000 ∧
     wiederaufleben .tod ⟨2022, 3, 1⟩ ⟨2025, 6, 1⟩ = some ⟨2027, 3, 1⟩ ∧

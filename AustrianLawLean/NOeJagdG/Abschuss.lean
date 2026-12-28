@@ -20,6 +20,11 @@ Zitate:
 * **§ 83 Abs 3 Z 1:** „kann der Abschuß über die in der Abschußverfügung festgesetzte Anzahl hinausgehen“
 * **§ 83 Abs 3 Z 2:** „Bei Trophäenträgern kann anstelle des Abschusses in einer älteren Altersklasse der Abschuß in der jüngsten
   Altersklasse erfolgen.“
+* **§ 74 Abs 1:** „Die Erlegung ist unverzüglich unter Darlegung der hiefür maßgebenden Gründe der Bezirksverwaltungsbehörde
+  anzuzeigen.“
+* **§ 83 Abs 5:** „Die Erlegung ist unverzüglich durch Anführung der hiefür maßgebenden Gründe der Bezirksverwaltungsbehörde
+  anzuzeigen.“
+* **§ 83 Abs 3:** „Jede Unterschreitung des verfügten Abschusses ist in der Abschußliste zu begründen.“
 * **§ 83 Abs 3:** „Der Jagdausübungsberechtigte kann nur dann gemäß Z 1 abweichen, wenn zumindest ein Stück der jeweiligen Altersklasse
   oder des jeweiligen Geschlechts verfügt ist.“
 * **§ 84 Abs 2:** „die einzelnen Abschüsse und die gefallenen Wildstücke des Schalenwildes unverzüglich“
@@ -41,8 +46,13 @@ Abschussplan kein Abschuss der Wildart auf, ist das Erlegen nicht unter diese Zi
 (**Anwendung** der zu einer früheren Fassung ergangenen Entscheidung).
 
 VwGH 24. 3. 2015, Ra 2015/03/0021: Die Unterschreitung ist strafbar, wenn sie »unbegründet (also auch ohne hinreichende Begründung)«
-bleibt. VwGH 16. 1. 2018, Ra 2017/03/0100, erging zu § 84 Abs 5 mit Vorlage der Liste an die Behörde; heute ist sie in ein
-elektronisches System einzutragen, das Modell überträgt den Rechtssatz nicht.
+bleibt.
+
+VwGH 16. 1. 2018, Ra 2017/03/0100 (ECLI:AT:VWGH:2018:RA2017030100.L01), zu § 84 Abs 1 und 2, die weiter gelten: Die Eintragungen
+müssen wahrheitsgemäß, vollständig und unverzüglich sein; »Wer die Liste nicht oder nicht ordnungsgemäß führt, begeht Übertretungen
+nach § 135 Abs. 1 Z 29 erster und zweiter Fall NÖ JagdG 1974.« Die weiteren Rechtssätze (L02 bis L04) zur Vorlage der Liste an die
+Behörde nach § 84 Abs 5 betreffen eine frühere Form; heute ist sie in ein elektronisches System einzutragen. Der Tatbestand der
+Z 29 ist nicht gerechnet.
 
 Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze): ‚JagdG NÖ 1974 §81‘ 16 Treffer, ‚§83‘ 11, ‚§84‘ 6, ‚§135 Abs1 Z16‘ 8. Keiner
 der gelesenen entscheidet die Verschiebung der Fristen des § 81.
@@ -51,6 +61,9 @@ der gelesenen entscheidet die Verschiebung der Fristen des § 81.
 
 * **Schweigen der Behörde (`plan_gilt_nur_schalenwild`):** Beim Schalenwild gilt der vorgelegte Plan als Verfügung, wenn die Behörde
   nicht bis 30. April zustellt; bei Auer- und Birkhahnen ordnet § 81 Abs 11 das nicht an.
+* **Begründetes Überschreiten (`ueberschreitung_begruendet_offen`):** § 135 Abs 1 Z 16 nennt das unbegründete Überschreiten und
+  Unterschreiten; § 83 Abs 3 und 5 erlauben Mehrstücke aber nur unter eigenen Voraussetzungen. Ob eine Begründung allein ein
+  Überschreiten ohne Deckung rechtfertigt, ist `offen`.
 * **Fristen auf freien Tagen:** Ob sich der 31. März, der 30. April oder der 15. Jänner auf den nächsten Werktag verschiebt, sagt das
   Gesetz nicht; dazwischen ist die Antwort `offen` (**Lesart**: beide Enden).
 
@@ -142,9 +155,11 @@ def zustellungBisEndeApril (jahr : Nat) (z : Datum) : Wertung :=
 
 /-- § 81 Abs 7, 11 und 12: Was gilt am Tag `heute`? Die Fiktion setzt einen ordnungsgemäß vorgelegten Plan für Schalenwild voraus.
     Beginnt die Schusszeit vorher, gilt der Plan schon als Verfügung, solange nichts zugestellt ist (Abs 12; eine abweichende
-    Entscheidung bleibt möglich). `none`, wenn die Lage an der Verschiebung des 30. April hängt oder vor der modellierten Fassung. -/
+    Entscheidung bleibt möglich). `none`, wenn die Lage an der Verschiebung des 30. April hängt, vor der modellierten Fassung oder
+    wenn die Zustellung nach `heute` liegt (unmöglich). -/
 def verfuegung (v : Vorlage) : Option Verfuegung :=
   if !Datum.le geltungAb v.heute then none
+  else if (match v.zugestellt with | some z => Datum.lt v.heute z | none => false) then none
   else if v.wild ≠ .schalenwild || v.imWildgehege then some .nichtGeregelt
   else if !Datum.le geltungAb ⟨v.jahr, 4, 30⟩ then none
   else if !v.ordnungsgemaess then some .behoerde
@@ -210,21 +225,47 @@ inductive Verstoss where
   | z16
   /-- § 83 Abs 1: Abschuss ohne die nötige Verfügung. -/
   | ohneVerfuegung
+  /-- Überschreitung ohne Deckung, aber mit Begründung: ob sie rechtfertigt, ist offen. -/
+  | offen
   /-- Kein Verstoß nach diesen beiden Regeln. -/
   | keiner
   deriving DecidableEq, Repr
 
 /-- § 135 Abs 1 Z 16 und § 83 Abs 1: `verfuegt` ist die verfügte Zahl (`none`: für die Wildart ist nichts verfügt), `erlegt` die
     anzurechnende Zahl, `gedeckt` die durch § 83 Abs 3 oder 5 oder § 74 Abs 3 (umfriedete Kulturflächen) erlaubten Stücke, `begruendet` die Begründung der Abweichung.
+    Die Begründung trägt die Unterschreitung; über die gedeckten Stücke hinaus lässt sie die Überschreitung offen.
     Für Stücke, für die nach § 83 Abs 1 eine Verfügung nötig ist. -/
 def abschussVerstoss (verfuegt : Option Nat) (erlegt gedeckt : Nat) (begruendet : Bool) : Verstoss :=
   match verfuegt with
   | none => if erlegt ≤ gedeckt then .keiner else .ohneVerfuegung
   | some n =>
-      if begruendet then .keiner
-      else if n + gedeckt < erlegt then .z16
-      else if erlegt < n then .z16
+      if n + gedeckt < erlegt then (if begruendet then .offen else .z16)
+      else if erlegt < n then (if begruendet then .keiner else .z16)
       else .keiner
+
+/-- Wohin unverzüglich zu melden oder einzutragen ist. -/
+inductive Meldestelle where
+  /-- Eintrag in die Abschussliste (§ 84 Abs 2). -/
+  | abschussliste
+  /-- Anzeige mit Gründen (§ 74 Abs 1, § 83 Abs 5). -/
+  | bezirksverwaltungsbehoerde
+  deriving DecidableEq, Repr
+
+/-- § 84 Abs 1 und 2, § 74 Abs 1, § 83 Abs 5: Was der Jagdausübungsberechtigte nach einem Abschuss oder Fund unverzüglich zu tun
+    hat. `schalenwild`: ein einzelnes erlegtes oder gefallenes Stück Schalenwild (nicht in Wildgehegen, § 84 Abs 1); `ausnahme`: krankes,
+    verletztes oder seuchenverdächtiges Wild in der Schonzeit (§ 74 Abs 1) oder über die Abschussverfügung hinaus (§ 83 Abs 5)
+    erlegt. Die Tierarztbestätigung (`tierarztBestaetigungNoetig`), § 74 Abs 3 (umfriedete Kulturflächen) und andere Meldungen sind
+    hier nicht gerechnet. -/
+def unverzueglicheMeldungen (schalenwild imWildgehege ausnahme : Bool) : List Meldestelle :=
+  (if schalenwild && !imWildgehege then [.abschussliste] else []) ++ (if ausnahme then [.bezirksverwaltungsbehoerde] else [])
+
+/-- Schalenwild in die Liste, krankes Wild über die Verfügung hinaus auch an die Behörde. -/
+theorem unverzuegliche_meldungen_noe :
+    unverzueglicheMeldungen true false false = [.abschussliste] ∧
+    unverzueglicheMeldungen true false true = [.abschussliste, .bezirksverwaltungsbehoerde] ∧
+    unverzueglicheMeldungen false false true = [.bezirksverwaltungsbehoerde] ∧
+    unverzueglicheMeldungen true true false = [] := by
+  decide
 
 /-- § 135 Abs 2: Höchstbetrag der Geldstrafe in Euro. -/
 def strafeMaxEuro : Nat := 20000
@@ -240,30 +281,29 @@ def listeRechtzeitig (folgejahr : Nat) (tag : Datum) : Option Wertung :=
 /-- § 81 Abs 11: Die Fiktion gibt es nur für Schalenwild. -/
 theorem plan_gilt_nur_schalenwild (v : Vorlage) (h : verfuegung v = some .planGilt) : v.wild = .schalenwild := by
   unfold verfuegung at h
-  split at h
-  · exact absurd h (by simp)
-  · split at h
-    · exact absurd h (by simp)
-    · next hw =>
-        simp only [ne_eq, Bool.or_eq_true, decide_eq_true_eq, not_or, Decidable.not_not] at hw
-        exact hw.1
+  repeat' split at h
+  all_goals simp_all
 
 /-- § 81 Abs 7: Ohne ordnungsgemäß vorgelegten Plan gibt es keine Fiktion. -/
 theorem maengel_keine_fiktion (v : Vorlage) (h : v.ordnungsgemaess = false) : verfuegung v ≠ some .planGilt := by
   unfold verfuegung
-  split
-  · simp
-  · split
-    · simp
-    · simp [h]
+  repeat' split
+  all_goals simp_all
 
 /-- § 83 Abs 3: Ohne ein verfügtes Stück der Klasse darf nichts darüber hinaus erlegt werden. -/
 theorem z1_braucht_ein_verfuegtes_stueck (s : Mehrstueck) (h : s.klasseVerfuegt = false) : ueberschreitungErlaubt s = false := by
   simp [ueberschreitungErlaubt, h]
 
-/-- § 135 Abs 1 Z 16: Eine begründete Abweichung von einer verfügten Zahl ist kein Verstoß. -/
-theorem begruendet_kein_verstoss (n erlegt gedeckt : Nat) : abschussVerstoss (some n) erlegt gedeckt true = .keiner := by
-  simp [abschussVerstoss]
+/-- § 135 Abs 1 Z 16: Begründet ist eine Unterschreitung und jede durch die erlaubten Stücke gedeckte Zahl kein Verstoß. -/
+theorem begruendet_innerhalb_deckung (n erlegt gedeckt : Nat) (h : erlegt ≤ n + gedeckt) :
+    abschussVerstoss (some n) erlegt gedeckt true = .keiner := by
+  have h' : ¬ n + gedeckt < erlegt := by omega
+  simp [abschussVerstoss, h']
+
+/-- § 135 Abs 1 Z 16: Überschreiten ohne Deckung bleibt trotz Begründung offen. -/
+theorem ueberschreitung_begruendet_offen (n erlegt gedeckt : Nat) (h : n + gedeckt < erlegt) :
+    abschussVerstoss (some n) erlegt gedeckt true = .offen := by
+  simp [abschussVerstoss, h]
 
 /-- § 135 Abs 1 Z 16: Eine unbegründete Unterschreitung einer verfügten Zahl ist immer ein Verstoß. -/
 theorem unterschreitung_verstoss (n erlegt gedeckt : Nat) (h : erlegt < n) :
@@ -291,8 +331,16 @@ example :
     verfuegung ⟨2028, .schalenwild, false, false, false, none, ⟨2028, 6, 1⟩⟩ = some .behoerde ∧
     verfuegung ⟨2028, .schalenwild, true, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt ∧
     verfuegung ⟨2028, .auerBirkhahn, false, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt ∧
-    verfuegung ⟨2025, .schalenwild, false, true, false, none, ⟨2025, 6, 1⟩⟩ = none := by
+    verfuegung ⟨2025, .schalenwild, false, true, false, none, ⟨2025, 6, 1⟩⟩ = none ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, some ⟨2028, 4, 20⟩, ⟨2028, 4, 19⟩⟩ = none ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, some ⟨2028, 4, 20⟩, ⟨2028, 4, 20⟩⟩ = some .behoerde := by
   decide +kernel
+
+/-- § 81 Abs 11: Freitag, 30. April 2027, ist der letzte Tag; am 3. Februar 2026 gilt die Fassung schon. -/
+example :
+    verfuegung ⟨2027, .schalenwild, false, true, false, none, ⟨2027, 4, 30⟩⟩ = some .nochOffen ∧
+    verfuegung ⟨2027, .schalenwild, false, true, false, none, ⟨2027, 5, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨2026, .schalenwild, false, true, false, none, ⟨2026, 2, 3⟩⟩ = some .nochOffen := by decide +kernel
 
 /-- Plan- und Verfügungspflicht. -/
 example :
@@ -320,7 +368,8 @@ example :
     abschussVerstoss (some 3) 3 0 false = .keiner ∧ abschussVerstoss (some 3) 4 0 false = .z16 ∧
     abschussVerstoss (some 3) 4 1 false = .keiner ∧ abschussVerstoss (some 3) 2 0 false = .z16 ∧
     abschussVerstoss none 1 0 false = .ohneVerfuegung ∧ abschussVerstoss none 1 1 false = .keiner ∧
-    abschussVerstoss none 1 0 true = .ohneVerfuegung := by
+    abschussVerstoss none 1 0 true = .ohneVerfuegung ∧ abschussVerstoss (some 1) 10 0 true = .offen ∧
+    abschussVerstoss (some 3) 4 1 true = .keiner ∧ abschussVerstoss (some 3) 2 0 true = .keiner := by
   decide
 
 /-! ## Antwort für einen bestimmten Tag
@@ -350,6 +399,10 @@ def klassenTauschErlaubtAm (stichtag : Datum) (trophaeentraeger zielIstJuengste 
 /-- `notabschussErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def notabschussErlaubtAm (stichtag : Datum) (verletztUndQualen krankOderSeuche : Bool) : Option Bool :=
   amStichtag stichtag (notabschussErlaubt verletztUndQualen krankOderSeuche)
+
+/-- `unverzueglicheMeldungen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def unverzueglicheMeldungenAm (stichtag : Datum) (schalenwild imWildgehege ausnahme : Bool) : Option (List Meldestelle) :=
+  amStichtag stichtag (unverzueglicheMeldungen schalenwild imWildgehege ausnahme)
 
 /-- `tierarztBestaetigungNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def tierarztBestaetigungNoetigAm (stichtag : Datum) (wegenVerletzung : Bool) : Option Bool :=
