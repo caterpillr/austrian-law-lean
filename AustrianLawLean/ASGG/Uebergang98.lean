@@ -1,11 +1,17 @@
 import AustrianLawLean.ASGG.Berufungsurteil91
 import AustrianLawLean.ASGG.Gerichtsstand5
+import AustrianLawLean.ASGG.Klagewirkung71
+import AustrianLawLean.ASGG.KostenVerfahren58
 import AustrianLawLean.ASGG.Lohnzinsen49a
 import AustrianLawLean.ASGG.Senat10
+import AustrianLawLean.ASGG.Sozialkosten77
 import AustrianLawLean.ASGG.Sozialurteil89
+import AustrianLawLean.ASGG.Sozialverfahren75
+import AustrianLawLean.ASGG.Urteilswirkung61
 import AustrianLawLean.ASGG.Vereinbarungen9
 import AustrianLawLean.ASGG.Wohnsitzausland7
 import AustrianLawLean.ASGG.Zustaendigkeitsmangel37
+import AustrianLawLean.DHG.Arbeitsgericht
 
 /-!
 # Gilt die neue Fassung? Übergangsrecht des ASGG (§§ 98 bis 104, Übergangsartikel, Anlage 1)
@@ -37,13 +43,13 @@ in `tools/rechtsprechung.py`); VwGH und VfGH nicht abgefragt.
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 98 Abs 11 stellt das Inkrafttreten der Z 6 und 7 des § 50 Abs 1 unter den Vorbehalt einer Verordnung nach dem BMVG; ob eine solche Verordnung ergangen ist, wurde nicht geprüft.
+* § 98 Abs 11 stellt das Inkrafttreten der Z 6 und 7 des § 50 Abs 1 mit 1. Jänner 2003 unter den Vorbehalt einer Verordnung nach § 46 Abs 1 letzter Satz BMVG. Nach diesem Satz (Fassung 2002 wie heute, `NOR40094128`) kann eine Verordnung die Einbeziehung nur vorverlegen; ab 2003 gilt die neue Fassung also jedenfalls. Ob eine Verordnung ergangen ist, wurde nicht festgestellt (Titelsuche im RIS ohne Treffer), für frühere Tage ist die Antwort daher `offen`.
 * § 98 Abs 33 stellt auf den Tag nach der Kundmachung ab; der Tag 23. Dezember 2023 ist aus `ASGG.Sozialklage67` übernommen.
 
 ## Befunde
 
-* **Meist zählt die Klage, nicht das Urteil (`asgg_uebergang_klage`).**
-* **Die Tabelle und die gerechneten Stichtage der anderen Module stimmen überein (`asgg_stichtage_stimmen`), mit einer Ausnahme: beim Rückersatz folgt das Modell dem Höchstgericht statt dem Wortlaut (`asgg_rueckersatz_uebergang_widerspruch`).**
+* **Befund:** Meist zählt die Klage, nicht das Urteil (`asgg_uebergang_klage`).
+* **Befund:** Die verglichenen Stichtage anderer Module (§§ 4, 5e, 7, 9, 11a, 38, 49a, 50, 59, 61, 72, 75, 76, 77, 83, 90, 91 und die Euro-Beträge) sind die der Tabelle (`asgg_stichtage_stimmen`); beim Rückersatz folgt das Modell des § 89 Abs 4 dem Höchstgericht statt dem Wortlaut (`asgg_rueckersatz_uebergang_widerspruch`).
 * **Alte Verweisungen auf die Arbeitsgerichte gelten weiter (`asgg_verweisungen100`).** So nennt § 4 Abs 4 UrlG das Arbeitsgericht; heute ist es das Arbeits- und Sozialgericht.
 
 ## Annahmen
@@ -54,14 +60,12 @@ in `tools/rechtsprechung.py`); VwGH und VfGH nicht abgefragt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000813/p49a/t1/satz1: die Zinsen rechnet `ASGG.Lohnzinsen49a`; hier nur die Stichtage.
-* @nicht-modelliert 10000813/p49a/t1/satz2: ebenso.
 * @nicht-modelliert 10000813/p94/t1: Änderung anderer Gesetze; verbraucht.
 * @nicht-modelliert 10000813/p95/t1: Änderung anderer Gesetze; verbraucht.
 * @nicht-modelliert 10000813/p96/t1: Änderung anderer Gesetze; verbraucht.
 * @nicht-modelliert 10000813/p97/t1: Änderung anderer Gesetze; verbraucht.
 * @nicht-modelliert 10000813/p98/abs4/satz2: Überleitung anhängiger Verfahren zum 1. Jänner 1995: verbraucht.
-* @nicht-modelliert 10000813/p98/abs2/satz2: Weitergeltung für Sachverhalte unter dem früheren Karenzurlaubsrecht: anderes Gesetz.
+* @nicht-modelliert 10000813/p98/abs2/satz2: Bis zum Inkrafttreten von § 5 Z 2 lit b Bundessozialämtergesetz nehmen die regionalen Geschäftsstellen des AMS die Aufgaben der Bundesämter für Soziales wahr: Zuständigkeit für die Zeit davor.
 * @nicht-modelliert 10000813/p98/abs26/satz4: Zahlungen des Jahres 2012 nach der früheren Fassung: verbraucht.
 * @nicht-modelliert 10000813/p98/abs27/satz1: Einleitung und Außerkrafttreten von Teilen des IV. Abschnitts mit 30. September 2012: verbraucht.
 * @nicht-modelliert 10000813/p98/abs27/s1/satz1: Einleitung und Außerkrafttreten von Teilen des IV. Abschnitts mit 30. September 2012: verbraucht.
@@ -114,7 +118,7 @@ in `tools/rechtsprechung.py`); VwGH und VfGH nicht abgefragt.
 * @nicht-modelliert 10000813/art9/t1: Umsetzungshinweis auf Unionsrecht.
 * @nicht-modelliert 10000813/art10/t1/satz1: Organisationsbestimmung eines Sammelgesetzes.
 * @nicht-modelliert 10000813/art10/t1/satz2: Organisationsbestimmung eines Sammelgesetzes.
-* @nicht-modelliert 10000813/art10p4/t1: Übergangsregel zu anderen Gesetzen.
+* @nicht-modelliert 10000813/art10p4/t1: Regelt die Zahlungen 1994 nach § 93 Abs 2 ASGG: verbraucht.
 * @nicht-modelliert 10000813/art40/t1/satz1: Organisationsbestimmung eines Sammelgesetzes.
 * @nicht-modelliert 10000813/art40/t1/satz2: Organisationsbestimmung eines Sammelgesetzes.
 * @nicht-modelliert 10000813/art7/abs4: Vollziehungsklausel.
@@ -161,7 +165,7 @@ in `tools/rechtsprechung.py`); VwGH und VfGH nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 98, 100 ASGG, Übergangsartikel (Art 3, 7, 10, 11, 32, 41, 96), Anl. 1 | `asgg_uebergang_klage`, `asgg_tabelle`, `asgg_stichtage_stimmen`, `asgg_rueckersatz_uebergang_widerspruch`, `asgg_verweisungen100`, `asgg_anlage1_gruppen`
+-- Modultabelle: §§ 98, 100 ASGG, Übergangsartikel (Art 3, 7, 10, 11, 32, 41, 96), Anl. 1 | `asgg_uebergang_klage`, `asgg_tabelle`, `asgg_stichtage_stimmen`, `asgg_stichtage_verfahren_stimmen`, `asgg_rueckersatz_uebergang_widerspruch`, `asgg_verweisungen100`, `asgg_anlage1_gruppen`
 
 namespace AustrianLawLean.ASGG.Uebergang98
 
@@ -174,6 +178,9 @@ inductive Anknuepfung where
   /-- Die Bestimmung tritt an diesem Tag in Kraft; eine eigene Anknüpfung nennt der Text nicht. -/
   | inkrafttreten
   | klageEingebracht | entscheidungErsterInstanz | entscheidungZweiterInstanz | entscheidungOgh
+  /-- Das Urteil des Rechtsmittelgerichts (auch des OGH). -/
+  | urteilRechtsmittelgericht
+  | entscheidungVerkuendet | tagsatzungOderNichtoeffentlicheSitzung
   | forderungEntstanden | vereinbarungGeschlossen | schiedsverfahrenEingeleitet | sachverhalt | geburt
   /-- Der Bescheid oder die Säumnisklage (§ 67 Abs 1 Z 2). -/
   | bescheidOderSaeumnisklage
@@ -328,7 +335,7 @@ def eintrag : Regel → String × Datum × Anknuepfung
   | .art10z3 => ("§§ 11a, 35", ⟨1995, 1, 1⟩, .entscheidungErsterInstanz)
   | .art10z4 => ("§§ 11b, 37 Abs 1", ⟨1995, 1, 1⟩, .tagsatzung)
   | .art10z5 => ("§ 13", ⟨1995, 1, 1⟩, .beratung)
-  | .art10z6 => ("§ 32", ⟨1995, 1, 1⟩, .tagsatzung)
+  | .art10z6 => ("§ 32", ⟨1995, 1, 1⟩, .tagsatzungOderNichtoeffentlicheSitzung)
   | .art10z7 => ("§§ 44 Abs 1, 45 bis 47", ⟨1995, 1, 1⟩, .entscheidungZweiterInstanz)
   | .art10z8 => ("§ 49a", ⟨1995, 1, 1⟩, .forderungEntstanden)
   | .art10z9 => ("§§ 54, 61", ⟨1995, 1, 1⟩, .verhandlungsschluss)
@@ -337,7 +344,7 @@ def eintrag : Regel → String × Datum × Anknuepfung
   | .art10z12 => ("§ 72", ⟨1995, 1, 1⟩, .klageZuruecknahme)
   | .art10z13 => ("§ 79", ⟨1995, 1, 1⟩, .ladung)
   | .art10z14 => ("§ 89", ⟨1995, 1, 1⟩, .auchAltfaelle)
-  | .art10z15 => ("§ 90", ⟨1995, 1, 1⟩, .entscheidungZweiterInstanz)
+  | .art10z15 => ("§ 90", ⟨1995, 1, 1⟩, .urteilRechtsmittelgericht)
   | .art10z16 => ("§ 91 Abs 4", ⟨1995, 1, 1⟩, .verjaehrungBegonnen)
   | .art11abs1 => ("BGBl I Nr 76/2002", ⟨2003, 1, 1⟩, .inkrafttreten)
   | .art11abs2 => ("§§ 11a, 59, 62, 85", ⟨2003, 1, 1⟩, .klageEingebracht)
@@ -345,10 +352,10 @@ def eintrag : Regel → String × Datum × Anknuepfung
   | .art11abs7 => ("§ 9 Abs 2", ⟨2003, 1, 1⟩, .vereinbarungGeschlossen)
   | .art11abs8 => ("§ 75 Abs 1", ⟨2003, 1, 1⟩, .entscheidungErsterInstanz)
   | .art32z4 => ("§ 49a", ⟨1998, 1, 1⟩, .forderungEntstanden)
-  | .art32z8 => ("§§ 9, 38, 44", ⟨1998, 1, 1⟩, .klageEingebracht)
-  | .art32z12 => ("§ 75", ⟨1998, 1, 1⟩, .entscheidungErsterInstanz)
+  | .art32z8 => ("§§ 9, 38, 44 (§ 44 Abs 1 nur, soweit er nicht § 508 ZPO betrifft)", ⟨1998, 1, 1⟩, .klageEingebracht)
+  | .art32z12 => ("§ 75", ⟨1998, 1, 1⟩, .entscheidungVerkuendet)
   | .art32z13 => ("§ 11a", ⟨1998, 1, 1⟩, .entscheidungErsterInstanz)
-  | .art32z14 => ("§§ 44 Abs 1, 45 bis 47", ⟨1998, 1, 1⟩, .entscheidungZweiterInstanz)
+  | .art32z14 => ("§§ 44 Abs 1 (soweit er § 508 ZPO betrifft), 45 bis 47", ⟨1998, 1, 1⟩, .entscheidungZweiterInstanz)
   | .art32z15 => ("§ 48", ⟨1998, 1, 1⟩, .entscheidungOgh)
   | .art41z1 => ("BGBl Nr 343/1989", ⟨1989, 8, 1⟩, .inkrafttreten)
   | .art41z5 => ("§§ 45 bis 47", ⟨1990, 1, 1⟩, .entscheidungZweiterInstanz)
@@ -360,10 +367,12 @@ def eintrag : Regel → String × Datum × Anknuepfung
   | .art96z7 => ("§ 77 Abs 2", ⟨2002, 1, 1⟩, .vertretungshandlung)
 
 /-- Gilt für ein Ereignis am Tag `ereignis` die neue Fassung dieser Regel? Das Ereignis ist das der Anknüpfung (`eintrag r`);
-    bei ‚auch Altfälle‘ immer. -/
-def giltNeueFassung (r : Regel) (ereignis : Datum) : Bool :=
+    bei ‚auch Altfälle‘ immer. Bei § 98 Abs 11 (Z 6 und 7 des § 50) könnte eine Verordnung nach dem BMVG den Tag vorverlegt haben:
+    davor `offen`. -/
+def giltNeueFassung (r : Regel) (ereignis : Datum) : Wertung :=
   let e := eintrag r
-  e.2.2 = .auchAltfaelle || !Datum.lt ereignis e.2.1
+  if r = .abs11 && Datum.lt ereignis e.2.1 then .offen
+  else Wertung.ofBool (e.2.2 = .auchAltfaelle || !Datum.lt ereignis e.2.1)
 
 /-! ## § 100: Verweisungen -/
 
@@ -439,19 +448,22 @@ def gruppen (p : Person) : List Berufsgruppe :=
 /-- Eine Person ohne jede Eigenschaft. -/
 def niemand : Person := ⟨false, false, false, false, false, false, false, false, false, false, false⟩
 
-/-- **Satz (Klage):** Beim § 38, beim Rückersatz und beim § 5e zählt der Tag der Klage. -/
+/-- **Befund (`asgg_uebergang_klage`):** Beim § 38, beim Rückersatz und beim § 5e zählt der Tag der Klage, nicht des Urteils. -/
 theorem asgg_uebergang_klage :
-    giltNeueFassung .abs25p38 ⟨2011, 7, 1⟩ = true ∧ giltNeueFassung .abs25p38 ⟨2011, 6, 30⟩ = false ∧
-    giltNeueFassung .abs31p89 ⟨2022, 5, 1⟩ = true ∧ giltNeueFassung .abs31p89 ⟨2022, 4, 30⟩ = false ∧
-    giltNeueFassung .abs32 ⟨2023, 8, 1⟩ = true ∧ giltNeueFassung .abs32 ⟨2023, 7, 31⟩ = false ∧
+    giltNeueFassung .abs25p38 ⟨2011, 7, 1⟩ = .ja ∧ giltNeueFassung .abs25p38 ⟨2011, 6, 30⟩ = .nein ∧
+    giltNeueFassung .abs31p89 ⟨2022, 5, 1⟩ = .ja ∧ giltNeueFassung .abs31p89 ⟨2022, 4, 30⟩ = .nein ∧
+    giltNeueFassung .abs32 ⟨2023, 8, 1⟩ = .ja ∧ giltNeueFassung .abs32 ⟨2023, 7, 31⟩ = .nein ∧
     (eintrag .abs32).2.2 = .klageEingebracht := by decide
 
-/-- **Satz (andere Anknüpfungen):** Geburt, Vertrag, Forderung, Altfälle. -/
+/-- **Satz (andere Anknüpfungen):** Geburt, Vertrag, Altfälle; beim § 90 das Urteil des Rechtsmittelgerichts (auch des OGH), nicht nur
+    der zweiten Instanz; vor 2003 ist bei den Z 6 und 7 offen. -/
 theorem asgg_uebergang_weitere :
-    giltNeueFassung .abs10 ⟨2001, 12, 31⟩ = false ∧ giltNeueFassung .abs10 ⟨2002, 1, 1⟩ = true ∧
-    giltNeueFassung .art7Vereinbarung ⟨2006, 6, 30⟩ = false ∧ giltNeueFassung .art7Vereinbarung ⟨2006, 7, 1⟩ = true ∧
-    giltNeueFassung .art10z14 ⟨1990, 1, 1⟩ = true ∧ giltNeueFassung .art10z15 ⟨1994, 12, 31⟩ = false ∧
-    giltNeueFassung .art41z5 ⟨1989, 12, 31⟩ = false ∧ giltNeueFassung .art41z5 ⟨1990, 1, 1⟩ = true := by decide
+    giltNeueFassung .abs10 ⟨2001, 12, 31⟩ = .nein ∧ giltNeueFassung .abs10 ⟨2002, 1, 1⟩ = .ja ∧
+    giltNeueFassung .art7Vereinbarung ⟨2006, 6, 30⟩ = .nein ∧ giltNeueFassung .art7Vereinbarung ⟨2006, 7, 1⟩ = .ja ∧
+    giltNeueFassung .art10z14 ⟨1990, 1, 1⟩ = .ja ∧ giltNeueFassung .art10z15 ⟨1994, 12, 31⟩ = .nein ∧
+    giltNeueFassung .art10z15 ⟨1995, 3, 1⟩ = .ja ∧ (eintrag .art10z15).2.2 ≠ .entscheidungZweiterInstanz ∧
+    giltNeueFassung .art41z5 ⟨1989, 12, 31⟩ = .nein ∧ giltNeueFassung .art41z5 ⟨1990, 1, 1⟩ = .ja ∧
+    giltNeueFassung .abs11 ⟨2002, 12, 31⟩ = .offen ∧ giltNeueFassung .abs11 ⟨2003, 1, 1⟩ = .ja := by decide
 
 /-- **Satz (Stichtage):** Die Tage, mit denen die anderen Module rechnen, sind die der Tabelle. -/
 theorem asgg_stichtage_stimmen :
@@ -459,15 +471,34 @@ theorem asgg_stichtage_stimmen :
     Wohnsitzausland7.stichtagKlagenfurt = (eintrag .abs34).2.1 ∧ Senat10.klageAb11a = (eintrag .art11abs2).2.1 ∧
     Vereinbarungen9.abs1aAb = (eintrag .art32z8).2.1 ∧ Vereinbarungen9.ausnahmeAb = (eintrag .art11abs7).2.1 ∧
     Berufungsurteil91.verjaehrungAb = (eintrag .art10z16).2.1 ∧
+    DHG.Arbeitsgericht.stichtag50 .z5a = some (eintrag .abs3).2.1 ∧ DHG.Arbeitsgericht.stichtag50 .z6 = some (eintrag .abs11).2.1 ∧
+    DHG.Arbeitsgericht.stichtag50 .z7 = some (eintrag .abs11).2.1 ∧ DHG.Arbeitsgericht.stichtag50 .z8 = some (eintrag .abs15).2.1 ∧
+    DHG.Arbeitsgericht.stichtag50 .z9 = some (eintrag .abs30).2.1 ∧ DHG.Arbeitsgericht.litEAb = (eintrag .abs8).2.1 ∧
+    KostenVerfahren58.euroAb = (eintrag .art96z5).2.1 ∧ KostenVerfahren58.fassung59Ab = (eintrag .abs27).2.1 ∧
     Lohnzinsen49a.zuschlagBp (eintrag .abs28).2.1 = some 920 ∧ Lohnzinsen49a.zuschlagBp ⟨2013, 3, 15⟩ = some 800 ∧
     Lohnzinsen49a.zuschlagBp (eintrag .abs12).2.1 = some 800 ∧ Lohnzinsen49a.zuschlagBp ⟨2002, 7, 31⟩ = none ∧
     Sozialurteil89.revisionHemmtVollstreckbarkeit (eintrag .abs25p90).2.1 .leistungsanspruch = .ausgeschlossen ∧
     Sozialurteil89.revisionHemmtVollstreckbarkeit ⟨2011, 6, 30⟩ .leistungsanspruch = .nichtGeregelt := by decide
 
+/-- **Satz (Stichtage des Verfahrens):** Auch bei §§ 61, 72, 75, 76, 77 und 83 ändert sich die Antwort genau am Tag der Tabelle. -/
+theorem asgg_stichtage_verfahren_stimmen :
+    Urteilswirkung61.wirktTrotzBerufung ⟨1994, 12, 31⟩ .anderer false true true = none ∧
+    Urteilswirkung61.wirktTrotzBerufung (eintrag .art10z9).2.1 .anderer false true true = some .nichtGeregelt ∧
+    Klagewirkung71.zuruecknahmeAusgeschlossen ⟨2009, 12, 31⟩ .leistungsanspruch false = .offen ∧
+    Klagewirkung71.zuruecknahmeAusgeschlossen (eintrag .abs23).2.1 .leistungsanspruch false = .nein ∧
+    Sozialverfahren75.versaeumungsfolgenAnwendbar ⟨2011, 6, 30⟩ .leistungsanspruch = none ∧
+    Sozialverfahren75.versaeumungsfolgenAnwendbar (eintrag .abs25s1).2.1 .leistungsanspruch = some false ∧
+    Sozialverfahren75.massgabeBPGG ⟨2023, 12, 22⟩ true true = .offen ∧
+    Sozialverfahren75.massgabeBPGG (eintrag .abs33).2.1 true true = .nein ∧
+    Sozialkosten77.bemessungsgrundlage ⟨2001, 12, 31⟩ true = none ∧
+    Sozialkosten77.bemessungsgrundlage (eintrag .art96z7).2.1 true = some (some 3600) ∧
+    Sozialverfahren75.bescheidAnzuschliessen ⟨2022, 4, 30⟩ .leistungsanspruch = .offen ∧
+    Sozialverfahren75.bescheidAnzuschliessen (eintrag .abs31).2.1 .leistungsanspruch = .ja := by decide
+
 /-- **Satz (Widerspruch Rückersatz):** Klage vor dem 1. Mai 2022, Urteil danach: nach dem Wortlaut gilt die alte Fassung, das Modell
     des § 89 Abs 4 folgt dem Höchstgericht (RS0134885). -/
 theorem asgg_rueckersatz_uebergang_widerspruch :
-    giltNeueFassung .abs31p89 ⟨2022, 4, 1⟩ = false ∧ Sozialurteil89.nachsichtMoeglich ⟨2022, 6, 1⟩ true .ja = .ja := by decide
+    giltNeueFassung .abs31p89 ⟨2022, 4, 1⟩ = .nein ∧ Sozialurteil89.nachsichtMoeglich ⟨2022, 6, 1⟩ false true .ja = .ja := by decide
 
 /-- **Satz (Tabelle):** Stichtag und Anknüpfung jeder Zeile, wie sie in den Übergangsbestimmungen stehen. -/
 theorem asgg_tabelle :
@@ -595,7 +626,7 @@ theorem asgg_tabelle :
       (⟨1995, 1, 1⟩, .entscheidungErsterInstanz),
       (⟨1995, 1, 1⟩, .tagsatzung),
       (⟨1995, 1, 1⟩, .beratung),
-      (⟨1995, 1, 1⟩, .tagsatzung),
+      (⟨1995, 1, 1⟩, .tagsatzungOderNichtoeffentlicheSitzung),
       (⟨1995, 1, 1⟩, .entscheidungZweiterInstanz),
       (⟨1995, 1, 1⟩, .forderungEntstanden),
       (⟨1995, 1, 1⟩, .verhandlungsschluss),
@@ -604,7 +635,7 @@ theorem asgg_tabelle :
       (⟨1995, 1, 1⟩, .klageZuruecknahme),
       (⟨1995, 1, 1⟩, .ladung),
       (⟨1995, 1, 1⟩, .auchAltfaelle),
-      (⟨1995, 1, 1⟩, .entscheidungZweiterInstanz),
+      (⟨1995, 1, 1⟩, .urteilRechtsmittelgericht),
       (⟨1995, 1, 1⟩, .verjaehrungBegonnen),
       (⟨2003, 1, 1⟩, .inkrafttreten),
       (⟨2003, 1, 1⟩, .klageEingebracht),
@@ -613,7 +644,7 @@ theorem asgg_tabelle :
       (⟨2003, 1, 1⟩, .entscheidungErsterInstanz),
       (⟨1998, 1, 1⟩, .forderungEntstanden),
       (⟨1998, 1, 1⟩, .klageEingebracht),
-      (⟨1998, 1, 1⟩, .entscheidungErsterInstanz),
+      (⟨1998, 1, 1⟩, .entscheidungVerkuendet),
       (⟨1998, 1, 1⟩, .entscheidungErsterInstanz),
       (⟨1998, 1, 1⟩, .entscheidungZweiterInstanz),
       (⟨1998, 1, 1⟩, .entscheidungOgh),

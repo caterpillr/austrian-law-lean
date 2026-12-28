@@ -4,7 +4,8 @@ import AustrianLawLean.ASGG.Zustaendigkeit
 # Rechtsbelehrung, Amtsbestätigung und Protokoll beim Arbeits- und Sozialgericht (§ 92 ASGG)
 
 Manche Gesetze verlangen, dass Sie vor Gericht belehrt werden oder eine Bescheinigung bekommen, auch ohne Streit (etwa vor der
-einvernehmlichen Auflösung in Mutterschutz). Dafür ist jedes Landesgericht als Arbeits- und Sozialgericht zuständig, egal wo Sie
+einvernehmlichen Auflösung, wenn eine minderjährige Dienstnehmerin unter Mutterschutz steht; dort genügt auch eine Bescheinigung der
+Arbeiterkammer oder einer anderen gesetzlichen Interessenvertretung). Dafür ist jedes Landesgericht als Arbeits- und Sozialgericht zuständig, egal wo Sie
 wohnen, und Sie zahlen dafür keine Gerichtsgebühren.
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 92 (`NOR12014415`).

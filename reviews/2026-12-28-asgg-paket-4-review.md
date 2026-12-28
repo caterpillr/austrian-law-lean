@@ -138,3 +138,35 @@ Vorschlag: eigene Anknüpfung »Urteil des Rechtsmittelgerichts«.
 * Judikatur: Kontingent ausgeschöpft und um zwei HTTP-Abrufe überzogen (zwei Dokumente je zweimal geholt). RS0125512 nicht im Volltext gelesen (der letzte Abruf traf den Nachbarsatz RS0125511); ebenso nicht RS0085812, RS0085814, RS0111713, RS0134885, RW0000383 (nur `zitate.py`). Entscheidungstexte, VfGH, VwGH und LVwG nicht abgefragt; zu §§ 92 und 50 keine eigene Suche, »0 Treffer« zu § 92 nicht nachgesucht.
 * Vorfassungen der §§ 4, 40, 50, 91, 92 nicht gelesen.
 * Verordnung nach § 46 Abs 1 BMVG nicht gesucht; COVID-Hemmung nicht geprüft.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext im RIS nachgelesen. Außerdem gefunden und behoben: Seit dem Einmischen von `main` baute
+`Uebergang98` nicht, weil `Sozialurteil89.nachsichtMoeglich` ein Argument mehr hat.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | Eingabe `geeignet` (ohne Beschluss `offen`, bei Verneinung `nein`) für jede Person in erster Instanz; qualifizierte und die Personen nach Abs 2 Z 1 bis 3a brauchen sie nicht. Beispiel: Schwester, Kollege, Funktionär ohne Befugnis in `asgg_schwester`. |
+| K1-2 | `behindertenverband` verlangt Mitgliedschaft der Partei und Befugnis; Beispiel ohne Mitgliedschaft in `asgg_lagen40`. |
+| K1-3 | Eigener Ausgang `ueberAbs2`; `.z2 true` ist Arbeitsrechtssache. |
+| K1-4 | Die Vollmacht ersetzt den Nachweis nur bei in der Lage qualifizierten Personen; Beispiele Verband ohne Wirkungsbereich und Träger-Bedienstete bei fremder Partei. |
+| K1-5 | Eigene Anknüpfung `urteilRechtsmittelgericht`; Beispiel in `asgg_uebergang_weitere`. |
+| K2-1 | `.ausgeschlossen` beim Kostenersatz. |
+| K2-2 | `verbotWirktAuf` mit Dauer in Monaten; Ende am gleichen Tag, ohne Verschiebung (Lesart); Beispiele in `asgg_abs7`. |
+| K2-3 | `@key` der Mutwillensstrafe an `ausspruchNachAbs6`; `wahlrechtBeiPersonNach52` hängt an Ziffer und Tag. |
+| K2-4 | `gerichtsstaende4` gibt bei Ausschluss `none`; für den Streit nach Abs 2 nennt der Kopf § 5 ASGG. |
+| K2-5 | Eingabe, ob und wann geltend gemacht wurde; rechtzeitig wahrt (Lesart), unbekannt nach Fristende `offen`. |
+| K2-6 | Rollen als getrennte Eingaben. Ein Feld „versichert“ gibt es nicht, weil § 40 daran keine Rechtsfolge knüpft. |
+| K3-1 | § 40 ab 1. Jänner 2020 (in der Fassung davor nur „Hauptverband“ statt „Dachverband“), § 91 Abs 1 ab 1995, §§ 4 und 50 für Z 5a, 6, 7, 8, 9 und lit e ab dem Tag nach § 98; davor `offen`. § 92 ist unverändert. |
+| K3-2 | Beide Zeilen gelöscht; `stellen.py --streng` 0 Fehler. |
+| K3-3 | Der Befund trägt nur zur Hälfte: Nach § 46 Abs 1 zweiter Satz BMVG kann die Verordnung die Einbeziehung nur vorverlegen, ab 2003 bleibt es also bei Ja. Vor 2003 gibt `giltNeueFassung .abs11` jetzt `offen`. Eine Titelsuche im RIS fand keine Verordnung; eine Volltextsuche im Bundesgesetzblatt gab es nicht. |
+| K3-4 | § 59 Abs 1 Z 5 und RW0000624 im Kopf; `vertretungNoetig` fragt, ob die Partei selbst nach Z 2 qualifiziert ist (Berufung: dann nicht nötig, unbekannt `offen`). |
+| K3-5 | Im Frühjahr 2020 berührte Fristen sind nach dem rechnerischen Ende bis zum verlängerten Ende `offen` (`Grundlagen.GrundverkehrFrist`). |
+| K3-6 | Stichtage der §§ 4, 50, 59, 61, 72, 75, 76, 77, 83 und der Euro-Beträge dazu verglichen; der Befund nennt, was verglichen ist. |
+| K4-1 bis K4-7 | Umgesetzt (Pfad gestrichen, Gründe berichtigt, MSchG, Fragen, Tabellenzeilen, `entsendungsArbeitsort` entfernt, Satz zu RS0120722). |
+| K4-8 | Einleitung berichtigt; § 92 auf `site/gerichte.md` und `site/befunde.md`. Keine Zeile auf `site/fristen.md`: Die Frist bindet den Versicherungsträger, die Seite nennt Fristen, die man selbst einhalten muss. |
+
+RS0125512 und RS0111713 sind jetzt im Wortlaut gelesen; die Zusammenfassung von RS0125512 war zu weit und ist durch den Wortlaut ersetzt.
+
+Mutation: Tabelle im Paketbericht. Die 18 früheren Überlebenden in `einordnung` und `zustaendig` sind mit `einordnung_grenzen` getötet.
+Keine Zeile in `CORRECTIONS.md`: Die geänderten Signaturen stehen nicht auf `main`.
