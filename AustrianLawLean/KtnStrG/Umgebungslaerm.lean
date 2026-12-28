@@ -71,6 +71,12 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.VbgStrG.Umgebungslaerm (bisSpaetestens)
 
+/-- Fassungsbeginn der §§ 65 bis 68 (K-StrG 2017). -/
+def ab2017 : Datum := ⟨2017, 3, 10⟩
+
+/-- Wert nur ab dem 10. 3. 2017, sonst `none`. -/
+def seit {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt ab2017 then none else some x
+
 /-! ## Begriffe (§ 66) -/
 
 /-- Woher ein Geräusch kommt. -/
@@ -104,23 +110,26 @@ structure Geraeusch where
 /-- **§ 66 lit a**: Ist es Umgebungslärm? Belastend, im Freien, von menschlichen Aktivitäten, aus einer der vier Quellen und nicht
     ausgenommen.
     @key 20000303/p66 -/
-def umgebungslaerm (g : Geraeusch) : Wertung :=
-  if g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige && g.ausnahme == .keine then g.belastend else .nein
+def umgebungslaerm (stichtag : Datum) (g : Geraeusch) : Option Wertung :=
+  seit stichtag (if g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige && g.ausnahme == .keine then g.belastend else .nein)
 
 /-- Nachbarschaftslärm ist nie Umgebungslärm, so belastend er ist (ausgewiesen: Abs lit a Satz 2). -/
-theorem nachbarschaft_nie (g : Geraeusch) : umgebungslaerm { g with ausnahme := .nachbarschaft } = .nein := by
-  cases h : g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige <;> simp [umgebungslaerm]
+theorem nachbarschaft_nie (tag : Datum) (ht : tag.lt ab2017 = false) (g : Geraeusch) :
+    umgebungslaerm tag { g with ausnahme := .nachbarschaft } = some .nein := by
+  unfold umgebungslaerm seit
+  rw [ht]
+  cases h : g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige <;> simp
 
 /-- **§ 66 lit f**: Ist das Gebiet ein Ballungsraum? Zusammenhängend und städtisch (Wertung), mindestens 1 000 Einwohner je km² und mehr als
     100 000 Einwohner.
     @key 20000303/p66 -/
-def ballungsraum (staedtisch : Wertung) (einwohnerJeKm2 einwohner : Nat) : Wertung :=
-  Wertung.und staedtisch (Wertung.ofBool (decide (1000 ≤ einwohnerJeKm2) && decide (100000 < einwohner)))
+def ballungsraum (stichtag : Datum) (staedtisch : Wertung) (einwohnerJeKm2 einwohner : Nat) : Option Wertung :=
+  seit stichtag (Wertung.und staedtisch (Wertung.ofBool (decide (1000 ≤ einwohnerJeKm2) && decide (100000 < einwohner))))
 
 /-- **§ 66 lit g**: Hauptverkehrsstraße? Öffentliche Straße im Sinne des § 3 Abs 1 mit mehr als drei Millionen Kraftfahrzeugen im Jahr.
     @key 20000303/p66 -/
-def hauptverkehrsstrasse (oeffentlicheStrasse3 : Bool) (kfzImJahr : Nat) : Bool :=
-  oeffentlicheStrasse3 && decide (3000000 < kfzImJahr)
+def hauptverkehrsstrasse (stichtag : Datum) (oeffentlicheStrasse3 : Bool) (verkehr : Nat) : Option Bool :=
+  seit stichtag (oeffentlicheStrasse3 && decide (3000000 < verkehr))
 
 /-! ## Termine (§§ 67 bis 69) -/
 
@@ -190,26 +199,29 @@ def anker (entstanden : Datum) : Anker := if entstanden.lt richtlinienAb then .e
 /-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn schädliche Auswirkungen auf die Gesundheit möglich sind, eine
     unzumutbare Belästigung möglich ist oder die Einhaltung geltender Grenzwerte nicht gewährleistet erscheint.
     @key 20000303/p69/abs5 -/
-def massnahmenVorzusehen (gesundheit belaestigung grenzwertUnsicher : Wertung) : Wertung :=
-  Wertung.oder gesundheit (Wertung.oder belaestigung grenzwertUnsicher)
+def massnahmenVorzusehen (stichtag : Datum) (gesundheit belaestigung grenzwertUnsicher : Wertung) : Option Wertung :=
+  seit stichtag (Wertung.oder gesundheit (Wertung.oder belaestigung grenzwertUnsicher))
 
 /-! ## Beispiele -/
 
 /-- Lärm von der Straße im Freien. -/
 def musterLaerm : Geraeusch := ⟨.strasse, true, true, .ja, .keine⟩
 
-example : umgebungslaerm musterLaerm = .ja := by decide
-example : umgebungslaerm { musterLaerm with quelle := .sonstige } = .nein := by decide
-example : umgebungslaerm { musterLaerm with imFreien := false } = .nein := by decide
-example : umgebungslaerm { musterLaerm with menschlicheAktivitaet := false } = .nein := by decide
-example : umgebungslaerm { musterLaerm with belastend := .offen } = .offen := by decide
-example : umgebungslaerm { musterLaerm with ausnahme := .arbeitsplatz } = .nein := by decide
-example : umgebungslaerm { musterLaerm with ausnahme := .nachbarschaft } = .nein := nachbarschaft_nie _
+def tag2023 : Datum := ⟨2023, 5, 1⟩
 
-example : ballungsraum .ja 1000 100001 = .ja ∧ ballungsraum .ja 999 100001 = .nein ∧ ballungsraum .ja 1000 100000 = .nein ∧
-    ballungsraum .offen 1000 100001 = .offen := by decide
-example : hauptverkehrsstrasse true 3000001 = true ∧ hauptverkehrsstrasse true 3000000 = false ∧
-    hauptverkehrsstrasse false 5000000 = false := by decide
+example : umgebungslaerm tag2023 musterLaerm = some .ja := by decide
+example : umgebungslaerm tag2023 { musterLaerm with quelle := .sonstige } = some .nein := by decide
+example : umgebungslaerm tag2023 { musterLaerm with imFreien := false } = some .nein := by decide
+example : umgebungslaerm tag2023 { musterLaerm with menschlicheAktivitaet := false } = some .nein := by decide
+example : umgebungslaerm tag2023 { musterLaerm with belastend := .offen } = some .offen := by decide
+example : umgebungslaerm tag2023 { musterLaerm with ausnahme := .arbeitsplatz } = some .nein := by decide
+example : umgebungslaerm tag2023 { musterLaerm with ausnahme := .nachbarschaft } = some .nein := nachbarschaft_nie _ (by decide) _
+example : umgebungslaerm ⟨2017, 3, 9⟩ musterLaerm = none := by decide
+
+example : ballungsraum tag2023 .ja 1000 100001 = some .ja ∧ ballungsraum tag2023 .ja 999 100001 = some .nein ∧
+    ballungsraum tag2023 .ja 1000 100000 = some .nein ∧ ballungsraum tag2023 .offen 1000 100001 = some .offen := by decide
+example : hauptverkehrsstrasse tag2023 true 3000001 = some true ∧ hauptverkehrsstrasse tag2023 true 3000000 = some false ∧
+    hauptverkehrsstrasse tag2023 false 5000000 = some false ∧ hauptverkehrsstrasse ⟨2016, 1, 1⟩ true 5000000 = none := by decide
 
 example : karteTermin .ueberSechs 0 = ⟨2007, 5, 31⟩ ∧ karteTermin .alle 3 = ⟨2027, 5, 31⟩ ∧ karteTermin .ueberSechs 1 = ⟨2012, 5, 31⟩ := by
   decide
@@ -225,6 +237,7 @@ example : ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ ⟨2023
     ueberpruefungRechtzeitig (argKalender .offen) ⟨2016, 6, 1⟩ ⟨2021, 6, 1⟩ = none := by decide
 example : anker ⟨2020, 11, 4⟩ = .erstellung ∧ anker ⟨2020, 11, 5⟩ = .genehmigung := by decide
 
-example : massnahmenVorzusehen .nein .nein .ja = .ja ∧ massnahmenVorzusehen .nein .nein .nein = .nein ∧
-    massnahmenVorzusehen .nein .offen .nein = .offen := by decide
+example : massnahmenVorzusehen tag2023 .nein .nein .ja = some .ja ∧ massnahmenVorzusehen tag2023 .nein .nein .nein = some .nein ∧
+    massnahmenVorzusehen tag2023 .nein .offen .nein = some .offen := by decide
+
 end AustrianLawLean.KtnStrG.Umgebungslaerm

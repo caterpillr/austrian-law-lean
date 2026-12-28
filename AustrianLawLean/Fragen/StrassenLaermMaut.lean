@@ -57,21 +57,21 @@ open AustrianLawLean.KtnStrG.Umgebungslaerm in
 /-- **Frage:** Ist der Lärm meines Nachbarn in Kärnten Umgebungslärm im Sinne des Straßengesetzes?
     **Antwort:** Nein. Nachbarschaftslärm ist ausgenommen (§ 66 lit a Kärntner Straßengesetz 2017). Andere Vorschriften über Lärm bleiben
     davon unberührt. -/
-theorem frage_ktn_nachbarschaftslaerm : umgebungslaerm ⟨.sonstige, true, true, ja, .nachbarschaft⟩ = nein := by
+theorem frage_ktn_nachbarschaftslaerm : umgebungslaerm ⟨2026, 6, 1⟩ ⟨.strasse, true, true, ja, .nachbarschaft⟩ = some nein := by
   decide
 
 open AustrianLawLean.KtnStrG.Umgebungslaerm in
 /-- **Frage:** Kommt an meiner Kärntner Landesstraße eine Lärmkarte, wenn dort 3,5 Millionen Kraftfahrzeuge im Jahr fahren?
     **Antwort:** Ja, sie ist eine Hauptverkehrsstraße (über drei Millionen, § 66 lit g), wenn sie eine öffentliche Straße nach § 3 Abs 1 ist;
     für sie sind Lärmkarten auszuarbeiten, nach 2012 alle fünf Jahre (§ 68 Abs 2 Kärntner Straßengesetz 2017, **Lesart** der Folgetermine). -/
-theorem frage_ktn_laermkarte : hauptverkehrsstrasse true 3500000 = true ∧ karteTermin .alle 3 = ⟨2027, 5, 31⟩ := by
+theorem frage_ktn_laermkarte : hauptverkehrsstrasse ⟨2026, 6, 1⟩ true 3500000 = some true ∧ karteTermin .alle 3 = ⟨2027, 5, 31⟩ := by
   decide
 
 open AustrianLawLean.KtnStrG.Umgebungslaerm in
 /-- **Frage:** Kann ich in Kärnten auf Grund des Aktionsplans Lärmschutzfenster einklagen?
     **Antwort:** Offen nach anderen Rechtsgrundlagen, aus den Regeln über Aktionspläne selbst folgt kein Recht (§ 69 Abs 6 Kärntner
     Straßengesetz 2017): Maßnahmen sind vorzusehen, wenn die Voraussetzungen des Abs 5 vorliegen, ein subjektives Recht gibt Abs 6 nicht. -/
-theorem frage_ktn_massnahmen : massnahmenVorzusehen ja offen offen = ja := by
+theorem frage_ktn_massnahmen : massnahmenVorzusehen ⟨2026, 6, 1⟩ ja offen offen = some ja := by
   decide
 
 end AustrianLawLean.Fragen.StrassenLaermMaut
