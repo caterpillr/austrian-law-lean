@@ -67,6 +67,7 @@ Behörde); die Tage zwischen dem rechnerischen und dem verschobenen Ende sind `o
 * @nicht-modelliert 10000183/p6/abs1: Bescheid und Ausfertigungen.
 * @nicht-modelliert 10000183/p6/abs1a/satz1: Auflagen bei der Erteilung.
 * @nicht-modelliert 10000183/p6/abs1a/satz3: Ändern bestehender Auflagen.
+* @nicht-modelliert 10000183/p6/abs1c/satz1: Einschränkung der Bewilligung; setzt die Frage voraus, die `lehrkraefteErlaubt` beantwortet.
 * @nicht-modelliert 10000183/p6/abs1b: Berechtigungsumfang im Bescheid.
 * @nicht-modelliert 10000183/p6/abs2: Schischulinhaberausweis.
 * @nicht-modelliert 10000183/p6/abs3: Verordnung und Inhalt des Ausweises.
@@ -136,7 +137,7 @@ def gelesenAb : Datum := ⟨2012, 1, 1⟩
 /-- § 6 Abs 1c: Darf der Inhaber einer auf sich beschränkten Bewilligung am `tag` Lehrkräfte verwenden, wenn die vollständig belegte Anzeige am
     `anzeige` vorlag? Nur für die Bewilligung mit der Einschränkung (§ 5 Abs 3a).
 
-    @key 10000183/p6/abs1c/satz2-9 -/
+    @key 10000183/p6/abs1c/satz2-8 -/
 def lehrkraefteErlaubt (k : Fristkalender) (anzeige : Datum) (e : Entscheidung) (tag : Datum) : Wertung :=
   if Datum.lt anzeige gelesenAb then .offen else
   match e with
@@ -204,7 +205,9 @@ inductive Leistung where
 def fassungRechte : Datum := ⟨2010, 10, 1⟩
 
 /-- § 7 Abs 1: Ist der Inhaber zu der Leistung berechtigt? `sparte := none` für die allgemeine Schischule, `some w` für eine
-    Spartenschischule: ob die Leistung im Berechtigungsumfang liegt. -/
+    Spartenschischule: ob die Leistung im Berechtigungsumfang liegt.
+
+    @key 10000183/p7/abs1 -/
 def recht (l : Leistung) (sparte : Option Wertung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungRechte then (if l = .unterricht ∧ sparte = none then .ja else .offen) else
   match sparte with
