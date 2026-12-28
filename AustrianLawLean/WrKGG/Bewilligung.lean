@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Fassung vom 14. Dezember 2026, CC BY 4.0. Wiener Kindergartengesetz – WKGG, LGBl. für Wien Nr. 17/2003, zuletzt
 geändert durch LGBl. für Wien Nr. 26/2025 (Gesetzesnummer `20000263`).
-FASSUNGSZEILE
+Fassung: § 5 (`LWI40015678`, ab 10. Dezember 2022), § 6 (`LWI40004969`, ab 1. Jänner 2014), § 7 (`LWI40004970`, ab 1. Jänner
+2014), § 8 (`LWI40012532`, ab 3. März 2018), § 10 (`LWI40015680`, ab 10. Dezember 2022), § 16 (`LWI40015684`, ab 10. Dezember
+2022) WKGG, Gesetzesnummer `20000263`.
 
 Zitate:
 * **§ 5 Abs 1 Satz 1 WKGG:** „Kindergärten dürfen nur mit Bewilligung der Behörde betrieben werden.“
@@ -45,11 +47,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-GELTUNG
+Das Gesetz trat am 1. März 2003 in Kraft (§ 17 Abs 1). § 10 nimmt einen `stichtag` (`fehlendAm`): Die Ziffer 10
+(Kinderschutzkonzept) gilt seit 10. Dezember 2022 (`LWI40015680`); in der Fassung vom 30. April 2019 bis 9. Dezember 2022
+(`LWI40013487`) fehlt sie, die Ziffern 1 bis 9 sind gleich; frühere Fassungen wurden nicht gelesen (`none`). Die übrigen Funktionen
+beschreiben die oben genannten Fassungen; frühere Fassungen der §§ 5 bis 8 wurden nicht gelesen, für Sachverhalte vor deren
+Inkrafttreten sagt die Datei nichts.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG
+Abgefragt am 28. Dezember 2026 im RIS (Suchwort „Kindergartenverordnung“; Norm „Wiener Kindergartengesetz“ und
+„KindergartenG Wien 2019 §11“ beim VwGH ohne Treffer). Zur Bewilligung, zu den Auflagen, Meldungen und zum Antrag (§§ 5 bis 8, 10)
+ist keine gelesene Entscheidung gefunden. Das Landesverwaltungsgericht Wien hat eine Entscheidung zum Trägerwechsel
+(VGW-101/073/13330/2017) veröffentlicht, die **nicht gelesen** wurde.
 
 ## Befunde
 
@@ -194,6 +203,13 @@ theorem antrag_vollstaendig_gdw (a : Antrag) : antragVollstaendig a = true ↔ �
   · intro h t _
     simp [h t]
 
+/-- § 10 an einem `stichtag`: ab 10. Dezember 2022 alle zehn Ziffern, ab 30. April 2019 ohne das Kinderschutzkonzept (Z 10),
+    davor `none` (nicht gelesen). -/
+def fehlendAm (stichtag : Datum) (a : Antrag) : Option (List Antragsteil) :=
+  if Datum.le ⟨2022, 12, 10⟩ stichtag then some (fehlend a)
+  else if Datum.le ⟨2019, 4, 30⟩ stichtag then some ((fehlend a).filter (fun t => t != .kinderschutzkonzept))
+  else none
+
 /-- Beispiel: ein vollständiger Antrag mit Mietvertrag. -/
 def musterAntrag : Antrag :=
   { beigelegt := fun _ => true, businessplanJahre := 3, bestandvertrag := true, abschriftMitLangemRecht := true }
@@ -203,6 +219,12 @@ example : antragVollstaendig musterAntrag = true := by decide
 /-- Ohne Abschrift des Bestandvertrages fehlt Z 2, mit einem Businessplan über zwei Jahre Z 9. -/
 example : fehlend { musterAntrag with abschriftMitLangemRecht := false, businessplanJahre := 2 } =
     [.rechtsverhaeltnisse, .businessplan] := by decide
+
+/-- **Satz (Kinderschutzkonzept):** Ein Antrag ohne Z 10 war am 9. Dezember 2022 vollständig, am 10. nicht mehr. -/
+theorem kinderschutzkonzept_stichtag :
+    let a : Antrag := { musterAntrag with beigelegt := fun t => t != .kinderschutzkonzept }
+    fehlendAm ⟨2022, 12, 9⟩ a = some [] ∧ fehlendAm ⟨2022, 12, 10⟩ a = some [.kinderschutzkonzept] ∧
+    fehlendAm ⟨2019, 4, 29⟩ a = none := by decide
 
 /-! ## Anzeige- und Meldepflichten (§ 8) -/
 

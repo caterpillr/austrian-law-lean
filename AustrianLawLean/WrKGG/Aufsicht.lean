@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Fassung vom 14. Dezember 2026, CC BY 4.0. Wiener Kindergartengesetz – WKGG, LGBl. für Wien Nr. 17/2003, zuletzt
 geändert durch LGBl. für Wien Nr. 26/2025 (Gesetzesnummer `20000263`).
-FASSUNGSZEILE
+Fassung: § 4 (`LWI40015677`, ab 10. Dezember 2022), § 11 (`LWI40015681`, ab 10. Dezember 2022), § 12 (`LWI40016064`, ab 14.
+Juli 2023) WKGG, Gesetzesnummer `20000263`.
 
 Zitate:
 * **§ 4 Abs 2 WKGG:** „Innerhalb eines Kindergartenjahres, das sich vom 1. September bis zum 31. August des Folgejahres
@@ -40,11 +41,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-GELTUNG
+Widerruf (§ 11): `zuWiderrufenAm` antwortet ab 3. März 2018 (`LWI40012534`, `LWI40015681`; dazwischen kam nur § 1a zu den
+Verweisen in Z 3 und Abs 3), davor `none`. Überprüfung (§ 12): die gelesene Fassung gilt seit 14. Juli 2023; `ueberpruefungUeberfaellig`
+antwortet davor `none`. § 4 wurde nur in der Fassung seit 10. Dezember 2022 gelesen; für frühere Kindergartenjahre sagen die
+Funktionen zu § 4 nichts.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG
+Abgefragt am 28. Dezember 2026 im RIS (Suchwort „Kindergartenverordnung“: VwGH drei, VfGH keine, Landesverwaltungsgericht
+Wien vier Entscheidungen; Norm „KindergartenG Wien 2019 §11“ beim VwGH ohne Treffer).
+
+* **LVwG Wien 21. 9. 2020, VGW-122/008/403/2020** (ECLI:AT:LVWGWI:2020:VGW.122.008.403.2020): Bei Z 2 hat die Behörde eine
+  angemessene Frist zur Mängelbehebung zu setzen; eine Frist von rund eineinhalb Jahren für eine fehlende Leitung war angemessen.
+  Der Widerrufsgrund der Z 4 lag nicht vor, weil die beanstandeten Auflagen inzwischen erfüllt wurden: `Grund.auflagenVerstoss`
+  meint deshalb einen Verstoß, der im Zeitpunkt der Entscheidung noch besteht (**Lesart** dieser einen Entscheidung).
+* **VwGH 11. 11. 2022, Ro 2020/10/0036** und **5. 11. 2020, Ra 2020/10/0060** betreffen den Widerruf nach § 11, heben aber wegen
+  des Verfahrens auf (Berichtigung des mündlich verkündeten Erkenntnisses); auf welchen Zeitpunkt ein Widerrufsgrund zu beurteilen
+  ist, entscheiden sie nicht.
+* Nicht gelesen: VGW-122/043/11295/2018 und VGW-101/056/8034/2015 (beide Schließung und Widerruf).
 
 ## Befunde
 
@@ -89,7 +103,7 @@ inductive Grund where
   | voraussetzungen (stand : Behebung)
   /-- Z 3: Bildungsarbeit entspricht nicht den §§ 1, 1a und 2. -/
   | paedagogik (stand : Behebung)
-  /-- Z 4: Verstoß gegen Auflagen, Bedingungen oder Befristungen. -/
+  /-- Z 4: Verstoß gegen Auflagen, Bedingungen oder Befristungen, der im Zeitpunkt der Entscheidung besteht (siehe Kopf). -/
   | auflagenVerstoss
   /-- Z 5: nicht betrieben vom `seit` bis `bis`. -/
   | stillstand (seit bis_ : Datum)
@@ -146,6 +160,13 @@ theorem stillstand_grenze :
 
 example : zuWiderrufen [.voraussetzungen .fristLaeuft] = false ∧ zuWiderrufen [.voraussetzungen .fristLaeuft, .auflagenVerstoss] = true := by
   decide
+
+/-- § 11 Abs 1 an einem `stichtag`: vor dem 3. März 2018 `none` (frühere Fassung nicht gelesen). -/
+def zuWiderrufenAm (stichtag : Datum) (gruende : List Grund) : Option Bool :=
+  if Datum.le ⟨2018, 3, 3⟩ stichtag then some (zuWiderrufen gruende) else none
+
+example : zuWiderrufenAm ⟨2018, 3, 3⟩ [.auflagenVerstoss] = some true ∧
+    zuWiderrufenAm ⟨2018, 3, 2⟩ [.auflagenVerstoss] = none := by decide
 
 /-! ## Keine aufschiebende Wirkung (§ 11 Abs 2) -/
 
@@ -224,18 +245,20 @@ theorem aufsicht_organ_gdw (f l : Bool) : aufsichtsorganGeeignet f l = true ↔ 
     nicht; das Modell prüft beide Lesarten und antwortet nur, wo sie übereinstimmen. `letzte` ist die letzte Überprüfung,
     `stichtag` der Tag der Frage.
     @key 20000263/p12/abs1/satz2 -/
-def ueberpruefungUeberfaellig (letzte stichtag : Datum) : Wertung :=
+def ueberpruefungUeberfaellig (letzte stichtag : Datum) : Option Wertung :=
   let kalenderjahr : Bool := decide (letzte.jahr + 1 < stichtag.jahr)
   let zwoelfMonate : Bool := Datum.lt (Datum.plusMonate letzte 12) stichtag
-  if kalenderjahr && zwoelfMonate then .ja
-  else if !kalenderjahr && !zwoelfMonate then .nein
-  else .offen
+  if Datum.lt stichtag ⟨2023, 7, 14⟩ then none
+  else if kalenderjahr && zwoelfMonate then some .ja
+  else if !kalenderjahr && !zwoelfMonate then some .nein
+  else some .offen
 
 /-- **Satz:** Innerhalb von zwölf Monaten nicht überfällig; zwischen den Lesarten offen; nach beiden Lesarten überfällig. -/
 theorem ueberpruefung_grenzen :
-    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .nein ∧
-    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .offen ∧
-    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = .ja := by decide
+    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some .offen ∧
+    ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = some .ja ∧
+    ueberpruefungUeberfaellig ⟨2021, 1, 1⟩ ⟨2023, 7, 13⟩ = none := by decide
 
 /-! ## Zusammenarbeit mit den Erziehungsberechtigten (§ 4 Abs 1 bis 3 und 5) -/
 
