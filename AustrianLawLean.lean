@@ -943,6 +943,8 @@ import AustrianLawLean.BgldCampG.Verfahren
 import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFischG.Karte
 import AustrianLawLean.BgldFLG.Abfindung
+import AustrianLawLean.BgldFLG.Flurbereinigung
+import AustrianLawLean.BgldFLG.Plan
 import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
@@ -1954,6 +1956,7 @@ import AustrianLawLean.Flurverfassung.Abfindung
 import AustrianLawLean.Flurverfassung.Belastungen
 import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.Fristen
+import AustrianLawLean.Flurverfassung.Plan
 import AustrianLawLean.Flurverfassung.Umlage
 import AustrianLawLean.Flurverfassung.UVP
 import AustrianLawLean.Flurverfassung.Zustimmung
@@ -2175,6 +2178,7 @@ import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurTeilungKtn
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
@@ -3788,6 +3792,8 @@ import AustrianLawLean.KtnFischG.Pacht
 import AustrianLawLean.KtnFischG.Reviere
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Agrargemeinschaft
+import AustrianLawLean.KtnFLG.Flurbereinigung
+import AustrianLawLean.KtnFLG.Plan
 import AustrianLawLean.KtnFLG.Regelung
 import AustrianLawLean.KtnFLG.Teilung
 import AustrianLawLean.KtnFLG.Verfahren
