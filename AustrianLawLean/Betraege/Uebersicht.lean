@@ -21,10 +21,12 @@ import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FSGGV.AerzteKosten22
+import AustrianLawLean.FSGPV.Pruefungsgebuehr15
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.SbgSHG.Heim
 import AustrianLawLean.SchBG.Hoehe
 
 /-!
@@ -253,6 +255,12 @@ def angehoerigenbonus : Jahr → List Nat
   | .j2026 => (BPGG.Angehoerigenbonus.bonusBetrag 2026).toList
   | .j2027 => (BPGG.Angehoerigenbonus.bonusBetrag 2027).toList
 
+/-- Salzburg: Geld für persönliche Bedürfnisse im Heim je Monat und in den Sonderzahlungsmonaten, in Cent (§ 2 der Verordnung
+    ‚Einsatz der eigenen Mittel‘; die Richtsätze aus LGBl Nr. 124/2025 und 124/2026). -/
+def heimgeldSalzburg : Jahr → List Nat
+  | .j2026 => (SbgSHG.Heim.heimgeld ⟨2026, 1, 1⟩ 122989 3 0 0).toList ++ (SbgSHG.Heim.heimgeld ⟨2026, 3, 1⟩ 122989 3 0 0).toList
+  | .j2027 => (SbgSHG.Heim.heimgeld ⟨2027, 1, 1⟩ 127048 3 0 0).toList ++ (SbgSHG.Heim.heimgeld ⟨2027, 3, 1⟩ 127048 3 0 0).toList
+
 /-- Einkommensteuer: Stufengrenze 1 des Jahreseinkommens (bis hierher 0 %), in Cent. -/
 def tarifgrenze1 : Jahr → List Nat
   | .j2026 => [100 * EStG.Tarif.tarif2026.g1]
@@ -378,6 +386,11 @@ def verkehrspsychologie : Jahr → List Nat
   | .j2026 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2026, 7, 1⟩ .voll).toList
   | .j2027 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2027, 7, 1⟩ .voll).toList
 
+/-- Prüfungsgebühr der Behörde für den Führerschein (§ 15 Abs 1 FSG-PV): Theorie je Modul, praktisch Auto und Motorrad, Lkw und Bus, Lkw und Bus mit Grundqualifikation, in Cent. -/
+def fuehrerscheinPruefung : Jahr → List Nat
+  | .j2026 => [FSGPV.Pruefungsgebuehr15.Tarif.theorie, .pkw, .lkwBus, .grundqualifikation].filterMap (FSGPV.Pruefungsgebuehr15.tarifCent ⟨2026, 7, 1⟩)
+  | .j2027 => [FSGPV.Pruefungsgebuehr15.Tarif.theorie, .pkw, .lkwBus, .grundqualifikation].filterMap (FSGPV.Pruefungsgebuehr15.tarifCent ⟨2027, 7, 1⟩)
+
 theorem zeileGeringfuegigkeit : geringfuegigkeit .j2026 = [55110] ∧ geringfuegigkeit .j2027 = [55110] := by decide
 theorem zeileHoechstbeitragsgrundlage : hoechstbeitragsgrundlage .j2026 = [693000] ∧ hoechstbeitragsgrundlage .j2027 = [741000] := by decide
 theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j2027 = [790] := by decide
@@ -411,6 +424,7 @@ theorem zeilePflegegeldStufe5 : pflegegeldStufe5 .j2026 = [120690] ∧ pflegegel
 theorem zeilePflegegeldStufe6 : pflegegeldStufe6 .j2026 = [168540] ∧ pflegegeldStufe6 .j2027 = [174270] := by decide
 theorem zeilePflegegeldStufe7 : pflegegeldStufe7 .j2026 = [221480] ∧ pflegegeldStufe7 .j2027 = [229010] := by decide
 theorem zeileAngehoerigenbonus : angehoerigenbonus .j2026 = [13430] ∧ angehoerigenbonus .j2027 = [13890] := by decide
+theorem zeileHeimgeldSalzburg : heimgeldSalzburg .j2026 = [24598, 36897] ∧ heimgeldSalzburg .j2027 = [25410, 38115] := by decide
 theorem zeileTarifgrenze1 : tarifgrenze1 .j2026 = [1353900] ∧ tarifgrenze1 .j2027 = [1384600] := by decide
 theorem zeileTarifgrenze2 : tarifgrenze2 .j2026 = [2199200] ∧ tarifgrenze2 .j2027 = [2249100] := by decide
 theorem zeileTarifgrenze3 : tarifgrenze3 .j2026 = [3645800] ∧ tarifgrenze3 .j2027 = [3728500] := by decide
@@ -436,5 +450,6 @@ theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ persona
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
 theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
 theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
+theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide
 
 end AustrianLawLean.Betraege.Uebersicht

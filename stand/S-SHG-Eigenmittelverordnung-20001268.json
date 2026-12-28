@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001268",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "S.SHG-Eigenmittelverordnung",
+      "gesetzesnummer": "20001268",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030066",
+      "hash": "sha256:1aac597bf4db8f67ab762f796e0eb22b944d0e8b0deb989f85f587dd9408874a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Heim.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG-Eigenmittelverordnung",
+      "gesetzesnummer": "20001268",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40024287",
+      "hash": "sha256:a9d043119ab59a9b87b989278ec3ca0d96b3dee1ecfbc07000d9db6dbc2d4773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Heim.lean"
+      ]
+    }
+  ]
+}

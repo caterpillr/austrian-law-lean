@@ -3277,6 +3277,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "HeimG Krnt 1996 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "Oö LeichenbestattungsG 1985 §31",
       "gericht": "Vwgh",
       "dateien": [
