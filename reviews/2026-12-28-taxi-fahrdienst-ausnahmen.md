@@ -103,3 +103,7 @@ Ohne Befund: die wörtlichen Zitate der vier Module (mit dem Normtext verglichen
 | 17 | Mit `tierBefoerderung` entfallen. |
 | 18 bis 20 | Docstrings berichtigt. |
 | Prüfblatt | Sbg § 9 als `tierAufSitzplatzSbg` modelliert; § 42 siehe Fund 11; Tirol § 18 unter „Nicht modelliert“ benannt. |
+
+**Nachtrag (28. Dezember 2026):** Danach wurden die früheren Fassungen (§§ 2, 8, 14, 19 Salzburg; §§ 3, 4, 12, 21 Tirol; § 8 Oberösterreich; §§ 4, 6
+Niederösterreich) im RIS gelesen und die Judikatur nach Stichworten gesucht (Fund 12). Die Abschnitte „Geltungsbeginn“ und
+„Rechtsprechung“ der vier Module sind entsprechend ergänzt; an keiner Funktion ändert sich etwas.
