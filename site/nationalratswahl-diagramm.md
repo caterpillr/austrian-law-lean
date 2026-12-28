@@ -5,11 +5,11 @@
 Die beiden Bäume gelten für die Wahl zum Nationalrat. Wählen darf man ab 16, gewählt werden ab 18. Wer vom **Wahlrecht** ausgeschlossen
 ist, und wer nur von der **Wählbarkeit** ausgeschlossen ist, sind zwei verschiedene Fälle.
 
-Wie alles hier sind sie **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 ## Darf ich wählen?
 
 <!-- SVG:wahlrecht|Entscheidungsbaum: Darf ich den Nationalrat wählen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Darf ich kandidieren?
 

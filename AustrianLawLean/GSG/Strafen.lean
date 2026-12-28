@@ -80,16 +80,17 @@ Gelesen: § 37 (Übergang: Meldung oder Antrag binnen sechs Monaten nach Inkraft
 durch BGBl. I Nr. 105/2016 treten am 29. April 2017 in Kraft). Die Titelliste nennt den 29. April 2017 für § 35 und den
 20. März 2008 für § 28. Die Funktionen `abs1ZurZeit`, `abs2ZurZeit` und `entziehungZurZeit` geben vor diesen Daten `none`.
 
+Abs 3 steht seit 2008 in § 35 (`NOR40096702`), Abs 3a jedenfalls in der Fassung bis 28. April 2017 (`NOR40143497`), beide gelesen
+am 28. Dezember 2026. `abs3Rahmen` rechnet erst ab dem 29. April 2017.
+
 ## Nicht modelliert
 
-* § 35 Abs 3 (verantwortliche Person) und Abs 3a (mit der Verteilung Beauftragte): je bis 7 270 Euro, nicht als Funktion;
-  Abs 4 (Versuch).
-* Die Subsidiarität (‚sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren
-  Handlung erfüllt‘): Der Rahmen gilt nur für die Verwaltungsübertretung.
+* Die Subsidiarität bei Abs 1 und 2 (‚sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
+  strafbaren Handlung erfüllt‘): Dort gilt der Rahmen nur für die Verwaltungsübertretung. Bei Abs 3 und 3a ist sie Eingabe
+  (`abs3Rahmen`).
 
 * § 35 Abs 1 Z 1 bis 16 und Abs 2 Z 1 bis 16 (einzelne Pflichten): nur der Strafrahmen ist erfasst.
-* § 28 Abs 1 Z 1 und 2 (Wegfall von Voraussetzungen, Mängelbeseitigung) und § 28 Abs 2 (Untersagung der Tätigkeit einer
-  verantwortlichen Person ab drei Strafen): nicht modelliert.
+* § 28 Abs 1 Z 1 und 2 und Abs 2: in `GSG/Aufsicht.lean`.
 * Tilgung (§ 55 Abs 1 und 2 VStG, BGBl. I Nr. 57/2018, gelesen am 24. Dezember 2026): Sofern gesetzlich nicht anderes bestimmt
   ist, zieht ein Straferkenntnis keine Straffolgen nach sich und gilt mit Ablauf von fünf Jahren nach Eintritt der Rechtskraft als
   getilgt; getilgte Strafen werden bei der Strafbemessung nicht berücksichtigt. In den gelesenen Fassungen der beiden
@@ -119,6 +120,18 @@ def rahmenAbs1 : Nat := 727000
 
 /-- Höchststrafe nach § 35 Abs 2 in Cent (36 340 Euro). -/
 def rahmenAbs2 : Nat := 3634000
+
+/-- § 35 Abs 3 und 3a mit Abs 4: Höchstbetrag der Geldstrafe in Cent für eine vollendete oder versuchte Tat. `tatbestand` sagt, dass
+eine der in Abs 3 (verantwortliche Person
+oder wer ihre Tätigkeit ohne Voraussetzungen ausübt) oder Abs 3a (Verteilungsbeauftragte, die § 15 Abs 2 nicht einhalten) genannten
+Pflichtverletzungen vorliegt; `gerichtlichStrafbar`, dass die Tat den Tatbestand einer in die Zuständigkeit der
+Gerichte fallenden strafbaren Handlung erfüllt (dann keine Verwaltungsübertretung). Außen `none`: Die Tat liegt vor dem
+29. April 2017 (§ 37a Abs 1: die Änderungen in § 35; frühere Fassungen nicht modelliert). `some none`: keine Verwaltungsübertretung
+nach diesen Absätzen. -/
+def abs3Rahmen (stichtag : Datum) (tatbestand gerichtlichStrafbar : Bool) : Option (Option Nat) :=
+  if Datum.le { jahr := 2017, monat := 4, tag := 29 } stichtag then
+    some (if tatbestand && !gerichtlichStrafbar then some rahmenAbs1 else none)
+  else none
 
 /-- Der Strafrahmen einer Tat. `offen` heißt: Er hängt an der Wertung der Gefahr. -/
 inductive Rahmen where
@@ -329,5 +342,10 @@ theorem gsg_entzug_unmoegliche_strafe :
 /-- Nicht-Leerheit: beide Rahmen und der offene Fall werden ausgegeben, je nach Eingabe. -/
 example : abs1Eskaliert .ja 0 = .bis rahmenAbs2 ∧ abs1Eskaliert .nein 0 = .bis rahmenAbs1 ∧ abs1Eskaliert .offen 0 = .offen := by
   decide
+
+/-- Höchstens 7 270 Euro; eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung. -/
+theorem abs3_hoechstbetrag :
+    abs3Rahmen ⟨2026, 1, 1⟩ true false = some (some 727000) ∧ abs3Rahmen ⟨2026, 1, 1⟩ true true = some none ∧
+    abs3Rahmen ⟨2026, 1, 1⟩ false false = some none ∧ abs3Rahmen ⟨2017, 4, 28⟩ true false = none := by decide
 
 end AustrianLawLean.GSG.Strafen

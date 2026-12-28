@@ -3,15 +3,22 @@
 Welchen Vertrag über Flüge, Lkw, Busse, Züge oder Schiffe gibt es mit einem Land? Die Tabelle nennt je Land die zweiseitigen
 Verträge mit Fundstelle im Bundesgesetzblatt und Link ins RIS.
 
-<div class="warnung">
-<b>Die Verträge regeln vor allem, welche Unternehmen fliegen, fahren oder befördern dürfen, nicht die Rechte von
-Reisenden.</b> Fluggastrechte stehen in der <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">Verordnung (EG) Nr.
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand: <!-- VERTRAEGE_STAND -->.</p>
+
+Die Verträge regeln vor allem, welche Unternehmen fliegen, fahren oder befördern dürfen, nicht die Rechte von Reisenden. [Mehr dazu](#rechte-von-reisenden-und-eu-recht).
+
+„Änderung“ und „Ergänzung“ gehören zu einem anderen Vertrag. Hinweise in Klammern zeigen, was laut RIS nicht mehr oder nur
+eingeschränkt gilt. Ein leeres Feld heißt nicht, dass Fahrten oder Flüge verboten sind.
+
+<!-- THEMA_TABELLE verkehr -->
+
+## Rechte von Reisenden und EU-Recht
+
+Fluggastrechte stehen in der <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">Verordnung (EG) Nr.
 261/2004</a>. Fahrgastrechte stehen in EU-Verordnungen für <a href="https://eur-lex.europa.eu/eli/reg/2021/782/oj">Bahn</a>,
 <a href="https://eur-lex.europa.eu/eli/reg/2011/181/oj">Bus</a> und <a href="https://eur-lex.europa.eu/eli/reg/2010/1177/oj">Schiff</a>,
 für die Bahn auch im EisbBFG (<a href="fragen/fragen-zu-den-eisenbahn-fahrgastrechten-eisbbfg-eisbg-pfag-astg-vo-eu-2021-782.html">Fragen
-dazu</a>, <a href="faelle/bahnverspaetung.html">Fall: verspätete Regionalbahn</a>). <b>Inoffiziell, keine Rechtsauskunft.</b>
-Stand: <!-- VERTRAEGE_STAND -->.
-</div>
+dazu</a>, <a href="faelle/bahnverspaetung.html">Fall: verspätete Regionalbahn</a>).
 
 **Zwischen EU-Staaten** gilt vor allem EU-Recht. Beschränkungen für Flüge innerhalb der EU, die sich aus zweiseitigen Abkommen
 zwischen Mitgliedstaaten ergeben, hat die <a href="https://eur-lex.europa.eu/eli/reg/2008/1008/oj">Verordnung (EG) Nr.
@@ -21,11 +28,6 @@ zwischen Mitgliedstaaten ergeben, hat die <a href="https://eur-lex.europa.eu/eli
 Mitgliedstaaten daneben noch bedeuten, sagt diese Seite nicht. Die EU hat auch eigene Luftverkehrsabkommen mit anderen
 Staaten, etwa mit den <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011223">USA</a>.
 Ob sie einem österreichischen Vertrag vorgehen, sagt diese Seite nicht.
-
-„Änderung“ und „Ergänzung“ gehören zu einem anderen Vertrag. Hinweise in Klammern zeigen, was laut RIS nicht mehr oder nur
-eingeschränkt gilt. Ein leeres Feld heißt nicht, dass Fahrten oder Flüge verboten sind.
-
-<!-- THEMA_TABELLE verkehr -->
 
 ### Unfall mit einem ausländischen Auto oder im Ausland
 

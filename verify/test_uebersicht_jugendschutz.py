@@ -24,7 +24,7 @@ SOLL_ZEILEN: list[str] = [
     "165f15ae2a", "6a07a96179", "7ca53d22f7", "3ee092fbf4", "678bd485e6", "52df7f7133", "222e7489af", "8612c7eaa8", "4ea735e9cf",
 ]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "a813934cfa"
+SOLL_REST = "cc9d75a0a0"
 
 # Zellen, die nicht aus dem Modul folgen, wörtlich (nach neuem Lesen am RIS ändern; `--summen` erneuert sie nicht).
 SOLL_LAENGER: dict[str, tuple[str, ...]] = {
@@ -54,7 +54,7 @@ SOLL_GASTHAUS: dict[str, tuple[str, ...]] = {
 SOLL_ZAHLSAETZE = [
     'Unter 16 gibt es überall Ausgehzeiten, unter 18 überall Grenzen bei Alkohol und Tabak.',
     'Die Sperrzeiten enden um 5 Uhr früh; bei Tirols Gasthaus- und Veranstaltungsregeln und bei Salzburgs Kino und Theater nehmen wir das an (Modell).',
-    '<div class="warnung"> <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25.',
+    '<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25.',
     'Dezember 2026.',
     'Auch mit Eltern gilt eine Uhrzeit für Kinder bei Veranstaltungen in Tirol und in Salzburg für Kino und Theater (dort eine Stunde länger als allein; § 28 S.JG, Modell).',
     'Jugendliche, die vor 5 Uhr zum Betrieb oder zur Ausbildung unterwegs sein müssen, sind ebenfalls ausgenommen (§ 15 StJG, Modell).',

@@ -4,6 +4,7 @@ const rechner: Record<string, () => Promise<{ einrichten: (e: HTMLElement) => vo
   abstimmung: () => import('./rechner/nationalrat'),
   umlaufbeschluss: () => import('./rechner/wohnhaus'),
   einkommensteuer: () => import('./rechner/einkommensteuer'),
+  wahl: () => import('./rechner/wahl'),
 };
 
 export function einrichten(rahmen: HTMLElement): void {
@@ -11,7 +12,7 @@ export function einrichten(rahmen: HTMLElement): void {
   leiste.className = 'reiter'; leiste.setAttribute('role', 'tablist'); leiste.setAttribute('aria-label', 'Beispiele');
   const reiter = felder.map((f) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.id = 'reiter-' + f.id; b.innerHTML = f.dataset.reiter!.replace(/:.*/, '<span>$&</span>');
+    b.type = 'button'; b.id = 'reiter-' + f.id; b.textContent = f.dataset.reiter!;
     b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', f.id);
     f.setAttribute('role', 'tabpanel'); f.setAttribute('aria-labelledby', b.id);
     b.addEventListener('click', () => waehlen(f));

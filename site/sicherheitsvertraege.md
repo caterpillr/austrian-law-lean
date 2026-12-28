@@ -11,7 +11,12 @@ Rechtshilfe; er steht nicht in der Tabelle unten, sondern bei <a href="rechtshil
 Rechtsauskunft.</b> Stand: <!-- VERTRAEGE_STAND -->.
 </div>
 
-### Darf ausländische Polizei in Österreich einschreiten?
+„Änderung“ und „Durchführung“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass es keine Zusammenarbeit
+gibt.
+
+<!-- THEMA_TABELLE sicherheit -->
+
+## Darf ausländische Polizei in Österreich einschreiten?
 
 Nach dem <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004503">Vertrag mit Deutschland</a> haben die Beamten des anderen Staates keine hoheitlichen Befugnisse,
 soweit der Vertrag nichts anderes bestimmt, und sind an das Recht des Landes gebunden, in dem sie sind (Art. 27). Nach dem
@@ -21,11 +26,6 @@ vorher verständigt werden konnte oder nicht rechtzeitig da ist (Art. 15). Sie m
 verlangt, und dürfen die Person selbst höchstens festhalten, bis die örtlichen Beamten übernehmen (Art. 15). Bei dringender
 Gefahr für Leib oder Leben dürfen deutsche Beamte nahe der Grenze vorläufige Maßnahmen treffen (Vertrag mit Deutschland,
 Art. 21). Andere Verträge können anderes vorsehen.
-
-„Änderung“ und „Durchführung“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass es keine Zusammenarbeit
-gibt.
-
-<!-- THEMA_TABELLE sicherheit -->
 
 ### Weitere Verträge
 

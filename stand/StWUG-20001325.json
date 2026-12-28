@@ -1,0 +1,82 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001325",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40035859",
+      "hash": "sha256:3506674bc028da6127d841c380b26c6b7f04564609c65757522b60f04d1cd5eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ],
+      "historisch": [
+        "LST40032541"
+      ]
+    },
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40022836",
+      "hash": "sha256:41856366d980f52edc89041c72d7c6088b5c3aa0d42051005c19ef069ed2f58e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40020284",
+      "hash": "sha256:ba8d922f2b5bf137744da5bee73b3a06163bca017eabe7320d5411441025f6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40035860",
+      "hash": "sha256:ff3d4c1c8ffb302da1ce9d7d0dec948996df3c4036b3af8171d93668609fbe51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40035862",
+      "hash": "sha256:f29a15fd2bc762b9a6c535f14cecfbea0e6c13765985b6e15c1e845e41bf52ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ]
+    }
+  ]
+}

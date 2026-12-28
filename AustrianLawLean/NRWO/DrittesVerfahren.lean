@@ -218,6 +218,11 @@ inductive Ergebnis where
   | verteilt (v : Verteilung)
   deriving DecidableEq, Repr
 
+/-- Die Mandate je Partei, wenn sie ohne Los feststehen; `none`, wenn gelost wird oder es kein Ergebnis gibt. -/
+def mandateOhneLos : Ergebnis → Option (List Nat)
+  | .verteilt v => if v.losMandate == 0 then some v.mandate else none
+  | _ => none
+
 /-- § 107 Abs 7 und 8: Durchgänge, bis keine Partei unterschreitet. Wer unterschreitet, wird wie ohne
     Bundeswahlvorschlag behandelt. `fuel` begrenzt die Zahl der Durchgänge (`nie_erschoepft`: es reicht).
     @key 10001199/p107/abs7
@@ -547,6 +552,30 @@ theorem summe_183 (ps : List Partei) (v : Verteilung) (h : ermittlung ps = .vert
       simp only [stimmig, Bool.and_eq_true, decide_eq_true_eq] at hs; exact hs.2
     exact (rechne_verteilt ps hs' _ _ _ _ h).1
   · simp at h
+
+private theorem mandateOhneLos_some {e : Ergebnis} {m : List Nat} (h : mandateOhneLos e = some m) :
+    ∃ v, e = .verteilt v ∧ v.losMandate = 0 ∧ v.mandate = m := by
+  cases e with
+  | verteilt v =>
+    simp only [mandateOhneLos] at h
+    split at h
+    · rename_i hl
+      exact ⟨v, rfl, by simpa using hl, by simpa using h⟩
+    · simp at h
+  | _ => simp [mandateOhneLos] at h
+
+/-- Stehen die Mandate ohne Los fest, sind es zusammen 183. -/
+theorem ohne_los_183 (ps : List Partei) (m : List Nat)
+    (h : mandateOhneLos (ermittlung ps) = some m) : m.sum = 183 := by
+  obtain ⟨v, he, _, rfl⟩ := mandateOhneLos_some h
+  have := summe_183 ps v he
+  omega
+
+/-- Das Ausgangsbeispiel des Mandatsrechners und ein Gleichstand. -/
+theorem rechner_beispiele :
+    mandateOhneLos (ermittlung [⟨1290000, 29, 35, true⟩, ⟨1150000, 25, 30, true⟩, ⟨1030000, 22, 28, true⟩, ⟨420000, 6, 7, true⟩,
+      ⟨395000, 3, 5, true⟩, ⟨150000, 0, 0, true⟩]) = some [55, 49, 44, 18, 17, 0] ∧
+    mandateOhneLos (ermittlung [⟨1500000, 1, 1, true⟩, ⟨1500000, 1, 1, true⟩]) = none := by decide +kernel
 
 /-- § 107 Abs 7 und 8: Keine Partei verliert Mandate aus dem ersten und zweiten Verfahren. -/
 theorem niemand_verliert (ps : List Partei) (v : Verteilung) (h : ermittlung ps = .verteilt v) (i : Nat)

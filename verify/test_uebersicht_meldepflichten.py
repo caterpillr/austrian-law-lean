@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 13, 8, 29, 12, 18, 27, 2, 10, 3]
+ZEILEN_JE_ABSCHNITT = [11, 18, 8, 32, 13, 18, 27, 2, 10, 3]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -43,6 +43,11 @@ AUS_MODUL = {
     (1, 11): ("kind_fruehkarenz_steiermark", "⟨2027, 5, 15⟩ = .ja", "zwei Monate vor"),
     (1, 12): ("kind_fruehkarenz_salzburg", "⟨2027, 4, 12⟩ = some .ja", "eine Woche vor"),
     (1, 13): ("kind_tirol_anmeldung", "⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster", "bis 30. April"),
+    (1, 14): ("kind_fruehkarenz_salzburg_land", "⟨2026, 3, 1⟩ = .nein", "zwei Monate vor"),
+    (1, 15): ("kind_tageseltern_salzburg", "⟨2027, 4, 2⟩ = true", "im Vorhinein"),
+    (1, 16): ("kind_salzburg_genehmigung_antrag", "⟨2027, 4, 2⟩ .nein .nein = some .nein", "fünf Monate vorher"),
+    (1, 17): ("kind_tageseltern_grundausbildung", "some ⟨some ⟨2028, 1, 4⟩, 2⟩", "unverzüglich"),
+    (1, 18): ("kind_salzburg_wiederaufnahme", "⟨2032, 3, 16⟩ true = some .nein", "binnen fünf Jahren"),
     (2, 1): ("heirat_melderegister", "false = none", "Sie melden nichts"),
     (2, 2): ("heirat_melderegister", "some (.monate 1)", "binnen eines Monats"),
     (2, 3): ("heirat_auto", "= .keine", "Keine Anzeige"),
@@ -80,6 +85,9 @@ AUS_MODUL = {
     (3, 27): ("arbeit_aenderung_dienstgeber", "⟨2027, 3, 9⟩ = .nein", "binnen sieben Tagen"),
     (3, 28): ("arbeit_abschrift", "abschriftWeitergabe true .ja = .ja", "unverzüglich"),
     (3, 29): ("arbeit_auskunft", "⟨2027, 3, 16⟩ = .nein", "binnen 14 Tagen"),
+    (3, 30): ("arbeit_sbg_pflegekarenz_wegfall", "⟨2026, 3, 17⟩ = .nein", "binnen zwei Wochen"),
+    (3, 31): ("arbeit_sbg_hospiz_wegfall", "⟨2026, 5, 19⟩ = .nein", "binnen zwei Wochen"),
+    (3, 32): ("arbeit_gewebe_reaktion", "true false true .ja = some [.entnahmeeinrichtung]", "unverzüglich"),
     (4, 1): ("familienbeihilfe_meldefrist", "tagNr 2026 12 4", "binnen eines Monats"),
     (4, 2): ("leistungen_kbg", "+ 14) .ja = .ja", "zwei Wochen nach dem Ereignis"),
     (4, 3): ("leistungen_pflegegeld", "tagNr 2026 12 30", "binnen vier Wochen"),
@@ -92,6 +100,7 @@ AUS_MODUL = {
     (4, 10): ("leistungen_stmk_kostenzuschuss", "false = .offen", "unverzüglich"),
     (4, 11): ("leistungen_selbstversicherung_kindpflege", "⟨2027, 3, 16⟩ = .nein", "binnen zwei Wochen"),
     (4, 12): ("leistungen_selbstversicherung_pflege", "⟨2027, 3, 16⟩ = .nein", "binnen zwei Wochen"),
+    (4, 13): ("leistungen_wohnunterstuetzung_stmk", "⟨2027, 1, 26⟩ = some .nein", "innerhalb von zwei Wochen"),
     (5, 1): ("tod_anzeige", "werktagMoFr", "folgenden Werktag"),
     (5, 3): ("tod_auto", "todFrist = none", "Eine Frist nennt die Bestimmung nicht"),
     (5, 4): ("tod_waffen", "some .unverzueglich", "unverzüglich"),
@@ -164,6 +173,10 @@ SOLL_SAETZE = {
     "arbeit_abschrift": "ASVG.Dienstgebermeldung34.abschriftWeitergabe true .ja = .ja ∧ ASVG.Dienstgebermeldung34.abschriftWeitergabe false .nein = .nein",
     "arbeit_auskunft": "ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein",
     "arbeit_beitragsgrundlage_meldung": "ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 none = ⟨2027, 4, 15⟩ ∧ ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 (some ⟨2027, 3, 16⟩) = ⟨2027, 5, 15⟩ ∧ ASVG.Dienstgebermeldung34.vorschreibeEnde 2027 3 = ⟨2027, 4, 7⟩",
+    "leistungen_wohnunterstuetzung_stmk": "StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧ StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein",
+    "kind_fruehkarenz_salzburg_land": "SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 2, 28⟩ = .ja ∧ SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 3, 1⟩ = .nein",
+    "arbeit_sbg_hospiz_wegfall": "SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ = .ja ∧ SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ = .nein",
+    "arbeit_sbg_pflegekarenz_wegfall": "SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧ SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein",
     "arbeit_ziviltechniker_ruhen": "ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧ ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein",
     "arbeit_ziviltechniker_vertretung": "ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧ ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some true",
     "arbeit_ziviltechniker_sitz": "ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧ ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein",
@@ -178,6 +191,10 @@ SOLL_SAETZE = {
     "kind_fruehkarenz_steiermark": "StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧ StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein",
     "kind_fruehkarenz_salzburg": "SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧ SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein",
     "kind_tirol_anmeldung": "TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, false⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 2, 2⟩, false, .anmeldung, false⟩ = .nachEnde ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich",
+    "kind_tageseltern_salzburg": "SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧ SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = true ∧ SbgKBBG.Tageseltern.standorteZulaessig 3 = false",
+    "kind_salzburg_genehmigung_antrag": "SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ .nein .nein = some .ja ∧ SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 2⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 2⟩ .nein .nein = some .nein ∧ SbgKBBG.Bewilligung.antragTraegerwechsel ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ = some .ja",
+    "kind_tageseltern_grundausbildung": "SbgKBBG.Tageseltern.grundausbildungsAuflage { SbgKBBG.Tageseltern.musterAusbildung with grundausbildung := false } ⟨2027, 1, 4⟩ 4 = some ⟨some ⟨2028, 1, 4⟩, 2⟩",
+    "kind_salzburg_wiederaufnahme": "SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 15⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 15⟩ true = some .ja ∧ SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 16⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 16⟩ true = some .nein",
     "aenderung_sozialhilfe_salzburg": "SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false true = true ∧ SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false false = false",
     "aenderung_sozialhilfe_noe": "NOeSHAG.Ansprueche.anzeigeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ .ja = some .ja ∧ NOeSHAG.Ansprueche.anzeigeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ .ja = some .nein",
     "aenderung_buag_ueberbrueckung": "BUAG.Ueberbrueckungsgeld.verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧ BUAG.Ueberbrueckungsgeld.verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = some false ∧ BUAG.Ueberbrueckungsgeld.unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧ BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧ BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false",
@@ -219,6 +236,7 @@ SOLL_SAETZE = {
     "arbeit_zuverdienst": "AlVG.KontrollmeldungAuszahlung.taetigkeitAngezeigt false .ja = .nein ∧ AlVG.KontrollmeldungAuszahlung.taetigkeitAngezeigt true .ja = .ja",
     "arbeit_aenderung": "AlVG.KontrollmeldungAuszahlung.anzeigeFristEnde kalender2026 (tagNr 2026 12 7) = tagNr 2026 12 14",
     "arbeit_ausland": "AlVG.KontrollmeldungAuszahlung.anzeigeFristEnde kalender2026 (tagNr 2026 12 7) = tagNr 2026 12 14 ∧ AlVG.Ruhen.auslandNachsicht false .ja 0 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nein ∧ AlVG.Ruhen.auslandNachsicht true .ja 0 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .ja",
+    "arbeit_gewebe_reaktion": "GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧ GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung]",
     "arbeit_selbstaendig": "GSVG.Meldung.meldeFrist true false = some (.monate 1) ∧ BAO.Anzeigen.anzeigeFrist true false = some (.monate 1)",
     "leistungen_kbg": "KBGG.MitteilungBerichtigungRueckforderung.anzeigeRechtzeitig .art5 (Grundlagen.Fristende.argKalender .nein) (KBGG.MitteilungBerichtigungRueckforderung.beispielEreignis) (KBGG.MitteilungBerichtigungRueckforderung.beispielEreignis + 14) .ja = .ja ∧ KBGG.MitteilungBerichtigungRueckforderung.anzeigeRechtzeitig .art5 (Grundlagen.Fristende.argKalender .nein) (KBGG.MitteilungBerichtigungRueckforderung.beispielEreignis) (KBGG.MitteilungBerichtigungRueckforderung.beispielEreignis + 15) .ja = .nein",
     "leistungen_pflegegeld": "BPGG.AnrechnungRuhenRueckforderung.anzeigeEnde .avg kalender2026 (tagNr 2026 12 2) = some (tagNr 2026 12 30)",
@@ -280,9 +298,9 @@ SOLL_SAETZE = {
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "34b4ee41c6", "9015acd27c", "476a44df1c", "d1ebc9c98e", "ac4b2efa72", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "22720d7763", "bef9b1d406", "937502e634", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "f17c0e5227", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "10ca22a33e"
+SOLL_REST = "750e22e9e6"
 
 
 def summe(s: str) -> str:

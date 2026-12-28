@@ -1,17 +1,14 @@
 # Fristen im Alltag: Wie lange haben Sie Zeit?
 
-Ein Strafzettel, ein Bescheid, ein Fehlkauf, ein Erbfall: Fast immer läuft eine Frist. Die Tabellen zeigen die wichtigsten, wann sie
-beginnen, was an freien Tagen gilt und was passiert, wenn Sie zu spät sind. Sie nennen den Regelfall; im Einzelfall kann Ihr Bescheid, Ihr
-Vertrag oder ein Sondergesetz etwas anderes vorsehen.
+Suchen Sie Ihren Fall: wie lange die Frist dauert, ab wann sie läuft und was passiert, wenn Sie zu spät sind. Die Tabellen nennen den Regelfall; im
+Einzelfall kann Ihr Bescheid, Ihr Vertrag oder ein Sondergesetz etwas anderes vorsehen.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
+
+<div class="tabellensuche" data-ohne="Ab wann|Freie Tage|Versäumt?|Beispiel" data-dauer="Dauer"></div>
 
 In der Spalte „Freie Tage“ heißt „nächster Werktag“: Endet die Frist an einem Samstag, Sonntag oder Feiertag (bei Behörden und Gerichten
 auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember dazu zählt, ist verschieden. Mehr unter [Freie Tage und Post](#freie-tage-und-post).
-
-<div class="tabellensuche" data-ohne="Ab wann|Freie Tage|Versäumt?|Beispiel" data-dauer="Dauer"></div>
 
 ## Behörde und Steuer
 
@@ -122,6 +119,8 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Salzburg, Wohnmobil-Campingplatz: vor dem Betrieb anzeigen und warten (früher nur, wenn die Behörde schriftlich mitteilt, dass sie nicht untersagt) | 4 Wochen | vollständige Anzeige | nicht sicher, früher handeln | Vorher darf der Betrieb nicht beginnen; ohne Anzeige ist er strafbar | [§ 12a S.CampG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40031107/LSB40031107.html) · [Modell](AustrianLawLean/SbgCampG/Verfahren.lean) |
 | Salzburg: Wohnwagen und Wohnmobile samt Zubehör, die am 1. Oktober 2022 auf dem Campingplatz standen und dem alten Recht entsprachen, an die Regeln von 2022 zu Aufstellung und Bauten anpassen | 10 Jahre | Inkrafttreten am 1. Oktober 2022 | nicht sicher, früher handeln | Die Regeln gelten dann auch für diese Fahrzeuge | [§ 16 S.CampG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40031106/LSB40031106.html) · [Modell](AustrianLawLean/SbgCampG/Uebergang.lean) |
 | Salzburg, Campingplatz, der am 1. Oktober 2022 schon auf mehr als 30 % der Stellplätze Mobilheime hatte: die Grenze einhalten (bis dahin darf die Überschreitung nicht wachsen) | 10 Jahre | Inkrafttreten am 1. Oktober 2022 | nicht sicher, früher handeln | Die alte Überschreitung ist dann nicht mehr geduldet | [§ 16 S.CampG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40031106/LSB40031106.html) · [Modell](AustrianLawLean/SbgCampG/Uebergang.lean) |
+| Seilbahn oder Schlepplift in Österreich betreiben: wiederkehrend überprüfen lassen (bis zu ein halbes Jahr früher oder später) | 5 Jahre | Tag der Betriebsbewilligung | nicht sicher, früher handeln | Ohne Überprüfung im halben Jahr danach und ohne rechtzeitigen Antrag stellt die Behörde den Betrieb ein | [§ 49 SeilbG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40209235/NOR40209235.html) · [§ 3 SeilbÜV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40176324/NOR40176324.html) · [Modell](AustrianLawLean/SeilbG/Betrieb.lean) |
+| Seilbahn oder Schlepplift in Österreich: Verlängerung beantragen, wenn die Überprüfung auch bis ein halbes Jahr nach der Fälligkeit nicht gelingt | 4 Wochen | rückwärts vom Ende dieses halben Jahres | nicht sicher, früher handeln | Die Behörde stellt den Betrieb ein, bis ein Prüfbericht vorliegt | [§ 3 SeilbÜV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40176324/NOR40176324.html) · [Modell](AustrianLawLean/SeilbG/Betrieb.lean) |
 
 ### Gut zu wissen
 
@@ -225,6 +224,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
+
+**Kinderschutz in Salzburg:** Führen Sie eine Einrichtung wie Krippe oder Kindergarten, die am 1. Jänner 2026 schon genehmigt war, brauchen
+Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechperson für Kinderschutz
+([§ 80 Abs 4 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030595/LSB40030595.html)).
 
 ## Gericht
 
@@ -349,6 +352,7 @@ Dienstag, 5. März 2030, möglich.
 | Als Vermieter Schäden an der Wohnung einklagen | 1 Jahr | Rückgabe der Wohnung | nächster Werktag, der 24.12. zählt | Der Anspruch ist verloren | [§ 1111 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018840/NOR12018840.html) · [Modell](AustrianLawLean/ABGB/BestandGebrauch.lean) |
 | Geförderte Wohnung in der Steiermark beziehen und die bisherige binnen sechs Monaten danach aufgeben (bei wichtigen Gründen kann die Frist zum Beziehen verlängert werden) | 6 Monate | Benützungsbewilligung oder Räumung durch den Vorbenützer | nicht sicher, früher handeln | Kündigung des Förderungsdarlehens | [§ 13 Stmk WFG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40014114/LST40014114.html) + [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40034350/LST40034350.html) · [Modell](AustrianLawLean/StmkWFG/Kuendigung.lean) |
 | Steiermark: Förderung zur Hausstandsgründung nach dem Erwerb der ersten gemeinsamen Wohnung beantragen | 1 Jahr | Erwerb der ersten gemeinsamen Wohnung | nicht sicher, früher handeln | Nur noch bei besonderem Härtefall | [§ 35 Stmk WFG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40032910/LST40032910.html) · [Modell](AustrianLawLean/StmkWFG/Beguenstigte.lean) |
+| Steiermark, Wohnunterstützung: die Wohnungskosten mit Zahlungsbelegen nachweisen (am besten gleich mit dem Ansuchen) | 1 Monat | Förderansuchen | nicht sicher, früher handeln | Zu Unrecht Bezogenes über 10 Euro ist zurückzuzahlen | [§ 7 StWUG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035860/LST40035860.html) · [Modell](AustrianLawLean/StWUG/Wohnunterstuetzung.lean) |
 | Entscheidung der Schlichtungsstelle (Gemeinde) im Mietstreit: das Gericht anrufen | 4 Wochen | Zustellung | nicht sicher, früher handeln | Die Entscheidung der Gemeinde bleibt bestehen | [§ 40 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12040790/NOR12040790.html) · [Modell](AustrianLawLean/MRG/Verfahren.lean) |
 | Überhöhten Untermietzins geltend machen (befristet: mindestens bis sechs Monate nach Ende) | 3 Jahre | Vereinbarung des Untermietzinses | nicht sicher, früher handeln | Die Unwirksamkeit kann nicht mehr geltend gemacht werden | [§ 26 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40008324/NOR40008324.html) · [Modell](AustrianLawLean/MRG/AbrechnungUntermietzins.lean) |
 | Hauptmieter gestorben, Sie sind eintrittsberechtigt und wollen nicht: dem Vermieter bekanntgeben | 14 Tage | Tod des Hauptmieters | nicht sicher, früher handeln | Sie treten in den Mietvertrag ein und haften für den Mietzins | [§ 14 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html) · [Modell](AustrianLawLean/MRG/Eintritt.lean) |
@@ -369,6 +373,10 @@ Dienstag, 5. März 2030, möglich.
 * Diese Regeln des Mietrechtsgesetzes gelten nicht für jede Wohnung.
 * **Wiener Sanierungsförderung:** Rechnungen, die Sie beilegen, dürfen bei der Antragstellung höchstens 6 Monate alt sein; für die
   Hauptmietzinsabrechnung gilt das nicht ([§ 53 WWFSG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016687/LWI40016687.html)).
+* **Wohnunterstützung Steiermark:** Ab dem Monatsersten Ihres Antrags gibt es sie, wenn dann bereits ein Mietverhältnis besteht und
+  alle Unterlagen bis zum 15. des Monats (Werktag) eingelangt sind, sonst erst ab dem Monatsersten nach den vollständigen Unterlagen; in
+  berücksichtigungswürdigen Fällen kann das Land höchstens sechs Monate davor gewähren. Sie wird höchstens für ein Jahr gewährt, danach
+  müssen Sie neu ansuchen ([§ 6 StWUG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40020284/LST40020284.html)).
 
 **Beispiel:** Sie wollen zum 31. Jänner 2027 aufkündigen. Die Aufkündigung muss spätestens am Donnerstag, 31. Dezember 2026, zugestellt sein.
 
@@ -404,6 +412,7 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Als Beamtin an einer Bundesstelle, Landes- oder Klassenlehrerin nach rechtskräftiger Ablehnung der Elternteilzeit Karenz melden (nur, solange das Kind im Karenzalter ist) | 1 Woche | Eintritt der Rechtskraft | nicht sicher, früher handeln | Die Karenz statt der Teilzeit ist nicht gesichert | [§ 23 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274675/NOR40274675.html) · [Modell](AustrianLawLean/MSchG/OeffentlicherDienst23.lean) |
 | Papamonat beim Arbeitgeber ankündigen | 3 Monate | rückwärts vom errechneten Geburtstermin | nicht sicher, früher handeln | Der Anspruch ist nicht gesichert | [§ 1a VKG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216903/NOR40216903.html) · [Modell](AustrianLawLean/VKG/Meldungen.lean) |
 | Die vereinbarte Wiedereingliederungsteilzeit nach langer Krankheit antreten | 1 Monat | Ende der Arbeitsunfähigkeit | nicht sicher, früher handeln | Diese Wiedereingliederungsteilzeit ist nicht mehr möglich | [§ 13a AVRAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html) · [Modell](AustrianLawLean/ASVG/Wiedereingliederung143d.lean) |
+| Salzburger Landesdienst (Vertragsbedienstete): die vereinbarte Wiedereingliederungsteilzeit antreten (bis 30. Juni 2027) | 1 Monat | Ende der Arbeitsunfähigkeit | nicht sicher, früher handeln | Diese Wiedereingliederungsteilzeit ist nicht mehr möglich | [§ 22b L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023122/LSB40023122.html) · [Modell](AustrianLawLean/SbgLVBG/Teilzeit.lean) |
 | Abfertigung neu: sagen, was mit dem Geld geschehen soll | 6 Monate | Ende des Arbeitsverhältnisses | nächster Werktag, der 24.12. zählt | Das Geld bleibt veranlagt; bei Pension zahlt die Kasse selbst aus | [§ 17 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html) · [Modell](AustrianLawLean/BMSVG/Abfertigung.lean) |
 | Als Arbeitgeber den Vertrag mit einer Vorsorgekasse abschließen | 6 Monate | Beginn des ersten beitragspflichtigen Arbeitsverhältnisses | nächster Werktag, der 24.12. zählt | Die Kasse wird zugewiesen | [§ 10 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40094091/NOR40094091.html) · [Modell](AustrianLawLean/BMSVG/KassenAuswahl9.lean) |
 | Als Arbeitgeber nach dem Schreiben der Krankenkasse den Vertrag mit einer Vorsorgekasse abschließen | 3 Monate | Zusendung des Schreibens (ob Absenden oder Ankommen zählt, ist offen) | nächster Werktag, der 24.12. zählt | Die Kasse wird zugewiesen | [§ 27a BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40210214/NOR40210214.html) · [Modell](AustrianLawLean/BMSVG/KassenZuweisung27a.lean) |
@@ -423,6 +432,7 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Sexuelle Belästigung: Ansprüche bei Gericht geltend machen | 3 Jahre | Belästigung (Beginn nicht genannt) | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 15 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html) · [Modell](AustrianLawLean/GlBG/Fristen.lean) |
 | Belästigung wegen des Geschlechts: Ansprüche bei Gericht geltend machen | 1 Jahr | Belästigung (Beginn nicht genannt) | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 15 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html) · [Modell](AustrianLawLean/GlBG/Fristen.lean) |
 | Kündigung oder Entlassung wegen des Geschlechts (nach § 12 Abs 7 GlBG): bei Gericht anfechten | 14 Tage | Zugang der Kündigung | nicht sicher, früher handeln | Die Kündigung kann nicht mehr angefochten werden | [§ 15 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html) · [Modell](AustrianLawLean/GlBG/Fristen.lean) |
+| Salzburger Landesdienst (Vertragsbedienstete): Pflegekarenz von mehr als drei Monaten für ein Kind mit Behinderung oder Angehörige ab Pflegestufe 3 beantragen (bis 30. Juni 2027) | 2 Monate | rückwärts vom gewollten Beginn | nicht sicher, früher handeln | Das Gesetz nennt keine Folge; ob der gewünschte Beginn bleibt, ist offen | [§ 38 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020227/LSB40020227.html) · [Modell](AustrianLawLean/SbgLVBG/Karenz.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
   obwohl einer zu wählen wäre ([§ 107 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html)). Hat er widersprochen, verlangen Sie sofort, dass er anfechtet; tut er
@@ -496,6 +506,7 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Mitteilung über das Pflegekarenzgeld: einen Bescheid verlangen | 4 Wochen | Zustellung der Mitteilung | nicht sicher, früher handeln | Das Recht auf den Bescheid ist weg | [§ 21d BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html) · [Modell](AustrianLawLean/BPGG/Pflegekarenzgeld.lean) |
 | Studienbeihilfe: alles melden, was den Anspruch mindert, ruhen oder erlöschen lässt | 2 Wochen | Sie kennen den Sachverhalt | nicht sicher, früher handeln | Zu Unrecht Bezogenes ist zurückzuzahlen (§ 51 StudFG) | [§ 48 StudFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html) · [Modell](AustrianLawLean/StudFG/Meldung.lean) |
 | Beihilfe für ein Auslandsstudium beantragen | 3 Monate | Beginn des Auslandsstudiums | nicht sicher, früher handeln | Der Antrag ist zu spät | [§ 55 StudFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244289/NOR40244289.html) |
+| Als Tagesmutter oder Tagesvater in Salzburg in den genehmigten Räumen mit der Betreuung beginnen oder wieder beginnen (die Genehmigung zur Betreuung selbst erlischt erst nach 5 Jahren) | 1 Jahr | Genehmigung der Räume, sonst Ende der letzten Betreuung | nicht sicher, früher handeln | Die Genehmigung der Räume erlischt | [§ 38c S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030238/LSB40030238.html) · [Modell](AustrianLawLean/SbgKBBG/Tageseltern.lean) |
 
 **Beispiel:** Die Mitteilung über Ihr Arbeitslosengeld wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Einen Bescheid
 können Sie bis Mittwoch, 10. März 2027, verlangen; am 11. März ist es zu spät.

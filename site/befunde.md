@@ -1,8 +1,7 @@
 # Leicht übersehen
 
-Wer ein Gesetz Wort für Wort in Regeln übersetzt, stolpert über Dinge, die beim Lesen leicht untergehen: Stichtage, Rundungen, Grenzfälle, Lücken zwischen
-Gesetzen. Hier stehen diese Funde, nach Themen geordnet. Jeder hat eine eigene Seite mit den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten
-im Modell, keine Rechtsauskunft.
+Stichtage, Rundungen, Grenzfälle und Lücken zwischen Gesetzen, die beim Lesen leicht untergehen. Jeder Fund hat eine eigene Seite mit
+den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten im Modell, keine Rechtsauskunft.
 
 ## 1. Familie und Erbe
 
@@ -816,6 +815,7 @@ im Modell, keine Rechtsauskunft.
 - **Offenes Recht, Befund 33: § 69 Abs 3 EStG.** [Befund 33 bei Offenes Recht](https://offenesrecht.at/#/code/befund/33): „20% der Lohnsteuer“ bei Bezügen aus Heeresgebühren: ein Wortlautfehler. Abs 2 und 4 sagen „20% Lohnsteuer“, ebenso die Richtlinien (Rz 1173) und die älteren Fassungen; das Modul führte beide Lesarten schon (`EStG.LohnsteuerBesondere.heeres_lesarten_weichen_ab_gdw`). Die Lesart „20% Lohnsteuer“ ist klar die bessere.
 
 ## Neu, noch nicht eingeordnet
+- **Gewebe zur direkten Verwendung: Hier darf auch die Entnahmeeinrichtung verteilen.** Sonst verarbeitet, lagert und verteilt in Österreich nur eine bewilligte Gewebebank. Für Zellen und Gewebe, die eine Verordnung zur direkten Verwendung nennt, braucht die Entnahmeeinrichtung keine solche Bewilligung. Eine solche Verordnung haben wir nicht gefunden, die Ausnahme hilft also derzeit wohl niemandem (`AustrianLawLean.GSG.Gewebebank.direktverwendung_braucht_keine_bewilligung`).
 - **Ein alter Sanitätsnachweis ersetzt den Erste-Hilfe-Kurs für den Führerschein in Österreich.** Die Verordnung zählt die Nachweise auf, etwa die Sanitätsgrundausbildung beim Bundesheer, und nennt für keinen eine Altersgrenze.
 - **Beim Verkehrscoaching kostet die Mindestdauer in Österreich gleich viel, ob allein oder in der Gruppe.** Eine Einheit allein kostet doppelt so viel (66 statt 33 Euro), die Mindestdauer ist aber halb so lang, also zusammen jeweils 132 Euro. Den Einzelkurs gibt es nur in begründeten Einzelfällen.
 - **Bei der Mopedprüfung in Österreich zählen die Fragen, nicht die Punkte.** Bestanden ist, wer mindestens 80 Prozent der Fragen richtig beantwortet.
@@ -1330,3 +1330,7 @@ im Modell, keine Rechtsauskunft.
 - **Ziviltechnikerinnen und Ziviltechniker: Befugnis allein genügt nicht (Modell).** Sicher ausüben darf nur, wer den Eid abgelegt hat, ein genehmigtes Siegel hat, nicht disziplinär gesperrt ist, die Befugnis nicht ruhend gestellt hat, in keinem hindernden Dienstverhältnis steht und kein überschneidendes Gewerbe ausübt. Lehrpersonen sind vom Hindernis des Dienstverhältnisses ausgenommen, nicht aber vom Gewerbeverbot.
 - **Pflegeheime in Wien.** Eine Pflegedienstleitung verlangt das Gesetz nur für Pflegeheime und Pflegestationen; auf die Homepage gehören nur Betriebsbeschreibung und Heimordnung.
 - **Wiener Kindergarten: Die Fläche begrenzt die Gruppe zusätzlich zur Höchstzahl.** Eine Kindergartengruppe darf 25 Kinder haben, braucht dafür aber mindestens 75 m² bespielbare Bodenfläche; in der Familiengruppe sinkt die Höchstzahl bei mehr als zwei Kindern unter drei Jahren von 22 auf 20.
+- **Kinderbetreuung Salzburg.** Ist Ihr Kind am 1. September 2014 geboren, ist in Salzburg nicht sicher, ob Tageseltern es bis 31. August 2028 oder bis 31. August 2029 betreuen dürfen. Für 2028 spricht § 4 Z 3 S. KBBG.
+- **Seilbahnen: zwei Behörden für die Sesselbahn, höhere Strafen seit Dezember 2018.** Die Baugenehmigung für eine neue öffentliche Sesselbahn erteilt nach dem Gesetz der Bundesminister, die Betriebsbewilligung der Landeshauptmann (§§ 13, 14 SeilbG). Die fünfjährige Überprüfung darf nach der Seilbahnüberprüfungs-Verordnung um bis zu ein halbes Jahr überschritten werden. Für den Betrieb ohne Bewilligung stieg der Strafrahmen am 1. Dezember 2018 von 10 000 auf 20 000 Euro.
+- **Auszeiten im Salzburger Landesdienst.** Ein Karenzurlaub zählt für Rechte, die von der Dauer des Dienstverhältnisses abhängen, grundsätzlich nicht; Karenzen nach dem MSchG oder VKG zählen ganz, Pflegekarenz und Kinderbetreuungsurlaub jedenfalls für die Vorrückung. Die Bildungsteilzeit braucht drei Jahre Dienst (in den Salzburger Landeskliniken bei Ausbildungen zu einem Mangelberuf im Dienstgeberinteresse sechs Monate), die Freistellung mit Rahmenzeit fünf. § 53 Abs 3 des Gesetzes spricht in der Nachfrist vom Vorrückungsstichtag, wo nach dem Zusammenhang der Vorrückungstermin passt; das Modell führt das als Lesart. Gilt bis 30. 6. 2027.
+- **Steiermärkische Wohnunterstützung: zwei Höchstbeträge.** Das Gesetz nennt noch die Höchstbeträge von 2024, die Verordnung die 2025 angepassten (eine Person: 188,25 und 196,91 Euro). Seit 2026 darf die Verordnung diese Beträge nicht mehr jährlich ändern. Ob ihre Beträge seither weitergelten, sagt der Gesetzestext nicht.

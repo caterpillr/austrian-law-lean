@@ -1,13 +1,9 @@
 # Fischen
 
-Fischen regelt jedes Bundesland selbst. Hier steht, was Sie brauchen, wann Sie über fremden Grund zum Wasser dürfen und was Verstöße
+Fischen regelt jedes Bundesland selbst: was Sie brauchen, wann Sie über fremden Grund zum Wasser dürfen und was Verstöße
 kosten können. Zur Jagd gibt es die Seite [Jagen](jagen.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
-
-In Nationalparks und Naturschutzgebieten können Jagd und Fischerei eingeschränkt sein ([Schutzgebiete](schutzgebiete.html)).
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 Für alle gilt:
 
@@ -16,6 +12,10 @@ Für alle gilt:
 * Wo es eine Jahreskarte gibt, muss die **Jahresabgabe bezahlt** sein, sonst gilt sie nicht (Wien: befristete Karte).
 * Karte, Erlaubnis und Zahlungsbeleg mitnehmen, mit Gastkarte meist auch einen Lichtbildausweis.
 * Aufsicht heißt fast überall: eine volljährige Person, die dort selbst fischen darf.
+
+In Nationalparks und Naturschutzgebieten können Jagd und Fischerei eingeschränkt sein ([Schutzgebiete](schutzgebiete.html)).
+
+## Karte, Kinder und Gäste nach Land
 
 | Land | Karte und Nachweis | Kinder und Aufsicht | Gastkarte | Gesetz |
 |---|---|---|---|---|

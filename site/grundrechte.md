@@ -1,4 +1,4 @@
-# Karte Grundrechte
+# Grundrechte
 
 Welche Grundrechte das Projekt abbildet, vom Staatsgrundgesetz über die EMRK bis zum Datenschutz. Auch die Lücken stehen da, mit
 Grund. Keine Rechtsauskunft.

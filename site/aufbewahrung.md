@@ -1,11 +1,8 @@
 # Wie lange müssen Sie Unterlagen aufheben?
 
 Rechnungen, Kontoauszüge, Befunde, Bewerbungen: Manches müssen Sie aufheben, anderes nur vorsorglich, und manches ist zu löschen. Im Zweifel länger aufheben.
-**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Darf das weg?
 
@@ -14,6 +11,8 @@ Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten ste
 <!-- SVG:darf-das-weg|Entscheidungsbaum: Darf diese Unterlage weg? Streit oder Urteil zuerst, dann Betrieb oder privat. -->
 
 ## Für alle
+
+**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
 | Unterlage | Wie lange | Ab wann | Pflicht oder klug | Gesetz und Modell |
 |---|---|---|---|---|
@@ -95,6 +94,7 @@ Alle Zeilen dieser Tabelle sind Pflichten derer, die die Unterlagen führen.
 | Samen- oder Eizellspende (Krankenanstalt) | 30 Jahre aufheben, danach verwahrt sie der Landeshauptmann dauerhaft | nennt das Gesetz nicht | Kind ab 14 Jahren: Einsicht und Auskunft | [§ 15](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203414/NOR40203414.html), [§ 20 FMedG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168506/NOR40168506.html) · [Modell](AustrianLawLean/FMedG/Aufzeichnungen.lean) |
 | Organspende (Krankenanstalt, die Organe entnimmt oder verpflanzt) | mindestens 30 Jahre aufheben | nennt das Gesetz nicht | hier nicht geprüft | [§ 3e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143493/NOR40143493.html), [§ 3f KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143494/NOR40143494.html) · [Modell](AustrianLawLean/KAKuG/OrganeUndAusland.lean) |
 | Bluttransfusion (Blutdepot des Spitals) | mindestens 30 Jahre aufheben | nennt das Gesetz nicht | hier nicht geprüft | [§ 8f KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060867/NOR40060867.html) · [Modell](AustrianLawLean/KAKuG/BlutUndMuttermilch.lean) |
+| Krankenanstalt oder freiberuflich verantwortliche Ärztin oder Zahnarzt: Verwendung menschlicher Zellen oder Gewebe | mindestens 30 Jahre aufheben | nennt das Gesetz nicht; das Modell zählt ab der Verwendung | hier nicht geprüft | [§ 32 Abs 1 GSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html) · [Modell](AustrianLawLean/GSG/Anwender.lean) |
 
 * **Ab wann zählt die Frist?** Nennt das Gesetz keinen Beginn, rechnen Sie sicherheitshalber ab dem Ende der Behandlung. Das ist eine Empfehlung, kein Gesetzestext.
 * **Kopien:** Die erste Kopie Ihrer Daten ist gratis, auch wenn ein Gesetz von Kostenersatz spricht ([EuGH C-307/22](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62022CJ0307)).

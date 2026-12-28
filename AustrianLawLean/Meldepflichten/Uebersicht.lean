@@ -1,4 +1,8 @@
+import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.WrKGG.Bewilligung
+import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKBBG.Bewilligung
 import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
@@ -90,6 +94,7 @@ import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.StWUG.Wohnunterstuetzung
 import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
@@ -244,6 +249,22 @@ theorem kind_fruehkarenz_steiermark :
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein := by decide +kernel
 
+/-- Frühkarenz im Salzburger Landesdienst: Bekanntgabe spätestens zwei Monate vor dem voraussichtlichen Geburtstermin (§ 35b Abs 2 L-VBG). -/
+theorem kind_fruehkarenz_salzburg_land :
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 2, 28⟩ = .ja ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 3, 1⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst (§ 38 Abs 4 L-VBG): Wegfall der Voraussetzungen des Pflegekarenzurlaubs binnen zwei Wochen melden. -/
+theorem arbeit_sbg_pflegekarenz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst (§ 41b Abs 5 L-VBG): Wegfall des Grundes der Familienhospizfreistellung binnen zwei Wochen melden.
+    Dieselbe Zwei-Wochen-Rechnung wie § 38 Abs 4. -/
+theorem arbeit_sbg_hospiz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ = .nein := by decide +kernel
+
 /-- Frühkarenz bei einer Salzburger Gemeinde: Meldung spätestens eine Woche vor dem Antritt (§ 52a Abs 4). -/
 theorem kind_fruehkarenz_salzburg :
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
@@ -257,6 +278,29 @@ theorem kind_tirol_anmeldung :
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich := by decide +kernel
+
+/-- Tageseltern Salzburg (§ 39 Abs 1 S. KBBG): Die Einstellung ist anzuzeigen, wenn sie voraussichtlich einen Monat übersteigt; mehr als
+    zwei Standorte sind unzulässig. -/
+theorem kind_tageseltern_salzburg :
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = true ∧
+    SbgKBBG.Tageseltern.standorteZulaessig 3 = false := by decide
+
+/-- Salzburg (§ 9 Abs 1, § 10 Abs 1 S. KBBG): Antrag auf Genehmigung fünf Monate vorher. -/
+theorem kind_salzburg_genehmigung_antrag :
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ .nein .nein = some .ja ∧
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 2⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 2⟩ .nein .nein = some .nein ∧
+    SbgKBBG.Bewilligung.antragTraegerwechsel ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ = some .ja := by decide
+
+/-- Salzburg (§ 37c Abs 6 S. KBBG): Ohne Grundausbildung ein Jahr Zeit für den Abschluss und bis dahin die halbe Kinderzahl. -/
+theorem kind_tageseltern_grundausbildung :
+    SbgKBBG.Tageseltern.grundausbildungsAuflage { SbgKBBG.Tageseltern.musterAusbildung with grundausbildung := false } ⟨2027, 1, 4⟩ 4
+      = some ⟨some ⟨2028, 1, 4⟩, 2⟩ := by decide
+
+/-- Salzburg (§ 11 S. KBBG): Nach der Schließung binnen fünf Jahren ohne neuen Antrag wieder öffnen. -/
+theorem kind_salzburg_wiederaufnahme :
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 15⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 15⟩ true = some .ja ∧
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 16⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 16⟩ true = some .nein := by decide
 
 /-! ## Heirat, Scheidung, Name -/
 
@@ -479,6 +523,13 @@ theorem leistungen_selbstversicherung_kindpflege :
 theorem leistungen_selbstversicherung_pflege :
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+
+/-- Wohnunterstützung in der Steiermark: Jede Tatsache, die die Höhe ändern (auch erhöhen) oder zum Verlust führen kann, binnen zwei
+    Wochen nach dem Bekanntwerden (§ 7 Abs 2 StWUG); 11. Jänner 2027: der 25. ist rechtzeitig, der 26. nicht. Zur Rückzahlung über
+    10 Euro, auch trotz rechtzeitiger Meldung, § 7 Abs 3. -/
+theorem leistungen_wohnunterstuetzung_stmk :
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein := by decide +kernel
 
 /-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
     wäre (S.SHG § 50 Abs 1). -/
@@ -810,5 +861,11 @@ theorem arbeit_ziviltechniker_sitz :
 theorem arbeit_ziviltechniker_wiederaufnahme :
     ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
+
+/-- Schwerwiegende unerwünschte Reaktion oder ein Qualitäts- oder Sicherheitsmangel im Zusammenhang mit Zellen oder Gewebe:
+Ärztin oder Zahnarzt meldet an die Gewebebank, bei Direktverwendung an die Entnahmeeinrichtung (§ 32 Abs 2 GSG). -/
+theorem arbeit_gewebe_reaktion :
+    GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
+    GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

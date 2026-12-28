@@ -336,8 +336,15 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060867/NOR40060867.html',
      'AustrianLawLean/KAKuG/BlutUndMuttermilch.lean',
      '· · ·'),
+    ('gewebe', 'Krankenanstalt oder freiberuflich verantwortliche Ärztin oder Zahnarzt: Verwendung menschlicher Zellen oder Gewebe',
+     'mindestens 30 Jahre aufheben',
+     'nennt das Gesetz nicht; das Modell zählt ab der Verwendung', 'hier nicht geprüft',
+     '§ 32 Abs 1 GSG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html',
+     'AustrianLawLean/GSG/Anwender.lean',
+     '· · ·'),
 ]
-PRUEFSUMME = "c6d6cd98f5e45b0661bbd2afc5b98119286847170707a26a8ccc6c51cb1d355b"
+PRUEFSUMME = "af84df95cfe531be31a34d5aa9de60c861b126602c2ce1cc3a15dd47ed32f701"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
 BEISPIELE = [
     ("10. April 2026", "⟨2026, 4, 10⟩"), ("10. Juli 2028", "tagNr 2028 7 10"), ("12. März 2026", "⟨2026, 3, 12⟩"),

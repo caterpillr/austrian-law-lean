@@ -18,7 +18,7 @@ BEDINGUNG = {1: "Haftpflicht", 2: "Wohnsitz", 3: "Begleitung", 4: "18"}
 # SHA-256 (10 Stellen) je Tabellenzeile, in Seitenreihenfolge.
 SOLL_ZEILEN: list[str] = ["97cc60a9ce", "6275384d00", "7ea754f5ee", "993ef2625e", "414b595b56", "11dcc3cf5c", "5279321442", "fa173721a1", "b980b956c5", "d54a3ac4b6", "ecee3279a1", "b1ac96d4cf", "7eab5ac64f", "f2a1255218", "67a2a44ae2", "651c1a32c2", "260a065592", "a34a0e0701", "1fa92144a7", "0a62875b74", "fd9f45251e", "924da34e04", "85dc07d547", "4ac16ff7fa", "1ccf6a06d4", "fe11a92db6", "115f4d2259"]
 # SHA-256 des Textes außerhalb der Tabellen.
-SOLL_REST = "316c27adcc"
+SOLL_REST = "462ad2d719"
 
 def jagen(tab: list[str]) -> None:
     alter, tage, monate = arme(block("jagd_werte"))

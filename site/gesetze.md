@@ -1,8 +1,8 @@
-# Gesetze
+# Gesetze nach Paragraphen
 
-*Inoffiziell, keine Rechtsauskunft (siehe [Haftungsausschluss](index.html#haftungsausschluss)).*
+Welche Paragraphen das Projekt erfasst hat und welche noch fehlen, Gesetz für Gesetz.
 
-So viel vom österreichischen Recht hat das Projekt bisher erfasst.
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Sachgebiete
 

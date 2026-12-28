@@ -171,9 +171,12 @@ UEBERSICHT_GRUPPEN = [
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
-        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
+        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Rasenmähen, Lärm am Abend, um Geld bitten: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
-        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen und kandidieren darf, wie Parteien auf den Stimmzettel kommen, und ein Mandatsrechner."),
+        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen darf, Wahlkarte, Fristen, ungültige Stimmen und Vorzugsstimmen."),
+        ("site/mandatsrechner.md", "mandatsrechner.html", "Mandatsrechner", "Stimmen schieben und sehen, wie die 183 Sitze im Nationalrat verteilt werden."),
+        ("site/nationalratswahl-kandidieren.md", "nationalratswahl-kandidieren.html", "Für den Nationalrat kandidieren", "Wer wählbar ist und wie eine Partei auf den Stimmzettel kommt."),
+        ("site/nationalratswahl-auszaehlung.md", "nationalratswahl-auszaehlung.html", "Auszählung und Wahlbehörden", "Wer die Nationalratswahl leitet, wann gezählt wird und was bei einer Wiederholung gilt."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
@@ -248,14 +251,14 @@ MENUE = [
         ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
         ("gesetze/gruppen.html", "Gleichartige Verordnungen", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
-        ("karte.html", "Was schon erfasst ist", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+        ("karte.html", "Karte: Was schon erfasst ist", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ])]),
     ("Was auffällt", "Was beim genauen Lesen der Gesetze sichtbar wird.", [("", [
         ("befunde.html", "Leicht übersehen", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
         ("spannungen.html", "Gesetz und Gerichte", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
         ("ris-abweichungen.html", "Fehler im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
-        ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
+        ("diagramme.html", "Diagramme", "Entscheidungsbäume zu Arbeit, Führerschein und Polizei, dazu Abläufe vor Gericht."),
     ])]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
         ("", [
@@ -331,7 +334,24 @@ LESER_SEITEN = [
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "koerperschaften.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
-                          "verwandte.html", "ueber.html", "vertraege.html")
+                          "verwandte.html", "ueber.html", "vertraege.html", "diagramme.html",
+                          # Alltagsseiten mit vielen Abschnitten
+                          "fristen.html", "meldepflichten.html", "gerichte.html", "formvorschriften.html", "aufbewahrung.html", "betraege.html",
+                          "landesabgaben.html", "jugendschutz.html", "bestattung.html", "hunde.html", "waffen.html",
+                          "feiertage.html", "nationalratswahl.html", "wahlen-land-gemeinde.html", "schutzgebiete.html", "fischen.html",
+                          "jagen.html", "pflichtexemplare.html")
+
+
+def rueckweg(text: str, standard: str = "") -> str:
+    """Setzt den Rückweg einer Seite („← Alltag“, „← Alle Diagramme“) über die Überschrift, wie auf den erzeugten Unterseiten. Steht im
+    Text keiner, kommt `standard` hin (Markdown-Link; leer: keiner)."""
+    m = re.search(r'^(?:<p class="quelle">(<a [^\n]*←[^\n]*)</p>|(\[← [^\n]*))\n+', text[:1500], re.M)
+    if m and text[:m.start()].count("\n## "):
+        m = None   # erst weiter unten: kein Rückweg der Seite
+    weg = (m.group(1) or m.group(2)) if m else standard
+    if m:
+        text = text[:m.start()] + text[m.end():]
+    return f'<p class="quelle" markdown="1">{weg}</p>\n\n{text}' if weg else text
 
 
 def link(href: str, basis: str = "") -> str:
@@ -600,8 +620,8 @@ def spannung_seiten() -> list[dict]:
         liste = spannung_liste_seite(ort)
         zurueck = (f'<p class="quelle"><a href="../{liste["url"]}">← {html.escape(liste["name"])}</a> · '
                    '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
-        md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(gruppe, 'Weitere')}*\n\n"
-              f"**Art:** {art_text}\n\n{text}\n\n"
+        md = (zurueck + f"# {e['titel']}\n\n"
+              f'<p class="hinweiszeile">{html.escape(art_text)} · Thema: {html.escape(themen().get(gruppe, "Weitere"))}</p>\n\n{text}\n\n'
               f"[Lean-Code dazu]({e['datei']})\n\n" + zurueck)
         kurz = " · ".join(x for x in (ort["paragraph"][1], modul, art_text) if x)
         eintraege.append({"sort_key": (gruppe, ort["gesetz"], ort["paragraph"][0], modul, e["titel"]), "titel": e["titel"],
@@ -727,10 +747,10 @@ def fehler_seiten() -> list[dict]:
         modul = Path(f["modul"]).with_suffix("").as_posix().removeprefix("AustrianLawLean/")
         thema = modul_thema(f["modul"])
         zurueck = '<p class="quelle"><a href="../fehler.html">← Alle Funde</a></p>\n\n'
-        md = (zurueck + f"# {f['titel']}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+        md = (zurueck + f"# {f['titel']}\n\n"
               f"**In Kürze:** {f['kurz']}\n\n"
-              "*Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.*\n\n"
-              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n\n"
+              '<p class="hinweiszeile">Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.</p>\n\n'
+              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n* **Thema:** {themen().get(thema, 'Weitere')}\n\n"
               + fund_text(f["text"], f"* **Issue:** {fehler_issue_md(f['issue'])}\n* **Lean-Code:** [{f['modul']}]({f['modul']})",
                           "Was ungereimt ist")
               + "\n\n" + zurueck)
@@ -786,7 +806,7 @@ def ris_abweichung_seiten() -> list[dict]:
         zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n"
               f"**In Kürze:** {f['kurz']}\n\n"
-              "*Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.*\n\n"
+              '<p class="hinweiszeile">Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.</p>\n\n'
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
               f"* **Im RIS:** {f['ris']}\n\n"
               + fund_text(f["text"], f"* **{'Lean-Code' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})")
@@ -1304,9 +1324,9 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             thema_url = f"befunde/{slugify('Thema ' + thema)}.html"
             zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
                        '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
-            md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
-                  f"{ohne_satznamen(koerper)}\n\n{b['md']}\n\n"
-                  "Keine Rechtsauskunft.\n\n" + zurueck)
+            md = (zurueck + f"# {titel}\n\n{ohne_satznamen(koerper)}\n\n"
+                  f'<p class="hinweiszeile">Keine Rechtsauskunft. Thema: {html.escape(thema)}</p>\n\n{b["md"]}\n\n'
+                  f"<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n" + zurueck)
             klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ohne_satznamen(koerper)))
             klar = re.sub(r"\s+", " ", klar).strip()
             grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
@@ -1714,6 +1734,18 @@ DOC = re.compile(r"/--(.*?)-/", re.S)
 FRAGE_BILDER = {"airbnb_eigentumswohnung": ("diagramme/kurzzeitvermietung.html", "Als Entscheidungsbaum ansehen")}
 
 
+def antwort_teilen(antwort: str) -> tuple[str, str]:
+    """Trennt die Annahmen („Angenommen: …“, „Angenommen (Wertung): …“) am Ende einer Antwort ab: Sie stehen in einem eigenen Absatz.
+    Nennen sie Lean-Namen, ist er eingeklappt; es fällt nichts weg."""
+    m = re.search(r"\s(?=\*{0,2}Angenommen(?:e Wertungen)?(?: \([^)]*\))?:)", antwort)
+    if not m:
+        return antwort, ""
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", kursiv(antwort[m.end():]))
+    if "`" not in antwort[m.end():]:
+        return antwort[:m.start()], f'<p class="annahmen">{text}</p>'
+    return antwort[:m.start()], f'<details class="annahmen"><summary>Was die Antwort voraussetzt</summary><p>{text}</p></details>'
+
+
 def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
     """Alle Fragen einer Lean-Datei (Standard: Fragen.lean) als HTML, mit Zwischenüberschriften."""
     return "\n".join((f"<h3>{html.escape(a['titel'])}</h3>\n" if a["titel"] else "") + a["html"]
@@ -1773,13 +1805,14 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             if name and name.group(1) in FRAGE_BILDER:
                 seite, linktext = FRAGE_BILDER[name.group(1)]
                 bild = f'<p class="a"><a href="{basis}{seite}">{html.escape(linktext)}</a></p>'
+            antwort, annahmen = antwort_teilen(antwort)
             hilfen_ausgeben()
             abschnitte[-1]["anzahl"] += 1
             anker = f' id="{html.escape(name.group(1))}"' if name else ""
             abschnitte[-1]["fragen"].append((frage.replace("`", ""), name.group(1) if name else ""))
             aus.append(
                 f'<div class="frage {art}"{anker}><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
-                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
+                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{annahmen}{bild}'
                 f'<details class="satz lean-code"><summary>Lean-Code</summary>{api}{lean_html(code)}'
                 f"</details></div>")
         else:
@@ -1876,6 +1909,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
@@ -1948,6 +1982,7 @@ FRAGEN_GRUPPE = {
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
+    "Gewebebank": 1,  # AustrianLawLean/Fragen/Gewebebank.lean (wie BlutEinrichtungen)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
     "KtnSHGVerfahren": 2,  # AustrianLawLean/Fragen/KtnSHGVerfahren.lean (wie SozialhilfeKaernten)
@@ -1955,6 +1990,8 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
+    "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
+    "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean
@@ -1969,6 +2006,7 @@ FRAGEN_GRUPPE = {
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
+    "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
     "Jugendstrafrecht": 6,  # AustrianLawLean/Fragen/Jugendstrafrecht.lean
@@ -2177,6 +2215,19 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
+def fragen_h2(titel: str) -> str:
+    return f'<h2 id="{toc_slugify(titel, "-")}">{html.escape(titel)}</h2>\n'
+
+
+def fragen_inhalt(abschnitte: list[str]) -> str:
+    """Inhaltsverzeichnis einer Fragenseite: Ihre Überschriften stehen im fertigen HTML, das `md_zu_html` nicht zählt."""
+    namen = list(dict.fromkeys(abschnitte))
+    if len(namen) < 3:
+        return ""
+    punkte = "".join(f'<li><a href="#{toc_slugify(t, "-")}">{html.escape(t)}</a></li>' for t in namen)
+    return f'<details class="toc" open><summary>Inhalt</summary><div class="toc"><ul>{punkte}</ul></div></details>\n\n'
+
+
 def fragen_seiten(hat_docs: bool) -> list[dict]:
     """Unterseiten für die Fragen: eine je Datei in AustrianLawLean/Fragen/ und eine je Abschnitt von
     Fragen.lean. Einträge wie bei `sammlung_eintraege`, dazu `gruppe`."""
@@ -2193,7 +2244,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         e = seite_fuer(datei.stem, kopf.group(1).strip() if kopf else datei.stem)
         e["quellen"].append(datei)
         for a in fragen_abschnitte(hat_docs, datei, basis="../"):
-            e["teile"].append((f"<h2>{html.escape(a['titel'])}</h2>\n" if a["titel"] else "") + a["html"])
+            e["teile"].append((fragen_h2(a["titel"]) if a["titel"] else "") + a["html"])
             e["anzahl"] += a["anzahl"]
             e["fragen"] += a["fragen"]
             if a["titel"]:
@@ -2204,7 +2255,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         e = seite_fuer(FRAGEN_ZU_DATEI.get(titel, titel), titel)
         if haupt not in e["quellen"]:
             e["quellen"].append(haupt)
-        e["teile"].append(f"<h2>{html.escape(titel)}</h2>\n" + a["html"])
+        e["teile"].append(fragen_h2(titel) + a["html"])
         e["anzahl"] += a["anzahl"]
         e["fragen"] += a["fragen"]
         e["abschnitte"].append(titel)
@@ -2216,8 +2267,8 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
                             f'{q.stem}</a>' for q in e["quellen"])
         zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen</a></p>\n\n'
-        md = (zurueck + f"# Fragen: {e['titel']}\n\n"
-              "Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.\n\n"
+        md = (zurueck + f"# Fragen: {e['titel']}\n\n" + fragen_inhalt(e["abschnitte"])
+              + '<p class="hinweiszeile">Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.</p>\n\n'
               f'<div class="fall-fragen">\n' + "\n".join(e["teile"]) + "\n"
               f'<p class="quelle">Lean-Code: {quellen}</p>\n</div>\n\n' + zurueck)
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
@@ -3535,10 +3586,13 @@ def main() -> None:
             body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body
 
+    alltag = {z[1] for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen}
     for quelle, ausgabe in SEITEN:
         EINSCHUEBE = []
         text = seite_text(quelle)
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
+        text = rueckweg(text, "[← Verträge mit anderen Ländern](vertraege.html)" if (quelle, ausgabe) in VERTRAG_SEITEN
+                        else "[← Alltag](uebersichten.html)" if ausgabe in alltag else "")
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
         aktuell = "vertraege.html" if (quelle, ausgabe) in VERTRAG_SEITEN else ausgabe
@@ -3582,10 +3636,10 @@ def main() -> None:
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN) und Verwandte Projekte (VERWANDTE_SEITEN)
     for quelle, ausgabe in DIAGRAMM_SEITEN:
-        titel, body = md_zu_html(dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8")), toc=True, basis="../", seite=ausgabe)
+        titel, body = md_zu_html(rueckweg(dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8"))), toc=True, basis="../", seite=ausgabe)
         eintragen(titel, "diagramme.html", pfad=ausgabe, body=body)
     for quelle, ausgabe in VERWANDTE_SEITEN:
-        titel, body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
+        titel, body = md_zu_html(rueckweg((ROOT / quelle).read_text(encoding="utf-8")), toc=True, basis="../", seite=ausgabe)
         eintragen(titel, "verwandte.html", pfad=ausgabe, body=body)
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:

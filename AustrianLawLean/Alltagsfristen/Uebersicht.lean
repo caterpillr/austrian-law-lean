@@ -11,6 +11,9 @@ import AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Wiedereingliederung143d
+import AustrianLawLean.SbgLVBG.Teilzeit
+import AustrianLawLean.SbgLVBG.Karenz
+import AustrianLawLean.SeilbG.Betrieb
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.StmkJagdG.Jagdschutz
@@ -18,6 +21,7 @@ import AustrianLawLean.TirJagdG.Jagdschutz
 import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StmkWFG.Beguenstigte
+import AustrianLawLean.StWUG.Wohnunterstuetzung
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.ZDG.Widerruf
@@ -38,6 +42,8 @@ import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
 import AustrianLawLean.StmkGVBG.Aufnahme
+import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKBBG.Bewilligung
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
@@ -227,7 +233,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -317,6 +323,8 @@ inductive Zeile
   | campWohnmobilSbg
   | campAltbestandSbg
   | campMobilheimAnteilSbg
+  | seilbahnPruefung
+  | seilbahnPruefungVerlaengerung
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -365,6 +373,7 @@ inductive Zeile
   | vermieterSchaden
   | stmkBezug
   | stmkHausstand
+  | stmkWohnbelege
   | mrgGemeinde
   | mrgUntermiete
   | mrgEintritt
@@ -396,6 +405,7 @@ inductive Zeile
   | karenzNachAblehnung
   | papamonat
   | wiedereingliederungAntreten
+  | sbgWiedereingliederungAntreten
   | abfertigungErklaerung
   | bvKasseBeitritt
   | bvKasseAufforderung
@@ -415,6 +425,7 @@ inductive Zeile
   | glbgSexBelaestigung
   | glbgBelaestigung
   | glbgKuendigung
+  | sbgPflegekarenzAntrag
   | alvgBescheidEinstellung
   | alvgBescheidAnspruch
   | alvgMeldung
@@ -431,6 +442,7 @@ inductive Zeile
   | bpggBescheid
   | studMeldung
   | studAusland
+  | sbgTageselternBeginn
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -616,6 +628,7 @@ def dauer : Zeile → Dauer
   | .beitragGeringfuegig => .monate 2
   | .krankmeldung => .wochen 1
   | .wiedereingliederungAntreten => .monate 1
+  | .sbgWiedereingliederungAntreten => .monate 1
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -623,9 +636,13 @@ def dauer : Zeile → Dauer
   | .vermieterSchaden => .jahre 1
   | .jagdpachtBgld | .stmkBezug => .monate 6
   | .stmkHausstand => .jahre 1
+  | .stmkWohnbelege => .monate 1
   | .karenzMelden => .wochen 8
   | .karenzNachAblehnung => .wochen 1
   | .papamonat => .monate 3
+  | .seilbahnPruefung => .jahre 5
+  | .seilbahnPruefungVerlaengerung => .wochen 4
+  | .sbgPflegekarenzAntrag => .monate 2
   | .abfertigungErklaerung => .monate 6
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
@@ -698,6 +715,7 @@ def dauer : Zeile → Dauer
   | .bpggBescheid => .wochen 4
   | .studMeldung => .wochen 2
   | .studAusland => .monate 3
+  | .sbgTageselternBeginn => .jahre 1
   | .abgbNichtabstammung => .jahre 2
   | .abgbObsorgeWiderruf => .wochen 8
   | .eheAufhebung => .jahre 1
@@ -782,6 +800,7 @@ inductive Beginn
   | behebungsfristBeginn
   | benuetzungsbewilligung
   | erwerbWohnung
+  | foerderansuchen
   | kenntnisTatsachen
   | todBeamten
   | voraussetzungErfuellt
@@ -791,6 +810,9 @@ inductive Beginn
   | pensionsantritt
   | auszahlungMaerz
   | rueckwaertsBezug
+  | betriebsbewilligung
+  | rueckwaertsHalbjahresEnde
+  | rueckwaertsGewollterBeginn
   | kenntnisScheidungsgrund
   | vertragsabschluss
   | kenntnisSchaden
@@ -927,6 +949,7 @@ inductive Beginn
   | vorschreibung
   | faelligkeitBeitraege
   | zahlungBeitraege
+  | erteilungGenehmigung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -1044,6 +1067,7 @@ def beginn : Zeile → Beginn
   | .beitragGeringfuegig => .ablaufBeitragsmonat
   | .krankmeldung => .beginnArbeitsunfaehigkeit
   | .wiedereingliederungAntreten => .endeArbeitsunfaehigkeit
+  | .sbgWiedereingliederungAntreten => .endeArbeitsunfaehigkeit
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -1052,9 +1076,13 @@ def beginn : Zeile → Beginn
   | .jagdpachtBgld => .behebungsfristBeginn
   | .stmkBezug => .benuetzungsbewilligung
   | .stmkHausstand => .erwerbWohnung
+  | .stmkWohnbelege => .foerderansuchen
   | .karenzMelden => .entbindung
   | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
+  | .seilbahnPruefung => .betriebsbewilligung
+  | .seilbahnPruefungVerlaengerung => .rueckwaertsHalbjahresEnde
+  | .sbgPflegekarenzAntrag => .rueckwaertsGewollterBeginn
   | .aufteilung => .rechtskraftScheidung
   | .kjhtMassnahme => .beginnMassnahme
   | .kjhtMassnahmeBeendet => .endeMassnahme
@@ -1126,6 +1154,7 @@ def beginn : Zeile → Beginn
   | .bpggBescheid => .zustellungMitteilung
   | .studMeldung => .kenntnisSachverhalt
   | .studAusland => .beginnAuslandsstudium
+  | .sbgTageselternBeginn => .erteilungGenehmigung
   | .abgbNichtabstammung => .kenntnisAbstammung
   | .abgbObsorgeWiderruf => .wirksamkeitBestimmung
   | .eheAufhebung => .kenntnisIrrtumZwang
@@ -1160,6 +1189,7 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .sbgTageselternBeginn => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
   | .kovgKrankengeld | .kovgRuhen => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
@@ -1177,7 +1207,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten | .seilbahnPruefung | .seilbahnPruefungVerlaengerung | .sbgPflegekarenzAntrag => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -1189,7 +1219,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -2074,6 +2104,26 @@ theorem dauer_passt_sozialversicherung :
       ASVG.FreiwilligeVersicherung16.monatsletzter
         ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
 
+/-- Salzburger Landesdienst, § 22b Abs 5 L-VBG: ein Monat nach dem Ende des Anlassfalles. -/
+theorem dauer_passt_sbgWiedereingliederungAntreten :
+    SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩) = .ja ∧
+    SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ (((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩).plusTage 1) = .nein := by
+  decide +kernel
+
+/-- Seilbahnen, § 49 Abs 1 SeilbG mit § 3 Abs 1 und 7 SeilbÜV 2013: fünf Jahre ab der Betriebsbewilligung; der Antrag auf
+    Verlängerung spätestens vier Wochen vor dem Ende des halben Jahres. -/
+theorem dauer_passt_seilbahn :
+    SeilbG.Betrieb.faelligkeit ⟨2024, 6, 1⟩ 1 = .am ((dauer .seilbahnPruefung).ab ⟨2024, 6, 1⟩) ∧
+    SeilbG.Betrieb.antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 10⟩ = .ja ∧
+    (dauer .seilbahnPruefungVerlaengerung).ab ⟨2027, 11, 10⟩ = ⟨2027, 12, 8⟩ ∧
+    SeilbG.Betrieb.antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 12⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst, § 38 Abs 2 Satz 3 L-VBG: zwei Monate vor dem gewollten Beginn. -/
+theorem dauer_passt_sbgPflegekarenzAntrag :
+    (dauer .sbgPflegekarenzAntrag).ab ⟨2026, 3, 3⟩ = ⟨2026, 5, 3⟩ ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 3, 4⟩ = .nein := by decide +kernel
+
 /-- Krankmeldung (§ 143 Abs 1 Z 1 und Abs 2 ASVG): Wird am letzten Tag der Woche gemeldet, ruht das Krankengeld nicht; einen
     Tag später ruht es für die Tage davor. Tag 1 ist der Beginn der Arbeitsunfähigkeit. -/
 theorem dauer_passt_wiedereingliederungAntreten :
@@ -2236,6 +2286,17 @@ theorem frei_passt_vertragsbedienstete_laender :
     SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
     (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
 
+/-- Tageseltern Salzburg (§ 38c Z 1 S. KBBG): Wurde in den genehmigten Räumen nie betreut, ist ihre Genehmigung am letzten Tag der Dauer
+    noch aufrecht und am Tag danach erloschen (ohne Verschiebung gerechnet; die Gegenlesart verschiebt nach § 33 Abs 2 AVG). -/
+theorem dauer_passt_sbg_tageseltern :
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen ((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .nein ∧
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen (((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩).plusTage 1) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .ja := by decide +kernel
+
+/-- Kinderschutzkonzept Salzburg (§ 80 Abs 4 S. KBBG): Vor 2026 genehmigte Einrichtungen haben bis Ende 2027 Zeit. -/
+theorem sbg_kinderschutzkonzept_bestand : SbgKBBG.Bewilligung.kinderschutzkonzeptBis ⟨2015, 9, 1⟩ true = ⟨2027, 12, 31⟩ := by decide
+
 /-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
     rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei
     Dienstantritt und Prüfung auf den nächsten Werktag rückt, ist offen). -/
@@ -2305,6 +2366,13 @@ theorem dauer_passt_strassenrecht :
     (frei .tirRueckuebereignung).nachHeiligabend = none := by
   decide +kernel
 
+
+/-- Wohnunterstützung Steiermark (§ 7 Abs 1 StWUG): Zahlungsbelege spätestens einen Monat nach dem Ansuchen, am letzten Tag und am
+    Tag danach. -/
+theorem dauer_passt_stmk_wohnbelege :
+    StWUG.Wohnunterstuetzung.belegeRechtzeitig ⟨2027, 1, 11⟩ ((dauer .stmkWohnbelege).ab ⟨2027, 1, 11⟩) = some .ja ∧
+    StWUG.Wohnunterstuetzung.belegeRechtzeitig ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .stmkWohnbelege).ab ⟨2027, 1, 11⟩).toTag + 1)) = some .nein := by decide +kernel
 
 /-! ## Ein Beispiel je Lebensbereich -/
 

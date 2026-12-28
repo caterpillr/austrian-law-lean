@@ -3,8 +3,17 @@
 Mit welchem Land gibt es einen Konsularvertrag, und was hat Österreich mit der UNO, der OPEC oder anderen Organisationen
 vereinbart? Die Tabellen nennen die zweiseitigen Verträge mit Fundstelle im Bundesgesetzblatt und Link ins RIS.
 
-<div class="warnung">
-<b>Hilfe im Ausland:</b> Das <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010648">Konsulargesetz</a>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand: <!-- VERTRAEGE_STAND -->.</p>
+
+## Verträge mit Staaten
+
+„Protokoll“ und „Zusatz“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass es dort keine Vertretung gibt.
+
+<!-- THEMA_TABELLE diplomaten -->
+
+## Hilfe im Ausland
+
+Das <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010648">Konsulargesetz</a>
 nennt als Hilfe durch Österreichs Vertretungen unter anderem Festnahme oder Haft, Opfer einer Straftat, schweren Unfall oder
 schwere Krankheit, Todesfall und Rückholung im Notfall (§ 3 Abs. 2); bei Unfall, Krankheit, Todesfall und Rückholung kann die
 Hilfe eingeschränkt werden, etwa wenn man nicht ausreichend vorgesorgt hat (§ 3 Abs. 3). Nach einer Festnahme muss die
@@ -15,14 +24,6 @@ Hat Österreich in einem Land außerhalb der EU keine Vertretung, schützen Sie 
 denselben Bedingungen wie dessen Bürger (<a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E023">Art. 23 AEUV</a>).
 Reisepässe stellt im Ausland die österreichische Vertretungsbehörde aus
 (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005798">§ 16 Abs. 1 Passgesetz</a>).
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand: <!-- VERTRAEGE_STAND -->.
-</div>
-
-## Verträge mit Staaten
-
-„Protokoll“ und „Zusatz“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass es dort keine Vertretung gibt.
-
-<!-- THEMA_TABELLE diplomaten -->
 
 ## Internationale Organisationen
 

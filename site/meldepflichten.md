@@ -1,20 +1,13 @@
-# Umzug, Geburt, Heirat, Todesfall: Was muss ich wem melden?
+# Was muss ich melden? Umzug, Geburt, Heirat, Todesfall
 
-Wenn sich im Leben etwas ändert, wollen oft mehrere Stellen davon wissen. Hier steht nach dem Ereignis geordnet, wem Sie was
-bis wann melden, wer es tun muss und was von selbst geschieht.
+Hier steht je Ereignis, wem Sie was bis wann melden, wer es tun muss und was von selbst geschieht.
 
-„Pflicht“ heißt: Das Gesetz verlangt die Meldung. „Antrag“ heißt: Sie müssen nicht, aber ohne Antrag oder nach der Frist gibt es das
-Geld oder den Vorteil nicht oder nicht für die ganze Zeit. Ob sich eine Frist am Wochenende oder Feiertag verlängert, ist je
-Gesetz verschieden; melden Sie im Zweifel am letzten Werktag davor.
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Wer eine Pflicht
+versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem Verlust von Geld rechnen.</p>
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Wer eine Pflicht
-versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem Verlust von Geld rechnen.
-</div>
-
-[Umzug](#umzug) · [Kind](#kind) · [Heirat, Scheidung, Name](#heirat-scheidung-name) · [Arbeit und Krankheit](#arbeit-und-krankheit) ·
-[Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust) ·
-[Haus und Wohnung](#haus-und-wohnung) · [Jagd](#jagd) · [Fischen](#fischen)
+* **Pflicht:** Das Gesetz verlangt die Meldung.
+* **Antrag:** Sie müssen nicht, aber ohne Antrag oder nach der Frist gibt es das Geld oder den Vorteil nicht oder nicht für die ganze Zeit.
+* **Wochenende und Feiertag:** Ob sich eine Frist dann verlängert, ist je Gesetz verschieden; melden Sie im Zweifel am letzten Werktag davor.
 
 ## Umzug
 
@@ -62,6 +55,11 @@ Adresse oder dem neuen Namen gibt es auf Antrag ([§ 13 Abs 5 FSG](https://www.r
 | Sie wollen Frühkarenz (Dienst bei einer steirischen Gemeinde). | Gemeinde als Dienstgeber | Pflicht: Beginn und Dauer spätestens zwei Monate vor dem errechneten Termin bekannt geben. | Vertragsbedienstete | [§ 31a Steiermärkisches Gemeinde-Vertragsbedienstetengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40030910/LST40030910.html) · [Modell](AustrianLawLean/StmkGVBG/Freistellung.lean) |
 | Sie wollen Frühkarenz (Dienst bei einer Salzburger Gemeinde). | Gemeinde als Dienstgeber | Pflicht: spätestens eine Woche vor dem Antritt melden. | Vertragsbedienstete | [§ 52a Salzburger Gemeinde-Vertragsbedienstetengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40031454/LSB40031454.html) · [Modell](AustrianLawLean/SbgGVBG/Freistellung.lean) |
 | Ihr Kind braucht in Tirol einen Platz in Krippe, Kindergarten oder Hort, oder Sie wollen die Betreuung ändern oder beenden. | Vermittlungsplattform, Gemeinde des Hauptwohnsitzes oder privater Erhalter (nicht mündlich) | Pflicht: für das nächste Kinderbetreuungsjahr zwischen 1. Dezember und 31. Jänner davor (Hort ab 2027/28: bis 30. April). Läuft der Vertrag weiter, melden Sie nur Ende oder Änderung. Im laufenden Jahr ist eine Meldung jederzeit zulässig. | Eltern | [§ 22d TKBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056467/LTI40056467.html) · [Modell](AustrianLawLean/TKBG/Anmeldung.lean) |
+| Sie wollen Frühkarenz (Vertragsbedienstete im Salzburger Landesdienst, bis 30. Juni 2027). | Dienstgeber | Pflicht: Beginn und Dauer spätestens zwei Monate vor dem voraussichtlichen Geburtstermin bekannt geben; eine Folge nennt das Gesetz nicht. | Vertragsbedienstete | [§ 35b L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40027290/LSB40027290.html) · [Modell](AustrianLawLean/SbgLVBG/Karenz.lean) |
+| Sie betreuen in Salzburg als Tagesmutter oder Tagesvater Kinder und wollen beginnen oder wieder beginnen, zusätzlich an einem weiteren Standort betreuen, in andere genehmigte Räume wechseln oder für voraussichtlich mehr als einen Monat aufhören, oder es ändert sich etwas, das für Ihre Genehmigung maßgeblich war. | Landesregierung und Gemeinde | Pflicht: im Vorhinein. | wer die Genehmigung zur Betreuung hat | [§ 39 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030229/LSB40030229.html) · [Modell](AustrianLawLean/SbgKBBG/Tageseltern.lean) |
+| Sie wollen in Salzburg eine Gruppe in Krippe, Kindergarten oder einer anderen Einrichtung neu in Betrieb nehmen oder den Rechtsträger einer Einrichtung wechseln. | Landesregierung (Antrag auf Genehmigung) | Pflicht: spätestens fünf Monate vorher. Nur für eine neue Gruppe kann die Landesregierung bei dringendem Bedarf davon absehen. | Rechtsträger, beim Wechsel der neue | [§ 9 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030188/LSB40030188.html) · [§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030189/LSB40030189.html) · [Modell](AustrianLawLean/SbgKBBG/Bewilligung.lean) |
+| Sie haben in Salzburg als Tagesmutter oder Tagesvater eine Genehmigung ohne abgeschlossene Grundausbildung und schließen sie ab. | Landesregierung | Pflicht: unverzüglich anzeigen. Abschließen müssen Sie die Ausbildung im ersten Jahr ab der Genehmigung; bis dahin ist nur die halbe Kinderzahl erlaubt. | Tagesmutter oder Tagesvater | [§ 37c Abs 6 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030234/LSB40030234.html) · [Modell](AustrianLawLean/SbgKBBG/Tageseltern.lean) |
+| Sie wollen in Salzburg eine Kinderbetreuungseinrichtung oder Gruppe schließen oder wieder öffnen. | Landesregierung, bei privaten Trägern auch die Standortgemeinde | Pflicht: ehestmöglich, schriftlich. Ohne neuen Antrag öffnen Sie nur binnen fünf Jahren, im bisher genehmigten Umfang und wenn nicht aufgelassen oder umgewandelt wurde; für Genehmigungen von vor 2026 ist das nicht sicher. | Rechtsträger | [§ 11 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030193/LSB40030193.html) · [Modell](AustrianLawLean/SbgKBBG/Bewilligung.lean) |
 
 - Kommt das Kind so früh, dass Sie den Papamonat nicht mehr ankündigen konnten, verlieren Sie ihn nicht: Geburt sofort melden, Beginn binnen einer Woche.
 - Hat der andere Elternteil keinen Anspruch auf Karenz, können Sie sie auch später antreten; melden Sie das drei Monate vorher.
@@ -120,6 +118,9 @@ auf 30 Monate befristeten Witwen- oder Witwerpension nach § 258 Abs 2 ([§ 265 
 | Sie beschäftigen jemanden: etwas für die Versicherung Wichtiges ändert sich, das nicht in der monatlichen Meldung steht. | Krankenversicherungsträger | Pflicht: binnen sieben Tagen. | Arbeitgeber | [§ 34 Abs 1 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40201627/NOR40201627.html) · [Modell](AustrianLawLean/ASVG/Dienstgebermeldung34.lean) |
 | Sie beschäftigen jemanden: Sie haben die bestätigte An- oder Abmeldung bekommen. | Der beschäftigten Person eine Abschrift | Pflicht: unverzüglich weitergeben. | Arbeitgeber | [§ 41 Abs 5 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211037/NOR40211037.html) · [Modell](AustrianLawLean/ASVG/Dienstgebermeldung34.lean) |
 | Der Sozialversicherungsträger fragt Sie, was für Versicherung, Beiträge oder Ersatzansprüche zählt. | Sozialversicherungsträger | Pflicht: wahrheitsgemäß Auskunft, längstens binnen 14 Tagen. | Versicherte und wer eine Leistung bekommt | [§ 43 Abs 1 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40174073/NOR40174073.html) · [Modell](AustrianLawLean/ASVG/Auskunft42.lean) |
+| Salzburger Landesdienst (Vertragsbedienstete): Die Voraussetzungen Ihres Pflegekarenzurlaubs fallen weg (bis 30. Juni 2027). | Dienstgeber | Pflicht: binnen zwei Wochen. | Vertragsbedienstete | [§ 38 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020227/LSB40020227.html) · [Modell](AustrianLawLean/SbgLVBG/Karenz.lean) |
+| Salzburger Landesdienst (Vertragsbedienstete): Der Grund Ihrer Familienhospizfreistellung fällt weg (bis 30. Juni 2027). | Dienstgeber | Pflicht: binnen zwei Wochen. | Vertragsbedienstete | [§ 41b L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024174/LSB40024174.html) · [Modell](AustrianLawLean/SbgLVBG/Auszeiten.lean) |
+| Sie behandeln als Ärztin oder Zahnarzt mit menschlichen Zellen oder Gewebe, und eine schwerwiegende unerwünschte Reaktion könnte damit zusammenhängen, oder Sie bemerken einen Qualitäts- oder Sicherheitsmangel, der mit einem schwerwiegenden unerwünschten Zwischenfall zusammenhängen könnte. | Gewebebank, die geliefert hat; bei Direktverwendung die Entnahmeeinrichtung | Pflicht: unverzüglich. Bei Direktverwendung meldet außerdem der Anwender (Krankenanstalt oder freiberuflich Verantwortliche) an das Bundesamt für Sicherheit im Gesundheitswesen (für diese Meldung nennt das Gesetz keine Frist). | Ärzte und Zahnärzte | [§ 32 Abs 2 GSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html) · [Modell](AustrianLawLean/GSG/Anwender.lean) |
 
 - Neben dem AMS-Geld ist ein geringfügiger Job nur noch in wenigen Fällen möglich, etwa wenn er schon 26 Wochen neben der
   vollen Arbeit bestand ([§ 12 Abs 2 AlVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html)).
@@ -151,6 +152,7 @@ Beziehen Sie Geld vom AMS, melden Sie die Tätigkeit trotzdem selbst.
 | Sie bekommen in der Steiermark einen Kostenzuschuss der Jugendhilfe, und an den Voraussetzungen ändert sich etwas. | Kinder- und Jugendhilfe (das Gesetz nennt keine Stelle) | Pflicht: unverzüglich. | wer als frühere Pflegeperson mit übertragenem Erziehungsrecht den Zuschuss bekommt; ob auch Kind, Unterhaltspflichtige und andere Pflegepersonen, ist nach dem Wortlaut offen, melden Sie vorsichtshalber | [§ 43 Stmk. Kinder- und Jugendhilfegesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031267/LST40031267.html) · [Modell](AustrianLawLean/StKJHG/Kostentragung.lean) |
 | Sie sind wegen der Pflege Ihres behinderten Kindes in der Pensionsversicherung selbstversichert, und die erhöhte Familienbeihilfe fällt weg. | Pensionsversicherungsträger | Pflicht: binnen zwei Wochen. | wer selbstversichert ist | [§ 18a Abs 6 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40259096/NOR40259096.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
 | Sie sind wegen der Pflege eines nahen Angehörigen in der Pensionsversicherung selbstversichert, und die Pflege endet. | Versicherungsträger | Pflicht: binnen zwei Wochen. | wer selbstversichert ist | [§ 18b Abs 4 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250330/NOR40250330.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
+| Sie bekommen Wohnunterstützung des Landes Steiermark, und etwas ändert sich, das ihre Höhe ändern oder sie beenden kann (etwa Einkommen, Haushalt oder Wohnungskosten). | Land Steiermark | Pflicht: innerhalb von zwei Wochen, nachdem Sie davon wissen. Zu Unrecht Bezogenes über 10 Euro ist zurückzuzahlen, auch trotz rechtzeitiger Meldung, wenn die Zahlung vorher nicht mehr gesenkt oder gestoppt werden konnte. | wer die Förderung bekommt | [§ 7 StWUG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035860/LST40035860.html) · [Modell](AustrianLawLean/StWUG/Wohnunterstuetzung.lean) |
 
 ## Todesfall
 
