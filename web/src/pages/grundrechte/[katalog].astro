@@ -14,7 +14,7 @@ export const getStaticPaths = (async () =>
 const { k } = Astro.props;
 ---
 <Seite titel={k.titel} aktuell="grundrechte.html">
-<p class="quelle"><a href={ziel('grundrechte.html')}>Grundrechte</a> › {k.titel}</p>
+<p class="quelle"><a href={ziel('grundrechte.html')}>← Grundrechte</a></p>
 <h1 id={anker(k.titel)}>{k.titel}</h1>
 <Fragment set:html={k.einleitung} />
 <Tabelle klasse="grundrechte" spalten={k.spalten} zeilen={k.zeilen} labels />

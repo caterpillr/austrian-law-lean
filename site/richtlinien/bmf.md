@@ -2,11 +2,11 @@
 
 # BMF-Richtlinien (Findok)
 
-*Inoffiziell, keine Rechtsauskunft. Richtlinien des Bundesministeriums für Finanzen sind Auslegungsbehelfe ohne
-Bindungswirkung für Gerichte (siehe [Rechtsstatus](richtlinien.html#rechtsstatus) und
-[Haftungsausschluss](index.html#haftungsausschluss)).*
-
 Diese Stellen aus den Richtlinien des Finanzministeriums ([Findok](https://findok.bmf.gv.at/)) verwendet das Projekt.
+
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Richtlinien des Bundesministeriums für Finanzen sind Auslegungsbehelfe ohne
+Bindungswirkung für Gerichte (siehe <a href="richtlinien.html#rechtsstatus">Rechtsstatus</a> und
+<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Verwendete Stellen
 

@@ -32,7 +32,7 @@ BINDUNGEN = [
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge.
 SOLL_ZEILEN: list[str] = ["a8c5134bb5", "803d280e3c", "08c66020c5", "14026f350e", "30baf83d4f", "16b1b50cc6", "3087e0ec89", "897064a073", "44e210dc7a", "53c3156212", "af440e467a", "1a85042525", "86cd26e9f4", "18ff37565e", "3d038ab306", "88e24f0fbe", "f3621077ff", "27d115a2a2", "884e20dfbd", "bb599c4feb", "b24e42f1e9", "9f430c4ab6", "eff51852a8", "147c431a8b", "d8f2c89a8f", "b1587c7f1e", "e8bdc0e270", "190b3e404a", "f28870860b", "a06148f135", "9a92c555c1", "350d0908ac", "792a037cce", "854320ad5f", "0f8ac707eb", "fa7d56a752", "d495102042", "96c3aff3b3", "241585a300", "1edab0d7a2", "6124400bfe", "655488692d", "352f182386", "a3c629b0da", "0847aae5ab", "59749a622e", "e49600aaec", "156d5e0d49", "bb5e911f89", "76dc602d03", "c15ca2804b", "deae3dbe56", "b7498b619b", "9813a3c73a", "6169081b75", "52179de534", "d0f55d8ff7", "24681892a2", "79491a4939", "b8304bc7dd", "40e62f8611", "31d8f013d2", "bbab4db734", "f9f9b76919", "8f5edd5784", "7e872ef2c3", "23be71eaa0"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Überschriften, Tabellenköpfe, Verweise).
-SOLL_REST = "b79720ddb0"
+SOLL_REST = "3e60732946"
 
 fehler: list[str] = []
 

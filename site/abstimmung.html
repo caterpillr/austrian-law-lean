@@ -1,5 +1,5 @@
 <div class="beispiele" id="beispiele">
-<section class="abstimmung" id="abstimmung" data-reiter="Nationalrat: Verfassungsgesetz" data-ergebnis="ja">
+<section class="abstimmung" id="abstimmung" data-reiter="Nationalrat" data-ergebnis="ja">
 <div class="gesetz">
 <h2>Wann beschließt der Nationalrat ein Verfassungsgesetz?</h2>
 <blockquote>„… nur in Anwesenheit von mindestens der Hälfte der Mitglieder und mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen …“ <cite>Art 44 Abs 1 B-VG</cite></blockquote>
@@ -27,7 +27,7 @@
 <p>Ist mehr als ein Drittel der abgegebenen Stimmen Nein, scheitert der Beschluss, egal wie viele abstimmen.</p>
 </div>
 </section>
-<section class="abstimmung" id="umlaufbeschluss" data-reiter="Wohnhaus: Umlaufbeschluss" data-ergebnis="ja">
+<section class="abstimmung" id="umlaufbeschluss" data-reiter="Wohnhaus" data-ergebnis="ja">
 <div class="gesetz">
 <h2>Wann kommt im Wohnhaus ein Umlaufbeschluss zustande?</h2>
 <blockquote>„… entweder die Mehrheit aller Miteigentumsanteile oder die Mehrheit von zwei Dritteln der abgegebenen Stimmen … Im zweitgenannten Fall muss die Mehrheit überdies zumindest ein Drittel aller Miteigentumsanteile erreichen.“ <cite>§ 24 Abs 4 WEG 2002</cite></blockquote>
@@ -56,7 +56,7 @@
 <p class="annahme">Eine Enthaltung zählt hier wie eine nicht abgegebene Stimme; ausdrücklich sagt das Gesetz dazu nichts. Vorausgesetzt ist, dass alle Gelegenheit zur Äußerung hatten (§ 24 Abs 1).</p>
 </div>
 </section>
-<section class="abstimmung" id="einkommensteuer" data-reiter="Einkommen: Steuerstufen">
+<section class="abstimmung" id="einkommensteuer" data-reiter="Steuer">
 <div class="gesetz">
 <h2>Wie viel Einkommensteuer fällt auf ein Jahreseinkommen an?</h2>
 <blockquote>„… für Einkommensteile über 36 458 Euro bis 70 365 Euro 40% …“ <cite>§ 33 Abs 1 EStG 1988</cite></blockquote>
@@ -101,6 +101,51 @@
 <!-- LEAN EStG/Tarif.lean#mehr_brutto_mehr_netto -->
 <p>Mehr Einkommen heißt nie weniger netto. Wer in eine höhere Stufe kommt, zahlt den höheren Satz nur für den Teil darüber.</p>
 <p class="annahme">Bewiesen ist das für den Tarif ohne Absetzbeträge und ohne die Rundung auf volle Euro (§ 39 Abs 3); mit ihr kann ein Cent mehr Einkommen 99 Cent kosten. Über einer Million Euro gilt bis 2029 ein Satz von 55 %.</p>
+</div>
+</section>
+<section class="abstimmung wahl" id="wahl" data-reiter="Wahl">
+<div class="gesetz">
+<h2>Wie werden aus Stimmen 183 Mandate?</h2>
+<blockquote>„Parteien, denen im ganzen Bundesgebiet kein Mandat in einem Regionalwahlkreis und weniger als 4% der abgegebenen gültigen Stimmen zugefallen sind, haben … auf die Zuweisung von Mandaten keinen Anspruch.“ <cite>§ 107 Abs 2 NRWO</cite></blockquote>
+<div class="sitze" aria-hidden="true"></div>
+<p class="ergebnis" role="status"><b>183 Mandate sind verteilt.</b> Ein Mandat kostet rund 23 235 Stimmen. Partei F scheitert an der Vier-Prozent-Hürde.</p>
+<ul class="parteien">
+<li class="p0"><span class="name">Partei A</span><span class="stimmen">1 290 000 Stimmen</span><span class="prozent">29,08 %</span><output>55</output></li>
+<li class="p1"><span class="name">Partei B</span><span class="stimmen">1 150 000 Stimmen</span><span class="prozent">25,93 %</span><output>49</output></li>
+<li class="p2"><span class="name">Partei C</span><span class="stimmen">1 030 000 Stimmen</span><span class="prozent">23,22 %</span><output>44</output></li>
+<li class="p3"><span class="name">Partei D</span><span class="stimmen">420 000 Stimmen</span><span class="prozent">9,47 %</span><output>18</output></li>
+<li class="p4"><span class="name">Partei E</span><span class="stimmen">395 000 Stimmen</span><span class="prozent">8,90 %</span><output>17</output></li>
+<li class="p5"><span class="name">Partei F</span><span class="stimmen">150 000 Stimmen</span><span class="prozent">3,38 %</span><output>0</output></li>
+</ul>
+<p class="anleitung">Stimmen schieben, der <b>Strich</b> ist die Vier-Prozent-Hürde. Auf den Namen tippen: genaue Zahlen eingeben. Ringe im Bild sind Grundmandate, also direkt in einem Regionalwahlkreis gewonnen. Parteien und Zahlen sind erfunden.</p>
+<p class="knoepfe"><button type="button" class="neu">Partei hinzufügen</button><button type="button" data-vorlage="start">Zurücksetzen</button><a href="mandatsrechner.html">Mehr zur Wahl und zu den Bundesländern</a></p>
+</div>
+<div class="beweis">
+<h2>Dieselbe Regel in Lean</h2>
+<!-- LEAN NRWO/Mandatsverteilung.lean#ueberSperrklausel -->
+<p>Wer hineinkommt: mindestens 4 % aller gültigen Stimmen oder ein Grundmandat. Mit den gewählten Stimmen eingesetzt:</p>
+<ul class="probe">
+<li><code>4435000 ≤ 25 * 1290000</code><span>Partei A</span></li>
+<li><code>4435000 ≤ 25 * 1150000</code><span>Partei B</span></li>
+<li><code>4435000 ≤ 25 * 1030000</code><span>Partei C</span></li>
+<li><code>4435000 ≤ 25 * 420000</code><span>Partei D</span></li>
+<li><code>4435000 ≤ 25 * 395000</code><span>Partei E</span></li>
+<li class="nein"><code>4435000 ≤ 25 * 150000</code><span>Partei F</span></li>
+</ul>
+<p>Die 183 Mandate gehen dann der Reihe nach an die Partei mit den meisten Stimmen je Mandat (D’Hondt):</p>
+<div class="highlight beispiel"><pre><b class="k">example</b> : mandateOhneLos (ermittlung [
+    ⟨1290000, 29, 35, true⟩,
+    ⟨1150000, 25, 30, true⟩,
+    ⟨1030000, 22, 28, true⟩,
+    ⟨420000, 6, 7, true⟩,
+    ⟨395000, 3, 5, true⟩,
+    ⟨150000, 0, 0, true⟩]) =
+  some [55, 49, 44, 18, 17, 0] := <b class="k">by</b> decide +kernel</pre></div>
+<p class="womit">Je Partei: Stimmen, Grundmandate, Mandate aus den ersten beiden Verfahren, Bundeswahlvorschlag. Lean rechnet diesen einen Fall aus.</p>
+<h2>Und ein Beweis für alle Fälle</h2>
+<!-- LEAN NRWO/DrittesVerfahren.lean#ohne_los_183 -->
+<p>Muss niemand losen, sind immer genau 183 Mandate vergeben, egal wie viele Parteien antreten und wie die Stimmen fallen.</p>
+<p class="annahme">Grundmandate und Mandate aus den Bundesländern hängen vom Ergebnis jedes Wahlkreises ab. Hier sind sie nach den Stimmen angenommen; im Dialog der Partei können Sie eigene Zahlen eintragen.</p>
 </div>
 </section>
 </div>

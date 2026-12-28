@@ -4,9 +4,9 @@
 
 Das Vormerksystem im österreichischen Führerscheingesetz (§§ 30a und 30b, § 7 Abs 3 Z 14 und 15). Der Baum gilt für das neue Delikt und das, was im Register schon steht.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:fsg-vormerkdelikt|Entscheidungsbaum: Ich habe ein Vormerkdelikt: Was passiert? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

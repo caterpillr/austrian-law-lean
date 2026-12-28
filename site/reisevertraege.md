@@ -3,8 +3,19 @@
 Sie suchen zu einem Land den Vertrag über Visum, Rückübernahme, Grenzübertritt oder Arbeit? Die Tabelle nennt je Land die
 zweiseitigen Verträge mit Fundstelle im Bundesgesetzblatt und Link ins RIS.
 
-<div class="warnung">
-<b>Die Tabelle sagt nicht, ob jemand ein Visum braucht.</b> Für kurze Aufenthalte (90 Tage je 180 Tage) im Schengenraum legt
+**Die Tabelle sagt nicht, ob jemand ein Visum braucht.** Das steht [unter der Tabelle](#wer-braucht-ein-visum).
+
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand: <!-- VERTRAEGE_STAND -->.</p>
+
+Die Spalte „auch gewöhnliche Pässe“ nennt Verträge über Visa oder Sichtvermerke für gewöhnliche Reisepässe, oft samt
+Dienst- und Diplomatenpässen. „Teilkündigung“ und Hinweise in Klammern zeigen, dass ein Teil nicht mehr oder nur für eine
+Seite gilt. Ein leeres Feld heißt nicht, dass Sie ein Visum brauchen.
+
+<!-- THEMA_TABELLE reisen -->
+
+## Wer braucht ein Visum?
+
+Für kurze Aufenthalte (90 Tage je 180 Tage) im Schengenraum legt
 vor allem die <a href="https://eur-lex.europa.eu/eli/reg/2018/1806/oj">Verordnung (EU) 2018/1806</a> samt Änderungen fest, wer
 ein Visum braucht (Art. 3 und 4). Steht ein Land dort auf der Liste der visumpflichtigen Länder (Anhang I), gilt das auch,
 wenn die Tabelle für dieses Land einen Vertrag über visumfreie Einreise nennt. Ausnahmen sind nur für bestimmte Gruppen
@@ -12,15 +23,7 @@ möglich, etwa für Diplomaten- und Dienstpässe (Art. 6). Ältere zweiseitige A
 90 Tage hinaus erlauben (Art. 20 Abs. 2 des
 <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:42000A0922%2802%29">Schengener Durchführungsübereinkommens</a>).
 <b>Für Reisen von Österreich ins Ausland gilt das Recht des anderen Landes:</b> Fragen Sie beim
-<a href="https://www.bmeia.gv.at/">Außenministerium</a> nach. <b>Inoffiziell, keine Rechtsauskunft.</b> Stand:
-<!-- VERTRAEGE_STAND -->.
-</div>
-
-Die Spalte „auch gewöhnliche Pässe“ nennt Verträge über Visa oder Sichtvermerke für gewöhnliche Reisepässe, oft samt
-Dienst- und Diplomatenpässen. „Teilkündigung“ und Hinweise in Klammern zeigen, dass ein Teil nicht mehr oder nur für eine
-Seite gilt. Ein leeres Feld heißt nicht, dass Sie ein Visum brauchen.
-
-<!-- THEMA_TABELLE reisen -->
+<a href="https://www.bmeia.gv.at/">Außenministerium</a> nach.
 
 ### Mit welchem Ausweis darf ich über die Grenze?
 

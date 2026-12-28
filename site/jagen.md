@@ -1,18 +1,21 @@
 # Jagen
 
-Die Jagd regelt jedes Bundesland selbst. Hier steht, was Sie brauchen, was Grundbesitzer über die Jagd auf ihrem Grund wissen sollten
+Die Jagd regelt jedes Bundesland selbst: was Sie brauchen, was Grundbesitzer über die Jagd auf ihrem Grund wissen sollten
 und wie Sie Wildschäden melden. Zum Fischen gibt es die Seite [Fischen](fischen.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
+
+Für alle gilt:
+
+* Sie brauchen Jagdkarte oder Gastkarte, **Erlaubnis** dessen, der die Jagd ausüben darf, eine **Jagdhaftpflicht** (oft im
+Verbandsbeitrag) und die **bezahlte Abgabe**; ohne Nachweis gilt die Karte nicht.
+* Unter 18 dürfen Sie nach dem
+[Waffengesetz](AustrianLawLean/WaffG/Dokumente.lean) keine Waffen und Munition besitzen; ab 16 kann die Behörde auf Antrag der
+Eltern für Jagdgewehre der Kategorie C eine Ausnahme bewilligen. Mehr dazu: [Übersicht Waffen](waffen.html).
 
 In Nationalparks und Naturschutzgebieten können Jagd und Fischerei eingeschränkt sein ([Schutzgebiete](schutzgebiete.html)).
 
-Für alle gilt: Jagdkarte oder Gastkarte, **Erlaubnis** dessen, der die Jagd ausüben darf, eine **Jagdhaftpflicht** (oft im
-Verbandsbeitrag) und die **bezahlte Abgabe**; ohne Nachweis gilt die Karte nicht. Mehr zu Waffen: [Übersicht Waffen](waffen.html). Unter 18 dürfen Sie nach dem
-[Waffengesetz](AustrianLawLean/WaffG/Dokumente.lean) keine Waffen und Munition besitzen; ab 16 kann die Behörde auf Antrag der
-Eltern für Jagdgewehre der Kategorie C eine Ausnahme bewilligen.
+## Jagdkarte nach Land
 
 | Land | Prüfung | Mindestalter | Gastkarte | Gesetz |
 |---|---|---|---|---|

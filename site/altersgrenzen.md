@@ -1,11 +1,9 @@
 # Altersgrenzen: Was gilt ab welchem Geburtstag?
 
-Was darf, bekommt oder muss man ab welchem Alter? Die Tabellen stellen die Grenzen aus vielen Gesetzen nebeneinander, von der Zeit vor der
-Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss meist noch weitere Voraussetzungen erfüllen.
+Was darf, bekommt oder muss man ab welchem Alter? Das Alter allein genügt oft nicht: Wer etwas darf, muss meist noch weitere
+Voraussetzungen erfüllen.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 **Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (53)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
 
