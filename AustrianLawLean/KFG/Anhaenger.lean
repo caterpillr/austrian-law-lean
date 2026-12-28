@@ -221,6 +221,6 @@ theorem anhaenger_bewilligung_voraussetzungen :
 
 /-- **Ein Jahr, drei Monate:** So lange gilt die Bewilligung höchstens, und so lange darf die Behörde höchstens brauchen. -/
 theorem anhaenger_bewilligung_ein_jahr :
-    dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = some true ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = none ∧ entscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
+    dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = some true ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = none ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧ entscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
 
 end AustrianLawLean.KFG.Anhaenger

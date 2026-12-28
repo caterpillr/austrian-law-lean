@@ -236,7 +236,9 @@ theorem schaublaetter_zwei_jahre :
 
 /-- **Fristen im Register:** fünf Jahre nach der Mitteilung des Todes, spätestens 60 Jahre nach der ersten Karte. Eine Ausgabestelle hört frühestens nach drei Monaten auf. -/
 theorem fahrerkarte_register_fristen :
-    vernichtenBis ⟨2010, 5, 1⟩ none = ⟨2070, 5, 1⟩ ∧ vernichtenBis ⟨2010, 5, 1⟩ (some ⟨2027, 3, 1⟩) = ⟨2032, 3, 1⟩ ∧ vernichtenBis ⟨2010, 5, 1⟩ (some ⟨2068, 3, 1⟩) = ⟨2070, 5, 1⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ none = ⟨2027, 4, 15⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) = ⟨2027, 6, 1⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ (some ⟨2027, 2, 1⟩) = ⟨2027, 4, 15⟩ := by decide +kernel
+    vernichtenBis ⟨2010, 5, 1⟩ none = ⟨2070, 5, 1⟩ ∧ vernichtenBis ⟨2010, 5, 1⟩ (some ⟨2027, 3, 1⟩) = ⟨2032, 3, 1⟩ ∧ vernichtenBis ⟨2010, 5, 1⟩ (some ⟨2068, 3, 1⟩) = ⟨2070, 5, 1⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ none = ⟨2027, 4, 15⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) = ⟨2027, 6, 1⟩ ∧ zuruecklegungWirksam ⟨2027, 1, 15⟩ (some ⟨2027, 2, 1⟩) = ⟨2027, 4, 15⟩ ∧
+    vernichtenBis ⟨2007, 3, 1⟩ (some ⟨2061, 9, 1⟩) = ⟨2066, 9, 1⟩ ∧ vernichtenBis ⟨2007, 3, 1⟩ (some ⟨2062, 9, 1⟩) = ⟨2067, 3, 1⟩ ∧
+    zuruecklegungWirksam ⟨2027, 3, 1⟩ (some ⟨2027, 6, 15⟩) = ⟨2027, 6, 15⟩ ∧ zuruecklegungWirksam ⟨2027, 3, 1⟩ (some ⟨2027, 5, 15⟩) = ⟨2027, 6, 1⟩ := by decide +kernel
 
 /-- **Unternehmenskarte:** Beispiele. -/
 theorem unternehmenskarte_wer :

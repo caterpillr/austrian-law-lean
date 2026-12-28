@@ -218,7 +218,7 @@ theorem ueberstand_kennzeichnen :
   omega
 
 /-- **Gewicht, Achsen, Breite, Höhe:** Jede Überschreitung allein macht die Fuhre unzulässig. -/
-theorem masse_grenzen :
+theorem ladung_masse_grenzen :
     masseEingehalten { bretter with gewicht := 1900 } = true ∧ masseEingehalten { bretter with gewicht := 1901 } = false ∧ masseEingehalten { bretter with achslastenEingehalten := false } = false ∧
     masseEingehalten { bretter with breiterAlsFahrzeug := true } = false ∧ masseEingehalten { bretter with hoehe := 400 } = true ∧ masseEingehalten { bretter with hoehe := 401 } = false := by decide
 

@@ -137,7 +137,8 @@ theorem ferngesteuertes_fahrzeug :
 /-- **Begleitfahrzeug:** Ein Gutachten vom 1. März 2027 gilt bis 29. Februar 2032. -/
 theorem begleitfahrzeug_gutachten :
     begleitungErlaubt true (some ⟨2027, 3, 1⟩) true ⟨2032, 2, 29⟩ = true ∧ begleitungErlaubt true (some ⟨2027, 3, 1⟩) true ⟨2032, 3, 1⟩ = false ∧ begleitungErlaubt true (some ⟨2027, 3, 1⟩) true ⟨2027, 2, 28⟩ = false ∧ begleitungErlaubt true none true ⟨2027, 3, 1⟩ = false ∧ begleitungErlaubt false (some ⟨2027, 3, 1⟩) true ⟨2027, 3, 1⟩ = false ∧ begleitungErlaubt true (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 1⟩ = false ∧
-    verzeichnisBis ⟨2027, 3, 1⟩ = ⟨2037, 3, 1⟩ := by decide +kernel
+    verzeichnisBis ⟨2027, 3, 1⟩ = ⟨2037, 3, 1⟩ ∧
+    begleitungErlaubt true (some ⟨2027, 3, 1⟩) true ⟨2027, 3, 1⟩ = true := by decide +kernel
 
 /-- Geschlossener Transporter für Kleintiere mit Lüftung. -/
 def transporterBeispiel : Tiertransporter := ⟨true, true, true, true, true, true, false, false, false⟩

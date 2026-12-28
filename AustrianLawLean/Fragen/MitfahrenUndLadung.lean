@@ -31,7 +31,7 @@ theorem frage_taxi_kindersitz :
 
 open Mitfahren in
 /-- **Frage:** Ab welchem Alter darf mein Kind in Österreich am Motorrad, Moped oder Traktor mitfahren?
-    **Antwort:** Am Motorrad ab 12, und nur wenn die Füße die Rasten erreichen (§ 106 Abs 12 KFG). Am Moped geht es früher, unter 8 Jahren aber nur in einem Kindersitz. Am Traktor darf ein Kind ab 5 auf dem Beifahrersitz mitfahren, unter 12 nur in einer geschlossenen Kabine. Auf Motorrad und Moped braucht es immer einen Helm. -/
+    **Antwort:** Am Motorrad ab 12, und nur wenn die Füße die Rasten erreichen (§ 106 Abs 12 KFG). Am Moped geht es früher, unter 8 Jahren aber nur in einem Kindersitz. Am Traktor darf ein Kind ab 5 auf dem Beifahrersitz mitfahren, unter 12 nur in einer geschlossenen Kabine. Auf Motorrad und Moped braucht es einen Helm. -/
 theorem frage_kind_motorrad :
     zweiradMitfahren (.motorrad true) 11 = false ∧ zweiradMitfahren (.motorrad true) 12 = true ∧ zweiradMitfahren (.motorrad false) 12 = false ∧ zweiradMitfahren (.moped false) 7 = false ∧ zweiradMitfahren (.moped true) 7 = true ∧ zweiradMitfahren (.moped false) 8 = true ∧
     traktorsitzErlaubt 4 true = false ∧ traktorsitzErlaubt 5 true = true ∧ traktorsitzErlaubt 11 false = false ∧ traktorsitzErlaubt 12 false = true ∧ GurtUndHelm.helmpflicht .kraftrad .keine = .ja := by decide
@@ -57,7 +57,7 @@ theorem frage_bretter :
 
 open Anhaenger in
 /-- **Frage:** Wie schwer darf ein Anhänger ohne Bremse sein, den ich in Österreich mit dem Auto ziehe?
-    **Antwort:** Samt Ladung weniger als die Hälfte von Eigengewicht des Autos plus 75 kg (§ 104 KFG). Bei einem Auto mit 1200 kg sind das höchstens 637 kg. Im Zulassungsschein kann weniger stehen, dann gilt das. Der Anhänger muss zugelassen sein. Welchen Führerschein Sie brauchen, ist eine eigene Frage. -/
+    **Antwort:** Samt Ladung weniger als die Hälfte von Eigengewicht des Autos plus 75 kg (§ 104 KFG). Bei einem Auto mit 1200 kg sind das höchstens 637 kg. Laut Zulassungsschein kann Ihr Auto weniger ziehen dürfen, das prüft diese Antwort nicht. Der Anhänger muss in der Regel zugelassen sein. Welchen Führerschein Sie brauchen, ist eine eigene Frage. -/
 theorem frage_anhaenger_ohne_bremse :
     ohneBremseErlaubt 1200 637 = true ∧ ohneBremseErlaubt 1200 638 = false ∧ ziehenErlaubt .pkw (.nicht false false) false = false ∧ ziehenErlaubt .pkw .zugelassen false = true := by decide
 
