@@ -38,18 +38,16 @@
       "gesetzesnummer": "10000813",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40279872",
+      "dokumentnummer": "NOR40119934",
       "dateien": [
+        "AustrianLawLean/ASGG/Wohnsitzausland7.lean",
         "AustrianLawLean/ASGG/Zustaendigkeit.lean",
         "AustrianLawLean/DHG/Arbeitsgericht.lean",
         "site/gerichte.md"
       ],
-      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit modelliert, gleicher Wortlaut in beiden (Abgleich 26. 12. 2026)",
+      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit, Abs 2 bis 4 in ASGG/Wohnsitzausland7 modelliert, beide Fassungen (Abgleich 28. 12. 2026)",
       "bekannt": [
-        "NOR40119934"
-      ],
-      "historisch": [
-        "NOR40119934"
+        "NOR40279872"
       ]
     },
     {
@@ -133,6 +131,375 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "site/gerichte.md"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12011261",
+      "hash": "sha256:a4bf41dac8f53af7e94d8821bc802fa0a8cb01e4b4b0e1db7417085d8c2dcd51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12011265",
+      "hash": "sha256:0c1a24aac98cf715d58b9777b64b0ec967f31ae5d1b1c2bb45703377f3a7fc7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR12015021",
+      "hash": "sha256:7285d8cc2847e64bc7eb63e1b52065ce1f13d50946a99f0339a22ec29f3384a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR12015967",
+      "hash": "sha256:bf44c33b79a33db1679dbf79608a927d4833c422862f214ec3d764cab111df38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40053910",
+      "hash": "sha256:1663f3bc3e60539ff9991ab7373f68fb32924a5a73c341bc341cf9272852bf1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5d",
+      "dokumentnummer": "NOR40091868",
+      "hash": "sha256:49b1c44fbc42d6557c6f40c304a5eeab75e842b34676602c3ba7adafd4361180",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "5e",
+      "dokumentnummer": "NOR40253142",
+      "hash": "sha256:10b83226cd0d5a9b083937f79e78aa95d1f7493134cf8acdd76668a2ffb0a50f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12011266",
+      "hash": "sha256:f2bce974037d9183a0a84b0dc3ec17860e620c09ed70cde7d04f16830f24625d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12011268",
+      "hash": "sha256:999465dc6b773afd9269082b2adf1e215bb35a4085b7aa71d14e2f6942c87aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Gerichtsstand5.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40073572",
+      "hash": "sha256:169113009a782abf98315ca17c62adb6ce2adef8e3116e52f836bf8124700a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Vereinbarungen9.lean"
+      ],
+      "historisch": [
+        "NOR12011269",
+        "NOR12016424",
+        "NOR40030099"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12011270",
+      "hash": "sha256:ca12a44a45fc93ace72a20a0b7071b354af420ffc575f16e0379f2168cd00b87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12015023",
+      "hash": "sha256:95ce19d1cfedd4c8937e90644b75c55fd8911de307ffb88edbf71205e7ccd3ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40030100",
+      "hash": "sha256:8198b98b889fb3370950d49408c29da5ffe34b6c3cc1d324c67e1a5813c69aa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40030101",
+      "hash": "sha256:8598a7b7b33e8666a25277012868656c995892fdb9fc7f36141fab292ac605fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40124903",
+      "hash": "sha256:a27bf5a1606aef8a387f20bc881eb1e8208c0039205d009791b2d9c387d1bf31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40243578",
+      "hash": "sha256:7bf67eae144b9273faa6aa8351ac7b71ce121b0ad5eb1665c1d2d79566c62e95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12011274",
+      "hash": "sha256:931f64aaf8fbbdd4fdc7920cb2ba6e0ae8dd59eec04174698f9f35b608464273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Senat10.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12011275",
+      "hash": "sha256:777c51f76fec69f5ecdb6de96b2e6d9b08eba5ad13f089d3e8560317dfa35761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12015027",
+      "hash": "sha256:0756cc01086bdd0aac95e79dc327d367fbe22ff8ecd4ee384c2490c4e7144fa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12015028",
+      "hash": "sha256:21f038bb1442a902dceae4f369452eba28adc5d9908bb1281650a8da52a1426c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12011278",
+      "hash": "sha256:62f90b968930669edf78ac9d7751d4cdf97eea6e2e462807476e66659ceea8e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40137608",
+      "hash": "sha256:fda223a7fd480e6bf56a2352e8813289feb5ad951d9ddcddf89601b4de40762f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40105085",
+      "hash": "sha256:5720bbeae5e908b4b44bcb77d6d6649b3a46da7d9c9c870c42ceda955ff98e64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40137609",
+      "hash": "sha256:c0bcced9edea0189d1b5ed360532928a4c3e5b2115eb6b53f6749886082b16d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12011282",
+      "hash": "sha256:021d4dc9684ce818e246e7b350003a0715b30e2b029663d7d9072bdf6f74d027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12011283",
+      "hash": "sha256:5a1ad0b726d782844f534eec131f7b51394f2d0a5cc72451b41d3654eced1a1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40078768",
+      "hash": "sha256:6be208dddd00d1880a4b3c02c0f0fa691a375448b70255a7d148d5ed6039a275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Laienrichter15.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40124904",
+      "hash": "sha256:8c2a621a3c3fa8b17194caf51be71a21b3962dd1e4f448c4b94d8ae84c4c1bf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Vereinbarungen9.lean"
       ]
     }
   ],

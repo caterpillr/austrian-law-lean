@@ -85,6 +85,8 @@ SOLL_SAETZE: dict[str, str] = {
         ": JN.Zustaendigkeit.allgemeineGerichtsstaende { wohnsitze := [1], aufenthalte := [2] } = [1, 2] ∧ JN.Zustaendigkeit.moeglicheGerichte { wohnsitze := [2], liegenschaft := some 7 } true false false = [7] ∧ JN.AusschliesslicherGerichtsstand.bestandGerichtsstand true true 7 = some 7 ∧ WEG.VerfahrenGebuehren.zustaendig52 .beschlussWirksamkeit true = .ja ∧ 3 ∉ KSchG.Gerichtsstand.moeglicheGerichteGegenVerbraucher { wohnsitze := [1], erfuellungsort := some 3 } {} false true false ∧ 1 ∈ KSchG.Gerichtsstand.moeglicheGerichteGegenVerbraucher { wohnsitze := [1], erfuellungsort := some 3 } {} false true false",
     "Gerichte/Uebersicht.oertlich_familie":
         ": JN.Ehegerichtsstand.gerichtsstand76 ⟨false, [1], [2], [1]⟩ = .sprengel [1] ∧ JN.Ehegerichtsstand.gerichtsstand76 ⟨false, [1], [2], [3]⟩ = .sprengel [2] ∧ JN.Pflegschaftszustaendigkeit.pflegschaftsgericht .minderjaehrig ⟨[1], [2], [3], [4], [5]⟩ = .sprengel [1] ∧ JN.Pflegschaftszustaendigkeit.pflegschaftsgericht .sonstigeSchutzberechtigte ⟨[1], [2], [3], [4], [5]⟩ = .sprengel [1] ∧ JN.Ehegerichtsstand.ausschliesslich76a ⟨true, true, 9, none, stand⟩ = some 9 ∧ JN.Familienzustaendigkeit.unterhaltsgericht stand .minderjaehrigesKind ⟨[1], [2], [3], [4]⟩ false = .gericht [1] ∧ JN.Verlassenschaftszustaendigkeit.abhandlungsgericht (JN.Verlassenschaftszustaendigkeit.fall stand false [3] none) = .sprengel [3]",
+    "Gerichte/Uebersicht.oertlich_sozial_deutschland":
+        ": ASGG.Wohnsitzausland7.gerichte ⟨2026, 12, 28⟩ [.deutschland] = some (.lgInnsbruck, [.lgFeldkirch, .lgLinz, .lgSalzburg])",
     "Gerichte/Uebersicht.oertlich_arbeit":
         ": (∀ a : DHG.Arbeitsgericht.Anknuepfung, DHG.Arbeitsgericht.zustaendig (.arbeitsrechtssache 1) a a.wohnsitzArbeitnehmer = some true ∧ DHG.Arbeitsgericht.zustaendig (.arbeitsrechtssache 1) a a.unternehmenssitz = some true ∧ DHG.Arbeitsgericht.zustaendig (.arbeitsrechtssache 1) a a.arbeitsort = some true ∧ DHG.Arbeitsgericht.zustaendig (.arbeitsrechtssache 1) a a.zahlungsort = some true ∧ DHG.Arbeitsgericht.zustaendig (.arbeitsrechtssache 1) a a.allgemeinerGerichtsstand = some true) ∧ ASGG.Zustaendigkeit.sozialZustaendig .leistung 1 ⟨[1], [], []⟩ = some .besteht ∧ ASGG.Zustaendigkeit.sozialZustaendig .leistung 2 ⟨[1], [], []⟩ = some .ausgeschlossen ∧ ASGG.Zustaendigkeit.sozialZustaendig .insolvenzEntgelt 3 ⟨[1], [], [3]⟩ = some .besteht",
     "Gerichte/Uebersicht.oertlich_register":
@@ -131,7 +133,7 @@ SOLL_FRAGEN: dict[str, str] = {
 # Lesen am RIS); `--summen` gibt die Werte aus.
 SOLL_ZEILEN: list[str] = [
     "bfc81d2d9f", "1b7ea1b2c0", "4a42dd4ade", "a823bae92b", "24207ab91d", "ad5416730a", "52de2a9081", "d8f6f4df5f",
-    "5736fce069", "a36577e346", "f5ae633ca8", "0391f811d6", "c045d74770", "5939944a56", "c398bada74", "ba9fbbf5c8",
+    "5736fce069", "a36577e346", "f5ae633ca8", "0391f811d6", "c045d74770", "5939944a56", "c398bada74", "312dd2e96e",
     "ac6c5e7742", "5a024b45bc", "d0de59cc1b", "5061c31883", "f23df22d28", "6fda782b76", "0264203aae", "eb8343884f",
     "3fbca8b674", "f85d448d0a", "7b3d62ca7d", "d1c00c63e2", "e75b5bb7e4", "05144ef827", "41764983e7", "2ef2d6337f",
     "e8921cbb29", "768d56af28",
