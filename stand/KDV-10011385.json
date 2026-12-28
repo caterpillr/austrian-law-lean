@@ -17,6 +17,20 @@
         "AustrianLawLean/KFG/Kennzeichen.lean"
       ],
       "notiz": "Abs 6 Z 3 bis 5 und Abs 8"
+    },
+    {
+      "kurz": "KDV",
+      "gesetzesnummer": "10011385",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40267385",
+      "hash": "sha256:65070989dfc8d2857f8e6e364e2ec950e6735ce2aac9c1bc857b1443286db324",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFG/Abschleppen.lean"
+      ],
+      "notiz": "Abs 1 Z 2 lit c und d (Tempo beim Abschleppen)"
     }
   ]
 }

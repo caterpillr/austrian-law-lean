@@ -148,7 +148,306 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean",
         "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40001748",
+      "hash": "sha256:4a1aa14e0350d957034db8f0094e89ab2607dd55e25b662621eac98e92b6fd68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40001749",
+      "hash": "sha256:e3160020af33e36a60d1e32b7e60ec8a99fbf94f68aaea7a9874fbec40d5c238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40019759",
+      "hash": "sha256:061a7f95f8fc61ef9e3b6108840f032e34148b6e67be1aaa94dddcbcd873a13f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40001762",
+      "hash": "sha256:82454d7bd76a62a6b18f39cdb1f14058a9e85621c0a0b1b59d40cf644973fe2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LKT40001772",
+      "hash": "sha256:b134c6c2d43394223ec78036f1683c4d52bbad68778af06f9544adf001bc2ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LKT40001773",
+      "hash": "sha256:3933b398280d501690dc70c9071307fdcabd8393e5ca9f407606fb7ac194e568",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40009250",
+      "hash": "sha256:3d2e6ca3f630fc9ab3ccf50981ee8d5ef45b3a90b08a080b8a26739eb4ba66df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40011423",
+      "hash": "sha256:8880f2c1bc9ca2161c520713e063c832e5387a2b35a1dd4ba039257159437356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40001742",
+      "hash": "sha256:3e6a6fbe72bc202864776ae6f492b3120d0e6bc3e837fba434385df6c951a779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40001743",
+      "hash": "sha256:aa1c423ff6e37d638025e23262e6208d3a9bb7f405702935a5bb573d6c7b6ce9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40016968",
+      "hash": "sha256:516cfbce228758f25d913d5e9e2ff46902b8e1ad53be3bb551fe91782f83907f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40001745",
+      "hash": "sha256:fa6cde76aa208cde901980cbe7bec922258aab9a64833ad87a539fc8af459007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40001746",
+      "hash": "sha256:d05f031af523dd8399f474918836addff3b8ca6ecee78c696a6087afd4b050f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT40001789",
+      "hash": "sha256:26d08e6726c263b5082a867659679a9866a6b7eb35bbb24cf907c432724a865c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40011422",
+      "hash": "sha256:de8e906062a2039f71d3dd35e6fc52f44676ed47587288f11ac960b0c2da3b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40001733",
+      "hash": "sha256:e45ac41ab5b3286e2a94470cb1ed4a87ccda457491e8eaa673397985aec4cc19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40001734",
+      "hash": "sha256:1610de1d2e13f972d82df849f4515d7a60289b52ad9f6f596a5e9d105a8c2046",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40001735",
+      "hash": "sha256:6bea294977b03963d42cd8cfe0f24657d475fa0ff981748d398c0042c87ec63c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40009249",
+      "hash": "sha256:dbc274b43e03fe5b5e89d008da9c7809429b21e3173e352e3922c3f4f252c91a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40001737",
+      "hash": "sha256:6e247a20648a6b7032426fb3163dbd3bc4ae19544434bb37a3e7ee2320efd756",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Reviere.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-FG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Pacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-FG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
       ]
     }
   ]

@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20010724",
+  "indizes": [
+    "72/02 Studienrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "Studienbeitragsverordnung",
+      "gesetzesnummer": "20010724",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40246755",
+      "hash": "sha256:ae7222a92b86e4245372027bc427b913a3be37edaa70fb32d41847d429b3d337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/HG/Beitrag.lean"
+      ],
+      "notiz": "BGBl. II Nr. 218/2019, nur § 4"
+    }
+  ]
+}

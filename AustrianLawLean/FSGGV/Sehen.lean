@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Sehvermögen und seine Mängel (FSG-GV §§ 7, 8)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer 10012726: § 7 `NOR40216795`, § 8 `NOR40131378`.
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer `10012726`: § 7 `NOR40216795`, § 8 `NOR40131378`.
 
 § 7 Abs 2 FSG-GV: „Das im § 6 Abs. 1 Z 6 angeführte mangelhafte Sehvermögen liegt vor, wenn nicht erreicht wird 1. ein Visus mit oder ohne Korrektur a) für das Lenken von Kraftfahrzeugen der
 Gruppe 1 beim beidäugigen Sehen von mindestens 0,5 b) für das Lenken von Kraftfahrzeugen der Gruppe 2 von mindestens 0,8 auf einem Auge und von mindestens 0,1 auf dem anderen; 2. ein beidäugiges
@@ -76,6 +76,17 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §7“ (4 Treffer, alle gelesen) und „FSG
 * § 8 Abs 3 Satz 3 und 4: Bei einseitigem Gesichtsfelddefekt oder nicht überlappenden Defekten beider Augen sind zusätzlich die Voraussetzungen des Abs 4 (Einäugigkeit; bei nicht überlappenden Defekten ohne
   die Gesichtsfeldbestimmungen) anzuwenden. `gesichtsfeldTeil` liefert dort nur vereinfacht `unterBedingungen` und prüft diese zusätzlichen Voraussetzungen nicht.
 * Die Aufteilung der Gesichtsfeldwerte nach Hälften oder nach oben und unten einzeln; die Modellwerte sind das jeweils schlechtere Maß.
+* @nicht-modelliert p7/abs1: Ablauf der Sehuntersuchung, Zweifelsfälle, Beiziehung des Augenarztes.
+* @nicht-modelliert p7/abs2/z3: Doppeltsehen als Messung; die Rechtsfolge in § 8 Abs 5.
+* @nicht-modelliert p7/abs2/z4: Dämmerungssehen, Blend- und Kontrastempfindlichkeit, Würdigung des Sachverständigen.
+* @nicht-modelliert p8/abs1: Sehbehelf als Auflage, Verbot der Lochbrillen.
+* @nicht-modelliert p8/abs2/s1: Verbot der Lochbrillen und gekreuzten Zylinder.
+* @nicht-modelliert p8/abs3/satz2-4: Zusätzliche Überprüfungen und Voraussetzungen bei einseitigem oder nicht überlappendem Defekt.
+* @nicht-modelliert p8/abs4/satz3-5: Zeitraum der augenärztlichen Kontrolle und Beobachtungsfahrt.
+* @nicht-modelliert p8/abs4/satz7: Augenschutz bei Fahrzeugen ohne Windschutzscheibe.
+* @nicht-modelliert p8/abs5/satz2: Höchstdauer von fünf Jahren beim Doppeltsehen in Gruppe 1 und Anwendung des Abs 4; die Funktion gibt nur, ob erteilbar ist.
+* @nicht-modelliert p8/abs6: Ermessen bei fortschreitender Augenkrankheit.
+* @nicht-modelliert p8/abs7: Verdacht auf andere Augenerkrankungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,7 +101,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.FSGGV.Eignung (Gruppe Teil)
 
 /-- § 7 Abs 2 Z 1: Genügt der Visus? Werte in Hundertsteln (0,5 = 50). Gruppe 1: beidäugig mindestens 0,5; Gruppe 2: mindestens 0,8 auf dem besseren und mindestens 0,1 auf dem anderen Auge.
-    `beidaeugig`, `besseresAuge` und `schlechteresAuge` sind gemessene Werte mit oder ohne Korrektur. -/
+    `beidaeugig`, `besseresAuge` und `schlechteresAuge` sind gemessene Werte mit oder ohne Korrektur.
+    * @key p7/abs2/satz1, p7/abs2/z1/satz1, p7/abs2/z1/lita, p7/abs2/z1/litb -/
 def visusGenuegt (g : Gruppe) (beidaeugig besseresAuge schlechteresAuge : Nat) : Bool :=
   match g with
   | .eins => 50 ≤ beidaeugig
@@ -115,7 +127,8 @@ structure Gesichtsfeld where
   zentralerAusfall : Bool
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 2 Z 2: Genügt das Gesichtsfeld? Gruppe 1: 120/50/20, Gruppe 2: 160/70/30 Grad, ohne Ausfall im Zentrum. -/
+/-- § 7 Abs 2 Z 2: Genügt das Gesichtsfeld? Gruppe 1: 120/50/20, Gruppe 2: 160/70/30 Grad, ohne Ausfall im Zentrum.
+    * @key p7/abs2/z2/satz1, p7/abs2/z2/lita, p7/abs2/z2/litb -/
 def gesichtsfeldGenuegt (g : Gruppe) (f : Gesichtsfeld) : Bool :=
   match g with
   | .eins => 120 ≤ f.horizontal && 50 ≤ f.rechtsLinks && 20 ≤ f.obenUnten && !f.zentralerAusfall
@@ -138,7 +151,8 @@ theorem gesichtsfeld_grenzen :
 def gesichtsfeldHoechstMonate : Nat := 60
 
 /-- § 8 Abs 3: Der Teil Gesichtsfeld. Genügt es: erfüllt. Sonst Gruppe 2: nicht erfüllt („in keinem Fall“). Gruppe 1: überlappende Defekte beider Augen (`ueberlappend`): nicht erfüllt; sonst
-    `unterBedingungen` (Ausnahmefall mit befürwortender fachärztlicher Stellungnahme, höchstens 60 Monate); ist das Überlappen nicht festgestellt: offen. -/
+    `unterBedingungen` (Ausnahmefall mit befürwortender fachärztlicher Stellungnahme, höchstens 60 Monate); ist das Überlappen nicht festgestellt: offen.
+    * @key p8/abs3/satz1, p8/abs3/satz5, p8/abs3/satz6 -/
 def gesichtsfeldTeil (g : Gruppe) (f : Gesichtsfeld) (ueberlappend : Wertung) : Teil :=
   if gesichtsfeldGenuegt g f then .erfuellt
   else match g with
@@ -188,7 +202,8 @@ theorem glaeser_grenzen :
   decide
 
 /-- § 8 Abs 2: Die Eignung der Gruppe 2 bei Visus nur mit Korrektur: gilt als gegeben, wenn keine Bedenken auf Grund der bisherigen Verwendung von Sehbehelfen bestehen (`keineBedenken`) und eine der drei
-    Alternativen erfüllt ist (Gläser innerhalb der Grenzen, fachärztliche Stellungnahme, Kontaktlinsen). Alles Wertungen; der Fall `ja` ist erfüllt, `nein` nicht erfüllt, `offen` bleibt offen. -/
+    Alternativen erfüllt ist (Gläser innerhalb der Grenzen, fachärztliche Stellungnahme, Kontaktlinsen). Alles Wertungen; der Fall `ja` ist erfüllt, `nein` nicht erfüllt, `offen` bleibt offen.
+    * @key p8/abs2/satz1, p8/abs2/z1, p8/abs2/z2, p8/abs2/z3 -/
 def korrekturGruppe2 (keineBedenken : Wertung) (gl : Glaeser) (fachaerztlich kontaktlinsen : Wertung) : Wertung :=
   und keineBedenken (oder (ofBool (glaeserInnerhalb gl)) (oder fachaerztlich kontaktlinsen))
 
@@ -203,7 +218,8 @@ theorem korrektur_gruppe2_beispiele :
   decide
 
 /-- § 8 Abs 4 Satz 6: Frühester Tag, an dem nach Eintritt der Einäugigkeit wieder eine Lenkberechtigung erteilt oder belassen werden darf. **Lesart**: Die Sechs-Monate-Frist wird nach Art einer Monatsfrist
-    gezählt; sie endet mit Ablauf des Tages, der durch seine Zahl dem Tag des Eintritts entspricht (`Datum.plusMonate eintritt 6`), frühester Erteilungstag ist der Folgetag. -/
+    gezählt; sie endet mit Ablauf des Tages, der durch seine Zahl dem Tag des Eintritts entspricht (`Datum.plusMonate eintritt 6`), frühester Erteilungstag ist der Folgetag.
+    * @key p8/abs4/satz6 -/
 def einaeugigkeitFruehestens (eintritt : Datum) : Datum :=
   Datum.folgetag (Datum.plusMonate eintritt 6)
 
@@ -219,7 +235,8 @@ theorem einaeugigkeit_wartefrist :
 
 /-- § 8 Abs 4: Der Teil bei fehlendem Auge oder funktioneller Einäugigkeit. Ist die Einäugigkeit nicht festgestellt (`nein`), gilt diese Regel nicht (`erfuellt`, andere Teile entscheiden); ist sie nicht beurteilt: offen.
     Festgestellt: Gruppe 2 braucht den Visus von 0,8 auf beiden Augen (**Lesart** des „auf beiden Augen“), sonst nicht erfüllt; Gruppe 1: nur unter Bedingungen (fachärztliche Stellungnahme zum gesunden Auge),
-    nicht vor Ablauf der sechs Monate (`wartefristAbgelaufen`). -/
+    nicht vor Ablauf der sechs Monate (`wartefristAbgelaufen`).
+    * @key p8/abs4/satz1, p8/abs4/satz2 -/
 def einaeugigTeil (g : Gruppe) (einaeugig : Wertung) (visusRechts visusLinks : Nat) (wartefristAbgelaufen : Bool) : Teil :=
   match einaeugig with
   | .nein => .erfuellt
@@ -240,7 +257,9 @@ theorem einaeugig_teil_beispiele :
   decide
 
 /-- § 8 Abs 5 und 8: Doppeltsehen und Augenzittern (Nystagmus). Gruppe 2: nie. Gruppe 1: nur unter Bedingungen (befürwortende fachärztliche Stellungnahme; bei Doppeltsehen zusätzlich Auflage der Abdeckung und
-    höchstens fünf Jahre); ohne Feststellung (`nein`) gilt die Regel nicht, nicht beurteilt: offen. -/
+    höchstens fünf Jahre); ohne Feststellung (`nein`) gilt die Regel nicht, nicht beurteilt: offen.
+    Die Voraussetzungen der Gruppe 1 (befürwortende Stellungnahme, Auflage der optischen Vorrichtung) sind nicht einzeln gerechnet.
+    * @key p8/abs5/satz1, p8/abs5/satz3, p8/abs8 -/
 def doppeltsehenOderNystagmus (g : Gruppe) (festgestellt : Wertung) : Teil :=
   match festgestellt with
   | .nein => .erfuellt
