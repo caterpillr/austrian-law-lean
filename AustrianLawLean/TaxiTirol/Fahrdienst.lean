@@ -89,14 +89,16 @@ theorem preis_unaufgefordert :
 
 /-- § 2 Abs 7: Umherfahren zum Gewinnen von Fahrgästen und Anwerben an Straßenbahn- oder Omnibus-Haltestellen sind verboten; wer
 während der Fahrt anhält, darf aufgenommen werden (`some true`). Zum Anwerben an anderen Orten (Bahnhof ohne Haltestelle, Lokal)
-schweigt § 2 Abs 7 (`none`). -/
+schweigt § 2 Abs 7 (`none`). Hält jemand ein Taxi an, das verbotenerweise umherfährt, ist offen, ob Satz 2 (‚jedoch‘) die Aufnahme
+erlaubt (`none`); das Umherfahren selbst bleibt verboten. -/
 def gewinnenZulaessig (umherfahrenZumGewinnen haltestelleAnwerben angehalten : Bool) : Option Bool :=
-  if umherfahrenZumGewinnen || haltestelleAnwerben then some false
+  if haltestelleAnwerben then some false
+  else if umherfahrenZumGewinnen then (if angehalten then none else some false)
   else if angehalten then some true
   else none
 
 theorem anwerben_tirol :
-    gewinnenZulaessig false false true = some true ∧ gewinnenZulaessig true false true = some false ∧
+    gewinnenZulaessig false false true = some true ∧ gewinnenZulaessig true false true = none ∧ gewinnenZulaessig true false false = some false ∧
       gewinnenZulaessig false true false = some false ∧ gewinnenZulaessig false false false = none := by
   decide
 

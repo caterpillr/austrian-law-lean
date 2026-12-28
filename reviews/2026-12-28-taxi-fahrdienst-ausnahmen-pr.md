@@ -81,3 +81,9 @@ und 2025, Jahrestag und Vierjahrestag in Sbg § 14, die Stichtage 1. April 2023,
 | 10 | Die vier Module `Betrieb` verweisen unter ‚Nicht modelliert‘ auf `Fahrdienst`. |
 | 11 bis 15 | Berichtigt. |
 | 16 | Beispiele ergänzt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* Tirol, `gewinnenZulaessig`: Wer verbotenerweise umherfährt und angehalten wird, ergab `some false`. § 2 Abs 7 Satz 2 (‚jedoch‘)
+  lässt offen, ob die Aufnahme dann erlaubt ist; jetzt `none`.
+* Fragen: Konzert in Tirol mit ‚gleichzeitig‘ und ‚oder‘ wie im Text; Bestand in Niederösterreich nennt die Lesart zum Stichtag.

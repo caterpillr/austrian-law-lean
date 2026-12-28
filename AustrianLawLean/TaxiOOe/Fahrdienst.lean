@@ -106,7 +106,7 @@ theorem klima_altbestand_ausgelaufen :
       klimaanlagePflicht ⟨2022, 1, 1⟩ false = some true ∧ klimaanlagePflicht ⟨2021, 5, 14⟩ false = none := by
   decide
 
-/-- Ab dem 1. Jänner 2024 ist die Antwort für jeden Bestand „Pflicht“. -/
+/-- Ab dem 1. Jänner 2024 ist die Antwort für jeden Bestand ‚Pflicht‘. -/
 theorem klima_ab_2024 (stichtag : Datum) (h1 : Datum.lt stichtag ⟨2021, 5, 15⟩ = false) (h2 : Datum.le stichtag ⟨2023, 12, 31⟩ = false)
     (alt : Bool) : klimaanlagePflicht stichtag alt = some true := by
   cases alt <;> simp [klimaanlagePflicht, h1, h2]

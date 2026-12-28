@@ -21,7 +21,8 @@ open AustrianLawLean.BgldRDG
 /-- **Frage:** Sie könnten im Burgenland eine Person aus Lebensgefahr nur retten, wenn Sie dabei Ihr eigenes Leben gefährden. Ist
     Ihnen diese Hilfe nach dem Rettungsgesetz zumutbar?
     **Antwort:** Nein. Im Burgenland ist Hilfe insbesondere dann nicht zumutbar, wenn sie nur unter Gefährdung Ihres Lebens oder
-    Ihrer Gesundheit möglich wäre. Was das Strafrecht verlangt (§ 95 StGB), ist damit nicht beantwortet. -/
+    Ihrer Gesundheit möglich wäre. Ob Sie dann stattdessen Hilfe verständigen müssen (§ 15 Abs 2), lässt der Text offen; rufen
+    Sie im Zweifel die Rettung. Was das Strafrecht verlangt (§ 95 StGB), ist damit nicht beantwortet. -/
 example : ({ Pflichten.musterZeuge with nurUnterEigengefaehrdung := .ja } : Pflichten.Zeuge).zumutbar = .nein := rfl
 
 /-- **Frage:** Die Rettung hat im Burgenland im Einsatz am 2. März 2026 Ihr Grundstück benützt. Reicht es, wenn Ihr schriftlicher

@@ -177,14 +177,14 @@ def Stand.fristEnde (s : Stand) : Datum := Datum.plusJahre s.anerkanntAm 1
 
 /-- Abs 6 Satz 2, erster Fall: Hat die Organisation am Prüfungstag `heute` die Jahresfrist versäumt? Vor dem Ende der Frist steht
     das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. Ein rechtzeitig geschlossener, aber nicht genehmigter
-    Vertrag ist nach § 6 Abs 3 noch nicht rechtswirksam; ob er die Frist wahrt, ist `offen`. -/
+    Vertrag ist nach § 6 Abs 3 noch nicht rechtswirksam; ob er die Frist wahrt, ist nach ihrem Ablauf `offen`. -/
 def Stand.vertragVersaeumt (s : Stand) (heute : Datum) : Wertung :=
   let abgelaufen : Wertung := Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde heute)
   match s.ersterGemeindevertrag with
   | some v =>
     if Datum.le v heute then
       match Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde v) with
-      | .nein => if s.vertragGenehmigt then .nein else .offen
+      | .nein => if s.vertragGenehmigt then .nein else Wertung.und .offen abgelaufen
       | w => w
     else abgelaufen
   | none => abgelaufen
@@ -243,6 +243,10 @@ example : musterStand.widerruf ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +
 example : { musterStand with anerkanntAm := ⟨2020, 3, 1⟩ }.widerruf ⟨2025, 6, 1⟩ = .offen := by decide +kernel
 /-- Rechtzeitig geschlossen, aber nicht genehmigt: `offen`. -/
 example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, vertragGenehmigt := false }.widerruf ⟨2026, 6, 1⟩ = .offen := by
+  decide +kernel
+
+/-- Derselbe Vertrag, solange die Jahresfrist noch läuft: Versäumt ist nichts. -/
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, vertragGenehmigt := false }.widerruf ⟨2025, 7, 1⟩ = .keinGrund := by
   decide +kernel
 
 /-! ## § 5 Abs 9: Abschlusspflicht -/

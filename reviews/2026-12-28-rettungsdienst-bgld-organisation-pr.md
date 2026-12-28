@@ -100,3 +100,9 @@ Keine Rechtsauskunft.
 | 11 | Antwort nennt die Vier-Wochen-Frist. |
 | 12 | Keine Zeile auf der Fristenseite: Das Gesetz nennt keinen Beginn der vier Wochen, ein Fristende lässt sich nicht angeben. |
 | 13 | Eigene Wörter in ‚…‘ gesetzt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* `Stand.vertragVersaeumt`: Ein geschlossener, noch nicht genehmigter Vertrag ergab `offen`, auch solange die Jahresfrist noch
+  lief. Vor ihrem Ablauf ist nichts versäumt; jetzt `keinGrund` (Beispiel 1. Juli 2025), danach weiterhin `offen`.
+* Frage zur Eigengefährdung: Hinweis ergänzt, dass die Pflicht zum Verständigen (§ 15 Abs 2) dann offen ist.

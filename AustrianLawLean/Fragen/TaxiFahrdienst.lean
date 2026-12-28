@@ -46,8 +46,8 @@ theorem frage_sbg_euro :
 /-! ## Tirol -/
 
 open AustrianLawLean.TaxiTirol.Fahrdienst in
-/-- **Frage:** Bei einem Konzert in Tirol werden 3 500 Personen erwartet. Darf ein Taxi aus der Nachbargemeinde dort auffahren?
-**Antwort:** Ja, bei mehr als 3 000 erwarteten Personen dürfen Taxis aus angrenzenden Gemeinden und demselben Bezirk auffahren.
+/-- **Frage:** Bei einem Konzert in Tirol werden 3 500 Personen gleichzeitig erwartet. Darf ein Taxi aus der Nachbargemeinde dort auffahren?
+**Antwort:** Ja, bei mehr als 3 000 erwarteten Personen dürfen Taxis aus angrenzenden Gemeinden oder demselben Bezirk auffahren.
 Bei genau 3 000 nicht. -/
 theorem frage_tirol_konzert :
     auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3500 = some true ∧ auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3000 = some false ∧
@@ -89,9 +89,9 @@ theorem frage_noe_beleg :
   decide
 
 open AustrianLawLean.TaxiNOe.Fahrdienst in
-/-- **Frage:** Mein altes Taxi in Niederösterreich war beim 1. März 2022 schon im Einsatz und hat nur ein neues Kennzeichen
+/-- **Frage:** Mein altes Taxi in Niederösterreich war am 1. März 2022 schon im Einsatz und hat nur ein neues Kennzeichen
 bekommen. Muss es jetzt Euro 6 erfüllen? **Antwort:** Nein. Ein neues Kennzeichen beendet die Ausnahme für den bisherigen
-Zulassungsinhaber nicht. -/
+Zulassungsinhaber nicht. Als Stichtag der Ausnahme lesen wir den 1. März 2022 (Inkrafttreten der geltenden Fassung). -/
 theorem frage_noe_bestand :
     euro6Pflicht ⟨2026, 12, 27⟩ ⟨false, true, true, .neuesKennzeichen, false, true⟩ = some false := by
   decide
