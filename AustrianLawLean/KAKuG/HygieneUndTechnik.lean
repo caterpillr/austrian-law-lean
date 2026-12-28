@@ -128,7 +128,7 @@ inductive Vorhaben where
   | andereGueter (infektionsgefahr : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 8a Abs 4 Satz 5 und Abs 5 Satz 2: Muss die Hygiene beigezogen werden? In Spitälern mit Betten ist das das Hygieneteam, in Ambulatorien der Hygienearzt.
+/-- § 8a Abs 4 Satz 5 und Abs 5 Satz 2: Muss die Hygiene beigezogen werden? In Spitälern mit Betten ist das das Hygieneteam, in Ambulatorien der Hygienearzt. `nein` heißt nur, dass Satz 5 es nicht verlangt. Alle wichtigen Fragen der Hygiene muss das Team nach Satz 6 ohnehin beraten.
     * @key 10010285/p8a/abs4/satz5
     * @key 10010285/p8a/abs5/satz2 -/
 def hygieneBeiziehen : Vorhaben → Wertung
@@ -141,7 +141,7 @@ def technikBeiziehen : Vorhaben → Wertung
   | .bau | .geraet _ => .ja
   | .andereGueter _ => .offen
 
-/-- **Bauen und Einkaufen:** Bei jedem Umbau müssen Hygiene und Technik mitreden. Bei Geräten muss die Technik immer mitreden, die Hygiene nur bei Infektionsgefahr. -/
+/-- **Bauen und Einkaufen:** Bei jedem Umbau müssen Hygiene und Technik mitreden. Bei Geräten muss die Technik immer mitreden. Die Hygiene muss es nach § 8a Abs 4 Satz 5, wenn eine Infektionsgefahr entstehen kann. -/
 theorem umbau_mit_hygiene_und_technik :
     hygieneBeiziehen .bau = .ja ∧ technikBeiziehen .bau = .ja ∧ hygieneBeiziehen (.geraet .nein) = .nein ∧ technikBeiziehen (.geraet .nein) = .ja ∧
     hygieneBeiziehen (.andereGueter .ja) = .ja ∧ technikBeiziehen (.andereGueter .ja) = .offen := by decide

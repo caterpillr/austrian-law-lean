@@ -24,14 +24,15 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 
 * **„kann“ und „zu erfolgen“ in Abs 3a:** Satz 1 stellt die Befassung frei, Satz 2 sagt, wer sie vornimmt. Das Modell liest daraus keine Pflicht.
 * **Nicht-interventionelle Studien:** Abs 1 nennt sie als Aufgabe der Kommission, Abs 3 und 3a regeln aber nicht, ob sie befasst werden muss. Das Ergebnis ist `offen`.
+* **Befassen heißt nicht zustimmen:** Abs 3 verlangt vor einer neuen Methode nur die „Befassung“ der Kommission. Ob das Spital ihre Beurteilung abwarten muss, sagt das KAKuG nicht, und es nennt auch keine Frist dafür.
 * **Eine Person in zwei Rollen:** Nur Z 9 verlangt ausdrücklich eine weitere Person. Das Modell zählt Rollen, nicht Personen.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10010285/p8c/abs1/z4/satz2: Die Länder können eine gemeinsame Kommission für mehrere Spitäler vorsehen.
 * @nicht-modelliert 10010285/p8c/abs1/z4/satz3: Personal und Sachmittel für die Kommission, ohne Maß.
 * @nicht-modelliert 10010285/p8c/abs1/z4/satz4: Kostenbeitrag nach Erfahrungswerten, kein Betrag.
 * @nicht-modelliert 10010285/p8c/abs2: Inhalt der Beurteilung, „insbesondere“.
+* Abs 4 Satz 1, „in einem ausgewogenen Verhältnis aus Frauen und Männern“: Das Gesetz nennt keine Zahl und keine Folge. `stammrollen` prüft das nicht.
 * @nicht-modelliert 10010285/p8c/abs4/s1: gleich qualifizierter Vertreter für jedes Mitglied.
 * @nicht-modelliert 10010285/p8c/abs5/satz3: weitere Experten „erforderlichenfalls“.
 * @nicht-modelliert 10010285/p8c/abs6/satz1: Geschäftsordnung mit Genehmigung der Landesregierung, ohne nähere Regel zum Inhalt.
@@ -111,14 +112,16 @@ def istNeueMethode (verbesserungZuErwarten : Wertung) (inOesterreichAngewendet :
 theorem neu_heisst_neu_in_oesterreich :
     istNeueMethode .ja false .ja = .ja ∧ istNeueMethode .ja true .ja = .nein ∧ istNeueMethode .nein false .ja = .nein ∧ istNeueMethode .ja false .nein = .nein := by decide
 
-/-- § 8c Abs 8: Braucht das Spital eine eigene Ethikkommission? `universitaet`: Es dient ganz oder teilweise der Forschung und Lehre einer medizinischen Universität oder Fakultät. `gleichwertig`: Dort gibt es eine gleichwertige Kommission, die diese Aufgaben übernimmt. Eine gemeinsame Kommission mehrerer Spitäler genügt, wenn das Land sie vorsieht.
+/-- § 8c Abs 1 und 8: Braucht das Spital eine eigene Ethikkommission? `gemeinsameDesLandes`: Das Land sieht eine gemeinsame Kommission für mehrere Spitäler vor, und sie ist auch für dieses Spital eingerichtet. `universitaet`: Es dient ganz oder teilweise der Forschung und Lehre einer medizinischen Universität oder Fakultät. `gleichwertig`: Dort gibt es eine gleichwertige Kommission, die diese Aufgaben übernimmt.
+    * @key 10010285/p8c/abs1/z4/satz2
     * @key 10010285/p8c/abs8 -/
-def eigeneKommissionNoetig (universitaet : Bool) (gleichwertig : Wertung) : Wertung :=
-  if universitaet then gleichwertig.nicht else .ja
+def eigeneKommissionNoetig (gemeinsameDesLandes universitaet : Bool) (gleichwertig : Wertung) : Wertung :=
+  if gemeinsameDesLandes then .nein else if universitaet then gleichwertig.nicht else .ja
 
-/-- **Unispital:** Gibt es an der Universität eine gleichwertige Kommission, braucht das Spital keine eigene. -/
-theorem unispital_ohne_eigene_kommission :
-    eigeneKommissionNoetig true .ja = .nein ∧ eigeneKommissionNoetig true .nein = .ja ∧ eigeneKommissionNoetig false .ja = .ja := by decide
+/-- **Ohne eigene Kommission:** Ein Spital braucht keine eigene, wenn das Land eine gemeinsame für mehrere Spitäler vorsieht. Für ein Unispital genügt auch eine gleichwertige Kommission der Universität. -/
+theorem spital_ohne_eigene_kommission :
+    eigeneKommissionNoetig true false .nein = .nein ∧ eigeneKommissionNoetig true true .nein = .nein ∧
+    eigeneKommissionNoetig false true .ja = .nein ∧ eigeneKommissionNoetig false true .nein = .ja ∧ eigeneKommissionNoetig false false .ja = .ja := by decide
 
 /-! ## Mitglieder (Abs 4, 4a, 5, 5a) -/
 
@@ -143,7 +146,7 @@ inductive Rolle where
   | technischerSicherheitsbeauftragter
   deriving DecidableEq, Repr
 
-/-- § 8c Abs 4: Rollen, die immer vertreten sein müssen.
+/-- § 8c Abs 4: Rollen, die immer vertreten sein müssen. Das ausgewogene Verhältnis von Frauen und Männern nach Satz 1 ist hier nicht geprüft.
     * @key 10010285/p8c/abs4/satz1
     * @key 10010285/p8c/abs4/z2
     * @key 10010285/p8c/abs4/z3
