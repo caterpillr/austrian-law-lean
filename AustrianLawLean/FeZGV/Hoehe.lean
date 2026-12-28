@@ -43,7 +43,7 @@ Mietrechtsverhältnis nach MRG, WGG oder vergleichbaren Gesetzen besteht (§ 2 A
 def wohnaufwandPauschaleCent : Nat := 14000
 
 /-- § 2 Abs 1: Abgeltung der Gebühren Info Service GmbH je bescheidmäßiger Erledigung, 13,08 Euro, in Cent. Der Name
-der Gesellschaft stammt aus 2002; das FeZG nennt seit 2024 die ORF-Beitrags Service GmbH (§ 4 Abs 1 FeZG), gemeint ist dieselbe Stelle. -/
+der Gesellschaft stammt aus 2002; das FeZG nennt seit 2024 die ORF-Beitrags Service GmbH (§ 4 Abs 1 FeZG). Annahme: Gemeint ist dieselbe Aufgabe; die Verordnung wurde nicht angepasst. -/
 def abgeltungProErledigungCent : Nat := 1308
 
 /-- Der Zuschuss eines vollen Jahres (zwölf Monatsbeträge), in Cent. -/

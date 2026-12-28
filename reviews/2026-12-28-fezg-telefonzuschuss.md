@@ -63,9 +63,9 @@ Geprüft: `AustrianLawLean/FeZG/Zuschuss.lean`, `FeZGV/Hoehe.lean`, `Fragen/FeZG
 
 | Nr. | Erledigung |
 | --- | --- |
-| 1 | Nicht als Fehler übernommen, aber der Fassungsunterschied ist jetzt belegt: NOR40254978 (ab 1. 1. 2024) hat den 12-%-Halbsatz nur in Z 9 (Lehrlinge); NOR40125547 (2010 bis 2023) hatte ihn nach Z 8 (Gehörlose). Kopf, Befunde und Nicht-modelliert nennen das; Satz `anspruch_ohne_einkommensgrenze`. |
+| 1 | Übernommen (zuerst zu Unrecht abgelehnt, im zweiten Review bestätigt): Der Halbsatz ist der Schlussteil des § 3 Abs 2 und gilt für Z 1 bis 9. `einkommenCent` und `richtsatzCent` sind Eingaben der Lage, Heime ausgenommen; Satz `ueber_grenze_kein_anspruch`. |
 | 2 | Lesart ausgewiesen; für Heime entfällt Z 4 (`pruefeAbsHeim`, Beispiel mit `volljaehrig := false` → `anspruch`). |
-| 3 | Kopf korrigiert: 2010 bis 2023 ohne Z 9, mit Z 8 und dem 12-%-Halbsatz. |
+| 3 | Kopf korrigiert: 2010 bis 2023 ohne Z 9, Z 1 bis 8 mit demselben Schlussteil. |
 | 4 | `Grund.lehrling` hat die Tatsache `istLehrling`. |
 | 5 | Docstring und Lesart: `doppelbezug` meint den Haushalt. |
 | 6 | Antrag als Annahme im Kopf. |
