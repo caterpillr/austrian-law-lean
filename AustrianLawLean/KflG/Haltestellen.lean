@@ -252,7 +252,7 @@ def erneuerungRechtzeitig (anlass erneuert : Datum) : Option Wertung :=
     some ((Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet).rechtzeitig (Datum.toTag erneuert))
 
 /-- Anlass 4. März 2026: Am 4. März 2027 (Donnerstag) ist noch rechtzeitig, am 5. März nicht mehr. Anlass 14. März 2025: Der 14. März 2026 ist ein Samstag: bis dahin rechtzeitig, am Montag, 16. März, offen, am 17. März verspätet. -/
-theorem erneuerung_grenzen :
+theorem zeichen_erneuerung_grenzen :
     erneuerungRechtzeitig ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ = some .ja ∧ erneuerungRechtzeitig ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ = some .nein ∧
     erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 14⟩ = some .ja ∧ erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen ∧ erneuerungRechtzeitig ⟨2025, 3, 14⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     erneuerungRechtzeitig ⟨2023, 6, 1⟩ ⟨2024, 6, 1⟩ = none := by

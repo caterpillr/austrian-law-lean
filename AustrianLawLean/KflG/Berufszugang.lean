@@ -44,7 +44,7 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 
 ## Befunde
 
-* **Genau drei Monate Freiheitsstrafe und genau 180 Tagessätze schaden nicht nach Z 1 (`strafe_grenzen`).**
+* **Genau drei Monate Freiheitsstrafe und genau 180 Tagessätze schaden nicht nach Z 1 (`zuverlaessigkeit_strafe_grenzen`).**
 * **Ein Verkehrsleiter ist für jedes Unternehmen nötig, das keine natürliche Person ist (`verkehrsleiter_juristische_person`).**
 
 ## Nicht modelliert
@@ -56,7 +56,7 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 10a und 12 KflG (Zulassung zum Beruf des Personenkraftverkehrsunternehmers, Zuverlässigkeit, Verkehrsleiter, Befreiung von Staatsbürgerschaft und Inlandssitz) | `strafe_grenzen`, `verkehrsleiter_juristische_person`, `zulassung_braucht_alle_vier`
+-- Modultabelle: §§ 8, 9, 10a und 12 KflG (Zulassung zum Beruf des Personenkraftverkehrsunternehmers, Zuverlässigkeit, Verkehrsleiter, Befreiung von Staatsbürgerschaft und Inlandssitz) | `zuverlaessigkeit_strafe_grenzen`, `verkehrsleiter_juristische_person`, `zulassung_braucht_alle_vier`
 
 namespace AustrianLawLean.KflG.Berufszugang
 
@@ -151,7 +151,7 @@ theorem abs2_stellt_nie_fest (v : Vorgeschichte) : zuverlaessig v ≠ .ja := by
 def musterUnbescholten : Vorgeschichte := ⟨0, 0, 0, false, false, false, .nein⟩
 
 /-- Die Grenzen: genau drei Monate und genau 180 Tagessätze zählen nicht, ein Tag oder Tagessatz mehr schon; getilgt oder auskunftsbeschränkt zählt nicht. -/
-theorem strafe_grenzen :
+theorem zuverlaessigkeit_strafe_grenzen :
     strafeZaehlt { musterUnbescholten with freiheitsstrafeMonate := 3 } = false ∧ strafeZaehlt { musterUnbescholten with freiheitsstrafeMonate := 3, freiheitsstrafeRestTage := 1 } = true ∧
     strafeZaehlt { musterUnbescholten with tagessaetze := 180 } = false ∧ strafeZaehlt { musterUnbescholten with tagessaetze := 181 } = true ∧
     strafeZaehlt { musterUnbescholten with tagessaetze := 200, getilgt := true } = false ∧ strafeZaehlt { musterUnbescholten with tagessaetze := 200, auskunftBeschraenkt := true } = false := by decide

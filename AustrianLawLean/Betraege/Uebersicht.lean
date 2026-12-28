@@ -217,7 +217,7 @@ def kinderbetreuungsgeldEinkommen : Jahr → List Nat
 /-- Eigenes zu versteuerndes Einkommen eines Kindes oder einer Vollwaise im Kalenderjahr, bis zu dem die Familienbeihilfe
     ungekürzt bleibt (§ 5 Abs 1, § 6 Abs 3 FLAG), in Cent; 2027 gleich, weil die Anpassung ausgesetzt ist (§ 55 Abs 68 FLAG). -/
 def familienbeihilfeEinkommensgrenze : Jahr → List Nat
-  | _ => [100 * FLAG.Familienbeihilfe.wegfallsgrenzeEuro 0]
+  | _ => [100 * FLAG.Familienbeihilfe.einkommensgrenzeEuro]
 
 /-- Familienzeitbonus je Tag, in Cent. -/
 def familienzeitbonus : Jahr → List Nat

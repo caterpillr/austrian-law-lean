@@ -20,13 +20,13 @@ open AustrianLawLean.SchUGBKV.Aufnahme AustrianLawLean.SchUGBKV.Beurteilung Aust
     nicht: Bekommen Sie den Platz vor Bewerbern, die die Voraussetzungen erfüllen und noch warten?
     **Antwort:** Nein. Außerordentlich wird dann erst aufgenommen, wenn alle ordentlichen Bewerber untergekommen sind (§ 6 Abs 3
     SchUG-BKV). -/
-theorem frage_vorrang : ausserordentlich { muster with alleOrdentlichenAufgenommen := false } = .nein := by decide
+theorem frage_schulrecht_vorrang : ausserordentlich { muster with alleOrdentlichenAufgenommen := false } = .nein := by decide
 
 /-- **Frage:** Sie haben das Modul wiederholt und wieder ein „Nicht genügend“ bekommen. Ein Kolloquium ging schon schief, eine
     Wiederholung davon auch: Haben Sie noch einen Antritt?
     **Antwort:** Nein, nach der ersten negativen Modulwiederholung gibt es nur den ersten Antritt und eine Wiederholung
     (§ 28 Abs 1 SchUG-BKV). -/
-theorem frage_dritter_antritt : weitererAntritt .ersteWiederholungNegativ 2 = false := by decide
+theorem frage_kolloquium_dritter_antritt : weitererAntritt .ersteWiederholungNegativ 2 = false := by decide
 
 /-- **Frage:** Sie haben im vorigen Halbjahr 4 und in diesem 6 Wochenstunden abgeschlossen, ohne besondere Gründe: Endet der
     Schulbesuch?

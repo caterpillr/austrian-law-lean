@@ -128,6 +128,7 @@ import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
 import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
+import AustrianLawLean.SchUGBKV.Beurteilung
 import AustrianLawLean.SchUGBKV.Verfahren
 import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Entscheidungsfristen
@@ -232,7 +233,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -298,6 +299,7 @@ inductive Zeile
   | schulwiderspruch
   | schulbeschwerde
   | schugbkvWiderspruch
+  | schugbkvFernbleiben
   | spitalRueckstandTirol
   | spitalZinsen
   | jagdpachtBgld
@@ -591,6 +593,7 @@ def dauer : Zeile → Dauer
   | .schulwiderspruch => .tage 5
   | .schulbeschwerde => .tage 5
   | .schugbkvWiderspruch => .tage 5
+  | .schugbkvFernbleiben => .wochen 2
   | .nachschulung => .monate 4
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
@@ -1006,6 +1009,7 @@ def beginn : Zeile → Beginn
   | .schulwiderspruch => .zustellungOderVerkuendung
   | .schulbeschwerde => .zustellung
   | .schugbkvWiderspruch => .zustellungOderVerkuendung
+  | .schugbkvFernbleiben => .zustellung
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
@@ -1212,7 +1216,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
   | .bgldRettungEntschaedigung => .offen
-  | .schulwiderspruch | .schugbkvWiderspruch => .ohneHeiligabend
+  | .schulwiderspruch | .schugbkvWiderspruch | .schugbkvFernbleiben => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkWohnbelege | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
@@ -2210,6 +2214,17 @@ theorem dauer_passt_schugbkvWiderspruch :
     SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
     some (SchUGBKV.Verfahren.widerspruchsEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 12, 19⟩) =
       (frei .schugbkvWiderspruch).nachHeiligabend.map .am := by decide +kernel
+
+/-- Aufforderung wegen Fernbleibens an einer Schule für Berufstätige (§§ 32 Abs 1 Z 6 und 45 SchUG-BKV): zwei Wochen. Zustellung
+    Mittwoch, 13. Jänner 2027: Am 27. endet nichts, am 28. ohne Antwort die Eigenschaft als Studierender. Zustellung Samstag,
+    9. Jänner: Der 23. ist ein Samstag, die Frist läuft bis Montag, 25. Jänner. Der 24. Dezember bleibt der letzte Tag. -/
+theorem dauer_passt_schugbkvFernbleiben :
+    let k : Grundlagen.Fristende.Fristkalender := { freieTage := [], keineFeiertage := [] }
+    let e := fun (z h : Grundlagen.Datum) => SchUGBKV.Beurteilung.endeFernbleiben .art5 k z h false false .nein
+    (dauer .schugbkvFernbleiben).ab ⟨2027, 1, 13⟩ = ⟨2027, 1, 27⟩ ∧
+      e ⟨2027, 1, 13⟩ ⟨2027, 1, 27⟩ = .nein ∧ e ⟨2027, 1, 13⟩ ⟨2027, 1, 28⟩ = .ja ∧
+      e ⟨2027, 1, 9⟩ ⟨2027, 1, 25⟩ = .nein ∧ e ⟨2027, 1, 9⟩ ⟨2027, 1, 26⟩ = .ja ∧
+      e ⟨2026, 12, 10⟩ ⟨2026, 12, 24⟩ = .nein ∧ e ⟨2026, 12, 10⟩ ⟨2026, 12, 25⟩ = .ja := by decide +kernel
 
 /-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
 theorem frei_passt_grundverkehr :

@@ -39,8 +39,10 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Widerspruch‘ (VwGH, 1 Tref
 **Annahmen (Lesarten):** (1) Der Tag der Verkündung oder Zustellung wird nicht mitgezählt. (2) Das Ende der Widerspruchsfrist (und damit der
 Frist für das Verlangen nach § 61 Abs 3) rückt nach Art 5 EuFrÜb vom freien Tag auf den nächsten Werktag (Regel und Kalender sind
 Eingaben).
-(3) Bei den Entscheidungsfristen des § 63 lässt das Modell die Verschiebung eines Endes auf einem freien Tag offen (für die
-Schulbehörde und das Verwaltungsgericht käme § 33 Abs 2 AVG in Betracht; nicht entschieden).
+(3) Bei den Entscheidungsfristen des § 63 Abs 3 bis 5 rückt ein freies Ende nach §§ 32, 33 Abs 2 AVG: § 61 Abs 1 schließt
+das AVG nur für die Schulorgane aus, die Schulbehörde ist Verwaltungsbehörde (Art I Abs 2 Z 1 EGVG; dessen Abs 3 Z 6 nimmt nur
+die Durchführung von Prüfungen aus, nicht die Entscheidung darüber), und für das Verwaltungsgericht gilt das AVG nach § 17 VwGVG.
+Wo Art 5 EuFrÜb anders rechnet, bleibt es offen. Bei der Frist der Schulorgane (Abs 1) ist die Verschiebung offen.
 (4) Ein Widerspruch an die falsche Stelle: innerhalb der Frist `offen` (der Text nennt nur die richtige).
 
 ## Geltungsbeginn
@@ -160,50 +162,62 @@ def zustaendigkeitUebergang (fristAbgelaufen schriftlicherAntrag : Bool) (nurVer
 
 /-- @key 10010057/p63/abs3, 10010057/p63/abs4
     Ende der Entscheidungsfrist der Schulbehörde: drei Monate nach Einbringung; in den Fällen des § 62 Abs 3 drei Wochen nach
-    Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. § 61 Abs 1 schließt das AVG nur für die Schulorgane aus; ob das Ende hier nach § 33 Abs 2 AVG rückt, ist nicht entschieden (`offen`). -/
-def behoerdenfristEnde (r : Regel) (k : Fristkalender) (kolloquiumsfall : Bool) (eingang : Datum) : Ende :=
-  let t := Datum.toTag (if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3)
-  Ende.aus t (r.verschiebe k true t)
+    Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. § 61 Abs 1 schließt das AVG nur für die Schulorgane aus:
+    ein freies Ende rückt nach § 33 Abs 2 AVG (Lesart 3). -/
+def behoerdenfristEnde (kolloquiumsfall : Bool) (eingang : Datum) : Ende :=
+  endeAvgOderArt5 (if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3)
 
 /-- @key 10010057/p63/abs5
-    § 63 Abs 5: drei Monate ab Beschwerdevorlage für das Verwaltungsgericht. -/
-def gerichtsfristEnde (r : Regel) (k : Fristkalender) (vorlage : Datum) : Ende :=
-  let t := Datum.toTag (Datum.plusMonate vorlage 3)
-  Ende.aus t (r.verschiebe k true t)
+    § 63 Abs 5: drei Monate ab Beschwerdevorlage für das Verwaltungsgericht; das AVG gilt dort nach § 17 VwGVG. -/
+def gerichtsfristEnde (vorlage : Datum) : Ende :=
+  endeAvgOderArt5 (Datum.plusMonate vorlage 3)
 
 /-- 60 Ferientage schieben das Ende vom 15. Juli auf Sonntag, den 13. September 2026. -/
 example : (organfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩ 0).rechtzeitig
       (Datum.toTag ⟨2026, 7, 15⟩) = .ja ∧
     (organfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩ 60).rechtzeitig
       (Datum.toTag ⟨2026, 9, 14⟩) = .offen ∧
-    (behoerdenfristEnde .art5 { freieTage := [], keineFeiertage := [] } true ⟨2026, 7, 1⟩).rechtzeitig
-      (Datum.toTag ⟨2026, 7, 23⟩) = .nein ∧
-    (behoerdenfristEnde .art5 { freieTage := [], keineFeiertage := [] } false ⟨2026, 7, 1⟩).rechtzeitig
-      (Datum.toTag ⟨2026, 10, 1⟩) = .ja ∧
-    (gerichtsfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩).rechtzeitig
-      (Datum.toTag ⟨2026, 10, 2⟩) = .nein ∧
+    (behoerdenfristEnde true ⟨2026, 7, 1⟩).rechtzeitig (Datum.toTag ⟨2026, 7, 23⟩) = .nein ∧
+    (behoerdenfristEnde false ⟨2026, 7, 1⟩).rechtzeitig (Datum.toTag ⟨2026, 10, 1⟩) = .ja ∧
+    (behoerdenfristEnde false ⟨2026, 7, 4⟩).rechtzeitig (Datum.toTag ⟨2026, 10, 5⟩) = .ja ∧
+    (behoerdenfristEnde false ⟨2026, 7, 4⟩).rechtzeitig (Datum.toTag ⟨2026, 10, 6⟩) = .nein ∧
+    (gerichtsfristEnde ⟨2026, 7, 1⟩).rechtzeitig (Datum.toTag ⟨2026, 10, 2⟩) = .nein ∧
     zustaendigkeitUebergang true true .ja = .ja ∧ zustaendigkeitUebergang true false .ja = .nein ∧
     zustaendigkeitUebergang false true .ja = .nein ∧ zustaendigkeitUebergang true true .offen = .offen := by decide +kernel
 
 def organfristStichtag (r : Regel) (k : Fristkalender) (eingang : Datum) (ferientage : Nat) : Option Ende :=
   if Datum.le ⟨2014, 1, 1⟩ eingang then some (organfristEnde r k eingang ferientage) else none
 
-def behoerdenfristStichtag (r : Regel) (k : Fristkalender) (kolloquiumsfall : Bool) (eingang : Datum) : Option Ende :=
+def behoerdenfristStichtag (kolloquiumsfall : Bool) (eingang : Datum) : Option Ende :=
   if Datum.le ⟨2014, 1, 1⟩ eingang && (!kolloquiumsfall || Datum.lt eingang ⟨2027, 9, 1⟩) then
-    some (behoerdenfristEnde r k kolloquiumsfall eingang)
+    some (behoerdenfristEnde kolloquiumsfall eingang)
   else none
 
-def gerichtsfristStichtag (r : Regel) (k : Fristkalender) (vorlage : Datum) : Option Ende :=
-  if Datum.le ⟨2014, 1, 1⟩ vorlage then some (gerichtsfristEnde r k vorlage) else none
+def gerichtsfristStichtag (vorlage : Datum) : Option Ende :=
+  if Datum.le ⟨2014, 1, 1⟩ vorlage then some (gerichtsfristEnde vorlage) else none
 
 def zustaendigkeitStichtag (antrag : Datum) (abgelaufen schriftlich : Bool) (v : Wertung) : Option Wertung :=
   if Datum.le ⟨2014, 1, 1⟩ antrag then some (zustaendigkeitUebergang abgelaufen schriftlich v) else none
 
 example : (organfristStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩ 0).isNone = true ∧
-    (behoerdenfristStichtag .art5 { freieTage := [], keineFeiertage := [] } true ⟨2027, 9, 1⟩).isNone = true ∧
-    (behoerdenfristStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2027, 9, 1⟩).isSome = true ∧
-    (gerichtsfristStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩).isNone = true ∧
+    (behoerdenfristStichtag true ⟨2027, 9, 1⟩).isNone = true ∧
+    (behoerdenfristStichtag false ⟨2027, 9, 1⟩).isSome = true ∧
+    (gerichtsfristStichtag ⟨2013, 12, 31⟩).isNone = true ∧
     zustaendigkeitStichtag ⟨2013, 12, 31⟩ true true .ja = none ∧ zustaendigkeitStichtag ⟨2014, 1, 1⟩ true true .ja = some .ja := by
+  decide +kernel
+
+/-- Grenzen der Entscheidungsfristen und ihrer Stichtage: drei Wochen ab 1. Juli 2026 bis 22. Juli, drei Monate bis 1. Oktober;
+    Antrag und Vorlage ab 1. Jänner 2014, der Kolloquiumsfall nur bis 31. August 2027. -/
+example :
+    (behoerdenfristEnde true ⟨2026, 7, 1⟩).rechtzeitig (Datum.toTag ⟨2026, 7, 22⟩) = .ja ∧
+    (gerichtsfristEnde ⟨2026, 7, 1⟩).rechtzeitig (Datum.toTag ⟨2026, 10, 1⟩) = .ja ∧
+    (behoerdenfristStichtag true ⟨2026, 7, 1⟩).map (·.rechtzeitig (Datum.toTag ⟨2026, 7, 23⟩)) = some .nein ∧
+    (behoerdenfristStichtag false ⟨2026, 7, 1⟩).map (·.rechtzeitig (Datum.toTag ⟨2026, 7, 23⟩)) = some .ja ∧
+    (behoerdenfristStichtag false ⟨2014, 1, 1⟩).isSome = true ∧
+    (behoerdenfristStichtag false ⟨2013, 12, 31⟩).isNone = true ∧
+    (behoerdenfristStichtag true ⟨2027, 8, 31⟩).isSome = true ∧
+    (gerichtsfristStichtag ⟨2014, 1, 1⟩).isSome = true ∧
+    (gerichtsfristStichtag ⟨2026, 7, 1⟩).map (·.rechtzeitig (Datum.toTag ⟨2026, 10, 2⟩)) = some .nein := by
   decide +kernel
 
 end AustrianLawLean.SchUGBKV.Verfahren

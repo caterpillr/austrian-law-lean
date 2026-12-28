@@ -263,18 +263,23 @@ def unterhaltVorbehalt (w : AnspruchLage) : Grund → Wertung
   | .erwerbsunfaehig _ => .ja
   | _ => if vollwaise w.vater w.mutter && (w.unterhaltGanzOeffentlich || w.strafvollzug) then .offen else .ja
 
-def aufenthaltErgebnis : Ausland.Aufenthalt → Wertung
-  | .inland | .ewrStaat => .ja
+/-- Der Ort: § 6 Abs 1 lit a mit § 2 Abs 8 verlangt Wohnsitz oder gewöhnlichen Aufenthalt und Lebensmittelpunkt im Inland
+    (`inland`), § 5 Abs 3 schließt den ständigen Aufenthalt im Ausland aus. Für den EWR hält § 53 Abs 1 Satz 2 den Aufenthalt
+    dem Inland gleich, aber nur ‚nach Maßgabe‘ der Koordinierung (Verordnung (EG) 883/2004, für die Schweiz über das
+    Freizügigkeitsabkommen mit der EU): fehlen dort die Inlandsmerkmale, bleibt es offen. -/
+def aufenthaltErgebnis (inland : Bool) : Ausland.Aufenthalt → Wertung
+  | .inland => Wertung.ofBool inland
+  | .ewrStaat => if inland then .ja else .offen
   | .schweiz => .offen
   | .drittstaat => .nein
 
-/-- Die gemeinsamen Voraussetzungen des Abs 1 mit § 5 Abs 3; der EWR-Aufenthalt steht dem Inland gleich (§ 53 Abs 1 Satz 2), für
-    die Schweiz bleibt es offen.
+/-- Die gemeinsamen Voraussetzungen des Abs 1 mit § 5 Abs 3; der EWR-Aufenthalt wird nach § 53 Abs 1 Satz 2 nicht wie ein
+    Drittstaat behandelt.
 
     @key 10008220/p53/abs1/satz2 -/
 def abs1 (w : AnspruchLage) (p : Person) : Wertung :=
-  (Wertung.ofBool (w.wohnsitzOderAufenthaltInland && w.staatsangehoerigkeitErfuellt && !w.unterhaltVomEhegattenZuLeisten &&
-  !w.andererPersonZuGewaehren && w.lebensmittelpunktInland)).und (aufenthaltErgebnis p.aufenthalt)
+  (Wertung.ofBool (w.staatsangehoerigkeitErfuellt && !w.unterhaltVomEhegattenZuLeisten && !w.andererPersonZuGewaehren)).und
+    (aufenthaltErgebnis (w.wohnsitzOderAufenthaltInland && w.lebensmittelpunktInland) p.aufenthalt)
 
 /-- § 2 Abs 10 Satz 2 und 3: Grundversorgung schließt aus; bei erheblicher Behinderung offen. -/
 def grundversorgungErgebnis (w : AnspruchLage) (erheblichBehindert : Bool) : Wertung :=
@@ -443,7 +448,9 @@ example :
 /-- Die gemeinsamen Voraussetzungen: andere Person bekommt die Beihilfe, Ehegattenunterhalt, kein Inland: `nein`. Ein
     Kind, dessen Eltern nicht überwiegend zahlen, steht wie die Waise; zahlen sie überwiegend, nicht. Vollwaise im
     Strafvollzug `offen`; ständiger Aufenthalt im Drittstaat `nein`, im EWR wie im Inland, in der Schweiz `offen`; Grundversorgung bei erheblicher Behinderung `offen`. Ausländische Beihilfe:
-    Drittstaat `nein`, Schweiz `offen`. Voll öffentlich erhalten: bei der Vollwaise `offen`, sonst `nein`. -/
+    Drittstaat `nein`, Schweiz `offen`. Voll öffentlich erhalten: bei der Vollwaise `offen`, sonst `nein`. Wer in einem
+    EWR-Staat oder der Schweiz studiert und keinen Wohnsitz im Inland hat (etwa eine Vollwaise in Deutschland), bekommt
+    `offen`, nicht `nein`; im Drittstaat bleibt es `nein`. -/
 example :
     let g : Grund := .ausbildung musterStudium
     let k : AnspruchLage := { musterWaise with vater := .lebtBekannt, mutter := .lebtBekannt }
@@ -457,6 +464,10 @@ example :
     anspruch musterLage musterWaise ⟨false, .drittstaat⟩ g = some .nein ∧
     anspruch musterLage musterWaise ⟨false, .ewrStaat⟩ g = some .ja ∧
     anspruch musterLage musterWaise ⟨false, .schweiz⟩ g = some .offen ∧
+    anspruch musterLage { musterWaise with wohnsitzOderAufenthaltInland := false, lebensmittelpunktInland := false }
+      ⟨false, .ewrStaat⟩ g = some .offen ∧
+    anspruch musterLage { musterWaise with wohnsitzOderAufenthaltInland := false } ⟨false, .schweiz⟩ g = some .offen ∧
+    anspruch musterLage { musterWaise with wohnsitzOderAufenthaltInland := false } ⟨false, .drittstaat⟩ g = some .nein ∧
     anspruch musterLage { musterWaise with grundversorgung := true } musterBehindert g = some .offen ∧
     anspruch musterLage { musterWaise with auslandsbeihilfeAnspruch := some .drittstaat } musterPerson g = some .nein ∧
     anspruch musterLage { musterWaise with auslandsbeihilfeAnspruch := some .euEwrSchweiz } musterPerson g = some .offen ∧

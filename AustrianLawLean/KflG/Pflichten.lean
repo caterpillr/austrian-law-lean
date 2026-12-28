@@ -220,7 +220,7 @@ def beschwerdeZulaessig (verstossGegenVO181 : Wertung) (befasst einigungGescheit
   some (Wertung.und verstossGegenVO181 (Wertung.und (Wertung.ofBool befasst) (Wertung.oder (Wertung.ofBool einigungGescheitert) (Wertung.und (match antwortAm with | none => Wertung.ja | some a => (ende.rechtzeitig (Datum.toTag a)).nicht) (ende.rechtzeitig (Datum.toTag tag)).nicht))))
 
 /-- Eingang am 10. März 2026: Am 10. Juni ist die Frist noch offen, am 11. Juni darf man sich beschweren. Ohne Befassung des Unternehmens oder ohne behaupteten Verstoß gegen die Verordnung nie. Vor der Fassung `none`. -/
-theorem beschwerde_grenzen :
+theorem fahrgastbeschwerde_grenzen :
     beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .nein ∧ beschwerdeZulaessig .ja true false none ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja ∧
     beschwerdeZulaessig .ja true true (some ⟨2026, 3, 15⟩) ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ = some .ja ∧
     beschwerdeZulaessig .ja true false (some ⟨2026, 6, 10⟩) ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧

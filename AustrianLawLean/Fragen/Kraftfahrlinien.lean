@@ -27,7 +27,7 @@ theorem frage_taxi_anwerben : Haltestellen.haltestellennutzungAm ⟨2026, 3, 1�
 theorem frage_schild_abstand :
     Haltestellen.zeichenPruefung ⟨2026, 3, 1⟩ { Haltestellen.musterZeichen with abstandFahrbahnCm := 20 } = some .mangelhaft := by decide
 
-/-- **Frage:** Der Buslinie wurde die Haltestelle aufgelassen. Muss das Unternehmen das Schild entfernen?
+/-- **Frage:** Eine Haltestelle Ihrer Linie wurde aufgelassen. Müssen Sie das Schild entfernen?
 **Antwort:** Ja, wenn es nicht zu einem Übergang der Genehmigung nach § 33 Abs 1b gekommen ist (§ 34 Abs 4 KflG). -/
 theorem frage_schild_entfernen : Haltestellen.zeichenpflicht ⟨2026, 3, 1⟩ false true false false = some .entfernen := by decide
 
@@ -38,7 +38,7 @@ theorem frage_tod_fortbetrieb : Erloeschen.erlischtAm ⟨2026, 3, 1⟩ (.tod tru
 
 /-- **Frage:** Kann ein Unternehmen seine Kraftfahrlinienkonzession einfach verkaufen?
 **Antwort:** Offen. § 28 Abs 3 regelt nur Umgründungen wie Verschmelzung und Spaltung; über den bloßen Verkauf sagt die Bestimmung nichts. -/
-theorem frage_verkauf : Erloeschen.uebertragungAm ⟨2026, 3, 1⟩ .verkauf .ja true = some .nichtGeregelt := by decide
+theorem frage_konzession_verkauf : Erloeschen.uebertragungAm ⟨2026, 3, 1⟩ .verkauf .ja true = some .nichtGeregelt := by decide
 
 /-- **Frage:** Ich habe mich wegen einer Busfahrt beim Unternehmen beschwert und mein Fahrgastrecht aus der EU-Busverordnung 181/2011 sei verletzt worden, und seit über drei Monaten nichts gehört. Kann ich zur Agentur für Passagier- und Fahrgastrechte gehen?
 **Antwort:** Ja, nach Ablauf von drei Monaten ab Eingang ohne endgültige Antwort. Dieser Weg steht nur bei behaupteten Verstößen gegen die VO (EU) Nr. 181/2011 offen (§ 32b Abs 1 und 2 KflG). -/
