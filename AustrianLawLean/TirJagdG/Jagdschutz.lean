@@ -68,9 +68,38 @@ Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dien
   (Frist von vier Wochen, Widerruf).
 * § 33 außer den Zulassungsvoraussetzungen und der Wiederholung (Prüfungskommission, Prüfungsgegenstände, Gebühren).
 * § 33a Abs 3 bis 5 (Anerkennung, Verlängerung der Frist, Verordnung), § 34 Abs 3, 4, 7 und 8 (Angelobung, Ausweis).
-* § 35 Abs 3 (Anhaltung und Behandlung Festgenommener) über die Freilassung hinaus.
+* § 35 Abs 3 (Übergabe, Freilassung und Belehrung Festgenommener) und Abs 4 (kein Schadenersatz).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 10000088/p31/abs1: Bestellung durch die Behörde auf Vorschlag, gemeinsames Organ und Aufforderung zum Vorschlag (angemessene Frist): Verfahren, nicht gerechnet.
+* @nicht-modelliert 10000088/p32/abs1: Voraussetzungen lit. a bis c, f und g nicht gerechnet; lit. d in `verlaesslich`, lit. e in `fachlichGeeignet`.
+* @nicht-modelliert 10000088/p33/abs1: Ausbildungslehrgänge des Jägerverbandes: Organisation.
+* @nicht-modelliert 10000088/p33/abs1a: Ersatz des Lehrganges bei außergewöhnlichen Umständen: Beschluss und Genehmigung.
+* @nicht-modelliert 10000088/p33/abs2: Prüfungskommission.
+* @nicht-modelliert 10000088/p33/abs3: Mitglieder der Prüfungskommission.
+* @nicht-modelliert 10000088/p33/abs4: Ende und Widerruf des Kommissionsamtes.
+* @nicht-modelliert 10000088/p33/abs7: Zuständigkeit für die Zulassung zur Prüfung.
+* @nicht-modelliert 10000088/p33/abs8: Teile der Prüfung (Prüfungsordnung).
+* @nicht-modelliert 10000088/p33/abs9: Beurteilungsstufen der Prüfung.
+* @nicht-modelliert 10000088/p33/abs10: Teilprüfung bis zum folgenden Kalenderjahr: nicht gerechnet, siehe „Nicht modelliert“.
+* @nicht-modelliert 10000088/p33/abs12: Verordnungsermächtigung.
+* @nicht-modelliert 10000088/p33/abs13: Entschädigung und Prüfungsgebühr, deren Höhe die Verordnung bestimmt.
+* @nicht-modelliert 10000088/p33/abs14: Verordnungsermächtigung zum Ersatz der Prüfung.
+* @nicht-modelliert 10000088/p33/abs15: Ergänzungsprüfung nach einer Verordnung nach Abs. 14.
+* @nicht-modelliert 10000088/p33a/abs1: Veranstaltungen des Jägerverbandes und Teilnahmeberechtigung: Organisation.
+* @nicht-modelliert 10000088/p33a/abs3: Anerkennung anderer Veranstaltungen nach Gleichwertigkeit.
+* @nicht-modelliert 10000088/p33a/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 10000088/p34/abs3: Angelobung, Abzeichen und Ausweis.
+* @nicht-modelliert 10000088/p34/abs4: Tragen des Abzeichens und Vorweisen des Ausweises.
+* @nicht-modelliert 10000088/p34/abs5: Sinngemäße Geltung für den selbst bestellten Jagdausübungsberechtigten: Die Funktionen unterscheiden nicht, wer bestellt ist.
+* @nicht-modelliert 10000088/p34/abs6: Widerrufsgründe: nicht gerechnet.
+* @nicht-modelliert 10000088/p34/abs7: Rückstellung von Abzeichen und Ausweis.
+* @nicht-modelliert 10000088/p34/abs8: Verordnungsermächtigung.
+* @nicht-modelliert 10000088/p35/abs3: Übergabe, Freilassung und Belehrung Festgenommener: nicht gerechnet.
+* @nicht-modelliert 10000088/p35/abs4: Kein Schadenersatz für rechtmäßig getötete Tiere und Verständigung der Eigentümer: nicht gerechnet.
 -/
 
 -- Modultabelle: §§ 31 bis 35 und 33a TJG 2004 | `berufsjaeger_grenzen`, `katze_grenze`
@@ -96,7 +125,8 @@ def ab2023 : Datum := ⟨2023, 4, 1⟩
 /-- § 31 Abs 2 und 3: Ist für ein Jagdgebiet ein Berufsjäger zu bestellen? Über 3 000 Hektar immer; über 2 000 Hektar, wenn
     wenigstens 1 500 Hektar Wald sind. Mehr Wald als Fläche ist eine unmögliche Eingabe (`none`). `abgesehen`: die Bezirksverwaltungsbehörde hat nach Abs 3 mit Feststellungsbescheid
     abgesehen (ihr Ermessen). Die Teilverpachtung oder teilweise Selbstbewirtschaftung ändert nichts (Abs 2 letzter Satz).
-    @key 10000088/p31/abs2 -/
+    @key 10000088/p31/abs2
+    @key 10000088/p31/abs3 -/
 def berufsjaegerPflicht (hektar wald : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag ab2025 || decide (hektar < wald) then none
   else some (!abgesehen && (decide (3000 < hektar) || (decide (2000 < hektar) && decide (1500 ≤ wald))))
@@ -157,7 +187,8 @@ def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) :
     `fristBeginn`: Tag, ab dem die drei Jahre laufen (**Lesart:** die Bestellung, danach die letzte erfüllte Frist; der Text
     nennt den Beginn nicht). `stunden`: seither besucht. `verlaengertBis`: Ende einer Verlängerung nach Abs 4. Erst nach Ablauf
     der Frist (Jahrestag bzw. Verlängerung) ist sie verletzt. `none` vor dem 20. August 2024.
-    @key 10000088/p33a/abs2 -/
+    @key 10000088/p33a/abs2
+    @key 10000088/p33a/abs4 -/
 def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (tag : Datum) : Option Bool :=
   if Datum.lt tag ab2024August then none
   else
@@ -184,7 +215,8 @@ def berufsjaegerZulassung (alter : Nat) (karte lehre waldaufseherKenntnisse lehr
   else some (decide (18 ≤ alter) && karte && lehre && waldaufseherKenntnisse && lehrgang && ersteHilfe)
 
 /-- § 33 Abs 11: Sowohl ein Prüfungsgegenstand als auch die ganze Prüfung höchstens zweimal wiederholen. `antritte` sind die
-    bisherigen Antritte (der erste ist keine Wiederholung). -/
+    bisherigen Antritte (der erste ist keine Wiederholung).
+    @key 10000088/p33/abs11 -/
 def wiederholungZulaessig (antritte : Nat) (tag : Datum) : Option Bool :=
   if Datum.lt tag ab2023 then none else some (decide (antritte ≤ 2))
 

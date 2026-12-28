@@ -74,6 +74,9 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000850/p34/abs3: Verzeichnis der Bezirksverwaltungsbehörde und Meldung von Veränderungen ohne Frist in Tagen.
 * @nicht-modelliert 20000850/p34/abs8: Verordnungsermächtigung; die Zulassung zur Prüfung (nur Pächterfähige) ist nicht modelliert.
 * @nicht-modelliert 20000850/p34/abs10: Weiterbildungskurse und Verordnungsermächtigung.
+* @nicht-modelliert 20000850/p34/abs1: Pflicht zur Namhaftmachung und Meldepflichten ohne Zahl oder Frist.
+* @nicht-modelliert 20000850/p82f/abs2: Übergang für Jagdgebietsfeststellungen: kein Jagdschutz.
+* @nicht-modelliert 20000850/p82f/abs3: Übergang für Verpachtungen: kein Jagdschutz.
 -/
 
 -- Modultabelle: §§ 34, 35, 82f Stmk JagdG | `kurs_grenze`, `ersatz_grenze`

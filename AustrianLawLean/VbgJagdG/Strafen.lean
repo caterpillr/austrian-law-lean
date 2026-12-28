@@ -35,6 +35,12 @@ Trophäen vor dem Verfall (zu früheren Fassungen). Keiner ändert die Höchstbe
 * Verjährung (§ 31 VStG), Strafbemessung und Verschulden; Abs 3 (aufgehoben), Abs 6 (Widmung).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 20000567/p68/abs3: Aufgehoben.
+* @nicht-modelliert 20000567/p68/abs5: Versuch ist strafbar: Es gilt derselbe Rahmen, eine eigene Rechenregel nennt der Text nicht.
+* @nicht-modelliert 20000567/p68/abs6: Widmung der Geldstrafen und Erlöse an die Gemeinde.
 -/
 
 -- Modultabelle: § 68 Vlbg. JagdG | `rahmen_grenze`
