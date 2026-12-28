@@ -41,9 +41,11 @@ nachgereicht wird.“
 
 ## Geltungsbeginn
 
-§§ 50 und 52 gelten in der modellierten Fassung seit dem 14. September 2026 (§ 69a Abs 11; § 50 Abs 2 lit. c und Abs 4 wurden
-schon mit 1. September 2024 geändert, § 69a Abs 8); § 51 seit dem 1. September 2020 (§ 69 Abs 2). Für frühere Stichtage
-antworten die Funktionen `none`; die früheren Fassungen sind nicht verglichen. § 68c Abs 4: In gemeindeeigenen und betrieblichen
+§ 50 Abs 2 lit. c, Abs 3 Satz 3 und Abs 4 gelten in der modellierten Fassung seit dem 14. September 2026 (§ 69a Abs 11);
+§ 50 Abs 3 Satz 1 und 4 seit dem 11. September 2023 (Abs 4); § 52 Abs 5 und 9 sind seit 2020 nicht geändert, die
+Bewilligung wird wegen § 52 Abs 3 und § 42 Abs 4 lit. b ab dem 1. September 2024 beantwortet (Abs 8); § 51 gilt seit dem
+1. September 2020 (§ 69 Abs 2). Für frühere Stichtage antworten die Funktionen `none`; die früheren Fassungen sind nicht
+verglichen. § 68c Abs 4: In gemeindeeigenen und betrieblichen
 Räumen darf vom Erfordernis getrennter Räume abgegangen werden, die Bewilligung nur befristet bis 30. September 2027.
 
 ## Lesarten
@@ -70,8 +72,8 @@ Entscheidung zu §§ 50 bis 52.
 ## Nicht modelliert
 
 * § 50 Abs 1 und Abs 5 bis 7 (Formen der Tätigkeit, Wochenenden, Ferien und Zeiten nach Vereinbarung), § 51 Abs 1, 6 bis 8.
-* § 51 Abs 5: die Bewilligung einer „geringfügigen“ Überschreitung bis zum Ende des 6. Monats oder bei längerer Vertretung ist
-  Ermessen ohne Zahl; die Funktion antwortet dann `offen`, wenn ein Bescheid behauptet wird.
+* § 51 Abs 5 Satz 1: das Ausmaß der „geringfügigen“ Überschreitung; eine solche Bewilligung ist nur als Eingabe
+  `mehrBewilligt` erfasst (Ergebnis dann `offen`).
 * § 52 Abs 4, 6 bis 8 (Antrag, Strafregisterauskunft, Anzeigen) und die weiteren Voraussetzungen der Räume (§ 42 Abs 4) außer der
   Mindestfläche von 30 Quadratmetern.
 * Die Aufsichtspflicht der Tageseltern (§ 51 Abs 7) und die Förderung nach dem StKBFG 2019.
@@ -100,16 +102,20 @@ inductive Phase where
 
 /-- Die Belegung einer Tagesmutter oder eines Tagesvaters. -/
 structure Belegung where
-  /-- Eingeschriebene und anwesende Tageskinder. -/
+  /-- Eingeschriebene (zu den vereinbarten Zeiten auch abwesende) und anwesende Tageskinder. -/
   tageskinder : Nat
   /-- Eigene Kinder und Enkelkinder bis 14 Jahre. -/
   eigene : Nat
-  /-- Darunter anwesende Kinder unter drei Jahren, Tageskinder und eigene. -/
+  /-- Darunter Kinder unter drei Jahren, für die Tabelle (Abs 2 und 3). -/
   unterDrei : Nat
   /-- Darunter Kinder mit besonderen Erziehungsansprüchen. -/
   besondere : Nat
   /-- In den Ferien ohne Neuaufnahme von Tageskindern. -/
   ferienOhneNeuaufnahme : Bool
+  /-- Gleichzeitig anwesende Kinder, Tageskinder, eigene und Enkelkinder (Abs 4). -/
+  anwesend : Nat
+  /-- Darunter anwesende Kinder unter drei Jahren (Abs 4). -/
+  unterDreiAnwesend : Nat
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 2 und 3: Höchstzahl (Tageskinder, gesamt) je Phase und dem Umstand, ob ein Kind unter drei oder mit besonderen
@@ -135,30 +141,40 @@ def phaseOffen (phase : Phase) (stichtag beginn : Datum) (begruendet : Wertung) 
 /-- § 51 Abs 4: die zusätzlichen Grenzen. -/
 def abs4Eingehalten (b : Belegung) : Bool :=
   decide (b.besondere ≤ 2) &&
-  (decide (b.tageskinder + b.eigene ≤ 4) ||
-    decide (b.unterDrei ≤ (if b.ferienOhneNeuaufnahme then 4 else 3)))
+  (decide (b.anwesend ≤ 4) ||
+    decide (b.unterDreiAnwesend ≤ (if b.ferienOhneNeuaufnahme then 4 else 3)))
+
+/-- Passen die Zahlen der Belegung zueinander (Anwesende und Teilmengen nie über der Gesamtzahl)? -/
+def schluessig (b : Belegung) : Bool :=
+  decide (b.anwesend ≤ b.tageskinder + b.eigene) && decide (b.unterDrei ≤ b.tageskinder + b.eigene) &&
+  decide (b.unterDreiAnwesend ≤ b.unterDrei) && decide (b.unterDreiAnwesend ≤ b.anwesend) &&
+  decide (b.besondere ≤ b.tageskinder + b.eigene)
 
 /-- Die Zahlen der Belegung passen in die Tabelle der Phase. -/
 def inTabelle (phase : Phase) (b : Belegung) : Bool :=
   let (t, g) := tabelle phase (decide (0 < b.unterDrei) || decide (0 < b.besondere))
   decide (b.tageskinder ≤ t) && decide (b.tageskinder + b.eigene ≤ g)
 
-/-- § 51: Ist die Belegung zulässig? `bescheid` ist eine Einschränkung der Höchstzahl der Tageskinder (Abs 5 Satz 2); `none` vor
-dem 1. September 2020. Ergibt die Tabelle der gewählten Phase „nein“, weil nur die Phase nicht feststeht, ist die Antwort
-`offen`. Die Ausnahmebewilligung nach Abs 5 Satz 1 ist Ermessen und nicht gerechnet.
+/-- § 51: Ist die Belegung zulässig? `bescheid` ist eine Einschränkung der Höchstzahl der Tageskinder (Abs 5 Satz 2),
+`mehrBewilligt` eine bewilligte „geringfügige“ Überschreitung nach Abs 5 Satz 1 (bis zum Ende des 6. Monats oder bei mehr als
+zwei Wochen Vertretung; ihr Ausmaß ist nicht gerechnet, daher `offen`). `none` vor dem 1. September 2020 und bei
+widersprüchlichen Zahlen; die Ferienerleichterung des Abs 4 gibt es nicht zugleich mit der Spalte „Schuljahr“.
 @key 20001503/p51/abs2
 @key 20001503/p51/abs3
 @key 20001503/p51/abs4 -/
 def belegungZulaessig (stichtag beginn : Datum) (phase : Phase) (begruendet : Wertung) (bescheid : Option Nat)
-    (b : Belegung) : Option Wertung :=
-  if Datum.lt stichtag ⟨2020, 9, 1⟩ then none
+    (mehrBewilligt : Bool) (b : Belegung) : Option Wertung :=
+  let satz1 := mehrBewilligt &&
+    (Datum.lt stichtag (Datum.plusMonate beginn 6) || (match phase with | .vertretung t => decide (14 < t) | _ => false))
+  if Datum.lt stichtag ⟨2020, 9, 1⟩ || !schluessig b || (b.ferienOhneNeuaufnahme && decide (phase = .schuljahr)) then none
   else if !abs4Eingehalten b then some .nein
   else if (match bescheid with | some n => decide (n < b.tageskinder) | none => false) then some .nein
   else if inTabelle .regel b then some .ja
-  else if inTabelle phase b then some (phaseOffen phase stichtag beginn begruendet)
-  else some .nein
+  else
+    let w := if inTabelle phase b then phaseOffen phase stichtag beginn begruendet else .nein
+    some (if w = .nein && satz1 then .offen else w)
 
-/-- § 50 Abs 2 lit. c: Gemeindeeigene Räume. `personen` sind die Tageseltern, `kinder` die Tageskinder je Person (die
+/-- § 50 Abs 2 lit. c: Gemeindeeigene Räume; die übrigen Anforderungen des § 42 Abs 4 lit. b sind nicht geprüft. `personen` sind die Tageseltern, `kinder` die Tageskinder je Person (die
 größte), `gesamt` alle am Standort; `ueberschreitungBewilligt` ist die Bewilligung nach Satz 2; „ja“ heißt, dass § 50 nicht entgegensteht (die Bewilligung nach
 § 52 bleibt nötig); widersprechen sich die Zahlen (`gesamt` über `personen` mal `kinder`), ist die Antwort `none`; `raeumeGetrennt` sind die
 getrennten Räume, `befreiungBis` eine befristete Erleichterung nach § 68c Abs 4. `none` vor dem 14. September 2026.
@@ -186,7 +202,7 @@ ebenso vor dem 14. September 2026.
 @key 20001503/p50/abs3/satz5-9 -/
 def betriebstageseltern (stichtag : Datum) (personen jePerson gesamt betriebskinder : Nat)
     (ueberschreitungBewilligt kurzfristig externeAufnahme raeumeErfuellt : Bool) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 9, 14⟩ || decide (personen * jePerson < gesamt) then none
+  if Datum.lt stichtag ⟨2026, 9, 14⟩ || decide (personen * jePerson < gesamt) || decide (gesamt < betriebskinder) then none
   else
     let grenze := if ueberschreitungBewilligt then 6 else 4
     if !raeumeErfuellt || decide (grenze < jePerson) || (decide (2 ≤ personen) && decide (betriebskinder < 5)) then
@@ -200,22 +216,24 @@ def betriebstageseltern (stichtag : Datum) (personen jePerson gesamt betriebskin
 mangels Zahl nicht stattfindet (bis vier); in der Ferienbetreuung einer stillgelegten Einrichtung, die die Mindestzahl der
 Personalförderung nicht erreicht, höchstens acht je Einrichtung und vier je Person. `ganztagNichtMoeglich`: In Krippe,
 Kindergarten, Hort, Kinderhaus, Alterserweiterter Gruppe oder Heilpädagogischem Kindergarten kann die Ganztagsbetreuung
-wegen zu geringer Kinderzahl nicht stattfinden. `true` heißt, dass Abs 3 nicht entgegensteht. `none` vor dem
-14. September 2026.
+wegen zu geringer Kinderzahl nicht stattfinden. `true` heißt, dass Abs 3 nicht entgegensteht. `none` in den
+Ferien vor dem 14. September 2026, sonst vor dem 11. September 2023.
 @key 20001503/p50/abs3/satz1-4 -/
 def inEinrichtung (stichtag : Datum) (ferienStillgelegt ganztagNichtMoeglich mindestzahlNichtErreicht : Bool)
     (jePerson gesamt : Nat) :
     Option Bool :=
-  if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
+  if Datum.lt stichtag (if ferienStillgelegt then ⟨2026, 9, 14⟩ else ⟨2023, 9, 11⟩) then none
   else if ferienStillgelegt then
     some (mindestzahlNichtErreicht && decide (jePerson ≤ 4) && decide (gesamt ≤ 8))
   else some (ganztagNichtMoeglich && decide (gesamt ≤ 4) && decide (jePerson ≤ gesamt))
 
 /-- Die Lage eines Antrags auf Betreuungsbewilligung (§ 52). -/
 structure Antrag where
-  /-- Ausstellungstag der Strafregisterbescheinigung. -/
+  /-- Ausstellungstag der ältesten Strafregisterbescheinigung: Bewerberin oder Bewerber und alle im gemeinsamen Haushalt. -/
   strafregister : Datum
-  /-- Verlässlichkeit nach Bescheinigung und Sonderauskunft (Abs 5 lit. b sublit. bb, Abs 6). -/
+  /-- Abgehen von den 30 Quadratmetern in begründeten Fällen (§ 42 Abs 6; Lesart: gilt auch für Tageseltern). -/
+  abgehen : Wertung
+  /-- Verlässlichkeit aller dieser Personen nach Bescheinigung und Sonderauskunft (Abs 5 lit. b sublit. bb, Abs 6). -/
   verlaesslich : Wertung
   /-- Fläche für die Kinder in Quadratmetern ohne Sanitär- und Abstellräume. -/
   flaecheM2 : Nat
@@ -232,16 +250,15 @@ structure Antrag where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 5: Ist die Bewilligung zu erteilen? Die Strafregisterbescheinigung darf am Tag der Entscheidung nicht älter als drei
-Monate sein; 30 Quadratmeter (§ 42 Abs 4); Ausbildung oder Nachreichung (Abs 9). `none` vor dem 14. September 2026.
+Monate sein; 30 Quadratmeter (§ 42 Abs 4); Ausbildung oder Nachreichung (Abs 9). `none` vor dem 1. September 2024.
 @key 20001503/p52/abs5
 @key 20001503/p52/abs9 -/
 def bewilligungZuErteilen (stichtag : Datum) (a : Antrag) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
+  if Datum.lt stichtag ⟨2024, 9, 1⟩ then none
   else
-    let fest := Datum.le stichtag (Datum.plusMonate a.strafregister 3) && decide (30 ≤ a.flaecheM2) &&
-      (a.ausbildung || a.nachreichung)
-    some (Wertung.und (.ofBool fest)
-      (Wertung.und a.verlaesslich (Wertung.und a.gesund (Wertung.und a.eigeneKinderVersorgt a.raeumeSonst))))
+    let fest := Datum.le stichtag (Datum.plusMonate a.strafregister 3) && (a.ausbildung || a.nachreichung)
+    some (Wertung.und (.ofBool fest) (Wertung.und (if 30 ≤ a.flaecheM2 then .ja else a.abgehen)
+      (Wertung.und a.verlaesslich (Wertung.und a.gesund (Wertung.und a.eigeneKinderVersorgt a.raeumeSonst)))))
 
 /-! ## Beispiele -/
 
@@ -282,39 +299,44 @@ def beispielSechsterMonat : Datum := ⟨2026, 9, 2⟩
 /-- Ein vollständiger Antrag. -/
 def musterAntrag : Antrag :=
   { strafregister := ⟨2027, 1, 15⟩, flaecheM2 := 30, ausbildung := true, nachreichung := false,
-    verlaesslich := .ja, gesund := .ja, eigeneKinderVersorgt := .ja, raeumeSonst := .ja }
+    abgehen := .nein, verlaesslich := .ja, gesund := .ja, eigeneKinderVersorgt := .ja, raeumeSonst := .ja }
 
 /-! ## Sätze -/
 
 /-- Höchstzahlen: regulär vier Tageskinder und sechs gesamt; mit einem Kind unter drei vier insgesamt; ab dem 7. Monat in
 begründeten Fällen fünf, in den Ferien sechs. -/
 theorem stmk_tageseltern_hoechstzahlen :
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨4, 2, 0, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨5, 0, 0, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨4, 3, 0, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨3, 1, 1, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨4, 1, 1, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielErfahren .schuljahr .ja none ⟨5, 2, 0, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielSechsterMonat .schuljahr .ja none ⟨5, 2, 0, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielErfahren .schuljahr .offen none ⟨5, 2, 0, 0, false⟩ = some .offen ∧
-    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none ⟨6, 2, 0, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielErfahren (.vertretung 14) .ja none ⟨6, 0, 0, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielErfahren (.vertretung 15) .ja none ⟨6, 0, 0, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none ⟨6, 3, 0, 0, false⟩ = some .nein := by
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 2, 0, 0, false, 6, 0⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨5, 0, 0, 0, false, 5, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 3, 0, 0, false, 7, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨3, 1, 1, 0, false, 4, 1⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 1, 1, 0, false, 5, 1⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielErfahren .schuljahr .ja none false ⟨5, 2, 0, 0, false, 7, 0⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielSechsterMonat .schuljahr .ja none false ⟨5, 2, 0, 0, false, 7, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielErfahren .schuljahr .offen none false ⟨5, 2, 0, 0, false, 7, 0⟩ = some .offen ∧
+    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none false ⟨6, 2, 0, 0, false, 8, 0⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielErfahren (.vertretung 14) .ja none false ⟨6, 0, 0, 0, false, 6, 0⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielErfahren (.vertretung 15) .ja none false ⟨6, 0, 0, 0, false, 6, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none false ⟨6, 3, 0, 0, false, 9, 0⟩ = some .nein := by
   decide
 
 /-- Die Zusatzgrenzen: höchstens zwei Kinder mit besonderen Erziehungsansprüchen; bei mehr als vier anwesenden höchstens drei
 unter drei Jahren, in den Ferien ohne Neuaufnahme vier. Die Einschränkung durch Bescheid gilt immer. -/
 theorem stmk_tageseltern_zusatz :
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨4, 0, 0, 3, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none ⟨6, 0, 4, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none ⟨6, 0, 4, 0, true⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none ⟨6, 0, 5, 0, true⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen none ⟨4, 0, 4, 0, false⟩ = some .ja ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen (some 3) ⟨4, 0, 0, 0, false⟩ = some .nein ∧
-    belegungZulaessig beispielStichtag beispielNeu .regel .offen (some 3) ⟨3, 0, 0, 0, false⟩ = some .ja ∧
-    belegungZulaessig ⟨2020, 8, 31⟩ beispielNeu .regel .offen none ⟨1, 0, 0, 0, false⟩ = none ∧
-    belegungZulaessig ⟨2020, 9, 1⟩ beispielNeu .regel .offen none ⟨1, 0, 0, 0, false⟩ = some .ja := by
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 0, 0, 3, false, 4, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none false ⟨6, 0, 4, 0, false, 6, 4⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none false ⟨6, 0, 4, 0, true, 6, 4⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielErfahren .ferien .ja none false ⟨6, 0, 5, 0, true, 6, 5⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 0, 4, 0, false, 4, 4⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen (some 3) false ⟨4, 0, 0, 0, false, 4, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen (some 3) false ⟨3, 0, 0, 0, false, 3, 0⟩ = some .ja ∧
+    belegungZulaessig ⟨2020, 8, 31⟩ beispielNeu .regel .offen none false ⟨1, 0, 0, 0, false, 1, 0⟩ = none ∧
+    belegungZulaessig ⟨2020, 9, 1⟩ beispielNeu .regel .offen none false ⟨1, 0, 0, 0, false, 1, 0⟩ = some .ja ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 2, 1, 0, false, 5, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none true ⟨5, 0, 0, 0, false, 5, 0⟩ = some .offen ∧
+    belegungZulaessig beispielStichtag beispielErfahren .regel .offen none true ⟨5, 0, 0, 0, false, 5, 0⟩ = some .nein ∧
+    belegungZulaessig beispielStichtag beispielNeu .regel .offen none false ⟨4, 0, 0, 0, false, 5, 0⟩ = none ∧
+    belegungZulaessig beispielStichtag beispielErfahren .schuljahr .ja none false ⟨4, 0, 0, 0, true, 4, 0⟩ = none := by
   decide
 
 /-- Gemeinderäume: zwei Personen mit je vier Kindern, bis sechs mit Bewilligung (über acht am Standort offen); getrennte Räume,
@@ -365,7 +387,8 @@ theorem stmk_tageseltern_bewilligung :
     bewilligungZuErteilen beispielStichtag { musterAntrag with gesund := .offen } = some .offen ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with verlaesslich := .nein } = some .nein ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with flaecheM2 := 29, gesund := .offen } = some .nein ∧
-    bewilligungZuErteilen ⟨2026, 9, 13⟩ musterAntrag = none := by
+    bewilligungZuErteilen beispielStichtag { musterAntrag with flaecheM2 := 29, abgehen := .offen } = some .offen ∧
+    bewilligungZuErteilen ⟨2024, 8, 31⟩ musterAntrag = none := by
   decide
 
 end AustrianLawLean.StmkKBBG.Tageseltern
