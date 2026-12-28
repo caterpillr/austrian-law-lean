@@ -2272,6 +2272,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnGemeindeorgane
 import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
@@ -3560,7 +3561,10 @@ import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAG.Betrieb
 import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAG.Sicherheitspruefung
+import AustrianLawLean.KtnAGO.Ausschuesse
+import AustrianLawLean.KtnAGO.Fragerecht
 import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.KtnAGO.Mandate
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnAGO.Volksrechte
 import AustrianLawLean.KtnAGO.Vorstand

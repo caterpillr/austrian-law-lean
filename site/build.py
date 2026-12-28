@@ -1891,6 +1891,7 @@ FRAGEN_GRUPPE = {
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
+    "KtnGemeindeorgane": 7,  # AustrianLawLean/Fragen/KtnGemeindeorgane.lean (K-AGO §§ 19 bis 50)
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "KollektivvertragUndBetrieb": 2,  # AustrianLawLean/Fragen/KollektivvertragUndBetrieb.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)

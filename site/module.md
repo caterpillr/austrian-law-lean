@@ -2843,7 +2843,10 @@
 | [`KtnAG/Betrieb.lean`](AustrianLawLean/KtnAG/Betrieb.lean) | §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `kein_grund_ohne_mangel`, `wiederinbetriebnahme_braucht_aufhebung` |
 | [`KtnAG/Pruefung.lean`](AustrianLawLean/KtnAG/Pruefung.lean) | § 8 Abs 3 Kärntner Aufzugsgesetz (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`KtnAG/Sicherheitspruefung.lean`](AustrianLawLean/KtnAG/Sicherheitspruefung.lean) | §§ 3, 5 Kärntner Aufzugsverordnung (Frist 30. April 2013, Nachfristen) | `pruefungsfrist`, `behoerdeZuBefassen` |
+| [`KtnAGO/Ausschuesse.lean`](AustrianLawLean/KtnAGO/Ausschuesse.lean) | §§ 26, 34 Abs 4 und 6 K-AGO (Ausschüsse, Obmann des Kontrollausschusses, Übertragung) | `nie_buergermeisterpartei`, `luecke_abs5a`, `abs6_nie` |
+| [`KtnAGO/Fragerecht.lean`](AustrianLawLean/KtnAGO/Fragerecht.lean) | §§ 29, 41, 41a, 43, 46 bis 50 K-AGO (Sitzungsgeld, Anträge, Anfragen, Fragestunde) | `ersatz_einmal` |
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
+| [`KtnAGO/Mandate.lean`](AustrianLawLean/KtnAGO/Mandate.lean) | §§ 19 bis 21, 30, 31, 33 K-AGO (Gemeinderat: Wahlabschnitt, erste Sitzung, Gelöbnis, Mandat) | `nichtig_unterbleibt_nie`, `erster_punkt_angelobung` |
 | [`KtnAGO/Sitzung.lean`](AustrianLawLean/KtnAGO/Sitzung.lean) | §§ 35 Abs 1 und 5, 40, 42, 45 Abs 4 und 5 K-AGO | `finanzantrag_nie_dringlich` |
 | [`KtnAGO/Volksrechte.lean`](AustrianLawLean/KtnAGO/Volksrechte.lean) | §§ 51 bis 57, 59 bis 61a K-AGO | `volksentscheid_nie_beides`, `fuenf_prozent_gemeinsam` |
 | [`KtnAGO/Vorstand.lean`](AustrianLawLean/KtnAGO/Vorstand.lean) | §§ 22, 24 Abs 8, 37 bis 39, 66, 67 K-AGO | `ktn_vorstand_35_sieben`, `ktn_abwahl_zaehlt_alle_parteimitglieder`, `ktn_absetzung_beschluss_beispiel` |

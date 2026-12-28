@@ -3171,6 +3171,38 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Aufsicht.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
     }
   ]
 }
