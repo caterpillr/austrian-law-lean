@@ -52,7 +52,8 @@ Treffer; die Wortsuche ‚Sozialhilfegesetz UND Pflegeeinrichtung UND Meldepflic
 ## Nicht modelliert
 
 * § 60 Abs 1 bis 3 (Inhalt der Vereinbarung, Entgelt), § 64c (Qualitätsstandards, nur als Straftatbestand), § 64d (Kontrollrechte),
-  § 64e Abs 1, 3 Satz 1 und 4 (Mängelauftrag, Sofortmaßnahmen, Aufhebung), § 64f Abs 1 bis 3 und 6.
+  § 64e Abs 1, 3 Satz 1 und 4 (Mängelauftrag, Sofortmaßnahmen, Aufhebung), § 64f Abs 1 bis 3, 6 und 8 bis 10 (Abs 10 erklärt § 63
+  Abs 3 bis 5 für sinngemäß anwendbar; `zuGenehmigen` verlangt das nicht).
 * Verjährung und Zusammentreffen von Verwaltungsübertretungen (§§ 22 und 31 VStG) sowie die Strafbemessung.
 * Das Oö. Chancengleichheitsgesetz und die Anerkennung nach § 64 Abs 2 (Eingaben).
 
@@ -193,7 +194,8 @@ theorem bestehende_drei_monate :
 def darfUntersagen (ohneMeldung auftragNichtFristgemaess zutrittVerweigert : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb64 then none else some (ohneMeldung || auftragNichtFristgemaess || zutrittVerweigert)
 
-/-- **Nach Abs 2 braucht die Untersagung einen der drei Gründe** (Abs 3 bei ernstlicher Gefährdung ist nicht modelliert): Erst wenn der Behebungsauftrag (Abs 1) nicht fristgemäß befolgt wird. Ausgewiesen (entfaltet
+/-- **Nach Abs 2 braucht die Untersagung einen der drei Gründe** (Abs 3 bei ernstlicher Gefährdung ist nicht
+    modelliert). Ausgewiesen (entfaltet
     `darfUntersagen`). -/
 theorem abs2_ohne_grund : darfUntersagen false false false ⟨2026, 1, 1⟩ = some false := by rfl
 
@@ -253,7 +255,8 @@ example : zuGenehmigen musterProjekt = .ja ∧ zuGenehmigen { musterProjekt with
     zuGenehmigen { musterProjekt with wirtschaftlichUndEntgelt := .nein } = .nein ∧
     zuGenehmigen { musterProjekt with finanzierung := .nein } = .nein := by decide
 
-/-- § 64f Abs 7: spätester Tag des Erfahrungsberichts, fünf Jahre nach der Bewilligung (auf Verlangen früher).
+/-- § 64f Abs 7: rechnerischer letzter Tag des Erfahrungsberichts, fünf Jahre nach der Bewilligung (auf Verlangen früher). Ob sich ein
+    freier Tag verschiebt (der 4. Mai 2031 ist ein Sonntag), rechnet die Funktion nicht; das ist offen.
     @key p64f/abs7 -/
 def berichtSpaetestens (bewilligung : Datum) : Datum := bewilligung.plusJahre 5
 
@@ -298,7 +301,7 @@ example : hoechststrafeCent .auskunft false ⟨2026, 1, 1⟩ = some 22000 ∧ ho
     hoechststrafeCent .standards true ⟨2026, 1, 1⟩ = some 250000 ∧ hoechststrafeCent .kontrolle false ⟨2026, 1, 1⟩ = some 250000 ∧
     hoechststrafeCent .kontrolle false ⟨2020, 9, 30⟩ = none := by decide
 
-/-- § 67 Abs 5 und 6: Die im Ersuchen gesetzte Frist muss angemessen sein und mindestens eine Woche betragen. Eine Woche oder länger
+/-- `zugang` ist der Tag, an dem das Ersuchen zugegangen ist (**Lesart**: vorher läuft keine Frist). § 67 Abs 5 und 6: Die im Ersuchen gesetzte Frist muss angemessen sein und mindestens eine Woche betragen. Eine Woche oder länger
     ist nur notwendig: Ob die Frist angemessen ist, ist die Wertung `angemessen`.
     @key p67/abs5/satz1
     @key p67/abs6/satz1
@@ -315,9 +318,9 @@ example : hoechststrafeCent .auskunft false ⟨2026, 1, 1⟩ = some 22000 ∧ ho
     @nicht-modelliert p67/abs10: datenschutzrechtliche Pflichten.
     @nicht-modelliert p67/abs11: Auftragsverarbeiterin ist die Landesregierung.
     @nicht-modelliert p67/abs12: Datensicherheit. -/
-def fristGenuegt (ersuchen ende : Datum) (angemessen : Wertung) : Wertung :=
-  if Datum.lt ersuchen ⟨2025, 1, 1⟩ then .offen
-  else if ende.toTag < ersuchen.toTag + 7 then .nein else angemessen
+def fristGenuegt (zugang ende : Datum) (angemessen : Wertung) : Wertung :=
+  if Datum.lt zugang ⟨2025, 1, 1⟩ then .offen
+  else if ende.toTag < zugang.toTag + 7 then .nein else angemessen
 
 example : fristGenuegt ⟨2026, 3, 2⟩ ⟨2026, 3, 8⟩ .ja = .nein ∧ fristGenuegt ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ .ja = .ja ∧
     fristGenuegt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .offen = .offen ∧ fristGenuegt ⟨2024, 12, 31⟩ ⟨2025, 1, 30⟩ .ja = .offen := by

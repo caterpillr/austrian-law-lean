@@ -60,6 +60,8 @@ das Jahr oder den Beginn der Hilfe und antworten vor dem ersten Tag der gerechne
   Oö. BMSG und zu Kosten der vollen Erziehung nach dem Oö. Jugendwohlfahrtsgesetz (§§ 41 bis 44 kraft Verweisung).
 * **VwGH 26. 2. 2002, 2001/11/0011** (ECLI:AT:VWGH:2002:2001110011.X01): Die Fristen des § 43 Abs 1 und des § 44 Abs 1 sind keine bloßen
   Ordnungsfristen. Sie bestätigt den Wortlaut, den `kostenErsatzfaehig` und `antrag44Rechtzeitig` rechnen.
+  Ihr Rechtssatz spricht von Kosten, die »vor mehr als sechs Monaten vor der Anzeige erwachsen sind«; das spricht dafür, den Grenztag als
+  ersatzfähig zu behandeln. Das Modell lässt ihn offen.
 * Abfragen je Norm im Normfeld ‚SHG OÖ 1998‘ beim VwGH und LVwG, 28. Dezember 2026: zu §§ 41, 43 und 44 nur die beiden Entscheidungen
   des VwGH, zu §§ 40 und 42 keine Treffer; beim LVwG keine Treffer.
 
@@ -410,6 +412,7 @@ def kostenErsatzfaehig (beginn anzeige kostentag : Datum) : Wertung :=
     if Datum.lt (monateZurueck anzeige 6) kostentag then .ja
     else if Datum.le (monateZurueck anzeige 6) kostentag then .offen else .nein
   let spaet : Wertung := if vor = zurueck then vor else .offen
+  if Datum.lt beginn giltAb42 then .offen else
   match anzeigeRechtzeitig beginn anzeige with
   | .ja => .ja
   | .nein => spaet
@@ -456,6 +459,8 @@ def stand (einlangen : Datum) (antwort : Option (Antwort × Datum)) (tag : Datum
   match erklaert with
   | some (.anerkannt, .ja) => .anerkannt
   | some (.abgelehnt, .ja) => .abgelehnt
+  -- Rechtzeitig oder nicht: anerkannt ist der Anspruch in beiden Fällen (erklärt oder durch Schweigen).
+  | some (.anerkannt, .offen) => .anerkannt
   | some (_, .offen) => .offen
   | _ =>
     match rechtzeitigAvgOderArt5 frist tag with
@@ -494,11 +499,12 @@ theorem antrag44_zwei_monate :
       antrag44Rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 6, 1⟩ = .offen := by decide +kernel
 
 /-- § 44 Abs 2: Feststellungsbescheid, wenn ein anerkannter Anspruch nicht innerhalb von vier Monaten erfüllt wird. Den Beginn nennt
-    der Satz nicht; **Lesart:** ab der Anerkennung (`anerkannt`). Vor 1999 `offen`.
+    der Satz nicht; er ist deshalb Eingabe (`fristbeginn`). Wer den Tag der Anerkennung einsetzt, folgt einer **Lesart**; für Kosten, die
+    erst später erwachsen oder verlangt werden, kann die Frist später beginnen. Vor 1999 `offen`.
     @key p44/abs2 -/
-def feststellungsantragMoeglich (anerkannt : Datum) (erfuellt : Bool) (tag : Datum) : Wertung :=
-  if Datum.lt anerkannt giltAb42 then .offen else
-  if erfuellt then .nein else (rechtzeitigAvgOderArt5 (anerkannt.plusMonate 4) tag).nicht
+def feststellungsantragMoeglich (fristbeginn : Datum) (erfuellt : Bool) (tag : Datum) : Wertung :=
+  if Datum.lt fristbeginn giltAb42 then .offen else
+  if erfuellt then .nein else (rechtzeitigAvgOderArt5 (fristbeginn.plusMonate 4) tag).nicht
 
 example : feststellungsantragMoeglich ⟨2026, 3, 2⟩ false ⟨2026, 7, 2⟩ = .nein ∧
     feststellungsantragMoeglich ⟨2026, 3, 2⟩ false ⟨2026, 7, 3⟩ = .ja ∧
