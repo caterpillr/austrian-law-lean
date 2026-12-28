@@ -3,7 +3,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Toiletten, Waschräume, Garderobe und Pausenraum im Betrieb (§§ 27 bis 29, 31, 32 ASchG)
 
-Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 27 (`NOR12108924`), § 28 (`NOR12115192`), § 29 (`NOR12108926`), § 31 (`NOR40026124`), § 32 (`NOR40166427`). Dazu §§ 33 bis 36 der Arbeitsstättenverordnung (BGBl. II Nr. 368/1998).
+Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 27 (`NOR12108924`), § 28 (`NOR12115192`), § 29 (`NOR12108926`), § 31 (`NOR40026124`), § 32 (`NOR40166427`).
+
+Dazu aus der Arbeitsstättenverordnung (BGBl. II Nr. 368/1998): § 33 (`NOR12115155`), § 34 (`NOR12115156`), § 35 (`NOR12115157`), § 36 (`NOR12115158`).
 
 * **Immer:** Trinkwasser, Toilette, Waschgelegenheit, ein versperrbarer Platz für die eigenen Sachen und ein Sitzplatz mit Tisch zum Essen, dazu etwas zum Wärmen und Kühlen des Essens.
 * **Ab 13 Beschäftigten:** ein Waschraum und ein Pausenraum. Ein Umkleideraum, wenn mehr als zwölf besondere Arbeitskleidung tragen.

@@ -3,7 +3,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Räume, Fluchtwege, Brandschutz und Erste Hilfe im Betrieb (§§ 20 bis 26 ASchG)
 
-Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 20 (`NOR40144422`), § 21 (`NOR12115190`), § 22 (`NOR12108919`), § 23 (`NOR40144423`), § 24 (`NOR12108921`), § 25 (`NOR40166426`), § 26 (`NOR40079666`). Dazu §§ 40 und 41 der Arbeitsstättenverordnung (BGBl. II Nr. 368/1998).
+Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 20 (`NOR40144422`), § 21 (`NOR12115190`), § 22 (`NOR12108919`), § 23 (`NOR40144423`), § 24 (`NOR12108921`), § 25 (`NOR40166426`), § 26 (`NOR40079666`).
+
+Dazu aus der Arbeitsstättenverordnung (BGBl. II Nr. 368/1998): § 40 (`NOR40109329`), § 41 (`NOR12115163`).
 
 * **Fluchtwege:** immer frei halten und gut sichtbar kennzeichnen.
 * **Tageslicht:** Ein Raum mit ständigem Arbeitsplatz braucht Tageslicht und Sicht ins Freie, soweit Zweck und Arbeit das zulassen.

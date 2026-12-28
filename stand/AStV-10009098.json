@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "10009098",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12115155",
+      "hash": "sha256:52b1815a6f49c2b8f1a101d1173526f7ec978b35a46d6c9e055ee9764725a335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12115156",
+      "hash": "sha256:cf162128d987fcf73b17ad1b11be5d9ec35ce07015b35a83cbfadc3f0e8e763a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12115157",
+      "hash": "sha256:364f7f00f25a53f4d147163c0518b9abf0bbb24e1392a991d56ee3a60b49e790",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12115158",
+      "hash": "sha256:995b931fe843df2420f6959f1913514589b110da45e6bbc8e8ae0310e2eafb7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40109329",
+      "hash": "sha256:d12d59d186904421d7def58feeb6bd5488fb23c286aacb816f90f45492f94258",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsraeume.lean"
+      ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12115163",
+      "hash": "sha256:fa9a9a44c524e70f404ee3345dd9b9df8441aec48fb96c5bfb6c4a477626a3c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsraeume.lean"
+      ]
+    }
+  ]
+}

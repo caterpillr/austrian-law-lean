@@ -5,10 +5,12 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 11 (`NOR40245745`), § 13 (`NOR12108910`).
 
+Dazu aus der Verordnung über die Sicherheitsvertrauenspersonen (BGBl. Nr. 172/1996): § 6 (`NOR12111408`), § 7 (`NOR12111409`).
+
 * **Wer mitredet:** der Betriebsrat, sonst die Sicherheitsvertrauensperson. Gibt es beide nicht, sind alle Beschäftigten anzuhören und zu beteiligen.
 * **Frei von Weisungen:** Eine Sicherheitsvertrauensperson darf in dieser Aufgabe keine Weisungen bekommen.
 * **Einsicht:** Sie darf die Schutzdokumente und die Aufzeichnungen über Arbeitsunfälle sehen.
-* **Nachbesetzung:** Fällt sie aus, ist binnen acht Wochen jemand anderer zu bestellen (§ 7 der Verordnung über die Sicherheitsvertrauenspersonen, BGBl. Nr. 172/1996).
+* **Nachbesetzung:** Fällt sie aus, ist binnen acht Wochen jemand anderer zu bestellen (§ 7 der Verordnung).
 * **Seit wann:** § 11 gilt in dieser Fassung seit 1. Juli 2022, § 13 seit 1. Jänner 1995.
 
 ## Rechtsprechung
