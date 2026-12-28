@@ -36,8 +36,8 @@ Ausnahmen des § 1 Abs 4 und allfälliger Verordnungen nach § 2. Ob jemand daru
 
 ## Geltungsbeginn
 
-§ 130 Abs 32: Die Fassungen der LGBl. Nr. 66/2026 gelten seit 16. Juli 2026. Alle Funktionen mit Stichtag geben vorher `none`.
-Bis dahin galt ein § 74 Abs 3 (Kinderzulage auf Antrag für Kinder von 18 bis unter 27 Jahren); er ist nicht modelliert.
+Geprüft sind die Fassungen seit 16. Juli 2026 (LGBl. Nr. 66/2026, § 130 Abs 32: Entfall des § 74 Abs 3, Änderung des § 108
+Abs 6). Alle Funktionen mit Stichtag geben vorher `none`, frühere Fassungen sind nicht modelliert. Bis dahin galt ein § 74 Abs 3 (Kinderzulage auf Antrag für Kinder von 18 bis unter 27 Jahren); er ist nicht modelliert.
 
 ## Lesarten
 
@@ -61,7 +61,7 @@ keine Treffer.
 
 ## Nicht modelliert
 
-* § 74 Abs 7 (Haushaltsbegriff, Eingabe `haushalt`), Rundung des Prozentbetrags, § 108 Abs 2 Satz 1 Hälfte 2 (Raten nach den
+* § 113 (Ende der Kinderzulage bei langer Dienstverhinderung), § 74 Abs 7 (Haushaltsbegriff, Eingabe `haushalt`), Rundung des Prozentbetrags, § 108 Abs 2 Satz 1 Hälfte 2 (Raten nach den
   wirtschaftlichen Verhältnissen), Abs 2 Satz 2 und 3, Abs 5 (Geldaushilfe), Abs 6 „nach Maßgabe der vorhandenen Mittel“.
 @nicht-modelliert 20000153/p74/abs3: Durch LGBl. Nr. 66/2026 entfallen.
 @nicht-modelliert 20000153/p74/abs7: Begriff der Haushaltszugehörigkeit, als Eingabe.
@@ -114,32 +114,40 @@ def artPasst (l : Lage) (zulageCent : Rat) : Bool :=
   | .unehelich => l.haushalt || decide (zulageCent ≤ (l.unterhaltCent : Rat))
   | _ => true
 
-/-- § 74 Abs 1, 2 und 5: Gebührt die Kinderzulage? Für das Kind muss Familienbeihilfe bezogen werden. `none` vor dem 16. Juli 2026.
+/-- § 74 Abs 1, 2, 4, 5 und 6: Gebührt die Kinderzulage nach § 74? Familienbeihilfe wird bezogen oder die Voraussetzung des Abs 4
+ist erfüllt (`abs4`, siehe `abs4Voraussetzung`), die Art des Kindes passt, und nach der Reihung des Abs 6 geht niemand vor
+(`vorrangig`). Das Ende bei langer Dienstverhinderung (§ 113) ist nicht erfasst. `none` vor dem 16. Juli 2026.
 
 @key 20000153/p74/abs1
 @key 20000153/p74/abs2
 @key 20000153/p74/abs5 -/
-def gebuehrt (stichtag : Datum) (l : Lage) (gehaltV2Cent : Nat) : Option Bool :=
-  (betrag stichtag gehaltV2Cent).map (fun b => l.familienbeihilfe && artPasst l b)
+def gebuehrt (stichtag : Datum) (l : Lage) (gehaltV2Cent : Nat) (abs4 vorrangig : Wertung) : Option Wertung :=
+  (betrag stichtag gehaltV2Cent).map (fun b =>
+    Wertung.und (Wertung.ofBool (artPasst l b)) (Wertung.und (Wertung.oder (Wertung.ofBool l.familienbeihilfe) abs4) vorrangig))
 
 private def kind : Lage := ⟨.unehelich, true, false, false, 3000⟩
 
-example : gebuehrt ⟨2027, 1, 1⟩ kind 300000 = some true := by decide +kernel
-example : gebuehrt ⟨2027, 1, 1⟩ { kind with unterhaltCent := 2999 } 300000 = some false := by decide +kernel
-example : gebuehrt ⟨2027, 1, 1⟩ { kind with unterhaltCent := 0, haushalt := true } 300000 = some true := by decide +kernel
-example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .sonstig, haushalt := true } 300000 = some false := by decide +kernel
-example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .sonstig, haushalt := true, ueberwiegend := true } 300000 = some true := by
+example : gebuehrt ⟨2027, 1, 1⟩ kind 300000 .nein .ja = some .ja := by decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with unterhaltCent := 2999 } 300000 .nein .ja = some .nein := by decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with unterhaltCent := 0, haushalt := true } 300000 .nein .ja = some .ja := by
   decide +kernel
-example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .ehelich, familienbeihilfe := false } 300000 = some false := by
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .sonstig, haushalt := true } 300000 .nein .ja = some .nein := by
   decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .sonstig, haushalt := true, ueberwiegend := true } 300000 .nein .ja
+    = some .ja := by decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .ehelich, familienbeihilfe := false } 300000 .nein .ja = some .nein := by
+  decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ { kind with art := .ehelich, familienbeihilfe := false } 300000 .ja .ja = some .ja := by
+  decide +kernel
+example : gebuehrt ⟨2027, 1, 1⟩ kind 300000 .nein .nein = some .nein := by decide +kernel
 
-/-- § 74 Abs 4: Kinderzulage für ein erwerbsunfähiges Kind nach Wegfall nach Abs 2 (die Art des Kindes nach Abs 1 und 5 ist
-daneben zu prüfen). `erwerbsunfaehigSeitWegfall`: seit dem Wegfall infolge Krankheit oder Gebrechens erwerbsunfähig; Einkünfte
+/-- § 74 Abs 4: die Voraussetzung für ein erwerbsunfähiges Kind nach Wegfall nach Abs 2 (Art des Kindes und Reihung prüft
+`gebuehrt`). `erwerbsunfaehigSeitWegfall`: seit dem Wegfall infolge Krankheit oder Gebrechens erwerbsunfähig; Einkünfte
 des Kindes und seines Ehegatten je in Cent; `anfangsgehaltCCent`: Anfangsgehalt c samt Teuerungszulagen. `none` vor dem
 16. Juli 2026.
 
 @key 20000153/p74/abs4 -/
-def erwerbsunfaehigAnspruch (stichtag : Datum) (erwerbsunfaehigSeitWegfall : Wertung)
+def abs4Voraussetzung (stichtag : Datum) (erwerbsunfaehigSeitWegfall : Wertung)
     (kindCent ehegatteCent anfangsgehaltCCent : Nat) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (Wertung.und erwerbsunfaehigSeitWegfall
@@ -148,17 +156,17 @@ def erwerbsunfaehigAnspruch (stichtag : Datum) (erwerbsunfaehigSeitWegfall : Wer
 /-- Erreichen die Einkünfte des Kindes die Hälfte des Anfangsgehalts c, gebührt nach Abs 4 nichts, wie auch die
 Erwerbsunfähigkeit beurteilt wird. -/
 theorem eigene_einkuenfte_schliessen_aus (s : Datum) (w : Wertung) (k e g : Nat) (h : Datum.lt s seit2026 = false)
-    (hk : g ≤ 2 * k) : erwerbsunfaehigAnspruch s w k e g = some .nein := by
+    (hk : g ≤ 2 * k) : abs4Voraussetzung s w k e g = some .nein := by
   have : ¬ (2 * k < g) := by omega
-  cases w <;> simp [erwerbsunfaehigAnspruch, h, this, Wertung.und, Wertung.ofBool]
+  cases w <;> simp [abs4Voraussetzung, h, this, Wertung.und, Wertung.ofBool]
 
-example : erwerbsunfaehigAnspruch ⟨2027, 1, 1⟩ .offen 100000 0 200000 = some .nein :=
+example : abs4Voraussetzung ⟨2027, 1, 1⟩ .offen 100000 0 200000 = some .nein :=
   eigene_einkuenfte_schliessen_aus _ _ _ _ _ (by decide) (by decide)
 
-example : erwerbsunfaehigAnspruch ⟨2027, 1, 1⟩ .ja 99999 0 200000 = some .ja := by decide +kernel
-example : erwerbsunfaehigAnspruch ⟨2027, 1, 1⟩ .ja 100000 0 200000 = some .nein := by decide +kernel
-example : erwerbsunfaehigAnspruch ⟨2027, 1, 1⟩ .ja 0 100000 200000 = some .nein := by decide +kernel
-example : erwerbsunfaehigAnspruch ⟨2027, 1, 1⟩ .ja 99999 99999 200000 = some .ja := by decide +kernel
+example : abs4Voraussetzung ⟨2027, 1, 1⟩ .ja 99999 0 200000 = some .ja := by decide +kernel
+example : abs4Voraussetzung ⟨2027, 1, 1⟩ .ja 100000 0 200000 = some .nein := by decide +kernel
+example : abs4Voraussetzung ⟨2027, 1, 1⟩ .ja 0 100000 200000 = some .nein := by decide +kernel
+example : abs4Voraussetzung ⟨2027, 1, 1⟩ .ja 99999 99999 200000 = some .ja := by decide +kernel
 
 /-- Eine Person, die für dasselbe Kind Anspruch hätte (§ 74 Abs 6). -/
 structure Anwaerter where
@@ -223,14 +231,14 @@ theorem spaet_nie_vor_meldung :
 
 /-! ## Vorschuss (§ 108) -/
 
-/-- § 108 Abs 1 und 4: Ist ein Vorschuss in dieser Höhe zulässig? `ja` heißt nur zulässig („kann“). `none` vor dem 16. Juli 2026.
+/-- § 108 Abs 1 und 4: Ist ein Vorschuss in dieser Höhe auf Ansuchen (`ansuchen`) zulässig? `ja` heißt nur zulässig („kann“). `none` vor dem 16. Juli 2026.
 
 @key 20000153/p108/abs1
 @key 20000153/p108/abs4 -/
-def vorschussZulaessig (stichtag : Datum) (befristet : Bool) (grund : Wertung) (betragCent monatsentgeltCent : Nat) :
+def vorschussZulaessig (stichtag : Datum) (ansuchen befristet : Bool) (grund : Wertung) (betragCent monatsentgeltCent : Nat) :
     Option Wertung :=
   if Datum.lt stichtag seit2026 then none
-  else some (Wertung.und grund (Wertung.ofBool (!befristet && decide (betragCent ≤ 2 * monatsentgeltCent))))
+  else some (Wertung.und grund (Wertung.ofBool (ansuchen && !befristet && decide (betragCent ≤ 2 * monatsentgeltCent))))
 
 /-- § 108 Abs 2: Rückzahlung eines Vorschusses in höchstens 18 Monaten.
 
@@ -249,9 +257,10 @@ def wohnraumvorschussZulaessig (stichtag : Datum) (befristet schonGewaehrt zweck
   else some (!befristet && !schonGewaehrt && zweckWohnraum && Datum.le (Datum.plusJahre eintritt 3) stichtag
     && decide (2 * betragCent ≤ 7 * gehaltV2Cent) && decide (rueckzahlMonate ≤ 144))
 
-example : vorschussZulaessig ⟨2027, 1, 1⟩ false .ja 600000 300000 = some .ja := by decide +kernel
-example : vorschussZulaessig ⟨2027, 1, 1⟩ false .ja 600001 300000 = some .nein := by decide +kernel
-example : vorschussZulaessig ⟨2027, 1, 1⟩ true .ja 1 300000 = some .nein := by decide +kernel
+example : vorschussZulaessig ⟨2027, 1, 1⟩ true false .ja 600000 300000 = some .ja := by decide +kernel
+example : vorschussZulaessig ⟨2027, 1, 1⟩ true false .ja 600001 300000 = some .nein := by decide +kernel
+example : vorschussZulaessig ⟨2027, 1, 1⟩ true true .ja 1 300000 = some .nein := by decide +kernel
+example : vorschussZulaessig ⟨2027, 1, 1⟩ false false .ja 1 300000 = some .nein := by decide +kernel
 example : rueckzahlungZulaessig 18 = true := by decide
 example : rueckzahlungZulaessig 19 = false := by decide
 example : wohnraumvorschussZulaessig ⟨2027, 1, 1⟩ false false true ⟨2024, 1, 1⟩ 1050000 300000 144 = some true := by

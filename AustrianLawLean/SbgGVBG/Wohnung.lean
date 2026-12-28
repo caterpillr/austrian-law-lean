@@ -56,6 +56,9 @@ keine Treffer.
 ## Nicht modelliert
 
 * § 109 Abs 2, 3, 7 bis 9, § 110 Abs 1, 2 (Bemessungsgrundlage, Eingabe), § 111 Abs 5.
+@nicht-modelliert 20000153/p109/abs1: Zuweisung durch schriftliche Vereinbarung; die Art der Wohnung ist Eingabe.
+@nicht-modelliert 20000153/p110/abs1: Zusammensetzung der Vergütung; die Teile sind einzeln gerechnet.
+@nicht-modelliert 20000153/p110/abs2: Bemessungsgrundlage ist Eingabe.
 @nicht-modelliert 20000153/p109/abs2: Kein Bestandsverhältnis; Rechtsfolge außerhalb des Modells.
 @nicht-modelliert 20000153/p109/abs3: Zustimmung der Gemeinde zu baulichen Änderungen.
 @nicht-modelliert 20000153/p109/abs7: Räumung im Gerichtsweg.
@@ -187,13 +190,15 @@ example : grundverguetung ⟨2027, 1, 1⟩ .dienst (some 50) true 80000 = none :
 example : grundverguetung ⟨2027, 1, 1⟩ .natural (some 40) true 80000 = none := by decide +kernel
 example : grundverguetung ⟨2001, 12, 31⟩ .natural none false 80000 = none := by decide +kernel
 
-/-- § 110 Abs 4: Ist eine Änderung des Index zu berücksichtigen? Eine Erhöhung nur, wenn sie 10 % des bisher maßgebenden
+/-- § 110 Abs 4: Ist eine Änderung des Index zu berücksichtigen? Nicht bei von der Gemeinde gemieteten Räumlichkeiten (`gemietet`,
+Abs 2 Z 1: dort zählt die Änderung des Hauptmietzinses). Sonst: Eine Erhöhung nur, wenn sie 10 % des bisher maßgebenden
 Betrags übersteigt. Der Text sagt nur, die Grundvergütung „erhöht sich“; ob ein Sinken um mehr als 10 % sie senkt, bleibt
 `offen`. Beträge ungerundet, in Cent.
 
 @key 20000153/p110/abs4 -/
-def indexZuBeruecksichtigen (alt indexAlt indexNeu : Nat) : Wertung :=
-  if 10 * (alt * indexNeu - alt * indexAlt) > alt * indexAlt then .ja
+def indexZuBeruecksichtigen (gemietet : Bool) (alt indexAlt indexNeu : Nat) : Wertung :=
+  if gemietet then .nein
+  else if 10 * (alt * indexNeu - alt * indexAlt) > alt * indexAlt then .ja
   else if 10 * (alt * indexAlt - alt * indexNeu) > alt * indexAlt then .offen
   else .nein
 
@@ -210,10 +215,11 @@ def gueltigAb (verlautbarung : Datum) : Datum :=
   let m := Datum.plusMonate ⟨verlautbarung.jahr, verlautbarung.monat, 1⟩ 2
   ⟨m.jahr, m.monat, 1⟩
 
-example : indexZuBeruecksichtigen 10000 100 110 = .nein := by decide
-example : indexZuBeruecksichtigen 10000 100 111 = .ja := by decide
-example : indexZuBeruecksichtigen 10000 100 90 = .nein := by decide
-example : indexZuBeruecksichtigen 10000 100 89 = .offen := by decide
+example : indexZuBeruecksichtigen false 10000 100 110 = .nein := by decide
+example : indexZuBeruecksichtigen false 10000 100 111 = .ja := by decide
+example : indexZuBeruecksichtigen false 10000 100 90 = .nein := by decide
+example : indexZuBeruecksichtigen false 10000 100 89 = .offen := by decide
+example : indexZuBeruecksichtigen true 10000 100 200 = .nein := by decide
 example : neuerBetrag 101 2 3 = some 152 := by decide
 example : neuerBetrag 10001 100 111 = some 11101 := by decide
 example : neuerBetrag 1 0 3 = none := by decide
@@ -227,7 +233,7 @@ inductive Platz where
   deriving DecidableEq, Repr
 
 /-- § 110 Abs 5: Benützungsentgelt in Cent ohne privatrechtliche Vereinbarung: 20-facher (Garage) bzw. 10-facher
-Hauptmietzins je Quadratmeter Nutzfläche; unbeheizt bzw. nicht überdacht (`ohneAusstattung`) 80 %. `none` vor 2002.
+Hauptmietzins je Quadratmeter Nutzfläche einer gemeindeeigenen Wohnung erster Qualität; unbeheizt bzw. nicht überdacht (`ohneAusstattung`) 80 %. `none` vor 2002.
 
 @key 20000153/p110/abs5 -/
 def platzentgelt (stichtag : Datum) (p : Platz) (mietzinsJeM2Cent : Nat) (ohneAusstattung : Bool) : Option Rat :=
@@ -268,20 +274,27 @@ def anteil (stichtag : Datum) (eigentumswohnung : Bool) (kostenCent wohnungM2 ge
   else if eigentumswohnung || gesamtM2 = 0 || gesamtM2 < wohnungM2 then none
   else some (((kostenCent * wohnungM2 : Nat) : Rat) / gesamtM2)
 
-/-- § 111 Abs 4: Aufteilung der gemeinsamen Heiz- und Warmwasserkosten: Heizkosten 70 %, Warmwasser 30 %. -/
-def heizUndWarmwasser (kostenCent : Nat) : Rat × Rat :=
-  (((kostenCent * 7 : Nat) : Rat) / 10, ((kostenCent * 3 : Nat) : Rat) / 10)
+/-- § 111 Abs 4: Aufteilung der gemeinsamen Heiz- und Warmwasserkosten: Heizkosten 70 %, Warmwasser 30 %. `none` vor 2023.
 
-/-- § 111 Abs 4: Aufteilung der Energiekosten: 65 % nach Verbrauch, 35 % nach beheizbarer Fläche. -/
-def energie (kostenCent : Nat) : Rat × Rat :=
-  (((kostenCent * 65 : Nat) : Rat) / 100, ((kostenCent * 35 : Nat) : Rat) / 100)
+@key 20000153/p111/abs4 -/
+def heizUndWarmwasser (stichtag : Datum) (kostenCent : Nat) : Option (Rat × Rat) :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  else some (((kostenCent * 7 : Nat) : Rat) / 10, ((kostenCent * 3 : Nat) : Rat) / 10)
+
+/-- § 111 Abs 4: Aufteilung der Energiekosten: 65 % nach Verbrauch, 35 % nach beheizbarer Fläche. `none` vor 2023.
+
+@key 20000153/p111/abs4 -/
+def energie (stichtag : Datum) (kostenCent : Nat) : Option (Rat × Rat) :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  else some (((kostenCent * 65 : Nat) : Rat) / 100, ((kostenCent * 35 : Nat) : Rat) / 100)
 
 example : anteil ⟨2027, 1, 1⟩ false 100000 50 200 = some 25000 := by decide +kernel
 example : anteil ⟨2027, 1, 1⟩ false 100000 201 200 = none := by decide +kernel
 example : anteil ⟨2027, 1, 1⟩ false 100000 0 0 = none := by decide +kernel
 example : anteil ⟨2022, 12, 31⟩ false 100000 50 200 = none := by decide +kernel
 example : anteil ⟨2027, 1, 1⟩ true 100000 50 200 = none := by decide +kernel
-example : heizUndWarmwasser 1000 = (700, 300) := by decide +kernel
-example : energie 1000 = (650, 350) := by decide +kernel
+example : heizUndWarmwasser ⟨2027, 1, 1⟩ 1000 = some (700, 300) := by decide +kernel
+example : energie ⟨2027, 1, 1⟩ 1000 = some (650, 350) := by decide +kernel
+example : energie ⟨2022, 12, 31⟩ 1000 = none := by decide +kernel
 
 end AustrianLawLean.SbgGVBG.Wohnung
