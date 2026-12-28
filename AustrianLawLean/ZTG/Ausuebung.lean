@@ -5,7 +5,14 @@ import AustrianLawLean.Grundlagen.Fristende
 # Ziviltechnikerinnen und Ziviltechniker: Ausübung der Befugnis (§§ 9, 11, 12, 13, 15, 18, 21, 22 ZTG 2019)
 
 Fassung: RIS, Ziviltechnikergesetz 2019 (ZTG 2019, Gesetzesnummer 20010625, BGBl. I Nr. 29/2019, zuletzt geändert durch
-BGBl. I Nr. 50/2025), geltende Fassung am 17. Dezember 2026, CC BY 4.0. Dokumentnummern: § 9 (`NOR40213935`), § 11 (`NOR40213937`), § 12 (`NOR40213938`), § 13 (`NOR40213939`), § 15 (`NOR40213941`), § 18 (`NOR40213944`), § 21 (`NOR40232102`), § 22 (`NOR40232103`). In Kraft seit 1. Juli 2019 (§ 115 Abs 1).
+BGBl. I Nr. 50/2025), geltende Fassung am 17. Dezember 2026, CC BY 4.0. Dokumentnummern: § 9 (`NOR40213935`), § 11 (`NOR40213937`), § 12 (`NOR40213938`), § 13 (`NOR40213939`), § 15 (`NOR40213941`), § 18 (`NOR40213944`), § 21 (`NOR40232102`), § 22 (`NOR40232103`). Das ZTG 2019 gilt seit 1. Juli 2019
+(§ 115 Abs 1).
+
+## Geltungsbeginn
+
+Verglichen mit den RIS-Fassungen vom 1. Juli 2019 und 27. Juli 2021: Von den modellierten Bestimmungen sind §§ 21 und 22 seit 28. Juli 2021
+neu gefasst (BGBl. I Nr. 160/2021); die modellierten Sätze (§ 21 Abs 4 Satz 1 und Abs 9, § 22 Abs 7) lauten gleich. Geändert haben sich
+dort die Stelle, die die Befugnis aberkennt, und die Bestellung des Substituten, beides nicht modelliert.
 
 Zitate (wörtlich, Auszug):
 * **§ 9 Abs 3 ZTG:** „Die Prüfung kann zweimal wiederholt werden.“

@@ -6,7 +6,16 @@ import AustrianLawLean.ZTG.Erloeschen
 # Ziviltechnikergesellschaften und interdisziplinäre Gesellschaften mit Ziviltechnikern (§§ 23 bis 30, 37a bis 37f ZTG 2019)
 
 Fassung: RIS, Ziviltechnikergesetz 2019 (ZTG 2019, Gesetzesnummer 20010625, BGBl. I Nr. 29/2019, zuletzt geändert durch
-BGBl. I Nr. 50/2025), geltende Fassung am 17. Dezember 2026, CC BY 4.0. Dokumentnummern: § 25 (`NOR40213951`), § 27 (`NOR40232106`), § 28 (`NOR40213954`), § 29 (`NOR40232107`), § 30 (`NOR40213956`), § 37a (`NOR40232121`), § 37c (`NOR40232123`), § 37f (`NOR40232126`). In Kraft seit 1. Juli 2019 (§ 115 Abs 1).
+BGBl. I Nr. 50/2025), geltende Fassung am 17. Dezember 2026, CC BY 4.0. Dokumentnummern: § 25 (`NOR40213951`), § 27 (`NOR40232106`), § 28 (`NOR40213954`), § 29 (`NOR40232107`), § 30 (`NOR40213956`), § 37a (`NOR40232121`), § 37c (`NOR40232123`), § 37f (`NOR40232126`). Das ZTG 2019 gilt seit 1. Juli 2019
+(§ 115 Abs 1); §§ 27 und 29 in dieser Fassung und die §§ 37a bis 37f gelten seit 28. Juli 2021 (BGBl. I Nr. 160/2021, Inkrafttreten laut
+den Paragraphenseiten des RIS).
+
+## Geltungsbeginn
+
+Verglichen mit der RIS-Fassung vom 27. Juli 2021: Damals mussten die Geschäftsführer gemeinsam mehr als die Hälfte der Gesellschaftsanteile
+halten (ohne Stimmrechtsregel), ein Prokuraverbot fehlte, interdisziplinäre Gesellschaften waren nicht als Gesellschafter genannt und die
+§§ 37a bis 37f gab es nicht. Gesellschafter, Anteile, Organe und Prokura beurteilt das Modell daher nur für Tage ab dem 28. Juli 2021
+(`fassung2021`), davor `none`. § 25 hat die Dokumentnummer von 2019; das Ersatzfristmodell rechnet ab dem 1. Juli 2019.
 
 Zitate (wörtlich, Auszug):
 * **§ 25 Abs 1 ZTG** (Auszug): „Die Befugnis erlischt: 1. mit Verlust der Rechtsfähigkeit oder 2. sechs Monate nach dem Wegfall einer
@@ -106,13 +115,16 @@ def zugelassen : Art → Bewerber → Wertung
   | .interdisziplinaer, .andereBerufsgesellschaft => .ja
   | _, .sonstige => .nein
 
+/-- Seit diesem Tag gelten §§ 27, 29 in der modellierten Fassung und §§ 37a bis 37f (BGBl. I Nr. 160/2021). -/
+def fassung2021 (stichtag : Datum) : Bool := !Datum.lt stichtag ⟨2021, 7, 28⟩
+
 /-- § 27 Abs 2 und § 37c Abs 2: Ausschlüsse neben der Art. `gewerblichVerflochten`: Gewerbetreibende mit fachlich
     entsprechender Tätigkeit oder deren geschäftsführende Gesellschafter oder leitende Angestellte (nur § 27 Abs 2, ZT);
     `sitzImEwr`: Hauptwohnsitz oder Firmensitz in EU, EWR oder Schweiz (§ 37c Abs 2, interdisziplinär);
     `eigenName`: Gesellschafterstellung im eigenen Namen und für eigene Rechnung (§ 28; bei interdisziplinären Gesellschaften nach
     § 37f nur für Gesellschafter mit aufrechter Ziviltechnikerbefugnis, `befugterZt`). `berufsrechtlich`: ob die Gesellschaft mit
     den weiteren Berufen nach deren Berufsrecht zulässig ist (§ 37a Abs 1, nur interdisziplinär). -/
-def gesellschafterZulaessig (art : Art) (b : Bewerber) (gewerblichVerflochten sitzImEwr eigenName befugterZt : Bool)
+def gesellschafterRegel (art : Art) (b : Bewerber) (gewerblichVerflochten sitzImEwr eigenName befugterZt : Bool)
     (berufsrechtlich : Wertung) : Wertung :=
   if eigenName = false ∧ (art = .zt ∨ befugterZt = true) then .nein
   else if art = .zt ∧ gewerblichVerflochten = true then .nein
@@ -120,44 +132,59 @@ def gesellschafterZulaessig (art : Art) (b : Bewerber) (gewerblichVerflochten si
   else if art = .interdisziplinaer then Wertung.und (zugelassen art b) berufsrechtlich
   else zugelassen art b
 
-/-- Treuhand ist in der Ziviltechnikergesellschaft immer unzulässig (§ 28). -/
-theorem treuhand_nie (b : Bewerber) (g s z : Bool) (w : Wertung) : gesellschafterZulaessig .zt b g s false z w = .nein := by
-  simp [gesellschafterZulaessig]
+/-- `gesellschafterRegel` am Tag `stichtag`; vor dem 28. Juli 2021 `none`. -/
+def gesellschafterZulaessig (stichtag : Datum) (art : Art) (b : Bewerber) (gewerblichVerflochten sitzImEwr eigenName befugterZt : Bool)
+    (berufsrechtlich : Wertung) : Option Wertung :=
+  if fassung2021 stichtag then some (gesellschafterRegel art b gewerblichVerflochten sitzImEwr eigenName befugterZt berufsrechtlich)
+  else none
+
+/-- Treuhand ist in der Ziviltechnikergesellschaft in der geltenden Regel immer unzulässig (§ 28). -/
+theorem treuhand_nie (b : Bewerber) (g s z : Bool) (w : Wertung) : gesellschafterRegel .zt b g s false z w = .nein := by
+  simp [gesellschafterRegel]
 
 /-- In der interdisziplinären Gesellschaft ebenso für Ziviltechniker mit aufrechter Befugnis (§ 37f). -/
 theorem treuhand_zt_nie (b : Bewerber) (g s : Bool) (w : Wertung) :
-    gesellschafterZulaessig .interdisziplinaer b g s false true w = .nein := by
-  simp [gesellschafterZulaessig]
+    gesellschafterRegel .interdisziplinaer b g s false true w = .nein := by
+  simp [gesellschafterRegel]
 
 /-- In der Ziviltechnikergesellschaft zählt das Berufsrecht anderer Berufe nicht (§ 37a Abs 1 gilt nur interdisziplinär). -/
 theorem zt_ohne_berufsrecht (b : Bewerber) (g s e z : Bool) (v w : Wertung) :
-    gesellschafterZulaessig .zt b g s e z v = gesellschafterZulaessig .zt b g s e z w := by
-  simp [gesellschafterZulaessig]
+    gesellschafterRegel .zt b g s e z v = gesellschafterRegel .zt b g s e z w := by
+  simp [gesellschafterRegel]
 
-example : gesellschafterZulaessig .zt .natuerlichePerson false false true true .nein = .ja := by decide
-example : gesellschafterZulaessig .zt .natuerlichePerson true false true true .ja = .nein := by decide
-example : gesellschafterZulaessig .interdisziplinaer .natuerlichePerson true true true false .ja = .ja := by decide
-example : gesellschafterZulaessig .interdisziplinaer .natuerlichePerson false false true false .ja = .nein := by decide
-example : gesellschafterZulaessig .interdisziplinaer .natuerlichePerson false true false false .ja = .ja := by decide
-example : gesellschafterZulaessig .interdisziplinaer .natuerlichePerson false true true false .offen = .offen := by decide
-example : gesellschafterZulaessig .zt .andereBerufsgesellschaft false true true false .ja = .nein := by decide
-example : gesellschafterZulaessig .interdisziplinaer .andereBerufsgesellschaft false true true false .ja = .ja := by decide
-example : gesellschafterZulaessig .interdisziplinaer .auslaendischeZtArt false true true false .ja = .offen := by decide
-example : gesellschafterZulaessig .zt .sonstige false true true false .ja = .nein := by decide
-example : gesellschafterZulaessig .zt .natuerlichePerson false true false false .ja = .nein := treuhand_nie _ _ _ _ _
-example : gesellschafterZulaessig .interdisziplinaer .natuerlichePerson false true false true .ja = .nein :=
+example : gesellschafterRegel .zt .natuerlichePerson false false true true .nein = .ja := by decide
+example : gesellschafterRegel .zt .natuerlichePerson true false true true .ja = .nein := by decide
+example : gesellschafterRegel .interdisziplinaer .natuerlichePerson true true true false .ja = .ja := by decide
+example : gesellschafterRegel .interdisziplinaer .natuerlichePerson false false true false .ja = .nein := by decide
+example : gesellschafterRegel .interdisziplinaer .natuerlichePerson false true false false .ja = .ja := by decide
+example : gesellschafterRegel .interdisziplinaer .natuerlichePerson false true true false .offen = .offen := by decide
+example : gesellschafterRegel .zt .andereBerufsgesellschaft false true true false .ja = .nein := by decide
+example : gesellschafterRegel .interdisziplinaer .andereBerufsgesellschaft false true true false .ja = .ja := by decide
+example : gesellschafterRegel .interdisziplinaer .auslaendischeZtArt false true true false .ja = .offen := by decide
+example : gesellschafterRegel .zt .sonstige false true true false .ja = .nein := by decide
+example : gesellschafterRegel .zt .natuerlichePerson false true false false .ja = .nein := treuhand_nie _ _ _ _ _
+example : gesellschafterRegel .interdisziplinaer .natuerlichePerson false true false true .ja = .nein :=
   treuhand_zt_nie _ _ _ _
+
+/-- Am 27. Juli 2021 sagt das Modell nichts, am 28. Juli 2021 schon. -/
+example : gesellschafterZulaessig ⟨2021, 7, 27⟩ .zt .natuerlichePerson false false true true .nein = none ∧
+    gesellschafterZulaessig ⟨2021, 7, 28⟩ .zt .natuerlichePerson false false true true .nein = some .ja := by decide
 
 /-! ## Anteile, Organe, Prokura (§§ 29, 37a) -/
 
 /-- § 29 Abs 1 Satz 2 und § 37a Abs 3: Anteile und Stimmrechte der Ziviltechniker mit aufrechter Befugnis (in Prozent,
     mittelbare Beteiligungen eingerechnet). -/
-def mehrheitErreicht (anteilProzent stimmenProzent : Nat) : Bool :=
-  decide (50 ≤ anteilProzent) && decide (50 ≤ stimmenProzent)
+def mehrheitErreicht (stichtag : Datum) (anteilProzent stimmenProzent : Nat) : Option Bool :=
+  if fassung2021 stichtag then some (decide (50 ≤ anteilProzent) && decide (50 ≤ stimmenProzent)) else none
 
-/-- Genau 50 Prozent genügen; 49 bei einem der beiden nicht. -/
-theorem halb_genuegt :
-    mehrheitErreicht 50 50 = true ∧ mehrheitErreicht 49 100 = false ∧ mehrheitErreicht 100 49 = false := by decide
+/-- Ab dem 28. Juli 2021 genügen genau 50 Prozent, 49 bei einem der beiden nicht. -/
+theorem halb_genuegt (t : Datum) (h : fassung2021 t = true) :
+    mehrheitErreicht t 50 50 = some true ∧ mehrheitErreicht t 49 100 = some false ∧
+    mehrheitErreicht t 100 49 = some false := by
+  simp [mehrheitErreicht, h]
+
+example : mehrheitErreicht ⟨2026, 12, 28⟩ 50 50 = some true := (halb_genuegt _ (by decide)).1
+example : mehrheitErreicht ⟨2021, 7, 27⟩ 100 100 = none := by decide
 
 /-- Eine Person als Geschäftsführung oder organschaftliche Vertretung. -/
 structure Organ where
@@ -169,29 +196,35 @@ structure Organ where
 /-- § 29 Abs 1 Satz 1 und § 37a Abs 4: nur natürliche Personen, die Gesellschafter mit aufrechter Befugnis sind (bei
     interdisziplinären Gesellschaften nur für den Bereich der Ziviltechnikertätigkeiten; für andere Bereiche sagt das Gesetz
     nichts, `offen`). `ztBereich`: Vertretung im Bereich der Ziviltechnikertätigkeit. -/
-def organZulaessig (art : Art) (ztBereich : Bool) (o : Organ) : Wertung :=
-  if art = .zt ∨ ztBereich = true then
-    Wertung.ofBool (o.natuerlichePerson && o.gesellschafter && o.aufrechteBefugnis)
-  else .offen
+def organZulaessig (stichtag : Datum) (art : Art) (ztBereich : Bool) (o : Organ) : Option Wertung :=
+  if fassung2021 stichtag then
+    some (if art = .zt ∨ ztBereich = true then
+      Wertung.ofBool (o.natuerlichePerson && o.gesellschafter && o.aufrechteBefugnis)
+    else .offen)
+  else none
 
 /-- In der Ziviltechnikergesellschaft: ohne aufrechte Befugnis nie. -/
-theorem organ_ohne_befugnis_nie (o : Organ) (h : o.aufrechteBefugnis = false) (b : Bool) :
-    organZulaessig .zt b o = .nein := by
-  simp [organZulaessig, h, Wertung.ofBool]
+theorem organ_ohne_befugnis_nie (t : Datum) (ht : fassung2021 t = true) (o : Organ) (h : o.aufrechteBefugnis = false)
+    (b : Bool) : organZulaessig t .zt b o = some .nein := by
+  simp [organZulaessig, ht, h, Wertung.ofBool]
 
-example : organZulaessig .zt false ⟨true, true, false⟩ = .nein := organ_ohne_befugnis_nie _ rfl _
-example : organZulaessig .zt false ⟨true, true, true⟩ = .ja := by decide
-example : organZulaessig .interdisziplinaer false ⟨true, false, false⟩ = .offen := by decide
-example : organZulaessig .interdisziplinaer true ⟨true, false, true⟩ = .nein := by decide
+example : organZulaessig ⟨2026, 12, 28⟩ .zt false ⟨true, true, false⟩ = some .nein :=
+  organ_ohne_befugnis_nie _ (by decide) _ rfl _
+example : organZulaessig ⟨2026, 12, 28⟩ .zt false ⟨true, true, true⟩ = some .ja := by decide
+example : organZulaessig ⟨2026, 12, 28⟩ .interdisziplinaer false ⟨true, false, false⟩ = some .offen := by decide
+example : organZulaessig ⟨2026, 12, 28⟩ .interdisziplinaer true ⟨true, false, true⟩ = some .nein := by decide
+example : organZulaessig ⟨2021, 7, 27⟩ .zt false ⟨true, true, true⟩ = none := by decide
 
 /-- § 29 Abs 6 (auch für interdisziplinäre Gesellschaften, § 37f): Prokura kann nicht wirksam erteilt werden; eine erteilte
     Prokura gibt keine Vertretungsmacht. `organ`: Vertretung als organschaftliche Vertretung. -/
-def vertretungsmacht (organ _prokuraErteilt : Bool) : Bool := organ
+def vertretungsmacht (stichtag : Datum) (organ _prokuraErteilt : Bool) : Option Bool :=
+  if fassung2021 stichtag then some organ else none
 
 /-- Eine erteilte Prokura ändert nichts. -/
-theorem prokura_ohne_wirkung (o : Bool) : vertretungsmacht o true = vertretungsmacht o false := rfl
+theorem prokura_ohne_wirkung (t : Datum) (o : Bool) : vertretungsmacht t o true = vertretungsmacht t o false := rfl
 
-example : vertretungsmacht false true = false := by decide
+example : vertretungsmacht ⟨2026, 12, 28⟩ false true = some false ∧ vertretungsmacht ⟨2021, 7, 27⟩ false true = none := by
+  decide
 
 /-- Rechtsform der Gesellschaft. -/
 inductive Rechtsform where

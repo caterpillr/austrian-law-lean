@@ -25,6 +25,12 @@ Zitate (wörtlich, Auszug):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das ZTG 2019 gilt seit 1. Juli 2019 (§ 115 Abs 1). Die modellierten Bestimmungen lauten in den RIS-Fassungen vom 1. Juli 2019, vom
+27. Juli 2021 und in der geltenden gleich. Am 1. Juli 2019 anhängige Disziplinarverfahren werden nach dem Ziviltechnikerkammergesetz zu Ende
+geführt (§ 117 Abs 12). Die datierten Funktionen (`…Am`) geben für frühere Tage `none`; die Regeln ohne Datum beschreiben den Text.
+
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 auf der RIS-Website: VwGH zu „ZTG 2019“, „ZTG 2019 § 12“ und „ZTG 1993“, VfGH und Justiz zu „ZTG 2019“: je
@@ -62,6 +68,9 @@ namespace AustrianLawLean.ZTG.Disziplinar
 open Grundlagen
 open Grundlagen.Wertung
 open Grundlagen.Fristende
+
+/-- § 115 Abs 1: Das ZTG 2019 gilt ab dem 1. Juli 2019. -/
+def giltAm (stichtag : Datum) : Bool := !Datum.lt stichtag ⟨2019, 7, 1⟩
 
 /-! ## Verwaltungsstrafen (§§ 36, 74) -/
 
@@ -101,6 +110,12 @@ theorem hoechststrafe_le (u : Uebertretung) : hoechststrafeCent u ≤ 1400000 :=
   cases u <;> decide
 
 example : hoechststrafeCent .information ≤ 1400000 := hoechststrafe_le _
+
+/-- `hoechststrafeCent` für eine Tat am `tattag`. -/
+def hoechststrafeAm (tattag : Datum) (u : Uebertretung) : Option Nat :=
+  if giltAm tattag then some (hoechststrafeCent u) else none
+
+example : hoechststrafeAm ⟨2019, 6, 30⟩ .information = none ∧ hoechststrafeAm ⟨2019, 7, 1⟩ .information = some 1400000 := by decide
 
 /-! ## Disziplinarstrafen (§ 95) -/
 
@@ -156,6 +171,16 @@ theorem probezeit_grenze :
     nachsicht (.untersagung 6) 1 = .offen := by decide
 
 example : nachsicht .verweis 12 = .nein := (nachsicht_nur_geld_und_untersagung _).1
+
+/-- `Strafe.imRahmen` für ein Vergehen am `tattag`. -/
+def imRahmenAm (tattag : Datum) (s : Strafe) : Option Bool := if giltAm tattag then some s.imRahmen else none
+
+/-- `nachsicht` für ein Vergehen am `tattag`. -/
+def nachsichtAm (tattag : Datum) (s : Strafe) (probezeitMonate : Nat) : Option Wertung :=
+  if giltAm tattag then some (nachsicht s probezeitMonate) else none
+
+example : imRahmenAm ⟨2019, 6, 30⟩ .verweis = none ∧ imRahmenAm ⟨2019, 7, 1⟩ .verweis = some true ∧
+    nachsichtAm ⟨2019, 6, 30⟩ .verlust 12 = none ∧ nachsichtAm ⟨2019, 7, 1⟩ .verlust 12 = some .nein := by decide
 
 /-- § 95 Abs 2 Satz 1: Z 3 und Z 4 können neben Z 2 (Geldstrafe) verhängt werden. Für andere Paare sagt der Text nichts. -/
 def kombinierbar : Strafe → Strafe → Wertung
@@ -254,6 +279,13 @@ theorem ausfertigung_grenzen :
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 23⟩ = .ja ∧
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 24⟩ = .nein := by decide +kernel
 
+/-- Die drei Verfahrensfristen ab dem 1. Juli 2019 (fristauslösender Tag); davor `none` (§ 117 Abs 12). -/
+def verfahrensfristAm (ausloeser : Datum) (ergebnis : Wertung) : Option Wertung :=
+  if giltAm ausloeser then some ergebnis else none
+
+example : verfahrensfristAm ⟨2019, 6, 30⟩ (ablehnungRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩) = none ∧
+    verfahrensfristAm ⟨2019, 7, 1⟩ (ablehnungRechtzeitig ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩) = some .ja := by decide +kernel
+
 /-! ## Kosten (§ 110) -/
 
 inductive Kostentraeger where
@@ -263,6 +295,12 @@ inductive Kostentraeger where
 
 /-- § 110 Satz 1. -/
 def kostentraeger (schuldspruch : Bool) : Kostentraeger := if schuldspruch then .verurteilter else .laenderkammer
+
+/-- `kostentraeger` für ein am `einleitung` eingeleitetes Verfahren. -/
+def kostentraegerAm (einleitung : Datum) (schuldspruch : Bool) : Option Kostentraeger :=
+  if giltAm einleitung then some (kostentraeger schuldspruch) else none
+
+example : kostentraegerAm ⟨2019, 6, 30⟩ true = none ∧ kostentraegerAm ⟨2019, 7, 1⟩ true = some .verurteilter := by decide
 
 /-- Nur der Schuldspruch belastet den Verurteilten; Einstellung und Freispruch trägt die Länderkammer. -/
 theorem kosten_schuldspruch : kostentraeger true = .verurteilter ∧ kostentraeger false = .laenderkammer := by decide
