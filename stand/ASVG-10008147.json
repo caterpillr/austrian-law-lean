@@ -327,6 +327,19 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "363",
+      "dokumentnummer": "NOR40264362",
+      "hash": "sha256:a62f14cc06f0ef45c518287fd558bd2bb157637c5b274bc4cf86e73a14f9c3e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "810",
       "dokumentnummer": "NOR40269758",
       "hash": "sha256:1a1089dd373ccc26e3013872741dcbccd15ef8e03cff7cd4ade8917957f9871f",

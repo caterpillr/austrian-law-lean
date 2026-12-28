@@ -26,6 +26,8 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -267,6 +269,18 @@ theorem heirat_pension : ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2 :
 /-- Krankmeldung ohne Verzug; Säumnis kostet Entgelt für ihre Dauer (EFZG § 4 Abs 1, 4). -/
 theorem arbeit_krankmeldung :
     EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7 := by decide
+
+/-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
+theorem arbeit_unfall :
+    ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true := by decide
+
+/-- Arbeitsunfall der Unfallversicherung melden: bei Tod oder mehr als drei Tagen Arbeitsunfähigkeit, binnen fünf Tagen (ASVG § 363 Abs 1). -/
+theorem arbeit_unfallversicherung :
+    ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
+
+/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). -/
+theorem arbeit_sicherheitsvertrauensperson :
+    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide
