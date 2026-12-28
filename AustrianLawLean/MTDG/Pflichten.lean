@@ -41,7 +41,7 @@ Entscheidung ist eingearbeitet.
 * § 32, § 33 stehen in `MTDG/Notfall.lean` (Abs 3 und Abs 2). §§ 27 bis 30, 35 und 36 stehen in `MTDG/Ausuebung.lean`.
 * § 31 Abs 2 bis 5 (Benachrichtigungen; Wiedererteilung, wenn keine Bedenken mehr bestehen).
 * § 34 Abs 1, 2 und 4 (Inhalt, Einsicht, Vernichtung durch Rechtsnachfolger) und Abs 3 Satz 3 (Weiterführung durch Nachfolger).
-* § 40 Abs 3 bis 5 (Meldung des Versicherers, Direktanspruch), § 41 bis § 43, § 48, § 51, § 54 bis § 56. § 39 steht in
+* § 40 Abs 3 bis 5 (Meldung des Versicherers, Direktanspruch), § 41, § 42, § 48, § 51, § 54 bis § 56. § 39 steht in
   `MTDG/Ausuebung.lean`, §§ 44 bis 53 teils in `MTDG/Anerkennung.lean` und `MTDG/Dienstleistung.lean`.
 
 * @nicht-modelliert 20012653/p31/abs2: Benachrichtigung der Gesundheit Österreich GmbH.

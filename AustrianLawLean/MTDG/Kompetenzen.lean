@@ -31,7 +31,7 @@ Medizinprodukten) und die Verordnungsermächtigungen der §§ 6, 9, 12, 15, 18, 
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 (RIS, Justiz, VwGH, VfGH; Norm „MTD-Gesetz §2“, Suchworte „MTD-Gesetz“ und „MTD-Gesetz Anordnung“).
+Abgefragt am 28. Dezember 2026 (RIS, Justiz, VwGH, VfGH; Norm ‚MTD-Gesetz §2‘, Suchworte ‚MTD-Gesetz‘ und ‚MTD-Gesetz Anordnung‘).
 Zu den Kompetenzbereichen des MTD-Gesetzes 2024 wurde kein Rechtssatz gefunden. RW0000477 (OLG Wien 7Ra54/10b, zum MTD-Gesetz 1992)
 sieht die Anwendung von Kontrastmitteln im radiologisch-technischen Dienst nur in Zusammenarbeit mit einem anwesenden Arzt vor. Er
 erging zum alten Gesetz; § 22 Abs 2 Z 3 nennt keine Anwesenheit. Der Rechtssatz wird nicht in die Funktionen übernommen.
@@ -41,7 +41,7 @@ erging zum alten Gesetz; § 22 Abs 2 Z 3 nennt keine Anwesenheit. Der Rechtssatz
 * **Hilfsmittel: Ergotherapie mehr als Physiotherapie (`hilfsmittel_herstellen_nur_ergotherapie_genannt`):** Herstellung und Entwicklung
   von Hilfsmitteln nennt das Gesetz nur für die Ergotherapie, für die Physiotherapie nur Mitentwicklung und Anpassung. Daraus folgt
   kein Verbot; das Modell lässt das Ungenannte offen.
-* **Ein Verweis in § 60 geht ins Leere (`verweis_orthoptik_ohne_folge`):** § 60 Abs 1 und 2 nennen „§ 16 Abs. 4 Z 4“. § 16 hat nur zwei
+* **Ein Verweis in § 60 geht ins Leere (`verweis_orthoptik_ohne_folge`):** § 60 Abs 1 und 2 nennen in ihrer Aufzählung ‚16 Abs. 4 Z 4‘. § 16 hat nur zwei
   Absätze; gemeint ist offenbar § 16 Abs 2 Z 4 (so auch die Anmerkung der RIS-Fassung vom 1. September 2024). Nach dem Wortlaut wäre
   § 16 Abs 2 Z 4 schon seit 1. September 2024 in Kraft. Für die Antwort des Modells ändert das nichts, weil die Verordnungsermächtigung
   des § 18, auf die Z 4 verweist, jedenfalls erst seit 1. September 2025 gilt.
@@ -71,7 +71,7 @@ Aufrufers (Voreinstellung `.offen`); ob eine solche Verordnung erlassen ist, wur
 * @nicht-modelliert 20012653/p43/abs2: Verordnungsermächtigung für die Spezialisierungen (Inhalt der Ausbildung).
 * §§ 4, 7, 10, 13, 16, 19 und 22 Abs 1 (allgemeine Umschreibung des Berufs) und die Schritte des Berufsprozesses im Einzelnen (Katalog).
 * § 25 (allgemeine Kompetenzen; Katalog, ihre Ausnahme von der Strafe steht in `MTDG/Vorbehalt.lean`).
-* § 43 Abs 2 (Verordnungsermächtigung für die Spezialisierungen) und § 42 (Ausbildungen).
+* § 42 (Ausbildungen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -159,7 +159,7 @@ und ‚insbesondere‘ nicht abschließend formuliert sind. `none` vor dem 1. Se
 def imKompetenzbereich (stichtag : Datum) (b : Beruf) (l : Leistung) : Option Wertung :=
   abStichtag inkrafttreten stichtag (if genannt b l then .ja else .offen)
 
-/-- Herstellung und Entwicklung von Hilfsmitteln nennt das Gesetz nur für die Ergotherapie; Mitentwicklung und Anpassung auch für die
+/-- Ausgewiesen (liest die Liste aus): Herstellung und Entwicklung von Hilfsmitteln nennt das Gesetz nur für die Ergotherapie; Mitentwicklung und Anpassung auch für die
 Physiotherapie; für die anderen fünf Berufe keines davon. -/
 theorem hilfsmittel_herstellen_nur_ergotherapie_genannt (b : Beruf) :
     (genannt b (.hilfsmittelHerstellen true) = true ↔ b = .ergotherapie) ∧
@@ -168,13 +168,13 @@ theorem hilfsmittel_herstellen_nur_ergotherapie_genannt (b : Beruf) :
     (genannt b (.hilfsmittelAnpassen true) = true ↔ b = .ergotherapie ∨ b = .physiotherapie) := by
   cases b <;> decide
 
-/-- Hilfsmittel für Personen, die man nicht selbst behandelt, nennt für keinen Beruf eine Ziffer. -/
+/-- Ausgewiesen: Hilfsmittel für Personen, die man nicht selbst behandelt, nennt für keinen Beruf eine Ziffer. -/
 theorem hilfsmittel_nur_fuer_eigene (b : Beruf) :
     genannt b (.hilfsmittelEntwickeln false) = false ∧ genannt b (.hilfsmittelMitentwickeln false) = false ∧
     genannt b (.hilfsmittelHerstellen false) = false ∧ genannt b (.hilfsmittelAnpassen false) = false := by
   cases b <;> decide
 
-/-- Die Verabreichung von Arzneimitteln außerhalb des funktionsdiagnostischen Prozesses ist für alle Berufe außer der Biomedizinischen
+/-- Ausgewiesen: Die Verabreichung von Arzneimitteln außerhalb des funktionsdiagnostischen Prozesses ist für alle Berufe außer der Biomedizinischen
 Analytik genannt. -/
 theorem verabreichen_ausserhalb_funktionsdiagnostik (b : Beruf) :
     genannt b (.arzneimittelVerabreichen false) = true ↔ b ≠ .biomedizinischeAnalytik := by
@@ -209,17 +209,17 @@ Vor dem 1. September 2025 gilt Z 4 nicht: `nein` nach diesem Gesetz (andere Befu
 def verordnenNachVerordnung (stichtag : Datum) (erfasst : Wertung := .offen) : Option Wertung :=
   abStichtag inkrafttreten stichtag (if Datum.lt stichtag verordnungAb then .nein else erfasst)
 
-/-- Vor dem 1. September 2025 gibt es nach diesem Gesetz keine Befugnis zu verordnen, was auch immer eine Verordnung vorsähe. -/
+/-- Ausgewiesen: Vor dem 1. September 2025 gibt es nach diesem Gesetz keine Befugnis zu verordnen, was auch immer eine Verordnung vorsähe. -/
 theorem vor_2025_nicht_verordnen (tag : Datum) (w : Wertung) (h1 : Datum.lt tag inkrafttreten = false)
     (h2 : Datum.lt tag verordnungAb = true) : verordnenNachVerordnung tag w = some .nein := by
   simp [verordnenNachVerordnung, abStichtag, h1, h2]
 
-/-- Gegenlesart für die Orthoptik: § 60 Abs 1 und 2 nehmen nach ihrem Wortlaut „§ 16 Abs. 4 Z 4“ aus, das es nicht gibt; dann
+/-- Gegenlesart für die Orthoptik: § 60 Abs 1 und 2 nehmen nach ihrem Wortlaut ‚16 Abs. 4 Z 4‘ aus, das es nicht gibt; dann
 wäre § 16 Abs 2 Z 4 schon seit 1. September 2024 in Kraft, und es käme nur auf die Verordnung an. -/
 def verordnenOrthoptikNachWortlaut (stichtag : Datum) (erfasst : Wertung) : Option Wertung :=
   abStichtag inkrafttreten stichtag erfasst
 
-/-- Bis 31. August 2025 konnte keine Verordnung etwas erfassen (§ 18 gilt erst danach, also `erfasst = .nein`), und beide Lesarten
+/-- Ausgewiesen: Bis 31. August 2025 konnte keine Verordnung etwas erfassen (§ 18 gilt erst danach, also `erfasst = .nein`), und beide Lesarten
 antworten `nein`; ab 1. September 2025 antworten sie ohnehin gleich. -/
 theorem verweis_orthoptik_ohne_folge (tag : Datum) (w : Wertung) :
     (Datum.lt tag verordnungAb = true → verordnenOrthoptikNachWortlaut tag .nein = verordnenNachVerordnung tag w) ∧
