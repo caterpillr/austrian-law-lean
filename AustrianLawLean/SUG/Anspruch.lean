@@ -46,8 +46,10 @@ Art. IV Abs 3 und Art. V Abs 7 (Übergang 1995/1996) sind nicht modelliert.
   werden, sagt „bis zum“ nicht, ob die Sonderunterstützung noch gebührt: `offen`.
 
 ## Rechtsprechung
-Trefferlisten (Abruf 28. Dezember 2026): VwGH „Sonderunterstützung“ 36 Treffer, OGH und andere Gerichte 63 Treffer.
-Eine Entscheidung zur Zählweise des § 1a ist nicht gefunden; ein Rechtssatz wird nicht zitiert.
+Abfragen (29. Dezember 2026, Rechtssätze): VwGH „SUG §1“ 1 und „SUG §4“ 13 Treffer (davon gelesen 10): sie betreffen die
+Sozialunterstützungsgesetze der Länder, nicht dieses Gesetz. OGH „SUG §1“ 5 Treffer, zur Arbeitslosigkeit von
+Gemeinderatsmitgliedern (RS0086758, RS0050693, zur früheren Z 2) und zum Zweck der Leistung (RS0072833). Keine
+Entscheidung zur Zählweise des § 1a gefunden.
 
 ## Befunde
 * `spaeter_beantragt_offen`: Beispiel, in dem die Grenze nach dem Jahr der Beendigung erreicht ist, nach dem Jahr des
@@ -59,6 +61,7 @@ Eine Entscheidung zur Zählweise des § 1a ist nicht gefunden; ein Rechtssatz wi
 ## Nicht modelliert
 * § 2 (Ruhen), § 5 (Ausmaß), § 7 (Krankenversicherung), § 10 (Kontrollmeldung), § 18 (Einbehalt): in
   `SUG/Leistung`.
+* § 11 Satz 2 (Anrechnung des Vorschusses) und die Bedingungen des § 368 Abs 2 ASVG.
 * § 3 (kein Bezug von Leistungen der Arbeitslosenversicherung neben der Sonderunterstützung): wirkt auf das AlVG.
 * § 8 (Verfahren), § 9 (Mitteilung des AMS), § 12 (Kostenersatz des Bundes), § 13 erster Satz (Verweis auf §§ 7 bis 12,
   21a, 22, 39a, 49 AlVG), § 14 (Verweis auf das ASVG), §§ 15 bis 17 (Gleichstellungen), § 19, § 20.
@@ -194,8 +197,11 @@ example : anspruch { beispiel with wartezeit := false } = nein := by decide
 /-- **Art. V Abs 30.** Ab dem 1. Jänner 2036 geltend gemacht gibt es keinen Anspruch, gleich wie die übrigen
     Tatsachen liegen.
     @key 10008279/art5/abs30 -/
-theorem ab_2036_nein (f : Fakten) (h : lt f.antragstag { jahr := 2036, monat := 1, tag := 1 } = false)
-    (h11 : lt f.antragstag { jahr := 2011, monat := 1, tag := 1 } = false) : anspruch f = nein := by
+theorem ab_2036_nein (f : Fakten) (h : lt f.antragstag { jahr := 2036, monat := 1, tag := 1 } = false) :
+    anspruch f = nein := by
+  have h11 : lt f.antragstag { jahr := 2011, monat := 1, tag := 1 } = false := by
+    simp [lt] at h ⊢
+    omega
   simp [anspruch, h, h11]
 
 example : anspruch { beispiel with antragstag := { jahr := 2036, monat := 1, tag := 1 } } = nein := by decide
@@ -227,13 +233,16 @@ def vorEnde (tag : Datum) : Option Datum → Wertung
   | none => ja
   | some e => if lt tag e then ja else if tag = e then offen else nein
 
-/-- § 4 Abs 1: Läuft die Leistung am Tag `tag`? `invaliditaetspension` ist der Anfall einer Pension wegen geminderter
-    Arbeitsfähigkeit (nicht Knappschaftspension) oder dauernder Erwerbsunfähigkeit, `alterspension` der Tag, an dem
-    die Voraussetzungen einer Alterspension (nicht Knappschaftssold) erfüllt sind; `none`, wenn nicht eingetreten.
+/-- § 4 Abs 1: Läuft die Leistung am Tag `tag`? `beginnTag` ist der Tag, ab dem sie gebührt (`beginn`, § 4 Abs 2),
+    `invaliditaetspension` der Anfall einer Pension wegen geminderter Arbeitsfähigkeit (nicht Knappschaftspension) oder
+    dauernder Erwerbsunfähigkeit, `alterspension` der Tag, an dem die Voraussetzungen einer Alterspension (nicht
+    Knappschaftssold) erfüllt sind; `none`, wenn nicht eingetreten. Beginnt die Leistung vor 2011, `offen` (§ 4 Abs 1
+    galt in dieser Fassung nach Art. V Abs 22 erst für Anfallstage nach 2009; die Fassung davor ist nicht gerechnet).
     Der Anspruch selbst (§ 1) und das Ruhen (§ 2) sind nicht mitgeprüft.
     @key 10008279/p4/abs1 -/
-def laeuftAm (antragstag : Datum) (invaliditaetspension alterspension : Option Datum) (tag : Datum) : Wertung :=
-  if lt tag antragstag then nein
+def laeuftAm (beginnTag : Datum) (invaliditaetspension alterspension : Option Datum) (tag : Datum) : Wertung :=
+  if lt tag beginnTag then nein
+  else if lt beginnTag { jahr := 2011, monat := 1, tag := 1 } then offen
   else Wertung.und (vorEnde tag invaliditaetspension) (vorEnde tag alterspension)
 
 private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
@@ -244,6 +253,7 @@ example : laeuftAm (d 2024 3 1) none (some (d 2027 5 1)) (d 2027 4 30) = ja := b
 example : laeuftAm (d 2024 3 1) none (some (d 2027 5 1)) (d 2027 5 1) = offen := by decide
 example : laeuftAm (d 2024 3 1) none (some (d 2027 5 1)) (d 2027 5 2) = nein := by decide
 example : laeuftAm (d 2024 3 1) (some (d 2025 1 1)) (some (d 2027 5 1)) (d 2025 1 2) = nein := by decide
+example : laeuftAm (d 2009 3 1) none none (d 2012 1 1) = offen := by decide
 
 /-- § 4 Abs 2: Ab welchem Tag die Leistung gebührt, wenn die Voraussetzungen ab `seit` erfüllt sind und am
     `antragstag` geltend gemacht wird. Rückwirkend ab `seit` nur, wenn `seit` ein Samstag, Sonntag oder gesetzlicher
@@ -272,17 +282,21 @@ inductive Fortbezug where
   deriving DecidableEq, Repr
 
 /-- § 6: Fortbezug für Arbeitslose, die die Leistung schon bezogen haben, auf Antrag, sofern nicht die Voraussetzungen
-    einer Pension nach § 4 erfüllt sind.
+    einer Pension nach § 4 erfüllt sind. Arbeitsfähig und arbeitswillig kommen über § 13 mit § 7 AlVG dazu (Lesart).
+    `zuGewaehren` heißt dem Grunde nach; Sperren und Ruhen sind nicht geprüft.
     @key 10008279/p6 -/
-def fortbezug (schonBezogen arbeitslos antrag pensionsVoraussetzungen : Bool) : Fortbezug :=
+def fortbezug (schonBezogen arbeitslos arbeitsfaehig arbeitswillig antrag pensionsVoraussetzungen : Bool) :
+    Fortbezug :=
   if !schonBezogen then .nichtGeregelt
-  else if !arbeitslos || pensionsVoraussetzungen then .ausgeschlossen
+  else if !arbeitslos || !arbeitsfaehig || !arbeitswillig || pensionsVoraussetzungen then .ausgeschlossen
   else if antrag then .zuGewaehren else .antragNoetig
 
-example : fortbezug true true true false = .zuGewaehren := by decide
-example : fortbezug true true false false = .antragNoetig := by decide
-example : fortbezug true true true true = .ausgeschlossen := by decide
-example : fortbezug true false true false = .ausgeschlossen := by decide
-example : fortbezug false true true false = .nichtGeregelt := by decide
+example : fortbezug true true true true true false = .zuGewaehren := by decide
+example : fortbezug true true true true false false = .antragNoetig := by decide
+example : fortbezug true true true true true true = .ausgeschlossen := by decide
+example : fortbezug true false true true true false = .ausgeschlossen := by decide
+example : fortbezug true true false true true false = .ausgeschlossen := by decide
+example : fortbezug true true true false true false = .ausgeschlossen := by decide
+example : fortbezug false true true true true false = .nichtGeregelt := by decide
 
 end AustrianLawLean.SUG.Anspruch

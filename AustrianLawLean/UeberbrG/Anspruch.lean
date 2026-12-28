@@ -37,23 +37,26 @@ antwortet das Modell `offen`: Die frühere Fassung wird nicht gerechnet. Die Üb
 (Karenzurlaubshilfe, Karenzhilfe bei Geburten vor 2002) betreffen ausgelaufene Leistungen und sind nicht modelliert.
 
 ## Lesarten
-* „Würde das Arbeitslosengeld erhalten“ verweist auf das AlVG (§ 2 Abs 1 wendet es mit Ausnahmen an). Arbeitslos,
-  arbeitsfähig und arbeitswillig sind Tatsachen, Anwartschaft und Bezugsdauer werden als Wertungen übernommen.
+* „das Arbeitslosengeld erhalten würde“ verweist auf das AlVG (§ 2 Abs 1 wendet es mit Ausnahmen an). Arbeitslos,
+  arbeitsfähig und arbeitswillig sind Tatsachen; Anwartschaft, Bezugsdauer sowie Sperre und Ruhen (§§ 9 bis 11, 16
+  AlVG) werden als Wertungen übernommen.
 * § 3: Vor dem Tag, an dem der AlVG-Anspruch erworben wird, gilt § 1; am Tag selbst `offen`, danach nicht mehr.
 * Ohne Antrag gewährt der Text nichts („auf Antrag“); eine Antragsfrist nennt er nicht, § 2 Abs 1 wendet aber
   Vorschriften des AlVG an (Geltendmachung), die hier nicht geprüft sind. Das Ergebnis heißt `antragNoetig`.
 
 ## Rechtsprechung
-Trefferliste (Abruf 28. Dezember 2026): VwGH „Überbrückungshilfe“ 121 Treffer. Nicht im Volltext gelesen; ein
-Rechtssatz wird nicht zitiert.
+Abfragen (29. Dezember 2026, Rechtssätze): „ÜHG §1“ beim VwGH und bei der Justiz je 0 Treffer. Die Suche nach dem Wort
+‚Überbrückungshilfe‘ (VwGH, 121 Treffer) ist nicht im Volltext gelesen.
 
 ## Befunde
-* `nach_alvg_nichts`: Nach dem Erwerb eines AlVG-Anspruchs gibt es keine Überbrückungshilfe (§ 3), auch mit Antrag.
+* `nach_alvg_nichts`: Nach dem Erwerb eines AlVG-Anspruchs ist bei den in §§ 1 und 6 genannten Dienstgebern keine
+  Überbrückungshilfe nach § 1 Abs 1 zu gewähren (§ 3), auch mit Antrag.
 * `zurechnung_nicht_kleiner`: Die Zurechnung des § 2 Abs 2 verkürzt die Zeit nie.
-* `sonst_nicht_geregelt`: Für Dienstgeber, die weder § 1 noch § 6 nennt, sagt das Modell „nicht geregelt“, nicht
-  „nein“.
+* `sonst_nicht_geregelt`: Für Dienstgeber, die weder § 1 noch § 6 nennt, sagt das Modell ‚nicht geregelt‘, nicht
+  ‚nein‘.
 
 ## Nicht modelliert
+* Die Regeln des AlVG über Geltendmachung und Beginn (§ 17 AlVG), die § 2 Abs 1 anwendet.
 * Höhe und Bezugsdauer (§ 2 Abs 1 verweist auf das AlVG), Zuschläge und Zuschüsse (§ 2 Abs 3).
 * Die besondere Überbrückungshilfe und der besondere Versicherungsanspruch (§ 1 Abs 3).
 * § 4 (Krankenversicherung), § 5 (Familienbeihilfe), § 8 (Landesrecht, Vorschuss des Bundes), § 9, § 10.
@@ -97,6 +100,8 @@ structure Fakten where
   anwartschaft : Wertung
   /-- Der Tag liegt in der Zeit, für die das gedachte Arbeitslosengeld gebührte (Bezugsdauer). -/
   inBezugsdauer : Wertung
+  /-- Am Tag gesperrt oder ruhend nach den §§ 9 bis 11 und 16 AlVG (§ 2 Abs 1), etwa nach Selbstkündigung. -/
+  gesperrtOderRuhend : Wertung
   antrag : Bool
   /-- § 3: Tag, an dem ein Anspruch auf entsprechende Leistungen nach dem AlVG erworben wird; `none`, wenn nicht. -/
   alvgAnspruchAb : Option Datum
@@ -126,10 +131,12 @@ def vorAlvg (tag : Datum) : Option Datum → Wertung
     @nicht-modelliert 10008193/art1p2/abs3: Zuschläge und Zuschüsse wie beim AlVG, Verweis -/
 def anspruch (f : Fakten) (tag : Datum) : Ergebnis :=
   if f.dienstgeber = .sonst then .nichtGeregelt
+  else if lt tag f.ausscheiden || vorAlvg tag f.alvgAnspruchAb = nein then .nichtZuGewaehren
   else if lt f.ausscheiden { jahr := 2013, monat := 1, tag := 1 } then .offen
-  else if !f.ausgenommen || f.ruhebezug || !f.arbeitslos || !f.arbeitsfaehig || !f.arbeitswillig
-      || lt tag f.ausscheiden then .nichtZuGewaehren
-  else match Wertung.und (Wertung.und f.anwartschaft f.inBezugsdauer) (vorAlvg tag f.alvgAnspruchAb) with
+  else if !f.ausgenommen || f.ruhebezug || !f.arbeitslos || !f.arbeitsfaehig || !f.arbeitswillig then
+    .nichtZuGewaehren
+  else match Wertung.und (Wertung.und (Wertung.und f.anwartschaft f.inBezugsdauer) (Wertung.nicht f.gesperrtOderRuhend))
+      (vorAlvg tag f.alvgAnspruchAb) with
     | .nein => .nichtZuGewaehren
     | .offen => .offen
     | .ja => if f.antrag then .zuGewaehren else .antragNoetig
@@ -140,7 +147,7 @@ private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
 def beispiel : Fakten :=
   { dienstgeber := .bund, ausgenommen := true, ausscheiden := d 2025 6 30, ruhebezug := false, arbeitslos := true,
     arbeitsfaehig := true, arbeitswillig := true, anwartschaft := ja, inBezugsdauer := ja, antrag := true,
-    alvgAnspruchAb := none }
+    gesperrtOderRuhend := nein, alvgAnspruchAb := none }
 
 example : anspruch beispiel (d 2025 7 1) = .zuGewaehren := by decide
 example : anspruch beispiel (d 2025 6 29) = .nichtZuGewaehren := by decide
@@ -152,6 +159,10 @@ example : anspruch { beispiel with arbeitsfaehig := false } (d 2025 7 1) = .nich
 example : anspruch { beispiel with arbeitswillig := false } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with anwartschaft := .offen } (d 2025 7 1) = .offen := by decide
 example : anspruch { beispiel with inBezugsdauer := nein } (d 2025 7 1) = .nichtZuGewaehren := by decide
+example : anspruch { beispiel with gesperrtOderRuhend := ja } (d 2025 7 1) = .nichtZuGewaehren := by decide
+example : anspruch { beispiel with gesperrtOderRuhend := .offen } (d 2025 7 1) = .offen := by decide
+example : anspruch { beispiel with ausscheiden := d 2012 12 31, alvgAnspruchAb := some (d 2013 3 1) } (d 2013 6 1)
+    = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with ausscheiden := d 2012 12 31 } (d 2013 2 1) = .offen := by decide
 example : anspruch { beispiel with dienstgeber := .landeslehrer } (d 2025 7 1) = .zuGewaehren := by decide
 example : anspruch { beispiel with dienstgeber := .fondsOderAnstalt } (d 2025 7 1) = .zuGewaehren := by decide
@@ -159,14 +170,11 @@ example : anspruch { beispiel with alvgAnspruchAb := some (d 2025 8 1) } (d 2025
 example : anspruch { beispiel with alvgAnspruchAb := some (d 2025 8 1) } (d 2025 8 1) = .offen := by decide
 example : anspruch { beispiel with alvgAnspruchAb := some (d 2025 8 1) } (d 2025 8 2) = .nichtZuGewaehren := by decide
 
-/-- **§ 3.** Nach dem Erwerb eines AlVG-Anspruchs gibt es keine Überbrückungshilfe, auch mit Antrag. -/
+/-- **§ 3.** Nach dem Erwerb eines AlVG-Anspruchs ist nach § 1 Abs 1 nichts zu gewähren, auch mit Antrag. -/
 theorem nach_alvg_nichts (f : Fakten) (tag a : Datum) (h : f.alvgAnspruchAb = some a) (h1 : lt tag a = false)
-    (h2 : tag ≠ a) (hg : f.dienstgeber ≠ .sonst)
-    (hs : lt f.ausscheiden { jahr := 2013, monat := 1, tag := 1 } = false) :
-    anspruch f tag = .nichtZuGewaehren := by
-  have hu : ∀ w : Wertung, Wertung.und w nein = nein := by intro w; cases w <;> rfl
+    (h2 : tag ≠ a) (hg : f.dienstgeber ≠ .sonst) : anspruch f tag = .nichtZuGewaehren := by
   have hv : vorAlvg tag f.alvgAnspruchAb = nein := by simp [vorAlvg, h, h1, h2]
-  simp [anspruch, hg, hs, hv, hu]
+  simp [anspruch, hg, hv]
 
 /-- Schweigen des Gesetzes ist nicht „nein“: Ein anderer Dienstgeber ist nicht geregelt. -/
 theorem sonst_nicht_geregelt (f : Fakten) (tag : Datum) (h : f.dienstgeber = .sonst) :
@@ -184,20 +192,22 @@ inductive Erweitert where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 2: nach Ablauf des Zeitraums der Überbrückungshilfe nach Abs 1, auf Antrag, für die Zeit, während der er
-    die Notstandshilfe erhalten würde. Ein Ermessen, kein Anspruch.
+    die Notstandshilfe erhalten würde. Ein Ermessen, kein Anspruch. `vorAlvgAnspruch` ist die Grenze des § 3, die für
+    ganz § 1 gilt (`vorAlvg`).
     @key 10008193/art1p1/abs2 -/
-def erweitert (abs1ZeitraumAbgelaufen antrag : Bool) (notstandshilfeGedacht : Wertung) : Erweitert :=
+def erweitert (abs1ZeitraumAbgelaufen antrag : Bool) (notstandshilfeGedacht vorAlvgAnspruch : Wertung) : Erweitert :=
   if !abs1ZeitraumAbgelaufen || !antrag then .nicht
-  else match notstandshilfeGedacht with
+  else match Wertung.und notstandshilfeGedacht vorAlvgAnspruch with
     | .ja => .ermessen
     | .nein => .nicht
     | .offen => .offen
 
-example : erweitert true true ja = .ermessen := by decide
-example : erweitert false true ja = .nicht := by decide
-example : erweitert true false ja = .nicht := by decide
-example : erweitert true true nein = .nicht := by decide
-example : erweitert true true .offen = .offen := by decide
+example : erweitert true true ja ja = .ermessen := by decide
+example : erweitert false true ja ja = .nicht := by decide
+example : erweitert true false ja ja = .nicht := by decide
+example : erweitert true true nein ja = .nicht := by decide
+example : erweitert true true .offen ja = .offen := by decide
+example : erweitert true true ja nein = .nicht := by decide
 
 /-- § 2 Abs 2: Zeit für Anwartschaft und Bezugsdauer in Tagen: Erfüllt die letzte öffentlich-rechtliche Dienstzeit
     allein die Anwartschaft nicht, kommen die früheren versicherungspflichtigen Beschäftigungen dazu.
