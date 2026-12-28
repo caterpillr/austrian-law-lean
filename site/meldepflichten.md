@@ -14,7 +14,7 @@ versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem V
 
 [Umzug](#umzug) · [Kind](#kind) · [Heirat, Scheidung, Name](#heirat-scheidung-name) · [Arbeit und Krankheit](#arbeit-und-krankheit) ·
 [Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust) ·
-[Jagd](#jagd)
+[Haus und Wohnung](#haus-und-wohnung) · [Jagd](#jagd) · [Fischen](#fischen)
 
 ## Umzug
 
@@ -100,6 +100,14 @@ auf 30 Monate befristeten Witwen- oder Witwerpension nach § 258 Abs 2 ([§ 265 
 - Neben dem AMS-Geld ist ein geringfügiger Job nur noch in wenigen Fällen möglich, etwa wenn er schon 26 Wochen neben der
   vollen Arbeit bestand ([§ 12 Abs 2 AlVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html)).
 
+**Tiroler Gemeindedienst:** Die Geburt eines Kindes und alles andere, was für die Kinderzulage zählt, melden Sie der Gemeinde
+binnen einem Monat ([§ 48 Abs 6 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40048681/LTI40048681.html) · [Modell](AustrianLawLean/TirGVBG/Zulagen.lean)). Änderungen beim Fahrtkostenzuschuss melden Sie binnen
+einer Woche schriftlich ([§ 64 Abs 7 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053089/LTI40053089.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+
+**Wandern führen in Vorarlberg:** Wer dort als Wanderführer arbeiten will, zeigt das vorher dem Bergführerverband an.
+Wanderführer aus anderen Ländern melden sich vor dem ersten Ausflug, außer sie haben sich in einem anderen Bundesland
+gemeldet und legen das dem Verband vor, und erneuern die Meldung alle zwei Jahre ([§ 23 Vbg. Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean)).
+
 **Neuer Job:** Der Arbeitgeber meldet Sie vor Arbeitsantritt bei der Krankenversicherung an ([§ 33 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269755/NOR40269755.html)).
 Beziehen Sie Geld vom AMS, melden Sie die Tätigkeit trotzdem selbst.
 
@@ -157,6 +165,7 @@ Lebensgefährte eintritt, muss weitere Voraussetzungen erfüllen.
 | Sie borgen jemandem Ihre Pistole oder eine andere Schusswaffe der Kategorie B für mehr als drei Werktage. | Waffenbehörde | Pflicht: unverzüglich und schriftlich. | beide, wer borgt und wer verborgt | [§ 28 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271912/NOR40271912.html) · [Modell](AustrianLawLean/WaffG/UeberlassenKategorieB.lean) |
 | Sie geben Ihr Gewehr der Kategorie C auf Dauer ins Ausland, oder es wird vernichtet. | Waffenbehörde | Pflicht: unverzüglich. Für eine Reise melden Sie nichts. | wer das Gewehr hatte | [§ 34 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271915/NOR40271915.html) · [Modell](AustrianLawLean/WaffG/GewehreKategorieC.lean) |
 | Sie hatten schon vor dem 28. April 2026 das Griffstück einer Pistole oder ein anderes Waffenteil, das erst seither als wesentlicher Bestandteil zählt. | Waffenbehörde; für Gewehre der Kategorie C Registrierung beim ermächtigten Waffenhändler; für Kriegsmaterial Verteidigungsministerium | Pflicht: bis 28. April 2027. Sie können das Teil in dieser Zeit auch jemandem geben, der es haben darf. | wer das Teil hat | [§ 58 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html) · [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean) |
+| Sie hatten mit einem geborgten Auto, einem Firmenauto oder einem fremden Anhänger einen Unfall. | Zulassungsbesitzer, beim Mietwagen dem Mieter | Pflicht: unverzüglich. | Lenker | [§ 102 Abs 7 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html) · [Modell](AustrianLawLean/KFG/AmSteuer.lean) |
 
 **Grenzen bei der Schenkung:** Zwischen Angehörigen (dazu zählen auch Lebensgefährten und eingetragene Partner) muss erst angezeigt
 werden, wenn der Wert 50 000 Euro übersteigt, wobei Erwerbe von derselben Person innerhalb eines Jahres zusammenzählen. Zwischen anderen
@@ -164,6 +173,13 @@ Personen liegt die Grenze bei 15 000 Euro, zusammengerechnet über fünf Jahre. 
 Hausrat sind ausgenommen. Die Pflicht besteht nur bei Bezug zu Österreich (Wohnsitz, Aufenthalt oder Sitz im Inland). Reicht erst das Zusammenzählen, laufen die drei Monate ab dem Geschenk,
 mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier nicht dazu; für sie gilt die Grunderwerbsteuer
 ([§ 1 GrEStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269926/NOR40269926.html); Anzeige hier: [§ 121a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217477/NOR40217477.html), [Modell](AustrianLawLean/BAO/Schenkungsmeldung.lean)).
+
+## Haus und Wohnung
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+| Sie haben in Niederösterreich einen Rauchfangkehrer beauftragt oder ihn gewechselt. | Gemeinde | Pflicht: unverzüglich. | Eigentümer oder Nutzungsberechtigte des Bauwerks (unsere Lesart) | [§ 17 Abs 3 NÖ Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015094/LNO40015094.html) · [Modell](AustrianLawLean/NOeFwG/Rauchfang.lean) |
+| Eine Feuerstätte, Abgasführung oder ein Luftschacht in Niederösterreich ist länger als ein Jahr unbenützt. | Rauchfangkehrer | Pflicht: schriftlich anzeigen. Eine Frist nennt die Bestimmung nicht. | – | [§ 18 Abs 2 NÖ Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015095/LNO40015095.html) · [Modell](AustrianLawLean/NOeFwG/Rauchfang.lean) |
 
 ## Jagd
 
@@ -175,6 +191,17 @@ mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier
 | Sie haben in Kärnten planpflichtiges Wild, Schwarzwild oder Damwild erlegt, gefangen oder tot gefunden. | Kärntner Jägerschaft, elektronisch im Jagdinformationssystem | Pflicht: binnen einer Woche. Bei zusätzlichem Abschuss für mehrere Jagdgebiete unverzüglich. | Jagdausübungsberechtigte | [§ 58 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020203/LKT40020203.html) · [Modell](AustrianLawLean/KtnJG/Abschuss.lean) |
 | Sie haben in Salzburg Wild erlegt, das an großen Qualen litt, seuchenverdächtig oder augenscheinlich krank war. | Hegemeisterin oder Hegemeister; bei Seuchenverdacht auch die Jagdbehörde | Pflicht: unverzüglich, mit den näheren Umständen. | – | [§ 56 Abs 1 Salzburger Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004072/LSB40004072.html) · [Modell](AustrianLawLean/SbgJagdG/Abschuss.lean) |
 | Sie haben in Kärnten Wild erlegt, das an großen Qualen oder Siechtum litt, krank oder seuchenverdächtig war. | Bezirksverwaltungsbehörde und Bezirksjägermeisterin oder Bezirksjägermeister | Pflicht: unverzüglich, mit den Gründen. | – | [§ 52 Abs 4 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015332/LKT40015332.html) · [Modell](AustrianLawLean/KtnJG/Abschuss.lean) |
+| Sie haben als Jagdausübungsberechtigte in Oberösterreich Schalenwild oder Schwarzwild erlegt oder ein totes Stück Schwarzwild gefunden. | Bezirksverwaltungsbehörde | Pflicht: binnen zwei Wochen. Für krankes, verletztes oder verwaistes Wild und für Abschüsse in geschützten Kulturflächen gilt „unverzüglich“. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, melden Sie vorher. | Jagdausübungsberechtigte | [§ 46 Oö. Jagdgesetz 2024](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024770/LOO40024770.html) · [Modell](AustrianLawLean/OoeJagdG/Abschuss.lean) |
+| Sie haben in Vorarlberg Wild erlegt, das dem Abschussplan unterliegt, oder krankes, verletztes oder verwaistes Wild als Hegeabschuss. | Behörde | Pflicht: binnen einer Woche, schriftlich. Für den Hegeabschuss gilt „unverzüglich“, und das erlegte Tier ist auch unverzüglich einem Sachverständigen der Behörde vorzulegen. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, melden Sie vorher. | – | [§ 42 Abs 2 Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041914/LVB40041914.html) · [§ 40 Abs 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045701/LVB40045701.html) · [Modell](AustrianLawLean/VbgJagdG/Abschuss.lean) |
+| Sie haben als Jagdausübungsberechtigte in Niederösterreich Schalenwild erlegt oder tot gefunden, oder krankes oder verletztes Wild in der Schonzeit oder über den verfügten Abschuss hinaus erlegt. | Abschussliste; bei krankem oder verletztem Wild auch die Bezirksverwaltungsbehörde | Pflicht: unverzüglich, der Behörde mit den Gründen. Bei Verletzung kommt die Bestätigung eines Tierarztes dazu. | Jagdausübungsberechtigte | [§ 84 Abs 2 NÖ Jagdgesetz 1974](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082440/LNO40082440.html) · [§ 74 Abs 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085786/LNO40085786.html) · [§ 83 Abs 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085795/LNO40085795.html) · [Modell](AustrianLawLean/NOeJagdG/Abschuss.lean) |
+| Sie haben als Jagdausübungsberechtigte im Burgenland Wild erlegt oder tot gefunden. | Abschussliste; bei krankem oder verletztem Wild über den Abschussplan hinaus oder in der Schonzeit auch die Bezirksverwaltungsbehörde | Pflicht: unverzüglich, der Behörde mit den Gründen. Bei Verletzung kommt ein tierärztliches Gutachten dazu. | Jagdausübungsberechtigte | [§ 85 Abs 1 Burgenländisches Jagdgesetz 2017](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023400/LBG40023400.html) · [§ 84 Abs 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026690/LBG40026690.html) · [Modell](AustrianLawLean/BgldJagdG/Abschuss.lean) |
+
+## Fischen
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+| Sie haben in Salzburg eine Jahresfischerkarte und haben Fische oder Krebse gefangen. | Bewirtschafter des Fischwassers | Pflicht: Fangverzeichnis je Fischwasser bis spätestens 31. Jänner des folgenden Jahres. Fällt dieser Tag auf ein Wochenende, geben Sie es vorher ab. | wer die Jahresfischerkarte hat | [§ 10 Abs 1 Salzburger Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004129/LSB40004129.html) · [Modell](AustrianLawLean/SbgFischG/Bewirtschaftung.lean) |
+| Sie haben in Salzburg mit einer Gastfischerkarte gefischt. | Bewirtschafter des Fischwassers | Pflicht: den Ausfang nach Beendigung des Fischfanges mitteilen. Eine Frist in Tagen nennt die Bestimmung nicht. | wer die Gastfischerkarte hat | [§ 10 Abs 1 Salzburger Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004129/LSB40004129.html) · [Modell](AustrianLawLean/SbgFischG/Bewirtschaftung.lean) |
 
 Weitere Antworten: [Meldepflicht](fragen/besuch-hotel-und-anmeldung.html), [Geburt, Tod und Namen](fragen/personenstandsgesetz-2013.html),
 [Was Sie melden müssen](fragen/was-sie-melden-muessen.html).

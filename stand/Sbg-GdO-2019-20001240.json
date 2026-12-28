@@ -92,6 +92,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean",
         "AustrianLawLean/SbgGWO/Wahlrecht.lean"
       ]
     },
@@ -221,6 +222,203 @@
       "hash": "sha256:58010c9844f73a07ade06d20c3ca45ba71d601ac870f1f89bafd9f133ed261e7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LSB40023470",
+      "hash": "sha256:599dc36e9da82a814babed49f6cd974fdee20d18a4552d6df73a90a3fceb8815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LSB40023471",
+      "hash": "sha256:2aa26976aa8dc6c5670fadd04e5720770bbc3d5f2a6b2880531be2fd549338bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LSB40032160",
+      "hash": "sha256:56625b2822f01881ac4684b2191b2e06706c56529a6adc0eac3c62ce5fe5f524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LSB40023472"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LSB40023473",
+      "hash": "sha256:7b3a0466d2e9e62010dc4e62cac1ec6b8f12ae63a72d5cd916380548521c94f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40023474",
+      "hash": "sha256:b620235069e1a1706c5dbbbc420126197e9068e82e1ccee6a7704a4fa666a602",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40032161",
+      "hash": "sha256:c665230fc691c3056aa1ed9df32311a07b00a2e75c961226d19f157d067be25b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LSB40023768"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LSB40032162",
+      "hash": "sha256:b9fed733c4ee71bc270f48b1389b592a8dca07b17183a6fec41fa62f0054d9d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LSB40023476",
+        "LSB40027906",
+        "LSB40029517"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LSB40032164",
+      "hash": "sha256:00a0417203eae9972af9ed7768fe85497b5d37e74ec6215ddf357bb697c316b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Haushalt.lean",
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LSB40023482",
+      "hash": "sha256:e356e03c2ee67d7a4bb47877619f21f6ac02f9682f82d84fe92d97426d2c3be6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LSB40032163",
+      "hash": "sha256:397106284ac6a1d0b78a8ac9f453d7eddbb1e48ba9ec6b9f6b6ced5e822becba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LSB40023483"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LSB40023484",
+      "hash": "sha256:495c521226e354adbbda6bbcc5eca7befe5951495bb78e066eddb050edf8ee4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LSB40023485",
+      "hash": "sha256:7bff943697b05ca172571ecebc1f983c635cf24dcf3b44233eabfd5e3647721c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LSB40023487",
+      "hash": "sha256:ea633e856ffe2626b1153475583f44b8b606fd83eb04abd8cefb8a9b2f8dc29e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Aufsicht.lean"
+      ]
     }
   ]
 }

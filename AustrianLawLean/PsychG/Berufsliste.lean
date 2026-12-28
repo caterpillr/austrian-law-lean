@@ -13,7 +13,7 @@ Historisch: § 21 bis 31. 12. 2024 `NOR40179778`.
 
 ## Geltungsbeginn
 
-Die Module rechnen die Fassung des BGBl. I Nr. 49/2024, in Kraft seit 1. 1. 2025 (§ 50 Abs 4 Z 9); für frühere Tage
+Die Module rechnen die Fassung des BGBl. I Nr. 49/2024, in Kraft seit 1. 1. 2025 (§ 50 Abs 9); für frühere Tage
 ist das Ergebnis `offen`. Bei der Entstehung der Berechtigung galt bis 31. 12. 2024 eine andere Fassung (Erlöschen
 statt Entziehung und Ruhen, § 21 alt). Verfahren, die beim Bundesminister anhängig waren, führt dieser weiter
 (§ 49a, nicht modelliert).
@@ -75,7 +75,8 @@ hier sind vom Fach unabhängig.
 
 * Inhalt der Berufsliste, Öffentlichkeit und Aufbewahrung der Daten (§§ 17, 26), das Verfahren der Entziehung mit
   seinen Maßnahmen (§ 21b Abs 4 bis 10, § 30b Abs 4 bis 10), Streichung wegen Beendigung oder Tod (§§ 21, 30),
-  die Anerkennung aus dem Ausland (§§ 12a bis 12j), die Übergangsregel zu den Spezialisierungen (§ 48 Abs 6).
+  die Übergangsregel zu den Spezialisierungen (§ 48 Abs 6). Die Anerkennung aus dem Ausland (§§ 12a bis 12j) steht in
+  `PsychG.Anerkennung` und `PsychG.Dienstleistung`.
 * Die inhaltlichen Anforderungen an Arbeitsort (§§ 18, 27 Abs 2) und Zeugnisse; die Sprachnachweise der §§ 18, 27
   Abs 4a sind eine Eingabe.
 
@@ -88,7 +89,7 @@ open AustrianLawLean.Grundlagen
 
 namespace AustrianLawLean.PsychG.Berufsliste
 
-/-- Tag des Inkrafttretens der Fassung BGBl. I Nr. 49/2024 (§ 50 Abs 4 Z 9). -/
+/-- Tag des Inkrafttretens der Fassung BGBl. I Nr. 49/2024 (§ 50 Abs 9). -/
 def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-- § 16 Abs 1 Z 1 bis 7 und Abs 2 (§ 25 für die Klinische Psychologie). -/

@@ -185,6 +185,119 @@
         "AustrianLawLean/NOeJagdG/Grund.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LNO40085786",
+      "hash": "sha256:5c268518cff700299a0c0da1a5227c5ddbd0027f2fbef6c8d72a0728437f1b1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LNO40035305",
+      "hash": "sha256:5d01a0da513cae14b0e1056e6be6f71a3bddaa2c8e9e4a0facd39be2596b316a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LNO40082437",
+      "hash": "sha256:e192678da898e9f58d891f3513c53b463b2b2991dbff2c08ffc4fdc70395d486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LNO40003943",
+      "hash": "sha256:a7ffea15bbd97c64cef00cc2ec0ca898d27468f0096f781964044e4669cf2581",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LNO40085795",
+      "hash": "sha256:af8f40619fc324da905aa581ca0587a910e4db5fb5bbd0d27f88c1cc0b8ebc55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LNO40082440",
+      "hash": "sha256:77883ed68d4fe36b351246f35359ceef117afee6d0630c46ab737d25abb3d976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "LNO40085859",
+      "hash": "sha256:41dff375ff401702f6c0a62e057715af6f57f9c4782d1fb8b9006daaf6321871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean",
+        "AustrianLawLean/NOeJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LNO40085812",
+      "hash": "sha256:903037a28137af70e1a6be9d669c73113f47da8b646c4757be2757cdf7ec3e10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Verbote.lean"
+      ]
     }
   ],
   "judikatur": [

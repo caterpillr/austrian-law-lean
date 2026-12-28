@@ -6,7 +6,7 @@ import AustrianLawLean.NRWO.Wahlrecht
 /-!
 # Laienrichter am Arbeits- und Sozialgericht: Amt, Amtszeit, Wahlkörper, Voraussetzungen (§§ 15 bis 24 ASGG)
 
-Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 15 (`NOR12011275`), § 16 (`NOR12015027`), § 17 (`NOR12015028`), § 18 (`NOR12011278`), § 19 (`NOR40137608`), § 20 (`NOR40105085`), § 21 (`NOR40137609`), § 22 (`NOR12011282`), § 23 (`NOR12011283`), § 24 (`NOR40078768`), gerechnet für Wahlen ab dem 27. Juni 2006.
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 15 (`NOR12011275`), § 16 (`NOR12015027`), § 17 (`NOR12015028`), § 18 (`NOR12011278`), § 19 (`NOR40137608`), § 20 (`NOR40105085`), § 21 (`NOR40137609`), § 22 (`NOR12011282`), § 23 (`NOR12011283`), § 24 (`NOR40078768`), § 24 gerechnet für Wahlen ab dem 27. Juni 2006. Die Wahlkörper (`wahlkoerper`) sind die der geltenden Fassungen: § 20 seit 1. April 2009, §§ 19 und 21 seit 1. Oktober 2012; ältere sind nicht gerechnet.
 
 **Befund** (`asgg_amtszeit_2027`): Die laufende Amtszeit endet am 31. Dezember 2026, die nächste beginnt am 1. Jänner 2027 und dauert bis 31. Dezember 2031.
 
@@ -39,10 +39,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 28. Dezember 2026: `ris.py judikatur` `ASGG §15` bis `§24` (Justiz): `§16` 1 Treffer (OLG, zum Wechsel der Laienbeisitzer), `§20` 1 (BPGG, nicht zu § 20 ASGG), sonst 0; `ASGG §24` VfGH und LVwG 0, VwGH 1.
 * § 24 Z 4, VwGH 88/01/0138 (`ECLI:AT:VWGH:1988:1988010138.X01`, 1988-07-20, zur Schlichtungsstelle nach dem ArbVG, die auf § 24 verweist, **Analogie**): »Die Beteiligung einer Person ausländischer Staatsangehörigkeit als Beisitzer der Schlichtungsstelle macht deren Entscheidung nichtig.«
 
+## Spannungen
+
+### Für Tirol nennen § 19 und die §§ 20 und 21 verschiedene Wahlkörper in der Land- und Forstwirtschaft
+**Art:** Novelle
+
+**Wortlaut:** § 19 Abs 4 Z 1 ASGG: „in Tirol die Sektionsversammlungen der Sektion Dienstgeber und der Sektion Dienstnehmer in der Landwirtschaftskammer;“ (NOR40137608). § 20 Abs 3 Z 1 ASGG: „in Tirol die Kammerversammlung der Bauernkammer“ (NOR40105085), § 21 Abs 3 Z 2 ASGG: „in Tirol die Kammerversammlung der Landarbeiterkammer“ (NOR40137609). In der Fassung von 1990 nannten die drei Bestimmungen dieselben Körperschaften. Die §§ 20 und 21 nennen in der im Jahr 2000 geltenden Fassung (zuletzt geändert durch BGBl. Nr. 624/1994) Bauernkammer und Landarbeiterkammer; § 19 Abs 4 Z 1 blieb unverändert.
+
+**Modell:** folgt als Lesart den jüngeren und auf den einzelnen Wahlkörper bezogenen §§ 20 und 21: `ASGG.Laienrichter15.asgg_wahlkoerper_arbeitgeber` und `ASGG.Laienrichter15.asgg_wahlkoerper_arbeitnehmer`.
+
 ## Lesarten
 
 * **Stichtag des Alters (§ 24 Z 1):** Der Text sagt nicht, ob der Tag der Wahl oder der Amtsbeginn zählt. Er ist Eingabe.
-* **‚Zuletzt abgelaufene‘ Amtszeit:** Bei einer Wahl vor Ende der laufenden Amtszeit ist das die davor, beim Amtsbeginn die laufende. Die Amtszeit ist Eingabe; `vorigeAmtszeit` liefert die vor dem genannten Tag abgelaufene (`asgg_lesarten_amtszeit`).
+* **‚Zuletzt abgelaufene‘ Amtszeit:** Das ist die vor dem gewählten Stichtag abgelaufene (`vorigeAmtszeit`): bei einer Wahl vor Ende der laufenden die davor, beim Amtsbeginn die gerade abgelaufene (`asgg_lesarten_amtszeit`).
+* **Wahl zu Beginn (`amtsstatus`):** Angenommen ist, dass die Person vor Beginn der Amtszeit gewählt wurde. Wer erst während der Amtszeit gewählt wird (§ 17 Abs 3), ist vor seiner Wahl nicht im Amt; das rechnet `amtsstatus` nicht.
 * **Wahlrecht zum Nationalrat (§ 24 Z 4):** Gerechnet wird das aktive Wahlrecht (`NRWO.Wahlrecht.wahlberechtigt`); wer nur von der Wählbarkeit ausgeschlossen ist, ist offen.
 
 ## Nicht modelliert
@@ -52,6 +62,7 @@ Abgefragt am 28. Dezember 2026: `ris.py judikatur` `ASGG §15` bis `§24` (Justi
 * @nicht-modelliert p18/abs1: Aufforderung der Gerichtspräsidenten an die Körperschaften ein Jahr vor Ablauf der Amtszeit: Behördenpflicht ohne Rechtsfolge für die Wahl.
 * @nicht-modelliert p18/abs2: Inhalt der Mitteilung über den erwarteten Anfall.
 * @nicht-modelliert p19/abs1: Grundsatz, dass Vertretungen und Personalvertretungen wählen; die Körperschaften stehen in den §§ 20 und 21 (`wahlkoerper`).
+* @nicht-modelliert p23/t1/satz1: Verhältniswahlrecht bei mehreren Wahlvorschlägen: Das Gesetz sagt nicht, nach welchem Verfahren gerechnet wird.
 * @nicht-modelliert p22/abs2: Recht jedes Mitglieds eines Wahlkörpers, einen weiteren Wahlvorschlag vorzulegen.
 
 Die Entsendungen der Gebietskörperschaften (Berufsgruppe 4) und die §§ 25 ff stehen in späteren Paketen.
@@ -159,6 +170,25 @@ inductive Ebene where
   | oberlandesgerichtOderOgh
   deriving DecidableEq, Repr
 
+/-- Die neun freien Berufe der Berufsgruppe 2 (§ 20 Abs 1 Z 2 lit a bis i). -/
+inductive FreierBeruf where
+  | aerzte
+  | apotheker
+  | zahnaerzte
+  | rechtsanwaelte
+  | notare
+  | patentanwaelte
+  | wirtschaftstreuhaender
+  | architektenIngenieurkonsulenten
+  | tieraerzte
+  deriving DecidableEq, Repr
+
+/-- § 20 Abs 2 Z 2: nur für Ärzte, Rechtsanwälte, Notare, Architekten und Ingenieurkonsulenten ist ein Wahlkörper auf Landesebene
+    vorgesehen. -/
+def hatLandesWahlkoerper : FreierBeruf → Bool
+  | .aerzte | .rechtsanwaelte | .notare | .architektenIngenieurkonsulenten => true
+  | .apotheker | .zahnaerzte | .patentanwaelte | .wirtschaftstreuhaender | .tieraerzte => false
+
 /-- Die Kammern und Vertretungen der §§ 20 und 21, die die Laienrichter wählen. -/
 inductive Koerper where
   | wirtschaftskammerBund
@@ -181,6 +211,8 @@ inductive Koerper where
 
 /-- §§ 19 bis 21: wer die Laienrichter der Berufsgruppe wählt. Die Berufsgruppen 3 und 8 (Land- und Forstwirtschaft) wählen in den
     Ländern (§ 19 Abs 4), auch für den OGH. Berufsgruppe 4 (Gebietskörperschaften) wird nicht gewählt, sondern entsendet: `none`.
+    `beruf` zählt nur für die Berufsgruppe 2 beim Landesgericht: Ohne Wahlkörper auf Landesebene wählt der auf Bundesebene auch für
+    das Landesgericht (§ 19 Abs 3); ist der Beruf nicht angegeben (`none`), ist die Antwort `none`.
     @key 10000813/p19/abs2
     @key 10000813/p19/abs3
     @key 10000813/p19/abs4
@@ -189,12 +221,12 @@ inductive Koerper where
     @key 10000813/p20/abs2
     @key 10000813/p20/abs3
     @key 10000813/p21 -/
-def wahlkoerper (berufsgruppe : Nat) (ebene : Ebene) (land : Bundesland) : Option Koerper :=
+def wahlkoerper (berufsgruppe : Nat) (ebene : Ebene) (land : Bundesland) (beruf : Option FreierBeruf) : Option Koerper :=
   match berufsgruppe, ebene with
   | 1, .oberlandesgerichtOderOgh => some .wirtschaftskammerBund
   | 1, .landesgericht => some .wirtschaftskammerLand
   | 2, .oberlandesgerichtOderOgh => some .freieBerufeBund
-  | 2, .landesgericht => some .freieBerufeLand
+  | 2, .landesgericht => beruf.map fun b => if hatLandesWahlkoerper b then .freieBerufeLand else .freieBerufeBund
   | 3, _ => some (match land with
       | .tirol => .bauernkammerTirol
       | .vorarlberg => .sektionLandwirteVorarlberg
@@ -212,23 +244,34 @@ def wahlkoerper (berufsgruppe : Nat) (ebene : Ebene) (land : Bundesland) : Optio
 /-- **Arbeitnehmer:** Arbeiterkammer für die Berufsgruppen 5 bis 7, Landarbeiterkammer für 8 (in Wien und im Burgenland die
     Arbeiterkammer), Personalvertretung für 9; die Gebietskörperschaften wählen nicht. -/
 theorem asgg_wahlkoerper_arbeitnehmer :
-    [5, 6, 7].map (wahlkoerper · .oberlandesgerichtOderOgh .wien) = List.replicate 3 (some .bundesarbeiterkammer) ∧
-    [5, 6, 7].map (wahlkoerper · .landesgericht .wien) = List.replicate 3 (some .arbeiterkammer) ∧
-    [Bundesland.burgenland, .wien, .tirol, .vorarlberg, .kaernten].map (wahlkoerper 8 .landesgericht ·) =
+    [5, 6, 7].map (wahlkoerper · .oberlandesgerichtOderOgh .wien none) = List.replicate 3 (some .bundesarbeiterkammer) ∧
+    [5, 6, 7].map (wahlkoerper · .landesgericht .wien none) = List.replicate 3 (some .arbeiterkammer) ∧
+    [Bundesland.burgenland, .wien, .tirol, .vorarlberg, .kaernten].map (wahlkoerper 8 .landesgericht · none) =
       [some .arbeiterkammer, some .arbeiterkammer, some .landarbeiterkammerTirol, some .sektionLandarbeiterVorarlberg,
         some .landarbeiterkammer] ∧
-    wahlkoerper 9 .landesgericht .salzburg = some .personalvertretung ∧
-    wahlkoerper 4 .landesgericht .wien = none ∧ wahlkoerper 10 .landesgericht .wien = none := by
+    wahlkoerper 9 .landesgericht .salzburg none = some .personalvertretung ∧
+    wahlkoerper 4 .landesgericht .wien none = none ∧ wahlkoerper 10 .landesgericht .wien none = none := by
   decide
 
 /-- **Arbeitgeber:** Wirtschaftskammer (Bund für die höheren Gerichte), freie Berufe, Land- und Forstwirtschaft. -/
 theorem asgg_wahlkoerper_arbeitgeber :
-    wahlkoerper 1 .oberlandesgerichtOderOgh .wien = some .wirtschaftskammerBund ∧
-    wahlkoerper 1 .landesgericht .wien = some .wirtschaftskammerLand ∧
-    wahlkoerper 2 .oberlandesgerichtOderOgh .wien = some .freieBerufeBund ∧
-    wahlkoerper 2 .landesgericht .wien = some .freieBerufeLand ∧
-    [Bundesland.tirol, .vorarlberg, .niederoesterreich].map (wahlkoerper 3 .landesgericht ·) =
+    wahlkoerper 1 .oberlandesgerichtOderOgh .wien none = some .wirtschaftskammerBund ∧
+    wahlkoerper 1 .landesgericht .wien none = some .wirtschaftskammerLand ∧
+    wahlkoerper 2 .oberlandesgerichtOderOgh .wien none = some .freieBerufeBund ∧
+    wahlkoerper 2 .landesgericht .wien (some .aerzte) = some .freieBerufeLand ∧
+    [Bundesland.tirol, .vorarlberg, .niederoesterreich].map (wahlkoerper 3 .landesgericht · none) =
       [some .bauernkammerTirol, some .sektionLandwirteVorarlberg, some .landwirtschaftskammer] := by
+  decide
+
+/-- **Freie Berufe (§ 19 Abs 3):** Für Apotheker, Zahnärzte, Patentanwälte, Wirtschaftstreuhänder und Tierärzte wählt der
+    Wahlkörper auf Bundesebene auch für das Landesgericht, für die vier anderen der auf Landesebene; ohne Angabe des Berufs keine
+    Antwort. -/
+theorem asgg_freie_berufe_ohne_landesvertretung :
+    [FreierBeruf.apotheker, .zahnaerzte, .patentanwaelte, .wirtschaftstreuhaender, .tieraerzte].map
+      (fun b => wahlkoerper 2 .landesgericht .wien (some b)) = List.replicate 5 (some .freieBerufeBund) ∧
+    [FreierBeruf.aerzte, .rechtsanwaelte, .notare, .architektenIngenieurkonsulenten].map
+      (fun b => wahlkoerper 2 .landesgericht .wien (some b)) = List.replicate 4 (some .freieBerufeLand) ∧
+    wahlkoerper 2 .landesgericht .wien none = none := by
   decide
 
 /-- § 22 Abs 1: der Wahlvorschlag des zuständigen Organs hat je Gericht mindestens so viele Bewerber, wie zu wählen sind.
@@ -236,17 +279,18 @@ theorem asgg_wahlkoerper_arbeitgeber :
 def wahlvorschlagAusreichend (bewerber zuWaehlen : Nat) : Bool := decide (zuWaehlen ≤ bewerber)
 
 /-- § 23 Satz 2: wird nur ein Wahlvorschlag vorgelegt, sind die Bewerber mit einfacher Mehrheit der abgegebenen Stimmen gewählt
-    (mehr als die Hälfte). Bei mehreren Vorschlägen gilt das Verhältniswahlrecht, dessen Berechnung § 23 nicht sagt: `none`.
-    @key 10000813/p23/t1/satz2
-    @key 10000813/p23/t1/satz1 -/
+    (mehr als die Hälfte). Bei mehreren Vorschlägen gilt das Verhältniswahlrecht, dessen Berechnung § 23 nicht sagt: `none`. Mehr
+    Ja-Stimmen als abgegebene gibt es nicht: `none`.
+    @key 10000813/p23/t1/satz2 -/
 def einzigerVorschlagGewaehlt (vorschlaege fuer abgegeben : Nat) : Option Bool :=
-  if vorschlaege = 1 then some (decide (abgegeben < 2 * fuer)) else none
+  if vorschlaege = 1 ∧ fuer ≤ abgegeben then some (decide (abgegeben < 2 * fuer)) else none
 
 /-- Genügend Bewerber; einfache Mehrheit genau an der Grenze. -/
 theorem asgg_wahlgrenzen :
     wahlvorschlagAusreichend 3 3 = true ∧ wahlvorschlagAusreichend 2 3 = false ∧
     einzigerVorschlagGewaehlt 1 51 100 = some true ∧ einzigerVorschlagGewaehlt 1 50 100 = some false ∧
-    einzigerVorschlagGewaehlt 2 99 100 = none := by
+    einzigerVorschlagGewaehlt 2 99 100 = none ∧ einzigerVorschlagGewaehlt 1 100 100 = some true ∧
+    einzigerVorschlagGewaehlt 1 101 100 = none := by
   decide
 
 /-- Wie die Person zur Berufsgruppe steht (§ 24 Z 3). -/
@@ -269,12 +313,14 @@ def berufsgruppenBezug : Berufsstellung → Bool
   | .nie => false
 
 /-- § 24 Z 1: das 24. Lebensjahr vollendet, das 65. noch nicht oder während der zuletzt abgelaufenen Amtszeit vollendet.
-    Stichtag und diese Amtszeit sind Eingaben (siehe Lesarten). Das Jahr ist mit dem Beginn des Geburtstags vollendet.
+    Der Stichtag ist Eingabe (siehe Lesarten); die abgelaufene Amtszeit folgt aus ihm (`vorigeAmtszeit`). Das Jahr ist mit dem
+    Beginn des Geburtstags vollendet.
     @key 10000813/p24/z1 -/
-def alterPasst (geburt stichtag : Datum) (vorige : Amtszeit) : Bool :=
+def alterPasst (geburt stichtag : Datum) : Bool :=
   Datum.vollendetAmAnfang geburt stichtag 24 &&
     (!Datum.vollendetAmAnfang geburt stichtag 65 ||
-      (Datum.le vorige.von (Datum.geburtstag geburt 65) && Datum.le (Datum.geburtstag geburt 65) vorige.bis_))
+      (vorigeAmtszeit stichtag).any fun v =>
+        Datum.le v.von (Datum.geburtstag geburt 65) && Datum.le (Datum.geburtstag geburt 65) v.bis_)
 
 /-- § 24 Z 4: die Voraussetzungen des Wahlrechts zum Nationalrat. Fehlt das aktive Wahlrecht, fehlt die Voraussetzung; ein bloßer
     Ausschluss von der Wählbarkeit ist offen.
@@ -299,9 +345,9 @@ def fassung24Ab : Datum := ⟨2006, 6, 27⟩
     @key 10000813/p24/t1/satz1
     @key 10000813/p24/z2
     @key 10000813/p22/abs3 -/
-def voraussetzungen24 (stichtag : Datum) (vorige : Amtszeit) (b : Bewerber) : Option Wertung :=
+def voraussetzungen24 (stichtag : Datum) (b : Bewerber) : Option Wertung :=
   if Datum.lt stichtag fassung24Ab then none else
-  if alterPasst b.geburt stichtag vorige && b.bereit && berufsgruppenBezug b.beruf then
+  if alterPasst b.geburt stichtag && b.bereit && berufsgruppenBezug b.beruf then
     some (nationalratsVoraussetzung b.nationalrat b.vonWaehlbarkeitAusgeschlossen)
   else some .nein
 
@@ -316,38 +362,38 @@ def amtszeit2017 : Amtszeit := ⟨⟨2017, 1, 1⟩, ⟨2021, 12, 31⟩⟩
 /-- **Alter 24 bis 65:** am 24. Geburtstag erfüllt, am Vortag nicht; am 65. Geburtstag nur, wenn dieser in der abgelaufenen Amtszeit
     liegt. -/
 theorem asgg_alter_24_bis_65 :
-    alterPasst ⟨2003, 1, 1⟩ ⟨2027, 1, 1⟩ amtszeit2022 = true ∧
-    alterPasst ⟨2003, 1, 2⟩ ⟨2027, 1, 1⟩ amtszeit2022 = false ∧
-    alterPasst ⟨1962, 1, 2⟩ ⟨2027, 1, 1⟩ amtszeit2017 = true ∧
-    alterPasst ⟨1962, 1, 1⟩ ⟨2027, 1, 1⟩ amtszeit2022 = false ∧
-    alterPasst ⟨1961, 6, 1⟩ ⟨2027, 1, 1⟩ amtszeit2022 = true ∧
-    alterPasst ⟨1961, 12, 31⟩ ⟨2027, 1, 1⟩ amtszeit2022 = true ∧
-    alterPasst ⟨1957, 1, 1⟩ ⟨2027, 1, 1⟩ amtszeit2022 = true ∧
-    alterPasst ⟨1956, 12, 31⟩ ⟨2027, 1, 1⟩ amtszeit2022 = false := by
+    alterPasst ⟨2003, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧
+    alterPasst ⟨2003, 1, 2⟩ ⟨2027, 1, 1⟩ = false ∧
+    alterPasst ⟨1962, 1, 2⟩ ⟨2027, 1, 1⟩ = true ∧
+    alterPasst ⟨1962, 1, 1⟩ ⟨2027, 1, 1⟩ = false ∧
+    alterPasst ⟨1961, 6, 1⟩ ⟨2027, 1, 1⟩ = true ∧
+    alterPasst ⟨1961, 12, 31⟩ ⟨2027, 1, 1⟩ = true ∧
+    alterPasst ⟨1957, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧
+    alterPasst ⟨1956, 12, 31⟩ ⟨2027, 1, 1⟩ = false := by
   decide +kernel
 
 /-- **Die Lesarten der abgelaufenen Amtszeit:** Bei einer Wahl im Oktober 2026 ist es 2017 bis 2021, am 1. Jänner 2027 schon 2022
     bis 2026. Wer im Juni 2026 65 wurde, besteht nur nach der zweiten. -/
 theorem asgg_lesarten_amtszeit :
     vorigeAmtszeit ⟨2026, 10, 1⟩ = some amtszeit2017 ∧ vorigeAmtszeit ⟨2027, 1, 1⟩ = some amtszeit2022 ∧
-    alterPasst ⟨1961, 6, 1⟩ ⟨2026, 10, 1⟩ amtszeit2017 = false ∧ alterPasst ⟨1961, 6, 1⟩ ⟨2027, 1, 1⟩ amtszeit2022 = true := by
+    alterPasst ⟨1961, 6, 1⟩ ⟨2026, 10, 1⟩ = false ∧ alterPasst ⟨1961, 6, 1⟩ ⟨2027, 1, 1⟩ = true := by
   decide +kernel
 
 /-- Alle vier Voraussetzungen, jede einzeln verfehlt; vor der gelesenen Fassung keine Antwort. -/
 theorem asgg_voraussetzungen_faelle :
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 musterBewerber = some .ja ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with bereit := false } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .nie } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .funktionaerDerVertretung } = some .ja ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .ausgeschieden true true } = some .ja ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .ausgeschieden true false } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .ausgeschieden false true } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with geburt := ⟨2010, 1, 1⟩ } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022
+    voraussetzungen24 ⟨2027, 1, 1⟩ musterBewerber = some .ja ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with bereit := false } = some .nein ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with beruf := .nie } = some .nein ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with beruf := .funktionaerDerVertretung } = some .ja ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with beruf := .ausgeschieden true true } = some .ja ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with beruf := .ausgeschieden true false } = some .nein ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with beruf := .ausgeschieden false true } = some .nein ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with geburt := ⟨2010, 1, 1⟩ } = some .nein ∧
+    voraussetzungen24 ⟨2027, 1, 1⟩
       { musterBewerber with nationalrat := { musterWahlperson with staatsbuergerAmStichtag := false } } = some .nein ∧
-    voraussetzungen24 ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with vonWaehlbarkeitAusgeschlossen := true } = some .offen ∧
-    voraussetzungen24 ⟨2006, 6, 26⟩ amtszeit2022 musterBewerber = none ∧
-    voraussetzungen24 ⟨2006, 6, 27⟩ amtszeit2022 musterBewerber = some .ja := by
+    voraussetzungen24 ⟨2027, 1, 1⟩ { musterBewerber with vonWaehlbarkeitAusgeschlossen := true } = some .offen ∧
+    voraussetzungen24 ⟨2006, 6, 26⟩ musterBewerber = none ∧
+    voraussetzungen24 ⟨2006, 6, 27⟩ musterBewerber = some .ja := by
   decide +kernel
 
 end AustrianLawLean.ASGG.Laienrichter15
