@@ -25,7 +25,8 @@ Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 1000
 
 ## Geltungsbeginn
 
-§ 17 gilt in dieser Fassung seit 28. Dezember 2009, §§ 18 und 23 seit 1. Oktober 1986, § 22 seit 1. Jänner 2004. Davor verlangte
+§ 17 gilt in dieser Fassung seit 28. Dezember 2009, §§ 18 und 23 seit 1. Oktober 1986, § 22 seit 1. Jänner 2004. Weil § 23 Abs 3
+auf § 22 verweist und nur dessen Fassung ab 2004 modelliert ist, beginnt `bewilligungNachEnterdigung` erst 2004. Davor verlangte
 § 22 eine Bewilligung bei Überführung außerhalb des Landes; für frühere Tage geben die Funktionen `none`.
 
 ## Rechtsprechung
@@ -36,16 +37,18 @@ Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 
 
 * **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 23 Abs 3 verlangt die Bewilligung „auch“ für den
   Nahbereich. § 22 ordnet seit 2004 selbst keine Bewilligung mehr an; ob außerhalb des Nahbereichs eine nötig ist, sagt der Text
-  daher nur mittelbar. Das Modell gibt dort `offen`, im Nahbereich `ja`.
+  daher nur mittelbar. Eine zweite Lesart schließt aus „auch in jenen Fällen“, dass außerhalb erst recht eine nötig ist. Das Modell
+  gibt dort `offen`, im Nahbereich `ja`.
 
 ## Nicht modelliert
 
-* § 17 Abs 1, 2 und 4 (Vorhandensein, Errichtungspflicht, Bewilligung der Halle: die Bewilligung nach § 25 in `SbgLBG.Anlagen`).
+* § 17 Abs 1, 2 und 4 (Vorhandensein, Errichtungspflicht, Bewilligung der Halle durch die Bezirksverwaltungsbehörde mit sinngemäßer
+  Anwendung von § 25 Abs 1, 3, 3a und 4).
 * § 22 Abs 1 (Anforderungen der Verordnung an Sarg und Fahrzeug), § 23 Abs 1 und 2 (`SbgLBG.Grab.enterdigung`), Abs 4
   (Ausnahmen für die Kriegsgräberfürsorge: Ermessen).
 -/
 
--- Modultabelle: §§ 17, 18, 22, 23 Abs 3 Salzburger Leichen- und Bestattungsgesetz 1986, Leichenhalle und Überführung | `zustimmung_nur_bei_bedenken`
+-- Modultabelle: §§ 17, 18, 22, 23 Abs 3 Salzburger Leichen- und Bestattungsgesetz 1986, Leichenhalle und Überführung | `halle_grenze`, `aufbahrung_erst_nach_beschau`
 
 namespace AustrianLawLean.SbgLBG.Ueberfuehrung
 
@@ -63,17 +66,20 @@ def inKraft22 : Datum := ⟨2004, 1, 1⟩
 def obduktionsraumVorsehen (stichtag : Datum) (einwohner : Nat) (allgemeinesKrankenhaus neuOderErweiterung : Bool) : Option Bool :=
   ab inKraft17 stichtag (decide (5000 < einwohner) && !allgemeinesKrankenhaus && neuOderErweiterung)
 
-/-- § 18: Darf eine Leiche außerhalb der Halle aufgebahrt werden? Nur mit Zustimmung des Totenbeschauers. -/
-def aufbahrungAusserhalb (stichtag : Datum) (zustimmung : Bool) : Option Bool :=
-  ab inKraft1986 stichtag zustimmung
+/-- § 18: Darf eine Leiche außerhalb der Halle aufgebahrt werden? Nur „nach durchgeführter Totenbeschau“ und mit Zustimmung des
+    Totenbeschauers. -/
+def aufbahrungAusserhalb (stichtag : Datum) (beschauDurchgefuehrt zustimmung : Bool) : Option Bool :=
+  ab inKraft1986 stichtag (beschauDurchgefuehrt && zustimmung)
 
-/-- § 18: Darf die Zustimmung versagt werden? Nur bei sanitätspolizeilichen Bedenken. -/
+/-- § 18: Darf die Zustimmung versagt werden? „nur … wenn“: ohne sanitätspolizeiliche Bedenken nein; mit Bedenken sagt der Text
+    nicht, dass versagt werden muss oder darf (`offen`). -/
 def versagungZulaessig (stichtag : Datum) (bedenken : Wertung) : Option Wertung :=
-  ab inKraft1986 stichtag bedenken
+  ab inKraft1986 stichtag (und bedenken .offen)
 
-/-- § 22 Abs 2: Überführung nur durch befugtes Unternehmen. `false` heißt: dieses Unternehmen darf nicht überführen. -/
-def darfUeberfuehren (stichtag : Datum) (befugt : Bool) : Option Bool :=
-  ab inKraft22 stichtag befugt
+/-- § 22 Abs 2: Überführung „nur“ durch befugte Unternehmen: ohne Befugnis nein; mit Befugnis gelten die übrigen Anforderungen
+    weiter (`offen`). -/
+def darfUeberfuehren (stichtag : Datum) (befugt : Bool) : Option Wertung :=
+  ab inKraft22 stichtag (und (ofBool befugt) .offen)
 
 /-- § 22 Abs 2 Satz 2: Die Verständigung muss „rechtzeitig“ erfolgen; wann das ist, ist eine Wertung. -/
 def verstaendigungErfuellt (stichtag : Datum) (verstaendigt : Bool) (rechtzeitig : Wertung) : Option Wertung :=
@@ -93,14 +99,21 @@ theorem halle_grenze :
 
 /-- **§ 18:** Ohne Bedenken darf die Zustimmung nicht versagt werden. -/
 theorem zustimmung_nur_bei_bedenken (d : Datum) (h : Datum.le inKraft1986 d = true) :
-    versagungZulaessig d .nein = some .nein ∧ aufbahrungAusserhalb d false = some false := by
-  simp [versagungZulaessig, aufbahrungAusserhalb, ab, h]
+    versagungZulaessig d .nein = some .nein ∧ aufbahrungAusserhalb d true false = some false := by
+  simp [versagungZulaessig, aufbahrungAusserhalb, ab, h, und]
 
 example : versagungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein := (zustimmung_nur_bei_bedenken _ (by decide)).1
 
+/-- **§ 18:** Vor der Totenbeschau hilft keine Zustimmung. -/
+theorem aufbahrung_erst_nach_beschau (d : Datum) (z : Bool) (h : Datum.le inKraft1986 d = true) :
+    aufbahrungAusserhalb d false z = some false := by
+  simp [aufbahrungAusserhalb, ab, h]
+
+example : aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true = some false := aufbahrung_erst_nach_beschau _ _ (by decide)
+
 theorem ueberfuehrung_faelle :
-    aufbahrungAusserhalb ⟨2026, 1, 1⟩ true = some true ∧ versagungZulaessig ⟨2026, 1, 1⟩ .ja = some .ja ∧
-    darfUeberfuehren ⟨2026, 1, 1⟩ false = some false ∧ darfUeberfuehren ⟨2004, 1, 1⟩ true = some true ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ true true = some true ∧ versagungZulaessig ⟨2026, 1, 1⟩ .ja = some .offen ∧
+    darfUeberfuehren ⟨2026, 1, 1⟩ false = some .nein ∧ darfUeberfuehren ⟨2004, 1, 1⟩ true = some .offen ∧
     darfUeberfuehren ⟨2003, 12, 31⟩ true = none ∧
     verstaendigungErfuellt ⟨2026, 1, 1⟩ false .ja = some .nein ∧ verstaendigungErfuellt ⟨2026, 1, 1⟩ true .ja = some .ja ∧
     verstaendigungErfuellt ⟨2026, 1, 1⟩ true .offen = some .offen ∧

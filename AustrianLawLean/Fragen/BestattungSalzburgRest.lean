@@ -15,30 +15,33 @@ open AustrianLawLean.SbgLBG.Totenbeschau AustrianLawLean.SbgLBG.Ueberfuehrung Au
 open AustrianLawLean.Grundlagen.Wertung Wertung
 
 /-- **Frage:** Ihr Angehöriger ist in Salzburg zu Hause gestorben. Darf ein Bestatter den Verstorbenen noch vor der Totenbeschau
-abholen, wenn ein Arzt schriftlich den Tod bestätigt, aber nichts zu meldepflichtigen Krankheiten schreibt?
+abholen, wenn ein Arzt schriftlich den Tod und eine zweifellos natürliche Ursache bestätigt, aber nichts zu meldepflichtigen
+Krankheiten schreibt?
 **Antwort:** Nein. Die Bestätigung muss auch erklären, dass der Tod nicht auf einer meldepflichtigen Erkrankung beruht. Mit
-vollständiger Bestätigung geht es, aber nur in die nächstgelegene geeignete Leichenhalle. -/
+vollständiger Bestätigung geht es, aber nur in die nächstgelegene geeignete Leichenhalle; nach einem plötzlichen oder gewaltsamen Tod
+nur, wenn zusätzlich ein wichtiger Grund das Verändern der Lage gebietet. -/
 theorem frage_transport_vor_beschau :
-    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, false⟩ true = some false ∧
-    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true = some true ∧
-    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ false = some false := by decide
+    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, false⟩ true false .nein = some .nein ∧
+    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true false .nein = some .ja ∧
+    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ false false .nein = some .nein ∧
+    transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true true .nein = some .nein := by decide
 
 /-- **Frage:** Ein Angehöriger ist in Ihrer gemeinsamen Wohnung gestorben. Muss der Vermieter den Tod dem Totenbeschauer melden,
 obwohl Sie als Angehörige dort wohnen?
 **Antwort:** Nein. Die Pflicht trifft zuerst die Angehörigen im gemeinsamen Haushalt; Wohnungsinhaber und Hausbesitzer kommen erst
 dran, wenn keine früher genannte Person da ist. -/
 theorem frage_anzeige :
-    anzeigepflichtig ⟨2026, 5, 4⟩ false .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) :=
+    anzeigepflichtig ⟨2026, 5, 4⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) :=
   anzeige_reihenfolge _ _ (by decide) rfl
 
 /-- **Frage:** Sie möchten einen verstorbenen Angehörigen bis zum Begräbnis zu Hause aufbahren. Darf der Totenbeschauer die
 Zustimmung verweigern, nur weil er das unpassend findet?
 **Antwort:** Nein. Er darf nur bei sanitätspolizeilichen Bedenken ablehnen. Ohne seine Zustimmung geht es aber nicht. -/
 theorem frage_aufbahrung :
-    versagungZulaessig ⟨2026, 5, 4⟩ .nein = some .nein ∧ aufbahrungAusserhalb ⟨2026, 5, 4⟩ false = some false := by decide
+    versagungZulaessig ⟨2026, 5, 4⟩ .nein = some .nein ∧ aufbahrungAusserhalb ⟨2026, 5, 4⟩ true false = some false := by decide
 
 /-- **Frage:** Ist die Bewilligung für einen neuen Urnenhain in Salzburg nach drei Monaten ohne Bescheid erteilt, wenn der Antrag am
-2. März 2026 eingebracht wurde?
+2. März 2026 vollständig eingebracht wurde?
 **Antwort:** Ja, ab dem 3. Juni 2026: Ergeht bis dahin kein Bescheid, gilt die Bewilligung als erteilt. Am 2. Juni ist sie es noch
 nicht. -/
 theorem frage_fiktion :
