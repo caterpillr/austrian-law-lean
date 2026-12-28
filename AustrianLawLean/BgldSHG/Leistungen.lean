@@ -197,10 +197,12 @@ def ausbildungsFristende (dienstantritt : Datum) (schonAusgebildet : Bool) : Opt
 
 /-- § 17 Abs 4 Z 4 lit d: Ist die Ausbildung rechtzeitig abgeschlossen? Innerhalb des Jahres ja; danach nur, wenn die Frist aus
     besonders berücksichtigungswürdigen Gründen bis dahin erstreckt wurde (`erstreckt`). Dass ein freies Fristende rückt, ist eine
-    **Lesart**: Die Förderung ist privatrechtlich (§ 14 Abs 3), für sie gilt das AVG nicht schon nach § 37.
+    **Lesart**: Die Förderung ist privatrechtlich (§ 14 Abs 3), für sie gilt das AVG nicht schon nach § 37. Dienstantritt vor dem
+    Jahr 2000: `offen` (Tageszählung).
     @key 20001460/p17/abs4/z4/litd -/
 def ausbildungRechtzeitig (dienstantritt abschluss : Datum) (erstreckt : Wertung) : Wertung :=
-  Wertung.oder ((endeAvgOderArt5 (Datum.plusJahre dienstantritt 1)).rechtzeitig abschluss.toTag) erstreckt
+  if dienstantritt.jahr < 2000 then .offen
+  else Wertung.oder ((endeAvgOderArt5 (Datum.plusJahre dienstantritt 1)).rechtzeitig abschluss.toTag) erstreckt
 
 /-- § 17 Abs 4 Z 5 lit a: Der Beitrag aus dem Pflegegeld in Prozent; `none` unter Stufe 3 oder über 7.
     @key 20001460/p17/abs4/z5 -/
@@ -382,7 +384,8 @@ example : frauenhausZweck true true = true ∧ frauenhausZweck false true = fals
     aufteilung24Cent 100000 = (40000, 60000) ∧ aufteilung24Cent 101 = (40, 61) := by decide
 
 example : ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ .nein = .ja ∧ ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .nein = .nein ∧
-    ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .offen = .offen ∧ ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .ja = .ja := by
+    ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .offen = .offen ∧ ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .ja = .ja ∧
+    ausbildungRechtzeitig ⟨1999, 3, 2⟩ ⟨2000, 3, 3⟩ .nein = .offen := by
   decide +kernel
 
 /-! ## Sätze -/
