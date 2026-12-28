@@ -43,13 +43,14 @@ Abgefragt am 28. Dezember 2026 (VwGH, je Bestimmung): § 51 zwei Rechtssätze, �
 
 ## Befunde
 
-* **Berufsjäger erst über 1 800 Hektar (`berufsjaeger_grenze`), Befreiung von der Bestellpflicht nur unter 500 Hektar
+* **Berufsjäger erst über 1 800 Hektar (`berufsjaeger_grenze_vbg_jagd`), Befreiung von der Bestellpflicht nur unter 500 Hektar
   (`entbindung_grenze`).**
-* **Ein Organ darf höchstens 1 800 Hektar betreuen, außer als Berufsjäger oder bei geringem Aufwand (`flaeche_grenze`).**
+* **Ein Organ darf höchstens 1 800 Hektar betreuen, außer als Berufsjäger oder bei geringem Aufwand (`flaeche_grenze_vbg_jagd`).**
 
 ## Annahmen
 
-Die Befugnisse nach § 53 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe.
+Die Befugnisse nach § 53 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe. Ein `false`
+heißt nur ‚nicht nach § 53 erlaubt‘.
 
 ## Nicht modelliert
 
@@ -74,7 +75,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000567/p53/abs3: Befugnisse zur Identitätsfeststellung und Beschlagnahme: nicht gerechnet; die Festnahme steht in Abs. 4.
 -/
 
--- Modultabelle: §§ 51 bis 53 Vlbg. JagdG | `flaeche_grenze`, `wiederholung_grenze`
+-- Modultabelle: §§ 51 bis 53 Vlbg. JagdG | `flaeche_grenze_vbg_jagd`, `wiederholung_grenze_vbg_jagd`
 
 namespace AustrianLawLean.VbgJagdG.Jagdschutz
 
@@ -124,7 +125,8 @@ def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Opti
   else some (decide (min 72 nutzungMonate ≤ dienstMonate) && decide (dienstMonate ≤ nutzungMonate))
 
 /-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
-    bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`).
+    bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`). `ja` heißt nur, dass diese Voraussetzungen des
+    Satzes 1 erfüllt sind; die Flächengrenze (Satz 2, `flaecheZulaessig`) ist hier nicht geprüft.
     @key 20000567/p52/abs1/satz1
     @key 20000567/p52/abs1/lita
     @key 20000567/p52/abs1/litb
@@ -141,10 +143,13 @@ def bestellbar (oesterreicher jagdkarte verfuegbar pruefung : Bool) (eignung : W
 def flaecheZulaessig (hektar : Nat) (berufsjaeger geringerUmfang : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb52 then none else some (decide (hektar ≤ 1800) || berufsjaeger || geringerUmfang)
 
-/-- § 52 Abs 3: Zulassung zur Jagdschutzprüfung: 18 Jahre vollendet und zwei Ausbildungsjahre (nach Abs 6 anerkannte zählen mit).
+/-- § 52 Abs 3: Darf die Person zur Jagdschutzprüfung zugelassen werden? „nur“, wenn sie 18 Jahre vollendet und zwei
+    Ausbildungsjahre abgeleistet hat (nach Abs 6 anerkannte zählen mit): notwendige Bedingungen. Fehlt eine, `nein`; sonst
+    `offen`, denn der Satz sagt nicht, dass dann zuzulassen ist.
     @key 20000567/p52/abs3 -/
-def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag giltAb52 then none else some (decide (18 ≤ alter) && decide (2 ≤ ausbildungsjahre))
+def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb52 then none
+  else some (if decide (18 ≤ alter) && decide (2 ≤ ausbildungsjahre) then .offen else .nein)
 
 /-- § 52 Abs 4 Satz 3: Ist die Wiederholung am Tag `tag` zulässig? `antritte` sind die bisherigen Antritte (ohne Antritt gibt es keine Wiederholung; fehlt beim zweiten das Datum,
     `none`); die erste
@@ -173,7 +178,7 @@ def freilassen (grundEntfallen schonUebergeben : Bool) : Bool := grundEntfallen 
 /-! ## Sätze -/
 
 /-- 1 800 Hektar verlangen noch keinen Berufsjäger, 1 801 schon, außer bei geringem Umfang. -/
-theorem berufsjaeger_grenze :
+theorem berufsjaeger_grenze_vbg_jagd :
     berufsjaegerPflicht 1800 false ⟨2026, 1, 1⟩ = some false ∧ berufsjaegerPflicht 1801 false ⟨2026, 1, 1⟩ = some true ∧
     berufsjaegerPflicht 5000 true ⟨2026, 1, 1⟩ = some false ∧ berufsjaegerPflicht 1801 false ⟨2008, 9, 30⟩ = none := by
   decide +kernel
@@ -185,19 +190,19 @@ theorem entbindung_grenze :
   decide +kernel
 
 /-- Das Organ darf 1 800 Hektar betreuen, mehr nur als Berufsjäger oder bei geringem Umfang. -/
-theorem flaeche_grenze :
+theorem flaeche_grenze_vbg_jagd :
     flaecheZulaessig 1800 false false ⟨2026, 1, 1⟩ = some true ∧ flaecheZulaessig 1801 false false ⟨2026, 1, 1⟩ = some false ∧
     flaecheZulaessig 1801 true false ⟨2026, 1, 1⟩ = some true ∧ flaecheZulaessig 1801 false true ⟨2026, 1, 1⟩ = some true := by
   decide +kernel
 
 /-- Sechs Jahre Mindestdauer, außer die Jagdnutzung dauert selbst kürzer; länger als die Nutzung nie. -/
-theorem dauer_grenzen :
+theorem dauer_grenzen_vbg_jagd :
     dienstDauerZulaessig 72 120 ⟨2026, 1, 1⟩ = some true ∧ dienstDauerZulaessig 71 120 ⟨2026, 1, 1⟩ = some false ∧
     dienstDauerZulaessig 36 36 ⟨2026, 1, 1⟩ = some true ∧ dienstDauerZulaessig 121 120 ⟨2026, 1, 1⟩ = some false := by
   decide +kernel
 
 /-- Die zweite Wiederholung erst ein Jahr nach der ersten, eine dritte nie. -/
-theorem wiederholung_grenze :
+theorem wiederholung_grenze_vbg_jagd :
     wiederholungZulaessig 2 (some ⟨2025, 5, 10⟩) ⟨2026, 5, 9⟩ = some false ∧
     wiederholungZulaessig 2 (some ⟨2025, 5, 10⟩) ⟨2026, 5, 10⟩ = some true ∧
     wiederholungZulaessig 3 (some ⟨2020, 1, 1⟩) ⟨2026, 5, 10⟩ = some false ∧
@@ -214,8 +219,8 @@ example : genehmigungZuErteilen true false true ⟨2026, 1, 1⟩ = some true := 
 example : genehmigungZuErteilen true false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : widerrufZwingend true false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : widerrufZwingend false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
-example : pruefungsZulassung 18 2 ⟨2026, 1, 1⟩ = some true := by decide +kernel
-example : pruefungsZulassung 17 2 ⟨2026, 1, 1⟩ = some false ∧ pruefungsZulassung 30 1 ⟨2026, 1, 1⟩ = some false := by
+example : pruefungsZulassung 18 2 ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+example : pruefungsZulassung 17 2 ⟨2026, 1, 1⟩ = some .nein ∧ pruefungsZulassung 30 1 ⟨2026, 1, 1⟩ = some .nein := by
   decide +kernel
 example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
 example : festnahmeZulaessig false false false false ⟨2026, 1, 1⟩ = some false := by decide +kernel

@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die gelesene Fassung gilt seit 22. April 2026; frühere Fassungen sind nicht gelesen. `rahmenEuro` gibt für frühere Taten `none`.
+Die gelesene Fassung gilt seit 22. April 2026; frühere Fassungen sind nicht modelliert. `rahmenEuro` gibt für frühere Taten `none`.
 
 ## Rechtsprechung
 
@@ -27,12 +27,12 @@ Trophäen vor dem Verfall (zu früheren Fassungen). Keiner ändert die Höchstbe
 
 ## Befunde
 
-* **Zwei Rahmen (`rahmen_grenze`):** 7 000 Euro für Abs 1, 700 Euro für Abs 2; ein Mindestbetrag steht in keinem.
+* **Zwei Rahmen (`rahmen_grenze_vbg_jagd`):** 7 000 Euro für Abs 1, 700 Euro für Abs 2; ein Mindestbetrag steht in keinem.
 
 ## Nicht modelliert
 
 * Die einzelnen Tatbestände der Abs 1 (lit a bis n) und 2 (lit a bis r): Welcher Absatz einschlägig ist, ist Eingabe.
-* Verjährung (§ 31 VStG), Strafbemessung und Verschulden; Abs 3 (aufgehoben), Abs 6 (Widmung).
+* Verjährung (§ 31 VStG), Zusammentreffen (§ 22 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 3 (aufgehoben), Abs 6 (Widmung).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -43,7 +43,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000567/p68/abs6: Widmung der Geldstrafen und Erlöse an die Gemeinde.
 -/
 
--- Modultabelle: § 68 Vlbg. JagdG | `rahmen_grenze`
+-- Modultabelle: § 68 Vlbg. JagdG | `rahmen_grenze_vbg_jagd`
 
 namespace AustrianLawLean.VbgJagdG.Strafen
 
@@ -78,7 +78,7 @@ def verfallMoeglich (erforderlich geldstrafeVerhaengt gegenstandErfasst : Bool) 
 /-! ## Sätze -/
 
 /-- 7 000 und 700 Euro sind die Höchstbeträge. -/
-theorem rahmen_grenze :
+theorem rahmen_grenze_vbg_jagd :
     imRahmen .abs1 7000 ⟨2026, 4, 22⟩ = some true ∧ imRahmen .abs1 7001 ⟨2026, 4, 22⟩ = some false ∧
     imRahmen .abs2 700 ⟨2026, 4, 22⟩ = some true ∧ imRahmen .abs2 701 ⟨2026, 4, 22⟩ = some false ∧
     rahmenEuro .abs1 ⟨2026, 4, 21⟩ = none := by decide +kernel

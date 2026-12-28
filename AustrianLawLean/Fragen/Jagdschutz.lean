@@ -29,7 +29,7 @@ open StmkJagdG.Strafen in
 /-- **Frage:** Jemand hat im Jahr 2026 gegen das steirische Jagdgesetz verstoßen. Ist eine Geldstrafe von 2 200 Euro noch im
     Rahmen?
     **Antwort:** Ja. 2 200 Euro sind der Höchstbetrag, 2 201 Euro wären darüber. -/
-theorem frage_stmk_strafe :
+theorem frage_jagd_stmk_strafe :
     geldstrafeImRahmen 2200 ⟨2026, 3, 1⟩ = some true ∧ geldstrafeImRahmen 2201 ⟨2026, 3, 1⟩ = some false := by decide +kernel
 
 /-! ## Tirol -/
@@ -49,27 +49,27 @@ theorem frage_tirol_strafe : imRahmen .abs1 6000 ⟨2026, 5, 1⟩ = some true :=
 /-! ## Vorarlberg -/
 
 open VbgJagdG.Jagdschutz in
-/-- **Frage:** Ein Jagdschutzorgan, das kein Berufsjäger ist, soll 2 000 Hektar betreuen, und es fällt viel Arbeit an. Darf das
+/-- **Frage:** Ein Vorarlberger Jagdschutzorgan, das kein Berufsjäger ist, soll 2 000 Hektar betreuen, und es fällt viel Arbeit an. Darf das
     sein?
     **Antwort:** Nein. Über 1 800 Hektar braucht es einen Berufsjäger, außer die Aufgaben sind gering. -/
-theorem frage_vbg_flaeche : flaecheZulaessig 2000 false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+theorem frage_jagd_vbg_flaeche : flaecheZulaessig 2000 false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 
 open VbgJagdG.Jagdschutz in
-/-- **Frage:** Die Jagdschutzprüfung wurde zweimal nicht bestanden. Darf sie nach dem ersten Wiederholungstermin am 10. Mai 2025
+/-- **Frage:** Die Vorarlberger Jagdschutzprüfung wurde zweimal nicht bestanden. Darf sie nach dem ersten Wiederholungstermin am 10. Mai 2025
     schon am 9. Mai 2026 noch einmal abgelegt werden?
     **Antwort:** Nein. Zwischen den beiden Wiederholungen liegt mindestens ein Jahr. -/
 theorem frage_vbg_wiederholung :
     wiederholungZulaessig 2 (some ⟨2025, 5, 10⟩) ⟨2026, 5, 9⟩ = some false := by decide +kernel
 
 open VbgJagdG.Jagdschutz in
-/-- **Frage:** Jemand erfüllt alle formalen Voraussetzungen, seine Verlässlichkeit ist aber noch nicht beurteilt. Darf er als
+/-- **Frage:** Jemand erfüllt in Vorarlberg alle formalen Voraussetzungen, seine Verlässlichkeit ist aber noch nicht beurteilt. Darf er als
     Jagdschutzorgan bestellt werden?
-    **Antwort:** Offen. Die Eignung ist eine Wertung, die das Modell nicht trifft. -/
+    **Antwort:** Offen. Ob jemand verlässlich und geeignet ist, muss erst beurteilt werden. -/
 theorem frage_vbg_eignung : bestellbar true true true true .offen ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
 
 open VbgJagdG.Strafen in
 /-- **Frage:** Ist am 1. Mai 2026 nach § 68 Abs 2 Vlbg. JagdG eine Geldstrafe von 800 Euro möglich?
     **Antwort:** Nein. Der Rahmen endet bei 700 Euro. -/
-theorem frage_vbg_strafe : imRahmen .abs2 800 ⟨2026, 5, 1⟩ = some false := by decide +kernel
+theorem frage_jagd_vbg_strafe : imRahmen .abs2 800 ⟨2026, 5, 1⟩ = some false := by decide +kernel
 
 end AustrianLawLean.Fragen.Jagdschutz

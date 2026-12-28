@@ -49,7 +49,8 @@ große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entsch
 * **§ 60 Abs 8, Aushangdauer.** `letzterTag` ist der letzte Tag, an dem das Schriftstück den ganzen Tag aushing. Wird der Tag des Anschlags
   nicht mitgezählt, ist das frühestens der vierzehnte Tag danach; am dreizehnten `offen` (er wäre der vierzehnte, wenn der Anschlagtag mitzählt).
 * **§ 60 Abs 8, Störung.** Die neu laufende Frist beginnt mit dem Tag, an dem die Störung behoben ist (Eingabe); eine vor dem Anschlag behobene
-  Störung ändert nichts.
+  Störung ändert nichts. Vorausgesetzt ist, dass die Störung in die noch laufende Frist fiel; eine Störung nach Ablauf der zwei Wochen
+  ist nicht als Eingabe vorgesehen.
 
 ## Befunde
 
@@ -104,27 +105,36 @@ example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200000 = some .ja ∧ geldstr
 /-! ## § 60 Abs 5: Beginn der Wirkung -/
 
 /-- § 60 Abs 5: Wirkt eine Verlautbarung am Tag `tag`? Ab dem Tag nach der Kundmachung, es sei denn, ein anderer Beginn ist ausdrücklich
-    bestimmt. `none` vor dem 1. Juli 2025 (Kundmachung nach früherem Recht). -/
+    bestimmt. `none` vor dem 1. Juli 2025 (Kundmachung nach früherem Recht) und bei einem anderen Beginn vor dem Tag der Kundmachung für
+    Tage bis einschließlich dieses Tages: Ob eine Verlautbarung zurückwirken darf, sagt Abs 5 nicht. -/
 def wirksamAm (kundmachung tag : Datum) (andererBeginn : Option Datum) : Option Bool :=
-  seit beginn60 kundmachung
-    (match andererBeginn with
-     | some b => Datum.le b tag
-     | none => Datum.lt kundmachung tag)
+  if Datum.lt kundmachung beginn60 then none
+  else
+    match andererBeginn with
+    | some b => if Datum.lt b kundmachung && Datum.le tag kundmachung then none else some (Datum.le b tag)
+    | none => some (Datum.lt kundmachung tag)
 
 /-- **Am Tag der Kundmachung wirkt eine Verlautbarung ohne andere Bestimmung noch nicht.** -/
 theorem wirkung_erst_nach_kundmachung (k : Datum) (h : Datum.le beginn60 k = true) :
     wirksamAm k k none = some false := by
-  have : Datum.lt k k = false := by simp [Datum.lt]
-  simp [wirksamAm, seit, h, this]
+  have h1 : Datum.lt k k = false := by simp [Datum.lt]
+  have h2 : Datum.lt k beginn60 = false := by
+    revert h
+    simp [Datum.lt, Datum.le]
+    omega
+  simp [wirksamAm, h1, h2]
 
 example : wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ none = some false := wirkung_erst_nach_kundmachung _ (by decide)
 example : wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ none = some true ∧ wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ (some ⟨2027, 2, 1⟩) = some false ∧
-    wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 2, 1⟩) = some true ∧ wirksamAm ⟨2025, 6, 30⟩ ⟨2025, 7, 2⟩ none = none := by
+    wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 2, 1⟩) = some true ∧ wirksamAm ⟨2025, 6, 30⟩ ⟨2025, 7, 2⟩ none = none ∧
+    wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ (some ⟨2027, 1, 1⟩) = none ∧
+    wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ (some ⟨2027, 1, 1⟩) = some true := by
   decide +kernel
 
 /-! ## § 60 Abs 8: Aushang an der Amtstafel -/
 
-/-- § 60 Abs 8: Beginn der Zweiwochenfrist: der Anschlag; nach einer späteren Störung der elektronischen Kundmachung der Tag ihrer Behebung. -/
+/-- § 60 Abs 8: Beginn der Zweiwochenfrist: der Anschlag; nach einer späteren Störung der elektronischen Kundmachung der Tag ihrer Behebung.
+    Annahme: Die Störung fiel in die noch laufende Frist. Eine erst nach deren Ablauf eingetretene Störung darf nicht angegeben werden. -/
 def aushangBeginn (anschlag : Datum) (stoerungBehoben : Option Datum) : Datum :=
   match stoerungBehoben with
   | some d => if Datum.lt anschlag d then d else anschlag
@@ -223,20 +233,24 @@ example : bestellungNichtAbgelaufen ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = some .j
     bestellungNichtAbgelaufen ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = some .nein ∧ bestellungNichtAbgelaufen ⟨2021, 11, 19⟩ ⟨2022, 1, 1⟩ = none := by
   decide +kernel
 
-/-- § 60d Abs 4: Wirkt der Verzicht am Tag `tag`? Mit Einlangen beim Bürgermeister, oder ab einem in der Erklärung genannten späteren Tag. -/
-def verzichtWirkt (einlangen tag : Datum) (spaeter : Option Datum) : Bool :=
-  Datum.le (spaeter.getD einlangen) tag && Datum.le einlangen tag
+/-- § 60d Abs 4: Wirkt der Verzicht am Tag `tag`? Mit Einlangen beim Bürgermeister, oder ab einem in der Erklärung genannten späteren Tag.
+    `none` bei Einlangen vor dem 20. November 2021. -/
+def verzichtWirkt (einlangen tag : Datum) (spaeter : Option Datum) : Option Bool :=
+  seit beginn18 einlangen (Datum.le (spaeter.getD einlangen) tag && Datum.le einlangen tag)
 
 /-- **Ein genannter späterer Zeitpunkt verschiebt die Wirkung, nie nach vorne:** vor dem Einlangen wirkt kein Verzicht. -/
-theorem verzicht_nicht_vor_einlangen (e t : Datum) (sp : Option Datum) (h : Datum.lt t e = true) : verzichtWirkt e t sp = false := by
-  have : Datum.le e t = false := by
+theorem verzicht_nicht_vor_einlangen (e t : Datum) (sp : Option Datum) (hb : Datum.le beginn18 e = true) (h : Datum.lt t e = true) :
+    verzichtWirkt e t sp = some false := by
+  have h1 : Datum.le e t = false := by
     revert h
     simp [Datum.lt, Datum.le]
     omega
-  simp [verzichtWirkt, this]
+  simp [verzichtWirkt, seit, h1, hb]
 
-example : verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ (some ⟨2027, 1, 1⟩) = false := verzicht_nicht_vor_einlangen _ _ _ (by decide)
-example : verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ none = true ∧ verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ (some ⟨2027, 2, 1⟩) = false ∧
-    verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 2, 1⟩) = true := by decide
+example : verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ (some ⟨2027, 1, 1⟩) = some false :=
+  verzicht_nicht_vor_einlangen _ _ _ (by decide) (by decide)
+example : verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ none = some true ∧ verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ (some ⟨2027, 2, 1⟩) = some false ∧
+    verzichtWirkt ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 2, 1⟩) = some true ∧ verzichtWirkt ⟨2021, 11, 19⟩ ⟨2022, 1, 1⟩ none = none := by
+  decide +kernel
 
 end AustrianLawLean.TirGO.Ortspolizei

@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die gelesene Fassung gilt seit 1. April 2026; frühere Fassungen sind nicht gelesen. `rahmenEuro` gibt für frühere Taten `none`.
+Die gelesene Fassung gilt seit 1. April 2026; frühere Fassungen sind nicht modelliert. `rahmenEuro` gibt für frühere Taten `none`.
 
 ## Rechtsprechung
 
@@ -33,12 +33,12 @@ und zum Verfall. Zur Absatzgliederung früherer Fassungen:
 
 ## Befunde
 
-* **Zwei Rahmen (`rahmen_grenze`):** 6 000 Euro nach Abs 1, 2 000 Euro nach Abs 2; ein Mindestbetrag steht in keinem.
+* **Zwei Rahmen (`rahmen_grenze_tir_jagd`):** 6 000 Euro nach Abs 1, 2 000 Euro nach Abs 2; ein Mindestbetrag steht in keinem.
 
 ## Nicht modelliert
 
 * Die Tatbestände der beiden Listen (30 Ziffern je Absatz): Welche Liste einschlägig ist, ist Eingabe.
-* Verjährung (§ 31 VStG), Strafbemessung und Verschulden; Abs 6 (Übermittlung an den Jägerverband).
+* Verjährung (§ 31 VStG), Zusammentreffen (§ 22 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 6 (Übermittlung an den Jägerverband).
 * § 70 Abs 5 (Ausspruch des Verlusts der Fähigkeit, eine Jagdkarte zu erlangen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -50,7 +50,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p70/abs6: Übermittlung der Entscheidungen an den Jägerverband: Verwaltungsvorgang.
 -/
 
--- Modultabelle: § 70 TJG 2004 | `rahmen_grenze`
+-- Modultabelle: § 70 TJG 2004 | `rahmen_grenze_tir_jagd`
 
 namespace AustrianLawLean.TirJagdG.Strafen
 
@@ -86,13 +86,13 @@ def verfallMoeglich (erschwerendeUmstaende geldstrafeVerhaengt gegenstandErfasst
 /-! ## Sätze -/
 
 /-- 6 000 und 2 000 Euro sind die Höchstbeträge, je ein Euro mehr liegt darüber; vor April 2026 sagt das Modell nichts. -/
-theorem rahmen_grenze :
+theorem rahmen_grenze_tir_jagd :
     imRahmen .abs1 6000 ⟨2026, 4, 1⟩ = some true ∧ imRahmen .abs1 6001 ⟨2026, 4, 1⟩ = some false ∧
     imRahmen .abs2 2000 ⟨2026, 4, 1⟩ = some true ∧ imRahmen .abs2 2001 ⟨2026, 4, 1⟩ = some false ∧
     rahmenEuro .abs1 ⟨2026, 3, 31⟩ = none := by decide +kernel
 
 /-- Ein Betrag im Rahmen des Abs 2 liegt immer auch im Rahmen des Abs 1. -/
-theorem abs2_in_abs1 (b : Nat) (tat : Datum) (h : imRahmen .abs2 b tat = some true) : imRahmen .abs1 b tat = some true := by
+theorem abs2_in_abs1_tir_jagd (b : Nat) (tat : Datum) (h : imRahmen .abs2 b tat = some true) : imRahmen .abs1 b tat = some true := by
   unfold imRahmen rahmenEuro at h ⊢
   split at h
   · simp at h

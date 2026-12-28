@@ -71,7 +71,7 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
 * § 70 Abs 2: Der Haus- oder Gutsbedarf selbst wird als Eingabe genommen. § 72 Abs 1: der Verteilungsschlüssel nach sachlichen Merkmalen.
 * § 73 Abs 3 (Bescheid, Anhörung der Landwirtschaftskammer); § 75 Abs 1 und 3; § 76; § 81 Abs 1 Form der Ausschreibung.
 * § 85 Satz 2 (Sicherstellung).
-* § 86 Abs 3 (Haftungsobergrenze durch Verordnung).
+* § 86 Abs 3: Inhalt der Verordnung (Voraussetzungen, Haftungsobergrenze); ob sie eingehalten ist, ist Eingabe.
 * Genehmigung oder Anzeige nach § 123 (in `TirGO.Aufsicht`): „gedeckt“ und „zulässig“ heißen hier nur, dass die genannte Voraussetzung erfüllt ist.
 -/
 
@@ -197,13 +197,14 @@ example : aufhebungBerechtigt .ja .nein = .ja ∧ aufhebungBerechtigt .nein .ja 
 
 /-! ## § 75 Abs 2 und § 81 -/
 
-/-- § 75 Abs 2: Betrieb mit marktbestimmter Tätigkeit: Kostendeckung mindestens 50 v. H., weitgehende Entscheidungsfreiheit (Wertung) und
-    eigene Rechnungsführung. -/
-def marktbestimmt (erloeseCent kostenCent : Nat) (entscheidungsfreiheit : Wertung) (eigeneRechnung : Bool) : Wertung :=
+/-- § 75 Abs 2: Sind die drei Anforderungen an einen Betrieb mit marktbestimmter Tätigkeit erfüllt? Kostendeckung mindestens 50 v. H.,
+    weitgehende Entscheidungsfreiheit (Wertung) und eigene Rechnungsführung. Der Text sagt nur, dass solche Betriebe sie aufweisen müssen:
+    `ja` heißt nicht, dass jede Einrichtung mit diesen Merkmalen ein solcher Betrieb ist. -/
+def marktbestimmtAnforderungenErfuellt (erloeseCent kostenCent : Nat) (entscheidungsfreiheit : Wertung) (eigeneRechnung : Bool) : Wertung :=
   (Wertung.ofBool (decide (kostenCent ≤ 2 * erloeseCent) && eigeneRechnung)).und entscheidungsfreiheit
 
-example : marktbestimmt 50 100 .ja true = .ja ∧ marktbestimmt 49 100 .ja true = .nein ∧ marktbestimmt 100 100 .nein true = .nein ∧
-    marktbestimmt 100 100 .ja false = .nein ∧ marktbestimmt 60 100 .offen true = .offen := by decide
+example : marktbestimmtAnforderungenErfuellt 50 100 .ja true = .ja ∧ marktbestimmtAnforderungenErfuellt 49 100 .ja true = .nein ∧ marktbestimmtAnforderungenErfuellt 100 100 .nein true = .nein ∧
+    marktbestimmtAnforderungenErfuellt 100 100 .ja false = .nein ∧ marktbestimmtAnforderungenErfuellt 60 100 .offen true = .offen := by decide
 
 /-- § 81 Abs 1 und 2: Muss öffentlich ausgeschrieben werden? Nur wenn nicht wegen Geringfügigkeit oder der Art des Gegenstandes davon
     abgesehen werden darf. `ja`: muss; `nein`: darf davon absehen. -/
@@ -223,24 +224,28 @@ example : darlehenGedeckt ⟨2027, 1, 4⟩ .ja .ja = some .ja ∧ darlehenGedeck
     darlehenGedeckt ⟨2027, 1, 4⟩ .nein .ja = some .nein ∧ darlehenGedeckt ⟨2027, 1, 4⟩ .offen .ja = some .offen ∧
     darlehenGedeckt ⟨2019, 7, 11⟩ .ja .ja = none := by decide +kernel
 
-/-- § 86 Abs 1 und 2: Darf eine Haftung übernommen werden? Die Voraussetzungen des § 85 sinngemäß, dazu befristet und ziffernmäßig bestimmt. -/
-def haftungGedeckt (stichtag : Datum) (wichtigerGrund sicherung : Wertung) (befristet beziffert : Bool) : Option Wertung :=
-  seit beginn85 stichtag (if befristet && beziffert then wichtigerGrund.und sicherung else .nein)
+/-- § 86 Abs 1 bis 3: Sind die Voraussetzungen für eine Haftung im Verantwortungsbereich der Gemeinde erfüllt? Die Voraussetzungen des § 85
+    sinngemäß, dazu befristet und ziffernmäßig bestimmt und die Voraussetzungen der Verordnung der Landesregierung nach Abs 3 samt
+    Haftungsobergrenze (Wertung, das Modell kennt die Verordnung nicht). Haftungen außerhalb des Verantwortungsbereiches der Gemeinde
+    erfasst Abs 2 nicht; sie sind nicht modelliert. -/
+def haftungGedeckt (stichtag : Datum) (wichtigerGrund sicherung verordnungErfuellt : Wertung) (befristet beziffert : Bool) : Option Wertung :=
+  seit beginn85 stichtag (if befristet && beziffert then wichtigerGrund.und (sicherung.und verordnungErfuellt) else .nein)
 
 /-- **Eine unbefristete oder unbezifferte Haftung ist nie gedeckt.** -/
-theorem haftung_nur_befristet_beziffert (s : Datum) (g t : Wertung) (b z : Bool) (w : Wertung) (h : (b && z) = false)
-    (hw : haftungGedeckt s g t b z = some w) : w = .nein := by
+theorem haftung_nur_befristet_beziffert (s : Datum) (g t v : Wertung) (b z : Bool) (w : Wertung) (h : (b && z) = false)
+    (hw : haftungGedeckt s g t v b z = some w) : w = .nein := by
   unfold haftungGedeckt seit at hw
   rw [h] at hw
   split at hw <;> simp at hw
   exact hw.symm
 
-example : haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja true true = some .ja ∧ haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja false true = some .nein ∧
-    haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja true false = some .nein ∧ haftungGedeckt ⟨2027, 1, 4⟩ .nein .ja true true = some .nein := by
+example : haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .ja true true = some .ja ∧ haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .ja false true = some .nein ∧
+    haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .ja true false = some .nein ∧ haftungGedeckt ⟨2027, 1, 4⟩ .nein .ja .ja true true = some .nein ∧
+    haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .offen true true = some .offen ∧ haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .nein true true = some .nein := by
   decide +kernel
 
 example : (Wertung.nein : Wertung) = .nein :=
-  haftung_nur_befristet_beziffert ⟨2027, 1, 4⟩ .ja .ja false true .nein rfl (by decide +kernel)
+  haftung_nur_befristet_beziffert ⟨2027, 1, 4⟩ .ja .ja .ja false true .nein rfl (by decide +kernel)
 
 /-- § 87: Darf eine Liegenschaft verpfändet werden? Nicht, wenn sie für eine geordnete Gemeindeverwaltung unentbehrlich ist. `ja` heißt nur:
     § 87 steht nicht entgegen. -/

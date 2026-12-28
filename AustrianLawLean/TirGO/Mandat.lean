@@ -65,6 +65,8 @@ wurden nicht durchsucht.
   Mitglieder, Wahl des Obmannes).
 * § 26 Abs 1 (Beurlaubung) und Abs 3 (Vertretung); die Form der Erklärung; der Widerruf des vorübergehenden Verzichts.
 * Die Wahl des Ersatzmitgliedes nach § 79 TGWO 1994.
+* Neuwahlen in einzelnen Gemeinden bis 100 Einwohner nach den nächsten allgemeinen Wahlen: Das Modell bleibt bei `none`, auch wenn
+  Art II Abs 2 LGBl. Nr. 92/2026 dann verbraucht ist, weil es den Termin dieser Wahlen nicht kennt.
 -/
 
 -- Modultabelle: §§ 22, 23 Abs 6, 24 Abs 2 und 2a, 26 Abs 2, 4 und 5 TirGO 2001 | `mitglieder_monoton`, `kleine_gemeinde_ein_weiteres`, `monatsfrist_grenze`
@@ -336,7 +338,7 @@ def verlaengerungZulaessig (stichtag : Datum) (schonVerlaengert : Bool) (erklaer
     (!schonVerlaengert && Datum.lt erklaertesEnde moeglichesEnde && Datum.lt erklaertesEnde neuesEnde && Datum.le neuesEnde moeglichesEnde)
 
 /-- Eine zweite Verlängerung gibt es nicht. -/
-theorem nur_einmal (s a b c : Datum) (w : Bool) (h : verlaengerungZulaessig s true a b c = some w) : w = false := by
+theorem verlaengerung_nur_einmal (s a b c : Datum) (w : Bool) (h : verlaengerungZulaessig s true a b c = some w) : w = false := by
   unfold verlaengerungZulaessig seit at h
   split at h <;> simp at h
   exact h
@@ -357,7 +359,7 @@ def verzichtWirksam (einlangen tag : Datum) : Option Wertung :=
     (if tag.toTag < einlangen.toTag + 7 then .nein else if einlangen.toTag + 7 < tag.toTag then .ja else .offen)
 
 /-- **Vor dem siebenten Tag nach dem Einlangen wirkt kein Verzicht**, nach dem siebenten Tag sicher. -/
-theorem verzicht_grenzen (einlangen tag : Datum) (h : Datum.le beginn24 einlangen = true) :
+theorem mandatsverzicht_grenzen (einlangen tag : Datum) (h : Datum.le beginn24 einlangen = true) :
     (verzichtWirksam einlangen tag = some .nein ↔ tag.toTag < einlangen.toTag + 7) ∧
     (verzichtWirksam einlangen tag = some .ja ↔ einlangen.toTag + 7 < tag.toTag) := by
   unfold verzichtWirksam seit
@@ -371,6 +373,6 @@ example : verzichtWirksam ⟨2027, 3, 1⟩ ⟨2027, 3, 7⟩ = some .nein ∧ ver
   decide +kernel
 
 example : verzichtWirksam ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .ja :=
-  (verzicht_grenzen ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ (by decide)).2.mpr (by decide +kernel)
+  (mandatsverzicht_grenzen ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ (by decide)).2.mpr (by decide +kernel)
 
 end AustrianLawLean.TirGO.Mandat

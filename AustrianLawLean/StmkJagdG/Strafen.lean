@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 77 gilt in der gelesenen Fassung seit 1. Jänner 2002 (§ 84 Abs 7). § 77a wurde mit 5. Juni 2012 eingefügt (§ 84 Abs 14); Abs 1
-in der Fassung seit 1. Jänner 2014 (Abs 15). Die Funktionen mit einem Tag als Eingabe (`geldstrafeImRahmen`, `wiederherstellungZulaessig`) geben davor `none`; die übrigen
+in der Fassung seit 1. Jänner 2014 (Abs 15). Die Funktionen mit einem Tag als Eingabe (`geldstrafeImRahmen`, `wiederherstellungNichtVerfristet`) geben davor `none`; die übrigen
 haben keinen Stichtag (§§ 78 und 81 gelten seit 1986). Ob § 77a Veränderungen erfasst, die vor dem
 5. Juni 2012 beendet waren, sagt der Text nicht; auch dafür `none`.
 
@@ -34,18 +34,20 @@ Anzeigepflicht; keiner zum Strafrahmen oder Verfall), §§ 77a, 78 und 81 keine.
 
 * **Die Behörde hat für die Wiederherstellung fünf Jahre (`wiederherstellung_grenze`)**, gerechnet ab dem Ende der rechtswidrigen
   Handlung, unabhängig von der Strafe.
-* **Der Verfall nach § 78 Abs 1 hängt an Schonzeit und Abschussplan und an einer Geldstrafe (`verfall_faelle`).** Daneben ordnet
-  § 35 Abs 2 den Verfall abgenommener Trophäen bei Verschulden des Berechtigten ohne diese Beschränkung an.
+* **Der Verfall nach § 78 Abs 1 hängt an Schonzeit und Abschussplan und an einer Geldstrafe (`verfall_faelle_stmk_jagd`).** Daneben ordnet
+  § 35 Abs 2 bei abgenommenen Trophäen und Verschulden des Berechtigten den Verfall „gemäß § 78“ an; ob dafür Schonzeit oder
+  Abschussplan verletzt sein müssen, lässt das Modell offen (`Jagdschutz.abgenommeneTrophaee`).
 
 ## Nicht modelliert
 
-* Das Verwaltungsstrafverfahren: Verjährung (§ 31 VStG: ein Jahr Verfolgungsverjährung), Strafbemessung, Verschulden.
+* Das Verwaltungsstrafverfahren: Verjährung (§ 31 VStG: ein Jahr Verfolgungsverjährung), Zusammentreffen (§ 22 VStG),
+  Strafbemessung, Verschulden, der allgemeine Mindestbetrag des § 13 VStG.
 * §§ 79 und 80 (Verwertung verfallener Gegenstände, Widmung der Gelder).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 77, 77a, 78, 81 Stmk JagdG | `wiederherstellung_grenze`, `verfall_faelle`
+-- Modultabelle: §§ 77, 77a, 78, 81 Stmk JagdG | `wiederherstellung_grenze`, `verfall_faelle_stmk_jagd`
 
 namespace AustrianLawLean.StmkJagdG.Strafen
 
@@ -58,17 +60,19 @@ def strafeGiltAb : Datum := ⟨2002, 1, 1⟩
 def wiederherstellungGiltAb : Datum := ⟨2012, 6, 5⟩
 
 /-- § 77: Ist eine Geldstrafe von `betrag` Euro im Rahmen? Für vollendete Tat und Versuch gilt derselbe Höchstbetrag; der
-    Text nennt keinen Mindestbetrag. `none` für Taten vor dem 1. Jänner 2002.
+    Text nennt keinen Mindestbetrag; `true` heißt nur, dass der Höchstbetrag nicht überschritten ist (§ 13 VStG ist nicht
+    geprüft). `none` für Taten vor dem 1. Jänner 2002.
     @key 20000850/p77 -/
 def geldstrafeImRahmen (betrag : Nat) (tat : Datum) : Option Bool :=
   if Datum.lt tat strafeGiltAb then none else some (decide (betrag ≤ Abschuss.hoechststrafeEuro))
 
-/-- § 77a Abs 2: Kann die Wiederherstellung am Tag `bescheid` noch aufgetragen werden? `ende` ist die Beendigung der
+/-- § 77a Abs 2: Steht die Fünfjahresfrist einem Auftrag am Tag `bescheid` nicht entgegen? Die Voraussetzungen des Abs 1 sind
+    nicht geprüft. `ende` ist die Beendigung der
     rechtswidrigen Handlung (bei einer noch andauernden `none`: dann läuft die Frist nicht). **Lesart:** „mehr als fünf Jahre
     verstrichen“ ist erst nach dem fünften Jahrestag erfüllt; keine Verschiebung an freien Tagen. `none` für Handlungen, die vor
     dem 5. Juni 2012 beendet waren.
     @key 20000850/p77a/abs2 -/
-def wiederherstellungZulaessig (ende : Option Datum) (bescheid : Datum) : Option Bool :=
+def wiederherstellungNichtVerfristet (ende : Option Datum) (bescheid : Datum) : Option Bool :=
   if Datum.lt bescheid wiederherstellungGiltAb then none
   else match ende with
     | none => some true
@@ -113,19 +117,19 @@ def ersatzImStraferkenntnis (schadenDurchUebertretung jagdOderWildschaden : Bool
 /-! ## Sätze -/
 
 /-- 2 200 Euro sind noch im Rahmen, 2 201 nicht; vor 2002 sagt das Modell nichts. -/
-theorem geldstrafe_grenze :
+theorem geldstrafe_grenze_stmk_jagd :
     geldstrafeImRahmen 2200 ⟨2026, 5, 1⟩ = some true ∧ geldstrafeImRahmen 2201 ⟨2026, 5, 1⟩ = some false ∧
     geldstrafeImRahmen 2200 ⟨2001, 12, 31⟩ = none := by decide +kernel
 
 /-- Am fünften Jahrestag noch zulässig, am Tag danach nicht; solange die Handlung andauert, läuft keine Frist. -/
 theorem wiederherstellung_grenze :
-    wiederherstellungZulaessig (some ⟨2020, 3, 15⟩) ⟨2025, 3, 15⟩ = some true ∧
-    wiederherstellungZulaessig (some ⟨2020, 3, 15⟩) ⟨2025, 3, 16⟩ = some false ∧
-    wiederherstellungZulaessig none ⟨2030, 1, 1⟩ = some true ∧
-    wiederherstellungZulaessig (some ⟨2012, 6, 4⟩) ⟨2013, 1, 1⟩ = none := by decide +kernel
+    wiederherstellungNichtVerfristet (some ⟨2020, 3, 15⟩) ⟨2025, 3, 15⟩ = some true ∧
+    wiederherstellungNichtVerfristet (some ⟨2020, 3, 15⟩) ⟨2025, 3, 16⟩ = some false ∧
+    wiederherstellungNichtVerfristet none ⟨2030, 1, 1⟩ = some true ∧
+    wiederherstellungNichtVerfristet (some ⟨2012, 6, 4⟩) ⟨2013, 1, 1⟩ = none := by decide +kernel
 
 /-- Trophäe: nur bei Schonzeit und Abschussplan; Geräte: nur verbotene bei § 58. -/
-theorem verfall_faelle :
+theorem verfall_faelle_stmk_jagd :
     trophaeVerfaellt .schonzeit true true = true ∧ trophaeVerfaellt .abschussplan true true = true ∧
     trophaeVerfaellt .sachlichesVerbot true true = false ∧ trophaeVerfaellt .sonstige true true = false ∧
     trophaeVerfaellt .schonzeit true false = false ∧ trophaeVerfaellt .schonzeit false true = false ∧

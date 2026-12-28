@@ -34,7 +34,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Die Fassung des § 34 gilt seit 6. Februar 2024 (LGBl. Nr. 21/2024 änderte Abs 9, § 84 Abs 22). Die Funktionen zu § 34 mit einem
 Tag als Eingabe geben davor `none`; `eignungAbs4` und `pruefungsnachweis` sind Teilprüfungen ohne eigenen Stichtag (den prüft
 `bestellbar`), `freilassen` hat keinen. § 35 in der Fassung LGBl. Nr. 9/2015 gilt seit 6. Februar 2015 (§ 84 Abs 17); frühere Fassungen sind
-nicht gelesen. § 82f betrifft nur Bestellungen vor diesem Tag.
+nicht modelliert. § 82f betrifft nur Bestellungen vor diesem Tag; die Funktion dazu gibt für Tage vor dem 6. Februar 2015
+`none`.
 
 ## Rechtsprechung
 
@@ -50,13 +51,14 @@ Abgefragt am 28. Dezember 2026 (VwGH, je Bestimmung): § 34 acht Rechtssätze, �
 ## Befunde
 
 * **Die Kursbestätigung braucht nur, wessen Aufsichtsjägerprüfung mehr als fünf Jahre alt ist (`kurs_grenze`).**
-* **Über 2 500 Hektar ist der Berufsjäger nur eine Sollvorschrift (`berufsjaeger_grenze`):** „tunlichst“.
+* **Über 2 500 Hektar ist der Berufsjäger nur eine Sollvorschrift (`berufsjaeger_grenze_stmk_jagd`):** „tunlichst“.
 * **Festgenommen werden darf nur, wer alle drei Merkmale erfüllt (`festnahme_identitaet`).**
 
 ## Annahmen
 
 Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dienstes und in dem Jagdgebiet handelt, für das es
-bestellt ist (Ro 2014/03/0048 J04); beides ist keine Eingabe.
+bestellt ist (Ro 2014/03/0048 J04); beides ist keine Eingabe. § 35 gibt die Befugnisse „zusätzlich“ zu § 7 StAOG: Ein `false`
+heißt nur ‚nicht nach § 35 erlaubt‘; § 7 StAOG, Notwehr (§ 3 StGB) und Anhalterechte nach anderen Gesetzen bleiben unberührt.
 
 ## Nicht modelliert
 
@@ -79,7 +81,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 20000850/p82f/abs3: Übergang für Verpachtungen: kein Jagdschutz.
 -/
 
--- Modultabelle: §§ 34, 35, 82f Stmk JagdG | `kurs_grenze`, `ersatz_grenze`
+-- Modultabelle: §§ 34, 35, 82f Stmk JagdG | `kurs_grenze`, `ersatzbestellung_grenze_stmk_jagd`
 
 namespace AustrianLawLean.StmkJagdG.Jagdschutz
 
@@ -98,7 +100,7 @@ def novelle2015 : Datum := ⟨2015, 2, 6⟩
     (Eingabe). `berufsjaegerpruefung`: die Berufsjägerprüfung, die nach Abs 6 lit a auch von der Aufsichtsjägerprüfung
     enthebt. `forstpruefung`: eine der Staatsprüfungen nach Abs 6 lit b oder c. `aufsichtsjaegerpruefung` und `kurs`: Tag der
     Prüfung und des letzten Weiterbildungskurses. `fremdePruefung`: Prüfung eines anderen Landes, die den steirischen
-    Vorschriften entspricht (Abs 7). `rechtlicherTeil`: der rechtliche Teil der steirischen Prüfung ist bestanden.
+    Vorschriften entspricht (Abs 7). `rechtlicherTeil`: Tag, an dem der rechtliche Teil der steirischen Prüfung bestanden wurde.
     `staog`: die Voraussetzungen der §§ 3 und 4 StAOG (nicht modelliert). -/
 structure Kandidat where
   paechterfaehig : Bool
@@ -107,7 +109,7 @@ structure Kandidat where
   aufsichtsjaegerpruefung : Option Datum
   kurs : Option Datum
   fremdePruefung : Bool
-  rechtlicherTeil : Bool
+  rechtlicherTeil : Option Datum
   staog : Wertung := .offen
   deriving Repr
 
@@ -115,30 +117,40 @@ structure Kandidat where
     @key 20000850/p34/abs4 -/
 def eignungAbs4 (k : Kandidat) : Bool := k.paechterfaehig || k.berufsjaegerpruefung
 
+/-- Ein Weiterbildungskurs, der am Tag `antrag` nicht länger als fünf Jahre zurückliegt (§ 34 Abs 5 Satz 3). -/
+def kursAktuell (kurs : Option Datum) (antrag : Datum) : Bool :=
+  match kurs with
+  | none => false
+  | some c => Datum.le c antrag && Datum.le antrag (Datum.plusJahre c 5)
+
 /-- § 34 Abs 5 bis 7: Ist der Prüfungsnachweis für einen Antrag am Tag `antrag` erbracht? Die Berufsjäger- und die
-    Forstprüfungen entheben (Abs 6). Eine fremde Prüfung enthebt nur zusammen mit dem rechtlichen Teil (Abs 7). Sonst braucht es
-    die steirische Aufsichtsjägerprüfung; liegt sie länger als fünf Jahre zurück, außerdem einen Kurs, der nicht länger als
-    fünf Jahre zurückliegt (Abs 5 Satz 3). **Lesart:** Fünf Jahre sind Kalenderjahre ab dem Tag (Klemmung am 29. Februar);
-    am fünften Jahrestag liegt die Prüfung noch nicht „länger“ zurück.
+    Forstprüfungen entheben (Abs 6). Die steirische Aufsichtsjägerprüfung genügt; liegt sie länger als fünf Jahre zurück,
+    braucht es außerdem einen Kurs, der nicht länger als fünf Jahre zurückliegt (Abs 5 Satz 3). Eine fremde Prüfung enthebt
+    nur zusammen mit dem rechtlichen Teil (Abs 7); liegt dieser länger als fünf Jahre zurück und fehlt ein solcher Kurs, ist
+    das Ergebnis `offen`: Der Text sagt nicht, ob Abs 5 Satz 3 dafür gilt. **Lesart:** Fünf Jahre sind Kalenderjahre ab dem
+    Tag (Klemmung am 29. Februar); am fünften Jahrestag liegt die Prüfung noch nicht „länger“ zurück.
     @key 20000850/p34/abs5
     @key 20000850/p34/abs6
     @key 20000850/p34/abs7 -/
-def pruefungsnachweis (k : Kandidat) (antrag : Datum) : Bool :=
-  k.berufsjaegerpruefung || k.forstpruefung || (k.fremdePruefung && k.rechtlicherTeil) ||
-    (match k.aufsichtsjaegerpruefung with
-     | none => false
-     | some p =>
-       Datum.le p antrag && (Datum.le antrag (Datum.plusJahre p 5) ||
-         (match k.kurs with
-          | none => false
-          | some c => Datum.le c antrag && Datum.le antrag (Datum.plusJahre c 5))))
+def pruefungsnachweis (k : Kandidat) (antrag : Datum) : Wertung :=
+  if k.berufsjaegerpruefung || k.forstpruefung then .ja
+  else if (match k.aufsichtsjaegerpruefung with
+      | none => false
+      | some p => Datum.le p antrag && (Datum.le antrag (Datum.plusJahre p 5) || kursAktuell k.kurs antrag)) then .ja
+  else match k.fremdePruefung, k.rechtlicherTeil with
+    | true, some r =>
+      if Datum.lt antrag r then .nein
+      else if Datum.le antrag (Datum.plusJahre r 5) || kursAktuell k.kurs antrag then .ja
+      else .offen
+    | _, _ => .nein
 
 /-- § 34 Abs 4 bis 7: Darf die Person bestellt werden? Fehlt eine der Voraussetzungen dieses Gesetzes, `nein`; sonst
-    bestimmen die nicht modellierten Voraussetzungen des StAOG das Ergebnis. `none` vor dem 6. Februar 2024.
+    bestimmen der Prüfungsnachweis und die nicht modellierten Voraussetzungen des StAOG das Ergebnis. `none` vor dem
+    6. Februar 2024.
     @key 20000850/p34/abs4 -/
 def bestellbar (k : Kandidat) (antrag : Datum) : Option Wertung :=
   if Datum.lt antrag giltAb then none
-  else some (Wertung.und (.ofBool (eignungAbs4 k && pruefungsnachweis k antrag)) k.staog)
+  else some (Wertung.und (Wertung.und (.ofBool (eignungAbs4 k)) (pruefungsnachweis k antrag)) k.staog)
 
 /-- § 34 Abs 2 Satz 5: Sind für ein Jagdgebiet von `hektar` Hektar tunlichst Berufsjäger heranzuziehen? Die Grenze ist „über
     2.500 Hektar“; darunter verlangt der Text nichts. `none` vor dem 6. Februar 2024.
@@ -169,7 +181,8 @@ def ersatzbestellung (aufforderung : Datum) (namhaft : Option Datum) (tag : Datu
 
 /-- § 34 Abs 11: Ist die Bestellung am Tag `tag` wegen fehlender Kursbestätigung erloschen? Die Frist läuft ab dem Tag der
     letzten Bestätigung oder, ohne eine solche, ab der Bestellung (`beginn`). **Lesart:** Spätestens am fünften Jahrestag (ein
-    freier Tag rückt nach § 33 Abs 2 AVG) ist die nächste Bestätigung vorzulegen; am Tag danach ist die Bestellung erloschen. Das
+    freier Tag rückt nach § 33 Abs 2 AVG) ist die nächste Bestätigung vorzulegen; am Tag danach ist die Bestellung erloschen.
+    **Annahme:** Ob der bestätigte Kurs selbst innerhalb der letzten fünf Jahre lag, ist keine Eingabe. Das
     Erlöschen selbst richtet sich nach § 8 Abs 1 Z 4 StAOG, der nicht gelesen ist.
     @key 20000850/p34/abs11 -/
 def erloschen (beginn : Datum) (tag : Datum) : Option Bool :=
@@ -177,11 +190,13 @@ def erloschen (beginn : Datum) (tag : Datum) : Option Bool :=
 
 /-- § 82f Abs 1: Ist eine vor dem 6. Februar 2015 vorgenommene Bestellung am Tag `tag` erloschen? Teilnahme am Kurs und
     Bescheinigung an die Behörde müssen innerhalb der fünf Jahre ab Inkrafttreten liegen (die Bescheinigung nicht vor der
-    Teilnahme) (`bescheinigt` ist der Tag der Bescheinigung).
-    **Lesart:** Die Frist endet am 6. Februar 2020. `none` für Bestellungen ab dem 6. Februar 2015 (dafür gilt § 34).
+    Teilnahme) (`bescheinigt` ist der Tag der Bescheinigung). `false` heißt nur ‚nicht nach § 82f erloschen‘; andere
+    Erlöschensgründe (etwa das Ende der Pachtperiode nach der früheren Fassung) sind nicht geprüft.
+    **Lesart:** Die Frist endet am 6. Februar 2020. `none` für Bestellungen ab dem 6. Februar 2015 (dafür gilt § 34) und für
+    Tage vor dem 6. Februar 2015 (§ 82f galt noch nicht).
     @key 20000850/p82f/abs1 -/
 def altbestellungErloschen (bestellung : Datum) (teilnahme bescheinigt : Option Datum) (tag : Datum) : Option Bool :=
-  if Datum.le novelle2015 bestellung then none
+  if Datum.le novelle2015 bestellung || Datum.lt tag novelle2015 then none
   else
     let ende := Datum.plusJahre novelle2015 5
     let rechtzeitig := (match teilnahme, bescheinigt with
@@ -223,49 +238,57 @@ inductive Verbleib where
   | ausfolgen
   /-- Die Trophäe ist nach § 78 für verfallen zu erklären; zum Wildbret sagt der Satz dann nichts. -/
   | trophaeVerfallen
+  /-- Verschulden, aber § 78 Abs 1 ist nicht erfüllt: offen, was mit der Trophäe geschieht. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 2 letzte zwei Sätze: Ausfolgung nur, wenn den Jagdausübungsberechtigten an der Tat kein Verschulden trifft; sonst
-    Verfall der Trophäe, ohne Beschränkung auf Schonzeit oder Abschussplan. -/
-def abgenommeneTrophaee (berechtigterVerschulden : Bool) (tag : Datum) : Option Verbleib :=
+/-- § 35 Abs 2 letzte zwei Sätze: Ausfolgung nur, wenn den Jagdausübungsberechtigten an der Tat kein Verschulden trifft;
+    „Ansonsten ist die Trophäe gemäß § 78 für verfallen zu erklären“. `nachParagraph78`: Die Voraussetzungen des § 78 Abs 1
+    liegen vor (`Strafen.trophaeVerfaellt`). **Lesart:** Fehlen sie, ist offen, ob der Verweis sie verlangt oder nur die Art
+    des Verfalls meint. -/
+def abgenommeneTrophaee (berechtigterVerschulden nachParagraph78 : Bool) (tag : Datum) : Option Verbleib :=
   if Datum.lt tag novelle2015 then none
-  else some (if berechtigterVerschulden then .trophaeVerfallen else .ausfolgen)
+  else some (if !berechtigterVerschulden then .ausfolgen else if nachParagraph78 then .trophaeVerfallen else .offen)
 
 /-! ## Sätze -/
 
 /-- Am fünften Jahrestag genügt die Prüfung ohne Kurs, am Tag danach nicht. -/
 theorem kurs_grenze :
-    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, none, false, false, .ja⟩ ⟨2026, 3, 1⟩ = true ∧
-    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, none, false, false, .ja⟩ ⟨2026, 3, 2⟩ = false ∧
-    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, some ⟨2021, 3, 2⟩, false, false, .ja⟩ ⟨2026, 3, 2⟩ = true ∧
-    pruefungsnachweis ⟨true, false, false, some ⟨2020, 1, 1⟩, some ⟨2021, 3, 1⟩, false, false, .ja⟩ ⟨2026, 3, 2⟩ = false := by
+    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, none, false, none, .ja⟩ ⟨2026, 3, 1⟩ = .ja ∧
+    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, none, false, none, .ja⟩ ⟨2026, 3, 2⟩ = .nein ∧
+    pruefungsnachweis ⟨true, false, false, some ⟨2021, 3, 1⟩, some ⟨2021, 3, 2⟩, false, none, .ja⟩ ⟨2026, 3, 2⟩ = .ja ∧
+    pruefungsnachweis ⟨true, false, false, some ⟨2020, 1, 1⟩, some ⟨2021, 3, 1⟩, false, none, .ja⟩ ⟨2026, 3, 2⟩ = .nein := by
   decide +kernel
 
-/-- Eine fremde Prüfung ohne den rechtlichen Teil genügt nicht; mit ihm schon. -/
+/-- Eine fremde Prüfung ohne den rechtlichen Teil genügt nicht; mit ihm bis zum fünften Jahrestag oder mit Kurs, sonst
+    offen. -/
 theorem fremde_pruefung :
-    pruefungsnachweis ⟨true, false, false, none, none, true, false, .ja⟩ ⟨2026, 3, 1⟩ = false ∧
-    pruefungsnachweis ⟨true, false, false, none, none, true, true, .ja⟩ ⟨2026, 3, 1⟩ = true := by decide +kernel
+    pruefungsnachweis ⟨true, false, false, none, none, true, none, .ja⟩ ⟨2026, 3, 1⟩ = .nein ∧
+    pruefungsnachweis ⟨true, false, false, none, none, true, some ⟨2021, 3, 1⟩, .ja⟩ ⟨2026, 3, 1⟩ = .ja ∧
+    pruefungsnachweis ⟨true, false, false, none, none, true, some ⟨1990, 3, 1⟩, .ja⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    pruefungsnachweis ⟨true, false, false, none, some ⟨2025, 1, 1⟩, true, some ⟨1990, 3, 1⟩, .ja⟩ ⟨2026, 3, 1⟩ = .ja := by
+  decide +kernel
 
 /-- Ohne Pächterfähigkeit und ohne Berufsjägerprüfung hilft auch eine Forstprüfung nicht; feststehend schlägt offen. -/
-theorem ohne_eignung_nein (k : Kandidat) (antrag : Datum) (h : eignungAbs4 k = false) (hz : Datum.lt antrag giltAb = false) :
+theorem ohne_eignung_nein_stmk_jagdschutz (k : Kandidat) (antrag : Datum) (h : eignungAbs4 k = false) (hz : Datum.lt antrag giltAb = false) :
     bestellbar k antrag = some .nein := by
   simp [bestellbar, hz, h, Wertung.und, Wertung.ofBool]
 
 /-- Wer alle Voraussetzungen dieses Gesetzes erfüllt, bei dem bleibt genau das StAOG offen. -/
 theorem staog_offen :
-    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, false, .offen⟩ ⟨2026, 3, 1⟩ = some .offen ∧
-    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, false, .ja⟩ ⟨2026, 3, 1⟩ = some .ja ∧
-    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, false, .ja⟩ ⟨2024, 2, 5⟩ = none := by decide +kernel
+    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, none, .offen⟩ ⟨2026, 3, 1⟩ = some .offen ∧
+    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, none, .ja⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    bestellbar ⟨true, false, false, some ⟨2025, 5, 5⟩, none, false, none, .ja⟩ ⟨2024, 2, 5⟩ = none := by decide +kernel
 
 /-- Die Berufsjägerempfehlung beginnt erst über 2 500 Hektar. -/
-theorem berufsjaeger_grenze :
+theorem berufsjaeger_grenze_stmk_jagd :
     berufsjaegerTunlichst 2500 ⟨2026, 1, 1⟩ = some false ∧ berufsjaegerTunlichst 2501 ⟨2026, 1, 1⟩ = some true ∧
     bestellungsdauerZulaessig ⟨2028, 3, 31⟩ ⟨2028, 3, 31⟩ ⟨2026, 1, 1⟩ = some true ∧
     bestellungsdauerZulaessig ⟨2028, 4, 1⟩ ⟨2028, 3, 31⟩ ⟨2026, 1, 1⟩ = some false := by decide +kernel
 
 /-- Die Behörde bestellt erst nach Ablauf des Monats: Der 28. Februar 2026 ist ein Samstag, die Frist endet am Montag, dem
     2. März. Nicht, wenn rechtzeitig namhaft gemacht wurde. -/
-theorem ersatz_grenze :
+theorem ersatzbestellung_grenze_stmk_jagd :
     ersatzbestellung ⟨2026, 1, 31⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
     ersatzbestellung ⟨2026, 1, 31⟩ none ⟨2026, 3, 3⟩ = some .ja ∧
     ersatzbestellung ⟨2026, 1, 31⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ = some .nein ∧
@@ -286,7 +309,8 @@ theorem altbestellung_grenze :
     altbestellungErloschen ⟨2014, 5, 1⟩ (some ⟨2019, 9, 9⟩) (some ⟨2020, 2, 7⟩) ⟨2026, 1, 1⟩ = some true ∧
     altbestellungErloschen ⟨2014, 5, 1⟩ (some ⟨2015, 2, 6⟩) (some ⟨2015, 2, 6⟩) ⟨2026, 1, 1⟩ = some false ∧
     altbestellungErloschen ⟨2014, 5, 1⟩ (some ⟨2015, 2, 5⟩) (some ⟨2015, 3, 1⟩) ⟨2026, 1, 1⟩ = some true ∧
-    altbestellungErloschen ⟨2015, 2, 6⟩ none none ⟨2026, 1, 1⟩ = none := by decide +kernel
+    altbestellungErloschen ⟨2015, 2, 6⟩ none none ⟨2026, 1, 1⟩ = none ∧
+    altbestellungErloschen ⟨2014, 5, 1⟩ none none ⟨2014, 6, 1⟩ = none := by decide +kernel
 
 /-- Wer dem Organ bekannt ist, sich ausweist oder sofort feststellbar ist, darf nicht festgenommen werden. -/
 theorem festnahme_identitaet (tat bekannt weist fest : Bool) (tag : Datum) (h : Datum.lt tag novelle2015 = false)
@@ -297,7 +321,7 @@ theorem festnahme_identitaet (tat bekannt weist fest : Bool) (tag : Datum) (h : 
   exact ⟨a, by simpa using b, by simpa using c, by simpa using d⟩
 
 /-- Waffengebrauch nur, wenn alle vier Merkmale vorliegen; ein Angriff auf Sachen genügt nicht. -/
-theorem waffengebrauch_beispiele :
+theorem waffengebrauch_beispiele_stmk_jagd :
     waffengebrauchZulaessig true true true true ⟨2026, 1, 1⟩ = some true ∧
     waffengebrauchZulaessig true true false true ⟨2026, 1, 1⟩ = some false ∧
     waffengebrauchZulaessig true true true false ⟨2026, 1, 1⟩ = some false ∧
@@ -307,8 +331,9 @@ example : durchsuchungZulaessig false true ⟨2026, 1, 1⟩ = some true := by de
 example : durchsuchungZulaessig false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : durchsuchungZulaessig true false ⟨2015, 2, 5⟩ = none := by decide +kernel
 example : freilassen true false = true ∧ freilassen true true = false ∧ freilassen false false = false := by decide
-example : abgenommeneTrophaee false ⟨2026, 1, 1⟩ = some .ausfolgen ∧
-    abgenommeneTrophaee true ⟨2026, 1, 1⟩ = some .trophaeVerfallen := by decide +kernel
+example : abgenommeneTrophaee false false ⟨2026, 1, 1⟩ = some .ausfolgen ∧
+    abgenommeneTrophaee true true ⟨2026, 1, 1⟩ = some .trophaeVerfallen ∧
+    abgenommeneTrophaee true false ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
 example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Jagdschutz

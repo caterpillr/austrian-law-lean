@@ -46,8 +46,12 @@ zehn, § 35 siebzehn.
 * VwGH 27. Februar 2008, 2007/03/0228, ECLI:AT:VWGH:2008:2007030228.X01: Über 3 000 Hektar ist bei nicht bloß geringer
   Einstandsmöglichkeit der Waldanteil ohne Belang; befreit wird nur in begründeten Ausnahmefällen (Parameter `abgesehen`).
 * VwGH 16. Jänner 2018, Ro 2017/03/0017, ECLI:AT:VWGH:2018:RO2017030017.J04 und J05 (zur früheren Fassung mit Bestätigung
-  durch die Behörde): Die Aufzählung des § 32 Abs 2 ist nicht abschließend; liegt ein Regelfall vor, unterbleibt die Versagung
-  dennoch, wenn sie außer Verhältnis stünde. So rechnet `verlaesslich`: ohne Regelfall entscheidet die übrige Verlässlichkeit.
+  durch die Behörde): Die Aufzählung des § 32 Abs 2 ist nicht abschließend. Ein Regelfall ist eine unwiderlegliche Vermutung:
+  Die Person gilt als nicht verlässlich, auch wenn die Versagung wegen Unverhältnismäßigkeit unterbleibt (§ 34 Abs 1).
+  `verlaesslich` gibt darum an, ob die Verlässlichkeit der Bestellung nicht entgegensteht; ohne Regelfall entscheidet die übrige
+  Verlässlichkeit.
+* Dieselbe Entscheidung, ECLI:AT:VWGH:2018:RO2017030017.J06: Der Zeitraum von drei Jahren ist im Zeitpunkt der Entscheidung zu
+  messen, auch der des Verwaltungsgerichts. `tag` in `regelfallUnzuverlaessig` ist dieser Entscheidungstag.
 
 ## Befunde
 
@@ -58,10 +62,12 @@ zehn, § 35 siebzehn.
 
 ## Annahmen
 
-Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe.
+Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe. Ein `false`
+heißt nur ‚nicht nach § 35 erlaubt‘; Notwehr (§ 3 StGB) und Anhalterechte nach anderen Gesetzen bleiben unberührt.
 
 ## Nicht modelliert
 
+* § 35 Abs 2 lit a (anhalten, Identität feststellen, anzeigen, Gegenstände abnehmen, Fahrzeuge und Rucksäcke untersuchen).
 * § 33 Abs 10 (Teilprüfung in einem Gegenstand und deren Frist).
 * Verlässlichkeit nach § 32 Abs 1 lit. d über die gesetzlichen Regelfälle hinaus und die Eignung: Wertungen.
 * § 32 Abs 1 lit. a bis c, f und g (Staatsbürgerschaft, Alter, Jagdkarte, Nähe, Zeit) und die Bestellung nach § 34 Abs 1 und 6
@@ -98,6 +104,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p34/abs6: Widerrufsgründe: nicht gerechnet.
 * @nicht-modelliert 10000088/p34/abs7: Rückstellung von Abzeichen und Ausweis.
 * @nicht-modelliert 10000088/p34/abs8: Verordnungsermächtigung.
+* @nicht-modelliert 10000088/p35/abs2/lita: Anhalten, Identität, Abnahme und Untersuchung: nicht gerechnet.
 * @nicht-modelliert 10000088/p35/abs3: Übergabe, Freilassung und Belehrung Festgenommener: nicht gerechnet.
 * @nicht-modelliert 10000088/p35/abs4: Kein Schadenersatz für rechtmäßig getötete Tiere und Verständigung der Eigentümer: nicht gerechnet.
 -/
@@ -140,7 +147,8 @@ structure Unzuverlaessigkeit where
   verurteilungOhneTilgung : Bool
   deriving Repr
 
-/-- § 32 Abs 2: Liegt ein Regelfall mangelnder Verlässlichkeit vor, gemessen am Tag `tag`? **Lesart:** „in den letzten drei
+/-- § 32 Abs 2: Liegt ein Regelfall mangelnder Verlässlichkeit vor, gemessen am Tag `tag` (dem Tag der Entscheidung; ein
+    späteres Ereignis zählt nicht)? **Lesart:** „in den letzten drei
     Jahren“ reicht bis zum dritten Jahrestag des Ereignisses.
     @key 10000088/p32/abs2 -/
 def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool :=
@@ -148,7 +156,7 @@ def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool
   else
     let juenger := fun d : Option Datum => match d with
       | none => false
-      | some d => Datum.le tag (Datum.plusJahre d 3)
+      | some d => Datum.le d tag && Datum.le tag (Datum.plusJahre d 3)
     some (juenger u.uebertretung || juenger u.pachtaufloesung || u.verurteilungOhneTilgung)
 
 /-- § 34 Abs 1 lit a: Ein Regelfall nach § 32 Abs 2 schadet nicht, wenn die Annahme mangelnder Verlässlichkeit nach Art und Schwere
@@ -177,7 +185,8 @@ def fachlichGeeignet (pruefung : Option Datum) (fortbildung : Option Datum) (bes
           if Datum.lt bestellung f || Datum.lt f p then .nein
           else if Datum.le bestellung (Datum.plusJahre f 3) then .ja else .offen)
 
-/-- § 34 Abs 2: Darf die Person eine weitere Bestellung annehmen? `bisher` zählt ihre Bestellungen (ein gemeinsames Organ
+/-- § 34 Abs 2: Darf die Person eine weitere Bestellung annehmen? `true` heißt nur, dass die Höchstzahl nicht entgegensteht; die
+    übrigen Voraussetzungen (§§ 32, 34 Abs 1) sind nicht geprüft. `bisher` zählt ihre Bestellungen (ein gemeinsames Organ
     mehrerer Jagdgebiete zählt als eine). Die Behörde kann von der Grenze absehen (`abgesehen`, Wertung der Behörde).
     @key 10000088/p34/abs2 -/
 def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
@@ -186,17 +195,20 @@ def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) :
 /-- § 33a Abs 2 und 4: Ist die Fortbildungspflicht am Tag `tag` verletzt? Zumindest sechs Stunden innerhalb von drei Jahren.
     `fristBeginn`: Tag, ab dem die drei Jahre laufen (**Lesart:** die Bestellung, danach die letzte erfüllte Frist; der Text
     nennt den Beginn nicht). `stunden`: seither besucht. `verlaengertBis`: Ende einer Verlängerung nach Abs 4. Erst nach Ablauf
-    der Frist (Jahrestag bzw. Verlängerung) ist sie verletzt. `none` vor dem 20. August 2024.
+    der Frist (Jahrestag bzw. Verlängerung) ist sie verletzt. Wer eine Verlängerung hat, muss außerdem an der nächsten
+    Veranstaltung teilnehmen (Abs 4 Satz 2): `naechsteVersaeumt` (nur mit Verlängerung von Bedeutung) sagt, ob diese schon
+    vorbei ist und versäumt wurde. `none` vor dem 20. August 2024.
     @key 10000088/p33a/abs2
     @key 10000088/p33a/abs4 -/
-def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (tag : Datum) : Option Bool :=
+def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (naechsteVersaeumt : Bool)
+    (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAbAugust2024 then none
   else
     let abgelaufen := Datum.lt (Datum.plusJahre fristBeginn 3) tag &&
       (match verlaengertBis with
        | none => true
        | some v => Datum.lt v tag)
-    some (decide (stunden < 6) && abgelaufen)
+    some ((verlaengertBis.isSome && naechsteVersaeumt) || (decide (stunden < 6) && abgelaufen))
 
 /-- § 33 Abs 5: Zulassung zur Jagdaufseherprüfung: gültige Tiroler Jagdkarte, in den fünf vorausgegangenen Jagdjahren eine
     Jagdkarte, ein Lehrgang, mindestens 250 Stunden Revierpraxis, Erste Hilfe.
@@ -312,11 +324,13 @@ theorem hund_ohne_gefahr :
 example : weitereBestellungZulaessig 1 false ⟨2026, 1, 1⟩ = some true := by decide +kernel
 example : weitereBestellungZulaessig 2 false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : weitereBestellungZulaessig 2 true ⟨2026, 1, 1⟩ = some true := by decide +kernel
-example : fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none ⟨2025, 9, 1⟩ = some false ∧
-    fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none ⟨2025, 9, 2⟩ = some true ∧
-    fortbildungVerletzt 6 ⟨2022, 9, 1⟩ none ⟨2026, 1, 1⟩ = some false ∧
-    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 6, 30⟩ = some false ∧
-    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 7, 1⟩ = some true := by decide +kernel
+example : fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none false ⟨2025, 9, 1⟩ = some false ∧
+    fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none false ⟨2025, 9, 2⟩ = some true ∧
+    fortbildungVerletzt 6 ⟨2022, 9, 1⟩ none false ⟨2026, 1, 1⟩ = some false ∧
+    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) false ⟨2026, 6, 30⟩ = some false ∧
+    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) false ⟨2026, 7, 1⟩ = some true ∧
+    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : regelfallUnzuverlaessig ⟨some ⟨2026, 7, 1⟩, none, false⟩ ⟨2026, 6, 1⟩ = some false := by decide +kernel
 example : aufseherZulassung true true true 250 true ⟨2026, 1, 1⟩ = some true := by decide +kernel
 example : aufseherZulassung true true true 249 true ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : berufsjaegerZulassung 18 true true true true true ⟨2026, 1, 1⟩ = some true := by decide +kernel
