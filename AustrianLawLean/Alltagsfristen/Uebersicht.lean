@@ -1,4 +1,6 @@
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.StmkJagdG.Jagdschutz
 import AustrianLawLean.TirJagdG.Jagdschutz
@@ -308,6 +310,7 @@ inductive Zeile
   | weiterPensionAntrag
   | selbstGeringfuegigAntrag
   | beitragGeringfuegig
+  | krankmeldung
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -340,6 +343,7 @@ inductive Zeile
   | karenzMelden
   | karenzNachAblehnung
   | papamonat
+  | wiedereingliederungAntreten
   | abfertigungErklaerung
   | bvKasseBeitritt
   | bvKasseAufforderung
@@ -512,6 +516,8 @@ def dauer : Zeile → Dauer
   | .weiterPensionAntrag => .monate 6
   | .selbstGeringfuegigAntrag => .wochen 6
   | .beitragGeringfuegig => .monate 2
+  | .krankmeldung => .wochen 1
+  | .wiedereingliederungAntreten => .monate 1
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -641,6 +647,7 @@ inductive Beginn
   | einreise
   | behoerdlicheEntscheidung
   | ausscheiden
+  | endeArbeitsunfaehigkeit
   | ausscheidenFachverwendung
   | erteilungBewilligung
   | letztePruefung
@@ -684,6 +691,7 @@ inductive Beginn
   | ausscheidenPension
   | beginnGeringfuegig
   | ablaufBeitragsmonat
+  | beginnArbeitsunfaehigkeit
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
@@ -801,6 +809,8 @@ def beginn : Zeile → Beginn
   | .weiterPensionAntrag => .ausscheidenPension
   | .selbstGeringfuegigAntrag => .beginnGeringfuegig
   | .beitragGeringfuegig => .ablaufBeitragsmonat
+  | .krankmeldung => .beginnArbeitsunfaehigkeit
+  | .wiedereingliederungAntreten => .endeArbeitsunfaehigkeit
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -869,7 +879,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -1676,6 +1686,19 @@ theorem dauer_passt_sozialversicherung :
     ASVG.FreiwilligeVersicherung16.beitragsFristEnde19a ⟨2027, 1, 11⟩ =
       ASVG.FreiwilligeVersicherung16.monatsletzter
         ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
+
+/-- Krankmeldung (§ 143 Abs 1 Z 1 und Abs 2 ASVG): Wird am letzten Tag der Woche gemeldet, ruht das Krankengeld nicht; einen
+    Tag später ruht es für die Tage davor. Tag 1 ist der Beginn der Arbeitsunfähigkeit. -/
+theorem dauer_passt_wiedereingliederungAntreten :
+    ASVG.Wiedereingliederung143d.antrittRechtzeitig ⟨2026, 4, 1⟩ ((dauer .wiedereingliederungAntreten).ab ⟨2026, 4, 1⟩) = .ja ∧
+    ASVG.Wiedereingliederung143d.antrittRechtzeitig ⟨2026, 4, 1⟩ (((dauer .wiedereingliederungAntreten).ab ⟨2026, 4, 1⟩).plusTage 4)
+      = .nein := by decide +kernel
+
+theorem dauer_passt_krankmeldung :
+    ASVG.Krankengeld.ruhtWegenMeldungAm
+      (((dauer .krankmeldung).ab ⟨2027, 1, 11⟩).toTag - (⟨2027, 1, 11⟩ : Datum).toTag + 1) 1 = false ∧
+    ASVG.Krankengeld.ruhtWegenMeldungAm
+      (((dauer .krankmeldung).ab ⟨2027, 1, 11⟩).toTag - (⟨2027, 1, 11⟩ : Datum).toTag + 2) 1 = true := by decide +kernel
 
 /-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
     und am Tag danach. -/

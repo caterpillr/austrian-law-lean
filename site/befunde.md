@@ -39,6 +39,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Gleitsichtgläser zahlt die österreichische Krankenkasse nicht, auch nicht für Kinder.** Bei anderen Brillen übernimmt sie für Kinder unter 15 auch den Selbstbehalt, der ohne Befreiung 2026 mindestens 138,60 Euro ausmacht, aber nur bis zu ihrem Höchstbetrag. Für Dreistärkengläser gilt das nicht (§ 137 Abs 2a und 4 ASVG).
+- **Hauskrankenpflege der Krankenkasse ist in Österreich nur medizinische Pflege.** Hauskrankenpflege der Krankenkasse braucht eine ärztliche Anordnung und ab dem 29. Tag eine chefärztliche Bewilligung; Grundpflege und Haushalt sind nicht dabei (§ 151 ASVG).
+- **Ausgeschöpftes Krankengeld kommt in Österreich für dieselbe Krankheit nicht von selbst zurück.** Es braucht erst wieder mindestens 13 Wochen Versicherung mit Krankengeldanspruch oder 52 Wochen andere gesetzliche Krankenversicherung, auch anteilig gemischt (§ 139 Abs 4 ASVG).
 - **Sicherheitsschuhe und Helm zahlt immer der Arbeitgeber.** Was dem Schutz bei der Arbeit dient, darf Beschäftigte keinen Cent kosten (§ 3 ASchG).
 - **Vergessener Helm: Eine Strafe für Beschäftigte gibt es erst nach Aufklärung und einer schriftlichen Aufforderung.** Dann sind es bis zu 250 Euro, im Wiederholungsfall bis zu 413 Euro (§ 130 Abs 4 ASchG). Den Helm tragen müssen sie von Anfang an.
 - **Auch der Beinaheunfall ist sofort zu melden.** Verletzt sein muss niemand. Für unterlassenes Melden gibt es eine Strafe nur bei Unfällen, bei ernsten und unmittelbaren Gefahren und bei Defekten (§§ 15, 130 ASchG).
