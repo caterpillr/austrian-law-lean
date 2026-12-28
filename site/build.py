@@ -2091,6 +2091,7 @@ FRAGEN_GRUPPE = {
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
     "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
+    "StrassenLaermMaut": 3,  # AustrianLawLean/Fragen/StrassenLaermMaut.lean (Umgebungslärm Vbg und Ktn, Maut Vbg)
     "StrassenVbgKtnRest": 3,  # AustrianLawLean/Fragen/StrassenVbgKtnRest.lean (Zufahrt, Zaun, Wanderweg, Straßenbeitrag)
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)
     "VertragsbediensteteBeendigung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBeendigung.lean (Landes-Vertragsbedienstete)

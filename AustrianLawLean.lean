@@ -2644,6 +2644,7 @@ import AustrianLawLean.Fragen.StrassenEnteignung
 import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
 import AustrianLawLean.Fragen.StrassenKtnVbg
+import AustrianLawLean.Fragen.StrassenLaermMaut
 import AustrianLawLean.Fragen.StrassenPflichten
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.StrassenVbgKtnRest
@@ -3974,6 +3975,7 @@ import AustrianLawLean.KtnStrG.Pflichten
 import AustrianLawLean.KtnStrG.Rechte
 import AustrianLawLean.KtnStrG.Schutz
 import AustrianLawLean.KtnStrG.Strafen
+import AustrianLawLean.KtnStrG.Umgebungslaerm
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Betrieb
 import AustrianLawLean.KtnVAG.Geltung
@@ -6176,7 +6178,9 @@ import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung
 import AustrianLawLean.VbgStrG.Erhaltung
+import AustrianLawLean.VbgStrG.Maut
 import AustrianLawLean.VbgStrG.Pflichten
+import AustrianLawLean.VbgStrG.Umgebungslaerm
 import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgStrG.Zustimmung
 import AustrianLawLean.VbgVAG.Bewilligung

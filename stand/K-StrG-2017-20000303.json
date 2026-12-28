@@ -340,6 +340,79 @@
       "dateien": [
         "AustrianLawLean/KtnStrG/Benuetzung.lean"
       ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT40011398",
+      "hash": "sha256:9b762ab74f3f24d40936afeae2b593ad676775f53c1062216f06b2d12a55fba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40011399",
+      "hash": "sha256:84e315625d228185cadb13ec2d8c07d26acf1a0b9e425e957850ff13be43cfe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LKT40011400",
+      "hash": "sha256:e03b4babb4c6b787a5f6fbb185680b1d72e4b4d653f02dfd41fba5b62cdd7853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LKT40011401",
+      "hash": "sha256:076d6b2b7df3d05b665b17bf1eb6b3c2c0121a561e35c95b13242bdb508fb083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40015079",
+      "hash": "sha256:cf130b08cac15e2b3010129044c9dca502a5de4cc49cb014509e3b8659661848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LKT40011402"
+      ]
     }
   ],
   "judikatur": [
