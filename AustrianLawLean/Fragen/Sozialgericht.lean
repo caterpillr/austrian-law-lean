@@ -76,11 +76,13 @@ theorem frage_berufung_arbeitgeber :
 
 /-- **Frage:** Sie sollen zu viel erhaltene Pension zurückzahlen. Kann das Gericht Ihnen den Rückersatz erlassen?
     **Antwort:** Ja, in Österreich, wenn Sie gegen den Bescheid rechtzeitig klagen, bei der Pension binnen drei Monaten ab Zustellung. Bei
-    berücksichtigungswürdigen Umständen kann das Gericht ganz oder zum Teil verzichten oder Raten erlauben. Dafür zählen vor allem Familie,
-    Einkommen und Vermögen. Das Gericht darf das, muss es aber nicht. -/
+    berücksichtigungswürdigen Umständen darf das Gericht ganz oder zum Teil verzichten oder Raten erlauben. Dafür zählen vor allem Familie,
+    Einkommen und Vermögen. Beim Kinderbetreuungsgeld entscheidet darüber nur die Krankenversicherung. -/
 theorem frage_rueckersatz_erlassen :
     Sozialklage67.klagefrist .pension = .monate 3 ∧ Sozialklage67.klageErlaubt .rueckersatz true .nein = .ja ∧
-    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true .ja = .ja ∧ Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true .nein = .nein := by
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ false true .ja = .ja ∧
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ false true .nein = .nein ∧
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true true .ja = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Sozialgericht
