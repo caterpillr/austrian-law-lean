@@ -21,8 +21,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.TirStrG.Bausperre in
 /-- **Frage:** Mein Grundstück in Tirol liegt in einer Bausperre für eine neue Landesstraße. Darf ich trotzdem anbauen, wenn der Zubau aus
     Gesundheitsgründen nötig ist, obwohl er den Straßenbau erheblich erschwert?
-    **Antwort:** Ja. Die Behörde hat auf Ihren Antrag die Ausnahme zu bewilligen: Der Schutz des Lebens oder der Gesundheit genügt für
-    sich (§ 60 Abs 4 lit b). Angenommen ist, dass das Erfordernis feststeht und die Ausführung nicht schon vor der Sperre begonnen
+    **Antwort:** Ja, aber erst nach der Bewilligung einer Ausnahme. Die Behörde hat sie auf Ihren Antrag zu bewilligen: Der Schutz des
+    Lebens oder der Gesundheit genügt für sich (§ 60 Abs 4 lit b). Angenommen ist, dass das Erfordernis feststeht und die Ausführung nicht schon vor der Sperre begonnen
     wurde. -/
 theorem frage_tir_zubau_gesundheit :
     zulassung { art := .zubau, vorherBegonnen := false, erschwert := ja, schutzErforderlich := ja } = .ausnahmeZuBewilligen := by
@@ -78,11 +78,11 @@ theorem frage_noe_verkauf :
   decide
 
 open AustrianLawLean.NOeStrG.Wiederherstellung in
-/-- **Frage:** Kann ich ein Wegerecht über den Straßengrund einer Landesstraße durch jahrzehntelange Nutzung ersitzen?
+/-- **Frage:** Kann ich heute durch langjährige Nutzung ein Wegerecht am Straßengrund einer Landesstraße neu ersitzen?
     **Antwort:** Nein. Die Ersitzung von Rechten an Straßengrund ist ausgeschlossen (§ 13b Abs 5). Das Modell beurteilt Tage ab dem 1.
-    Jänner 2026; wie es vorher war, sagt es nicht. -/
+    Jänner 2026. Ob jemand ein Recht schon früher ersessen hat, beurteilt es nicht. -/
 theorem frage_noe_ersitzung :
-    ersitzungAusgeschlossen ⟨2026, 12, 1⟩ .strassengrund = some true := by
+    ersitzungAusgeschlossen ⟨2026, 12, 1⟩ true .strassengrund = some true := by
   decide
 
 /-! ## Oberösterreich -/
@@ -90,8 +90,8 @@ theorem frage_noe_ersitzung :
 open AustrianLawLean.OoeStrG.Bauwerksverfahren in
 /-- **Frage:** Mein alter, rechtmäßig errichteter Zaun an einer Straße in Oberösterreich war kaputt, ich habe ihn auf dem alten Sockel
     völlig neu gebaut. Schützt mich der alte Bestand noch?
-    **Antwort:** Nein. Eine solche Neuherstellung ist eine Neuerrichtung (VwGH 2006/05/0060). Fehlt die heute nötige Zustimmung, hat die
-    Behörde auf Antrag der Straßenverwaltung die Beseitigung aufzutragen (§ 18 Abs 2). Angenommen ist, dass die Zustimmung fehlt. -/
+    **Antwort:** Nein. Eine solche Neuherstellung ist eine Neuerrichtung (VwGH 2006/05/0060). Fehlt die für den Neubau nötige Zustimmung, hat die
+    Behörde auf Antrag der Straßenverwaltung die Beseitigung aufzutragen (§ 18 Abs 2). Angenommen ist, dass sie fehlt. -/
 theorem frage_ooe_zaun_neu :
     beseitigungAufzutragen ⟨2026, 12, 1⟩ ja ja ja true = some ja := by
   decide

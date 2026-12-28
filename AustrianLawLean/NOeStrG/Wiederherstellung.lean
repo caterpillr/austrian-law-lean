@@ -22,7 +22,9 @@ VwGH-Normsuche vom 28. 12. 2026: ‚LStG NÖ 1999 §11a‘ 0 Treffer; ‚§13b�
 
 ## Geltungsbeginn
 
-Stichtag: § 11a ab 1. 1. 2015 (`Enteignung.giltAb`), § 13b ab 1. 1. 2026 (`giltAb13b`); davor `none`. Frühere Fassungen sind nicht
+Stichtag: § 11a ab 1. 1. 2015 (`Enteignung.giltAb`), § 13b ab 1. 1. 2026 (`giltAb13b`); davor `none`. `genugtuung` und
+`rechteWiederhergestellt` haben keinen Stichtag und beschreiben nur die modellierte Fassung. § 27 Abs 3 nennt für die Fassung seit
+2026 nur § 13b Abs 1; dass Abs 4 und 5 früher anders lauteten, ist damit nicht gesagt (nicht gelesen). Frühere Fassungen sind nicht
 ausgewertet. Nach § 26 Abs 1 werden beim Inkrafttreten des Gesetzes anhängige Verfahren nach der bisherigen Rechtslage zu Ende
 geführt und Bescheide bleiben bestehen; das ist nicht modelliert.
 
@@ -33,6 +35,9 @@ geführt und Bescheide bleiben bestehen; das ist nicht modelliert.
 * **Beginn der drei Monate (§ 11a Abs 4):** Der Absatz nennt keinen Anfang. Das Modell rechnet ab der Verständigung (bei öffentlicher
   Bekanntmachung ab dem Tag, an dem sie als bewirkt gilt, den der Aufrufer angibt); das ist eine Lesart. Für einen Antrag vor der
   Verständigung antwortet es `offen`.
+
+* **Ersitzung an anderen Straßen (§ 13b Abs 5):** Der Paragraph heißt ‚Bauten an Landesstraßen‘; der Absatz selbst nennt die
+  Straßenart nicht. Für andere Straßen als Landesstraßen antwortet das Modell `none`.
 
 ## Befunde
 
@@ -158,15 +163,16 @@ inductive Gegenstand where
   deriving DecidableEq, Repr
 
 /-- **§ 13b Abs 5**: Ist die Ersitzung eines Rechts ausgeschlossen? `none`: Der Absatz nennt den Gegenstand nicht (andere Regeln
-    bleiben) oder der Tag liegt vor der Fassung.
+    bleiben), es ist keine Landesstraße (siehe `## Spannungen`) oder der Tag liegt vor der Fassung.
     @key 20000791/p13b/abs5 -/
-def ersitzungAusgeschlossen (tag : Datum) : Gegenstand → Option Bool
+def ersitzungAusgeschlossen (tag : Datum) (landesstrasse : Bool) : Gegenstand → Option Bool
   | .sonstiger => none
-  | _ => if Datum.lt tag giltAb13b then none else some true
+  | _ => if Datum.lt tag giltAb13b || !landesstrasse then none else some true
 
-example : ersitzungAusgeschlossen ⟨2026, 6, 1⟩ .strassengrund = some true
-    ∧ ersitzungAusgeschlossen ⟨2026, 6, 1⟩ .strassenbauwerk = some true
-    ∧ ersitzungAusgeschlossen ⟨2026, 6, 1⟩ .sonstiger = none
-    ∧ ersitzungAusgeschlossen ⟨2025, 12, 31⟩ .strassengrund = none := by decide
+example : ersitzungAusgeschlossen ⟨2026, 6, 1⟩ true .strassengrund = some true
+    ∧ ersitzungAusgeschlossen ⟨2026, 6, 1⟩ true .strassenbauwerk = some true
+    ∧ ersitzungAusgeschlossen ⟨2026, 6, 1⟩ true .sonstiger = none
+    ∧ ersitzungAusgeschlossen ⟨2026, 6, 1⟩ false .strassengrund = none
+    ∧ ersitzungAusgeschlossen ⟨2025, 12, 31⟩ true .strassengrund = none := by decide
 
 end AustrianLawLean.NOeStrG.Wiederherstellung
