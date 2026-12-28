@@ -79,41 +79,41 @@ def prueferAb : Datum := ⟨2021, 6, 1⟩
 /-! ## Betreuung (§ 11 Abs 2 und § 8 Abs 7) -/
 
 /-- § 11 Abs 2: Für jede Anlage ist ein mit ihr vertrauter Wärter zu bestellen oder ein Betreuungsunternehmen zu beauftragen. -/
-def betreuungSichergestellt (tag : Datum) (vertrauterWaerter unternehmenBeauftragt : Bool) : Option Bool :=
-  if tag.lt fassungAb then none else some (vertrauterWaerter || unternehmenBeauftragt)
+def betreuungSichergestellt (stichtag : Datum) (vertrauterWaerter unternehmenBeauftragt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none else some (vertrauterWaerter || unternehmenBeauftragt)
 
 /-- § 8 Abs 7 Satz 2: Der Aufzugsprüfer zeigt der Behörde an, wenn weder Wärter noch Unternehmen bestellt ist. -/
-def prueferAnzeige (tag : Datum) (waerterBestellt unternehmenBestellt : Bool) : Option Bool :=
-  if tag.lt fassungAb then none else some (!waerterBestellt && !unternehmenBestellt)
+def prueferAnzeige (stichtag : Datum) (waerterBestellt unternehmenBestellt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none else some (!waerterBestellt && !unternehmenBestellt)
 
 /-! ## Wärter (§ 12 Abs 2 und 4) -/
 
 /-- § 12 Abs 2 Satz 3 und Abs 4: Steht die Eintragung der Tätigkeit nicht entgegen? Erst nach der Eintragung durch den Prüfer
     und nicht mehr nach der Streichung. Die Voraussetzungen der Bestellung (§ 12 Abs 1: Alter, Eignung, Verlässlichkeit) prüft
     `KtnAG.Betrieb.waerterBestellbar`. -/
-def waerterDarfTaetigSein (tag : Datum) (eingetragen gestrichen : Bool) : Option Bool :=
-  if tag.lt fassungAb then none else some (eingetragen && !gestrichen)
+def waerterDarfTaetigSein (stichtag : Datum) (eingetragen gestrichen : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none else some (eingetragen && !gestrichen)
 
 /-- § 12 Abs 4: Streichung, Entzug des Zeugnisses und Untersagung der Tätigkeit, wenn sich der Wärter als unzuverlässig oder als
     geistig oder körperlich nicht geeignet erwiesen hat. Die fachliche Eignung nennt Abs 4 nicht; die Funktion beantwortet nur
     die Streichung nach Abs 4. -/
-def waerterZuStreichen (tag : Datum) (unzuverlaessig koerperlichOderGeistigUngeeignet _fachlichUngeeignet : Bool) :
+def waerterZuStreichen (stichtag : Datum) (unzuverlaessig koerperlichOderGeistigUngeeignet _fachlichUngeeignet : Bool) :
     Option Bool :=
-  if tag.lt fassungAb then none else some (unzuverlaessig || koerperlichOderGeistigUngeeignet)
+  if stichtag.lt fassungAb then none else some (unzuverlaessig || koerperlichOderGeistigUngeeignet)
 
 /-! ## Betreuungsunternehmen (§ 13) -/
 
 /-- § 13 Abs 1: darf der Betreiber das Unternehmen beauftragen? Schriftlich, mit Anschluss an ein Leitsystem für Fernnotrufe
     (lit a), Eignung des Unternehmens (lit b, Wertung) und Ausfertigung des Vertrags im Aufzugsbuch (lit c). `untersagt`: die
     Behörde hat die Tätigkeit nach § 13 Abs 3 untersagt. -/
-def unternehmenBeauftragbar (tag : Datum) (schriftlich fernueberwachung : Bool) (geeignet : Wertung)
+def unternehmenBeauftragbar (stichtag : Datum) (schriftlich fernueberwachung : Bool) (geeignet : Wertung)
     (vertragImBuch untersagt : Bool) : Wertung :=
-  if tag.lt fassungAb then .offen
+  if stichtag.lt fassungAb then .offen
   else (Wertung.ofBool (schriftlich && fernueberwachung && vertragImBuch && !untersagt)).und geeignet
 
 /-- § 13 Abs 3: Untersagung der Tätigkeit eines als unzuverlässig erwiesenen Unternehmens. -/
-def unternehmenZuUntersagen (tag : Datum) (unzuverlaessig : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen else unzuverlaessig
+def unternehmenZuUntersagen (stichtag : Datum) (unzuverlaessig : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen else unzuverlaessig
 
 /-! ## Aufzugsbuch (§ 14 Abs 2) -/
 
@@ -143,8 +143,8 @@ inductive Eintragung where
 /-- § 14 Abs 2 letzter Satz: Eintragungen macht nur der Prüfer oder die Behörde; abgesehen von der Bestätigung nach § 9 Abs 1
     (ausführendes Unternehmen) und dem Vermerk nach § 11 Abs 2 (Betreiber, Lesart: er ist zur Bestellung verpflichtet). Die
     Unterschrift zur Kenntnisnahme nach § 8 Abs 4 leisten Wärter oder Betreuungsunternehmen. -/
-def darfEintragen (tag : Datum) (p : Person) (e : Eintragung) : Option Bool :=
-  if tag.lt fassungAb then none
+def darfEintragen (stichtag : Datum) (p : Person) (e : Eintragung) : Option Bool :=
+  if stichtag.lt fassungAb then none
   else some (p = .aufzugspruefer || p = .behoerde || (e = .behebungsbestaetigung && p = .ausfuehrendesUnternehmen)
     || (e = .betreuungsvermerk && p = .betreiber)
     || (e = .kenntnisnahme && (p = .waerter || p = .betreuungsunternehmen)))
@@ -202,15 +202,15 @@ def praxisNachgewiesen (b : Bewerbung) : Wertung :=
     (if b.praxisart != .andere then .ja else if b.andersNachgewiesen then .offen else .nein)
 
 /-- § 15 Abs 1, 2, 3 und 5: Ist die Person zu bestellen? Sie „hat“ bestellt zu werden, wenn alles vorliegt. -/
-def bestellbar (tag : Datum) (b : Bewerbung) : Wertung :=
-  if tag.lt prueferAb then .offen
+def bestellbar (stichtag : Datum) (b : Bewerbung) : Wertung :=
+  if stichtag.lt prueferAb then .offen
   else ((Wertung.ofBool (b.schriftlich && !b.wirtschaftlichAbhaengig
       && decide (praxisMonate b.ausbildung ≤ b.praxisDauerMonate))).und b.richtungPasst).und
       ((praxisNachgewiesen b).und b.verlaesslich)
 
 /-- § 15 Abs 5 Satz 2: Die Bestellung nach Bundes- oder anderem Landesrecht gilt als Bestellung nach diesem Gesetz. -/
-def giltAlsBestellt (tag : Datum) (bestelltNachKaernten bestelltAnderswo : Bool) : Option Bool :=
-  if tag.lt prueferAb then none else some (bestelltNachKaernten || bestelltAnderswo)
+def giltAlsBestellt (stichtag : Datum) (bestelltNachKaernten bestelltAnderswo : Bool) : Option Bool :=
+  if stichtag.lt prueferAb then none else some (bestelltNachKaernten || bestelltAnderswo)
 
 /-- § 15 Abs 10 lit a bis f: die Gründe des Widerrufs. -/
 structure Widerrufslage where
@@ -227,21 +227,21 @@ structure Widerrufslage where
   /-- lit f: nicht genügend sachkundig. -/
   nichtSachkundig : Bool
 
-/-- § 15 Abs 10: Hat die Landesregierung am Tag `tag` die Bestellung zu widerrufen? -/
-def zuWiderrufen (tag : Datum) (l : Widerrufslage) : Option Bool :=
-  if tag.lt prueferAb then none
+/-- § 15 Abs 10: Hat die Landesregierung am Tag `stichtag` die Bestellung zu widerrufen? -/
+def zuWiderrufen (stichtag : Datum) (l : Widerrufslage) : Option Bool :=
+  if stichtag.lt prueferAb then none
   else some (l.wiederholterVerstoss || l.eigenesVerlangen || l.voraussetzungWeggefallen || l.zurueckgelegt
-    || (l.zuletztAusgeuebt.plusJahre 2).lt tag || l.nichtSachkundig)
+    || (l.zuletztAusgeuebt.plusJahre 2).lt stichtag || l.nichtSachkundig)
 
 /-! ## Sätze -/
 
 /-- § 12 Abs 4: Die fachliche Eignung ändert an der Streichung nach Abs 4 nichts (ausgewiesen: entfaltet die Definition). -/
-theorem fachliche_eignung_kein_streichungsgrund (tag : Datum) (u k f : Bool) :
-    waerterZuStreichen tag u k f = waerterZuStreichen tag u k false := rfl
+theorem fachliche_eignung_kein_streichungsgrund (stichtag : Datum) (u k f : Bool) :
+    waerterZuStreichen stichtag u k f = waerterZuStreichen stichtag u k false := rfl
 
 /-- § 13 Abs 1 lit a: Ohne Anschluss an ein Leitsystem für Fernnotrufe ist kein Unternehmen beauftragbar. -/
-theorem ohne_fernueberwachung_kein_unternehmen (tag : Datum) (s v u : Bool) (g : Wertung) (h : tag.lt fassungAb = false) :
-    unternehmenBeauftragbar tag s false g v u = .nein := by
+theorem ohne_fernueberwachung_kein_unternehmen (stichtag : Datum) (s v u : Bool) (g : Wertung) (h : stichtag.lt fassungAb = false) :
+    unternehmenBeauftragbar stichtag s false g v u = .nein := by
   cases s <;> cases g <;> simp [unternehmenBeauftragbar, h, Wertung.ofBool, Wertung.und]
 
 /-- § 15 Abs 2 lit a: Die verlangte Praxis sinkt mit der höheren Ausbildung. -/
@@ -250,8 +250,8 @@ theorem praxis_sinkt :
       praxisMonate .bachelorOderFachhochschule < praxisMonate .htl := by decide
 
 /-- § 15 Abs 5: Ein wirtschaftlich abhängiger Bewerber ist nie zu bestellen. -/
-theorem abhaengig_nie_bestellbar (tag : Datum) (b : Bewerbung) (h : b.wirtschaftlichAbhaengig = true)
-    (ht : tag.lt prueferAb = false) : bestellbar tag b = .nein := by
+theorem abhaengig_nie_bestellbar (stichtag : Datum) (b : Bewerbung) (h : b.wirtschaftlichAbhaengig = true)
+    (ht : stichtag.lt prueferAb = false) : bestellbar stichtag b = .nein := by
   cases hv : b.verlaesslich <;> cases hz : praxisNachgewiesen b <;> cases hr : b.richtungPasst <;>
     simp [bestellbar, ht, h, hv, hz, hr, Wertung.ofBool, Wertung.und]
 

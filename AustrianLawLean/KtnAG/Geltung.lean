@@ -149,8 +149,8 @@ def ausgenommen (a : Anlage) : Bool :=
   | some _ => true
 
 /-- § 1 Abs 1, 2 und 5, § 2 lit g: ist die Anlage eine überwachungsbedürftige Hebeanlage? `none` vor der gelesenen Fassung. -/
-def ueberwachungsbeduerftig (tag : Datum) (a : Anlage) : Option Bool :=
-  if tag.lt fassungAb then none
+def ueberwachungsbeduerftig (stichtag : Datum) (a : Anlage) : Option Bool :=
+  if stichtag.lt fassungAb then none
   else some (!ausgenommen a
     && !(a.art == .hubtisch && !a.befoerdertPersonen)
     && ((a.dauerhaftVerbunden && a.festgelegteEbenen) || a.festeBahn))
@@ -171,8 +171,8 @@ def giltPrivatemTreppenlift : Bestimmung → Bool
 
 /-- § 1 Abs 4: gilt die Bestimmung für die Anlage? `privat`: Treppenschrägaufzug in einem nicht allgemein zugänglichen
     Bereich. -/
-def bestimmungGilt (tag : Datum) (privat : Bool) (b : Bestimmung) : Option Bool :=
-  if tag.lt fassungAb then none else some (!privat || giltPrivatemTreppenlift b)
+def bestimmungGilt (stichtag : Datum) (privat : Bool) (b : Bestimmung) : Option Bool :=
+  if stichtag.lt fassungAb then none else some (!privat || giltPrivatemTreppenlift b)
 
 /-! ## Behörden (§§ 3 und 4, § 16) -/
 
@@ -187,8 +187,8 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 2, § 4 und § 16: welche Behörde nach welchem Paragraphen (1 bis 19) zuständig ist. -/
-def behoerde (tag : Datum) (paragraph : Nat) : Option Behoerde :=
-  if tag.lt fassungAb || paragraph == 0 || 19 < paragraph then none
+def behoerde (stichtag : Datum) (paragraph : Nat) : Option Behoerde :=
+  if stichtag.lt fassungAb || paragraph == 0 || 19 < paragraph then none
   else some (if paragraph = 15 then .landesregierung
     else if paragraph = 16 then .bezirksverwaltungsbehoerde
     else .buergermeister)
@@ -196,27 +196,27 @@ def behoerde (tag : Datum) (paragraph : Nat) : Option Behoerde :=
 /-! ## Sätze -/
 
 /-- § 2 lit g: Ein Hubtisch, der nur Güter befördert, ist nie überwachungsbedürftig. -/
-theorem hubtisch_nur_gueter_nie (tag : Datum) (a : Anlage) (h : a.art = .hubtisch) (g : a.befoerdertPersonen = false)
-    (ht : tag.lt fassungAb = false) : ueberwachungsbeduerftig tag a = some false := by
+theorem hubtisch_nur_gueter_nie (stichtag : Datum) (a : Anlage) (h : a.art = .hubtisch) (g : a.befoerdertPersonen = false)
+    (ht : stichtag.lt fassungAb = false) : ueberwachungsbeduerftig stichtag a = some false := by
   simp [ueberwachungsbeduerftig, ht, h, g]
 
 /-- § 1 Abs 4: Beim privaten Treppenschrägaufzug gilt die Abnahmeprüfung, aber weder die Vorprüfung noch die regelmäßige
     Überprüfung, noch Betriebskontrolle und Wärter. -/
-theorem privater_treppenlift_ohne_regelpruefung (tag : Datum) (ht : tag.lt fassungAb = false) :
-    bestimmungGilt tag true .p7 = some true ∧ bestimmungGilt tag true .p6 = some false ∧
-      bestimmungGilt tag true .p8 = some false ∧ bestimmungGilt tag true .p11a = some false ∧
-      bestimmungGilt tag true .p12 = some false := by
+theorem privater_treppenlift_ohne_regelpruefung (stichtag : Datum) (ht : stichtag.lt fassungAb = false) :
+    bestimmungGilt stichtag true .p7 = some true ∧ bestimmungGilt stichtag true .p6 = some false ∧
+      bestimmungGilt stichtag true .p8 = some false ∧ bestimmungGilt stichtag true .p11a = some false ∧
+      bestimmungGilt stichtag true .p12 = some false := by
   simp [bestimmungGilt, ht, giltPrivatemTreppenlift]
 
 /-- § 1 Abs 4: Für andere Anlagen schränkt Abs 4 nichts ein (ob das Gesetz für sie gilt, sagt `ueberwachungsbeduerftig`). -/
-theorem sonst_alles (tag : Datum) (b : Bestimmung) (ht : tag.lt fassungAb = false) :
-    bestimmungGilt tag false b = some true := by
+theorem sonst_alles (stichtag : Datum) (b : Bestimmung) (ht : stichtag.lt fassungAb = false) :
+    bestimmungGilt stichtag false b = some true := by
   simp [bestimmungGilt, ht]
 
 /-- § 1 Abs 5 lit d: Eine seilgeführte Einrichtung im Stationsgebäude wird wie eine Anlage ohne Ausnahme behandelt. -/
-theorem stationsgebaeude_nicht_ausgenommen (tag : Datum) (a : Anlage) (h : a.imStationsgebaeudeOderZubringer = true)
+theorem stationsgebaeude_nicht_ausgenommen (stichtag : Datum) (a : Anlage) (h : a.imStationsgebaeudeOderZubringer = true)
     (s : a.ausnahme = some .seilgefuehrt) :
-    ueberwachungsbeduerftig tag a = ueberwachungsbeduerftig tag { a with ausnahme := none } := by
+    ueberwachungsbeduerftig stichtag a = ueberwachungsbeduerftig stichtag { a with ausnahme := none } := by
   simp [ueberwachungsbeduerftig, ausgenommen, h, s]
 
 /-! ## Beispiele -/

@@ -91,8 +91,8 @@ inductive Verordnung where
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 2 und 3. `none` vor der gelesenen Fassung. -/
-def massgeblicheVerordnung (tag : Datum) (art : Art) : Option Verordnung :=
-  if tag.lt fassung2021 then none
+def massgeblicheVerordnung (stichtag : Datum) (art : Art) : Option Verordnung :=
+  if stichtag.lt fassung2021 then none
   else some (if art = .aufzug then .asv2015 else .msv2010)
 
 /-! ## Wesentliche Änderung (§ 6 Abs 5 und 6) -/
@@ -159,8 +159,8 @@ def genannterFall (a : Aenderung) : Bool :=
 
 /-- § 6 Abs 5: wesentlich, wenn ein genannter Fall vorliegt oder die Änderung auf die Beschaffenheit nach § 5 von Einfluss sein
     kann (`einfluss`, Wertung). `offen` vor der gelesenen Fassung. -/
-def wesentlich (tag : Datum) (a : Aenderung) (einfluss : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen
+def wesentlich (stichtag : Datum) (a : Aenderung) (einfluss : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
   else (Wertung.ofBool (genannterFall a)).oder einfluss
 
 /-- § 6 Abs 6 lit a bis d: Änderungen an Fahrtreppen und Fahrsteigen. -/
@@ -171,8 +171,8 @@ structure FahrtreppenAenderung where
   einbauortImGebaeude : Bool
 
 /-- § 6 Abs 6 und Abs 5 Satz 1: bei Fahrtreppen und Fahrsteigen. -/
-def fahrtreppeWesentlich (tag : Datum) (a : FahrtreppenAenderung) (einfluss : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen
+def fahrtreppeWesentlich (stichtag : Datum) (a : FahrtreppenAenderung) (einfluss : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
   else (Wertung.ofBool (a.geschwindigkeit || a.traggeruest || a.balustrade || a.einbauortImGebaeude)).oder einfluss
 
 /-! ## Vorprüfung und Abnahmeprüfung (§§ 6 und 7) -/
@@ -180,8 +180,8 @@ def fahrtreppeWesentlich (tag : Datum) (a : FahrtreppenAenderung) (einfluss : We
 /-- § 6 Abs 1: Ist vor dem Vorhaben eine Vorprüfung durchzuführen? Beim Einbau immer, bei einer Änderung, wenn sie wesentlich
     ist. Der Wortlaut nennt wesentliche Änderungen ‚im Rahmen eines Umbaus oder einer Modernisierung‘; das Modell setzt voraus, dass
     die beurteilte Änderung eine solche ist. -/
-def vorpruefungNoetig (tag : Datum) (einbau : Bool) (wesentlicheAenderung : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen
+def vorpruefungNoetig (stichtag : Datum) (einbau : Bool) (wesentlicheAenderung : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
   else (Wertung.ofBool einbau).oder wesentlicheAenderung
 
 /-- § 6 Abs 3, 4 und 7: Was der Aufzugsprüfer nach der Vorprüfung zu tun hat. -/
@@ -194,20 +194,20 @@ structure PrueferPflichten where
 
 /-- § 6 Abs 3, 4 und 7. `verbesserungenOffen`: vom Prüfer vorgeschlagene Verbesserungen wurden innerhalb angemessener Frist nicht
     durchgeführt. -/
-def nachVorpruefung (tag : Datum) (positiv verbesserungenOffen : Bool) : Option PrueferPflichten :=
-  if tag.lt fassungAb then none
+def nachVorpruefung (stichtag : Datum) (positiv verbesserungenOffen : Bool) : Option PrueferPflichten :=
+  if stichtag.lt fassungAb then none
   else some ⟨positiv, !positiv || verbesserungenOffen⟩
 
 /-- § 7 Abs 2 Satz 2: Darf die neu eingebaute oder wesentlich geänderte Anlage in Betrieb gehen? Erst wenn das Prüfzeugnis
     ausgestellt und im Aufzugsbuch hinterlegt ist. -/
-def inbetriebnahmeZulaessig (tag : Datum) (zeugnisAusgestellt zeugnisHinterlegt : Bool) : Option Bool :=
-  if tag.lt fassungAb then none
+def inbetriebnahmeZulaessig (stichtag : Datum) (zeugnisAusgestellt zeugnisHinterlegt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
   else some (zeugnisAusgestellt && zeugnisHinterlegt)
 
 /-- § 7 Abs 1: Wer die Abnahmeprüfung durchführen darf. `befasst`: der Prüfer der Vorprüfung; ein anderer nur in begründeten
     Fällen (Wertung). -/
-def abnahmeDurch (tag : Datum) (befasst : Bool) (begruendeterFall : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen
+def abnahmeDurch (stichtag : Datum) (befasst : Bool) (begruendeterFall : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
   else (Wertung.ofBool befasst).oder begruendeterFall
 
 /-- § 7 Abs 3: Die Folge eines Betriebs ohne Prüfzeugnis. -/
@@ -221,9 +221,9 @@ structure Betriebsfolge where
 /-- § 7 Abs 3: Betrieb ohne Prüfzeugnis nach Abs 2. `neuOderGeaendert`: die Anlage war nach § 7 Abs 1 abzunehmen (erstmalige
     Inbetriebnahme oder wesentliche Änderung). Sonst, etwa bei Anlagen mit rechtskräftiger Bewilligung nach früherem Recht
     (§ 18 Abs 1; Art II Abs 2 LGBl. Nr. 47/2011), `none`: Abs 3 regelt den Fall nicht. -/
-def betriebOhneZeugnis (tag : Datum) (neuOderGeaendert inBetrieb zeugnisVorhanden : Bool) (gefahrImVerzug : Wertung) :
+def betriebOhneZeugnis (stichtag : Datum) (neuOderGeaendert inBetrieb zeugnisVorhanden : Bool) (gefahrImVerzug : Wertung) :
     Option Betriebsfolge :=
-  if tag.lt fassungAb || !neuOderGeaendert then none
+  if stichtag.lt fassungAb || !neuOderGeaendert then none
   else some (if inBetrieb && !zeugnisVorhanden then ⟨true, gefahrImVerzug⟩ else ⟨false, .nein⟩)
 
 example : betriebOhneZeugnis ⟨2027, 1, 1⟩ false true false .ja = none := by decide
@@ -232,34 +232,34 @@ example : betriebOhneZeugnis ⟨2027, 1, 1⟩ false true false .ja = none := by 
 
 /-- § 9 Abs 2 Satz 3: Verständigung der Behörde auch, wenn der Prüfer eine wesentliche Änderung ohne Einhaltung des § 7 Abs 1
     feststellt. -/
-def verstaendigungWegenAenderung (tag : Datum) (wesentlicheAenderung : Wertung) (abnahmeGeprueft : Bool) : Wertung :=
-  if tag.lt fassungAb then .offen
+def verstaendigungWegenAenderung (stichtag : Datum) (wesentlicheAenderung : Wertung) (abnahmeGeprueft : Bool) : Wertung :=
+  if stichtag.lt fassungAb then .offen
   else if abnahmeGeprueft then .nein else wesentlicheAenderung
 
 /-- § 9 Abs 3: Die Behörde hat die unverzügliche Behebung aufzutragen, wenn die Anlage nicht dem Gesetz entspricht. -/
-def behebungsauftrag (tag : Datum) (entsprichtGesetz : Wertung) : Wertung :=
-  if tag.lt fassungAb then .offen else entsprichtGesetz.nicht
+def behebungsauftrag (stichtag : Datum) (entsprichtGesetz : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen else entsprichtGesetz.nicht
 
 /-! ## Umbau nicht CE-gekennzeichneter Anlagen (§ 15b) -/
 
 /-- § 15b: Muss beim Umbau oder der Modernisierung eine Verbesserung der Sicherheit sichergestellt werden? Nur bei Anlagen, die
     vor Inkrafttreten der MSV oder der ASV 1996 in Verkehr gebracht und/oder in Betrieb genommen und daher nicht CE-gekennzeichnet
     sind (`altOhneCE`, Tatsache). Die Modernisierung von Aufzügen und Hebeeinrichtungen folgt zusätzlich § 16 Abs 2 HBV 2009. -/
-def verbesserungBeiUmbau (tag : Datum) (altOhneCE umbauOderModernisierung : Bool) : Option Bool :=
-  if tag.lt fassung2021 then none else some (altOhneCE && umbauOderModernisierung)
+def verbesserungBeiUmbau (stichtag : Datum) (altOhneCE umbauOderModernisierung : Bool) : Option Bool :=
+  if stichtag.lt fassung2021 then none else some (altOhneCE && umbauOderModernisierung)
 
 /-! ## Sätze -/
 
 /-- § 6 Abs 5 lit h: Eine Änderung der Antriebsart ist wesentlich, was immer die Wertung zum Einfluss sagt. -/
-theorem antriebsart_immer_wesentlich (tag : Datum) (a : Aenderung) (w : Wertung) (h : a.antriebsart = true)
-    (ht : tag.lt fassungAb = false) : wesentlich tag a w = .ja := by
+theorem antriebsart_immer_wesentlich (stichtag : Datum) (a : Aenderung) (w : Wertung) (h : a.antriebsart = true)
+    (ht : stichtag.lt fassungAb = false) : wesentlich stichtag a w = .ja := by
   have : genannterFall a = true := by simp [genannterFall, h]
   cases w <;> simp [wesentlich, ht, this, Wertung.oder, Wertung.ofBool]
 
 /-- § 6 Abs 5 lit a: Die Verschiebung einer Haltestelle um höchstens 25 cm allein ist kein genannter Fall; es bleibt bei der
     Wertung. -/
-theorem verschiebung_bis_25cm_zaehlt_nicht (tag : Datum) (mm : Nat) (w : Wertung) (h : mm ≤ 250)
-    (ht : tag.lt fassungAb = false) : wesentlich tag { musterKeine with lageVerschiebungMm := mm } w = w := by
+theorem verschiebung_bis_25cm_zaehlt_nicht (stichtag : Datum) (mm : Nat) (w : Wertung) (h : mm ≤ 250)
+    (ht : stichtag.lt fassungAb = false) : wesentlich stichtag { musterKeine with lageVerschiebungMm := mm } w = w := by
   have : genannterFall { musterKeine with lageVerschiebungMm := mm } = false := by
     have h' : ¬ 250 < mm := by omega
     simp only [genannterFall, musterKeine, decide_eq_false h']
@@ -272,7 +272,7 @@ theorem zwei_kleine_erhoehungen :
     mehrAls10Prozent 100 106 = false ∧ mehrAls10Prozent 106 112 = false ∧ mehrAls10Prozent 100 112 = true := by decide
 
 /-- § 7 Abs 2: Ohne ausgestelltes oder ohne hinterlegtes Zeugnis darf die Anlage nie in Betrieb. -/
-theorem ohne_zeugnis_nie_betrieb (tag : Datum) (a b : Bool) (h : inbetriebnahmeZulaessig tag a b = some true) :
+theorem ohne_zeugnis_nie_betrieb (stichtag : Datum) (a b : Bool) (h : inbetriebnahmeZulaessig stichtag a b = some true) :
     a = true ∧ b = true := by
   unfold inbetriebnahmeZulaessig at h
   split at h
@@ -280,8 +280,8 @@ theorem ohne_zeugnis_nie_betrieb (tag : Datum) (a b : Bool) (h : inbetriebnahmeZ
   · simpa using h
 
 /-- § 7 Abs 2 und 3: Wird die Anlage ohne Zeugnis betrieben, ist der Betrieb zu untersagen, auch ohne Gefahr. -/
-theorem untersagung_auch_ohne_gefahr (tag : Datum) (g : Wertung) (ht : tag.lt fassungAb = false) :
-    (betriebOhneZeugnis tag true true false g).map (·.untersagen) = some true := by
+theorem untersagung_auch_ohne_gefahr (stichtag : Datum) (g : Wertung) (ht : stichtag.lt fassungAb = false) :
+    (betriebOhneZeugnis stichtag true true false g).map (·.untersagen) = some true := by
   simp [betriebOhneZeugnis, ht]
 
 /-! ## Beispiele -/
