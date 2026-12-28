@@ -71,7 +71,7 @@ Grundverkehrsgesetz UND Großbetrieb‘): 0 Treffer. Die Wertungen bleiben Einga
 
 * Ob die Voraussetzungen des § 4 Abs 2 für die Genehmigung vorliegen (`BglGVG.Genehmigung`).
 * Wann ein Erwerb der Bildung oder Vergrößerung dient und ob das öffentliche Interesse überwiegt (Wertungen).
-* § 2 Abs 1 bis 7 (Begriffe) und die §§ 3, 11 und 12 (ausländische Staatsangehörige).
+* § 2 Abs 1, 3, 4 und 7 (Begriffe; Abs 2, 5 und 6: `BglGVG.Ausnahmen`) und die §§ 3, 11 und 12 (ausländische Staatsangehörige).
 
 Keine Rechtsauskunft. Siehe README.
 -/
