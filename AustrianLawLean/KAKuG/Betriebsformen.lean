@@ -30,7 +30,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 
 * @nicht-modelliert 10010285/p6/abs1/satz1: Zweck der Anstaltsordnung.
 * @nicht-modelliert 10010285/p6/abs1/satz2: Auftrag an die Länder, Einleitung.
-* @nicht-modelliert 10010285/p6/abs2/satz1: „überschaubare Größe“ der Stationen, keine Zahl.
+* @nicht-modelliert 10010285/p6/abs2/satz1: Größe der Stationen („überschaubar“), keine Zahl.
 * @nicht-modelliert 10010285/p6/abs2/satz2: Zuordnung zu einer Abteilung, organisatorische Vorkehrung.
 * @nicht-modelliert 10010285/p6/abs4: Forschung und Lehre, Anhörung der Universität.
 * @nicht-modelliert 10010285/p6/abs5: Genehmigung jeder Anstaltsordnung und jeder Änderung. Sie ist immer nötig, was ohne sie gilt, sagt das Gesetz nicht.
