@@ -285,6 +285,7 @@ theorem verurteilung_antworten :
       ausVerurteilung { v with vorsatzOffizialdelikt := false } ⟨2024, 9, 2⟩ = (nein, nein, ja) ∧
       ausVerurteilung { v with bedingt := true, korruption := true } ⟨2024, 4, 1⟩ = (ja, nein, nein) ∧
       ausVerurteilung { v with bedingt := true, korruption := true } ⟨2023, 8, 31⟩ = (nein, nein, nein) ∧
+      (ausVerurteilung { v with bedingt := true, korruption := true } ⟨2023, 9, 1⟩).1 = ja ∧
       [(ja, nein, nein), (ja, nein, ja), (ja, ja, nein), (nein, nein, nein), (offen, nein, nein), (ja, offen, ja), (ja, nein, offen)].map
         (fun (a, b, c) => (⟨true, 30, nein, a, b, c⟩ : Kandidat).ausgeschlossen41) =
         [some true, some false, some false, some false, none, none, none] := by
