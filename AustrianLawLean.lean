@@ -4309,6 +4309,10 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Ausschluss
+import AustrianLawLean.NRWO.Bundeswahlvorschlag
+import AustrianLawLean.NRWO.DiagrammWahlrecht
+import AustrianLawLean.NRWO.DrittesVerfahren
+import AustrianLawLean.NRWO.Landeswahlkreis
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Nachruecken
 import AustrianLawLean.NRWO.Stimmzettel
@@ -4316,6 +4320,7 @@ import AustrianLawLean.NRWO.Vorzugsstimmen
 import AustrianLawLean.NRWO.Waehlerverzeichnis
 import AustrianLawLean.NRWO.Wahlhandlung
 import AustrianLawLean.NRWO.Wahlkarte
+import AustrianLawLean.NRWO.Wahlkreise
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NRWO.Wahlvorschlag
 import AustrianLawLean.NSchG.Begriffe

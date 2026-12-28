@@ -2,7 +2,7 @@
 
 Dieselbe Frage hat in neun Ländern neun Gesetze. Hier stehen die Antworten für Landtag, Gemeinderat und Bürgermeister nebeneinander.
 Mit österreichischer Staatsbürgerschaft und Hauptwohnsitz dürfen Sie in allen neun Ländern **ab 16 wählen** und **ab 18 gewählt
-werden**, jeweils am Wahltag ([Modell](AustrianLawLean/Wahlen/Uebersicht.lean)). Zum Nationalrat, zum Europaparlament und zum Bundespräsidenten siehe die
+werden**, jeweils am Wahltag ([Modell](AustrianLawLean/Wahlen/Uebersicht.lean)). Zum Nationalrat siehe [Nationalratswahl](nationalratswahl.html), zum Europaparlament und zum Bundespräsidenten die
 [Fragen zum Wahlrecht](fragen.html).
 
 <div class="warnung">

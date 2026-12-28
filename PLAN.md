@@ -334,6 +334,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   auswählen; nicht zu viele Wörter, nicht zu viele Gesetze je Wort, nichts, was schon eine eigene Übersichtsseite hat. Vorher klären, ob
   der Index neben der Suche und den Übersichtsseiten überhaupt etwas bringt: zuerst nur die Kandidatenliste erzeugen und ansehen, erst
   dann über die Seite entscheiden. Kein Termin.
+- **Nationalratswahl (28. 12. 2026):** Mandatsrechner (D’Hondt mit Grundmandaten), Seite `nationalratswahl.md` und zwei Entscheidungsbäume
+  (wählen, kandidieren) sind da; Bericht `reviews/2026-12-28-nationalratswahl.md`. Offen aus der NRWO: Wahlbehörden, Auszählung,
+  Niederschriften (§§ 99, 103 bis 105) und Wiederholungswahl.
 - **Idee für später, zurückgestellt: Schilling-Beträge (28. 12. 2026):** Eine kleine Liste von Beträgen, die im geltenden Recht noch in
   Schilling stehen und heute noch wirken (Freigrenzen, Strafrahmen), mit Umrechnung in Euro. Ohne Gedenkmünzen, alte Budgets und
   Übergangsrecht. Der Nutzen ist derzeit nicht zu sehen, daher nicht begonnen. Anlass: das Register von Offenes Recht.

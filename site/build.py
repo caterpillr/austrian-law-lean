@@ -165,6 +165,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
         ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen und kandidieren darf, wie Parteien auf den Stimmzettel kommen, und ein Mandatsrechner."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
@@ -311,6 +312,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
     ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
+    ("site/nationalratswahl-diagramm.md", "diagramme/nationalratswahl.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
