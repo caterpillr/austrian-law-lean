@@ -59,7 +59,7 @@ theorem frage_erkennen_muessen_sbgshg :
     Rueckerstattung.rueckerstattung true ⟨false, false, false, .ja⟩ = .ja := by decide
 
 /-- **Frage:** Kann jemand meinen Anspruch auf Sozialhilfe in Salzburg pfänden?
-    **Antwort:** Den Anspruch nicht: Ansprüche auf Leistungen der Sozialhilfe können nicht übertragen, gepfändet oder verpfändet werden
+    **Antwort:** Nein. Ansprüche auf Leistungen der Sozialhilfe können nicht übertragen, gepfändet oder verpfändet werden
     (§ 49). Für Geld, das schon auf Ihrem Konto liegt, sagt § 49 nichts; dafür gilt das Exekutionsrecht. -/
 theorem nicht_pfaendbar_sbgshg : Rueckerstattung.wirksam true .pfaendung = .nein := by decide
 

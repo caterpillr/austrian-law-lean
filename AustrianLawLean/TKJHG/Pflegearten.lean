@@ -73,8 +73,8 @@ den Kinder- und Jugendhilfeträger vermittelt werden.“
 
 § 23, § 25, § 26 und § 28 gelten in dieser Fassung seit 20. 12. 2013, § 29 seit 30. 12. 2015, § 24 und § 30 in der heutigen
 Fassung seit 1. 2. 2021 (RIS). Die Funktionen zu §§ 23, 28 und 30 rechnen ab 20. 12. 2013; die, die §§ 24 und 25 oder § 29
-Abs 3 mit § 24 Abs 4 verbinden, ab 1. 2. 2021; die Fortbildung des § 29 Abs 1 ab 30. 12. 2015. die Fassungen von § 24 und § 30 zum 1. 1. 2020 unterschieden sich nur in Wortlaut ohne Wirkung auf
-die hier gerechneten Regeln (§ 24: „zur Unterbringung“ statt „zur Betreuung“; § 30 Abs 3 ohne den Satz zur
+Abs 3 mit § 24 Abs 4 verbinden, ab 1. 2. 2021; die Fortbildung des § 29 Abs 1 ab 30. 12. 2015. Die
+Fassungen von § 24 und § 30 zum 1. 1. 2020 unterschieden sich nur in Wortlaut ohne Wirkung auf die hier gerechneten Regeln (§ 24: „zur Unterbringung“ statt „zur Betreuung“; § 30 Abs 3 ohne den Satz zur
 Informationsbereitstellung). Für Tage davor geben die Funktionen `offen` oder `none`. § 50 Abs 1:
 Frühere Bewilligungen zur Übernahme in fremde Pflege bleiben aufrecht.
 
