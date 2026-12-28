@@ -17,7 +17,10 @@ Zitate:
   Einkommen nach § 292 Abs 4 ASVG, die Geldleistungen der Unfallversicherung und Witwen(witwer)pensionen; „Einkommen,
   die bereits bei der Festsetzung der Sonderunterstützung gemäß Abs. 2 berücksichtigt wurden, sind nicht anzurechnen.“
 * § 13: „Bei der Anrechnung von Einkommen aus einer vorübergehenden Beschäftigung sind Sonderzahlungen von der
-  Anrechnung ausgenommen.“
+  Anrechnung ausgenommen.“ Nach Satz 1 gilt auch § 21a AlVG (Anrechnung nach Abzug der Geringfügigkeitsgrenze zu
+  90 vH, siehe `AlVG/Leistungshoehe`).
+* § 105 Abs 3a ASVG (nach § 5 Abs 4 Satz 2 „entsprechend anzuwenden“): „dabei verringert sich die Höhe der
+  Sonderzahlung je Kalendermonat ohne Pensionsbezug um ein Sechstel.“
 * § 5 Abs 4: „Zu den Sonderunterstützungen für die Monate April und Oktober gebührt je eine Sonderzahlung in der Höhe
   der für diese Monate ausgezahlten Sonderunterstützung.“
 * § 7 Abs 1 Z 2: „der Beitrag zur Krankenversicherung 7,45 vH beträgt“; § 7 Abs 4: „in den Jahren 2005 bis 2007
@@ -30,8 +33,8 @@ Zitate:
 
 ## Geltungsbeginn
 § 7 Abs 4 hat mehrere Fassungen (Art. V Abs 18, 20, 26). Die Sätze 7,5 vH (2005 bis 2007) und 7,65 vH (ab 2008)
-stehen in der geltenden Fassung; vor 2005 rechnet das Modell nicht. Die Fassung ab 2013 „tritt mit dem durch
-Verordnung des Bundesministers für Gesundheit gemäß § 675 Abs. 3 ASVG festgestellten Zeitpunkt außer Kraft“ (Art. V
+stehen in der geltenden Fassung; vor 2005 rechnet das Modell nicht. Zur Fassung ab 2013 sagt die Beachte zu § 7: „Abs. 4 tritt mit dem durch
+Verordnung des Bundesministers für Gesundheit gemäß § 675 Abs. 3 ASVG festgestellten Zeitpunkt außer Kraft“ (vgl. Art. V
 Abs 26). Diese Verordnung ist nicht gelesen: Der Stand ist eine Eingabe, und unbekannt heißt `none`. § 18 Abs 3 und 4
 in den geltenden Sätzen ab 1. Jänner 2011 (Art. V Abs 24); für frühere Zeiten nicht modelliert.
 
@@ -39,7 +42,10 @@ in den geltenden Sätzen ab 1. Jänner 2011 (Art. V Abs 24); für frühere Zeite
 Keine Entscheidung zu einer der hier gerechneten Zahlen gelesen; die Trefferlisten stehen in `SUG/Anspruch`.
 
 ## Befunde
-* `jahresbetrag`: Bei gleichbleibender Leistung ergeben sich im Jahr vierzehn Monatsbeträge (§ 5 Abs 4).
+* `jahresbetrag`: Bei durchgehendem Bezug und gleichbleibender Leistung ergeben sich im Jahr vierzehn Monatsbeträge
+  (§ 5 Abs 4).
+* Erste Sonderzahlung bei lückenhaftem Bezug: Der Wortlaut des § 5 Abs 4 Satz 1 und § 105 Abs 3a ASVG gehen
+  auseinander; das Modell gibt beide (`Sonderzahlung.offen`).
 * `kv_ausser_kraft`: Tritt § 7 Abs 4 außer Kraft, gilt wieder der Satz des Abs 1 Z 2 (7,45 vH) (Lesart: der Text des
   Abs 1 Z 2 wird durch Abs 4 nur verdrängt).
 
@@ -49,6 +55,7 @@ Keine Entscheidung zu einer der hier gerechneten Zahlen gelesen; die Trefferlist
 * Ruhen bei Haft und Auslandsaufenthalt (§ 2 Satz 1 mit § 89 ASVG).
 * § 7 Abs 1 Z 1, Z 3, Z 4 und Abs 2 (Kassenzuständigkeit, Beitragsgrundlage, vorläufige Versicherung); § 7 Abs 3
   (Einbehalt des Versicherten-Beitrags): der Satz richtet sich nach dem ASVG und ist Eingabe.
+* § 73 GSVG und § 69 BSVG (in § 5 Abs 4 neben § 105 ASVG genannt), nicht gelesen.
 * § 10 Abs 1 und 3 (Vorschreibung der Meldung, Sperre nach § 10 AlVG).
 * § 18 Abs 1 und 2 (Versicherungs- und Ersatzzeiten).
 
@@ -81,39 +88,74 @@ inductive Einkommen where
   | unfallversicherung
   | witwenpension
   | sonderzahlungAusVoruebergehenderBeschaeftigung
+  /-- Nettoeinkommen aus vorübergehender Erwerbstätigkeit (§ 21a AlVG, über § 13 Satz 1), mit der
+      Geringfügigkeitsgrenze des Kalendermonats in Cent. -/
+  | voruebergehend (geringfuegigkeitsgrenze : Nat)
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- Anzurechnender Betrag in Cent. `beiFestsetzung`: schon bei der Festsetzung nach Abs 2 berücksichtigt.
+/-- Anzurechnender Betrag eines Kalendermonats in Zehntel-Cent. `beiFestsetzung`: schon bei der Festsetzung nach Abs 2
+    berücksichtigt. Vorübergehende Erwerbstätigkeit: 90 vH des Nettoeinkommens über der Geringfügigkeitsgrenze
+    (§ 21a Abs 3 AlVG).
     @key 10008279/p5/abs3
-    @nicht-modelliert 10008279/p5/abs1: Höhe nach fiktiver Pension, Versicherungsverlauf keine Eingabe
-    @nicht-modelliert 10008279/p5/abs2: Ausgleichszulage nach §§ 292 bis 296 ASVG
-    @nicht-modelliert 10008279/p5/abs5: Anpassungsfaktor nach § 108h ASVG (Kundmachung, nicht gelesen)
-    @nicht-modelliert 10008279/p5/abs6: Familienbeihilfe, wirkt auf das FLAG -/
+    @key 10008279/p13 -/
 def anrechnung (cent : Nat) (art : Einkommen) (beiFestsetzung : Bool) : Nat :=
   if beiFestsetzung then 0 else match art with
-    | .sonstiges => cent
+    | .sonstiges => cent * 10
+    | .voruebergehend grenze => (cent - grenze) * 9
     | _ => 0
 
-example : anrechnung 50000 .sonstiges false = 50000 := by decide
+example : anrechnung 50000 .sonstiges false = 500000 := by decide
 example : anrechnung 50000 .sonstiges true = 0 := by decide
 example : anrechnung 50000 .witwenpension false = 0 := by decide
 example : anrechnung 50000 .unfallversicherung false = 0 := by decide
 example : anrechnung 50000 .nach292Abs4Asvg false = 0 := by decide
 example : anrechnung 50000 .sonderzahlungAusVoruebergehenderBeschaeftigung false = 0 := by decide
+/-- Unter der Grenze bleibt das Einkommen frei, darüber zählen 90 vH des Rests. -/
+example : anrechnung 30000 (.voruebergehend 55110) false = 0 := by decide
+example : anrechnung 55110 (.voruebergehend 55110) false = 0 := by decide
+example : anrechnung 65110 (.voruebergehend 55110) false = 90000 := by decide
 
-/-- § 5 Abs 4: Sonderzahlung für April und Oktober in Höhe der für diesen Monat ausgezahlten Leistung.
+/-- Sonderzahlung eines April oder Oktober. -/
+inductive Sonderzahlung where
+  /-- Die volle Höhe, in Cent. -/
+  | voll (cent : Nat)
+  /-- Erste Sonderzahlung bei lückenhaftem Bezug: nach dem Wortlaut des § 5 Abs 4 Satz 1 die volle Höhe, nach § 105
+      Abs 3a ASVG (Satz 2: „entsprechend anzuwenden“) nur `sechstelCent` Sechstel-Cent. -/
+  | offen (vollCent sechstelCent : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 4: Sonderzahlung für April und Oktober. `erstmalig`: es ist die erste Sonderzahlung; `monateOhneBezug`:
+    Kalendermonate ohne Bezug unter dem Sonderzahlungsmonat und den fünf Monaten davor.
     @key 10008279/p5/abs4 -/
-def sonderzahlung (monat ausgezahltCent : Nat) : Nat :=
-  if monat = 4 ∨ monat = 10 then ausgezahltCent else 0
+def sonderzahlung (monat ausgezahltCent : Nat) (erstmalig : Bool) (monateOhneBezug : Nat) : Sonderzahlung :=
+  if monat = 4 ∨ monat = 10 then
+    if erstmalig && decide (0 < monateOhneBezug) then
+      .offen ausgezahltCent (ausgezahltCent * (6 - monateOhneBezug))
+    else .voll ausgezahltCent
+  else .voll 0
 
-/-- Die Summe eines Kalenderjahres bei Monatsbeträgen `betrag m` (m von 1 bis 12) samt Sonderzahlungen. -/
+example : sonderzahlung 4 100000 false 0 = .voll 100000 := by decide
+example : sonderzahlung 10 100000 true 0 = .voll 100000 := by decide
+/-- Bezug ab Jänner, erste Sonderzahlung im April: November und Dezember fehlen, vier Sechstel. -/
+example : sonderzahlung 4 100000 true 2 = .offen 100000 400000 := by decide
+example : sonderzahlung 4 100000 false 2 = .voll 100000 := by decide
+example : sonderzahlung 5 100000 true 2 = .voll 0 := by decide
+
+/-- Der volle Betrag einer Sonderzahlung. -/
+def Sonderzahlung.vollCent : Sonderzahlung → Nat
+  | .voll c => c
+  | .offen c _ => c
+
+/-- Die Summe eines Kalenderjahres bei Monatsbeträgen `betrag m` (m von 1 bis 12) samt Sonderzahlungen, bei
+    durchgehendem Bezug seit November des Vorjahres (keine anteilige erste Sonderzahlung). -/
 def jahresSumme (betrag : Nat → Nat) : Nat :=
-  (List.range 12).foldl (fun acc i => acc + betrag (i + 1) + sonderzahlung (i + 1) (betrag (i + 1))) 0
+  (List.range 12).foldl
+    (fun acc i => acc + betrag (i + 1) + (sonderzahlung (i + 1) (betrag (i + 1)) false 0).vollCent) 0
 
-/-- Bei gleichbleibender Leistung sind es vierzehn Monatsbeträge im Jahr. -/
+/-- Bei durchgehendem Bezug und gleichbleibender Leistung sind es vierzehn Monatsbeträge im Jahr. -/
 theorem jahresbetrag (b : Nat) : jahresSumme (fun _ => b) = 14 * b := by
-  simp [jahresSumme, sonderzahlung, List.range, List.range.loop]
+  simp [jahresSumme, sonderzahlung, Sonderzahlung.vollCent, List.range, List.range.loop]
   omega
 
 example : jahresSumme (fun _ => 100000) = 1400000 := by decide
@@ -140,7 +182,7 @@ def kvSatz (abs4 : Abs4) (tag : Datum) : Option Nat :=
   else if tag.jahr ≤ 2012 then some 765
   else match abs4 with
     | .inKraft => some 765
-    | .ausserKraftSeit a => some (if lt tag a then 765 else 745)
+    | .ausserKraftSeit a => if lt tag a then some 765 else if tag = a then none else some 745
     | .unbekannt => none
 
 private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
@@ -155,13 +197,15 @@ example : kvSatz .inKraft (d 2026 3 1) = some 765 := by decide
 example : kvSatz (.ausserKraftSeit (d 2030 1 1)) (d 2029 12 31) = some 765 := by decide
 
 /-- **§ 7 Abs 1 Z 2 und Art. V Abs 26.** Ab dem Außerkrafttreten des Abs 4 gilt wieder der Satz von 7,45 vH (Lesart). -/
-theorem kv_ausser_kraft (a tag : Datum) (h : 2013 ≤ tag.jahr) (ha : lt tag a = false) :
+theorem kv_ausser_kraft (a tag : Datum) (h : 2013 ≤ tag.jahr) (ha : lt tag a = false) (hne : tag ≠ a) :
     kvSatz (.ausserKraftSeit a) tag = some 745 := by
   unfold kvSatz
   rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
-  simp [ha]
+  simp [ha, hne]
 
-example : kvSatz (.ausserKraftSeit (d 2030 1 1)) (d 2030 1 1) = some 745 := by decide
+/-- Am festgestellten Tag selbst ist offen, ob Abs 4 noch gilt. -/
+example : kvSatz (.ausserKraftSeit (d 2030 1 1)) (d 2030 1 1) = none := by decide
+example : kvSatz (.ausserKraftSeit (d 2030 1 1)) (d 2030 1 2) = some 745 := by decide
 
 /-- § 18 Abs 3: Einbehalt von 6 vH zur Pensionsversicherung, in Zehntausendstel Cent (ohne Rundung; der Text nennt
     keine).
