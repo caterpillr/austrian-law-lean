@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001008",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-RMBV 2026",
+      "gesetzesnummer": "20001008",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020752",
+      "hash": "sha256:70d46babed5b84d298940ebfc5ddeb4effba262c946825969eb975b2000f13bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Bewirtschaftung.lean"
+      ]
+    }
+  ]
+}

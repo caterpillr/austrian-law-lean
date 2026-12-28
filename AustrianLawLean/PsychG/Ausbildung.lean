@@ -57,7 +57,7 @@ Abgefragt am 25. Dezember 2026 im RIS (Justiz zu den §§ 35 und 37, 47 PlG 2013
 ## Nicht modelliert
 
 * § 11 Abs 3 (Anrechnung praktischer Tätigkeit, begrenzt durch § 8 Abs 2) und Abs 5 (Asylberechtigte ohne
-  Nachweise); § 12 Abs 7 und die übrigen Prüfungsregeln; § 48 Abs 2, 4 und 5 (alte Ausbildung, Aufbaumodul für das
+  Nachweise); die Prüfungsregeln des § 12 außer der Wiederholung nach Abs 7 (in `PsychG.Anerkennung`); § 48 Abs 2, 4 und 5 (alte Ausbildung, Aufbaumodul für das
   zweite Fach).
 * Die Themen der zwölf und fünf Inhaltsblöcke (§§ 14 und 23 Abs 2 und 3): geführt sind nur die Mindesteinheiten in
   der Reihenfolge der Ziffern.

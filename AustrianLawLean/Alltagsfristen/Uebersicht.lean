@@ -1,3 +1,5 @@
+import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
@@ -46,6 +48,8 @@ import AustrianLawLean.KFG.Pickerlpruefung
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.KFG.VorDerFahrt
+import AustrianLawLean.KFG.Winterreifen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.ZPO.Versaeumungsurteil396
@@ -1713,12 +1717,19 @@ theorem auslandskennzeichen_hinweis :
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
-    bis 11. März, der 12. ist offen; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
+    bis 11. März, der 12. ist offen, ebenso die Bestätigung über den verlorenen Zulassungsschein; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
 theorem auto_kennzeichen_hinweis :
     KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = false ∧
     KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧
-    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true := by
+    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true ∧
+    KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = .ja ∧ KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = .offen := by
   decide +kernel
+
+/-- **Satz:** Der Hinweis zu Winterreifen: am Auto von 1. November bis 15. April, wenn Schnee, Matsch oder Eis auf der Straße liegt; auf geschlossener Schneedecke genügen Ketten. -/
+theorem winterreifen_hinweis :
+    KFG.Winterreifen.winterzeit .pkw ⟨2026, 10, 31⟩ = false ∧ KFG.Winterreifen.winterzeit .pkw ⟨2026, 11, 1⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 15⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 16⟩ = false ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .winterlich KFG.Winterreifen.sommerreifen = false ∧ KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .frei KFG.Winterreifen.sommerreifen = true ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .geschlosseneDecke ⟨false, false, 2⟩ = true := by decide
 
 /-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und
     Kärnten bis 15. Jänner, in Wien bis 31. Jänner des Folgejahres. -/
@@ -1726,5 +1737,21 @@ theorem jagd_abschussplan_und_liste :
     WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
+
+/-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
+    Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
+theorem ph_pruefung_hinweis :
+    HG.Pruefungen.antragsfristEnde44 ⟨2027, 1, 11⟩ = ⟨2027, 2, 8⟩ ∧ HG.Pruefungen.praktikumAntragEnde ⟨2027, 1, 11⟩ = ⟨2027, 1, 25⟩ ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 9⟩ = some .ja ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 13⟩ = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu Studienbeitrag und Beurlaubung: Beurlaubung für das Sommersemester 2027 bis Montag, 1. März; Erlass-Antrag bis
+    28. Februar, für das Wintersemester bis 30. September. -/
+theorem ph_studienbeitrag_hinweis :
+    HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
