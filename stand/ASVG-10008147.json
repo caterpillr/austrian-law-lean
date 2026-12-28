@@ -3184,6 +3184,383 @@
       "dateien": [
         "AustrianLawLean/ASVG/BeitraegeFreiwillig76.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40061156",
+      "hash": "sha256:295907698fbd1bd841fb5996a0d7a9b91b9867c3d8fa4a1264d7cb52cf80e3f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallleistungen173.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40061159",
+      "hash": "sha256:b8c017a607e1df3e1bafbae50e34d2fe26acd4b93ce80d94dd2f8a85b6165e9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallleistungen173.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR12093661",
+      "hash": "sha256:bdd1e9e07f2102bf9218ef0da30d92010d2355c60195977044b13f5c6445a77b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallleistungen173.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "181a",
+      "dokumentnummer": "NOR12093669",
+      "hash": "sha256:57dfe1fac5c13e43b99fa853e19f72b9fbe89f00f1191819fb93bfa5e84cdf74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessung181a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "182a",
+      "dokumentnummer": "NOR12093672",
+      "hash": "sha256:3057915c7a8a0c74aba656f6b605f33a4d214a3d517b7d1cb2fca3362f7ed09d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessung181a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR12093673",
+      "hash": "sha256:15098bc08cf4b8217f3a0752a6c0cba5a8319e34ed3ff49d09486f1410984bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rentenaenderung183.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR12093674",
+      "hash": "sha256:7cc170deac7a753893fbd0c9e34a0da827b8603e1dae9a14e1d9eb56d61749c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rentenaenderung183.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR12093675",
+      "hash": "sha256:cc573a7161caba5262d64e105d85eb57f5a499df056b6943fba8a75bce53a661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40203996",
+      "hash": "sha256:ce2e6d770a054fb65c4e6f3acd1cac4c243e639dc396576426a611ac172b52ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR12093677",
+      "hash": "sha256:eeb74c635754ca5db8e734abbae77ad89fa430bf6d9c5f651d8f8c773b529b3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR12093678",
+      "hash": "sha256:091eb1e0be5463b544f3a85a8486bd1557a5221dc3cc043f6f91740e27681d68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "188a",
+      "dokumentnummer": "NOR12093679",
+      "hash": "sha256:fadfe6f62673d93e331e448a70c3624f8eb3227ad0462c7f5c896815ed9557cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "188b",
+      "dokumentnummer": "NOR40196123",
+      "hash": "sha256:99b9722736f4052208f6d7ac2fbb813f477f6f557532d5071b4c8d9159f4d930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverhuetung185.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40061177",
+      "hash": "sha256:187558f33ccca02afbe3fbb3be328549fda6b376e9ff267775e587b205093bfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR12093681",
+      "hash": "sha256:944997bb92fd6d0fd15454ca4b4cec61e61266c384231aacfe8ba00d7a8d908b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR12093682",
+      "hash": "sha256:ec77f91f6e1cdc63c3c9de96f9fe4a80cf4c705af5fc40a818b54de10e97ad86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40121019",
+      "hash": "sha256:afef7759e4eb2cf1840a264e88caad74980ccd7e54531fbef67fc082a2f2ad66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR12093684",
+      "hash": "sha256:977bbdedca6dca32cd5f39bb8c538893d7d4fb83f57823564a2d8c891414f3d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40211077",
+      "hash": "sha256:ca5f7c086aa916b2c19c3357cf6db0b6b7c321a558e94ff8a210d53636f7d39e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "194a",
+      "dokumentnummer": "NOR12093686",
+      "hash": "sha256:034d05aa648ea0b240151bd41b0b57699c85f9d3459e0b57b12458481cc472b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40190892",
+      "hash": "sha256:972913330a5aa2b1c1cf962b1d2cd76b929e60f5395981265a264b65bfa9b5f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR12093688",
+      "hash": "sha256:5b1d9d8cb6a82c7790598e8ba1138abd25ca47453bde0a748b6a4fd9404e5558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40114491",
+      "hash": "sha256:17acf9f7af9caf0b77eecbdc48588050732983358602d6081dd8511b33b5d381",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR12093690",
+      "hash": "sha256:7d10e68c0d030a8581f89ccf8681a75da813fad99f6d6de9fc3bb324e07c7a9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40190893",
+      "hash": "sha256:ce46620382d802ca404191561b22adbd4d64b4c9a655ee10faf8cefdf5eee940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR12093692",
+      "hash": "sha256:aa54ec633c449465d69735a1076f76e9d2232486cb28b5a20d0415d5f18ffb83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40083061",
+      "hash": "sha256:fbb221aedcf5a43656e4aea8ab0515bda1f18fa0f3c2782153188cbc38373d6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "201a",
+      "dokumentnummer": "NOR12093694",
+      "hash": "sha256:c8683e99e4e96ed2fc1e0117b08007e1ee6b7a9e4e83b7e9d7061ec73b4aa83e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR12093695",
+      "hash": "sha256:7ed9881510573f16c0b3c4712d1f75ce597f905fbfabab6918c91f392018d53f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
     }
   ],
   "judikatur": [
