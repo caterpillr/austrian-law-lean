@@ -2,11 +2,11 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Wiener Kindergartengesetz: Bewilligung, Änderung, Auflagen und Meldepflichten (§§ 5, 7, 8, 10, 16 WKGG)
+# Wiener Kindergartengesetz: Bewilligung, Auflagen und Meldepflichten (§§ 5, 7, 8, 10, 16 WKGG)
 
 Fassung: RIS, Fassung vom 14. Dezember 2026, CC BY 4.0. Wiener Kindergartengesetz – WKGG, LGBl. für Wien Nr. 17/2003, zuletzt
 geändert durch LGBl. für Wien Nr. 26/2025 (Gesetzesnummer `20000263`).
-Fassung: § 5 (`LWI40015678`, ab 10. Dezember 2022), § 6 (`LWI40004969`, ab 1. Jänner 2014), § 7 (`LWI40004970`, ab 1. Jänner
+Fassung: § 5 (`LWI40015678`, ab 10. Dezember 2022), § 7 (`LWI40004970`, ab 1. Jänner
 2014), § 8 (`LWI40012532`, ab 3. März 2018), § 10 (`LWI40015680`, ab 10. Dezember 2022), § 16 (`LWI40015684`, ab 10. Dezember
 2022) WKGG, Gesetzesnummer `20000263`.
 
@@ -16,8 +16,6 @@ Zitate:
   des Kindergartens zu verfügen.“
 * **§ 16 Abs 2 WKGG (Anfang und Ende):** „Bewilligungen für Kindergärten, die auf Grund des § 5 des Gesetzes betreffend
   die Regelung des Kindertagesheimwesens“
-* **§ 6 Satz 1 WKGG:** „Jede Änderung des Kindergartens, die eine Abweichung von dem der seinerzeitigen Bewilligung
-  zugrunde gelegten Zustand bewirkt, bedarf einer Bewilligung im Sinne des § 5.“
 * **§ 7 Satz 2 WKGG:** „Die Behörde hat solche Auflagen nicht vorzuschreiben, wenn sie unverhältnismäßig sind, vor allem
   wenn der mit der Erfüllung der Auflagen verbundene Aufwand außer Verhältnis zu dem mit den Auflagen angestrebten
   Erfolg steht.“
