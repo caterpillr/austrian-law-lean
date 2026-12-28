@@ -32,11 +32,16 @@ Die Funktionen mit `stichtag` geben vor dem Inkrafttreten der gelesenen Fassung 
   Folgemonats offen.
 * **‚Höchstens einem Kalenderjahr‘** wird als höchstens zwölf Monate gelesen.
 
+## Befunde
+
+* Die Freistellung beginnt frühestens nach einem, bei fünfjähriger Rahmenzeit nach zwei Jahren (`freistellung_erst_nach_dienstzeit`).
+
 ## Nicht modelliert
 
+* Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 40 Abs 3 nur als Eingabe (`gutachtenImAusland`); § 41b Abs 2 bis 4 (Glaubhaftmachung, Bescheinigung, Entscheidung binnen fünf
   bzw zehn Arbeitstagen) und Abs 5 (Meldung des Wegfalls, vorzeitige Beendigung).
-* § 41a Abs 3, 4, 6 und 8 bis 9 (Antrag, Verbrauch, Widerruf; die Kürzung des Entgelts steht in `SbgLVBG.Entgelt`).
+* § 41a Abs 3, 4 und 6 (Antrag, Verbrauch, Widerruf; die Kürzung des Entgelts nach § 50 Abs 8 steht in `SbgLVBG.Entgelt`).
 -/
 
 -- Modultabelle: §§ 40, 41a, 41b L-VBG 2000 (Kur, Rahmenzeit, Familienhospiz) | `freistellung_erst_nach_dienstzeit`, `hospiz_hoechstdauer`
@@ -71,16 +76,16 @@ def dienstbefreiung (stichtag : Datum) (beantragt voraussetzungen : Bool) (zwing
 /-- § 41a Abs 2: frühester Antritt der Freistellung in Monaten nach Beginn der Rahmenzeit (`jahre` Kalenderjahre). -/
 def fruehesterAntritt (jahre : Nat) : Nat := if jahre = 5 then 24 else 12
 
-/-- § 41a Abs 1 und 2: Ist der Plan möglich? `dienstMonate`: ununterbrochen im Landesdienst, `jahre`: Rahmenzeit in vollen
+/-- § 41a Abs 1, 2 und 5: Ist der Plan möglich? `antrittInHemmung`: fiele der Antritt in eine Hemmung der Rahmenzeit? `dienstMonate`: ununterbrochen im Landesdienst, `jahre`: Rahmenzeit in vollen
 Kalenderjahren, `antrittNachMonaten`: Beginn der Freistellung nach Beginn der Rahmenzeit. Die Freistellung liegt ganz in der
 Rahmenzeit. Ein Anspruch folgt nicht (‚kann gewährt werden‘). `none` außerhalb der Fassung. -/
-def rahmenzeitPlan (stichtag : Datum) (dienstMonate jahre freiMonate antrittNachMonaten : Nat) (wichtigerGrundDagegen : Wertung) :
-    Option Wertung :=
+def rahmenzeitPlan (stichtag : Datum) (dienstMonate jahre freiMonate antrittNachMonaten : Nat) (antrittInHemmung : Bool)
+    (wichtigerGrundDagegen : Wertung) : Option Wertung :=
   if !inFassung ⟨2010, 8, 1⟩ stichtag then none
   else some <|
     if !(decide (60 ≤ dienstMonate) && decide (2 ≤ jahre) && decide (jahre ≤ 5) && decide (1 ≤ freiMonate) &&
         decide (freiMonate ≤ 12) && decide (fruehesterAntritt jahre ≤ antrittNachMonaten) &&
-        decide (antrittNachMonaten + freiMonate ≤ 12 * jahre)) then .nein
+        decide (antrittNachMonaten + freiMonate ≤ 12 * jahre)) || antrittInHemmung then .nein
     else match wichtigerGrundDagegen with
       | .ja => .nein
       | .nein => .ja
@@ -126,22 +131,21 @@ def hoechstMonate (a : Anlass) (verlaengert : Bool) : Nat :=
   | .krankesKind, false => 5
   | .krankesKind, true => 9
 
-/-- § 41b Abs 1a Satz 3: höchstens so viele Freistellungen aus demselben Grund; für schwerst erkrankte Kinder die erste und zwei
-weitere (bei medizinisch notwendiger weiterer Therapie), zur Sterbebegleitung die eine. -/
-def hoechstAnzahl (a : Anlass) : Nat :=
-  match a with
-  | .sterbebegleitung => 1
-  | .krankesKind => 3
+/-- § 41b Abs 1a Satz 3: Für schwerst erkrankte Kinder sind nach der ersten Freistellung ‚noch zwei weitere Male‘ je höchstens
+neun Monate möglich, wenn eine weitere medizinisch notwendige Therapie die Betreuung erfordert. -/
+def weitereFreistellungKind (monate vorher : Nat) (weitereTherapie : Bool) : Bool :=
+  decide (vorher ≤ 2) && weitereTherapie && decide (monate ≤ 9)
 
 /-- § 41b Abs 1: Ist die Freistellung zu gewähren? `angehoeriger`: Person nach Abs 1 (naher Angehöriger, Wahl-, Pflege- oder
-Schwiegereltern, Schwiegerkinder bzw das Kind im Haushalt). `monate`: die bisher gesamt und jetzt beantragte Dauer dieses
-Anlassfalls, `vorher`: frühere Freistellungen aus demselben Grund, `weitereTherapie` nötig ab der zweiten. `none` außerhalb der
-Fassung. -/
+Schwiegereltern, Schwiegerkinder bzw das Kind im Haushalt). `monate`: die gesamte Dauer dieses Anlassfalls einschließlich
+Verlängerung. `vorher`: frühere Freistellungen für dasselbe Kind; für die Sterbebegleitung nennt der Text keine Höchstzahl, dort
+wird `vorher` nicht gelesen. `none` außerhalb der Fassung. -/
 def hospizZuGewaehren (stichtag : Datum) (beantragt angehoeriger weitereTherapie : Bool) (a : Anlass) (monate vorher : Nat)
     (verlaengert : Bool) : Option Bool :=
   if !inFassung ⟨2020, 8, 1⟩ stichtag then none
-  else some (beantragt && angehoeriger && decide (1 ≤ monate) && decide (monate ≤ hoechstMonate a verlaengert) &&
-    decide (vorher < hoechstAnzahl a) && (decide (vorher = 0) || weitereTherapie))
+  else some (beantragt && angehoeriger && decide (1 ≤ monate) &&
+    (if a = .krankesKind ∧ vorher ≠ 0 then weitereFreistellungKind monate vorher weitereTherapie
+     else decide (monate ≤ hoechstMonate a verlaengert)))
 
 /-- § 40: Kur mit Beitrag genügt, ohne ärztliche Anordnung nicht; Reha nur mit getragenen Kosten; die zwingenden Gründe können
 entgegenstehen. -/
@@ -157,13 +161,14 @@ theorem kur_voraussetzungen :
 
 /-- § 41a: fünf Jahre Dienst; bei zwei bis vier Jahren frühestens nach zwölf, bei fünf Jahren nach 24 Monaten. -/
 theorem freistellung_erst_nach_dienstzeit :
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 4 12 12 .nein = some .ja ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 59 4 12 12 .nein = some .nein ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 4 12 11 .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 5 12 23 .nein = some .nein ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 5 12 24 .nein = some .ja ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 1 6 12 .nein = some .nein ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 6 6 24 .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 2 12 12 .nein = some .ja ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 2 12 13 .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 13 12 .nein = some .nein ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 0 12 .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 6 12 .offen = some .offen ∧
-    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 6 12 .ja = some .nein ∧ rahmenzeitPlan ⟨2010, 7, 31⟩ 60 3 6 12 .nein = none := by
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 4 12 12 false .nein = some .ja ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 59 4 12 12 false .nein = some .nein ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 4 12 11 false .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 5 12 23 false .nein = some .nein ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 5 12 24 false .nein = some .ja ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 1 6 12 false .nein = some .nein ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 6 6 24 false .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 2 12 12 false .nein = some .ja ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 2 12 13 false .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 13 12 false .nein = some .nein ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 0 12 false .nein = some .nein ∧ rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 6 12 false .offen = some .offen ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 6 12 false .ja = some .nein ∧
+    rahmenzeitPlan ⟨2026, 3, 1⟩ 60 3 6 12 true .nein = some .nein ∧ rahmenzeitPlan ⟨2010, 7, 31⟩ 60 3 6 12 false .nein = none := by
   decide +kernel
 
 /-- § 41a Abs 5 und 7: ein Monat ist nicht mehr als ein Monat; sonstige Abwesenheit hemmt nie; ein halbes Jahr Freistellung
@@ -183,11 +188,12 @@ theorem hospiz_hoechstdauer :
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 4 0 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 6 0 true = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 7 0 true = some false ∧
-    hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .sterbebegleitung 1 1 false = some false ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 3 1 false = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 5 0 false = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 6 0 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 9 0 true = some true ∧
-    hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 9 2 true = some true ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 9 1 false = some true ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 10 2 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 3 1 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 3 3 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true false false .krankesKind 3 0 false = some false ∧

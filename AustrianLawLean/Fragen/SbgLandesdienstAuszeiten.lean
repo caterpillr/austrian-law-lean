@@ -8,7 +8,7 @@ import AustrianLawLean.SbgLVBG.Entgelt
 
 Beispielfragen an die Module `SbgLVBG.Teilzeit`, `Karenz`, `Auszeiten` und `Entgelt` (Vertragsbedienstete des Landes Salzburg).
 Die Antworten gelten im Modell, mit den genannten Annahmen und für die am 24. Dezember 2026 gelesene Fassung; ab dem 1. Juli 2027
-entfallen diese Bestimmungen. Sonderverträge nach § 71 L-VBG können abweichen. Keine Rechtsauskunft. Siehe README.
+entfallen diese Bestimmungen oder werden durch eine neue Fassung ersetzt (§ 87 Abs 34 L-VBG). Sonderverträge nach § 71 L-VBG können abweichen. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
@@ -19,12 +19,13 @@ machen. Sie sind seit zwei Jahren und elf Monaten dabei. Lässt das Gesetz eine 
 **Antwort:** Nein. Nötig sind drei Jahre Dienstverhältnis; nur für Ausbildungen zu einem Mangelberuf in den Spitälern der SALK
 reichen sechs Monate (§ 22a Abs 1 L-VBG). -/
 theorem frage_bildungsteilzeit_zu_frueh :
-    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dienstMonate := 35 } = some false := by decide +kernel
+    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dienstMonate := 35 } = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Teilzeit in
 /-- **Frage:** Sie waren beim Land Salzburg sechs Wochen ununterbrochen krank, sind jetzt dienstfähig und wollen bei 40 Stunden
 mit halber Zeit wieder einsteigen. Die Arbeitsmedizin empfiehlt es, ein Plan liegt vor, das Entgelt bleibt über der
-Geringfügigkeitsgrenze und Sie sind schon länger als drei Monate dabei. Kann das vereinbart werden, wenn keine wichtigen
+Geringfügigkeitsgrenze, Sie waren vor Beginn des Krankenstands schon drei Monate im Dienst und es gab noch keine
+Wiedereingliederungsteilzeit. Kann das vereinbart werden, wenn keine wichtigen
 dienstlichen Interessen entgegenstehen?
 **Antwort:** Ja. In Salzburg darf eine Wiedereingliederungsteilzeit dann vereinbart werden (§ 22b L-VBG). Einen Anspruch darauf
 gibt der Satz nicht. -/
@@ -56,14 +57,14 @@ open AustrianLawLean.SbgLVBG.Karenz in
 und arbeiten beim Land Salzburg. Haben Sie Anspruch auf Pflegekarenzurlaub nach § 38?
 **Antwort:** Nein. In Salzburg braucht es Stufe 3; ab Stufe 1 genügt nur bei Demenz oder bei Minderjährigen (§ 38 Abs 1 Z 2 und 3
 L-VBG). -/
-theorem frage_pflege_stufe : anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 2 = some false := by decide +kernel
+theorem frage_pflege_stufe : anspruchAngehoerige ⟨2026, 3, 1⟩ true true true false 2 2 0 false = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Auszeiten in
 /-- **Frage:** Sie sind seit sechs Jahren beim Land Salzburg und wollen innerhalb einer fünfjährigen Rahmenzeit schon nach einem
 Jahr für ein Jahr freigestellt werden. Geht das?
 **Antwort:** Nein. In Salzburg darf die Freistellung bei einer fünfjährigen Rahmenzeit erst nach zwei Jahren Dienstleistungszeit
 beginnen (§ 41a Abs 2 L-VBG). -/
-theorem frage_sabbatical_zu_frueh : rahmenzeitPlan ⟨2026, 3, 1⟩ 72 5 12 12 .nein = some .nein := by decide +kernel
+theorem frage_sabbatical_zu_frueh : rahmenzeitPlan ⟨2026, 3, 1⟩ 72 5 12 12 false .nein = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Entgelt in
 /-- **Frage:** Sie nehmen in Salzburg beim Land (altes Dienstverhältnis, Abschnitt 8) ein Jahr Freistellung in einer fünfjährigen
@@ -82,9 +83,10 @@ theorem frage_hospiz_neun :
 
 open AustrianLawLean.SbgLVBG.Entgelt in
 /-- **Frage:** Sie haben beim Land Salzburg ein altes Dienstverhältnis (vor 2016, ohne Wechsel ins neue Gehaltsgesetz), Ihr
-Vorrückungsstichtag ist der 1. Februar 2022. Rücken Sie das zweite Mal schon am 1. Jänner 2026 vor?
+Vorrückungsstichtag ist der 1. Februar 2022, es gibt keine Zeiten, die nicht zählen, und die alte Fassung von 2003 gilt für Sie
+nicht. Rücken Sie das zweite Mal schon am 1. Jänner 2026 vor?
 **Antwort:** Ja. In Salzburg zählt die Frist, die bis Ende Jänner 2026 läuft, noch zum 1. Jänner (§ 53 Abs 3 L-VBG, gelesen als
 Nachfrist zum Vorrückungstermin). -/
-theorem frage_vorrueckung : vorrueckungstermin ⟨2022, 2, 1⟩ 2 = some ⟨2026, 1, 1⟩ := by decide +kernel
+theorem frage_vorrueckung : vorrueckungstermin ⟨2022, 2, 1⟩ 2 false false = some ⟨2026, 1, 1⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
