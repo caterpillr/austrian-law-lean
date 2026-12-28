@@ -155,7 +155,8 @@ def verordnungGilt (wirksam : Datum) (rechtskraft : Option Datum) (s : Datum) : 
   else if s = wirksam.plusJahre 5 then offen
   else nein
 
-/-- Woraus die Sperre folgt. -/
+/-- Woraus die Sperre folgt. Angenommen ist, dass die Grundfläche von der Verordnung bzw. nach der Rechtskraft vom Bauvorhaben
+    betroffen ist (Abs 1 und 8); das prüft das Modell nicht. -/
 structure Sperre where
   /-- Die Straße (Abs 9: öffentliche Wege und Privatstraßen ohne Feststellung sind nicht erfasst). -/
   strasse : Strasse

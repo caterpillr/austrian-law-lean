@@ -5,7 +5,7 @@ import AustrianLawLean.NOeStrG.Wiederherstellung
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
 
 /-!
-# Fragen: Bausperre, Rückübereignung, Zufahrten und Anrainerpflichten an Straßen in Tirol, Salzburg, NÖ und OÖ
+# Fragen: Bausperre, Rückübereignung, Zufahrten und Bauwerke an Straßen in Tirol, Salzburg, NÖ und OÖ
 
 Beispielfragen an die Module `TirStrG.Bausperre`, `TirStrG.Enteignung`, `SbgStrG.Einmuendungen`, `NOeStrG.Wiederherstellung` und
 `OoeStrG.Bauwerksverfahren`. Die Antworten gelten im Modell (siehe Dateiköpfe); Tatsachen und Wertungen gibt der Aufrufer an.
@@ -39,10 +39,10 @@ theorem frage_tir_sperre_fuenf_jahre :
   decide
 
 open AustrianLawLean.TirStrG.Enteignung in
-/-- **Frage:** Mein enteignetes Grundstück bekomme ich zurück. Leben die Rechte, die durch die Enteignung erloschen sind (etwa ein
-    Fruchtgenuss eines Dritten), wieder auf?
-    **Antwort:** Nein, nach dem Tiroler Straßengesetz leben bei der Rückübereignung des Eigentums (§ 73 Abs 1 lit a) leben die nach § 71 Abs 4 erloschenen Rechte nicht wieder
-    auf (§ 73 Abs 2). Angenommen ist ein Ausspruch ab dem 1. Juni 2015. -/
+/-- **Frage:** Mein in Tirol für eine Straße enteignetes Grundstück bekomme ich zurück. Leben die Rechte, die durch die Enteignung
+    erloschen sind (etwa ein Fruchtgenuss eines Dritten), wieder auf?
+    **Antwort:** Nein, nach dem Tiroler Straßengesetz leben bei der Rückübereignung des Eigentums (§ 73 Abs 1 lit a) die nach § 71
+    Abs 4 erloschenen Rechte nicht wieder auf (§ 73 Abs 2). Angenommen ist ein Ausspruch ab dem 1. Juni 2015. -/
 theorem frage_tir_rechte_leben_nicht_auf :
     erloscheneRechteLebenAuf ⟨2020, 1, 1⟩ .eigentum = some false := by
   decide
@@ -79,10 +79,11 @@ theorem frage_noe_verkauf :
   decide
 
 open AustrianLawLean.NOeStrG.Wiederherstellung in
-/-- **Frage:** Kann ich heute durch langjährige Nutzung ein Wegerecht am Straßengrund einer Landesstraße neu ersitzen?
+/-- **Frage:** Kann ich heute durch langjährige Nutzung ein Wegerecht am Straßengrund einer niederösterreichischen Landesstraße neu
+    ersitzen?
     **Antwort:** Nein, an niederösterreichischen Landesstraßen ist die Ersitzung von Rechten an Straßengrund ausgeschlossen
-    (§ 13b Abs 5 NÖ Straßengesetz). Das Modell beurteilt Tage ab dem 1.
-    Jänner 2026. Ob jemand ein Recht schon früher ersessen hat, beurteilt es nicht. -/
+    (§ 13b Abs 5 NÖ Straßengesetz). Das Modell beurteilt Tage ab dem 1. Jänner 2026. Ob jemand
+    ein Recht schon früher ersessen hat, beurteilt es nicht. -/
 theorem frage_noe_ersitzung :
     ersitzungAusgeschlossen ⟨2026, 12, 1⟩ true .strassengrund = some true := by
   decide
