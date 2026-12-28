@@ -55,10 +55,13 @@ Keine: Die Abfragen der RIS-Rechtssätze zum Gesetz (VwGH, LVwG, VfGH, Justiz, 2
 
 ## Nicht modelliert
 
-* Verfahren und Vordrucke: Auskünfte und Behandlungsschein über § 4 Abs 1 hinaus, § 6 Abs 3, Formulare (§ 9 Abs 1), § 12.
+* § 3 Abs 2 und 4, § 7 Abs 2 (Anzeigepflicht nach § 78 StPO).
+* Verfahren und Vordrucke: aus § 4 ist nur festgelegt, wer als behandelnder Arzt gilt (Auskunftspflicht und Behandlungsschein
+  nicht); § 6 Abs 3, Formulare (§ 9 Abs 1), § 12.
 * § 13 Abs 1 Sätze 2 bis 4: Verständigung des Amtsarztes, sein Anwesenheitsrecht und die zeitliche Vorsorge (Ordnungspflichten ohne
   im Text genannte Rechtsfolge).
-* § 8 Abs 3, 4 und 6 (Niederschrift, Reinigung, Teilöffnung), § 13 Abs 2 und 3 über die Verweisung hinaus.
+* § 8 Abs 3, 4 und 6 (Niederschrift, Reinigung, Teilöffnung). Aus der Verweisung des § 13 Abs 2 ist nur der geeignete Raum
+  (§ 8 Abs 2) abgebildet; § 8 Abs 3 bis 5 (Niederschrift an die Bezirksverwaltungsbehörde, Unterbrechung) und § 13 Abs 3 nicht.
 * Die Höhe des Gebührensatzes nach dem Gemeindesanitätsgesetz ist eine Eingabe; die Vergütung für gerichtliche Obduktionen
   (§ 11 lit b) ist nicht modelliert.
 -/
@@ -263,9 +266,13 @@ def befundEmpfaenger (stichtag : Datum) (obduktion anzeigeErstattet : Bool) : Op
 
 /-! ## § 10: Aufbewahrung -/
 
-/-- § 10 Abs 3: letzter Tag der zehnjährigen Aufbewahrung für die Sammlung eines Jahres (Lesart im Kopf). -/
-def aufbewahrenBis (stichtag : Datum) (jahr : Nat) : Option Datum :=
-  ab inKraft1986 stichtag ⟨jahr + 10, 12, 31⟩
+/-- § 10 Abs 3: Ist die Sammlung des Jahres `jahr`, abgeschlossen am `abschluss`, am `tag` noch aufzubewahren? Zehn Jahre ab dem
+    Ende des Kalenderjahres: `ja`; ob erst ab dem späteren Abschluss zu zählen ist, sagt der Text nicht (dazwischen `offen`). -/
+def aufzubewahren (stichtag abschluss tag : Datum) (jahr : Nat) : Option Wertung :=
+  ab inKraft1986 stichtag <|
+    if Datum.le tag ⟨jahr + 10, 12, 31⟩ then .ja
+    else if Datum.le tag (abschluss.plusJahre 10) then .offen
+    else .nein
 
 /-! ## § 11: Vergütung -/
 
@@ -300,11 +307,12 @@ inductive Wille where
   | nichtErkennbar
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1: Darf obduziert werden (außerhalb öffentlicher Krankenanstalten)? `angehoerige` ist das Ergebnis der sinngemäßen
+/-- § 13 Abs 1 und Abs 2 mit § 8 Abs 2 Satz 1: Darf obduziert werden (außerhalb öffentlicher Krankenanstalten)? Ohne hiefür
+    geeigneten Raum nicht. `angehoerige` ist das Ergebnis der sinngemäßen
     Anwendung des § 15 Abs 1 zweiter Satz (`Bestimmung.bestimmung` mit der Zustimmung der berufenen Gruppe): `ja` = sie stimmt zu. -/
-def privatObduktion (stichtag : Datum) (arztBerechtigt : Bool) (wille : Wille) (angehoerige : Wertung) : Option Wertung :=
+def privatObduktion (stichtag : Datum) (arztBerechtigt geeigneterRaum : Bool) (wille : Wille) (angehoerige : Wertung) : Option Wertung :=
   ab inKraft1986 stichtag <|
-    if !arztBerechtigt then .nein else
+    if !arztBerechtigt || !geeigneterRaum then .nein else
     match wille with
     | .erklaertDafuer => .ja
     | .erklaertDagegen => .nein
@@ -386,7 +394,9 @@ theorem obduktion_faelle :
     befundEmpfaenger ⟨2026, 1, 1⟩ false true = some [.bestattungssorge, .amtsarzt] ∧
     befundEmpfaenger ⟨2026, 1, 1⟩ true false = some [.bestattungssorge, .amtsarzt] ∧
     befundEmpfaenger ⟨2026, 1, 1⟩ true true = some [.bestattungssorge, .amtsarzt, .anzeigenderTotenbeschauer] ∧
-    aufbewahrenBis ⟨2026, 1, 1⟩ 2026 = some ⟨2036, 12, 31⟩ := by decide
+    aufzubewahren ⟨2026, 1, 1⟩ ⟨2027, 1, 31⟩ ⟨2036, 12, 31⟩ 2026 = some .ja ∧
+    aufzubewahren ⟨2026, 1, 1⟩ ⟨2027, 1, 31⟩ ⟨2037, 1, 31⟩ 2026 = some .offen ∧
+    aufzubewahren ⟨2026, 1, 1⟩ ⟨2027, 1, 31⟩ ⟨2037, 2, 1⟩ 2026 = some .nein := by decide
 
 /-- **§ 11:** Für den von der Gemeinde bestellten Arzt gilt ab 1. April 2023 das Doppelte, davor das 3,5-fache des Tarifs, für
     Amts- und Sprengelärzte stets der einfache Tarif. -/
@@ -413,18 +423,19 @@ theorem stadt_abgeltung :
 /-- **§ 13 Abs 1:** Ohne berechtigten Arzt oder gegen den erklärten Willen ist die Obduktion nie zulässig, gleich was die
     Angehörigen sagen. -/
 theorem obduktion_gegen_willen (d : Datum) (arzt : Bool) (a w : Wertung) (hd : Datum.le inKraft1986 d = true) :
-    privatObduktion d arzt .erklaertDagegen a = some .nein ∧ privatObduktion d false .erklaertDafuer w = some .nein := by
+    privatObduktion d arzt true .erklaertDagegen a = some .nein ∧ privatObduktion d false true .erklaertDafuer w = some .nein := by
   cases arzt <;> simp [privatObduktion, ab, hd]
 
-example : privatObduktion ⟨2026, 1, 1⟩ true .erklaertDagegen .ja = some .nein :=
+example : privatObduktion ⟨2026, 1, 1⟩ true true .erklaertDagegen .ja = some .nein :=
   (obduktion_gegen_willen _ _ _ .ja (by decide)).1
 
 theorem obduktion_wille_faelle :
-    privatObduktion ⟨2026, 1, 1⟩ true .erklaertDafuer .nein = some .ja ∧
-    privatObduktion ⟨2026, 1, 1⟩ true .erkennbarDafuer .ja = some .offen ∧
-    privatObduktion ⟨2026, 1, 1⟩ true .erkennbarDagegen .ja = some .nein ∧
-    privatObduktion ⟨2026, 1, 1⟩ true .nichtErkennbar .ja = some .ja ∧
-    privatObduktion ⟨2026, 1, 1⟩ true .nichtErkennbar .nein = some .nein ∧
-    privatObduktion ⟨1986, 9, 30⟩ true .erklaertDafuer .ja = none := by decide
+    privatObduktion ⟨2026, 1, 1⟩ true true .erklaertDafuer .nein = some .ja ∧
+    privatObduktion ⟨2026, 1, 1⟩ true false .erklaertDafuer .ja = some .nein ∧
+    privatObduktion ⟨2026, 1, 1⟩ true true .erkennbarDafuer .ja = some .offen ∧
+    privatObduktion ⟨2026, 1, 1⟩ true true .erkennbarDagegen .ja = some .nein ∧
+    privatObduktion ⟨2026, 1, 1⟩ true true .nichtErkennbar .ja = some .ja ∧
+    privatObduktion ⟨2026, 1, 1⟩ true true .nichtErkennbar .nein = some .nein ∧
+    privatObduktion ⟨1986, 9, 30⟩ true true .erklaertDafuer .ja = none := by decide
 
 end AustrianLawLean.SbgLBG.Totenbeschau

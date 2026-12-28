@@ -27,7 +27,8 @@ Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 1000
 
 ## Geltungsbeginn
 
-Jede Funktion nennt den Beginn der geprüften Fassung und gibt davor `none`: § 27 ab 1. September 2009, §§ 24 und 25 ab
+Die Funktionen mit Stichtag nennen den Beginn der geprüften Fassung und geben davor `none` (`fristTag`, `covidBeruehrt` und
+`altesRechtEnde` sind Hilfsrechnungen ohne Stichtag): § 27 ab 1. September 2009, §§ 24 und 25 ab
 28. Dezember 2009 (§ 49 Abs 1), §§ 21 Abs 4, 26 und 28 ab 1. Jänner 1994 (§ 48 Abs 2), § 36 Abs 2 ab 1. September 2006, die übrigen ab 1. Oktober 1986.
 Für Anträge, die vor dem 28. Dezember 2009 eingebracht wurden, beginnt die Entscheidungsfrist des § 25 Abs 3a an diesem Tag
 (§ 49 Abs 1). Vor 2006 durften die Gebühren den jährlichen Aufwand nur einfach decken; vor 1994 gab es auf geschlossenen Friedhöfen
@@ -43,7 +44,10 @@ Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 
   Feiertag auf den nächsten Werktag rückt, entscheidet der Text nicht: bis zum rechnerischen Tag ist die Frist offen, nach dem
   verschobenen abgelaufen, dazwischen `offen`.
 * § 25 Abs 3a in der COVID-Zeit 2020: Ob und um wie viel die Entscheidungsfrist verlängert war, rechnet das Modell nicht (die
-  COVID-Regel ist hier nicht gelesen); berührt die Frist den Zeitraum 22. März bis 30. April 2020, wird ein `ja` zu `offen`.
+  COVID-Regel ist hier nicht gelesen); berührt die (auch verschoben gerechnete) Frist den Zeitraum 22. März bis 30. April 2020, wird
+  ein `ja` zu `offen`.
+* § 27 lit c und e in der COVID-Zeit 2020: Die Regeln über unterbrochene Fristen bei Gericht und Behörde sind hier nicht gelesen;
+  berührt die Frist den Zeitraum, wird aus „verspätet“ `offen`.
 * § 25 Abs 3a: Das Modell setzt voraus, dass der Antrag vollständig und wirksam eingebracht ist.
 * § 44 Abs 3: Ist von den beiden Anlagen (eigene Konfession, Gemeinde) genau eine vorhanden, lässt der Satzbau beide Lesarten zu
   (`offen`).
@@ -117,9 +121,10 @@ def bewilligungErteilbar (stichtag : Datum) (v : Vorhaben) (bedenken widerspruch
     | .auflassung => und (nicht bedenken) .offen
     | _ => und (und (nicht bedenken) (nicht widerspruch)) .offen
 
-/-- § 25 Abs 1 letzter Satz: „Friedhöfe und Urnenhaine müssen eingefriedet sein.“ -/
-def einfriedungNoetig (stichtag : Datum) (a : Anlage) : Option Bool :=
-  ab inKraft24 stichtag (a == .friedhof || a == .urnenhain)
+/-- § 25 Abs 1 letzter Satz: „Friedhöfe und Urnenhaine müssen eingefriedet sein.“
+    Zu Feuerbestattungsanlage und Urnenhalle sagt der Satz nichts (`offen`). -/
+def einfriedungNoetig (stichtag : Datum) (a : Anlage) : Option Wertung :=
+  ab inKraft24 stichtag (if a == .friedhof || a == .urnenhain then .ja else .offen)
 
 inductive Behoerde where
   | landesregierung
@@ -137,8 +142,12 @@ def fristTag (eingang : Datum) : Datum :=
   (if Datum.lt eingang inKraft24 then inKraft24 else eingang).plusMonate 3
 
 /-- Berührt die Frist die Zeit vom 22. März bis 30. April 2020, in der die COVID-19-Fristenregeln des Verwaltungsverfahrens galten? -/
+def covidZeit (beginn ende : Datum) : Bool :=
+  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Fristende.fristendeAvg33 ende)
+
+/-- § 25 Abs 3a: `covidZeit` für die Entscheidungsfrist. -/
 def covidBeruehrt (eingang : Datum) : Bool :=
-  Datum.le eingang ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristTag eingang)
+  covidZeit eingang (fristTag eingang)
 
 /-- § 25 Abs 3a: Gilt die Bewilligung am `tag` als erteilt, wenn bis dahin kein Bescheid erlassen wurde (`bescheid = none`) oder
     erst am `b` (`some b`)? `none` vor dem 28. Dezember 2009. Berührt die Frist die COVID-Zeit 2020, wird aus `ja` `offen`. -/
@@ -178,7 +187,9 @@ def enteignungZulaessig (stichtag : Datum) (erforderlich : Wertung) : Option Wer
 
 /-- § 27 lit c: Ist der Antrag auf gerichtliche Festsetzung der Entschädigung am `tag` noch rechtzeitig? Ein Jahr nach Zustellung. -/
 def gerichtsantragRechtzeitig (zustellung tag : Datum) : Option Wertung :=
-  ab inKraft21 zustellung (rechtzeitigMitOderOhneVerschiebung (zustellung.plusJahre 1) tag)
+  ab inKraft21 zustellung <|
+    let w := rechtzeitigMitOderOhneVerschiebung (zustellung.plusJahre 1) tag
+    if covidZeit zustellung (zustellung.plusJahre 1) && w == .nein then .offen else w
 
 inductive Aufhebungsberechtigt where
   | rechtsperson
@@ -196,7 +207,7 @@ def aufhebungsbegehren (bezug tag : Datum) (vollzogen gezahlt : Bool) : Option A
     if vollzogen || gezahlt then .offen else
     match rechtzeitigMitOderOhneVerschiebung (bezug.plusJahre 3) tag with
     | .ja => .rechtsperson
-    | .nein => .enteigneter
+    | .nein => if covidZeit bezug (bezug.plusJahre 3) then .offen else .enteigneter
     | .offen => .offen
 
 /-! ## § 28: Anlagen der Gemeinden -/
@@ -253,7 +264,8 @@ def hallenTage (stichtag : Datum) (tage behoerdlichUeberUeblich : Nat) : Option 
 inductive Gebuehr where
   | grabstelle
   | beisetzung
-  | enterdigung
+  /-- `behoerdlich`: Die Ausgrabung erfolgt auf behördliche Anordnung (§ 40 Satz 2: dann keine Gebühr). -/
+  | enterdigung (behoerdlich : Bool)
   | leichenhalle
   deriving DecidableEq, Repr
 
@@ -262,28 +274,33 @@ inductive Entstehung where
   | erfolgteBeisetzung
   | vorlageDerBewilligung
   | beginnDerBenutzung
+  | keineGebuehr
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1: Wann entsteht die Gebührenschuld? -/
+/-- §§ 40 Satz 2 und 42 Abs 1: Wann entsteht die Gebührenschuld? -/
 def schuldEntsteht (stichtag : Datum) (g : Gebuehr) : Option Entstehung :=
   ab inKraft1986 stichtag <|
     match g with
     | .grabstelle => .verleihungOderErneuerung
     | .beisetzung => .erfolgteBeisetzung
-    | .enterdigung => .vorlageDerBewilligung
+    | .enterdigung false => .vorlageDerBewilligung
+    | .enterdigung true => .keineGebuehr
     | .leichenhalle => .beginnDerBenutzung
 
 inductive Schuldner where
   | antragsteller
   | benutzungsberechtigter
   | bestattungsSorgepflichtiger
+  /-- Es ist keine Gebühr zu entrichten. -/
+  | niemand
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 2: Wer schuldet die Gebühr? -/
+/-- §§ 40 Satz 2 und 42 Abs 2: Wer schuldet die Gebühr? -/
 def schuldner (stichtag : Datum) (g : Gebuehr) (berechtigterWirdSelbstBestattet : Bool) : Option Schuldner :=
   ab inKraft1986 stichtag <|
     match g with
     | .grabstelle => .antragsteller
+    | .enterdigung true => .niemand
     | _ => if berechtigterWirdSelbstBestattet then .bestattungsSorgepflichtiger else .benutzungsberechtigter
 
 /-! ## §§ 44 und 45: Friedhofsordnung und Verbote -/
@@ -301,8 +318,9 @@ inductive Handlung where
   | tiereMitbringen
   | laermenOderRadfahren
   | drucksortenVerteilen
+  /-- Lit d: Feilbieten von Waren sowie Anbieten gewerblicher Dienste. -/
   | warenFeilbieten
-  | abraumAblagern
+  | abraumAblagern (aufBestimmtemPlatz : Bool)
   | gewerblicheArbeit (angemeldet : Bool)
   | rauchen (friedhofsbesucher : Bool)
   deriving DecidableEq, Repr
@@ -314,6 +332,7 @@ def verboten (stichtag : Datum) (h : Handlung) : Option Bool :=
     match h with
     | .gewerblicheArbeit a => !a
     | .rauchen b => b
+    | .abraumAblagern platz => !platz
     | _ => true
 
 /-! ## Sätze und Beispiele -/
@@ -326,7 +345,7 @@ theorem anlagen_faelle :
     bewilligungErteilbar ⟨2026, 1, 1⟩ .erweiterung .nein .ja = some .nein ∧
     bewilligungErteilbar ⟨2026, 1, 1⟩ .auflassung .nein .ja = some .offen ∧
     bewilligungErteilbar ⟨2026, 1, 1⟩ .errichtung .nein .nein = some .offen ∧
-    einfriedungNoetig ⟨2026, 1, 1⟩ .urnenhain = some true ∧ einfriedungNoetig ⟨2026, 1, 1⟩ .urnenhalle = some false ∧
+    einfriedungNoetig ⟨2026, 1, 1⟩ .urnenhain = some .ja ∧ einfriedungNoetig ⟨2026, 1, 1⟩ .urnenhalle = some .offen ∧
     behoerde ⟨2026, 1, 1⟩ .feuerbestattung false false = some .landesregierung ∧
     behoerde ⟨2026, 1, 1⟩ .friedhof true true = some .landesregierung ∧
     behoerde ⟨2026, 1, 1⟩ .friedhof true false = some .bezirksverwaltungsbehoerde ∧
@@ -347,6 +366,14 @@ example : fiktion ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ none = some .ja :=
 theorem fiktion_covid :
     fiktion ⟨2020, 2, 10⟩ ⟨2020, 6, 1⟩ none = some .offen ∧ fiktion ⟨2020, 2, 10⟩ ⟨2020, 5, 8⟩ none = some .nein := by
   decide +kernel
+
+/-- Antrag 21. Dezember 2019: Das rechnerische Ende (Samstag, 21. März 2020) liegt vor der COVID-Zeit, das verschobene darin. -/
+theorem fiktion_covid_verschoben : fiktion ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ none = some .offen := by decide +kernel
+
+/-- § 27 lit c und e in der COVID-Zeit 2020: „verspätet“ wird `offen`. -/
+theorem enteignung_covid :
+    gerichtsantragRechtzeitig ⟨2019, 4, 1⟩ ⟨2020, 4, 2⟩ = some .offen ∧
+    aufhebungsbegehren ⟨2017, 4, 3⟩ ⟨2020, 4, 6⟩ false false = some .offen := by decide +kernel
 
 /-- Grenzen: Antrag 2. März 2026 (Ende 2. Juni 2026, Dienstag); Antrag 28. Februar 2026 (Ende 28. Mai, Donnerstag); Antrag 14. März 2026
     (Ende 14. Juni, ein Sonntag: am 15. Juni `offen`, ab 16. Juni eingetreten). Ein Altantrag
@@ -411,7 +438,9 @@ theorem gebuehren_faelle :
     hallenTage ⟨2026, 1, 1⟩ 7 3 = some 4 ∧ hallenTage ⟨2026, 1, 1⟩ 3 3 = some 0 ∧ hallenTage ⟨2026, 1, 1⟩ 2 3 = none ∧
     schuldEntsteht ⟨2026, 1, 1⟩ .grabstelle = some .verleihungOderErneuerung ∧
     schuldEntsteht ⟨2026, 1, 1⟩ .beisetzung = some .erfolgteBeisetzung ∧
-    schuldEntsteht ⟨2026, 1, 1⟩ .enterdigung = some .vorlageDerBewilligung ∧
+    schuldEntsteht ⟨2026, 1, 1⟩ (.enterdigung false) = some .vorlageDerBewilligung ∧
+    schuldEntsteht ⟨2026, 1, 1⟩ (.enterdigung true) = some .keineGebuehr ∧
+    schuldner ⟨2026, 1, 1⟩ (.enterdigung true) false = some .niemand ∧
     schuldEntsteht ⟨2026, 1, 1⟩ .leichenhalle = some .beginnDerBenutzung ∧
     schuldner ⟨2026, 1, 1⟩ .grabstelle true = some .antragsteller ∧
     schuldner ⟨2026, 1, 1⟩ .beisetzung false = some .benutzungsberechtigter ∧
@@ -426,7 +455,8 @@ theorem ordnung_faelle :
     zulassungsPflicht ⟨2026, 1, 1⟩ false true true = some .nein ∧ zulassungsPflicht ⟨2026, 1, 1⟩ false true false = some .offen ∧
     zulassungsPflicht ⟨2026, 1, 1⟩ false false true = some .offen ∧
     verboten ⟨2026, 1, 1⟩ .tiereMitbringen = some true ∧ verboten ⟨2026, 1, 1⟩ (.rauchen false) = some false ∧
-    verboten ⟨2026, 1, 1⟩ (.rauchen true) = some true ∧ verboten ⟨2026, 1, 1⟩ (.gewerblicheArbeit true) = some false ∧
+    verboten ⟨2026, 1, 1⟩ (.rauchen true) = some true ∧
+    verboten ⟨2026, 1, 1⟩ (.abraumAblagern false) = some true ∧ verboten ⟨2026, 1, 1⟩ (.abraumAblagern true) = some false ∧ verboten ⟨2026, 1, 1⟩ (.gewerblicheArbeit true) = some false ∧
     verboten ⟨2026, 1, 1⟩ (.gewerblicheArbeit false) = some true := by decide
 
 end AustrianLawLean.SbgLBG.Anlagen

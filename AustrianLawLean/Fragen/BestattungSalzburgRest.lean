@@ -19,14 +19,14 @@ abholen, wenn ein Arzt schriftlich den Tod und eine zweifellos natürliche Ursac
 Krankheiten schreibt?
 **Antwort:** Nein. Die Bestätigung muss auch erklären, dass der Tod nicht auf einer meldepflichtigen Erkrankung beruht. Mit
 vollständiger Bestätigung geht es, aber nur in die nächstgelegene geeignete Leichenhalle; nach einem plötzlichen oder gewaltsamen Tod
-nur, wenn zusätzlich ein wichtiger Grund das Verändern der Lage gebietet. -/
+nur, wenn zusätzlich ein wichtiger Grund das Verändern der Lage gebietet; dasselbe gilt bei Verdacht auf fremdes Verschulden. -/
 theorem frage_transport_vor_beschau :
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, false⟩ true false .nein = some .nein ∧
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true false .nein = some .ja ∧
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ false false .nein = some .nein ∧
     transportVorBeschau ⟨2026, 5, 4⟩ ⟨true, true, true, true⟩ true true .nein = some .nein := by decide
 
-/-- **Frage:** Ein Angehöriger ist in Ihrer gemeinsamen Wohnung gestorben. Muss der Vermieter den Tod dem Totenbeschauer melden,
+/-- **Frage:** Ein Angehöriger ist in Salzburg in Ihrer gemeinsamen Wohnung gestorben. Muss der Vermieter den Tod dem Totenbeschauer melden,
 obwohl Sie als Angehörige dort wohnen?
 **Antwort:** Nein. Die Pflicht trifft zuerst die Angehörigen im gemeinsamen Haushalt; Wohnungsinhaber und Hausbesitzer kommen erst
 dran, wenn keine früher genannte Person da ist. -/
@@ -34,7 +34,7 @@ theorem frage_anzeige :
     anzeigepflichtig ⟨2026, 5, 4⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) :=
   anzeige_reihenfolge _ _ (by decide) rfl
 
-/-- **Frage:** Sie möchten einen verstorbenen Angehörigen bis zum Begräbnis zu Hause aufbahren. Darf der Totenbeschauer die
+/-- **Frage:** Sie möchten einen verstorbenen Angehörigen in Salzburg bis zum Begräbnis zu Hause aufbahren. Darf der Totenbeschauer die
 Zustimmung verweigern, nur weil er das unpassend findet?
 **Antwort:** Nein. Er darf nur bei sanitätspolizeilichen Bedenken ablehnen. Ohne seine Zustimmung geht es aber nicht. -/
 theorem frage_aufbahrung :
@@ -55,7 +55,8 @@ theorem frage_hallengebuehr : hallenTage ⟨2026, 5, 4⟩ 7 3 = some 4 := by dec
 /-- **Frage:** Braucht man in Salzburg eine Bewilligung, um eine enterdigte Leiche von einem Friedhof in eine weiter entfernte
 Gemeinde zu überführen?
 **Antwort:** Offen. Innerhalb der eigenen und der angrenzenden Gemeinden verlangt das Gesetz die Bewilligung ausdrücklich. Für
-weitere Strecken verweist es auf eine Regel, die seit 2004 selbst keine Bewilligung mehr vorsieht. -/
+weitere Strecken verweist es auf eine Regel, die seit 2004 selbst keine Bewilligung mehr vorsieht. Das Ausgraben selbst braucht
+immer eine Bewilligung, außer eine Behörde hat es angeordnet. -/
 theorem frage_ueberfuehrung_enterdigt :
     bewilligungNachEnterdigung ⟨2026, 5, 4⟩ true = some .ja ∧ bewilligungNachEnterdigung ⟨2026, 5, 4⟩ false = some .offen := by decide
 
