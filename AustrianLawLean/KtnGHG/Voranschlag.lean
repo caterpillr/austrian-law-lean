@@ -62,8 +62,10 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
   gelegen; wird am siebenten Tag selbst beschlossen, ist es `offen`.
 * **Verfügungs- und Verstärkungsmittel ab 2022:** § 11 und § 14 Abs 2 verlangen einen Betrag aus den Zahlen von zwei Jahren
   davor, Art. V Abs 3 eine Untergrenze aus 2019. Liegt diese über dem Prozentsatz, verlangt der Text beides zugleich; das Modell
-  gibt `offen`, wenn der veranschlagte Betrag der Betrag von 2019 ist oder dem Prozentsatz (§ 11) bzw. der Höchstgrenze (§ 14)
-  genügt, sonst `nein`.
+  gibt bei § 11 `offen`, wenn der veranschlagte Betrag mindestens so hoch wie der von 2019 ist (Art. V Abs 3 sagt „mindestens“;
+  Lesart: diese Übergangsregel geht § 11 Abs 1 vor) oder dem Prozentsatz entspricht, sonst `nein`. Bei § 14 Abs 2 gibt es `offen`
+  für den Betrag von 2019 und für Beträge bis zur Höchstgrenze, sonst `nein`. Die dritte Lesart, dass Art. V Abs 3 auch dort
+  höhere Beträge zulässt, führt das Modell nicht: § 14 Abs 2 sagt „darf … nicht überschreiten“.
 * **Deckungsfähigkeit:** „Für Abschnitte“ kann die Deckung innerhalb eines Abschnitts oder auch zwischen Abschnitten meinen.
 * **Zwölftel:** Ob termingemäße Verpflichtungen den Spielraum der übrigen Ausgaben mit aufbrauchen, sagt § 10 Abs 2 nicht.
 
@@ -77,8 +79,10 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 
 ## Nicht modelliert
 
-§ 2 (Form nach der VRV 2015), § 3 (wirtschaftliche Unternehmungen im Detailnachweis), § 5 (Grundsätze), § 7 (Bindung an den
-Zweck, soweit nicht in § 13), § 9 (Bestandteile, Kataloge), § 12 (Dienstbezüge), §§ 17 bis 20 (Vorlagen), § 21 Abs 3 und 4.
+§ 2 (Form nach der VRV 2015), § 3 (wirtschaftliche Unternehmungen im Detailnachweis), § 4, § 5 (Grundsätze), § 7 (Bindung an den
+Zweck, soweit nicht in § 13; Abs 3: Verpflichtungen nur mit Deckung im Voranschlag oder mit Zustimmung), § 9 (Bestandteile,
+Kataloge), § 12 (Dienstbezüge), §§ 17 bis 20 (Vorlagen), § 21 Abs 3 und 4, §§ 22 bis 28 (darunter die Sperre nach § 24, die
+Ausgaben zusätzlich sperren kann), §§ 47 bis 50, § 52 Abs 1 bis 5.
 -/
 
 -- Modultabelle: §§ 1, 6, 8, 10, 11, 13, 14, 21 K-GHG samt Art. V Abs 2 und 3 der Anlage | `verfuegungsmittel_widerspruch_offen`, `zwoelftel_genau`, `nachtrag_nach_dezember_nie`
@@ -119,14 +123,17 @@ example : auflageVorBeschluss .gemeinde 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩
     auflageVorBeschluss .gemeinde 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 6⟩ = some .nein ∧
     auflageVorBeschluss .klagenfurtOderVillach 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ = none := by decide +kernel
 
-/-- § 6 Abs 1: Ist der Voranschlag so rechtzeitig beschlossen, dass er mit Beginn des Finanzjahres wirksam werden kann? Der
-Beschluss muss vor dem 1. Jänner liegen und die Verordnung (`inkraft`) spätestens an diesem Tag in Kraft treten; ein später
-Beschluss mit Rückwirkung genügt nicht. -/
+/-- § 6 Abs 1: Ist der Voranschlag so rechtzeitig beschlossen, dass er mit Beginn des Finanzjahres wirksam werden kann? Ein
+Beschluss ab dem 1. Jänner ist zu spät. Wird davor beschlossen, tritt die Verordnung (`inkraft`) aber erst später in Kraft, ist
+es `offen`: Der Satz sagt nicht, ob eine späte Kundmachung den Beschluss verspätet macht. -/
 def rechtzeitigBeschlossen (t : Traeger) (finanzjahr : Nat) (beschluss inkraft : Datum) : Option Wertung :=
-  ab2020 t finanzjahr (Wertung.ofBool (Datum.lt beschluss ⟨finanzjahr, 1, 1⟩ && Datum.le inkraft ⟨finanzjahr, 1, 1⟩))
+  ab2020 t finanzjahr
+    (if Datum.lt beschluss ⟨finanzjahr, 1, 1⟩ then
+      (if Datum.le inkraft ⟨finanzjahr, 1, 1⟩ then .ja else .offen)
+     else .nein)
 
 example : rechtzeitigBeschlossen .gemeinde 2027 ⟨2026, 12, 15⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-    rechtzeitigBeschlossen .gemeinde 2027 ⟨2026, 12, 15⟩ ⟨2027, 1, 2⟩ = some .nein ∧
+    rechtzeitigBeschlossen .gemeinde 2027 ⟨2026, 12, 15⟩ ⟨2027, 1, 2⟩ = some .offen ∧
     rechtzeitigBeschlossen .gemeinde 2027 ⟨2027, 3, 15⟩ ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
 
 /-- § 8 Abs 1: Ist ein Nachtragsvoranschlag zu beschließen? Wesentliche Veränderung des Voranschlags oder drohende wesentliche
@@ -137,10 +144,10 @@ def nachtragNoetig (wesentlichVeraendert stoerungDroht : Wertung) : Wertung := w
 theorem stoerung_genuegt_fuer_nachtrag (a : Wertung) : nachtragNoetig a .ja = .ja := by cases a <;> decide
 
 /-- § 8 Abs 1 und 2: Ist der Nachtrag so beschlossen, dass er spätestens am 1. Dezember des laufenden Finanzjahres in Kraft
-treten kann? Beschluss und Inkrafttreten dürfen nicht nach diesem Tag liegen; ein Nachtrag für ein anderes als das laufende
-Jahr ist unzulässig. -/
+treten kann? Beschluss und Inkrafttreten liegen im Finanzjahr und nicht nach diesem Tag; ein Nachtrag darf nur für das laufende
+Finanzjahr beschlossen werden. -/
 def nachtragRechtzeitig (t : Traeger) (finanzjahr : Nat) (beschluss inkraft : Datum) : Option Wertung :=
-  ab2020 t finanzjahr (Wertung.ofBool (inkraft.jahr = finanzjahr && Datum.le beschluss ⟨finanzjahr, 12, 1⟩
+  ab2020 t finanzjahr (Wertung.ofBool (beschluss.jahr = finanzjahr && inkraft.jahr = finanzjahr && Datum.le beschluss ⟨finanzjahr, 12, 1⟩
     && Datum.le inkraft ⟨finanzjahr, 12, 1⟩))
 
 /-- Nach dem 1. Dezember tritt ein Nachtrag nie rechtzeitig in Kraft. -/
@@ -154,7 +161,8 @@ theorem nachtrag_nach_dezember_nie (t : Traeger) (j : Nat) (b d : Datum) (h : Da
 example : nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2027, 12, 1⟩ = some .ja ∧
     nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2027, 12, 2⟩ = some .nein ∧
     nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 2⟩ ⟨2027, 12, 1⟩ = some .nein ∧
-    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2028, 1, 5⟩ = some .nein := by decide +kernel
+    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2028, 1, 5⟩ = some .nein ∧
+    nachtragRechtzeitig .gemeinde 2027 ⟨2026, 11, 15⟩ ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
 
 /-! ## § 10: Voranschlagsprovisorium -/
 
@@ -207,7 +215,7 @@ def verfuegungsmittelRichtig (t : Traeger) (finanzjahr abschnitt92 betrag2019 ve
   ab2020 t finanzjahr
     (if finanzjahr ≤ 2021 then Wertung.ofBool (decide (veranschlagt = betrag2019))
      else if betrag2019 * 100 ≤ abschnitt92 * 1 then istProzent veranschlagt abschnitt92 1
-     else if veranschlagt = betrag2019 ∨ istProzent veranschlagt abschnitt92 1 ≠ .nein then .offen else .nein)
+     else if betrag2019 ≤ veranschlagt ∨ istProzent veranschlagt abschnitt92 1 ≠ .nein then .offen else .nein)
 
 /-- Liegt ein Prozent unter dem Betrag von 2019, ergibt kein veranschlagter Betrag ein `ja`. -/
 theorem verfuegungsmittel_widerspruch_offen (j b a v : Nat) (hj : 2022 ≤ j) (h : a < b * 100) :
@@ -226,7 +234,7 @@ example : verfuegungsmittelRichtig .gemeinde 2027 100000000 500000 1000000 = som
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1000000 = some .offen ∧
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1200000 = some .offen ∧
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 999999 = some .nein ∧
-    verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1200001 = some .nein ∧
+    verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1200001 = some .offen ∧
     verfuegungsmittelRichtig .gemeinde 2021 100000000 500000 500000 = some .ja ∧
     verfuegungsmittelRichtig .gemeinde 2021 100000000 500000 1000000 = some .nein ∧
     verfuegungsmittelRichtig .gemeinde 2022 100000000 500000 500000 = some .nein := by decide +kernel
@@ -252,14 +260,16 @@ example : verstaerkungsmittelRichtig .gemeinde 2027 100000000 500000 2000000 = s
     verstaerkungsmittelRichtig .klagenfurtOderVillach 2027 100000000 0 0 = none := by decide +kernel
 
 /-- § 11 Abs 2: Ist `anteil` der Anteil je berechtigter Person an zehn Prozent der Verfügungsmittel (`anzahl` Vizebürgermeister
-und Vorstandsmitglieder mit Aufgaben)? Ohne Aufteilung oder ohne berechtigte Person `none`. Ein Rest unter einem Cent je Person
-ist `offen`. -/
+und Vorstandsmitglieder mit Aufgaben)? Ohne Aufteilung oder ohne berechtigte Person `none`. Eine Abweichung unter einem Cent je
+Person (auf- oder abgerundet) ist `offen`. -/
 def anteilRichtig (aufgeteilt : Bool) (verfuegungsmittel anzahl anteil : Nat) : Option Wertung :=
   if aufgeteilt = false ∨ anzahl = 0 then none
   else some (if anteil * 10 * anzahl = verfuegungsmittel then .ja
-    else if anteil * 10 * anzahl < verfuegungsmittel ∧ verfuegungsmittel < (anteil + 1) * 10 * anzahl then .offen else .nein)
+    else if anteil * 10 * anzahl < verfuegungsmittel + 10 * anzahl ∧ verfuegungsmittel < anteil * 10 * anzahl + 10 * anzahl then .offen
+    else .nein)
 
 example : anteilRichtig true 1000000 4 25000 = some .ja ∧ anteilRichtig true 1000000 3 33333 = some .offen ∧
+    anteilRichtig true 2000000 3 66667 = some .offen ∧
     anteilRichtig true 1000000 4 25001 = some .nein ∧ anteilRichtig false 1000000 4 25000 = none ∧
     anteilRichtig true 1000000 0 0 = none := by decide
 

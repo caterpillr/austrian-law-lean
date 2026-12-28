@@ -210,9 +210,10 @@ example : kassenunterschied 1000 1000 = .keiner ∧ kassenunterschied 1000 999 =
     kassenunterschied 1000 1001 = .ueberschuss 1 := by decide
 
 /-- § 41 Abs 2 letzter Satz: Ein bis zum Ablauf des Finanzjahres nicht aufgeklärter Überschuss ist als Einzahlung zu
-vereinnahmen. `jahr` ist das Finanzjahr, `heute` der Tag. -/
-def ueberschussVereinnahmen (jahr : Nat) (aufgeklaert : Bool) (heute : Datum) : Bool :=
-  !aufgeklaert && Datum.lt ⟨jahr, 12, 31⟩ heute
+vereinnahmen. `jahr` ist das Finanzjahr, `bisJahresendeAufgeklaert` sagt, ob er bis zu dessen Ablauf aufgeklärt war, `heute` der
+Tag. -/
+def ueberschussVereinnahmen (jahr : Nat) (bisJahresendeAufgeklaert : Bool) (heute : Datum) : Bool :=
+  !bisJahresendeAufgeklaert && Datum.lt ⟨jahr, 12, 31⟩ heute
 
 example : ueberschussVereinnahmen 2027 false ⟨2027, 12, 31⟩ = false ∧ ueberschussVereinnahmen 2027 false ⟨2028, 1, 1⟩ = true ∧
     ueberschussVereinnahmen 2027 true ⟨2028, 1, 1⟩ = false := by decide +kernel

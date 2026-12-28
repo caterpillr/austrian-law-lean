@@ -20,6 +20,11 @@ Fassung vom 27. Dezember 2026, CC BY 4.0:
 * **Abs 5:** Genehmigungspflichtige Rechtsgeschäfte werden „auch Dritten gegenüber erst mit der Genehmigung rechtswirksam“.
 * **Abs 6 und 7:** investive Einzelvorhaben (Schwellen in `KtnGHG.Investition.genehmigungspflichtig`).
 
+## Anwendungsbereich
+
+Die K-AGO gilt nicht für Klagenfurt am Wörthersee und Villach (eigene Stadtrechte). `genehmigungNoetig`, `zuVersagen` und
+`vorhabenZuVersagen` haben keinen Träger und setzen eine andere Gemeinde voraus.
+
 ## Geltungsbeginn
 
 Ab dem 1. Jänner 2023; für frühere Tage `none`. Die ältere Fassung (bis 31. Dezember 2022, `LKT40013228`) unterschied sich in
@@ -36,7 +41,7 @@ Abs 1 lit d, Abs 1a, Abs 2 lit b und Abs 4 Z 1 und 4 und ist nicht modelliert.
 
 ## Befunde
 
-* **Förderdarlehen und der Kontokorrentrahmen brauchen keine Genehmigung (`foerderdarlehen_frei`).** Die Überziehung ist aber
+* **Förderdarlehen und der Kontokorrentrahmen brauchen keine Genehmigung (`foerderdarlehen_frei`, `kontokorrent_frei`).** Die Überziehung ist aber
   durch § 37 Abs 2 K-GHG begrenzt (`KtnGHG.Kasse.kontokorrentZulaessig`).
 * **Eine unbefristete Haftung ist zu versagen (`haftung_unbefristet_versagt`)**, gleich wie die übrigen Umstände sind.
 
@@ -79,6 +84,10 @@ def genehmigungNoetig (g : Geschaeft) (stichtag : Datum) : Option Bool :=
 /-- Ein Förderdarlehen braucht keine Genehmigung. -/
 theorem foerderdarlehen_frei (l k : Bool) : genehmigungNoetig (.darlehen l true k) ⟨2027, 3, 1⟩ = some false := by
   cases l <;> cases k <;> decide +kernel
+
+/-- Auch der Kontokorrentrahmen allein braucht keine Genehmigung (§ 104 Abs 2 lit b). -/
+theorem kontokorrent_frei (l f : Bool) : genehmigungNoetig (.darlehen l f true) ⟨2027, 3, 1⟩ = some false := by
+  cases l <;> cases f <;> decide +kernel
 
 /-- Eine Haftung braucht immer die Genehmigung (seit 2023). -/
 theorem haftung_immer (stichtag : Datum) (h : Datum.le ⟨2023, 1, 1⟩ stichtag = true) : genehmigungNoetig .haftung stichtag = some true := by

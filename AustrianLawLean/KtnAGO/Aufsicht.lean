@@ -67,6 +67,9 @@ nicht abgefragt.
 * **§ 101 Abs 5 (Kärntner Bauordnung):** Bei Bescheiden nach der Bauordnung gelten Abs 1 bis 3 nicht; dort gibt die Funktion
   `none`.
 
+* **Drei Monate (§ 102 Abs 3):** Der Satz nennt keinen Beginn. Das Modell zählt ab der Übermittlung nach Abs 2 an die Gemeinde
+  (Lesart); ab der Vorlage an den Gemeinderat wäre die Frist später zu Ende.
+
 ## Befunde
 
 * **Ersatzvornahme ohne Dringlichkeit nie (`ersatzvornahme_ohne_notwendigkeit`).** Ein abgelaufener Auftrag allein genügt nicht.
@@ -216,7 +219,7 @@ example : nichtigerklaerbar .ja ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ = some .ja �
 
 /-- Die Gründe der unbedingten Notwendigkeit nach § 101 Abs 3 und 4. -/
 structure Notwendigkeit where
-  /-- Abs 3 lit a bzw. Abs 4 lit a erster Teil: öffentlich-rechtliche Verpflichtung. Bei Bescheiden nur, soweit nicht
+  /-- Abs 3 lit a bzw. Abs 4 lit a erster Teil: öffentlich-rechtliche Verpflichtung. Bei Bescheiden nur, soweit weder § 73 Abs 2 AVG noch
   Säumnisbeschwerde oder Fristsetzungsantrag in Betracht kommen. -/
   oeffentlicheVerpflichtung : Wertung := .offen
   lebenOderGesundheit : Wertung := .offen

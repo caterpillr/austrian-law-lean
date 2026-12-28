@@ -50,7 +50,7 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 
 ## Nicht modelliert
 
-§ 54 Abs 4, 6 und 7 (Mitteilung, elektronische Übermittlung, Bereitstellung), § 55 (Bestandteile, Kataloge), § 53 Abs 3 bis 6
+§ 51 Abs 3, § 54 Abs 4, 6 und 7 (Mitteilung, elektronische Übermittlung, Bereitstellung), § 55 (Bestandteile, Kataloge), § 53 Abs 3 bis 6
 und 8 (Inventarkontoblatt), § 57 (automationsunterstützte Haushaltsführung).
 -/
 
