@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 28. Dezember 2026 (Abruf über die Webseite des RIS), CC BY 4.0.
-SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 61 `NOR40264644` (ab 23. Juli 2024), § 62 `NOR40150790` (1. Jänner 2014
-bis 31. August 2027), § 63 `NOR40150791` (ab 1. Jänner 2014).
+SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 61 (`NOR40264644`) (ab 23. Juli 2024), § 62 (`NOR40150790`) (1. Jänner 2014
+bis 31. August 2027), § 63 (`NOR40150791`) (ab 1. Jänner 2014).
 
 Zitate (wörtlich):
 * **§ 61 Abs 3:** „Sofern einem Antrag nicht vollinhaltlich stattgegeben wird, kann innerhalb der Widerspruchsfrist (§ 62 Abs. 1)
@@ -27,7 +27,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Widerspruch‘ (VwGH, 1 Treffer, nicht zu diesen Fragen), ‚SchUG-BKV‘ (BVwG, 32).
 
 * BVwG 13. 8. 2025, W129 2317269-1, ECLI:AT:BVWG:2025:W129.2317269.1.00: Ein per E-Mail eingebrachter Widerspruch ist unzulässig
-  eingebracht; die Zurückweisung wurde bestätigt. Die Rechtzeitigkeit war dort nicht tragend.
+  eingebracht; die Zurückweisung wurde bestätigt. Die Entscheidung stützt sich auf § 71 SchUG und § 13 AVG, nicht auf § 62 SchUG-BKV
+  (**Analogie**; der Wortlaut beider Bestimmungen schließt die E-Mail aus). Die Rechtzeitigkeit war dort nicht tragend.
 
 ## Befunde
 
@@ -38,17 +39,20 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Widerspruch‘ (VwGH, 1 Tref
 
 **Annahmen (Lesarten):** (1) Der Tag der Verkündung oder Zustellung wird nicht mitgezählt. (2) Die Verschiebung eines Endes auf
 einem freien Tag ist offen: bis zum rechnerischen Tag `ja`, nach dem nächsten Werktag (Regel und Kalender sind Eingaben) `nein`.
-(3) Entscheidungsfristen des § 63 Abs 3 und 4 sind ohne Verschiebung gerechnet; das Ende am selben Tag der Folgemonate ist
-rechtzeitig.
+(3) Bei den Entscheidungsfristen des § 63 ist die Verschiebung eines Endes auf einem freien Tag ebenso offen.
+(4) Ein Widerspruch an die falsche Stelle: innerhalb der Frist `offen` (der Text nennt nur die richtige).
 
 ## Geltungsbeginn
 
-§ 62 Abs 1 und 2 in der gelesenen Fassung seit 1. Jänner 2014, ab 1. September 2027 neue Fassung (`NOR40282020`, nicht gelesen):
-`widerspruchStichtag` gibt außerhalb `none`.
+§ 62 Abs 1 und 2 seit 1. Jänner 2014 (`widerspruchStichtag` gibt davor `none`). Am 1. September 2027 ändert sich nach § 69 Abs 25
+Z 3 nur § 62 Abs 3; der daran hängende Kolloquiumsfall der Behördenfrist gibt ab dann `none`.
 
 ## Nicht modelliert
 
-* Ermittlungsverfahren und Inhalt der Ausfertigung (§ 61 Abs 2 und 4), Zustellung elektronisch (§ 61a).
+* @nicht-modelliert 10010057/p61/abs1: Ausschluss des AVG für Entscheidungen der Schulorgane; Grund der offenen Fristverschiebung.
+* @nicht-modelliert 10010057/p61/abs2: Ermittlungsverfahren.
+* @nicht-modelliert 10010057/p61/abs3/satz1: Mündlich oder schriftlich, beides zulässig.
+* Zustellung elektronisch (§ 61a).
 * Vorlage durch den Schulleiter und Überprüfung des Kolloquiums (§ 62 Abs 3), Außerkrafttreten der Entscheidung (Abs 4).
 * @nicht-modelliert 10010057/p62/abs3: Überprüfung der Kolloquiumsbeurteilung und neuerliches Kolloquium, Verfahren der Behörde.
 * @nicht-modelliert 10010057/p62/abs4: Außerkrafttreten mit dem Einbringen, ohne eigene Voraussetzung; Bescheidpflicht.
@@ -58,7 +62,7 @@ rechtzeitig.
 Die Fassungen vor den genannten Tagen sind nicht geprüft.
 -/
 
--- Modultabelle: §§ 61 Abs 3, 62 Abs 1 und 2, 63 Abs 1 bis 5 SchUG-BKV | `widerspruch_sonntag`, `email_nie`
+-- Modultabelle: §§ 61 Abs 3 und 4, 62 Abs 1 und 2, 63 Abs 1 bis 5 SchUG-BKV | `widerspruch_sonntag`, `email_nie`
 
 namespace AustrianLawLean.SchUGBKV.Verfahren
 
@@ -81,45 +85,70 @@ def widerspruchsEnde (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
   Ende.aus t (r.verschiebe k true t)
 
 /-- @key 10010057/p62/abs1
-    Wahrt der Widerspruch die Frist und Form? Schriftlich, nicht per E-Mail, innerhalb der Frist. -/
-def widerspruchGewahrt (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) (f : Form) : Wertung :=
-  if f = .schriftlich then (widerspruchsEnde r k beginn).rechtzeitig (Datum.toTag eingebracht) else .nein
+    Wahrt der Widerspruch die Frist und Form? Schriftlich, nicht per E-Mail, innerhalb der Frist, bei der Schule bzw. bei
+    Externistenprüfungen bei der Prüfungskommission (`richtigeStelle`). -/
+def widerspruchGewahrt (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) (f : Form) (richtigeStelle : Bool) :
+    Wertung :=
+  if f = .schriftlich then
+    let z := (widerspruchsEnde r k beginn).rechtzeitig (Datum.toTag eingebracht)
+    if richtigeStelle then z else Wertung.und .offen z
+  else .nein
 
-/-- Für jede Regel, jeden Kalender und jeden Tag: Eine E-Mail wahrt die Frist nicht. -/
-theorem email_nie (r : Regel) (k : Fristkalender) (b e : Datum) : widerspruchGewahrt r k b e .email = .nein := by
+/-- Für jede Regel, jeden Kalender, jeden Tag und jede Stelle: Eine E-Mail wahrt die Frist nicht. -/
+theorem email_nie (r : Regel) (k : Fristkalender) (b e : Datum) (s : Bool) : widerspruchGewahrt r k b e .email s = .nein := by
   simp [widerspruchGewahrt]
 
 /-- Zustellung Dienstag, 1. Juli 2025: Am 6. (Sonntag) rechtzeitig, am 7. offen, am 8. verspätet (Kalender ohne Feiertage). -/
 theorem widerspruch_sonntag :
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 6⟩ .schriftlich = .ja ∧
-      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich = .offen ∧
-      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 8⟩ .schriftlich = .nein := by
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 6⟩ .schriftlich true = .ja ∧
+      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .offen ∧
+      widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 8⟩ .schriftlich true = .nein := by
   decide +kernel
 
-/-- Endet die Frist an einem Werktag, steht das Ende fest. -/
-example : widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 12⟩ .schriftlich = .ja ∧
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 13⟩ .schriftlich = .offen ∧
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 8⟩ .schriftlich = .ja ∧
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 9⟩ .schriftlich = .nein := by
+/-- Endet die Frist an einem Werktag, steht das Ende fest; bei der falschen Stelle bleibt es offen. -/
+example : widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 12⟩ .schriftlich true = .ja ∧
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 13⟩ .schriftlich true = .offen ∧
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 8⟩ .schriftlich true = .ja ∧
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 9⟩ .schriftlich true = .nein ∧
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 3⟩ ⟨2025, 7, 8⟩ .schriftlich false = .offen := by
   decide +kernel
 
-def widerspruchStichtag (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) (f : Form) : Option Wertung :=
-  if Datum.le ⟨2014, 1, 1⟩ beginn && Datum.lt beginn ⟨2027, 9, 1⟩ then some (widerspruchGewahrt r k beginn eingebracht f) else none
+def widerspruchStichtag (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) (f : Form) (s : Bool) : Option Wertung :=
+  if Datum.le ⟨2014, 1, 1⟩ beginn then some (widerspruchGewahrt r k beginn eingebracht f s) else none
 
-example : widerspruchStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ .schriftlich = none ∧
-    widerspruchStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2027, 9, 1⟩ ⟨2027, 9, 2⟩ .schriftlich = none := by
-  decide +kernel
+example : widerspruchStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ .schriftlich true =
+    none := by decide +kernel
 
-/-- @key 10010057/p63/abs3, 10010057/p63/abs4
-    Letzter Tag für die Entscheidung der Schulbehörde: drei Monate nach Einbringung; in den Fällen des § 62 Abs 3 (Widerspruch
-    gegen die Beendigung nach einem Kolloquium) drei Wochen nach Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. -/
-def behoerdenfristEnde (kolloquiumsfall : Bool) (eingang : Datum) : Datum :=
-  if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3
+/-! ## Schriftliche Ausfertigung (§ 61 Abs 3 und 4) -/
+
+/-- @key 10010057/p61/abs3/satz2
+    § 61 Abs 3: Wird einem Antrag nicht vollinhaltlich stattgegeben, kann innerhalb der Widerspruchsfrist eine schriftliche
+    Ausfertigung verlangt werden. Bei voller Stattgabe sagt der Text dazu nichts (`offen`). -/
+def ausfertigungVerlangbar (r : Regel) (k : Fristkalender) (beginn verlangt : Datum) (nichtVollStattgegeben : Bool) : Wertung :=
+  if nichtVollStattgegeben then (widerspruchsEnde r k beginn).rechtzeitig (Datum.toTag verlangt) else .offen
+
+/-- @key 10010057/p61/abs4
+    § 61 Abs 4: Pflichtinhalte der schriftlichen Ausfertigung. Begründung (Z 3) und Widerspruchsbelehrung (Z 6) nur, wenn dem
+    Standpunkt bzw. Ansuchen nicht vollinhaltlich entsprochen wird (hier eine Eingabe für beides). -/
+def ausfertigungVollstaendig (schule inhalt datum unterschrift begruendung belehrung nichtVollStattgegeben : Bool) : Bool :=
+  schule && inhalt && datum && unterschrift && (!nichtVollStattgegeben || (begruendung && belehrung))
+
+example : ausfertigungVerlangbar .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 12⟩ true = .ja ∧
+    ausfertigungVerlangbar .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 15⟩ true = .nein ∧
+    ausfertigungVerlangbar .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 7⟩ ⟨2025, 7, 12⟩ false = .offen ∧
+    ausfertigungVollstaendig true true true true false false false = true ∧
+    ausfertigungVollstaendig true true true true true false true = false := by decide +kernel
+
+def ausfertigungStichtag (r : Regel) (k : Fristkalender) (beginn verlangt : Datum) (n : Bool) : Option Wertung :=
+  if Datum.le ⟨2024, 7, 23⟩ beginn then some (ausfertigungVerlangbar r k beginn verlangt n) else none
 
 /-- @key 10010057/p63/abs1/satz1, 10010057/p63/abs2
     § 63 Abs 1 und 2: zwei Wochen für die Entscheidung der Schulorgane, gehemmt für die Dauer von Schulferien. `ferientage` ist
-    die Zahl der Ferientage, um die der Ablauf gehemmt wird (Eingabe). Ohne Verschiebung gerechnet. -/
-def organfristEnde (eingang : Datum) (ferientage : Nat) : Datum := Datum.plusTage eingang (14 + ferientage)
+    die Zahl der Ferientage, um die der Ablauf gehemmt wird (Eingabe). Die Verschiebung eines Endes auf einem freien Tag ist
+    offen. -/
+def organfristEnde (r : Regel) (k : Fristkalender) (eingang : Datum) (ferientage : Nat) : Ende :=
+  let t := Datum.toTag eingang + 14 + ferientage
+  Ende.aus t (r.verschiebe k true t)
 
 /-- @key 10010057/p63/abs1/satz2-4
     § 63 Abs 1: Die Zuständigkeit geht auf die Schulbehörde über, wenn die Frist abgelaufen ist, der Antrag schriftlich (bei der
@@ -127,36 +156,52 @@ def organfristEnde (eingang : Datum) (ferientage : Nat) : Datum := Datum.plusTag
 def zustaendigkeitUebergang (fristAbgelaufen schriftlicherAntrag : Bool) (nurVerschuldenDesOrgans : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (fristAbgelaufen && schriftlicherAntrag)) nurVerschuldenDesOrgans
 
+/-- @key 10010057/p63/abs3, 10010057/p63/abs4
+    Ende der Entscheidungsfrist der Schulbehörde: drei Monate nach Einbringung; in den Fällen des § 62 Abs 3 drei Wochen nach
+    Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. -/
+def behoerdenfristEnde (r : Regel) (k : Fristkalender) (kolloquiumsfall : Bool) (eingang : Datum) : Ende :=
+  let t := Datum.toTag (if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3)
+  Ende.aus t (r.verschiebe k true t)
+
 /-- @key 10010057/p63/abs5
     § 63 Abs 5: drei Monate ab Beschwerdevorlage für das Verwaltungsgericht. -/
-def gerichtsfristEnde (vorlage : Datum) : Datum := Datum.plusMonate vorlage 3
+def gerichtsfristEnde (r : Regel) (k : Fristkalender) (vorlage : Datum) : Ende :=
+  let t := Datum.toTag (Datum.plusMonate vorlage 3)
+  Ende.aus t (r.verschiebe k true t)
 
-example : organfristEnde ⟨2026, 7, 1⟩ 0 = ⟨2026, 7, 15⟩ ∧ organfristEnde ⟨2026, 7, 1⟩ 60 = ⟨2026, 9, 13⟩ ∧
+/-- 60 Ferientage schieben das Ende vom 15. Juli auf Sonntag, den 13. September 2026. -/
+example : (organfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩ 0).rechtzeitig
+      (Datum.toTag ⟨2026, 7, 15⟩) = .ja ∧
+    (organfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩ 60).rechtzeitig
+      (Datum.toTag ⟨2026, 9, 14⟩) = .offen ∧
+    (behoerdenfristEnde .art5 { freieTage := [], keineFeiertage := [] } true ⟨2026, 7, 1⟩).rechtzeitig
+      (Datum.toTag ⟨2026, 7, 23⟩) = .nein ∧
+    (behoerdenfristEnde .art5 { freieTage := [], keineFeiertage := [] } false ⟨2026, 7, 1⟩).rechtzeitig
+      (Datum.toTag ⟨2026, 10, 1⟩) = .ja ∧
+    (gerichtsfristEnde .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 7, 1⟩).rechtzeitig
+      (Datum.toTag ⟨2026, 10, 2⟩) = .nein ∧
     zustaendigkeitUebergang true true .ja = .ja ∧ zustaendigkeitUebergang true false .ja = .nein ∧
-    zustaendigkeitUebergang false true .ja = .nein ∧ zustaendigkeitUebergang true true .offen = .offen ∧
-    gerichtsfristEnde ⟨2026, 7, 1⟩ = ⟨2026, 10, 1⟩ := by decide +kernel
+    zustaendigkeitUebergang false true .ja = .nein ∧ zustaendigkeitUebergang true true .offen = .offen := by decide +kernel
 
-def organfristStichtag (eingang : Datum) (ferientage : Nat) : Option Datum :=
-  if Datum.le ⟨2014, 1, 1⟩ eingang then some (organfristEnde eingang ferientage) else none
+def organfristStichtag (r : Regel) (k : Fristkalender) (eingang : Datum) (ferientage : Nat) : Option Ende :=
+  if Datum.le ⟨2014, 1, 1⟩ eingang then some (organfristEnde r k eingang ferientage) else none
 
-def gerichtsfristStichtag (vorlage : Datum) : Option Datum :=
-  if Datum.le ⟨2014, 1, 1⟩ vorlage then some (gerichtsfristEnde vorlage) else none
+def behoerdenfristStichtag (r : Regel) (k : Fristkalender) (kolloquiumsfall : Bool) (eingang : Datum) : Option Ende :=
+  if Datum.le ⟨2014, 1, 1⟩ eingang && (!kolloquiumsfall || Datum.lt eingang ⟨2027, 9, 1⟩) then
+    some (behoerdenfristEnde r k kolloquiumsfall eingang)
+  else none
+
+def gerichtsfristStichtag (r : Regel) (k : Fristkalender) (vorlage : Datum) : Option Ende :=
+  if Datum.le ⟨2014, 1, 1⟩ vorlage then some (gerichtsfristEnde r k vorlage) else none
 
 def zustaendigkeitStichtag (antrag : Datum) (abgelaufen schriftlich : Bool) (v : Wertung) : Option Wertung :=
   if Datum.le ⟨2014, 1, 1⟩ antrag then some (zustaendigkeitUebergang abgelaufen schriftlich v) else none
 
-example : organfristStichtag ⟨2013, 12, 31⟩ 0 = none ∧ organfristStichtag ⟨2014, 1, 1⟩ 0 = some ⟨2014, 1, 15⟩ ∧
-    gerichtsfristStichtag ⟨2013, 12, 31⟩ = none ∧ zustaendigkeitStichtag ⟨2013, 12, 31⟩ true true .ja = none ∧
-    zustaendigkeitStichtag ⟨2014, 1, 1⟩ true true .ja = some .ja := by decide +kernel
-
-/-- Wie `behoerdenfristEnde` für Einbringungen ab dem 1. Jänner 2014; davor `none`. -/
-def behoerdenfristStichtag (kolloquiumsfall : Bool) (eingang : Datum) : Option Datum :=
-  if Datum.le ⟨2014, 1, 1⟩ eingang then some (behoerdenfristEnde kolloquiumsfall eingang) else none
-
-example : behoerdenfristStichtag true ⟨2013, 12, 31⟩ = none ∧ behoerdenfristStichtag true ⟨2014, 1, 1⟩ = some ⟨2014, 1, 22⟩ := by
-  decide +kernel
-
-example : behoerdenfristEnde true ⟨2026, 7, 1⟩ = ⟨2026, 7, 22⟩ ∧ behoerdenfristEnde false ⟨2026, 7, 1⟩ = ⟨2026, 10, 1⟩ := by
+example : (organfristStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩ 0).isNone = true ∧
+    (behoerdenfristStichtag .art5 { freieTage := [], keineFeiertage := [] } true ⟨2027, 9, 1⟩).isNone = true ∧
+    (behoerdenfristStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2027, 9, 1⟩).isSome = true ∧
+    (gerichtsfristStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2013, 12, 31⟩).isNone = true ∧
+    zustaendigkeitStichtag ⟨2013, 12, 31⟩ true true .ja = none ∧ zustaendigkeitStichtag ⟨2014, 1, 1⟩ true true .ja = some .ja := by
   decide +kernel
 
 end AustrianLawLean.SchUGBKV.Verfahren

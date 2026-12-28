@@ -1,16 +1,16 @@
 import AustrianLawLean.SchUGBKV.Aufnahme
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# SchUG-BKV: Modulbeurteilung, Kolloquien, Modulprüfungen und Ende des Schulbesuchs (§§ 21, 23, 23a, 27 Abs 2, 28, 32 Abs 1 Z 4 bis 7)
+# SchUG-BKV: Modulbeurteilung, Kolloquien, Modulprüfungen und Ende des Schulbesuchs (§§ 21, 23, 23a, 27, 28, 32 Abs 1 Z 4 bis 6, 45)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 28. Dezember 2026 (Abruf über die Webseite des RIS), CC BY 4.0.
-Schulunterrichtsgesetz für Berufstätige, Kollegs und Vorbereitungslehrgänge (SchUG-BKV), BGBl. I Nr. 33/1997, Gesetzesnummer
-`10010057`. Dokumentnummern: § 23 `NOR40173233` (4. August 2015 bis 31. August 2027), § 27 `NOR40182202` (ab 1. September 2016),
-§ 28 `NOR40173235` (ab 4. August 2015), § 21 `NOR40119692` und § 23a `NOR40119721` und § 45 `NOR40119710` (alle ab
-1. September 2010), § 32 `NOR40247618` (ab 1. November 2022).
+Schulunterrichtsgesetz für Berufstätige, Kollegs und Vorbereitungslehrgänge (SchUG-BKV), BGBl. I Nr. 33/1997, Gesetzesnummer `10010057`. Dokumentnummern: § 23 (`NOR40173233`) (4. August 2015 bis 31. August 2027), § 27 (`NOR40182202`) (ab 1. September 2016),
+§ 28 (`NOR40173235`) (ab 4. August 2015), § 21 (`NOR40119692`) und § 23a (`NOR40119721`) und § 45 (`NOR40119710`) (alle ab
+1. September 2010), § 32 (`NOR40247618`) (ab 1. November 2022).
 
 Zitate (wörtlich):
 * **§ 21 Abs 2:** „Tritt der Studierende zu dieser Leistungsfeststellung nicht an, so ist er in diesem Modul nicht zu beurteilen.“
@@ -33,6 +33,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Kolloquium‘ (VwGH, 3 Treffer), ‚SchUG-BKV § 32‘ (VwGH, 3), ‚SchUG-BKV‘ (BVwG, 32).
 
+* VwGH 4. 7. 2018, Ra 2017/10/0007, ECLI:AT:VWGH:2018:RA2017100007.L00: Ob rücksichtswürdige Gründe im Sinne des § 32 Abs 1
+  Z 4 vorliegen, ist nach den Verhältnissen des Einzelfalles zu beurteilen (Revision zurückgewiesen). Daher eine `Wertung`.
 * BVwG 10. 2. 2023, W128 2259755-1, ECLI:AT:BVWG:2023:W128.2259755.1.00: bestätigt das Ende nach § 32 Abs 1 Z 4, weil das
   Mindestausmaß in einem Wintersemester und dem folgenden Sommersemester nicht erbracht war. Die Entscheidung sagt nicht, ob die
   10 Wochenstunden je Halbjahr oder zusammen zu erreichen sind.
@@ -52,15 +54,20 @@ nach § 23 Abs 1 bleibt. (2) Im ersten Halbjahr gibt es kein vorangegangenes; un
 (3) Bei einer Höheren Lehranstalt für Pflege und Sozialbetreuung ohne den Praktikumsnachweis nach § 36 Abs 1 lässt der Satzbau
 des § 32 Abs 1 Z 4 offen, ob das ein eigener Endigungsgrund ist: `offen`.
 
+**Verweis in § 27 Abs 1:** Er nennt für die Befreiung ‚§ 13 Abs. 4‘; in der gelesenen Fassung steht die Befreiung in § 13 Abs 5,
+Abs 4 betrifft Wahlmöglichkeiten. Das Modell nimmt die Befreiung als Eingabe, gleich wo sie steht.
+
 ## Geltungsbeginn
 
 § 23 in der geltenden Fassung seit 4. August 2015, ab 1. September 2027 gilt eine neue Fassung (`NOR40282013`, nicht gelesen);
 § 28 seit 4. August 2015; § 32 seit 1. November 2022. `kolloquiumAntritteStichtag` und `endeZ4Stichtag` geben außerhalb
-dieser Zeiträume kein Ergebnis (`none`). § 27 Abs 2 gilt in der gelesenen Fassung seit 1. September 2016 (`versaeumnisStichtag`); §§ 21 und 23a seit 1. September 2010
+dieser Zeiträume kein Ergebnis (`none`). § 27 Abs 2 gilt in der gelesenen Fassung seit 1. September 2016 (`versaeumnisStichtag`); §§ 21 und 23a je Schule ab 2010/11 oder 2011/12 (§ 69 Abs 6), geführt ab 1. September 2011
 (`modulpruefungStichtag`, `nichtZuBeurteilenStichtag`). § 32 Abs 1 Z 5 und 6 in der Fassung seit 1. November 2022
 (`endeZ5Stichtag`, `endeFernbleibenStichtag`).
 
 ## Nicht modelliert
+
+* @nicht-modelliert 10010057/p32/abs1/z7: Ende mit Rechtskraft des Ausschlusses (§ 46), ohne eigene Rechenregel.
 
 * @nicht-modelliert 10010057/p21/abs1: Die Gesamtwürdigung der Leistungen durch den Lehrer; kein Rechenweg.
 * @nicht-modelliert 10010057/p21/abs3: Wunsch nach einer Leistungsfeststellung, rechtzeitig zu stellen; wann rechtzeitig ist, sagt der Text nicht in Zahlen.
@@ -77,13 +84,14 @@ dieser Zeiträume kein Ergebnis (`none`). § 27 Abs 2 gilt in der gelesenen Fass
 Die Fassungen vor den genannten Tagen sind nicht geprüft.
 -/
 
--- Modultabelle: §§ 21 Abs 2, 23, 23a, 27 Abs 2, 28, 32 Abs 1 Z 4 bis 7 SchUG-BKV | `kolloquiumAntritte_je_wiederholung`, `halbjahre_lesarten`
+-- Modultabelle: §§ 21 Abs 2, 23, 23a, 27, 28, 32 Abs 1 Z 4 bis 6, 45 SchUG-BKV | `kolloquiumAntritte_je_wiederholung`, `halbjahre_lesarten`
 
 namespace AustrianLawLean.SchUGBKV.Beurteilung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SchUGBKV.Aufnahme (abTag)
+open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## Kolloquium (§§ 23 und 28) -/
 
@@ -95,10 +103,13 @@ inductive Modulnote where
   deriving DecidableEq, Repr
 
 /-- @key 10010057/p23/abs1
-    § 23 Abs 1: Berechtigt zum Kolloquium ist, wer nicht oder mit „Nicht genügend“ beurteilt wurde. -/
-def kolloquiumOffen : Modulnote → Bool
-  | .positiv => false
-  | _ => true
+    § 23 Abs 1: Berechtigt zum Kolloquium ist, wer nicht oder mit „Nicht genügend“ beurteilt wurde. `nachholungFehlt`: nicht
+    beurteilt wegen Versäumnis nach § 27 Abs 2 ohne Nachholung; wie sich § 27 Abs 2 Satz 2 zu § 23 Abs 1 verhält, ist `offen`. -/
+def kolloquiumOffen (note : Modulnote) (nachholungFehlt : Bool) : Wertung :=
+  match note with
+  | .positiv => .nein
+  | .nichtGenuegend => .ja
+  | .nichtBeurteilt => if nachholungFehlt then .offen else .ja
 
 /-- Wie weit das Modul nach § 28 wiederholt wurde, und ob die Wiederholung negativ (nicht oder „Nicht genügend“) ausging. -/
 inductive Modulstand where
@@ -136,19 +147,31 @@ theorem erster_antritt_bleibt (s : Modulstand) (n : Nat) (h : 3 ≤ n) :
 /-- Beispiel: Nach zwei negativen Kolloquien bleibt nur ohne Modulwiederholung noch eines. -/
 example : weitererAntritt .nichtWiederholtOderPositivAusstehend 2 = true ∧ weitererAntritt .ersteWiederholungNegativ 2 = false ∧
     weitererAntritt .ersteWiederholungNegativ 1 = true ∧ weitererAntritt .weitereWiederholungNegativ 1 = false ∧
-    kolloquiumOffen .nichtBeurteilt = true ∧ kolloquiumOffen .positiv = false := by decide
+    kolloquiumOffen .nichtBeurteilt false = .ja ∧ kolloquiumOffen .nichtBeurteilt true = .offen ∧
+    kolloquiumOffen .positiv false = .nein := by decide
 
 /-- @key 10010057/p32/abs1/z5
-    § 32 Abs 1 Z 5: Die Eigenschaft als Studierende endet, wenn auch beim letztmöglichen Antritt zum Kolloquium nicht oder mit
-    „Nicht genügend“ beurteilt wurde. `negativeAntritte` zählt die negativ ausgegangenen Antritte dieses Moduls. -/
-def endeZ5 (s : Modulstand) (negativeAntritte : Nat) : Bool := decide (kolloquiumAntritte s ≤ negativeAntritte)
+    § 32 Abs 1 Z 5: Die Eigenschaft als Studierende endet, wenn bei der letztmöglichen Ablegung eines Kolloquiums nicht oder mit
+    „Nicht genügend“ beurteilt wurde. `negativeAntritte` zählt die negativ ausgegangenen Antritte dieses Moduls,
+    `letzterWarLetztmoeglich`: Beim letzten davon war schon damals kein weiterer möglich. Sind die Antritte erst durch eine
+    spätere Modulwiederholung aufgebraucht, sagt Z 5 dazu nichts (`offen`). -/
+def endeZ5 (s : Modulstand) (negativeAntritte : Nat) (letzterWarLetztmoeglich : Bool) : Wertung :=
+  if kolloquiumAntritte s ≤ negativeAntritte then (if letzterWarLetztmoeglich then .ja else .offen)
+  else (if letzterWarLetztmoeglich then .offen else .nein)
 
-/-- Für jeden Stand und jede Zahl: Der Schulbesuch endet nach Z 5 genau dann, wenn kein Antritt mehr offen ist. -/
-theorem endeZ5_gdw (s : Modulstand) (n : Nat) : endeZ5 s n = true ↔ weitererAntritt s n = false := by
-  simp [endeZ5, weitererAntritt]
+/-- Für jeden Stand und jede Zahl: Z 5 beendet den Schulbesuch sicher genau dann, wenn kein Antritt mehr offen ist und schon der
+    letzte Antritt der letztmögliche war. -/
+theorem endeZ5_gdw (s : Modulstand) (n : Nat) (l : Bool) : endeZ5 s n l = .ja ↔ weitererAntritt s n = false ∧ l = true := by
+  unfold endeZ5 weitererAntritt
+  by_cases h : kolloquiumAntritte s ≤ n
+  · have h2 : ¬ n < kolloquiumAntritte s := by omega
+    cases l <;> simp [h, h2]
+  · have h2 : n < kolloquiumAntritte s := by omega
+    cases l <;> simp [h, h2]
 
-example : endeZ5 .nichtWiederholtOderPositivAusstehend 2 = false ∧ endeZ5 .nichtWiederholtOderPositivAusstehend 3 = true ∧
-    endeZ5 .weitereWiederholungNegativ 1 = true := by decide
+example : endeZ5 .nichtWiederholtOderPositivAusstehend 2 false = .nein ∧
+    endeZ5 .nichtWiederholtOderPositivAusstehend 3 true = .ja ∧ endeZ5 .ersteWiederholungNegativ 2 false = .offen ∧
+    endeZ5 .weitereWiederholungNegativ 1 true = .ja := by decide
 
 /-- Antritte zum Zeitpunkt `antritt`; `none` außerhalb der gelesenen Fassung (4. 8. 2015 bis 31. 8. 2027). -/
 def kolloquiumAntritteStichtag (antritt : Datum) (s : Modulstand) : Option Nat :=
@@ -193,7 +216,8 @@ inductive Versaeumnisfolge where
     § 27 Abs 2: Mehr als das Vierfache der wöchentlichen Stundenzahl eines Moduls ohne eigenes Verschulden versäumt: Gelegenheit
     zum Kolloquium, sofern die Versäumnisse durch facheinschlägige praktische Tätigkeit nachgeholt wurden; sonst oder ohne
     Ablegen des Kolloquiums nicht zu beurteilen. Gilt nur für die im Satz genannten Schulen und Unterrichte (Eingabe
-    `erfasst`). Ein Versäumnis **mit** Verschulden regelt der Satz nicht (`none`). -/
+    `erfasst`). Nach der Lesart des Modells erfasst auch Satz 2 nur das unverschuldete Versäumnis; mit Verschulden daher `none`.
+    `ohneVerschulden` und `nachgeholt` (facheinschlägig) sind festgestellte Tatsachen. -/
 def versaeumnisfolge (erfasst : Bool) (wochenstunden versaeumt : Nat) (ohneVerschulden nachgeholt abgelegt : Bool) :
     Option Versaeumnisfolge :=
   if !erfasst || decide (versaeumt ≤ 4 * wochenstunden) then some .normaleBeurteilung
@@ -288,39 +312,56 @@ def endeZ4Stichtag (halbjahresende : Datum) (vor : Option Nat) (dieses : Nat) (r
 example : endeZ4Stichtag ⟨2022, 10, 31⟩ (some 4) 5 .nein false = none ∧
     endeZ4Stichtag ⟨2022, 11, 1⟩ (some 4) 5 .nein false = some .ja := by decide +kernel
 
-/-- @key 10010057/p32/abs1/z6
-    § 32 Abs 1 Z 6 mit § 45: Endet die Eigenschaft wegen Fernbleibens? `tageSeitZustellung` zählt ab der Zustellung der
-    schriftlichen Aufforderung; `gemeldet`: der Studierende hat in der Frist gerechtfertigt und erklärt, bleiben zu wollen;
-    `ruecksicht`: das Unterlassen beruht auf rücksichtswürdigen Gründen. Die zweiwöchige Frist läuft bis zum 14. Tag; fällt er
-    auf einen freien Tag, ist die Verschiebung nicht geführt: Tag 15 und 16 sind `offen`. -/
-def endeFernbleiben (tageSeitZustellung : Nat) (gemeldet : Bool) (ruecksicht : Wertung) : Wertung :=
-  if gemeldet || decide (tageSeitZustellung ≤ 14) then .nein
-  else if decide (tageSeitZustellung ≤ 16) then Wertung.und .offen (Wertung.nicht ruecksicht)
-  else Wertung.nicht ruecksicht
+/-- @key 10010057/p45
+    § 45: Die Aufforderung zur Rechtfertigung ist vorgeschrieben, wenn jemand länger als zwei Wochen ununterbrochen dem gesamten
+    Unterricht in den Sozialphasen fernbleibt, ohne das zu begründen. `tageFern`: Dauer in Tagen. -/
+def aufforderungVorgeschrieben (tageFern : Nat) (begruendet : Bool) : Bool := decide (14 < tageFern) && !begruendet
 
-example : endeFernbleiben 14 false .nein = .nein ∧ endeFernbleiben 15 false .nein = .offen ∧
-    endeFernbleiben 17 false .nein = .ja ∧ endeFernbleiben 30 true .nein = .nein ∧ endeFernbleiben 30 false .ja = .nein := by
-  decide
+example : aufforderungVorgeschrieben 14 false = false ∧ aufforderungVorgeschrieben 15 false = true ∧
+    aufforderungVorgeschrieben 15 true = false := by decide
+
+/-- @key 10010057/p32/abs1/z6
+    § 32 Abs 1 Z 6: Ist die Eigenschaft am Tag `heute` wegen Fernbleibens beendet? Die zwei Wochen ab der Zustellung der
+    Aufforderung; fällt ihr Ende nach der Regel `r` auf einen freien Tag, ist die Verschiebung offen. `gerechtfertigt` und
+    `erklaert` (Erklärung, ob man bleiben will): in der Frist abgegeben; bei nur einem von beiden ist offen, ob die Frist
+    ‚ungenützt‘ abläuft. -/
+def endeFernbleiben (r : Regel) (k : Fristkalender) (zustellung heute : Datum) (gerechtfertigt erklaert : Bool)
+    (ruecksicht : Wertung) : Wertung :=
+  let t := Datum.toTag zustellung + 14
+  let ablauf := Wertung.nicht ((Ende.aus t (r.verschiebe k true t)).rechtzeitig (Datum.toTag heute))
+  let grund := Wertung.und ablauf (Wertung.nicht ruecksicht)
+  if gerechtfertigt && erklaert then .nein else if gerechtfertigt || erklaert then Wertung.und .offen grund else grund
+
+/-- Zustellung Sonntag, 7. Juni 2026: Der 14. Tag ist wieder ein Sonntag. -/
+example : endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 21⟩ false false .nein = .nein ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 22⟩ false false .nein = .offen ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ false false .nein = .ja ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ true false .nein = .offen ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ true true .nein = .nein ∧
+    endeFernbleiben .art5 { freieTage := [], keineFeiertage := [] } ⟨2026, 6, 7⟩ ⟨2026, 6, 23⟩ false false .ja = .nein := by
+  decide +kernel
 
 def modulpruefungStichtag (tag : Datum) (dauer halbjahr : Nat) (schon : Bool) : Option Bool :=
-  abTag ⟨2010, 9, 1⟩ tag (modulpruefungNichtAusgeschlossen dauer halbjahr schon)
+  abTag ⟨2011, 9, 1⟩ tag (modulpruefungNichtAusgeschlossen dauer halbjahr schon)
 
 def nichtZuBeurteilenStichtag (tag : Datum) (sicher angeordnet angetreten : Bool) : Option Bool :=
-  abTag ⟨2010, 9, 1⟩ tag (istNichtZuBeurteilen sicher angeordnet angetreten)
+  abTag ⟨2011, 9, 1⟩ tag (istNichtZuBeurteilen sicher angeordnet angetreten)
 
-def endeZ5Stichtag (antritt : Datum) (s : Modulstand) (n : Nat) : Option Bool :=
-  if Datum.lt antritt ⟨2027, 9, 1⟩ then abTag ⟨2022, 11, 1⟩ antritt (endeZ5 s n) else none
+def endeZ5Stichtag (antritt : Datum) (s : Modulstand) (n : Nat) (l : Bool) : Option Wertung :=
+  if Datum.lt antritt ⟨2027, 9, 1⟩ then abTag ⟨2022, 11, 1⟩ antritt (endeZ5 s n l) else none
 
-def endeFernbleibenStichtag (zustellung : Datum) (tage : Nat) (gemeldet : Bool) (r : Wertung) : Option Wertung :=
-  abTag ⟨2022, 11, 1⟩ zustellung (endeFernbleiben tage gemeldet r)
+def endeFernbleibenStichtag (r : Regel) (k : Fristkalender) (zustellung heute : Datum) (g e : Bool) (v : Wertung) :
+    Option Wertung :=
+  abTag ⟨2022, 11, 1⟩ zustellung (endeFernbleiben r k zustellung heute g e v)
 
-example : modulpruefungStichtag ⟨2010, 8, 31⟩ 8 1 false = none ∧ modulpruefungStichtag ⟨2010, 9, 1⟩ 8 1 false = some true ∧
-    nichtZuBeurteilenStichtag ⟨2010, 8, 31⟩ false true false = none ∧
-    nichtZuBeurteilenStichtag ⟨2010, 9, 1⟩ false true false = some true ∧
-    endeZ5Stichtag ⟨2022, 10, 31⟩ .weitereWiederholungNegativ 1 = none ∧
-    endeZ5Stichtag ⟨2027, 9, 1⟩ .weitereWiederholungNegativ 1 = none ∧
-    endeZ5Stichtag ⟨2022, 11, 1⟩ .weitereWiederholungNegativ 1 = some true ∧
-    endeFernbleibenStichtag ⟨2022, 10, 31⟩ 17 false .nein = none ∧
-    endeFernbleibenStichtag ⟨2022, 11, 1⟩ 17 false .nein = some .ja := by decide +kernel
+example : modulpruefungStichtag ⟨2011, 8, 31⟩ 8 1 false = none ∧ modulpruefungStichtag ⟨2011, 9, 1⟩ 8 1 false = some true ∧
+    nichtZuBeurteilenStichtag ⟨2011, 8, 31⟩ false true false = none ∧
+    nichtZuBeurteilenStichtag ⟨2011, 9, 1⟩ false true false = some true ∧
+    endeZ5Stichtag ⟨2022, 10, 31⟩ .weitereWiederholungNegativ 1 true = none ∧
+    endeZ5Stichtag ⟨2027, 9, 1⟩ .weitereWiederholungNegativ 1 true = none ∧
+    endeZ5Stichtag ⟨2022, 11, 1⟩ .weitereWiederholungNegativ 1 true = some .ja ∧
+    endeFernbleibenStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2022, 10, 31⟩ ⟨2022, 12, 1⟩ false false .nein = none ∧
+    endeFernbleibenStichtag .art5 { freieTage := [], keineFeiertage := [] } ⟨2022, 11, 2⟩ ⟨2022, 12, 1⟩ false false .nein =
+      some .ja := by decide +kernel
 
 end AustrianLawLean.SchUGBKV.Beurteilung
