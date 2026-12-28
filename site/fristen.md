@@ -113,7 +113,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Sonntag oder Feiertag, reicht der nächste Werktag. In der semestrierten Oberstufe gibt es diese Wiederholung nicht
   ([§ 20 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html), [Modell](AustrianLawLean/SchUG/Jahresbeurteilung.lean)).
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
-  Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
+  Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten. Ohne Bescheid können Sie nach sechs Monaten klagen (Krankenversicherung:
+  drei). Verlangen Sie zuerst einen Bescheid: Gibt es ihn nur auf Verlangen, etwa beim Krankengeld, zählt die Zeit ab diesem Verlangen
+  ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html), [§ 367 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html), [Modell](AustrianLawLean/ASGG/Sozialklage67.lean)).
 * **Waffen nach der Reform 2026:** Haben Sie Ihr erstes Gewehr der Kategorie C erst ab 16. Oktober 2023 registriert und weder Jagdkarte noch
   Waffenpapier, beantragen Sie bis 28. April 2028 eine Waffenbesitzkarte oder geben das Gewehr einem Berechtigten. Dasselbe gilt für ältere
   Gewehre, wenn Sie am 28. April 2026 noch nicht 21 waren. Griffstücke und andere Teile, die erst seither zählen, melden Sie bis
