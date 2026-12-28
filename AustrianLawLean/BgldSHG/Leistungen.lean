@@ -50,7 +50,8 @@ Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). `unterbringungZulaessig` und
   nehmen‘; fehlt eines davon, ist das Ergebnis `offen`, nicht `nein`.
 * § 17 Abs 4 Z 6: Bei abweichendem Bedarf und bei Stufe 3 mit diplomierter Kraft gibt `pruefTakt` keinen Takt an.
 * § 19 Abs 2: Ob ‚bei diesen‘ nur die Familien meint, ist offen.
-* § 17 Abs 7 Z 4: ‚mehr als ein durchgehender einmonatiger Spitalsaufenthalt‘ heißt länger als ein Monat.
+* § 17 Abs 7 Z 4: ‚mehr als ein durchgehender einmonatiger Spitalsaufenthalt‘ heißt länger als ein Monat. Gegenlesart: mehr als ein
+  solcher Aufenthalt, also mindestens zwei; `spitalUeberEinMonat` folgt ihr nicht.
 
 ## Rechtsprechung
 
@@ -171,7 +172,8 @@ def wohnsitzZweiJahre (seit antrag : Datum) (monate tage : Nat) : Bool :=
 
 /-- § 17 Abs 1, 3 und 4: Liegen die Voraussetzungen der Förderung vor? Sie wird nach Maßgabe des Landesbudgets gewährt (‚kann‘): `ja`
     heißt, die Voraussetzungen sind erfüllt, nicht, dass ein Anspruch besteht. Die Beendigungsgründe des Abs 7 (etwa Heim oder
-    24-Stunden-Betreuung) prüft `foerderungEndet`, nicht diese Funktion. § 6 gilt nicht (Abs 6). `none` vor dem 1. Oktober 2024.
+    24-Stunden-Betreuung) prüft `foerderungEndet`, nicht diese Funktion. Besorgt die namhaft gemachte Kraft selbst die schon geförderte
+    24-Stunden-Betreuung, ist das Fehlen einer anderen Kraft nur notwendig (Abs 8 Satz 2, ‚nur …, sofern‘): ohne es `nein`, sonst `offen`. § 6 gilt nicht (Abs 6). `none` vor dem 1. Oktober 2024.
     @key 20001460/p17/abs1
     @key 20001460/p17/abs3
     @key 20001460/p17/abs4
@@ -183,11 +185,12 @@ def foerderungsvoraussetzungen (a : Antrag17) : Option Wertung :=
     let fest := decide (3 ≤ a.stufe) && a.pflegebedarfStaatsbuergerOderGleichgestellt &&
       wohnsitzZweiJahre a.hauptwohnsitzSeit a.antragstag a.unterbrechungMonate a.unterbrechungTage && a.vertragPflegeservice && a.berufszugang &&
       a.deutschA2 && a.vollGeschaeftsfaehig && !a.beziehtPension && a.dienstverhaeltnisVerpflichtung &&
-      a.betreuungUndUeberpruefungVerpflichtung && a.traegtSelbstbehalt && a.qualitaetspruefung && a.mitteilungen &&
-      (!a.kraftBesorgt24MitLandesfoerderung || a.keineAndereKraft)
+      a.betreuungUndUeberpruefungVerpflichtung && a.traegtSelbstbehalt && a.qualitaetspruefung && a.mitteilungen
+    let betreuung24 := if a.kraftBesorgt24MitLandesfoerderung then
+        Wertung.und (Wertung.ofBool a.keineAndereKraft) .offen else .ja
     let vertreter := if a.istErwachsenenvertreter then
         Wertung.oder a.beruecksichtigungswuerdig (Wertung.ofBool a.keineAndereKraft) else .ja
-    some (Wertung.und (Wertung.ofBool fest) (Wertung.und a.eignung vertreter))
+    some (Wertung.und (Wertung.ofBool fest) (Wertung.und a.eignung (Wertung.und vertreter betreuung24)))
 
 /-- § 17 Abs 4 Z 4 lit d: Die Grundausbildung oder die Heimhelferausbildung ist binnen eines Jahres ab Dienstantritt zu machen (die Frist
     kann erstreckt werden); wer schon Heimhelferin oder höher ausgebildet ist, braucht keine. `none`: keine Pflicht.
@@ -334,7 +337,7 @@ example : foerderungsvoraussetzungen musterAntrag = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true, keineAndereKraft := true } = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true } = some .nein ∧
-    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true, keineAndereKraft := true } = some .ja ∧
+    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true, keineAndereKraft := true } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with antragstag := ⟨2024, 9, 30⟩ } = none := by decide +kernel
 
 example : notwendigkeitAngenommen (some 4) = true ∧ notwendigkeitAngenommen (some 3) = false ∧

@@ -62,3 +62,15 @@ Inkrafttreten des § 10 Abs 3 am 30. Dezember 2025, Ende der Beschwerdefrist üb
 | 22 | Behoben: Sätze umbenannt. |
 
 Die Korrekturen wurden nicht noch einmal gegengelesen. Der frühere Bericht zu diesem Paket nennt die alten Namen.
+
+## Nachtrag: Schlussdurchsicht
+
+Ein weiterer KI-Agent hat den Gesetzestext Satz für Satz neben die Definitionen und die Korrekturen oben gelegt. Geändert wurde:
+
+| Deklaration | Änderung |
+|---|---|
+| `Verfahren.ruhtStationaer` | Trägt keiner der genannten Träger die Kosten, ist das Ergebnis `nein`, auch bei einer Aufnahme vor dem Jahr 2000 (vorher `offen`). |
+| `Leistungen.foerderungsvoraussetzungen` | § 17 Abs 8 Satz 2 nennt eine notwendige Bedingung: Ist sie erfüllt, ist das Ergebnis `offen` (vorher `ja`), fehlt sie, bleibt es `nein`. |
+| Befund zu Strafhaft und Ruhen | Auf die unbedingte Freiheitsstrafe begrenzt; vorbeugende Maßnahmen nennt nur § 21 Abs 1 Z 2. |
+| `Leistungen.spitalUeberEinMonat` | Gegenlesart genannt (mindestens zwei Aufenthalte von je einem Monat). |
+| `frage_sechs_monate_haft` | Die Frage lautet jetzt auf den Anspruch. |

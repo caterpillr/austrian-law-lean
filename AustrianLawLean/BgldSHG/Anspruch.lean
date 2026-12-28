@@ -45,7 +45,8 @@ Leistungen des 3. Hauptstücks ist dieses Gesetz anzuwenden (`BgldSHG.Verfahren`
 
 * **Sechs Monate sind zu viel für den Anspruch, aber nicht für das Ruhen (`sechs_monate_ohne_anspruch`):** § 6 Abs 6 Z 4 schließt
   schon bei *mindestens* sechs Monaten aus, § 21 Abs 1 Z 2 lässt erst bei *mehr als* sechs Monaten ruhen
-  (`BgldSHG.Verfahren.strafhaft_ruht_nie_mit_anspruch`). Jeder Fall des Ruhens wegen Strafhaft ist deshalb schon ohne Anspruch.
+  (`BgldSHG.Verfahren.strafhaft_ruht_nie_mit_anspruch`). Wer wegen einer unbedingten Freiheitsstrafe
+  unter das Ruhen fiele, hat deshalb schon keinen Anspruch (vorbeugende Maßnahmen nennt nur § 21).
   Dazu steht in Spannung, dass § 21 Abs 2 während des Ruhens zweckgebundene Leistungen wie die Miete bis zu 90 Tage weiterlaufen lässt.
 * **Kostenbeitrag nie über den Kosten (`kostenbeitrag_hoechstens_kosten`).**
 

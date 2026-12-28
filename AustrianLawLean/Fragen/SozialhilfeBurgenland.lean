@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.SozialhilfeBurgenland
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BgldSHG
 
-/-- **Frage:** Sie sitzen im Burgenland eine unbedingte Freiheitsstrafe von genau sechs Monaten wegen einer Vorsatztat ab. Bekommen Sie
-    in dieser Zeit Sozialhilfe des Landes?
+/-- **Frage:** Sie sitzen im Burgenland eine unbedingte Freiheitsstrafe von genau sechs Monaten wegen einer Vorsatztat ab. Haben Sie
+    in dieser Zeit Anspruch auf Sozialhilfe des Landes?
     **Antwort:** Nein. § 6 schließt schon bei mindestens sechs Monaten aus, für die Zeit in der Anstalt. -/
 theorem frage_sechs_monate_haft :
     Anspruch.persoenlichBerechtigt { Anspruch.musterPerson with strafhaftMonate := 6 } ⟨2026, 3, 1⟩ = some .nein := by

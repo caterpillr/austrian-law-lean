@@ -32,7 +32,8 @@ Rückerstattung und Einstellung zu Leistungen davor weiter das alte Recht. `hoec
 ## Befunde
 
 * **Strafhaft ruht nur, wo schon kein Anspruch besteht (`strafhaft_ruht_nie_mit_anspruch`):** § 21 Abs 1 Z 2 lässt bei mehr als sechs
-  Monaten ruhen, § 6 Abs 6 Z 4 schließt schon ab sechs Monaten aus.
+  Monaten ruhen, § 6 Abs 6 Z 4 schließt schon ab sechs Monaten aus. Das gilt für die unbedingte Freiheitsstrafe; die mit
+  Freiheitsentziehung verbundene vorbeugende Maßnahme nennt nur § 21, dort behält das Ruhen einen eigenen Anwendungsbereich.
 * **Die Neubemessung schadet frühestens ab 1. Juli 2025 (`minderung_nie_vor_juli`).**
 
 ## Lesarten
@@ -80,13 +81,13 @@ open AustrianLawLean.BgldSHG.Anspruch (Leistung Person persoenlichBerechtigt mus
 /-! ## § 21: Ruhen der Hilfe zum Lebensunterhalt -/
 
 /-- § 21 Abs 1 Z 1: Ruht der Anspruch am `tag` wegen eines stationären Aufenthalts, für dessen Kosten ein Sozialversicherungsträger, der
-    Bund oder ein Sozialhilfeträger aufkommt? Ab dem zweiten Tag, bis zur Entlassung; der Entlassungstag ist `offen`, ebenso jeder Fall mit einer
-    Aufnahme vor dem Jahr 2000 (`Datum.toTag` zählt erst ab 2000).
+    Bund oder ein Sozialhilfeträger aufkommt? Ab dem zweiten Tag, bis zur Entlassung; der Entlassungstag ist `offen`. Trägt keiner von
+    ihnen die Kosten, ruht nach dieser Ziffer nichts; sonst ist eine Aufnahme vor dem Jahr 2000 `offen` (`Datum.toTag` zählt erst ab 2000).
     @key 20001460/p21/abs1/satz1
     @key 20001460/p21/abs1/z1 -/
 def ruhtStationaer (aufnahme entlassung tag : Datum) (kostenTragen : Bool) : Wertung :=
-  if aufnahme.jahr < 2000 then .offen
-  else if !kostenTragen then .nein
+  if !kostenTragen then .nein
+  else if aufnahme.jahr < 2000 then .offen
   else if tag.toTag < aufnahme.toTag + 1 then .nein
   else if tag.toTag < entlassung.toTag then .ja
   else if tag.toTag = entlassung.toTag then .offen
@@ -350,10 +351,10 @@ theorem minderung_nie_vor_juli (v : Vergleich) : v = .niedriger ↔ (neubemessun
 theorem vor_dem_zweiten_tag_kein_ruhen (a e t : Datum) (k : Bool) (h : t.toTag ≤ a.toTag)
     (h2000 : 2000 ≤ a.jahr) : ruhtStationaer a e t k = .nein := by
   unfold ruhtStationaer
-  rw [ite_eq_right (show ¬ a.jahr < 2000 by omega)]
   split
   · rfl
-  · simp [show t.toTag < a.toTag + 1 by omega]
+  · rw [ite_eq_right (show ¬ a.jahr < 2000 by omega)]
+    simp [show t.toTag < a.toTag + 1 by omega]
 
 example : persoenlichBerechtigt { musterPerson with strafhaftMonate := 7 } ⟨2026, 1, 1⟩ = some .nein :=
   strafhaft_ruht_nie_mit_anspruch _ _ 0 (by decide) (by decide)
@@ -361,6 +362,7 @@ example : Vergleich.niedriger = .niedriger ↔ (neubemessungWirksamAb .niedriger
   minderung_nie_vor_juli .niedriger
 example : ruhtStationaer ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ true = .nein :=
   vor_dem_zweiten_tag_kein_ruhen _ _ _ _ (Nat.le_refl _) (by decide)
-example : ruhtStationaer ⟨1999, 12, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 5⟩ true = .offen := by decide
+example : ruhtStationaer ⟨1999, 12, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 5⟩ true = .offen ∧
+    ruhtStationaer ⟨1999, 12, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 5⟩ false = .nein := by decide
 
 end AustrianLawLean.BgldSHG.Verfahren
