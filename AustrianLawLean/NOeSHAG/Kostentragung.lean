@@ -76,7 +76,7 @@ theorem stationaer_kein_beitrag (tag : Datum) (f : Fall) (c : Nat) (h : gilt tag
     beitragHauptwohnsitzgemeinde tag f c = some 0 := by
   simp [beitragHauptwohnsitzgemeinde, h, hs]
 
-theorem beitrag_beispiele :
+theorem beitrag_beispiele_noesag :
     beitragHauptwohnsitzgemeinde ⟨2026, 1, 1⟩ ⟨false, false, false⟩ 100001 = some (100001 / 2) ∧
       beitragHauptwohnsitzgemeinde ⟨2026, 1, 1⟩ ⟨true, false, false⟩ 100000 = some 0 ∧
       beitragHauptwohnsitzgemeinde ⟨2026, 1, 1⟩ ⟨false, true, false⟩ 100000 = some 0 ∧
@@ -126,7 +126,7 @@ def abrechnen (endgueltig vorschuesse : Nat) : Abrechnung :=
   else if endgueltig < vorschuesse then .guthaben (vorschuesse - endgueltig)
   else .ausgeglichen
 
-theorem abrechnung_beispiele :
+theorem abrechnung_beispiele_noesag :
     abrechnen 1000 900 = .fehlbetrag 100 ∧ abrechnen 900 1000 = .guthaben 100 ∧ abrechnen 900 900 = .ausgeglichen := by decide
 
 /-- § 44 Abs 2: Ist der Antrag der Gemeinde auf einen Kostenbescheid am Tag `antrag` rechtzeitig (sechs Monate ab Bekanntgabe

@@ -120,7 +120,7 @@ def beitragPersonalStadt (jahr personalkostenBH : Nat) : Option Rat :=
   if jahr < 1995 then none else some ((personalkostenBH : Rat) * 525 / 1000)
 
 /-- Zahlenbeispiele. -/
-theorem beitrag_beispiele :
+theorem beitrag_beispiele_sbgshg :
     beitrag 2009 100000 = some 52500 ∧ beitrag 2026 100000 = some 50000 ∧ beitragDienste 2026 100000 = some 50000 ∧
     beitragPersonalStadt 2026 100000 = some 52500 ∧ beitrag 1994 100000 = none ∧ beitragDienste 1994 1 = none ∧
     beitragPersonalStadt 1994 1 = none := by decide +kernel
@@ -132,7 +132,7 @@ def faellig (vorgeschrieben : Nat) (bescheidVerlangt : Bool) : Rat :=
   if bescheidVerlangt then (vorgeschrieben : Rat) * 3 / 4 else vorgeschrieben
 
 /-- Mit und ohne Bescheidverlangen. -/
-theorem faellig_beispiele : faellig 100000 false = 100000 ∧ faellig 100000 true = 75000 := by decide +kernel
+theorem faellig_beispiele_sbgshg : faellig 100000 false = 100000 ∧ faellig 100000 true = 75000 := by decide +kernel
 
 /-- § 40 Abs 10 Sätze 3 und 4: Werden Verzugszinsen (4 vH) fällig, wenn das Geld am `werktag`-ten Werktag nach der Fälligkeit
     eingeht (Samstag zählt nicht)? Vor 2025 `none`.

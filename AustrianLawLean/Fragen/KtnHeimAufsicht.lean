@@ -74,7 +74,7 @@ open KtnHG.Betriebspflichten in
 /-- **Frage:** Die Tochter eines Bewohners fragt das Heim nach Einträgen aus der Betreuungsdokumentation. Weder er noch eine Vertretung
     hat zugestimmt, eine Meldepflicht besteht nicht. Darf das Heim Auskunft geben?
     **Antwort:** Nein. Ohne Zustimmung geht das nur an Ärzte, wenn sein Leben in Gefahr ist und er nicht zustimmen kann. -/
-theorem frage_tochter :
+theorem frage_tochter_ktnheim :
     auskunftZulaessig false false .ja .ja false .ja = .nein ∧ auskunftZulaessig false false .ja .ja true .ja = .ja := by
   decide
 

@@ -52,7 +52,7 @@ Maßnahme (Abs 4 bis 6 und 8) lauteten in der Vorfassung gleich und nehmen keine
 
 ## Befunde
 
-* **Spätestens alle zwei Jahre (`ueberpruefung_grenze`):** Nach einer Überprüfung am 2. März 2026 ist der 2. März 2028 noch im
+* **Spätestens alle zwei Jahre (`ueberpruefung_grenze_ktnheim`):** Nach einer Überprüfung am 2. März 2026 ist der 2. März 2028 noch im
   Abstand, der 3. März 2028 nicht mehr.
 * **Nur Gefahr erzwingt die sofortige Wirkung (ausgewiesen, `wirkung_sofort_gdw`):** Sonst ist ein angemessener Zeitpunkt festzusetzen.
 * **Alte Bestellungen endeten am 12. November 2025 (`altbestellung_ende`).**
@@ -68,7 +68,7 @@ Dienstausweis (§ 19a Abs 2 und 6 bis 9).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19 und 19a K-HG (Aufsicht, Mängel, Schließung; Landesrecht Kärnten) | `ueberpruefung_grenze`, `verlaengerung_wiederholt`, `untersagung_nie_vor_fristende`, `untersagung_sofortauftrag`, `aufnahme_teil`, `ausziehen_teil_offen`, `altbestellung_ende`
+-- Modultabelle: §§ 19 und 19a K-HG (Aufsicht, Mängel, Schließung; Landesrecht Kärnten) | `ueberpruefung_grenze_ktnheim`, `verlaengerung_wiederholt`, `untersagung_nie_vor_fristende`, `untersagung_sofortauftrag`, `aufnahme_teil`, `ausziehen_teil_offen`, `altbestellung_ende`
 
 namespace AustrianLawLean.KtnHG.Aufsicht
 
@@ -96,7 +96,7 @@ def ueberpruefungImAbstand (letzte heute : Datum) : Option Wertung :=
 
 /-- **Grenze:** Zwei Jahre nach dem 2. März 2026 ist der 2. März 2028 (ein Donnerstag) der letzte Tag. Nach einer Überprüfung am
     3. März 2025 ist das Ende der 3. März 2027; vor dem 12. November 2022 sagt das Modell nichts. -/
-theorem ueberpruefung_grenze :
+theorem ueberpruefung_grenze_ktnheim :
     ueberpruefungImAbstand ⟨2026, 3, 2⟩ ⟨2028, 3, 2⟩ = some .ja ∧
       ueberpruefungImAbstand ⟨2026, 3, 2⟩ ⟨2028, 3, 3⟩ = some .nein ∧
       ueberpruefungImAbstand ⟨2025, 3, 3⟩ ⟨2027, 3, 3⟩ = some .ja ∧
@@ -106,7 +106,7 @@ theorem ueberpruefung_grenze :
 
 /-- **Freier Tag:** Endet der Abstand an einem Samstag (7. März 2026 nach der Überprüfung am 7. März 2024), ist der Montag danach offen
     und der Dienstag zu spät. -/
-theorem ueberpruefung_wochenende :
+theorem ueberpruefung_wochenende_ktnheim :
     ueberpruefungImAbstand ⟨2024, 3, 7⟩ ⟨2026, 3, 7⟩ = some .ja ∧
       ueberpruefungImAbstand ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = some .offen ∧
       ueberpruefungImAbstand ⟨2024, 3, 7⟩ ⟨2026, 3, 10⟩ = some .nein := by

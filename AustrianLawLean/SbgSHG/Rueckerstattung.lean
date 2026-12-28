@@ -39,9 +39,9 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §50" --gericht Vwgh` (4 Tr
 
 ## Befunde
 
-* **Gutgläubigkeit schützt nicht immer (`erkennen_muessen`):** Auch ohne falsche Angaben ist zurückzuzahlen, wer erkennen musste, dass
+* **Gutgläubigkeit schützt nicht immer (`erkennen_muessen_sbgshg`):** Auch ohne falsche Angaben ist zurückzuzahlen, wer erkennen musste, dass
   die Leistung nicht oder nicht in dieser Höhe gebührte.
-* **Kürzung laufender Leistungen (`kuerzung_grenze`):** ‚Mindestens 20 vH des Richtsatzes‘ ist eine Untergrenze der Verminderung, keine
+* **Kürzung laufender Leistungen (`kuerzung_grenze_sbgshg`):** ‚Mindestens 20 vH des Richtsatzes‘ ist eine Untergrenze der Verminderung, keine
   Obergrenze. Eine kleinere Kürzung deckt diese Form nicht; die Ratenzahlung nach Satz 1 bleibt möglich.
 * **Nachsicht (`nachsicht_gruende`):** Zwei Wege: geringes Verschulden und unbedeutende Folgen zusammen, oder Gefährdung des Erfolgs.
 
@@ -54,7 +54,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §50" --gericht Vwgh` (4 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 49, 50 S.SHG (Unpfändbarkeit, Rückerstattung, Kürzung, Nachsicht, Strafe bis 2 200 Euro) | `erkennen_muessen`, `kuerzung_grenze`, `nachsicht_gruende`
+-- Modultabelle: §§ 49, 50 S.SHG (Unpfändbarkeit, Rückerstattung, Kürzung, Nachsicht, Strafe bis 2 200 Euro) | `erkennen_muessen_sbgshg`, `kuerzung_grenze_sbgshg`, `nachsicht_gruende`
 
 namespace AustrianLawLean.SbgSHG.Rueckerstattung
 
@@ -101,7 +101,7 @@ def rueckerstattung (zuUnrecht : Bool) (g : Grund) : Wertung :=
   else g.erkennenMuessen
 
 /-- Jeder Grund genügt allein; ohne Grund und ohne Erkennenmüssen nein; bei offener Wertung offen. -/
-theorem erkennen_muessen :
+theorem erkennen_muessen_sbgshg :
     rueckerstattung true ⟨true, false, false, .nein⟩ = .ja ∧ rueckerstattung true ⟨false, true, false, .nein⟩ = .ja ∧
     rueckerstattung true ⟨false, false, true, .nein⟩ = .ja ∧ rueckerstattung true ⟨false, false, false, .ja⟩ = .ja ∧
     rueckerstattung true ⟨false, false, false, .nein⟩ = .nein ∧ rueckerstattung true ⟨false, false, false, .offen⟩ = .offen ∧
@@ -114,7 +114,7 @@ def anzeigepflichtig (stichtag : Datum) (einkommensAenderung vermoegensAenderung
   (einkommensAenderung || (stichtag.lt ⟨2020, 7, 18⟩ && vermoegensAenderung)) && neuZuBestimmenOderEinzustellen
 
 /-- Eine Änderung ohne Einfluss auf die Hilfe ist nicht anzuzeigen; eine Vermögensänderung zählt nur bis 17. Juli 2020. -/
-theorem anzeige_grenze :
+theorem anzeige_grenze_sbgshg :
     anzeigepflichtig ⟨2026, 1, 1⟩ true false true = true ∧ anzeigepflichtig ⟨2026, 1, 1⟩ true false false = false ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ false true true = false ∧ anzeigepflichtig ⟨2020, 7, 17⟩ false true true = true ∧
     anzeigepflichtig ⟨2020, 7, 18⟩ false true true = false := by decide
@@ -133,7 +133,7 @@ theorem raten_grenze : raten .nein = .nein ∧ raten .ja = .offen ∧ raten .off
 def kuerzungGenuegt (kuerzung richtsatz : Nat) : Bool := decide (100 * kuerzung ≥ 20 * richtsatz)
 
 /-- Genau 20 vH genügen, ein Cent weniger nicht. -/
-theorem kuerzung_grenze : kuerzungGenuegt 9290 46450 = true ∧ kuerzungGenuegt 9289 46450 = false ∧ kuerzungGenuegt 46450 46450 = true := by
+theorem kuerzung_grenze_sbgshg : kuerzungGenuegt 9290 46450 = true ∧ kuerzungGenuegt 9289 46450 = false ∧ kuerzungGenuegt 46450 46450 = true := by
   decide
 
 /-- § 50 Abs 3 Satz 3: Kann die Rückerstattung ganz nachgesehen werden? (Verschulden geringfügig und Folgen unbedeutend) oder der

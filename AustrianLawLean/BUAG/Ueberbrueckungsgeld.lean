@@ -109,7 +109,7 @@ def beispielAntrag : Antrag :=
     anschlussAnspruch := true, wochenNach40 := 520, wochenNach56 := 30, invaliditaetspensionBisAnfallsalter := false, schonBezogen := false }
 
 /-- Beispiele (Grenzen auf beiden Seiten): am 58. Geburtstag Anspruch, am Vortag nicht; 519 oder 29 Wochen genügen nicht; jeder der übrigen Gründe schließt aus; ein Antrag am 31. März 2021 ist nicht beantwortet, am 1. April 2021 schon. -/
-theorem beispiel_anspruch :
+theorem beispiel_anspruch_buag :
     anspruch beispielAntrag = some true ∧
     anspruch { beispielAntrag with beginn := ⟨2026, 6, 9⟩ } = some false ∧
     anspruch { beispielAntrag with wochenNach40 := 519 } = some false ∧
@@ -243,7 +243,7 @@ def auszahlungstag (stichtag erster : Datum) : Option Tag :=
   if !erfasst stichtag || !zaehlbar erster then none else some (zurueck 10 erster.toTag)
 
 /-- Beispiele: Der 1. Juli 2026 (Mittwoch) bleibt; der 1. August 2026 (Samstag) rückt auf Freitag, 31. Juli; der 1. November 2026 (Sonntag, Allerheiligen) auf Freitag, 30. Oktober; der 1. Jänner 2027 (Feiertag) auf Donnerstag, 31. Dezember 2026. -/
-theorem beispiel_auszahlung :
+theorem beispiel_auszahlung_buag :
     auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ = some (tagNr 2026 7 1) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 8, 1⟩ = some (tagNr 2026 7 31) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 11, 1⟩ = some (tagNr 2026 10 30) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = some (tagNr 2026 12 31) := by
   decide +kernel
 
@@ -284,7 +284,7 @@ theorem beispiel_unterbrechung :
 
 /-- Beispiele: Beginn 1. Juli 2026: zwei Monate davor ist der 1. Mai (Feiertag, Freitag): bis 30. April rechtzeitig, am 1. Mai offen, am 2. Mai zu spät. Beginn 10. Juni 2026: bis 10. April rechtzeitig (Freitag). Beginn 4. Juni 2026: der 4. April ist ein Samstag, ein Werktag: rechtzeitig, am 5. April zu spät. Die Nachricht über die Verschiebung eines Beginns am Montag, 6. Juli 2026,
     muss bis Mittwoch, 1. Juli, einlangen. -/
-theorem beispiel_fristen :
+theorem beispiel_fristen_buag :
     antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ = some .offen ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 2⟩ = some .nein ∧
     antragRechtzeitig ⟨2026, 6, 4⟩ ⟨2026, 4, 4⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 4⟩ ⟨2026, 4, 5⟩ = some .nein ∧
     antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 11⟩ = some .nein ∧

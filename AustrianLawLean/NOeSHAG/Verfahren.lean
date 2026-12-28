@@ -105,7 +105,7 @@ theorem minderjaehrig_kein_eigener_antrag (e : Wertung) (t : Datum) (h : Datum.l
     antragsrecht t (.selbst false e) = some .nein := by
   cases e <;> simp [antragsrecht, h, Wertung.und, Wertung.ofBool]
 
-theorem antragsrecht_beispiele :
+theorem antragsrecht_beispiele_noesag :
     antragsrecht ⟨2026, 1, 1⟩ (.selbst true .ja) = some .ja ∧
       antragsrecht ⟨2026, 1, 1⟩ (.selbst true .offen) = some .offen ∧
       antragsrecht ⟨2026, 1, 1⟩ (.vertretung true) = some .ja ∧
@@ -124,7 +124,7 @@ def zustellbevollmaechtigt (antragsteller : List String) (genannt : Option Strin
   | some g => some g
   | none => antragsteller.head?
 
-theorem zustellung_beispiele :
+theorem zustellung_beispiele_noesag :
     zustellbevollmaechtigt ["A", "B"] none = some "A" ∧ zustellbevollmaechtigt ["A", "B"] (some "B") = some "B" ∧
       zustellbevollmaechtigt [] none = none := by decide
 
@@ -143,7 +143,7 @@ def einbringbar : Stelle → Option Bool
   | .bezirksverwaltungsbehoerde => some true
   | .andere => none
 
-theorem einbringung_beispiele :
+theorem einbringung_beispiele_noesag :
     einbringbar .gemeinde = some true ∧ einbringbar .bezirksverwaltungsbehoerde = some true ∧ einbringbar .andere = none := by decide
 
 /-- Die Angaben des § 21 Abs 5: Z 1 Person, Z 2 Staatsangehörigkeit und Geburtsort der Eltern, Z 3 Wohnen, Z 4 Einkommen,
@@ -160,7 +160,7 @@ def angabeNoetig (beantragt : Bool) : Angabe → Bool
   | .arbeitsmarkt => beantragt
   | _ => true
 
-theorem angaben_beispiele :
+theorem angaben_beispiele_noesag :
     angabeNoetig false .eltern = false ∧ angabeNoetig false .arbeitsmarkt = false ∧ angabeNoetig false .einkommen = true ∧
       angabeNoetig false .person = true ∧ angabeNoetig true .eltern = true ∧ angabeNoetig true .arbeitsmarkt = true := by decide
 
@@ -249,7 +249,7 @@ theorem bescheidpflicht_dauerleistung (tag : Datum) (u : Ursache) (w : Wirkung) 
   · contradiction
   · cases u <;> cases w <;> cases d <;> simp_all
 
-theorem neubemessung_beispiele :
+theorem neubemessung_beispiele_noesag :
     folge ⟨2026, 1, 1⟩ .geaendert = some .neubemessen ∧
       folge ⟨2026, 1, 1⟩ .weggefallen = some .einstellen ∧
       folge ⟨2019, 1, 1⟩ .geaendert = none ∧
@@ -329,7 +329,7 @@ def kostenersatzZustaendig (hauptwohnsitz aufenthalt leistungsbezirk : Option St
 theorem kostenersatz_hauptwohnsitz_geht_vor (h : String) (a l : Option String) :
     kostenersatzZustaendig (some h) a l = some h := rfl
 
-theorem kostenersatz_beispiele :
+theorem kostenersatz_beispiele_noesag :
     kostenersatzZustaendig none (some "Tulln") (some "Baden") = some "Tulln" ∧
       kostenersatzZustaendig none none (some "Baden") = some "Baden" ∧ kostenersatzZustaendig none none none = none := by decide
 
@@ -346,7 +346,7 @@ def beschwerdeverzichtWirksam (zuerkennungsverfahren : Bool) : Wertung :=
     @key 20001239/p41/abs2 -/
 def aufschiebendeWirkung (zuerkennungsbescheid : Bool) : Wertung := if zuerkennungsbescheid then .nein else .offen
 
-theorem rechtsschutz_beispiele :
+theorem rechtsschutz_beispiele_noesag :
     beschwerdeverzichtWirksam true = .nein ∧ beschwerdeverzichtWirksam false = .offen ∧
       aufschiebendeWirkung true = .nein ∧ aufschiebendeWirkung false = .offen := by decide
 
@@ -359,7 +359,7 @@ def revisionEnde (zustellung : Datum) : Option Ende :=
   if !gilt zustellung || covidBeruehrt zustellung ende then none
   else some (Regel.avg33.ende (argKalender .offen) ende.toTag)
 
-theorem revision_beispiele :
+theorem revision_beispiele_noesag :
     revisionEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 4, 13⟩)) ∧
       revisionEnde ⟨2026, 5, 16⟩ = some (.am (Datum.toTag ⟨2026, 6, 29⟩)) ∧
       revisionEnde ⟨2020, 3, 1⟩ = none ∧ revisionEnde ⟨2020, 2, 8⟩ = none ∧ revisionEnde ⟨2019, 12, 1⟩ = none := by decide +kernel

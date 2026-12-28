@@ -186,7 +186,7 @@ def inPlattformZuUebertragen : Weg → Bool
 /-! ## Grenzen -/
 
 /-- § 22d Abs 2: Hort 2027/28 und später bis 30. April, 2026/27 noch bis 31. Jänner; davor nicht geregelt. -/
-theorem ende_beispiele :
+theorem ende_beispiele_tkbg :
     fensterEnde 2027 true = some ⟨2027, 4, 30⟩ ∧ fensterEnde 2027 false = some ⟨2027, 1, 31⟩ ∧
       fensterEnde 2026 true = some ⟨2026, 1, 31⟩ ∧ fensterEnde 2025 true = none := by
   decide

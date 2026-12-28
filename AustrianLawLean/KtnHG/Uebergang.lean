@@ -45,7 +45,7 @@ Inkrafttretensregeln der übrigen Novellen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 K-HG, Artikel II LGBl Nr 9/2003 und 69/2005 (Altbestand; Landesrecht Kärnten) | `altbewilligung_wochenende`, `ansuchen_grenze`, `fuenf_jahre_grenze`
+-- Modultabelle: § 22 K-HG, Artikel II LGBl Nr 9/2003 und 69/2005 (Altbestand; Landesrecht Kärnten) | `altbewilligung_wochenende`, `ansuchen_grenze`, `fuenf_jahre_grenze_ktnheim`
 
 namespace AustrianLawLean.KtnHG.Uebergang
 
@@ -146,7 +146,7 @@ def weiterbetrieb2005 (form : AlteForm) (rechtmaessig : Bool) (nachMassgabe : We
 
 /-- **Höchstens fünf Jahre (lit b):** ab 1. Jänner 2006 bis 31. Dezember 2010 ja, am 1. Jänner 2011 offen, danach nein; lit a hat
     keine Grenze. Vor dem Inkrafttreten offen. -/
-theorem fuenf_jahre_grenze :
+theorem fuenf_jahre_grenze_ktnheim :
     weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2010, 12, 31⟩ = .ja ∧
       weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2011, 1, 1⟩ = .offen ∧
       weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2011, 1, 2⟩ = .nein ∧

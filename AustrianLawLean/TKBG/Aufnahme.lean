@@ -94,7 +94,7 @@ nicht ab.
   desselben Buchstaben a bis g nennt der Text keine Reihung (`ungeregelt`).
 * **Ein Elternteil berufstätig, der andere arbeitssuchend oder in Ausbildung:** lit f und g nennen den Fall nicht. Ob
   das Kind unter lit g fällt oder unter keinen der lit a bis g, ist offen; hängt die Reihung davon ab, ist sie `offen`
-  (`gemischt_offen`).
+  (`gemischt_offen_tkbg`).
 * **lit f und g** verlangen beide Eltern (‚deren Eltern‘); ein Kind bei einem Elternteil fällt unter d und e.
 * **lit h** ordnet die übrigen Kinder vor dem Schuleintritt nach dem Alter: Wer älter ist, steht ihm näher. **lit i**
   (Geschwister) entscheidet dann bei gleichem Geburtsdatum. Zwischen zwei Schulkindern (Hort) passt lit h nicht, es
@@ -324,7 +324,7 @@ def vorrangAm (stichtag : Datum) (kindergarten : Bool) (x y : Bewerber) : Vorran
 /-! ## Sätze -/
 
 /-- Fristen der Zuweisung 2027/28 und 2026/27. -/
-theorem fristen_beispiele :
+theorem fristen_beispiele_tkbg :
     zuweisungBis .privat 2027 false = some ⟨2027, 3, 1⟩ ∧ zuweisungBis .privat 2027 true = some ⟨2027, 5, 15⟩ ∧
       zuweisungBis .gemeinde 2027 false = some ⟨2027, 3, 31⟩ ∧ zuweisungBis .gemeinde 2027 true = some ⟨2027, 6, 1⟩ ∧
       zuweisungBis .privat 2026 true = some ⟨2026, 3, 1⟩ ∧ zuweisungBis .gemeinde 2026 true = some ⟨2026, 3, 31⟩ ∧
@@ -382,7 +382,7 @@ theorem betriebsende :
   decide
 
 /-- Stufe 8 heißt: kein Buchstabe a bis g. -/
-theorem stufe_grenzen (k : Bewerber) : 1 ≤ stufe k ∧ stufe k ≤ 8 := by
+theorem stufe_grenzen_tkbg (k : Bewerber) : 1 ≤ stufe k ∧ stufe k ≤ 8 := by
   unfold stufe
   repeat' split
   all_goals omega
@@ -391,7 +391,7 @@ private def muster (bp bez bes : Bool) (h : Haushalt) (geb : Datum) (gesch : Boo
   ⟨bp, schul, bez, bes, h, geb, gesch⟩
 
 /-- Die sieben Stufen an Beispielen. -/
-theorem stufen_beispiele :
+theorem stufen_beispiele_tkbg :
     stufe (muster true true false (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩) = 1 ∧
       stufe (muster true false true (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩) = 2 ∧
       stufe (muster false true false (.beiDenEltern .keines .keines) ⟨2023, 1, 1⟩) = 3 ∧
@@ -405,7 +405,7 @@ theorem stufen_beispiele :
 
 /-- lit b vor lit c, in Stufe 8 die ältere vor der jüngeren, bei gleichem Geburtstag das Geschwisterkind; zwei
     Kinder derselben Stufe 3 haben keine Reihung. -/
-theorem reihung_beispiele :
+theorem reihung_beispiele_tkbg :
     let k := Haushalt.beiDenEltern .keines .keines
     vorrang true (muster false false true k ⟨2024, 1, 1⟩) (muster false true false k ⟨2022, 1, 1⟩) = .vor ∧
       vorrang true (muster false false false k ⟨2022, 1, 1⟩) (muster false false false k ⟨2023, 1, 1⟩) = .vor ∧
@@ -435,7 +435,7 @@ theorem hort_geschwister :
 
 /-- Gemischtes Elternpaar: gegenüber zwei Eltern in Ausbildung und gegenüber einem Kind ohne Buchstaben offen,
     gegenüber zwei berufstätigen Eltern in beiden Lesarten nach. -/
-theorem gemischt_offen :
+theorem gemischt_offen_tkbg :
     let g := muster false false false (.beiDenEltern .berufstaetig .suchtOderAusbildung) ⟨2022, 1, 1⟩
     let a := muster false false false (.beiDenEltern .suchtOderAusbildung .suchtOderAusbildung) ⟨2023, 1, 1⟩
     let n := muster false false false (.beiDenEltern .keines .keines) ⟨2023, 1, 1⟩
@@ -475,7 +475,7 @@ example : vorrang true (muster false false false (.beiEinemElternteil .keines) �
   decide
 
 /-- Am 30. November 2025 antwortet das Modell nicht, am 1. Dezember nach dem Text. -/
-theorem stichtag_grenzen :
+theorem stichtag_grenzen_tkbg :
     let x := muster false true false (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩
     let y := muster false false false (.beiDenEltern .keines .keines) ⟨2022, 1, 1⟩
     abs6LaesstZuAm ⟨2025, 11, 30⟩ ⟨false, true, .ja, false, false⟩ = .offen ∧

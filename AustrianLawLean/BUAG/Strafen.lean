@@ -108,7 +108,7 @@ theorem sonst_einmal (t : Tat) (h : jeArbeitnehmer t = false) (n : Nat) :
   cases t <;> simp [strafrahmen, jeArbeitnehmer, giltAb, AustrianLawLean.Grundlagen.Datum.le, AustrianLawLean.Grundlagen.Datum.lt] at h ⊢
 
 /-- Beispiele (Nicht-Leerheit und Grenzen): Fünf nicht gemeldete Arbeitnehmer sind fünf Übertretungen mit je 1 000 bis 10 000 Euro; vor 2017 keine Antwort; die neue Z 2 gilt erst für Tattage nach dem 1. September 2026; neben einer LSD-BG-Übertretung oder einer gerichtlich strafbaren Handlung entfällt die Strafe nach § 32. -/
-theorem beispiel_strafen :
+theorem beispiel_strafen_buag :
     strafrahmen ⟨2026, 10, 1⟩ .meldung22 false false false 5 = some ⟨1000, 10000, 5⟩ ∧
     strafrahmen ⟨2026, 10, 1⟩ .zuschlaegeNichtAbgefuehrt true false false 5 = some ⟨2000, 20000, 1⟩ ∧
     strafrahmen ⟨2016, 12, 31⟩ .meldung22 false false false 1 = none ∧

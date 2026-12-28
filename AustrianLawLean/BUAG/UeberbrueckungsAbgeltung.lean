@@ -48,7 +48,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BUAG §13m"` (Justiz und VwGH
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13m, 13n, 13q BUAG (Überbrückungsabgeltung samt Kürzung nach § 19 Abs 9 für Arbeitnehmer und Arbeitgeber, Invalidität, Antragsfristen, Kündigungsfiktion) | `summe_beider_anteile`, `verspaetet_weniger`, `lesarten_invaliditaet`, `kuerzung_hoechstens`
+-- Modultabelle: §§ 13m, 13n, 13q BUAG (Überbrückungsabgeltung samt Kürzung nach § 19 Abs 9 für Arbeitnehmer und Arbeitgeber, Invalidität, Antragsfristen, Kündigungsfiktion) | `summe_beider_anteile`, `verspaetet_weniger`, `lesarten_invaliditaet`, `kuerzung_hoechstens_buag`
 
 namespace AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 
@@ -77,7 +77,7 @@ def prozent (e : Empfaenger) (verspaetet : Bool) : Nat :=
 def kuerzung (betragCent herabsetzung : Nat) : Nat := (2 * (betragCent * (100 - herabsetzung)) + 100) / 200
 
 /-- § 19 Abs 9: Die Kürzung erhöht nie den Betrag. -/
-theorem kuerzung_hoechstens (b h : Nat) : kuerzung b h ≤ b := by
+theorem kuerzung_hoechstens_buag (b h : Nat) : kuerzung b h ≤ b := by
   unfold kuerzung
   have h1 : b * (100 - h) ≤ b * 100 := Nat.mul_le_mul_left _ (Nat.sub_le _ _)
   omega
@@ -109,7 +109,7 @@ theorem beispiel_abgeltung :
   decide
 
 /-- Beispiele (§ 19 Abs 9): Bei einer Herabsetzung der Normalarbeitszeit um 40 Prozent bleiben von 18 306 Euro 10 983,60 Euro, ohne Vereinbarung alles. -/
-theorem beispiel_kuerzung : kuerzung 1830600 40 = 1098360 ∧ kuerzung 1830600 0 = 1830600 := by
+theorem beispiel_kuerzung_buag : kuerzung 1830600 40 = 1098360 ∧ kuerzung 1830600 0 = 1830600 := by
   decide
 
 /-! ## § 13m Abs 3: Invaliditätspension -/
@@ -174,7 +174,7 @@ theorem ende_nie_nach_beginn (a b : Datum) (f : Option Tag) (t : Tag) (h : letzt
     | some x => exact Option.some.inj h ▸ Nat.min_le_right _ _
 
 /-- Beispiele: Antrag am 2. März 2026, Beginn 10. Juni 2026: das Arbeitsverhältnis endet am 9. Juni; eine frühere Lösung am 31. Mai bleibt. -/
-theorem beispiel_kuendigung :
+theorem beispiel_kuendigung_buag :
     letzterArbeitstag ⟨2026, 3, 2⟩ ⟨2026, 6, 10⟩ none = some (tagNr 2026 6 9) ∧
     letzterArbeitstag ⟨2026, 3, 2⟩ ⟨2026, 6, 10⟩ (some (tagNr 2026 5 31)) = some (tagNr 2026 5 31) ∧
     letzterArbeitstag ⟨2016, 12, 31⟩ ⟨2017, 6, 1⟩ none = none := by
