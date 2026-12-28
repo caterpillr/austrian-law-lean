@@ -109,7 +109,7 @@ import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
                              link_zahlen, ziele, zuordnung)  # noqa: E402
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
-TITEL = "Österreichisches Recht in Lean 4"
+TITEL = "lean-hat-recht.at"  # Name im Kopf und im Browsertab, wie die Adresse
 
 SEITEN = [
     # (Quelle, Ausgabe); Name und Platz im Menü stehen in MENUE
@@ -234,7 +234,8 @@ def gruppen_untermenue() -> list[tuple]:
 # ganze Seiten, keine Sprungmarken: Ein Menüpunkt, der nur weiter unten auf einer anderen Seite landet, verwirrt (Harald 28. 12. 2026).
 MENUE = [
     ("Alltag", "Kurz nachsehen, was gilt.", [
-        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen in einer Liste.")]),
+        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen in einer Liste."),
+              ("diagramme.html", "Entscheidungsbäume", "Mit ein paar Fragen zum Ergebnis, etwa zu Arbeit, Führerschein und Polizei.")]),
     ] + [(titel, [z[1:] for z in zeilen]) for titel, zeilen in UEBERSICHT_GRUPPEN]),
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [("", [
         ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
@@ -258,7 +259,6 @@ MENUE = [
         ("spannungen.html", "Gesetz und Gerichte", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
         ("ris-abweichungen.html", "Fehler im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
-        ("diagramme.html", "Diagramme", "Entscheidungsbäume zu Arbeit, Führerschein und Polizei, dazu Abläufe vor Gericht."),
     ])]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
         ("", [
@@ -284,7 +284,7 @@ def menue_eintraege() -> list[tuple[str, tuple]]:
     return [(g, e) for g, _, abschnitte in MENUE for _, eintraege in abschnitte for e in eintraege]
 
 
-# Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
+# Unterseiten unter „Entscheidungsbäume“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Entscheidungsbäume“.
 DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
@@ -343,7 +343,7 @@ MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "be
 
 
 def rueckweg(text: str, standard: str = "") -> str:
-    """Setzt den Rückweg einer Seite („← Alltag“, „← Alle Diagramme“) über die Überschrift, wie auf den erzeugten Unterseiten. Steht im
+    """Setzt den Rückweg einer Seite („← Alltag“, „← Alle Entscheidungsbäume“) über die Überschrift, wie auf den erzeugten Unterseiten. Steht im
     Text keiner, kommt `standard` hin (Markdown-Link; leer: keiner)."""
     m = re.search(r'^(?:<p class="quelle">(<a [^\n]*←[^\n]*)</p>|(\[← [^\n]*))\n+', text[:1500], re.M)
     if m and text[:m.start()].count("\n## "):
@@ -546,7 +546,7 @@ def themen_karten_md(eintraege: list[dict], einheit: tuple[str, str]) -> str:
     for nr, name in list(themen().items()) + [(10**6, "Weitere")]:
         drin = [e for e in eintraege if e["sort_key"][0] == nr]
         if drin:
-            kopf = name if nr == 10**6 else f"{nr}. {name}"
+            kopf = name
             anzahl = f"{len(drin)} {einheit[0] if len(drin) == 1 else einheit[1]}"
             teile.append(f"## {kopf}\n\n{anzahl}.\n\n{uebersicht_karten(drin)}\n")
     return "\n".join(teile)
@@ -672,7 +672,7 @@ def spannung_listen(seiten: list[dict]) -> list[dict]:
             unterseiten += neu
         namen = sorted(gesetze, key=lambda g: -len(gesetze[g]))
         kurz = f"{anzahl(len(drin))}: {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}"
-        aus += [{"titel": f"Spannungen: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz, "thema": nr,
+        aus += [{"titel": f"Spannungen: {name}", "karte_titel": name, "kurz": kurz, "thema": nr,
                  "rel_url": drin[0]["liste"]["thema_url"], "md": md + alle, "einschuebe": einschuebe}] + unterseiten
     doppelt = {e["rel_url"] for e in seiten} & {e["rel_url"] for e in aus}
     if doppelt or len({e["rel_url"] for e in aus}) != len(aus):
@@ -1354,7 +1354,7 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
                                                         for e in drin]}})
         namen = sorted((g for g in gesetze if g != "Übergreifend"), key=lambda g: -len(gesetze[g]))
         kurz = anzahl(zahl) + (f": {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}" if namen else "")
-        listen.append({"titel": f"Befunde: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz,
+        listen.append({"titel": f"Befunde: {name}", "karte_titel": name, "kurz": kurz,
                        "rel_url": f"befunde/{slugify('Thema ' + name)}.html", "md": md + alle, "einschuebe": einschuebe})
     if {e["rel_url"] for e in seiten} & {e["rel_url"] for e in listen}:
         raise SystemExit("FEHLER: Befunde: Liste und Einzelseite mit demselben Pfad")
@@ -3586,7 +3586,7 @@ def main() -> None:
             body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body
 
-    alltag = {z[1] for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen}
+    alltag = {"diagramme.html"} | {z[1] for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen}
     for quelle, ausgabe in SEITEN:
         EINSCHUEBE = []
         text = seite_text(quelle)

@@ -1,6 +1,6 @@
 # Elternteilzeit: Muss mein Arbeitgeber zustimmen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Sie wollen nach der Geburt weniger Stunden arbeiten. Der Baum folgt den Bestimmungen zur Elternteilzeit im Mutterschutzgesetz. Er gilt für Mütter in einem privaten Arbeitsverhältnis. Für Väter gibt es eine eigene Regelung im Väter-Karenzgesetz; der Baum sagt darüber nichts.
 

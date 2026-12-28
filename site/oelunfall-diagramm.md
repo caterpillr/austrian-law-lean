@@ -2,7 +2,7 @@
 
 **Zuerst: den Austritt stoppen, wenn das gefahrlos möglich ist, und die Feuerwehr (122) oder die Polizei (133) rufen.**
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Aus einem Tank, Fahrzeug oder Betrieb läuft Öl oder ein anderer Stoff aus und bedroht einen Bach, See oder das Grundwasser: Wer muss handeln, wen muss man verständigen, und wer trägt die Kosten? Der Baum folgt dem § 31 des Wasserrechtsgesetzes.
 

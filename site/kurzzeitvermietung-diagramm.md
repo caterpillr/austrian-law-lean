@@ -1,6 +1,6 @@
 # Kurzzeitvermietung der Eigentumswohnung
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Darf ich meine Eigentumswohnung kurzfristig vermieten, etwa über Airbnb? Der Baum gilt für **Wien**. Zuerst kommt das Haus (WEG), dann die Stadt (Bauordnung für Wien). Sie brauchen beides.
 

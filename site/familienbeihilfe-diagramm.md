@@ -1,6 +1,6 @@
 # Bekomme ich Familienbeihilfe?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 In Österreich bekommt die Familienbeihilfe meist, wer mit dem Kind im Haushalt lebt. Der Baum folgt den §§ 2 bis 5 des Familienlastenausgleichsgesetzes in der Fassung seit 17. Oktober 2026. Beantworten Sie die Fragen für jedes Kind einzeln.
 

@@ -1,6 +1,6 @@
 # Ohne Bewilligung am Wasser gebaut: Was droht?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Teich, ein Steg oder eine Ufermauer ohne die nötige Bewilligung der Wasserrechtsbehörde: Muss das weg, darf man nachträglich ansuchen, und was gilt, wenn jemand anderer gebaut hat? Der Baum folgt dem § 138 des Wasserrechtsgesetzes. Sehr alte Anlagen können als bewilligt gelten, und neben der Beseitigung droht eine Strafe nach § 137.
 

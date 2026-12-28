@@ -1,6 +1,6 @@
 # Bauen am Wasser: Brauche ich eine wasserrechtliche Bewilligung?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Steg am Bach, ein Zaun im Hochwassergebiet, eine Ufersicherung oder eine Drainage: Braucht das neben der Baubewilligung auch eine Bewilligung der Wasserrechtsbehörde? Der Baum folgt den §§ 38, 40 und 41 des Wasserrechtsgesetzes.
 

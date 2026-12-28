@@ -1,6 +1,6 @@
 # Sonntagsarbeit: Muss ich am Sonntag oder Feiertag arbeiten?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ihre Firma will, dass Sie am Sonntag oder an einem Feiertag kommen. Das Arbeitsruhegesetz verbietet das grundsätzlich und erlaubt Ausnahmen. Der Baum fragt die wichtigsten der Reihe nach ab.
 

@@ -1,6 +1,6 @@
 # Wasser nutzen: Brauche ich eine Bewilligung?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Aus einem Bach, See, Teich oder Brunnen Wasser entnehmen oder ein Gewässer sonst benutzen: Braucht das eine Bewilligung der Wasserrechtsbehörde? Der Baum folgt den §§ 8 bis 10 des Wasserrechtsgesetzes.
 

@@ -1,6 +1,6 @@
 # Epileptischer Anfall: Wann darf ich wieder Auto fahren?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nach einem Anfall gelten in Österreich Wartezeiten. Der Baum folgt § 12a der Führerscheingesetz-Gesundheitsverordnung (FSG-GV) und gilt **nur für die Gruppe 1** (Auto, Motorrad, Moped), nicht für Lkw und Bus.
 

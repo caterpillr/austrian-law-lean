@@ -1,7 +1,6 @@
-# Diagramme
+# Entscheidungsbäume
 
-Entscheidungsbäume führen Sie mit ein paar Fragen zum Ergebnis, etwa zu Arbeit, Führerschein oder Polizei. Dazu Abläufe vor Gericht
-als Bild.
+Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder Polizei. Dazu gibt es Abläufe vor Gericht als Bild.
 
 <p class="hinweiszeile">Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht entscheiden würde. <a href="index.html#haftungsausschluss">Keine Rechtsauskunft</a>.</p>
 

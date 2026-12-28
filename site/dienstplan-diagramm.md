@@ -1,6 +1,6 @@
 # Mein Dienstplan wurde geändert: Muss ich das hinnehmen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Der Arbeitgeber teilt Sie plötzlich anders ein. Ohne Änderungsrecht im Vertrag, sachlichen Grund und rechtzeitige Ankündigung geht das nicht. Der Baum folgt den §§ 19b und 19c des Arbeitszeitgesetzes und der Rechtsprechung des Obersten Gerichtshofs zum Änderungsrecht.
 

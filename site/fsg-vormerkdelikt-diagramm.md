@@ -1,6 +1,6 @@
 # Ich habe ein Vormerkdelikt: Was passiert?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Das Vormerksystem im österreichischen Führerscheingesetz (§§ 30a und 30b, § 7 Abs 3 Z 14 und 15). Der Baum gilt für das neue Delikt und das, was im Register schon steht.
 

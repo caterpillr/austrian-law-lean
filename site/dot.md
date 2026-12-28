@@ -1,6 +1,6 @@
 # Abläufe
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Viele Rechtsfragen sind **Abläufe**: Jemand muss bis zu einem Tag etwas tun, tut es oder tut es nicht, und daraus folgt etwas. Hier stehen drei Beispiele als Bild:
 der Rücktritt vom Vertrag nach einer Nachfrist, der Rücktritt vom Haustürgeschäft und die Prüfung, ob ein Eingriff in ein Grundrecht zulässig ist.

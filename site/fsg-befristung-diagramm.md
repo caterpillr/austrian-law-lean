@@ -1,6 +1,6 @@
 # Meine Befristung läuft ab: Darf ich weiterfahren?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Eine befristete Lenkberechtigung erlischt mit dem Ende der Befristung. Ist der neue Führerschein noch nicht da, dürfen Sie unter engen Bedingungen noch bis zu drei Monate weiterfahren. Der Baum folgt § 8 Abs 5 des Führerscheingesetzes.
 
