@@ -6,6 +6,7 @@ import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Tuning
+import AustrianLawLean.KFG.Typenschein
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -509,8 +510,12 @@ theorem unfall_geborgtes_auto :
 
 /-- Umbau am Auto, der Sicherheit oder Umwelt beeinflussen kann: Anzeigen muss, wer beim Umbau Zulassungsbesitzer war, nicht der spätere Käufer; durch Verordnung ausgenommene Teile nicht (KFG § 33 Abs 1). -/
 theorem umbau_auto :
-    KFG.Tuning.mussAnzeigen true .besitzerBeimUmbau = true ∧ KFG.Tuning.mussAnzeigen true .spaetererKaeufer = false ∧
+    KFG.Tuning.mussAnzeigen true .besitzerBeimUmbau = .ja ∧ KFG.Tuning.mussAnzeigen true .spaetererKaeufer = .nein ∧
     KFG.Tuning.anzeigepflichtig .ja false = .ja ∧ KFG.Tuning.anzeigepflichtig .ja true = .nein := by decide
+
+/-- Verkauf eines Autos, dessen wesentliche technische Merkmale verändert wurden: Der Typenschein ist vorher bei der Behörde abzuliefern, sonst bekommt ihn der Käufer (KFG § 30 Abs 1a). -/
+theorem verkauf_umgebautes_auto :
+    KFG.Typenschein.beimVerkauf true = .abliefern ∧ KFG.Typenschein.beimVerkauf false = .weitergeben := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :

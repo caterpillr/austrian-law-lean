@@ -105,13 +105,13 @@ def abfrageNoetig (p : Papier) (erstzulassung : Option Datum) : Bool := p == .da
     * @key 10011384/p30/abs5/satz3 -/
 def zustimmungZuErteilen (diebstahlsverdacht : Wertung) : Wertung := Wertung.nicht diebstahlsverdacht
 
-/-- §§ 30 Abs 5 Satz 1, 2 und 6, 31 Abs 8, 31a Abs 9: Darf das Duplikat ausgestellt werden? Beim Typenschein mit Zustimmung der Behörde. Beim Datenauszug verlangt das Gesetz nur die Abfrage.
+/-- §§ 30 Abs 5 Satz 1, 2 und 6, 31 Abs 8, 31a Abs 9: Darf das Duplikat ausgestellt werden? Immer nur, wenn der Verlust glaubhaft ist; beim Typenschein auch nur mit Zustimmung der Behörde. Für den Datenauszug nennt § 30a Abs 4b nur die Abfrage als Bedingung; dass ein Duplikat den Verlust voraussetzt, folgt dort aus dem Wort.
     * @key 10011384/p30/abs5/satz1
     * @key 10011384/p30/abs5/satz2
     * @key 10011384/p31/abs8/satz1
     * @key 10011384/p31a/abs9 -/
 def duplikatErlaubt (p : Papier) (verlustGlaubhaft zustimmungBehoerde abfrageUnbedenklich : Bool) (erstzulassung : Option Datum) : Bool :=
-  (abfrageUnbedenklich || !abfrageNoetig p erstzulassung) && (match p with | .typenschein => verlustGlaubhaft && zustimmungBehoerde | .einzelgenehmigung => verlustGlaubhaft | .datenauszug => true)
+  (abfrageUnbedenklich || !abfrageNoetig p erstzulassung) && verlustGlaubhaft && (p != .typenschein || zustimmungBehoerde)
 
 /-! ### Verkauf nach Umbau -/
 
@@ -137,7 +137,7 @@ inductive Bearbeiter where
   | zulassungsstelle
   deriving DecidableEq, Repr
 
-/-- § 30a Abs 7: Darf diese Stelle fehlerhafte Daten ändern? Vor der Zulassung in begründeten Fällen, wer sie eingegeben hat. Danach nur der örtlich zuständige Landeshauptmann auf Antrag. Die Zulassungsstelle nie.
+/-- § 30a Abs 7: Darf diese Stelle fehlerhafte Daten ändern? Vor der Zulassung in begründeten Fällen, wer sie eingegeben hat. Danach nur der örtlich zuständige Landeshauptmann auf Antrag. Die Zulassungsstelle nie. `zugelassen`: Das Auto wurde in Österreich je zugelassen, auch wenn es jetzt abgemeldet ist.
     * @key 10011384/p30a/abs7/satz1
     * @key 10011384/p30a/abs7/satz3
     * @key 10011384/p30a/abs7/satz5 -/
@@ -184,7 +184,7 @@ theorem duplikat_zwei_wege :
 
 /-- **Andere Papiere:** Das Duplikat der Einzelgenehmigung braucht keine Zustimmung. Beim Datenauszug ist die Abfrage auch für alte Autos nötig. -/
 theorem duplikat_andere :
-    duplikatErlaubt .einzelgenehmigung true false true (some ⟨2015, 5, 1⟩) = true ∧ duplikatErlaubt .einzelgenehmigung true false false (some ⟨2005, 1, 1⟩) = true ∧ duplikatErlaubt .einzelgenehmigung false false true (some ⟨2015, 5, 1⟩) = false ∧ duplikatErlaubt .datenauszug true false false (some ⟨2005, 1, 1⟩) = false ∧ duplikatErlaubt .datenauszug false false true (some ⟨2015, 5, 1⟩) = true := by decide
+    duplikatErlaubt .einzelgenehmigung true false true (some ⟨2015, 5, 1⟩) = true ∧ duplikatErlaubt .einzelgenehmigung true false false (some ⟨2005, 1, 1⟩) = true ∧ duplikatErlaubt .einzelgenehmigung false false true (some ⟨2015, 5, 1⟩) = false ∧ duplikatErlaubt .datenauszug true false false (some ⟨2005, 1, 1⟩) = false ∧ duplikatErlaubt .datenauszug true false true (some ⟨2015, 5, 1⟩) = true ∧ duplikatErlaubt .datenauszug false false true (some ⟨2015, 5, 1⟩) = false := by decide
 
 /-- **Verkauf nach großem Umbau:** Der alte Typenschein geht nicht an den Käufer, sondern vorher an die Behörde. -/
 theorem typenschein_nach_umbau : beimVerkauf true = .abliefern ∧ beimVerkauf false = .weitergeben := by decide

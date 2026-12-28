@@ -9,24 +9,27 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Ausnahmen** legt eine Verordnung fest, etwa für Teile mit eigener Typengenehmigung.
 * **Große Änderungen:** Betreffen sie wesentliche technische Merkmale, braucht das Auto eine Einzelgenehmigung. Der alte Typenschein gilt dann nicht mehr und ist abzuliefern.
 * **Verboten** sind Umbauten, die die Sicherheit verschlechtern können, und jedes Ausbauen oder Abschalten der Abgasreinigung.
-* **Chip-Tuning** ist nur mit Prüfbericht erlaubt: Alle Abgaswerte müssen passen, und der CO₂-Ausstoß darf nicht steigen. Wer unerlaubtes Tuning auch nur anbietet oder bewirbt, handelt verboten.
+* **Chip-Tuning** ist nur mit Prüfbericht erlaubt: Alle Abgaswerte müssen passen, der CO₂-Ausstoß darf nicht steigen, und das Auto muss sicher bleiben. Auch dann ist es noch zu genehmigen. Wer unerlaubtes Tuning auch nur anbietet oder bewirbt, handelt verboten.
 * **Gebraucht gekauft:** Anzeigen muss, wer beim Umbau Zulassungsbesitzer war. Fahren dürfen Sie mit dem nicht genehmigten Umbau trotzdem nicht.
 * **Welche Regeln:** Es zählen die Vorschriften zur Zeit der ersten Zulassung. Sie dürfen auch neuere einhalten.
 * **Seit wann:** Die Fassung gilt seit 21. April 2023. Neu war damals, dass Chip-Tuning den Ausstoß von Treibhausgasen nicht erhöhen darf. Für frühere Zeiten ist das Modell nicht geprüft.
+* **Was hier fehlt:** Strafen (§ 134 KFG), das Ende der Betriebserlaubnis und was die Versicherung nach einem nicht genehmigten Umbau zahlt.
 
 ## Rechtsprechung
 
 Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §33` 18 Treffer, OGH 0, VfGH 0, alle gelesen.
 
-* **VwGH Ra 2022/02/0041, 29. 11. 2022** (`ECLI:AT:VWGH:2022:RA2022020041.L01`): Ein Auto mit einer anzeigepflichtigen, aber nicht angezeigten und genehmigten Änderung entspricht nicht den Vorschriften. Der Zulassungsbesitzer ist strafbar. Eine Tönungsfolie ist nicht in jedem Fall unzulässig (`ECLI:AT:VWGH:2022:RA2022020041.L06`).
-* **VwGH 91/02/0056, 27. 2. 1992** (`ECLI:AT:VWGH:1992:1991020056.X02`): Anzeigen muss, wer »im Zeitpunkt der Vornahme der Änderung Zulassungsbesitzer ist«. Umbauten des Vorbesitzers muss der Käufer nicht anzeigen.
+* **VwGH Ra 2022/02/0041, 29. 11. 2022** (`ECLI:AT:VWGH:2022:RA2022020041.L01`): Ein Auto mit einer anzeigepflichtigen, aber nicht angezeigten und genehmigten Änderung entspricht nicht den Vorschriften. Der Zulassungsbesitzer ist strafbar. Ebenso VwGH Ra 2024/02/0245, 1. 9. 2026 (`ECLI:AT:VWGH:2026:RA2024020245.L01`). Eine Tönungsfolie ist nicht in jedem Fall unzulässig (`ECLI:AT:VWGH:2022:RA2022020041.L06`).
+* **VwGH 91/02/0056, 27. 2. 1992** (`ECLI:AT:VWGH:1992:1991020056.X02`): Anzeigen muss, wer »im Zeitpunkt der Vornahme der Änderung Zulassungsbesitzer ist«. Ein Käufer ist nicht strafbar, weil er Umbauten des Vorbesitzers nicht angezeigt hat.
 * **VwGH 3324/80, 1. 4. 1981** (`ECLI:AT:VWGH:1981:1980003324.X01`): Auch ein abnehmbarer Planenaufbau von etwa 1400 kg ist anzuzeigen, weil er das Eigengewicht ändert.
 * **VwGH Ra 2024/02/0236, 22. 1. 2025** (`ECLI:AT:VWGH:2025:RA2024020236.L06`): Wer selbst fährt, kann als Lenker und als Zulassungsbesitzer bestraft werden.
 
 ## Zweifel
 
-* **Welche Fälle die Verordnung ausnehmen darf:** Im Gesetz steht nach Z 1 „und“, nach Z 2 „oder“. Das Modell liest: Z 1 muss immer erfüllt sein, dazu Z 2 oder Z 3. Ist nur Z 3 erfüllt, bleibt das Ergebnis `offen`.
+* **Welche Fälle die Verordnung ausnehmen darf:** Im Gesetz steht nach Z 1 „und“, nach Z 2 „oder“. So steht es auch im Bundesgesetzblatt (BGBl I Nr. 103/1997, Z 31, und BGBl I Nr. 19/2019, Z 19). Bis 1997 gab es nur Z 1 „und“ Z 2; Z 3 kam damals dazu. Das Modell liest: Z 1 muss immer erfüllt sein, dazu Z 2 oder Z 3. Ist nur Z 3 erfüllt, bleibt das Ergebnis `offen`.
 * **Wesentliches technisches Merkmal und Einfluss auf die Sicherheit** beurteilt der Sachverständige. Eingaben des Modells.
+* **Nicht zugelassenes Auto:** Nach § 33 Abs 7 gelten die Regeln sinngemäß, „wenn die Anzeige gemäß Abs. 1 vom rechtmäßigen Besitzer des Fahrzeuges erstattet wird“. Ob er anzeigen muss oder nur kann, sagt der Satz nicht. Das Modell gibt `offen` an.
+* **Werbeverbot bei Umbauten am Antrieb:** Verboten ist auch das Anbieten einer Veränderung, die die Wirkung der Abgasreinigung herabsetzen könnte. Ob ein Umbau am Motor das tut, hängt vom Teil ab. Das Modell gibt dann `offen` an.
 * **Unverzüglich** heißt ohne unnötigen Aufschub. Eine Zahl in Tagen steht nicht im Gesetz.
 
 ## Nicht modelliert
@@ -101,9 +104,10 @@ inductive Person where
   | werkstatt
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1 und 7: Wer muss anzeigen? Wer beim Umbau Zulassungsbesitzer war; ohne Zulassung der rechtmäßige Besitzer.
+/-- § 33 Abs 1 und 7: Wer muss anzeigen? Wer beim Umbau Zulassungsbesitzer war. Ist das Auto nicht zugelassen, kann der rechtmäßige Besitzer anzeigen; ob er muss, bleibt `offen`.
     * @key 10011384/p33/abs7 -/
-def mussAnzeigen (zugelassen : Bool) (p : Person) : Bool := if zugelassen then p == .besitzerBeimUmbau else p == .besitzerOhneZulassung
+def mussAnzeigen (zugelassen : Bool) (p : Person) : Wertung :=
+  if zugelassen then Wertung.ofBool (p == .besitzerBeimUmbau) else if p == .besitzerOhneZulassung then .offen else .nein
 
 /-- § 33 Abs 1a: Kann ausnahmsweise der Landeshauptmann eines anderen Landes zuständig sein? Nur in begründeten Einzelfällen: Das Auto ist nachweislich vorübergehend dort und wird dort umgebaut, der Besitzer arbeitet dort, oder er wohnt so am Rand, dass der Weg unzumutbar weit wäre.
     * @key 10011384/p33/abs1a/satz1
@@ -120,32 +124,38 @@ def anderesLandMoeglich (fahrzeugVoruebergehendDort dortUmgebaut arbeitetDort ra
 inductive Eingriff where
   /-- Fahrwerk, Felgen, Anbauten und Ähnliches. `kannSicherheitVerschlechtern`: Bremsen, Lenkung oder andere Teile können dadurch schlechter wirken. -/
   | umbau (kannSicherheitVerschlechtern : Wertung)
-  /-- An Motor, Auspuff oder Abgasreinigung. `kannAbgaseVerschlechtern`: Das Abgasverhalten kann schlechter werden. -/
-  | antrieb (kannAbgaseVerschlechtern : Wertung)
+  /-- An Motor, Auspuff oder Abgasreinigung. `kannSicherheitVerschlechtern`: etwa mehr Leistung als die Bremsen vertragen. `kannAbgaseVerschlechtern`: Das Abgasverhalten kann schlechter werden. -/
+  | antrieb (kannSicherheitVerschlechtern kannAbgaseVerschlechtern : Wertung)
   /-- Partikelfilter, Katalysator oder andere Abgasreinigung ausgebaut oder abgeschaltet. -/
   | abgasreinigungWeg
-  /-- Mehr Leistung durch andere Software. Prüfbericht eines benannten technischen Dienstes; `abgaswerte`: alle Vorschriften eingehalten; `co2`: keine Zunahme der Treibhausgase. -/
-  | chipTuning (pruefbericht abgaswerte co2 : Bool)
+  /-- Mehr Leistung durch andere Software. Prüfbericht eines benannten technischen Dienstes; `abgaswerte`: alle Vorschriften eingehalten; `co2`: keine Zunahme der Treibhausgase (verlangt seit 21. April 2023). `kannSicherheitVerschlechtern`: wie beim Antrieb. -/
+  | chipTuning (pruefbericht abgaswerte co2 : Bool) (kannSicherheitVerschlechtern : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 6 und 6a: Ist der Eingriff zulässig? Ob er auch anzuzeigen und zu genehmigen ist, sagt `folge`.
+/-- § 33 Abs 6 und 6a: Ist der Eingriff zulässig? Fassung seit 21. April 2023. Er darf weder die Sicherheit noch die Abgase verschlechtern können; Chip-Tuning braucht dazu den Prüfbericht. Ob er auch anzuzeigen und zu genehmigen ist, sagt `folge`.
     * @key 10011384/p33/abs6
     * @key 10011384/p33/abs6a/satz1
     * @key 10011384/p33/abs6a/satz2
     * @key 10011384/p33/abs6a/satz3 -/
 def zulaessig : Eingriff → Wertung
   | .umbau w => Wertung.nicht w
-  | .antrieb w => Wertung.nicht w
+  | .antrieb s a => Wertung.und (Wertung.nicht s) (Wertung.nicht a)
   | .abgasreinigungWeg => .nein
-  | .chipTuning p a c => Wertung.ofBool (p && a && c)
+  | .chipTuning p a c s => Wertung.und (Wertung.ofBool (p && a && c)) (Wertung.nicht s)
 
-/-- § 33 Abs 6a Satz 4 und 5: Darf man den Eingriff oder die Teile dafür verkaufen, anbieten oder bewerben? Nicht, wenn es um das Ausschalten der Abgasreinigung oder um unerlaubtes Chip-Tuning geht. Für andere Umbauten steht hier kein Werbeverbot.
+/-- § 33 Abs 6a Satz 4 und 5: Ist es verboten, den Eingriff oder die Teile dafür zu verkaufen, anzubieten oder zu bewerben? Ja, wenn es um das Ausschalten der Abgasreinigung oder um Chip-Tuning geht, das dieser Absatz nicht erlaubt. Kann ein anderer Eingriff am Antrieb die Abgase verschlechtern, bleibt es `offen`. Für Umbauten an Fahrwerk oder Aufbau steht hier kein Werbeverbot.
     * @key 10011384/p33/abs6a/satz4
     * @key 10011384/p33/abs6a/satz5 -/
-def anbietenVerboten : Eingriff → Bool
-  | .abgasreinigungWeg => true
-  | .chipTuning p a c => !(p && a && c)
-  | .umbau _ | .antrieb _ => false
+def anbietenVerboten : Eingriff → Wertung
+  | .abgasreinigungWeg => .ja
+  | .chipTuning p a c _ => Wertung.ofBool (!(p && a && c))
+  | .antrieb _ a => if a == .nein then .nein else .offen
+  | .umbau _ => .nein
+
+/-- Ist es Chip-Tuning? -/
+def istChipTuning : Eingriff → Bool
+  | .chipTuning .. => true
+  | _ => false
 
 /-! ### Was nach dem Umbau zu tun ist -/
 
@@ -162,14 +172,14 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1, 2, 3, 6 und 6a: Was folgt aus dem Umbau?
+/-- § 33 Abs 1, 2, 3, 6 und 6a: Was folgt aus dem Umbau? Eine Verordnung kann nur Änderungen ausnehmen, die keine wesentlichen technischen Merkmale betreffen (Abs 1 Z 1 lit a); sonst zählt `ausgenommen` nicht. Chip-Tuning ohne Anzeigepflicht bleibt `offen`, weil Abs 6a auch dort von einer Genehmigung spricht.
     * @key 10011384/p33/abs2/satz1
     * @key 10011384/p33/abs3/satz1 -/
 def folge (e : Eingriff) (kannBeeinflussen : Wertung) (ausgenommen : Bool) (wesentlichesMerkmal : Wertung) : Folge :=
-  match zulaessig e, anzeigepflichtig kannBeeinflussen ausgenommen, wesentlichesMerkmal with
+  match zulaessig e, anzeigepflichtig kannBeeinflussen (ausgenommen && wesentlichesMerkmal == .nein), wesentlichesMerkmal with
   | .nein, _, _ => .verboten
   | .offen, _, _ => .offen
-  | .ja, .nein, _ => .nichts
+  | .ja, .nein, _ => if istChipTuning e then .offen else .nichts
   | .ja, .offen, _ => .offen
   | .ja, .ja, .ja => .einzelgenehmigung
   | .ja, .ja, .nein => .anzeigeUndGenehmigung
@@ -193,31 +203,32 @@ def datenAendernOhneUmbau (antrag historisch neueVorschrift festerWert wirtschaf
 
 /-! ### Sätze -/
 
-/-- **Folgen:** Die Verordnung nimmt den Umbau aus: nichts. Sonst Anzeige und Genehmigung, bei wesentlichen Merkmalen Einzelgenehmigung mit neuem Dokument. -/
+/-- **Folgen:** Die Verordnung nimmt den Umbau aus: nichts. Sonst Anzeige und Genehmigung. Bei wesentlichen Merkmalen braucht es immer die Einzelgenehmigung mit neuem Dokument, denn die darf keine Verordnung ausnehmen. -/
 theorem umbau_folgen :
     folge (.umbau .nein) .ja true .nein = .nichts ∧ folge (.umbau .nein) .nein false .ja = .nichts ∧ folge (.umbau .nein) .ja false .nein = .anzeigeUndGenehmigung ∧ folge (.umbau .nein) .ja false .ja = .einzelgenehmigung ∧
-    folge (.umbau .nein) .offen false .nein = .offen ∧ folge (.umbau .nein) .ja false .offen = .offen ∧ folge (.umbau .offen) .ja false .nein = .offen ∧
+    folge (.umbau .nein) .offen false .nein = .offen ∧ folge (.umbau .nein) .ja false .offen = .offen ∧ folge (.umbau .offen) .ja false .nein = .offen ∧ folge (.umbau .nein) .ja true .ja = .einzelgenehmigung ∧ folge (.umbau .nein) .ja true .offen = .offen ∧
     altesDokumentAbliefern .einzelgenehmigung = true ∧ altesDokumentAbliefern .anzeigeUndGenehmigung = false := by decide
 
 /-- **Verboten:** Was Sicherheit oder Abgase verschlechtern kann, wird auch durch eine Anzeige nicht erlaubt. -/
 theorem umbau_verboten :
-    folge (.umbau .ja) .ja false .nein = .verboten ∧ folge (.umbau .ja) .ja true .nein = .verboten ∧ folge (.antrieb .ja) .ja false .nein = .verboten ∧ folge (.antrieb .nein) .ja false .nein = .anzeigeUndGenehmigung ∧
-    folge .abgasreinigungWeg .ja false .nein = .verboten ∧ anbietenVerboten .abgasreinigungWeg = true ∧ anbietenVerboten (.umbau .ja) = false ∧ anbietenVerboten (.antrieb .nein) = false := by decide
+    folge (.umbau .ja) .ja false .nein = .verboten ∧ folge (.umbau .ja) .ja true .nein = .verboten ∧ folge (.antrieb .nein .ja) .ja false .nein = .verboten ∧ folge (.antrieb .ja .nein) .ja false .nein = .verboten ∧ folge (.antrieb .offen .nein) .ja false .nein = .offen ∧ folge (.antrieb .nein .nein) .ja false .nein = .anzeigeUndGenehmigung ∧
+    folge .abgasreinigungWeg .ja false .nein = .verboten ∧ anbietenVerboten .abgasreinigungWeg = .ja ∧ anbietenVerboten (.umbau .ja) = .nein ∧ anbietenVerboten (.antrieb .ja .nein) = .nein ∧ anbietenVerboten (.antrieb .nein .ja) = .offen ∧ anbietenVerboten (.antrieb .nein .offen) = .offen := by decide
 
-/-- **Chip-Tuning:** nur mit Prüfbericht, eingehaltenen Abgaswerten und ohne mehr CO₂. Fehlt eines, ist auch Anbieten und Bewerben verboten. -/
+/-- **Chip-Tuning:** nur mit Prüfbericht, eingehaltenen Abgaswerten, ohne mehr CO₂ und ohne Nachteil für die Sicherheit. Fehlt eine der ersten drei Bedingungen, ist auch Anbieten und Bewerben verboten. -/
 theorem chiptuning_pruefbericht :
-    zulaessig (.chipTuning true true true) = .ja ∧ zulaessig (.chipTuning false true true) = .nein ∧ zulaessig (.chipTuning true false true) = .nein ∧ zulaessig (.chipTuning true true false) = .nein ∧
-    folge (.chipTuning true true true) .ja false .nein = .anzeigeUndGenehmigung ∧ anbietenVerboten (.chipTuning true true true) = false ∧ anbietenVerboten (.chipTuning false true true) = true ∧ anbietenVerboten (.chipTuning true false true) = true ∧ anbietenVerboten (.chipTuning true true false) = true := by decide
+    zulaessig (.chipTuning true true true .nein) = .ja ∧ zulaessig (.chipTuning false true true .nein) = .nein ∧ zulaessig (.chipTuning true false true .nein) = .nein ∧ zulaessig (.chipTuning true true false .nein) = .nein ∧ zulaessig (.chipTuning true true true .ja) = .nein ∧ zulaessig (.chipTuning true true true .offen) = .offen ∧
+    folge (.chipTuning true true true .nein) .ja false .nein = .anzeigeUndGenehmigung ∧ folge (.chipTuning true true true .nein) .nein false .nein = .offen ∧ folge (.chipTuning true true true .nein) .ja true .nein = .offen ∧
+    anbietenVerboten (.chipTuning true true true .nein) = .nein ∧ anbietenVerboten (.chipTuning false true true .nein) = .ja ∧ anbietenVerboten (.chipTuning true false true .nein) = .ja ∧ anbietenVerboten (.chipTuning true true false .nein) = .ja := by decide
 
 /-- **Ausnahme durch Verordnung:** Z 1 und dazu Z 2 oder Z 3. Fehlt etwas aus Z 1, bleibt es offen, wenn die Behörde das Teil für geeignet erklärt hat. -/
 theorem umbau_verordnung :
     ausnahmeZulaessig ⟨true, true, true, true, true, false⟩ = .ja ∧ ausnahmeZulaessig ⟨true, true, true, false, false, false⟩ = .ja ∧ ausnahmeZulaessig ⟨true, true, true, true, false, false⟩ = .nein ∧ ausnahmeZulaessig ⟨true, true, true, true, false, true⟩ = .ja ∧
     ausnahmeZulaessig ⟨false, true, true, true, true, false⟩ = .nein ∧ ausnahmeZulaessig ⟨true, false, true, true, true, false⟩ = .nein ∧ ausnahmeZulaessig ⟨true, true, false, true, true, false⟩ = .nein ∧ ausnahmeZulaessig ⟨false, true, true, true, true, true⟩ = .offen := by decide
 
-/-- **Vorbesitzer:** Anzeigen muss, wer beim Umbau Zulassungsbesitzer war, nicht der spätere Käufer und nicht die Werkstatt. -/
+/-- **Vorbesitzer:** Anzeigen muss, wer beim Umbau Zulassungsbesitzer war, nicht der spätere Käufer und nicht die Werkstatt. Beim nicht zugelassenen Auto bleibt offen, ob der Besitzer muss. -/
 theorem umbau_vorbesitzer :
-    mussAnzeigen true .besitzerBeimUmbau = true ∧ mussAnzeigen true .spaetererKaeufer = false ∧ mussAnzeigen true .werkstatt = false ∧ mussAnzeigen true .besitzerOhneZulassung = false ∧
-    mussAnzeigen false .besitzerOhneZulassung = true ∧ mussAnzeigen false .besitzerBeimUmbau = false ∧ anzeigepflichtig .ja false = .ja ∧ anzeigepflichtig .ja true = .nein ∧ anzeigepflichtig .nein false = .nein := by decide
+    mussAnzeigen true .besitzerBeimUmbau = .ja ∧ mussAnzeigen true .spaetererKaeufer = .nein ∧ mussAnzeigen true .werkstatt = .nein ∧ mussAnzeigen true .besitzerOhneZulassung = .nein ∧
+    mussAnzeigen false .besitzerOhneZulassung = .offen ∧ mussAnzeigen false .besitzerBeimUmbau = .nein ∧ anzeigepflichtig .ja false = .ja ∧ anzeigepflichtig .ja true = .nein ∧ anzeigepflichtig .nein false = .nein := by decide
 
 /-- **Anderes Bundesland:** möglich, wenn das Auto vorübergehend dort ist und dort umgebaut wurde, der Besitzer dort arbeitet oder der Weg vom Rand des Landes unzumutbar weit ist. -/
 theorem umbau_anderes_land :

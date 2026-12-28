@@ -1,16 +1,17 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Genehmigung von Fahrzeugen: Type, Einzelgenehmigung und Ausnahmen (§§ 28, 29, 31, 32 und 34a KFG)
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 28 (`NOR40277007`), § 29 (`NOR40277012`), § 31 (`NOR40277015`), § 32 (`NOR40277016`), § 34a (`NOR40277018`).
 
-* **Serienauto:** Es ist mit seiner Type genehmigt. Der Besitzer muss nichts beantragen.
+* **Serienauto:** Es ist mit seiner Type genehmigt. Sind seine Daten in der Genehmigungsdatenbank, muss der Besitzer nichts beantragen. Zum Auto aus dem Ausland siehe `KFG.Autoimport`.
 * **Einzelgenehmigung** braucht ein Einzelstück, ein stark umgebautes Auto oder eines, für das kein Typenschein zu bekommen ist. Darüber entscheidet der Landeshauptmann.
 * **Rechtsanspruch:** Entspricht das Fahrzeug den Vorschriften, muss die Behörde es genehmigen.
 * **Beim Verkauf** gilt die Genehmigung weiter. Sie hängt am Auto, nicht am Besitzer.
-* **Auflasten und ablasten:** Auf Antrag setzt die Behörde ein niedrigeres Gesamtgewicht fest, meist bis hinunter auf 80 % des technisch möglichen.
+* **Auflasten und ablasten:** Auf Antrag setzt die Behörde ein niedrigeres Gesamtgewicht fest, meist bis hinunter auf 80 % des technisch möglichen, nie aber mehr als die gesetzliche Höchstgrenze.
 * **Seit wann:** Diese Fassung gilt seit 24. April 2026. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
@@ -24,7 +25,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze, VwGH / OGH / VfGH): `KFG 1967 §
 
 ## Zweifel
 
-* **Drei Monate (§ 34a):** Das Gesetz sagt nicht, wann die Frist beginnt. Das Modell rechnet ab dem Tag, an dem der Antrag einlangt.
+* **Drei Monate (§ 34a):** Die Frist läuft ab dem Einlangen des Antrags (§ 73 Abs 1 AVG). Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, rechnet das Modell nach § 33 Abs 2 AVG auf den nächsten Werktag. Dass diese Regel auch für Entscheidungsfristen der Behörde gilt, ist eine Lesart.
+* **Kosten nach einem Abbruch:** § 31 Abs 4 regelt nur den Fall schwerer Mängel. Ob ein fertiges Gutachten auch ohne sie zu bezahlen ist, sagt er nicht. Das Modell gibt `offen` an.
 * **Anhänger bis 3.500 kg:** Die Behörde „kann“ das Gesamtgewicht auch zwischen 60 % und 80 % festsetzen. Einen Anspruch darauf nennt der Text nicht, das Modell gibt `offen` an.
 * **Ausnahmegenehmigung:** Auch wenn alle Bedingungen erfüllt sind, „kann“ der Landeshauptmann sie erteilen. Das Modell sagt nur, ob sie möglich ist.
 
@@ -155,9 +157,9 @@ def giltWeiter : Ereignis → Wertung
   | .genehmigtesTeilGetauscht gleichwertig => if gleichwertig then .ja else .offen
   | .heerMustertAus => .nein
 
-/-- § 31 Abs 4 Satz 1: Kostet die Prüfung auch etwas, wenn der Antragsteller das Verfahren abbricht? Ja, wenn schwere Mängel festgestellt sind und das Gutachten zur Sicherheit schon erstellt ist.
+/-- § 31 Abs 4 Satz 1: Kostet die Prüfung auch etwas, wenn der Antragsteller das Verfahren abbricht? Ja, wenn schwere Mängel festgestellt sind und das Gutachten zur Sicherheit schon erstellt ist. Ohne schwere Mängel sagt der Satz nichts (`offen`). Ohne Gutachten gibt es nichts zu ersetzen.
     * @key 10011384/p31/abs4/satz1 -/
-def kostenTrotzAbbruch (schwereMaengel gutachtenErstellt : Bool) : Bool := schwereMaengel && gutachtenErstellt
+def kostenTrotzAbbruch (schwereMaengel gutachtenErstellt : Bool) : Wertung := if !gutachtenErstellt then .nein else if schwereMaengel then .ja else .offen
 
 /-! ### Gesamtgewicht auf Antrag -/
 
@@ -175,12 +177,12 @@ def mindestprozent : Fahrzeug → Nat
   | .schulfahrzeug => 60
   | .schausteller => 30
 
-/-- § 28 Abs 3a Satz 2 und 4: Setzt die Behörde dieses Gesamtgewicht (`wunsch`) auf Antrag fest? `hoechstgewicht`: was das Fahrzeug nach seiner Bauart tragen kann. `grenze`: höchstes erlaubtes Gewicht nach § 4 Abs 7. Alles in kg. Bei Anhängern bis 3.500 kg darf die Behörde bis auf 60 % gehen.
+/-- § 28 Abs 3a Satz 2 und 4: Setzt die Behörde dieses Gesamtgewicht (`wunsch`) auf Antrag fest? `hoechstgewicht`: was das Fahrzeug nach seiner Bauart tragen kann. `grenze`: höchstes erlaubtes Gewicht nach § 4 Abs 7. Alles in kg. Liegt schon der Prozentwert über dieser Grenze, ist die Grenze selbst festzusetzen. Bei Anhängern bis 3.500 kg darf die Behörde bis auf 60 % gehen.
     * @key 10011384/p28/abs3a/satz2
     * @key 10011384/p28/abs3a/satz4 -/
 def gewichtAufAntrag (f : Fahrzeug) (hoechstgewicht grenze wunsch : Nat) : Wertung :=
   if hoechstgewicht < wunsch || grenze < wunsch then .nein
-  else if mindestprozent f * hoechstgewicht ≤ 100 * wunsch then .ja
+  else if min (mindestprozent f * hoechstgewicht) (100 * grenze) ≤ 100 * wunsch then .ja
   else if f == .anhaenger && hoechstgewicht ≤ 3500 && 60 * hoechstgewicht ≤ 100 * wunsch then .offen
   else .nein
 
@@ -194,9 +196,12 @@ def gewichtAufAntrag (f : Fahrzeug) (hoechstgewicht grenze wunsch : Nat) : Wertu
     * @key 10011384/p34a/abs2/satz3 -/
 def ausnahmeMoeglich (dringendeGruende : Wertung) (rechtLaesstZu : Bool) (stueck hoechstens : Nat) : Wertung := if rechtLaesstZu && decide (stueck ≤ hoechstens) then dringendeGruende else .nein
 
-/-- § 34a Abs 1 Satz 4: Bis wann entscheidet der Minister über den Antrag des Herstellers? Drei Monate, hier ab Einlangen.
+/-- § 34a Abs 1 Satz 4: Bis wann entscheidet der Minister über den Antrag des Herstellers? Drei Monate ab Einlangen (§ 73 Abs 1 AVG). Das ist der gerechnete letzte Tag; fällt er auf einen freien Tag, siehe `ausnahmeEntscheidungWerktag`.
     * @key 10011384/p34a/abs1/satz4 -/
 def ausnahmeEntscheidungBis (eingelangt : Datum) : Datum := eingelangt.plusMonate 3
+
+/-- § 34a Abs 1 Satz 4 mit § 33 Abs 2 AVG: Dasselbe, auf den nächsten Werktag verschoben. `k`: die Feiertage. -/
+def ausnahmeEntscheidungWerktag (k : AVG.Fristen.Kalender) (eingelangt : Datum) : Nat := AVG.Fristen.fristEndeMonate k eingelangt 3
 
 /-- § 34a Abs 4: Wie hoch ist die Verwaltungsabgabe in Euro? Beim Landeshauptmann geht es immer um ein einziges Fahrzeug.
     * @key 10011384/p34a/abs4/satz1
@@ -215,21 +220,21 @@ theorem einzelgenehmigung_wann :
 
 /-- **Wer entscheidet:** über das einzelne Auto der Landeshauptmann, über Typen und Heeresfahrzeuge der Minister. Bei schweren Mängeln kostet die Prüfung auch, wenn man abbricht. -/
 theorem einzelgenehmigung_behoerde :
-    zustaendig .einzelnesFahrzeug = .landeshauptmann ∧ zustaendig .type = .minister ∧ zustaendig .einzelnesHeeresfahrzeug = .minister ∧ kostenTrotzAbbruch true true = true ∧ kostenTrotzAbbruch false true = false ∧ kostenTrotzAbbruch true false = false := by decide
+    zustaendig .einzelnesFahrzeug = .landeshauptmann ∧ zustaendig .type = .minister ∧ zustaendig .einzelnesHeeresfahrzeug = .minister ∧ kostenTrotzAbbruch true true = .ja ∧ kostenTrotzAbbruch false true = .offen ∧ kostenTrotzAbbruch true false = .nein ∧ kostenTrotzAbbruch false false = .nein := by decide
 
 /-- **Verkauf:** Die Genehmigung gilt für den Käufer weiter, auch nach dem Tausch gegen ein gleichwertiges genehmigtes Teil. -/
 theorem genehmigung_bleibt :
     giltWeiter .verkauf = .ja ∧ giltWeiter .andererHersteller = .ja ∧ giltWeiter (.genehmigtesTeilGetauscht true) = .ja ∧ giltWeiter (.genehmigtesTeilGetauscht false) = .offen ∧ giltWeiter .heerMustertAus = .nein := by decide
 
-/-- **Gesamtgewicht:** Ein Auto mit 4.000 kg Höchstgewicht lässt sich auf 3.500 kg ablasten, eines mit 4.500 kg nicht. Bei Anhängern bis 3.500 kg darf die Behörde weiter gehen. -/
+/-- **Gesamtgewicht:** Ein Auto mit 4.000 kg Höchstgewicht lässt sich auf 3.500 kg ablasten, eines mit 4.500 kg nicht. Trägt ein Lkw 30.000 kg, sind aber nur 18.000 kg erlaubt, werden 18.000 kg festgesetzt. Bei Anhängern bis 3.500 kg darf die Behörde weiter gehen. -/
 theorem gewicht_auf_antrag :
-    gewichtAufAntrag .uebliches 4000 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4375 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4376 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4500 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4000 18000 4001 = .nein ∧ gewichtAufAntrag .uebliches 20000 18000 18001 = .nein ∧
+    gewichtAufAntrag .uebliches 4000 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4375 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 4376 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4500 18000 3500 = .nein ∧ gewichtAufAntrag .uebliches 4000 18000 4001 = .nein ∧ gewichtAufAntrag .uebliches 20000 18000 18001 = .nein ∧ gewichtAufAntrag .uebliches 30000 18000 18000 = .ja ∧ gewichtAufAntrag .uebliches 30000 18000 17999 = .nein ∧ gewichtAufAntrag .schulfahrzeug 40000 18000 18000 = .ja ∧
     gewichtAufAntrag .schulfahrzeug 10000 18000 6000 = .ja ∧ gewichtAufAntrag .schulfahrzeug 10000 18000 5999 = .nein ∧ gewichtAufAntrag .schausteller 10000 18000 3000 = .ja ∧ gewichtAufAntrag .schausteller 10000 18000 2999 = .nein ∧
     gewichtAufAntrag .anhaenger 3500 18000 2800 = .ja ∧ gewichtAufAntrag .anhaenger 3500 18000 2100 = .offen ∧ gewichtAufAntrag .anhaenger 3500 18000 2099 = .nein ∧ gewichtAufAntrag .anhaenger 3510 18000 2200 = .nein ∧ gewichtAufAntrag .anhaenger 3501 18000 2101 = .nein ∧ gewichtAufAntrag .uebliches 3500 18000 3500 = .ja ∧ gewichtAufAntrag .uebliches 20000 18000 18000 = .ja ∧ gewichtAufAntrag .uebliches 3500 18000 2100 = .nein := by decide
 
 /-- **Auslaufende Serie:** Eine Ausnahme ist nur in der erlaubten Stückzahl und aus dringenden Gründen möglich. Sie kostet 50, 75 oder 100 Euro. -/
 theorem auslaufende_serie :
-    ausnahmeMoeglich .ja true 10 10 = .ja ∧ ausnahmeMoeglich .ja true 11 10 = .nein ∧ ausnahmeMoeglich .ja false 1 10 = .nein ∧ ausnahmeMoeglich .offen true 1 10 = .offen ∧ ausnahmeMoeglich .nein true 1 10 = .nein ∧ ausnahmeEntscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ ∧
+    ausnahmeMoeglich .ja true 10 10 = .ja ∧ ausnahmeMoeglich .ja true 11 10 = .nein ∧ ausnahmeMoeglich .ja false 1 10 = .nein ∧ ausnahmeMoeglich .offen true 1 10 = .offen ∧ ausnahmeMoeglich .nein true 1 10 = .nein ∧ ausnahmeEntscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ ∧ ausnahmeEntscheidungBis ⟨2027, 1, 17⟩ = ⟨2027, 4, 17⟩ ∧ ausnahmeEntscheidungWerktag {} ⟨2027, 1, 17⟩ = Datum.toTag ⟨2027, 4, 19⟩ ∧
     abgabeEuro .landeshauptmann 1 = 50 ∧ abgabeEuro .minister 10 = 75 ∧ abgabeEuro .minister 11 = 100 := by decide +kernel
 
 end AustrianLawLean.KFG.Einzelgenehmigung

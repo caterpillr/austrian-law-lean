@@ -9,6 +9,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Was ein Oldtimer ist:** Das Fahrzeug ist erhaltungswürdig und nicht für den ständigen Gebrauch bestimmt. Es hat Baujahr 1955 oder früher, oder es ist älter als 30 Jahre und steht in der Liste des Ministeriums.
 * **120 oder 60 Tage:** Ein historisches Auto dürfen Sie an höchstens 120 Tagen im Jahr verwenden, ein historisches Motorrad an höchstens 60.
 * **Fahrtenbuch:** Sie müssen die Tage aufschreiben, der Behörde auf Verlangen zeigen und drei Jahre ab dem letzten Eintrag aufheben.
+* **Pickerl:** Ein historisches Fahrzeug ist alle zwei Jahre zu begutachten (§ 57a Abs 3 Z 4), siehe `KFG.Begutachtung`.
 * **Ausnahmegenehmigung:** Der Landeshauptmann kann ein einzelnes Fahrzeug genehmigen, das die heutigen Vorschriften nicht erfüllt. Einen Anspruch darauf gibt der Satz nicht.
 * **Seit wann:** Die Fassung des § 34 gilt seit 24. April 2026. Die Regeln für historische Fahrzeuge galten auch am 23. April 2026 schon. Für frühere Zeiten ist das Modell nicht geprüft.
 
@@ -105,7 +106,7 @@ def hoechsteTage : Art → Nat
   | .kraftwagen => 120
   | .kraftrad => 60
 
-/-- § 34 Abs 4 Satz 3: Bleibt die Verwendung erlaubt?
+/-- § 34 Abs 4 Satz 3: Bleibt die Verwendung innerhalb der erlaubten Tage? `true` heißt nur, dass diese Grenze eingehalten ist. Zulassung, Begutachtung und Fahrtenbuch braucht es außerdem.
     * @key 10011384/p34/abs4/satz3 -/
 def verwendungErlaubt (a : Art) (tageImJahr : Nat) : Bool := decide (tageImJahr ≤ hoechsteTage a)
 

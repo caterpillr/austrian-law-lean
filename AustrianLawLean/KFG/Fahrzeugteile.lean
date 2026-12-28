@@ -17,7 +17,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze, VwGH / OGH / VfGH): `KFG 1967 §
 
 * **VwGH 2539/76, 18. 4. 1976** (`ECLI:AT:VWGH:1976:1976002539.X01`): Ein Inserat in der Zeitung ist für sich noch kein Feilbieten. Heute stellt § 5 Abs 1 das Anbieten an einen größeren Kreis ausdrücklich gleich.
 * **VwGH Ra 2023/11/0041, 14. 3. 2024** (`ECLI:AT:VWGH:2024:RA2023110041.L07`): Bei Waren aus anderen EU-Staaten müssen die Behörden auch den freien Warenverkehr (Art. 36 AEUV) beachten.
-* **VwGH Ra 2025/11/0156, 30. 6. 2026** (`ECLI:AT:VWGH:2026:RA2025110156.L06`): Textile Anfahrhilfen für Reifen dürfen verkauft und verwendet werden. Dass sie nicht als Ersatz für Schneeketten anerkannt sind, verstößt nicht gegen EU-Recht.
+* **VwGH Ra 2025/11/0156, 30. 6. 2026** (`ECLI:AT:VWGH:2026:RA2025110156.L06`): Textile Anfahrhilfen für Reifen von Pkw, Lieferwagen und Anhängern bis 3.500 kg (Klassen M1, N1, O1, O2) dürfen verkauft und verwendet werden. Dass sie nicht als Ersatz für Schneeketten anerkannt sind, verstößt nicht gegen EU-Recht.
 
 ## Zweifel
 

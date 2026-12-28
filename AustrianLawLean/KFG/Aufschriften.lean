@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Was am Fahrzeug angeschrieben sein muss (§§ 27, 27a KFG)
 
@@ -20,7 +22,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §27` 13 Treffer
 
 ## Zweifel
 
-* **Fahrzeuge nach EU-Recht:** Die Ausnahme in Abs 2 kann sich nach dem Satzbau auf alle genannten Fahrzeuge beziehen oder nur auf die Anhänger. Das Modell bezieht sie auf alle. Welches Fahrzeug den EU-Vorschriften unterliegt, ist Eingabe.
+* **Fahrzeuge nach EU-Recht:** Nach § 27a Abs 1 müssen Fahrzeuge mit EU-Genehmigung das EU-Recht erfüllen und nicht die §§ 4 bis 27. Diese gelten für sie nur, soweit sie ausdrücklich mehr verlangen. Ob § 27 Abs 1 und 3 das tun, ist nicht klar, das Modell gibt `offen` an. Für die Gewichte steht die Ausnahme schon in § 27 Abs 2. Welches Fahrzeug nach EU-Recht genehmigt ist, ist Eingabe.
 
 ## Nicht modelliert
 
@@ -37,6 +39,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 27 KFG: Aufschriften am Fahrzeug (Fahrgestellnummer, Zeichen CM am Moped, Gewichte an Lkw, Bus und Anhänger) | `aufschriften_moped`, `aufschriften_lkw`, `aufschriften_wohnwagen`
 
 namespace AustrianLawLean.KFG.Aufschriften
+
+open Grundlagen.Wertung (Wertung)
 
 /-- Art des Fahrzeugs. -/
 inductive Art where
@@ -95,24 +99,25 @@ def gewichtsangabe (a : Art) (euRecht : Bool) : Angabe → Bool
 def schwerangabe (a : Art) (kg : Nat) (x : Angabe) : Bool :=
   (x == .nameUndNummerAussen || x == .laengeUndBreite) && decide (3500 < kg) && (a == .omnibus || a == .lkw || a == .sattelzugfahrzeug || a == .andererAnhaenger)
 
-/-- Muss diese Angabe am Fahrzeug stehen? -/
-def noetig (a : Art) (euRecht : Bool) (kg : Nat) (x : Angabe) : Bool := grundangabe a x || gewichtsangabe a euRecht x || schwerangabe a kg x
+/-- Muss diese Angabe am Fahrzeug stehen? Bei Fahrzeugen mit EU-Genehmigung (`euRecht`) bleibt `offen`, was § 27 Abs 1 und 3 sonst verlangen. -/
+def noetig (a : Art) (euRecht : Bool) (kg : Nat) (x : Angabe) : Wertung :=
+  if gewichtsangabe a euRecht x then .ja else if grundangabe a x || schwerangabe a kg x then (if euRecht then .offen else .ja) else .nein
 
 /-! ### Sätze -/
 
 /-- **Moped und Pkw:** Am Moped steht „CM“, mit Hubkolbenmotor auch der Hubraum. Am Pkw genügen Marke, Fahrgestellnummer und Motornummer. -/
 theorem aufschriften_moped :
-    noetig (.moped true) false 200 .zeichenCM = true ∧ noetig (.moped true) false 200 .hubraum = true ∧ noetig (.moped false) false 200 .zeichenCM = true ∧ noetig (.moped false) false 200 .hubraum = false ∧
-    noetig .pkw false 1900 .zeichenCM = false ∧ [Angabe.erzeuger, .fahrgestellnummer, .motornummer].all (noetig .pkw false 1900) = true ∧ [Angabe.gewichte, .nutzlast, .laengeUndBreite, .nameUndNummerAussen, .hubraum].any (noetig .pkw false 3600) = false := by decide
+    noetig (.moped true) false 200 .zeichenCM = .ja ∧ noetig (.moped true) false 200 .hubraum = .ja ∧ noetig (.moped false) false 200 .zeichenCM = .ja ∧ noetig (.moped false) false 200 .hubraum = .nein ∧
+    noetig .pkw false 1900 .zeichenCM = .nein ∧ [Angabe.erzeuger, .fahrgestellnummer, .motornummer].all (fun x => noetig .pkw false 1900 x == .ja) = true ∧ [Angabe.gewichte, .nutzlast, .laengeUndBreite, .nameUndNummerAussen, .hubraum].all (fun x => noetig .pkw false 3600 x == .nein) = true := by decide
 
-/-- **Lkw:** Gewichte und Nutzlast außen rechts, über 3.500 kg auch Länge und Breite. Nach EU-Recht genehmigt entfällt die Gewichtsangabe des Abs 2. -/
+/-- **Lkw:** Gewichte und Nutzlast außen rechts, über 3.500 kg auch Länge und Breite. Nach EU-Recht genehmigt entfällt die Gewichtsangabe des Abs 2, das Übrige bleibt offen. -/
 theorem aufschriften_lkw :
-    noetig .lkw false 3500 .gewichte = true ∧ noetig .lkw false 3500 .nutzlast = true ∧ noetig .lkw false 3500 .laengeUndBreite = false ∧ noetig .lkw false 3501 .laengeUndBreite = true ∧ noetig .lkw false 3501 .nameUndNummerAussen = true ∧ noetig .lkw true 9000 .gewichte = false ∧ noetig .lkw true 9000 .nutzlast = false ∧
-    noetig .omnibus false 9000 .gewichte = true ∧ noetig .omnibus false 9000 .nutzlast = false ∧ noetig .omnibus false 9000 .laengeUndBreite = true ∧ noetig .zugmaschine false 9000 .gewichte = true ∧ noetig .zugmaschine false 9000 .laengeUndBreite = false ∧ noetig .sattelzugfahrzeug false 9000 .gewichte = false ∧ noetig .sattelzugfahrzeug false 9000 .laengeUndBreite = true := by decide
+    noetig .lkw false 3500 .gewichte = .ja ∧ noetig .lkw false 3500 .nutzlast = .ja ∧ noetig .lkw false 3500 .laengeUndBreite = .nein ∧ noetig .lkw false 3501 .laengeUndBreite = .ja ∧ noetig .lkw false 3501 .nameUndNummerAussen = .ja ∧ noetig .lkw true 9000 .gewichte = .nein ∧ noetig .lkw true 9000 .nutzlast = .nein ∧ noetig .lkw true 9000 .laengeUndBreite = .offen ∧ noetig .lkw true 3500 .laengeUndBreite = .nein ∧ noetig .pkw true 1900 .fahrgestellnummer = .offen ∧
+    noetig .omnibus false 9000 .gewichte = .ja ∧ noetig .omnibus false 9000 .nutzlast = .nein ∧ noetig .omnibus false 9000 .laengeUndBreite = .ja ∧ noetig .zugmaschine false 9000 .gewichte = .ja ∧ noetig .zugmaschine false 9000 .laengeUndBreite = .nein ∧ noetig .sattelzugfahrzeug false 9000 .gewichte = .nein ∧ noetig .sattelzugfahrzeug false 9000 .laengeUndBreite = .ja := by decide
 
 /-- **Wohnwagen:** Er braucht keine Gewichte außen und keine Motornummer. Andere Anhänger schon, landwirtschaftliche aber keine Maße. -/
 theorem aufschriften_wohnwagen :
-    noetig .wohnanhaenger false 3600 .gewichte = false ∧ noetig .wohnanhaenger false 3600 .laengeUndBreite = false ∧ noetig .wohnanhaenger false 1500 .fahrgestellnummer = true ∧ noetig .wohnanhaenger false 1500 .motornummer = false ∧
-    noetig .andererAnhaenger false 750 .gewichte = true ∧ noetig .andererAnhaenger false 750 .nutzlast = true ∧ noetig .andererAnhaenger false 3501 .laengeUndBreite = true ∧ noetig .andererAnhaenger false 750 .motornummer = false ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .gewichte = true ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .nutzlast = true ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .laengeUndBreite = false ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .motornummer = false := by decide
+    noetig .wohnanhaenger false 3600 .gewichte = .nein ∧ noetig .wohnanhaenger false 3600 .laengeUndBreite = .nein ∧ noetig .wohnanhaenger false 1500 .fahrgestellnummer = .ja ∧ noetig .wohnanhaenger false 1500 .motornummer = .nein ∧
+    noetig .andererAnhaenger false 750 .gewichte = .ja ∧ noetig .andererAnhaenger false 750 .nutzlast = .ja ∧ noetig .andererAnhaenger false 3501 .laengeUndBreite = .ja ∧ noetig .andererAnhaenger false 750 .motornummer = .nein ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .gewichte = .ja ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .nutzlast = .ja ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .laengeUndBreite = .nein ∧ noetig .landwirtschaftlicherAnhaenger false 5000 .motornummer = .nein := by decide
 
 end AustrianLawLean.KFG.Aufschriften
