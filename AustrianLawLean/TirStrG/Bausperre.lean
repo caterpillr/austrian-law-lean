@@ -45,10 +45,11 @@ nichts gefunden.
 ## Nicht modelliert
 
 * @nicht-modelliert 20000250/p60/abs3: Anhörung, Lageplan und Kundmachung ohne genannte Rechtsfolge
-* @nicht-modelliert 20000250/p60/abs4/satz3-4: Bedingungen und Auflagen ‚soweit erforderlich‘ und Parteistellung, ohne Maßstab
+* @nicht-modelliert 20000250/p60/abs4/s1/satz1-2: Bedingungen und Auflagen ‚soweit erforderlich‘ und Parteistellung, ohne Maßstab
 * @nicht-modelliert 20000250/p60/abs5: keine Vergütung, Rechtsfolge ohne Voraussetzung
-* § 60 Abs 8, soweit er § 49 sinngemäß anwendet; § 59 Abs 2 (Verweis auf § 58 Abs 2 erster und dritter Satz).
-* § 75a Abs 3 (Beschwerde gegen den Bescheid nach Abs 2 ohne aufschiebende Wirkung).
+* § 60 Abs 8, soweit er § 49 sinngemäß anwendet.
+* @nicht-modelliert 20000250/p59/abs2: Verweis auf § 58 Abs 2 erster und dritter Satz (Schonung und Mitteilung beim Betreten)
+* @nicht-modelliert 20000250/p75a/abs3: Beschwerde gegen den Bescheid nach Abs 2 ohne aufschiebende Wirkung, Verfahrensregel
 -/
 
 -- Modultabelle: §§ 59, 60, 75a Tiroler Straßengesetz (Bausperre für höchstens fünf Jahre, Ausnahmen, Beseitigung, aufschiebende Wirkung) | `anlage3_ohne_frist`, `gemeinde_nur_ohne_interessentschaft`
@@ -168,7 +169,7 @@ structure Sperre where
     Ab der Rechtskraft der Straßenbaubewilligung gelten Abs 4 bis 6 während deren Wirksamkeit sinngemäß (Abs 8). Die Sperre für eine
     Trasse der Anlage 3 nennt kein Ende: Ist die Bewilligung nicht (mehr) wirksam, bleibt dort `offen`, ob die gesetzliche Sperre
     weiter besteht. Auf öffentliche Wege und Privatstraßen ohne Feststellung sind Abs 1 bis 8 nicht anzuwenden (Abs 9).
-    @key 20000250/p60/abs1/satz2
+    @key 20000250/p60/abs1/s1
     @key 20000250/p60/abs8 -/
 def sperreBesteht (g : Sperre) (s : Datum) : Option Wertung :=
   if Datum.lt s giltAb then none
@@ -240,7 +241,7 @@ inductive Zulassung where
     (lit a) **oder** die Ausnahme zum Schutz von Leben oder Gesundheit erforderlich ist (lit b).
     @key 20000250/p60/abs4/satz1
     @key 20000250/p60/abs4/satz2
-    @key 20000250/p60/abs4/satz5 -/
+    @key 20000250/p60/abs4/s1/satz3 -/
 def zulassung (b : Bau) : Zulassung :=
   if b.art = .anderes || b.vorherBegonnen then .nichtErfasst
   else match oder (nicht b.erschwert) b.schutzErforderlich with

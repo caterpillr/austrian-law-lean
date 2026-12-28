@@ -44,6 +44,7 @@ und `SbgStrG.Enteignung`, die vor 2000 `none` geben.
 * § 16 Abs 2 Satz 1 und 3 (Zuständigkeit, Glaubhaftmachung), Satz 6 (Zurücknahme der Klage nur mit Zustimmung des Beklagten);
   Sätze 2 und 4 (Fristen) stehen in `SbgStrG.Anrainer` und `SbgStrG.Enteignung`.
 * § 26 Abs 2 Satz 1 (steht in `SbgStrG.Anrainer`) und Satz 2 (Bedingungen und Auflagen).
+* @nicht-modelliert 10000206/p42/abs2: die Verordnung selbst; ob sie die Straße erfasst, ist Eingabe
 * § 42 Abs 1 Satz 1: Merkmale der Verordnung (überörtliche Bedeutung, Verkehrsdichte); maßgeblich ist die Verordnung.
 -/
 
