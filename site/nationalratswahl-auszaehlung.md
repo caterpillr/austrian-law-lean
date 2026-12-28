@@ -2,11 +2,22 @@
 
 [← Nationalratswahl](nationalratswahl.html)
 
-Hier steht, wer die Wahl leitet, wann welche Stimmen gezählt werden und was gilt, wenn die Wahl wiederholt wird.
+Wer die Wahl leitet, wann welche Stimmen gezählt werden und was gilt, wenn die Wahl wiederholt wird.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).</p>
+
+## Auszählung und die Tage nach der Wahl
+
+| Wann | Was passiert | Bestimmung |
+|---|---|---|
+| Wahltag, nach Schluss | Stimmen werden gezählt; im Wahllokal bleiben Behörde, Hilfskräfte, Vertrauenspersonen, Wahlzeugen und akkreditierte Personen | [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
+| Wahltag, nach Schluss | Örtliche Wahlbehörde zählt Wahlkarten der Briefwahl mit, die bis zum zweiten Tag vor der Wahl bei Gemeinde oder Bezirkswahlbehörde waren und bei der Gemeinde vorsortiert wurden | [§ 40](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250835/NOR40250835.html), [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
+| Wahltag, frühestens 17 Uhr | Ergebnisse der Gemeinden mit Wahlsprengeln und der Städte mit eigenem Statut (außer Wien) werden veröffentlicht, sobald die Niederschriften fertig sind | [§ 86](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250861/NOR40250861.html) |
+| 1 Tag danach, ab 9 Uhr | Bezirkswahlbehörde prüft und zählt die übrigen Wahlkarten der Briefwahl | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
+| 4 Tage danach, ab 9 Uhr | Landeswahlbehörde prüft die aus anderen Ländern weitergeleiteten Wahlkarten | [§ 96](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250866/NOR40250866.html) |
+| 15 Tage danach | Zahl der verspäteten Wahlkarten wird festgestellt | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
+
+Die Ergebnisse werden in Niederschriften festgehalten und weitergemeldet ([Modell](AustrianLawLean/NRWO/Auszaehlung.lean), [Modell](AustrianLawLean/NRWO/Ermittlung.lean)).
 
 ## Die Wahlbehörden
 
@@ -29,19 +40,6 @@ Kommt die Behörde trotz ordnungsgemäßer Einberufung nicht beschlussfähig zus
 führt der Wahlleiter sie selbst durch ([§ 18](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12013915/NOR12013915.html)). Der
 Verfassungsgerichtshof hat 2016 zur Bundespräsidentenwahl, für die diese Bestimmung sinngemäß gilt, entschieden: Eine
 Ermächtigung im Vorhinein scheidet für Amtshandlungen aus, die unmittelbar der Sicherung der Wahlgrundsätze dienen.
-
-## Auszählung und die Tage nach der Wahl
-
-| Wann | Was passiert | Bestimmung |
-|---|---|---|
-| Wahltag, nach Schluss | Stimmen werden gezählt; im Wahllokal bleiben Behörde, Hilfskräfte, Vertrauenspersonen, Wahlzeugen und akkreditierte Personen | [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
-| Wahltag, nach Schluss | Örtliche Wahlbehörde zählt Wahlkarten der Briefwahl mit, die bis zum zweiten Tag vor der Wahl bei Gemeinde oder Bezirkswahlbehörde waren und bei der Gemeinde vorsortiert wurden | [§ 40](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250835/NOR40250835.html), [§ 84](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250859/NOR40250859.html) |
-| Wahltag, frühestens 17 Uhr | Ergebnisse der Gemeinden mit Wahlsprengeln und der Städte mit eigenem Statut (außer Wien) werden veröffentlicht, sobald die Niederschriften fertig sind | [§ 86](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250861/NOR40250861.html) |
-| 1 Tag danach, ab 9 Uhr | Bezirkswahlbehörde prüft und zählt die übrigen Wahlkarten der Briefwahl | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
-| 4 Tage danach, ab 9 Uhr | Landeswahlbehörde prüft die aus anderen Ländern weitergeleiteten Wahlkarten | [§ 96](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250866/NOR40250866.html) |
-| 15 Tage danach | Zahl der verspäteten Wahlkarten wird festgestellt | [§ 90](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250865/NOR40250865.html) |
-
-Die Ergebnisse werden in Niederschriften festgehalten und weitergemeldet ([Modell](AustrianLawLean/NRWO/Auszaehlung.lean), [Modell](AustrianLawLean/NRWO/Ermittlung.lean)).
 
 ## Wenn die Wahl wiederholt wird
 

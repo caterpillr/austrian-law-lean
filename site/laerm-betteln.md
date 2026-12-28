@@ -3,9 +3,7 @@
 Dürfen Sie um diese Zeit Rasen mähen, und dürfen Sie auf der Straße um Geld bitten? Das regeln die neun Länder, jedes anders, und
 oft zusätzlich Ihre Gemeinde. Strafhöhen stehen hier nicht. Zelten und Bäume: [Zelten und Bäume fällen](zelten-baeume.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Lärm
 

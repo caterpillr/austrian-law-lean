@@ -2,13 +2,11 @@
 
 [← Nationalratswahl](nationalratswahl.html)
 
-Hier steht, wer wählbar ist und was eine Partei braucht, um auf den Stimmzettel zu kommen. Ob Sie selbst kandidieren dürfen,
+Wer wählbar ist und was eine Partei braucht, um auf den Stimmzettel zu kommen. Ob Sie selbst kandidieren dürfen,
 zeigt auch der [Entscheidungsbaum](diagramme/nationalratswahl.html). Alle Fristen vor der Wahl stehen auf der Seite
 [Nationalratswahl](nationalratswahl.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).</p>
 
 ## Wer darf kandidieren?
 
@@ -17,13 +15,17 @@ Wählbar ist, wer zum Nationalrat wahlberechtigt ist, am Stichtag österreichisc
 
 Nicht wählbar ist, wer wegen einer vorsätzlichen, von Amts wegen zu verfolgenden Tat rechtskräftig verurteilt wurde zu
 mehr als sechs Monaten unbedingter Haft, mehr als einem Jahr bedingter Haft, oder wegen Korruption (§§ 304 bis 307b StGB) zu mehr als
-sechs Monaten. Der Ausschluss endet sechs Monate, nachdem die Strafe vollstreckt ist und mit Freiheitsentziehung verbundene
+sechs Monaten. Anders als beim Wahlrecht braucht es dafür keine eigene Anordnung des Gerichts.
+
+* **Ende:** Der Ausschluss endet sechs Monate, nachdem die Strafe vollstreckt ist und mit Freiheitsentziehung verbundene
 vorbeugende Maßnahmen vollzogen oder weggefallen sind. Ist die Strafe nur durch Anrechnung einer Vorhaft verbüßt worden oder ganz
 bedingt nachgesehen, laufen die sechs Monate ab der Rechtskraft des Urteils. Wer noch in Haft ist, ist also nicht wählbar, auch wenn
-das Urteil lange zurückliegt. Ausgeschlossen ist man **nicht**, wenn nach anderen Gesetzen keine Rechtsfolgen eintreten, sie erloschen
-sind oder alle nachgesehen wurden (etwa bei manchen Jugendstraftaten). Wird eine bedingte Nachsicht widerrufen, beginnt der Ausschluss
+das Urteil lange zurückliegt.
+* **Ausnahme:** Ausgeschlossen ist man **nicht**, wenn nach anderen Gesetzen keine Rechtsfolgen eintreten, sie erloschen
+sind oder alle nachgesehen wurden (etwa bei manchen Jugendstraftaten).
+* **Widerruf:** Wird eine bedingte Nachsicht widerrufen, beginnt der Ausschluss
 mit dem Tag, an dem dieser Beschluss rechtskräftig wird
-([§ 41](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html), [Modell](AustrianLawLean/NRWO/Wahlvorschlag.lean)). Anders als beim Wahlrecht braucht es dafür keine eigene Anordnung des Gerichts.
+([§ 41](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html), [Modell](AustrianLawLean/NRWO/Wahlvorschlag.lean)).
 
 ## Wie kommt eine Partei auf den Stimmzettel?
 

@@ -1,11 +1,8 @@
 # Wie lange müssen Sie Unterlagen aufheben?
 
 Rechnungen, Kontoauszüge, Befunde, Bewerbungen: Manches müssen Sie aufheben, anderes nur vorsorglich, und manches ist zu löschen. Im Zweifel länger aufheben.
-**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Darf das weg?
 
@@ -14,6 +11,8 @@ Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten ste
 <!-- SVG:darf-das-weg|Entscheidungsbaum: Darf diese Unterlage weg? Streit oder Urteil zuerst, dann Betrieb oder privat. -->
 
 ## Für alle
+
+**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
 | Unterlage | Wie lange | Ab wann | Pflicht oder klug | Gesetz und Modell |
 |---|---|---|---|---|

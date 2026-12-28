@@ -1,4 +1,4 @@
-# Ausprobieren: Prüfungen mit echter Ausgabe
+# Selbst ausprobieren
 
 Ein erfundener Mietvertrag, Statuten eines Vereins, ein Arbeitsvertrag: Hier sieht man, was die Prüfung dazu sagt, vollständig und unverändert. Die
 Ergebnisse gelten **im Modell**, keine Rechtsauskunft. Mehr zu den [Prüfungen](pruefungen.html).

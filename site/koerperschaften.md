@@ -1,19 +1,16 @@
 # Körperschaften und Gesellschaften, die das Gesetz schafft
 
-Von der Gemeinde über Kammern, Universitäten und Fonds bis zur GmbH: Viele Einrichtungen entstehen durch ein Gesetz.
-Die Tabellen nennen je Art die Anzahl und das Gesetz, bei Einzelstücken auch die Webseite. Vollständig ist die Liste
-nicht sicher, mehr dazu [unter der Liste](#uber-diese-liste).
+Von der Gemeinde über Kammern, Universitäten und Fonds bis zur GmbH: je Art die Anzahl und das Gesetz, bei Einzelstücken auch die
+Webseite. Die Liste ist vielleicht nicht vollständig ([was fehlen kann](#uber-diese-liste)).
+
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Verbindlich ist nur der im Bundesgesetzblatt oder Landesgesetzblatt
+kundgemachte Text. Stand: 24. Dezember 2026.</p>
 
 <!-- KOERPERSCHAFTEN_SUMMEN -->
 
 <!-- KOERPERSCHAFTEN -->
 
 ## Über diese Liste
-
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Verbindlich ist nur der im Bundesgesetzblatt oder Landesgesetzblatt
-kundgemachte Text. Stand: 24. Dezember 2026.
-</div>
 
 **Was gezählt wird.** „Arten“ sind die Zeilen der Tabellen. „Gezählte Einrichtungen“ ist die Summe der Anzahlen, soweit
 eine bekannt ist. Die Summe mischt sehr Verschiedenes, etwa Gemeinden, Kirchen und Fonds, und ist deshalb keine Zahl

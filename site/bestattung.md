@@ -1,12 +1,10 @@
 # Todesfall: Bestattung und Friedhof
 
-Nach einem Todesfall fragen Angehörige meist dasselbe: Wen rufe ich an, wie lange habe ich Zeit, wer entscheidet, darf die
-Urne nach Hause? Das regelt jedes Bundesland für sich. Hier stehen die neun nebeneinander.
+Wie lange ist Zeit, wer entscheidet, darf die Urne nach Hause? Das regelt jedes Bundesland für sich; hier stehen die neun nebeneinander.
+Ist gerade jemand gestorben, beginnen Sie bei [Die ersten Schritte](#die-ersten-schritte).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Gemeinden und
-Friedhofsordnungen können mehr vorschreiben.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Gemeinden und
+Friedhofsordnungen können mehr vorschreiben.</p>
 
 ## Wie lange ist Zeit, und wer entscheidet?
 

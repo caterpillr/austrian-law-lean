@@ -6,9 +6,9 @@ Der Arbeitgeber teilt Sie plötzlich anders ein. Ohne Änderungsrecht im Vertrag
 
 Er betrifft nur die **Lage** der Arbeitszeit, also an welchen Tagen und zu welchen Uhrzeiten Sie arbeiten. Mehr oder weniger Stunden und Überstunden sind andere Fragen.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:dienstplan|Entscheidungsbaum: Muss ich den geänderten Dienstplan hinnehmen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

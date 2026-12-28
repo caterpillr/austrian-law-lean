@@ -5,9 +5,7 @@ gelten strengere Regeln, vor allem für Gewehre.
 
 Für eine Schusswaffe führt auch der Baum [Darf ich diese Schusswaffe haben?](diagramme/waffe.html) zum Ergebnis.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Kategorien und Papiere
 

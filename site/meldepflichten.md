@@ -1,20 +1,13 @@
-# Umzug, Geburt, Heirat, Todesfall: Was muss ich wem melden?
+# Was muss ich melden? Umzug, Geburt, Heirat, Todesfall
 
-Wenn sich im Leben etwas ändert, wollen oft mehrere Stellen davon wissen. Hier steht nach dem Ereignis geordnet, wem Sie was
-bis wann melden, wer es tun muss und was von selbst geschieht.
+Hier steht je Ereignis, wem Sie was bis wann melden, wer es tun muss und was von selbst geschieht.
 
-„Pflicht“ heißt: Das Gesetz verlangt die Meldung. „Antrag“ heißt: Sie müssen nicht, aber ohne Antrag oder nach der Frist gibt es das
-Geld oder den Vorteil nicht oder nicht für die ganze Zeit. Ob sich eine Frist am Wochenende oder Feiertag verlängert, ist je
-Gesetz verschieden; melden Sie im Zweifel am letzten Werktag davor.
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Wer eine Pflicht
+versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem Verlust von Geld rechnen.</p>
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Wer eine Pflicht
-versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem Verlust von Geld rechnen.
-</div>
-
-[Umzug](#umzug) · [Kind](#kind) · [Heirat, Scheidung, Name](#heirat-scheidung-name) · [Arbeit und Krankheit](#arbeit-und-krankheit) ·
-[Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust) ·
-[Haus und Wohnung](#haus-und-wohnung) · [Jagd](#jagd) · [Fischen](#fischen)
+* **Pflicht:** Das Gesetz verlangt die Meldung.
+* **Antrag:** Sie müssen nicht, aber ohne Antrag oder nach der Frist gibt es das Geld oder den Vorteil nicht oder nicht für die ganze Zeit.
+* **Wochenende und Feiertag:** Ob sich eine Frist dann verlängert, ist je Gesetz verschieden; melden Sie im Zweifel am letzten Werktag davor.
 
 ## Umzug
 

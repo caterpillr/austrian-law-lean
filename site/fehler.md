@@ -1,10 +1,9 @@
-# Fehler
+# Fehler im Gesetz
 
-*Mutmaßlich, inoffiziell, keine Rechtsauskunft.*
+Verweise auf Ziffern, die es nicht mehr gibt, Zahlen, die sich widersprechen, falsche Einheiten: mutmaßliche Fehler im **geltenden
+Text**, jeder mit Wortlaut und Beleg.
 
-Gesetze sind von Menschen gemacht. Wer sie Wort für Wort übersetzt, findet, was beim Lesen leicht durchrutscht: ein Verweis auf eine
-Ziffer, die es nicht mehr gibt, zwei Zahlen, die sich widersprechen, eine falsche Einheit. Diese Seite sammelt solche Stellen im
-**geltenden Text**, jede mit Wortlaut und Beleg.
+<p class="hinweiszeile">Mutmaßlich, inoffiziell, keine Rechtsauskunft.</p>
 
 <!-- FEHLER -->
 

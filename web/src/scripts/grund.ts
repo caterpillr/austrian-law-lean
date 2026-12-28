@@ -84,7 +84,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modus.open
 // Suche über die Titel aller Seiten: das Feld steht sofort da, Code und Verzeichnis kommen erst beim ersten Fokus
 const feld = document.createElement('div');
 feld.className = 'suche';
-feld.innerHTML = '<input type="search" placeholder="Seite suchen" aria-label="Seite suchen" autocomplete="off"><ul hidden></ul>';
+feld.innerHTML = '<input type="search" placeholder="Suchen" aria-label="Seiten, Fragen und Paragraphen suchen" autocomplete="off"><ul hidden></ul>';
 marke.after(feld);
 const ein = feld.firstChild as HTMLInputElement;
 let suche: Promise<unknown> | undefined;

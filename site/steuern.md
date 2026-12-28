@@ -1,13 +1,10 @@
 # Steuern und Abgaben
 
-Welche Steuern, Abgaben und Gebühren es in Österreich gibt, **auf welchem Gesetz sie beruhen** und **ob das Projekt sie im
-Modell nachrechnet**. Wie gezählt wird und woher die Liste stammt, steht [unter der Liste](#uber-diese-liste).
+Welche Steuern, Abgaben und Gebühren es in Österreich gibt und auf welchem Gesetz sie beruhen. [Wie gezählt wird](#uber-diese-liste), steht unter der Liste.
 
 <!-- STEUERN_KENNZAHL -->
 
 ## Die Liste nach Gruppen
-
-Jede Gruppe hat eine eigene Unterseite mit allen Einträgen, Rechtsgrundlagen, Sätzen und Modell-Links:
 
 <!-- STEUERN_UEBERSICHT -->
 
@@ -18,12 +15,10 @@ die dem Land oder der Gemeinde zufließen):
 
 ## Über diese Liste
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
 dort, wo sie im Gesetzestext gelesen wurden, mit dem Stand vom 7. Dezember 2026; sie ändern sich laufend. Verbindlich ist
 nur der im Bundesgesetzblatt oder Landesgesetzblatt kundgemachte Text. Im Zweifel fragen Sie die Finanzverwaltung, eine
-Steuerberaterin oder einen Steuerberater.
-</div>
+Steuerberaterin oder einen Steuerberater.</p>
 
 ## Wie viele Steuern gibt es?
 

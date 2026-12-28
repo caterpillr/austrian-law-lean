@@ -16,10 +16,10 @@ const titel = sg.code === '–' ? sg.name : `${sg.code} ${sg.name}`;   // Landes
 const ohneZuordnung = sg.id === 'ohne-zuordnung';
 ---
 <Seite titel={`Gesetze: ${sg.name}`} aktuell="gesetze.html">
-<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel('gesetze.html#sachgebiete')}>Alle Sachgebiete</a></p>
+<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a></p>
 <h1 id={anker(titel)}>{titel}</h1>
-<p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
 <p class="kennzahl"><b>{zahl(sg.anzahl)} Gesetze</b>, {zahl(sg.x)} von {zahl(sg.n)} Bestimmungen erfasst ({prozent(sg.x, sg.n)}).</p>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft (<a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</p>
 {ohneZuordnung && (
   <p>Gesetze, die im Index des RIS noch keinem Sachgebiet zugeordnet sind.</p>
 )}

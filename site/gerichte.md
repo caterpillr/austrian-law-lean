@@ -1,11 +1,8 @@
 # Welches Gericht ist zuständig?
 
-Welches Gericht entscheidet, hängt davon ab, worum es geht, wie viel Geld im Spiel ist und wo. Die Tabellen zeigen es nach Anliegen. Sie stehen auch als
-[Modell](AustrianLawLean/Gerichte/Uebersicht.lean) zum Nachprüfen.
+Suchen Sie Ihr Anliegen in den Tabellen. Welches Gericht entscheidet, hängt davon ab, worum es geht, wie viel Geld im Spiel ist und wo.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Im Zweifel fragen Sie beim Gericht nach.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Im Zweifel fragen Sie beim Gericht nach.</p>
 
 ## Achtung, Fristen
 
@@ -203,3 +200,4 @@ Ein Name mit Link führt zur Vorschrift, die das Gericht einrichtet oder seinen 
 * [Fragen: Welches Gericht?](AustrianLawLean/Fragen/Gerichte.lean)
 * [Fragen zum Gerichtsstand](AustrianLawLean/Fragen/Gerichtsstand.lean)
 * [Fragen zum Firmenbuchgericht](AustrianLawLean/Fragen/FirmenbuchGericht.lean)
+* [Die Tabellen im Modell](AustrianLawLean/Gerichte/Uebersicht.lean)
