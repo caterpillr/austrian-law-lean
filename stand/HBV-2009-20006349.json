@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20006349",
+  "indizes": [
+    "50/01 Gewerbeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "HBV 2009",
+      "gesetzesnummer": "20006349",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40164816",
+      "hash": "sha256:d76ddba7c53b05ea77ef2e3ed9ee30c20731f884c191b7ab94125a293316383f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betriebskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "HBV 2009",
+      "gesetzesnummer": "20006349",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40107237",
+      "hash": "sha256:a3f55a0c132203770d9f5a88c1ec642e4a38b38a6ec57caecc40cc6cbfe36cb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betriebskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "HBV 2009",
+      "gesetzesnummer": "20006349",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40107246",
+      "hash": "sha256:396d1d4fa66c1b18271686523c817cb7e087385a2c7d1ee2abf7fd25ad35a383",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betriebskontrolle.lean"
+      ]
+    }
+  ]
+}

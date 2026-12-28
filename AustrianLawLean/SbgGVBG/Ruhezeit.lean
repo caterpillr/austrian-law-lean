@@ -9,6 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Salzburger Gemeinde-Vertragsbedienstetengesetz 2001 (Gesetzesnummer 20000153), Gesamtfassung vom
 28. Dezember 2026. Die Dokumentnummern stehen in `stand/`.
 
+Fassung: § 28 (`LSB40026938`), Gesetzesnummer 20000153.
+
 **§ 33 Gem-VBG (LSB40003601, in Kraft seit 1. Jänner 2002).** Abs 1: „Nach Beendigung der Tagesdienstzeit ist den
 Vertragsbediensteten eine ununterbrochene Ruhezeit von mindestens elf Stunden zu gewähren.“ Abs 2: „eine ununterbrochene wöchentliche
 Ruhezeit (Wochenruhezeit) von mindestens 35 Stunden einschließlich der täglichen Ruhezeit“. Abs 3: „Wird die Wochenruhezeit während
