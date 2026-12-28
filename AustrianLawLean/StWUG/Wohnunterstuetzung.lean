@@ -13,7 +13,7 @@ Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 4 Abs 3:** „Als Haushaltseinkommen gilt die Summe der Einkommen der Förderungswerber und der mit ihm im gemeinsamen Haushalt
   lebenden Angehörigen gemäß § 36a AVG.“ (Auszug; für Studierende gilt eine eigene Regel, nicht modelliert.)
 * **§ 4 Abs 4:** „Der Bemessung ist das Haushaltseinkommen gemäß Abs. 3 geteilt durch die Summe folgender Werte zu Grunde zu
-  legen: 1. Haushalt: 0,5; 2. je volljähriger Person: 0,5; 3. je minderjähriger Person: 0,3; 4. je Person a) für die erhöhte
+  legen: 1. Haushalt: 0,5 2. je volljähriger Person: 0,5 3. je minderjähriger Person: 0,3 4. je Person a) für die erhöhte
   Familienbeihilfe bezogen wird: 0,8 b) die einen Behindertenpass gemäß § 45 Bundesbehindertengesetz (BBG) oder die
   Voraussetzungen gemäß § 40 BBG durch die Nachweise gemäß § 41 BBG vorweisen kann: 0,8.“
 * **§ 4 Abs 6:** „Der Höchstbetrag der Förderung beträgt 1. für eine Person 188,25 Euro; […] 8. ab acht Personen 310,60 Euro.“
