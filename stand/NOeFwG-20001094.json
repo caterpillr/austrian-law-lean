@@ -158,6 +158,7 @@
       "hash_stand": "2026-12-25",
       "land": "Niederösterreich",
       "dateien": [
+        "AustrianLawLean/NOeFwG/Feuerbeschau.lean",
         "AustrianLawLean/NOeFwG/Mitglieder.lean"
       ]
     },
@@ -242,7 +243,11 @@
       "hash_stand": "2026-12-25",
       "land": "Niederösterreich",
       "dateien": [
-        "AustrianLawLean/NOeFwG/Pflichten.lean"
+        "AustrianLawLean/NOeFwG/Pflichten.lean",
+        "AustrianLawLean/NOeFwG/Strafen.lean"
+      ],
+      "historisch": [
+        "LNO40015180"
       ]
     },
     {
@@ -258,6 +263,317 @@
       "dateien": [
         "AustrianLawLean/NOeFwG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40015084",
+      "hash": "sha256:075bfcdf07749e29debd4896e2d50e518eda2b48bf6c299dff361f442cc0b797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40015085",
+      "hash": "sha256:503c9796499981511eb49540fe70bf86221e0802bbbde0704c9b840de894de12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40024590",
+      "hash": "sha256:cc407072425df224cb86b98fd5af1eecaba7743b2110c1c831638f757135f12e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40015086"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40015087",
+      "hash": "sha256:e7e32c7ef17229c672ab47688040357c4e5adab1ea95b6fe4a128de83d47836d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40015088",
+      "hash": "sha256:5747d759bb1cc28680ce39c041ef7c6d6bb03ca1d980f6f72bc7a4189548cca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40015089",
+      "hash": "sha256:a55975262b4c91edeaceeddb17f3033d0c6d61d56c3bbf32ae69f0d92601f481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40015090",
+      "hash": "sha256:8758916d5a9d33fe1e137f2518dc33985b6347220c89ab79a39f9f1c7de71db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandverhuetung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40015091",
+      "hash": "sha256:90f3c15b9eeedcd2d4bc3baa8c17833c8980fd5cee3daeb4c38e140f25291e2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Feuerbeschau.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40015092",
+      "hash": "sha256:72b8c8173f42e21560d8a5b8280e55309cc9809e2baba119ad3c61c31e82aacf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Feuerbeschau.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40015093",
+      "hash": "sha256:67c0a744c183081f10a7b0a82f6b83e6ac23631540f3722ba4d559c2bc438eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Feuerbeschau.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40015094",
+      "hash": "sha256:0c85938eeb42e29a882c18d033ea6d97c80e100e3bb487c9746628beb31f9309",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Rauchfang.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40015095",
+      "hash": "sha256:d26a913849c4271d3ead4bd25764c0feb715df4d26239870ed9c9f05afdaae41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Rauchfang.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40015096",
+      "hash": "sha256:23dd7c6faddc3f61adf307ef28ca980b5a12c3e02a7ff6cba763c61b3dae76ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Rauchfang.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40015097",
+      "hash": "sha256:3e5683dab67b5855d4eb3dee29093003117bc74e75a19d7579b48a9d5f45c562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Rauchfang.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40015098",
+      "hash": "sha256:b71900c18e801b40c863fdadbf53825d20079425be5dced4743d7917235574a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Rauchfang.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40015099",
+      "hash": "sha256:076b00f060251ec3e9731f41a8b72f025c956c4656dbefa856a040c6d01f074d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40015101",
+      "hash": "sha256:e92ae53fdfb10fd37a5c94a28c6fdc019d24d26d71a4a11b0e6524262109a7dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40015103",
+      "hash": "sha256:017102dc63e82a5eeebb2172df9ca64291e8b1d4c4b193f58340a062517636d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40015104",
+      "hash": "sha256:5939c9d90928b7307f140c03ba1d9c694d778d1b2f70b85987d392e36d8c2751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40015106",
+      "hash": "sha256:9a370dca9ef48b5ef9177d3a2931d885e289e300dcae900b63133081226ab69b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40015107",
+      "hash": "sha256:ffb21a9c15ef842e767744c3525d5640a0fba6f860bc55653906a7736a680682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40015108",
+      "hash": "sha256:7c7f96b8dc84114a100821e6331e1108d49a96bba9858ee113ce84764b183f16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Brandfall.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }

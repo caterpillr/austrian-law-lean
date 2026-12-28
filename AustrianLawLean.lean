@@ -2067,6 +2067,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
+import AustrianLawLean.Fragen.Feuerpolizei
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
@@ -2089,6 +2090,7 @@ import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Firmenkrise
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
+import AustrianLawLean.Fragen.FischereiPachtKtnSbg
 import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
@@ -3622,8 +3624,11 @@ import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
 import AustrianLawLean.KtnCPG.Verfahren
+import AustrianLawLean.KtnFischG.Bewirtschaftung
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
+import AustrianLawLean.KtnFischG.Pacht
+import AustrianLawLean.KtnFischG.Reviere
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Agrargemeinschaft
 import AustrianLawLean.KtnFLG.Regelung
@@ -3995,9 +4000,14 @@ import AustrianLawLean.NOeCPG.Strafen
 import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.NOeFwG.Brandfall
+import AustrianLawLean.NOeFwG.Brandverhuetung
 import AustrianLawLean.NOeFwG.Dienstpflicht
+import AustrianLawLean.NOeFwG.Feuerbeschau
 import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
+import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.NOeFwG.Strafen
 import AustrianLawLean.NOeGO.Aufsicht
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Haushalt
@@ -4358,8 +4368,11 @@ import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgCampG.Strafen
 import AustrianLawLean.SbgCampG.Verfahren
+import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.SbgFischG.Pacht
+import AustrianLawLean.SbgFischG.Verbote
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Aufsicht
@@ -5699,6 +5712,8 @@ import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Mitglieder
 import AustrianLawLean.VbgFwG.Pflichten
+import AustrianLawLean.VbgFwG.Reinigung
+import AustrianLawLean.VbgFwG.Strafen
 import AustrianLawLean.VbgGWG.Wahlrecht
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Grund
