@@ -90,6 +90,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Mein Führerschein ist weg</b>
     <span>Wann bekomme ich ihn zurück? Entscheidungsbaum zu den §§ 24 bis 30 des Führerscheingesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/fsg-vormerkdelikt.html">
+    <b>Ich habe ein Vormerkdelikt</b>
+    <span>Was passiert? Vormerkung, besondere Maßnahme oder Entziehung: Entscheidungsbaum zu den §§ 30a und 30b des Führerscheingesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/anfall.html">
     <b>Epileptischer Anfall und Führerschein</b>
     <span>Wann darf ich wieder Auto fahren? Entscheidungsbaum zum § 12a der Führerscheingesetz-Gesundheitsverordnung.</span>

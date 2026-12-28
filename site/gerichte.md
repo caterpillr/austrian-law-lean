@@ -19,10 +19,12 @@ Verpassen Sie eine Frist, ist Ihr Recht meist verloren. Die Frist beginnt in der
 * **3 Monate:** Klage gegen den Bescheid über Pension oder Pflegegeld ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html), [Modell](AustrianLawLean/ASGG/Sozialklage67.lean)).
 * **10 Tage oder 2 Wochen:** manche Bescheide in Asylsachen ([§ 16 BFA-VG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278188/NOR40278188.html)).
 
-**Antrag bei der Sozialversicherung abgelehnt oder nicht erledigt?** Ohne Bescheid können Sie nach sechs Monaten klagen, bei Leistungen
-der Krankenversicherung nach drei ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)):
+**Antrag bei der Sozialversicherung abgelehnt oder nicht erledigt?** Verlangen Sie zuerst einen Bescheid. Ohne Bescheid können Sie nach sechs
+Monaten klagen, bei Leistungen der Krankenversicherung nach drei. Beim Krankengeld und anderen Leistungen, für die es nur auf Verlangen einen
+Bescheid gibt, zählt die Zeit ab diesem Verlangen ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html),
+[§ 367 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html)). Beim Kinderbetreuungsgeld muss zudem alles Nötige geklärt sein ([§ 27 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html)):
 
-<!-- SVG:sozialklage|Entscheidungsbaum: Bescheid oder Säumnis, Pension oder Pflegegeld, Krankenversicherung; drei Monate, vier Wochen oder Säumnisklage -->
+<!-- SVG:sozialklage|Entscheidungsbaum: anderer Weg, Bescheid oder Säumnis, Rehabilitationsgeld, Pension oder Pflegegeld, Rückforderung, Kinderbetreuungsgeld, Krankenversicherung; drei Monate, vier Wochen oder Säumnisklage -->
 
 ## Streit unter Privaten, Familie und Nachlass
 

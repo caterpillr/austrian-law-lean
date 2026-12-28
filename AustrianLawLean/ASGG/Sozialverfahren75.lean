@@ -1,4 +1,5 @@
 import AustrianLawLean.ASGG.Sozialklage67
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Sozialrechtssachen: Vorfrage, Verfahren, Tod des Klägers, Klage und Beweise (§§ 74 bis 76, 81 bis 83, 85 bis 88 ASGG)
@@ -9,6 +10,9 @@ Angehörige weitermachen.
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 74 (`NOR12015051`), § 75
 (`NOR40124906`), § 76 (`NOR40257216`), § 81 (`NOR40110115`), § 82 (`NOR12011342`), § 83 (`NOR40243580`), § 85 (`NOR40030108`),
 § 87 (`NOR12014381`), § 88 (`NOR12011348`), § 86 (`NOR12011346`).
+
+Stichtage: § 75 in der gelesenen Fassung seit 1. Juli 2011 (§ 98 Abs 25), nach dem Tag des Verfahrensschritts; § 83 seit 1. Mai 2022
+(§ 98 Abs 31), nach dem Tag der Klage. Davor ist die Antwort offen.
 
 Übergang: § 76 Abs 4 mit der Ausnahme für den Angehörigenbonus seit 23. Dezember 2023 (§ 98 Abs 33, RIS `NOR40279873`).
 
@@ -34,11 +38,13 @@ Abgefragt am 28. Dezember 2026 (`ris.py judikatur "ASGG §76" --gericht Justiz`,
 
 ## Befunde
 
-* **Bei Pension und Pflegegeld genügt „im gesetzlichen Ausmaß“, beim Insolvenz-Entgelt nicht (`asgg_betrag`).**
+* **Befund:** Bei Pension und Pflegegeld braucht die Klage keinen Geldbetrag, beim Insolvenz-Entgelt schon (`asgg_betrag`).
+* **Befund:** Stirbt die klagende Person und lebt ein eingetragener Partner im Haushalt, ist offen, wer weitermachen darf (`asgg_nachfolge`).
 
 ## Annahmen
 
-* Eingetragene Partner nennt § 76 Abs 2 nicht; ob sie wie Ehegatten aufnehmen dürfen, lässt das Modul offen.
+* Eingetragene Partner nennt § 76 Abs 2 nicht, und die Liste des § 43 EPG (NOR40233249) nennt das ASGG nicht. Ob sie wie Ehegatten
+  aufnehmen dürfen, lässt das Modul offen.
 
 ## Nicht modelliert
 
@@ -67,7 +73,8 @@ namespace AustrianLawLean.ASGG.Sozialverfahren75
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ASGG.Sozialklage67 (Gegenstand ziffer)
+open AustrianLawLean.ASGG.Sozialklage67 (Gegenstand ziffer klageErlaubt)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (seit abStichtag)
 
 /-- Trifft den Gegenstand eine der genannten Ziffern des § 65 Abs 1? -/
 def inZiffern (g : Gegenstand) (zs : List Nat) : Bool :=
@@ -90,21 +97,25 @@ def vorlaeufigeLeistung (antrag grundUndHoeheGlaubhaft : Bool) : Ausgang :=
 
 /-! ## § 75: Verfahrensbesonderheiten -/
 
-/-- § 75 Abs 1: Gelten Ruhen wegen Nichterscheinens und Versäumungsurteil? Nur in Z 3 und 7.
+/-- § 75 Abs 1: Gelten Ruhen wegen Nichterscheinens und Versäumungsurteil? Nur in Z 3 und 7. `none`: vor dem 1. Juli 2011.
     * @key 10000813/p75/abs1 -/
-def versaeumungsfolgenAnwendbar (g : Gegenstand) : Bool := inZiffern g [3, 7]
+def versaeumungsfolgenAnwendbar (tag : Datum) (g : Gegenstand) : Option Bool := abStichtag ⟨2011, 7, 1⟩ tag (inZiffern g [3, 7])
 
-/-- § 75 Abs 1a: Ist ein Kostenvorschuss für die Beweisaufnahme anzuordnen? Nein.
+/-- § 75 Abs 1a: Darf in einer Sozialrechtssache ein Kostenvorschuss für die Beweisaufnahme angeordnet werden? Nein; außerhalb der
+    Gegenstände des § 65 regelt § 75 nichts.
     * @key 10000813/p75/abs1a -/
-def kostenvorschussAnzuordnen : Bool := false
+def kostenvorschussAnzuordnen (g : Gegenstand) : Ausgang :=
+  if (ziffer g).isSome then .ausgeschlossen else .nichtGeregelt
 
 /-- § 75 Abs 2: Ist der Sachverständige zur Erörterung eines schriftlichen Gutachtens zu laden? Ja, außer es bedarf offenkundig nicht.
     * @key 10000813/p75/abs2 -/
 def sachverstaendigenZurVerhandlungLaden (offenkundigEntbehrlich : Wertung) : Wertung := offenkundigEntbehrlich.nicht
 
-/-- § 75 Abs 3: Können Sozialrechtssachen ganz oder teilweise durch Vergleich enden? Ja.
+/-- § 75 Abs 3: Kann eine Sozialrechtssache ganz oder teilweise durch Vergleich enden? Ja; außerhalb der Gegenstände des § 65 regelt
+    § 75 nichts.
     * @key 10000813/p75/abs3 -/
-def vergleichZulaessig : Ausgang := .besteht
+def vergleichZulaessig (g : Gegenstand) : Ausgang :=
+  if (ziffer g).isSome then .besteht else .nichtGeregelt
 
 /-! ## § 76: Tod des Klägers -/
 
@@ -123,6 +134,8 @@ inductive Nachfolger where
   | eltern
   | geschwister
   | verlassenschaftOderErben
+  /-- Eingetragener Partner: nennt § 76 nicht. -/
+  | eingetragenerPartner
   deriving DecidableEq, Repr
 
 /-- § 76 Abs 2 und 3: die Reihenfolge. -/
@@ -130,12 +143,14 @@ def reihenfolge (bsvg : Bool) : List Nachfolger :=
   [.ehegatte, .leiblicheKinder, .wahlkinder, .stiefkinder] ++ (if bsvg then [.schwiegerkinder] else []) ++ [.eltern, .geschwister]
 
 /-- § 76 Abs 2 und 3: Wer darf das unterbrochene Verfahren aufnehmen? Die erste Gruppe der Reihenfolge, die mit dem Kläger in häuslicher
-    Gemeinschaft lebte (RS0128857); gibt es niemanden, die Verlassenschaft oder die Erben.
+    Gemeinschaft lebte (RS0128857); gibt es niemanden, die Verlassenschaft oder die Erben. `none` (offen), wenn ein eingetragener Partner
+    im Haushalt lebte und kein Ehegatte: § 76 nennt ihn nicht.
     * @key 10000813/p76/abs2/satz1
     * @key 10000813/p76/abs2/satz2
     * @key 10000813/p76/abs3 -/
-def berechtigt (bsvg : Bool) (imHaushalt : List Nachfolger) : Nachfolger :=
-  ((reihenfolge bsvg).find? (imHaushalt.contains ·)).getD .verlassenschaftOderErben
+def berechtigt (bsvg : Bool) (imHaushalt : List Nachfolger) : Option Nachfolger :=
+  if imHaushalt.contains .eingetragenerPartner && !imHaushalt.contains .ehegatte then none
+  else some (((reihenfolge bsvg).find? (imHaushalt.contains ·)).getD .verlassenschaftOderErben)
 
 /-- § 76 Abs 4: Richtet sich die Aufnahme nach § 19 Abs 3 BPGG? Bei Ansprüchen nach dem BPGG, ausgenommen beim Angehörigenbonus
     (Ausnahme seit 23. Dezember 2023, für Bescheide danach).
@@ -165,11 +180,17 @@ def geldbetragNoetig (g : Gegenstand) : Wertung :=
 def imGesetzlichenAusmassGenuegt (pensionsleistungOderZeiten tatsachenVollstaendig : Bool) : Ausgang :=
   if pensionsleistungOderZeiten && tatsachenVollstaendig then .besteht else .nichtGeregelt
 
-/-- § 82 Abs 3 Z 2 und 3: Muss die Klage den Grad der Gesundheitsstörung (bei Arbeitsunfall oder Berufskrankheit) oder die Zahl der
-    Versicherungsmonate nennen? Nein.
-    * @key 10000813/p82/abs3/z2
+/-- § 82 Abs 3 Z 2: Muss die Klage einen bestimmten Grad der Gesundheitsstörung nennen, wenn sie sich auf Arbeitsunfall oder
+    Berufskrankheit stützt? Nein; für andere Klagen sagt Z 2 nichts.
+    * @key 10000813/p82/abs3/z2 -/
+def gradNoetig (stuetztSichAufUnfallOderKrankheit : Bool) : Ausgang :=
+  if stuetztSichAufUnfallOderKrankheit then .ausgeschlossen else .nichtGeregelt
+
+/-- § 82 Abs 3 Z 3: Muss die Klage auf Feststellung von Versicherungszeiten die Zahl der Monate nennen? Nein; für andere Klagen sagt
+    Z 3 nichts.
     * @key 10000813/p82/abs3/z3 -/
-def gradOderMonateNoetig : Bool := false
+def monateNoetig (gerichtetAufVersicherungszeiten : Bool) : Ausgang :=
+  if gerichtetAufVersicherungszeiten then .ausgeschlossen else .nichtGeregelt
 
 /-- § 82 Abs 4: „im gesetzlichen Ausmaß“ heißt das für den Versicherten Günstigste; bei zwei möglichen Beträgen zählt der höhere.
     * @key 10000813/p82/abs4 -/
@@ -182,13 +203,14 @@ def eventualbegehrenFeststellung (leistungsbegehrenAusUnfall schonAbgesprochen :
   leistungsbegehrenAusUnfall && !schonAbgesprochen
 
 /-- § 83: Ist der Bescheid anzuschließen? Ja, außer beim Sozialhilfeersatz (Z 3). Fehlt er, gibt es nach RW0000183 nur einen
-    Verbesserungsauftrag, keine Zurückweisung.
+    Verbesserungsauftrag, keine Zurückweisung. Vor dem 1. Mai 2022 offen.
     * @key 10000813/p83/t1 -/
-def bescheidAnzuschliessen (g : Gegenstand) : Wertung :=
-  match ziffer g with
-  | none => .offen
-  | some 3 => .nein
-  | some _ => .ja
+def bescheidAnzuschliessen (klagetag : Datum) (g : Gegenstand) : Wertung :=
+  seit ⟨2022, 5, 1⟩ klagetag <|
+    match ziffer g with
+    | none => .offen
+    | some 3 => .nein
+    | some _ => .ja
 
 /-! ## §§ 85, 86: Beantwortung und Änderung -/
 
@@ -205,13 +227,19 @@ def beantwortungsFristWochen (g : Gegenstand) : Option Nat :=
 def weiterleitungRechtzeitig (erhaltenTag weitergeleitetTag : Nat) : Bool := decide (weitergeleitetTag ≤ erhaltenTag + 14)
 
 /-- § 86: Darf die Klage ohne Zustimmung des Beklagten geändert werden? Beim Gesundheitszustand, beim Ausmaß der Leistung und bei der
-    Zahl der Versicherungszeiten bis zum Schluss der Verhandlung (Z 1, 2, 4, 6 bis 8 und Kostenersatz des Trägers); §§ 67, 69 gelten insoweit
-    nicht.
-    * @key 10000813/p86/t1/satz1
-    * @key 10000813/p86/t1/satz2 -/
+    Zahl der Versicherungszeiten bis zum Schluss der Verhandlung (Z 1, 2, 4, 6 bis 8 und Kostenersatz des Trägers).
+    * @key 10000813/p86/t1/satz1 -/
 def aenderungOhneZustimmung (g : Gegenstand) (betrifftGesundheitAusmassOderZeiten vorSchluss : Bool) : Ausgang :=
   if (inZiffern g [1, 2, 4, 6, 7, 8] || g == .kostenersatzTraeger) && betrifftGesundheitAusmassOderZeiten && vorSchluss then .besteht
   else .nichtGeregelt
+
+/-- § 86 Satz 2: Die §§ 67 und 69 gelten für die Änderung nach Satz 1 nicht: Ist sie zulässig, braucht es dafür weder Bescheid noch
+    Säumnis; sonst bleibt es bei `klageErlaubt`.
+    * @key 10000813/p86/t1/satz2 -/
+def klageErlaubtNachAenderung (g : Gegenstand) (betrifftGesundheitAusmassOderZeiten vorSchluss bescheidErlassen : Bool)
+    (saeumnis : Wertung) : Wertung :=
+  if aenderungOhneZustimmung g betrifftGesundheitAusmassOderZeiten vorSchluss = .besteht then .ja
+  else klageErlaubt g bescheidErlassen saeumnis
 
 /-! ## § 87: Beweise -/
 
@@ -243,16 +271,20 @@ def sachverstaendigerAusgeschlossen (beimBeklagtenAngestellt haeufigBeschaeftigt
 /-- **Satz (Betrag):** Beim Pflegegeld kein Betrag nötig, beim Insolvenz-Entgelt schon. -/
 theorem asgg_betrag :
     geldbetragNoetig .leistungsanspruch = .nein ∧ geldbetragNoetig .insolvenzEntgelt = .ja ∧
-    bescheidAnzuschliessen .leistungsanspruch = .ja ∧ bescheidAnzuschliessen .sozialhilfeErsatz = .nein := by
-  decide
+    bescheidAnzuschliessen ⟨2027, 1, 1⟩ .leistungsanspruch = .ja ∧ bescheidAnzuschliessen ⟨2027, 1, 1⟩ .sozialhilfeErsatz = .nein ∧
+    bescheidAnzuschliessen ⟨2022, 4, 30⟩ .leistungsanspruch = .offen ∧ bescheidAnzuschliessen ⟨2022, 5, 1⟩ .leistungsanspruch = .ja := by
+  decide +kernel
 
 /-- **Satz (Aufnahme):** Ein Kind im Haushalt geht den Eltern vor; das Schwiegerkind zählt nur beim BSVG; ohne Haushalt die
-    Verlassenschaft. -/
+    Verlassenschaft. Lebt nur ein eingetragener Partner dort (oder mit Kindern, ohne Ehegatten), ist es offen. -/
 theorem asgg_nachfolge :
-    berechtigt false [.eltern, .wahlkinder] = .wahlkinder ∧
-    berechtigt false [.schwiegerkinder, .eltern] = .eltern ∧
-    berechtigt true [.schwiegerkinder, .eltern] = .schwiegerkinder ∧
-    berechtigt false [] = .verlassenschaftOderErben ∧
+    berechtigt false [.eltern, .wahlkinder] = some .wahlkinder ∧
+    berechtigt false [.schwiegerkinder, .eltern] = some .eltern ∧
+    berechtigt true [.schwiegerkinder, .eltern] = some .schwiegerkinder ∧
+    berechtigt false [] = some .verlassenschaftOderErben ∧
+    berechtigt false [.eingetragenerPartner] = none ∧
+    berechtigt false [.eingetragenerPartner, .leiblicheKinder] = none ∧
+    berechtigt false [.eingetragenerPartner, .ehegatte] = some .ehegatte ∧
     todUnterbricht .leistungsanspruch = .besteht ∧ todUnterbricht .insolvenzEntgelt = .nichtGeregelt := by
   decide
 
@@ -260,9 +292,11 @@ theorem asgg_nachfolge :
     Versäumungsurteile gibt es nur in Z 3 und 7. -/
 theorem asgg_beweislast :
     beweislastBeimBeklagten .rueckersatz false = true ∧ beweislastBeimBeklagten .leistungsanspruch false = false ∧
-    beweiseVonAmtsWegen .sozialhilfeErsatz = false ∧ versaeumungsfolgenAnwendbar .leistungsanspruch = false ∧
-    versaeumungsfolgenAnwendbar .insolvenzEntgelt = true := by
-  decide
+    beweiseVonAmtsWegen .sozialhilfeErsatz = false ∧ versaeumungsfolgenAnwendbar ⟨2027, 1, 1⟩ .leistungsanspruch = some false ∧
+    versaeumungsfolgenAnwendbar ⟨2027, 1, 1⟩ .insolvenzEntgelt = some true ∧
+    versaeumungsfolgenAnwendbar ⟨2011, 6, 30⟩ .insolvenzEntgelt = none ∧
+    versaeumungsfolgenAnwendbar ⟨2011, 7, 1⟩ .insolvenzEntgelt = some true := by
+  decide +kernel
 
 /-- **Satz (Ziffern):** was je Gegenstand gilt: Unterbrechung wegen Vorfrage, Versäumungsfolgen, Unterbrechung durch Tod,
     Beantwortungsfrist, Änderung ohne Zustimmung, Bescheid. -/
@@ -271,8 +305,9 @@ theorem asgg_tabellen75 :
       [.besteht, .besteht, .nichtGeregelt, .nichtGeregelt, .besteht, .besteht, .nichtGeregelt, .nichtGeregelt, .besteht, .besteht,
         .besteht, .besteht, .besteht, .besteht, .nichtGeregelt, .nichtGeregelt] ∧
     unterbrechungWegenVorfrage .leistungsanspruch false = .nichtGeregelt ∧
-    Sozialklage67.musterAlleGegenstaende.map versaeumungsfolgenAnwendbar =
-      [false, false, false, true, false, false, false, false, false, true, false, false, false, false, false, false] ∧
+    Sozialklage67.musterAlleGegenstaende.map (versaeumungsfolgenAnwendbar ⟨2027, 1, 1⟩) =
+      [some false, some false, some false, some true, some false, some false, some false, some false, some false, some true, some false,
+        some false, some false, some false, some false, some false] ∧
     Sozialklage67.musterAlleGegenstaende.map todUnterbricht =
       [.besteht, .besteht, .nichtGeregelt, .nichtGeregelt, .besteht, .besteht, .besteht, .nichtGeregelt, .besteht, .nichtGeregelt,
         .besteht, .besteht, .besteht, .besteht, .nichtGeregelt, .nichtGeregelt] ∧
@@ -283,16 +318,28 @@ theorem asgg_tabellen75 :
         .besteht, .besteht, .besteht, .nichtGeregelt, .nichtGeregelt] ∧
     aenderungOhneZustimmung .leistungsanspruch false true = .nichtGeregelt ∧
     aenderungOhneZustimmung .leistungsanspruch true false = .nichtGeregelt ∧
-    Sozialklage67.musterAlleGegenstaende.map bescheidAnzuschliessen =
-      [.ja, .ja, .ja, .nein, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .offen, .offen] := by
-  decide
+    Sozialklage67.musterAlleGegenstaende.map (bescheidAnzuschliessen ⟨2027, 1, 1⟩) =
+      [.ja, .ja, .ja, .nein, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .offen, .offen] ∧
+    Sozialklage67.musterAlleGegenstaende.map kostenvorschussAnzuordnen =
+      [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen,
+        .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen,
+        .nichtGeregelt, .nichtGeregelt] ∧
+    Sozialklage67.musterAlleGegenstaende.map vergleichZulaessig =
+      [.besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .besteht,
+        .besteht, .nichtGeregelt, .nichtGeregelt] ∧
+    klageErlaubtNachAenderung .leistungsanspruch true true false .nein = .ja ∧
+    klageErlaubtNachAenderung .leistungsanspruch false true false .nein = .nein ∧
+    klageErlaubtNachAenderung .leistungsanspruch true false false .nein = .nein ∧
+    klageErlaubtNachAenderung .leistungsanspruch false true true .nein = .ja ∧
+    klageErlaubtNachAenderung .sozialhilfeErsatz true true false .nein = .offen := by
+  decide +kernel
 
 /-- **Satz (Eingaben):** die weiteren Regeln für jede Eingabe. -/
 theorem asgg_eingaben75 :
     [(true, true), (true, false), (false, true), (false, false)].map (fun p => vorlaeufigeLeistung p.1 p.2) =
       [.besteht, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt] ∧
-    kostenvorschussAnzuordnen = false ∧ sachverstaendigenZurVerhandlungLaden .ja = .nein ∧
-    sachverstaendigenZurVerhandlungLaden .nein = .ja ∧ vergleichZulaessig = .besteht ∧
+    sachverstaendigenZurVerhandlungLaden .ja = .nein ∧
+    sachverstaendigenZurVerhandlungLaden .nein = .ja ∧
     reihenfolge false = [.ehegatte, .leiblicheKinder, .wahlkinder, .stiefkinder, .eltern, .geschwister] ∧
     reihenfolge true = [.ehegatte, .leiblicheKinder, .wahlkinder, .stiefkinder, .schwiegerkinder, .eltern, .geschwister] ∧
     massgabeBPGG ⟨2023, 12, 22⟩ true true = .offen ∧ massgabeBPGG ⟨2023, 12, 23⟩ true true = .nein ∧
@@ -300,7 +347,8 @@ theorem asgg_eingaben75 :
     [Gegenstand.angehoerigenbonus, .kinderbetreuungsgeld, .versicherungszeiten].map geldbetragNoetig = [.nein, .nein, .offen] ∧
     [(true, true), (true, false), (false, true), (false, false)].map (fun p => imGesetzlichenAusmassGenuegt p.1 p.2) =
       [.besteht, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt] ∧
-    gradOderMonateNoetig = false ∧ gesetzlichesAusmass 3 5 = 5 ∧ gesetzlichesAusmass 5 3 = 5 ∧
+    gradNoetig true = .ausgeschlossen ∧ gradNoetig false = .nichtGeregelt ∧ monateNoetig true = .ausgeschlossen ∧
+    monateNoetig false = .nichtGeregelt ∧ gesetzlichesAusmass 3 5 = 5 ∧ gesetzlichesAusmass 5 3 = 5 ∧
     [(true, true), (true, false), (false, true), (false, false)].map (fun p => eventualbegehrenFeststellung p.1 p.2) =
       [false, true, false, false] ∧
     weiterleitungRechtzeitig 100 114 = true ∧ weiterleitungRechtzeitig 100 115 = false ∧

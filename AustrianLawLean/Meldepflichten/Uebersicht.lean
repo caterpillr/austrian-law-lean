@@ -62,6 +62,11 @@ import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.NOeBestG.Totenbeschau
+import AustrianLawLean.NOeBestG.Grabstellen
+import AustrianLawLean.OoeLBG.Totenbeschau
+import AustrianLawLean.VbgBestG.Leiche
+import AustrianLawLean.BgldLBG.Anlagen
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -348,6 +353,30 @@ theorem tod_lebensversicherung :
     VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 10⟩ false = .nein ∧
     VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ true = .ja ∧
     VersVG.Leben.meldepflichtiger true true = .berechtigter := by decide +kernel
+
+/-- § 2 NÖ Bestattungsgesetz: anzeigen muss, wer den Tod zuerst bemerkt oder die Leiche findet, nicht bei einem Tod in einer Krankenanstalt. -/
+theorem tod_noe :
+    NOeBestG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true false = some true ∧ NOeBestG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true true = some false := by decide
+
+/-- § 3 Oö. Leichenbestattungsgesetz: zu Hause zuerst die Angehörigen im Haushalt, in einer Anstalt oder einem Heim die Leitung. -/
+theorem tod_ooe :
+    OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) ∧ OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .einrichtung (fun _ => true) = some (some .leitungEinrichtung) := by decide
+
+/-- § 5 Vbg. Bestattungsgesetz: unverzüglich beim Bürgermeister des Sterbeorts oder beim Totenbeschauer. -/
+theorem tod_vbg :
+    VbgBestG.Leiche.todfallsanzeige ⟨2026, 3, 1⟩ false true false false false = some ⟨.angehoerigeImHaushalt, [.buergermeisterSterbeort, .totenbeschauer], .unverzueglich⟩ := by decide
+
+/-- § 31 Abs 1 NÖ Bestattungsgesetz: die benützungsberechtigte Person, nach ihrem Tod die nahen Angehörigen. -/
+theorem tod_noe_bestattung :
+    NOeBestG.Grabstellen.bestattungAnzeigenVon ⟨2026, 3, 1⟩ false = some .benuetzungsberechtigte ∧ NOeBestG.Grabstellen.bestattungAnzeigenVon ⟨2026, 3, 1⟩ true = some .naheAngehoerige := by decide
+
+/-- § 32 Abs 2 NÖ Bestattungsgesetz: Untersagt werden kann binnen vier Wochen nach Einlangen der Anzeige. -/
+theorem tod_noe_denkmal :
+    NOeBestG.Grabstellen.untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧ NOeBestG.Grabstellen.untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein := by decide +kernel
+
+/-- § 33 Abs 5 Z 4 Bgld. Leichen- und Bestattungswesengesetz: Wer die Arbeit selbst ausführt, muss vorher angemeldet haben. -/
+theorem tod_bgld_grabarbeit :
+    BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true false false = some true ∧ BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true true false = some false := by decide
 
 /-! ## Fund, Schenkung, Verlust -/
 

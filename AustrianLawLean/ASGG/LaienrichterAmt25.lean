@@ -53,6 +53,7 @@ Abgefragt am 28. Dezember 2026 (Justiz, Suchform `ASGG §25` bis `ASGG §33`, je
 ## Nicht modelliert
 
 Die allgemeinen Ablehnungsgründe der JN, das Verfahren der Enthebung nach dem RDG.
+* @nicht-modelliert 10000813/p32/z1: Verweisung auf die Zeugenregeln des GebAG (Reise- und Aufenthaltskosten, Zeitversäumnis); die Beträge rechnet `GebAG.Zeuge`, ob sie neben Z 2 zustehen, sagt der Text nicht.
 * @nicht-modelliert 10000813/p26/abs3: Soll-Vorschrift über die Verständigung der Wahlkörper ohne Rechtsfolge.
 * @nicht-modelliert 10000813/p29/abs3: Eintragung in das Beeidigungsbuch: Aktenführung ohne Rechtsfolge.
 * @nicht-modelliert 10000813/p33/abs1: Inhalt und Gliederung der Listen, die das Gericht führt; die für Einsehende maßgebenden Angaben stehen bei Abs 2.
@@ -67,7 +68,7 @@ namespace AustrianLawLean.ASGG.LaienrichterAmt25
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ASGG.Laienrichter15 (Amtszeit Bewerber voraussetzungen24 amtszeit2022 musterBewerber)
+open AustrianLawLean.ASGG.Laienrichter15 (Bewerber voraussetzungen24 musterBewerber)
 
 /-! ## § 25: Entsendung durch Gebietskörperschaften -/
 
@@ -86,16 +87,16 @@ def hatZuEntsenden : Koerperschaft → Bool
 
 /-- § 25 Abs 2: Voraussetzungen für die Entsendung: § 24 Z 1, 2 und 4 sinngemäß und ein aufrechtes Dienstverhältnis zur entsendenden
     Körperschaft. `ja` heißt: die Voraussetzungen sind erfüllt, nicht: entsandt. @key 10000813/p25/abs2 -/
-def entsendbar (stichtag : Datum) (vorige : Amtszeit) (b : Bewerber) (dienstverhaeltnisAufrecht : Bool) : Option Wertung :=
-  (voraussetzungen24 stichtag vorige { b with beruf := .angehoerig }).map fun w => Wertung.und (Wertung.ofBool dienstverhaeltnisAufrecht) w
+def entsendbar (stichtag : Datum) (b : Bewerber) (dienstverhaeltnisAufrecht : Bool) : Option Wertung :=
+  (voraussetzungen24 stichtag { b with beruf := .angehoerig }).map fun w => Wertung.und (Wertung.ofBool dienstverhaeltnisAufrecht) w
 
 theorem asgg_entsendung_faelle :
     hatZuEntsenden .bund = true ∧ hatZuEntsenden .land = true ∧ hatZuEntsenden (.gemeinde true) = true ∧
     hatZuEntsenden (.gemeinde false) = false ∧
-    entsendbar ⟨2027, 1, 1⟩ amtszeit2022 musterBewerber true = some .ja ∧
-    entsendbar ⟨2027, 1, 1⟩ amtszeit2022 musterBewerber false = some .nein ∧
-    entsendbar ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with beruf := .nie } true = some .ja ∧
-    entsendbar ⟨2027, 1, 1⟩ amtszeit2022 { musterBewerber with bereit := false } true = some .nein := by
+    entsendbar ⟨2027, 1, 1⟩ musterBewerber true = some .ja ∧
+    entsendbar ⟨2027, 1, 1⟩ musterBewerber false = some .nein ∧
+    entsendbar ⟨2027, 1, 1⟩ { musterBewerber with beruf := .nie } true = some .ja ∧
+    entsendbar ⟨2027, 1, 1⟩ { musterBewerber with bereit := false } true = some .nein := by
   decide +kernel
 
 /-! ## § 26: Zahl und Zuordnung -/
@@ -126,18 +127,27 @@ def gesondertWaehlbar (berufsgruppe : Nat) : Ausgang := if berufsgruppe = 8 then
 /-- § 26 Abs 2: Nur für die Untergruppen der Berufsgruppe 8 ist die gesonderte Wahl vorgesehen. @key 10000813/p26/abs2 -/
 theorem asgg_untergruppen : gesondertWaehlbar 8 = .besteht ∧ gesondertWaehlbar 7 = .nichtGeregelt := by decide
 
-/-- § 26 Abs 4: Darf der Vorsitzende einen Laienrichter laden, der einem anderen Vorsitzenden zugeordnet ist? Ja, wenn ihm das tunlich
-    erscheint; ein Verstoß gegen Abs 4 kann nicht geltend gemacht werden (§ 37 Abs 2, `ASGG.Zustaendigkeitsmangel37`).
+/-- Wem der Laienrichter durch Beschluss des Personalsenats zugeordnet ist. -/
+inductive Zuordnung where
+  | demLadenden
+  | einemAnderen
+  | keinem
+  deriving DecidableEq, Repr
+
+/-- § 26 Abs 4: Darf der Vorsitzende den Laienrichter laden? Die ihm durch Beschluss des Personalsenats Zugeordneten ja; einen, der
+    einem anderen zugeordnet ist, wenn ihm das tunlich erscheint; für nicht Zugeordnete sagt Abs 4 nichts. Ein Verstoß gegen Abs 4
+    kann nicht geltend gemacht werden (§ 37 Abs 2, `ASGG.Zustaendigkeitsmangel37`).
     @key 10000813/p26/abs4 -/
-def ladungFremdZugeordnet (tunlich : Wertung) : Ausgang :=
-  match tunlich with
-  | .ja => .besteht
-  | .nein => .nichtGeregelt
-  | .offen => .offen
+def ladungZulaessig (z : Zuordnung) (tunlich : Wertung) : Ausgang :=
+  match z with
+  | .demLadenden => .besteht
+  | .keinem => .nichtGeregelt
+  | .einemAnderen => match tunlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen
 
 theorem asgg_fremde_ladung :
-    ladungFremdZugeordnet .ja = .besteht ∧ ladungFremdZugeordnet .nein = .nichtGeregelt ∧
-    ladungFremdZugeordnet .offen = .offen := by decide
+    ladungZulaessig .demLadenden .nein = .besteht ∧ ladungZulaessig .keinem .ja = .nichtGeregelt ∧
+    ladungZulaessig .einemAnderen .ja = .besteht ∧ ladungZulaessig .einemAnderen .nein = .nichtGeregelt ∧
+    ladungZulaessig .einemAnderen .offen = .offen := by decide
 
 /-! ## § 27: Bekanntgabe -/
 
@@ -315,13 +325,23 @@ inductive Stelle30 where
   | praesidentDesGerichtshofs
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 3 und 4: Wer entscheidet. Im Verfahren nach Abs 1 Z 5 darf außer der Enthebung keine Strafe verhängt werden.
+/-- § 30 Abs 3 und 4: Wer entscheidet.
     @key 10000813/p30/abs3
     @key 10000813/p30/abs4 -/
 def entscheidet : Grund → Stelle30
   | .ansehen => .disziplinargericht
   | .eigenesErsuchen => .praesidentDesGerichtshofs
   | _ => .dienstgericht
+
+/-- § 30 Abs 3 letzter Halbsatz: Im Verfahren wegen ansehenswidrigen Verhaltens (Abs 1 Z 5) darf außer der Enthebung keine Strafe
+    verhängt werden; für die anderen Gründe sagt der Halbsatz nichts.
+    @key 10000813/p30/abs3 -/
+def strafeNebenEnthebung : Grund → Ausgang
+  | .ansehen => .ausgeschlossen
+  | _ => .nichtGeregelt
+
+theorem asgg_keine_nebenstrafe :
+    strafeNebenEnthebung .ansehen = .ausgeschlossen ∧ strafeNebenEnthebung .pflichtenVernachlaessigt = .nichtGeregelt := by decide
 
 theorem asgg_wer_entscheidet :
     alleGruende.map entscheidet =
@@ -357,24 +377,22 @@ theorem asgg_meldepflicht :
 /-! ## § 32: Entschädigung -/
 
 /-- § 32 Z 2: Die Hälfte des Stundensatzes nach § 18 Abs 1 Z 1 GebAG je begonnene Stunde, unabhängig vom Vermögensnachteil, auf volle
-    10 Cent (§ 20 Abs 3 GebAG). Z 1 (Reise- und Aufenthaltskosten, Entschädigung wie ein Zeuge) rechnet `GebAG.Zeuge`.
-    `none` vor 2002. `tag` ist der Tag, an dem die Tätigkeit begonnen hat, `minuten` die versäumte Zeit.
+    10 Cent (§ 20 Abs 3 GebAG). `none` vor 2002. `tag` ist der Tag, an dem die Tätigkeit begonnen hat, `minuten` die versäumte Zeit.
     @key 10000813/p32/t1/satz1
-    @key 10000813/p32/z1
     @key 10000813/p32/z2 -/
-def mindestEntschaedigungCent (tag : AustrianLawLean.AVG.Fristen.Tag) (minuten : Nat) : Option Nat :=
+def entschaedigungZ2Cent (tag : AustrianLawLean.AVG.Fristen.Tag) (minuten : Nat) : Option Nat :=
   (AustrianLawLean.GebAG.Zeuge.stufeAm tag).map fun s =>
     AustrianLawLean.GebAG.Zeuge.runde10
       (AustrianLawLean.GebAG.Zeuge.begonneneStunden minuten * AustrianLawLean.GebAG.Zeuge.betrag s .zeit / 2)
 
 theorem asgg_entschaedigung_haelfte :
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 60 = some 1030 ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 61 = some 2060 ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 180 = some 3090 ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2023 12 31) 60 = some 710 ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2006 1 1) 60 = some 610 ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2001 12 31) 60 = none ∧
-    mindestEntschaedigungCent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 0 = some 0 := by decide +kernel
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 60 = some 1030 ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 61 = some 2060 ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 180 = some 3090 ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2023 12 31) 60 = some 710 ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2006 1 1) 60 = some 610 ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2001 12 31) 60 = none ∧
+    entschaedigungZ2Cent (AustrianLawLean.AVG.Fristen.tagNr 2027 1 4) 0 = some 0 := by decide +kernel
 
 /-! ## § 33: Listen und Einsicht -/
 
@@ -418,7 +436,7 @@ def ablehnungsgrundNach34 (fehlteOderFehltZ2bis4 unvereinbarkeit : Wertung) : Au
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-theorem asgg_ablehnung :
+theorem asgg_ablehnung_laienrichter34 :
     ablehnungsgrundNach34 .ja .nein = .besteht ∧ ablehnungsgrundNach34 .nein .ja = .besteht ∧
     ablehnungsgrundNach34 .nein .nein = .nichtGeregelt ∧ ablehnungsgrundNach34 .offen .nein = .offen := by decide
 

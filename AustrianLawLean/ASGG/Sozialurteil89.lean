@@ -17,6 +17,8 @@ Zitate:
 * **§ 90 Abs 1 Z 2 ASGG** (`NOR40124907`): „hemmt die Revision des Versicherungsträgers die Vollstreckbarkeit nicht“.
 * **§ 98 Abs 31 ASGG** (`NOR40279873`): „§ 89 Abs. 4 und 5 sind auf Verfahren anzuwenden, in denen die Klage nach dem 30. April 2022 eingebracht wird.“
 * **§ 98 Abs 25 ASGG** (`NOR40279873`): § 90 in dieser Fassung gilt, wenn die Entscheidung erster Instanz nach dem 30. Juni 2011 datiert.
+* **§ 31 Abs 4 KBGG** (`NOR40255891`): „auch nicht das Recht, die Rückersatzpflicht zum Teil oder zur Gänze entfallen zu lassen“, sondern
+  „ausschließlich dem Krankenversicherungsträger“ vorbehalten.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,7 +43,9 @@ Abgefragt am 28. Dezember 2026 (`ris.py judikatur`, „ASGG §89“, „ASGG §9
 
 ## Befunde
 
-* **Das Gericht kann den Rückersatz erlassen oder in Raten aufteilen (`asgg_nachsicht`)**, bei berücksichtigungswürdigen Umständen.
+* **Befund:** Das Gericht kann den Rückersatz bei berücksichtigungswürdigen Umständen erlassen oder in Raten aufteilen
+  (`asgg_nachsicht`); dafür muss gegen den Bescheid geklagt werden. Beim Kinderbetreuungsgeld und beim Familienzeitbonus entscheidet
+  darüber nur die Krankenversicherung.
 
 ## Annahmen
 
@@ -100,10 +104,14 @@ def rueckersatzAufzuerlegen (urteilTag : Datum) (klageWegenRueckersatzpflichtAbg
 
 /-- § 89 Abs 4 Satz 2: Kann das Gericht Raten erlauben oder den Rückersatz ganz oder teilweise erlassen? Bei Abweisung wegen
     Rückersatzpflicht und berücksichtigungswürdigen Umständen (Familie, Einkommen, Vermögen); `ja` heißt: es darf, muss aber nicht.
-    Urteile seit 1. Mai 2022, auch bei älterer Klage (RS0134885).
+    Urteile seit 1. Mai 2022, auch bei älterer Klage (RS0134885). Beim Kinderbetreuungsgeld und beim Familienzeitbonus nein: Das ist
+    dem Krankenversicherungsträger vorbehalten (§ 31 Abs 4 KBGG, § 7 Abs 3 FamZeitbG). Eine Stundung bleibt dort möglich (RS0132474).
     * @key 10000813/p89/abs4/satz2 -/
-def nachsichtMoeglich (urteilTag : Datum) (klageWegenRueckersatzpflichtAbgewiesen : Bool) (umstaende : Wertung) : Wertung :=
-  (rueckersatzAufzuerlegen urteilTag klageWegenRueckersatzpflichtAbgewiesen).und umstaende
+def nachsichtMoeglich (urteilTag : Datum) (kinderbetreuungsgeldOderFamilienzeitbonus klageWegenRueckersatzpflichtAbgewiesen : Bool)
+    (umstaende : Wertung) : Wertung :=
+  if Datum.lt urteilTag ⟨2022, 5, 1⟩ then .offen
+  else if kinderbetreuungsgeldOderFamilienzeitbonus then .nein
+  else (rueckersatzAufzuerlegen urteilTag klageWegenRueckersatzpflichtAbgewiesen).und umstaende
 
 /-- § 89 Abs 5 Satz 1: Wird der Kostenersatz des Versicherten (Z 5) gleich mit auferlegt, wenn die Klage wegen seiner Pflicht
     abgewiesen wird? Klagen nach dem 30. April 2022.
@@ -113,9 +121,11 @@ def kostenersatzAufzuerlegen (klageTag : Datum) (abgewiesenWegenPflicht : Bool) 
 
 /-! ## § 90: Rechtsmittel -/
 
-/-- § 90 Abs 1 Z 1: Kann man nur die Leistungsfrist oder die Raten anfechten? Nein.
+/-- § 90 Abs 1 Z 1: Ist eine Anfechtung zulässig, die sich ausschließlich gegen die Leistungsfrist oder die Ratenanordnung richtet? Nein;
+    für andere Anfechtungen sagt Z 1 nichts.
     * @key 10000813/p90/abs1/z1 -/
-def nurLeistungsfristAnfechtbar : Bool := false
+def nurLeistungsfristAnfechtbar (ausschliesslichFristOderRaten : Bool) : Ausgang :=
+  if ausschliesslichFristOderRaten then .ausgeschlossen else .nichtGeregelt
 
 /-- § 90 Abs 1 Z 2: Hemmt die Revision des Versicherungsträgers die Vollstreckbarkeit? Nicht in Z 1, 4, 6 und 8; sonst regelt § 90
     nichts. Gilt für Entscheidungen erster Instanz nach dem 30. Juni 2011.
@@ -127,16 +137,21 @@ def revisionHemmtVollstreckbarkeit (ersteInstanzTag : Datum) (g : Gegenstand) : 
     * @key 10000813/p90/abs1/z3 -/
 def auftragVonAmtsWegenErgaenzen (g : Gegenstand) (auftragFehlt : Bool) : Bool := inZiffern g [1, 6, 8] && auftragFehlt
 
-/-- § 90 Abs 2 Satz 2: Ist im Beweisergänzungsverfahren Vorbringen zur Änderung des Gesundheitszustandes zulässig? Nein.
+/-- § 90 Abs 2 Satz 2: Ist Vorbringen zur Änderung des Gesundheitszustandes im Beweisergänzungsverfahren zulässig? Nein; für anderes
+    Vorbringen und andere Verfahrensabschnitte sagt der Satz nichts.
     * @key 10000813/p90/abs2/satz2 -/
-def gesundheitsaenderungImErgaenzungsverfahrenZulaessig : Bool := false
+def gesundheitsaenderungImErgaenzungsverfahrenZulaessig (imBeweisergaenzungsverfahren zurGesundheitsaenderung : Bool) : Ausgang :=
+  if imBeweisergaenzungsverfahren && zurGesundheitsaenderung then .ausgeschlossen else .nichtGeregelt
 
 /-! ## Sätze und Beispiele -/
 
-/-- **Satz (Rückersatz):** Auch bei Klage vor dem 1. Mai 2022 darf das Gericht nach dem Urteil danach Raten oder Nachsicht gewähren. -/
+/-- **Satz (Rückersatz):** Auch bei Klage vor dem 1. Mai 2022 darf das Gericht nach dem Urteil danach Raten oder Nachsicht gewähren,
+    beim Kinderbetreuungsgeld und beim Familienzeitbonus aber nicht. -/
 theorem asgg_nachsicht :
-    nachsichtMoeglich ⟨2027, 1, 1⟩ true .ja = .ja ∧ nachsichtMoeglich ⟨2027, 1, 1⟩ true .nein = .nein ∧
-    nachsichtMoeglich ⟨2027, 1, 1⟩ false .ja = .nein ∧ nachsichtMoeglich ⟨2021, 1, 1⟩ true .ja = .offen := by
+    nachsichtMoeglich ⟨2027, 1, 1⟩ false true .ja = .ja ∧ nachsichtMoeglich ⟨2027, 1, 1⟩ false true .nein = .nein ∧
+    nachsichtMoeglich ⟨2027, 1, 1⟩ false false .ja = .nein ∧ nachsichtMoeglich ⟨2021, 1, 1⟩ false true .ja = .offen ∧
+    nachsichtMoeglich ⟨2022, 5, 1⟩ true true .ja = .nein ∧ nachsichtMoeglich ⟨2022, 4, 30⟩ true true .ja = .offen ∧
+    nachsichtMoeglich ⟨2022, 5, 1⟩ false true .ja = .ja := by
   decide +kernel
 
 /-- **Satz (Revision):** Beim Pflegegeld hält die Revision des Versicherungsträgers die Zahlung nicht auf. -/
@@ -180,7 +195,10 @@ theorem asgg_stichtage89 :
     kostenersatzAufzuerlegen ⟨2022, 5, 1⟩ false = .nein ∧
     revisionHemmtVollstreckbarkeit ⟨2011, 6, 30⟩ .leistungsanspruch = .nichtGeregelt ∧
     revisionHemmtVollstreckbarkeit ⟨2011, 7, 1⟩ .leistungsanspruch = .ausgeschlossen ∧
-    nurLeistungsfristAnfechtbar = false ∧ gesundheitsaenderungImErgaenzungsverfahrenZulaessig = false := by
+    nurLeistungsfristAnfechtbar true = .ausgeschlossen ∧ nurLeistungsfristAnfechtbar false = .nichtGeregelt ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig true true = .ausgeschlossen ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig true false = .nichtGeregelt ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig false true = .nichtGeregelt := by
   decide +kernel
 
 end AustrianLawLean.ASGG.Sozialurteil89

@@ -1,4 +1,5 @@
 import AustrianLawLean.ASGG.Sozialklage67
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Sozialrechtssachen: Was die Klage bewirkt, was beim Zurücknehmen geschieht (§§ 71, 72, 78 ASGG)
@@ -9,7 +10,8 @@ unwiderruflich anerkannt und wird während des Verfahrens weiter gezahlt.
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 71 (`NOR12015049`), § 72
 (`NOR40111618`), § 78 (`NOR12015053`).
 
-Übergang: § 72 Z 3 gilt seit 1. Jänner 2010 (§ 98 Abs 23, RIS `NOR40279873`).
+Übergang: § 72 Z 3 gilt seit 1. Jänner 2010 (§ 98 Abs 23, RIS `NOR40279873`). `neueKlageNachRuecknahme` rechnet die gelesene Fassung ab diesem
+Tag; `stichtag` ist der Tag, an dem die neue Klage eingebracht wird.
 
 Zitate:
 * **§ 71 Abs 1 ASGG** (`NOR12015049`): „so tritt der Bescheid des Versicherungsträgers im Umfang des Klagebegehrens außer Kraft“.
@@ -32,14 +34,15 @@ Abgefragt am 28. Dezember 2026 (`ris.py judikatur "ASGG §71" --gericht Justiz`,
 
 ## Befunde
 
-* **Die Klage kostet die zuerkannte Leistung nicht (`asgg_klage_behaelt_leistung`)**, außer der Versicherungsträger erlässt wegen einer
-  Änderung der Verhältnisse während des Verfahrens einen neuen Bescheid, oder es geht um die Wiederaufnahme der Heilbehandlung.
-* **Der alte Bescheid lebt beim Zurücknehmen der Klage nicht auf**, der Antrag gilt insoweit als zurückgezogen.
+* **Befund:** Die Klage kostet die zuerkannte Leistung nicht, außer bei neuem Bescheid wegen Änderung oder bei Streit um die
+  Heilbehandlung (`asgg_klage_behaelt_leistung`).
+* **Befund:** Nach der Rücknahme darf man erst neu klagen, wenn die vier Wochen für den neuen Bescheid vorbei sind (`asgg_neue_klage`).
 
 ## Annahmen
 
 * „§ 65 Abs. 1 Z 8 2. und 3. Fall“ sind das Kinderbetreuungsgeld und die Beihilfe dazu (Reihenfolge der Z 8).
-* Die Frist des § 72 Z 2 lit c wird ab Kenntnis gerechnet, ohne Verschiebung auf einen Werktag.
+* Die Frist des § 72 Z 2 lit c ist eine Entscheidungsfrist des Versicherungsträgers. Ob ein Ende am Samstag, Sonntag oder Feiertag auf den
+  nächsten Werktag rückt (§ 33 Abs 2 AVG), ist hier offen gelassen; dazwischen ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -50,12 +53,15 @@ Abgefragt am 28. Dezember 2026 (`ris.py judikatur "ASGG §71" --gericht Justiz`,
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 71, 72, 78 ASGG, OGH RS0089217, RS0085776 | `asgg_klage_behaelt_leistung`, `asgg_zuruecknahme`
+-- Modultabelle: §§ 71, 72, 78 ASGG, OGH RS0089217, RS0085776 | `asgg_klage_behaelt_leistung`, `asgg_zuruecknahme`, `asgg_neue_klage`
 
 namespace AustrianLawLean.ASGG.Klagewirkung71
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Regel Ende)
+open AustrianLawLean.ZPO.Fristberechnung125 (Kalendertag)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ASGG.Sozialklage67 (Gegenstand ziffer)
 
@@ -112,30 +118,49 @@ def zuruecknahmeAusgeschlossen (stichtag : Datum) (g : Gegenstand) (rueckersatzZ
   else Wertung.ofBool (g == .rueckersatz || g == .kostenersatzVersicherter ||
     (rueckersatzZ8 && (g == .kinderbetreuungsgeld || g == .beihilfeKbg)))
 
-/-- § 72 Z 1: Tritt der durch die Klage außer Kraft getretene Bescheid durch die Zurücknahme wieder in Kraft? Nein.
+/-- § 72 Z 1: Tritt der durch die Klage außer Kraft getretene Bescheid durch die Zurücknahme der Klage wieder in Kraft? Nein. Ohne
+    außer Kraft getretenen Bescheid oder ohne Zurücknahme regelt Z 1 nichts.
     * @key 10000813/p72/t1/satz1
     * @key 10000813/p72/z1 -/
-def alterBescheidLebtAuf : Ausgang := .ausgeschlossen
+def alterBescheidLebtAuf (klageZurueckgenommen bescheidDurchKlageAusserKraft : Bool) : Ausgang :=
+  if klageZurueckgenommen && bescheidDurchKlageAusserKraft then .ausgeschlossen else .nichtGeregelt
 
-/-- § 72 Z 2 lit a und b: Braucht der Versicherte die Zustimmung des Versicherungsträgers (nein), und gilt der Antrag als zurückgezogen,
-    soweit der Bescheid außer Kraft getreten ist?
+/-- § 72 Z 2 lit a: Braucht der Versicherte für die Zurücknahme seiner Klage die Zustimmung des Versicherungsträgers? Nein.
     * @key 10000813/p72/z2/satz1
-    * @key 10000813/p72/z2/lita
+    * @key 10000813/p72/z2/lita -/
+def zustimmungNoetig (versicherterNimmtZurueck : Bool) : Ausgang :=
+  if versicherterNimmtZurueck then .ausgeschlossen else .nichtGeregelt
+
+/-- § 72 Z 2 lit b: Gilt der Antrag als zurückgezogen? Wenn der Versicherte zurücknimmt, soweit der Bescheid außer Kraft getreten ist.
     * @key 10000813/p72/z2/litb -/
-def antragGiltZurueckgezogen (bescheidAusserKraftSoweit : Bool) : Bool := bescheidAusserKraftSoweit
+def antragGiltZurueckgezogen (versicherterNimmtZurueck bescheidAusserKraftSoweit : Bool) : Ausgang :=
+  if versicherterNimmtZurueck && bescheidAusserKraftSoweit then .besteht else .nichtGeregelt
 
-/-- § 72 Z 2 lit c: Ist der neue Bescheid innerhalb von vier Wochen ab Kenntnis von der Klagsrücknahme ergangen (Tagesnummern)?
+/-- § 72 Z 2 lit c: das Ende der vier Wochen ab Kenntnis von der Klagsrücknahme. Rechnerisch nach 28 Tagen; liegt das auf einem freien
+    Tag, ist offen, ob das Ende rückt (§ 33 Abs 2 AVG).
     * @key 10000813/p72/z2/litc -/
-def neuerBescheidRechtzeitig (kenntnisTag bescheidTag : Nat) : Bool := decide (bescheidTag ≤ kenntnisTag + 28)
+def bescheidFristEnde (kenntnis : Kalendertag) : Ende :=
+  let rechnerisch := kenntnis.1.toTag + 28
+  Ende.aus rechnerisch (Regel.avg33.ende (argKalender .offen) rechnerisch).spaet
 
-/-- § 72 Z 2 lit d: Darf der Versicherte neu klagen? In Z 1, 6 oder 8, wenn der Versicherungsträger den Bescheid nach lit c nicht
-    rechtzeitig erlassen hat (RS0085776).
+/-- § 72 Z 2 lit c: Ist der neue Bescheid innerhalb der vier Wochen ergangen?
+    * @key 10000813/p72/z2/litc -/
+def neuerBescheidRechtzeitig (kenntnis : Kalendertag) (bescheidTag : Datum) : Wertung :=
+  (bescheidFristEnde kenntnis).rechtzeitig bescheidTag.toTag
+
+/-- § 72 Z 2 lit d: Darf der Versicherte am `stichtag` neu klagen? In Z 1, 6 oder 8, wenn der Versicherungsträger seiner Pflicht nach
+    lit c nicht nachkommt (RS0085776). Solange die vier Wochen laufen, ist das nicht der Fall: lit d gibt dann keine Klage
+    (`nichtGeregelt`; § 73 weist eine solche Klage zurück). `none`: vor der gelesenen Fassung.
     * @key 10000813/p72/z2/litd -/
-def neueKlageNachRuecknahme (g : Gegenstand) (kenntnisTag : Nat) (bescheidTag : Option Nat) : Ausgang :=
-  if !anerkennungsfall g then .nichtGeregelt
-  else match bescheidTag with
-    | none => .besteht
-    | some b => if neuerBescheidRechtzeitig kenntnisTag b then .nichtGeregelt else .besteht
+def neueKlageNachRuecknahme (stichtag : Datum) (g : Gegenstand) (kenntnis : Kalendertag) (bescheidTag : Option Datum) : Option Ausgang :=
+  abStichtag ⟨2010, 1, 1⟩ stichtag <|
+    if !anerkennungsfall g then .nichtGeregelt
+    else
+      let e := bescheidFristEnde kenntnis
+      let rechtzeitig := (bescheidTag.map (neuerBescheidRechtzeitig kenntnis)).getD .nein
+      if stichtag.toTag ≤ e.frueh || rechtzeitig == .ja then .nichtGeregelt
+      else if stichtag.toTag ≤ e.spaet || rechtzeitig == .offen then .offen
+      else .besteht
 
 /-! ## § 78: Anrechnung -/
 
@@ -173,15 +198,35 @@ theorem asgg_klage_behaelt_leistung :
     bescheidTrittAusserKraft .leistungsanspruch true .nein = .nein := by
   decide +kernel
 
-/-- **Satz (Zurücknahme):** Rückersatzstreit kann nicht zurückgenommen werden; ohne neuen Bescheid binnen vier Wochen darf neu geklagt
-    werden. -/
+/-- **Satz (Zurücknahme):** Ein Rückersatzstreit kann nicht zurückgenommen werden; der alte Bescheid lebt nicht auf, der Antrag gilt als
+    zurückgezogen, und die Versicherung muss nicht zustimmen. -/
 theorem asgg_zuruecknahme :
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .rueckersatz false = .ja ∧
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .leistungsanspruch false = .nein ∧
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .kinderbetreuungsgeld true = .ja ∧
-    neueKlageNachRuecknahme .leistungsanspruch 100 none = .besteht ∧
-    neueKlageNachRuecknahme .leistungsanspruch 100 (some 120) = .nichtGeregelt ∧
-    neueKlageNachRuecknahme .leistungsanspruch 100 (some 129) = .besteht := by
+    alterBescheidLebtAuf true true = .ausgeschlossen ∧ alterBescheidLebtAuf true false = .nichtGeregelt ∧
+    alterBescheidLebtAuf false true = .nichtGeregelt ∧
+    zustimmungNoetig true = .ausgeschlossen ∧ zustimmungNoetig false = .nichtGeregelt ∧
+    antragGiltZurueckgezogen true true = .besteht ∧ antragGiltZurueckgezogen true false = .nichtGeregelt ∧
+    antragGiltZurueckgezogen false true = .nichtGeregelt := by
+  decide +kernel
+
+/-- **Satz (neue Klage):** Kenntnis am Samstag, 9. Jänner 2027: Die vier Wochen enden rechnerisch am Samstag, 6. Februar, vielleicht erst
+    am Montag, 8. Februar. Bis 6. Februar darf man nicht neu klagen, am 7. und 8. ist es offen, ab 9. Februar darf man. Ein Bescheid am
+    6. Februar ist rechtzeitig, am 8. offen, am 9. zu spät. -/
+theorem asgg_neue_klage :
+    let k : Kalendertag := ⟨⟨2027, 1, 9⟩, by decide⟩
+    neueKlageNachRuecknahme ⟨2027, 1, 10⟩ .leistungsanspruch k none = some .nichtGeregelt ∧
+    neueKlageNachRuecknahme ⟨2027, 2, 6⟩ .leistungsanspruch k none = some .nichtGeregelt ∧
+    neueKlageNachRuecknahme ⟨2027, 2, 7⟩ .leistungsanspruch k none = some .offen ∧
+    neueKlageNachRuecknahme ⟨2027, 2, 8⟩ .leistungsanspruch k none = some .offen ∧
+    neueKlageNachRuecknahme ⟨2027, 2, 9⟩ .leistungsanspruch k none = some .besteht ∧
+    neueKlageNachRuecknahme ⟨2027, 3, 1⟩ .leistungsanspruch k (some ⟨2027, 2, 6⟩) = some .nichtGeregelt ∧
+    neueKlageNachRuecknahme ⟨2027, 3, 1⟩ .leistungsanspruch k (some ⟨2027, 2, 8⟩) = some .offen ∧
+    neueKlageNachRuecknahme ⟨2027, 3, 1⟩ .leistungsanspruch k (some ⟨2027, 2, 9⟩) = some .besteht ∧
+    neueKlageNachRuecknahme ⟨2027, 3, 1⟩ .insolvenzEntgelt k none = some .nichtGeregelt ∧
+    neueKlageNachRuecknahme ⟨2009, 12, 31⟩ .leistungsanspruch k none = none ∧
+    neueKlageNachRuecknahme ⟨2010, 1, 1⟩ .leistungsanspruch ⟨⟨2009, 1, 1⟩, by decide⟩ none = some .besteht := by
   decide +kernel
 
 /-- **Satz (Tabellen):** welche Gegenstände Leistungssachen sind, die Anerkennung, die Stichtage und die Fristen des § 72. -/
@@ -199,9 +244,6 @@ theorem asgg_tabellen71 :
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .beihilfeKbg false = .nein ∧
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .kostenersatzVersicherter false = .ja ∧
     zuruecknahmeAusgeschlossen ⟨2027, 1, 1⟩ .familienzeitbonus true = .nein ∧
-    antragGiltZurueckgezogen true = true ∧ antragGiltZurueckgezogen false = false ∧
-    neuerBescheidRechtzeitig 100 128 = true ∧ neuerBescheidRechtzeitig 100 129 = false ∧
-    neueKlageNachRuecknahme .insolvenzEntgelt 100 none = .nichtGeregelt ∧
     [Zahlung.vorlaeufig71, .vorlaeufig74, .grundurteil89, .zahlung91, .andere].map (wirdAngerechnet · true) =
       [.besteht, .besteht, .besteht, .besteht, .nichtGeregelt] ∧
     wirdAngerechnet .vorlaeufig71 false = .nichtGeregelt := by

@@ -17,19 +17,23 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- **Frage:** Ihr Antrag auf Krankengeld wurde in Österreich mit Bescheid abgelehnt. Haben Sie drei Monate Zeit für die Klage?
-    **Antwort:** Nein, nur vier Wochen ab Zustellung des Bescheides. Drei Monate gelten bei Pension und Pflegegeld. Die Frist lässt sich nicht
-    verlängern. Nach der Rechtsprechung können Sie bei einem unverschuldeten Versäumnis die Wiedereinsetzung beantragen (§ 67 Abs 2 ASGG). -/
+    **Antwort:** Nein, in Österreich haben Sie nur vier Wochen ab Zustellung des Bescheides. Drei Monate gelten bei Pension und Pflegegeld. Die
+    Frist lässt sich nicht verlängern. Bei einem unverschuldeten Versäumnis können Sie nach der Rechtsprechung die Wiedereinsetzung beantragen. -/
 theorem frage_krankengeld_klagefrist :
     Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ Sozialklage67.klagefrist .pension = .monate 3 ∧
     Sozialklage67.klagefrist .pflegegeld = .monate 3 := by
   decide
 
-/-- **Frage:** Die Krankenkasse hat über Ihren Antrag auf eine Leistung seit mehr als drei Monaten nicht entschieden. Können Sie trotzdem
-    klagen? **Antwort:** Ja, in Österreich mit der Säumnisklage beim Arbeits- und Sozialgericht. Bei Leistungen der Krankenversicherung genügen drei Monate
-    ab dem Eingang Ihres Antrags, sonst sind es sechs (§ 67 Abs 1 Z 2 ASGG). Eine Frist, bis wann Sie klagen müssen, nennt das Gesetz dafür nicht. -/
+/-- **Frage:** Sie haben Krankengeld beantragt und in Österreich seit Monaten keinen Bescheid bekommen. Können Sie trotzdem klagen?
+    **Antwort:** Nicht unbedingt. Beim Krankengeld müssen Sie zuerst ausdrücklich einen Bescheid verlangen, und erst ab dann zählen drei Monate.
+    Bei anderen Leistungen zählen meist sechs Monate. Beim Kinderbetreuungsgeld muss außerdem alles Nötige geklärt sein. Sind die Monate vorbei,
+    können Sie beim Arbeits- und Sozialgericht klagen. -/
 theorem frage_saeumnisklage :
-    Sozialklage67.saeumig ⟨⟨2027, 1, 4⟩, by decide⟩ true false ⟨2027, 4, 5⟩ = .ja ∧
+    Sozialklage67.saeumigAb true ⟨⟨2027, 1, 4⟩, by decide⟩ none true false ⟨2027, 12, 1⟩ = .nein ∧
+    Sozialklage67.saeumigAb true ⟨⟨2027, 1, 4⟩, by decide⟩ (some ⟨⟨2027, 1, 4⟩, by decide⟩) true false ⟨2027, 4, 5⟩ = .ja ∧
     Sozialklage67.saeumig ⟨⟨2027, 1, 4⟩, by decide⟩ false false ⟨2027, 4, 5⟩ = .nein ∧
+    Sozialklage67.klageErlaubt .kinderbetreuungsgeld false .ja
+      (AustrianLawLean.KBGG.WahlLeistungsart.entscheidungsreif ⟨false, true, false, false⟩) = .nein ∧
     Sozialklage67.klageErlaubt .leistungsanspruch false .ja = .ja := by
   decide +kernel
 
@@ -47,10 +51,10 @@ theorem frage_pflegegeld_stufe_verlieren :
     Irreführung Kosten verursacht, können Sie diese nach Billigkeit zahlen müssen (§ 77 Abs 3 ASGG). Gerichtsgebühren fallen nicht an (§ 80 ASGG).
     Ihren eigenen Anwalt bekommen Sie nur ausnahmsweise ersetzt. -/
 theorem frage_sozialklage_verloren_kosten :
-    Sozialkosten77.versicherterErsetztTraegerkosten false = .ausgeschlossen ∧
-    Sozialkosten77.versicherterErsetztTraegerkosten true = .besteht ∧
-    Sozialkosten77.versicherterErhaeltKosten .gar false false = .nein ∧ Sozialkosten77.gebuehrenfrei false = true := by
-  decide
+    Sozialkosten77.versicherterErsetztTraegerkosten ⟨2027, 1, 1⟩ false = some .ausgeschlossen ∧
+    Sozialkosten77.versicherterErsetztTraegerkosten ⟨2027, 1, 1⟩ true = some .besteht ∧
+    Sozialkosten77.versicherterErhaeltKosten ⟨2027, 1, 1⟩ .gar false false = .nein ∧ Sozialkosten77.gebuehrenfrei false = true := by
+  decide +kernel
 
 /-- **Frage:** Müssen Sie in der Klage um Pflegegeld ausrechnen, wie viel Geld Ihnen zusteht?
     **Antwort:** Nein, in Österreich brauchen Sie einen bestimmten Geldbetrag nicht zu nennen (§ 82 Abs 3 ASGG). Sie müssen aber sagen, was Sie erreichen
@@ -59,22 +63,26 @@ theorem frage_betrag_in_der_klage :
     Sozialverfahren75.geldbetragNoetig .leistungsanspruch = .nein ∧ Sozialverfahren75.geldbetragNoetig .insolvenzEntgelt = .ja := by
   decide
 
-/-- **Frage:** Sie gewinnen in erster Instanz den Streit über Ihre Kündigung, der Arbeitgeber legt Berufung ein. Muss er Ihnen trotzdem schon
-    das laufende Gehalt zahlen? **Antwort:** Ja, in Österreich hemmt die rechtzeitige Berufung gegen das erste Urteil die Vollstreckbarkeit nicht (§ 61 Abs 1
-    Z 1 ASGG). Das gilt für das Gehalt aus Zeiten, in denen Sie gearbeitet haben, nicht für die Kündigungsentschädigung. Verlieren Sie später, zahlen
-    Sie mit Zinsen zurück. Bei rückständigem Entgelt bei Beendigung kann das Gericht die Vollstreckung aufschieben (§ 61 Abs 4 ASGG). -/
+/-- **Frage:** Sie gewinnen in erster Instanz den Streit über Ihre Kündigung, und der Arbeitgeber legt Berufung ein. Muss er Ihnen
+    trotzdem schon das laufende Gehalt zahlen? **Antwort:** Ja, in Österreich, wenn das Urteil den Fortbestand bejaht und Ihnen das Gehalt
+    zuspricht. Die rechtzeitige Berufung hält die Vollstreckung dann nicht auf. Für eine Kündigungsentschädigung gilt das nicht. Wird das
+    Urteil später geändert, zahlen Sie mit Zinsen zurück. Bei offenem Gehalt aus der Zeit vor dem Ende kann das Gericht die Vollstreckung aufschieben. -/
 theorem frage_berufung_arbeitgeber :
-    Urteilswirkung61.wirktTrotzBerufung ⟨2027, 1, 1⟩ .fortbestandUndEntgelt false true true = .besteht ∧
-    Urteilswirkung61.wirktTrotzBerufung ⟨2027, 1, 1⟩ .anderer false true true = .nichtGeregelt ∧
+    Urteilswirkung61.wirktTrotzBerufung ⟨2027, 1, 1⟩ .fortbestandUndEntgelt false true true = some .besteht ∧
+    Urteilswirkung61.wirktTrotzBerufung ⟨2027, 1, 1⟩ .anderer false true true = some .nichtGeregelt ∧
     Urteilswirkung61.rueckzahlungMoeglich .fortbestandUndEntgelt = true ∧
     Urteilswirkung61.vollstreckbarkeitGehemmt .rueckstandBeiBeendigung true .ja false = .ja := by
   decide +kernel
 
 /-- **Frage:** Sie sollen zu viel erhaltene Pension zurückzahlen. Kann das Gericht Ihnen den Rückersatz erlassen?
-    **Antwort:** Ja, in Österreich ganz oder zum Teil, oder Raten erlauben, wenn es berücksichtigungswürdige Umstände gibt (§ 89 Abs 4 ASGG). Dafür zählen
-    vor allem Familie, Einkommen und Vermögen. Das Gericht darf das, muss es aber nicht. -/
+    **Antwort:** Ja, in Österreich, wenn Sie gegen den Bescheid rechtzeitig klagen, bei der Pension binnen drei Monaten ab Zustellung. Bei
+    berücksichtigungswürdigen Umständen darf das Gericht ganz oder zum Teil verzichten oder Raten erlauben. Dafür zählen vor allem Familie,
+    Einkommen und Vermögen. Beim Kinderbetreuungsgeld entscheidet darüber nur die Krankenversicherung. -/
 theorem frage_rueckersatz_erlassen :
-    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true .ja = .ja ∧ Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true .nein = .nein := by
+    Sozialklage67.klagefrist .pension = .monate 3 ∧ Sozialklage67.klageErlaubt .rueckersatz true .nein = .ja ∧
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ false true .ja = .ja ∧
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ false true .nein = .nein ∧
+    Sozialurteil89.nachsichtMoeglich ⟨2027, 1, 1⟩ true true .ja = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Sozialgericht

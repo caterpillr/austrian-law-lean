@@ -1,4 +1,8 @@
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.NOeBestG.Grabstellen
+import AustrianLawLean.NOeBestG.Gebuehren
+import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.ASGG.Feststellung54
@@ -51,6 +55,8 @@ import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.KFG.VorDerFahrt
+import AustrianLawLean.KFG.Uebungsfahrten
+import AustrianLawLean.KFG.Fahrlehrer
 import AustrianLawLean.KFG.Winterreifen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
@@ -162,9 +168,8 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den
-  Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen
-  auf der Seite ohne Verweis auf ein Modell.
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
+  Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -220,6 +225,8 @@ inductive Zeile
   | lenkberechtigungLkw
   | internationalFuehrerschein
   | heeresFuehrerschein
+  | heeresFahrlehrer
+  | uebungsfahrten
   | spitalRueckstandTirol
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
@@ -387,6 +394,8 @@ def dauer : Zeile → Dauer
   | .lenkberechtigungLkw => .jahre 5
   | .internationalFuehrerschein => .jahre 3
   | .heeresFuehrerschein => .jahre 1
+  | .heeresFahrlehrer => .jahre 1
+  | .uebungsfahrten => .monate 18
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -504,6 +513,8 @@ inductive Beginn
   | einreise
   | behoerdlicheEntscheidung
   | ausscheiden
+  | ausscheidenFachverwendung
+  | erteilungBewilligung
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
@@ -592,6 +603,8 @@ def beginn : Zeile → Beginn
   | .lenkberechtigungLkw => .behoerdlicheEntscheidung
   | .internationalFuehrerschein => .ausfertigung
   | .heeresFuehrerschein => .ausscheiden
+  | .heeresFahrlehrer => .ausscheidenFachverwendung
+  | .uebungsfahrten => .erteilungBewilligung
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
@@ -660,11 +673,11 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -691,6 +704,16 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Heeresfahrlehrer (§ 116 Abs 5 KFG): Die Fachfunktion rechnet mit der Dauer der Tabelle. -/
+theorem wirkt_heeresfahrlehrer (a b : Datum) :
+    KFG.Fahrlehrer.heeresfahrlehrerRechtzeitig a b = Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .heeresFahrlehrer).ab a) b := rfl
+
+/-- Übungsfahrten mit den Eltern und L17: Die Bewilligung gilt höchstens so lange wie in der Tabelle (§ 122 Abs 3 KFG); am Tag danach ist die Fahrt nicht mehr erlaubt. -/
+theorem wirkt_uebungsfahrten (a : Datum) :
+    KFG.Uebungsfahrten.hoechstensBis .gewoehnlich a = (dauer .uebungsfahrten).ab a ∧ KFG.Uebungsfahrten.hoechstensBis .l17 a = (dauer .uebungsfahrten).ab a ∧
+    KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 1⟩ } = true ∧ KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 2⟩ } = false := by
+  exact ⟨rfl, rfl, by decide, by decide⟩
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
     Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;
@@ -1740,20 +1763,16 @@ theorem jagd_abschussplan_und_liste :
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
 
-/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Während des Verfahrens sind die Fristen gehemmt; danach bleiben mindestens drei
-    Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). -/
+/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Bei demselben Sachverhalt bleiben nach dem Ende zumindest drei Monate, bei
+    einer kürzeren ursprünglichen Frist diese; sonst läuft die Frist normal (§ 54 Abs 5 ASGG). -/
 theorem arbeit_feststellungsklage_hemmt_verfall :
-    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩ } = ⟨2027, 8, 31⟩ ∧
-    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩, monate := 2 } = ⟨2027, 7, 31⟩ := by
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩ } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 8, 31⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with fristbeginn := ⟨2027, 1, 29⟩, dauer := .wochen 6 } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩, derselbeSachverhalt := .nein } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩)) := by
   decide +kernel
-
-/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
-    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
-theorem sozialversicherung_klage :
-    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
-    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
-    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
-  decide
 
 /-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
     Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
@@ -1769,6 +1788,35 @@ theorem ph_studienbeitrag_hinweis :
     HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
+
+/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
+    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
+theorem sozialversicherung_klage :
+    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
+    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
+    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
+  decide
+
+/-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen
+(nicht für von der Gemeinde beigestellte). -/
+theorem grabstein_hinweis :
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 1⟩) false = some .bleibtDerPerson ∧
+    NOeBestG.Grabstellen.denkmalEigentum ⟨2027, 3, 1⟩ (some ⟨2027, 7, 2⟩) false = some .gemeinde ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false false = some .nein ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false false = some .ja ∧
+    VbgBestG.Grab.gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true false = some .nein := by
+  decide +kernel
+
+/-- § 38 Abs 2 NÖ Bestattungsgesetz: Die Verlängerungsgebühr ist bis zum Ende der ablaufenden Benützungsdauer zu entrichten. -/
+theorem grabverlaengerung_hinweis :
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2027, 12, 31⟩ = some .ja ∧
+    NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2028, 1, 10⟩ = some .nein := by
+  decide +kernel
+
+/-- § 50 Abs 1 Vorarlberger Bestattungsgesetz: fällig einen Monat nach Zustellung des Bescheides. -/
+theorem friedhofsgebuehr_hinweis :
+    VbgBestG.Gebuehren.faellig ⟨2027, 3, 1⟩ = some (.am (⟨2027, 4, 1⟩ : Datum).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
