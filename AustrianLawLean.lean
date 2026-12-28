@@ -2131,6 +2131,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinAbnahme
 import AustrianLawLean.Fragen.FuehrerscheinAusland
+import AustrianLawLean.Fragen.FuehrerscheinCodes
 import AustrianLawLean.Fragen.FuehrerscheinEntzug
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinKrankheit
@@ -2713,6 +2714,12 @@ import AustrianLawLean.FSG.Vormerkdelikte30a
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSG.Zuverlaessigkeit7
+import AustrianLawLean.FSGDV.Auslandsklassen8
+import AustrianLawLean.FSGDV.Codes2
+import AustrianLawLean.FSGDV.ErsteHilfe6
+import AustrianLawLean.FSGDV.Mopedpruefung11
+import AustrianLawLean.FSGDV.MotorradAusbildung7
+import AustrianLawLean.FSGDV.Verkehrscoaching14
 import AustrianLawLean.FSGGV.AerzteKosten22
 import AustrianLawLean.FSGGV.Anfaelle12
 import AustrianLawLean.FSGGV.DiagrammAnfall
