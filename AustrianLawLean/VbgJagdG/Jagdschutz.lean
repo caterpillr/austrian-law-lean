@@ -83,44 +83,44 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Beginn der Fassung des § 51. -/
-def ab51 : Datum := ⟨2008, 10, 1⟩
+def giltAb51 : Datum := ⟨2008, 10, 1⟩
 
 /-- Beginn der Fassung des § 52. -/
-def ab52 : Datum := ⟨2016, 5, 13⟩
+def giltAb52 : Datum := ⟨2016, 5, 13⟩
 
 /-- Beginn der Fassung des § 53. -/
-def ab53 : Datum := ⟨2021, 12, 8⟩
+def giltAb53 : Datum := ⟨2021, 12, 8⟩
 
 /-- § 51 Abs 2 Satz 4: Muss ein Berufsjäger bestellt sein? Über 1 800 Hektar anrechenbarer Fläche, außer die Aufgaben fallen
     nur in geringem Umfang an.
     @key 20000567/p51/abs2 -/
 def berufsjaegerPflicht (hektar : Nat) (geringerUmfang : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab51 then none else some (decide (1800 < hektar) && !geringerUmfang)
+  if Datum.lt tag giltAb51 then none else some (decide (1800 < hektar) && !geringerUmfang)
 
 /-- § 51 Abs 6: Kann die Behörde den Berechtigten von der Bestellpflicht entbinden? Er muss die Voraussetzungen des § 52
     erfüllen, das Gebiet weniger als 500 Hektar haben und der Aufwand gering sein. „kann“: Ermessen der Behörde.
     @key 20000567/p51/abs6 -/
 def entbindungZulaessig (hektar : Nat) (voraussetzungenP52 geringerUmfang : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab51 then none else some (voraussetzungenP52 && decide (hektar < 500) && geringerUmfang)
+  if Datum.lt tag giltAb51 then none else some (voraussetzungenP52 && decide (hektar < 500) && geringerUmfang)
 
 /-- § 51 Abs 3 Satz 2 und 3: Ist die Genehmigung zu erteilen? Die Voraussetzungen des § 52 und die Zustimmung des
     Jagdverfügungsberechtigten; eine aus unsachlichen Gründen verweigerte Zustimmung ersetzt die Behörde.
     @key 20000567/p51/abs3 -/
 def genehmigungZuErteilen (voraussetzungenP52 zustimmung verweigerungUnsachlich : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab51 then none else some (voraussetzungenP52 && (zustimmung || verweigerungUnsachlich))
+  if Datum.lt tag giltAb51 then none else some (voraussetzungenP52 && (zustimmung || verweigerungUnsachlich))
 
 /-- § 51 Abs 3 Satz 4: Ist die Genehmigung zu widerrufen? Die Voraussetzungen fehlen oder die Pflichten werden mehrfach
     verletzt.
     @key 20000567/p51/abs3 -/
 def widerrufZwingend (voraussetzungenP52 mehrfachVerletzt : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab51 then none else some (!voraussetzungenP52 || mehrfachVerletzt)
+  if Datum.lt tag giltAb51 then none else some (!voraussetzungenP52 || mehrfachVerletzt)
 
 /-- § 51 Abs 4 Satz 2: Bei Selbstnutzung ist das Organ für mindestens sechs Jahre, höchstens aber für die Dauer der
     Jagdnutzung in Dienst zu stellen. Ist die Jagdnutzung kürzer als sechs Jahre, gilt die kürzere Dauer. `dienstMonate` und
     `nutzungMonate` in Monaten.
     @key 20000567/p51/abs4/satz2 -/
 def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab51 then none
+  if Datum.lt tag giltAb51 then none
   else some (decide (min 72 nutzungMonate ≤ dienstMonate) && decide (dienstMonate ≤ nutzungMonate))
 
 /-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
@@ -132,19 +132,19 @@ def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Opti
     @key 20000567/p52/abs1/litd
     @key 20000567/p52/abs1/lite -/
 def bestellbar (oesterreicher jagdkarte verfuegbar pruefung : Bool) (eignung : Wertung) (tag : Datum) : Option Wertung :=
-  if Datum.lt tag ab52 then none
+  if Datum.lt tag giltAb52 then none
   else some (Wertung.und (.ofBool (oesterreicher && jagdkarte && verfuegbar && pruefung)) eignung)
 
 /-- § 52 Abs 1 Satz 2: Darf ein Organ für diese Fläche zuständig sein? Bis 1 800 Hektar jedes, darüber nur Berufsjäger oder
     bei geringem Umfang.
     @key 20000567/p52/abs1/s1 -/
 def flaecheZulaessig (hektar : Nat) (berufsjaeger geringerUmfang : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab52 then none else some (decide (hektar ≤ 1800) || berufsjaeger || geringerUmfang)
+  if Datum.lt tag giltAb52 then none else some (decide (hektar ≤ 1800) || berufsjaeger || geringerUmfang)
 
 /-- § 52 Abs 3: Zulassung zur Jagdschutzprüfung: 18 Jahre vollendet und zwei Ausbildungsjahre (nach Abs 6 anerkannte zählen mit).
     @key 20000567/p52/abs3 -/
 def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab52 then none else some (decide (18 ≤ alter) && decide (2 ≤ ausbildungsjahre))
+  if Datum.lt tag giltAb52 then none else some (decide (18 ≤ alter) && decide (2 ≤ ausbildungsjahre))
 
 /-- § 52 Abs 4 Satz 3: Ist die Wiederholung am Tag `tag` zulässig? `antritte` sind die bisherigen Antritte (ohne Antritt gibt es keine Wiederholung; fehlt beim zweiten das Datum,
     `none`); die erste
@@ -152,7 +152,7 @@ def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Boo
     seit der ersten (`ersteWiederholung`) zu warten. **Lesart:** Das Jahr ist am Jahrestag erfüllt.
     @key 20000567/p52/abs4 -/
 def wiederholungZulaessig (antritte : Nat) (ersteWiederholung : Option Datum) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab52 then none
+  if Datum.lt tag giltAb52 then none
   else match antritte, ersteWiederholung with
     | 0, _ => some false
     | 1, _ => some true
@@ -164,7 +164,7 @@ def wiederholungZulaessig (antritte : Nat) (ersteWiederholung : Option Datum) (t
     ist, sich nicht ausweist und nicht sofort feststellbar ist.
     @key 20000567/p53/abs4 -/
 def festnahmeZulaessig (jagendOderMitBeute bekannt weistAus sofortFeststellbar : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab53 then none else some (jagendOderMitBeute && !bekannt && !weistAus && !sofortFeststellbar)
+  if Datum.lt tag giltAb53 then none else some (jagendOderMitBeute && !bekannt && !weistAus && !sofortFeststellbar)
 
 /-- § 53 Abs 5 Satz 2: Freilassung oder Rückgabe, wenn der Grund vor der Übergabe wegfällt.
     @key 20000567/p53/abs5 -/
@@ -205,7 +205,7 @@ theorem wiederholung_grenze :
     wiederholungZulaessig 2 none ⟨2026, 5, 10⟩ = none := by decide +kernel
 
 /-- Feststehende Ausschlüsse schlagen die offene Eignung. -/
-theorem feststehend_nein (e : Wertung) (tag : Datum) (h : Datum.lt tag ab52 = false) (o j v : Bool) :
+theorem feststehend_nein (e : Wertung) (tag : Datum) (h : Datum.lt tag giltAb52 = false) (o j v : Bool) :
     bestellbar o j v false e tag = some .nein := by
   simp [bestellbar, h, Wertung.und, Wertung.ofBool]
 

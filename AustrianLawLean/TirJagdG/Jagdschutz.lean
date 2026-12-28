@@ -111,16 +111,16 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Beginn der Fassung der §§ 31 und 34. -/
-def ab2025 : Datum := ⟨2025, 5, 10⟩
+def giltAb2025 : Datum := ⟨2025, 5, 10⟩
 
 /-- Beginn der Fassung der §§ 33a und 35. -/
-def ab2024August : Datum := ⟨2024, 8, 20⟩
+def giltAbAugust2024 : Datum := ⟨2024, 8, 20⟩
 
 /-- Beginn der Fassung des § 32. -/
-def ab2024 : Datum := ⟨2024, 1, 1⟩
+def giltAb2024 : Datum := ⟨2024, 1, 1⟩
 
 /-- Beginn der Fassung des § 33. -/
-def ab2023 : Datum := ⟨2023, 4, 1⟩
+def giltAb2023 : Datum := ⟨2023, 4, 1⟩
 
 /-- § 31 Abs 2 und 3: Ist für ein Jagdgebiet ein Berufsjäger zu bestellen? Über 3 000 Hektar immer; über 2 000 Hektar, wenn
     wenigstens 1 500 Hektar Wald sind. Mehr Wald als Fläche ist eine unmögliche Eingabe (`none`). `abgesehen`: die Bezirksverwaltungsbehörde hat nach Abs 3 mit Feststellungsbescheid
@@ -128,7 +128,7 @@ def ab2023 : Datum := ⟨2023, 4, 1⟩
     @key 10000088/p31/abs2
     @key 10000088/p31/abs3 -/
 def berufsjaegerPflicht (hektar wald : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2025 || decide (hektar < wald) then none
+  if Datum.lt tag giltAb2025 || decide (hektar < wald) then none
   else some (!abgesehen && (decide (3000 < hektar) || (decide (2000 < hektar) && decide (1500 ≤ wald))))
 
 /-- Die Tatsachen nach § 32 Abs 2: Zeitpunkte der schwerwiegenden bzw. wiederholten jagdrechtlichen Übertretung und der
@@ -144,7 +144,7 @@ structure Unzuverlaessigkeit where
     Jahren“ reicht bis zum dritten Jahrestag des Ereignisses.
     @key 10000088/p32/abs2 -/
 def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2024 then none
+  if Datum.lt tag giltAb2024 then none
   else
     let juenger := fun d : Option Datum => match d with
       | none => false
@@ -165,7 +165,7 @@ def verlaesslich (regelfall : Bool) (ausserVerhaeltnis sonstVerlaesslich : Wertu
     ist das Ergebnis deshalb offen.
     @key 10000088/p32/abs3 -/
 def fachlichGeeignet (pruefung : Option Datum) (fortbildung : Option Datum) (bestellung : Datum) : Option Wertung :=
-  if Datum.lt bestellung ab2024 then none
+  if Datum.lt bestellung giltAb2024 then none
   else some (match pruefung with
     | none => .nein
     | some p =>
@@ -181,7 +181,7 @@ def fachlichGeeignet (pruefung : Option Datum) (fortbildung : Option Datum) (bes
     mehrerer Jagdgebiete zählt als eine). Die Behörde kann von der Grenze absehen (`abgesehen`, Wertung der Behörde).
     @key 10000088/p34/abs2 -/
 def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2025 then none else some (decide (bisher < 2) || abgesehen)
+  if Datum.lt tag giltAb2025 then none else some (decide (bisher < 2) || abgesehen)
 
 /-- § 33a Abs 2 und 4: Ist die Fortbildungspflicht am Tag `tag` verletzt? Zumindest sechs Stunden innerhalb von drei Jahren.
     `fristBeginn`: Tag, ab dem die drei Jahre laufen (**Lesart:** die Bestellung, danach die letzte erfüllte Frist; der Text
@@ -190,7 +190,7 @@ def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) :
     @key 10000088/p33a/abs2
     @key 10000088/p33a/abs4 -/
 def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2024August then none
+  if Datum.lt tag giltAbAugust2024 then none
   else
     let abgelaufen := Datum.lt (Datum.plusJahre fristBeginn 3) tag &&
       (match verlaengertBis with
@@ -203,7 +203,7 @@ def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : 
     @key 10000088/p33/abs5 -/
 def aufseherZulassung (gueltigeKarte jagdjahreImBesitz lehrgang : Bool) (praxisStunden : Nat) (ersteHilfe : Bool) (tag : Datum) :
     Option Bool :=
-  if Datum.lt tag ab2023 then none
+  if Datum.lt tag giltAb2023 then none
   else some (gueltigeKarte && jagdjahreImBesitz && lehrgang && decide (250 ≤ praxisStunden) && ersteHilfe)
 
 /-- § 33 Abs 6: Zulassung zur Berufsjägerprüfung: 18 Jahre, gültige Jagdkarte, Berufsjägerlehre, Waldaufseher-Ausbildung,
@@ -211,14 +211,14 @@ def aufseherZulassung (gueltigeKarte jagdjahreImBesitz lehrgang : Bool) (praxisS
     @key 10000088/p33/abs6 -/
 def berufsjaegerZulassung (alter : Nat) (karte lehre waldaufseherKenntnisse lehrgang ersteHilfe : Bool) (tag : Datum) :
     Option Bool :=
-  if Datum.lt tag ab2023 then none
+  if Datum.lt tag giltAb2023 then none
   else some (decide (18 ≤ alter) && karte && lehre && waldaufseherKenntnisse && lehrgang && ersteHilfe)
 
 /-- § 33 Abs 11: Sowohl ein Prüfungsgegenstand als auch die ganze Prüfung höchstens zweimal wiederholen. `antritte` sind die
     bisherigen Antritte (der erste ist keine Wiederholung).
     @key 10000088/p33/abs11 -/
 def wiederholungZulaessig (antritte : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2023 then none else some (decide (antritte ≤ 2))
+  if Datum.lt tag giltAb2023 then none else some (decide (antritte ≤ 2))
 
 /-- Was ein Jagdschutzorgan antrifft (§ 35 Abs 2 lit c). `erkennbarerDiensthund`: als Haus- oder Gebrauchshund erkennbar, in
     Dienst verwendet und nur vorübergehend der Einwirkung entzogen. -/
@@ -232,7 +232,7 @@ inductive Tier where
     **Lesart:** Der Schutz des Satz 2 gilt für jeden Hund, auf den seine Merkmale zutreffen, auch für einen wildernden.
     @key 10000088/p35/abs2/litc -/
 def toetenZulaessig (t : Tier) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2024August then none
+  if Datum.lt tag giltAbAugust2024 then none
   else some (match t with
     | .hund wildernd ausser gefahr dienst => (wildernd || (ausser && gefahr)) && !dienst
     | .katze m wildernd => decide (1000 < m) || wildernd)
@@ -242,14 +242,14 @@ def toetenZulaessig (t : Tier) (tag : Datum) : Option Bool :=
     @key 10000088/p35/abs2/litb -/
 def festnahmeZulaessig (aufFrischerTat unbekanntOhneAusweisNichtFeststellbar fluchtgefahr setztFort : Bool) (tag : Datum) :
     Option Bool :=
-  if Datum.lt tag ab2024August then none
+  if Datum.lt tag giltAbAugust2024 then none
   else some (aufFrischerTat && (unbekanntOhneAusweisNichtFeststellbar || fluchtgefahr || setztFort))
 
 /-- § 35 Abs 1: Waffengebrauch nur gegen einen gegenwärtigen oder unmittelbar drohenden rechtswidrigen Angriff auf ein Leben
     und nur so weit notwendig.
     @key 10000088/p35/abs1 -/
 def waffengebrauchZulaessig (angriffAufLeben rechtswidrig gegenwaertigOderDrohend notwendig : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag ab2024August then none else some (angriffAufLeben && rechtswidrig && gegenwaertigOderDrohend && notwendig)
+  if Datum.lt tag giltAbAugust2024 then none else some (angriffAufLeben && rechtswidrig && gegenwaertigOderDrohend && notwendig)
 
 /-- § 35 Abs 5: Wer darf außer den Organen wildernde Hunde und Katzen töten? Die Jagdausübungsberechtigten und mit ihrer
     schriftlichen Zustimmung Jagdgäste mit einer für das ganze Jagdjahr gültigen Jagderlaubnis.
@@ -299,7 +299,7 @@ theorem katze_grenze :
     toetenZulaessig (.katze 10 true) ⟨2026, 1, 1⟩ = some true := by decide +kernel
 
 /-- Der erkennbare Diensthund darf nie getötet werden. -/
-theorem diensthund_nie (w a g : Bool) (tag : Datum) (h : Datum.lt tag ab2024August = false) :
+theorem diensthund_nie (w a g : Bool) (tag : Datum) (h : Datum.lt tag giltAbAugust2024 = false) :
     toetenZulaessig (.hund w a g true) tag = some false := by
   simp [toetenZulaessig, h]
 
