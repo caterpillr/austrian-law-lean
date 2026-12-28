@@ -125,7 +125,7 @@ def jahresfristWertung (antrag : Datum) : Wertung.Wertung :=
 
 /-- Der Beginn der Rentenleistung (§ 3 Abs 1). `ab t`: die Leistung gebührt ab dem Tag `t`. `offen`: der Antrag liegt am Ende der
 Jahresfrist. `nichtGeregelt`: der Antrag liegt vor dem Inkrafttreten, der Text sagt dazu nichts. -/
-inductive Beginn where
+inductive Leistungsbeginn where
   | ab (tag : Datum)
   | offen
   | nichtGeregelt
@@ -138,7 +138,7 @@ def ersterDesFolgemonats (d : Datum) : Datum :=
 
 /-- Ab wann die Rentenleistung gebührt (§ 3 Abs 1): innerhalb der Jahresfrist ab dem Inkrafttreten, sonst ab dem Folgemonat der
 Antragstellung. Vor dem Inkrafttreten: `nichtGeregelt`. -/
-def rentenBeginn (antrag : Datum) : Beginn :=
+def rentenBeginn (antrag : Datum) : Leistungsbeginn :=
   if !Datum.le inkrafttreten antrag then .nichtGeregelt
   else match jahresfristWertung antrag with
     | .ja => .ab inkrafttreten
