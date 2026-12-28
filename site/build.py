@@ -1941,6 +1941,7 @@ FRAGEN_GRUPPE = {
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
+    "Gewebebank": 1,  # AustrianLawLean/Fragen/Gewebebank.lean (wie BlutEinrichtungen)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
     "KtnSHGVerfahren": 2,  # AustrianLawLean/Fragen/KtnSHGVerfahren.lean (wie SozialhilfeKaernten)
