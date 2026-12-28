@@ -64,9 +64,10 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger F
 
 ## Nicht modelliert
 
-* § 12 Abs 1 und 3 bis 6 (Erlaubnis im Revier, Inhalt und Vermerk der Begleitung, Aufzeichnungen, Mitführen, Verordnung; darunter lit b:
-  geringere Anforderungen an die fachliche Eignung unter 16); § 14 Abs 1 Satz 1 und 2 und Abs 2 bis 5 (Ausstellung auf Antrag, Zusatz im Ausweis, Kostenersatz,
-  Entzug; nur Satz 3 ist modelliert); § 15 (Schonzeiten, Mindestfangmaße, Verordnung).
+* § 12 Abs 1 und 3 bis 5 (Erlaubnis im Revier, Inhalt, Aufzeichnungen, Mitführen) und § 14 Abs 1 Satz 1 und 2, Abs 2 und 4:
+  `VbgFischG.Erlaubnis`. § 12 Abs 6 (darunter lit b: geringere Anforderungen an die fachliche Eignung unter 16) und § 14 Abs 3
+  und 5 (Verordnung, Bodenseefischerei) sind nicht modelliert.
+* § 15 Abs 3 bis 5 (Verordnung: Schonzeiten, Mindestfangmaße, Ausnahmen); Abs 1 und 2: `VbgFischG.Bewirtschaftung`.
 -/
 
 -- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Ablauf des Fischerausweises unter 16) | `erlaubnisAbs2Erfuellt`, `satz3LaesstGueltig`
