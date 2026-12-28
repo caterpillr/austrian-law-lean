@@ -308,6 +308,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143493/NOR40143493.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143494/NOR40143494.html',
      'AustrianLawLean/KAKuG/OrganeUndAusland.lean',
      '·, · · ·'),
+    ('blutdepot', 'Bluttransfusion (Blutdepot des Spitals)',
+     'mindestens 30 Jahre aufheben',
+     'nennt das Gesetz nicht', 'hier nicht geprüft',
+     '§ 8f KAKuG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060867/NOR40060867.html',
+     'AustrianLawLean/KAKuG/BlutUndMuttermilch.lean',
+     '· · ·'),
 ]
 PRUEFSUMME = "cd9f7786065025907b8e8ae0a47266c8bc275a802813c0daa3349747ad6eb724"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.

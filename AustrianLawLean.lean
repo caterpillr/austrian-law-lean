@@ -2581,6 +2581,7 @@ import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
+import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -3530,11 +3531,16 @@ import AustrianLawLean.Jugendschutz.Ausgehzeiten
 import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.Jugendschutz.Uebersicht
 import AustrianLawLean.KAKuG.Aenderungen
+import AustrianLawLean.KAKuG.Aerztedienst
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Begriffe
 import AustrianLawLean.KAKuG.Betriebsformen
 import AustrianLawLean.KAKuG.Bewilligung
+import AustrianLawLean.KAKuG.BlutUndMuttermilch
+import AustrianLawLean.KAKuG.Ethikkommission
+import AustrianLawLean.KAKuG.Gewaltschutz
 import AustrianLawLean.KAKuG.Haftpflicht
+import AustrianLawLean.KAKuG.HygieneUndTechnik
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
 import AustrianLawLean.KAKuG.Leitung
