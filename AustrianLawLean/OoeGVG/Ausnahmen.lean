@@ -14,7 +14,7 @@ Zitate (wörtlich, RIS):
   Bundesgesetzes BGBl. I Nr. 190/2013, entspricht“, „die Agrarbehörde bestätigt, dass das Rechtsgeschäft nicht den
   Zielsetzungen des Abs. 1 widerspricht“ (Z 3), „im Zug einer agrarpolitischen Förderungsmaßnahme einer Gebietskörperschaft
   abgeschlossen wird und dies die Landesregierung bestätigt“ (Z 4).
-* **§ 2 Abs 6:** „nicht zur Deckung eines ganzjährig gegebenen Wohnbedarfs, sondern zum Aufenthalt während des
+* **§ 2 Abs 6:** „in einem Gebäude bzw. in einem Teil eines Gebäudes (Wohnung) begründet“, „nicht zur Deckung eines ganzjährig gegebenen Wohnbedarfs, sondern zum Aufenthalt während des
   Wochenendes, des Urlaubs, der Ferien oder sonst nur zeitweilig zu Erholungszwecken“; ausgenommen sind „auf bewilligten
   Campingplätzen oder sonst kürzer als zwei Monate abgestellt“ (Z 4, Wohnwägen und Mobilheime).
 * **§ 2 Abs 7:** „Verwandte oder Verschwägerte in gerader Linie und bis zum dritten Grad der Seitenlinie sowie deren
@@ -40,12 +40,19 @@ von vor dem 1. Dezember 1994 nimmt § 36 Abs 3 ganz aus.
   nicht; ob sie als Verwandte in gerader Linie zählen, lässt der Wortlaut offen (`offen`). Pflegeeltern sind nicht
   genannt.
 * § 2 Abs 6 Z 4: „auf bewilligten Campingplätzen“ gilt ohne Zeitgrenze, „sonst“ nur bei kürzer als zwei Monaten.
+* § 2 Abs 6 Satz 1 spricht von Gebäuden. Ob ein Wohnwagen, der sonst zwei Monate oder länger steht, ein
+  Freizeitwohnsitz sein kann (Umkehrschluss aus Z 4) oder nie (kein Gebäude), bleibt `offen`.
+* Fristen: `bis` ist der Tag, an dem der Wagen entfernt wird; ‚zwei Monate‘ endet mit dem Tag, der dem ersten Tag nach
+  zwei Monaten entspricht (Gegenlesart: der letzte Standtag zählt voll mit, dann ein Tag früher). Die drei Jahre des
+  Abs 8 sind am entsprechenden Kalendertag voll (Gegenlesart: schon am Vortag).
 
 ## Nicht modelliert
 
 * § 2 Abs 1 bis 5 (Grundstücksarten, Ausländer, Hauptwohnsitz): Art und Staatsangehörigkeit sind Eingaben; Ausländer
   stehen in `OoeGVG.Auslaender`.
 * Ob jemand die Absicht hat, den Ort nur zeitweilig zu nutzen, ist eine Wertung.
+* `naheAngehoerig` und `litD` liefern eine `Wertung`, `Genehmigung.Erwerb` verlangt `Bool`: Nur ein entschiedenes
+  Ergebnis darf dort eingetragen werden, ein `offen` nicht als `false`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -152,7 +159,8 @@ inductive Grund where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 7 Z 1 bis 3. `partnerDavon` heißt: die Person ist nicht selbst in diesem Verhältnis, sondern Ehegatte,
+/-- § 2 Abs 7 Z 1 bis 3. Lebensgefährten sind `.partner` erst, wenn § 2 Abs 8 erfüllt ist (`lebensgefaehrten`).
+    `partnerDavon` heißt: die Person ist nicht selbst in diesem Verhältnis, sondern Ehegatte,
     eingetragener Partner oder Lebensgefährte jemandes, der es ist (Z 2 und 3 „sowie deren …“). `none` vor dem 1. Juli
     2021.
 
@@ -189,25 +197,32 @@ example : naheAngehoerig ⟨2021, 6, 30⟩ .partner false = none
     ∧ naheAngehoerig ⟨2026, 1, 1⟩ .verschwaegertGerade false = some .ja := by decide
 
 /-- § 4 Abs 1 lit d: Alle land- und forstwirtschaftlichen Grundstücke eines Betriebs gehen an einen nahen Angehörigen
-    zu Alleineigentum oder an mehrere nahe Angehörige zu Miteigentum, die untereinander Ehegatten, eingetragene Partner
-    oder Lebensgefährten sind. `erwerber` sind die Verhältnisse der Erwerbenden, `alleGrundstuecke` die Tatsache, dass
-    alle Grundstücke des Betriebs übertragen werden. Ohne Erwerber ist die Ausnahme nicht erfüllt.
+    zu Alleineigentum oder an zwei nahe Angehörige zu Miteigentum, die untereinander Ehegatten, eingetragene Partner
+    oder Lebensgefährten sind. `alleGrundstuecke`: alle Grundstücke des Betriebs werden übertragen. `gehoertDanachGanz`:
+    nach der Übertragung gehören sie zur Gänze den Erwerbenden (nicht etwa nur zur Hälfte). `erwerber` sind die
+    Verhältnisse der Erwerbenden. Ohne Erwerber oder mit mehr als zweien ist die Ausnahme nicht erfüllt.
 
     @key p4/abs1/litd -/
-def litD (alleGrundstuecke untereinanderPaar : Bool) (erwerber : List Wertung) : Wertung :=
-  if !alleGrundstuecke then .nein
+def litD (alleGrundstuecke gehoertDanachGanz untereinanderPaar : Bool) (erwerber : List Wertung) : Wertung :=
+  if !alleGrundstuecke || !gehoertDanachGanz then .nein
   else match erwerber with
-    | [] => .nein
     | [a] => a
-    | a :: rest =>
-      if untereinanderPaar then rest.foldl Wertung.und a else .nein
+    | [a, b] => if untereinanderPaar then Wertung.und a b else .nein
+    | _ => .nein
 
 /-- Zwei Kinder, die nicht miteinander verheiratet sind, fallen nicht unter lit d, auch wenn beide nahe Angehörige sind. -/
-theorem zwei_geschwister_nicht (alle : Bool) (a b : Wertung) : litD alle false [a, b] = .nein := by
+theorem zwei_geschwister_nicht (alle ganz : Bool) (a b : Wertung) : litD alle ganz false [a, b] = .nein := by
+  cases alle <;> cases ganz <;> simp [litD]
+
+/-- Wer nur einen Anteil überträgt, etwa den halben Hof, begründet weder Alleineigentum der Erwerbenden noch ihr
+    Miteigentum am Ganzen. -/
+theorem halber_hof_nicht (alle paar : Bool) (e : List Wertung) : litD alle false paar e = .nein := by
   cases alle <;> simp [litD]
 
-example : litD true false [.ja] = .ja ∧ litD true true [.ja, .ja] = .ja ∧ litD true true [.ja, .nein] = .nein
-    ∧ litD true true [.ja, .offen] = .offen ∧ litD false false [.ja] = .nein ∧ litD true true [] = .nein := by decide
+example : litD true true false [.ja] = .ja ∧ litD true true true [.ja, .ja] = .ja
+    ∧ litD true true true [.ja, .nein] = .nein ∧ litD true true true [.ja, .offen] = .offen
+    ∧ litD false true false [.ja] = .nein ∧ litD true false false [.ja] = .nein ∧ litD true true true [] = .nein
+    ∧ litD true true true [.ja, .ja, .ja] = .nein := by decide
 
 /-! ## § 2 Abs 8: Lebensgefährten -/
 
@@ -241,25 +256,43 @@ inductive Ort where
   | wohnwagenSonst (von bis : Datum)
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 6 Z 1 bis 4: dort kann kein Freizeitwohnsitz begründet werden. „Kürzer als zwei Monate“: Der Wagen ist vor
-    dem Tag entfernt, der dem Anfang nach zwei Monaten entspricht. -/
+/-- § 2 Abs 6 Z 1 bis 4: dort kann kein Freizeitwohnsitz begründet werden. ‚Kürzer als zwei Monate‘: Der Wagen wird
+    vor dem Tag entfernt, der dem Anfang nach zwei Monaten entspricht. -/
 def ausgeschlossen : Ort → Bool
   | .gebaeude => false
   | .gastgewerbe | .kurheim | .privatzimmer | .campingBewilligt => true
-  | .wohnwagenSonst von bis => Datum.lt bis (Datum.plusMonate von 2)
+  | .wohnwagenSonst von bis => Datum.le von bis && Datum.lt bis (Datum.plusMonate von 2)
 
-/-- § 2 Abs 6: Freizeitwohnsitz, wenn der Ort nicht nach Z 1 bis 4 ausscheidet und die Absicht auf zeitweilige Nutzung
-    zu Erholungszwecken gerichtet ist. `none` vor dem 1. Juli 2021.
+/-- § 2 Abs 6: Freizeitwohnsitz in einem Gebäude, wenn die Absicht auf zeitweilige Nutzung zu Erholungszwecken
+    gerichtet ist. Beim lang abgestellten Wohnwagen abseits des Campingplatzes ist höchstens `offen` (kein Gebäude).
+    `none` vor dem 1. Juli 2021 und bei einem Ende vor dem Anfang.
 
     @key p2/abs6 -/
 def freizeitwohnsitz (stichtag : Datum) (o : Ort) (zeitweiligZurErholung : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph2Ab then none
-  else some (if ausgeschlossen o then .nein else zeitweiligZurErholung)
+  else match o with
+    | .wohnwagenSonst von bis =>
+      if Datum.lt bis von then none
+      else some (if ausgeschlossen o then .nein else Wertung.und zeitweiligZurErholung .offen)
+    | .gebaeude => some zeitweiligZurErholung
+    | .gastgewerbe | .kurheim | .privatzimmer | .campingBewilligt => some .nein
 
 /-- In einem ausgeschlossenen Ort entsteht kein Freizeitwohnsitz, was auch die Absicht ist. -/
 theorem ausgeschlossen_nie (stichtag : Datum) (o : Ort) (a : Wertung) (hs : Datum.lt stichtag paragraph2Ab = false)
     (h : ausgeschlossen o = true) : freizeitwohnsitz stichtag o a = some .nein := by
-  simp [freizeitwohnsitz, hs, h]
+  cases o with
+  | wohnwagenSonst von bis =>
+    have hn : Datum.lt bis von = false := by
+      simp only [ausgeschlossen, Bool.and_eq_true] at h
+      have hv := h.1
+      simp [Datum.le, Datum.lt] at hv ⊢
+      omega
+    simp [freizeitwohnsitz, hs, hn, h]
+  | gebaeude => simp [ausgeschlossen] at h
+  | gastgewerbe => simp [freizeitwohnsitz, hs]
+  | kurheim => simp [freizeitwohnsitz, hs]
+  | privatzimmer => simp [freizeitwohnsitz, hs]
+  | campingBewilligt => simp [freizeitwohnsitz, hs]
 
 /-- Beide Seiten der zwei Monate (Beispiel: ab 1. Juni). -/
 example : ausgeschlossen (.wohnwagenSonst ⟨2026, 6, 1⟩ ⟨2026, 7, 31⟩) = true
@@ -268,6 +301,8 @@ example : ausgeschlossen (.wohnwagenSonst ⟨2026, 6, 1⟩ ⟨2026, 7, 31⟩) = 
 example : freizeitwohnsitz ⟨2026, 6, 1⟩ .gebaeude .ja = some .ja
     ∧ freizeitwohnsitz ⟨2026, 6, 1⟩ .campingBewilligt .ja = some .nein
     ∧ freizeitwohnsitz ⟨2026, 6, 1⟩ .privatzimmer .ja = some .nein
+    ∧ freizeitwohnsitz ⟨2026, 9, 1⟩ (.wohnwagenSonst ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩) .ja = some .offen
+    ∧ freizeitwohnsitz ⟨2026, 9, 1⟩ (.wohnwagenSonst ⟨2026, 8, 1⟩ ⟨2026, 6, 1⟩) .ja = none
     ∧ freizeitwohnsitz ⟨2021, 6, 30⟩ .gebaeude .ja = none := by decide
 
 end AustrianLawLean.OoeGVG.Ausnahmen

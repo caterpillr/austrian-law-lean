@@ -25,8 +25,8 @@ Zitate (wörtlich, RIS):
   Grundstückes zum Gegenstand hat, sofern sich darauf kein landwirtschaftliches Wohn- oder Wirtschaftsgebäude befindet
   und hiedurch die insgesamt verpachtete oder überlassene Fläche das Ausmaß von 2 ha nicht übersteigt; […] j) sich auf
   Grundstücke bezieht, die für Zwecke des öffentlichen Verkehrs, öffentlicher Ver- oder Entsorgung, öffentlicher
-  Wasserbauten oder sonst der öffentlichen Verwaltung bestimmt sind.“ (lit d: Ehegatten, lit e bis i: Verwandte,
-  Miteigentümer, Ausgedinge, Enteignung; nicht im Einzelnen modelliert.)
+  Wasserbauten oder sonst der öffentlichen Verwaltung bestimmt sind.“ (lit d bis i: Ehegatten, Partner,
+  Verwandte, Miteigentümer, Ausgedinge, Enteignung; in `KGVG.Ausnahmen`.)
 * **§ 8 Abs 3:** „Eine Genehmigung ist weiters nicht erforderlich, wenn das Rechtsgeschäft die Vergrößerung eines bereits
   im Eigentum des Erwerbers stehenden Grundstückes nach § 3 zum Gegenstand hat, sofern a) der Grundstückskauf nur zu
   Zwecken der Arrondierung oder zur Schaffung von Zufahrten, Parkplätzen u. ä. erfolgen soll und b) das Ausmaß des nach
