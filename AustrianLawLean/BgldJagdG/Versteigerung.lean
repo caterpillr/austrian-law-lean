@@ -156,9 +156,9 @@ inductive NachErfolglos where
   deriving DecidableEq, Repr
 
 /-- § 42 Abs 5 und § 43 Abs 1: `versuch` zählt die erfolglosen Versteigerungen. Auf festgestellten Vorpachtrechten (§ 16) wird keine
-    Verwaltung bestellt (`none`: Weg dann nicht hier geregelt). -/
-def nachErfolglos (versuch : Nat) (vorpachtrecht : Bool) : Option NachErfolglos :=
-  if versuch = 0 then none
+    Verwaltung bestellt, ebenso wenig, wenn die Jagd im freien Übereinkommen verpachtet wurde (`none`: Weg dann nicht hier geregelt). -/
+def nachErfolglos (versuch : Nat) (vorpachtrecht freihaendigVerpachtet : Bool) : Option NachErfolglos :=
+  if versuch = 0 || freihaendigVerpachtet then none
   else if versuch = 1 then some .neuVersteigern
   else if vorpachtrecht then none
   else some .verwalter
@@ -272,8 +272,8 @@ theorem zuschlag_fristen :
 
 /-- § 42 Abs 5 und § 43 Abs 1: erst neu versteigern, dann verwalten, außer auf Vorpachtrechten. -/
 theorem erfolglos_folge :
-    nachErfolglos 1 false = some .neuVersteigern ∧ nachErfolglos 2 false = some .verwalter ∧ nachErfolglos 2 true = none ∧
-    nachErfolglos 0 false = none := by decide
+    nachErfolglos 1 false false = some .neuVersteigern ∧ nachErfolglos 2 false false = some .verwalter ∧ nachErfolglos 2 true false = none ∧
+    nachErfolglos 2 false true = none ∧ nachErfolglos 0 false false = none := by decide
 
 /-- § 43 Abs 2: bis 1. April 2030 (ein Montag). -/
 theorem drei_monate :

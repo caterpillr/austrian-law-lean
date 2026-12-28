@@ -17,6 +17,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 66 Abs 3 (Auszug):** „Als angemessen ist anzusehen, wenn auf je 115 ha Jagdfläche zusätzlich zur Zahl der Jagdpächterinnen und
   Jagdpächter (Jagdgesellschafterinnen und Jagdgesellschafter) ein Jagderlaubnisschein ausgegeben wird.“
 * **§ 67 Abs 4:** „Die Wiederholung der Prüfung ist frühestens nach drei Monaten und zwar nur dreimal zulässig.“
+* **§ 71 Abs 2 letzter Satz:** „Nach Absprache mit der oder dem Jagdausübungsberechtigten dürfen sie im Jagdgebiet, für welches sie als
+  Jagdschutzorgan tätig sind, ohne Jagderlaubnis gemäß § 66 die Jagd ausüben.“
 * **§ 70 Abs 3 (Auszug):** „Jagdschutzorgane sind ermächtigt, wildernde Hunde sowie Katzen, welche in einer Entfernung von mehr als 200 m
   von Wohn- und Wirtschaftsgebäuden in Feld oder Wald umherstreunen, zu töten.“
 * **§ 70 Abs 4:** „Jagdausübungsberechtigte sind ebenso wie Jagdschutzorgane zum Abschuss von Raubzeug berechtigt.“
@@ -66,6 +68,7 @@ keine Entscheidung gibt.
 ## Nicht modelliert
 
 * § 66 Abs 1 Satz 3, Abs 4 außer der Meldepflicht, Abs 5 und 6, § 67 Abs 1 bis 3, 5 und 6, § 68, § 69.
+* § 44 Abs 3 (Jagdverwalterin oder Jagdverwalter anstelle eines Organs), § 74 Abs 1 Satz 1.
 * § 70 Abs 1, 2 und 6, § 71 Abs 1, 3 und 4, § 72 Abs 1 Z 4 (Eignung und Vertrauenswürdigkeit nur als Eingabe),
   § 73 Abs 1, 3 bis 7, § 74 Abs 2 bis 4, § 75 Abs 1 und 3 bis 6.
 * § 76 Abs 1 und 3 bis 6 (Stellung, Verfolgung, Durchsuchung, Beschlagnahme), § 37a VStG, die §§ 137 bis 139 StGB.
@@ -91,10 +94,11 @@ def kursRegelAb : Datum := ⟨2021, 2, 27⟩
 
 /-! ## Jagderlaubnis (§ 66) -/
 
-/-- § 66 Abs 1: Braucht die Person neben der Jagdkarte einen Jagderlaubnisschein? Nicht in Begleitung der oder des Jagdausübungsberechtigten
-    oder des Jagdschutzorganes, nicht bei Gesellschaftsjagden und nicht die berechtigte Person selbst. -/
-def scheinErforderlich (selbstBerechtigt begleitet gesellschaftsjagd : Bool) : Bool :=
-  !selbstBerechtigt && !begleitet && !gesellschaftsjagd
+/-- § 66 Abs 1 und § 71 Abs 2: Braucht die Person neben der Jagdkarte einen Jagderlaubnisschein? Nicht in Begleitung der oder des
+    Jagdausübungsberechtigten oder des Jagdschutzorganes, nicht bei Gesellschaftsjagden, nicht die berechtigte Person selbst und nicht das
+    Jagdschutzorgan, das nach Absprache in seinem eigenen Jagdgebiet jagt (`organNachAbsprache`). -/
+def scheinErforderlich (selbstBerechtigt begleitet gesellschaftsjagd organNachAbsprache : Bool) : Bool :=
+  !selbstBerechtigt && !begleitet && !gesellschaftsjagd && !organNachAbsprache
 
 /-- § 66 Abs 2 und 3: Ausstellung ohne Genehmigung (Gültigkeit bis sieben Tage) oder nur im angemessenen Rahmen. -/
 def langfristig (gueltigTage : Nat) : Bool := decide (7 < gueltigTage)
@@ -146,12 +150,15 @@ def toetenDurchOrgan (t : Tier) : Wertung :=
   else if t.hund then offen
   else nein
 
-/-- § 70 Abs 4: Jagdausübungsberechtigte sind „ebenso wie Jagdschutzorgane“ berechtigt; **Lesart:** mit denselben Schranken. -/
-def toetenDurchBerechtigte (t : Tier) : Wertung := toetenDurchOrgan t
+/-- § 70 Abs 4: Jagdausübungsberechtigte sind „ebenso wie Jagdschutzorgane“ zum Abschuss von Raubzeug berechtigt. Ob die Entfernungsgrenze des
+    Abs 3 auch für sie gilt, ist offen: Wo sie das Jagdschutzorgan bei einem wildernden, nicht geschützten Tier ausschlösse, ist das Ergebnis
+    `offen`. -/
+def toetenDurchBerechtigte (t : Tier) : Wertung :=
+  if t.wildert && !(t.hund && t.geschuetzterHund) && decide (toetenDurchOrgan t = nein) then offen else toetenDurchOrgan t
 
-/-- § 70 Abs 5: Meldung des Hundeabschusses binnen einer Woche. -/
+/-- § 70 Abs 5: Meldung des Hundeabschusses binnen einer Woche. `none` für eine Meldung vor dem Abschuss. -/
 def meldungRechtzeitig (abschuss meldung : Datum) : Option Wertung :=
-  if Datum.lt abschuss giltAb then none else some (rechtzeitigAvgOderArt5 (abschuss.plusTage 7) meldung)
+  if Datum.lt abschuss giltAb || Datum.lt meldung abschuss then none else some (rechtzeitigAvgOderArt5 (abschuss.plusTage 7) meldung)
 
 /-! ## Jagdschutzorgane: Zahl, Bestätigung, Weiterbildung (§§ 71 bis 74) -/
 
@@ -168,8 +175,10 @@ def organeGenuegen (flaecheHa anzahl : Nat) : Wertung :=
 /-- § 71 Abs 5: Genügen `anzahl` hauptberufliche Organe in Vollzeit statt der Organe nach Abs 2? Je 2 500 ha begonnener Fläche eines. -/
 def hauptberuflicheGenuegen (flaecheHa anzahl : Nat) : Bool := decide ((flaecheHa + 2499) / 2500 ≤ anzahl)
 
-/-- § 73 Abs 2: Zusätzliche Organe, ohne Anrechnung auf den Stand, höchstens doppelt so viele wie erforderlich. -/
-def zusaetzlicheZulaessig (erforderlich zusaetzlich : Nat) : Bool := decide (zusaetzlich ≤ 2 * erforderlich)
+/-- § 73 Abs 2: Zusätzliche Organe, „höchstens jedoch die doppelte Anzahl“. Ob damit zusätzlich oder insgesamt das Doppelte gemeint ist, ist
+    offen. -/
+def zusaetzlicheZulaessig (erforderlich zusaetzlich : Nat) : Wertung :=
+  if zusaetzlich ≤ erforderlich then ja else if zusaetzlich ≤ 2 * erforderlich then offen else nein
 
 /-- § 72: die Angaben über die Person. -/
 structure Bewerber where
@@ -185,7 +194,8 @@ structure Bewerber where
   karteWiedererlangt : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 72 Abs 1 und 2: Ist die Person zu bestätigen? Alter am Tag `am` (19. Lebensjahr, mit Beginn des 19. Geburtstags). Die Sperre nach Abs 2
+/-- § 72 Abs 1 und 2: Erfüllt die Person die Voraussetzungen des § 72 („ist nur zu bestätigen, wer“)? Die Gewähr und der Aufenthalt nach § 73
+    Abs 2 sind zusätzlich zu prüfen. Alter am Tag `am` (19. Lebensjahr, mit Beginn des 19. Geburtstags). Die Sperre nach Abs 2
     Z 2 dauert drei Jahre; der dritte Jahrestag zählt noch zur Sperre (§ 902 Abs 2 ABGB, **Lesart**). -/
 def bestaetigungsfaehig (am : Datum) (b : Bewerber) : Option Bool :=
   if Datum.lt am giltAb then none
@@ -199,7 +209,8 @@ def bestaetigungsfaehig (am : Datum) (b : Bewerber) : Option Bool :=
 /-- § 73 Abs 2: Wohnt das Organ so, dass es bestellt werden kann: im Jagdbezirk des Jagdgebiets oder einem angrenzenden. -/
 def wohnsitzZulaessig (imBezirk imAngrenzendenBezirk : Bool) : Bool := imBezirk || imAngrenzendenBezirk
 
-/-- § 73 Abs 2: höchstens für die Dauer einer Jagdperiode, neun Jahre (§ 12 Abs 1). -/
+/-- § 73 Abs 2: höchstens für die Dauer einer Jagdperiode, neun Jahre (§ 12 Abs 1, nach § 170 Abs 2 seit 1. Februar 2023; frühere Perioden
+    sind nicht gerechnet). -/
 def bestellungsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 108)
 
 /-- § 74 Abs 1: Ist der Kurs mit `stunden` Dauer, absolviert im Kalenderjahr `kursjahr`, rechtzeitig? `none` für Bestellungen vor dem 27. Februar
@@ -222,17 +233,21 @@ def festnahmeZulaessig (imDienst abzeichen betreten unbekanntOhneAusweis fluchtv
 def waffenAnlass (angriff bewaffnetBetreten waffeNichtAbgelegt waffeWiederAufgenommen : Bool) : Bool :=
   angriff || (bewaffnetBetreten && (waffeNichtAbgelegt || waffeWiederAufgenommen))
 
-/-- § 77 Abs 2: Der Gebrauch ist nur so weit zulässig, wie er notwendig ist, und mit der am wenigsten gefährlichen geeigneten Waffe.
-    `notwendig` ist eine Wertung des Einzelfalls. Berechtigt sind die Organe nur „in Ausübung ihres Dienstes“ (Abs 1). -/
-def waffengebrauch (imDienst anlass : Bool) (notwendig : Wertung) (gelindesteWaffe : Bool) : Wertung :=
-  und (ofBool (imDienst && anlass)) (und notwendig (ofBool gelindesteWaffe))
+/-- § 77 Abs 2: Der Gebrauch ist nur so weit zulässig, wie er zur Abwehr des Angriffs notwendig ist, und mit der am wenigsten gefährlichen
+    geeigneten Waffe. `angriff`: ein Angriff wird unternommen oder droht unmittelbar. Ohne Angriff nennt Abs 1 zwar den Anlass (bewaffnete
+    Person), Abs 2 erlaubt aber nur die Abwehr eines Angriffs: höchstens `offen`. Berechtigt sind die Organe nur „in Ausübung ihres Dienstes“
+    (Abs 1). -/
+def waffengebrauch (imDienst anlass angriff : Bool) (notwendig : Wertung) (gelindesteWaffe : Bool) : Wertung :=
+  und (ofBool (imDienst && anlass)) (und (if angriff then ja else offen) (und notwendig (ofBool gelindesteWaffe)))
 
 /-! ## Sätze -/
 
-/-- § 66 Abs 1: Wer in Begleitung jagt oder an einer Gesellschaftsjagd teilnimmt, braucht keinen Schein. -/
+/-- § 66 Abs 1, § 71 Abs 2: Wer in Begleitung jagt, an einer Gesellschaftsjagd teilnimmt oder als Jagdschutzorgan nach Absprache im eigenen
+    Gebiet jagt, braucht keinen Schein. -/
 theorem schein_faelle :
-    scheinErforderlich false false false = true ∧ scheinErforderlich false true false = false ∧
-    scheinErforderlich false false true = false ∧ scheinErforderlich true false false = false := by decide
+    scheinErforderlich false false false false = true ∧ scheinErforderlich false true false false = false ∧
+    scheinErforderlich false false true false = false ∧ scheinErforderlich true false false false = false ∧
+    scheinErforderlich false false false true = false := by decide
 
 /-- § 66 Abs 2 bis 4: sieben Tage ohne Genehmigung, acht nicht; in Eigenjagden sind nur die langen zu melden. -/
 theorem schein_dauer :
@@ -262,14 +277,16 @@ theorem hund_nahe_offen :
     toetenDurchOrgan ⟨false, true, 200, true, false⟩ = nein ∧ toetenDurchOrgan ⟨false, true, 300, false, false⟩ = nein ∧
     toetenDurchOrgan ⟨true, true, 500, true, true⟩ = nein ∧ toetenDurchOrgan ⟨true, false, 500, true, false⟩ = nein := by decide
 
-/-- § 70 Abs 4 (Lesart): Jagdausübungsberechtigte und Jagdschutzorgane werden gleich beantwortet (ausgewiesen). -/
-theorem berechtigte_wie_organe (t : Tier) : toetenDurchBerechtigte t = toetenDurchOrgan t := rfl
-
-example : toetenDurchBerechtigte ⟨false, true, 100, true, false⟩ = nein := by decide
+/-- § 70 Abs 3 und 4: Die Katze in 100 m darf das Jagdschutzorgan nicht töten; für Jagdausübungsberechtigte ist es offen. Geschützte Diensthunde
+    bleiben geschützt. -/
+theorem berechtigte_katze_nahe_offen :
+    toetenDurchOrgan ⟨false, true, 100, true, false⟩ = nein ∧ toetenDurchBerechtigte ⟨false, true, 100, true, false⟩ = offen ∧
+    toetenDurchBerechtigte ⟨true, true, 500, true, true⟩ = nein ∧ toetenDurchBerechtigte ⟨true, false, 500, true, false⟩ = nein := by decide
 
 /-- § 70 Abs 5: Abschuss am 4. März 2030: bis 11. März zu melden. -/
 theorem meldung_woche :
-    meldungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 11⟩ = some ja ∧ meldungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ = some nein := by
+    meldungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 11⟩ = some ja ∧ meldungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ = some nein ∧
+    meldungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 3⟩ = none := by
   decide +kernel
 
 /-- § 71 Abs 2: Bis 1 000 ha genügen zwei; bei 1 001 ha ist offen, ob ein drittes nötig ist; bei 1 500 ha sicher drei; eines nie. -/
@@ -277,7 +294,7 @@ theorem organe_offen :
     organeGenuegen 1000 2 = ja ∧ organeGenuegen 1001 2 = offen ∧ organeGenuegen 1001 3 = ja ∧ organeGenuegen 1500 2 = nein ∧
     organeGenuegen 1500 3 = ja ∧ organeGenuegen 100 1 = nein := by decide
 
-/-- § 71 Abs 2: Unter beiden Lesarten braucht jede Fläche mindestens zwei Organe. -/
+/-- § 71 Abs 2 allein: Unter beiden Lesarten genügt ein Organ für keine Fläche (§ 71 Abs 5 und § 44 Abs 3 sehen Ausnahmen vor). -/
 theorem mindestens_zwei (ha : Nat) : organeGenuegen ha 1 = nein := by
   have h1 : ¬ organeAngefangen ha ≤ 1 := by unfold organeAngefangen; omega
   have h2 : 1 < organeVolle ha := by unfold organeVolle; omega
@@ -291,7 +308,7 @@ theorem hauptberuflich_grenzen :
 
 /-- § 73 Abs 2: höchstens die doppelte Zahl zusätzlich, höchstens neun Jahre, Wohnsitz im Bezirk oder daneben. -/
 theorem bestellung_grenzen :
-    zusaetzlicheZulaessig 2 4 = true ∧ zusaetzlicheZulaessig 2 5 = false ∧ bestellungsdauerZulaessig 108 = true ∧
+    zusaetzlicheZulaessig 2 2 = ja ∧ zusaetzlicheZulaessig 2 4 = offen ∧ zusaetzlicheZulaessig 2 5 = nein ∧ bestellungsdauerZulaessig 108 = true ∧
     bestellungsdauerZulaessig 109 = false ∧ wohnsitzZulaessig false true = true ∧ wohnsitzZulaessig false false = false := by decide
 
 /-- § 72: Am 19. Geburtstag ist das Alter erreicht, am Tag davor nicht; nach Entziehung drei Jahre Sperre. -/
@@ -318,7 +335,8 @@ theorem festnahme_faelle :
 /-- § 77 Abs 1 und 2: Ohne Anlass nie; mit Anlass hängt es an der Notwendigkeit und am gelindesten Mittel. -/
 theorem waffe_faelle :
     waffenAnlass false true true false = true ∧ waffenAnlass false true false false = false ∧ waffenAnlass true false false false = true ∧
-    waffengebrauch true true offen true = offen ∧ waffengebrauch true true ja false = nein ∧ waffengebrauch true false ja true = nein ∧
-    waffengebrauch false true ja true = nein ∧ waffengebrauch true true ja true = ja := by decide
+    waffengebrauch true true true offen true = offen ∧ waffengebrauch true true true ja false = nein ∧
+    waffengebrauch true false false ja true = nein ∧ waffengebrauch false true true ja true = nein ∧
+    waffengebrauch true true true ja true = ja ∧ waffengebrauch true true false ja true = offen := by decide
 
 end AustrianLawLean.BgldJagdG.Jagdschutz

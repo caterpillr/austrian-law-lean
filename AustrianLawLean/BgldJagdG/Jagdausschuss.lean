@@ -18,6 +18,9 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   so fort bis zu 50 ha auf je weitere 5 ha zwei Stimmen mehr entfallen.“ […] „[…] mehr als 20 Stimmen auf sich vereinigen.“
 * **§ 23 Abs 3 (Auszug):** „Wählbar in den Jagdausschuss sind jene Mitglieder der Jagdgenossenschaft, die das 18. Lebensjahr vor dem
   1. Jänner des Jahres, in dem die Jagdausschusswahl stattfindet, vollendet haben […]“
+* **§ 23 Abs 3 Satz 2:** „Dies gilt auch bei nichteigenberechtigten Personen für deren gesetzliche Vertreterinnen oder Vertreter, bei
+  juristischen Personen, Personengesellschaften des Handelsrechtes sowie bei Miteigentümerinnen oder Miteigentümern für deren
+  bevollmächtigte Vertreterinnen oder Vertreter.“
 * **§ 25 Abs 4 (Auszug):** „Die Wahlliste (Teilwahlliste) ist binnen einer Woche nach Ablauf der in Abs. 1 bestimmten Frist durch zwei
   Wochen während der Amtsstunden im Gemeindeamt […] aufzulegen […]“
 * **§ 26 Abs 1 (Auszug):** „Zwischen Ausschreibung und Durchführung hat ein Zeitraum von wenigstens vier Wochen zu liegen.“
@@ -52,6 +55,9 @@ verglichen: In § 25 und § 27 sind nur Bezeichnungen geändert, § 30 Abs 11 er
 Die beim Inkrafttreten laufenden Funktionsperioden der Jagdausschüsse bleiben unberührt (§ 171 Abs 1); für sie rechnet das Modell die
 Zusammensetzung und Wahl nicht.
 
+**Lesarten und Annahmen:** Ein Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet. Mitglied der Jagdgenossenschaft ist nur, auf
+dessen Grund die Jagd nicht ruht (§ 21); bei den Stimmen ist angenommen, dass auf der gezählten Fläche die Jagd nicht ruht.
+
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026: „JagdG Bgld 2017“ mit §§ 23 und 30 (VwGH, Rechtssätze): je 0 Treffer. Die übrigen Bestimmungen dieses Moduls wurden nicht einzeln abgefragt. Das belegt nicht, dass es
@@ -69,6 +75,7 @@ keine Entscheidung gibt.
 
 ## Nicht modelliert
 
+* § 25 Abs 4 (Dauer der Auflage, Einspruch), § 26 Abs 1 Satz 1 (Ausschreibung binnen einer Woche).
 * § 22 Abs 1 und 4 (Verwaltung durch den Ausschuss, Wahl der Obfrau oder des Obmannes: Los), § 24 (Wahlkommissionen), § 29 (Wahlordnung).
 * § 23 Abs 3 die Wahlausschließungsgründe nach § 18 Gemeindewahlordnung 1992 (nur als Tatsache), § 25 Abs 2, 3 und 5.
 * § 26 Abs 3 und 5, § 27 Abs 1, 3 bis 5 (Verhältniswahl ohne Rechenregel im Gesetz), Abs 2 Z 2 bis 5 (Vertretung).
@@ -100,27 +107,29 @@ def stimmen (flaeche : Nat) : Nat :=
   else if flaeche ≤ 20000 then 1
   else min 20 (2 * ((flaeche + 49999) / 50000))
 
-/-- § 23 Abs 3: Wählbarkeit. `ausgeschlossen`: eine Verurteilung, die nach § 18 Gemeindewahlordnung 1992 ausschlösse. Das 18. Lebensjahr
+/-- § 23 Abs 3: Wählbarkeit. `vertritt`: gesetzliche oder bevollmächtigte Vertretung eines Mitglieds nach Satz 2. `ausgeschlossen`: eine Verurteilung, die nach § 18 Gemeindewahlordnung 1992 ausschlösse. Das 18. Lebensjahr
     muss vor dem 1. Jänner des Wahljahres vollendet sein, also spätestens mit Ablauf des 31. Dezember davor. -/
-def waehlbar (mitglied : Bool) (geburt : Datum) (wahljahr : Nat) (ausgeschlossen : Bool) : Option Bool :=
+def waehlbar (mitglied vertritt : Bool) (geburt : Datum) (wahljahr : Nat) (ausgeschlossen : Bool) : Option Bool :=
   if wahljahr < 2017 then none
-  else some (mitglied && vollendetBisAblauf geburt ⟨wahljahr - 1, 12, 31⟩ 18 && !ausgeschlossen)
+  else some ((mitglied || vertritt) && vollendetBisAblauf geburt ⟨wahljahr - 1, 12, 31⟩ 18 && !ausgeschlossen)
 
 /-- § 27 Abs 2 Z 1: Stimmrecht einer natürlichen Person: 18. Lebensjahr spätestens am Tag vor der Wahl vollendet. -/
 def stimmberechtigt (mitglied : Bool) (geburt wahltag : Datum) : Option Bool :=
   if Datum.lt wahltag giltAb then none else some (mitglied && vollendetAmAnfang geburt wahltag 18)
 
 /-- § 25 Abs 1 und 4: Die Wahlliste ist binnen vier Wochen nach der Feststellung des Jagdgebietes anzulegen; die Auflage muss binnen einer
-    weiteren Woche beginnen. `listeRechtzeitig` und `auflageRechtzeitig` prüfen den Tag; freie Endtage nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
+    weiteren Woche beginnen. Vor der Feststellung gibt es `none`. `listeRechtzeitig` und `auflageRechtzeitig` prüfen den Tag; freie Endtage nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
     (offen, welche Regel). -/
 def listeRechtzeitig (feststellung tag : Datum) : Option Wertung :=
-  if Datum.lt feststellung giltAb then none
+  if Datum.lt feststellung giltAb || Datum.lt tag feststellung then none
   else some (rechtzeitigAvgOderArt5 (feststellung.plusTage 28) tag)
 
 /-- § 25 Abs 4: Beginn der Auflage binnen einer Woche nach Ablauf der vier Wochen. Endet die Vierwochenfrist erst an einem verschobenen Tag,
-    ist offen, ob die Woche ab dort läuft. -/
+    ist offen, ob die Woche ab dort läuft. Beginnt die Auflage schon vor Ablauf der vier Wochen, ist das Ergebnis `offen`, vor der Feststellung
+    `none`. -/
 def auflageRechtzeitig (feststellung beginn : Datum) : Option Wertung :=
-  if Datum.lt feststellung giltAb then none
+  if Datum.lt feststellung giltAb || Datum.lt beginn feststellung then none
+  else if Datum.le beginn (feststellung.plusTage 28) then some offen
   else
     let schub := (endeAvgOderArt5 (feststellung.plusTage 28)).spaet - (feststellung.plusTage 28).toTag
     some (if rechtzeitigAvgOderArt5 (feststellung.plusTage 35) beginn = ja then ja
@@ -151,7 +160,7 @@ def anfechtungsbefugt (zustellbevollmaechtigt wahlberechtigtesMitglied : Bool) :
 
 /-- § 28 Abs 2: Anfechtung binnen zwei Wochen nach Verlautbarung. -/
 def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
-  if Datum.lt verlautbarung giltAb then none
+  if Datum.lt verlautbarung giltAb || Datum.lt eingang verlautbarung then none
   else some (rechtzeitigAvgOderArt5 (verlautbarung.plusTage 14) eingang)
 
 /-- § 30 Abs 1: Die erste Sitzung ist binnen acht Tagen nach Ablauf der Anfechtungsfrist oder nach der endgültigen Entscheidung (`ab`)
@@ -161,7 +170,9 @@ def ersteSitzungRechtzeitig (ab einberufen sitzung : Datum) : Option Wertung :=
   if Datum.lt ab giltAb || Datum.lt sitzung einberufen then none
   else
     let abEinberufung := rechtzeitigAvgOderArt5 (einberufen.plusTage 8) sitzung
-    let abFristende := rechtzeitigAvgOderArt5 (ab.plusTage 16) sitzung
+    let schub := (endeAvgOderArt5 (ab.plusTage 8)).spaet - (ab.plusTage 8).toTag
+    let abFristende := if rechtzeitigAvgOderArt5 (ab.plusTage 16) sitzung = ja then ja
+      else if rechtzeitigAvgOderArt5 (ab.plusTage (16 + schub)) sitzung = nein then nein else offen
     some (und (rechtzeitigAvgOderArt5 (ab.plusTage 8) einberufen) (if abEinberufung = abFristende then abEinberufung else offen))
 
 /-- § 30 Abs 5: Ladung spätestens am dritten Tag vor der Sitzung. `erschienenRechtzeitig` heilt den Ladungsmangel für die erschienene Person.
@@ -198,7 +209,8 @@ def ausgeschlossen (betrifftSelbst : Bool) (angehoerigeGrad : Option Nat) : Bool
     | some g => decide (g ≤ 2)
     | none => false)
 
-/-- § 30 Abs 10: Einfache Mehrheit der Stimmen; bei Gleichheit entscheidet die Stimme der Obfrau oder des Obmannes. -/
+/-- § 30 Abs 10: Einfache Mehrheit der Stimmen; bei Gleichheit entscheidet die Stimme der Obfrau oder des Obmannes. Gilt nicht für die
+    Beschlüsse nach Abs 3, § 36 Abs 2 und § 50 Abs 6. -/
 def beschlossen (dafuer dagegen : Nat) (vorsitzDafuer : Bool) : Bool :=
   decide (dagegen < dafuer) || (dafuer == dagegen && decide (0 < dafuer) && vorsitzDafuer)
 
@@ -209,10 +221,15 @@ def aufhebungZulaessig (beschluss am : Datum) : Option Bool :=
 
 /-- § 31 Abs 2 Z 1: Zweimaliges aufeinanderfolgendes unentschuldigtes Fernbleiben von ordnungsgemäß einberufenen Sitzungen gilt als
     Weigerung. `sitzungen` in zeitlicher Folge: `true` = unentschuldigt ferngeblieben. -/
-def giltAlsWeigerung : List Bool → Bool
+def zweimalInFolge : List Bool → Bool
   | true :: true :: _ => true
-  | _ :: rest => giltAlsWeigerung rest
+  | _ :: rest => zweimalInFolge rest
   | [] => false
+
+/-- § 31 Abs 2 Z 1: Satz 1 verlangt, dass sich das Mitglied trotz schriftlicher Aufforderung weigert. **Lesart:** Ohne festgestellte
+    Aufforderung (`aufgefordert`) bleibt das zweimalige Fernbleiben `offen`. -/
+def giltAlsWeigerung (aufgefordert : Bool) (sitzungen : List Bool) : Wertung :=
+  if zweimalInFolge sitzungen then (if aufgefordert then ja else offen) else nein
 
 /-! ## Sätze -/
 
@@ -255,15 +272,17 @@ theorem teilung_mehr_stimmen : stimmen 10000 + stimmen 10000 = 2 ∧ stimmen 200
 /-- § 23 Abs 3 und § 27 Abs 2 Z 1: Wählbar ist, wer am 1. Jänner 2012 geboren ist, bei der Wahl 2030; am 2. Jänner 2012 Geborene nicht.
     Stimmen darf, wer am Tag vor der Wahl 18 ist. -/
 theorem alter_grenzen :
-    waehlbar true ⟨2012, 1, 1⟩ 2030 false = true ∧ waehlbar true ⟨2012, 1, 2⟩ 2030 false = false ∧
-    waehlbar true ⟨1980, 1, 1⟩ 2030 true = false ∧ waehlbar false ⟨1980, 1, 1⟩ 2030 false = false ∧
+    waehlbar true false ⟨2012, 1, 1⟩ 2030 false = true ∧ waehlbar true false ⟨2012, 1, 2⟩ 2030 false = false ∧
+    waehlbar true false ⟨1980, 1, 1⟩ 2030 true = false ∧ waehlbar false false ⟨1980, 1, 1⟩ 2030 false = false ∧
+    waehlbar false true ⟨1980, 1, 1⟩ 2030 false = true ∧
     stimmberechtigt true ⟨2012, 3, 1⟩ ⟨2030, 3, 1⟩ = true ∧ stimmberechtigt true ⟨2012, 3, 2⟩ ⟨2030, 3, 1⟩ = false := by decide +kernel
 
 /-- § 25 Abs 1 und 4: Feststellung am 4. März 2030: die Liste bis 1. April, die Auflage bis 8. April. -/
 theorem wahlliste_fristen :
     listeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ = some ja ∧ listeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ = some nein ∧
     auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 8⟩ = some ja ∧ auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 9⟩ = some nein ∧
-    listeRechtzeitig ⟨2017, 4, 30⟩ ⟨2017, 5, 1⟩ = none := by decide +kernel
+    listeRechtzeitig ⟨2017, 4, 30⟩ ⟨2017, 5, 1⟩ = none ∧
+    auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧ auflageRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 20⟩ = some offen := by decide +kernel
 
 /-- § 26 Abs 1: Ab 28 vollen Zwischentagen sicher, bei 27 offen, bei 26 nicht. -/
 theorem ausschreibung_grenze :
@@ -281,7 +300,8 @@ theorem auflage_nach_feiertag :
     acht Tage rechtzeitig, darum offen. Eine Sitzung vor der Einberufung gibt `none`. -/
 theorem erste_sitzung_lesarten :
     ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 6⟩ ⟨2030, 3, 18⟩ = some offen ∧
-    ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ ⟨2030, 3, 1⟩ = none := by decide +kernel
+    ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ ⟨2030, 3, 1⟩ = none ∧
+    ersteSitzungRechtzeitig ⟨2030, 3, 23⟩ ⟨2030, 3, 25⟩ ⟨2030, 4, 9⟩ = some offen := by decide +kernel
 
 /-- § 26 Abs 2: Wahltag Mittwoch 10. April 2030: der neunte Tag davor ist Montag, der 1. April. Wahltag Dienstag 9. April 2030: Der neunte
     Tag ist Sonntag, der 31. März; Samstag (30. März) noch rechtzeitig, am Sonntag offen. -/
@@ -357,7 +377,7 @@ theorem aufhebung_drei_jahre :
 
 /-- § 31 Abs 2 Z 1: zwei in Folge, nicht zwei mit einer besuchten Sitzung dazwischen. -/
 theorem weigerung_in_folge :
-    giltAlsWeigerung [true, true] = true ∧ giltAlsWeigerung [true, false, true] = false ∧ giltAlsWeigerung [false, true, true] = true ∧
-    giltAlsWeigerung [true] = false := by decide
+    giltAlsWeigerung true [true, true] = ja ∧ giltAlsWeigerung true [true, false, true] = nein ∧
+    giltAlsWeigerung true [false, true, true] = ja ∧ giltAlsWeigerung true [true] = nein ∧ giltAlsWeigerung false [true, true] = offen := by decide
 
 end AustrianLawLean.BgldJagdG.Jagdausschuss

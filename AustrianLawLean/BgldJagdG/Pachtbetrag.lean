@@ -5,7 +5,7 @@ import AustrianLawLean.BgldJagdG.Pacht
 
 Fassung: RIS, Landesrecht Burgenland, geltende Fassung am 28. Dezember 2026. Burgenländisches Jagdgesetz 2017, StF LGBl. Nr. 24/2017,
 Gesetzesnummer 20001124. Dokumentnummern: § 12 (`LBG40018900`), § 47 (`LBG40018935`), § 48 (`LBG40018936`), § 50 (`LBG40026684`,
-seit 4. 7. 2024; davor `LBG40023390`, seit 27. 2. 2021), § 55 (`LBG40018943`), § 57 (`LBG40018945`), § 58 (`LBG40018946`),
+seit 4. 7. 2024; davor `LBG40023390`, seit 27. 2. 2021), § 55 (`LBG40018943`), § 56 (`LBG40018944`), § 57 (`LBG40018945`), § 58 (`LBG40018946`),
 § 170 (`LBG40026698`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
@@ -61,9 +61,9 @@ keine Entscheidung gibt.
 * **Die Schwelle für eine andere Verwendung des Pachtbetrags wurde 2024 leichter erreichbar (`andere_verwendung_alt_neu`):** Vier
   Ja-Stimmen von sechs abgegebenen bei sieben Mitgliedern genügen seit 4. Juli 2024, davor nicht.
 * **Bei der Aufteilung wird nie mehr als der Reinbetrag verteilt (`verteilt_nie_mehr`):** Mit Abrunden auf ganze Cent (**Lesart**) bleibt
-  die Summe der Anteile höchstens der Pachtbetrag abzüglich der Kosten.
+  die Summe der Anteile höchstens der Pachtbetrag abzüglich der Kosten und des nach § 50 Abs 2 gewidmeten Betrags.
 * **Bei Verschulden haftet die frühere Pächterin oder der frühere Pächter für den Ausfall nicht, wenn die Jagd freihändig
-  neu verpachtet wird (`ausfall_freihaendig`);** für die Kosten bis zur Neuverpachtung nach dem Wortlaut des ersten Satzes wohl schon.
+  neu verpachtet wird (`haftung_faelle`);** für die Kosten bis zur Neuverpachtung nach dem Wortlaut des ersten Satzes wohl schon.
 
 ## Nicht modelliert
 
@@ -75,7 +75,7 @@ keine Entscheidung gibt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 47 bis 58 Burgenländisches Jagdgesetz 2017: Kaution, Fälligkeit, Aufteilung des Pachtbetrags, andere Verwendung (Stand 2024), Tod der Pächterin oder des Pächters, Haftung | `verteilt_nie_mehr`, `andere_verwendung_alt_neu`, `ausfall_freihaendig`
+-- Modultabelle: §§ 47 bis 58 Burgenländisches Jagdgesetz 2017: Kaution, Fälligkeit, Aufteilung des Pachtbetrags, andere Verwendung (Stand 2024), Tod der Pächterin oder des Pächters, Haftung | `verteilt_nie_mehr`, `andere_verwendung_alt_neu`, `haftung_faelle`
 
 namespace AustrianLawLean.BgldJagdG.Pachtbetrag
 
@@ -100,16 +100,24 @@ def zweiMonateVorPeriode (beginn : Datum) : Datum :=
 def bisZweiMonateVor (beginn tag : Datum) : Wertung :=
   (Fristfunktion.rueckwaerts.ende (argKalender .offen) (zweiMonateVorPeriode beginn).toTag).rechtzeitig tag.toTag
 
-/-- § 47 Abs 1: Ist die Kaution am Tag `erlag` rechtzeitig? Wird die Anzeige der Verpachtung erst nach diesem Tag rechtswirksam
-    (`wirksam`), läuft eine Frist von zwei Wochen ab dann, sonst gilt dieser Tag. `beginn` ist der erste Tag der neuen Periode. -/
-def kautionRechtzeitig (beginn wirksam erlag : Datum) : Option Wertung :=
-  if Datum.lt wirksam giltAb then none
-  else if Datum.lt (zweiMonateVorPeriode beginn) wirksam then some (rechtzeitigAvgOderArt5 (wirksam.plusTage 14) erlag)
-  else some (bisZweiMonateVor beginn erlag)
+/-- § 47 Abs 1: Ist die Kaution am Tag `erlag` rechtzeitig? Erfolgt die Anzeige der Verpachtung (`angezeigt`) später als zwei Monate vor
+    Beginn, läuft eine Frist von zwei Wochen ab ihrer Rechtswirksamkeit (`wirksam`). Ist sie früher angezeigt, aber erst später wirksam, ist
+    zwischen beiden Fristen `offen`. `beginn` ist der erste Tag der neuen Periode; `none`, wenn `wirksam` vor `angezeigt` liegt. -/
+def kautionRechtzeitig (beginn angezeigt wirksam erlag : Datum) : Option Wertung :=
+  if Datum.lt wirksam giltAb || Datum.lt wirksam angezeigt then none
+  else
+    let termin := bisZweiMonateVor beginn erlag
+    let zweiWochen := rechtzeitigAvgOderArt5 (wirksam.plusTage 14) erlag
+    if Datum.lt (zweiMonateVorPeriode beginn) angezeigt then some zweiWochen
+    else if Datum.lt (zweiMonateVorPeriode beginn) wirksam then some (if termin = zweiWochen then termin else offen)
+    else some termin
 
-/-- § 48 Abs 1: erster Pachtbetrag am Tag `erlag` rechtzeitig (zwei Monate vor Beginn der Periode). -/
-def ersterPachtbetragRechtzeitig (beginn erlag : Datum) : Option Wertung :=
-  if Datum.lt beginn giltAb then none else some (bisZweiMonateVor beginn erlag)
+/-- § 48 Abs 1: erster Pachtbetrag am Tag `erlag` rechtzeitig (zwei Monate vor Beginn der Periode). Kommt die Verpachtung (`verpachtet`) erst
+    nach diesem Tag zustande, sagt der Text nichts: `offen`. -/
+def ersterPachtbetragRechtzeitig (beginn verpachtet erlag : Datum) : Option Wertung :=
+  if Datum.lt beginn giltAb then none
+  else if Datum.lt (zweiMonateVorPeriode beginn) verpachtet then some offen
+  else some (bisZweiMonateVor beginn erlag)
 
 /-- § 48 Abs 1: jeder folgende Pachtbetrag bis 15. Jänner des Jagdjahres. -/
 def folgePachtbetragRechtzeitig (jagdjahr : Nat) (erlag : Datum) : Option Wertung :=
@@ -126,10 +134,11 @@ def kautionZurueck (ablauf tag : Datum) (erfuellt haftungsgrund : Bool) : Option
   if Datum.lt ablauf giltAb then none
   else some (erfuellt && !haftungsgrund && Datum.le (ablauf.plusTage 28) tag)
 
-/-- § 50 Abs 1: zu verteilender Betrag in Cent: Pachtbetrag samt Entgelt nach § 18 Abs 3, abzüglich der Verwaltungskosten. `none`, wenn die
-    Kosten höher sind (dann greifen §§ 45 und 51). -/
-def reinbetrag (pacht entgelt kosten : Nat) : Option Nat :=
-  if pacht + entgelt < kosten then none else some (pacht + entgelt - kosten)
+/-- § 50 Abs 1 und 2: zu verteilender Betrag in Cent: Pachtbetrag samt Entgelt nach § 18 Abs 3, abzüglich der Verwaltungskosten und des nach
+    Abs 2 zweckgebundenen Betrags `gewidmet` (seit 2018 ein Zehntel; die Rundung lässt der Text offen, darum Eingabe; davor 0). `none`, wenn die
+    Abzüge höher sind (dann greifen §§ 45 und 51). -/
+def reinbetrag (pacht entgelt kosten gewidmet : Nat) : Option Nat :=
+  if pacht + entgelt < kosten + gewidmet then none else some (pacht + entgelt - kosten - gewidmet)
 
 /-- § 50 Abs 1 Satz 2: die Flächen (Quadratmeter), die mitzählen; `true` = die Jagd ruht dort nach § 20 Abs 1 und 2. -/
 def mitzaehlend (grundstuecke : List (Nat × Bool)) : List Nat := (grundstuecke.filter fun g => !g.2).map (·.1)
@@ -171,7 +180,8 @@ def behebbar (beginn tag : Datum) (verlaengerung : Nat) : Option Wertung :=
   else some (rechtzeitigAvgOderArt5 (beginn.plusMonate (6 + verlaengerung)) tag)
 
 /-- § 50 Abs 6: Ist die andere Verwendung wirksam beschlossen? `am`: Tag des Beschlusses; `erlag`: Tag des Erlags; `dafuer` von `abgegeben`
-    Stimmen; `hinderung` wie oben; `mitglieder` des Jagdausschusses; `widerspruch` von `flaeche` der sonst Bezugsberechtigten. `none` bei unmöglichen Zahlen oder
+    Stimmen; `hinderung` wie oben; `mitglieder` des Jagdausschusses; `widerspruch` von `flaeche` der sonst Bezugsberechtigten. Geprüft sind nur
+    Mehrheit, Tag und Widerspruch, nicht die Beschlussfähigkeit (§ 30 Abs 5). `none` bei unmöglichen Zahlen oder
     vor dem Inkrafttreten. Ob der Zweck nach Abs 6 Satz 1 vorliegt, prüft die Funktion nicht. -/
 def andereVerwendung (am erlag : Datum) (hinderung : Wertung) (dafuer abgegeben mitglieder widerspruch flaeche : Nat) : Option Wertung :=
   if Datum.lt am giltAb || decide (abgegeben < dafuer) || decide (mitglieder < abgegeben) || decide (flaeche < widerspruch) then none
@@ -192,7 +202,8 @@ def nachlasserklaerungRechtzeitig (tod erklaerung : Datum) : Option Wertung :=
     Wochen nach Kenntnis der Einantwortung). -/
 def erbenerklaerungRechtzeitig (einantwortung erklaerung : Datum) : Option Wertung := zweiWochenRechtzeitig einantwortung erklaerung
 
-/-- § 55 Abs 2 mit § 35 Abs 5: Dürfen alle `erben` auf `flaeche` Quadratmetern eintreten? Ein einzelner Erbe darf immer. -/
+/-- § 55 Abs 2 mit § 35 Abs 5: Lässt die Höchstzahl alle `erben` auf `flaeche` Quadratmetern eintreten? An ihr scheitert ein einzelner Erbe
+    nicht; die Voraussetzungen des § 34 und der Widerspruch des Jagdausschusses (§ 55 Abs 1) sind nicht geprüft. -/
 def alleErbenTreten (flaeche erben : Nat) : Wertung :=
   if erben ≤ 1 || decide (erben ≤ Pacht.hoechstzahlVolle flaeche) then ja
   else if Pacht.hoechstzahlAngefangen flaeche < erben then nein
@@ -227,16 +238,21 @@ def eigenjagdAnzeigeRechtzeitig (abschluss anzeige : Datum) (unterOderWeiter : B
 
 /-- § 47 Abs 1: Die Anzeige wird früh wirksam: bis 31. Oktober 2031 sicher, am 1. November offen. Wird sie erst am 1. Dezember 2031 wirksam: bis 15. Dezember. -/
 theorem kaution_fristen :
-    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 10, 31⟩ = some ja ∧ kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 1⟩ = some offen ∧
-    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 2⟩ = some nein ∧
-    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 15⟩ = some ja ∧ kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 16⟩ = some nein := by
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 6, 2⟩ ⟨2031, 10, 31⟩ = some ja ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 1⟩ = some offen ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 2⟩ = some nein ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 15⟩ = some ja ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 1⟩ ⟨2031, 12, 16⟩ = some nein ∧
+    kautionRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 10, 1⟩ ⟨2031, 11, 26⟩ ⟨2031, 12, 5⟩ = some offen := by
   decide +kernel
 
 /-- § 48 Abs 1: der erste Betrag bis zwei Monate vor Beginn (31. Oktober 2031 sicher, 1. November offen), die folgenden bis 15. Jänner. -/
 theorem pachtbetrag_fristen :
-    ersterPachtbetragRechtzeitig ⟨2032, 2, 1⟩ ⟨2031, 12, 1⟩ = some ja ∧
-    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 10, 31⟩ = some ja ∧ ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 11, 1⟩ = some offen ∧
-    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 11, 2⟩ = some nein ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 2, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 12, 1⟩ = some ja ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 10, 31⟩ = some ja ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 1⟩ = some offen ∧
+    ersterPachtbetragRechtzeitig ⟨2032, 1, 1⟩ ⟨2031, 6, 2⟩ ⟨2031, 11, 2⟩ = some nein ∧
+    ersterPachtbetragRechtzeitig ⟨2030, 1, 1⟩ ⟨2030, 3, 1⟩ ⟨2030, 4, 1⟩ = some offen ∧
     folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 15⟩ = some ja ∧ folgePachtbetragRechtzeitig 2030 ⟨2030, 1, 16⟩ = some nein := by decide +kernel
 
 /-- § 47 Abs 5: zwei Wochen ab der Aufforderung am 4. März 2030. -/
@@ -252,9 +268,9 @@ theorem kaution_rueckgabe :
 
 /-- § 50 Abs 1: Die Verwaltungskosten werden zuerst abgezogen; ruhende Flächen zählen nicht. -/
 theorem verteilung_beispiel :
-    reinbetrag 100000 20000 30000 = some 90000 ∧ reinbetrag 1000 0 1001 = none ∧
+    reinbetrag 100000 20000 30000 10000 = some 80000 ∧ reinbetrag 1000 0 901 100 = none ∧
     mitzaehlend [(10000, false), (50000, true), (20000, false)] = [10000, 20000] ∧
-    anteile 90000 [10000, 20000] = [30000, 60000] := by decide
+    anteile 80000 [10000, 20000] = [26666, 53333] := by decide
 
 /-- Hilfssatz: Die abgerundeten Anteile mal `s` sind höchstens `b` mal die Summe der Flächen. -/
 theorem anteile_summe_mal (b s : Nat) : ∀ l : List Nat, (l.map fun f => anteil b f s).sum * s ≤ b * l.sum
@@ -329,7 +345,8 @@ theorem erben_hoechstzahl :
     alleErbenTreten 2000000 2 = ja ∧ alleErbenTreten 2000000 3 = offen ∧ alleErbenTreten 2000000 4 = nein ∧ alleErbenTreten 100 1 = ja := by
   decide
 
-/-- § 57 Abs 3: Wird nach verschuldeter Auflösung freihändig neu verpachtet, gibt es keine Haftung für den Ausfall. -/
+/-- § 57 Abs 3: Wird nach verschuldeter Auflösung freihändig neu verpachtet, gibt es keine Haftung für den Ausfall (ausgewiesen: folgt aus der
+    Definition). -/
 theorem ausfall_freihaendig (kosten ausfall : Nat) : (haftungNachAufloesung true true kosten ausfall).ausfall = 0 := rfl
 
 theorem haftung_faelle :
