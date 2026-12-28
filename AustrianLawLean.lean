@@ -2774,6 +2774,7 @@ import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.ZivildienstAustritt
 import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
+import AustrianLawLean.Fragen.ZiviltechnikerAusuebung
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
@@ -6811,7 +6812,12 @@ import AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 import AustrianLawLean.ZPO.ZustellungZivilprozess
+import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.ZTG.Befugnis
+import AustrianLawLean.ZTG.Disziplinar
+import AustrianLawLean.ZTG.Erloeschen
+import AustrianLawLean.ZTG.Gesellschaft
+import AustrianLawLean.ZTG.Kammer
 import AustrianLawLean.ZustG.Ausland
 import AustrianLawLean.ZustG.ElektronischeZustellung
 import AustrianLawLean.ZustG.Empfaenger
