@@ -54,9 +54,10 @@ Inkrafttreten sagt die Datei nichts.
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 im RIS (Suchwort „Kindergartenverordnung“; Norm „Wiener Kindergartengesetz“ und
-„KindergartenG Wien 2019 §11“ beim VwGH ohne Treffer). Zur Bewilligung, zu den Auflagen, Meldungen und zum Antrag (§§ 5 bis 8, 10)
-ist keine gelesene Entscheidung gefunden. Das Landesverwaltungsgericht Wien hat eine Entscheidung zum Trägerwechsel
-(VGW-101/073/13330/2017) veröffentlicht, die **nicht gelesen** wurde.
+‚KindergartenG Wien 2019 §11‘ beim VwGH ohne Treffer). Zur Bewilligung, zu den Auflagen, Meldungen und zum Antrag (§§ 5 bis 8, 10)
+ist eine Entscheidung zum Trägerwechsel gelesen: **LVwG Wien 27. 4. 2018, VGW-101/073/13330/2017**
+(ECLI:AT:LVWGWI:2018:VGW.101.073.13330.2017) lässt die Untersagung nach § 8 Abs 2 bestehen, weil dem Obmann des neuen Trägers die
+Eignung nach § 3 Abs 4 WKGVO fehlte. Das wendet den Wortlaut an (`traegerwechsel`, `WrKGG.Verordnung.geeignet`).
 
 ## Befunde
 

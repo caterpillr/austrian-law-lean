@@ -49,18 +49,23 @@ Funktionen zu § 4 nichts.
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 im RIS (Suchwort „Kindergartenverordnung“: VwGH drei, VfGH keine, Landesverwaltungsgericht
-Wien vier Entscheidungen; Norm „KindergartenG Wien 2019 §11“ beim VwGH ohne Treffer).
+Wien vier Entscheidungen; Norm ‚KindergartenG Wien 2019 §11‘ beim VwGH ohne Treffer).
 
 * **LVwG Wien 21. 9. 2020, VGW-122/008/403/2020** (ECLI:AT:LVWGWI:2020:VGW.122.008.403.2020): Bei Z 2 hat die Behörde eine
   angemessene Frist zur Mängelbehebung zu setzen; eine Frist von rund eineinhalb Jahren für eine fehlende Leitung war angemessen.
   Der Widerrufsgrund der Z 4 lag nicht vor, weil die beanstandeten Auflagen inzwischen erfüllt wurden: `Grund.auflagenVerstoss`
-  meint deshalb einen Verstoß, der im Zeitpunkt der Entscheidung noch besteht (**Lesart** dieser einen Entscheidung). Die
+  meint deshalb einen Verstoß, der im maßgeblichen Zeitpunkt noch besteht (**Lesart**). Die
   Aussage zu Z 4 steht dort nur der Vollständigkeit halber; die Revision wurde zurückgewiesen (VwGH 5. 11. 2020,
   Ra 2020/10/0146, laut Anmerkung im RIS; nicht gelesen).
+* **LVwG Wien 6. 10. 2015, VGW-101/056/8034/2015** (ECLI:AT:LVWGWI:2015:VGW.101.056.8034.2015): § 11 sieht kein gelinderes Mittel
+  vor, der Widerruf ist verpflichtend; ob eine Frist zur Behebung angemessen war, wird je Mangel geprüft.
+* **LVwG Wien 11. 2. 2020, VGW-122/043/11295/2018** (ECLI:AT:LVWGWI:2020:VGW.122.043.11295.2018): Z 2 verlangt einen Auftrag zur
+  Mängelbehebung mit angemessener Frist, Z 4 führt ohne ihn zum Widerruf; Mängel ohne Behebungsauftrag blieben außer Betracht. Ein
+  Auflagenverstoß, der bei Erlassung des Bescheides nicht mehr bestand, trug den Widerruf nicht. Auf welchen Zeitpunkt es bei Z 4
+  ankommt (Bescheid oder Entscheidung des Gerichts), ist höchstgerichtlich nicht geklärt.
 * **VwGH 11. 11. 2022, Ro 2020/10/0036** und **5. 11. 2020, Ra 2020/10/0060** betreffen den Widerruf nach § 11, heben aber wegen
   des Verfahrens auf (Berichtigung des mündlich verkündeten Erkenntnisses); auf welchen Zeitpunkt ein Widerrufsgrund zu beurteilen
   ist, entscheiden sie nicht.
-* Nicht gelesen: VGW-122/043/11295/2018 und VGW-101/056/8034/2015 (beide Schließung und Widerruf).
 
 ## Befunde
 
@@ -96,9 +101,10 @@ inductive Behebung where
   /-- Sofort (Z 1) bzw. innerhalb der gesetzten Frist (Z 2, 3) behoben; verspätete Behebung zählt als `unterblieben`
       (**Lesart**, gestützt auf VGW-122/008/403/2020). -/
   | behoben
-  /-- Die vom Magistrat gesetzte Frist läuft noch. -/
+  /-- Die vom Magistrat gesetzte angemessene Frist läuft noch, oder es wurde noch keine angemessene Frist gesetzt (Z 2, 3;
+      VGW-122/043/11295/2018). -/
   | fristLaeuft
-  /-- Nicht behoben: sofort nicht behoben bzw. die Frist ist fruchtlos abgelaufen. -/
+  /-- Nicht behoben: sofort nicht behoben (Z 1) bzw. eine angemessene Frist ist fruchtlos abgelaufen (Z 2, 3). -/
   | unterblieben
   deriving DecidableEq, Repr
 
