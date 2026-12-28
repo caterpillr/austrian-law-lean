@@ -62,6 +62,10 @@ steht so in der Fassung ab 3. Dezember 2026 und in der unmittelbar vorigen (`NOR
 
 * @nicht-modelliert 10010057/p35/abs1: Vorprüfungstermine, durch Verordnung und Schulbehörde festzulegen.
 * @nicht-modelliert 10010057/p35/abs2: Prüfungsfenster in Wochen des Schuljahres nach Schulzeitrecht, mit Verordnungsabweichung.
+* @nicht-modelliert 10010057/p35/abs4/satz1: Einleitung; die Termine legen Behörde, Schulleitung und Regierungsmitglied fest.
+* @nicht-modelliert 10010057/p35/abs4/z1: Wer den Abgabetermin festlegt.
+* @nicht-modelliert 10010057/p35/abs4/z2: Wer die Klausurtermine festlegt.
+* @nicht-modelliert 10010057/p35/abs4/z3: Wer die mündlichen Termine festlegt.
 * @nicht-modelliert 10010057/p35/abs4a: Ersatztermin durch Verordnung der Schulbehörde.
 * @nicht-modelliert 10010057/p35/abs5: Wiederantritt im selben Termin nur nach organisatorischer Möglichkeit.
 * @nicht-modelliert 10010057/p38/abs1: Zuständigkeit für die Beurteilung in der Vorprüfung.
