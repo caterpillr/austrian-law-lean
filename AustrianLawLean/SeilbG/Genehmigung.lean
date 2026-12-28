@@ -27,8 +27,13 @@ Zitate (Wortlaut RIS):
 Modelliert ist der Text ab dem 1. Dezember 2018 (BGBl. I Nr. 79/2018). Gelesene Unterschiede der früheren Fassungen: § 22 in
 der Fassung 2007 bis 2018 (`NOR40092124`) enthielt die beiden Fälle der Unzuverlässigkeit nicht; § 56 Abs 1 (`NOR40046184`)
 verlangte für das Entfallen der Bewilligung keine fachkundige Beurteilung; § 53 (`NOR40046181`) hatte denselben Abstand von
-zwölf Metern. `gefaehrdungsbereichZum` rechnet die alte Fassung des § 56, `bedenkenZum` gibt vorher `none`. Für die §§ 18,
+zwölf Metern, nannte aber nur ‚Anlagen‘, nicht auch ‚Bauwerke‘. `gefaehrdungsbereichZum` rechnet die alte Fassung des § 56, `bedenkenZum` gibt vorher `none`. Für die §§ 18,
 20, 23, 24 und 38 sind die früheren Fassungen nicht gelesen.
+
+## Rechtsprechung
+
+VwGH, Normsuche ‚SeilbG 2003 §‘ 22, 53 und 56 (28. Dezember 2026): keine Treffer; Volltextsuche ‚Bauverbotsbereich Seilbahn‘:
+sechs Treffer, Texte nicht gelesen (eine Rechtssatzsuche dazu ohne Treffer). Zu den §§ 18 bis 20, 23, 24, 38 und 43 nicht gesucht.
 
 ## Befunde
 
@@ -46,7 +51,9 @@ zwölf Metern. `gefaehrdungsbereichZum` rechnet die alte Fassung des § 56, `bed
   die Verzeichnisse nach § 20 Abs 1 (Führung durch den Bundesminister), § 29 (Neuerteilung).
 * Die Ausnahme vom Bauverbot nach § 54 Satz 1 (Ermessen: ‚kann‘) ist nur als Befugnis der Behörde geführt.
 * Die Verletzung von § 55 (Gefährdungsbereich ohne bezifferten Abstand) ist Tatfrage.
-* Die älteren Fassungen außer § 56 (siehe „Geltungsbeginn“).
+* Die älteren Fassungen außer § 56 (siehe ‚Geltungsbeginn‘).
+* Erleichterungen nach § 111 durch Verordnung für nicht öffentliche Seilbahnen (§ 53) und Schlepplifte (§§ 17, 18, 36): nicht
+  gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,30 +118,33 @@ theorem genehmigungsfrei_faelle :
 
 /-- § 18 Abs 3: Die Änderung eines Sicherheitsbauteiles ist frei, wenn die Analyse einer Person nach § 20 die vier Punkte der Z 1
 bestätigt, die Behörde informiert ist (Z 2) und die Leitung stimmt (Z 3). `behoerdeVerlangtVerfahren`: Die Behörde hat nach Z 2
-ein Genehmigungsverfahren verlangt. -/
-def sicherheitsbauteilFrei (erfuelltUnion beschraenkt keineRueckwirkung keinBrandschutz analyseP20 informiert
+ein Genehmigungsverfahren verlangt. `p19Erfuellt`: die weiteren Voraussetzungen des § 19 (für Baumaßnahmen nach § 18). -/
+def sicherheitsbauteilFrei (p19Erfuellt erfuelltUnion beschraenkt keineRueckwirkung keinBrandschutz analyseP20 informiert
     behoerdeVerlangtVerfahren leitungP20 : Bool) : Bool :=
-  analyseP20 && erfuelltUnion && beschraenkt && keineRueckwirkung && keinBrandschutz && informiert &&
+  p19Erfuellt && analyseP20 && erfuelltUnion && beschraenkt && keineRueckwirkung && keinBrandschutz && informiert &&
     !behoerdeVerlangtVerfahren && leitungP20
 
 /-- § 18 Abs 3: alles muss erfüllt sein; die Behörde kann die Maßnahme einem Verfahren unterwerfen. -/
 theorem sicherheitsbauteil_faelle :
-    sicherheitsbauteilFrei true true true true true true false true = true ∧
-    sicherheitsbauteilFrei true true true false true true false true = false ∧
-    sicherheitsbauteilFrei true true false true true true false true = false ∧
-    sicherheitsbauteilFrei true false true true true true false true = false ∧
-    sicherheitsbauteilFrei false true true true true true false true = false ∧
-    sicherheitsbauteilFrei true true true true false true false true = false ∧
-    sicherheitsbauteilFrei true true true true true false false true = false ∧
-    sicherheitsbauteilFrei true true true true true true true true = false ∧
-    sicherheitsbauteilFrei true true true true true true false false = false := by decide
+    sicherheitsbauteilFrei true true true true true true true false true = true ∧
+    sicherheitsbauteilFrei false true true true true true true false true = false ∧
+    sicherheitsbauteilFrei true true true true false true true false true = false ∧
+    sicherheitsbauteilFrei true true true false true true true false true = false ∧
+    sicherheitsbauteilFrei true true false true true true true false true = false ∧
+    sicherheitsbauteilFrei true false true true true true true false true = false ∧
+    sicherheitsbauteilFrei true true true true true false true false true = false ∧
+    sicherheitsbauteilFrei true true true true true true false false true = false ∧
+    sicherheitsbauteilFrei true true true true true true true true true = false ∧
+    sicherheitsbauteilFrei true true true true true true true false false = false := by decide
 
 /-- § 20 Abs 1 und 2: die Voraussetzungen für das Verzeichnis. `praxisMonate`: Erfahrung bei Projektierung, Bau oder Betrieb
-(Z 2, mindestens zwei Jahre). Ziviltechniker einschlägiger Fachgebiete erfüllen sie im Rahmen ihrer Befugnis jedenfalls. -/
+von Seilbahnen nach § 2 Abs 2 Z 1 und 2 bei einem inländischen Unternehmen oder einem gleichzuhaltenden (EU, EWR, Schweiz mit
+gleichwertigem Sicherheitsstandard), mindestens zwei Jahre (Z 2). Ziviltechniker einschlägiger Fachgebiete erfüllen die
+Voraussetzungen des Abs 1 jedenfalls; Bedenken gegen Verlässlichkeit oder Eignung bleiben auch bei ihnen zu prüfen (Lesart:
+‚Voraussetzungen‘ meint Z 1 bis 3). -/
 def erfuelltP20 (ziviltechnikerEinschlaegig studium : Bool) (praxisMonate : Nat) (vorschriftenkenntnis : Bool)
     (bedenken : Wertung) : Wertung :=
-  if ziviltechnikerEinschlaegig then .ja
-  else if studium && decide (24 ≤ praxisMonate) && vorschriftenkenntnis then bedenken.nicht
+  if ziviltechnikerEinschlaegig || (studium && decide (24 ≤ praxisMonate) && vorschriftenkenntnis) then bedenken.nicht
   else .nein
 
 /-- § 20 Abs 1 Z 2: die Grenze liegt bei 24 Monaten. -/
@@ -142,7 +152,7 @@ theorem p20_grenzen :
     erfuelltP20 false true 24 true .nein = .ja ∧ erfuelltP20 false true 23 true .nein = .nein ∧
     erfuelltP20 false false 60 true .nein = .nein ∧ erfuelltP20 false true 24 false .nein = .nein ∧
     erfuelltP20 false true 24 true .ja = .nein ∧ erfuelltP20 false true 24 true .offen = .offen ∧
-    erfuelltP20 true false 0 false .offen = .ja := by decide
+    erfuelltP20 true false 0 false .nein = .ja ∧ erfuelltP20 true false 0 false .ja = .nein := by decide
 
 /-! ## Konzession (§§ 22, 23, 24) -/
 
@@ -200,9 +210,9 @@ def stellungnahmefristZulaessig (tage : Nat) : Bool := decide (tage ≤ 21)
 example : stellungnahmefristZulaessig 21 = true ∧ stellungnahmefristZulaessig 22 = false := by decide
 
 /-- § 24 Abs 1 Z 10: Die Strafregisterbescheinigung darf höchstens drei Monate alt sein. `antrag` ist der Tag des Antrags
-(Lesart: auf ihn bezieht sich ‚zurückliegen‘). -/
+(Lesart: auf ihn bezieht sich ‚zurückliegen‘). Es ist ein Alter, keine Handlungsfrist: Der Tag rückt nicht. -/
 def bescheinigungAktuell (ausgestellt antrag : Datum) : Bool :=
-  Datum.le antrag (ausgestellt.plusMonate 3)
+  Datum.le ausgestellt antrag && Datum.le antrag (ausgestellt.plusMonate 3)
 
 /-- § 24 Abs 1 Z 10: am Tag drei Monate danach noch, einen Tag später nicht. -/
 theorem bescheinigung_grenzen :
@@ -212,23 +222,28 @@ theorem bescheinigung_grenzen :
 
 /-! ## Bauverfahren (§§ 38, 43 Abs 1) -/
 
-/-- § 38: Auflagedauer des Bauentwurfes in Tagen: mindestens 14, mit Abkürzung aus öffentlichen Interessen mindestens 7. -/
-def auflageAusreichend (tage : Nat) (abkuerzungGeboten : Bool) : Bool :=
-  decide (14 ≤ tage) || (abkuerzungGeboten && decide (7 ≤ tage))
+/-- § 38: Auflagedauer des Bauentwurfes in Tagen: mindestens 14; hat die Behörde aus öffentlichen Interessen abgekürzt (‚kann‘),
+mindestens 7. -/
+def auflageAusreichend (tage : Nat) (abkuerzungGeboten behoerdeHatAbgekuerzt : Bool) : Bool :=
+  decide (14 ≤ tage) || (abkuerzungGeboten && behoerdeHatAbgekuerzt && decide (7 ≤ tage))
 
-/-- § 38: beide Untergrenzen. -/
+/-- § 38: beide Untergrenzen; ohne tatsächliche Abkürzung bleiben 14 Tage. -/
 theorem auflage_grenzen :
-    auflageAusreichend 14 false = true ∧ auflageAusreichend 13 false = false ∧ auflageAusreichend 7 true = true ∧
-    auflageAusreichend 6 true = false ∧ auflageAusreichend 7 false = false := by decide
+    auflageAusreichend 14 false false = true ∧ auflageAusreichend 13 false false = false ∧
+    auflageAusreichend 7 true true = true ∧ auflageAusreichend 6 true true = false ∧
+    auflageAusreichend 7 true false = false ∧ auflageAusreichend 7 false true = false := by decide
 
-/-- § 43 Abs 1: Bauarbeiten vor Erteilung der Baugenehmigung sind unzulässig. `genehmigt` ist der Tag der Erteilung. -/
-def baubeginnZulaessig (genehmigt : Option Datum) (beginn : Datum) : Bool :=
-  match genehmigt with
-  | none => false
-  | some g => Datum.le g beginn
+/-- § 43 Abs 1: Bauarbeiten vor Erteilung der Baugenehmigung sind unzulässig. `genehmigt` ist der Tag der Erteilung;
+`genehmigungsfreiP18` sind Vorhaben, die keine Baugenehmigung brauchen (§§ 17, 18). -/
+def baubeginnZulaessig (genehmigungsfreiP18 : Bool) (genehmigt : Option Datum) (beginn : Datum) : Bool :=
+  genehmigungsfreiP18 ||
+    match genehmigt with
+    | none => false
+    | some g => Datum.le g beginn
 
-example : baubeginnZulaessig (some ⟨2030, 5, 1⟩) ⟨2030, 5, 1⟩ = true ∧ baubeginnZulaessig (some ⟨2030, 5, 1⟩) ⟨2030, 4, 30⟩ = false ∧
-    baubeginnZulaessig none ⟨2030, 5, 1⟩ = false := by decide +kernel
+example : baubeginnZulaessig false (some ⟨2030, 5, 1⟩) ⟨2030, 5, 1⟩ = true ∧
+    baubeginnZulaessig false (some ⟨2030, 5, 1⟩) ⟨2030, 4, 30⟩ = false ∧
+    baubeginnZulaessig false none ⟨2030, 5, 1⟩ = false ∧ baubeginnZulaessig true none ⟨2030, 5, 1⟩ = true := by decide +kernel
 
 /-! ## Bauverbots- und Gefährdungsbereich (§§ 53, 54, 56) -/
 
@@ -244,7 +259,8 @@ theorem bauverbot_grenzen : imBauverbotsbereich 1200 = true ∧ imBauverbotsbere
 inductive Bauverbot where
   /-- Außerhalb des Bereichs: § 53 verbietet nicht. -/
   | nichtBetroffen
-  /-- § 54 Satz 2: Einigung und Bestätigung, keine Bewilligung nötig. -/
+  /-- § 54 Satz 2: Einigung und Bestätigung, keine Ausnahmebewilligung vom Bauverbot nötig; eine Bewilligung nach § 56 im
+  Gefährdungsbereich oder nach anderen Gesetzen bleibt davon unberührt. -/
   | ohneBewilligungZulaessig
   /-- § 54 Satz 1: mit Bewilligung der Behörde. -/
   | zulaessigMitBewilligung
@@ -307,23 +323,25 @@ def bescheinigungZum (ausgestellt antrag : Datum) : Option Bool :=
   if geltend antrag then some (bescheinigungAktuell ausgestellt antrag) else none
 
 /-- § 38 am Stichtag. -/
-def auflageZum (stichtag : Datum) (tage : Nat) (abkuerzungGeboten : Bool) : Option Bool :=
-  if geltend stichtag then some (auflageAusreichend tage abkuerzungGeboten) else none
+def auflageZum (stichtag : Datum) (tage : Nat) (abkuerzungGeboten behoerdeHatAbgekuerzt : Bool) : Option Bool :=
+  if geltend stichtag then some (auflageAusreichend tage abkuerzungGeboten behoerdeHatAbgekuerzt) else none
 
-/-- § 56 Abs 1 am Stichtag (Tag der Bauausführung oder Lagerung): vor dem 1. Dezember 2018 ohne die Bedingung der
-fachkundigen Beurteilung (`NOR40046184`). -/
+/-- § 56 Abs 1 am Stichtag (Tag der Bauausführung oder Lagerung): vom 22. November 2003 bis 30. November 2018 ohne die
+Bedingung der fachkundigen Beurteilung (`NOR40046184`); davor `none`. -/
 def gefaehrdungsbereichZum (stichtag : Datum) (bauwerkOderAnlage gefaehrdungMoeglich andereBewilligung parteistellung
-    einwendungenBeruecksichtigt fachkundigBeurteilt : Bool) : Bool :=
-  bewilligungGefaehrdungsbereichNoetig bauwerkOderAnlage gefaehrdungMoeglich andereBewilligung parteistellung
-    einwendungenBeruecksichtigt (fachkundigBeurteilt || !geltend stichtag)
+    einwendungenBeruecksichtigt fachkundigBeurteilt : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2003, 11, 22⟩ then none
+  else some (bewilligungGefaehrdungsbereichNoetig bauwerkOderAnlage gefaehrdungMoeglich andereBewilligung parteistellung
+    einwendungenBeruecksichtigt (fachkundigBeurteilt || !geltend stichtag))
 
 /-- Die Grenze liegt am 1. Dezember 2018. -/
 theorem geltung_grenzen :
-    gefaehrdungsbereichZum ⟨2018, 11, 30⟩ true true true true true false = false ∧
-    gefaehrdungsbereichZum ⟨2018, 12, 1⟩ true true true true true false = true ∧
+    gefaehrdungsbereichZum ⟨2018, 11, 30⟩ true true true true true false = some false ∧
+    gefaehrdungsbereichZum ⟨2018, 12, 1⟩ true true true true true false = some true ∧
+    gefaehrdungsbereichZum ⟨2003, 11, 21⟩ true true true true true false = none ∧
     bedenkenZum ⟨2018, 11, 30⟩ [] true .offen = none ∧ bedenkenZum ⟨2018, 12, 1⟩ [] true .offen = some .ja ∧
     genehmigungsfreiZum ⟨2018, 11, 30⟩ musterVorhaben = none ∧ genehmigungsfreiZum ⟨2030, 1, 1⟩ musterVorhaben = some .ja ∧
-    konzessionZum ⟨2018, 11, 30⟩ .nein .nein .nein = none ∧ auflageZum ⟨2030, 1, 1⟩ 14 false = some true ∧
+    konzessionZum ⟨2018, 11, 30⟩ .nein .nein .nein = none ∧ auflageZum ⟨2030, 1, 1⟩ 14 false false = some true ∧
     bescheinigungZum ⟨2018, 10, 1⟩ ⟨2018, 11, 30⟩ = none := by decide +kernel
 
 end AustrianLawLean.SeilbG.Genehmigung

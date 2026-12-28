@@ -20,6 +20,10 @@ Zitate (Wortlaut RIS):
 * **§ 114 in der Fassung bis 30. November 2018 (`NOR40046242`):** „mit einer Geldstrafe bis zu 10 000 €, zu bestrafen.“
 * **§ 122 Abs 1:** „Die Strafbestimmungen gemäß Abschnitt 20 dieses Bundesgesetzes sind ab 3. Mai 2004 anzuwenden.“
 
+## Rechtsprechung
+
+VwGH, Normsuche ‚SeilbG 2003 §‘ 113 und 114 (28. Dezember 2026): keine Treffer. Zu den §§ 115 und 116 nicht gesucht.
+
 ## Befunde
 
 * **Strafrahmen seit 1. Dezember 2018 höher (`strafrahmen_alt`):** Für den Betrieb ohne Bewilligung stieg der Rahmen von 10 000 auf
@@ -50,8 +54,10 @@ open AustrianLawLean.Grundlagen (Datum)
 inductive Uebertretung where
   /-- § 113 Abs 1: §§ 53, 55, 56, 106, 107, 108. -/
   | anrainerOderFahrgast
-  /-- § 113 Abs 2: Organ oder Bediensteter gegen Pflichten des Unternehmens, Verordnungen, Betriebsvorschrift, Anordnungen. -/
+  /-- § 113 Abs 2: Organ oder Bediensteter gegen Pflichten des Unternehmens, Betriebsvorschrift oder Anordnungen. -/
   | unternehmensPflicht
+  /-- § 113 Abs 2: Organ oder Bediensteter gegen Verordnungen oder darauf gestützte Anordnungen (erst seit 14. November 2007). -/
+  | verordnungsVerstoss
   /-- § 114 Abs 1: Bau, Änderung oder Betrieb ohne Baugenehmigung oder Betriebsbewilligung. -/
   | ohneBewilligung
   /-- § 114 Abs 2 erster Fall: Einstellung ohne Genehmigung nach § 90 länger als ein halbes Jahr. -/
@@ -68,6 +74,7 @@ inductive Uebertretung where
 def hoechststrafeCent : Uebertretung → Nat
   | .anrainerOderFahrgast => 300000
   | .unternehmensPflicht => 1500000
+  | .verordnungsVerstoss => 1500000
   | .ohneBewilligung => 2000000
   | .einstellung => 2000000
   | .beseitigung => 2000000
@@ -90,6 +97,7 @@ inductive Rahmen where
 def rahmenAlt : Uebertretung → Rahmen
   | .anrainerOderFahrgast => .bisCent 300000
   | .unternehmensPflicht => .bisCentNachErmahnung 800000
+  | .verordnungsVerstoss => .bisCentNachErmahnung 800000
   | .ohneBewilligung => .bisCent 1000000
   | .einstellung => .keinTatbestand
   | .beseitigung => .keinTatbestand
@@ -97,9 +105,11 @@ def rahmenAlt : Uebertretung → Rahmen
   | .wirtschaftsakteur => .nichtModelliert
 
 /-- §§ 113 bis 116 nach dem Tattag (§ 1 Abs 2 VStG: Es gilt das Recht zur Zeit der Tat). Die Pflicht zur Generalrevision
-(§ 49a) kam erst 2018; für frühere Tattage meint `ueberpruefungsPflicht` die §§ 49 und 51. -/
+(§ 49a) gilt erst seit dem 1. November 2024 (§ 122 Abs 4 Z 2); für frühere Tattage meint `ueberpruefungsPflicht` die §§ 49
+und 51. Die Fassung des § 113 Abs 2 bis 13. November 2007 (`NOR40046241`) nannte Verordnungen nicht. -/
 def strafrahmen (u : Uebertretung) (tattag : Datum) : Rahmen :=
   if Datum.lt tattag ⟨2004, 5, 3⟩ then .nichtModelliert
+  else if u = .verordnungsVerstoss && Datum.lt tattag ⟨2007, 11, 14⟩ then .keinTatbestand
   else if Datum.lt tattag ⟨2018, 12, 1⟩ then rahmenAlt u
   else .bisCent (hoechststrafeCent u)
 
@@ -120,32 +130,37 @@ theorem strafrahmen_alt :
     strafrahmen .ohneBewilligung ⟨2018, 12, 1⟩ = .bisCent 2000000 ∧
     strafrahmen .unternehmensPflicht ⟨2018, 11, 30⟩ = .bisCentNachErmahnung 800000 ∧
     strafrahmen .ueberpruefungsPflicht ⟨2018, 11, 30⟩ = .bisCent 1000000 ∧
-    strafrahmen .einstellung ⟨2018, 11, 30⟩ = .keinTatbestand := by decide +kernel
+    strafrahmen .einstellung ⟨2018, 11, 30⟩ = .keinTatbestand ∧
+    strafrahmen .verordnungsVerstoss ⟨2007, 11, 13⟩ = .keinTatbestand ∧
+    strafrahmen .verordnungsVerstoss ⟨2007, 11, 14⟩ = .bisCentNachErmahnung 800000 := by decide +kernel
 
-/-- § 114 Abs 2 (ab 1. Dezember 2018): Strafbar ist das Einstellen ohne Genehmigung erst, wenn es länger als ein halbes Jahr dauert. `wiederaufnahme =
-none`: noch eingestellt am Tag `heute`. -/
+/-- § 114 Abs 2 (ab 1. Dezember 2018): Strafbar ist das Einstellen ohne Genehmigung erst, wenn es länger als ein halbes Jahr
+dauert. `wiederaufnahme = none`: noch eingestellt am Tag `heute`. Die Genehmigung nach § 90 gibt es nur für öffentliche
+Seilbahnen. -/
 def einstellungStrafbar (beginn : Datum) (wiederaufnahme : Option Datum) (heute : Datum) (genehmigtP90 : Bool) : Bool :=
   !genehmigtP90 && Datum.lt (beginn.plusMonate 6) (wiederaufnahme.getD heute)
 
-/-- § 114 Abs 2 mit Geltungsbeginn: Endete die Einstellung vor dem 1. Dezember 2018, gab es den Tatbestand nicht; dauerte sie
-über diesen Tag hinaus, entscheidet das Modell nicht. -/
-def einstellungStrafbarZum (beginn : Datum) (wiederaufnahme : Option Datum) (heute : Datum) (genehmigtP90 : Bool) : Option Bool :=
-  if Datum.lt (wiederaufnahme.getD heute) ⟨2018, 12, 1⟩ then some false
+/-- § 114 Abs 2 mit Geltungsbeginn und Anwendungsbereich. Nicht öffentliche Anlagen (Schlepplifte, Werksverkehr): `none`, weil
+§ 90 nur die öffentliche Seilbahn nennt und sie keine Betriebspflicht haben (§ 6 Abs 1). Endete die Einstellung vor dem
+1. Dezember 2018, gab es den Tatbestand nicht; begann sie davor und dauerte darüber hinaus, entscheidet das Modell nicht. -/
+def einstellungStrafbarZum (oeffentlich : Bool) (beginn : Datum) (wiederaufnahme : Option Datum) (heute : Datum)
+    (genehmigtP90 : Bool) : Option Bool :=
+  if !oeffentlich then none
+  else if Datum.lt (wiederaufnahme.getD heute) ⟨2018, 12, 1⟩ then some false
   else if Datum.lt beginn ⟨2018, 12, 1⟩ then none
   else some (einstellungStrafbar beginn wiederaufnahme heute genehmigtP90)
-
-example : einstellungStrafbarZum ⟨2015, 1, 1⟩ (some ⟨2016, 1, 1⟩) ⟨2030, 1, 1⟩ false = some false ∧
-    einstellungStrafbarZum ⟨2018, 11, 30⟩ none ⟨2030, 1, 1⟩ false = none ∧
-    einstellungStrafbarZum ⟨2018, 12, 1⟩ none ⟨2019, 6, 2⟩ false = some true := by decide +kernel
 
 /-- § 114 Abs 2: genau dann strafbar, wenn ohne Genehmigung und die Einstellung über den Tag sechs Monate nach Beginn hinausgeht. -/
 theorem einstellung_strafbar_gdw (beginn : Datum) (w : Option Datum) (heute : Datum) (g : Bool) :
     einstellungStrafbar beginn w heute g = true ↔ g = false ∧ Datum.lt (beginn.plusMonate 6) (w.getD heute) = true := by
   cases g <;> simp [einstellungStrafbar]
 
-example : einstellungStrafbar ⟨2030, 1, 15⟩ none ⟨2030, 7, 15⟩ false = false ∧
-    einstellungStrafbar ⟨2030, 1, 15⟩ none ⟨2030, 7, 16⟩ false = true ∧
-    einstellungStrafbar ⟨2030, 1, 15⟩ (some ⟨2030, 3, 1⟩) ⟨2040, 1, 1⟩ false = false ∧
-    einstellungStrafbar ⟨2030, 1, 15⟩ none ⟨2040, 1, 1⟩ true = false := by decide +kernel
+example : einstellungStrafbarZum true ⟨2030, 1, 15⟩ none ⟨2030, 7, 15⟩ false = some false ∧
+    einstellungStrafbarZum true ⟨2030, 1, 15⟩ none ⟨2030, 7, 16⟩ false = some true ∧
+    einstellungStrafbarZum false ⟨2030, 1, 15⟩ none ⟨2030, 12, 1⟩ false = none ∧
+    einstellungStrafbarZum true ⟨2030, 1, 15⟩ (some ⟨2030, 3, 1⟩) ⟨2040, 1, 1⟩ false = some false ∧
+    einstellungStrafbarZum true ⟨2030, 1, 15⟩ none ⟨2040, 1, 1⟩ true = some false ∧
+    einstellungStrafbarZum true ⟨2015, 1, 1⟩ (some ⟨2016, 1, 1⟩) ⟨2030, 1, 1⟩ false = some false ∧
+    einstellungStrafbarZum true ⟨2018, 11, 30⟩ none ⟨2030, 1, 1⟩ false = none := by decide +kernel
 
 end AustrianLawLean.SeilbG.Strafen
