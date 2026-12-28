@@ -14,8 +14,8 @@ namespace AustrianLawLean.Fragen.Gewebebank
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open GSG.Gewebebank in
-/-- **Frage:** Ich bin Ärztin in Österreich und habe schon vor dem Studienabschluss zwei Jahre in einer Gewebebank
-mitgearbeitet. Kann ich deshalb dort die verantwortliche Person werden?
+/-- **Frage:** Sie sind Ärztin in Österreich und haben schon vor dem Studienabschluss zwei Jahre in einer Gewebebank
+mitgearbeitet. Können Sie deshalb dort die verantwortliche Person werden?
 **Antwort:** Nein. Die zwei Jahre müssen nach Ihrem Studienabschluss liegen (§ 9 Abs 2 GSG). -/
 theorem frage_praxis_vor_abschluss :
     qualifiziert ⟨true, false, ⟨2022, 7, 1⟩⟩ ⟨⟨2020, 1, 1⟩, ⟨2021, 12, 31⟩, true⟩ = false := by decide +kernel
