@@ -52,9 +52,10 @@ theorem frage_krankengeld_ausgeschoepft :
 
 open ASVG.Wiedereingliederung143d in
 /-- **Frage:** Sie fangen in Österreich nach langer Krankheit in Teilzeit an. Bekommen Sie zum Lohn noch Geld von der Kasse?
-    **Antwort:** Ja, wenn die Wiedereingliederungsteilzeit wirksam vereinbart und vorher bewilligt ist. Bei Halbierung der Arbeitszeit
-    gebührt Wiedereingliederungsgeld in Höhe von 50 Prozent des erhöhten Krankengeldes (§ 143d ASVG). Bei einem erhöhten Krankengeld
-    von 48 Euro am Tag sind das 24 Euro. Voraussetzung sind unter anderem sechs Wochen Krankenstand davor. -/
+    **Antwort:** Ja, wenn die Teilzeit wirksam vereinbart und vorher bewilligt ist und Sie weder Rehabilitationsgeld noch eine
+    Eigenpension (außer Teilpension) beziehen; nach dem Ende gilt eine Sperre von 18 Monaten. Bei Halbierung der Arbeitszeit
+    sind es 50 Prozent des erhöhten Krankengeldes (§ 143d ASVG), bei 48 Euro am Tag also
+    24 Euro. Voraussetzung sind unter anderem sechs Wochen Krankenstand davor. -/
 theorem frage_teilzeit_nach_krankheit :
     tagesbetrag 4800 500 = some 2400 ∧
     anspruch ⟨42, 500, true, ja⟩ ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ ⟨2026, 4, 1⟩ true false false false false false = ja ∧
@@ -95,10 +96,12 @@ theorem frage_zahnspange :
 
 open ASVG.RehaKur154a in
 /-- **Frage:** Müssen Sie in Österreich 2026 bei einer Reha auf Kosten der Kasse selbst etwas zahlen?
-    **Antwort:** Ja. Je nach Einkommen sind es 11,06, 18,96 oder 26,87 Euro je Verpflegstag (§ 154a Abs 7 ASVG). Eingehoben wird das
+    **Antwort:** Ja. Je nach Einkommen sind es 11,06, 18,96 oder 26,87 Euro je Verpflegstag, ab 2027 11,57 bis 28,11 Euro (§ 154a
+    Abs 7 ASVG). Eingehoben wird das
     für höchstens 28 Tage im Kalenderjahr. Bei besonderer sozialer Schutzbedürftigkeit kann es weniger oder nichts sein. -/
 theorem frage_reha_zuzahlung :
     zuzahlungTag 2026 1 = some 1106 ∧ zuzahlungTag 2026 2 = some 1896 ∧ zuzahlungTag 2026 3 = some 2687 ∧
+    zuzahlungTag 2027 1 = some 1157 ∧ zuzahlungTag 2027 3 = some 2811 ∧
     zuzahlungspflichtigeTage 0 40 = 28 ∧ zuzahlung 2026 200000 true true = none := by
   decide +kernel
 

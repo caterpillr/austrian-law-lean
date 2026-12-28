@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Rehabilitation, Gesundheitsförderung und Kur in der Krankenversicherung (§§ 154a bis 156 ASVG)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 154a (`NOR40264346`), § 154b
-(`NOR40150944`), § 155 (`NOR40264347`), § 156 (`NOR40150953`). Zuzahlungsbeträge rechnet das Modell für 2020 bis 2026 (im RIS in den
-Anmerkungen), die Einkommensgrenzen nur für die Jahre, für die der Richtsatz belegt ist (2025 bis 2027); andere Jahre `none`.
+(`NOR40150944`), § 155 (`NOR40264347`), § 156 (`NOR40150953`). Zuzahlungsbeträge rechnet das Modell für 2020 bis 2027 (bis 2026 im RIS in den
+Anmerkungen, 2027 nach BGBl II Nr 386/2026), die Einkommensgrenzen nur für die Jahre, für die der Richtsatz belegt ist (2025 bis 2027); andere Jahre `none`.
 
 Zitate:
 * **§ 154a Abs 1 ASVG:** „im Anschluß an die Krankenbehandlung nach pflichtgemäßem Ermessen und nach Maßgabe des § 133 Abs. 2
@@ -41,7 +41,8 @@ unter der Norm). VwGH und VfGH nicht abgefragt.
 
 * **Reha-Anspruch (`asvg_reha_nie_ja`):** Die Rehabilitation wird nach pflichtgemäßem Ermessen gewährt; kein individueller
   Anspruch, aber eine Klage wegen gesetzwidriger Ermessensübung (RS0117386).
-* **Zuzahlung (`asvg_zuzahlung_2026`):** 2026 je nach Einkommen 11,06, 18,96 oder 26,87 Euro je Verpflegstag.
+* **Zuzahlung (`asvg_zuzahlung_2026`):** 2026 je nach Einkommen 11,06, 18,96 oder 26,87 Euro je Verpflegstag,
+  2027 11,57, 19,83 oder 28,11 Euro (`asvg_zuzahlung_reihen`).
 
 ## Annahmen und Lesarten
 
@@ -106,7 +107,8 @@ theorem asvg_reha_nie_ja (w : Wertung) : reha w ≠ ja := by cases w <;> decide
 
 theorem asvg_reha_ohne_konnex : reha nein = nein ∧ reha ja = offen := by decide
 
-/-- Zuzahlung je Verpflegstag in Cent je Stufe (1 bis 3): die jährlich aufgewerteten Beträge der RIS-Anmerkungen.
+/-- Zuzahlung je Verpflegstag in Cent je Stufe (1 bis 3): die jährlich aufgewerteten Beträge (bis 2026 RIS-Anmerkungen,
+    2027: BGBl II Nr 386/2026).
     @key 10008147/p154a/abs7/z3/satz2
     @key 10008147/p154a/abs7/z3/satz5 -/
 def zuzahlungTag : Nat → Nat → Option Nat
@@ -117,6 +119,7 @@ def zuzahlungTag : Nat → Nat → Option Nat
   | 2024, 1 => some 970 | 2024, 2 => some 1662 | 2024, 3 => some 2356
   | 2025, 1 => some 1031 | 2025, 2 => some 1767 | 2025, 3 => some 2504
   | 2026, 1 => some 1106 | 2026, 2 => some 1896 | 2026, 3 => some 2687
+  | 2027, 1 => some 1157 | 2027, 2 => some 1983 | 2027, 3 => some 2811
   | _, _ => none
 
 /-- § 154a Abs 7 Satz 2 und Z 1 bis 3: Stufe nach dem monatlichen Erwerbseinkommen oder der Pension (Cent): bis Richtsatz plus
@@ -189,12 +192,12 @@ def kur (finanziellVertretbar : Wertung) : Wertung := if finanziellVertretbar = 
 
 theorem asvg_kur_nie_ja (w : Wertung) : kur w ≠ ja := by cases w <;> decide
 
-/-- Alle Zuzahlungsbeträge 2020 bis 2026 (Cent, Stufe 1 bis 3), wie in den Anmerkungen des RIS; sonst nicht belegt. -/
+/-- Alle Zuzahlungsbeträge 2020 bis 2027 (Cent, Stufe 1 bis 3); sonst nicht belegt. -/
 theorem asvg_zuzahlung_reihen :
-    ([2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].map (fun j => (zuzahlungTag j 1, zuzahlungTag j 2, zuzahlungTag j 3))) =
+    ([2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028].map (fun j => (zuzahlungTag j 1, zuzahlungTag j 2, zuzahlungTag j 3))) =
       [(none, none, none), (some 862, some 1477, some 2094), (some 890, some 1526, some 2163), (some 909, some 1558, some 2208),
         (some 937, some 1606, some 2276), (some 970, some 1662, some 2356), (some 1031, some 1767, some 2504),
-        (some 1106, some 1896, some 2687), (none, none, none)] ∧
+        (some 1106, some 1896, some 2687), (some 1157, some 1983, some 2811), (none, none, none)] ∧
     zuzahlungTag 2026 0 = none ∧ zuzahlungTag 2026 4 = none := by
   decide
 

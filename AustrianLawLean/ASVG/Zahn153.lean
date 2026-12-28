@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Zahnbehandlung, Zahnersatz und Kieferregulierung (§§ 153, 153a ASVG)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 153 (`NOR40211073`), § 153a
-(`NOR40211074`). Ohne Stichtag: Das Modell rechnet den geltenden Text. Die Höhe der Zuschüsse, die Wartezeit und die Kriterien einer
+(`NOR40211074`). § 153a Abs 1 gilt seit 1. Juli 2015 (§ 682 ASVG); sonst rechnet das Modell den geltenden
+Text. Die Höhe der Zuschüsse, die Wartezeit und die Kriterien einer
 erheblichen Fehlstellung stehen in Satzung und Verträgen.
 
 Zitate:
@@ -150,19 +151,23 @@ theorem asvg_ambulatorium_kein_luxus :
 
 /-- § 153a Abs 1 Satz 1 und 3: Kieferregulierung als Sachleistung für behandlungsbedürftige Kinder und Jugendliche bis zur Vollendung
     des 18. Lebensjahres; bedürftig ist, wer eine erhebliche Zahn- oder Kieferfehlstellung hat. `beginn`: Beginn der Behandlung, `tag`:
-    der gefragte Tag. Vor dem 18. Geburtstag begonnen, danach fortgesetzt: `offen`.
+    der gefragte Tag. Die Regel gilt seit 1. Juli 2015 (§ 682 ASVG): davor `nein`; für davor begonnene Behandlungen und für vor dem
+    18. Geburtstag begonnene, die danach fortgesetzt werden, sagt der Text nichts (`offen`).
     @key 10008147/p153a/abs1/satz1
     @key 10008147/p153a/abs1/satz3 -/
 def spange (geburtstag beginn tag : Datum) (erheblicheFehlstellung : Wertung) : Wertung :=
   let volljaehrig := geburtstag.plusJahre 18
-  if erheblicheFehlstellung = nein then nein
+  if tag.lt ⟨2015, 7, 1⟩ || erheblicheFehlstellung = nein then nein
+  else if beginn.lt ⟨2015, 7, 1⟩ then offen
   else if tag.lt volljaehrig then erheblicheFehlstellung
   else if beginn.lt volljaehrig then offen else nein
 
 theorem asvg_spange_bis_18 :
     spange ⟨2010, 5, 5⟩ ⟨2025, 1, 1⟩ ⟨2028, 5, 4⟩ ja = ja ∧ spange ⟨2010, 5, 5⟩ ⟨2025, 1, 1⟩ ⟨2028, 5, 5⟩ ja = offen ∧
     spange ⟨2010, 5, 5⟩ ⟨2028, 5, 5⟩ ⟨2028, 5, 6⟩ ja = nein ∧ spange ⟨2010, 5, 5⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ nein = nein ∧
-    spange ⟨2010, 5, 5⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ offen = offen := by decide
+    spange ⟨2010, 5, 5⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ offen = offen ∧
+    spange ⟨2005, 5, 5⟩ ⟨2015, 6, 30⟩ ⟨2015, 6, 30⟩ ja = nein ∧ spange ⟨2005, 5, 5⟩ ⟨2015, 6, 30⟩ ⟨2015, 7, 1⟩ ja = offen ∧
+    spange ⟨2005, 5, 5⟩ ⟨2015, 7, 1⟩ ⟨2015, 7, 1⟩ ja = ja := by decide
 
 /-- § 153a Abs 1 Satz 2: Welche Sätze des § 153 Abs 3 bei dieser Sachleistung nicht gelten (dritter und vierter).
     @key 10008147/p153a/abs1/satz2 -/
@@ -201,17 +206,17 @@ inductive Erstattungsnorm where
   deriving DecidableEq, Repr
 
 /-- § 153a Abs 5 Satz 3 und Abs 6 Satz 2: Fällt ein Gesamtvertrag weg, ist § 131a nicht anzuwenden; § 131b ist bei dieser Leistung nie
-    anzuwenden.
+    anzuwenden. Ob § 131a sonst gilt und ob § 131 gilt, sagen diese Sätze nicht (`offen`; zu § 131 siehe `erstattung`).
     @key 10008147/p153a/abs5/satz3
     @key 10008147/p153a/abs6/satz2 -/
-def anzuwenden (n : Erstattungsnorm) (gesamtvertragWeggefallen : Bool) : Bool :=
+def anzuwenden (n : Erstattungsnorm) (gesamtvertragWeggefallen : Bool) : Wertung :=
   match n with
-  | .p131 => true
-  | .p131a => !gesamtvertragWeggefallen
-  | .p131b => false
+  | .p131 => offen
+  | .p131a => if gesamtvertragWeggefallen then nein else offen
+  | .p131b => nein
 
 theorem asvg_keine_vertragslos_regeln :
-    anzuwenden .p131b false = false ∧ anzuwenden .p131a true = false ∧ anzuwenden .p131a false = true ∧ anzuwenden .p131 true = true := by
+    anzuwenden .p131b false = nein ∧ anzuwenden .p131a true = nein ∧ anzuwenden .p131a false = offen ∧ anzuwenden .p131 true = offen := by
   decide
 
 /-- Der Zuschuss statt der Sachleistung: nie `ja`. -/

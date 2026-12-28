@@ -8,8 +8,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 157 (`NOR40178777`), § 158
 (`NOR40263013`), § 159 (`NOR40264348`), § 160 (`NOR12093647`), § 161 (`NOR40178778`), § 162 (`NOR40262585`), § 163 (`NOR40262586`),
 § 166 (`NOR40154278`), § 167 (`NOR12093654`), § 168 (`NOR40262584`). Dauer und Höhe des Wochengeldes und das Ruhen nach Fortbezug
-rechnet `ASVG/Wochengeld`; hier folgen die weiteren Absätze. Die Regeln zum Sonderwochengeld rechnen den geltenden Text; frühere
-Fassungen sind nicht gelesen.
+rechnet `ASVG/Wochengeld`; hier folgen die weiteren Absätze. Das Sonderwochengeld (§ 163) und § 158 Abs 5 gelten, wenn der Zeitpunkt nach
+§ 120 Z 3 nach dem 31. August 2022 liegt (§ 800 Abs 1 ASVG).
 
 Zitate:
 * **§ 158 Abs 3 ASVG:** „Die Leistungen im Falle der Mutterschaft für die Ehegattin eines Versicherten werden auch nach Auflösung der Ehe
@@ -57,6 +57,8 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p158/abs1/satz1: Grundverweis auf die Leistungen des § 117 Z 4; Voraussetzungen in den folgenden Bestimmungen.
 * @nicht-modelliert 10008147/p158/abs1/satz2: Anmerkung über den aufgehobenen Abs 2.
 * @nicht-modelliert 10008147/p159/t1/satz1: Entsprechende Anwendung der §§ 134 und 135, siehe `ASVG/Krankenbehandlung133`.
+* @nicht-modelliert 10008147/p158/abs4/satz1: Nur einmalige Gewährung bei mehreren Ansprüchen: wer sie zuerst in Anspruch nimmt, ist Tatsache.
+* @nicht-modelliert 10008147/p158/abs4/satz2: Zuständigkeit des zuerst in Anspruch genommenen Trägers.
 * @nicht-modelliert 10008147/p160/abs1: Verweis auf §§ 136 und 137, siehe `ASVG/Heilbehelfe137` und `ASVG/Rezeptgebuehr`.
 * @nicht-modelliert 10008147/p160/abs2: Freiwillige Beistellung von Pflegebehelfen.
 * @nicht-modelliert 10008147/p162/abs1/satz4: Anspruch bei Beschäftigungsverbot nach § 13a Abs 5 Tabakgesetz; Verbot nicht modelliert.
@@ -71,7 +73,6 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p162/abs3b/satz1: Einleitung der Abweichung; Ziffern in `ASVG/Wochengeld`.
 * @nicht-modelliert 10008147/p162/abs3b/z2/satz2: Anmerkung über die aufgehobene Z 3.
 * @nicht-modelliert 10008147/p162/abs5/z3/satz2: Anmerkung mit den Beträgen je Jahr.
-* @nicht-modelliert 10008147/p163/abs2/satz4: Verweis auf § 162 Abs 2; Dauer siehe `ASVG/Wochengeld`.
 * @nicht-modelliert 10008147/p163/abs4: Zuständiger Träger.
 * @nicht-modelliert 10008147/p163/abs3/satz4: Entsprechende Anwendung der §§ 166 und 167.
 * @nicht-modelliert 10008147/p166/abs1/z2/satz3: Entsprechende Geltung des § 143 Abs 1 Z 3 letzter Satz und Abs 5, siehe `ASVG/KrankengeldLuecken138`.
@@ -109,23 +110,18 @@ theorem asvg_302_tage :
     nachAufloesung false ⟨2026, 1, 1⟩ ⟨2026, 10, 30⟩ = ja ∧ nachAufloesung false ⟨2026, 1, 1⟩ ⟨2026, 10, 31⟩ = nein ∧
     nachAufloesung true ⟨2026, 1, 1⟩ ⟨2026, 5, 1⟩ = offen := by decide +kernel
 
-/-- § 158 Abs 4 Satz 1 und 2: Ergibt Abs 3 mehrere Ansprüche, werden die Leistungen nur einmal gewährt, vom zuerst in Anspruch
-    genommenen Träger (Kennzahl der Träger in der Reihenfolge der Inanspruchnahme).
-    @key 10008147/p158/abs4/satz1
-    @key 10008147/p158/abs4/satz2 -/
-def leistungspflichtig (inAnspruchGenommen : List Nat) : Option Nat := inAnspruchGenommen.head?
-
-theorem asvg_nur_einmal : leistungspflichtig [7, 3] = some 7 ∧ leistungspflichtig [] = none := by decide
-
-/-- § 158 Abs 5: Für Teilversicherte nach § 8 Abs 1 Z 1 lit h gelten die Leistungen der §§ 159 bis 161 auch, wenn der Zeitpunkt nach
-    § 120 Z 3 vor Beginn der Teilversicherung lag.
+/-- § 158 Abs 5: Für Teilversicherte nach § 8 Abs 1 Z 1 lit h sind die Leistungen der §§ 159 bis 161 auch dann zu gewähren, wenn der
+    Zeitpunkt nach § 120 Z 3 (`eintritt`) vor Beginn der Teilversicherung lag. Die Fassung gilt, wenn der Zeitpunkt nach dem 31. August
+    2022 eintrat (§ 800 Abs 1). Abs 5 gewährt nur; für andere Personen, andere Leistungen und frühere Zeitpunkte sagt er nichts
+    (`offen`).
     @key 10008147/p158/abs5 -/
-def leistungenTrotzFruehemEintritt (teilversichertLitH paragraph159Bis161 eintrittVorBeginn : Bool) : Wertung :=
-  if !eintrittVorBeginn then offen else ofBool (teilversichertLitH && paragraph159Bis161)
+def leistungenTrotzFruehemEintritt (teilversichertLitH paragraph159Bis161 eintrittVorBeginn : Bool) (eintritt : Datum) : Wertung :=
+  if eintrittVorBeginn && teilversichertLitH && paragraph159Bis161 && (⟨2022, 8, 31⟩ : Datum).lt eintritt then ja else offen
 
 theorem asvg_lit_h_auch_bei_fruehem_eintritt :
-    leistungenTrotzFruehemEintritt true true true = ja ∧ leistungenTrotzFruehemEintritt true false true = nein ∧
-    leistungenTrotzFruehemEintritt false true true = nein := by decide
+    leistungenTrotzFruehemEintritt true true true ⟨2022, 9, 1⟩ = ja ∧ leistungenTrotzFruehemEintritt true true true ⟨2022, 8, 31⟩ = offen ∧
+    leistungenTrotzFruehemEintritt true false true ⟨2026, 1, 1⟩ = offen ∧
+    leistungenTrotzFruehemEintritt false true true ⟨2026, 1, 1⟩ = offen := by decide
 
 /-- § 158 Abs 6: Hebammenbeistand bei Fehlgeburt nach Vollendung der 18. Schwangerschaftswoche (`vollendeteWochen`), über § 157 hinaus.
     Bei früherer Fehlgeburt sagt Abs 6 nichts.
@@ -216,23 +212,43 @@ structure Sonder where
   anspruchNachSelbstversicherung : Wertung
 
 /-- § 163 Abs 1: Sonderwochengeld in Karenz ohne Wochengeldanspruch, wenn er ohne Karenz bestünde, oder wenn nach der Geburt des Kindes
-    ein Anspruch aus der Selbstversicherung nach § 19a bestand.
+    ein Anspruch aus der Selbstversicherung nach § 19a bestand. § 163 gilt, wenn der Zeitpunkt nach § 120 Z 3 (`eintritt`) nach dem
+    31. August 2022 liegt (§ 800 Abs 1 ASVG, rückwirkend); davor gab es die Leistung nicht.
     @key 10008147/p163/abs1 -/
-def sonderwochengeld (s : Sonder) : Wertung :=
-  if !s.karenz || s.wochengeldAnspruch then nein else oder s.ohneKarenzAnspruch s.anspruchNachSelbstversicherung
+def sonderwochengeld (s : Sonder) (eintritt : Datum) : Wertung :=
+  if !(⟨2022, 8, 31⟩ : Datum).lt eintritt || !s.karenz || s.wochengeldAnspruch then nein
+  else oder s.ohneKarenzAnspruch s.anspruchNachSelbstversicherung
 
 theorem asvg_sonderwochengeld_beide_wege :
-    sonderwochengeld ⟨true, false, ja, nein⟩ = ja ∧ sonderwochengeld ⟨true, false, nein, ja⟩ = ja ∧
-    sonderwochengeld ⟨true, false, nein, nein⟩ = nein ∧ sonderwochengeld ⟨false, false, ja, ja⟩ = nein ∧
-    sonderwochengeld ⟨true, true, ja, ja⟩ = nein := by decide
+    sonderwochengeld ⟨true, false, ja, nein⟩ ⟨2026, 1, 1⟩ = ja ∧ sonderwochengeld ⟨true, false, nein, ja⟩ ⟨2026, 1, 1⟩ = ja ∧
+    sonderwochengeld ⟨true, false, nein, nein⟩ ⟨2026, 1, 1⟩ = nein ∧ sonderwochengeld ⟨false, false, ja, ja⟩ ⟨2026, 1, 1⟩ = nein ∧
+    sonderwochengeld ⟨true, true, ja, ja⟩ ⟨2026, 1, 1⟩ = nein := by decide
 
-/-- § 163 Abs 2 Satz 1 bis 3: Tage vor und nach der Entbindung (ohne die Verkürzung nach § 162 Abs 2): 56 Tage vorher, der
-    Entbindungstag, 56 (bei Früh-, Mehrlings- oder Kaiserschnittgeburt 84) danach.
+theorem asvg_sonderwochengeld_ab_september_2022 :
+    sonderwochengeld ⟨true, false, ja, ja⟩ ⟨2022, 8, 31⟩ = nein ∧ sonderwochengeld ⟨true, false, ja, ja⟩ ⟨2022, 9, 1⟩ = ja := by decide
+
+/-- § 163 Abs 2 Satz 1 bis 3: Tage vor und nach der Entbindung bei Geburt am errechneten Termin: 56 Tage vorher, der
+    Entbindungstag, 56 (bei Früh-, Mehrlings- oder Kaiserschnittgeburt 84) danach. Kommt das Kind früher oder später:
+    `sonderTageNachGeburt`.
     @key 10008147/p163/abs2/satz1
     @key 10008147/p163/abs2/satz2 -/
 def sonderTage (besonders : Bool) : Nat := 56 + 1 + (if besonders then 84 else 56)
 
 theorem asvg_sonder_113_und_141 : sonderTage false = 113 ∧ sonderTage true = 141 := by decide
+
+/-- § 163 Abs 2 Satz 4 mit § 162 Abs 2: Die Frist vor der Entbindung verkürzt oder verlängert sich mit dem tatsächlichen Tag, die Frist
+    danach reicht bis zum Ende des Beschäftigungsverbots nach dem Mutterschutzrecht (`MSchG.Schutzfristen.verbotTage`, wie beim
+    Wochengeld).
+    @key 10008147/p163/abs2/satz4 -/
+def sonderTageNachGeburt (g : MSchG.Schutzfristen.Geburt) : Nat := MSchG.Schutzfristen.verbotTage g
+
+/-- Geburt zum Termin: 113 Tage; zehn Tage danach: 123; 20 Tage davor: 36 davor, der Tag, 76 danach, zusammen 113; ein
+    Kaiserschnitt 20 Tage davor: 36 davor, der Tag, 104 danach, zusammen 141. -/
+theorem asvg_sonder_tage_nach_geburt :
+    sonderTageNachGeburt { voraussichtlich := ⟨2026, 6, 1⟩, tatsaechlich := ⟨2026, 6, 1⟩ } = 113 ∧
+    sonderTageNachGeburt { voraussichtlich := ⟨2026, 6, 1⟩, tatsaechlich := ⟨2026, 6, 11⟩ } = 123 ∧
+    sonderTageNachGeburt { voraussichtlich := ⟨2026, 6, 1⟩, tatsaechlich := ⟨2026, 5, 12⟩ } = 113 ∧
+    sonderTageNachGeburt { voraussichtlich := ⟨2026, 6, 1⟩, tatsaechlich := ⟨2026, 5, 12⟩, besonders := true } = 141 := by decide +kernel
 
 /-- § 163 Abs 2 Satz 3: In Fällen des § 120 Z 3 zweiter Satz (Gefährdungsfreistellung) beginnt der Anspruch mit dem Ende der Karenz.
     @key 10008147/p163/abs2/satz3 -/
@@ -289,7 +305,7 @@ theorem asvg_tod_der_woechnerin :
 
 /-- Ohne frühen Eintritt sagt Abs 5 nichts; alle vier Zeiten nach lit a bis d zählen zusammen. -/
 theorem asvg_abs5_und_neutrale_zeiten :
-    leistungenTrotzFruehemEintritt true true false = offen ∧ verlaengerung 10 1 2 3 4 = 10 ∧ verlaengerung 11 1 2 3 4 = 0 := by
+    leistungenTrotzFruehemEintritt true true false ⟨2026, 1, 1⟩ = offen ∧ verlaengerung 10 1 2 3 4 = 10 ∧ verlaengerung 11 1 2 3 4 = 0 := by
   decide
 
 end AustrianLawLean.ASVG.Mutterschaft157

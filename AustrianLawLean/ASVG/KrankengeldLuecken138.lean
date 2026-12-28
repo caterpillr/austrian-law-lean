@@ -129,14 +129,19 @@ theorem asvg_alle_ausgeschlossen_nein :
 theorem asvg_zweite_versicherung_rettet :
     anspruchAusVersicherungen [[.litC], []] = offen ∧ anspruchAusVersicherungen [[.litC], []] ≠ nein := by decide
 
-/-- § 138 Abs 3 Satz 1: Tierärzte und Dentisten melden den Beginn der Arbeitsunfähigkeit innerhalb einer Woche: rechnerisch letzter Tag
-    ist der siebte Tag nach dem Beginn, an freien Tagen verschoben (`MaterielleFrist.inFrist`, Art 5 EuFrÜb). Satz 2: Die Meldung durch
-    behandelnden Arzt oder Krankenanstalt steht der eigenen gleich; `eigene` und `fremde` sind die Meldetage.
+/-- § 138 Abs 3 Satz 1: Anspruchsberechtigte nach Abs 1, die Pflichtmitglieder der Tierärztekammern und der Österreichischen
+    Dentistenkammer sind, melden den Beginn der Arbeitsunfähigkeit innerhalb einer Woche (das sagt Abs 3 für sie; die allgemeine
+    Meldung regelt § 143 Abs 1 Z 1). Bis zum siebten Tag nach dem Beginn: `ja`. Fällt dieser auf einen freien Tag, ist eine Meldung bis
+    zum nächsten Werktag nicht sicher rechtzeitig (`offen`, wie in `Krankengeld.tagesErgebnis`). Satz 2: Die Meldung durch behandelnden
+    Arzt oder Krankenanstalt steht der eigenen gleich; `eigene` und `fremde` sind die Meldetage.
     @key 10008147/p138/abs3/satz1
     @key 10008147/p138/abs3/satz2 -/
 def meldungRechtzeitig (beginn : Datum) (eigene fremde : Option Datum) : Wertung :=
+  let letzter := beginn.plusTage 7
   let pruefe : Option Datum → Wertung := fun
-    | some d => inFrist argKalender (beginn.plusTage 7) d
+    | some d => match inFrist argKalender letzter d with
+      | ja => if letzter.lt d then offen else ja
+      | w => w
     | none => nein
   oder (pruefe eigene) (pruefe fremde)
 
@@ -144,8 +149,24 @@ theorem asvg_meldung_woche_und_arzt :
     meldungRechtzeitig ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) none = ja ∧
     meldungRechtzeitig ⟨2026, 6, 1⟩ none (some ⟨2026, 6, 8⟩) = ja ∧
     meldungRechtzeitig ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) none = nein ∧
-    meldungRechtzeitig ⟨2026, 5, 30⟩ (some ⟨2026, 6, 8⟩) none = ja ∧
+    meldungRechtzeitig ⟨2026, 5, 30⟩ (some ⟨2026, 6, 6⟩) none = ja ∧
+    meldungRechtzeitig ⟨2026, 5, 30⟩ (some ⟨2026, 6, 8⟩) none = offen ∧
+    meldungRechtzeitig ⟨2026, 5, 30⟩ (some ⟨2026, 6, 9⟩) none = nein ∧
     meldungRechtzeitig ⟨2026, 6, 1⟩ none none = nein := by decide +kernel
+
+/-- Der Tag (gezählt ab Beginn = Tag 1), bis zu dem eine Meldung nach Verschiebung eines freien achten Tages noch nicht sicher
+    verspätet ist: der Wert für `Krankengeld.Versicherter.verschobenBis`. -/
+def verschobenBis (beginn : Datum) : Nat :=
+  let letzter := beginn.plusTage 7
+  ((List.range 10).reverse.find? (fun i => inFrist argKalender letzter (letzter.plusTage i) = ja)).elim 8 (· + 8)
+
+/-- Beide Module antworten gleich: Beginn Samstag, 30. Mai 2026, Meldung Montag, 8. Juni (Tag 10): hier `offen`, dort
+    ‚ungeklärt‘. -/
+theorem asvg_meldung_freier_endtag_wie_krankengeld :
+    verschobenBis ⟨2026, 5, 30⟩ = 10 ∧ verschobenBis ⟨2026, 6, 1⟩ = 8 ∧
+    meldungRechtzeitig ⟨2026, 5, 30⟩ (some ⟨2026, 6, 8⟩) none = offen ∧
+    Krankengeld.tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 10, verschobenBis := verschobenBis ⟨2026, 5, 30⟩ } 0 9
+      = .meldungUngeklaert := by decide +kernel
 
 /-! ## § 139: Höchstdauer und neuer Anspruch -/
 
@@ -196,14 +217,18 @@ theorem asvg_abs2b_beispiele :
 
 /-- § 139 Abs 3 Satz 1: Fällt der Anspruch vor Ablauf der Höchstdauer weg und entsteht er wegen derselben Krankheit innerhalb von
     13 Wochen neu, zählen die verbrauchten Tage mit. Ergebnis: die auf die Höchstdauer anzurechnenden Tage des früheren Falls.
+    War die Höchstdauer bei derselben Krankheit abgelaufen, gilt die Sperre des Abs 4 (`sperreEntfaellt`), nicht dieser Absatz: `none`.
     @key 10008147/p139/abs3/satz1 -/
 def angerechneteTage (frueherVerbraucht : Nat) (wegfall neuerAnspruch : Datum) (dieselbeKrankheit hoechstdauerAbgelaufen : Bool) :
-    Nat :=
-  if dieselbeKrankheit && !hoechstdauerAbgelaufen && !(wegfall.plusTage 91).lt neuerAnspruch then frueherVerbraucht else 0
+    Option Nat :=
+  if dieselbeKrankheit && hoechstdauerAbgelaufen then none
+  else some (if dieselbeKrankheit && !(wegfall.plusTage 91).lt neuerAnspruch then frueherVerbraucht else 0)
 
 theorem asvg_abs3_dreizehn_wochen :
-    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 4, 2⟩ true false = 100 ∧ angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 4, 3⟩ true false = 0 ∧
-    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ false false = 0 ∧ angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ true true = 0 := by
+    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 4, 2⟩ true false = some 100 ∧
+    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 4, 3⟩ true false = some 0 ∧
+    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ false false = some 0 ∧
+    angerechneteTage 100 ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ true true = none := by
   decide
 
 /-- § 139 Abs 3 Satz 2: Beziehern einer Leistung nach AlVG, ÜHG oder AMSG gebührt das Krankengeld auch im Fortsetzungsfall erst ab dem
@@ -261,30 +286,33 @@ theorem asvg_volle_fortzahlung_nicht_angerechnet :
 
 /-! ## § 141 Abs 3 und 5 -/
 
-/-- Grenze des Angehörigeneinkommens nach Abs 3 in Cent (Anmerkung 1 im RIS), mit Jahr. -/
+/-- Grenze des Angehörigeneinkommens nach Abs 3 in Cent (Anmerkung 1 im RIS; 2027: BGBl II Nr 386/2026), mit Jahr. -/
 def angehoerigenGrenze : Nat → Option Nat
   | 2017 => some 51021 | 2018 => some 52501 | 2019 => some 53551 | 2020 => some 55211 | 2021 => some 57033 | 2022 => some 58231
-  | 2023 => some 60036 | 2024 => some 62137 | 2025 => some 66052 | 2026 => some 70874 | _ => none
+  | 2023 => some 60036 | 2024 => some 62137 | 2025 => some 66052 | 2026 => some 70874 | 2027 => some 74134 | _ => none
 
-/-- § 141 Abs 3: Erhöhung nur, wenn die Satzung sie vorsieht und ein Angehöriger (§ 123 Abs 2, 4, 7, 8) im Inland lebt, dessen
-    Einkommen (ohne Leistungen wegen des körperlichen Zustands) die Grenze nicht übersteigt. Die Satzung ‚kann‘: höchstens `offen`.
+/-- § 141 Abs 3: Erhöhung nur, wenn die Satzung sie vorsieht und ein Angehöriger (§ 123 Abs 2, 4, 7, 8) im Inland lebt, dessen Einkommen
+    ‚aus selbständiger oder unselbständiger Erwerbstätigkeit, aus einem Lehr- oder Ausbildungsverhältnis oder auf Grund des Bezuges von
+    Geldleistungen aus der Sozialversicherung‘ (ohne Leistungen wegen des körperlichen Zustands) die Grenze nicht übersteigt.
+    `erwerbsUndSvEinkommenCent` zählt nur diese Quellen, nicht etwa Mieteinnahmen. Die Satzung ‚kann‘: höchstens `offen`.
     @key 10008147/p141/abs3/satz1
     @key 10008147/p141/abs3/satz2 -/
-def familienerhoehung (satzungSiehtVor angehoerigerImInland : Bool) (einkommenCent jahr : Nat) : Wertung :=
+def familienerhoehung (satzungSiehtVor angehoerigerImInland : Bool) (erwerbsUndSvEinkommenCent jahr : Nat) : Wertung :=
   if !satzungSiehtVor || !angehoerigerImInland then nein
   else match angehoerigenGrenze jahr with
-    | some g => if g < einkommenCent then nein else offen
+    | some g => if g < erwerbsUndSvEinkommenCent then nein else offen
     | none => offen
 
 theorem asvg_familienerhoehung_grenze :
     familienerhoehung true true 70874 2026 = offen ∧ familienerhoehung true true 70875 2026 = nein ∧
     familienerhoehung false true 0 2026 = nein ∧ familienerhoehung true false 0 2026 = nein ∧
-    familienerhoehung true true 1000000 2016 = offen := by decide
+    familienerhoehung true true 1000000 2016 = offen ∧
+    familienerhoehung true true 74134 2027 = offen ∧ familienerhoehung true true 74135 2027 = nein := by decide
 
-/-- § 141 Abs 5: Monatsbetrag für Selbstversicherte nach § 19a Abs 6 in Cent (Anmerkung 2 im RIS), mit Jahr. -/
+/-- § 141 Abs 5: Monatsbetrag für Selbstversicherte nach § 19a Abs 6 in Cent (Anmerkung 2 im RIS; 2027: BGBl II Nr 386/2026), mit Jahr. -/
 def selbstversichertMonat : Nat → Option Nat
   | 2017 => some 15289 | 2018 => some 15732 | 2019 => some 16047 | 2020 => some 16544 | 2021 => some 17090 | 2022 => some 17449
-  | 2023 => some 17990 | 2024 => some 18620 | 2025 => some 19793 | 2026 => some 21238 | _ => none
+  | 2023 => some 17990 | 2024 => some 18620 | 2025 => some 19793 | 2026 => some 21238 | 2027 => some 22215 | _ => none
 
 /-- § 141 Abs 5 Satz 2: je Kalendertag ein Dreißigstel; der Text sagt nichts zur Rundung, daher unterer und oberer Wert in Cent.
     @key 10008147/p141/abs5/satz1
@@ -295,7 +323,8 @@ def selbstversichertTag (jahr : Nat) : Option (Nat × Nat) :=
   (selbstversichertMonat jahr).map (fun m => (m / 30, (m + 29) / 30))
 
 theorem asvg_selbstversichert_tagesbetrag :
-    selbstversichertTag 2026 = some (707, 708) ∧ selbstversichertTag 2017 = some (509, 510) ∧ selbstversichertTag 2027 = none := by
+    selbstversichertTag 2026 = some (707, 708) ∧ selbstversichertTag 2017 = some (509, 510) ∧
+    selbstversichertTag 2027 = some (740, 741) ∧ selbstversichertTag 2028 = none := by
   decide
 
 /-! ## § 142: Versagung -/
@@ -349,14 +378,18 @@ theorem asvg_ruhen_z5_bis_z8 :
 
 /-- § 143 Abs 2 Satz 2: Das Krankengeld ist auch für die zurückliegende Zeit zu gewähren, wenn persönliche Verhältnisse oder besondere
     Gründe es gerechtfertigt erscheinen lassen. Ohne Ruhen (rechtzeitige Meldung, `Krankengeld.ruhtWegenMeldungAm`) stellt sich die
-    Frage nicht (`ja`).
+    Frage nicht (`ja`). Ist wegen eines freien achten Tages ungewiss, ob es überhaupt ruht (`verschobenBis`), ist die Antwort
+    ohne Rechtfertigung `offen`.
     @key 10008147/p143/abs2/satz2 -/
-def zurueckliegendGewaehrt (meldetag tag : Nat) (gerechtfertigt : Wertung) : Wertung :=
-  if Krankengeld.ruhtWegenMeldungAm meldetag tag then gerechtfertigt else ja
+def zurueckliegendGewaehrt (meldetag tag : Nat) (gerechtfertigt : Wertung) (verschobenBis : Nat := 8) : Wertung :=
+  if Krankengeld.ruhtWegenMeldungAm meldetag tag then
+    if meldetag ≤ verschobenBis then oder offen gerechtfertigt else gerechtfertigt
+  else ja
 
 theorem asvg_nachtraeglich_nur_gerechtfertigt :
     zurueckliegendGewaehrt 20 10 nein = nein ∧ zurueckliegendGewaehrt 20 10 ja = ja ∧ zurueckliegendGewaehrt 20 25 nein = ja ∧
-    zurueckliegendGewaehrt 8 3 nein = ja := by decide
+    zurueckliegendGewaehrt 8 3 nein = ja ∧ zurueckliegendGewaehrt 10 9 nein 10 = offen ∧ zurueckliegendGewaehrt 10 9 ja 10 = ja ∧
+    zurueckliegendGewaehrt 11 9 nein 10 = nein ∧ zurueckliegendGewaehrt 9 5 nein = nein := by decide
 
 /-- § 143 Abs 4: Bei mehrfachem Anspruch ruht nach Z 3 nur die Versicherung aus dem Beschäftigungsverhältnis, aus dem mindestens
     50 vH fortbezogen werden.
@@ -406,14 +439,14 @@ theorem asvg_ruhen_verfuegung_beispiele :
     ruhenVerfuegbar ⟨true, false, false⟩ true = offen ∧ ruhenVerfuegbar ⟨false, true, false⟩ true = offen ∧
     ruhenVerfuegbar ⟨false, false, true⟩ true = offen ∧ ruhenVerfuegbar ⟨false, false, false⟩ true = nein := by decide
 
-/-- Die Grenzbeträge und Monatsbeträge je Jahr (Cent), wie in den Anmerkungen des RIS; außerhalb 2017 bis 2026 nicht belegt. -/
+/-- Die Grenzbeträge und Monatsbeträge je Jahr (Cent), wie in den Anmerkungen des RIS; 2027 nach BGBl II Nr 386/2026; außerhalb 2017 bis 2027 nicht belegt. -/
 theorem asvg_jahresreihen_141 :
-    ([2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].map angehoerigenGrenze) =
+    ([2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028].map angehoerigenGrenze) =
       [none, some 51021, some 52501, some 53551, some 55211, some 57033, some 58231, some 60036, some 62137, some 66052,
-        some 70874, none] ∧
-    ([2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].map selbstversichertMonat) =
+        some 70874, some 74134, none] ∧
+    ([2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028].map selbstversichertMonat) =
       [none, some 15289, some 15732, some 16047, some 16544, some 17090, some 17449, some 17990, some 18620, some 19793,
-        some 21238, none] := by
+        some 21238, some 22215, none] := by
   decide
 
 /-- Abs 2a und 2b: jede Voraussetzung ist nötig. -/

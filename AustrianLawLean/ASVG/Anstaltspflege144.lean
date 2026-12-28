@@ -58,7 +58,8 @@ und stellt daher keine Leistung der medizinischen Hauskrankenpflege dar.« (zum 
 
 * **Pflegefall (`asvg_pflegefall_nein`):** Ohne Notwendigkeit ärztlicher Behandlung zahlt die Kasse weder Spital noch Hauskrankenpflege.
 * **Aufnahme ohne Einweisung (`asvg_notaufnahme_gleichgestellt`):** In dringenden Fällen gilt die Aufnahme in eine
-  Fondskrankenanstalt als Einweisung, sofern die übrigen Voraussetzungen vorliegen.
+  Fondskrankenanstalt als Einweisung, sofern die übrigen Voraussetzungen vorliegen; ebenso in einer eigenen oder Vertragsanstalt,
+  wenn im Wohnsitzland keine Fondsanstalt besteht oder die Person zustimmt. Sonst sagt der Text nichts.
 * **Vier Wochen (`asvg_hkp_vier_wochen`):** Nach 28 Tagen Hauskrankenpflege braucht die Weitergewährung eine chefärztliche Bewilligung.
 
 ## Annahmen und Lesarten
@@ -111,7 +112,6 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p148/z10/satz5: Verträge zwischen Dachverband und Anstalten samt Anmerkungen; Vertragswesen.
 * @nicht-modelliert 10008147/p148/z10/satz6: Verträge zwischen Dachverband und Anstalten samt Anmerkungen; Vertragswesen.
 * @nicht-modelliert 10008147/p148/z10/satz7: Verträge zwischen Dachverband und Anstalten samt Anmerkungen; Vertragswesen.
-* @nicht-modelliert 10008147/p149/abs1/satz2: Gleichhaltung für § 145 Abs 2; die Regel steht dort.
 * @nicht-modelliert 10008147/p149/abs1/satz3: Entsprechende Geltung des § 144 Abs 3; dort gerechnet.
 * @nicht-modelliert 10008147/p149/abs2/satz1: Inhalt der Verträge (Grundsatzbestimmung); Vertragswesen.
 * @nicht-modelliert 10008147/p149/abs2/satz2: Identitätsprüfung; Vertragswesen.
@@ -227,15 +227,38 @@ def wunschZuBeruecksichtigen (artLaesstZu : Wertung) (mehraufwand : Bool) : Wert
 
 theorem asvg_wunsch_ohne_mehraufwand : wunschZuBeruecksichtigen ja true = nein ∧ wunschZuBeruecksichtigen ja false = ja := by decide
 
-/-- § 145 Abs 2 Satz 1: Konnte ohne Gefahr nicht bis zur Einweisung zugewartet werden, steht die Aufnahme in eine
-    Fondskrankenanstalt der Einweisung gleich, sofern die übrigen Voraussetzungen des Anspruchs vorliegen.
-    @key 10008147/p145/abs2/satz1 -/
-def aufnahmeGleichgestellt (fondsKrankenanstalt : Bool) (zuwartenOhneGefahr uebrigeVoraussetzungen : Wertung) : Wertung :=
-  alle [ofBool fondsKrankenanstalt, nicht zuwartenOhneGefahr, uebrigeVoraussetzungen]
+/-- Art der Krankenanstalt der Aufnahme. -/
+inductive Anstalt where
+  /-- Über einen Landesgesundheitsfonds finanziert (§ 148). -/
+  | fonds
+  /-- Eigene Anstalt des Trägers oder andere Anstalt, mit der er in einem Vertragsverhältnis steht (§ 149 Abs 1). -/
+  | eigeneOderVertrag
+  /-- Jede andere (private) Anstalt. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 145 Abs 2 Satz 1 mit § 149 Abs 1 Satz 2: Konnte ohne Gefahr nicht bis zur Einweisung zugewartet werden, steht die Aufnahme in eine
+    Fondskrankenanstalt der Einweisung gleich, sofern die übrigen Voraussetzungen des Anspruchs vorliegen. Dasselbe gilt für eine eigene
+    oder Vertragsanstalt, wenn im Bundesland des Wohnsitzes keine Fondskrankenanstalt besteht oder die Person zustimmt. Ohne diese
+    Bedingungen und für andere Anstalten sagt der Text nichts: `offen` (sind die Voraussetzungen des Abs 2 nicht erfüllt: `nein`).
+    @key 10008147/p145/abs2/satz1
+    @key 10008147/p149/abs1/satz2 -/
+def aufnahmeGleichgestellt (anstalt : Anstalt) (fondsKaImLand zustimmt : Bool) (zuwartenOhneGefahr uebrigeVoraussetzungen : Wertung) :
+    Wertung :=
+  let lage := und (nicht zuwartenOhneGefahr) uebrigeVoraussetzungen
+  match anstalt with
+  | .fonds => lage
+  | .eigeneOderVertrag => if !fondsKaImLand || zustimmt then lage else und lage offen
+  | .andere => und lage offen
 
 theorem asvg_notaufnahme_gleichgestellt :
-    aufnahmeGleichgestellt true nein ja = ja ∧ aufnahmeGleichgestellt true ja ja = nein ∧
-    aufnahmeGleichgestellt false nein ja = nein ∧ aufnahmeGleichgestellt true nein nein = nein := by decide
+    aufnahmeGleichgestellt .fonds true false nein ja = ja ∧ aufnahmeGleichgestellt .fonds true false ja ja = nein ∧
+    aufnahmeGleichgestellt .fonds true false nein nein = nein ∧
+    aufnahmeGleichgestellt .eigeneOderVertrag false false nein ja = ja ∧
+    aufnahmeGleichgestellt .eigeneOderVertrag true true nein ja = ja ∧
+    aufnahmeGleichgestellt .eigeneOderVertrag true false nein ja = offen ∧
+    aufnahmeGleichgestellt .eigeneOderVertrag true false ja ja = nein ∧
+    aufnahmeGleichgestellt .andere false true nein ja = offen ∧ aufnahmeGleichgestellt .andere true false ja ja = nein := by decide
 
 /-- § 149 Abs 1 Satz 1: Einweisung in eine eigene oder eine Vertragsanstalt außerhalb der Fondskrankenanstalten, wenn im Bundesland des
     Wohnsitzes keine Fondskrankenanstalt besteht oder die Person zustimmt. ‚Kann‘: höchstens `offen`.

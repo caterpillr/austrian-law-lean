@@ -142,12 +142,12 @@ def selbstbehaltBehelfe : Jahr → List Nat
 
 theorem zeileSelbstbehaltBehelfe : selbstbehaltBehelfe .j2026 = [4620, 13860] ∧ selbstbehaltBehelfe .j2027 = [4940, 14820] := by decide
 
-/-- Zuzahlung je Verpflegstag bei Rehabilitation (§ 154a Abs 7 ASVG), niedrigste und höchste Stufe, in Cent; 2027 ist nicht belegt. -/
+/-- Zuzahlung je Verpflegstag bei Rehabilitation (§ 154a Abs 7 ASVG), niedrigste und höchste Stufe, in Cent. -/
 def rehaZuzahlung : Jahr → List Nat
   | .j2026 => (ASVG.RehaKur154a.zuzahlungTag 2026 1).toList ++ (ASVG.RehaKur154a.zuzahlungTag 2026 3).toList
   | .j2027 => (ASVG.RehaKur154a.zuzahlungTag 2027 1).toList ++ (ASVG.RehaKur154a.zuzahlungTag 2027 3).toList
 
-theorem zeileRehaZuzahlung : rehaZuzahlung .j2026 = [1106, 2687] ∧ rehaZuzahlung .j2027 = [] := by decide
+theorem zeileRehaZuzahlung : rehaZuzahlung .j2026 = [1106, 2687] ∧ rehaZuzahlung .j2027 = [1157, 2811] := by decide
 
 /-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
 def zuverdienstSchutzfrist : Jahr → List Nat

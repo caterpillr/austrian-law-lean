@@ -200,6 +200,9 @@ structure Versicherter where
   /-- § 143 Abs 1 Z 1, Abs 2: Tag, an dem die Arbeitsunfähigkeit dem Versicherungsträger gemeldet
       wurde (gezählt wie die Krankenstandstage, Beginn = Tag 1). -/
   meldetag : Nat := 1
+  /-- Ist der achte Tag (rechnerisch letzter Tag der Meldewoche) ein Samstag, Sonntag oder Feiertag: der Tag, bis zu dem eine
+      Meldung nach Verschiebung noch nicht sicher verspätet ist (`KrankengeldLuecken138.verschobenBis`). Sonst 8. -/
+  verschobenBis : Nat := 8
 
 /-- Ergebnis für einen Tag. Jeder Nicht-Anspruch hat einen eigenen Grund. -/
 inductive Ergebnis where
@@ -211,6 +214,8 @@ inductive Ergebnis where
   | hoechstdauerErreicht
   /-- Ruht, weil die Arbeitsunfähigkeit noch nicht gemeldet ist (§ 143 Abs 1 Z 1). -/
   | ruhtWegenMeldung
+  /-- Gemeldet nach dem achten, aber bis zum verschobenen Tag: ob das Ruhen eintritt, ist nicht sicher (§ 143 Abs 2). -/
+  | meldungUngeklaert
   /-- Ruht ganz wegen Weiterleistung von mehr als 50 Prozent (§ 143 Abs 1 Z 3). -/
   | ruhtGanz
   /-- Es gebührt der Tagessatz in Cent. -/
@@ -227,7 +232,8 @@ def tagesErgebnis (v : Versicherter) (fortzahlungProzent tag : Nat) : Ergebnis :
   else if tag ≤ wartetage then .wartetag
   else if 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3 < tag then
     .hoechstdauerErreicht
-  else if ruhtWegenMeldungAm v.meldetag tag then .ruhtWegenMeldung
+  else if ruhtWegenMeldungAm v.meldetag tag then
+    if v.meldetag ≤ v.verschobenBis then .meldungUngeklaert else .ruhtWegenMeldung
   else match ruhen fortzahlungProzent with
     | .ganz => .ruhtGanz
     | .zurHaelfte => .gebuehrtZurHaelfte (tagessatz v.bemessungsgrundlage tag / 2)
@@ -264,6 +270,12 @@ example :
     tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 20 } 0 20 = .gebuehrt 4000 ∧
     tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 8 } 0 4 = .gebuehrt 4000 := by
   decide
+
+/-- Freier achter Tag, verschoben bis Tag 10 (§ 143 Abs 2): Meldung am Tag 10 ungeklärt, am Tag 11 verspätet. -/
+theorem meldung_freier_achter_tag :
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 10, verschobenBis := 10 } 0 9 = .meldungUngeklaert ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 11, verschobenBis := 10 } 0 9 = .ruhtWegenMeldung ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 9 } 0 5 = .ruhtWegenMeldung := by decide
 
 /-- Der Satz springt am 43. Tag von 50 auf 60 Prozent (§ 141 Abs 1 und 2). -/
 theorem satz_ab_43 :

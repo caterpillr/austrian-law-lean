@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -8,6 +9,8 @@ Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnu
 § 143d Abs 2 mit der Ausnahme für die Teilpension nach § 4a APG gilt seit
 dem 1. Jänner 2026 (BGBl I Nr 47/2025, Schlussbestimmung; die Vorfassung kennt die Ausnahme nicht). Der Ausschluss nach
 Abs 2 antwortet daher je Tag.
+
+§ 143d gilt seit dem 1. Juli 2017 (BGBl I Nr 30/2017, Inkrafttretensdatum der ersten RIS-Fassung).
 
 Voraussetzung ist eine Vereinbarung nach § 13a AVRAG (`NOR40268857`).
 
@@ -73,6 +76,8 @@ namespace AustrianLawLean.ASVG.Wiedereingliederung143d
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 
 /-- Die Voraussetzungen der Vereinbarung nach § 13a Abs 1 AVRAG (die übrigen Formalien sind `uebrigeAvrag`). -/
 structure Vereinbarung where
@@ -96,6 +101,19 @@ theorem asvg_weg_viertel_bis_haelfte :
     vereinbarungWirksam ⟨42, 249, true, ja⟩ = nein ∧ vereinbarungWirksam ⟨42, 500, true, ja⟩ = ja ∧
     vereinbarungWirksam ⟨42, 501, true, ja⟩ = nein ∧ vereinbarungWirksam ⟨60, 300, false, ja⟩ = nein := by decide
 
+/-- § 13a Abs 1 AVRAG (kein ASVG-Schlüssel): Die Teilzeit muss spätestens einen Monat nach dem Ende der Arbeitsunfähigkeit angetreten
+    werden. Fällt das rechnerische Ende auf einen freien Tag und wird erst danach, aber bis zum nächsten Werktag angetreten: nicht
+    sicher rechtzeitig (`offen`). -/
+def antrittRechtzeitig (endeArbeitsunfaehigkeit antritt : Datum) : Wertung :=
+  let letzter := endeArbeitsunfaehigkeit.plusMonate 1
+  match inFrist argKalender letzter antritt with
+  | ja => if letzter.lt antritt then offen else ja
+  | w => w
+
+theorem asvg_weg_antritt_ein_monat :
+    antrittRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 30⟩ = ja ∧ antrittRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = ja ∧
+    antrittRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 5, 5⟩ = nein ∧ antrittRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 6, 1⟩ = offen := by decide +kernel
+
 /-- § 143d Abs 2: Wer Rehabilitationsgeld oder eine Eigenpension bezieht, auch wenn die Leistung ruht, hat keinen Anspruch; seit
     1. Jänner 2026 mit Ausnahme der Teilpension nach § 4a APG.
     @key 10008147/p143d/abs2 -/
@@ -108,14 +126,14 @@ theorem asvg_teilpension_seit_2026 :
 
 /-- § 143d Abs 1 Satz 1 bis 3: Anspruch am Tag: Vereinbarung wirksam, Bewilligung des chef- und kontrollärztlichen Dienstes für den Tag,
     ab dem tatsächlichen Dienstantritt, für die Dauer der Teilzeit, höchstens neun Monate, keine Sperre nach Abs 5 und kein Ausschluss
-    nach Abs 2. Die Bewilligung gilt zunächst höchstens sechs Monate; für die Zeit darüber braucht es eine neue (Abs 1 Satz 3):
+    nach Abs 2. Die Leistung gibt es seit 1. Juli 2017 (BGBl I Nr 30/2017): davor `nein`. Die Bewilligung gilt zunächst höchstens sechs Monate; für die Zeit darüber braucht es eine neue (Abs 1 Satz 3):
     `neuBewilligt`.
     @key 10008147/p143d/abs1/satz1
     @key 10008147/p143d/abs1/satz2
     @key 10008147/p143d/abs1/satz3 -/
 def anspruch (v : Vereinbarung) (dienstantritt teilzeitEnde tag : Datum) (bewilligt neuBewilligt gesperrt : Bool)
     (rehabilitationsgeld eigenpension teilpension : Bool) : Wertung :=
-  if ausgeschlossen tag rehabilitationsgeld eigenpension teilpension || gesperrt || !bewilligt then nein
+  if tag.lt ⟨2017, 7, 1⟩ || ausgeschlossen tag rehabilitationsgeld eigenpension teilpension || gesperrt || !bewilligt then nein
   else if tag.lt dienstantritt || teilzeitEnde.lt tag || !tag.lt (dienstantritt.plusMonate 9) then nein
   else if !tag.lt (dienstantritt.plusMonate 6) && !neuBewilligt then nein
   else vereinbarungWirksam v
@@ -129,7 +147,9 @@ theorem asvg_weg_sechs_und_neun_monate :
     anspruch beispiel ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ ⟨2026, 12, 1⟩ true true false false false false = nein ∧
     anspruch beispiel ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ ⟨2026, 6, 1⟩ true true false false false false = nein ∧
     anspruch beispiel ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ ⟨2026, 2, 28⟩ true true false false false false = nein ∧
-    anspruch beispiel ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ ⟨2026, 4, 1⟩ false true false false false false = nein := by decide +kernel
+    anspruch beispiel ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ ⟨2026, 4, 1⟩ false true false false false false = nein ∧
+    anspruch beispiel ⟨2017, 6, 1⟩ ⟨2017, 12, 31⟩ ⟨2017, 6, 30⟩ true false false false false false = nein ∧
+    anspruch beispiel ⟨2017, 6, 1⟩ ⟨2017, 12, 31⟩ ⟨2017, 7, 1⟩ true false false false false false = ja := by decide +kernel
 
 /-- § 143d Abs 3 Satz 1 bis 4: Höhe aus dem erhöhten Krankengeld (60 vH der Bemessungsgrundlage der ursächlichen Arbeitsunfähigkeit,
     Cent je Tag): 50 vH bei Halbierung, bei geringerer Herabsetzung aliquot. Bei Änderung der Vereinbarung gilt die neue Herabsetzung.
