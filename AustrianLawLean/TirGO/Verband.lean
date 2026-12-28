@@ -48,10 +48,10 @@ Zitate:
 ## Geltungsbeginn
 
 §§ 134 und 136 bis 138 gelten in der heutigen Fassung seit 1. Juli 2001. § 129 ist ab 20. November 2021 modelliert (seit dann mit Abs 8; die
-Abs 1 bis 5 stimmen mit der früheren Fassung überein), § 141 ab 12. Juli 2019 (davor andere Zählung und Frist bis 30. Juli statt 31. Juli der
-Vorauszahlung), § 142 ab 22. Februar 2012. § 135 Abs 1 hängt am Tag: seit 14. November 2026 (`LTI40056186`) mit dem Vorbehalt der Satzung;
+Abs 1 bis 5 stimmen mit der früheren Fassung überein), § 141 ab 12. Juli 2019 (davor andere Zählung und Vorauszahlungen bis 30. statt 31. Oktober), § 142 ab 22. Februar 2012. § 135 Abs 1 hängt am Tag: seit 14. November 2026 (`LTI40056186`) mit dem Vorbehalt der Satzung;
 am 30. Juni 2025 und am 13. November 2026 (`LTI40049782`, `LTI40049783`) ohne ihn, mit derselben Höchstzahl. Vor dem 30. Juni 2025 `none`
-(die Vorgeschichte ist nicht vollständig gelesen).
+(die Vorgeschichte ist nicht vollständig gelesen). Beschlussfähigkeit und Umlaufbeschluss der Verbandsversammlung (§ 135 Abs 3 und 5) antworten
+ebenfalls erst ab 30. Juni 2025 (am 19. November 2021, `LTI40042549`, gab es den Umlaufweg noch nicht).
 
 ## Rechtsprechung
 
@@ -66,7 +66,14 @@ Parteistellung im Aufsichtsverfahren, die nicht modelliert ist. Die Entscheidung
   erlaubt den Ausschuss erst darüber.
 * **§ 135 Abs 1.** Die Höchstzahl ist je Gemeinde die Zahl der angefangenen 10 Prozentpunkte über 20; bei genau 20 % keine. Eine Mindestzahl
   über der Höchstzahl null ergibt der Text nicht.
-* **§ 135 Abs 5.** Im Umlaufweg zählt die nicht abgegebene Stimme als Nein; angenommen ist der Antrag mit der Mehrheit aller Mitglieder, die
+* **§ 135 Abs 1.** Das Gesetz sagt ‚haben … zu entsenden‘ und im nächsten Satz (Neugründung) ‚Recht zur Entsendung‘; modelliert ist nur die
+  Höchstzahl. Bei Neugründung richtet sich der Anteil nach der Satzung, sonst nach dem vorangegangenen Finanzjahr (Eingabe `anteilBp`).
+* **§ 135 Abs 3, weitere Sitzung.** Erlassen ist nur die Zahl der Anwesenden. Ob es weiter auf Obmann oder Stellvertreter ankommt, sagt der Text
+  nicht: ohne sie oder ganz ohne Anwesende `offen`.
+* **§ 135 Abs 3, § 136 Abs 2, Satzung.** Für die Beschlussfähigkeit darf die Satzung ‚anderes‘ bestimmen (dann `offen`), für die Mehrheit nur
+  Strengeres (dann ist nur die Ablehnung sicher). Ob beratende Mitglieder (§ 136a, externer Obmann) zur Mitgliederzahl der Versammlung zählen,
+  ist nicht entschieden; die Zahl ist Eingabe.
+* **§ 135 Abs 5.** Ohne Dringlichkeit kommt im Umlaufweg kein Beschluss zustande. Im Umlaufweg zählt die nicht abgegebene Stimme als Nein; angenommen ist der Antrag mit der Mehrheit aller Mitglieder, die
   Stimmen haben.
 * **§ 141 Abs 4.** Das Aufteilen nach Verhältnis der Beiträge wird abgerundet in Cent; ein Rest bleibt unverteilt (das Gesetz regelt die Rundung
   nicht).
@@ -78,6 +85,8 @@ Parteistellung im Aufsichtsverfahren, die nicht modelliert ist. Die Entscheidung
 ## Nicht modelliert
 
 * § 129 Abs 2 (Mindestinhalt), Abs 4, 6 bis 8; §§ 130 bis 132 (Verbände durch Verordnung oder Gesetz); § 133 (Satzung), außer dem Vorbehalt strengerer Beschlussregeln.
+* § 129 Abs 3: Die Auflösung braucht die Beschlüsse, aber keine Genehmigung (nur Anzeige, Abs 6). Postlauf (§ 33 Abs 3 AVG) beim Antrag nach
+  § 141 Abs 3.
 * § 135 Abs 2, 4 und 6 (Vertretung, Videokonferenz, Kundmachung); § 136a (Vertreter der Bediensteten); § 137 Abs 1 und 3; §§ 139, 140, 140a.
 * § 141 Abs 1, 3 Satz 3 und 5, Abs 5 und 6; § 142 Abs 3; § 142a (Verwaltungsgemeinschaften).
 -/
@@ -135,7 +144,8 @@ example : voraussetzung129 ⟨2027, 1, 4⟩ .hoheit .nein .nein = some .ja ∧ v
     voraussetzung129 ⟨2027, 1, 4⟩ .privat .nein .nein = some .nein ∧ voraussetzung129 ⟨2021, 11, 19⟩ .privat .nein .ja = none := by
   decide +kernel
 
-/-- § 129 Abs 3: Ist die Vereinbarung zustande gekommen? Übereinstimmende Beschlüsse aller beteiligten Gemeinderäte und die Genehmigung. -/
+/-- § 129 Abs 3: Ist die Vereinbarung über die Bildung (oder eine Änderung) zustande gekommen? Übereinstimmende Beschlüsse aller beteiligten
+    Gemeinderäte und die Genehmigung. Für die Auflösung gilt die Funktion nicht. -/
 def vereinbarungWirksam (stichtag : Datum) (beschluesse gemeinden : Nat) (genehmigt : Bool) : Option Wertung :=
   seit beginn129 stichtag
     (if gemeinden < 2 ∨ gemeinden < beschluesse then .offen else Wertung.ofBool (decide (beschluesse = gemeinden) && genehmigt))
@@ -203,7 +213,7 @@ example : ausschuss 12 .ja = .zulaessig ∧ ausschuss 12 .nein = .nichtVorgesehe
 
 /-! ## § 135 Abs 1: Weitere Vertreter -/
 
-/-- § 135 Abs 1: Höchstzahl der weiteren Vertreter, die eine Gemeinde zusätzlich zum Bürgermeister entsenden darf, nach ihrem Anteil an
+/-- § 135 Abs 1: Höchstzahl der weiteren Vertreter, die eine Gemeinde zusätzlich zum Bürgermeister zu entsenden hat, nach ihrem Anteil an
     der Mittelaufbringung in Hundertstel Prozent (2000 = 20 v. H.): einer je angefangene 10 v. H. über 20 v. H. -/
 def hoechstensNachAnteil (anteilBp : Nat) : Nat := if anteilBp ≤ 2000 then 0 else (anteilBp - 2000 + 999) / 1000
 
@@ -225,7 +235,7 @@ theorem hoechstens_monoton {a b : Nat} (h : a ≤ b) : hoechstensNachAnteil a �
 
 example : hoechstensNachAnteil 3000 ≤ hoechstensNachAnteil 3001 := hoechstens_monoton (by omega)
 
-/-- **Genau wer mehr als 20 v. H. trägt, darf weitere Vertreter entsenden.** -/
+/-- **Die Höchstzahl ist genau dann größer als null, wenn die Gemeinde mehr als 20 v. H. trägt.** -/
 theorem weitere_gdw (a : Nat) : 0 < hoechstensNachAnteil a ↔ 2000 < a := by
   unfold hoechstensNachAnteil
   split
@@ -244,37 +254,57 @@ example : hoechstensWeitere ⟨2027, 1, 4⟩ false 2000 = some 0 ∧ hoechstensW
 /-! ## § 135 Abs 3 und 5, § 136 Abs 2: Beschlussfähigkeit und Mehrheit -/
 
 /-- § 135 Abs 3: Beschlussfähigkeit der Versammlung. In der zweiten Sitzung, einberufen nach Abs 3 Satz 3, kommt es auf die Zahl nicht
-    an; die Ladung wird in beiden Fällen vorausgesetzt. `satzungStrenger`: Die Satzung legt strengere Voraussetzungen fest (§ 133 Abs 1 lit d),
-    die das Modell nicht kennt; was schon nach dem Gesetz nicht reicht, bleibt `nein`. -/
-def versammlungBeschlussfaehig (satzungStrenger zweiteSitzung eingeladen obmannOderStellvertreter : Bool) (anwesend mitglieder : Nat) : Wertung :=
-  if mitglieder = 0 ∨ mitglieder < anwesend then .offen
-  else if eingeladen && (zweiteSitzung || (obmannOderStellvertreter && mehrAlsHaelfteDerMitglieder anwesend mitglieder)) then
-    (if satzungStrenger then .offen else .ja)
-  else .nein
+    an; die Ladung wird in beiden Fällen vorausgesetzt. `satzungAnders`: Die Satzung bestimmt anderes, das das Modell nicht kennt.
+    `none` vor dem 30. Juni 2025. -/
+def versammlungBeschlussfaehig (stichtag : Datum) (satzungAnders zweiteSitzung eingeladen obmannOderStellvertreter : Bool)
+    (anwesend mitglieder : Nat) : Option Wertung :=
+  seit beginn135 stichtag
+    (if mitglieder = 0 ∨ mitglieder < anwesend ∨ satzungAnders then .offen
+     else if !eingeladen then .nein
+     else if zweiteSitzung then (if obmannOderStellvertreter && decide (0 < anwesend) then .ja else .offen)
+     else Wertung.ofBool (obmannOderStellvertreter && mehrAlsHaelfteDerMitglieder anwesend mitglieder))
 
-/-- **Ohne strengere Satzung ist die zweite Sitzung immer beschlussfähig, sobald alle ordnungsgemäß geladen sind.** -/
-theorem zweite_immer (o : Bool) (a m : Nat) (h : 0 < m) (ha : a ≤ m) : versammlungBeschlussfaehig false true true o a m = .ja := by
+/-- **In der zweiten Sitzung kommt es auf die Zahl der Anwesenden nicht an** (mit Obmann oder Stellvertreter, ohne abweichende Satzung). -/
+theorem zweite_immer (s : Datum) (hs : Datum.le beginn135 s = true) (a m : Nat) (h : 0 < a) (ha : a ≤ m) :
+    versammlungBeschlussfaehig s false true true true a m = some .ja := by
   have hne : ¬ (m = 0 ∨ m < a) := by omega
-  simp [versammlungBeschlussfaehig, hne]
+  simp [versammlungBeschlussfaehig, seit, hs, hne, h]
 
-example : versammlungBeschlussfaehig false true true false 1 9 = .ja := zweite_immer false 1 9 (by omega) (by omega)
+example : versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false true true true 1 9 = some .ja := zweite_immer _ (by decide) 1 9 (by omega) (by omega)
 
-example : versammlungBeschlussfaehig false false true true 5 9 = .ja ∧ versammlungBeschlussfaehig false false true true 5 10 = .nein ∧
-    versammlungBeschlussfaehig false false true false 9 9 = .nein ∧ versammlungBeschlussfaehig false false false true 9 9 = .nein ∧
-    versammlungBeschlussfaehig false false true true 10 9 = .offen ∧ versammlungBeschlussfaehig false true true false 0 0 = .offen ∧
-    versammlungBeschlussfaehig true false true true 5 9 = .offen ∧ versammlungBeschlussfaehig true false true true 5 10 = .nein := by decide
+example : versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false false true true 5 9 = some .ja ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false false true true 5 10 = some .nein ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false false true false 9 9 = some .nein ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false false false true 9 9 = some .nein ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false false true true 10 9 = some .offen ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false true true false 3 9 = some .offen ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ false true true true 0 9 = some .offen ∧
+    versammlungBeschlussfaehig ⟨2027, 1, 4⟩ true false true true 5 10 = some .offen ∧
+    versammlungBeschlussfaehig ⟨2025, 6, 29⟩ false false true true 5 9 = none := by decide +kernel
 
-/-- § 135 Abs 3 und 5: Ergebnis einer Abstimmung: in der Sitzung Mehrheit der Anwesenden, im Umlaufweg Mehrheit aller Mitglieder, denn die
-    nicht abgegebene Stimme gilt als Ablehnung (Lesart). Verlangt die Satzung Strengeres (§ 133 Abs 1 lit d), ist nur die Ablehnung sicher. -/
-def beschlussVersammlung (satzungStrenger umlauf : Bool) (ja anwesend mitglieder : Nat) : Ergebnis :=
-  match einfacheMehrheit ja (if umlauf then mitglieder else anwesend) with
-  | .angenommen => if satzungStrenger then .offen else .angenommen
-  | r => r
+/-- § 135 Abs 3 und 5: Ergebnis einer Abstimmung: in der Sitzung Mehrheit der Anwesenden; im Umlaufweg, der nur in dringenden Fällen offensteht,
+    Mehrheit aller Mitglieder, denn die nicht abgegebene Stimme gilt als Ablehnung (Lesart). Verlangt die Satzung für die Mehrheit
+    Strengeres, ist nur die Ablehnung sicher. `dringend` wird nur im Umlaufweg gelesen. `none` vor dem 30. Juni 2025. -/
+def beschlussVersammlung (stichtag : Datum) (satzungStrenger umlauf : Bool) (dringend : Wertung) (ja anwesend mitglieder : Nat) :
+    Option Ergebnis :=
+  seit beginn135 stichtag
+    (match einfacheMehrheit ja (if umlauf then mitglieder else anwesend) with
+     | .angenommen =>
+       (match (if umlauf then dringend else .ja) with
+        | .nein => .abgelehnt
+        | .offen => .offen
+        | .ja => if satzungStrenger then .offen else .angenommen)
+     | r => r)
 
 /-- Beispiel: vier Ja bei fünf Anwesenden genügen in der Sitzung, im Umlauf bei neun Mitgliedern nicht. -/
-example : beschlussVersammlung false false 4 5 9 = .angenommen ∧ beschlussVersammlung false true 4 5 9 = .abgelehnt ∧
-    beschlussVersammlung false true 5 5 9 = .angenommen ∧ beschlussVersammlung true false 4 5 9 = .offen ∧
-    beschlussVersammlung true true 4 5 9 = .abgelehnt := by decide
+example : beschlussVersammlung ⟨2027, 1, 4⟩ false false .nein 4 5 9 = some .angenommen ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ false true .ja 4 5 9 = some .abgelehnt ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ false true .ja 5 0 9 = some .angenommen ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ false true .nein 5 0 9 = some .abgelehnt ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ false true .offen 5 0 9 = some .offen ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ true false .ja 4 5 9 = some .offen ∧
+    beschlussVersammlung ⟨2027, 1, 4⟩ true true .ja 4 5 9 = some .abgelehnt ∧
+    beschlussVersammlung ⟨2022, 6, 1⟩ false true .ja 5 0 9 = none := by decide +kernel
 
 /-- § 135 Abs 3: Die weitere Sitzung ist innerhalb von zwei Wochen einzuberufen. -/
 def weitereSitzungRechtzeitig (erste einberufen : Datum) : Wertung := binnenTagen erste einberufen 14
@@ -296,36 +326,37 @@ def Leitung.stimmen : Leitung → Nat
   | _ => 0
 
 /-- § 136 Abs 2: Der Verbandsausschuss ist beschlussfähig, wenn alle geladen sind, der Obmann oder sein Stellvertreter anwesend ist und
-    insgesamt mindestens drei Stimmberechtigte; ein Obmann, der keine Gemeinde vertritt, zählt nach § 137 Abs 2 nicht mit. Verlangt die
-    Satzung Strengeres (§ 133 Abs 1 lit d), ist nur das Nein sicher. -/
-def ausschussBeschlussfaehig (satzungStrenger eingeladen : Bool) (obmann stellvertreter : Leitung) (weitereStimmberechtigte : Nat) : Wertung :=
-  if eingeladen && (obmann != .abwesend || stellvertreter != .abwesend) &&
-      decide (3 ≤ obmann.stimmen + stellvertreter.stimmen + weitereStimmberechtigte) then
-    (if satzungStrenger then .offen else .ja)
-  else .nein
+    insgesamt mindestens drei Stimmberechtigte; ein Obmann, der keine Gemeinde vertritt, zählt nach § 137 Abs 2 nicht mit.
+    `satzungAnders`: Die Satzung bestimmt anderes, das das Modell nicht kennt. -/
+def ausschussBeschlussfaehig (satzungAnders eingeladen : Bool) (obmann stellvertreter : Leitung) (weitereStimmberechtigte : Nat) : Wertung :=
+  if satzungAnders then .offen
+  else Wertung.ofBool (eingeladen && (obmann != .abwesend || stellvertreter != .abwesend) &&
+    decide (3 ≤ obmann.stimmen + stellvertreter.stimmen + weitereStimmberechtigte))
 
 /-- **Ein externer Obmann ohne Gemeindevertretung füllt die Zahl drei nicht auf.** -/
-theorem beratender_zaehlt_nicht (z e : Bool) (s : Leitung) (w : Nat) (h : s.stimmen + w < 3) :
-    ausschussBeschlussfaehig z e .beratend s w = .nein := by
+theorem beratender_zaehlt_nicht (e : Bool) (s : Leitung) (w : Nat) (h : s.stimmen + w < 3) :
+    ausschussBeschlussfaehig false e .beratend s w = .nein := by
   have h0 : Leitung.stimmen .beratend = 0 := rfl
   have h3 : ¬ (3 ≤ Leitung.stimmen .beratend + s.stimmen + w) := by rw [h0]; omega
   unfold ausschussBeschlussfaehig
   rw [decide_eq_false h3, Bool.and_false]
   rfl
 
-example : ausschussBeschlussfaehig false true .beratend .abwesend 2 = .nein := beratender_zaehlt_nicht _ _ _ _ (by decide)
+example : ausschussBeschlussfaehig false true .beratend .abwesend 2 = .nein := beratender_zaehlt_nicht _ _ _ (by decide)
 example : ausschussBeschlussfaehig false true .mitStimme .abwesend 2 = .ja ∧ ausschussBeschlussfaehig false true .beratend .abwesend 3 = .ja ∧
     ausschussBeschlussfaehig false true .abwesend .mitStimme 1 = .nein ∧ ausschussBeschlussfaehig false true .abwesend .abwesend 5 = .nein ∧
     ausschussBeschlussfaehig false false .mitStimme .mitStimme 5 = .nein ∧
     ausschussBeschlussfaehig true true .mitStimme .abwesend 2 = .offen := by decide
 
-/-- § 138: Ist die Zahl der Mitglieder des Überprüfungsausschusses zulässig? Die Satzung setzt sie fest, mindestens drei, und alle müssen
-    Gemeinderatsmitglieder sein. -/
-def ueberpruefungsausschussZulaessig (satzungsZahl mitglieder mitGemeinderatsmandat : Nat) : Bool :=
-  decide (3 ≤ satzungsZahl) && decide (mitglieder = satzungsZahl) && decide (mitGemeinderatsmandat = mitglieder)
+/-- § 138 und § 133 Abs 1 lit b: Ist die Besetzung des Überprüfungsausschusses zulässig? Die Satzung setzt die Zahl fest, mindestens drei;
+    schweigt sie (`none`), sind es drei. Alle müssen Gemeinderatsmitglieder sein. -/
+def ueberpruefungsausschussZulaessig (satzungsZahl : Option Nat) (mitglieder mitGemeinderatsmandat : Nat) : Bool :=
+  decide (mitglieder = max 3 (satzungsZahl.getD 3)) && decide (mitGemeinderatsmandat = mitglieder)
 
-example : ueberpruefungsausschussZulaessig 3 3 3 = true ∧ ueberpruefungsausschussZulaessig 2 2 2 = false ∧
-    ueberpruefungsausschussZulaessig 4 3 3 = false ∧ ueberpruefungsausschussZulaessig 3 3 2 = false := by decide
+example : ueberpruefungsausschussZulaessig none 3 3 = true ∧ ueberpruefungsausschussZulaessig (some 3) 3 3 = true ∧
+    ueberpruefungsausschussZulaessig (some 2) 3 3 = true ∧ ueberpruefungsausschussZulaessig (some 2) 2 2 = false ∧
+    ueberpruefungsausschussZulaessig (some 4) 3 3 = false ∧ ueberpruefungsausschussZulaessig (some 4) 4 4 = true ∧
+    ueberpruefungsausschussZulaessig none 3 2 = false := by decide
 
 /-! ## § 141: Haftung, Umlage und Aufteilung -/
 
@@ -338,31 +369,42 @@ example : einforderbarCent ⟨2027, 1, 4⟩ 1000 0 = some 1000 ∧ einforderbarC
 
 /-- § 141 Abs 3 Satz 2: Die Vorauszahlungen des folgenden Jahres sind bis spätestens 31. Oktober mitzuteilen; an einem freien Tag offen. -/
 def vorauszahlungMitgeteilt (jahr : Nat) (mitgeteilt : Datum) : Wertung :=
-  if jahr < 2020 then .offen else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr, 10, 31⟩ mitgeteilt
+  if jahr < 2000 ∨ Datum.lt ⟨jahr, 10, 31⟩ beginn141 then .offen else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr, 10, 31⟩ mitgeteilt
 
 /-- 31. Oktober 2027 ist ein Sonntag: bis Sonntag ja, am Montag (1. November, Feiertag) und Dienstag (2. November) offen. -/
 example : vorauszahlungMitgeteilt 2027 ⟨2027, 10, 31⟩ = .ja ∧ vorauszahlungMitgeteilt 2027 ⟨2027, 11, 2⟩ = .offen ∧
     vorauszahlungMitgeteilt 2027 ⟨2027, 11, 3⟩ = .nein ∧ vorauszahlungMitgeteilt 2026 ⟨2026, 10, 31⟩ = .ja ∧
-    vorauszahlungMitgeteilt 2019 ⟨2019, 10, 31⟩ = .offen := by decide +kernel
+    vorauszahlungMitgeteilt 2019 ⟨2019, 10, 31⟩ = .ja ∧ vorauszahlungMitgeteilt 2018 ⟨2018, 10, 31⟩ = .offen := by decide +kernel
 
-/-- § 141 Abs 3 Satz 4: Der Antrag auf Festsetzung ist binnen sechs Wochen nach Zustellung der Mitteilung zu stellen. -/
-def festsetzungsantragRechtzeitig (zustellung antrag : Datum) : Wertung := binnenTagen zustellung antrag 42
+/-- § 141 Abs 3 Satz 4: Der Antrag auf Festsetzung ist binnen sechs Wochen nach Zustellung der Mitteilung zu stellen. Zustellungen vor dem
+    12. Juli 2019 sind `offen`. -/
+def festsetzungsantragRechtzeitig (zustellung antrag : Datum) : Wertung :=
+  if Datum.lt zustellung beginn141 then .offen else binnenTagen zustellung antrag 42
 
-/-- § 141 Abs 3 Satz 5: Ohne Antrag gilt die Mitteilung als Rückstandsausweis: erst wenn die Frist abgelaufen ist. `none`: Ein rechtzeitiger
-    Antrag liegt vor oder die Frist läuft noch. -/
-def giltAlsRueckstandsausweis (zustellung heute : Datum) (antragGestellt : Bool) : Wertung :=
-  if antragGestellt then .nein else
+/-- § 141 Abs 3 Satz 5: Gilt die Mitteilung am Tag `heute` als Rückstandsausweis? Ein rechtzeitiger Antrag (`antrag` ist sein Tag) schließt das
+    aus; ein verspäteter zählt wie keiner; ohne rechtzeitigen Antrag erst, wenn die Frist abgelaufen ist. -/
+def giltAlsRueckstandsausweis (zustellung heute : Datum) (antrag : Option Datum) : Wertung :=
+  let abgelaufen : Wertung :=
     match festsetzungsantragRechtzeitig zustellung heute with
     | .ja => .nein
     | .nein => .ja
     | .offen => .offen
+  match antrag with
+  | none => abgelaufen
+  | some d =>
+    match festsetzungsantragRechtzeitig zustellung d with
+    | .ja => .nein
+    | .nein => abgelaufen
+    | .offen => .offen
 
 /-- Zustellung am Montag, dem 4. Jänner 2027: sechs Wochen enden am Montag, dem 15. Februar 2027. -/
 example : festsetzungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ = .ja ∧ festsetzungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ = .nein ∧
-    giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = .nein ∧ giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = .ja ∧
-    giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ true = .nein := by decide +kernel
+    giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ none = .nein ∧ giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ none = .ja ∧
+    giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 15⟩) = .nein ∧
+    giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) = .ja ∧
+    giltAlsRueckstandsausweis ⟨2019, 7, 11⟩ ⟨2027, 1, 4⟩ none = .offen := by decide +kernel
 
-/-- § 141 Abs 4: Vermögen abzüglich Verbindlichkeiten (nie unter null) und der Anteil einer Gemeinde nach ihrem Beitrag, auf Cent abgerundet. -/
+/-- § 141 Abs 4: Reine Rechnung: Anteil nach dem Beitrag, auf Cent abgerundet (mit Vorbehalt der Satzung: `aufteilungCent`). -/
 def anteilCent (rest beitrag summe : Nat) : Nat := rest * beitrag / summe
 
 /-- § 141 Abs 4: Das verbleibende Vermögen. -/
@@ -391,6 +433,14 @@ theorem aufteilung_nie_mehr (rest : Nat) (l : List Nat) : (l.map (fun b => antei
 
 example : ([1, 1, 1].map (fun b => anteilCent 100 b 3)).sum ≤ 100 := aufteilung_nie_mehr 100 [1, 1, 1]
 example : anteilCent 100 1 3 = 33 ∧ anteilCent 100 3 4 = 75 ∧ restCent 500 800 = 0 ∧ restCent 800 500 = 300 := by decide
+
+/-- § 141 Abs 4 Satz 2 mit dem Vorbehalt der Satzung: Anteil einer Gemeinde am verbleibenden Vermögen; `none` vor dem 12. Juli 2019 und
+    wenn die Satzung anderes bestimmt. -/
+def aufteilungCent (stichtag : Datum) (satzungBestimmtAnderes : Bool) (rest beitrag summe : Nat) : Option Nat :=
+  if Datum.lt stichtag beginn141 ∨ satzungBestimmtAnderes then none else some (anteilCent rest beitrag summe)
+
+example : aufteilungCent ⟨2027, 1, 4⟩ false 100 3 4 = some 75 ∧ aufteilungCent ⟨2027, 1, 4⟩ true 100 3 4 = none ∧
+    aufteilungCent ⟨2019, 7, 11⟩ false 100 3 4 = none := by decide +kernel
 
 /-! ## § 142: Aufsicht -/
 

@@ -57,8 +57,7 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
   wiederkehrenden Nutzung weniger als vierzig Jahre unbeanstandete Ausübung vor, ist sie nach diesem Satz nicht nachgewiesen.
 * **§ 70 Abs 2.** Die Rücksicht auf eigene Waldungen ist eine Abwägung: Übersteigt die Nutzung den Bedarf, ist sie unzulässig; bleibt sie auch
   nach Abzug des aus eigenen Waldungen Deckbaren im Rahmen, ist sie zulässig; dazwischen `offen` (ausgenommen die gegenteilige Übung).
-* **§ 70 Abs 1 und § 72 Abs 1, vierzig Jahre.** Gezählt bis zum vierzigsten Jahrestag; ob der Jahrestag selbst noch oder schon zählt, ist nicht
-  untersucht (**Lesart**: beim Nachweis genügt er, beim Beitrag liegt er noch in den letzten vierzig Jahren).
+* **§ 70 Abs 1 und § 72 Abs 1, vierzig Jahre.** Am vierzigsten Jahrestag selbst `offen`: Ob er noch oder schon zählt, sagt der Text nicht.
 * **§ 72 Abs 1.** ‚Ende Februar‘ ist der letzte Tag des Februar; fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
 
 ## Befunde
@@ -71,6 +70,7 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
 * § 68 und § 69 (Begriffe, Verwaltung und Verzeichnis); § 71 (Überwachung).
 * § 70 Abs 2: Der Haus- oder Gutsbedarf selbst wird als Eingabe genommen. § 72 Abs 1: der Verteilungsschlüssel nach sachlichen Merkmalen.
 * § 73 Abs 3 (Bescheid, Anhörung der Landwirtschaftskammer); § 75 Abs 1 und 3; § 76; § 81 Abs 1 Form der Ausschreibung.
+* § 85 Satz 2 (Sicherstellung).
 * § 86 Abs 3 (Haftungsobergrenze durch Verordnung).
 * Genehmigung oder Anzeige nach § 123 (in `TirGO.Aufsicht`): „gedeckt“ und „zulässig“ heißen hier nur, dass die genannte Voraussetzung erfüllt ist.
 -/
@@ -99,16 +99,18 @@ def beginn81 : Datum := ⟨2025, 7, 1⟩
     eines der Art entsprechenden Zeitraums (Wertung). -/
 def uebungNachgewiesen (urkundeOderBescheid jaehrlich : Bool) (seit_ heute : Datum) (angemessenerZeitraum : Wertung) : Wertung :=
   if urkundeOderBescheid then .ja
-  else if jaehrlich then Wertung.ofBool (Datum.le (seit_.plusJahre 40) heute)
+  else if jaehrlich then
+    (if Datum.lt (seit_.plusJahre 40) heute then .ja else if heute = seit_.plusJahre 40 then .offen else .nein)
   else angemessenerZeitraum
 
-/-- **Ohne Urkunde genügt bei jährlicher Nutzung erst der vierzigste Jahrestag des Beginns.** -/
-theorem uebung_vierzig (s h : Datum) (w : Wertung) : uebungNachgewiesen false true s h w = .ja ↔ Datum.le (s.plusJahre 40) h = true := by
-  cases hle : Datum.le (s.plusJahre 40) h <;> simp [uebungNachgewiesen, Wertung.ofBool, hle]
+/-- **Ohne Urkunde genügt bei jährlicher Nutzung sicher erst ein Tag nach dem vierzigsten Jahrestag des Beginns.** -/
+theorem uebung_vierzig (s h : Datum) (w : Wertung) : uebungNachgewiesen false true s h w = .ja ↔ Datum.lt (s.plusJahre 40) h = true := by
+  cases hlt : Datum.lt (s.plusJahre 40) h <;> simp [uebungNachgewiesen, hlt]
+  split <;> simp
 
-example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja :=
-  (uebung_vierzig ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein).mpr (by decide +kernel)
-example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧ uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja ∧
+example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .ja :=
+  (uebung_vierzig ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .nein).mpr (by decide +kernel)
+example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧ uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .offen ∧
     uebungNachgewiesen true true ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja ∧
     uebungNachgewiesen false false ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by decide +kernel
 
@@ -118,20 +120,20 @@ def gewerblicherAnspruch (privatrechtstitel : Bool) : Wertung := if privatrechts
 
 example : gewerblicherAnspruch false = .nein ∧ gewerblicherAnspruch true = .offen := by decide
 
-/-- § 70 Abs 2 Satz 1 und 2: Ist eine Holznutzung zulässig? Über dem Haus- oder Gutsbedarf nie; bis zum Bedarf abzüglich dessen, was eigene
+/-- § 70 Abs 2 Satz 1 und 2: Hält sich eine Holznutzung im Bedarf (Recht und Übung nach Abs 1 sind nicht geprüft)? Über dem Haus- oder Gutsbedarf nie; bis zum Bedarf abzüglich dessen, was eigene
     Waldungen decken könnten, ja; dazwischen nur bei gegenteiliger Übung in der Gemeinde, sonst offen. -/
-def holznutzungZulaessig (nutzung bedarf ausEigenenWaeldern : Nat) (gegenteiligeUebung : Bool) : Wertung :=
+def holznutzungImBedarf (nutzung bedarf ausEigenenWaeldern : Nat) (gegenteiligeUebung : Bool) : Wertung :=
   if bedarf < nutzung then .nein
   else if gegenteiligeUebung || decide (nutzung ≤ bedarf - ausEigenenWaeldern) then .ja
   else .offen
 
 /-- **Nie mehr als der Haus- oder Gutsbedarf**, auch mit gegenteiliger Übung. -/
-theorem holz_nie_ueber_bedarf (n b e : Nat) (g : Bool) (h : b < n) : holznutzungZulaessig n b e g = .nein := by
-  simp [holznutzungZulaessig, h]
+theorem holz_nie_ueber_bedarf (n b e : Nat) (g : Bool) (h : b < n) : holznutzungImBedarf n b e g = .nein := by
+  simp [holznutzungImBedarf, h]
 
-example : holznutzungZulaessig 11 10 0 true = .nein := holz_nie_ueber_bedarf 11 10 0 true (by omega)
-example : holznutzungZulaessig 10 10 4 false = .offen ∧ holznutzungZulaessig 6 10 4 false = .ja ∧ holznutzungZulaessig 7 10 4 false = .offen ∧
-    holznutzungZulaessig 10 10 4 true = .ja ∧ holznutzungZulaessig 11 10 4 false = .nein ∧ holznutzungZulaessig 10 10 0 false = .ja := by decide
+example : holznutzungImBedarf 11 10 0 true = .nein := holz_nie_ueber_bedarf 11 10 0 true (by omega)
+example : holznutzungImBedarf 10 10 4 false = .offen ∧ holznutzungImBedarf 6 10 4 false = .ja ∧ holznutzungImBedarf 7 10 4 false = .offen ∧
+    holznutzungImBedarf 10 10 4 true = .ja ∧ holznutzungImBedarf 11 10 4 false = .nein ∧ holznutzungImBedarf 10 10 0 false = .ja := by decide
 
 /-- § 70 Abs 2 letzter Satz: Besteht Weidebedarf für dieses Vieh? Nur für so viel, wie aus eigenen, in der Gemeinde erzeugten Futterbeständen
     überwintert werden kann. -/
@@ -146,15 +148,15 @@ example : weideBedarfGedeckt 9 8 = false ∧ weideBedarfGedeckt 0 0 = true := by
 
 /-! ## § 72: Umlegung der Lasten -/
 
-/-- § 72 Abs 1 lit c: Darf der weitere Beitrag umgelegt werden? Nur wenn ein solcher in den letzten vierzig Jahren erhoben wurde.
-    `none`: nie erhoben. -/
-def weitererBeitragUmlegbar (letzteErhebung : Option Datum) (heute : Datum) : Bool :=
+/-- § 72 Abs 1 lit c: Darf der weitere Beitrag umgelegt werden? Nur wenn ein solcher in den letzten vierzig Jahren erhoben wurde; am
+    vierzigsten Jahrestag der letzten Erhebung `offen`. `none`: nie erhoben. -/
+def weitererBeitragUmlegbar (letzteErhebung : Option Datum) (heute : Datum) : Wertung :=
   match letzteErhebung with
-  | some d => Datum.le heute (d.plusJahre 40)
-  | none => false
+  | some d => if Datum.lt heute (d.plusJahre 40) then .ja else if heute = d.plusJahre 40 then .offen else .nein
+  | none => .nein
 
-example : weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 1⟩ = true ∧ weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 2⟩ = false ∧
-    weitererBeitragUmlegbar none ⟨2027, 3, 1⟩ = false := by decide +kernel
+example : weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja ∧ weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 1⟩ = .offen ∧
+    weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein ∧ weitererBeitragUmlegbar none ⟨2027, 3, 1⟩ = .nein := by decide +kernel
 
 /-- § 72 Abs 1 Satz 2: Gesamtbetrag und Schlüssel für das Jahr `jahr` sind bis Ende Februar des Folgejahres festzusetzen. -/
 def festsetzungRechtzeitig (jahr : Nat) (festgesetzt : Datum) : Wertung :=

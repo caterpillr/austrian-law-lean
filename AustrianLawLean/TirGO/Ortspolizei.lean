@@ -44,14 +44,17 @@ große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entsch
 
 ## Lesarten
 
-* **§ 60 Abs 8, Aushangdauer.** Der Tag des Anschlags wird nicht mitgezählt: Abgenommen werden darf frühestens am vierzehnten Tag danach; am
-  dreizehnten Tag danach `offen` (er wäre der vierzehnte, wenn der Anschlagtag mitzählt).
-* **§ 60 Abs 8, Störung.** Die neu laufende Frist beginnt mit dem Tag, an dem die Störung behoben ist (Eingabe).
+* **§ 18 Abs 1 und 2.** Abs 2 bestraft jede Übertretung einer ortspolizeilichen Verordnung; Abs 1 gibt der Gemeinde das Recht, die
+  Nichtbefolgung als Verwaltungsübertretung zu erklären. Ob die Strafe ohne diese Erklärung verhängt werden darf, ist `offen`.
+* **§ 60 Abs 8, Aushangdauer.** `letzterTag` ist der letzte Tag, an dem das Schriftstück den ganzen Tag aushing. Wird der Tag des Anschlags
+  nicht mitgezählt, ist das frühestens der vierzehnte Tag danach; am dreizehnten `offen` (er wäre der vierzehnte, wenn der Anschlagtag mitzählt).
+* **§ 60 Abs 8, Störung.** Die neu laufende Frist beginnt mit dem Tag, an dem die Störung behoben ist (Eingabe); eine vor dem Anschlag behobene
+  Störung ändert nichts.
 
 ## Befunde
 
-* **Eine ortspolizeiliche Verordnung der Gemeinde kann höchstens 2 000 Euro androhen; mit Organstrafverfügung sind es fest 40 Euro
-  (`TirGO.Ortspolizei.organstrafe_unter_rahmen`).**
+* **Die Übertretung einer ortspolizeilichen Verordnung kostet höchstens 2 000 Euro, mit Organstrafverfügung fest 40 Euro; die 40 Euro liegen
+  im Rahmen (`TirGO.Ortspolizei.organstrafe_unter_rahmen`).**
 
 ## Nicht modelliert
 
@@ -61,7 +64,7 @@ große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entsch
 * § 60b Abs 4 und 5 (ärztliches Zeugnis, Befragung); § 60d Abs 3 und 5.
 -/
 
--- Modultabelle: §§ 18 Abs 2 und 3, 60 Abs 5 und 8, 60b und 60d TirGO 2001 | `organstrafe_unter_rahmen`, `wirkung_erst_nach_kundmachung`, `widerruf_volljaehrigkeit_zaehlt_nicht`
+-- Modultabelle: §§ 18 Abs 2 und 3, 60 Abs 5 und 8, 60b und 60d TirGO 2001 | `organstrafe_unter_rahmen`, `wirkung_erst_nach_kundmachung`, `verzicht_nicht_vor_einlangen`
 
 namespace AustrianLawLean.TirGO.Ortspolizei
 
@@ -83,19 +86,20 @@ def hoechstStrafeCent : Nat := 200000
 /-- § 18 Abs 3: Betrag der Organstrafverfügung in Cent. -/
 def organStrafeCent : Nat := 4000
 
-/-- § 18 Abs 2: Ist eine verhängte Geldstrafe im Rahmen? Voraussetzung ist, dass die Verordnung die Nichtbefolgung als Verwaltungsübertretung
-    erklärt (Abs 1); sonst gibt es diese Strafe nicht. -/
-def geldstrafeImRahmen (stichtag : Datum) (alsUebertretungErklaert : Bool) (cent : Nat) : Option Bool :=
-  seit beginn18 stichtag (alsUebertretungErklaert && decide (cent ≤ hoechstStrafeCent))
+/-- § 18 Abs 2: Ist eine verhängte Geldstrafe zulässig? Über 2 000 Euro nie; ohne die Erklärung nach Abs 1 `offen` (Lesart, siehe Kopf). -/
+def geldstrafeImRahmen (stichtag : Datum) (alsUebertretungErklaert : Bool) (cent : Nat) : Option Wertung :=
+  seit beginn18 stichtag
+    (if hoechstStrafeCent < cent then .nein else if alsUebertretungErklaert then .ja else .offen)
 
 /-- **Die Organstrafe liegt immer im Rahmen der höchstens verhängbaren Strafe.** -/
 theorem organstrafe_unter_rahmen (s : Datum) (h : Datum.le beginn18 s = true) :
-    geldstrafeImRahmen s true organStrafeCent = some true := by
+    geldstrafeImRahmen s true organStrafeCent = some .ja := by
   simp [geldstrafeImRahmen, seit, h, organStrafeCent, hoechstStrafeCent]
 
-example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true organStrafeCent = some true := organstrafe_unter_rahmen _ (by decide)
-example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200000 = some true ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200001 = some false ∧
-    geldstrafeImRahmen ⟨2027, 1, 4⟩ false 100 = some false ∧ geldstrafeImRahmen ⟨2021, 11, 19⟩ true 100 = none := by decide +kernel
+example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true organStrafeCent = some .ja := organstrafe_unter_rahmen _ (by decide)
+example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200000 = some .ja ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200001 = some .nein ∧
+    geldstrafeImRahmen ⟨2027, 1, 4⟩ false 100 = some .offen ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ false 200001 = some .nein ∧
+    geldstrafeImRahmen ⟨2021, 11, 19⟩ true 100 = none := by decide +kernel
 
 /-! ## § 60 Abs 5: Beginn der Wirkung -/
 
@@ -120,35 +124,34 @@ example : wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ none = some true ∧ wirks
 
 /-! ## § 60 Abs 8: Aushang an der Amtstafel -/
 
-/-- § 60 Abs 8: Beginn der Zweiwochenfrist: der Anschlag, nach einer Störung der elektronischen Kundmachung der Tag ihrer Behebung. -/
-def aushangBeginn (anschlag : Datum) (stoerungBehoben : Option Datum) : Datum := stoerungBehoben.getD anschlag
+/-- § 60 Abs 8: Beginn der Zweiwochenfrist: der Anschlag; nach einer späteren Störung der elektronischen Kundmachung der Tag ihrer Behebung. -/
+def aushangBeginn (anschlag : Datum) (stoerungBehoben : Option Datum) : Datum :=
+  match stoerungBehoben with
+  | some d => if Datum.lt anschlag d then d else anschlag
+  | none => anschlag
 
-/-- § 60 Abs 8: Hat der Aushang die zwei Wochen erreicht, wenn er am Tag `abgenommen` endet? -/
-def aushangErfuellt (anschlag abgenommen : Datum) (stoerungBehoben : Option Datum) : Option Wertung :=
+/-- § 60 Abs 8: Hat der Aushang die zwei Wochen erreicht, wenn `letzterTag` der letzte volle Aushangtag war? -/
+def aushangErfuellt (anschlag letzterTag : Datum) (stoerungBehoben : Option Datum) : Option Wertung :=
   let b := aushangBeginn anschlag stoerungBehoben
   seit beginn60 anschlag
-    (if b.toTag + 14 ≤ abgenommen.toTag then .ja else if abgenommen.toTag < b.toTag + 13 then .nein else .offen)
+    (if b.toTag + 14 ≤ letzterTag.toTag then .ja else if letzterTag.toTag < b.toTag + 13 then .nein else .offen)
 
-/-- **Eine Störung verlängert nur:** Wer nach einer Störung die Frist erfüllt, hätte sie ohne die Störung auch erfüllt. -/
-theorem stoerung_verlaengert (a x s : Datum) (hs : a.toTag ≤ s.toTag) (h : aushangErfuellt a x (some s) = some .ja) :
-    aushangErfuellt a x none = some .ja := by
-  unfold aushangErfuellt aushangBeginn seit at h ⊢
-  simp only [Option.getD_some, Option.getD_none] at h ⊢
-  split at h
-  · simp only [Option.some.injEq] at h
-    split at h
-    · rw [ite_eq_left ‹_›, ite_eq_left (by omega)]
-    · split at h <;> simp at h
-  · simp at h
+/-- **Eine vor dem Anschlag behobene Störung verkürzt die Frist nicht.** -/
+theorem fruehere_stoerung_ohne_wirkung (a x s : Datum) (h : Datum.lt a s = false) :
+    aushangErfuellt a x (some s) = aushangErfuellt a x none := by
+  have hb : aushangBeginn a (some s) = aushangBeginn a none := by simp [aushangBeginn, h]
+  unfold aushangErfuellt
+  rw [hb]
 
 example : aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ none = some .ja ∧ aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 17⟩ none = some .offen ∧
     aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 16⟩ none = some .nein ∧
     aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ (some ⟨2027, 1, 8⟩) = some .nein ∧
     aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 22⟩ (some ⟨2027, 1, 8⟩) = some .ja ∧
+    aushangErfuellt ⟨2027, 1, 10⟩ ⟨2027, 1, 15⟩ (some ⟨2027, 1, 1⟩) = some .nein ∧
     aushangErfuellt ⟨2025, 6, 30⟩ ⟨2025, 7, 30⟩ none = none := by decide +kernel
 
-example : aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 22⟩ none = some .ja :=
-  stoerung_verlaengert ⟨2027, 1, 4⟩ ⟨2027, 1, 22⟩ ⟨2027, 1, 8⟩ (by decide +kernel) (by decide +kernel)
+example : aushangErfuellt ⟨2027, 1, 10⟩ ⟨2027, 1, 24⟩ (some ⟨2027, 1, 1⟩) = aushangErfuellt ⟨2027, 1, 10⟩ ⟨2027, 1, 24⟩ none :=
+  fruehere_stoerung_ohne_wirkung _ _ _ (by decide)
 
 /-! ## §§ 60b und 60d: Aufsichtsorgane -/
 
@@ -201,33 +204,24 @@ example : erstbestellbar ⟨2027, 1, 4⟩ true true .ja .ja .ja .ja true = some 
     erstbestellbar ⟨2021, 11, 19⟩ true true .ja .ja .ja .ja true = none := by decide +kernel
 
 /-- § 60d Abs 2: Muss der Bürgermeister die Bestellung widerrufen? Wegfall von Staatsbürgerschaft oder einem Merkmal der lit b (außer
-    Volljährigkeit), wiederholte Überschreitung oder Nichtausführung, unvereinbares Verhalten, oder die Unterstützung ist nicht mehr nötig. -/
+    Volljährigkeit, deshalb keine Eingabe dafür), wiederholte Überschreitung oder Nichtausführung, unvereinbares Verhalten, oder die Unterstützung ist nicht mehr nötig. -/
 def widerrufPflicht (stichtag : Datum) (voraussetzungWeggefallen wiederholtVerletzt unvereinbar unterstuetzungEntbehrlich : Wertung) :
     Option Wertung :=
   seit beginn18 stichtag
     (voraussetzungWeggefallen.oder (wiederholtVerletzt.oder (unvereinbar.oder unterstuetzungEntbehrlich)))
 
-/-- Welches Merkmal ist nachträglich weggefallen? Die Volljährigkeit ist ausgenommen (sie kann nicht wegfallen). -/
-def merkmalWeggefallen (staatsbuergerschaftWeg _volljaehrigkeitWeg : Bool) (litBWeg : Wertung) : Wertung :=
-  if staatsbuergerschaftWeg then .ja else litBWeg
-
-/-- **Die Volljährigkeit spielt für den Widerruf keine Rolle.** -/
-theorem widerruf_volljaehrigkeit_zaehlt_nicht (s v v' : Bool) (w : Wertung) :
-    merkmalWeggefallen s v w = merkmalWeggefallen s v' w := by
-  cases s <;> rfl
-
 example : widerrufPflicht ⟨2027, 1, 4⟩ .nein .nein .nein .nein = some .nein ∧ widerrufPflicht ⟨2027, 1, 4⟩ .nein .nein .nein .ja = some .ja ∧
-    widerrufPflicht ⟨2027, 1, 4⟩ .offen .nein .nein .nein = some .offen ∧ widerrufPflicht ⟨2027, 1, 4⟩ .offen .nein .ja .nein = some .ja ∧
-    merkmalWeggefallen true false .nein = .ja ∧ merkmalWeggefallen false true .nein = .nein := by decide +kernel
+    widerrufPflicht ⟨2027, 1, 4⟩ .offen .nein .nein .nein = some .offen ∧ widerrufPflicht ⟨2027, 1, 4⟩ .offen .nein .ja .nein = some .ja := by decide +kernel
 
-/-- § 60b Abs 1, § 60d Abs 1 lit d: Besteht die Bestellung am Tag `tag` noch? Fünf Jahre ab der Bestellung; am fünften Jahrestag offen
-    (Lesart). -/
-def bestellungBesteht (bestellt tag : Datum) : Option Wertung :=
+/-- § 60b Abs 1, § 60d Abs 1 lit d: Ist die Bestellung am Tag `tag` noch nicht durch Zeitablauf erloschen? Fünf Jahre ab der Bestellung; am
+    fünften Jahrestag offen (Lesart). Tod, Widerruf und Verzicht (§ 60d Abs 1 lit a bis c) sind nicht geprüft. -/
+def bestellungNichtAbgelaufen (bestellt tag : Datum) : Option Wertung :=
   seit beginn18 bestellt
     (if Datum.lt tag (bestellt.plusJahre 5) then .ja else if tag = bestellt.plusJahre 5 then .offen else .nein)
 
-example : bestellungBesteht ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = some .ja ∧ bestellungBesteht ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = some .offen ∧
-    bestellungBesteht ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = some .nein ∧ bestellungBesteht ⟨2021, 11, 19⟩ ⟨2022, 1, 1⟩ = none := by decide +kernel
+example : bestellungNichtAbgelaufen ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = some .ja ∧ bestellungNichtAbgelaufen ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = some .offen ∧
+    bestellungNichtAbgelaufen ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = some .nein ∧ bestellungNichtAbgelaufen ⟨2021, 11, 19⟩ ⟨2022, 1, 1⟩ = none := by
+  decide +kernel
 
 /-- § 60d Abs 4: Wirkt der Verzicht am Tag `tag`? Mit Einlangen beim Bürgermeister, oder ab einem in der Erklärung genannten späteren Tag. -/
 def verzichtWirkt (einlangen tag : Datum) (spaeter : Option Datum) : Bool :=
