@@ -85,13 +85,15 @@ structure Beendigung where
 def verlaengerungTage (b : Beendigung) : Nat :=
   b.vergleichTage + b.kuendigungsentschaedigungTage + b.urlaubsersatzTage + b.winterfeiertagsTage
 
-/-- Der Zeitraum der Ersatzleistung für Urlaubsentgelt: nach der Kündigungsentschädigung (erster und letzter Tag).
+/-- Der Zeitraum der Ersatzleistung für Urlaubsentgelt: nach der Kündigungsentschädigung (erster und letzter Tag). Die
+    Reihenfolge zu einem Vergleichszeitraum regelt der Text nicht (`none`), ebenso bei abweichendem Entgeltende; `none`
+    auch ohne Ersatzleistung und vor 2026.
     @key p11/abs2/satz4 -/
 def urlaubsersatzZeitraum (b : Beendigung) : Option (Datum × Datum) :=
-  if b.urlaubsersatzTage = 0 then none
+  if b.urlaubsersatzTage = 0 || b.vergleichTage != 0 || b.entgeltEnde.isSome then none
   else
-    let start := b.ende.plusTage (b.vergleichTage + b.kuendigungsentschaedigungTage + 1)
-    some (start, start.plusTage (b.urlaubsersatzTage - 1))
+    let start := b.ende.plusTage (b.kuendigungsentschaedigungTage + 1)
+    abStichtag ⟨2026, 1, 1⟩ b.ende (start, start.plusTage (b.urlaubsersatzTage - 1))
 
 /-- § 11 Abs 1 und 2: Der letzte Tag der Pflichtversicherung. Weicht das Ende des Entgeltanspruchs ab, zählt es; mit
     Entschädigungen oder Vergleich zählt das Verhältnisende zuzüglich der Tage (beides zugleich ist unklar: `none`).
@@ -115,10 +117,10 @@ def buakBeginn (zahlbarstellung : Datum) : Option Datum :=
 inductive Unterbrechung where
   /-- lit a: unbezahlter Urlaub; `familienzeit`: zur Inanspruchnahme einer Familienzeit nach dem FamZeitbG. -/
   | unbezahlterUrlaub (beginn ende : Datum) (familienzeit : Bool)
-  | fruehkarenz
-  | schoeffeOderGeschworener
-  | epidemieOderSeuchensperre
-  | bildungsfreistellung
+  | fruehkarenz (beginn : Datum)
+  | schoeffeOderGeschworener (beginn : Datum)
+  | epidemieOderSeuchensperre (beginn : Datum)
+  | bildungsfreistellung (beginn : Datum)
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 3: Besteht die Pflichtversicherung während der Unterbrechung weiter? `beschaeftigungNichtBeendet`: das
@@ -131,7 +133,8 @@ def weiterBeiUnterbrechung (u : Unterbrechung) (beschaeftigungNichtBeendet : Boo
       if ende.lt beginn then .offen
       else seit ⟨2026, 1, 1⟩ beginn
         (.ofBool (beschaeftigungNichtBeendet && !familienzeit && decide (ende.lt (beginn.plusMonate 1))))
-  | _ => .ofBool beschaeftigungNichtBeendet
+  | .fruehkarenz b | .schoeffeOderGeschworener b | .epidemieOderSeuchensperre b | .bildungsfreistellung b =>
+      seit ⟨2026, 1, 1⟩ b (.ofBool beschaeftigungNichtBeendet)
 
 /-- § 11 Abs 4 und 6: Treten die Voraussetzungen einer Ausnahme nach § 5 oder einer Teilversicherung nach § 7 ein, endet
     die (Voll-)Versicherung mit dem Ende des laufenden Beitragszeitraums, bei Eintritt am Monatsersten mit dem Vortag.
@@ -165,8 +168,6 @@ inductive Ende12 where
   | ereignis (tag : Datum)
   /-- Abs 5 Satz 1: letzte Auszahlung von Pension oder Übergangsgeld im Inland für diesen Monat. -/
   | pensionLetztmalig (monatsangabe : Datum)
-  /-- Abs 5 Satz 2: vorläufige Versicherung, Zustellung des abweisenden Bescheids oder Rechtskraft des Verfahrens. -/
-  | vorlaeufigAbgewiesen (zustellungOderRechtskraft : Datum)
   /-- Abs 5a: letzter Tag, für den Kinderbetreuungsgeld oder Familienzeitbonus gebührt. -/
   | kbgOderFamilienzeitbonus (letzterTag : Datum)
   /-- Abs 7: Dienstleistungsscheck: letzter Monat, für den ein Scheck eingelöst wurde. -/
@@ -177,18 +178,24 @@ inductive Ende12 where
 def monatsletzter (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
 /-- § 12: Der letzte Tag der Versicherung.
-    @key p12/abs1, p12/abs2, p12/abs3, p12/abs4a, p12/abs4b, p12/abs4c, p12/abs5/satz1, p12/abs5/satz2, p12/abs5a
+    @key p12/abs1, p12/abs2, p12/abs3, p12/abs4a, p12/abs4b, p12/abs4c, p12/abs5/satz1, p12/abs5a
     @key p12/abs7 -/
 def ende12Roh : Ende12 → Datum
   | .aufgabeSelbstaendig aufgabe gsvg => match gsvg with | some g => g | none => monatsletzter aufgabe
   | .ereignis t => t
   | .pensionLetztmalig m => monatsletzter m
-  | .vorlaeufigAbgewiesen t => t
   | .kbgOderFamilienzeitbonus t => t
   | .dienstleistungsscheck m => monatsletzter m
 
 /-- § 12: Ende ab 2026 (sonst offen). -/
 def ende12 (e : Ende12) : Option Datum := abStichtag ⟨2026, 1, 1⟩ (ende12Roh e) (ende12Roh e)
+
+/-- § 12 Abs 5 Satz 2: Die vorläufige Krankenversicherung endet „spätestens“ mit der Zustellung des abweisenden Bescheids
+    oder der Rechtskraft des Verfahrens. Danach besteht sie nicht mehr (`nein`); bis dahin ist offen, ob sie schon früher
+    geendet hat.
+    @key p12/abs5/satz2 -/
+def vorlaeufigVersichert (zustellungOderRechtskraft tag : Datum) : Wertung :=
+  seit ⟨2026, 1, 1⟩ tag (if zustellungOderRechtskraft.lt tag then .nein else .offen)
 
 /-- Die Unfall- und Pensionsversicherungen, nach denen § 12 Abs 6 unterscheidet. -/
 inductive PflichtZweig where
@@ -201,12 +208,15 @@ inductive PflichtZweig where
 /-- § 12 Abs 6: Welche Versicherungen mit Antritt des Präsenz- oder Ausbildungsdienstes bestehen bleiben: Die
     Unfallversicherung der selbständig Erwerbstätigen (§ 8 Abs 1 Z 3 lit a) und die Pensionsversicherung nach § 8 Abs 1
     Z 2 lit d; alle anderen Unfall- und Pensionsversicherungen enden.
+    Gerechnet ab 2026 (`antritt`: Tag des Dienstantritts).
     @key p12/abs6 -/
-def bleibtNachDienstantritt : PflichtZweig → Bool
-  | .unfallSelbstaendig => true
-  | .unfallSonst => false
-  | .pensionLitD => true
-  | .pensionSonst => false
+def bleibtNachDienstantritt (antritt : Datum) (z : PflichtZweig) : Option Bool :=
+  abStichtag ⟨2026, 1, 1⟩ antritt
+    (match z with
+     | .unfallSelbstaendig => true
+     | .unfallSonst => false
+     | .pensionLitD => true
+     | .pensionSonst => false)
 
 /-- Befund (Frage ‚Drei Wochen unbezahlter Urlaub‘): Genau ein Monat hält, ein Tag mehr nicht. -/
 theorem asvg_urlaub_genau_ein_monat :
@@ -246,8 +256,14 @@ example :
 set_option maxRecDepth 10000 in
 example :
     weiterBeiUnterbrechung (.unbezahlterUrlaub ⟨2025, 3, 1⟩ ⟨2025, 3, 21⟩ false) true = .offen ∧
-    weiterBeiUnterbrechung .bildungsfreistellung true = .ja ∧
-    weiterBeiUnterbrechung .fruehkarenz false = .nein ∧
+    weiterBeiUnterbrechung (.bildungsfreistellung ⟨2026, 3, 1⟩) true = .ja ∧
+    weiterBeiUnterbrechung (.bildungsfreistellung ⟨2025, 12, 31⟩) true = .offen ∧
+    weiterBeiUnterbrechung (.fruehkarenz ⟨2026, 1, 1⟩) false = .nein ∧
+    weiterBeiUnterbrechung (.fruehkarenz ⟨1990, 1, 1⟩) true = .offen ∧
+    weiterBeiUnterbrechung (.schoeffeOderGeschworener ⟨2026, 1, 1⟩) true = .ja ∧
+    weiterBeiUnterbrechung (.schoeffeOderGeschworener ⟨2025, 12, 31⟩) true = .offen ∧
+    weiterBeiUnterbrechung (.epidemieOderSeuchensperre ⟨2026, 1, 1⟩) true = .ja ∧
+    weiterBeiUnterbrechung (.epidemieOderSeuchensperre ⟨2025, 12, 31⟩) true = .offen ∧
     endeBeiAusnahme ⟨2026, 3, 1⟩ = some ⟨2026, 2, 28⟩ ∧
     endeBeiAusnahme ⟨2026, 3, 2⟩ = some ⟨2026, 3, 31⟩ ∧
     oeffentlichAufnahmeWirksam ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein ∧
@@ -264,18 +280,24 @@ example :
     ende12 (.aufgabeSelbstaendig ⟨2026, 3, 10⟩ (some ⟨2026, 3, 9⟩)) = some ⟨2026, 3, 9⟩ ∧
     ende12 (.ereignis ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
     ende12 (.pensionLetztmalig ⟨2026, 2, 1⟩) = some ⟨2026, 2, 28⟩ ∧
-    ende12 (.vorlaeufigAbgewiesen ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
+    vorlaeufigVersichert ⟨2026, 3, 10⟩ ⟨2026, 3, 11⟩ = .nein ∧
+    vorlaeufigVersichert ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = .offen ∧
+    vorlaeufigVersichert ⟨2026, 3, 10⟩ ⟨2025, 12, 31⟩ = .offen ∧
     ende12 (.kbgOderFamilienzeitbonus ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
     ende12 (.dienstleistungsscheck ⟨2028, 2, 1⟩) = some ⟨2028, 2, 29⟩ ∧
     ende12 (.ereignis ⟨2025, 12, 31⟩) = none ∧
-    bleibtNachDienstantritt .unfallSelbstaendig = true := by
+    bleibtNachDienstantritt ⟨2026, 3, 1⟩ .unfallSelbstaendig = some true := by
   decide
 
 set_option maxRecDepth 10000 in
 example :
-    bleibtNachDienstantritt .unfallSonst = false ∧
-    bleibtNachDienstantritt .pensionSonst = false ∧
-    bleibtNachDienstantritt .pensionLitD = true := by
+    bleibtNachDienstantritt ⟨2026, 3, 1⟩ .unfallSonst = some false ∧
+    bleibtNachDienstantritt ⟨2026, 3, 1⟩ .pensionSonst = some false ∧
+    bleibtNachDienstantritt ⟨2026, 1, 1⟩ .pensionLitD = some true ∧
+    bleibtNachDienstantritt ⟨2025, 12, 31⟩ .pensionLitD = none ∧
+    urlaubsersatzZeitraum ⟨⟨2026, 6, 30⟩, none, 1, 0, 5, 0⟩ = none ∧
+    urlaubsersatzZeitraum ⟨⟨2026, 6, 30⟩, some ⟨2026, 6, 30⟩, 0, 0, 5, 0⟩ = none ∧
+    urlaubsersatzZeitraum ⟨⟨2025, 6, 30⟩, none, 0, 0, 5, 0⟩ = none := by
   decide
 
 set_option maxRecDepth 10000 in
@@ -300,6 +322,15 @@ example :
     scheinunternehmen true true false ⟨2025, 12, 31⟩ = none ∧
     ende12 (.ereignis ⟨2026, 1, 1⟩) = some ⟨2026, 1, 1⟩ ∧
     ende12 (.ereignis ⟨2025, 12, 31⟩) = none := by
+  decide
+
+set_option maxRecDepth 10000 in
+-- Stichtag für Urlaubsersatz und vorläufige Versicherung.
+example :
+    urlaubsersatzZeitraum ⟨⟨2026, 1, 1⟩, none, 0, 0, 1, 0⟩ = some (⟨2026, 1, 2⟩, ⟨2026, 1, 2⟩) ∧
+    urlaubsersatzZeitraum ⟨⟨2025, 12, 31⟩, none, 0, 0, 1, 0⟩ = none ∧
+    vorlaeufigVersichert ⟨2025, 12, 1⟩ ⟨2026, 1, 1⟩ = .nein ∧
+    vorlaeufigVersichert ⟨2025, 12, 1⟩ ⟨2025, 12, 31⟩ = .offen := by
   decide
 
 end AustrianLawLean.ASVG.VersicherungsEnde11

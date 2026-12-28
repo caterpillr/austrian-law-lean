@@ -259,10 +259,16 @@ auf Dienstag, 30. März, rückt, ist nicht sicher. Senden Sie den Rücktritt bis
 | Nach dem Ende der Krankenversicherung oder Mitversicherung die Selbstversicherung beantragen, damit sie nahtlos anschließt (Antrag bei der Österreichischen Gesundheitskasse) | 6 Wochen | Ende der Versicherung oder Mitversicherung | nicht sicher, früher handeln | Die Versicherung beginnt erst am Tag nach dem Antrag | [§ 16 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275015/NOR40275015.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
 | Sich nach dem Ausscheiden in der Pensionsversicherung weiterversichern (möglich bis zum Ende des sechsten Monats; mit 60 Versicherungsmonaten jederzeit) | 6 Monate | Ausscheiden aus der Pflichtversicherung | nicht sicher, früher handeln | Die Weiterversicherung ist nicht mehr möglich | [§ 17 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211020/NOR40211020.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
 | Erstmals bei geringfügiger Beschäftigung die Selbstversicherung beantragen, damit sie ab dem ersten Tag gilt (ohne Dienstleistungsscheck) | 6 Wochen | Beginn der geringfügigen Beschäftigung | nicht sicher, früher handeln | Die Versicherung beginnt erst am Tag nach dem Antrag | [§ 19a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40088140/NOR40088140.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
+| Bei der Selbstversicherung wegen geringfügiger Beschäftigung den Monatsbeitrag zahlen (nach dem Ablauf des Monats, für den er gilt) | 2 Monate | Ende des Beitragsmonats | nicht sicher, früher handeln | Die Versicherung endet mit dem letzten bezahlten Monat | [§ 19a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40088140/NOR40088140.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
 
 * **Verjährung:** Haben Sie den Anspruch beim Versicherer angemeldet, steht die Frist still, bis er schriftlich und begründet entschieden hat. Die Frist für
   die Klage nach einer Ablehnung hat der Verfassungsgerichtshof aufgehoben; sie gilt nur noch bis 31. Mai 2027.
 * Den Schaden melden Sie der Versicherung sofort; mehr unter [Meldepflichten](meldepflichten.html).
+* Freiwillig sozialversichert: Die Selbstversicherung in der Krankenversicherung endet, wenn die Beiträge für zwei Monate offen sind (frühestens nach sechs
+  Monaten), dann können Sie sie sechs Monate lang nicht neu beantragen (§ 16 Abs 6 ASVG). Die Weiterversicherung in der Pensionsversicherung endet bei mehr
+  als sechs offenen Monaten in Folge (§ 17 Abs 8 ASVG). Schul- und Studienzeiten können Sie nur bis zum Stichtag der Pension zum Nachkauf beantragen
+  (§ 18 Abs 2 ASVG). Werden Sie mit Dienstleistungsscheck bezahlt, gilt die Selbstversicherung ab dem ersten Arbeitstag, wenn der Antrag bis zum Ende des
+  nächsten Kalendermonats gestellt wird (§ 19a Abs 2 ASVG).
 
 **Beispiel:** Eine Leistung aus der Versicherung wird am Freitag, 5. März 2027, fällig. Ohne Anmeldung beim Versicherer ist die Klage noch bis
 Dienstag, 5. März 2030, möglich.

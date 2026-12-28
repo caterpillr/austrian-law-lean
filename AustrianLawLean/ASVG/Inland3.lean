@@ -26,14 +26,7 @@ Zitate:
 * **§ 3 Abs 4 Satz 3 ASVG:** „Wird eine Beschäftigung ohne feste Arbeitsstätte ausgeübt, so gilt der Wohnsitz des/der
   Versicherten als Beschäftigungsort.“
 
-* **§ 14 Abs 1 Z 7 ASVG, Auszug:** „wenn sie gemäß § 4 Abs. 1 Z 12 als geistliche Amtsträger“
-
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
-
-## Befunde
-
-* **Verweisfehler in § 14 Abs 1 Z 7:** Die geistlichen Amtsträger stehen in § 4 Abs 1 Z 13; Z 12 betrifft Bezieher einer
-  Geldleistung nach dem Militärberufsförderungsgesetz (so auch § 14 Abs 1 Z 10). Das Modell fragt die Eigenschaft der Person ab.
 
 ## Rechtsprechung
 
@@ -44,7 +37,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Annahmen
 
-* Antworten gelten ab dem 1. Jänner 2026 (Stand der gelesenen Fassung); davor `offen`.
+* Antworten mit Stichtag (`imInland`) gelten ab dem 1. Jänner 2026, davor `offen`. `inlandsregel`, `entsendungImRahmen`,
+  `beschaeftigungsortInland`, `apgVorrang`, `asvgGilt`, `zweigBeschaeftigung` und `zweigOhneBeschaeftigung` haben keinen
+  Stichtag: Sie beschreiben nur die modellierte Fassung.
 * Die Verlängerung der Fünfjahresfrist durch das Ministerium (lit d zweiter Halbsatz) ist eine Eingabe
   (`verlaengertBis`); ohne sie bleibt es bei fünf Jahren.
 * Der Betriebssitz, die Arbeitsstätte und die Wohnsitze sind Tatfragen und Eingaben.
@@ -182,6 +177,8 @@ structure Entsendung where
   ende : Datum
   /-- Letzter Tag einer vom Ministerium verlängerten Frist, `none` ohne Verlängerung. -/
   verlaengertBis : Option Datum
+  /-- Gewöhnlicher Aufenthalt im Inland beim Vertragsabschluss (VwGH Ra 2016/08/0067). -/
+  inlandsAufenthaltBeiVertrag : Bool
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 2 lit d: Die Beschäftigung im Ausland übersteigt fünf Jahre nicht (oder die verlängerte Frist).
@@ -244,7 +241,9 @@ def inlandsregel : Fall → Bool
 
 /-- Gilt die Person am Tag `tag` als im Inland beschäftigt (§ 3 ASVG)? `offen` vor 2026 und wenn
     `auslandsRegelung`: Verordnung (EG) Nr. 883/2004 oder ein Abkommen geht vor. Ein Reisender mit Wohnsitz im Inland
-    fällt nicht unter Abs 3 Satz 1 und ist nach den anderen Fällen zu prüfen (`offen`).
+    fällt nicht unter Abs 3 Satz 1 und ist nach den anderen Fällen zu prüfen (`offen`). Bei einer Entsendung sagt das
+    Ergebnis nur für die Tage der Beschäftigung im Ausland etwas (sonst `offen`); ohne gewöhnlichen Aufenthalt im Inland
+    beim Vertragsabschluss ist es statt `ja` offen (Rechtssatz zum Inlandsbezug bei mehreren Entsendungen).
     @key p3/abs1 -/
 def imInland (tag : Datum) (auslandsRegelung : Bool) (f : Fall) : Wertung :=
   if auslandsRegelung then .offen
@@ -252,7 +251,10 @@ def imInland (tag : Datum) (auslandsRegelung : Bool) (f : Fall) : Wertung :=
     seit ⟨2026, 1, 1⟩ tag
       (match f with
        | .auslandsreisender false => .offen
-       | .entsendet e => if e.ende.lt e.beginn then .offen else .ofBool (inlandsregel f)
+       | .entsendet e =>
+           if tag.lt e.beginn || e.ende.lt tag then .offen
+           else if inlandsregel f && !e.inlandsAufenthaltBeiVertrag then .offen
+           else .ofBool (inlandsregel f)
        | _ => .ofBool (inlandsregel f))
 
 /-- Merkmale einer Beschäftigung für die Zuordnung zum Zweig (§§ 13 bis 15). -/
@@ -287,19 +289,20 @@ def zweigBeschaeftigung (m : ZweigMerkmale) : PensionsZweig :=
 inductive OhneBeschaeftigung where
   /-- lit a bis g und k (Arbeiter auch die Überbrückungsgeld-Bezieher nach Z 5). -/
   | litAbisGoderK
-  /-- lit j: Pflegekarenzgeld (nur § 15 Abs 5 nennt lit j). -/
+  /-- lit j: Pflegekarenzgeld (Angestellte nach § 14 Abs 1 Z 14, außer zuletzt knappschaftlich, § 15 Abs 5). -/
   | litJ
   deriving DecidableEq, Repr
 
-/-- §§ 13 Satz 2, 14 Abs 5, 15 Abs 5: Der Zweig nach der letzten Pflichtversicherung; wer noch nie versichert war, gehört
-    bei lit a bis g und k zu den Angestellten, bei lit j offen (`none`).
-    @key p13/t1/satz2, p14/abs5, p15/abs5 -/
-def zweigOhneBeschaeftigung (g : OhneBeschaeftigung) (zuletzt : Option PensionsZweig) : Option PensionsZweig :=
+/-- §§ 13 Satz 2, 14 Abs 1 Z 14 und Abs 5, 15 Abs 5: Der Zweig nach der letzten Pflichtversicherung; wer noch nie
+    versichert war, gehört bei lit a bis g und k zu den Angestellten. Bei lit j (Pflegekarenzgeld) sind es die Angestellten,
+    außer die Person war zuletzt knappschaftlich versichert.
+    @key p13/t1/satz2, p14/abs1/z14, p14/abs5, p15/abs5 -/
+def zweigOhneBeschaeftigung (g : OhneBeschaeftigung) (zuletzt : Option PensionsZweig) : PensionsZweig :=
   match g, zuletzt with
-  | .litAbisGoderK, none => some .angestellte
-  | .litAbisGoderK, some z => some z
-  | .litJ, some .knappschaftlich => some .knappschaftlich
-  | .litJ, _ => none
+  | .litAbisGoderK, none => .angestellte
+  | .litAbisGoderK, some z => z
+  | .litJ, some .knappschaftlich => .knappschaftlich
+  | .litJ, _ => .angestellte
 
 /-- Befund: Ein knappschaftliches Merkmal geht vor. -/
 theorem asvg_knappschaft_geht_vor (m : ZweigMerkmale) (h : m.knappschaftlich = true) :
@@ -315,9 +318,20 @@ theorem asvg_auslaendischer_betrieb_zwei_bedingungen (v a : Bool) (h : inlandsre
 /-- Befund (Frage ‚Nach Brasilien für drei Jahre‘): Fünf Jahre werden auf den Tag genau gerechnet; ein Tag mehr
     fällt nicht mehr unter lit d, außer das Ministerium verlängert. -/
 theorem asvg_entsendung_fuenf_jahre :
-    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 2, 28⟩, none⟩) = .ja ∧
-    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 3, 1⟩, none⟩) = .nein ∧
-    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 3, 1⟩, some ⟨2032, 1, 1⟩⟩) = .ja := by
+    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 2, 28⟩, none, true⟩) = .ja ∧
+    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 3, 1⟩, none, true⟩) = .nein ∧
+    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2031, 3, 1⟩, some ⟨2032, 1, 1⟩, true⟩) = .ja := by
+  decide
+
+/-- Befund: Außerhalb der Auslandsbeschäftigung und ohne gewöhnlichen Aufenthalt beim Vertragsabschluss gibt das Modell
+    kein Ja. -/
+example :
+    imInland ⟨2030, 1, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, true⟩) = .offen ∧
+    imInland ⟨2026, 2, 28⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, true⟩) = .offen ∧
+    imInland ⟨2026, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, true⟩) = .ja ∧
+    imInland ⟨2027, 2, 28⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, true⟩) = .ja ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, false⟩) = .offen ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, false, true, ⟨2026, 3, 1⟩, ⟨2027, 2, 28⟩, none, false⟩) = .nein := by
   decide
 
 /-- Befund: Mit Unionsrecht oder Abkommen antwortet § 3 nicht. -/
@@ -341,10 +355,10 @@ example :
 example :
     imInland ⟨2026, 6, 1⟩ false (.flugpersonal true false) = .nein ∧
     imInland ⟨2026, 6, 1⟩ false (.flugpersonal true true) = .ja ∧
-    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, false, true, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none⟩) = .nein ∧
-    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨false, true, true, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none⟩) = .nein ∧
-    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, true, false, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none⟩) = .nein ∧
-    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 9, 1⟩, ⟨2026, 3, 1⟩, none⟩) = .offen ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, false, true, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none, true⟩) = .nein ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨false, true, true, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none, true⟩) = .nein ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, true, false, ⟨2026, 3, 1⟩, ⟨2026, 9, 1⟩, none, true⟩) = .nein ∧
+    imInland ⟨2026, 6, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 9, 1⟩, ⟨2026, 3, 1⟩, none, true⟩) = .offen ∧
     imInland ⟨2026, 6, 1⟩ false .entwicklungshilfeOderFreiwillige = .ja ∧
     imInland ⟨2026, 6, 1⟩ false (.berufsvertretung false) = .nein ∧
     imInland ⟨2026, 6, 1⟩ false (.auslandsreisender true) = .nein ∧
@@ -369,10 +383,11 @@ example :
     zweigBeschaeftigung ⟨false, false, false, false, false, false⟩ = .arbeiter ∧
     zweigBeschaeftigung ⟨false, true, false, false, false, false⟩ = .angestellte ∧
     zweigBeschaeftigung ⟨false, false, false, false, false, true⟩ = .angestellte ∧
-    zweigOhneBeschaeftigung .litAbisGoderK none = some .angestellte ∧
-    zweigOhneBeschaeftigung .litAbisGoderK (some .arbeiter) = some .arbeiter ∧
-    zweigOhneBeschaeftigung .litJ (some .knappschaftlich) = some .knappschaftlich ∧
-    zweigOhneBeschaeftigung .litJ none = none := by
+    zweigOhneBeschaeftigung .litAbisGoderK none = .angestellte ∧
+    zweigOhneBeschaeftigung .litAbisGoderK (some .arbeiter) = .arbeiter ∧
+    zweigOhneBeschaeftigung .litJ (some .knappschaftlich) = .knappschaftlich ∧
+    zweigOhneBeschaeftigung .litJ (some .arbeiter) = .angestellte ∧
+    zweigOhneBeschaeftigung .litJ none = .angestellte := by
   decide
 
 set_option maxRecDepth 10000 in

@@ -86,13 +86,18 @@ inductive UnfallGruppe where
     @key p7/z4/litd, p7/z4/lite, p7/z4/litf, p7/z4/litg, p7/z4/lith, p7/z4/liti, p7/z4/litj, p7/z4/litk, p7/z4/litl
     @key p7/z4/litm, p7/z4/litn, p7/z4/lito, p7/z4/litp -/
 inductive PensionGruppe where
-  | vertragsbedienstetBund
-  | landesGemeindeBedienstet
+  /-- lit a: Vertragsbedienstete des Bundes; `begruendet`: Beginn des Dienstverhältnisses. -/
+  | vertragsbedienstetBund (begruendet : Datum)
+  /-- lit c: Bedienstete der Länder, Gemeindeverbände und Gemeinden; `begruendet`: Beginn (aa, cc); `wie136b`: öffentlich-
+      rechtlich, aber nach Vertragsbediensteten-Vorschriften behandelt (bb). -/
+  | landesGemeindeBedienstet (begruendet : Datum) (wie136b : Bool)
   | bvaebBedienstet
   | universitaet
-  /-- lit f: öffentlich Bedienstete mit Krankenversicherung öffentlich Bediensteter oder gleichwertiger Fürsorge (aa) und
-      ohne Anwartschaft auf Ruhe- und Versorgungsgenüsse (bb). -/
-  | oeffentlichMitKrankenschutz (krankenschutz anwartschaft : Bool)
+  /-- lit f: öffentlich Bedienstete mit Krankenversicherung öffentlich Bediensteter oder gleichwertiger Fürsorge und ohne
+      gleichwertige Anwartschaft auf Ruhe- und Versorgungsgenüsse (im Sinne des § 5 Abs 1 Z 3 lit b und des § 6);
+      ausgenommen unkündbare Bedienstete der BVAEB und Mitglieder eines Landesverwaltungsgerichts nach § 5 Abs 1 Z 12.
+      Gelesen als (Krankenschutz öffentlich Bediensteter oder gleichwertige Fürsorge) und keine Anwartschaft. -/
+  | oeffentlichMitKrankenschutz (krankenschutz anwartschaft unkuendbarBvaeb lvwgMitgliedZ12 : Bool)
   | eisenbahn
   | schlafUndSpeisewagen
   | eisenbahnBeteiligung
@@ -130,8 +135,11 @@ def zweigePension (tag : Datum) (g : PensionGruppe) (entgelt : Nat) : Option (Li
   else
     some
       (match g with
-       | .oeffentlichMitKrankenschutz schutz anwartschaft =>
-           if schutz && !anwartschaft && decide (grenze2026 < entgelt) then [.pension] else []
+       | .vertragsbedienstetBund b => if Datum.lt ⟨1998, 12, 31⟩ b && decide (grenze2026 < entgelt) then [.pension] else []
+       | .landesGemeindeBedienstet b wie136b =>
+           if (Datum.lt ⟨2000, 12, 31⟩ b || wie136b) && decide (grenze2026 < entgelt) then [.pension] else []
+       | .oeffentlichMitKrankenschutz schutz anwartschaft bvaeb lvwg =>
+           if schutz && !anwartschaft && !bvaeb && !lvwg && decide (grenze2026 < entgelt) then [.pension] else []
        | _ => if grenze2026 < entgelt then [.pension] else [])
 
 /-- § 7 Z 5: Lehrlinge mit Krankenversicherung öffentlich Bediensteter sind überdies pensionsversichert.
@@ -144,8 +152,11 @@ def lehrlingPension (tag : Datum) (oeffentlichKrankenversichert : Bool) : Option
     @key p8/abs1/z1/s1, p8/abs1/z1/litc, p8/abs1/z1/litd, p8/abs1/z1/lite, p8/abs1/z1/litf, p8/abs1/z1/litg
     @key p8/abs1/z1/lith -/
 inductive KrankenGruppe where
-  /-- lit a: Pensionisten und Übergangsgeldbezieher; `ausgenommenBkuvg`: aa oder bb, `betrieblicheEinrichtung`: cc. -/
+  /-- lit a: Pensionisten; `ausgenommenBkuvg`: aa oder bb, `betrieblicheEinrichtung`: cc. -/
   | pensionist (ausgenommenBkuvg betrieblicheEinrichtung : Bool)
+  /-- lit a: Bezieher von Übergangsgeld nach § 306; `pensionNichtAngefallen`: nach § 86 Abs 3 Z 2 letzter Satz,
+      `versichertNachZ8`: nach § 4 Abs 1 Z 8 versichert. -/
+  | uebergangsgeld (pensionNichtAngefallen versichertNachZ8 ausgenommenBkuvg betrieblicheEinrichtung : Bool)
   /-- lit c: Präsenz- oder Ausbildungsdienst, soweit nicht sonst krankenversichert. -/
   | wehrdienst (sonstKrankenversichert : Bool)
   /-- lit d: Rehabilitationsgeld, ohne B-KUVG-Versicherte. -/
@@ -162,12 +173,14 @@ inductive KrankenGruppe where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1 Z 1 mit Abs 1b: Ist die Person krankenversichert? `inland`: Aufenthalt ständig im Inland (für lit a, b und d).
-    `versagung307b`: Versagung nach § 307b (Abs 3: die Versicherung nach lit a bleibt).
+    Die Versagung nach § 307b (Abs 3: die Versicherung nach lit a bleibt) ändert das Ergebnis nicht; die Bedingung des
+    ständigen Aufenthalts im Inland gilt auch dann.
     @key p8/abs1/satz1, p8/abs1/z1/s2, p8/abs3 -/
-def krankenVersichert (tag : Datum) (g : KrankenGruppe) (inland versagung307b : Bool) : Option Bool :=
+def krankenVersichert (tag : Datum) (g : KrankenGruppe) (inland _versagung307b : Bool) : Option Bool :=
   abStichtag ⟨2026, 1, 1⟩ tag
     (match g with
-     | .pensionist bkuvg betrieb => !bkuvg && !betrieb && (inland || versagung307b)
+     | .pensionist bkuvg betrieb => !bkuvg && !betrieb && inland
+     | .uebergangsgeld nichtAngefallen z8 bkuvg betrieb => nichtAngefallen && !z8 && !bkuvg && !betrieb && inland
      | .wehrdienst sonst => !sonst
      | .rehabilitationsgeld bkuvg => !bkuvg && inland
      | .ausbildungsdienstAb13 => true
@@ -239,16 +252,21 @@ def pensionsVersichert (tag : Datum) (b : PensionsBezug) (zuletztHier : Bool)
 inductive UnfallTaetigkeit where
   /-- lit a: selbständig Erwerbstätige (Kammermitglied, GSVG-versichert, Gesellschafter wie dort beschrieben). -/
   | selbstaendig
-  /-- lit c: Ausbildungslehrgänge, Lehrende, Volontäre, Rehabilitationseinrichtungen. -/
-  | lehrgangOderVolontaer (volontaerEuProgramm : Bool)
+  /-- lit c: Teilnehmer an Ausbildungslehrgängen; die Schulung im Rahmen eines Dienst- oder Lehrverhältnisses zählt nicht. -/
+  | lehrgangsteilnehmer (imDienstOderLehrverhaeltnis : Bool)
+  /-- lit c: Lehrende, Volontäre und Untergebrachte in Rehabilitationseinrichtungen (Abs 4: ohne Volontäre in einem
+      EU-Mobilitätsprogramm). -/
+  | lehrendeVolontaerRehab (volontaerEuProgramm : Bool)
   | ordenslandwirtschaft
-  | sozialversicherungsorgan
+  /-- lit e: Vertreter in den Verwaltungskörpern, ausgenommen die der BVAEB. -/
+  | sozialversicherungsorgan (verwaltungskoerperBvaeb : Bool)
   | interessenvertretungsorgan (landesUnfallfuersorge : Bool)
   | schueler (berufsbildendSchonVersichert : Bool)
   | student
   | kommissionsmitglied (sonstUnfallversichert : Bool)
   | laienrichter
-  | kindergarten (stundenProWoche : Nat)
+  /-- lit l: Kinder im letzten Jahr vor der Schulpflicht in einer institutionellen Betreuung. -/
+  | kindergarten (letztesJahrVorSchulpflicht : Bool) (stundenProWoche : Nat)
   | beschaeftigungstherapie
   deriving DecidableEq, Repr
 
@@ -270,11 +288,13 @@ def unfallVersichert (tag : Datum) (t : UnfallTaetigkeit) (a : SelbstaendigAusna
   abStichtag ⟨2026, 1, 1⟩ tag
     (match t with
      | .selbstaendig => !a.zwischenmeisterNurDaher && !a.verpachtetOderRuhend && !a.unter15 && !a.schonUnfallversichert
-     | .lehrgangOderVolontaer eu => !eu
+     | .lehrgangsteilnehmer dienst => !dienst
+     | .lehrendeVolontaerRehab eu => !eu
+     | .sozialversicherungsorgan bvaeb => !bvaeb
      | .interessenvertretungsorgan fuersorge => !fuersorge
      | .schueler schon => !schon
      | .kommissionsmitglied sonst => !sonst
-     | .kindergarten stunden => decide (16 ≤ stunden)
+     | .kindergarten letztes stunden => letztes && decide (16 ≤ stunden)
      | _ => true)
 
 /-- § 8 Abs 1 Z 4, 4a und 5.
@@ -297,6 +317,11 @@ theorem asvg_selbstaendige_nur_unfall (z v s : Bool) :
     unfallVersichert ⟨2026, 6, 1⟩ .selbstaendig ⟨z, v, false, s⟩ = some (!z && !v && !s) ∧
     unfallVersichert ⟨2026, 6, 1⟩ .selbstaendig ⟨z, v, true, s⟩ = some false := by
   cases z <;> cases v <;> cases s <;> decide
+
+/-- Befund: Die Versagung nach § 307b hebt die Bedingung des Aufenthalts im Inland nicht auf und ändert auch sonst
+    nichts an der Antwort. -/
+theorem asvg_versagung_307b_aendert_nichts (tag : Datum) (g : KrankenGruppe) (inland v : Bool) :
+    krankenVersichert tag g inland v = krankenVersichert tag g inland false := rfl
 
 /-- Befund (Frage ‚Pensionszeiten bei Kindererziehung‘): 48 Monate, bei Mehrlingen 60. -/
 theorem asvg_kindererziehung_48_monate :
@@ -332,10 +357,19 @@ example :
     zweigePension ⟨2027, 12, 31⟩ .eisenbahn 55111 = some [.pension] ∧
     zweigePension ⟨2028, 1, 1⟩ .eisenbahn 55111 = none ∧
     zweigePension ⟨2025, 12, 31⟩ .eisenbahn 55111 = none ∧
-    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false) 100000 = some [.pension] ∧
-    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true true) 100000 = some [] ∧
-    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz false false) 100000 = some [] ∧
-    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false) 55110 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false false false) 100000 = some [.pension] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false true false) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false false true) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.vertragsbedienstetBund ⟨1998, 12, 31⟩) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.vertragsbedienstetBund ⟨1999, 1, 1⟩) 100000 = some [.pension] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.vertragsbedienstetBund ⟨1999, 1, 1⟩) 55110 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.landesGemeindeBedienstet ⟨2000, 12, 31⟩ false) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.landesGemeindeBedienstet ⟨2001, 1, 1⟩ false) 100000 = some [.pension] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.landesGemeindeBedienstet ⟨1990, 1, 1⟩ true) 100000 = some [.pension] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.landesGemeindeBedienstet ⟨2001, 1, 1⟩ false) 55110 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true true false false) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz false false false false) 100000 = some [] ∧
+    zweigePension ⟨2026, 1, 1⟩ (.oeffentlichMitKrankenschutz true false false false) 55110 = some [] ∧
     lehrlingPension ⟨2026, 1, 1⟩ true = some [.pension] ∧
     lehrlingPension ⟨2026, 1, 1⟩ false = some [] := by
   decide
@@ -343,7 +377,13 @@ example :
 example :
     krankenVersichert ⟨2026, 1, 1⟩ (.pensionist false false) true false = some true ∧
     krankenVersichert ⟨2026, 1, 1⟩ (.pensionist false false) false false = some false ∧
-    krankenVersichert ⟨2026, 1, 1⟩ (.pensionist false false) false true = some true ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.pensionist false false) false true = some false ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld true false false false) true false = some true ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld false false false false) true false = some false ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld true true false false) true false = some false ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld true false true false) true false = some false ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld true false false true) true false = some false ∧
+    krankenVersichert ⟨2026, 1, 1⟩ (.uebergangsgeld true false false false) false true = some false ∧
     krankenVersichert ⟨2026, 1, 1⟩ (.pensionist true false) true false = some false ∧
     krankenVersichert ⟨2026, 1, 1⟩ (.pensionist false true) true false = some false ∧
     krankenVersichert ⟨2026, 1, 1⟩ (.wehrdienst false) false false = some true ∧
@@ -375,16 +415,21 @@ example :
     pensionsVersichert ⟨2026, 1, 1⟩ (.pflegekarenzgeld false) false none = some false ∧
     pensionsVersichert ⟨2026, 1, 1⟩ (.familienzeitbonus false) true none = some true ∧
     pensionsVersichert ⟨2026, 1, 1⟩ (.familienzeitbonus true) true none = some false ∧
-    unfallVersichert ⟨2026, 1, 1⟩ (.lehrgangOderVolontaer true) ⟨false, false, false, false⟩ = some false ∧
-    unfallVersichert ⟨2026, 1, 1⟩ (.lehrgangOderVolontaer false) ⟨false, false, false, false⟩ = some true := by
+    unfallVersichert ⟨2026, 1, 1⟩ (.lehrgangsteilnehmer true) ⟨false, false, false, false⟩ = some false ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.lehrgangsteilnehmer false) ⟨false, false, false, false⟩ = some true ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.lehrendeVolontaerRehab true) ⟨false, false, false, false⟩ = some false ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.lehrendeVolontaerRehab false) ⟨false, false, false, false⟩ = some true ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.sozialversicherungsorgan true) ⟨false, false, false, false⟩ = some false ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.sozialversicherungsorgan false) ⟨false, false, false, false⟩ = some true := by
   decide
 
 example :
     unfallVersichert ⟨2026, 1, 1⟩ (.interessenvertretungsorgan true) ⟨false, false, false, false⟩ = some false ∧
     unfallVersichert ⟨2026, 1, 1⟩ (.schueler true) ⟨false, false, false, false⟩ = some false ∧
     unfallVersichert ⟨2026, 1, 1⟩ (.kommissionsmitglied true) ⟨false, false, false, false⟩ = some false ∧
-    unfallVersichert ⟨2026, 1, 1⟩ (.kindergarten 16) ⟨false, false, false, false⟩ = some true ∧
-    unfallVersichert ⟨2026, 1, 1⟩ (.kindergarten 15) ⟨false, false, false, false⟩ = some false ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.kindergarten true 16) ⟨false, false, false, false⟩ = some true ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.kindergarten true 15) ⟨false, false, false, false⟩ = some false ∧
+    unfallVersichert ⟨2026, 1, 1⟩ (.kindergarten false 40) ⟨false, false, false, false⟩ = some false ∧
     unfallVersichert ⟨2026, 1, 1⟩ .laienrichter ⟨false, false, false, false⟩ = some true ∧
     zweigeSonstige ⟨2026, 1, 1⟩ .zivildienstleistende = some [.kranken, .unfall] ∧
     zweigeSonstige ⟨2026, 1, 1⟩ (.integrationsjahr true) = some [.unfall] ∧

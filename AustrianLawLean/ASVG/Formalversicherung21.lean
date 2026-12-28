@@ -22,6 +22,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Antworten gelten ab dem 1. Jänner 2026 (Stand der gelesenen Fassung).
 * „Drei Monate ununterbrochen“ Beiträge angenommen: die Zahl der ununterbrochen angenommenen Monate ist Eingabe.
+
+## Nicht modelliert
+
+@nicht-modelliert p21/abs3: Gleichstellung mit der Pflichtversicherung; die Rechtswirkungen sind die der jeweiligen Versicherung und werden in deren Modulen gerechnet, hier gibt es keine eigene Rechnung
+@nicht-modelliert p22/abs3: Gleichstellung mit der freiwilligen Versicherung; dieselbe Begründung wie bei § 21 Abs 3
 -/
 
 -- Modultabelle: §§ 21, 22 ASVG | `asvg_formalversicherung_vier_bedingungen`
@@ -47,7 +52,7 @@ structure Anmeldung where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1 und § 22 Abs 1: Besteht eine Formalversicherung?
-    @key p21/abs1/satz1, p21/abs1/satz2, p22/abs1 -/
+    @key p21/abs1/satz1, p21/abs1/satz2 -/
 def formalversicherung (tag : Datum) (a : Anmeldung) : Wertung :=
   seit ⟨2026, 1, 1⟩ tag
     (.ofBool (a.nichtPflichtversichert && a.vorbehaltlos && !a.vorsaetzlichUnrichtig && decide (3 ≤ a.beitragsMonate) &&
@@ -71,10 +76,31 @@ def formalEnde (e : FormalEnde) : Option Datum :=
   let b := match e.pensionsStichtag with | some s => (if s.vortag.lt a then s.vortag else a) | none => a
   abStichtag ⟨2026, 1, 1⟩ b b
 
-/-- § 21 Abs 3, § 22 Abs 3: Die Formalversicherung wirkt wie die Versicherung, für die sie gehalten wurde.
-    @key p21/abs3, p22/abs3 -/
-def wirktWie (formal : Wertung) (leistungDerEchtenVersicherung : Bool) : Wertung :=
-  if formal = .ja then .ofBool leistungDerEchtenVersicherung else .offen
+/-- § 21 Abs 1 Satz 1: Ab welchem Tag besteht die Formalversicherung? `some (some t)`: ab dem Tag, für den erstmals die
+    Beiträge entrichtet wurden; `some none`: keine Formalversicherung; `none`: nicht entschieden (vor 2026).
+    @key p21/abs1/satz1 -/
+def formalBeginn (a : Anmeldung) (erstmalsEntrichtetFuer : Datum) : Option (Option Datum) :=
+  match formalversicherung erstmalsEntrichtetFuer a with
+  | .ja => some (some erstmalsEntrichtetFuer)
+  | .nein => some none
+  | .offen => none
+
+/-- § 22 Abs 1: § 21 Abs 1 gilt entsprechend für den Antrag eines vermeintlich zur Weiter- oder Selbstversicherung
+    Berechtigten. -/
+structure AntragFreiwillig where
+  /-- Die Person ist tatsächlich nicht zur Versicherung berechtigt. -/
+  nichtBerechtigt : Bool
+  vorbehaltlos : Bool
+  vorsaetzlichUnrichtig : Bool
+  /-- Beiträge für diese Zahl ununterbrochener Monate unbeanstandet angenommen. -/
+  beitragsMonate : Nat
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 1: Besteht eine Formalversicherung zur freiwilligen Versicherung?
+    @key p22/abs1 -/
+def formalversicherungFreiwillig (tag : Datum) (a : AntragFreiwillig) : Wertung :=
+  seit ⟨2026, 1, 1⟩ tag
+    (.ofBool (a.nichtBerechtigt && a.vorbehaltlos && !a.vorsaetzlichUnrichtig && decide (3 ≤ a.beitragsMonate)))
 
 /-- Befund (Frage „Falsch angemeldet“): Ohne drei Monate Beiträge, mit Vorbehalt oder vorsätzlich falsch keine
     Formalversicherung. -/
@@ -102,13 +128,20 @@ example :
     formalversicherung ⟨2025, 3, 1⟩ ⟨true, true, false, 3, false⟩ = .offen ∧
     formalEnde ⟨⟨2026, 3, 10⟩, none, none⟩ = some ⟨2026, 3, 10⟩ ∧
     formalEnde ⟨⟨2026, 3, 10⟩, some ⟨2026, 3, 1⟩, none⟩ = some ⟨2026, 3, 1⟩ ∧
-    formalEnde ⟨⟨2026, 3, 10⟩, some ⟨2026, 4, 1⟩, some ⟨2026, 3, 5⟩⟩ = some ⟨2026, 3, 4⟩ ∧
-    wirktWie .ja true = .ja := by
+    formalEnde ⟨⟨2026, 3, 10⟩, some ⟨2026, 4, 1⟩, some ⟨2026, 3, 5⟩⟩ = some ⟨2026, 3, 4⟩ := by
   decide
 
 example :
-    wirktWie .ja false = .nein ∧
-    wirktWie .nein true = .offen := by
+    formalBeginn ⟨true, true, false, 3, false⟩ ⟨2026, 3, 1⟩ = some (some ⟨2026, 3, 1⟩) ∧
+    formalBeginn ⟨true, true, false, 2, false⟩ ⟨2026, 3, 1⟩ = some none ∧
+    formalBeginn ⟨true, true, false, 3, false⟩ ⟨2025, 3, 1⟩ = none ∧
+    formalversicherungFreiwillig ⟨2026, 3, 1⟩ ⟨true, true, false, 3⟩ = .ja ∧
+    formalversicherungFreiwillig ⟨2026, 3, 1⟩ ⟨false, true, false, 3⟩ = .nein ∧
+    formalversicherungFreiwillig ⟨2026, 3, 1⟩ ⟨true, false, false, 3⟩ = .nein ∧
+    formalversicherungFreiwillig ⟨2026, 3, 1⟩ ⟨true, true, true, 3⟩ = .nein ∧
+    formalversicherungFreiwillig ⟨2026, 3, 1⟩ ⟨true, true, false, 2⟩ = .nein ∧
+    formalversicherungFreiwillig ⟨2026, 1, 1⟩ ⟨true, true, false, 3⟩ = .ja ∧
+    formalversicherungFreiwillig ⟨2025, 12, 31⟩ ⟨true, true, false, 3⟩ = .offen := by
   decide
 
 set_option maxRecDepth 10000 in

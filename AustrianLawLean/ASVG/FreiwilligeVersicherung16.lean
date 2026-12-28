@@ -37,7 +37,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Wartezeit:** Nach § 124 ASVG gibt es für Selbstversicherte Leistungen der Krankenversicherung erst nach einer Wartezeit
   von drei Monaten (die Satzung kann auf sechs verlängern), außer bei 26 Wochen Versicherung in den zwölf Monaten davor oder
-  sechs Wochen unmittelbar davor. Das Modell rechnet die Wartezeit nicht.
+  sechs Wochen unmittelbar davor. Sie gilt nicht für die Pflege eines behinderten Kindes oder naher Angehöriger (§ 16
+  Abs 2a und 2b) und nicht für Studierende, deren Beiträge nach § 76 Abs 1 Z 2 bemessen werden (§ 124 Abs 1 Satz 2). Das
+  Modell rechnet die Wartezeit nicht.
 
 ## Annahmen
 
@@ -46,8 +48,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Ende auf einen freien Tag, ist zwischen § 33 Abs 2 AVG und Art 5 Europäisches Fristenübereinkommen offen (`offen`).
 * ‚Sechs aufeinanderfolgende Kalendermonate‘ (§ 16 Abs 6) sind volle Kalendermonate, der Beginnmonat zählt nur, wenn die
   Selbstversicherung an seinem Ersten beginnt (Lesart).
-* „Frühestens 60 Kalendermonate nach dem Ausscheiden“ (§ 16 Abs 3 Z 2) rechnet das Modell als 60 volle Monate:
-  frühester Beginn ist der Tag danach (Lesart).
+* „Frühestens 60 Kalendermonate nach dem Ausscheiden“ (§ 16 Abs 3 Z 2) ist offen, wenn die tagesgenaue Zählung und die
+  Zählung in vollen Kalendermonaten verschiedene Tage ergeben (etwa bei Ausscheiden in der Monatsmitte).
+* Ob 60 Versicherungsmonate die Mindestzeiten des § 17 Abs 1 ersetzen, ist offen; hierzu wurde kein Rechtssatz belegt.
 * Der 40. Geburtstag des Kindes: die Selbstversicherung nach § 18a besteht bis zum Vortag (Lesart von „bis zur Vollendung“).
 * Die Höchstgrenzen des § 18 Abs 3 stehen in § 227 Abs 1 Z 1.
 * ‚Nach Ablauf von drei Kalendermonaten nach dieser Beendigung‘ (§ 19a Abs 2 Z 2) sind die drei vollen Kalendermonate
@@ -95,7 +98,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 @nicht-modelliert p22a/abs2/satz1: Verfahren zur Erlassung der Verordnung
 @nicht-modelliert p22a/abs2/satz2: Verfahren zur Erlassung der Verordnung
 @nicht-modelliert p22a/abs4/satz1: gesonderte Erklärung beim Unfallversicherungsträger, Formvorschrift
-@nicht-modelliert p22a/abs4/satz3: Verweis auf Abs 2
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -157,11 +159,19 @@ inductive Vorversicherung where
   /-- Pflichtversicherung nach § 2 GSVG oder BSVG, Selbstversicherung § 14a GSVG, § 14b GSVG oder die
       Versorgungseinrichtung einer beruflichen Vertretung. -/
   | gsvgOderBsvg
+  /-- Nur anspruchsberechtigt (mitversichert) nach GSVG oder BSVG: Z 1 nimmt diese Gesetze aus, und Z 2 nennt nur das
+      Ausscheiden aus einer eigenen Versicherung. -/
+  | angehoerigGsvgOderBsvg
   | keine
   deriving DecidableEq, Repr
 
+/-- Der spätere von zwei Tagen. -/
+def spaeterer (u v : Datum) : Datum := if u.lt v then v else u
+
 /-- § 16 Abs 3: Erster Tag der Selbstversicherung. `ende`: Ende der Vorversicherung; `pflege`: Abs 2a oder 2b (die Frist
-    von 60 Monaten gilt nicht). `none`: nicht entscheidbar (Frist offen).
+    von 60 Monaten gilt nicht). Die 60 Kalendermonate des Z 2 werden in zwei Lesarten gerechnet (tagesgenau ab dem
+    Ausscheiden, oder 60 volle Monate nach dem Monat des Ausscheidens); ergeben sie verschiedene Tage, ist das Ergebnis
+    `none`. `none` auch, wenn die Frist des Z 1 offen ist.
     @key p16/abs2a/satz2, p16/abs2b/satz2, p16/abs3/satz1, p16/abs3/z1, p16/abs3/z2/satz1, p16/abs3/z2/lita
     @key p16/abs3/z2/litb, p16/abs3/z2/litc, p16/abs3/z2/s1 -/
 def beginnKv (vorher : Vorversicherung) (ende antrag : Datum) (pflege : Bool) : Option Datum :=
@@ -172,8 +182,12 @@ def beginnKv (vorher : Vorversicherung) (ende antrag : Datum) (pflege : Bool) : 
         | .nein => some antrag.folgetag
         | .offen => none
     | .gsvgOderBsvg =>
-        let fruehestens := (ende.plusMonate 60).folgetag
-        if !pflege && antrag.folgetag.lt fruehestens then some fruehestens else some antrag.folgetag
+        if pflege then some antrag.folgetag
+        else
+          let tagesgenau := spaeterer antrag.folgetag (ende.plusMonate 60).folgetag
+          let volleMonate := spaeterer antrag.folgetag (naechsterMonatserster (ende.plusMonate 60))
+          if tagesgenau = volleMonate then some tagesgenau else none
+    | .angehoerigGsvgOderBsvg => some antrag.folgetag
     | .keine => some antrag.folgetag) |>.join
 
 /-- Warum die Selbstversicherung nach § 16 endet. -/
@@ -192,7 +206,7 @@ def mindestEnde (beginn : Datum) : Datum :=
   monatsletzter (beginn.plusMonate (if beginn.tag = 1 then 5 else 6))
 
 /-- § 16 Abs 6: Letzter Tag der Selbstversicherung (`beginn`: ihr erster Tag).
-    @key p16/abs6/satz1, p16/abs6/z1, p16/abs6/z2, p16/abs6/z3, p16/abs6/s1/satz1, p16/abs6/s1/satz2 -/
+    @key p16/abs6/z1, p16/abs6/z2, p16/abs6/z3, p16/abs6/s1/satz1, p16/abs6/s1/satz2 -/
 def endeKv (beginn : Datum) (g : KvEndgrund) : Option Datum :=
   abStichtag ⟨2026, 1, 1⟩ beginn
     (match g with
@@ -204,10 +218,24 @@ def endeKv (beginn : Datum) (g : KvEndgrund) : Option Datum :=
          if m.lt (mindestEnde beginn) then mindestEnde beginn else m
      | .studienende s => monatsletzter (s.plusMonate 3))
 
-/-- § 16 Abs 6 Schlussteil: Letzter Tag der Sperre; nach einem Ende durch Austritt (ohne Angehörigeneigenschaft) oder
-    Rückstand ist ein neuer Antrag erst nach weiteren sechs Monaten möglich.
+/-- § 16 Abs 6 Schlussteil: Sperre für einen neuen Antrag. `some (some t)`: erst nach dem Tag `t` (sechs weitere Monate)
+    wieder möglich; `some none`: keine Sperre. Sie trifft nur das Ende durch Austritt (ohne Angehörigeneigenschaft) oder
+    Rückstand.
     @key p16/abs6/s1/satz1 -/
-def wiederantragKv (ende : Datum) : Datum := monatsletzter (ende.plusMonate 6)
+def wiederantragKv (ende : Datum) (g : KvEndgrund) : Option (Option Datum) :=
+  let sperre := some (monatsletzter (ende.plusMonate 6))
+  abStichtag ⟨2026, 1, 1⟩ ende
+    (match g with
+     | .austritt _ angehoerig => if angehoerig then none else sperre
+     | .rueckstand _ => sperre
+     | .studienende _ => none)
+
+/-- § 16 Abs 6 Satz 1, § 16a Abs 5 und § 17 Abs 8 Satz 1: Die freiwillige Versicherung endet auch mit dem Wegfall ihrer
+    Voraussetzungen (etwa Wohnsitz im Ausland). Ist sie am Tag `tag` deshalb beendet? Am Tag des Wegfalls selbst ist
+    offen, ob er noch versichert ist.
+    @key p16/abs6/satz1, p16a/abs5, p17/abs8/satz1 -/
+def beendetDurchWegfall (wegfall tag : Datum) : Wertung :=
+  seit ⟨2026, 1, 1⟩ wegfall (if wegfall.lt tag then .ja else if tag.lt wegfall then .nein else .offen)
 
 /-! ## § 16a: Selbstversicherung in der Pensionsversicherung -/
 
@@ -268,13 +296,16 @@ structure Weiter where
   eigenerAnspruch : Bool
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 1, 2 und 6: Ist die Weiterversicherung zulässig? `60 Monate` ersetzen die Mindestmonate (Abs 6, Lesart: Abs 6
-    verlegt für diese Personen auch den 60-Monats-Zeitraum des Abs 3 vom Ausscheiden weg).
+/-- § 17 Abs 1, 2 und 6: Ist die Weiterversicherung zulässig? Erfüllt die Person die Mindestzeiten des Abs 1 nicht, hat
+    aber 60 Versicherungsmonate, ist das Ergebnis offen: Abs 6 sagt nur, dass das Recht jederzeit geltend gemacht werden
+    kann, nicht dass die Mindestzeiten entfallen.
     @key p17/abs1/satz1, p17/abs1/z1/lita, p17/abs1/z1/litb, p17/abs1/z2, p17/abs1/s1, p17/abs2, p17/abs6 -/
 def weiterversicherung (tag : Datum) (w : Weiter) : Wertung :=
   seit ⟨2026, 1, 1⟩ tag
-    (.ofBool (((w.ausgeschieden && (decide (12 ≤ w.monate24) || w.jeJahrDrei || w.monate60Ohne16a)) || w.frueherAnspruch) &&
-      w.zuletztHier && !w.pflichtversichert && !w.eigenerAnspruch))
+    (if !(w.zuletztHier && !w.pflichtversichert && !w.eigenerAnspruch) then .nein
+     else if (w.ausgeschieden && (decide (12 ≤ w.monate24) || w.jeJahrDrei)) || w.frueherAnspruch then .ja
+     else if w.ausgeschieden && w.monate60Ohne16a then .offen
+     else .nein)
 
 /-- § 17 Abs 4 und 5: Letzter Tag für den Antrag auf Weiterversicherung, rechnerisch. `ereignis`: Ausscheiden (Z 1),
     Ende des Anspruchs (Z 2) oder Rechtskraft, wenn ein Bescheid nach § 410 Abs 1 Z 1 oder 2 zu erlassen ist;
@@ -298,7 +329,7 @@ inductive PvEndgrund where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 8: Letzter Tag der Weiterversicherung; `some none`: kein Ende.
-    @key p17/abs8/satz1, p17/abs8/z1, p17/abs8/z2 -/
+    @key p17/abs8/z1, p17/abs8/z2 -/
 def endeWeiter (g : PvEndgrund) : Option (Option Datum) :=
   match g with
   | .austritt e => abStichtag ⟨2026, 1, 1⟩ e (some (monatsletzter e))
@@ -324,12 +355,18 @@ def hoechstMonate : Bildung → Nat
   | .hochschule => 72
   | .vorgeschriebeneAusbildung => 72
 
-/-- § 18 Abs 1 und 2: Können Monate nachgekauft werden? `antragBisStichtag`: Antrag bis zum Stichtag (§ 223 Abs 2);
-    `verfahrenVorStichtag`: Berechtigung in einem vor dem Stichtag eingeleiteten Verfahren festgestellt.
-    @key p18/abs1, p18/abs2/satz1, p18/abs2/satz2 -/
+/-- § 18 Abs 1 und 2 Satz 1: Können Monate nachgekauft werden? `antragBisStichtag`: Antrag bis zum Stichtag (§ 223 Abs 2).
+    @key p18/abs1, p18/abs2/satz1 -/
 def nachkauf (tag : Datum) (bildung : Bildung) (versicherungsmonate monate : Nat) (antragBisStichtag : Bool) : Wertung :=
   seit ⟨2026, 1, 1⟩ tag
     (.ofBool (decide (1 ≤ versicherungsmonate) && decide (monate ≤ hoechstMonate bildung) && antragBisStichtag))
+
+/-- § 18 Abs 2 Satz 2: Wird die Berechtigung erst nach dem Stichtag festgestellt, aber in einem vor dem Stichtag
+    eingeleiteten Verfahren, können die Beiträge auch nach dem Stichtag wirksam bezahlt werden. Zu anderen Fällen sagt der
+    Satz nichts (`offen`). `zahlung`: Tag der Zahlung.
+    @key p18/abs2/satz2 -/
+def zahlungNachStichtagWirksam (zahlung : Datum) (festgestelltNachStichtag verfahrenVorStichtagEingeleitet : Bool) : Wertung :=
+  seit ⟨2026, 1, 1⟩ zahlung (if festgestelltNachStichtag && verfahrenVorStichtagEingeleitet then .ja else .offen)
 
 /-! ## § 18a: Selbstversicherung bei Pflege eines behinderten Kindes -/
 
@@ -503,6 +540,12 @@ inductive GfEndgrund where
   | nichtZahlung (letzterEntrichteterMonat : Datum)
   deriving DecidableEq, Repr
 
+/-- § 19a Abs 3 Z 3: Letzter Tag für die Zahlung des Beitrags zum Monat `beitragsMonat`: binnen zwei Monaten nach Ablauf
+    des Monats, für den er gilt, gerechnet bis zum Monatsletzten. Ohne Verschiebung an freien Tagen.
+    @key p19a/abs3/z3 -/
+def beitragsFristEnde19a (beitragsMonat : Datum) : Datum :=
+  monatsletzter ((monatsletzter beitragsMonat).plusMonate 2)
+
 /-- § 19a Abs 3: Letzter Tag; `some none`: kein Ende.
     @key p19a/abs3/satz1, p19a/abs3/z1, p19a/abs3/z2, p19a/abs3/z3 -/
 def endeGeringfuegig : GfEndgrund → Option (Option Datum)
@@ -571,7 +614,17 @@ def beginnZusatz (mitgliedschaftAb verordnungAb : Datum) : Option Datum :=
     @key p22a/abs4/satz2 -/
 def beginnErweitert (antrag : Datum) : Option Datum := abStichtag ⟨2026, 1, 1⟩ antrag antrag.folgetag
 
+/-- § 22a Abs 4 Satz 3: Die Beendigung des erweiterten Schutzes kann nur mit Wirkung ab dem nächsten Kalenderjahr beantragt
+    werden: frühester Tag der Wirkung.
+    @key p22a/abs4/satz3 -/
+def endeErweitertFruehestens (antrag : Datum) : Option Datum := abStichtag ⟨2026, 1, 1⟩ antrag ⟨antrag.jahr + 1, 1, 1⟩
+
 /-! ## Sätze -/
+
+/-- Beispiele zur Beitragsfrist des § 19a Abs 3 Z 3. -/
+example :
+    beitragsFristEnde19a ⟨2027, 2, 10⟩ = ⟨2027, 4, 30⟩ ∧ beitragsFristEnde19a ⟨2027, 11, 1⟩ = ⟨2028, 1, 31⟩ := by
+  decide
 
 /-- Befund (Frage ‚Nach zwei Monaten kündigen‘): Ein Austritt nach zwei Monaten beendet die Krankenversicherung erst mit dem
     Ende des sechsten Monats, außer wegen Angehörigeneigenschaft. -/
@@ -618,7 +671,11 @@ example :
     beginnKv .keine ⟨2026, 3, 31⟩ ⟨2025, 4, 10⟩ false = none ∧
     endeKv ⟨2026, 3, 1⟩ (.rueckstand ⟨2026, 4, 1⟩) = some ⟨2026, 8, 31⟩ ∧
     endeKv ⟨2026, 3, 1⟩ (.studienende ⟨2026, 9, 30⟩) = some ⟨2026, 12, 31⟩ ∧
-    wiederantragKv ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧
+    wiederantragKv ⟨2026, 8, 31⟩ (.austritt ⟨2026, 8, 10⟩ false) = some (some ⟨2027, 2, 28⟩) ∧
+    wiederantragKv ⟨2026, 8, 31⟩ (.rueckstand ⟨2026, 8, 1⟩) = some (some ⟨2027, 2, 28⟩) ∧
+    wiederantragKv ⟨2026, 8, 31⟩ (.austritt ⟨2026, 8, 10⟩ true) = some none ∧
+    wiederantragKv ⟨2026, 8, 31⟩ (.studienende ⟨2026, 9, 30⟩) = some none ∧
+    wiederantragKv ⟨2025, 12, 31⟩ (.rueckstand ⟨2025, 12, 1⟩) = none ∧
     selbstversicherungPv ⟨2026, 3, 1⟩ ⟨⟨2000, 1, 1⟩, true, false, false, false, false, false⟩ = .ja ∧
     selbstversicherungPv ⟨2026, 3, 1⟩ ⟨⟨2012, 3, 1⟩, true, false, false, false, false, false⟩ = .nein ∧
     selbstversicherungPv ⟨2027, 2, 28⟩ ⟨⟨2012, 3, 1⟩, true, false, false, false, false, false⟩ = .offen ∧
@@ -875,6 +932,30 @@ example :
     beginnZusatz ⟨2025, 12, 31⟩ ⟨2025, 12, 31⟩ = none ∧
     beginnErweitert ⟨2026, 1, 1⟩ = some ⟨2026, 1, 2⟩ ∧
     beginnErweitert ⟨2025, 12, 31⟩ = none := by
+  decide
+
+set_option maxRecDepth 10000 in
+-- Mitversicherung nach GSVG oder BSVG, Wegfall der Voraussetzungen, Sperre am Stichtag.
+example :
+    beginnKv .angehoerigGsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 10⟩ false = some ⟨2026, 4, 11⟩ ∧
+    wiederantragKv ⟨2026, 1, 1⟩ (.rueckstand ⟨2026, 1, 1⟩) = some (some ⟨2026, 7, 31⟩) ∧
+    beendetDurchWegfall ⟨2026, 3, 10⟩ ⟨2026, 3, 11⟩ = .ja ∧
+    beendetDurchWegfall ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = .offen ∧
+    beendetDurchWegfall ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = .nein ∧
+    beendetDurchWegfall ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ = .ja ∧
+    beendetDurchWegfall ⟨2025, 12, 31⟩ ⟨2026, 1, 2⟩ = .offen ∧
+    weiterversicherung ⟨2026, 3, 1⟩ ⟨true, 0, false, false, true, true, false, false⟩ = .offen ∧
+    endeErweitertFruehestens ⟨2026, 1, 1⟩ = some ⟨2027, 1, 1⟩ ∧
+    endeErweitertFruehestens ⟨2025, 12, 31⟩ = none := by
+  decide
+
+-- § 18 Abs 2 Satz 2 und § 22a Abs 4 Satz 3.
+example :
+    zahlungNachStichtagWirksam ⟨2026, 1, 1⟩ true true = .ja ∧
+    zahlungNachStichtagWirksam ⟨2026, 1, 1⟩ true false = .offen ∧
+    zahlungNachStichtagWirksam ⟨2026, 1, 1⟩ false true = .offen ∧
+    zahlungNachStichtagWirksam ⟨2025, 12, 31⟩ true true = .offen ∧
+    endeErweitertFruehestens ⟨2026, 12, 31⟩ = some ⟨2027, 1, 1⟩ := by
   decide
 
 end AustrianLawLean.ASVG.FreiwilligeVersicherung16

@@ -34,7 +34,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Annahmen
 
-* Antworten gelten ab dem 1. Jänner 2026 (Stand der gelesenen Fassung); davor `offen`.
+* Antworten mit Stichtag (`ausnahmeGreift`) gelten ab dem 1. Jänner 2026, davor `none`. `vollversichert4`,
+  `gruppeErfuellt`, `istDienstnehmer`, `freierDienstnehmer`, `gleichwertig` und `geringfuegigMitHausbesorger` haben keinen
+  Stichtag: Sie beschreiben nur die modellierte Fassung und sagen über frühere Zeiten nichts.
 * Unbestimmte Rechtsbegriffe (persönliche und wirtschaftliche Abhängigkeit, wesentliche Betriebsmittel, hauptberuflich,
   regelmäßig) sind Eingaben.
 
@@ -150,8 +152,9 @@ structure FreierVertrag where
   entgelt : Bool
   imWesentlichenPersoenlich : Bool
   keineWesentlichenEigenenBetriebsmittel : Bool
-  /-- lit a: schon nach GSVG, BSVG oder FSVG für diese Tätigkeit versichert. -/
-  schonGsvgBsvgFsvg : Bool
+  /-- lit a: auf Grund dieser Tätigkeit schon nach § 2 Abs 1 Z 1 bis 3 GSVG, § 2 Abs 1 BSVG oder § 2 Abs 1 und 2 FSVG
+      versichert. Andere Versicherungen nach diesen Gesetzen (etwa § 2 Abs 1 Z 4 GSVG) zählen nicht. -/
+  schonVersichertLitA : Bool
   /-- lit b: Nebentätigkeit nach § 19 Abs 1 Z 1 lit f B-KUVG. -/
   nebentaetigkeitBkuvg : Bool
   /-- lit c: Tätigkeit, die die Zugehörigkeit zu einer Kammer der freien Berufe begründet. -/
@@ -167,7 +170,7 @@ structure FreierVertrag where
     @key p4/abs6/satz1 -/
 def freierDienstnehmer (f : FreierVertrag) : Bool :=
   f.fuerUnternehmenOderOeffentlich && !f.baeuerlicheNachbarschaftshilfe && f.entgelt && f.imWesentlichenPersoenlich &&
-    f.keineWesentlichenEigenenBetriebsmittel && !f.schonGsvgBsvgFsvg && !f.nebentaetigkeitBkuvg && !f.freieBerufeKammer &&
+    f.keineWesentlichenEigenenBetriebsmittel && !f.schonVersichertLitA && !f.nebentaetigkeitBkuvg && !f.freieBerufeKammer &&
     !f.kunstschaffend && !f.schonAbs1
 
 /-- Befund: Wer für dieselbe Tätigkeit nach § 4 Abs 1 versichert ist, ist nie daneben nach Abs 4 versichert. -/

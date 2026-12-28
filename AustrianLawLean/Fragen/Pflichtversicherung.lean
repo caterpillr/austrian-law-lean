@@ -71,13 +71,15 @@ open ASVG.FreiwilligeVersicherung16 in
 /-- **Frage:** Ihre Mitversicherung bei den Eltern in Österreich endet. Wie können Sie sich in der Krankenversicherung selbst
     versichern, und bis wann?
     **Antwort:** Mit Antrag bei der Österreichischen Gesundheitskasse, wenn Sie im Inland wohnen und nicht pflichtversichert
-    sind (§ 16 ASVG). Stellen Sie ihn binnen sechs Wochen, beginnt die Versicherung nahtlos am Tag nach dem Ende. Später
-    beginnt sie erst am Tag nach dem Antrag. Die Wartezeit auf Leistungen (§ 124 ASVG) entfällt, wenn Sie
-    unmittelbar davor mindestens sechs Wochen oder im Jahr davor 26 Wochen versichert oder mitversichert waren. -/
+    sind (§ 16 ASVG). Stellen Sie ihn binnen sechs Wochen, beginnt die Versicherung nahtlos am Tag nach dem Ende, später erst
+    am Tag nach dem Antrag. Waren Sie über Eltern mit gewerblicher oder bäuerlicher Versicherung (GSVG oder BSVG)
+    mitversichert, beginnt sie immer erst am Tag nach dem Antrag. Die Wartezeit auf Leistungen (§ 124 ASVG) entfällt, wenn
+    Sie unmittelbar davor mindestens sechs Wochen oder im Jahr davor 26 Wochen versichert oder mitversichert waren. -/
 theorem frage_asvg_mitversicherung_weg :
     selbstversicherungKv ⟨2026, 3, 31⟩ .allgemein true false false false = .ja ∧
     beginnKv .andere ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ false = some ⟨2026, 4, 1⟩ ∧
-    beginnKv .andere ⟨2026, 3, 31⟩ ⟨2026, 7, 1⟩ false = some ⟨2026, 7, 2⟩ := by
+    beginnKv .andere ⟨2026, 3, 31⟩ ⟨2026, 7, 1⟩ false = some ⟨2026, 7, 2⟩ ∧
+    beginnKv .angehoerigGsvgOderBsvg ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ false = some ⟨2026, 4, 21⟩ := by
   decide
 
 set_option maxRecDepth 10000 in
@@ -90,7 +92,7 @@ open ASVG.FreiwilligeVersicherung16 in
 theorem frage_asvg_selbstversicherung_kuendigen :
     endeKv ⟨2026, 3, 1⟩ (.austritt ⟨2026, 4, 15⟩ false) = some ⟨2026, 8, 31⟩ ∧
     endeKv ⟨2026, 3, 1⟩ (.austritt ⟨2026, 4, 15⟩ true) = some ⟨2026, 4, 30⟩ ∧
-    wiederantragKv ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ := by
+    wiederantragKv ⟨2026, 8, 31⟩ (.austritt ⟨2026, 4, 15⟩ false) = some (some ⟨2027, 2, 28⟩) := by
   decide
 
 set_option maxRecDepth 10000 in
@@ -113,11 +115,13 @@ open ASVG.FreiwilligeVersicherung16 in
     Versicherungsmonate hatten, zuletzt hier versichert waren, keine eigene Pension haben und nicht
     pflichtversichert sind (§ 17 ASVG). Der Antrag ist bis zum Ende des sechsten Monats
     nach dem Ausscheiden möglich, bei einem Ausscheiden im Jänner bis 31. Juli. Mit 60 Versicherungsmonaten (ohne die
-    Selbstversicherung nach § 16a) geht er jederzeit und ohne diese Mindestzeiten. -/
+    Selbstversicherung nach § 16a) können Sie den Antrag jederzeit stellen; ob dann auch die Mindestzeiten entfallen, ist
+    unsicher, stellen Sie ihn also trotzdem früh und fragen Sie bei der Pensionsversicherungsanstalt nach. -/
 theorem frage_asvg_weiterversicherung :
     weiterversicherung ⟨2026, 3, 1⟩ ⟨true, 12, false, false, false, true, false, false⟩ = .ja ∧
     weiterAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 31⟩ 0 false = .ja ∧
-    weiterAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2027, 8, 3⟩ 0 true = .ja := by
+    weiterAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2027, 8, 3⟩ 0 true = .ja ∧
+    weiterversicherung ⟨2026, 3, 1⟩ ⟨true, 0, false, false, true, true, false, false⟩ = .offen := by
   decide
 
 set_option maxRecDepth 10000 in
@@ -138,12 +142,13 @@ set_option maxRecDepth 10000 in
 open ASVG.Inland3 in
 /-- **Frage:** Ihre Firma in Österreich schickt Sie für drei Jahre nach Brasilien. Bleiben Sie hier versichert?
     **Antwort:** Nicht unbedingt. Nach dem ASVG ja, wenn die Firma ihren Sitz in Österreich hat und die Entsendung von
-    vornherein befristet ist und auf ihre Rechnung läuft, bis zu fünf Jahre (§ 3 Abs 2 lit d ASVG). Ein Abkommen über soziale Sicherheit mit dem Land
+    vornherein befristet ist, auf ihre Rechnung läuft und Sie beim Abschluss des Vertrags gewöhnlich in Österreich lebten,
+    bis zu fünf Jahre (§ 3 Abs 2 lit d ASVG). Ein Abkommen über soziale Sicherheit mit dem Land
     geht aber vor, und ob es eines gibt, ist hier nicht geprüft. Innerhalb der EU und mit der Schweiz gilt die Verordnung
     (EG) Nr. 883/2004 mit 24 Monaten. -/
 theorem frage_asvg_entsendung :
-    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2029, 2, 28⟩, none⟩) = .ja ∧
-    imInland ⟨2027, 3, 1⟩ true (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2029, 2, 28⟩, none⟩) = .offen := by
+    imInland ⟨2027, 3, 1⟩ false (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2029, 2, 28⟩, none, true⟩) = .ja ∧
+    imInland ⟨2027, 3, 1⟩ true (.entsendet ⟨true, true, true, ⟨2026, 3, 1⟩, ⟨2029, 2, 28⟩, none, true⟩) = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Pflichtversicherung

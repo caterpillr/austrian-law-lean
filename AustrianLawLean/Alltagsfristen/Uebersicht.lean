@@ -297,6 +297,7 @@ inductive Zeile
   | selbstKrankenNahtlos
   | weiterPensionAntrag
   | selbstGeringfuegigAntrag
+  | beitragGeringfuegig
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -478,6 +479,7 @@ def dauer : Zeile → Dauer
   | .selbstKrankenNahtlos => .wochen 6
   | .weiterPensionAntrag => .monate 6
   | .selbstGeringfuegigAntrag => .wochen 6
+  | .beitragGeringfuegig => .monate 2
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -645,6 +647,7 @@ inductive Beginn
   | endeKrankenversicherung
   | ausscheidenPension
   | beginnGeringfuegig
+  | ablaufBeitragsmonat
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
@@ -747,6 +750,7 @@ def beginn : Zeile → Beginn
   | .selbstKrankenNahtlos => .endeKrankenversicherung
   | .weiterPensionAntrag => .ausscheidenPension
   | .selbstGeringfuegigAntrag => .beginnGeringfuegig
+  | .beitragGeringfuegig => .ablaufBeitragsmonat
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -811,7 +815,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -1582,7 +1586,10 @@ theorem dauer_passt_sozialversicherung :
     ASVG.FreiwilligeVersicherung16.weiterAntragsende ⟨2027, 1, 11⟩ 0 =
       ASVG.FreiwilligeVersicherung16.monatsletzter ((dauer .weiterPensionAntrag).ab ⟨2027, 1, 11⟩) ∧
     ASVG.FreiwilligeVersicherung16.beginnGeringfuegig
-      (.erstmalig ⟨2027, 1, 11⟩ ((dauer .selbstGeringfuegigAntrag).ab ⟨2027, 1, 11⟩)) = some ⟨2027, 1, 11⟩ := by decide +kernel
+      (.erstmalig ⟨2027, 1, 11⟩ ((dauer .selbstGeringfuegigAntrag).ab ⟨2027, 1, 11⟩)) = some ⟨2027, 1, 11⟩ ∧
+    ASVG.FreiwilligeVersicherung16.beitragsFristEnde19a ⟨2027, 1, 11⟩ =
+      ASVG.FreiwilligeVersicherung16.monatsletzter
+        ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
 
 /-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
     und am Tag danach. -/
