@@ -336,6 +336,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060867/NOR40060867.html',
      'AustrianLawLean/KAKuG/BlutUndMuttermilch.lean',
      '· · ·'),
+    ('gewebe', 'Krankenanstalt oder freiberuflich verantwortliche Ärztin oder Zahnarzt: Verwendung menschlicher Zellen oder Gewebe',
+     'mindestens 30 Jahre aufheben',
+     'nennt das Gesetz nicht; das Modell zählt ab der Verwendung', 'hier nicht geprüft',
+     '§ 32 Abs 1 GSG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html',
+     'AustrianLawLean/GSG/Anwender.lean',
+     '· · ·'),
 ]
 PRUEFSUMME = "c6d6cd98f5e45b0661bbd2afc5b98119286847170707a26a8ccc6c51cb1d355b"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
