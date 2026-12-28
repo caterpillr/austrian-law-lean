@@ -178,7 +178,8 @@ UEBERSICHT_GRUPPEN = [
     ("Natur", [
         ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
         ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
-        ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
+        ("site/fischen.md", "fischen.html", "Fischen", "Karte, Alter, Behinderung, fremde Grundstücke und Strafen: die Länder nebeneinander."),
+        ("site/jagen.md", "jagen.html", "Jagen", "Jagdkarte, Jagd auf eigenem Grund, Wildschaden: die neun Länder nebeneinander."),
     ]),
     ("Andere Länder", [
         ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, von Auslieferung bis Zoll, nach Thema und Land."),

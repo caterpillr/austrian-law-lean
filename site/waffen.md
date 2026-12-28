@@ -130,4 +130,4 @@ Besitzen heißt: die Waffe in Ihrer Gewalt haben, auch nur geborgt. Führen hei�
 | Unter 25 mit Karte oder Pass | Gilt im bisherigen Umfang weiter. | [§ 58](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html) · [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean) |
 | Antrag zwischen 1. Juni 2025 und 27. April 2026, ohne Jagdkarte | Ein Gutachten bis zur nächsten Überprüfung bringen, sonst wird das Papier entzogen. Nicht bei bloß höherer Stückzahl. | [§ 58](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html) · [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean) |
 
-Siehe auch [Jagen und Fischen](jagd-fischerei.html), [Fristen](fristen.html), [Meldepflichten](meldepflichten.html) und [Altersgrenzen](altersgrenzen.html).
+Siehe auch [Jagen](jagen.html), [Fischen](fischen.html), [Fristen](fristen.html), [Meldepflichten](meldepflichten.html) und [Altersgrenzen](altersgrenzen.html).

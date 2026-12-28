@@ -2700,7 +2700,7 @@
 | [`Jagd.lean`](AustrianLawLean/Jagd.lean) | Länderauswahl NÖ und OÖ (Vergleich mit `Fischerei`) | `mindestalter_gleich`, `waffenverbot_sperrt_beide`, `gastkarte_vergleich`, `ganzjaehrig_geschont_vergleich`, `jagdkarte_nach_fischerkarte_ooe` |
 | [`JagdFischerei/DiagrammFischen.lean`](AustrianLawLean/JagdFischerei/DiagrammFischen.lean) | Entscheidungsbaum zum Fischen als Diagramm | `kein_uneingeschraenktes_ja`, `kinder_alter_spanne` |
 | [`JagdFischerei/Grundstueck.lean`](AustrianLawLean/JagdFischerei/Grundstueck.lean) | Gemeinsame Begriffe zum Ruhen der Jagd auf eingezäunten Grundstücken | `hausgarten_ist_kein_weidezaun` |
-| [`JagdFischerei/Uebersicht.lean`](AustrianLawLean/JagdFischerei/Uebersicht.lean) | Jagen und Fischen aller neun Länder im Überblick (Übersichtsseite) | `kind_niederoesterreich`, `fristen_werte`, `nahe_haus_ruht` |
+| [`JagdFischerei/Uebersicht.lean`](AustrianLawLean/JagdFischerei/Uebersicht.lean) | Fischen und Jagen aller neun Länder im Überblick (Übersichtsseiten) | `kind_niederoesterreich`, `fristen_werte`, `nahe_haus_ruht` |
 | [`JGG/Behandlungskosten.lean`](AustrianLawLean/JGG/Behandlungskosten.lean) | § 46 JGG 1988, § 51 StGB, §§ 173, 203 StPO, OGH RS0087064 | `jggBehandlung_faelle` |
 | [`JGG/Diversion.lean`](AustrianLawLean/JGG/Diversion.lean) | §§ 6, 7, 8 JGG 1988, OGH RS0086923, RS0086961 | `jggAbsehen_tod_nie`, `jggStunden_enger_als_stpo`, `jggRuecktritt_beispiele` |
 | [`JGG/Geltung.lean`](AustrianLawLean/JGG/Geltung.lean) | §§ 1, 46a, 63 JGG 1988, OGH RS0103987, RS0086923 | `jggFassung_vor_stammfassung`, `jggAlter_grenze_18` |
