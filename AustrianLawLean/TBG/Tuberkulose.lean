@@ -2,17 +2,21 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Tuberkulose: Meldepflicht nach § 3 TBG
+# Tuberkulose: Meldepflicht nach § 3 TBG und Meldepflicht der Behandelnden nach § 11 Abs 1 TBG
 
 Fassung: RIS, Tuberkulosegesetz (Gesetzesnummer 10010326), geltende Fassung vom 28. Dezember 2026. Bundesgesetz vom
 14. März 1968, BGBl. Nr. 127/1968 (Inkrafttreten 1. Juli 1968 nach den Schlussbestimmungen des RIS-Textes); spätere Änderungen
 aus den Jahren 1973 bis 2020 sind in der Gesamtfassung eingearbeitet. Dokumentnummer von § 3: `NOR40185409`, Fassung ab 31. Juli 2016 (die Fassung davor ist nicht gelesen).
+Weitere Dokumentnummer: § 11 (`NOR40185417`), Fassung ab 31. Juli 2016 (die Fassung davor ist nicht gelesen).
 
 Zitat (wörtlich, RIS):
 * **§ 3 TBG:** „Meldepflichtig im Sinn dieses Bundesgesetzes sind: 1. jede Tuberkuloseerkrankung gemäß § 1 Abs. 2 und 3;
   2. ein Krankheitsverdacht (§ 1 Abs. 4), wenn sich die krankheitsverdächtige Person der endgültigen diagnostischen Abklärung
   entzieht; 3. jeder Todesfall, wenn anlässlich der Totenbeschau oder Obduktion festgestellt wurde, dass im Zeitpunkt des Todes
   eine Erkrankung nach Z 1 bestanden hatte; […] 4. jeder positive Nachweis eines Tuberkuloseerregers.“
+* **§ 11 Abs 1 TBG:** „Behandelnde Ärzte und Krankenanstalten haben der Bezirksverwaltungsbehörde – unbeschadet der Meldepflicht
+  nach §§ 3f – diejenigen Personen zu melden, die sich wegen einer Erkrankung oder eines Krankheitsverdachts an Tuberkulose in ihrer
+  Behandlung befinden oder sich ihrer Behandlung bzw. diagnostischen Abklärung entzogen haben.“
 
 Rechtsprechung: Der OGH (9 Ob 24/21a, ECLI JJT_20211020_OGH0002_0090OB00024_21A0000_000; ebenso 5 Ob 138/21m,
 7 Ob 122/21y, 7 Ob 77/21f) gibt das Erkenntnis des VfGH vom 10. März 2021, G 380/2020, wieder: § 7 Abs 1a zweiter Satz EpiG
@@ -33,8 +37,9 @@ die Teil-Inkrafttretungen zu § 54 (2002, 2014, 2016, 2020) sind nur im Text ges
 
 ## Befunde
 
-* **Ein Verdacht allein meldet nichts.** Z 2 verlangt den Verdacht und das Entziehen; ohne Entziehen bleibt es bei
-  keiner Meldepflicht (`verdacht_ohne_entzug_nicht_meldepflichtig`).
+* **Ein Verdacht allein löst die Meldung nach § 3 nicht aus.** Z 2 verlangt den Verdacht und das Entziehen
+  (`verdacht_ohne_entzug_nicht_meldepflichtig`). Wer wegen eines Verdachts in Behandlung ist, muss aber von den Behandelnden
+  nach § 11 Abs 1 gemeldet werden (`behandlerMeldet`).
 * **Ein Erregernachweis genügt allein.** Z 4 braucht keine Erkrankung und keinen Verdacht (`erreger_allein_meldepflichtig`).
 * **Ohne jeden Anlass keine Meldung** (`ohne_anlass_keine_meldung`).
 
@@ -42,7 +47,7 @@ die Teil-Inkrafttretungen zu § 54 (2002, 2014, 2016, 2020) sind nur im Text ges
 
 * **Erkrankung nach § 1 Abs 2 und 3** (Ansteckungsfähigkeit, Behandlungsbedürftigkeit): Tatsache der Eingabe, nicht geprüft.
 * **Todesfall (Z 3)**: die Feststellung bei Totenbeschau oder Obduktion ist Tatsache der Eingabe.
-* **§§ 2, 4 bis 15, 16 bis 20** (Behandlungspflicht, ärztliche Meldung, Überwachung, Verschwiegenheit, zweiter Abschnitt: Anhaltung,
+* **§§ 2, 4 bis 10, 11 Abs 2, 11a bis 15, 16 bis 20** (Behandlungspflicht, ärztliche Meldung, Überwachung, Verschwiegenheit, zweiter Abschnitt: Anhaltung,
   Fristen des Gerichts): nicht modelliert; § 4 (Meldung durch den Arzt, Labor, Tierärzte) und § 5 (Adressat, Form, Frist) sind
   im Text gesehen, nicht gerechnet.
 * **§ 35** (Reisekosten für Untersuchungen nach §§ 6, 7, 23, mit einer Frist): nicht gerechnet.
@@ -56,7 +61,7 @@ die Teil-Inkrafttretungen zu § 54 (2002, 2014, 2016, 2020) sind nur im Text ges
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 3 TBG | `meldepflichtig`, `meldepflichtigZu`, `erreger_allein_meldepflichtig`
+-- Modultabelle: §§ 3, 11 Abs 1 TBG | `meldepflichtig`, `behandlerMeldet`, `erreger_allein_meldepflichtig`
 
 namespace AustrianLawLean.TBG.Tuberkulose
 
@@ -85,6 +90,19 @@ def meldepflichtig (b : Befund) : Bool :=
 /-- Ob der Befund am Tag `tag` nach der Fassung ab 31. Juli 2016 zu beurteilen ist; davor `offen`. -/
 def meldepflichtigZu (tag : Datum) (b : Befund) : Wertung.Wertung :=
   if !Datum.le geltungsbeginn tag then .offen else AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (meldepflichtig b)
+
+/-- § 11 Abs 1 TBG: Behandelnde Ärzte und Krankenanstalten melden, wer wegen einer Erkrankung oder eines Krankheitsverdachts in
+ihrer Behandlung ist oder sich ihrer Behandlung bzw. diagnostischen Abklärung entzogen hat. Für Tage vor dem 31. Juli 2016 `offen`
+(frühere Fassung nicht gelesen). `erkrankung`, `verdacht`: die Person ist deswegen in Behandlung. -/
+def behandlerMeldet (tag : Datum) (erkrankung verdacht entzogen : Bool) : Wertung.Wertung :=
+  if !Datum.le geltungsbeginn tag then .offen
+  else AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (erkrankung || verdacht || entzogen)
+
+/-- § 11 Abs 1: Der Verdacht genügt bei Behandlung; ohne Erkrankung, Verdacht und Entziehen keine Meldung; davor offen. -/
+theorem behandlerMeldet_grenzen :
+    behandlerMeldet ⟨2027, 1, 1⟩ false true false = .ja ∧ behandlerMeldet ⟨2027, 1, 1⟩ false false false = .nein ∧
+    behandlerMeldet ⟨2016, 7, 31⟩ false false true = .ja ∧ behandlerMeldet ⟨2016, 7, 30⟩ false true false = .offen := by
+  decide
 
 /-- § 3 Z 2: Verdacht ohne Entziehen ist nicht meldepflichtig (Beispiel, Verdacht mit Abklärung). -/
 theorem verdacht_ohne_entzug_nicht_meldepflichtig :

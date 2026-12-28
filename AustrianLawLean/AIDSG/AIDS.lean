@@ -176,6 +176,15 @@ def strafrahmenAm (tat : Datum) (vorstrafen : Nat) : Option Strafrahmen :=
 /-- § 9 Abs 3 AIDSG: Geldstrafe bis zu 2 180 Euro für die Meldung, die nicht oder nicht rechtzeitig erstattet wird. -/
 def strafrahmenMeldung : Strafrahmen := .geld 218000
 
+/-- § 9 Abs 3 für eine Tat am Tag `tat`: vor dem 1. Januar 2002 `none` (frühere Fassung nicht gelesen). -/
+def strafrahmenMeldungAm (tat : Datum) : Option Strafrahmen :=
+  if Datum.le geltungsbeginnStrafe tat then some strafrahmenMeldung else none
+
+/-- § 9 Abs 3: ab dem 1. Januar 2002 der Euro-Betrag, davor nicht beantwortet. -/
+theorem strafrahmenMeldung_grenze :
+    strafrahmenMeldungAm ⟨2002, 1, 1⟩ = some (.geld 218000) ∧ strafrahmenMeldungAm ⟨2001, 12, 31⟩ = none := by
+  decide
+
 /-! ## Sätze -/
 
 /-- § 1 Abs 1: AIDS braucht beides, den HIV-Nachweis und eine Indikatorerkrankung (Beispiel). -/

@@ -37,7 +37,7 @@ theorem frage_contergan_ohne_zuwendung :
     anspruchslage ⟨false, .offen⟩ = .ausgeschlossen := rfl
 
 open ConHG.Hilfeleistungen in
-/-- **Frage:** Ich stelle den Antrag auf die Conterganrente am 2. Juli 2016. Ab wann bekomme ich sie?
+/-- **Frage:** Ich stelle den Antrag auf die Conterganrente am 2. Juli 2016. Bekomme ich sie ab dem 1. Juli 2015?
     **Antwort:** Nein, nicht ab dem 1. Juli 2015. Ein Antrag ab dem 2. Juli 2016 führt zur Leistung ab dem ersten Tag des
     Folgemonats, hier ab dem 1. August 2016 (§ 3 Abs 1; die Jahresfrist endet am 1. Juli 2016, nach § 32 AVG). -/
 theorem frage_contergan_antrag_nach_frist :
@@ -52,13 +52,13 @@ theorem frage_contergan_sterbemonat :
 /-! ## Tuberkulose -/
 
 open TBG.Tuberkulose in
-/-- **Frage:** Mein Arzt hat bei mir einen Verdacht auf Tuberkulose. Ich komme aber zur weiteren Abklärung. Muss er das melden?
-    **Antwort:** Nein, nicht allein wegen des Verdachts. Meldepflichtig wird der Verdacht erst, wenn sich die Person der endgültigen
-    Abklärung entzieht (§ 3 Z 2 TBG). -/
+/-- **Frage:** Mein Arzt behandelt mich 2027 wegen eines Verdachts auf Tuberkulose, ich komme zur weiteren Abklärung. Muss er mich
+    melden?
+    **Antwort:** Ja, nach § 11 Abs 1 TBG meldet der behandelnde Arzt Sie der Bezirksverwaltungsbehörde. Eine Meldung nach § 3 Z 2
+    ist es nicht: Diese setzt voraus, dass man sich der Abklärung entzieht. -/
 theorem frage_tbc_verdacht_ohne_entzug :
-    meldepflichtig { erkrankung := false, verdacht := true, entzieht := false,
-                     todesfallMitErkrankung := false, erregerNachweis := false } = false := by
-  decide
+    behandlerMeldet ⟨2027, 3, 1⟩ false true false = .ja ∧
+    meldepflichtig ⟨false, true, false, false, false⟩ = false := by decide
 
 open TBG.Tuberkulose in
 /-- **Frage:** Im Labor wurde ein Tuberkuloseerreger nachgewiesen, ohne dass jemand Krankheitszeichen hat. Ist das zu melden?
@@ -100,8 +100,8 @@ theorem frage_aids_untersuchung_spaet :
     untersuchungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein := by decide
 
 open AIDSG in
-/-- **Frage:** Ich bin zum zweiten Mal innerhalb von drei Jahren wegen Verstoßes gegen § 9 Abs 1 bestraft worden. Welche Strafe droht
-    beim dritten Mal?
+/-- **Frage:** Ich bin zum zweiten Mal innerhalb von drei Jahren wegen Verstoßes gegen § 9 Abs 1 bestraft worden. Droht mir beim dritten Mal
+    Freiheitsstrafe?
     **Antwort:** Ja, dann droht Freiheitsstrafe bis zu sechs Wochen oder Geldstrafe bis 7 260 Euro (§ 9 Abs 2 AIDS-Gesetz 1993). -/
 theorem frage_aids_dritter_verstoss :
     strafrahmenAbs1 2 = .freiheitOderGeld 6 726000 := by decide
@@ -109,8 +109,10 @@ theorem frage_aids_dritter_verstoss :
 /-! ## Geschlechtskrankheiten -/
 
 open GeschlKG in
-/-- **Frage:** Ich bin nicht krankenversichert und mittellos. Wer zahlt die Behandlung einer anzeigepflichtigen Geschlechtskrankheit?
-    **Antwort:** Ja, der örtlich zuständige Fürsorgeverband (§ 10 Abs 1 GeschlKG). -/
+/-- **Frage:** Ich bin nicht krankenversichert und mittellos. Zahlt nach dem Gesetz der Fürsorgeverband
+    die Behandlung einer anzeigepflichtigen Geschlechtskrankheit?
+    **Antwort:** Ja, nach dem Wortlaut der örtlich zuständige Fürsorgeverband (§ 10 Abs 1 GeschlKG). Das ist eine Einrichtung aus der
+    Zeit des Gesetzes von 1945; wer heute an ihre Stelle tritt, sagt das Modell nicht. -/
 theorem frage_gkg_mittellos :
     kostentraeger true false true = .fuersorgeverband := rfl
 
