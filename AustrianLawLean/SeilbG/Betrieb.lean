@@ -8,8 +8,10 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, Gesamtfassung des Seilbahngesetzes 2003 (Gesetzesnummer 20002994), Stand 22. Dezember 2026.
 Dokumentnummern: § 49 `NOR40209235`, § 51 `NOR40209236`, § 81 `NOR40209247`, § 84 `NOR40209250`, § 104 `NOR40209255`,
-§ 110 `NOR40209257`, § 121 `NOR40228890`. Seilbahnüberprüfungs-Verordnung 2013 (SeilbÜV 2013), BGBl. II Nr. 375/2013
-(kundgemachte Fassung; spätere Änderungen nicht geprüft), §§ 2, 3 und 7: in Kraft ab 1. Jänner 2014.
+§ 110 `NOR40209257`, § 121 `NOR40228890`.
+§ 3 SeilbÜV 2013 in der geltenden Fassung `NOR40176324` (ab 26. November 2015; Abs 1, 7 und 8 am 28. Dezember 2026
+mit den hier zitierten Worten verglichen). Seilbahnüberprüfungs-Verordnung 2013 (SeilbÜV 2013), BGBl. II Nr. 375/2013
+(§§ 2 und 7 in der kundgemachten Fassung, spätere Änderungen nicht geprüft), in Kraft ab 1. Jänner 2014.
 CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):
@@ -79,31 +81,36 @@ open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33 rechtzeitigMitOderOhne
 
 /-! ## Wiederkehrende Überprüfung (§§ 49 Abs 1, 121 SeilbG; § 3 SeilbÜV 2013) -/
 
+/-- § 121 Abs 1 SeilbG: Liegt der Ablauf in der Zeit der Hemmung, also nach dem 13. März 2020 und spätestens am 30. April 2020?
+Abs 3 erlaubte eine Verlängerung durch Verordnung bis längstens 31. Dezember 2021. Eine solche Verordnung ist im Bundesgesetzblatt
+nicht gefunden (RIS, Suche am 28. Dezember 2026: Titel ‚Seilbahn*‘, 17 Treffer; Volltext zu COVID-19 und zur Hemmung); die
+Funktionen rechnen daher mit dem 30. April 2020. -/
+def gehemmt (ablauf : Datum) : Bool :=
+  Datum.lt ⟨2020, 3, 13⟩ ablauf && Datum.le ablauf ⟨2020, 4, 30⟩
+
 /-- Fälligkeit einer wiederkehrenden Überprüfung. -/
 inductive Faelligkeit where
   /-- An diesem Tag (rechnerisch; ob er an freien Tagen rückt, sagt kein Text). -/
   | am (tag : Datum)
-  /-- Die Frist lief während der Hemmung nach § 121 Abs 1 SeilbG; das Modell rechnet sie nicht. -/
+  /-- Die Frist wäre während der Hemmung nach § 121 Abs 1 SeilbG abgelaufen; das Modell rechnet ihr Ende nicht. -/
   | gehemmt
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 1 SeilbÜV 2013: Die Überprüfung hat in fünfjährigen Abständen zu erfolgen, gerechnet vom Tag der Betriebsbewilligung.
 `beginn` ist dieser Tag (oder der nach § 3 Abs 2 bis 5 maßgebliche), `n` die Nummer der Überprüfung ab 1. § 121 Abs 1 SeilbG
-hemmt den Ablauf bis 30. April 2020; nach Abs 3 konnte eine Verordnung das bis längstens 31. Dezember 2021 verlängern (nicht
-geprüft). Die späteren Fristen rechnet das Modell weiter ab `beginn` (Lesart: die
-Hemmung verschiebt das Raster nicht). Vorsichtig gibt das Modell für jede Frist, die vor dem 1. Jänner 2022 begonnen hat und nach dem 13. März 2020
-endet, kein Datum (Lesart). -/
+hemmt den ‚Ablauf‘ von Fristen, die nach dem 13. März 2020 ablaufen würden, bis 30. April 2020. Lesart: Nur eine Frist, die in
+dieser Zeit abgelaufen wäre, ist betroffen (Ablaufhemmung); eine später endende Frist bleibt, die Zeit der Hemmung wird ihr nicht
+angehängt. Die späteren Fristen rechnet das Modell weiter ab `beginn` (Lesart: die Hemmung verschiebt das Raster nicht). -/
 def faelligkeit (beginn : Datum) (n : Nat) : Faelligkeit :=
   let ende := beginn.plusJahre (5 * n)
-  if Datum.lt (beginn.plusJahre (5 * (n - 1))) ⟨2022, 1, 1⟩ && Datum.lt ⟨2020, 3, 13⟩ ende then .gehemmt
-  else .am ende
+  if Betrieb.gehemmt ende then .gehemmt else .am ende
 
-/-- § 121 Abs 1 SeilbG: Eine Frist, die während der Hemmung lief, bekommt kein Datum. -/
+/-- § 121 Abs 1 SeilbG: die Grenzen der Hemmung. Eine 2016 begonnene Frist endet 2021 und hat ein Datum. -/
 theorem faelligkeit_offen_2020 :
-    faelligkeit ⟨2016, 6, 1⟩ 1 = .gehemmt ∧ faelligkeit ⟨2015, 3, 13⟩ 1 = .am ⟨2020, 3, 13⟩ ∧
-    faelligkeit ⟨2015, 3, 14⟩ 1 = .gehemmt ∧ faelligkeit ⟨2021, 12, 31⟩ 1 = .gehemmt ∧
-    faelligkeit ⟨2022, 1, 1⟩ 1 = .am ⟨2027, 1, 1⟩ ∧
-    faelligkeit ⟨2015, 3, 13⟩ 2 = .gehemmt ∧ faelligkeit ⟨2015, 3, 13⟩ 3 = .am ⟨2030, 3, 13⟩ := by decide +kernel
+    faelligkeit ⟨2015, 3, 13⟩ 1 = .am ⟨2020, 3, 13⟩ ∧ faelligkeit ⟨2015, 3, 14⟩ 1 = .gehemmt ∧
+    faelligkeit ⟨2015, 4, 30⟩ 1 = .gehemmt ∧ faelligkeit ⟨2015, 5, 1⟩ 1 = .am ⟨2020, 5, 1⟩ ∧
+    faelligkeit ⟨2016, 6, 1⟩ 1 = .am ⟨2021, 6, 1⟩ ∧ faelligkeit ⟨2021, 12, 31⟩ 1 = .am ⟨2026, 12, 31⟩ ∧
+    faelligkeit ⟨2015, 3, 13⟩ 2 = .am ⟨2025, 3, 13⟩ := by decide +kernel
 
 /-- Stand einer Überprüfung nach § 3 Abs 7 und 8 SeilbÜV 2013. -/
 inductive Pruefstand where
@@ -120,20 +127,29 @@ inductive Pruefstand where
   | einstellung
   /-- Ein maßgebender Tag fällt auf einen freien Tag; ob er sich verschiebt, sagt kein Text. -/
   | offen
-  /-- Fälligkeit vor dem 1. Jänner 2014 (die SeilbÜV 2013 galt noch nicht, § 7) oder mögliche Hemmung nach § 121 Abs 1. -/
+  /-- Fälligkeit vor dem 1. Jänner 2014 (die SeilbÜV 2013 galt noch nicht, § 7) oder Hemmung nach § 121 Abs 1. -/
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 121 Abs 1 und 3 SeilbG: Kann eine der Fristen des § 3 Abs 7 und 8 SeilbÜV 2013 (bis zwölf Monate nach `faellig`) in die Zeit der
-Hemmung fallen? Vorsichtig wie `faelligkeit`: Ablauf nach dem 13. März 2020, Fälligkeit vor dem 1. Jänner 2022. -/
+/-- § 121 Abs 1 SeilbG, für die Fristen des § 3 Abs 7 und 8 SeilbÜV 2013: Liegt die Fälligkeit, der Antragstermin vier Wochen vor
+dem Ende des halben Jahres, dieses Ende oder das Ende der längsten Erstreckung in der Zeit der Hemmung (`gehemmt`)? -/
 def hemmungMoeglich (faellig : Datum) : Bool :=
-  Datum.lt ⟨2020, 3, 13⟩ (faellig.plusMonate 12) && Datum.lt faellig ⟨2022, 1, 1⟩
+  gehemmt faellig || gehemmt (Datum.ofTag ((faellig.plusMonate 6).toTag - 28)) || gehemmt (faellig.plusMonate 6) ||
+    gehemmt (faellig.plusMonate 12)
+
+/-- § 121 Abs 1 SeilbG: die Ränder je Frist. Antragstermin am 30. April 2020 (Fälligkeit 28. November 2019), Ende des halben
+Jahres am 14. März 2020, Ende der Erstreckung am 14. März und am 30. April 2020; jeweils einen Tag daneben nicht. -/
+theorem hemmung_raender :
+    hemmungMoeglich ⟨2019, 11, 28⟩ = true ∧ hemmungMoeglich ⟨2019, 11, 29⟩ = false ∧
+    hemmungMoeglich ⟨2019, 9, 14⟩ = true ∧ hemmungMoeglich ⟨2019, 9, 13⟩ = false ∧
+    hemmungMoeglich ⟨2019, 3, 14⟩ = true ∧ hemmungMoeglich ⟨2019, 3, 13⟩ = false ∧
+    hemmungMoeglich ⟨2019, 4, 30⟩ = true ∧ hemmungMoeglich ⟨2019, 5, 1⟩ = false := by decide +kernel
 
 /-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt
 sein. Rückwärts gerechnet; fällt der Termin auf einen freien Tag, ist zwischen dem Werktag davor und dem danach offen
 (`SeilbG.Konzession.terminRueckwaerts`). Ob das halbe Jahr an einem freien Tag erst am nächsten Werktag endet, ist offen
 (wie in `pruefstand`): Ein Antrag, der nur vom verschobenen Ende zurückgerechnet rechtzeitig ist, ist `offen`. Die SeilbÜV 2013
-gilt ab dem 1. Jänner 2014 (§ 7); für frühere Fälligkeiten und bei möglicher Hemmung (`hemmungMoeglich`) `offen`. -/
+gilt ab dem 1. Jänner 2014 (§ 7); für frühere Fälligkeiten und bei Hemmung (`hemmungMoeglich`) `offen`. -/
 def antragRechtzeitig (faellig antrag : Datum) : Wertung :=
   if Datum.lt faellig ⟨2014, 1, 1⟩ || hemmungMoeglich faellig then .offen
   else
@@ -186,9 +202,10 @@ theorem antrag_grenzen :
     pruefstand ⟨2019, 3, 13⟩ ⟨2020, 6, 1⟩ none none = .einstellung ∧
     pruefstand ⟨2019, 3, 14⟩ ⟨2020, 6, 1⟩ none none = .nichtModelliert ∧
     pruefstand ⟨2020, 6, 2⟩ ⟨2020, 6, 2⟩ none none = .fristgerecht ∧
-    pruefstand ⟨2021, 12, 31⟩ ⟨2023, 6, 1⟩ none none = .nichtModelliert ∧
-    pruefstand ⟨2022, 1, 3⟩ ⟨2023, 6, 1⟩ none none = .einstellung ∧
-    antragRechtzeitig ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .offen := by decide +kernel
+    pruefstand ⟨2021, 6, 1⟩ ⟨2023, 6, 1⟩ none none = .einstellung ∧
+    pruefstand ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ none none = .nichtModelliert ∧
+    antragRechtzeitig ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .ja ∧
+    antragRechtzeitig ⟨2019, 11, 1⟩ ⟨2019, 11, 4⟩ = .offen := by decide +kernel
 
 /-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen. Fällig am Freitag, 1. Juni 2029; das halbe Jahr endet am Samstag, 1. Dezember 2029,
 vier Wochen davor ist Samstag, 3. November 2029. -/
@@ -213,10 +230,10 @@ theorem naechste_frist_unveraendert :
 
 /-- § 51 Abs 1: Die Brandschutzüberprüfung ist in zumindest fünfjährigen Abständen nötig; der Spielraum des § 3 Abs 7 SeilbÜV
 2013 gilt für sie nicht (die Verordnung regelt die Überprüfung nach § 49). `letzte` ist der Tag der letzten Überprüfung;
-Fristen aus der Zeit der Hemmung nach § 121 Abs 1 (siehe `faelligkeit`) bekommen kein Datum. -/
+eine Frist, die während der Hemmung nach § 121 Abs 1 abgelaufen wäre, bekommt kein Datum (siehe `faelligkeit`). -/
 def brandschutzFaellig (letzte : Datum) : Faelligkeit := faelligkeit letzte 1
 
-example : brandschutzFaellig ⟨2024, 6, 1⟩ = .am ⟨2029, 6, 1⟩ ∧ brandschutzFaellig ⟨2018, 1, 1⟩ = .gehemmt := by decide +kernel
+example : brandschutzFaellig ⟨2024, 6, 1⟩ = .am ⟨2029, 6, 1⟩ ∧ brandschutzFaellig ⟨2015, 4, 1⟩ = .gehemmt := by decide +kernel
 
 /-- § 51 Abs 2: Erste Brandschutzüberprüfung bei am Inkrafttreten bestehenden Anlagen bis 1. November 2004, oder bis zu dem Tag,
 bis zu dem die Behörde verlängert hat. -/

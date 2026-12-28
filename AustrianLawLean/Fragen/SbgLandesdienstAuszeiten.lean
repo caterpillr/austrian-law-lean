@@ -34,7 +34,8 @@ theorem frage_wiedereingliederung : wiedereingliederungVereinbar ⟨2026, 3, 1�
 open AustrianLawLean.SbgLVBG.Karenz in
 /-- **Frage:** Ihr Kind ist am 1. März 2026 geboren, Sie leben mit Mutter und Kind zusammen und sind beim Land Salzburg. Können
 Sie 28 Tage Frühkarenz verlangen, die bis zum Ende des Beschäftigungsverbots der Mutter (hier 26. April) liegen?
-**Antwort:** Ja. In Salzburg sind 28 bis 31 Tage auf Ansuchen zu gewähren (§ 35b Abs 1 L-VBG). -/
+**Antwort:** Ja. In Salzburg sind 28 bis 31 Tage auf Ansuchen zu gewähren (§ 35b Abs 1 L-VBG). Beginn und Dauer sollen Sie
+spätestens zwei Monate vor dem voraussichtlichen Geburtstermin bekannt geben (§ 35b Abs 2 L-VBG). -/
 theorem frage_fruehkarenz :
     fruehkarenzAnspruch true true ⟨2026, 3, 1⟩ ⟨2026, 4, 26⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 28⟩ = some true := by decide +kernel
 
@@ -67,7 +68,7 @@ beginnen (§ 41a Abs 2 L-VBG). -/
 theorem frage_sabbatical_zu_frueh : rahmenzeitPlan ⟨2026, 3, 1⟩ 72 5 12 12 false .nein = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Entgelt in
-/-- **Frage:** Sie nehmen in Salzburg beim Land (altes Dienstverhältnis, Abschnitt 8) ein Jahr Freistellung in einer fünfjährigen
+/-- **Frage:** Sie nehmen in Salzburg beim Land (altes Dienstverhältnis, vor 2016) ein Jahr Freistellung in einer fünfjährigen
 Rahmenzeit und verdienen sonst 3 000 Euro im Monat. Bekommen Sie während der Rahmenzeit 2 400 Euro?
 **Antwort:** Ja. Das Monatsentgelt wird um den Anteil der Freistellung an der Rahmenzeit gekürzt, hier ein Fünftel (§ 50 Abs 8
 L-VBG). -/

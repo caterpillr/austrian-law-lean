@@ -255,6 +255,12 @@ theorem arbeit_sbg_pflegekarenz_wegfall :
     SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧
     SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein := by decide +kernel
 
+/-- Salzburger Landesdienst (§ 41b Abs 5 L-VBG): Wegfall des Grundes der Familienhospizfreistellung binnen zwei Wochen melden.
+    Dieselbe Zwei-Wochen-Rechnung wie § 38 Abs 4. -/
+theorem arbeit_sbg_hospiz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ = .nein := by decide +kernel
+
 /-- Frühkarenz bei einer Salzburger Gemeinde: Meldung spätestens eine Woche vor dem Antritt (§ 52a Abs 4). -/
 theorem kind_fruehkarenz_salzburg :
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧

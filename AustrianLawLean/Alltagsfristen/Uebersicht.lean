@@ -10,6 +10,8 @@ import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.SbgLVBG.Teilzeit
+import AustrianLawLean.SbgLVBG.Karenz
+import AustrianLawLean.SeilbG.Betrieb
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.StmkJagdG.Jagdschutz
@@ -316,6 +318,8 @@ inductive Zeile
   | campWohnmobilSbg
   | campAltbestandSbg
   | campMobilheimAnteilSbg
+  | seilbahnPruefung
+  | seilbahnPruefungVerlaengerung
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -413,6 +417,7 @@ inductive Zeile
   | glbgSexBelaestigung
   | glbgBelaestigung
   | glbgKuendigung
+  | sbgPflegekarenzAntrag
   | alvgBescheidEinstellung
   | alvgBescheidAnspruch
   | alvgMeldung
@@ -625,6 +630,9 @@ def dauer : Zeile → Dauer
   | .karenzMelden => .wochen 8
   | .karenzNachAblehnung => .wochen 1
   | .papamonat => .monate 3
+  | .seilbahnPruefung => .jahre 5
+  | .seilbahnPruefungVerlaengerung => .wochen 4
+  | .sbgPflegekarenzAntrag => .monate 2
   | .abfertigungErklaerung => .monate 6
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
@@ -788,6 +796,9 @@ inductive Beginn
   | pensionsantritt
   | auszahlungMaerz
   | rueckwaertsBezug
+  | betriebsbewilligung
+  | rueckwaertsHalbjahresEnde
+  | rueckwaertsGewollterBeginn
   | kenntnisScheidungsgrund
   | vertragsabschluss
   | kenntnisSchaden
@@ -1052,6 +1063,9 @@ def beginn : Zeile → Beginn
   | .karenzMelden => .entbindung
   | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
+  | .seilbahnPruefung => .betriebsbewilligung
+  | .seilbahnPruefungVerlaengerung => .rueckwaertsHalbjahresEnde
+  | .sbgPflegekarenzAntrag => .rueckwaertsGewollterBeginn
   | .aufteilung => .rechtskraftScheidung
   | .kjhtMassnahme => .beginnMassnahme
   | .kjhtMassnahmeBeendet => .endeMassnahme
@@ -1172,7 +1186,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten | .seilbahnPruefung | .seilbahnPruefungVerlaengerung | .sbgPflegekarenzAntrag => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -2062,6 +2076,20 @@ theorem dauer_passt_sbgWiedereingliederungAntreten :
     SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩) = .ja ∧
     SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ (((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩).plusTage 1) = .nein := by
   decide +kernel
+
+/-- Seilbahnen, § 49 Abs 1 SeilbG mit § 3 Abs 1 und 7 SeilbÜV 2013: fünf Jahre ab der Betriebsbewilligung; der Antrag auf
+    Verlängerung spätestens vier Wochen vor dem Ende des halben Jahres. -/
+theorem dauer_passt_seilbahn :
+    SeilbG.Betrieb.faelligkeit ⟨2024, 6, 1⟩ 1 = .am ((dauer .seilbahnPruefung).ab ⟨2024, 6, 1⟩) ∧
+    SeilbG.Betrieb.antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 10⟩ = .ja ∧
+    (dauer .seilbahnPruefungVerlaengerung).ab ⟨2027, 11, 10⟩ = ⟨2027, 12, 8⟩ ∧
+    SeilbG.Betrieb.antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 12⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst, § 38 Abs 2 Satz 3 L-VBG: zwei Monate vor dem gewollten Beginn. -/
+theorem dauer_passt_sbgPflegekarenzAntrag :
+    (dauer .sbgPflegekarenzAntrag).ab ⟨2026, 3, 3⟩ = ⟨2026, 5, 3⟩ ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 3, 4⟩ = .nein := by decide +kernel
 
 /-- Krankmeldung (§ 143 Abs 1 Z 1 und Abs 2 ASVG): Wird am letzten Tag der Woche gemeldet, ruht das Krankengeld nicht; einen
     Tag später ruht es für die Tage davor. Tag 1 ist der Beginn der Arbeitsunfähigkeit. -/

@@ -46,7 +46,8 @@ des RIS nennen für das Dokument den 1. 3. 2023. Das Modell antwortet erst ab de
   Antwort `offen`.
 * **Zurückberechnete Fristen** (§ 35b Abs 2, § 38 Abs 2 letzter Satz): Fällt der letzte Tag auf einen Sonntag oder Feiertag, ist
   offen, ob schon der vorangehende Werktag der letzte ist.
-  Die Bekanntgabefristen sind Ordnungsvorschriften ohne genannte Rechtsfolge; der Anspruch hängt im Modell nicht an ihnen.
+  Eine Rechtsfolge des Versäumnisses nennt das Gesetz nicht; ob der Anspruch zum gewünschten Beginn bleibt, ist offen. Die
+  Anspruchsfunktionen prüfen die Fristen nicht.
 
 ## Rechtsprechung
 
@@ -87,10 +88,13 @@ open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 inductive Art where
   /-- Karenz nach MSchG oder VKG, dazu der Frühkarenzurlaub (§ 35b Abs 3). -/
   | mschgVkg
-  /-- Karenzurlaub nach § 35 Abs 4 (Kinderbetreuung bis zum achten Lebensjahr, Rechtsanspruch). -/
+  /-- Karenzurlaub nach § 35 Abs 4: Z 1 Kinderbetreuung bis längstens zum achten Lebensjahr, oder Z 2 Rechtsanspruch (zwei
+  verschiedene Fälle; Z 1 gibt keinen Rechtsanspruch). -/
   | abs4
   /-- Pflegekarenzurlaub nach § 38. -/
   | pflege38
+  /-- Gänzliche Dienstfreistellung zur Familienhospiz: § 41b Abs 2 Satz 3 ordnet § 36 Abs 2 und § 38 Abs 6 an. -/
+  | hospizFrei
   /-- Kraft Gesetzes eintretender Karenzurlaub. -/
   | kraftGesetz
   /-- § 36 Abs 4 Z 2 lit a: Entwicklungshelfer. -/
@@ -172,7 +176,7 @@ Entlohnungsstufen (§ 53). `angesucht` nach Abs 5, `bisherAngerechnet` die nach 
 Jahre anzurechnenden früheren Monate (alle berücksichtigten außer kraft Gesetzes eingetretenen und solchen mit Rechtsanspruch). -/
 def angerechneteMonate (art : Art) (vorrueckung angesucht : Bool) (monate bisherAngerechnet : Nat) : Nat :=
   match art with
-  | .mschgVkg | .kraftGesetz => monate
+  | .mschgVkg | .kraftGesetz | .hospizFrei => monate
   | .abs4 | .pflege38 => if vorrueckung then monate else 0
   | .entwicklungshilfe | .zwischenstaatlich | .ausbildung =>
     if angesucht then min monate (36 - bisherAngerechnet) else 0
@@ -319,7 +323,8 @@ theorem anrechnung_beispiele :
     angerechneteMonate .pflege38 false false 12 0 = 0 ∧ angerechneteMonate .abs4 true false 24 0 = 24 ∧
     angerechneteMonate .mschgVkg false false 24 0 = 24 ∧ angerechneteMonate .kraftGesetz false false 6 0 = 6 ∧
     angerechneteMonate .entwicklungshilfe false true 12 0 = 12 ∧ angerechneteMonate .zwischenstaatlich false true 40 0 = 36 ∧
-    angerechneteMonate .sonstig true true 12 0 = 0 := by
+    angerechneteMonate .sonstig true true 12 0 = 0 ∧
+    angerechneteMonate .hospizFrei false false 6 0 = 6 := by
   decide
 
 /-- § 37: erst mehr als sechs Monate führen zur Abberufung; nach einer Karenz führt der Weg zum alten Arbeitsplatz, sonst zum

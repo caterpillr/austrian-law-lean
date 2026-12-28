@@ -110,9 +110,10 @@ def haftbezug (bezugCent freibetragCent kinderzulageCent : Nat) : Option Rat :=
     some (haftbezugMindestens bezugCent freibetragCent kinderzulageCent)
   else none
 
-/-- § 50 Abs 8 Satz 1: Monatsentgelt in der Rahmenzeit von `jahre` Kalenderjahren mit `freiMonate` Freistellung. -/
+/-- § 50 Abs 8 Satz 1: Monatsentgelt in der Rahmenzeit von `jahre` Kalenderjahren mit `freiMonate` Freistellung. `none`, wenn § 41a
+Abs 1 und 2 den Plan nicht zulassen (Rahmenzeit nicht zwei bis fünf Jahre, Freistellung nicht ein bis zwölf Monate). -/
 def rahmenzeitEntgelt (monatsCent jahre freiMonate : Nat) : Option Rat :=
-  if jahre = 0 || 12 * jahre < freiMonate then none
+  if jahre < 2 || 5 < jahre || freiMonate = 0 || 12 < freiMonate then none
   else some ((monatsCent : Rat) * ((12 * jahre - freiMonate : Nat) : Rat) / ((12 * jahre : Nat) : Rat))
 
 /-- § 55 Satz 1: anteiliges Entgelt bei Teilbeschäftigung. -/
@@ -204,7 +205,8 @@ theorem haft_beispiele :
 /-- § 50 Abs 8 und § 55: ein Jahr Freistellung in fünf Jahren kürzt um ein Fünftel; 30 von 40 Stunden sind drei Viertel. -/
 theorem rahmenzeit_und_teilzeit :
     rahmenzeitEntgelt 300000 5 12 = some 240000 ∧ rahmenzeitEntgelt 300000 2 12 = some 150000 ∧
-    rahmenzeitEntgelt 300000 2 25 = none ∧ rahmenzeitEntgelt 300000 0 0 = none ∧
+    rahmenzeitEntgelt 300000 2 13 = none ∧ rahmenzeitEntgelt 300000 1 12 = none ∧
+    rahmenzeitEntgelt 300000 6 12 = none ∧ rahmenzeitEntgelt 300000 5 0 = none ∧
     teilzeitEntgelt 300000 1800 2400 = some 225000 ∧ teilzeitEntgelt 300000 2400 2400 = some 300000 ∧
     teilzeitEntgelt 300000 2401 2400 = none ∧ teilzeitEntgelt 300000 0 0 = none := by
   decide +kernel

@@ -87,8 +87,8 @@ hinausgehende Teil verfällt nach dem Wortlaut.
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 23 Abs 4 (Kürzung bei Karenz und ungerechtfertigter Abwesenheit), § 25 (Neuberechnung bei Änderung des Beschäftigungsausmaßes
-  und aliquote Kürzung, wenn das aktive Dienstverhältnis endet), § 41a Abs 7 (Kürzung in Freistellungsjahren). `ausmass` ist das
-  Ausmaß ohne diese Kürzungen.
+  und aliquote Kürzung, wenn das aktive Dienstverhältnis endet). § 41a Abs 7 (Kürzung in Freistellungsjahren) rechnet
+  `SbgLVBG.Auszeiten.urlaubImFreistellungsjahr`; `ausmass` ist hier das Ausmaß ohne diese Kürzungen.
 * § 27 Abs 1, 1a und 2 (Vereinbarung, einseitiger Urlaubstag, Anrechnung nach Dienstplan), § 29 (Vorgriff), § 31 (Unterbrechung).
 * § 30 Abs 2 und 4; Abs 6 für die Pflegefreistellung: ob die Schwelle von drei Tagen auch dort gilt, sagt der Text nur ‚auch‘.
 * § 32 Abs 2 bei vergangenen Kalenderjahren (Dezemberbezug): der Aufrufer gibt die maßgeblichen Beträge ein.

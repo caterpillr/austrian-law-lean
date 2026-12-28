@@ -19,7 +19,8 @@ Zitate (Wortlaut RIS):
 ## Geltungsbeginn
 
 Modelliert ist der Text ab dem 1. Dezember 2018 (BGBl. I Nr. 79/2018; § 5 ist seit 2003 unverändert). Die früheren Fassungen
-der §§ 3, 6, 13, 14 und 16 sind nicht gelesen: Die Funktionen mit dem Zusatz `Zum` geben für frühere Tage `none`.
+der §§ 3, 6, 13, 14 und 16 sind nicht gelesen: Die Funktionen für einen Stichtag (Namen mit der Endung ‚Zum‘)
+geben für frühere Tage `none`.
 
 ## Rechtsprechung
 
@@ -31,8 +32,9 @@ Zu den §§ 2, 3, 5, 6, 13, 14 und 16 wurde nicht nach Rechtsprechung gesucht (S
   (§ 14 Abs 1 Z 2), ihre Betriebsbewilligung der Landeshauptmann (§ 13 Abs 1 Z 3); bei Zu- und Umbauten ist für beides der
   Landeshauptmann zuständig (§ 13 Abs 1 Z 6).
 * **Nicht öffentliche Seilschwebebahnen (`behoerde`):** § 14 Abs 1 nennt für Pendel-, Kabinen-, Kombi- und Standseilbahnen den
-  Bundesminister, § 13 Abs 1 für nicht öffentliche Seilbahnen den Landeshauptmann. Das Modell liest § 13 als die speziellere
-  Regel für nicht öffentliche Anlagen (Lesart).
+  Bundesminister, § 13 Abs 1 für nicht öffentliche Seilbahnen den Landeshauptmann. § 13 Abs 1 gilt aber nur, ‚sofern sich aus diesem
+  Bundesgesetz nichts anderes ergibt‘, was für § 14 sprechen könnte. Das Modell liest trotzdem § 13 als die speziellere Regel für
+  nicht öffentliche Anlagen (Lesart).
 
 ## Nicht modelliert
 

@@ -48,7 +48,10 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 40 Abs 3 nur als Eingabe (`gutachtenImAusland`); § 41b Abs 2 bis 4 (keine erhebliche Beeinträchtigung des Betriebs durch Dienstplanerleichterungen, Glaubhaftmachung, Bescheinigung, Entscheidung binnen fünf
-  bzw zehn Arbeitstagen) und Abs 5 (Meldung des Wegfalls, vorzeitige Beendigung).
+  bzw zehn Arbeitstagen) und Abs 5 Satz 2 (vorzeitige Beendigung). Die Meldung des Wegfalls binnen zwei Wochen (Abs 5 Satz 1) rechnet
+  `SbgLVBG.Karenz.meldungRechtzeitig` wie bei § 38 Abs 4. Bei der gänzlichen Dienstfreistellung bleibt die Zeit für Rechte nach
+  der Dienstzeit wirksam (Abs 2 Satz 3 mit § 36 Abs 2: `SbgLVBG.Karenz.Art.hospizFrei`), und § 38 Abs 6 gilt
+  (`SbgLVBG.Karenz.vorzeitigeBeendigungMoeglich`).
 * § 41a Abs 3, 4 und 6 (Antrag, Verbrauch, Widerruf; die Kürzung des Entgelts nach § 50 Abs 8 steht in `SbgLVBG.Entgelt`).
 -/
 
