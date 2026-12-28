@@ -236,6 +236,7 @@ inductive Erklaerung where
 /-- § 61 Abs 3 und § 63 Abs 6 Satz 2 mit § 60 Abs 5: Schließt die nicht angefochtene Erklärung die Entschädigung nach § 25 Abs 3 aus?
 `ja` = ausgeschlossen. `anerkannt` ist der Tag, an dem die oder der Bedienstete die rechtsunwirksame Erklärung gegen Entschädigung
 anerkannt hat (`none`: nie); `angefochten` heißt fristgerecht bei Gericht.
+* Angefochten oder die Monatsfrist läuft noch: nicht ausgeschlossen (§ 61 Abs 3, § 63 Abs 6).
 * Anerkennung einer Entlassung bis zum Ende der Monatsfrist: nicht ausgeschlossen (OGH 9 ObA 28/25w).
 * Anerkennung danach: offen (vom OGH nicht entschieden). Anerkennung einer Kündigung: offen (Übertragung der Entscheidung als Analogie).
 * Ohne Anerkennung: ausgeschlossen erst, wenn die Frist ohne Anfechtung abgelaufen ist.
@@ -243,21 +244,30 @@ anerkannt hat (`none`: nie); `angefochten` heißt fristgerecht bei Gericht.
 def entschaedigungAusgeschlossen (art : Erklaerung) (zugang : Datum) (angefochten : Bool) (anerkannt : Option Datum) (heute : Datum) :
     Option Wertung :=
   (anfechtungsEnde zugang).map fun e =>
-    match anerkannt with
-    | some a =>
-        match art, e.rechtzeitig (Datum.toTag a) with
-        | .entlassung, .ja => .nein
-        | _, _ => .offen
-    | none =>
-        if angefochten then .nein
-        else match e.rechtzeitig (Datum.toTag heute) with
-          | .ja => .nein
-          | .nein => .ja
-          | .offen => .offen
+    if angefochten then .nein
+    else match e.rechtzeitig (Datum.toTag heute), anerkannt with
+      | .ja, _ => .nein
+      | _, some a =>
+          match art, e.rechtzeitig (Datum.toTag a) with
+          | .entlassung, .ja => .nein
+          | _, _ => .offen
+      | .nein, none => .ja
+      | .offen, none => .offen
 
 /-- Ohne Anerkennung stimmt der Ausschluss mit dem Wirksamwerden überein (`endgueltigWirksam`). -/
 theorem ausschluss_ohne_anerkennung (art : Erklaerung) (zugang : Datum) (angefochten : Bool) (heute : Datum) :
-    entschaedigungAusgeschlossen art zugang angefochten none heute = endgueltigWirksam zugang angefochten heute := rfl
+    entschaedigungAusgeschlossen art zugang angefochten none heute = endgueltigWirksam zugang angefochten heute := by
+  unfold entschaedigungAusgeschlossen endgueltigWirksam
+  congr 1
+  funext e
+  cases angefochten <;> cases e.rechtzeitig (Datum.toTag heute) <;> rfl
+
+/-- Eine angefochtene Erklärung schließt nie aus, auch nach einer Anerkennung (§ 61 Abs 3). -/
+example : entschaedigungAusgeschlossen .kuendigung ⟨2027, 2, 7⟩ true (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .nein := by
+  decide +kernel
+/-- Solange die Monatsfrist läuft, ist noch nichts ausgeschlossen. -/
+example : entschaedigungAusgeschlossen .kuendigung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 2, 21⟩ = some .nein := by
+  decide +kernel
 
 example : entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .nein := by
   decide +kernel

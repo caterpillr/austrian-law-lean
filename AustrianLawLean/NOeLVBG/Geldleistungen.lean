@@ -60,21 +60,23 @@ sind gleich; § 25 Abs 3 ist gleich. Neu ab 6. 1. 2026 (am 5. 1. 2026 noch nicht
 * **§ 25 Abs 3:** Der Zeitraum wird in vollen Monaten gerechnet (Eingaben), die Einrechnung je Monat, nie über den Monatsbezug
   hinaus. `zeitraum` und `anspruch` setzen voraus, dass den Dienstgeber ein Verschulden am vorzeitigen Austritt trifft.
 * **Vorschuss:** „Binnen längstens zehn Jahren“ heißt höchstens 120 Monatsraten.
+* **Laufende Kur nur zur Erhaltung (§ 25 Abs 4).** Eine vor dem 6. Jänner 2026 begonnene Kur, die nur der Erhaltung dient, zählt im
+  Modell ab diesem Tag die vier Wochen von ihrem Beginn an. Der Text regelt den Übergang nicht.
 
 ## Rechtsprechung
 
-Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28, Vwgh 1 Treffer) und mit ‚LVBG UND
+Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28 Treffer beim OGH und 5 beim OLG Wien, Vwgh 1 Treffer) und mit ‚LVBG UND
 Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, befristet 1, Sonderzahlung 1 Justiz).
 
 * **OGH 23. 9. 2025, 9 ObA 28/25w** (ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000): Die Ansprüche nach § 25 Abs 3 zweiter und dritter
-  Satz stehen auch nach einer unberechtigten Entlassung offen, wenn sie innerhalb der Monatsfrist gegen Entschädigung anerkannt wurde (§ 60 Abs 5; ob die Anerkennung an die Frist gebunden
+  Satz stehen auch nach einer unberechtigten Entlassung offen, wenn die Entlassung innerhalb der Monatsfrist gegen Entschädigung anerkannt wurde (§ 60 Abs 5; ob die Anerkennung an die Frist gebunden
   ist, ließ der OGH offen); siehe
   `NOeLVBG.Beendigung.entschaedigungAusgeschlossen`. `anspruch` rechnet die Höhe.
 
 ## Befunde
 
 * Die vierte Sonderzahlung wird nie am 15. November ausgezahlt: Der Tag ist nach § 14a Abs 5 Feiertag, § 26 Abs 2 verlegt auf
-  den vorhergehenden Arbeitstag. Dasselbe gilt für das Monatsentgelt für November (`fuenfzehnter_november_nie_arbeitstag` am Beispiel).
+  den vorhergehenden Arbeitstag. Dasselbe gilt für das Monatsentgelt für November (`fuenfzehnter_november_2027_2028` am Beispiel).
 * Von einem Arbeitgeberverschulden beim Austritt bleiben die ersten drei Monate des Zeitraums ohne jede Einrechnung.
 
 ## Nicht modelliert
@@ -89,7 +91,7 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 * Die Höhe der Zulagen; § 38 Abs 1 Sicherstellungen, Abs 2 (Geldaushilfe, Ermessen).
 -/
 
--- Modultabelle: §§ 25, 26, 28, 38 NÖ LVBG (Anfall und Ruhen, Auszahlungstage mit dem Feiertag 15. November, Sonderzahlung, Vorschuss) | `fuenfzehnter_november_nie_arbeitstag`, `austritt_bis_drei_monate_voll`
+-- Modultabelle: §§ 25, 26, 28, 38 NÖ LVBG (Anfall und Ruhen, Auszahlungstage mit dem Feiertag 15. November, Sonderzahlung, Vorschuss) | `fuenfzehnter_november_2027_2028`, `austritt_bis_drei_monate_voll`
 
 namespace AustrianLawLean.NOeLVBG.Geldleistungen
 
@@ -152,7 +154,7 @@ theorem auszahlung_nie_nach_15 (tag : Datum) : arbeitstagBis tag ≤ tag.toTag :
   exact h _ _ _
 
 /-- § 14a Abs 5 mit § 26: Am Beispiel der Jahre 2027 (Montag) und 2028 (Mittwoch) wird vor dem 15. November gezahlt. -/
-theorem fuenfzehnter_november_nie_arbeitstag :
+theorem fuenfzehnter_november_2027_2028 :
     arbeitstagBis ⟨2027, 11, 15⟩ = Datum.toTag ⟨2027, 11, 12⟩ ∧ arbeitstagBis ⟨2028, 11, 15⟩ = Datum.toTag ⟨2028, 11, 14⟩ := by
   decide +kernel
 

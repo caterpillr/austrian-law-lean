@@ -62,10 +62,13 @@ die Funktionen mit Datum sagen dann `none`, `art` ist ohne Datum und gilt für d
 * **Sechs Monate (§ 10 Abs 5):** Ein bloßer Zeitablauf, an dem keine Handlung hängt; das Ende verschiebt sich nicht auf einen Werktag.
   Der Tag, der sechs Monate nach dem letzten Tag des Dienstverhältnisses dieselbe Zahl trägt, ist noch verboten (§ 902 Abs 2 ABGB als
   Lesart). Nach einem Monatsletzten ist der Rest des sechsten Folgemonats `offen`.
+* **‚Ein auf bestimmte Zeit eingegangenes Dienstverhältnis endet‘ (§ 10 Abs 6 Z 5).** Das Modell liest jedes Ende. Gegenlesart: nur
+  der Zeitablauf (§ 60 Abs 1 Schlusssatz); dann bliebe etwa nach einer begründeten Entlassung aus einem befristeten Verhältnis das
+  Verbot aufrecht.
 
 ## Rechtsprechung
 
-Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28, Vwgh 1 Treffer) und mit ‚LVBG UND
+Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28 Treffer beim OGH und 5 beim OLG Wien, Vwgh 1 Treffer) und mit ‚LVBG UND
 Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, befristet 1, Sonderzahlung 1 Justiz).
 
 * **OGH 20. 2. 2002, 9 ObA 225/01f** (ECLI:AT:OGH0002:2002:009OBA00225.01F.0220.000): Eine zweite Verlängerung nach § 7 ist zulässig:
@@ -168,9 +171,15 @@ structure Verlaengerung where
   bis : Datum
 
 /-- § 7 Abs 4 und 5: Überschreitet die Verlängerung die erlaubte Dauer (sechs Monate, im Kindergartendienst ein Kindergartenjahr, hier
-zwölf Monate) nicht? Der letzte zulässige Tag liegt vor dem Tag, der so viele Monate nach dem Beginn die gleiche Zahl trägt. -/
+zwölf Monate) nicht? Der letzte zulässige Tag liegt vor dem Tag, der so viele Monate nach dem Beginn die gleiche Zahl trägt; fehlt
+dieser Tag im Zielmonat, ist es dessen letzter Tag (§ 902 Abs 2 ABGB). -/
 def dauerZulaessig (kindergarten : Bool) (v : Verlaengerung) : Bool :=
-  Datum.lt v.bis (Datum.plusMonate v.von (if kindergarten then 12 else 6))
+  let g := Datum.plusMonate v.von (if kindergarten then 12 else 6)
+  if g.tag < v.von.tag then Datum.le v.bis g else Datum.lt v.bis g
+
+/-- Beginn 31. August 2026: Der 28. Februar 2027 liegt noch in den sechs Monaten, der 1. März nicht. -/
+example : dauerZulaessig false ⟨⟨2026, 8, 31⟩, ⟨2027, 2, 28⟩⟩ = true ∧
+    dauerZulaessig false ⟨⟨2026, 8, 31⟩, ⟨2027, 3, 1⟩⟩ = false := by decide
 
 /-- Die Art des Dienstverhältnisses. -/
 inductive Art where

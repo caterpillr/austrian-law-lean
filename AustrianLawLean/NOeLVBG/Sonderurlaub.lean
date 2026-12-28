@@ -52,14 +52,15 @@ Kinder, die bis zum 3. September 2004 geboren sind, § 49 Abs 4 in der früheren
 * **§ 27 Abs 1 Satz 2** („ist … zu gewähren“): Bei Sorge für ein minderjähriges Kind oder einen pflegebedürftigen nahen Angehörigen ist
   die Freistellung bis auf die Hälfte zu gewähren; die Voraussetzungen des Satz 1 (wichtige dienstliche Interessen) prüft das Modell dann
   nicht. ‚Bis auf die Hälfte‘ heißt: Es bleibt mindestens die Hälfte der regelmäßigen Wochenarbeitszeit.
-* **„Ein Jahr“ (§ 49 Abs 2):** Bei einer Kette aus mehreren Urlauben werden Tage gezählt, ein Jahr sind 365 Tage.
+* **„Ein Jahr“ (§ 49 Abs 2):** Das Modell zählt bei § 49 Abs 2 Tage, ein Jahr sind 365 Tage, auch bei einem einzelnen Urlaub (in einem
+  Schaltjahr ist das einen Tag früher als das Kalenderjahr).
 * **§ 49 Abs 6:** ‚zwei Monate vor dem Geburtstermin‘ und ‚eine Woche vor dem Antritt‘: spätestens der Tag zwei Monate (bzw. sieben
   Tage) davor. Fällt dieser Tag auf einen Sonntag oder Feiertag, ist zwischen dem vorangehenden Werktag und dem rechnerischen Tag
   `offen`, ob die Bekanntgabe noch rechtzeitig ist (Verschiebung zurückgerechneter Fristen: offene Lesart).
 
 ## Rechtsprechung
 
-Keine zu den modellierten Bestimmungen. Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28, Vwgh 1 Treffer) und mit ‚LVBG UND
+Keine zu den modellierten Bestimmungen. Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28 Treffer beim OGH und 5 beim OLG Wien, Vwgh 1 Treffer) und mit ‚LVBG UND
 Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, befristet 1, Sonderzahlung 1 Justiz).
 
 ## Befunde
@@ -149,7 +150,12 @@ example : lage ⟨40, 25, true, .offen, .offen⟩ = some .zuGewaehren := sorge_a
 
 /-- § 49 Abs 1: Darf ein Sonderurlaub dieser Länge (in Tagen ab `von` bis einschließlich `bis`) unter Fortzahlung der Bezüge gewährt
 werden? Er endet spätestens am Tag vor dem Jahrestag (`bis < von + 1 Jahr`). Ohne Bezüge gibt es keine Höchstdauer. -/
-def mitBezuegenImRahmen (von bis : Datum) : Bool := Datum.lt bis (Datum.plusJahre von 1)
+def mitBezuegenImRahmen (von bis : Datum) : Bool :=
+  let g := Datum.plusJahre von 1
+  if g.tag < von.tag then Datum.le bis g else Datum.lt bis g
+
+example : mitBezuegenImRahmen ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = true ∧ mitBezuegenImRahmen ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = false := by
+  decide
 
 example : mitBezuegenImRahmen ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = true ∧ mitBezuegenImRahmen ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = false := by
   decide

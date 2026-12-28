@@ -64,7 +64,7 @@ Stichtags; der Stichtag ist hier Eingabe), nach § 71 Abs 14 gab es bis 31. Deze
 
 ## Rechtsprechung
 
-Keine zu den modellierten Bestimmungen. Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28, Vwgh 1 Treffer) und mit ‚LVBG UND
+Keine zu den modellierten Bestimmungen. Abgefragt am 28. 12. 2026 in den Entscheidungstexten (Justiz und Vwgh) mit ‚NÖ LVBG‘ (Justiz 28 Treffer beim OGH und 5 beim OLG Wien, Vwgh 1 Treffer) und mit ‚LVBG UND
 Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, befristet 1, Sonderzahlung 1 Justiz).
 
 ## Befunde
@@ -175,7 +175,8 @@ structure Ueberstellung where
   wegenParagraph58 : Bool
   /-- lit b: volle Dienstjahre nach § 31 Abs 8 Satz 1 (nur zur Gänze angerechnete Zeiten). -/
   dienstjahre : Nat
-  /-- § 31 Abs 8 Satz 2: anerkannter Dienstunfall ohne Vorsatz oder grobe Fahrlässigkeit oder anerkannte Berufskrankheit. -/
+  /-- § 31 Abs 8 Satz 2: anerkannter Dienstunfall ohne Vorsatz oder grobe Fahrlässigkeit oder anerkannte Berufskrankheit, durch die die
+  Unfähigkeit zur bisherigen Tätigkeit verursacht wurde. -/
   unfallOderBerufskrankheit : Bool
   /-- lit c: mindestens durchschnittliche Dienstleistung in den letzten zwei Jahren. -/
   durchschnittlich : Wertung := .offen
