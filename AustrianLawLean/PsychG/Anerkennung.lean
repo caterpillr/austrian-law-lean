@@ -58,7 +58,8 @@ LVwG, Entscheidungstexte) und `"Psychologengesetz 2013"` (Vwgh, Rechtssätze): j
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 50 Abs 9 nennt „§§ 12a bis 12k“; die Gesamtfassung am 27. Dezember 2026 enthält nach § 12j keinen § 12k.
+* § 50 Abs 9 nennt „§§ 12a bis 12k“; die Gesamtfassung am 27. Dezember 2026 enthält nach § 12j keinen § 12k. So steht
+  es schon in BGBl. I Nr. 49/2024 (Novellierungsanordnung 27; Novellierungsanordnung 9 fügt nur §§ 12a bis 12j ein).
 * § 12f Abs 2 Z 2 lautet „deutschsprachiges Hochschulstudium in einer der angeführten Sprachen“; eine Aufzählung von
   Sprachen geht nicht voraus. Das Modell führt die Ziffer als Tatsache.
 * § 12a Abs 1 verlangt das Niveau (Art 11 ohne lit. a) für die Nachweise des Abs 1; ob es auch für die nach Abs 5 und
@@ -80,6 +81,8 @@ während einer Aussetzung läuft, sagt § 12b nicht.
 
 * Die Prüfung, ob eine Berufsqualifikation der Richtlinie 2005/36/EG entspricht und welches Niveau sie hat, das
   Sachverständigengutachten: Wertungen oder Eingaben.
+* Die Folge, wenn über den Antrag nicht fristgerecht entschieden wird (§ 12b Abs 3): Säumnisbeschwerde nach § 8 Abs 1
+  VwGVG; `entscheidungRechtzeitig` sagt nur, ob die Höchstfrist eingehalten ist, nicht, was dann zu tun ist.
 * @nicht-modelliert 20008552/p12/abs1-4: Prüfungen und Nachweise der Ausbildung im Inland.
 * @nicht-modelliert 20008552/p12/abs5-6: Abschlussprüfung und Prüfungskommission.
 * @nicht-modelliert 20008552/p12/abs8-10: Öffentlichkeit, Zertifikat und Wechsel der Einrichtung.
@@ -116,6 +119,13 @@ inductive Niveau where
   | a | b | c | d | e
   deriving DecidableEq, Repr
 
+/-- Staat, aus dem ein Nachweis kommt. -/
+inductive Staat where
+  /-- Mitgliedstaat der EU, Vertragspartei des EWR-Abkommens oder Schweiz. -/
+  | euEwrCh
+  | drittstaat
+  deriving DecidableEq, Repr
+
 /-- § 12a Abs 1, 5 und 7: woher der Nachweis kommt. -/
 inductive Nachweis where
   /-- Abs 1: Nachweis für den reglementierten Beruf, ausgestellt in der EU, im EWR oder in der Schweiz. -/
@@ -124,10 +134,10 @@ inductive Nachweis where
   `monatePraxis`: dort bescheinigte rechtmäßige Ausübung in vollen Monaten; `teilzeit`: ganz oder teilweise in
   Teilzeit (Abs 5 sagt dazu nichts). -/
   | drittland (berechtigt : Bool) (monatePraxis : Nat) (teilzeit : Bool)
-  /-- Abs 7: Nachweis aus einem Staat, in dem der Beruf nicht reglementiert ist. `monatePraxis`: Ausübung dort in den
-  zehn Jahren davor, in Monaten Vollzeit; `reglementierteAusbildung`: der Nachweis bestätigt eine reglementierte
-  Ausbildung. -/
-  | nichtReglementiert (monatePraxis : Nat) (reglementierteAusbildung : Bool)
+  /-- Abs 7: Nachweis aus einem Staat, in dem der Beruf nicht reglementiert ist. `staat`: ob dieser Staat der EU, dem
+  EWR oder der Schweiz angehört; `monatePraxis`: Ausübung dort in den zehn Jahren davor, in Monaten Vollzeit;
+  `reglementierteAusbildung`: der Nachweis bestätigt eine reglementierte Ausbildung. -/
+  | nichtReglementiert (staat : Staat) (monatePraxis : Nat) (reglementierteAusbildung : Bool)
   deriving DecidableEq, Repr
 
 /-- Antragsteller und Nachweis. -/
@@ -139,7 +149,9 @@ structure Antrag where
 
 /-- Gilt der Nachweis als Qualifikationsnachweis für die Anerkennung? Abs 1: Niveau b bis e. Abs 5: berechtigt und
 mindestens drei Jahre Praxis in diesem Staat. Abs 7: mindestens ein Jahr Praxis in den letzten zehn Jahren oder
-reglementierte Ausbildung. Ein gleichgestellter Nachweis mit Niveau a ist `offen` (*Lesart*).
+reglementierte Ausbildung. Ein gleichgestellter Nachweis mit Niveau a ist `offen` (*Lesart*). Abs 7 gilt nur für
+Nachweise aus der EU, dem EWR oder der Schweiz; bei einem Drittstaat bleibt hier `offen` (dort kommen nur die anderen
+Wege in Betracht, etwa Abs 5).
 @key 20008552/p12a/abs1
 @key 20008552/p12a/abs5
 @key 20008552/p12a/abs7 -/
@@ -148,15 +160,16 @@ def nachweisGilt (a : Antrag) : Wertung :=
   | .ewr => Wertung.ofBool (a.niveau != .a)
   | .drittland berechtigt monate teilzeit =>
     if berechtigt && decide (36 ≤ monate) then (if teilzeit || a.niveau == .a then .offen else .ja) else .nein
-  | .nichtReglementiert monate reglementiert =>
+  | .nichtReglementiert .drittstaat _ _ => .offen
+  | .nichtReglementiert .euEwrCh monate reglementiert =>
     if reglementiert || decide (12 ≤ monate) then (if a.niveau = .a then .offen else .ja) else .nein
 
-/-- § 12a Abs 1 und 6 am Tag `stichtag`; `none` vor dem 1. Jänner 2025.
-@key 20008552/p12a/abs6 -/
+/-- § 12a Abs 1 und 6 am Tag `stichtag`; `none` vor dem 1. Jänner 2025. -/
 def nachweisGiltAm (stichtag : Datum) (a : Antrag) : Option Wertung :=
   abStichtag inkraft stichtag (nachweisGilt a)
 
-/-- § 12a Abs 6 (ausgewiesen): Die Staatsangehörigkeit ändert am Nachweis nichts. -/
+/-- § 12a Abs 6 (ausgewiesen): Die Staatsangehörigkeit ändert am Nachweis nichts.
+@key 20008552/p12a/abs6 -/
 theorem staatsangehoerigkeit_unerheblich (n : Nachweis) (niv : Niveau) :
     nachweisGilt ⟨true, n, niv⟩ = nachweisGilt ⟨false, n, niv⟩ := rfl
 
@@ -170,10 +183,11 @@ theorem nachweis_beispiele_plg12 :
     nachweisGilt ⟨true, .drittland true 36 false, .d⟩ = .ja ∧ nachweisGilt ⟨true, .drittland true 35 false, .d⟩ = .nein ∧
     nachweisGilt ⟨true, .drittland false 120 false, .d⟩ = .nein ∧ nachweisGilt ⟨true, .drittland true 36 false, .a⟩ = .offen ∧
     nachweisGilt ⟨true, .drittland true 36 true, .d⟩ = .offen ∧
-    nachweisGilt ⟨true, .nichtReglementiert 12 false, .c⟩ = .ja ∧
-    nachweisGilt ⟨true, .nichtReglementiert 11 false, .c⟩ = .nein ∧
-    nachweisGilt ⟨true, .nichtReglementiert 0 true, .c⟩ = .ja ∧
-    nachweisGilt ⟨true, .nichtReglementiert 0 true, .a⟩ = .offen ∧
+    nachweisGilt ⟨true, .nichtReglementiert .euEwrCh 12 false, .c⟩ = .ja ∧
+    nachweisGilt ⟨true, .nichtReglementiert .euEwrCh 11 false, .c⟩ = .nein ∧
+    nachweisGilt ⟨true, .nichtReglementiert .euEwrCh 0 true, .c⟩ = .ja ∧
+    nachweisGilt ⟨true, .nichtReglementiert .euEwrCh 0 true, .a⟩ = .offen ∧
+    nachweisGilt ⟨true, .nichtReglementiert .drittstaat 120 true, .c⟩ = .offen ∧
     nachweisGiltAm ⟨2025, 1, 1⟩ ⟨true, .ewr, .d⟩ = some .ja ∧
     nachweisGiltAm ⟨2024, 12, 31⟩ ⟨true, .ewr, .d⟩ = none := by decide
 
@@ -335,7 +349,8 @@ def aussetzungBeantragbar (v : Vergleich) : Wertung := massnahmeNoetig v
 
 /-- § 12b Abs 5 Satz 3: War das Verfahren länger als sechs Monate ausgesetzt, sind beim Antrag auf Fortsetzung neue
 Nachweise zur Gesundheit und Vertrauenswürdigkeit (Z 3, 4) vorzulegen und bei Änderungen die zur Staatsangehörigkeit
-und zur Untersagung (Z 1, 5), jeweils zusätzlich zu den ergänzenden Qualifikationsnachweisen. Sechs Monate sind Zeitablauf und werden nicht verschoben (*Lesart*; Gegenlesart: § 33
+und zur Untersagung (Z 1, 5), jeweils zusätzlich zu den ergänzenden Qualifikationsnachweisen und Nachweisen über
+Berufserfahrung. Sechs Monate sind Zeitablauf und werden nicht verschoben (*Lesart*; Gegenlesart: § 33
 Abs 2 AVG). `none` bei unmöglicher Reihenfolge und bei Aussetzung vor dem 1. Jänner 2025.
 @key 20008552/p12b/abs5/satz3 -/
 def neueNachweiseNoetig (ausgesetztAm fortsetzungAm : Datum) : Option Bool :=
@@ -345,7 +360,10 @@ def neueNachweiseNoetig (ausgesetztAm fortsetzungAm : Datum) : Option Bool :=
 /-- § 12b Abs 5 Satz 3 Z 1 und 2: Sind die Zusatznachweise erfüllt, die dieser Satz verlangt? Nach einer Aussetzung bis
 sechs Monate verlangt er keine; `true` heißt dann nicht, dass der Antrag im Übrigen vollständig ist. `gesundheitUndVertrauen` nach Z 1 immer, `aktualisiert` nach
 Z 2 nur bei Änderungen.
-@key 20008552/p12b/abs5/satz3 -/
+@key 20008552/p12b/abs5/satz3
+@key 20008552/p12b/abs5/z1
+@key 20008552/p12b/abs5/z2
+@key 20008552/p12b/abs5/s1/satz1 -/
 def zusatznachweiseErfuellt (lang geaendert ergaenzendeNachweise gesundheitUndVertrauen aktualisiert : Bool) : Bool :=
   !lang || (ergaenzendeNachweise && gesundheitUndVertrauen && (!geaendert || aktualisiert))
 
@@ -454,8 +472,11 @@ def sachgebietZuPruefen (nichtAbgedeckt voraussetzungDerAusuebung : Wertung) : W
 example : sachgebietZuPruefen .ja .ja = .ja ∧ sachgebietZuPruefen .nein .ja = .nein ∧
     sachgebietZuPruefen .ja .nein = .nein ∧ sachgebietZuPruefen .offen .ja = .offen := by decide
 
-/-- § 12e Abs 1 Satz 1: die zwei Beurteilungsstufen.
-@key 20008552/p12e/abs1/satz1 -/
+/-- § 12e Abs 1 Satz 1 mit Z 1 und 2 und Schlussteil: die zwei Beurteilungsstufen.
+@key 20008552/p12e/abs1/satz1
+@key 20008552/p12e/abs1/z1
+@key 20008552/p12e/abs1/z2
+@key 20008552/p12e/abs1/s1/satz1 -/
 inductive Beurteilung where
   | bestanden
   | nichtBestanden
@@ -530,7 +551,11 @@ structure Sprachausnahmen where
 /-- § 12f Abs 2: Muss das C2-Zertifikat vorgelegt werden? Ergeben sich die Kenntnisse aus den Personal- und
 Ausbildungsnachweisen, nein. Trifft eine Ausnahme zu, ‚kann‘ der Nachweis entfallen: `offen`.
 @key 20008552/p12f/abs2/satz1
-@key 20008552/p12f/abs2/satz2 -/
+@key 20008552/p12f/abs2/satz2
+@key 20008552/p12f/abs2/z1
+@key 20008552/p12f/abs2/z2
+@key 20008552/p12f/abs2/z3
+@key 20008552/p12f/abs2/z4 -/
 def zertifikatNoetig (ausNachweisen : Bool) (a : Sprachausnahmen) : Wertung :=
   if ausNachweisen then .nein
   else if a.deutscheFachausbildung || a.deutschsprachigesStudium || a.studiumDeutsch || a.deutscheMatura then .offen
@@ -549,6 +574,8 @@ example : zertifikatNoetig false keineSprachausnahme = .ja ∧ zertifikatNoetig 
 
 /-- § 12g Abs 1: die Voraussetzungen des partiellen Berufszugangs. -/
 structure Teilzugang where
+  /-- Staat, in dem der Nachweis erworben wurde. -/
+  herkunftsstaat : Staat
   /-- Nachweis in einem Teilgebiet, in diesem Staat ohne Einschränkung zur Tätigkeit qualifiziert. -/
   teilqualifikationUneingeschraenkt : Bool
   /-- Z 1: Ausgleichsmaßnahmen kämen dem ganzen österreichischen Ausbildungsprogramm gleich. -/
@@ -559,17 +586,22 @@ structure Teilzugang where
   zwingendeGruendeDagegen : Wertung
 
 /-- § 12g Abs 1: Ist der partielle Zugang zu gewähren? Nach Abs 2 sind die §§ 12a bis 12f anzuwenden; die
-Funktionen dieses Moduls gelten dafür ebenso.
+Funktionen dieses Moduls gelten dafür ebenso. Verlangt ist ein Nachweis aus einem anderen Mitgliedstaat der EU,
+des EWR oder der Schweiz.
 @key 20008552/p12g/abs1
 @nicht-modelliert 20008552/p12g/abs2: Verweis, es gelten die Funktionen zu den §§ 12a bis 12f -/
 def teilzugangZuGewaehren (t : Teilzugang) : Wertung :=
-  Wertung.und (Wertung.ofBool t.teilqualifikationUneingeschraenkt)
+  Wertung.und (Wertung.ofBool (t.herkunftsstaat == .euEwrCh && t.teilqualifikationUneingeschraenkt))
     (Wertung.und t.ausgleichWieVollausbildung
       (Wertung.und t.trennbar (Wertung.nicht t.zwingendeGruendeDagegen)))
 
-example : teilzugangZuGewaehren ⟨true, .ja, .ja, .nein⟩ = .ja ∧ teilzugangZuGewaehren ⟨false, .ja, .ja, .nein⟩ = .nein ∧
-    teilzugangZuGewaehren ⟨true, .nein, .ja, .nein⟩ = .nein ∧ teilzugangZuGewaehren ⟨true, .ja, .nein, .nein⟩ = .nein ∧
-    teilzugangZuGewaehren ⟨true, .ja, .ja, .ja⟩ = .nein ∧ teilzugangZuGewaehren ⟨true, .ja, .offen, .nein⟩ = .offen := by
+example : teilzugangZuGewaehren ⟨.euEwrCh, true, .ja, .ja, .nein⟩ = .ja ∧
+    teilzugangZuGewaehren ⟨.drittstaat, true, .ja, .ja, .nein⟩ = .nein ∧
+    teilzugangZuGewaehren ⟨.euEwrCh, false, .ja, .ja, .nein⟩ = .nein ∧
+    teilzugangZuGewaehren ⟨.euEwrCh, true, .nein, .ja, .nein⟩ = .nein ∧
+    teilzugangZuGewaehren ⟨.euEwrCh, true, .ja, .nein, .nein⟩ = .nein ∧
+    teilzugangZuGewaehren ⟨.euEwrCh, true, .ja, .ja, .ja⟩ = .nein ∧
+    teilzugangZuGewaehren ⟨.euEwrCh, true, .ja, .offen, .nein⟩ = .offen := by
   decide
 
 /-- § 12g Abs 3: Bezeichnung und Information. `herkunftsbezeichnungMitHinweis`: Berufsbezeichnung des Herkunftsstaats mit

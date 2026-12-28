@@ -2,13 +2,15 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.HG.Fristen
+import AustrianLawLean.HG.Erloeschen
 
 /-!
 # Hochschulgesetz 2005: Noten, Wiederholung von Prüfungen, Rechtsschutz, Zeugnisse (§§ 43 bis 46 HG)
 
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, Hochschulgesetz 2005 (Gesetzesnummer `20004626`,
 BGBl. I Nr. 30/2006). § 43 (`NOR40261648`, in Kraft seit 1. 10. 2024), § 43a (`NOR40232425`), § 44
-(`NOR40232442`), § 45 (`NOR40261649`), § 46 (`NOR40237290`), § 80 (`NOR40282034`).
+(`NOR40232442`), § 45 (`NOR40261649`), § 46 (`NOR40237290`), § 80 (`NOR40282034`). Frühere Fassungen: § 43a `NOR40196629`
+und § 44 `NOR40196581` (beide seit 1. 10. 2017), § 44 `NOR40232426`.
 
 Zitate:
 * **§ 43 Abs 3 HG:** „Prüfungen, die aus mehreren Fächern oder Teilen bestehen, sind nur dann positiv zu
@@ -65,6 +67,11 @@ kennt weder die zusätzliche Wiederholung der letzten Prüfung noch einen Anspru
 Praktikums („kann … vorgesehen werden“); die frühere Fassung von § 44 Abs 1 (`NOR40232426` und davor) hat eine Frist
 von zwei Wochen und nennt nur die oder den Studierenden.
 
+§ 43a gibt es im RIS seit 1. Oktober 2017 (`NOR40196629`; am 30. September 2017 nichts) und die Sechsmonatsfrist des
+§ 44 Abs 5 seit diesem Tag (`NOR40196581`; davor `NOR40150427` ohne Frist). Die Funktionen mit einem Tag geben für
+frühere Tage `none`. Die Ausnahme der elektronischen Einsicht bei Multiple-Choice-Fragen steht seit der Fassung
+`NOR40232426` (2021); `zugangZuUnterlage` rechnet die geltende Fassung.
+
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §43a“, „HG §45“ bei VwGH, VfGH und BVwG
@@ -82,6 +89,9 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §43a�
   einem freien Tag rückt, sagt das Gesetz nicht; dazwischen steht `offen`.
 * **Kommissionelle Prüfung:** Der zweite Satz („gilt dies auch für die zweite Wiederholung“) wird mit der Bedingung
   des ersten gelesen (ein einziger Prüfungsvorgang). Zu einer vierten oder späteren Wiederholung sagt Abs 3 nichts.
+* **Elektronische Einsicht (§ 44 Abs 5):** Der letzte Satz nimmt Multiple-Choice-Fragen vom Recht auf Vervielfältigung
+  und elektronische Einsicht aus. Ein Recht auf elektronische Einsicht in andere Unterlagen nennt Abs 5 nicht:
+  `offen` (`zugangZuUnterlage`).
 * **Weitere Wiederholungen aus der Satzung:** Eingabe `satzung` (`none` = nicht bekannt).
 * **Fristen des § 44 Abs 1 und des § 43a Abs 4:** Anträge im Verfahren nach dem AVG (§ 25 Abs 1 HG), Ende auf einem
   freien Tag rückt nach § 33 Abs 2 AVG; der Postlauf (§ 33 Abs 3 AVG) ist nicht gerechnet, der Antragstag ist
@@ -89,7 +99,10 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §43a�
 
 * **Übergang bei § 44 Abs 1:** Wurde die Beurteilung vor dem 1. Oktober 2022 bekannt gegeben und der Antrag danach
   gestellt, ist nicht gesagt, ob die alte Frist (zwei Wochen) oder die neue (vier Wochen) gilt; zwischen beiden Enden
-  steht `offen` (`uebergang44`).
+  steht `offen` (`uebergang44`). Das gilt auch, wenn die alte Zweiwochenfrist schon vor dem 1. Oktober 2022 abgelaufen
+  war: § 80 Abs 20 Z 4 HG ordnet bis zum Studienjahr 2022/23 die alte Fassung an, sagt aber nicht, ob ein Antrag danach
+  nach der neuen Fassung mit ihrer längeren Frist zu beurteilen ist; dass die alte Frist wieder auflebt, steht nirgends
+  und das Gegenteil auch nicht.
 
 ## Befunde
 
@@ -104,6 +117,8 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §43a�
 * § 43 Abs 1, 2 (Notenskala als Aufzählung, Zwischenbeurteilungen) und Abs 4 (Praktikumsbeurteilung).
 * § 44 Abs 2, 3 und 4 (öffentliche Prüfungen, Aufbewahrung, Prüfungsprotokoll).
 * § 45 Abs 1 Z 2 (ob erschlichen wurde): Eingabe in `nichtigZuErklaeren`.
+* Die Wiedereinsetzung in den vorigen Stand (§ 71 AVG) bei versäumter Aufhebungs- oder Praktikumsfrist: Ein
+  `some .nein` zur Rechtzeitigkeit sagt nichts darüber, ob sie möglich ist.
 * § 46 Abs 1 bis 4, 8 und 9 (Zeugnisinhalte, Zuständigkeit) und die Satzungsregeln.
 
 Keine Rechtsauskunft. Siehe README.
@@ -120,6 +135,10 @@ open AustrianLawLean.HG.Fristen (bisStichtag)
 /-- § 80 Abs 20 Z 4 HG: Erster Tag des Studienjahres 2022/23; ab diesem Tag gelten die §§ 43a und 44 Abs 1 in der
     heutigen Fassung. -/
 def neuesRechtAb : Datum := ⟨2022, 10, 1⟩
+
+/-- Erster Tag, an dem § 43a HG und die Sechsmonatsfrist des § 44 Abs 5 im RIS stehen (`NOR40196629`,
+    `NOR40196581`). -/
+def paragraf43aAb : Datum := ⟨2017, 10, 1⟩
 
 /-! ## § 43 Abs 3: Teilprüfungen -/
 
@@ -154,26 +173,33 @@ structure PositivePruefung where
 
 /-- § 43a Abs 1 HG: Darf die positiv beurteilte Prüfung am Tag `antritt` noch einmal abgelegt werden? Nach
     Abschluss des Studiums oder nach der einen Wiederholung `nein`; sonst bis zum Jahrestag `ja`, an einem freien
-    Jahrestag bis zum nächsten Werktag `offen` (Lesart), danach `nein`. -/
-def positiveWiederholbar (p : PositivePruefung) (antritt : Datum) : Wertung :=
-  if p.studiumAbgeschlossen || p.schonWiederholt then .nein
-  else bisStichtag (Datum.plusJahre p.abgelegt 1) antritt
+    Jahrestag bis zum nächsten Werktag `offen` (Lesart), danach `nein`. `none` vor dem 1. Oktober 2017 und bei einem
+    Antritt vor der Ablegung. -/
+def positiveWiederholbar (p : PositivePruefung) (antritt : Datum) : Option Wertung :=
+  if Datum.lt antritt paragraf43aAb || Datum.lt antritt p.abgelegt then none
+  else some <|
+    if p.studiumAbgeschlossen || p.schonWiederholt then .nein
+    else bisStichtag (Datum.plusJahre p.abgelegt 1) antritt
 
 /-- **Satz (Allaussage):** Nach Studienabschluss oder nach der Wiederholung ist nichts mehr zu wiederholen, an
-    jedem Tag. -/
+    jedem Tag, an dem § 43a gilt. -/
 theorem wiederholung_ausgeschlossen (p : PositivePruefung) (d : Datum)
-    (h : p.studiumAbgeschlossen = true ∨ p.schonWiederholt = true) : positiveWiederholbar p d = .nein := by
+    (h43 : Datum.lt d paragraf43aAb = false) (hab : Datum.lt d p.abgelegt = false)
+    (h : p.studiumAbgeschlossen = true ∨ p.schonWiederholt = true) : positiveWiederholbar p d = some .nein := by
   unfold positiveWiederholbar
-  rcases h with h | h <;> simp [h]
+  rcases h with h | h <;> simp [h, h43, hab]
 
 /-- **Grenzfall:** abgelegt am 15. 1. 2026 (Jahrestag Freitag): am 15. 1. 2027 noch `ja`, am 16. 1. `nein`; abgelegt am
-    29. 2. 2024, Jahrestag 28. 2. 2025 (Freitag). -/
+    29. 2. 2024, Jahrestag 28. 2. 2025 (Freitag). Am 30. September 2017 und vor der Ablegung `none`. -/
 theorem beispiel_zwoelf_monate :
-    positiveWiederholbar ⟨⟨2026, 1, 15⟩, false, false⟩ ⟨2027, 1, 15⟩ = .ja ∧
-    positiveWiederholbar ⟨⟨2026, 1, 15⟩, false, false⟩ ⟨2027, 1, 16⟩ = .nein ∧
-    positiveWiederholbar ⟨⟨2024, 2, 29⟩, false, false⟩ ⟨2025, 2, 28⟩ = .ja ∧
-    positiveWiederholbar ⟨⟨2024, 2, 29⟩, false, false⟩ ⟨2025, 3, 3⟩ = .nein ∧
-    positiveWiederholbar ⟨⟨2025, 1, 18⟩, false, false⟩ ⟨2026, 1, 19⟩ = .offen := by decide +kernel
+    positiveWiederholbar ⟨⟨2026, 1, 15⟩, false, false⟩ ⟨2027, 1, 15⟩ = some .ja ∧
+    positiveWiederholbar ⟨⟨2026, 1, 15⟩, false, false⟩ ⟨2027, 1, 16⟩ = some .nein ∧
+    positiveWiederholbar ⟨⟨2024, 2, 29⟩, false, false⟩ ⟨2025, 2, 28⟩ = some .ja ∧
+    positiveWiederholbar ⟨⟨2024, 2, 29⟩, false, false⟩ ⟨2025, 3, 3⟩ = some .nein ∧
+    positiveWiederholbar ⟨⟨2025, 1, 18⟩, false, false⟩ ⟨2026, 1, 19⟩ = some .offen ∧
+    positiveWiederholbar ⟨⟨2017, 1, 15⟩, false, false⟩ ⟨2017, 9, 30⟩ = none ∧
+    positiveWiederholbar ⟨⟨2017, 1, 15⟩, false, false⟩ ⟨2017, 10, 2⟩ = some .ja ∧
+    positiveWiederholbar ⟨⟨2026, 1, 15⟩, false, false⟩ ⟨2026, 1, 14⟩ = none := by decide +kernel
 
 /-! ## § 43a Abs 2: Wiederholung einer negativ beurteilten Prüfung -/
 
@@ -206,9 +232,10 @@ def weitererAntritt (n : Negativ) : Wertung :=
 def weitererAntrittAlt (n : Negativ) : Wertung :=
   weitererAntritt { n with letztePruefungDesStudiums := false }
 
-/-- § 80 Abs 20 Z 4 HG: die am Tag `antritt` geltende Fassung. -/
-def weitererAntrittAm (antritt : Datum) (n : Negativ) : Wertung :=
-  if Datum.le neuesRechtAb antritt then weitererAntritt n else weitererAntrittAlt n
+/-- § 80 Abs 20 Z 4 HG: die am Tag `antritt` geltende Fassung. `none` vor dem 1. Oktober 2017. -/
+def weitererAntrittAm (antritt : Datum) (n : Negativ) : Option Wertung :=
+  if Datum.lt antritt paragraf43aAb then none
+  else some (if Datum.le neuesRechtAb antritt then weitererAntritt n else weitererAntrittAlt n)
 
 /-- **Satz (Allaussage):** Die ersten drei Wiederholungen stehen immer zu, was immer die Satzung sagt. -/
 theorem drei_wiederholungen_ph (n : Negativ) (h : n.antritte ≤ 3) : weitererAntritt n = .ja := by
@@ -238,13 +265,16 @@ theorem weiterer_antritt_bekannt (a k : Nat) (l : Bool) (h : 4 ≤ a) :
     · simp [h4, h5, hb]
 
 /-- Beispiele: erster Fehlschlag `ja`; vierter ohne Satzung `offen`; vierter mit null Satzungswiederholungen `nein`;
-    fünfter bei der letzten Prüfung mit einer Satzungswiederholung `ja`, sonst `nein`; alte Fassung ohne Zusatz. -/
+    fünfter bei der letzten Prüfung mit einer Satzungswiederholung `ja`, sonst `nein`; alte Fassung ohne Zusatz, vor
+    dem 1. Oktober 2017 `none`. -/
 theorem beispiel_weiterer_antritt :
     weitererAntritt ⟨1, none, false⟩ = .ja ∧ weitererAntritt ⟨4, none, false⟩ = .offen ∧
     weitererAntritt ⟨4, some 0, false⟩ = .nein ∧ weitererAntritt ⟨5, some 1, true⟩ = .ja ∧
     weitererAntritt ⟨5, some 1, false⟩ = .nein ∧ weitererAntritt ⟨6, some 1, true⟩ = .nein ∧
-    weitererAntrittAlt ⟨4, some 0, true⟩ = .nein ∧ weitererAntrittAm ⟨2022, 9, 30⟩ ⟨4, some 0, true⟩ = .nein ∧
-    weitererAntrittAm ⟨2022, 10, 1⟩ ⟨4, some 0, true⟩ = .ja := by decide
+    weitererAntrittAlt ⟨4, some 0, true⟩ = .nein ∧ weitererAntrittAm ⟨2022, 9, 30⟩ ⟨4, some 0, true⟩ = some .nein ∧
+    weitererAntrittAm ⟨2022, 10, 1⟩ ⟨4, some 0, true⟩ = some .ja ∧
+    weitererAntrittAm ⟨2017, 9, 30⟩ ⟨1, none, false⟩ = none ∧
+    weitererAntrittAm ⟨2017, 10, 1⟩ ⟨1, none, false⟩ = some .ja := by decide
 
 /-! ## Welche Antritte zählen (§ 44 Abs 1, § 45 Abs 2 und 3) -/
 
@@ -321,19 +351,26 @@ def praktikumWiederholbar (n : Nat) (unverschuldetVersaeumt : Wertung) (antragRe
   else .nein
 
 /-- § 80 Abs 20 Z 4 HG: § 43a Abs 4 in der am Tag `tag` anzuwendenden Fassung. Vor dem Studienjahr 2022/23 stand die
-    erste Wiederholung ebenso zu; eine zweite „kann … vorgesehen werden“ (`NOR40196629`), daher `offen`. -/
+    erste Wiederholung ebenso zu; eine zweite „kann … vorgesehen werden“ (`NOR40196629`), daher `offen`. `none` vor dem
+    1. Oktober 2017. -/
 def praktikumWiederholbarAm (tag : Datum) (n : Nat) (unverschuldetVersaeumt : Wertung)
-    (antragRechtzeitig nachweise : Bool) : Wertung :=
-  if Datum.le neuesRechtAb tag then praktikumWiederholbar n unverschuldetVersaeumt antragRechtzeitig nachweise
-  else if n = 1 then .ja else .offen
+    (antragRechtzeitig nachweise : Bool) : Option Wertung :=
+  if Datum.lt tag paragraf43aAb then none
+  else some <|
+    if Datum.le neuesRechtAb tag then praktikumWiederholbar n unverschuldetVersaeumt antragRechtzeitig nachweise
+    else if n = 1 then .ja else .offen
 
 /-- § 43a Abs 4 Satz 3 HG: Ende der zwei Wochen ab der Beurteilung, auf einem freien Tag verschoben
     (§ 33 Abs 2 AVG). -/
 def praktikumAntragEnde (beurteilung : Datum) : Datum :=
   Fristende.fristendeAvg33 (Datum.plusTage beurteilung 14)
 
-/-- § 43a Abs 4 Satz 3 HG: Ist der Antrag am Tag `antrag` rechtzeitig? -/
-def praktikumAntragRechtzeitig (beurteilung antrag : Datum) : Bool := Datum.le antrag (praktikumAntragEnde beurteilung)
+/-- § 43a Abs 4 Satz 3 HG: Ist der Antrag am Tag `antrag` rechtzeitig? `none` bei einer Beurteilung vor dem
+    1. Oktober 2022 (diese Frist gab es nicht) und bei einem Antrag vor der Beurteilung. `some false` sagt nichts über
+    eine Wiedereinsetzung (§ 71 AVG). -/
+def praktikumAntragRechtzeitig (beurteilung antrag : Datum) : Option Bool :=
+  if Datum.lt beurteilung neuesRechtAb || Datum.lt antrag beurteilung then none
+  else some (Datum.le antrag (praktikumAntragEnde beurteilung))
 
 /-- **Satz (Allaussage):** Ohne rechtzeitigen Antrag oder ohne Nachweise gibt es keine zweite Wiederholung, auch
     wenn das Versäumnis unverschuldet war. -/
@@ -344,25 +381,74 @@ theorem praktikum_ohne_antrag_oder_nachweis (w : Wertung) (a n : Bool) (h : a = 
 
 /-- Beispiele: Beurteilung am Mittwoch, 2. Dezember 2026: Ende Mittwoch, 16. Dezember; Beurteilung am Freitag,
     11. Dezember 2026: der 25. Dezember ist Feiertag, der 26. Feiertag und Samstag, das Ende ist Montag, 28. Bis zum
-    30. September 2022 ist die zweite Wiederholung `offen`. -/
+    30. September 2022 ist die zweite Wiederholung `offen`; vor dem 1. Oktober 2017, vor 2022 beim Antrag und bei
+    einem Antrag vor der Beurteilung `none`. -/
 theorem beispiel_praktikum :
-    praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 16⟩ = true ∧
-    praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 17⟩ = false ∧
+    praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 16⟩ = some true ∧
+    praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 17⟩ = some false ∧
+    praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ = none ∧
+    praktikumAntragRechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 3⟩ = none ∧
     praktikumAntragEnde ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ ∧
     praktikumWiederholbar 1 .nein false false = .ja ∧ praktikumWiederholbar 2 .ja true true = .ja ∧
     praktikumWiederholbar 2 .offen true true = .offen ∧ praktikumWiederholbar 3 .ja true true = .nein ∧
     praktikumWiederholbar 0 .ja true true = .offen ∧
-    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 1 .nein false false = .ja ∧
-    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 2 .nein false false = .offen ∧
-    praktikumWiederholbarAm ⟨2022, 10, 1⟩ 2 .nein false false = .nein := by decide +kernel
+    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 1 .nein false false = some .ja ∧
+    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 2 .nein false false = some .offen ∧
+    praktikumWiederholbarAm ⟨2022, 10, 1⟩ 2 .nein false false = some .nein ∧
+    praktikumWiederholbarAm ⟨2017, 9, 30⟩ 1 .nein false false = none ∧
+    praktikumWiederholbarAm ⟨2017, 10, 1⟩ 1 .nein false false = some .ja := by decide +kernel
 
 /-! ## § 44 Abs 1: Aufhebung einer negativ beurteilten Prüfung -/
 
-/-- § 44 Abs 1 Satz 3 HG: Letzter Tag für den Antrag: vier Wochen ab der Bekanntgabe (vor dem Studienjahr 2022/23
-    zwei Wochen), auf einem freien Tag verschoben (§ 33 Abs 2 AVG). -/
+/-- Kalender des Fensters ab dem Tag `t`: die nach § 33 Abs 2 AVG freien Tage (mit den Feiertagen jedes Jahres,
+    `Fristende.argKalender`), soweit die Verschiebung sie erreichen kann. -/
+def fensterKalender (t : Nat) : AVG.Fristen.Kalender :=
+  { freieTage := ((List.range (AVG.Fristen.maxVerschiebung + 1)).map (t + ·)).filter
+      (Fristende.Regel.avg33.frei (Fristende.argKalender .offen) true) }
+
+/-- § 44 Abs 1 Satz 3 HG: Letzter Tag für den Antrag, auf einem freien Tag verschoben (§ 33 Abs 2 AVG). Seit dem
+    Studienjahr 2022/23 vier Wochen ab der Bekanntgabe mit dem Rechenkern `HG.Erloeschen.aufhebungsfristEnde`, davor
+    zwei Wochen. -/
 def antragsfristEnde44 (bekanntgabe : Datum) : Datum :=
-  Fristende.fristendeAvg33
-    (Datum.plusTage bekanntgabe (if Datum.le neuesRechtAb bekanntgabe then 28 else 14))
+  if Datum.le neuesRechtAb bekanntgabe then
+    Datum.ofTag (Erloeschen.aufhebungsfristEnde (fensterKalender (bekanntgabe.toTag + 28)) bekanntgabe.toTag)
+  else Fristende.fristendeAvg33 (Datum.plusTage bekanntgabe 14)
+
+/-- Verschiebung nach Liste und nach Prädikat stimmen überein, wenn beide im Fenster dieselben Tage für frei halten. -/
+private theorem verschiebe_gleich (k : AVG.Fristen.Kalender) (fr : Nat → Bool) : ∀ (n t : Nat),
+    (∀ u, t ≤ u → u ≤ t + n → AVG.Fristen.frei k u = fr u) →
+    AVG.Fristen.verschiebe k n t = Fristende.verschiebeP fr n t := by
+  intro n
+  induction n with
+  | zero => intro t _; rfl
+  | succ n ih =>
+    intro t h
+    have h0 := h t (Nat.le_refl t) (by omega)
+    have hr := ih (t + 1) (fun u h1 h2 => h u (by omega) (by omega))
+    simp only [AVG.Fristen.verschiebe, Fristende.verschiebeP, h0, hr]
+
+/-- **Satz (Allaussage):** Der Rechenkern des Erlöschens (`HG.Erloeschen.aufhebungsfristEnde`) gibt ab dem Studienjahr
+    2022/23 an jedem Tag dasselbe Ende wie die Regel nach § 33 Abs 2 AVG mit den Feiertagen jedes Jahres. -/
+theorem antragsfrist44_wie_aufhebungsfrist (b : Datum) (h : Datum.le neuesRechtAb b = true) :
+    antragsfristEnde44 b = Fristende.fristendeAvg33 (Datum.plusTage b 28) := by
+  unfold antragsfristEnde44
+  rw [ite_eq_left h]
+  unfold Erloeschen.aufhebungsfristEnde AVG.Fristen.fristEndeWochen Fristende.fristendeAvg33 Fristende.Regel.verschiebe
+  rw [Datum.toTag_plusTage]
+  congr 1
+  apply verschiebe_gleich
+  intro u h1 h2
+  have hfrei : (fensterKalender (b.toTag + 28)).freieTage.contains u =
+      Fristende.Regel.avg33.frei (Fristende.argKalender .offen) true u := by
+    have hm : u ∈ (List.range (AVG.Fristen.maxVerschiebung + 1)).map (b.toTag + 28 + ·) :=
+      List.mem_map.mpr ⟨u - (b.toTag + 28), List.mem_range.mpr (by omega), by omega⟩
+    rw [Bool.eq_iff_iff]
+    simp [fensterKalender, hm]
+  unfold AVG.Fristen.frei
+  rw [hfrei]
+  cases hw : decide (5 ≤ AVG.Fristen.wtNr u)
+  · simp
+  · simp [Fristende.Regel.frei, hw]
 
 /-- § 2 Abs 1 COVID-19-VwBG: Lief die Frist in die Zeit vom 22. März bis 30. April 2020, in der Tage nicht in
     verfahrensrechtliche Fristen eingerechnet wurden? Das Modell rechnet diese Verlängerung nicht. -/
@@ -376,10 +462,13 @@ def uebergang44 (bekanntgabe antrag : Datum) : Bool :=
     Datum.le antrag (Fristende.fristendeAvg33 (Datum.plusTage bekanntgabe 28))
 
 /-- § 44 Abs 1 Satz 3 HG: Ist der Antrag am Tag `antrag` rechtzeitig? Nach dem gerechneten Ende `offen`, wenn die Frist
-    die COVID-Zeit 2020 berührt oder der Fall in den Übergang zum Studienjahr 2022/23 fällt (`uebergang44`). -/
-def antrag44Rechtzeitig (bekanntgabe antrag : Datum) : Wertung :=
-  if Datum.le antrag (antragsfristEnde44 bekanntgabe) then .ja
-  else if covidBeruehrt bekanntgabe || uebergang44 bekanntgabe antrag then .offen else .nein
+    die COVID-Zeit 2020 berührt oder der Fall in den Übergang zum Studienjahr 2022/23 fällt (`uebergang44`). `none` bei
+    einem Antrag vor der Bekanntgabe. `some .nein` sagt nichts über eine Wiedereinsetzung (§ 71 AVG). -/
+def antrag44Rechtzeitig (bekanntgabe antrag : Datum) : Option Wertung :=
+  if Datum.lt antrag bekanntgabe then none
+  else some <|
+    if Datum.le antrag (antragsfristEnde44 bekanntgabe) then .ja
+    else if covidBeruehrt bekanntgabe || uebergang44 bekanntgabe antrag then .offen else .nein
 
 /-- § 44 Abs 1 Satz 2 HG: schwerer Mangel. Die Wertung `schwer` gilt nur, soweit der Mangel das Ergebnis ändern
     konnte (BVwG W129 2118950-1, siehe Kopf). -/
@@ -417,23 +506,27 @@ structure Aufhebungsantrag where
   antrag : Datum
 
 /-- § 44 Abs 1 HG: Ist die Prüfung mit Bescheid aufzuheben? Negative Beurteilung, antragsberechtigte Person, Antrag
-    in der Frist, schwerer Mangel und Glaubhaftmachung. Feststehende Ausschlüsse gehen den offenen Wertungen vor. -/
-def aufzuheben (a : Aufhebungsantrag) : Wertung :=
+    in der Frist, schwerer Mangel und Glaubhaftmachung. Feststehende Ausschlüsse gehen den offenen Wertungen vor.
+    `none` bei einem Antrag vor der Bekanntgabe. -/
+def aufzuheben (a : Aufhebungsantrag) : Option Wertung :=
   let berechtigt : Wertung := match a.antragsteller with
     | .studierend => .ja
     | .erloschenZ3 => if Datum.le neuesRechtAb a.bekanntgabe then .ja else .offen
     | .andere => .nein
-  (Wertung.ofBool a.negativ).und <| (antrag44Rechtzeitig a.bekanntgabe a.antrag).und <| berechtigt.und <|
-    (schwererMangel a.schwer a.ergebnisAendertSich).und a.glaubhaft
+  (antrag44Rechtzeitig a.bekanntgabe a.antrag).map fun frist =>
+    (Wertung.ofBool a.negativ).und <| frist.und <| berechtigt.und <|
+      (schwererMangel a.schwer a.ergebnisAendertSich).und a.glaubhaft
 
 /-- **Satz (Allaussage):** Eine positive Prüfung wird nicht aufgehoben. -/
-theorem positive_nicht_aufzuheben (a : Aufhebungsantrag) (h : a.negativ = false) : aufzuheben a = .nein := by
-  simp only [aufzuheben, h, Wertung.ofBool]
-  rfl
+theorem positive_nicht_aufzuheben (a : Aufhebungsantrag) (h : a.negativ = false) : aufzuheben a ≠ some .ja := by
+  intro hc
+  obtain ⟨frist, _, hw⟩ := Option.map_eq_some_iff.mp hc
+  rw [h] at hw
+  cases hw
 
 /-- **Satz (Allaussage):** Ein verspäteter Antrag führt nicht zur Aufhebung. -/
-theorem verspaetet_nicht_aufzuheben (a : Aufhebungsantrag) (h : antrag44Rechtzeitig a.bekanntgabe a.antrag = .nein) :
-    aufzuheben a = .nein := by
+theorem verspaetet_nicht_aufzuheben (a : Aufhebungsantrag)
+    (h : antrag44Rechtzeitig a.bekanntgabe a.antrag = some .nein) : aufzuheben a = some .nein := by
   unfold aufzuheben
   rw [h]
   cases a.negativ <;> rfl
@@ -441,16 +534,19 @@ theorem verspaetet_nicht_aufzuheben (a : Aufhebungsantrag) (h : antrag44Rechtzei
 /-- **Grenzfall und Geltungsbeginn:** Bekanntgabe am 30. 9. 2022 (alt, zwei Wochen) gegen 1. 10. 2022 (neu, vier
     Wochen): Im ersten Fall ist ein Antrag am 20. 10.
     `offen` (Übergang) und am 31. 10. zu spät; im zweiten enden die vier Wochen am Samstag, 29. 10., also am
-    Montag, 31. 10. -/
+    Montag, 31. 10. Bekanntgabe am 10. 9. 2022, Antrag am 3. 10.: Die alte Frist war schon abgelaufen, trotzdem `offen`
+    (siehe Lesarten). Ein Antrag vor der Bekanntgabe: `none`. -/
 theorem frist44_alt_neu :
-    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 14⟩ = .ja ∧
-    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 20⟩ = .offen ∧
-    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 31⟩ = .nein ∧
-    antrag44Rechtzeitig ⟨2022, 9, 1⟩ ⟨2022, 9, 20⟩ = .nein ∧
-    antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 10, 31⟩ = .ja ∧
-    antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 11, 1⟩ = .nein ∧
-    antrag44Rechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 4, 20⟩ = .offen ∧
-    antrag44Rechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 20⟩ = .nein := by decide +kernel
+    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 14⟩ = some .ja ∧
+    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 20⟩ = some .offen ∧
+    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 31⟩ = some .nein ∧
+    antrag44Rechtzeitig ⟨2022, 9, 1⟩ ⟨2022, 9, 20⟩ = some .nein ∧
+    antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 10, 31⟩ = some .ja ∧
+    antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 11, 1⟩ = some .nein ∧
+    antrag44Rechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 4, 20⟩ = some .offen ∧
+    antrag44Rechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 20⟩ = some .nein ∧
+    antrag44Rechtzeitig ⟨2022, 9, 10⟩ ⟨2022, 10, 3⟩ = some .offen ∧
+    antrag44Rechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ = none := by decide +kernel
 
 /-- Die vier Wochen ab Freitag, 4. Dezember 2026, enden auf dem Feiertag 1. Jänner 2027 und damit am Montag, 4. -/
 example : antragsfristEnde44 ⟨2026, 12, 4⟩ = ⟨2027, 1, 4⟩ := by decide +kernel
@@ -458,48 +554,65 @@ example : antragsfristEnde44 ⟨2026, 12, 4⟩ = ⟨2027, 1, 4⟩ := by decide +
 /-- Beispiel: ein vollständiger Antrag, ein Antrag einer Person nach Erlöschen (neu ja, alt offen) und ein offener
     Mangel. -/
 theorem beispiel_aufheben :
-    aufzuheben ⟨true, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 2, 8⟩⟩ = .ja ∧
-    aufzuheben ⟨true, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 2, 9⟩⟩ = .nein ∧
-    aufzuheben ⟨true, .erloschenZ3, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = .ja ∧
-    aufzuheben ⟨true, .erloschenZ3, .ja, .ja, .ja, ⟨2022, 9, 1⟩, ⟨2022, 9, 5⟩⟩ = .offen ∧
-    aufzuheben ⟨true, .andere, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = .nein ∧
-    aufzuheben ⟨true, .studierend, .offen, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = .offen ∧
-    aufzuheben ⟨true, .studierend, .offen, .nein, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = .nein ∧
-    aufzuheben ⟨true, .studierend, .ja, .ja, .nein, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = .nein := by decide +kernel
+    aufzuheben ⟨true, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 2, 8⟩⟩ = some .ja ∧
+    aufzuheben ⟨true, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 2, 9⟩⟩ = some .nein ∧
+    aufzuheben ⟨true, .erloschenZ3, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .ja ∧
+    aufzuheben ⟨true, .erloschenZ3, .ja, .ja, .ja, ⟨2022, 9, 1⟩, ⟨2022, 9, 5⟩⟩ = some .offen ∧
+    aufzuheben ⟨true, .andere, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .nein ∧
+    aufzuheben ⟨true, .studierend, .offen, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .offen ∧
+    aufzuheben ⟨true, .studierend, .offen, .nein, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .nein ∧
+    aufzuheben ⟨true, .studierend, .ja, .ja, .nein, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .nein ∧
+    aufzuheben ⟨true, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 10⟩⟩ = none ∧
+    aufzuheben ⟨false, .studierend, .ja, .ja, .ja, ⟨2027, 1, 11⟩, ⟨2027, 1, 18⟩⟩ = some .nein := by decide +kernel
 
 /-! ## § 44 Abs 5: Einsicht -/
 
 /-- § 44 Abs 5 Satz 1 HG: Ist das Verlangen nach Einsicht am Tag `verlangt` rechtzeitig? Bis sechs Monate ab der
-    Bekanntgabe `ja`; an einem freien Endtag bis zum nächsten Werktag `offen` (Lesart), danach `nein`. -/
-def einsichtRechtzeitig (bekanntgabe verlangt : Datum) : Wertung := bisStichtag (Datum.plusMonate bekanntgabe 6) verlangt
+    Bekanntgabe `ja`; an einem freien Endtag bis zum nächsten Werktag `offen` (Lesart), danach `nein`. `none` bei
+    einer Bekanntgabe vor dem 1. Oktober 2017 (keine Frist) und bei einem Verlangen vor der Bekanntgabe. -/
+def einsichtRechtzeitig (bekanntgabe verlangt : Datum) : Option Wertung :=
+  if Datum.lt bekanntgabe paragraf43aAb || Datum.lt verlangt bekanntgabe then none
+  else some (bisStichtag (Datum.plusMonate bekanntgabe 6) verlangt)
 
-/-- § 44 Abs 5 letzter Satz HG: Darf eine Unterlage auf dem Weg `elektronisch` eingesehen oder kopiert (`kopie`)
-    werden? Multiple-Choice-Fragen sind von der Vervielfältigung und von der elektronischen Einsicht ausgenommen. -/
-def zugangZuUnterlage (multipleChoice elektronisch kopie : Bool) : Bool :=
-  !(multipleChoice && (elektronisch || kopie))
+/-- § 44 Abs 5 HG: Darf eine Unterlage auf dem Weg `elektronisch` eingesehen oder kopiert (`kopie`) werden?
+    Multiple-Choice-Fragen sind von der Vervielfältigung und von der elektronischen Einsicht ausgenommen; ein Recht
+    auf elektronische Einsicht in andere Unterlagen nennt Abs 5 nicht (`offen`). -/
+def zugangZuUnterlage (multipleChoice elektronisch kopie : Bool) : Wertung :=
+  if multipleChoice && (elektronisch || kopie) then .nein
+  else if elektronisch then .offen
+  else .ja
 
 /-- **Satz (Allaussage):** Die Einsicht vor Ort ohne Kopie steht auch bei Multiple-Choice-Fragen offen. -/
-theorem einsicht_vor_ort (mc : Bool) : zugangZuUnterlage mc false false = true := by
+theorem einsicht_vor_ort (mc : Bool) : zugangZuUnterlage mc false false = .ja := by
   cases mc <;> rfl
 
 theorem beispiel_einsicht :
-    einsichtRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ = .ja ∧ einsichtRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ = .nein ∧
-    einsichtRechtzeitig ⟨2027, 1, 17⟩ ⟨2027, 7, 19⟩ = .offen ∧
-    zugangZuUnterlage true true false = false ∧ zugangZuUnterlage true false true = false ∧
-    zugangZuUnterlage false true true = true := by decide +kernel
+    einsichtRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ = some .ja ∧
+    einsichtRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ = some .nein ∧
+    einsichtRechtzeitig ⟨2027, 1, 17⟩ ⟨2027, 7, 19⟩ = some .offen ∧
+    einsichtRechtzeitig ⟨2017, 9, 30⟩ ⟨2018, 5, 2⟩ = none ∧
+    einsichtRechtzeitig ⟨2017, 10, 1⟩ ⟨2018, 1, 2⟩ = some .ja ∧
+    einsichtRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = none ∧
+    zugangZuUnterlage true true false = .nein ∧ zugangZuUnterlage true false true = .nein ∧
+    zugangZuUnterlage false true true = .offen ∧ zugangZuUnterlage false false true = .ja := by decide +kernel
 
 /-! ## § 46 Abs 5 und 7: Zeugnisfrist und Studienerfolgsnachweis -/
 
 /-- § 46 Abs 5 Satz 1 HG: Spätester Tag für das Zeugnis (vier Wochen nach der Leistung). -/
 def zeugnisSpaetestens (leistung : Datum) : Datum := Datum.plusTage leistung 28
 
-/-- § 46 Abs 5 HG: Ist ein am Tag `ausgestellt` ausgestelltes Zeugnis fristgerecht? Bis zum 28. Tag `ja`; an einem
-    freien Endtag bis zum nächsten Werktag `offen` (die Ausstellung ist keine Verfahrenshandlung einer Partei). -/
-def zeugnisRechtzeitig (leistung ausgestellt : Datum) : Wertung := bisStichtag (zeugnisSpaetestens leistung) ausgestellt
+/-- § 46 Abs 5 HG: Ist ein am Tag `ausgestellt` ausgestelltes Zeugnis innerhalb der Höchstfrist von vier Wochen?
+    Bis zum 28. Tag `ja`; an einem freien Endtag bis zum nächsten Werktag `offen` (die Ausstellung ist keine
+    Verfahrenshandlung einer Partei). Das Gebot „unverzüglich“ prüft die Funktion nicht. `none` bei Ausstellung vor der
+    Leistung. -/
+def zeugnisInHoechstfrist (leistung ausgestellt : Datum) : Option Wertung :=
+  if Datum.lt ausgestellt leistung then none else some (bisStichtag (zeugnisSpaetestens leistung) ausgestellt)
 
 theorem beispiel_zeugnis :
-    zeugnisRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = .ja ∧ zeugnisRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = .nein ∧
-    zeugnisRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 2, 8⟩ = .offen := by decide +kernel
+    zeugnisInHoechstfrist ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja ∧
+    zeugnisInHoechstfrist ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein ∧
+    zeugnisInHoechstfrist ⟨2027, 1, 9⟩ ⟨2027, 2, 8⟩ = some .offen ∧
+    zeugnisInHoechstfrist ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ = none := by decide +kernel
 
 /-- § 46 Abs 7 HG: Anspruch ausländischer Studierender auf einen Studienerfolgsnachweis, ab dem zweiten
     Studienjahr, auf Antrag, mit mindestens 16 ECTS-Punkten oder 8 Semesterwochenstunden positiv im
@@ -518,5 +631,18 @@ theorem zu_wenig_kein_nachweis (a b : Bool) (j e s : Nat) (he : e < 16) (hs : s 
 example : studienerfolgsnachweis true true 2 16 0 = true ∧ studienerfolgsnachweis true true 2 0 8 = true ∧
     studienerfolgsnachweis true true 2 15 7 = false ∧ studienerfolgsnachweis true true 1 30 0 = false ∧
     studienerfolgsnachweis false true 2 30 0 = false ∧ studienerfolgsnachweis true false 2 30 0 = false := by decide
+
+/-- Grenzfälle: die Stichtage selbst, ein Antrag am ersten möglichen Tag, die zweite Wiederholung des Praktikums nur
+    mit Antrag und Nachweisen, die alten zwei Wochen (bis 15. März 2021). -/
+theorem beispiel_grenzen_ph :
+    praktikumWiederholbarAm ⟨2027, 1, 11⟩ 2 .ja true true = some .ja ∧
+    praktikumWiederholbarAm ⟨2027, 1, 11⟩ 2 .ja true false = some .nein ∧
+    praktikumWiederholbarAm ⟨2027, 1, 11⟩ 2 .ja false true = some .nein ∧
+    praktikumAntragRechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 10, 1⟩ = some true ∧
+    antragsfristEnde44 ⟨2021, 3, 1⟩ = ⟨2021, 3, 15⟩ ∧
+    antrag44Rechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = some .ja ∧
+    aufzuheben ⟨true, .erloschenZ3, .ja, .ja, .ja, ⟨2022, 10, 1⟩, ⟨2022, 10, 3⟩⟩ = some .ja ∧
+    einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = some .ja ∧
+    zeugnisInHoechstfrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.HG.Pruefungen

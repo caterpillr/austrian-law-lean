@@ -2466,7 +2466,7 @@
 | [`HeizKG/Verhaeltnis.lean`](AustrianLawLean/HeizKG/Verhaeltnis.lean) | § 4 HeizKG, § 24 Abs 1 MRG, § 32 Abs 3 WEG, OGH RS0108142 | `heizkg_geht_vor`, `altfall_ohne_vereinbarung`, `ohne_heizkg_nie_heizkg`, `wegbeschluss_aendert_heizkg_nicht` |
 | [`HeizKG/WechselGrundbuch.lean`](AustrianLawLean/HeizKG/WechselGrundbuch.lean) | §§ 14, 15 HeizKG | `wechsel_in_der_periode`, `schluessel_grundbuch_beispiele` |
 | [`HG/Anerkennung.lean`](AustrianLawLean/HG/Anerkennung.lean) | §§ 52 Abs 8, 56 HG | `hoechstausmass_monoton`, `pauschalHoechstmass_monoton`, `entscheidungsfrist_nicht_frueher` |
-| [`HG/Beitrag.lean`](AustrianLawLean/HG/Beitrag.lean) | §§ 69, 70, 71 HG | `grenze_zwei_semester`, `mehrfach_nur_einmal`, `studienbeihilfe_genuegt`, `z6_z7_nur_abs1` |
+| [`HG/Beitrag.lean`](AustrianLawLean/HG/Beitrag.lean) | §§ 69, 70, 71 HG, § 4 Studienbeitragsverordnung | `grenze_zwei_semester`, `mehrfach_nur_einmal`, `studienbeihilfe_genuegt`, `stubei_fristen` |
 | [`HG/Beurlaubung.lean`](AustrianLawLean/HG/Beurlaubung.lean) | §§ 36, 52, 58, 59, 61 HG | `wehrdienst_nicht_waehrend`, `wartezeit_grenzen`, `eigene_kuendigung_alt_neu`, `zeitablauf_nie` |
 | [`HG/Erloeschen.lean`](AustrianLawLean/HG/Erloeschen.lean) | §§ 44, 55, 59, 63a HG | `erloeschenMindest_wie_ug`, `erloeschenMindest_nein_ohne_pflicht`, `erloeschenMindest_monoton_ects`, `rechtzeitig_gdw_beide`, `aufhebungsfrist_nicht_frueher` |
 | [`HG/Fristen.lean`](AustrianLawLean/HG/Fristen.lean) | §§ 51, 55, 63a HG | `nachfrist_winter_acht_wochen`, `nachfrist_sommer_tage`, `erloeschen_folgetag_nachfrist`, `zulassungMoeglich_ohne_ausnahme_offen` |

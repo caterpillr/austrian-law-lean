@@ -1,3 +1,5 @@
+import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
@@ -1707,5 +1709,21 @@ theorem jagd_abschussplan_und_liste :
     WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
+
+/-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis
+    Montag, 8. Februar, Antrag wegen des Praktikums bis Montag, 25. Jänner; Einsicht am 9. Juli noch, am 13. Juli nicht mehr. -/
+theorem ph_pruefung_hinweis :
+    HG.Pruefungen.antragsfristEnde44 ⟨2027, 1, 11⟩ = ⟨2027, 2, 8⟩ ∧ HG.Pruefungen.praktikumAntragEnde ⟨2027, 1, 11⟩ = ⟨2027, 1, 25⟩ ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 9⟩ = some .ja ∧
+    HG.Pruefungen.einsichtRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 7, 13⟩ = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu Studienbeitrag und Beurlaubung: Beurlaubung für das Sommersemester 2027 bis Montag, 1. März; Erlass-Antrag bis
+    28. Februar, für das Wintersemester bis 30. September. -/
+theorem ph_studienbeitrag_hinweis :
+    HG.Beurlaubung.rechtzeitig ⟨.erkrankung, .sommer, 2027, ⟨2027, 3, 1⟩, .nein⟩ = .ja ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
+    HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

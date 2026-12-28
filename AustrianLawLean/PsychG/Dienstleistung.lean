@@ -79,19 +79,27 @@ open AustrianLawLean.PsychG.Anerkennung (inkraft hoechstfrist nichtAelterAls)
 /-- § 12h Abs 1 und § 12a Abs 6: rechtmäßige berufsmäßige Ausübung in einem anderen Staat der EU, des EWR oder der
 Schweiz, vorübergehend und vom ausländischen Arbeitsort aus. Für Personen ohne EU-, EWR- oder Schweizer
 Staatsangehörigkeit ist offen, ob die Gleichstellung des § 12a Abs 6 hier gilt. `untersagt`: Die Behörde hat die
-Dienstleistung nach § 12h Abs 6 untersagt. Die Meldung wird gesondert geprüft; `nein` heißt nur, dass § 12h sie nicht trägt.
+Dienstleistung nach § 12h Abs 6 untersagt. `meldung`: ob die Meldepflicht nach § 12h Abs 2 erfüllt ist (`ja` auch, wenn
+keine Meldung nötig ist, etwa ohne vorübergehenden Aufenthalt im Bundesgebiet; siehe `meldungZeitgerecht` und
+`meldungVollstaendig`). Eine Nachprüfung nach § 12h Abs 4 und 5 ist nicht geprüft. `nein` heißt nur, dass § 12h sie
+nicht trägt.
 @key 20008552/p12h/abs1 -/
-def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend vomAuslaendischenArbeitsort untersagt : Bool) :
-    Wertung :=
-  if untersagt || !(rechtmaessigDort && voruebergehend && vomAuslaendischenArbeitsort) then .nein
-  else if staatsangehoerigEwrCh then .ja else .offen
+def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend vomAuslaendischenArbeitsort : Bool)
+    (meldung : Wertung) (untersagt : Bool) : Wertung :=
+  if untersagt || !(rechtmaessigDort && voruebergehend && vomAuslaendischenArbeitsort) || meldung == .nein then .nein
+  else if staatsangehoerigEwrCh then meldung else .offen
 
-example : dienstleistungZulaessig true true true true false = .ja ∧
-    dienstleistungZulaessig false true true true false = .offen ∧
-    dienstleistungZulaessig true false true true false = .nein ∧
-    dienstleistungZulaessig true true false true false = .nein ∧
-    dienstleistungZulaessig true true true false false = .nein ∧
-    dienstleistungZulaessig true true true true true = .nein := by decide
+/-- Ohne Meldung `nein`, bei unbekanntem Stand der Meldung `offen`. -/
+theorem beispiel_dienstleistung :
+    dienstleistungZulaessig true true true true .ja false = .ja ∧
+    dienstleistungZulaessig true true true true .nein false = .nein ∧
+    dienstleistungZulaessig true true true true .offen false = .offen ∧
+    dienstleistungZulaessig false true true true .ja false = .offen ∧
+    dienstleistungZulaessig false true true true .nein false = .nein ∧
+    dienstleistungZulaessig true false true true .ja false = .nein ∧
+    dienstleistungZulaessig true true false true .ja false = .nein ∧
+    dienstleistungZulaessig true true true false .ja false = .nein ∧
+    dienstleistungZulaessig true true true true .ja true = .nein := by decide
 
 /-- § 12h Abs 2 Z 2: die Unterlagen neben der Bescheinigung. -/
 structure Meldung where

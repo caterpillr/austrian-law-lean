@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.HG.Beurlaubung
 
 /-!
 # Hochschulgesetz 2005: Studienbeitrag, Erlass und Erstattung (§§ 69 bis 71 HG)
@@ -8,6 +9,9 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, Hochschulgesetz 2005 (Gesetzesnummer `20004626`,
 BGBl. I Nr. 30/2006). § 69 (`NOR40261661`, in Kraft seit 1. 10. 2024), § 70 (`NOR40237326`), § 71 (`NOR40232450`),
 § 80 (`NOR40282034`).
+
+Studienbeitragsverordnung: Fassung: RIS, § 4 (`NOR40246755`, Gesetzesnummer `20010724`, BGBl. II Nr. 218/2019, in Kraft seit
+1. 10. 2022), abgerufen am 28. Dezember 2026.
 
 Zitate:
 * **§ 69 Abs 1 HG (Auszug):** „haben, wenn sie die vorgesehene Studienzeit“ und „um mehr als zwei Semester
@@ -46,6 +50,19 @@ Zitate:
 * **§ 71 Abs 6 HG (Auszug):** „Über die Befreiung hat das Rektorat binnen vier Wochen ab Antragstellung zu
   entscheiden. Auf die Befreiung besteht kein Rechtsanspruch.“
 
+* **§ 4 Abs 4 Z 1 Studienbeitragsverordnung (Auszug):** „für längstens zwei aufeinander folgende Semester“.
+* **§ 4 Abs 5 Studienbeitragsverordnung:** „Der Antrag auf Erlass des Studienbeitrages ist bis längstens 30. September
+  bzw. 28. oder 29. Februar (letzter Tag vor Beginn des betreffenden Semesters) zu stellen, sofern von der jeweiligen
+  Universität oder Pädagogischen Hochschule keine abweichende Regelung getroffen wird. Werden die Nachweise für den
+  Erlass des Studienbeitrages nicht fristgerecht erbracht, so ist der Studienbeitrag zu entrichten.“
+* **§ 4 Abs 7 Satz 1 Studienbeitragsverordnung:** „Wenn die Nachweise für den Erlass nicht fristgerecht erbracht werden
+  können, kann ein Antrag auf Rückerstattung des Studienbeitrages für das Wintersemester bis 28. oder 29. Februar, ein
+  Antrag auf Rückerstattung des Studienbeitrages für das Sommersemester bis 30. September gestellt werden.“
+* **§ 4 Abs 8 Studienbeitragsverordnung (Auszug):** „Für eine solche Rückerstattung hat daher eine Beurlaubung im
+  Wintersemester bis spätestens 30. November und im Sommersemester bis spätestens 30. April zu erfolgen.“ und „Ein
+  solcher Antrag auf Rückerstattung des Studienbeitrages ist für das Wintersemester bis 28. oder 29. Februar, ein
+  Antrag auf Rückerstattung des Studienbeitrages für das Sommersemester ist bis 30. September zu stellen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
@@ -57,6 +74,9 @@ dem 1. Oktober 2022 (`neuesRechtAb`) und gibt für frühere `none`. Die frühere
 30. 9. 2021) erhöhte den Beitrag in der Nachfrist um 10 vH. § 69 in der Fassung seit 1. Oktober 2024 (BGBl. I
 Nr. 50/2024) nennt die Erweiterungsstudien nach § 38d nicht mehr; das Modell wendet diese Fassung auch auf Semester
 2022 bis 2024 an.
+
+§ 4 Studienbeitragsverordnung in der Fassung `NOR40246755` gilt seit 1. Oktober 2022 (`stubeiAb`); ein Fristende vor
+diesem Tag wird nicht gerechnet (`none`).
 
 ## Rechtsprechung
 
@@ -74,11 +94,16 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
   sagt der Satz nicht (`beitragMehrereStudien` gibt `none`).
 * **Ordentliche Studierende:** `studienbeitrag` setzt für die Kreise des Abs 1 und 2 voraus, dass die Person
   ordentliche Studierende ist.
+* **Fristen der Studienbeitragsverordnung:** Die Anträge sind Handlungen. Zum Ende an einem freien Tag sagt die
+  Verordnung nichts: bis zum genannten Tag `ja`, bis zum nächsten Werktag `offen`, danach `nein` (`bisStichtag`).
+  Ebenso der Tag, bis zu dem nach Abs 8 die Beurlaubung erfolgen muss. Eine abweichende Regelung der Hochschule
+  (Abs 5) ist Eingabe (`Hochschulregel`); ist nicht bekannt, ob es sie gibt, steht `offen`.
 * **Ein Hinderungszeitraum (Z 6):** `Hinderung` ist ein zusammenhängender Zeitraum; ob mehrere Zeiträume zusammenzählen,
   sagt der Text nicht.
 * **„Mehr als zwei Monate“:** Der Hinderungszeitraum `beginn` bis `ende` (beide Tage mitgezählt) ist länger als zwei
   Monate, wenn `ende` frühestens auf dem Tag liegt, der zwei Monate nach dem Beginn folgt (`Datum.plusMonate`).
-  Gibt es diesen Tag nicht (Beginn 31. Juli), sind die zwei Monate mit dem Monatsletzten (30. September) gerade voll.
+  Gibt es diesen Tag nicht (Beginn 31. Juli, Ende Monat September), ist der Monatsletzte als Ende ein Grenzfall, bei
+  dem beide Zählweisen vertretbar sind: `offen`.
 * **„Insbesondere“:** Die Liste der Erlassgründe ist nicht abschließend; ohne genannten Grund steht `offen`, nicht
   `nein`.
 * **Befreiungsantrag (Abs 6):** Die vier Wochen ab Antragstellung werden ohne Verschiebung als Lesart gerechnet; an
@@ -93,7 +118,11 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
 ## Nicht modelliert
 
 * Wer im Einzelnen zu den Personengruppen nach der Personengruppenverordnung gehört (Eingabe `Gruppe`).
-* § 69 Abs 4 Satz 2 und Abs 5 (Einhebung, Aufteilung zwischen den Einrichtungen), Abs 6 (Studienbeitragsverordnung).
+* § 69 Abs 4 Satz 2 und Abs 5 (Einhebung, Aufteilung zwischen den Einrichtungen), Abs 6 (Ermächtigung zur
+  Studienbeitragsverordnung).
+* Die Studienbeitragsverordnung außer § 4 Abs 4, 5, 7 und 8 (Nachweise, Aufbewahrung, Verfahren); die abweichenden
+  Regeln der Hochschulen im Einzelnen (Eingabe).
+* Ob eine Wiedereinsetzung gegen die Versäumung dieser Fristen möglich ist.
 * § 71 Abs 1 Z 4 und 5 im Einzelnen (Abkommen und Staatenliste): Eingaben. § 71 Abs 2 (Antragsverfahren), Abs 5a
   (Rückerstattung nach der Vereinbarung über die Studienleistung).
 * Der Studierendenbeitrag nach dem HSG 2014.
@@ -102,12 +131,14 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 69, 70, 71 HG | `grenze_zwei_semester`, `mehrfach_nur_einmal`, `studienbeihilfe_genuegt`, `z6_z7_nur_abs1`
+-- Modultabelle: §§ 69, 70, 71 HG, § 4 Studienbeitragsverordnung | `grenze_zwei_semester`, `mehrfach_nur_einmal`, `studienbeihilfe_genuegt`, `stubei_fristen`
 
 namespace AustrianLawLean.HG.Beitrag
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.HG.Fristen (Semesterart bisStichtag)
+open AustrianLawLean.HG.Beurlaubung (semesterEnde)
 
 /-- Erstes Semester, für das das Modell rechnet (Studienjahr 2022/23, § 80 Abs 20 Z 4 HG). -/
 def neuesRechtAb : Datum := ⟨2022, 10, 1⟩
@@ -235,10 +266,12 @@ example : lehrgangsbeitragFrei true true = .ja ∧ lehrgangsbeitragFrei true fal
 
 /-- § 71 Abs 1 Z 6 HG: Ist der Hinderungszeitraum länger als zwei Monate? Annahme: Der Zeitraum liegt in einem
     Semester (Z 6 gilt „für Semester“); ein Zeitraum über die Semestergrenze ist je Semester getrennt einzugeben.
-    Fehlt der Tag des Beginns im Endmonat, enden die zwei Monate mit dessen letztem Tag. -/
-def mehrAlsZweiMonate (beginn ende : Datum) : Bool :=
+    Fehlt der Tag des Beginns im Endmonat und endet der Zeitraum an dessen letztem Tag, steht `offen`. -/
+def mehrAlsZweiMonate (beginn ende : Datum) : Wertung :=
   let folgetag := Datum.plusMonate beginn 2
-  if folgetag.tag < beginn.tag then Datum.lt folgetag ende else Datum.le folgetag ende
+  if folgetag.tag < beginn.tag then
+    if Datum.lt ende folgetag then .nein else if Datum.le ende folgetag then .offen else .ja
+  else .ofBool (Datum.le folgetag ende)
 
 /-- Grund und Zeitraum einer Hinderung (Z 6). -/
 structure Hinderung where
@@ -276,7 +309,7 @@ def erlassZ6 (l : Erlasslage) : Wertung :=
   match l.hinderung with
   | none => .nein
   | some h =>
-    if l.gruppe.abs1 && mehrAlsZweiMonate h.beginn h.ende then h.grundGegeben.und h.nachgewiesen else .nein
+    if l.gruppe.abs1 then (mehrAlsZweiMonate h.beginn h.ende).und (h.grundGegeben.und h.nachgewiesen) else .nein
 
 /-- § 71 Abs 1 Z 7 HG: mindestens 50 % festgestellte Behinderung, nur für den Personenkreis des § 69 Abs 1. -/
 def erlassZ7 (l : Erlasslage) : Wertung :=
@@ -308,8 +341,11 @@ theorem z6_z7_nur_abs1 (l : Erlasslage) (h : l.gruppe.abs1 = false) : erlassZ6 l
 /-- Beispiele: genau zwei Monate (1. März bis 30. April) sind nicht „mehr“, bis 1. Mai schon; 50 % Behinderung genügt,
     49 % nicht; Studienbeihilfe genügt; ohne Grund `offen`. -/
 theorem beispiel_erlass :
-    mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = false ∧ mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = true ∧
-    mehrAlsZweiMonate ⟨2027, 7, 31⟩ ⟨2027, 9, 30⟩ = false ∧ mehrAlsZweiMonate ⟨2027, 7, 30⟩ ⟨2027, 9, 30⟩ = true ∧
+    mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = .nein ∧ mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = .ja ∧
+    mehrAlsZweiMonate ⟨2027, 7, 31⟩ ⟨2027, 9, 29⟩ = .nein ∧ mehrAlsZweiMonate ⟨2027, 7, 31⟩ ⟨2027, 9, 30⟩ = .offen ∧
+    mehrAlsZweiMonate ⟨2027, 7, 31⟩ ⟨2027, 10, 1⟩ = .ja ∧ mehrAlsZweiMonate ⟨2027, 7, 30⟩ ⟨2027, 9, 30⟩ = .ja ∧
+    mehrAlsZweiMonate ⟨2026, 12, 29⟩ ⟨2027, 2, 28⟩ = .offen ∧ mehrAlsZweiMonate ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    mehrAlsZweiMonate ⟨2027, 8, 1⟩ ⟨2027, 9, 30⟩ = .nein ∧
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, none, some 50, false⟩ = .ja ∧
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, none, some 49, false⟩ = .offen ∧
     zuErlassen ⟨true, .drittstaatStudierendenTitel, .nein, .nein, .nein, none, some 80, false⟩ = .offen ∧
@@ -326,17 +362,126 @@ theorem beispiel_erlass :
     oder 2) erlassen wurde und im Semester keine Studien oder Praxiszeiten im Ausland absolviert wurden. -/
 def nachzuzahlen (erlassenWegenAusland imAuslandStudiert : Bool) : Bool := erlassenWegenAusland && !imAuslandStudiert
 
+/-- Ergebnis der Prüfung nach § 71 Abs 4. -/
+inductive Nachforderung where
+  /-- Der doppelte Studienbeitrag ist zu entrichten (Betrag in Cent). -/
+  | doppelt (cent : Nat)
+  /-- Abs 4 greift nicht; ob sonst etwas zu zahlen ist, ist damit nicht gesagt. -/
+  | nichtNachAbs4
+  /-- Offen, weil nicht bekannt ist, ob der Erlass schuldhaft veranlasst oder erschlichen wurde. -/
+  | offen
+  deriving DecidableEq
+
 /-- § 71 Abs 4 HG: Wurde der Erlass durch unvollständige oder unwahre Angaben schuldhaft veranlasst oder erschlichen,
-    ist der doppelte Studienbeitrag zu entrichten (Betrag in Cent). Sonst sagt Abs 4 nichts (`none`). -/
-def nachforderungCent (beitrag : Nat) (schuldhaftVeranlasst : Wertung) : Option Nat :=
+    ist der doppelte Studienbeitrag zu entrichten. -/
+def nachforderung (beitrag : Nat) (schuldhaftVeranlasst : Wertung) : Nachforderung :=
   match schuldhaftVeranlasst with
-  | .ja => some (2 * beitrag)
-  | .nein => none
-  | .offen => none
+  | .ja => .doppelt (2 * beitrag)
+  | .nein => .nichtNachAbs4
+  | .offen => .offen
 
 example : nachzuzahlen true false = true ∧ nachzuzahlen true true = false ∧ nachzuzahlen false false = false ∧
-    nachforderungCent beitragCent .ja = some 72672 ∧ nachforderungCent beitragCent .nein = none ∧
-    nachforderungCent beitragCent .offen = none := by decide
+    nachforderung beitragCent .ja = .doppelt 72672 ∧ nachforderung beitragCent .nein = .nichtNachAbs4 ∧
+    nachforderung beitragCent .offen = .offen := by decide
+
+/-! ## Studienbeitragsverordnung § 4: Fristen und Dauer des Erlasses -/
+
+/-- Geltungsbeginn der Fassung von § 4 Studienbeitragsverordnung (`NOR40246755`). -/
+def stubeiAb : Datum := ⟨2022, 10, 1⟩
+
+/-- Die Fristen des § 4 Studienbeitragsverordnung. -/
+inductive StubeiFrist where
+  /-- Abs 5: Antrag auf Erlass, letzter Tag vor Beginn des Semesters. -/
+  | erlassAntrag
+  /-- Abs 8 Satz 2: letzter Tag, an dem die Beurlaubung für eine Rückerstattung erfolgen muss. -/
+  | beurlaubungBis
+  /-- Abs 7 und Abs 8 Satz 3: Antrag auf Rückerstattung. -/
+  | rueckerstattungAntrag
+  deriving DecidableEq
+
+/-- § 4 Abs 5, 7 und 8 Studienbeitragsverordnung: letzter Tag der Frist für das Semester, das im Kalenderjahr `j`
+    beginnt. `none` für Fristenden vor dem 1. Oktober 2022 (frühere Fassung nicht gelesen). -/
+def stubeiFristEnde (f : StubeiFrist) (s : Semesterart) (j : Nat) : Option Datum :=
+  let ende : Datum := match f, s with
+    | .erlassAntrag, .winter => ⟨j, 9, 30⟩
+    | .erlassAntrag, .sommer => ⟨j, 2, Datum.tageImMonat j 2⟩
+    | .beurlaubungBis, .winter => ⟨j, 11, 30⟩
+    | .beurlaubungBis, .sommer => ⟨j, 4, 30⟩
+    | .rueckerstattungAntrag, s => semesterEnde s j
+  if Datum.lt ende stubeiAb then none else some ende
+
+/-- Die Fristen für das Wintersemester 2026/27 und das Sommersemester 2027 (28. Februar 2027 ist ein Sonntag), für das
+    Schaltjahr 2028 der 29. Februar, und davor `none`. -/
+theorem stubei_fristen :
+    stubeiFristEnde .erlassAntrag .winter 2026 = some ⟨2026, 9, 30⟩ ∧
+    stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
+    stubeiFristEnde .erlassAntrag .sommer 2028 = some ⟨2028, 2, 29⟩ ∧
+    stubeiFristEnde .rueckerstattungAntrag .winter 2027 = some ⟨2028, 2, 29⟩ ∧
+    stubeiFristEnde .rueckerstattungAntrag .winter 2026 = some ⟨2027, 2, 28⟩ ∧
+    stubeiFristEnde .rueckerstattungAntrag .sommer 2027 = some ⟨2027, 9, 30⟩ ∧
+    stubeiFristEnde .beurlaubungBis .winter 2026 = some ⟨2026, 11, 30⟩ ∧
+    stubeiFristEnde .beurlaubungBis .sommer 2027 = some ⟨2027, 4, 30⟩ ∧
+    stubeiFristEnde .erlassAntrag .winter 2022 = none ∧
+    stubeiFristEnde .beurlaubungBis .sommer 2022 = none := by decide
+
+/-- § 4 Abs 5 Studienbeitragsverordnung: die abweichende Regelung der Hochschule zum Antrag auf Erlass. -/
+inductive Hochschulregel where
+  /-- Keine abweichende Regelung. -/
+  | keine
+  /-- Die Hochschule nennt einen anderen letzten Tag. -/
+  | bis (letzterTag : Datum)
+  /-- Nicht bekannt. -/
+  | nichtBekannt
+
+/-- § 4 Abs 5 Studienbeitragsverordnung: Ist der Antrag auf Erlass am Tag `antrag` rechtzeitig? Sonst ist der Beitrag
+    zu entrichten. -/
+def erlassAntragRechtzeitig (regel : Hochschulregel) (s : Semesterart) (j : Nat) (antrag : Datum) : Option Wertung :=
+  (stubeiFristEnde .erlassAntrag s j).map fun ende => match regel with
+    | .keine => bisStichtag ende antrag
+    | .bis t => bisStichtag t antrag
+    | .nichtBekannt => .offen
+
+/-- § 4 Abs 7 und 8 Studienbeitragsverordnung: Ist der Antrag auf Rückerstattung am Tag `antrag` rechtzeitig? -/
+def rueckerstattungAntragRechtzeitig (s : Semesterart) (j : Nat) (antrag : Datum) : Option Wertung :=
+  (stubeiFristEnde .rueckerstattungAntrag s j).map fun ende => bisStichtag ende antrag
+
+/-- Sommersemester 2027: Der Erlass wird bis 28. Februar (Sonntag, daher am 1. März offen) beantragt, die
+    Rückerstattung bis 30. September. -/
+theorem beispiel_antragsfristen :
+    erlassAntragRechtzeitig .keine .sommer 2027 ⟨2027, 2, 28⟩ = some .ja ∧
+    erlassAntragRechtzeitig .keine .sommer 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    erlassAntragRechtzeitig .keine .sommer 2027 ⟨2027, 3, 2⟩ = some .nein ∧
+    erlassAntragRechtzeitig (.bis ⟨2027, 3, 31⟩) .sommer 2027 ⟨2027, 3, 31⟩ = some .ja ∧
+    erlassAntragRechtzeitig .nichtBekannt .sommer 2027 ⟨2027, 2, 1⟩ = some .offen ∧
+    erlassAntragRechtzeitig .keine .winter 2022 ⟨2022, 9, 1⟩ = none ∧
+    rueckerstattungAntragRechtzeitig .sommer 2027 ⟨2027, 9, 30⟩ = some .ja ∧
+    rueckerstattungAntragRechtzeitig .sommer 2027 ⟨2027, 10, 1⟩ = some .nein ∧
+    rueckerstattungAntragRechtzeitig .winter 2027 ⟨2028, 2, 29⟩ = some .ja ∧
+    rueckerstattungAntragRechtzeitig .winter 2027 ⟨2028, 3, 1⟩ = some .nein := by decide +kernel
+
+/-- Die Ziffern des § 71 Abs 1. -/
+inductive Erlassziffer where
+  | z1 | z2 | z4 | z5 | z6 | z7 | z8
+  deriving DecidableEq
+
+/-- § 4 Abs 4 Studienbeitragsverordnung: für wie viele aufeinander folgende Semester höchstens kann der Erlass auf einmal
+    gewährt werden? `none` heißt für die gesamte Studiendauer (Z 7, Behinderung). -/
+def erlassHoechstensSemester : Erlassziffer → Option Nat
+  | .z6 | .z8 => some 2
+  | .z7 => none
+  | .z1 | .z2 | .z4 | .z5 => some 1
+
+example : erlassHoechstensSemester .z6 = some 2 ∧ erlassHoechstensSemester .z8 = some 2 ∧
+    erlassHoechstensSemester .z7 = none ∧ erlassHoechstensSemester .z1 = some 1 ∧
+    erlassHoechstensSemester .z2 = some 1 ∧ erlassHoechstensSemester .z4 = some 1 ∧
+    erlassHoechstensSemester .z5 = some 1 := by decide
+
+/-- Grenzfälle: Ohne den Grund genügt der Nachweis der Dauer nicht; eine eigene Frist der Hochschule (15. Jänner 2027)
+    ersetzt die der Verordnung. -/
+theorem beispiel_grenzen_erlass :
+    erlassZ6 ⟨true, .euEwr, .nein, .nein, .nein, some ⟨⟨2027, 3, 1⟩, ⟨2027, 5, 1⟩, .nein, .ja⟩, none, false⟩ = .nein ∧
+    erlassAntragRechtzeitig (.bis ⟨2027, 1, 15⟩) .sommer 2027 ⟨2027, 1, 15⟩ = some .ja ∧
+    erlassAntragRechtzeitig (.bis ⟨2027, 1, 15⟩) .sommer 2027 ⟨2027, 1, 20⟩ = some .nein := by decide +kernel
 
 /-! ## § 71 Abs 5 und 6: Beurlaubung und Befreiung -/
 
@@ -346,24 +491,38 @@ def mitBeurlaubung (beitrag : Nat) (beurlaubt : Bool) : Nat := if beurlaubt then
 /-- Wer beurlaubt ist, zahlt nichts (ausgewiesen: entfaltet nur `mitBeurlaubung`). -/
 theorem beurlaubt_kein_beitrag (b : Nat) : mitBeurlaubung b true = 0 := rfl
 
-/-- § 71 Abs 5 Satz 2 HG: Ist ein bereits bezahlter Beitrag auf Antrag rückzuerstatten? Beurlaubung während des
-    Semesters wegen unvorhergesehenen und unabwendbaren Grundes, und die beurlaubten Vorlesungstage sind mehr als
-    die Hälfte der Vorlesungstage des Semesters (die lehrveranstaltungsfreie Zeit zählt nicht). `none` vor dem
-    Studienjahr 2022/23 (keine Regel im Modell, siehe Kopf). `some false` heißt nur: nicht nach Abs 5 (Abs 5a ist nicht
-    modelliert). -/
-def rueckerstattung (stichtag : Datum) (unvorhergesehenUnabwendbar waehrendSemester antrag bezahlt : Bool)
-    (tageBeurlaubt tageVorlesung : Nat) : Option Bool :=
-  if Datum.lt stichtag neuesRechtAb then none
-  else some (unvorhergesehenUnabwendbar && waehrendSemester && antrag && bezahlt && decide (tageVorlesung < 2 * tageBeurlaubt))
+/-- § 71 Abs 5 Satz 2 HG mit § 4 Abs 8 Studienbeitragsverordnung: Ist ein bereits bezahlter Beitrag auf Antrag
+    rückzuerstatten? Beurlaubung während des Semesters wegen unvorhergesehenen und unabwendbaren Grundes, die
+    beurlaubten Vorlesungstage sind mehr als die Hälfte der Vorlesungstage (die lehrveranstaltungsfreie Zeit zählt
+    nicht), die Beurlaubung ist bis 30. November bzw. 30. April erfolgt (`beurlaubtAm`) und der Antrag (`antrag`,
+    `none`: keiner gestellt) bis Semesterende. `none` für Semester, deren Fristen vor dem 1. Oktober 2022 liegen.
+    `some .nein` heißt nur: nicht nach Abs 5 (Abs 5a ist nicht modelliert). -/
+def rueckerstattung (s : Semesterart) (j : Nat) (unvorhergesehenUnabwendbar waehrendSemester bezahlt : Bool)
+    (beurlaubtAm : Datum) (antrag : Option Datum) (tageBeurlaubt tageVorlesung : Nat) : Option Wertung :=
+  (stubeiFristEnde .beurlaubungBis s j).bind fun beurlaubtBis =>
+  (stubeiFristEnde .rueckerstattungAntrag s j).map fun antragBis =>
+    match antrag with
+    | none => .nein
+    | some a =>
+      (Wertung.ofBool (unvorhergesehenUnabwendbar && waehrendSemester && bezahlt &&
+          decide (tageVorlesung < 2 * tageBeurlaubt))).und
+        ((bisStichtag beurlaubtBis beurlaubtAm).und (bisStichtag antragBis a))
 
-/-- **Grenzfall:** genau die Hälfte genügt nicht. -/
-example : rueckerstattung ⟨2027, 3, 1⟩ true true true true 50 100 = some false ∧
-    rueckerstattung ⟨2027, 3, 1⟩ true true true true 51 100 = some true ∧
-    rueckerstattung ⟨2027, 3, 1⟩ false true true true 80 100 = some false ∧
-    rueckerstattung ⟨2027, 3, 1⟩ true false true true 80 100 = some false ∧
-    rueckerstattung ⟨2027, 3, 1⟩ true true false true 80 100 = some false ∧
-    rueckerstattung ⟨2027, 3, 1⟩ true true true false 80 100 = some false ∧
-    rueckerstattung ⟨2022, 9, 30⟩ true true true true 80 100 = none := by decide
+/-- **Grenzfälle** (Sommersemester 2027): genau die Hälfte genügt nicht; die Beurlaubung nach dem 30. April (Freitag; 3.
+    Mai Montag) und der Antrag nach dem 30. September (Donnerstag) schließen aus. -/
+theorem beispiel_rueckerstattung :
+    rueckerstattung .sommer 2027 true true true ⟨2027, 4, 1⟩ (some ⟨2027, 4, 2⟩) 50 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true true true ⟨2027, 4, 1⟩ (some ⟨2027, 4, 2⟩) 51 100 = some .ja ∧
+    rueckerstattung .sommer 2027 false true true ⟨2027, 4, 1⟩ (some ⟨2027, 4, 2⟩) 80 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true false true ⟨2027, 4, 1⟩ (some ⟨2027, 4, 2⟩) 80 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true true false ⟨2027, 4, 1⟩ (some ⟨2027, 4, 2⟩) 80 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true true true ⟨2027, 4, 1⟩ none 80 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true true true ⟨2027, 4, 30⟩ (some ⟨2027, 9, 30⟩) 80 100 = some .ja ∧
+    rueckerstattung .sommer 2027 true true true ⟨2027, 5, 3⟩ (some ⟨2027, 9, 30⟩) 80 100 = some .nein ∧
+    rueckerstattung .sommer 2027 true true true ⟨2027, 4, 30⟩ (some ⟨2027, 10, 1⟩) 80 100 = some .nein ∧
+    rueckerstattung .winter 2025 true true true ⟨2025, 11, 30⟩ (some ⟨2026, 1, 15⟩) 80 100 = some .ja ∧
+    rueckerstattung .winter 2025 true true true ⟨2025, 12, 1⟩ (some ⟨2026, 1, 15⟩) 80 100 = some .offen ∧
+    rueckerstattung .sommer 2022 true true true ⟨2022, 4, 1⟩ (some ⟨2022, 4, 2⟩) 80 100 = none := by decide +kernel
 
 /-- § 71 Abs 6 Satz 3 HG: Ist die am Tag `entschieden` getroffene Entscheidung über die Befreiung innerhalb der
     vier Wochen ab dem Antrag? Bis zum 28. Tag `ja`; an einem freien Endtag bis zum nächsten Werktag `offen`, danach

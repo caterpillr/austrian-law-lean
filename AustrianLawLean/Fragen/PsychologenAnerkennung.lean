@@ -30,7 +30,8 @@ ist nicht anerkannt, und die Vorschreibung ist verhältnismäßig. Wird die Aner
 theorem frage_ausgleich :
     massnahmeNoetig ⟨.ja, false, .nein, .nein, .ja⟩ = .ja ∧ wahlrechtAntragsteller .d = some true := by decide
 
-/-- **Frage:** Sie sind zweimal durch die Eignungsprüfung gefallen. Dürfen Sie noch einmal antreten?
+/-- **Frage:** Sie sind zweimal durch die Eignungsprüfung für die Anerkennung in Österreich gefallen. Dürfen Sie
+noch einmal antreten?
     **Antwort:** Ja. Nach dem dritten Fehlversuch ist Schluss. -/
 theorem frage_dritter_antritt : weitererAntrittZulaessig 2 = true ∧ weitererAntrittZulaessig 3 = false := by decide
 
@@ -38,17 +39,17 @@ theorem frage_dritter_antritt : weitererAntrittZulaessig 2 = true ∧ weitererAn
 entschieden haben?
     **Antwort:** Ja. Die Entscheidung hat binnen vier Monaten zu erfolgen, also bis 2. Juni 2026; am 3. Juni ist die
 Frist vorbei. -/
-theorem frage_vier_monate :
+theorem frage_vier_monate_plg12 :
     entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 2⟩ = some .ja ∧
       entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 3⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Sie haben die Ausgleichsmaßnahme bestanden, stehen aber noch nicht in der Berufsliste. Dürfen Sie
-als Klinische Psychologin arbeiten?
+/-- **Frage:** Sie haben die Ausgleichsmaßnahme bestanden, stehen aber noch nicht in der österreichischen
+Berufsliste. Dürfen Sie in Österreich als Klinische Psychologin arbeiten?
     **Antwort:** Nein. Die Berechtigung entsteht erst mit der Eintragung. -/
 theorem frage_ohne_eintragung : entstehungNachAnerkennung true true true false = false := by decide
 
-/-- **Frage:** Ihr Strafregisterauszug ist am 2. März 2026 ausgestellt. Reicht er noch, wenn Sie ihn am 10. Juni 2026
-vorlegen?
+/-- **Frage:** Ihr Strafregisterauszug ist am 2. März 2026 ausgestellt. Reicht er für den Antrag auf Anerkennung in
+Österreich noch, wenn Sie ihn am 10. Juni 2026 vorlegen?
     **Antwort:** Nein. Er darf bei der Vorlage nicht älter als drei Monate sein. -/
 theorem frage_alter_auszug : strafregisterAktuell ⟨2026, 3, 2⟩ ⟨2026, 6, 10⟩ = some .nein := by decide +kernel
 
