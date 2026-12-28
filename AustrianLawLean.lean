@@ -2470,6 +2470,7 @@ import AustrianLawLean.Fragen.NationalratswahlBehoerden
 import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
+import AustrianLawLean.Fragen.NoeVaterKarenzurlaub
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
@@ -4346,6 +4347,7 @@ import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
+import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
