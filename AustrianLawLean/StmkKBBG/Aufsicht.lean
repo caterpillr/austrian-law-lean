@@ -25,7 +25,7 @@ volljährige Personen zu sein.“
 ## Geltungsbeginn
 
 § 23 gilt seit dem 14. September 2020 (§ 69 Abs 1), seither nach § 69a nicht geändert. Vorher galt das Gesetz LGBl. Nr. 22/2000
-(§ 70 Abs 1); dafür antworten die Funktionen `none`.
+(§ 70 Abs 1); dafür antworten die Funktionen mit Stichtag `none`; `zaehlt` prüft nur Alter und Eigenberechtigung.
 
 ## Lesarten
 
@@ -123,10 +123,11 @@ def ausnahme (l : Kindergartenlage) : Wertung :=
   else .nein
 
 /-- § 23 Abs 3: Reichen `personen` zählbare Aufsichtspersonen? `none` vor dem 14. September 2020. Die Ausnahme für
-Kindergärten kann die Schlüssel ersetzen.
+Kindergärten kann die Schlüssel ersetzen. Nennt die Kindergartenlage mehr Betreuungspersonen, als `personen` insgesamt
+zählt, ist die Eingabe widersprüchlich (`none`).
 @key 20001503/p23/abs3/satz1 -/
 def aufsichtReicht (stichtag : Datum) (k : Kinder) (personen : Nat) (l : Kindergartenlage) : Option Befund :=
-  if Datum.lt stichtag ⟨2020, 9, 14⟩ then none
+  if Datum.lt stichtag ⟨2020, 9, 14⟩ || (l.kindergarten && decide (personen < l.personal)) then none
   else if noetigOben k ≤ personen ∨ ausnahme l = .ja then some .reicht
   else if personen < noetigUnten k ∧ ausnahme l = .nein then some .zuWenig
   else some .offen
@@ -178,20 +179,22 @@ theorem stmk_aufsicht_kindergartenausnahme :
     aufsichtReicht beispielStichtag ⟨0, 20, 0, 0⟩ 2 (musterSpaziergang .nein) = some .zuWenig ∧
     aufsichtReicht beispielStichtag ⟨0, 20, 0, 0⟩ 2 (musterSpaziergang .offen) = some .offen ∧
     aufsichtReicht beispielStichtag ⟨0, 20, 0, 0⟩ 1 { musterSpaziergang .ja with personal := 1 } = some .zuWenig ∧
+    aufsichtReicht beispielStichtag ⟨0, 20, 0, 0⟩ 1 (musterSpaziergang .ja) = none ∧
     ausnahme { musterSpaziergang .ja with regelmaessig := false } = .nein ∧
     ausnahme { musterSpaziergang .ja with nahbereich := false } = .nein ∧
     ausnahme { musterSpaziergang .ja with kindergarten := false } = .nein ∧
     ausnahme { musterSpaziergang .ja with gruppen := 2 } = .nein := by
   decide
 
-/-- Für alle Kinderzahlen: Mit so vielen zählbaren Personen, wie die obere Rechnung verlangt, reicht die Aufsicht ab dem
+/-- Für alle Kinderzahlen außerhalb eines Kindergartens: Mit so vielen zählbaren Personen, wie die obere Rechnung verlangt, reicht die Aufsicht ab dem
 14. September 2020. -/
 theorem genug_reicht (stichtag : Datum) (h : Datum.lt stichtag ⟨2020, 9, 14⟩ = false) (k : Kinder) (p : Nat)
-    (l : Kindergartenlage) (hp : noetigOben k ≤ p) : aufsichtReicht stichtag k p l = some .reicht := by
-  simp [aufsichtReicht, h, hp]
+    (l : Kindergartenlage) (hl : l.kindergarten = false) (hp : noetigOben k ≤ p) :
+    aufsichtReicht stichtag k p l = some .reicht := by
+  simp [aufsichtReicht, h, hl, hp]
 
 example : aufsichtReicht beispielStichtag ⟨2, 6, 10, 2⟩ 4 musterOhneAusnahme = some .reicht :=
-  genug_reicht _ (by decide) _ _ _ (by decide)
+  genug_reicht _ (by decide) _ _ _ rfl (by decide)
 
 /-- Wer zählt: eine eigenberechtigte Mutter zählt ab dem 18. Geburtstag, am Tag davor nicht, die Kinderbetreuerin immer. -/
 theorem stmk_aufsicht_wer_zaehlt :

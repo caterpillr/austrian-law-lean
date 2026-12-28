@@ -43,10 +43,10 @@ theorem frage_vormerken :
 
 open AustrianLawLean.StmkKBBG.Aufnahme in
 /-- **Frage:** Zwei Kinder aus dem Einzugsgebiet, eines fünf und eines vier Jahre alt, wollen in denselben steirischen Kindergarten,
-    der nur noch einen Platz hat. Bekommt das fünfjährige Kind Vorrang (§ 28 Abs 2 StKBBG 2019)?
+    der nur noch einen Platz hat und kein Betriebskindergarten ist. Bekommt das fünfjährige Kind Vorrang (§ 28 Abs 2 StKBBG 2019)?
     **Antwort:** Ja. Es steht dem Schuleintritt näher und ist noch nicht schulpflichtig. -/
 theorem frage_vorrang :
-    reihung ⟨true, false, 60⟩ ⟨true, false, 48⟩ = .ersteVor := by
+    reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .ersteVor := by
   decide
 
 open AustrianLawLean.StmkKBBG.Aufnahme in
@@ -62,7 +62,7 @@ open AustrianLawLean.StmkKBBG.Tageseltern in
     Jahre. Darf sie (§ 51 Abs 2 StKBBG 2019)?
     **Antwort:** Ja. Vier Tageskinder und insgesamt sechs Kinder sind erlaubt, solange kein Kind unter drei ist. -/
 theorem frage_tagesmutter :
-    belegungZulaessig ⟨2027, 3, 1⟩ beispielNeu .regel .offen none ⟨4, 2, 0, 0, false⟩ = some .ja := by
+    belegungZulaessig ⟨2027, 3, 1⟩ beispielNeu .regel .offen none false ⟨4, 2, 0, 0, false, 6, 0⟩ = some .ja := by
   decide
 
 open AustrianLawLean.StmkKBBG.Tageseltern in

@@ -37,14 +37,15 @@ Kind gefunden haben.“
 ## Geltungsbeginn
 
 §§ 27a und 33 gelten in der modellierten Fassung seit dem 14. September 2026 (§ 69a Abs 11), §§ 28 und 40 seit dem
-14. September 2020 (§ 69 Abs 1). Für frühere Stichtage antworten die Funktionen `none`; die früheren Fassungen sind nicht
-verglichen.
+14. September 2020 (§ 69 Abs 1). Für frühere Stichtage antworten die Funktionen mit Stichtag `none`; `reihung` hat keinen Stichtag. Die früheren
+Fassungen sind nicht verglichen.
 
 ## Lesarten
 
 * **„Mehr als drei Monate“.** Ob der Tag, an dem die neue Betreuung genau drei Monate nach der letzten beginnt, schon „mehr“ ist,
   hängt an der Zählung der Monate. Zwischen ‚letzter Betreuungstag plus drei Monate‘ und ‚erster Tag ohne Betreuung plus drei
   Monate‘ antwortet das Modell `offen`.
+* **Vorrang vor Schulpflichtigen.** Siehe `reihung`.
 * **„Können in erster Linie“.** Der Hauptwohnsitz im Gebiet gibt keinen Anspruch auf Vorrang; die Reihung zwischen einem Kind aus
   dem Gebiet und einem anderen ist daher `nichtGeregelt`. Der Vorrang der dem Schuleintritt nächsten, nicht schulpflichtigen
   Kinder gilt unter jenen mit Hauptwohnsitz im Gebiet. Dass er nur unter diesen gilt, ist eine Lesart von „demnach“.
@@ -62,6 +63,7 @@ Entscheidung zu §§ 27a, 28, 33, 40.
 ## Nicht modelliert
 
 * § 28 Abs 2 letzter Satz (Bedachtnahme auf Familie, Geschwister, Wohnung, Masernimpfstatus): Ermessen ohne Rang.
+* § 28 Abs 2 Satz 3: die bevorzugte Berücksichtigung der Kinder eigener Arbeitskräfte.
 * § 28 Abs 3 (Geburtsurkunde, Impfpass, ärztliche Bescheinigung) und Abs 4 (Entscheidung nach Anhörung der Leitung).
 * § 31 Abs 1, 3 und 4 (Pflichten der Eltern beim Bringen, Holen, Zahlen und bei Krankheit).
 * § 40 Abs 2 (Verzeichnis, Information bis November) und Abs 4 (Meldung an die Bezirksverwaltungsbehörde); die Strafe nach
@@ -109,8 +111,8 @@ structure Anmeldung where
   hauptwohnsitzImGebiet : Bool
   /-- Schon schulpflichtig. -/
   schulpflichtig : Bool
-  /-- Alter in Monaten. -/
-  alterMonate : Nat
+  /-- Geburtstag; wer früher geboren ist, steht dem Schuleintritt näher. -/
+  geburt : Datum
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Reihung zweier Kinder. -/
@@ -124,13 +126,17 @@ inductive Rang where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 2: Reihung, wenn nicht alle aufgenommen werden können. Unter Kindern mit Hauptwohnsitz im Gebiet geht das nicht
-schulpflichtige Kind, das dem Schuleintritt näher steht (älter ist), vor; sonst ist nichts angeordnet.
+schulpflichtige Kind, das dem Schuleintritt näher steht (früher geboren ist), vor, auch gegenüber einem schulpflichtigen Kind
+(Lesart von „vorrangig“; die Gegenlesart reiht nur die nicht schulpflichtigen untereinander). Sonst ist nichts angeordnet.
+Angenommen ist, dass die Einrichtung nicht vorwiegend für die Kinder eigener Arbeitskräfte errichtet ist.
 @key 20001503/p28/abs2 -/
 def reihung (a b : Anmeldung) : Rang :=
-  if a.hauptwohnsitzImGebiet && b.hauptwohnsitzImGebiet && !a.schulpflichtig && !b.schulpflichtig then
-    if b.alterMonate < a.alterMonate then .ersteVor
-    else if a.alterMonate < b.alterMonate then .zweiteVor
-    else .nichtGeregelt
+  if !(a.hauptwohnsitzImGebiet && b.hauptwohnsitzImGebiet) then .nichtGeregelt
+  else if !a.schulpflichtig && b.schulpflichtig then .ersteVor
+  else if a.schulpflichtig && !b.schulpflichtig then .zweiteVor
+  else if a.schulpflichtig then .nichtGeregelt
+  else if Datum.lt a.geburt b.geburt then .ersteVor
+  else if Datum.lt b.geburt a.geburt then .zweiteVor
   else .nichtGeregelt
 
 /-- Wie die Einrichtung in den Hauptferien betrieben wird (§ 33). -/
@@ -234,16 +240,18 @@ theorem stmk_vormerkung_grenzen :
     vormerkung ⟨2026, 9, 13⟩ true true false true ⟨2026, 3, 1⟩ ⟨2026, 9, 14⟩ = none := by
   decide
 
-/-- Vorrang unter Kindern aus dem Gebiet: das ältere, noch nicht schulpflichtige Kind; gegenüber auswärtigen oder
-schulpflichtigen Kindern ist nichts angeordnet. -/
+/-- Vorrang unter Kindern aus dem Gebiet: das früher geborene, noch nicht schulpflichtige Kind, auch vor einem
+schulpflichtigen; gegenüber auswärtigen Kindern und unter schulpflichtigen ist nichts angeordnet. -/
 theorem stmk_vorrang :
-    reihung ⟨true, false, 60⟩ ⟨true, false, 48⟩ = .ersteVor ∧
-    reihung ⟨true, false, 48⟩ ⟨true, false, 60⟩ = .zweiteVor ∧
-    reihung ⟨true, false, 60⟩ ⟨true, false, 60⟩ = .nichtGeregelt ∧
-    reihung ⟨false, false, 60⟩ ⟨true, false, 48⟩ = .nichtGeregelt ∧
-    reihung ⟨true, false, 60⟩ ⟨false, false, 48⟩ = .nichtGeregelt ∧
-    reihung ⟨true, true, 90⟩ ⟨true, false, 48⟩ = .nichtGeregelt ∧
-    reihung ⟨true, false, 48⟩ ⟨true, true, 90⟩ = .nichtGeregelt ∧
+    reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .ersteVor ∧
+    reihung ⟨true, false, ⟨2023, 3, 1⟩⟩ ⟨true, false, ⟨2022, 3, 1⟩⟩ = .zweiteVor ∧
+    reihung ⟨true, false, ⟨2022, 3, 2⟩⟩ ⟨true, false, ⟨2022, 3, 1⟩⟩ = .zweiteVor ∧
+    reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2022, 3, 1⟩⟩ = .nichtGeregelt ∧
+    reihung ⟨false, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .nichtGeregelt ∧
+    reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨false, false, ⟨2023, 3, 1⟩⟩ = .nichtGeregelt ∧
+    reihung ⟨true, false, ⟨2023, 3, 1⟩⟩ ⟨true, true, ⟨2019, 3, 1⟩⟩ = .ersteVor ∧
+    reihung ⟨true, true, ⟨2019, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .zweiteVor ∧
+    reihung ⟨true, true, ⟨2019, 3, 1⟩⟩ ⟨true, true, ⟨2018, 3, 1⟩⟩ = .nichtGeregelt ∧
     aufnahmePflicht beispielStichtag true = some true ∧
     aufnahmePflicht beispielStichtag false = some false ∧
     aufnahmePflicht ⟨2020, 9, 13⟩ true = none := by
