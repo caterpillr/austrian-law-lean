@@ -3730,13 +3730,18 @@
 | [`SbgGO/Volksrechte.lean`](AustrianLawLean/SbgGO/Volksrechte.lean) | §§ 11 bis 16 Sbg GdO | `nachfrist_unterschied` |
 | [`SbgGO/Vorstand.lean`](AustrianLawLean/SbgGO/Vorstand.lean) | §§ 39 Abs 1 und 2, 41 Abs 2, 50 SbgGO 2019 | `sbg_nicht_bestaetigt_loest_vertretung_auf`, `sbg_beschluss_braucht_zwei_drittel_aller`, `sbg_vorstehung_ohne_anspruch` |
 | [`SbgGVBG/Aufloesung.lean`](AustrianLawLean/SbgGVBG/Aufloesung.lean) | §§ 114, 116 Abs 2 Z 7, Abs 5, 6, 118, 119 Gem-VBG (Salzburg) | `sbg_ausbildung_monoton`, `sbg_gvbg_sechs_wochen_grenze` |
+| [`SbgGVBG/Bezug.lean`](AustrianLawLean/SbgGVBG/Bezug.lean) | §§ 84, 86, 87 Gem-VBG (Salzburg): Teilmonat, Auszahlungstag, Verjährung | `teilbezug_le`, `februar_dreissigstel` |
 | [`SbgGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean) | §§ 10a, 11 Abs 1 und 2, 116 Abs 1, 117 Gem-VBG (Salzburg) | `sbg_frist_monoton`, `sbg_begruendung_grenze`, `sbg_probezeit_grenze`, `sbg_befristung_grenze` |
 | [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
 | [`SbgGVBG/Freistellung.lean`](AustrianLawLean/SbgGVBG/Freistellung.lean) | §§ 49, 50, 51, 52a, 55, 55a, 55b, 56 Gem-VBG (Salzburg) | `sbg_vorrueckung_voll`, `sbg_begleitung_bis_vierzehn` |
+| [`SbgGVBG/Mandat.lean`](AustrianLawLean/SbgGVBG/Mandat.lean) | §§ 57, 58, 60 Gem-VBG (Salzburg): freie Zeit für politische Funktionen | `zweite_luecke` |
+| [`SbgGVBG/Nebengebuehren.lean`](AustrianLawLean/SbgGVBG/Nebengebuehren.lean) | §§ 92, 94, 104 Gem-VBG (Salzburg): Überstunden, Sonntagsdienst, Jubiläum | `nachtmehrstunde_reform`, `termin_nach_jubilaeum` |
+| [`SbgGVBG/Ruhezeit.lean`](AustrianLawLean/SbgGVBG/Ruhezeit.lean) | §§ 33 bis 36 Gem-VBG (Salzburg): Ruhezeiten, Nachtarbeit, Bereitschaft | `amtsleiter_ohne_ruhezeit`, `verlaengerung_fuellt` |
 | [`SbgGVBG/Teilzeit.lean`](AustrianLawLean/SbgGVBG/Teilzeit.lean) | §§ 24, 27a, 37a, 53 Gem-VBG (Salzburg) | `sbg_meldung_ohne_schwelle`, `sbg_kind_bis_dreissig` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |
 | [`SbgGVBG/Verbrauch.lean`](AustrianLawLean/SbgGVBG/Verbrauch.lean) | §§ 27 Abs 3, 41 Abs 2, 42, 44, 45, 46 Gem-VBG (Salzburg) | `sbg_anordnung_grenze`, `sbg_erkrankung_grenze` |
+| [`SbgGVBG/Vorrueckung.lean`](AustrianLawLean/SbgGVBG/Vorrueckung.lean) | §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten`, `ueberstellung_nicht_niedriger` |
 | [`SbgGVG/Genehmigung.lean`](AustrianLawLean/SbgGVG/Genehmigung.lean) | §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt` |
 | [`SbgGWO/Wahlrecht.lean`](AustrianLawLean/SbgGWO/Wahlrecht.lean) | §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze` |
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
