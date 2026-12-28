@@ -1065,6 +1065,19 @@
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
       "notiz": "mehrfache geringfügige Beschäftigung"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "367",
+      "dokumentnummer": "NOR40190825",
+      "hash": "sha256:64f361537f7a5ecaf635d22e1187fdf518ee780c4f8ae6d9d9dba0b6b10450ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
     }
   ],
   "judikatur": [

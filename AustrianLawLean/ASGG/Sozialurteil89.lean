@@ -41,7 +41,8 @@ Abgefragt am 28. Dezember 2026 (`ris.py judikatur`, „ASGG §89“, „ASGG §9
 
 ## Befunde
 
-* **Das Gericht kann den Rückersatz erlassen oder in Raten aufteilen (`asgg_nachsicht`)**, bei berücksichtigungswürdigen Umständen.
+* **Befund:** Das Gericht kann den Rückersatz bei berücksichtigungswürdigen Umständen erlassen oder in Raten aufteilen
+  (`asgg_nachsicht`); dafür muss gegen den Bescheid geklagt werden.
 
 ## Annahmen
 
@@ -113,9 +114,11 @@ def kostenersatzAufzuerlegen (klageTag : Datum) (abgewiesenWegenPflicht : Bool) 
 
 /-! ## § 90: Rechtsmittel -/
 
-/-- § 90 Abs 1 Z 1: Kann man nur die Leistungsfrist oder die Raten anfechten? Nein.
+/-- § 90 Abs 1 Z 1: Ist eine Anfechtung zulässig, die sich ausschließlich gegen die Leistungsfrist oder die Ratenanordnung richtet? Nein;
+    für andere Anfechtungen sagt Z 1 nichts.
     * @key 10000813/p90/abs1/z1 -/
-def nurLeistungsfristAnfechtbar : Bool := false
+def nurLeistungsfristAnfechtbar (ausschliesslichFristOderRaten : Bool) : Ausgang :=
+  if ausschliesslichFristOderRaten then .ausgeschlossen else .nichtGeregelt
 
 /-- § 90 Abs 1 Z 2: Hemmt die Revision des Versicherungsträgers die Vollstreckbarkeit? Nicht in Z 1, 4, 6 und 8; sonst regelt § 90
     nichts. Gilt für Entscheidungen erster Instanz nach dem 30. Juni 2011.
@@ -127,9 +130,11 @@ def revisionHemmtVollstreckbarkeit (ersteInstanzTag : Datum) (g : Gegenstand) : 
     * @key 10000813/p90/abs1/z3 -/
 def auftragVonAmtsWegenErgaenzen (g : Gegenstand) (auftragFehlt : Bool) : Bool := inZiffern g [1, 6, 8] && auftragFehlt
 
-/-- § 90 Abs 2 Satz 2: Ist im Beweisergänzungsverfahren Vorbringen zur Änderung des Gesundheitszustandes zulässig? Nein.
+/-- § 90 Abs 2 Satz 2: Ist Vorbringen zur Änderung des Gesundheitszustandes im Beweisergänzungsverfahren zulässig? Nein; für anderes
+    Vorbringen und andere Verfahrensabschnitte sagt der Satz nichts.
     * @key 10000813/p90/abs2/satz2 -/
-def gesundheitsaenderungImErgaenzungsverfahrenZulaessig : Bool := false
+def gesundheitsaenderungImErgaenzungsverfahrenZulaessig (imBeweisergaenzungsverfahren zurGesundheitsaenderung : Bool) : Ausgang :=
+  if imBeweisergaenzungsverfahren && zurGesundheitsaenderung then .ausgeschlossen else .nichtGeregelt
 
 /-! ## Sätze und Beispiele -/
 
@@ -180,7 +185,10 @@ theorem asgg_stichtage89 :
     kostenersatzAufzuerlegen ⟨2022, 5, 1⟩ false = .nein ∧
     revisionHemmtVollstreckbarkeit ⟨2011, 6, 30⟩ .leistungsanspruch = .nichtGeregelt ∧
     revisionHemmtVollstreckbarkeit ⟨2011, 7, 1⟩ .leistungsanspruch = .ausgeschlossen ∧
-    nurLeistungsfristAnfechtbar = false ∧ gesundheitsaenderungImErgaenzungsverfahrenZulaessig = false := by
+    nurLeistungsfristAnfechtbar true = .ausgeschlossen ∧ nurLeistungsfristAnfechtbar false = .nichtGeregelt ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig true true = .ausgeschlossen ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig true false = .nichtGeregelt ∧
+    gesundheitsaenderungImErgaenzungsverfahrenZulaessig false true = .nichtGeregelt := by
   decide +kernel
 
 end AustrianLawLean.ASGG.Sozialurteil89
