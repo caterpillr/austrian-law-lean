@@ -77,7 +77,7 @@ namespace AustrianLawLean.SbgJagdG.Jagdgebiet
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion rechtzeitigMitOderOhneVerschiebung)
 
 /-- Ab wann die Fassungen von 2015 und 2019 gelten. -/
 def seit2015 : Datum := ⟨2015, 3, 1⟩
@@ -149,9 +149,11 @@ def vorpachtberechtigt (stichtag : Datum) (flaecheM2 umfangM : Nat) : List Bewer
       | _ => none
 
 /-- § 17 Abs 1: der letzte Tag für den Antrag, wenn die laufende Jagdperiode am 31. Dezember `endJahr` endet (**Lesart**:
-30. Juni; ob ein Ende am Wochenende vorrückt, ist offen). -/
+30. Juni). Zurückberechnete Frist: Sie rückt nie nach hinten; fällt der 30. Juni auf einen freien Tag, ist es bis zum
+vorangehenden offen. -/
 def vorpachtantragRechtzeitig (endJahr : Nat) (eingelangt : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung ⟨endJahr, 6, 30⟩ eingelangt
+  if Datum.lt eingelangt ⟨2000, 1, 1⟩ then .offen else
+    (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨endJahr, 6, 30⟩ : Datum).toTag).rechtzeitig eingelangt.toTag
 
 /-- § 17 Abs 1: Wirkt die Änderung schon in der nächsten Jagdperiode (`ja`) oder erst in der übernächsten (`nein`)? -/
 def aenderungNaechstePeriode (endJahr : Nat) (eingelangt : Datum) : Wertung :=
@@ -225,6 +227,10 @@ Abs 12 und § 5), endet am 31. Dezember 2033; der 30. Juni 2033 ist ein Donnerst
 theorem vorpachtantrag_grenze :
     aenderungNaechstePeriode 2033 ⟨2033, 6, 30⟩ = .ja ∧ aenderungNaechstePeriode 2033 ⟨2033, 7, 1⟩ = .nein := by
   decide +kernel
+
+/-- § 17 Abs 1: Der 30. Juni 2029 ist ein Samstag: Freitag ist rechtzeitig, der Samstag offen, der Montag zu spät. -/
+example : vorpachtantragRechtzeitig 2029 ⟨2029, 6, 29⟩ = .ja ∧ vorpachtantragRechtzeitig 2029 ⟨2029, 6, 30⟩ = .offen ∧
+    vorpachtantragRechtzeitig 2029 ⟨2029, 7, 2⟩ = .nein := by decide +kernel
 
 /-- § 15 Abs 2: Sechs Monate nach der Ausstellung zählen noch, der Tag danach nicht. -/
 example : auszugAktuell ⟨2026, 9, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some true ∧
