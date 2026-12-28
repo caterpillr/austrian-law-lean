@@ -1,0 +1,27 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000675",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40024003",
+      "hash": "sha256:f68fb7e8d3a01b8f2452d5d67d0854427842f8ca043aaba519c450e88361a9b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LSB40022781"
+      ],
+      "notiz": "Abs 3 (Entfall bei Gebäudeautomation) erst seit 1. 6. 2020",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Inspektion.lean"
+      ]
+    }
+  ]
+}

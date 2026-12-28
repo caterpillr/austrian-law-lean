@@ -1,0 +1,45 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000505",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40018235",
+      "hash": "sha256:3bc4dd29e1682310b71c2ffe51637f8d7da662db7811ed73d5f60740c785c36c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LWI40014760"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LWI40018232",
+      "hash": "sha256:6539147de94674e558788038bc91a02237d5073ecfca0c0d0dc3a59a240a3119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LWI40014759"
+      ],
+      "notiz": "nur genannt, nicht modelliert: Fassung seit unbekanntem Zeitpunkt, Vorgänger LWI40014759",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Ueberpruefung.lean"
+      ]
+    }
+  ]
+}
