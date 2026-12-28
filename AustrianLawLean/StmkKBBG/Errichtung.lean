@@ -41,7 +41,8 @@ deren Organe die Voraussetzung erbringen. § 60: Verlassenschaft oder Erben kön
 ## Geltungsbeginn
 
 §§ 42 und 43 gelten in der modellierten Fassung seit dem 14. September 2026 (§ 69a Abs 11), §§ 44, 59 und 60 seit dem
-14. September 2020 (§ 69 Abs 1), § 62 Abs 2 in der Fassung seit dem 1. September 2024 (laut RIS-Dokument). Für frühere
+14. September 2020 (§ 69 Abs 1), § 62 Abs 2 nach dem Dokument, das seit dem
+1. September 2024 gilt (§ 69a Abs 8 ändert nur § 62 Abs 1; ob Abs 2 vorher gleich lautete, ist nicht verglichen). Für frühere
 Stichtage antworten die Funktionen `none`; die früheren Fassungen sind nicht verglichen. § 68c Abs 3: Am 14. September 2026
 anhängige Errichtungsverfahren werden nach den alten Bestimmungen beendet, Bewilligungen für 2026/27 bleiben aufrecht; die
 Funktionen zu §§ 42 und 43 gelten dafür nicht.
@@ -171,21 +172,24 @@ def freispielflaeche (stichtag : Datum) (gruppen ersteDrei abVierter flaeche : N
     let alle := if 4 ≤ gruppen then 10 * (ersteDrei + abVierter) else getrennt
     if gegenSoll getrennt flaeche = gegenSoll alle flaeche then some (gegenSoll getrennt flaeche) else some .offen
 
-/-- § 43 Abs 6: Ist die Befristung zulässig? `erst` und `verlaengerung` in Jahren; die Verlängerung nur in begründeten
-Ausnahmefällen. `none` vor dem 14. September 2026.
+/-- § 43 Abs 6: Steht die Befristung entgegen? `erst` und `verlaengerung` in Jahren; `zweck` ist die Überbrückung bis zu einer
+Einrichtung mit vollständigem Raumprogramm oder ein akuter, begründeter vorübergehender Betreuungsbedarf; die Verlängerung nur
+in begründeten Ausnahmefällen. „Ja“ heißt nur, dass Abs 6 nicht entgegensteht. `none` vor dem 14. September 2026.
 @key 20001503/p43/abs6 -/
-def befristung (stichtag : Datum) (erst verlaengerung : Nat) (ausnahme : Wertung) : Option Wertung :=
+def befristung (stichtag : Datum) (erst verlaengerung : Nat) (zweck ausnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
   else if decide (5 < erst) || decide (5 < verlaengerung) || decide (10 < erst + verlaengerung) then some .nein
-  else if verlaengerung = 0 then some .ja
-  else some ausnahme
+  else if verlaengerung = 0 then some zweck
+  else some (Wertung.und zweck ausnahme)
 
 /-- § 43 Abs 9: Weiterführung in Ersatzräumen am `tag` (1 = erster Betriebstag dort) bei Unbenützbarkeit: nur unvorhersehbar,
-höchstens vier Wochen (28 Tage) und gemeldet. `none` vor dem 14. September 2026.
+geeignete, sichere Ersatzräume, bis zum Abschluss der Sanierung, höchstens vier Wochen (28 Tage) und gemeldet. `none` vor
+dem 14. September 2026.
 @key 20001503/p43/abs9 -/
-def ersatzraum (stichtag : Datum) (unvorhersehbar gemeldet : Bool) (tag : Nat) : Option Bool :=
+def ersatzraum (stichtag : Datum) (unvorhersehbar geeignetUndSicher gemeldet sanierungAbgeschlossen : Bool) (tag : Nat) :
+    Option Bool :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
-  else some (unvorhersehbar && gemeldet && decide (tag ≤ 28))
+  else some (unvorhersehbar && geeignetUndSicher && gemeldet && !sanierungAbgeschlossen && decide (tag ≤ 28))
 
 /-- Gründe des Erlöschens nach § 44 Abs 2. -/
 inductive Erloeschen where
@@ -193,8 +197,11 @@ inductive Erloeschen where
   | ruhtSeit (beginn : Datum)
   /-- Vermögen überlassen in der Absicht, die Erhaltung aufzugeben (lit. b). -/
   | ueberlassung
-  /-- Tod oder Auflösung der juristischen Person (lit. c). -/
-  | todOderAufloesung
+  /-- Tod der Erhalterin oder des Erhalters (lit. c). Führen Verlassenschaft oder Erben nach § 60 weiter, steht hier das Ende
+  des Betriebsjahres. -/
+  | tod (weiterfuehrungBis : Option Datum)
+  /-- Auflösung der juristischen Person (lit. c). -/
+  | aufloesung
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 2: Ist das Betriebsrecht am Stichtag erloschen? Die Zweijahresfrist ist ein bloßer Zeitablauf; erloschen ist das
@@ -204,6 +211,7 @@ def erloschen (stichtag : Datum) : Erloeschen → Option Bool
   | g => if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else
     some (match g with
       | .ruhtSeit b => Datum.lt (Datum.plusJahre b 2) stichtag
+      | .tod (some ende) => Datum.lt ende stichtag
       | _ => true)
 
 /-- § 60: Dürfen Verlassenschaft oder Erben am Stichtag weiterführen? Bis zum Ende des Betriebsjahres, in dem die Erhalterin
@@ -215,31 +223,48 @@ def erbenWeiterfuehrung (stichtag betriebsjahrEnde : Datum) : Option Bool :=
 /-- Wer eine private Einrichtung errichten will (§ 59 Abs 1). -/
 inductive Erhalter where
   /-- Natürliche Person: volle Handlungsfähigkeit und Ausstellungstag der Strafregisterbescheinigung. -/
-  | person (handlungsfaehig : Bool) (strafregister : Datum)
+  | person (handlungsfaehig verlaesslich : Bool) (strafregister : Datum)
   /-- Gebietskörperschaft oder Gemeindeverband. -/
   | gebietskoerperschaft
   /-- Andere juristische Person: die Voraussetzung ihrer vertretungsbefugten Organe. -/
-  | juristisch (organeHandlungsfaehig : Bool) (strafregister : Datum)
+  | juristisch (organeHandlungsfaehig organeVerlaesslich : Bool) (strafregister : Datum)
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1: Erfüllt die Person die persönlichen Voraussetzungen am Stichtag? Die Bescheinigung darf nicht älter als drei
-Monate sein; Gebietskörperschaften sind nach § 59 ausgenommen (sie sind öffentliche Erhalter). `none` vor dem 14. September 2020.
+/-- § 59 Abs 1: Erfüllt die Person die persönlichen Voraussetzungen am Stichtag? Verlässlichkeit ist durch eine
+Strafregisterbescheinigung nachgewiesen (`verlaesslich`), die nicht älter als drei Monate sein darf; Gebietskörperschaften sind nach § 59 ausgenommen (sie sind öffentliche Erhalter). `none` vor dem 14. September 2020.
 @key 20001503/p59/abs1 -/
 def privatBerechtigt (stichtag : Datum) : Erhalter → Option Bool
   | e => if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else
     some (match e with
-      | .person h s | .juristisch h s => h && Datum.le stichtag (Datum.plusMonate s 3)
+      | .person h v s | .juristisch h v s => h && v && Datum.le stichtag (Datum.plusMonate s 3)
       | .gebietskoerperschaft => false)
 
-/-- § 62 Abs 2: Ist eine Genehmigung eines Modellversuchs über `erst` und `verlaengerung` Betriebsjahre zulässig? `none` vor dem
-1. September 2024.
+/-- § 62 Abs 2: Stehen die Zeiträume `erst` und `verlaengerung` (Betriebsjahre) einer Genehmigung entgegen? Die Verlängerung ist
+nur ausnahmsweise zulässig (`ausnahme`); die Voraussetzungen des Abs 1 sind nicht geprüft. `none` vor dem 1. September 2024.
 @key 20001503/p62/abs2 -/
-def modellversuch (stichtag : Datum) (erst verlaengerung : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2024, 9, 1⟩ then none else some (decide (erst ≤ 5) && decide (verlaengerung ≤ 5))
+def modellversuch (stichtag : Datum) (erst verlaengerung : Nat) (ausnahme : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2024, 9, 1⟩ then none
+  else if decide (5 < erst) || decide (5 < verlaengerung) then some .nein
+  else if verlaengerung = 0 then some .ja
+  else some ausnahme
 
 /-! ## Beispiele -/
 
-/-- Ein Stichtag nach Inkrafttreten. -/
+/-- Ein Stichtag nach Inkrafttreten.
+@nicht-modelliert 20001503/p42/abs5: Verordnungsermächtigung.
+@nicht-modelliert 20001503/p42/abs6: Abgehen von den Flächen in begründeten Fällen: Ermessen ohne Maß; `raeumeEingehalten` sagt nur „eingehalten“.
+@nicht-modelliert 20001503/p43/abs1: Bewilligungspflicht ohne Rechenregel.
+@nicht-modelliert 20001503/p43/abs2: Antrag und Beilagen.
+@nicht-modelliert 20001503/p43/abs3: Bewilligung bei Übereinstimmung der Pläne mit §§ 41 und 42 im Ganzen; modelliert sind nur die Flächen.
+@nicht-modelliert 20001503/p43/abs4: Verhandlung, Bedingungen und Auflagen.
+@nicht-modelliert 20001503/p43/abs5: Abweichungen aus wichtigen Gründen: Ermessen.
+@nicht-modelliert 20001503/p43/abs7: Sollvorschrift zur Reihenfolge mit der Baubewilligung.
+@nicht-modelliert 20001503/p43/abs8: Anzeige der Inbetriebnahme vor Betriebsbeginn, ohne Frist in Tagen.
+@nicht-modelliert 20001503/p43/abs10: Anzeige baulicher Maßnahmen.
+@nicht-modelliert 20001503/p43/abs11: Allgemeine Pflicht zur Einhaltung.
+@nicht-modelliert 20001503/p44/abs1: Untersagung mit Bescheid wegen fehlender Bedingungen oder Gefährdung.
+@nicht-modelliert 20001503/p59/abs2: Anzeige von Veränderungen.
+@nicht-modelliert 20001503/p62/abs1: Modellversuche, Verordnung und Zuständigkeit ohne Rechenregel. -/
 def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 
 /-! ## Sätze -/
@@ -282,37 +307,50 @@ theorem stmk_freispielflaeche :
     freispielflaeche ⟨2026, 9, 13⟩ 2 50 0 1000 = none := by
   decide
 
-/-- Befristung bis fünf Jahre, Verlängerung um bis zu fünf nur ausnahmsweise; Ersatzräume höchstens 28 Tage und gemeldet. -/
+/-- Befristung bis fünf Jahre nur für den genannten Zweck, Verlängerung um bis zu fünf nur ausnahmsweise; Ersatzräume höchstens
+28 Tage, geeignet, gemeldet und nur bis zum Ende der Sanierung; Modellversuche fünf plus ausnahmsweise fünf Jahre. -/
 theorem stmk_befristung :
-    befristung beispielStichtag 5 0 .offen = some .ja ∧
-    befristung beispielStichtag 6 0 .ja = some .nein ∧
-    befristung beispielStichtag 5 5 .ja = some .ja ∧
-    befristung beispielStichtag 5 5 .offen = some .offen ∧
-    befristung beispielStichtag 4 6 .ja = some .nein ∧
-    ersatzraum beispielStichtag true true 28 = some true ∧
-    ersatzraum beispielStichtag true true 29 = some false ∧
-    ersatzraum beispielStichtag false true 1 = some false ∧
-    ersatzraum beispielStichtag true false 1 = some false ∧
-    modellversuch beispielStichtag 5 5 = some true ∧
-    modellversuch beispielStichtag 6 0 = some false ∧
-    modellversuch beispielStichtag 5 6 = some false ∧
-    modellversuch ⟨2024, 8, 31⟩ 1 0 = none := by
+    befristung beispielStichtag 5 0 .ja .offen = some .ja ∧
+    befristung beispielStichtag 5 0 .offen .ja = some .offen ∧
+    befristung beispielStichtag 5 0 .nein .ja = some .nein ∧
+    befristung beispielStichtag 6 0 .ja .ja = some .nein ∧
+    befristung beispielStichtag 5 5 .ja .ja = some .ja ∧
+    befristung beispielStichtag 5 5 .ja .offen = some .offen ∧
+    befristung beispielStichtag 4 6 .ja .ja = some .nein ∧
+    ersatzraum beispielStichtag true true true false 28 = some true ∧
+    ersatzraum beispielStichtag true true true false 29 = some false ∧
+    ersatzraum beispielStichtag false true true false 1 = some false ∧
+    ersatzraum beispielStichtag true false true false 1 = some false ∧
+    ersatzraum beispielStichtag true true false false 1 = some false ∧
+    ersatzraum beispielStichtag true true true true 1 = some false ∧
+    modellversuch beispielStichtag 5 0 .offen = some .ja ∧
+    modellversuch beispielStichtag 5 5 .ja = some .ja ∧
+    modellversuch beispielStichtag 5 5 .offen = some .offen ∧
+    modellversuch beispielStichtag 6 0 .ja = some .nein ∧
+    modellversuch beispielStichtag 5 6 .ja = some .nein ∧
+    modellversuch ⟨2024, 8, 31⟩ 1 0 .ja = none := by
   decide
 
-/-- Erlöschen nach zwei Jahren Ruhe (erst nach dem Jahrestag), durch Überlassung oder Tod; Erben führen bis zum Ende des
-Betriebsjahres weiter; private Erhalter brauchen volle Handlungsfähigkeit und eine höchstens drei Monate alte Bescheinigung. -/
+/-- Erlöschen nach zwei Jahren Ruhe (erst nach dem Jahrestag), durch Überlassung, Auflösung oder Tod; führen die Erben weiter,
+erst nach dem Ende des Betriebsjahres; private Erhalter brauchen volle Handlungsfähigkeit, Verlässlichkeit und eine höchstens
+drei Monate alte Bescheinigung. -/
 theorem stmk_erloeschen :
     erloschen ⟨2027, 3, 1⟩ (.ruhtSeit ⟨2025, 3, 1⟩) = some false ∧
     erloschen ⟨2027, 3, 2⟩ (.ruhtSeit ⟨2025, 3, 1⟩) = some true ∧
     erloschen beispielStichtag .ueberlassung = some true ∧
-    erloschen beispielStichtag .todOderAufloesung = some true ∧
+    erloschen beispielStichtag .aufloesung = some true ∧
+    erloschen beispielStichtag (.tod none) = some true ∧
+    erloschen ⟨2027, 9, 12⟩ (.tod (some ⟨2027, 9, 12⟩)) = some false ∧
+    erloschen ⟨2027, 9, 13⟩ (.tod (some ⟨2027, 9, 12⟩)) = some true ∧
     erloschen ⟨2020, 9, 13⟩ .ueberlassung = none ∧
     erbenWeiterfuehrung ⟨2027, 9, 12⟩ ⟨2027, 9, 12⟩ = some true ∧
     erbenWeiterfuehrung ⟨2027, 9, 13⟩ ⟨2027, 9, 12⟩ = some false ∧
-    privatBerechtigt ⟨2027, 3, 1⟩ (.person true ⟨2026, 12, 1⟩) = some true ∧
-    privatBerechtigt ⟨2027, 3, 2⟩ (.person true ⟨2026, 12, 1⟩) = some false ∧
-    privatBerechtigt beispielStichtag (.person false ⟨2027, 2, 1⟩) = some false ∧
-    privatBerechtigt beispielStichtag (.juristisch true ⟨2027, 2, 1⟩) = some true ∧
+    privatBerechtigt ⟨2027, 3, 1⟩ (.person true true ⟨2026, 12, 1⟩) = some true ∧
+    privatBerechtigt ⟨2027, 3, 2⟩ (.person true true ⟨2026, 12, 1⟩) = some false ∧
+    privatBerechtigt beispielStichtag (.person false true ⟨2027, 2, 1⟩) = some false ∧
+    privatBerechtigt beispielStichtag (.person true false ⟨2027, 2, 1⟩) = some false ∧
+    privatBerechtigt beispielStichtag (.juristisch true true ⟨2027, 2, 1⟩) = some true ∧
+    privatBerechtigt beispielStichtag (.juristisch true false ⟨2027, 2, 1⟩) = some false ∧
     privatBerechtigt beispielStichtag .gebietskoerperschaft = some false := by
   decide
 

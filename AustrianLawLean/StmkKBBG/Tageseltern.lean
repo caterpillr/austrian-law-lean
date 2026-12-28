@@ -52,6 +52,8 @@ Räumen darf vom Erfordernis getrennter Räume abgegangen werden, die Bewilligun
   unter drei ist, gibt der Aufrufer an (`unterDrei`).
 * **Spalte „Schuljahr“ und Ferien.** Die Ferienzahlen stehen im selben Absatz 3 wie die des Schuljahres und gelten daher nur ab
   dem 7. Monat in begründeten Ausnahmefällen; die Vertretung nur bis zwei Wochen (vierzehn Tage).
+* **Mehr als ein Kind unter drei.** Die Tabelle nennt nur ‚1 Kind < 3‘; das Modell wendet diese Zeile auch auf mehrere an,
+  die Grenze für sie steht in Abs 4.
 * **Überschreitung und Standortgrenze.** Ob die bewilligte Überschreitung um zwei Kinder je Person auch die acht je Standort
   übersteigen darf, sagt § 50 nicht; dort antwortet das Modell `offen`.
 
@@ -157,12 +159,13 @@ def belegungZulaessig (stichtag beginn : Datum) (phase : Phase) (begruendet : We
   else some .nein
 
 /-- § 50 Abs 2 lit. c: Gemeindeeigene Räume. `personen` sind die Tageseltern, `kinder` die Tageskinder je Person (die
-größte), `gesamt` alle am Standort; `ueberschreitungBewilligt` ist die Bewilligung nach Satz 2; `raeumeGetrennt` sind die
+größte), `gesamt` alle am Standort; `ueberschreitungBewilligt` ist die Bewilligung nach Satz 2; „ja“ heißt, dass § 50 nicht entgegensteht (die Bewilligung nach
+§ 52 bleibt nötig); widersprechen sich die Zahlen (`gesamt` über `personen` mal `kinder`), ist die Antwort `none`; `raeumeGetrennt` sind die
 getrennten Räume, `befreiungBis` eine befristete Erleichterung nach § 68c Abs 4. `none` vor dem 14. September 2026.
-@key 20001503/p50/abs2 -/
+@key 20001503/p50/abs1/litc -/
 def gemeinderaum (stichtag : Datum) (personen kinder gesamt : Nat) (ueberschreitungBewilligt raeumeGetrennt : Bool)
     (befreiungBis : Option Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
+  if Datum.lt stichtag ⟨2026, 9, 14⟩ || decide (personen * kinder < gesamt) then none
   else
     let raum := raeumeGetrennt ||
       (match befreiungBis with
@@ -177,35 +180,43 @@ def gemeinderaum (stichtag : Datum) (personen kinder gesamt : Nat) (ueberschreit
 /-- § 50 Abs 4: Betriebs-Tageseltern. `personen` Tageseltern am Standort, `jePerson` die Kinder bei der am stärksten
 belegten Person, `gesamt` alle Tageskinder, `betriebskinder` die eingeschriebenen Kinder von Betriebsangehörigen,
 `kurzfristig` die nur kurzfristige Unterschreitung der zwei Kinder, `externeAufnahme` ob währenddessen ein externes Kind
-neu aufgenommen wird. `none` vor dem 14. September 2026.
-@key 20001503/p50/abs4 -/
+neu aufgenommen wird, `raeumeErfuellt` die Raumerfordernisse des § 42 Abs 4 lit. b für jede Person (mit der Erleichterung
+nach § 68c Abs 4). Ob eine dritte Person zulässig ist, sagt der Text nicht (`offen`). Widersprechen sich die Zahlen, `none`;
+ebenso vor dem 14. September 2026.
+@key 20001503/p50/abs3/satz5-9 -/
 def betriebstageseltern (stichtag : Datum) (personen jePerson gesamt betriebskinder : Nat)
-    (ueberschreitungBewilligt kurzfristig externeAufnahme : Bool) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
+    (ueberschreitungBewilligt kurzfristig externeAufnahme raeumeErfuellt : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨2026, 9, 14⟩ || decide (personen * jePerson < gesamt) then none
   else
     let grenze := if ueberschreitungBewilligt then 6 else 4
-    if decide (grenze < jePerson) || decide (2 < personen) || (decide (2 ≤ personen) && decide (betriebskinder < 5)) then
+    if !raeumeErfuellt || decide (grenze < jePerson) || (decide (2 ≤ personen) && decide (betriebskinder < 5)) then
       some .nein
     else if decide (betriebskinder < 2) && (!kurzfristig || externeAufnahme) then some .nein
-    else if gesamt ≤ 8 then some .ja
+    else if gesamt ≤ 8 then (if decide (2 < personen) then some .offen else some .ja)
     else if ueberschreitungBewilligt && decide (gesamt ≤ 12) then some .offen
     else some .nein
 
 /-- § 50 Abs 3: Tageseltern in den Räumen einer Einrichtung. Im Ganztagsfall sind es die Kinder, für die die Ganztagsbetreuung
 mangels Zahl nicht stattfindet (bis vier); in der Ferienbetreuung einer stillgelegten Einrichtung, die die Mindestzahl der
-Personalförderung nicht erreicht, höchstens acht je Einrichtung und vier je Person. `none` vor dem 14. September 2026.
-@key 20001503/p50/abs3 -/
-def inEinrichtung (stichtag : Datum) (ferienStillgelegt mindestzahlNichtErreicht : Bool) (jePerson gesamt : Nat) :
+Personalförderung nicht erreicht, höchstens acht je Einrichtung und vier je Person. `ganztagNichtMoeglich`: In Krippe,
+Kindergarten, Hort, Kinderhaus, Alterserweiterter Gruppe oder Heilpädagogischem Kindergarten kann die Ganztagsbetreuung
+wegen zu geringer Kinderzahl nicht stattfinden. `true` heißt, dass Abs 3 nicht entgegensteht. `none` vor dem
+14. September 2026.
+@key 20001503/p50/abs3/satz1-4 -/
+def inEinrichtung (stichtag : Datum) (ferienStillgelegt ganztagNichtMoeglich mindestzahlNichtErreicht : Bool)
+    (jePerson gesamt : Nat) :
     Option Bool :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
   else if ferienStillgelegt then
     some (mindestzahlNichtErreicht && decide (jePerson ≤ 4) && decide (gesamt ≤ 8))
-  else some (decide (gesamt ≤ 4) && decide (jePerson ≤ gesamt))
+  else some (ganztagNichtMoeglich && decide (gesamt ≤ 4) && decide (jePerson ≤ gesamt))
 
 /-- Die Lage eines Antrags auf Betreuungsbewilligung (§ 52). -/
 structure Antrag where
   /-- Ausstellungstag der Strafregisterbescheinigung. -/
   strafregister : Datum
+  /-- Verlässlichkeit nach Bescheinigung und Sonderauskunft (Abs 5 lit. b sublit. bb, Abs 6). -/
+  verlaesslich : Wertung
   /-- Fläche für die Kinder in Quadratmetern ohne Sanitär- und Abstellräume. -/
   flaecheM2 : Nat
   /-- Ausbildung nachgewiesen. -/
@@ -229,11 +240,34 @@ def bewilligungZuErteilen (stichtag : Datum) (a : Antrag) : Option Wertung :=
   else
     let fest := Datum.le stichtag (Datum.plusMonate a.strafregister 3) && decide (30 ≤ a.flaecheM2) &&
       (a.ausbildung || a.nachreichung)
-    some (Wertung.und (.ofBool fest) (Wertung.und a.gesund (Wertung.und a.eigeneKinderVersorgt a.raeumeSonst)))
+    some (Wertung.und (.ofBool fest)
+      (Wertung.und a.verlaesslich (Wertung.und a.gesund (Wertung.und a.eigeneKinderVersorgt a.raeumeSonst))))
 
 /-! ## Beispiele -/
 
-/-- Ein Stichtag nach Inkrafttreten. -/
+/-- Ein Stichtag nach Inkrafttreten.
+
+Im RIS-Dokument zu § 50 sind die Absatzzahlen (2) und (4) mit Leerzeichen gesetzt („( 2)“, „( 4 )“); die Stellenschlüssel
+führen Abs 2 lit. c deshalb als `p50/abs1/litc` und Abs 4 als Sätze 5 bis 9 von `p50/abs3`.
+@nicht-modelliert 20001503/p50/abs1/satz1: Formen der Tätigkeit und Arbeitsplatz im eigenen Haushalt, ohne Rechenregel.
+@nicht-modelliert 20001503/p50/abs1/satz2: Aufzählung der weiteren Orte; die Regeln dazu stehen bei den Funktionen.
+@nicht-modelliert 20001503/p50/abs1/lita: Verweis auf die Orte, keine eigene Regel.
+@nicht-modelliert 20001503/p50/abs1/litb: Verweis auf die Orte, keine eigene Regel.
+@nicht-modelliert 20001503/p50/abs5: Befugnis zur Betreuung an Wochenenden und Feiertagen.
+@nicht-modelliert 20001503/p50/abs6: Ferien nach Vereinbarung.
+@nicht-modelliert 20001503/p50/abs7: Betreuungszeiten nach Vereinbarung.
+@nicht-modelliert 20001503/p51/abs1: Ausschluss der Gruppenbildung.
+@nicht-modelliert 20001503/p51/abs5: Überschreitung oder Einschränkung mit Bescheid: Ermessen ohne Zahl; eine Einschränkung ist Eingabe von `belegungZulaessig`.
+@nicht-modelliert 20001503/p51/abs6: Ausschluss von Personalbestimmungen.
+@nicht-modelliert 20001503/p51/abs7: Aufsichtspflicht der Tageseltern, ohne Rechenregel über § 23 Abs 4 hinaus.
+@nicht-modelliert 20001503/p51/abs8: Vertretungsregel ohne Zahl.
+@nicht-modelliert 20001503/p52/abs1: Ausschluss der Errichtungsbewilligung.
+@nicht-modelliert 20001503/p52/abs2: Sinngemäße Geltung des § 41: Wertung, Teil von `raeumeSonst`.
+@nicht-modelliert 20001503/p52/abs3: Verweis auf § 42 Abs 4; die 30 Quadratmeter und `raeumeSonst` bilden ihn ab.
+@nicht-modelliert 20001503/p52/abs4: Antrag, Zuständigkeit und Beilagen.
+@nicht-modelliert 20001503/p52/abs6: Sonderauskunft aus dem Strafregister; ihr Ergebnis fließt in `verlaesslich` ein.
+@nicht-modelliert 20001503/p52/abs7: Anzeige der Aufnahme der Tätigkeit.
+@nicht-modelliert 20001503/p52/abs8: Anzeige späterer Änderungen. -/
 def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 
 /-- Tätigkeit seit dem 1. März 2027: im ersten Monat. -/
@@ -248,7 +282,7 @@ def beispielSechsterMonat : Datum := ⟨2026, 9, 2⟩
 /-- Ein vollständiger Antrag. -/
 def musterAntrag : Antrag :=
   { strafregister := ⟨2027, 1, 15⟩, flaecheM2 := 30, ausbildung := true, nachreichung := false,
-    gesund := .ja, eigeneKinderVersorgt := .ja, raeumeSonst := .ja }
+    verlaesslich := .ja, gesund := .ja, eigeneKinderVersorgt := .ja, raeumeSonst := .ja }
 
 /-! ## Sätze -/
 
@@ -299,21 +333,25 @@ theorem stmk_tageseltern_gemeinde :
     gemeinderaum ⟨2026, 9, 13⟩ 1 4 4 false true none = none := by
   decide
 
-/-- Betriebs-Tageseltern: mindestens zwei Betriebskinder, die zweite Person erst ab dem fünften, und in Einrichtungen höchstens
-vier beziehungsweise in den Ferien acht. -/
+/-- Betriebs-Tageseltern: mindestens zwei Betriebskinder, die zweite Person erst ab dem fünften, Räume für jede Person; in
+Einrichtungen höchstens vier beziehungsweise in den Ferien acht. -/
 theorem stmk_tageseltern_betrieb :
-    betriebstageseltern beispielStichtag 1 4 4 2 false false false = some .ja ∧
-    betriebstageseltern beispielStichtag 1 5 5 2 false false false = some .nein ∧
-    betriebstageseltern beispielStichtag 1 4 4 1 false false false = some .nein ∧
-    betriebstageseltern beispielStichtag 1 4 4 1 false true false = some .ja ∧
-    betriebstageseltern beispielStichtag 1 4 4 1 false true true = some .nein ∧
-    betriebstageseltern beispielStichtag 2 4 8 4 false false false = some .nein ∧
-    betriebstageseltern beispielStichtag 2 4 8 5 false false false = some .ja ∧
-    inEinrichtung beispielStichtag false false 4 4 = some true ∧
-    inEinrichtung beispielStichtag false false 5 5 = some false ∧
-    inEinrichtung beispielStichtag true true 4 8 = some true ∧
-    inEinrichtung beispielStichtag true true 4 9 = some false ∧
-    inEinrichtung beispielStichtag true false 4 4 = some false := by
+    betriebstageseltern beispielStichtag 1 4 4 2 false false false true = some .ja ∧
+    betriebstageseltern beispielStichtag 1 4 4 2 false false false false = some .nein ∧
+    betriebstageseltern beispielStichtag 1 5 5 2 false false false true = some .nein ∧
+    betriebstageseltern beispielStichtag 1 4 4 1 false false false true = some .nein ∧
+    betriebstageseltern beispielStichtag 1 4 4 1 false true false true = some .ja ∧
+    betriebstageseltern beispielStichtag 1 4 4 1 false true true true = some .nein ∧
+    betriebstageseltern beispielStichtag 2 4 8 4 false false false true = some .nein ∧
+    betriebstageseltern beispielStichtag 2 4 8 5 false false false true = some .ja ∧
+    betriebstageseltern beispielStichtag 3 4 8 5 false false false true = some .offen ∧
+    betriebstageseltern beispielStichtag 1 4 5 5 false false false true = none ∧
+    inEinrichtung beispielStichtag false true false 4 4 = some true ∧
+    inEinrichtung beispielStichtag false false false 4 4 = some false ∧
+    inEinrichtung beispielStichtag false true false 5 5 = some false ∧
+    inEinrichtung beispielStichtag true false true 4 8 = some true ∧
+    inEinrichtung beispielStichtag true false true 4 9 = some false ∧
+    inEinrichtung beispielStichtag true false false 4 4 = some false := by
   decide
 
 /-- Bewilligung: Strafregisterbescheinigung höchstens drei Monate alt, 30 Quadratmeter, Ausbildung oder Nachreichung, und die
@@ -325,6 +363,7 @@ theorem stmk_tageseltern_bewilligung :
     bewilligungZuErteilen beispielStichtag { musterAntrag with ausbildung := false } = some .nein ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with ausbildung := false, nachreichung := true } = some .ja ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with gesund := .offen } = some .offen ∧
+    bewilligungZuErteilen beispielStichtag { musterAntrag with verlaesslich := .nein } = some .nein ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with flaecheM2 := 29, gesund := .offen } = some .nein ∧
     bewilligungZuErteilen ⟨2026, 9, 13⟩ musterAntrag = none := by
   decide

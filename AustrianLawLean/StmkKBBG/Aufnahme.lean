@@ -204,7 +204,14 @@ def schritt (stichtag : Datum) (m : Meldelage) : Option Schritt :=
 
 /-! ## Beispiele -/
 
-/-- Ein Stichtag nach Inkrafttreten. -/
+/-- Ein Stichtag nach Inkrafttreten.
+@nicht-modelliert 20001503/p27a/abs2: Verbot, Vormerkungen anders als über das Kinderportal anzunehmen: Pflicht des Erhalters ohne eigene Rechenregel.
+@nicht-modelliert 20001503/p27a/abs4: Freiwillige Vormerkung bei nicht institutionellen Einrichtungen nach technischer Möglichkeit.
+@nicht-modelliert 20001503/p28/abs1: Freiwilligkeit des Besuchs; die Besuchspflicht steht in `StmkKBBG.Besuchspflicht`.
+@nicht-modelliert 20001503/p28/abs3: Vorzulegende Unterlagen; die Aufnahme kann von einer ärztlichen Bescheinigung abhängig gemacht werden.
+@nicht-modelliert 20001503/p28/abs4: Zuständigkeit der Entscheidung nach Anhörung der Leitung.
+@nicht-modelliert 20001503/p40/abs2: Verzeichnis der Gemeinde und Information der Eltern bis November.
+@nicht-modelliert 20001503/p40/abs4: Meldung der Daten an die Bezirksverwaltungsbehörde. -/
 def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 
 /-- Nichts gemeldet. -/
