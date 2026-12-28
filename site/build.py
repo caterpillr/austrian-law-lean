@@ -2024,6 +2024,7 @@ FRAGEN_GRUPPE = {
     "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
     "SozialhilfeOberoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeOberoesterreich.lean
+    "OoeSozialhilfeTraeger": 2,  # AustrianLawLean/Fragen/OoeSozialhilfeTraeger.lean
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
