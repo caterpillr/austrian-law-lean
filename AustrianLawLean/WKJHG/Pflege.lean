@@ -238,6 +238,9 @@ def musterBetreuung : Betreuung :=
 example : bewilligungErforderlich musterBetreuung ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
 example : bewilligungErforderlich { musterBetreuung with verwandtBisDrittenGrad := true } ⟨2027, 1, 4⟩ = some .nein := by
   decide +kernel
+example : (.nein : Wertung) = .nein :=
+  verwandte_ohne_bewilligung { musterBetreuung with verwandtBisDrittenGrad := true } ⟨2027, 1, 4⟩ .nein rfl
+    (by decide +kernel)
 example : bewilligungErforderlich { musterBetreuung with voruebergehend := .offen } ⟨2027, 1, 4⟩ = some .offen := by
   decide +kernel
 example : bewilligungErforderlich { musterBetreuung with teilDesTages := true } ⟨2027, 1, 4⟩ = some .offen := by
