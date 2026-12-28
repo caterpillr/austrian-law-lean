@@ -13,8 +13,10 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §42e`, `§48`, `§50` und `§64`, dazu die Entscheidungstexte der Gerichte im Volltext. Zu §§ 42e, 48 und 64 war keine einschlägige dabei.
+Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §42e`, `§48`, `§50` und `§64`, dazu die Entscheidungstexte der Gerichte im Volltext. Zu §§ 42e und 48 war keine einschlägige dabei.
 
+* **VwGH 28. 5. 2019, Ro 2017/15/0040:** Aus § 64 folgt, dass die Landesgesundheitsfonds von Abgaben des Bundes befreit sind. Die Vereinbarung zwischen Bund und Ländern allein reicht dafür nicht.
+* **VwGH 14. 11. 2006, 2005/05/0108:** Ob ein Spitalsbetreiber für Meldeauskünfte Verwaltungsabgaben zahlt, hängt davon ab, ob er dabei hoheitlich tätig ist (§ 78 AVG). Der VwGH stützt die mögliche Befreiung nicht auf § 64.
 * **OLG Innsbruck 7. 5. 2025, 6 Bs 109/25t:** § 50 wird auch bei der Übergabehaft nach einem Europäischen Haftbefehl angewendet, dort »für die Dauer der Übergabehaft, längstens jedoch für drei Monate«.
 * **OLG Innsbruck 17. 6. 2025, 6 Bs 158/25y:** Eine Beschuldigte kam zuerst nach § 50 ins Spital. Nach dem vorläufigen Gutachten folgte die vorläufige Unterbringung nach § 431 StPO. Sie ist etwas anderes und hier nicht erfasst.
 * **OGH 9. 7. 2014, 7 Ob 107/14g:** Für nach § 50 Eingewiesene gelten die Regeln der Untersuchungshaft, nicht das Unterbringungsgesetz.
