@@ -34,8 +34,11 @@ Funktionen mit Stichtag geben für frühere Tage `none`; frühere Fassungen sind
 
 ## Rechtsprechung
 
-Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
-`AustrianLawLean.TaxiSbg.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
+Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
+Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
+den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiSbg.Betrieb`.
 
 ## Befunde
 

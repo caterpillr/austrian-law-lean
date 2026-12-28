@@ -27,14 +27,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 22: in Kraft seit 1. Jänner 2021. Die Änderungen durch VBl. Tirol Nr. 118/2023 und Nr. 114/2024 sind eingearbeitet; welche
-Bestimmungen sie betreffen und wie sie vorher lauteten, ist nicht gelesen. Die Funktionen zu § 3 Abs 6, § 15 Abs 2 und § 21 Abs 2 geben bei einem Stichtag
-vor 2025 `none`; die übrigen haben keinen Stichtag und geben nur den gelesenen Text wieder.
+§ 22: in Kraft seit 1. Jänner 2021. Laut RIS gelten die hier gelesenen Fassungen der §§ 3 und 21 seit 1. Jänner 2026, die der §§ 4 und
+12 seit 1. Jänner 2024, die der §§ 2, 8 und 18 bis 20 seit 1. Jänner 2021. Die Funktionen zu § 3 Abs 6, § 15 Abs 2 und § 21 Abs 2 geben
+bei einem Stichtag vor 2025 `none`. Für 2025 war bei §§ 3 und 21 die Fassung 2024/2025 in Kraft: § 3 Abs 6 lautete gleich, § 21 Abs 2
+nannte daneben als dritten Fall die nicht mitgeführte Ausnahmegenehmigung nach § 3 Abs 8 oder 9 (befristet bis 31. Dezember 2025; hier
+`andere`, also `none`). Vor 2024 nannte § 12 Abs 3 nur Assistenzhunde, keine Therapiebegleithunde. Die übrigen Funktionen haben keinen
+Stichtag und geben nur den gelesenen Text wieder.
 
 ## Rechtsprechung
 
-Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
-`AustrianLawLean.TaxiTirol.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
+Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
+Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
+den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiTirol.Betrieb`.
 
 ## Befunde
 
@@ -65,8 +71,8 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Fassung (Stichtag) -/
 
-/-- Vor dem 1. Jänner 2025 ist der gelesene Text nicht sicher der damals geltende (VBl. Tirol Nr. 114/2024, ältere Fassungen nicht
-gelesen). Die Funktionen mit Stichtag geben dann `none`. -/
+/-- Grenze für die Funktionen mit Stichtag: Vor dem 1. Jänner 2025 geben sie `none`; frühere Fassungen sind nicht modelliert
+(siehe „Geltungsbeginn“). -/
 def vorGelesenerFassung (stichtag : Datum) : Bool :=
   Datum.lt stichtag ⟨2025, 1, 1⟩
 

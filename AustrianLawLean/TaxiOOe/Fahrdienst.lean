@@ -27,13 +27,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 32 Abs 1: Die Verordnung trat mit Ablauf des Kundmachungstages in Kraft (laut RIS seit 15. Mai 2021). § 32 Abs 2: § 8 erst ab
-1. Jänner 2022. § 32 Abs 3: § 16 ab 1. Jänner 2026. Die Fassung des § 8 vor LGBl. Nr. 111/2023 ist nicht gelesen; die Funktion zu § 8
-gibt bei einem Stichtag vor 2024 `none` (LGBl. Nr. 111/2023 ist im Dezember 2023 kundgemacht).
+1. Jänner 2022. § 32 Abs 3: § 16 ab 1. Jänner 2026. Die frühere Fassung des § 8 (1. Jänner 2022 bis
+14. Dezember 2023) verlangte Euro 6 ohne die Ausnahme des Abs 2; sie ist nicht modelliert. Die Funktion zu § 8 gibt bei einem Stichtag
+vor 2024 `none`, also auch für die ersten Tage der geltenden Fassung ab 15. Dezember 2023.
 
 ## Rechtsprechung
 
-Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
-`AustrianLawLean.TaxiOOe.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
+Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
+Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
+den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiOOe.Betrieb`.
 
 ## Befunde
 
