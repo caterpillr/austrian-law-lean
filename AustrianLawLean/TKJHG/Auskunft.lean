@@ -56,8 +56,8 @@ die Funktionen `offen` bzw. `none`.
 ## Nicht modelliert
 
 * § 14 Abs 1 (Amtshilfe), Abs 2 Sätze zum Verfahren (Informationsfreiheitsgesetz, Weiterleitung, Schriftform, Art 15 DSGVO).
-* § 17 Abs 1 bis 4 (Inhalt der Dokumentation, Übergabe); § 45 Abs 8 (eigene Fristen für die Aufbewahrung personenbezogener
-  Daten: 50 bzw. 10 Jahre ab dem 18. Lebensjahr, sonst nur solange erforderlich); § 13 (Verschwiegenheit: Strafe in `Strafen`); § 35 Abs 1 bis 4 (Mitwirkung an der Adoption).
+* § 17 Abs 1 bis 3 (Inhalt der Dokumentation); § 17 Abs 4 (Übergabe) und § 45 Abs 8 (Fristen für personenbezogene Daten):
+  `TKJHG.Akten`; § 13 (Verschwiegenheit: Strafe in `Strafen`); § 35 Abs 1 bis 4 (Mitwirkung an der Adoption).
 -/
 
 -- Modultabelle: §§ 14, 17, 35 Abs 5 TKJHG | `tkjhg_aufbewahrung_nicht_deckungsgleich`

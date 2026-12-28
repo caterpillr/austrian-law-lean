@@ -31,6 +31,45 @@
         "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
       ],
       "notiz": "Anwartschaft 649,35 und 779,22 je 1000"
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40166700",
+      "hash": "sha256:319ac97e92dca2fa35179a480f28c699ef518496b21022b461bb2e1f0ff5e319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40238367",
+      "hash": "sha256:50032cb5558e581b83a7d2e3cd2b4406e8216a66fada839c2a6754c66647452c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40238368",
+      "hash": "sha256:af14d767506bfd42f06a619fd65729d386ce4b1af32935631c3ae12a961c7f6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Zuschlaege.lean"
+      ]
     }
   ]
 }
