@@ -48,7 +48,8 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 * **Wer melden muss.** Abs 5 nennt die nach ‚Abs. 1 und 3‘ Antragsberechtigten. Abs 1 der geltenden Fassung kennt keine
   Antragsberechtigten, der Antrag steht in Abs 2. Nach dem Wortlaut trifft die Pflicht Antragsteller nach Abs 2 nicht; die
   Gegenlesart (ein bei der Umstellung der Absätze nicht angepasster Verweis, gemeint ist Abs 2) ist möglich. `rueckerstattung`
-  gibt für Abs 2 `none`, nicht `nein`.
+  gibt für Abs 2 `none`, nicht `nein`. Bis 18. 12. 2017 stand der Antrag des Kindes und der Unterhaltspflichtigen in Abs 1
+  (`LST40014829`); damals erfasste der Verweis alle Antragsteller.
 
 ## Geltungsbeginn
 
@@ -135,12 +136,13 @@ Zeitraum wie dieses. Ein höherer Betrag wird gedeckelt.
 def zuschussHoechstens (tag : Datum) (pflegekindergeldCent betragCent : Nat) : Option Nat :=
   if Datum.lt tag ⟨2013, 12, 31⟩ then none else some (min betragCent pflegekindergeldCent)
 
-/-- § 43 Abs 5: Rückerstattung. `antragNachAbs3`: der Empfänger war nach Abs 3 antragsberechtigt. `some true`: der Betrag wurde
-durch Verletzung der Meldepflicht zu Unrecht empfangen; `none`: Abs 5 ordnet nach seinem Wortlaut nichts an (nicht zu Unrecht,
-nicht durch die Verletzung, oder Antragsteller nach Abs 2, siehe Lesarten). -/
+/-- § 43 Abs 5: Rückerstattung. `antragNachAbs3`: der Empfänger war nach Abs 3 antragsberechtigt (bis 18. 12. 2017 ohne
+Bedeutung: Der Verweis auf Abs 1 und 3 erfasste damals alle Antragsteller). `some true`: der Betrag wurde durch Verletzung der
+Meldepflicht zu Unrecht empfangen; `none`: Abs 5 ordnet nach seinem Wortlaut nichts an (nicht zu Unrecht, nicht durch die
+Verletzung, oder seit 19. 12. 2017 Antragsteller nach Abs 2, siehe Lesarten). -/
 def rueckerstattung (tag : Datum) (antragNachAbs3 zuUnrecht durchMeldeverletzung : Bool) : Option Bool :=
   if Datum.lt tag ⟨2013, 12, 31⟩ then none
-  else if antragNachAbs3 && zuUnrecht && durchMeldeverletzung then some true else none
+  else if (antragNachAbs3 || Datum.lt tag ⟨2017, 12, 19⟩) && zuUnrecht && durchMeldeverletzung then some true else none
 
 /-- Gegenstand nach § 45. -/
 inductive Akt where
@@ -198,6 +200,9 @@ example : kosten ⟨2013, 12, 30⟩ .praeventivBeratung = none := by decide
 example : rueckerstattung ⟨2026, 1, 1⟩ true true true = some true := by decide
 example : rueckerstattung ⟨2026, 1, 1⟩ true true false = none := by decide
 example : rueckerstattung ⟨2026, 1, 1⟩ false true true = none := by decide
+example : rueckerstattung ⟨2017, 12, 18⟩ false true true = some true := by decide
+example : rueckerstattung ⟨2017, 12, 19⟩ false true true = none := by decide
+example : rueckerstattung ⟨2013, 12, 30⟩ true true true = none := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .vereinbarung = some true := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .sonstiges = none := by decide
 

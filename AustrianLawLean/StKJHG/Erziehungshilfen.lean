@@ -73,7 +73,7 @@ zur Erziehung nach dem 5. Abschnitt StJWG 1991 sind als Erziehungshilfen weiterz
 
 ## Nicht modelliert
 
-* § 25 Abs 2 und 3 (Inhalt und Erkenntnisquellen der Abklärung) und Abs 5 (Mitwirkung der Mitteilungspflichtigen).
+* § 25 Abs 2 bis 4 (Inhalt, Erkenntnisquellen, Beteiligung und Pflichten der Eltern) und Abs 5 (Mitwirkung der Mitteilungspflichtigen).
 * § 26 Abs 1 (Inhalt des Hilfeplans, Wille der Beteiligten) und Abs 3 (zwei Fachkräfte „erforderlichenfalls“): Wertungen.
 * § 27 Abs 2 (Umfang der Unterstützung) und § 28 Abs 2 (Formen der vollen Erziehung; `Einrichtungen`, `Pflege`).
 -/
@@ -128,11 +128,12 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 und § 28 Abs 1: Art der Erziehungshilfe. Ist die Gefährdung zu Hause abwendbar, gilt § 27; ist sie nur außerhalb
-abwendbar, § 28 (nur bei Betrauung zur Gänze). -/
+abwendbar, § 28 (nur bei Betrauung zur Gänze). Ein gefährdetes Kindeswohl ist auch nicht gewährleistet: Für § 27 genügt eines
+von beiden. -/
 def art (stichtag : Datum) (l : Lage) : Art :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else match l.abwendbarZuHause with
-    | .ja => match l.wohlNichtGewaehrleistet with
+    | .ja => match Wertung.oder l.wohlNichtGewaehrleistet l.gefaehrdet with
       | .ja => .unterstuetzung
       | .nein => .keine
       | .offen => .offen
@@ -215,6 +216,9 @@ example : art ⟨2026, 3, 1⟩ { musterVoll with zurGaenzeBetraut := false } = .
 example : art ⟨2026, 3, 1⟩ { musterVoll with abwendbarZuHause := .ja } = .unterstuetzung := by decide
 example : art ⟨2026, 3, 1⟩ ⟨.nein, .nein, .ja, true⟩ = .keine := by decide
 example : art ⟨2026, 3, 1⟩ ⟨.nein, .nein, .offen, true⟩ = .keine := by decide
+example : art ⟨2026, 3, 1⟩ ⟨.offen, .ja, .ja, true⟩ = .unterstuetzung := by decide
+example : art ⟨2026, 3, 1⟩ ⟨.ja, .nein, .ja, true⟩ = .unterstuetzung := by decide
+example : art ⟨2026, 3, 1⟩ ⟨.offen, .nein, .ja, true⟩ = .offen := by decide
 example : art ⟨2026, 3, 1⟩ ⟨.ja, .ja, .offen, true⟩ = .offen := by decide
 example : art ⟨2013, 12, 30⟩ musterVoll = .offen := by decide
 example : abklaerungPflicht ⟨2026, 3, 1⟩ .ja = .ja := by decide

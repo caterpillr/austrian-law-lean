@@ -42,6 +42,9 @@ Anleitung einer Fachkraft zulässig, sofern Art und Umfang der Tätigkeit keine 
 * VwGH Ra 2020/11/0227 (4. 5. 2023), ECLI:AT:VWGH:2023:RA2020110227.L01 (Rechtssatz): Obwohl § 7 keinen Antrag nennt, ergeht
   die Bewilligung nur auf Antrag (Auslegung nach dem Grundsatzgesetz); festgestellt wird die Eignung nur für die Leistung, die
   tatsächlich erbracht werden soll (`bewilligungMoeglich`).
+* VwGH 2001/11/0158 (14. 9. 2004), ECLI:AT:VWGH:2004:2001110158.X01 (Rechtssatz, zum früheren Jugendwohlfahrtsgesetz 1991):
+  Liegen die Voraussetzungen der Bewilligung nicht mehr vor, ist sie zu widerrufen, ohne dass ein Mängelbehebungsbescheid
+  vorgesehen wäre. Für § 7 Abs 5 nur eine Analogie; sie stützt `stkjhg_widerruf_geht_maengeln_vor`.
 * VwGH 2001/11/0158 (14. 9. 2004), ECLI:AT:VWGH:2004:2001110158.X02 (Rechtssatz, zum früheren Jugendwohlfahrtsgesetz 1991):
   Ein zwingend vorgesehener Mängelbehebungsbescheid kann nicht durch Empfehlungen ersetzt werden. Für § 7 Abs 5 nur eine
   Analogie.
@@ -67,6 +70,8 @@ Anerkennungen von Einrichtungen der freien Jugendwohlfahrt (§ 10a Abs 1) „ble
 
 ## Nicht modelliert
 
+* § 7 Abs 2 Satz 3 (neuerliche Prüfung bei geänderten Voraussetzungen), Abs 3 Satz 2 (Pflegepersonen) und § 32 Abs 1 und 2
+  (Begriff und Arten sozialpädagogischer Einrichtungen).
 * § 7 Abs 6 (Auskunfts-, Vorlage- und Übermittlungspflichten): Pflichten ohne eigene Zahl; die Strafe in `Strafen`.
 * § 9 Abs 2 (Verordnung über Ausbildung und Zahl der Fachkräfte) und Abs 3 (Fortbildung, Supervision).
 * § 50 Abs 3 Satz 3 (ergänzende Auflagen bei Abweichungen) ist nur als Befugnis erwähnt; § 8 (fachliche Ausrichtung).

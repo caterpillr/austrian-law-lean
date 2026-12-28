@@ -60,3 +60,14 @@ dabei sichtbar); nichts gebaut, keine RIS-Abfrage, nur gespeicherte Seiten. Die 
 | K3: vor 2014 Bestellte | Als Lesart in `Anwaltschaft` eingetragen. |
 | K3: Beratung durch Private | Docstring und Lesart auf Adoptivwerber eingeschränkt. |
 | K4 (6 Funde) | Köpfe und Docstrings berichtigt: Rechtssätze zu § 9 und § 28 Abs 2 angeführt, Suche unter `KJHG Stmk 2013` genannt, Fassungshinweis zu Ra 2017/11/0257, § 30 Abs 1 als Quelle, § 8 ohne Pilotprojekte. |
+
+## Nachtrag: Schlussdurchsicht
+
+Vier weitere Punkte, alle erledigt; kein weiterer Review danach.
+
+| Fund | Was geschah |
+|---|---|
+| K2: § 43 Abs 5 in der Fassung bis 18. 12. 2017 | Der Verweis auf Abs 1 erfasste damals alle Antragsteller; `rueckerstattung` gibt für diese Zeit auch ohne Antrag nach Abs 3 `some true`. Beispiele an beiden Seiten des 19. 12. 2017. |
+| K3: `art` bei gefährdetem, aber als gewährleistet oder offen eingegebenem Kindeswohl | Für § 27 genügt jetzt auch die festgestellte Gefährdung. |
+| K4: Widerruf vor Mängelauftrag | VwGH 2001/11/0158, Rechtssatz 1, als Analogie angeführt. |
+| K4: ‚Nicht modelliert‘ | § 7 Abs 2 Satz 3 und Abs 3 Satz 2, § 25 Abs 4, § 32 Abs 1 und 2 ergänzt. |
