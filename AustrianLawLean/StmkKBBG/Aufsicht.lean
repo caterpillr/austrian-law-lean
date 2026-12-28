@@ -140,7 +140,10 @@ def aufsichtBesteht (stichtag : Datum) (bisSchuleintritt uebernommen uebergeben 
 
 /-! ## Beispiele -/
 
-/-- Ein Stichtag nach Inkrafttreten. -/
+/-- Ein Stichtag nach Inkrafttreten.
+@nicht-modelliert 20001503/p23/abs1: Wem die Aufsicht während der Öffnungszeit obliegt, ist eine Zuweisung ohne Rechenregel.
+@nicht-modelliert 20001503/p23/abs2: Die verantwortlichen Personen bei Veranstaltungen ergeben sich aus Dienstobliegenheit und Zustimmung.
+@nicht-modelliert 20001503/p23/abs5: Die gesonderte Beaufsichtigung außerhalb der Öffnungszeit hat keinen Schlüssel. -/
 def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 
 /-- Kein Kindergarten: die Ausnahme greift nicht. -/
