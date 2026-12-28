@@ -54,27 +54,41 @@ heißt nur ‚nicht nach § 53 erlaubt‘.
 
 ## Nicht modelliert
 
-* § 51 Abs 4 Satz 1, 3 und 4 (Bestellung für die Pachtdauer, vorzeitige Enthebung nur mit Zustimmung der Behörde).
+* § 51 Abs 4 Satz 1 (Bestellung für die Dauer des Pachtverhältnisses).
 * Die Verlässlichkeit und körperliche und geistige Eignung (Abs 1 lit c, d): Wertung `eignung`.
 * Das Töten von Hunden und Katzen durch das Jagdschutzorgan (§ 34).
 * Prüfungskommission, Prüfungsstoff und Verordnung (§ 52 Abs 2, 4 und 5), Anerkennung nach Abs 6.
 * § 51 Abs 2 im Übrigen (Zahl und Beschäftigungsausmaß nach Größe und Wildbestand: Ermessen), Abs 5 (Angelobung, Ausweis),
-  § 53 Abs 1 und 2 (Aufgaben ohne eigene Zahl), Abs 3 und 5 über die Festnahme hinaus.
+  § 53 Abs 1 und 2 (Aufgaben ohne eigene Zahl), Abs 3 über die Festnahme hinaus, Abs 5 außer der Freilassung und
+  Rückgabe.
 
 Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 20000567/p51/abs1: Einrichtung eines ständigen Jagdschutzdienstes: Aufgabenzuweisung ohne Zahl oder Frist.
+* @nicht-modelliert 20000567/p51/abs2/satz1-3: Zahl und Beschäftigungsausmaß der Organe nach Bedarf, Größe und Wildbestand: Wertung ohne Zahl; wer zu
+  bestellen hat, richtet sich nach dem Pachtvertrag.
+* @nicht-modelliert 20000567/p51/abs2/satz5: Bescheid über den Umfang der Bestellung: Ermessen.
 * @nicht-modelliert 20000567/p51/abs4/satz1: Die Dauer richtet sich nach dem Jagdpachtverhältnis; eine eigene Zahl oder Grenze nennt der
   Satz nicht.
 * @nicht-modelliert 20000567/p51/abs5: Angelobung, Ausweis und Abzeichen.
+* @nicht-modelliert 20000567/p51/abs6/satz2: Aufgaben und Befugnisse des Jagdschutzbeauftragten: Verweis auf § 53 Abs 1, 3 und 4; die Funktionen
+  unterscheiden nicht, wer handelt.
+* @nicht-modelliert 20000567/p51/abs6/satz3: Verweis auf Abs. 5 (Angelobung, Ausweis).
+* @nicht-modelliert 20000567/p51/abs6/satz4: Fassungsvermerk.
 * @nicht-modelliert 20000567/p52/abs2: Prüfungskommission.
+* @nicht-modelliert 20000567/p52/abs4/satz1: Schriftlicher und mündlicher Teil der Prüfung.
+* @nicht-modelliert 20000567/p52/abs4/satz2: Prüfungsstoff.
 * @nicht-modelliert 20000567/p52/abs5: Verordnungsermächtigung.
 * @nicht-modelliert 20000567/p52/abs6: Anerkennung von Ausbildungsnachweisen: Die Funktionen nehmen „bestanden oder anerkannt“ als Eingabe.
 * @nicht-modelliert 20000567/p53/abs1: Aufsichts- und Meldepflichten ohne Zahl oder Frist.
 * @nicht-modelliert 20000567/p53/abs2: Beratung und Maßnahmen bei Gefahr im Verzug: Wertung ohne gerechnete Grenze.
 * @nicht-modelliert 20000567/p53/abs3: Befugnisse zur Identitätsfeststellung und Beschlagnahme: nicht gerechnet; die Festnahme steht in Abs. 4.
+* @nicht-modelliert 20000567/p53/abs5/satz1: Übergabe an die Behörde ohne Verzug: keine gerechnete Frist.
+* @nicht-modelliert 20000567/p53/abs5/satz3: Belehrung über die Gründe der Festnahme.
+* @nicht-modelliert 20000567/p53/abs5/satz4: Schonung der Person: Verhaltensregel ohne genannte Rechtsfolge.
+* @nicht-modelliert 20000567/p53/abs5/satz5: Fassungsvermerk.
 -/
 
 -- Modultabelle: §§ 51 bis 53 Vlbg. JagdG | `flaeche_grenze_vbg_jagd`, `wiederholung_grenze_vbg_jagd`
@@ -96,25 +110,25 @@ def giltAb53 : Datum := ⟨2021, 12, 8⟩
 
 /-- § 51 Abs 2 Satz 4: Muss ein Berufsjäger bestellt sein? Über 1 800 Hektar anrechenbarer Fläche, außer die Aufgaben fallen
     nur in geringem Umfang an.
-    @key 20000567/p51/abs2 -/
+    @key 20000567/p51/abs2/satz4 -/
 def berufsjaegerPflicht (hektar : Nat) (geringerUmfang : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb51 then none else some (decide (1800 < hektar) && !geringerUmfang)
 
 /-- § 51 Abs 6: Kann die Behörde den Berechtigten von der Bestellpflicht entbinden? Er muss die Voraussetzungen des § 52
     erfüllen, das Gebiet weniger als 500 Hektar haben und der Aufwand gering sein. „kann“: Ermessen der Behörde.
-    @key 20000567/p51/abs6 -/
+    @key 20000567/p51/abs6/satz1 -/
 def entbindungZulaessig (hektar : Nat) (voraussetzungenP52 geringerUmfang : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb51 then none else some (voraussetzungenP52 && decide (hektar < 500) && geringerUmfang)
 
 /-- § 51 Abs 3 Satz 2 und 3: Ist die Genehmigung zu erteilen? Die Voraussetzungen des § 52 und die Zustimmung des
     Jagdverfügungsberechtigten; eine aus unsachlichen Gründen verweigerte Zustimmung ersetzt die Behörde.
-    @key 20000567/p51/abs3 -/
+    @key 20000567/p51/abs3/satz1-3 -/
 def genehmigungZuErteilen (voraussetzungenP52 zustimmung verweigerungUnsachlich : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb51 then none else some (voraussetzungenP52 && (zustimmung || verweigerungUnsachlich))
 
 /-- § 51 Abs 3 Satz 4: Ist die Genehmigung zu widerrufen? Die Voraussetzungen fehlen oder die Pflichten werden mehrfach
     verletzt.
-    @key 20000567/p51/abs3 -/
+    @key 20000567/p51/abs3/satz4 -/
 def widerrufZwingend (voraussetzungenP52 mehrfachVerletzt : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb51 then none else some (!voraussetzungenP52 || mehrfachVerletzt)
 
@@ -179,7 +193,7 @@ def pruefungsZulassung (alter ausbildungsjahre : Nat) (tag : Datum) : Option Wer
     `none`); die erste
     Wiederholung ist der zweite Antritt, höchstens zwei Wiederholungen. Vor der zweiten Wiederholung ist mindestens ein Jahr
     seit der ersten (`ersteWiederholung`) zu warten. **Lesart:** Das Jahr ist am Jahrestag erfüllt.
-    @key 20000567/p52/abs4 -/
+    @key 20000567/p52/abs4/satz3 -/
 def wiederholungZulaessig (antritte : Nat) (ersteWiederholung : Option Datum) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb52 then none
   else match antritte, ersteWiederholung with
@@ -196,7 +210,7 @@ def festnahmeZulaessig (jagendOderMitBeute bekannt weistAus sofortFeststellbar :
   if Datum.lt tag giltAb53 then none else some (jagendOderMitBeute && !bekannt && !weistAus && !sofortFeststellbar)
 
 /-- § 53 Abs 5 Satz 2: Freilassung oder Rückgabe, wenn der Grund vor der Übergabe wegfällt.
-    @key 20000567/p53/abs5 -/
+    @key 20000567/p53/abs5/satz2 -/
 def freilassen (grundEntfallen schonUebergeben : Bool) : Bool := grundEntfallen && !schonUebergeben
 
 /-! ## Sätze -/

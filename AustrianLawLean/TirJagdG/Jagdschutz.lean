@@ -70,10 +70,10 @@ heißt nur ‚nicht nach § 35 erlaubt‘; Notwehr (§ 3 StGB) und Anhalterechte
 * § 35 Abs 2 lit a (anhalten, Identität feststellen, anzeigen, Gegenstände abnehmen, Fahrzeuge und Rucksäcke untersuchen).
 * § 33 Abs 10 (Teilprüfung in einem Gegenstand und deren Frist).
 * Verlässlichkeit nach § 32 Abs 1 lit. d über die gesetzlichen Regelfälle hinaus und die Eignung: Wertungen.
-* § 32 Abs 1 lit. a bis c, f und g (Staatsbürgerschaft, Alter, Jagdkarte, Nähe, Zeit) und die Bestellung nach § 34 Abs 1 und 6
-  (Frist von vier Wochen, Widerruf).
+* § 32 Abs 1 lit. a bis c, f und g (Staatsbürgerschaft, Alter, Jagdkarte, Nähe, Zeit) aus § 34 die Frist
+  von vier Wochen (Abs 1) und der Widerruf (Abs 6).
 * § 33 außer den Zulassungsvoraussetzungen und der Wiederholung (Prüfungskommission, Prüfungsgegenstände, Gebühren).
-* § 33a Abs 3 bis 5 (Anerkennung, Verlängerung der Frist, Verordnung), § 34 Abs 3, 4, 7 und 8 (Angelobung, Ausweis).
+* § 33a Abs 3 und 5 (Anerkennung, Verordnung), § 34 Abs 3, 4, 7 und 8 (Angelobung, Ausweis).
 * § 35 Abs 3 (Übergabe, Freilassung und Belehrung Festgenommener) und Abs 4 (kein Schadenersatz).
 
 Keine Rechtsauskunft. Siehe README.
@@ -81,6 +81,9 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 10000088/p31/abs1: Bestellung durch die Behörde auf Vorschlag, gemeinsames Organ und Aufforderung zum Vorschlag (angemessene Frist): Verfahren, nicht gerechnet.
+* @nicht-modelliert 10000088/p31/abs2/satz2: Zusätzliche Jagdschutzorgane bei entsprechend größerem Ausmaß: Ermessen ohne genannte Zahl.
+* @nicht-modelliert 10000088/p31/abs3/satz2: Feststellungsbescheid und Zustellung an die Landarbeiterkammer: Verfahren.
+* @nicht-modelliert 10000088/p31/abs3/satz3: Beschwerderecht der Landarbeiterkammer: Verfahren.
 * @nicht-modelliert 10000088/p32/abs1: Voraussetzungen lit. a bis c, f und g nicht gerechnet; lit. d in `verlaesslich`, lit. e in `fachlichGeeignet`.
 * @nicht-modelliert 10000088/p33/abs1: Ausbildungslehrgänge des Jägerverbandes: Organisation.
 * @nicht-modelliert 10000088/p33/abs1a: Ersatz des Lehrganges bei außergewöhnlichen Umständen: Beschluss und Genehmigung.
@@ -96,6 +99,10 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p33/abs14: Verordnungsermächtigung zum Ersatz der Prüfung.
 * @nicht-modelliert 10000088/p33/abs15: Ergänzungsprüfung nach einer Verordnung nach Abs. 14.
 * @nicht-modelliert 10000088/p33a/abs1: Veranstaltungen des Jägerverbandes und Teilnahmeberechtigung: Organisation.
+* @nicht-modelliert 10000088/p33a/abs2/satz3: Formlose Bestätigung der Teilnahme durch den Jägerverband.
+* @nicht-modelliert 10000088/p33a/abs2/satz4: Vorlage oder Übermittlung der Bestätigung an die Behörde, ohne Frist.
+* @nicht-modelliert 10000088/p33a/abs2/lita: Vorlage einer schriftlichen Bestätigung.
+* @nicht-modelliert 10000088/p33a/abs2/litb: Übermittlung einer elektronischen Bestätigung.
 * @nicht-modelliert 10000088/p33a/abs3: Anerkennung anderer Veranstaltungen nach Gleichwertigkeit.
 * @nicht-modelliert 10000088/p33a/abs5: Verordnungsermächtigung.
 * @nicht-modelliert 10000088/p34/abs1/satz1: Die Frist von vier Wochen ab Einlangen des Vorschlags wird nicht gerechnet; die Voraussetzungen
@@ -134,8 +141,9 @@ def giltAb2023 : Datum := ⟨2023, 4, 1⟩
 /-- § 31 Abs 2 und 3: Ist für ein Jagdgebiet ein Berufsjäger zu bestellen? Über 3 000 Hektar immer; über 2 000 Hektar, wenn
     wenigstens 1 500 Hektar Wald sind. Mehr Wald als Fläche ist eine unmögliche Eingabe (`none`). `abgesehen`: die Bezirksverwaltungsbehörde hat nach Abs 3 mit Feststellungsbescheid
     abgesehen (ihr Ermessen). Die Teilverpachtung oder teilweise Selbstbewirtschaftung ändert nichts (Abs 2 letzter Satz).
-    @key 10000088/p31/abs2
-    @key 10000088/p31/abs3 -/
+    @key 10000088/p31/abs2/satz1
+    @key 10000088/p31/abs2/satz3
+    @key 10000088/p31/abs3/satz1 -/
 def berufsjaegerPflicht (hektar wald : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb2025 || decide (hektar < wald) then none
   else some (!abgesehen && (decide (3000 < hektar) || (decide (2000 < hektar) && decide (1500 ≤ wald))))
@@ -213,7 +221,8 @@ def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) :
     der Frist (Jahrestag bzw. Verlängerung) ist sie verletzt. Wer eine Verlängerung hat, muss außerdem an der nächsten
     Veranstaltung teilnehmen (Abs 4 Satz 2): `naechsteVersaeumt` (nur mit Verlängerung von Bedeutung) sagt, ob diese schon
     vorbei ist und versäumt wurde. `none` vor dem 20. August 2024.
-    @key 10000088/p33a/abs2
+    @key 10000088/p33a/abs2/satz1
+    @key 10000088/p33a/abs2/satz2
     @key 10000088/p33a/abs4 -/
 def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (naechsteVersaeumt : Bool)
     (tag : Datum) : Option Bool :=
@@ -242,10 +251,10 @@ def berufsjaegerZulassung (alter : Nat) (karte lehre waldaufseherKenntnisse lehr
   else some (decide (18 ≤ alter) && karte && lehre && waldaufseherKenntnisse && lehrgang && ersteHilfe)
 
 /-- § 33 Abs 11: Sowohl ein Prüfungsgegenstand als auch die ganze Prüfung höchstens zweimal wiederholen. `antritte` sind die
-    bisherigen Antritte (der erste ist keine Wiederholung).
+    bisherigen Antritte (der erste ist keine Wiederholung; ohne Antritt gibt es keine).
     @key 10000088/p33/abs11 -/
 def wiederholungZulaessig (antritte : Nat) (tag : Datum) : Option Bool :=
-  if Datum.lt tag giltAb2023 then none else some (decide (antritte ≤ 2))
+  if Datum.lt tag giltAb2023 then none else some (decide (1 ≤ antritte) && decide (antritte ≤ 2))
 
 /-- Was ein Jagdschutzorgan antrifft (§ 35 Abs 2 lit c). `erkennbarerDiensthund`: als Haus- oder Gebrauchshund erkennbar, in
     Dienst verwendet und nur vorübergehend der Einwirkung entzogen. -/
@@ -352,7 +361,8 @@ example : aufseherZulassung true true true 250 true ⟨2026, 1, 1⟩ = some true
 example : aufseherZulassung true true true 249 true ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : berufsjaegerZulassung 18 true true true true true ⟨2026, 1, 1⟩ = some true := by decide +kernel
 example : berufsjaegerZulassung 17 true true true true true ⟨2026, 1, 1⟩ = some false := by decide +kernel
-example : wiederholungZulaessig 2 ⟨2026, 1, 1⟩ = some true ∧ wiederholungZulaessig 3 ⟨2026, 1, 1⟩ = some false := by
+example : wiederholungZulaessig 0 ⟨2026, 1, 1⟩ = some false ∧ wiederholungZulaessig 1 ⟨2026, 1, 1⟩ = some true ∧
+    wiederholungZulaessig 2 ⟨2026, 1, 1⟩ = some true ∧ wiederholungZulaessig 3 ⟨2026, 1, 1⟩ = some false := by
   decide +kernel
 example : festnahmeZulaessig false true true true ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some false := by decide +kernel

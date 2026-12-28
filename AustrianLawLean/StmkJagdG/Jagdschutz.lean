@@ -66,8 +66,7 @@ heißt nur ‚nicht nach § 35 erlaubt‘; § 7 StAOG, Notwehr (§ 3 StGB) und A
 * Der Inhalt der Prüfung und der Kurse (Verordnungen nach Abs 8 und 10), die Höhe des Aufwandersatzes (Abs 9, GebAG).
 * § 34 Abs 1 (Pflicht zur Namhaftmachung, Meldepflichten), Abs 3 (Verzeichnis), Abs 10.
 * Das Töten wild jagender Hunde und Katzen (§ 60) und die Anzeigepflicht samt den weiteren Befugnissen nach § 76.
-* § 35 Abs 1 Z 4 (Verfolgung über das Aufsichtsgebiet hinaus) außer als Folge der Festnahmebefugnis; die waffenrechtlichen
-  Vorschriften.
+* Die waffenrechtlichen Vorschriften (§ 35 Abs 1 Z 1).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -81,6 +80,11 @@ Keine Rechtsauskunft. Siehe README.
   je Ziffer.
 * @nicht-modelliert 20000850/p34/abs3: Verzeichnis der Bezirksverwaltungsbehörde und Meldung von Veränderungen ohne Frist in Tagen.
 * @nicht-modelliert 20000850/p34/abs8: Verordnungsermächtigung; die Zulassung zur Prüfung (nur Pächterfähige) ist nicht modelliert.
+* @nicht-modelliert 20000850/p34/abs9/satz2: Aufwandersatz an die ersatzweise bestellten Organe: angemessen, ohne Zahl.
+* @nicht-modelliert 20000850/p34/abs9/satz3: Festsetzung des Betrags durch die Behörde nach dem Gebührenanspruchsgesetz.
+* @nicht-modelliert 20000850/p35/abs2/satz1: Übergabe an die Behörde ohne Verzug: keine gerechnete Frist.
+* @nicht-modelliert 20000850/p35/abs2/satz4: Schonung der Person bei Festnahme und Vorführung: Verhaltensregel ohne genannte Rechtsfolge.
+* @nicht-modelliert 20000850/p35/abs2/satz7: Fassungsvermerk.
 * @nicht-modelliert 20000850/p34/abs10: Weiterbildungskurse und Verordnungsermächtigung.
 * @nicht-modelliert 20000850/p34/abs1: Pflicht zur Namhaftmachung und Meldepflichten ohne Zahl oder Frist.
 * @nicht-modelliert 20000850/p82f/abs2: Übergang für Jagdgebietsfeststellungen: kein Jagdschutz.
@@ -103,8 +107,8 @@ def giltAb : Datum := ⟨2024, 2, 6⟩
 def novelle2015 : Datum := ⟨2015, 2, 6⟩
 
 /-- Angaben zu einer Person, die als Jagdaufsichtsorgan bestellt werden soll. `paechterfaehig`: Pächterfähigkeit nach § 15
-    (Eingabe). `berufsjaegerpruefung`: die Berufsjägerprüfung, die nach Abs 6 lit a auch von der Aufsichtsjägerprüfung
-    enthebt. `forstpruefung`: eine der Staatsprüfungen nach Abs 6 lit b oder c. `aufsichtsjaegerpruefung` und `kurs`: Tag der
+    (Eingabe). `berufsjaegerpruefung`: die steirische Berufsjägerprüfung, die nach Abs 6 lit a auch von der Aufsichtsjägerprüfung
+    enthebt (Abs 4 nennt die Berufsjägerprüfung ohne diesen Zusatz; Prüfungen anderer Länder sind hier keine Eingabe). `forstpruefung`: eine der Staatsprüfungen nach Abs 6 lit b oder c. `aufsichtsjaegerpruefung` und `kurs`: Tag der
     Prüfung und des letzten Weiterbildungskurses. `fremdePruefung`: Prüfung eines anderen Landes, die den steirischen
     Vorschriften entspricht (Abs 7). `rechtlicherTeil`: Tag, an dem der rechtliche Teil der steirischen Prüfung bestanden wurde.
     `staog`: die Voraussetzungen der §§ 3 und 4 StAOG (nicht modelliert). -/
@@ -185,7 +189,8 @@ def bestellungsdauerZulaessig (bis periodenende tag : Datum) : Option Bool :=
     entspricht, ein freier letzter Tag rückt auf den nächsten Werktag (§§ 32 Abs 2 und 33 Abs 2 AVG). Vor Ablauf der Frist
     `nein`. Wer erst nach Ablauf, aber bis zum Tag `tag` namhaft macht, bevor die Behörde bestellt hat: offen, der Text sagt
     nur, dass die Ersatzbestellung mit der Bestellung des Namhaftgemachten endet. `none` vor dem 6. Februar 2024.
-    @key 20000850/p34/abs9 -/
+    @key 20000850/p34/abs9/satz1
+    @key 20000850/p34/abs9/satz4 -/
 def ersatzbestellung (aufforderung : Datum) (namhaft : Option Datum) (tag : Datum) : Option Wertung :=
   if Datum.lt tag giltAb then none
   else
@@ -269,7 +274,8 @@ def waffengebrauchZulaessig (angriffRechtswidrig angriffUnmittelbarOderUnternomm
 
 /-- § 35 Abs 2: Ist eine festgenommene Person freizulassen oder eine Sache zurückzugeben? Wenn der Grund vor der Übergabe an
     die Behörde wegfällt.
-    @key 20000850/p35/abs2 -/
+    @key 20000850/p35/abs2/satz2
+    @key 20000850/p35/abs2/satz3 -/
 def freilassen (grundEntfallen schonUebergeben : Bool) : Bool := grundEntfallen && !schonUebergeben
 
 /-- Was mit Wildbret und Trophäe geschieht. -/
@@ -285,7 +291,9 @@ inductive Verbleib where
 /-- § 35 Abs 2 letzte zwei Sätze: Ausfolgung nur, wenn den Jagdausübungsberechtigten an der Tat kein Verschulden trifft;
     „Ansonsten ist die Trophäe gemäß § 78 für verfallen zu erklären“. `nachParagraph78`: Die Voraussetzungen des § 78 Abs 1
     liegen vor (`Strafen.trophaeVerfaellt`). **Lesart:** Fehlen sie, ist offen, ob der Verweis sie verlangt oder nur die Art
-    des Verfalls meint. -/
+    des Verfalls meint.
+    @key 20000850/p35/abs2/satz5
+    @key 20000850/p35/abs2/satz6 -/
 def abgenommeneTrophaee (berechtigterVerschulden nachParagraph78 : Bool) (tag : Datum) : Option Verbleib :=
   if Datum.lt tag novelle2015 then none
   else some (if !berechtigterVerschulden then .ausfolgen else if nachParagraph78 then .trophaeVerfallen else .offen)
