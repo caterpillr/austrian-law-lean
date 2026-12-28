@@ -77,7 +77,9 @@ structure Lage where
 
 /-- § 18 Abs 2 und 4: Bezieher, die einbezogen sind, über Beiträge. Ist die Einbeziehung nicht möglich, „weil“ die Person keine
     Sozialhilfe bezieht, trägt das Land die Kosten. Wer bezieht und dennoch nicht einbezogen werden kann, ist nicht genannt;
-    ebenso, wer einbeziehbar ist, aber nichts bezieht. `none` vor 2020.
+    ebenso, wer einbeziehbar ist, aber nichts bezieht. **Annahme:** Wer weder einbeziehbar ist noch bezieht, ist gerade
+    deshalb nicht einbeziehbar, weil er keine Leistungen bezieht („weil sie keine Leistungen … bezieht“, Abs 4); andere Gründe
+    (etwa eine anderweitige Versicherung) sind nicht erfasst. `none` vor 2020.
     @key 20001239/p18/abs2
     @key 20001239/p18/abs4 -/
 def krankenschutz (stichtag : Datum) (l : Lage) : Option Schutz :=
@@ -234,23 +236,26 @@ inductive Herkunft where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 2: Die Kosten einer Überführung können übernommen werden, innerhalb des Landes oder aus grenznahen Gebieten,
-    soweit dies aus wichtigen, insbesondere familiären Gründen erforderlich ist. `moeglich` ist kein Anspruch; für eine
+    soweit dies aus wichtigen, insbesondere familiären Gründen erforderlich ist. `gedeckt`: Die Kosten der Überführung können aus dem Vermögen der verstorbenen Person bestritten werden oder Dritte sind
+    zur Tragung verpflichtet (§ 20 Abs 1; die Überführung ist Teil der Bestattungskosten). `moeglich` ist kein Anspruch; für eine
     Überführung von anderswo nennt der Satz nichts (`offen`). `none` vor 2020.
     @key 20001239/p20/abs2 -/
-def ueberfuehrung (todestag : Datum) (h : Herkunft) (wichtigeGruende : Wertung) : Option Moeglich :=
+def ueberfuehrung (todestag : Datum) (h : Herkunft) (wichtigeGruende : Wertung) (gedeckt : Bool) : Option Moeglich :=
   if !gilt todestag then none
   else some (match h, wichtigeGruende with
     | .anderswo, _ => .offen
-    | _, .ja => .moeglich
-    | _, .nein => .ausgeschlossen
-    | _, .offen => .offen)
+    | _, _ => if gedeckt then .ausgeschlossen else match wichtigeGruende with
+    | .ja => .moeglich
+    | .nein => .ausgeschlossen
+    | .offen => .offen)
 
 theorem ueberfuehrung_beispiele :
-    ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja = some .moeglich ∧
-      ueberfuehrung ⟨2026, 1, 1⟩ .grenznah .ja = some .moeglich ∧
-      ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .nein = some .ausgeschlossen ∧
-      ueberfuehrung ⟨2026, 1, 1⟩ .anderswo .ja = some .offen ∧
-      ueberfuehrung ⟨2026, 1, 1⟩ .grenznah .offen = some .offen ∧
-      ueberfuehrung ⟨2019, 1, 1⟩ .grenznah .ja = none := by decide +kernel
+    ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja false = some .moeglich ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .grenznah .ja false = some .moeglich ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .nein false = some .ausgeschlossen ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .anderswo .ja false = some .offen ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .grenznah .offen false = some .offen ∧
+      ueberfuehrung ⟨2019, 1, 1⟩ .grenznah .ja false = none ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja true = some .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Zusatzleistungen

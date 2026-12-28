@@ -130,17 +130,21 @@ theorem abrechnung_beispiele :
     abrechnen 1000 900 = .fehlbetrag 100 ∧ abrechnen 900 1000 = .guthaben 100 ∧ abrechnen 900 900 = .ausgeglichen := by decide
 
 /-- § 44 Abs 2: Ist der Antrag der Gemeinde auf einen Kostenbescheid am Tag `antrag` rechtzeitig (sechs Monate ab Bekanntgabe
-    der Verpflichtung)? `none` vor 2020 und wenn die Frist die Unterbrechung 2020 berührt.
+    der Verpflichtung)? `antrag` ist der Tag, an dem der Antrag zur Post gegeben oder eingebracht wird; der Postlauf zählt nicht
+    (§ 33 Abs 3 AVG). `none` vor 2020, wenn die Frist die Unterbrechung 2020 berührt (auch mit einem Ende am Samstag,
+    21. März 2020) und für einen Antrag vor der Bekanntgabe.
     @key 20001239/p44/abs2 -/
 def kostenbescheidAntragRechtzeitig (bekanntgabe antrag : Datum) : Option Wertung :=
   let ende := bekanntgabe.plusMonate 6
-  if !gilt bekanntgabe || (Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende) then none
+  if !gilt bekanntgabe || (Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende)
+      || Datum.lt antrag bekanntgabe then none
   else some (rechtzeitigAvgOderArt5 ende antrag)
 
 theorem kostenbescheid_beispiele :
     kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = some .ja ∧
       kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = some .nein ∧
       kostenbescheidAntragRechtzeitig ⟨2026, 1, 11⟩ ⟨2026, 7, 13⟩ = some .ja ∧
-      kostenbescheidAntragRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 7, 1⟩ = none := by decide +kernel
+      kostenbescheidAntragRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 7, 1⟩ = none ∧
+      kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Kostentragung

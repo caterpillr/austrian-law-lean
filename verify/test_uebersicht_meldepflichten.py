@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 12, 7, 7, 6, 7, 24, 2, 10, 2]
+ZEILEN_JE_ABSCHNITT = [11, 13, 7, 7, 7, 7, 24, 2, 10, 2]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -42,6 +42,7 @@ AUS_MODUL = {
     (1, 10): ("kind_erhoehte_beihilfe", "true false .ja 12 60", "fünf Jahre"),
     (1, 11): ("kind_fruehkarenz_steiermark", "⟨2027, 5, 15⟩ = .ja", "zwei Monate vor"),
     (1, 12): ("kind_fruehkarenz_salzburg", "⟨2027, 4, 12⟩ = some .ja", "eine Woche vor"),
+    (1, 13): ("kind_tirol_anmeldung", "⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster", "bis 30. April"),
     (2, 1): ("heirat_melderegister", "false = none", "Sie melden nichts"),
     (2, 2): ("heirat_melderegister", "some (.monate 1)", "binnen eines Monats"),
     (2, 3): ("heirat_auto", "= .keine", "Keine Anzeige"),
@@ -62,6 +63,7 @@ AUS_MODUL = {
     (4, 4): ("leistungen_pension", ".tage 7", "binnen sieben Tagen"),
     (4, 5): ("leistungen_ausgleichszulage", ".erwerb = .tage 7", "binnen zwei Wochen"),
     (4, 6): ("leistungen_studienbeihilfe", ".wochen 2", "binnen zwei Wochen"),
+    (4, 7): ("aenderung_sozialhilfe_salzburg", "true false true = true", "unverzüglich"),
     (5, 1): ("tod_anzeige", "werktagMoFr", "folgenden Werktag"),
     (5, 3): ("tod_auto", "todFrist = none", "Eine Frist nennt die Bestimmung nicht"),
     (5, 4): ("tod_waffen", "some .unverzueglich", "unverzüglich"),
@@ -114,6 +116,8 @@ SOLL_NUR_RIS = {(5, 2)}
 SOLL_SAETZE = {
     "kind_fruehkarenz_steiermark": "StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧ StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein",
     "kind_fruehkarenz_salzburg": "SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧ SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein",
+    "kind_tirol_anmeldung": "TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, false⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 2, 2⟩, false, .anmeldung, false⟩ = .nachEnde ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧ TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich",
+    "aenderung_sozialhilfe_salzburg": "SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false true = true ∧ SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false false = false",
     "umzug_anmelden": "MeldeG.Meldepflicht.anmeldung 10 (10 + 3) = .rechtzeitig ∧ MeldeG.Meldepflicht.anmeldung 10 (10 + 4) = .verspaetet",
     "umzug_abmelden": "MeldeG.Meldepflicht.abmeldungRechtzeitig 10 (10 - 3) = true ∧ MeldeG.Meldepflicht.abmeldungRechtzeitig 10 (10 + 3) = true ∧ MeldeG.Meldepflicht.abmeldungRechtzeitig 10 (10 + 4) = false",
     "umzug_ummelden": "MeldeG.Meldepflicht.ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ = .ja ∧ MeldeG.Meldepflicht.ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein",

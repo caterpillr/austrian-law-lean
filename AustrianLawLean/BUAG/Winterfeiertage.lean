@@ -135,7 +135,8 @@ structure Ersatzfall where
   tageOhneRefundierung : Nat
   deriving Repr
 
-/-- § 13j Abs 1: Der ersatzweise Anspruch in Cent: Vergütung der nicht refundierten Tage, um 30% gekürzt, davon der Anteil nach den Wochen; ohne Anspruchsvoraussetzungen 0; `none` vor dem Winter 2015/16. -/
+/-- § 13j Abs 1: Der ersatzweise Anspruch in Cent: Vergütung der nicht refundierten Tage, um 30% gekürzt, davon der Anteil nach den Wochen; ohne Anspruchsvoraussetzungen 0; `none` vor dem Winter 2015/16. Angenommen ist, dass `tageOhneRefundierung` nicht größer ist als die Zahl der
+    Winterfeiertage (`anzahlTage`); die Funktion prüft das nicht. -/
 def ersatzCent (winterBeginn stundenlohnCent wochenMinuten : Nat) (f : Ersatzfall) : Option Nat :=
   if winterBeginn < giltAbWinter then none
   else some <| if f.beendetVorOderWaehrend && !f.anderesFeiertagsentgelt then

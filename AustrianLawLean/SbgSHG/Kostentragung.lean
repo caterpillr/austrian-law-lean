@@ -26,7 +26,8 @@ Die Beitragssätze des § 40 Abs 4 stehen mit ihren Jahren im Gesetz; die Abs 4,
 LGBl. Nr. 28/1995), für frühere Jahre ist das Ergebnis `none`. Nach § 61 Abs 18 betrug der Gemeindebeitrag zu den Kosten der
 Tageszentren des Jahres 2023 nur 25 vH. Die Regeln zu Verzugszinsen und Aufteilung gelten in der
 Fassung ab 1. Jänner 2025; davor (`LSB40027686`) galt dieselbe 4-vH-Regel ohne die Werktagsfrist, `verzugszinsenProzent` gibt dort `none`. § 41 gilt in
-dieser Fassung vom 1. Jänner 2025 an; der Satz über die Teilung in zwei Hälften tritt mit Ablauf des 31. Dezember 2027 außer Kraft.
+dieser Fassung vom 1. Jänner 2025 an; der Satz über die Teilung in zwei Hälften tritt mit Ablauf des 31. Dezember 2027 außer Kraft. Lesart: § 61 Abs 21 nennt dafür
+den ‚vorletzten Satz‘ des § 41; im konsolidierten Text ist der vorletzte Satz nicht die Hälfteregel. Gelesen wird die Hälfteregel.
 
 ## Rechtsprechung
 

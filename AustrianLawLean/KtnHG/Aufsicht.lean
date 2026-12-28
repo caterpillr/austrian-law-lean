@@ -54,7 +54,7 @@ Maßnahme (Abs 4 bis 6 und 8) lauteten in der Vorfassung gleich und nehmen keine
 
 * **Spätestens alle zwei Jahre (`ueberpruefung_grenze`):** Nach einer Überprüfung am 2. März 2026 ist der 2. März 2028 noch im
   Abstand, der 3. März 2028 nicht mehr.
-* **Nur Gefahr erzwingt die sofortige Wirkung (`wirkung_sofort_gdw`):** Sonst ist ein angemessener Zeitpunkt festzusetzen.
+* **Nur Gefahr erzwingt die sofortige Wirkung (ausgewiesen, `wirkung_sofort_gdw`):** Sonst ist ein angemessener Zeitpunkt festzusetzen.
 * **Alte Bestellungen endeten am 12. November 2025 (`altbestellung_ende`).**
 * **Teiluntersagung (`ausziehen_teil_offen`, `aufnahme_teil`):** Ob Auszug und Aufnahmeverbot auch den nicht untersagten Teil
   treffen, lässt Abs 6 offen.
@@ -62,14 +62,13 @@ Maßnahme (Abs 4 bis 6 und 8) lauteten in der Vorfassung gleich und nehmen keine
 ## Nicht modelliert
 
 Die Durchführung der Überprüfung (Abs 4b, 4c), die Kosten der Maßnahmen bei Gefahr im Verzug und die Vorsorge für Bewohner
-(Abs 6 Satz 2 und 3, Abs 7), die Empfänger der Verständigung (Abs 4 Satz 2, Abs 8 Satz 1), Gelöbnis, Dienstabzeichen und
-Dienstausweis (§ 19a Abs 2 und 6 bis 9). Die Aufhebung der Schließung nach Wegfall des Grundes (Abs 4 Satz 3) ist ein bloßer
-Vollzugsschritt.
+(Abs 6 Satz 3 und die Sicherstellung der Unterbringung in Satz 2, Abs 7), die Empfänger der Verständigung (Abs 4 Satz 2, Abs 8 Satz 1), Gelöbnis, Dienstabzeichen und
+Dienstausweis (§ 19a Abs 2 und 6 bis 9).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19 und 19a K-HG (Aufsicht, Mängel, Schließung; Landesrecht Kärnten) | `ueberpruefung_grenze`, `verlaengerung_wiederholt`, `untersagung_nie_vor_fristende`, `untersagung_sofortauftrag`, `wirkung_sofort_gdw`, `ausziehen_teil_offen`, `altbestellung_ende`
+-- Modultabelle: §§ 19 und 19a K-HG (Aufsicht, Mängel, Schließung; Landesrecht Kärnten) | `ueberpruefung_grenze`, `verlaengerung_wiederholt`, `untersagung_nie_vor_fristende`, `untersagung_sofortauftrag`, `aufnahme_teil`, `ausziehen_teil_offen`, `altbestellung_ende`
 
 namespace AustrianLawLean.KtnHG.Aufsicht
 
@@ -171,32 +170,36 @@ theorem verlaengerung_wiederholt :
       maengelfristVerlaengerung .ja ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ ⟨2028, 3, 2⟩ = .nein := by
   decide +kernel
 
-/-- § 19 Abs 3 Satz 3 K-HG: Muss die Landesregierung den Betrieb (oder Teile) untersagen? Erst nach Ablauf der Frist (Annahme 3) und nur,
-    soweit die Mängel nicht behoben sind.
-    `behoben`: Die Mängel sind am Tag `heute` behoben (Lesart: Wer verspätet, aber vor dem Bescheid behebt, dem ist nicht mehr zu
-    untersagen, weil die Untersagung nur ‚bis zur Beseitigung‘ gilt). Ob eine Untersagung am freien Tag nach dem rechnerischen Ende schon geschuldet ist, ist offen. -/
-def untersagungPflicht (fristende heute : Datum) (behoben : Wertung) : Option Wertung :=
-  if Datum.le inkraft2022 heute then some (und (nicht (bisEnde fristende heute)) (nicht behoben)) else none
+/-- § 19 Abs 3 Satz 3 K-HG: Muss die Landesregierung den Betrieb (oder Teile) untersagen? Erst nach Ablauf der Frist (Annahme 3), wenn
+    die Mängel nicht innerhalb der Frist behoben wurden (`behobenInFrist`). `behobenBisHeute`: Sie sind am Tag `heute` behoben. Wer erst
+    nach der Frist, aber vor dem Bescheid behebt, hat die Voraussetzung des Textes erfüllt, die Untersagung gilt aber nur ‚bis zur
+    Beseitigung‘: offen. Ob eine Untersagung am freien Tag nach dem rechnerischen Ende schon geschuldet ist, ist ebenfalls offen. -/
+def untersagungPflicht (fristende heute : Datum) (behobenInFrist behobenBisHeute : Wertung) : Option Wertung :=
+  if Datum.le inkraft2022 heute then
+    some (und (nicht (bisEnde fristende heute))
+      (und (nicht behobenInFrist) (if behobenBisHeute = .nein then .ja else .offen)))
+  else none
 
 /-- **Nie vor dem Fristende:** Bis zum rechnerischen letzten Tag besteht keine Pflicht zur Untersagung, gleich ob behoben ist. -/
-theorem untersagung_nie_vor_fristende (fristende heute : Datum) (behoben : Wertung)
+theorem untersagung_nie_vor_fristende (fristende heute : Datum) (inFrist bisHeute : Wertung)
     (hg : Datum.le inkraft2022 heute = true) (h : Datum.le heute fristende = true) :
-    untersagungPflicht fristende heute behoben = some .nein := by
-  cases behoben <;> simp [untersagungPflicht, hg, bisEnde, h, und, nicht]
+    untersagungPflicht fristende heute inFrist bisHeute = some .nein := by
+  cases inFrist <;> cases bisHeute <;> simp [untersagungPflicht, hg, bisEnde, h, und, nicht]
 
 /-- **Auftrag zur sofortigen Durchführung** (VwGH 2008/10/0101): Endet die Frist am Tag des Auftrags (1. März 2027), besteht an
     diesem Tag noch keine Pflicht zur Untersagung, am nächsten Tag schon. -/
 theorem untersagung_sofortauftrag :
-    untersagungPflicht ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = some .nein ∧
-      untersagungPflicht ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = some .ja := by
+    untersagungPflicht ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein .nein = some .nein ∧
+      untersagungPflicht ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .nein .nein = some .ja := by
   decide +kernel
 
-example : untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ .nein = some .nein ∧
-    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .nein = some .ja ∧
-    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .ja = some .nein ∧
-    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .offen = some .offen ∧
-    untersagungPflicht ⟨2027, 3, 6⟩ ⟨2027, 3, 8⟩ .nein = some .offen ∧
-    untersagungPflicht ⟨2022, 3, 3⟩ ⟨2022, 3, 4⟩ .nein = none := by
+example : untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ .nein .nein = some .nein ∧
+    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .nein .nein = some .ja ∧
+    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .ja .ja = some .nein ∧
+    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .nein .ja = some .offen ∧
+    untersagungPflicht ⟨2027, 3, 3⟩ ⟨2027, 3, 4⟩ .offen .nein = some .offen ∧
+    untersagungPflicht ⟨2027, 3, 6⟩ ⟨2027, 3, 8⟩ .nein .nein = some .offen ∧
+    untersagungPflicht ⟨2022, 3, 3⟩ ⟨2022, 3, 4⟩ .nein .nein = none := by
   decide +kernel
 
 /-! ## Schließung und Wirkung (Abs 4 und 5) -/
@@ -207,6 +210,14 @@ def schliessungPflicht (bewilligt : Bool) (abweichend : Wertung) : Wertung :=
 
 example : schliessungPflicht false .nein = .ja ∧ schliessungPflicht true .nein = .nein ∧ schliessungPflicht true .ja = .ja ∧
     schliessungPflicht true .offen = .offen := by decide
+
+/-- § 19 Abs 4 Satz 3 K-HG: Ist die Verfügung der Schließung aufzuheben? Wenn der Grund für diese Maßnahme weggefallen ist. Ohne
+    verfügte Schließung gibt es nichts aufzuheben (`none`). -/
+def aufhebungPflicht (schliessungVerfuegt : Bool) (grundWeggefallen : Wertung) : Option Wertung :=
+  if schliessungVerfuegt then some grundWeggefallen else none
+
+example : aufhebungPflicht true .ja = some .ja ∧ aufhebungPflicht true .nein = some .nein ∧
+    aufhebungPflicht true .offen = some .offen ∧ aufhebungPflicht false .ja = none := by decide
 
 /-- Wann eine Untersagung oder Schließung wirksam wird. -/
 inductive Wirkung where
@@ -224,7 +235,7 @@ def wirkung : Wertung → Wirkung
   | .nein => .angemessenerZeitpunkt
   | .offen => .offen
 
-/-- **Sofort nur bei Gefahr.** -/
+/-- **Sofort nur bei Gefahr** (ausgewiesen: entfaltet `wirkung`). -/
 theorem wirkung_sofort_gdw (w : Wertung) : wirkung w = .sofort ↔ w = .ja := by
   cases w <;> simp [wirkung]
 
@@ -270,7 +281,8 @@ theorem aufnahme_teil :
       aufnahmeUntersagt .schliessung false = .ja ∧ aufnahmeUntersagt .untersagungGanz false = .ja := by
   decide
 
-/-- § 19 Abs 6 Satz 2 K-HG: Muss eine Bewohnerin ausziehen? Die Einrichtung, deren Betrieb untersagt oder die geschlossen ist, ist
+/-- § 19 Abs 6 Satz 2 K-HG: Muss eine Bewohnerin **ab der Wirksamkeit der Maßnahme** (Abs 5) ausziehen? Die Pflicht trifft den
+    Träger, der die Bewohner dazu zu verhalten hat. Die Einrichtung, deren Betrieb untersagt oder die geschlossen ist, ist
     sofort zu verlassen. Bei einer Teiluntersagung trifft das jedenfalls Bewohner des untersagten Teils; für die anderen sagt der Text
     nichts Sicheres. -/
 def mussAusziehen (m : Massnahme) (imUntersagtenTeil : Bool) : Wertung :=

@@ -36,7 +36,7 @@ Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
 ## Annahmen
 
 * Das Ende der Entscheidungsfrist des § 25 Abs 1 ist zwischen dem rechnerischen Tag und dem nach § 33 Abs 2 AVG verschobenen offen.
-* Die Revisionsfrist des § 42 ist eine Verfahrensfrist (§ 33 Abs 2 AVG, *Lesart*); offen bleibt nur der Karfreitag.
+* Die Revisionsfrist des § 42 ist eine Verfahrensfrist (§ 33 Abs 2 AVG, *Lesart*).
 * Die Tage sind gültige Kalendertage.
 
 ## Spannungen
@@ -73,8 +73,9 @@ open AustrianLawLean.Grundlagen.Fristende
 /-- § 51 Abs 1: Das Gesetz gilt seit dem 1. Jänner 2020. -/
 def gilt (t : Datum) : Bool := Datum.le ⟨2020, 1, 1⟩ t
 
-/-- Berührt eine Frist vom Tag `von` bis zum rechnerischen Ende `bis` die Unterbrechung vom 22. März bis 30. April 2020? -/
-def covidBeruehrt (von bis : Datum) : Bool := Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ bis
+/-- Berührt eine Frist vom Tag `von` bis zum rechnerischen Ende `bis` die Unterbrechung vom 22. März bis 30. April 2020? Ein
+    rechnerisches Ende am Samstag, 21. März 2020, verschöbe sich auf den 23. März und damit in die Unterbrechung; es zählt mit. -/
+def covidBeruehrt (von bis : Datum) : Bool := Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ bis
 
 /-! ## § 21: Antrag -/
 
@@ -167,11 +168,11 @@ theorem angaben_beispiele :
 
 /-- § 25 Abs 1: Ist der Bescheid am Tag `bescheid` noch innerhalb der drei Monate nach dem Einlangen erlassen? Zwischen dem
     rechnerischen und dem verschobenen Ende `offen`. Die Vorgabe „ohne unnötigen Aufschub“ kommt dazu und ist nicht geprüft.
-    `none` vor 2020 und wenn die Frist die Unterbrechung 2020 berührt.
+    `none` vor 2020, wenn die Frist die Unterbrechung 2020 berührt und für einen Bescheid vor dem Einlangen.
     @key 20001239/p25/abs1 -/
 def bescheidInFrist (einlangen bescheid : Datum) : Option Wertung :=
   let ende := einlangen.plusMonate 3
-  if !gilt einlangen || covidBeruehrt einlangen ende then none
+  if !gilt einlangen || covidBeruehrt einlangen ende || Datum.lt bescheid einlangen then none
   else some (rechtzeitigMitOderOhneVerschiebung ende bescheid)
 
 theorem bescheidfrist_beispiele :
@@ -181,7 +182,8 @@ theorem bescheidfrist_beispiele :
       bescheidInFrist ⟨2026, 4, 11⟩ ⟨2026, 7, 13⟩ = some .offen ∧
       bescheidInFrist ⟨2026, 4, 11⟩ ⟨2026, 7, 14⟩ = some .nein ∧
       bescheidInFrist ⟨2020, 2, 1⟩ ⟨2020, 5, 1⟩ = none ∧
-      bescheidInFrist ⟨2019, 12, 1⟩ ⟨2020, 3, 1⟩ = none := by decide +kernel
+      bescheidInFrist ⟨2019, 12, 1⟩ ⟨2020, 3, 1⟩ = none ∧
+      bescheidInFrist ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none := by decide +kernel
 
 /-- § 25 Abs 2: Ist Soforthilfe mit Mandatsbescheid (§ 57 AVG) zu gewähren? Bei Gefährdung des Lebensunterhalts oder fehlendem
     Schutz bei Krankheit, Schwangerschaft und Entbindung, soweit sie besteht („Wenn und insoweit“: die Höhe ist nicht gerechnet).
@@ -348,7 +350,8 @@ theorem rechtsschutz_beispiele :
     beschwerdeverzichtWirksam true = .nein ∧ beschwerdeverzichtWirksam false = .offen ∧
       aufschiebendeWirkung true = .nein ∧ aufschiebendeWirkung false = .offen := by decide
 
-/-- § 42: Letzter Tag der Amtsrevision der Landesregierung: sechs Wochen ab Zustellung, nach § 33 Abs 2 AVG verschoben. `none`
+/-- § 42: Letzter Tag der Amtsrevision der Landesregierung: sechs Wochen ab Zustellung, nach § 33 Abs 2 AVG verschoben. Der Postlauf zählt nicht mit (§ 33 Abs 3 AVG): Es genügt die
+    Aufgabe zur Post am letzten Tag. `none`
     vor 2020 und wenn die Frist die Unterbrechung 2020 berührt.
     @key 20001239/p42 -/
 def revisionEnde (zustellung : Datum) : Option Ende :=
@@ -359,6 +362,6 @@ def revisionEnde (zustellung : Datum) : Option Ende :=
 theorem revision_beispiele :
     revisionEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 4, 13⟩)) ∧
       revisionEnde ⟨2026, 5, 16⟩ = some (.am (Datum.toTag ⟨2026, 6, 29⟩)) ∧
-      revisionEnde ⟨2020, 3, 1⟩ = none ∧ revisionEnde ⟨2019, 12, 1⟩ = none := by decide +kernel
+      revisionEnde ⟨2020, 3, 1⟩ = none ∧ revisionEnde ⟨2020, 2, 8⟩ = none ∧ revisionEnde ⟨2019, 12, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Verfahren

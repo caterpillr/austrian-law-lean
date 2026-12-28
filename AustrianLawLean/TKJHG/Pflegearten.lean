@@ -46,9 +46,11 @@ den Kinder- und Jugendhilfeträger vermittelt werden.“
 * **Sozialpädagogische und Bereitschaftspflege.** § 25 nimmt „ein Pflegeverhältnis nach § 24“ aus. Für diese beiden Arten
   verlangt § 24 Abs 2 Eignung und Pflegeplatzerhebung vor der erstmaligen Begründung. § 26 verlangt die Pflegeerklärung dagegen
   ohne Ausnahme für jedes öffentliche Pflegeverhältnis (nach § 23 Abs 1 auch diese beiden Arten): Ohne Erklärung gibt das Modell
-  `offen`. Für eine spätere Begründung sagt § 24 nichts (`offen`). Die Ausbildung der
+  `offen`. Für eine spätere Begründung sagt § 24 nichts (`offen`); dass die §§ 27 Abs 1 und 28 Abs 1 Eignung und Erhebung vor jedem
+  öffentlichen Pflegeverhältnis verlangen, wird dort nicht eigens ausgewertet. Die Ausbildung der
   Bereitschaftspflegerin ist Voraussetzung der ersten Aufnahme eines Kindes (§ 24 Abs 3), nicht der Begründung. Ob für
-  sozialpädagogische Pflege die Ausbildung nach § 29 verlangt ist, sagt § 24 nicht: `aufnahmeZulaessig` gibt dafür `offen`.
+  sozialpädagogische Pflege die Ausbildung nach § 29 verlangt ist, sagt § 24 nicht; § 2 Abs 8 verlangt aber eine einschlägige
+  Fachausbildung: ohne sie kein `ja` (`begruendungMoeglich`), bei der Aufnahme `offen` (`aufnahmeZulaessig`).
 * **Vermittlung.** § 30 Abs 2 Satz 2 („nur vorzunehmen, wenn“) nennt eine notwendige Bedingung: Fehlt die begründete Aussicht,
   ist die Vermittlung ausgeschlossen; liegt sie vor, folgt daraus noch keine Pflicht (`offen`).
 * **Strafmündigkeit.** ‚Strafmündig‘ heißt nach dem JGG ab vollendetem 14. Lebensjahr; das Lebensjahr ist für das JGG erst mit
@@ -113,19 +115,27 @@ structure Schritte where
   erstmalig : Bool
 
 /-- § 24 Abs 2 und § 25: Liegen die Voraussetzungen für die Begründung des Pflegeverhältnisses vor? `ja` heißt nur, dass keine
-der genannten Voraussetzungen fehlt. -/
+der genannten Voraussetzungen fehlt. Bei der sozialpädagogischen Pflege steht `ausbildung` für die einschlägige
+Fachausbildung des § 2 Abs 8 (nicht für die Ausbildung nach § 29); ohne sie gibt es kein `ja`. **Annahme** bei den Arten des
+§ 24: Das Verhältnis wird mit dem Träger von Einrichtungen begründet (§ 24 Abs 1). -/
 def begruendungMoeglich (stichtag : Datum) (art : Art) (s : Schritte) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else match art with
     | .allgemein => Wertung.und (Wertung.ofBool (s.erklaerung && s.ausbildung && s.vermittelt))
         (Wertung.und s.eignung s.erhebung)
-    | .sozialpaedagogisch | .bereitschaft =>
+    | .sozialpaedagogisch =>
+      if s.erstmalig then
+        Wertung.und (Wertung.und (if s.ausbildung then .ja else .offen) (if s.erklaerung then .ja else .offen))
+          (Wertung.und s.eignung s.erhebung)
+      else .offen
+    | .bereitschaft =>
       if s.erstmalig then
         Wertung.und (if s.erklaerung then .ja else .offen) (Wertung.und s.eignung s.erhebung)
       else .offen
 
 /-- § 29 Abs 1 Satz 1 und § 24 Abs 3 Satz 1: Darf erstmals ein Pflegekind aufgenommen werden, soweit es auf die Ausbildung
-ankommt? Für die sozialpädagogische Pflege regelt § 24 keine Ausbildung. -/
+ankommt? Für die sozialpädagogische Pflege verlangt § 2 Abs 8 eine einschlägige Fachausbildung, § 24 aber keinen Ausbildungsnachweis vor
+der ersten Aufnahme; ohne Nachweis gibt das Modell `offen`. -/
 def aufnahmeZulaessig (stichtag : Datum) (art : Art) (ausbildungsnachweis : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else match art with
@@ -188,10 +198,10 @@ def fortbildungImErstenJahr (beginn teilnahme : Datum) : Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ausgewiesen (entfaltet `begruendungMoeglich`): In der sozialpädagogischen und der Bereitschaftspflege hängt die Begründung
-weder an Ausbildung noch an Vermittlung. -/
+/-- Ausgewiesen (entfaltet `begruendungMoeglich`): In der sozialpädagogischen Pflege hängt die Begründung nicht an der
+Vermittlung, in der Bereitschaftspflege weder an Ausbildung noch an Vermittlung. -/
 theorem paragraph24_ohne_ausbildung_und_vermittlung (stichtag : Datum) (s : Schritte) (a v : Bool) :
-    begruendungMoeglich stichtag .sozialpaedagogisch { s with ausbildung := a, vermittelt := v } =
+    begruendungMoeglich stichtag .sozialpaedagogisch { s with vermittelt := v } =
       begruendungMoeglich stichtag .sozialpaedagogisch s ∧
     begruendungMoeglich stichtag .bereitschaft { s with ausbildung := a, vermittelt := v } =
       begruendungMoeglich stichtag .bereitschaft s := ⟨rfl, rfl⟩
@@ -199,10 +209,10 @@ theorem paragraph24_ohne_ausbildung_und_vermittlung (stichtag : Datum) (s : Schr
 /-- Ohne Pflegeerklärung ergibt keine der beiden Arten des § 24 ein sicheres `ja`. -/
 theorem paragraph24_ohne_erklaerung_nie_ja (stichtag : Datum) (s : Schritte) (h : s.erklaerung = false) :
     begruendungMoeglich stichtag .sozialpaedagogisch s ≠ .ja ∧ begruendungMoeglich stichtag .bereitschaft s ≠ .ja := by
-  obtain ⟨k, e, p, _, _, m⟩ := s
+  obtain ⟨k, e, p, a, _, m⟩ := s
   simp only at h
   subst h
-  constructor <;> (unfold begruendungMoeglich; split <;> cases m <;> cases e <;> cases p <;> simp [Wertung.und])
+  constructor <;> (unfold begruendungMoeglich; split <;> cases a <;> cases m <;> cases e <;> cases p <;> simp [Wertung.und])
 
 /-- Beim allgemeinen Pflegeverhältnis schließt das Fehlen der Erklärung, der Ausbildung oder der Vermittlung die Begründung
 aus, gleich wie Eignung und Erhebung ausfallen. -/
@@ -220,7 +230,8 @@ example :
     begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .ja, true, false, true⟩ = .nein ∧
     begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .nein, .ja, true, true, true⟩ = .nein ∧
     begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .offen, true, true, true⟩ = .offen ∧
-    begruendungMoeglich ⟨2026, 1, 1⟩ .sozialpaedagogisch ⟨true, .ja, .ja, false, false, true⟩ = .ja ∧
+    begruendungMoeglich ⟨2026, 1, 1⟩ .sozialpaedagogisch ⟨true, .ja, .ja, true, false, true⟩ = .ja ∧
+    begruendungMoeglich ⟨2026, 1, 1⟩ .sozialpaedagogisch ⟨true, .ja, .ja, false, false, true⟩ = .offen ∧
     begruendungMoeglich ⟨2026, 1, 1⟩ .sozialpaedagogisch ⟨false, .ja, .ja, false, false, true⟩ = .offen ∧
     begruendungMoeglich ⟨2026, 1, 1⟩ .bereitschaft ⟨true, .ja, .ja, false, false, false⟩ = .offen ∧
     begruendungMoeglich ⟨2026, 1, 1⟩ .bereitschaft ⟨false, .ja, .nein, false, false, true⟩ = .nein ∧
@@ -245,7 +256,8 @@ example :
     registerauskunftErfuellt ⟨2026, 1, 1⟩ ⟨⟨2020, 1, 1⟩, false, false, false⟩ = some true ∧
     registerauskunftErfuellt ⟨2013, 12, 19⟩ ⟨⟨1980, 1, 1⟩, true, true, true⟩ = none := by decide +kernel
 
-/-- Für die Vermittlung eines Pflegeplatzes darf kein Entgelt eingehoben werden: Die Obergrenze ist null. -/
+/-- Ausgewiesen (entfaltet `vermittlungsentgeltHoechstensCent`): Für die Vermittlung eines Pflegeplatzes darf kein Entgelt
+eingehoben werden. -/
 theorem kein_entgelt (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 20⟩ = false) :
     vermittlungsentgeltHoechstensCent stichtag = some 0 := by
   simp [vermittlungsentgeltHoechstensCent, h]

@@ -113,9 +113,10 @@ def unterbrechungErfuellt (bloecke : List Nat) : Wertung :=
   else if (bloecke.filter (fun n => decide (0 < n))).length ≤ 1 then .ja
   else .offen
 
-/-- § 2 Abs 12 lit a bis d und die Erreichbarkeit. -/
+/-- § 2 Abs 12 lit a bis d und die Erreichbarkeit. Von `tagesMinuten` zählen nur die ersten fünf Einträge (Montag bis
+    Freitag). -/
 def ganztaegig (g : Gruppe) : Wertung :=
-  if 2700 ≤ g.wochenMinuten ∧ 4 ≤ (g.tagesMinuten.filter (fun m => decide (570 ≤ m))).length ∧ g.mittagessen = true then
+  if 2700 ≤ g.wochenMinuten ∧ 4 ≤ ((g.tagesMinuten.take 5).filter (fun m => decide (570 ≤ m))).length ∧ g.mittagessen = true then
     Wertung.und g.angemessenErreichbar (unterbrechungErfuellt g.schliessbloecke)
   else .nein
 
@@ -136,17 +137,18 @@ inductive Platzart where
   deriving DecidableEq, Repr
 
 /-- @key 20000439/p22/abs1/satz2
-    @nicht-modelliert 20000439/p22/abs1/satz1: Gewährleistungsauftrag mit dem Maßstab der Vereinbarkeit, Wertung ohne
-    eigene Rechtsfolge; der Begriff des Angebots steht in `ganztaegig`.
+    @nicht-modelliert 20000439/p22/abs1/satz1: Gewährleistungsauftrag mit dem Maßstab der Vereinbarkeit (Wertung);
+    seine Bedingung für private Einrichtungen steht hier, der Begriff des Angebots in `ganztaegig`.
     @nicht-modelliert 20000439/p22/abs2: Verfahren der Bedarfserhebung (jährlich, zwei Jahre voraus, drei Altersgruppen).
     @nicht-modelliert 20000439/p22/abs3: Datenlieferung der Landesregierung.
     @nicht-modelliert 20000439/p22/abs4: Kriterien der Erhebung, Wertungen.
     @nicht-modelliert 20000439/p22/abs5: Maßnahmendarstellung und Befassung des Gemeinderats.
     @nicht-modelliert 20000439/p22/abs6: Verordnungsermächtigung.
-    § 22 Abs 1 Satz 2: Zählt ein Platz für das Angebot der Gemeinde? Waldkindergartenplätze nur mit Zustimmung der
-    Eltern; `true` für die übrigen heißt nur, dass Satz 2 sie nicht ausschließt. -/
-def zaehltFuerAngebot (art : Platzart) (zustimmung : Bool) : Bool :=
-  match art with
+    § 22 Abs 1 Sätze 1 und 2: Zählt ein Platz für das Angebot der Gemeinde? Eine private Einrichtung nur, wenn die
+    Gemeinde ihren Betrieb mit Geld oder Sachmitteln unterstützt (`privatOhneUnterstuetzung` = nein); ein
+    Waldkindergartenplatz nur mit Zustimmung der Eltern. `true` heißt nur, dass die Sätze den Platz nicht ausschließen. -/
+def zaehltFuerAngebot (art : Platzart) (zustimmung privatOhneUnterstuetzung : Bool) : Bool :=
+  !privatOhneUnterstuetzung && match art with
   | .waldkindergarten => zustimmung
   | _ => true
 
@@ -274,8 +276,9 @@ theorem erfuellt_braucht_zustimmung (p : Platz) (h : erfuellt p = .ja) (hn : p.a
 example : (⟨.sonstiger, true, .ja, false, true⟩ : Platz).zustimmungArt = true :=
   erfuellt_braucht_zustimmung _ (by decide) (by decide)
 
-example : zaehltFuerAngebot .waldkindergarten false = false ∧ zaehltFuerAngebot .waldkindergarten true = true ∧
-    zaehltFuerAngebot .einrichtung false = true ∧ zaehltFuerAngebot .sonstiger false = true := by decide
+example : zaehltFuerAngebot .waldkindergarten false false = false ∧ zaehltFuerAngebot .waldkindergarten true false = true ∧
+    zaehltFuerAngebot .einrichtung false false = true ∧ zaehltFuerAngebot .sonstiger false false = true ∧
+    zaehltFuerAngebot .einrichtung true true = false := by decide
 
 example : koordinierungSpaetestens 2027 false = some ⟨2027, 3, 31⟩ ∧ koordinierungSpaetestens 2027 true = some ⟨2027, 6, 1⟩ ∧
     koordinierungSpaetestens 2025 false = none := by decide
@@ -290,6 +293,7 @@ theorem angebot_grenzen :
       ganztaegig ⟨.ja, [], 2699, t, true⟩ = .nein ∧
       ganztaegig ⟨.ja, [], 2700, [570, 570, 570, 569, 600], true⟩ = .ja ∧
       ganztaegig ⟨.ja, [], 2700, [570, 570, 570, 569], true⟩ = .nein ∧
+      ganztaegig ⟨.ja, [], 2700, [570, 570, 570, 0, 0, 570], true⟩ = .nein ∧
       ganztaegig ⟨.ja, [], 2700, t, false⟩ = .nein ∧
       ganztaegig ⟨.nein, [], 2700, t, true⟩ = .nein ∧
       ganztaegig ⟨.offen, [], 2700, t, true⟩ = .offen := by

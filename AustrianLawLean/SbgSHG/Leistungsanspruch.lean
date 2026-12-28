@@ -51,7 +51,6 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §6" --gericht Vwgh` (70 Tr
   den Ausschluss des Abs 4 vorgehen (Wortlaut: ‚haben insbesondere keinen Anspruch‘).
 * **Minderjährige (`minderjaehrig_nur_soziale_dienste`):** Die Gleichstellung des Abs 3 Z 6 erfasst Personen ohne andere Gleichstellung
   nur für Leistungen des 5. Abschnitts (soziale Dienste), nicht für die Hilfe zur Sicherung des Lebensbedarfes.
-* **Rechtsanspruch (`rechtsanspruch_nur_lebensbedarf`):** Nur die Hilfe zur Sicherung des Lebensbedarfes ist einklagbar.
 
 ## Nicht modelliert
 
@@ -62,7 +61,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §6" --gericht Vwgh` (70 Tr
   Teil dieses Moduls ist. Das Einkommen ist deshalb die schon bereinigte Eingabe.
 * § 2 Abs 1 Satz 3 (der Einsatz eigener Mittel darf die Notlage nicht verschlechtern) und § 3 (vorbeugende Hilfe und
   Fortsetzung nach der Notlage): `anspruch` prüft nur die bestehende Notlage, `bedarfGedeckt` sagt über diese Fälle nichts.
-* Der Lebensbedarf selbst (§§ 9 bis 11, 13, 14) und die weiteren Ausschlussgründe, die Abs 4 mit ‚insbesondere‘ offen lässt.
+* Der Lebensbedarf selbst (§§ 10, 11, 13, 14) und die weiteren Ausschlussgründe, die Abs 4 mit ‚insbesondere‘ offen lässt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -178,11 +177,11 @@ def anspruch (stichtag : Datum) (l : Lage) : Ergebnis :=
   if stichtag.lt abOktober2022 then .offen
   else if !l.inSalzburg then .nichtInSalzburg
   else if l.sugAnspruch then .sozialunterstuetzung
-  else if stichtag.lt abJuli2026 && l.status == .artikel50 then .offen
   else if stichtag.lt abNovember2022 && l.status != .oesterreich && l.schutzbeduerftig then .offen
   else if !gleichgestelltZ1bis5 l.status l.rechtmaessig then .nichtGleichgestellt
   else if ausschluss l false then .ausgeschlossen
-  else if l.eigeneKraefteReichenNicht && l.keineHilfeVonAnderen then .anspruch
+  else if l.eigeneKraefteReichenNicht && l.keineHilfeVonAnderen then
+    if stichtag.lt abJuli2026 && l.status == .artikel50 then .offen else .anspruch
   else .bedarfGedeckt
 
 /-- Ein österreichischer Antragsteller ohne Einkommen und ohne Sozialunterstützungsanspruch. -/
@@ -214,7 +213,10 @@ theorem fassungen_grenze :
       .ausgeschlossen ∧
     anspruch ⟨2026, 1, 1⟩ { musterLage with status := .artikel50, sugAnspruch := true } = .sozialunterstuetzung ∧
     anspruch ⟨2026, 7, 16⟩ { musterLage with status := .artikel50, rechtmaessig := true } = .offen ∧
-    anspruch ⟨2026, 7, 17⟩ { musterLage with status := .artikel50, rechtmaessig := true } = .anspruch := by decide
+    anspruch ⟨2026, 7, 17⟩ { musterLage with status := .artikel50, rechtmaessig := true } = .anspruch ∧
+    anspruch ⟨2026, 7, 16⟩ { musterLage with status := .artikel50 } = .nichtGleichgestellt ∧
+    anspruch ⟨2026, 7, 16⟩ { musterLage with status := .artikel50, rechtmaessig := true, euNeuNichtErwerbstaetig := true } =
+      .ausgeschlossen := by decide
 
 /-- § 6 Abs 4 Z 1: Unionsbürger mit unionsrechtlichem Aufenthaltsrecht sind in den ersten drei Monaten ausgeschlossen, wenn sie nicht
     erwerbstätig sind, danach nicht mehr aus diesem Grund. -/
@@ -227,7 +229,7 @@ theorem eu_neu_ausgeschlossen :
     @key 10000242/p5/t1/satz1 -/
 def rechtsanspruch (dienste : Bool) : Bool := !dienste
 
-/-- Kein Rechtsanspruch auf soziale Dienste, wohl aber auf die Hilfe zum Lebensbedarf. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Kein Rechtsanspruch auf soziale Dienste, wohl aber auf die Hilfe zum Lebensbedarf. -/
 theorem rechtsanspruch_nur_lebensbedarf : rechtsanspruch true = false ∧ rechtsanspruch false = true := by decide
 
 /-- § 6 Abs 3 Z 6: Ob jemand für soziale Dienste oder die Hilfe zum Lebensbedarf gleichgestellt ist.
@@ -246,19 +248,21 @@ theorem minderjaehrig_nur_soziale_dienste :
     ausschluss { musterLage with status := .sonstige, rechtmaessig := true, unter18 := true, visumEinreise := true } false = true := by
   decide
 
-/-- §§ 6 Abs 1 und 7 mit VwGH 2003/10/0213 und Ra 2017/10/0107: Schließt die Hilfe eines anderen den Anspruch aus? Eine tatsächlich
-    geleistete Hilfe stets, auch eine freiwillige; eine noch nicht geleistete nur, wenn sie aus gesetzlicher, statutarischer oder
-    vertraglicher Regelung leicht und rechtzeitig durchsetzbar ist. Freie Wohlfahrtspflege und Familienförderung des Landes zählen nicht.
+/-- §§ 6 Abs 1 und 7 mit VwGH 2003/10/0213 und Ra 2017/10/0107: Schließt die Hilfe eines anderen den Anspruch aus? Nur ‚soweit‘ sie
+    reicht: `imAusmassGeleistet` heißt, der andere leistet tatsächlich im erforderlichen Ausmaß (auch freiwillig); eine Teilleistung
+    ist `false`. Eine noch nicht geleistete Hilfe zählt, wenn sie aus gesetzlicher, statutarischer oder vertraglicher Regelung im
+    erforderlichen Ausmaß leicht und rechtzeitig durchsetzbar ist. Freie Wohlfahrtspflege und Familienförderung des Landes zählen nicht.
+    Die Kürzung um eine Teilleistung rechnet diese Funktion nicht.
     @key 10000242/p7/t1 -/
-def andereHilfe (rechtsgrund geleistet leichtDurchsetzbar wohlfahrtOderFamilienfoerderung : Bool) : Bool :=
-  !wohlfahrtOderFamilienfoerderung && (geleistet || (rechtsgrund && leichtDurchsetzbar))
+def andereHilfe (rechtsgrund imAusmassGeleistet leichtDurchsetzbar wohlfahrtOderFamilienfoerderung : Bool) : Bool :=
+  !wohlfahrtOderFamilienfoerderung && (imAusmassGeleistet || (rechtsgrund && leichtDurchsetzbar))
 
-/-- Beide Seiten: tatsächlich geleistet (auch freiwillig) oder leicht durchsetzbar schließt aus; bloßer Anspruch auf dem Papier oder
-    freie Wohlfahrtspflege nicht. -/
+/-- Beide Seiten: im erforderlichen Ausmaß geleistet oder so durchsetzbar schließt aus; eine bloße Teilleistung ohne Rechtsanspruch
+    (zweite Stelle `false`), ein Anspruch auf dem Papier oder freie Wohlfahrtspflege nicht. -/
 theorem andere_hilfe_grenzen :
     andereHilfe true true false false = true ∧ andereHilfe false true false false = true ∧ andereHilfe true false true false = true ∧
-    andereHilfe true false false false = false ∧ andereHilfe false false true false = false ∧
-    andereHilfe true true true true = false := by decide
+    andereHilfe false false false false = false ∧ andereHilfe true false false false = false ∧
+    andereHilfe false false true false = false ∧ andereHilfe true true true true = false := by decide
 
 /-- Beginn der geltenden Fassung des § 8. -/
 def abJaenner2021 : Datum := ⟨2021, 1, 1⟩

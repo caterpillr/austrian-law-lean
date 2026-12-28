@@ -72,7 +72,8 @@ theorem befristung_grenze :
     befristungZulaessig ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = true ∧ befristungZulaessig ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = false := by
   decide +kernel
 
-/-- § 18a Abs 1 und 2 K-HG (`verfahren`: Antrag liegt vor und die anwendbaren Voraussetzungen des § 16 sind erfüllt): Darf die Abweichung bewilligt werden (`ja` heißt: die Behörde kann, sie muss nicht)? Die Unterlagen machen
+/-- § 18a Abs 1 und 2 K-HG (`verfahren`: Antrag liegt vor, die anwendbaren Voraussetzungen des § 16 sind erfüllt, das Modell verfolgt
+    die Aufgaben von Einrichtungen nach § 1 Abs 1 und weicht nur von den Verordnungen nach § 7 Abs 2 und § 13 Abs 2 ab): Darf die Abweichung bewilligt werden (`ja` heißt: die Behörde kann, sie muss nicht)? Die Unterlagen machen
     die gleichwertige Zielerreichung glaubhaft, das Mindestpersonal wird nicht unterschritten, die Befristung bleibt in der Grenze. -/
 def abweichungBewilligbar (verfahren glaubhaft : Wertung) (personalUnterschritten : Bool) (beginn ende : Datum) : Option Wertung :=
   if Datum.le inkraft2022 beginn then
@@ -103,20 +104,23 @@ theorem umsetzungsfrist_grenze :
   decide +kernel
 
 /-- § 18a Abs 3 Satz 2 K-HG: Darf die Umsetzungsfrist von `alt` auf `neu` verlängert werden? Nur in begründeten Fällen, um ein Jahr
-    (Annahme 2). -/
-def umsetzungsfristVerlaengerbar (begruendet : Wertung) (alt neu : Datum) : Wertung :=
+    (Annahme 2). `urspruenglich`: letzter Tag der zuerst gesetzten Frist. Ob ‚um ein Jahr‘ je Verlängerung oder insgesamt gilt, sagt
+    der Text nicht: Was über ein Jahr nach der ersten Frist hinausgeht, ist offen. -/
+def umsetzungsfristVerlaengerbar (begruendet : Wertung) (urspruenglich alt neu : Datum) : Wertung :=
   und begruendet
     (if Datum.le neu alt then .nein
      else if Datum.lt (alt.plusJahre 1) neu then .nein
+     else if Datum.lt (urspruenglich.plusJahre 1) neu then .offen
      else if neu = alt.plusJahre 1 then .ja else .offen)
 
-/-- **Grenze:** Um genau ein Jahr ja, länger nein, kürzer offen, gar nicht nein. -/
+/-- **Grenze:** Um genau ein Jahr ja, länger nein, kürzer offen, gar nicht nein; eine zweite Verlängerung um ein Jahr ist offen. -/
 theorem umsetzungsfrist_verlaengerung :
-    umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2028, 9, 1⟩ = .ja ∧
-      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2028, 9, 2⟩ = .nein ∧
-      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2028, 3, 1⟩ = .offen ∧
-      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
-      umsetzungsfristVerlaengerbar .nein ⟨2027, 9, 1⟩ ⟨2028, 9, 1⟩ = .nein := by
+    umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2028, 9, 1⟩ = .ja ∧
+      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2028, 9, 2⟩ = .nein ∧
+      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2028, 3, 1⟩ = .offen ∧
+      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
+      umsetzungsfristVerlaengerbar .nein ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2028, 9, 1⟩ = .nein ∧
+      umsetzungsfristVerlaengerbar .ja ⟨2027, 9, 1⟩ ⟨2028, 9, 1⟩ ⟨2029, 9, 1⟩ = .offen := by
   decide +kernel
 
 /-! ## Alternative Wohn- und Betreuungsform (Abs 3a) -/
@@ -139,20 +143,28 @@ theorem vier_jahre_grenze :
       antragAlternativform true ⟨2018, 3, 1⟩ ⟨2022, 3, 1⟩ .ja .ja = none := by
   decide +kernel
 
-/-- § 18a Abs 3a Satz 2 K-HG: Muss die unbefristete Bewilligung erteilt werden? Wenn der Antrag zulässig ist, die Voraussetzungen des
-    befristeten Betriebs (Abs 1) vorliegen und voraussichtlich weiterbestehen. -/
-def unbefristetZuErteilen (antragZulaessig voraussetzungen weiterbestehen : Wertung) : Wertung :=
-  und antragZulaessig (und voraussetzungen weiterbestehen)
+/-- § 18a Abs 3a Satz 2 und 3 K-HG: Muss die unbefristete Bewilligung erteilt werden? Wenn der Antrag zulässig ist, die
+    Voraussetzungen des befristeten Betriebs (Abs 1) vorliegen und voraussichtlich weiterbestehen. Sinngemäß gelten das Verbot, die
+    Mindestzahl des Personals zu unterschreiten (`personalUnterschritten`), und Abs 2 (`verfahren`: die anwendbaren Voraussetzungen
+    des § 16). -/
+def unbefristetZuErteilen (antragZulaessig voraussetzungen weiterbestehen verfahren : Wertung)
+    (personalUnterschritten : Bool) : Wertung :=
+  und (und antragZulaessig (und voraussetzungen weiterbestehen)) (und verfahren (ofBool (!personalUnterschritten)))
 
-example : unbefristetZuErteilen .ja .ja .ja = .ja ∧ unbefristetZuErteilen .ja .ja .nein = .nein ∧
-    unbefristetZuErteilen .ja .nein .ja = .nein ∧ unbefristetZuErteilen .nein .ja .ja = .nein ∧
-    unbefristetZuErteilen .ja .offen .ja = .offen := by decide
+/-- **Auch unbefristet nie mit weniger Personal.** -/
+theorem unbefristet_nie_unter_mindestpersonal (a v w f : Wertung) : unbefristetZuErteilen a v w f true = .nein := by
+  cases a <;> cases v <;> cases w <;> cases f <;> decide
+
+example : unbefristetZuErteilen .ja .ja .ja .ja false = .ja ∧ unbefristetZuErteilen .ja .ja .nein .ja false = .nein ∧
+    unbefristetZuErteilen .ja .nein .ja .ja false = .nein ∧ unbefristetZuErteilen .nein .ja .ja .ja false = .nein ∧
+    unbefristetZuErteilen .ja .offen .ja .ja false = .offen ∧ unbefristetZuErteilen .ja .ja .ja .nein false = .nein := by decide
 
 /-! ## Aberkennung (Abs 4) -/
 
 /-- § 18a Abs 4 K-HG: Muss die Bewilligung aberkannt werden? Wenn die Ziele trotz erteilter Auflagen nicht erreicht werden **und**
     auch weitere Auflagen sie in der Frist nicht erreichbar machen, **oder** ein Fall des § 16 Abs 8 vorliegt (`entzugsfall`,
-    `Bewilligung.entzug`). -/
+    `Bewilligung.entzug`). Lesart: Der Satzbau ließe auch ‚nicht erreicht und (nicht erreichbar oder Entzugsfall)‘ zu; das Modell liest
+    den Entzugsfall als eigenen Grund. -/
 def aberkennungPflicht (zieleTrotzAuflagenErreicht mitWeiterenAuflagenErreichbar entzugsfall : Wertung) : Wertung :=
   oder (und (nicht zieleTrotzAuflagenErreicht) (nicht mitWeiterenAuflagenErreichbar)) entzugsfall
 

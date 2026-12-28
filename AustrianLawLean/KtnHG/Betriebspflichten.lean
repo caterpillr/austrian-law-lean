@@ -47,8 +47,8 @@ Stichtag; für frühere Tage gibt sie `none`. Übergangsrecht: Art II LGBl Nr 90
 
 * **Die Ausnahme wurde 2024 weiter (`ausnahme_weiter_seit_2024`, `sieben_bis_neun`):** Eine neue Einrichtung mit 7 bis 9 Plätzen
   war vom 12. November 2022 bis 30. April 2024 erfasst, seit 1. Mai 2024 nicht mehr.
-* **Die Übergangsfrist traf diese Einrichtungen nicht mehr (`uebergang_sieben_bis_neun`):** Sie waren vor dem 31. Dezember 2024
-  schon ausgenommen (im Modell, Annahme 2).
+* **Die Übergangsfrist traf diese Einrichtungen nicht mehr (`uebergang_sieben_bis_neun`):** Für Stichtage ab 1. Mai 2024 sind sie
+  ausgenommen (im Modell, Annahme 2).
 * **Ohne Zustimmung nur im Notfall und nur an Ärzte (`ohne_zustimmung_nur_notfall`).**
 
 ## Nicht modelliert
@@ -121,7 +121,8 @@ def pflichtInhalte (bestand : Bool) (stichtag : Datum) : Option (List Inhalt) :=
   else if bestand && Datum.le stichtag ⟨2023, 7, 3⟩ then none
   else some (sechs ++ [.sicherheitskonzept])
 
-/-- Welche Pflichtpunkte fehlen? -/
+/-- Welche Pflichtpunkte fehlen? Wo die Pflichtpunkte selbst offen sind (Bestand am 2. und 3. Juli 2023: nur das Sicherheitskonzept),
+    gibt die Funktion `none`, auch wenn andere Punkte sicher fehlen. -/
 def fehlendeInhalte (bestand : Bool) (stichtag : Datum) (vorhanden : List Inhalt) : Option (List Inhalt) :=
   (pflichtInhalte bestand stichtag).map fun p => p.filter (fun i => !vorhanden.contains i)
 
@@ -184,7 +185,7 @@ theorem ausnahme_weiter_seit_2024 (a : Bool) (n : Nat) (h : qmPflicht ⟨2024, 5
     Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   exact ⟨h.1, by omega⟩
 
-/-- **Sieben bis neun Plätze im Bestand mussten nie** (Annahme 2): Die Ausnahme kam vor dem Ende der Übergangsfrist. Die
+/-- **Sieben bis neun Plätze im Bestand: an Stichtagen ab 1. Mai 2024 keine Pflicht** (Annahme 2): Die Ausnahme kam vor dem Ende der Übergangsfrist. Die
     Gegenlesart: Art II Abs 3 verweist auf die Pflichten ‚gemäß Art. I Z 8‘ (damals ab sieben Plätzen) und bände diese Einrichtungen
     bis 31. Dezember 2024 trotz der späteren Ausnahme; dagegen spricht, dass § 14a seit 1. Mai 2024 für sie nicht gilt. -/
 theorem uebergang_sieben_bis_neun (stichtag : Datum) (h : platzGrenze stichtag = some 9) (n : Nat) (hn : n ≤ 9) :
@@ -192,7 +193,8 @@ theorem uebergang_sieben_bis_neun (stichtag : Datum) (h : platzGrenze stichtag =
   have : ¬ 9 < n := by omega
   simp [qmPflicht, h, this]
 
-example : platzGrenze ⟨2025, 1, 1⟩ = some 9 ∧ qmPflicht ⟨2025, 1, 1⟩ true false 9 = some false := by decide
+example : platzGrenze ⟨2025, 1, 1⟩ = some 9 ∧ qmPflicht ⟨2025, 1, 1⟩ true false 9 = some false ∧
+    qmPflicht ⟨2023, 1, 9⟩ true false 8 = some false ∧ qmPflicht ⟨2023, 1, 9⟩ false false 8 = some true := by decide
 
 /-! ## Verschwiegenheit (§ 15) -/
 
@@ -214,23 +216,24 @@ example : verschwiegenheit false true .ja .ja false .nein = .ja ∧
     verschwiegenheit false true .nein .ja false .nein = .nein ∧
     verschwiegenheit false true .ja .ja false .offen = .offen := by decide
 
-/-- § 15 Abs 3 Satz 1 und 2 K-HG: Ist eine Auskunft aus der Betreuungsdokumentation zulässig? Ja, wenn gerade diese Auskunft von einer gesetzlichen Meldepflicht verlangt ist (an die dort genannte
-    Stelle) oder der Bewohner zustimmt (Annahme 3);
-    ohne beides nur an Ärzte, wenn das Leben in Gefahr ist und der Bewohner nicht zustimmen kann (dann ist sie im erforderlichen
-    Ausmaß zu erteilen). -/
-def auskunftZulaessig (vonMeldepflichtErfasst zustimmung : Bool) (lebensgefahr kannNichtZustimmen : Wertung) (anArzt : Bool) : Wertung :=
+/-- § 15 Abs 3 Satz 1 und 2 K-HG: Ist eine Auskunft aus der Betreuungsdokumentation zulässig? Ja, wenn gerade diese Auskunft von einer
+    gesetzlichen Meldepflicht verlangt ist (an die dort genannte Stelle) oder der Bewohner zustimmt (Annahme 3); ohne beides nur an
+    Ärzte, wenn das Leben in Gefahr ist und der Bewohner nicht zustimmen kann, und nur im erforderlichen Ausmaß
+    (`imErforderlichenAusmass`; dann ist sie zu erteilen). -/
+def auskunftZulaessig (vonMeldepflichtErfasst zustimmung : Bool) (lebensgefahr kannNichtZustimmen : Wertung) (anArzt : Bool)
+    (imErforderlichenAusmass : Wertung) : Wertung :=
   if vonMeldepflichtErfasst || zustimmung then .ja
-  else und (ofBool anArzt) (und lebensgefahr kannNichtZustimmen)
+  else und (ofBool anArzt) (und (und lebensgefahr kannNichtZustimmen) imErforderlichenAusmass)
 
 /-- **Ohne Zustimmung und Meldepflicht** ist die Auskunft nie an jemand anderen als einen Arzt zulässig, und auch an Ärzte nicht,
     wenn keine Lebensgefahr besteht. -/
-theorem ohne_zustimmung_nur_notfall (l k : Wertung) :
-    auskunftZulaessig false false l k false = .nein ∧ auskunftZulaessig false false .nein k true = .nein := by
-  cases l <;> cases k <;> decide
+theorem ohne_zustimmung_nur_notfall (l k m : Wertung) :
+    auskunftZulaessig false false l k false m = .nein ∧ auskunftZulaessig false false .nein k true m = .nein := by
+  cases l <;> cases k <;> cases m <;> decide
 
-example : auskunftZulaessig false false .ja .ja true = .ja ∧ auskunftZulaessig false false .ja .nein true = .nein ∧
-    auskunftZulaessig false false .offen .ja true = .offen ∧ auskunftZulaessig false true .nein .nein false = .ja ∧
-    auskunftZulaessig true false .nein .nein false = .ja := by decide
+example : auskunftZulaessig false false .ja .ja true .ja = .ja ∧ auskunftZulaessig false false .ja .nein true .ja = .nein ∧
+    auskunftZulaessig false false .offen .ja true .ja = .offen ∧ auskunftZulaessig false false .ja .ja true .nein = .nein ∧
+    auskunftZulaessig false true .nein .nein false .nein = .ja ∧ auskunftZulaessig true false .nein .nein false .nein = .ja := by decide
 
 /-- § 15 Abs 3 Satz 3 K-HG: Haben Ärzte und Pflegepersonal der Einrichtung Einsicht in die Dokumentation? Soweit es für eine optimale
     Betreuung erforderlich ist. Für andere Personen sagt der Satz nichts (`none`). -/

@@ -26,7 +26,7 @@ theorem frage_hort :
 open AustrianLawLean.TKBG.Anmeldung in
 /-- **Frage:** Sind Sie in Tirol mit einer Anmeldung für den Kindergarten 2027/28 am 15. März 2027 noch in der
     Anmeldezeit?
-    **Antwort:** Nein. Sie endete am 31. Jänner 2027, der ein Sonntag ist. Wie eine spätere Anmeldung vor dem
+    **Antwort:** Nein. Sie endete am 31. Jänner 2027, spätestens am 1. Februar (der 31. ist ein Sonntag). Wie eine spätere Anmeldung vor dem
     September wirkt, sagt das Gesetz nicht. -/
 theorem frage_kindergarten_maerz :
     lage ⟨2027, ⟨2027, 3, 15⟩, false, .anmeldung, false⟩ = .nachEnde := by
@@ -42,25 +42,26 @@ theorem frage_vermittlung :
   decide +kernel
 
 open AustrianLawLean.TKBG.Versorgung AustrianLawLean.TKBG.Anmeldung in
-/-- **Frage:** Sie ziehen im Oktober 2027 in eine Tiroler Gemeinde und melden Ihr Kind sofort an. Muss die Gemeinde nach
-    § 22a Abs 1 für das laufende Jahr vermitteln?
-    **Antwort:** Nein, nicht nach dieser Bestimmung: Sie erfasst nur die in der Anmeldezeit angemeldeten Kinder. Freie
-    Plätze sind nach § 22e Abs 4 aber zuzuweisen (nicht modelliert). -/
+/-- **Frage:** Sie ziehen im Oktober 2027 in eine Tiroler Gemeinde und melden Ihr Kind sofort an. Muss die Gemeinde Ihnen noch
+    für das laufende Jahr einen Platz vermitteln?
+    **Antwort:** Nein, dieser Auftrag gilt nur für Kinder, die in der Anmeldezeit angemeldet wurden. Freie Plätze muss
+    der Erhalter aber vergeben (§ 22e Abs 4, nicht modelliert). -/
 theorem frage_umzug :
     vermittlungsauftrag ⟨2023, 5, 5⟩ true ⟨2027, ⟨2027, 10, 1⟩, false, .anmeldung, false⟩ = some .nachAbs1Nicht := by
   decide +kernel
 
 open AustrianLawLean.TKBG.Aufnahme in
-/-- **Frage:** Darf ein Tiroler Kindergarten in Ihrer Wohngemeinde Ihr besuchspflichtiges Kind abweisen, weil er voll ist?
+/-- **Frage:** Darf ein Tiroler Kindergarten in Ihrer Wohngemeinde, der kein Betriebskindergarten ist, Ihr besuchspflichtiges
+    Kind abweisen, weil er voll ist?
     **Antwort:** Nein. Die Befugnis zur Verweigerung nimmt besuchspflichtige Kinder aus (Lesart). -/
 theorem frage_besuchspflichtig :
     abs6LaesstZu ⟨true, true, .ja, false, false⟩ = .nein := by
   decide
 
 open AustrianLawLean.TKBG.Aufnahme in
-/-- **Frage:** Steht § 22e Abs 6 einem Widerruf der Aufnahme entgegen, wenn Sie trotz schriftlicher Mahnung eine
-    Verpflichtung nicht erfüllen und Ihr Kind nicht besuchspflichtig ist?
-    **Antwort:** Nein. Bloß mündlich gemahnt reicht aber nicht. -/
+/-- **Frage:** Darf ein Tiroler Kindergarten Ihr nicht besuchspflichtiges Kind wieder abmelden, wenn Sie trotz
+    schriftlicher Mahnung eine Verpflichtung als Eltern nicht erfüllen?
+    **Antwort:** Ja. Eine bloß mündliche Mahnung reicht aber nicht. -/
 theorem frage_mahnung :
     abs6LaesstZu ⟨false, true, .nein, true, true⟩ = .ja ∧ abs6LaesstZu ⟨false, true, .nein, true, false⟩ = .nein := by
   decide

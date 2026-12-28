@@ -27,7 +27,7 @@ theorem frage_ueberpruefung :
 
 open KtnHG.Aufsicht in
 /-- **Frage:** Die Landesregierung untersagt in einem Kärntner Heim den Betrieb eines Teils. Muss eine Bewohnerin aus einem anderen
-    Teil ausziehen?
+    Teil ausziehen, sobald die Untersagung wirksam ist?
     **Antwort:** Offen. Ausziehen müssen jedenfalls die Bewohner des untersagten Teils; ob Auszug und Aufnahmeverbot auch die
     anderen Teile treffen, ist nicht eindeutig. -/
 theorem frage_teiluntersagung :
@@ -36,7 +36,7 @@ theorem frage_teiluntersagung :
   decide
 
 open KtnHG.Aufsicht in
-/-- **Frage:** Die Pflege in einem Heim ist so mangelhaft, dass Gefahr für die Gesundheit der Bewohner entsteht. Darf die
+/-- **Frage:** Die Pflege in einem Kärntner Heim ist so mangelhaft, dass Gefahr für die Gesundheit der Bewohner entsteht. Darf die
     Schließung erst in einigen Monaten wirksam werden?
     **Antwort:** Nein. Dann ist sie mit sofortiger Wirkung auszusprechen, und die Öffentlichkeit ist zu informieren. -/
 theorem frage_sofort :
@@ -52,7 +52,8 @@ theorem frage_personal :
   decide +kernel
 
 open KtnHG.Innovativ in
-/-- **Frage:** Ein Projekt läuft durchgehend seit 1. März 2023 und erreicht seine Ziele. Kann der Träger am 1. März 2027 beantragen,
+/-- **Frage:** Ein in Kärnten als innovatives Projekt bewilligtes Pflegemodell läuft
+    durchgehend seit 1. März 2023 und erreicht seine Ziele. Kann der Träger am 1. März 2027 beantragen,
     es unbefristet weiterzuführen?
     **Antwort:** Ja. Vier Jahre durchgehenden Betriebs sind erreicht; einen Tag vorher noch nicht. -/
 theorem frage_unbefristet :
@@ -62,18 +63,19 @@ theorem frage_unbefristet :
 
 open KtnHG.Betriebspflichten in
 /-- **Frage:** Ein Kärntner Heim hat acht bewilligte Plätze. Muss es eine Qualitätssicherung nach § 14a betreiben?
-    **Antwort:** Nein. Seit 1. Mai 2024 gilt die Pflicht erst ab zehn Plätzen; davor galt sie für neue Einrichtungen schon ab sieben. -/
+    **Antwort:** Nein. Seit 1. Mai 2024 gilt die Pflicht erst ab zehn Plätzen; vom 12. November 2022 bis 30. April 2024 galt sie für neue
+    Einrichtungen schon ab sieben. -/
 theorem frage_qualitaet :
     qmPflicht ⟨2027, 1, 4⟩ false false 8 = some false ∧ qmPflicht ⟨2027, 1, 4⟩ false false 10 = some true ∧
       qmPflicht ⟨2024, 4, 30⟩ false false 8 = some true := by
   decide
 
 open KtnHG.Betriebspflichten in
-/-- **Frage:** Die Tochter eines Bewohners fragt das Heim nach Einträgen aus der Betreuungsdokumentation. Der Vater hat nicht
-    zugestimmt, eine Meldepflicht besteht nicht. Darf das Heim Auskunft geben?
+/-- **Frage:** Die Tochter eines Bewohners fragt das Heim nach Einträgen aus der Betreuungsdokumentation. Weder er noch eine Vertretung
+    hat zugestimmt, eine Meldepflicht besteht nicht. Darf das Heim Auskunft geben?
     **Antwort:** Nein. Ohne Zustimmung geht das nur an Ärzte, wenn sein Leben in Gefahr ist und er nicht zustimmen kann. -/
 theorem frage_tochter :
-    auskunftZulaessig false false .ja .ja false = .nein ∧ auskunftZulaessig false false .ja .ja true = .ja := by
+    auskunftZulaessig false false .ja .ja false .ja = .nein ∧ auskunftZulaessig false false .ja .ja true .ja = .ja := by
   decide
 
 open KtnHG.Betriebspflichten in
@@ -90,11 +92,12 @@ open KtnHG.Betriebspflichten in
     **Antwort:** Ja, für das, was sie nur aus dieser Arbeit weiß und soweit keine Melde- oder Anzeigepflicht und kein öffentliches
     Interesse die Offenlegung rechtfertigt. Für Berufe mit eigenem Geheimnis (etwa die Pflege) gilt statt dessen deren Gesetz. -/
 theorem frage_ehemalige :
-    verschwiegenheit false true .ja .ja false .nein = .ja ∧ verschwiegenheit false true .ja .ja true .nein = .nein := by
+    verschwiegenheit false true .ja .ja false .nein = .ja ∧ verschwiegenheit false true .ja .ja true .nein = .nein ∧
+      verschwiegenheit true true .ja .ja false .nein = .nein := by
   decide
 
 open KtnHG.Uebergang in
-/-- **Frage:** Ein Heim war vor 1996 nach dem Sozialhilfegesetz bewilligt, der Träger hat die Verpflichtungserklärung nie abgegeben.
+/-- **Frage:** Ein Heim in Kärnten war vor 1996 nach dem Sozialhilfegesetz bewilligt, der Träger hat die Verpflichtungserklärung nie abgegeben.
     Gilt die alte Bewilligung noch?
     **Antwort:** Nein. Sie ist nach Ablauf eines Jahres erloschen. -/
 theorem frage_altbewilligung :
