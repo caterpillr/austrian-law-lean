@@ -98,13 +98,16 @@ structure Praxis where
   berufssitze2024 : Nat
   /-- Unter den heutigen Berufssitzen sind solche, die es Ende 2024 noch nicht gab. -/
   neuSeit2025 : Bool
+  /-- Mit dem Antrag auf Eintragung wurde die Nichtausübung gemeldet und die Aufnahme noch nicht (§ 24 Abs 2). -/
+  nichtausuebungGemeldet : Bool
 
 /-- § 37 Abs 2 mit § 59 Abs 2: mindestens ein Berufssitz oder Arbeitsort, höchstens zwei Berufssitze, außer es handelt sich um
-    den behaltenen Altbestand von mehr als zwei.
+    den behaltenen Altbestand von mehr als zwei. Ohne jeden Ort offen, wenn die Nichtausübung gemeldet ist: Dann „kann“ nach
+    § 24 Abs 2 auf die Bekanntgabe verzichtet werden.
     @key 20012578/p37/abs2
     @key 20012578/p59/abs2 -/
 def ortsZahlZulaessig (p : Praxis) : Wertung :=
-  if p.berufssitze + p.arbeitsorte == 0 then .nein
+  if p.berufssitze + p.arbeitsorte == 0 then (if p.nichtausuebungGemeldet then .offen else .nein)
   else if p.berufssitze ≤ 2 then .ja
   else if p.berufssitze2024 < p.berufssitze then .nein
   else if p.neuSeit2025 then .offen
@@ -200,8 +203,8 @@ def ortsZahlZulaessigAm (stichtag : Datum) (p : Praxis) : Option Wertung :=
 def onlineZulaessigAm (stichtag : Datum) (o : Online) : Option Wertung :=
   if Datum.lt stichtag inkraft then none else some (onlineZulaessig o)
 
-example : ortsZahlZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false⟩ = none ∧
-    ortsZahlZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false⟩ = some .ja ∧
+example : ortsZahlZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false, false⟩ = none ∧
+    ortsZahlZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false, false⟩ = some .ja ∧
     onlineZulaessigAm ⟨2024, 12, 31⟩ ⟨.telefon, .ja, true, .ja⟩ = none ∧
     onlineZulaessigAm ⟨2025, 1, 1⟩ ⟨.telefon, .ja, true, .ja⟩ = some .offen := by decide
 
@@ -210,17 +213,18 @@ example : ortsZahlZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false⟩ = none ∧
 /-- Freiberuflich ohne Berufssitz geht nicht, auch mit Arbeitsort; vorübergehende Dienstleistung braucht keinen (entfaltet nur
     die Definition). -/
 theorem ohne_berufssitz_nicht (n m : Nat) (b : Bool) :
-    berufssitzErfordernisErfuellt true false ⟨0, n, m, b⟩ = false ∧
-    berufssitzErfordernisErfuellt true true ⟨0, n, m, b⟩ = true ∧
-    berufssitzErfordernisErfuellt false false ⟨0, n, m, b⟩ = true := by
+    berufssitzErfordernisErfuellt true false ⟨0, n, m, b, false⟩ = false ∧
+    berufssitzErfordernisErfuellt true true ⟨0, n, m, b, false⟩ = true ∧
+    berufssitzErfordernisErfuellt false false ⟨0, n, m, b, false⟩ = true := by
   exact ⟨rfl, rfl, rfl⟩
 
 /-- Zwei Berufssitze ja, drei neue nein; drei alte bleiben, vier statt drei nicht. -/
 theorem berufssitze_grenzen :
-    ortsZahlZulaessig ⟨2, 3, 0, false⟩ = .ja ∧ ortsZahlZulaessig ⟨3, 0, 2, false⟩ = .nein ∧
-    ortsZahlZulaessig ⟨3, 0, 3, false⟩ = .ja ∧ ortsZahlZulaessig ⟨4, 0, 3, false⟩ = .nein ∧
-    ortsZahlZulaessig ⟨3, 0, 4, true⟩ = .offen ∧ ortsZahlZulaessig ⟨0, 1, 0, false⟩ = .ja ∧
-    ortsZahlZulaessig ⟨0, 0, 3, false⟩ = .nein := by decide
+    ortsZahlZulaessig ⟨2, 3, 0, false, false⟩ = .ja ∧ ortsZahlZulaessig ⟨3, 0, 2, false, false⟩ = .nein ∧
+    ortsZahlZulaessig ⟨3, 0, 3, false, false⟩ = .ja ∧ ortsZahlZulaessig ⟨4, 0, 3, false, false⟩ = .nein ∧
+    ortsZahlZulaessig ⟨3, 0, 4, true, false⟩ = .offen ∧ ortsZahlZulaessig ⟨0, 1, 0, false, false⟩ = .ja ∧
+    ortsZahlZulaessig ⟨0, 0, 3, false, false⟩ = .nein ∧
+    ortsZahlZulaessig ⟨0, 0, 0, false, true⟩ = .offen := by decide
 
 /-- Ohne Notwendigkeit oder ohne Einvernehmen keine Online-Psychotherapie, was auch sonst gilt. -/
 theorem online_ohne_notwendigkeit (o : Online) (h : o.notwendig = .nein ∨ o.einvernehmen = false) :
@@ -234,8 +238,8 @@ theorem online_formen :
     onlineZulaessig ⟨.telefon, .ja, true, .ja⟩ = .offen ∧
     onlineZulaessig ⟨.schriftlichOderZeitversetzt, .ja, true, .ja⟩ = .nein := by decide
 
-example : giltAlsBeendet ⟨0, 0, 0, false⟩ true false = true ∧ giltAlsBeendet ⟨0, 0, 0, false⟩ false false = false ∧
-    giltAlsBeendet ⟨1, 0, 0, false⟩ true false = false ∧ giltAlsBeendet ⟨0, 0, 0, false⟩ true true = false := by decide
+example : giltAlsBeendet ⟨0, 0, 0, false, false⟩ true false = true ∧ giltAlsBeendet ⟨0, 0, 0, false, false⟩ false false = false ∧
+    giltAlsBeendet ⟨1, 0, 0, false, false⟩ true false = false ∧ giltAlsBeendet ⟨0, 0, 0, false, false⟩ true true = false := by decide
 
 example : aufbewahrungsendeNachStreichung ⟨2027, 3, 1⟩ = ⟨2037, 3, 1⟩ := by decide +kernel
 

@@ -15,18 +15,21 @@ open AustrianLawLean.NWG.Notweg
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Mein Grundstück hat keine Zufahrt zur Straße. Kann ich über das Grundstück meines Nachbarn einen Notweg verlangen?
-    **Antwort:** Nach diesen Annahmen ja, das Begehren ist nicht ausgeschlossen. Im Beispiel fehlt die Zufahrt, ich bin Eigentümer, es gibt keine Enteignung,
-    kein Gebäude und keinen geschlossenen Hof im Weg, und der Vorteil überwiegt die Nachteile (§§ 1, 2 und 4). Ob das Gericht den Notweg tatsächlich einräumt,
-    bleibt offen. -/
+    **Antwort:** Ja, unter diesen Annahmen steht §§ 1, 2 und 4 dem Begehren nicht entgegen: Die Zufahrt fehlt gänzlich, ich bin Eigentümer, weder eine Enteignung
+    noch eine unentgeltliche Gestattung geht vor, ich kann mir nicht selbst helfen, die Nutzung entspricht der Widmung, es geht nicht nur um eine Abkürzung,
+    der Vorteil überwiegt die Nachteile, mir ist keine auffallende Sorglosigkeit vorzuwerfen, der Weg führt durch kein Gebäude, keinen geschlossenen Hof und
+    keinen eingefriedeten Hausgarten, er beeinträchtigt das Nachbargrundstück nicht erheblich und öffentliche Rücksichten stehen nicht entgegen. Ob und wie
+    das Gericht den Notweg einräumt, ist damit nicht gesagt. -/
 theorem frage_zufahrt :
-    begehrbarW ⟨true, .offen, .nein⟩ ⟨false, .ja, false, .nein⟩ ⟨false, false, false, .nein, .nein⟩ = .ja := by
+    begehrbarW ⟨true, .offen, .nein, .nein, .ja⟩ ⟨false, .ja, false, .nein⟩ ⟨false, false, false, .nein, .nein⟩ = .ja := by
   decide
 
-/-- **Frage:** Die Entschädigung ist rechtskräftig festgesetzt. Die Rechtskraft ist am Samstag, dem 28. Februar 2026. Bis wann muss ich zahlen?
-    **Antwort:** Ja, bis Montag, den 30. März 2026. Die Leistungsfrist beträgt vier Wochen ab Rechtskraft (§ 14 Satz 1); der 28. März ist ein Samstag und
-    rückt nach Art 5 EuFrÜb auf den nächsten Werktag. Die Zählweise (der Tag der Rechtskraft zählt nicht mit) ist eine Annahme des Modells. -/
+/-- **Frage:** Die Entschädigung ist rechtskräftig festgesetzt. Die Rechtskraft ist am Samstag, dem 28. Februar 2026. Habe ich bis Montag, den 30. März 2026, Zeit zu zahlen?
+    **Antwort:** Ja. Die Leistungsfrist beträgt vier Wochen ab Rechtskraft (§ 14 Satz 1); der 28. März ist ein Samstag und rückt nach Art 5 EuFrÜb auf den
+    nächsten Werktag. Die Zählweise (der Tag der Rechtskraft zählt nicht mit) und diese Verschiebung sind Lesarten des Modells; der Antrag auf den Notweg
+    wurde 2025 eingebracht. -/
 theorem frage_leistungsfrist :
-    leistungsfristEndeFuer (tagDatum 2026 3 1) (tagDatum 2026 2 28) = some (.am (tagDatum 2026 3 30).toTag) := by
+    leistungsfristEndeFuer (tagDatum 2025 3 1) (tagDatum 2026 2 28) = some (.am (tagDatum 2026 3 30).toTag) := by
   decide
 
 /-- **Frage:** Fällt das Ende der Leistungsfrist auf Karfreitag 2026 (3. April), bis wann muss ich zahlen?

@@ -18,7 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- **Frage:** Sie wollen in Oberösterreich das Gemeindewappen auf Ihre Vereinsfahne setzen und haben die Gemeinde am 4. Jänner
 2027 darüber informiert. Dürfen Sie es schon am 1. Februar verwenden?
 **Antwort:** Nein. Die vier Wochen, in denen der Gemeindevorstand untersagen kann, laufen noch (§ 4a Abs 2 Oö. GemO). Ab dem
-2. Februar ist die Verwendung gestattet, wenn nichts untersagt wurde. -/
+2. Februar ist die Verwendung gestattet, wenn nichts untersagt wurde, und nur unter Wahrung des Ansehens der Gemeinde (§ 4a
+Abs 1). -/
 theorem frage_wappen :
     Name.wappen ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 1, 4⟩) none = some .fristLaeuft ∧
     Name.wappen ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ (some ⟨2027, 1, 4⟩) none = some .gestattet := by decide +kernel
@@ -73,7 +74,9 @@ theorem frage_vorstandssitze :
 
 /-- **Frage:** Die zweitstärkste Fraktion in einem oberösterreichischen Gemeinderat mit 31 Mandaten hat 6 Sitze. Wählt bei zwei
 Vizebürgermeistern diese Fraktion den zweiten?
-**Antwort:** Ja. 6 von 31 ist mindestens ein Sechstel; mit 5 Sitzen wählt ihn der ganze Gemeinderat (§ 27 Abs 3 Oö. GemO). -/
+**Antwort:** Ja, wenn diese Fraktion ein wählbares Mitglied im Gemeindevorstand hat; sonst wählt die stärkste (§ 27 Abs 5, im
+Modell nicht gerechnet). 6 von 31 ist mindestens ein Sechstel; mit 5 Sitzen wählt ihn der ganze Gemeinderat (§ 27 Abs 3 Oö.
+GemO). -/
 theorem frage_zweiter_vizebuergermeister :
     Vorstandswahl.vizebuergermeister ⟨2027, 1, 1⟩ [⟨25, 900⟩, ⟨6, 500⟩] 31 2 = some (some ⟨[1, 1], 0⟩) ∧
     Vorstandswahl.vizebuergermeister ⟨2027, 1, 1⟩ [⟨26, 900⟩, ⟨5, 500⟩] 31 2 = some (some ⟨[1, 0], 1⟩) := by decide +kernel

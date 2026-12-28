@@ -3,7 +3,7 @@ titel: PThG 2024 § 55 Abs 4 Z 2 verweist für die Meldepflicht auf den falschen
 bestimmung: § 55 Abs 4 Z 2 Psychotherapiegesetz 2024
 art: Verweis auf das falsche Ziel
 issue: keines
-modul: AustrianLawLean/PsychThG/Berechtigung.lean
+modul: AustrianLawLean/PsychThG/Strafen.lean
 kurz: Die Meldepflicht beim Ausscheiden aus der Fachausbildung steht in § 17 Abs 4, die Strafbestimmung verweist auf Abs 5.
 ---
 
@@ -25,4 +25,4 @@ Nicht gefunden (OGH und VwGH, Normsuche `PThG 2024 §55` und `PThG 2024 §17`, a
 
 ## Was das Modell tut
 
-Den Tatbestand des § 55 Abs 4 Z 2 rechnet kein Modul. `PsychThG.Berechtigung` nennt ihn unter „Nicht modelliert“.
+`PsychThG.Strafen` rechnet den Tatbestand, gibt für die unterlassene Meldung aber nie ein sicheres Ja: Die Strafbarkeit ist `offen`. Die Meldepflicht selbst und die Streichung aus der Berufsliste stehen getrennt davon (`Strafen.ausscheidenGemeldet`, `Strafen.zuStreichen`).

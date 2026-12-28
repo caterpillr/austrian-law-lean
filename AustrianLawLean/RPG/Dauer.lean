@@ -34,14 +34,14 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
 
 ## Befunde
 
-* **Außer Kraft nur ohne Ausnahme (`ausserKraft`):** Tritt die Rechtsfolge des § 3 Abs 1 ein? Nur bei Nichtantritt mit
-  Angelobung kann die Ausnahme greifen; sie verlangt alle drei Bedingungen zugleich (Rechtfertigung, Antritt am Tag nach
+* **Außer Kraft nur ohne Ausnahme (`ausserKraft`):** Tritt die Rechtsfolge des § 3 Abs 1 ein? Nur beim Nichtantritt ohne
+  verweigerte Angelobung kann die Ausnahme greifen; sie verlangt alle drei Bedingungen zugleich (Rechtfertigung, Antritt am Tag nach
   Wegfall, höchstens zwölf Arbeitstage). Fehlt eine davon, tritt der Bescheid außer Kraft (`ja`), ist alles erfüllt, unterbleibt
   es (`nein`), sonst bleibt es offen (`offen`) (`ausnahme_braucht_alles`).
-* **Die Angelobung hat keine Ausnahme (`angelobung_verweigert`):** Der Wortlaut nennt nur den Nichtantritt. Wird die Angelobung
+* **Die Angelobung hat keine Ausnahme (`angelobung_verweigert`, ausgewiesen):** Der Wortlaut nennt nur den Nichtantritt. Wird die Angelobung
   verweigert, tritt der Bescheid außer Kraft, auch wenn der Nichtantritt gerechtfertigt wäre.
 * **Die Zwölf-Tage-Grenze gilt insgesamt (`unterbrochen_grenze`):** Dreizehn Tage Abwesenheit unterbrechen, zwölf nicht. Das
-  Wort „insgesamt“ zählt die Tage zusammen; die Freistellung zählt nicht mit (Eingabe ohne sie).
+  Wort „insgesamt“ zählt die Tage zusammen; dass die Freistellung nicht mitzählt, steckt in der Eingabe.
 * **27 Monate beenden (`beendet_grenze`):** Vor Ablauf von 27 Monaten ist die Gerichtspraxis noch nicht beendet, danach gilt sie als beendet. Die Monate
   rechnet das Modell mit der Kalenderfunktion `Datum.plusMonate` (Klemmregel, Annahme 3).
 
@@ -52,11 +52,17 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
     (`rechtfertigung`), das Modell prüft nur die Verknüpfung.
 (3) Die 27 Monate in § 14 Abs 3 zählt das Modell als vollendete Monate seit dem Beginn der Unterbrechung; fehlt der Tag im
     Zielmonat, gilt der letzte Tag des Monats (`Datum.plusMonate`, Klemmregel nach § 902 Abs 2 ABGB). Der Text sagt das nicht; es
-    ist eine Lesart. `beginn` ist der Tag, an dem die fortlaufende Unterbrechung beginnt. Eine Fortsetzung nach § 14 Abs 2 und
+    ist eine Lesart. Gegenlesart: Zählt der Tag des Beginns als Ereignistag nach § 902 Abs 2 ABGB, ist die Gerichtspraxis
+    erst nach Ablauf dieses 27. Monatstages beendet (im Beispiel nach dem 1. April 2022); auch beim geklemmten Fall (Beginn
+    31. Jänner 2020) meldet das Modell schon am 30. April 2022 „beendet“. `beginn` ist der Tag, an dem die fortlaufende Unterbrechung beginnt. Eine Fortsetzung nach § 14 Abs 2 und
     das Zusammenzählen mehrerer Unterbrechungen sind nicht modelliert: der Aufrufer gibt die Dauer der letzten fortlaufenden
     Unterbrechung ein.
 (4) „Angetreten“ meint, dass die Gerichtspraxis am festgesetzten Monatsersten (bei § 3 Abs 2: am ersten Arbeitstag des Monats)
     begonnen hat; die Eingabe ist ein Tatbestandsmerkmal, das der Aufrufer feststellt.
+(5) Was gilt, wenn der Tag nach Wegfall des Hinderungsgrundes kein Arbeitstag ist, sagt der Text nicht; der Aufrufer stellt
+    `tagNachWegfall` fest.
+(6) Worauf sich „insgesamt“ in § 15 bezieht (ganze Gerichtspraxis oder neu nach einer Fortsetzung) und ab welchem Tag die
+    Unterbrechung gilt (Beginn der 27 Monate), sagt der Text nicht; der Aufrufer gibt die Summe und den Beginn ein.
 
 ## Nicht modelliert
 
@@ -68,10 +74,12 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
   Zulassungsausschlüsse nach § 2 Abs 2 und § 12 Abs 3 und 3a (Ausschluss für eine Frist oder dauerhaft).
 * § 28a und Art XXXIV (Übergangsrecht zu älteren Zulassungen), § 29 Abs 2e (§ 18 Abs 4 nur für Anträge nach dem Inkrafttreten)
   sowie das übrige Inkrafttreten nach § 29.
-* § 14 Abs 2 (Fortsetzung einer unterbrochenen Gerichtspraxis) und das Zusammenzählen mehrerer Unterbrechungen.
+* Das Zusammenzählen mehrerer Unterbrechungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 3, 14, 15 RPG: Außer-Kraft-Treten, Unterbrechung, Ende | `ausnahme_braucht_alles`, `unterbrochen_grenze`
 
 namespace AustrianLawLean.RPG.Dauer
 
@@ -83,7 +91,7 @@ open AustrianLawLean.Grundlagen (Datum)
     entschieden. `angetreten`: am Monatsersten angetreten (Tatsache); `angelobungVerweigert`: die Angelobung wurde verweigert
     (Tatsache; verweigert = ja, ohne Ausnahme); `rechtfertigung`: der Nichtantritt innerhalb einer Woche ist nach § 10 gerechtfertigt
     (Wertung, Annahme 2); `tagNachWegfall`: Antritt am Tag nach Wegfall des Hinderungsgrundes; `arbeitstage`: Arbeitstage bis zum
-    Antritt, gezählt ab dem festgesetzten Tag (Eingabe). -/
+    Antritt, gezählt ab dem Tag nach dem festgesetzten Tag (Eingabe). -/
 def ausserKraft (angetreten angelobungVerweigert : Bool) (rechtfertigung : Wertung) (tagNachWegfall : Bool) (arbeitstage : Nat) :
     Wertung :=
   if angelobungVerweigert then ja
@@ -100,22 +108,22 @@ theorem frist_grenze_12 :
 example : ausserKraft false false offen true 5 = offen := by
   decide
 
-/-- **Satz (Angelobung):** Wird die Angelobung verweigert, tritt der Bescheid außer Kraft, egal wie gerechtfertigt der
+/-- **Satz (Angelobung, ausgewiesen):** Wird die Angelobung verweigert, tritt der Bescheid außer Kraft, egal wie gerechtfertigt der
     Nichtantritt wäre und ob der Antritt stattfand (der Wortlaut nennt nur den Nichtantritt als Ausnahmefall). -/
 theorem angelobung_verweigert (angetreten : Bool) (g : Wertung) (t : Bool) (a : Nat) :
     ausserKraft angetreten true g t a = ja := by
   simp [ausserKraft]
 
-/-- **Satz (angetreten, Angelobung nicht verweigert):** Wer am Monatsersten angetreten ist, verliert den Bescheid nicht. -/
+/-- **Satz (angetreten, Angelobung nicht verweigert; ausgewiesen):** Wer am Monatsersten angetreten ist, verliert den Bescheid nicht. -/
 theorem angetreten_bleibt (g : Wertung) (t : Bool) (a : Nat) :
     ausserKraft true false g t a = nein := by
   simp [ausserKraft]
 
-/-- **Satz (Ausnahme nur mit allen drei Bedingungen):** Bei Nichtantritt bleibt der Bescheid nur, wenn die Rechtfertigung feststeht,
-    der Antritt am Tag nach Wegfall erfolgt und die Frist von zwölf Arbeitstagen eingehalten ist. -/
-theorem ausnahme_braucht_alles (t : Bool) (a : Nat) :
-    ausserKraft false false ja t a = nein ↔ (t = true ∧ a ≤ 12) := by
-  cases t <;> by_cases h : a ≤ 12 <;> simp [ausserKraft, und, ofBool, nicht, h]
+/-- **Satz (Ausnahme nur mit allen drei Bedingungen):** Bei Nichtantritt bleibt der Bescheid genau dann, wenn die Rechtfertigung
+    feststeht, der Antritt am Tag nach Wegfall erfolgt und die Frist von zwölf Arbeitstagen eingehalten ist. -/
+theorem ausnahme_braucht_alles (g : Wertung) (t : Bool) (a : Nat) :
+    ausserKraft false false g t a = nein ↔ (g = ja ∧ t = true ∧ a ≤ 12) := by
+  cases g <;> cases t <;> by_cases h : a ≤ 12 <;> simp [ausserKraft, und, ofBool, nicht, h]
 
 /-- § 14 Abs 3 RPG: Ist eine Gerichtspraxis 27 Monate unterbrochen, gilt sie als beendet. `beginn` ist der Tag des Beginns der
     Unterbrechung, `pruefung` der Tag, an dem beurteilt wird (Eingaben; Annahme 3). -/
@@ -140,8 +148,10 @@ example :
 def beendetAm (stichtag pruefung : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨1997, 6, 1⟩ then none else some (beendetDurchUnterbrechung stichtag pruefung)
 
-/-- Beispiel: Unterbrechung am 1. Juni 1997 mit Prüfung 27 Monate später: beendet; am 31. Mai 1997 gibt es keine Antwort. -/
-example : beendetAm ⟨1997, 6, 1⟩ ⟨1999, 9, 1⟩ = some true ∧ beendetAm ⟨1997, 5, 31⟩ ⟨1999, 9, 1⟩ = none := by
+/-- Beispiel: Unterbrechung am 1. Juni 1997 mit Prüfung 27 Monate später: beendet, einen Tag davor noch nicht; bei Beginn am
+    31. Mai 1997 gibt es keine Antwort. -/
+example : beendetAm ⟨1997, 6, 1⟩ ⟨1999, 9, 1⟩ = some true ∧ beendetAm ⟨1997, 6, 1⟩ ⟨1999, 8, 31⟩ = some false
+    ∧ beendetAm ⟨1997, 5, 31⟩ ⟨1999, 9, 1⟩ = none := by
   decide
 
 /-- § 15 RPG: Unterbrochen gilt die Gerichtspraxis, wenn die Abwesenheit aus anderen Gründen als wegen Freistellung insgesamt

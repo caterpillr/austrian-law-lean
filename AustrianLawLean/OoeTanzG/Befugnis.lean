@@ -30,7 +30,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 ## Befunde
 
-* **Verzicht wirkt nur für die Person (`ooe_verzicht_wirkt_allein`):** Wer verzichtet, scheidet aus; die übrigen Berechtigten behalten das Recht.
+* **Keine eigenen Befunde.** `ooe_verzicht_wirkt_allein` entfaltet nur die Zählung in `gemeinschaftlichBerechtigt` und ist als ausgewiesen geführt.
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 3 Abs 1 Satz 2):* Ob ein anderer Lehrgang „vergleichbar“ ist, ist eine Wertung.
@@ -45,7 +45,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 10, 13 Oö. Tanzschulgesetz 2010 | `ooe_verzicht_wirkt_allein`, `ooe_uebertretung_faelle`
+-- Modultabelle: §§ 3, 10, 13 Oö. Tanzschulgesetz 2010 | `ooe_gemeinschaft_faelle`, `ooe_uebertretung_faelle`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -115,7 +115,7 @@ theorem ooe_gemeinschaft_faelle :
     gemeinschaftlichBerechtigt ⟨2027, 1, 1⟩ false [true] = some 0 ∧
     gemeinschaftlichBerechtigt ⟨2027, 1, 1⟩ true [false] = none := by decide +kernel
 
-/-- Ein Verzicht nimmt genau die verzichtende Person heraus: Die Zahl der übrigen ändert sich nicht. -/
+/-- Ausgewiesen (entfaltet nur `gemeinschaftlichBerechtigt`): Ein Verzicht nimmt genau die verzichtende Person heraus: Die Zahl der übrigen ändert sich nicht. -/
 theorem ooe_verzicht_wirkt_allein (s : Datum) (v : Verzichte) (hs : Datum.le ab2010 s = true) :
     gemeinschaftlichBerechtigt s false (true :: v) = gemeinschaftlichBerechtigt s false v := by
   simp [gemeinschaftlichBerechtigt, abFassung, hs]

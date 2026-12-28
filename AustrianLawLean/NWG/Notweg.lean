@@ -15,7 +15,7 @@ BGBl. I Nr. 112/2003 gilt für Anträge, die nach dem 31. Dezember 2004 eingebra
 § 29 Abs 1: die Überschrift zu § 1 sowie §§ 9 bis 20, 21, 25, 26 und 28 in der Fassung BGBl. I Nr. 112/2003 treten mit 1. Jänner 2005 in Kraft.
 § 29 Abs 2: §§ 9 bis 20, 25 und 26 sind auf Verfahren anzuwenden, deren verfahrenseinleitender Antrag nach dem 31. Dezember 2004 eingebracht wurde;
 ältere Verfahren gehen nach dem früheren Recht zu Ende. Das Modell rechnet `leistungsfristEndeFuer` (§ 14 Satz 1), `verlaengerungFuer` (§ 14 Satz 2) und
-`pfandrechtW` (§ 16) nur für solche Anträge (`fassung`); für frühere Verfahren gibt es `none` beziehungsweise `offen`. `nichtAusgeschlossenW`, `zulaessigW`
+`pfandrechtW` (§ 16) nur für solche Anträge (`fassung`); für frühere Verfahren liefert `leistungsfristEndeFuer` `none`, `verlaengerungFuer` und `pfandrechtW` liefern `offen`. `nichtAusgeschlossenW`, `zulaessigW`
 und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen keine Fassung neu festsetzt. Art. 31 betrifft nur Verordnungen.
 
 ## Modelliert
@@ -35,9 +35,9 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
 
 **Modellierte Bestandteile:**
 * `Fassung` und `fassung`: welche Fassung gilt, nach dem Antragsdatum (§ 29 Abs 2).
-* `nichtAusgeschlossenW`: die Voraussetzungen des § 1 (Wegebedarf, kein vorrangiges Enteignungsverfahren).
-* `zulaessigW`: die Ausschlüsse des § 2 (kürzere Wegeverbindung, Vorteil gegen Nachteile, auffallende Sorglosigkeit).
-* `ortW`: die örtlichen Ausschlüsse und Grenzen des § 4 (Gebäude, Hofräume, Gärten; erhebliche Beeinträchtigung; öffentliche Rücksichten).
+* `nichtAusgeschlossenW`: die Voraussetzungen des § 1 (Wegebedarf, kein vorrangiges Enteignungsverfahren) samt zwei Schranken der Rechtsprechung (Selbstvorsorge, Widmung).
+* `zulaessigW`: die Ausschlüsse des § 2 (bloße Abkürzung, Vorteil gegen Nachteile, auffallende Sorglosigkeit).
+* `ortW`: die örtlichen Ausschlüsse und Grenzen des § 4 Abs 2 und 3 (Gebäude, Hofräume, Gärten; erhebliche Beeinträchtigung; öffentliche Rücksichten).
 * `begehrbarW`: alle drei zusammen (Kleene-Verknüpfung: ein feststehendes „nein“ schlägt ein offenes).
 * `vierWochenEnde` und `leistungsfristEndeFuer`: das Ende der Leistungsfrist des § 14 Satz 1 und das Ende der Frist des § 16 (Wortlaut: vier Wochen).
 * `verlaengerungNichtAusgeschlossenW`: die Verlängerung des § 14 Satz 2 (nur auf Antrag, höchstens drei Jahre, besondere Härte).
@@ -53,41 +53,63 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
   und an deren Ende eine Zahlung steht. Es gilt Art 5 EuFrÜb
   (`Grundlagen.Fristende.Regel.zivilrecht`), wie in `Grundlagen/Fristende.lean` für Fristen dieser Art festgelegt. Das ist eine Lesart: § 14 selbst sagt
   nichts zur Verschiebung. Der Karfreitag ist als Feiertag offen (Kalender `argKalender .offen`).
+  Dieselbe Lesart gilt für die vier Wochen des § 16.
+* **Verlängerung nach vorn:** `verlaengerungNichtAusgeschlossenW` setzt voraus, dass `ende` nach dem Ende der vier Wochen liegt; das prüft die Funktion nicht.
 * **Kalender:** Die Feiertage stammen aus dem Kalender des Moduls `Grundlagen/Fristende.lean` und sind für die Jahre des Kalenders gerechnet; die Beispiele liegen
   im Jahr 2026.
-* **Verlängerung in Monaten:** „auf bis zu drei Jahre“ wird als höchstens 36 Monate ab Rechtskraft gelesen (Lesart).
+* **Drei Jahre:** „auf bis zu drei Jahre“ wird mit `Datum.plusJahre 3` gerechnet, der Jahrestag zählt noch (Lesart).
 * **Wegebedarf:** „gänzlich“ mangelnde Wegeverbindung (`fehlt`) ist eine Tatsache; „unzulänglich“ ist eine Wertung (`unzulaenglich`).
 
 ## Befunde
 
-* **Die vier Wochen in § 16 stehen fest, die Leistungsfrist in § 14 kann verlängert werden.** Nach dem Wortlaut des § 16 hängt das Pfandrecht an vier
-  Wochen nach Rechtskraft, auch wenn das Gericht die Leistungsfrist nach § 14 Satz 2 verlängert hat. Ob der Verweis der Verlängerung auch § 16 erfasst,
-  sagt der Text nicht; das Modell gibt darum beide Fristen getrennt (`vierWochenEnde` für § 16, `leistungsfristEndeFuer` für § 14) und lässt die Frage
-  offen. Die Lesart, nach der die Verlängerung auch § 16 trifft, ist nicht als Ergebnis gewählt (Wortlautfrage ohne Rechtssatz).
+* **§ 16 nennt eine eigene Frist von vier Wochen** und erwähnt die Verlängerung nach § 14 Satz 2 nicht; das Modell folgt dem Wortlaut. Ob der
+  Nachweis rechtzeitig war, ist eine Eingabe (`pfandrechtW`); `vierWochenEnde` rechnet nur den letzten Tag.
 * **Die Verlängerung hängt an einem Antrag.** Ohne Antrag gibt es nach § 14 Satz 2 keine Verlängerung; das ist feststehend und ergibt `nein`.
-* **Der Ausschluss durch Gebäude, Hofräume und Gärten ist feststehend,** der Ausschluss durch erhebliche Beeinträchtigung ist eine Wertung. Feststehende
-  Ausschlüsse gehen vor, wie in `AGENTS.md` (feststehend schlägt offen) verlangt.
-* **Die Rechtsprechung trägt die Auslegung nur am Rand.** Zur auffallenden Sorglosigkeit: OGH 5 Ob 77/67 (ECLI:AT:OGH0002:1967:0050OB00077.67.0531.000,
-  Entscheidungstext, SZ 40/78) verlangt, dass das Gericht zu diesem Einwand Stellung nimmt. Zur „ordentlichen Benützung“ in § 1: OGH 5 Ob 618/59 (Entscheidungstext,
-  13. Jänner 1960), wonach es auf den Nutzen ankommt, den das Grundstück nach seiner Natur gewährt, und nicht auf einen Substanzeingriff; das ist
-  Auslegung, kein Rechtssatz im RIS. Die Abfrage „Notwegegesetz“ hatte bei den Rechtssätzen 0 Treffer; bei den Entscheidungstexten der Justiz 12 Treffer,
-  alle aus den Jahren 1953 bis 1976 (also vor der Fassung 2005).
+* **Der Ausschluss durch Gebäude, Hofräume und Gärten ist feststehend,** der Ausschluss durch erhebliche Beeinträchtigung ist eine Wertung.
+* **Die Rechtsprechung verengt den § 1 über den Wortlaut hinaus:** Die Möglichkeit der Selbstvorsorge schließt den Notstand aus (RS0071033), und
+  maßgeblich ist die rechtlich zulässige, nicht die bloß tatsächliche Nutzung (RS0070989). Beides ist im Modell eine eigene Wertung
+  (`selbstvorsorge_schliesst_aus`).
 
 ## Rechtsprechung
 
-* OGH 5 Ob 77/67, 31. Mai 1967, ECLI:AT:OGH0002:1967:0050OB00077.67.0531.000 (Entscheidungstext; Stellungnahme zur auffallenden Sorglosigkeit,
-  § 2; Wortlaut der Entscheidung: »Die Unterlassung jeder Stellungnahme zur Frage der auffallenden Sorglosigkeit«).
-* OGH 5 Ob 618/59, 13. Jänner 1960 (Entscheidungstext; ordentliche Benützung in § 1, Auslegung ohne Substanzeingriff).
-* Abfrage: `judikatur "Notwegegesetz"` (Rechtssätze: 0 Treffer; Vwgh und Vfgh: 0 Treffer; Justiz-Entscheidungstexte: 12 Treffer, davon die beiden oben).
-  Keine Entscheidung zur Fassung 2005 (§ 14 Verlängerung, § 16 Pfandrecht) gefunden.
+Die Bestimmungen des Gesetzes sind nach RS0070966 einschränkend auszulegen.
+
+* OGH RS0071033 (`ECLI:AT:OGH0002:1984:RS0071033`): Die Möglichkeit der Selbstvorsorge und die grob fahrlässig versäumte Gelegenheit dazu schließen den
+  Notstand aus. Im Modell: `Wegebedarf.selbstvorsorgeMoeglich`.
+* OGH RS0070989 (`ECLI:AT:OGH0002:1993:RS0070989`): Der Bedarf richtet sich nach der öffentlich-rechtlichen Widmung; eine angestrebte Umwidmung genügt nur,
+  wenn konkret in naher Zukunft mit ihr zu rechnen ist. Im Modell: `Wegebedarf.nutzungRechtlichMoeglich`. Ebenso RS0070979 (`ECLI:AT:OGH0002:1964:RS0070979`, Bauparzelle).
+* OGH RS0070994 (`ECLI:AT:OGH0002:1974:RS0070994`), RS0079860 (`ECLI:AT:OGH0002:1982:RS0079860`), RS0079863 (`ECLI:AT:OGH0002:1976:RS0079863`): Was eine ordentliche
+  Bewirtschaftung oder Benützung ist (Nutzen nach Natur und Beschaffenheit, auch als Baugrund, Zufahrt mit dem Auto); Teil der Wertung `unzulaenglich`.
+  Nach RS0052715 (`ECLI:AT:OGH0002:1995:RS0052715`) ist die Notwendigkeit eine Frage des Einzelfalls.
+* OGH RS0071130 (`ECLI:AT:OGH0002:1977:RS0071130`): Auffallende Sorglosigkeit (§ 2) ist grobe Fahrlässigkeit. RS0071117, RS0118156, RS0118155
+  (`ECLI:AT:OGH0002:2003:RS0118155`), RS0071051 und RS0142727: Auch ein Käufer kann sorglos sein, der Erwerb ohne Anbindung oder im Wissen darum allein
+  schließt den Notweg aber nicht aus. Teil der Wertung `sorglosigkeit`.
+* OGH RS0118157 (`ECLI:AT:OGH0002:2003:RS0118157`): § 4 Abs 2 schließt den Notweg aus, wenn er die einheitliche Bewirtschaftung oder Benützung unmöglich machte oder
+  erheblich erschwerte. Teil der Wertung `erheblichBeeintraechtigt`.
+* OGH RS0071235 (`ECLI:AT:OGH0002:1956:RS0071235`), RS0071202, RS0125805: Der Schutz der Hausgärten (§ 4 Abs 3) hängt nicht an der Gartengröße und erfasst auch gewerblich
+  genützte Gärten und als Vorgarten genützte Nutzungsflächen; Teil der Tatsache `durchEingefriedetenGarten`. Zum geschlossenen Hof: RS0071230.
+* OGH RS0128862 (`ECLI:AT:OGH0002:2013:RS0128862`): Fehlt im Bebauungsplan eine dem Weg entsprechende Festlegung, ist er nicht schon deshalb zu versagen; Teil der
+  Wertung `oeffentlicheRuecksichten`.
+* OGH RS0135439 (`ECLI:AT:OGH0002:2025:RS0135439`): § 4 Abs 1 Satz 2 ergänzt die Abwägung des § 2; Teil der Wertung `vorteilUeberwiegt`.
+* OGH RS0070896 (`ECLI:AT:OGH0002:1956:RS0070896`), RS0071034: Unter mehreren Eigentümern duldet den Notweg, für den er am wenigsten empfindlich ist. Nicht modelliert.
+* OGH RS0134373 (`ECLI:AT:OGH0002:2023:RS0134373`): Notweg über öffentliches Wassergut ist kein Fall des § 4 Abs 8 WRG. Nicht modelliert.
+* OGH 5 Ob 77/67, 31. Mai 1967, ECLI:AT:OGH0002:1967:0050OB00077.67.0531.000 (Entscheidungstext): Das Gericht muss zum Einwand der auffallenden Sorglosigkeit
+  Stellung nehmen.
+
+Abfragen nach Norm (Justiz, Rechtssätze): `NWG §1` 40 Treffer, `NWG §2` 34 Treffer, jeweils die zehn neuesten gelesen. `NWG §4` 17 Treffer (die zehn neuesten gelesen), `NWG §14`
+1 Treffer (RS0071327, 1936, Gutachten zur Entschädigung nach der früheren Fassung), `NWG §16` 10 Treffer (alle zum Verfahren nach der früheren Fassung des
+§ 16). Die übrigen Treffer sind nicht gelesen. Zur Verlängerung nach § 14 und zum Pfandrecht nach § 16 in der Fassung ab 2005 war keine Entscheidung darunter.
 
 ## Nicht modelliert
 
+* § 4 Abs 1 (Bedürfnis als Maßstab für Art, Umfang und Richtung, geringstmögliche Belastung und Auslagen, Weganlagen möglichst einschränken):
+  Gestaltung im Einzelfall; in die Abwägung des § 2 wirkt er nach RS0135439 hinein.
 * § 3 (Art der Servitut), § 5 und § 6 (Höhe der Entschädigung, Schaden, Mehrauslagen der Wegerhaltung): Wertung im Einzelfall.
 * § 7 (Übernahme des Grundes gegen Einlösungspreis, Wertverminderung): Wertung und Schätzung.
 * § 9 bis § 13 (Verfahren vor dem Bezirksgericht, Antragsinhalt, Verhandlung, Stellungnahme der Verwaltungsbehörde, Einbeziehung weiterer
   Liegenschaften, Entscheidungsinhalt): Verfahrensrecht nach dem Außerstreitgesetz, nicht modelliert.
-* § 14 Satz 3 (Verzinsung der Entschädigung bei Verlängerung) und § 15 (Eintragung des Notwegs im Grundbuch): Verfahrenshandlungen ohne eigene Frist im Modell.
+* § 14 Satz 3 (Verzinsung der Entschädigung bei Verlängerung).
+* § 15 (Eintragung des Notwegs in das Grundbuch erst nach Ablauf von vier Wochen nach Rechtskraft, ohne bestimmte Entschädigung sogleich).
 * § 17 bis § 19 (Eigentumswechsel während des Verfahrens und danach): Rechtsnachfolge ohne Rechenregel.
 * § 20 (Übernahme bei Zwangsversteigerung ohne Anrechnung), § 21 (Vorrang vor Steuern und Abgaben): Rangfragen, nicht modelliert.
 * § 22 (gerichtlicher Erlag bei dinglichen Rechten Dritter, Sicherheitsbestätigung): Wertung der Sicherheit.
@@ -95,7 +117,7 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
 * § 25 (Kosten; Interventionskosten der Verwaltungsbehörde): Notwendigkeit der Kosten ist Wertung.
 * § 26 bis § 28 und Art. 31 (Vollstreckung nach der EO, Gebührenfreiheit, Inkrafttreten): kein eigener Regelungsgehalt für das Modell.
 * § 8 (keine Verjährung): als Rechtsfolge in den Kopf aufgenommen, ohne Zeitrechnung im Modell.
-* Verfahren und Fassung vor 1. Jänner 2005 (§§ 9 bis 20, 25, 26 in der früheren Fassung): `Fassung.vorher` gibt `offen` zurück.
+* Verfahren und Fassung vor 1. Jänner 2005 (§§ 9 bis 20, 25, 26 in der früheren Fassung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,27 +152,41 @@ example : fassung (tagDatum 2004 12 31) = .vorher := by decide
 
 /-! ## Anspruch auf Einräumung (§ 1) -/
 
-/-- Der Wegebedarf nach § 1 Satz 1. `fehlt` ist eine Tatsache (gänzlich keine Wegeverbindung). `unzulaenglich` ist eine Wertung (die
+/-- Der Wegebedarf nach § 1 Satz 1. `fehlt` ist eine Tatsache (gänzlich keine Wegeverbindung; nach Satz 2 zählt auch eine Weggerechtigkeit ohne
+    Weganlage als Verbindung). `selbstvorsorgeMoeglich` (`ja`: der Eigentümer kann sich selbst helfen oder hat die Gelegenheit grob fahrlässig
+    versäumt, RS0071033) und `nutzungRechtlichMoeglich` (`ja`: die Nutzung entspricht der Widmung oder eine Umwidmung ist konkret in naher Zukunft zu
+    erwarten, RS0070989) sind Schranken der Rechtsprechung. `unzulaenglich` ist eine Wertung (die
     Wegeverbindung erscheint unzulänglich). `andereRegelung` ist eine Wertung (Enteignung oder unentgeltliche Gestattung nach § 365 ABGB
     oder einem anderen Gesetz treten ein). -/
 structure Wegebedarf where
   fehlt : Bool
   unzulaenglich : Wertung
   andereRegelung : Wertung
+  selbstvorsorgeMoeglich : Wertung
+  nutzungRechtlichMoeglich : Wertung
 
 /-- Steht dem Begehren nach § 1 nichts entgegen? Notwendige Bedingung, keine Befugnis: `ja` heißt nur, dass der Wegebedarf besteht und kein
     anderes Verfahren vorgeht. -/
 def nichtAusgeschlossenW (w : Wegebedarf) : Wertung :=
-  und (if w.fehlt then .ja else w.unzulaenglich) (nicht w.andereRegelung)
+  und (if w.fehlt then .ja else w.unzulaenglich)
+    (und (nicht w.andereRegelung) (und (nicht w.selbstvorsorgeMoeglich) w.nutzungRechtlichMoeglich))
 
-example : nichtAusgeschlossenW ⟨true, .offen, .nein⟩ = .ja := by decide
-example : nichtAusgeschlossenW ⟨false, .nein, .nein⟩ = .nein := by decide
-example : nichtAusgeschlossenW ⟨false, .offen, .nein⟩ = .offen := by decide
-example : nichtAusgeschlossenW ⟨true, .offen, .ja⟩ = .nein := by decide
+example : nichtAusgeschlossenW ⟨true, .offen, .nein, .nein, .ja⟩ = .ja := by decide
+example : nichtAusgeschlossenW ⟨false, .nein, .nein, .nein, .ja⟩ = .nein := by decide
+example : nichtAusgeschlossenW ⟨false, .offen, .nein, .nein, .ja⟩ = .offen := by decide
+example : nichtAusgeschlossenW ⟨true, .offen, .ja, .nein, .ja⟩ = .nein := by decide
+example : nichtAusgeschlossenW ⟨true, .offen, .nein, .nein, .nein⟩ = .nein := by decide
+
+/-- **Rechtsprechungssatz** (OGH RS0071033, `ECLI:AT:OGH0002:1984:RS0071033`): Kann sich der Eigentümer selbst helfen, gibt es auch bei gänzlich
+    fehlender Wegeverbindung keinen Notweg. Der Wortlaut des § 1 nennt diese Schranke nicht. -/
+theorem selbstvorsorge_schliesst_aus (w : Wegebedarf) (h : w.selbstvorsorgeMoeglich = .ja) : nichtAusgeschlossenW w = .nein := by
+  obtain ⟨f, u, a, s, n⟩ := w
+  subst h
+  cases f <;> cases u <;> cases a <;> cases n <;> rfl
 
 /-! ## Ausschlüsse (§ 2) -/
 
-/-- Die Ausschlüsse des § 2. `kuerzer` (Tatsache): der Nothweg dient einer kürzeren als der bestehenden Wegeverbindung; dann „wird
+/-- Die Ausschlüsse des § 2. `kuerzer` (Tatsache): der Nothweg soll nur eine kürzere als die bestehende Wegeverbindung erzielen; dann „wird
     ein Nothweg nicht gewährt“. `vorteilUeberwiegt` (Wertung, `ja`): der Vorteil überwiegt die Nachteile für die belasteten Liegenschaften.
     `sorglosNachInkrafttreten` (Tatsache): die auffallende Sorglosigkeit des Grundeigentümers ist nach dem Inkrafttreten am 4. August 1896
     eingetreten; nur dann greift der Ausschluss durch `sorglosigkeit` (Wertung). -/
@@ -172,14 +208,14 @@ example : zulaessigW ⟨false, .ja, false, .ja⟩ = .ja := by decide
 example : zulaessigW ⟨false, .nein, false, .ja⟩ = .nein := by decide
 example : zulaessigW ⟨false, .offen, true, .nein⟩ = .offen := by decide
 
-/-- Eine kürzere Wegeverbindung schließt den Nothweg aus, unabhängig von allen Wertungen (§ 2 letzter Satz). -/
+/-- Ausgewiesen (entfaltet die Definition): Zur bloßen Abkürzung gibt es keinen Nothweg, unabhängig von allen Wertungen (§ 2 letzter Satz). -/
 theorem kuerzer_schliesst_aus (z : Zulaessigkeit) (h : z.kuerzer = true) : zulaessigW z = .nein := by
   unfold zulaessigW
   simp [h]
 
 /-! ## Örtliche Ausschlüsse und Grenzen (§ 4) -/
 
-/-- Die Führung des Notwegs nach § 4. Tatsachen: `durchGebaeude`, `durchGeschlossenenHof`, `durchEingefriedetenGarten` (Garten bei einem Wohnhaus,
+/-- Die Führung des Notwegs nach § 4 Abs 2 und 3. Tatsachen: `durchGebaeude`, `durchGeschlossenenHof`, `durchEingefriedetenGarten` (Garten bei einem Wohnhaus,
     eingefriedet zum Verhindern des Zutritts fremder Personen); diese Ausschlüsse stehen in der dritten Alinea. Wertungen:
     `erheblichBeeintraechtigt` (zweite Alinea: die regelmäßige Bewirtschaftung oder Benützung wird erheblich beeinträchtigt, `ja`) und
     `oeffentlicheRuecksichten` (dritte Alinea: öffentliche Rücksichten stehen entgegen, `ja`; § 11 Abs 3). -/
@@ -190,7 +226,7 @@ structure Fuehrung where
   erheblichBeeintraechtigt : Wertung
   oeffentlicheRuecksichten : Wertung
 
-/-- Ist die Führung des Notwegs nach § 4 zulässig? Die Tatsachen-Ausschlüsse geben feststehend `nein`; sonst darf die Beeinträchtigung nicht
+/-- Ist die Führung des Notwegs nach § 4 Abs 2 und 3 nicht ausgeschlossen? Die Tatsachen-Ausschlüsse geben feststehend `nein`; sonst darf die Beeinträchtigung nicht
     erheblich und den öffentlichen Rücksichten nichts entgegen sein. -/
 def ortW (f : Fuehrung) : Wertung :=
   if f.durchGebaeude || f.durchGeschlossenenHof || f.durchEingefriedetenGarten then .nein
@@ -200,6 +236,8 @@ example : ortW ⟨true, false, false, .nein, .nein⟩ = .nein := by decide
 example : ortW ⟨false, false, false, .nein, .nein⟩ = .ja := by decide
 example : ortW ⟨false, false, false, .ja, .offen⟩ = .nein := by decide
 example : ortW ⟨false, false, false, .offen, .nein⟩ = .offen := by decide
+example : ortW ⟨false, true, false, .nein, .nein⟩ = .nein := by decide
+example : ortW ⟨false, false, true, .nein, .nein⟩ = .nein := by decide
 
 /-! ## Der Anspruch insgesamt -/
 
@@ -208,8 +246,9 @@ example : ortW ⟨false, false, false, .offen, .nein⟩ = .offen := by decide
 def begehrbarW (w : Wegebedarf) (z : Zulaessigkeit) (f : Fuehrung) : Wertung :=
   und (nichtAusgeschlossenW w) (und (zulaessigW z) (ortW f))
 
-example : begehrbarW ⟨true, .ja, .nein⟩ ⟨false, .ja, false, .nein⟩ ⟨false, false, false, .nein, .nein⟩ = .ja := by decide
-example : begehrbarW ⟨true, .offen, .nein⟩ ⟨true, .offen, false, .offen⟩ ⟨false, false, false, .offen, .offen⟩ = .nein := by decide
+example : begehrbarW ⟨true, .ja, .nein, .nein, .ja⟩ ⟨false, .ja, false, .nein⟩ ⟨false, false, false, .nein, .nein⟩ = .ja := by decide
+example : begehrbarW ⟨true, .offen, .nein, .nein, .ja⟩ ⟨true, .offen, false, .offen⟩ ⟨false, false, false, .offen, .offen⟩ = .nein := by decide
+example : begehrbarW ⟨true, .ja, .nein, .offen, .ja⟩ ⟨false, .ja, false, .nein⟩ ⟨false, false, false, .nein, .nein⟩ = .offen := by decide
 
 /-! ## Fristen (§ 14 Satz 1, § 16) -/
 
@@ -224,7 +263,7 @@ def leistungsfristEndeFuer (antrag rechtskraft : Datum) : Option Ende :=
   | .neu => some (vierWochenEnde rechtskraft)
   | .vorher => none
 
-example : leistungsfristEndeFuer (tagDatum 2026 3 1) (tagDatum 2026 2 28) = some (.am (tagDatum 2026 3 30).toTag) := by decide
+example : leistungsfristEndeFuer (tagDatum 2025 3 1) (tagDatum 2026 2 28) = some (.am (tagDatum 2026 3 30).toTag) := by decide
 example : leistungsfristEndeFuer (tagDatum 2026 3 1) (tagDatum 2026 3 6) = some (.offen (tagDatum 2026 4 3).toTag (tagDatum 2026 4 7).toTag) := by
   decide
 example : leistungsfristEndeFuer (tagDatum 2004 12 31) (tagDatum 2004 12 1) = none := by decide
@@ -249,7 +288,7 @@ example : verlaengerungNichtAusgeschlossenW true .ja (tagDatum 2026 3 1) (tagDat
 example : verlaengerungNichtAusgeschlossenW false .ja (tagDatum 2026 3 1) (tagDatum 2026 6 1) = .nein := by decide
 example : verlaengerungNichtAusgeschlossenW true .offen (tagDatum 2026 3 1) (tagDatum 2026 9 1) = .offen := by decide
 
-/-- Nach mehr als drei Jahren ab Rechtskraft ist eine Verlängerung ausgeschlossen, auch bei Antrag und Härte. -/
+/-- Ausgewiesen (entfaltet die Definition): Nach mehr als drei Jahren ab Rechtskraft ist eine Verlängerung ausgeschlossen, auch bei Antrag und Härte. -/
 theorem verlaengerung_ueber_drei_jahre (a : Bool) (h : Wertung) (rechtskraft ende : Datum)
     (hende : Datum.lt (rechtskraft.plusJahre 3) ende = true) :
     verlaengerungNichtAusgeschlossenW a h rechtskraft ende = .nein := by
@@ -258,7 +297,7 @@ theorem verlaengerung_ueber_drei_jahre (a : Bool) (h : Wertung) (rechtskraft end
   simp [h2]
 
 /-- § 16: Das Pfandrecht für die Entschädigung ist einzutragen, wenn die Entschädigung festgesetzt ist und der Nachweis der Berichtigung oder
-    Hinterlegung nicht innerhalb von vier Wochen nach Rechtskraft erbracht ist. `nachweisRechtzeitig` (Wertung, `ja`: innerhalb dieser Frist erbracht; verspätet ist `nein`). Die Frist ist im Wortlaut
+    Hinterlegung der Entschädigung samt Zinsen nicht innerhalb von vier Wochen nach Rechtskraft erbracht ist. `nachweisRechtzeitig` (`ja`: innerhalb dieser Frist erbracht; verspätet ist `nein`) ist eine Tatsache, die der Aufrufer feststellt; `offen`, solange sie nicht feststeht. Die Frist ist im Wortlaut
     vier Wochen, auch wenn § 14 Satz 2 die Leistungsfrist verlängert hat (Wortlautfrage, Kopf). Für ältere Verfahren `offen`. -/
 def pfandrechtW (antrag : Datum) (entschaedigungFestgesetzt : Bool) (nachweisRechtzeitig : Wertung) : Wertung :=
   match fassung antrag with
@@ -269,5 +308,6 @@ example : pfandrechtW (tagDatum 2026 3 1) true .nein = .ja := by decide
 example : pfandrechtW (tagDatum 2026 3 1) false .nein = .nein := by decide
 example : pfandrechtW (tagDatum 2026 3 1) true .offen = .offen := by decide
 example : pfandrechtW (tagDatum 2026 3 1) true .ja = .nein := by decide
+example : pfandrechtW (tagDatum 2004 12 31) true .nein = .offen := by decide
 
 end AustrianLawLean.NWG.Notweg

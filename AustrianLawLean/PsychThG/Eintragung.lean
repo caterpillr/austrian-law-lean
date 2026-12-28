@@ -86,7 +86,7 @@ Tätigkeit des Betreffenden nicht bestehen muss«). Im Modell bleibt sie eine We
 * @nicht-modelliert 20012578/p67/abs2: Inkrafttreten der §§ 9 bis 19 mit 1. Oktober 2026; in `PsychThG/Ausbildung.lean` berücksichtigt.
 * @nicht-modelliert 20012578/p67/abs3: § 58 Abs 4, hier nicht Gegenstand.
 * Das Verfahren der Anerkennung (§§ 28 bis 33) steht in `PsychThG.Anerkennung`. Die Liste der Daten (§ 23), die Ruhens- und Entziehungsregeln (§§ 53, 54, siehe
-  `PsychThG/Pflichten.lean`): Wer gestrichen ist, ist nicht eingetragen.
+  `PsychThG/Pflichten.lean`) sind hier nicht modelliert: Wer gestrichen ist, ist nicht eingetragen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -20,9 +20,9 @@ namespace AustrianLawLean.Fragen.TanzschulenVertiefung
 
 open WrTanzG.Erloeschen in
 /-- **Frage:** Darf in der Pause Ihrer Tanzschule in Wien im Saal, den die Gäste betreten, geraucht werden?
-**Antwort:** Nein, in den für Besucherinnen und Besucher zugänglichen Räumen der Unterrichtsstätte gilt Rauchverbot (§ 14 Abs 4 Wiener Tanzschulgesetz 1996). Wer es nicht durchsetzt, muss mit bis zu 2 100 Euro Strafe rechnen. -/
+**Antwort:** Nein, in den für Besucherinnen und Besucher zugänglichen Räumen der Unterrichtsstätte gilt Rauchverbot (§ 14 Abs 4 Wiener Tanzschulgesetz 1996). Wer es nicht durchsetzt oder dort selbst raucht (§ 29 Abs 2 Z 5), muss mit bis zu 2 100 Euro Strafe rechnen. -/
 theorem frage_wien_rauchen :
-    rauchverbot ⟨2027, 1, 1⟩ true = some .ja ∧ unterAbs2 .rauchen = true := by decide
+    rauchverbot ⟨2027, 1, 1⟩ true = some .ja ∧ rahmen ⟨2027, 1, 1⟩ .rauchen = some ⟨210000, 202⟩ := by decide
 
 open WrTanzG.Anerkennung in
 /-- **Frage:** Ihre ausländische Ausbildung wurde in Wien anerkannt und Sie haben ein Deutschzeugnis auf Niveau B1. Reicht das für die Sprache?

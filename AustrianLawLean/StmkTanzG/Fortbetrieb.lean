@@ -33,7 +33,6 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 * **Tod beendet, aber das Fortbetriebsrecht lebt (`stmk_endigung_tod`):** § 17 Abs 1 Z 3 nennt den Tod als Endigungsgrund; daneben entsteht nach § 15
   Abs 2 Z 1 das Fortbetriebsrecht der Verlassenschaft.
-* **Auffangtatbestand (`stmk_auffang`):** Ein Verstoß, den die Z 1 bis 7 nicht nennen (etwa die unterlassene Ruhendmeldung nach § 16), fällt unter die Z 8.
 
 **Annahmen und Lesarten:**
 * *Offene Lesart (§ 15 Abs 4):* Ob es genügt, wenn die gesetzliche Vertretung die Voraussetzungen erfüllt, die berechtigte Person selbst aber nicht,
@@ -45,7 +44,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 ## Nicht modelliert
 
-§ 3 Abs 3 Satz 1 (Aufenthaltsrecht nach anderen Vorschriften, nur als Eingabe), § 9 Abs 4 und 6 (Anzeige und Untersagung der Geschäftsführung, ohne
+§ 3 Abs 3 Satz 1 (Aufenthaltsrecht nach anderen Vorschriften), § 9 Abs 4 und 6 (Anzeige und Untersagung der Geschäftsführung, ohne
 eigene Frist), § 11 (Ausbildung durch Verordnung), § 13 Abs 2 (Aussehen des Abzeichens), § 17 Abs 3 (Verständigung), § 25 bis § 28 (Umsetzung,
 Inkrafttreten).
 
@@ -133,7 +132,8 @@ Verlassenschaft. -/
 def fortbetriebNachEnde (stichtag : Datum) (g : Endgrund) : Option Bool :=
   inFassung stichtag (g == .tod && (entstehtMit .verlassenschaft).contains .ableben)
 
-/-- Nur der Tod eröffnet den Fortbetrieb. -/
+/-- Unter den Endigungsgründen des § 17 Abs 1 führt nur der Tod zum Fortbetrieb. Insolvenz und Zwangsverwaltung (§ 15 Abs 1 Z 4, 5) sind keine
+Endigungsgründe. -/
 theorem stmk_endigung_tod :
     fortbetriebNachEnde ⟨2027, 1, 1⟩ .tod = some true ∧ fortbetriebNachEnde ⟨2027, 1, 1⟩ .zuruecklegung = some false ∧
     fortbetriebNachEnde ⟨2027, 1, 1⟩ .entziehung = some false ∧ fortbetriebNachEnde ⟨2027, 1, 1⟩ .untergang = some false := by decide

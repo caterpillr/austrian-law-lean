@@ -29,7 +29,7 @@ open AustrianLawLean.StmkKBBG.Aufsicht in
     Jahren. Reicht eine Aufsichtsperson (§ 23 Abs 3 StKBBG 2019)?
     **Antwort:** Nein. Je sechs Kinder ist eine Aufsichtsperson nötig, für sieben also zwei. -/
 theorem frage_museum :
-    aufsichtReicht ⟨2027, 3, 1⟩ ⟨0, 7, 0, 0⟩ 1 musterOhneAusnahme = some .zuWenig := by
+    aufsichtReicht ⟨2027, 3, 1⟩ ⟨0, 7, 0, 0⟩ 1 { musterOhneAusnahme with kindergarten := true, personal := 1 } = some .zuWenig := by
   decide
 
 open AustrianLawLean.StmkKBBG.Aufnahme in
@@ -60,7 +60,8 @@ theorem frage_teilbetraege :
 open AustrianLawLean.StmkKBBG.Tageseltern in
 /-- **Frage:** Eine Tagesmutter in der Steiermark betreut im Regelfall vier Tageskinder und hat zwei eigene Kinder über drei
     Jahre. Darf sie (§ 51 Abs 2 StKBBG 2019)?
-    **Antwort:** Ja. Vier Tageskinder und insgesamt sechs Kinder sind erlaubt, solange kein Kind unter drei ist. -/
+    **Antwort:** Ja. Vier Tageskinder und insgesamt sechs Kinder sind erlaubt, solange weder ein Kind unter drei noch eines mit
+    besonderen Erziehungsansprüchen dabei ist und die Landesregierung die Zahl nicht mit Bescheid eingeschränkt hat. -/
 theorem frage_tagesmutter :
     belegungZulaessig ⟨2027, 3, 1⟩ beispielNeu .regel .offen none false ⟨4, 2, 0, 0, false, 6, 0⟩ = some .ja := by
   decide

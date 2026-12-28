@@ -43,10 +43,14 @@ nachgereicht wird.“
 
 § 50 Abs 2 lit. c, Abs 3 Satz 3 und Abs 4 gelten in der modellierten Fassung seit dem 14. September 2026 (§ 69a Abs 11);
 § 50 Abs 3 Satz 1 und 4 seit dem 11. September 2023 (Abs 4); § 52 Abs 5 und 9 sind seit 2020 nicht geändert, die
-Bewilligung wird wegen § 52 Abs 3 und § 42 Abs 4 lit. b ab dem 1. September 2024 beantwortet (Abs 8); § 51 gilt seit dem
+Bewilligung wird erst ab dem 14. September 2026 beantwortet, weil bis dahin § 52 Abs 3 zweiter Satz galt (§ 69a Abs 11), der
+nicht verglichen ist; § 51 gilt seit dem
 1. September 2020 (§ 69 Abs 2). Für frühere Stichtage antworten die Funktionen `none`; die früheren Fassungen sind nicht
 verglichen. § 68c Abs 4: In gemeindeeigenen und betrieblichen
 Räumen darf vom Erfordernis getrennter Räume abgegangen werden, die Bewilligung nur befristet bis 30. September 2027.
+§ 68c Abs 2: Am 14. September 2026 anhängige Verfahren zur Überschreitung der Kinderhöchstzahlen werden nach altem Recht
+beendet, Ausnahmebewilligungen für 2026/27 bleiben aufrecht; `belegungZulaessig`, `gemeinderaum` und `betriebstageseltern`
+sind auf solche Fälle nicht anzuwenden.
 
 ## Lesarten
 
@@ -250,11 +254,11 @@ structure Antrag where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 5: Ist die Bewilligung zu erteilen? Die Strafregisterbescheinigung darf am Tag der Entscheidung nicht älter als drei
-Monate sein; 30 Quadratmeter (§ 42 Abs 4); Ausbildung oder Nachreichung (Abs 9). `none` vor dem 1. September 2024.
+Monate sein; 30 Quadratmeter (§ 42 Abs 4); Ausbildung oder Nachreichung (Abs 9). `none` vor dem 14. September 2026.
 @key 20001503/p52/abs5
 @key 20001503/p52/abs9 -/
 def bewilligungZuErteilen (stichtag : Datum) (a : Antrag) : Option Wertung :=
-  if Datum.lt stichtag ⟨2024, 9, 1⟩ then none
+  if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
   else
     let fest := Datum.le stichtag (Datum.plusMonate a.strafregister 3) && (a.ausbildung || a.nachreichung)
     some (Wertung.und (.ofBool fest) (Wertung.und (if 30 ≤ a.flaecheM2 then .ja else a.abgehen)
@@ -388,7 +392,7 @@ theorem stmk_tageseltern_bewilligung :
     bewilligungZuErteilen beispielStichtag { musterAntrag with verlaesslich := .nein } = some .nein ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with flaecheM2 := 29, gesund := .offen } = some .nein ∧
     bewilligungZuErteilen beispielStichtag { musterAntrag with flaecheM2 := 29, abgehen := .offen } = some .offen ∧
-    bewilligungZuErteilen ⟨2024, 8, 31⟩ musterAntrag = none := by
+    bewilligungZuErteilen ⟨2026, 9, 13⟩ musterAntrag = none := by
   decide
 
 end AustrianLawLean.StmkKBBG.Tageseltern

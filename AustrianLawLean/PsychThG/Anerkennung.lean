@@ -32,7 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Seit 1. Jänner 2025 (§ 67 Abs 1), Stammfassung. Die Funktionen rechnen das geltende Recht; frühere Verfahren nach dem
 Psychotherapiegesetz BGBl. Nr. 361/1990 sind nicht modelliert. `bestaetigungRechtzeitig`, `entscheidungRechtzeitig` und `zugangAm`
-geben vor 2025 `none`; die übrigen Funktionen rechnen das geltende Recht ohne diese Prüfung.
+geben vor 2025 `none`; die übrigen Funktionen rechnen das geltende Recht ohne diese Prüfung. Vorausgesetzt ist ein ab 2025
+gestellter Antrag: Am 1. Jänner 2025 anhängige Verfahren sind nach § 63 Abs 1 nach den bisherigen Bestimmungen fortzuführen (mit den
+dort genannten Ausnahmen; zur Günstigkeit Abs 2); das prüft keine Funktion.
 
 ## Lesarten
 
@@ -118,12 +120,12 @@ def neueNachweiseNoetig (aussetzungsantrag fortsetzungsantrag : Datum) : Bool :=
 
 /-- § 28 Abs 5 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen? Ja, wenn die zwei Jahre abgelaufen sind und kein
     rechtzeitiger Fortsetzungsantrag vorliegt; ein verspäteter Antrag hindert die Einstellung nicht. `antrag` ist der Tag des
-    Fortsetzungsantrags, `none`: keiner gestellt.
+    Fortsetzungsantrags, `none`: keiner gestellt; ein Antrag nach dem Prüftag zählt am Prüftag noch nicht.
     @key 20012578/p28/abs5/s1 -/
 def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Wertung :=
   let ende := aussetzungsantrag.plusJahre 2
   match antrag with
-  | some a => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende a)
+  | some a => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende (if Datum.lt tag a then tag else a))
   | none => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende tag)
 
 /-- § 28 Abs 6: Berechtigt ist erst, wer eingetragen ist; die erfüllte Ausgleichsmaßnahme eröffnet nur den Antrag.
@@ -140,13 +142,14 @@ def antragNachAusgleichMoeglich (ausgleichVorgeschrieben erfuellt : Bool) : Bool
 def zustimmungZuErteilen (kompetenzenVermittelt anleitungGeeignet : Wertung) : Wertung :=
   Wertung.und kompetenzenVermittelt anleitungGeeignet
 
-/-- § 29 Abs 2: Der Lehrgang braucht die schriftliche Zustimmung.
+/-- § 29 Abs 2: Ist das Erfordernis der schriftlichen Zustimmung erfüllt? Notwendige, nicht hinreichende Voraussetzung des Lehrgangs.
     @key 20012578/p29/abs2 -/
-def lehrgangZulaessig (zustimmung schriftlich : Bool) : Bool := zustimmung && schriftlich
+def zustimmungErfuellt (zustimmung schriftlich : Bool) : Bool := zustimmung && schriftlich
 
-/-- § 29 Abs 4: Nur Tätigkeiten in unmittelbarem Zusammenhang mit den zu erlernenden Kompetenzen.
+/-- § 29 Abs 4: Nur Tätigkeiten in unmittelbarem Zusammenhang mit den zu erlernenden Kompetenzen. Die Bedingung ist notwendig:
+    ohne Zusammenhang `nein`, mit Zusammenhang noch `offen` (Abs 1 und 5 sind nicht geprüft).
     @key 20012578/p29/abs4/satz1 -/
-def taetigkeitImLehrgang (unmittelbarerZusammenhang : Wertung) : Wertung := unmittelbarerZusammenhang
+def taetigkeitImLehrgang (unmittelbarerZusammenhang : Wertung) : Wertung := Wertung.und unmittelbarerZusammenhang .offen
 
 /-- § 29 Abs 4 Z 1, 2: Aufzeichnungen abgezeichnet (mit Kurzbeurteilung) und der Einrichtung vorgelegt.
     @key 20012578/p29/abs4 -/
@@ -283,8 +286,8 @@ example : partiellPflichtenErfuellt true true false false true = true ∧ partie
 example : zugang .bachelorPsychotherapie true = some .zweiter ∧ zugang .masterPsychotherapie true = some .dritter ∧
     zugang .postgradualeFachausbildung true = some .dritter ∧ zugang .masterPsychotherapie false = none := by decide
 
-example : zustimmungZuErteilen .ja .ja = .ja ∧ lehrgangZulaessig true false = false ∧
-    taetigkeitImLehrgang .nein = .nein ∧ aufzeichnungenGenuegen true true false = false ∧
+example : zustimmungZuErteilen .ja .ja = .ja ∧ zustimmungErfuellt true false = false ∧
+    taetigkeitImLehrgang .nein = .nein ∧ taetigkeitImLehrgang .ja = .offen ∧ aufzeichnungenGenuegen true true false = false ∧
     ausuebungImLehrgang true true false = false ∧ antragNachAusgleichMoeglich true false = false := by decide
 
 end AustrianLawLean.PsychThG.Anerkennung

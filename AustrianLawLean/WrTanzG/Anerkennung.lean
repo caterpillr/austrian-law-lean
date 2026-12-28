@@ -48,6 +48,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 **Annahmen und Lesarten:**
 * *Lesart (§ 6 Abs 2):* Ein Sechservorschlag bringt zwei der drei weiteren Mitglieder, ein Dreiervorschlag das dritte; die Berufung des Vorsitzes folgt
   keinem Vorschlag. Der Wortlaut des Satzes zum Vorsitz ist verstümmelt (er endet nach ‚Anhörung‘ ohne Angabe, wer gehört wird).
+* *Lesart (§ 6 Abs 2, Fristbeginn):* Das Gesetz nennt keinen Beginn der vier Wochen; das Modell zählt ab einer Aufforderung zum Vorschlag.
 * *Fristen:* Ob das Ende der Vier-Wochen-, Sechs-Monats- und Drei-Monats-Frist auf den nächsten Werktag rückt, sagt das Gesetz nicht: Zwischen
   rechnerischem und verschobenem Ende ist offen (`GrundverkehrFrist.behoerdenfrist`).
 * *Lesart (§ 20 Abs 2 Z 1):* ‚ein Jahr in Vollzeit oder in Teilzeit entsprechend‘ = mindestens zwölf Vollzeitmonate.
@@ -62,7 +63,7 @@ Begründung), § 22 Abs 1 bis 3, 5 und 6 (Unterlagen), § 23 außer den Fristen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 8, 18, 20, 21, 22, 24, 25 Wiener Tanzschulgesetz 1996 | `wr_b1_genuegt`, `wr_pruefung_zustaendig`, `wr_dienstleistung_beispiele`
+-- Modultabelle: §§ 5, 6, 8, 16, 18, 20, 21, 22, 24, 25 Wiener Tanzschulgesetz 1996 | `wr_b1_genuegt`, `wr_pruefung_zustaendig`, `wr_dienstleistung_beispiele`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -101,6 +102,8 @@ structure Kommission where
   ausDreiervorschlag : Nat
   /-- Weitere Mitglieder, die die Landesregierung ohne Vorschlag berufen hat. -/
   ohneVorschlag : Nat
+  /-- Vor der Berufung des Vorsitzes wurde angehört (§ 6 Abs 2; wer, sagt der Wortlaut nicht). -/
+  vorsitzNachAnhoerung : Bool
   /-- Die Wirtschaftskammer war säumig und wurde angehört. -/
   wkSaeumigAngehoert : Bool
   /-- Die Arbeiterkammer war säumig und wurde angehört. -/
@@ -120,11 +123,11 @@ def kommissionOrdnungsgemaess (stichtag : Datum) (k : Kommission) : Option Bool 
     (k.vorsitz == 1 && k.ausSechservorschlag + k.ausDreiervorschlag + k.ohneVorschlag == 3 &&
       (k.ausSechservorschlag == 2 || (k.wkSaeumigAngehoert && decide (k.ausSechservorschlag < 2))) &&
       (k.ausDreiervorschlag == 1 || (k.akSaeumigAngehoert && k.ausDreiervorschlag == 0)) &&
-      k.ersatz == k.vorsitz + 3 && k.fachlichGeeignet && k.bestelltAufJahre == 5)
+      k.ersatz == k.vorsitz + 3 && k.vorsitzNachAnhoerung && k.fachlichGeeignet && k.bestelltAufJahre == 5)
 
 /-- Muster: vollständig besetzt nach beiden Vorschlägen. -/
 def beispielKommission : Kommission :=
-  { vorsitz := 1, ausSechservorschlag := 2, ausDreiervorschlag := 1, ohneVorschlag := 0, wkSaeumigAngehoert := false,
+  { vorsitz := 1, ausSechservorschlag := 2, ausDreiervorschlag := 1, ohneVorschlag := 0, vorsitzNachAnhoerung := true, wkSaeumigAngehoert := false,
     akSaeumigAngehoert := false, ersatz := 4, fachlichGeeignet := true, bestelltAufJahre := 5 }
 
 /-- Ohne Säumnis zählt jede Abweichung; nach Säumnis der Arbeiterkammer oder der Wirtschaftskammer darf ohne Vorschlag berufen werden. -/
@@ -139,6 +142,7 @@ theorem wr_kommission_faelle :
     kommissionOrdnungsgemaess ⟨2027, 1, 1⟩
       { beispielKommission with ausSechservorschlag := 0, ohneVorschlag := 2, wkSaeumigAngehoert := true } = some true ∧
     kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with fachlichGeeignet := false } = some false ∧
+    kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with vorsitzNachAnhoerung := false } = some false ∧
     kommissionOrdnungsgemaess ⟨2027, 1, 1⟩ { beispielKommission with bestelltAufJahre := 4 } = some false := by
   decide
 
@@ -201,6 +205,19 @@ theorem wr_sprachpruefung_faelle :
     sprachpruefungZulaessig ⟨2027, 1, 1⟩ false .ja .ja = some .nein ∧ sprachpruefungZulaessig ⟨2027, 1, 1⟩ true .nein .ja = some .nein ∧
     sprachpruefungZulaessig ⟨2027, 1, 1⟩ true .ja .nein = some .nein ∧ sprachpruefungZulaessig ⟨2027, 1, 1⟩ true .ja .ja = some .ja ∧
     sprachpruefungZulaessig ⟨2027, 1, 1⟩ true .offen .ja = some .offen ∧ sprachkenntnisse ⟨2027, 1, 1⟩ false .offen = some .offen := by decide
+
+/-! ## Ausbildung aus einem anderen Bundesland (§ 16 Abs 2) -/
+
+/-- § 16 Abs 2: Ist der Nachweis über eine erfolgreich abgeschlossene Ausbildung aus einem anderen Bundesland gleichgestellt? Sie muss den
+Anforderungen der Tanzlehrprüfung im wesentlichen entsprechen (Wertung). -/
+def anderesLandGleich (stichtag : Datum) (anderesBundesland erfolgreich : Bool) (imWesentlichenEntsprechend : Wertung) : Option Wertung :=
+  inFassung stichtag (Wertung.und (Wertung.ofBool (anderesBundesland && erfolgreich)) imWesentlichenEntsprechend)
+
+/-- Alle drei Voraussetzungen sind nötig. -/
+theorem wr_anderes_land_faelle :
+    anderesLandGleich ⟨2027, 1, 1⟩ true true .ja = some .ja ∧ anderesLandGleich ⟨2027, 1, 1⟩ false true .ja = some .nein ∧
+    anderesLandGleich ⟨2027, 1, 1⟩ true false .ja = some .nein ∧ anderesLandGleich ⟨2027, 1, 1⟩ true true .nein = some .nein ∧
+    anderesLandGleich ⟨2027, 1, 1⟩ true true .offen = some .offen := by decide
 
 /-! ## Anerkennung im Rahmen der Niederlassung (§§ 17, 20) -/
 
@@ -297,13 +314,14 @@ theorem wr_bescheinigung_grenze :
     bescheinigungNichtZuAlt ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .nein := by decide +kernel
 
 /-- § 24: Nach der Anerkennung einer Qualifikation, die der Ausbildung nach § 9 Tanzlehrerprüfungsverordnung 1997 entspricht (Wertung), darf der
-Titel „diplomierte Tanzmeisterin“ bzw. „diplomierter Tanzmeister“ geführt werden. Ohne Anerkennung sagt § 24 nichts (`offen`). -/
+Titel „diplomierte Tanzmeisterin“ bzw. „diplomierter Tanzmeister“ geführt werden. § 24 gewährt nur: In allen anderen Fällen bleibt es `offen`, der Titel
+kann auch aus § 5 Abs 1 Z 2 folgen. -/
 def titelFuehren (stichtag : Datum) (anerkannt : Bool) (entspricht : Wertung) : Option Wertung :=
-  inFassung stichtag (if anerkannt then entspricht else .offen)
+  inFassung stichtag (if anerkannt && entspricht == .ja then .ja else .offen)
 
-/-- Nach der Anerkennung entscheidet die Entsprechung; ohne Anerkennung bleibt es offen. -/
+/-- Nur die Anerkennung einer entsprechenden Qualifikation gibt ein Ja. -/
 theorem wr_titel_faelle :
-    titelFuehren ⟨2027, 1, 1⟩ true .ja = some .ja ∧ titelFuehren ⟨2027, 1, 1⟩ true .nein = some .nein ∧
+    titelFuehren ⟨2027, 1, 1⟩ true .ja = some .ja ∧ titelFuehren ⟨2027, 1, 1⟩ true .nein = some .offen ∧
     titelFuehren ⟨2027, 1, 1⟩ false .ja = some .offen ∧ titelFuehren ⟨2027, 1, 1⟩ true .offen = some .offen := by decide
 
 /-! ## Dienstleistungsfreiheit (§ 25) -/

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Wortlaut aus dem RIS, Gesetzesnummer 20001503, abgerufen am 28. 12. 2026, CC BY 4.0. Dokumentnummern: § 27a LST40036579,
-§ 28 LST40025105, § 31 LST40036580, § 33 LST40036581, § 40 LST40025117.
+§ 28 LST40025105, § 31 LST40036580, § 33 LST40036581, § 36 LST40036585, § 40 LST40025117.
 
 § 27a Abs 1: „Der erstmaligen Aufnahme eines Kindes bei einer bestimmten institutionellen Kinderbildungs- und
 -betreuungseinrichtung sowie jeder neuerlichen Aufnahme nach einer Unterbrechung der Betreuung von mehr als drei Monaten hat die
@@ -14,7 +14,7 @@ Vormerkung unter Verwendung des Kinderportals gemäß § 35c voranzugehen; ausge
 Einschreibung in Kinderbildungs- und -betreuungseinrichtungen gemäß § 31 Abs. 2.“ Abs 3: nur für Arten von Einrichtungen, „für
 die diese Funktionen im Kinderportal technisch im Echtbetrieb angeboten werden.“
 
-§ 28 Abs 2: „Die Erhalterin/der Erhalter der Kinderbildungs- und -betreuungseinrichtung ist zur Aufnahme eines Kindes
+§ 28 Abs 2: Die Einrichtungen sind „im Rahmen der gesetzlichen Voraussetzungen allgemein zugänglich.“ „Die Erhalterin/der Erhalter der Kinderbildungs- und -betreuungseinrichtung ist zur Aufnahme eines Kindes
 verpflichtet, soweit die Aufnahme im Hinblick auf die festgesetzte Höchstzahl der Kinder in den einzelnen Gruppen möglich ist.“
 Können nicht alle aufgenommen werden, „können in erster Linie jene Kinder berücksichtigt werden, die im Gebiet, für das die
 Kinderbildungs- und -betreuungseinrichtung betrieben wird, ihren Hauptwohnsitz haben. Von jenen Kindern, die demnach für die
@@ -25,6 +25,9 @@ vorrangig einen Betreuungsplatz erhalten.“
 „gänzlich stilllegen, in zehn Teilbeträgen“; bei zeitweiser Stilllegung „in zehn Teilbeträgen und zusätzlich für die jeweils
 während der gesetzlichen Hauptferien“ eingeschriebene Wochenanzahl; bei reinem Ferienbetrieb „für die jeweils eingeschriebene
 Wochenanzahl“; in Heilpädagogischen Kindergärten und Horten „nach den besonderen Bestimmungen“.
+
+§ 36 Abs 3: Die Eltern müssen „bis spätestens 15. März vor Beginn der Besuchspflicht“ die Einrichtung bekanntgeben oder einen
+Antrag auf Zuweisung stellen.
 
 § 40 Abs 1: Die Gemeinden haben dafür zu sorgen, dass für jedes Kind mit Hauptwohnsitz in der Gemeinde, für dessen Eltern die
 Verpflichtung nach § 36 besteht, „ein zumindest halbtägig kostenloser Kinderbetreuungsplatz in einer institutionellen
@@ -57,7 +60,7 @@ Entscheidung zu §§ 27a, 28, 33, 40.
 
 ## Befunde
 
-* Der Erhalter muss aufnehmen, soweit Platz ist; ein Vorrang nach Wohnort ist nur ein „Kann“.
+* Der Erhalter muss aufnehmen, soweit Platz ist und die gesetzlichen Voraussetzungen erfüllt sind; ein Vorrang nach Wohnort ist nur ein „Kann“.
 * Die Gemeinde muss für das verpflichtende Jahr einen zumindest halbtägig kostenlosen Platz bereitstellen.
 
 ## Nicht modelliert
@@ -99,11 +102,12 @@ def vormerkung (stichtag : Datum) (institutionell echtbetrieb wochenweise erstma
   else if Datum.le beginn (Datum.plusMonate letzterTag 3) then some .nichtNoetig
   else some .offen
 
-/-- § 28 Abs 2 Satz 2: Besteht die Aufnahmepflicht? Nur soweit die Höchstzahl der Gruppe es zulässt (`platzFrei`). `none` vor
-dem 14. September 2020.
+/-- § 28 Abs 2 Satz 1 und 2: Besteht die Aufnahmepflicht? Nur soweit die Höchstzahl der Gruppe es zulässt (`platzFrei`) und
+die gesetzlichen Voraussetzungen erfüllt sind (`voraussetzungenErfuellt`, etwa die Vormerkung nach § 27a und die Unterlagen nach
+§ 28 Abs 3; vom Aufrufer beurteilt). `none` vor dem 14. September 2020.
 @key 20001503/p28/abs2 -/
-def aufnahmePflicht (stichtag : Datum) (platzFrei : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else some platzFrei
+def aufnahmePflicht (stichtag : Datum) (platzFrei voraussetzungenErfuellt : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else some (platzFrei && voraussetzungenErfuellt)
 
 /-- Ein angemeldetes Kind für die Reihung nach § 28 Abs 2. -/
 structure Anmeldung where
@@ -183,6 +187,10 @@ inductive Schritt where
 
 /-- Die Lage nach § 40 Abs 3. -/
 structure Meldelage where
+  /-- Es besteht die Besuchspflicht nach § 36 (keine Ausnahme vom Alter oder Hauptwohnsitz). -/
+  besuchspflicht : Bool
+  /-- Die Frist des § 36 Abs 3 (15. März vor Beginn der Besuchspflicht) ist abgelaufen. -/
+  meldefristAbgelaufen : Bool
   /-- Die Eltern haben nach § 36 Abs 3 fristgerecht gemeldet. -/
   elternGemeldet : Bool
   /-- Der Erhalter hat nach § 39 gemeldet. -/
@@ -197,12 +205,15 @@ structure Meldelage where
   antragGestellt : Bool
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 3: der nächste Schritt. Ein Antrag nach § 36 Abs 3 führt jedenfalls zur Zuweisung. `none` vor dem 14. September
+/-- § 40 Abs 3: der nächste Schritt. Ohne Besuchspflicht und vor Ablauf der Meldefrist ist nach Abs 3 nichts zu tun. Ein Antrag
+nach § 36 Abs 3 führt jedenfalls zur Zuweisung. `none` vor dem 14. September
 2020.
 @key 20001503/p40/abs3 -/
 def schritt (stichtag : Datum) (m : Meldelage) : Option Schritt :=
   if Datum.lt stichtag ⟨2020, 9, 14⟩ then none
+  else if !m.besuchspflicht then some .keiner
   else if m.antragGestellt then some .zuweisung
+  else if !m.meldefristAbgelaufen then some .keiner
   else if m.elternGemeldet || m.erhalterGemeldet || m.ausnahmegrund then some .keiner
   else if !m.nachfristErfolglos then some .aufforderung
   else if m.platzGefunden then some .keiner
@@ -222,7 +233,7 @@ def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 
 /-- Nichts gemeldet. -/
 def musterMeldelage : Meldelage :=
-  { elternGemeldet := false, erhalterGemeldet := false, ausnahmegrund := false, nachfristErfolglos := false,
+  { besuchspflicht := true, meldefristAbgelaufen := true, elternGemeldet := false, erhalterGemeldet := false, ausnahmegrund := false, nachfristErfolglos := false,
     platzGefunden := false, antragGestellt := false }
 
 /-! ## Sätze -/
@@ -249,12 +260,14 @@ theorem stmk_vorrang :
     reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2022, 3, 1⟩⟩ = .nichtGeregelt ∧
     reihung ⟨false, false, ⟨2022, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .nichtGeregelt ∧
     reihung ⟨true, false, ⟨2022, 3, 1⟩⟩ ⟨false, false, ⟨2023, 3, 1⟩⟩ = .nichtGeregelt ∧
+    reihung ⟨false, false, ⟨2022, 3, 1⟩⟩ ⟨false, false, ⟨2023, 3, 1⟩⟩ = .nichtGeregelt ∧
     reihung ⟨true, false, ⟨2023, 3, 1⟩⟩ ⟨true, true, ⟨2019, 3, 1⟩⟩ = .ersteVor ∧
     reihung ⟨true, true, ⟨2019, 3, 1⟩⟩ ⟨true, false, ⟨2023, 3, 1⟩⟩ = .zweiteVor ∧
     reihung ⟨true, true, ⟨2019, 3, 1⟩⟩ ⟨true, true, ⟨2018, 3, 1⟩⟩ = .nichtGeregelt ∧
-    aufnahmePflicht beispielStichtag true = some true ∧
-    aufnahmePflicht beispielStichtag false = some false ∧
-    aufnahmePflicht ⟨2020, 9, 13⟩ true = none := by
+    aufnahmePflicht beispielStichtag true true = some true ∧
+    aufnahmePflicht beispielStichtag false true = some false ∧
+    aufnahmePflicht beispielStichtag true false = some false ∧
+    aufnahmePflicht ⟨2020, 9, 13⟩ true true = none := by
   decide
 
 /-- Teilbeträge: zwölf, zehn, zehn und die Ferienwochen, nur die Wochen; ohne Einhebung nichts, heilpädagogisch nicht
@@ -277,6 +290,8 @@ theorem stmk_gratisplatz :
     gratisplatzGeschuldet beispielStichtag true false = some false ∧
     gratisplatzGeschuldet beispielStichtag false true = some false ∧
     schritt beispielStichtag musterMeldelage = some .aufforderung ∧
+    schritt beispielStichtag { musterMeldelage with besuchspflicht := false, antragGestellt := true } = some .keiner ∧
+    schritt beispielStichtag { musterMeldelage with meldefristAbgelaufen := false } = some .keiner ∧
     schritt beispielStichtag { musterMeldelage with nachfristErfolglos := true } = some .zuweisung ∧
     schritt beispielStichtag { musterMeldelage with nachfristErfolglos := true, platzGefunden := true } = some .keiner ∧
     schritt beispielStichtag { musterMeldelage with elternGemeldet := true } = some .keiner ∧

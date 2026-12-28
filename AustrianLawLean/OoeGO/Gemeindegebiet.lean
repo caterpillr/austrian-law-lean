@@ -52,6 +52,8 @@ mit 1. Jänner 2019 an; Abs 5 führt anhängige individuelle Verfahren nach alte
   muss nicht dagegen sein).
 * **Fristen.** Ein Jahr sind zwölf Monate ab dem Inkrafttreten, acht Wochen sind 56 Tage ab dem Einlangen; fällt das Ende auf
   Samstag, Sonntag oder Feiertag, ist der folgende Werktag `offen` (`GemeindeOrdnung.Sitzungsfristen`).
+* **Antrag vor dem Inkrafttreten (§ 7 Abs 3).** Der Text sagt „bis zum Ablauf eines Jahres ab dem Inkrafttreten“; für einen
+  Antrag, der schon vor dem Inkrafttreten gestellt wird, antwortet `antragAuseinandersetzung` `offen`.
 
 ## Rechtsprechung
 
@@ -148,17 +150,21 @@ inductive Kosten where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 4: `vereinbart` ist der Tag der Vereinbarung, `tag` der Tag der Beurteilung. Eine erst nach dem Jahr
-zustande gekommene Vereinbarung ändert nichts daran, dass die Landesregierung entscheidet. -/
+zustande gekommene Vereinbarung ändert nichts daran, dass die Landesregierung entscheidet. Der Text nennt nur das Ende
+des Jahres: Eine vor dem Inkrafttreten geschlossene Vereinbarung gilt, und vor dem Inkrafttreten ist ohne Vereinbarung
+noch nichts verloren. -/
 def kosten (stichtag inkraft tag : Datum) (vereinbart : Option Datum) : Option Kosten :=
   seit beginn stichtag
     (match vereinbart with
      | some v =>
-       match binnenMonaten inkraft v 12 with
+       if Datum.lt v inkraft then .vereinbarung
+       else match binnenMonaten inkraft v 12 with
        | .ja => .vereinbarung
        | .nein => .landesregierung
        | .offen => .offen
      | none =>
-       match binnenMonaten inkraft tag 12 with
+       if Datum.lt tag inkraft then .nochOffenZurVereinbarung
+       else match binnenMonaten inkraft tag 12 with
        | .ja => .nochOffenZurVereinbarung
        | .nein => .landesregierung
        | .offen => .offen)
@@ -235,6 +241,10 @@ example : kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (some ⟨202
     kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ none = some .nochOffenZurVereinbarung ∧
     kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ none = some .landesregierung ∧
     kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 4, 3⟩) = some .landesregierung := by decide +kernel
+
+/-- Vor dem Inkrafttreten: Die Vereinbarung gilt; ohne sie ist noch nichts verloren. -/
+example : kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 2, 1⟩) = some .vereinbarung ∧
+    kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ none = some .nochOffenZurVereinbarung := by decide +kernel
 
 /-- § 12 Abs 5: Von 56 Mitgliedern 28 anwesend, 19 von 28 abgegebenen Stimmen ja, mit Volksbefragung. -/
 example : landesgesetzBeschluss ⟨2026, 1, 1⟩ 28 56 19 28 true = some .ja ∧

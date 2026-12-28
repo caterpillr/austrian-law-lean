@@ -137,17 +137,19 @@ theorem wr_entziehung_beispiele :
     entziehungsgrundVorliegt ⟨2025, 3, 4⟩ unauffaellig = none := by decide
 
 /-- § 10 Abs 4: Die Bestellung der Geschäftsführung ist zu widerrufen, wenn ein Grund des § 12 Abs 2 vorliegt und ihrem Verantwortungsbereich
-zuzurechnen ist. Die Gründe des Abs 3 nennt § 10 Abs 4 nicht. -/
+zuzurechnen ist. Die Gründe des Abs 3 nennt § 10 Abs 4 nicht. Z 1 des § 12 Abs 2 setzt voraus, dass keine Geschäftsführung bestellt ist, und kann
+daher keinen Widerruf tragen. -/
 def widerrufGf (stichtag : Datum) (l : Lage) (zurechenbar : Bool) : Option Wertung :=
   inFassung stichtag <|
     Wertung.und (Wertung.ofBool zurechenbar)
-      ([Betrieb.Grund.z1, .z2, .z3, .z4, .z5, .z6].foldl (fun w g => Wertung.oder w (grundLiegtVor l g)) .nein)
+      ([Betrieb.Grund.z2, .z3, .z4, .z5, .z6].foldl (fun w g => Wertung.oder w (grundLiegtVor l g)) .nein)
 
 /-- Zurechnung und Grund sind beide nötig; die bloß wiederholte Bestrafung (Abs 3) führt nicht zum Widerruf. -/
 theorem wr_widerruf_beispiele :
     widerrufGf ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } true = some .ja ∧
     widerrufGf ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } false = some .nein ∧
     widerrufGf ⟨2027, 1, 1⟩ unauffaellig true = some .nein ∧
+    widerrufGf ⟨2027, 1, 1⟩ { unauffaellig with voraussetzungFehltOhneGf := true } true = some .nein ∧
     widerrufGf ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 3, befuerchtung := .ja } true = some .nein := by decide
 
 /-! ## Erlöschen (§ 12 Abs 1) -/
@@ -293,20 +295,27 @@ theorem wr_stufe_hoeher (s : Datum) (hs : Datum.le fassungAb s = true) (a b : Ta
 example : rahmen ⟨2027, 1, 1⟩ .unterrichtUnbefugt = some ⟨350000, 336⟩ ∧ rahmen ⟨2027, 1, 1⟩ .rauchen = some ⟨210000, 202⟩ :=
   wr_stufe_hoeher _ (by decide) _ _ rfl rfl
 
-/-- § 29 Abs 1 Z 1: Ist der Unterricht unbefugt? Er ist es, wenn weder Befugnis noch rechtswirksames Fortführungsrecht besteht, die Stätte nicht
-geeignet oder nicht als geeignet festgestellt ist oder trotz Untersagung unterrichtet wird. Die Feststellung ist entbehrlich bei einer
-entsprechenden Betriebsanlagengenehmigung oder Eignungsfeststellung nach dem Veranstaltungsgesetz (§ 14 Abs 6,
-`festgestelltOderEntbehrlich`). -/
-def unterrichtUnbefugt (stichtag : Datum) (befugnis fortfuehrung staetteGeeignet festgestelltOderEntbehrlich untersagt : Bool) : Option Bool :=
-  inFassung stichtag (!(befugnis || fortfuehrung) || !staetteGeeignet || !festgestelltOderEntbehrlich || untersagt)
+/-- § 29 Abs 1 Z 1: Ist der Unterricht unbefugt? Er ist es, wenn die Stätte nicht geeignet oder nicht als geeignet festgestellt ist oder trotz
+Untersagung unterrichtet wird, sonst wenn weder Befugnis noch rechtswirksames Fortführungsrecht besteht. Ob eine dienstleistende Person nach § 25
+(`dienstleistung`) eine Befugnis nach § 2 braucht, sagt das Gesetz nicht (`offen`); die landesgesetzlichen Vorschriften gelten für sie (§ 25 Abs 3).
+Die Feststellung ist entbehrlich bei einer entsprechenden Betriebsanlagengenehmigung oder Eignungsfeststellung nach dem Veranstaltungsgesetz
+(§ 14 Abs 6, `festgestelltOderEntbehrlich`). -/
+def unterrichtUnbefugt (stichtag : Datum) (befugnis fortfuehrung dienstleistung staetteGeeignet festgestelltOderEntbehrlich untersagt : Bool) :
+    Option Wertung :=
+  inFassung stichtag
+    (if !staetteGeeignet || !festgestelltOderEntbehrlich || untersagt then .ja
+     else if befugnis || fortfuehrung then .nein else if dienstleistung then .offen else .ja)
 
-/-- Jeder der Fälle für sich macht den Unterricht unbefugt, auch die geeignete, aber nie festgestellte Stätte. -/
+/-- Jeder der Fälle für sich macht den Unterricht unbefugt, auch die geeignete, aber nie festgestellte Stätte; bei der Dienstleistung bleibt die
+Befugnis offen, die Stätte nicht. -/
 theorem wr_unbefugt_beispiele :
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false true true false = some false ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ false true true true false = some false ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false true true false = some true ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false true false = some true ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false true false false = some true ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true true true true true = some true := by decide
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false true true false = some .nein ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false true false true true false = some .nein ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false false true true false = some .ja ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false true true true false = some .offen ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false true false true false = some .ja ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false false true false = some .ja ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false true false false = some .ja ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true true false true true true = some .ja := by decide
 
 end AustrianLawLean.WrTanzG.Erloeschen

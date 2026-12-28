@@ -15,7 +15,8 @@ Wortlaut (Auszug):
 * **§ 17 Abs 2 RPG:** „Für je drei Monate der Gerichtspraxis gebührt eine Sonderzahlung in Höhe von 50 vH des
   Ausbildungsbeitrages gemäß Abs. 1 und der Kinderzulage gemäß § 19.“
 * **§ 18 Abs 1 RPG:** „wobei für jeden in der Gerichtspraxis zurückgelegten Tag ein Dreißigstel des monatlichen
-  Ausbildungsbeitrages zu rechnen ist.“ (Teilbetrag, wenn die Gerichtspraxis vor dem letzten Arbeitstag im Monat endet.)
+  Ausbildungsbeitrages zu rechnen ist.“ (Teilbetrag, wenn die Gerichtspraxis vor dem letzten Arbeitstag im Monat beendet oder unterbrochen wird; beim
+  Ausschluss von der Gerichtspraxis nennt der Text diese Schranke nicht.)
 * **§ 18 Abs 2 RPG:** „Solange ein Rechtspraktikant nicht die im § 9 Abs. 5 vorgesehenen Fähigkeiten aufweist, steht der
   Ausbildungsbeitrag für die Dauer der Ausbildung in Strafsachen nur zur Hälfte zu; sinngemäß gilt dies auch für
   Sonderzahlungen.“
@@ -30,9 +31,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 17 Abs 1 gilt in der Fassung seit 1. Jänner 2024 (BGBl. I Nr. 152/2023; § 29 Abs 2q RPG setzt dieses Datum fest). Die ältere
 Fassung (eigene Dokumentnummer, `NOR40249250` für 2023) ist nicht gelesen. Für Kalendermonate vor 2024 gibt
 `monatsbetragAb2024` deshalb `none` („nicht modelliert“) statt eines Betrags. § 18 gilt in der Fassung seit 18. Juni 2009. Die Funktionen zu
-§ 18 prüfen kein Datum; der Aufrufer stellt sicher, dass Gerichtspraxis nach dem 18. Juni 2009 beginnt. Nur `monatsanspruch` prüft
-das Jahr wegen § 17. Die älteren Übergangsbestimmungen (Art XXIV, Art XXXIV) betreffen Strafsachen und
-Exekution, nicht die Beträge.
+§ 18 prüfen kein Datum; der Aufrufer stellt sicher, dass die Zulassung nach dem 18. Juni 2009 beantragt wurde (§ 29 Abs 2e
+knüpft § 18 Abs 4 an den Antrag). Nur `monatsbetragAb2024` und `monatsanspruch` prüfen das Jahr wegen § 17. Die älteren
+Übergangsbestimmungen (Art XXIV, Art XXXIV) betreffen Strafsachen und Exekution, nicht die Beträge. § 28a (Antrag bis
+30. Juni 2011) hält die alte Rechtslage aufrecht und ist nicht modelliert.
 
 ## Rechtsprechung
 
@@ -45,11 +47,10 @@ zur Höhe, Kürzung oder zum Teilbetrag des Ausbildungsbeitrags wurde kein Recht
 
 * **Erst ab dem achten Monat voll (`prozentsatz_grenze`):** Im siebten Ausbildungsmonat gibt es 50 vH, im achten 100 vH des
   Monatsentgelts. Der Satz `prozentsatz_monoton` zeigt, dass der Satz nie fällt.
-* **Teilbetrag nach Tagen (`teilbetrag_30`):** Ein volles Monat mit 30 Tagen ergibt den vollen Monatsbetrag; mehr als 30 Tage
-  gibt es nicht (`teilbetrag_31`). Die Abrundung macht einen Tag weniger nicht immer genau um ein Dreißigstel.
+* **Teilbetrag nach Tagen (`teilbetrag_30`):** 30 Tage ergeben den vollen Monatsbetrag; für mehr als 30 Tage gibt das Modell
+  keinen Betrag (`teilbetrag_ueber_30`, Annahme 4).
 * **Strafsachen zur Hälfte (`kuerzungStrafsachen`):** Solange die Fähigkeiten fehlen, halbiert sich der Beitrag für die Zeit
-  in Strafsachen (Eingabe `strafsachenFaehig`). Die Sonderzahlung folgt derselben Regel, das modelliert `sonderzahlung` nicht
-  eigens.
+  in Strafsachen (Eingabe `strafsachenFaehig`); bei körperlicher Behinderung bleibt das offen (Annahme 8).
 * **Pension schließt aus (`monatsanspruch_pension`):** Wer eine Pension oder einen Ruhegenuss bezieht oder die Voraussetzungen
   dafür erfüllt, hat keinen Anspruch; der Betrag ist dann 0 Cent, und das ist hier ein ausdrücklicher Ausschluss, kein Schweigen.
 * **Halbierung nur in Strafsachen (`monatsanspruch_zivil`):** Die Halbierung nach § 18 Abs 2 gilt nur für Monate der Ausbildung in
@@ -60,37 +61,39 @@ zur Höhe, Kürzung oder zum Teilbetrag des Ausbildungsbeitrags wurde kein Recht
     Gehaltstabelle. Das Modell nimmt es als Eingabe (Cent) und rechnet nicht selbst mit einem Wert.
 (2) Der Text sagt nicht, wie Cent-Bruchteile gerundet werden. Das Modell schneidet ab (Ganzzahldivision); `monatsbetrag_rundung`
     zeigt das an einem Beispiel.
-(3) Die Sonderzahlung nach § 17 Abs 2 bezieht sich auf den Ausbildungsbeitrag „gemäß Abs. 1“, ohne Monat. Das Modell nimmt
-    den Monat `m` als Eingabe; welcher Monat des Dreimonatszeitraums gilt, sagt der Text nicht (offen).
+(3) Die Sonderzahlung nach § 17 Abs 2 bezieht sich auf den Ausbildungsbeitrag „gemäß Abs. 1“, ohne Monat. `sonderzahlung` nimmt
+    deshalb den Beitrag als Eingabe; welcher Monat des Dreimonatszeitraums gilt, sagt der Text nicht (offen). Die Auszahlung
+    mit den Beiträgen für Februar, Mai, August und November (§ 20 Abs 2) ist nicht modelliert.
 (4) „Tag“ in § 18 Abs 1 wird als Kalendertag gezählt, die Eingabe `tage` ist die Zahl der Kalendertage der Gerichtspraxis im
     Monat. Das Modell rechnet mit höchstens 30 Tagen, weil das Dreißigstel die Monatsrechnung des Textes ist.
-(5) Ob der Teilbetrag nach § 18 Abs 1 zusteht, ist eine Tatsache: Die Gerichtspraxis endet, wird unterbrochen oder der Ausschluss
-    erfolgt vor dem letzten Arbeitstag des Monats. Der Aufrufer entscheidet das und ruft `teilbetrag` nur dann auf; `teilbetrag`
-    prüft es nicht. Die Sonderzahlung (`sonderzahlung`) rechnet ohne Halbierung nach Abs 2 und ohne Ausschluss nach Abs 4; das
-    Modell rechnet sie also nur als Grundbetrag, und der Aufrufer wendet `monatsanspruch` auf den Beitrag an.
-(7) „Ausbildungsmonat“ zählt das Modell als Monat seit Beginn der Gerichtspraxis (1, 2, …); angebrochene oder unterbrochene
-    Monate werden nicht gesondert berechnet. Der Text sagt dazu nichts; der Aufrufer gibt `m` ein.
-(8) Die körperliche Behinderung nach § 9 Abs 5 (Satz 1) ist in der Eingabe `strafsachenFaehig` enthalten; der Text sagt nicht,
-    ob sie die Halbierung auslöst, deshalb nimmt das Modell die Fähigkeit als Eingabe.
+(5) Ob der Teilbetrag nach § 18 Abs 1 zusteht, ist eine Tatsache: Beendigung oder Unterbrechung vor dem letzten Arbeitstag des
+    Monats oder Ausschluss von der Gerichtspraxis. Der Aufrufer entscheidet das und ruft `teilbetrag` nur dann auf.
 (6) Geltungsbeginn: Für die Höhe nach § 17 Abs 1 zählt das Jahr des Kalendermonats; ab 2024 gilt die Fassung des Textes,
     `monatsbetragAb2024` gibt davor `none`.
+(7) „Ausbildungsmonat“ zählt das Modell als Monat seit Beginn der Gerichtspraxis (1, 2, …); angebrochene oder unterbrochene
+    Monate werden nicht gesondert berechnet. Der Text sagt dazu nichts; der Aufrufer gibt `m` ein.
+(8) § 9 Abs 5 verlangt die Fähigkeiten nur von Personen ohne beeinträchtigende körperliche Behinderung. Ob § 18
+    Abs 2 eine Person mit solcher Behinderung trifft, die die Fähigkeiten nicht aufweist, sagt der Text nicht: In
+    Strafsachen gibt `monatsanspruch` dann `none` (offen).
+(9) Die Sonderzahlung wird „sinngemäß“ halbiert (§ 18 Abs 2). Wendet man `sonderzahlung` auf das Ergebnis von
+    `monatsanspruch` an, folgt sie dieser Halbierung. Dass ohne Anspruch auf den Beitrag (§ 18 Abs 4) auch keine
+    Sonderzahlung gebührt, ist eine Lesart: § 18 Abs 4 nennt nur den Ausbildungsbeitrag.
 
 ## Nicht modelliert
 
-* § 18 Abs 1 zweiter Satz (Teilbetrag der Sonderzahlung, „ein Neunzigstel der Sonderzahlung“ je Tag) und § 17 Abs 2 mit dem
-  Halbierungs- und Ausschlussrecht für die Sonderzahlung (Annahme 5).
+* § 18 Abs 1 zweiter Satz (Teilbetrag der Sonderzahlung, „ein Neunzigstel der Sonderzahlung“ je Tag).
 * § 18 Abs 4 zweiter Satz (ausländische Leistungen, Richtsatz nach § 293 Abs 1 lit a ASVG).
-* § 17 Abs 1 in der Fassung vor dem 1. Jänner 2024 (Geltungsbeginn: die Beträge gelten für Ausbildungen ab diesem Tag; ältere
-  Sätze sind nicht gelesen).
-* § 17 Abs 2 mit der Kinderzulage (und die Sonderzahlung für je drei Monate, die das Modell nur als Betrag je Monat rechnet) (§ 19; verweist auf die Bestimmungen für Bundesbeamte) und § 19 Abs 1 bis 3 (Fahrtkostenzuschuss,
-  Aufwandsentschädigung).
-* § 18 Abs 3 (eigenmächtiges Fernbleiben, Entfall des Beitrags), § 18 Abs 4 zweiter Satz (ausländische Leistungen, Richtsatz
-  nach § 293 Abs 1 lit a ASVG) und die Kürzung nach § 12 Abs 2 (Pflichtverletzung).
+* § 17 Abs 1 in der Fassung vor dem 1. Jänner 2024 (die Beträge des Modells gelten für Kalendermonate ab diesem Tag) und die
+  alte Rechtslage nach § 28a.
+* Die Kinderzulage (§ 17 Abs 2, § 19 Abs 1) und der Fahrtkostenzuschuss und die Aufwandsentschädigung (§ 19 Abs 2 und 3).
+* § 18 Abs 3 (eigenmächtiges Fernbleiben, Entfall des Beitrags) und die Kürzung nach § 12 Abs 2 (Pflichtverletzung).
 * § 13 Abs 4 bis 7 (Ersatzleistung für die Freistellung), § 20 (Auszahlungstermine), § 21 (Übergenüsse, Verjährung nach dem
   Gehaltsgesetz).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 17, 18 RPG: Ausbildungsbeitrag, Sonderzahlung, Teilbetrag | `prozentsatz_sprung`, `monatsanspruch_pension`
 
 namespace AustrianLawLean.RPG.Ausbildungsbeitrag
 
@@ -103,8 +106,13 @@ def prozentsatz (m : Nat) : Nat := if 8 ≤ m then 100 else 50
 theorem prozentsatz_grenze : prozentsatz 7 = 50 ∧ prozentsatz 8 = 100 := by
   decide
 
-/-- **Satz (nie fallend):** Der Prozentsatz fällt von Monat zu Monat nie; er steigt nur einmal, vom siebten zum achten Monat. -/
+/-- **Satz (nie fallend):** Der Prozentsatz fällt von Monat zu Monat nie. -/
 theorem prozentsatz_monoton (m : Nat) : prozentsatz m ≤ prozentsatz (m + 1) := by
+  unfold prozentsatz
+  split <;> split <;> omega
+
+/-- **Satz (ein Sprung):** Der Prozentsatz steigt genau vom siebten zum achten Monat. -/
+theorem prozentsatz_sprung (m : Nat) : prozentsatz m < prozentsatz (m + 1) ↔ m = 7 := by
   unfold prozentsatz
   split <;> split <;> omega
 
@@ -130,8 +138,9 @@ theorem monatsbetragAb2024_grenze (entgelt m : Nat) :
     monatsbetragAb2024 2023 entgelt m = none ∧ monatsbetragAb2024 2024 entgelt m = some (monatsbetrag entgelt m) := by
   simp [monatsbetragAb2024]
 
-/-- § 17 Abs 2 RPG: Sonderzahlung, 50 vH des Ausbildungsbeitrags des Monats `m` nach Abs 1 (Annahme 3; ohne Kinderzulage). -/
-def sonderzahlung (entgelt m : Nat) : Nat := monatsbetrag entgelt m / 2
+/-- § 17 Abs 2 RPG: Sonderzahlung, 50 vH des Ausbildungsbeitrags `beitrag` (Annahmen 3 und 9; ohne Kinderzulage, abgeschnitten).
+    Wer das Ergebnis von `monatsanspruch` einsetzt, erhält die Halbierung und den Ausschluss mit. -/
+def sonderzahlung (beitrag : Nat) : Nat := beitrag / 2
 
 /-- § 18 Abs 1 RPG: Teilbetrag für `tage` Tage eines Monats, je Tag ein Dreißigstel des monatlichen Betrags (abgeschnitten).
     Mehr als 30 Tage gibt es in der Rechnung des Textes nicht: dann antwortet das Modell mit `none`. Ob der Teilbetrag
@@ -144,9 +153,9 @@ def teilbetrag (betrag tage : Nat) : Option Nat :=
 theorem teilbetrag_30 (betrag : Nat) : teilbetrag betrag 30 = some betrag := by
   simp [teilbetrag, Nat.mul_div_cancel betrag (by decide : 0 < 30)]
 
-/-- **Satz (Grenze der Rechnung):** 31 Tage ergeben keinen Teilbetrag; der Text kennt keinen Monat mit mehr Tagen dafür. -/
-theorem teilbetrag_31 (betrag : Nat) : teilbetrag betrag 31 = none := by
-  simp [teilbetrag]
+/-- **Satz (Grenze der Rechnung, ausgewiesen):** Für mehr als 30 Tage rechnet das Modell keinen Teilbetrag (Annahme 4). -/
+theorem teilbetrag_ueber_30 (betrag t : Nat) (h : 30 < t) : teilbetrag betrag t = none := by
+  simp [teilbetrag, Nat.not_le.mpr h]
 
 /-- Beispiel: 20 Tage von 150 000 Cent ergeben 100 000 Cent; 19 Tage 95 000 Cent; 31 Tage gar nichts. -/
 example : teilbetrag 150000 20 = some 100000 ∧ teilbetrag 150000 19 = some 95000 ∧ teilbetrag 150000 31 = none := by
@@ -156,37 +165,47 @@ example : teilbetrag 150000 20 = some 100000 ∧ teilbetrag 150000 19 = some 950
 def kuerzungStrafsachen (faehig : Bool) (betrag : Nat) : Nat :=
   if faehig then betrag else betrag / 2
 
-/-- § 18 Abs 4 RPG (inländische Leistungen; die Erstreckung auf ausländische Leistungen ist nicht modelliert): Ein Ruhegenuss,
-    eine Pensionsleistung aus dem Alter oder die Erfüllung der Voraussetzungen dafür schließen den Anspruch aus; der Betrag ist
-    dann 0 Cent. `pensionOderAnspruch` ist eine Tatsache der Eingabe. `strafsachen`: der Monat ist ein Monat der Ausbildung in
-    Strafsachen (Eingabe); nur dann greift die Halbierung nach § 18 Abs 2. `strafsachenFaehig`: Fähigkeiten nach § 9 Abs 5 (Eingabe;
-    eine körperliche Behinderung ist darin enthalten, Annahme 8). `stichtag`: Jahr des Kalendermonats; vor 2024 `none` (§ 17 Abs 1,
-    Annahme 6). -/
-def monatsanspruch (stichtag : Nat) (pensionOderAnspruch strafsachen strafsachenFaehig : Bool) (entgelt m : Nat) : Option Nat :=
+/-- Voller Kalendermonat ohne die Kürzungen nach § 12 Abs 2 und § 18 Abs 1 und 3. § 18 Abs 4 (inländische Leistungen; die
+    Erstreckung auf ausländische ist nicht modelliert): Ein Ruhegenuss, eine Pensionsleistung aus dem Alter oder die Erfüllung der
+    Voraussetzungen dafür schließen den Anspruch aus (0 Cent). `pensionOderAnspruch` ist eine Tatsache der Eingabe. `strafsachen`:
+    der Monat ist ein Monat der Ausbildung in Strafsachen; nur dann greift § 18 Abs 2. `strafsachenFaehig`: Fähigkeiten nach § 9
+    Abs 5; `behinderung`: durch eine körperliche Behinderung beeinträchtigt (dann ohne Fähigkeiten offen, Annahme 8). `stichtag`:
+    Jahr des Kalendermonats. `none` heißt: vor 2024 nicht modelliert, sonst offen. -/
+def monatsanspruch (stichtag : Nat) (pensionOderAnspruch strafsachen strafsachenFaehig behinderung : Bool) (entgelt m : Nat) :
+    Option Nat :=
   if stichtag < 2024 then none
   else if pensionOderAnspruch then some 0
-  else if strafsachen then some (kuerzungStrafsachen strafsachenFaehig (monatsbetrag entgelt m))
+  else if strafsachen then
+    if !strafsachenFaehig && behinderung then none
+    else some (kuerzungStrafsachen strafsachenFaehig (monatsbetrag entgelt m))
   else some (monatsbetrag entgelt m)
 
-/-- **Satz (Pension schließt aus):** Mit Pension oder Anspruch ist der Betrag 0, egal wie die anderen Eingaben sind (ab 2024). -/
-theorem monatsanspruch_pension (f s : Bool) (e m : Nat) : monatsanspruch 2024 true f s e m = some 0 := by
-  simp [monatsanspruch]
+/-- **Satz (Pension schließt aus):** Mit Pension oder Anspruch ist der Betrag ab 2024 immer 0. -/
+theorem monatsanspruch_pension (j : Nat) (hj : 2024 ≤ j) (s f b : Bool) (e m : Nat) :
+    monatsanspruch j true s f b e m = some 0 := by
+  simp [monatsanspruch, Nat.not_lt.mpr hj]
 
-/-- **Satz (Halbierung nur in Strafsachen):** Ohne Ausbildung in Strafsachen bleibt es beim vollen Betrag, auch ohne Fähigkeiten. -/
-theorem monatsanspruch_zivil (f : Bool) (e m : Nat) : monatsanspruch 2024 false false f e m = some (monatsbetrag e m) := by
-  simp [monatsanspruch]
+/-- **Satz (Halbierung nur in Strafsachen):** Ohne Ausbildung in Strafsachen bleibt es ab 2024 beim vollen Betrag, auch ohne
+    Fähigkeiten. -/
+theorem monatsanspruch_zivil (j : Nat) (hj : 2024 ≤ j) (f b : Bool) (e m : Nat) :
+    monatsanspruch j false false f b e m = some (monatsbetrag e m) := by
+  simp [monatsanspruch, Nat.not_lt.mpr hj]
 
-/-- Beispiele: Im siebten Monat mit 3 000 Euro: volle 1 500 Euro (Zivilsache), halbiert bei Strafsachen ohne Fähigkeiten (750 Euro),
-    mit Fähigkeiten 1 500 Euro; im achten Monat in Strafsachen ohne Fähigkeiten 1 500 Euro. 2023 gibt es keine Antwort. -/
-example : monatsanspruch 2024 false false false 300000 7 = some 150000
-    ∧ monatsanspruch 2024 false true false 300000 7 = some 75000
-    ∧ monatsanspruch 2024 false true true 300000 7 = some 150000
-    ∧ monatsanspruch 2024 false true false 300000 8 = some 150000
-    ∧ monatsanspruch 2023 false true false 300000 7 = none := by
+/-- Beispiele: Im siebten Monat mit 3 000 Euro: volle 1 500 Euro (Zivilsache), 750 Euro in Strafsachen ohne Fähigkeiten, 1 500
+    Euro mit Fähigkeiten; im achten Monat in Strafsachen ohne Fähigkeiten 1 500 Euro. Mit Behinderung ohne Fähigkeiten offen.
+    2023 gibt es keine Antwort. -/
+example : monatsanspruch 2024 false false false false 300000 7 = some 150000
+    ∧ monatsanspruch 2024 false true false false 300000 7 = some 75000
+    ∧ monatsanspruch 2024 false true true false 300000 7 = some 150000
+    ∧ monatsanspruch 2024 false true false false 300000 8 = some 150000
+    ∧ monatsanspruch 2024 false true false true 300000 7 = none
+    ∧ monatsanspruch 2023 false true false false 300000 7 = none := by
   decide
 
-/-- Der Ausgang der Pensionsregel ist ein Ausschluss, kein „Nein“ aus Schweigen: Mit Pension ist der Anspruch in jedem Monat 0. -/
-example : monatsanspruch 2024 true false false 300000 8 = some 0 := by
+/-- Sonderzahlung auf den Anspruch: 750 Euro bei vollem Beitrag von 1 500 Euro, 375 Euro bei halbiertem, 0 ohne Anspruch. -/
+example : (monatsanspruch 2024 false false false false 300000 7).map sonderzahlung = some 75000
+    ∧ (monatsanspruch 2024 false true false false 300000 7).map sonderzahlung = some 37500
+    ∧ (monatsanspruch 2024 true false false false 300000 7).map sonderzahlung = some 0 := by
   decide
 
 end AustrianLawLean.RPG.Ausbildungsbeitrag

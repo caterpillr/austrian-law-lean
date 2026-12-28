@@ -144,11 +144,13 @@ def bescheinigungFrisch (ausgestellt vorlage : Datum) : Option Wertung :=
   else if Datum.lt vorlage ausgestellt then some .offen
   else some (rechtzeitigMitOderOhneVerschiebung (ausgestellt.plusMonate 12) vorlage)
 
-/-- § 34 Abs 3: Deckt die letzte Meldung eine Tätigkeit am Tag `tag`? Eine wesentliche Änderung verlangt eine neue Meldung.
+/-- § 34 Abs 3: Deckt die letzte Meldung eine Tätigkeit am Tag `tag`? Eine wesentliche Änderung verlangt „unverzüglich“
+    eine neue Meldung; ob die Tätigkeit bis dahin noch gedeckt ist, sagt der Text nicht (`offen`).
     @key 20012578/p34/abs3 -/
 def meldungDeckt (letzte tag : Datum) (wesentlicheAenderung : Bool) : Option Wertung :=
   if Datum.lt tag inkraft then none
-  else if wesentlicheAenderung || Datum.lt tag letzte then some .nein
+  else if Datum.lt tag letzte then some .nein
+  else if wesentlicheAenderung then some .offen
   else
     let kalenderjahr : Bool := tag.jahr == letzte.jahr
     let zwoelfMonate : Bool := Datum.le tag (letzte.plusMonate 12)
@@ -238,7 +240,7 @@ example : meldungDeckt ⟨2027, 2, 1⟩ ⟨2027, 12, 31⟩ false = some .ja ∧
     meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 1, 15⟩ false = some .offen ∧
     meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ false = some .offen ∧
     meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ false = some .nein ∧
-    meldungDeckt ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ true = some .nein := by decide +kernel
+    meldungDeckt ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ true = some .offen := by decide +kernel
 
 example : unterrichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
     unterrichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧

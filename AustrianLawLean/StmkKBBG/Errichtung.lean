@@ -46,7 +46,9 @@ seit dem 14. September 2020 (§ 69 Abs 1), § 62 Abs 2 nach dem Dokument, das se
 1. September 2024 gilt (§ 69a Abs 8 ändert nur § 62 Abs 1; ob Abs 2 vorher gleich lautete, ist nicht verglichen). Für frühere
 Stichtage antworten die Funktionen `none`; die früheren Fassungen sind nicht verglichen. § 68c Abs 3: Am 14. September 2026
 anhängige Errichtungsverfahren werden nach den alten Bestimmungen beendet, Bewilligungen für 2026/27 bleiben aufrecht; die
-Funktionen zu § 42 Abs 1 lit. b bis g, Abs 3 und § 43 Abs 6 gelten dafür nicht.
+Funktionen zu § 42 Abs 1 lit. b bis g, Abs 3 und § 43 Abs 6 gelten dafür nicht. § 68c Abs 1: Bewilligungen für
+‚Saisonbetriebe‘ verlieren mit dem 14. September 2026 ihre Gültigkeit; `erloschen` kennt diesen Grund nicht und ist auf solche
+Bewilligungen nicht anzuwenden.
 
 ## Lesarten
 
@@ -55,7 +57,8 @@ Funktionen zu § 42 Abs 1 lit. b bis g, Abs 3 und § 43 Abs 6 gelten dafür nich
 * **„Ab der vierten Gruppe“.** Ob die zehn Quadratmeter nur für die Kinder ab der vierten Gruppe gelten oder bei vier und mehr
   Gruppen für alle, sagt der Text nicht; zwischen den beiden Rechnungen `offen`.
 * **Tod des Erhalters.** § 44 Abs 2 lit. c lässt das Recht mit dem Tod erlöschen, § 60 erlaubt Verlassenschaft und Erben die
-  Weiterführung bis zum Ende des Betriebsjahres. Das Modell behandelt § 60 als Ausnahme von § 44 Abs 2 lit. c.
+  Weiterführung bis zum Ende des Betriebsjahres. Das Modell behandelt § 60 als Ausnahme von § 44 Abs 2 lit. c. Für Tageseltern ist
+  § 60 nicht anzuwenden (§ 2 Abs 2).
 
 ## Rechtsprechung
 
@@ -119,6 +122,8 @@ Zu kleine Räume sind nur mit einem Abgehen nach Abs 6 zulässig, deshalb ist di
 @key 20001503/p42/abs1 -/
 def raeumeEingehalten (stichtag : Datum) (a : Art) (gruppenraum lernraum ruheraum : Nat) : Option Bool :=
   if Datum.lt stichtag (if a = .krippe then ⟨2020, 9, 14⟩ else ⟨2026, 9, 14⟩) then none
+  else if a = .krippe then
+    some (decide (0 < gruppenraum) && decide (0 < ruheraum) && decide (gruppenraumM2 a ≤ gruppenraum + ruheraum))
   else some (decide (gruppenraumM2 a ≤ gruppenraum) && decide ((lernraumM2 a).getD 0 ≤ lernraum) &&
     decide ((ruheraumM2 a).getD 0 ≤ ruheraum))
 
@@ -177,9 +182,9 @@ def freispielflaeche (stichtag : Datum) (gruppen ersteDrei abVierter flaeche : N
     let alle := if 4 ≤ gruppen then 10 * (ersteDrei + abVierter) else getrennt
     if gegenSoll getrennt flaeche = gegenSoll alle flaeche then some (gegenSoll getrennt flaeche) else some .offen
 
-/-- § 43 Abs 6: Steht die Befristung entgegen? `erst` und `verlaengerung` in Jahren; `zweck` ist die Überbrückung bis zu einer
+/-- § 43 Abs 6: Ist die Befristung mit Abs 6 vereinbar? `erst` und `verlaengerung` in Jahren; `zweck` ist die Überbrückung bis zu einer
 Einrichtung mit vollständigem Raumprogramm oder ein akuter, begründeter vorübergehender Betreuungsbedarf; die Verlängerung nur
-in begründeten Ausnahmefällen. „Ja“ heißt nur, dass Abs 6 nicht entgegensteht; Teile eines Jahres sind nicht abgebildet. `none` vor dem 14. September 2026.
+in begründeten Ausnahmefällen. „Ja“ heißt nur, dass Abs 6 nicht entgegensteht, „nein“, dass er entgegensteht; Teile eines Jahres sind nicht abgebildet. `none` vor dem 14. September 2026.
 @key 20001503/p43/abs6 -/
 def befristung (stichtag : Datum) (erst verlaengerung : Nat) (zweck ausnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
@@ -187,7 +192,7 @@ def befristung (stichtag : Datum) (erst verlaengerung : Nat) (zweck ausnahme : W
   else if verlaengerung = 0 then some zweck
   else some (Wertung.und zweck ausnahme)
 
-/-- § 43 Abs 9: Weiterführung in Ersatzräumen am `tag` (1 = erster Betriebstag dort) bei Unbenützbarkeit: nur unvorhersehbar,
+/-- § 43 Abs 9: Weiterführung in Ersatzräumen am `tag` (Kalendertag, 1 = erster Tag in den Ersatzräumen) bei Unbenützbarkeit: nur unvorhersehbar,
 geeignete, sichere Ersatzräume, bis zum Abschluss der Sanierung, höchstens vier Wochen (28 Tage). Die Meldung „muss“
 erfolgen, eine Folge ihres Fehlens nennt der Text nicht (`offen`). `none` vor dem 14. September 2020 (Abs 9 seither nicht
 geändert).
@@ -223,7 +228,7 @@ def erloschen (stichtag : Datum) : Erloeschen → Option Bool
       | _ => true)
 
 /-- § 60: Dürfen Verlassenschaft oder Erben am Stichtag weiterführen? Bis zum Ende des Betriebsjahres, in dem die Erhalterin
-oder der Erhalter gestorben ist. `none` vor dem 14. September 2020. Die Anzeige ist Pflicht ohne genannte Folge.
+oder der Erhalter gestorben ist. Für Tageseltern gilt § 60 nicht (§ 2 Abs 2). `none` vor dem 14. September 2020. Die Anzeige ist Pflicht ohne genannte Folge.
 @key 20001503/p60 -/
 def erbenWeiterfuehrung (stichtag betriebsjahrEnde : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else some (Datum.le stichtag betriebsjahrEnde)
@@ -248,7 +253,7 @@ def privatBerechtigt (stichtag : Datum) : Erhalter → Option Bool
       | .person h v s | .juristisch h v s => h && v && Datum.le stichtag (Datum.plusMonate s 3)
       | .gebietskoerperschaft => false)
 
-/-- § 62 Abs 2: Stehen die Zeiträume `erst` und `verlaengerung` (Betriebsjahre) einer Genehmigung entgegen? Die Verlängerung ist
+/-- § 62 Abs 2: Sind die Zeiträume `erst` und `verlaengerung` (Betriebsjahre) mit Abs 2 vereinbar? Die Verlängerung ist
 nur ausnahmsweise zulässig (`ausnahme`); die Voraussetzungen des Abs 1 sind nicht geprüft. `none` vor dem 1. September 2024.
 @key 20001503/p62/abs2 -/
 def modellversuch (stichtag : Datum) (erst verlaengerung : Nat) (ausnahme : Wertung) : Option Wertung :=
@@ -281,15 +286,16 @@ def beispielStichtag : Datum := ⟨2027, 3, 1⟩
 /-- Mindestflächen und Raumzahlen: je Grenze auf beiden Seiten; vier Gruppen brauchen einen Bewegungsraum, fünf nach der
 Lesart einen oder zwei. -/
 theorem stmk_flaechen :
-    raeumeEingehalten beispielStichtag .krippe 70 0 0 = some true ∧
-    raeumeEingehalten beispielStichtag .krippe 69 0 0 = some false ∧
+    raeumeEingehalten beispielStichtag .krippe 45 0 25 = some true ∧
+    raeumeEingehalten beispielStichtag .krippe 45 0 24 = some false ∧
+    raeumeEingehalten beispielStichtag .krippe 70 0 0 = some false ∧
     raeumeEingehalten beispielStichtag .kindergarten 59 0 0 = some false ∧
     raeumeEingehalten beispielStichtag .hort 50 45 0 = some true ∧
     raeumeEingehalten beispielStichtag .hort 50 44 0 = some false ∧
     raeumeEingehalten beispielStichtag .kinderhaus 60 25 30 = some true ∧
     raeumeEingehalten beispielStichtag .kinderhaus 60 25 29 = some false ∧
-    raeumeEingehalten ⟨2026, 9, 13⟩ .krippe 70 0 0 = some true ∧
-    raeumeEingehalten ⟨2020, 9, 13⟩ .krippe 70 0 0 = none ∧
+    raeumeEingehalten ⟨2026, 9, 13⟩ .krippe 45 0 25 = some true ∧
+    raeumeEingehalten ⟨2020, 9, 13⟩ .krippe 45 0 25 = none ∧
     bewegungsraeume beispielStichtag .kindergarten 4 1 = some .ja ∧
     bewegungsraeume beispielStichtag .kindergarten 4 0 = some .nein ∧
     bewegungsraeume beispielStichtag .kindergarten 5 1 = some .offen ∧

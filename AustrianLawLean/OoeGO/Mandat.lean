@@ -47,7 +47,8 @@ Amtsverschwiegenheit durch die Geheimhaltungsverpflichtung und ändern nichts an
 * **Zweidrittelmehrheit.** Von den anwesenden Stimmberechtigten (§ 51); das Anwesenheitserfordernis des § 20 Abs 8 wird von den
   Mitgliedern gerechnet.
 * **Weigerung nach § 23 Abs 1 Z 6.** Der Satz verlangt eine Weigerung „trotz Aufforderung durch den Bürgermeister“; die
-  Fiktion dreimaligen Fernbleibens ersetzt nur die Weigerung. Ohne Aufforderung bleibt offen, ob das Fernbleiben allein genügt.
+  Fiktion dreimaligen Fernbleibens ersetzt nur die Weigerung. Nach der Gegenlesart ersetzt sie auch die Aufforderung; deshalb
+  bleibt ohne Aufforderung offen, ob das Fernbleiben allein genügt.
 * **Fristen.** Acht Wochen sind 56 Tage ab dem Wahltag, zwei Wochen 14 Tage ab der ersten Sitzung; fällt das Ende auf Samstag,
   Sonntag oder Feiertag, ist der folgende Werktag `offen`.
 
@@ -61,19 +62,19 @@ Hinderung der Wählbarkeit bei Parteiaustritt), WII-2/01 und VfGH 14. 3. 1997, W
 
 ## Befunde
 
-* **Ein Verlust aus Gründen der Z 2 und 3 braucht keinen Bescheid (`ooe_bescheid_noetig`).** Alle anderen Gründe spricht die
-  Landesregierung aus.
+* **Ein Mandatsverzicht wird nie vor seinem Einlangen wirksam (`ooe_verzicht_nicht_vor_einlangen`).**
 
 ## Nicht modelliert
 
 * Befristete Sonderregeln wegen der COVID-19-Pandemie (2020) zu Fristen: nicht geprüft und nicht gerechnet.
 * § 18 Abs 3 (Informationsrecht), §§ 18a, 18b (Fraktionen, Ausschüsse), § 19 Abs 1 und 3 (Dauer der Funktionsperiode, sie endet
   mit der Angelobung der Nachfolger), § 20 Abs 3 bis 7 (Leitung, Gelöbnis, Reihenfolge der Wahlen), § 21 (Aufzählung der Enden).
+* Ob die Aufforderung durch den Bürgermeister der Weigerung zeitlich vorausgegangen ist (§ 23 Abs 1 Z 6): nicht geprüft.
 * Die Wählbarkeit nach §§ 24 Oö. Kommunalwahlordnung (Z 1 bis 3): Eingaben. Die Wertung ‚triftiger Grund‘.
 * § 23 Abs 2 Sätze 2 bis 4 (Verfahren, Erkenntnis des VfGH).
 -/
 
--- Modultabelle: §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_bescheid_noetig`, `ooe_verzicht_nicht_vor_einlangen`
+-- Modultabelle: §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_verzicht_nicht_vor_einlangen`
 
 namespace AustrianLawLean.OoeGO.Mandat
 
@@ -236,14 +237,14 @@ theorem ooe_gemeinderat_monoton (j a b : Nat) (h : a ≤ b) (hj : 2021 ≤ j) :
 /-- Beispiel: 1.000 Einwohner haben weniger Sitze als 8.000. -/
 example : gemeinderatGroesse 2027 1000 = some 13 ∧ gemeinderatGroesse 2027 8000 = some 37 := by decide
 
-/-- § 23 Abs 2: Bescheid braucht es genau bei den Gründen außer Z 2 und 3. -/
+/-- § 23 Abs 2: Bescheid braucht es genau bei den Gründen außer Z 2 und 3 (ausgewiesen: entfaltet nur `eintritt`). -/
 theorem ooe_bescheid_noetig (s : Datum) (g : Grund) (hs : Datum.le beginn s = true) :
     eintritt s g = some .bescheidDerLandesregierung ↔ g ≠ .waehlbarkeitZ2 ∧ g ≠ .umstandZ3 := by
   unfold eintritt seit
   rw [ite_eq_left hs]
   cases g <;> simp
 
-/-- § 22: Vor dem Einlangen wird nie wirksam, nach ihm spätestens zum angegebenen Zeitpunkt. -/
+/-- § 22: Ein Verzicht wird nie vor seinem Einlangen wirksam. -/
 theorem ooe_verzicht_nicht_vor_einlangen (s e w : Datum) (z : Option Datum) (sch eig : Bool)
     (h : verzichtWirksam s e sch eig z = some (some w)) : Datum.lt w e = false := by
   have hirr : ∀ d : Datum, Datum.lt d d = false := by intro d; simp [Datum.lt]

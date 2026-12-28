@@ -37,6 +37,7 @@ Dritteln; ab 1. September 2026 verlangt er die Mehrheit und keine Begründung (`
 
 ## Lesarten
 
+* **Stichtag bei § 3.** Der Stichtag ist der Tag, an dem der Gemeinderat den Antrag beschließt.
 * **Mehrheit.** Die Mehrheit von zwei Dritteln und die Drei-Viertel-Mehrheit rechnet das Modell von den anwesenden
   Stimmberechtigten; Enthaltung wirkt wie Nein (§ 51 Abs 1 und 2). Die Beschlussfähigkeit (§ 50) ist vorausgesetzt. Bis
   31. August 2026 nennt § 3 keine Mehrheit; dann gilt § 51 Abs 1 (mehr als die Hälfte).
@@ -58,6 +59,8 @@ Suche im RIS (`Oö. GemO 1990 §3`, `§4a`, Vfgh und Vwgh, 28. Dezember 2026): k
 
 ## Nicht modelliert
 
+* Ob vor dem 1. September 2026 beschlossene, noch nicht erledigte Anträge auf Erhebung nach altem oder neuem Recht zu
+  behandeln sind: Übergangsbestimmungen der Novelle zu § 3 sind nicht gelesen.
 * Befristete Sonderregeln wegen der COVID-19-Pandemie (2020) zu Fristen: nicht geprüft und nicht gerechnet.
 * Die Verjährung der Verwaltungsübertretungen (§§ 31 VStG) und die Strafbemessung.
 * §§ 1, 2 und 4 (Begriff, Namensänderung, Verleihung des Wappens): Organisation und Ermessen ohne Zahl; § 2 Abs 1 verlangt nur,
@@ -182,7 +185,8 @@ def siegelstrafe (stichtag : Datum) (unbefugtGefuehrt : Bool) : Option (Option N
 
 /-! ## § 16: Ehrungen -/
 
-/-- § 16 Abs 1 und 4: Beschluss über Ehrung oder Aberkennung mit Drei-Viertel-Mehrheit. -/
+/-- § 16 Abs 1 und 4: Beschluss über Ehrung oder Aberkennung mit Drei-Viertel-Mehrheit. Nicht für die Ehrungen nach § 16
+Abs 6, bei denen keine Drei-Viertel-Mehrheit genannt ist. -/
 def ehrungsbeschluss (stichtag : Datum) (ja anwesend : Nat) : Option Wertung :=
   seit beginn16 stichtag (dreiViertel ja anwesend)
 
