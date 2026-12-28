@@ -1739,11 +1739,15 @@ theorem jagd_abschussplan_und_liste :
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
 
-/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Während des Verfahrens sind die Fristen gehemmt; danach bleiben mindestens drei
-    Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). -/
+/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Bei demselben Sachverhalt bleiben nach dem Ende zumindest drei Monate, bei
+    einer kürzeren ursprünglichen Frist diese; sonst läuft die Frist normal (§ 54 Abs 5 ASGG). -/
 theorem arbeit_feststellungsklage_hemmt_verfall :
-    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩ } = ⟨2027, 8, 31⟩ ∧
-    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩, monate := 2 } = ⟨2027, 7, 31⟩ := by
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩ } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 8, 31⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with fristbeginn := ⟨2027, 1, 29⟩, dauer := .wochen 6 } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩)) ∧
+    ASGG.Feststellung54.fristende { ASGG.Feststellung54.musterFrist with ablauf := .am ⟨2027, 3, 1⟩, derselbeSachverhalt := .nein } =
+      some (.am (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩)) := by
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Prüfungen an der Pädagogischen Hochschule: bei Bekanntgabe am Montag, 11. Jänner 2027, Antrag auf Aufhebung bis

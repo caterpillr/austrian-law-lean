@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Kostenersatz41
 import AustrianLawLean.ZPO.Zahlungsbefehl244
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Kosten, Sachverständige, Berufung, Mahnverfahren und vereinfachtes Verfahren (§§ 42 bis 44, 56 bis 59 ASGG)
@@ -22,11 +23,13 @@ Zitate:
 * § 58a ASGG: „(1) Der Anspruch auf pauschalierten Aufwandersatz nach dem Aufwandersatzgesetz, BGBl. Nr. 28/1993, kann nur in dem jeweiligen Verfahren über die Hauptsache geltend gemacht werden. Die gesetzliche Interessenvertretung oder freiwillige kollektivvertragsfähige Berufsvereinigung hat in dem Verfahren über ihren Anspruch auf Aufwandersatz die Stellung einer Partei; für die Entscheidung über ihren Anspruch ist aber die Entscheidung sowie jeder sonstige Verfahrensstand in der Hauptsache bindend; ist die ihr erteilte Bevollmächtigung aufgehoben worden, so ist ihr dennoch jede Entscheidung zuzustellen, die für ihren Anspruch maßgebend ist. Die dem Gegner zustehenden Kosten, die aus Streitigkeiten über den Anspruch der gesetzlichen Interessenvertretungen oder freiwilligen kollektivvertragsfähigen Berufsvereinigungen entstehen, sind von dieser zu tragen. (2) In ein von der Partei übergebenes Kostenverzeichnis sowie von ihr erhobenes Rechtsmittel können auch das Verzeichnis des Aufwandes beziehungsweise das Rechtsmittel der gesetzlichen Interessenvertretung oder freiwilligen kollektivvertragsfähigen Berufsvereinigung betreffend deren Anspruch auf Aufwandersatz aufgenommen werden. (3) Wenn sich der Streitwert während des Verfahrens geändert hat, kann das Gericht für die Feststellung des Aufwandsersatzanspruchs den Teil des Obsiegens der vertretenen Partei nach freier Überzeugung (§ 273 ZPO) festsetzen. (4) Im übrigen sind die Bestimmungen über den Kostenersatz (§§ 40 bis 55 und 528 Abs. 2 Z 3 ZPO) sinngemäß anzuwenden.“
 * § 59 ASGG: „(1) Anzuwenden sind die Bestimmungen über 1. den Vergleichsversuch (§ 433 ZPO); ihn hat der Vorsitzende durchzuführen; 2. den Entfall einer Klagebeantwortung (§ 440 Abs. 2 ZPO) und die Beschränkung der vorbereitenden Tagsatzung nach § 440 Abs. 1 ZPO; 3. die Unzuständigkeitseinrede (§ 441 ZPO); 4. die Versäumungsurteile und die Widersprüche gegen diese (§§ 442, 442a ZPO); 5. die Belehrung über den Vertretungszwang in Rechsmittelverfahren (§ 447 ZPO) mit der Maßgabe, daß sich die Parteien im Verfahren vor der zweiten Instanz außer eines Rechtsanwaltes auch einer anderen qualifizierten Person bedienen können und 6. die Besitzstörungsklagen (§§ 454 bis 459 ZPO). (2) Bezirksgerichte, in deren Sprengel ein Landesgericht seinen Sitz hat, haben nur nach Belehrung der Partei über diesen Umstand und auf Grund eines dennoch von ihr gestellten Antrags Ladungen zum Vergleichsversuch vorzunehmen.“
 
+* § 448 ZPO (`NOR40030268`, für § 56): „Für das bezirksgerichtliche Mahnverfahren gelten folgende Besonderheiten: 1. Für die Erhebung des Einspruchs bedarf es nicht der Vertretung durch einen Rechtsanwalt; Gleiches gilt für die Zurücknahme des Einspruchs. Schriftliche Einsprüche können auch in einfacher Ausfertigung und ohne Beibringung von Rubriken überreicht werden; es genügt, dass aus dem Schriftstück die Absicht, Einspruch zu erheben, deutlich hervorgeht. 2. Der Beklagte, der nicht durch einen Rechtsanwalt vertreten ist, kann Einsprüche und Anträge auf Bewilligung der Wiedereinsetzung in den vorigen Stand auch beim Bezirksgericht seines Aufenthalts mündlich zu Protokoll geben; dieses hat das Protokoll dem Prozessgericht unverzüglich zu übersenden.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-OGH-Rechtssätze zu `ASGG §42` (3 Treffer), `§43` (5), `§44` (5), `§56` (4), `§57` (0), `§58` (11), `§58a` (7) und `§59` (4), abgefragt am 28. Dezember 2026; je die ersten zehn gelesen, VwGH und VfGH nicht abgefragt.
+OGH-Rechtssätze zu `ASGG §42` (3 Treffer), `§43` (5), `§44` (5), `§56` (4), `§57` (0), `§58` (11), `§58a` (7) und `§59` (4), abgefragt am 28. Dezember 2026; je die ersten zehn gelesen, VwGH und VfGH nicht abgefragt. Zu § 58 am 28. Dezember 2026 alle 11 Rechtssätze aufgelistet und RS0109658, RS0109949 und RS0113226 gelesen: Sie betreffen die Bemessungsgrundlage nach dem RATG, nicht die Frage, wer ersetzt.
 * § 43 Abs 3, OGH **RS0085629** (`ECLI:AT:OGH0002:1987:RS0085629`, 9ObA45/87): Von Amts wegen zu ermitteln ist der Inhalt nur, wenn sich eine Partei darauf beruft. Gerechnet in `ermittlungVonAmtsWegen`.
 * § 43 Abs 3, OGH **RS0085644** (`ECLI:AT:OGH0002:1989:RS0085644`, 9ObA314/88): »Der Inhalt kollektivrechtlicher Normen ist zwar von Amts wegen zu ermitteln, er kann aber die zur Klarstellung erforderlichen Tatsachenbehauptungen nicht ersetzen.«
 * § 58 Abs 1, OGH **RS0101978** (`ECLI:AT:OGH0002:1996:RS0101978`, 8ObA2020/96h): Welche Sachen ‚gleichartige‘ nach § 50 Abs 2 sind, ist Eingabe.
@@ -53,11 +56,7 @@ OGH-Rechtssätze zu `ASGG §42` (3 Treffer), `§43` (5), `§44` (5), `§56` (4),
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000813/p58a/abs2: Aufnahme des Aufwandsverzeichnisses in Kostenverzeichnis oder Rechtsmittel der Partei.
-* @nicht-modelliert 10000813/p58a/abs3: Festsetzung nach § 273 ZPO bei geändertem Streitwert (freie Überzeugung).
-* @nicht-modelliert 10000813/p58a/abs4: Verweisung auf die §§ 40 bis 55 und 528 ZPO über den Kostenersatz.
-
-Die Höhe des Aufwandersatzes, der Vergleichsversuch selbst, die Versäumungsurteile (in `ZPO`) und die Rechtsfolgen der §§ 440 bis 442a ZPO.
+Von den §§ 40 bis 55 und 528 ZPO (§ 58a Abs 4) rechnet das Modell nur § 41 Abs 1. Die Höhe des Aufwandersatzes, der Vergleichsversuch selbst, die Versäumungsurteile (in `ZPO`) und die Rechtsfolgen der §§ 440 bis 442a ZPO.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,13 +87,14 @@ def euroAb : Datum := ⟨2002, 1, 1⟩
 /-- Höchstbetrag in Cent, bis zu dem in Arbeitsrechtssachen die Parteien zustimmen können. -/
 def sachverstaendigenGrenzeCent : Nat := 250000
 
-/-- § 42 Abs 1: Wer muss der höheren Gebühr zustimmen? `parteien`, wenn die Zustimmung genügt. In Arbeitsrechtssachen nur ohne
-    Verfahrenshilfe einer Partei und bis 2 500 Euro; in Sozialrechtssachen nach § 65 Abs 1 Z 3 die Parteien, sonst der
-    Versicherungsträger. -/
+/-- § 42 Abs 1: Wessen Zustimmung genügt nach § 42 für eine höhere Gebühr? In Arbeitsrechtssachen die der Parteien, nur ohne
+    Verfahrenshilfe einer Partei und bis 2 500 Euro; in Sozialrechtssachen nach § 65 Abs 1 Z 3 die der Parteien, sonst die des
+    Versicherungsträgers. `nichtGeregeltDurchParagraf42` heißt nur, dass § 42 diesen Weg nicht öffnet; § 37 Abs 2 GebAG (Verzicht
+    auf Amtsgelder) bleibt unberührt. -/
 inductive Zustimmende where
   | parteien
   | versicherungstraeger
-  | keine
+  | nichtGeregeltDurchParagraf42
   deriving DecidableEq, Repr
 
 /-- @key 10000813/p42/abs1/satz1
@@ -104,7 +104,7 @@ def zustimmende (entscheidung : Datum) (s : Sache) (verfahrenshilfe : Bool) (geb
   if Datum.lt entscheidung euroAb then none else some <| match s with
   | .sozial65Abs1Z3 => .parteien
   | .sonstigeSozial => .versicherungstraeger
-  | _ => if !verfahrenshilfe && gebuehrCent ≤ sachverstaendigenGrenzeCent then .parteien else .keine
+  | _ => if !verfahrenshilfe && gebuehrCent ≤ sachverstaendigenGrenzeCent then .parteien else .nichtGeregeltDurchParagraf42
 
 /-- § 42 Abs 2: Zustellung des Gebührenbeschlusses an den Revisor; in Arbeitsrechtssachen nur dann nicht, wenn die Gebühr nach Abs 1
     Z 1 bestimmt wurde, in Sozialrechtssachen nie.
@@ -117,8 +117,8 @@ def revisorZustellungEntfaellt (s : Sache) (nachAbs1Z1Bestimmt : Bool) : Ausgang
   | _ => if nachAbs1Z1Bestimmt then .besteht else .nichtGeregelt
 
 theorem asgg_sachverstaendige :
-    zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 false 250000 = some .parteien ∧ zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 false 250001 = some .keine ∧
-    zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 true 100 = some .keine ∧ zustimmende ⟨2026, 3, 1⟩ .sozial65Abs1Z3 true 999999 = some .parteien ∧
+    zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 false 250000 = some .parteien ∧ zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 false 250001 = some .nichtGeregeltDurchParagraf42 ∧
+    zustimmende ⟨2026, 3, 1⟩ .arbeit50Abs1 true 100 = some .nichtGeregeltDurchParagraf42 ∧ zustimmende ⟨2026, 3, 1⟩ .sozial65Abs1Z3 true 999999 = some .parteien ∧
     zustimmende ⟨2002, 1, 1⟩ .sonstigeSozial false 100 = some .versicherungstraeger ∧ zustimmende ⟨2001, 12, 31⟩ .arbeit50Abs1 false 100 = none ∧
     revisorZustellungEntfaellt .arbeit50Abs1 true = .besteht ∧ revisorZustellungEntfaellt .arbeit50Abs1 false = .nichtGeregelt ∧
     revisorZustellungEntfaellt .sonstigeSozial false = .besteht := by decide
@@ -145,9 +145,18 @@ theorem asgg_kollektivnormen :
 
 /-! ## § 44: Berufung -/
 
-/-- § 44 Abs 1: Diese Paragraphen der ZPO sind nicht anzuwenden.
+/-- § 44 Abs 1: Ist ein Paragraph der ZPO in Arbeits- und Sozialrechtssachen ausgeschlossen? §§ 501 und 517 ja; über andere sagt
+    Abs 1 nichts.
     @key 10000813/p44/abs1 -/
-def nichtAnzuwendendeZpo : List String := ["501", "517"]
+def zpoAusgeschlossen44 (paragraph : String) : Ausgang :=
+  if paragraph = "501" ∨ paragraph = "517" then .ausgeschlossen else .nichtGeregelt
+
+/-- § 44 Abs 1 mit § 501 ZPO: Die Beschränkung der Berufungsgründe bei kleinen Beträgen (`ZPO.Revisionszulaessigkeit502.berufungsgrundNach501`)
+    greift in einer Arbeits- oder Sozialrechtssache nie, sonst nach der ZPO. -/
+def berufungsgrundMitParagraf44 (arbeitsOderSozialrechtssache : Bool) (entscheidung : Datum) (streitgegenstandCent : Nat)
+    (ausnahme502 : Wertung) (grund : AustrianLawLean.ZPO.Verfahrensgang.Berufungsgrund) : Ausgang :=
+  if arbeitsOderSozialrechtssache ∧ zpoAusgeschlossen44 "501" = .ausgeschlossen then .nichtGeregelt
+  else AustrianLawLean.ZPO.Revisionszulaessigkeit502.berufungsgrundNach501 entscheidung streitgegenstandCent ausnahme502 grund
 
 /-- § 44 Abs 2: Verhandlung über die Berufung nur, wenn erforderlich (Streitgegenstand bis 2 000 Euro); darüber sagt Abs 2 nichts.
     @key 10000813/p44/abs2 -/
@@ -157,8 +166,9 @@ def verhandlungNurBeiBedarf (streitgegenstandCent : Nat) (entscheidung : Datum) 
     else match erforderlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 theorem asgg_kleinbetrag_voll_anfechtbar :
-    AustrianLawLean.ZPO.Revisionszulaessigkeit502.berufungsgrundNach501 ⟨2026, 12, 31⟩ 100000 .nein .uebrige = .ausgeschlossen ∧
-    nichtAnzuwendendeZpo = ["501", "517"] ∧
+    berufungsgrundMitParagraf44 false ⟨2026, 12, 31⟩ 100000 .nein .uebrige = .ausgeschlossen ∧
+    berufungsgrundMitParagraf44 true ⟨2026, 12, 31⟩ 100000 .nein .uebrige = .nichtGeregelt ∧
+    zpoAusgeschlossen44 "501" = .ausgeschlossen ∧ zpoAusgeschlossen44 "517" = .ausgeschlossen ∧ zpoAusgeschlossen44 "500" = .nichtGeregelt ∧
     verhandlungNurBeiBedarf 200000 ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
     verhandlungNurBeiBedarf 200000 ⟨2026, 3, 1⟩ .ja = some .besteht ∧
     verhandlungNurBeiBedarf 200000 ⟨2026, 3, 1⟩ .offen = some .offen ∧
@@ -184,6 +194,26 @@ theorem asgg_mahnverfahren :
     AustrianLawLean.ZPO.Zahlungsbefehl244.mahnausgang244
       (AustrianLawLean.ZPO.Zahlungsbefehl244.klageOhneHindernis 7500001) = .keinZahlungsbefehl .ueberGrenze ∧
     erlassender false = .vorsitzender ∧ erlassender true = .rechtspfleger := by decide
+
+/-- Wie ein Einspruch gegen den Zahlungsbefehl erhoben wird. -/
+inductive Einspruchsweg where
+  | schriftlich
+  | muendlichBeimBezirksgerichtDesAufenthalts
+  | muendlichSonst
+  deriving DecidableEq, Repr
+
+/-- § 56 mit § 448 Z 1 und 2 ZPO: Kann der Einspruch so ohne Rechtsanwalt erhoben werden? Schriftlich ja (Z 1); mündlich zu
+    Protokoll beim Bezirksgericht des Aufenthalts, wenn der Beklagte nicht anwaltlich vertreten ist (Z 2); sonst sagt § 448 nichts. -/
+def einspruchOhneAnwalt448 (anwaltlichVertreten : Bool) : Einspruchsweg → Ausgang
+  | .schriftlich => .besteht
+  | .muendlichBeimBezirksgerichtDesAufenthalts => if anwaltlichVertreten then .nichtGeregelt else .besteht
+  | .muendlichSonst => .nichtGeregelt
+
+theorem asgg_einspruch_ohne_anwalt :
+    einspruchOhneAnwalt448 false .schriftlich = .besteht ∧
+    einspruchOhneAnwalt448 false .muendlichBeimBezirksgerichtDesAufenthalts = .besteht ∧
+    einspruchOhneAnwalt448 true .muendlichBeimBezirksgerichtDesAufenthalts = .nichtGeregelt ∧
+    einspruchOhneAnwalt448 false .muendlichSonst = .nichtGeregelt := by decide
 
 /-- § 57: Das Gericht ist an die angebotene oder als Streitwert genannte Geldsumme nicht gebunden.
     @key 10000813/p57/t1 -/
@@ -226,24 +256,63 @@ def laienrichterKostenZuErsetzen (ausgezahltNach32 : Bool) : Ausgang := if ausge
 theorem asgg_laienrichterkosten :
     laienrichterKostenZuErsetzen true = .ausgeschlossen ∧ laienrichterKostenZuErsetzen false = .nichtGeregelt := by decide
 
-/-- § 58a Abs 1: Der pauschalierte Aufwandersatz nur im Hauptverfahren; im Anspruch der Vertretung ist sie Partei, die
-    Entscheidung in der Hauptsache bindet; Kosten des Gegners aus Streit über diesen Anspruch trägt sie.
-    @key 10000813/p58a/abs1/satz1
-    @key 10000813/p58a/abs1/satz2
-    @key 10000813/p58a/abs1/satz3 -/
+/-- § 58a Abs 1 Satz 1: Der pauschalierte Aufwandersatz kann nur im Verfahren über die Hauptsache geltend gemacht werden.
+    @key 10000813/p58a/abs1/satz1 -/
 def aufwandersatzGeltendmachbar (imHauptverfahren : Bool) : Ausgang := if imHauptverfahren then .besteht else .ausgeschlossen
+
+/-- § 58a Abs 1 Satz 2: Die Vertretung hat im Verfahren über ihren Aufwandersatz Parteistellung.
+    @key 10000813/p58a/abs1/satz2 -/
+def vertretungParteistellung (verfahrenUeberIhrenAufwandersatz : Bool) : Ausgang :=
+  if verfahrenUeberIhrenAufwandersatz then .besteht else .nichtGeregelt
+
+/-- § 58a Abs 1 Satz 2: Für die Entscheidung über den Aufwandersatz bindet, was in der Hauptsache entschieden ist oder dort als
+    Verfahrensstand vorliegt.
+    @key 10000813/p58a/abs1/satz2 -/
+def hauptsacheBindet (betrifftHauptsache : Bool) : Ausgang := if betrifftHauptsache then .besteht else .nichtGeregelt
+
+/-- § 58a Abs 1 Satz 2: Auch nach Aufhebung der Vollmacht ist ihr zuzustellen, was für den Anspruch maßgebend ist.
+    @key 10000813/p58a/abs1/satz2 -/
+def zustellungTrotzAufhebung (vollmachtAufgehoben massgebendFuerAnspruch : Bool) : Ausgang :=
+  if vollmachtAufgehoben && massgebendFuerAnspruch then .besteht else .nichtGeregelt
 
 /-- § 58a Abs 1 Satz 3: Wer trägt die Gegnerkosten aus Streit über den Aufwandersatz? @key 10000813/p58a/abs1/satz3 -/
 def vertretungTraegtGegnerkosten (streitUeberAufwandersatz : Bool) : Ausgang :=
   if streitUeberAufwandersatz then .besteht else .nichtGeregelt
 
+/-- § 58a Abs 2: Befugnis, Aufwandsverzeichnis oder Rechtsmittel der Vertretung in das Kostenverzeichnis oder Rechtsmittel der
+    Partei aufzunehmen.
+    @key 10000813/p58a/abs2 -/
+def aufnahmeBeiParteieingabe (kostenverzeichnisOderRechtsmittelDerPartei : Bool) : Ausgang :=
+  if kostenverzeichnisOderRechtsmittelDerPartei then .besteht else .nichtGeregelt
+
+/-- § 58a Abs 3: Bei geändertem Streitwert kann das Gericht den Teil des Obsiegens nach freier Überzeugung festsetzen.
+    @key 10000813/p58a/abs3 -/
+def quoteNachFreierUeberzeugung (streitwertGeaendert : Bool) : Ausgang :=
+  if streitwertGeaendert then .besteht else .nichtGeregelt
+
+/-- § 58a Abs 4: Für den Aufwandersatz gelten die Kostenregeln sinngemäß; gerechnet ist § 41 Abs 1 ZPO (`ZPO.Kostenersatz41.anspruch41`).
+    @key 10000813/p58a/abs4 -/
+def aufwandersatzNachZpo (verlierer : Option Seite) (b : Berechtigter) : Ausgang := anspruch41 verlierer b
+
 theorem asgg_aufwandersatz :
     aufwandersatzGeltendmachbar true = .besteht ∧ aufwandersatzGeltendmachbar false = .ausgeschlossen ∧
     vertretungTraegtGegnerkosten true = .besteht ∧ vertretungTraegtGegnerkosten false = .nichtGeregelt := by decide
 
+theorem asgg_vertretung_stellung :
+    vertretungParteistellung true = .besteht ∧ vertretungParteistellung false = .nichtGeregelt ∧
+    hauptsacheBindet true = .besteht ∧ hauptsacheBindet false = .nichtGeregelt ∧
+    zustellungTrotzAufhebung true true = .besteht ∧ zustellungTrotzAufhebung true false = .nichtGeregelt ∧
+    zustellungTrotzAufhebung false true = .nichtGeregelt := by decide
+
+theorem asgg_aufwandersatz_verfahren :
+    aufnahmeBeiParteieingabe true = .besteht ∧ aufnahmeBeiParteieingabe false = .nichtGeregelt ∧
+    quoteNachFreierUeberzeugung true = .besteht ∧ quoteNachFreierUeberzeugung false = .nichtGeregelt ∧
+    aufwandersatzNachZpo (some .klaeger) (.partei .beklagter) = .besteht ∧
+    aufwandersatzNachZpo (some .klaeger) (.partei .klaeger) = .nichtGeregelt := by decide
+
 /-! ## § 59: Anzuwendende Bestimmungen der ZPO -/
 
-/-- § 59 Abs 1: Die Paragraphen der ZPO, die anzuwenden sind.
+/-- § 59 Abs 1: Ist ein Paragraph der ZPO anzuwenden? Die genannten ja, über andere sagt Abs 1 nichts.
     @key 10000813/p59/abs1/satz1
     @key 10000813/p59/abs1/z1
     @key 10000813/p59/abs1/z2
@@ -251,17 +320,42 @@ theorem asgg_aufwandersatz :
     @key 10000813/p59/abs1/z4
     @key 10000813/p59/abs1/z5
     @key 10000813/p59/abs1/z6 -/
-def anzuwendendeZpo : List String := ["433", "440", "441", "442", "442a", "447", "454", "455", "456", "457", "458", "459"]
+def zpoAnzuwenden59 (paragraph : String) : Ausgang :=
+  if ["433", "440", "441", "442", "442a", "447", "454", "455", "456", "457", "458", "459"].contains paragraph then .besteht
+  else .nichtGeregelt
 
-/-- § 59 Abs 2: Ladung zum Vergleichsversuch beim Bezirksgericht am Sitz eines Landesgerichts erst nach Belehrung und neuerlichem Antrag.
+/-- § 59 Abs 1 Z 1: Den Vergleichsversuch hat der Vorsitzende durchzuführen.
+    @key 10000813/p59/abs1/z1 -/
+def vergleichsversuchDurch (vorsitzender : Bool) : Ausgang := if vorsitzender then .besteht else .ausgeschlossen
+
+/-- § 59 Abs 1 Z 5: In zweiter Instanz können sich die Parteien außer eines Rechtsanwalts auch einer anderen qualifizierten Person
+    bedienen.
+    @key 10000813/p59/abs1/z5 -/
+def vertretungZweiterInstanz (rechtsanwalt andereQualifiziertePerson : Bool) : Ausgang :=
+  if rechtsanwalt || andereQualifiziertePerson then .besteht else .nichtGeregelt
+
+/-- § 59 Abs 2 gilt ab 1. Oktober 2012 (§ 98 Abs 27). -/
+def fassung59Ab : Datum := ⟨2012, 10, 1⟩
+
+/-- § 59 Abs 2: Ladung zum Vergleichsversuch beim Bezirksgericht am Sitz eines Landesgerichts erst nach Belehrung und neuerlichem
+    Antrag; `none` bei einer Ladung vor dem 1. Oktober 2012.
     @key 10000813/p59/abs2 -/
-def ladungZumVergleichsversuch (landesgerichtImSprengel belehrt antragDanach : Bool) : Ausgang :=
-  if !landesgerichtImSprengel then .nichtGeregelt else if belehrt && antragDanach then .besteht else .ausgeschlossen
+def ladungZumVergleichsversuch (tag : Datum) (landesgerichtImSprengel belehrt antragDanach : Bool) : Option Ausgang :=
+  AustrianLawLean.Grundlagen.Fassungsstichtag.abStichtag fassung59Ab tag
+    (if !landesgerichtImSprengel then .nichtGeregelt else if belehrt && antragDanach then .besteht else .ausgeschlossen)
 
 theorem asgg_vereinfacht :
-    anzuwendendeZpo.length = 12 ∧ anzuwendendeZpo.contains "433" = true ∧ anzuwendendeZpo.contains "501" = false ∧
-    ladungZumVergleichsversuch true true true = .besteht ∧ ladungZumVergleichsversuch true false true = .ausgeschlossen ∧
-    ladungZumVergleichsversuch true true false = .ausgeschlossen ∧ ladungZumVergleichsversuch false true true = .nichtGeregelt := by
-  decide
+    zpoAnzuwenden59 "433" = .besteht ∧ zpoAnzuwenden59 "442a" = .besteht ∧ zpoAnzuwenden59 "459" = .besteht ∧
+    zpoAnzuwenden59 "501" = .nichtGeregelt ∧ vergleichsversuchDurch true = .besteht ∧ vergleichsversuchDurch false = .ausgeschlossen ∧
+    vertretungZweiterInstanz true false = .besteht ∧ vertretungZweiterInstanz false true = .besteht ∧
+    vertretungZweiterInstanz false false = .nichtGeregelt := by decide
+
+theorem asgg_vergleichsversuch_ladung :
+    ladungZumVergleichsversuch ⟨2026, 1, 1⟩ true true true = some .besteht ∧
+    ladungZumVergleichsversuch ⟨2026, 1, 1⟩ true false true = some .ausgeschlossen ∧
+    ladungZumVergleichsversuch ⟨2026, 1, 1⟩ true true false = some .ausgeschlossen ∧
+    ladungZumVergleichsversuch ⟨2026, 1, 1⟩ false true true = some .nichtGeregelt ∧
+    ladungZumVergleichsversuch ⟨2012, 9, 30⟩ true true true = none ∧
+    ladungZumVergleichsversuch ⟨2012, 10, 1⟩ true true true = some .besteht := by decide
 
 end AustrianLawLean.ASGG.KostenVerfahren58

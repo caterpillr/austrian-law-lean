@@ -189,7 +189,7 @@ im Modell, keine Rechtsauskunft.
 - **Eine Klausel im Arbeitsvertrag, die schon im Voraus für alle Streitigkeiten ein Gericht festlegt, ändert in Österreich den Ort nicht.** Bei Auslandsbezug, etwa einer Arbeitgeberin in Deutschland, kann EU-Recht ein vereinbartes zusätzliches Gericht für Arbeitnehmer erlauben. Werden Sie dort geklagt, wenden Sie das sofort ein.
 - **Ja: Aus Bosnien und Herzegowina, Nordmazedonien, Kroatien und Slowenien wird ab 2027 in Klagenfurt geklagt, bis Ende 2026 in Graz.** Das betrifft Versicherte ohne Wohnsitz und gewöhnlichen Aufenthalt in Österreich in Sozialrechtssachen (§ 7 Abs 2 Z 4 ASGG).
 - **Ja: Zahlt der Arbeitgeber zu spät, sind die Zinsen meist viel höher als vier Prozent.** Für Forderungen aus dem Arbeitsverhältnis sind es 9,2 Prozentpunkte über dem Basiszinssatz des Tages nach der Fälligkeit. Wer aus einer vertretbaren Rechtsansicht nicht zahlt, schuldet nur vier Prozent (§ 49a ASGG).
-- **Nein: Während der Feststellungsklage des Betriebsrats läuft die Verfallsfrist nicht weiter.** Nach dem Ende bleiben mindestens drei Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). Die Klage muss die Voraussetzungen des § 54 erfüllen.
+- **Eine Feststellungsklage des Betriebsrats lässt Ihren Anspruch nicht sofort verfallen.** Sie muss mindestens drei Arbeitnehmer betreffen, auf demselben Sachverhalt beruhen und vor Ablauf Ihrer Frist eingebracht sein. Nach dem Ende bleiben zumindest drei Monate, bei kürzerer ursprünglicher Frist diese.
 
 ## 3. Wohnen und Bauen
 
