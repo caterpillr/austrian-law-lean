@@ -2071,6 +2071,7 @@ import AustrianLawLean.Fragen.Fahrgastrechte
 import AustrianLawLean.Fragen.FahrlaessigeToetung
 import AustrianLawLean.Fragen.Fahrpruefung
 import AustrianLawLean.Fragen.Fahrregeln
+import AustrianLawLean.Fragen.FahrschuleUndUeben
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
@@ -3464,10 +3465,15 @@ import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Abschleppen
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Anhaenger
+import AustrianLawLean.KFG.AusbildungSonderfaelle
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Begutachtung
 import AustrianLawLean.KFG.Beladung
 import AustrianLawLean.KFG.Beleuchtung
+import AustrianLawLean.KFG.Fahrlehrer
+import AustrianLawLean.KFG.Fahrschulbetrieb
+import AustrianLawLean.KFG.Fahrschulbewilligung
+import AustrianLawLean.KFG.Fahrschuldatenbank
 import AustrianLawLean.KFG.Fahrtschreiber
 import AustrianLawLean.KFG.Fristenhemmung
 import AustrianLawLean.KFG.GurtUndHelm
@@ -3475,6 +3481,7 @@ import AustrianLawLean.KFG.InsAusland
 import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Kennzeichentafeln
 import AustrianLawLean.KFG.Kindersitz
+import AustrianLawLean.KFG.Lehrfahrten
 import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.KFG.Lenkerkontrolle
 import AustrianLawLean.KFG.Meldungen
@@ -3485,11 +3492,13 @@ import AustrianLawLean.KFG.Plakettendatenbank
 import AustrianLawLean.KFG.Probefahrten
 import AustrianLawLean.KFG.Pruefstellen
 import AustrianLawLean.KFG.Radarblocker
+import AustrianLawLean.KFG.Schulfahrten
 import AustrianLawLean.KFG.Sonderfahrzeuge
 import AustrianLawLean.KFG.Strafen
 import AustrianLawLean.KFG.Strafrahmen
 import AustrianLawLean.KFG.Ueberpruefung
 import AustrianLawLean.KFG.Ueberstellung
+import AustrianLawLean.KFG.Uebungsfahrten
 import AustrianLawLean.KFG.Unternehmenspflichten
 import AustrianLawLean.KFG.Unterwegskontrolle
 import AustrianLawLean.KFG.Versicherungsanzeige
@@ -3502,6 +3511,7 @@ import AustrianLawLean.KFG.Zulassungsevidenz
 import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.KFG.Zustaendigkeit
 import AustrianLawLean.KflG.Betrieb
 import AustrianLawLean.KflG.Konzession
 import AustrianLawLean.KfzStG.Berechnung
