@@ -2049,6 +2049,7 @@ import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungNoeRest
 import AustrianLawLean.Fragen.BestattungOoeBgldRest
 import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.Fragen.BestattungSalzburgRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BestattungVbgRest
 import AustrianLawLean.Fragen.BetraegeDesJahres
@@ -2491,6 +2492,7 @@ import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
+import AustrianLawLean.Fragen.SchischuleAusbildung
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBegleiter
 import AustrianLawLean.Fragen.SchischulenBetrieb
@@ -4553,10 +4555,13 @@ import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
 import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
+import AustrianLawLean.SbgLBG.Anlagen
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
+import AustrianLawLean.SbgLBG.Totenbeschau
+import AustrianLawLean.SbgLBG.Ueberfuehrung
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
@@ -5519,12 +5524,16 @@ import AustrianLawLean.TRDG.Kosten
 import AustrianLawLean.TRDG.Strafen
 import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
+import AustrianLawLean.TSchischG.Anerkennung
 import AustrianLawLean.TSchischG.Aufsicht
 import AustrianLawLean.TSchischG.Ausflugsverkehr
 import AustrianLawLean.TSchischG.Betrieb
 import AustrianLawLean.TSchischG.Bewilligung
 import AustrianLawLean.TSchischG.Disziplin
 import AustrianLawLean.TSchischG.Fortbildung
+import AustrianLawLean.TSchischG.Gebiete
+import AustrianLawLean.TSchischG.Kommission
+import AustrianLawLean.TSchischG.Lehrgaenge
 import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Pflichten
 import AustrianLawLean.TSchischG.Sparte
