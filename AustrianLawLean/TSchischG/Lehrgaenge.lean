@@ -70,8 +70,9 @@ zu §§ 21, 23 und 33 nicht eigens abgefragt. Kein Rechtssatz in diesem Modul.
   die Verweise darauf).
 * Ob die „entsprechende“ körperliche Eignung vorliegt, wenn das Gesetz kein Zeugnis verlangt (§§ 17, 25, 29): Wertung.
 * Die fachliche Befähigung nach § 5 Abs 6 bis 6c (`Bewilligung.befaehigt`, `Sparte.befaehigt`): Eingabe `befaehigtOhneUnternehmer`.
-* Bei § 23 Abs 4 und alpinem Schiführer liest das Modell „die Diplomschilehrerprüfung“ ohne Bereich: auch eine im Bereich Snowboard genügt
-  dem Wortlaut (**Lesart**; Rechtsprechung dazu nicht gefunden).
+* § 23 Abs 4, alpiner Schiführerlehrgang: Ob „die Diplomschilehrerprüfung“ ohne Bereich auch die im Bereich Snowboard meint, ist offen (dafür
+  der Wortlaut und § 22 Abs 1, dagegen die gesonderte Nennung im selben Satz; Rechtsprechung nicht gefunden). Wer nur diese hat, erhält `offen`,
+  wie bei den Prüfern in `TSchischG.Kommission`.
 * Ergänzungsprüfungen nach dem Tiroler EU-Berufsangelegenheiten-Gesetz.
 
 * @nicht-modelliert 10000183/p17/abs1: Auftrag an den Verband, Lehrgänge nach Bedarf durchzuführen.
@@ -202,7 +203,8 @@ def erfuellt (l : Lehrgang) (n : Nachweise) : Wertung :=
   | .langlauflehrer => Wertung.ofBool (n.zeugnis && n.langlaufAnwaerterpruefung && n.eignungspruefung)
   | .diplomschilehrer .alpin => Wertung.ofBool (n.landesschilehrerpruefung && n.eignungspruefung)
   | .diplomschilehrer .snowboard => Wertung.ofBool (n.snowboardlehrerpruefung && n.eignungspruefung)
-  | .schifuehrer .alpin => Wertung.ofBool ((n.diplomAlpin || n.diplomSnowboard) && n.eignungspruefung)
+  | .schifuehrer .alpin =>
+    Wertung.und (if n.diplomAlpin then .ja else if n.diplomSnowboard then .offen else .nein) (Wertung.ofBool n.eignungspruefung)
   | .schifuehrer .snowboard => Wertung.ofBool (n.diplomSnowboard && n.eignungspruefung)
   | .diplomlanglauflehrer => Wertung.ofBool (n.langlauflehrerpruefung && n.eignungspruefung)
   | .unternehmer => Wertung.ofBool n.befaehigtOhneUnternehmer
@@ -318,7 +320,8 @@ theorem lehrgang_beispiele :
     erfuellt .langlauflehrer { muster with langlaufAnwaerterpruefung := true, eignungspruefung := true } = .nein ∧
     erfuellt (.diplomschilehrer .alpin) { muster with landesschilehrerpruefung := true, eignungspruefung := true } = .ja ∧
     erfuellt (.diplomschilehrer .snowboard) { muster with landesschilehrerpruefung := true, eignungspruefung := true } = .nein ∧
-    erfuellt (.schifuehrer .alpin) { muster with diplomSnowboard := true, eignungspruefung := true } = .ja ∧
+    erfuellt (.schifuehrer .alpin) { muster with diplomSnowboard := true, eignungspruefung := true } = .offen ∧
+    erfuellt (.schifuehrer .alpin) { muster with diplomAlpin := true, eignungspruefung := true } = .ja ∧
     erfuellt (.schifuehrer .snowboard) { muster with diplomAlpin := true, eignungspruefung := true } = .nein ∧
     erfuellt .diplomlanglauflehrer { muster with langlauflehrerpruefung := true, eignungspruefung := true } = .ja ∧
     erfuellt .unternehmer muster = .nein ∧ erfuellt .unternehmer { muster with befaehigtOhneUnternehmer := true } = .ja ∧
