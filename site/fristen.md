@@ -226,6 +226,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
 
+**Kinderschutz in Salzburg:** Führen Sie eine Einrichtung wie Krippe oder Kindergarten, die am 1. Jänner 2026 schon genehmigt war, brauchen
+Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechperson für Kinderschutz
+([§ 80 Abs 4 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030595/LSB40030595.html)).
+
 ## Gericht
 
 | Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |
@@ -490,6 +494,7 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Mitteilung über das Pflegekarenzgeld: einen Bescheid verlangen | 4 Wochen | Zustellung der Mitteilung | nicht sicher, früher handeln | Das Recht auf den Bescheid ist weg | [§ 21d BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html) · [Modell](AustrianLawLean/BPGG/Pflegekarenzgeld.lean) |
 | Studienbeihilfe: alles melden, was den Anspruch mindert, ruhen oder erlöschen lässt | 2 Wochen | Sie kennen den Sachverhalt | nicht sicher, früher handeln | Zu Unrecht Bezogenes ist zurückzuzahlen (§ 51 StudFG) | [§ 48 StudFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html) · [Modell](AustrianLawLean/StudFG/Meldung.lean) |
 | Beihilfe für ein Auslandsstudium beantragen | 3 Monate | Beginn des Auslandsstudiums | nicht sicher, früher handeln | Der Antrag ist zu spät | [§ 55 StudFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244289/NOR40244289.html) |
+| Als Tagesmutter oder Tagesvater in Salzburg in den genehmigten Räumen mit der Betreuung beginnen oder wieder beginnen (die Genehmigung zur Betreuung selbst erlischt erst nach 5 Jahren) | 1 Jahr | Genehmigung der Räume, sonst Ende der letzten Betreuung | nicht sicher, früher handeln | Die Genehmigung der Räume erlischt | [§ 38c S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030238/LSB40030238.html) · [Modell](AustrianLawLean/SbgKBBG/Tageseltern.lean) |
 
 **Beispiel:** Die Mitteilung über Ihr Arbeitslosengeld wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Einen Bescheid
 können Sie bis Mittwoch, 10. März 2027, verlangen; am 11. März ist es zu spät.

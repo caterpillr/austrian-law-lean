@@ -36,6 +36,8 @@ import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
 import AustrianLawLean.StmkGVBG.Aufnahme
+import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKBBG.Bewilligung
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
@@ -225,7 +227,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -427,6 +429,7 @@ inductive Zeile
   | bpggBescheid
   | studMeldung
   | studAusland
+  | sbgTageselternBeginn
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -692,6 +695,7 @@ def dauer : Zeile → Dauer
   | .bpggBescheid => .wochen 4
   | .studMeldung => .wochen 2
   | .studAusland => .monate 3
+  | .sbgTageselternBeginn => .jahre 1
   | .abgbNichtabstammung => .jahre 2
   | .abgbObsorgeWiderruf => .wochen 8
   | .eheAufhebung => .jahre 1
@@ -920,6 +924,7 @@ inductive Beginn
   | einsatztagRettung
   | vorschreibung
   | faelligkeitBeitraege
+  | erteilungGenehmigung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -1117,6 +1122,7 @@ def beginn : Zeile → Beginn
   | .bpggBescheid => .zustellungMitteilung
   | .studMeldung => .kenntnisSachverhalt
   | .studAusland => .beginnAuslandsstudium
+  | .sbgTageselternBeginn => .erteilungGenehmigung
   | .abgbNichtabstammung => .kenntnisAbstammung
   | .abgbObsorgeWiderruf => .wirksamkeitBestimmung
   | .eheAufhebung => .kenntnisIrrtumZwang
@@ -1151,6 +1157,7 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .sbgTageselternBeginn => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
   | .kovgKrankengeld | .kovgRuhen => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
@@ -2214,6 +2221,17 @@ theorem frei_passt_vertragsbedienstete_laender :
     OoeLVBG.Beendigung.klageEnde false ⟨2026, 6, 24⟩ ⟨2026, 9, 30⟩ = (frei .ooeAnfechtung).nachHeiligabend.map .am ∧
     SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
     (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
+
+/-- Tageseltern Salzburg (§ 38c Z 1 S. KBBG): Wurde in den genehmigten Räumen nie betreut, ist ihre Genehmigung am letzten Tag der Dauer
+    noch aufrecht und am Tag danach erloschen (ohne Verschiebung gerechnet; die Gegenlesart verschiebt nach § 33 Abs 2 AVG). -/
+theorem dauer_passt_sbg_tageseltern :
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen ((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .nein ∧
+    SbgKBBG.Tageseltern.raumgenehmigungErloschen (((dauer .sbgTageselternBeginn).ab ⟨2027, 1, 4⟩).plusTage 1) false false false ⟨2027, 1, 4⟩
+      .nieAufgenommen = some .ja := by decide +kernel
+
+/-- Kinderschutzkonzept Salzburg (§ 80 Abs 4 S. KBBG): Vor 2026 genehmigte Einrichtungen haben bis Ende 2027 Zeit. -/
+theorem sbg_kinderschutzkonzept_bestand : SbgKBBG.Bewilligung.kinderschutzkonzeptBis ⟨2015, 9, 1⟩ true = ⟨2027, 12, 31⟩ := by decide
 
 /-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
     rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei
