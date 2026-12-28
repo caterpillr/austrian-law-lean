@@ -1987,6 +1987,7 @@ FRAGEN_GRUPPE = {
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
+    "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,

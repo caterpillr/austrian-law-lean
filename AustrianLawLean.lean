@@ -2270,6 +2270,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
@@ -3534,7 +3535,9 @@ import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAG.Betrieb
 import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAG.Sicherheitspruefung
+import AustrianLawLean.KtnAGO.Aufsicht
 import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.KtnAGO.Genehmigung
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnAGO.Volksrechte
 import AustrianLawLean.KtnAGO.Vorstand
@@ -3570,6 +3573,10 @@ import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnFwG.Mitglieder
 import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnGBWO.Wahlrecht
+import AustrianLawLean.KtnGHG.Abschluss
+import AustrianLawLean.KtnGHG.Investition
+import AustrianLawLean.KtnGHG.Kasse
+import AustrianLawLean.KtnGHG.Voranschlag
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
