@@ -10,7 +10,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Zentrale Erstversorgung:** Zuerst wird die Dringlichkeit festgestellt. Wenn nötig, kann man bis zu 24 Stunden beobachtet werden.
 * **Tagesstation und Wochenstation:** Auf der Tagesstation wird man am selben Tag aufgenommen und entlassen, auf der Wochenstation innerhalb der bewilligten Betriebszeit.
 * **Schwangerschaftsabbruch:** Die Anstaltsordnung darf einen straflosen Abbruch nicht verbieten. Sie darf auch niemanden benachteiligen, der daran nicht mitwirken will.
-* **Assistenzhunde:** Ein Verbot sieht das Gesetz nur für festgelegte Bereiche und aus hygienischen Gründen vor.
+* **Assistenzhunde:** Das Spital legt Bereiche fest, in die sie aus hygienischen Gründen nicht mitdürfen. Zu anderen Bereichen sagt § 6 nichts.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 6 gilt in dieser Fassung seit 16. Jänner 2019. Frühere Zeiten sind nicht geprüft.
 
@@ -138,16 +138,16 @@ def aufenthaltPasst : Station → Wertung
 def ambulanzAusgeschlossen (stationAmStandort : Bool) (erforderlich : Wertung) (imStrukturplan : Bool) (anbindung : Versorgungsstufen.Fuehrung) : Wertung :=
   if stationAmStandort then .nein else nicht (und (ofBool imStrukturplan) (und erforderlich (Versorgungsstufen.fuehrungZulaessig anbindung)))
 
-/-- § 6 Abs 7 Z 6 lit e: Darf eine eigenständig geführte Zentrale Ambulante Erstversorgung zu bestimmten Tageszeiten schließen? `andereUebernehmen`: Andere Einheiten des Spitals stellen die Erstversorgung dann sicher.
+/-- § 6 Abs 7 Z 6 lit e: Darf eine Zentrale Ambulante Erstversorgung zu bestimmten Tageszeiten schließen? Der Buchstabe regelt nur eigenständig geführte Einrichtungen, sonst ist es `offen`. `andereUebernehmen`: Andere Einheiten des Spitals stellen die Erstversorgung dann sicher.
     * @key 10010285/p6/abs7/z6/lite -/
 def erstversorgungDarfSchliessen (eigenstaendig andereUebernehmen : Bool) : Wertung :=
-  if !andereUebernehmen then .nein else if eigenstaendig then .ja else .offen
+  if !eigenstaendig then .offen else ofBool andereUebernehmen
 
 /-- **Anstaltsordnung lesen:** Zugänglich sein müssen die Teile über Aufgaben, Betriebsform, Verhalten und Rauchen. -/
 theorem was_patienten_lesen_duerfen :
     [Inhalt.aufgaben, .betriebsform, .verhalten, .rauchen].all patientenZugaenglich = true ∧ [Inhalt.leitungDerEinheiten, .feiertage, .dienstpflichten, .zusammenarbeit, .hunde].any patientenZugaenglich = false := by decide
 
-/-- **Assistenzhund:** Ausschließen lässt er sich nur aus festgelegten Bereichen und aus hygienischen Gründen. -/
+/-- **Assistenzhund:** § 6 sieht einen Ausschluss für festgelegte Bereiche aus hygienischen Gründen vor. Sonst ist es `offen`. -/
 theorem assistenzhund_nur_wegen_hygiene :
     hundAusschliessbar true true = .ja ∧ hundAusschliessbar false true = .offen ∧ hundAusschliessbar true false = .offen := by decide
 
@@ -169,8 +169,8 @@ theorem ambulanz_ohne_station :
     ambulanzAusgeschlossen true .nein false (.satellit .gleicherStandort false false) = .nein ∧ ambulanzAusgeschlossen false .ja true (.satellit .andererStandort true true) = .nein ∧
     ambulanzAusgeschlossen false .ja false (.satellit .andererStandort true true) = .ja ∧ ambulanzAusgeschlossen false .nein true (.satellit .andererStandort true true) = .ja ∧ ambulanzAusgeschlossen false .ja true (.satellit .gleicherStandort true true) = .ja ∧ ambulanzAusgeschlossen false .offen true (.satellit .andererStandort true true) = .offen := by decide
 
-/-- **Erstversorgung in der Nacht geschlossen:** nur, wenn im Spital jemand anderer die Notfälle übernimmt. -/
+/-- **Erstversorgung in der Nacht geschlossen:** Eine eigenständige Erstversorgung darf das nur, wenn im Spital jemand anderer die Notfälle übernimmt. -/
 theorem erstversorgung_nachts :
-    erstversorgungDarfSchliessen true true = .ja ∧ erstversorgungDarfSchliessen true false = .nein ∧ erstversorgungDarfSchliessen false true = .offen ∧ erstversorgungDarfSchliessen false false = .nein := by decide
+    erstversorgungDarfSchliessen true true = .ja ∧ erstversorgungDarfSchliessen true false = .nein ∧ erstversorgungDarfSchliessen false true = .offen ∧ erstversorgungDarfSchliessen false false = .offen := by decide
 
 end AustrianLawLean.KAKuG.Betriebsformen

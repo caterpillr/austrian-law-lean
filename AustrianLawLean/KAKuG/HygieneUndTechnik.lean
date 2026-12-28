@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 8a (`NOR40211923`), § 8b (`NOR40010393`), § 8d (`NOR40120527`).
 
-* **Hygiene:** Jede Krankenanstalt braucht einen Arzt, der für die Hygiene zuständig ist. Spitäler mit Betten brauchen zusätzlich eine Hygienefachkraft aus der Pflege und ein Hygieneteam.
+* **Hygiene:** Jede Krankenanstalt braucht einen Arzt, der für die Hygiene zuständig ist, ein Zahnambulatorium kann dafür auch einen Zahnarzt bestellen. Spitäler mit Betten brauchen zusätzlich eine Hygienefachkraft aus der Pflege und ein Hygieneteam.
 * **Infektionen im Spital:** Jede Krankenanstalt muss laufend elektronisch aufzeichnen, welche Infektionen im Haus entstehen (nosokomiale Infektionen). Die Leitung muss daraus Maßnahmen ableiten und umgehend umsetzen lassen.
 * **Daten:** Für diese Überwachung darf das Spital Daten von Patienten pseudonymisiert verarbeiten und anonymisiert weitergeben.
 * **Geräte:** Ein Technischer Sicherheitsbeauftragter prüft regelmäßig Geräte und Anlagen. Seine Bestellung ist dem Land anzuzeigen.
