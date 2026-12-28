@@ -1888,6 +1888,7 @@ FRAGEN_GRUPPE = {
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
     "BPraesStimmabgabe": 7,
     "SchuelerbeihilfeEinkommen": 2,
+    "Schulbegriff": 2,  # AustrianLawLean/Fragen/Schulbegriff.lean (Schülerbeihilfe: Schule, Schüler, Wohnort)
     "KKBBGFoerderung": 2,  # AustrianLawLean/Fragen/KKBBGFoerderung.lean (Förderung, Tagesbetreuung in Kärnten)
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Arbeitsgericht": 2,  # AustrianLawLean/Fragen/Arbeitsgericht.lean (ASGG §§ 7, 9 bis 11a, 24)

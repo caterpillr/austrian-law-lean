@@ -75,6 +75,7 @@
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean",
         "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Schulbegriff.lean",
         "AustrianLawLean/SchBG/Unterrichtsmonate.lean"
       ]
     },
@@ -102,6 +103,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Heimgruende.lean",
         "AustrianLawLean/SchBG/Hoehe.lean",
         "AustrianLawLean/SchBG/Unterrichtsmonate.lean"
       ]
@@ -356,6 +358,19 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SchBG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40197035",
+      "hash": "sha256:29d1b2e55ab5cb1437722b8a1cecb53c54120fe36844d0d9694de486cfa579f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchBG/Schulbegriff.lean"
       ]
     }
   ]

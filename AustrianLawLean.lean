@@ -2470,6 +2470,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulalltag
 import AustrianLawLean.Fragen.SchulAufsteigen
+import AustrianLawLean.Fragen.Schulbegriff
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
@@ -4515,8 +4516,10 @@ import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Einkommen
+import AustrianLawLean.SchBG.Heimgruende
 import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.SchBG.Rueckzahlung
+import AustrianLawLean.SchBG.Schulbegriff
 import AustrianLawLean.SchBG.Unterrichtsmonate
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
