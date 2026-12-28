@@ -28,7 +28,7 @@ open AustrianLawLean.VbgStrG.Maut in
     **Antwort:** Nein. Der Tagestarif darf höchstens 9 % des Jahrestarifs betragen (§ 58c Abs 3 Vorarlberger Straßengesetz). Angenommen ist,
     dass auch die übrigen Zeiträume angeboten werden. -/
 theorem frage_vbg_tageskarte :
-    maengel ⟨2026, 6, 1⟩ false ⟨some 1000, some 1100, none, some 1900, none, some 10000⟩ = some [.zuHoch .tag] := by
+    maengel ⟨2026, 6, 1⟩ .pkw ⟨some 1000, some 1100, none, some 1900, none, some 10000⟩ = some (some [.zuHoch .tag]) := by
   decide
 
 open AustrianLawLean.VbgStrG.Maut in
@@ -37,6 +37,15 @@ open AustrianLawLean.VbgStrG.Maut in
     wenn die Tat nicht nach der Straßenpolizei strafbar ist. -/
 theorem frage_vbg_schwarzfahrt :
     hoechststrafeCent ⟨2026, 6, 1⟩ ⟨.ohneGebuehrBenuetzt, false, false, .landesOderGemeinde, false, false⟩ = some (some 200000) := by
+  decide
+
+open AustrianLawLean.VbgStrG.Maut in
+/-- **Frage:** Darf in Vorarlberg nach dem Straßengesetz eine Maut auf einer öffentlichen Privatstraße verlangt werden, die nur für den
+    Radverkehr gewidmet ist?
+    **Antwort:** Offen nach anderem Recht: Die Mautregeln des Straßengesetzes (§§ 58a bis 58g) gelten dort nicht (§ 30 Abs 2 Vorarlberger
+    Straßengesetz). -/
+theorem frage_vbg_privatstrasse_rad :
+    einhebbar ⟨2026, 6, 1⟩ ⟨.oeffentlichePrivat false, false, false, offen, nein, false⟩ = some none := by
   decide
 
 open AustrianLawLean.VbgStrG.Umgebungslaerm in
@@ -50,7 +59,7 @@ open AustrianLawLean.VbgStrG.Umgebungslaerm in
     **Antwort:** Ja, jede Person, während der Veröffentlichung (§ 56 Abs 2 Vorarlberger Straßengesetz); die Stellungnahme ist beim Beschluss zu
     berücksichtigen (Abs 3). -/
 theorem frage_vbg_stellungnahme :
-    stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 16⟩ ⟨2023, 9, 20⟩ = some true := by
+    stellungnahme .schriftlich ⟨2023, 9, 4⟩ ⟨2023, 10, 16⟩ ⟨2023, 9, 20⟩ = some (some true) := by
   decide
 
 open AustrianLawLean.KtnStrG.Umgebungslaerm in

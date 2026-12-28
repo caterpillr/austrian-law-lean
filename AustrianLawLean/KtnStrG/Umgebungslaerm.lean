@@ -33,7 +33,7 @@ RIS-Normsuche vom 28. 12. 2026 in den Rechtssätzen (OGH: `K-StrG § 69`, `§ 70
 ## Geltungsbeginn
 
 §§ 65 bis 68 gelten seit 10. 3. 2017, § 69 Abs 4 in der geltenden Fassung seit 5. 11. 2020 (`ueberpruefungRechtzeitig` unterscheidet).
-Termine aus der Zeit vor 2017 standen schon im Vorgängergesetz; das Modell rechnet sie mit dem Text von 2017.
+Das Vorgängergesetz ist nicht gelesen; Termine vor 2017 rechnet das Modell mit dem Text von 2017.
 
 ## Spannungen
 
@@ -46,13 +46,14 @@ Termine aus der Zeit vor 2017 standen schon im Vorgängergesetz; das Modell rech
 
 ## Befunde
 
-* **Kärnten hat kürzere Planfristen als Vorarlberg:** Der erste Aktionsplan war in Kärnten am 31. 5. 2008 bzw. 31. 5. 2013 fällig, in
+* **Kärnten hat frühere Planfristen als Vorarlberg** (für Hauptverkehrsstraßen): Der erste Aktionsplan war in Kärnten am 31. 5. 2008 bzw. 31. 5. 2013 fällig, in
   Vorarlberg erst am 18. 6. 2008 bzw. 30. 6. 2013 (`kaernten_frueher`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p65/abs1-4: Ziel und Anwendungsbereich (Beschreibung).
 * @nicht-modelliert p66: die Begriffe lit b bis e, h bis k und m bis n (Lärmindizes, Dosis-Wirkung, Bewertung, ruhige Gebiete).
+* Die Festlegung und kartographische Beschreibung der Ballungsräume durch Verordnung (§ 66 lit f, § 71 Abs 1 lit e).
 * @nicht-modelliert p67/abs1: Tageseinteilung und Bewertungsmethoden nach Verordnung.
 * @nicht-modelliert p67/abs3: Ausweisung und Übermittlung durch die Gemeinden.
 * @nicht-modelliert p67/abs4: Zusammenführung durch die Landesregierung.
@@ -121,11 +122,12 @@ theorem nachbarschaft_nie (tag : Datum) (ht : tag.lt ab2017 = false) (g : Geraeu
   rw [ht]
   cases h : g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige <;> simp
 
-/-- **§ 66 lit f**: Ist das Gebiet ein Ballungsraum? Zusammenhängend und städtisch (Wertung), mindestens 1 000 Einwohner je km² und mehr als
-    100 000 Einwohner.
+/-- **§ 66 lit f Satz 1**: Erfüllt das Gebiet den Begriff Ballungsraum? Tatsächlich zusammenhängend und von städtischem Charakter (je
+    eine Wertung), mindestens 1 000 Einwohner je km² und mehr als 100 000 Einwohner. Die Festlegung durch Verordnung ist nicht geprüft.
     @key 20000303/p66 -/
-def ballungsraum (stichtag : Datum) (staedtisch : Wertung) (einwohnerJeKm2 einwohner : Nat) : Option Wertung :=
-  seit stichtag (Wertung.und staedtisch (Wertung.ofBool (decide (1000 ≤ einwohnerJeKm2) && decide (100000 < einwohner))))
+def ballungsraum (stichtag : Datum) (zusammenhaengend staedtisch : Wertung) (einwohnerJeKm2 einwohner : Nat) : Option Wertung :=
+  seit stichtag (Wertung.und (Wertung.und zusammenhaengend staedtisch)
+    (Wertung.ofBool (decide (1000 ≤ einwohnerJeKm2) && decide (100000 < einwohner))))
 
 /-- **§ 66 lit g**: Hauptverkehrsstraße? Öffentliche Straße im Sinne des § 3 Abs 1 mit mehr als drei Millionen Kraftfahrzeugen im Jahr.
     @key 20000303/p66 -/
@@ -170,20 +172,22 @@ def planTermin : Gruppe → Datum
 /-- **§ 69 Abs 1 und 2**: Liegt der erste Aktionsplan rechtzeitig vor? -/
 def planRechtzeitig (k : Fristkalender) (g : Gruppe) (tag : Datum) : Wertung := bisSpaetestens k (planTermin g) tag
 
-/-- **Kärnten hat für jeden ersten Plan weniger Zeit als Vorarlberg.** -/
+/-- **Der erste Plan für Hauptverkehrsstraßen war in Kärnten früher fällig als in Vorarlberg** (verglichen sind die Endtermine). -/
 theorem kaernten_frueher :
     (planTermin .ueberSechs).lt (AustrianLawLean.VbgStrG.Umgebungslaerm.planTermin .ueberSechs) = true ∧
       (planTermin .alle).lt (AustrianLawLean.VbgStrG.Umgebungslaerm.planTermin .ueberDrei) = true := by decide
 
 /-! ## Überprüfung (§ 69 Abs 4) und Maßnahmen (Abs 5 und 6) -/
 
-/-- **§ 69 Abs 4**: Ist die Überprüfung am `tag` noch rechtzeitig? Spätestens fünf Jahre nach `anker`, dem Tag der Erstellung (bis
-    4. 11. 2020) oder der Genehmigung (seither, Art 8 Abs 5 der Richtlinie). Die Fassung richtet sich nach dem `anker` (**Lesart**: Für
-    ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht). `none` vor dem 10. 3. 2017. Eine bedeutsame
-    Entwicklung kann eine frühere Überprüfung verlangen (nicht Teil dieser Funktion).
+/-- **§ 69 Abs 4**: Ist die `n`-te Überprüfung am `tag` noch rechtzeitig? Spätestens `5 · n` Jahre nach `anker`, dem Tag der Erstellung
+    (bis 4. 11. 2020) oder der Genehmigung (seither, Art 8 Abs 5 der Richtlinie). Die Fassung richtet sich nach dem `anker` (**Lesart**:
+    Für ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht; die Schritte zählen ab dem `anker`). `none`
+    für `n = 0` oder wenn die Überprüfung vor dem 10. 3. 2017 fällig war. Eine bedeutsame Entwicklung kann eine frühere Überprüfung
+    verlangen (nicht Teil dieser Funktion).
     @key 20000303/p69/abs4 -/
-def ueberpruefungRechtzeitig (k : Fristkalender) (anker tag : Datum) : Option Wertung :=
-  if anker.lt ⟨2017, 3, 10⟩ then none else some (bisSpaetestens k (anker.plusJahre 5) tag)
+def ueberpruefungRechtzeitig (k : Fristkalender) (anker : Datum) (n : Nat) (tag : Datum) : Option Wertung :=
+  let faellig := anker.plusJahre (5 * n)
+  if n == 0 || faellig.lt ab2017 then none else some (bisSpaetestens k faellig tag)
 
 /-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn schädliche Auswirkungen auf die Gesundheit möglich sind, eine
     unzumutbare Belästigung möglich ist oder die Einhaltung geltender Grenzwerte nicht gewährleistet erscheint.
@@ -207,8 +211,9 @@ example : umgebungslaerm tag2023 { musterLaerm with ausnahme := .arbeitsplatz } 
 example : umgebungslaerm tag2023 { musterLaerm with ausnahme := .nachbarschaft } = some .nein := nachbarschaft_nie _ (by decide) _
 example : umgebungslaerm ⟨2017, 3, 9⟩ musterLaerm = none := by decide
 
-example : ballungsraum tag2023 .ja 1000 100001 = some .ja ∧ ballungsraum tag2023 .ja 999 100001 = some .nein ∧
-    ballungsraum tag2023 .ja 1000 100000 = some .nein ∧ ballungsraum tag2023 .offen 1000 100001 = some .offen := by decide
+example : ballungsraum tag2023 .ja .ja 1000 100001 = some .ja ∧ ballungsraum tag2023 .ja .ja 999 100001 = some .nein ∧
+    ballungsraum tag2023 .ja .ja 1000 100000 = some .nein ∧ ballungsraum tag2023 .ja .offen 1000 100001 = some .offen ∧
+    ballungsraum tag2023 .nein .ja 1000 100001 = some .nein := by decide
 example : hauptverkehrsstrasse tag2023 true 3000001 = some true ∧ hauptverkehrsstrasse tag2023 true 3000000 = some false ∧
     hauptverkehrsstrasse tag2023 false 5000000 = some false ∧ hauptverkehrsstrasse ⟨2016, 1, 1⟩ true 5000000 = none := by decide
 
@@ -222,9 +227,10 @@ example : planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 10⟩ = .
 example : planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 2⟩ = .offen ∧
     planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 3⟩ = .nein := by decide
 
-example : ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ ⟨2023, 6, 1⟩ = some .ja ∧
-    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ ⟨2023, 6, 5⟩ = some .nein ∧
-    ueberpruefungRechtzeitig (argKalender .offen) ⟨2016, 6, 1⟩ ⟨2021, 6, 1⟩ = none := by decide
+example : ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2023, 6, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2023, 6, 5⟩ = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2013, 6, 1⟩ 2 ⟨2023, 6, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2011, 6, 1⟩ 1 ⟨2016, 6, 1⟩ = none := by decide
 
 example : massnahmenVorzusehen tag2023 .nein .nein .ja = some .ja ∧ massnahmenVorzusehen tag2023 .nein .nein .nein = some .nein ∧
     massnahmenVorzusehen tag2023 .nein .offen .nein = some .offen := by decide
