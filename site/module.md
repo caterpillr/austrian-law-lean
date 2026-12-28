@@ -931,6 +931,10 @@
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldLSG/Draussen.lean`](AustrianLawLean/BgldLSG/Draussen.lean) | Lärm (§ 3), Betteln (§ 5) und Verordnungen (§ 6) im Bgld. LSG | `bgld_stilles_betteln` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
+| [`BgldLTWO/Mandate.lean`](AustrianLawLean/BgldLTWO/Mandate.lean) | §§ 3, 75 bis 86 LTWO Burgenland: Wahlkreismandate, Wahlzahl, vier Prozent, Restmandate, Vorzugsstimmen, Einspruch | `restmandat_bleibt`, `vierProzent_grenze` |
+| [`BgldLTWO/Stimme.lean`](AustrianLawLean/BgldLTWO/Stimme.lean) | §§ 54c, 60 bis 62 LTWO Burgenland: Briefwahl, Vorzugsstimmen, gültige Stimme, mehrere Stimmzettel | `vorzugsstimme_schlaegt_kreuz`, `ohne_vorzug` |
+| [`BgldLTWO/Verzeichnis.lean`](AustrianLawLean/BgldLTWO/Verzeichnis.lean) | §§ 1, 21, 25 bis 29, 88 LTWO Burgenland: Stichtag, Auflage des Wählerverzeichnisses, Berichtigung, Beschwerde | `auflage_beispiel`, `antragsberechtigt_gdw` |
+| [`BgldLTWO/Vorschlag.lean`](AustrianLawLean/BgldLTWO/Vorschlag.lean) | §§ 35, 37 bis 41, 81 LTWO Burgenland: Fristen, Unterstützungen, Listenlängen, Zurückziehung | `unterstuetzt_mono`, `erklaerungstag_samstag` |
 | [`BgldLTWO/Wahlrecht.lean`](AustrianLawLean/BgldLTWO/Wahlrecht.lean) | §§ 20, 22, 24 LTWO Burgenland (Wahlrecht, Wohnsitz) | `weiterer_wohnsitz_reicht`, `ferienwohnung_reicht_nicht` |
 | [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal`, `bgld_angezeigt_ab_2027` |
 | [`BgldRDG/Kosten.lean`](AustrianLawLean/BgldRDG/Kosten.lean) | § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang` (beide liest die Definition ab) |

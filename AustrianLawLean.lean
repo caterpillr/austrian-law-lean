@@ -926,6 +926,10 @@ import AustrianLawLean.BgldLBG.Grab
 import AustrianLawLean.BgldLBG.Strafen
 import AustrianLawLean.BgldLSG.Draussen
 import AustrianLawLean.BgldLSG.Hundehaltung
+import AustrianLawLean.BgldLTWO.Mandate
+import AustrianLawLean.BgldLTWO.Stimme
+import AustrianLawLean.BgldLTWO.Verzeichnis
+import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldRDG.Kosten
@@ -2294,6 +2298,7 @@ import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.LandesVergaberechtsschutz
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtagswahl
+import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
@@ -5888,6 +5893,7 @@ import AustrianLawLean.WAG.Kosten
 import AustrianLawLean.WAG.Kundeneinstufung
 import AustrianLawLean.WAG.Strafen
 import AustrianLawLean.Wahlen.DiagrammGemeinde
+import AustrianLawLean.Wahlen.Stichzeit
 import AustrianLawLean.Wahlen.Uebersicht
 import AustrianLawLean.Wahlen.Waehler
 import AustrianLawLean.Wahlen.Wahlkarte

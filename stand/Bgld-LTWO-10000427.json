@@ -74,6 +74,415 @@
       "dateien": [
         "AustrianLawLean/Wahlen/Wahlkarte.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40026873",
+      "hash": "sha256:7b5da6fb8522efcc3405326224294945195b7b25c5589c29980d6ad30197c800",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LBG40005519",
+      "hash": "sha256:8e4c3ca96e7df58c9175e9f598dd23e8f4822ecb3fee7e64a297efc352f78de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LBG40000968",
+      "hash": "sha256:749211e5109e6c86ccbad09ddbe72f0c77bf14c5ea4ada19f4bb56eb69397c0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LBG40024401",
+      "hash": "sha256:bbf24ece217bfe6e9cc69e8a48f3fa058ee231bbee51813f07b669ff0a35fcfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LBG40005520",
+      "hash": "sha256:094776f42289a7ae54458b36bc5869609963c3adcedbc8b930171614d7018733",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LBG40000969",
+      "hash": "sha256:f73c5e1727752ec374965e0f9d42880a28f20e897c22c14d963e6b74590154ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LBG40024403",
+      "hash": "sha256:10234dffad20ce9be78c940772e99f3152ad8ab8fe98dc1906d402992fddc83f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LBG40024404",
+      "hash": "sha256:342e71c91b52d42bbc2f40de2a2f2ffef1975b49866fcb0b188ee74db2e50cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LBG40000970",
+      "hash": "sha256:ef661934520a84a20cd68da44e3a7330d9eb2b3f2b7afe43d1c501383c29289d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LBG12005884",
+      "hash": "sha256:3034f5944d279edd988bc15f8c4357cd14903858f190a3bc04de33ff5673725d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LBG40024405",
+      "hash": "sha256:f720248a1915a53fe8b5bc0b5e4073cb5dc74c86d40fc521789cdb66fc7ae739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Mandate.lean",
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean",
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean",
+        "AustrianLawLean/Wahlen/Stichzeit.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "54c",
+      "dokumentnummer": "LBG40026903",
+      "hash": "sha256:720d4dcec6ea7e8bae86baa4e145da64c7d4e15eb00670656c7d1421dbd266ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Stimme.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LBG40009985",
+      "hash": "sha256:4ce65a95fdf3e10dd6e1d45753da93cea46e68a7cbefdf6b2549336b9929909a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Stimme.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LBG40024393",
+      "hash": "sha256:d44c0ede2732a36e8d7132bb0ef212f8ac19d09663d866014ee6948604a18f5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Stimme.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LBG40009987",
+      "hash": "sha256:f37d9a15490424de37016044e24f6be886e11d9228e20bd5abec547cd48e3379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Stimme.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12005800",
+      "hash": "sha256:d4c838a0e200f1f92bdeb87181dafc99e74d5c55f171f645a2c989d864a972e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40026884",
+      "hash": "sha256:745fe15478aef01968b7c92dbb7f40fa7ea2b162139b4f9c35b1c5aecd7deec5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40026887",
+      "hash": "sha256:bfa26d1c8219cf32719840d2ae640805e844f6e56613563f892cfc348928e02f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40026888",
+      "hash": "sha256:25d5e0eef1216f4ac9e0726b63cb180865bba20f02e4fec9f264461b80e8fec6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40028396",
+      "hash": "sha256:1ac57ac1cbcecceff17b1e3f5620b191d5fbc8173f76500430f9c6602d9e909f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40026890",
+      "hash": "sha256:e9e484413c0ffefa3aa8236b533d2d9b9302fb7c90d9f89ae3eaa17fd31e9b71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40024377",
+      "hash": "sha256:b1c65a58d3f8524c1f7ef6f4bc5364b61dccd7f18a54635425c5fbf8c8dd7f16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Verzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40026895",
+      "hash": "sha256:1425c95a8af6048f46d5dae34ba66776c65f90bc9e6b505735cf773d52b03136",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG40005293",
+      "hash": "sha256:e97fe00e4182ff798b21cd3033fd47a5326d5d1b5404d5b25b68e80a2f3c32d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG40024384",
+      "hash": "sha256:fedd1c96220de2a87c60ff2285445da7dcdd35e17b8d096923ce5b51e60ead75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LBG40009976",
+      "hash": "sha256:b54fa470f2a98da418622889bc501c431ff2c40807f978191f1b67fbcaa78a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LBG40024385",
+      "hash": "sha256:396d172617879cce34e4356efd8839e73730995c87742a6316776b1674a20b1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40008299",
+      "hash": "sha256:6f5214327548b617c3533ece61709ef4d10ae6e5c85183b40bfef160877899b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LBG40026907",
+      "hash": "sha256:5676c16d71ca0ef939d95999b3d95b0f0b91ff02d529f03a87607b15663bd335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Vorschlag.lean"
+      ]
     }
   ]
 }
