@@ -411,6 +411,192 @@
       "dateien": [
         "AustrianLawLean/NOeSHAG/Ruhen.lean"
       ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40042699",
+      "hash": "sha256:f421b21d64b67b343e6f2f527320578fe39849082e92bcd8ae481015b3132e9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Zusatzleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40042700",
+      "hash": "sha256:4301412442030d7ce1613de45204d6f7bb9e7ff0b8a5fa9624286bdf3b7a112b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Zusatzleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40042701",
+      "hash": "sha256:b79e92e9e4c368d7f78d501412fda7e6fdfd91b6ddc2e9ce68968203b9949159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Zusatzleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40052376",
+      "hash": "sha256:e4110901c4e7455b91f3f9706737341ca4fab72aa417ec7a6362a649d699a349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40042706",
+      "hash": "sha256:53a472c5ff5f140637de4ecbf39b2982b3c4ca89ffc5c38aaa512fee23d4e8a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40042708",
+      "hash": "sha256:a087543efbce2916ae4e47752a4050df3f221e40eb75d828b95695e6785d8fcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40042720",
+      "hash": "sha256:dcfe7d6baf3e3d60276e2ae6f03dd1b738c3c540a76c06f2cb20046f37b922be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40042721",
+      "hash": "sha256:6a27fb8044466c2371e62192f72b8a1d87d0548d6ff2c04bfa51e8d9ebfe6263",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40042722",
+      "hash": "sha256:55bd9c87e1161ab1fec213102e745107bf64b8ec1f6ebdcd64958682ae184277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LNO40042723",
+      "hash": "sha256:db72e6cd8f347eaa70529c1fbad0251ebab24b3e49232a18ff2646bcec9896b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LNO40042724",
+      "hash": "sha256:b95a9af0b5122432a86a42278593b968c6e4b0f3d262ad8d3a17f7d884d75689",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LNO40042725",
+      "hash": "sha256:c35c91f47c8b6bdb6de83cb66b4ef1aa5356cb467e71a1ac900ea01808960ab2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Kostentragung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ SAG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Zusatzleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ SAG §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
     }
   ]
 }
