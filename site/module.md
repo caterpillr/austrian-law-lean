@@ -1026,6 +1026,7 @@
 | [`BgldStrG/Gueterweg.lean`](AustrianLawLean/BgldStrG/Gueterweg.lean) | §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `genehmigt_nach_fristablauf`, `beschluss_braucht_drittel` |
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
+| [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7, 8, 9, 15, 21, 22 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze` |
 | [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
@@ -4418,6 +4419,7 @@
 | [`StmkVAG/Verfahren.lean`](AustrianLawLean/StmkVAG/Verfahren.lean) | §§ 8, 9, 10, 11, 15, 16, 18, 20, 23 Stmk. Veranstaltungsgesetz 2012 | `bewilligungsfiktion`, `verspaetet_ist_anzeige`, `laerm_grenzen`, `zustaendigkeit_grenze` |
 | [`StmkVergRSG/Gebuehren.lean`](AustrianLawLean/StmkVergRSG/Gebuehren.lean) | §§ 30 bis 32 StVergRG 2018: Gebührenpflicht, Ersatz, Mutwillensstrafe in allen Verfahren | `stmk_mutwillen_ohne_verfahrensart` |
 | [`StmkVergRSG/Nachpruefung.lean`](AustrianLawLean/StmkVergRSG/Nachpruefung.lean) | § 6 Abs 1 und 2, § 11 Abs 1 und 2 StVergRG 2018: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist zwei Monate, sechs Wochen bei Dringlichkeit | `stmk_sechs_wochen_nur_dringlich` |
+| [`StmkVolksrechteG/Volksrechte.lean`](AustrianLawLean/StmkVolksrechteG/Volksrechte.lean) | §§ 14, 16, 18, 20, 40, 52, 55, 59, 63, 70 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_nein` |
 | [`StmkWFG/Beguenstigte.lean`](AustrianLawLean/StmkWFG/Beguenstigte.lean) | § 2 Z 9, 12, 13 und § 35 Abs 2 Stmk WFG 1993 samt Einkommensgrenzen der Verordnungen | `lesarten_unterscheiden_stmk_wfg`, `ab_fuenf_stufen_keine_foerderung`, `angefangene_stufe_offen` |
 | [`StmkWFG/Eigentum.lean`](AustrianLawLean/StmkWFG/Eigentum.lean) | § 53 Stmk WFG 1993 | `verbot_bei_rueckzahlbar`, `kein_zustimmungsbedarf_von_todes_wegen`, `loeschung_nicht_am_jahrestag` |
 | [`StmkWFG/Foerderungsarten.lean`](AustrianLawLean/StmkWFG/Foerderungsarten.lean) | §§ 10, 11, 15, 16, 27–30, 38–39a, 42–44 Stmk WFG 1993 | `buergschaft_hoechstens_verbuergt`, `fuenfter_abschnitt_nur_ein_jahr` |
