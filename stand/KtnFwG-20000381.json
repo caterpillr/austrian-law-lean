@@ -46,7 +46,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean",
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
       ],
       "notiz": "Abs 1: aktive Mitgliedschaft endet mit Ablauf des Jahres des 65. Lebensjahres",
       "land": "Kärnten"
@@ -76,6 +77,7 @@
       "hash_stand": "2026-12-25",
       "land": "Kärnten",
       "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean",
         "AustrianLawLean/KtnFwG/Mitglieder.lean"
       ]
     },
@@ -90,6 +92,7 @@
       "hash_stand": "2026-12-25",
       "land": "Kärnten",
       "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean",
         "AustrianLawLean/KtnFwG/Mitglieder.lean"
       ]
     },
@@ -118,8 +121,23 @@
       "hash_stand": "2026-12-25",
       "land": "Kärnten",
       "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean",
         "AustrianLawLean/KtnFwG/Mitglieder.lean"
       ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LKT40020532",
+      "hash": "sha256:19d9b177cee6d42b48fe2ee485fcf70991f06dd77b0c49b7059bc85c8effe027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
+      ],
+      "land": "Kärnten"
     },
     {
       "kurz": "KtnFwG",
@@ -160,6 +178,7 @@
       "hash_stand": "2026-12-25",
       "land": "Kärnten",
       "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean",
         "AustrianLawLean/KtnFwG/Mitglieder.lean"
       ]
     },
@@ -203,6 +222,62 @@
       "land": "Kärnten",
       "dateien": [
         "AustrianLawLean/KtnFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LKT40020533",
+      "hash": "sha256:7707460cf9c04b42f985cf6e6b5128aad5be3b9c9c237da2be3d1225ca4dac64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LKT40020534",
+      "hash": "sha256:09e9c50f932457e50c3d463935ef2ba84499f7b712f01c8f2c79c2a660624a0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LKT40020535",
+      "hash": "sha256:7e93f1416abbfa2609427afb39e1cd018cb622af811ee90ae028224897a2d050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LKT40015575",
+      "hash": "sha256:13a9f5f442a6b0fa5c389b8c40ea3b776730073518b919f771b38a3462916209",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
       ]
     }
   ]

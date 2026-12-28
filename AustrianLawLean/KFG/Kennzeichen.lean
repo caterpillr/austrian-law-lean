@@ -4,12 +4,14 @@ import AustrianLawLean.AVG.Fristen
 # Kennzeichen, Wunschkennzeichen, Wechselkennzeichen und Kennzeichentafeln (§§ 48, 48a, 49 KFG)
 
 Fassung: RIS, geltende Fassung am 6. Dezember 2026. KFG 1967 § 48 (`NOR40279588`, ab 30. Juli 2026),
-§ 48a (`NOR40277029`), § 49 (`NOR40277030`), § 3 (`NOR40251887`), § 132 (`NOR40279611`);
-Kraftfahrgesetz-Durchführungsverordnung 1967 (KDV) § 26 (`NOR40267383`). Die Fassung von § 48 vor
+§ 48a (`NOR40277029`), § 49 (`NOR40277030`). Die Fassung von § 48 vor
 BGBl. I Nr. 79/2026 (Dokumentnummer `NOR40263451`, Stand 1. März 2026) dient zum Vergleich. Für § 48a
 und § 49 hat die Abfrage mit Datum 1. Juli 2027 dieselben Dokumentnummern geliefert (keine angekündigte
 Änderung); die Fassungen vor dem 24. April 2026 unterscheiden sich nur in der Bezeichnung des
 zuständigen Ministeriums.
+
+Außerdem nur für einzelne Sätze zitiert: § 3 (`NOR40251887`), § 132 Abs 30 (`NOR40279604`) und § 26 der
+Kraftfahrgesetz-Durchführungsverordnung 1967 (KDV, `NOR40267383`).
 
 Zitate:
 * **§ 48 Abs 1 Satz 1 KFG:** „Für jedes Kraftfahrzeug und jeden Anhänger ist, unbeschadet der
@@ -215,6 +217,31 @@ Rechtsprechung); das Modell kennt die Liste nicht.
   EU-Tafel nach Abs 4a und 4b außer der Abholfrist.
 * Deckkennzeichen im Einzelnen (Verwendungsbereiche der Z 1 bis 3, Abs 1a und 1b: ausländische
   Polizei- und Zollfahrzeuge), die Erlöschensgründe von Zulassung und Abmeldung (siehe `KFG/Zulassung`).
+* @nicht-modelliert 10011384/p48/abs1/satz1: Jedes Fahrzeug bekommt bei der Zulassung ein eigenes Kennzeichen.
+* @nicht-modelliert 10011384/p48/abs1/satz2: Deckkennzeichen für bestimmte Fahrzeuge.
+* @nicht-modelliert 10011384/p48/abs1/z1: Fahrzeuge hoher Amtsträger.
+* @nicht-modelliert 10011384/p48/abs1/z2: Fahrzeuge von Polizei, Finanz, Justizwache und Heer.
+* @nicht-modelliert 10011384/p48/abs1/z3: Fahrzeuge ausländischer Missionschefs.
+* @nicht-modelliert 10011384/p48/abs1a: Deckkennzeichen für ausländische Polizei.
+* @nicht-modelliert 10011384/p48/abs1b: Deckkennzeichen für ausländischen Zoll.
+* @nicht-modelliert 10011384/p48/abs3: Probefahrtkennzeichen, siehe `KFG.Probefahrten`.
+* @nicht-modelliert 10011384/p48/abs4: Aufbau des Kennzeichens aus Behörde und Vormerkzeichen.
+* @nicht-modelliert 10011384/p48/abs5: Verordnung über Behördenkürzel und Serien.
+* @nicht-modelliert 10011384/p48a/abs1: Das Vormerkzeichen ist frei wählbar.
+* @nicht-modelliert 10011384/p48a/abs2/s1: Verordnung über anstößige Kombinationen.
+* @nicht-modelliert 10011384/p48a/abs3/satz2: Die Behörde überweist die Abgabe an den Fonds, siehe `KFG.Beiraete`.
+* @nicht-modelliert 10011384/p48a/abs3/satz4: Zahlung vor der Ausgabe der Tafeln nachweisen.
+* @nicht-modelliert 10011384/p48a/abs4/satz2: Wer den Kostenbeitrag bekommt.
+* @nicht-modelliert 10011384/p48a/abs5: Wunschkennzeichen auch bei aufrechter Zulassung.
+* @nicht-modelliert 10011384/p48a/abs6: Die Behörde darf Dritte beauftragen.
+* @nicht-modelliert 10011384/p48a/abs7: Das Recht ist nicht übertragbar und gilt nur im Bereich der Behörde.
+* @nicht-modelliert 10011384/p48a/abs7a: Vorzeitiger Verzicht.
+* @nicht-modelliert 10011384/p48a/abs8/satz2: Vorrecht auf neuerliche Zuweisung.
+* @nicht-modelliert 10011384/p48a/abs8/satz5: Eine Abmeldung lässt das Recht unberührt.
+* @nicht-modelliert 10011384/p48a/abs8/satz6: Abgegebene Tafeln werden auf Antrag sechs Monate aufbewahrt.
+* @nicht-modelliert 10011384/p48a/abs8a/satz4: Der Versicherer überweist die Abgabe an den Fonds.
+* @nicht-modelliert 10011384/p48a/abs8b: Tafeln mit erloschenem Wunschkennzeichen sind zurückzugeben.
+* @nicht-modelliert 10011384/p48a/abs9: Erledigungen ohne Unterschrift.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -242,7 +269,8 @@ def laengeOk (hauptstadtOderWien : Bool) (n : Nat) : Bool :=
 /-- § 26 Abs 6 Z 3 lit a, d bis f, Z 4 und 5 KDV für den Regelfall: Das Vormerkzeichen besteht aus einem
     Buchstabenblock, dem ein Ziffernblock folgt (beginnt mit Buchstaben, endet mit Ziffern, jeder Block
     geschlossen, mindestens ein Buchstabe und eine Ziffer), mit passender Länge und ohne 0 an erster
-    Stelle des Ziffernblocks. -/
+    Stelle des Ziffernblocks.
+    * @key 10011384/p48a/abs2/lita -/
 def formRichtig (hauptstadtOderWien : Bool) (s : List Char) : Bool :=
   let ziffernblock := s.dropWhile istBuchstabe
   laengeOk hauptstadtOderWien s.length && !(s.takeWhile istBuchstabe).isEmpty &&
@@ -305,7 +333,8 @@ structure Anstoss where
 def anstoessigWortlaut (a : Anstoss) : Bool := a.buchstaben || a.kombination
 
 /-- § 48a Abs 2 lit d KFG nach VwGH Ro 2023/11/0016 (`.J03`): Auch Ziffernkombinationen allein sind
-    erfasst. -/
+    erfasst.
+    * @key 10011384/p48a/abs2/litd -/
 def anstoessig (a : Anstoss) : Bool := anstoessigWortlaut a || a.ziffern
 
 /-- Spannung: Eine anstößige reine Ziffernkombination („88“) ist nach dem Wortlaut kein Hindernis, nach
@@ -351,7 +380,12 @@ structure Antrag where
   anstoss : Anstoss := {}
   deriving DecidableEq, Repr
 
-/-- § 48a Abs 2 KFG: Die Mängel des Antrags. -/
+/-- § 48a Abs 2 KFG: Die Mängel des Antrags.
+    * @key 10011384/p48a/abs2/satz1
+    * @key 10011384/p48a/abs2/lita
+    * @key 10011384/p48a/abs2/litb
+    * @key 10011384/p48a/abs2/litc
+    * @key 10011384/p48a/abs2/litd -/
 def maengel (a : Antrag) : List Mangel :=
   (if a.formRichtig then [] else [.form]) ++
   (if a.schonZugewiesen then [.schonZugewiesen] else []) ++
@@ -379,10 +413,14 @@ theorem zuweisung_beispiele :
 
 /-! ## Abgabe und Kostenbeitrag (§ 48a Abs 3, 4, 8a) -/
 
-/-- § 48a Abs 3 Satz 1 und Abs 8a Satz 2 KFG: Abgabe (Verkehrssicherheitsbeitrag), 200 Euro in Cent. -/
+/-- § 48a Abs 3 Satz 1 und Abs 8a Satz 2 KFG: Abgabe (Verkehrssicherheitsbeitrag), 200 Euro in Cent.
+    * @key 10011384/p48a/abs3/satz1
+    * @key 10011384/p48a/abs8a/satz2 -/
 def abgabeCent : Nat := 20000
 
-/-- § 48a Abs 4 Satz 1 und Abs 8a Satz 5 KFG: Kostenbeitrag für die Administration, 14 Euro in Cent. -/
+/-- § 48a Abs 4 Satz 1 und Abs 8a Satz 5 KFG: Kostenbeitrag für die Administration, 14 Euro in Cent.
+    * @key 10011384/p48a/abs4/satz1
+    * @key 10011384/p48a/abs8a/satz5 -/
 def kostenbeitragCent : Nat := 1400
 
 /-- Gesamtkosten der Zuweisung oder Reservierung (Abs 3 und 4). -/
@@ -398,7 +436,7 @@ inductive Ausgang where
   /-- Antrag abgewiesen (Abs 3 Satz 3). -/
   | abgewiesen
   /-- Antrag zurückgezogen (Abs 3 Satz 3). Der Antrag auf Reservierung, der wegen unterbliebener Einzahlung
-      binnen vier Wochen „als zurückgezogen“ gilt (Abs 3 Satz 6), gehört nicht hierher: Es wurde nichts
+      binnen vier Wochen „als zurückgezogen“ gilt (Abs 3 Satz 5), gehört nicht hierher: Es wurde nichts
       eingezahlt, also ist nichts zurückzuzahlen. -/
   | zurueckgezogen
   /-- Reservierung nicht in Anspruch genommen und nach fünf Jahren erloschen (Abs 8 Satz 3 und 4). -/
@@ -406,7 +444,9 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 48a Abs 3 Satz 3 und Abs 8 Satz 4 KFG: Rückzuzahlende Abgabe in Cent, wenn sie eingezahlt war. Der
-    Wortlaut nennt nur die Abgabe; vom Kostenbeitrag steht nichts, das Modell zahlt ihn nicht zurück. -/
+    Wortlaut nennt nur die Abgabe; vom Kostenbeitrag steht nichts, das Modell zahlt ihn nicht zurück.
+    * @key 10011384/p48a/abs3/satz3
+    * @key 10011384/p48a/abs8/satz4 -/
 def rueckzahlung : Ausgang → Nat
   | .zugewiesen => 0
   | .abgewiesen => abgabeCent
@@ -432,7 +472,8 @@ theorem rueckzahlung_unter_gesamtkosten (a : Ausgang) : rueckzahlung a < zuweisu
 /-- § 48a Abs 8 Satz 1 KFG: Letzter Tag des Rechts nach der n-ten Verlängerung (n = 0: erste Laufzeit):
     15 Jahre je Laufzeit, bezogen auf den Jahrestag der ersten Zuweisung (Abs 8a Satz 1); `erste` ist der Tag
     der ersten Zuweisung, im Fall vorangegangener Reservierung der Tag der Bekanntgabe der Reservierung
-    (Abs 8 Satz 1 und Abs 8a Satz 1). -/
+    (Abs 8 Satz 1 und Abs 8a Satz 1).
+    * @key 10011384/p48a/abs8/satz1 -/
 def rechtEnde (erste : Datum) (verlaengerungen : Nat) : Tag :=
   (plusJahre erste (15 * (verlaengerungen + 1))).toTag
 
@@ -441,7 +482,8 @@ def verlaengerungFruehestens (erste : Datum) (verlaengerungen : Nat) : Tag :=
   (plusMonate erste (12 * 15 * (verlaengerungen + 1) - 6)).toTag
 
 /-- § 48a Abs 8a Satz 1 KFG: Kann der Antrag an diesem Tag gestellt werden? Frühestens sechs Monate vor
-    dem Erlöschen, spätestens am letzten Tag des Rechts (Annahme). -/
+    dem Erlöschen, spätestens am letzten Tag des Rechts (Annahme).
+    * @key 10011384/p48a/abs8a/satz1 -/
 def verlaengerungsantragZeitgerecht (erste : Datum) (verlaengerungen : Nat) (antrag : Tag) : Bool :=
   decide (verlaengerungFruehestens erste verlaengerungen ≤ antrag) &&
     decide (antrag ≤ rechtEnde erste verlaengerungen)
@@ -470,19 +512,21 @@ theorem antrag_nie_nach_ende (erste : Datum) (n : Nat) (t : Tag)
   simp only [verlaengerungsantragZeitgerecht, Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.2
 
-/-- § 48a Abs 3 Satz 6 KFG: Letzter Tag für die Zahlung der Abgabe nach Bekanntgabe der Reservierung:
+/-- § 48a Abs 3 Satz 5 KFG: Letzter Tag für die Zahlung der Abgabe nach Bekanntgabe der Reservierung:
     vier Wochen, im Modell 28 Tage. -/
 def zahlungsfristEnde (bekanntgabe : Datum) : Tag := bekanntgabe.toTag + 28
 
-/-- § 48a Abs 3 Satz 6 KFG: Gilt der Antrag auf Reservierung als zurückgezogen? Wenn nicht binnen vier
-    Wochen gezahlt wurde (`none`: gar nicht). -/
+/-- § 48a Abs 3 Satz 5 KFG: Gilt der Antrag auf Reservierung als zurückgezogen? Wenn nicht binnen vier
+    Wochen gezahlt wurde (`none`: gar nicht).
+    * @key 10011384/p48a/abs3/satz5 -/
 def reservierungGilt (bekanntgabe : Datum) (zahlung : Option Tag) : Bool :=
   match zahlung with
   | none => false
   | some z => decide (z ≤ zahlungsfristEnde bekanntgabe)
 
 /-- § 48a Abs 8 Satz 3 KFG: Letzter Tag der nicht in Anspruch genommenen Reservierung: fünf Jahre ab
-    Bekanntgabe. -/
+    Bekanntgabe.
+    * @key 10011384/p48a/abs8/satz3 -/
 def reservierungEnde (bekanntgabe : Datum) : Tag := (plusJahre bekanntgabe 5).toTag
 
 /-- Beispiele: Bekanntgabe am 1. Dezember 2026: Zahlung bis 29. Dezember 2026 genügt, am 30. nicht; die
@@ -506,7 +550,10 @@ inductive Verlaengerung where
 
 /-- § 48a Abs 8a und § 132 Abs 30 KFG: Entscheidung über den Verlängerungsantrag. Ein vor der Novelle
     BGBl. I Nr. 72/2015 zugewiesenes Wunschkennzeichen, das nach neuem Recht anstößig ist, wird nicht
-    verlängert. -/
+    verlängert.
+    * @key 10011384/p48a/abs8a/satz3
+    * @key 10011384/p132/abs30/satz2
+    * @key 10011384/p132/abs30/satz3 -/
 def verlaengerungEntscheidung (erste : Datum) (n : Nat) (antrag : Tag) (vorNovelle72 : Bool)
     (a : Anstoss) : Verlaengerung :=
   if !verlaengerungsantragZeitgerecht erste n antrag then .nichtZeitgerecht
@@ -545,7 +592,8 @@ def wechselfaehig : Obergruppe → Bool
 
 /-- § 48 Abs 2 Satz 1 KFG: Ist auf Antrag ein Wechselkennzeichen zuzuweisen? Für je zwei oder drei
     Fahrzeuge desselben Antragstellers, alle in derselben wechselfähigen Obergruppe, mit Tafeln desselben
-    Formats und derselben Ausgestaltung. Die Zahl und die Obergruppen nimmt der Aufrufer als Liste. -/
+    Formats und derselben Ausgestaltung. Die Zahl und die Obergruppen nimmt der Aufrufer als Liste.
+    * @key 10011384/p48/abs2/satz1 -/
 def wechselkennzeichenZuzuweisen (fahrzeuge : List Obergruppe) (tafelnGleich : Bool) : Bool :=
   decide (fahrzeuge.length = 2 ∨ fahrzeuge.length = 3) &&
     (match fahrzeuge with
@@ -554,7 +602,8 @@ def wechselkennzeichenZuzuweisen (fahrzeuge : List Obergruppe) (tafelnGleich : B
     tafelnGleich
 
 /-- § 48 Abs 2 Satz 2 KFG: Das Wechselkennzeichen darf zur selben Zeit nur auf einem Fahrzeug geführt
-    werden. `fahrzeugeMitTafel` ist die Zahl der Fahrzeuge, die es gerade führen. -/
+    werden. `fahrzeugeMitTafel` ist die Zahl der Fahrzeuge, die es gerade führen.
+    * @key 10011384/p48/abs2/satz2 -/
 def wechselGleichzeitig (fahrzeugeMitTafel : Nat) : Bool := decide (fahrzeugeMitTafel ≤ 1)
 
 /-- Beispiele: zwei Pkw oder ein Pkw, ein Motorrad geht nicht (andere Obergruppe), vier Fahrzeuge nicht,
@@ -663,7 +712,8 @@ inductive Bereich where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 48 Abs 1 letzter Satz KFG: Dürfen mehrere Deckkennzeichen pro Fahrzeug zugewiesen werden? -/
+/-- § 48 Abs 1 letzter Satz KFG: Dürfen mehrere Deckkennzeichen pro Fahrzeug zugewiesen werden?
+    * @key 10011384/p48/abs1/s1 -/
 def mehrereDeckkennzeichen : Fassung → Bereich → Bool
   | _, .sicherheitsdienst => true
   | .ab30Juli2026, .militaerpolizeiOderNachrichtendienst => true

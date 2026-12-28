@@ -1,8 +1,17 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ZPO.Prozessfaehigkeit
+
 /-!
 # Arbeitsrechtssachen und örtliche Zuständigkeit (§ 50 Abs 1 und § 4 Abs 1 ASGG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arbeits- und Sozialgerichtsgesetz (Gesetzesnummer 10000813), § 4 (`NOR40214642`) und § 50 (`NOR40214644`). Eine Abfrage mit `--datum 2027-06-01` liefert für § 4 und § 50 dieselben
-Dokumentnummern; geändert ist zum 1. Jänner 2027 nur § 7 ASGG (Sozialrechtssachen, `NOR40279872`; dort in `ASGG.Wohnsitzausland7`).
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0. Arbeits- und Sozialgerichtsgesetz (Gesetzesnummer `10000813`), § 4 (`NOR40214642`) und § 50 (`NOR40214644`). Eine Abfrage mit `--datum 2027-06-01` liefert für § 4 und § 50 dieselben
+Dokumentnummern.
+
+Die alle Ziffern wiedergebenden Funktionen (`arbeitsrechtssache50`, `gerichtsstaende4`, `entsendungsGerichtsstand`) antworten für
+Ziffern, deren Wortlaut später dazugekommen ist, erst ab dem Tag nach § 98 (Z 5a ab 1. Mai 1996, Z 6 und 7 ab 2003, Z 8 ab 2006, Z 9
+ab 2017, Z 1 lit e für Sachverhalte ab 2000); davor `offen`. Vor 2020 hieß die Kasse der Z 8 ‚Gebietskrankenkasse‘ (Fassung vom 31. Dezember 2019).
+
+Zum 1. Jänner 2027 geändert ist nur § 7 ASGG (Sozialrechtssachen, `NOR40279872`; dort in `ASGG.Wohnsitzausland7`).
 
 Dieses Modul gehört zu den Streitigkeiten, die aus dem Dienstnehmerhaftpflichtgesetz (`DHG.Haftung`, `DHG.Rueckgriff`, `DHG.Fristen`) und dem Bauarbeiter-Urlaubs- und Abfertigungsgesetz (`BUAG.Urlaub`, `BUAG.Abfertigung`) entstehen: Wohin gehört der Streit,
 und welches Gericht ist örtlich zuständig? Das ASGG enthält in den gelesenen Bestimmungen (§§ 1, 2, 4, 7, 36 bis 44, 49, 50) keine Frist, die Zuständigkeit ist sein Gegenstand; Fristen stehen im DHG und BUAG (siehe `DHG.Fristen` und `BUAG.Abfertigung`).
@@ -15,6 +24,9 @@ Zitate:
   während des Arbeitsverhältnisses hat oder wo er ihn im Zeitpunkt der Beendigung des Arbeitsverhältnisses hatte, b) das Unternehmen seinen Sitz hat, c) regelmäßig wenigstens ein Teil der Arbeit zu leisten ist oder, sofern das Arbeitsverhältnis beendet ist, zuletzt zu leisten war,
   d) das Entgelt zu zahlen ist oder, sofern das Arbeitsverhältnis beendet ist, zuletzt zu zahlen war oder […]; […] 3. in den Fällen der Z 5 bis 7 nur das Gericht, in dessen Sprengel a) die Bauarbeiter-Urlaubs- und Abfertigungskasse, die Gehaltskasse, die Betriebliche Vorsorgekasse (BV-Kasse)
   oder der gleichartige Leistungsträger ihren Sitz oder b) der Kläger seinen Wohnsitz oder gewöhnlichen Aufenthalt hat; […]“
+
+* **§ 50 Abs 2 ASGG** (`NOR40214644`): „Ferner sind Arbeitsrechtssachen Streitigkeiten über Rechte oder Rechtsverhältnisse, die sich aus dem II., V., VI., VII. oder VIII. Teil des ArbVG (betriebsverfassungsrechtliche Streitigkeiten), oder aus gleichartigen österreichischen Rechtsvorschriften ergeben.“
+* **§ 4 Abs 1 Z 1 lit e ASGG** (`NOR40214642`): „bei grenzüberschreitender Entsendung oder Arbeitskräfteüberlassung aus EWR-Mitgliedstaaten die Arbeit zu leisten ist oder war“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -31,8 +43,11 @@ Zahlen: keine; kein Praxisfall.
 
 ## Annahmen (Lesart)
 
-* **Auswahl:** Das Modul bildet nur die Ziffern 1, 3, 5 und 7 des § 50 Abs 1 und die Gerichtsstände der Z 1 bis 3 und 5 bis 7 des § 4 Abs 1 ab. Die Ziffern 2, 4, 5a, 6, 8 und 9, die Streitigkeiten nach Abs 2 (betriebsverfassungsrechtliche Streitigkeiten) und der Gerichtsstand der Z 2 und 4
-  gehören nicht zum Paket; sie liefern `Einordnung.nichtModelliert` bzw. sind nicht abgebildet.
+* **Zwei Ebenen:** `einordnung` und `zustaendig` rechnen den Streit der Beteiligten zu den Ziffern 1, 3, 5 und 7 (für DHG und BUAG); `arbeitsrechtssache50` und `gerichtsstaende4` geben alle Ziffern des § 50 und alle Gerichtsstände des § 4 Abs 1 wieder. Dort gibt der Aufrufer an, welcher Tatbestand vorliegt.
+* **Streit nach Abs 2:** § 4 Abs 1 gilt nur für die in § 50 Abs 1 genannten Streitigkeiten; für die nach Abs 2 (auch die der Z 2,
+  die darunter fallen) nennt § 5 ASGG (`NOR12011265`, `ASGG.Gerichtsstand5`) den Gerichtsstand: Sitz des Unternehmens beim
+  Zentralbetriebsrat, sonst der Betrieb.
+* **Z 9:** § 4 Abs 1 nennt für die Z 9 (Haftung nach dem LSD-BG) keinen Gerichtsstand; `gerichtsstaende4` gibt `none`. Ob das LSD-BG selbst einen nennt, wurde nicht geprüft.
 * **Sprengel:** Die Sprengel stehen als Nummern (Nat), das Modell kennt weder die Gerichtsorganisation noch das Arbeits- und Sozialgericht Wien (§ 2 Abs 2 ASGG). Welcher Sprengel zu welchem Ort gehört, ist Parameter.
 * **Vergleich mit dem Wortlaut:** Die Urlaubskasse und das „Bauarbeiter-Urlaubsgesetz 1972“ in Z 5 sind die heutige Urlaubs- und Abfertigungskasse und das Bauarbeiter-Urlaubs- und Abfertigungsgesetz (Gesetzesnummer 10008275); § 4 Abs 1 Z 3 nennt die Bauarbeiter-Urlaubs- und Abfertigungskasse ausdrücklich. Das Modell liest Z 5 so, dass es das heutige BUAG meint (Lesart).
 
@@ -46,16 +61,19 @@ Zahlen: keine; kein Praxisfall.
 
 ## Nicht modelliert
 
-* Die Gerichtsorganisation (§§ 2, 3 ASGG: Arbeits- und Sozialgericht Wien, Gerichtshöfe erster Instanz), die sachliche Zuständigkeit und der Instanzenzug (§§ 44, 46), Vertretung (§ 40), die besonderen Verfahrensbestimmungen (§ 39) und der Gerichtsstand bei Entsendung (§ 4 Abs 1 Z 1 lit e).
-* Sozialrechtssachen (§§ 65 ff, § 7 ASGG; § 7 hat zum 1. Jänner 2027 eine neue Fassung `NOR40279872`; Ort der Klage in `ASGG.Zustaendigkeit` und `ASGG.Wohnsitzausland7`), betriebsverfassungsrechtliche Streitigkeiten (Abs 2), Streitigkeiten der Länder- und Gemeindebediensteten und der Beamten (RS0086019 trennt bürgerlich und öffentlich-rechtlich; die Einordnung ist Parameter).
+* Die Gerichtsorganisation (§§ 2, 3 ASGG: Arbeits- und Sozialgericht Wien, Gerichtshöfe erster Instanz), die sachliche Zuständigkeit und der Instanzenzug (§§ 44, 46), die Vertretung (§ 40, `ASGG.Vertretung40`) und die besonderen Verfahrensbestimmungen (§ 39).
+* Sozialrechtssachen (§§ 65 ff, § 7 ASGG; § 7 hat zum 1. Jänner 2027 eine neue Fassung `NOR40279872`; Ort der Klage in `ASGG.Zustaendigkeit` und `ASGG.Wohnsitzausland7`), ob eine Streitigkeit sich aus den genannten Teilen des ArbVG ergibt, Streitigkeiten der Länder- und Gemeindebediensteten und der Beamten (RS0086019 trennt bürgerlich und öffentlich-rechtlich; die Einordnung ist Parameter).
 * Fristen: Das ASGG enthält in den gelesenen Bestimmungen keine Frist zur Klageerhebung; die Fristen der ZPO gelten über § 2 Abs 1 ASGG und sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 50 ASGG (Arbeitsrechtssachen und Gerichtsstände für DHG- und BUAG-Streit), OGH RS0086019, RS0128408 | `dhg_streit_arbeitsrechtssache`, `buak_streit_arbeitsrechtssache`, `zuschlagsverfahren_keine_arbeitsrechtssache`, `oeffentlich_keine_arbeitsrechtssache`, `kasse_nur_sitz_oder_wohnsitz`, `arbeitgeber_fuenf_wahlgerichtsstaende`, `nichtModelliert_keine_aussage`
+-- Modultabelle: §§ 4, 50 ASGG (Arbeitsrechtssachen und Gerichtsstände für DHG- und BUAG-Streit), OGH RS0086019, RS0128408 | `dhg_streit_arbeitsrechtssache`, `buak_streit_arbeitsrechtssache`, `zuschlagsverfahren_keine_arbeitsrechtssache`, `oeffentlich_keine_arbeitsrechtssache`, `kasse_nur_sitz_oder_wohnsitz`, `arbeitgeber_fuenf_wahlgerichtsstaende`, `nichtModelliert_keine_aussage`, `einordnung_grenzen`, `asgg_alle_ziffern50`, `asgg_stichtage50`, `asgg_gerichtsstaende4`, `asgg_gerichtsstaende4_listen`
 
 namespace AustrianLawLean.DHG.Arbeitsgericht
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Die Beteiligten eines Streits für § 50 Abs 1 ASGG. -/
 inductive Partei where
@@ -191,5 +209,181 @@ theorem beispiele_zustaendigkeit :
     einordnung { dhg with imZusammenhang := false } = .nichtModelliert ∧
     zustaendig .nichtModelliert a 1 = none := by
   decide
+
+/-- **Satz (Grenzen der Einordnung):** Ohne Zusammenhang oder mit anderen Beteiligten ist nichts eingeordnet, und bei anderen Ziffern
+    als 1, 3, 5 und 7 sagt `zustaendig` nichts. -/
+theorem einordnung_grenzen :
+    let s : Partei → Partei → Bool → Einordnung := fun k b z => einordnung ⟨k, b, z, true, false⟩
+    [s .arbeitgeber .urlaubskasse true, s .urlaubskasse .arbeitgeber true, s .urlaubskasse .arbeitnehmer true,
+      s .mvKasse .arbeitnehmer true] =
+      [.arbeitsrechtssache 5, .arbeitsrechtssache 5, .arbeitsrechtssache 5, .arbeitsrechtssache 7] ∧
+    [s .sonstige .urlaubskasse true, s .arbeitgeber .urlaubskasse false, s .sonstige .arbeitnehmer true, s .arbeitnehmer .sonstige true,
+      s .mvKasse .arbeitnehmer false, s .arbeitnehmer .arbeitnehmer false] =
+      [.nichtModelliert, .nichtModelliert, .nichtModelliert, .nichtModelliert, .nichtModelliert, .nichtModelliert] ∧
+    [Einordnung.arbeitsrechtssache 2, .arbeitsrechtssache 4, .arbeitsrechtssache 6, .arbeitsrechtssache 8, .nichtModelliert].map
+      (fun e => zustaendig e ⟨1, 2, 3, 4, 5, 6, 7⟩ 1) = [none, none, none, none, none] := by decide
+
+/-! ## Alle Ziffern des § 50 und die Gerichtsstände des § 4 -/
+
+/-- Die Tatbestände des § 50. Die Parteien und Gegenstände sind mit dem Namen gemeint; die Bedingungen, die die Ziffer noch nennt,
+    stehen als Parameter dabei. -/
+inductive Tatbestand where
+  /-- Z 1: Arbeitgeber und Arbeitnehmer im Zusammenhang mit dem Arbeitsverhältnis oder mit dessen Anbahnung. -/
+  | z1
+  /-- Z 2: gegen Mitglieder von Organen der Arbeitnehmerschaft oder den Betriebsratsfonds; `abs2`: Streit nach Abs 2. -/
+  | z2 (abs2 : Bool)
+  | z3
+  /-- Z 4: Einrichtung für Ruhe- und Versorgungsgenüsse; `traeger`: sie ist Sozialversicherungsträger. -/
+  | z4 (traeger : Bool)
+  /-- Z 5: Urlaubskasse; `verfahren25`: Verfahren nach § 25 BUAG. -/
+  | z5 (verfahren25 : Bool)
+  | z5a | z6 | z7 | z8 | z9
+  /-- Abs 2: Rechte oder Rechtsverhältnisse aus dem II. oder V. bis VIII. Teil des ArbVG oder gleichartigen Vorschriften. -/
+  | abs2
+  deriving DecidableEq, Repr
+
+/-- Der Tag, ab dem das Modell eine Ziffer rechnet, deren Wortlaut nicht von Anfang an galt: § 98 Abs 3 (Z 5a), Abs 11 (Z 6 und 7),
+    Abs 15 (Z 8), Abs 30 (Z 9). `none`: kein späterer Tag. -/
+def stichtag50 : Tatbestand → Option Datum
+  | .z5a => some ⟨1996, 5, 1⟩
+  | .z6 | .z7 => some ⟨2003, 1, 1⟩
+  | .z8 => some ⟨2006, 1, 1⟩
+  | .z9 => some ⟨2017, 1, 1⟩
+  | _ => none
+
+/-- Liegt der Tag vor dem Stichtag der Ziffer? -/
+def vorStichtag (tag : Datum) (t : Tatbestand) : Bool :=
+  match stichtag50 t with
+  | some s => Datum.lt tag s
+  | none => false
+
+/-- Die Antworten auf ‚Arbeitsrechtssache?‘. -/
+inductive Rechtssache50 where
+  | nachAbs1
+  /-- Arbeitsrechtssache nach Abs 2, auch wenn eine Ziffer des Abs 1 sie ausnimmt (Z 2). -/
+  | ueberAbs2
+  | keine
+  /-- Für diesen Tag ist die Fassung nicht gelesen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 50: Ist es eine Arbeitsrechtssache? Die Ziffern des Abs 1 setzen eine bürgerliche Rechtsstreitigkeit voraus (RS0086019);
+    Abs 2 nennt diese Voraussetzung nicht. Ein Streit der Z 2, der unter Abs 2 fällt, ist Arbeitsrechtssache über Abs 2. `tag` ist der
+    Tag, für den gefragt wird.
+    * @key 10000813/p50/abs1/satz1
+    * @key 10000813/p50/abs1/z1
+    * @key 10000813/p50/abs1/z2
+    * @key 10000813/p50/abs1/z3
+    * @key 10000813/p50/abs1/z4
+    * @key 10000813/p50/abs1/z5
+    * @key 10000813/p50/abs1/z5a
+    * @key 10000813/p50/abs1/z6
+    * @key 10000813/p50/abs1/z7
+    * @key 10000813/p50/abs1/z8
+    * @key 10000813/p50/abs1/z9
+    * @key 10000813/p50/abs2 -/
+def arbeitsrechtssache50 (tag : Datum) (buergerlich : Bool) (t : Tatbestand) : Rechtssache50 :=
+  if vorStichtag tag t then .offen
+  else match t with
+    | .abs2 | .z2 true => .ueberAbs2
+    | .z4 true | .z5 true => .keine
+    | _ => if buergerlich then .nachAbs1 else .keine
+
+/-- Die Gerichtsstände des § 4 Abs 1. -/
+inductive Sprengelgrund where
+  | wohnsitzArbeitnehmer | unternehmenssitz | arbeitsort | zahlungsort
+  | sitzJuristischePerson | auszahlungsortRuhegenuss | wohnsitzKlaeger | sitzKasse | sitzGesundheitskasse
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1: die Gerichtsstände je Ziffer. Der erste Teil des Ergebnisses heißt ‚nur‘: `false`, wenn sie ‚auch‘ neben dem
+    allgemeinen Gerichtsstand gelten (Z 1 bis 3), `true`, wenn nur sie gelten (Z 4 bis 8). `none`: § 4 Abs 1 nennt keinen (Z 9 und
+    Abs 2, auch Z 2 unter Abs 2 sowie die ausgenommenen Fälle der Z 4 und 5), oder die Ziffer galt am `tag` noch nicht.
+    * @key 10000813/p4/abs1/z1
+    * @key 10000813/p4/abs1/z1/lita
+    * @key 10000813/p4/abs1/z1/litb
+    * @key 10000813/p4/abs1/z1/litc
+    * @key 10000813/p4/abs1/z1/litd
+    * @key 10000813/p4/abs1/z2
+    * @key 10000813/p4/abs1/z2/lita
+    * @key 10000813/p4/abs1/z2/litb
+    * @key 10000813/p4/abs1/z2/litc
+    * @key 10000813/p4/abs1/z3
+    * @key 10000813/p4/abs1/z3/lita
+    * @key 10000813/p4/abs1/z3/litb
+    * @key 10000813/p4/abs1/z4
+    * @key 10000813/p4/abs1/z4/lita
+    * @key 10000813/p4/abs1/z4/litb
+    * @key 10000813/p4/abs1/satz1 -/
+def gerichtsstaende4 (tag : Datum) (t : Tatbestand) : Option (Bool × List Sprengelgrund) :=
+  if vorStichtag tag t then none
+  else match t with
+    | .z1 | .z2 false | .z3 => some (false, [.wohnsitzArbeitnehmer, .unternehmenssitz, .arbeitsort, .zahlungsort])
+    | .z4 false => some (true, [.sitzJuristischePerson, .auszahlungsortRuhegenuss, .wohnsitzKlaeger])
+    | .z5 false | .z5a | .z6 | .z7 => some (true, [.sitzKasse, .wohnsitzKlaeger])
+    | .z8 => some (true, [.sitzGesundheitskasse, .wohnsitzArbeitnehmer])
+    | .z2 true | .z4 true | .z5 true | .z9 | .abs2 => none
+
+/-- § 4 Abs 1 Z 1 lit e ist auf Sachverhalte ab diesem Tag anzuwenden (§ 98 Abs 8). -/
+def litEAb : Datum := ⟨2000, 1, 1⟩
+
+/-- § 4 Abs 1 Z 1 lit e: Kann auch am Arbeitsort in Österreich geklagt werden? Bei Entsendung oder Überlassung aus einem EWR-Staat
+    für Ansprüche aus der Zeit der Arbeit in Österreich. `tag` ist der Tag des Sachverhalts; vor 2000 `offen`.
+    * @key 10000813/p4/abs1/z1/lite -/
+def entsendungsGerichtsstand (tag : Datum) (t : Tatbestand) (entsendungAusEwr anspruchAusArbeitInOesterreich : Bool) : Ausgang :=
+  if Datum.lt tag litEAb then .offen
+  else if (t = .z1 || t = .z3 || t = .z2 false) && entsendungAusEwr && anspruchAusArbeitInOesterreich then .besteht else .nichtGeregelt
+
+/-- § 4 Abs 2: Besteht das Wahlrecht auch, wenn eine Person nach § 52 den Streit führt? Ja, wo Abs 1 ein Wahlrecht gibt; sonst sagt
+    Abs 2 nichts. Vor dem Stichtag der Ziffer `offen`.
+    * @key 10000813/p4/abs2 -/
+def wahlrechtBeiPersonNach52 (tag : Datum) (t : Tatbestand) : Ausgang :=
+  if vorStichtag tag t then .offen
+  else if (gerichtsstaende4 tag t).isSome then .besteht else .nichtGeregelt
+
+/-- Ein Tag, an dem alle Ziffern schon galten. -/
+def musterTag : Datum := ⟨2027, 1, 15⟩
+
+/-- **Befund (Abs 2, `asgg_alle_ziffern50`):** Ein Streit der Z 2, der sich aus der Betriebsverfassung ergibt, bleibt Arbeitsrechtssache,
+    über Abs 2. -/
+theorem asgg_alle_ziffern50 :
+    [Tatbestand.z1, .z2 false, .z3, .z4 false, .z5 false, .z5a, .z6, .z7, .z8, .z9].map (arbeitsrechtssache50 musterTag true) =
+      [.nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1] ∧
+    [Tatbestand.abs2, .z2 true, .z4 true, .z5 true].map (arbeitsrechtssache50 musterTag true) = [.ueberAbs2, .ueberAbs2, .keine, .keine] ∧
+    arbeitsrechtssache50 musterTag false .z1 = .keine ∧ arbeitsrechtssache50 musterTag false .abs2 = .ueberAbs2 ∧
+    arbeitsrechtssache50 musterTag false (.z2 true) = .ueberAbs2 := by decide
+
+/-- **Satz (Stichtage der Ziffern):** Vor dem Tag, ab dem eine Ziffer gilt, ist die Antwort offen, ab ihm die der Ziffer. -/
+theorem asgg_stichtage50 :
+    [(Tatbestand.z5a, (⟨1996, 4, 30⟩ : Datum)), (.z6, ⟨2002, 12, 31⟩), (.z7, ⟨2002, 12, 31⟩), (.z8, ⟨2005, 12, 31⟩), (.z9, ⟨2016, 12, 31⟩)].map
+      (fun x => arbeitsrechtssache50 x.2 true x.1) = [.offen, .offen, .offen, .offen, .offen] ∧
+    [(Tatbestand.z5a, (⟨1996, 5, 1⟩ : Datum)), (.z6, ⟨2003, 1, 1⟩), (.z7, ⟨2003, 1, 1⟩), (.z8, ⟨2006, 1, 1⟩), (.z9, ⟨2017, 1, 1⟩)].map
+      (fun x => arbeitsrechtssache50 x.2 true x.1) = [.nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1, .nachAbs1] ∧
+    arbeitsrechtssache50 ⟨1990, 1, 1⟩ true .z1 = .nachAbs1 ∧ gerichtsstaende4 ⟨2002, 12, 31⟩ .z6 = none ∧
+    (gerichtsstaende4 ⟨2003, 1, 1⟩ .z6).map (·.2) = some [.sitzKasse, .wohnsitzKlaeger] ∧
+    entsendungsGerichtsstand ⟨1999, 12, 31⟩ .z1 true true = .offen ∧ entsendungsGerichtsstand ⟨2000, 1, 1⟩ .z1 true true = .besteht ∧
+    wahlrechtBeiPersonNach52 ⟨2002, 12, 31⟩ .z6 = .offen := by decide
+
+/-- **Satz (Gerichtsstände):** Vier Wahlgerichtsstände bei Z 1 bis 3 neben dem allgemeinen, sonst ausschließlich; Z 9, Abs 2 und die
+    ausgenommenen Fälle haben keinen; bei Entsendung zusätzlich der Arbeitsort; das Wahlrecht auch für Personen nach § 52. -/
+theorem asgg_gerichtsstaende4 :
+    (gerichtsstaende4 musterTag .z1).map (fun x => (x.1, x.2.length)) = some (false, 4) ∧
+    (gerichtsstaende4 musterTag .z3).map (·.1) = some false ∧
+    (gerichtsstaende4 musterTag (.z4 false)).map (fun x => (x.1, x.2.length)) = some (true, 3) ∧
+    (gerichtsstaende4 musterTag .z7).map (fun x => (x.1, x.2.length)) = some (true, 2) ∧
+    (gerichtsstaende4 musterTag (.z5 false)).map (·.1) = some true ∧
+    (gerichtsstaende4 musterTag .z8).map (fun x => (x.1, x.2)) = some (true, [.sitzGesundheitskasse, .wohnsitzArbeitnehmer]) ∧
+    [Tatbestand.z2 true, .z4 true, .z5 true, .z9, .abs2].map (gerichtsstaende4 musterTag) = [none, none, none, none, none] ∧
+    entsendungsGerichtsstand musterTag .z1 true true = .besteht ∧ entsendungsGerichtsstand musterTag .z1 true false = .nichtGeregelt ∧
+    entsendungsGerichtsstand musterTag .z1 false true = .nichtGeregelt ∧
+    entsendungsGerichtsstand musterTag .z7 true true = .nichtGeregelt ∧
+    wahlrechtBeiPersonNach52 musterTag .z1 = .besteht ∧ wahlrechtBeiPersonNach52 musterTag .z9 = .nichtGeregelt := by decide
+
+/-- **Satz (Listen):** Die Gerichtsstände der Z 1 bis 3 und 4 im Einzelnen; lit e nur bei Z 1 bis 3. -/
+theorem asgg_gerichtsstaende4_listen :
+    (gerichtsstaende4 musterTag .z1).map (·.2) = some [.wohnsitzArbeitnehmer, .unternehmenssitz, .arbeitsort, .zahlungsort] ∧
+    (gerichtsstaende4 musterTag (.z4 false)).map (·.2) = some [.sitzJuristischePerson, .auszahlungsortRuhegenuss, .wohnsitzKlaeger] ∧
+    (gerichtsstaende4 musterTag .z5a).map (·.2) = some [.sitzKasse, .wohnsitzKlaeger] ∧
+    [Tatbestand.z1, .z2 false, .z2 true, .z3, .z4 false, .z5a, .abs2].map (entsendungsGerichtsstand musterTag · true true) =
+      [.besteht, .besteht, .nichtGeregelt, .besteht, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt] := by decide
 
 end AustrianLawLean.DHG.Arbeitsgericht

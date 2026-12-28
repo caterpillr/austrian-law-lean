@@ -111,11 +111,13 @@ structure Auto where
   deriving DecidableEq, Repr
 
 /-- § 79, § 132 Abs 38 Satz 1: Letzter erlaubter Tag, wenn der Standort im Ausland liegt.
-    * @key 10011384/p79/t1 -/
+    * @key 10011384/p79/t1
+    * @key 10011384/p132/abs38/satz1 -/
 def jahresende (a : Auto) : Datum :=
   if a.ukraineSchutz && Datum.lt a.letzteEinbringung ukraineStichtag then ukraineStichtag.plusJahre 1 else a.letzteEinbringung.plusJahre 1
 
-/-- § 132 Abs 38 Satz 2: Gilt für das Auto die Übergangsfrist von zehn Monaten? Für eine Einbringung genau am 30. Juli 2026 ist das `offen`. -/
+/-- § 132 Abs 38 Satz 2: Gilt für das Auto die Übergangsfrist von zehn Monaten? Für eine Einbringung genau am 30. Juli 2026 ist das `offen`.
+    * @key 10011384/p132/abs38/satz2 -/
 def zehnMonate (a : Auto) : Wertung :=
   if !a.ukraineSchutz then .nein else if Datum.lt a.ersteEinbringung ukraineStichtag then .ja
   else if a.ersteEinbringung = ukraineStichtag then .offen else .nein

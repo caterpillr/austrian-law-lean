@@ -2,6 +2,11 @@ import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.ZDG.Widerruf
+import AustrianLawLean.ZDG.Erloeschen
+import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
 import AustrianLawLean.VbgBestG.Grab
@@ -59,6 +64,9 @@ import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.StVO.Abschleppen
 import AustrianLawLean.KFG.Kennzeichentafeln
 import AustrianLawLean.KFG.Pickerlpruefung
+import AustrianLawLean.KFG.TachoUndKilometerstand
+import AustrianLawLean.KFG.Kraftstoffe
+import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
@@ -113,6 +121,7 @@ import AustrianLawLean.FSG.Heer22
 import AustrianLawLean.FSG.Lastwagen20
 import AustrianLawLean.FSG.Zuverlaessigkeit7
 import AustrianLawLean.FSG.Pruefung
+import AustrianLawLean.FSGDV.MotorradAusbildung7
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.BBPG.Waisen
@@ -182,7 +191,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_stmk_bgld`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -211,6 +220,10 @@ inductive Zeile
   | kennzeichenHinterlegt
   | auslandskennzeichen
   | pickerlMangel
+  | fahrtschreiberPruefen
+  | kraftstoffprobe
+  | wunschkennzeichenZahlen
+  | wunschkennzeichenVerlaengern
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
@@ -220,6 +233,7 @@ inductive Zeile
   | zweitePhaseMotorrad
   | stufenAnordnung
   | theoriepruefung
+  | code111Anrechnung
   | pruefungsabsage
   | vorlaeufigerFuehrerschein
   | verlustBestaetigung
@@ -241,6 +255,12 @@ inductive Zeile
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
   | wahlkarteAntrag
+  | zivildienstWiderruf
+  | zivildienstAufnahme
+  | zivildienstErklaerungSperre
+  | waffenverbotZivildienst
+  | wettenSelbstsperre
+  | zufahrtBurgenland
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -387,11 +407,21 @@ def dauer : Zeile → Dauer
   | .waehlerverzeichnisBerichtigung => .tage 30
   | .waehlerverzeichnisBeschwerde => .tage 2
   | .wahlkarteAntrag => .tage 4
+  | .zivildienstWiderruf => .tage 14
+  | .zivildienstAufnahme => .monate 12
+  | .zivildienstErklaerungSperre => .jahre 1
+  | .waffenverbotZivildienst => .jahre 15
+  | .wettenSelbstsperre => .jahre 2
+  | .zufahrtBurgenland => .wochen 6
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .kennzeichenHinterlegt => .jahre 1
   | .auslandskennzeichen => .monate 1
   | .pickerlMangel => .monate 2
+  | .fahrtschreiberPruefen => .jahre 2
+  | .kraftstoffprobe => .monate 3
+  | .wunschkennzeichenZahlen => .wochen 4
+  | .wunschkennzeichenVerlaengern => .jahre 15
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
@@ -401,6 +431,7 @@ def dauer : Zeile → Dauer
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
   | .theoriepruefung => .monate 18
+  | .code111Anrechnung => .monate 18
   | .pruefungsabsage => .tage 1
   | .vorlaeufigerFuehrerschein => .wochen 4
   | .verlustBestaetigung => .wochen 8
@@ -533,6 +564,7 @@ inductive Beginn
   | anordnungNachschulung
   | anordnungStufen
   | bestandeneTheorie
+  | letzteMotorradEinheit
   | aushaendigung
   | abhandenkommen
   | praktischePruefung
@@ -545,6 +577,10 @@ inductive Beginn
   | ausscheiden
   | ausscheidenFachverwendung
   | erteilungBewilligung
+  | letztePruefung
+  | verstaendigungProbe
+  | bekanntgabeReservierung
+  | ersteZuweisungWunschkennzeichen
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
@@ -571,6 +607,10 @@ inductive Beginn
   /-- Rückwärts vom Wahltag gerechnet. -/
   | rueckwaertsWahltag
   | rueckwaertsPruefungstag
+  | widerrufZivildienst
+  | eintrittZivildienstpflicht
+  | einlangenSperre
+  | einlangenAnsuchen
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -625,6 +665,7 @@ def beginn : Zeile → Beginn
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
   | .theoriepruefung => .bestandeneTheorie
+  | .code111Anrechnung => .letzteMotorradEinheit
   | .pruefungsabsage => .rueckwaertsPruefungstag
   | .vorlaeufigerFuehrerschein => .aushaendigung
   | .verlustBestaetigung => .abhandenkommen
@@ -641,10 +682,20 @@ def beginn : Zeile → Beginn
   | .heeresFuehrerschein => .ausscheiden
   | .heeresFahrlehrer => .ausscheidenFachverwendung
   | .uebungsfahrten => .erteilungBewilligung
+  | .fahrtschreiberPruefen => .letztePruefung
+  | .kraftstoffprobe => .verstaendigungProbe
+  | .wunschkennzeichenZahlen => .bekanntgabeReservierung
+  | .wunschkennzeichenVerlaengern => .ersteZuweisungWunschkennzeichen
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
   | .wahlkarteAntrag => .rueckwaertsWahltag
+  | .zivildienstWiderruf => .zustellung
+  | .zivildienstAufnahme => .rechtskraft
+  | .zivildienstErklaerungSperre => .widerrufZivildienst
+  | .waffenverbotZivildienst => .eintrittZivildienstpflicht
+  | .wettenSelbstsperre => .einlangenSperre
+  | .zufahrtBurgenland => .einlangenAnsuchen
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -714,9 +765,11 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
+  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
+  | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .buagUeberbrueckung | .pruefungsabsage | .jagdpachtBgld | .stmkBezug | .stmkHausstand => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -732,6 +785,12 @@ theorem wirkt_pruefungsabsage :
     FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 720 true = .ja ∧
     FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 721 true = .nein ∧
     frei .pruefungsabsage = .offen := by
+  decide +kernel
+
+/-- Code 111: Die Anrechnung nach § 7 Abs 1 FSG-DV rechnet mit der Dauer der Tabelle; am letzten Tag zählt die Einheit noch, am Tag danach nicht (Bezugstag offen, siehe `AustrianLawLean.FSGDV.MotorradAusbildung7`; wer den Antrag auf den Code innerhalb der Frist stellt, ist in jeder Lesart rechtzeitig). -/
+theorem wirkt_code111Anrechnung :
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ ((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩) = some .ja ∧
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ (((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩).plusTage 1) = some .nein := by
   decide +kernel
 
 /-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle
@@ -760,6 +819,22 @@ theorem wirkt_uebungsfahrten (a : Datum) :
     KFG.Uebungsfahrten.hoechstensBis .gewoehnlich a = (dauer .uebungsfahrten).ab a ∧ KFG.Uebungsfahrten.hoechstensBis .l17 a = (dauer .uebungsfahrten).ab a ∧
     KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 1⟩ } = true ∧ KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 2⟩ } = false := by
   exact ⟨rfl, rfl, by decide, by decide⟩
+
+/-- Fahrtschreiber: Ohne besonderen Anlass ist er in der Dauer der Tabelle ab der letzten Prüfung wieder zu prüfen (§ 24 Abs 4 KFG). -/
+theorem wirkt_fahrtschreiberPruefen (a : Datum) :
+    KFG.TachoUndKilometerstand.pruefungBis a none = (dauer .fahrtschreiberPruefen).ab a := rfl
+
+/-- Kraftstoffprobe: Entspricht sie nicht, ist die Vergleichsmenge in der Dauer der Tabelle ab der Verständigung erhältlich (§ 11 Abs 9 KFG). -/
+theorem wirkt_kraftstoffprobe (a : Datum) :
+    KFG.Kraftstoffe.vergleichsmengeBis false a = some ((dauer .kraftstoffprobe).ab a) := rfl
+
+/-- Wunschkennzeichen: Reserviert am 1. Dezember 2026 zahlt man bis 29. Dezember (§ 48a Abs 3 KFG). Zugewiesen am 15. Jänner 2012 beantragt man die Verlängerung bis 15. Jänner 2027 (Abs 8a). -/
+theorem wirkt_wunschkennzeichen :
+    KFG.Kennzeichen.zahlungsfristEnde ⟨2026, 12, 1⟩ = ((dauer .wunschkennzeichenZahlen).ab ⟨2026, 12, 1⟩).toTag ∧
+    KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0 = ((dauer .wunschkennzeichenVerlaengern).ab ⟨2012, 1, 15⟩).toTag ∧
+    KFG.Kennzeichen.verlaengerungsantragZeitgerecht ⟨2012, 1, 15⟩ 0 (KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0) = true ∧
+    KFG.Kennzeichen.verlaengerungsantragZeitgerecht ⟨2012, 1, 15⟩ 0 (KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0 + 1) = false := by
+  decide +kernel
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
     Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;
@@ -1380,6 +1455,24 @@ theorem dauer_passt_spital_tirol :
       Grundlagen.Fristende.kalender2026 = .ja ∧
     TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
     (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
+
+/-- Zivildienst, Selbstsperre bei Wetten in Wien und Zufahrt im Burgenland: Die Fachfunktionen rechnen mit den Dauern der Tabelle. -/
+theorem dauer_passt_zivildienst_wetten_zufahrt :
+    ZDG.Widerruf.widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, none, false⟩
+      (Datum.plusTage ⟨2027, 3, 1⟩ (dauer .zivildienstWiderruf).zahl) = some .ja ∧
+    ZDG.Widerruf.widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, none, false⟩
+      (Datum.plusTage ⟨2027, 3, 1⟩ ((dauer .zivildienstWiderruf).zahl + 1)) = some .nein ∧
+    ZDG.Erloeschen.wiederZivildienstpflichtig ⟨2027, 3, 1⟩ none false ((dauer .zivildienstAufnahme).ab ⟨2027, 3, 1⟩) = some .nein ∧
+    ZDG.Erloeschen.wiederZivildienstpflichtig ⟨2027, 3, 1⟩ none false
+      (Datum.plusTage ((dauer .zivildienstAufnahme).ab ⟨2027, 3, 1⟩) 1) = some .ja ∧
+    ZDG.Widerruf.neueErklaerungRuht ⟨2027, 2, 10⟩ ((dauer .zivildienstErklaerungSperre).ab ⟨2027, 2, 10⟩) = some true ∧
+    ZDG.Widerruf.neueErklaerungRuht ⟨2027, 2, 10⟩
+      (Datum.plusTage ((dauer .zivildienstErklaerungSperre).ab ⟨2027, 2, 10⟩) 1) = some false ∧
+    ZDG.Zivildiensterklaerung.waffenverbotBis ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ((dauer .waffenverbotZivildienst).ab ⟨2027, 3, 1⟩) ∧
+    WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) = false ∧
+    WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ (Datum.plusTage ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) 1) = true ∧
+    BgldStrG.Benuetzung.anschlussFristTage = 7 * (dauer .zufahrtBurgenland).zahl := by
+  decide +kernel
 
 /-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
     Wahlkarte schriftlich bis zum vierten Tag vor dem Wahltag; kein freier Tag verschiebt das Ende. -/

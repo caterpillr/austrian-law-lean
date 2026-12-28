@@ -40,7 +40,7 @@ Ausbildungs- und Bildungsveranstaltung … zu beantragen.“
 
 * § 6 Abs 4 und 5 (Betriebsfeuerwehr, Gebührenordnung), § 5 (Kostentragung), die Höhe der Kosten und die Kürzung nach
   § 1304 ABGB.
-* § 21 Abs 3 und 4 außer der Mindestversicherungssumme, § 22 Abs 6 und 7, §§ 47 (Disziplinarstrafgewalt), 49 bis 50d.
+* § 21 Abs 3 und 4 außer der Mindestversicherungssumme, § 22 Abs 6 und 7, § 47 außer der Zuständigkeit (`OoeFwG.Funktionen`), §§ 49 bis 50d.
 
 ## Rechtsprechung
 
