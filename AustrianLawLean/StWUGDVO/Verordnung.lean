@@ -21,8 +21,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Der Höchstbetrag des § 5 gilt ab dem 1. Jänner 2025, die Grenzen nach § 4 Abs 1 und 2 ab dem 1. Jänner 2026. Vor diesen Tagen
-gibt es keine Antwort aus diesem Modul: `grenzenAm` liefert `none` für frühere Stichtage (Verordnungsfassungen 2017 bis 2024 nicht
+Der Höchstbetrag des § 5 gilt ab dem 1. Jänner 2025, die Grenzen nach § 4 Abs 1 und 2 ab dem 1. Jänner 2026. Die Grenzen sind
+nach § 4 Abs 10 Z 2 und 3 StWUG zu Beginn jedes Kalenderjahres zu ändern, Verordnungen können nach § 8c StWUG rückwirkend in
+Kraft gesetzt werden. `grenzenAm` antwortet deshalb nur für das Jahr 2026 und liefert `none` davor und ab dem 1. Jänner 2027
+(am 28. Dezember 2026 zeigte die Fassung zum 2. Jänner 2027 noch keine neuen Beträge). Vor 2026 (Verordnungsfassungen 2017 bis 2024 nicht
 modelliert, siehe § 8 der Verordnung). Übergangsbestimmungen (§ 6b bis § 6i) sind im Modul nicht geregelt.
 
 ## Stand der Beträge
@@ -80,12 +82,15 @@ def verordnung : Grenzen where
     | 7 => 31504
     | _ => 32489
 
-/-- Grenzen der Verordnung am Stichtag: ab dem 1. Jänner 2026 die Fassung von LGBl. Nr. 102/2025 (Grenzen), davor `none`. -/
+/-- Grenzen der Verordnung am Stichtag: im Jahr 2026 die Fassung von LGBl. Nr. 102/2025, davor und danach `none` (jährliche
+Änderung nach § 4 Abs 10 Z 2 und 3 StWUG). -/
 def grenzenAm (stichtag : Datum) : Option Grenzen :=
-  if Datum.le ⟨2026, 1, 1⟩ stichtag then some verordnung else none
+  if Datum.le ⟨2026, 1, 1⟩ stichtag && Datum.le stichtag ⟨2026, 12, 31⟩ then some verordnung else none
 
 example : (grenzenAm ⟨2025, 12, 31⟩).isNone = true := by decide
 example : (grenzenAm ⟨2026, 1, 1⟩).isSome = true := by decide
+example : (grenzenAm ⟨2026, 12, 31⟩).isSome = true := by decide
+example : (grenzenAm ⟨2027, 1, 1⟩).isNone = true := by decide
 
 /-! ## Beispiele -/
 
