@@ -1,7 +1,7 @@
 import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.StKBFG.Betreuung
 import AustrianLawLean.StGschEG.Hilfe
-import AustrianLawLean.WTBG.Tagesbetreuung
+import AustrianLawLean.WienTBG.Tagesbetreuung
 
 /-!
 # Fragen: Familien-, Kinderbetreuungs- und Gewaltschutzförderung der Länder
@@ -92,7 +92,7 @@ open AustrianLawLean.StGschEG.Hilfe in
 /-- **Frage:** Kann eine Frau in der Steiermark länger als vier Monate in einer Frauenschutzeinrichtung
 bleiben?
 **Antwort:** Ja, bis zu sechs Monate, wenn nach § 4 Abs 2 und Abs 3 StGschEG zwei Verlängerungen bewilligt
-werden; die dritte Verlängerung ist eine Ermessensentscheidung. -/
+werden; die zweite Verlängerung (§ 4 Abs 3) ist eine Ermessensentscheidung. -/
 theorem frage_stmk_gewaltschutz_dauer : obergrenzeMonate true true = 6 ∧
     obergrenzeMonate true false = 4 := by decide
 
@@ -105,7 +105,7 @@ theorem frage_stmk_gewaltschutz_meldung : verstaendigungRechtzeitig 3 = true := 
 
 /-! ## Tagesbetreuung in Wien -/
 
-open AustrianLawLean.WTBG.Tagesbetreuung in
+open AustrianLawLean.WienTBG.Tagesbetreuung in
 /-- **Frage:** Ist in Wien die Betreuung eines Kindes durch die Großmutter gegen Entgelt, regelmäßig und
 halbtags eine Tagesbetreuung nach dem Wiener Tagesbetreuungsgesetz?
 **Antwort:** Nein, Verwandte bis zum dritten Grad fallen nach § 1 Abs 1 Z 1 WTBG nicht darunter. Annahme: das Kind
@@ -113,8 +113,8 @@ ist fünf Jahre alt. -/
 theorem frage_wien_grossmutter : istTagesbetreuungFestgestellt ⟨60, true, true, true, true, false⟩ = false := by
   decide
 
-open AustrianLawLean.WTBG.Tagesbetreuung in
-/-- **Frage:** Muss in Wien die Tagesmutter die Bewilligung widerrufen lassen, wenn sie sechs Monate keine
+open AustrianLawLean.WienTBG.Tagesbetreuung in
+/-- **Frage:** Muss die Behörde in Wien die Bewilligung einer Tagesmutter widerrufen, wenn sie sechs Monate keine
 Kinder betreut hat?
 **Antwort:** Ja, nach § 3b Abs 1 Z 5 WTBG ist der Widerruf dann zu erlassen. Annahme: die sechs Monate sind volle
 Monate ohne Ausübung. -/

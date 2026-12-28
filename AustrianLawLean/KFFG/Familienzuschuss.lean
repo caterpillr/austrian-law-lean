@@ -51,10 +51,10 @@ die Verordnung ist deshalb nicht geprüft.
 * **Die Stufen sind lückenlos.** Jedes gewichtete Pro-Kopf-Einkommen bis 1 143 Euro (ganze Euro)
   hat genau einen Monatsbetrag, darüber keinen (`betrag_lueckenlos`). Die Grenze von 1 143,50 Euro
   ist in ganzen Euro nicht darstellbar: 1 143,50 Euro wird je nach Rundung zu 1 143 oder 1 144
-  (`grenze_1143_50_offen`).
+  (Lesart der Rundung; kein eigener Satz im Modell).
 * **Ein Alleinerzieher hat das höhere Gewicht nicht zusätzlich.** Nach § 6 Abs 2 lit d ersetzt
-  das Gewicht 1,6 die Gewichte für den Erwachsenen; die wörtliche Summe 1,0 + 1,6 = 2,6 würde den
-  Zuschuss halbieren (`alleinerzieher_nicht_summe`). Das ist eine Lesart.
+  das Gewicht 1,6 die Gewichte für den Erwachsenen; die wörtliche Summe 1,0 + 1,6 = 2,6 würde das
+  Gewicht erhöhen und den Pro-Kopf-Betrag senken (`alleinerzieher_nicht_summe`: 210 statt 260). Das ist eine Lesart.
 * **Der Zuschuss endet mit dem Monat, in dem das Kind das zehnte Lebensjahr vollendet.** Ein
   Monat ist zahlbar, wenn zu Monatsbeginn höchstens 119 Monate vollendet sind (`monat_zahlbar_grenze`).
 * **Die Gesamtdauer ist 48 Monate, die Antragsdauer sechs Monate.** Beide Grenzen gelten getrennt
@@ -199,7 +199,7 @@ example : gewichtung .alleinerziehend 1 ≠ 310 := by decide
 gerundet 56. -/
 example : proKopfEuro 120000 180 = 56 := by decide
 
-/-- Rundung: 187,50 Euro monatlich (3 000 Euro im Jahr, Alleinerzieher ohne Kind) wird 188. -/
+/-- Rundung: 187,50 Euro monatlich (3 600 Euro im Jahr, Alleinerzieher ohne Kind) wird 188. -/
 theorem rundung_halbe_euro_aufrunden : proKopfEuro 360000 160 = 188 := by decide
 
 /-- § 6 Abs 3, Grenzen: 353 Euro ist noch 269 Euro, 354 Euro schon 244 Euro. -/
