@@ -223,7 +223,7 @@ def BlattW.text : BlattW → String
   | .keineStaatsbuergerschaft => "Nein. Zum Nationalrat wählen\nnur Österreicherinnen und\nÖsterreicher."
   | .zuJung => "Nein. Sie sind am Wahltag\nnoch nicht 16."
   | .ausgeschlossen => "Nein, solange der Ausschluss\ndauert."
-  | .auslandEintragen => "Jetzt nicht. Beantragen Sie die\nEintragung in die Wählerevidenz\nbei Ihrer früheren Gemeinde.\n(Fristen beachten.)"
+  | .auslandEintragen => "Jetzt nicht. Beantragen Sie die\nEintragung in die Wählerevidenz, meist\nbei der Gemeinde Ihres letzten\nHauptwohnsitzes in Österreich.\n(Fristen beachten.)"
   | .berichtigen => "Jetzt nicht. Beantragen Sie in der\nEinsichtsfrist eine Berichtigung\nbei Ihrer Gemeinde."
   | .wahlkarte => "Ja. Beantragen Sie eine Wahlkarte.\nSie wählen per Brief oder in\neinem Wahllokal."
   | .wahllokal => "Ja. Gehen Sie in Ihr Wahllokal\nund nehmen Sie einen Ausweis mit."

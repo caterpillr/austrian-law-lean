@@ -1,0 +1,23 @@
+digraph "Darf ich für den Nationalrat kandidieren?\nUnsicher bei einer Frage? Fragen Sie die Wahlbehörde." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf ich für den Nationalrat kandidieren?\nUnsicher bei einer Frage? Fragen Sie die Wahlbehörde."; labelloc=t; fontname="Helvetica";
+  "k-staat" [label="Sind Sie am Stichtag (82 Tage vor\nder Wahl) österreichische\nStaatsbürgerin oder Staatsbürger?", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie am Stichtag (82 Tage vor der Wahl) österreichische Staatsbürgerin oder Staatsbürger?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#dbe9f7"];
+  "k-18" [label="Sind Sie spätestens am\nWahltag 18 Jahre alt?", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie spätestens am Wahltag 18 Jahre alt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "k-wahlrecht" [label="Sind Sie vom Wahlrecht\nausgeschlossen? (§ 22)", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie vom Wahlrecht ausgeschlossen? (§ 22)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40129345/NOR40129345.html", fillcolor="#f2f2f2"];
+  "k-waehlbarkeit" [label="Wurden Sie wegen einer vorsätzlichen\nTat zu mehr als 6 Monaten unbedingter\noder mehr als 1 Jahr bedingter Haft\nverurteilt (bei Korruption: mehr als\n6 Monate), und ist die Frist von\n6 Monaten danach noch nicht um? (§ 41)", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Wurden Sie wegen einer vorsätzlichen Tat zu mehr als 6 Monaten unbedingter oder mehr als 1 Jahr bedingter Haft verurteilt (bei Korruption: mehr als 6 Monate), und ist die Frist von 6 Monaten danach noch nicht um? (§ 41)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "kb-staat" [label="Nein. Wählbar sind nur\nÖsterreicherinnen und\nÖsterreicher.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Wählbar sind nur Österreicherinnen und Österreicher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-jung" [label="Nein. Sie sind am Wahltag\nnoch nicht 18.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Sie sind am Wahltag noch nicht 18.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-wahlrecht" [label="Nein. Wer nicht wählen darf,\nkann auch nicht gewählt werden.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Wer nicht wählen darf, kann auch nicht gewählt werden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40129345/NOR40129345.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-waehlbarkeit" [label="Nein, Sie sind nicht wählbar.\nWählen dürfen Sie aber.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein, Sie sind nicht wählbar. Wählen dürfen Sie aber.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-ja" [label="Ja. Eine Partei muss Sie\nauf ihren Wahlvorschlag setzen,\nund Sie müssen zustimmen.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Ja. Eine Partei muss Sie auf ihren Wahlvorschlag setzen, und Sie müssen zustimmen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-staat" -> "k-18" [label="ja"];
+  "k-staat" -> "kb-staat" [label="nein"];
+  "k-18" -> "k-wahlrecht" [label="ja"];
+  "k-18" -> "kb-jung" [label="nein"];
+  "k-wahlrecht" -> "kb-wahlrecht" [label="ja"];
+  "k-wahlrecht" -> "k-waehlbarkeit" [label="nein"];
+  "k-waehlbarkeit" -> "kb-waehlbarkeit" [label="ja"];
+  "k-waehlbarkeit" -> "kb-ja" [label="nein"];
+}
