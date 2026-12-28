@@ -221,8 +221,10 @@ def ueberlassungNichtVerboten : Ueberlassung → Bool
   | .ganz j => j
   | .teil k g => k && g
 
-/-- § 35 Abs 2 Satz 2: Genehmigt wird, wenn der Übernehmer zur Jagdpacht geeignet ist und keine Bedenken bestehen. -/
-def genehmigungZuErteilen (geeignet bedenken : Wertung) : Wertung := geeignet.und bedenken.nicht
+/-- § 35 Abs 2: Genehmigt wird nur mit Zustimmung der Jagdkommission (Satz 1), wenn der Übernehmer zur Jagdpacht geeignet ist
+und keine Bedenken bestehen (Satz 2). -/
+def genehmigungZuErteilen (kommissionStimmtZu : Bool) (geeignet bedenken : Wertung) : Wertung :=
+  (Wertung.ofBool kommissionStimmtZu).und (geeignet.und bedenken.nicht)
 
 /-! ## Sätze und Beispiele -/
 
@@ -285,6 +287,7 @@ example : jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) f
     stellvertreterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja .ja false = some .nein ∧
     ueberlassungNichtVerboten (.ganz false) = false ∧ ueberlassungNichtVerboten (.ganz true) = true ∧
     ueberlassungNichtVerboten (.teil true false) = false ∧ ueberlassungNichtVerboten (.teil true true) = true ∧
-    genehmigungZuErteilen .ja .nein = .ja ∧ genehmigungZuErteilen .ja .ja = .nein := by decide
+    genehmigungZuErteilen true .ja .nein = .ja ∧ genehmigungZuErteilen true .ja .ja = .nein ∧
+    genehmigungZuErteilen false .ja .nein = .nein := by decide
 
 end AustrianLawLean.SbgJagdG.Paechter

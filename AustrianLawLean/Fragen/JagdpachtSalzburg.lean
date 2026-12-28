@@ -33,9 +33,10 @@ open AustrianLawLean.SbgJagdG.Verpachtung in
 theorem frage_ausrufpreis : neuerAusrufpreis 400000 = 200000 := by decide
 
 open AustrianLawLean.SbgJagdG.Verpachtung in
-/-- **Frage:** Ein Grundeigentümer in Salzburg hat 2026 einen Anteil am Jagdpachtzins von 6,99 Euro und begehrt ihn nicht rechtzeitig. Bekommt
+/-- **Frage:** Ein Grundeigentümer in Salzburg hat 2026 einen Anteil am Jagdpachtzins von 6,99 Euro und begehrt ihn nicht binnen acht Wochen. Bekommt
     er ihn noch?
-    **Antwort:** Nein, Anteile unter 7 Euro verfallen, wenn sie nicht rechtzeitig begehrt werden. -/
+    **Antwort:** Nein, Anteile unter 7 Euro verfallen, wenn sie nicht binnen
+    acht Wochen begehrt werden. -/
 theorem frage_verfall : anteilVerfaellt ⟨2026, 1, 1⟩ 699 false = some true := by decide
 
 open AustrianLawLean.SbgJagdG.Paechter in

@@ -26,7 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Funktionen mit `stichtag` rechnen nur ab dem Beginn der zitierten Fassung (1. März 2015, § 34 ab 1. Jänner 2025 für die
 7 €, vom 1. März 2015 bis dahin mit 4 €) und sagen davor `none`. Pachtverträge, die vor dem 1. Jänner 1994 geschlossen
-wurden, richten sich nach dem Jagdgesetz 1977 (§ 161 Abs 5); das Modell meint nur spätere.
+wurden, richten sich nach dem Jagdgesetz 1977 (§ 161 Abs 5); das Modell meint nur spätere. Die Fristfunktionen antworten für
+Anlässe vor dem 1. März 2015 mit `offen`: Die früheren Fassungen der §§ 28 und 30 bis 34 wurden nicht gelesen.
 
 ## Rechtsprechung
 
@@ -67,6 +68,9 @@ def seit2015 : Datum := ⟨2015, 3, 1⟩
 /-- Beginn der Fassung des § 34 mit 7 €. -/
 def seit2025 : Datum := ⟨2025, 1, 1⟩
 
+/-- Für Anlässe vor der gelesenen Fassung sagt das Modell nichts. -/
+def ab2015 (anlass : Datum) (w : Wertung) : Wertung := if Datum.lt anlass seit2015 then .offen else w
+
 /-- Frist einer Leistung aus dem Pachtverhältnis: § 903 ABGB bzw. Art 5 EuFrÜb (**Lesart**: zivilrechtliche Frist; beim
 Karfreitag offen). -/
 def bisZivil (ende tag : Datum) : Wertung :=
@@ -80,7 +84,7 @@ Periode beginnt am 1. Jänner `beginnJahr` (**Lesart**: letzter Tag 31. August d
 später; fällt der 31. August auf einen freien Tag, ist die Vorlage bis zum vorangehenden Werktag rechtzeitig und danach bis
 zum rechnerischen Tag offen. -/
 def pachtbedingungenRechtzeitig (beginnJahr : Nat) (vorgelegt : Datum) : Wertung :=
-  if Datum.lt vorgelegt ⟨2000, 1, 1⟩ then .offen else
+  if Datum.lt vorgelegt seit2015 || decide (beginnJahr ≤ 2000) then .offen else
     (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 8, 31⟩ : Datum).toTag).rechtzeitig vorgelegt.toTag
 
 /-- § 28 Abs 2 Satz 3: Ausrufpreis, wenn die Behörde ihn festlegt: ausgehend von 75 % des bisherigen Pachtzinses (Cent,
@@ -118,7 +122,7 @@ def zuschlagMoeglich (ausrufCent : Nat) (anbote : List Nat) : Bool := anbote.any
 angezeigt sein (**Lesart**: letzter Tag 30. Juni des Vorjahres; zurückberechnet wie bei § 28 Abs 2). Zu spät:
 Versteigerung. -/
 def beschlussRechtzeitig (beginnJahr : Nat) (angezeigt : Datum) : Wertung :=
-  if Datum.lt angezeigt ⟨2000, 1, 1⟩ then .offen else
+  if Datum.lt angezeigt seit2015 || decide (beginnJahr ≤ 2000) then .offen else
     (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 6, 30⟩ : Datum).toTag).rechtzeitig angezeigt.toTag
 
 /-- Die Widersprüche gegen den Beschluss: Zahl der Eigentümer (Miteigentümer einer Fläche zählen als eine Stimme, § 30
@@ -142,16 +146,16 @@ def zustimmungErteilt (w : Widerspruch) : Bool :=
 /-- § 30 Abs 2 Satz 2 und Abs 3: Widerspruch binnen vier Wochen ab Kundmachung (**Lesart**: Ende nach § 33 AVG oder Art 5
 EuFrÜb). -/
 def widerspruchRechtzeitig (kundmachung eingebracht : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 28) eingebracht
+  ab2015 kundmachung (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 28) eingebracht)
 
 /-- § 30 Abs 4 Satz 1 und 2: Antrag auf Unwirksamerklärung: nur ein Grundeigentümer, der Widerspruch erhoben hat (VwGH
 99/03/0012), binnen vier Wochen ab der Kundmachung der Feststellung. -/
 def unwirksamerklaerungAntrag (widersprochen : Bool) (feststellung antrag : Datum) : Wertung :=
-  (Wertung.ofBool widersprochen).und (rechtzeitigAvgOderArt5 (Datum.plusTage feststellung 28) antrag)
+  ab2015 feststellung ((Wertung.ofBool widersprochen).und (rechtzeitigAvgOderArt5 (Datum.plusTage feststellung 28) antrag))
 
 /-- § 30 Abs 4 Satz 3: neuer Beschluss binnen zwölf Wochen nach Rechtskraft des Unwirksamerklärungsbescheids. -/
 def neuerBeschlussRechtzeitig (rechtskraft angezeigt : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage rechtskraft 84) angezeigt
+  ab2015 rechtskraft (rechtzeitigAvgOderArt5 (Datum.plusTage rechtskraft 84) angezeigt)
 
 /-! ## Vertrag, Kaution, Pachtzins (§§ 31 bis 33) -/
 
@@ -162,14 +166,15 @@ def vereinbarungWirksam (stichtag : Datum) (schriftlich : Bool) : Option Wertung
 
 /-- § 31 Abs 2: Vorlage binnen vier Wochen nach Unterfertigung. -/
 def vertragVorgelegtRechtzeitig (unterfertigt vorgelegt : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage unterfertigt 28) vorgelegt
+  ab2015 unterfertigt (rechtzeitigAvgOderArt5 (Datum.plusTage unterfertigt 28) vorgelegt)
 
 /-- § 31 Abs 4: Ein geänderter Vertrag binnen drei Monaten ab dem Auftrag. -/
 def geaenderterVertragRechtzeitig (auftrag vorgelegt : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusMonate auftrag 3) vorgelegt
+  ab2015 auftrag (rechtzeitigAvgOderArt5 (Datum.plusMonate auftrag 3) vorgelegt)
 
 /-- § 32 Abs 1: Die Kaution (ein Jahrespachtzins) ist binnen vier Wochen nach Abschluss zu leisten. -/
-def kautionRechtzeitig (abschluss geleistet : Datum) : Wertung := bisZivil (Datum.plusTage abschluss 28) geleistet
+def kautionRechtzeitig (abschluss geleistet : Datum) : Wertung :=
+  ab2015 abschluss (bisZivil (Datum.plusTage abschluss 28) geleistet)
 
 /-- § 32 Abs 4: Muss die Kaution ergänzt werden? Ja, wenn sie infolge ihrer Verwendung unter den jährlichen Pachtzins
 gesunken ist. Liegt sie aus anderem Grund darunter (etwa höherer Pachtzins), sagt der Absatz nichts (`offen`). -/
@@ -178,7 +183,8 @@ def ergaenzungNoetig (kautionCent zinsCent : Nat) (durchVerwendung : Bool) : Wer
 
 /-- § 32 Abs 4: Ergänzung auf die ursprüngliche Höhe binnen vier Wochen nach schriftlicher Aufforderung (**Annahme**: die
 Aufforderung der Jagdkommission war schriftlich). -/
-def ergaenzungRechtzeitig (aufforderung geleistet : Datum) : Wertung := bisZivil (Datum.plusTage aufforderung 28) geleistet
+def ergaenzungRechtzeitig (aufforderung geleistet : Datum) : Wertung :=
+  ab2015 aufforderung (bisZivil (Datum.plusTage aufforderung 28) geleistet)
 
 /-- § 32 Abs 5: Die Kaution ist sechs Monate nach Ablauf der Pachtzeit zurückzustellen, soweit sie nicht beansprucht
 wird: der Betrag in Cent. -/
@@ -189,10 +195,12 @@ def rueckstellungFaellig (ablauf : Datum) : Datum := Datum.plusMonate ablauf 6
 
 /-- § 33 Abs 1: Der Pachtzins eines Jahres ist im Jänner zu entrichten (**Lesart**: bis 31. Jänner, Ende am freien Tag nach
 § 903 ABGB). -/
-def pachtzinsRechtzeitig (jahr : Nat) (gezahlt : Datum) : Wertung := bisZivil ⟨jahr, 1, 31⟩ gezahlt
+def pachtzinsRechtzeitig (jahr : Nat) (gezahlt : Datum) : Wertung :=
+  ab2015 ⟨jahr, 1, 31⟩ (bisZivil ⟨jahr, 1, 31⟩ gezahlt)
 
 /-- § 33 Abs 2: Nachzahlung binnen vier Wochen nach der Aufforderung (**Annahme**: sie war schriftlich). -/
-def nachzahlungRechtzeitig (aufforderung gezahlt : Datum) : Wertung := bisZivil (Datum.plusTage aufforderung 28) gezahlt
+def nachzahlungRechtzeitig (aufforderung gezahlt : Datum) : Wertung :=
+  ab2015 aufforderung (bisZivil (Datum.plusTage aufforderung 28) gezahlt)
 
 /-! ## Verteilung des Pachtzinses (§ 34) -/
 
@@ -201,13 +209,14 @@ def verfallGrenzeCent (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag seit2015 then none else if Datum.lt stichtag seit2025 then some 400 else some 700
 
 /-- § 34 Abs 3: Verfällt ein Anteil zugunsten der Jagdkommission? Nur unter der Grenze und nur, wenn er nicht binnen acht
-Wochen begehrt wurde. -/
+Wochen begehrt wurde. `stichtag` wählt die Grenze (4 € oder 7 €); welcher Tag dafür zählt, wenn die Frist über den
+Jahreswechsel 2024/2025 läuft, ist nicht geregelt gelesen und muss der Aufrufer entscheiden. -/
 def anteilVerfaellt (stichtag : Datum) (anteilCent : Nat) (begehrtRechtzeitig : Bool) : Option Bool :=
   (verfallGrenzeCent stichtag).map fun g => decide (anteilCent < g) && !begehrtRechtzeitig
 
 /-- § 34 Abs 3 Satz 1: Beschwerde gegen die Anteile binnen acht Wochen ab der Kundmachung. -/
 def anteilBeschwerdeRechtzeitig (kundmachung eingebracht : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 56) eingebracht
+  ab2015 kundmachung (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 56) eingebracht)
 
 /-! ## Sätze und Beispiele -/
 
@@ -242,6 +251,9 @@ davor rechtzeitig, am freien Tag offen, danach zu spät. -/
 example : pachtbedingungenRechtzeitig 2043 ⟨2042, 8, 29⟩ = .ja ∧ pachtbedingungenRechtzeitig 2043 ⟨2042, 8, 31⟩ = .offen ∧
     pachtbedingungenRechtzeitig 2043 ⟨2042, 9, 1⟩ = .nein ∧ beschlussRechtzeitig 2041 ⟨2040, 6, 29⟩ = .ja ∧
     beschlussRechtzeitig 2041 ⟨2040, 6, 30⟩ = .offen ∧ beschlussRechtzeitig 2041 ⟨2040, 7, 2⟩ = .nein := by decide +kernel
+/-- Anlässe vor dem 1. März 2015 bleiben offen. -/
+example : widerspruchRechtzeitig ⟨2014, 3, 3⟩ ⟨2014, 3, 10⟩ = .offen ∧
+    kautionRechtzeitig ⟨2015, 2, 27⟩ ⟨2015, 3, 2⟩ = .offen := by decide +kernel
 /-- Vier Wochen ab Kundmachung am 2. März 2026 enden am Montag, 30. März. -/
 example : widerspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ widerspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = .nein ∧
     unwirksamerklaerungAntrag true ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧
