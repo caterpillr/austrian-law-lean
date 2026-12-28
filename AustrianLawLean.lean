@@ -2172,6 +2172,7 @@ import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
+import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
 import AustrianLawLean.Fragen.GewaesserUndWasserrecht
@@ -3422,6 +3423,8 @@ import AustrianLawLean.Jugendschutz.Uebersicht
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KardioG.Ausbildung
+import AustrianLawLean.KardioG.Berufsberechtigung
 import AustrianLawLean.KartG.Abstellung
 import AustrianLawLean.KartG.Amtshilfe
 import AustrianLawLean.KartG.Anmeldeschwellen
@@ -4400,6 +4403,9 @@ import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
+import AustrianLawLean.SanG.Ausbildung
+import AustrianLawLean.SanG.Berufsberechtigung
+import AustrianLawLean.SanG.Strafen
 import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgBSFG.Ausbildung
 import AustrianLawLean.SbgBSFG.Befugnis
