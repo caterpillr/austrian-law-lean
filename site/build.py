@@ -1933,6 +1933,7 @@ FRAGEN_GRUPPE = {
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
+    "SchischulVerbandSalzburg": 2,  # AustrianLawLean/Fragen/SchischulVerbandSalzburg.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
@@ -1999,6 +2000,7 @@ FRAGEN_GRUPPE = {
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
+    "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean

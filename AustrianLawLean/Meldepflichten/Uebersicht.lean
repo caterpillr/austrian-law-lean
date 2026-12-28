@@ -1,6 +1,7 @@
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.ASVG.Leistungszustaendigkeit126
@@ -259,6 +260,12 @@ theorem heirat_reisepass :
       ⟨2027, 1, 1⟩ = true ∧
     PassG.Versagung.entziehungReisepass ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ {} ⟨2027, 1, 1⟩ = false := by
   decide
+
+/-- Gemeindedienst Steiermark (§ 15 GVBG): Änderungen des Personenstandes binnen zwei Wochen mit Urkunden anzeigen (hier ohne
+    Verschiebung gerechnet). -/
+theorem heirat_gemeindedienst_steiermark :
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
 /-- Familienbeihilfe: ein Monat ab Bekanntwerden (FLAG § 25); hier 4. 11. bis 4. 12. 2026. -/
 theorem familienbeihilfe_meldefrist :
