@@ -26,7 +26,8 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH/OGH-Rechtssätze, RIS-Normsuche vom 28. 12. 2026 (`Vbg Straßengesetz § 58c`): 0 Treffer. Die Vorschriften gelten erst seit 2024.
+RIS-Normsuche vom 28. 12. 2026 in den Rechtssätzen (OGH: `Vbg Straßengesetz § 58c`; VwGH und VfGH: `Vlbg StraßenG`): kein Rechtssatz zu
+§§ 58a bis 58g oder § 62 in der geltenden Fassung. Die Vorschriften gelten erst seit 2024. Entscheidungstexte nicht durchsucht.
 
 ## Geltungsbeginn
 

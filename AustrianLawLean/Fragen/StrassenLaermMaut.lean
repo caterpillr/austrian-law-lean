@@ -33,7 +33,7 @@ theorem frage_vbg_tageskarte :
 
 open AustrianLawLean.VbgStrG.Maut in
 /-- **Frage:** Ich habe in Vorarlberg eine gebührenpflichtige Gemeindestraße ohne zu zahlen befahren. Wie hoch kann die Strafe sein?
-    **Antwort:** Offen bleibt die konkrete Strafe; die Höchststrafe beträgt 2 000 Euro (§ 62 Abs 1 lit n und Abs 2 Vorarlberger Straßengesetz),
+    **Antwort:** Offen ist die konkrete Strafe; die Höchststrafe beträgt 2 000 Euro (§ 62 Abs 1 lit n und Abs 2 Vorarlberger Straßengesetz),
     wenn die Tat nicht nach der Straßenpolizei strafbar ist. -/
 theorem frage_vbg_schwarzfahrt :
     hoechststrafeCent ⟨2026, 6, 1⟩ ⟨.ohneGebuehrBenuetzt, false, false, .landesOderGemeinde, false, false⟩ = some (some 200000) := by
@@ -68,9 +68,9 @@ theorem frage_ktn_laermkarte : hauptverkehrsstrasse ⟨2026, 6, 1⟩ true 350000
   decide
 
 open AustrianLawLean.KtnStrG.Umgebungslaerm in
-/-- **Frage:** Kann ich in Kärnten auf Grund des Aktionsplans Lärmschutzfenster einklagen?
-    **Antwort:** Offen nach anderen Rechtsgrundlagen, aus den Regeln über Aktionspläne selbst folgt kein Recht (§ 69 Abs 6 Kärntner
-    Straßengesetz 2017): Maßnahmen sind vorzusehen, wenn die Voraussetzungen des Abs 5 vorliegen, ein subjektives Recht gibt Abs 6 nicht. -/
+/-- **Frage:** Muss der Kärntner Aktionsplan Maßnahmen gegen Straßenlärm vorsehen, wenn der Lärm die Gesundheit schädigen kann?
+    **Antwort:** Ja (§ 69 Abs 5 Kärntner Straßengesetz 2017). Ein eigenes Recht, eine bestimmte Maßnahme zu verlangen, entsteht daraus
+    nicht (§ 69 Abs 6); ob andere Vorschriften eines geben, beantwortet das Modell nicht. -/
 theorem frage_ktn_massnahmen : massnahmenVorzusehen ⟨2026, 6, 1⟩ ja offen offen = some ja := by
   decide
 

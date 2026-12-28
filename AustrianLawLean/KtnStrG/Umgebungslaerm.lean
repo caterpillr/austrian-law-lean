@@ -27,7 +27,8 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH/OGH-Rechtssätze, RIS-Normsuche vom 28. 12. 2026 (`K-StrG § 69`, `§ 70`): 0 Treffer.
+RIS-Normsuche vom 28. 12. 2026 in den Rechtssätzen (OGH: `K-StrG § 69`, `§ 70`; VwGH: `K-StrG § 66`, `§ 69`; VfGH und VwGH:
+`Krnt StraßenG 2017 § 69`): 0 Treffer. Entscheidungstexte nicht durchsucht.
 
 ## Geltungsbeginn
 
@@ -176,9 +177,6 @@ theorem kaernten_frueher :
 
 /-! ## Überprüfung (§ 69 Abs 4) und Maßnahmen (Abs 5 und 6) -/
 
-/-- Ab diesem Tag verweist § 69 Abs 4 auf die Richtlinie. -/
-def richtlinienAb : Datum := ⟨2020, 11, 5⟩
-
 /-- **§ 69 Abs 4**: Ist die Überprüfung am `tag` noch rechtzeitig? Spätestens fünf Jahre nach `anker`, dem Tag der Erstellung (bis
     4. 11. 2020) oder der Genehmigung (seither, Art 8 Abs 5 der Richtlinie). Die Fassung richtet sich nach dem `anker` (**Lesart**: Für
     ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht). `none` vor dem 10. 3. 2017. Eine bedeutsame
@@ -186,15 +184,6 @@ def richtlinienAb : Datum := ⟨2020, 11, 5⟩
     @key 20000303/p69/abs4 -/
 def ueberpruefungRechtzeitig (k : Fristkalender) (anker tag : Datum) : Option Wertung :=
   if anker.lt ⟨2017, 3, 10⟩ then none else some (bisSpaetestens k (anker.plusJahre 5) tag)
-
-/-- Welcher Tag der Anker ist. -/
-inductive Anker where
-  | erstellung
-  | genehmigung
-  deriving DecidableEq, Repr
-
-/-- **§ 69 Abs 4**: Der Anker der Fünfjahresfrist nach dem Tag, an dem der Plan entstanden ist. -/
-def anker (entstanden : Datum) : Anker := if entstanden.lt richtlinienAb then .erstellung else .genehmigung
 
 /-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn schädliche Auswirkungen auf die Gesundheit möglich sind, eine
     unzumutbare Belästigung möglich ist oder die Einhaltung geltender Grenzwerte nicht gewährleistet erscheint.
@@ -223,6 +212,7 @@ example : ballungsraum tag2023 .ja 1000 100001 = some .ja ∧ ballungsraum tag20
 example : hauptverkehrsstrasse tag2023 true 3000001 = some true ∧ hauptverkehrsstrasse tag2023 true 3000000 = some false ∧
     hauptverkehrsstrasse tag2023 false 5000000 = some false ∧ hauptverkehrsstrasse ⟨2016, 1, 1⟩ true 5000000 = none := by decide
 
+example : feststellungTermin = ⟨2008, 9, 30⟩ := rfl
 example : karteTermin .ueberSechs 0 = ⟨2007, 5, 31⟩ ∧ karteTermin .alle 3 = ⟨2027, 5, 31⟩ ∧ karteTermin .ueberSechs 1 = ⟨2012, 5, 31⟩ := by
   decide
 example : (karteTermin .alle 3).jahr = 2027 := (karten_nach_2012 3).1
@@ -235,7 +225,6 @@ example : planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 2⟩ = .o
 example : ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ ⟨2023, 6, 1⟩ = some .ja ∧
     ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ ⟨2023, 6, 5⟩ = some .nein ∧
     ueberpruefungRechtzeitig (argKalender .offen) ⟨2016, 6, 1⟩ ⟨2021, 6, 1⟩ = none := by decide
-example : anker ⟨2020, 11, 4⟩ = .erstellung ∧ anker ⟨2020, 11, 5⟩ = .genehmigung := by decide
 
 example : massnahmenVorzusehen tag2023 .nein .nein .ja = some .ja ∧ massnahmenVorzusehen tag2023 .nein .nein .nein = some .nein ∧
     massnahmenVorzusehen tag2023 .nein .offen .nein = some .offen := by decide
