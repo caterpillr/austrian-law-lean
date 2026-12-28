@@ -1948,6 +1948,7 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
+    "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean

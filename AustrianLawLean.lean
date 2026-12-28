@@ -2529,6 +2529,7 @@ import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.SbgLandesbedienstete
+import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
@@ -4626,10 +4627,14 @@ import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Abfertigung
+import AustrianLawLean.SbgLVBG.Auszeiten
 import AustrianLawLean.SbgLVBG.Beendigung
 import AustrianLawLean.SbgLVBG.Dienstverhinderung
+import AustrianLawLean.SbgLVBG.Entgelt
 import AustrianLawLean.SbgLVBG.Freistellung
+import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.SbgLVBG.Kuendigung
+import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
