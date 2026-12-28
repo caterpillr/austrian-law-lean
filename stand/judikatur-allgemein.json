@@ -3297,6 +3297,15 @@
       "dateien": [
         "AustrianLawLean/BgldLBG/Anlagen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FeuerwehrG NÖ 2015 §76",
+      "gericht": "Lvwg",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Funktionen.lean"
+      ]
     }
   ]
 }
