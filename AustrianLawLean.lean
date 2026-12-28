@@ -2110,6 +2110,7 @@ import AustrianLawLean.Fragen.FuehrerscheinAbnahme
 import AustrianLawLean.Fragen.FuehrerscheinAusland
 import AustrianLawLean.Fragen.FuehrerscheinEntzug
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
+import AustrianLawLean.Fragen.FuehrerscheinKrankheit
 import AustrianLawLean.Fragen.FuehrerscheinMachen
 import AustrianLawLean.Fragen.FuehrerscheinVerloren
 import AustrianLawLean.Fragen.FundUndVerjaehrung
@@ -2679,9 +2680,15 @@ import AustrianLawLean.FSG.VorlaeufigeAbnahme39
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSG.Zuverlaessigkeit7
+import AustrianLawLean.FSGGV.AerzteKosten22
+import AustrianLawLean.FSGGV.Anfaelle12
+import AustrianLawLean.FSGGV.DiagrammAnfall
 import AustrianLawLean.FSGGV.Eignung
+import AustrianLawLean.FSGGV.Herz10
+import AustrianLawLean.FSGGV.Psyche13
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
+import AustrianLawLean.FSGGV.Verkehrspsychologie17
 import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.FSGPV.Pruefungsfahrzeug
 import AustrianLawLean.FSVG.Beitrag
