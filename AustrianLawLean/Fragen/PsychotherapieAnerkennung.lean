@@ -37,7 +37,9 @@ theorem frage_praxis_im_wohnzimmer : Berufssitz.ortGeeignet .ja .nein = .nein :=
 
 /-- **Frage:** Eine Therapeutin aus Deutschland will zwei Wochen in Österreich arbeiten. Darf sie einfach anfangen?
 **Antwort:** Nein, wenn die Tätigkeit einen Aufenthalt in Österreich braucht und sie das noch nicht gemeldet hat. Außer in
-dringenden Fällen (dann Meldung unverzüglich danach) braucht es vorher die vollständige Meldung (§ 34 Abs 2 und 7 PThG 2024). -/
+dringenden Fällen (dann Meldung unverzüglich danach) braucht es vorher die vollständige Meldung; prüft die Behörde dann die
+Qualifikation, ist auch deren Ausgang abzuwarten (§ 34 Abs 2, 4 und 7 PThG 2024). Wer nur an einer Ausbildungseinrichtung lehrt,
+für den gilt statt dessen die Bekanntgabe nach § 36. -/
 theorem frage_therapeutin_aus_deutschland :
     Dienstleistung.beginnZulaessig ⟨true, false, .nein, .keine⟩ = .nein := by decide
 
