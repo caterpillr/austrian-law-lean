@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 10000568): § 37 (`LOO40001579`, seit 1. Jänner 2001), § 96 (`LOO40011363`, seit 5. August 2011), § 103 (Übergangsbestimmung, gelesen in der Gesamtfassung). Quelle: Rechtsinformationssystem des
+Fassung: RIS, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 10000568): § 37 (`LOO40001579`, seit 1. Jänner 2001), § 96 (`LOO40011363`, seit 5. August 2011), § 103 (`LOO40007373`, Übergangsbestimmung). Quelle: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0.
 
 * **§ 37 Z 7:** „die Zahl der für die Sonderklasse bestimmten Betten ein Viertel der für die Anstaltspflege bereitstehenden Bettenzahl nicht übersteigt.“

@@ -149,7 +149,8 @@ structure Lage where
 /-- § 69 Abs 2 und 3: Ist der Bürgermeister am Tag `tag` zu der Handlung ermächtigt? `none`: § 69 sagt dazu nichts (Voranschlag
 beschlossen, Haushaltsjahr vor 2020 oder ein Tag außerhalb der beiden ersten Vierteljahre). Im ersten Viertel schließt ein
 beschlossenes Provisorium die Ermächtigung aus („Solange ein solcher Beschluss des Gemeinderats nicht vorliegt“); im zweiten
-ist seine Wirkung offen. -/
+ist seine Wirkung offen. `nein` heißt nur, dass keine Ermächtigung aus § 69 Abs 2 besteht, nicht, dass der Bürgermeister
+nicht handeln darf: Das Provisorium selbst und andere Grundlagen (etwa für Pflichtausgaben) rechnet die Funktion nicht. -/
 def ermaechtigt (l : Lage) (h : Handlung) (tag : Datum) : Option Wertung :=
   if l.jahr < 2020 || l.voranschlagBeschlossen || decide (tag.jahr ≠ l.jahr) then none
   else if tag.monat ≤ 3 then

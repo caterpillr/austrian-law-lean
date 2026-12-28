@@ -141,7 +141,10 @@ def zweiMonateEnde (a : Ansuchen) (k : Fristkalender) : Nat × Nat :=
     Vorausgesetzt: die Tätigkeit ist genehmigungspflichtig und die Person kein Konsiliarfacharzt. Bei `grenzeErstmals` darf sie
     ‚jedenfalls‘ bis zur Entscheidung ausgeübt werden; ob eine vorläufige Untersagung das aufhebt, ist offen.
     @key 10000420/p14/abs6a
-    @key 10000420/p14/abs7/satz2 -/
+    @key 10000420/p14/abs7/satz2
+    @key 10000420/p14/abs7/z1
+    @key 10000420/p14/abs7/z2
+    @nicht-modelliert 10000420/p14/abs7/s1: Anmerkung zur Änderung durch das Landesgesetzblatt -/
 def vorlaeufigErlaubt (a : Ansuchen) (heute : Datum) (k : Fristkalender) : Option Wertung :=
   if Datum.lt a.einbringung ⟨2011, 12, 1⟩ = true ∨ Datum.lt heute a.einbringung = true then none
   else if a.grenzeErstmals = true then some (if a.untersagt = true then .offen else .ja)

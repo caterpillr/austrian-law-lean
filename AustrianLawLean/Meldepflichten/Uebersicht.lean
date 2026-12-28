@@ -1,3 +1,5 @@
+import AustrianLawLean.OoeLVBG.Bezuege
+import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
@@ -279,6 +281,21 @@ theorem heirat_pension : ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2 :
 /-- Krankmeldung ohne Verzug; Säumnis kostet Entgelt für ihre Dauer (EFZG § 4 Abs 1, 4). -/
 theorem arbeit_krankmeldung :
     EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7 := by decide
+
+/-- Landesdienst Oberösterreich (§ 13 Abs 4, 5 Oö. LVBG): ärztliche Bescheinigung bei mehr als drei Arbeitstagen oder auf Verlangen;
+sonst entfallen die Bezüge, außer unabwendbare Hindernisse sind glaubhaft. -/
+theorem arbeit_ooe_bescheinigung :
+    OoeLVBG.Bezuege.bescheinigungNoetig true 4 false = true ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 3 false = false ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 1 true = true ∧
+    OoeLVBG.Bezuege.bezuegeEntfallen .ja .nein = .ja := by decide
+
+/-- Landesdienst Oberösterreich (§ 14 Abs 4 Oö. LVBG): Ansuchen vor der Aufnahme, wenn die Entgelte zusammen 400 Euro im Monat
+übersteigen (nicht Konsiliarfachärzte). -/
+theorem arbeit_ooe_nebenbeschaeftigung :
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] false = some true ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40000] false = some false ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] true = some false := by decide
 
 /-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
 theorem arbeit_unfall :

@@ -38,6 +38,9 @@ Zitate:
 * **§ 21 Abs 4 Satz 2** ist als Sonderregel für Jugendliche gelesen, die an die Stelle von Satz 1 tritt; „zu erhöhen“ als
   Anheben auf den Anteil an der Summe aus Grundrente und Zusatzrente für Erwerbsunfähige, nie unter die zuerkannte Rente. Ab dem
   18. Geburtstag gilt Satz 1.
+* **Zuerkannte Zusatzrente** (§ 21 Abs 4 Satz 2): Nach dem Wortlaut ist „die Grundrente“ zu erhöhen; dann käme eine
+  zuerkannte Zusatzrente dazu. Liest man den Satz als Vergleich der ganzen Rente, gebührt nur der höhere Betrag. Beides ist
+  vertretbar; die Funktion antwortet nur, wo die Lesarten übereinstimmen (`kovg_jugend_offen`).
 
 ## Rechtsprechung
 
@@ -116,39 +119,80 @@ theorem kovg_ausbildung_eine_genuegt (b : Wertung) : ausbildungAnspruch .ja b = 
 
 example : ausbildungAnspruch .ja .nein = .ja := (kovg_ausbildung_eine_genuegt .nein).1
 
-/-- § 21 Abs 4 Satz 1 und 2 KOVG: Die Rente in Cent je Monat während der Ausbildung. `zuerkannt`: die zuerkannte
-Beschädigtenrente; `euRente`: Grundrente und Zusatzrente für Erwerbsunfähige zusammen; `alterJahre`: vollendete Lebensjahre;
-`jugendlichNachPflichtschule`: die Ausbildung wurde nach dem Austritt aus der Pflichtschule bewilligt. Für diese
-Jugendlichen unter 18 nimmt das Modell Satz 2 als Sonderregel anstelle von Satz 1, mit der zuerkannten Rente als Untergrenze
-(**Lesart**; `kovg_jugend_lesart` zeigt den Unterschied).
+/-- § 21 Abs 4 Satz 2, erste Lesart (Wortlaut ‚die Grundrente … zu erhöhen‘): Nur die Grundrente wird auf den Anteil
+angehoben, eine zuerkannte Zusatzrente kommt dazu. Beträge in Cent je Monat; `anteil`: 50 oder 80 v. H. der Grundrente und
+Zusatzrente für Erwerbsunfähige. -/
+def jugendNurGrundrente (grundrente zusatzrente anteil : Nat) : Nat := max grundrente anteil + zusatzrente
+
+/-- § 21 Abs 4 Satz 2, zweite Lesart: Die ganze zuerkannte Rente wird mit dem Anteil verglichen, der höhere Betrag gebührt. -/
+def jugendGanzeRente (grundrente zusatzrente anteil : Nat) : Nat := max (grundrente + zusatzrente) anteil
+
+/-- § 21 Abs 4 Satz 1 und 2 KOVG: Die Rente in Cent je Monat während der Ausbildung. `grundrente` und `zusatzrente`: die
+zuerkannte Beschädigtenrente, getrennt; `euRente`: Grundrente und Zusatzrente für Erwerbsunfähige zusammen; `alterJahre`:
+vollendete Lebensjahre; `jugendlichNachPflichtschule`: die Ausbildung wurde nach dem Austritt aus der Pflichtschule bewilligt.
+Für diese Jugendlichen unter 18 nimmt das Modell Satz 2 als Sonderregel anstelle von Satz 1 (**Lesart**;
+`kovg_jugend_lesart` zeigt den Unterschied). Ob Satz 2 nur die Grundrente anhebt oder die ganze Rente vergleicht, ist offen:
+`none`, wenn die beiden Lesarten verschieden ausgehen (`kovg_jugend_offen`).
 @key 10008166/p21/abs4 -/
-def renteWaehrendAusbildung (gehindert jugendlichNachPflichtschule : Bool) (alterJahre zuerkannt euRente : Nat) : Nat :=
+def renteWaehrendAusbildung (gehindert jugendlichNachPflichtschule : Bool) (alterJahre grundrente zusatzrente euRente : Nat) :
+    Option Nat :=
   if jugendlichNachPflichtschule && decide (alterJahre < 18) then
-    max zuerkannt (euRente * (if alterJahre < 16 then 50 else 80) / 100)
-  else if gehindert then euRente
-  else zuerkannt
+    let anteil := euRente * (if alterJahre < 16 then 50 else 80) / 100
+    if jugendNurGrundrente grundrente zusatzrente anteil = jugendGanzeRente grundrente zusatzrente anteil then
+      some (jugendGanzeRente grundrente zusatzrente anteil)
+    else none
+  else if gehindert then some euRente
+  else some (grundrente + zusatzrente)
 
-/-- § 21 Abs 4 Satz 2: Jugendliche bekommen nie weniger als die zuerkannte Rente. -/
-theorem kovg_jugend_mindestens (g : Bool) (a z eu : Nat) (ha : a < 18) : z ≤ renteWaehrendAusbildung g true a z eu := by
-  unfold renteWaehrendAusbildung
+/-- § 21 Abs 4 Satz 2: Die Lesarten weichen ab genau dann, wenn eine Zusatzrente zuerkannt ist und die Grundrente unter dem
+Anteil liegt. -/
+theorem kovg_jugend_offen (g : Bool) (a gr z eu : Nat) (ha : a < 18) :
+    renteWaehrendAusbildung g true a gr z eu = none ↔ 0 < z ∧ gr < eu * (if a < 16 then 50 else 80) / 100 := by
+  unfold renteWaehrendAusbildung jugendNurGrundrente jugendGanzeRente
   simp only [Bool.true_and, ha, decide_true, ite_true]
-  exact Nat.le_max_left _ _
+  generalize eu * (if a < 16 then 50 else 80) / 100 = s
+  split
+  · constructor
+    · intro h; cases h
+    · intro h; omega
+  · constructor
+    · intro _; omega
+    · intro _; rfl
 
-example : 30000 ≤ renteWaehrendAusbildung false true 15 30000 100000 := kovg_jugend_mindestens false 15 30000 100000 (by decide)
+/-- § 21 Abs 4 Satz 2: Jede ausgegebene Rente Jugendlicher ist mindestens die zuerkannte. -/
+theorem kovg_jugend_mindestens (g : Bool) (a gr z eu r : Nat) (ha : a < 18)
+    (h : renteWaehrendAusbildung g true a gr z eu = some r) : gr + z ≤ r := by
+  unfold renteWaehrendAusbildung jugendGanzeRente at h
+  simp only [Bool.true_and, ha, decide_true, ite_true] at h
+  generalize eu * (if a < 16 then 50 else 80) / 100 = s at h
+  split at h
+  · cases h
+    exact Nat.le_max_left _ _
+  · cases h
+
+example : 30000 + 0 ≤ 50000 := kovg_jugend_mindestens false 15 30000 0 100000 50000 (by decide) (by decide)
 
 /-- § 21 Abs 4: Die Lesart am Beispiel: Ein gehinderter Fünfzehnjähriger bekommt im Modell die Hälfte nach Satz 2, nicht die
 volle Rente für Erwerbsunfähige nach Satz 1. -/
 theorem kovg_jugend_lesart :
-    renteWaehrendAusbildung true true 15 30000 100000 = 50000 ∧ renteWaehrendAusbildung true false 15 30000 100000 = 100000 := by
+    renteWaehrendAusbildung true true 15 30000 0 100000 = some 50000 ∧
+    renteWaehrendAusbildung true false 15 30000 0 100000 = some 100000 := by
   decide
+
+/-- § 21 Abs 4 Satz 2: Beispiele. Mit 300 Euro Grundrente, 200 Euro Zusatzrente und 1 000 Euro Rente für Erwerbsunfähige gibt
+die eine Lesart 700 Euro, die andere 500 Euro. -/
+example : jugendNurGrundrente 30000 20000 50000 = 70000 ∧ jugendGanzeRente 30000 20000 50000 = 50000 ∧
+    renteWaehrendAusbildung false true 15 30000 20000 100000 = none ∧
+    renteWaehrendAusbildung false true 15 60000 20000 100000 = some 80000 ∧
+    renteWaehrendAusbildung false true 17 80000 20000 100000 = some 100000 := by decide
 
 /-- § 21 Abs 4: die Grenzen 16 und 18; ohne Hinderung bleibt die zuerkannte Rente. -/
 theorem kovg_ausbildungsrente_grenzen :
-    renteWaehrendAusbildung true true 16 30000 100000 = 80000 ∧
-    renteWaehrendAusbildung true true 17 90000 100000 = 90000 ∧
-    renteWaehrendAusbildung true true 18 30000 100000 = 100000 ∧
-    renteWaehrendAusbildung false false 40 30000 100000 = 30000 ∧
-    renteWaehrendAusbildung true false 40 30000 100000 = 100000 := by decide
+    renteWaehrendAusbildung true true 16 30000 0 100000 = some 80000 ∧
+    renteWaehrendAusbildung true true 17 90000 0 100000 = some 90000 ∧
+    renteWaehrendAusbildung true true 18 30000 0 100000 = some 100000 ∧
+    renteWaehrendAusbildung false false 40 30000 20000 100000 = some 50000 ∧
+    renteWaehrendAusbildung true false 40 30000 20000 100000 = some 100000 := by decide
 
 /-- § 21 Abs 5 Satz 2 KOVG: Entgelt aus dem Ausbildungsbetrieb wird auf die Gebührnisse nach Abs 4 angerechnet.
 @key 10008166/p21/abs5 -/
@@ -261,11 +305,16 @@ def einschaetzungAm (stichtag : Grundlagen.Datum) (allgemein beruf : Nat) (gebur
 
 example : einschaetzungAm ⟨1997, 12, 31⟩ 40 60 ⟨1970, 5, 5⟩ true 1997 12 = none := by decide
 
-/-- § 21 Abs 4: `renteWaehrendAusbildung` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung. -/
-def renteWaehrendAusbildungAm (stichtag : Grundlagen.Datum) (gehindert jugendlichNachPflichtschule : Bool) (alterJahre zuerkannt euRente : Nat) : Option Nat :=
-  Fassungen.gilt .p21 stichtag (renteWaehrendAusbildung gehindert jugendlichNachPflichtschule alterJahre zuerkannt euRente)
+/-- § 21 Abs 4: `renteWaehrendAusbildung` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung,
+`some none`, wenn die beiden Lesarten des Satzes 2 verschieden ausgehen. -/
+def renteWaehrendAusbildungAm (stichtag : Grundlagen.Datum) (gehindert jugendlichNachPflichtschule : Bool)
+    (alterJahre grundrente zusatzrente euRente : Nat) : Option (Option Nat) :=
+  Fassungen.gilt .p21 stichtag
+    (renteWaehrendAusbildung gehindert jugendlichNachPflichtschule alterJahre grundrente zusatzrente euRente)
 
-example : renteWaehrendAusbildungAm ⟨2002, 12, 31⟩ true false 40 30000 100000 = none := by decide
+example : renteWaehrendAusbildungAm ⟨2002, 12, 31⟩ true false 40 30000 0 100000 = none ∧
+    renteWaehrendAusbildungAm ⟨2003, 1, 1⟩ false true 15 30000 20000 100000 = some none ∧
+    renteWaehrendAusbildungAm ⟨2003, 1, 1⟩ true false 40 30000 0 100000 = some (some 100000) := by decide
 
 /-- § 22 Abs 1: `pflichtversichert` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung. -/
 def pflichtversichertAm (stichtag : Grundlagen.Datum) (z : Zweig) (schonVersichert : Bool) (geplantMonate : Nat) : Option Bool :=

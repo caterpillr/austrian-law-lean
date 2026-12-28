@@ -85,11 +85,18 @@ def wirksamBeiAblehnung (angelobung : Datum) : Datum :=
 
 /-- Die Funktionen des § 30c. -/
 inductive Funktion where
+  /-- Z 1: Bundespräsident, Mitglied der Bundesregierung oder Staatssekretär. -/
   | bundesPraesidentRegierungStaatssekretaer
+  /-- Z 1: Präsident des Rechnungshofs, Präsident des Nationalrats, Obmann eines Klubs des Nationalrats oder Mitglied der
+  Volksanwaltschaft. Ein Nationalratsmandat allein zählt nicht (§ 30a). -/
   | rechnungshofNationalratVolksanwaltschaft
+  /-- Z 1: Mitglied einer Landesregierung oder Direktor des Landesrechnungshofs. -/
   | landesregierungLandesrechnungshof
+  /-- Z 2: Mitglied des Europäischen Parlaments oder bei der Kommission. -/
   | europaParlamentOderKommission
+  /-- Erster Präsident des Landtags oder Klubobmann (Z 3), ohne Erklärung nach § 2 Abs 3 Oö. Landes-Bezügegesetz. -/
   | ersterLandtagsPraesidentOderKlubobmann
+  /-- Keine der Funktionen des § 30c. -/
   | sonstige
   deriving DecidableEq
 

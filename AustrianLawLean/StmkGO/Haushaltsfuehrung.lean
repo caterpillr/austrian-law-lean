@@ -246,21 +246,39 @@ structure Mehrausgabe where
   verfuegungsmittel : Bool
   /-- Überschreitet einen Ansatz (überplanmäßig); sonst im Voranschlag nicht vorgesehen (außerplanmäßig). -/
   ueberplanmaessig : Bool
+  /-- War die Mittelverwendung unvorhergesehen (Abs 3 Satz 1)? -/
+  unvorhergesehen : Wertung
+  /-- Verschiebt Mittel über eine beschlossene Deckungsfähigkeit hinaus (Abs 2 Satz 3). -/
+  verschiebungUeberDeckungsfaehigkeit : Bool
 
-/-- § 79 Abs 3 bis 5: Ist die Mittelverwendung ausgeschlossen? Beim mehrjährigen Vorhaben ist nach Abs 4 für überplanmäßige
+/-- § 79 Abs 3 und 4: Ergebnis für eine unvorhergesehene Mittelverwendung. -/
+def mehrausgabeUnvorhergesehen (m : Mehrausgabe) : Wertung :=
+  let bedeckt := if m.mehrjaehrigFortgesetzt && m.ueberplanmaessig then Wertung.oder m.bedecktImLaufendenJahr m.bedecktImFolgejahr
+    else m.bedecktImLaufendenJahr
+  Wertung.oder (Wertung.nicht (Wertung.und m.unabweisbar bedeckt)) (Wertung.ofBool (!m.gemeinderatsbeschluss))
+
+/-- § 79 Abs 2 Satz 3 und § 78: Ergebnis für eine Mittelverwendung, die nicht unvorhergesehen war. Abs 3 deckt sie nicht.
+Verschiebt sie Mittel über eine beschlossene Deckungsfähigkeit hinaus, ist sie eine Änderung des Voranschlages, die nur ein
+Nachtragsvoranschlag bringt (§ 78 Abs 1): `ja` (ohne diesen ausgeschlossen). Sonst offen, ebenso beim mehrjährigen
+fortgesetzten Vorhaben (ob Abs 4 auch Vorhergesehenes deckt, sagt der Text nicht ausdrücklich). -/
+def mehrausgabeVorhergesehen (m : Mehrausgabe) : Wertung :=
+  if m.verschiebungUeberDeckungsfaehigkeit && !(m.mehrjaehrigFortgesetzt && m.ueberplanmaessig) then .ja else .offen
+
+/-- § 79 Abs 3 bis 5: Ist die Mittelverwendung ohne Nachtragsvoranschlag ausgeschlossen? Ist offen, ob sie unvorhergesehen
+war, antwortet die Funktion nur, wenn beide Fälle gleich ausgehen. Beim mehrjährigen Vorhaben ist nach Abs 4 für überplanmäßige
 Verwendungen die Bedeckung auch im Folgejahr zulässig. Die Unabweisbarkeit (Abs 3 Satz 1) gilt auch dann, denn Abs 4 regelt nur
 die Bedeckung (Lesart). Für Verfügungsmittel gelten Abs 2 und 3 nicht (Abs 5); die Bindung nach Abs 1 prüft die Funktion nicht, das Ergebnis ist `offen`.
 Die Eilanordnung nach Abs 6 ist `eilanordnungAusgeschlossen`. -/
 def mehrausgabeAusgeschlossen (m : Mehrausgabe) (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
     (if m.verfuegungsmittel then .offen
-     else
-      let bedeckt := if m.mehrjaehrigFortgesetzt && m.ueberplanmaessig then Wertung.oder m.bedecktImLaufendenJahr m.bedecktImFolgejahr
-        else m.bedecktImLaufendenJahr
-      Wertung.oder (Wertung.nicht (Wertung.und m.unabweisbar bedeckt)) (Wertung.ofBool (!m.gemeinderatsbeschluss)))
+     else match m.unvorhergesehen with
+      | .ja => mehrausgabeUnvorhergesehen m
+      | .nein => mehrausgabeVorhergesehen m
+      | .offen => if mehrausgabeUnvorhergesehen m = mehrausgabeVorhergesehen m then mehrausgabeUnvorhergesehen m else .offen)
 
-/-- Muster: unabweisbar, im Jahr bedeckt, beschlossen. -/
-def musterMehrausgabe : Mehrausgabe := ⟨.ja, .ja, .nein, false, true, false, true⟩
+/-- Muster: unvorhergesehen, unabweisbar, im Jahr bedeckt, beschlossen. -/
+def musterMehrausgabe : Mehrausgabe := ⟨.ja, .ja, .nein, false, true, false, true, .ja, false⟩
 
 /-- Beispiel. -/
 example : zweckaenderungAusgeschlossen false true false ⟨2027, 1, 1⟩ = some .nein ∧
@@ -276,11 +294,25 @@ example : zweckaenderungAusgeschlossen false true false ⟨2027, 1, 1⟩ = some 
       { musterMehrausgabe with bedecktImLaufendenJahr := .nein, bedecktImFolgejahr := .ja, mehrjaehrigFortgesetzt := true }
       ⟨2027, 1, 1⟩ = some .nein ∧
     mehrausgabeAusgeschlossen
-      (Mehrausgabe.mk .ja .nein .ja true true false false) ⟨2027, 1, 1⟩ = some .ja ∧
+      (Mehrausgabe.mk .ja .nein .ja true true false false .ja false) ⟨2027, 1, 1⟩ = some .ja ∧
     mehrausgabeAusgeschlossen { musterMehrausgabe with gemeinderatsbeschluss := false } ⟨2027, 1, 1⟩ = some .ja ∧
     mehrausgabeAusgeschlossen { musterMehrausgabe with verfuegungsmittel := true, unabweisbar := .nein } ⟨2027, 1, 1⟩ =
       some .offen ∧
-    mehrausgabeAusgeschlossen musterMehrausgabe ⟨2019, 12, 31⟩ = none := by decide +kernel
+    mehrausgabeAusgeschlossen musterMehrausgabe ⟨2019, 12, 31⟩ = none ∧
+    mehrausgabeAusgeschlossen musterMehrausgabe ⟨2020, 1, 1⟩ = some .nein := by decide +kernel
+
+/-- § 79 Abs 2 Satz 3, Abs 3: Eine vorhersehbare Überschreitung mit Verschiebung braucht den Nachtragsvoranschlag, obwohl sie
+unabweisbar, bedeckt und beschlossen ist; ohne Verschiebung bleibt sie offen. -/
+example : mehrausgabeAusgeschlossen { musterMehrausgabe with unvorhergesehen := .nein, verschiebungUeberDeckungsfaehigkeit := true }
+      ⟨2027, 1, 1⟩ = some .ja ∧
+    mehrausgabeAusgeschlossen { musterMehrausgabe with unvorhergesehen := .nein } ⟨2027, 1, 1⟩ = some .offen ∧
+    mehrausgabeAusgeschlossen
+      { musterMehrausgabe with unvorhergesehen := .nein, verschiebungUeberDeckungsfaehigkeit := true,
+                               mehrjaehrigFortgesetzt := true } ⟨2027, 1, 1⟩ = some .offen ∧
+    mehrausgabeAusgeschlossen { musterMehrausgabe with unvorhergesehen := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
+    mehrausgabeAusgeschlossen
+      { musterMehrausgabe with unvorhergesehen := .offen, unabweisbar := .nein, verschiebungUeberDeckungsfaehigkeit := true }
+      ⟨2027, 1, 1⟩ = some .ja := by decide +kernel
 
 /-- § 79 Abs 6: Was der Bürgermeister nach der schriftlichen Eilanordnung noch tun muss. -/
 inductive Nachholung where

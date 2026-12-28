@@ -214,6 +214,8 @@ theorem kovg_aliquot_dreissig :
 Ruhensgrundes beantragt wird. Ein Antrag vor dem Wegfall ist nicht „nach Wegfall“; ob er genügt, sagt der Text nicht
 (`offen`). `none` auch für einen Wegfall vor der heutigen Fassung (1. 1. 2003). Fällt das Ende auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag offen; `none`,
 wenn die Frist die Unterbrechung 2020 berührt.
+Der Antrag in der Frist ist eine notwendige Bedingung („nur dann … zu erlassen, wenn“): `ja` heißt nur ‚rechtzeitig
+beantragt‘, nicht, dass ein Bescheid zu erlassen ist.
 @key 10008166/p29/abs4 -/
 def bescheidAufAntrag (wegfall antrag : Datum) : Option Wertung :=
   let letzter := Datum.plusMonate wegfall 3

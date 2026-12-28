@@ -8,7 +8,7 @@ import AustrianLawLean.OoeKAG.Aufsicht
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000106): § 51 (`LST40019882`, seit 26. April 2016), § 117. Quelle: Rechtsinformationssystem des
+Fassung: RIS, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000106): § 51 (`LST40019882`, seit 26. April 2016), § 117 (`LST40022198`). Quelle: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0.
 
 * **§ 51 Abs 1 Z 7:** „die für die Sonderklasse bestimmten Betten höchstens ein Viertel der für die Anstaltspflege bereitstehenden Betten ausmacht.“

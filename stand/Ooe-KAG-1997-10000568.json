@@ -461,6 +461,20 @@
       "dateien": [
         "AustrianLawLean/OoeKAG/Aufsicht.lean"
       ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LOO40007373",
+      "hash": "sha256:4b3f9a910294e953e188023c3efb09b94b386665ea20285cb4955d7a58dff6d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Aufsicht.lean"
+      ]
     }
   ],
   "judikatur": [
