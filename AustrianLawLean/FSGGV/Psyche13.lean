@@ -252,7 +252,7 @@ theorem andere_leiden :
     implantat t .ja .nein .nein = .offen ∧ implantat t .nein .ja .nein = .offen ∧ implantat t .ja .ja .offen = .offen ∧
     anderesLeiden t .ja .ja = .nichtErteilbar ∧ anderesLeiden t .ja .nein = .offen ∧ anderesLeiden t .nein .ja = .offen ∧ anderesLeiden t .ja .offen = .offen ∧
     implantat ⟨1997, 11, 1⟩ .ja .ja .nein = .nichtErteilbar ∧ implantat ⟨1997, 10, 31⟩ .ja .ja .nein = .offen ∧
-    anderesLeiden ⟨1997, 10, 31⟩ .ja .ja = .offen := by
+    anderesLeiden ⟨1997, 10, 31⟩ .ja .ja = .offen ∧ anderesLeiden ⟨1997, 11, 1⟩ .ja .ja = .nichtErteilbar := by
   decide
 
 end AustrianLawLean.FSGGV.Psyche13
