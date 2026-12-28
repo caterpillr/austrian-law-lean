@@ -37,8 +37,7 @@ Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauf
 Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
 Norm-Abfragen ‚TWFG 1991 §6‘, ‚§12‘, ‚§45‘ und ‚WohnbauförderungsG Tir 1991‘ (VwGH, Justiz): kein Treffer. Volltext VwGH ‚Tiroler
 Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modellierten Bestimmungen aus. Nach VwGH 9. Juni 1994, 94/06/0100
-(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt; das Modell verschiebt Fristen daher nach der
-Zivilrechtsregel, nicht nach dem AVG.
+(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt; zu den Gremien sagt der Beschluss nichts.
 
 ## Lesarten
 
