@@ -22,6 +22,10 @@ und Geld); Mitteilung „bis zum Ende des auf das Kalendervierteljahr folgenden 
 Ende des 6. auf den Kalendermonat der Leistung folgenden Monats“, für Mehrstunden ab Ende des Vierteljahres; Erstreckung „bis zum
 Ende des auf die Entstehung des Freizeitausgleichs folgenden Kalenderjahres“, soweit nicht dienstliche Interessen entgegenstehen.
 
+Abs 6: Wunschdienst außerhalb des Dienstplans (Z 1), Gleitzeitguthaben bis zur Obergrenze (Z 2) und pauschal angerechnete
+Fortbildungszeiten (Z 3) sind kein Mehrdienst; „Diese Zeiten sind, soweit dies nicht bereits erfolgt ist, ausschließlich im
+Verhältnis 1 : 1 in Freizeit auszugleichen.“
+
 **§ 32 Gem-VBG (LSB40022075, seit 1. Jänner 2002).** Abs 1: Mehr als sechs Stunden Tagesdienstzeit: „eine Ruhepause von einer halben
 Stunde“; zwei Viertelstunden oder drei mal zehn Minuten, wenn im Interesse der Bediensteten oder dienstlich notwendig.
 
@@ -29,6 +33,10 @@ Stunde“; zwei Viertelstunden oder drei mal zehn Minuten, wenn im Interesse der
 22 und 6 Uhr; er darf je 24 Stunden „im Durchschnitt von 14 Kalendertagen acht Stunden nicht überschreiten.“ Abs 2:
 Nachtschwerarbeit: in jedem 24-Stunden-Zeitraum mit Nachtarbeit höchstens acht Stunden. Abs 3: Untersuchung auf Wunsch in
 Abständen „von nicht mehr als drei Jahren“.
+
+**§ 35 Gem-VBG (LSB40013213, Fassung seit 1. Jänner 2012).** Abs 1: §§ 31 bis 33 und 34 Abs 1 und 2 gelten nicht für
+Gemeinde- und Stadtamtsleitungen; Abs 2 und 4 nehmen weitere Beschäftigte von §§ 31 bis 34 aus. Die Ergebnisse beruhen außerdem
+auf § 70 Abs 4, § 92 Abs 7 und § 130 Abs 19.
 
 **§ 36 Gem-VBG (LSB40003604, seit 1. Jänner 2002).** Abs 3: „Rufbereitschaft gilt nicht als Dienstzeit.“
 
@@ -60,9 +68,9 @@ erst für Leistungen seit 2023 (frühere Fassungen nicht modelliert).
 
 ## Befunde
 
-* **Sonntag nie Freizeit (`sonntag_nie_freizeit`):** An Sonn- und Feiertagen gibt es für keine Art Freizeitausgleich.
-* **Alte Stunden (`alte_stunden`):** Für Leistungen bis 2020 endet der Ausgleich spätestens am 31. Dezember 2024, auch bei
-  Erstreckung.
+* **Erstreckung verkürzt nie (`erstreckung_nie_kuerzer`):** Der erstreckte Ausgleichszeitraum endet nie vor dem gewöhnlichen.
+* **Wunschdienst 1 : 1:** Zeiten nach § 30 Abs 6 sind kein Mehrdienst, aber 1 : 1 in Freizeit auszugleichen, auch an Sonn- und
+  Feiertagen (Lesart: Der Schlussteil kennt keine Sonntagsausnahme).
 
 ## Rechtsprechung
 
@@ -73,6 +81,10 @@ keine Treffer.
 
 * § 28 Abs 2 und 3 und Abs 1 Z 2 bis 5, § 29 (Dienstplan, Gleitzeit), § 31, § 33, die Fristen des § 30 bei einem Zeitraum nach
   Abs 4a, Geldabgeltung (§ 92), der Zulagen- und Nebengebührenkatalog der Gemeinde (§ 70 Abs 4), § 34 Abs 4, § 36 Abs 1 und 2.
+* § 30 Abs 2 Satz 1 (Reihenfolge des Ausgleichs: außerhalb der Nachtzeit zuerst), § 32 Abs 2 Satz 1 (Ruhepausen zählen nicht
+  zur Dienstzeit).
+@nicht-modelliert 20000153/p30/abs2/satz1: Reihenfolge des Ausgleichs.
+@nicht-modelliert 20000153/p32/abs2/satz1: Ruhepausen zählen nicht zur Dienstzeit.
 @nicht-modelliert 20000153/p28/abs2: Reisezeiten als Dienstzeit, abweichende Vereinbarung.
 @nicht-modelliert 20000153/p28/abs3: Anrechnung von Fortbildungszeiten.
 @nicht-modelliert 20000153/p37/abs1: Änderung des Beschäftigungsausmaßes auf Wunsch.
@@ -87,7 +99,7 @@ keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `sonntag_nie_freizeit`, `alte_stunden`
+-- Modultabelle: §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `erstreckung_nie_kuerzer`
 
 namespace AustrianLawLean.SbgGVBG.Mehrdienst
 
@@ -142,31 +154,39 @@ inductive Art where
   | zusatzdienst
   /-- Mehrstunde: nicht im Vierteljahr ausgeglichen (Abs 4). -/
   | mehrstunde
+  /-- Zeit nach § 30 Abs 6 (Wunschdienst, Gleitzeitguthaben, pauschal angerechnete Fortbildung), noch nicht ausgeglichen. -/
+  | abs6
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 2 bis 4: Minuten Freizeit für `minuten` geleisteten Dienst, wenn in Freizeit ausgeglichen wird. `mitGeld`: die
-dritte Variante (1 : 1 und zusätzlich Geld). Kein Freizeitausgleich (`some 0`) an Sonn- und Feiertagen, wenn die Mehrleistung mit
+dritte Variante (1 : 1 und zusätzlich Geld). Zeiten nach Abs 6 (`abs6`) sind stets 1 : 1 auszugleichen (Lesart: auch an Sonn-
+und Feiertagen und trotz Verwendungszulage, weil sie kein Mehrdienst sind). Sonst kein Freizeitausgleich (`some 0`) an Sonn- und Feiertagen, wenn die Mehrleistung mit
 der Verwendungszulage abgegolten ist (`abgegolten`, § 70 Abs 4, ein Grenzwert des Zulagenkatalogs ist nicht überschritten) und
 für die Teilnahme an Empfängen und gesellschaftlichen Veranstaltungen (`empfang`, § 92 Abs 7). `none` vor 2023.
 
 @key 20000153/p30/abs2
 @key 20000153/p30/abs3
-@key 20000153/p30/abs4 -/
+@key 20000153/p30/abs4
+@key 20000153/p30/abs6/s1 -/
 def freizeitMinuten (stichtag : Datum) (art : Art) (sonnOderFeiertag mitGeld abgegolten empfang : Bool) (minuten : Nat) :
     Option Rat :=
   if Datum.lt stichtag seit2023 then none
-  else if sonnOderFeiertag || abgegolten || empfang then some 0
+  else if empfang || (art != .abs6 && (sonnOderFeiertag || abgegolten)) then some 0
   else some <| match art with
     | .zusatzdienst => minuten
+    | .abs6 => minuten
     | .ueberstunde => if mitGeld then minuten else (3 * minuten : Rat) / 2
     | .mehrstunde => if mitGeld then minuten else (5 * minuten : Rat) / 4
 
-/-- An Sonn- und Feiertagen ist für keine Art Freizeit vorgesehen. -/
-theorem sonntag_nie_freizeit (s : Datum) (a : Art) (g z e : Bool) (m : Nat) (h : Datum.lt s seit2023 = false) :
-    freizeitMinuten s a true g z e m = some 0 := by
-  simp [freizeitMinuten, h]
+/-- Ausgewiesen: entfaltet nur die Definition. An Sonn- und Feiertagen ist für keine Art des Mehrdienstes Freizeit vorgesehen. -/
+theorem sonntag_nie_freizeit (s : Datum) (a : Art) (g z e : Bool) (m : Nat) (h : Datum.lt s seit2023 = false)
+    (ha : a ≠ .abs6) : freizeitMinuten s a true g z e m = some 0 := by
+  cases a <;> simp_all [freizeitMinuten]
 
-example : freizeitMinuten ⟨2027, 1, 1⟩ .mehrstunde true true false false 480 = some 0 := sonntag_nie_freizeit _ _ _ _ _ _ (by decide)
+example : freizeitMinuten ⟨2027, 1, 1⟩ .abs6 false false false false 60 = some 60 := by decide +kernel
+example : freizeitMinuten ⟨2027, 1, 1⟩ .abs6 true false true false 60 = some 60 := by decide +kernel
+
+example : freizeitMinuten ⟨2027, 1, 1⟩ .mehrstunde true true false false 480 = some 0 := sonntag_nie_freizeit _ _ _ _ _ _ (by decide) (by decide)
 
 example : freizeitMinuten ⟨2027, 1, 1⟩ .ueberstunde false false false false 60 = some 90 := by decide +kernel
 example : freizeitMinuten ⟨2027, 1, 1⟩ .ueberstunde false true false false 60 = some 60 := by decide +kernel
@@ -210,7 +230,7 @@ def mitteilungBis (leistung : Datum) (geaendert : Bool) : Art → Option Datum
   | .ueberstunde => if Datum.lt leistung seit2023 then none else some (monatsende leistung 1)
   | .mehrstunde =>
     if Datum.lt leistung seit2023 || geaendert then none else some (monatsende (vierteljahresMonat leistung) 1)
-  | .zusatzdienst => none
+  | .zusatzdienst | .abs6 => none
 
 example : mitteilungBis ⟨2027, 1, 31⟩ false .ueberstunde = some ⟨2027, 2, 28⟩ := by decide +kernel
 example : mitteilungBis ⟨2027, 1, 31⟩ false .mehrstunde = some ⟨2027, 4, 30⟩ := by decide +kernel
@@ -226,7 +246,7 @@ Geld abzugelten.
 @key 20000153/p30/abs5 -/
 def ausgleichBis (leistung : Datum) (art : Art) (erstreckt geaendert : Bool) : Option Datum :=
   match art with
-  | .zusatzdienst => none
+  | .zusatzdienst | .abs6 => none
   | _ =>
     if leistung.jahr < 2021 then some ⟨2024, 12, 31⟩
     else if Datum.lt leistung seit2023 || (decide (art = .mehrstunde) && geaendert) then none
@@ -234,7 +254,33 @@ def ausgleichBis (leistung : Datum) (art : Art) (erstreckt geaendert : Bool) : O
       let basis := if art = .mehrstunde then vierteljahresMonat leistung else leistung
       some (if erstreckt then ⟨basis.jahr + 1, 12, 31⟩ else monatsende basis 6)
 
-/-- Stunden aus Leistungen vor 2021 sind bis spätestens 31. Dezember 2024 auszugleichen, auch bei Erstreckung. -/
+/-- Der erstreckte Ausgleichszeitraum (§ 30 Abs 5) endet nie vor dem gewöhnlichen. -/
+theorem erstreckung_nie_kuerzer (l : Datum) (a : Art) (g : Bool) (x y : Datum) (h1 : 1 ≤ l.monat) (h2 : l.monat ≤ 12)
+    (hx : ausgleichBis l a false g = some x) (hy : ausgleichBis l a true g = some y) : Datum.lt y x = false := by
+  have key : ∀ b : Datum, b.jahr = l.jahr → 1 ≤ b.monat → b.monat ≤ 12 →
+      Datum.lt ⟨b.jahr + 1, 12, 31⟩ (monatsende b 6) = false := by
+    intro b _ hb1 hb2
+    have ht : Datum.tageImMonat (monatsende b 6).jahr (monatsende b 6).monat ≤ 31 := by
+      unfold Datum.tageImMonat; split <;> (try split) <;> omega
+    have hj : (monatsende b 6).jahr = b.jahr + (b.monat - 1 + 6) / 12 := rfl
+    have hm : (monatsende b 6).monat = (b.monat - 1 + 6) % 12 + 1 := rfl
+    have hd : (monatsende b 6).tag ≤ 31 := ht
+    simp [Datum.lt]
+    omega
+  have hv1 : 1 ≤ (vierteljahresMonat l).monat := by simp [vierteljahresMonat]; omega
+  have hv2 : (vierteljahresMonat l).monat ≤ 12 := by simp [vierteljahresMonat]; omega
+  by_cases c : l.jahr < 2021
+  · cases a <;> simp [ausgleichBis, c] at hx hy <;> subst hx hy <;> decide
+  · by_cases c2 : Datum.lt l seit2023 = true ∨ (a = .mehrstunde ∧ g = true)
+    · cases a <;> simp [ausgleichBis, c] at hx hy <;> simp_all
+    · have c3 : Datum.lt l seit2023 = false := by
+        cases h : Datum.lt l seit2023 <;> simp_all
+      cases a <;> simp [ausgleichBis, c, c3] at hx hy
+      · subst hx hy; exact key l rfl h1 h2
+      · cases g <;> simp at hx hy c2
+        subst hx hy; exact key (vierteljahresMonat l) rfl hv1 hv2
+
+/-- Ausgewiesen: entfaltet nur die Definition. Stunden aus Leistungen vor 2021 sind bis spätestens 31. Dezember 2024 auszugleichen, auch bei Erstreckung. -/
 theorem alte_stunden (l : Datum) (e g : Bool) (h : l.jahr < 2021) :
     ausgleichBis l .ueberstunde e g = some ⟨2024, 12, 31⟩ ∧ ausgleichBis l .mehrstunde e g = some ⟨2024, 12, 31⟩ := by
   simp [ausgleichBis, h]
@@ -264,36 +310,41 @@ example : anwendbar true false .nein = .nein := by decide
 example : anwendbar false true .nein = .nein := by decide
 example : anwendbar false false .offen = .offen := by decide
 
-/-- § 32 Abs 1: Mindestpause in Minuten bei einer Tagesdienstzeit von `minuten`. `none` vor 2002 und wenn nicht feststeht, dass
+/-- § 32 Abs 1: Mindestpause in Minuten bei einer Tagesdienstzeit von `minuten`. `none` vor 2012 (frühere Fassung des § 35 nicht
+geprüft) und wenn nicht feststeht, dass
 die Bestimmung nach § 35 anzuwenden ist.
 
 @key 20000153/p32/abs1 -/
 def pauseMinuten (stichtag : Datum) (gilt : Wertung) (minuten : Nat) : Option Nat :=
-  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
+  if Datum.lt stichtag ⟨2012, 1, 1⟩ then none
   else if gilt = .ja then some (if 360 < minuten then 30 else 0)
   else none
 
 /-- § 32 Abs 1 Satz 2 und Abs 2: Ist die Teilung der Pause (Längen in Minuten) zulässig? Eine halbe Stunde immer, zwei
 Viertelstunden oder dreimal zehn Minuten im Interesse der Bediensteten oder bei dienstlicher Notwendigkeit (`grund`); anderes nur,
-wenn eine für die Bediensteten günstigere Festlegung es trägt (`guenstiger`, Abs 2).
+wenn eine für die Bediensteten günstigere Festlegung es trägt (`guenstiger`, Abs 2). `none`, wenn nicht feststeht, dass § 32
+nach § 35 anzuwenden ist (`gilt`).
 
 @key 20000153/p32/abs1
 @key 20000153/p32/abs2 -/
-def teilungZulaessig (teile : List Nat) (grund guenstiger : Wertung) : Wertung :=
-  Wertung.oder guenstiger
-    (if teile = [30] then .ja
-     else if teile = [15, 15] ∨ teile = [10, 10, 10] then grund
-     else .nein)
+def teilungZulaessig (gilt : Wertung) (teile : List Nat) (grund guenstiger : Wertung) : Option Wertung :=
+  if gilt = .ja then
+    some (Wertung.oder guenstiger
+      (if teile = [30] then .ja
+       else if teile = [15, 15] ∨ teile = [10, 10, 10] then grund
+       else .nein))
+  else none
 
 example : pauseMinuten ⟨2027, 1, 1⟩ .ja 360 = some 0 := by decide +kernel
 example : pauseMinuten ⟨2027, 1, 1⟩ .ja 361 = some 30 := by decide +kernel
 example : pauseMinuten ⟨2027, 1, 1⟩ (anwendbar true false .nein) 400 = none := by decide +kernel
-example : pauseMinuten ⟨2001, 12, 31⟩ .ja 600 = none := by decide +kernel
-example : teilungZulaessig [30] .nein .nein = .ja := by decide
-example : teilungZulaessig [15, 15] .ja .nein = .ja := by decide
-example : teilungZulaessig [10, 10, 10] .nein .nein = .nein := by decide
-example : teilungZulaessig [45] .nein .ja = .ja := by decide
-example : teilungZulaessig [20, 10] .ja .offen = .offen := by decide
+example : pauseMinuten ⟨2011, 12, 31⟩ .ja 600 = none := by decide +kernel
+example : teilungZulaessig (anwendbar true false .nein) [10, 10, 10] .nein .nein = none := by decide
+example : teilungZulaessig .ja [30] .nein .nein = some .ja := by decide
+example : teilungZulaessig .ja [15, 15] .ja .nein = some .ja := by decide
+example : teilungZulaessig .ja [10, 10, 10] .nein .nein = some .nein := by decide
+example : teilungZulaessig .ja [45] .nein .ja = some .ja := by decide
+example : teilungZulaessig .ja [20, 10] .ja .offen = some .offen := by decide
 
 /-- § 34 Abs 1: Nachtarbeit: regelmäßig mindestens drei Stunden (180 Minuten) Dienst zwischen 22 und 6 Uhr.
 
@@ -315,11 +366,13 @@ def schwerarbeitEingehalten (gilt schwer : Wertung) (zeitraumMinuten : List Nat)
   if gilt = .ja ∧ schwer = .ja then some (zeitraumMinuten.all (fun m => decide (m ≤ 480))) else none
 
 /-- § 34 Abs 3: Hält der nächste Untersuchungstermin den Abstand von höchstens drei Jahren ein? Am dritten Jahrestag noch ja.
-`gilt`: die Bestimmung ist nach § 35 Abs 2 und 4 anzuwenden (für Amtsleitungen gilt Abs 3 auch).
+Untersucht werden nur Nachtarbeiterinnen und Nachtarbeiter (`nacht`, siehe `nachtarbeit`) auf eigenen Wunsch (`gewuenscht`),
+sonst `none`. `gilt`: die Bestimmung ist nach § 35 Abs 2 und 4 anzuwenden; Abs 1 nimmt Amtsleitungen von Abs 3 nicht aus, also
+`anwendbar false betrieb entgegen`.
 
 @key 20000153/p34/abs3 -/
-def untersuchungAbstandEingehalten (gilt : Wertung) (letzte naechste : Datum) : Option Bool :=
-  if gilt = .ja then some (Datum.le naechste (Datum.plusJahre letzte 3)) else none
+def untersuchungAbstandEingehalten (gilt : Wertung) (nacht gewuenscht : Bool) (letzte naechste : Datum) : Option Bool :=
+  if gilt = .ja ∧ nacht = true ∧ gewuenscht = true then some (Datum.le naechste (Datum.plusJahre letzte 3)) else none
 
 example : nachtarbeit true 180 = true := by decide
 example : nachtarbeit true 179 = false := by decide
@@ -330,9 +383,14 @@ example : durchschnittEingehalten .ja false 6721 = none := by decide
 example : schwerarbeitEingehalten .ja .ja [480, 400] = some true := by decide
 example : schwerarbeitEingehalten .ja .ja [480, 481] = some false := by decide
 example : schwerarbeitEingehalten .ja .offen [481] = none := by decide
-example : untersuchungAbstandEingehalten .ja ⟨2027, 5, 1⟩ ⟨2030, 5, 1⟩ = some true := by decide +kernel
-example : untersuchungAbstandEingehalten .ja ⟨2027, 5, 1⟩ ⟨2030, 5, 2⟩ = some false := by decide +kernel
-example : untersuchungAbstandEingehalten .nein ⟨2027, 5, 1⟩ ⟨2030, 5, 2⟩ = none := by decide +kernel
+example : untersuchungAbstandEingehalten .ja true true ⟨2027, 5, 1⟩ ⟨2030, 5, 1⟩ = some true := by decide +kernel
+example : untersuchungAbstandEingehalten .ja true true ⟨2027, 5, 1⟩ ⟨2030, 5, 2⟩ = some false := by decide +kernel
+example : untersuchungAbstandEingehalten .nein true true ⟨2027, 5, 1⟩ ⟨2030, 5, 2⟩ = none := by decide +kernel
+example : untersuchungAbstandEingehalten .ja false true ⟨2027, 5, 1⟩ ⟨2031, 5, 1⟩ = none := by decide +kernel
+example : untersuchungAbstandEingehalten .ja true false ⟨2027, 5, 1⟩ ⟨2031, 5, 1⟩ = none := by decide +kernel
+/- Für die Amtsleitung gilt Abs 3 (§ 35 Abs 1 nennt ihn nicht). -/
+example : untersuchungAbstandEingehalten (anwendbar false false .nein) true true ⟨2027, 5, 1⟩ ⟨2031, 5, 1⟩ = some false := by
+  decide +kernel
 
 /-- § 36: Art der Bereitschaft. -/
 inductive Bereitschaft where

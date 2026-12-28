@@ -51,8 +51,7 @@ Abs 6). Alle Funktionen mit Stichtag geben vorher `none`, frühere Fassungen sin
 
 * **Verweis auf den entfallenen Absatz:** § 74 Abs 4 nennt noch den Wegfall „gemäß den Abs. 2 oder 3“, obwohl Abs 3 durch
   LGBl. Nr. 66/2026 entfallen ist. Das Modell liest den Wegfall nach Abs 2 (Eingabe `erwerbsunfaehigSeitWegfall`).
-* **Kein Rückwirken (`spaet_nie_vor_meldung`):** Für die verspäteten Meldungen an den Tagen 1 bis 28 jedes Monats 2027 beginnt
-  die Zulage nicht vor dem Tag der Meldung.
+* **Kein Rückwirken (`spaet_nie_vor_meldung`):** Bei verspäteter Meldung beginnt die Zulage nie vor dem Tag der Meldung.
 
 ## Rechtsprechung
 
@@ -224,10 +223,16 @@ example : beginnBeiVerspaetung ⟨2027, 3, 1⟩ = ⟨2027, 3, 1⟩ := by decide 
 example : beginnBeiVerspaetung ⟨2027, 3, 2⟩ = ⟨2027, 4, 1⟩ := by decide +kernel
 example : beginnBeiVerspaetung ⟨2027, 12, 31⟩ = ⟨2028, 1, 1⟩ := by decide +kernel
 
-/-- Bei Meldung an jedem Tag eines Monats von 2027 liegt der Beginn nie vor dem Tag der Meldung. -/
-theorem spaet_nie_vor_meldung :
-    ∀ m ∈ List.range' 1 12, ∀ t ∈ List.range' 1 28,
-      Datum.lt (beginnBeiVerspaetung ⟨2027, m, t⟩) ⟨2027, m, t⟩ = false := by decide +kernel
+/-- Bei verspäteter Meldung liegt der Beginn nie vor dem Tag der Meldung. -/
+theorem spaet_nie_vor_meldung (d : Datum) (h1 : 1 ≤ d.monat) (h2 : d.monat ≤ 12) :
+    Datum.lt (beginnBeiVerspaetung d) d = false := by
+  unfold beginnBeiVerspaetung
+  split
+  · simp [Datum.lt]
+  · have hj : (Datum.plusMonate ⟨d.jahr, d.monat, 1⟩ 1).jahr = d.jahr + (d.monat - 1 + 1) / 12 := rfl
+    have hm : (Datum.plusMonate ⟨d.jahr, d.monat, 1⟩ 1).monat = (d.monat - 1 + 1) % 12 + 1 := rfl
+    simp [Datum.lt, hj, hm]
+    omega
 
 /-! ## Vorschuss (§ 108) -/
 

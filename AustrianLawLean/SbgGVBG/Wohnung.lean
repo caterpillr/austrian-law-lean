@@ -43,8 +43,6 @@ Jede Funktion mit Stichtag gibt vor der genannten Fassung `none`. Frühere Fassu
 
 ## Befunde
 
-* **Ende ohne Pension (`ende_ohne_pension_zwingend`):** Endet das Dienstverhältnis, ohne dass daraus eine ASVG-Pension folgt, muss
-  die Gemeinde die Wohnung entziehen, auch wenn kein Grund des Abs 5 vorliegt.
 * **Garage doppelt (`garage_doppelter_stellplatz`):** Bei gleichem Mietzins und gleicher Ausstattung kostet
   eine Garage das Doppelte eines Abstellplatzes.
 
@@ -69,7 +67,7 @@ keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 109, 110, 111 Gem-VBG (Salzburg) | `ende_ohne_pension_zwingend`, `garage_doppelter_stellplatz`
+-- Modultabelle: §§ 109, 110, 111 Gem-VBG (Salzburg) | `garage_doppelter_stellplatz`
 
 namespace AustrianLawLean.SbgGVBG.Wohnung
 
@@ -123,7 +121,7 @@ def entziehung (stichtag : Datum) (art : Art) (u : Umstaende) : Option Entziehun
 
 private def ruhe : Umstaende := ⟨false, false, false, .nein, .nein, false, .nein⟩
 
-/-- Endet das Dienstverhältnis ohne Pensionsleistung, ist zwingend zu entziehen. -/
+/-- Ausgewiesen: entfaltet nur die Definition. Endet das Dienstverhältnis ohne Pensionsleistung, ist zwingend zu entziehen. -/
 theorem ende_ohne_pension_zwingend (s : Datum) (a : Art) (u : Umstaende) (h : Datum.lt s ⟨2002, 1, 1⟩ = false)
     (he : u.dienstverhaeltnisEndet = true) (hp : u.mitPension = false) : entziehung s a u = some .muss := by
   simp [entziehung, h, he, hp]
@@ -193,7 +191,8 @@ example : grundverguetung ⟨2001, 12, 31⟩ .natural none false 80000 = none :=
 /-- § 110 Abs 4: Ist eine Änderung des Index zu berücksichtigen? Nicht bei von der Gemeinde gemieteten Räumlichkeiten (`gemietet`,
 Abs 2 Z 1: dort zählt die Änderung des Hauptmietzinses). Sonst: Eine Erhöhung nur, wenn sie 10 % des bisher maßgebenden
 Betrags übersteigt. Der Text sagt nur, die Grundvergütung „erhöht sich“; ob ein Sinken um mehr als 10 % sie senkt, bleibt
-`offen`. Beträge ungerundet, in Cent.
+`offen`. Der bisher maßgebende Betrag ist ungerundet; Annahme: Er lässt sich in vollen Cent angeben (Bruchteile eines Cents
+sind nicht darstellbar).
 
 @key 20000153/p110/abs4 -/
 def indexZuBeruecksichtigen (gemietet : Bool) (alt indexAlt indexNeu : Nat) : Wertung :=

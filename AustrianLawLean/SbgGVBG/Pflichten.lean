@@ -55,6 +55,8 @@ Nr. 79/2022, § 130 Abs 18; die Abs 3 bis 5 des § 19 sind seither gleich). Frü
 
 ## Lesarten
 
+* **Unbefristet (§ 16a Abs 1 Satz 2):** `giltAlsUnbefristet` setzt voraus, dass die Befristung(en) abgelaufen sind (Annahme).
+  Satz 2 nennt nur die ‚Leitungsfunktion‘; die Funktion liest die Führungsfunktion des Satzes 1 mit.
 * **Seitenlinie (§ 16 Abs 3):** Verwandte und Verschwägerte in gerader Linie sind in jedem Grad erfasst, in der Seitenlinie bis zum
   dritten Grad; der Grad ist Eingabe.
 * **Monatsfrist (§ 26 Abs 3):** Der Text sagt nicht, womit der Monat beginnt; das Modell beginnt mit dem Tag, an dem die Gemeinde in
@@ -89,7 +91,7 @@ keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 16a, 19, 22, 23, 26 Gem-VBG (Salzburg) | `schutz_geht_vor`, `drei_befristungen_nie`
+-- Modultabelle: §§ 16, 16a, 19, 22, 23, 26 Gem-VBG (Salzburg) | `schutz_geht_vor`
 
 namespace AustrianLawLean.SbgGVBG.Pflichten
 
@@ -144,13 +146,13 @@ def befristungenZulaessig (stichtag : Datum) (gdoFunktion : Bool) (monate : List
   if Datum.lt stichtag ⟨2023, 1, 1⟩ || !gdoFunktion then none else some (decide (monate.length ≤ 2) && decide (monate.sum ≤ 60))
 
 /-- § 16a Abs 1 letzter Satz: Gilt die Betrauung nach Ablauf als unbefristet? Ohne schriftliche gegenteilige Mitteilung des
-Dienstgebers ja (der Text nennt hier die Leitungsfunktion). `none` wie bei `befristungenZulaessig`.
+Dienstgebers ja. Annahme: Die Befristung ist abgelaufen. Lesart: Der Text nennt hier nur die Leitungsfunktion. `none` wie bei `befristungenZulaessig`.
 
 @key 20000153/p16a/abs1 -/
 def giltAlsUnbefristet (stichtag : Datum) (gdoFunktion schriftlicheGegenmitteilung : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ || !gdoFunktion then none else some (!schriftlicheGegenmitteilung)
 
-/-- Drei Befristungen sind nie zulässig, wie kurz sie auch sind. -/
+/-- Ausgewiesen: entfaltet nur die Definition. Drei Befristungen sind nie zulässig, wie kurz sie auch sind. -/
 theorem drei_befristungen_nie (stichtag : Datum) (a b c : Nat) (h : Datum.lt stichtag ⟨2023, 1, 1⟩ = false) :
     befristungenZulaessig stichtag true [a, b, c] = some false := by
   simp [befristungenZulaessig, h]
