@@ -31,13 +31,16 @@ Die Übergangsbestimmungen (§ 6b bis § 6i, zu den Novellen LGBl. Nr. 17/2019 b
 ## Stand der Beträge
 
 Der Höchstbetrag in § 5 gilt seit dem 1. Jänner 2025 (LGBl. Nr. 135/2024), Untergrenze und Obergrenze in § 4 seit dem 1. Jänner
-2026 (LGBl. Nr. 102/2025). Für die Grenzen gelten die Beträge der Verordnung; welcher Höchstbetrag gilt, ist eine offene
-Wortlautfrage (`StWUG/Wohnunterstuetzung.lean`, „Spannungen“).
+2026 (LGBl. Nr. 102/2025). Für die Grenzen gelten die Beträge der Verordnung. Beim Höchstbetrag: § 4 Abs 10 Z 2 StWUG ermächtigte
+bis 31. Dezember 2025 die jährliche Änderung der Höchstbeträge (§ 4 Abs 6), § 5 war also für 2025 gedeckt. Seit 1. Jänner 2026
+nennt Z 2 nur mehr die Untergrenze; § 5 ist nicht aufgehoben. Welcher Betrag seit 2026 gilt, lässt das Modell offen
+(`StWUG/Wohnunterstuetzung.lean`, ‚Die Beträge in zwei Fassungen‘).
 
 ## Befunde
 
 * **Zwei Höchstbeträge.** Für jede Haushaltsgröße von einer bis acht Personen nennt § 5 StWUG-DVO einen anderen Betrag als § 4
-  Abs 6 StWUG (`hoechstbetrag_weicht_ab`). Eine Entscheidung darüber trifft das Modell nicht.
+  Abs 6 StWUG (`hoechstbetrag_weicht_ab`). Für 2025 gilt § 5 (damals von § 4 Abs 10 Z 2 gedeckt); seit 2026 führt das Modell beide
+  Beträge (`hoechstbetraegeAm`).
 * **Fassung nach dem Datum.** Das Modell kennt nur die Fassung vom 28. Dezember 2026. Die Grenzen vor dem 1. Jänner 2026 (§ 8 Abs 13)
   und die Regel für Verfahren, die am 31. Dezember 2025 anhängig waren (§ 6i), sind nicht modelliert.
 
@@ -57,7 +60,7 @@ Wortlautfrage (`StWUG/Wohnunterstuetzung.lean`, „Spannungen“).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 1 und 2, § 5 StWUG-DVO (Grenzen und Höchstbetrag seit 2025/2026) | `verordnung`, `hoechstbetrag_weicht_ab`
+-- Modultabelle: § 4 Abs 1 und 2, § 5 StWUG-DVO (Grenzen und Höchstbetrag seit 2025/2026) | `verordnung`, `hoechstbetrag_weicht_ab`, `hoechstbetraegeAm`
 
 namespace AustrianLawLean.StWUGDVO.Verordnung
 
@@ -89,7 +92,27 @@ example : (grenzenAm ⟨2026, 1, 1⟩).isSome = true := by decide
 example : (grenzenAm ⟨2026, 12, 31⟩).isSome = true := by decide
 example : (grenzenAm ⟨2027, 1, 1⟩).isNone = true := by decide
 
-/-- Die offene zweite Lesart: Grenzen der Verordnung, Höchstbetrag des Gesetzes (§ 4 Abs 6 StWUG). -/
+/-- Die in Betracht kommenden Höchstbeträge (Cent) für n Personen am Stichtag: vom 1. Mai bis 31. Dezember 2024 der des Gesetzes
+(§ 5 war außer Kraft, DVO § 8 Abs 11), 2025 der der Verordnung (von § 4 Abs 10 Z 2 gedeckt), 2026 beide (offen). Sonst und bei
+null Personen leer (nicht modelliert). -/
+def hoechstbetraegeAm (stichtag : Datum) (personen : Nat) : List Nat :=
+  if personen = 0 then []
+  else if Datum.le ⟨2024, 5, 1⟩ stichtag && Datum.le stichtag ⟨2024, 12, 31⟩ then [gesetz.hoechstbetrag personen]
+  else if Datum.le ⟨2025, 1, 1⟩ stichtag && Datum.le stichtag ⟨2025, 12, 31⟩ then [verordnung.hoechstbetrag personen]
+  else if Datum.le ⟨2026, 1, 1⟩ stichtag && Datum.le stichtag ⟨2026, 12, 31⟩ then
+    [verordnung.hoechstbetrag personen, gesetz.hoechstbetrag personen]
+  else []
+
+/-- Eine Person: Ende 2025 nur 196,91 Euro, ab 2026 auch 188,25 Euro. -/
+example : hoechstbetraegeAm ⟨2025, 12, 31⟩ 1 = [19691] ∧ hoechstbetraegeAm ⟨2026, 1, 1⟩ 1 = [19691, 18825] ∧
+    hoechstbetraegeAm ⟨2024, 12, 31⟩ 1 = [18825] ∧ hoechstbetraegeAm ⟨2027, 1, 1⟩ 1 = [] := by decide
+
+/-- Die Randtage der drei Zeiträume. -/
+example : hoechstbetraegeAm ⟨2024, 4, 30⟩ 1 = [] ∧ hoechstbetraegeAm ⟨2024, 5, 1⟩ 1 = [18825] ∧
+    hoechstbetraegeAm ⟨2025, 1, 1⟩ 1 = [19691] ∧ hoechstbetraegeAm ⟨2026, 12, 31⟩ 1 = [19691, 18825] ∧
+    hoechstbetraegeAm ⟨2026, 1, 1⟩ 0 = [] := by decide
+
+/-- Die offene zweite Lesart für 2026: Grenzen der Verordnung, Höchstbetrag des Gesetzes (§ 4 Abs 6 StWUG). -/
 def verordnungMitGesetzHoechstbetrag : Grenzen :=
   { verordnung with hoechstbetrag := gesetz.hoechstbetrag }
 

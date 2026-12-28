@@ -17,6 +17,9 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ],
+      "historisch": [
+        "LST40032541"
       ]
     },
     {
@@ -27,6 +30,20 @@
       "nummer": "5",
       "dokumentnummer": "LST40022836",
       "hash": "sha256:41856366d980f52edc89041c72d7c6088b5c3aa0d42051005c19ef069ed2f58e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUG/Wohnunterstuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG",
+      "gesetzesnummer": "20001325",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40020284",
+      "hash": "sha256:ba8d922f2b5bf137744da5bee73b3a06163bca017eabe7320d5411441025f6f4",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [

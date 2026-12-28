@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Steiermark, StWUG (Gesetzesnummer `20001325`), Fassung vom 28. Dezember 2026 (letzte Änderung
 LGBl. Nr. 26/2026). Stammfassung LGBl. Nr. 106/2016. Dokumentnummern der zitierten Fassungen (RIS, Fassung vom 28. Dezember 2026): § 4 `LST40035859`
-(ab 1. April 2026), § 5 `LST40022836` (ab 10. Juli 2018), § 7 `LST40035860` (ab 1. April 2026), § 10 `LST40035862` (ab 21. März 2026), § 4 Abs 6 bis 8 in der Fassung
-ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024).
+(ab 1. April 2026), § 5 `LST40022836` (ab 10. Juli 2018), § 6 `LST40020284` (ab 1. September 2016), § 7 `LST40035860` (ab 1. April 2026), § 10 `LST40035862` (ab 21. März 2026), § 4 Abs 6 bis 8 in der Fassung
+ab 1. Mai 2024 (§ 10 Abs 10, LGBl. Nr. 44/2024). § 4 Abs 10 in der Fassung bis 31. Dezember 2025 (`LST40032541`, `historisch`).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 
@@ -29,15 +29,31 @@ Zitate (wörtlich, RIS, CC BY 4.0):
   nicht übersteigt.“
 * **§ 7 Abs 2 Satz 1:** „Förderungswerber sind verpflichtet, sämtliche Tatsachen, die eine Änderung der Höhe oder den Verlust der
   Förderung zur Folge haben können, innerhalb von zwei Wochen nach deren Bekanntwerden zu melden.“
+* **§ 7 Abs 3 Satz 1:** Zurückzuzahlen ist, was zu Unrecht empfangen wurde (etwa wegen verletzter Meldepflicht) „oder die trotz
+  rechtzeitiger Meldung durch die Förderungswerber vor Auszahlung nicht mehr herabgesetzt oder eingestellt werden konnten“,
+  „wenn sie den Betrag von 10 Euro übersteigen“.
+* **§ 6 Abs 2 Z 1:** Gewährt wird „ab 1. des Monats der Antragstellung, wenn zu diesem Zeitpunkt bereits ein aufrechtes
+  Mietverhältnis besteht und die vollständigen Unterlagen des Förderungsansuchens bis spätestens 15. des laufenden Monats (Werktag)
+  eingelangt sind“.
+* **§ 7 Abs 1 Satz 1:** Die Wohnungskosten sind „durch Vorlage von Zahlungsbelegen gleichzeitig mit dem Förderansuchen, spätestens
+  aber einen Monat nach diesem Zeitpunkt nachzuweisen“.
+* **§ 4 Abs 10 Z 2, Fassung bis 31. Dezember 2025:** „ab dem Jahr 2025 jeweils zu Beginn des Kalenderjahres die Höchstbeträge der
+  Förderung (Abs. 6) und die Änderung der Untergrenze (Abs. 7) unter Bedachtnahme auf den Ausgleichszulagenrichtsatz gemäß § 293
+  Abs. 1 lit. a bb) ASVG;“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Die Beträge in zwei Fassungen
 
 Untergrenze und Obergrenze sind nach § 4 Abs 10 Z 2 und 3 StWUG durch die Landesregierung anzupassen; die Verordnung tut das
-(StWUG-DVO, § 4 Abs 1 und 2, seit 1. Jänner 2026). Für die Grenzen gelten deshalb die Beträge der Verordnung. Der Höchstbetrag
-(§ 4 Abs 6 StWUG gegen § 5 StWUG-DVO) ist nicht Gegenstand der Anpassungsermächtigung; welcher Betrag gilt, bleibt offen, und die
-Modelle nehmen beide Fassungen als Parameter (`Grenzen`). Beträge in Cent.
+(StWUG-DVO, § 4 Abs 1 und 2, seit 1. Jänner 2026). Für die Grenzen gelten deshalb die Beträge der Verordnung. Beim Höchstbetrag
+(§ 4 Abs 6 StWUG gegen § 5 StWUG-DVO) kommt es auf das Jahr an: § 4 Abs 10 Z 2 nannte bis 31. Dezember 2025 auch „die
+Höchstbeträge der Förderung (Abs. 6)“, § 5 der Verordnung (seit 1. Jänner 2025) hatte damit eine ausdrückliche Grundlage, und für 2025
+gelten deren Beträge. Seit dem 1. Jänner 2026 (LGBl. Nr. 116/2025, § 10 Abs 12) darf die Verordnung den Höchstbetrag nicht mehr
+jährlich ändern. § 5 ist nicht aufgehoben. Ob seine Beträge seither weitergelten oder die des Gesetzes, sagt der Gesetzestext nicht:
+für § 5 spricht, dass er rechtmäßig erlassen wurde und noch in der Verordnung steht; dagegen, dass § 4 Abs 6 selbst andere
+Beträge nennt. Der Wegfall der Ermächtigung allein beantwortet das nicht. Die Materialien zu LGBl. Nr. 116/2025 sind nicht
+geprüft; das Modell lässt 2026 offen (`StWUGDVO.Verordnung.hoechstbetraegeAm`). Beträge in Cent.
 
 ## Geltungsbeginn
 
@@ -77,12 +93,16 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
 * Die Beträge des Gesetzes in § 4 Abs 6 bis 8 stehen in der Fassung ab dem 1. Mai 2024 (LGBl. Nr. 44/2024, § 10 Abs 10). Die
   geltenden Grenzen der Verordnung stehen seit dem 1. Jänner 2026 (DVO § 8 Abs 13); § 4 Abs 10 Z 2 gilt seit diesem Tag in der
   Fassung LGBl. Nr. 116/2025 (§ 10 Abs 12).
-* Das Gesetz und die Verordnung unterscheiden sich beim Höchstbetrag (§ 4 Abs 6 gegen DVO § 5); siehe die Verordnung.
+* Gesetz und Verordnung nennen verschiedene Höchstbeträge (§ 4 Abs 6 gegen DVO § 5). Bis 2025 durfte die Verordnung sie ändern,
+  seit 2026 nicht mehr.
 * Ein Anspruch besteht nicht (§ 1 Abs 2); das Modell sagt nur, ob Einkommen, 10-Euro-Grenze und Wohnungskosten der Förderung
   entgegenstehen, nie dass sie gewährt wird.
 
 ## Nicht modelliert
 
+* § 2 Abs 7 (nur Mieter nach § 1 des Mietrechtsgesetzes, nicht wer selbst Miteigentümer der Liegenschaft oder Angehöriger des
+  Vermieters ist; Untermieter nur in bestimmten geförderten Wohnungen; Benützer von Dienst-, Natural- oder Werkswohnungen ohne
+  Mietvertrag): Eingabe.
 * § 2 (Förderungswerber, Hauptwohnsitz, Staatsangehörigkeit, Aufenthaltstitel, Deutschkenntnisse): Tatsachen außerhalb der
   Einkommensrechnung. Eingabe.
 * § 3 (Nutzung als Hauptwohnsitz, Mietvertrag mit Gebührenvermerk oder schriftlich, Dienstwohnung): Eingabe.
@@ -93,11 +113,11 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
   nach dem StSUG erfüllt): nicht geprüft; Eingabe.
 * Einkommen für § 4 Abs 3 und 4 (Monatsbetrag): DVO § 2 Abs 2 rechnet das Jahresnettoeinkommen samt Sonderzahlungen durch zwölf;
   das Modell nimmt die Monatsbeträge als Eingabe.
-* § 6 (Beginn und Dauer; Antrag bis zum 15. eines Monats, Werktag; Ermessen bei sechs Monaten rückwirkend): nicht modelliert,
-  die Frist ist eine offene Frage zum Werktag.
-* § 5 Abs 2 Satz 1 (Entscheidung binnen drei Monaten), § 6 Abs 1 und 3 (höchstens ein Jahr; Erlöschen), § 2 Abs 1 und 2
+* § 6 Abs 2 Z 2 (sonst ab dem Monatsersten nach den vollständigen Unterlagen) und der Schlusssatz (in berücksichtigungswürdigen
+  Fällen bis zu sechs Monate davor): nicht gerechnet; § 6 Abs 1 und 3 (höchstens ein Jahr; Erlöschen): nicht modelliert.
+* § 5 Abs 2 Satz 1 (Entscheidung binnen drei Monaten), § 2 Abs 1 und 2
   (Alter, mehr als fünf Jahre Hauptwohnsitz).
-* § 7 Abs 1 (Nachweis der Wohnungskosten), § 7 Abs 2 Satz 2 (Einstellung, Neuberechnung) und § 7 Abs 3 (Rückzahlung über
+* § 7 Abs 1 Satz 2 (Nachweise auf Nachfrage), § 7 Abs 2 Satz 2 (Einstellung, Neuberechnung) und § 7 Abs 3 (Rückzahlung über
   10 Euro), § 8 (Datenverarbeitung), § 8a und § 8b (Übergangsbestimmungen zu
   LGBl. 13/2017 und 44/2024): nicht modelliert. § 8c (Rückwirkung von Verordnungen) und § 8d (personenbezogene Bezeichnungen)
   haben keine Rechtsfolge für die Berechnung.
@@ -109,14 +129,15 @@ G31/2017), LVwG 16 (nach den angeführten Normen keine zum StWUG).
 
 * Meldefrist (§ 7 Abs 2): Ob die zwei Wochen sich verlängern, wenn der letzte Tag ein Samstag, Sonntag oder Feiertag ist, sagt das
   Gesetz nicht; `meldungRechtzeitig` bleibt für diese Tage offen.
-* Höchstbetrag: § 4 Abs 6 StWUG und § 5 StWUG-DVO nennen für dieselbe Personenzahl verschiedene Beträge (eine Person: 188,25 und
-  196,91 Euro). § 4 Abs 10 ermächtigt zur Änderung der Unter- und Obergrenze und zu näheren Bestimmungen, den Höchstbetrag nennt er
-  nicht. § 5 der Verordnung trat am 1. Mai 2024 außer Kraft (DVO § 8 Abs 11), am selben Tag kam der Höchstbetrag ins Gesetz
-  (§ 10 Abs 10); seit dem 1. Jänner 2025 gibt es § 5 der Verordnung wieder (DVO § 8 Abs 12). Das Modell führt beide (`verordnung` und `verordnungMitGesetzHoechstbetrag` in `StWUGDVO/Verordnung.lean`).
+* Höchstbetrag seit 2026: § 4 Abs 6 StWUG und § 5 StWUG-DVO nennen für dieselbe Personenzahl verschiedene Beträge (eine Person:
+  188,25 und 196,91 Euro). § 4 Abs 10 Z 2 nannte bis 31. Dezember 2025 die Höchstbeträge; seit 1. Jänner 2026 nennt er sie nicht
+  mehr, § 5 ist aber nicht aufgehoben. § 5 der Verordnung trat am 1. Mai 2024 außer Kraft (DVO § 8 Abs 11), am selben Tag kam der
+  Höchstbetrag ins Gesetz (§ 10 Abs 10); seit dem 1. Jänner 2025 gibt es § 5 der Verordnung wieder (DVO § 8 Abs 12). Das Modell
+  führt für 2026 beide (`verordnung` und `verordnungMitGesetzHoechstbetrag` in `StWUGDVO/Verordnung.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 3, 4, 6 bis 9 StWUG, § 5 Abs 2, § 7 Abs 2 StWUG | `lage_monoton`, `meldung_grenzen`, Beispiele zur Untergrenze und Obergrenze
+-- Modultabelle: § 4 Abs 3, 4, 6 bis 9 StWUG, § 5 Abs 2, § 6 Abs 2, § 7 Abs 1 und 2 StWUG | `lage_monoton`, `meldung_wohnunterstuetzung_grenzen`, `unterlagen_beleg_grenzen`, Beispiele zur Untergrenze und Obergrenze
 
 namespace AustrianLawLean.StWUG.Wohnunterstuetzung
 
@@ -241,13 +262,50 @@ def meldungRechtzeitig (bekannt meldung : Datum) : Option Wertung :=
 
 /-- Grenzen der Meldefrist: bekannt am Montag, 11. Jänner 2027: der 25. ist rechtzeitig, der 26. nicht. Bekannt am Samstag,
 9. Jänner 2027: Der 14. Tag ist Samstag, der 23.; am Montag, dem 25., ist es offen, am 26. zu spät. -/
-theorem meldung_grenzen :
+theorem meldung_wohnunterstuetzung_grenzen :
     meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧
     meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein ∧
     meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 23⟩ = some .ja ∧
     meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 25⟩ = some .offen ∧
     meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 26⟩ = some .nein ∧
     meldungRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = none := by decide +kernel
+
+/-- § 6 Abs 2 Z 1: Ob die Förderung schon ab dem Ersten des Monats der Antragstellung zu gewähren ist, soweit es auf Mietverhältnis
+und Unterlagen ankommt. `ja`: Mietverhältnis bestand, vollständige Unterlagen bis zum 15. dieses Monats eingelangt. Ist der 15.
+ein Samstag, Sonntag oder Feiertag, ist die Zeit bis zum nächsten Werktag offen. `nein` heißt nicht ‚keine Förderung‘, sondern Z 2
+(ab dem folgenden Monatsersten; rückwirkend nur in berücksichtigungswürdigen Fällen). `none` für Anträge vor dem 1. September
+2016 und Unterlagen aus einem früheren Monat als der Antrag (unmöglich). -/
+def abAntragsmonat (antrag eingelangt : Datum) (mietverhaeltnisBestand : Bool) : Option Wertung :=
+  if Datum.lt antrag ⟨2016, 9, 1⟩ || Datum.lt eingelangt ⟨antrag.jahr, antrag.monat, 1⟩ then none
+  else if !mietverhaeltnisBestand then some .nein
+  else some (rechtzeitigMitOderOhneVerschiebung ⟨antrag.jahr, antrag.monat, 15⟩ eingelangt)
+
+/-- § 7 Abs 1 Satz 1: Zahlungsbelege mit dem Ansuchen, spätestens einen Monat danach. Fällt das Ende auf einen Samstag, Sonntag oder
+Feiertag, ist die Zeit bis zum nächsten Werktag offen. `none` für Ansuchen vor dem 1. April 2026 (ältere Fassung nicht geprüft). -/
+def belegeRechtzeitig (ansuchen vorlage : Datum) : Option Wertung :=
+  if Datum.lt ansuchen ⟨2026, 4, 1⟩ then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ansuchen 1) vorlage)
+
+/-- Grenzen: Antrag im Jänner 2027: der 15. (Freitag) ist rechtzeitig, der 16. (Samstag) nicht. Antrag im Mai 2027: Der 15. ist ein
+Samstag, der 17. Pfingstmontag: bis 15. ja, bis Dienstag, 18. Mai, offen, am 19. nicht. Belege: Ansuchen am
+11. Jänner 2027: 11. Februar rechtzeitig, 12. Februar nicht. -/
+theorem unterlagen_beleg_grenzen :
+    abAntragsmonat ⟨2027, 1, 4⟩ ⟨2027, 1, 15⟩ true = some .ja ∧
+    abAntragsmonat ⟨2027, 1, 4⟩ ⟨2027, 1, 16⟩ true = some .nein ∧
+    abAntragsmonat ⟨2027, 5, 3⟩ ⟨2027, 5, 15⟩ true = some .ja ∧
+    abAntragsmonat ⟨2027, 5, 3⟩ ⟨2027, 5, 18⟩ true = some .offen ∧
+    abAntragsmonat ⟨2027, 5, 3⟩ ⟨2027, 5, 19⟩ true = some .nein ∧
+    abAntragsmonat ⟨2027, 1, 4⟩ ⟨2027, 1, 15⟩ false = some .nein ∧
+    abAntragsmonat ⟨2027, 1, 4⟩ ⟨2026, 12, 31⟩ true = none ∧
+    belegeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 11⟩ = some .ja ∧
+    belegeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 12⟩ = some .nein ∧
+    belegeRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 4, 30⟩ = none := by decide +kernel
+
+/-- Erste Tage des Modells und der Monatserste: Antrag am 1. September 2016 (davor nichts), Unterlagen am Ersten des Antragsmonats;
+Ansuchen am 1. April 2026. -/
+example : abAntragsmonat ⟨2016, 9, 1⟩ ⟨2016, 9, 1⟩ true = some .ja ∧ abAntragsmonat ⟨2016, 8, 31⟩ ⟨2016, 9, 1⟩ true = none ∧
+    abAntragsmonat ⟨2027, 1, 4⟩ ⟨2027, 1, 1⟩ true = some .ja ∧ belegeRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 30⟩ = some .ja := by
+  decide +kernel
 
 /-! ## Beispiele und Grenzen (auf beiden Seiten jeder Grenze) -/
 
