@@ -3,6 +3,7 @@ import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Praktische Fahrprüfung: Ablauf, Abbruch, Zulassung (§§ 6, 14 FSG-PV)
@@ -29,10 +30,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **LVwG Niederösterreich LVwG-AV-1155/001-2019** (10. Juni 2020, `ECLI:AT:LVWGNI:2020:LVwG.AV.1155.001.2019`), zu § 6: »Eine Prüfungsentscheidung (hier: praktische Fahrprüfung) ist kein Bescheid, sondern ein Gutachten, dessen inhaltliche Überprüfung verwehrt ist.
-  Überprüfbar ist nur, ob das Prüfungsergebnis in einer vom Gesetz – oder gemäß einer auf dem Gesetz beruhenden Vorschrift – vorgesehenen Art zustande gekommen ist.« Ein eigener Rechtsbehelf gegen das Ergebnis besteht nicht. Die Folge ist nicht gerechnet.
+  Überprüfbar ist nur, ob das Prüfungsergebnis in einer vom Gesetz – oder gemäß einer auf dem Gesetz beruhenden Vorschrift – vorgesehenen Art zustande gekommen ist.« Ein eigener Rechtsbehelf gegen das Ergebnis besteht nach diesem und dem Salzburger Erkenntnis nicht. Die Folge ist nicht gerechnet.
+* **LVwG Kärnten KLVwG-665/2/2020** (8. Juni 2020, `ECLI:AT:LVWGKA:2020:KLVwG.665.2.2020`): Anders als die beiden hat das Gericht in der Beschwerde gegen die Abweisung des Antrags auf Ausdehnung der Lenkberechtigung auch das Ergebnis der Prüfung beurteilt:
+  Es kommt »zu dem Ergebnis, dass das Ergebnis der praktischen Prüfung am 01.10.2019 schlüssig und nachvollziehbar ist«. Die Beschwerde wurde abgewiesen. Nicht gerechnet.
 * **LVwG Salzburg 405-4/3586/1/4-2020** (10. November 2020, `ECLI:AT:LVWGSA:2020:405.4.3586.1.4.2020`): Ebenso; Anträge auf Streichung von Fehlern im Prüfungsprotokoll und auf Änderung von ‚Nicht Bestanden‘ auf ‚Bestanden‘ sind unzulässig. Im Wortlaut des dritten Rechtssatzes:
   »Es haben weder die Führerscheinbehörde noch das Verwaltungsgericht rechtlich die Möglichkeit, das Ergebnis einer Fahrprüfung der Beschwerdeführerin inhaltlich nachzuprüfen.«
 * **VwGH** (zur Norm § 6): RIS-Abfrage ‚FSG-PV §6‘ und ‚FSG-PV 1997 §6‘ je 0 Treffer. Bei den Landesverwaltungsgerichten ‚FSG-PV §6‘ 12 Treffer (Rechtssätze und Texte); gelesen sind die oben genannten und LVwG-AV-238/001-2019 (Prüfungsstandort, hier nicht einschlägig).
+
+## Befunde
+
+* **Wer nach einem unverschuldeten Abbruch nur die Fahrt wiederholen will, darf das:** Überprüfung und Übungen entfallen dann, wenn sie schon abgelegt waren (`fsgpv_nur_verkehr`).
+* **Nicht alle Klassen bestanden und kein Führerschein gewünscht:** Ob es den vorläufigen Führerschein dann trotzdem gibt, sagt der Text nicht (`fsgpv_mehrere_klassen`).
 
 ## Spannungen
 
@@ -41,28 +49,32 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 6 Abs 9 nennt Gründe, aus denen die Prüfung abgebrochen werden ‚darf‘, sagt aber nicht ausdrücklich, ob sie danach als nicht bestanden gilt (Abs 8 kennt nur ‚bestanden‘ und ‚nicht bestanden‘, Abs 10 regelt nur seine eigenen Gründe). Offen ist auch, ob nach einem
   Abbruch die zwölf Tage des § 11 Abs 6 FSG laufen, denn die Frist gilt für den ‚nicht bestandenen‘ Teil. Nach zwölf Tagen ist die Sperre jedenfalls abgelaufen.
 * § 6 Abs 10 verlangt nur, dass Überprüfung und Fahrübungen ‚abgelegt‘ wurden, nicht ‚bestanden‘.
-* § 6 Abs 4 Satz 8 nennt C als Ausweis für Prüfungen der Klasse D und B für F, nicht die Unterklassen oder E-Klassen, die eine höhere Klasse mit umfasst.
+* § 6 Abs 4 Satz 8 nennt C als Ausweis für Prüfungen der Klasse D und B für F, sagt aber nicht, ob das auch für D1 und DE gilt.
+* § 6 Abs 11 Satz 2 ordnet den vorläufigen Führerschein für jede bestandene Klasse an; die Sätze 3 und 4 nennen bei einem Nein zur Ausstellung nur, dass kein Kostenblatt auszuhändigen ist.
 * § 6 Abs 5 Satz 3 verlangt die Einhaltung der ‚im § 4 angeführten Vorschriften‘; § 4 zählt heute Themenbereiche auf (schon in der Fassung 2012 ebenso, keine Folge der Novelle 2013).
 
 ## Annahmen
 
 * **Lesart:** Die Besprechung entfällt nur, wenn keine Fehler dafür vorliegen (Abs 6 Satz 6); die Reihenfolge der übrigen Teile bleibt.
+* **Lesart zu § 6 Abs 4 Satz 7:** ‚ohne geeigneten Sitz‘ bezieht sich nur auf das Kraftfahrzeug, nicht auf Zugmaschine und Kraftrad.
+* **Lesart zu § 6 Abs 9 Z 5:** ‚Klasse A‘ meint auch A1 und A2.
+* Zu § 6 Abs 4 Satz 8: `besitz` nennt alle erteilten Klassen der Person; was eine Klasse nach § 2 Abs 3 FSG mitumfasst, zählt mit (`FSG.Klassen.berechtigt`).
+* **Lesart zu § 6 Abs 12 Satz 2:** Die drei Tage beginnen am Tag nach der Entgegennahme; ob ein freier letzter Tag rückt, ist offen.
 * **Lesart zu § 14 Abs 2:** ‚Unterklasse des Zugfahrzeuges‘ ist bei C1E auch C, bei D1E auch D.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10012725/p6/abs1a: Anforderung eines Fahrprüfers bei Auslastung (Organisation; Zahlen sechs B- oder vier C-Prüfungen).
 * @nicht-modelliert 10012725/p6/abs3/satz4: Übungsplatz zulässig; keine Voraussetzung.
 * @nicht-modelliert 10012725/p6/abs4/satz1-3: Beurteilung nach Protokoll und Strecke; Sollbestimmungen ohne Rechnung.
 * @nicht-modelliert 10012725/p6/abs4/satz9: Hospitant und Auditor dürfen teilnehmen.
 * @nicht-modelliert 10012725/p6/abs5/satz1-5: Strecke ansagen, Beurteilungsinhalt, Deutlichkeit und Zulässigkeit der Weisungen (Wertungen ohne Rechnung).
-* @nicht-modelliert 10012725/p6/abs6/satz1-4: Gespräch über erlebte Situationen (Beurteilung).
+* @nicht-modelliert 10012725/p6/abs6/satz1: Gespräch über erlebte Situationen (Beurteilung).
+* @nicht-modelliert 10012725/p6/abs6/satz4: An geeigneter Stelle halten.
 * @nicht-modelliert 10012725/p6/abs7: Fähigkeiten, die festzustellen sind (Beurteilungsinhalt, Prüfungsstoff).
 * @nicht-modelliert 10012725/p6/abs8: Festhalten der Eindrücke und Eintragung im Protokoll, Erläuterung bei Nichtbestehen.
 * @nicht-modelliert 10012725/p6/abs11/satz4: Kein Kostenblatt ohne Wunsch nach Führerschein; gerechnet in `Pruefungsgebuehr15.kostenblattAushaendigen`.
 * @nicht-modelliert 10012725/p6/abs11/satz5: Registereintrag der Entscheidung.
 * @nicht-modelliert 10012725/p6/abs12/satz1: Der Kandidat hat bekanntzugeben, ob er den alten Führerschein behält; die Folge steht in Satz 2 (Behördenweg).
-* @nicht-modelliert 10012725/p6/abs12/satz2: Abgabe binnen drei Tagen durch den Prüfer, Behördenfrist.
 * @nicht-modelliert 10012725/p6/abs12/satz4: Registereintrag.
 * @nicht-modelliert 10012725/p6/abs13: Vorbereitung der Papiere durch Fahrschule oder Behörde.
 * @nicht-modelliert 10012725/anl1: Prüfungsprotokoll (Vordruck als PDF).
@@ -71,7 +83,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 14 FSG-PV (Teile und Reihenfolge, Übungen, Mitfahrende, Abbruch, Wiederholung, mehrere Klassen, Zulassung) | `fsgpv_reihenfolge`, `fsgpv_uebungen`, `fsgpv_mitfahren`, `fsgpv_abbruch_faelle`, `fsgpv_mehrere_klassen`, `fsgpv_zulassung_faelle`, `fsgpv_praxis_grenzen`
+-- Modultabelle: §§ 6, 14 FSG-PV (Teile und Reihenfolge, Übungen, Mitfahrende, Abbruch, Wiederholung, mehrere Klassen, Zulassung), LVwG-AV-1155/001-2019, LVwG Salzburg 405-4/3586/1/4-2020, KLVwG-665/2/2020 | `fsgpv_reihenfolge`, `fsgpv_uebungen`, `fsgpv_mitfahren`, `fsgpv_abbruch_faelle`, `fsgpv_nur_verkehr`, `fsgpv_behoerdenwege`, `fsgpv_mehrere_klassen`, `fsgpv_zulassung_faelle`, `fsgpv_praxis_grenzen`
 
 set_option autoImplicit false
 
@@ -80,7 +92,9 @@ namespace AustrianLawLean.FSGPV.Praxispruefung6
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.FSG.Klassen (Klasse)
+open AustrianLawLean.FSG.Klassen (Klasse berechtigt)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.FSG.Stichtag (seit)
 
 /-- Stichtag des § 6 in der gelesenen Fassung. -/
@@ -93,7 +107,14 @@ inductive Teil where
   | fahrzeug | uebungen | verkehr | besprechung
   deriving DecidableEq, Repr
 
+/-- § 6 Abs 10 Satz 2: Darf beim nächsten Mal verlangt werden, nur das Fahren im Verkehr zu wiederholen? Nach Abbruch nach Abs 10 und wenn Überprüfung und Übungen abgelegt wurden; fehlt eines davon nach Abs 10, nicht. Sonst sagt der Satz nichts.
+
+* @key 10012725/p6/abs10/satz2 -/
+def nurVerkehrWiederholbar (tag : Datum) (abbruchNachAbs10 ueberpruefungAbgelegt uebungenAbgelegt : Bool) : Wertung :=
+  seit6 tag (if abbruchNachAbs10 then ofBool (ueberpruefungAbgelegt && uebungenAbgelegt) else .offen)
+
 /-- § 6 Abs 1: Ist der Ablauf zulässig? Die Teile in der Reihenfolge 1 bis 4, wobei die Übungen vor die Überprüfung am Fahrzeug dürfen. Die Besprechung darf fehlen, wenn keine Fahrfehler sie erfordern (Abs 6 Satz 6).
+    `nurVerkehr`: Der Kandidat verlangt, nur das Fahren im Verkehr zu wiederholen, und darf das (Abs 10 Satz 2, `nurVerkehrWiederholbar`); nur dann darf der Ablauf allein aus Fahrt (und Besprechung) bestehen.
 
 * @key 10012725/p6/abs1/satz1
 * @key 10012725/p6/abs1/z1
@@ -101,19 +122,30 @@ inductive Teil where
 * @key 10012725/p6/abs1/z3
 * @key 10012725/p6/abs1/z4
 * @key 10012725/p6/abs1/s1
-* @key 10012725/p6/abs6/satz6 -/
-def ablaufZulaessig (tag : Datum) (teile : List Teil) (besprechungNoetig : Bool) : Wertung :=
-  let basis : List (List Teil) := [[.fahrzeug, .uebungen, .verkehr], [.uebungen, .fahrzeug, .verkehr]]
-  seit6 tag (ofBool (basis.any (fun b => teile == b ++ [.besprechung] || (!besprechungNoetig && teile == b))))
+* @key 10012725/p6/abs6/satz6
+* @key 10012725/p6/abs10/satz2 -/
+def ablaufZulaessig (tag : Datum) (teile : List Teil) (besprechungNoetig : Bool) (nurVerkehr : Wertung) : Wertung :=
+  let passt (b : List Teil) : Bool := teile == b ++ [.besprechung] || (!besprechungNoetig && teile == b)
+  seit6 tag (if passt [.fahrzeug, .uebungen, .verkehr] || passt [.uebungen, .fahrzeug, .verkehr] then .ja
+    else if passt [.verkehr] then nurVerkehr else .nein)
 
 /-- Reihenfolge an Fällen: Übungen zuerst ist zulässig, Verkehr vor den Übungen nicht; die Besprechung darf nur fehlen, wenn sie nicht nötig ist. -/
 theorem fsgpv_reihenfolge :
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr, .besprechung] true = .ja ∧
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.uebungen, .fahrzeug, .verkehr, .besprechung] true = .ja ∧
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .verkehr, .uebungen, .besprechung] true = .nein ∧
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr] false = .ja ∧
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr] true = .nein ∧
-    ablaufZulaessig ⟨2015, 12, 31⟩ [.fahrzeug, .uebungen, .verkehr] false = .offen := by
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr, .besprechung] true .nein = .ja ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.uebungen, .fahrzeug, .verkehr, .besprechung] true .nein = .ja ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .verkehr, .uebungen, .besprechung] true .nein = .nein ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr] false .nein = .ja ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .uebungen, .verkehr] true .nein = .nein ∧
+    ablaufZulaessig ⟨2015, 12, 31⟩ [.fahrzeug, .uebungen, .verkehr] false .nein = .offen := by
+  decide +kernel
+
+/-- Nach einem Abbruch nach Abs 10: nur die Fahrt genügt, wenn das Verlangen zulässig ist; ohne diese Voraussetzung nicht, ungeklärt bleibt es offen. -/
+theorem fsgpv_nur_verkehr :
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr, .besprechung] true .ja = .ja ∧ ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] false .ja = .ja ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] true .ja = .nein ∧ ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] false .nein = .nein ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] false .offen = .offen ∧ ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .verkehr] false .ja = .nein ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] false (nurVerkehrWiederholbar ⟨2026, 12, 28⟩ true true true) = .ja ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.verkehr] false (nurVerkehrWiederholbar ⟨2026, 12, 28⟩ true true false) = .nein := by
   decide +kernel
 
 /-! ## Überprüfung und Übungen (Abs 2 und 3) -/
@@ -170,32 +202,37 @@ theorem fsgpv_uebungen :
 def teilnahmeGenuegt (tag : Datum) (k : Klasse) (privatOderLehrlingsausbildung fahrpruefer lehrperson ausbildnerOderBegleiter : Bool) : Wertung :=
   seit6 tag (ofBool (fahrpruefer && (k == .F || lehrperson || (privatOderLehrlingsausbildung && ausbildnerOderBegleiter))))
 
-/-- § 6 Abs 4 Satz 7: Darf bei A oder F auch von außen überwacht werden? Bei Zugmaschine, Kraftrad oder Fahrzeug ohne geeigneten Sitz für Beförderte.
+/-- Das Fahrzeug der Prüfungsfahrt, soweit § 6 Abs 4 Satz 7 danach unterscheidet. -/
+inductive Fahrzeugart where
+  | zugmaschine | kraftrad | kraftfahrzeugOhneSitz | kraftfahrzeugMitSitz
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 4 Satz 7: Darf bei A (A1, A2) oder F auch von außen überwacht werden? Bei Zugmaschine, Kraftrad oder Kraftfahrzeug ohne geeigneten Sitz für Beförderte. **Lesart:** ‚ohne geeigneten Sitz‘ bezieht sich nur auf das Kraftfahrzeug. Sonst sagt der Satz nichts.
 
 * @key 10012725/p6/abs4/satz7 -/
-def ueberwachungVonAussenErlaubt (tag : Datum) (k : Klasse) (keinSitzFuerBefoerderte : Bool) : Wertung :=
-  seit6 tag (if (k == .A || k == .A1 || k == .A2 || k == .F) && keinSitzFuerBefoerderte then .ja else .offen)
+def ueberwachungVonAussenErlaubt (tag : Datum) (k : Klasse) (fahrzeug : Fahrzeugart) : Wertung :=
+  seit6 tag (if (k == .A || k == .A1 || k == .A2 || k == .F) && fahrzeug != .kraftfahrzeugMitSitz then .ja else .offen)
 
-/-- Ist `k` in einer der Klassen `besitz` mitenthalten (etwa C1 in C)? Die Verordnung nennt diese Fälle nicht. -/
-def mitumfasstNichtGenannt (k : Klasse) (besitz : List Klasse) : Bool :=
-  (k == .C1 && besitz.contains .C) || (k == .D1 && (besitz.contains .D || besitz.contains .C)) || (k == .A1 && (besitz.contains .A2 || besitz.contains .A)) || (k == .A2 && besitz.contains .A) ||
-    (k == .C1E && besitz.contains .CE) || (k == .D1E && (besitz.contains .DE || besitz.contains .CE)) || (k == .DE && besitz.contains .CE)
-
-/-- § 6 Abs 4 Satz 8: Hat die Person neben dem Kandidaten die nötige Lenkberechtigung? Die beantragte Klasse; für D genügt C, für F genügt B. Unterklassen aus einer höheren Klasse sagt der Satz nicht.
+/-- § 6 Abs 4 Satz 8: Hat die Person neben dem Kandidaten die nötige Lenkberechtigung? Die beantragte Klasse, auch wenn sie in einer besessenen Klasse mitumfasst ist (§ 2 Abs 3 FSG, `FSG.Klassen.berechtigt`); für D genügt C, für F genügt B. Für D1 und DE mit C sagt der Satz nichts (`offen`).
+    `besitz` nennt alle erteilten Klassen der Person.
 
 * @key 10012725/p6/abs4/satz8 -/
 def nebensitzerBerechtigt (tag : Datum) (antrag : Klasse) (besitz : List Klasse) : Wertung :=
-  seit6 tag (if besitz.contains antrag || (antrag == .D && besitz.contains .C) || (antrag == .F && besitz.contains .B) then .ja
-    else if mitumfasstNichtGenannt antrag besitz then .offen else .nein)
+  seit6 tag (if berechtigt besitz antrag || (antrag == .D && berechtigt besitz .C) || (antrag == .F && besitz.contains .B) then .ja
+    else if (antrag == .D1 || antrag == .D1E || antrag == .DE) && berechtigt besitz .C then .offen else .nein)
 
 /-- Teilnahme, Überwachung und Lenkberechtigung des Nebensitzers. -/
 theorem fsgpv_mitfahren :
     teilnahmeGenuegt ⟨2026, 12, 28⟩ .B false true true false = .ja ∧ teilnahmeGenuegt ⟨2026, 12, 28⟩ .B false true false true = .nein ∧
     teilnahmeGenuegt ⟨2026, 12, 28⟩ .B true true false true = .ja ∧ teilnahmeGenuegt ⟨2026, 12, 28⟩ .B true true true false = .ja ∧ teilnahmeGenuegt ⟨2026, 12, 28⟩ .B true true false false = .nein ∧
     teilnahmeGenuegt ⟨2026, 12, 28⟩ .F false true false false = .ja ∧ teilnahmeGenuegt ⟨2026, 12, 28⟩ .B false false true true = .nein ∧
-    ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .A true = .ja ∧ ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .A false = .offen ∧ ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .B true = .offen ∧
+    ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .A .kraftrad = .ja ∧ ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .A .zugmaschine = .ja ∧ ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .F .kraftfahrzeugOhneSitz = .ja ∧
+    ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .A .kraftfahrzeugMitSitz = .offen ∧ ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ .B .kraftrad = .offen ∧
     nebensitzerBerechtigt ⟨2026, 12, 28⟩ .B [.B] = .ja ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D [.C] = .ja ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .F [.B] = .ja ∧
-    nebensitzerBerechtigt ⟨2026, 12, 28⟩ .C [.B] = .nein ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .C1 [.C] = .offen ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .B [.A] = .nein := by
+    nebensitzerBerechtigt ⟨2026, 12, 28⟩ .B [.B, .BE] = .ja ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .C1 [.C] = .ja ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .C1E [.B, .C, .CE] = .ja ∧
+    nebensitzerBerechtigt ⟨2026, 12, 28⟩ .C [.B] = .nein ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .B [.A] = .nein ∧
+    nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D1 [.C] = .offen ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .DE [.C] = .offen ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D1E [.C] = .offen ∧
+    nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D [.CE] = .nein ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D1 [.B] = .nein ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .CE [.C] = .nein ∧ nebensitzerBerechtigt ⟨2026, 12, 28⟩ .D [.C1] = .nein := by
   decide +kernel
 
 /-! ## Falsche Weisung, Besprechung (Abs 5 und 6) -/
@@ -211,12 +248,19 @@ def zuUngunstenWertbar (tag : Datum) (auftragVerboten befolgt : Bool) : Wertung 
 * @key 10012725/p6/abs6/satz5 -/
 def besprechungZulaessig (tag : Datum) (minuten : Nat) : Wertung := seit6 tag (ofBool (decide (minuten ≤ 5)))
 
-/-- § 6 Abs 6 Satz 5: Die Besprechung zählt nicht zur Fahrtdauer; genügt die Prüfungsfahrt ohne sie der Mindestdauer (`FSG.Pruefung.pruefungsfahrtGenuegt`)? Unmögliche Zahlen: `offen`.
+/-- § 6 Abs 6 Satz 5: Die Besprechung zählt nicht zur Fahrtdauer; genügt die Prüfungsfahrt ohne sie der Mindestdauer (`FSG.Pruefung.pruefungsfahrtGenuegt`)? Für AM regelt § 11 FSG keine Prüfungsfahrt (`offen`); für F nennt er keine Mindestdauer. Unmögliche Zahlen: `offen`.
 
 * @key 10012725/p6/abs6/satz5 -/
 def fahrtdauerGenuegt (tag : Datum) (k : Klasse) (gesamtMinuten besprechungMinuten : Nat) : Wertung :=
-  if gesamtMinuten < besprechungMinuten then .offen
+  if gesamtMinuten < besprechungMinuten || k == .AM then .offen
   else seit6 tag (ofBool (FSG.Pruefung.pruefungsfahrtGenuegt k (gesamtMinuten - besprechungMinuten)))
+
+/-- § 6 Abs 6 Sätze 2 und 3: Ist der Fahrfehler anzurechnen? Ja, wenn der Kandidat im Gespräch die Zweifel des Prüfers nicht beseitigt, auch bei fehlendem Deutsch und Verzicht auf den Dolmetscher (Satz 3). Sonst sagt der Satz nichts.
+
+* @key 10012725/p6/abs6/satz2
+* @key 10012725/p6/abs6/satz3 -/
+def fehlerAnzurechnen (tag : Datum) (zweifelBeseitigt : Wertung) : Wertung :=
+  seit6 tag (match zweifelBeseitigt with | .nein => .ja | _ => .offen)
 
 /-! ## Abbruch (Abs 9 und 10) -/
 
@@ -234,7 +278,7 @@ inductive Abbruchgrund where
   | sturzBeiUebung
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 9: Darf die Prüfung aus diesem Grund abgebrochen werden? Z 5 nur bei der Klasse A (A1, A2, A).
+/-- § 6 Abs 9: Darf die Prüfung aus diesem Grund abgebrochen werden? Z 5 nur bei der Klasse A; **Lesart:** auch A1 und A2.
 
 * @key 10012725/p6/abs9/satz1
 * @key 10012725/p6/abs9/z1
@@ -261,12 +305,6 @@ def abbruchlage (tag : Datum) (k : Klasse) (gruende : List Abbruchgrund) (fortse
     | .offen => if gruende.any (abs9Grund k) then .darf else .offen
     | .nein => if gruende.any (abs9Grund k) then .darf else .keinGrund
 
-/-- § 6 Abs 10 Satz 2: Darf beim nächsten Mal verlangt werden, nur das Fahren im Verkehr zu wiederholen? Nach Abbruch nach Abs 10 und wenn Überprüfung und Übungen abgelegt wurden; fehlt eines davon nach Abs 10, nicht. Sonst sagt der Satz nichts.
-
-* @key 10012725/p6/abs10/satz2 -/
-def nurVerkehrWiederholbar (tag : Datum) (abbruchNachAbs10 ueberpruefungAbgelegt uebungenAbgelegt : Bool) : Wertung :=
-  seit6 tag (if abbruchNachAbs10 then ofBool (ueberpruefungAbgelegt && uebungenAbgelegt) else .offen)
-
 /-- Ist nach einem Abbruch die Wartezeit von zwölf Tagen abgelaufen? Ob sie für einen Abbruch überhaupt läuft, sagt der Text nicht: Wäre sie schon nach `FSG.Pruefung.wiederholungErlaubt` abgelaufen, ist das gleichgültig (`ja`), davor bleibt es `offen`. -/
 def wartezeitNachAbbruchAbgelaufen (abbruch heute : Datum) : Wertung :=
   if FSG.Pruefung.wiederholungErlaubt abbruch heute = .ja then .ja else .offen
@@ -286,7 +324,7 @@ theorem fsgpv_abbruch_faelle :
 
 /-! ## Mehrere Klassen (Abs 11 und 12) -/
 
-/-- § 6 Abs 11 Sätze 1 und 2: Für wie viele Klassen ist ein vorläufiger Führerschein auszuhändigen? Für jede bestandene; vor 2016 `none`. Abs 11 Sätze 3 und 4: Wurden nicht alle beantragten bestanden und wünscht der Kandidat keinen Führerschein, wird nichts ausgehändigt.
+/-- § 6 Abs 11 Sätze 1 und 2: Für welche Klassen ist ein vorläufiger Führerschein auszuhändigen? Für jede bestandene; vor 2016 `none`. Wurden nicht alle beantragten bestanden und wünscht der Kandidat keinen Führerschein (Sätze 3 und 4), sagt der Text nur, dass kein Kostenblatt auszuhändigen ist: `none`.
 
 * @key 10012725/p6/abs11/satz1
 * @key 10012725/p6/abs11/satz2
@@ -294,7 +332,7 @@ theorem fsgpv_abbruch_faelle :
 def vorlaeufigeFuehrerscheine (tag : Datum) (beantragt bestanden : List Klasse) (fuehrerscheinGewuenscht : Bool) : Option (List Klasse) :=
   if Datum.lt tag ⟨2016, 1, 1⟩ || !bestanden.all beantragt.contains then none
   else if beantragt.all bestanden.contains || fuehrerscheinGewuenscht then some bestanden
-  else some []
+  else none
 
 /-- § 6 Abs 11 Satz 6: Gilt der Antrag für die anderen Klassen als zurückgezogen? Sobald in diesem Fall (nicht alle bestanden) der Produktionsauftrag für den Führerschein der bestandenen Klasse erteilt wird. Ohne diesen Auftrag nach diesem Satz nicht.
 
@@ -309,10 +347,32 @@ def klassenImVorlaeufigen (bisher neu : List Klasse) : List Klasse := bisher ++ 
 
 /-- Mehrere Klassen: A und B, nur B bestanden. -/
 theorem fsgpv_mehrere_klassen :
-    vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.A, .B] [.B] true = some [.B] ∧ vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.A, .B] [.B] false = some [] ∧
+    vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.A, .B] [.B] true = some [.B] ∧ vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.A, .B] [.B] false = none ∧
     vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.B] [.B] false = some [.B] ∧ vorlaeufigeFuehrerscheine ⟨2026, 12, 28⟩ [.B] [.A] true = none ∧
     antragZurueckgezogen ⟨2026, 12, 28⟩ true true = .ja ∧ antragZurueckgezogen ⟨2026, 12, 28⟩ true false = .nein ∧ antragZurueckgezogen ⟨2026, 12, 28⟩ false true = .nein ∧
     klassenImVorlaeufigen [.B] [.A] = [.B, .A] ∧ klassenImVorlaeufigen [.B] [.B, .BE] = [.B, .BE] := by
+  decide +kernel
+
+/-- § 6 Abs 12 Satz 2: Hat der Prüfer den abgegebenen alten Führerschein rechtzeitig (binnen drei Tagen) bei der Behörde abgeliefert? **Lesart:** die Tage zählen ab dem Tag nach der Entgegennahme; ob ein freier letzter Tag rückt, ist offen. Ablieferung vor der Entgegennahme: `offen`.
+
+* @key 10012725/p6/abs12/satz2 -/
+def ablieferungRechtzeitig (entgegengenommen abgeliefert : Datum) : Wertung :=
+  if Datum.lt abgeliefert entgegengenommen then .offen
+  else seit6 entgegengenommen (inFristVerschiebungOffen (argKalender .offen) (Datum.plusTage entgegengenommen 3) abgeliefert)
+
+/-- § 6 Abs 1a: Muss die Fahrschule einen Fahrprüfer anfordern? Ja, wenn sie eine Auslastung garantieren kann, die sechs B-Prüfungen oder vier C-Prüfungen entspricht; darunter (auch bei Mischungen) sagt der Satz nichts.
+
+* @key 10012725/p6/abs1a -/
+def beistellungAnzufordern (tag : Datum) (garantiertB garantiertC : Nat) : Wertung :=
+  seit6 tag (if decide (6 ≤ garantiertB) || decide (4 ≤ garantiertC) then .ja else .offen)
+
+/-- Drei Tage (Entgegennahme Montag, 7. Dezember 2026: Donnerstag zählt) und sechs B- oder vier C-Prüfungen, Fahrfehler. -/
+theorem fsgpv_behoerdenwege :
+    ablieferungRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 17⟩ = .ja ∧ ablieferungRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 18⟩ = .nein ∧
+    ablieferungRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 21⟩ = .offen ∧ ablieferungRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 22⟩ = .nein ∧
+    ablieferungRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 14⟩ = .ja ∧ ablieferungRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 13⟩ = .offen ∧ ablieferungRechtzeitig ⟨2015, 12, 31⟩ ⟨2016, 1, 2⟩ = .offen ∧
+    beistellungAnzufordern ⟨2026, 12, 28⟩ 6 0 = .ja ∧ beistellungAnzufordern ⟨2026, 12, 28⟩ 0 4 = .ja ∧ beistellungAnzufordern ⟨2026, 12, 28⟩ 5 3 = .offen ∧
+    fehlerAnzurechnen ⟨2026, 12, 28⟩ .nein = .ja ∧ fehlerAnzurechnen ⟨2026, 12, 28⟩ .ja = .offen ∧ fehlerAnzurechnen ⟨2026, 12, 28⟩ .offen = .offen ∧ fehlerAnzurechnen ⟨2015, 12, 31⟩ .nein = .offen := by
   decide +kernel
 
 /-! ## Zulassung (§ 14) -/
@@ -358,21 +418,22 @@ theorem fsgpv_zulassung_faelle :
 
 /-- Stichtage und die Regeln, die von der Klasse abhängen, über alle Klassen. -/
 theorem fsgpv_praxis_grenzen :
-    ablaufZulaessig ⟨2016, 1, 1⟩ [.fahrzeug, .uebungen, .verkehr] false = .ja ∧
+    ablaufZulaessig ⟨2016, 1, 1⟩ [.fahrzeug, .uebungen, .verkehr] false .nein = .ja ∧
     abbruchlage ⟨2016, 1, 1⟩ .B [] .ja = .muss ∧
     vorlaeufigeFuehrerscheine ⟨2016, 1, 1⟩ [.B] [.B] true = some [.B] ∧ vorlaeufigeFuehrerscheine ⟨2015, 12, 31⟩ [.B] [.B] true = none ∧
     identitaetErlaubtZulassung ⟨2012, 7, 5⟩ false = .nein ∧ identitaetErlaubtZulassung ⟨2012, 7, 4⟩ false = .offen ∧
     zugfahrzeugPruefungVorhanden ⟨2012, 7, 5⟩ .BE [] = .nein ∧ zugfahrzeugPruefungVorhanden ⟨2012, 7, 4⟩ .BE [] = .offen ∧
     amSelbenTag ⟨2012, 7, 5⟩ [.B, .C] = .nein ∧ amSelbenTag ⟨2012, 7, 4⟩ [.B, .C] = .offen ∧
-    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .verkehr, .uebungen] false = .nein ∧ fahrtdauerGenuegt ⟨2026, 12, 28⟩ .B 5 5 = .nein ∧
+    ablaufZulaessig ⟨2026, 12, 28⟩ [.fahrzeug, .verkehr, .uebungen] false .nein = .nein ∧ fahrtdauerGenuegt ⟨2026, 12, 28⟩ .B 5 5 = .nein ∧
+    fahrtdauerGenuegt ⟨2026, 12, 28⟩ .AM 60 0 = .offen ∧ fahrtdauerGenuegt ⟨2026, 12, 28⟩ .F 10 0 = .ja ∧
     alleUebungenDurchgefuehrt ⟨2026, 12, 28⟩ .AM 5 5 = .offen ∧
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter mitAnhaenger = [.BE, .C1E, .CE, .D1E, .DE] ∧
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun k => messanlageNoetig ⟨2026, 12, 28⟩ k true == .ja) = [.A1, .A2, .A] ∧
-    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun k => ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ k true == .ja) = [.A1, .A2, .A, .F] ∧
+    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun k => ueberwachungVonAussenErlaubt ⟨2026, 12, 28⟩ k .kraftrad == .ja) = [.A1, .A2, .A, .F] ∧
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun k => abs9Grund k .sturzBeiUebung) = [.A1, .A2, .A] ∧
     [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun k => amSelbenTag ⟨2026, 12, 28⟩ [.B, k] == .nein) = [.C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE] ∧
-    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].flatMap (fun k => ([.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].filter (fun b => mitumfasstNichtGenannt k [b])).map (fun b => (k, b))) =
-      [(.A1, .A2), (.A1, .A), (.A2, .A), (.C1, .C), (.C1E, .CE), (.D1, .C), (.D1, .D), (.D1E, .CE), (.D1E, .DE), (.DE, .CE)] := by
+    [.AM, .A1, .A2, .A, .B, .BE, .C1, .C1E, .C, .CE, .D1, .D1E, .D, .DE, .F].flatMap (fun k => ([.A, .C, .CE, .D, .DE].filter (fun b => b != k && nebensitzerBerechtigt ⟨2026, 12, 28⟩ k [b] == .ja)).map (fun b => (k, b))) =
+      [(.AM, .A), (.AM, .C), (.AM, .CE), (.AM, .D), (.AM, .DE), (.A1, .A), (.A2, .A), (.BE, .CE), (.BE, .DE), (.C1, .C), (.C1E, .CE), (.D1, .D), (.D1E, .DE), (.D, .C), (.F, .C)] := by
   decide +kernel
 
 end AustrianLawLean.FSGPV.Praxispruefung6

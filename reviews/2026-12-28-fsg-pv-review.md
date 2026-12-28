@@ -170,3 +170,44 @@ LVwG NÖ LVwG-AV-2204/001-2023 (siehe K1.1) wendet § 15 Abs 1 Z 2, Abs 2 und Ab
 * Ob Sonderregeln vom Frühjahr 2020 die 18 Monate nach § 8 Abs 7 verlängern.
 * VfGH V15/00, V82/04 im Volltext; weitere Treffer der Suche (LVwG Steiermark 41.15-2954/2020, LVwG Tirol LVwG-2025/20/0997-1).
 * LVwG Tirol LVwG-2026/49/2009-8 ist im RIS mit FSG-PV §§ 13, 14 verschlagwortet; nur angelesen, dem Anschein nach ist die FSG-GV gemeint.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext (RIS, 28. Dezember 2026) geprüft. Alle trugen; bei K2.1, K2.6, K2.7 und K4.7 ist die Umsetzung enger als vorgeschlagen.
+
+* **K1.1:** `zuEntrichten` hat Bescheid, Tag der letzten Prüfung und heute als Eingaben: bestanden oder Bescheid `ja`, sonst bis 18 Monate nach der letzten Prüfung `nein` (noch nicht), danach `offen`; vor 2016 `offen`. Beispiel `fsgpv_nie_bestanden` (10. Juni 2028 / 11. Juni 2028).
+  Die halbe Gebühr, die nach § 15 Abs 2 einbehalten werden darf, steht bei den Wortlautfragen.
+* **K1.2:** `ablaufZulaessig` hat die Eingabe `nurVerkehr` (verlangt und nach `nurVerkehrWiederholbar` zulässig). Beispiel `fsgpv_nur_verkehr`.
+* **K2.1:** Ohne Wunsch nach Ausstellung bei nicht allen bestandenen Klassen `none`; Antwortsatz sagt nur das Kostenblatt und lässt den Rest offen. Beispiel `fsgpv_mehrere_klassen`.
+* **K2.2:** Antwort um den freien Vortag ergänzt, Montagsprüfung im Satz. `site/fristen.md` sagt in der Spalte zum freien Tag schon „nicht sicher, früher handeln“: unverändert.
+* **K2.3:** Geändert haben sich die Aufteilungen (bis 18. Jänner 2013 90 statt 85 Prozent, 25 statt 20 Prozent, anderer Jahresdeckel, am RIS für 1. Dezember 2012 gelesen): `praxisAufteilung`, `jahresdeckelDienstCent`, `verfallenAufteilung` haben einen Tag und geben davor `none`.
+  `zuEntrichten`, `pruefungNoetig`, `fEinteilungErlaubt`, `pruefungsdauerGenuegt` antworten ab dem Beginn der gelesenen Fassung; bei den übrigen steht er im Docstring.
+* **K2.4:** Mindestzeiten nur für B, das Fachgespräch Verkehrssinnbildung als Wertung; weitere Klassen: unter 30 Minuten Praxis `nein`, sonst `offen`.
+* **K2.5:** `kommissionZulaessig` und `auditorZulaessig` geben bei erfüllten Bedingungen `offen`.
+* **K2.6:** Fahrzeugart als Eingabe; der Bezug von „ohne geeigneten Sitz“ ist als Lesart genannt und im Beispiel gezeigt.
+* **K2.7:** Mitumfasste Klassen über `FSG.Klassen.berechtigt`; `besitz` nennt alle erteilten Klassen. Für D1, D1E und DE bei Besitz von C bleibt `offen`. Die frühere Liste `mitumfasstNichtGenannt` entfällt.
+* **K2.8:** `gestundet` ist eine `Wertung`: fehlt eine Voraussetzung `offen`, sonst bis 18 Monate `ja`, danach `nein`. Beispiel `fsgpv_stundung_grenzen`.
+* **K3.1:** LVwG NÖ LVwG-AV-2204/001-2023 ganz gelesen und zitiert. Es stützt den Befund „wer nie besteht“: 480 Euro ohne bestandene Prüfung bestätigt. § 6 Abs 14 erörtert es nicht, obwohl der Bescheid mehr als 22 Monate nach der letzten Prüfung erging.
+* **K3.2:** `kostenDesPrueferCent` rechnet 90 Euro, als Lesart ausgewiesen.
+* **K3.3:** `Pruefungsstelle` hat `usbKapazitaetMB`, mindestens 32.
+* **K3.4:** F braucht keine eigene Prüfung.
+* **K3.5:** 18 Monate in der Antwort, `FSG.Pruefung.theorieGiltNoch` im Satz.
+* **K4.1:** `frage_theorie_muendlich`. **K4.2:** „Nicht unbedingt“. **K4.3, K4.4:** Seiten berichtigt. **K4.5:** Docstring. **K4.6:** A1 und A2 als Lesart. **K4.7:** AM `offen`; F bleibt, weil § 11 FSG dafür keine Mindestdauer nennt.
+* **K4.8:** `p15/abs2/satz1` auch an `geschuldetCent`; `p12/abs4/satz2` als nicht modelliert ausgewiesen. **K4.9:** Modultabellen ergänzt.
+* **K4.10:** gerechnet: `beistellungAnzufordern` (§ 6 Abs 1a), `fehlerAnzurechnen` (Abs 6), `ablieferungRechtzeitig` (Abs 12), `eintragungRechtzeitig` (§ 3 Abs 5).
+* **K4.11:** LVwG Kärnten KLVwG-665/2/2020 gelesen und neben die beiden anderen gestellt. VfGH V15/00 und V82/04 im Volltext gelesen: Zurückweisungen zu einer früheren Fassung des § 9, nicht zitiert.
+
+Alle Antworten der Fragen ohne Paragrafenangaben. Die Antworten auf die beiden Fragen an den Autor: nein (K1.1 berichtigt); ja, es war eine Lesart, jetzt `none`.
+
+**Offen:** ob § 6 Abs 14 Satz 3 die halbe Gebühr erfasst und ob nach 18 Monaten noch vorgeschrieben werden darf; die BGBl-Originale und Anlagen 1 bis 6; kein Gate, kein Vollbau, keine Seite erzeugt.
+
+### Mutation (nur die neuen und geänderten Definitionen, `-j 1`)
+
+| Modul | gültige Mutanten | getötet | überlebt |
+|---|---|---|---|
+| Pruefungsgebuehr15 | 64 | 64 | 0 |
+| Theoriepruefung1 | 42 | 42 | 0 |
+| Praxispruefung6 | 74 | 73 | 1 |
+| PrueferAusbildung8 | 75 | 75 | 0 |
+
+Im ersten Lauf überlebten drei; für zwei (`nebensitzerBerechtigt`, `eintragungRechtzeitig` am Karfreitag) kamen Beispiele dazu. Der verbleibende ist gleichwertig: `ablieferungRechtzeitig` mit dem Karfreitag als sicher frei gibt dieselben Ergebnisse, weil `inFristVerschiebungOffen` nach dem rechnerischen Ende `ja` und `offen` gleich behandelt.
