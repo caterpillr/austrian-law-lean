@@ -31,15 +31,17 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 
 ## Lesarten
 
-* Ob die Frist sich verschiebt, wenn ihr letzter Tag frei ist, sagt das Gesetz nicht: zwischen rechnerischem und verschobenem Tag
-  `offen`. Ob rechtzeitiges Absenden genügt, ist nicht geregelt; gemeint ist der Tag des Einlangens.
+* Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich auf den nächsten Werktag (Art 5 EuFrÜb wie
+  § 33 Abs 2 AVG); am 24. Dezember und Karfreitag gehen die Regeln auseinander (`offen`). Ob rechtzeitiges Absenden genügt, ist nicht geregelt; gemeint ist der Tag des Einlangens.
+* § 16 Abs 5 Satz 2 nennt für den überörtlichen Dienst nur „der gleiche Anspruch auf Entschädigung“ und wiederholt weder den
+  Schadenersatz noch die vier Wochen. Das Modell liest „solche Ansprüche“ als Verweis auf beide samt der Frist.
 * „Schriftlich“: Fehlt die Schriftform, ist der Anspruch nicht geltend gemacht.
 * Für den besonderen Rettungsdienst nennt Abs 5 keinen Adressaten: `offen`.
 
 ## Rechtsprechung
 
-Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte „Rettungsbeitrag“, „Rettungsorganisation Anerkennung Burgenland“,
-„Rettungsgesetz Burgenland Entschädigung“): keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
+Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte ‚Rettungsbeitrag‘, ‚Rettungsorganisation Anerkennung Burgenland‘,
+‚Rettungsgesetz Burgenland Entschädigung‘): in diesen Suchen keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
 
 ## Nicht modelliert
 
@@ -86,8 +88,8 @@ inductive Pflicht
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 1 und 2: `kannMitEigenenKraeften` heißt, die nötige Hilfe kann er selbst leisten. Ist die Rettung nicht möglich oder nicht
-    zumutbar, spricht Abs 2 von dem, der ‚zur Hilfeleistung Verpflichtete‘ ist und sie nicht leisten kann: Ob dann noch die
-    Verständigung geschuldet ist, sagt das Gesetz nicht eindeutig (`offen`). -/
+    zumutbar, gibt es zwei Lesarten: Abs 2 spricht nur den nach Abs 1 Verpflichteten an (dann nichts geschuldet), oder gerade wer
+    nicht helfen kann, hat zu verständigen. Das Modell entscheidet nicht (`offen`). -/
 def Zeuge.pflicht (z : Zeuge) (stichtag : Datum) (kannMitEigenenKraeften : Wertung) : Pflicht :=
   if vorInkrafttreten stichtag then .offen
   else match z.gefahr with
@@ -116,6 +118,7 @@ example : musterZeuge.pflicht ⟨2025, 3, 1⟩ .nein = .verstaendigen := by deci
 example : musterZeuge.pflicht ⟨2025, 3, 1⟩ .offen = .offen := by decide +kernel
 example : { musterZeuge with gefahr := .nein }.pflicht ⟨2025, 3, 1⟩ .ja = .keine := by decide +kernel
 example : { musterZeuge with nurUnterEigengefaehrdung := .ja }.pflicht ⟨2025, 3, 1⟩ .ja = .offen := by decide +kernel
+example : { musterZeuge with moeglich := .nein }.pflicht ⟨2025, 3, 1⟩ .nein = .offen := by decide +kernel
 example : musterZeuge.pflicht ⟨2024, 6, 30⟩ .ja = .offen := by decide +kernel
 
 /-- § 15 Abs 2 Satz 2: Besitzer von Nachrichtenübermittlungsanlagen haben Meldungen weiterzuleiten. -/
@@ -143,7 +146,8 @@ example : beistellpflicht true true true .ja = .nein := rfl
 example : beistellpflicht true true false .nein = .nein := rfl
 
 /-- § 16 Abs 4: Betreten und Benützung von Grund und Baulichkeiten dulden: auf Aufforderung der Behörde, oder bei Gefahr in Verzug
-    auf Aufforderung des Leiters des Rettungseinsatzes ohne behördlichen Auftrag. -/
+    auf Aufforderung des Leiters des Rettungseinsatzes ohne behördlichen Auftrag. `aufforderungBehoerde` meint ein Organ der Behörde
+    selbst; die Aufforderung namens der Behörde nach § 17 Abs 2 beurteilt `BgldRDG.Beirat.einsatzleiterDarf`. -/
 def duldungspflicht (einsatzLaeuft aufforderungBehoerde aufforderungLeiter : Bool) (gefahrInVerzug : Wertung) : Wertung :=
   if !einsatzLaeuft then .nein
   else if aufforderungBehoerde then .ja
@@ -193,7 +197,7 @@ def fristEnde (beginn : Datum) : Datum := Datum.plusTage beginn 28
 def anspruchGewahrt (beginn eingang : Datum) (schriftlich beimRichtigen : Bool) : Wertung :=
   if vorInkrafttreten beginn then .offen
   else if !schriftlich || !beimRichtigen then .nein
-  else rechtzeitigMitOderOhneVerschiebung (fristEnde beginn) eingang
+  else rechtzeitigAvgOderArt5 (fristEnde beginn) eingang
 
 /-- Ohne Schriftform ist der Anspruch nicht gewahrt, auch wenn er früh einlangt. -/
 theorem muendlich_nicht_gewahrt (b e : Datum) (r : Bool) (h : vorInkrafttreten b = false) : anspruchGewahrt b e false r = .nein := by
@@ -206,12 +210,12 @@ example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true = .ja := 
 example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
 example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true = .nein := muendlich_nicht_gewahrt _ _ _ (by decide +kernel)
 example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true false = .nein := by decide +kernel
-/-- Fällt das Ende auf einen Samstag (28. März 2026), bleibt bis Montag offen. -/
-example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true = .offen := by decide +kernel
+/-- Fällt das Ende auf einen Samstag (28. März 2026), genügt der Montag, 30. März. -/
+example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true = .ja := by decide +kernel
 example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
 example : anspruchGewahrt ⟨2024, 6, 30⟩ ⟨2024, 7, 2⟩ true true = .offen := by decide +kernel
 
-/-- Die Lesart „Beginn an einem beliebigen Tag ab dem Einsatz“: Wer binnen 28 Tagen ab dem Einsatztag einlangt, ist auch bei einem
+/-- Die Lesart ‚Beginn an einem beliebigen Tag ab dem Einsatz‘: Wer binnen 28 Tagen ab dem Einsatztag einlangt, ist auch bei einem
     späteren Beginn im Rahmen dessen rechnerischer Frist. -/
 theorem ab_einsatztag_genuegt (einsatz beginn eingang : Datum) (h : einsatz.toTag ≤ beginn.toTag)
     (hr : eingang.toTag ≤ einsatz.toTag + 28) : eingang.toTag ≤ beginn.toTag + 28 := by

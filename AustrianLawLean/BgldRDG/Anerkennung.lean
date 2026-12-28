@@ -36,24 +36,27 @@ Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH): keine Entscheidung zu § 5
   Aussicht, mit einer Gemeinde einen Vertrag zu schließen, ist für die Prüfung der Anerkennungsvoraussetzungen ohne Bedeutung. Das
   Modell führt dafür keine Eingabe (`Antrag`). Zur damaligen Z 7 verlangt das Erkenntnis nicht, dass schon vor der Anerkennung die
   Ausstattung für das ganze Gebiet bereitsteht; die Wertung `bezirkErwartet` ist eine Prognose.
-* Das Gesetz von 1995 sagte „ist … anzuerkennen“, § 5 Abs 1 des Gesetzes 2024 sagt „kann“. Aus der Entscheidung folgt daher für das
-  geltende Recht kein Anspruch auf Anerkennung.
+* Das Gesetz von 1995 sagte „ist … anzuerkennen“, § 5 Abs 1 des Gesetzes 2024 sagt „kann“ (Abs 4 weiterhin „ist … auszusprechen“).
+  Aus der Entscheidung allein folgt für das geltende Recht kein Anspruch auf Anerkennung.
 
 ## Lesarten
 
-* „Kann … anerkannt werden“ ist eine Befugnis: Liegen alle Voraussetzungen vor, sagt das Modell `anerkennungMoeglich`, nie, dass
-  anerkannt werden muss. Fehlt eine, ist die Anerkennung nach diesem Absatz nicht möglich („wenn“).
-* Die Jahresfrist des Abs 6 läuft „ab ihrer Anerkennung“. Fällt ihr letzter Tag auf einen Samstag, Sonntag oder Feiertag, sagt das
-  Gesetz nicht, ob er sich verschiebt: Zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag ist das Ergebnis
-  `offen`.
-* Die drei in Abs 8 genannten Organisationen „gelten“ kraft Gesetzes als anerkannt. Ob die Jahresfrist des Abs 6 auch für sie
-  läuft (und ab wann), sagt das Gesetz nicht: `offen`.
+* Abs 1 sagt „kann … anerkannt werden“, Abs 4: „Die Anerkennung ist bei Vorliegen der Voraussetzungen des Abs. 1 für das gesamte
+  Burgenland oder bestimmte Teile des Landes (Abs. 1 Z 7) auszusprechen“. Abs 4 lässt sich als Pflicht zur Anerkennung oder nur
+  als Regel über ihren räumlichen Umfang lesen; das Modell entscheidet das nicht und sagt bei erfüllten Voraussetzungen
+  `anerkennungMoeglich`, nie dass anerkannt werden muss. Fehlt eine Voraussetzung, ist die Anerkennung nach Abs 1 nicht möglich
+  („wenn“).
+* Die Jahresfrist des Abs 6 läuft „ab ihrer Anerkennung“; bis zu ihrem Ende ist zu handeln. Fällt der letzte Tag auf einen
+  Samstag, Sonntag oder Feiertag, verschiebt er sich auf den nächsten Werktag (Art 5 EuFrÜb wie § 33 Abs 2 AVG). Wo die beiden
+  Regeln auseinandergehen (24. Dezember, Karfreitag), ist das Ergebnis `offen`.
+* Die drei in Abs 8 genannten Organisationen „gelten“ kraft Gesetzes als anerkannt. Ob Abs 6 (Voraussetzungen der Erteilung,
+  Auflagen der Anerkennungsentscheidung, Jahresfrist) auch für sie gilt, sagt das Gesetz nicht: Liegt ein Grund vor, `offen`.
 
 ## Nicht modelliert
 
 * Ob die einzelnen Voraussetzungen vorliegen (Verlässlichkeit, genügend Personal und Ausrüstung, Erwartung der ordnungsgemäßen
   Erfüllung): Wertungen und Tatsachen als Eingaben.
-* Die Verlautbarungen (Abs 4, 6 und 7), Bedingungen und Auflagen (Abs 5), die Förderung (Abs 3), die Verordnung über die
+* Die Verlautbarungen (Abs 4, 6 und 7), der Vertrag mit der LSZ über die Disposition (Abs 11), Bedingungen und Auflagen (Abs 5), die Förderung (Abs 3), die Verordnung über die
   Standorte (Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -173,9 +176,9 @@ def Stand.fristEnde (s : Stand) : Datum := Datum.plusJahre s.anerkanntAm 1
 /-- Abs 6 Satz 2, erster Fall: Hat die Organisation am Prüfungstag `heute` die Jahresfrist versäumt? Vor dem Ende der Frist steht
     das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. -/
 def Stand.vertragVersaeumt (s : Stand) (heute : Datum) : Wertung :=
-  let abgelaufen : Wertung := Wertung.nicht (rechtzeitigMitOderOhneVerschiebung s.fristEnde heute)
+  let abgelaufen : Wertung := Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde heute)
   match s.ersterGemeindevertrag with
-  | some v => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung s.fristEnde v)
+  | some v => if Datum.le v heute then Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde v) else abgelaufen
   | none => abgelaufen
 
 /-- Ergebnis nach § 5 Abs 6. -/
@@ -189,23 +192,23 @@ inductive Widerruf
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 6: Einer der drei Gründe genügt. Die Jahresfrist gilt nach der Lesart oben für Organisationen nach Abs 8 nur `offen`. -/
+/-- § 5 Abs 6: Einer der drei Gründe genügt. Für Organisationen nach Abs 8 (keine Erteilung, keine Anerkennungsentscheidung) ist
+    ein festgestellter Grund nur `offen` (Lesart). Ein nach `heute` liegender Vertrag zählt noch nicht. -/
 def Stand.widerruf (s : Stand) (heute : Datum) : Widerruf :=
   if vorInkrafttreten heute then .nichtGeregelt
   else
     let frist := s.vertragVersaeumt heute
-    let fristGrund := if s.kraftGesetzes then Wertung.und .offen frist else frist
-    match Wertung.oder s.voraussetzungWeggefallen (Wertung.oder s.wiederholtAuflagenVerletzt fristGrund) with
-    | .ja => .zuWiderrufen
+    match Wertung.oder s.voraussetzungWeggefallen (Wertung.oder s.wiederholtAuflagenVerletzt frist) with
+    | .ja => if s.kraftGesetzes then .offen else .zuWiderrufen
     | .nein => .keinGrund
     | .offen => .offen
 
 /-- Ein Vertrag, der erst nach dem verschobenen Fristende geschlossen wird, rettet die Anerkennung nicht: Der Widerrufsgrund bleibt. -/
 theorem frist_vertrag_spaet (s : Stand) (heute v : Datum) (hk : s.kraftGesetzes = false) (hh : vorInkrafttreten heute = false)
-    (hv : s.ersterGemeindevertrag = some v) (hspaet : rechtzeitigMitOderOhneVerschiebung s.fristEnde v = .nein) :
+    (hv : s.ersterGemeindevertrag = some v) (hab : Datum.le v heute = true) (hspaet : rechtzeitigAvgOderArt5 s.fristEnde v = .nein) :
     s.widerruf heute = .zuWiderrufen := by
   unfold Stand.widerruf Stand.vertragVersaeumt
-  simp only [hh, hk, hv, hspaet]
+  simp only [hh, hk, hv, hab, hspaet]
   cases s.voraussetzungWeggefallen <;> cases s.wiederholtAuflagenVerletzt <;> rfl
 
 /-- Muster: anerkannt am 1. März 2025 (ein Samstag; die Frist endet rechnerisch am Sonntag, 1. März 2026). -/
@@ -213,12 +216,14 @@ def musterStand : Stand := ⟨false, ⟨2025, 3, 1⟩, none, .nein, .nein⟩
 
 example : musterStand.widerruf ⟨2026, 2, 28⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2026, 3, 1⟩ = .keinGrund := by decide +kernel
-/-- Montag, 2. März 2026: das verschobene Ende; ob die Frist noch läuft, ist offen. -/
-example : musterStand.widerruf ⟨2026, 3, 2⟩ = .offen := by decide +kernel
+/-- Montag, 2. März 2026: das verschobene Ende; die Frist läuft noch. -/
+example : musterStand.widerruf ⟨2026, 3, 2⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2026, 3, 3⟩ = .zuWiderrufen := by decide +kernel
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 1⟩ }.widerruf ⟨2026, 6, 1⟩ = .keinGrund := by decide +kernel
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 3⟩ }.widerruf ⟨2026, 6, 1⟩ = .zuWiderrufen :=
-  frist_vertrag_spaet _ _ ⟨2026, 3, 3⟩ rfl (by decide +kernel) rfl (by decide +kernel)
+  frist_vertrag_spaet _ _ ⟨2026, 3, 3⟩ rfl (by decide +kernel) rfl (by decide +kernel) (by decide +kernel)
+/-- Ein erst später geschlossener Vertrag führt nicht schon vorher zum Widerruf. -/
+example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 3⟩ }.widerruf ⟨2025, 6, 1⟩ = .keinGrund := by decide +kernel
 example : { musterStand with voraussetzungWeggefallen := .ja }.widerruf ⟨2025, 4, 1⟩ = .zuWiderrufen := by decide +kernel
 example : { musterStand with wiederholtAuflagenVerletzt := .ja }.widerruf ⟨2025, 4, 1⟩ = .zuWiderrufen := by decide +kernel
 example : { musterStand with kraftGesetzes := true }.widerruf ⟨2026, 6, 1⟩ = .offen := by decide +kernel
@@ -257,8 +262,8 @@ example : abschlusspflicht ⟨2025, 3, 1⟩ .gemeinde false true true = .nein :=
 
 /-! ## § 2 Z 9 und § 5 Abs 10: Standorte -/
 
-/-- § 2 Z 9: Ein Standort hat mindestens ein Einsatzfahrzeug und höchstens drei Rettungsorganisationen. Dass drei nur „bei Bedarf“
-    zulässig sind, ist als Tatsache `bedarf` erfasst. -/
+/-- § 2 Z 9: Ein Standort hat mindestens ein Einsatzfahrzeug und höchstens drei Rettungsorganisationen. Lesart: Schon die zweite
+    Organisation setzt den ‚Bedarf‘ voraus (Wertung `bedarf`). -/
 def standortZulaessig (fahrzeuge organisationen : Nat) (bedarf : Wertung) : Wertung :=
   if fahrzeuge = 0 then .nein
   else if 3 < organisationen then .nein

@@ -28,12 +28,13 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 * **Verweis in § 17 Abs 2:** Er nennt die Befugnisse „in § 16 Abs. 1 bis 3“ einschließlich der Duldung der Benützung von
   Grundstücken und Baulichkeiten; diese Duldung steht aber in § 16 Abs 4 (Abs 2 enthält Verbote). Das Modell führt die Duldung der
   Benützung als Befugnis des Einsatzleiters als `offen` (`duldung_verweis_offen`); für Abs 4 nennt § 16 Abs 4 selbst die
-  Aufforderung des Leiters bei Gefahr in Verzug (siehe `BgldRDG/Pflichten`).
+  Aufforderung des Leiters bei Gefahr in Verzug (siehe `BgldRDG/Pflichten`). Die Gegenlesart, dass die Aufzählung in § 17 Abs 2
+  dem Zahlenverweis vorgeht (dann dürfte der Einsatzleiter auch zur Duldung auffordern), ist ebenso vertretbar.
 
 ## Rechtsprechung
 
-Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte „Rettungsbeitrag“, „Rettungsorganisation Anerkennung Burgenland“,
-„Rettungsgesetz Burgenland Entschädigung“): keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
+Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte ‚Rettungsbeitrag‘, ‚Rettungsorganisation Anerkennung Burgenland‘,
+‚Rettungsgesetz Burgenland Entschädigung‘): in diesen Suchen keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
 
 ## Nicht modelliert
 

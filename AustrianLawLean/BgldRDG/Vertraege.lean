@@ -27,19 +27,22 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); die Funktionen mit `stichta
 * Die Pflichtinhalte sind in § 6 Abs 2 und § 7 Abs 3 ‚jedenfalls‘ zu regeln; fehlt einer, entspricht der Vertrag der Gemeinde
   dem Abs 2 nicht und die Genehmigung ist zu versagen (§ 6 Abs 3). Für den Vertrag des Landes nennt § 7 keine Rechtsfolge: Das
   Modell sagt nur, ob er vollständig ist.
-* Die Dreimonatsfrist des § 6 Abs 5: Ob ein Ende an einem freien Tag verschoben wird, sagt das Gesetz nicht; dazwischen `offen`.
+* Die Dreimonatsfrist des § 6 Abs 5 endet an einem Samstag, Sonntag oder Feiertag erst am nächsten Werktag (Art 5 EuFrÜb wie
+  § 33 Abs 2 AVG); wo die Regeln auseinandergehen (24. Dezember, Karfreitag), `offen`. Was bei Versäumung gilt, sagt das Gesetz
+  nicht; ein Verbot, später abzuschließen, enthält es nicht.
 
 ## Rechtsprechung
 
-Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte „Rettungsbeitrag“, „Rettungsorganisation Anerkennung Burgenland“,
-„Rettungsgesetz Burgenland Entschädigung“): keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
+Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte ‚Rettungsbeitrag‘, ‚Rettungsorganisation Anerkennung Burgenland‘,
+‚Rettungsgesetz Burgenland Entschädigung‘): in diesen Suchen keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
 VwGH 23. 1. 2001, 2000/11/0190 hat zum Gesetz von 1995 entschieden, dass eine Gemeinde den örtlichen Rettungsdienst nur einer
 Organisation übertragen darf; das ist auf § 6 nicht übertragen (nicht modelliert).
 
 ## Nicht modelliert
 
 * Die Verlautbarungen (§ 6 Abs 4, § 7 Abs 4), die Verständigung des Landes „umgehend“ (§ 6 Abs 5, ohne Maß).
-* § 4 Abs 4 (Einsatzdokumentation), § 8 (Richtlinien).
+* § 4 Abs 4 (Einsatzdokumentation), § 8 (Richtlinien), die Voraussetzung des § 7 Abs 1, dass die Organisation die Aufgaben
+  „voraussichtlich gewährleistet“.
 * Ob Leistungen im Sinn des § 6 Abs 3 „offensichtlich nicht gewährleistet“ sind: Wertung als Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -67,6 +70,8 @@ structure Inhalte where
   dauerUndKuendigung : Bool
   /-- Z 6: Außerkrafttreten beim Widerruf der Anerkennung. -/
   ausserkrafttretenBeiWiderruf : Bool
+  /-- Z 7: die „allfällig“ zu erbringenden Leistungen sind geregelt, soweit welche zu erbringen sind (sind keine zu erbringen,
+      ist das Feld erfüllt). -/
   geldUndSachleistungen : Bool
 
 /-- Alle sieben Punkte sind geregelt. -/
@@ -145,12 +150,12 @@ def neuerVertragEnde (beendet : Datum) : Datum := Datum.plusMonate beendet 3
 /-- Ob der neue Vertrag, abgeschlossen am Tag `abschluss`, die Frist wahrt. -/
 def neuerVertragRechtzeitig (beendet abschluss : Datum) : Wertung :=
   if vorInkrafttreten beendet then .offen
-  else rechtzeitigMitOderOhneVerschiebung (neuerVertragEnde beendet) abschluss
+  else rechtzeitigAvgOderArt5 (neuerVertragEnde beendet) abschluss
 
 /-- Vertragsende am 31. Mai 2025: drei Monate später ist Sonntag, der 31. August. -/
 example : neuerVertragEnde ⟨2025, 5, 31⟩ = ⟨2025, 8, 31⟩ := by decide +kernel
 example : neuerVertragRechtzeitig ⟨2025, 5, 31⟩ ⟨2025, 8, 31⟩ = .ja := by decide +kernel
-example : neuerVertragRechtzeitig ⟨2025, 5, 31⟩ ⟨2025, 9, 1⟩ = .offen := by decide +kernel
+example : neuerVertragRechtzeitig ⟨2025, 5, 31⟩ ⟨2025, 9, 1⟩ = .ja := by decide +kernel
 example : neuerVertragRechtzeitig ⟨2025, 5, 31⟩ ⟨2025, 9, 2⟩ = .nein := by decide +kernel
 /-- Fehlt der Tag im Zielmonat, endet die Frist am letzten Tag: 30. November 2024 plus drei Monate ist der 28. Februar 2025. -/
 example : neuerVertragEnde ⟨2024, 11, 30⟩ = ⟨2025, 2, 28⟩ := by decide +kernel
