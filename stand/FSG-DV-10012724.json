@@ -16,6 +16,84 @@
       "dateien": [
         "AustrianLawLean/FSG/Umschreibung23.lean"
       ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40264491",
+      "hash": "sha256:d601e684df6be6cc8554e6ba76612bdf826fb39d5a145fdfc04e8e9eb242cc14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40274496",
+      "hash": "sha256:efa845f256e4db430803bcb066cfa0606f12725e019ea5eb6838323c4c417748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40274494",
+      "hash": "sha256:f6161bbb8c713bcf8277e53c919df355cdb2e12d1bc30fb2e43199ff43c110b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13d",
+      "dokumentnummer": "NOR40038065",
+      "hash": "sha256:99b75075dec643ed370d060f5ede631312024b007e6368023b1c3cf00c4fd0f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13e",
+      "dokumentnummer": "NOR40264492",
+      "hash": "sha256:7d3fa607b31c19d871f27e3a39982517a79dc88a6bfc40b784e36626a8ff12a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "13f",
+      "dokumentnummer": "NOR40216793",
+      "hash": "sha256:a8552babc6bd420d17847acb29a671a723793ae6c1c830585149c6efeaf3cc37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FSG/BesondereMassnahmen13a.lean"
+      ]
     }
   ]
 }
