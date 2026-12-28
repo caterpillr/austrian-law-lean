@@ -31,7 +31,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-@@JUDIKATUR@@
+Abgefragt am 28. Dezember 2026 auf der RIS-Website: VwGH zu „ZTG 2019“, „ZTG 2019 § 12“ und „ZTG 1993“, VfGH und Justiz zu „ZTG 2019“: je
+0 Treffer. VwGH zu „ZTKG“ (Vorgängergesetz, Disziplinarrecht): 39 Treffer; in den zehn neuesten Entscheidungstexten (2003 bis 2010)
+kommt die Verjährung nicht vor. Die übrigen 29 sind nicht gelesen. Die Modelle folgen dem Wortlaut.
 
 ## Befunde
 
@@ -91,8 +93,8 @@ inductive Bewerber where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1 und § 37c Abs 1: Welche Rechtsträger dürfen Gesellschafter sein? Eine Gesellschaft, die „berechtigt ist, einen
-    Ziviltechnikerberuf auszuüben“ (§ 37c Z 2), erfasst die Ziviltechnikergesellschaft; bei der ausländischen Gesellschaft ist
+/-- § 27 Abs 1 und § 37c Abs 1: Welche Rechtsträger dürfen Gesellschafter sein? § 37c Z 2 nennt „Gesellschaften, die berechtigt sind, einen
+    Ziviltechnikerberuf auszuüben“, darunter fällt die Ziviltechnikergesellschaft; bei der ausländischen Gesellschaft ist
     nur § 27 Z 4 ausdrücklich. -/
 def zugelassen : Art → Bewerber → Wertung
   | _, .natuerlichePerson => .ja
