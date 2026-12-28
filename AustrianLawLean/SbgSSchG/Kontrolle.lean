@@ -57,7 +57,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 32 Abs 4 Salzburger Schischulgesetz (Einstellung, vorläufige Sicherheit, Beschlagnahme, Festnahme) | `beschlagnahme_nur_c_d`, `sicherheit_nie_ueber_hoechststrafe`
+-- Modultabelle: § 32 Abs 4 Salzburger Schischulgesetz (Einstellung, vorläufige Sicherheit, Beschlagnahme, Festnahme) | `beschlagnahme_nur_c_d`
 
 namespace AustrianLawLean.SbgSSchG.Kontrolle
 
@@ -100,14 +100,15 @@ def sicherheitZulaessig (tag : Datum) (frischeTat : Bool) (g : Gruende) : Option
 def betragZulaessig (tat : Datum) (t : Tat) (cent : Nat) : Option Bool :=
   (strafrahmen tat t).map fun r => cent ≤ r.geldstrafeBis
 
-/-- § 32 Abs 4 Z 4: Darf das Organ Sachen beschlagnahmen? Nur in den Fällen der lit c oder d, wenn die Sicherheit nicht geleistet wird, die
-    Sachen dem Anschein nach dem Betretenen gehören und ihr Wert das Höchstmaß nicht übersteigt. `none` wie `betragZulaessig`.
+/-- § 32 Abs 4 Z 4: Darf das Organ Sachen beschlagnahmen? Nur gegenüber auf frischer Tat Betretenen in den Fällen der lit c oder d, wenn die Sicherheit nicht geleistet wird, die
+    Sachen verwertbar sind, dem Anschein nach dem Betretenen gehören und ihr Wert das Höchstmaß nicht übersteigt. `none` wie `betragZulaessig`.
 
     @key 10001085/p32/abs4/z4 -/
-def beschlagnahme (tat : Datum) (t : Tat) (g : Gruende) (geleistet gehoert : Bool) (wertCent : Nat) : Option Wertung :=
+def beschlagnahme (tat : Datum) (t : Tat) (frischeTat : Bool) (g : Gruende) (geleistet gehoert verwertbar : Bool) (wertCent : Nat) :
+    Option Wertung :=
   if Datum.lt tat inkraft2015 then none
   else (betragZulaessig tat t wertCent).map fun innerhalb =>
-    und (oder g.erschwert g.aufwand) (ofBool (!geleistet && gehoert && innerhalb))
+    und (oder g.erschwert g.aufwand) (ofBool (frischeTat && !geleistet && gehoert && verwertbar && innerhalb))
 
 /-- § 32 Abs 4 Z 4: Ist die Sicherheit am `tag` frei geworden? Bei eingestelltem Verfahren oder vollzogener Strafe sofort, sonst wenn nicht
     binnen zwölf Monaten ab der Einhebung `eingehoben` der Verfall ausgesprochen wurde (`verfallAm`). Am freien Tag nach dem Ende `offen`.
@@ -141,8 +142,8 @@ def festnahme (tag : Datum) (frischeTat : Bool) (g : Gruende) (sicherheitErlegt 
 def beispielUnbekannt : Gruende := { unbekannt := true, fluchtverdacht := nein, erschwert := nein, aufwand := nein }
 
 /-- Ohne lit c und d gibt es keine Beschlagnahme, auch wenn die Sicherheit nicht geleistet wird. -/
-theorem beschlagnahme_nur_c_d (tat : Datum) (t : Tat) (g : Gruende) (geleistet gehoert : Bool) (wert : Nat) (w : Wertung)
-    (hc : g.erschwert = nein) (hd : g.aufwand = nein) (h : beschlagnahme tat t g geleistet gehoert wert = some w) : w = nein := by
+theorem beschlagnahme_nur_c_d (tat : Datum) (t : Tat) (f : Bool) (g : Gruende) (geleistet gehoert v : Bool) (wert : Nat) (w : Wertung)
+    (hc : g.erschwert = nein) (hd : g.aufwand = nein) (h : beschlagnahme tat t f g geleistet gehoert v wert = some w) : w = nein := by
   unfold beschlagnahme at h
   split at h
   · exact absurd h (by simp)
@@ -152,11 +153,12 @@ theorem beschlagnahme_nur_c_d (tat : Datum) (t : Tat) (g : Gruende) (geleistet g
     | some b =>
       rw [hb] at h
       rw [← Option.some.inj h]
-      cases (!geleistet && gehoert && b) <;> rfl
+      cases (f && !geleistet && gehoert && v && b) <;> rfl
 
-example : beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung beispielUnbekannt false true 50000 = some nein := by decide
+example : beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true beispielUnbekannt false true true 50000 = some nein := by decide
 
-/-- Eine Sicherheit, die nach dem Modell zulässig hoch ist, übersteigt die angedrohte Höchststrafe nicht. -/
+/-- Ausgewiesen (folgt aus der Definition): Eine Sicherheit, die nach dem Modell zulässig hoch ist, übersteigt die angedrohte Höchststrafe
+    nicht. -/
 theorem sicherheit_nie_ueber_hoechststrafe (tat : Datum) (t : Tat) (cent : Nat) (r : Rahmen) (hr : strafrahmen tat t = some r) :
     betragZulaessig tat t cent = some true ↔ cent ≤ r.geldstrafeBis := by
   simp [betragZulaessig, hr]
@@ -176,11 +178,11 @@ theorem sicherheit_grenzen :
   decide
 
 theorem beschlagnahme_grenzen :
-    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung { beispielUnbekannt with erschwert := ja } false true 1000000 = some ja ∧
-    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung { beispielUnbekannt with erschwert := ja } false true 1000001 = some nein ∧
-    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung { beispielUnbekannt with aufwand := ja } true true 100 = some nein ∧
-    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung { beispielUnbekannt with aufwand := ja } false false 100 = some nein ∧
-    beschlagnahme ⟨2015, 11, 18⟩ .ohneBewilligung { beispielUnbekannt with aufwand := ja } false true 100 = none := by
+    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true { beispielUnbekannt with erschwert := ja } false true true 1000000 = some ja ∧
+    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true { beispielUnbekannt with erschwert := ja } false true true 1000001 = some nein ∧
+    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true { beispielUnbekannt with aufwand := ja } true true true 100 = some nein ∧
+    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true { beispielUnbekannt with aufwand := ja } false false true 100 = some nein ∧
+    beschlagnahme ⟨2015, 11, 18⟩ .ohneBewilligung true { beispielUnbekannt with aufwand := ja } false true true 100 = none := by
   decide
 
 /-- Zwölf Monate ab dem 3. März 2026: am 3. März 2027 noch nicht frei, am Tag danach schon; ein rechtzeitiger Verfall hält die

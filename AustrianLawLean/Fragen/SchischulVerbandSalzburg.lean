@@ -17,7 +17,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 open SbgSSchG.Verband in
-/-- **Frage:** Ich habe in Salzburg bis März 2026 vier Wochen an einer Schischule unterrichtet und seither nicht mehr. Bin ich am 1. Jänner 2027
+/-- **Frage:** Ich habe in Salzburg bis März 2026 fünf Wochen an einer Schischule unterrichtet und seither nicht mehr. Bin ich am 1. Jänner 2027
     noch Mitglied des Verbandes? **Antwort:** Nein. Die Mitgliedschaft der Lehrkraft endet mit Ablauf des Kalenderjahres, in das das Ende der
     letzten vierwöchigen Tätigkeit in einer Wintersaison fällt (§ 29 Abs 1 SSchG), also mit dem 31. Dezember 2026. -/
 theorem frage_mitgliedschaft_ende :
@@ -64,7 +64,7 @@ open SbgSSchG.Kontrolle in
     Verfolgung oder Vollstreckung erheblich erschwert sein oder unverhältnismäßigen Aufwand verursachen könnte (§ 32 Abs 4 Z 4 lit c oder d
     SSchG). Festnehmen darf es dagegen nach Z 5 lit a. -/
 theorem frage_beschlagnahme :
-    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung beispielUnbekannt false true 50000 = some nein ∧
+    beschlagnahme ⟨2026, 1, 1⟩ .ohneBewilligung true beispielUnbekannt false true true 50000 = some nein ∧
     festnahme ⟨2026, 1, 1⟩ true beispielUnbekannt false false = some ja := by
   decide
 
@@ -80,7 +80,7 @@ open SbgSSchG.Uebergang in
     nachgewiesen. War sie zu entziehen, wenn der Nachweis aus Gründen unmöglich war, die nicht in meiner Person lagen? **Antwort:** Offen. Der
     Entzug unterbleibt nur, wenn außerdem der Fortbestand im öffentlichen Interesse notwendig erscheint (§ 36 Abs 6 SSchG). -/
 theorem frage_altbewilligung :
-    entziehungPflicht ⟨2009, 1, 1⟩ true true false ja offen = offen ∧ entziehungPflicht ⟨2009, 1, 1⟩ true true false ja ja = nein := by
+    entziehungPflicht ⟨2009, 1, 1⟩ true true false ja ja offen = offen ∧ entziehungPflicht ⟨2009, 1, 1⟩ true true false ja ja ja = nein := by
   decide
 
 end AustrianLawLean.Fragen.SchischulVerbandSalzburg

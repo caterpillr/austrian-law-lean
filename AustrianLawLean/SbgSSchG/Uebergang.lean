@@ -18,10 +18,14 @@ Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 26. Dezember 2026, Geset
   und bis 1. Dezember 2008 den Sammelplatz nachzuweisen; sonst ist die Bewilligung zu entziehen, „es sei denn“, der Nachweis ist aus nicht in
   der Person liegenden Umständen unmöglich „und“ der Fortbestand im öffentlichen Interesse notwendig.
 
+**Wortlautfrage:** § 36 Abs 4a Satz 1 lautet in der Gesamtfassung ‚nach dem 1. Oktober 1998 2000 Snowboardunterricht‘; die zweite Jahreszahl
+hat keinen erkennbaren Bezug. Das Modell liest ‚nach dem 1. Oktober 1998‘.
+
 ## Geltungsbeginn
 
 Die Fristen des § 36 Abs 4a und 6 sind abgelaufen; die Funktionen rechnen, was am Ende der Frist galt, nicht mehr. § 36 Abs 4 (1. Oktober
 1998) nennt die §§, die mit LGBl Nr 73/1998 in Kraft traten; § 35 gilt seit dem Inkrafttreten des Gesetzes (§ 34).
+§ 36 Abs 4a trat erst mit 1. Dezember 1999 in Kraft (§ 37 Abs 1); `snowboardUebergang` gibt davor `none`.
 
 ## Rechtsprechung
 
@@ -88,29 +92,36 @@ def altePruefungGilt (bestanden : Bool) (stoffEntspricht : Wertung) : Wertung :=
 
 /-- § 36 Abs 4a Satz 1: Durfte eine Person, die nach dem 1. Oktober 1998 außerhalb einer Schischule Snowboardunterricht erteilt hat, am `tag`
     weitermachen? Bis 1. Dezember 2000, wenn sie bis dahin Ausbildung und Unternehmerprüfung abgeschlossen hat (**Lesart**: die Bedingung wird
-    rückblickend beurteilt). `none` nach dem 1. Dezember 2000 (dann gilt Satz 2) und vor dem 1. Oktober 1998.
+    rückblickend beurteilt). `none` nach dem 1. Dezember 2000 (dann gilt Satz 2) und vor dem
+    1. Dezember 1999: Erst dann trat Abs 4a in Kraft (§ 37 Abs 1).
 
     @key 10001085/p36/abs4a/satz1 -/
 def snowboardUebergang (tag : Datum) (vorherErteilt ausbildungBisDez2000 unternehmerBisDez2000 : Bool) : Option Bool :=
-  if Datum.lt tag ⟨1998, 10, 1⟩ || Datum.lt ⟨2000, 12, 1⟩ tag then none
+  if Datum.lt tag ⟨1999, 12, 1⟩ || Datum.lt ⟨2000, 12, 1⟩ tag then none
   else some (vorherErteilt && ausbildungBisDez2000 && unternehmerBisDez2000)
 
 /-- § 36 Abs 4a Satz 2: Befugnis ab dem 1. Dezember 2000 aus einer an die Bedingung geknüpften Bewilligung: Sie trägt, solange die
-    Bedingung bis zum 1. Dezember 2002 erfüllt wird; danach muss sie erfüllt sein. `none` vor dem 1. Dezember 2000. -/
-def bedingteBewilligungTraegt (tag : Datum) (bedingteBewilligung voraussetzungenBisDez2002 : Bool) : Option Wertung :=
+    Bedingung bis zum 1. Dezember 2002 erfüllt wird; danach muss sie erfüllt sein. Befugt sind nur „diese Personen“, die
+    nach dem 1. Oktober 1998 außerhalb einer Schischule unterrichtet haben (`vorherErteilt`). `none` vor dem 1. Dezember 2000.
+
+    @key 10001085/p36/abs4a/satz2 -/
+def bedingteBewilligungTraegt (tag : Datum) (vorherErteilt bedingteBewilligung voraussetzungenBisDez2002 : Bool) : Option Wertung :=
   if Datum.lt tag ⟨2000, 12, 1⟩ then none
-  else some (if Datum.le tag ⟨2002, 12, 1⟩ then ofBool bedingteBewilligung
-    else ofBool (bedingteBewilligung && voraussetzungenBisDez2002))
+  else some (if Datum.le tag ⟨2002, 12, 1⟩ then ofBool (vorherErteilt && bedingteBewilligung)
+    else ofBool (vorherErteilt && bedingteBewilligung && voraussetzungenBisDez2002))
 
 /-- § 36 Abs 6: Ist eine nach früherem Recht erteilte Schischulbewilligung zu entziehen? `gelaendeBis2000`, `sammelplatzBis2008`: die
     Nachweise rechtzeitig erbracht. Am `tag` ist ein Nachweis erst fällig, wenn seine Frist abgelaufen ist. Nicht entzogen wird nur bei
-    unverschuldet unmöglichem Nachweis **und** notwendigem Fortbestand.
+    unverschuldet unmöglichem Nachweis **und** notwendigem Fortbestand; die Unmöglichkeit
+    ist je fälligem und fehlendem Nachweis gefragt (`gelaendeUnmoeglich`, `sammelplatzUnmoeglich`).
 
     @key 10001085/p36/abs6 -/
 def entziehungPflicht (tag : Datum) (altesRecht gelaendeBis2000 sammelplatzBis2008 : Bool)
-    (unmoeglichOhneEigeneUmstaende fortbestandNotwendig : Wertung) : Wertung :=
-  let saeumig : Bool := (Datum.lt ⟨2000, 12, 1⟩ tag && !gelaendeBis2000) || (Datum.lt ⟨2008, 12, 1⟩ tag && !sammelplatzBis2008)
-  und (ofBool (altesRecht && saeumig)) (nicht (und unmoeglichOhneEigeneUmstaende fortbestandNotwendig))
+    (gelaendeUnmoeglich sammelplatzUnmoeglich fortbestandNotwendig : Wertung) : Wertung :=
+  let gel : Bool := Datum.lt ⟨2000, 12, 1⟩ tag && !gelaendeBis2000
+  let sam : Bool := Datum.lt ⟨2008, 12, 1⟩ tag && !sammelplatzBis2008
+  let unmoeglich : Wertung := und (if gel then gelaendeUnmoeglich else ja) (if sam then sammelplatzUnmoeglich else ja)
+  und (ofBool (altesRecht && (gel || sam))) (nicht (und unmoeglich fortbestandNotwendig))
 
 /-! ## Sätze und Beispiele -/
 
@@ -123,35 +134,36 @@ example : altePruefungGilt true ja = ja ∧ altePruefungGilt false ja = nein ∧
 
 theorem snowboard_uebergang_grenze :
     snowboardUebergang ⟨2000, 12, 1⟩ true true true = some true ∧ snowboardUebergang ⟨2000, 12, 2⟩ true true true = none ∧
-    snowboardUebergang ⟨1998, 10, 1⟩ true false true = some false ∧ snowboardUebergang ⟨1998, 9, 30⟩ true true true = none ∧
-    snowboardUebergang ⟨1999, 1, 1⟩ false true true = some false ∧ snowboardUebergang ⟨1999, 1, 1⟩ true true false = some false := by
+    snowboardUebergang ⟨1999, 12, 1⟩ true false true = some false ∧ snowboardUebergang ⟨1999, 11, 30⟩ true true true = none ∧
+    snowboardUebergang ⟨2000, 1, 1⟩ false true true = some false ∧ snowboardUebergang ⟨2000, 1, 1⟩ true true false = some false := by
   decide
 
 theorem bedingte_bewilligung_grenze :
-    bedingteBewilligungTraegt ⟨2002, 12, 1⟩ true false = some ja ∧ bedingteBewilligungTraegt ⟨2002, 12, 2⟩ true false = some nein ∧
-    bedingteBewilligungTraegt ⟨2003, 1, 1⟩ true true = some ja ∧ bedingteBewilligungTraegt ⟨2001, 1, 1⟩ false true = some nein ∧
-    bedingteBewilligungTraegt ⟨2000, 11, 30⟩ true true = none := by
+    bedingteBewilligungTraegt ⟨2002, 12, 1⟩ true true false = some ja ∧ bedingteBewilligungTraegt ⟨2002, 12, 2⟩ true true false = some nein ∧
+    bedingteBewilligungTraegt ⟨2003, 1, 1⟩ true true true = some ja ∧ bedingteBewilligungTraegt ⟨2001, 1, 1⟩ true false true = some nein ∧
+    bedingteBewilligungTraegt ⟨2001, 1, 1⟩ false true true = some nein ∧ bedingteBewilligungTraegt ⟨2000, 11, 30⟩ true true true = none := by
   decide
 
-/-- Der Entzug entfällt nur, wenn Unmöglichkeit und Notwendigkeit beide bejaht sind. -/
-theorem entzug_braucht_beides (u n : Wertung) (tag : Datum) (alt gel sam : Bool)
-    (h : entziehungPflicht tag alt gel sam u n = nein)
-    (hs : (alt && ((Datum.lt ⟨2000, 12, 1⟩ tag && !gel) || (Datum.lt ⟨2008, 12, 1⟩ tag && !sam))) = true) :
-    u = ja ∧ n = ja := by
-  unfold entziehungPflicht at h
-  simp only [hs, ofBool] at h
+/-- Fehlt nur der Sammelplatz, entfällt der Entzug nur, wenn seine Unmöglichkeit und die Notwendigkeit beide bejaht sind. -/
+theorem entzug_braucht_beides (g u n : Wertung) (h : entziehungPflicht ⟨2009, 1, 1⟩ true true false g u n = nein) : u = ja ∧ n = ja := by
   revert h
-  cases u <;> cases n <;> decide
+  cases g <;> cases u <;> cases n <;> decide
 
-example : entziehungPflicht ⟨2009, 1, 1⟩ true true false ja ja = nein := by decide
-example : entziehungPflicht ⟨2009, 1, 1⟩ true true false ja nein = ja := by decide
-example : entziehungPflicht ⟨2009, 1, 1⟩ true true false nein ja = ja := by decide
+example : entziehungPflicht ⟨2009, 1, 1⟩ true true false nein ja ja = nein := by decide
+example : entziehungPflicht ⟨2009, 1, 1⟩ true true false ja ja nein = ja := by decide
+example : entziehungPflicht ⟨2009, 1, 1⟩ true true false ja nein ja = ja := by decide
+/-- Fehlen beide Nachweise, muss jeder für sich unmöglich gewesen sein. -/
+example : entziehungPflicht ⟨2009, 1, 1⟩ true false false nein ja ja = ja ∧ entziehungPflicht ⟨2009, 1, 1⟩ true false false ja ja ja = nein := by
+  decide
 
 theorem entzug_fristen :
-    entziehungPflicht ⟨2000, 12, 1⟩ true false false nein nein = nein ∧ entziehungPflicht ⟨2000, 12, 2⟩ true false true nein nein = ja ∧
-    entziehungPflicht ⟨2008, 12, 1⟩ true true false nein nein = nein ∧ entziehungPflicht ⟨2008, 12, 2⟩ true true false nein nein = ja ∧
-    entziehungPflicht ⟨2009, 1, 1⟩ false false false nein nein = nein ∧ entziehungPflicht ⟨2009, 1, 1⟩ true true true nein nein = nein ∧
-    entziehungPflicht ⟨2009, 1, 1⟩ true true false offen ja = offen := by
+    entziehungPflicht ⟨2000, 12, 1⟩ true false false nein nein nein = nein ∧
+    entziehungPflicht ⟨2000, 12, 2⟩ true false true nein nein nein = ja ∧
+    entziehungPflicht ⟨2008, 12, 1⟩ true true false nein nein nein = nein ∧
+    entziehungPflicht ⟨2008, 12, 2⟩ true true false nein nein nein = ja ∧
+    entziehungPflicht ⟨2009, 1, 1⟩ false false false nein nein nein = nein ∧
+    entziehungPflicht ⟨2009, 1, 1⟩ true true true nein nein nein = nein ∧
+    entziehungPflicht ⟨2009, 1, 1⟩ true true false nein offen ja = offen := by
   decide
 
 /-- § 36 Abs 8 Satz 2: Solange nicht zumindest zwei Snowboardlehrer oder Snowboardschulleiter Pflichtmitglieder sind, gilt § 30 in der

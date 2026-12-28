@@ -43,9 +43,9 @@ wurden mit diesem Suchwort nicht abgefragt.
 * **Der früheste Abschluss der Praxis hat zwei Lesarten** (`fruehester_abschluss_zwischen`): Wer die Prüfung im März 2024 ablegt und die
   Praxis im Februar 2027 abschließt, hat drei Kalenderjahre (2025 bis 2027) noch nicht hinter sich, ist aber im dritten Kalenderjahr nach
   dem Prüfungsjahr. Das Modell gibt dort `offen`.
-* **Für die Filiale gibt es keine Prüfung des Schischulwesens** (`filiale_ohne_beeintraechtigung`): § 10 Abs 5 verlangt nur den Stellvertreter
-  und die Eignung von Büro und Sammelplatz; die Untersagung wegen Beeinträchtigung steht in Abs 3 und betrifft neue Büros und Sammelplätze
-  am Standort.
+* **Die Filialbewilligung hat keine eigene Versagung wegen Beeinträchtigung** (`filiale_voraussetzungen`): § 10 Abs 5 Satz 2 nennt den
+  Stellvertreter und die Eignung von Büro und Sammelplatz. Nach Satz 3 gilt aber auch § 9 Abs 2 (ohne den dritten Satz): Anhörung sowie
+  Auflagen und Bedingungen zur Aufrechterhaltung eines geordneten Schischulwesens, die das Modell nicht rechnet.
 
 ## Nicht modelliert
 
@@ -85,7 +85,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7 Abs 5, 9 Abs 1, 10 Abs 1 und 5, 15a, 15b Abs 1, 18b Salzburger Schischulgesetz (Snowboardschule, Praxis, Filiale) | `fruehester_abschluss_zwischen`, `snowboard_ohne_diplom_nie`, `filiale_ohne_beeintraechtigung`
+-- Modultabelle: §§ 7 Abs 5, 9 Abs 1, 10 Abs 1 und 5, 15a, 15b Abs 1, 18b Salzburger Schischulgesetz (Snowboardschule, Praxis, Filiale) | `fruehester_abschluss_zwischen`, `snowboard_ohne_diplom_nie`, `filiale_voraussetzungen`
 
 namespace AustrianLawLean.SbgSSchG.Snowboard
 
@@ -141,8 +141,9 @@ structure SnowboardBewerber where
   wochen : Nat
   alpin : Bool
   dreiSaisonen : Bool
-  /-- Der frühestens zulässige Abschluss (`fruehesterAbschluss`) und die Überprüfung nach zehn Jahren sind eingehalten. -/
-  zeitregel : Bool
+  /-- § 15a Abs 2 Z 2 Satz 2: Der frühestens zulässige Abschluss ist eingehalten (`fruehesterAbschluss`, kann `offen` sein). Ob die
+      Überprüfung nach zehn Jahren (§ 7 Abs 5 Satz 3) sinngemäß bleibt, sagt § 15a nicht; wer davon ausgeht, trägt sie hier mit ein. -/
+  zeitregel : Wertung
   /-- § 7 Abs 1 lit e sinngemäß: noch keine Snowboardschulbewilligung (**Lesart**). -/
   keineSnowboardBewilligung : Bool
 
@@ -156,7 +157,7 @@ def SnowboardBewerber.alsBewerber (s : SnowboardBewerber) : Bewerber :=
     praxisWochen := s.wochen
     praxisAlpin := s.alpin
     praxisDreiSaisonen := s.dreiSaisonen
-    praxisZeitregel := s.zeitregel
+    praxisZeitregel := true
     keineSchischulbewilligung := s.keineSnowboardBewilligung
     unbeschraenkt := true }
 
@@ -165,7 +166,14 @@ def SnowboardBewerber.alsBewerber (s : SnowboardBewerber) : Bewerber :=
 
     @key 10001085/p15a/abs1/satz1 10001085/p15a/abs2 -/
 def snowboardErteilung (stichtag : Datum) (s : SnowboardBewerber) : Option Wertung :=
-  if Datum.lt stichtag inkraft2018 then none else some (erteilungGeltend s.alsBewerber stichtag)
+  if Datum.lt stichtag inkraft2018 then none
+  else
+    let ein := erteilungGeltend s.alsBewerber stichtag
+    let nicht_ein := erteilungGeltend { s.alsBewerber with praxisZeitregel := false } stichtag
+    some <| match s.zeitregel with
+      | .ja => ein
+      | .nein => nicht_ein
+      | .offen => if ein = nicht_ein then ein else offen
 
 /-! ## Unterlagen, Name, Filiale -/
 
@@ -192,11 +200,13 @@ def bezeichnungVollstaendig (tag : Datum) (beschraenkt : Bool) (b : Bezeichnung)
   if Datum.lt tag inkraft2018 then none
   else some (b.funktion && b.standort && b.leiter && (!beschraenkt || b.beschraenkungsHinweis) && b.unterscheidbar)
 
-/-- § 15b Abs 1 Satz 1: Die Snowboardschule heißt „Snowboardschule“ mit einem unterscheidenden Zusatz.
+/-- § 15b Abs 1: Die Snowboardschule heißt „Snowboardschule“ mit unterscheidendem Zusatz (`b.unterscheidbar`); nach Satz 2 gilt § 10 über
+    den Namen sinngemäß: Funktion, Standort und Leiter müssen hervorgehen oder angefügt sein (ein Hinweis auf einen beschränkten Umfang
+    entfällt, die Bewilligung ist unbeschränkt). `none` vor dem 1. 12. 2018.
 
-    @key 10001085/p15b/abs1/satz1 -/
-def snowboardBezeichnung (heisstSnowboardschule zusatzUnterscheidet : Bool) : Bool :=
-  heisstSnowboardschule && zusatzUnterscheidet
+    @key 10001085/p15b/abs1/satz1 10001085/p15b/abs1/satz2 -/
+def snowboardBezeichnung (tag : Datum) (heisstSnowboardschule : Bool) (b : Bezeichnung) : Option Bool :=
+  (bezeichnungVollstaendig tag false b).map (heisstSnowboardschule && ·)
 
 /-- Eine Filiale: Büro oder Sammelplatz außerhalb des Standortes. `andereGemeinde`: dort in einer anderen Gemeinde. -/
 structure Filiale where
@@ -238,7 +248,7 @@ def zulassungSnowboardlehrer (tag : Datum) (anwaerter : Bool) (arbeitstageDanach
 
     @key 10001085/p18b/abs2/satz3 -/
 def zulassungDiplom (tag : Datum) (snowboardlehrer : Bool) (monateDanach monateAlpin : Nat) : Option Bool :=
-  if Datum.lt tag inkraft2013 then none
+  if Datum.lt tag inkraft2013 || decide (monateDanach < monateAlpin) then none
   else some (snowboardlehrer && 6 ≤ monateDanach && 2 * monateDanach ≤ 3 * monateAlpin)
 
 /-! ## Sätze und Beispiele -/
@@ -258,7 +268,7 @@ theorem ueberpruefung_grenze :
 /-- Beispiel eines Bewerbers, der alle Voraussetzungen erfüllt. -/
 def beispielSnowboard : SnowboardBewerber :=
   { allgemein := beispielBewerber, diplomSnowboard := true, fortbildung := true, fuehrerpruefung := true, unternehmer := true,
-    wochen := 25, alpin := true, dreiSaisonen := true, zeitregel := true, keineSnowboardBewilligung := true }
+    wochen := 25, alpin := true, dreiSaisonen := true, zeitregel := ja, keineSnowboardBewilligung := true }
 
 theorem snowboard_beispiel :
     snowboardErteilung ⟨2026, 1, 1⟩ beispielSnowboard = some ja ∧
@@ -281,19 +291,36 @@ theorem snowboard_ohne_diplom_nie (s : SnowboardBewerber) (tag : Datum) (h : s.d
     unfold persoenlich
     rw [hs]
     exact kette _ _ _ _
-  have he : erteilung s.alsBewerber = nein := by
+  have alle : ∀ z : Bool, erteilung { s.alsBewerber with praxisZeitregel := z } = nein := by
+    intro z
     have leer : ∀ a b : Wertung, und (und nein a) b = nein := by
       intro a b
       cases a <;> cases b <;> rfl
+    have hp' : persoenlich { s.alsBewerber with praxisZeitregel := z } = nein := by
+      have hs : s.alsBewerber.schilehrerpruefung = false := h
+      unfold persoenlich
+      simp only [hs]
+      exact kette _ _ _ _
     unfold erteilung
-    simp only [hp]
+    simp only [hp']
     split
     · exact leer _ _
     · cases (und (verlaesslich s.alsBewerber.verurteilt s.alsBewerber.entzogenOderUntersagt s.alsBewerber.verlaesslichSonst)
-        (und s.alsBewerber.gesundheitlichGeeignet (und (sachlich s.alsBewerber) (einrichtungen s.alsBewerber)))) <;> rfl
+        (und s.alsBewerber.gesundheitlichGeeignet (und (sachlich { s.alsBewerber with praxisZeitregel := z })
+          (einrichtungen { s.alsBewerber with praxisZeitregel := z })))) <;> rfl
   have hf : Datum.lt tag fassungSeit = false := ht
   have ha' : s.alsBewerber.altverfahren = false := ha
-  simp [snowboardErteilung, erteilungGeltend, ht, hf, ha', he]
+  have e1 : erteilungGeltend s.alsBewerber tag = nein := by
+    have : erteilung s.alsBewerber = nein := alle true
+    simp [erteilungGeltend, hf, ha', this]
+  have e2 : erteilungGeltend { s.alsBewerber with praxisZeitregel := false } tag = nein := by
+    have ha2 : ({ s.alsBewerber with praxisZeitregel := false } : Bewerber).altverfahren = false := ha
+    unfold erteilungGeltend
+    rw [hf, ha2, alle false]
+    rfl
+  unfold snowboardErteilung
+  simp only [ht, e1, e2]
+  cases s.zeitregel <;> rfl
 
 example : snowboardErteilung ⟨2026, 1, 1⟩ { beispielSnowboard with diplomSnowboard := false } = some nein :=
   snowboard_ohne_diplom_nie _ _ rfl rfl (by decide)
@@ -313,12 +340,14 @@ theorem bezeichnung_beschraenkt :
     bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨true, false, true, true, true⟩ = some false ∧
     bezeichnungVollstaendig ⟨2018, 11, 30⟩ false ⟨true, true, true, true, true⟩ = none ∧
     bezeichnungVollstaendig ⟨2018, 12, 1⟩ false ⟨true, true, true, true, true⟩ = some true ∧
-    snowboardBezeichnung true true = true ∧ snowboardBezeichnung false true = false ∧ snowboardBezeichnung true false = false := by
+    snowboardBezeichnung ⟨2026, 1, 1⟩ true ⟨true, true, true, false, true⟩ = some true ∧
+    snowboardBezeichnung ⟨2026, 1, 1⟩ false ⟨true, true, true, false, true⟩ = some false ∧
+    snowboardBezeichnung ⟨2026, 1, 1⟩ true ⟨true, false, true, false, true⟩ = some false ∧
+    snowboardBezeichnung ⟨2026, 1, 1⟩ true ⟨true, true, true, false, false⟩ = some false := by
   decide
 
-/-- Büro und Sammelplatz geeignet: in derselben Gemeinde ohne Stellvertreter, in einer anderen nur mit. Die Funktion kennt keine
-    Beeinträchtigung des Schischulwesens. -/
-theorem filiale_ohne_beeintraechtigung :
+/-- Büro und Sammelplatz geeignet: in derselben Gemeinde ohne Stellvertreter, in einer anderen nur mit. -/
+theorem filiale_voraussetzungen :
     filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja⟩ = some ja ∧
     filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, false, ja, ja⟩ = some nein ∧
     filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, ja, ja⟩ = some ja ∧
@@ -334,6 +363,7 @@ theorem snowboard_pruefungen_grenzen :
     zulassungSnowboardlehrer ⟨2026, 1, 1⟩ false 40 = some false ∧
     zulassungDiplom ⟨2026, 1, 1⟩ true 6 4 = some true ∧ zulassungDiplom ⟨2026, 1, 1⟩ true 6 3 = some false ∧
     zulassungDiplom ⟨2026, 1, 1⟩ true 5 5 = some false ∧ zulassungDiplom ⟨2026, 1, 1⟩ false 12 12 = some false ∧
+    zulassungDiplom ⟨2026, 1, 1⟩ true 6 100 = none ∧
     zulassungDiplom ⟨2013, 12, 30⟩ true 6 6 = none := by
   decide
 
