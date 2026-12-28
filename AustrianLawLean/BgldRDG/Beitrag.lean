@@ -35,9 +35,10 @@ nichts darüber, ob eine früher erlassene Verordnung an die neue Fassung anzupa
 ## Lesarten
 
 * „Für das laufende Kalenderjahr auch rückwirkend“: Für ein früheres Jahr sagt der Text nichts (`offen`, nicht „nein“); die
-  Stammfassung sagte zur Rückwirkung gar nichts (`offen`).
-* Zahlungstermine: Ob sich ein Termin an einem freien Tag auf den nächsten Werktag verschiebt, sagt das Gesetz nicht: dazwischen
-  `offen`.
+  Stammfassung sagte zur Rückwirkung gar nichts (`offen`). Ob eine Verordnung ohne gesetzliche Ermächtigung nach allgemeinem
+  Verfassungsrecht rückwirken darf, wurde nicht geprüft.
+* Zahlungstermine: Fällt ein Termin auf einen Samstag, Sonntag oder Feiertag, ist die Überweisung am nächsten Werktag noch
+  rechtzeitig (Art 5 EuFrÜb wie § 33 Abs 2 AVG); wo die Regeln auseinandergehen, `offen`.
 * Übersteigen die anzurechnenden Geld- und Sachleistungen (Abs 6) den Beitrag, sagt das Gesetz nicht, was gilt: `none`.
 
 ## Spannungen
@@ -49,7 +50,7 @@ zweite Aussage: eine im Jahr K kundgemachte Zahl wirkt ab dem Jahr K + 1 (`einwo
 
 ## Rechtsprechung
 
-Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH, Suchwort „Rettungsbeitrag“): keine Entscheidung zu § 12 Bgld. RettungsG 2024.
+Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH, Suchwort ‚Rettungsbeitrag‘): keine Entscheidung zu § 12 Bgld. RettungsG 2024.
 Die Treffer betreffen andere Länder oder das Gesetz von 1995 (VwGH 2000/11/0190, dort zur Frage, ob eine Gemeinde nur mit einer
 Organisation abschließen darf; nicht übertragen).
 
@@ -244,23 +245,24 @@ def termin (jahr : Nat) : Rate → Datum
   | .erste => ⟨jahr, 4, 30⟩
   | .zweite => ⟨jahr, 10, 31⟩
 
-/-- Ist die am Tag `ueberwiesen` erfolgte Überweisung der Hälfte des Jahres `jahr` rechtzeitig? Für 2024 gilt Abs 8 (keine Termine);
-    davor das alte Gesetz: `offen`. -/
+/-- Ist die am Tag `ueberwiesen` erfolgte Überweisung der Hälfte des Jahres `jahr` rechtzeitig? Für 2024 regelt Abs 8 die
+    anteilige Leistung; ob die Termine des Abs 5 für das zweite Halbjahr gelten, sagt er nicht (`offen`). Davor gilt das alte Gesetz. -/
 def rateRechtzeitig (jahr : Nat) (r : Rate) (ueberwiesen : Datum) : Wertung :=
   if jahr < 2025 then .offen
-  else rechtzeitigMitOderOhneVerschiebung (termin jahr r) ueberwiesen
+  else rechtzeitigAvgOderArt5 (termin jahr r) ueberwiesen
 
 example : rateRechtzeitig 2026 .erste ⟨2026, 4, 30⟩ = .ja := by decide +kernel
 example : rateRechtzeitig 2026 .erste ⟨2026, 5, 4⟩ = .nein := by decide +kernel
-/-- Der 31. Oktober 2026 ist ein Samstag: Bis zum Montag, 2. November, ist offen. -/
+/-- Der 31. Oktober 2026 ist ein Samstag: Am Montag, 2. November, ist die Überweisung noch rechtzeitig. -/
 example : rateRechtzeitig 2026 .zweite ⟨2026, 10, 31⟩ = .ja := by decide +kernel
-example : rateRechtzeitig 2026 .zweite ⟨2026, 11, 2⟩ = .offen := by decide +kernel
+example : rateRechtzeitig 2026 .zweite ⟨2026, 11, 2⟩ = .ja := by decide +kernel
 example : rateRechtzeitig 2026 .zweite ⟨2026, 11, 3⟩ = .nein := by decide +kernel
 example : rateRechtzeitig 2024 .erste ⟨2024, 4, 1⟩ = .offen := by decide +kernel
 
 /-! ## Abs 7: Einwohnerzahl -/
 
-/-- Eine im Kalenderjahr `kundgemachtIm` kundgemachte Zahl wirkt ab dem folgenden Jahr. -/
+/-- Eine im Kalenderjahr `kundgemachtIm` kundgemachte Zahl wirkt ab dem folgenden Jahr. Abs 7 gilt nach seinem Wortlaut ‚ab dem
+    Jahr 2025‘; die Funktion prüft das nicht. -/
 def einwohnerzahlWirktAb (kundgemachtIm : Nat) : Nat := kundgemachtIm + 1
 
 example : einwohnerzahlWirktAb 2025 = 2026 := rfl

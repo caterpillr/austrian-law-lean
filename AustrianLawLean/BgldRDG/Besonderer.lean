@@ -20,8 +20,9 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 
 ## Befunde
 
-* **Anspruch statt Ermessen:** Beim allgemeinen Rettungsdienst „kann“ die Landesregierung anerkennen (§ 5 Abs 1), beim besonderen
-  Rettungsdienst sind die Antragsteller „anzuerkennen“ (§ 10 Abs 1): `besonderer_anspruch`.
+* **Beim besonderen Rettungsdienst besteht ein Anspruch:** Die Antragsteller „sind … anzuerkennen“ (§ 10 Abs 1):
+  `besonderer_anspruch`. Beim allgemeinen Rettungsdienst ist das nicht so klar (§ 5 Abs 1 „kann“, Abs 4 „ist … auszusprechen“,
+  siehe `BgldRDG/Anerkennung`).
 
 ## Lesarten
 
@@ -31,8 +32,8 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 
 ## Rechtsprechung
 
-Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte „Rettungsbeitrag“, „Rettungsorganisation Anerkennung Burgenland“,
-„Rettungsgesetz Burgenland Entschädigung“): keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
+Abfrage am 28. 12. 2026 (RIS, VfGH, VwGH, LVwG, OGH; Suchworte ‚Rettungsbeitrag‘, ‚Rettungsorganisation Anerkennung Burgenland‘,
+‚Rettungsgesetz Burgenland Entschädigung‘): in diesen Suchen keine Entscheidung zu den hier modellierten Bestimmungen des Gesetzes 2024.
 
 ## Nicht modelliert
 
@@ -120,28 +121,32 @@ structure Widerrufslage where
   sonstNichtMehrGewaehrleistet : Wertung
   /-- Ein Grund, der sich nur aus § 5 Abs 6 ergibt. -/
   grundNurAusParagraph5 : Bool
+  /-- Die Anerkennung beruht unmittelbar auf § 10 Abs 4 („gelten als“). -/
+  kraftGesetzes : Bool
 
 /-- Ergebnis des Widerrufs. -/
 def Widerrufslage.ergebnis (l : Widerrufslage) (stichtag : Datum) : Anerkennung.Widerruf :=
   if vorInkrafttreten stichtag then .nichtGeregelt
   else match Wertung.oder l.voraussetzungWeggefallen (Wertung.oder l.anordnungNichtBefolgt l.sonstNichtMehrGewaehrleistet) with
-    | .ja => .zuWiderrufen
+    | .ja => if l.kraftGesetzes then .offen else .zuWiderrufen
     | .offen => .offen
     | .nein => if l.grundNurAusParagraph5 then .offen else .keinGrund
 
 /-- Wer eine Anordnung nach § 14 Abs 3 nicht befolgt, dem ist die Anerkennung zu widerrufen. -/
-theorem anordnung_missachtet (l : Widerrufslage) (s : Datum) (hs : vorInkrafttreten s = false) (h : l.anordnungNichtBefolgt = .ja) :
+theorem anordnung_missachtet (l : Widerrufslage) (s : Datum) (hs : vorInkrafttreten s = false) (h : l.anordnungNichtBefolgt = .ja)
+    (hk : l.kraftGesetzes = false) :
     l.ergebnis s = .zuWiderrufen := by
   unfold Widerrufslage.ergebnis
-  simp only [hs, h]
+  simp only [hs, h, hk]
   cases l.voraussetzungWeggefallen <;> cases l.sonstNichtMehrGewaehrleistet <;> rfl
 
-example : (Widerrufslage.mk .nein .ja .nein false).ergebnis ⟨2025, 3, 1⟩ = .zuWiderrufen :=
-  anordnung_missachtet _ _ (by decide +kernel) rfl
-example : (Widerrufslage.mk .nein .nein .nein false).ergebnis ⟨2025, 3, 1⟩ = .keinGrund := by decide +kernel
-example : (Widerrufslage.mk .nein .nein .nein true).ergebnis ⟨2025, 3, 1⟩ = .offen := by decide +kernel
-example : (Widerrufslage.mk .nein .offen .nein false).ergebnis ⟨2025, 3, 1⟩ = .offen := by decide +kernel
-example : (Widerrufslage.mk .ja .nein .nein false).ergebnis ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +kernel
+example : (Widerrufslage.mk .nein .ja .nein false false).ergebnis ⟨2025, 3, 1⟩ = .zuWiderrufen :=
+  anordnung_missachtet _ _ (by decide +kernel) rfl rfl
+example : (Widerrufslage.mk .nein .ja .nein false true).ergebnis ⟨2025, 3, 1⟩ = .offen := by decide +kernel
+example : (Widerrufslage.mk .nein .nein .nein false false).ergebnis ⟨2025, 3, 1⟩ = .keinGrund := by decide +kernel
+example : (Widerrufslage.mk .nein .nein .nein true false).ergebnis ⟨2025, 3, 1⟩ = .offen := by decide +kernel
+example : (Widerrufslage.mk .nein .offen .nein false false).ergebnis ⟨2025, 3, 1⟩ = .offen := by decide +kernel
+example : (Widerrufslage.mk .ja .nein .nein false false).ergebnis ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +kernel
 
 /-! ## § 10 Abs 6: kein Rettungsbeitrag, Förderung -/
 

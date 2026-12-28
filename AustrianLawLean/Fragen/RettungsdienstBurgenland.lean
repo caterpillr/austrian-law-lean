@@ -27,7 +27,7 @@ example : ({ Pflichten.musterZeuge with nurUnterEigengefaehrdung := .ja } : Pfli
 /-- **Frage:** Die Rettung hat im Burgenland im Einsatz am 2. März 2026 Ihr Grundstück benützt. Reicht es, wenn Ihr schriftlicher
     Anspruch auf Entschädigung am 31. März 2026 bei der Gemeinde einlangt?
     **Antwort:** Nein, wenn die vier Wochen am Einsatztag beginnen; dann endet die Frist am 30. März. Das Gesetz sagt nicht, wann sie
-    beginnt. -/
+    beginnt. Bei der Gemeinde ist im örtlichen Rettungsdienst geltend zu machen, im überörtlichen beim Land. -/
 example : Pflichten.anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
 
 /-- **Frage:** Im Burgenland verlangt nur der Einsatzleiter der Rettung, ohne Behörde, dass Sie Ihren Grund betreten lassen, und es
@@ -38,7 +38,8 @@ example : Pflichten.duldungspflicht true false true .ja = .ja := rfl
 
 /-- **Frage:** Ein Verein im Burgenland erfüllt alle Voraussetzungen für den allgemeinen Rettungsdienst. Muss ihn die
     Landesregierung anerkennen?
-    **Antwort:** Offen. Das Gesetz sagt, er „kann“ anerkannt werden. -/
+    **Antwort:** Offen. Das Burgenländer Gesetz sagt in § 5 Abs 1, er „kann“ anerkannt werden, in Abs 4, die Anerkennung sei bei
+    Vorliegen der Voraussetzungen auszusprechen. -/
 example : Anerkennung.musterAntrag.pruefen ⟨2025, 3, 1⟩ = .anerkennungMoeglich := rfl
 
 /-- **Frage:** Eine Organisation des besonderen Rettungsdienstes (etwa der Wasserrettung) erfüllt im Burgenland alle
@@ -52,15 +53,16 @@ example : Besonderer.musterAntrag.pruefen ⟨2025, 3, 1⟩ = .anzuerkennen := by
 example : ({ Vertraege.musterVertrag with genehmigt := false } : Vertraege.Gemeindevertrag).wirksamkeit ⟨2025, 3, 1⟩ = .unwirksam := by
   decide +kernel
 
-/-- **Frage:** Der Rettungsvertrag einer Burgenländer Gemeinde endete am 31. Mai 2025. Darf sie den neuen Vertrag noch am
-    2. September 2025 abschließen?
-    **Antwort:** Nein. Im Burgenland hat sie drei Monate, also bis 31. August 2025, ein Sonntag; auch am Montag, 1. September, wäre
-    offen, ob die Frist noch läuft. -/
+/-- **Frage:** Der Rettungsvertrag einer Burgenländer Gemeinde endete am 31. Mai 2025. Ist der neue Vertrag noch rechtzeitig, wenn
+    sie ihn am 2. September 2025 abschließt?
+    **Antwort:** Nein. Im Burgenland hat sie drei Monate; der 31. August 2025 war ein Sonntag, also genügte noch der
+    1. September. Verboten ist der spätere Abschluss damit nicht; was bei Versäumung gilt, sagt das Gesetz nicht. -/
 example : Vertraege.neuerVertragRechtzeitig ⟨2025, 5, 31⟩ ⟨2025, 9, 2⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Wird der Burgenländer Rettungsbeitrag je Einwohner am 2. Jänner 2027 noch von selbst mit dem Verbraucherpreisindex
+/-- **Frage:** Wird der Burgenländer Rettungsbeitrag je Einwohner am 2. Jänner 2027 nach dem Gesetz mit dem Verbraucherpreisindex
     angepasst?
-    **Antwort:** Nein. Seit 23. Dezember 2026 ist er im Burgenland nur mehr ein Fixbetrag je Einwohner, ohne Indexierung. -/
+    **Antwort:** Nein. Seit 23. Dezember 2026 ist er im Burgenland nur mehr ein Fixbetrag je Einwohner, ohne Indexierung. Ob eine geltende Verordnung selbst eine Anpassung vorsieht, wurde nicht
+    geprüft. -/
 example : Beitrag.indexiert ⟨2027, 1, 2⟩ = some false := by decide +kernel
 
 /-- **Frage:** Darf die Burgenländer Landesregierung den Rettungsbeitrag für 2026 noch im März 2026 rückwirkend festsetzen?
