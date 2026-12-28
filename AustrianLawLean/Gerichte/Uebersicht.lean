@@ -1,3 +1,4 @@
+import AustrianLawLean.ASGG.Wohnsitzausland7
 import AustrianLawLean.ASGG.Zustaendigkeit
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
@@ -308,6 +309,13 @@ theorem oertlich_arbeit :
     ASGG.Zustaendigkeit.sozialZustaendig .leistung 2 ⟨[1], [], []⟩ = some .ausgeschlossen ∧
     ASGG.Zustaendigkeit.sozialZustaendig .insolvenzEntgelt 3 ⟨[1], [], [3]⟩ = some .besteht := by
   exact ⟨fun a => DHG.Arbeitsgericht.arbeitgeber_fuenf_wahlgerichtsstaende a, by decide⟩
+
+/-- **Wo, Sozialversicherung ohne Wohnsitz im Inland:** wer in Deutschland wohnt, klagt in Innsbruck oder nach Wahl in Feldkirch,
+    Linz oder Salzburg (§ 7 Abs 2 Z 1 ASGG). -/
+theorem oertlich_sozial_deutschland :
+    ASGG.Wohnsitzausland7.gerichte ⟨2026, 12, 28⟩ [.deutschland] =
+      some (.lgInnsbruck, [.lgFeldkirch, .lgLinz, .lgSalzburg]) := by
+  decide
 
 /-- **Wo, Register, Insolvenz und Exekution:** Grundbuch: die Lage der Liegenschaft; Firmenbuch: der Sitz; Insolvenz:
     zuerst das Unternehmen, sonst der gewöhnliche Aufenthalt; Exekution auf bewegliches Vermögen: der allgemeine

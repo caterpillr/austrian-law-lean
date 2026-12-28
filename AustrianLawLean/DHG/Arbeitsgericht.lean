@@ -2,7 +2,7 @@
 # Arbeitsrechtssachen und örtliche Zuständigkeit (§ 50 Abs 1 und § 4 Abs 1 ASGG)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arbeits- und Sozialgerichtsgesetz (Gesetzesnummer 10000813), § 4 (`NOR40214642`) und § 50 (`NOR40214644`). Eine Abfrage mit `--datum 2027-06-01` liefert für § 4 und § 50 dieselben
-Dokumentnummern; geändert ist zum 1. Jänner 2027 nur § 7 ASGG (Sozialrechtssachen, `NOR40279872`; nicht modelliert).
+Dokumentnummern; geändert ist zum 1. Jänner 2027 nur § 7 ASGG (Sozialrechtssachen, `NOR40279872`; dort in `ASGG.Wohnsitzausland7`).
 
 Dieses Modul gehört zu den Streitigkeiten, die aus dem Dienstnehmerhaftpflichtgesetz (`DHG.Haftung`, `DHG.Rueckgriff`, `DHG.Fristen`) und dem Bauarbeiter-Urlaubs- und Abfertigungsgesetz (`BUAG.Urlaub`, `BUAG.Abfertigung`) entstehen: Wohin gehört der Streit,
 und welches Gericht ist örtlich zuständig? Das ASGG enthält in den gelesenen Bestimmungen (§§ 1, 2, 4, 7, 36 bis 44, 49, 50) keine Frist, die Zuständigkeit ist sein Gegenstand; Fristen stehen im DHG und BUAG (siehe `DHG.Fristen` und `BUAG.Abfertigung`).
@@ -47,7 +47,7 @@ Zahlen: keine; kein Praxisfall.
 ## Nicht modelliert
 
 * Die Gerichtsorganisation (§§ 2, 3 ASGG: Arbeits- und Sozialgericht Wien, Gerichtshöfe erster Instanz), die sachliche Zuständigkeit und der Instanzenzug (§§ 44, 46), Vertretung (§ 40), die besonderen Verfahrensbestimmungen (§ 39) und der Gerichtsstand bei Entsendung (§ 4 Abs 1 Z 1 lit e).
-* Sozialrechtssachen (§§ 65 ff, § 7 ASGG; § 7 hat zum 1. Jänner 2027 eine neue Fassung `NOR40279872`), betriebsverfassungsrechtliche Streitigkeiten (Abs 2), Streitigkeiten der Länder- und Gemeindebediensteten und der Beamten (RS0086019 trennt bürgerlich und öffentlich-rechtlich; die Einordnung ist Parameter).
+* Sozialrechtssachen (§§ 65 ff, § 7 ASGG; § 7 hat zum 1. Jänner 2027 eine neue Fassung `NOR40279872`; Ort der Klage in `ASGG.Zustaendigkeit` und `ASGG.Wohnsitzausland7`), betriebsverfassungsrechtliche Streitigkeiten (Abs 2), Streitigkeiten der Länder- und Gemeindebediensteten und der Beamten (RS0086019 trennt bürgerlich und öffentlich-rechtlich; die Einordnung ist Parameter).
 * Fristen: Das ASGG enthält in den gelesenen Bestimmungen keine Frist zur Klageerhebung; die Fristen der ZPO gelten über § 2 Abs 1 ASGG und sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
