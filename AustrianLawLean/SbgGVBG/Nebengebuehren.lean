@@ -68,7 +68,8 @@ Gemeinde-Vertragsbedienstetengesetz‘ bei der Justiz brachte neun Treffer; ihre
 ## Befunde
 
 * Eine Teilzeitbeschäftigte bekommt für eine Mehrstunde in der Nacht seit dem 16. Juli 2026 dreimal so viel Zuschlag wie vorher
-  (75 % statt 25 %), für eine zusätzliche Stunde am Sonntag 75 % statt 25 % (`nachtmehrstunde_reform`).
+  (75 % statt 25 %), für eine zusätzliche Stunde am Sonntag bis zur achten Stunde ebenso (`nachtmehrstunde_reform`), ab der
+  neunten 150 % statt 50 % (`sonntagsZuschlag`).
 * Auf die Jubiläumszuwendung besteht kein Anspruch: „kann … gewährt werden“.
 
 ## Nicht modelliert
