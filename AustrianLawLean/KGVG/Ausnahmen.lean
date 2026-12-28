@@ -34,6 +34,18 @@ Zitate (wörtlich, RIS):
 Alle Funktionen mit `stichtag` (Tag des Vertragsabschlusses) sagen vor dem 12. Dezember 2020 `none`: Ab diesem Tag führt
 das RIS die geltende Fassung des § 8. Frühere Fassungen sind nicht modelliert.
 
+## Rechtsprechung
+
+* LVwG Kärnten 24. 2. 2025, KLVwG-S3-1707/8/2024 (ECLI:AT:LVWGKA:2025:KLVwG.S3.1707.8.2024), zur Übergabe eines ganzen
+  Betriebs an den Stiefsohn: § 8 Abs 2 lit f ist auf Stiefkinder weder durch Auslegung noch analog anzuwenden; die
+  ordentliche Revision wurde nicht zugelassen (`stiefsohn_nicht_frei`).
+
+Abgefragt am 28. 12. 2026: ‚GVG Krnt 2002 §8‘: OGH kein Treffer; VwGH drei Rechtssätze (Ro 2016/11/0006 und
+Ra 2019/11/0062, keiner zu den Ausnahmen); LVwG 32 Treffer, davon nur die sechs neuesten angesehen.
+
+Bis 11. Dezember 2020 war der Kreis der lit f enger (‚Verwandte in gerader Linie bis zum zweiten Grad der Seitenlinie
+sowie Wahlkinder‘); diese Fassung ist nicht modelliert.
+
 ## Lesarten
 
 * Die Ausnahmen betreffen nur die Genehmigung nach dem 2. Abschnitt. Nach § 8 Abs 1 gelten die Bestimmungen des
@@ -273,6 +285,24 @@ def musterAcker : Rechtsgeschaeft :=
   { art := .eigentum, landwirtschaftlich := true, agrarverfahren := false, liegenschaftsteilung := false,
     oeffentlicherZweck := false, ohneWirtschaftsgebaeude := false, ueberlassungM2 := 0, arrondierungZweck := false,
     arrondierungM2 := 0 }
+
+/-- Zwei Kinder gemeinsam: offen. Verkauf, bei dem nicht feststeht, ob er eine Übergabe ist: offen. Eine Überlassung ist
+    nur als Verpachtung erfasst. -/
+example : familienAusnahme .eigentum
+      { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz, miterwerb := .weitereKreisperson } = .offen
+    ∧ familienAusnahme .eigentum
+      { musterZusatz with erwerberin := .nichteOderNeffe, gegenstand := .betriebGanz, uebergabe := .offen } = .offen
+    ∧ familienAusnahme .ueberlassung
+      { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz } = .nein
+    ∧ familienAusnahme .ueberlassung
+      { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz, verpachtung := true } = .ja := by
+  decide
+
+/-- LVwG Kärnten 24. 2. 2025 (ECLI:AT:LVWGKA:2025:KLVwG.S3.1707.8.2024): Die Übergabe des ganzen Hofs an den Stiefsohn ist
+    nicht nach lit f befreit; keine Analogie zum leiblichen Kind. -/
+theorem stiefsohn_nicht_frei (art : Art) :
+    familienAusnahme art { musterZusatz with erwerberin := .sonstige, gegenstand := .betriebGanz } = .nein :=
+  sonstige_nicht_frei _ _ rfl
 
 /-- Hofübergabe an die Tochter. -/
 example : ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz }

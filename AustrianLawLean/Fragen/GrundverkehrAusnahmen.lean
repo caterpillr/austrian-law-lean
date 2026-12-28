@@ -36,6 +36,13 @@ theorem frage_ktn_feld_ehefrau :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .ehegatte } = .nein :=
   feld_zwischen_ehegatten _ _ rfl (Or.inl rfl)
 
+/-- **Frage:** Ist in Kärnten die Übergabe des ganzen Hofs an den Stiefsohn genehmigungsfrei?
+    **Antwort:** Nein, jedenfalls nicht nach § 8 Abs 2 lit f: Stiefkinder nennt das Gesetz nicht, und das
+    Landesverwaltungsgericht Kärnten hat eine Analogie abgelehnt (24. 2. 2025, KLVwG-S3-1707/8/2024). -/
+theorem frage_ktn_stiefsohn :
+    familienAusnahme .eigentum { musterZusatz with erwerberin := .sonstige, gegenstand := .betriebGanz } = .nein :=
+  stiefsohn_nicht_frei _
+
 /-- **Frage:** Ist in Kärnten die Übergabe des Hofs vom Neffen an den Onkel genehmigungsfrei?
     **Antwort:** Offen: § 8 Abs 2 lit f nennt Verträge „mit … Nichten und Neffen“; ob auch der umgekehrte Weg
     erfasst ist, sagt der Wortlaut nicht klar. -/
