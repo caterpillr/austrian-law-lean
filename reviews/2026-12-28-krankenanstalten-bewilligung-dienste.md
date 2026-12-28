@@ -137,3 +137,5 @@ Jeder Fund wurde gegen den geltenden Text geprüft. Danach bauen die neun Module
 Die Rechtsprechungsabschnitte der neun Module und die Fassungsdaten kamen danach dazu. Dabei geändert: § 4 Abs 5 StKAG führt nun zwei
 Lesarten (`bedarfsteil`): Bei in den Verordnungen nach dem G-ZG geregelten Leistungen und fehlender Übereinstimmung ist das Ergebnis
 `offen`. Die Stichtage von § 13 SKAG sind auf den 1. März 2015 berichtigt.
+Ebenfalls nach dem Review, von der Zeitprüfung gemeldet: `antragRechtzeitig` (§ 16 Abs 2 StKAG) rechnet die drei Monate jetzt vom
+Fristende zurück (vorher vom Antragstag vorwärts, was am Monatsende zwei Tage zu spät zuließ); Beispiel `antrag_monatsende`.
