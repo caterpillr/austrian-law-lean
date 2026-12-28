@@ -39,6 +39,10 @@ Vor dem 1. 2. 2024 `none`. Frühere Fassungen des § 18 sind nicht ausgewertet.
 ## Nicht modelliert
 
 * § 18 Abs 1 Satz 5: Inhalt des Bescheides (Auflagen, Bedingungen, Befristungen) und Parteistellung.
+* @nicht-modelliert 10000313/p18/abs1/satz1: Zustimmungspflicht in der Zone, steht in `OoeStrG.Bauabstand`
+* @nicht-modelliert 10000313/p18/abs1/satz2: Bauführungen über oder unter öffentlichen Straßen, nicht gerechnet (siehe `OoeStrG.Bauabstand`)
+* @nicht-modelliert 10000313/p18/abs1/satz3: wann die Zustimmung zu erteilen ist, steht in `OoeStrG.Bauabstand`
+* @nicht-modelliert 10000313/p18/abs1/satz4: vertragliche Rahmenbedingungen, nicht gerechnet
 -/
 
 -- Modultabelle: § 18 Oö. Straßengesetz 1991 (Behörde nach sechs Wochen, Beseitigung, Bestandsschutz) | `neuerrichtung_ohne_bestandsschutz`, `bestand_schuetzt`

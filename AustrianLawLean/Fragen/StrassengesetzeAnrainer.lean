@@ -35,7 +35,7 @@ open AustrianLawLean.TirStrG.Bausperre in
     **Antwort:** Nein. Die Verordnung tritt spätestens nach fünf Jahren außer Kraft (§ 60 Abs 7). Am 3. März 2030 selbst antwortet das
     Modell `offen`. Trassen der Anlage 3 sind ausgenommen: Dort besteht die Sperre kraft Gesetzes. -/
 theorem frage_tir_sperre_fuenf_jahre :
-    verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = offen := by
+    verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = some nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = some offen := by
   decide
 
 open AustrianLawLean.TirStrG.Enteignung in
@@ -72,8 +72,8 @@ theorem frage_sbg_gemeindestrasse :
 open AustrianLawLean.NOeStrG.Wiederherstellung in
 /-- **Frage:** Darf der Straßenerhalter in Niederösterreich das enteignete Grundstück verkaufen, solange ich noch Rückübereignung
     verlangen kann?
-    **Antwort:** Nein, die Veräußerung ist unzulässig und nichtig, solange der Anspruch nicht erloschen ist und ich nicht verzichtet
-    habe (§ 11a Abs 5). -/
+    **Antwort:** Nein, die Veräußerung ist unzulässig und nichtig, solange Ihr Anspruch nicht erloschen ist und Sie nicht darauf
+    verzichtet haben (§ 11a Abs 5 NÖ Straßengesetz). -/
 theorem frage_noe_verkauf :
     veraeusserung ⟨2026, 12, 1⟩ nein false = some .nichtig := by
   decide

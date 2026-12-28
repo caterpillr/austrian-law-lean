@@ -24,7 +24,7 @@ ein Treffer zu § 26). Zu § 16 und § 42 ergab die VwGH-Normsuche 0 Treffer; OG
 ## Geltungsbeginn
 
 §§ 26 und 42: vor dem 1. 10. 2001 `none`. § 16: Stammfassung von 1972; die Fristen des Abs 2 (Sätze 2 und 4) stehen in `SbgStrG.Anrainer`
-und `SbgStrG.Enteignung`, die vor 2000 `none` geben.
+und `SbgStrG.Enteignung`, die vor 2000 `none` geben. `bescheidHoeheAusserKraft` gibt für Tage vor dem 12. 12. 1972 `none`.
 
 ## Spannungen
 
@@ -43,7 +43,8 @@ und `SbgStrG.Enteignung`, die vor 2000 `none` geben.
 * § 16 Abs 1 Satz 1 und 2: Ermessen der Bezirksverwaltungsbehörde (‚kann‘) und Umfang der Vorarbeiten.
 * § 16 Abs 2 Satz 1 und 3 (Zuständigkeit, Glaubhaftmachung), Satz 6 (Zurücknahme der Klage nur mit Zustimmung des Beklagten);
   Sätze 2 und 4 (Fristen) stehen in `SbgStrG.Anrainer` und `SbgStrG.Enteignung`.
-* § 26 Abs 2 Satz 1 (steht in `SbgStrG.Anrainer`) und Satz 2 (Bedingungen und Auflagen).
+* @nicht-modelliert 10000206/p26/abs2/satz1: die Pflicht zur Zustimmung, steht in `SbgStrG.Anrainer`
+* @nicht-modelliert 10000206/p26/abs2/satz2: Bedingungen und Auflagen
 * @nicht-modelliert 10000206/p42/abs2: die Verordnung selbst; ob sie die Straße erfasst, ist Eingabe
 * § 42 Abs 1 Satz 1: Merkmale der Verordnung (überörtliche Bedeutung, Verkehrsdichte); maßgeblich ist die Verordnung.
 -/
@@ -146,26 +147,31 @@ example : bewilligungMoeglich true false = nein ∧ bewilligungMoeglich true tru
 
 /-- **§ 16 Abs 2 Satz 5**: Ist der Bescheid am `tag` hinsichtlich der Höhe außer Kraft? Nur durch eine Anrufung binnen der sechs Monate
     (`SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig`; dass eine verspätete nichts bewirkt, ist **Lesart**); `anrufung` ist deren Tag,
-    `none`: keine. Eine Anrufung vor der Zustellung bewirkt nichts. -/
+    `none`: keine. Eine Anrufung vor der Zustellung bewirkt nichts. `none` als Ergebnis: `tag` liegt vor dem 12. 12. 1972, der
+    Stammfassung des § 16 (oder die Frist wird für diese Zustellung nicht gerechnet). -/
 def bescheidHoeheAusserKraft (k : Fristkalender) (zustellung : Datum) (anrufung : Option Datum) (tag : Datum) : Option Wertung :=
-  match anrufung with
+  if Datum.lt tag ⟨1972, 12, 12⟩ then none
+  else match anrufung with
   | none => some nein
   | some a =>
     if Datum.lt tag a || Datum.lt a zustellung then some nein
     else AustrianLawLean.SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig k zustellung a
 
 /-- **Eine Anrufung nach Ablauf der sechs Monate setzt den Bescheid nicht außer Kraft.** -/
-theorem gericht_nach_frist_nein (k : Fristkalender) (z a t : Datum) (ht : Datum.lt t a = false) (hz : Datum.lt a z = false)
+theorem gericht_nach_frist_nein (k : Fristkalender) (z a t : Datum) (htag : Datum.lt t ⟨1972, 12, 12⟩ = false)
+    (ht : Datum.lt t a = false) (hz : Datum.lt a z = false)
     (h : AustrianLawLean.SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig k z a = some nein) :
     bescheidHoeheAusserKraft k z (some a) t = some nein := by
-  simp [bescheidHoeheAusserKraft, ht, hz, h]
+  simp [bescheidHoeheAusserKraft, ht, hz, h, htag]
 
 example : bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ = some ja
     ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ = some nein
     ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 7, 13⟩) ⟨2026, 8, 1⟩ = some ja
     ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 1, 11⟩) ⟨2026, 8, 1⟩ = some nein
-    ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ none ⟨2027, 1, 1⟩ = some nein := by decide +kernel
+    ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ none ⟨2027, 1, 1⟩ = some nein
+    ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ none ⟨1970, 1, 1⟩ = none
+    ∧ bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 2, 1⟩ = some ja := by decide +kernel
 example : bescheidHoeheAusserKraft {} ⟨2026, 1, 12⟩ (some ⟨2026, 7, 14⟩) ⟨2026, 8, 1⟩ = some nein :=
-  gericht_nach_frist_nein _ _ _ _ (by decide) (by decide) (by decide +kernel)
+  gericht_nach_frist_nein _ _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
 
 end AustrianLawLean.SbgStrG.Einmuendungen

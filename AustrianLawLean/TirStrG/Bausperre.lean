@@ -27,7 +27,7 @@ nichts gefunden.
 ## Geltungsbeginn
 
 `sperreBesteht` und die übrigen Funktionen mit Stichtag geben an jedem Tag vor dem Beginn der modellierten Fassung `none`: § 59 vor dem 1. 3.
-1998, § 60 vor dem 1. 1. 2024, § 75a vor dem 1. 5. 2017. `zuVerordnen`, `verordnungGilt`, `zulassung`, `beseitigungAufzutragen` und
+1998, § 60 (samt `verordnungGilt`) vor dem 1. 1. 2024, § 75a vor dem 1. 5. 2017. `zuVerordnen`, `zulassung`, `beseitigungAufzutragen` und
 `zuzuerkennen` haben keinen Stichtag und beschreiben nur die modellierte Fassung. Frühere Fassungen sind nicht ausgewertet.
 
 ## Spannungen
@@ -52,7 +52,7 @@ nichts gefunden.
 * @nicht-modelliert 20000250/p75a/abs3: Beschwerde gegen den Bescheid nach Abs 2 ohne aufschiebende Wirkung, Verfahrensregel
 -/
 
--- Modultabelle: §§ 59, 60, 75a Tiroler Straßengesetz (Bausperre für höchstens fünf Jahre, Ausnahmen, Beseitigung, aufschiebende Wirkung) | `anlage3_ohne_frist`, `gemeinde_nur_ohne_interessentschaft`
+-- Modultabelle: §§ 59, 60, 75a Tiroler Straßengesetz (Bausperre für höchstens fünf Jahre, Ausnahmen, Beseitigung, aufschiebende Wirkung) | `anlage3_ohne_frist`, `gemeinde_abs2_nur_ohne_interessentschaft`
 
 namespace AustrianLawLean.TirStrG.Bausperre
 
@@ -76,8 +76,12 @@ inductive Strasse where
 
 /-- Wer den Antrag stellt. -/
 inductive Antragsteller where
+  /-- § 2 Abs 7: wem als Träger von Privatrechten Bau, Erhaltung und Verwaltung der Straße obliegen. Eine Gemeinde ist bei ihrer
+      Gemeindestraße Straßenverwalterin und fällt hierunter. -/
   | strassenverwalter
-  | gemeinde
+  /-- Die Gemeinde nur in der Rolle des Abs 2: Auf ihrem Gebiet liegt die geplante öffentliche Interessentenstraße (bzw. der Teil),
+      und sie verwaltet die Straße nicht selbst. -/
+  | gemeindeDesGebiets
   | sonstige
   deriving DecidableEq, Repr
 
@@ -94,10 +98,11 @@ structure Antrag where
   /-- lit b: Es ist anzunehmen, dass Anlagen errichtet werden, die den Bau erheblich erschweren oder wesentlich verteuern. -/
   erschwerendeAnlagenAnzunehmen : Wertung
 
-/-- Darf dieser Antragsteller den Antrag stellen? Die Gemeinde nur beim geplanten Neubau einer Interessentenstraße ohne Interessentschaft (Abs 2). -/
+/-- Darf dieser Antragsteller den Antrag stellen? Die Gemeinde in der Rolle des Abs 2 nur beim geplanten Neubau einer
+    Interessentenstraße ohne Interessentschaft; als Straßenverwalterin ist sie `strassenverwalter`. -/
 def antragsberechtigt (s : Strasse) (neubau : Bool) : Antragsteller → Bool
   | .strassenverwalter => true
-  | .gemeinde => s == .interessentenstrasse false && neubau
+  | .gemeindeDesGebiets => s == .interessentenstrasse false && neubau
   | .sonstige => false
 
 /-- Gilt § 60 für die Straße überhaupt (Abs 9)? -/
@@ -108,6 +113,8 @@ def erfasst : Strasse → Bool
 
 /-- **§ 60 Abs 1**: Hat die Behörde die Bausperre zu verordnen? `nein` heißt: nach § 60 besteht keine Pflicht dazu.
     @key 20000250/p60/abs1/satz1
+    @key 20000250/p60/abs1/lita
+    @key 20000250/p60/abs1/litb
     @key 20000250/p60/abs2
     @key 20000250/p60/abs9 -/
 def zuVerordnen (a : Antrag) : Wertung :=
@@ -119,8 +126,8 @@ def musterAntrag : Antrag :=
   { strasse := .landesstrasse, antragsteller := .strassenverwalter, neubau := true, baubeginnAbsehbar := ja, freihaltungGesichert := false,
     erschwerendeAnlagenAnzunehmen := ja }
 
-/-- **Die Gemeinde kann den Antrag nur stellen, solange keine Interessentschaft besteht.** -/
-theorem gemeinde_nur_ohne_interessentschaft (a : Antrag) (h : a.antragsteller = .gemeinde)
+/-- **In der Rolle des Abs 2 kann die Gemeinde den Antrag nur stellen, solange keine Interessentschaft besteht.** -/
+theorem gemeinde_abs2_nur_ohne_interessentschaft (a : Antrag) (h : a.antragsteller = .gemeindeDesGebiets)
     (hs : a.strasse ≠ .interessentenstrasse false) : zuVerordnen a = nein := by
   have : antragsberechtigt a.strasse a.neubau a.antragsteller = false := by
     rw [h]
@@ -133,12 +140,17 @@ example : zuVerordnen musterAntrag = ja ∧ zuVerordnen { musterAntrag with baub
     ∧ zuVerordnen { musterAntrag with strasse := .oeffentlicherWeg } = nein
     ∧ zuVerordnen { musterAntrag with strasse := .privatstrasse false } = nein
     ∧ zuVerordnen { musterAntrag with strasse := .privatstrasse true } = ja
-    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeinde } = ja
-    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse true, antragsteller := .gemeinde } = nein
+    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeindeDesGebiets } = ja
+    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse true, antragsteller := .gemeindeDesGebiets } = nein
     ∧ zuVerordnen { musterAntrag with antragsteller := .sonstige } = nein
-    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeinde, neubau := false } = nein := by decide
-example : zuVerordnen { musterAntrag with antragsteller := .gemeinde } = nein :=
-  gemeinde_nur_ohne_interessentschaft _ rfl (by decide)
+    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeindeDesGebiets, neubau := false } = nein := by decide
+example : zuVerordnen { musterAntrag with antragsteller := .gemeindeDesGebiets } = nein :=
+  gemeinde_abs2_nur_ohne_interessentschaft _ rfl (by decide)
+
+/-- Die Gemeinde als Straßenverwalterin ihrer Gemeindestraße stellt den Antrag wie jeder Straßenverwalter; nur in der Rolle des
+    Abs 2 kann sie es bei dieser Straße nicht. -/
+example : zuVerordnen { musterAntrag with strasse := .gemeindestrasse, antragsteller := .strassenverwalter } = ja
+    ∧ zuVerordnen { musterAntrag with strasse := .gemeindestrasse, antragsteller := .gemeindeDesGebiets } = nein := by decide
 
 /-! ## § 60 Abs 1 Satz 2, Abs 7 und Abs 8: Wirksamkeit -/
 
@@ -146,14 +158,16 @@ example : zuVerordnen { musterAntrag with antragsteller := .gemeinde } = nein :=
 def giltAb : Datum := ⟨2024, 1, 1⟩
 
 /-- **§ 60 Abs 7**: Gilt die Verordnung am Tag `s`? `wirksam` ist der Beginn ihrer Wirksamkeit, `rechtskraft` der Eintritt der
-    Rechtskraft der Straßenbaubewilligung. Am fünften Jahrestag `offen`.
+    Rechtskraft der Straßenbaubewilligung. Am fünften Jahrestag `offen`; `none`: `s` liegt vor der modellierten Fassung.
     @key 20000250/p60/abs7 -/
-def verordnungGilt (wirksam : Datum) (rechtskraft : Option Datum) (s : Datum) : Wertung :=
-  if Datum.lt s wirksam then nein
-  else if (match rechtskraft with | some r => Datum.le r s | none => false) then nein
-  else if Datum.lt s (wirksam.plusJahre 5) then ja
-  else if s = wirksam.plusJahre 5 then offen
-  else nein
+def verordnungGilt (wirksam : Datum) (rechtskraft : Option Datum) (s : Datum) : Option Wertung :=
+  if Datum.lt s giltAb then none
+  else some <|
+    if Datum.lt s wirksam then nein
+    else if (match rechtskraft with | some r => Datum.le r s | none => false) then nein
+    else if Datum.lt s (wirksam.plusJahre 5) then ja
+    else if s = wirksam.plusJahre 5 then offen
+    else nein
 
 /-- Woraus die Sperre folgt. Angenommen ist, dass die Grundfläche von der Verordnung bzw. nach der Rechtskraft vom Bauvorhaben
     betroffen ist (Abs 1 und 8); das prüft das Modell nicht. -/
@@ -177,14 +191,13 @@ structure Sperre where
     @key 20000250/p60/abs8 -/
 def sperreBesteht (g : Sperre) (s : Datum) : Option Wertung :=
   if Datum.lt s giltAb then none
-  else some <|
-    if !erfasst g.strasse then nein
-    else if (match g.rechtskraft with | some r => Datum.le r s | none => false) then
-      (if g.anlage3Trasse then oder g.bewilligungWirksam offen else g.bewilligungWirksam)
-    else if g.anlage3Trasse then ja
-    else match g.verordnung with
-      | some w => verordnungGilt w g.rechtskraft s
-      | none => nein
+  else if !erfasst g.strasse then some nein
+  else if (match g.rechtskraft with | some r => Datum.le r s | none => false) then
+    some (if g.anlage3Trasse then oder g.bewilligungWirksam offen else g.bewilligungWirksam)
+  else if g.anlage3Trasse then some ja
+  else match g.verordnung with
+    | some w => verordnungGilt w g.rechtskraft s
+    | none => some nein
 
 /-- **Für eine Trasse der Anlage 3 läuft keine Fünfjahresfrist**: Vor der Rechtskraft der Straßenbaubewilligung besteht die Sperre an
     jedem Tag der Fassung. -/
@@ -195,11 +208,15 @@ theorem anlage3_ohne_frist (g : Sperre) (s : Datum) (he : erfasst g.strasse = tr
 
 example : sperreBesteht ⟨.landesstrasse, none, true, none, nein⟩ ⟨2040, 1, 1⟩ = some ja :=
   anlage3_ohne_frist _ _ rfl rfl rfl (by decide)
-example : verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 2⟩ = nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 3⟩ = ja
-    ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 2⟩ = ja ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = offen
-    ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = nein
-    ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2025, 12, 31⟩ = ja
-    ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = nein := by decide
+example : verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 2⟩ = some nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2025, 3, 3⟩ = some ja
+    ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 2⟩ = some ja ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = some offen
+    ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = some nein
+    ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2025, 12, 31⟩ = some ja
+    ∧ verordnungGilt ⟨2025, 3, 3⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = some nein
+    ∧ verordnungGilt ⟨2020, 3, 3⟩ none ⟨2023, 12, 31⟩ = none
+    ∧ verordnungGilt ⟨2023, 6, 1⟩ none ⟨2024, 1, 1⟩ = some ja := by decide
+/-- Am Tag der Rechtskraft gilt schon Abs 8. -/
+example : sperreBesteht ⟨.landesstrasse, some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, ja⟩ ⟨2026, 1, 1⟩ = some ja := by decide
 example : sperreBesteht ⟨.landesstrasse, some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, ja⟩ ⟨2027, 1, 1⟩ = some ja
     ∧ sperreBesteht ⟨.landesstrasse, some ⟨2025, 3, 3⟩, false, some ⟨2026, 1, 1⟩, nein⟩ ⟨2027, 1, 1⟩ = some nein
     ∧ sperreBesteht ⟨.landesstrasse, none, true, some ⟨2025, 1, 1⟩, nein⟩ ⟨2027, 1, 1⟩ = some offen
@@ -247,6 +264,8 @@ inductive Zulassung where
 /-- **§ 60 Abs 4**: Die Ausnahme ist zu bewilligen, wenn das Vorhaben den Bau nicht erheblich erschwert oder wesentlich verteuert
     (lit a) **oder** die Ausnahme zum Schutz von Leben oder Gesundheit erforderlich ist (lit b).
     @key 20000250/p60/abs4/satz1
+    @key 20000250/p60/abs4/lita
+    @key 20000250/p60/abs4/litb
     @key 20000250/p60/abs4/satz2
     @key 20000250/p60/abs4/s1/satz3 -/
 def zulassung (b : Bau) : Zulassung :=
@@ -261,7 +280,7 @@ def zulassung (b : Bau) : Zulassung :=
 def musterBau : Bau := { art := .neueAnlage, vorherBegonnen := false, durchVerordnung := true, erschwert := ja, schutzErforderlich := nein }
 
 /-- **Der Schutz von Leben oder Gesundheit trägt die Ausnahme auch, wenn das Vorhaben den Straßenbau erschwert.** -/
-theorem schutz_genuegt (b : Bau) (ha : b.art ≠ .anderes) (hv : b.vorherBegonnen = false) (hs : b.schutzErforderlich = ja) :
+theorem bausperre_schutz_genuegt (b : Bau) (ha : b.art ≠ .anderes) (hv : b.vorherBegonnen = false) (hs : b.schutzErforderlich = ja) :
     zulassung b = .ausnahmeZuBewilligen := by
   have h : oder (nicht b.erschwert) b.schutzErforderlich = ja := by
     rw [hs]; cases b.erschwert <;> rfl
@@ -272,7 +291,7 @@ example : zulassung musterBau = .verboten ∧ zulassung { musterBau with erschwe
     ∧ zulassung { musterBau with vorherBegonnen := true } = .nichtErfasst
     ∧ zulassung { musterBau with vorherBegonnen := true, durchVerordnung := false } = .offen := by decide
 example : zulassung { musterBau with schutzErforderlich := ja } = .ausnahmeZuBewilligen :=
-  schutz_genuegt _ (by decide) rfl rfl
+  bausperre_schutz_genuegt _ (by decide) rfl rfl
 
 /-- **§ 60 Abs 6**: Ist die Beseitigung aufzutragen? `entgegen`: die Anlage wurde entgegen Abs 4 (ohne Ausnahme) errichtet oder durch
     Zubau vergrößert. Ohne Antrag des Straßenverwalters nicht.

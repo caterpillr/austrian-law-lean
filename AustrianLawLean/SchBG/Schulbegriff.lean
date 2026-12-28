@@ -43,8 +43,8 @@ Zitate:
 ## Geltungsbeginn
 
 § 1b ist in der Fassung seit 16. September 2017 gerechnet (`giltAlsSchule` gibt für frühere Tage `none`). Die
-Funktionen zu den Semester-Sonderformen setzen den Wortlaut des § 9 seit 1. September 2022 und des § 1b voraus; sie
-rechnen keine früheren Tage.
+Funktionen zu den Semester-Sonderformen haben keinen Stichtag und beschreiben nur die modellierte Fassung (§ 9 seit
+1. September 2022, § 1b seit 16. September 2017).
 
 ## Rechtsprechung
 
@@ -52,7 +52,9 @@ Abfragen am 28. Dezember 2026 über die RIS-Webseite, Volltextsuche: VwGH ‚Sch
 (2011/10/0175 betrifft die Studienbeihilfe und sagt zum SchBG nichts; 96/10/0108 ist in `SchBG/Anspruch.lean` und
 `SchUG/Wiederholen.lean` angeführt), BVwG ‚Schulbeihilfe Semester Sonderform‘ 7 Treffer. Von den BVwG-Treffern ist nur die
 Liste gelesen; sie sind in anderen Modulen zum SchBG angeführt. Ob eine davon § 1b oder die Schulstufengrenze für
-Semester-Sonderformen auslegt, ist nicht geprüft. Nach der Norm ‚§ 1b‘ wurde nicht gesucht.
+Semester-Sonderformen auslegt, ist nicht geprüft. Die Suche nach der Norm ‚SchBeihG 1983 §1b‘ (BVwG) liefert einen
+Treffer: BVwG W128 2235160-2, 10. 11. 2020, mit § 1b Abs 3b (in `SchBG/Hoehe.lean` angeführt). Ob die Entscheidung zur
+Schulstufe etwas sagt, ist nicht geprüft.
 
 ## Befunde
 

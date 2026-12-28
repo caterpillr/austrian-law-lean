@@ -48,7 +48,9 @@ geführt und Bescheide bleiben bestehen; das ist nicht modelliert.
 * § 11a Abs 4 Satz 1 und 2: Verständigung und öffentliche Bekanntmachung selbst; die Voraussetzungen der ‚sinngemäßen Anwendung‘
   der Abs 2, 3, 6 und 7 auf die Wiederherstellung.
 * § 11a Abs 6: Ratenzahlung bei unbilligen Härten; die Rechnung des Rückersatzes steht in `NOeStrG.Enteignung`.
-* § 11a Abs 7 Satz 2: Grundbuch.
+* @nicht-modelliert 20000791/p11a/abs4/satz1: Verständigung der dinglich Berechtigten, selbst nicht gerechnet
+* @nicht-modelliert 20000791/p11a/abs4/satz2: öffentliche Bekanntmachung an unbekannte Berechtigte
+* @nicht-modelliert 20000791/p11a/abs7/satz2: Herstellung des Grundbuchstandes
 * Höhe der Genugtuung (§ 1323 ABGB).
 * @nicht-modelliert 20000791/p11a/abs1: Antrag auf Rückübereignung, steht in `NOeStrG.Enteignung`
 * @nicht-modelliert 20000791/p11a/abs2: Erlöschen des Anspruchs, steht in `NOeStrG.Enteignung`

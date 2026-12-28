@@ -56,7 +56,8 @@ vorsichtig: Ob sich Abs 1 schon länger nicht geändert hat, ist nicht gelesen.
 * § 123 des Forstgesetzes 1975 vor seiner Aufhebung (gelesen in der Fassung vom 1. Jänner 2002): Mit der Aufnahme in die
   Fachschule war die Unterbringung im Schülerheim verbunden (Abs 1: ‚Mit der Aufnahme in die Fachschule ist die
   internatsmäßige Unterbringung im Schülerheim verbunden.‘; Abs 2 ließ Ausnahmen zu). Der geltende § 117 Abs 3 Z 1
-  nennt nur noch die Möglichkeit der Unterbringung. Der Text des SchBG schreibt „Fortgesetzes“ statt Forstgesetzes.
+  nennt nur noch die Möglichkeit der Unterbringung. Der Text des SchBG schreibt „Fortgesetzes“ statt Forstgesetzes. Die Nummer
+  123 stammt aus BGBl. Nr. 186/1993 (Z 4: „126“ durch „123“ ersetzt); siehe die Fehlerseite in `site/fehler/`.
 * Wann der tägliche Weg nicht zumutbar ist: Wertung (`Anspruch.auswaertsNachZ1`).
 * Welcher Wohnort bei getrennt lebenden Eltern der „Wohnort der Eltern“ ist: Das Gesetz sagt es nicht; Eingabe.
 * Der Wohnort mehrerer Unterhaltsverpflichteter einer Vollwaise: Eingabe des maßgeblichen.
@@ -172,7 +173,7 @@ def fachschueler : Lage := ⟨.halbwaise 1, 2, .nein, true, false, true⟩
 def ohneHeim (w : Wertung) : Lage := ⟨.halbwaise 1, 2, w, false, false, false⟩
 
 /-- Jeder Ausgang, beide Seiten jeder Bedingung und des Stichtags. -/
-theorem auswaerts_ausgaenge :
+theorem heimgruende_auswaerts_ausgaenge :
     auswaerts ⟨2026, 9, 1⟩ fachschueler = some .ja ∧
     auswaerts ⟨2026, 9, 1⟩ { fachschueler with luFHeimpflicht := false } = some .nein ∧
     auswaerts ⟨2026, 9, 1⟩ { fachschueler with schulort := 1 } = some .nein ∧
