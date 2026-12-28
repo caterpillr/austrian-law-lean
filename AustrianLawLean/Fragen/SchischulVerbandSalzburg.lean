@@ -50,13 +50,13 @@ open SbgSSchG.Snowboard in
 /-- **Frage:** Ich bin staatlich geprüfter Schilehrer, aber nicht Diplom-Snowboardlehrer. Bekomme ich eine Snowboardschulbewilligung?
     **Antwort:** Nein, im Modell: Die Diplom-Snowboardlehrerprüfung steht an der Stelle der staatlichen Schilehrerprüfung, von der nicht
     abgesehen werden kann (**Lesart** von § 15a Abs 2 mit § 7 Abs 6 SSchG). -/
-theorem frage_ohne_snowboarddiplom (s : SnowboardBewerber) (h : s.diplomSnowboard = false) :
-    snowboardErteilung ⟨2026, 12, 1⟩ s = some nein :=
-  snowboard_ohne_diplom_nie s _ h (by decide)
+theorem frage_ohne_snowboarddiplom (s : SnowboardBewerber) (h : s.diplomSnowboard = false)
+    (ha : s.allgemein.altverfahren = false) : snowboardErteilung ⟨2026, 12, 1⟩ s = some nein :=
+  snowboard_ohne_diplom_nie s _ h ha (by decide)
 
 open SbgSSchG.Snowboard in
 example : snowboardErteilung ⟨2026, 12, 1⟩ { beispielSnowboard with diplomSnowboard := false } = some nein :=
-  frage_ohne_snowboarddiplom _ rfl
+  frage_ohne_snowboarddiplom _ rfl rfl
 
 open SbgSSchG.Kontrolle in
 /-- **Frage:** Ein Kontrollorgan erwischt mich beim unbefugten Unterrichten, ich kann mich nicht ausweisen. Darf es meine Schier

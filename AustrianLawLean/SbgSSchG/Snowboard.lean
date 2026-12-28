@@ -75,7 +75,7 @@ wurden mit diesem Suchwort nicht abgefragt.
 @nicht-modelliert 10001085/p15a/abs1/satz4: Bezeichnung des Leiters.
 @nicht-modelliert 10001085/p15a/abs3: Sinngemäße Geltung des § 9 (Verfahren, Verzeichnis).
 @nicht-modelliert 10001085/p15a/abs4: Erlöschen wie bei der Schischulbewilligung (§ 15); steht für diese in `SbgSSchG.Erloeschen`.
-@nicht-modelliert 10001085/p15b/abs2: Lehrkräfte der Snowboardschule; Betriebspflichten, sinngemäß § 12.
+@nicht-modelliert 10001085/p15b/abs2: Lehrkräfte der Snowboardschule; wer unterrichten darf, steht in `SbgSSchG.Betrieb.lehrkraft`.
 @nicht-modelliert 10001085/p15b/abs3: Unterrichtsgrundsätze und Hilfeleistung; sinngemäß § 13, keine eigene Zahl.
 @nicht-modelliert 10001085/p18b/abs1: Gliederung der Ausbildung (Katalog).
 @nicht-modelliert 10001085/p18b/abs3: Zuständigkeit des Verbandes für Ausbildung und Prüfung.
@@ -160,11 +160,12 @@ def SnowboardBewerber.alsBewerber (s : SnowboardBewerber) : Bewerber :=
     keineSchischulbewilligung := s.keineSnowboardBewilligung
     unbeschraenkt := true }
 
-/-- § 15a Abs 1 und 2: Ist die Snowboardschulbewilligung zu erteilen? `none` vor dem 1. 12. 2018.
+/-- § 15a Abs 1 und 2: Ist die Snowboardschulbewilligung zu erteilen? `none` vor dem 1. 12. 2018. War das Verfahren an diesem Tag schon
+    anhängig (`allgemein.altverfahren`), gilt nach § 37 Abs 9 das frühere Recht: `offen`.
 
     @key 10001085/p15a/abs1/satz1 10001085/p15a/abs2 -/
 def snowboardErteilung (stichtag : Datum) (s : SnowboardBewerber) : Option Wertung :=
-  if Datum.lt stichtag inkraft2018 then none else some (erteilung s.alsBewerber)
+  if Datum.lt stichtag inkraft2018 then none else some (erteilungGeltend s.alsBewerber stichtag)
 
 /-! ## Unterlagen, Name, Filiale -/
 
@@ -183,11 +184,13 @@ structure Bezeichnung where
   beschraenkungsHinweis : Bool
   unterscheidbar : Bool
 
-/-- § 10 Abs 1: Entspricht die Bezeichnung? Der Hinweis auf den beschränkten Umfang ist nur bei beschränkter Bewilligung nötig.
+/-- § 10 Abs 1: Entspricht die Bezeichnung am `tag`? Der Hinweis auf den beschränkten Umfang ist nur bei beschränkter Bewilligung nötig.
+    `none` vor dem 1. 12. 2018 (bis 31. 12. 2003 lautete Abs 1 anders: ‚Schischule‘ mit unterscheidendem Zusatz).
 
     @key 10001085/p10/abs1 -/
-def bezeichnungVollstaendig (beschraenkt : Bool) (b : Bezeichnung) : Bool :=
-  b.funktion && b.standort && b.leiter && (!beschraenkt || b.beschraenkungsHinweis) && b.unterscheidbar
+def bezeichnungVollstaendig (tag : Datum) (beschraenkt : Bool) (b : Bezeichnung) : Option Bool :=
+  if Datum.lt tag inkraft2018 then none
+  else some (b.funktion && b.standort && b.leiter && (!beschraenkt || b.beschraenkungsHinweis) && b.unterscheidbar)
 
 /-- § 15b Abs 1 Satz 1: Die Snowboardschule heißt „Snowboardschule“ mit einem unterscheidenden Zusatz.
 
@@ -197,6 +200,8 @@ def snowboardBezeichnung (heisstSnowboardschule zusatzUnterscheidet : Bool) : Bo
 
 /-- Eine Filiale: Büro oder Sammelplatz außerhalb des Standortes. `andereGemeinde`: dort in einer anderen Gemeinde. -/
 structure Filiale where
+  /-- § 37 Abs 9: Das Verfahren war am 1. Dezember 2018 schon anhängig. -/
+  altverfahren : Bool
   andereGemeinde : Bool
   stellvertreter : Bool
   /-- § 8 Abs 2: Lage des Büros (falls eines entsteht) geeignet. -/
@@ -205,11 +210,12 @@ structure Filiale where
   sammelplatzGeeignet : Wertung
 
 /-- § 10 Abs 5: Ist die Filialbewilligung zu erteilen? § 8 Abs 1 lit c (Stellvertreter bei anderer Gemeinde) und § 8 Abs 2 am Standort der
-    Filiale. `none` vor dem 1. 12. 2018.
+    Filiale. `none` vor dem 1. 12. 2018; ein damals anhängiges Verfahren (§ 37 Abs 9): `offen`.
 
     @key 10001085/p10/abs5/satz2 -/
 def filialeZuBewilligen (stichtag : Datum) (f : Filiale) : Option Wertung :=
   if Datum.lt stichtag inkraft2018 then none
+  else if f.altverfahren then some offen
   else some (und (ofBool (!f.andereGemeinde || f.stellvertreter)) (und f.bueroGeeignet f.sammelplatzGeeignet))
 
 /-! ## Snowboardlehrer-Prüfungen (§ 18b Abs 2) -/
@@ -266,7 +272,7 @@ theorem snowboard_beispiel :
 
 /-- Ohne Diplom-Snowboardlehrerprüfung wird nie erteilt, gleich was sonst vorliegt (§ 7 Abs 6 sinngemäß). -/
 theorem snowboard_ohne_diplom_nie (s : SnowboardBewerber) (tag : Datum) (h : s.diplomSnowboard = false)
-    (ht : Datum.lt tag inkraft2018 = false) : snowboardErteilung tag s = some nein := by
+    (ha : s.allgemein.altverfahren = false) (ht : Datum.lt tag inkraft2018 = false) : snowboardErteilung tag s = some nein := by
   have kette : ∀ a b c d : Wertung, und a (und b (und c (und nein d))) = nein := by
     intro a b c d
     cases a <;> cases b <;> cases c <;> cases d <;> rfl
@@ -285,10 +291,12 @@ theorem snowboard_ohne_diplom_nie (s : SnowboardBewerber) (tag : Datum) (h : s.d
     · exact leer _ _
     · cases (und (verlaesslich s.alsBewerber.verurteilt s.alsBewerber.entzogenOderUntersagt s.alsBewerber.verlaesslichSonst)
         (und s.alsBewerber.gesundheitlichGeeignet (und (sachlich s.alsBewerber) (einrichtungen s.alsBewerber)))) <;> rfl
-  simp [snowboardErteilung, ht, he]
+  have hf : Datum.lt tag fassungSeit = false := ht
+  have ha' : s.alsBewerber.altverfahren = false := ha
+  simp [snowboardErteilung, erteilungGeltend, ht, hf, ha', he]
 
 example : snowboardErteilung ⟨2026, 1, 1⟩ { beispielSnowboard with diplomSnowboard := false } = some nein :=
-  snowboard_ohne_diplom_nie _ _ rfl (by decide)
+  snowboard_ohne_diplom_nie _ _ rfl rfl (by decide)
 
 /-- Die Dreimonatsgrenze der Unterlagen. -/
 theorem unterlage_grenze :
@@ -297,24 +305,27 @@ theorem unterlage_grenze :
   decide
 
 theorem bezeichnung_beschraenkt :
-    bezeichnungVollstaendig true ⟨true, true, true, false, true⟩ = false ∧
-    bezeichnungVollstaendig false ⟨true, true, true, false, true⟩ = true ∧
-    bezeichnungVollstaendig false ⟨true, true, false, true, true⟩ = false ∧
-    bezeichnungVollstaendig false ⟨true, true, true, true, false⟩ = false ∧
-    bezeichnungVollstaendig false ⟨false, true, true, true, true⟩ = false ∧
-    bezeichnungVollstaendig false ⟨true, false, true, true, true⟩ = false ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ true ⟨true, true, true, false, true⟩ = some false ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨true, true, true, false, true⟩ = some true ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨true, true, false, true, true⟩ = some false ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨true, true, true, true, false⟩ = some false ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨false, true, true, true, true⟩ = some false ∧
+    bezeichnungVollstaendig ⟨2026, 1, 1⟩ false ⟨true, false, true, true, true⟩ = some false ∧
+    bezeichnungVollstaendig ⟨2018, 11, 30⟩ false ⟨true, true, true, true, true⟩ = none ∧
+    bezeichnungVollstaendig ⟨2018, 12, 1⟩ false ⟨true, true, true, true, true⟩ = some true ∧
     snowboardBezeichnung true true = true ∧ snowboardBezeichnung false true = false ∧ snowboardBezeichnung true false = false := by
   decide
 
 /-- Büro und Sammelplatz geeignet: in derselben Gemeinde ohne Stellvertreter, in einer anderen nur mit. Die Funktion kennt keine
     Beeinträchtigung des Schischulwesens. -/
 theorem filiale_ohne_beeintraechtigung :
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, ja, ja⟩ = some ja ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, false, ja, ja⟩ = some nein ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, true, ja, ja⟩ = some ja ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, true, offen, ja⟩ = some offen ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, ja, nein⟩ = some nein ∧
-    filialeZuBewilligen ⟨2018, 11, 30⟩ ⟨false, false, ja, ja⟩ = none := by
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja⟩ = some ja ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, false, ja, ja⟩ = some nein ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, ja, ja⟩ = some ja ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, offen, ja⟩ = some offen ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, nein⟩ = some nein ∧
+    filialeZuBewilligen ⟨2018, 11, 30⟩ ⟨false, false, false, ja, ja⟩ = none ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, false, false, ja, ja⟩ = some offen := by
   decide
 
 theorem snowboard_pruefungen_grenzen :
