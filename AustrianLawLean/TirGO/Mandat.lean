@@ -35,7 +35,7 @@ wählt die Tabelle nach diesem Tag (**Lesart**: Eine vor dem 14. November 2026 a
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 22 und 26: kein Treffer. Die Entscheidungstexte
+Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 22, 23, 24 und 26: kein Treffer. Die Entscheidungstexte
 wurden nicht durchsucht.
 
 ## Lesarten
