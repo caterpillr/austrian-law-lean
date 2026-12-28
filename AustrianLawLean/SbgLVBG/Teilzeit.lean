@@ -40,6 +40,14 @@ die §§ 21a bis 27 mit 1. 7. 2027 in einer neuen Fassung in Kraft, die hier nic
   Verschiebung nach dem Muster des § 33 Abs 2 AVG; § 903 ABGB nennt den Samstag nicht).
 * Die Dauern sind in ganzen Monaten vereinbart, die Wochendienstzeit in Minuten.
 
+## Rechtsprechung
+
+Gesucht am 28. Dezember 2026 im RIS (VwGH, VfGH, LVwG und OGH mit der Norm ‚L-VBG Slbg 2000‘ oder ‚LVBG Slbg 2000‘; VwGH
+zusätzlich mit dem Gesetzestitel als Suchwort, allein und mit ‚Karenzurlaub‘ und ‚Vorrückung‘): keine Entscheidung zu den §§ 22a und 22b gefunden. Die gefundenen
+Entscheidungen zum Gesetz (VwGH Ra 2016/11/0017, Ra 2017/12/0106, Ra 2017/12/0131, 2019/12/0063, Ro 2014/11/0096; LVwG
+Salzburg 30. 10. 2015, LVwG-4/2256/9-2015) betreffen nach Textsuche andere Bestimmungen (§§ 1, 4, 16, 54, 85). Nach den einzelnen
+Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechungssatz.
+
 ## Befunde
 
 * Die Bildungsteilzeit verlangt drei Jahre Dienst, in der SALK bei Mangelberufen sechs Monate (`bildungsteilzeit_grenzen`); die Sperre

@@ -28,7 +28,7 @@ Zitate:
 ## Geltungsbeginn
 
 § 50 gilt in der gelesenen Fassung seit 1. 1. 2013, § 53 seit 1. 11. 2017; außer Kraft ab 1. 7. 2027 (§ 87 L-VBG). Außerhalb
-geben die Funktionen mit `tag` `none`. Neue Dienstverhältnisse ab 2016 fallen unter das LB-GG, nicht unter diesen Abschnitt.
+geben die Funktionen mit `stichtag` `none`. Neue Dienstverhältnisse ab 2016 fallen unter das LB-GG, nicht unter diesen Abschnitt.
 
 ## Lesarten
 
@@ -42,6 +42,14 @@ geben die Funktionen mit `tag` `none`. Neue Dienstverhältnisse ab 2016 fallen u
 
 * **Haftkürzung** (§ 50 Abs 7): Ob der Freibetrag nur eine Untergrenze des gekürzten Bezugs ist oder ob nur der Teil darüber
   gekürzt wird, sagt der Text nicht eindeutig; `haftbezug` gibt dann `none`.
+
+## Rechtsprechung
+
+Gesucht am 28. Dezember 2026 im RIS (VwGH, VfGH, LVwG und OGH mit der Norm ‚L-VBG Slbg 2000‘ oder ‚LVBG Slbg 2000‘; VwGH
+zusätzlich mit dem Gesetzestitel als Suchwort, allein und mit ‚Karenzurlaub‘ und ‚Vorrückung‘): keine Entscheidung zu den §§ 41c, 50, 53 und 55 gefunden. Die gefundenen
+Entscheidungen zum Gesetz (VwGH Ra 2016/11/0017, Ra 2017/12/0106, Ra 2017/12/0131, 2019/12/0063, Ro 2014/11/0096; LVwG
+Salzburg 30. 10. 2015, LVwG-4/2256/9-2015) betreffen nach Textsuche andere Bestimmungen (§§ 1, 4, 16, 54, 85). Nach den einzelnen
+Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechungssatz.
 
 ## Befunde
 
