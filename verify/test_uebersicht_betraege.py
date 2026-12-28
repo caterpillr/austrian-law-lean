@@ -48,7 +48,7 @@ SOLL_ZEILEN: list[str] = [
     "e355d6d2e4", "fcc89771ba", "7e062471cb", "100473f9b2", "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f",
     "c68693f0b3", "9ed5929fb7", "622fe324f9", "85feac046b", "aeffd2366d", "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "bb2e527de3",
     "fa01f5c090", "d431dbdb78", "3a128b30c4", "194ef71b08", "d2b0749754", "a76a53210f", "eb09d4f20f", "af2093303b", "0e88b805e2", "a9c62428af",
-    "b0928b270a", "0ebba49d96",
+    "44224c8151", "0ebba49d96",
 ]
 SOLL_REST = "cd08edcd13"
 

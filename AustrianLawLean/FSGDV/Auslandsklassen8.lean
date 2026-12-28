@@ -20,8 +20,8 @@ Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0: § 8 (`NOR401466
 
 Abgefragt am 28. 12. 2026: VwGH zur Norm „FSG-DV 1997 §8“ (1 Treffer, nicht zum Inhalt), „FSG-DV 1997 §9“ (2 Treffer), LVwG „FSG-DV 1997 §8“ (0), „FSG-DV 1997 §9“ (68 Treffer, die ersten 20 ohne Text gesichtet).
 
-* VwGH 10. 6. 2015, ECLI:AT:VWGH:2015:RA2015110019.L02: zur Gleichwertigkeit eines Führerscheins der Klasse B aus Bosnien-Herzegowina (§ 9 Abs 1 Z 2), ohne praktische Fahrprüfung.
-* VwGH 28. 6. 2001, ECLI:AT:VWGH:2001:2001110026.X01: Für die Umschreibung sind nur Verkehrszuverlässigkeit und gesundheitliche Eignung zu prüfen.
+* VwGH 10. 6. 2015, ECLI:AT:VWGH:2015:RA2015110019.L02 (allgemeine Aussage im Rechtssatz, nicht der tragende Grund: Gestritten wurde über die Theorieprüfung und einen Feststellungsbescheid): »Dies trifft für in Bosnien-Herzegowina erteilte Lenkberechtigungen für die Klasse B gemäß § 9 Abs. 1 Z. 2 FSG-DV 1997 zu.«
+* VwGH 28. 6. 2001, ECLI:AT:VWGH:2001:2001110026.X01 (zu einer früheren Fassung des § 23 FSG): Statt der allgemeinen Erteilungsvoraussetzungen (§ 3 und §§ 6 bis 12 FSG) sind nur Verkehrszuverlässigkeit und gesundheitliche Eignung zu prüfen. Die Voraussetzungen des § 23 Abs 3 FSG (Mindestalter, Z 1 bis 5) gelten zusätzlich.
 
 ## Spannungen
 
@@ -32,6 +32,7 @@ Abgefragt am 28. 12. 2026: VwGH zur Norm „FSG-DV 1997 §8“ (1 Treffer, nicht
 ## Annahmen
 
 * Ob ein Führerschein „nicht der Richtlinie 2006/126/EG“ entspricht, ist eine Eingabe.
+* § 8 Abs 1 Satz 2 („Beschränkt sich der Berechtigungsumfang des ausländischen Führerscheines auf die Lenkberechtigung für die Klasse B1, so ist die Lenkberechtigung mit Zahlencode 73 einzuschränken.“) kann für sich stehen. Für Führerscheine nach der Richtlinie ist `offen`, ob er gilt.
 
 ## Nicht modelliert
 
@@ -53,10 +54,11 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.FSG.Klassen (Klasse)
 
-/-- § 8 Abs 1 Satz 3: die Klasse zu den Codes 72 und 74 bis 77 eines ausländischen EWR-Führerscheins.
+/-- § 8 Abs 1 Satz 3: die Klasse zu den Codes 72 und 74 bis 77 eines ausländischen EWR-Führerscheins. `none`: der Satz nennt den Code nicht, oder die Umschreibung liegt vor dem 19. Jänner 2013.
 
 * @key 10012724/p8/abs1/satz3 -/
-def klasseZuCode : Nat → Option Klasse
+def klasseZuCode (tag : Datum) (code : Nat) : Option Klasse :=
+  if Datum.lt tag ⟨2013, 1, 19⟩ then none else match code with
   | 72 => some .A1
   | 74 => some .C1
   | 75 => some .D1
@@ -64,13 +66,17 @@ def klasseZuCode : Nat → Option Klasse
   | 77 => some .D1E
   | _ => none
 
-/-- § 8 Abs 1 Satz 1 und 2: Bei einem Führerschein, der nicht der Richtlinie entspricht, gilt der Umfang, den der Ausstellungsstaat bei einer Umschreibung erteilt hätte; ist das nur B1, kommt Code 73 dazu.
+/-- § 8 Abs 1 Satz 1: Bei einem Führerschein, der nicht der Richtlinie entspricht, gilt der Umfang, den der Ausstellungsstaat bei einer Umschreibung erteilt hätte.
 `none`: der Führerschein entspricht der Richtlinie, § 8 Abs 1 Satz 1 betrifft ihn nicht.
 
-* @key 10012724/p8/abs1/satz1
+* @key 10012724/p8/abs1/satz1 -/
+def umfangNichtRl (entsprichtRichtlinie : Bool) (umschreibungImAusstellungsstaat : List Klasse) : Option (List Klasse) :=
+  if entsprichtRichtlinie then none else some umschreibungImAusstellungsstaat
+
+/-- § 8 Abs 1 Satz 2: Kommt Code 73 dazu, weil der ausländische Führerschein nur B1 umfasst? Für Führerscheine nach der Richtlinie ist offen, ob der Satz gilt.
+
 * @key 10012724/p8/abs1/satz2 -/
-def umfangNichtRl (entsprichtRichtlinie : Bool) (umschreibungImAusstellungsstaat : List Klasse) (nurB1 : Bool) : Option (List Klasse × Option Nat) :=
-  if entsprichtRichtlinie then none else some (umschreibungImAusstellungsstaat, if nurB1 then some 73 else none)
+def code73BeiB1 (entsprichtRichtlinie nurB1 : Bool) : Wertung := if !nurB1 then .nein else if entsprichtRichtlinie then .offen else .ja
 
 /-- § 8 Abs 4 Satz 1: Wer vor dem FSG auf Grund einer EWR-Berechtigung einen österreichischen Führerschein ohne alle Klassen bekam und in Österreich wohnt, kann die fehlenden beantragen, solange die ausländische Berechtigung gilt.
 
@@ -78,11 +84,12 @@ def umfangNichtRl (entsprichtRichtlinie : Bool) (umschreibungImAusstellungsstaat
 def neuerFuehrerscheinMoeglich (tag : Datum) (vorFsgAusgestellt wohnsitzAT klassenFehlen auslaendischeGiltNoch : Bool) : Wertung :=
   FSG.Stichtag.seit ⟨2013, 1, 19⟩ tag (ofBool (vorFsgAusgestellt && wohnsitzAT && klassenFehlen && auslaendischeGiltNoch))
 
-/-- § 8 Abs 4 Satz 3: Befristung ab Erteilung in Jahren für C, CE, D, DE (auch C1, D1): fünf, ab dem vollendeten 60. Lebensjahr zwei. `none`: andere Klasse.
+/-- § 8 Abs 4 Satz 3: Befristung ab Erteilung in Jahren für C, CE, D, DE (auch C1, D1): fünf, ab dem vollendeten 60. Lebensjahr zwei. `none`: andere Klasse, oder Erteilung vor dem 19. Jänner 2013.
 
 * @key 10012724/p8/abs4/satz3 -/
 def befristungJahre (k : Klasse) (geburt erteilt : Datum) : Option Nat :=
-  if k ∈ [Klasse.C, .C1, .CE, .C1E, .D, .D1, .DE, .D1E] then some (if Datum.vollendetAmAnfang geburt erteilt 60 then 2 else 5) else none
+  if Datum.lt erteilt ⟨2013, 1, 19⟩ then none
+  else if k ∈ [Klasse.C, .C1, .CE, .C1E, .D, .D1, .DE, .D1E] then some (if Datum.vollendetAmAnfang geburt erteilt 60 then 2 else 5) else none
 
 /-- § 8 Abs 4 Satz 4: Beide alten Führerscheine sind abzuliefern, der ausländische nur, wenn er der Person überlassen wurde.
 
@@ -109,22 +116,26 @@ inductive Dokument where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 2: Sind alle eingetragenen Klassen umgeschrieben, wird übermittelt (in besonders berücksichtigungswürdigen Fällen erlassbar); sonst Vermerk und Rückgabe, geht das nicht, Aufbewahrung.
-Vor dem 1. März 2025 `none`.
+`none` vor dem 1. März 2025, oder wenn offen ist, ob ein solcher Fall vorliegt.
 
 * @key 10012724/p9/abs2/satz1
 * @key 10012724/p9/abs2/satz2
 * @key 10012724/p9/abs2/satz3
 * @key 10012724/p9/abs2/satz4 -/
-def dokumentNachUmschreibung (tag : Datum) (alleKlassenUmgeschrieben beruecksichtigungswuerdig vermerkMoeglich : Bool) : Option Dokument :=
+def dokumentNachUmschreibung (tag : Datum) (alleKlassenUmgeschrieben : Bool) (beruecksichtigungswuerdig : Wertung) (vermerkMoeglich : Bool) : Option Dokument :=
   if Datum.lt tag ⟨2025, 3, 1⟩ then none
-  else some (if alleKlassenUmgeschrieben then (if beruecksichtigungswuerdig then .uebermittlungErlassbar else .uebermitteln)
-    else if vermerkMoeglich then .vermerkUndZurueck else .aufbewahren)
+  else if !alleKlassenUmgeschrieben then some (if vermerkMoeglich then .vermerkUndZurueck else .aufbewahren)
+  else match beruecksichtigungswuerdig with
+    | .ja => some .uebermittlungErlassbar
+    | .nein => some .uebermitteln
+    | .offen => none
 
 /-- § 8 Abs 1: Codes und Umfang. -/
 theorem fsgdv_auslandscodes :
-    klasseZuCode 72 = some .A1 ∧ klasseZuCode 74 = some .C1 ∧ klasseZuCode 75 = some .D1 ∧ klasseZuCode 76 = some .C1E ∧ klasseZuCode 77 = some .D1E ∧
-    klasseZuCode 73 = none ∧ umfangNichtRl true [.B] true = none ∧ umfangNichtRl false [.B] true = some ([.B], some 73) ∧
-    umfangNichtRl false [.A, .B] false = some ([.A, .B], none) := by
+    klasseZuCode ⟨2026, 1, 1⟩ 72 = some .A1 ∧ klasseZuCode ⟨2026, 1, 1⟩ 74 = some .C1 ∧ klasseZuCode ⟨2026, 1, 1⟩ 75 = some .D1 ∧ klasseZuCode ⟨2026, 1, 1⟩ 76 = some .C1E ∧
+    klasseZuCode ⟨2013, 1, 19⟩ 77 = some .D1E ∧ klasseZuCode ⟨2013, 1, 18⟩ 72 = none ∧
+    klasseZuCode ⟨2026, 1, 1⟩ 73 = none ∧ umfangNichtRl true [.B] = none ∧ umfangNichtRl false [.A, .B] = some [.A, .B] ∧
+    code73BeiB1 false true = .ja ∧ code73BeiB1 true true = .offen ∧ code73BeiB1 false false = .nein ∧ code73BeiB1 true false = .nein := by
   decide
 
 /-- § 8 Abs 4: Voraussetzungen, Befristung an der Grenze des 60. Lebensjahrs und Ablieferung. -/
@@ -133,6 +144,7 @@ theorem fsgdv_altscheine :
     neuerFuehrerscheinMoeglich ⟨2026, 1, 1⟩ true false true true = .nein ∧ neuerFuehrerscheinMoeglich ⟨2026, 1, 1⟩ true true false true = .nein ∧
     neuerFuehrerscheinMoeglich ⟨2026, 1, 1⟩ true true true false = .nein ∧ neuerFuehrerscheinMoeglich ⟨2013, 1, 18⟩ true true true true = .offen ∧
     befristungJahre .C ⟨1966, 8, 31⟩ ⟨2026, 8, 31⟩ = some 2 ∧ befristungJahre .C ⟨1966, 9, 1⟩ ⟨2026, 8, 31⟩ = some 5 ∧ befristungJahre .B ⟨1960, 1, 1⟩ ⟨2026, 1, 1⟩ = none ∧
+    befristungJahre .C ⟨1940, 1, 1⟩ ⟨2013, 1, 19⟩ = some 2 ∧ befristungJahre .C ⟨1940, 1, 1⟩ ⟨2013, 1, 18⟩ = none ∧
     abzuliefern true true = 2 ∧ abzuliefern true false = 1 := by
   decide +kernel
 
@@ -140,10 +152,11 @@ theorem fsgdv_altscheine :
 theorem fsgdv_einbehalten :
     gleichwertig .schweiz false ⟨2026, 1, 1⟩ = .ja ∧ gleichwertig .usa false ⟨2026, 1, 1⟩ = .nein ∧ gleichwertig .usa true ⟨2026, 1, 1⟩ = .ja ∧
     gleichwertig .schweiz false ⟨2025, 2, 28⟩ = .offen ∧
-    dokumentNachUmschreibung ⟨2025, 3, 1⟩ true false true = some .uebermitteln ∧
-    dokumentNachUmschreibung ⟨2025, 3, 1⟩ true true true = some .uebermittlungErlassbar ∧
-    dokumentNachUmschreibung ⟨2025, 3, 1⟩ false false true = some .vermerkUndZurueck ∧
-    dokumentNachUmschreibung ⟨2025, 3, 1⟩ false false false = some .aufbewahren ∧ dokumentNachUmschreibung ⟨2025, 2, 28⟩ true false true = none := by
+    dokumentNachUmschreibung ⟨2025, 3, 1⟩ true .nein true = some .uebermitteln ∧
+    dokumentNachUmschreibung ⟨2025, 3, 1⟩ true .ja true = some .uebermittlungErlassbar ∧
+    dokumentNachUmschreibung ⟨2025, 3, 1⟩ true .offen true = none ∧
+    dokumentNachUmschreibung ⟨2025, 3, 1⟩ false .offen true = some .vermerkUndZurueck ∧
+    dokumentNachUmschreibung ⟨2025, 3, 1⟩ false .nein false = some .aufbewahren ∧ dokumentNachUmschreibung ⟨2025, 2, 28⟩ true .nein true = none := by
   decide
 
 /-- Stichtag am ersten Tag, D1E in der Befristung und keine Ablieferung ohne Führerschein. -/

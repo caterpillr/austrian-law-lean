@@ -37,6 +37,8 @@ Abgefragt am 28. 12. 2026: VwGH zur Norm „FSG-DV 1997 §7“ (1 Treffer, nicht
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10012724/p6a/abs1/satz6: Erlaubnis, die Ausbildung an einem Tag durchzuführen; keine Voraussetzung.
+* @nicht-modelliert 10012724/p7/abs1/satz6: ebenso für die sechs Einheiten.
 * @nicht-modelliert 10012724/p6a/abs3/satz2: Einleitung der Inhalte der Eignungsbestätigung.
 * @nicht-modelliert 10012724/p6a/abs4: sinngemäße Anwendung des § 114 Abs 3 KFG (Aufschrift der Fahrzeuge).
 * @nicht-modelliert 10012724/p6a/abs5: Aufzeichnungen nach § 64b Abs 8 bis 8b KDV.
@@ -73,12 +75,11 @@ def umfang6aGenuegt (tag : Datum) (einheiten minutenJeEinheit : Nat) (alleThemen
 def aufteilung6aZulaessig (tag : Datum) (verkehrsfrei verkehr : Nat) : Wertung :=
   FSG.Stichtag.seit ⟨2019, 9, 1⟩ tag (ofBool (decide (verkehrsfrei + verkehr = 7) && decide (2 ≤ verkehrsfrei) && decide (verkehrsfrei ≤ 4)))
 
-/-- § 6a Abs 1 Satz 3 bis 6: Gruppengrößen (höchstens 10 verkehrsfrei, 2 im Verkehr), eigenes Motorrad der höheren Klasse, Begleitung auf einspurigem Kfz, ein Tag zulässig.
+/-- § 6a Abs 1 Satz 3 bis 5: Gruppengrößen (höchstens 10 verkehrsfrei, 2 im Verkehr), eigenes Motorrad der höheren Klasse, Begleitung auf einspurigem Kfz.
 
 * @key 10012724/p6a/abs1/satz3
 * @key 10012724/p6a/abs1/satz4
-* @key 10012724/p6a/abs1/satz5
-* @key 10012724/p6a/abs1/satz6 -/
+* @key 10012724/p6a/abs1/satz5 -/
 def durchfuehrung6aZulaessig (gruppeVerkehrsfrei gruppeVerkehr : Nat) (motorradDerHoeherenKlasse begleitungEinspurig : Bool) : Bool :=
   decide (gruppeVerkehrsfrei ≤ 10) && decide (gruppeVerkehr ≤ 2) && motorradDerHoeherenKlasse && begleitungEinspurig
 
@@ -105,6 +106,7 @@ structure Kraftrad where
 def klein (k : Kraftrad) : Bool := decide (k.ccm ≤ 125) && decide (k.watt ≤ 11000)
 
 /-- § 7 Abs 1 Satz 1 und 2: sechs Einheiten Fahrübungen (auch angerechnete), davon mindestens eine auf einem kleinen Kraftrad. Jeder Eintrag steht für eine Einheit.
+Nur die Zahl und das Fahrzeug: Ob die Übungen des § 7 Abs 2 enthalten sind und wer sie durchführt (Satz 4 und 5, `uebungZulaessig`), prüft diese Funktion nicht.
 
 * @key 10012724/p7/abs1/satz1
 * @key 10012724/p7/abs1/satz2 -/
@@ -112,16 +114,17 @@ def ausbildung111Genuegt (tag : Datum) (einheiten : List Kraftrad) : Wertung :=
   FSG.Stichtag.seit ⟨2021, 1, 1⟩ tag (ofBool (decide (6 ≤ einheiten.length) && einheiten.any klein))
 
 /-- § 7 Abs 1 Satz 3: Einheiten aus der A2- oder A-Ausbildung zählen, wenn die letzte nicht länger als 18 Monate vor dem Bezugstag liegt. Den Bezugstag nennt § 7 nicht; er ist eine Eingabe.
+`none`: die letzte Einheit läge nach dem Bezugstag (unmögliche Eingabe).
 
 * @key 10012724/p7/abs1/satz3 -/
-def anrechenbar (letzteEinheit bezugstag : Datum) : Wertung :=
-  FSG.Stichtag.seit ⟨2021, 1, 1⟩ bezugstag (ofBool (Datum.le bezugstag (letzteEinheit.plusMonate 18)))
+def anrechenbar (letzteEinheit bezugstag : Datum) : Option Wertung :=
+  if Datum.lt bezugstag letzteEinheit then none
+  else some (FSG.Stichtag.seit ⟨2021, 1, 1⟩ bezugstag (ofBool (Datum.le bezugstag (letzteEinheit.plusMonate 18))))
 
-/-- § 7 Abs 1 Satz 4 bis 6: Fahrschule oder Verein im Beirat; auf öffentlichen Straßen nur unter einem Fahrlehrer A; ein Tag zulässig.
+/-- § 7 Abs 1 Satz 4 und 5: Fahrschule oder Verein im Beirat; auf öffentlichen Straßen nur unter einem Fahrlehrer A.
 
 * @key 10012724/p7/abs1/satz4
-* @key 10012724/p7/abs1/satz5
-* @key 10012724/p7/abs1/satz6 -/
+* @key 10012724/p7/abs1/satz5 -/
 def uebungZulaessig (fahrschuleOderVereinImBeirat oeffentlicheStrasse fahrlehrerA : Bool) : Bool :=
   fahrschuleOderVereinImBeirat && (!oeffentlicheStrasse || fahrlehrerA)
 
@@ -148,16 +151,16 @@ theorem fsgdv_code111_ausbildung :
     uebungZulaessig false false true = false := by
   decide
 
-/-- § 7 Abs 1 Satz 3: 18 Monate, beide Grenztage. -/
+/-- § 7 Abs 1 Satz 3: 18 Monate, beide Grenztage; eine letzte Einheit nach dem Bezugstag gibt es nicht. -/
 theorem fsgdv_code111_anrechnung :
-    anrechenbar ⟨2025, 6, 30⟩ ⟨2026, 12, 30⟩ = .ja ∧ anrechenbar ⟨2025, 6, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧
-    anrechenbar ⟨2019, 6, 30⟩ ⟨2020, 12, 31⟩ = .offen := by
+    anrechenbar ⟨2025, 6, 30⟩ ⟨2026, 12, 30⟩ = some .ja ∧ anrechenbar ⟨2025, 6, 30⟩ ⟨2026, 12, 31⟩ = some .nein ∧
+    anrechenbar ⟨2019, 6, 30⟩ ⟨2020, 12, 31⟩ = some .offen ∧ anrechenbar ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .ja ∧ anrechenbar ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
   decide +kernel
 
 /-- Die Stichtage am ersten Tag und am Tag davor. -/
 theorem fsgdv_motorrad_stichtage :
     aufteilung6aZulaessig ⟨2019, 9, 1⟩ 3 4 = .ja ∧ aufteilung6aZulaessig ⟨2019, 8, 31⟩ 3 4 = .offen ∧
-    ausbildung111Genuegt ⟨2021, 1, 1⟩ (List.replicate 6 ⟨125, 11000⟩) = .ja ∧ anrechenbar ⟨2020, 6, 1⟩ ⟨2021, 1, 1⟩ = .ja := by
+    ausbildung111Genuegt ⟨2021, 1, 1⟩ (List.replicate 6 ⟨125, 11000⟩) = .ja ∧ anrechenbar ⟨2020, 6, 1⟩ ⟨2021, 1, 1⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.FSGDV.MotorradAusbildung7

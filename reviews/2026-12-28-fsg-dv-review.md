@@ -146,3 +146,50 @@ Im Modul: „die Richtlinie 2006/126/EG führt unter diesem Code auch dreirädri
 - Anhang I der Richtlinie nicht Code für Code, nur die strittigen Codes.
 - LVwG zu § 9 (68 Treffer laut Modul) nicht gelesen. „Nichts gefunden“-Vermerke nur bei § 2 (7/9 Treffer) und § 11 (1 Treffer) nachgestellt.
 - Meine zwei zusätzlichen LVwG-Volltextsuchen (Code 111, Code 78) lieferten keine auswertbare Trefferliste; von den Treffern zu Code 68 keinen gelesen.
+
+## Erledigung
+
+Alle Befunde am Normtext nachgeprüft (RIS und EUR-Lex, 8 Sekunden Abstand). Jeder trägt, außer K4-10 in einem Punkt.
+
+**K1**
+
+* K1-1: Code 96 ist keine Beschränkung mehr, sondern `code96Deckt`. `fsgdv_code96_wie_fsg` vergleicht für jede Anhängermasse und Kombination mit `FSG.Anhaenger2.mitKlasseB` (sieben Einheiten, ohne abweichende Genehmigung). Beispiel: Auto ohne Anhänger oder 750 kg und 4 000 kg Kombination war `ja` (nicht gedeckt), jetzt sperrt nichts.
+* K1-2: 79.05 und 79.06 sind Berechtigungen (`code7905Deckt`, `code7906Deckt`), keine Sperren. § 41a Abs 3 Z 3 FSG nennt das Ziehen über 3 500 kg mit BE als gewahrtes Recht, Art 13 Abs 2 der Richtlinie 2006/126/EG verbietet eine Einschränkung alter Fahrerlaubnisse; die Gegenlesart (Wortlaut der Z 79) steht im Dateikopf. Beispiel: BE mit 79.06 und 3 000 kg Anhänger war `ja`, jetzt nicht gesperrt.
+
+**K2**
+
+* K2-1: Aussage zur Richtlinie bei Code 73 gestrichen, auch im Paketbericht.
+* K2-2: Nur 112, 113 und 120 als aufgehoben genannt; 104 gilt.
+* K2-3: VwGH 2001/11/0026 neu gefasst (nur statt der allgemeinen Voraussetzungen; § 23 Abs 3 FSG gilt zusätzlich; frühere Fassung). Beispiel: Ein Antragsteller unter dem Mindestalter erhält nach § 23 Abs 3 keine Umschreibung, auch wenn er verkehrszuverlässig und geeignet ist.
+* K2-4: `Fahrt.klasse` und `eintrag` als Eingaben. Beispiel `fsgdv_code_klasse`: B und AM mit 79.01, die Autofahrt ist nicht gesperrt.
+* K2-5: Prüfungstag als Eingabe; ist das Alter erreicht, `none`. Beispiel: Geburt 1980, Klasse C, war 2001, jetzt `none`.
+* K2-6: `anrechenbar` und `bestanden` geben bei unmöglichen Eingaben `none` (30 von 20 richtig); Aufbewahrung mit beiden möglichen Anfangstagen und `offen` dazwischen; `bescheinigungAuszustellen` mit dem Umfang als Eingabe und klargestelltem Doc; `ausbildung111Genuegt` nennt im Doc, was es nicht prüft; § 8 Abs 1 Satz 2 eigene Funktion `code73BeiB1` mit `offen` für Führerscheine nach der Richtlinie; Wertungen (`beruecksichtigungswuerdig`, `besondersUnterwiesen`, `besondereErfahrung`, `geeignet`, `besondersAusgebildet`) als `Wertung`; `spalte10` entscheidet nun zwischen Wiedererteilung und Duplikat, `einzelkursMoeglich` ist in `einzelkursOrdentlich` aufgegangen.
+
+**K3**
+
+* K3-1: LVwG Vorarlberg LVwG-1-290/2016-R9 gelesen und zitiert. VwGH 2001/11/0311 und 2008/11/0046 sowie LVwG Tirol LVwG-2015/37/3054-1 nicht gelesen (laut Normenangabe nicht zu einem Verstoß gegen einen Code).
+* K3-2: `@key` für § 3 Abs 2 Satz 2 und 3 nun bei `mitEinzutragen`; § 16 Abs 6 und § 11 Abs 5 Satz 1 sowie die Erlaubnissätze zum ‚einen Tag‘ als `@nicht-modelliert`; `Code.bedeutung` ohne `@key`; Codes 45, 47, 50, 80, 81 gerechnet (80 und 81 mit `offen` für andere Fahrzeuge, weil der Text nicht sagt, was beschränkt ist), übrige Codes begründet nicht modelliert.
+* K3-3: Wiedererteilung im Doc und als Eingabe bei 114, 115, 79.05, 79.06; `code114Gilt` heißt `code114Deckt`.
+* K3-4: `klasseAmNichtErteilbar`. K3-5: `alleWesentlichenInhalte` als Wertung.
+* K3-6: Stichtage: `codeFuerAuflage`, `untercodeNoetig`, `merkblattNoetig`, `codeBeiAM` ab 1. 8. 2024; `mitEinzutragen` ab 1. 1. 2014 (Sätze 2 und 3 lauten in der dort gelesenen Fassung gleich, Satz 1 nicht); `klasseZuCode` und `befristungJahre` ab 19. 1. 2013.
+
+**K4**
+
+1. Antwort zu Code 78 nennt die Prüfung mit Schaltgetriebe, bei A2 und A die Ausbildung; für B genügt Ausbildung nicht (FSG-PV § 7 Abs 1).
+2. „nach dem Modell“ und Paragrafen aus allen Antworten entfernt.
+3. Antwort zu Code 68 wie vorgeschlagen.
+4. `bestanden` an der Grenze im Satz zur Mopedfrage.
+5. Die drei Einträge der Befunde-Seite sind Aussagesätze, „Mindestdauer“.
+6. Klammer ersetzt: Befreiung von Stempelgebühren und Verwaltungsabgaben bei Lkw und Bus mit Verweis auf § 17a FSG; Kostenersatz bleibt.
+7. Fristenzeile nennt den offenen Bezugstag; mit Antrag innerhalb der 18 Monate ist man in jeder Lesart rechtzeitig.
+8. VwGH 2011/11/0084 wörtlich mit „nicht (explizit)“ und Vorbehalt.
+9. Ra 2015/11/0019 als allgemeine Aussage gekennzeichnet (Entscheidungstext gelesen).
+10. Abweichend: Der Verweis „Abs. 4 zweiter Satz“ ist nicht unklar. Der zweite Satz des Abs 4 ist der Satz nach den Ziffern (Aufsicht durch geeignetes Personal der prüfenden Stelle). Beide Sätze stehen nun wörtlich im Dateikopf.
+
+**Zusatzfragen:** nichts weiter zu ändern.
+
+**Geänderte Signaturen:** `codeStehtEntgegen` (Eintragsklasse), `Fahrt` (Klasse, Kraftrad, Seitenwagen, Räder, Balancieren, Fahrgestellnummer; ohne Leistungsgewicht und Kombinationsmasse), `codeFuerAuflage`, `untercodeNoetig`, `merkblattNoetig` (Datum, Wertung), `mitEinzutragen`, `codeBeiAM`, `klasseZuCode` (Datum), `spalte10`, `spalte10VorMindestalter` (Prüfungstag), `code114Deckt`, `code115Deckt` (Wiedererteilung), `elearningZulaessig`, `bescheinigungAuszustellen`, `darfUnterweisen`, `anrechenbar`, `bestanden`, `pruefungOrdentlich`, `darfTheorie`, `darfAufsicht`, `aufbewahrungNoetig` (statt `aufzubewahrenBis`), `umfangNichtRl`, `code73BeiB1`, `dokumentNachUmschreibung`, `einzelkursOrdentlich`.
+
+**Mutation** (`-j 1`, nur geänderte Definitionen; Kopien gelöscht): `Codes2` erster Lauf 164 gültig, 156 getötet; nach zusätzlichen Grenzfällen bleiben zwei gleichwertige Überlebende (Grenze 0 statt 1 und 72 statt 73 in `codeFuerAuflage`, keine solchen Codes). `ErsteHilfe6` 38 von 38, `MotorradAusbildung7` 15 von 15, `Auslandsklassen8` 49 von 49, `Mopedpruefung11` 38 von 40 (zwei gleichwertig: ‚kleiner oder gleich‘ statt ‚kleiner‘ bei gleichen Tagen), `Verkehrscoaching14` 9 von 10 (gleichwertig: 1 statt 2 Einheiten bei gleichen Hälften).
+
+**Offen:** drei nicht gelesene Entscheidungen (K3-1); ob die Codes 79.05 und 79.06 sperren (Lesart im Dateikopf); Gate, Vollbau und API-Link-Check nicht ausgeführt.

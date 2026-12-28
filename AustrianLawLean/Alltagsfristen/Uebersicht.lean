@@ -725,10 +725,10 @@ theorem wirkt_pruefungsabsage :
     frei .pruefungsabsage = .offen := by
   decide +kernel
 
-/-- Code 111: Die Anrechnung nach § 7 Abs 1 FSG-DV rechnet mit der Dauer der Tabelle; am letzten Tag zählt die Einheit noch, am Tag danach nicht (Bezugstag offen, siehe `AustrianLawLean.FSGDV.MotorradAusbildung7`). -/
+/-- Code 111: Die Anrechnung nach § 7 Abs 1 FSG-DV rechnet mit der Dauer der Tabelle; am letzten Tag zählt die Einheit noch, am Tag danach nicht (Bezugstag offen, siehe `AustrianLawLean.FSGDV.MotorradAusbildung7`; wer den Antrag auf den Code innerhalb der Frist stellt, ist in jeder Lesart rechtzeitig). -/
 theorem wirkt_code111Anrechnung :
-    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ ((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩) = .ja ∧
-    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ (((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩).plusTage 1) = .nein := by
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ ((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩) = some .ja ∧
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ (((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩).plusTage 1) = some .nein := by
   decide +kernel
 
 /-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle

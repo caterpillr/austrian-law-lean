@@ -62,15 +62,13 @@ def gruppenkursOrdentlich (tag : Datum) (teil1 teil2 minutenJeEinheit teilnehmer
   FSG.Stichtag.seit ⟨2009, 9, 1⟩ tag
     (ofBool (decide (4 ≤ teil1 + teil2) && decide (teil1 = teil2) && decide (50 ≤ minutenJeEinheit) && decide (4 ≤ teilnehmer) && decide (teilnehmer ≤ 12) && halbtaegig))
 
-/-- § 15 Abs 1 Satz 2: Einzelkurs ist in begründeten Einzelfällen möglich (‚kann‘), etwa bei fehlender Gruppenfähigkeit, Belastungen oder Sprachschwierigkeiten (‚insbesondere‘). Ohne Begründung sieht § 15 keinen vor.
+/-- § 15 Abs 1 Satz 2 und 3: Einzelkurs ist in begründeten Einzelfällen möglich (‚kann‘), etwa bei fehlender Gruppenfähigkeit, Belastungen oder Sprachschwierigkeiten (‚insbesondere‘), und hat mindestens zwei Einheiten zu 50 Minuten, je zur Hälfte.
+`begruendeterEinzelfall` ist eine Wertung; ohne Begründung sieht § 15 keinen Einzelkurs vor.
 
-* @key 10012724/p15/abs1/satz2 -/
-def einzelkursMoeglich (begruendeterEinzelfall : Wertung) : Wertung := begruendeterEinzelfall
-
-/-- § 15 Abs 1 Satz 3: Einzelkurs mit mindestens zwei Einheiten, je zur Hälfte.
-
+* @key 10012724/p15/abs1/satz2
 * @key 10012724/p15/abs1/satz3 -/
-def einzelkursOrdentlich (teil1 teil2 minutenJeEinheit : Nat) : Bool := decide (2 ≤ teil1 + teil2) && decide (teil1 = teil2) && decide (50 ≤ minutenJeEinheit)
+def einzelkursOrdentlich (begruendeterEinzelfall : Wertung) (teil1 teil2 minutenJeEinheit : Nat) : Wertung :=
+  und begruendeterEinzelfall (ofBool (decide (2 ≤ teil1 + teil2) && decide (teil1 = teil2) && decide (50 ≤ minutenJeEinheit)))
 
 /-- § 15 Abs 2 Satz 1 und Abs 3: berechtigte Stelle (§ 23 Abs 1 Z 1 bis 4 SanG), Teil 1 Arzt oder Notfallsanitäter, Teil 2 Psychologe (§ 4 PsychologenG 2013), Qualifikation dokumentiert.
 
@@ -128,8 +126,8 @@ theorem fsgdv_coaching_umfang :
     gruppenkursOrdentlich ⟨2026, 1, 1⟩ 1 2 50 4 true = .nein ∧ gruppenkursOrdentlich ⟨2026, 1, 1⟩ 1 3 50 4 true = .nein ∧
     gruppenkursOrdentlich ⟨2026, 1, 1⟩ 1 1 50 4 true = .nein ∧ gruppenkursOrdentlich ⟨2026, 1, 1⟩ 2 2 49 4 true = .nein ∧
     gruppenkursOrdentlich ⟨2026, 1, 1⟩ 2 2 50 4 false = .nein ∧ gruppenkursOrdentlich ⟨2009, 8, 31⟩ 2 2 50 4 true = .offen ∧
-    einzelkursMoeglich .ja = .ja ∧ einzelkursMoeglich .offen = .offen ∧
-    einzelkursOrdentlich 1 1 50 = true ∧ einzelkursOrdentlich 0 1 50 = false ∧ einzelkursOrdentlich 2 0 50 = false ∧ einzelkursOrdentlich 1 1 49 = false ∧
+    einzelkursOrdentlich .ja 1 1 50 = .ja ∧ einzelkursOrdentlich .nein 1 1 50 = .nein ∧ einzelkursOrdentlich .offen 1 1 50 = .offen ∧
+    einzelkursOrdentlich .ja 0 1 50 = .nein ∧ einzelkursOrdentlich .ja 2 0 50 = .nein ∧ einzelkursOrdentlich .ja 1 1 49 = .nein ∧
     durchfuehrungZulaessig true true true true = true ∧ durchfuehrungZulaessig false true true true = false ∧
     durchfuehrungZulaessig true false true true = false ∧ durchfuehrungZulaessig true true false true = false ∧ durchfuehrungZulaessig true true true false = false ∧
     pflichtenErfuellt true true true true 2 = true ∧ pflichtenErfuellt true true true true 1 = false ∧ pflichtenErfuellt false true true true 2 = false := by

@@ -72,16 +72,17 @@ def umfangGenuegt (tag : Datum) (theorieMin uebungMin gesamtMin : Nat) : Wertung
     (ofBool (decide (60 ≤ theorieMin) && decide ((if Datum.lt tag ⟨2026, 1, 1⟩ then 240 else 180) ≤ uebungMin) && decide (360 ≤ gesamtMin) &&
       decide (theorieMin + uebungMin ≤ gesamtMin)))
 
-/-- § 6 Abs 1a: Darf ein E-learning-Programm Theorie ersetzen? Höchstens 3 Stunden (2021 bis 2025: 2), und nur mit Identifikation, Dokumentation und bestandenem Abschlusstest.
+/-- § 6 Abs 1a: Darf ein E-learning-Programm Theorie ersetzen? Höchstens 3 Stunden (2021 bis 2025: 2), nur wenn es alle wesentlichen Inhalte der theoretischen Unterweisung behandelt, und nur mit Identifikation, Dokumentation und bestandenem Abschlusstest.
 
 * @key 10012724/p6/abs1a/satz1
 * @key 10012724/p6/abs1a/satz2
 * @key 10012724/p6/abs1a/z1
 * @key 10012724/p6/abs1a/z2
 * @key 10012724/p6/abs1a/z3 -/
-def elearningZulaessig (tag : Datum) (ersetzteMin : Nat) (identifikation dokumentation abschlusstest : Bool) : Wertung :=
+def elearningZulaessig (tag : Datum) (ersetzteMin : Nat) (alleWesentlichenInhalte : Wertung) (identifikation dokumentation abschlusstest : Bool) : Wertung :=
   FSG.Stichtag.seit ⟨2021, 1, 1⟩ tag
-    (ofBool (decide (ersetzteMin ≤ (if Datum.lt tag ⟨2026, 1, 1⟩ then 120 else 180)) && identifikation && dokumentation && abschlusstest))
+    (und alleWesentlichenInhalte
+      (ofBool (decide (ersetzteMin ≤ (if Datum.lt tag ⟨2026, 1, 1⟩ then 120 else 180)) && identifikation && dokumentation && abschlusstest)))
 
 /-- Wer die Unterweisung durchgeführt hat (§ 6 Abs 2). -/
 inductive Institution where
@@ -115,7 +116,7 @@ def bescheinigungAnzuerkennen (i : Institution) (imEWR befugtAmOrt befugnisNachg
 * @key 10012724/p6/abs2/s1/satz3 -/
 def befugnisnachweisVollstaendig (name kontakt rechtsgrundlage : Bool) : Bool := name && kontakt && rechtsgrundlage
 
-/-- § 6 Abs 3 und 4: Bescheinigung nur mit allen vier Angaben und bei ausreichender Mitarbeit (§ 6 Abs 4: ‚mangelnder Mitarbeit‘).
+/-- § 6 Abs 1, 3 und 4: Steht der Bescheinigung etwas entgegen? `ja`: weder der Umfang (`umfangGenuegt`) noch die Angaben noch mangelnde Mitarbeit stehen entgegen. Ob die Stelle eine ausstellen muss, sagt § 6 nicht.
 
 * @key 10012724/p6/abs3/satz1
 * @key 10012724/p6/abs3/z1
@@ -123,15 +124,16 @@ def befugnisnachweisVollstaendig (name kontakt rechtsgrundlage : Bool) : Bool :=
 * @key 10012724/p6/abs3/z3
 * @key 10012724/p6/abs3/z4
 * @key 10012724/p6/abs4 -/
-def bescheinigungAuszustellen (mitarbeitAusreichend : Wertung) (teilnehmerDaten ausbildnerUnterschrift organisationBestaetigt ausstellungsdatum : Bool) : Wertung :=
-  und mitarbeitAusreichend (ofBool (teilnehmerDaten && ausbildnerUnterschrift && organisationBestaetigt && ausstellungsdatum))
+def bescheinigungAuszustellen (umfang mitarbeitAusreichend : Wertung) (teilnehmerDaten ausbildnerUnterschrift organisationBestaetigt ausstellungsdatum : Bool) : Wertung :=
+  und umfang (und mitarbeitAusreichend (ofBool (teilnehmerDaten && ausbildnerUnterschrift && organisationBestaetigt && ausstellungsdatum)))
 
 /-- § 6 Abs 5 Satz 1 und 3: Ärzte, sonst (wenn keine verfügbar sind) besonders ausgebildete Angehörige der Organisationen. Beim E-learning entfällt die Frage.
+`besondersAusgebildet` ist eine Wertung.
 
 * @key 10012724/p6/abs5/satz1
 * @key 10012724/p6/abs5/satz3 -/
-def darfUnterweisen (arzt aerzteVerfuegbar angehoerigerDerOrganisation besondersAusgebildet : Bool) : Bool :=
-  arzt || (!aerzteVerfuegbar && angehoerigerDerOrganisation && besondersAusgebildet)
+def darfUnterweisen (arzt aerzteVerfuegbar angehoerigerDerOrganisation : Bool) (besondersAusgebildet : Wertung) : Wertung :=
+  oder (ofBool arzt) (und (ofBool (!aerzteVerfuegbar && angehoerigerDerOrganisation)) besondersAusgebildet)
 
 /-- Die Nachweise, die nach § 6 Abs 6 die Bescheinigung ersetzen. -/
 inductive Ersatz where
@@ -174,10 +176,11 @@ theorem fsgdv_erstehilfe_grenzen :
     umfangGenuegt ⟨2026, 1, 1⟩ 60 180 360 = .ja ∧ umfangGenuegt ⟨2025, 12, 31⟩ 60 180 360 = .nein ∧ umfangGenuegt ⟨2025, 12, 31⟩ 60 240 360 = .ja ∧
     umfangGenuegt ⟨2026, 1, 1⟩ 59 301 360 = .nein ∧ umfangGenuegt ⟨2026, 1, 1⟩ 181 179 360 = .nein ∧ umfangGenuegt ⟨2026, 1, 1⟩ 60 180 359 = .nein ∧
     umfangGenuegt ⟨2026, 1, 1⟩ 200 200 360 = .nein ∧ umfangGenuegt ⟨2020, 12, 31⟩ 60 240 360 = .offen ∧
-    elearningZulaessig ⟨2026, 1, 1⟩ 180 true true true = .ja ∧ elearningZulaessig ⟨2026, 1, 1⟩ 181 true true true = .nein ∧
-    elearningZulaessig ⟨2025, 12, 31⟩ 121 true true true = .nein ∧ elearningZulaessig ⟨2025, 12, 31⟩ 120 true true true = .ja ∧
-    elearningZulaessig ⟨2026, 1, 1⟩ 60 false true true = .nein ∧ elearningZulaessig ⟨2026, 1, 1⟩ 60 true false true = .nein ∧
-    elearningZulaessig ⟨2026, 1, 1⟩ 60 true true false = .nein := by
+    elearningZulaessig ⟨2026, 1, 1⟩ 180 .ja true true true = .ja ∧ elearningZulaessig ⟨2026, 1, 1⟩ 181 .ja true true true = .nein ∧
+    elearningZulaessig ⟨2025, 12, 31⟩ 121 .ja true true true = .nein ∧ elearningZulaessig ⟨2025, 12, 31⟩ 120 .ja true true true = .ja ∧
+    elearningZulaessig ⟨2026, 1, 1⟩ 60 .ja false true true = .nein ∧ elearningZulaessig ⟨2026, 1, 1⟩ 60 .ja true false true = .nein ∧
+    elearningZulaessig ⟨2026, 1, 1⟩ 60 .ja true true false = .nein ∧ elearningZulaessig ⟨2026, 1, 1⟩ 60 .nein true true true = .nein ∧
+    elearningZulaessig ⟨2026, 1, 1⟩ 60 .offen true true true = .offen := by
   decide
 
 /-- Bescheinigung, Anerkennung, Unterweisende und Ersatz. -/
@@ -188,10 +191,11 @@ theorem fsgdv_erstehilfe_bescheinigung :
     bescheinigungAnzuerkennen .sanitaeterModul true true true = .ja ∧ bescheinigungAnzuerkennen .rotesKreuz false true true = .offen ∧
     bescheinigungAnzuerkennen .rotesKreuz true false true = .nein ∧
     befugnisnachweisVollstaendig true true true = true ∧ befugnisnachweisVollstaendig true false true = false ∧
-    bescheinigungAuszustellen .ja true true true true = .ja ∧ bescheinigungAuszustellen .nein true true true true = .nein ∧
-    bescheinigungAuszustellen .offen true true true true = .offen ∧ bescheinigungAuszustellen .ja true true true false = .nein ∧
-    darfUnterweisen true true false false = true ∧ darfUnterweisen false true true true = false ∧ darfUnterweisen false false true true = true ∧
-    darfUnterweisen false false true false = false ∧ darfUnterweisen false false false true = false ∧
+    bescheinigungAuszustellen .ja .ja true true true true = .ja ∧ bescheinigungAuszustellen .ja .nein true true true true = .nein ∧
+    bescheinigungAuszustellen .nein .ja true true true true = .nein ∧ bescheinigungAuszustellen .offen .ja true true true true = .offen ∧
+    bescheinigungAuszustellen .ja .offen true true true true = .offen ∧ bescheinigungAuszustellen .ja .ja true true true false = .nein ∧
+    darfUnterweisen true true false .nein = .ja ∧ darfUnterweisen false true true .ja = .nein ∧ darfUnterweisen false false true .ja = .ja ∧
+    darfUnterweisen false false true .nein = .nein ∧ darfUnterweisen false false false .ja = .nein ∧ darfUnterweisen false false true .offen = .offen ∧
     ersetztBescheinigung (some .zivildienstGrundlehrgang) = .ja ∧ ersetztBescheinigung none = .offen ∧
     alteZ7Anzuerkennen ⟨2019, 8, 31⟩ = .ja ∧ alteZ7Anzuerkennen ⟨2019, 9, 1⟩ = .offen := by
   decide
@@ -199,7 +203,7 @@ theorem fsgdv_erstehilfe_bescheinigung :
 /-- Die Stichtage und die Übungsminuten an ihren Grenzen. -/
 theorem fsgdv_erstehilfe_stichtage :
     umfangGenuegt ⟨2021, 1, 1⟩ 60 240 360 = .ja ∧ umfangGenuegt ⟨2025, 1, 1⟩ 60 239 360 = .nein ∧ umfangGenuegt ⟨2026, 1, 1⟩ 180 180 360 = .ja ∧
-    elearningZulaessig ⟨2021, 1, 1⟩ 120 true true true = .ja ∧ elearningZulaessig ⟨2020, 12, 31⟩ 120 true true true = .offen := by
+    elearningZulaessig ⟨2021, 1, 1⟩ 120 .ja true true true = .ja ∧ elearningZulaessig ⟨2020, 12, 31⟩ 120 .ja true true true = .offen := by
   decide
 
 end AustrianLawLean.FSGDV.ErsteHilfe6
