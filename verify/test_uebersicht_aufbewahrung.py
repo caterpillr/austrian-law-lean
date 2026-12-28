@@ -189,6 +189,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40100145/NOR40100145.html',
      'AustrianLawLean/GlBG/Bewerbung.lean',
      '·, · · ·'),
+    ('fahrtschreiber', 'Fahrtschreiber in Bussen und schweren Lastwagen: Schaublätter, Ausdrucke und heruntergeladene Daten',
+     '2 Jahre aufheben',
+     'letzte Eintragung oder Aufzeichnung', 'Pflicht',
+     '§ 103 KFG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40253991/NOR40253991.html',
+     'AustrianLawLean/KFG/Fahrtschreiber.lean',
+     '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
      'nennt das Gesetz nicht', 'Einsicht, die erste Kopie gratis',
@@ -281,7 +288,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 25
+ERSTE_BERUFSZEILE = 26
 
 fehler: list[str] = []
 

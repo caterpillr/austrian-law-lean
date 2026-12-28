@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Gesundheitliche Eignung: Gruppen, Größe, Gesundheit, Behinderungen, Hörvermögen (FSG-GV §§ 1, 3, 4, 5, 6, 9)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer 10012726: § 1 `NOR40131370`, § 3 `NOR40131372`,
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer `10012726`: § 1 `NOR40131370`, § 3 `NOR40131372`,
 § 4 `NOR40131373`, § 5 `NOR40037062`, § 6 `NOR40174989`, § 9 `NOR12158011`.
 
 § 1 Z 7 bis 9 FSG-GV (Auszug): „7. Beobachtungsfahrt: eine Fahrt von mindestens 30 Minuten für die Gruppe 1 und mindestens 45 Minuten für die Gruppe 2 im Beisein eines Amtsarztes und/oder
@@ -79,13 +79,29 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §2“ (34 Treffer, 10 gelesen) und „FSG 
 
 ## Nicht modelliert
 
-* Die Krankheitsgruppen der §§ 10 bis 16 (Herz-Kreislauf, Nervensystem, Epilepsie, Alkohol, Suchtmittel, psychische Erkrankungen und weitere); nur § 11 (`FSGGV/Zucker`), § 7 und § 8 (`FSGGV/Sehen`).
+* Die Krankheitsgruppen stehen in eigenen Modulen: § 7 und § 8 (`FSGGV/Sehen`), § 10 (`FSGGV/Herz10`), § 11 (`FSGGV/Zucker`), §§ 12 bis 12b (`FSGGV/Anfaelle12`), §§ 13 bis 16 (`FSGGV/Psyche13`).
 * Der Inhalt der ärztlichen Untersuchung (§ 3 Abs 2), Beweisfragen und die Würdigung von Befunden; die Frage, ob eine Krankheit „schwer“ ist, ob ein Defekt das sichere Beherrschen „beeinträchtigen
   könnte“ und ob ein Ausgleich vertretbar ist, sind Wertungen des Gutachters (Felder von `Befund`, Voreinstellung `offen`).
 * § 3 Abs 4 Satz 3 (verkehrspsychologische Stellungnahme bei Bedenken nach der Beobachtungsfahrt) und die Erkrankung „fortschreitend“ (Abs 5): Das Modell kennt weder die Aufhebung der Auflage noch die
   Prognose.
 * Das Verhältnis von § 3 Abs 4 (Geübtheit) zu den Sonderregeln: Bei Mängeln des Sehvermögens (Verlust eines Auges) geht § 8 FSG-GV vor, `geuebtheit` kommt dann nicht in Frage (VwGH 2000/11/0242, siehe `FSGGV/Sehen`); `geuebtheit` weiß davon nichts.
 * Die Anlage zur Verordnung (Muster des Gutachtens).
+* @nicht-modelliert p1/t1: Einleitung der Begriffsbestimmungen.
+* @nicht-modelliert p1/z1-6: Begriffsbestimmungen (Gutachten, Stellungnahme, Untersuchung), die Regeln dazu stehen in §§ 2, 8 und 22.
+* @nicht-modelliert p1/z7/satz2: Inhalt der Beobachtungsfahrt (Beherrschung, Verhalten), Würdigung des Amtsarztes.
+* @nicht-modelliert p1/z7/litb: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/litc: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/litd: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/lite: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/litf: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/litg: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p1/z7/lith: Weiterer Inhalt der Beobachtungsfahrt ohne eigene Rechtsfolge.
+* @nicht-modelliert p3/abs1/s1: Verweis auf die Anforderungen der Gruppe und Nachweis durch das ärztliche Gutachten (§ 8 FSG, `FSG/Gutachten`).
+* @nicht-modelliert p3/abs2: Inhalt der ärztlichen Untersuchung.
+* @nicht-modelliert p3/abs3: Beiziehung von Stellungnahmen bei Verdacht und deren Berücksichtigung.
+* @nicht-modelliert p3/abs4/s1/satz2: Verkehrspsychologische Stellungnahme bei Bedenken nach der Beobachtungsfahrt.
+* @nicht-modelliert p3/abs5: Ermessen bei fortschreitender Erkrankung (Befristung, Auflage, Aufhebung bei Stabilisierung), Prognose des Sachverständigen.
+* @nicht-modelliert p9/s1/satz2-3: Gleichgewichtsorgane und Beobachtungsfahrt, Würdigung des Sachverständigen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,7 +114,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.FSG.Klassen (Klasse)
 
-/-- § 1 Z 8 und 9 FSG-GV: Gruppe 1 (AM, A1, A2, A, B, BE, F) und Gruppe 2 (C1, C, CE, C1E, D1, D, D1E, DE). -/
+/-- § 1 Z 8 und 9 FSG-GV: Gruppe 1 (AM, A1, A2, A, B, BE, F) und Gruppe 2 (C1, C, CE, C1E, D1, D, D1E, DE).
+    * @key p1/z8, p1/z9 -/
 inductive Gruppe where
   | eins
   | zwei
@@ -109,12 +126,14 @@ def gruppe : Klasse → Gruppe
   | .C1 | .C1E | .C | .CE | .D1 | .D1E | .D | .DE => .zwei
   | .AM | .A1 | .A2 | .A | .B | .BE | .F => .eins
 
-/-- § 1 Z 7 FSG-GV: Mindestdauer der Beobachtungsfahrt in Minuten (30 für Gruppe 1, 45 für Gruppe 2). -/
+/-- § 1 Z 7 FSG-GV: Mindestdauer der Beobachtungsfahrt in Minuten (30 für Gruppe 1, 45 für Gruppe 2).
+    * @key p1/z7/satz1 -/
 def beobachtungsfahrtMinuten : Gruppe → Nat
   | .eins => 30
   | .zwei => 45
 
-/-- § 1 Z 7 FSG-GV: Genügt die Beobachtungsfahrt? Mindestens die Dauer der Gruppe und mindestens vier überquerte ungeregelte Kreuzungen (lit a); die übrigen Inhalte (lit b bis h) sind nicht geprüft. -/
+/-- § 1 Z 7 FSG-GV: Genügt die Beobachtungsfahrt? Mindestens die Dauer der Gruppe und mindestens vier überquerte ungeregelte Kreuzungen (lit a); die übrigen Inhalte (lit b bis h) sind nicht geprüft.
+    * @key p1/z7/satz3, p1/z7/lita -/
 def beobachtungsfahrtGenuegt (g : Gruppe) (minuten kreuzungen : Nat) : Bool :=
   beobachtungsfahrtMinuten g ≤ minuten && 4 ≤ kreuzungen
 
@@ -148,7 +167,8 @@ def Teil.und : Teil → Teil → Teil
   | _, .unterBedingungen => .unterBedingungen
   | .erfuellt, .erfuellt => .erfuellt
 
-/-- § 3 Abs 1 FSG-GV: Die Eignung gilt, wer alle vier Teile erfüllt: Gesundheit (Z 1), Körpergröße (Z 2), Freiheit von Behinderungen (Z 3) und kraftfahrspezifische Leistungsfähigkeit (Z 4). -/
+/-- § 3 Abs 1 FSG-GV: Die Eignung gilt, wer alle vier Teile erfüllt: Gesundheit (Z 1), Körpergröße (Z 2), Freiheit von Behinderungen (Z 3) und kraftfahrspezifische Leistungsfähigkeit (Z 4).
+    * @key p3/abs1/satz1, p3/abs1/z1, p3/abs1/z2, p3/abs1/z3, p3/abs1/z4 -/
 def gesamt (gesundheit groesse behinderungen leistung : Teil) : Teil :=
   gesundheit.und (groesse.und (behinderungen.und leistung))
 
@@ -171,13 +191,15 @@ theorem gesamt_ausgaenge :
     gesamt .erfuellt .offen .erfuellt .unterBedingungen = .offen := by
   decide
 
-/-- § 4 Abs 1: Mindestkörpergröße in cm (155 für Gruppe 1, 160 für Gruppe 2). -/
+/-- § 4 Abs 1: Mindestkörpergröße in cm (155 für Gruppe 1, 160 für Gruppe 2).
+    * @key p4/abs1 -/
 def mindestgroesse : Gruppe → Nat
   | .eins => 155
   | .zwei => 160
 
 /-- § 4: Körpergröße. Erreicht sie das Mindestmaß, ist der Teil erfüllt (Abs 1); sonst nur unter Bedingungen, wenn der Mangel durch Behelfe, Fahrzeuge mit bestimmten Merkmalen oder
-    Ausgleichkraftfahrzeuge ausgeglichen werden kann (Abs 2; Wertung `ausgleichMoeglich`), sonst nicht erfüllt; offen bleibt offen. -/
+    Ausgleichkraftfahrzeuge ausgeglichen werden kann (Abs 2; Wertung `ausgleichMoeglich`), sonst nicht erfüllt; offen bleibt offen.
+    * @key p4/abs2 -/
 def koerpergroesse (g : Gruppe) (cm : Nat) (ausgleichMoeglich : Wertung) : Teil :=
   if mindestgroesse g ≤ cm then .erfuellt
   else match ausgleichMoeglich with
@@ -234,7 +256,8 @@ theorem leistung_teil_faelle :
   decide
 
 /-- § 5 Abs 1: „Hinreichend gesund“ ist, bei wem keine der fünf Krankheiten festgestellt wurde. `ja` heißt hinreichend gesund (keine Krankheit festgestellt), `nein`: mindestens eine festgestellt, `offen`: nicht
-    entschieden. Das `nein` führt nicht von selbst zur Ablehnung (`gesundheitTeil`). -/
+    entschieden. Das `nein` führt nicht von selbst zur Ablehnung (`gesundheitTeil`).
+    * @key p5/abs1 -/
 def hinreichendGesund (b : Befund) : Wertung :=
   nicht (oder (oder (oder b.schwereErkrankung b.nervensystem) (oder b.bewusstseinsstoerung b.psychischeErkrankungOderAbhaengigkeit)) b.augenerkrankung)
 
@@ -257,6 +280,45 @@ theorem hinreichend_gesund_nein_ist_nicht_unbedingt_nein :
     gesundheitTeil { nervensystem := .ja } .unterBedingungen = .unterBedingungen := by
   decide
 
+/-- Die Verdachtsfälle des § 5 Abs 2, nach der Ziffer (und lit) des § 5 Abs 1. -/
+inductive Verdacht5 where
+  /-- Z 1: schwere Allgemein- oder lokale Erkrankung. -/
+  | allgemein
+  /-- Z 2: Nervensystem. -/
+  | nervensystem
+  /-- Z 3: unvorhersehbare Bewusstseinsstörungen. -/
+  | bewusstsein
+  /-- Z 4 ohne lit a und b: schwere psychische Erkrankung. -/
+  | psychisch
+  /-- Z 4 lit a und b: Alkohol- oder andere Abhängigkeit. -/
+  | abhaengigkeit
+  deriving DecidableEq, Repr
+
+/-- Welche Stellungnahmen § 5 Abs 2 bei einem Verdacht verlangt. -/
+structure Verlangt where
+  /-- Fachärztliche Stellungnahme: `ja` zwingend, `offen` nur „gegebenenfalls“. -/
+  facharzt : Wertung
+  /-- Sie hat die kraftfahrspezifische Leistungsfähigkeit mitzubeurteilen. -/
+  leistungMitbeurteilt : Wertung
+  /-- Zusätzlich eine verkehrspsychologische Stellungnahme. -/
+  verkehrspsychologisch : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 2: Bei Z 1 ist gegebenenfalls eine fachärztliche Stellungnahme einzuholen; bei Z 2 bis 4 eine, die die Leistungsfähigkeit mitbeurteilt; bei Abhängigkeiten (Z 4 lit a und b) zusätzlich eine verkehrspsychologische. `offen` heißt: § 5 Abs 2 verlangt es nicht zwingend.
+    * @key p5/abs2/satz1, p5/abs2/satz2 -/
+def stellungnahmenBeiVerdacht : Verdacht5 → Verlangt
+  | .allgemein => ⟨.offen, .offen, .offen⟩
+  | .nervensystem => ⟨.ja, .ja, .offen⟩
+  | .bewusstsein => ⟨.ja, .ja, .offen⟩
+  | .psychisch => ⟨.ja, .ja, .offen⟩
+  | .abhaengigkeit => ⟨.ja, .ja, .ja⟩
+
+/-- § 5 Abs 2: Die fachärztliche Stellungnahme ist bei Z 2 bis 4 zwingend, die verkehrspsychologische nur bei Abhängigkeiten. -/
+theorem fsggv_verdacht_stellungnahmen :
+    stellungnahmenBeiVerdacht .allgemein = ⟨.offen, .offen, .offen⟩ ∧
+    stellungnahmenBeiVerdacht .nervensystem = ⟨.ja, .ja, .offen⟩ ∧
+    stellungnahmenBeiVerdacht .abhaengigkeit = ⟨.ja, .ja, .ja⟩ := by decide
+
 /-- § 6 Abs 1 Z 1, 2 und 7 (Gleichgewicht) und Z 6, 7 (Sehen, Hören): Gibt es eine Behinderung, die kein Gliedmaßendefekt ist? `sehmangel` und `hoermangel` kommen aus `FSGGV/Sehen` und `hoeren`. -/
 def andereBehinderung (b : Befund) (sehmangel hoermangel : Wertung) : Wertung :=
   oder (oder b.koordinationsstoerung b.respiratorischeInsuffizienz) (oder (oder sehmangel hoermangel) b.gleichgewichtsstoerung)
@@ -266,7 +328,8 @@ def gliedmassenmangel (b : Befund) : Wertung :=
   oder b.gliedmassendefekt b.eingeschraenkteBeweglichkeit
 
 /-- § 6 und § 3 Abs 1 Z 3: Der Teil „frei von Behinderungen“. Ohne jede Behinderung erfüllt. Eine andere Behinderung als ein Gliedmaßenmangel macht ihn nicht erfüllt. Ein Gliedmaßenmangel ist, wenn er durch Körperersatzstücke,
-    Behelfe oder bestimmte Fahrzeuge ausgleichbar ist (`ausgleichbar`), nur unter Bedingungen vertretbar (Abs 2: „bedingt oder beschränkt geeignet“), sonst nicht erfüllt. Offene Wertungen führen zu `offen`. -/
+    Behelfe oder bestimmte Fahrzeuge ausgleichbar ist (`ausgleichbar`), nur unter Bedingungen vertretbar (Abs 2: „bedingt oder beschränkt geeignet“), sonst nicht erfüllt. Offene Wertungen führen zu `offen`.
+    * @key p6/abs1, p6/abs2 -/
 def behinderungenTeil (b : Befund) (sehmangel hoermangel ausgleichbar : Wertung) : Teil :=
   match andereBehinderung b sehmangel hoermangel with
   | .ja => .nichtErfuellt
@@ -294,14 +357,16 @@ theorem behinderungen_beispiele :
     behinderungenTeil { } .nein .nein .ja = .offen := by
   decide
 
-/-- § 9: Wird das Hörvermögen ohne Hörbehelf erreicht? Beidohrige Prüfung, Konversationssprache auf mindestens 1 m (Gruppe 1) bzw. 6 m (Gruppe 2); die Entfernung in cm. -/
+/-- § 9: Wird das Hörvermögen ohne Hörbehelf erreicht? Beidohrige Prüfung, Konversationssprache auf mindestens 1 m (Gruppe 1) bzw. 6 m (Gruppe 2); die Entfernung in cm.
+    * @key p9/t1/satz1, p9/z1, p9/z2 -/
 def hoerenErreicht (g : Gruppe) (entfernungCm : Nat) : Bool :=
   match g with
   | .eins => 100 ≤ entfernungCm
   | .zwei => 600 ≤ entfernungCm
 
 /-- § 9: Der Teil Hörvermögen für § 6 Abs 1 Z 7. Erreicht: erfüllt. Nicht erreicht: `offen`, denn § 9 verlangt dann eine fachärztliche Stellungnahme (Tonaudiometrie, Gleichgewichtsprüfung) und
-    erforderlichenfalls eine Beobachtungsfahrt; das Modell entscheidet das nicht. -/
+    erforderlichenfalls eine Beobachtungsfahrt; das Modell entscheidet das nicht.
+    * @key p9/s1/satz1 -/
 def hoeren (g : Gruppe) (entfernungCm : Nat) : Teil :=
   if hoerenErreicht g entfernungCm then .erfuellt else .offen
 
@@ -317,7 +382,8 @@ theorem hoeren_nie_erfuellt_ohne_erreichen (g : Gruppe) (cm : Nat) (h : hoerenEr
   simp [hoeren, h]
 
 /-- § 3 Abs 4: Geübtheit. Besitzer einer Lenkberechtigung, bei denen eine Erkrankung oder Behinderung festgestellt wurde, die die Eignung ausschließen würde, gelten für Gruppe 1 als geeignet, wenn sie in den zwei Jahren vor der
-    Feststellung tatsächlich Kraftfahrzeuge gelenkt haben und ein Ausgleich durch Geübtheit gerechtfertigt ist (Wertung). Für Gruppe 2 gilt die Regel nicht (`nein`). -/
+    Feststellung tatsächlich Kraftfahrzeuge gelenkt haben und ein Ausgleich durch Geübtheit gerechtfertigt ist (Wertung). Für Gruppe 2 gilt die Regel nicht (`nein`).
+    * @key p3/abs4/satz1, p3/abs4/z1, p3/abs4/z2, p3/abs4/s1/satz1 -/
 def geuebtheit (g : Gruppe) (zweiJahreGelenkt : Bool) (ausgleichGerechtfertigt : Wertung) : Wertung :=
   match g with
   | .zwei => .nein

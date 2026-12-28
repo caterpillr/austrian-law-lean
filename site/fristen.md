@@ -126,9 +126,12 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Auto und Kennzeichen:** Verkaufen Sie Ihr Auto, müssen Sie es spätestens am Tag der Übergabe abmelden
   ([§ 43 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277026/NOR40277026.html), [Modell](AustrianLawLean/KFG/Abmeldung.lean)). Sind die Kennzeichentafeln weg, dürfen Sie
   mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Den Verlust müssen Sie sofort anzeigen. Rechnen Sie den Tag des Verlusts mit
-  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Die Zulassungsstelle muss einen
+  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Genauso lange ersetzt die
+  Bestätigung über die Verlustanzeige einen verlorenen Zulassungsschein ([§ 102](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/VorDerFahrt.lean)). Die Zulassungsstelle muss einen
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).
+* **Winterreifen:** Liegt auf der Straße Schnee, Matsch oder Eis, brauchen Sie am Auto von 1. November bis 15. April Winterreifen auf allen Rädern
+  ([§ 102 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/Winterreifen.lean)). Liegt überall Schnee, genügen auch Schneeketten auf zwei Antriebsrädern.
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
@@ -393,6 +396,16 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
   Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
   ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
+* **Prüfung an der Pädagogischen Hochschule:** Hatte eine negativ beurteilte Prüfung einen schweren Mangel, beantragen Sie binnen vier Wochen
+  ab der Bekanntgabe der Note ihre Aufhebung: bei Bekanntgabe am Montag, 11. Jänner 2027, bis Montag, 8. Februar. Die Unterlagen und
+  Protokolle verlangen Sie binnen sechs Monaten ab der Bekanntgabe. Haben Sie die Wiederholung eines Praktikums nicht bestanden, weil Sie ohne
+  eigenes Verschulden gefehlt haben, beantragen Sie mit Nachweisen binnen zwei Wochen ab der Beurteilung eine weitere Wiederholung
+  ([§ 43a HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232425/NOR40232425.html), [§ 44](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232442/NOR40232442.html), [Modell](AustrianLawLean/HG/Pruefungen.lean)).
+* **Studienbeitrag und Beurlaubung an der Pädagogischen Hochschule:** Die Beurlaubung beantragen Sie bis zum Beginn des Semesters, für das
+  Sommersemester 2027 bis Montag, 1. März; bei Krankheit, Schwangerschaft, Betreuungspflichten oder Behinderung, die unvorhergesehen und
+  unabwendbar eintreten, auch noch während des Semesters. Den Erlass des Studienbeitrags beantragen Sie vor Beginn des Semesters, für das
+  Sommersemester 2027 bis Sonntag, 28. Februar, für das Wintersemester bis 30. September, wenn die Hochschule nichts anderes regelt
+  ([§ 58 HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232444/NOR40232444.html), [§ 4 Studienbeitragsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html), [Modell](AustrianLawLean/HG/Beitrag.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen

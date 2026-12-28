@@ -93,6 +93,9 @@ Parameter; ob eines wirksam ist, entscheidet die Behörde.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10005770/p5/abs1a: hohe Geldstrafen, bei denen die Vermutung nicht gilt.
+* @nicht-modelliert 10005770/p5/abs2: Irrtum über eine Vorschrift.
+* @nicht-modelliert 10011384/p103/abs1/z3/litc: Überlassen von Feuerwehrfahrzeugen.
 * Die Pflichten nach Abs 1 Z 2 lit a bis d (Verbandzeug, Warneinrichtung, Warntafel, Unterlegkeil) im
   Einzelnen, das Vermieten von Omnibussen und Lastkraftwagen (Abs 1 Z 4 und 5), die Dienstgeberpflichten
   (Abs 3), Fahrtschreiber und Aufbewahrung der Schaublätter (Abs 4, zwei Jahre), Omnibusprüfung
@@ -137,7 +140,13 @@ inductive Fahrzeug where
 /-- § 103 Abs 1 Z 3 lit a und b KFG: Darf der Zulassungsbesitzer dieser Person das Lenken überlassen?
     Lit a: Lenkberechtigung samt Mindestalter oder einer der Ersatznachweise, und kein Lenkverbot.
     Lit b: Mopedausweis oder Mindestalter, und kein ausdrückliches Verbot der Behörde (die Fassung
-    „aa) oder bb) und cc)“ liest das Modell als: (aa oder bb) und cc)). -/
+    „aa) oder bb) und cc)“ liest das Modell als: (aa oder bb) und cc)).
+    * @key 10011384/p103/abs1/z3/satz1
+    * @key 10011384/p103/abs1/z3/lita
+    * @key 10011384/p103/abs1/z3/litb/satz1
+    * @key 10011384/p103/abs1/z3/litb/litaa
+    * @key 10011384/p103/abs1/z3/litb/litbb
+    * @key 10011384/p103/abs1/z3/litb/litcc -/
 def ueberlassenErlaubt (f : Fahrzeug) (l : Lenker) : Bool :=
   match f with
   | .mitLenkberechtigung => (l.lenkberechtigung || l.ersatznachweis) && !l.lenkverbot
@@ -174,7 +183,8 @@ def imWinterzeitraum (monat tag : Nat) : Bool :=
 
 /-- § 103 Abs 1 Z 2 lit e KFG: Muss der Zulassungsbesitzer an diesem Tag Winterreifen und
     Schneeketten bereitstellen? Nur für Fahrzeuge, die § 102 Abs 8a erster Satz oder Abs 9 erfasst
-    (`erfasst`, Parameter). -/
+    (`erfasst`, Parameter).
+    * @key 10011384/p103/abs1/z2/lite -/
 def winterausruestungPflicht (erfasst : Bool) (monat tag : Nat) : Bool :=
   erfasst && imWinterzeitraum monat tag
 
@@ -221,7 +231,11 @@ structure Lage where
 
 /-- § 103 Abs 9 KFG, in der Reihenfolge lit b, lit c, lit a. Lit a gilt nicht, wenn der
     Zulassungsbesitzer das Mindestalter erreicht hat und seine Geschäftsfähigkeit nicht auch aus
-    anderen Gründen beschränkt ist. -/
+    anderen Gründen beschränkt ist.
+    * @key 10011384/p103/abs9/satz1
+    * @key 10011384/p103/abs9/lita
+    * @key 10011384/p103/abs9/litb
+    * @key 10011384/p103/abs9/litc -/
 def pflichtiger (l : Lage) : Pflichtiger :=
   if l.gestorben then .nachlassvertreter
   else if l.aufgeloest then .abwickler
@@ -265,7 +279,11 @@ structure Nachweis where
   deriving DecidableEq, Repr
 
 /-- Rechtsprechung (VwGH Ra 2026/02/0033): Nur ein glaubhaft gemachtes wirksames Kontrollsystem
-    entlastet den Zulassungsbesitzer von der Verantwortung für einen Verstoß gegen § 103 Abs 1 Z 1. -/
+    entlastet den Zulassungsbesitzer von der Verantwortung für einen Verstoß gegen § 103 Abs 1 Z 1.
+    * @key 10011384/p103/abs1/satz1
+    * @key 10011384/p103/abs1/z1
+    * @key 10005770/p5/abs1/satz1
+    * @key 10005770/p5/abs1/satz2 -/
 def entlastet (n : Nachweis) : Bool := n.kontrollsystem
 
 /-- Gegenprobe: eine weite Lesart von § 5 Abs 1 VStG, nach der jede glaubhaft gemachte Sorgfaltsmaßnahme
