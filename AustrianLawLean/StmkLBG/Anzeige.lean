@@ -218,7 +218,7 @@ def behandlungsscheinGenuegt (stichtag : Datum) (grundkrankheitSamtVerlauf unmit
       alleErforderlichen)
 
 /-- § 7 Abs 2: Darf von der Beschau an der entkleideten Leiche abgesehen werden? Beide Zweifelsfreiheiten sind verlangt;
-‚kann‘ lässt darüber hinaus Ermessen.
+‚kann‘ lässt darüber hinaus Ermessen. `ja` heißt nur: Abs 2 steht nicht entgegen.
 @key 20000024/p7/abs2 -/
 def beschauBekleidetZulaessig (stichtag : Datum) (todZweifelsfrei ursacheZweifelsfrei : Wertung) : Option Wertung :=
   ab inKraft stichtag (Wertung.und todZweifelsfrei ursacheZweifelsfrei)
@@ -240,7 +240,8 @@ theorem protokoll_zehn_jahre :
 
 /-- § 10 Abs 1: Ist das Protokoll richtig geführt? `datenEingetragen`: die Daten des Totenbeschauscheines sind sogleich
 eingetragen; `organEntnommen`: Organe oder Organteile wurden zur Transplantation entnommen; `organVermerkt`.
-@key 20000024/p10/abs1 -/
+@key 20000024/p10/abs1
+Nur Abs 1: Die Form nach Abs 2 Satz 1 (je Gemeinde gesondert, amtliches Formblatt) ist nicht geprüft. -/
 def protokollRegelgerecht (stichtag : Datum) (datenEingetragen organEntnommen organVermerkt : Bool) : Option Bool :=
   ab inKraft stichtag (datenEingetragen && (!organEntnommen || organVermerkt))
 
@@ -258,6 +259,7 @@ def drucksortenKosten (stichtag : Datum) (sterbeortFeststeht : Bool) : Option Ko
 
 /-- § 11 Abs 3: Ist das Totenbeschaupapier formgerecht? `vonBestatterAusgefuellt` mit `nachAngaben`: nach Angaben der
 Totenbeschauerin; `eigenhaendig`: eigenhändig unterschrieben. Ausgefüllt ohne Angaben ist nicht vorgesehen (`offen`).
+Nur Abs 3: Die durch Verordnung festgesetzte Form (Abs 1) ist nicht geprüft.
 @key 20000024/p11/abs3 -/
 def papierFormgerecht (stichtag : Datum) (vonBestatterAusgefuellt nachAngaben eigenhaendig : Bool) : Option Wertung :=
   ab inKraft stichtag <|

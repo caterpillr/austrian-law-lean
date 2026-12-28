@@ -16,12 +16,12 @@ namespace AustrianLawLean.Fragen.BestattungStmkKtnRest
 
 /-- **Frage:** Bei einer Totgeburt in der Steiermark hat schon jemand anderer angezeigt. Muss die beigezogene Hebamme trotzdem
 anzeigen?
-**Antwort:** Ja, die beigezogene Ärztin, der Arzt oder die Hebamme muss anzeigen, ohne Rücksicht auf andere Anzeigen. -/
+**Antwort:** Ja, in der Steiermark muss die beigezogene Ärztin, der Arzt oder die Hebamme anzeigen. Andere Anzeigen ändern daran nichts. -/
 theorem frage_stmk_totgeburt :
     AustrianLawLean.StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true := by decide
 
 /-- **Frage:** Darf ein Verstorbener in der Steiermark in einem Metallsarg in ein Erdgrab?
-**Antwort:** Nein, für die Beerdigung sind dicht schließende Särge aus Holz oder gleichwertigem verrottbarem Material
+**Antwort:** Nein, in der Steiermark sind für die Beerdigung dicht schließende Särge aus Holz oder gleichwertigem verrottbarem Material
 vorgesehen. In der Gruft ist der Metallsarg dagegen richtig. -/
 theorem frage_stmk_metallsarg :
     AustrianLawLean.StmkLBG.Ueberfuehrung.sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja .ja = some .nein ∧
@@ -29,22 +29,22 @@ theorem frage_stmk_metallsarg :
   decide
 
 /-- **Frage:** Und in Kärnten: Darf der Metallsarg in ein Erdgrab?
-**Antwort:** Ja, wenn er dicht schließt, den Zerfall nicht behindert und ungefährlich ist. In Kärnten sind für Erdgräber
+**Antwort:** Ja, in Kärnten darf er das, wenn er dicht schließt, den Zerfall nicht behindert und ungefährlich ist. Dort sind für Erdgräber
 Särge aus Holz, Metall oder gleichwertigem verrottbarem Material vorgesehen. -/
 theorem frage_ktn_metallsarg :
     AustrianLawLean.KtnBStG.Anlagen.sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .metall true true .offen .ja = some .ja := by decide
 
 /-- **Frage:** Ihre Familie will in Kärnten einen Angehörigen in der eigenen Familiengruft bestatten. Gehört eine Cousine
 ersten Grades zum Kreis der Familie?
-**Antwort:** Ja, sie ist im vierten Grad der Seitenlinie verwandt, und die Aufzählung reicht bis zum vierten Grad. Ein
-Verwandter fünften Grades ist nicht genannt; ob er trotzdem zählt, ist offen. Für die Bestattung selbst zählen außerdem der in
-der Bewilligung der Anlage festgelegte Personenkreis und eine eigene Bewilligung der Beisetzung. -/
+**Antwort:** Ja, in Kärnten gehört sie dazu. Sie ist im vierten Grad der Seitenlinie verwandt, und so weit reicht die Aufzählung. Ein
+Verwandter fünften Grades ist nicht genannt; ob er trotzdem zählt, ist offen. Für die Bestattung brauchen Sie außerdem die
+Bewilligung der Beisetzung und den in der Bewilligung der Gruft genannten Personenkreis. -/
 theorem frage_ktn_familie :
     AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 4) = some .ja ∧
     AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 5) = some .offen := by decide
 
 /-- **Frage:** Darf man in Kärnten eine Urne bei Ihnen zu Hause abgeben?
-**Antwort:** Nein, nicht allein deshalb. In Kärnten darf sie nur an den Rechtsträger einer Bestattungsanlage, an ein
+**Antwort:** Nein. In Kärnten darf die Urne nur an den Rechtsträger einer Bestattungsanlage, an ein
 befugtes Bestattungsunternehmen oder, bei einer Beisetzung außerhalb Kärntens, an eine Person mit vergleichbarer
 behördlicher Bewilligung ausgefolgt werden. -/
 theorem frage_ktn_urne :
@@ -52,7 +52,7 @@ theorem frage_ktn_urne :
 
 /-- **Frage:** Ein Friedhof in Kärnten wurde 2019 noch vor dem 1. August aufgelassen, die letzte Erdbestattung war 2010. Musste
 der Bürgermeister die Umbettung anordnen?
-**Antwort:** Ja, nach dem damaligen Kärntner Recht. Bei Auflassungen seit dem 1. August 2019 muss in Kärnten zuerst der
+**Antwort:** Ja, das musste er nach dem damaligen Kärntner Recht. Bei Auflassungen seit dem 1. August 2019 muss in Kärnten zuerst der
 Betreiber selbst Leichenreste und Urnen in eine andere Anlage bringen; tut er das nicht, trägt es ihm der Bürgermeister auf. -/
 theorem frage_ktn_umbettung_alt :
     AustrianLawLean.KtnBStG.Anlagen.umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧

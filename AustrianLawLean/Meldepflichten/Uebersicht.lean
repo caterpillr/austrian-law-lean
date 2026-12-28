@@ -82,6 +82,8 @@ import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.KtnBStG.Anzeige
+import AustrianLawLean.KtnBStG.Totenbeschau
+import AustrianLawLean.StmkLBG.Totenbeschau
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -467,9 +469,20 @@ theorem tod_bgld_grabarbeit :
 theorem tod_stmk :
     StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt (fun _ => true) .anstaltsleitung = some .ja ∧ StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => true) (.stufe .angehoerigeImHaushalt) = some .ja := by decide
 
-/-- § 1 K-BStG (Kärnten): beim Bürgermeister des Sterbeorts, sonst des Fundorts. -/
+/-- §§ 1 und 2 K-BStG (Kärnten): beim Bürgermeister des Sterbeorts, sonst des Fundorts; zuerst die Angehörigen, in einer Anstalt die Leitung. -/
 theorem tod_ktn :
-    KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort := by decide
+    KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ false (fun _ => true) = some (.gruppe .angehoerige) ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ true (fun _ => true) = some .leitung := by decide
+
+/-- § 4 Abs 4 StLBG (Steiermark): Bei Tot- und Fehlgeburten zeigt die beigezogene Ärztin, der Arzt oder die Hebamme an. -/
+theorem tod_stmk_totgeburt :
+    StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true := by decide
+
+/-- § 25 StLBG (Steiermark): Die Überführung wird angezeigt; enterdigt oder ins Ausland braucht sie eine Bewilligung. -/
+theorem tod_stmk_ueberfuehrung :
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false false = some ⟨true, false, false, false⟩ ∧
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false true = some ⟨false, false, true, false⟩ := by decide
 
 /-! ## Fund, Schenkung, Verlust -/
 

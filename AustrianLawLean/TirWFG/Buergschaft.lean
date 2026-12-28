@@ -45,7 +45,8 @@ Zivilrechtsregel, nicht nach dem AVG.
   ob sich ein Ende am Wochenende verschiebt, ist offen.
   Der Tag der Fälligkeit des Rückstands ist der Bezugstag (**Lesart**).
 * **„seit dem Eintritt der Vollstreckbarkeit sechs Monate verstrichen“:** am Tag sechs Monate danach noch nicht, erst am folgenden. Ein bloßer
-  Zeitablauf, ein Wochenende verschiebt nichts. Gegenlesart: Verschiebung nach § 903 ABGB.
+  Zeitablauf würde nichts verschieben; Gegenlesart: Verschiebung nach § 903 ABGB. Weil an der Frist eine Zahlung hängt, ist
+  an einem freien Fristende bis zum nächsten Werktag `offen`.
 * **Absehen vom Exekutionstitel:** „kann“ lässt die übrigen Voraussetzungen unberührt; ohne Titel gibt es keine Vollstreckbarkeit, aus der die
   sechs Monate laufen könnten. Das Modell antwortet dann `offen`.
 
@@ -98,21 +99,26 @@ structure Verlangen where
   bedingungenErfuellt : Bool
 
 /-- § 12 Abs 3: Darf nach den Voraussetzungen der Bürgschaft am Tag `stichtag` gezahlt werden? `ja` heißt: die drei Voraussetzungen sind erfüllt.
+    Endet die Frist von sechs Monaten auf einen Samstag, Sonntag oder Feiertag, ist bis zum nächsten Werktag `offen`.
     @key 20000205/p12/abs3 -/
-def zahlungNachBedingung (stichtag : Datum) (v : Verlangen) : Option Wertung :=
+def zahlungNachBedingung (k : Fristkalender) (stichtag : Datum) (v : Verlangen) : Option Wertung :=
   if Datum.lt stichtag fassung12 then none
   else some <|
     if !v.bedingungenErfuellt then .nein
     else
       match v.vollstreckbarSeit with
       | some t =>
-        if Datum.lt (Datum.plusMonate t 6) stichtag then .ja else if v.vomTitelAbgesehen then .offen else .nein
+        let e := Ende.aus (Datum.toTag (Datum.plusMonate t 6)) (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate t 6))).spaet
+        if decide (e.spaet < Datum.toTag stichtag) then .ja
+        else if v.vomTitelAbgesehen then .offen
+        else if decide (e.frueh < Datum.toTag stichtag) then .offen else .nein
       | none => if v.vomTitelAbgesehen then .offen else .nein
 
-/-- § 12 Abs 1 Satz 1 und 2: Entspricht der zu verbürgende Kapitalmarktkredit dem § 6 Abs 5? `none`, wenn es kein Kapitalmarktkredit ist (dazu
+/-- § 12 Abs 1 Satz 2: Entspricht der zu verbürgende Kapitalmarktkredit dem § 6 Abs 5? `true` heißt nur das; die Höchstgrenze
+    nach Abs 2 (förderbarer Kreditbetrag) ist nicht geprüft. `none`, wenn es kein Kapitalmarktkredit ist (dazu
     sagt Abs 1 nichts) oder `Kreditbedingungen.kreditZulaessig` keine Antwort gibt.
     @key 20000205/p12/abs1 -/
-def kreditBuergschaftsfaehig (stichtag : Datum) (kapitalmarktkredit : Bool) (k : Kreditbedingungen.Kredit) : Option Bool :=
+def buergschaftKreditbedingung (stichtag : Datum) (kapitalmarktkredit : Bool) (k : Kreditbedingungen.Kredit) : Option Bool :=
   if !kapitalmarktkredit then none else Kreditbedingungen.kreditZulaessig stichtag k
 
 /-- Die Sicherstellung des Förderungskredits (§ 22 Abs 1 und 5). -/
@@ -185,12 +191,27 @@ def musterVerlangen : Verlangen :=
   { vollstreckbarSeit := some ⟨2026, 3, 10⟩, vomTitelAbgesehen := false, bedingungenErfuellt := true }
 
 theorem sechs_monate_grenze :
-    zahlungNachBedingung ⟨2026, 9, 10⟩ musterVerlangen = some .nein ∧
-    zahlungNachBedingung ⟨2026, 9, 11⟩ musterVerlangen = some .ja ∧
-    zahlungNachBedingung heute2026 { musterVerlangen with bedingungenErfuellt := false } = some .nein ∧
-    zahlungNachBedingung heute2026 { musterVerlangen with vollstreckbarSeit := none } = some .nein ∧
-    zahlungNachBedingung heute2026 { musterVerlangen with vollstreckbarSeit := none, vomTitelAbgesehen := true } = some .offen := by
-  decide
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 10⟩ musterVerlangen = some .nein ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 11⟩ musterVerlangen = some .ja ∧
+    zahlungNachBedingung kalender2026 heute2026 { musterVerlangen with bedingungenErfuellt := false } = some .nein ∧
+    zahlungNachBedingung kalender2026 heute2026 { musterVerlangen with vollstreckbarSeit := none } = some .nein ∧
+    zahlungNachBedingung kalender2026 heute2026 { musterVerlangen with vollstreckbarSeit := none, vomTitelAbgesehen := true } = some .offen ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 10⟩ { musterVerlangen with vomTitelAbgesehen := true } = some .offen ∧
+    zahlungNachBedingung kalender2026 ⟨2012, 6, 30⟩ musterVerlangen = none ∧
+    zahlungNachBedingung kalender2026 ⟨2012, 7, 1⟩ musterVerlangen = some .nein := by
+  decide +kernel
+
+/-- Fristende am Samstag (12. September 2026), am Sonntag und Feiertag (1. November 2026) und an einem Feiertag am Dienstag
+    (8. Dezember 2026): bis zum nächsten Werktag `offen`, danach `ja`. -/
+theorem sechs_monate_freier_tag :
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 12⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 3, 12⟩ } = some .nein ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 14⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 3, 12⟩ } = some .offen ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 9, 15⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 3, 12⟩ } = some .ja ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 11, 2⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 5, 1⟩ } = some .offen ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 11, 3⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 5, 1⟩ } = some .ja ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 12, 9⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 6, 8⟩ } = some .offen ∧
+    zahlungNachBedingung kalender2026 ⟨2026, 12, 10⟩ { musterVerlangen with vollstreckbarSeit := some ⟨2026, 6, 8⟩ } = some .ja := by
+  decide +kernel
 
 theorem sicherstellung_beispiele :
     sicherstellungZulaessig heute2026 true false .pfandrecht .offen = some .ja ∧
@@ -200,8 +221,8 @@ theorem sicherstellung_beispiele :
     sicherstellungZulaessig heute2026 false false .andere .ja = some .ja ∧
     sicherstellungZulaessig heute2026 false false .pfandrecht .ja = some .offen ∧
     vorrangEinraeumbar heute2026 .ja .ja = some .ja ∧ vorrangEinraeumbar heute2026 .ja .nein = some .nein ∧
-    kreditBuergschaftsfaehig heute2026 true Kreditbedingungen.musterKredit = some true ∧
-    kreditBuergschaftsfaehig heute2026 false Kreditbedingungen.musterKredit = none := by decide
+    buergschaftKreditbedingung heute2026 true Kreditbedingungen.musterKredit = some true ∧
+    buergschaftKreditbedingung heute2026 false Kreditbedingungen.musterKredit = none := by decide
 
 theorem anteil_und_entfall :
     anteilspfandRechtzeitig heute2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some true ∧

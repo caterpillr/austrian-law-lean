@@ -107,7 +107,7 @@ inductive Zweck where
 /-- § 19 Abs 2 bis 4: Darf dieser Sarg verwendet werden? `dicht`: dichtschließend; `zerfallNichtBehindert`: behindert den
 Zerfall nicht; `gleichwertigVerrottbar` (nur für `anderesMaterial` in der Erde): gleichwertig und nachweislich zur Gänze
 verrottbar; `brennbarGleichwertig` (nur für anderes Material bei Feuerbestattung); `beigabenBrennbar` (nur
-Feuerbestattung): Sargeinlagen und Sargbeigaben erfüllen dieselbe Anforderung.
+Feuerbestattung): Sargeinlagen und Sargbeigaben erfüllen dieselbe Anforderung. `ja` heißt nur: diese Bestimmung steht nicht entgegen.
 @key 20000024/p19/abs2/satz1
 @key 20000024/p19/abs3
 @key 20000024/p19/abs4 -/
@@ -135,7 +135,7 @@ def ohneSargZulaessig (stichtag : Datum) (arealFreigegeben hygieneErfuellt sargB
 
 /-! ## § 20: Thanatopraxie -/
 
-/-- § 20 Satz 1: Darf Thanatopraxie durchgeführt werden?
+/-- § 20 Satz 1: Darf Thanatopraxie durchgeführt werden? „darf nur“ nennt Bedingungen: `ja` heißt nur: diese Bestimmung steht nicht entgegen.
 @key 20000024/p20/t1/satz1 -/
 def thanatopraxieZulaessig (stichtag : Datum) (berechtigtePerson geeigneterRaum : Wertung) : Option Wertung :=
   ab inKraft stichtag (Wertung.und berechtigtePerson geeigneterRaum)
@@ -156,6 +156,7 @@ def thanatopraxiePflichtenErfuellt (stichtag : Datum) (durchgefuehrt protokollGe
 
 /-- § 22 Abs 1 und 2: Darf die Leiche eingeäschert werden? `bewilligteAnlage`: in einer behördlich bewilligten Anlage;
 `scheinVorher`: der amtliche Totenbeschauschein wurde vorher beigebracht.
+`true` heißt nur: Abs 1 und 2 stehen nicht entgegen.
 @key 20000024/p22/abs1
 @key 20000024/p22/abs2 -/
 def einaescherungZulaessig (stichtag : Datum) (bewilligteAnlage scheinVorher : Bool) : Option Bool :=
@@ -209,7 +210,8 @@ def unternehmenVerantwortet (stichtag : Datum) (bewilligungNachParagraph25Noetig
   ab inKraft stichtag (Wertung.und (Wertung.ofBool (!bewilligungNachParagraph25Noetig)) massnahmenNoetig)
 
 /-- § 27: Darf die Überführung so durchgeführt werden? `geschlossenerSarg`; `durchBestattungsunternehmen`;
-`fahrzeugEntspricht`: den Anforderungen der Verordnung.
+`fahrzeugEntspricht`: den Anforderungen der Verordnung. `true` heißt nur: § 27 steht nicht entgegen; die Anzeige oder
+Bewilligung nach § 25 ist nicht geprüft.
 @key 20000024/p27/abs1
 @key 20000024/p27/abs2/satz1 -/
 def durchfuehrungZulaessig (stichtag : Datum) (geschlossenerSarg durchBestattungsunternehmen fahrzeugEntspricht : Bool) :

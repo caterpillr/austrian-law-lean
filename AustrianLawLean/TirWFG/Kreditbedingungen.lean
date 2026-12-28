@@ -209,9 +209,8 @@ def kreditZulaessig (stichtag : Datum) (k : Kredit) : Option Bool :=
       let z2bis4 := k.zinsenDekursiv && decide (s ≤ hoechstsatz e) && k.anpassungVereinbart
       if k.zinsenlos then (if z2bis4 then some true else none) else some (z1 k && z2bis4)
 
-/-- § 6 Abs 4: Ohne gesicherte Finanzierung darf nicht gefördert werden.
-    @key 20000205/p6/abs4 -/
-def abs4Erfuellt (stichtag : Datum) (finanzierungGesichert : Bool) : Option Bool := ab fassung6 stichtag finanzierungGesichert
+/- @nicht-modelliert 20000205/p6/abs4: Ohne gesicherte Finanzierung darf nicht gefördert werden; ob sie gesichert ist, hängt am
+Einzelfall, eine eigene Rechenregel enthält der Absatz nicht. -/
 
 /-! ## § 23 Abs 3 und 4: Teilkündigung und Zins nach der Kündigung -/
 
@@ -335,7 +334,7 @@ theorem neubau_grenzen :
 theorem teilkuendigung_und_termine :
     teilbetrag 10000000 25 100 = some 2500000 ∧ teilbetrag 100 101 100 = none ∧
     anpassungstermin ⟨2026, 4, 1⟩ = true ∧ anpassungstermin ⟨2026, 4, 2⟩ = false ∧ anpassungstermin ⟨2026, 3, 1⟩ = false ∧
-    zinsNachKuendigungHoechstens heute2026 2100 = some 3850 ∧ abs4Erfuellt heute2026 false = some false := by decide +kernel
+    zinsNachKuendigungHoechstens heute2026 2100 = some 3850 := by decide +kernel
 
 /-- § 32: 20 Jahre (Eigenmittelersatzdarlehen 10) als Untergrenze der Verkürzung und 6 % als Obergrenze. -/
 theorem neufestlegung_grenzen :

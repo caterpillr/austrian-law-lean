@@ -45,7 +45,7 @@ fragt nach dem Tag der Errichtung bzw. Einbringung und lässt anhängige Verfahr
 * § 36 Abs 1 Satz 2: ‚Voraussetzungen‘ des Abs 3 Satz 1 sind die dort aufgezählten Regelungsinhalte; die Klammer mit den
   Gräberarten ist beispielhaft (‚etc.‘).
 * § 37: Sind die Bedingungen nicht erfüllt, verbietet § 37 einen Ausschluss nicht; ob er sonst zulässig ist, sagt er nicht.
-* § 39: ‚sinngemäß‘; was nicht passt (etwa Familiengrab ohne Gräber), lässt das Modell als `offen`.
+* § 39: ‚sinngemäß‘; was nicht passt (etwa Familiengrab ohne Gräber), ist nicht modelliert.
 * § 40 Abs 1: ‚möglichst nahe‘ ist nicht modelliert.
 
 ## Befunde
@@ -143,10 +143,8 @@ def ausschlussVerboten (stichtag : Datum) (konfessionell andersglaeubig familien
 
 /-! ## § 39: andere Bestattungsanlagen -/
 
-/-- § 39: Gelten §§ 36 bis 38 sinngemäß für diese Anlage? `passend`: die Vorschrift passt auf die Anlage (Wertung).
-@key 20000024/p39 -/
-def sinngemaess (stichtag : Datum) (andereBestattungsanlage : Bool) (passend : Wertung) : Option Wertung :=
-  if andereBestattungsanlage then ab inKraft stichtag passend else none
+/- @nicht-modelliert 20000024/p39: §§ 36 bis 38 gelten sinngemäß für andere Bestattungsanlagen; ob eine Vorschrift auf die
+Anlage passt, ist eine Frage des Einzelfalls. -/
 
 /-! ## § 40: Aufbahrungshalle -/
 
@@ -219,8 +217,6 @@ example : kundgemacht ⟨2026, 3, 1⟩ true true true = some true ∧ kundgemach
 example : ausschlussVerboten ⟨2026, 3, 1⟩ true true true true true = some true ∧
     ausschlussVerboten ⟨2026, 3, 1⟩ true true false true false = some false ∧
     ausschlussVerboten ⟨2026, 3, 1⟩ true true false false true = some false := by decide
-example : sinngemaess ⟨2026, 3, 1⟩ true .ja = some .ja ∧ sinngemaess ⟨2026, 3, 1⟩ true .offen = some .offen ∧
-    sinngemaess ⟨2026, 3, 1⟩ false .ja = none := by decide
 example : errichtungspflicht ⟨2026, 3, 1⟩ true false = some true ∧ errichtungspflicht ⟨2026, 3, 1⟩ true true = some false ∧
     errichtungspflicht ⟨2026, 3, 1⟩ false false = some false := by decide
 example : obduktionsraumVorzusehen ⟨2026, 3, 1⟩ false = some true ∧ obduktionsraumVorzusehen ⟨2026, 3, 1⟩ true = some false := by
