@@ -52,7 +52,8 @@ Funktionen `offen` oder `none` (ältere Fassungen nicht gelesen).
 
 ## Nicht modelliert
 
-* § 43 Abs 1 und 2 Satz 2 (Verordnung; Kostenzuschuss für Qualifizierungsmaßnahmen künftiger Pflegepersonen).
+* § 43 Abs 1 und 2 Satz 2 (Verordnung; Kostenzuschuss für Qualifizierungsmaßnahmen künftiger Pflegepersonen) und Abs 3 Satz 2
+  (sinngemäße Geltung des § 34).
 * § 41 (Kostentragung zwischen Land und Stadt Graz nach dem StSPLFG).
 * Gebühren nach Bundesrecht (§ 45 befreit nur von landesrechtlichen Abgaben).
 -/
@@ -107,7 +108,8 @@ structure Antrag where
   eingebracht : Option Datum
 
 /-- § 43 Abs 2 und 4: Kann für den Zeitraum am Tag `tag` ein Zuschuss gewährt werden? Ohne Antrag, ohne Berechtigung, ohne
-Erwartung der Eigenständigkeit oder vor dem Antrag nein; sonst Ermessen (`offen`). -/
+Erwartung der Eigenständigkeit oder vor dem Antrag nein; sonst Ermessen (`offen`). Nur für den Zuschuss nach Satz 1, nicht für
+Qualifizierungsmaßnahmen künftiger Pflegepersonen (Satz 2). -/
 def zuschussMoeglich (tag : Datum) (a : Antrag) : Wertung :=
   if Datum.lt tag ⟨2017, 12, 19⟩ then .offen
   else match a.eingebracht with
@@ -117,7 +119,8 @@ def zuschussMoeglich (tag : Datum) (a : Antrag) : Wertung :=
       else Wertung.und a.eigenstaendigkeitErwartet .offen
 
 /-- § 43 Abs 3: Höchstbetrag des Zuschusses für frühere Pflegepersonen, denen das Gericht das Erziehungsrecht übertragen hat
-(Kind war in voller Erziehung bei ihnen): das durch Verordnung festgelegte Pflegekindergeld. Ein höherer Betrag wird gedeckelt.
+(Kind war in voller Erziehung bei ihnen): das durch Verordnung festgelegte Pflegekindergeld, beide Beträge für denselben
+Zeitraum wie dieses. Ein höherer Betrag wird gedeckelt.
 `none` vor dem 1. 8. 2023. -/
 def zuschussHoechstens (tag : Datum) (pflegekindergeldCent betragCent : Nat) : Option Nat :=
   if Datum.lt tag ⟨2023, 8, 1⟩ then none else some (min betragCent pflegekindergeldCent)

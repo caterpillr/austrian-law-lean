@@ -38,8 +38,9 @@ denn, wichtige Gründe sprechen dagegen.“
 
 ## Lesarten
 
-* **Hauptwohnsitz geht vor.** Besteht ein Hauptwohnsitz, zählt der gewöhnliche Aufenthalt nicht, auch wenn er in der
-  Steiermark liegt („mangels eines solchen“). Der Wortlaut nennt mehrere Personen (Eltern, Kinder, junge Erwachsene); das
+* **Hauptwohnsitz und gewöhnlicher Aufenthalt.** „Mangels eines solchen“ kann heißen: Jeder Hauptwohnsitz verdrängt den
+  gewöhnlichen Aufenthalt, oder nur ein Hauptwohnsitz in der Steiermark. `wohnsitzErfuellt` lässt den Fall `offen`; die
+  Bezirksfunktionen nennen dann keinen Bezirk (`none`, außer der Handlungsbezirk bei Gefahr im Verzug). Der Wortlaut nennt mehrere Personen (Eltern, Kinder, junge Erwachsene); das
   Modell prüft eine Person, auf deren Wohnsitz es im Einzelfall ankommt (Eingabe).
 * **Gefahr im Verzug (§ 4 Abs 1).** Dann genügt der tatsächliche Aufenthalt in der Steiermark, auch bei Hauptwohnsitz anderswo.
 
@@ -54,7 +55,7 @@ Beide Paragraphen seit 31. 12. 2013 (Stammfassung; § 51 Abs 1). Vor diesem Tag 
 * Welche Gründe ‚wichtig‘ sind (§ 4 Abs 2, § 6 Abs 5): Wertung.
 -/
 
--- Modultabelle: §§ 4, 6 StKJHG | `stkjhg_hauptwohnsitz_verdraengt_aufenthalt`, `stkjhg_gefahr_genuegt_aufenthalt`
+-- Modultabelle: §§ 4, 6 StKJHG | `stkjhg_ohne_bezug_nein`, `stkjhg_gefahr_genuegt_aufenthalt`
 
 namespace AustrianLawLean.StKJHG.Zustaendigkeit
 
@@ -78,11 +79,14 @@ Aufenthalt. -/
 def massgebenderBezirk (w : Wohnlage) : Option Nat :=
   if w.hatHauptwohnsitz then w.hauptwohnsitzBezirk else w.gewoehnlicherAufenthaltBezirk
 
-/-- § 4 Abs 1: Ist die Voraussetzung des Wohnsitzes in der Steiermark erfüllt? Bei Gefahr im Verzug zählt der Aufenthalt; ein
-in der Steiermark liegender maßgebender Wohnsitz bleibt genügend. `none` vor dem 31. 12. 2013. -/
-def wohnsitzErfuellt (stichtag : Datum) (gefahrImVerzug : Bool) (w : Wohnlage) : Option Bool :=
-  if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
-  else some ((massgebenderBezirk w).isSome || (gefahrImVerzug && w.aufenthaltBezirk.isSome))
+/-- § 4 Abs 1: Ist die Voraussetzung des Wohnsitzes in der Steiermark erfüllt? Liegt der maßgebende Wohnsitz in der
+Steiermark, ja; bei Gefahr im Verzug auch bei bloßem Aufenthalt. Hauptwohnsitz anderswo mit gewöhnlichem Aufenthalt in der
+Steiermark ist ohne Gefahr `offen` (siehe Lesarten). `offen` auch vor dem 31. 12. 2013. -/
+def wohnsitzErfuellt (stichtag : Datum) (gefahrImVerzug : Bool) (w : Wohnlage) : Wertung :=
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
+  else if (massgebenderBezirk w).isSome || (gefahrImVerzug && w.aufenthaltBezirk.isSome) then .ja
+  else if w.hatHauptwohnsitz && w.gewoehnlicherAufenthaltBezirk.isSome then .offen
+  else .nein
 
 /-- § 4 Abs 2: Werden Leistungen trotz Unterbringung außerhalb der Steiermark (anderes Bundesland oder Ausland) im Rahmen der
 vollen Erziehung gewährt? Ja, außer wichtige Gründe sprechen dagegen. Ohne volle Erziehung sagt Abs 2 nichts: `offen`. -/
@@ -112,27 +116,31 @@ def eignungsBezirk (stichtag : Datum) (w : Wohnlage) : Option Nat :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ein Hauptwohnsitz außerhalb der Steiermark verdrängt den gewöhnlichen Aufenthalt in der Steiermark, solange keine Gefahr im
-Verzug ist. -/
-theorem stkjhg_hauptwohnsitz_verdraengt_aufenthalt (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false)
-    (w : Wohnlage) (hh : w.hatHauptwohnsitz = true) (ha : w.hauptwohnsitzBezirk = none) :
-    wohnsitzErfuellt stichtag false w = some false := by
-  simp [wohnsitzErfuellt, h, massgebenderBezirk, hh, ha]
+/-- Ohne Wohnsitz und ohne gewöhnlichen Aufenthalt in der Steiermark und ohne Gefahr im Verzug ist die Voraussetzung nicht
+erfüllt. -/
+theorem stkjhg_ohne_bezug_nein (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (w : Wohnlage)
+    (ha : w.hauptwohnsitzBezirk = none) (hg : w.gewoehnlicherAufenthaltBezirk = none) :
+    wohnsitzErfuellt stichtag false w = .nein := by
+  simp [wohnsitzErfuellt, h, massgebenderBezirk, ha, hg]
 
 /-- Bei Gefahr im Verzug genügt der Aufenthalt in der Steiermark, gleich wo der Hauptwohnsitz liegt. -/
 theorem stkjhg_gefahr_genuegt_aufenthalt (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (w : Wohnlage)
-    (b : Nat) (ha : w.aufenthaltBezirk = some b) : wohnsitzErfuellt stichtag true w = some true := by
+    (b : Nat) (ha : w.aufenthaltBezirk = some b) : wohnsitzErfuellt stichtag true w = .ja := by
   simp [wohnsitzErfuellt, h, ha]
 
-/-- Beispiel: Hauptwohnsitz in Wien (außerhalb), Aufenthalt in Bezirk 3: ohne Gefahr nein, bei Gefahr ja. -/
+/-- Beispiel: Hauptwohnsitz in Wien, gewöhnlicher Aufenthalt und Aufenthalt in Bezirk 3: ohne Gefahr offen, bei Gefahr ja. -/
 def beispielBesuch : Wohnlage := ⟨true, none, some 3, some 3⟩
 
-example : wohnsitzErfuellt ⟨2026, 5, 1⟩ false beispielBesuch = some false :=
-  stkjhg_hauptwohnsitz_verdraengt_aufenthalt ⟨2026, 5, 1⟩ (by decide) beispielBesuch rfl rfl
-example : wohnsitzErfuellt ⟨2026, 5, 1⟩ true beispielBesuch = some true :=
+/-- Beispiel: Hauptwohnsitz in Wien, nur auf Besuch in Bezirk 3. -/
+def beispielDurchreise : Wohnlage := ⟨true, none, none, some 3⟩
+
+example : wohnsitzErfuellt ⟨2026, 5, 1⟩ false beispielBesuch = .offen := by decide
+example : wohnsitzErfuellt ⟨2026, 5, 1⟩ false beispielDurchreise = .nein :=
+  stkjhg_ohne_bezug_nein ⟨2026, 5, 1⟩ (by decide) beispielDurchreise rfl rfl
+example : wohnsitzErfuellt ⟨2026, 5, 1⟩ true beispielBesuch = .ja :=
   stkjhg_gefahr_genuegt_aufenthalt ⟨2026, 5, 1⟩ (by decide) beispielBesuch 3 rfl
-example : wohnsitzErfuellt ⟨2013, 12, 30⟩ true beispielBesuch = none := by decide
-example : wohnsitzErfuellt ⟨2013, 12, 31⟩ false ⟨false, none, some 2, none⟩ = some true := by decide
+example : wohnsitzErfuellt ⟨2013, 12, 30⟩ true beispielBesuch = .offen := by decide
+example : wohnsitzErfuellt ⟨2013, 12, 31⟩ false ⟨false, none, some 2, none⟩ = .ja := by decide
 
 /-- Gefahr im Verzug in Bezirk 7, Hauptwohnsitz in Bezirk 2: erst 7, nach der Verständigung 2. -/
 def beispielNotfall : Wohnlage := ⟨true, some 2, some 7, some 7⟩

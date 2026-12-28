@@ -43,7 +43,7 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 
 * LVwG Steiermark 40.14-2407/2025 (11. 7. 2025), ECLI:AT:LVWGST:2025:LVwG.40.14.2407.2025.5 (Rechtssatz): »Nach der
   Rechtsprechung des VwGH ist die Jugendwohlfahrtsbehörde bei der Gewährung von Hilfen zur Erziehung nicht zu hoheitlichem
-  Einschreiten ermächtigt.« (VwGH 93/11/0221, 2011/11/0055). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
+  Einschreiten ermächtigt.« (VwGH 93/11/0221, 2011/11/0055, beide zum Jugendwohlfahrtsrecht vor diesem Gesetz). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
   Zustimmung ist das Gericht anzurufen (`grundlage`).
 * Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
   Steiermark‘: keine Entscheidung zu §§ 24 bis 30 über diesen Rechtssatz hinaus unter den angezeigten Treffern.
@@ -60,9 +60,10 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 
 ## Geltungsbeginn
 
-§§ 24, 26 bis 30 seit 31. 12. 2013, § 25 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3; davor `offen`). § 50 Abs 1: Hilfen
+§§ 24, 26 bis 30 seit 31. 12. 2013, § 25 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3 nennt § 25 Abs 4; die Funktionen zu § 25
+geben davor vorsichtshalber `offen` oder `none`). § 50 Abs 1: Hilfen
 zur Erziehung nach dem 5. Abschnitt StJWG 1991 sind als Erziehungshilfen weiterzuführen, Vereinbarungen nach § 38 Abs 1 StJWG
-1991 „bleiben aufrecht und gelten als Vereinbarungen gemäß § 29“ (`grundlage` mit `altVereinbarung`).
+1991 „bleiben aufrecht und gelten als Vereinbarungen gemäß § 29“ (`grundlage` mit `vereinbarungBesteht`).
 
 ## Nicht modelliert
 
@@ -79,7 +80,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 25 Abs 1: Ist die Gefährdungsabklärung einzuleiten? Bei konkretem Verdacht der Gefährdung des Kindeswohls, insbesondere
-aus gesetzlichen Mitteilungen, berufsrechtlichen Verpflichtungen oder glaubhaften Mitteilungen Dritter. -/
+aus gesetzlichen Mitteilungen, berufsrechtlichen Verpflichtungen oder glaubhaften Mitteilungen Dritter. Ausgewiesen: gibt bis
+auf den Stichtag die Eingabe weiter. -/
 def abklaerungPflicht (stichtag : Datum) (konkreterVerdacht : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen else konkreterVerdacht
 
@@ -87,12 +89,13 @@ def abklaerungPflicht (stichtag : Datum) (konkreterVerdacht : Wertung) : Wertung
 def einschaetzungOrdnungsgemaess (stichtag : Datum) (fachkraefte : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2018, 7, 10⟩ then none else some (decide (2 ≤ fachkraefte))
 
-/-- § 24 Abs 1: Liegen die Voraussetzungen der Erziehungshilfe vor? Gefährdungsabklärung und Hilfeplan sind nötig; bei Gefahr im
-Verzug ist offen, ob beides schon vorliegen muss. `ja` heißt nur: diese beiden Voraussetzungen sind erfüllt. -/
-def voraussetzungen (stichtag : Datum) (abklaerung hilfeplan gefahrImVerzug : Bool) : Wertung :=
+/-- § 24 Abs 1, § 50 Abs 1 Satz 1: Liegen die Voraussetzungen der Erziehungshilfe vor? Gefährdungsabklärung und Hilfeplan sind
+nötig; bei Gefahr im Verzug ist offen, ob beides schon vorliegen muss. Eine weiterzuführende Hilfe nach dem StJWG 1991
+(`altHilfe`) ist nicht an diesem Maßstab zu messen (`offen`). `ja` heißt nur: diese beiden Voraussetzungen sind erfüllt. -/
+def voraussetzungen (stichtag : Datum) (abklaerung hilfeplan gefahrImVerzug altHilfe : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else if abklaerung && hilfeplan then .ja
-  else if gefahrImVerzug then .offen else .nein
+  else if gefahrImVerzug || altHilfe then .offen else .nein
 
 /-- Befund der Gefährdungseinschätzung. -/
 structure Lage where
@@ -139,18 +142,25 @@ inductive Grundlage where
   | vereinbarung
   /-- § 29 Abs 2: Zustimmung, aber die Schriftform fehlt. -/
   | schriftformFehlt
+  /-- § 29 Abs 2: Die Vereinbarung ist nicht schriftlich aufgekündigt, die Zustimmung fehlt aber; ob dann das Gericht anzurufen
+  ist, sagt der Text nicht. -/
+  | kuendigungFehlt
   /-- § 30 Abs 1: Antrag bei Gericht. -/
   | gerichtsantrag
   /-- § 30 Abs 2: sofort gewähren und Anträge stellen. -/
   | sofortUndAntrag
+  /-- § 30 Abs 2 bei Einverständnis: sofort gewähren; welche Anträge dann „notwendig“ sind, ist offen. -/
+  | sofortAntragOffen
   deriving DecidableEq, Repr
 
-/-- §§ 29 und 30, § 50 Abs 1: Auf welcher Grundlage wird gewährt? Gefahr im Verzug geht vor; sonst entscheidet die Zustimmung.
-Eine alte Vereinbarung nach § 38 Abs 1 StJWG 1991 gilt als Vereinbarung nach § 29. `none` vor dem 31. 12. 2013. -/
-def grundlage (stichtag : Datum) (gefahrImVerzug zustimmung schriftlich altVereinbarung : Bool) : Option Grundlage :=
+/-- §§ 29 und 30, § 50 Abs 1: Auf welcher Grundlage wird gewährt? `vereinbarungBesteht`: eine schriftlich geschlossene und nicht
+schriftlich aufgekündigte Vereinbarung, auch eine alte nach § 38 Abs 1 StJWG 1991. Bei Gefahr im Verzug ist sofort zu
+gewähren; sonst entscheiden Vereinbarung und Zustimmung. `none` vor dem 31. 12. 2013. -/
+def grundlage (stichtag : Datum) (gefahrImVerzug zustimmung schriftlich vereinbarungBesteht : Bool) : Option Grundlage :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
-  else some (if gefahrImVerzug then .sofortUndAntrag
-    else if altVereinbarung && zustimmung then .vereinbarung
+  else some (if gefahrImVerzug then
+      (if zustimmung || vereinbarungBesteht then .sofortAntragOffen else .sofortUndAntrag)
+    else if vereinbarungBesteht then (if zustimmung then .vereinbarung else .kuendigungFehlt)
     else if !zustimmung then .gerichtsantrag
     else if schriftlich then .vereinbarung else .schriftformFehlt)
 
@@ -179,16 +189,17 @@ def jahresueberpruefung (letzte heute : Datum) : Wertung :=
 
 /-- Ohne Hilfeplan sind die Voraussetzungen nicht erfüllt, solange keine Gefahr im Verzug ist. -/
 theorem stkjhg_keine_hilfe_ohne_hilfeplan (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (abklaerung : Bool) :
-    voraussetzungen stichtag abklaerung false false = .nein := by
+    voraussetzungen stichtag abklaerung false false false = .nein := by
   simp [voraussetzungen, h]
 
-/-- Ohne Zustimmung wird nie auf eine Vereinbarung gestützt, auch nicht auf eine alte. -/
-theorem stkjhg_ohne_zustimmung_nie_vereinbarung (stichtag : Datum) (gefahr schriftlich alt : Bool) :
-    grundlage stichtag gefahr false schriftlich alt ≠ some .vereinbarung := by
+/-- Ohne Zustimmung wird die Hilfe nie auf eine Vereinbarung gestützt; eine bestehende, nicht aufgekündigte bleibt aber als
+offene Frage sichtbar (`kuendigungFehlt`). -/
+theorem stkjhg_ohne_zustimmung_nie_vereinbarung (stichtag : Datum) (gefahr schriftlich besteht : Bool) :
+    grundlage stichtag gefahr false schriftlich besteht ≠ some .vereinbarung := by
   unfold grundlage
   split
   · decide
-  · cases gefahr <;> cases schriftlich <;> cases alt <;> decide
+  · cases gefahr <;> cases schriftlich <;> cases besteht <;> decide
 
 /-- Muster: Gefährdung nur außerhalb abwendbar, Träger betraut. -/
 def musterVoll : Lage := ⟨.ja, .ja, .nein, true⟩
@@ -204,17 +215,21 @@ example : abklaerungPflicht ⟨2026, 3, 1⟩ .ja = .ja := by decide
 example : abklaerungPflicht ⟨2018, 7, 9⟩ .ja = .offen := by decide
 example : einschaetzungOrdnungsgemaess ⟨2026, 3, 1⟩ 2 = some true := by decide
 example : einschaetzungOrdnungsgemaess ⟨2026, 3, 1⟩ 1 = some false := by decide
-example : voraussetzungen ⟨2026, 3, 1⟩ false false false = .nein := by decide
-example : voraussetzungen ⟨2026, 3, 1⟩ true false false = .nein :=
+example : voraussetzungen ⟨2026, 3, 1⟩ false false false false = .nein := by decide
+example : voraussetzungen ⟨2026, 3, 1⟩ true false false false = .nein :=
   stkjhg_keine_hilfe_ohne_hilfeplan ⟨2026, 3, 1⟩ (by decide) true
-example : voraussetzungen ⟨2026, 3, 1⟩ false true false = .nein := by decide
-example : voraussetzungen ⟨2026, 3, 1⟩ true true false = .ja := by decide
-example : voraussetzungen ⟨2026, 3, 1⟩ false false true = .offen := by decide
+example : voraussetzungen ⟨2026, 3, 1⟩ false true false false = .nein := by decide
+example : voraussetzungen ⟨2026, 3, 1⟩ true true false false = .ja := by decide
+example : voraussetzungen ⟨2026, 3, 1⟩ false false true false = .offen := by decide
+example : voraussetzungen ⟨2026, 3, 1⟩ false false false true = .offen := by decide
 example : grundlage ⟨2026, 3, 1⟩ false true true false = some .vereinbarung := by decide
 example : grundlage ⟨2026, 3, 1⟩ false true false false = some .schriftformFehlt := by decide
 example : grundlage ⟨2026, 3, 1⟩ false true false true = some .vereinbarung := by decide
+example : grundlage ⟨2026, 3, 1⟩ false false false true = some .kuendigungFehlt := by decide
 example : grundlage ⟨2026, 3, 1⟩ false false true false = some .gerichtsantrag := by decide
 example : grundlage ⟨2026, 3, 1⟩ true false false false = some .sofortUndAntrag := by decide
+example : grundlage ⟨2026, 3, 1⟩ true true true false = some .sofortAntragOffen := by decide
+example : grundlage ⟨2026, 3, 1⟩ true false false true = some .sofortAntragOffen := by decide
 example : fehlendeAngaben [.obsorgeUmfang, .hilfe] = [.erwarteteDauer] := by decide
 example : fehlendeAngaben pflichtangaben = [] := by decide
 /-! Grenztage der Jahresüberprüfung nach der Überprüfung am 15. 3. 2025. -/

@@ -51,7 +51,8 @@ Anleitung einer Fachkraft zulässig, sofern Art und Umfang der Tätigkeit keine 
 
 ## Geltungsbeginn
 
-§ 7 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3, § 7 Abs 6); davor gelten die Funktionen als `offen`. § 9, § 32 seit
+§ 7 in dieser Fassung seit 10. 7. 2018 (§ 51a Abs 3 nennt § 7 Abs 6). Die Funktionen mit Stichtag geben davor vorsichtshalber
+`offen` oder `none`, auch für die unveränderten Absätze. § 9, § 32 seit
 31. 12. 2013. § 50 Abs 3 und 4: Bewilligungen für Heime und sonstige Einrichtungen (§ 29 Abs 1 StJWG 1991) und
 Anerkennungen von Einrichtungen der freien Jugendwohlfahrt (§ 10a Abs 1) „bleiben aufrecht und gelten als Bewilligungen gemäß
 § 7 Abs. 2 und 3“; Abs 5: ältere Verträge gelten als Leistungsverträge (`altvertragGilt`).
@@ -131,15 +132,17 @@ def aufsichtsfolge (stichtag : Datum) (voraussetzungenNochErfuellt : Wertung) (m
     | .offen => .offen)
 
 /-- § 7 Abs 7 und 8: Kann von Eignungsfeststellung und Leistungsvertrag abgesehen werden? Für Einzelpersonen, deren Eignung
-berufsrechtlich vorliegt (Abs 7), und für Einrichtungen mit adäquater Bewilligung nach einem anderen Gesetz (Abs 8).
+berufsrechtlich vorliegt (Abs 7), und für Einrichtungen (nicht Einzelpersonen), die Kinder und Jugendliche betreuen und eine
+adäquate Bewilligung nach einem anderen Gesetz haben (Abs 8).
 `ja` heißt: Der Träger kann absehen, muss es aber nicht. -/
 def absehenMoeglich (stichtag : Datum) (einzelperson : Bool) (berufsrechtlichGeeignet : Wertung)
-    (adaequateAndereBewilligung : Wertung) : Wertung :=
+    (betreutKinder : Bool) (adaequateAndereBewilligung : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen
-  else Wertung.oder (Wertung.und (.ofBool einzelperson) berufsrechtlichGeeignet) adaequateAndereBewilligung
+  else Wertung.oder (Wertung.und (.ofBool einzelperson) berufsrechtlichGeeignet)
+    (Wertung.und (.ofBool (!einzelperson && betreutKinder)) adaequateAndereBewilligung)
 
 /-- § 32 Abs 3: Darf der Träger eine eigene sozialpädagogische Einrichtung betreiben? Die Voraussetzungen für eine
-Eignungsfeststellung „müssen“ vorliegen. -/
+Eignungsfeststellung „müssen“ vorliegen. Ausgewiesen: gibt bis auf den Stichtag die Eingabe weiter. -/
 def eigeneEinrichtungZulaessig (stichtag : Datum) (eignung : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen else eignung
 
@@ -155,12 +158,13 @@ structure Einsatz where
   /-- Die Tätigkeit erfordert keine Fachausbildung. -/
   ohneFachausbildung : Wertung
 
-/-- § 9 Abs 1: Darf die Person die Leistung erbringen? Als Fachkraft braucht sie Ausbildung und persönliche Eignung; sonst
-genügt Eignung, Anleitung und eine Tätigkeit ohne Fachausbildung. -/
+/-- § 9 Abs 1: Darf die Person die Leistung erbringen? Es genügt einer der zwei Wege: als ausgebildete und persönlich
+geeignete Fachkraft, oder als sonstige geeignete Person unter Anleitung bei einer Tätigkeit ohne Fachausbildung (auch eine
+Fachkraft eines anderen Gebiets). -/
 def einsatzZulaessig (stichtag : Datum) (e : Einsatz) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
-  else if e.fachkraft then Wertung.und e.ausgebildet e.persoenlichGeeignet
-  else Wertung.und (Wertung.und e.sonstigeGeeignet (.ofBool e.unterAnleitungFachkraft)) e.ohneFachausbildung
+  else Wertung.oder (Wertung.und (Wertung.und (.ofBool e.fachkraft) e.ausgebildet) e.persoenlichGeeignet)
+    (Wertung.und (Wertung.und e.sonstigeGeeignet (.ofBool e.unterAnleitungFachkraft)) e.ohneFachausbildung)
 
 /-- Art des Altbestands nach dem Jugendwohlfahrtsgesetz 1991. -/
 inductive Altbestand where
@@ -221,15 +225,20 @@ example : aufsichtsfolge ⟨2026, 1, 1⟩ .nein true = some .widerruf := stkjhg_
 example : aufsichtsfolge ⟨2026, 1, 1⟩ .ja true = some .maengelauftrag := by decide
 example : aufsichtsfolge ⟨2026, 1, 1⟩ .ja false = some .keine := by decide
 example : aufsichtsfolge ⟨2026, 1, 1⟩ .offen true = some .offen := by decide
-example : absehenMoeglich ⟨2026, 1, 1⟩ true .ja .nein = .ja := by decide
-example : absehenMoeglich ⟨2026, 1, 1⟩ false .ja .nein = .nein := by decide
-example : absehenMoeglich ⟨2026, 1, 1⟩ false .nein .ja = .ja := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ true .ja false .nein = .ja := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ false .ja true .nein = .nein := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ false .nein true .ja = .ja := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ false .nein false .ja = .nein := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ true .nein true .ja = .nein := by decide
 example : eigeneEinrichtungZulaessig ⟨2026, 1, 1⟩ .nein = .nein := by decide
 /-- Muster: eine sonstige geeignete Person ohne Anleitung. -/
 def musterOhneAnleitung : Einsatz := ⟨false, .nein, .nein, .ja, false, .ja⟩
 example : einsatzZulaessig ⟨2026, 1, 1⟩ musterOhneAnleitung = .nein := by decide
 example : einsatzZulaessig ⟨2026, 1, 1⟩ { musterOhneAnleitung with unterAnleitungFachkraft := true } = .ja := by decide
 example : einsatzZulaessig ⟨2026, 1, 1⟩ { musterOhneAnleitung with fachkraft := true } = .nein := by decide
+/-- Eine Fachkraft eines anderen Gebiets darf unter Anleitung mittun. -/
+example : einsatzZulaessig ⟨2026, 1, 1⟩ { musterOhneAnleitung with fachkraft := true, unterAnleitungFachkraft := true } = .ja := by
+  decide
 example : altbewilligungGilt .heimbewilligung = true := by decide
 example : altbewilligungGilt .vertrag = false := by decide
 example : altvertragGilt .vertrag true = true := by decide
