@@ -3,11 +3,12 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Vorarlberger Straßengesetz: strategische Lärmkarten und Aktionspläne (§§ 53 bis 57)
 
-Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer `20000752`. § 53 `LVB40009703` und § 54
+Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer `20000752`. § 1 `LVB40009666`, § 53 `LVB40009703` und § 54
 `LVB40009704` (ab 1. 1. 2013), § 55 `LVB40042552` und § 56 `LVB40042553` (ab 1. 7. 2022), § 57 `LVB40009707` (ab 1. 1. 2013).
 Frühere Fassungen: § 55 `LVB40009705` (bis 30. 6. 2022, ohne den Satz zur Überprüfung 2023), § 56 `LVB40041439` (18. 2. 2021 bis
 30. 6. 2022, vier Wochen Veröffentlichung) und `LVB40009706` (bis 17. 2. 2021, ein Monat Auflage).
 Zitate (RIS):
+* **§ 1 Abs 2:** „Auf Bundesstraßen findet dieses Gesetz keine Anwendung.“
 * **§ 53 Abs 1 Satz 1:** „Die Landesregierung hat bis spätestens 31. Mai 2005 festzustellen, welche Straßen ein jährliches Verkehrsaufkommen von über sechs Millionen Kraftfahrzeugen aufweisen.“
 * **§ 53 Abs 2 Satz 1:** „Die Landesregierung hat bis spätestens 30. November 2008 festzustellen, welche Straßen ein jährliches Verkehrsaufkommen von über drei Millionen Kraftfahrzeuge aufweisen.“
 * **§ 53 Abs 4:** „Die gemäß Abs. 1 und 2 festgestellten Hauptverkehrsstraßen sowie der allenfalls gemäß Abs. 3 festgestellte Ballungsraum sind spätestens einen Monat nach dem genannten Termin der Kommission der Europäischen Gemeinschaften mitzuteilen. Die jeweilige Meldung ist alle fünf Jahre zu aktualisieren.“
@@ -53,6 +54,7 @@ Veröffentlichung. § 67 Abs 2: Vor dem 1. 7. 2022 begonnene Veröffentlichungen
 ## Nicht modelliert
 
 * @nicht-modelliert p57/abs4/satz2-3: Grenze der Verordnungsermächtigung und sinngemäße Verweise.
+* @nicht-modelliert p1/abs1: Programmsatz zu Planung, Bau und Erhaltung.
 * @nicht-modelliert p53/abs3: Ein Ballungsraum folgt der Umgebungslärmrichtlinie; er ist die Eingabe `Gruppe.ballungsraum`.
 * @nicht-modelliert p54/abs2: Inhalt der Karten (Anhänge IV und VI der Richtlinie, gesonderte Darstellung von Überschreitungen) als Beschreibung.
 * @nicht-modelliert p54/abs3: Datenerhebung durch die Gemeinden auf Verlangen.
@@ -94,13 +96,15 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- **§ 53 Abs 1 und 2**: Erfüllt eine Straße mit diesem jährlichen Verkehrsaufkommen die Schwelle der Gruppe? „Über“ heißt mehr als;
-    genau sechs oder drei Millionen genügen nicht. Ballungsräume hängen nicht am Verkehrsaufkommen (`none`).
+    genau sechs oder drei Millionen genügen nicht. Ballungsräume hängen nicht am Verkehrsaufkommen (`none`). Auf Bundesstraßen findet das Gesetz keine Anwendung
+    (§ 1 Abs 2): dort ebenfalls `none`, was nicht „keine Lärmkarte“ heißt, denn für sie gilt Bundesrecht.
+    @key 20000752/p1/abs2
     @key 20000752/p53/abs1/satz1
     @key 20000752/p53/abs2/satz1
     @nicht-modelliert 20000752/p53/abs1/satz2: Bekanntgabe durch die Gemeinden.
     @nicht-modelliert 20000752/p53/abs2/satz2: Bekanntgabe durch die Gemeinden. -/
-def ueberSchwelle (stichtag : Datum) (g : Gruppe) (verkehr : Nat) : Option (Option Bool) :=
-  seit stichtag (match g with
+def ueberSchwelle (stichtag : Datum) (bundesstrasse : Bool) (g : Gruppe) (verkehr : Nat) : Option (Option Bool) :=
+  seit stichtag (if bundesstrasse then none else match g with
     | .ueberSechs => some (decide (6000000 < verkehr))
     | .ueberDrei => some (decide (3000000 < verkehr))
     | .ballungsraum => none)
@@ -250,9 +254,10 @@ def musterKlein : Plan := ⟨.nein, .ja, .ja, .nein, .ja, false⟩
 
 def tag2023 : Datum := ⟨2023, 5, 1⟩
 
-example : ueberSchwelle tag2023 .ueberSechs 6000000 = some (some false) ∧ ueberSchwelle tag2023 .ueberSechs 6000001 = some (some true) ∧
-    ueberSchwelle tag2023 .ueberDrei 3000000 = some (some false) ∧ ueberSchwelle tag2023 .ueberDrei 3000001 = some (some true) ∧
-    ueberSchwelle tag2023 .ballungsraum 9 = some none ∧ ueberSchwelle ⟨2012, 12, 31⟩ .ueberDrei 9 = none := by decide
+example : ueberSchwelle tag2023 false .ueberSechs 6000000 = some (some false) ∧ ueberSchwelle tag2023 false .ueberSechs 6000001 = some (some true) ∧
+    ueberSchwelle tag2023 false .ueberDrei 3000000 = some (some false) ∧ ueberSchwelle tag2023 false .ueberDrei 3000001 = some (some true) ∧
+    ueberSchwelle tag2023 false .ballungsraum 9 = some none ∧
+    ueberSchwelle tag2023 true .ueberSechs 7000000 = some none ∧ ueberSchwelle ⟨2012, 12, 31⟩ false .ueberDrei 9 = none := by decide
 
 example : mitteilungBis .ueberSechs = ⟨2005, 6, 30⟩ ∧ mitteilungBis .ueberDrei = ⟨2008, 12, 30⟩ := by decide
 
