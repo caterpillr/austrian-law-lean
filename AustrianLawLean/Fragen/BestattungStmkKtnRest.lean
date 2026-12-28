@@ -24,7 +24,8 @@ theorem frage_stmk_totgeburt :
 **Antwort:** Nein, für die Beerdigung sind dicht schließende Särge aus Holz oder gleichwertigem verrottbarem Material
 vorgesehen. In der Gruft ist der Metallsarg dagegen richtig. -/
 theorem frage_stmk_metallsarg :
-    AustrianLawLean.StmkLBG.Ueberfuehrung.sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja = some .nein := by
+    AustrianLawLean.StmkLBG.Ueberfuehrung.sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja .ja = some .nein ∧
+    AustrianLawLean.StmkLBG.Ueberfuehrung.sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall true true .ja .ja .ja = some .ja := by
   decide
 
 /-- **Frage:** Und in Kärnten: Darf der Metallsarg in ein Erdgrab?
@@ -36,7 +37,8 @@ theorem frage_ktn_metallsarg :
 /-- **Frage:** Ihre Familie will in Kärnten einen Angehörigen in der eigenen Familiengruft bestatten. Gehört eine Cousine
 ersten Grades zum Kreis der Familie?
 **Antwort:** Ja, sie ist im vierten Grad der Seitenlinie verwandt, und die Aufzählung reicht bis zum vierten Grad. Ein
-Verwandter fünften Grades ist nicht genannt; ob er trotzdem zählt, ist offen. -/
+Verwandter fünften Grades ist nicht genannt; ob er trotzdem zählt, ist offen. Für die Bestattung selbst zählen außerdem der in
+der Bewilligung der Anlage festgelegte Personenkreis und eine eigene Bewilligung der Beisetzung. -/
 theorem frage_ktn_familie :
     AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 4) = some .ja ∧
     AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 5) = some .offen := by decide
@@ -55,11 +57,11 @@ theorem frage_ktn_umbettung_alt :
     AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
     AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = some false := by decide +kernel
 
-/-- **Frage:** Ein Friedhof in der Steiermark will Sie nicht aufnehmen, obwohl Sie kein Familiengrab haben und es am Sterbeort
-keinen anderen Friedhof gibt. Darf er das?
-**Antwort:** Nein, der Ausschluss ist dann verboten. -/
+/-- **Frage:** Ein kirchlicher Friedhof in der Steiermark will Sie nicht aufnehmen, weil Sie einen anderen Glauben haben. Am
+Sterbeort gibt es weder einen Friedhof Ihrer Religionsgemeinschaft noch einen Gemeindefriedhof. Darf er das?
+**Antwort:** Nein, seine Friedhofsordnung darf Sie dann nicht ausschließen, auch ohne Familiengrab. -/
 theorem frage_stmk_ausschluss :
-    AustrianLawLean.StmkLBG.Friedhof.ausschlussVerboten ⟨2026, 3, 1⟩ false false false = some true := by decide
+    AustrianLawLean.StmkLBG.Friedhof.ausschlussVerboten ⟨2026, 3, 1⟩ true true false false false = some true := by decide
 
 /-- **Frage:** Ein Behandlungsbericht kommt in Kärnten erst nach dem Totenbeschauschein. Ist das rechtzeitig?
 **Antwort:** Nein, er muss spätestens vor der Ausstellung des Scheins beim Totenbeschauer sein. -/
