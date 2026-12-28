@@ -97,7 +97,7 @@ def abs1 (u : Uebernahme) : Bool :=
   u.foerderungswuerdig && decide (u.jahresEinkommenCent ≤ u.hoechstCent) && decide (u.mindestCent ≤ u.monatEinkommenCent)
 
 /-- Ausgang der Übernahme; `nichtGeregelt`: eine Kombination, die die Absätze nicht nennen. -/
-inductive Ausgang where
+inductive Uebernahmeausgang where
   | moeglich
   | ohneZustimmung
   | voraussetzungenFehlen
@@ -108,7 +108,7 @@ inductive Ausgang where
     @key 20001187/p7/abs1
     @key 20001187/p7/abs2
     @key 20001187/p7/abs3 -/
-def ausgang (u : Uebernahme) : Ausgang :=
+def ausgang (u : Uebernahme) : Uebernahmeausgang :=
   match u.von, u.an with
   | .natuerlichePerson, .natuerlichePerson =>
     if !abs1 u then .voraussetzungenFehlen else if u.zustimmungDesLandes then .moeglich else .ohneZustimmung
@@ -121,12 +121,12 @@ def ausgang (u : Uebernahme) : Ausgang :=
     if u.zustimmungDesLandes then .moeglich else .ohneZustimmung
 
 /-- § 7 Abs 1 bis 3 für eine Übernahme am `stichtag`; `none` vor dem 1. September 2018 und im Fall des § 24 Abs 5. -/
-def uebernahme (u : Uebernahme) (stichtag : Datum) : Option Ausgang :=
+def uebernahme (u : Uebernahme) (stichtag : Datum) : Option Uebernahmeausgang :=
   if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none else some (ausgang u)
 
 /-- § 7 Abs 6: Übernahme im Todesfall durch eine natürliche Person: Abs 1 gilt sinngemäß, samt Zustimmung des Landes.
     @key 20001187/p7/abs6 -/
-def imTodesfall (u : Uebernahme) (stichtag : Datum) : Option Ausgang :=
+def imTodesfall (u : Uebernahme) (stichtag : Datum) : Option Uebernahmeausgang :=
   if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none
   else some (if !abs1 u then .voraussetzungenFehlen
     else if u.zustimmungDesLandes then .moeglich else .ohneZustimmung)
