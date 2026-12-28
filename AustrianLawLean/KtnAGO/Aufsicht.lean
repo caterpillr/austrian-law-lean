@@ -14,6 +14,8 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung (K-AGO), Gesetzesnummer 100002
   Internet in Kraft“, bei Auflage zur Einsicht „mit Ablauf des Tages ihrer Auflage zur öffentlichen Einsicht“.
 * **§ 93 Abs 3** (`LKT40017206`): Prüfungsberichte „spätestens auf die Tagesordnung der dem Beschluß des Ausschusses folgenden
   übernächsten Sitzung des Gemeinderates“.
+* **§ 106 Abs 1** (`LKT40009161`): Die Gemeinde hat in den Aufsichtsverfahren Parteistellung und kann gegen Bescheide Beschwerde an das
+  Landesverwaltungsgericht erheben.
 * **§ 96 Abs 3** (`LKT12005057`): Aufsichtsmittel „unter möglichster Schonung der erworbenen Rechte Dritter“.
 * **§ 98 Abs 1** (`LKT12005059`): Auf Verlangen der Landesregierung „binnen einer Woche“ einberufen; die Sitzung ist „innerhalb
   von drei Wochen anzuberaumen“.
@@ -80,7 +82,8 @@ nicht abgefragt.
 ## Nicht modelliert
 
 § 96 Abs 1, 2 und 4, § 97 (Auskunftsrecht), § 98 Abs 2 (Tagesordnung), § 102 Abs 1, 2 und 4, § 103 Abs 1a bis 5 (Folgen der
-Auflösung, Beirat, Sitzungsgeld), § 15 Abs 1, 2, 4, 7 bis 9 (Form der Kundmachung). § 104 steht in `KtnAGO.Genehmigung`.
+Auflösung, Beirat, Sitzungsgeld), § 15 Abs 1, 2, 4, 7 bis 9 (Form der Kundmachung), § 106 (Rechtsschutz der Gemeinde: Parteistellung,
+Beschwerde an das Landesverwaltungsgericht, Revision an den VwGH, Beschwerde an den VfGH). § 104 steht in `KtnAGO.Genehmigung`.
 -/
 
 -- Modultabelle: §§ 15, 93 Abs 3, 98, 98a, 99, 100, 101, 102 Abs 3, 103, 104a K-AGO | `bescheid_nach_drei_jahren_unzustaendig`, `ersatzvornahme_ohne_notwendigkeit`, `anonym_nie_ktn_ago`
@@ -103,14 +106,15 @@ example : ersterGeltungstag ⟨2027, 1, 29⟩ ⟨2027, 1, 29⟩ = some ⟨2027, 
     ersterGeltungstag ⟨2016, 12, 31⟩ ⟨2016, 12, 31⟩ = none := by decide +kernel
 
 /-- § 15 Abs 3: Darf eine Verordnung kundgemacht werden? Eine genehmigungspflichtige erst nach erteilter Genehmigung; der
-Hinweis auf die Genehmigung gehört in die Verordnung. -/
-def kundmachungErlaubt (genehmigungspflichtig genehmigt hinweisEnthalten : Bool) (stichtag : Datum) : Option Bool :=
-  seit ⟨2017, 1, 1⟩ stichtag (!genehmigungspflichtig || (genehmigt && hinweisEnthalten))
+Hinweis auf die Genehmigung gehört in die Verordnung. Fehlt bei einer genehmigungspflichtigen Verordnung eines davon, `nein`; sonst `offen`,
+weil § 15 Abs 3 nur die Genehmigung regelt. -/
+def kundmachungErlaubt (genehmigungspflichtig genehmigt hinweisEnthalten : Bool) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2017, 1, 1⟩ stichtag (if genehmigungspflichtig && !(genehmigt && hinweisEnthalten) then .nein else .offen)
 
-example : kundmachungErlaubt true false true ⟨2027, 1, 4⟩ = some false ∧
-    kundmachungErlaubt true true true ⟨2027, 1, 4⟩ = some true ∧
-    kundmachungErlaubt true true false ⟨2027, 1, 4⟩ = some false ∧
-    kundmachungErlaubt false false false ⟨2027, 1, 4⟩ = some true := by decide +kernel
+example : kundmachungErlaubt true false true ⟨2027, 1, 4⟩ = some .nein ∧
+    kundmachungErlaubt true true true ⟨2027, 1, 4⟩ = some .offen ∧
+    kundmachungErlaubt true true false ⟨2027, 1, 4⟩ = some .nein ∧
+    kundmachungErlaubt false false false ⟨2027, 1, 4⟩ = some .offen := by decide +kernel
 
 /-- § 93 Abs 3: Steht der Prüfbericht rechtzeitig auf der Tagesordnung? `sitzung` ist die wievielte Sitzung des Gemeinderates
 nach dem Beschluss des Kontrollausschusses (1 = nächste, 2 = übernächste). -/
@@ -367,5 +371,9 @@ def antwortRechtzeitig (einlangen antwort stichtag : Datum) : Option Wertung :=
 example : antwortRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ ⟨2027, 7, 5⟩ = some .offen ∧
     antwortRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 2⟩ ⟨2027, 7, 2⟩ = some .ja ∧
     antwortRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ ⟨2027, 7, 6⟩ = some .nein := by decide +kernel
+
+/-- Erste Antwort am 1. Jänner 2017. -/
+example : kundmachungErlaubt false false false ⟨2016, 12, 31⟩ = none ∧
+    kundmachungErlaubt false false false ⟨2017, 1, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.KtnAGO.Aufsicht

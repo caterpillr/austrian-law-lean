@@ -64,7 +64,7 @@ Stand 28. Dezember 2026. Zuerst nur Gesetzestext und Signaturen, dann Vergleich 
 | 1 | `kontokorrentZulaessig` gibt vor dem 1. August 2020 `none`; Zitat LGBl. 66/2020 zugeschrieben. |
 | 2 | `monatsZwoelftel` und `provisoriumAuszahlung` geben für 2020 `none`; Art. V Abs 7 im Kopf. |
 | 3 | `innerhalbDreiJahre`: Zustellung vor 2000 ab dem vierten Folgejahr `nein`. |
-| 4 | Über dem Betrag von 2019 (bzw. neben Prozentsatz oder Höchstgrenze) `nein`. |
+| 4 | Über dem Betrag von 2019 (bzw. neben Prozentsatz oder Höchstgrenze) `offen` (Lesart im Kopf), darunter `nein`, wenn es nicht der Prozentsatz ist. |
 | 5 | Beschlusstag als Argument bei Voranschlag und Nachtrag. |
 | 6 | `deckungsfaehig` gibt über Abschnitte hinweg `offen`; Lesart im Kopf. |
 | 7 | Kopf berichtigt: Abs 1a nicht modelliert. |

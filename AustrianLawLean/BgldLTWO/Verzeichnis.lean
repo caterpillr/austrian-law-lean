@@ -41,6 +41,12 @@ Abgefragt am 28. Dezember 2026 in den Rechtssätzen des RIS: VfGH und VwGH zu §
 1995, VfGH auch zu § 25: kein Treffer. Das sagt nur, dass diese Abfragen
 nichts ergaben, nicht, dass es keine Entscheidung gibt.
 
+Die Volltextsuche beim VfGH zur Landtagswahl im Burgenland nennt **VfGH 17. 6. 2025, WIV1/2025** (ECLI:AT:VFGH:2025:WIV1.2025; Anfechtung
+nach Art 141 Abs 1 lit i und j B-VG, gestützt auf § 29 LTWO 1995, zu einem Berichtigungsantrag zur Wahl am 19. Jänner 2025): »Eine auf Art141
+B-VG gestützte Anfechtung ist rechtzeitig, wenn sie innerhalb der in §67 Abs4 iVm §68 Abs1 VfGG festgelegten (vierwöchigen) Anfechtungsfrist
+eingebracht wird«. Nach dem Erkenntnis des Landesverwaltungsgerichts steht also noch der VfGH binnen vier Wochen offen; auch die Person, die
+den Berichtigungsantrag gestellt hat, darf anfechten. In der Sache wurde nicht stattgegeben. Diesen Rechtsweg rechnet das Modul nicht.
+
 ## Befunde
 
 * **Ob der erste Auflagetag mitzählt, ist offen (`auflage_beispiel`):** Die Auflage beginnt am 14. Tag nach dem Stichtag und dauert zehn
@@ -58,7 +64,8 @@ Abs 2 LTWO, § 32 Abs 1 AVG). (3) Am letzten Tag kommt es auf die Amtsstunden an
 Die Anlegung und Form der Verzeichnisse (§ 23), der Eintragungsort (§ 24, siehe `BgldLTWO.Wahlrecht`), die Kundmachung (§ 25 Abs 2),
 Änderungen während der Auflage (§ 25 Abs 3), die Ausfolgung an Parteien außer der Frist (§ 26), die Belege (§ 27 Abs 3), die Verständigung des Betroffenen (§ 27 Abs 4 Satz 1), Stellungnahme und Verfahren vor dem Gericht (§ 29
 Abs 2 und 3), die
-Richtigstellung und der Abschluss (§§ 30, 31), die Entscheidung des Gerichts in der Sache.
+Richtigstellung und der Abschluss (§§ 30, 31), die Entscheidung des Gerichts in der Sache, die Anfechtung beim VfGH (Art 141 B-VG, vier
+Wochen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,10 +85,11 @@ def giltAb : Datum := ⟨2024, 9, 3⟩
 def abGiltAb (ausschreibung : Datum) (w : Wertung) : Wertung :=
   if Datum.lt ausschreibung giltAb then .offen else w
 
-/-- § 1 Abs 3: Wahltag auf Sonntag oder öffentlichem Ruhetag und Stichtag nicht vor der Wahlausschreibung. -/
+/-- § 1 Abs 3, nur Wahltag und Stichtag (die übrigen Angaben der Ausschreibung sind nicht geprüft): Wahltag auf Sonntag oder öffentlichem
+    Ruhetag, Stichtag nicht vor der Wahlausschreibung und vor dem Wahltag. -/
 def ausschreibungZulaessig (ausschreibung stichtag wahltag : Datum) (andererRuhetag : Bool) : Wertung :=
   if Datum.lt ausschreibung ⟨1996, 1, 26⟩ then .offen
-  else ofBool ((decide (Datum.wochentag wahltag = 6) || andererRuhetag) && Datum.le ausschreibung stichtag)
+  else ofBool ((decide (Datum.wochentag wahltag = 6) || andererRuhetag) && Datum.le ausschreibung stichtag && Datum.lt stichtag wahltag)
 
 /-- § 25 Abs 1: erster Tag der Auflage (14. Tag nach dem Stichtag, Tageszahl). -/
 def auflageBeginn (stichtag : Nat) : Nat := stichtag + 14
@@ -120,7 +128,7 @@ def einwendungRechtzeitig (ausschreibung : Datum) (zustellung eingang : Nat) : W
 def entscheidungsfristEnde (stichtag : Nat) : Fristende.Ende :=
   Fristende.Ende.aus (vorwaerts (auflageEnde stichtag).frueh 6) (vorwaerts (auflageEnde stichtag).spaet 6)
 
-/-- § 29 Abs 1: Beschwerde binnen zwei Tagen nach Zustellung der Entscheidung. -/
+/-- § 29 Abs 1: Beschwerde binnen zwei Tagen nach Zustellung der Entscheidung, beim Gemeindeamt (Magistrat) einzubringen. -/
 def beschwerdeRechtzeitig (ausschreibung : Datum) (zustellung eingang : Nat) : Wertung :=
   abGiltAb ausschreibung (ofBool (decide (eingang ≤ vorwaerts zustellung 2)))
 
@@ -160,7 +168,8 @@ theorem ausschreibung_grenzen_bgld_ltwo :
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 19⟩ false = .ja ∧
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 29⟩ ⟨2025, 1, 19⟩ false = .nein ∧
     ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 20⟩ false = .nein ∧
-    ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 20⟩ true = .ja := by
+    ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2024, 10, 30⟩ ⟨2025, 1, 20⟩ true = .ja ∧
+    ausschreibungZulaessig ⟨2024, 10, 30⟩ ⟨2025, 2, 1⟩ ⟨2025, 1, 19⟩ false = .nein := by
   decide +kernel
 
 /-! ## Beispiele (Nicht-Leerheit und Grenzen) -/
@@ -197,5 +206,9 @@ example :
   decide +kernel
 
 example : antragsberechtigt true false true = true ∧ antragsberechtigt false true true = false := by decide
+
+/-- Vor dem 26. Jänner 1996 offen, ab diesem Tag beantwortet. -/
+example : ausschreibungZulaessig ⟨1996, 1, 25⟩ ⟨1996, 2, 1⟩ ⟨1996, 3, 3⟩ false = .offen ∧
+    ausschreibungZulaessig ⟨1996, 1, 26⟩ ⟨1996, 2, 1⟩ ⟨1996, 3, 3⟩ false = .ja := by decide +kernel
 
 end AustrianLawLean.BgldLTWO.Verzeichnis

@@ -199,10 +199,10 @@ def umfassend (stichtag : Datum) (ueberErhaltung : Wertung) (wohnungen : Nat) (w
     some (Wertung.oder (Wertung.und (if 80 ≤ erwerbsminderungProzent then .ja else .nein) dientSchwerbehinderten) (Wertung.und ueberErhaltung zahl))
 
 /-- § 24 Abs 1 Z 13: Assanierung: Das Bauwerk ist zumindest nicht als Ganzes erhaltenswert und es entstehen Neubauten oder ein
-    Neubauanteil von mindestens 50 %. -/
+    Neubauanteil von mindestens 50 %. „Unter der Bedingung“: Sind die Bedingungen erfüllt, ist die Förderung damit nicht zugesagt (`offen`). -/
 def assanierungZulaessig (stichtag : Datum) (nichtAlsGanzesErhaltenswert : Wertung) (neubauanteilProzent : Nat) (neubautenGeschaffen : Bool) : Option Wertung :=
   if Datum.lt stichtag fassung2022 then none
-  else some (Wertung.und nichtAlsGanzesErhaltenswert (if neubautenGeschaffen || decide (50 ≤ neubauanteilProzent) then .ja else .nein))
+  else some (Wertung.und (Wertung.und nichtAlsGanzesErhaltenswert (if neubautenGeschaffen || decide (50 ≤ neubauanteilProzent) then .ja else .nein)) .offen)
 
 /-- § 24 Abs 3: Dürfen Erhaltungsarbeiten gefördert werden? `none` vor dem 10. Dezember 2019.
     @key p24/abs3 -/
@@ -210,10 +210,11 @@ def erhaltungFoerderbar (stichtag : Datum) (istUmfassend : Wertung) (massnahmeNa
   if Datum.lt stichtag fassung2019 then none
   else some (Wertung.oder istUmfassend (if massnahmeNachMrg3Abs2 then .ja else .nein))
 
-/-- § 24 Abs 4: Zentralheizungen in Häusern mit mehr als zwei Wohnungen nur mit Verbrauchserfassung je Benützer.
+/-- § 24 Abs 4: Zentralheizungen in Häusern mit mehr als zwei Wohnungen „darf nur gefördert werden, wenn“ eine Verbrauchserfassung je
+    Benützer vorgesehen ist: ohne sie `nein`, sonst `offen`, weil damit nur diese Bedingung erfüllt ist.
     @key p24/abs4 -/
-def heizungFoerderbar (stichtag : Datum) (wohnungen : Nat) (verbrauchserfassung : Bool) : Option Bool :=
-  if Datum.lt stichtag fassungWv then none else some (decide (wohnungen ≤ 2) || verbrauchserfassung)
+def heizungFoerderbar (stichtag : Datum) (wohnungen : Nat) (verbrauchserfassung : Bool) : Option Wertung :=
+  if Datum.lt stichtag fassungWv then none else some (if decide (wohnungen ≤ 2) || verbrauchserfassung then .offen else .nein)
 
 /-- Wer die Förderung beantragt (§ 25). -/
 inductive Antragsteller where
@@ -227,15 +228,16 @@ inductive Antragsteller where
   deriving DecidableEq, Repr
 
 /-- § 25: Darf diesem Werber eine Förderung gewährt werden? Die Bewohner nur bei Maßnahmen innerhalb einer Wohnung; Mieter, die um
-    Zuschüsse nach § 28 ansuchen, brauchen nach § 45 Abs 3 die Zustimmung des Vermieters.
+    Zuschüsse nach § 28 ansuchen, brauchen nach § 45 Abs 3 die Zustimmung des Vermieters. § 25 sagt „darf nur … gewährt werden“: Wer nicht
+    in Betracht kommt, `nein`; sonst `offen`, weil eine Förderung damit nicht zugesagt ist.
     @key p25 -/
-def werberZulaessig (stichtag : Datum) (a : Antragsteller) (innerhalbEinerWohnung zuschuesseNachParagraph28 : Bool) : Option Bool :=
+def werberZulaessig (stichtag : Datum) (a : Antragsteller) (innerhalbEinerWohnung zuschuesseNachParagraph28 : Bool) : Option Wertung :=
   if Datum.lt stichtag fassungWv then none
-  else some (match a with
+  else some (if (match a with
     | .eigentuemerOderVerwalter => true
     | .bewohner => innerhalbEinerWohnung
     | .mieter z => innerhalbEinerWohnung && (!zuschuesseNachParagraph28 || z)
-    | .sonstige => false)
+    | .sonstige => false) then .offen else .nein)
 
 /-! ## Zusicherung, Baubeginn, Endabrechnung (§§ 47, 49, 50) -/
 
@@ -355,21 +357,21 @@ example : umfassend ⟨2026, 1, 1⟩ .nein 1 false false .nein 80 .ja = some .ja
 example : umfassend ⟨2026, 1, 1⟩ .nein 1 false false .nein 79 .ja = some .nein := by decide
 example : umfassend ⟨2026, 1, 1⟩ .ja 1 true false .nein 0 .nein = some .ja := by decide
 example : umfassend ⟨2026, 1, 1⟩ .nein 1 false false .nein 80 .nein = some .nein := by decide
-example : assanierungZulaessig ⟨2026, 1, 1⟩ .ja 50 false = some .ja := by decide
+example : assanierungZulaessig ⟨2026, 1, 1⟩ .ja 50 false = some .offen := by decide
 example : assanierungZulaessig ⟨2026, 1, 1⟩ .ja 49 false = some .nein := by decide
-example : assanierungZulaessig ⟨2026, 1, 1⟩ .ja 40 true = some .ja := by decide
+example : assanierungZulaessig ⟨2026, 1, 1⟩ .ja 40 true = some .offen := by decide
 example : erhaltungFoerderbar ⟨2026, 1, 1⟩ .nein true = some .ja := by decide
 example : erhaltungFoerderbar ⟨2026, 1, 1⟩ .nein false = some .nein := by decide
 example : erhaltungFoerderbar ⟨2026, 1, 1⟩ .offen false = some .offen := by decide
-example : heizungFoerderbar ⟨2026, 1, 1⟩ 2 false = some true := by decide
-example : heizungFoerderbar ⟨2026, 1, 1⟩ 3 false = some false := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner true true = some true := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner false true = some false := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter true) true true = some true := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter false) true true = some false := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter false) true false = some true := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ .sonstige true true = some false := by decide
-example : werberZulaessig ⟨2026, 1, 1⟩ .eigentuemerOderVerwalter false true = some true := by decide
+example : heizungFoerderbar ⟨2026, 1, 1⟩ 2 false = some .offen := by decide
+example : heizungFoerderbar ⟨2026, 1, 1⟩ 3 false = some .nein := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner true true = some .offen := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner false true = some .nein := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter true) true true = some .offen := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter false) true true = some .nein := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter false) true false = some .offen := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ .sonstige true true = some .nein := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ .eigentuemerOderVerwalter false true = some .offen := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 2 false false = some false := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 3 false false = some true := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 0 false true = some true := by decide

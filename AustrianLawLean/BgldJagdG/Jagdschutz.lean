@@ -14,6 +14,10 @@ Abs 1 gleich in `LBG40023396`, seit 27. 2. 2021), § 75 (`LBG40026688`, seit 4. 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 66 Abs 2 Satz 1:** „Die Ausgabe von Jagderlaubnisscheinen mit einer Gültigkeitsdauer bis zu einer Woche ist an keine Genehmigung
   gebunden.“
+* **§ 66 Abs 2 Satz 2:** „Der Name und der ordentliche Hauptwohnsitz der Empfängerin oder des Empfängers sind unverzüglich bei der Abgabe
+  an die Empfängerin oder den Empfänger in die Abschussliste einzutragen.“
+* **§ 66 Abs 4 Satz 3:** „Die Ausstellung eines Jagderlaubnisscheines bzw. Änderungen desselben sind der Bezirksverwaltungsbehörde spätestens
+  vor Ausübung der Jagd bekannt zu geben.“
 * **§ 66 Abs 3 (Auszug):** „Als angemessen ist anzusehen, wenn auf je 115 ha Jagdfläche zusätzlich zur Zahl der Jagdpächterinnen und
   Jagdpächter (Jagdgesellschafterinnen und Jagdgesellschafter) ein Jagderlaubnisschein ausgegeben wird.“
 * **§ 67 Abs 4:** „Die Wiederholung der Prüfung ist frühestens nach drei Monaten und zwar nur dreimal zulässig.“
@@ -21,6 +25,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   Jagdschutzorgan tätig sind, ohne Jagderlaubnis gemäß § 66 die Jagd ausüben.“
 * **§ 70 Abs 3 (Auszug):** „Jagdschutzorgane sind ermächtigt, wildernde Hunde sowie Katzen, welche in einer Entfernung von mehr als 200 m
   von Wohn- und Wirtschaftsgebäuden in Feld oder Wald umherstreunen, zu töten.“
+* **§ 70 Abs 5 Satz 1:** „Den Eigentümerinnen und Eigentümern der gemäß Abs. 3 getöteten Hunde und Katzen gebührt kein Schadenersatz.“
+* **§ 76 Abs 2 Z 1:** „dem anhaltenden Organ unbekannt ist, sich nicht ausweist und die Identität auch sonst nicht sofort feststellbar ist“
 * **§ 70 Abs 4:** „Jagdausübungsberechtigte sind ebenso wie Jagdschutzorgane zum Abschuss von Raubzeug berechtigt.“
 * **§ 70 Abs 5 (Auszug):** „Jeder Abschuss eines Hundes ist der Besitzerin oder dem Besitzer, oder wenn diese oder dieser nicht bekannt
   ist, dem Gemeindeamt, in dessen Gemeindebereich der Hund abgeschossen wurde, innerhalb einer Woche zu melden.“
@@ -67,9 +73,9 @@ keine Entscheidung gibt.
 
 ## Nicht modelliert
 
-* § 66 Abs 1 Satz 3, Abs 4 außer der Meldepflicht, Abs 5 und 6, § 67 Abs 1 bis 3, 5 und 6, § 68, § 69.
+* § 66 Abs 1 Satz 3, Abs 2 Satz 2 (Eintrag in die Abschussliste), Abs 4 außer Meldepflicht und Frist, Abs 5 und 6, § 67 Abs 1 bis 3, 5 und 6, § 68, § 69.
 * § 44 Abs 3 (Jagdverwalterin oder Jagdverwalter anstelle eines Organs), § 74 Abs 1 Satz 1.
-* § 70 Abs 1, 2 und 6, § 71 Abs 1, 3 und 4, § 72 Abs 1 Z 4 (Eignung und Vertrauenswürdigkeit nur als Eingabe),
+* § 70 Abs 1, 2 und 6, Abs 5 Satz 1 (kein Schadenersatz für die nach Abs 3 getöteten Hunde und Katzen), § 71 Abs 1, 3 und 4, § 72 Abs 1 Z 4 (Eignung und Vertrauenswürdigkeit nur als Eingabe),
   § 73 Abs 1, 3 bis 7, § 74 Abs 2 bis 4, § 75 Abs 1 und 3 bis 6.
 * § 76 Abs 1 und 3 bis 6 (Stellung, Verfolgung, Durchsuchung, Beschlagnahme), § 37a VStG, die §§ 137 bis 139 StGB.
 
@@ -108,9 +114,15 @@ def langfristig (gueltigTage : Nat) : Bool := decide (7 < gueltigTage)
     die Scheine. -/
 def scheineAngemessen (flaecheHa scheine : Nat) : Wertung := if scheine ≤ flaecheHa / 115 then ja else offen
 
-/-- § 66 Abs 4: Ist ein Schein der Bezirksverwaltungsbehörde zu melden? Auf Genossenschaftsjagden alle, in Eigenjagden nur die mit mehr als einer
-    Woche. -/
-def meldepflichtig (eigenjagd : Bool) (gueltigTage : Nat) : Bool := !eigenjagd || langfristig gueltigTage
+/-- § 66 Abs 4: Ist ein Schein der Bezirksverwaltungsbehörde zu melden? Auf Genossenschaftsjagden alle (Satz 1), in Eigenjagden die mit mehr
+    als einer Woche (Satz 2). Für kürzere in Eigenjagden ist offen, ob Satz 3 eine eigene Bekanntgabepflicht für jeden Schein ist. -/
+def meldepflichtig (eigenjagd : Bool) (gueltigTage : Nat) : Wertung := if !eigenjagd || langfristig gueltigTage then ja else offen
+
+/-- § 66 Abs 4 Satz 3: Bekanntgabe der Ausstellung oder Änderung „spätestens vor Ausübung der Jagd“: am Tag davor oder früher `ja`, am Tag
+    der Jagd `offen` (die Uhrzeit ist nicht erfasst), danach `nein`. `none` vor dem 1. Mai 2017. -/
+def bekanntgabeRechtzeitig (jagdTag bekanntgabe : Datum) : Option Wertung :=
+  if Datum.lt jagdTag giltAb then none
+  else some (if Datum.lt bekanntgabe jagdTag then ja else if Datum.lt jagdTag bekanntgabe then nein else offen)
 
 /-! ## Prüfungen (§§ 67, 75) -/
 
@@ -214,31 +226,34 @@ def wohnsitzZulaessig (imBezirk imAngrenzendenBezirk : Bool) : Bool := imBezirk 
 def bestellungsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 108)
 
 /-- § 74 Abs 1: Ist der Kurs mit `stunden` Dauer, absolviert im Kalenderjahr `kursjahr`, rechtzeitig? `none` für Bestellungen vor dem 27. Februar
-    2021. Zählt das Jahr der Bestellung mit, ist es das Ende des zweiten Jahres danach, sonst des dritten; im dritten also `offen`. -/
+    2021. Ob das Jahr der Bestellung als erstes Kalenderjahr zählt, ist offen: Ein Kurs im Bestellungsjahr (auch vor der Bestellung, die Funktion
+    kennt nur das Jahr) oder im dritten Jahr danach ist `offen`. -/
 def kursErfuellt (bestellung : Datum) (kursjahr stunden : Nat) : Option Wertung :=
   if Datum.lt bestellung kursRegelAb || decide (kursjahr < bestellung.jahr) then none
   else some (und (ofBool (decide (4 ≤ stunden)))
-    (if kursjahr ≤ bestellung.jahr + 2 then ja else if kursjahr = bestellung.jahr + 3 then offen else nein))
+    (if kursjahr = bestellung.jahr then offen else if kursjahr ≤ bestellung.jahr + 2 then ja
+     else if kursjahr = bestellung.jahr + 3 then offen else nein))
 
 /-! ## Befugnisse (§§ 76, 77) -/
 
-/-- § 76 Abs 2: Festnahme. `imDienst`, `abzeichen` (sichtbar getragen), `betreten` (bei einem Eingriff in fremdes Jagdrecht oder einer
-    Übertretung nach Jagd-, Naturschutz- oder Tierschutzrecht) und die drei Gründe. Abs 2 verlangt nur die Ausübung des Dienstes; das sichtbare
+/-- § 76 Abs 2: Festnahme zum Zwecke der Vorführung vor die Behörde. `imDienst`, `abzeichen` (sichtbar getragen), `betreten` (bei einem Eingriff
+    in fremdes Jagdrecht oder einer Übertretung nach Jagd-, Naturschutz- oder Tierschutzrecht), `zurVorfuehrung` (der Zweck) und die drei Gründe.
+    `unbekanntNichtFeststellbar` meint Z 1 ganz: unbekannt, weist sich nicht aus und die Identität ist auch sonst nicht sofort feststellbar. Abs 2 verlangt nur die Ausübung des Dienstes; das sichtbare
     Abzeichen nennt Abs 1 für die Stellung als Organ der öffentlichen Aufsicht, darum ohne Abzeichen `offen`. -/
-def festnahmeZulaessig (imDienst abzeichen betreten unbekanntOhneAusweis fluchtverdacht verharrt : Bool) : Wertung :=
-  und (ofBool (imDienst && betreten && (unbekanntOhneAusweis || fluchtverdacht || verharrt))) (if abzeichen then ja else offen)
+def festnahmeZulaessig (imDienst abzeichen betreten zurVorfuehrung unbekanntNichtFeststellbar fluchtverdacht verharrt : Bool) : Wertung :=
+  und (ofBool (imDienst && betreten && zurVorfuehrung && (unbekanntNichtFeststellbar || fluchtverdacht || verharrt)))
+    (if abzeichen then ja else offen)
 
 /-- § 77 Abs 1: Anlass für den Waffengebrauch: rechtswidriger Angriff auf Leib und Leben, oder eine bewaffnete Person, die beim verbotenen
     Durchstreifen betreten wird und die Waffe nicht ablegt oder wieder aufnimmt. -/
 def waffenAnlass (angriff bewaffnetBetreten waffeNichtAbgelegt waffeWiederAufgenommen : Bool) : Bool :=
   angriff || (bewaffnetBetreten && (waffeNichtAbgelegt || waffeWiederAufgenommen))
 
-/-- § 77 Abs 2: Der Gebrauch ist nur so weit zulässig, wie er zur Abwehr des Angriffs notwendig ist, und mit der am wenigsten gefährlichen
-    geeigneten Waffe. `angriff`: ein Angriff wird unternommen oder droht unmittelbar. Ohne Angriff nennt Abs 1 zwar den Anlass (bewaffnete
-    Person), Abs 2 erlaubt aber nur die Abwehr eines Angriffs: höchstens `offen`. Berechtigt sind die Organe nur „in Ausübung ihres Dienstes“
-    (Abs 1). -/
+/-- § 77 Abs 2: Der Gebrauch ist nur so weit zulässig, wie er zur Abwehr des unternommenen oder drohenden Angriffs notwendig ist, und mit der am
+    wenigsten gefährlichen geeigneten Waffe. `angriff`: ein Angriff wird unternommen oder droht. Ohne ihn gibt es nichts abzuwehren (`nein`),
+    auch wenn Abs 1 den Anlass der bewaffneten Person nennt. Berechtigt sind die Organe nur „in Ausübung ihres Dienstes“ (Abs 1). -/
 def waffengebrauch (imDienst anlass angriff : Bool) (notwendig : Wertung) (gelindesteWaffe : Bool) : Wertung :=
-  und (ofBool (imDienst && anlass)) (und (if angriff then ja else offen) (und notwendig (ofBool gelindesteWaffe)))
+  und (ofBool (imDienst && anlass && angriff)) (und notwendig (ofBool gelindesteWaffe))
 
 /-! ## Sätze -/
 
@@ -249,10 +264,16 @@ theorem schein_faelle :
     scheinErforderlich false false true false = false ∧ scheinErforderlich true false false false = false ∧
     scheinErforderlich false false false true = false := by decide
 
-/-- § 66 Abs 2 bis 4: sieben Tage ohne Genehmigung, acht nicht; in Eigenjagden sind nur die langen zu melden. -/
+/-- § 66 Abs 2 bis 4: sieben Tage ohne Genehmigung, acht nicht; in Eigenjagden sind die langen zu melden, bei den kurzen ist es offen. -/
 theorem schein_dauer :
-    langfristig 7 = false ∧ langfristig 8 = true ∧ meldepflichtig true 7 = false ∧ meldepflichtig true 8 = true ∧
-    meldepflichtig false 1 = true := by decide
+    langfristig 7 = false ∧ langfristig 8 = true ∧ meldepflichtig true 7 = offen ∧ meldepflichtig true 8 = ja ∧
+    meldepflichtig false 1 = ja := by decide
+
+/-- § 66 Abs 4 Satz 3: Jagd am 4. März 2030: am 3. März bekannt gegeben rechtzeitig, am 4. offen, am 5. zu spät. -/
+theorem bekanntgabe_vor_jagd :
+    bekanntgabeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 3⟩ = some ja ∧ bekanntgabeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 4⟩ = some offen ∧
+    bekanntgabeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 5⟩ = some nein ∧ bekanntgabeRechtzeitig ⟨2016, 3, 4⟩ ⟨2016, 3, 3⟩ = none := by
+  decide +kernel
 
 /-- § 66 Abs 3: Bei 230 ha sind zwei Scheine angemessen, der dritte ist offen. -/
 theorem scheine_je_115 : scheineAngemessen 230 2 = ja ∧ scheineAngemessen 230 3 = offen ∧ scheineAngemessen 114 1 = offen := by decide
@@ -320,23 +341,25 @@ theorem bestaetigung_grenzen_bgld_jagd :
     bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, true, none⟩ = some false ∧
     bestaetigungsfaehig ⟨2016, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, none⟩ = none := by decide +kernel
 
-/-- § 74 Abs 1: Bestellt 2030: bis Ende 2032 sicher rechtzeitig, 2033 offen, 2034 zu spät; drei Stunden reichen nie; vor 2021 nicht gerechnet. -/
+/-- § 74 Abs 1: Bestellt 2030: 2031 und 2032 sicher rechtzeitig, 2030 und 2033 offen, 2034 zu spät; drei Stunden reichen nie; vor 2021 nicht
+    gerechnet. -/
 theorem kurs_grenzen :
-    kursErfuellt ⟨2030, 3, 4⟩ 2032 4 = some ja ∧ kursErfuellt ⟨2030, 3, 4⟩ 2033 4 = some offen ∧
+    kursErfuellt ⟨2030, 3, 4⟩ 2030 4 = some offen ∧ kursErfuellt ⟨2030, 3, 4⟩ 2032 4 = some ja ∧ kursErfuellt ⟨2030, 3, 4⟩ 2033 4 = some offen ∧
     kursErfuellt ⟨2030, 3, 4⟩ 2034 4 = some nein ∧ kursErfuellt ⟨2030, 3, 4⟩ 2031 3 = some nein ∧
     kursErfuellt ⟨2020, 3, 4⟩ 2021 4 = none := by decide +kernel
 
-/-- § 76 Abs 2: außer Dienst nie; im Dienst ohne sichtbares Abzeichen offen; ein Grund genügt. -/
+/-- § 76 Abs 2: außer Dienst nie; im Dienst ohne sichtbares Abzeichen offen; ein Grund genügt; ohne den Zweck der Vorführung nie. -/
 theorem festnahme_faelle :
-    festnahmeZulaessig true true true true false false = ja ∧ festnahmeZulaessig true true true false false true = ja ∧
-    festnahmeZulaessig true true true false false false = nein ∧ festnahmeZulaessig true false true true true true = offen ∧
-    festnahmeZulaessig false true true true true true = nein ∧ festnahmeZulaessig true true false true true true = nein := by decide
+    festnahmeZulaessig true true true true true false false = ja ∧ festnahmeZulaessig true true true true false false true = ja ∧
+    festnahmeZulaessig true true true true false false false = nein ∧ festnahmeZulaessig true false true true true true true = offen ∧
+    festnahmeZulaessig false true true true true true true = nein ∧ festnahmeZulaessig true true false true true true true = nein ∧
+    festnahmeZulaessig true true true false true true true = nein := by decide
 
 /-- § 77 Abs 1 und 2: Ohne Anlass nie; mit Anlass hängt es an der Notwendigkeit und am gelindesten Mittel. -/
 theorem waffe_faelle :
     waffenAnlass false true true false = true ∧ waffenAnlass false true false false = false ∧ waffenAnlass true false false false = true ∧
     waffengebrauch true true true offen true = offen ∧ waffengebrauch true true true ja false = nein ∧
     waffengebrauch true false false ja true = nein ∧ waffengebrauch false true true ja true = nein ∧
-    waffengebrauch true true true ja true = ja ∧ waffengebrauch true true false ja true = offen := by decide
+    waffengebrauch true true true ja true = ja ∧ waffengebrauch true true false ja true = nein := by decide
 
 end AustrianLawLean.BgldJagdG.Jagdschutz

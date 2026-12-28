@@ -64,7 +64,7 @@ einen fehlenden Vertreter.
 
 ## Nicht modelliert
 
-Die Unterstützungserklärung und ihre Bestätigung (§ 35 Abs 3 bis 5), die Angaben je Bewerber, die Parteibezeichnung (§ 36), die
+Das Muster der Unterstützungserklärung (Anlage 3), die Angaben je Bewerber, die Parteibezeichnung (§ 36), die
 Strafregisterauskunft (§ 38 Abs 1), die Reihenfolge auf dem Stimmzettel (§ 40 Abs 2 und 3), die
 Streichung von Bewerbern (§ 38 Abs 3 Satz 2), die Berechtigung zum Landeswahlvorschlag und seine Unterschrift (§ 81 Abs 1, hier nur die
 Frist), § 81 Abs 3 und 4.
@@ -129,9 +129,18 @@ def rechtzeitig (f : Frist) (wahltag : Datum) (eingang : Eingang) : Wertung :=
   abGiltAb wahltag (rueck (Datum.toTag wahltag) f.tage f.bisMinute eingang)
 
 /-- § 35 Abs 2: unterstützt durch wenigstens ein Landtagsmitglied oder fünfmal so viele Wahlberechtigte wie Mandate im Wahlkreis.
-    Jede Unterstützung zählt nur beim zuerst eingelangten Vorschlag (§ 38 Abs 1); die Zahlen sind die gültigen. -/
-def unterstuetzt (mandateKreis mitgliederLandtag wahlberechtigte : Nat) : Bool :=
-  decide (1 ≤ mitgliederLandtag) || decide (5 * mandateKreis ≤ wahlberechtigte)
+    Jede Unterstützung zählt nur beim zuerst eingelangten Vorschlag (§ 38 Abs 1); die Zahlen sind die gültigen. `none` ohne Mandat im
+    Wahlkreis. -/
+def unterstuetzt (mandateKreis mitgliederLandtag wahlberechtigte : Nat) : Option Bool :=
+  if mandateKreis = 0 then none
+  else some (decide (1 ≤ mitgliederLandtag) || decide (5 * mandateKreis ≤ wahlberechtigte))
+
+/-- § 35 Abs 3 bis 5: Darf die Gemeinde die Unterstützungserklärung bestätigen? Die Person ist am Stichtag in der Landes-Wählerevidenz und
+    wahlberechtigt, erscheint persönlich, weist sich mit einem Lichtbildausweis aus, die Erklärung enthält Name, Geburtsdatum, Wohnadresse
+    und Partei, die Unterschrift wird vor der Behörde geleistet, und für die Person wurde noch keine Bestätigung ausgestellt. -/
+def unterstuetzungsBestaetigung (wahlberechtigtAmStichtag persoenlich lichtbildausweis angabenVollstaendig vorBehoerdeUnterschrieben
+    schonBestaetigt : Bool) : Bool :=
+  wahlberechtigtAmStichtag && persoenlich && lichtbildausweis && angabenVollstaendig && vorBehoerdeUnterschrieben && !schonBestaetigt
 
 /-- § 35 Abs 6 Z 2: Die Wahlkreisliste hat höchstens doppelt so viele Bewerber wie Mandate. -/
 def listeZulaessig (mandateKreis bewerber : Nat) : Bool := decide (bewerber ≤ 2 * mandateKreis)
@@ -150,11 +159,13 @@ def vertreter (genannt ersterBewerber : Nat) (benannt : Bool) : Nat := if benann
 
 /-- § 37 Abs 2: Die Partei ersetzt den Vertreter; es braucht die Unterschrift des letzten Vertreters oder, wenn er nicht zustimmt, die von
     mehr als der Hälfte der genannten Bewerber. -/
-def vertreterwechselWirksam (letzterUnterschrieben : Bool) (unterschriftenBewerber bewerber : Nat) : Bool :=
-  letzterUnterschrieben || decide (bewerber < 2 * unterschriftenBewerber)
+def vertreterwechselWirksam (letzterUnterschrieben : Bool) (unterschriftenBewerber bewerber : Nat) : Option Bool :=
+  if bewerber < unterschriftenBewerber then none
+  else some (letzterUnterschrieben || decide (bewerber < 2 * unterschriftenBewerber))
 
-/-- § 38 Abs 3 Satz 1: Der Vorschlag ist zurückzuweisen, wenn die Unterstützung fehlt oder die Voraussetzungen des § 35 Abs 6 fehlen. `angabenVollstaendig` meint
-    weder die Überlänge der Liste (§ 40 Abs 1) noch den Vertreter (§ 37 Abs 1), Lesart 5. -/
+/-- § 38 Abs 3 Satz 1: Der Vorschlag ist nach § 38 Abs 3 zurückzuweisen, wenn die Unterstützung fehlt oder die Voraussetzungen des § 35 Abs 6 fehlen. `angabenVollstaendig` meint
+    weder die Überlänge der Liste (§ 40 Abs 1) noch den Vertreter (§ 37 Abs 1), Lesart 5. `false` heißt nicht, dass der Vorschlag zuzulassen
+    ist: Verspätung (§ 35 Abs 1) und „nicht eingebracht“ (§ 36 Abs 2) sind nicht erfasst. -/
 def zurueckzuweisen (unterstuetzung angabenVollstaendig : Bool) : Bool := !unterstuetzung || !angabenVollstaendig
 
 /-- § 38 Abs 2: Die Zurückziehung einer Unterstützungserklärung nach Einlangen des Kreiswahlvorschlages wird nur bei glaubhaftem wesentlichem Irrtum, Täuschung oder Drohung
@@ -164,8 +175,9 @@ def unterstuetzungsRueckzugWirksam (nachEinlangen : Bool) (willensmangelGlaubhaf
   if nachEinlangen then willensmangelGlaubhaft.und (rechtzeitig .unterstuetzungZurueck wahltag eingang) else .offen
 
 /-- § 41 Abs 1: Die Zurückziehung trägt die Unterschrift des Landtagsmitglieds oder die von mehr als der Hälfte der Unterstützer. -/
-def zurueckziehungGefertigt (mitgliedUnterschrieben : Bool) (unterschriften unterstuetzer : Nat) : Bool :=
-  mitgliedUnterschrieben || decide (unterstuetzer < 2 * unterschriften)
+def zurueckziehungGefertigt (mitgliedUnterschrieben : Bool) (unterschriften unterstuetzer : Nat) : Option Bool :=
+  if unterstuetzer < unterschriften then none
+  else some (mitgliedUnterschrieben || decide (unterstuetzer < 2 * unterschriften))
 
 /-- § 41: Der Kreiswahlvorschlag ist zurückgezogen (Abs 1: Erklärung, Abs 2: Verzicht sämtlicher Wahlwerber). -/
 def zurueckgezogen (wahltag : Datum) (eingang : Eingang) (gefertigt alleVerzichtet : Bool) : Wertung :=
@@ -174,14 +186,18 @@ def zurueckgezogen (wahltag : Datum) (eingang : Eingang) (gefertigt alleVerzicht
 /-! ## Sätze -/
 
 /-- **Satz (Unterstützung, § 35 Abs 2):** Ein Landtagsmitglied genügt; mehr Unterstützungen schaden nie. -/
-theorem unterstuetzt_mono (m l l' w w' : Nat) (hl : l ≤ l') (hw : w ≤ w') (h : unterstuetzt m l w = true) :
-    unterstuetzt m l' w' = true := by
-  simp only [unterstuetzt, Bool.or_eq_true, decide_eq_true_eq] at h ⊢
-  omega
+theorem unterstuetzt_mono (m l l' w w' : Nat) (hl : l ≤ l') (hw : w ≤ w') (h : unterstuetzt m l w = some true) :
+    unterstuetzt m l' w' = some true := by
+  unfold unterstuetzt at h ⊢
+  by_cases hm : m = 0
+  · simp [hm] at h
+  · simp only [hm, ite_false, Option.some.injEq, Bool.or_eq_true, decide_eq_true_eq] at h ⊢
+    omega
 
 /-- **Satz (Landtagsmitglied, § 35 Abs 2):** Es genügt ohne weitere Unterschriften, gleich wie viele Mandate der Wahlkreis hat. -/
-theorem mitglied_ersetzt (m : Nat) : unterstuetzt m 1 0 = true := by
-  simp [unterstuetzt]
+theorem mitglied_ersetzt (m : Nat) (h : 0 < m) : unterstuetzt m 1 0 = some true := by
+  have h0 : m ≠ 0 := by omega
+  simp [unterstuetzt, h0]
 
 /-- **Satz (Streichung, § 40 Abs 1):** Nach der Streichung ist jede Liste zulässig, und zulässige Listen bleiben unverändert. -/
 theorem streichung_zulaessig (m b : Nat) :
@@ -192,12 +208,13 @@ theorem streichung_zulaessig (m b : Nat) :
 
 /-- **Satz (Grenzen):** fünf Unterschriften je Mandat, doppelte Liste, fünf Buchstaben, 36 Landeskandidaten, mehr als die Hälfte. -/
 theorem grenzen_bgld_ltwo :
-    unterstuetzt 5 0 24 = false ∧ unterstuetzt 5 0 25 = true ∧ unterstuetzt 5 1 0 = true ∧
+    unterstuetzt 5 0 24 = some false ∧ unterstuetzt 5 0 25 = some true ∧ unterstuetzt 5 1 0 = some true ∧ unterstuetzt 0 0 0 = none ∧
     listeZulaessig 5 10 = true ∧ listeZulaessig 5 11 = false ∧
     kurzbezeichnungLaengeZulaessig 5 = true ∧ kurzbezeichnungLaengeZulaessig 6 = false ∧
     landeslisteZulaessig 36 = true ∧ landeslisteZulaessig 37 = false ∧
-    zurueckziehungGefertigt false 12 25 = false ∧ zurueckziehungGefertigt false 13 25 = true ∧
-    vertreterwechselWirksam false 5 10 = false ∧ vertreterwechselWirksam false 6 10 = true := by
+    zurueckziehungGefertigt false 12 25 = some false ∧ zurueckziehungGefertigt false 13 25 = some true ∧
+    zurueckziehungGefertigt false 26 25 = none ∧ vertreterwechselWirksam false 5 10 = some false ∧
+    vertreterwechselWirksam false 6 10 = some true ∧ vertreterwechselWirksam false 11 10 = none := by
   decide
 
 /-- **Satz (Frist Kreiswahlvorschlag, Wahl am 19. Jänner 2025):** 13. Dezember 2024 um 13 Uhr rechtzeitig, eine Minute danach nicht. -/
@@ -222,6 +239,11 @@ example : zurueckzuweisen true true = false ∧ zurueckzuweisen false true = tru
 example : vertreter 3 1 true = 3 ∧ vertreter 3 1 false = 1 := by decide
 example : listeNachStreichung 5 12 = 10 := by decide
 
+/-- § 35 Abs 4: Wer das Formular nur unterschrieben abgibt, ohne persönlich zu erscheinen, unterstützt nicht. -/
+example : unterstuetzungsBestaetigung true true true true true false = true ∧
+    unterstuetzungsBestaetigung true false true true false false = false ∧
+    unterstuetzungsBestaetigung true true true true true true = false := by decide
+
 /-- Zurückziehung am 23. Dezember 2024 (Montag, 27. Tag vor dem 19. Jänner 2025) um 16 Uhr. -/
 example :
     zurueckgezogen ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 23⟩, 960⟩ true false = .ja ∧
@@ -245,5 +267,10 @@ example :
     rechtzeitig .erklaerungSelberKreis ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 1440⟩ = .ja ∧
     rechtzeitig .erklaerungSelberKreis ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 17⟩, 0⟩ = .nein := by
   decide +kernel
+
+/-- So viele Unterschriften wie Personen sind möglich; genau die Hälfte reicht ohne das Mitglied nicht. -/
+example : vertreterwechselWirksam false 3 3 = some true ∧
+    zurueckziehungGefertigt false 3 3 = some true ∧
+    zurueckziehungGefertigt false 2 4 = some false := by decide +kernel
 
 end AustrianLawLean.BgldLTWO.Vorschlag

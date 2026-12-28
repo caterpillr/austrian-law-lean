@@ -67,8 +67,9 @@ auslösende Ereignis wählt der Aufrufer.
 
 ## Nicht modelliert
 
-§ 83 Abs 1 Sätze 2 und 3 (Zuweisung nach der Listenreihung; kein Landesmandat für im Wahlkreis Gewählte), § 82 Abs 6 (mehr Grundmandate als Mandate des Wahlkreises), die Niederschriften und Verlautbarungen (§§ 78, 79, 81 Abs 5, 83 Abs 2
-bis 4), die Prüfung des Einspruchs (§ 84 Abs 2 bis 4), Verzicht und Streichung (§ 85 Abs 1, 2, 4 und 5), die Erschöpfung der Listen
+§ 83 Abs 1 Satz 4 (Berufung nach § 85 Abs 3 für nicht vergebene Mandate), § 82 Abs 6 (mehr Grundmandate als Mandate des Wahlkreises), die Niederschriften und Verlautbarungen (§§ 78, 79, 81 Abs 5, 83 Abs 2
+bis 4), die Prüfung des Einspruchs (§ 84 Abs 2 bis 4), der Verzicht und das Verlangen der Streichung selbst (§ 85 Abs 1, 4 und 5; nur als Liste der Gestrichenen), die Berufung der
+Ersatzperson nach § 85 Abs 2 Satz 1, die Erschöpfung der Listen
 über die Frist hinaus (§ 86), die Zahl der Wahlkreise (§ 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -108,24 +109,26 @@ def restmandatKreis (groesser gleich frei : Nat) : Zuweisung :=
   if frei ≤ groesser then .nein else if groesser + gleich ≤ frei then .ja else .los
 
 /-- § 75 Abs 2 und § 80 Z 1: mindestens vier Prozent der gültigen Stimmen im Land. -/
-def vierProzent (partei gueltig : Nat) : Bool := decide (4 * gueltig ≤ 100 * partei)
+def vierProzent (partei gueltig : Nat) : Bool := NRWO.Mandatsverteilung.ueberSperrklausel partei gueltig 0 && decide (partei ≤ gueltig)
 
-/-- § 75 Abs 2: Summe der Parteisummen, die für die Wahlzahl zählen. -/
-def zaehlendeStimmen (gueltig : Nat) (parteien : List Nat) : Nat :=
-  (parteien.filter (vierProzent · gueltig)).sum
+/-- § 75 Abs 2: Summe der Parteisummen, die für die Wahlzahl zählen. `none`, wenn die Parteisummen zusammen die gültigen Stimmen
+    übersteigen. -/
+def zaehlendeStimmen (gueltig : Nat) (parteien : List Nat) : Option Nat :=
+  if gueltig < parteien.sum then none else some (parteien.filter (vierProzent · gueltig)).sum
 
 /-- § 75 Abs 3: Wahlzahl, die Summe durch 36, in jedem Fall erhöht. -/
 def wahlzahl (stimmen : Nat) : Nat := NRWO.Mandatsverteilung.wahlzahl stimmen mitglieder
 
 /-- § 76 Abs 2: Mandate einer Partei in einem Wahlkreis. -/
-def kreisMandate (parteiImKreis w : Nat) : Nat := parteiImKreis / w
+def kreisMandate (parteiImKreis w : Nat) : Nat := NRWO.Mandatsverteilung.regionalMandate parteiImKreis w
 
 /-- Lesart 1: Reststimmen einer Partei über alle Wahlkreise. -/
 def reststimmen (kreise : List Nat) (w : Nat) : Nat := (kreise.map (· % w)).sum
 
-/-- § 80: Teilnahme am zweiten Ermittlungsverfahren. -/
-def nimmtTeil (grundmandate partei gueltig : Nat) (landesvorschlag : Bool) : Bool :=
-  (decide (0 < grundmandate) || vierProzent partei gueltig) && landesvorschlag
+/-- § 80: Teilnahme am zweiten Ermittlungsverfahren. `none` ohne gültige Stimmen oder bei mehr Parteistimmen als gültigen Stimmen. -/
+def nimmtTeil (grundmandate partei gueltig : Nat) (landesvorschlag : Bool) : Option Bool :=
+  if gueltig = 0 || decide (gueltig < partei) then none
+  else some (NRWO.Mandatsverteilung.ueberSperrklausel partei gueltig grundmandate && landesvorschlag)
 
 /-- Vertauscht die Stellen `a` und `b` einer Parteiliste. -/
 def tausche (a b j : Nat) : Nat := if j = a then b else if j = b then a else j
@@ -144,6 +147,17 @@ def reihtVor (aStimmen aPlatz bStimmen bPlatz : Nat) : Bool :=
 
 /-- § 83 Abs 1 Satz 1: mindestens vier Prozent der für die Partei landesweit abgegebenen gültigen Stimmen in Vorzugsstimmen. -/
 def vorzugsvorrang (vorzugsstimmen parteiStimmenLand : Nat) : Bool := decide (4 * parteiStimmenLand ≤ 100 * vorzugsstimmen)
+
+/-- § 83 Abs 1 Sätze 2 und 3 und § 85 Abs 3 Satz 2: die nächste Person auf dem Landeswahlvorschlag (`liste` in seiner Reihenfolge), die
+    ihre Streichung nicht verlangt hat (`gestrichen`) und kein Mandat hält (`haelt`, auch aus einem Wahlkreis). Wer die Berufung ablehnt,
+    bleibt in der Reihe (§ 85 Abs 4). Der Vertreter kann eine andere Person nennen (`ersatzNennungRechtzeitig`). -/
+def nachrueckerLand (liste gestrichen haelt : List Nat) : Option Nat :=
+  liste.find? (fun p => !gestrichen.contains p && !haelt.contains p)
+
+/-- § 85 Abs 2 Satz 2: Wer wegen der Wahl in die Landesregierung das Mandat abgegeben hat, bekommt es nach dem Ausscheiden aus dem Amt
+    wieder, wenn die Person nicht binnen acht Tagen gegenüber der Wahlbehörde verzichtet. `true`: Verzicht am Tag `eingang` ist noch in
+    der Frist (Tageszahlen). -/
+def verzichtAufWiederausuebungRechtzeitig (ausscheiden eingang : Nat) : Bool := decide (eingang ≤ vorwaerts ausscheiden 8)
 
 /-- § 84 Abs 1 mit § 88 Abs 1: Einspruch binnen drei Tagen nach der Verlautbarung. -/
 def einspruchRechtzeitig (verlautbarung eingang : Nat) : Bool := decide (eingang ≤ vorwaerts verlautbarung 3)
@@ -179,19 +193,25 @@ theorem restmandat_bleibt (kreisstimmen : List Nat) (summe : Nat) (h : kreisstim
 /-- **Satz (Gegenbeispiel, §§ 75, 76):** 9 350 Stimmen, die dritte Partei bleibt mit 350 unter vier Prozent: Wahlzahl 251; mit je einem
     Grundmandat der zweiten und dritten und 34 der ersten sind alle 36 im ersten Verfahren vergeben. -/
 theorem kleine_partei_fuellt_alle :
-    zaehlendeStimmen 9350 [8600, 400, 350] = 9000 ∧ wahlzahl 9000 = 251 ∧
+    zaehlendeStimmen 9350 [8600, 400, 350] = some 9000 ∧ wahlzahl 9000 = 251 ∧
     (([1255, 1255, 1255, 1255, 1255, 1255, 1004, 251, 251] : List Nat).map (kreisMandate · (wahlzahl 9000))).sum = mitglieder := by
   decide
 
 /-- **Satz (Zählende Stimmen, § 75 Abs 2):** höchstens die Summe aller Parteien. -/
-theorem zaehlend_le (gueltig : Nat) (parteien : List Nat) : zaehlendeStimmen gueltig parteien ≤ parteien.sum :=
-  sum_filter_le _ _
+theorem zaehlend_le (gueltig : Nat) (parteien : List Nat) (s : Nat) (h : zaehlendeStimmen gueltig parteien = some s) :
+    s ≤ parteien.sum := by
+  unfold zaehlendeStimmen at h
+  split at h
+  · simp at h
+  · injection h with h
+    exact h ▸ sum_filter_le _ _
 
 /-- **Satz (vier Prozent, §§ 75, 80):** 40 von 1 000 genügen, 39 nicht; ohne Grundmandat und unter vier Prozent keine Teilnahme, ohne
     Landeswahlvorschlag nie. -/
 theorem vierProzent_grenze :
-    vierProzent 40 1000 = true ∧ vierProzent 39 1000 = false ∧ nimmtTeil 0 39 1000 true = false ∧
-    nimmtTeil 1 39 1000 true = true ∧ nimmtTeil 0 40 1000 true = true ∧ nimmtTeil 5 500 1000 false = false := by
+    vierProzent 40 1000 = true ∧ vierProzent 39 1000 = false ∧ vierProzent 0 0 = false ∧ nimmtTeil 0 39 1000 true = some false ∧
+    nimmtTeil 1 39 1000 true = some true ∧ nimmtTeil 0 40 1000 true = some true ∧ nimmtTeil 5 500 1000 false = some false ∧
+    nimmtTeil 0 0 0 true = none := by
   decide
 
 /-- **Satz (Restmandat des Wahlkreises, § 3 Abs 4):** größere Reste zuerst; bei Gleichstand um das letzte Mandat das Los. -/
@@ -219,7 +239,13 @@ theorem reihtVor_total (s1 p1 s2 p2 : Nat) (h : p1 ≠ p2) : reihtVor s1 p1 s2 p
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Drei Parteien, 1 000 gültige Stimmen: 30 Stimmen (3 %) zählen nicht. Wahlzahl 970 / 36 + 1 = 27. -/
-example : zaehlendeStimmen 1000 [600, 370, 30] = 970 ∧ wahlzahl 970 = 27 := by decide
+example : zaehlendeStimmen 1000 [600, 370, 30] = some 970 ∧ wahlzahl 970 = 27 ∧ zaehlendeStimmen 900 [600, 370] = none := by decide
+
+/-- Nachrücken: die erste nicht gestrichene Person ohne Mandat; Verzicht binnen acht Tagen (Ausscheiden Montag, 20. Jänner 2025: bis
+    28. Jänner). -/
+example : nachrueckerLand [1, 2, 3, 4] [2] [1] = some 3 ∧ nachrueckerLand [1, 2] [1] [2] = none ∧
+    verzichtAufWiederausuebungRechtzeitig (Datum.toTag ⟨2025, 1, 20⟩) (Datum.toTag ⟨2025, 1, 28⟩) = true ∧
+    verzichtAufWiederausuebungRechtzeitig (Datum.toTag ⟨2025, 1, 20⟩) (Datum.toTag ⟨2025, 1, 29⟩) = false := by decide +kernel
 
 example : (([600, 370] : List Nat).map (kreisMandate · (wahlzahl 970))).sum < 36 :=
   restmandat_bleibt [600, 370] 970 (by decide)
@@ -246,7 +272,11 @@ example :
   decide +kernel
 
 example : amWahltag ⟨2024, 9, 2⟩ (nimmtTeil 0 40 1000 true) = none ∧
-    amWahltag ⟨2024, 9, 3⟩ (nimmtTeil 0 40 1000 true) = some true ∧ amWahltag ⟨2020, 1, 26⟩ (wahlzahl 970) = none := by
+    amWahltag ⟨2024, 9, 3⟩ (nimmtTeil 0 40 1000 true) = some (some true) ∧ amWahltag ⟨2020, 1, 26⟩ (wahlzahl 970) = none := by
   decide +kernel
+
+/-- Alle gültigen Stimmen für eine Partei sind möglich. -/
+example : vierProzent 100 100 = true ∧
+    nimmtTeil 0 100 100 true = some true := by decide +kernel
 
 end AustrianLawLean.BgldLTWO.Mandate

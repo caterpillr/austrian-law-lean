@@ -78,15 +78,17 @@ inductive Erwerber where
 /-- § 8 Abs 1 und 6: Darf die geförderte Wohnung in das Wohnungseigentum dieser Person übertragen werden? Eine natürliche Person muss
     sich außerdem verpflichten, ausschließlich diese Wohnung für ihr dringendes Wohnbedürfnis zu verwenden (`verpflichtet`, Abs 6).
     `beguenstigt` ist nach Abs 5 beim ersten Vertrag zu beurteilen; bei Übertragung an im selben Haushalt lebende nahestehende Personen
-    entfällt nach § 53 Abs 2a die Prüfung des Familieneinkommens. `none` vor dem 1. Jänner 2024.
+    entfällt nach § 53 Abs 2a die Prüfung des Familieneinkommens. `zustimmungGedeckt`: Es ist kein Veräußerungsverbot einverleibt, oder die
+    Übertragung braucht nach § 53 Abs 2a keine Zustimmung, oder das Land hat ihr schriftlich zugestimmt (§ 53 Abs 2). `true` heißt nur, dass
+    diese Bedingungen nicht entgegenstehen. `none` vor dem 1. Jänner 2024.
     @key p8/abs1
     @key p8/abs6 -/
-def uebertragungZulaessig (stichtag : Datum) (e : Erwerber) (verpflichtet : Bool) : Option Bool :=
+def uebertragungZulaessig (stichtag : Datum) (e : Erwerber) (verpflichtet zustimmungGedeckt : Bool) : Option Bool :=
   if Datum.lt stichtag fassung8 then none
-  else some (match e with
+  else some (zustimmungGedeckt && (match e with
     | .person b s => b && s && verpflichtet
     | .gemeindeOderGbv w => w
-    | .sonstige => false)
+    | .sonstige => false))
 
 /-! ## Vermietung -/
 
@@ -105,7 +107,8 @@ inductive Miete where
 
 /-- § 8 Abs 3 und 6: Zulässigkeit der Vermietung. Vermietung an eine Person ohne deren Verpflichtung zur ausschließlichen Nutzung
     (`verpflichtet`, Abs 6) ist unzulässig; bei juristischen Mietern ist ohne sie `offen`. `ausnahme`: Von Abs 3 ist nach Abs 3a
-    abzusehen oder die Vermietung ist nach Abs 4 bewilligt; dann ist sie an nicht Begünstigte nicht ausgeschlossen (`offen`). Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
+    abzusehen oder die Vermietung ist nach Abs 4 bewilligt; dann ist ein Mieter, an dem die Voraussetzungen des Abs 3 sonst scheiterten, nicht
+    ausgeschlossen (`offen`; Abs 6 bleibt). Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
     Beschränkung auf Dienstnehmer entfällt, und die Bedingung „begünstigte Personen“ steht im Satz über die Dienstnehmer: `offen`.
     `none` vor dem 1. Jänner 2024.
     @key p8/abs3 -/
@@ -114,12 +117,14 @@ def vermietungZulaessig (stichtag : Datum) (m : Miete) (verpflichtet ausnahme : 
   else
     -- Abs 6 trifft den Mieter; bei juristischen Mietern sagt der Text nicht, wer sich verpflichtet.
     let abs6 : Wertung := if verpflichtet then .ja else .offen
+    -- Abs 3a und 4: Die Ausnahme hebt ein Scheitern an Abs 3 auf (offen), nicht die Verpflichtung nach Abs 6.
+    let abs3 : Wertung → Wertung := fun w => if ausnahme && decide (w = .nein) then .offen else w
     some (match m with
       | .anPerson b =>
         if !b && ausnahme then .offen else if b && verpflichtet then .ja else .nein
-      | .zurWeitergabeAnDienstnehmer v b => Wertung.und (if v && b then .ja else .nein) abs6
-      | .anKoerperschaft v b => Wertung.und (if !v then .nein else if b then .ja else .offen) abs6
-      | .anBehindertenbetreuung v => Wertung.und (if v then .ja else .nein) abs6)
+      | .zurWeitergabeAnDienstnehmer v b => Wertung.und (abs3 (if v && b then .ja else .nein)) abs6
+      | .anKoerperschaft v b => Wertung.und (abs3 (if !v then .nein else if b then .ja else .offen)) abs6
+      | .anBehindertenbetreuung v => Wertung.und (abs3 (if v then .ja else .nein)) abs6)
 
 /-- Ergebnis des Abs 3a. -/
 inductive Absehen where
@@ -185,13 +190,13 @@ example : bewerberEignung ⟨2026, 1, 1⟩ .kaufDurchMieter true false = some tr
 
 /-! ## Beispiele -/
 
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) true = some true := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true false) true = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person false true) true = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv true) true = some true := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv false) true = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ .sonstige true = some false := by decide
-example : uebertragungZulaessig ⟨2023, 12, 31⟩ .sonstige true = none := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) true true = some true := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true false) true true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person false true) true true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv true) true true = some true := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv false) true true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ .sonstige true true = some false := by decide
+example : uebertragungZulaessig ⟨2023, 12, 31⟩ .sonstige true true = none := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) true false = some .ja := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true false = some .nein := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true true) true false = some .ja := by decide
@@ -203,6 +208,11 @@ example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft false true) tru
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) true false = some .ja := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung false) true false = some .nein := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true true = some .offen := by decide
+/-- § 8 Abs 3a: Auch bei Weitergabe an Dienstnehmer ist mit der Ausnahme nicht Begünstigte nicht ausgeschlossen. -/
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true false) true true = some .offen := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) false true = some .nein := by decide
+/-- § 53 Abs 2: ohne Zustimmung bei einverleibtem Veräußerungsverbot keine Übertragung. -/
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) true false = some false := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) false false = some .offen := by decide
 example : abgehen ⟨2026, 1, 1⟩ 6 true true 1 = some .abzusehen := by decide
 example : abgehen ⟨2026, 1, 1⟩ 5 true true 0 = some .nein := by decide
@@ -211,7 +221,7 @@ example : abgehen ⟨2018, 9, 11⟩ 6 true true 0 = none := by decide
 example : bewerberEignung ⟨2026, 1, 1⟩ .miete false true = some false := by decide
 example : bewerberEignung ⟨2026, 1, 1⟩ .ersterVertragKaufOderAnwartschaft false true = some true := by decide
 example : bewerberEignung ⟨2023, 12, 31⟩ .miete true true = none := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) false = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) false true = some false := by decide
 example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) false false = some .nein := by decide
 
 end AustrianLawLean.StmkWFG.Nutzung

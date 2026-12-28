@@ -31,13 +31,16 @@ Quelle: RIS, Kärntner Gemeindehaushaltsgesetz (K-GHG), Gesetzesnummer 20000355,
   LGBl. Nr. 80/2019 wieder in Kraft.“ Die Novelle LGBl. Nr. 72/2026 (`LGBLA_KA_20261119_72`, kundgemacht am 19. November 2026)
   hebt diese Übergangsbestimmung in ihrem Art. XIV Abs 1 auf; § 37 selbst ändert sie nicht. Die Anlage 1 im RIS zeigt Abs 5 am
   28. Dezember 2026 noch.
+* **Art 35 Abs 3 K-LVG** (`LKT40016061`): „Soweit nicht ausdrücklich anderes bestimmt ist, treten Landesgesetze mit Ablauf des Tages ihrer
+  Kundmachung im Landesgesetzblatt in Kraft und gelten für das gesamte Landesgebiet.“
 
 ## Geltungsbeginn
 
 §§ 23 bis 55 gelten seit dem 1. Jänner 2020. `kontokorrentZulaessig` gibt vor dem 1. August 2020 `none` (die Grenze nach der alten
 Gemeindehaushaltsordnung ist nicht modelliert), dann 45 Prozent (bis Ende 2021, auf die Einnahmen 2019), 33
 Prozent (2022 bis 17. November 2023) und seither 50 Prozent. Die in Art. VII Abs 5 angeordnete Rückkehr zu 33 Prozent ab 1. Jänner
-2027 ist durch LGBl. Nr. 72/2026 vorher weggefallen; auch die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt in § 37 50 Prozent. Die Fassungen vor 2020 sind nicht modelliert. Funktionen ohne
+2027 ist durch LGBl. Nr. 72/2026 vorher weggefallen (kundgemacht am 19. November 2026 ohne eigenen Tag des Inkrafttretens, also nach
+Art 35 Abs 3 K-LVG seit 20. November 2026); auch die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt in § 37 50 Prozent. Die Fassungen vor 2020 sind nicht modelliert. Funktionen ohne
 Angabe von Träger und Tag (etwa `kontokorrentProzent`, `kontokorrentAnlass`, `zweckwidmungAenderbar`, `tagesabschlussGemeinsam`)
 prüfen Beginn und Träger nicht.
 
@@ -49,8 +52,6 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 
 ## Lesarten
 
-* **Ab dem 1. Jänner 2027:** Die Novelle LGBl. Nr. 72/2026 nennt für ihr Inkrafttreten keinen eigenen Tag. Das Modell nimmt an, dass
-  sie vor dem Ablauf des 31. Dezember 2026 in Kraft war, die Befristung also nie wirksam wurde.
 * **45 Prozent:** Art. V Abs 4 ersetzt für 2020 und 2021 die 33 Prozent; die Basis sind die Einnahmen 2019, nicht die
   zweitvorangegangenen Jahre.
 

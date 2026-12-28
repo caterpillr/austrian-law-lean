@@ -532,6 +532,20 @@
       "historisch": [
         "LKT40013228"
       ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LKT40009161",
+      "hash": "sha256:9db97b640f96b91be445d96a41bdcb69f879e8d3009a9992983dba62ea7df7f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
     }
   ],
   "judikatur": [

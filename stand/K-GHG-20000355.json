@@ -59,7 +59,8 @@
         "AustrianLawLean/KtnGHG/Investition.lean",
         "AustrianLawLean/KtnGHG/Kasse.lean",
         "AustrianLawLean/KtnGHG/Voranschlag.lean"
-      ]
+      ],
+      "notiz": "Art. VII Abs 5 durch LGBl. Nr. 72/2026 (LGBLA_KA_20261119_72, Art. XIV Abs 1) aufgehoben; sha256 des Textes (Tags entfernt) am 2026-12-28: 68883f1dfba0632912f4b49ad67d380daa2909fea7c31e62dcde02204cc1c513"
     },
     {
       "kurz": "K-GHG",

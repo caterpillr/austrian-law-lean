@@ -1,4 +1,5 @@
 import AustrianLawLean.BgldJagdG.Pacht
+import AustrianLawLean.BgldJagdG.Versteigerung
 
 /-!
 # Burgenländisches Jagdgesetz 2017: Kaution, Pachtbetrag und seine Verwendung, Ende der Pacht (§§ 47, 48, 50, 55, 57, 58)
@@ -46,7 +47,10 @@ Jagdausschusses (RIS, Fassung zum 3. Juli 2024, gelesen); seit 4. Juli 2024 sind
 abgegebenen Stimmen. Maßgebend ist hier der Tag, an dem beschlossen oder aufgelegt wird (**Lesart**). § 50 Abs 2 gilt erst seit
 1. Jänner 2018 (§ 170 Abs 6). § 50 Abs 5a gibt es seit 27. Februar 2021 (RIS, Fassungen zum 26. und 27. Februar 2021, gelesen);
 befristet bis 31. Dezember 2020 hatte ihn schon das LGBl. Nr. 25/2020 eingefügt (§ 170 Abs 11), diese Zeit ist nicht gerechnet. Nach § 171
-Abs 12 durfte wegen der COVID-19-Pandemie von der früheren Vierwochenfrist des Abs 4 und 6 abgesehen werden (Eingabe `hinderung`).
+Abs 12 durfte wegen der COVID-19-Pandemie von der früheren Vierwochenfrist des Abs 4 und 6 abgesehen werden (Eingabe `hinderung`). Die
+übrigen Fristen ab einem Ereignis, die den 22. März bis 30. April 2020 berühren, sind `offen` statt `nein` (COVID-19-VwBG; nicht Bestimmung
+für Bestimmung geprüft). Ein Ereignis vor dem Auslöser der Frist gibt `none`. Bei der Beschwerde beim Obmann ist eine nur nach der Aufgabe
+rechtzeitige Sendung `offen` (`Jagdausschuss.anbringenFrist`).
 
 ## Rechtsprechung
 
@@ -83,6 +87,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender rechtzeitigAvgOderArt5)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig covidNeubeginn)
 
 /-- § 170 Abs 1: Inkrafttreten. -/
 def giltAb : Datum := ⟨2017, 5, 1⟩
@@ -93,7 +98,9 @@ def neu50 : Datum := ⟨2024, 7, 4⟩
 /-- § 47 Abs 1 und § 48 Abs 1: zwei Monate vor dem ersten Tag `beginn` der Jagdperiode. Wann die Periode beginnt, sagt § 12 nicht (Abs 2
     regelt nur das Jagdjahr); der Tag ist darum eine Eingabe. -/
 def zweiMonateVorPeriode (beginn : Datum) : Datum :=
-  if beginn.monat ≤ 2 then ⟨beginn.jahr - 1, beginn.monat + 10, beginn.tag⟩ else ⟨beginn.jahr, beginn.monat - 2, beginn.tag⟩
+  let j := if beginn.monat ≤ 2 then beginn.jahr - 1 else beginn.jahr
+  let m := if beginn.monat ≤ 2 then beginn.monat + 10 else beginn.monat - 2
+  ⟨j, m, min beginn.tag (Datum.tageImMonat j m)⟩
 
 /-- „spätestens bis zwei Monate vor Beginn“ ist zurückberechnet: Fällt der Tag auf einen freien Tag (etwa den 1. November), ist zwischen dem
     vorangehenden Werktag und ihm offen; verschoben wird nie auf den nächsten Werktag. -/
@@ -126,7 +133,7 @@ def folgePachtbetragRechtzeitig (jagdjahr : Nat) (erlag : Datum) : Option Wertun
 /-- § 47 Abs 5, § 48 Abs 2 und 3, § 58 Abs 5: die Zweiwochenfristen (Ergänzung der Kaution, Zahlungsauftrag, Nachzahlung, Anzeige der
     Auflösung). -/
 def zweiWochenRechtzeitig (ab tag : Datum) : Option Wertung :=
-  if Datum.lt ab giltAb then none else some (rechtzeitigAvgOderArt5 (ab.plusTage 14) tag)
+  if Datum.lt ab giltAb then none else Versteigerung.fristTage ab 14 tag
 
 /-- § 47 Abs 7: Ist die Kaution am Tag `tag` zurückzustellen? Vier Wochen nach Ablauf der Pachtzeit, wenn die Verpflichtungen erfüllt
     sind und kein Haftungsgrund vorliegt. -/
@@ -166,22 +173,33 @@ def vierWochenOderNachgeholt (erlag tag : Datum) (hinderung : Wertung) : Wertung
     nur bis 3. Juli 2024 von Bedeutung. -/
 def verzeichnisRechtzeitig (erlag beginn : Datum) (hinderung : Wertung) : Option Wertung :=
   if Datum.lt beginn giltAb then none
-  else if Datum.lt beginn neu50 then some (vierWochenOderNachgeholt erlag beginn hinderung)
+  else if Datum.lt beginn neu50 then
+    if Datum.lt beginn erlag then none else some (vierWochenOderNachgeholt erlag beginn hinderung)
   else some (rechtzeitigAvgOderArt5 ⟨beginn.jahr, 4, 15⟩ beginn)
 
-/-- § 50 Abs 4: Beschwerde gegen die Anteile binnen zweier Wochen ab dem Anschlag der Kundmachung. -/
-def anteilsbeschwerdeRechtzeitig (anschlag eingang : Datum) : Option Wertung := zweiWochenRechtzeitig anschlag eingang
+/-- § 50 Abs 4: Beschwerde gegen die Anteile binnen zweier Wochen ab dem Anschlag der Kundmachung beim Obmann; `aufgabe`: Tag der Aufgabe
+    zur Post. -/
+def anteilsbeschwerdeRechtzeitig (anschlag eingang : Datum) (aufgabe : Option Datum) : Option Wertung :=
+  Jagdausschuss.anbringenFrist anschlag 14 eingang aufgabe
 
 /-- § 50 Abs 5 und 5a: Kann der Anteil am Tag `tag` noch behoben werden? `beginn`: Beginn der sechsmonatigen Frist; `verlaengerung` in
-    Monaten, nur mit wichtigem Grund und höchstens drei (Abs 5a, seit 27. Februar 2021). `none` bei mehr als drei Monaten Verlängerung. -/
-def behebbar (beginn tag : Datum) (verlaengerung : Nat) : Option Wertung :=
-  if Datum.lt beginn giltAb || decide (3 < verlaengerung) ||
+    Monaten, nur mit wichtigem Grund und höchstens drei (Abs 5a, seit 27. Februar 2021); `vorAblaufGewaehrt`: die Behörde hat sie vor Ablauf
+    der sechs Monate gewährt. Ob eine abgelaufene Frist noch verlängert werden kann, sagt Abs 5a nicht: Ohne Gewährung vor Ablauf ist nach dem
+    Ende der sechs Monate auch innerhalb der verlängerten Zeit nur `offen`. Frühjahr 2020 `offen` statt `nein`. `none` bei mehr als drei Monaten
+    Verlängerung und vor dem Beginn. -/
+def behebbar (beginn tag : Datum) (verlaengerung : Nat) (vorAblaufGewaehrt : Bool) : Option Wertung :=
+  if Datum.lt beginn giltAb || Datum.lt tag beginn || decide (3 < verlaengerung) ||
     (decide (0 < verlaengerung) && Datum.lt tag ⟨2021, 2, 27⟩) then none
-  else some (rechtzeitigAvgOderArt5 (beginn.plusMonate (6 + verlaengerung)) tag)
+  else
+    let am := fun monate => antragsfristAnhaengig beginn (beginn.plusMonate monate) (covidNeubeginn.plusMonate monate) tag
+    some (if am 6 = ja then ja
+      else if verlaengerung = 0 then am 6
+      else if vorAblaufGewaehrt then am (6 + verlaengerung)
+      else und (am (6 + verlaengerung)) offen)
 
-/-- § 50 Abs 6: Ist die andere Verwendung wirksam beschlossen? `am`: Tag des Beschlusses; `erlag`: Tag des Erlags; `dafuer` von `abgegeben`
+/-- § 50 Abs 6: Sind Mehrheit, Tag und Widerspruch für die andere Verwendung erfüllt? `am`: Tag des Beschlusses; `erlag`: Tag des Erlags; `dafuer` von `abgegeben`
     Stimmen; `hinderung` wie oben; `mitglieder` des Jagdausschusses; `widerspruch` von `flaeche` der sonst Bezugsberechtigten. Geprüft sind nur
-    Mehrheit, Tag und Widerspruch, nicht die Beschlussfähigkeit (§ 30 Abs 5). `none` bei unmöglichen Zahlen oder
+    Mehrheit, Tag und Widerspruch, nicht Ladung und Teilnahme (§ 30 Abs 5). `none` bei unmöglichen Zahlen oder
     vor dem Inkrafttreten. Ob der Zweck nach Abs 6 Satz 1 vorliegt, prüft die Funktion nicht. -/
 def andereVerwendung (am erlag : Datum) (hinderung : Wertung) (dafuer abgegeben mitglieder widerspruch flaeche : Nat) : Option Wertung :=
   if Datum.lt am giltAb || decide (abgegeben < dafuer) || decide (mitglieder < abgegeben) || decide (flaeche < widerspruch) then none
@@ -196,7 +214,8 @@ def andereVerwendung (am erlag : Datum) (hinderung : Wertung) (dafuer abgegeben 
 
 /-- § 55 Abs 1 Satz 2: Erklärung der Vertretung des Nachlasses, nicht fortzusetzen, binnen drei Monaten nach dem Tod. -/
 def nachlasserklaerungRechtzeitig (tod erklaerung : Datum) : Option Wertung :=
-  if Datum.lt tod giltAb then none else some (rechtzeitigAvgOderArt5 (tod.plusMonate 3) erklaerung)
+  if Datum.lt tod giltAb || Datum.lt erklaerung tod then none
+  else some (antragsfristAnhaengig tod (tod.plusMonate 3) (covidNeubeginn.plusMonate 3) erklaerung)
 
 /-- § 55 Abs 1 Satz 1 und 2: Erklärung der Erben (binnen zwei Wochen nach der Einantwortung) und Widerspruch des Jagdausschusses (binnen zwei
     Wochen nach Kenntnis der Einantwortung). -/
@@ -212,7 +231,7 @@ def alleErbenTreten (flaeche erben : Nat) : Wertung :=
 /-- § 55 Abs 3: Fortführung durch die Rechtsnachfolgerin einer untergegangenen juristischen Person: Zustimmung des Jagdausschusses innerhalb
     von vier Wochen ab Kenntnis des Untergangs. -/
 def fortfuehrungRechtzeitig (kenntnis zustimmung : Datum) : Option Wertung :=
-  if Datum.lt kenntnis giltAb then none else some (rechtzeitigAvgOderArt5 (kenntnis.plusTage 28) zustimmung)
+  if Datum.lt kenntnis giltAb then none else Versteigerung.fristTage kenntnis 28 zustimmung
 
 /-- Wofür die frühere Pächterin oder der frühere Pächter bei verschuldeter Auflösung haftet (Cent). -/
 structure Haftung where
@@ -220,19 +239,22 @@ structure Haftung where
   ausfall : Nat
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 3: Haftung bei Auflösung aus Verschulden. Ohne Verschulden keine; bei freihändiger Neuverpachtung kein Ausfall. -/
+/-- § 57 Abs 3: Haftung bei Auflösung aus Verschulden. Ohne Verschulden keine Haftung nach § 57 Abs 3 (Ansprüche aus anderen Gründen, etwa dem
+    Vertrag, sind damit nicht beurteilt); bei freihändiger Neuverpachtung kein Ausfall. -/
 def haftungNachAufloesung (verschulden freihaendigNeu : Bool) (kosten ausfall : Nat) : Haftung :=
   if !verschulden then ⟨0, 0⟩
   else ⟨kosten, if freihaendigNeu then 0 else ausfall⟩
 
-/-- § 56 Z 7: Auflösungsgrund wegen Wildschadens: trotz schriftlicher Mahnung länger als drei Monate nach Fälligkeit in Verzug. -/
-def wildschadenVerzug (faellig heute : Datum) (gemahnt : Bool) : Option Bool :=
-  if Datum.lt faellig giltAb then none else some (gemahnt && Datum.lt (faellig.plusMonate 3) heute)
+/-- § 56 Z 7: Auflösungsgrund wegen Wildschadens: trotz schriftlicher Mahnung mit der Bezahlung des von der Behörde rechtskräftig
+    festgestellten Wildschadens länger als drei Monate nach Fälligkeit in Verzug. `bezahlt`: am Tag `heute` bereits bezahlt. -/
+def wildschadenVerzug (faellig heute : Datum) (gemahnt bezahlt rechtskraeftigFestgestellt : Bool) : Option Bool :=
+  if Datum.lt faellig giltAb then none
+  else some (gemahnt && rechtskraeftigFestgestellt && !bezahlt && Datum.lt (faellig.plusMonate 3) heute)
 
 /-- § 58 Abs 1: Anzeige der Eigenjagdverpachtung binnen acht Tagen, der Unter- oder Weiterverpachtung binnen einer Woche nach Abschluss. -/
 def eigenjagdAnzeigeRechtzeitig (abschluss anzeige : Datum) (unterOderWeiter : Bool) : Option Wertung :=
   if Datum.lt abschluss giltAb then none
-  else some (rechtzeitigAvgOderArt5 (abschluss.plusTage (if unterOderWeiter then 7 else 8)) anzeige)
+  else Versteigerung.fristTage abschluss (if unterOderWeiter then 7 else 8) anzeige
 
 /-! ## Sätze -/
 
@@ -311,13 +333,19 @@ theorem verzeichnis_fristen :
     verzeichnisRechtzeitig ⟨2020, 1, 10⟩ ⟨2020, 6, 1⟩ ja = some ja := by
   decide +kernel
 
-example : anteilsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ = some ja := by decide +kernel
+example : anteilsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ none = some ja ∧
+    anteilsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ (some ⟨2030, 3, 18⟩) = some offen := by decide +kernel
+
+/-- Vor dem Auslöser keine Antwort; die Frist zwei Monate vor dem 30. April 2032 endet am 29. Februar. -/
+example : zweiWochenRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧ nachlasserklaerungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧
+    behebbar ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ 0 false = none ∧ zweiMonateVorPeriode ⟨2032, 4, 30⟩ = ⟨2032, 2, 29⟩ := by decide +kernel
 
 /-- § 50 Abs 5 und 5a: sechs Monate, mit Verlängerung bis neun; mehr als drei Monate gibt es nicht, und vor dem 27. Februar 2021 keine. -/
 theorem behebung_grenzen :
-    behebbar ⟨2030, 3, 4⟩ ⟨2030, 9, 4⟩ 0 = some ja ∧ behebbar ⟨2030, 3, 4⟩ ⟨2030, 9, 5⟩ 0 = some nein ∧
-    behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 4⟩ 3 = some ja ∧ behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 5⟩ 3 = some nein ∧
-    behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 4⟩ 4 = none ∧ behebbar ⟨2020, 3, 4⟩ ⟨2020, 9, 4⟩ 1 = none := by decide +kernel
+    behebbar ⟨2030, 3, 4⟩ ⟨2030, 9, 4⟩ 0 false = some ja ∧ behebbar ⟨2030, 3, 4⟩ ⟨2030, 9, 5⟩ 0 false = some nein ∧
+    behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 4⟩ 3 true = some ja ∧ behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 5⟩ 3 true = some nein ∧
+    behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 4⟩ 3 false = some offen ∧ behebbar ⟨2030, 3, 4⟩ ⟨2030, 12, 4⟩ 4 true = none ∧
+    behebbar ⟨2020, 3, 4⟩ ⟨2020, 9, 4⟩ 1 true = none := by decide +kernel
 
 /-- § 50 Abs 6: Bei sieben Mitgliedern und sechs abgegebenen Stimmen reichen vier Ja seit dem 4. Juli 2024, davor nicht (zwei Drittel aller
     sieben sind fünf). -/
@@ -355,13 +383,44 @@ theorem haftung_faelle_bgld_jagd :
 
 /-- § 56 Z 7: genau drei Monate nach Fälligkeit noch nicht, am Tag danach schon; ohne Mahnung nie. -/
 theorem verzug_drei_monate :
-    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2030, 6, 4⟩ true = some false ∧ wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2030, 6, 5⟩ true = some true ∧
-    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ false = some false := by decide +kernel
+    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2030, 6, 4⟩ true false true = some false ∧
+    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2030, 6, 5⟩ true false true = some true ∧
+    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ false false true = some false ∧
+    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ true true true = some false ∧
+    wildschadenVerzug ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ true false false = some false := by decide +kernel
 
 /-- § 58 Abs 1: acht Tage, für die Unterverpachtung eine Woche. -/
 theorem eigenjagd_anzeige :
     eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ false = some ja ∧
     eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ true = some nein ∧
     eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 11⟩ true = some ja := by decide +kernel
+
+/-- Letzter Tag und Tag danach der übrigen Fristen. -/
+example : verzeichnisRechtzeitig ⟨2030, 1, 10⟩ ⟨2030, 4, 15⟩ .nein = some .ja ∧
+    verzeichnisRechtzeitig ⟨2030, 1, 10⟩ ⟨2030, 4, 16⟩ .nein = some .nein ∧
+    anteilsbeschwerdeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 19⟩ none = some .ja ∧
+    anteilsbeschwerdeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 20⟩ none = some .nein ∧
+    behebbar ⟨2030, 3, 5⟩ ⟨2030, 9, 5⟩ 0 false = some .ja ∧
+    behebbar ⟨2030, 3, 5⟩ ⟨2030, 9, 6⟩ 0 false = some .nein ∧
+    behebbar ⟨2020, 8, 31⟩ ⟨2021, 2, 26⟩ 1 true = none ∧
+    behebbar ⟨2020, 8, 31⟩ ⟨2021, 2, 27⟩ 1 true = some .ja ∧
+    nachlasserklaerungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 6, 5⟩ = some .ja ∧
+    nachlasserklaerungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 6, 6⟩ = some .nein ∧
+    fortfuehrungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 2⟩ = some .ja ∧
+    fortfuehrungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 3⟩ = some .nein ∧
+    eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 13⟩ false = some .ja ∧
+    eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 14⟩ false = some .nein ∧
+    eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 12⟩ true = some .ja ∧
+    eigenjagdAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 13⟩ true = some .nein ∧
+    wildschadenVerzug ⟨2017, 4, 30⟩ ⟨2030, 1, 1⟩ true false true = none := by decide +kernel
+
+/-- Zwei Monate vor Periodenbeginn über den Jahreswechsel; zwei Wochen ab Dienstag, 5. März 2030. -/
+example : zweiMonateVorPeriode ⟨2031, 1, 15⟩ = ⟨2030, 11, 15⟩ ∧ zweiMonateVorPeriode ⟨2031, 2, 15⟩ = ⟨2030, 12, 15⟩ ∧
+    zweiMonateVorPeriode ⟨2031, 3, 15⟩ = ⟨2031, 1, 15⟩ ∧
+    zweiWochenRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 19⟩ = some .ja ∧ zweiWochenRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 20⟩ = some .nein := by decide +kernel
+
+/-- Verzeichnis am 15. April 2031; drei Monate Verlängerung ohne Gewährung vor Ablauf: nach dem neunten Monat nein. -/
+example : verzeichnisRechtzeitig ⟨2031, 1, 10⟩ ⟨2031, 4, 15⟩ .nein = some .ja ∧
+    behebbar ⟨2030, 3, 5⟩ ⟨2030, 12, 5⟩ 3 false = some .offen ∧ behebbar ⟨2030, 3, 5⟩ ⟨2030, 12, 6⟩ 3 false = some .nein := by decide +kernel
 
 end AustrianLawLean.BgldJagdG.Pachtbetrag

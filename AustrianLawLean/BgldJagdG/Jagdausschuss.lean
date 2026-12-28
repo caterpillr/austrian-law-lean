@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -29,8 +30,12 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   die Wahl des Jagdausschusses weniger als 30% der Gesamtstimmenanzahl des Genossenschaftsjagdgebietes abgegeben wurde, haben die
   Mitglieder des Gemeinderates die Funktion des Jagdausschusses auszuüben.“
 * **§ 27 Abs 2 Z 1:** „alle natürlichen Personen, die spätestens am Tag vor der Jagdausschusswahl das 18. Lebensjahr vollendet haben;“
-* **§ 28 Abs 2 (Auszug):** „Die Anfechtung der Wahl ist innerhalb von zwei Wochen nach Verlautbarung des Wahlergebnisses […]
-  schriftlich einzubringen.“
+* **§ 28 Abs 2 (Auszug):** „Die Anfechtung der Wahl ist innerhalb von zwei Wochen nach Verlautbarung des Wahlergebnisses bei der
+  Bürgermeisterin oder dem Bürgermeister am jeweiligen Gemeindeamt schriftlich einzubringen. Über die Anfechtung entscheidet die
+  Bezirksverwaltungsbehörde […]“
+* **§ 33 Abs 3 AVG** (`NOR40254631`, Auszug): „In die Frist werden nicht eingerechnet: 1. die Tage von der Übergabe an einen Zustelldienst im Sinne des § 2
+  Z 7 ZustG zur Übermittlung an die Behörde bis zum Einlangen bei dieser (Postlauf); […]“
+* **Art I Abs 2 Z 1 EGVG** (`NOR40148193`): „das AVG auf das behördliche Verfahren der Verwaltungsbehörden“
 * **§ 30 Abs 3 (Auszug):** „Ein solcher Beschluss bedarf der Zustimmung von mindestens zwei Dritteln sämtlicher Mitglieder des
   Jagdausschusses.“
 * **§ 30 Abs 5 (Auszug):** „[…] spätestens am dritten Tag vor der Sitzung gegen Nachweis schriftlich eingeladen wurden und außer dem
@@ -52,10 +57,19 @@ Das Gesetz trat am 1. Mai 2017 in Kraft (§ 170 Abs 1). Die Funktionen mit einem
 gelesen). § 25 (Fassung seit 12. März 2021), § 27 und § 30 (seit 27. Februar 2021) wurden mit den Fassungen vom 1. Juni 2017
 verglichen: In § 25 und § 27 sind nur Bezeichnungen geändert, § 30 Abs 11 erhielt den Satz über die Einschau (hier nicht gerechnet).
 
+Im Frühjahr 2020 waren Fristen in anhängigen Verwaltungsverfahren unterbrochen oder nicht eingerechnet (COVID-19-VwBG). Ob das jede hier
+gerechnete Frist erfasst, ist nicht geprüft: Die Fristen dieser Module, die den Zeitraum vom 22. März bis 30. April 2020 berühren, sind dort
+`offen` statt `nein`.
+
 Die beim Inkrafttreten laufenden Funktionsperioden der Jagdausschüsse bleiben unberührt (§ 171 Abs 1); für sie rechnet das Modell die
 Zusammensetzung und Wahl nicht.
 
-**Lesarten und Annahmen:** Ein Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet. Mitglied der Jagdgenossenschaft ist nur, auf
+**Postlauf (Lesart offen):** Über die Anfechtung entscheidet die Bezirksverwaltungsbehörde; nach Art I Abs 2 Z 1 EGVG gilt für ihr Verfahren
+das AVG (Art I Abs 3 Z 4 EGVG nimmt diese Wahl nicht aus). Ob § 33 Abs 3 AVG auch für die Aufgabe an das Gemeindeamt als gesetzliche
+Einbringungsstelle gilt, ist nicht durch Rechtsprechung geprüft: Wurde rechtzeitig zur Post gegeben, aber zu spät eingelangt, ist das Ergebnis
+`offen`, nie `nein`. Dasselbe gilt in `BgldJagdG.Versteigerung` und `BgldJagdG.Pachtbetrag` für die Beschwerden beim Obmann.
+
+**Weitere Lesarten und Annahmen:** Ein Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet. Mitglied der Jagdgenossenschaft ist nur, auf
 dessen Grund die Jagd nicht ruht (§ 21); bei den Stimmen ist angenommen, dass auf der gezählten Fläche die Jagd nicht ruht.
 
 ## Rechtsprechung
@@ -75,10 +89,11 @@ keine Entscheidung gibt.
 
 ## Nicht modelliert
 
-* § 25 Abs 4 (Dauer der Auflage, Einspruch), § 26 Abs 1 Satz 1 (Ausschreibung binnen einer Woche).
+* § 25 Abs 4 die Amtsstunden und die Kundmachung der Auflage, § 26 Abs 1 Satz 1 (Ausschreibung binnen einer Woche).
 * § 22 Abs 1 und 4 (Verwaltung durch den Ausschuss, Wahl der Obfrau oder des Obmannes: Los), § 24 (Wahlkommissionen), § 29 (Wahlordnung).
 * § 23 Abs 3 die Wahlausschließungsgründe nach § 18 Gemeindewahlordnung 1992 (nur als Tatsache), § 25 Abs 2, 3 und 5.
-* § 26 Abs 3 und 5, § 27 Abs 1, 3 bis 5 (Verhältniswahl ohne Rechenregel im Gesetz), Abs 2 Z 2 bis 5 (Vertretung).
+* § 26 Abs 3 und 5, § 27 Abs 1, 3 bis 5 (Verhältniswahl ohne Rechenregel im Gesetz); bei Abs 2 Z 2 bis 5 die Form der Vollmacht und die
+  Erwachsenenvertretung (nur als Eingabe `vertritt`).
 * § 30 Abs 2, 4, 7 und 9, die Wahrung der Fristen bei Zustellung, § 31 Abs 1, 3 und 4.
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,6 +108,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender endeAvgOder
 open AustrianLawLean.Grundlagen.Datum (vollendetBisAblauf vollendetAmAnfang)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig covidNeubeginn)
 
 /-- § 170 Abs 1: Inkrafttreten. -/
 def giltAb : Datum := ⟨2017, 5, 1⟩
@@ -113,9 +129,11 @@ def waehlbar (mitglied vertritt : Bool) (geburt : Datum) (wahljahr : Nat) (ausge
   if wahljahr < 2017 then none
   else some ((mitglied || vertritt) && vollendetBisAblauf geburt ⟨wahljahr - 1, 12, 31⟩ 18 && !ausgeschlossen)
 
-/-- § 27 Abs 2 Z 1: Stimmrecht einer natürlichen Person: 18. Lebensjahr spätestens am Tag vor der Wahl vollendet. -/
-def stimmberechtigt (mitglied : Bool) (geburt wahltag : Datum) : Option Bool :=
-  if Datum.lt wahltag giltAb then none else some (mitglied && vollendetAmAnfang geburt wahltag 18)
+/-- § 27 Abs 2: Stimmrecht. Z 1: natürliche Person (`mitglied`), deren 18. Lebensjahr spätestens am Tag vor der Wahl vollendet ist. Z 2 bis 5:
+    gesetzliche Vertretung, Erwachsenenvertretung oder schriftlich Bevollmächtigte einer juristischen Person, Personengesellschaft oder
+    Miteigentumsgemeinschaft (`vertritt`); ein Alter nennt der Text für sie nicht. -/
+def stimmberechtigt (mitglied vertritt : Bool) (geburt wahltag : Datum) : Option Bool :=
+  if Datum.lt wahltag giltAb then none else some ((mitglied && vollendetAmAnfang geburt wahltag 18) || vertritt)
 
 /-- § 25 Abs 1 und 4: Die Wahlliste ist binnen vier Wochen nach der Feststellung des Jagdgebietes anzulegen; die Auflage muss binnen einer
     weiteren Woche beginnen. Vor der Feststellung gibt es `none`. `listeRechtzeitig` und `auflageRechtzeitig` prüfen den Tag; freie Endtage nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
@@ -135,6 +153,13 @@ def auflageRechtzeitig (feststellung beginn : Datum) : Option Wertung :=
     some (if rechtzeitigAvgOderArt5 (feststellung.plusTage 35) beginn = ja then ja
       else if rechtzeitigAvgOderArt5 (feststellung.plusTage (35 + schub)) beginn = nein then nein
       else offen)
+
+/-- § 25 Abs 4: Einspruch gegen die Wahlliste innerhalb der zweiwöchigen Auflage, die am Tag `beginn` anfängt. Ob der erste Tag zu den zwei
+    Wochen zählt, ist offen (13. oder 14. Tag danach). `none` vor dem 1. Mai 2017 oder vor dem Beginn der Auflage. -/
+def einspruchRechtzeitig (beginn tag : Datum) : Option Wertung :=
+  if Datum.lt beginn giltAb || Datum.lt tag beginn then none
+  else some (if rechtzeitigAvgOderArt5 (beginn.plusTage 13) tag = ja then ja
+    else if rechtzeitigAvgOderArt5 (beginn.plusTage 14) tag = nein then nein else offen)
 
 /-- § 26 Abs 1: Zwischen Ausschreibung und Durchführung liegen wenigstens vier Wochen. Liegen genau 27 volle Tage dazwischen (Wahl am 28. Tag),
     ist offen, ob das genügt. -/
@@ -158,16 +183,28 @@ def gemeinderatUebernimmt (vorschlaege abgegeben gesamt : Nat) : Option Bool :=
 def anfechtungsbefugt (zustellbevollmaechtigt wahlberechtigtesMitglied : Bool) : Bool :=
   zustellbevollmaechtigt || wahlberechtigtesMitglied
 
-/-- § 28 Abs 2: Anfechtung binnen zwei Wochen nach Verlautbarung. -/
-def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
-  if Datum.lt verlautbarung giltAb || Datum.lt eingang verlautbarung then none
-  else some (rechtzeitigAvgOderArt5 (verlautbarung.plusTage 14) eingang)
+/-- Frist eines Anbringens von `tage` Tagen ab `ereignis`, das am Tag `eingang` einlangt und (falls mit der Post) am Tag `aufgabe` aufgegeben
+    wurde. Am Einlangen rechtzeitig: `ja`. Nur bei der Aufgabe rechtzeitig: `offen`, weil der Postlauf nach § 33 Abs 3 AVG nicht einzurechnen
+    sein kann (Lesart im Kopf). Berührt die Frist den 22. März bis 30. April 2020, ist `offen` statt `nein` (COVID-19-VwBG). `none` vor dem
+    Inkrafttreten, für ein Einlangen oder eine Aufgabe vor dem Ereignis und für eine Aufgabe nach dem Einlangen. -/
+def anbringenFrist (ereignis : Datum) (tage : Nat) (eingang : Datum) (aufgabe : Option Datum) : Option Wertung :=
+  if Datum.lt ereignis giltAb || Datum.lt eingang ereignis || aufgabe.any (fun a => Datum.lt a ereignis || Datum.lt eingang a) then none
+  else
+    let am := fun tag => antragsfristAnhaengig ereignis (ereignis.plusTage tage) (covidNeubeginn.plusTage tage) tag
+    some (match am eingang, aufgabe with
+      | .nein, some a => if am a = nein then nein else offen
+      | w, _ => w)
+
+/-- § 28 Abs 2: Anfechtung binnen zwei Wochen nach Verlautbarung, siehe `anbringenFrist`. -/
+def anfechtungRechtzeitig (verlautbarung eingang : Datum) (aufgabe : Option Datum) : Option Wertung :=
+  anbringenFrist verlautbarung 14 eingang aufgabe
 
 /-- § 30 Abs 1: Die erste Sitzung ist binnen acht Tagen nach Ablauf der Anfechtungsfrist oder nach der endgültigen Entscheidung (`ab`)
     einzuberufen und binnen weiterer acht Tage abzuhalten. Ob die weiteren acht Tage ab der Einberufung oder ab dem Ende der ersten acht Tage
-    laufen, ist offen: Wo die beiden Lesarten auseinandergehen, ist das Ergebnis `offen`. `none` für eine Sitzung vor der Einberufung. -/
+    laufen, ist offen: Wo die beiden Lesarten auseinandergehen, ist das Ergebnis `offen`. `none` für eine Einberufung vor `ab` und für eine
+    Sitzung vor der Einberufung. -/
 def ersteSitzungRechtzeitig (ab einberufen sitzung : Datum) : Option Wertung :=
-  if Datum.lt ab giltAb || Datum.lt sitzung einberufen then none
+  if Datum.lt ab giltAb || Datum.lt einberufen ab || Datum.lt sitzung einberufen then none
   else
     let abEinberufung := rechtzeitigAvgOderArt5 (einberufen.plusTage 8) sitzung
     let schub := (endeAvgOderArt5 (ab.plusTage 8)).spaet - (ab.plusTage 8).toTag
@@ -190,7 +227,8 @@ def beschlussfaehig (mitglieder weitere : Nat) : Option Wertung :=
   if mitglieder = 0 || decide (mitglieder ≤ weitere) then none
   else some (if mitglieder ≤ 2 * weitere then ja else if 2 * weitere < mitglieder - 1 then nein else offen)
 
-/-- § 30 Abs 3: Abwahl der Obfrau oder des Obmannes (oder der Stellvertretung): mindestens zwei Drittel sämtlicher Mitglieder. -/
+/-- § 30 Abs 3: Ist die Mehrheit für die Abwahl der Obfrau oder des Obmannes (oder der Stellvertretung) erreicht: mindestens zwei Drittel
+    sämtlicher Mitglieder? Gültig ist der Beschluss nur unter Abs 5 (Ladung, Teilnahme: `ladungWirksam`, `beschlussfaehig`). -/
 def abgewaehlt (mitglieder ja' : Nat) : Option Bool :=
   if mitglieder = 0 || decide (mitglieder < ja') then none else some (decide (2 * mitglieder ≤ 3 * ja'))
 
@@ -209,8 +247,8 @@ def ausgeschlossen (betrifftSelbst : Bool) (angehoerigeGrad : Option Nat) : Bool
     | some g => decide (g ≤ 2)
     | none => false)
 
-/-- § 30 Abs 10: Einfache Mehrheit der Stimmen; bei Gleichheit entscheidet die Stimme der Obfrau oder des Obmannes. Gilt nicht für die
-    Beschlüsse nach Abs 3, § 36 Abs 2 und § 50 Abs 6. -/
+/-- § 30 Abs 10: Ist die einfache Mehrheit der Stimmen erreicht? Bei Gleichheit entscheidet die Stimme der Obfrau oder des Obmannes. Gilt nicht
+    für die Beschlüsse nach Abs 3, § 36 Abs 2 und § 50 Abs 6. Gültig ist der Beschluss nur unter Abs 5 (Ladung, Teilnahme). -/
 def beschlossen (dafuer dagegen : Nat) (vorsitzDafuer : Bool) : Bool :=
   decide (dagegen < dafuer) || (dafuer == dagegen && decide (0 < dafuer) && vorsitzDafuer)
 
@@ -275,7 +313,9 @@ theorem alter_grenzen_bgld_jagd :
     waehlbar true false ⟨2012, 1, 1⟩ 2030 false = true ∧ waehlbar true false ⟨2012, 1, 2⟩ 2030 false = false ∧
     waehlbar true false ⟨1980, 1, 1⟩ 2030 true = false ∧ waehlbar false false ⟨1980, 1, 1⟩ 2030 false = false ∧
     waehlbar false true ⟨1980, 1, 1⟩ 2030 false = true ∧
-    stimmberechtigt true ⟨2012, 3, 1⟩ ⟨2030, 3, 1⟩ = true ∧ stimmberechtigt true ⟨2012, 3, 2⟩ ⟨2030, 3, 1⟩ = false := by decide +kernel
+    stimmberechtigt true false ⟨2012, 3, 1⟩ ⟨2030, 3, 1⟩ = true ∧ stimmberechtigt true false ⟨2012, 3, 2⟩ ⟨2030, 3, 1⟩ = false ∧
+    stimmberechtigt false true ⟨1980, 1, 1⟩ ⟨2030, 3, 1⟩ = true ∧ stimmberechtigt false false ⟨1980, 1, 1⟩ ⟨2030, 3, 1⟩ = false := by
+  decide +kernel
 
 /-- § 25 Abs 1 und 4: Feststellung am 4. März 2030: die Liste bis 1. April, die Auflage bis 8. April. -/
 theorem wahlliste_fristen :
@@ -301,6 +341,7 @@ theorem auflage_nach_feiertag :
 theorem erste_sitzung_lesarten :
     ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 6⟩ ⟨2030, 3, 18⟩ = some offen ∧
     ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 12⟩ ⟨2030, 3, 1⟩ = none ∧
+    ersteSitzungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ ⟨2030, 3, 2⟩ = none ∧
     ersteSitzungRechtzeitig ⟨2030, 3, 23⟩ ⟨2030, 3, 25⟩ ⟨2030, 4, 9⟩ = some offen := by decide +kernel
 
 /-- § 26 Abs 2: Wahltag Mittwoch 10. April 2030: der neunte Tag davor ist Montag, der 1. April. Wahltag Dienstag 9. April 2030: Der neunte
@@ -326,9 +367,22 @@ example : gemeinderatUebernimmt 0 7 10 = some true := ohne_vorschlag_gemeinderat
 
 example : anfechtungsbefugt true false = true ∧ anfechtungsbefugt false true = true ∧ anfechtungsbefugt false false = false := by decide
 
-/-- § 28 Abs 2: Verlautbarung am 4. März 2030: letzter Tag ist der 18. März. -/
+/-- § 28 Abs 2: Verlautbarung am 4. März 2030: letzter Tag ist der 18. März. Am 18. März aufgegeben und am 19. eingelangt ist offen. -/
 theorem anfechtung_frist_bgld_jagd :
-    anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ = some ja ∧ anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ = some nein := by
+    anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ none = some ja ∧ anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ none = some nein ∧
+    anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ (some ⟨2030, 3, 18⟩) = some offen ∧
+    anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 20⟩ (some ⟨2030, 3, 19⟩) = some nein ∧
+    anfechtungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ none = none := by
+  decide +kernel
+
+/-- COVID-19: Verlautbarung am 16. März 2020, Einlangen am 4. Mai 2020: offen statt nein. -/
+example : anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ none = some offen ∧
+    anfechtungRechtzeitig ⟨2019, 3, 4⟩ ⟨2019, 5, 4⟩ none = some nein := by decide +kernel
+
+/-- § 25 Abs 4: Auflage ab Mittwoch, 6. März 2030: bis 19. März (13. Tag) sicher, am 20. März (14. Tag) offen, am 21. März zu spät. -/
+theorem einspruch_wahlliste :
+    einspruchRechtzeitig ⟨2030, 3, 6⟩ ⟨2030, 3, 19⟩ = some ja ∧ einspruchRechtzeitig ⟨2030, 3, 6⟩ ⟨2030, 3, 20⟩ = some offen ∧
+    einspruchRechtzeitig ⟨2030, 3, 6⟩ ⟨2030, 3, 21⟩ = some nein ∧ einspruchRechtzeitig ⟨2030, 3, 6⟩ ⟨2030, 3, 1⟩ = none := by
   decide +kernel
 
 /-- § 30 Abs 1: acht Tage zur Einberufung, acht weitere zur Sitzung. -/
@@ -379,5 +433,13 @@ theorem aufhebung_drei_jahre :
 theorem weigerung_in_folge :
     giltAlsWeigerung true [true, true] = ja ∧ giltAlsWeigerung true [true, false, true] = nein ∧
     giltAlsWeigerung true [false, true, true] = ja ∧ giltAlsWeigerung true [true] = nein ∧ giltAlsWeigerung false [true, true] = offen := by decide
+
+/-- Anfechtung ab Dienstag, 5. März 2030: der 14. Tag ist der letzte. -/
+example : anfechtungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 19⟩ none = some .ja ∧
+    anfechtungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 20⟩ none = some .nein ∧
+    stimmberechtigt true false ⟨1990, 1, 1⟩ ⟨2017, 4, 30⟩ = none := by decide +kernel
+
+/-- § 30 Abs 1: Gehen die beiden Lesarten auseinander, ist die Sitzung offen. -/
+example : ersteSitzungRechtzeitig ⟨2030, 3, 1⟩ ⟨2030, 3, 11⟩ ⟨2030, 3, 19⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.BgldJagdG.Jagdausschuss

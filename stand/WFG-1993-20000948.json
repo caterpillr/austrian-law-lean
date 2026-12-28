@@ -474,6 +474,34 @@
       "dateien": [
         "AustrianLawLean/StmkWFG/Mietzins.lean"
       ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000948",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40032908",
+      "hash": "sha256:c63498c357ae2ee9ccccda4effbba616684dc3fa474f5b371b115e855fcc94e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000948",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40032910",
+      "hash": "sha256:5c46a01ca0e9b4940402e759686c80fde69eb06f7e9441a18936e23d3209badf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
     }
   ],
   "judikatur": [

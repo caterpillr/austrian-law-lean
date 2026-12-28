@@ -1,4 +1,3 @@
-import AustrianLawLean.BgldLTWO.Verzeichnis
 import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Stimme
 import AustrianLawLean.BgldLTWO.Mandate
@@ -18,31 +17,23 @@ open AustrianLawLean.Wahlen.Stichzeit
 /-! ## Burgenland -/
 
 open AustrianLawLean.BgldLTWO.Stimme in
-/-- **Frage:** Auf meinem Stimmzettel zur burgenländischen Landtagswahl kreuze ich die erste Partei an, gebe aber eine
-Vorzugsstimme an einen Kandidaten der zweiten. Zählt mein Kreuz?
-    **Antwort:** Nein, die Stimme zählt für die zweite Partei (§ 61 Abs 5 LTWO 1995). -/
+/-- **Frage:** Sie kreuzen bei der burgenländischen Landtagswahl die erste Partei an und geben eine Vorzugsstimme an eine Person der zweiten.
+    Zählt Ihr Kreuz?
+    **Antwort:** Nein. Ihre Stimme zählt für die zweite Partei. -/
 theorem frage_bgld_vorzug_gegen_kreuz :
     pruefe ⟨[1], [2], []⟩ = .gueltig 2 := by decide
 
 open AustrianLawLean.BgldLTWO.Vorschlag in
-/-- **Frage:** Zur burgenländischen Wahl am 19. Jänner 2025 will eine Gruppe ihren Kreiswahlvorschlag am 37. Tag davor um
-13 Uhr abgeben. Ist das noch rechtzeitig?
-    **Antwort:** Ja, 13 Uhr ist der letzte Zeitpunkt (§ 35 Abs 1 LTWO 1995). -/
+/-- **Frage:** Ihre Gruppe will zur burgenländischen Landtagswahl am 19. Jänner 2025 den Wahlvorschlag für den Wahlkreis abgeben. Reicht es am
+    37. Tag davor genau um 13 Uhr?
+    **Antwort:** Ja. 13 Uhr ist der letzte Zeitpunkt. -/
 theorem frage_bgld_vorschlag_13_uhr :
     rechtzeitig .kreisvorschlag ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 13⟩, 780⟩ = .ja := by decide +kernel
 
 open AustrianLawLean.BgldLTWO.Mandate in
-/-- **Frage:** Eine Partei hat im Burgenland in keinem Wahlkreis ein Grundmandat und landesweit 3,9 Prozent. Nimmt sie am zweiten
-Ermittlungsverfahren teil?
-    **Antwort:** Nein, sie braucht ein Grundmandat oder vier Prozent (§ 80 Z 1 LTWO 1995). -/
-theorem frage_bgld_vier_prozent : nimmtTeil 0 39 1000 true = false := by decide
-
-/-! ## Offen -/
-
-open AustrianLawLean.BgldLTWO.Verzeichnis in
-/-- **Frage:** Kann man mit diesen Modulen sagen, ob ein Berichtigungsantrag zum Wählerverzeichnis bei der burgenländischen Landtagswahl vom Jänner 2020
-rechtzeitig war?
-    **Antwort:** Offen, die damaligen Fassungen sind nicht erfasst. -/
-theorem frage_bgld_alt_offen : berichtigungRechtzeitig ⟨2019, 10, 1⟩ 100 200 = .offen := by decide +kernel
+/-- **Frage:** Ihre Partei hat bei der burgenländischen Landtagswahl in keinem Wahlkreis ein Mandat und landesweit 3,9 Prozent. Bekommt sie
+    noch ein Mandat aus dem Landeswahlvorschlag?
+    **Antwort:** Nein. Dafür braucht sie ein Mandat in einem Wahlkreis oder mindestens vier Prozent im Land. -/
+theorem frage_bgld_vier_prozent : nimmtTeil 0 39 1000 true = some false := by decide
 
 end AustrianLawLean.Fragen.LandtagswahlVerfahren

@@ -1,3 +1,4 @@
+import AustrianLawLean.BgldJagdG.Jagdausschuss
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -40,6 +41,10 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Lesarten:** Fristen ab einem Ereignis, die den 22. März bis 30. April 2020 berühren, sind `offen` statt `nein` (COVID-19-VwBG; nicht
+Bestimmung für Bestimmung geprüft). Ein Ereignis vor dem Auslöser der Frist gibt `none`. Bei der Beschwerde beim Obmann zählt der Postlauf
+wie bei der Wahlanfechtung (`Jagdausschuss.anbringenFrist`): nur bei der Aufgabe rechtzeitig ist `offen`.
+
 ## Geltungsbeginn
 
 Das Gesetz trat am 1. Mai 2017 in Kraft (§ 170 Abs 1); davor geben die Funktionen mit einem Tag `none`. § 37 erhielt in der Fassung seit
@@ -77,6 +82,13 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig covidNeubeginn)
+
+/-- Frist von `tage` Tagen ab `ereignis` für eine Handlung am Tag `tag`: freier Endtag offen, welche Regel; Frühjahr 2020 `offen` statt
+    `nein`. `none` für eine Handlung vor dem Ereignis. -/
+def fristTage (ereignis : Datum) (tage : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag ereignis then none
+  else some (antragsfristAnhaengig ereignis (ereignis.plusTage tage) (covidNeubeginn.plusTage tage) tag)
 
 /-- § 170 Abs 1: Inkrafttreten. -/
 def giltAb : Datum := ⟨2017, 5, 1⟩
@@ -109,7 +121,7 @@ def nachAnzeige (einlangen heute : Datum) (aufgehobenFristgerecht erklaert : Boo
     Beschlüsse bisher aufgehoben wurden; nach der zweiten Aufhebung ist zu versteigern. -/
 def neuerFreihaendigerBeschluss (aufhebungen : Nat) (rechtskraft beschluss : Datum) : Option Wertung :=
   if Datum.lt rechtskraft giltAb then none
-  else if decide (aufhebungen = 1) then some (rechtzeitigAvgOderArt5 (rechtskraft.plusTage 56) beschluss)
+  else if decide (aufhebungen = 1) then fristTage rechtskraft 56 beschluss
   else if decide (2 ≤ aufhebungen) then some nein
   else none
 
@@ -139,13 +151,13 @@ def letzterRufZulaessig (pauseMinuten : Nat) : Bool := decide (10 ≤ pauseMinut
 
 /-- § 42 Abs 1: Anzeige binnen vier Wochen nach dem Zuschlag. -/
 def zuschlagAnzeigeRechtzeitig (zuschlagTag anzeige : Datum) : Option Wertung :=
-  if Datum.lt zuschlagTag giltAb then none else some (rechtzeitigAvgOderArt5 (zuschlagTag.plusTage 28) anzeige)
+  if Datum.lt zuschlagTag giltAb then none else fristTage zuschlagTag 28 anzeige
 
 /-- § 42 Abs 2: Darf die Behörde den Zuschlag noch außer Kraft setzen? Nur bei Verletzung der Vorschriften und binnen acht Wochen ab
     Einlangen der Anzeige. -/
 def zuschlagAufhebbar (einlangen heute : Datum) (vorschriftenVerletzt : Bool) : Option Wertung :=
   if Datum.lt einlangen giltAb then none
-  else some (und (ofBool vorschriftenVerletzt) (rechtzeitigAvgOderArt5 (einlangen.plusTage 56) heute))
+  else (fristTage einlangen 56 heute).map (und (ofBool vorschriftenVerletzt))
 
 /-- Was nach einer Versteigerung ohne Zuschlag geschieht. -/
 inductive NachErfolglos where
@@ -180,11 +192,11 @@ def abrechnungKundgemacht (jagdjahr : Nat) (kundmachung : Datum) : Option Wertun
 
 /-- § 45 Abs 3 und § 46: Zahlung binnen zweier Wochen (Zahlungsauftrag nach Rechtskraft, Verpachtungskosten nach Rechtswirksamkeit). -/
 def zahlungRechtzeitig (ab zahlung : Datum) : Option Wertung :=
-  if Datum.lt ab giltAb then none else some (rechtzeitigAvgOderArt5 (ab.plusTage 14) zahlung)
+  if Datum.lt ab giltAb then none else fristTage ab 14 zahlung
 
-/-- § 45 Abs 5: Beschwerde gegen Abrechnung oder Zahlungsauftrag binnen vier Wochen. -/
-def abrechnungsbeschwerdeRechtzeitig (kundmachung eingang : Datum) : Option Wertung :=
-  if Datum.lt kundmachung giltAb then none else some (rechtzeitigAvgOderArt5 (kundmachung.plusTage 28) eingang)
+/-- § 45 Abs 5: Beschwerde gegen Abrechnung oder Zahlungsauftrag binnen vier Wochen beim Obmann; `aufgabe`: Tag der Aufgabe zur Post. -/
+def abrechnungsbeschwerdeRechtzeitig (kundmachung eingang : Datum) (aufgabe : Option Datum) : Option Wertung :=
+  Jagdausschuss.anbringenFrist kundmachung 28 eingang aufgabe
 
 /-! ## Sätze -/
 
@@ -289,7 +301,26 @@ theorem abrechnung_februar :
 /-- § 45 Abs 3 und 5, § 46: zwei und vier Wochen. -/
 theorem kosten_fristen :
     zahlungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 18⟩ = some ja ∧ zahlungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 19⟩ = some nein ∧
-    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ = some ja ∧
-    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ = some nein := by decide +kernel
+    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 1⟩ none = some ja ∧
+    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ none = some nein ∧
+    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 4, 2⟩ (some ⟨2030, 4, 1⟩) = some offen := by decide +kernel
+
+/-- Vor dem Auslöser keine Antwort; Frühjahr 2020 offen. -/
+example : neuerFreihaendigerBeschluss 1 ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧ zuschlagAnzeigeRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧
+    zuschlagAufhebbar ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ true = none ∧ zahlungRechtzeitig ⟨2030, 3, 4⟩ ⟨2030, 3, 1⟩ = none ∧
+    zahlungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ = some offen ∧ zahlungRechtzeitig ⟨2019, 3, 4⟩ ⟨2019, 5, 4⟩ = some nein := by
+  decide +kernel
+
+/-- Letzter Tag und Tag danach: acht, vier und zwei Wochen. -/
+example : neuerFreihaendigerBeschluss 1 ⟨2030, 3, 5⟩ ⟨2030, 4, 30⟩ = some .ja ∧
+    neuerFreihaendigerBeschluss 1 ⟨2030, 3, 5⟩ ⟨2030, 5, 1⟩ = some .nein ∧
+    zuschlagAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 2⟩ = some .ja ∧
+    zuschlagAnzeigeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 3⟩ = some .nein ∧
+    zuschlagAufhebbar ⟨2030, 3, 5⟩ ⟨2030, 4, 30⟩ true = some .ja ∧
+    zuschlagAufhebbar ⟨2030, 3, 5⟩ ⟨2030, 5, 1⟩ true = some .nein ∧
+    zahlungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 19⟩ = some .ja ∧
+    zahlungRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 3, 20⟩ = some .nein ∧
+    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 2⟩ none = some .ja ∧
+    abrechnungsbeschwerdeRechtzeitig ⟨2030, 3, 5⟩ ⟨2030, 4, 3⟩ none = some .nein := by decide +kernel
 
 end AustrianLawLean.BgldJagdG.Versteigerung

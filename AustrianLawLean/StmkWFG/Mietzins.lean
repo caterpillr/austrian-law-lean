@@ -142,10 +142,11 @@ def alleMieterGebunden (stichtag : Datum) (m : Massnahme) (allgemeineTeile belas
     && decide (3 * mietgegenstaende ≤ 4 * zustimmend))
 
 /-- § 52 Abs 4: Eine Erhöhung darf unter Berücksichtigung der Mietzinsreserve das zur Deckung der Kosten Notwendige nicht übersteigen.
+    Darüber `nein`; darunter `offen`, weil Abs 4 nur die Obergrenze nennt.
     @key p52/abs4/satz1 -/
-def erhoehungZulaessig (stichtag : Datum) (deckungsbedarfCent mietzinsreserveCent erhoehungCent : Nat) : Option Bool :=
+def erhoehungZulaessig (stichtag : Datum) (deckungsbedarfCent mietzinsreserveCent erhoehungCent : Nat) : Option Wertung :=
   if Datum.lt stichtag fassung1994 then none
-  else some (decide (erhoehungCent ≤ deckungsbedarfCent - mietzinsreserveCent))
+  else some (if decide (erhoehungCent ≤ deckungsbedarfCent - mietzinsreserveCent) then .offen else .nein)
 
 /-- Art der geförderten Sanierung für die Mietzinsgrenzen. -/
 structure Sanierung where
@@ -254,7 +255,7 @@ example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ (abs1Anwendbar true true) 
 example : abs1Anwendbar true false = true := by decide
 example : alleMieterGebunden ⟨2026, 1, 1⟩ .leitungen true true 5 4 = none := by decide
 example : erhoehungZulaessig ⟨1994, 6, 17⟩ 100 30 70 = none := by decide
-example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 70 = some true := by decide
-example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 71 = some false := by decide
+example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 70 = some .offen := by decide
+example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 71 = some .nein := by decide
 
 end AustrianLawLean.StmkWFG.Mietzins

@@ -139,15 +139,16 @@ def zinsenzuschussMonate (stichtag : Datum) (laufzeitMonate : Nat) : Option Nat 
 
 /-- § 10 Abs 1 Satz 3 und Abs 6: Wofür ein Annuitätenzuschuss in Betracht kommt. `fremdmittelLaufzeitMonate` ist `none` für Eigenmittel
     gemeinnütziger Bauvereinigungen. Bauvorhaben mit freistehenden Eigenheimen sind nach Abs 6 ausgeschlossen. `none` vor dem
-    10. September 2009.
+    10. September 2009. „Können gewährt werden“: Ausgeschlossen ist `nein`, sonst `offen` (die übrigen Voraussetzungen, §§ 5 bis 7, sind nicht
+    geprüft).
     @key p10/abs1
     @key p10/abs6 -/
 def annuitaetenzuschussMoeglich (stichtag : Datum) (enthaeltFreistehendeEigenheime : Bool) (fremdmittelLaufzeitMonate : Option Nat) :
-    Option Bool :=
+    Option Wertung :=
   if Datum.lt stichtag fassung2009 then none
-  else some (!enthaeltFreistehendeEigenheime && (match fremdmittelLaufzeitMonate with
+  else some (if !enthaeltFreistehendeEigenheime && (match fremdmittelLaufzeitMonate with
     | some m => decide (240 ≤ m)
-    | none => true))
+    | none => true) then .offen else .nein)
 
 /-- § 10 Abs 1 Satz 6: Bei Errichtung von Eigentumswohnungen können Eigenmittel von höchstens 20 % vorgesehen werden. -/
 def eigenmittelVorgabeZulaessig (stichtag : Datum) (vorgabeProzent : Nat) : Option Bool :=
@@ -309,10 +310,10 @@ example : zuschussDauerZulaessig ⟨2026, 1, 1⟩ .sanierung 60 = some true := b
 example : zuschussDauerZulaessig ⟨2026, 1, 1⟩ .sanierung 59 = some false := by decide
 example : zuschussDauerZulaessig ⟨2026, 1, 1⟩ .wohnumfeld 240 = some true := by decide
 example : zuschussDauerZulaessig ⟨2026, 1, 1⟩ .wohnumfeld 241 = some false := by decide
-example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false (some 240) = some true := by decide
-example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false (some 239) = some false := by decide
-example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false none = some true := by decide
-example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ true none = some false := by decide
+example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false (some 240) = some .offen := by decide
+example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false (some 239) = some .nein := by decide
+example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ false none = some .offen := by decide
+example : annuitaetenzuschussMoeglich ⟨2026, 1, 1⟩ true none = some .nein := by decide
 example : eigenmittelVorgabeZulaessig ⟨2026, 1, 1⟩ 20 = some true := by decide
 example : eigenmittelVorgabeZulaessig ⟨2026, 1, 1⟩ 21 = some false := by decide
 example : beitragErrichtungZulaessig ⟨2026, 1, 1⟩ 50 100 = some true := by decide

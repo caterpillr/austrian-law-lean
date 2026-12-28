@@ -20,7 +20,8 @@ Module, die sie verwenden, prüfen den Wahltag selbst.
 
 (1) Bei einer vom Wahltag zurückgerechneten Frist (‚am 37. Tag vor dem Wahltag‘) sagt der Text nicht, ob die Verschiebung
 auch sie erfasst. Beide Lesarten werden gerechnet: am rechnerischen Tag stehen geblieben (`Lage.starr`) und auf den nächsten Werktag
-gerückt (`Lage.verschoben`). Weichen sie ab, ist die Antwort `offen`. (2) „bis 13 Uhr“ schließt 13:00 ein; die Uhrzeit zählt in Minuten
+gerückt (`Lage.verschoben`). Weichen sie ab, ist die Antwort `offen`. Anders als `Grundlagen.Fristfunktion.rueckwaerts`, das den nächsten Werktag nie als Lesart führt, rechnet diese Hilfe ihn mit, weil § 88 Abs 1
+LTWO das Ende einer Frist auf den nächsten Werktag verlegt und rückwärts gerechnete Fristen nicht ausnimmt. (2) „bis 13 Uhr“ schließt 13:00 ein; die Uhrzeit zählt in Minuten
 seit Mitternacht.
 
 ## Nicht modelliert
