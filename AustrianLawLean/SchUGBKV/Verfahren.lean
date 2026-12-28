@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 im RIS: „SchUG-BKV Widerspruch“ (VwGH, 1 Treffer, nicht zu diesen Fragen), „SchUG-BKV“ (BVwG, 32).
+Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV Widerspruch‘ (VwGH, 1 Treffer, nicht zu diesen Fragen), ‚SchUG-BKV‘ (BVwG, 32).
 
 * BVwG 13. 8. 2025, W129 2317269-1, ECLI:AT:BVWG:2025:W129.2317269.1.00: Ein per E-Mail eingebrachter Widerspruch ist unzulässig
   eingebracht; die Zurückweisung wurde bestätigt. Die Rechtzeitigkeit war dort nicht tragend.
@@ -50,15 +50,15 @@ rechtzeitig.
 
 * Ermittlungsverfahren und Inhalt der Ausfertigung (§ 61 Abs 2 und 4), Zustellung elektronisch (§ 61a).
 * Vorlage durch den Schulleiter und Überprüfung des Kolloquiums (§ 62 Abs 3), Außerkrafttreten der Entscheidung (Abs 4).
-* Die Entscheidungspflicht der Schulorgane und der Übergang der Zuständigkeit (§ 63 Abs 1 und 2, Hemmung in den Schulferien), die
-  Frist des Verwaltungsgerichts (Abs 5).
+* @nicht-modelliert 10010057/p62/abs3: Überprüfung der Kolloquiumsbeurteilung und neuerliches Kolloquium, Verfahren der Behörde.
+* @nicht-modelliert 10010057/p62/abs4: Außerkrafttreten mit dem Einbringen, ohne eigene Voraussetzung; Bescheidpflicht.
 
 ## Keine Lücke behauptet
 
 Die Fassungen vor den genannten Tagen sind nicht geprüft.
 -/
 
--- Modultabelle: §§ 61 Abs 3, 62 Abs 1 und 2, 63 Abs 3 und 4 SchUG-BKV | `widerspruch_sonntag`, `email_nie`
+-- Modultabelle: §§ 61 Abs 3, 62 Abs 1 und 2, 63 Abs 1 bis 5 SchUG-BKV | `widerspruch_sonntag`, `email_nie`
 
 namespace AustrianLawLean.SchUGBKV.Verfahren
 
@@ -115,6 +115,39 @@ example : widerspruchStichtag .art5 { freieTage := [], keineFeiertage := [] } �
     gegen die Beendigung nach einem Kolloquium) drei Wochen nach Einlangen bei der Schule. `eingang` ist der jeweils genannte Tag. -/
 def behoerdenfristEnde (kolloquiumsfall : Bool) (eingang : Datum) : Datum :=
   if kolloquiumsfall then Datum.plusTage eingang 21 else Datum.plusMonate eingang 3
+
+/-- @key 10010057/p63/abs1/satz1, 10010057/p63/abs2
+    § 63 Abs 1 und 2: zwei Wochen für die Entscheidung der Schulorgane, gehemmt für die Dauer von Schulferien. `ferientage` ist
+    die Zahl der Ferientage, um die der Ablauf gehemmt wird (Eingabe). Ohne Verschiebung gerechnet. -/
+def organfristEnde (eingang : Datum) (ferientage : Nat) : Datum := Datum.plusTage eingang (14 + ferientage)
+
+/-- @key 10010057/p63/abs1/satz2-4
+    § 63 Abs 1: Die Zuständigkeit geht auf die Schulbehörde über, wenn die Frist abgelaufen ist, der Antrag schriftlich (bei der
+    Behörde) gestellt ist und die Verzögerung ausschließlich auf Verschulden des Organes beruht (Wertung). -/
+def zustaendigkeitUebergang (fristAbgelaufen schriftlicherAntrag : Bool) (nurVerschuldenDesOrgans : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (fristAbgelaufen && schriftlicherAntrag)) nurVerschuldenDesOrgans
+
+/-- @key 10010057/p63/abs5
+    § 63 Abs 5: drei Monate ab Beschwerdevorlage für das Verwaltungsgericht. -/
+def gerichtsfristEnde (vorlage : Datum) : Datum := Datum.plusMonate vorlage 3
+
+example : organfristEnde ⟨2026, 7, 1⟩ 0 = ⟨2026, 7, 15⟩ ∧ organfristEnde ⟨2026, 7, 1⟩ 60 = ⟨2026, 9, 13⟩ ∧
+    zustaendigkeitUebergang true true .ja = .ja ∧ zustaendigkeitUebergang true false .ja = .nein ∧
+    zustaendigkeitUebergang false true .ja = .nein ∧ zustaendigkeitUebergang true true .offen = .offen ∧
+    gerichtsfristEnde ⟨2026, 7, 1⟩ = ⟨2026, 10, 1⟩ := by decide +kernel
+
+def organfristStichtag (eingang : Datum) (ferientage : Nat) : Option Datum :=
+  if Datum.le ⟨2014, 1, 1⟩ eingang then some (organfristEnde eingang ferientage) else none
+
+def gerichtsfristStichtag (vorlage : Datum) : Option Datum :=
+  if Datum.le ⟨2014, 1, 1⟩ vorlage then some (gerichtsfristEnde vorlage) else none
+
+def zustaendigkeitStichtag (antrag : Datum) (abgelaufen schriftlich : Bool) (v : Wertung) : Option Wertung :=
+  if Datum.le ⟨2014, 1, 1⟩ antrag then some (zustaendigkeitUebergang abgelaufen schriftlich v) else none
+
+example : organfristStichtag ⟨2013, 12, 31⟩ 0 = none ∧ organfristStichtag ⟨2014, 1, 1⟩ 0 = some ⟨2014, 1, 15⟩ ∧
+    gerichtsfristStichtag ⟨2013, 12, 31⟩ = none ∧ zustaendigkeitStichtag ⟨2013, 12, 31⟩ true true .ja = none ∧
+    zustaendigkeitStichtag ⟨2014, 1, 1⟩ true true .ja = some .ja := by decide +kernel
 
 /-- Wie `behoerdenfristEnde` für Einbringungen ab dem 1. Jänner 2014; davor `none`. -/
 def behoerdenfristStichtag (kolloquiumsfall : Bool) (eingang : Datum) : Option Datum :=
