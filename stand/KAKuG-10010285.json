@@ -686,9 +686,23 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Behandlung.lean",
-        "AustrianLawLean/KAKuG/Aufnahme.lean"
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ],
       "notiz": "Aufnahme"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12130374",
+      "hash": "sha256:52652b4c0e0194cd03b24b3b098cf3323f6bcb0c4d70d1f0b7293434b7332254",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
     },
     {
       "kurz": "KAKuG",
@@ -700,9 +714,37 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KAKuG/Aufnahme.lean"
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ],
       "notiz": "Entlassung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40112684",
+      "hash": "sha256:2c2ab3c5f55bd280438a4586a5c2bc3d7abac5f6bc3f02d41e9b5c2f53f85196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40258577",
+      "hash": "sha256:71b86546d3fc25b40efeb671bf725d6b3c1e2ff22a898d1f9482e1a5a7341ec0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean"
+      ]
     },
     {
       "kurz": "KAKuG",
@@ -721,6 +763,125 @@
         "AustrianLawLean/SKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Kostenbeitrag je Verpflegstag, höchstens 28 Tage; Lesart: 0,73 Euro je Verpflegstag"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12130391",
+      "hash": "sha256:4319ec56a1c6a5eef750e5b5e9fc8fd1191620d6cb6739624985fae9a7b6112b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12130392",
+      "hash": "sha256:b2bf8a38bb42627a7234e5195e83b2871e164525ef222cbea5e14d03a421e93d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40129959",
+      "hash": "sha256:45e464b07d57e2ef18d5622a339920b7a482e82463fa37bae228d1d9ef59b147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR12130394",
+      "hash": "sha256:c2b48442dc3d97682b29e6bdad68d68a4fca523d9758daff947d3098260b11b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38c",
+      "dokumentnummer": "NOR12130395",
+      "hash": "sha256:ed219615c8d37372a3451363ba13c8ace21bb20f7e6418e177fe0caaa700dfed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38d",
+      "dokumentnummer": "NOR40211932",
+      "hash": "sha256:993109cc8b62f6c04782552eb421e1fd799d72cdffbeae89950f535dcda34dd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38e",
+      "dokumentnummer": "NOR40112687",
+      "hash": "sha256:a3de5ba9cf6b9e22bd7e4244ab57c0037afcc20bdaddb43077e71edaa0ce3752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "38f",
+      "dokumentnummer": "NOR12130398",
+      "hash": "sha256:109ff4bb766007fcf7283e46e4873c6fe13617529a737eb4c7423e104f199595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40211933",
+      "hash": "sha256:5923eb7237235454a74bc2249246a92e5fbbfa2ecd209e8a86fa3b8e01b51e76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
     },
     {
       "kurz": "KAKuG",
@@ -1093,6 +1254,7 @@
       "norm": "KAKuG §5a",
       "gericht": "Vwgh",
       "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
         "AustrianLawLean/KAKuG/Patientenrechte.lean"
       ]
     },
@@ -1101,6 +1263,7 @@
       "norm": "KAKuG §5a",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
         "AustrianLawLean/KAKuG/Patientenrechte.lean"
       ]
     },
@@ -1109,6 +1272,7 @@
       "norm": "KAKuG §5a",
       "gericht": "Vfgh",
       "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
         "AustrianLawLean/KAKuG/Patientenrechte.lean"
       ]
     },
@@ -1982,7 +2146,128 @@
       "norm": "KAKuG §22",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KAKuG/Aufnahme.lean"
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §22",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §23",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean"
       ]
     },
     {
@@ -1991,6 +2276,228 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §37",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §38f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ambulanz.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
       ]
     }
   ]

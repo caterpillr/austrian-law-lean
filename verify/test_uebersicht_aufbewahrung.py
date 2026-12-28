@@ -330,7 +330,7 @@ SOLL = [
      'AustrianLawLean/KAKuG/BlutUndMuttermilch.lean',
      '· · ·'),
 ]
-PRUEFSUMME = "cd9f7786065025907b8e8ae0a47266c8bc275a802813c0daa3349747ad6eb724"
+PRUEFSUMME = "c6d6cd98f5e45b0661bbd2afc5b98119286847170707a26a8ccc6c51cb1d355b"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
 BEISPIELE = [
     ("10. April 2026", "⟨2026, 4, 10⟩"), ("10. Juli 2028", "tagNr 2028 7 10"), ("12. März 2026", "⟨2026, 3, 12⟩"),
