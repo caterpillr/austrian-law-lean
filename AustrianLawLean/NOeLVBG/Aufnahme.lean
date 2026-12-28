@@ -56,12 +56,12 @@ die Funktionen mit Datum sagen dann `none`, `art` ist ohne Datum und gilt für d
   die Person aufzunehmen ist.
 * **§ 4 Abs 2 gegen § 9 Abs 1.** Abs 2 erlaubt das Absehen von der Staatsbürgerschaft. Für Verwendungen, die nach § 9 Abs 1
   ausschließlich Österreicherinnen und Österreichern zuzuweisen sind, wendet das Modell Abs 2 nicht an.
-* **„Unbegrenzt überschreiten“.** § 7 Abs 4: Eine dritte Verlängerung oder eine Verlängerung über sechs Monate (Kindergartendienst: über
+* **Überschreiten (§ 7 Abs 4).** Eine dritte Verlängerung oder eine Verlängerung über sechs Monate (Kindergartendienst: über
   ein Kindergartenjahr, hier zwölf Monate) führt dazu, dass die Fortsetzung darüber hinaus als unbefristet von Anfang an gilt. Das Modell
   prüft die tatsächlich geleisteten Verlängerungen.
 * **Sechs Monate (§ 10 Abs 5):** Ein bloßer Zeitablauf, an dem keine Handlung hängt; das Ende verschiebt sich nicht auf einen Werktag.
   Der Tag, der sechs Monate nach dem letzten Tag des Dienstverhältnisses dieselbe Zahl trägt, ist noch verboten (§ 902 Abs 2 ABGB als
-  Lesart).
+  Lesart). Nach einem Monatsletzten ist der Rest des sechsten Folgemonats `offen`.
 
 ## Rechtsprechung
 
@@ -76,7 +76,7 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 
 * Wer beim Ausscheiden höchstens das Gehalt nach Gehaltsklasse 5, Stufe 16 bezogen hat, ist vom Tätigkeitsverbot ausgenommen, gleich
   welche Entscheidungen vorher zu treffen waren.
-* Eine befristete Stelle, die ausläuft, löst das Verbot nie aus (§ 10 Abs 6 Z 5).
+* Endet ein befristetes Verhältnis, auch vorzeitig, löst das das Verbot nie aus (§ 10 Abs 6 Z 5).
 
 ## Nicht modelliert
 
@@ -84,6 +84,8 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 * § 7 Abs 1 und 2 (Ausfertigung und Mindestinhalt des Dienstvertrags), § 8 (Verpflichtungserklärung).
 * § 9 Abs 1 Z 1 und 2 (welche Verwendungen vorbehalten sind: Eingabe), § 9 Abs 2 und 3 (Verwandte, Befangenheit).
 * § 10 Abs 1 bis 4 und 7.
+* Die Gleichstellung weiterer Personen bei § 4 Abs 1 lit a durch Unionsrecht oder Staatsverträge (etwa Schweiz, Familienangehörige;
+  vgl § 72 Z 5 und 6): `staatsbuergerschaft` kennt nur die im § 4 genannten Gruppen.
 -/
 
 -- Modultabelle: §§ 4, 7 Abs 3 bis 5, 10 Abs 5 und 6 NÖ LVBG (Aufnahme, Befristung, Tätigkeit nach dem Ausscheiden) | `befristung_dritte_verlaengerung`, `verbot_nie_bei_befristet`
@@ -217,16 +219,12 @@ example : art true true [⟨⟨2027, 9, 1⟩, ⟨2028, 9, 1⟩⟩] = .unbefriste
 
 /-! ## Tätigkeit nach dem Ausscheiden (§ 10 Abs 5 und 6) -/
 
-/-- Wie das Dienstverhältnis endete (für § 10 Abs 6 Z 3 bis 5). -/
+/-- Wer das Dienstverhältnis beendet hat (für § 10 Abs 6 Z 4). -/
 inductive Ende where
-  /-- Ein befristetes Verhältnis lief aus (Z 5). -/
-  | zeitablauf
   /-- Das Land beendet; `grund` sagt, ob einer der Gründe des § 61 Abs 2 lit a bis c oder e oder des § 63 Abs 2 vorliegt. -/
   | durchLand (grund : Bool)
-  /-- Die oder der Vertragsbedienstete beendet, `landGabGrund`: Das Land gab einen wichtigen Grund (Z 3). -/
-  | durchBediensteten (landGabGrund : Bool)
-  /-- Anders, etwa einvernehmlich. -/
-  | sonst
+  /-- Anders: Zeitablauf, durch die oder den Bediensteten, einvernehmlich. -/
+  | anders
   deriving DecidableEq, Repr
 
 /-- Angaben für § 10 Abs 5 und 6. -/
@@ -247,36 +245,43 @@ structure Wechsel where
   letzterBezug : Nat
   /-- Gehalt der Gehaltsstufe 16 der Gehaltsklasse 5 nach § 67 Abs 3 NÖ LBG in Cent (Eingabe). -/
   gehaltsgrenze : Nat
-  /-- Art der Beendigung. -/
+  /-- Wer beendet hat. -/
   art : Ende
+  /-- § 10 Abs 6 Z 5: Ist das Dienstverhältnis auf bestimmte Zeit eingegangen (und nicht nach § 7 Abs 4 unbefristet geworden)? -/
+  befristet : Bool
+  /-- § 10 Abs 6 Z 3: Hat das Land einen wichtigen Grund zur vorzeitigen Auflösung oder zur Kündigung gegeben? -/
+  landGabGrund : Bool
 
-/-- § 10 Abs 5: Liegt der Tag im Zeitraum von sechs Monaten nach der Beendigung? -/
-def imZeitraum (ende tag : Datum) : Bool :=
-  Datum.lt ende tag && Datum.le tag (Datum.plusMonate ende 6)
+/-- § 10 Abs 5: Liegt der Tag im Zeitraum von sechs Monaten nach der Beendigung? Endete das Verhältnis an einem Monatsletzten und
+liegt der Tag nach derselben Tageszahl sechs Monate später, aber noch in diesem Monat (30. September, 31. März), ist das `offen`. -/
+def imZeitraum (ende tag : Datum) : Wertung :=
+  let grenze := Datum.plusMonate ende 6
+  if !Datum.lt ende tag then .nein
+  else if Datum.le tag grenze then .ja
+  else if (Datum.plusTage ende 1).tag == 1 && tag.jahr == grenze.jahr && tag.monat == grenze.monat then .offen
+  else .nein
 
 /-- § 10 Abs 6 Z 2 bis 5: eine Ausnahme, die aus den Tatsachen folgt. -/
 def ausgenommen (w : Wechsel) : Bool :=
-  decide (w.letzterBezug ≤ w.gehaltsgrenze) ||
+  decide (w.letzterBezug ≤ w.gehaltsgrenze) || w.landGabGrund || w.befristet ||
   (match w.art with
-    | .zeitablauf => true
     | .durchLand grund => !grund
-    | .durchBediensteten g => g
-    | .sonst => false)
+    | .anders => false)
 
 /-- § 10 Abs 5 und 6: Ist die Tätigkeit untersagt? `ja` = nach § 10 Abs 5 untersagt, `nein` = § 10 Abs 5 untersagt sie nicht (andere
 Verbote bleiben unberührt). Feststehende Ausschlüsse gehen offenen Wertungen vor. `none` vor dem Geltungsbeginn. -/
 def untersagt (w : Wechsel) : Option Wertung :=
   if Datum.lt w.ende seit2015 then none
-  else if !imZeitraum w.ende w.tag || w.kontrolliert || !w.einfluss || ausgenommen w then some .nein
-  else some (w.vertrauen.und w.unbillig.nicht)
+  else if w.kontrolliert || !w.einfluss || ausgenommen w then some .nein
+  else some ((imZeitraum w.ende w.tag).und (w.vertrauen.und w.unbillig.nicht))
 
 /-- § 10 Abs 5 Satz 2: pauschaler Schadenersatz bei Zuwiderhandeln, das Dreifache des Dienstbezugs des letzten Monats, in Cent; nur wenn
 die Tätigkeit untersagt ist. Darüber hinaus gibt es keinen Anspruch auf Erfüllung oder weiteren Schaden. -/
 def ersatz (w : Wechsel) : Option Nat :=
   if untersagt w = some .ja then some (3 * w.letzterBezug) else none
 
-/-- § 10 Abs 6 Z 5: Läuft ein befristetes Verhältnis aus, untersagt § 10 Abs 5 nie etwas. -/
-theorem verbot_nie_bei_befristet (w : Wechsel) (h : w.art = .zeitablauf) (hs : Datum.lt w.ende seit2015 = false) :
+/-- § 10 Abs 6 Z 5: Endet ein auf bestimmte Zeit eingegangenes Verhältnis, gleich auf welche Weise, untersagt § 10 Abs 5 nichts. -/
+theorem verbot_nie_bei_befristet (w : Wechsel) (h : w.befristet = true) (hs : Datum.lt w.ende seit2015 = false) :
     untersagt w = some .nein := by
   unfold untersagt
   simp [hs, ausgenommen, h]
@@ -290,19 +295,20 @@ theorem verbot_nie_bis_grenze (w : Wechsel) (h : w.letzterBezug ≤ w.gehaltsgre
 /-- Beispielwechsel: Ende am 30. September 2026, Tätigkeit am 15. Februar 2027, das Land hat nicht beendet. -/
 def beispielWechsel : Wechsel :=
   { ende := ⟨2026, 9, 30⟩, tag := ⟨2027, 2, 15⟩, kontrolliert := false, einfluss := true, vertrauen := .ja, unbillig := .nein,
-    letzterBezug := 500000, gehaltsgrenze := 400000, art := .durchBediensteten false }
+    letzterBezug := 500000, gehaltsgrenze := 400000, art := .anders, befristet := false, landGabGrund := false }
 
 example : untersagt beispielWechsel = some .ja := by decide
 example : ersatz beispielWechsel = some 1500000 := by decide
 example : untersagt { beispielWechsel with tag := ⟨2027, 3, 30⟩ } = some .ja := by decide
-example : untersagt { beispielWechsel with tag := ⟨2027, 3, 31⟩ } = some .nein := by decide
+example : untersagt { beispielWechsel with tag := ⟨2027, 3, 31⟩ } = some .offen := by decide +kernel
+example : untersagt { beispielWechsel with tag := ⟨2027, 4, 1⟩ } = some .nein := by decide +kernel
 example : untersagt { beispielWechsel with tag := ⟨2026, 9, 30⟩ } = some .nein := by decide
 example : untersagt { beispielWechsel with vertrauen := .offen } = some .offen := by decide
 example : untersagt { beispielWechsel with art := .durchLand false } = some .nein := by decide
 example : untersagt { beispielWechsel with art := .durchLand true } = some .ja := by decide
-example : untersagt { beispielWechsel with art := .durchBediensteten true } = some .nein := by decide
+example : untersagt { beispielWechsel with landGabGrund := true } = some .nein := by decide
 example : untersagt { beispielWechsel with letzterBezug := 400001 } = some .ja := by decide
-example : untersagt { beispielWechsel with art := .zeitablauf } = some .nein := verbot_nie_bei_befristet _ rfl (by decide)
+example : untersagt { beispielWechsel with befristet := true } = some .nein := verbot_nie_bei_befristet _ rfl (by decide)
 example : untersagt { beispielWechsel with letzterBezug := 400000 } = some .nein := verbot_nie_bis_grenze _ (by decide) (by decide)
 
 end AustrianLawLean.NOeLVBG.Aufnahme

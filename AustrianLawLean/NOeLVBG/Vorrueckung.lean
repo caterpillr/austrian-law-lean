@@ -54,6 +54,9 @@ Stichtags; der Stichtag ist hier Eingabe), nach § 71 Abs 14 gab es bis 31. Deze
   jede weitere nach je zwei.
 * **§ 29 Abs 3:** Für 2. Oktober bis 31. Dezember ist es der 1. Jänner des Folgejahres, für 1. Jänner bis 1. April der 1. Jänner
   desselben Jahres, also vor dem maßgebenden Tag.
+* **§ 30 Abs 3** nennt für den 1. Jänner oder 1. Juli nur die höhere Entlohnungsstufe; dass die Tage auch für eine
+  Höchststufenzulage gelten, ist eine Lesart.
+* **§ 24 Abs 2** (Schema II) ordnet die Höchststufenzulage gleichlautend an; `hoechststufenzulage` rechnet beide.
 * **§ 23 Abs 3:** Die Zulage wächst nach je zwei Jahren um einen weiteren Unterschiedsbetrag (§ 30 Abs 2 spricht von
   ‚Höchststufenzulagen‘ in der Mehrzahl).
 * **§ 31 Abs 6:** Die Zulage ist die Differenz der Monatsentgelte (einschließlich Teuerungszulage, Satz 2), solange das neue Entgelt
@@ -115,7 +118,7 @@ def vorrueckungsTermin (d : Datum) : Option Datum :=
   else if decide (d.monat < 4) || (d.monat == 4 && d.tag == 1) then some ⟨d.jahr, 1, 1⟩
   else some ⟨d.jahr, 7, 1⟩
 
-/-- Der Termin ist immer ein 1. Jänner oder 1. Juli, und er liegt höchstens ein Jahr nach dem maßgebenden Tag. -/
+/-- Der Termin ist immer ein 1. Jänner oder 1. Juli im Kalenderjahr des maßgebenden Tages oder im folgenden. -/
 theorem termin_nach_vortag (d t : Datum) (h : vorrueckungsTermin d = some t) :
     t.tag = 1 ∧ (t.monat = 1 ∨ t.monat = 7) ∧ (t.jahr = d.jahr ∨ t.jahr = d.jahr + 1) := by
   unfold vorrueckungsTermin at h
@@ -143,7 +146,8 @@ example : (⟨2028, 1, 1⟩ : Datum).tag = 1 ∧ ((⟨2028, 1, 1⟩ : Datum).mon
 /-- § 30 Abs 2: höchstens drei Stufen (oder Höchststufenzulagen) auf einmal. -/
 def ausserordentlichStufenZulaessig (stufen : Nat) : Bool := decide (stufen ≤ 3)
 
-/-- § 30 Abs 3: nur zum 1. Jänner oder 1. Juli. -/
+/-- § 30 Abs 3: nur zum 1. Jänner oder 1. Juli. Der Satz nennt die höhere Entlohnungsstufe; das Modell wendet ihn auch auf die
+Höchststufenzulage an (Lesart nach Abs 1, der beide zusammen nennt). -/
 def ausserordentlichTagZulaessig (d : Datum) : Bool := d.tag == 1 && (d.monat == 1 || d.monat == 7)
 
 /-- § 30 Abs 2 und 3: Steht § 30 einer außerordentlichen Vorrückung mit dieser Stufenzahl zu diesem Tag entgegen? `true` heißt nur, dass

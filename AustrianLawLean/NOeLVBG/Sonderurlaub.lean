@@ -73,6 +73,7 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 * § 27 Abs 2 (Bezugskürzung außer dem Kinderzuschuss-Grenzfall), Abs 3 und 4 (Lage der Zeiten, vorzeitige Änderung), Abs 5
   (Pflegeteilzeit, Verweis auf § 51a NÖ LBG), Abs 6 (Wiedereingliederungsteilzeit).
 * § 49 Abs 3 (Karenzen mit Rechtsanspruch zählen für die Dienstzeit), Abs 4 (weiterer Sonderurlaub bis zum Kindergartenjahr), Abs 7 bis 9.
+* § 49 Abs 6 Satz 3 (Ende der Frühkarenz bei Aufhebung des gemeinsamen Haushalts).
 * Ob die Gründe nach § 49 Abs 1 berücksichtigungswürdig sind (Ermessen).
 -/
 
@@ -159,6 +160,9 @@ structure Urlaubsabschnitt where
   urlaub : Nat
   /-- Dienstleistung danach, in Kalendertagen. -/
   dienst : Nat
+  /-- § 49 Abs 3, 4 und 9: Bleibt dieser Urlaub für dienstzeitabhängige Rechte voll wirksam (etwa Karenz mit Rechtsanspruch oder
+  Frühkarenz)? -/
+  vollWirksam : Bool
 
 /-- § 49 Abs 2 Satz 3: Unterbricht die Dienstleistung die Kette? Sie muss mindestens halb so lang sein wie der unmittelbar vorangegangene
 Sonderurlaub. -/
@@ -172,22 +176,25 @@ def kette : Nat → List Urlaubsabschnitt → Nat
   | bisher, a :: b :: rest => kette (if unterbricht a then 0 else bisher + a.urlaub) (b :: rest)
 
 /-- § 49 Abs 2 Satz 2: Ist zu verfügen, dass die Zeit für dienstzeitabhängige Rechte unberücksichtigt bleibt? Feststehend nur, wenn die
-Kette ein Jahr erreicht hat und die weitere Beurlaubung nicht im Interesse des Landes liegt. -/
+Kette ein Jahr erreicht hat, die weitere Beurlaubung nicht im Interesse des Landes liegt und der letzte Urlaub der Kette nicht kraft
+Abs 3, 4 oder 9 voll wirksam bleibt. Frühere voll wirksame Urlaube zählen in der Kette mit (Lesart: Satz 3 nimmt keinen aus). -/
 def unberuecksichtigtZuVerfuegen (abschnitte : List Urlaubsabschnitt) (interesseLand : Wertung) : Wertung :=
-  (Wertung.ofBool (decide (365 ≤ kette 0 abschnitte))).und interesseLand.nicht
+  if abschnitte.getLast?.any (·.vollWirksam) then .nein
+  else (Wertung.ofBool (decide (365 ≤ kette 0 abschnitte))).und interesseLand.nicht
 
 /-- Eine Dienstleistung von mindestens der halben Länge des vorangegangenen Urlaubs beginnt die Zählung neu. -/
 theorem halbe_dienstzeit_unterbricht (bisher : Nat) (a b : Urlaubsabschnitt) (h : a.urlaub ≤ 2 * a.dienst) :
     kette bisher [a, b] = b.urlaub := by
   simp [kette, unterbricht, h]
 
-example : kette 0 [⟨200, 100⟩, ⟨200, 0⟩] = 200 := by decide
-example : kette 0 [⟨200, 99⟩, ⟨200, 0⟩] = 400 := by decide
-example : unberuecksichtigtZuVerfuegen [⟨200, 99⟩, ⟨165, 0⟩] .nein = .ja := by decide
-example : unberuecksichtigtZuVerfuegen [⟨200, 99⟩, ⟨164, 0⟩] .nein = .nein := by decide
-example : unberuecksichtigtZuVerfuegen [⟨400, 0⟩] .offen = .offen := by decide
-example : unberuecksichtigtZuVerfuegen [⟨400, 0⟩] .ja = .nein := by decide
-example : kette 50 [⟨200, 100⟩, ⟨10, 0⟩] = 10 := halbe_dienstzeit_unterbricht _ _ _ (by decide)
+example : kette 0 [⟨200, 100, false⟩, ⟨200, 0, false⟩] = 200 := by decide
+example : kette 0 [⟨200, 99, false⟩, ⟨200, 0, false⟩] = 400 := by decide
+example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨165, 0, false⟩] .nein = .ja := by decide
+example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨164, 0, false⟩] .nein = .nein := by decide
+example : unberuecksichtigtZuVerfuegen [⟨400, 0, false⟩] .offen = .offen := by decide
+example : unberuecksichtigtZuVerfuegen [⟨400, 0, false⟩] .ja = .nein := by decide
+example : unberuecksichtigtZuVerfuegen [⟨400, 0, true⟩] .nein = .nein := by decide
+example : kette 50 [⟨200, 100, false⟩, ⟨10, 0, false⟩] = 10 := halbe_dienstzeit_unterbricht _ _ _ (by decide)
 
 /-! ## Frühkarenzurlaub (§ 49 Abs 5 und 6) -/
 
