@@ -97,22 +97,22 @@ structure Verlangen where
   /-- Bedingungen der Bürgschaftserklärung erfüllt. -/
   bedingungenErfuellt : Bool
 
-/-- § 12 Abs 3: Darf nach den Voraussetzungen der Bürgschaft am Tag `heute` gezahlt werden? `ja` heißt: die drei Voraussetzungen sind erfüllt.
+/-- § 12 Abs 3: Darf nach den Voraussetzungen der Bürgschaft am Tag `stichtag` gezahlt werden? `ja` heißt: die drei Voraussetzungen sind erfüllt.
     @key 20000205/p12/abs3 -/
-def zahlungNachBedingung (heute : Datum) (v : Verlangen) : Option Wertung :=
-  if Datum.lt heute fassung12 then none
+def zahlungNachBedingung (stichtag : Datum) (v : Verlangen) : Option Wertung :=
+  if Datum.lt stichtag fassung12 then none
   else some <|
     if !v.bedingungenErfuellt then .nein
     else
       match v.vollstreckbarSeit with
-      | some t => Wertung.ofBool (Datum.lt (Datum.plusMonate t 6) heute)
+      | some t => Wertung.ofBool (Datum.lt (Datum.plusMonate t 6) stichtag)
       | none => if v.vomTitelAbgesehen then .offen else .nein
 
 /-- § 12 Abs 1 Satz 1 und 2: Entspricht der zu verbürgende Kapitalmarktkredit dem § 6 Abs 5? `none`, wenn es kein Kapitalmarktkredit ist (dazu
     sagt Abs 1 nichts) oder `Kreditbedingungen.kreditZulaessig` keine Antwort gibt.
     @key 20000205/p12/abs1 -/
-def kreditBuergschaftsfaehig (heute : Datum) (kapitalmarktkredit : Bool) (k : Kreditbedingungen.Kredit) : Option Bool :=
-  if !kapitalmarktkredit then none else Kreditbedingungen.kreditZulaessig heute k
+def kreditBuergschaftsfaehig (stichtag : Datum) (kapitalmarktkredit : Bool) (k : Kreditbedingungen.Kredit) : Option Bool :=
+  if !kapitalmarktkredit then none else Kreditbedingungen.kreditZulaessig stichtag k
 
 /-- Die Sicherstellung des Förderungskredits (§ 22 Abs 1 und 5). -/
 inductive Sicherstellung where
@@ -127,9 +127,9 @@ inductive Sicherstellung where
     ist eine andere Sicherstellung `offen`, weil nach Abs 4 die grundbücherliche bis zu einer festgelegten Höhe entfallen kann.
     @key 20000205/p22/abs1
     @key 20000205/p22/abs5 -/
-def sicherstellungZulaessig (heute : Datum) (grundbuecherlicherEigentuemer sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
+def sicherstellungZulaessig (stichtag : Datum) (grundbuecherlicherEigentuemer sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
     (s : Sicherstellung) (geeignet : Wertung) : Option Wertung :=
-  if Datum.lt heute fassung22 then none
+  if Datum.lt stichtag fassung22 then none
   else some <|
     if grundbuecherlicherEigentuemer then
       match s with
@@ -144,8 +144,8 @@ def sicherstellungZulaessig (heute : Datum) (grundbuecherlicherEigentuemer sofor
 
 /-- § 22 Abs 3: Darf das Land den Vorrang für ein anderes Pfandrecht einräumen?
     @key 20000205/p22/abs3 -/
-def vorrangEinraeumbar (heute : Datum) (nachErstfinanzierungsplanErforderlich sicherstellungGegeben : Wertung) : Option Wertung :=
-  if Datum.lt heute fassung22 then none
+def vorrangEinraeumbar (stichtag : Datum) (nachErstfinanzierungsplanErforderlich sicherstellungGegeben : Wertung) : Option Wertung :=
+  if Datum.lt stichtag fassung22 then none
   else some (Wertung.und nachErstfinanzierungsplanErforderlich sicherstellungGegeben)
 
 /-! ## Beispiele und Sätze -/
