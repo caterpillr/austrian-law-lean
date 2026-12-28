@@ -27,8 +27,8 @@ Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 1000
 
 ## Geltungsbeginn
 
-Jede Funktion nennt den Beginn der geprüften Fassung und gibt davor `none`: § 21 und § 27 ab 1. September 2009, §§ 24 und 25 ab
-28. Dezember 2009 (§ 49 Abs 1), §§ 26 und 28 ab 1. Jänner 1994, § 36 Abs 2 ab 1. September 2006, die übrigen ab 1. Oktober 1986.
+Jede Funktion nennt den Beginn der geprüften Fassung und gibt davor `none`: § 27 ab 1. September 2009, §§ 24 und 25 ab
+28. Dezember 2009 (§ 49 Abs 1), §§ 21 Abs 4, 26 und 28 ab 1. Jänner 1994 (§ 48 Abs 2), § 36 Abs 2 ab 1. September 2006, die übrigen ab 1. Oktober 1986.
 Für Anträge, die vor dem 28. Dezember 2009 eingebracht wurden, beginnt die Entscheidungsfrist des § 25 Abs 3a an diesem Tag
 (§ 49 Abs 1). Vor 2006 durften die Gebühren den jährlichen Aufwand nur einfach decken; vor 1994 gab es auf geschlossenen Friedhöfen
 keine Beisetzungen.
@@ -44,13 +44,15 @@ Keine: 0 Treffer der Rechtssatzabfragen (VwGH, LVwG, VfGH, Justiz, 28. Dezember 
   verschobenen abgelaufen, dazwischen `offen`.
 * § 25 Abs 3a in der COVID-Zeit 2020: Ob und um wie viel die Entscheidungsfrist verlängert war, rechnet das Modell nicht (die
   COVID-Regel ist hier nicht gelesen); berührt die Frist den Zeitraum 22. März bis 30. April 2020, wird ein `ja` zu `offen`.
+* § 25 Abs 3a: Das Modell setzt voraus, dass der Antrag vollständig und wirksam eingebracht ist.
 * § 44 Abs 3: Ist von den beiden Anlagen (eigene Konfession, Gemeinde) genau eine vorhanden, lässt der Satzbau beide Lesarten zu
   (`offen`).
 
 ## Nicht modelliert
 
 * § 25 Abs 3a Satz 2 und 3 (Zustellfiktion an Abgabestellen im Ausland).
-* § 24 Abs 2 und 3, § 25 Abs 3 und 4, § 26 Abs 3 (Verfahren, Verordnungen), § 28 Abs 3.
+* § 24 Abs 2 und 3, § 25 Abs 3 und 4, § 26 Abs 3 (Verfahren, Verordnungen), § 28 Abs 3; von § 28 Abs 2
+  ist nur das Verleihungsverbot modelliert.
 * § 27 lit a, b, d und f (Verfahren des Enteignungsbescheids, Schätzung, Einvernehmen) und die Höhe der Entschädigung.
 * § 36 Abs 1, 3 und 4 (Gebührenordnung, Kundmachung), § 37 (Aufzählung der Arten: `Gebuehr`), §§ 39 und 40 (`SbgLBG.Grab`), § 43
   Abs 1 (Rückersatz nach der Gebührenordnung), § 44 Abs 1, 2 und 4.
@@ -150,14 +152,23 @@ def fiktion (eingang tag : Datum) (bescheid : Option Datum) : Option Wertung :=
 
 /-! ## § 26 und § 21 Abs 4: Schließung und Auflassung -/
 
-/-- § 26 Abs 2: Sind Bestattungen (Leichen) auf einem geschlossenen Friedhof zulässig? Nein. -/
-def bestattungNachSchliessung (stichtag : Datum) : Option Bool :=
-  ab inKraft1994 stichtag false
+/-- § 26 Abs 1: Darf die Behörde die Schließung oder Auflassung verfügen? Nur wenn sanitätspolizeiliche Rücksichten sie erfordern;
+    dann „kann“ sie (`offen`). -/
+def schliessungZulaessig (stichtag : Datum) (erfordern : Wertung) : Option Wertung :=
+  ab inKraft1994 stichtag (und erfordern .offen)
+
+/-- § 26 Abs 2: Sind Bestattungen (Leichen) auf dem Friedhof noch zulässig? Nach der Schließung nein; sonst sagt Abs 2 nichts. -/
+def bestattungZulaessig (stichtag : Datum) (geschlossen : Bool) : Option Wertung :=
+  ab inKraft1994 stichtag (if geschlossen then .nein else .offen)
+
+/-- § 28 Abs 2 (Gemeindeanlagen): Dürfen noch Benutzungsrechte verliehen werden? Ab der Schließung nicht. -/
+def verleihungZulaessig (stichtag : Datum) (geschlossen : Bool) : Option Wertung :=
+  ab inKraft1994 stichtag (if geschlossen then .nein else .offen)
 
 /-- §§ 26 Abs 2, 21 Abs 4: Urnenbeisetzung auf einem geschlossenen Friedhof nur mit Bewilligung des Bürgermeisters, in Ausnahmefällen
     aus besonders berücksichtigungswürdigen Gründen; ohne Gründe `nein`, mit Gründen `offen` (Ermessen: „kann“). -/
 def urneAufGeschlossenem (stichtag : Datum) (gruende : Wertung) : Option Wertung :=
-  ab inKraft21 stichtag (und gruende .offen)
+  ab inKraft1994 stichtag (und gruende .offen)
 
 /-! ## § 27: Enteignung -/
 
@@ -177,11 +188,12 @@ inductive Aufhebungsberechtigt where
   deriving DecidableEq, Repr
 
 /-- § 27 lit e: Wer darf am `tag` die Aufhebung des Enteignungsbescheids begehren? `bezug` ist die Zustellung oder, wenn später
-    vereinbart, der Auszahlungszeitpunkt; `vollzogenUndGezahlt` heißt: die Enteignung ist vollzogen und die Entschädigung bezahlt oder
-    gerichtlich hinterlegt. -/
-def aufhebungsbegehren (bezug tag : Datum) (vollzogenUndGezahlt : Bool) : Option Aufhebungsberechtigt :=
+    vereinbart, der Auszahlungszeitpunkt; `gezahlt` heißt ausbezahlt oder gerichtlich hinterlegt. „nicht vollzogen und … nicht
+    ausbezahlt“: Ist nur eines von beiden geschehen, ist `offen`. -/
+def aufhebungsbegehren (bezug tag : Datum) (vollzogen gezahlt : Bool) : Option Aufhebungsberechtigt :=
   ab inKraft21 bezug <|
-    if vollzogenUndGezahlt then .niemand else
+    if vollzogen && gezahlt then .niemand else
+    if vollzogen || gezahlt then .offen else
     match rechtzeitigMitOderOhneVerschiebung (bezug.plusJahre 3) tag with
     | .ja => .rechtsperson
     | .nein => .enteigneter
@@ -349,7 +361,10 @@ theorem fiktion_grenzen :
     fiktion ⟨2009, 1, 5⟩ ⟨2009, 12, 27⟩ none = none := by decide +kernel
 
 theorem schliessung_faelle :
-    bestattungNachSchliessung ⟨2026, 1, 1⟩ = some false ∧ bestattungNachSchliessung ⟨1993, 12, 31⟩ = none ∧
+    bestattungZulaessig ⟨2026, 1, 1⟩ true = some .nein ∧ bestattungZulaessig ⟨2026, 1, 1⟩ false = some .offen ∧
+    bestattungZulaessig ⟨1993, 12, 31⟩ true = none ∧
+    schliessungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein ∧ schliessungZulaessig ⟨2026, 1, 1⟩ .ja = some .offen ∧
+    verleihungZulaessig ⟨2026, 1, 1⟩ true = some .nein ∧ verleihungZulaessig ⟨2026, 1, 1⟩ false = some .offen ∧
     urneAufGeschlossenem ⟨2026, 1, 1⟩ .nein = some .nein ∧ urneAufGeschlossenem ⟨2026, 1, 1⟩ .ja = some .offen ∧
     enteignungZulaessig ⟨2026, 1, 1⟩ .nein = some .nein ∧ enteignungZulaessig ⟨2026, 1, 1⟩ .ja = some .offen ∧
     beschlussNoetig ⟨2026, 1, 1⟩ .friedhof .errichtung false = some (some true) ∧
@@ -362,9 +377,11 @@ theorem enteignung_fristen :
     gerichtsantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja ∧
     gerichtsantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein ∧
     gerichtsantragRechtzeitig ⟨2026, 3, 13⟩ ⟨2027, 3, 15⟩ = some .offen ∧
-    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ false = some .rechtsperson ∧
-    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ false = some .enteigneter ∧
-    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ true = some .niemand := by decide +kernel
+    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ false false = some .rechtsperson ∧
+    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ false false = some .enteigneter ∧
+    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ true true = some .niemand ∧
+    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ true false = some .offen ∧
+    aufhebungsbegehren ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ false true = some .offen := by decide +kernel
 
 theorem grabstellen_alt :
     altesRechtEnde (some ⟨2001, 1, 1⟩) none = some ⟨2001, 1, 1⟩ ∧ altesRechtEnde none (some ⟨2030, 1, 1⟩) = some ⟨2030, 1, 1⟩ ∧
