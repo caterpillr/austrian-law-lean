@@ -15,60 +15,65 @@ namespace AustrianLawLean.Fragen.TirGemeindeVerband
 
 open AustrianLawLean AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** In einer Tiroler Gemeinde mit 90 Einwohnern wird 2028 bei den allgemeinen Wahlen gewählt. Hat der neue Gemeinderat noch neun Mitglieder?
-**Antwort:** Nein, sieben (§ 22 Abs 1 lit a TGO, seit 14. November 2026); bei einer vor diesem Tag ausgeschriebenen Wahl waren es neun. -/
+/-- **Frage:** Ihre Tiroler Gemeinde hat 90 Einwohner und wählt 2028 bei den allgemeinen Wahlen. Hat der neue Gemeinderat noch
+neun Mitglieder?
+**Antwort:** Nein. In Tirol sind es seit 14. November 2026 sieben (§ 22 Abs 1 lit a TGO). Bei einer vor diesem Tag ausgeschriebenen Wahl waren
+es neun. -/
 theorem frage_gemeinderat_klein :
     TirGO.Mandat.mitgliederZahl ⟨2028, 1, 10⟩ true 90 = some 7 ∧ TirGO.Mandat.mitgliederZahl ⟨2026, 1, 10⟩ true 90 = some 9 := by decide +kernel
 
-/-- **Frage:** Darf ein Ersatzmitglied des Gemeinderates in Tirol in den Überprüfungsausschuss gewählt werden?
-**Antwort:** Nein, dafür nur Mitglieder des Gemeinderates (§ 24 Abs 2 TGO). -/
+/-- **Frage:** Sie sind in Tirol Ersatzmitglied des Gemeinderates. Können Sie in den Überprüfungsausschuss gewählt werden?
+**Antwort:** Nein. In Tirol sitzen dort nur Mitglieder des Gemeinderates (§ 24 Abs 2 TGO). -/
 theorem frage_ueberpruefungsausschuss : TirGO.Mandat.waehlbar .ueberpruefung false true = false := by decide
 
-/-- **Frage:** Die Bürgermeisterin einer Tiroler Gemeinde erwartet ihr Kind am 1. März 2027. Darf sie schon ab 4. Jänner 2027 auf die Ausübung des Amtes verzichten?
-**Antwort:** Ja, frühestens acht Wochen vor der Entbindung (§ 26 Abs 2 lit a TGO), wenn sie spätestens einen Monat vorher beim Gemeindeamt
-einbringt. -/
+/-- **Frage:** Sie sind Bürgermeisterin in Tirol und erwarten Ihr Kind am 1. März 2027. Dürfen Sie schon ab 4. Jänner 2027 auf die
+Ausübung des Amtes verzichten?
+**Antwort:** Ja. In Tirol geht das frühestens acht Wochen vor der Geburt (§ 26 Abs 2 lit a TGO). Sie müssen die Erklärung spätestens
+einen Monat vorher beim Gemeindeamt einbringen. -/
 theorem frage_verzicht_geburt :
     TirGO.Mandat.verzichtZulaessig ⟨2027, 1, 4⟩ TirGO.Mandat.beispielMutter = some .ja := by decide +kernel
 
-/-- **Frage:** Ein Gemeindeverband in Tirol hat dreizehn Gemeinden. Kann er ohne Verbandsausschuss auskommen?
-**Antwort:** Nein, ab mehr als zwölf Gemeinden ist einer zu bilden (§ 134 Abs 1 TGO). -/
+/-- **Frage:** Ihr Tiroler Gemeindeverband hat dreizehn Gemeinden. Kommt er ohne Verbandsausschuss aus?
+**Antwort:** Nein. In Tirol ist ab mehr als zwölf Gemeinden einer zu bilden (§ 134 Abs 1 TGO). -/
 theorem frage_verbandsausschuss : TirGO.Verband.ausschuss 13 .nein = .pflicht := by decide
 
-/-- **Frage:** Eine Gemeinde trägt 35 % der Mittel eines Tiroler Gemeindeverbandes. Hat sie höchstens zwei weitere Vertreter zu entsenden
-(die Satzung sagt nichts anderes)?
-**Antwort:** Ja, je angefangene 10 Prozentpunkte über 20 % einen (§ 135 Abs 1 TGO). -/
+/-- **Frage:** Ihre Tiroler Gemeinde trägt 35 % der Mittel eines Gemeindeverbandes, und die Satzung sagt nichts anderes. Entsendet sie
+höchstens zwei weitere Vertreter?
+**Antwort:** Ja. In Tirol gibt es je angefangene 10 Prozentpunkte über 20 % einen weiteren Vertreter (§ 135 Abs 1 TGO). -/
 theorem frage_weitere_vertreter : TirGO.Verband.hoechstensWeitere ⟨2027, 1, 4⟩ false 3500 = some 2 := by decide +kernel
 
-/-- **Frage:** Darf ein Gläubiger eines Gemeindeverbandes die ganze offene Forderung von einer einzigen Mitgliedsgemeinde verlangen?
-**Antwort:** Ja, die Gemeinden haften Dritten zur ungeteilten Hand (§ 141 Abs 2 TGO). -/
+/-- **Frage:** Ihnen schuldet ein Tiroler Gemeindeverband Geld. Dürfen Sie die ganze offene Forderung von einer einzigen
+Mitgliedsgemeinde verlangen?
+**Antwort:** Ja. In Tirol haftet jede Gemeinde Dritten für die ganze Schuld (§ 141 Abs 2 TGO). -/
 theorem frage_haftung_verband : TirGO.Verband.einforderbarCent ⟨2027, 1, 4⟩ 90000000 0 = some 90000000 := by decide +kernel
 
-/-- **Frage:** Ein Tiroler Bauer will mehr Vieh auf das Gemeindegut treiben, als er mit eigenem Futter aus der Gemeinde überwintern kann.
-Darf er das?
-**Antwort:** Nein, Weidebedarf besteht nur für so viel Vieh, wie er so überwintern kann (§ 70 Abs 2 TGO). Ist das Gemeindegut als
-Agrargemeinschaft reguliert, gelten zusätzlich deren Regeln. -/
-theorem frage_weide : TirGO.Gemeindegut.weideBedarfGedeckt 12 8 = false := by decide
+/-- **Frage:** Sie wollen mehr Vieh auf das Tiroler Gemeindegut treiben, als Sie mit eigenem Futter aus der Gemeinde überwintern
+können. Dürfen Sie das?
+**Antwort:** Nein. In Tirol besteht Weidebedarf nur für so viel Vieh, wie Sie so überwintern können (§ 70 Abs 2 TGO). Ist das
+Gemeindegut eine Agrargemeinschaft, gelten deren Regeln, und die Antwort kann anders ausfallen. -/
+theorem frage_weide : TirGO.Gemeindegut.weideBedarfGedeckt false 12 8 = .nein := by decide
 
-/-- **Frage:** Darf eine Tiroler Gemeinde in ihrem Verantwortungsbereich eine unbefristete Haftung für einen Verein übernehmen, wenn der Grund
-wichtig ist?
-**Antwort:** Nein, nur befristet und mit ziffernmäßig bestimmtem Betrag (§ 86 Abs 2 TGO). -/
+/-- **Frage:** Sie führen einen Verein, und die Tiroler Gemeinde will aus wichtigem Grund unbefristet für ihn haften. Geht das im
+Wirkungsbereich der Gemeinde?
+**Antwort:** Nein. In Tirol sind solche Haftungen nur befristet und mit bestimmtem Höchstbetrag möglich (§ 86 Abs 2 TGO). -/
 theorem frage_haftung_unbefristet : TirGO.Gemeindegut.haftungGedeckt ⟨2027, 1, 4⟩ .ja .ja .ja false true = some .nein := by decide +kernel
 
-/-- **Frage:** Jemand übertritt eine ortspolizeiliche Verordnung einer Tiroler Gemeinde. Kostet die Organstrafverfügung 40 Euro, und bleibt das
-unter der Höchststrafe?
-**Antwort:** Ja (wenn die Verordnung die Übertretung als Verwaltungsübertretung erklärt), 40 Euro sind es mit Organstrafverfügung (§ 18 Abs 3 TGO), verhängt werden dürfen höchstens 2 000 Euro (Abs 2). -/
+/-- **Frage:** Sie übertreten in Tirol eine gültige ortspolizeiliche Verordnung, die das zur Verwaltungsübertretung erklärt. Kostet die
+Organstrafverfügung 40 Euro?
+**Antwort:** Ja. In Tirol sind das mit Organstrafverfügung 40 Euro (§ 18 Abs 3 TGO). Sonst kann der Bürgermeister bis zu 2 000 Euro
+verhängen (§ 18 Abs 2). -/
 theorem frage_organstrafe :
     TirGO.Ortspolizei.organStrafeCent = 4000 ∧
-      TirGO.Ortspolizei.geldstrafeImRahmen ⟨2027, 1, 4⟩ true TirGO.Ortspolizei.organStrafeCent = some .ja := by decide +kernel
+      TirGO.Ortspolizei.geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja true TirGO.Ortspolizei.organStrafeCent = some .ja := by decide +kernel
 
-/-- **Frage:** Eine Verordnung einer Tiroler Gemeinde wird am 4. Jänner 2027 im Verordnungsblatt kundgemacht und sagt nichts zum Beginn. Gilt sie schon
-an diesem Tag?
-**Antwort:** Nein, sie wirkt erst mit Ablauf dieses Tages (§ 60 Abs 5 TGO). -/
+/-- **Frage:** Eine Verordnung Ihrer Tiroler Gemeinde wird am 4. Jänner 2027 im Verordnungsblatt kundgemacht und sagt nichts zum
+Beginn. Gilt sie schon an diesem Tag?
+**Antwort:** Nein. In Tirol wirkt sie erst mit Ablauf dieses Tages (§ 60 Abs 5 TGO). -/
 theorem frage_kundmachung : TirGO.Ortspolizei.wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ none = some false := by decide +kernel
 
-/-- **Frage:** Hängt eine Mitteilung einer Tiroler Gemeinde lang genug an der Amtstafel, wenn sie am 4. Jänner 2027 angeschlagen und zuletzt am
-17. Jänner den ganzen Tag aushängt?
-**Antwort:** Offen: Zählt der Anschlagtag mit, sind zwei Wochen erreicht, sonst nicht (§ 60 Abs 8 TGO). -/
+/-- **Frage:** Eine Mitteilung wurde in Ihrer Tiroler Gemeinde am 4. Jänner 2027 angeschlagen und hing zuletzt am 17. Jänner den
+ganzen Tag. War das lang genug?
+**Antwort:** Offen. In Tirol sind es zwei Wochen (§ 60 Abs 8 TGO). Sie sind erreicht, wenn der Anschlagtag mitzählt, sonst nicht. -/
 theorem frage_amtstafel_tirol : TirGO.Ortspolizei.aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 17⟩ none = some .offen := by decide +kernel
 
 end AustrianLawLean.Fragen.TirGemeindeVerband

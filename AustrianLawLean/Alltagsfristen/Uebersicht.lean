@@ -1,4 +1,7 @@
 import AustrianLawLean.BgldJagdG.Pachtbetrag
+import AustrianLawLean.StmkJagdG.Jagdschutz
+import AustrianLawLean.TirJagdG.Jagdschutz
+import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.HG.Beitrag
@@ -191,7 +194,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -261,6 +264,9 @@ inductive Zeile
   | waffenverbotZivildienst
   | wettenSelbstsperre
   | zufahrtBurgenland
+  | stmkJagdschutzKurs
+  | tirJagdschutzFortbildung
+  | gemeindegutBeitrag
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -480,6 +486,9 @@ def dauer : Zeile → Dauer
   | .beihilfeMelden => .monate 1
   | .bbpgVersorgungAntrag => .monate 6
   | .bbpgErhoehungAntrag => .jahre 1
+  | .stmkJagdschutzKurs => .jahre 5
+  | .tirJagdschutzFortbildung => .jahre 3
+  | .gemeindegutBeitrag => .monate 1
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -611,6 +620,8 @@ inductive Beginn
   | eintrittZivildienstpflicht
   | einlangenSperre
   | einlangenAnsuchen
+  | letzteKursbestaetigung
+  | fortbildungsfristBeginn
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -729,6 +740,9 @@ def beginn : Zeile → Beginn
   | .beihilfeMelden => .bekanntwerden
   | .bbpgVersorgungAntrag => .todBeamten
   | .bbpgErhoehungAntrag => .voraussetzungErfuellt
+  | .stmkJagdschutzKurs => .letzteKursbestaetigung
+  | .tirJagdschutzFortbildung => .fortbildungsfristBeginn
+  | .gemeindegutBeitrag => .zustellung
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -769,7 +783,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1529,6 +1543,18 @@ theorem dauer_passt_stmk_bgld :
     StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩ ((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩) .nein = some .ja ∧
     StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩
       (Datum.ofTag (((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩).toTag + 1)) .nein = some .nein := by decide +kernel
+
+/-- Jagdschutz (§ 34 Abs 11 Stmk JagdG, § 33a Abs 2 TJG) und Beitrag zum Tiroler Gemeindegut (§ 72 Abs 2 TGO): am rechnerisch letzten Tag
+    und am Tag danach (alle Daten Werktage). -/
+theorem dauer_passt_jagdschutz_gemeindegut :
+    StmkJagdG.Jagdschutz.erloschen ⟨2027, 1, 12⟩ ((dauer .stmkJagdschutzKurs).ab ⟨2027, 1, 12⟩) = some .nein ∧
+    StmkJagdG.Jagdschutz.erloschen ⟨2027, 1, 12⟩ (Datum.ofTag (((dauer .stmkJagdschutzKurs).ab ⟨2027, 1, 12⟩).toTag + 1)) = some .ja ∧
+    TirJagdG.Jagdschutz.fortbildungVerletzt 5 ⟨2027, 1, 12⟩ none false ((dauer .tirJagdschutzFortbildung).ab ⟨2027, 1, 12⟩) = some false ∧
+    TirJagdG.Jagdschutz.fortbildungVerletzt 5 ⟨2027, 1, 12⟩ none false
+      (Datum.ofTag (((dauer .tirJagdschutzFortbildung).ab ⟨2027, 1, 12⟩).toTag + 1)) = some true ∧
+    TirGO.Gemeindegut.beitragPuenktlich false ⟨2027, 1, 12⟩ ((dauer .gemeindegutBeitrag).ab ⟨2027, 1, 12⟩) = .ja ∧
+    TirGO.Gemeindegut.beitragPuenktlich false ⟨2027, 1, 12⟩ (Datum.ofTag (((dauer .gemeindegutBeitrag).ab ⟨2027, 1, 12⟩).toTag + 1)) = .nein := by
+  decide +kernel
 
 /-- Arbeit und Familie: Karenz melden (§ 15 Abs 3 MSchG, acht Wochen nach der Geburt), Papamonat (§ 1a VKG, drei Monate vor dem Termin),
     Aufteilung (§ 95 EheG), Betretungsverbot (§ 38a SPG). -/

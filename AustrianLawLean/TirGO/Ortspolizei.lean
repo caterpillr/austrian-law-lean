@@ -40,7 +40,10 @@ Zitate:
 
 Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 18, 60, 60b und 60d (zu §§ 60b und 60d kein Treffer). VwGH 13. 10. 2009, 2009/17/0020,
 ECLI:AT:VWGH:2009:2009170020.X01, betrifft die frühere Fassung (Anschlag an der Amtstafel, Einsicht im Gemeindeamt nur für unzumutbar
-große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entscheidungstexte zu §§ 18 und 60 sind nicht ausgewertet.
+große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. VfGH 26. 2. 2019, V 44/2018, ECLI:AT:VFGH:2019:V44.2018 (Gemeinde Gries am
+Brenner, Betretungsverbot wegen Steinschlags, zur früheren Fassung des § 18): Eine daneben angedrohte Freiheitsstrafe hat in § 18 Abs 2 keine
+Grundlage und war gesetzwidrig; die Geldstrafe bis 2 000 Euro ist durch Abs 2 gedeckt, und der Rechtssatz sagt, § 18 erklärt Übertretungen
+ortspolizeilicher Verordnungen zu Verwaltungsübertretungen. LVwG-Entscheidungstexte zu §§ 18 und 60 sind nicht ausgewertet.
 
 ## Lesarten
 
@@ -59,7 +62,8 @@ große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entsch
 
 ## Nicht modelliert
 
-* § 18 Abs 1 im Übrigen: Ob ein Missstand vorliegt oder die Verordnung gegen Bundes- oder Landesrecht verstößt, ist Eingabe.
+* § 18 Abs 1 im Übrigen: Ob ein Missstand vorliegt oder die Verordnung gegen Bundes- oder Landesrecht verstößt, ist die Eingabe
+  `verordnungGueltig`.
 * § 60 Abs 1 bis 4, 6 und 7; § 60 Abs 5 Satz 1 und 4 (Gemeindegebiet, Verordnungen nach § 54 mit sofortiger Wirkung); § 60a (Amtstafel);
   §§ 60c, 60e bis 60g (Angelobung, Befugnisse, Bestellung durch die Bezirkshauptmannschaft).
 * § 60b Abs 4 und 5 (ärztliches Zeugnis, Befragung); § 60d Abs 3 und 5.
@@ -87,20 +91,27 @@ def hoechstStrafeCent : Nat := 200000
 /-- § 18 Abs 3: Betrag der Organstrafverfügung in Cent. -/
 def organStrafeCent : Nat := 4000
 
-/-- § 18 Abs 2: Ist eine verhängte Geldstrafe zulässig? Über 2 000 Euro nie; ohne die Erklärung nach Abs 1 `offen` (Lesart, siehe Kopf). -/
-def geldstrafeImRahmen (stichtag : Datum) (alsUebertretungErklaert : Bool) (cent : Nat) : Option Wertung :=
+/-- § 18 Abs 1 und 2: Ist eine verhängte Geldstrafe zulässig? Über 2 000 Euro nie. `verordnungGueltig`: Die Verordnung wehrt einen
+    Missstand ab oder beseitigt ihn und verstößt nicht gegen Gesetze und Verordnungen des Bundes und des Landes (Abs 1); Wertung, das
+    Modell prüft sie nicht. Ohne die Erklärung nach Abs 1 `offen` (Lesart, siehe Kopf). -/
+def geldstrafeImRahmen (stichtag : Datum) (verordnungGueltig : Wertung) (alsUebertretungErklaert : Bool) (cent : Nat) : Option Wertung :=
   seit beginn18 stichtag
-    (if hoechstStrafeCent < cent then .nein else if alsUebertretungErklaert then .ja else .offen)
+    (if hoechstStrafeCent < cent then .nein
+     else verordnungGueltig.und (if alsUebertretungErklaert then .ja else .offen))
 
-/-- **Die Organstrafe liegt immer im Rahmen der höchstens verhängbaren Strafe.** -/
+/-- **Bei einer gültigen Verordnung liegt die Organstrafe immer im Rahmen der höchstens verhängbaren Strafe.** -/
 theorem organstrafe_unter_rahmen (s : Datum) (h : Datum.le beginn18 s = true) :
-    geldstrafeImRahmen s true organStrafeCent = some .ja := by
-  simp [geldstrafeImRahmen, seit, h, organStrafeCent, hoechstStrafeCent]
+    geldstrafeImRahmen s .ja true organStrafeCent = some .ja := by
+  simp [geldstrafeImRahmen, seit, h, organStrafeCent, hoechstStrafeCent, Wertung.und]
 
-example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true organStrafeCent = some .ja := organstrafe_unter_rahmen _ (by decide)
-example : geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200000 = some .ja ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ true 200001 = some .nein ∧
-    geldstrafeImRahmen ⟨2027, 1, 4⟩ false 100 = some .offen ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ false 200001 = some .nein ∧
-    geldstrafeImRahmen ⟨2021, 11, 19⟩ true 100 = none := by decide +kernel
+example : geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja true organStrafeCent = some .ja := organstrafe_unter_rahmen _ (by decide)
+example : geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja true 200000 = some .ja ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja true 200001 = some .nein ∧
+    geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja false 100 = some .offen ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ .ja false 200001 = some .nein ∧
+    geldstrafeImRahmen ⟨2021, 11, 19⟩ .ja true 100 = none := by decide +kernel
+
+/-- Ist die Verordnung ungültig, etwa weil sie gegen ein Gesetz verstößt, gibt es keine Strafe nach ihr; ist das ungeklärt, ist es offen. -/
+example : geldstrafeImRahmen ⟨2027, 1, 4⟩ .nein true 100 = some .nein ∧ geldstrafeImRahmen ⟨2027, 1, 4⟩ .offen true 100 = some .offen ∧
+    geldstrafeImRahmen ⟨2027, 1, 4⟩ .nein false 100 = some .nein := by decide +kernel
 
 /-! ## § 60 Abs 5: Beginn der Wirkung -/
 
@@ -199,19 +210,28 @@ example : verlaesslich [beispielDiebstahl] .ja = .nein ∧ verlaesslich [] .ja =
     verlaesslich [{ beispielDiebstahl with vermoegenOderSittlichkeit := false }] .ja = .ja := by decide
 
 /-- § 60b Abs 2: Die Voraussetzungen der erstmaligen Bestellung: Staatsbürgerschaft, Volljährigkeit, Entscheidungsfähigkeit, Verlässlichkeit,
-    körperliche und geistige Eignung, Ausbildung oder Gleichwertiges und Zustimmung. -/
-def erstbestellbar (stichtag : Datum) (oesterreicher volljaehrig : Bool) (entscheidungsfaehig verlaessl geeignet kenntnisse : Wertung)
+    körperliche und geistige Eignung, Ausbildung oder Gleichwertiges und Zustimmung. Ohne österreichische Staatsbürgerschaft `nein`,
+    für Staatsangehörige eines anderen EU-Staats, des EWR oder der Schweiz (`euEwrSchweiz`) `offen`: Art 45 und 49 AEUV (mit der
+    Ausnahme für die öffentliche Verwaltung) stehen dem Wortlaut womöglich entgegen. -/
+def erstbestellbar (stichtag : Datum) (oesterreicher euEwrSchweiz volljaehrig : Bool) (entscheidungsfaehig verlaessl geeignet kenntnisse : Wertung)
     (zustimmt : Bool) : Option Wertung :=
   seit beginn18 stichtag
-    (if oesterreicher && volljaehrig && zustimmt then entscheidungsfaehig.und (verlaessl.und (geeignet.und kenntnisse)) else .nein)
+    (if volljaehrig && zustimmt then
+       (if oesterreicher then Wertung.ja else if euEwrSchweiz then .offen else .nein).und
+         (entscheidungsfaehig.und (verlaessl.und (geeignet.und kenntnisse)))
+     else .nein)
 
-example : erstbestellbar ⟨2027, 1, 4⟩ true true .ja .ja .ja .ja true = some .ja ∧
-    erstbestellbar ⟨2027, 1, 4⟩ false true .ja .ja .ja .ja true = some .nein ∧
-    erstbestellbar ⟨2027, 1, 4⟩ true false .ja .ja .ja .ja true = some .nein ∧
-    erstbestellbar ⟨2027, 1, 4⟩ true true .ja .ja .ja .ja false = some .nein ∧
-    erstbestellbar ⟨2027, 1, 4⟩ true true .ja .nein .ja .ja true = some .nein ∧
-    erstbestellbar ⟨2027, 1, 4⟩ true true .ja .ja .ja .offen true = some .offen ∧
-    erstbestellbar ⟨2021, 11, 19⟩ true true .ja .ja .ja .ja true = none := by decide +kernel
+example : erstbestellbar ⟨2027, 1, 4⟩ true false true .ja .ja .ja .ja true = some .ja ∧
+    erstbestellbar ⟨2027, 1, 4⟩ false false true .ja .ja .ja .ja true = some .nein ∧
+    erstbestellbar ⟨2027, 1, 4⟩ false true true .ja .ja .ja .ja true = some .offen ∧
+    erstbestellbar ⟨2027, 1, 4⟩ false true true .ja .nein .ja .ja true = some .nein ∧
+    erstbestellbar ⟨2027, 1, 4⟩ true false false .ja .ja .ja .ja true = some .nein ∧
+    erstbestellbar ⟨2027, 1, 4⟩ true false true .ja .ja .ja .ja false = some .nein ∧
+    erstbestellbar ⟨2027, 1, 4⟩ true false true .ja .nein .ja .ja true = some .nein ∧
+    erstbestellbar ⟨2027, 1, 4⟩ true false true .ja .ja .ja .offen true = some .offen ∧
+    erstbestellbar ⟨2021, 11, 19⟩ true false true .ja .ja .ja .ja true = none := by decide +kernel
+
+example : erstbestellbar ⟨2021, 11, 20⟩ true false true .ja .ja .ja .ja true = some .ja := by decide +kernel
 
 /-- § 60d Abs 2: Muss der Bürgermeister die Bestellung widerrufen? Wegfall von Staatsbürgerschaft oder einem Merkmal der lit b (außer
     Volljährigkeit, deshalb keine Eingabe dafür), wiederholte Überschreitung oder Nichtausführung, unvereinbares Verhalten, oder die Unterstützung ist nicht mehr nötig. -/

@@ -1,5 +1,6 @@
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Tiroler Gemeindeordnung 2001: Gemeindeverbände
@@ -76,6 +77,10 @@ Parteistellung im Aufsichtsverfahren, die nicht modelliert ist. Die Entscheidung
   ist nicht entschieden; die Zahl ist Eingabe.
 * **§ 135 Abs 5.** Ohne Dringlichkeit kommt im Umlaufweg kein Beschluss zustande. Im Umlaufweg zählt die nicht abgegebene Stimme als Nein; angenommen ist der Antrag mit der Mehrheit aller Mitglieder, die
   Stimmen haben.
+* **§ 141 Abs 3, Frühjahr 2020.** Zwei Wege: Das COVID-19-Verwaltungsrechtliche Begleitgesetz (§ 2 Abs 1 Z 1) nimmt für verfahrenseinleitende
+  Anträge die Zeit vom 22. März bis 30. April 2020 aus; § 323c Abs 1 BAO unterbricht dagegen nur Fristen des ordentlichen Rechtsmittelverfahrens,
+  also nicht diesen Antrag. Welches Verfahrensrecht für die Verbandsbeiträge gilt, ist nicht entschieden: Berührt die Sechswochenfrist den Zeitraum,
+  ist ein sonst verspäteter Antrag bis zum verlängerten Ende `offen`, ebenso der Rückstandsausweis (`Grundlagen.GrundverkehrFrist`).
 * **§ 141 Abs 4.** Das Aufteilen nach Verhältnis der Beiträge wird abgerundet in Cent; ein Rest bleibt unverteilt (das Gesetz regelt die Rundung
   nicht).
 
@@ -385,9 +390,14 @@ example : vorauszahlungMitgeteilt 2027 ⟨2027, 10, 31⟩ = .ja ∧ vorauszahlun
 
 /-- § 141 Abs 3 Satz 4: Der Antrag auf Festsetzung ist binnen sechs Wochen nach Zustellung der Mitteilung zu stellen. Zustellungen vor dem
     12. Juli 2019 sind `offen`. `antrag` ist der Tag, der für die Frist zählt: Bei Aufgabe zur Post ist das nach § 33 Abs 3 AVG der Tag
-    der Aufgabe, nicht der des Einlangens. -/
+    der Aufgabe, nicht der des Einlangens. Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, ist ein sonst verspäteter Antrag bis
+    zum verlängerten Ende `offen` (COVID-19-VwBG § 2 Abs 1 Z 1; Lesart im Kopf). -/
 def festsetzungsantragRechtzeitig (zustellung antrag : Datum) : Wertung :=
-  if Datum.lt zustellung beginn141 then .offen else binnenTagen zustellung antrag 42
+  if Datum.lt zustellung beginn141 then .offen
+  else
+    let ende := zustellung.plusTage 42
+    GrundverkehrFrist.offenBis (binnenTagen zustellung antrag 42) (GrundverkehrFrist.beruehrt2020 zustellung ende)
+      (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag zustellung ende)) antrag
 
 /-- § 141 Abs 3 Satz 5: Gilt die Mitteilung am Tag `heute` als Rückstandsausweis? Ein rechtzeitiger Antrag (`antrag` ist sein Tag) schließt das
     aus; ein verspäteter zählt wie keiner; ohne rechtzeitigen Antrag erst, wenn die Frist abgelaufen ist. -/
@@ -411,6 +421,20 @@ example : festsetzungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ = .ja
     giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 15⟩) = .nein ∧
     giltAlsRueckstandsausweis ⟨2027, 1, 4⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) = .ja ∧
     giltAlsRueckstandsausweis ⟨2019, 7, 11⟩ ⟨2027, 1, 4⟩ none = .offen := by decide +kernel
+
+/-- Zustellung am 1. März 2020: Ohne Frühjahr 2020 wäre die Frist am Dienstag, dem 14. April, abgelaufen. Der Antrag vom 20. April ist `offen`,
+    und auch der Rückstandsausweis steht nicht fest; bei einer Zustellung am 4. Jänner 2027 ist derselbe Abstand `nein`. -/
+theorem festsetzung_fruehjahr_2020 :
+    festsetzungsantragRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 4, 20⟩ = .offen ∧
+    giltAlsRueckstandsausweis ⟨2020, 3, 1⟩ ⟨2020, 4, 20⟩ none = .offen ∧
+    giltAlsRueckstandsausweis ⟨2020, 3, 1⟩ ⟨2020, 6, 30⟩ (some ⟨2020, 4, 20⟩) = .offen ∧
+    giltAlsRueckstandsausweis ⟨2020, 3, 1⟩ ⟨2020, 6, 30⟩ none = .ja ∧
+    festsetzungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 23⟩ = .nein := by decide +kernel
+
+/-- Grenzen: Eine Zustellung am 9. Februar 2020 führt an den 22. März (Sonntag), die Frist berührt das Frühjahr; eine am 8. Februar nicht.
+    Am ersten Tag der Fassung (12. Juli 2019) wird schon gerechnet. -/
+example : festsetzungsantragRechtzeitig ⟨2020, 2, 9⟩ ⟨2020, 3, 24⟩ = .offen ∧ festsetzungsantragRechtzeitig ⟨2020, 2, 8⟩ ⟨2020, 3, 24⟩ = .nein ∧
+    festsetzungsantragRechtzeitig ⟨2019, 7, 12⟩ ⟨2019, 7, 12⟩ = .ja := by decide +kernel
 
 /-- § 141 Abs 4: Reine Rechnung: Anteil nach dem Beitrag, auf Cent abgerundet (mit Vorbehalt der Satzung: `aufteilungCent`). -/
 def anteilCent (rest beitrag summe : Nat) : Nat := rest * beitrag / summe

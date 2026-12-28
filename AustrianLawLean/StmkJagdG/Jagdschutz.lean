@@ -60,6 +60,12 @@ Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dien
 bestellt ist (Ro 2014/03/0048 J04); beides ist keine Eingabe. § 35 gibt die Befugnisse „zusätzlich“ zu § 7 StAOG: Ein `false`
 heißt nur ‚nicht nach § 35 erlaubt‘; § 7 StAOG, Notwehr (§ 3 StGB) und Anhalterechte nach anderen Gesetzen bleiben unberührt.
 
+## Nicht geprüft
+
+Die Funktionen zu den Befugnissen (Festnahme, Abnahme, Durchsuchung, Waffengebrauch) prüfen nur die Merkmale des Jagdgesetzes. Ob der Eingriff
+zum Zweck der Maßnahme außer Verhältnis steht (ein Freiheitsentzug darf das nach Art 1 Abs 3 PersFrG nicht), das Hausrecht und die verlangte
+Schonung der Person sind keine Eingaben: `true` heißt nur, dass die Merkmale vorliegen.
+
 ## Nicht modelliert
 
 * Die Voraussetzungen der §§ 3 und 4 StAOG (Aufsichtsorgangesetz) und dessen Befugnisse nach § 7: nicht gelesen.
@@ -96,7 +102,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StmkJagdG.Jagdschutz
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
+open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33 rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -201,13 +207,14 @@ def ersatzbestellung (aufforderung : Datum) (namhaft : Option Datum) (tag : Datu
        | some n => if Datum.le n ende then .nein else if Datum.le n tag then .offen else .ja)
 
 /-- § 34 Abs 11: Ist die Bestellung am Tag `tag` wegen fehlender Kursbestätigung erloschen? Die Frist läuft ab dem Tag der
-    letzten Bestätigung oder, ohne eine solche, ab der Bestellung (`beginn`). **Lesart:** Spätestens am fünften Jahrestag (ein
-    freier Tag rückt nach § 33 Abs 2 AVG) ist die nächste Bestätigung vorzulegen; am Tag danach ist die Bestellung erloschen.
+    letzten Bestätigung oder, ohne eine solche, ab der Bestellung (`beginn`). **Lesart:** Spätestens am fünften Jahrestag ist die
+    nächste Bestätigung vorzulegen; am Tag danach ist die Bestellung erloschen. Ob ein freier Jahrestag nach § 33 Abs 2 AVG auf den
+    nächsten Werktag rückt, sagt „längstens alle fünf Jahre“ nicht: Zwischen dem Jahrestag und dem nächsten Werktag `offen`.
     **Annahme:** Ob der bestätigte Kurs selbst innerhalb der letzten fünf Jahre lag, ist keine Eingabe. Das
     Erlöschen selbst richtet sich nach § 8 Abs 1 Z 4 StAOG, der nicht gelesen ist.
     @key 20000850/p34/abs11 -/
-def erloschen (beginn : Datum) (tag : Datum) : Option Bool :=
-  if Datum.lt tag giltAb then none else some (Datum.lt (fristendeAvg33 (Datum.plusJahre beginn 5)) tag)
+def erloschen (beginn : Datum) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb then none else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre beginn 5) tag).nicht
 
 /-- § 82f Abs 1: Ist eine vor dem 6. Februar 2015 vorgenommene Bestellung am Tag `tag` erloschen? Teilnahme am Kurs und
     Bescheinigung an die Behörde müssen innerhalb der fünf Jahre ab Inkrafttreten liegen (die Bescheinigung nicht vor der
@@ -228,14 +235,16 @@ def altbestellungErloschen (bestellung : Datum) (teilnahme bescheinigt : Option 
 
 /-- § 35 Abs 1 Z 3: Darf das Jagdschutzorgan festnehmen? Die Person muss auf frischer Tat beim Eingriff in fremdes Jagdrecht
     (§ 137 StGB) oder beim unbefugten Durchstreifen von Jagdgebieten (§ 52) betreten sein, und sie muss dem Organ unbekannt
-    sein, sich nicht ausweisen und ihre Identität auch sonst nicht sofort feststellbar sein. `none` vor dem 6. Februar 2015.
+    sein, sich nicht ausweisen und ihre Identität auch sonst nicht sofort feststellbar sein. `none` vor dem 6. Februar 2015. Verhältnismäßigkeit
+    und Schonung sind nicht geprüft.
     @key 20000850/p35/abs1/z3 -/
 def festnahmeZulaessig (aufFrischerTat bekannt weistAus sofortFeststellbar : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag novelle2015 then none
   else some (aufFrischerTat && !bekannt && !weistAus && !sofortFeststellbar)
 
 /-- § 35 Abs 1 Z 4: Darf eine Person, die nach Z 3 festgenommen werden darf und durch Flucht entzieht, auch außerhalb des
-    Aufsichtsgebiets verfolgt und festgenommen werden? Nur im Geltungsbereich des Gesetzes. `none` vor dem 6. Februar 2015.
+    Aufsichtsgebiets verfolgt und festgenommen werden? Nur im Geltungsbereich des Gesetzes. `none` vor dem 6. Februar 2015. Verhältnismäßigkeit
+    und Schonung sind nicht geprüft.
     @key 20000850/p35/abs1/z4 -/
 def verfolgungFestnahmeZulaessig (nachZ3 entziehtDurchFlucht imGeltungsbereich : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag novelle2015 then none else some (nachZ3 && entziehtDurchFlucht && imGeltungsbereich)
@@ -259,13 +268,15 @@ example : verfolgungFestnahmeZulaessig true true false ⟨2026, 1, 1⟩ = some f
     abnahmeVerdacht true true false ⟨2026, 1, 1⟩ = some true := by decide
 
 /-- § 35 Abs 1 Z 2: Darf das Organ Gepäck und Fahrzeuge durchsuchen? Bei Betreten auf frischer Tat einer nach diesem Gesetz
-    strafbaren Handlung oder sonst bei dringendem Verdacht einer Verwaltungsübertretung nach diesem Gesetz.
+    strafbaren Handlung oder sonst bei dringendem Verdacht einer Verwaltungsübertretung nach diesem Gesetz. Verhältnismäßigkeit
+    und Schonung sind nicht geprüft.
     @key 20000850/p35/abs1/z2 -/
 def durchsuchungZulaessig (aufFrischerTat dringenderVerdacht : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag novelle2015 then none else some (aufFrischerTat || dringenderVerdacht)
 
 /-- § 35 Abs 1 Z 1: Waffengebrauch nur bei unternommenem oder unmittelbar drohendem rechtswidrigem Angriff auf das Leben und
-    nur, wenn er zur Abwehr notwendig ist. Ein Angriff nur auf Sachen genügt nicht (`aufLeben = false`).
+    nur, wenn er zur Abwehr notwendig ist. Ein Angriff nur auf Sachen genügt nicht (`aufLeben = false`). Verhältnismäßigkeit
+    und Schonung sind nicht geprüft.
     @key 20000850/p35/abs1/z1 -/
 def waffengebrauchZulaessig (angriffRechtswidrig angriffUnmittelbarOderUnternommen aufLeben notwendig : Bool) (tag : Datum) :
     Option Bool :=
@@ -284,19 +295,24 @@ inductive Verbleib where
   | ausfolgen
   /-- Die Trophäe ist nach § 78 für verfallen zu erklären; zum Wildbret sagt der Satz dann nichts. -/
   | trophaeVerfallen
-  /-- Verschulden, aber § 78 Abs 1 ist nicht erfüllt: offen, was mit der Trophäe geschieht. -/
+  /-- Offen, was mit der Trophäe geschieht: Verschulden, aber § 78 Abs 1 nicht erfüllt, oder kein Verschulden, aber § 78 Abs 1 erfüllt. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- § 35 Abs 2 letzte zwei Sätze: Ausfolgung nur, wenn den Jagdausübungsberechtigten an der Tat kein Verschulden trifft;
-    „Ansonsten ist die Trophäe gemäß § 78 für verfallen zu erklären“. `nachParagraph78`: Die Voraussetzungen des § 78 Abs 1
-    liegen vor (`Strafen.trophaeVerfaellt`). **Lesart:** Fehlen sie, ist offen, ob der Verweis sie verlangt oder nur die Art
-    des Verfalls meint.
+    „Ansonsten ist die Trophäe gemäß § 78 für verfallen zu erklären“. `nachParagraph78`: Ergebnis des § 78 Abs 1 samt § 17 VStG
+    ohne diesen Fall (`Strafen.trophaeVerfaellt` mit `abgenommenOhneVerschulden := false`). **Lesart:** Fehlt es bei Verschulden,
+    ist offen, ob der Verweis die Voraussetzungen verlangt oder nur die Art des Verfalls meint. Liegen sie ohne Verschulden des
+    Berechtigten vor, stehen Ausfolgung (§ 35 Abs 2) und Verfall (§ 78 Abs 1) nebeneinander und das Gesetz nennt keinen Vorrang:
+    ebenfalls `offen`, so wie `Strafen.trophaeVerfaellt`.
     @key 20000850/p35/abs2/satz5
     @key 20000850/p35/abs2/satz6 -/
-def abgenommeneTrophaee (berechtigterVerschulden nachParagraph78 : Bool) (tag : Datum) : Option Verbleib :=
+def abgenommeneTrophaee (berechtigterVerschulden : Bool) (nachParagraph78 : Wertung) (tag : Datum) : Option Verbleib :=
   if Datum.lt tag novelle2015 then none
-  else some (if !berechtigterVerschulden then .ausfolgen else if nachParagraph78 then .trophaeVerfallen else .offen)
+  else some (match berechtigterVerschulden, nachParagraph78 with
+    | true, .ja => .trophaeVerfallen
+    | false, .nein => .ausfolgen
+    | _, _ => .offen)
 
 /-! ## Sätze -/
 
@@ -342,11 +358,17 @@ theorem ersatzbestellung_grenze_stmk_jagd :
     ersatzbestellung ⟨2026, 1, 31⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ = some .nein ∧
     ersatzbestellung ⟨2026, 1, 31⟩ (some ⟨2026, 3, 3⟩) ⟨2026, 3, 4⟩ = some .offen := by decide +kernel
 
-/-- Die Bestellung erlischt erst nach dem (verschobenen) fünften Jahrestag. -/
+/-- Die Bestellung erlischt nach dem fünften Jahrestag; fällt er auf einen freien Tag, steht es bis zum nächsten Werktag nicht fest (der
+    7. März 2026 ist ein Samstag). -/
 theorem erloschen_grenze :
-    erloschen ⟨2024, 2, 29⟩ ⟨2029, 2, 28⟩ = some false ∧ erloschen ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ = some true ∧
-    erloschen ⟨2023, 2, 28⟩ ⟨2028, 2, 28⟩ = some false ∧ erloschen ⟨2021, 3, 7⟩ ⟨2026, 3, 9⟩ = some false ∧
-    erloschen ⟨2021, 3, 7⟩ ⟨2026, 3, 10⟩ = some true := by decide +kernel
+    erloschen ⟨2024, 2, 29⟩ ⟨2029, 2, 28⟩ = some .nein ∧ erloschen ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ = some .ja ∧
+    erloschen ⟨2023, 2, 28⟩ ⟨2028, 2, 28⟩ = some .nein ∧ erloschen ⟨2021, 3, 7⟩ ⟨2026, 3, 7⟩ = some .nein ∧
+    erloschen ⟨2021, 3, 7⟩ ⟨2026, 3, 9⟩ = some .offen ∧ erloschen ⟨2021, 3, 7⟩ ⟨2026, 3, 10⟩ = some .ja := by decide +kernel
+
+/-- Ab dem ersten Tag der Fassung wird geantwortet, davor nicht. -/
+example : erloschen ⟨2015, 1, 1⟩ ⟨2024, 2, 6⟩ = some .ja ∧ erloschen ⟨2015, 1, 1⟩ ⟨2024, 2, 5⟩ = none ∧
+    abgenommeneTrophaee false .nein ⟨2015, 2, 6⟩ = some .ausfolgen ∧ abgenommeneTrophaee false .nein ⟨2015, 2, 5⟩ = none := by
+  decide +kernel
 
 /-- Alte Bestellungen: Ohne Kurs und Bescheinigung bis 6. Februar 2020 erloschen; wer beides rechtzeitig hat, bleibt bestellt;
     eine verspätete Bescheinigung rettet nicht. -/
@@ -379,9 +401,11 @@ example : durchsuchungZulaessig false true ⟨2026, 1, 1⟩ = some true := by de
 example : durchsuchungZulaessig false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : durchsuchungZulaessig true false ⟨2015, 2, 5⟩ = none := by decide +kernel
 example : freilassen true false = true ∧ freilassen true true = false ∧ freilassen false false = false := by decide
-example : abgenommeneTrophaee false false ⟨2026, 1, 1⟩ = some .ausfolgen ∧
-    abgenommeneTrophaee true true ⟨2026, 1, 1⟩ = some .trophaeVerfallen ∧
-    abgenommeneTrophaee true false ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+example : abgenommeneTrophaee false .nein ⟨2026, 1, 1⟩ = some .ausfolgen ∧
+    abgenommeneTrophaee true .ja ⟨2026, 1, 1⟩ = some .trophaeVerfallen ∧
+    abgenommeneTrophaee true .nein ⟨2026, 1, 1⟩ = some .offen ∧ abgenommeneTrophaee false .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    abgenommeneTrophaee false .offen ⟨2026, 1, 1⟩ = some .offen ∧ abgenommeneTrophaee true .offen ⟨2026, 1, 1⟩ = some .offen := by
+  decide +kernel
 example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some true := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Jagdschutz

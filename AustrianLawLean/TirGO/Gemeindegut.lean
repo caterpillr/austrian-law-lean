@@ -45,7 +45,13 @@ Zitate:
 Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 70, 72, 73, 75, 81, 85, 86 und 87 (zu den §§ 72, 73, 75, 81 und 85 bis 87
 kein Treffer). Das Gemeindegut ist vielfach als
 Gemeindegutsagrargemeinschaft reguliert; dann gelten die Regeln des Tiroler Flurverfassungslandesgesetzes 1996, die dieses Modell nicht
-prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
+prüft (§ 74 lässt die Bodenreformvorschriften unberührt). Die Funktionen zu den §§ 70, 72 und 73 geben darum bei reguliertem Gemeindegut
+(`reguliert`) `offen`.
+
+* VfGH 11. Juni 2008, B 464/07 (VfSlg 18446), ECLI:AT:VFGH:2008:B464.2007: Auch nach dem (verfassungswidrigen) Übergang des Eigentums am
+  Gemeindegut auf eine Agrargemeinschaft steht der Substanzwert, der über die Summe der Nutzungsrechte hinausgeht, der Gemeinde zu; die
+  Gemeinde durfte die Neuregulierung beantragen. Die Entscheidung betrifft das Flurverfassungsrecht; welche Regeln der §§ 70 bis 73 dort
+  neben ihm gelten, sagt sie nicht.
 
 * LVwG Tirol LVwG-2014/37/1480-9, ECLI:AT:LVWGTI:2015:LVwG.2014.37.1480.9: »Die Nutzungsrechte von Mitgliedern einer Agrargemeinschaft an Gemeindegutsgrundstücken des Regulierungsgebietes bestehen ausschließlich im Bezug von Naturalleistungen zur Deckung des Haus- und Gutsbedarfs.«
 * LVwG Tirol LVwG-2018/35/0382-10, ECLI:AT:LVWGTI:2018:LVwG.2018.35.0382.10: ein Beweidungsverbot für Schafe, Ziegen und Pferde in einer
@@ -53,6 +59,7 @@ prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
 
 ## Lesarten
 
+* **§ 70 Abs 1, Zweifel.** Die Übung ist nur ‚im Zweifel‘ nachzuweisen: Ist sie unbestritten (`strittig = false`), ist kein Nachweis verlangt.
 * **§ 70 Abs 1.** Der Vierzig-Jahre-Nachweis ist ein Weg neben Urkunden und Bescheiden; fehlen sie und liegt bei einer jährlich
   wiederkehrenden Nutzung weniger als vierzig Jahre unbeanstandete Ausübung vor, ist sie nach diesem Satz nicht nachgewiesen.
 * **§ 70 Abs 2.** Die Rücksicht auf eigene Waldungen ist eine Abwägung: Übersteigt die Nutzung den Bedarf, ist sie unzulässig; bleibt sie auch
@@ -94,106 +101,145 @@ def beginn81 : Datum := ⟨2025, 7, 1⟩
 
 /-! ## § 70: Nutzungen des Gemeindegutes -/
 
-/-- § 70 Abs 1: Ist die Übung nachgewiesen? Durch geeignete Urkunden oder Bescheide, sonst durch unbeanstandete Nutzung: bei jährlich
-    wiederkehrender Nutzung während der letzten vierzig Jahre (`seit` ist der Beginn der ununterbrochen unbeanstandeten Ausübung), sonst während
-    eines der Art entsprechenden Zeitraums (Wertung). -/
-def uebungNachgewiesen (urkundeOderBescheid jaehrlich : Bool) (seit_ heute : Datum) (angemessenerZeitraum : Wertung) : Wertung :=
-  if urkundeOderBescheid then .ja
-  else if jaehrlich then
-    (if Datum.lt (seit_.plusJahre 40) heute then .ja else if heute = seit_.plusJahre 40 then .offen else .nein)
-  else angemessenerZeitraum
+/-- Bei Gemeindegut, das als Agrargemeinschaft reguliert ist, gelten die Regeln der Bodenreform: Das Ergebnis dieser Bestimmungen ist dann
+    `offen`. -/
+def beiRegulierung (reguliert : Bool) (w : Wertung) : Wertung := if reguliert then .offen else w
 
-/-- **Ohne Urkunde genügt bei jährlicher Nutzung sicher erst ein Tag nach dem vierzigsten Jahrestag des Beginns.** -/
-theorem uebung_vierzig (s h : Datum) (w : Wertung) : uebungNachgewiesen false true s h w = .ja ↔ Datum.lt (s.plusJahre 40) h = true := by
-  cases hlt : Datum.lt (s.plusJahre 40) h <;> simp [uebungNachgewiesen, hlt]
+/-- § 70 Abs 1: Ist die Nachweisanforderung erfüllt? Nur im Zweifel ist die Übung nachzuweisen (`strittig`); sonst `ja`: ein Nachweis ist
+    nicht verlangt. Im Zweifel durch geeignete Urkunden oder Bescheide, sonst durch unbeanstandete Nutzung: bei jährlich wiederkehrender
+    Nutzung während der letzten vierzig Jahre (`seit` ist der Beginn der ununterbrochen unbeanstandeten Ausübung), sonst während eines der
+    Art entsprechenden Zeitraums (Wertung). Bei reguliertem Gemeindegut `offen`. -/
+def uebungsnachweisErfuellt (reguliert strittig urkundeOderBescheid jaehrlich : Bool) (seit_ heute : Datum)
+    (angemessenerZeitraum : Wertung) : Wertung :=
+  beiRegulierung reguliert
+    (if !strittig || urkundeOderBescheid then .ja
+     else if jaehrlich then
+       (if Datum.lt (seit_.plusJahre 40) heute then .ja else if heute = seit_.plusJahre 40 then .offen else .nein)
+     else angemessenerZeitraum)
+
+/-- **Ist die Übung strittig und fehlt eine Urkunde, genügt bei jährlicher Nutzung sicher erst ein Tag nach dem vierzigsten Jahrestag des
+    Beginns.** -/
+theorem uebung_vierzig (s h : Datum) (w : Wertung) : uebungsnachweisErfuellt false true false true s h w = .ja ↔ Datum.lt (s.plusJahre 40) h = true := by
+  cases hlt : Datum.lt (s.plusJahre 40) h <;> simp [uebungsnachweisErfuellt, beiRegulierung, hlt]
   split <;> simp
 
-example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .ja :=
+example : uebungsnachweisErfuellt false true false true ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .ja :=
   (uebung_vierzig ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .nein).mpr (by decide +kernel)
-example : uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧ uebungNachgewiesen false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .offen ∧
-    uebungNachgewiesen true true ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja ∧
-    uebungNachgewiesen false false ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by decide +kernel
+example : uebungsnachweisErfuellt false true false true ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧
+    uebungsnachweisErfuellt false true false true ⟨1987, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .offen ∧
+    uebungsnachweisErfuellt false true true true ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja ∧
+    uebungsnachweisErfuellt false true false false ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by decide +kernel
+
+/-- Eine unbestrittene Übung braucht keinen Nachweis, auch wenn sie erst kurz besteht; strittig und zu kurz ist sie nicht nachgewiesen. Bei
+    reguliertem Gemeindegut offen. -/
+example : uebungsnachweisErfuellt false false false true ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja ∧
+    uebungsnachweisErfuellt false true false true ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .nein ∧
+    uebungsnachweisErfuellt true false true true ⟨1987, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .offen := by decide +kernel
 
 /-- § 70 Abs 1 letzter Satz: Besteht ein Anspruch auf gewerbliche Nutzung? Nur aus Privatrecht; dann entscheidet dieser Satz nicht
-    selbst (`offen`), sonst nein. -/
-def gewerblicherAnspruch (privatrechtstitel : Bool) : Wertung := if privatrechtstitel then .offen else .nein
+    selbst (`offen`), sonst nein; bei reguliertem Gemeindegut `offen`. -/
+def gewerblicherAnspruch (reguliert privatrechtstitel : Bool) : Wertung :=
+  beiRegulierung reguliert (if privatrechtstitel then .offen else .nein)
 
-example : gewerblicherAnspruch false = .nein ∧ gewerblicherAnspruch true = .offen := by decide
+example : gewerblicherAnspruch false false = .nein ∧ gewerblicherAnspruch false true = .offen ∧
+    gewerblicherAnspruch true false = .offen := by decide
 
 /-- § 70 Abs 2 Satz 1 und 2: Hält sich eine Holznutzung im Bedarf (Recht und Übung nach Abs 1 sind nicht geprüft)? Über dem Haus- oder Gutsbedarf nie; bis zum Bedarf abzüglich dessen, was eigene
-    Waldungen decken könnten, ja; dazwischen nur bei gegenteiliger Übung in der Gemeinde, sonst offen. -/
-def holznutzungImBedarf (nutzung bedarf ausEigenenWaeldern : Nat) (gegenteiligeUebung : Bool) : Wertung :=
-  if bedarf < nutzung then .nein
-  else if gegenteiligeUebung || decide (nutzung ≤ bedarf - ausEigenenWaeldern) then .ja
-  else .offen
+    Waldungen decken könnten, ja; dazwischen nur bei gegenteiliger Übung in der Gemeinde, sonst offen. Bei reguliertem Gemeindegut `offen`. -/
+def holznutzungImBedarf (reguliert : Bool) (nutzung bedarf ausEigenenWaeldern : Nat) (gegenteiligeUebung : Bool) : Wertung :=
+  beiRegulierung reguliert
+    (if bedarf < nutzung then .nein
+     else if gegenteiligeUebung || decide (nutzung ≤ bedarf - ausEigenenWaeldern) then .ja
+     else .offen)
 
 /-- **Nie mehr als der Haus- oder Gutsbedarf**, auch mit gegenteiliger Übung. -/
-theorem holz_nie_ueber_bedarf (n b e : Nat) (g : Bool) (h : b < n) : holznutzungImBedarf n b e g = .nein := by
-  simp [holznutzungImBedarf, h]
+theorem holz_nie_ueber_bedarf (n b e : Nat) (g : Bool) (h : b < n) : holznutzungImBedarf false n b e g = .nein := by
+  simp [holznutzungImBedarf, beiRegulierung, h]
 
-example : holznutzungImBedarf 11 10 0 true = .nein := holz_nie_ueber_bedarf 11 10 0 true (by omega)
-example : holznutzungImBedarf 10 10 4 false = .offen ∧ holznutzungImBedarf 6 10 4 false = .ja ∧ holznutzungImBedarf 7 10 4 false = .offen ∧
-    holznutzungImBedarf 10 10 4 true = .ja ∧ holznutzungImBedarf 11 10 4 false = .nein ∧ holznutzungImBedarf 10 10 0 false = .ja := by decide
+example : holznutzungImBedarf false 11 10 0 true = .nein := holz_nie_ueber_bedarf 11 10 0 true (by omega)
+example : holznutzungImBedarf false 10 10 4 false = .offen ∧ holznutzungImBedarf false 6 10 4 false = .ja ∧
+    holznutzungImBedarf false 7 10 4 false = .offen ∧ holznutzungImBedarf false 10 10 4 true = .ja ∧
+    holznutzungImBedarf false 11 10 4 false = .nein ∧ holznutzungImBedarf false 10 10 0 false = .ja ∧
+    holznutzungImBedarf true 11 10 0 false = .offen := by decide
 
 /-- § 70 Abs 2 letzter Satz: Besteht Weidebedarf für dieses Vieh? Nur für so viel, wie aus eigenen, in der Gemeinde erzeugten Futterbeständen
-    überwintert werden kann. -/
-def weideBedarfGedeckt (vieh ueberwinterbarAusEigenemFutterInDerGemeinde : Nat) : Bool :=
-  decide (vieh ≤ ueberwinterbarAusEigenemFutterInDerGemeinde)
+    überwintert werden kann. Bei reguliertem Gemeindegut `offen`. -/
+def weideBedarfGedeckt (reguliert : Bool) (vieh ueberwinterbarAusEigenemFutterInDerGemeinde : Nat) : Wertung :=
+  beiRegulierung reguliert (.ofBool (decide (vieh ≤ ueberwinterbarAusEigenemFutterInDerGemeinde)))
 
 /-- **Die Weidenutzung ist auf das überwinterbare Vieh begrenzt.** -/
-theorem weide_grenze (v u : Nat) : weideBedarfGedeckt v u = true ↔ v ≤ u := by simp [weideBedarfGedeckt]
+theorem weide_grenze (v u : Nat) : weideBedarfGedeckt false v u = .ja ↔ v ≤ u := by
+  by_cases h : v ≤ u <;> simp [weideBedarfGedeckt, beiRegulierung, Wertung.ofBool, h]
 
-example : weideBedarfGedeckt 8 8 = true := (weide_grenze 8 8).mpr (by omega)
-example : weideBedarfGedeckt 9 8 = false ∧ weideBedarfGedeckt 0 0 = true := by decide
+example : weideBedarfGedeckt false 8 8 = .ja := (weide_grenze 8 8).mpr (by omega)
+example : weideBedarfGedeckt false 9 8 = .nein ∧ weideBedarfGedeckt false 0 0 = .ja ∧ weideBedarfGedeckt true 9 8 = .offen := by decide
 
 /-! ## § 72: Umlegung der Lasten -/
 
 /-- § 72 Abs 1 lit c: Darf der weitere Beitrag umgelegt werden? Nur wenn ein solcher in den letzten vierzig Jahren erhoben wurde; am
-    vierzigsten Jahrestag der letzten Erhebung `offen`. `none`: nie erhoben. -/
-def weitererBeitragUmlegbar (letzteErhebung : Option Datum) (heute : Datum) : Wertung :=
-  match letzteErhebung with
-  | some d => if Datum.lt heute (d.plusJahre 40) then .ja else if heute = d.plusJahre 40 then .offen else .nein
-  | none => .nein
+    vierzigsten Jahrestag der letzten Erhebung `offen`. `none`: nie erhoben. Bei reguliertem Gemeindegut `offen`. -/
+def weitererBeitragUmlegbar (reguliert : Bool) (letzteErhebung : Option Datum) (heute : Datum) : Wertung :=
+  beiRegulierung reguliert
+    (match letzteErhebung with
+    | some d => if Datum.lt heute (d.plusJahre 40) then .ja else if heute = d.plusJahre 40 then .offen else .nein
+    | none => .nein)
 
-example : weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja ∧ weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 1⟩ = .offen ∧
-    weitererBeitragUmlegbar (some ⟨1987, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein ∧ weitererBeitragUmlegbar none ⟨2027, 3, 1⟩ = .nein := by decide +kernel
+example : weitererBeitragUmlegbar false (some ⟨1987, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja ∧
+    weitererBeitragUmlegbar false (some ⟨1987, 3, 1⟩) ⟨2027, 3, 1⟩ = .offen ∧
+    weitererBeitragUmlegbar false (some ⟨1987, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein ∧ weitererBeitragUmlegbar false none ⟨2027, 3, 1⟩ = .nein ∧
+    weitererBeitragUmlegbar true none ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
-/-- § 72 Abs 1 Satz 2: Gesamtbetrag und Schlüssel für das Jahr `jahr` sind bis Ende Februar des Folgejahres festzusetzen. -/
-def festsetzungRechtzeitig (jahr : Nat) (festgesetzt : Datum) : Wertung :=
-  if jahr < 2001 then .offen
-  else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 2, Datum.tageImMonat (jahr + 1) 2⟩ festgesetzt
+/-- § 72 Abs 1 Satz 2: Gesamtbetrag und Schlüssel für das Jahr `jahr` sind bis Ende Februar des Folgejahres festzusetzen. Bei
+    reguliertem Gemeindegut `offen`. -/
+def festsetzungRechtzeitig (reguliert : Bool) (jahr : Nat) (festgesetzt : Datum) : Wertung :=
+  beiRegulierung reguliert
+    (if jahr < 2001 then .offen
+     else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 2, Datum.tageImMonat (jahr + 1) 2⟩ festgesetzt)
 
 /-- 29. Februar 2028 (Schaltjahr, Dienstag): bis dahin ja, am 1. März nein. Der 28. Februar 2027 ist ein Sonntag: Montag, 1. März 2027,
     ist offen. -/
-example : festsetzungRechtzeitig 2027 ⟨2028, 2, 29⟩ = .ja ∧ festsetzungRechtzeitig 2027 ⟨2028, 3, 1⟩ = .nein ∧
-    festsetzungRechtzeitig 2026 ⟨2027, 2, 28⟩ = .ja ∧ festsetzungRechtzeitig 2026 ⟨2027, 3, 1⟩ = .offen ∧
-    festsetzungRechtzeitig 2026 ⟨2027, 3, 2⟩ = .nein ∧ festsetzungRechtzeitig 2000 ⟨2001, 2, 1⟩ = .offen := by decide +kernel
+example : festsetzungRechtzeitig false 2027 ⟨2028, 2, 29⟩ = .ja ∧ festsetzungRechtzeitig false 2027 ⟨2028, 3, 1⟩ = .nein ∧
+    festsetzungRechtzeitig false 2026 ⟨2027, 2, 28⟩ = .ja ∧ festsetzungRechtzeitig false 2026 ⟨2027, 3, 1⟩ = .offen ∧
+    festsetzungRechtzeitig false 2026 ⟨2027, 3, 2⟩ = .nein ∧ festsetzungRechtzeitig false 2000 ⟨2001, 2, 1⟩ = .offen ∧
+    festsetzungRechtzeitig true 2027 ⟨2028, 2, 29⟩ = .offen := by decide +kernel
 
-/-- § 72 Abs 2: Zahlung innerhalb eines Monats nach Zustellung. -/
-def beitragPuenktlich (zustellung zahlung : Datum) : Wertung := binnenMonaten zustellung zahlung 1
+example : festsetzungRechtzeitig false 2001 ⟨2002, 2, 28⟩ = .ja := by decide +kernel
 
-example : beitragPuenktlich ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = .ja ∧ beitragPuenktlich ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = .nein := by decide +kernel
+/-- § 72 Abs 2: Zahlung innerhalb eines Monats nach Zustellung. Bei reguliertem Gemeindegut `offen`. -/
+def beitragPuenktlich (reguliert : Bool) (zustellung zahlung : Datum) : Wertung :=
+  beiRegulierung reguliert (binnenMonaten zustellung zahlung 1)
+
+example : beitragPuenktlich false ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = .ja ∧ beitragPuenktlich false ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = .nein ∧
+    beitragPuenktlich true ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = .offen := by decide +kernel
 
 /-! ## § 73: Aufhebung von Nutzungsrechten -/
 
 /-- § 73 Abs 1: Darf die Gemeinde Nutzungsrechte aufheben? Wenn lit a (für Infrastruktur oder eine Anlage von öffentlichem Interesse erforderlich)
-    oder lit b (Ziele der örtlichen Raumordnung oder Verbesserung der Agrarstruktur) vorliegt. -/
-def aufhebungBerechtigt (litA litB : Wertung) : Wertung := litA.oder litB
+    oder lit b (Ziele der örtlichen Raumordnung oder Verbesserung der Agrarstruktur) vorliegt. Bei reguliertem Gemeindegut `offen`. -/
+def aufhebungBerechtigt (reguliert : Bool) (litA litB : Wertung) : Wertung := beiRegulierung reguliert (litA.oder litB)
 
-/-- § 73 Abs 1 und 2: Gebührt dem Grunde nach Entschädigung? Nur bei berechtigter Aufhebung und nur insoweit, als dadurch die Deckung des
-    Haus- oder Gutsbedarfes nicht mehr gewährleistet scheint. -/
-def entschaedigungDemGrunde (litA litB bedarfsdeckungGefaehrdet : Wertung) : Wertung :=
-  (aufhebungBerechtigt litA litB).und bedarfsdeckungGefaehrdet
+/-- § 73 Abs 1 und 2: Gebührt dem Grunde nach Entschädigung? Ist der Haus- oder Gutsbedarf weiter gedeckt, nie; sonst bei berechtigter
+    Aufhebung. Fehlt ein Aufhebungsgrund oder ist er ungeklärt, ist es `offen`: § 73 regelt nicht, was für eine dennoch ausgesprochene,
+    rechtskräftige Aufhebung gilt. Bei reguliertem Gemeindegut `offen`. -/
+def entschaedigungDemGrunde (reguliert : Bool) (litA litB bedarfsdeckungGefaehrdet : Wertung) : Wertung :=
+  beiRegulierung reguliert
+    (match aufhebungBerechtigt false litA litB, bedarfsdeckungGefaehrdet with
+    | _, .nein => .nein
+    | .ja, b => b
+    | _, _ => .offen)
 
 /-- **Ist der Bedarf weiter gedeckt, gibt es keine Entschädigung**, gleichgültig aus welchem Grund aufgehoben wird. -/
-theorem keine_entschaedigung_bei_gedecktem_bedarf (a b : Wertung) : entschaedigungDemGrunde a b .nein = .nein := by
+theorem keine_entschaedigung_bei_gedecktem_bedarf (a b : Wertung) : entschaedigungDemGrunde false a b .nein = .nein := by
   cases a <;> cases b <;> rfl
 
-example : entschaedigungDemGrunde .ja .nein .nein = .nein := keine_entschaedigung_bei_gedecktem_bedarf _ _
+example : entschaedigungDemGrunde false .ja .nein .nein = .nein := keine_entschaedigung_bei_gedecktem_bedarf _ _
 
-example : aufhebungBerechtigt .ja .nein = .ja ∧ aufhebungBerechtigt .nein .ja = .ja ∧ aufhebungBerechtigt .nein .nein = .nein ∧
-    aufhebungBerechtigt .nein .offen = .offen ∧ entschaedigungDemGrunde .ja .nein .ja = .ja ∧ entschaedigungDemGrunde .nein .nein .ja = .nein ∧
-    entschaedigungDemGrunde .nein .ja .offen = .offen := by decide
+/-- Ohne Aufhebungsgrund sagt § 73 nichts zur Entschädigung. -/
+example : aufhebungBerechtigt false .ja .nein = .ja ∧ aufhebungBerechtigt false .nein .ja = .ja ∧ aufhebungBerechtigt false .nein .nein = .nein ∧
+    aufhebungBerechtigt false .nein .offen = .offen ∧ aufhebungBerechtigt true .ja .ja = .offen ∧
+    entschaedigungDemGrunde false .ja .nein .ja = .ja ∧ entschaedigungDemGrunde false .nein .nein .ja = .offen ∧
+    entschaedigungDemGrunde false .nein .ja .offen = .offen ∧ entschaedigungDemGrunde false .nein .offen .ja = .offen ∧
+    entschaedigungDemGrunde true .ja .ja .nein = .offen := by decide
 
 /-! ## § 75 Abs 2 und § 81 -/
 

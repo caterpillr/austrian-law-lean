@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.VStG.Strafverfahren
 
 /-!
 # Tiroler Jagdgesetz 2004: Strafbestimmungen (§ 70 TJG 2004)
@@ -31,6 +32,12 @@ und zum Verfall. Zur Absatzgliederung früherer Fassungen:
   Unrechtsgehalt deutlich über dem typischen liegt (Gesamtabwägung); ein einzelner Erschwerungsgrund genügt nicht. Die
   Abwägung ist die Eingabe `erschwerendeUmstaende`.
 
+## Lesarten
+
+* **§ 17 Abs 1 VStG.** Verfallen dürfen Gegenstände nur, wenn sie dem Täter oder Mitschuldigen gehören oder ihnen trotz erkennbarer
+  Verwendung überlassen wurden, sofern die Verwaltungsvorschrift nichts anderes bestimmt. **Lesart:** § 70 Abs 3 sagt zum Eigentum nichts;
+  es gilt § 17 Abs 1 VStG (`VStG.Strafverfahren.verfallGegenstandZulaessig`). Pfand- und Zurückbehaltungsrechte (Abs 2) sind nicht geprüft.
+
 ## Befunde
 
 * **Zwei Rahmen (`rahmen_grenze_tir_jagd`):** 6 000 Euro nach Abs 1, 2 000 Euro nach Abs 2; ein Mindestbetrag steht in keinem.
@@ -38,7 +45,10 @@ und zum Verfall. Zur Absatzgliederung früherer Fassungen:
 ## Nicht modelliert
 
 * Die Tatbestände der beiden Listen (30 Ziffern je Absatz): Welche Liste einschlägig ist, ist Eingabe.
-* Verjährung (§ 31 VStG), Zusammentreffen (§ 22 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 6 (Übermittlung an den Jägerverband).
+* Verhältnis zum Gerichtsdelikt (§ 22 Abs 1 VStG): Soweit die Verwaltungsvorschriften nichts anderes bestimmen, ist eine Tat nur dann als
+  Verwaltungsübertretung strafbar, wenn sie nicht den Tatbestand einer gerichtlich strafbaren Handlung bildet (etwa Eingriff in fremdes
+  Jagdrecht, § 137 StGB). Keine Funktion prüft das; ‚im Rahmen‘ heißt nur, dass der Höchstbetrag nicht überschritten ist.
+* Verjährung (§ 31 VStG), Zusammentreffen mehrerer Taten (§ 22 Abs 2 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 6 (Übermittlung an den Jägerverband).
 * § 70 Abs 5 (Ausspruch des Verlusts der Fähigkeit, eine Jagdkarte zu erlangen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -55,6 +65,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.TirJagdG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- Beginn der gelesenen Fassung. -/
 def giltAb : Datum := ⟨2026, 4, 1⟩
@@ -80,8 +91,11 @@ def imRahmen (l : Liste) (betrag : Nat) (tat : Datum) : Option Bool :=
     (Ermessen: „kann“). `gegenstandErfasst`: Gegenstände im Zusammenhang mit der Übertretung oder gesetzwidrig gefangenes oder
     erlegtes Wild samt Trophäen. **Lesart:** „Ebenso“ (Satz 2, Wild und Trophäen) verlangt dieselben Voraussetzungen wie Satz 1.
     @key 10000088/p70/abs3 -/
-def verfallMoeglich (erschwerendeUmstaende geldstrafeVerhaengt gegenstandErfasst : Bool) : Bool :=
-  erschwerendeUmstaende && geldstrafeVerhaengt && gegenstandErfasst
+def verfallMoeglich (erschwerendeUmstaende geldstrafeVerhaengt gegenstandErfasst eigentumTaeterOderMitschuldiger : Bool)
+    (ueberlassenTrotzErkennbarkeit : Wertung) : Wertung :=
+  if erschwerendeUmstaende && geldstrafeVerhaengt && gegenstandErfasst then
+    (VStG.Strafverfahren.verfallGegenstandZulaessig false eigentumTaeterOderMitschuldiger ueberlassenTrotzErkennbarkeit).getD .offen
+  else .nein
 
 /-! ## Sätze -/
 
@@ -100,7 +114,11 @@ theorem abs2_in_abs1_tir_jagd (b : Nat) (tat : Datum) (h : imRahmen .abs2 b tat 
     simp [hn] at h ⊢
     omega
 
-example : verfallMoeglich true true true = true ∧ verfallMoeglich false true true = false ∧
-    verfallMoeglich true false true = false ∧ verfallMoeglich true true false = false := by decide
+example : verfallMoeglich true true true true .nein = .ja ∧ verfallMoeglich false true true true .nein = .nein ∧
+    verfallMoeglich true false true true .nein = .nein ∧ verfallMoeglich true true false true .nein = .nein := by decide
+
+/-- Eine fremde Waffe verfällt nur, wenn sie trotz erkennbarer Verwendung überlassen wurde. -/
+example : verfallMoeglich true true true false .nein = .nein ∧ verfallMoeglich true true true false .ja = .ja ∧
+    verfallMoeglich true true true false .offen = .offen := by decide
 
 end AustrianLawLean.TirJagdG.Strafen

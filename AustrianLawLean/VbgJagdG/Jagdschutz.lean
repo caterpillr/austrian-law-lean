@@ -52,6 +52,12 @@ Abgefragt am 28. Dezember 2026 (VwGH, je Bestimmung): § 51 zwei Rechtssätze, �
 Die Befugnisse nach § 53 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe. Ein `false`
 heißt nur ‚nicht nach § 53 erlaubt‘.
 
+## Nicht geprüft
+
+Die Funktion zur Festnahme (§ 53 Abs 4) prüft nur die Merkmale des Jagdgesetzes. Ob der Eingriff zum Zweck der Maßnahme außer Verhältnis steht (ein
+Freiheitsentzug darf das nach Art 1 Abs 3 PersFrG nicht), das Hausrecht und die Schonung der Person sind keine Eingaben: `true` heißt nur, dass
+die Merkmale vorliegen.
+
 ## Nicht modelliert
 
 * § 51 Abs 4 Satz 1 (Bestellung für die Dauer des Pachtverhältnisses).
@@ -164,16 +170,20 @@ example : enthebungZulaessig true false ⟨2026, 1, 1⟩ = some .nein ∧ entheb
 
 /-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
     bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`). `ja` heißt nur, dass diese Voraussetzungen des
-    Satzes 1 erfüllt sind; die Flächengrenze (Satz 2, `flaecheZulaessig`) ist hier nicht geprüft.
+    Satzes 1 erfüllt sind; die Flächengrenze (Satz 2, `flaecheZulaessig`) ist hier nicht geprüft. Ohne österreichische
+    Staatsbürgerschaft `nein`, für Staatsangehörige eines anderen EU-Staats, des EWR oder der Schweiz (`euEwrSchweiz`) `offen`:
+    Art 45 und 49 AEUV (mit der Ausnahme für die öffentliche Verwaltung) stehen dem Wortlaut womöglich entgegen.
     @key 20000567/p52/abs1/satz1
     @key 20000567/p52/abs1/lita
     @key 20000567/p52/abs1/litb
     @key 20000567/p52/abs1/litc
     @key 20000567/p52/abs1/litd
     @key 20000567/p52/abs1/lite -/
-def bestellbar (oesterreicher jagdkarte verfuegbar pruefung : Bool) (eignung : Wertung) (tag : Datum) : Option Wertung :=
+def bestellbar (oesterreicher euEwrSchweiz jagdkarte verfuegbar pruefung : Bool) (eignung : Wertung) (tag : Datum) : Option Wertung :=
   if Datum.lt tag giltAb52 then none
-  else some (Wertung.und (.ofBool (oesterreicher && jagdkarte && verfuegbar && pruefung)) eignung)
+  else
+    let staat : Wertung := if oesterreicher then .ja else if euEwrSchweiz then .offen else .nein
+    some (Wertung.und staat (Wertung.und (.ofBool (jagdkarte && verfuegbar && pruefung)) eignung))
 
 /-- § 52 Abs 1 Satz 2: Darf ein Organ für diese Fläche zuständig sein? Bis 1 800 Hektar jedes, darüber nur Berufsjäger oder
     bei geringem Umfang.
@@ -204,7 +214,7 @@ def wiederholungZulaessig (antritte : Nat) (ersteWiederholung : Option Datum) (t
     | _, _ => some false
 
 /-- § 53 Abs 4: Darf das Organ festnehmen? Nur wer entgegen § 32 Abs 1 jagend oder mit Jagdbeute angetroffen wird, unbekannt
-    ist, sich nicht ausweist und nicht sofort feststellbar ist.
+    ist, sich nicht ausweist und nicht sofort feststellbar ist. Verhältnismäßigkeit und Schonung sind nicht geprüft.
     @key 20000567/p53/abs4 -/
 def festnahmeZulaessig (jagendOderMitBeute bekannt weistAus sofortFeststellbar : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAb53 then none else some (jagendOderMitBeute && !bekannt && !weistAus && !sofortFeststellbar)
@@ -248,11 +258,17 @@ theorem wiederholung_grenze_vbg_jagd :
     wiederholungZulaessig 2 none ⟨2026, 5, 10⟩ = none := by decide +kernel
 
 /-- Feststehende Ausschlüsse schlagen die offene Eignung. -/
-theorem feststehend_nein (e : Wertung) (tag : Datum) (h : Datum.lt tag giltAb52 = false) (o j v : Bool) :
-    bestellbar o j v false e tag = some .nein := by
-  simp [bestellbar, h, Wertung.und, Wertung.ofBool]
+theorem feststehend_nein (e : Wertung) (tag : Datum) (h : Datum.lt tag giltAb52 = false) (o u j v : Bool) :
+    bestellbar o u j v false e tag = some .nein := by
+  cases o <;> cases u <;> cases e <;> simp [bestellbar, h, Wertung.und, Wertung.ofBool]
 
-example : bestellbar true true true true .offen ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+/-- Ohne österreichische Staatsbürgerschaft: Drittstaat nein, EU, EWR oder Schweiz offen. -/
+example : bestellbar false false true true true .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    bestellbar false true true true true .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    bestellbar true false true true true .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    bestellbar false true true true false .ja ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+
+example : bestellbar true false true true true .offen ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
 example : genehmigungZuErteilen true false true ⟨2026, 1, 1⟩ = some true := by decide +kernel
 example : genehmigungZuErteilen true false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 example : widerrufZwingend true false ⟨2026, 1, 1⟩ = some false := by decide +kernel

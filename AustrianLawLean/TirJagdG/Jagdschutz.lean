@@ -65,13 +65,20 @@ zehn, § 35 siebzehn.
 Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe. Ein `false`
 heißt nur ‚nicht nach § 35 erlaubt‘; Notwehr (§ 3 StGB) und Anhalterechte nach anderen Gesetzen bleiben unberührt.
 
+## Nicht geprüft
+
+Die Funktionen zu den Befugnissen (Anhalten, Abnahme, Untersuchung, Festnahme, Waffengebrauch) prüfen nur die Merkmale des Jagdgesetzes. Ob der
+Eingriff zum Zweck der Maßnahme außer Verhältnis steht (ein Freiheitsentzug darf das nach Art 1 Abs 3 PersFrG nicht), das Hausrecht und die
+Schonung der Person (§ 35 Abs 3) sind keine Eingaben: `true` heißt nur, dass die Merkmale vorliegen. Die österreichische Staatsbürgerschaft nach
+§ 32 Abs 1 lit a steht nur in der Eingabe `voraussetzungenP32`; ob sie Staatsangehörigen anderer EU-Staaten entgegengehalten werden darf
+(Art 45 und 49 AEUV, Ausnahme für die öffentliche Verwaltung), ist nicht entschieden und gehört dort als `offen` hinein.
+
 ## Nicht modelliert
 
-* § 35 Abs 2 lit a (anhalten, Identität feststellen, anzeigen, Gegenstände abnehmen, Fahrzeuge und Rucksäcke untersuchen).
 * § 33 Abs 10 (Teilprüfung in einem Gegenstand und deren Frist).
 * Verlässlichkeit nach § 32 Abs 1 lit. d über die gesetzlichen Regelfälle hinaus und die Eignung: Wertungen.
 * § 32 Abs 1 lit. a bis c, f und g (Staatsbürgerschaft, Alter, Jagdkarte, Nähe, Zeit) aus § 34 die Frist
-  von vier Wochen (Abs 1) und der Widerruf (Abs 6).
+  von vier Wochen (Abs 1).
 * § 33 außer den Zulassungsvoraussetzungen und der Wiederholung (Prüfungskommission, Prüfungsgegenstände, Gebühren).
 * § 33a Abs 3 und 5 (Anerkennung, Verordnung), § 34 Abs 3, 4, 7 und 8 (Angelobung, Ausweis).
 * § 35 Abs 3 (Übergabe, Freilassung und Belehrung Festgenommener) und Abs 4 (kein Schadenersatz).
@@ -80,7 +87,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
-* @nicht-modelliert 10000088/p31/abs1: Bestellung durch die Behörde auf Vorschlag, gemeinsames Organ und Aufforderung zum Vorschlag (angemessene Frist): Verfahren, nicht gerechnet.
+* @nicht-modelliert 10000088/p31/abs1/satz2-4: Aufforderung zum Vorschlag (angemessene Frist) und gemeinsames Organ: Verfahren; Satz 1 in `bestellungZuErteilen`.
 * @nicht-modelliert 10000088/p31/abs2/satz2: Zusätzliche Jagdschutzorgane bei entsprechend größerem Ausmaß: Ermessen ohne genannte Zahl.
 * @nicht-modelliert 10000088/p31/abs3/satz2: Feststellungsbescheid und Zustellung an die Landarbeiterkammer: Verfahren.
 * @nicht-modelliert 10000088/p31/abs3/satz3: Beschwerderecht der Landarbeiterkammer: Verfahren.
@@ -110,10 +117,8 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10000088/p34/abs3: Angelobung, Abzeichen und Ausweis.
 * @nicht-modelliert 10000088/p34/abs4: Tragen des Abzeichens und Vorweisen des Ausweises.
 * @nicht-modelliert 10000088/p34/abs5: Sinngemäße Geltung für den selbst bestellten Jagdausübungsberechtigten: Die Funktionen unterscheiden nicht, wer bestellt ist.
-* @nicht-modelliert 10000088/p34/abs6: Widerrufsgründe: nicht gerechnet.
 * @nicht-modelliert 10000088/p34/abs7: Rückstellung von Abzeichen und Ausweis.
 * @nicht-modelliert 10000088/p34/abs8: Verordnungsermächtigung.
-* @nicht-modelliert 10000088/p35/abs2/lita: Anhalten, Identität, Abnahme und Untersuchung: nicht gerechnet.
 * @nicht-modelliert 10000088/p35/abs3: Übergabe, Freilassung und Belehrung Festgenommener: nicht gerechnet.
 * @nicht-modelliert 10000088/p35/abs4: Kein Schadenersatz für rechtmäßig getötete Tiere und Verständigung der Eigentümer: nicht gerechnet.
 -/
@@ -176,18 +181,24 @@ def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool
 def verlaesslich (regelfall : Bool) (ausserVerhaeltnis sonstVerlaesslich : Wertung) : Wertung :=
   Wertung.und (if regelfall then ausserVerhaeltnis else .ja) sonstVerlaesslich
 
-/-- § 34 Abs 1 lit a bis c: Ist die vorgeschlagene Person zu bestellen? Alle Voraussetzungen müssen vorliegen: jene nach
+/-- § 31 Abs 1 Satz 1 und § 34 Abs 1 lit a bis c: Ist die Person zu bestellen? Nur eine vom Jagdausübungsberechtigten
+    vorgeschlagene Person (`vorgeschlagen`) mit deren Zustimmung (`zustimmt`). Alle weiteren Voraussetzungen müssen vorliegen: jene nach
     § 32 Abs 1 (`voraussetzungenP32`), kein Widerspruch zu Abs 2 (`keinWiderspruchAbs2`) und, nur bei einem gemeinsamen Organ
     nach § 31 Abs 1 vierter Satz (`gemeinsam = some w`), der hinreichende Schutz der Jagd (`w`). Die Frist von vier Wochen ist
-    nicht gerechnet.
+    nicht gerechnet. `nein` heißt nur: keine Pflicht zur Bestellung nach diesen Bestimmungen.
+    @key 10000088/p31/abs1
     @key 10000088/p34/abs1/litb
     @key 10000088/p34/abs1/litc -/
-def bestellungZuErteilen (voraussetzungenP32 keinWiderspruchAbs2 : Wertung) (gemeinsam : Option Wertung) : Wertung :=
-  Wertung.und (Wertung.und voraussetzungenP32 keinWiderspruchAbs2) (gemeinsam.getD .ja)
+def bestellungZuErteilen (vorgeschlagen zustimmt : Bool) (voraussetzungenP32 keinWiderspruchAbs2 : Wertung) (gemeinsam : Option Wertung) :
+    Wertung :=
+  if vorgeschlagen && zustimmt then Wertung.und (Wertung.und voraussetzungenP32 keinWiderspruchAbs2) (gemeinsam.getD .ja) else .nein
 
 /-- Ein Widerspruch zu Abs 2 schließt die Bestellung aus; beim gemeinsamen Organ kommt der Schutz der Jagd dazu. -/
-example : bestellungZuErteilen .ja .nein none = .nein ∧ bestellungZuErteilen .ja .ja (some .offen) = .offen ∧
-    bestellungZuErteilen .ja .ja none = .ja := by decide
+example : bestellungZuErteilen true true .ja .nein none = .nein ∧ bestellungZuErteilen true true .ja .ja (some .offen) = .offen ∧
+    bestellungZuErteilen true true .ja .ja none = .ja := by decide
+
+/-- Ohne Vorschlag oder ohne Zustimmung der Person gibt es keine Bestellung, auch wenn sonst alles passt. -/
+example : bestellungZuErteilen false true .ja .ja none = .nein ∧ bestellungZuErteilen true false .ja .ja none = .nein := by decide
 
 /-- § 32 Abs 3: Ist die Person fachlich geeignet? `pruefung` ist der Tag der Prüfung oder anerkannten Ausbildung, `fortbildung`
     der Tag einer Fortbildungsveranstaltung nach § 33a. **Lesart:** „mehr als drei Jahre vor der Bestellung“ ist erst nach dem
@@ -276,7 +287,8 @@ def toetenZulaessig (t : Tier) (tag : Datum) : Option Bool :=
     | .katze m wildernd => decide (1000 < m) || wildernd)
 
 /-- § 35 Abs 2 lit b: Darf das Organ auf frischer Tat Betretene festnehmen? Einer der drei Gründe: unbekannt, ohne Ausweis und
-    nicht sofort feststellbar; Fluchtgefahr; Fortsetzung trotz Abmahnung. Ohne Betreten auf frischer Tat nie.
+    nicht sofort feststellbar; Fluchtgefahr; Fortsetzung trotz Abmahnung. Ohne Betreten auf frischer Tat nie. Verhältnismäßigkeit
+    und Schonung sind nicht geprüft.
     @key 10000088/p35/abs2/litb -/
 def festnahmeZulaessig (aufFrischerTat unbekanntOhneAusweisNichtFeststellbar fluchtgefahr setztFort : Bool) (tag : Datum) :
     Option Bool :=
@@ -284,10 +296,45 @@ def festnahmeZulaessig (aufFrischerTat unbekanntOhneAusweisNichtFeststellbar flu
   else some (aufFrischerTat && (unbekanntOhneAusweisNichtFeststellbar || fluchtgefahr || setztFort))
 
 /-- § 35 Abs 1: Waffengebrauch nur gegen einen gegenwärtigen oder unmittelbar drohenden rechtswidrigen Angriff auf ein Leben
-    und nur so weit notwendig.
+    und nur so weit notwendig. Verhältnismäßigkeit nicht geprüft.
     @key 10000088/p35/abs1 -/
 def waffengebrauchZulaessig (angriffAufLeben rechtswidrig gegenwaertigOderDrohend notwendig : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag giltAbAugust2024 then none else some (angriffAufLeben && rechtswidrig && gegenwaertigOderDrohend && notwendig)
+
+/-- § 35 Abs 2 lit a: Darf das Organ eine Person anhalten (auch als Fahrzeuglenker), zum Nachweis der Identität auffordern und der
+    Bezirksverwaltungsbehörde anzeigen? Wenn es sie bei einer jagdrechtlichen Verwaltungsübertretung auf frischer Tat betritt, sie im
+    Verdacht einer solchen steht oder sie Gegenstände besitzt, die offensichtlich davon herrühren. `none` vor dem 20. August 2024.
+    Verhältnismäßigkeit nicht geprüft.
+    @key 10000088/p35/abs2/lita -/
+def anhaltenZulaessig (aufFrischerTat verdacht besitzHerruehrend : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag giltAbAugust2024 then none else some (aufFrischerTat || verdacht || besitzHerruehrend)
+
+/-- § 35 Abs 2 lit a: Darf das Organ eine Sache vorläufig abnehmen? Nur den genannten Personen (`anhaltenZulaessig`) und nur Wild,
+    Abwurfstangen, Waffen, Fanggeräte und Hunde (`genannteSache`), gegen Übernahmsbescheinigung. Verhältnismäßigkeit nicht geprüft.
+    @key 10000088/p35/abs2/lita -/
+def abnahmeZulaessig (aufFrischerTat verdacht besitzHerruehrend genannteSache : Bool) (tag : Datum) : Option Bool :=
+  (anhaltenZulaessig aufFrischerTat verdacht besitzHerruehrend tag).map (· && genannteSache)
+
+/-- § 35 Abs 2 lit a: Darf das Organ mitgeführte Fahrzeuge und Behältnisse wie Rucksäcke untersuchen? Von Personen, gegen die sich der
+    Verdacht einer jagdrechtlichen Verwaltungsübertretung richtet. **Lesart:** Wer auf frischer Tat betreten wird, steht auch unter diesem
+    Verdacht. Der bloße Besitz herrührender Gegenstände nennt der Satz hier nicht. Verhältnismäßigkeit nicht geprüft.
+    @key 10000088/p35/abs2/lita -/
+def untersuchungZulaessig (aufFrischerTat verdacht : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag giltAbAugust2024 then none else some (aufFrischerTat || verdacht)
+
+/-- § 34 Abs 6: Ist die Bestellung zu widerrufen? Wenn nachträglich ein Umstand bekannt wird oder eintritt, der sie ausgeschlossen
+    hätte (lit a), das Organ den Jagdschutz zurücklegt (lit b), der Berechtigte an seiner Stelle ein neues Organ vorschlägt und dessen
+    Bestellung nach Anhören im Interesse des Jagdschutzes erforderlich scheint (lit c), das Organ nach Ende der Pacht nicht neuerlich
+    vorgeschlagen wird (lit d) oder es seiner Fortbildungsverpflichtung nach § 33a nicht nachkommt (lit e, `fortbildungVerletzt`).
+    `none` vor dem 10. Mai 2025.
+    @key 10000088/p34/abs6 -/
+def widerrufZwingend (ausschlussgrundNachtraeglich : Wertung) (zurueckgelegt neuerVorschlag : Bool)
+    (neuesOrganErforderlich : Wertung) (nachPachtEndeNichtVorgeschlagen fortbildungNichtErfuellt : Bool) (tag : Datum) :
+    Option Wertung :=
+  if Datum.lt tag giltAb2025 then none
+  else some (Wertung.oder ausschlussgrundNachtraeglich
+    (Wertung.oder (.ofBool (zurueckgelegt || nachPachtEndeNichtVorgeschlagen || fortbildungNichtErfuellt))
+      (Wertung.und (.ofBool neuerVorschlag) neuesOrganErforderlich)))
 
 /-- § 35 Abs 5: Wer darf außer den Organen wildernde Hunde und Katzen töten? Die Jagdausübungsberechtigten und mit ihrer
     schriftlichen Zustimmung Jagdgäste mit einer für das ganze Jagdjahr gültigen Jagderlaubnis.
@@ -335,6 +382,32 @@ theorem fach_grenze :
 theorem katze_grenze :
     toetenZulaessig (.katze 1000 false) ⟨2026, 1, 1⟩ = some false ∧ toetenZulaessig (.katze 1001 false) ⟨2026, 1, 1⟩ = some true ∧
     toetenZulaessig (.katze 10 true) ⟨2026, 1, 1⟩ = some true := by decide +kernel
+
+/-- Widerrufen werden muss aus jedem der fünf Gründe; der neue Vorschlag allein genügt nicht. -/
+theorem widerruf_gruende_tir_jagd :
+    widerrufZwingend .ja false false .nein false false ⟨2026, 1, 1⟩ = some .ja ∧
+    widerrufZwingend .nein true false .nein false false ⟨2026, 1, 1⟩ = some .ja ∧
+    widerrufZwingend .nein false true .ja false false ⟨2026, 1, 1⟩ = some .ja ∧
+    widerrufZwingend .nein false true .nein false false ⟨2026, 1, 1⟩ = some .nein ∧
+    widerrufZwingend .nein false true .offen false false ⟨2026, 1, 1⟩ = some .offen ∧
+    widerrufZwingend .nein false false .ja false false ⟨2026, 1, 1⟩ = some .nein ∧
+    widerrufZwingend .nein false false .nein true false ⟨2026, 1, 1⟩ = some .ja ∧
+    widerrufZwingend .nein false false .nein false true ⟨2026, 1, 1⟩ = some .ja ∧
+    widerrufZwingend .offen false false .nein false false ⟨2026, 1, 1⟩ = some .offen ∧
+    widerrufZwingend .ja true true .ja true true ⟨2025, 5, 9⟩ = none := by decide +kernel
+
+/-- Anhalten aus jedem der drei Anlässe; abnehmen nur die genannten Sachen; untersuchen nicht schon wegen bloßen Besitzes. -/
+theorem befugnisse_lit_a :
+    anhaltenZulaessig true false false ⟨2026, 1, 1⟩ = some true ∧ anhaltenZulaessig false true false ⟨2026, 1, 1⟩ = some true ∧
+    anhaltenZulaessig false false true ⟨2026, 1, 1⟩ = some true ∧ anhaltenZulaessig false false false ⟨2026, 1, 1⟩ = some false ∧
+    abnahmeZulaessig false false true true ⟨2026, 1, 1⟩ = some true ∧ abnahmeZulaessig true true true false ⟨2026, 1, 1⟩ = some false ∧
+    abnahmeZulaessig false false false true ⟨2026, 1, 1⟩ = some false ∧ untersuchungZulaessig false true ⟨2026, 1, 1⟩ = some true ∧
+    untersuchungZulaessig true false ⟨2026, 1, 1⟩ = some true ∧ untersuchungZulaessig false false ⟨2026, 1, 1⟩ = some false ∧
+    anhaltenZulaessig true true true ⟨2024, 8, 19⟩ = none ∧ untersuchungZulaessig true true ⟨2024, 8, 19⟩ = none := by decide +kernel
+
+/-- Erster Tag der jeweiligen Fassung. -/
+example : anhaltenZulaessig true false false ⟨2024, 8, 20⟩ = some true ∧ untersuchungZulaessig true false ⟨2024, 8, 20⟩ = some true ∧
+    widerrufZwingend .ja false false .nein false false ⟨2025, 5, 10⟩ = some .ja := by decide +kernel
 
 /-- Der erkennbare Diensthund darf nie getötet werden. -/
 theorem diensthund_nie (w a g : Bool) (tag : Datum) (h : Datum.lt tag giltAbAugust2024 = false) :

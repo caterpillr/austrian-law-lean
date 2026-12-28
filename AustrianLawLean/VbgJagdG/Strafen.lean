@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.VStG.Strafverfahren
 
 /-!
 # Vorarlberger Jagdgesetz: Strafbestimmungen (§ 68 Vlbg. JagdG)
@@ -25,6 +26,12 @@ Abgefragt am 28. Dezember 2026 (VwGH): § 68 neun Rechtssätze (alle gelesen), z
 Abschussplans (etwa VwGH 7. November 2022, Ra 2022/03/0160, ECLI:AT:VWGH:2022:RA2022030160.L01) und zur Beschlagnahme von
 Trophäen vor dem Verfall (zu früheren Fassungen). Keiner ändert die Höchstbeträge; Verschulden ist nicht modelliert.
 
+## Lesarten
+
+* **§ 17 Abs 1 VStG.** Verfallen dürfen Gegenstände nur, wenn sie dem Täter oder Mitschuldigen gehören oder ihnen trotz erkennbarer
+  Verwendung überlassen wurden, sofern die Verwaltungsvorschrift nichts anderes bestimmt. **Lesart:** § 68 Abs 4 sagt zum Eigentum nichts;
+  es gilt § 17 Abs 1 VStG (`VStG.Strafverfahren.verfallGegenstandZulaessig`). Pfand- und Zurückbehaltungsrechte (Abs 2) sind nicht geprüft.
+
 ## Befunde
 
 * **Zwei Rahmen (`rahmen_grenze_vbg_jagd`):** 7 000 Euro für Abs 1, 700 Euro für Abs 2; ein Mindestbetrag steht in keinem.
@@ -32,7 +39,10 @@ Trophäen vor dem Verfall (zu früheren Fassungen). Keiner ändert die Höchstbe
 ## Nicht modelliert
 
 * Die einzelnen Tatbestände der Abs 1 (lit a bis n) und 2 (lit a bis r): Welcher Absatz einschlägig ist, ist Eingabe.
-* Verjährung (§ 31 VStG), Zusammentreffen (§ 22 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 3 (aufgehoben), Abs 6 (Widmung).
+* Verhältnis zum Gerichtsdelikt (§ 22 Abs 1 VStG): Soweit die Verwaltungsvorschriften nichts anderes bestimmen, ist eine Tat nur dann als
+  Verwaltungsübertretung strafbar, wenn sie nicht den Tatbestand einer gerichtlich strafbaren Handlung bildet (etwa Eingriff in fremdes
+  Jagdrecht, § 137 StGB). Keine Funktion prüft das; ‚im Rahmen‘ heißt nur, dass der Höchstbetrag nicht überschritten ist.
+* Verjährung (§ 31 VStG), Zusammentreffen mehrerer Taten (§ 22 Abs 2 VStG), Mindestbetrag (§ 13 VStG), Strafbemessung und Verschulden; Abs 3 (aufgehoben), Abs 6 (Widmung).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -48,6 +58,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VbgJagdG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- Beginn der gelesenen Fassung. -/
 def giltAb : Datum := ⟨2026, 4, 22⟩
@@ -72,8 +83,11 @@ def imRahmen (a : Absatz) (betrag : Nat) (tat : Datum) : Option Bool :=
     `gegenstandErfasst`: Jagdbeute aus einer gesetzwidrigen Jagdausübung oder Jagdgeräte, die gesetzwidrig verwendet,
     mitgeführt oder zu einer gesetzwidrigen Ausübung verwendet wurden.
     @key 20000567/p68/abs4 -/
-def verfallMoeglich (erforderlich geldstrafeVerhaengt gegenstandErfasst : Bool) : Bool :=
-  erforderlich && geldstrafeVerhaengt && gegenstandErfasst
+def verfallMoeglich (erforderlich geldstrafeVerhaengt gegenstandErfasst eigentumTaeterOderMitschuldiger : Bool)
+    (ueberlassenTrotzErkennbarkeit : Wertung) : Wertung :=
+  if erforderlich && geldstrafeVerhaengt && gegenstandErfasst then
+    (VStG.Strafverfahren.verfallGegenstandZulaessig false eigentumTaeterOderMitschuldiger ueberlassenTrotzErkennbarkeit).getD .offen
+  else .nein
 
 /-! ## Sätze -/
 
@@ -88,7 +102,11 @@ theorem zehntel (tat : Datum) (h : Datum.lt tat giltAb = false) :
     (rahmenEuro .abs2 tat).map (· * 10) = rahmenEuro .abs1 tat := by
   simp [rahmenEuro, h]
 
-example : verfallMoeglich true true true = true ∧ verfallMoeglich false true true = false ∧
-    verfallMoeglich true false true = false ∧ verfallMoeglich true true false = false := by decide
+example : verfallMoeglich true true true true .nein = .ja ∧ verfallMoeglich false true true true .nein = .nein ∧
+    verfallMoeglich true false true true .nein = .nein ∧ verfallMoeglich true true false true .nein = .nein := by decide
+
+/-- Ein fremdes Jagdgerät verfällt nur, wenn es trotz erkennbarer Verwendung überlassen wurde. -/
+example : verfallMoeglich true true true false .nein = .nein ∧ verfallMoeglich true true true false .ja = .ja ∧
+    verfallMoeglich true true true false .offen = .offen := by decide
 
 end AustrianLawLean.VbgJagdG.Strafen

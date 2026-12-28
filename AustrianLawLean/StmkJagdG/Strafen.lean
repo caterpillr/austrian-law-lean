@@ -1,4 +1,5 @@
 import AustrianLawLean.StmkJagdG.Abschuss
+import AustrianLawLean.VStG.Strafverfahren
 
 /-!
 # Steiermärkisches Jagdgesetz 1986: Strafen und Folgen (§§ 77, 77a, 78 und 81)
@@ -30,6 +31,14 @@ haben keinen Stichtag (§§ 78 und 81 gelten seit 1986). Ob § 77a Veränderunge
 Abgefragt am 28. Dezember 2026 (VwGH): § 77 neun Rechtssätze (alle gelesen: Verschulden, Auflagen als besondere Anordnung,
 Anzeigepflicht; keiner zum Strafrahmen oder Verfall), §§ 77a, 78 und 81 keine.
 
+## Lesarten
+
+* **§ 17 Abs 1 VStG.** Verfallen dürfen Gegenstände nur, wenn sie dem Täter oder Mitschuldigen gehören oder ihnen trotz erkennbarer
+  Verwendung überlassen wurden, sofern die Verwaltungsvorschrift nichts anderes bestimmt. **Lesart:** Der § 78 sagt zum Eigentum nichts;
+  es gilt § 17 Abs 1 VStG (`VStG.Strafverfahren.verfallGegenstandZulaessig`). Pfand- und Zurückbehaltungsrechte (Abs 2) sind nicht geprüft.
+* **§ 78 Abs 1 und § 35 Abs 2.** Wurde die Trophäe abgenommen und trifft den Jagdausübungsberechtigten kein Verschulden, ordnet § 35 Abs 2 die
+  Ausfolgung an und § 78 Abs 1 den Verfall; ein Vorrang steht nicht da: `offen`.
+
 ## Befunde
 
 * **Die Behörde hat für die Wiederherstellung fünf Jahre (`wiederherstellung_grenze`)**, gerechnet ab dem Ende der rechtswidrigen
@@ -40,7 +49,10 @@ Anzeigepflicht; keiner zum Strafrahmen oder Verfall), §§ 77a, 78 und 81 keine.
 
 ## Nicht modelliert
 
-* Das Verwaltungsstrafverfahren: Verjährung (§ 31 VStG: ein Jahr Verfolgungsverjährung), Zusammentreffen (§ 22 VStG),
+* Verhältnis zum Gerichtsdelikt (§ 22 Abs 1 VStG): Soweit die Verwaltungsvorschriften nichts anderes bestimmen, ist eine Tat nur dann als
+  Verwaltungsübertretung strafbar, wenn sie nicht den Tatbestand einer gerichtlich strafbaren Handlung bildet (etwa Eingriff in fremdes
+  Jagdrecht, § 137 StGB). Keine Funktion prüft das; ‚im Rahmen‘ heißt nur, dass der Höchstbetrag nicht überschritten ist.
+* Das Verwaltungsstrafverfahren: Verjährung (§ 31 VStG: ein Jahr Verfolgungsverjährung), Zusammentreffen mehrerer Taten (§ 22 Abs 2 VStG),
   Strafbemessung, Verschulden, der allgemeine Mindestbetrag des § 13 VStG.
 * §§ 79 und 80 (Verwertung verfallener Gegenstände, Widmung der Gelder).
 
@@ -52,6 +64,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StmkJagdG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- Beginn der Fassung des § 77 (§ 84 Abs 7). -/
 def strafeGiltAb : Datum := ⟨2002, 1, 1⟩
@@ -98,16 +111,27 @@ inductive Uebertretung where
   | sonstige
   deriving DecidableEq, Repr
 
+/-- § 17 Abs 1 VStG (keine abweichende Regel im Jagdgesetz, Lesart im Kopf): Dürfen die Gegenstände für verfallen erklärt werden? -/
+def nachParagraph17 (eigentumTaeterOderMitschuldiger : Bool) (ueberlassenTrotzErkennbarkeit : Wertung) : Wertung :=
+  (VStG.Strafverfahren.verfallGegenstandZulaessig false eigentumTaeterOderMitschuldiger ueberlassenTrotzErkennbarkeit).getD .offen
+
 /-- § 78 Abs 1: Ist neben der Verhängung einer Geldstrafe auf den Verfall der Trophäe zu erkennen? Nur bei Schonzeit und
-    Abschussplan, nur neben einer Geldstrafe und nur, wenn Wild erlegt wurde. Der Verfall bei abgenommenen Trophäen nach § 35
-    Abs 2 ist davon unabhängig (`Jagdschutz`).
+    Abschussplan, nur neben einer Geldstrafe und nur, wenn Wild erlegt wurde, und nur im Rahmen des § 17 Abs 1 VStG.
+    `abgenommenOhneVerschulden`: Die Trophäe wurde nach § 35 Abs 2 abgenommen und den Jagdausübungsberechtigten trifft kein
+    Verschulden; dann steht die Ausfolgung nach § 35 Abs 2 daneben, das Ergebnis ist `offen` (wie `Jagdschutz.abgenommeneTrophaee`).
     @key 20000850/p78/abs1 -/
-def trophaeVerfaellt (u : Uebertretung) (geldstrafeVerhaengt wildErlegt : Bool) : Bool :=
-  geldstrafeVerhaengt && wildErlegt && (u == .schonzeit || u == .abschussplan)
+def trophaeVerfaellt (u : Uebertretung) (geldstrafeVerhaengt wildErlegt eigentumTaeterOderMitschuldiger : Bool)
+    (ueberlassenTrotzErkennbarkeit : Wertung) (abgenommenOhneVerschulden : Bool) : Wertung :=
+  if geldstrafeVerhaengt && wildErlegt && (u == .schonzeit || u == .abschussplan) then
+    (nachParagraph17 eigentumTaeterOderMitschuldiger ueberlassenTrotzErkennbarkeit).und
+      (if abgenommenOhneVerschulden then .offen else .ja)
+  else .nein
 
 /-- § 78 Abs 2: Sind Waffen oder Fangeinrichtungen für verfallen zu erklären? Nur verbotene und nur bei Übertretungen des § 58.
+    Gerechnet samt § 17 Abs 1 VStG.
     @key 20000850/p78/abs2 -/
-def geraetVerfaellt (u : Uebertretung) (verboten : Bool) : Bool := verboten && u == .sachlichesVerbot
+def geraetVerfaellt (u : Uebertretung) (verboten eigentumTaeterOderMitschuldiger : Bool) (ueberlassenTrotzErkennbarkeit : Wertung) : Wertung :=
+  if verboten && u == .sachlichesVerbot then nachParagraph17 eigentumTaeterOderMitschuldiger ueberlassenTrotzErkennbarkeit else .nein
 
 /-- § 81: Ist mit dem Straferkenntnis Schadenersatz aufzuerlegen? Nicht für Jagd- und Wildschäden (diese folgen den §§ 64 ff).
     @key 20000850/p81 -/
@@ -130,11 +154,19 @@ theorem wiederherstellung_grenze :
 
 /-- Trophäe: nur bei Schonzeit und Abschussplan; Geräte: nur verbotene bei § 58. -/
 theorem verfall_faelle_stmk_jagd :
-    trophaeVerfaellt .schonzeit true true = true ∧ trophaeVerfaellt .abschussplan true true = true ∧
-    trophaeVerfaellt .sachlichesVerbot true true = false ∧ trophaeVerfaellt .sonstige true true = false ∧
-    trophaeVerfaellt .schonzeit true false = false ∧ trophaeVerfaellt .schonzeit false true = false ∧
-    geraetVerfaellt .sachlichesVerbot true = true ∧ geraetVerfaellt .sachlichesVerbot false = false ∧
-    geraetVerfaellt .schonzeit true = false := by decide
+    trophaeVerfaellt .schonzeit true true true .nein false = .ja ∧ trophaeVerfaellt .abschussplan true true true .nein false = .ja ∧
+    trophaeVerfaellt .sachlichesVerbot true true true .nein false = .nein ∧ trophaeVerfaellt .sonstige true true true .nein false = .nein ∧
+    trophaeVerfaellt .schonzeit true false true .nein false = .nein ∧ trophaeVerfaellt .schonzeit false true true .nein false = .nein ∧
+    geraetVerfaellt .sachlichesVerbot true true .nein = .ja ∧ geraetVerfaellt .sachlichesVerbot false true .nein = .nein ∧
+    geraetVerfaellt .schonzeit true true .nein = .nein := by decide
+
+/-- Fremde Sachen verfallen nur, wenn sie trotz erkennbarer Verwendung überlassen wurden; bei abgenommener Trophäe ohne Verschulden des
+    Berechtigten ist es offen. -/
+theorem verfall_eigentum_stmk_jagd :
+    trophaeVerfaellt .schonzeit true true false .nein false = .nein ∧ trophaeVerfaellt .schonzeit true true false .ja false = .ja ∧
+    trophaeVerfaellt .schonzeit true true false .offen false = .offen ∧ geraetVerfaellt .sachlichesVerbot true false .nein = .nein ∧
+    trophaeVerfaellt .schonzeit true true true .nein true = .offen ∧ trophaeVerfaellt .schonzeit true true false .nein true = .nein ∧
+    trophaeVerfaellt .sonstige true true true .nein true = .nein := by decide
 
 /-- Wild- und Jagdschäden werden nie mit dem Straferkenntnis zugesprochen. -/
 theorem wildschaden_nie (schaden : Bool) : ersatzImStraferkenntnis schaden true = false := by
