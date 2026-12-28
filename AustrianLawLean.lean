@@ -2428,6 +2428,7 @@ import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.Landesabgabenuebersicht
+import AustrianLawLean.Fragen.LandesdienstOoeKarenzPraktikum
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
 import AustrianLawLean.Fragen.LandesOeffnungszeitenWoche
 import AustrianLawLean.Fragen.LandesParteienfoerderung
@@ -4486,13 +4487,18 @@ import AustrianLawLean.OoeLVBG.Beendigung
 import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Dienstverhinderung
 import AustrianLawLean.OoeLVBG.Familienfreistellung
+import AustrianLawLean.OoeLVBG.Freijahr
 import AustrianLawLean.OoeLVBG.Freistellungen
+import AustrianLawLean.OoeLVBG.Geschenke
 import AustrianLawLean.OoeLVBG.Jubilaeum
+import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeLVBG.Mandat
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
+import AustrianLawLean.OoeLVBG.Praktikum
 import AustrianLawLean.OoeLVBG.Ueberstunden
 import AustrianLawLean.OoeLVBG.Urlaub
+import AustrianLawLean.OoeLVBG.Urlaubsvorgriff
 import AustrianLawLean.OoeLVBG.Zuteilung
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
