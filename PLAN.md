@@ -337,6 +337,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 - **Nationalratswahl (28. 12. 2026):** Mandatsrechner (D’Hondt mit Grundmandaten), Seite `nationalratswahl.md` und zwei Entscheidungsbäume
   (wählen, kandidieren) sind da; Bericht `reviews/2026-12-28-nationalratswahl.md`. Offen aus der NRWO: Wahlbehörden, Auszählung,
   Niederschriften (§§ 99, 103 bis 105) und Wiederholungswahl.
+- **TODO, nicht dringend: Seiten zur Nationalratswahl angenehmer machen (Haralds Wunsch, 28. 12. 2026):** Die Grundlagen passen.
+  - Der Mandatsrechner ist noch nicht intuitiv. Die Stimmen je Partei sollen auch Schieberegler bekommen, neben dem Zahlenfeld. Beide
+    zeigen immer denselben Wert, das Ergebnis ändert sich sofort mit. Auch am Handy und mit der Tastatur prüfen.
+  - Die Seite `nationalratswahl.html` ist zu lang. In eigene Seiten teilen, zum Beispiel: Wählen, Kandidieren, Mandatsrechner,
+    Auszählung und Wahlbehörden. Regel: eigene Seiten statt Sprungmarken, keine Weiterleitungen.
 - **Jagen und Fischen trennen (28. 12. 2026): erledigt.** Zwei Seiten, „Fischen“ und „Jagen“; beim Fischen Behinderung, Strafen,
   fremde Grundstücke und Jugend-Ausweis aus vorhandenen Modellen ergänzt. Lücken (auch beim Jagen) im Bericht
   [reviews/2026-12-28-fischen-jagen.md](reviews/2026-12-28-fischen-jagen.md). Befugnisse der Aufseher nicht aufgenommen.
