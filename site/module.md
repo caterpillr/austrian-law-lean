@@ -4188,10 +4188,16 @@
 | [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
+| [`StKJHG/Adoption.lean`](AustrianLawLean/StKJHG/Adoption.lean) | §§ 36 Abs 1, 3 bis 5, 37, 38 StKJHG | `stkjhg_vorstrafe_schliesst_eignung_aus`, `stkjhg_vermittlung_nur_traeger` |
+| [`StKJHG/Anwaltschaft.lean`](AustrianLawLean/StKJHG/Anwaltschaft.lean) | §§ 39, 40 StKJHG | `stkjhg_ohne_neubestellung_weiter` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
+| [`StKJHG/Einrichtungen.lean`](AustrianLawLean/StKJHG/Einrichtungen.lean) | §§ 7, 9, 32, 50 Abs 3 bis 5 StKJHG | `stkjhg_ein_fehlendes_merkmal_nicht_geeignet`, `stkjhg_widerruf_geht_maengeln_vor`, `stkjhg_ohne_antrag_keine_bewilligung` |
+| [`StKJHG/Erziehungshilfen.lean`](AustrianLawLean/StKJHG/Erziehungshilfen.lean) | §§ 24 bis 30, 50 Abs 1 StKJHG | `stkjhg_keine_hilfe_ohne_hilfeplan`, `stkjhg_ohne_zustimmung_nie_vereinbarung` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
+| [`StKJHG/Kostentragung.lean`](AustrianLawLean/StKJHG/Kostentragung.lean) | §§ 42, 43, 45 StKJHG | `stkjhg_beratung_immer_unentgeltlich`, `stkjhg_zuschuss_nie_vor_antrag`, `stkjhg_zuschuss_hoechstens_pflegekindergeld` |
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
 | [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
+| [`StKJHG/Zustaendigkeit.lean`](AustrianLawLean/StKJHG/Zustaendigkeit.lean) | §§ 4, 6 StKJHG | `stkjhg_ohne_bezug_nein`, `stkjhg_gefahr_genuegt_aufenthalt` |
 | [`StLSG/Hundekunde.lean`](AustrianLawLean/StLSG/Hundekunde.lean) | § 1 Stmk. Hundekundenachweis-Verordnung | `stmk_hundekunde_vier_stunden` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
 | [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung` |

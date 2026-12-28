@@ -16,6 +16,7 @@ import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
+import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
@@ -347,6 +348,12 @@ theorem leistungen_ausgleichszulage :
 
 /-- Studienbeihilfe: zwei Wochen ab Kenntnis (StudFG § 48 Abs 4). -/
 theorem leistungen_studienbeihilfe : StudFG.Meldung.meldeFrist false false true = some (.wochen 2) := by decide
+
+/-- Kostenzuschuss der steirischen Jugendhilfe: Änderungen unverzüglich melden (§ 43 Abs 5 StKJHG). Für Anträge nach Abs 3 ja,
+nach Abs 2 offen, weil der Verweis diesen Absatz nicht nennt. -/
+theorem leistungen_stmk_kostenzuschuss :
+    StKJHG.Kostentragung.meldepflicht ⟨2027, 1, 11⟩ true = .ja ∧
+    StKJHG.Kostentragung.meldepflicht ⟨2027, 1, 11⟩ false = .offen := by decide
 
 
 

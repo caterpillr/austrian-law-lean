@@ -54,6 +54,7 @@ import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.FSGPV.Pruefungsgebuehr15
@@ -334,6 +335,8 @@ inductive Zeile
   | anfechtungIrrtum
   | rekursAusserstreit
   | aufteilung
+  | kjhtMassnahme
+  | kjhtMassnahmeBeendet
   | betretungsverbot
   | beihilfeRueckwirkend
   | beihilfeMelden
@@ -490,6 +493,8 @@ def dauer : Zeile → Dauer
   | .selbstFreiwillig => .jahre 1
   | .selbstErklaerung => .monate 6
   | .aufteilung => .jahre 1
+  | .kjhtMassnahme => .wochen 4
+  | .kjhtMassnahmeBeendet => .monate 3
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
   | .beihilfeMelden => .monate 1
@@ -619,6 +624,8 @@ inductive Beginn
   | geburtstermin
   | rechtskraftScheidung
   | anordnung
+  | beginnMassnahme
+  | endeMassnahme
   | endeArbeitsverhaeltnis
   | beginnErstesArbeitsverhaeltnis
   | todAnwartschaft
@@ -739,6 +746,8 @@ def beginn : Zeile → Beginn
   | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
   | .aufteilung => .rechtskraftScheidung
+  | .kjhtMassnahme => .beginnMassnahme
+  | .kjhtMassnahmeBeendet => .endeMassnahme
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
@@ -780,6 +789,7 @@ def frei : Zeile → Frei
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
   | .rekursAusserstreit => .ohneHeiligabend
+  | .kjhtMassnahme | .kjhtMassnahmeBeendet => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
   | .mietzinsUeberpruefung | .wohnungszusage | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum
@@ -2046,6 +2056,14 @@ theorem grabverlaengerung_hinweis :
     NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2027, 12, 31⟩ = some .ja ∧
     NOeBestG.Gebuehren.verlaengerungRechtzeitig ⟨2027, 3, 1⟩ 2027 ⟨2028, 1, 10⟩ = some .nein := by
   decide +kernel
+
+/-- Vorläufige Maßnahme der Jugendhilfe (§ 107a AußStrG): vier Wochen ab Beginn, nach ihrem Ende drei Monate. Beginn am Montag,
+    11. Jänner 2027, letzter Tag Montag, 8. Februar; Ende am Dienstag, 12. Jänner, letzter Tag Montag, 12. April. -/
+theorem dauer_passt_kjht_massnahme :
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsfristEnde107a1 Grundlagen.Fristende.kalender2026 ⟨2027, 1, 11⟩ =
+      ((dauer .kjhtMassnahme).ab ⟨2027, 1, 11⟩).toTag ∧
+    AussStrG.VorlaeufigeMassnahmenKjht.antragsfristEnde107a2 Grundlagen.Fristende.kalender2026 ⟨2027, 1, 12⟩ =
+      ((dauer .kjhtMassnahmeBeendet).ab ⟨2027, 1, 12⟩).toTag := by decide +kernel
 
 /-- § 50 Abs 1 Vorarlberger Bestattungsgesetz: fällig einen Monat nach Zustellung des Bescheides. -/
 theorem friedhofsgebuehr_hinweis :
