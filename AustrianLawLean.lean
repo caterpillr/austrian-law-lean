@@ -2359,6 +2359,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungBetrieb
+import AustrianLawLean.Fragen.KinderbetreuungSalzburg
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbetreuungsplatz
 import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
@@ -4714,8 +4715,11 @@ import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
+import AustrianLawLean.SbgKBBG.Bewilligung
+import AustrianLawLean.SbgKBBG.Dienstzeit
 import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
+import AustrianLawLean.SbgKBBG.Tageseltern
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab

@@ -1967,6 +1967,7 @@ FRAGEN_GRUPPE = {
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
+    "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
     "Jugendstrafrecht": 6,  # AustrianLawLean/Fragen/Jugendstrafrecht.lean

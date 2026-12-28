@@ -1,4 +1,5 @@
 import AustrianLawLean.WrKGG.Bewilligung
+import AustrianLawLean.SbgKBBG.Tageseltern
 import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
@@ -254,6 +255,13 @@ theorem kind_tirol_anmeldung :
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich := by decide +kernel
+
+/-- Tageseltern Salzburg (§ 39 Abs 1 S. KBBG): Die Einstellung ist anzuzeigen, wenn sie voraussichtlich einen Monat übersteigt; mehr als
+    zwei Standorte sind unzulässig. -/
+theorem kind_tageseltern_salzburg :
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = true ∧
+    SbgKBBG.Tageseltern.standorteZulaessig 3 = false := by decide
 
 /-! ## Heirat, Scheidung, Name -/
 
