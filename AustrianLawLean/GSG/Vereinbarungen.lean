@@ -28,7 +28,7 @@ Suchweg: siehe `GSG/Aufsicht.lean`.
 
 * Bei einem Betrieb im Europäischen Wirtschaftsraum ohne Bewilligung steht § 11 Abs 3 der Übertragung vorbehaltener Tätigkeiten
   entgegen; bei einem Betrieb außerhalb schon dann nicht, wenn er die Standards einhalten kann (`drittstaat_milder`). Die Bedingung
-  ist nur notwendig. Für die Verteilung braucht es keine Bewilligung.
+  ist nur notwendig, deshalb ergibt sich daraus nie ein Ja. Für die Verteilung braucht es keine Bewilligung.
 * Ohne Vereinbarung mit dem Drittstaatslieferanten ist eine Einfuhr in drei Fällen zulässig: einmalige Einfuhr, hämatopoetische
   Stammzellen bei lebensbedrohlicher Erkrankung und Notfall (Abs 9); im Notfall nur, wenn er dringend ist (`ohne_vertrag_drei_wege`).
 
@@ -69,18 +69,20 @@ inductive Auftragnehmer where
   | drittstaat (haeltStandards : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 3 und 3a: ob eine vorbehaltene Tätigkeit übertragen werden darf. `nurVerteilung` ist die Verteilung von Zellen oder
+/-- § 11 Abs 3 und 3a: was diese beiden Absätze zur Übertragung einer vorbehaltenen Tätigkeit sagen. `nurVerteilung` ist die Verteilung von Zellen oder
 Geweben, für die Abs 3a seit 16. Juli 2009 die Bewilligung nicht verlangt (für den Betrieb gilt dann § 15 Abs 2 sinngemäß); davor
-gilt für sie die Regel des Abs 3. `none` vor dem 20. März 2008. Die Bedingung ist nur notwendig: „ist nur zulässig, wenn“. -/
+gilt für sie die Regel des Abs 3. `none` vor dem 20. März 2008. Abs 3 ist eine nur notwendige Bedingung („ist nur zulässig,
+wenn“): Ein Verstoß gibt `nein`, sonst bleibt es `offen`, denn die übrigen Voraussetzungen (etwa Abs 2 und 5) sind nicht geprüft.
+`ja` gibt es nur für die Verteilung nach der Erlaubnis des Abs 3a. -/
 def uebertragungGedeckt (stichtag : Datum) (a : Auftragnehmer) (nurVerteilung : Bool) : Option Wertung :=
   if Datum.lt stichtag inkrafttreten then none
   else some (
     if nurVerteilung && Datum.le abs3aAb stichtag then .ja
     else match a with
-      | .bewilligtInland => .ja
-      | .bewilligtEwr => .ja
+      | .bewilligtInland => .offen
+      | .bewilligtEwr => .offen
       | .unbewilligtEwr => .nein
-      | .drittstaat h => h)
+      | .drittstaat h => if h = .nein then .nein else .offen)
 
 /-- Die Lage bei einer Einfuhr ohne Vereinbarung mit dem Drittstaatslieferanten. -/
 structure Einfuhr where
@@ -115,18 +117,20 @@ def inspektionsrechtBesteht (ende : Option Datum) (stichtag : Datum) : Option Bo
 
 /-! ## Sätze -/
 
-/-- Im EWR braucht es die Bewilligung, außerhalb genügt die Fähigkeit zur Einhaltung; die Verteilung braucht keine. -/
+/-- Im EWR steht Abs 3 ohne Bewilligung entgegen, außerhalb steht er bei der Fähigkeit zur Einhaltung nicht entgegen; die
+Verteilung braucht keine Bewilligung. -/
 theorem drittstaat_milder :
     uebertragungGedeckt ⟨2026, 1, 1⟩ .unbewilligtEwr false = some .nein ∧
-    uebertragungGedeckt ⟨2026, 1, 1⟩ (.drittstaat .ja) false = some .ja ∧
+    uebertragungGedeckt ⟨2026, 1, 1⟩ (.drittstaat .ja) false = some .offen ∧
     uebertragungGedeckt ⟨2026, 1, 1⟩ (.drittstaat .nein) false = some .nein ∧
     uebertragungGedeckt ⟨2026, 1, 1⟩ (.drittstaat .offen) false = some .offen ∧
-    uebertragungGedeckt ⟨2026, 1, 1⟩ .bewilligtEwr false = some .ja ∧
-    uebertragungGedeckt ⟨2026, 1, 1⟩ .bewilligtInland false = some .ja ∧
+    uebertragungGedeckt ⟨2026, 1, 1⟩ .bewilligtEwr false = some .offen ∧
+    uebertragungGedeckt ⟨2026, 1, 1⟩ .bewilligtInland false = some .offen ∧
     uebertragungGedeckt ⟨2026, 1, 1⟩ .unbewilligtEwr true = some .ja ∧
     uebertragungGedeckt ⟨2009, 7, 15⟩ .unbewilligtEwr true = some .nein ∧
     uebertragungGedeckt ⟨2009, 7, 16⟩ .unbewilligtEwr true = some .ja ∧
-    uebertragungGedeckt ⟨2008, 3, 19⟩ .bewilligtInland false = none := by decide
+    uebertragungGedeckt ⟨2008, 3, 19⟩ .bewilligtInland false = none ∧
+    uebertragungGedeckt ⟨2008, 3, 20⟩ .unbewilligtEwr false = some .nein := by decide
 
 /-- Drei Wege ohne Vereinbarung; ohne einen von ihnen ist die Einfuhr gesperrt. -/
 theorem ohne_vertrag_drei_wege :

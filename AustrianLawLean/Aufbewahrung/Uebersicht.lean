@@ -26,6 +26,7 @@ import AustrianLawLean.KFG.Fahrtschreiber
 import AustrianLawLean.KFG.HistorischeFahrzeuge
 import AustrianLawLean.KFG.TachoUndKilometerstand
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.GSG.Anwender
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -120,6 +121,7 @@ inductive Zeile
   | fortpflanzung
   | organspende
   | blutdepot
+  | gewebe
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -169,6 +171,7 @@ def jahre : Zeile → Nat
   | .fortpflanzung => 30
   | .organspende => 30
   | .blutdepot => 30
+  | .gewebe => 30
 
 /-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
@@ -199,7 +202,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .ziviltechniker, .mediator, .fortpflanzung, .organspende, .blutdepot].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .ziviltechniker, .mediator, .fortpflanzung, .organspende, .blutdepot, .gewebe].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -312,6 +315,12 @@ theorem zahl_ziviltechniker :
     ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)).toTag - 1)) none
       = .nein ∧
     ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)) none = .offen := by
+  decide +kernel
+
+/-- § 32 Abs 1 GSG: dreißig Jahre ab der Verwendung (Lesart zum Beginn). -/
+theorem zahl_gewebe :
+    GSG.Anwender.aufzubewahren ⟨2020, 6, 30⟩ (Datum.plusJahre ⟨2020, 6, 30⟩ (jahre .gewebe)) = some true ∧
+    GSG.Anwender.aufzubewahren ⟨2020, 6, 30⟩ (tagDanach (Datum.plusJahre ⟨2020, 6, 30⟩ (jahre .gewebe))) = some false := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/

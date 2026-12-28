@@ -94,12 +94,13 @@ inductive Vorgang where
 /-- § 11 Abs 3a gilt seit 16. Juli 2009 (BGBl. I Nr. 63/2009, `NOR40107321`). -/
 def abs3aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
 
-/-- § 8 Abs 1, § 11 Abs 3a und § 31 Abs 2 Z 1: ob die Stelle die Tätigkeit ausüben darf. `direktverwendbar` heißt, dass eine
+/-- § 8 Abs 1, § 11 Abs 3a und § 31 Abs 2 Z 1: ob der Bewilligungsvorbehalt der Tätigkeit nicht entgegensteht. `true` sagt nicht,
+dass die Stelle sie ausüben darf: Ob etwa eine vorläufige Untersagung oder Sperre nach § 27 besteht, prüft `GSG/Aufsicht.lean`. `direktverwendbar` heißt, dass eine
 Verordnung nach § 31 Abs 1 auf die Zellen oder Gewebe Anwendung findet, `verfahrenGenehmigt` die Genehmigung des
 Verarbeitungsverfahrens. Die Genehmigung wird nur für das Verarbeiten verlangt (§ 8 Abs 1 Satz 2 nennt die
 ‚Verarbeitungsverfahren‘) und nur von der Gewebebank, nicht von der Entnahmeeinrichtung im Fall des § 31 (Lesart). `none` vor dem
-20. März 2008 und für die Altbank vor der Entscheidung: Für sie gilt § 37 Abs 2 (`GSG.Aufsicht.altbankWeiterbetrieb`). Ob die Voraussetzungen anderer Vorschriften erfüllt sind, ist damit nicht gesagt. -/
-def taetigkeitGedeckt (stichtag : Datum) (stelle : Stelle) (vorgang : Vorgang) (direktverwendbar verfahrenGenehmigt : Bool) :
+20. März 2008 und für die Altbank vor der Entscheidung: Für sie gilt § 37 Abs 2 (`GSG.Aufsicht.altbankWeiterbetrieb`). -/
+def bewilligungStehtNichtEntgegen (stichtag : Datum) (stelle : Stelle) (vorgang : Vorgang) (direktverwendbar verfahrenGenehmigt : Bool) :
     Option Bool :=
   if Datum.lt stichtag inkrafttreten || stelle == .altbankVorEntscheidung then none
   else some (match stelle with
@@ -215,10 +216,11 @@ inductive Richtung where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 1 (seit 29. April 2017, BGBl. I Nr. 105/2016) und § 31 Abs 2 Z 2: ob die Ein- oder Ausfuhr aus oder nach einem
-Drittstaat zulässig ist. Die weiteren Bedingungen des Abs 2 (gleichwertige Standards, Unterlagen, Rückverfolgbarkeit) sind damit
-nicht geprüft. Nach dem Wortlaut des § 31 Abs 2 Z 2 wird der Anwender nur beim direkten
+Drittstaat an der Befugnis des § 12 Abs 1 oder des § 31 Abs 2 Z 2 nicht scheitert. `true` sagt nicht, dass sie zulässig ist: Die
+weiteren Bedingungen (§ 12 Abs 2: gleichwertige Standards, Unterlagen, Rückverfolgbarkeit; § 11 Abs 7: Vereinbarung) sind nicht
+geprüft. Nach dem Wortlaut des § 31 Abs 2 Z 2 wird der Anwender nur beim direkten
 Einführen oder Entgegennehmen genannt, die Entnahmeeinrichtung nur beim Ausführen. -/
-def einUndAusfuhrZulaessig (stichtag : Datum) (e : Einfuehrer) (r : Richtung) (direktverwendbar : Bool) : Option Bool :=
+def einAusfuhrBefugnisStehtNichtEntgegen (stichtag : Datum) (e : Einfuehrer) (r : Richtung) (direktverwendbar : Bool) : Option Bool :=
   if Datum.lt stichtag einfuhrRegelAb then none
   else some (match e with
     | .gewebebank b z => b && z
@@ -282,28 +284,30 @@ def kennzeichnung (f : Freigabe) : Option Kennzeichnung :=
 /-- § 15a Abs 5 und § 37a Abs 2 Satz 2: ob die Anbringung genügt. Code mit vorangestelltem ‚SEC‘ in optisch lesbarer Form,
 unlöschbar und dauerhaft auf dem Etikett und in den Begleitunterlagen. Kann er aus `platzmangel` nicht auf das Etikett, oder ist es
 Altbestand vom 29. Oktober 2016, der erst nach den fünf Jahren freigegeben wird und nicht etikettiert werden kann
-(`altbestandNichtAnbringbar`, etwa tiefgekühlt), genügt die eindeutige Zuordnung durch die Begleitunterlagen. -/
-def codeAngebracht (etikettMitSecUndLesbar dauerhaft platzmangel altbestandNichtAnbringbar inBegleitunterlagen
-    eindeutigZugeordnet : Bool) : Bool :=
-  if platzmangel || altbestandNichtAnbringbar then inBegleitunterlagen && eindeutigZugeordnet
-  else etikettMitSecUndLesbar && dauerhaft && inBegleitunterlagen
+(`altbestandNichtAnbringbar`, etwa tiefgekühlt), genügt die eindeutige Zuordnung durch die Begleitunterlagen. `none` für eine Freigabe vor dem 29. April 2017. -/
+def codeAngebracht (freigabe : Datum) (etikettMitSecUndLesbar dauerhaft platzmangel altbestandNichtAnbringbar inBegleitunterlagen
+    eindeutigZugeordnet : Bool) : Option Bool :=
+  if Datum.lt freigabe einfuhrRegelAb then none
+  else some (if platzmangel || altbestandNichtAnbringbar then inBegleitunterlagen && eindeutigZugeordnet
+    else etikettMitSecUndLesbar && dauerhaft && inBegleitunterlagen)
 
 /-! ## Sätze -/
 
 /-- Die Genehmigung braucht die Gewebebank nur zum Verarbeiten; die Entnahmeeinrichtung darf nur Zellen der
 Direktverwendungs-Verordnung; der beauftragte Betrieb darf seit dem 16. Juli 2009 nur verteilen. -/
 theorem direktverwendung_braucht_keine_bewilligung :
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .verarbeiten true false = some true ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern false true = some false ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten false true = some true ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten true false = some false ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .lagern false false = some true ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .unbewilligteGewebebank .verteilen true true = some false ∧
-    taetigkeitGedeckt ⟨2009, 7, 16⟩ .beauftragterBetrieb .verteilen false false = some true ∧
-    taetigkeitGedeckt ⟨2009, 7, 15⟩ .beauftragterBetrieb .verteilen false false = some false ∧
-    taetigkeitGedeckt ⟨2026, 1, 1⟩ .beauftragterBetrieb .lagern false false = some false ∧
-    taetigkeitGedeckt ⟨2008, 3, 19⟩ .bewilligteGewebebank .lagern false true = none ∧
-    taetigkeitGedeckt ⟨2009, 1, 1⟩ .altbankVorEntscheidung .lagern false false = none := by decide
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .entnahmeeinrichtung .verarbeiten true false = some true ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern false true = some false ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten false true = some true ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten true false = some false ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .bewilligteGewebebank .lagern false false = some true ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .unbewilligteGewebebank .verteilen true true = some false ∧
+    bewilligungStehtNichtEntgegen ⟨2009, 7, 16⟩ .beauftragterBetrieb .verteilen false false = some true ∧
+    bewilligungStehtNichtEntgegen ⟨2009, 7, 15⟩ .beauftragterBetrieb .verteilen false false = some false ∧
+    bewilligungStehtNichtEntgegen ⟨2026, 1, 1⟩ .beauftragterBetrieb .lagern false false = some false ∧
+    bewilligungStehtNichtEntgegen ⟨2008, 3, 19⟩ .bewilligteGewebebank .lagern false true = none ∧
+    bewilligungStehtNichtEntgegen ⟨2008, 3, 20⟩ .bewilligteGewebebank .lagern false true = some true ∧
+    bewilligungStehtNichtEntgegen ⟨2009, 1, 1⟩ .altbankVorEntscheidung .lagern false false = none := by decide
 
 /-- Fünf Jahre Schulungsdokumentation: am fünften Jahrestag noch Pflicht, am Tag danach nicht. -/
 theorem schulung_grenze :
@@ -351,13 +355,14 @@ theorem einmalige_einfuhr_empfaenger :
 /-- Ein- und Ausfuhr: die Gewebebank braucht Bewilligung und Zertifikat; Anwender dürfen nur bei Direktverwendungs-Zellen
 einführen, Entnahmeeinrichtungen nur ausführen. -/
 theorem einfuhr_grenzen :
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ (.gewebebank true false) .einfuhr false = some false ∧
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ (.gewebebank true true) .ausfuhr false = some true ∧
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ .anwender .einfuhr true = some true ∧
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ .anwender .ausfuhr true = some false ∧
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ .entnahmeeinrichtung .ausfuhr true = some true ∧
-    einUndAusfuhrZulaessig ⟨2026, 1, 1⟩ .entnahmeeinrichtung .einfuhr true = some false ∧
-    einUndAusfuhrZulaessig ⟨2017, 4, 28⟩ (.gewebebank true true) .einfuhr false = none := by decide
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ (.gewebebank true false) .einfuhr false = some false ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ (.gewebebank true true) .ausfuhr false = some true ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ .anwender .einfuhr true = some true ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ .anwender .ausfuhr true = some false ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ .entnahmeeinrichtung .ausfuhr true = some true ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2026, 1, 1⟩ .entnahmeeinrichtung .einfuhr true = some false ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2017, 4, 28⟩ (.gewebebank true true) .einfuhr false = none ∧
+    einAusfuhrBefugnisStehtNichtEntgegen ⟨2017, 4, 29⟩ (.gewebebank true true) .einfuhr false = some true := by decide
 
 /-- Die vier Ausnahmen vom Code, die Übergangsregel bis zum 29. Oktober 2021 und die Regelfälle. -/
 theorem code_ausnahmen :
@@ -378,10 +383,12 @@ theorem code_ausnahmen :
 
 /-- Platzmangel oder nicht etikettierbarer Altbestand ersetzt das Etikett durch die eindeutige Zuordnung in den Begleitunterlagen. -/
 theorem code_platzmangel :
-    codeAngebracht false false true false true true = true ∧ codeAngebracht false false false true true true = true ∧
-    codeAngebracht false false true false true false = false ∧ codeAngebracht false true false false true true = false ∧
-    codeAngebracht true false false false true true = false ∧ codeAngebracht true true false false true false = true ∧
-    codeAngebracht true true false false false true = false := by decide
+    codeAngebracht ⟨2026, 1, 1⟩ false false true false true true = some true ∧ codeAngebracht ⟨2026, 1, 1⟩ false false false true true true = some true ∧
+    codeAngebracht ⟨2026, 1, 1⟩ false false true false true false = some false ∧ codeAngebracht ⟨2026, 1, 1⟩ false true false false true true = some false ∧
+    codeAngebracht ⟨2026, 1, 1⟩ true false false false true true = some false ∧ codeAngebracht ⟨2026, 1, 1⟩ true true false false true false = some true ∧
+    codeAngebracht ⟨2026, 1, 1⟩ true true false false false true = some false ∧
+    codeAngebracht ⟨2017, 4, 28⟩ true true false false true true = none ∧
+    codeAngebracht ⟨2017, 4, 29⟩ true true false false true true = some true := by decide
 
 /-- Ohne die verantwortliche Person ist keine Freigabe zulässig; sonst entscheidet die Wertung zu den Anforderungen. -/
 theorem freigabe_nur_durch_verantwortliche :

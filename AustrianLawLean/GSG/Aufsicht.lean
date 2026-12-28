@@ -31,7 +31,12 @@ fanden sich nur:
 * BVwG 5. 9. 2019, W127 2219259-1, ECLI:AT:BVWG:2019:W127.2219259.1.00: Sperre einer nicht gemeldeten Entnahmeeinrichtung und
   nicht bewilligten Gewebebank nach § 27 Abs 3; die Maßnahmenbeschwerde wurde abgewiesen, weil gegen die Sperre schon
   Vorstellungen erhoben waren und darüber ein Verfahren anhängig war. Den Rechtsschutz modelliert das Modul nicht.
-* BVwG 24. 5. 2018, W173 2110851-1, betrifft Gebühren für Inspektionen; BVwG W127 2349376-1 und W174 2100448-1 stehen in
+* BVwG 27. 8. 2026, W127 2349376-1, ECLI:AT:BVWG:2026:W127.2349376.1.00: Eine Gewebebank war an einen neuen Standort übersiedelt,
+  für den es keine Bewilligung gab. Die Sperre nach § 27 Abs 3 wurde bestätigt, die Revision nicht zugelassen. Der neue Standort
+  ist nach VwGH Ro 2016/11/0002 eine eigene Gewebebank und braucht eine Bewilligung nach § 22 Abs 1; ob sich durch die
+  Übersiedlung die Qualität änderte, war nicht zu prüfen. Das passt zu `GSG.Einrichtung.erfordernis` für einen nicht bewilligten
+  Standort.
+* BVwG 24. 5. 2018, W173 2110851-1, betrifft Gebühren für Inspektionen; BVwG W174 2100448-1 steht in
   `GSG/Einrichtung.lean` (nur als Treffer gesehen, nicht gelesen).
 
 ## Befunde
@@ -93,12 +98,13 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 1a Satz 1 und 2. -/
-def nachInspektion (entsprochen : Wertung) : Ergebnis :=
-  match entsprochen with
-  | .ja => .zertifikat
-  | .nein => .feststellungsbescheid
-  | .offen => .offen
+/-- § 26 Abs 1a Satz 1 und 2. `abschluss` ist der Abschluss der Inspektion; `none` vor dem 29. April 2017. -/
+def nachInspektion (abschluss : Datum) (entsprochen : Wertung) : Option Ergebnis :=
+  if Datum.lt abschluss einfuhrRegelAb then none
+  else some (match entsprochen with
+    | .ja => .zertifikat
+    | .nein => .feststellungsbescheid
+    | .offen => .offen)
 
 /-- § 26 Abs 1a: ob die Entscheidung am `tag` innerhalb der 90 Tage nach Abschluss der Inspektion `abschluss` ergeht. `none` vor
 dem 29. April 2017. -/
@@ -115,11 +121,13 @@ inductive ZertifikatFolge where
   deriving DecidableEq, Repr
 
 /-- § 26 Abs 1a Satz 3 und 4: Rücknahme, wenn nachträglich bekannt wird, dass die Voraussetzungen nicht vorgelegen haben;
-Widerruf, wenn sie nicht mehr gegeben sind. Fehlten sie von Anfang an, geht die Rücknahme vor. -/
-def zertifikatFolge (lagenBeiAusstellungVor lagenHeuteVor : Bool) : ZertifikatFolge :=
-  if !lagenBeiAusstellungVor then .zuruecknehmen
-  else if !lagenHeuteVor then .widerrufen
-  else .bleibt
+Widerruf, wenn sie nicht mehr gegeben sind. Fehlten sie von Anfang an, geht die Rücknahme vor. `stichtag` ist der Tag der
+Entscheidung; `none` vor dem 29. April 2017. -/
+def zertifikatFolge (stichtag : Datum) (lagenBeiAusstellungVor lagenHeuteVor : Bool) : Option ZertifikatFolge :=
+  if Datum.lt stichtag einfuhrRegelAb then none
+  else some (if !lagenBeiAusstellungVor then .zuruecknehmen
+    else if !lagenHeuteVor then .widerrufen
+    else .bleibt)
 
 /-- § 26 Abs 5: ob eine Inspektion vorher anzukündigen ist. Ausnahme: Gefahr in Verzug oder begründete Annahme, dass die
 Wirksamkeit beeinträchtigt würde. -/
@@ -238,9 +246,12 @@ theorem zertifikat_grenze :
     zertifikatFrist ⟨2017, 4, 28⟩ ⟨2017, 6, 1⟩ = none := by decide +kernel
 
 theorem zertifikat_folgen :
-    nachInspektion .ja = .zertifikat ∧ nachInspektion .nein = .feststellungsbescheid ∧ nachInspektion .offen = .offen ∧
-    zertifikatFolge false true = .zuruecknehmen ∧ zertifikatFolge false false = .zuruecknehmen ∧
-    zertifikatFolge true false = .widerrufen ∧ zertifikatFolge true true = .bleibt := by decide
+    nachInspektion ⟨2026, 1, 1⟩ .ja = some .zertifikat ∧ nachInspektion ⟨2026, 1, 1⟩ .nein = some .feststellungsbescheid ∧
+    nachInspektion ⟨2026, 1, 1⟩ .offen = some .offen ∧ nachInspektion ⟨2017, 4, 28⟩ .ja = none ∧ nachInspektion ⟨2017, 4, 29⟩ .ja = some .zertifikat ∧
+    zertifikatFolge ⟨2026, 1, 1⟩ false true = some .zuruecknehmen ∧ zertifikatFolge ⟨2026, 1, 1⟩ false false = some .zuruecknehmen ∧
+    zertifikatFolge ⟨2026, 1, 1⟩ true false = some .widerrufen ∧ zertifikatFolge ⟨2026, 1, 1⟩ true true = some .bleibt ∧
+    zertifikatFolge ⟨2017, 4, 28⟩ true true = none ∧
+    zertifikatFolge ⟨2017, 4, 29⟩ true true = some .bleibt := by decide
 
 theorem ankuendigung_ausnahmen :
     vorherAnzukuendigen .nein .nein = .ja ∧ vorherAnzukuendigen .ja .nein = .nein ∧ vorherAnzukuendigen .nein .ja = .nein ∧
@@ -274,7 +285,7 @@ theorem untersagung_nach_frist :
     vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ true = .nein ∧
     vorlaeufigeUntersagung false ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ false = .nein := by decide +kernel
 
-theorem widerruf_nur_auf_antrag :
+theorem sperre_widerruf_nur_auf_antrag :
     widerrufPflicht true .nein = .ja ∧ widerrufPflicht true .ja = .nein ∧ widerrufPflicht true .offen = .offen ∧
     widerrufPflicht false .nein = .nein := by decide
 

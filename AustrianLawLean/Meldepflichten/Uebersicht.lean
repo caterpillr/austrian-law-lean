@@ -812,8 +812,8 @@ theorem arbeit_ziviltechniker_wiederaufnahme :
     ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
-/-- Schwerwiegende unerwünschte Reaktion nach der Verwendung von Zellen oder Gewebe: Ärztin oder Zahnarzt meldet an die
-Gewebebank, bei Direktverwendung an die Entnahmeeinrichtung (§ 32 Abs 2 GSG). -/
+/-- Schwerwiegende unerwünschte Reaktion oder ein Qualitäts- oder Sicherheitsmangel im Zusammenhang mit Zellen oder Gewebe:
+Ärztin oder Zahnarzt meldet an die Gewebebank, bei Direktverwendung an die Entnahmeeinrichtung (§ 32 Abs 2 GSG). -/
 theorem arbeit_gewebe_reaktion :
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel

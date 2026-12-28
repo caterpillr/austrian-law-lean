@@ -35,7 +35,9 @@ Normen ‚GSG §19‘ (`Vwgh`), ‚GSG §5‘ und ‚GSG §18‘ (`Justiz`) ohne
 * VwGH Ra 2015/11/0113 (§ 1 Abs 3 Z 1): siehe `GSG/Spende.lean`.
 * VwGH Ro 2016/11/0002, ECLI:AT:VWGH:2017:RO2016110002.J02: Abs 1 (Betrieb) und Abs 2 (Änderung) sind zu unterscheiden.
 * OGH 6 Ob 230/23a, RS0135238 (Eigentum an Stammzellen, § 285 ABGB): betrifft die hier modellierten Bestimmungen nicht.
-* BVwG W127 2349376-1 und W174 2100448-1 (Verfahren zu §§ 22, 27): nur als Treffer gesehen, nicht ausgewertet.
+* BVwG 27. 8. 2026, W127 2349376-1, ECLI:AT:BVWG:2026:W127.2349376.1.00 (Übersiedlung, §§ 22, 27): Der neue Standort braucht eine
+  Bewilligung nach Abs 1 (folgt VwGH Ro 2016/11/0002); siehe `GSG/Aufsicht.lean`.
+* BVwG W174 2100448-1 (Verfahren zu § 22): nur als Treffer gesehen, nicht ausgewertet.
 
 ## Geltungsbeginn
 
