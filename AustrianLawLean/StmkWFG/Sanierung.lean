@@ -56,10 +56,14 @@ genannten Rechtssatz zu § 47 keine Treffer.
   Z 1 bis 8 ist die Eingabe `paragraph5Erfuellt`. Der Höchstbetrag von 2550 Euro.
 * § 21 (Voraussetzungen der Förderung des Ersterwerbs: als erste Eigentumswohnung, Benützungsbewilligung grundsätzlich höchstens drei Jahre
   alt, begünstigt) ist nicht modelliert.
-* @nicht-modelliert 20000948/p24/abs2/satz3: zeitgemäßer Ausstattungsstandard, unbefristete Mietverträge und Vorrang begünstigter Personen.
-* @nicht-modelliert 20000948/p23/abs1/z3: Planung und Ausführung „sollen“ die Bausubstanz schonen; kein Ausschluss.
+* @nicht-modelliert 20000948/p23/z3: Planung und Ausführung „sollen“ die Bausubstanz schonen; kein Ausschluss.
 * @nicht-modelliert 20000948/p24/abs1: Katalog der Sanierungsmaßnahmen („insbesondere“); nur Z 13 (Assanierung) ist gerechnet.
 * @nicht-modelliert 20000948/p47/abs4: Bedingungen der Zusicherung über die Aufgabe der bisherigen Wohnung.
+* @nicht-modelliert 20000948/p23/t1: Einleitungssatz mit „kann“; die Bedingungen stehen in Z 1 und 2.
+* @nicht-modelliert 20000948/p24/abs2/satz2: Einleitung der Ausnahmen.
+* @nicht-modelliert 20000948/p24/abs2/strich2: Nebengebäude bei sonstigen Bauvorhaben.
+* @nicht-modelliert 20000948/p24/abs2/s1: Ausstattungsstandard, unbefristete Mietverträge, Vorrang begünstigter Personen, Verordnung; die Gleichstellung der Maßnahmen für Schwerbehinderte rechnet `umfassend`.
+* @nicht-modelliert 20000948/p49/abs3: entfallen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -146,14 +150,15 @@ inductive Ausnahmemassnahme where
 def dreissigJahre (baubewilligung ansuchen : Datum) : Bool := Datum.le (Datum.plusJahre baubewilligung 30) ansuchen
 
 /-- § 23 Abs 1 Z 1 und 2 letzter Satz: Altersvoraussetzung. `neuerWohnraumImEigenheim` hebt sie auf. `none` vor dem 10. September 2009.
-    @key p23/abs1/z1 -/
+    @key p23/z1 -/
 def alterErfuellt (stichtag baubewilligung ansuchen : Datum) (ausnahme : Option Ausnahmemassnahme) (neuerWohnraumImEigenheim : Bool) :
     Option Bool :=
   if Datum.lt stichtag fassung2009 then none
   else some (ausnahme.isSome || neuerWohnraumImEigenheim || dreissigJahre baubewilligung ansuchen)
 
 /-- § 23 Abs 1 Z 2: Wohnungsgröße nach der Sanierung (Nutzfläche in Quadratdezimetern, damit 30 und 150 m² exakt sind) und baulicher
-    Abschluss. Gilt bei umfassenden Sanierungen und Maßnahmen nach § 24 Abs 1 Z 7, 8 und 12; sonst `ja`. -/
+    Abschluss. Gilt bei umfassenden Sanierungen und Maßnahmen nach § 24 Abs 1 Z 7, 8 und 12; sonst `ja`.
+    @key p23/z2 -/
 def groesseErfuellt (stichtag : Datum) (betroffen neuerWohnraumImEigenheim : Bool) (nutzflaecheDm2 : Nat) (baulichAbgeschlossen : Bool) :
     Option Bool :=
   if Datum.lt stichtag fassung2009 then none
@@ -180,7 +185,8 @@ def ausgeschlossen (stichtag : Datum) (g : Gebaeude) : Option Bool :=
 /-- § 24 Abs 2: umfassende Sanierung. `begruendet` und `gemeindeOderGbv` eröffnen die Unterschreitung der drei Wohnungen; Maßnahmen für
     Schwerbehinderte (mindestens 80 % Erwerbsminderung) sind gleichgestellt. `ueberErhaltung` ist die Wertung „in beträchtlichem Umfang
     über die notwendige Erhaltung hinaus“. `none` vor dem 26. Oktober 2022.
-    @key p24/abs2/satz1 -/
+    @key p24/abs2/satz1
+    @key p24/abs2/strich1 -/
 def umfassend (stichtag : Datum) (ueberErhaltung : Wertung) (wohnungen : Nat) (wohnheim gemeindeOderGbv : Bool) (begruendet : Wertung)
     (erwerbsminderungProzent : Nat) : Option Wertung :=
   if Datum.lt stichtag fassung2022 then none

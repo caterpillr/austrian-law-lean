@@ -51,6 +51,12 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 * @nicht-modelliert 20000948/p52/abs6: Positionen der Mietzinsbildung nach umfassender Sanierung mit dem Kategoriebetrag D.
 * Die Anpassung nach dem Verbraucherpreisindex in Jahren ohne Richtwertanpassung (§ 51 Abs 5 Satz 3) und die Vorgaben des
   Wohnungsgemeinnützigkeitsgesetzes.
+* @nicht-modelliert 20000948/p51/abs1/satz2: Satzteil zum Baurecht (Bauzins).
+* @nicht-modelliert 20000948/p51/abs1/z1: Betrag zur Tilgung und Verzinsung laut Endabrechnung.
+* @nicht-modelliert 20000948/p51/abs1/z4: Rückstellung nach Bedarf.
+* @nicht-modelliert 20000948/p52/abs1: Zulässigkeit von Vereinbarungen ohne eigene Grenze.
+* @nicht-modelliert 20000948/p52/abs4/satz2: Entscheidung des Gerichts.
+* @nicht-modelliert 20000948/p52/abs4/satz3: Verfahrensverweis.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,7 +86,8 @@ def fassungWv : Datum := ⟨1993, 1, 1⟩
 /-! ## Neubauten (§ 51) -/
 
 /-- § 51 Abs 1 gilt nur für Wohnungen, die von Gemeinden, Gemeindeverbänden oder gewerblichen Bauträgern errichtet und nach dem
-    II. Hauptstück gefördert wurden, und nur, „sofern nicht eine andere Höhe in Form einer Förderungsvoraussetzung festgelegt wird“. -/
+    II. Hauptstück gefördert wurden, und nur, „sofern nicht eine andere Höhe in Form einer Förderungsvoraussetzung festgelegt wird“.
+    @key p51/abs1/satz1 -/
 def abs1Anwendbar (errichtetVonGemeindeVerbandOderBautraeger andereHoeheFestgelegt : Bool) : Bool :=
   errichtetVonGemeindeVerbandOderBautraeger && !andereHoeheFestgelegt
 
@@ -133,7 +140,8 @@ def alleMieterGebunden (stichtag : Datum) (m : Massnahme) (allgemeineTeile belas
   else some (decide (m ≠ .sonstige) && allgemeineTeile && belastungNachAufteilung && decide (0 < mietgegenstaende)
     && decide (3 * mietgegenstaende ≤ 4 * zustimmend))
 
-/-- § 52 Abs 4: Eine Erhöhung darf unter Berücksichtigung der Mietzinsreserve das zur Deckung der Kosten Notwendige nicht übersteigen. -/
+/-- § 52 Abs 4: Eine Erhöhung darf unter Berücksichtigung der Mietzinsreserve das zur Deckung der Kosten Notwendige nicht übersteigen.
+    @key p52/abs4/satz1 -/
 def erhoehungZulaessig (stichtag : Datum) (deckungsbedarfCent mietzinsreserveCent erhoehungCent : Nat) : Option Bool :=
   if Datum.lt stichtag fassung1994 then none
   else some (decide (erhoehungCent ≤ deckungsbedarfCent - mietzinsreserveCent))

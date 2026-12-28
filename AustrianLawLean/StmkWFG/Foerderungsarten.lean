@@ -51,6 +51,20 @@ Keine Rechtssätze gefunden. Abgefragt (28. 12. 2026): `ris.py judikatur "Stmk W
 * Die Verordnungen über Art und Ausmaß der Förderungen, die Höhe der Zuschüsse und die besonderen Härtefälle als Begriff (Eingabe).
 * § 10 Abs 3 bis 5 und § 10a (Erhöhungen und Pauschalbeträge ohne Zahl im Gesetz), § 12 (Sicherstellung) und §§ 41, 43 Satz 2.
 * § 16 Abs 1 Sätze 2 und 3 (Löschungsverpflichtung und Sicherstellung).
+* @nicht-modelliert 20000948/p10/abs2: Definition der Nutzfläche.
+* @nicht-modelliert 20000948/p10/abs3: Erhöhung ohne Zahl im Gesetz.
+* @nicht-modelliert 20000948/p10/abs4: Fixbetrag ohne Zahl.
+* @nicht-modelliert 20000948/p10/abs5: Fixbetrag ohne Zahl.
+* @nicht-modelliert 20000948/p10/abs7: Verordnungsermächtigung.
+* @nicht-modelliert 20000948/p11/abs2: Änderungsklausel im Darlehensvertrag.
+* @nicht-modelliert 20000948/p27/abs2: sinngemäße Anwendung der §§ 11 Abs 2, 12, 13.
+* @nicht-modelliert 20000948/p27/abs3: Verordnungsermächtigung.
+* @nicht-modelliert 20000948/p28/abs4: sinngemäße Anwendung bei Eigenmitteln gemeinnütziger Bauvereinigungen.
+* @nicht-modelliert 20000948/p28/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 20000948/p38/abs2: Verweis auf § 5 Abs 3 (Darlehensbedingungen).
+* @nicht-modelliert 20000948/p38/abs4: Verordnungsermächtigung.
+* @nicht-modelliert 20000948/p39a/abs1: Gewährung als Befugnis, Verordnung.
+* @nicht-modelliert 20000948/p42/abs2: sinngemäße Anwendung der §§ 11 Abs 2 und 12, Sicherstellung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
