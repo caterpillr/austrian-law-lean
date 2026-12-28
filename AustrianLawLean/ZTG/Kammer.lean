@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -20,6 +21,11 @@ Zitate (wörtlich, Auszug):
   nicht mehr als 300% […] und 4. 25% für jenen Teil […] der über 300% der monatlichen Höchstbeitragsgrundlage liegt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Das ZTG 2019 gilt seit 1. Juli 2019 (§ 115 Abs 1). § 91 Abs 3 und § 117 Abs 13 lauten in den RIS-Fassungen vom 1. Juli 2019, vom
+27. Juli 2021 und in der geltenden gleich. Die datierten Funktionen (`…Am`) geben für Tage davor `none`.
 
 ## Rechtsprechung
 
@@ -51,6 +57,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZTG.Kammer
 
+open Grundlagen
+
+/-- § 115 Abs 1: Das ZTG 2019 gilt ab dem 1. Juli 2019. -/
+def giltAm (stichtag : Datum) : Bool := !Datum.lt stichtag ⟨2019, 7, 1⟩
+
 /-! ## Bundeskammerumlage (§ 91 Abs 3) -/
 
 /-- § 91 Abs 3: Gewicht in halben Mitgliedern: ausübende zählen zwei, ruhende eines. -/
@@ -64,6 +75,12 @@ def anteil (kostenCent eigenes summe : Nat) : Rat := (kostenCent * eigenes : Nat
 
 /-- Beispiel: 100 000 € bei Gewichten 150 und 50 (Summe 200) ergeben 75 000 €. -/
 theorem anteil_beispiel : anteil 10000000 (gewicht 70 10) (gewicht 70 10 + gewicht 20 10) = 7500000 := by decide +kernel
+
+/-- `anteil` für eine am `stichtag` vorgeschriebene Umlage. -/
+def anteilAm (stichtag : Datum) (kostenCent eigenes summe : Nat) : Option Rat :=
+  if giltAm stichtag then some (anteil kostenCent eigenes summe) else none
+
+example : anteilAm ⟨2019, 6, 30⟩ 100 1 2 = none ∧ anteilAm ⟨2019, 7, 1⟩ 100 1 2 = some 50 := by decide +kernel
 
 /-! ## Pensionssicherungsbeitrag (§ 117 Abs 13) -/
 
@@ -131,5 +148,12 @@ theorem beitrag_stufen :
     beitragCent true 900000 600000 0 = 15000 ∧ beitragCent true 1200000 600000 0 = 45000 ∧
     beitragCent true 1800000 600000 0 = 165000 ∧ beitragCent true 2000000 600000 0 = 215000 ∧
     beitragCent true 900000 600000 750000 = 7500 := by decide +kernel
+
+/-- `beitragCent` für eine am `auszahlung` geleistete Zuwendung. -/
+def beitragCentAm (auszahlung : Datum) (direkteZusage : Bool) (genussCent hbgCent asvgCent : Nat) : Option Nat :=
+  if giltAm auszahlung then some (beitragCent direkteZusage genussCent hbgCent asvgCent) else none
+
+example : beitragCentAm ⟨2019, 6, 30⟩ true 900000 600000 0 = none ∧
+    beitragCentAm ⟨2019, 7, 1⟩ true 900000 600000 0 = some 15000 := by decide +kernel
 
 end AustrianLawLean.ZTG.Kammer

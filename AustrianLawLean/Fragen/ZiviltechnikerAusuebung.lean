@@ -38,7 +38,8 @@ open AustrianLawLean.ZTG.Erloeschen in
 /-- **Frage:** Meine Befugnis ruht. Darf ich trotzdem an einem Architekturwettbewerb teilnehmen? **Antwort:** Ja
     (§ 16 Abs 8 ZTG). Leistungen anbieten oder öffentliche Urkunden errichten dürfen Sie nicht (Abs 7). -/
 theorem frage_ruhend_wettbewerb :
-    imRuhenZulaessig .wettbewerb = true ∧ imRuhenZulaessig .leistung = false ∧ imRuhenZulaessig .urkunde = false := by
+    imRuhenZulaessigAm ⟨2026, 12, 28⟩ .wettbewerb = some true ∧ imRuhenZulaessigAm ⟨2026, 12, 28⟩ .leistung = some false ∧
+    imRuhenZulaessigAm ⟨2026, 12, 28⟩ .urkunde = some false := by
   decide
 
 open AustrianLawLean.ZTG.Erloeschen in
@@ -52,14 +53,15 @@ theorem frage_konkurs :
 open AustrianLawLean.ZTG.Gesellschaft in
 /-- **Frage:** Zwei Ziviltechniker wollen mit einer Ingenieurfirma, die kein Ziviltechniker ist, je zur Hälfte eine
     interdisziplinäre Gesellschaft gründen. Reicht das? **Antwort:** Ja, was die Mehrheit betrifft: Mindestens 50 Prozent der
-    Anteile und Stimmrechte müssen bei Ziviltechnikern mit aufrechter Befugnis liegen (§ 37a Abs 3 ZTG). Die übrigen
+    Anteile und Stimmrechte müssen bei Ziviltechnikern mit aufrechter Befugnis liegen (§ 37a Abs 3 ZTG, in dieser Form seit 28. Juli 2021). Die übrigen
     Voraussetzungen kommen dazu. -/
-theorem frage_haelfte_haelfte : mehrheitErreicht 50 50 = true ∧ mehrheitErreicht 49 51 = false := by decide
+theorem frage_haelfte_haelfte :
+    mehrheitErreicht ⟨2026, 12, 28⟩ 50 50 = some true ∧ mehrheitErreicht ⟨2026, 12, 28⟩ 49 51 = some false := by decide
 
 open AustrianLawLean.ZTG.Gesellschaft in
 /-- **Frage:** Kann unsere Ziviltechniker-GmbH einer Mitarbeiterin Prokura erteilen? **Antwort:** Nein, in der
-    Ziviltechnikergesellschaft kann Prokura nicht wirksam erteilt werden und gibt keine Vertretungsmacht (§ 29 Abs 6 ZTG). -/
-theorem frage_prokura : vertretungsmacht false true = false := by decide
+    Ziviltechnikergesellschaft kann Prokura nicht wirksam erteilt werden und gibt keine Vertretungsmacht (§ 29 Abs 6 ZTG, seit 28. Juli 2021). -/
+theorem frage_prokura : vertretungsmacht ⟨2026, 12, 28⟩ false true = some false := by decide
 
 open AustrianLawLean.ZTG.Disziplinar in
 /-- **Frage:** Ein Disziplinarvergehen ist am 10. März 2021 beendet worden, das Verfahren läuft seit 2025. Kann am 11. März 2026
@@ -72,14 +74,14 @@ open AustrianLawLean.ZTG.Disziplinar in
     für den Verlust. Bedingte Nachsicht kommt nur bei Geldstrafe und Untersagung der Befugnisausübung in Betracht, mit höchstens drei
     Jahren Probezeit; ob sie gewährt wird, richtet sich nach den Kriterien des § 43 Abs 1 StGB (§ 95 Abs 2 ZTG). -/
 theorem frage_bedingt :
-    nachsicht .verlust 12 = .nein ∧ nachsicht (.geld 500000) 36 = .offen ∧
-    nachsicht (.untersagung 12) 37 = .nein := by decide
+    nachsichtAm ⟨2026, 5, 4⟩ .verlust 12 = some .nein ∧ nachsichtAm ⟨2026, 5, 4⟩ (.geld 500000) 36 = some .offen ∧
+    nachsichtAm ⟨2026, 5, 4⟩ (.untersagung 12) 37 = some .nein := by decide
 
 open AustrianLawLean.ZTG.Kammer in
 /-- **Frage:** Ich bekomme eine Zuwendung zur Altersversorgung von 9 000 Euro im Monat aus einer direkten Leistungszusage, ohne ASVG-Anteil; die Höchstbeitragsgrundlage ist in diesem
     Beispiel 6 000 Euro. Wie hoch ist der Pensionssicherungsbeitrag? **Antwort:** Offen für den echten Betrag, denn die
     Höchstbeitragsgrundlage ist eine Eingabe; im Beispiel sind es 150 Euro (5 Prozent auf die 3 000 Euro darüber,
     § 117 Abs 13 ZTG). -/
-theorem frage_pensionssicherung : beitragCent true 900000 600000 0 = 15000 := by decide +kernel
+theorem frage_pensionssicherung : beitragCentAm ⟨2026, 12, 1⟩ true 900000 600000 0 = some 15000 := by decide +kernel
 
 end AustrianLawLean.Fragen.ZiviltechnikerAusuebung

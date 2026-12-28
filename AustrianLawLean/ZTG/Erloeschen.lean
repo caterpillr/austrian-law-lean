@@ -23,6 +23,12 @@ Zitate (wörtlich, Auszug):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das ZTG 2019 gilt seit 1. Juli 2019 (§ 115 Abs 1). § 16 lautet in den RIS-Fassungen vom 1. Juli 2019, vom 27. Juli 2021 und in der
+geltenden gleich. Die datierten Funktionen (`…Am`) geben für Ereignisse vor dem 1. Juli 2019 `none`; die Regeln ohne Datum beschreiben
+den Text.
+
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 auf der RIS-Website: VwGH zu „ZTG 2019“, „ZTG 2019 § 12“ und „ZTG 1993“, VfGH und Justiz zu „ZTG 2019“: je
@@ -58,6 +64,9 @@ namespace AustrianLawLean.ZTG.Erloeschen
 
 open Grundlagen
 open Grundlagen.Wertung
+
+/-- § 115 Abs 1: Das ZTG 2019 gilt ab dem 1. Juli 2019. -/
+def giltAm (stichtag : Datum) : Bool := !Datum.lt stichtag ⟨2019, 7, 1⟩
 
 /-! ## Verzicht (§ 16 Abs 1 Z 1, Abs 10) -/
 
@@ -245,5 +254,25 @@ theorem ruhen_wettbewerb (t : Taetigkeit) : imRuhenZulaessig t = true ↔ t = .w
   cases t <;> simp [imRuhenZulaessig]
 
 example : imRuhenZulaessig .wettbewerb = true := (ruhen_wettbewerb _).2 rfl
+
+/-! ## Datiert -/
+
+/-- § 16 Abs 1 für ein Ereignis am `tag` (Einlangen, Rechtskraft, Eröffnung, Tod). -/
+def erlischtAm (tag : Datum) (g : Grund) : Option Wertung := if giltAm tag then some (erlischt g) else none
+
+/-- § 16 Abs 2 für eine am `tag` festgestellte Lage. -/
+def abzuerkennenAm (tag : Datum) (l : Aberkennungslage) : Option Bool :=
+  if giltAm tag then some (abzuerkennen l) else none
+
+/-- § 16 Abs 7 und 8 am Tag `tag`. -/
+def imRuhenZulaessigAm (tag : Datum) (t : Taetigkeit) : Option Bool :=
+  if giltAm tag then some (imRuhenZulaessig t) else none
+
+/-- Der Tag vor dem Inkrafttreten und der erste Tag. -/
+example : erlischtAm ⟨2019, 6, 30⟩ .tod = none ∧ erlischtAm ⟨2019, 7, 1⟩ .tod = some .ja ∧
+    abzuerkennenAm ⟨2019, 6, 30⟩ ⟨true, false, false, false⟩ = none ∧
+    abzuerkennenAm ⟨2019, 7, 1⟩ ⟨true, false, false, false⟩ = some true ∧
+    imRuhenZulaessigAm ⟨2019, 6, 30⟩ .wettbewerb = none ∧ imRuhenZulaessigAm ⟨2019, 7, 1⟩ .wettbewerb = some true := by
+  decide
 
 end AustrianLawLean.ZTG.Erloeschen
