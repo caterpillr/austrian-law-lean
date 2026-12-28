@@ -30,20 +30,22 @@ geltenden Fassung ab. Die Übergangsbestimmungen (§§ 52 und 53: alte Konzessio
 
 ## Rechtsprechung
 
-Die Normsuche im RIS (`KflG 1999 §32b`, `§39` bis `§42`; VwGH, 28. 12. 2026) fand keinen Rechtssatz. Eine Wortsuche mit „§ 39“ liefert Entscheidungen, deren Aussagen hier nicht verwendet sind.
+Die Normsuche im RIS (`KflG 1999 §32b`, `§39` bis `§42`; VwGH, 28. 12. 2026) fand keinen Rechtssatz. Eine Wortsuche mit ‚§ 39‘ liefert Entscheidungen; ihre Texte sind nicht gelesen, ihre Aussagen hier nicht verwendet.
 
 ## Annahmen (Lesart)
 
 * **Drei Monate (§ 40 Abs 3):** „länger als drei Monate“: Am Tag drei Monate nach der letzten Überprüfung noch nicht länger, am Tag danach länger. Eine Verschiebung des Endes (Wochenende) gibt es nicht: Es ist ein bloßer
   Zeitablauf vor der Inbetriebnahme (Gegenlesart: § 903 ABGB).
 * **Drei Monate (§ 32b Abs 2):** Ob sich das Ende auf den nächsten Werktag verschiebt, ist offen (`Ende.offen`).
+* **„zu keiner Einigung gekommen“ (§ 32b Abs 2):** gelesen als ‚die Einigung ist gescheitert‘ (Eingabe `einigungGescheitert`). Gegenlesart: Schon das bloße Fehlen einer Einigung genügt; dann liefe die Alternative mit den
+  drei Monaten leer.
 * **Ende Februar (§ 42 Abs 3):** Ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt, ist offen (`endeAvgOderArt5`).
 * **§ 41 Abs 2 Z 2:** „die Voraussetzungen des Abs. 3“ wird auf Abs 3 Z 2 bezogen (den Fall des Abs 2).
 
 ## Befunde
 
 * **40 Fahrzeuge reichen noch nicht (`leiter_ab_41_fahrzeugen`):** Ohne Anordnung ist ein Leiter des Betriebsdienstes erst bei mehr als 40 regelmäßig verwendeten Fahrzeugen zu bestellen.
-* **Der Unternehmer haftet nur für Strafen der Beschäftigten in den genannten Rollen (`haftung_nur_lenker_und_verkehrsleiter`).**
+* **§ 47 Abs 8 nennt nur Lenker und Verkehrsleiter (`haftung_nur_lenker_und_verkehrsleiter`):** Über andere Personen sagt Abs 8 nichts; eine Haftung aus anderen Vorschriften (etwa § 9 Abs 7 VStG) ist nicht geprüft.
 * **Ein Taxi ist nur ausnahmsweise Linienfahrzeug (`taxi_nur_mit_bewilligung`).**
 
 ## Spannungen
@@ -55,6 +57,7 @@ Die Normsuche im RIS (`KflG 1999 §32b`, `§39` bis `§42`; VwGH, 28. 12. 2026) 
 ## Nicht modelliert
 
 * § 39 Abs 1, 3 und 4 (Beschaffenheit, Anhänger, Fahrzielanzeige), § 43 (Fahrdienst), § 44 (Befolgung der Beförderungsbedingungen).
+* § 42 Abs 2 (Durchschrift der Verkehrsunfallsanzeige).
 * § 40 Abs 2 (Wagenbuch), § 41 Abs 4 und 5 (Genehmigung, Bereichsleiter), § 32b Abs 1 und 3 bis 7 (Verfahren).
 * § 47 Abs 1, 3, 5, 9 und 10: Modul `AustrianLawLean.KflG.Betrieb`; Abs 6, 7 und 11.
 
@@ -170,8 +173,8 @@ example : leiterZuBestellen false 40 false = false ∧ leiterZuBestellen false 4
 inductive Ereignis where
   /-- Z 1: Unfall im Linienbetrieb. -/
   | unfall (getoetetOderSchwerVerletzt : Bool) (besondereBedeutung : Wertung)
-  /-- Z 2: Betriebsstörung mit Dauer in Stunden. -/
-  | stoerung (stunden : Nat) (besondereBedeutung : Wertung)
+  /-- Z 2: Betriebsstörung mit Dauer in Minuten. -/
+  | stoerung (minuten : Nat) (besondereBedeutung : Wertung)
   /-- Z 3: sonstiges Betriebsvorkommnis. -/
   | vorkommnis (besondereBedeutung : Wertung)
   /-- Z 4: sonstiger Umstand hinsichtlich bedienter Haltestellen. -/
@@ -183,7 +186,7 @@ inductive Ereignis where
 /-- § 42 Abs 1 KflG: Ist das Ereignis der Aufsichtsbehörde anzuzeigen? Ein Unfall oder eine Störung, die Z 1 oder Z 2 nicht erreicht, kann nach Z 3 („besondere Bedeutung“) anzuzeigen sein. -/
 def anzuzeigen : Ereignis → Wertung
   | .unfall s w => Wertung.oder (Wertung.ofBool s) w
-  | .stoerung h w => Wertung.oder (Wertung.ofBool (decide (24 < h))) w
+  | .stoerung m w => Wertung.oder (Wertung.ofBool (decide (24 * 60 < m))) w
   | .vorkommnis w => w
   | .haltestelle w => w
   | .miete k => Wertung.ofBool k
@@ -202,25 +205,27 @@ theorem jahresmeldung_grenzen :
     jahresmeldungRechtzeitig 2027 ⟨2028, 2, 29⟩ = some .ja ∧ jahresmeldungRechtzeitig 2027 ⟨2028, 3, 1⟩ = some .nein ∧
     jahresmeldungRechtzeitig 2024 ⟨2025, 2, 1⟩ = none := by decide +kernel
 
-example : anzuzeigen (.stoerung 24 .nein) = .nein ∧ anzuzeigen (.stoerung 25 .nein) = .ja ∧ anzuzeigen (.stoerung 24 .offen) = .offen ∧ anzuzeigen (.unfall true .nein) = .ja ∧ anzuzeigen (.unfall false .nein) = .nein ∧
+example : anzuzeigen (.stoerung 1440 .nein) = .nein ∧ anzuzeigen (.stoerung 1441 .nein) = .ja ∧ anzuzeigen (.stoerung 1440 .offen) = .offen ∧ anzuzeigen (.unfall true .nein) = .ja ∧ anzuzeigen (.unfall false .nein) = .nein ∧
     anzuzeigen (.vorkommnis .offen) = .offen ∧ anzuzeigen (.miete false) = .nein := by decide
 
 /-! ## Beschwerde an die Agentur (§ 32b Abs 2) -/
 
-/-- § 32b Abs 2 KflG: Kann die Beschwerde am Tag `tag` eingebracht werden? `befasst`: der Fahrgast hat den Berechtigungsinhaber befasst; `einigungGescheitert`: es ist zu keiner Einigung gekommen;
+/-- § 32b Abs 1 und 2 KflG: Kann die Beschwerde am Tag `tag` eingebracht werden? `verstossGegenVO181`: die Beschwerde wird wegen eines behaupteten Verstoßes gegen ein Ge- oder Verbot der VO (EU)
+Nr. 181/2011 geführt (Abs 1); `befasst`: der Fahrgast hat den Berechtigungsinhaber befasst; `einigungGescheitert`: es ist zu keiner Einigung gekommen;
 `eingang`: Tag des Eingangs der Beschwerde; `beantwortet`: es liegt eine endgültige Beantwortung vor. Nach Ablauf der drei Monate ohne Antwort ist sie zulässig. -/
-def beschwerdeZulaessig (befasst einigungGescheitert beantwortet : Bool) (eingang tag : Datum) : Option Wertung :=
+def beschwerdeZulaessig (verstossGegenVO181 : Wertung) (befasst einigungGescheitert beantwortet : Bool) (eingang tag : Datum) : Option Wertung :=
   if !(Datum.le ⟨2015, 5, 28⟩ eingang) || Datum.lt tag ⟨2000, 1, 1⟩ then none else
   let t := Datum.toTag (eingang.plusMonate 3)
   let ende := Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet
-  some (Wertung.und (Wertung.ofBool befasst) (Wertung.oder (Wertung.ofBool einigungGescheitert) (Wertung.und (Wertung.ofBool (!beantwortet)) (ende.rechtzeitig (Datum.toTag tag)).nicht)))
+  some (Wertung.und verstossGegenVO181 (Wertung.und (Wertung.ofBool befasst) (Wertung.oder (Wertung.ofBool einigungGescheitert) (Wertung.und (Wertung.ofBool (!beantwortet)) (ende.rechtzeitig (Datum.toTag tag)).nicht))))
 
-/-- Eingang am 10. März 2026: Am 10. Juni ist die Frist noch offen, am 11. Juni darf man sich beschweren. Ohne Befassung des Unternehmens nie. Vor der Fassung `none`. -/
+/-- Eingang am 10. März 2026: Am 10. Juni ist die Frist noch offen, am 11. Juni darf man sich beschweren. Ohne Befassung des Unternehmens oder ohne behaupteten Verstoß gegen die Verordnung nie. Vor der Fassung `none`. -/
 theorem beschwerde_grenzen :
-    beschwerdeZulaessig true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .nein ∧ beschwerdeZulaessig true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja ∧
-    beschwerdeZulaessig true true true ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ = some .ja ∧ beschwerdeZulaessig true false true ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
-    beschwerdeZulaessig false true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
-    beschwerdeZulaessig true true false ⟨2015, 5, 27⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
+    beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .nein ∧ beschwerdeZulaessig .ja true false false ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .ja ∧
+    beschwerdeZulaessig .ja true true true ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ = some .ja ∧ beschwerdeZulaessig .ja true false true ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    beschwerdeZulaessig .ja false true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    beschwerdeZulaessig .nein true true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .nein ∧ beschwerdeZulaessig .offen true true false ⟨2026, 3, 10⟩ ⟨2026, 9, 1⟩ = some .offen ∧
+    beschwerdeZulaessig .ja true true false ⟨2015, 5, 27⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
 
 /-! ## Strafrahmen und Haftung (§ 47 Abs 2, 4 und 8) -/
 
@@ -256,7 +261,7 @@ def haftungUnternehmer (stichtag : Datum) (r : Rolle) (vomUnternehmerBeschaeftig
     | .andere => none
     | .lenker | .verkehrsleiter => if vomUnternehmerBeschaeftigt then some true else none
 
-/-- Die Haftung nach Abs 8 trifft nur beschäftigte Lenker und Verkehrsleiter. -/
+/-- Ein „ja“ gibt das Modell nach Abs 8 nur für beschäftigte Lenker und Verkehrsleiter. -/
 theorem haftung_nur_lenker_und_verkehrsleiter (t : Datum) (r : Rolle) (b : Bool) (h : haftungUnternehmer t r b = some true) : r ≠ .andere ∧ b = true := by
   unfold haftungUnternehmer at h
   split at h

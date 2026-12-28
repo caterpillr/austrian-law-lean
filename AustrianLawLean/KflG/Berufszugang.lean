@@ -77,9 +77,9 @@ def liegenVor (stichtag : Datum) (v : Voraussetzungen) : Option Wertung :=
   if !(Datum.le fassungAb stichtag) then none
   else some (Wertung.und v.zuverlaessigkeit (Wertung.und v.finanzielleLeistungsfaehigkeit (Wertung.und v.fachlicheEignung v.niederlassungImInland)))
 
-/-- § 8 Abs 3 KflG: Muss die Behörde die Genehmigung entziehen und die Berechtigung widerrufen? Nur nach angemessenen Fristsetzungen. -/
-def zuEntziehen (stichtag : Datum) (v : Voraussetzungen) (angemesseneFristenGesetzt : Bool) : Option Wertung :=
-  (liegenVor stichtag v).map fun w => Wertung.und w.nicht (Wertung.ofBool angemesseneFristenGesetzt)
+/-- § 8 Abs 3 KflG: Muss die Behörde die Genehmigung entziehen und die Berechtigung widerrufen? `fristenFruchtlosAbgelaufen`: Angemessene Fristen zur Behebung wurden gesetzt, sind abgelaufen, und der Zustand besteht weiter. -/
+def zuEntziehen (stichtag : Datum) (v : Voraussetzungen) (fristenFruchtlosAbgelaufen : Bool) : Option Wertung :=
+  (liegenVor stichtag v).map fun w => Wertung.und w.nicht (Wertung.ofBool fristenFruchtlosAbgelaufen)
 
 /-- § 8 Abs 2 KflG: Ist am Tag `tag` die nächste Überprüfung schon überfällig? Eine Überprüfung im Rahmen der Gemeinschaftslizenz zählt. -/
 def ueberpruefungUeberfaellig (letzteUeberpruefung tag : Datum) : Option Bool :=
@@ -111,6 +111,7 @@ example : ueberpruefungUeberfaellig ⟨2021, 3, 10⟩ ⟨2026, 3, 10⟩ = some f
 /-- Die Tatsachen, die § 9 Abs 2 nennt. -/
 structure Vorgeschichte where
   freiheitsstrafeMonate : Nat
+  /-- Tage über die vollen Monate hinaus, höchstens 30. -/
   freiheitsstrafeRestTage : Nat
   tagessaetze : Nat
   getilgt : Bool
@@ -202,14 +203,16 @@ Beide Bestimmungen gelten in dieser Fassung seit 14. Februar 2013 (`fassungAb`).
 def seit {α : Type} (beginn stichtag : Datum) (ergebnis : α) : Option α :=
   if Datum.le beginn stichtag then some ergebnis else none
 
-/-- § 9 Abs 2 KflG am Stichtag. -/
-def zuverlaessigAm (stichtag : Datum) (v : Vorgeschichte) : Option Wertung := seit fassungAb stichtag (zuverlaessig v)
+/-- § 9 Abs 2 KflG am Stichtag. `none` auch bei mehr als 30 Resttagen: Die Strafe ist dann in Monaten und Tagen anzugeben. -/
+def zuverlaessigAm (stichtag : Datum) (v : Vorgeschichte) : Option Wertung :=
+  if decide (30 < v.freiheitsstrafeRestTage) then none else seit fassungAb stichtag (zuverlaessig v)
 
 /-- § 10a Abs 1 Satz 1 KflG am Stichtag. -/
 def verkehrsleiterNoetigAm (stichtag : Datum) (natuerlichePerson selbstFachlichGeeignet : Bool) : Option Bool :=
   seit fassungAb stichtag (verkehrsleiterNoetig natuerlichePerson selbstFachlichGeeignet)
 
 example : zuverlaessigAm ⟨2013, 2, 13⟩ musterUnbescholten = none ∧ zuverlaessigAm ⟨2013, 2, 14⟩ musterUnbescholten = some .offen := by decide
+example : zuverlaessigAm ⟨2026, 3, 1⟩ { musterUnbescholten with freiheitsstrafeRestTage := 100 } = none := by decide
 example : verkehrsleiterNoetigAm ⟨2013, 2, 13⟩ false true = none ∧ verkehrsleiterNoetigAm ⟨2013, 2, 14⟩ false true = some true := by decide
 
 /- Anwendungen der allgemeinen Sätze. -/
