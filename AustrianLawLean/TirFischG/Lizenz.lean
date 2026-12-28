@@ -40,6 +40,8 @@ Zu §§ 29 und 30 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 * Die Frist von zwei Jahren beginnt mit der Erteilung; den Beginn nennt § 30 Abs 5 nicht.
 * Die höchstzulässige Zahl legt eine Verordnung je Revier fest (§ 29 Abs 5); sie ist Eingabe.
 
+* Die Funktionen ohne Datum (etwa `erteilbar`) beschreiben nur das geltende Recht.
+
 ## Nicht modelliert
 
 * § 29 Abs 1 Satz 2 (wer erteilt), Abs 5 (Verordnung); § 30 Abs 1 Satz 2 (Formblätter), Abs 6 und 7 (Verband, Verordnung).

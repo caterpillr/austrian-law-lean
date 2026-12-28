@@ -17,7 +17,7 @@ namespace AustrianLawLean.Fragen.FischereiTirol
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.TirFischG
 
-/-- **Frage:** Ich hatte 2025 eine Tiroler Fischerkarte und fische am 2. Jänner 2026, bevor ich den neuen Mitgliedsbeitrag
+/-- **Frage:** Ich hatte 2025 eine Tiroler Fischerkarte und fische am 2. Jänner 2026 in Tirol, bevor ich den neuen Mitgliedsbeitrag
 eingezahlt habe. Gilt die alte Karte noch? **Antwort:** Nein. Die Karte des abgelaufenen Jahres gilt für das neue erst ab der
 Einzahlung des Beitrags, wenn dieser bis 30. April einlangt (§ 15 Abs 2). -/
 theorem frage_tirol_karte_vor_einzahlung :

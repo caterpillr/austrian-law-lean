@@ -33,8 +33,10 @@ modelliert.
 
 ## Rechtsprechung
 
-Zu diesen Paragraphen ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfragen am 28. Dezember 2026: VwGH, LVwG,
-Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
+Zu den hier modellierten Regeln ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfragen am 28. Dezember 2026: VwGH,
+LVwG, Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘). Zu § 52 gibt es nur LVwG Tirol 4. 12. 2025,
+LVwG-2025/34/3092-3 (Parteistellung des Fischereirevierausschusses im wasserrechtlichen Verfahren, verneint); die Parteistellung
+ist hier nicht modelliert.
 
 ## Befunde
 
@@ -173,16 +175,6 @@ example : disziplinarBeschluss true false true 2 1 0 = none := by decide
 
 /-! ## § 55: Disziplinarrecht -/
 
-/-- Nur § 55 Abs 1 (die Verjährung des Abs 5 prüft `dreiJahresFristOffen`): keine Disziplinarstrafe, wenn die rechtskräftige Strafe die Standeswidrigkeit schon angemessen sanktioniert. -/
-def disziplinarstrafeZulaessig (standeswidrig : Wertung) (strafbarUndBestraft : Bool) (angemessenSanktioniert : Wertung) :
-    Wertung :=
-  if strafbarUndBestraft then standeswidrig.und angemessenSanktioniert.nicht else standeswidrig
-
-example : disziplinarstrafeZulaessig ja true ja = nein := by decide
-example : disziplinarstrafeZulaessig ja true nein = ja := by decide
-example : disziplinarstrafeZulaessig ja false ja = ja := by decide
-example : disziplinarstrafeZulaessig offen true ja = nein := by decide
-
 inductive Disziplinarstrafe where
   | verweis
   | geldstrafe (cent : Nat)
@@ -212,14 +204,31 @@ example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 15⟩ 10 = some fals
 example : dreiJahresFristOffen ⟨2019, 5, 4⟩ ⟨2021, 5, 4⟩ 0 = none := by decide +kernel
 example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨1999, 5, 4⟩ 0 = none := by decide +kernel
 
+
+/-- § 55 Abs 1 und 5: keine Disziplinarstrafe nach Ablauf von drei Jahren seit der Tat (`dreiJahresFristOffen`) und nicht, wenn
+die rechtskräftige Strafe die Standeswidrigkeit schon angemessen sanktioniert. `none` bei Taten vor 2021. -/
+def disziplinarstrafeZulaessig (tat tag : Datum) (tageVorGericht : Nat) (standeswidrig : Wertung) (strafbarUndBestraft : Bool)
+    (angemessenSanktioniert : Wertung) : Option Wertung :=
+  (dreiJahresFristOffen tat tag tageVorGericht).map fun offenNoch =>
+    if !offenNoch then nein
+    else if strafbarUndBestraft then standeswidrig.und angemessenSanktioniert.nicht else standeswidrig
+
+example : disziplinarstrafeZulaessig ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 ja true ja = some nein := by decide +kernel
+example : disziplinarstrafeZulaessig ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 ja true nein = some ja := by decide +kernel
+example : disziplinarstrafeZulaessig ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 ja false ja = some ja := by decide +kernel
+example : disziplinarstrafeZulaessig ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 offen true ja = some nein := by decide +kernel
+example : disziplinarstrafeZulaessig ⟨2023, 5, 4⟩ ⟨2026, 5, 5⟩ 0 ja false ja = some nein := by decide +kernel
+example : disziplinarstrafeZulaessig ⟨2015, 5, 4⟩ ⟨2016, 5, 5⟩ 0 ja false ja = none := by decide +kernel
+
 /-! ## § 56, § 59: Amtsdauer, Verzicht, Wahlprüfung -/
 
 /-- § 56 Abs 1: fünf Jahre; ist nicht rechtzeitig gewählt, führen die Bisherigen die Geschäfte weiter. Das Ende des Amts
 durch Verlust der Mitgliedschaft, Verzicht, Tod oder Enthebung (Abs 2) ist nicht berücksichtigt. -/
 def imAmt (amtsantritt tag : Datum) (nachfolgerGewaehlt : Bool) : Bool :=
-  Datum.lt tag (amtsantritt.plusJahre 5) || !nachfolgerGewaehlt
+  Datum.le amtsantritt tag && (Datum.lt tag (amtsantritt.plusJahre 5) || !nachfolgerGewaehlt)
 
 example : imAmt ⟨2021, 3, 1⟩ ⟨2026, 2, 28⟩ true = true := by decide +kernel
+example : imAmt ⟨2021, 3, 1⟩ ⟨2021, 2, 28⟩ false = false := by decide +kernel
 example : imAmt ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ true = false := by decide +kernel
 example : imAmt ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ false = true := by decide +kernel
 

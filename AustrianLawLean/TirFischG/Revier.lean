@@ -55,6 +55,8 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
 * **Anzeigefristen:** Ob § 33 Abs 2 AVG die Anzeigefristen dieses Gesetzes verschiebt, ist offen (`fristGewahrt`): bis zum
   rechnerischen Ende `ja`, danach bis zum nächsten Werktag `offen`. Die Monatsfrist endet am Tag mit derselben Zahl
   (§ 32 Abs 2 AVG, fehlt er, am Monatsletzten).
+* **Tag des Eingangs:** `eingang` ist der Tag, der für die Frist zählt. Gilt § 33 Abs 3 AVG (der Postlauf zählt nicht), ist das
+  der Aufgabetag; ob er bei den Anzeigen, Vorlagen und Meldungen dieses Gesetzes gilt, entscheidet das Modell nicht.
 * **§ 9 Abs 2 lit a:** Die Volljährigkeit beginnt am 18. Geburtstag (§ 21 Abs 2 ABGB, § 903 Satz 1 ABGB).
 * **§ 9 meint die Ausübung der Fischerei** (§ 2 Abs 12), nicht den Fischfang mit Lizenz (§ 2 Abs 13, § 28).
 
@@ -142,7 +144,8 @@ example : einbeziehungPflicht true false false ja = nein := by decide
 
 example : einbeziehungPflicht false false true ja = nein := by decide
 
-/-- § 5 Abs 1 und § 6 Abs 1 schließen sich beim selben Fischwasser aus (Personenfrage); § 6 Abs 2 gilt daneben. -/
+/-- § 5 Abs 1 und § 6 Abs 1 schließen sich beim selben Fischwasser aus (Personenfrage); § 6 Abs 2 gilt daneben. Ausgewiesen: der
+Ausschluss steckt schon im gemeinsamen Parameter. -/
 theorem eigen_oder_gemeinschaft (a : Bool) (t u : Wertung) (verschieden : Bool) :
     eigenrevierFestzulegen a (!verschieden) t = ja → gemeinschaftsrevierFestzulegen verschieden u = nein := by
   cases a <;> cases verschieden <;> cases t <;> simp [eigenrevierFestzulegen, gemeinschaftsrevierFestzulegen]
