@@ -2234,6 +2234,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeAufsicht
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
+import AustrianLawLean.Fragen.GemeindedienstSbgPflichten
 import AustrianLawLean.Fragen.GemeindedienstStmkAufnahme
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
 import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
@@ -4701,9 +4702,13 @@ import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.SbgGVBG.Mehrdienst
+import AustrianLawLean.SbgGVBG.Pflichten
 import AustrianLawLean.SbgGVBG.Teilzeit
 import AustrianLawLean.SbgGVBG.Urlaub
 import AustrianLawLean.SbgGVBG.Verbrauch
+import AustrianLawLean.SbgGVBG.Wohnung
+import AustrianLawLean.SbgGVBG.Zulagen
 import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag

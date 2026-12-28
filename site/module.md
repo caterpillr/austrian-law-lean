@@ -3897,9 +3897,13 @@
 | [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
 | [`SbgGVBG/Freistellung.lean`](AustrianLawLean/SbgGVBG/Freistellung.lean) | §§ 49, 50, 51, 52a, 55, 55a, 55b, 56 Gem-VBG (Salzburg) | `sbg_vorrueckung_voll`, `sbg_begleitung_bis_vierzehn` |
+| [`SbgGVBG/Mehrdienst.lean`](AustrianLawLean/SbgGVBG/Mehrdienst.lean) | §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `sonntag_nie_freizeit`, `alte_stunden` |
+| [`SbgGVBG/Pflichten.lean`](AustrianLawLean/SbgGVBG/Pflichten.lean) | §§ 16, 16a, 19, 22, 23, 26 Gem-VBG (Salzburg) | `schutz_geht_vor`, `drei_befristungen_nie` |
 | [`SbgGVBG/Teilzeit.lean`](AustrianLawLean/SbgGVBG/Teilzeit.lean) | §§ 24, 27a, 37a, 53 Gem-VBG (Salzburg) | `sbg_meldung_ohne_schwelle`, `sbg_kind_bis_dreissig` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |
 | [`SbgGVBG/Verbrauch.lean`](AustrianLawLean/SbgGVBG/Verbrauch.lean) | §§ 27 Abs 3, 41 Abs 2, 42, 44, 45, 46 Gem-VBG (Salzburg) | `sbg_anordnung_grenze`, `sbg_erkrankung_grenze` |
+| [`SbgGVBG/Wohnung.lean`](AustrianLawLean/SbgGVBG/Wohnung.lean) | §§ 109, 110, 111 Gem-VBG (Salzburg) | `ende_ohne_pension_zwingend`, `garage_doppelter_stellplatz` |
+| [`SbgGVBG/Zulagen.lean`](AustrianLawLean/SbgGVBG/Zulagen.lean) | §§ 74, 108 Gem-VBG (Salzburg) | `eigene_einkuenfte_schliessen_aus`, `spaet_nie_vor_meldung` |
 | [`SbgGVG/Genehmigung.lean`](AustrianLawLean/SbgGVG/Genehmigung.lean) | §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt` |
 | [`SbgGWO/Wahlrecht.lean`](AustrianLawLean/SbgGWO/Wahlrecht.lean) | §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze` |
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
