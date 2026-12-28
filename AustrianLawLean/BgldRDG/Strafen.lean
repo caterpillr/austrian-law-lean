@@ -54,7 +54,7 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 20 Bgld. RettungsG 2024
   im örtlichen Rettungsdienst, aber nur, soweit ‚nichts anderes bestimmt ist‘. Das Modell bildet die Zuständigkeit nicht ab.
 * Die Verwendung des Erlöses (§ 20 Abs 4): Geldstrafen fließen der Gemeinde zu, in deren Gebiet die Tat begangen wurde.
 * Die Verjährung (VStG § 31 Abs 1, ein Jahr) und die Konkurrenz mehrerer Übertretungen (VStG § 22 Abs 2).
-* Die Verpflichtungen selbst (§§ 15 und 16): sie stehen hier nur als Tatbestandsmerkmal.
+* Die Verpflichtungen selbst (§§ 15 und 16): sie stehen hier nur als Tatbestandsmerkmal (Inhalt: `BgldRDG.Pflichten`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
