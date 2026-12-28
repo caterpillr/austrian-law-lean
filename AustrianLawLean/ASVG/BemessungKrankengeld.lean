@@ -153,6 +153,12 @@ lässt das offen).
 * Übergangsrecht bei Gesetzesänderung (RS0013298: für die Höhe gilt ab der Änderung neues Recht).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht zugeordnete Stellen
+
+* @nicht-modelliert 10008147/p125/abs1/satz3: Kollektive Lohnerhöhungen stecken im eingegebenen Verdienst.
+* @nicht-modelliert 10008147/p125/abs2: Ermächtigung an die Satzung zu anderen Beitragszeiträumen.
+* @nicht-modelliert 10008147/p125/abs3/satz2: Anmerkung der RIS-Redaktion (Abs 4 und 5 aufgehoben), kein Gesetzestext.
 -/
 
 -- Modultabelle: § 125 ASVG, § 44 Abs 2, § 45 Abs 1, OGH RS0134938, RS0135219 (Spannung: Sonderzahlungen), Satzung ÖGK § 21 Abs 2 | `ueber_hoechstgrundlage_gleich`, `tagessatz_le_60_prozent_hbg`, `hoechstes_krankengeld_2026`, `rechtsprechung_le_wortlaut`, `wortlaut_ne_rechtsprechung`, `zuschlag_gedeckelt`
@@ -176,7 +182,8 @@ def monatGekappt (hbgTag verdienst : Nat) : Nat := min verdienst (30 * hbgTag)
     des vollen Entgeltanspruchs voranging (`vorher`, jüngster Monat zuerst); fehlt er, der laufende
     Beitragszeitraum. Freie Dienstnehmer: Durchschnitt der drei letzten Beitragszeiträume
     (abgerundet; bei weniger als drei vorhandenen der vorhandenen). Jeder Monat ist bei der
-    Höchstbeitragsgrundlage gekappt. -/
+    Höchstbeitragsgrundlage gekappt.
+    @key 10008147/p125/abs1/satz2 -/
 def basisMonat (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend : Nat) : Nat :=
   match art with
   | .dienstnehmer =>
@@ -205,7 +212,8 @@ def satzBisFebruar2026 : Satz := ⟨17, 100⟩
 def satzAbMaerz2026 : Satz := ⟨1, 6⟩
 
 /-- § 125 Abs 3 mit § 21 Abs 2 Satzung ÖGK: Erhöhung um den Satz (abgerundet), der Zuschlag höchstens ein
-    Sechstel der täglichen Höchstbeitragsgrundlage `hbgTag` (abgerundet). -/
+    Sechstel der täglichen Höchstbeitragsgrundlage `hbgTag` (abgerundet).
+    @key 10008147/p125/abs3/satz1 -/
 def mitZuschlag (hbgTag bgl : Nat) (satz : Satz) : Nat :=
   bgl + min (bgl * satz.zaehler / satz.nenner) (hbgTag / 6)
 

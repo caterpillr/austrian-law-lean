@@ -108,11 +108,11 @@ und für die des § 16 Abs 2a und 2b.
     @key 10008147/p124/abs1/satz2 -/
 def ohneWartezeit (abs2MitNiedrigerGrundlage abs2aOder2b : Bool) : Bool := abs2MitNiedrigerGrundlage || abs2aOder2b
 
-/-- § 124 Abs 1 Satz 1 und 3: Ist die Wartezeit erfüllt? `monate` ist drei oder nach der Satzung bis sechs; sonst `none`.
+/-- § 124 Abs 1 Satz 1 und 3: Ist die Wartezeit erfüllt? `monate` ist drei oder, nach der Satzung, sechs; sonst `none`.
     @key 10008147/p124/abs1/satz1
     @key 10008147/p124/abs1/satz3 -/
 def wartezeitErfuellt (monate : Nat) (vf : Datum) (zeiten : List Zeit) : Option Wertung :=
-  if 3 ≤ monate ∧ monate ≤ 6 then
+  if monate = 3 ∨ monate = 6 then
     let ab := (monateZurueck vf monate).toTag
     let bis := vf.vortag.toTag
     some (if tage zeiten ab bis = bis + 1 - ab then ja else if tage zeiten ab bis = 0 then nein else offen)
@@ -123,18 +123,20 @@ theorem asvg_wartezeit_drei_monate :
     wartezeitErfuellt 3 ⟨2026, 7, 1⟩ [⟨Datum.toTag ⟨2026, 4, 1⟩, Datum.toTag ⟨2026, 6, 30⟩, .krankenversicherung⟩] = some ja ∧
     wartezeitErfuellt 3 ⟨2026, 7, 1⟩ [] = some nein ∧
     wartezeitErfuellt 3 ⟨2026, 7, 1⟩ [⟨Datum.toTag ⟨2026, 5, 1⟩, Datum.toTag ⟨2026, 6, 30⟩, .krankenversicherung⟩] = some offen ∧
-    wartezeitErfuellt 2 ⟨2026, 7, 1⟩ [] = none ∧ wartezeitErfuellt 7 ⟨2026, 7, 1⟩ [] = none := by decide +kernel
+    wartezeitErfuellt 2 ⟨2026, 7, 1⟩ [] = none ∧ wartezeitErfuellt 4 ⟨2026, 7, 1⟩ [] = none ∧
+    wartezeitErfuellt 6 ⟨2026, 7, 1⟩ [] = some nein ∧ wartezeitErfuellt 7 ⟨2026, 7, 1⟩ [] = none := by decide +kernel
 
 /-! ## § 124 Abs 2: Entfall der Wartezeit -/
 
 /-- § 124 Abs 2: Die Wartezeit entfällt nach 182 Tagen in den zwölf Monaten vor Beginn der Selbstversicherung (um `verlaengerung` Tage
 Anstaltspflege, Kranken- oder Wochengeld erweitert) oder nach 42 Tagen unmittelbar davor oder nach Aussperrung oder Streik. Der
-Zeitraum zählt auch Anspruchsberechtigung als Angehörige.
+Zeitraum zählt nur Krankenversicherung und Anspruchsberechtigung als Angehörige.
     @key 10008147/p124/abs2 -/
 def wartezeitEntfaellt (beginn : Datum) (verlaengerung : Nat) (aussperrungOderStreik : Bool) (zeiten : List Zeit) : Bool :=
   let ende := beginn.vortag.toTag
   let ab := (monateZurueck beginn 12).toTag - verlaengerung
-  aussperrungOderStreik || decide (182 ≤ tage zeiten ab ende) || decide (tage zeiten (ende - 41) ende = 42)
+  let kv := zeiten.filter fun z => z.art == .krankenversicherung || z.art == .angehoerig
+  aussperrungOderStreik || decide (182 ≤ tage kv ab ende) || decide (tage kv (ende - 41) ende = 42)
 
 /-- 182 Tage in zwölf Monaten genügen, 181 nicht; 42 Tage unmittelbar davor genügen, 41 nicht. -/
 theorem asvg_wartezeit_entfaellt_182_tage :
@@ -143,7 +145,8 @@ theorem asvg_wartezeit_entfaellt_182_tage :
     wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨t - 200, t - 4, .krankenversicherung⟩] = false ∧
     wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨t + 139, t + 180, .angehoerig⟩] = true ∧
     wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨t + 140, t + 180, .angehoerig⟩] = false ∧
-    wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 true [] = true := by decide +kernel
+    wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 true [] = true ∧
+    wartezeitEntfaellt ⟨2026, 7, 1⟩ 0 false [⟨t - 200, t + 180, .krankenfuersorge⟩] = false := by decide +kernel
 
 /-! ## § 124 Abs 1 Satz 4 und Abs 3 -/
 

@@ -154,21 +154,30 @@ theorem asvg_ausland_abkommen_offen (p d : Bool) :
     dienstgeberLeistet .euEwrSchweiz p false = nein := by
   cases p <;> cases d <;> decide
 
+/-- Sach- oder Barleistung. -/
+inductive Leistungsart where
+  | sach
+  | bar
+  deriving DecidableEq, Repr
+
 /-- § 130 Abs 1 Satz 3: Läuft das Entgelt weiter, schuldet der Dienstgeber nur Sachleistungen, keine Barleistungen.
     @key 10008147/p130/abs1/satz3 -/
-def barleistungVomDienstgeber (entgeltLaeuftWeiter : Bool) : Bool := !entgeltLaeuftWeiter
+def vomDienstgeberGeschuldet (art : Leistungsart) (entgeltLaeuftWeiter : Bool) : Bool := art == .sach || !entgeltLaeuftWeiter
 
-theorem asvg_bei_entgelt_nur_sachleistungen : barleistungVomDienstgeber true = false ∧ barleistungVomDienstgeber false = true := by
-  decide
+theorem asvg_bei_entgelt_nur_sachleistungen (e : Bool) :
+    vomDienstgeberGeschuldet .sach e = true ∧ (vomDienstgeberGeschuldet .bar e = true ↔ e = false) := by
+  cases e <;> decide
 
 /-- § 130 Abs 2: Meldung des Versicherungsfalls binnen einem Monat; das Ende rückt von einem freien Tag auf den nächsten Werktag.
     @key 10008147/p130/abs2 -/
 def meldungRechtzeitig (eintritt tag : Datum) : Wertung := inFrist (argKalender .offen) (eintritt.plusMonate 1) tag
 
-/-- Eintritt am 2. November 2026: Die Frist endet am Mittwoch, 2. Dezember. -/
+/-- Eintritt am 2. November 2026: Die Frist endet am Mittwoch, 2. Dezember. Eintritt am 12. November: Der 12. Dezember ist ein
+Samstag, die Frist endet am Montag, 14. Dezember. -/
 theorem asvg_meldung_ein_monat :
     meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = ja ∧ meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = nein ∧
-    meldungRechtzeitig ⟨2026, 9, 5⟩ ⟨2026, 10, 5⟩ = ja := by decide +kernel
+    meldungRechtzeitig ⟨2026, 11, 12⟩ ⟨2026, 12, 14⟩ = ja ∧ meldungRechtzeitig ⟨2026, 11, 12⟩ ⟨2026, 12, 15⟩ = nein := by
+  decide +kernel
 
 /-- Die Höchstbeitragsgrundlage je Kalendertag in Cent. -/
 def hbgTag : Nat → Option Nat
@@ -182,7 +191,7 @@ inductive Kostenart where
   | aerztlicheHilfe
   deriving DecidableEq, Repr
 
-/-- § 130 Abs 3 Satz 2 und Abs 4: Höchstsatz je Kalendertag der Behandlung: ein Dreißigstel (Heilmittel) oder ein Zwanzigstel
+/-- § 130 Abs 3 Satz 2 und Abs 4 (Abs 4 verlangt das Ruhen nach § 143 Abs 1 Z 3, die Weiterzahlung des Entgelts): Höchstsatz je Kalendertag der Behandlung: ein Dreißigstel (Heilmittel) oder ein Zwanzigstel
 (ärztliche Hilfe) der Höchstbeitragsgrundlage; verdoppelt, solange das Krankengeld ganz ruht.
     @key 10008147/p130/abs3/satz2
     @key 10008147/p130/abs4 -/

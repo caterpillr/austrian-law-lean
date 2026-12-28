@@ -50,6 +50,8 @@ abgefragt.
 
 * **Arbeitstag:** Sonntag und Feiertag nach dem ARG sind keine Arbeitstage. Ob der Samstag einer ist, ist offen; beide Lesarten
   werden gerechnet, bei Abweichung `offen`.
+* **Wortlautfragen:** Abs 3 Satz 2 nennt noch das Karenzgeld nach dem KGG (heute Kinderbetreuungsgeld); Abs 4 Satz 4 nennt Abs 3a
+  nicht, die dort genannten Versicherungen beenden daher nach dem Wortlaut den Schutz nach Abs 3a.
 * Der Eintritt der Krankheit ist ein Ereignis: Die sechs Wochen verschieben sich nicht auf den nächsten Werktag.
 * Sechs Wochen sind 42 Tage, 26 Wochen sind 182 Tage; 32 Wochen vorher sind 224 Tage.
 * Die Zuverdienstgrenze des Abs 4 ist für 2026 708,74 € (BGBl. II Nr. 263/2025) und für 2027 741,34 € (BGBl. II Nr. 386/2026,
@@ -201,7 +203,7 @@ def fristende (a : Ausscheiden) : Datum :=
 /-- Die Zeit, für die § 2 1. COVID-19-JuBG Fristen hemmte. -/
 def covidFrist (d : Datum) : Bool := (⟨2020, 3, 22⟩ : Datum).le d && d.le ⟨2020, 4, 30⟩
 
-/-- § 122 Abs 2 Z 2: Schutz für einen Versicherungsfall am `vf`. `waehrendErwerbslos` sagt, ob die Person am `vf` erwerbslos ist.
+/-- § 122 Abs 2 Z 2 (ohne die Ausschlüsse des Abs 4, dafür `mitAbs4`): Schutz für einen Versicherungsfall am `vf`. `waehrendErwerbslos` sagt, ob die Person am `vf` erwerbslos ist.
     @key 10008147/p122/abs2 -/
 def gedecktZ2 (a : Ausscheiden) (waehrendErwerbslos : Wertung) (vf : Datum) : Wertung :=
   seit stichtag vf
@@ -379,6 +381,14 @@ def entfaellt (grund : Grund) (neu : NeueVersicherung) (insAusland : Bool) : Boo
     | .keine => false
     | .andere => true
     | _ => grund == .abs3a
+
+/-- Schutz nach Abs 2 Z 2, Abs 3 oder Abs 3a mit den Ausschlüssen des Abs 4 Satz 3 und 4. -/
+def mitAbs4 (gedeckt : Wertung) (grund : Grund) (neu : NeueVersicherung) (insAusland : Bool) : Wertung :=
+  und gedeckt (ofBool (!entfaellt grund neu insAusland))
+
+theorem asvg_mit_abs4 (w : Wertung) :
+    mitAbs4 w .abs2z2 .keine false = w ∧ mitAbs4 ja .abs2z2 .andere false = nein ∧ mitAbs4 ja .abs3a .keine true = nein := by
+  cases w <;> decide
 
 theorem asvg_dreia_selbstversicherung_beendet (g : Grund) :
     (entfaellt g .selbstversicherung16 false = true ↔ g = .abs3a) ∧ entfaellt g .andere false = true ∧

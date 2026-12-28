@@ -54,12 +54,13 @@ private def alle (ws : List Wertung) : Wertung := ws.foldl und ja
 
 /-! ## Abs 1, 5 und 10: allgemeine Voraussetzungen -/
 
-/-- § 123 Abs 1 und 5: gewöhnlicher Aufenthalt im Inland (bei Ausbildung im Ausland auch ohne), keine eigene Krankenversicherung und
-keine Krankenfürsorge.
+/-- § 123 Abs 1 und 5: gewöhnlicher Aufenthalt im Inland (bei Kindern und Enkeln, `kindOderEnkel`, auch bei Ausbildung im Ausland),
+keine eigene Krankenversicherung und keine Krankenfürsorge.
     @key 10008147/p123/abs1
     @key 10008147/p123/abs5 -/
-def grundvoraussetzungen (aufenthaltInland ausbildungImAusland eigeneVersicherung krankenfuersorge : Wertung) : Wertung :=
-  und (oder aufenthaltInland ausbildungImAusland) (und (nicht eigeneVersicherung) (nicht krankenfuersorge))
+def grundvoraussetzungen (kindOderEnkel : Bool) (aufenthaltInland ausbildungImAusland eigeneVersicherung krankenfuersorge : Wertung) :
+    Wertung :=
+  und (oder aufenthaltInland (und (ofBool kindOderEnkel) ausbildungImAusland)) (und (nicht eigeneVersicherung) (nicht krankenfuersorge))
 
 /-- § 123 Abs 10: Wer im Ausland eine Erwerbstätigkeit ausübt, die im Inland versicherungspflichtig wäre, oder eine Pension daraus
 bezieht, gilt nicht als Angehöriger; ebenso bei einer internationalen Organisation.
@@ -68,8 +69,8 @@ def auslandsausschluss (erwerbAusland pensionAusland internationaleOrganisation 
   oder erwerbAusland (oder pensionAusland internationaleOrganisation)
 
 theorem asvg_angehoerige_brauchen_inland (a b c : Wertung) :
-    grundvoraussetzungen nein nein b c = nein ∧ grundvoraussetzungen ja a ja b = nein ∧
-    grundvoraussetzungen nein ja nein nein = ja ∧ auslandsausschluss nein nein nein = nein ∧
+    grundvoraussetzungen true nein nein b c = nein ∧ grundvoraussetzungen false ja a ja b = nein ∧
+    grundvoraussetzungen true nein ja nein nein = ja ∧ grundvoraussetzungen false nein ja nein nein = nein ∧ auslandsausschluss nein nein nein = nein ∧
     auslandsausschluss nein ja c = ja := by
   cases a <;> cases b <;> cases c <;> decide
 
@@ -89,7 +90,8 @@ def hausgemeinschaft (lebtImHaushalt voruebergehendOderAusbildungOderHeilbehandl
   oder lebtImHaushalt (oder voruebergehendOderAusbildungOderHeilbehandlung obsorgeDritterAufKosten)
 
 /-- § 123 Abs 2: Wer als Ehegatte, Partner oder Kind Angehöriger ist. Die übrigen Angaben zählen nur für die Art, die sie nennt: `hausgemeinschaft` für
-Stiefkinder und Enkel, `unentgeltlichOderBewilligt` und `dritterGradImHaushalt` für Pflegekinder.
+Stiefkinder und Enkel, `unentgeltlichOderBewilligt` und `dritterGradImHaushalt` (beide gepflegt und erzogen) für Pflegekinder.
+Die Altersgrenzen der Kinder rechnet das Modul `ASVG.Kindeseigenschaft`; `ja` heißt hier nur: im Kreis.
     @key 10008147/p123/abs2
     @key 10008147/p123/abs11 -/
 def kreis (art : Verhaeltnis123) (gemeinschaft unentgeltlichOderBewilligt dritterGradImHaushalt : Wertung) : Wertung :=
@@ -127,10 +129,19 @@ theorem asvg_nur_einmal (a b : Nat) : leistungspflichtig [a, b] = some a ∧ lei
 
 /-! ## Abs 7: haushaltsführende Person -/
 
+/-- Verwandtschaft nach Abs 7 Satz 1. -/
+inductive Bezug where
+  /-- Eltern, Wahl-, Stief-, Pflegeeltern, Kinder, Enkel oder Geschwister (samt Wahl-, Stief- und Pflegekindern). -/
+  | imKreis
+  | nichtVerwandt
+  /-- Verwandt, aber nicht im Kreis des Abs 7. -/
+  | anderweitigVerwandt
+  deriving DecidableEq, Repr
+
 /-- Die Angaben zur haushaltsführenden Person. -/
 structure Haushalt where
-  /-- Verwandt im Sinn des Abs 7 (Eltern, Kinder, Enkel, Geschwister, Wahl-, Stief-, Pflege-). -/
-  verwandt : Bool
+  /-- Wie die Person zur versicherten Person steht. -/
+  bezug : Bezug
   /-- Monate der Hausgemeinschaft. -/
   monate : Nat
   /-- lit a: Erziehung eines im Haushalt lebenden Kindes unter 18. -/
@@ -144,21 +155,31 @@ structure Haushalt where
   /-- Satz 2: war aus diesem Grund Angehörige und kann Erziehung oder Haushalt jetzt nicht mehr besorgen. -/
   warAngehoerigJetztVerhindert : Wertung
 
-/-- § 123 Abs 7: Die Person gilt als Angehörige, nach zehn Monaten Hausgemeinschaft und wenn sie ein Kind erzieht oder den Haushalt
-führt (nur ohne arbeitsfähigen Partner); höchstens eine Person. Wer schon Angehörige war und jetzt nicht mehr kann, bleibt es
-(Satz 2).
+/-- § 123 Abs 7: Die Person gilt als Angehörige, nach zehn Monaten Hausgemeinschaft, wenn sie ein Kind erzieht oder den Haushalt
+führt; beides nur, wenn kein arbeitsfähiger Ehegatte oder Partner im Haushalt lebt (Schlussteil, gilt für lit a und b), und höchstens
+eine Person. Wer schon Angehörige war und jetzt nicht mehr kann, bleibt es (Satz 2).
     @key 10008147/p123/abs7 -/
 def haushaltsfuehrend (h : Haushalt) : Wertung :=
-  oder h.warAngehoerigJetztVerhindert
-    (alle [if 10 ≤ h.monate then ja else (if h.verwandt then offen else nein),
-      oder h.erziehtKind (und h.fuehrtHaushalt (nicht h.partnerImHaushalt)), nicht h.andereSchon])
+  alle [oder h.warAngehoerigJetztVerhindert
+      (alle [match h.bezug with
+          | .imKreis => if 10 ≤ h.monate then ja else offen
+          | .nichtVerwandt => ofBool (decide (10 ≤ h.monate))
+          | .anderweitigVerwandt => nein,
+        oder h.erziehtKind h.fuehrtHaushalt]),
+    nicht h.partnerImHaushalt, nicht h.andereSchon]
 
-/-- Zehn Monate sind die Grenze; ein Partner im Haushalt sperrt nur die Haushaltsführung, nicht die Kindererziehung. -/
+/-- Zehn Monate sind die Grenze; ein arbeitsfähiger Partner im Haushalt sperrt Erziehung und Haushaltsführung. -/
 theorem asvg_haushalt_grenzen :
-    haushaltsfuehrend ⟨false, 10, ja, nein, nein, nein, nein⟩ = ja ∧ haushaltsfuehrend ⟨false, 9, ja, nein, nein, nein, nein⟩ = nein ∧
-    haushaltsfuehrend ⟨true, 9, ja, nein, nein, nein, nein⟩ = offen ∧ haushaltsfuehrend ⟨false, 24, nein, ja, ja, nein, nein⟩ = nein ∧
-    haushaltsfuehrend ⟨false, 24, ja, ja, ja, nein, nein⟩ = ja ∧ haushaltsfuehrend ⟨false, 24, ja, ja, nein, ja, nein⟩ = nein ∧
-    haushaltsfuehrend ⟨false, 24, nein, nein, nein, nein, ja⟩ = ja := by decide
+    haushaltsfuehrend ⟨.nichtVerwandt, 10, ja, nein, nein, nein, nein⟩ = ja ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 9, ja, nein, nein, nein, nein⟩ = nein ∧
+    haushaltsfuehrend ⟨.imKreis, 9, ja, nein, nein, nein, nein⟩ = offen ∧
+    haushaltsfuehrend ⟨.anderweitigVerwandt, 24, ja, ja, nein, nein, nein⟩ = nein ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, ja, nein, ja, nein, nein⟩ = nein ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, nein, ja, ja, nein, nein⟩ = nein ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, nein, ja, nein, nein, nein⟩ = ja ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, ja, ja, nein, ja, nein⟩ = nein ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, nein, nein, nein, nein, ja⟩ = ja ∧
+    haushaltsfuehrend ⟨.nichtVerwandt, 24, nein, nein, ja, nein, ja⟩ = nein := by decide
 
 /-! ## Abs 7a: pflegende Person -/
 

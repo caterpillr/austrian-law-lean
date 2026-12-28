@@ -88,23 +88,24 @@ inductive Zuschuss where
   deriving DecidableEq, Repr
 
 /-- § 116 Abs 5: Zuschuss zu den Bestattungskosten, die `getragen` Cent betragen. Er setzt voraus, dass die Satzung ihn vorsieht;
-auch dann ist er ein ‚kann‘, kein Anspruch.
+auch dann ist er ein ‚kann‘, kein Anspruch. `imKreis`: gestorben ist eine versicherte, nach § 122 anspruchsberechtigte oder
+angehörige Person.
     @key 10008147/p116/abs5 -/
-def bestattungszuschuss (satzung : Wertung) (getragen : Nat) : Zuschuss :=
-  match satzung with
+def bestattungszuschuss (imKreis satzung : Wertung) (getragen : Nat) : Zuschuss :=
+  match und imKreis satzung with
   | ja => .kann (min getragen bestattungHoechstbetrag)
   | nein => .nichtVorgesehen
   | offen => .offen
 
 /-- Ohne Satzung gibt es keinen Zuschuss; mit Satzung höchstens 436,04 Euro und nie mehr als die Kosten. -/
 theorem asvg_bestattung_nur_mit_satzung (k : Nat) :
-    bestattungszuschuss nein k = .nichtVorgesehen ∧ bestattungszuschuss offen k = .offen ∧
-    bestattungszuschuss ja k = .kann (min k 43604) := by
-  simp [bestattungszuschuss, bestattungHoechstbetrag]
+    bestattungszuschuss ja nein k = .nichtVorgesehen ∧ bestattungszuschuss nein ja k = .nichtVorgesehen ∧
+    bestattungszuschuss ja offen k = .offen ∧ bestattungszuschuss ja ja k = .kann (min k 43604) := by
+  simp [bestattungszuschuss, bestattungHoechstbetrag, und]
 
 /-- Grenze: 436,04 Euro Kosten sind voll gedeckelt, ein Cent mehr ändert nichts. -/
-example : bestattungszuschuss ja 43603 = .kann 43603 ∧ bestattungszuschuss ja 43604 = .kann 43604 ∧
-    bestattungszuschuss ja 500000 = .kann 43604 := by decide
+example : bestattungszuschuss ja ja 43603 = .kann 43603 ∧ bestattungszuschuss ja ja 43604 = .kann 43604 ∧
+    bestattungszuschuss ja ja 500000 = .kann 43604 := by decide
 
 /-! ## § 117: die Leistungen je Versicherungsfall -/
 

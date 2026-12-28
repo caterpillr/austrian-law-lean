@@ -8,7 +8,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 131a (`NOR40196134`), § 131b
 (`NOR40061150`), § 132a (`NOR40211066`), § 132b (`NOR40211067`), § 132c (`NOR40210917`), § 133 (`NOR40121012`), § 134
-(`NOR40276434`), § 135 (`NOR40265288`). § 135 antwortet ab 1. Jänner 2020, davor `offen`.
+(`NOR40276434`), § 135 (`NOR40265288`). § 135 antwortet ab 1. Jänner 2020, davor `offen`. Die Vorfassung des § 134, die im RIS bis
+2026 galt, verwies in Abs 3 auf ‚§ 122 Abs 2 Z 2 bis 4‘ statt ‚Z 2 und 3‘ und ist sonst gleich; die Rechnung braucht daher keinen
+Stichtag.
 
 Zitate:
 * **§ 133 Abs 2 Satz 1 ASVG:** „Die Krankenbehandlung muß ausreichend und zweckmäßig sein, sie darf jedoch das Maß des Notwendigen
@@ -57,7 +59,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p135/abs2/satz1: Sollvorschrift über die Wahl zwischen zwei Ärzten.
 * @nicht-modelliert 10008147/p135/abs2/satz2: Wahlfreiheit zwischen eigenen Einrichtungen und Vertragsärzten; Organisation.
 * @nicht-modelliert 10008147/p135/abs3/satz1: Vorlagepflicht der e-card ohne eigene Rechtsfolge im Gesetz.
-* @nicht-modelliert 10008147/p135/abs3a: Höhe des Kostenbeitrags nach der Verordnung nach § 31, nicht erfasst.
+* @nicht-modelliert 10008147/p135/abs3a: Höhe des Kostenbeitrags in der jährlichen Verordnung des Dachverbandes nach § 31, nicht erfasst.
 * @nicht-modelliert 10008147/p135/abs4/satz2: Bedachtnahme auf örtliche Verhältnisse und das billigste öffentliche Verkehrsmittel; die Höhe setzt die Satzung.
 * @nicht-modelliert 10008147/p131b/abs2/satz2: Orientierung der Zuschusshöhe an ausländischen Trägern; Höhe in der Satzung.
 * @nicht-modelliert 10008147/p131b/abs1/satz2: Bedachtnahme bei der Festsetzung der Zuschusshöhe; Höhe in der Satzung.
@@ -104,9 +106,17 @@ theorem asvg_nicht_mehr_als_notwendig (a z : Wertung) :
     geschuldet a z ja = nein ∧ geschuldet ja ja nein = ja ∧ geschuldet ja ja offen = offen := by
   cases a <;> cases z <;> decide
 
+/-- Wie die Krankenbehandlung erbracht wird. -/
+inductive Erbringung where
+  | sachleistung
+  | nachSonderregel
+  deriving DecidableEq, Repr
+
 /-- § 133 Abs 2 Satz 3: Sachleistung, soweit das Gesetz nichts anderes bestimmt.
     @key 10008147/p133/abs2/satz3 -/
-def alsSachleistung (gesetzBestimmtAnderes : Bool) : Bool := !gesetzBestimmtAnderes
+def erbringung (gesetzBestimmtAnderes : Bool) : Erbringung := if gesetzBestimmtAnderes then .nachSonderregel else .sachleistung
+
+theorem asvg_sachleistung_als_regel : erbringung false = .sachleistung ∧ erbringung true = .nachSonderregel := by decide
 
 /-- Die Folge für eine kosmetische Behandlung. -/
 inductive Kosmetik where
@@ -165,7 +175,8 @@ inductive Dauerlage where
   | neuNachEnde
   deriving DecidableEq, Repr
 
-/-- § 134 Abs 1 bis 3: Wird die Krankenbehandlung am `tag` noch gewährt? Bei neuem Fall nach dem Ende höchstens 182 Tage ab
+/-- § 134 Abs 1 bis 3: Wird die Krankenbehandlung am `tag` noch gewährt? Widersprechen Lage und Daten einander (`tag` nach dem Ende
+bei `waehrendVersicherung`, Versicherungsfall nicht nach dem Ende bei `neuNachEnde`), `offen`. Bei neuem Fall nach dem Ende höchstens 182 Tage ab
 Versicherungsfall `vf` oder ab Ende `ende`; weichen die Lesarten ab, `offen`. `gedeckt` sagt, ob der Fall überhaupt gedeckt ist
 (Modul `ASVG.Schutzfrist122`).
     @key 10008147/p134/abs1
@@ -174,10 +185,10 @@ Versicherungsfall `vf` oder ab Ende `ende`; weichen die Lesarten ab, `offen`. `g
 def wirdGewaehrt (lage : Dauerlage) (gedeckt : Wertung) (ende vf tag : Datum) : Wertung :=
   if tag.lt vf then nein
   else match lage with
-    | .waehrendVersicherung => ja
+    | .waehrendVersicherung => if tag.le ende then ja else offen
     | .selberVersicherungsfall => ja
     | .neuNachEnde =>
-      und gedeckt
+      if vf.le ende then offen else und gedeckt
         (if tag.toTag ≤ ende.toTag + 182 ∧ tag.toTag ≤ vf.toTag + 181 then ja
          else if tag.toTag > ende.toTag + 182 ∧ tag.toTag > vf.toTag + 181 then nein
          else offen)
@@ -189,7 +200,10 @@ theorem asvg_dauer_26_wochen :
     wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 9, 30⟩ = offen ∧
     wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 10, 19⟩ = nein ∧
     wirdGewaehrt .selberVersicherungsfall nein ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ = ja ∧
-    wirdGewaehrt .waehrendVersicherung offen ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = nein := by decide +kernel
+    wirdGewaehrt .waehrendVersicherung offen ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = nein ∧
+    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = ja ∧
+    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = offen ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = offen := by decide +kernel
 
 /-! ## § 135: ärztliche Hilfe und Gleichgestelltes -/
 
@@ -209,6 +223,8 @@ inductive Behandlung where
 
 /-- Was zur Behandlung vorliegt. -/
 structure Nachweise where
+  /-- Die behandelnde Person ist zu dieser Leistung berechtigt (§ 135 Abs 1 Z 1 bis 4). -/
+  berechtigt : Bool
   verschreibung : Bool
   psychotherapeutischeZuweisung : Bool
   /-- Nummer der Behandlung im Abrechnungszeitraum (ab 1). -/
@@ -221,7 +237,7 @@ def klinischAb : Datum := ⟨2024, 1, 1⟩
 
 /-- Ist die Behandlung am Tag `tag` der ärztlichen Hilfe gleichgestellt? Physio-, Logo-, Ergotherapie und Heilmasseur nur auf
 Verschreibung; Diagnostik auf Verschreibung oder Zuweisung; klinisch-psychologische Behandlung (seit 2024) und Psychotherapie nur mit
-ärztlicher Untersuchung vor der zweiten Behandlung. `none` bei Nummer 0.
+ärztlicher Untersuchung vor der zweiten Behandlung. Stets nur durch eine dazu berechtigte Person. `none` bei Nummer 0.
     @key 10008147/p135/abs1/satz2
     @key 10008147/p135/abs1/z1
     @key 10008147/p135/abs1/z2
@@ -231,7 +247,7 @@ def gleichgestellt (b : Behandlung) (n : Nachweise) (tag : Datum) : Option Wertu
   if n.nummer = 0 then none
   else
     let untersuchung : Wertung := if n.untersucht then ja else if n.nummer = 1 then offen else nein
-    some (seit stichtag135 tag <| match b with
+    some (seit stichtag135 tag <| und (ofBool n.berechtigt) <| match b with
       | .physiotherapie => ofBool n.verschreibung
       | .logopaedie => ofBool n.verschreibung
       | .ergotherapie => ofBool n.verschreibung
@@ -241,15 +257,16 @@ def gleichgestellt (b : Behandlung) (n : Nachweise) (tag : Datum) : Option Wertu
       | .psychotherapie => untersuchung)
 
 theorem asvg_zweite_behandlung_ohne_untersuchung_nein :
-    gleichgestellt .psychotherapie ⟨false, false, 2, false⟩ ⟨2026, 3, 2⟩ = some nein ∧
-    gleichgestellt .psychotherapie ⟨false, false, 1, false⟩ ⟨2026, 3, 2⟩ = some offen ∧
-    gleichgestellt .psychotherapie ⟨false, false, 2, true⟩ ⟨2026, 3, 2⟩ = some ja ∧
-    gleichgestellt .klinischPsychologischeBehandlung ⟨false, false, 2, true⟩ ⟨2023, 12, 31⟩ = some nein ∧
-    gleichgestellt .klinischPsychologischeBehandlung ⟨false, false, 2, true⟩ ⟨2024, 1, 1⟩ = some ja ∧
-    gleichgestellt .physiotherapie ⟨false, true, 1, true⟩ ⟨2026, 3, 2⟩ = some nein ∧
-    gleichgestellt .psychologischeDiagnostik ⟨false, true, 1, false⟩ ⟨2026, 3, 2⟩ = some ja ∧
-    gleichgestellt .physiotherapie ⟨true, false, 1, false⟩ ⟨2019, 12, 31⟩ = some offen ∧
-    gleichgestellt .physiotherapie ⟨true, false, 0, false⟩ ⟨2026, 3, 2⟩ = none := by decide
+    gleichgestellt .psychotherapie ⟨true, false, false, 2, false⟩ ⟨2026, 3, 2⟩ = some nein ∧
+    gleichgestellt .psychotherapie ⟨true, false, false, 1, false⟩ ⟨2026, 3, 2⟩ = some offen ∧
+    gleichgestellt .psychotherapie ⟨true, false, false, 2, true⟩ ⟨2026, 3, 2⟩ = some ja ∧
+    gleichgestellt .klinischPsychologischeBehandlung ⟨true, false, false, 2, true⟩ ⟨2023, 12, 31⟩ = some nein ∧
+    gleichgestellt .klinischPsychologischeBehandlung ⟨true, false, false, 2, true⟩ ⟨2024, 1, 1⟩ = some ja ∧
+    gleichgestellt .physiotherapie ⟨true, false, true, 1, true⟩ ⟨2026, 3, 2⟩ = some nein ∧
+    gleichgestellt .psychologischeDiagnostik ⟨true, false, true, 1, false⟩ ⟨2026, 3, 2⟩ = some ja ∧
+    gleichgestellt .physiotherapie ⟨true, true, false, 1, false⟩ ⟨2019, 12, 31⟩ = some offen ∧
+    gleichgestellt .physiotherapie ⟨true, true, false, 0, false⟩ ⟨2026, 3, 2⟩ = none ∧
+    gleichgestellt .physiotherapie ⟨false, true, false, 1, false⟩ ⟨2026, 3, 2⟩ = some nein := by decide
 
 /-- § 135 Abs 2 Satz 3: Zuzahlungen müssen in Ambulatorien, bei Vertragsärzten und Vertrags-Gruppenpraxen gleich hoch sein.
     @key 10008147/p135/abs2/satz3 -/
@@ -327,12 +344,13 @@ theorem asvg_behandlungsbeitrag_nur_mit_vertrag (h : Nat) :
 def vertragslos (verfuegbar nichtAnwendbar : Wertung) : Wertung := oder (nicht verfuegbar) nichtAnwendbar
 
 /-- § 131a: Erstattung in der Höhe, die vor dem vertragslosen Zustand für einen Wahlarzt zu leisten war, samt Erhöhung durch die
-Satzung. -/
-def erstattung131a (betragVorher : Nat) (satzungErhoehung : Option Nat) : Nat := betragVorher + satzungErhoehung.getD 0
+Satzung; nur für Behandlung außerhalb einer eigenen Einrichtung (`none` sonst). -/
+def erstattung131a (ausserhalbEigenerEinrichtung : Bool) (betragVorher : Nat) (satzungErhoehung : Option Nat) : Option Nat :=
+  if ausserhalbEigenerEinrichtung then some (betragVorher + satzungErhoehung.getD 0) else none
 
 theorem asvg_vertragslos (b e : Nat) :
-    vertragslos nein nein = ja ∧ vertragslos ja nein = nein ∧ vertragslos ja ja = ja ∧ erstattung131a b none = b ∧
-    b ≤ erstattung131a b (some e) := by
+    vertragslos nein nein = ja ∧ vertragslos ja nein = nein ∧ vertragslos ja ja = ja ∧ erstattung131a true b none = some b ∧
+    erstattung131a true b (some e) = some (b + e) ∧ erstattung131a false b (some e) = none := by
   simp [vertragslos, erstattung131a, oder, nicht]
 
 /-- Folge bei fehlenden Verträgen mit anderen Partnern. -/
@@ -343,10 +361,11 @@ inductive Folge131b where
   | zuschussNachSatzung
   deriving DecidableEq, Repr
 
-/-- § 131b Abs 1.
+/-- § 131b Abs 1: nur wenn andere Vertragspartner mangels Verträgen nicht zur Verfügung stehen (`none` sonst).
     @key 10008147/p131b/abs1/satz1 -/
-def andereVertragspartner (nochNieVertraegeFuerBerufsgruppe : Bool) : Folge131b :=
-  if nochNieVertraegeFuerBerufsgruppe then .zuschussNachSatzung else .erstattungWie131a
+def andereVertragspartner (fehlenMangelsVertrag nochNieVertraegeFuerBerufsgruppe : Bool) : Option Folge131b :=
+  if !fehlenMangelsVertrag then none
+  else some (if nochNieVertraegeFuerBerufsgruppe then .zuschussNachSatzung else .erstattungWie131a)
 
 /-- § 131b Abs 2: Für ambulante punktförmige Tumorbestrahlung mit Protonen oder Kohlenstoffionen ist ein Zuschuss festzusetzen.
     @key 10008147/p131b/abs2/satz1 -/
@@ -355,7 +374,8 @@ def zuschussFestzusetzen (ambulant punktfoermig protonenOderKohlenstoffionen : B
 
 theorem asvg_tumorzuschuss_nur_ambulant (a b : Bool) :
     zuschussFestzusetzen false a b = false ∧ zuschussFestzusetzen true true true = true ∧
-    andereVertragspartner true = .zuschussNachSatzung ∧ andereVertragspartner false = .erstattungWie131a := by
+    andereVertragspartner true true = some .zuschussNachSatzung ∧ andereVertragspartner true false = some .erstattungWie131a ∧
+    andereVertragspartner false b = none := by
   cases a <;> cases b <;> decide
 
 end AustrianLawLean.ASVG.Krankenbehandlung133
