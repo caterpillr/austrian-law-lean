@@ -1623,6 +1623,7 @@
       "norm": "WettenG Wr",
       "gericht": "Vwgh",
       "dateien": [
+        "AustrianLawLean/WrWettG/Aufsicht.lean",
         "AustrianLawLean/WrWettG/Bewilligung.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean",
         "AustrianLawLean/WrWettG/Uebergang.lean",
@@ -3288,6 +3289,14 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG Slbg 1972 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
       ]
     }
   ]
