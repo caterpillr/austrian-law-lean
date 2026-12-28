@@ -69,6 +69,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §102a` 2 Treffe
 * @nicht-modelliert 10011384/p102d/abs7: abgelehnte Anträge.
 * @nicht-modelliert 10011384/p102d/abs9: Abrechnung der Kostenersätze.
 * @nicht-modelliert 10011384/p103/abs4/satz2: Eintragungen in die Schaublätter.
+* @nicht-modelliert 10011384/p103/abs4/satz7: Abs 5 ist aufgehoben.
 * @nicht-modelliert 10011384/p103b/abs1/satz2: mehrere Unternehmenskarten.
 * @nicht-modelliert 10011384/p103b/abs1/satz3: Unterlagen zum Antrag.
 * @nicht-modelliert 10011384/p103b/abs1/satz4: Kostenersatz.

@@ -17,6 +17,7 @@ import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.FMedG.Aufzeichnungen
+import AustrianLawLean.KFG.Fahrtschreiber
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -92,6 +93,7 @@ inductive Zeile
   | vereinGross
   | betriebskosten
   | bewerbung
+  | fahrtschreiber
   | arzt
   | spital
   | pflege
@@ -132,6 +134,7 @@ def jahre : Zeile → Nat
   | .vereinGross => 7
   | .betriebskosten => 7
   | .bewerbung => 0
+  | .fahrtschreiber => 2
   | .arzt => 10
   | .spital => 30
   | .pflege => 10
@@ -171,7 +174,7 @@ theorem tag_danach_beispiel : tagDanach ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ :=
 theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
-    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .arzt, .spital, .pflege,
+    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .arzt, .spital, .pflege,
       .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
@@ -240,6 +243,11 @@ theorem zahl_gesundheit :
     RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .rechtsanwalt)) = true ∧
     RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .rechtsanwalt))) = false ∧
     ZivMediatG.Pflichten.aufbewahrungsEnde ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .mediator) := by
+  decide +kernel
+
+/-- § 103 Abs 4 KFG: Schaublätter und Daten des Fahrtschreibers zwei Jahre ab der letzten Eintragung. -/
+theorem zahl_fahrtschreiber :
+    KFG.Fahrtschreiber.aufbewahrenBis ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .fahrtschreiber) := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/

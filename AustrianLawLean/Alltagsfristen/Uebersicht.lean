@@ -46,6 +46,7 @@ import AustrianLawLean.KFG.Pickerlpruefung
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.KFG.VorDerFahrt
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.ZPO.Versaeumungsurteil396
@@ -1694,11 +1695,12 @@ theorem auslandskennzeichen_hinweis :
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
-    bis 11. März, der 12. ist offen; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
+    bis 11. März, der 12. ist offen, ebenso die Bestätigung über den verlorenen Zulassungsschein; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
 theorem auto_kennzeichen_hinweis :
     KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = false ∧
     KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧
-    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true := by
+    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true ∧
+    KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = .ja ∧ KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = .offen := by
   decide +kernel
 
 /-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und

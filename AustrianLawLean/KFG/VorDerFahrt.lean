@@ -15,8 +15,9 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §102 Abs2` 32 Treffer, `§102 Abs5` 84, `§102 Abs10` 26, davon je die 20 neuesten gelesen; `§102e` keine.
+Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §102 Abs2` 32 Treffer, `§102 Abs5` 84, `§102 Abs10` 26, `§102 Abs1` 231, davon je die 20 neuesten gelesen; `§102e` keine.
 
+* **VwGH Ra 2018/02/0076, 15. 4. 2019** (`ECLI:AT:VWGH:2019:RA2018020076.L02`): Was man vor dem Losfahren prüfen muss, ist »das Ergebnis einer im Einzelfall vorzunehmenden Abwägung«.
 * **VwGH 2003/03/0297, 25. 11. 2004** (`ECLI:AT:VWGH:2004:2003030297.X04`): Eine Kopie des Zulassungsscheins genügt nicht, auch keine beglaubigte.
 * **VwGH 2006/02/0294, 9. 10. 2007** (`ECLI:AT:VWGH:2007:2006020294.X01`): Papiere nicht mitzuführen und sie nicht auszuhändigen sind zwei verschiedene Übertretungen.
 * **VwGH 96/03/0079, 10. 7. 1996** (`ECLI:AT:VWGH:1996:1996030079.X01`): Mit einem Hund auf dem Schoß nimmt der Lenker seinen Platz nicht richtig ein.
@@ -27,6 +28,7 @@ Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §102 Abs2`
 
 ## Zweifel
 
+* **Eine Woche »gerechnet vom Tage des Verlustes«:** Ob der Tag des Verlusts mitzählt, ist nicht geklärt. Der siebente Tag danach ist `offen`, wie bei der Ersatztafel (`KFG.Kennzeichentafeln`).
 * **Zumutbar:** Wie genau man das Auto vor jeder Fahrt ansehen muss, sagt das Gesetz nicht. Eingabe des Modells.
 * **Handy leer oder kein Netz:** § 102e behandelt Probleme mit dem Gerät des Kontrollierten wie einen fehlenden Zulassungsschein. Liegt es am Netz oder an der Polizei, ist das Ergebnis `offen`.
 * **Warnweste bei Motorrädern:** Mitführen muss man sie nur bei mehrspurigen Kraftfahrzeugen. Ob ein Motorradfahrer sie an der Pannenstelle tragen muss, ist `offen`.
@@ -113,9 +115,10 @@ inductive Nachweis where
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 102 Abs 5 vorletzter Satz: Letzter Tag, an dem die Bestätigung über die Verlustanzeige den Zulassungsschein ersetzt.
+/-- § 102 Abs 5 vorletzter Satz: Ersetzt die Bestätigung über die Verlustanzeige am Tag `heute` den Zulassungsschein? Am siebenten Tag nach dem Verlust `offen`: Ob der Tag des Verlusts mitzählt, sagt das Gesetz nicht klar.
     * @key 10011384/p102/abs5/s1/satz2 -/
-def verlustbestaetigungBis (verlust : Datum) : Datum := verlust.plusTage 7
+def verlustbestaetigungGilt (verlust heute : Datum) : Wertung :=
+  if Datum.lt heute verlust then .nein else if Datum.lt heute (verlust.plusTage 7) then .ja else if heute = verlust.plusTage 7 then .offen else .nein
 
 /-- § 102 Abs 5 lit b, § 102e Abs 1: Genügt dieser Nachweis? `hofnah`: Zugmaschine, Motorkarren oder selbstfahrende Arbeitsmaschine höchstens 10 km vom Standort; dann braucht man nichts mitzuführen. Für den Anhänger gilt dasselbe wie für das Auto.
     * @key 10011384/p102/abs5/satz1
@@ -129,7 +132,7 @@ def nachweisGenuegt (n : Nachweis) (hofnah : Bool) (heute : Datum) : Wertung :=
   | .original => .ja
   | .kopie | .keiner => .nein
   | .digital inOesterreich abrufbar eigenesGeraetSchuld => if !inOesterreich then .nein else if abrufbar then .ja else if eigenesGeraetSchuld then .nein else .offen
-  | .verlustbestaetigung v => if Datum.lt heute v then .nein else Wertung.ofBool (Datum.le heute (verlustbestaetigungBis v))
+  | .verlustbestaetigung v => verlustbestaetigungGilt v heute
 
 /-- Besondere Fahrten, für die es weitere Papiere braucht. -/
 inductive Fahrt where
@@ -249,9 +252,9 @@ theorem zulassungsschein_kopie_reicht_nicht (t : Datum) :
     nachweisGenuegt .kopie false t = .nein ∧ nachweisGenuegt .original false t = .ja ∧ nachweisGenuegt .keiner false t = .nein ∧ nachweisGenuegt (.digital true true false) false t = .ja ∧ nachweisGenuegt (.digital true false true) false t = .nein ∧
     nachweisGenuegt (.digital true false false) false t = .offen ∧ nachweisGenuegt (.digital false true false) false t = .nein ∧ nachweisGenuegt .keiner true t = .ja := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Eine Woche:** Bei Verlust am 1. März 2027 hilft die Bestätigung bis 8. März. -/
+/-- **Eine Woche:** Bei Verlust am 1. März 2027 hilft die Bestätigung sicher bis 7. März. Der 8. März ist offen. -/
 theorem verlustbestaetigung_eine_woche :
-    nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 1⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 8⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 9⟩ = .nein ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 2, 28⟩ = .nein := by decide +kernel
+    nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 1⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 7⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 8⟩ = .offen ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 9⟩ = .nein ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 2, 28⟩ = .nein := by decide +kernel
 
 /-- **Papiere:** gewöhnlich nur der Zulassungsschein, bei Probe- und Überstellungsfahrten der eigene Schein, mit dem Traktor nahe beim Hof keine. -/
 theorem papiere_beispiele :

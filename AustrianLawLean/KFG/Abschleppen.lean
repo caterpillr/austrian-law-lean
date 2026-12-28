@@ -14,7 +14,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §105` 1 Treffer.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §105` 1 Treffer, OGH 1.
 
 * **VwGH 82/03/0031, 2. 6. 1982** (`ECLI:AT:VWGH:1982:1982030031.X01`): Beim Abschleppen fallen nur einige technische Vorschriften weg. Die »rechtlichen Voraussetzungen des § 36« gelten weiter.
 * **OGH 8 Ob 45/84, 22. 11. 1984** (RS0065745): Auch der Lenker im abgeschleppten Lastwagen muss darauf achten, dass die Bremsen funktionieren.

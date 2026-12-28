@@ -14,7 +14,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §106` 17 Treffer, OGH 11, VfGH 2, alle gelesen. `§107` nicht gesucht.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §106` 17 Treffer, OGH 11, VfGH 2, alle gelesen. VwGH `§107` keine.
 
 * **VwGH 90/02/0048, 26. 9. 1990** (`ECLI:AT:VWGH:1990:1990020048.X01`) und 88/02/0208 (19. 4. 1989): Kinder von fünf bis sieben Jahren sind auf der Ladefläche nicht sicher, »auch wenn eine Anhaltemöglichkeit vorhanden ist«.
 * **VwGH 1917/72, 5. 4. 1973** (`ECLI:AT:VWGH:1973:1972001917.X01`): Auf dem Kotflügel eines Traktors mitzufahren ist verboten, auch wenn nichts passiert.

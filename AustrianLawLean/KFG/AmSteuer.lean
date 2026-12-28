@@ -15,7 +15,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §102 Abs3` 29 Treffer und `§102 Abs4` 24, davon je die 20 neuesten gelesen; `§102 Abs3a` keine.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §102 Abs3` 29 Treffer und `§102 Abs4` 24, davon je die 20 neuesten gelesen; `§102 Abs6` 10, alle gelesen; `§102 Abs3a` keine.
 
 * **VwGH Ra 2023/11/0101, 29. 8. 2023** (`ECLI:AT:VWGH:2023:RA2023110101.L01`): »nicht jegliches Anfassen bzw. Ergreifen eines Mobiltelefons« ist verboten. Es kommt darauf an, ob man eine Funktion des Geräts nutzt, etwa im Internet surft oder Nachrichten liest. Ebenso Ra 2023/11/0133 (12. 6. 2025): Ein hinuntergefallenes Handy aufheben und in die Halterung stecken ist erlaubt.
 * **VwGH Ra 2025/11/0018, 1. 7. 2025** (`ECLI:AT:VWGH:2025:RA2025110018.L01`): Ein nicht befestigtes Handy als Navi zu nutzen ist verboten.
@@ -23,6 +23,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §102 Abs3` 29 
 * **VwGH Ra 2018/11/0220, 15. 11. 2018** (`ECLI:AT:VWGH:2018:RA2018110220.L01`): Mit dem Motorrad absichtlich nur auf dem Hinterrad zu fahren widerspricht seiner Eigenart.
 * **VwGH Ra 2026/02/0117, 29. 6. 2026** (`ECLI:AT:VWGH:2026:RA2026020117.L01`): Es ist gleichgültig, durch welche eingebauten Einrichtungen das verbotene Fahrverhalten entsteht.
 * **VwGH 88/02/0123, 16. 11. 1988** (`ECLI:AT:VWGH:1988:1988020123.X04`): Kein ungebührlicher Lärm, wenn man so fährt, wie es im Straßenverkehr üblich ist. Kommt der Lärm von einem Defekt, gilt § 102 Abs 1 (`.X01`).
+* **VwGH 95/03/0083, 14. 5. 1997** (`ECLI:AT:VWGH:1997:1995030083.X01`): Wer das Auto verlässt, muss jede zumutbare Sicherung treffen. Den Schlüssel stecken zu lassen ist verboten, »selbst wenn sich Sicherheitswacheorgane in der Nähe des Fahrzeuges befinden«.
+* **VwGH 0327/72, 3. 11. 1972:** Den Schlüssel abzuziehen genügt in der Regel. Es darf aber kein zweiter Schlüssel im Auto liegen.
 
 ## Zweifel
 

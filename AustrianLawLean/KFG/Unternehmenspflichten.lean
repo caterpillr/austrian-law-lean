@@ -14,7 +14,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 nur über `KFG 1967 §102 Abs10` beim VwGH, nicht gesondert zu § 103 Abs 1 Z 2 und Abs 3.
+Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §103 Abs3` 2 Treffer, beide zu einem anderen Thema, `§103c` keine. Zu § 103 Abs 1 Z 2 nur über `§102 Abs10`.
 
 * **VwGH Ra 2020/02/0191, 24. 6. 2021** (`ECLI:AT:VWGH:2021:RA2020020191.L02`): Verbandzeug muss der Zulassungsbesitzer nur »für Fahrten« bereitstellen, nicht für ein kaputtes Auto, das nur zur Begutachtung auf Privatgrund steht.
 
@@ -30,6 +30,8 @@ Gesucht am 28. Dezember 2026 nur über `KFG 1967 §102 Abs10` beim VwGH, nicht g
 
 * @nicht-modelliert 10011384/p103/abs3/satz1: allgemeiner Schutz von Leben und Gesundheit.
 * @nicht-modelliert 10011384/p103/abs3/satz3: Überlastung des Lenkers.
+* @nicht-modelliert 10011384/p103/abs3/satz4: Abs 3a und 3b sind aufgehoben.
+* @nicht-modelliert 10011384/p103/abs5a/satz5: Abs 6 ist aufgehoben.
 * @nicht-modelliert 10011384/p103/abs7: Unterlagen für Statistiken.
 * @nicht-modelliert 10011384/p103c/abs3: Anwendung im Verkehrsunternehmensregister.
 * @nicht-modelliert 10011384/p103c/abs4: Berechnung der Einstufung.

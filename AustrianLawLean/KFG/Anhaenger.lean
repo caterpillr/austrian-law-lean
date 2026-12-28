@@ -23,7 +23,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §104` 34 Treffe
 
 ## Zweifel
 
-* **Verweis in Abs 2 lit f:** Das Gesetz verweist auf Abs 9 »vierter Satz«. Das RIS merkt an: »richtig: zweiter Satz«. Gemeint ist wohl jede Auflage einer Bewilligung nach Abs 9. So rechnet das Modell.
+* **Verweis in Abs 2 lit f:** Das Gesetz verweist auf Abs 9 »vierter Satz«. Zählt man die Sätze des Abs 9 von vorne, ist das der Satz über die Auflagen. Das RIS merkt trotzdem an: »richtig: zweiter Satz«. Das Modell meint jede Auflage einer Bewilligung nach Abs 9.
 * **Nächste Bahnverbindung:** Ob der Transport mit der Bahn nur mit »unvertretbar hohem Aufwand« möglich ist, bleibt eine Wertung und ist Eingabe.
 
 ## Nicht modelliert

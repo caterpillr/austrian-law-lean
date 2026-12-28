@@ -27,6 +27,7 @@ SOLL = [
     ("karenz", "§ 15 + § 15a + § 15b Mutterschutzgesetz", "NOR40255811 NOR40255812 NOR40255813", "MSchG/Mutterschutz", "9a625ce290"),
     ("familienbeihilfeStufe", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "e1902cad4e"),
     ("kindergartenpflicht", "Burgenland + Kärnten + Niederösterreich + Oberösterreich + Salzburg + Steiermark + Tirol + Vorarlberg + Wien", "LBG40026986 LKT40017880 LNO40064971 LOO40019756 LSB40030582 LST40036585 LTI40051531 LVB40043028 LWI40013501", "Altersgrenzen/Uebersicht", "acd238342c"),
+    ("traktorMitfahren", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Mitfahren", "8cf763fb98"),
     ("schulbeginn", "§ 2 Schulpflichtgesetz", "NOR40197105", "SchPflG/Schulpflicht", "30bca3152b"),
     ("familienbeihilfeSchulstart", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "9e22c89fee"),
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
@@ -34,6 +35,7 @@ SOLL = [
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
     ("tirHerabsetzungKind", "§ 32 G-VBG", "LTI40051646", "TirGVBG/Herabsetzung", "03c65035b9"),
     ("radKindersitz", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Radverkehr", "80ed9c1502"),
+    ("mopedMitfahren", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Mitfahren", "ea12fc76b7"),
     ("tretrollerAllein", "§ 88 Straßenverkehrsordnung", "NOR40214084", "StVO/SpielUndWintersport", "5a0c92368a"),
     ("radfahrausweis", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Alter", "309655b4c4"),
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
@@ -46,6 +48,7 @@ SOLL = [
     ("feuerwerkF1", "§ 15 Pyrotechnikgesetz", "NOR40113770", "PyroTG/Altersgrenzen", "edb87ce648"),
     ("pflegeKind", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "ea0feca987"),
     ("radhelm", "§ 68 Straßenverkehrsordnung", "NOR40276989", "StVO/Alter", "b2daf594c6"),
+    ("motorradMitfahren", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Mitfahren", "b660ff01d5"),
     ("fuhrwerkHof", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "0c1fd72847"),
     ("reitenHof", "§ 79 Straßenverkehrsordnung", "NOR40214083", "StVO/Tiere", "d149d8f95d"),
     ("leichteArbeit", "§ 5a Kinder- und Jugendbeschäftigungsgesetz", "NOR40122532", "KJBG/Altersgrenzen", "815f23d8ef"),
@@ -220,7 +223,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "9882937010946bb7"
+REST = "50807474bd9eb855"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

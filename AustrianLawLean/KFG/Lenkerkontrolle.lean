@@ -14,7 +14,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §102 Abs12` 11 Treffer, alle gelesen. `§102 Abs11` nicht gesondert gesucht.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §102 Abs12` 11 Treffer, `§102 Abs11` 6, alle gelesen.
 
 * **VwGH 95/11/0378, 21. 5. 1996** (`ECLI:AT:VWGH:1996:1995110378.X01`, `.X05`): Auch Radklammern sind erlaubt. Die Zwangsmaßnahmen im Gesetz sind nur Beispiele.
 * **VwGH 86/11/0017, 18. 6. 1986** (`ECLI:AT:VWGH:1986:1986110017.X01`): Ist die Zulassung abgelaufen, darf die Polizei Zulassungsschein und Kennzeichentafeln abnehmen, um die Weiterfahrt zu verhindern.
