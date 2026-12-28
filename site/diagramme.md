@@ -116,6 +116,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Wann darf die Polizei schießen?</b>
     <span>Entscheidungsbaum zu Schüssen auf Menschen: §§ 7 und 8 des Waffengebrauchsgesetzes und das Recht auf Leben.</span>
   </a>
+  <a class="entry-card" href="diagramme/nationalratswahl.html">
+    <b>Darf ich wählen, darf ich kandidieren?</b>
+    <span>Entscheidungsbäume zur Nationalratswahl: Alter, Staatsbürgerschaft, Ausschluss, Wählerverzeichnis und Wahlkarte.</span>
+  </a>
   <a class="entry-card" href="diagramme/waffe.html">
     <b>Darf ich diese Schusswaffe haben und mitnehmen?</b>
     <span>Entscheidungsbaum zu Pistole, Gewehr und Luftdruckgewehr nach dem Waffengesetz, Stand nach der Reform 2026.</span>

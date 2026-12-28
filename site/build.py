@@ -142,7 +142,14 @@ SEITEN = [
 # (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für den Bau, das Menü „Alltag“ und die Tabellen auf `uebersichten.html`; eine
 # neue Seite braucht nur eine Zeile hier. Quelle `None`: eine Hauptseite, die in `SEITEN` steht und hier ihren Platz im Menü hat.
 # Reihenfolge: was vermutlich zuerst gebraucht wird, steht vorne.
+# „Lebensbereiche“ sind Einstiegsseiten von Hand (`site/wohnen-und-miete.md` usw.) mit Links auf Fragen, Prüfungen, Bäume und Übersichten.
 UEBERSICHT_GRUPPEN = [
+    ("Lebensbereiche", [
+        ("site/wohnen-und-miete.md", "wohnen-und-miete.html", "Wohnen und Miete", "Mietvertrag, Kündigung, Heizkosten, Kauf, Bauen, Nachbarn."),
+        ("site/arbeit.md", "arbeit.html", "Arbeit", "Urlaub, Krankenstand, Kündigung, Karenz."),
+        ("site/auto-und-verkehr.md", "auto-und-verkehr.html", "Auto und Verkehr", "Führerschein, Tempo, Section Control, Parken."),
+        ("site/erben-und-testament.md", "erben-und-testament.html", "Erben und Testament", "Testament, Pflichtteil, Steuern, Todesfall."),
+    ]),
     ("Fristen und Behörden", [
         ("site/fristen.md", "fristen.html", "Fristen", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
         ("site/meldepflichten.md", "meldepflichten.html", "Was muss ich melden?", "Umzug, Geburt, Heirat, Todesfall: wem Sie was bis wann melden."),
@@ -165,6 +172,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
         ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen und kandidieren darf, wie Parteien auf den Stimmzettel kommen, und ein Mandatsrechner."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
@@ -217,17 +225,11 @@ def gruppen_untermenue() -> list[tuple]:
 # Gruppe: (Titel, Satz auf der Startseite, Abschnitte); Abschnitt: (Zwischentitel oder "", Einträge); Eintrag: (Ziel, Name im Menü,
 # Beschreibung auf der Startseite[, Untermenü]). Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es
 # klappt im Kopf seitlich auf und fehlt auf der Startseite. Trenner True zieht nach dem Eintrag einen Strich.
-# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz. Ein Ziel mit
-# Anker (`uebersichten.html#wohnen-und-miete`) zählt nicht als Platz der Seite.
+# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz. Ziele sind
+# ganze Seiten, keine Sprungmarken: Ein Menüpunkt, der nur weiter unten auf einer anderen Seite landet, verwirrt (Harald 28. 12. 2026).
 MENUE = [
     ("Alltag", "Kurz nachsehen, was gilt.", [
-        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen auf einer Seite.")]),
-        ("Lebensbereiche", [
-            ("uebersichten.html#wohnen-und-miete", "Wohnen und Miete", "Mietvertrag, Kündigung, Heizkosten, Nachbarn."),
-            ("uebersichten.html#arbeit", "Arbeit", "Urlaub, Krankenstand, Kündigung, Karenz."),
-            ("uebersichten.html#auto-und-verkehr", "Auto und Verkehr", "Führerschein, Tempo, Section Control, Parken."),
-            ("uebersichten.html#erben-und-testament", "Erben und Testament", "Testament, Verlassenschaft, Steuern."),
-        ]),
+        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen in einer Liste.")]),
     ] + [(titel, [z[1:] for z in zeilen]) for titel, zeilen in UEBERSICHT_GRUPPEN]),
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [("", [
         ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
@@ -311,6 +313,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
     ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
+    ("site/nationalratswahl-diagramm.md", "diagramme/nationalratswahl.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2142,6 +2145,8 @@ FRAGEN_GRUPPE = {
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)
+    "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)
+    "FlurbereinigungPlan": 2,  # AustrianLawLean/Fragen/FlurbereinigungPlan.lean (Landesrecht: Nachbewertung, Ausgleich, Flurbereinigung)
     "FlurTeilungKtn": 2,  # AustrianLawLean/Fragen/FlurTeilungKtn.lean (Landesrecht: Agrargemeinschaften in Kärnten)
     "Schuelervertretung": 2,  # AustrianLawLean/Fragen/Schuelervertretung.lean (wie Schulrecht)
     "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
@@ -2456,6 +2461,8 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo, und den Themenseiten der Verträge)."""
     ziele = [e[0] for _, e in menue_eintraege()]
+    if anker := [z for z in ziele if "#" in z]:
+        raise SystemExit(f"FEHLER: Menüpunkte ohne eigene Seite in MENUE (site/build.py): {', '.join(anker)}")
     unter = [z for _, e in menue_eintraege() for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
@@ -3232,9 +3239,9 @@ def statisch_kopieren(ziel: Path) -> None:
 
 
 def suche_sprungziele() -> list[tuple[str, str, str]]:
-    """Ziele des Menüs, die nicht im Register der Seiten stehen, als (Titel, Ziel, Bereich): Lebensbereiche auf `uebersichten.html`
-    und die Seiten der Gruppen (die baut Astro aus eigenen Daten)."""
-    aus = [(e[1], e[0], g) for g, e in menue_eintraege() if "#" in e[0]]
+    """Ziele des Menüs, die nicht im Register der Seiten stehen, als (Titel, Ziel, Bereich): die Seiten der Gruppen (die baut Astro
+    aus eigenen Daten)."""
+    aus = []
     for g, e in menue_eintraege():
         if len(e) > 3:
             aus += [(e[1], e[0], g)] + [(u[1], u[0], e[1]) for u in e[3] if u[0] != e[0]]

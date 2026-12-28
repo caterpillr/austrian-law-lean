@@ -27,6 +27,7 @@ import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffG.DiagrammWaffe
+import AustrianLawLean.NRWO.DiagrammWahlrecht
 import AustrianLawLean.FLAG.DiagrammFamilienbeihilfe
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
@@ -126,6 +127,8 @@ def beispiele : List (String × Diagramm) :=
     ("polizei-beschwerde", SPG.DiagrammBeschwerde.diagramm),
     ("polizei-schuss", WaffGG.DiagrammSchuss.diagramm),
     ("waffe", WaffG.DiagrammWaffe.diagramm),
+    ("wahlrecht", NRWO.DiagrammWahlrecht.waehlenDiagramm),
+    ("waehlbarkeit", NRWO.DiagrammWahlrecht.kandidierenDiagramm),
     ("familienbeihilfe", FLAG.DiagrammFamilienbeihilfe.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
