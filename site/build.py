@@ -1914,6 +1914,7 @@ FRAGEN_GRUPPE = {
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "AufzuegeVerfahren": 2,  # AustrianLawLean/Fragen/AufzuegeVerfahren.lean (Landesrecht: Einbau und Umbau von Aufzügen)
+    "AufzuegeKaernten": 2,  # AustrianLawLean/Fragen/AufzuegeKaernten.lean (Kärnten: Aufzug einbauen, umbauen, betreuen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
     "FamilienbeihilfeAntrag": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAntrag.lean
     "GewaesserUndWasserrecht": 4,  # AustrianLawLean/Fragen/GewaesserUndWasserrecht.lean
