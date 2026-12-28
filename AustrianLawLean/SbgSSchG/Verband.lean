@@ -36,7 +36,7 @@ der Fassung vor LGBl Nr 73/1998, die hier nicht gerechnet wird (`SbgSSchG.Ueberg
 
 ## Geltungsbeginn
 
-§§ 28, 30 und 31 gelten in der heutigen Fassung seit 1. 12. 2018, § 29 seit 31. 12. 2013; davor geben die Funktionen `none`. Die früheren
+§§ 28, 30 und 31 gelten in der heutigen Fassung seit 1. 12. 2018, § 29 seit 31. 12. 2013; davor geben die Funktionen mit Stichtag `none`; die Funktionen ohne Datumseingabe gelten nur für diese Fassung. Die früheren
 Fassungen des § 30 (1998 bis 30. 11. 2018) hatten bei Beschlussfähigkeit, Vorstand, Funktionsdauer und Ladungsfrist dieselben Zahlen. Bis
 30. 12. 2013 begann die Pflichtmitgliedschaft einer Lehrkraft nach § 29 Abs 1 erst ‚nach einer mindestens vierwöchigen Tätigkeit‘.
 
@@ -330,13 +330,18 @@ def Angelegenheit.vorbehaltenVersammlung : Angelegenheit → Bool
     @key 10001085/p30/abs2/satz2 -/
 def versammlungFehltImJahr (jahr : Nat) (jahre : List Nat) : Bool := !jahre.contains jahr
 
-/-- § 30 Abs 11 Satz 3: Ist die schriftliche Einberufung am `versendet` spätestens drei Wochen (21 Tage) vor dem Termin? Rückwärtsfrist:
-    fällt der 21. Tag davor auf einen Sonn- oder Feiertag, ist der Zeitraum ab dem vorangehenden Werktag `offen`. `none` für Schreiben vor dem 1. 12. 2018 und Termine vor 2000 (dort rechnet `Datum.toTag` nicht).
+/-- § 30 Abs 11 Satz 3: Ist die schriftliche Einberufung spätestens drei Wochen (21 Tage) vor dem Termin erfolgt? Ob der Tag der
+    Absendung (`versendet`) oder des Zugangs (`zugegangen`) zählt, sagt der Text nicht (**Lesarten**); wo beide verschieden ausgehen, `offen`.
+    Rückwärtsfrist: fällt der 21. Tag davor auf einen Sonn- oder Feiertag, ist der Zeitraum ab dem vorangehenden Werktag `offen`.
+    `none` für Schreiben vor dem 1. 12. 2018 und Termine vor 2000 (dort rechnet `Datum.toTag` nicht).
 
     @key 10001085/p30/abs11/satz3 -/
-def einberufungRechtzeitig (k : Fristkalender) (versendet termin : Datum) : Option Wertung :=
+def einberufungRechtzeitig (k : Fristkalender) (versendet zugegangen termin : Datum) : Option Wertung :=
   if Datum.lt versendet inkraft2018 || decide (termin.jahr < 2000) then none
-  else some ((Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig versendet.toTag)
+  else
+    let a := (Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig versendet.toTag
+    let z := (Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig zugegangen.toTag
+    some (if a = z then a else offen)
 
 /-! ## Sätze und Beispiele -/
 
@@ -399,7 +404,7 @@ theorem gleichstand_versammlung_vorstand (n s t : Nat) :
 example : vorstandBeschluss false 5 5 (some true) 0 0 = ja := (gleichstand_versammlung_vorstand 5 0 0).2.1
 
 /-- Die Sitze ergeben zwölf; eine Besetzung mit drei Snowboardsitzen auf Kosten der Schischulleiter ist falsch. -/
-theorem vorstand_zusammensetzung :
+theorem sbg_verband_vorstand_zusammensetzung :
     vorstandRichtig (List.replicate 5 .schischulleiter ++ List.replicate 2 .staatlichGeprueft ++
       List.replicate 2 .landesschilehrer ++ [.anwaerter] ++ List.replicate 2 .snowboard) = true ∧
     vorstandRichtig (List.replicate 4 .schischulleiter ++ List.replicate 2 .staatlichGeprueft ++
@@ -443,18 +448,22 @@ example : Angelegenheit.satzung.vorbehaltenVersammlung = true ∧ Angelegenheit.
 example : versammlungFehltImJahr 2026 [2024, 2025] = true ∧ versammlungFehltImJahr 2025 [2024, 2025] = false := by decide
 
 /-- 21 Tage vor dem Termin (Donnerstag, 15. Oktober 2026) ist der 24. September 2026, ein Donnerstag. -/
-theorem einberufung_grenze :
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 10, 15⟩ = some ja ∧
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 25⟩ ⟨2026, 10, 15⟩ = some nein ∧
-    einberufungRechtzeitig kalender2026 ⟨2018, 11, 30⟩ ⟨2019, 1, 15⟩ = none ∧
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨1999, 10, 15⟩ = none := by
+theorem sbg_verband_einberufung_grenze :
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 24⟩ ⟨2026, 10, 15⟩ = some ja ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 25⟩ ⟨2026, 9, 25⟩ ⟨2026, 10, 15⟩ = some nein ∧
+    einberufungRechtzeitig kalender2026 ⟨2018, 11, 30⟩ ⟨2018, 11, 30⟩ ⟨2019, 1, 15⟩ = none ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 24⟩ ⟨1999, 10, 15⟩ = none := by
   decide
 
 /-- Fällt der 21. Tag davor auf einen Sonntag (27. September 2026), bleibt dieser Sonntag offen. -/
 theorem einberufung_sonntag :
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 26⟩ ⟨2026, 10, 18⟩ = some ja ∧
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 27⟩ ⟨2026, 10, 18⟩ = some offen ∧
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 28⟩ ⟨2026, 10, 18⟩ = some nein := by
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 26⟩ ⟨2026, 9, 26⟩ ⟨2026, 10, 18⟩ = some ja ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 27⟩ ⟨2026, 9, 27⟩ ⟨2026, 10, 18⟩ = some offen ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 28⟩ ⟨2026, 9, 28⟩ ⟨2026, 10, 18⟩ = some nein := by
   decide
+
+/-- Am 24. September abgesendet, am 28. zugegangen (Termin 15. Oktober): Die Lesarten gehen auseinander. -/
+theorem sbg_einberufung_zugang_offen :
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 28⟩ ⟨2026, 10, 15⟩ = some offen := by decide
 
 end AustrianLawLean.SbgSSchG.Verband

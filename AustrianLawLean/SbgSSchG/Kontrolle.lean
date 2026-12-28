@@ -36,12 +36,14 @@ Entscheidungen ab 2002). LVwG Salzburg 405-10/134/1/6-2017, Rechtssatz 1, nennt 
 ## Befunde
 
 * **Beschlagnahme nur in zwei der vier Fälle** (`beschlagnahme_nur_c_d`): Ist nur die Identität unbekannt oder Fluchtgefahr gegeben, darf
-  das Organ keine Sachen beschlagnahmen, wohl aber nach Z 5 festnehmen.
+  das Organ keine Sachen beschlagnahmen; festnehmen darf es nach Z 5 auf frischer Tat, solange keine Sicherheit erlegt ist
+  (`sbg_festnahme_flucht`, `sbg_schi_festnahme_faelle`).
 
 ## Nicht modelliert
 
 * Z 1 und 2 (Anhalten, Auskünfte), die Bescheinigung, der Verfall selbst (wenn feststeht, dass Verfolgung oder Vollstreckung unmöglich ist:
   Tatsache), die sinngemäße Geltung der §§ 17, 36 und 37 Abs 4 VStG.
+* Das Geleiten der Gruppe ins Tal (Z 3) wird nicht gerechnet.
 * Ob eine Tat im Sinn der Z 3 das Interesse der Sicherheit und den Schutz der Gruppe berührt, ist Eingabe.
 * Die zwölf Monate laufen nach dem Modell ab der Einhebung (**Lesart**; der Satz nennt keinen Beginn).
 
@@ -198,7 +200,7 @@ theorem freiwerden_grenze :
     sicherheitFrei ⟨2019, 6, 1⟩ ⟨2021, 1, 1⟩ false false none = none ∧ sicherheitFrei ⟨2019, 6, 1⟩ ⟨2021, 1, 1⟩ true false none = some ja := by
   decide
 
-theorem festnahme_faelle :
+theorem sbg_schi_festnahme_faelle :
     festnahme ⟨2026, 1, 1⟩ true beispielUnbekannt false false = some ja ∧
     festnahme ⟨2026, 1, 1⟩ true beispielUnbekannt true false = some nein ∧
     festnahme ⟨2026, 1, 1⟩ true beispielUnbekannt true true = some ja ∧
@@ -207,5 +209,10 @@ theorem festnahme_faelle :
     einstellung ⟨2026, 1, 1⟩ true ja = some ja ∧ einstellung ⟨2026, 1, 1⟩ false ja = some nein ∧
     einstellung ⟨2026, 1, 1⟩ true offen = some offen ∧ einstellung ⟨2015, 11, 18⟩ true ja = none := by
   decide
+
+/-- Bei feststehender Fluchtgefahr darf auf frischer Tat ohne erlegte Sicherheit festgenommen werden. -/
+theorem sbg_festnahme_flucht (g : Gruende) (h : g.fluchtverdacht = ja) :
+    festnahme ⟨2026, 1, 1⟩ true g false false = some ja := by
+  cases hu : g.unbekannt <;> simp [festnahme, hu, h] <;> decide
 
 end AustrianLawLean.SbgSSchG.Kontrolle

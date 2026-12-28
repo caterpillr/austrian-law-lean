@@ -112,7 +112,8 @@ def ende (ablauf : Nat) (frueher : Option Nat) : Nat :=
   | some f => min f ablauf
   | none => ablauf
 
-/-- Ausgewiesen (folgt aus der Definition): Das Dienstverhältnis endet nie nach dem Ablauf der Zeit. -/
+/-- Ausgewiesen (folgt aus der Definition): Nach § 34 endet das Dienstverhältnis nie nach dem Ablauf der Zeit (andere
+Bestimmungen, etwa § 8 bei Fortsetzung, sind nicht geprüft). -/
 theorem zeitablauf_nie_spaeter (ablauf : Nat) (f : Option Nat) : ende ablauf f ≤ ablauf := by
   unfold ende; cases f <;> simp <;> omega
 

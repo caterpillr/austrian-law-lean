@@ -85,7 +85,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7 Abs 5, 9 Abs 1, 10 Abs 1 und 5, 15a, 15b Abs 1, 18b Salzburger Schischulgesetz (Snowboardschule, Praxis, Filiale) | `fruehester_abschluss_zwischen`, `snowboard_ohne_diplom_nie`, `filiale_voraussetzungen`
+-- Modultabelle: §§ 7 Abs 5, 9 Abs 1, 10 Abs 1 und 5, 15a, 15b Abs 1, 18b Salzburger Schischulgesetz (Snowboardschule, Praxis, Filiale) | `fruehester_abschluss_zwischen`, `sbg_snowboard_ohne_diplom_ohne_nachsicht`, `filiale_voraussetzungen`
 
 namespace AustrianLawLean.SbgSSchG.Snowboard
 
@@ -148,7 +148,8 @@ structure SnowboardBewerber where
   keineSnowboardBewilligung : Bool
 
 /-- § 15a Abs 2 mit §§ 7 und 8: Wird der Bewerber als `Bewerber` der §§ 7 und 8 gelesen? Die Diplom-Snowboardlehrerprüfung steht an der
-    Stelle der staatlichen Schilehrerprüfung, von der nach § 7 Abs 6 nicht abgesehen werden kann (**Lesart** von „sinngemäß“); die
+    Stelle der staatlichen Schilehrerprüfung. Ob auch sie von der Nachsicht nach § 7 Abs 6 ausgenommen ist, sagt der Text nicht; bei
+    vorliegenden Nachsichtgründen antwortet `snowboardErteilung` ohne Diplom `offen`. Die
     Bewilligung ist stets unbeschränkt (§ 15a Abs 2 Z 3). -/
 def SnowboardBewerber.alsBewerber (s : SnowboardBewerber) : Bewerber :=
   { s.allgemein with
@@ -170,15 +171,20 @@ def snowboardErteilung (stichtag : Datum) (s : SnowboardBewerber) : Option Wertu
   else
     let ein := erteilungGeltend s.alsBewerber stichtag
     let nicht_ein := erteilungGeltend { s.alsBewerber with praxisZeitregel := false } stichtag
-    some <| match s.zeitregel with
+    let haupt := match s.zeitregel with
       | .ja => ein
       | .nein => nicht_ein
       | .offen => if ein = nicht_ein then ein else offen
+    some <|
+      if s.diplomSnowboard then haupt
+      else if und (absehenBefaehigung s.alsBewerber)
+          (erteilungGeltend { s.alsBewerber with schilehrerpruefung := true } stichtag) = nein then haupt
+      else offen
 
 /-! ## Unterlagen, Name, Filiale -/
 
 /-- § 9 Abs 1 Satz 2 (sinngemäß auch § 15a Abs 3): Ist eine am `ausgestellt` ausgestellte Unterlage beim Einbringen am `antrag` nicht älter
-    als drei Monate? `none` vor dem 1. 12. 2018.
+    als drei Monate? Gilt nur für die Unterlagen zu den §§ 7 Abs 1 lit b und c und 8 Abs 1. `none` vor dem 1. 12. 2018.
 
     @key 10001085/p9/abs1/satz2 -/
 def unterlageAktuell (ausgestellt antrag : Datum) : Option Bool :=
@@ -236,18 +242,19 @@ def filialeZuBewilligen (stichtag : Datum) (f : Filiale) : Option Wertung :=
 def alterAnwaerter (geburt tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft2013 then none else some (Datum.vollendetAmAnfang geburt tag 16)
 
-/-- § 18b Abs 2 Satz 2: Zulassung zur Snowboardlehrer-Prüfung: nach der Anwärterprüfung mindestens 12 Arbeitstage als Snowboardlehrer an
+/-- § 18b Abs 2 Satz 2: Ist die **Voraussetzung** der Zulassung zur Snowboardlehrer-Prüfung erfüllt (weitere Prüfungsvorschriften
+    nach § 19 sind nicht geprüft): nach der Anwärterprüfung mindestens 12 Arbeitstage als Snowboardlehrer an
     einer Schi- oder Snowboardschule.
 
     @key 10001085/p18b/abs2/satz2 -/
-def zulassungSnowboardlehrer (tag : Datum) (anwaerter : Bool) (arbeitstageDanach : Nat) : Option Bool :=
+def zulassungSnowboardlehrerVoraussetzung (tag : Datum) (anwaerter : Bool) (arbeitstageDanach : Nat) : Option Bool :=
   if Datum.lt tag inkraft2013 then none else some (anwaerter && 12 ≤ arbeitstageDanach)
 
-/-- § 18b Abs 2 Satz 3: Zulassung zur Diplom-Prüfung: Snowboardlehrer-Prüfung und danach mindestens sechs Monate Praxis, „wobei
+/-- § 18b Abs 2 Satz 3: Ist die **Voraussetzung** der Zulassung zur Diplom-Prüfung erfüllt (nicht schon die Zulassung): Snowboardlehrer-Prüfung und danach mindestens sechs Monate Praxis, „wobei
     mindestens zwei Drittel“ davon in alpinem Gebiet. Praxis in Monaten.
 
     @key 10001085/p18b/abs2/satz3 -/
-def zulassungDiplom (tag : Datum) (snowboardlehrer : Bool) (monateDanach monateAlpin : Nat) : Option Bool :=
+def zulassungDiplomVoraussetzung (tag : Datum) (snowboardlehrer : Bool) (monateDanach monateAlpin : Nat) : Option Bool :=
   if Datum.lt tag inkraft2013 || decide (monateDanach < monateAlpin) then none
   else some (snowboardlehrer && 6 ≤ monateDanach && 2 * monateDanach ≤ 3 * monateAlpin)
 
@@ -260,7 +267,7 @@ theorem fruehester_abschluss_zwischen :
   decide
 
 /-- Genau zehn Jahre sind noch nicht „länger“, ein Tag mehr schon. -/
-theorem ueberpruefung_grenze :
+theorem sbg_snowboard_ueberpruefung_grenze :
     ueberpruefungNoetig ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ = some false ∧ ueberpruefungNoetig ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = some true ∧
     ueberpruefungNoetig ⟨2000, 3, 1⟩ ⟨2017, 6, 30⟩ = none := by
   decide
@@ -280,8 +287,10 @@ theorem snowboard_beispiel :
     snowboardErteilung ⟨2018, 11, 30⟩ beispielSnowboard = none := by
   decide
 
-/-- Ohne Diplom-Snowboardlehrerprüfung wird nie erteilt, gleich was sonst vorliegt (§ 7 Abs 6 sinngemäß). -/
-theorem snowboard_ohne_diplom_nie (s : SnowboardBewerber) (tag : Datum) (h : s.diplomSnowboard = false)
+/-- Ohne Diplom-Snowboardlehrerprüfung und ohne Nachsichtgrund (§ 7 Abs 6 lit a bis c, Ermessen) wird in einem nicht anhängigen
+    Verfahren ab dem 1. 12. 2018 nicht erteilt. Von der Bewilligung durch Fristablauf (§ 9 Abs 2a) sagt der Satz nichts. -/
+theorem sbg_snowboard_ohne_diplom_ohne_nachsicht (s : SnowboardBewerber) (tag : Datum) (h : s.diplomSnowboard = false)
+    (hn : absehenBefaehigung s.alsBewerber = nein)
     (ha : s.allgemein.altverfahren = false) (ht : Datum.lt tag inkraft2018 = false) : snowboardErteilung tag s = some nein := by
   have kette : ∀ a b c d : Wertung, und a (und b (und c (und nein d))) = nein := by
     intro a b c d
@@ -320,10 +329,16 @@ theorem snowboard_ohne_diplom_nie (s : SnowboardBewerber) (tag : Datum) (h : s.d
     rfl
   unfold snowboardErteilung
   simp only [ht, e1, e2]
-  cases s.zeitregel <;> rfl
+  have hu : ∀ x : Wertung, und nein x = nein := by intro x; cases x <;> rfl
+  cases s.zeitregel <;> simp [h, hn, hu]
 
 example : snowboardErteilung ⟨2026, 1, 1⟩ { beispielSnowboard with diplomSnowboard := false } = some nein :=
-  snowboard_ohne_diplom_nie _ _ rfl rfl (by decide)
+  sbg_snowboard_ohne_diplom_ohne_nachsicht _ _ rfl (by decide) rfl (by decide)
+
+/-- Die beiden Lesarten von § 7 Abs 6 sinngemäß: Liegen die Nachsichtgründe vor, ist die Bewilligung ohne Diplom offen. -/
+theorem sbg_snowboard_ohne_diplom_mit_nachsicht :
+    snowboardErteilung ⟨2026, 1, 1⟩ { beispielSnowboard with allgemein := beispielAbsehen, diplomSnowboard := false } = some offen := by
+  decide
 
 /-- Die Dreimonatsgrenze der Unterlagen. -/
 theorem unterlage_grenze :
@@ -359,12 +374,12 @@ theorem filiale_voraussetzungen :
 
 theorem snowboard_pruefungen_grenzen :
     alterAnwaerter ⟨2010, 3, 1⟩ ⟨2026, 2, 28⟩ = some false ∧ alterAnwaerter ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    zulassungSnowboardlehrer ⟨2026, 1, 1⟩ true 11 = some false ∧ zulassungSnowboardlehrer ⟨2026, 1, 1⟩ true 12 = some true ∧
-    zulassungSnowboardlehrer ⟨2026, 1, 1⟩ false 40 = some false ∧
-    zulassungDiplom ⟨2026, 1, 1⟩ true 6 4 = some true ∧ zulassungDiplom ⟨2026, 1, 1⟩ true 6 3 = some false ∧
-    zulassungDiplom ⟨2026, 1, 1⟩ true 5 5 = some false ∧ zulassungDiplom ⟨2026, 1, 1⟩ false 12 12 = some false ∧
-    zulassungDiplom ⟨2026, 1, 1⟩ true 6 100 = none ∧
-    zulassungDiplom ⟨2013, 12, 30⟩ true 6 6 = none := by
+    zulassungSnowboardlehrerVoraussetzung ⟨2026, 1, 1⟩ true 11 = some false ∧ zulassungSnowboardlehrerVoraussetzung ⟨2026, 1, 1⟩ true 12 = some true ∧
+    zulassungSnowboardlehrerVoraussetzung ⟨2026, 1, 1⟩ false 40 = some false ∧
+    zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ true 6 4 = some true ∧ zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ true 6 3 = some false ∧
+    zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ true 5 5 = some false ∧ zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ false 12 12 = some false ∧
+    zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ true 6 100 = none ∧
+    zulassungDiplomVoraussetzung ⟨2013, 12, 30⟩ true 6 6 = none := by
   decide
 
 end AustrianLawLean.SbgSSchG.Snowboard

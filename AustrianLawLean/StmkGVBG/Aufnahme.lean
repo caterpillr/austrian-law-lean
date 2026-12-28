@@ -58,6 +58,8 @@ nennt § 43 keine spätere Änderung oder ein früheres Datum (§ 4a: 1. Jänner
   Nachsicht bei einer hoheitlichen Verwendung wirkt, ist offen.
 * **18. Lebensjahr:** ab Beginn des Geburtstags (§§ 902 und 903 ABGB); nach einem Geburtstag am 29. Februar im Gemeinjahr am
   28. Februar.
+* **§ 2 Abs 1 lit b und c:** Das Modell verlangt das Alter neben der Zustimmung. Die Gegenlesart versteht lit c Satz 2 als
+  Ausnahme auch von lit b.
 * **§ 3 Abs 2:** Der Relativsatz ‚die nach Abs. 1 die Aufnahme ausschließen‘ gehört nach dem Satzbau nur zu den verschwiegenen
   Umständen; die Erschleichung mit ungültigen Dokumenten führt ohne weiteres zur Entlassung. Die Gegenlesart verlangt auch dort
   einen Grund nach Abs 1.
@@ -77,12 +79,12 @@ den hier modellierten Paragraphen), VwGH und VfGH keine. Wortsuchen und das Land
 
 * **Minderjährige (`minderjaehrige_nur_mit_nachsicht`):** Die Klausel über die Zustimmung des gesetzlichen Vertreters wirkt nur,
   wenn der Gemeinderat vom Mindestalter Nachsicht erteilt hat, weil lit b das vollendete 18. Lebensjahr verlangt.
-* **Dienstprüfung (`keine_dritte_wiederholung`):** Nach zwei Wiederholungen ist unabhängig vom Datum keine weitere zulässig.
+* **Dienstprüfung (`keine_dritte_wiederholung`):** Nach zwei Wiederholungen ist bei einem Antreten ab dem 14. Oktober 2020 keine weitere zulässig.
 
 ## Nicht modelliert
 
-* § 2a (Anerkennung von Berufsqualifikationen, Verweis auf das StGAB), § 5 (Aufnahme: Dienstposten, Entlohnungsstufe,
-  Ermessen), § 6 (Übernahme innerhalb der Gemeinde).
+* § 2a (Anerkennung von Berufsqualifikationen, Verweis auf das StGAB), § 5 (Entlohnungsstufe und Ermessen; der freie
+  Dienstposten ist Eingabe), § 6 (Übernahme innerhalb der Gemeinde).
 * Ob Eignung, Vorleben und Deutschkenntnisse vorliegen (Wertungen); welche „besonderen Vorschriften“ Bedingungen festsetzen.
 * § 7 Abs 1, 3 und 5 (Vorrückungsstichtag nach dem Recht der Landesvertragsbediensteten); ob § 7 Abs 4 dem Unionsrecht
   entspricht, ist nicht geprüft.
@@ -167,8 +169,10 @@ structure Bewerbung where
   ausschliessung : Wertung
   /-- Ein Aufnahmehindernis nach § 4 (siehe `aufnahmehindernis`, `gemeinderatGesperrt`). -/
   hindernis : Wertung
+  /-- § 5 Abs 1 letzter Satz: Ein Dienstposten ist frei. -/
+  dienstpostenFrei : Bool
 
-/-- § 2 Abs 1 und 2: Darf die Person am `tag` aufgenommen werden? Feststehende Mängel gehen offenen Fragen vor. `none` vor dem
+/-- § 2 Abs 1 und 2, § 5 Abs 1 letzter Satz: Darf die Person am `tag` aufgenommen werden? Feststehende Mängel gehen offenen Fragen vor. `none` vor dem
 14. Oktober 2020.
 
 @key 20001642/p2/abs1
@@ -179,14 +183,14 @@ def darfAufgenommenWerden (b : Bewerbung) (tag : Datum) : Option Wertung :=
   let alter := Wertung.ofBool (b.nachsichtAlter || volljaehrig)
   some <| Wertung.und (staatsangehoerigkeit b.staat b.hoheitlich b.nachsichtStaat) <| Wertung.und alter <|
     Wertung.und (handlungsfaehigkeit volljaehrig b.handlungsfaehig b.zustimmungVertreter) <| Wertung.und b.eignung <| Wertung.und b.vorleben <|
-    Wertung.und (Wertung.nicht b.ausschliessung) (Wertung.nicht b.hindernis)
+    Wertung.und (Wertung.nicht b.ausschliessung) <| Wertung.und (Wertung.nicht b.hindernis) (Wertung.ofBool b.dienstpostenFrei)
 
 /-- Ausgewiesen (folgt aus der Definition): Ausländische Person mit Nachsicht in einer Verwendung nach § 4a: die
 Staatsangehörigkeit bleibt offen. -/
 theorem hoheitlich_trotz_nachsicht_offen (s : Staat) (h : s ≠ .oesterreich) : staatsangehoerigkeit s true true = .offen := by
   cases s <;> first | rfl | exact absurd rfl h
 
-/-- Ohne Nachsicht vom Alter wird eine Person, die das 18. Lebensjahr nicht vollendet hat, nie aufgenommen: Die Zustimmung des
+/-- Ausgewiesen (folgt aus der Definition): Ohne Nachsicht vom Alter wird eine Person, die das 18. Lebensjahr nicht vollendet hat, nie aufgenommen: Die Zustimmung des
 gesetzlichen Vertreters allein hilft nicht. -/
 theorem minderjaehrige_nur_mit_nachsicht (b : Bewerbung) (tag : Datum) (ht : tag.lt seit2020 = false)
     (hn : b.nachsichtAlter = false) (ha : achtzehnErreicht b.geburt tag = false) :
@@ -241,7 +245,7 @@ def ausschliessung (verurteilung : Option Tat) (getilgt amtsunfaehig entlassenAu
   | some .sonstige => .nein
   | some _ => if getilgt then .offen else .ja
 
-/-- Eine ungetilgte Verurteilung wegen eines Verbrechens schließt in jedem Fall aus. -/
+/-- Ausgewiesen (folgt aus der Definition): Eine ungetilgte Verurteilung wegen eines Verbrechens schließt in jedem Fall aus. -/
 theorem verurteilung_verbrechen_schliesst_aus (a e b : Bool) : ausschliessung (some .verbrechen) false a e b = .ja := by
   cases a <;> cases e <;> cases b <;> rfl
 
@@ -285,7 +289,7 @@ def nahe : Verhaeltnis → Bool
 def aufnahmehindernis (v : Verhaeltnis) (ueberUnterOrdnung kontrolle : Bool) : Bool :=
   nahe v && (ueberUnterOrdnung || kontrolle)
 
-/-- Die Grenze liegt beim dritten Grad der Seitenlinie. -/
+/-- Ausgewiesen (folgt aus der Definition): Die Grenze liegt beim dritten Grad der Seitenlinie. -/
 theorem dritter_grad (g : Nat) : nahe (.seite g) = true ↔ g ≤ 3 := by simp [nahe]
 
 /-- Was nach einem später begründeten Hindernis geschieht (§ 4 Abs 2). -/
@@ -298,7 +302,7 @@ inductive Abhilfe where
   | buergermeister
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2.
+/-- § 4 Abs 2. `versetzungMoeglich = false`: Die Versetzung ist wegen der geringen Anzahl geeigneter Dienstposten nicht möglich.
 
 @key 20001642/p4/abs2 -/
 def abhilfe (hindernis versetzungMoeglich : Bool) : Abhilfe :=
@@ -315,27 +319,32 @@ def gemeinderatGesperrt (mitglied dieseGemeinde : Bool) : Bool := mitglied && di
 def fristgerecht (r : Fristende.Regel) (k : Fristende.Fristkalender) (ende handlung : Datum) : Wertung :=
   if ende.jahr < 2000 ∨ handlung.jahr < 2000 then .offen else (r.ende k ende.toTag).rechtzeitig handlung.toTag
 
-/-- § 7 Abs 2: Tritt der Dienstvertrag wegen Verzugs außer Kraft? `vorgesehen`: der vereinbarte Tag des Dienstantritts oder der
+/-- § 7 Abs 2: Tritt der Dienstvertrag wegen Verzugs außer Kraft? `verzug`: Der Dienst wurde nicht am vereinbarten Tag
+(oder in der Frist) angetreten; ohne Verzug `nein`. `vorgesehen`: der vereinbarte Tag des Dienstantritts oder der
 letzte Tag der vorgesehenen Frist; `gerechtfertigt`: Tag der Rechtfertigung, `none` ohne eine.
 
 @key 20001642/p7/abs2 -/
-def vertragAusserKraft (r : Fristende.Regel) (k : Fristende.Fristkalender) (vorgesehen : Datum) (gerechtfertigt : Option Datum)
-    (ausreichend : Wertung) : Wertung :=
+def vertragAusserKraft (r : Fristende.Regel) (k : Fristende.Fristkalender) (verzug : Bool) (vorgesehen : Datum)
+    (gerechtfertigt : Option Datum) (ausreichend : Wertung) : Wertung :=
+  if !verzug then .nein else
   match gerechtfertigt with
   | none => .ja
   | some t => Wertung.nicht (Wertung.und (fristgerecht r k (vorgesehen.plusTage 14) t) ausreichend)
 
-/-- Ohne Rechtfertigung tritt der Vertrag in jedem Fall außer Kraft. -/
+/-- Ausgewiesen (folgt aus der Definition): Bei Verzug ohne Rechtfertigung tritt der Vertrag außer Kraft. -/
 theorem ohne_rechtfertigung (r : Fristende.Regel) (k : Fristende.Fristkalender) (d : Datum) (a : Wertung) :
-    vertragAusserKraft r k d none a = .ja := rfl
+    vertragAusserKraft r k true d none a = .ja := rfl
 
-/-- § 7 Abs 4: Zählt eine Zeit für ein von der Dienstdauer abhängiges Recht des Paragraphen `p`?
+/-- § 7 Abs 4: Zählt eine Zeit für ein von der Dienstdauer abhängiges Recht des Paragraphen `p`? Abs 4 regelt nur die Zeit **vor**
+dem 18. Lebensjahr; für spätere Zeiten ist das Ergebnis `none` (andere Bestimmungen, etwa § 30a Abs 2 für den Karenzurlaub,
+können sie ausnehmen).
 
 @key 20001642/p7/abs4 -/
-def zaehlt (vorAchtzehn : Bool) (p : Nat) : Bool := !vorAchtzehn || p == 24 || p == 26 || p == 27 || p == 38
+def zaehlt (vorAchtzehn : Bool) (p : Nat) : Option Bool :=
+  if vorAchtzehn then some (p == 24 || p == 26 || p == 27 || p == 38) else none
 
-/-- Zeit ab dem 18. Geburtstag zählt für jeden Paragraphen. -/
-theorem ab_achtzehn_zaehlt (p : Nat) : zaehlt false p = true := by simp [zaehlt]
+/-- Ausgewiesen (folgt aus der Definition): Zur Zeit ab dem 18. Geburtstag sagt Abs 4 nichts. -/
+theorem ab_achtzehn_ungeregelt (p : Nat) : zaehlt false p = none := rfl
 
 /-! ## Dienstprüfung (§ 9b) -/
 
@@ -347,7 +356,8 @@ def wiederholungZulaessig (r : Fristende.Regel) (k : Fristende.Fristkalender) (e
   if antreten.lt seit2020 then none else
   some (Wertung.und (Wertung.ofBool (decide (bisher < 2))) (fristgerecht r k (erstesAntreten.plusJahre 2) antreten))
 
-/-- Nach zwei Wiederholungen ist keine weitere zulässig. -/
+/-- Ausgewiesen (folgt aus der Definition): Nach zwei Wiederholungen ist keine weitere zulässig. Die Funktion nimmt ein erstes
+Antreten vor der Wiederholung an. -/
 theorem keine_dritte_wiederholung (r : Fristende.Regel) (k : Fristende.Fristkalender) (e a : Datum) (n : Nat) (h : 2 ≤ n)
     (ha : a.lt seit2020 = false) : wiederholungZulaessig r k e a n = some .nein := by
   have : ¬ n < 2 := by omega
@@ -376,9 +386,10 @@ def anzeigeRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (aend
 def muster : Bewerbung :=
   { staat := .oesterreich, hoheitlich := true, nachsichtStaat := false, nachsichtAlter := false, geburt := ⟨2000, 5, 1⟩,
     handlungsfaehig := .ja, zustimmungVertreter := false, eignung := .ja, vorleben := .ja, ausschliessung := .nein,
-    hindernis := .nein }
+    hindernis := .nein, dienstpostenFrei := true }
 
 example : darfAufgenommenWerden muster ⟨2027, 1, 4⟩ = some .ja := by decide
+example : darfAufgenommenWerden { muster with dienstpostenFrei := false } ⟨2027, 1, 4⟩ = some .nein := by decide
 example : darfAufgenommenWerden muster ⟨2020, 10, 13⟩ = none := by decide
 example : darfAufgenommenWerden muster ⟨2020, 10, 14⟩ = some .ja := by decide
 example : darfAufgenommenWerden { muster with eignung := .offen } ⟨2027, 1, 4⟩ = some .offen := by decide
@@ -421,15 +432,16 @@ example : nahe (.seite 3) = true := (dritter_grad 3).2 (by decide)
 example : abhilfe true false = .buergermeister ∧ abhilfe true true = .versetzung ∧ abhilfe false true = .keine := by decide
 example : gemeinderatGesperrt true true = true ∧ gemeinderatGesperrt true false = false := by decide
 -- Dienstantritt am Montag, 1. März 2027; die zwei Wochen enden Montag, 15. März.
-example : vertragAusserKraft .art5 (Fristende.argKalender) ⟨2027, 3, 1⟩ (some ⟨2027, 3, 15⟩) .ja = .nein := by decide +kernel
-example : vertragAusserKraft .art5 (Fristende.argKalender) ⟨2027, 3, 1⟩ (some ⟨2027, 3, 16⟩) .ja = .ja := by decide +kernel
+example : vertragAusserKraft .art5 (Fristende.argKalender) true ⟨2027, 3, 1⟩ (some ⟨2027, 3, 15⟩) .ja = .nein := by decide +kernel
+example : vertragAusserKraft .art5 (Fristende.argKalender) true ⟨2027, 3, 1⟩ (some ⟨2027, 3, 16⟩) .ja = .ja := by decide +kernel
 -- Ende am Sonntag, 14. März 2027: nach Art 5 EuFrÜb erst Montag.
-example : vertragAusserKraft .art5 (Fristende.argKalender) ⟨2027, 2, 28⟩ (some ⟨2027, 3, 15⟩) .ja = .nein := by decide +kernel
-example : vertragAusserKraft .keine (Fristende.argKalender) ⟨2027, 2, 28⟩ (some ⟨2027, 3, 15⟩) .ja = .ja := by decide +kernel
-example : vertragAusserKraft .art5 (Fristende.argKalender) ⟨2027, 3, 1⟩ none .ja = .ja :=
+example : vertragAusserKraft .art5 (Fristende.argKalender) true ⟨2027, 2, 28⟩ (some ⟨2027, 3, 15⟩) .ja = .nein := by decide +kernel
+example : vertragAusserKraft .keine (Fristende.argKalender) true ⟨2027, 2, 28⟩ (some ⟨2027, 3, 15⟩) .ja = .ja := by decide +kernel
+example : vertragAusserKraft .art5 (Fristende.argKalender) false ⟨2027, 3, 1⟩ none .ja = .nein := by decide
+example : vertragAusserKraft .art5 (Fristende.argKalender) true ⟨2027, 3, 1⟩ none .ja = .ja :=
   ohne_rechtfertigung .art5 _ _ .ja
-example : zaehlt true 26 = true ∧ zaehlt true 18 = false := by decide
-example : zaehlt false 18 = true := ab_achtzehn_zaehlt 18
+example : zaehlt true 26 = some true ∧ zaehlt true 18 = some false := by decide
+example : zaehlt false 18 = none := ab_achtzehn_ungeregelt 18
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2027, 3, 3⟩ 1 = some .ja := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ 1 = some .nein := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ 2 = some .nein :=

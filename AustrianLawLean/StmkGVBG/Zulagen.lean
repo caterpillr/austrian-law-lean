@@ -64,6 +64,8 @@ keine. Wortsuchen und das Landesverwaltungsgericht wurden nicht abgefragt.
 
 ## Nicht modelliert
 
+* § 1 Abs 7a bis 7c: Für die dort genannten Gruppen (etwa Gesundheitsberufe in Pflegeeinrichtungen) richten sich Monatsentgelt,
+  Funktionszulagen und Nebengebühren teils nach dem Landesrecht; das Modul prüft das nicht.
 * § 17 Abs 1 und 3 (Aufzählung der Bezüge, Benachteiligungsverbot mit Verweis auf das StLGBG 2023), §§ 18 und 19 Abs 1 bis 3
   (Entlohnungsschemata und Tabellen: Die Ansätze ändert die Landesregierung nach § 19a durch Verordnung), § 21 (freiwillige
   Zuwendungen).
@@ -108,7 +110,7 @@ def sonderzahlung (tag : Datum) (ununterbrochenVoll : Bool) (entgelt kinder : Na
 @key 20001642/p17/abs2 -/
 def monatDerAuszahlung (regel : Nat) (ausscheiden : Option Nat) : Nat := ausscheiden.getD regel
 
-/-- Beim Ausscheiden bestimmt der Monat des Ausscheidens. -/
+/-- Ausgewiesen (folgt aus der Definition): Beim Ausscheiden bestimmt der Monat des Ausscheidens. -/
 theorem ausscheiden_bestimmt (r a : Nat) : monatDerAuszahlung r (some a) = a := rfl
 
 /-! ## Ergänzungszulage des Arbeiters (§ 19 Abs 5) -/
@@ -123,6 +125,7 @@ def laengerAlsEinMonat (von bis_ : Datum) : Wertung :=
   else Wertung.ofBool (n.le bis_)
 
 /-- § 19 Abs 5: Ergänzungszulage je Monat in Cent. `hoeher`: Monatsentgelt, auf das in der höheren Gruppe Anspruch bestünde.
+Ohne Notwendigkeit 0: keine Ergänzungszulage nach Abs 5 (andere Ansprüche bleiben offen).
 
 @key 20001642/p19/abs5 -/
 def arbeiterErgaenzung (notwendig : Bool) (laenger : Wertung) (eigen hoeher : Nat) : Option Nat :=
@@ -180,7 +183,8 @@ def nachAbberufungOderAblauf (alt : Nat) (neu : Option Nat) : Option Nat :=
   | none => some 0
   | some n => if n < alt then some n else none
 
-/-- § 21a Abs 7: Wurde die Entschädigung vom `beginn` bis einschließlich `letzterTag` mindestens `n` Jahre bezogen? -/
+/-- § 21a Abs 7: Wurde die Entschädigung vom `beginn` bis einschließlich `letzterTag` mindestens `n` Jahre bezogen? Annahme: ein ununterbrochener Bezug; bei Beginn am 29. Februar zählt `Datum.plusJahre`
+(28. Februar). -/
 def mindestensJahre (beginn letzterTag : Datum) (n : Nat) : Bool := (beginn.plusJahre n).le letzterTag.folgetag
 
 /-- § 21a Abs 7: Ergänzungszulage in Cent (nach § 20 Abs 3 auf zehn Cent gerundet) nach nicht zu vertretender Abberufung, ab
@@ -235,7 +239,7 @@ theorem abgeltung_deckel (v e : Nat) (h : e ≤ v) : abgeltungHoechstens v e + e
 def promille (einwohner : Nat) : Nat :=
   if einwohner ≤ 1500 then 15 else if einwohner ≤ 3000 then 25 else if einwohner ≤ 10000 then 40 else 55
 
-/-- § 21b Abs 1: Aufwandsentschädigung je Monat in Cent (ungerundet). Ohne Zuerkennung oder bei anderer Abgeltung nichts.
+/-- § 21b Abs 1: Aufwandsentschädigung je Monat in Cent (ungerundet), für Personen, die mit Personenstandsangelegenheiten betraut sind. Ohne Zuerkennung oder bei anderer Abgeltung nichts.
 
 @key 20001642/p21b/abs1 -/
 def aufwandsentschaedigung (tag : Datum) (zuerkannt andersAbgegolten : Bool) (basis einwohner : Nat) : Option Rat :=
