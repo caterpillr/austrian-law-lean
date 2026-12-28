@@ -108,18 +108,15 @@ modelliert.
 
 * Die Bemessungsgrundlage selbst (§§ 125, 126 ASVG) und der Satzungszuschlag für Sonderzahlungen: Sie
   ist hier Eingabe; berechnet wird sie in `ASVG/BemessungKrankengeld` (`bemessung`; das Modul baut auf
-  diesem auf, daher kein Import). Die Erhöhung für Angehörige (§ 141 Abs 3 und 4, Satzung),
-  Selbstversicherte (§ 141 Abs 5).
-* Verlängerung der Höchstdauer durch Satzung bis 78 Wochen (§ 139 Abs 2), Krankengeld bei
-  abgelehntem Pensionsantrag (Abs 2a), stationäre Aufenthalte (Abs 2b), Zusammenrechnung und neuer
-  Anspruch (Abs 3, 4), Pension und Krankengeld (Abs 5).
-* Übrige Ruhensgründe (§ 143 Abs 1 Z 4 bis 8: Übergangsgeld, Zivildienst, Wiedereingliederungsgeld
-  u. a.), Ruhen auf Verfügung des Versicherungsträgers (Abs 6), mehrfacher Anspruch (Abs 4),
-  Ausnahmen nach Abs 5 (Lehrlinge, Hausbesorger), rückwirkende Gewährung bei verspäteter Meldung
-  (Abs 2 Satz 2, Ermessen).
+  diesem auf, daher kein Import).
+* Erhöhung für Angehörige und Selbstversicherte (§ 141 Abs 3 und 5), Krankengeld bei abgelehntem Pensionsantrag,
+  bei stationärem Aufenthalt, Zusammenrechnung und neuer Anspruch (§ 139 Abs 2a bis 4), die Ruhensgründe des § 143
+  Abs 1 Z 5 bis 8, rückwirkende Gewährung und die Abs 4 bis 6: in `ASVG/KrankengeldLuecken138`.
+* Verlängerung der Höchstdauer durch Satzung bis 78 Wochen (§ 139 Abs 2), Deckel der Satzungszuschläge (§ 141 Abs 4),
+  Übergangsgeld (§ 143 Abs 1 Z 4).
 * Ob jemand „Pflichtversicherter“ oder nach § 122 anspruchsberechtigt ist, und ob ein Ausschluss
   nach Abs 2 vorliegt, sind Parameter (`anspruchsberechtigt`, `ausgeschlossen`).
-* Arbeitsunfähigkeit selbst (ärztliche Feststellung), Anstaltspflege (§ 144).
+* Arbeitsunfähigkeit selbst (ärztliche Feststellung); Anstaltspflege (§§ 144 ff) in `ASVG/Anstaltspflege144`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -137,12 +134,16 @@ def wartetage : Nat := 3
 /-- Höchstdauer des Krankengeldanspruchs in Wochen (§ 139 Abs 1): 26 Wochen; 52 Wochen, wenn der
     Anspruchsberechtigte in den letzten zwölf Monaten vor dem Versicherungsfall mindestens sechs
     Monate krankenversichert war und nicht nach § 122 Abs 2 Z 2 oder 3 anspruchsberechtigt ist
-    (`ausgenommenZ2Z3`). Ohne Satzungserhöhung (Abs 2). -/
+    (`ausgenommenZ2Z3`). Ohne Satzungserhöhung (Abs 2).
+    @key 10008147/p139/abs1/satz1
+    @key 10008147/p139/abs1/satz2 -/
 def hoechstdauerWochen (monateVersichert12 : Nat) (ausgenommenZ2Z3 : Bool) : Nat :=
   if 6 ≤ monateVersichert12 && !ausgenommenZ2Z3 then 52 else 26
 
 /-- Prozentsatz der Bemessungsgrundlage am `tag` (ab 1) der Erkrankung: 50 (§ 141 Abs 1), ab dem
-    43. Tag 60 (§ 141 Abs 2). -/
+    43. Tag 60 (§ 141 Abs 2).
+    @key 10008147/p141/abs1
+    @key 10008147/p141/abs2 -/
 def prozentsatz (tag : Nat) : Nat := if 43 ≤ tag then 60 else 50
 
 /-- Tagessatz des Krankengeldes in Cent bei Bemessungsgrundlage `bgl` je Kalendertag (§ 141 Abs 1
@@ -157,7 +158,8 @@ inductive Ruhen where
   deriving DecidableEq, Repr
 
 /-- § 143 Abs 1 Z 3: Bei Anspruch auf Weiterleistung von mehr als 50 Prozent der vollen Bezüge
-    ruht das Krankengeld ganz, bei genau 50 Prozent zur Hälfte, sonst gar nicht. -/
+    ruht das Krankengeld ganz, bei genau 50 Prozent zur Hälfte, sonst gar nicht.
+    @key 10008147/p143/abs1/z3 -/
 def ruhen (fortzahlungProzent : Nat) : Ruhen :=
   if 50 < fortzahlungProzent then .ganz
   else if fortzahlungProzent = 50 then .zurHaelfte
@@ -176,7 +178,9 @@ def fortzahlungProzentEfzg (k : Krankenstand) (tag : Nat) : Nat :=
 
 /-- § 143 Abs 1 Z 1 und Abs 2 Satz 1: Das Krankengeld ruht am `tag`, solange die Arbeitsunfähigkeit
     nicht gemeldet ist, es sei denn, sie wird innerhalb einer Woche nach Beginn (bis Tag 8)
-    gemeldet. Wird später gemeldet (`meldetag` > 8), ruht es an den Tagen vor dem Meldetag. -/
+    gemeldet. Wird später gemeldet (`meldetag` > 8), ruht es an den Tagen vor dem Meldetag.
+    @key 10008147/p143/abs1/z1
+    @key 10008147/p143/abs2/satz1 -/
 def ruhtWegenMeldungAm (meldetag tag : Nat) : Bool :=
   decide (8 < meldetag) && decide (tag < meldetag)
 
@@ -196,6 +200,9 @@ structure Versicherter where
   /-- § 143 Abs 1 Z 1, Abs 2: Tag, an dem die Arbeitsunfähigkeit dem Versicherungsträger gemeldet
       wurde (gezählt wie die Krankenstandstage, Beginn = Tag 1). -/
   meldetag : Nat := 1
+  /-- Ist der achte Tag (rechnerisch letzter Tag der Meldewoche) ein Samstag, Sonntag oder Feiertag: der Tag, bis zu dem eine
+      Meldung nach Verschiebung noch nicht sicher verspätet ist (`KrankengeldLuecken138.verschobenBis`). Sonst 8. -/
+  verschobenBis : Nat := 8
 
 /-- Ergebnis für einen Tag. Jeder Nicht-Anspruch hat einen eigenen Grund. -/
 inductive Ergebnis where
@@ -207,6 +214,8 @@ inductive Ergebnis where
   | hoechstdauerErreicht
   /-- Ruht, weil die Arbeitsunfähigkeit noch nicht gemeldet ist (§ 143 Abs 1 Z 1). -/
   | ruhtWegenMeldung
+  /-- Gemeldet nach dem achten, aber bis zum verschobenen Tag: ob das Ruhen eintritt, ist nicht sicher (§ 143 Abs 2). -/
+  | meldungUngeklaert
   /-- Ruht ganz wegen Weiterleistung von mehr als 50 Prozent (§ 143 Abs 1 Z 3). -/
   | ruhtGanz
   /-- Es gebührt der Tagessatz in Cent. -/
@@ -216,13 +225,15 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Ergebnis am `tag` (ab 1) der Arbeitsunfähigkeit bei Anspruch auf Weiterleistung von
-    `fortzahlungProzent` Prozent der Bezüge (§§ 138, 139, 141, 143). -/
+    `fortzahlungProzent` Prozent der Bezüge (§§ 138, 139, 141, 143).
+    @key 10008147/p138/abs1/satz1 -/
 def tagesErgebnis (v : Versicherter) (fortzahlungProzent tag : Nat) : Ergebnis :=
   if !v.anspruchsberechtigt || v.ausgeschlossen then .keinAnspruch
   else if tag ≤ wartetage then .wartetag
   else if 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3 < tag then
     .hoechstdauerErreicht
-  else if ruhtWegenMeldungAm v.meldetag tag then .ruhtWegenMeldung
+  else if ruhtWegenMeldungAm v.meldetag tag then
+    if v.meldetag ≤ v.verschobenBis then .meldungUngeklaert else .ruhtWegenMeldung
   else match ruhen fortzahlungProzent with
     | .ganz => .ruhtGanz
     | .zurHaelfte => .gebuehrtZurHaelfte (tagessatz v.bemessungsgrundlage tag / 2)
@@ -259,6 +270,12 @@ example :
     tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 20 } 0 20 = .gebuehrt 4000 ∧
     tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 8 } 0 4 = .gebuehrt 4000 := by
   decide
+
+/-- Freier achter Tag, verschoben bis Tag 10 (§ 143 Abs 2): Meldung am Tag 10 ungeklärt, am Tag 11 verspätet. -/
+theorem meldung_freier_achter_tag :
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 10, verschobenBis := 10 } 0 9 = .meldungUngeklaert ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 11, verschobenBis := 10 } 0 9 = .ruhtWegenMeldung ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 9 } 0 5 = .ruhtWegenMeldung := by decide
 
 /-- Der Satz springt am 43. Tag von 50 auf 60 Prozent (§ 141 Abs 1 und 2). -/
 theorem satz_ab_43 :

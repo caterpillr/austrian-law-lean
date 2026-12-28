@@ -135,6 +135,7 @@ const allgemein = defineCollection({
     titel: z.string(),
     repo: z.url(),
     rechtsstand: z.string(),
+    veroeffentlicht: z.object({ tag: z.string(), commit: z.string().regex(/^[0-9a-f]{40}$/) }),   // Fußzeile: Tag des Baus und Commit
     menue: z.array(z.object({
       titel: z.string(),
       // Abschnitte mit Zwischentitel (leer: ohne)

@@ -89,7 +89,9 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
+import zoneinfo
 from pathlib import Path
 from typing import Callable
 
@@ -1870,6 +1872,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
+    "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
@@ -2608,11 +2611,21 @@ def _stand_datum() -> str:
     return stand_gesamt()["stand"]
 
 
-def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(_stand_datum())
+def datum_text(tag: datetime.date) -> str:
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
-    return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
+    return f"{tag.day}. {monate[tag.month - 1]} {tag.year}"
+
+
+def rechtsstand() -> str:
+    return datum_text(datetime.date.fromisoformat(_stand_datum()))
+
+
+def veroeffentlicht() -> dict[str, str]:
+    """Für die Fußzeile: Tag dieses Baus (Wiener Zeit) und der Commit, aus dem gebaut wird. So ist klar, welcher Stand auf der
+    Webseite steht. Der Tag kann jünger sein als der Commit, weil `docs.yml` auch ohne Push neu baut."""
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return {"tag": datum_text(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Vienna")).date()), "commit": commit}
 
 
 def _zahl(n: int) -> str:
@@ -3261,7 +3274,8 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool, fragen: list[
         return {"ziel": e[0], "name": e[1], **({"unter": unter} if unter else {})}
     gruppen = [{"titel": g, "abschnitte": [{"titel": titel, "eintraege": [eintrag(e) for e in eintraege]} for titel, eintraege in abschnitte]}
                for g, _, abschnitte in menue(hat_docs, hat_leanviz)]
-    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen,
+    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(),
+                 "veroeffentlicht": veroeffentlicht(), "menue": gruppen,
                  "suchziele": [[titel, z, bereich, stichworte.get(z, "")] for titel, z, bereich in suche_sprungziele()]}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
     seiten = [{"id": s["pfad"], "nr": nr, **s, **({"stichworte": stichworte[s["pfad"]]} if s["pfad"] in stichworte else {})}
