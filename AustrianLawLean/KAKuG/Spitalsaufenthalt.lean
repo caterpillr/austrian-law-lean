@@ -46,7 +46,6 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §22
 * @nicht-modelliert 10010285/p40/abs1/satz1: Was für private Spitäler gilt, Verweis auf die Hauptstücke A bis C.
 * @nicht-modelliert 10010285/p40/abs1/litb/satz2: Niederschrift über jede Obduktion auch im Privatspital, Pflicht ohne Bedingung.
 * @nicht-modelliert 10010285/p40/abs1/litc: Liste der Regeln für private Spitäler. Zu §§ 23, 24 und 26 steht sie in den Funktionen hier und in `KAKuG/Ambulanz.lean`, für die übrigen nicht gerechnet.
-* @nicht-modelliert 10010285/p40/abs1/litd: Weitere Regeln für gemeinnützige Spitäler, folgt mit den Gebühren.
 * @nicht-modelliert 10010285/p40/abs1/lite: Kontrolle des Arzneivorrats in Ambulatorien, folgt mit den privaten Spitälern.
 * @nicht-modelliert 10010285/p40/abs2: Die Länder können Fortbetriebsrechte regeln, reine Möglichkeit.
 * @nicht-modelliert 10010285/p40/abs3: Rechnung nach der Behandlung, folgt mit den privaten Spitälern.

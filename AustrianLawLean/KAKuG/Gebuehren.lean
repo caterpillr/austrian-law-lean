@@ -12,7 +12,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Kein anderes Entgelt:** Mehr als das gesetzlich Vorgesehene darf das Spital weder vom Patienten noch von Angehörigen verlangen.
 * **Vorauszahlung:** Das Land kann sie erlauben, aber nur von zahlungsfähigen Patienten und für höchstens 30 Tage, beim Kostenbeitrag für höchstens 28.
 * **Verzugszinsen:** Sie sind erst nach sechs Wochen möglich.
-* **Private Spitäler:** Für gemeinnützige gelten §§ 27, 28 Abs 3 und 4 und § 32 ebenso (§ 40 Abs 1 lit d). Für andere private sagt das KAKuG dazu nichts.
+* **Private Spitäler:** Für gemeinnützige gelten §§ 27, 28 Abs 3 und 4 und § 32 ebenso (§ 40 Abs 1 lit d), § 30 nicht. Für andere private nennt § 40 nichts davon, das Ergebnis ist `offen`.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** Alle vier Paragrafen gelten in dieser Fassung seit 31. Dezember 2004. Frühere Zeiten sind nicht geprüft.
 
@@ -116,15 +116,14 @@ inductive Kosten where
   | klinischerMehraufwand
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 3: Darf das Spital diese Kosten in die Gebühr einrechnen? Den laufenden Betrieb soll die Gebühr decken (§ 28 Abs 1 Satz 1).
+/-- § 27 Abs 3: Darf ein öffentliches oder gemeinnütziges Spital diese Kosten in die Gebühr einrechnen? Den laufenden Betrieb soll die Gebühr decken (§ 28 Abs 1 Satz 1).
     * @key 10010285/p27/abs3 -/
-def einrechnen : Kosten → Wertung
-  | .laufenderBetrieb => .ja
-  | .bau | .abschreibungLiegenschaften | .pensionen | .klinischerMehraufwand => .nein
+def einrechnen (s : Spital) (k : Kosten) : Wertung :=
+  if gebuehrenregelnGelten s then ofBool (k == .laufenderBetrieb) else .offen
 
 /-- **Neubau und Pensionen zahlt nicht der Patient:** Diese Kosten dürfen nicht in die Gebühr einfließen. -/
 theorem bau_nicht_in_der_gebuehr :
-    [Kosten.bau, .abschreibungLiegenschaften, .pensionen, .klinischerMehraufwand].all (fun k => einrechnen k == .nein) = true ∧ einrechnen .laufenderBetrieb = .ja := by decide
+    [Kosten.bau, .abschreibungLiegenschaften, .pensionen, .klinischerMehraufwand].all (fun k => einrechnen .oeffentlich k == .nein && einrechnen .gemeinnuetzig k == .nein && einrechnen .sonstigesPrivat k == .offen) = true ∧ einrechnen .oeffentlich .laufenderBetrieb = .ja := by decide
 
 /-! ## Weitere Entgelte (§ 27 Abs 4 bis 6) -/
 
@@ -203,37 +202,35 @@ def lkfGebuehrCent (punkte centJePunkt : Nat) : Nat := punkte * centJePunkt
 /-- **Rechenbeispiel:** 2 500 Punkte zu angenommenen 1,20 Euro ergeben 3 000 Euro. -/
 theorem lkf_beispiel : lkfGebuehrCent 2500 120 = 300000 := by decide
 
-/-- § 28 Abs 3: Sind die Gebühren gleichartiger öffentlicher Spitäler in derselben Gemeinde einheitlich festgesetzt?
+/-- § 28 Abs 3: Sind die Gebühren gleichartiger Spitäler dieser Art in derselben Gemeinde einheitlich festgesetzt?
     * @key 10010285/p28/abs3 -/
-def einheitlichFestgesetzt : List Nat → Wertung
-  | [] => .ja
-  | g :: rest => ofBool (rest.all (· == g))
+def einheitlichFestgesetzt (s : Spital) (gebuehren : List Nat) : Wertung :=
+  if gebuehrenregelnGelten s then ofBool (gebuehren.all (fun g => gebuehren.all (· == g))) else .offen
 
 /-- **Gleiche Spitäler, gleiche Gebühr:** Schon ein abweichendes Spital in der Gemeinde verletzt die Regel. -/
 theorem gleiche_spitaeler_gleiche_gebuehr :
-    einheitlichFestgesetzt [900, 900, 900] = .ja ∧ einheitlichFestgesetzt [900, 900, 901] = .nein ∧ einheitlichFestgesetzt [] = .ja := by decide
+    einheitlichFestgesetzt .oeffentlich [900, 900, 900] = .ja ∧ einheitlichFestgesetzt .oeffentlich [900, 900, 901] = .nein ∧ einheitlichFestgesetzt .sonstigesPrivat [900, 900, 900] = .offen := by decide
 
-/-- § 28 Abs 4: Ist die Gebühr eines öffentlichen Spitals hoch genug? `gebietskoerperschaft`: Bund, Land oder Gemeinde verwaltet es, dann nennt Abs 4 keine Untergrenze. `vergleich`: Gebühr des nächstgelegenen öffentlichen Spitals einer Gebietskörperschaft, das die Landesregierung als gleichartig oder annähernd gleichwertig festgestellt hat, `none` ohne solche Feststellung.
+/-- § 28 Abs 4: Ist die Gebühr eines öffentlichen oder gemeinnützigen Spitals hoch genug? `gebietskoerperschaft`: Bund, Land oder Gemeinde verwaltet es, dann nennt Abs 4 keine Untergrenze. `vergleich`: Gebühr des nächstgelegenen öffentlichen Spitals einer Gebietskörperschaft, das die Landesregierung als gleichartig oder annähernd gleichwertig festgestellt hat, `none` ohne solche Feststellung.
     * @key 10010285/p28/abs4/satz1
     * @key 10010285/p28/abs4/satz2 -/
-def hochGenug (gebietskoerperschaft : Bool) (vergleich : Option Nat) (gebuehr : Nat) : Wertung :=
-  if gebietskoerperschaft then .offen else match vergleich with
+def hochGenug (s : Spital) (gebietskoerperschaft : Bool) (vergleich : Option Nat) (gebuehr : Nat) : Wertung :=
+  if gebietskoerperschaft || !gebuehrenregelnGelten s then .offen else match vergleich with
     | none => .offen
     | some v => ofBool (decide (v ≤ gebuehr))
 
 /-- **Untergrenze für Ordensspitäler und andere:** Ihre Gebühr darf nicht unter der des nächsten vergleichbaren Spitals von Land oder Gemeinde liegen. -/
 theorem ordensspital_nicht_billiger :
-    hochGenug false (some 900) 900 = .ja ∧ hochGenug false (some 900) 899 = .nein ∧ hochGenug false none 899 = .offen ∧ hochGenug true (some 900) 899 = .offen := by decide
+    hochGenug .oeffentlich false (some 900) 900 = .ja ∧ hochGenug .oeffentlich false (some 900) 899 = .nein ∧ hochGenug .oeffentlich false none 899 = .offen ∧ hochGenug .oeffentlich true (some 900) 899 = .offen ∧ hochGenug .sonstigesPrivat false (some 900) 899 = .offen := by decide
 
-/-- § 28 Abs 5: Muss die Sozialversicherung die volle Gebühr zahlen, weil sie oder ein Gericht den Patienten zur Begutachtung eingewiesen hat? Bei anderen Gründen gilt § 27b, siehe `KAKuG/Finanzierung.lean`.
+/-- § 28 Abs 5: Muss die Sozialversicherung die volle Gebühr zahlen, weil sie oder ein Gericht den Patienten zur Begutachtung eingewiesen hat? Bei anderen Gründen gilt § 27b, siehe `KAKuG/Finanzierung.lean`. § 40 nennt Abs 5 für private Spitäler nicht.
     * @key 10010285/p28/abs5 -/
-def versicherungZahltVoll : Spitalsaufenthalt.Grund → Wertung
-  | .begutachtung true => .ja
-  | _ => .offen
+def versicherungZahltVoll (s : Spital) (g : Spitalsaufenthalt.Grund) : Wertung :=
+  if s = .oeffentlich && g == .begutachtung true then .ja else .offen
 
 /-- **Begutachtung im Spital:** Die Gebühr zahlt die Sozialversicherung in voller Höhe. -/
 theorem begutachtung_zahlt_versicherung :
-    versicherungZahltVoll (.begutachtung true) = .ja ∧ versicherungZahltVoll (.begutachtung false) = .offen ∧ versicherungZahltVoll .operation = .offen := by decide
+    versicherungZahltVoll .oeffentlich (.begutachtung true) = .ja ∧ versicherungZahltVoll .oeffentlich (.begutachtung false) = .offen ∧ versicherungZahltVoll .oeffentlich .operation = .offen ∧ versicherungZahltVoll .gemeinnuetzig (.begutachtung true) = .offen := by decide
 
 /-! ## Vorauszahlung, Eintreibung, Zinsen (§§ 30, 32) -/
 
@@ -250,15 +247,15 @@ def vorschussTage : Vorschuss → Nat
   | .pflegegebuehr => 30
   | .kostenbeitrag => 28
 
-/-- § 30 Abs 2: Darf ein öffentliches Spital für so viele Tage eine Vorauszahlung verlangen? `landSiehtVor`: Das Landesgesetz erlaubt sie. Für die LKF-Gebühr, die nicht nach Tagen rechnet, nennt Abs 2 keine Grenze in Tagen. § 40 nennt § 30 für private Spitäler nicht.
+/-- § 30 Abs 2: Darf das Spital für so viele Tage eine Vorauszahlung verlangen? `landSiehtVor`: Das Landesgesetz erlaubt sie. Für die LKF-Gebühr, die nicht nach Tagen rechnet, nennt Abs 2 keine Grenze in Tagen. § 40 nennt § 30 für private Spitäler nicht, auch nicht für gemeinnützige.
     * @key 10010285/p30/abs2 -/
-def vorauszahlung (landSiehtVor : Bool) (zahlungsfaehig : Wertung) (v : Vorschuss) (tage : Nat) : Wertung :=
-  if landSiehtVor then und zahlungsfaehig (ofBool (decide (tage ≤ vorschussTage v))) else .offen
+def vorauszahlung (s : Spital) (landSiehtVor : Bool) (zahlungsfaehig : Wertung) (v : Vorschuss) (tage : Nat) : Wertung :=
+  if s = .oeffentlich && landSiehtVor then und zahlungsfaehig (ofBool (decide (tage ≤ vorschussTage v))) else .offen
 
-/-- **Vorauszahlung:** Höchstens für 30 Tage, beim Kostenbeitrag für 28, und nur von zahlungsfähigen Patienten. -/
+/-- **Vorauszahlung im öffentlichen Spital:** Höchstens für 30 Tage, beim Kostenbeitrag für 28, und nur von zahlungsfähigen Patienten. -/
 theorem vorauszahlung_grenzen :
-    vorauszahlung true .ja .pflegegebuehr 30 = .ja ∧ vorauszahlung true .ja .pflegegebuehr 31 = .nein ∧ vorauszahlung true .ja .kostenbeitrag 28 = .ja ∧ vorauszahlung true .ja .kostenbeitrag 29 = .nein ∧
-    vorauszahlung true .nein .pflegegebuehr 10 = .nein ∧ vorauszahlung false .ja .pflegegebuehr 10 = .offen := by decide
+    vorauszahlung .oeffentlich true .ja .pflegegebuehr 30 = .ja ∧ vorauszahlung .oeffentlich true .ja .pflegegebuehr 31 = .nein ∧ vorauszahlung .oeffentlich true .ja .kostenbeitrag 28 = .ja ∧ vorauszahlung .oeffentlich true .ja .kostenbeitrag 29 = .nein ∧
+    vorauszahlung .oeffentlich true .nein .pflegegebuehr 10 = .nein ∧ vorauszahlung .oeffentlich false .ja .pflegegebuehr 10 = .offen ∧ vorauszahlung .gemeinnuetzig true .ja .pflegegebuehr 10 = .offen := by decide
 
 /-- Von wem das Spital den Rückstand eintreiben will. -/
 inductive Schuldner where
@@ -268,14 +265,14 @@ inductive Schuldner where
   | dritter
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 3: Darf ein öffentliches Spital den Rückstand ohne Klage im Verwaltungsweg eintreiben lassen? `bestaetigt`: Die Bezirksverwaltungsbehörde hat bestätigt, dass der Rückstandsausweis vollstreckbar ist.
+/-- § 30 Abs 3: Darf das Spital den Rückstand ohne Klage im Verwaltungsweg eintreiben lassen? Abs 3 nennt nur öffentliche. `bestaetigt`: Die Bezirksverwaltungsbehörde hat bestätigt, dass der Rückstandsausweis vollstreckbar ist.
     * @key 10010285/p30/abs3 -/
-def verwaltungsvollstreckung (sch : Schuldner) (bestaetigt : Bool) : Wertung :=
-  if sch = .patient && bestaetigt then .ja else .offen
+def verwaltungsvollstreckung (s : Spital) (sch : Schuldner) (bestaetigt : Bool) : Wertung :=
+  if s = .oeffentlich && sch = .patient && bestaetigt then .ja else .offen
 
-/-- **Eintreiben ohne Gericht:** Gegen den Patienten genügt der Rückstandsausweis mit Bestätigung der Behörde. Für andere Schuldner entscheidet das Landesgesetz. -/
+/-- **Eintreiben ohne Gericht:** Beim öffentlichen Spital genügt gegen den Patienten der Rückstandsausweis mit Bestätigung der Behörde. Für andere Schuldner entscheidet das Landesgesetz. -/
 theorem eintreiben_ohne_gericht :
-    verwaltungsvollstreckung .patient true = .ja ∧ verwaltungsvollstreckung .patient false = .offen ∧ verwaltungsvollstreckung .dritter true = .offen := by decide
+    verwaltungsvollstreckung .oeffentlich .patient true = .ja ∧ verwaltungsvollstreckung .oeffentlich .patient false = .offen ∧ verwaltungsvollstreckung .oeffentlich .dritter true = .offen ∧ verwaltungsvollstreckung .gemeinnuetzig .patient true = .offen := by decide
 
 /-- § 32 Satz 1: Ist die Gebühr heute fällig? Sie wird es mit dem Tag der Vorschreibung.
     * @key 10010285/p32/t1/satz1 -/

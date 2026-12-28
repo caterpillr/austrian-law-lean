@@ -1,7 +1,10 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KAKuG.Gebuehren
+
 /-!
 # Krankenanstalt: Kostenbeitrag je Verpflegstag (§ 27a KAKuG, § 46a Wr. KAG, Kostenbeitragsverordnung Wien)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Krankenanstalten- und Kuranstaltengesetz (KAKuG,
+Fassung: RIS, geltende Fassung am 9. Dezember 2026 (§ 27a KAKuG: 28. Dezember 2026), CC BY 4.0. Krankenanstalten- und Kuranstaltengesetz (KAKuG,
 Gesetzesnummer 10010285): § 27a (`NOR40190593`). **Landesrecht Wien:** Wiener Krankenanstaltengesetz 1987 (Gesetzesnummer
 20000282): § 46a (`LWI40012480`); Kostenbeitragsverordnung der Wiener Landesregierung (Gesetzesnummer 20000739, LGBl.
 für Wien Nr. 71/2025): § 1 (`LWI40017893`), § 2 (`LWI40017894`), in Kraft seit 1. Jänner 2026. Eine kundgemachte künftige
@@ -58,7 +61,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "KAKuG §27a" --gericht Justiz --text` (0 Treffer). Zur Lesart, dass der Beitrag von 0,73 Euro
+* **VwGH 20. 2. 2008, 2007/08/0308:** Die Befreiung wegen sozialer Schutzbedürftigkeit gilt nur für den Beitrag nach § 27a. Für
+  den Kostenbeitrag nach § 447f Abs 7 ASVG fehlt sie, eine planwidrige Lücke ist das nicht.
+* **VwGH 30. 9. 2015, Ra 2014/15/0005:** Die Entschädigung für seltene, schwere Komplikationen ohne Haftung (§ 27a Abs 6 Satz 2) ist
+  nach den Erläuterungen im Wesentlichen eine Klarstellung.
+
+Abgefragt am 28. Dezember 2026: Rechtssätze von VwGH, OGH (0 Treffer) und VfGH (0 Treffer) zu `KAKuG §27a`. Zur Lesart, dass der Beitrag von 0,73 Euro
 (Abs 5) je Verpflegstag zu bezahlen ist, fand sich daher keine Rechtsprechung (siehe Annahmen).
 
 ## Befunde
@@ -70,6 +78,12 @@ Abgefragt: `ris.py judikatur "KAKuG §27a" --gericht Justiz --text` (0 Treffer).
 * **Höchstens 28 Tage im Kalenderjahr (`hoechstens_28_tage`, `mehr_tage_nie_weniger`):** Kein Pflegling zahlt für mehr als 28
   Kalendertage im Jahr; mehr Tage kosten nie weniger, aber nie mehr als für 28 Tage (Wien: höchstens 28 mal 15,59 Euro =
   436,52 Euro).
+* **Verlegung in ein anderes Spital (`verlegung_nur_einmal_zahlen`):** Den Tag der Verlegung verrechnet nur das Spital, in das der
+  Patient kommt.
+* **Woher die 7,82 Euro kommen (`hoechstbeitrag_2005`):** Für 2005 durften alle drei Beiträge zusammen zehn Euro nicht übersteigen. Nach
+  Abzug von 1,45 und 0,73 Euro bleiben für den Kostenbeitrag 7,82 Euro. Diesen Betrag nennen mehrere Landesgesetze.
+* **Schwere Komplikation ohne Fehler (`entschaedigung_ohne_haftung`):** Das Land muss auch dann eine Entschädigung vorsehen, wenn das
+  Spital nicht haftet, die Komplikation aber selten und schwer war und erheblich geschadet hat.
 * **Kinder zahlen nichts (`unter_achtzehn_zahlt_nichts`):** Wer das 18. Lebensjahr nicht vollendet hat, zahlt weder im
   Grundsatzgesetz noch in Wien einen der Beiträge.
 
@@ -92,19 +106,21 @@ Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen dah
 
 * Die anderen Länder: Steiermark, Oberösterreich, Salzburg und Tirol stehen in `StKAG/Kostenbeitrag.lean`, `OoeKAG/Kostenbeitrag.lean`,
   `SKAG/Kostenbeitrag.lean` und `TirKAG/Kostenbeitrag.lean`; Niederösterreich, Kärnten, Burgenland und Vorarlberg sind nicht gelesen.
-  Nicht modelliert sind ferner die Valorisierung nach Verbraucherpreisindex (§ 27a Abs 4 KAKuG,
-  § 46a Abs 4 Wr. KAG) und die Höchstgrenze von zehn Euro (Basis 2005) für die Summe der Beiträge, die Transferierung (der Tag
-  der Transferierung wird nur von der aufnehmenden Anstalt eingehoben), die Berechnung des monatlichen Nettoeinkommens
-  (§ 46a Abs 2b), das Eintreiben (§ 30 KAKuG), Begleitpersonen (§ 27 Abs 6), Sonderklassegebühren und weitere Entgelte
-  (§ 27 Abs 4); die Pflegegebühren selbst (Eurowert je LKF-Punkt, Landesverordnung).
-* Die Verwendung des Beitrags von 0,73 Euro für Entschädigungen nach Behandlungsschäden (§ 27a Abs 6 KAKuG).
+  Nicht modelliert sind ferner die Valorisierung nach § 46a Abs 4 Wr. KAG, die Berechnung des monatlichen Nettoeinkommens
+  (§ 46a Abs 2b), das Eintreiben, Begleitpersonen, Sonderklassegebühren, weitere Entgelte und die
+  Pflegegebühr (dazu `KAKuG/Gebuehren.lean`).
+* @nicht-modelliert 10010285/p27a/abs4/satz1: Jährliche Anpassung an den Verbraucherpreisindex 1986, die Indexwerte stehen nicht im Gesetz.
+* @nicht-modelliert 10010285/p27a/abs4/satz2: Übergang für 2005 und 2006, wenn die Anpassung die zehn Euro überstiegen hätte.
+* Wie viel jemand als Entschädigung bekommt und wer darüber entscheidet, steht im Landesrecht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 27a KAKuG, § 46a Wr. KAG, Wr. Kostenbeitragsverordnung (Kostenbeitrag je Verpflegstag) | `unter_achtzehn_zahlt_nichts`, `hoechstens_28_tage`, `mehr_tage_nie_weniger`, `nie_mehr_als_28_tage`, `wien_tagessatz_normal`, `wien_tagessatz_ermaessigt`, `wien_hoeher_als_grundsatz`
+-- Modultabelle: § 27a KAKuG, § 46a Wr. KAG, Wr. Kostenbeitragsverordnung (Kostenbeitrag je Verpflegstag) | `unter_achtzehn_zahlt_nichts`, `hoechstens_28_tage`, `mehr_tage_nie_weniger`, `nie_mehr_als_28_tage`, `wien_tagessatz_normal`, `wien_tagessatz_ermaessigt`, `wien_hoeher_als_grundsatz`, `verlegung_nur_einmal_zahlen`, `hoechstbeitrag_2005`, `entschaedigung_ohne_haftung`, `keinen_kostenbeitrag_zahlen`
 
 namespace AustrianLawLean.KAKuG.Kostenbeitrag
+
+open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-- Die Gebührenklasse des Pfleglings. -/
 inductive Klasse where
@@ -167,7 +183,12 @@ def Pflegling.entschaedigungPflichtig (p : Pflegling) : Bool :=
     ((p.sozialversichert && decide (p.klasse = .allgemein)) || decide (p.klasse = .sonderklasse))
 
 /-- Grundsatzgesetz § 27a Abs 1, 3, 5, 7: Betrag je Verpflegstag in Cent bei den Sätzen `s`: Kostenbeitrag und
-    Fondsbeitrag, wenn Abs 1 gilt, dazu der Entschädigungsbeitrag, wenn Abs 5 gilt. -/
+    Fondsbeitrag, wenn Abs 1 gilt, dazu der Entschädigungsbeitrag, wenn Abs 5 gilt. Das gilt für öffentliche und gemeinnützige
+    Spitäler, für andere private nennt § 40 den § 27a nicht (`tagessatzImSpital`).
+    * @key 10010285/p27a/abs1/satz1
+    * @key 10010285/p27a/abs3/satz1
+    * @key 10010285/p27a/abs5/satz1
+    * @key 10010285/p27a/abs7 -/
 def tagessatz (s : Saetze) (p : Pflegling) : Nat :=
   (if p.kostenbeitragPflichtig then s.kostenbeitrag + s.fonds else 0) +
     (if p.entschaedigungPflichtig then s.entschaedigung else 0)
@@ -177,7 +198,10 @@ def wienTagessatz (s : Saetze) (p : Pflegling) : Nat :=
   (if p.kostenbeitragPflichtig then s.kostenbeitrag + (if p.fondskrankenanstalt then s.fonds else 0) else 0) +
     (if p.entschaedigungPflichtig then s.entschaedigung else 0)
 
-/-- Die einhebbaren Tage: höchstens 28 Kalendertage im Jahr, abzüglich der im Jahr schon verrechneten Tage. -/
+/-- Die einhebbaren Tage: höchstens 28 Kalendertage im Jahr, abzüglich der im Jahr schon verrechneten Tage.
+    * @key 10010285/p27a/abs1/satz2
+    * @key 10010285/p27a/abs3/satz2
+    * @key 10010285/p27a/abs5/satz2 -/
 def einhebbareTage (verpflegstage schonVerrechnet : Nat) : Nat := min verpflegstage (hoechsttage - schonVerrechnet)
 
 /-- Betrag in Cent für verpflegstage Verpflegstage bei Tagessatz `satz`, wenn im Kalenderjahr schon schonVerrechnet
@@ -258,5 +282,94 @@ example :
     für drei weitere Tage. -/
 example : betrag 1559 10 0 = 15590 ∧ betrag 1559 10 25 = 4677 ∧ betrag 1559 10 28 = 0 := by
   decide
+
+/-! ## Ausnahmen, Verlegung, Höchstgrenze, Entschädigung (§ 27a Abs 1 bis 6 KAKuG) -/
+
+/-- § 27a Abs 1, 3 und 5: Beitrag je Spitalstag in Cent in diesem Spital. `none`: privat und nicht gemeinnützig, § 40 nennt § 27a dafür nicht. -/
+def tagessatzImSpital (sp : Gebuehren.Spital) (s : Saetze) (p : Pflegling) : Option Nat :=
+  if Gebuehren.gebuehrenregelnGelten sp then some (tagessatz s p) else none
+
+/-- **Welche Spitäler:** Der Kostenbeitrag gilt in öffentlichen und gemeinnützigen Spitälern. -/
+theorem kostenbeitrag_in_welchem_spital :
+    tagessatzImSpital .oeffentlich grundsatz erwachsene = some 581 ∧ tagessatzImSpital .gemeinnuetzig grundsatz erwachsene = some 581 ∧
+    tagessatzImSpital .sonstigesPrivat grundsatz erwachsene = none := by decide
+
+/-- Umstand, der von den Beiträgen befreien kann. -/
+inductive Befreiung where
+  /-- Für die Person wird schon ein Kostenbeitrag nach einem anderen Bundesgesetz bezahlt. -/
+  | andererKostenbeitrag
+  /-- Mutterschaft, eine Krankheit damit oder eine Folge der Geburt. -/
+  | mutterschaft
+  | organspende
+  /-- Besondere soziale Schutzbedürftigkeit. Zu berücksichtigen sind Familie, Einkommen, Vermögen, Art und Dauer der Krankheit. -/
+  | sozialSchutzbeduerftig (gegeben : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 27a Abs 1, 3 und 5, je Satz 3: Befreit einer dieser Umstände von den Beiträgen? `landBefreitWeitere`: Das Landesgesetz befreit
+    die Person aus einem anderen Grund, das Gesetz nennt seine Gruppen mit „jedenfalls“.
+    * @key 10010285/p27a/abs1/satz3
+    * @key 10010285/p27a/abs3/satz3
+    * @key 10010285/p27a/abs5/satz3 -/
+def befreit (landBefreitWeitere : Bool) (b : List Befreiung) : Wertung :=
+  b.foldr (fun u w => oder (match u with
+    | .andererKostenbeitrag | .mutterschaft | .organspende => .ja
+    | .sozialSchutzbeduerftig gegeben => gegeben) w) (ofBool landBefreitWeitere)
+
+/-- **Wer keinen Kostenbeitrag zahlt:** Mutterschaft, Organspende, ein anderer Kostenbeitrag und soziale Schutzbedürftigkeit befreien. Das Land kann weitere Gruppen befreien. -/
+theorem keinen_kostenbeitrag_zahlen :
+    [Befreiung.andererKostenbeitrag, .mutterschaft, .organspende, .sozialSchutzbeduerftig .ja].all (fun b => befreit false [b] == .ja) = true ∧
+    befreit false [.sozialSchutzbeduerftig .nein] = .nein ∧ befreit false [.sozialSchutzbeduerftig .offen] = .offen ∧ befreit true [] = .ja ∧ befreit false [] = .nein := by decide
+
+/-- § 27a Abs 1, 3 und 5, je Satz 4: Für wie viele Tage darf bei einer Verlegung das erste und das zweite Spital den Beitrag einheben?
+    `ersteTage` und `zweiteTage` zählen beide den Tag der Verlegung mit. `schonVerrechnet`: Tage davor im selben Kalenderjahr.
+    * @key 10010285/p27a/abs1/satz4
+    * @key 10010285/p27a/abs3/satz4
+    * @key 10010285/p27a/abs5/satz4 -/
+def tageBeiVerlegung (ersteTage zweiteTage schonVerrechnet : Nat) : Nat × Nat :=
+  let erstes := einhebbareTage (ersteTage - 1) schonVerrechnet
+  (erstes, einhebbareTage zweiteTage (schonVerrechnet + erstes))
+
+/-- **Verlegung in ein anderes Spital:** Den Tag der Verlegung verrechnet nur das zweite Spital. Wer fünf Tage im ersten und vier im zweiten liegt, zahlt für acht Tage, nicht für neun. Mehr als 28 Tage im Jahr werden es auch so nicht. -/
+theorem verlegung_nur_einmal_zahlen :
+    tageBeiVerlegung 5 4 0 = (4, 4) ∧ tageBeiVerlegung 5 4 22 = (4, 2) ∧ tageBeiVerlegung 1 4 0 = (0, 4) := by decide
+
+/-- § 27a Abs 2: Durfte das Land den Kostenbeitrag für 2005 so hoch festsetzen? Alle drei Beiträge zusammen durften zehn Euro nicht
+    übersteigen, in Cent. Für spätere Jahre kommt die Anpassung an den Preisindex dazu.
+    * @key 10010285/p27a/abs2 -/
+def kostenbeitragZulaessig2005 (cent : Nat) : Bool := decide (cent + grundsatz.fonds + grundsatz.entschaedigung ≤ 1000)
+
+/-- **Woher die 7,82 Euro kommen:** Das ist der höchste Kostenbeitrag, der 2005 neben 1,45 und 0,73 Euro erlaubt war. -/
+theorem hoechstbeitrag_2005 : kostenbeitragZulaessig2005 782 = true ∧ kostenbeitragZulaessig2005 783 = false := by decide
+
+/-- Haftet das Spital für den Schaden aus der Behandlung? -/
+inductive Haftung where
+  | eindeutig
+  | nichtEindeutig
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Woher der Patient Geld bekommen kann. -/
+inductive Entschaedigung where
+  /-- Vom Spital als Schadenersatz. -/
+  | schadenersatz
+  /-- Aus dem Topf, in den die Patienten 0,73 Euro einzahlen. Ob und wie viel, regelt das Land. -/
+  | patientenentschaedigung
+  /-- § 27a sagt es nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 27a Abs 6: Wofür ist der Topf für Behandlungsschäden da? `seltenUndSchwer`: seltene, schwerwiegende Komplikation. `erheblichGeschaedigt`: Sie hat zu einer erheblichen Schädigung geführt. Für private Spitäler, die nicht gemeinnützig sind, ist es `offen`.
+    * @key 10010285/p27a/abs6/satz1
+    * @key 10010285/p27a/abs6/satz2 -/
+def entschaedigung (sp : Gebuehren.Spital) (h : Haftung) (seltenUndSchwer erheblichGeschaedigt : Wertung) : Entschaedigung :=
+  if h = .eindeutig then .schadenersatz
+  else if Gebuehren.gebuehrenregelnGelten sp && (h = .nichtEindeutig || und seltenUndSchwer erheblichGeschaedigt = .ja) then .patientenentschaedigung
+  else .offen
+
+/-- **Schwere Komplikation ohne Fehler:** Haftet das Spital nicht oder ist das unklar, kommt die Entschädigung aus dem Topf der Patienten in Frage. Ohne Haftung muss die Komplikation selten und schwer gewesen sein und erheblich geschadet haben. -/
+theorem entschaedigung_ohne_haftung :
+    entschaedigung .oeffentlich .keine .ja .ja = .patientenentschaedigung ∧ entschaedigung .oeffentlich .keine .nein .ja = .offen ∧ entschaedigung .oeffentlich .keine .ja .nein = .offen ∧
+    entschaedigung .gemeinnuetzig .nichtEindeutig .nein .nein = .patientenentschaedigung ∧ entschaedigung .sonstigesPrivat .nichtEindeutig .ja .ja = .offen ∧
+    entschaedigung .sonstigesPrivat .eindeutig .nein .nein = .schadenersatz := by decide
 
 end AustrianLawLean.KAKuG.Kostenbeitrag

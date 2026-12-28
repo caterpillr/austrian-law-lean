@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KAKuG.Gebuehren
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
 
 /-!
@@ -81,24 +82,25 @@ structure Landesregel where
   lkfOhneFonds : Bool
   deriving DecidableEq, Repr
 
-/-- § 27b Abs 1 und § 28 Abs 2: Wie rechnet ein öffentliches oder gemeinnütziges Spital ab? `fondsspital`: Der Landesgesundheitsfonds finanziert es. `sozialversichert`: der Patient. `sonderleistung`: Es geht um eine Leistung, für die eine Sondergebühr vorgesehen ist.
+/-- § 27b Abs 1 und § 28 Abs 2: Wie rechnet das Spital ab? `none`: Für private Spitäler, die nicht gemeinnützig sind, sagen §§ 27b und 28 es nicht. `fondsspital`: Der Landesgesundheitsfonds finanziert es. `sozialversichert`: der Patient. `sonderleistung`: Es geht um eine Leistung, für die eine Sondergebühr vorgesehen ist.
     * @key 10010285/p27b/abs1/satz1
     * @key 10010285/p27b/abs1/satz2
     * @key 10010285/p28/abs2 -/
-def abrechnung (l : Landesregel) (fondsspital sozialversichert sonderleistung : Bool) : Abrechnung :=
-  if sonderleistung then .sondergebuehr
-  else if fondsspital && (sozialversichert || l.nichtVersicherteUeberFonds) then .landesgesundheitsfonds
-  else if l.lkfOhneFonds then .lkfGebuehr else .pflegegebuehr
+def abrechnung (s : Gebuehren.Spital) (l : Landesregel) (fondsspital sozialversichert sonderleistung : Bool) : Option Abrechnung :=
+  if s = .sonstigesPrivat then none
+  else if sonderleistung then some .sondergebuehr
+  else if fondsspital && (sozialversichert || l.nichtVersicherteUeberFonds) then some .landesgesundheitsfonds
+  else some (if l.lkfOhneFonds then .lkfGebuehr else .pflegegebuehr)
 
 /-- **Versichert im Fondsspital:** Das Spital rechnet mit dem Fonds ab, egal was das Land für andere vorsieht. Nur Sondergebühren sind ausgenommen. -/
-theorem versicherte_ueber_den_fonds (l : Landesregel) :
-    abrechnung l true true false = .landesgesundheitsfonds ∧ abrechnung l true true true = .sondergebuehr := by
-  simp [abrechnung]
+theorem versicherte_ueber_den_fonds (s : Gebuehren.Spital) (hs : s ≠ .sonstigesPrivat) (l : Landesregel) :
+    abrechnung s l true true false = some .landesgesundheitsfonds ∧ abrechnung s l true true true = some .sondergebuehr := by
+  simp [abrechnung, hs]
 
 /-- **Nicht versichert oder kein Fondsspital:** Das Land entscheidet zwischen Fonds, Punkten und Tagessatz. -/
 theorem nicht_versichert_entscheidet_land :
-    abrechnung ⟨true, false⟩ true false false = .landesgesundheitsfonds ∧ abrechnung ⟨false, true⟩ true false false = .lkfGebuehr ∧ abrechnung ⟨false, false⟩ true false false = .pflegegebuehr ∧
-    abrechnung ⟨true, true⟩ false true false = .lkfGebuehr ∧ abrechnung ⟨true, false⟩ false true false = .pflegegebuehr := by decide
+    abrechnung .oeffentlich ⟨true, false⟩ true false false = some .landesgesundheitsfonds ∧ abrechnung .oeffentlich ⟨false, true⟩ true false false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨false, false⟩ true false false = some .pflegegebuehr ∧
+    abrechnung .oeffentlich ⟨true, true⟩ false true false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨true, false⟩ false true false = some .pflegegebuehr ∧ abrechnung .sonstigesPrivat ⟨true, true⟩ false true false = none := by decide
 
 /-- § 27b Abs 5 Satz 1: Sind diese Voraussetzungen erfüllt, damit das Spital Geld nach der Vereinbarung über die Gesundheitsfinanzierung bekommt? `planung`: Es entspricht den Zielen des Österreichischen Strukturplans und den Verordnungen dazu. `dokumentation`: Es erfüllt die Pflichten nach dem Dokumentationsgesetz.
     * @key 10010285/p27b/abs5/satz1 -/
@@ -119,20 +121,20 @@ structure Anteile where
   land : Nat
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1: Entspricht die Aufteilung den Vorgaben? Der ganze Abgang (Betriebs- und Erhaltungskosten minus Einnahmen) ist zu decken, und Bezirk, Sprengel und Land tragen zusammen mindestens die Hälfte.
+/-- § 34 Abs 1: Entspricht die Aufteilung beim öffentlichen Spital den Vorgaben? Für private ist es `offen`. Der ganze Abgang (Betriebs- und Erhaltungskosten minus Einnahmen) ist zu decken, und Bezirk, Sprengel und Land tragen zusammen mindestens die Hälfte.
     * @key 10010285/p34/abs1/satz1
     * @key 10010285/p34/abs1/satz2 -/
-def aufteilungZulaessig (kosten einnahmen : Nat) (a : Anteile) : Wertung :=
+def aufteilungZulaessig (oeffentlich : Bool) (kosten einnahmen : Nat) (a : Anteile) : Wertung :=
   let abgang := kosten - einnahmen
-  let oeffentlich := a.beitragsbezirk + a.sprengel + a.land
-  ofBool (a.traeger + oeffentlich == abgang && decide (abgang ≤ 2 * oeffentlich))
+  let gemeinsam := a.beitragsbezirk + a.sprengel + a.land
+  if oeffentlich then ofBool (a.traeger + gemeinsam == abgang && decide (abgang ≤ 2 * gemeinsam)) else .offen
 
 /-- **Mindestens die Hälfte:** Bei 100 Millionen Euro Kosten und 90 Millionen Einnahmen fehlen 10 Millionen. Das Spital selbst darf davon höchstens 5 Millionen tragen. -/
 theorem haelfte_des_abgangs :
-    aufteilungZulaessig 100000000 90000000 ⟨5000000, 1000000, 1000000, 3000000⟩ = .ja ∧ aufteilungZulaessig 100000000 90000000 ⟨5000001, 1000000, 1000000, 2999999⟩ = .nein ∧
-    aufteilungZulaessig 100000000 90000000 ⟨4000000, 1000000, 1000000, 3000000⟩ = .nein := by decide
+    aufteilungZulaessig true 100000000 90000000 ⟨5000000, 1000000, 1000000, 3000000⟩ = .ja ∧ aufteilungZulaessig true 100000000 90000000 ⟨5000001, 1000000, 1000000, 2999999⟩ = .nein ∧
+    aufteilungZulaessig true 100000000 90000000 ⟨4000000, 1000000, 1000000, 3000000⟩ = .nein ∧ aufteilungZulaessig false 100000000 90000000 ⟨5000000, 1000000, 1000000, 3000000⟩ = .offen := by decide
 
-/-- § 34 Abs 2: Kann die Sitzgemeinde statt des Rechtsträgers zahlen? `spitalDesLandes`: Ein Bundesland betreibt es. `gemeindeEinverstanden`: Die Gemeinde, in der es steht, hat zugestimmt.
+/-- § 34 Abs 2: Kann beim öffentlichen Spital die Sitzgemeinde statt des Rechtsträgers zahlen? `spitalDesLandes`: Ein Bundesland betreibt es. `gemeindeEinverstanden`: Die Gemeinde, in der es steht, hat zugestimmt.
     * @key 10010285/p34/abs2 -/
 def sitzgemeindeKannZahlen (spitalDesLandes gemeindeEinverstanden : Bool) : Wertung :=
   if spitalDesLandes then ofBool gemeindeEinverstanden else .offen

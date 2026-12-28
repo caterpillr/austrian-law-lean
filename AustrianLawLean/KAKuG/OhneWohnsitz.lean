@@ -8,7 +8,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Notfall:** Unabweisbare Patienten muss das öffentliche Spital aufnehmen, auch ohne Wohnsitz und ohne Geld.
 * **Kein Notfall:** Das Land kann erlauben, die Aufnahme abzulehnen, wenn jemand ohne Wohnsitz in Österreich die Kosten weder bezahlt noch sicherstellt oder wenn sonst Patienten mit Wohnsitz zu lange warten müssten.
 * **Tatsächliche Kosten:** Von Ausländern kann das Spital statt der üblichen Gebühr die tatsächlichen Kosten verlangen, wenn das Land es vorsieht. Fünf Gruppen sind geschützt, etwa Versicherte und EWR-Bürger.
-* **Private Spitäler:** § 40 nennt § 29 für sie nicht. Das Modell gilt nur für öffentliche.
+* **Private Spitäler:** § 40 nennt § 29 für sie nicht. Das Ergebnis ist dort `offen`.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 29 gilt in dieser Fassung seit 16. Jänner 2019. Frühere Zeiten sind nicht geprüft.
 
@@ -47,8 +47,10 @@ structure Land where
   versorgungSchuetzen : Bool
   deriving DecidableEq, Repr
 
-/-- Wer in ein öffentliches Spital will. -/
+/-- Wer ins Spital will. -/
 structure Patient where
+  /-- Das Spital ist ein öffentliches. -/
+  oeffentlichesSpital : Bool
   /-- Wohnsitz in Österreich. -/
   wohnsitz : Bool
   /-- Die voraussichtlichen Kosten sind bezahlt oder sichergestellt. -/
@@ -64,7 +66,7 @@ inductive Aufnahme where
   | darfAblehnen
   /-- § 29 gibt keinen Grund zur Ablehnung. Es gelten die allgemeinen Regeln des § 22. -/
   | keinGrundZurAblehnung
-  /-- Es hängt an einer offenen Wertung. -/
+  /-- Es hängt an einer offenen Wertung, oder das Spital ist privat. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -72,22 +74,23 @@ inductive Aufnahme where
     * @key 10010285/p29/abs1
     * @key 10010285/p29/abs1a -/
 def aufnahme (l : Land) (versorgungGefaehrdet : Wertung) (p : Patient) : Aufnahme :=
-  if p.unabweisbar then .muss
+  if !p.oeffentlichesSpital then .offen
+  else if p.unabweisbar then .muss
   else if p.wohnsitz then .keinGrundZurAblehnung
   else match oder (ofBool (l.nurNotfaelleOhneSicherstellung && !p.kostenGesichert)) (und (ofBool l.versorgungSchuetzen) versorgungGefaehrdet) with
     | .ja => .darfAblehnen
     | .nein => .keinGrundZurAblehnung
     | .offen => .offen
 
-/-- **Notfall:** Unabweisbare muss das Spital aufnehmen, egal ob sie hier wohnen oder zahlen können. -/
+/-- **Notfall:** Unabweisbare muss das öffentliche Spital aufnehmen, egal ob sie hier wohnen oder zahlen können. -/
 theorem notfall_immer_aufnehmen (l : Land) (w : Wertung) (wohnsitz gesichert : Bool) :
-    aufnahme l w ⟨wohnsitz, gesichert, true⟩ = .muss := rfl
+    aufnahme l w ⟨true, wohnsitz, gesichert, true⟩ = .muss := rfl
 
 /-- **Ohne Wohnsitz und ohne Sicherheit:** Das Spital darf ablehnen, wenn das Land es erlaubt. Auch wer zahlt, kann abgelehnt werden, wenn sonst die Versorgung leidet. Mit Wohnsitz in Österreich gibt § 29 keinen Grund. -/
 theorem ablehnen_ohne_wohnsitz :
-    aufnahme ⟨true, false⟩ .nein ⟨false, false, false⟩ = .darfAblehnen ∧ aufnahme ⟨true, false⟩ .nein ⟨false, true, false⟩ = .keinGrundZurAblehnung ∧ aufnahme ⟨false, false⟩ .ja ⟨false, false, false⟩ = .keinGrundZurAblehnung ∧
-    aufnahme ⟨false, true⟩ .ja ⟨false, true, false⟩ = .darfAblehnen ∧ aufnahme ⟨false, true⟩ .nein ⟨false, true, false⟩ = .keinGrundZurAblehnung ∧ aufnahme ⟨false, true⟩ .offen ⟨false, true, false⟩ = .offen ∧
-    aufnahme ⟨true, true⟩ .ja ⟨true, false, false⟩ = .keinGrundZurAblehnung := by decide
+    aufnahme ⟨true, false⟩ .nein ⟨true, false, false, false⟩ = .darfAblehnen ∧ aufnahme ⟨true, false⟩ .nein ⟨true, false, true, false⟩ = .keinGrundZurAblehnung ∧ aufnahme ⟨false, false⟩ .ja ⟨true, false, false, false⟩ = .keinGrundZurAblehnung ∧
+    aufnahme ⟨false, true⟩ .ja ⟨true, false, true, false⟩ = .darfAblehnen ∧ aufnahme ⟨false, true⟩ .nein ⟨true, false, true, false⟩ = .keinGrundZurAblehnung ∧ aufnahme ⟨false, true⟩ .offen ⟨true, false, true, false⟩ = .offen ∧
+    aufnahme ⟨true, true⟩ .ja ⟨true, true, false, false⟩ = .keinGrundZurAblehnung ∧ aufnahme ⟨true, true⟩ .ja ⟨false, false, false, true⟩ = .offen := by decide
 
 /-- Umstand, der vor den tatsächlichen Kosten schützen kann (Abs 2 Z 1 bis 5). -/
 inductive Schutz where
@@ -108,7 +111,7 @@ def Schutz.greift : Schutz → Wertung
   | .asyl nachGesetz1997 => if nachGesetz1997 then .ja else .offen
   | .krankenversichert | .zwischenstaatlich | .ewrBuerger => .ja
 
-/-- § 29 Abs 2: Darf das öffentliche Spital statt der üblichen Gebühr die tatsächlichen Behandlungskosten verlangen? `landSiehtVor`: Landesgesetz und Landesregierung haben es vorgesehen. `fremd`: Der Patient ist kein österreichischer Staatsbürger. Ohne diese Grundlage darf das Spital kein anderes Entgelt verlangen (§ 27 Abs 5).
+/-- § 29 Abs 2: Darf das Spital statt der üblichen Gebühr die tatsächlichen Behandlungskosten verlangen? `landSiehtVor`: Landesgesetz und Landesregierung haben es vorgesehen. `fremd`: Der Patient ist kein österreichischer Staatsbürger. Ohne diese Grundlage darf das Spital kein anderes Entgelt verlangen (§ 27 Abs 5). Für private Spitäler ist es `offen`.
     * @key 10010285/p29/abs2/satz1
     * @key 10010285/p29/abs2/satz2
     * @key 10010285/p29/abs2/z1
@@ -116,13 +119,13 @@ def Schutz.greift : Schutz → Wertung
     * @key 10010285/p29/abs2/z3
     * @key 10010285/p29/abs2/z4
     * @key 10010285/p29/abs2/z5 -/
-def tatsaechlicheKosten (landSiehtVor fremd : Bool) (umstaende : List Schutz) : Wertung :=
-  und (ofBool (landSiehtVor && fremd)) (nicht (umstaende.foldr (fun s w => oder s.greift w) .nein))
+def tatsaechlicheKosten (oeffentlich landSiehtVor fremd : Bool) (umstaende : List Schutz) : Wertung :=
+  if oeffentlich then und (ofBool (landSiehtVor && fremd)) (nicht (umstaende.foldr (fun s w => oder s.greift w) .nein)) else .offen
 
 /-- **Tatsächliche Kosten:** Möglich sind sie bei Ausländern ohne Schutz. Jeder der geschützten Umstände schließt sie aus, ein Notfall im Ausland aber nicht. -/
 theorem tatsaechliche_kosten :
-    tatsaechlicheKosten true true [] = .ja ∧ tatsaechlicheKosten false true [] = .nein ∧ tatsaechlicheKosten true false [] = .nein ∧
-    [Schutz.notfall true, .asyl true, .krankenversichert, .zwischenstaatlich, .ewrBuerger].all (fun s => tatsaechlicheKosten true true [s] == .nein && tatsaechlicheKosten true true [.notfall false, s] == .nein) = true ∧
-    tatsaechlicheKosten true true [.notfall false] = .ja ∧ tatsaechlicheKosten true true [.asyl false] = .offen ∧ tatsaechlicheKosten true true [.asyl false, .krankenversichert] = .nein := by decide
+    tatsaechlicheKosten true true true [] = .ja ∧ tatsaechlicheKosten true false true [] = .nein ∧ tatsaechlicheKosten true true false [] = .nein ∧
+    [Schutz.notfall true, .asyl true, .krankenversichert, .zwischenstaatlich, .ewrBuerger].all (fun s => tatsaechlicheKosten true true true [s] == .nein && tatsaechlicheKosten true true true [.notfall false, s] == .nein) = true ∧
+    tatsaechlicheKosten true true true [.notfall false] = .ja ∧ tatsaechlicheKosten true true true [.asyl false] = .offen ∧ tatsaechlicheKosten true true true [.asyl false, .krankenversichert] = .nein ∧ tatsaechlicheKosten false true true [] = .offen := by decide
 
 end AustrianLawLean.KAKuG.OhneWohnsitz
