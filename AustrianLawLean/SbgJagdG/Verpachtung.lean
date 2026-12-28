@@ -39,7 +39,7 @@ bis 34: keine Treffer.
 ## Befunde
 
 * **Genau die Hälfte reicht zum Verhindern:** Widerspricht die Hälfte der Eigentümer oder gehört den Widersprechenden die
-  Hälfte der Fläche, gilt die Zustimmung nicht als erteilt (`widerspruch_haelfte`).
+  Hälfte der Fläche, gilt die Zustimmung nicht als erteilt (`Verpachtung.widerspruch_haelfte`).
 * **Schweigen ist Zustimmung** (`schweigen_ist_zustimmung`).
 * **Nach einer erfolglosen Versteigerung wird der Ausrufpreis halbiert** (`ausrufpreis_halbiert`).
 * **Seit 2025 verfallen nicht behobene Anteile unter 7 € statt unter 4 €** (`verfall_grenze`).
