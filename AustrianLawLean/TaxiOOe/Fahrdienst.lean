@@ -34,9 +34,8 @@ vor 2024 `none`, also auch für die ersten Tage der geltenden Fassung ab 15. Dez
 ## Rechtsprechung
 
 Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
-LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
-Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
-den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Die zwei gelesenen Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051) betreffen die Wiener bzw. bundesweite Betriebsordnung. In den Kurzangaben der
+Trefferlisten ist nichts zu den hier modellierten Bestimmungen aufgefallen; die Entscheidungen selbst sind nicht gelesen.
 Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiOOe.Betrieb`.
 
 ## Befunde
@@ -60,7 +59,7 @@ zum Abdecken der Tafeln, § 9, § 12, § 14, § 16, § 17 Abs 2, § 20, § 22 (A
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 7, 8, 10, 13, 18, 19, 23, 24, 26, 28, 31 Oö. Taxi-BO: Ausnahmen, Übergang, Ausstattung, Tiere, Schülertransport | `repraesentation_genau`, `euro6_ausnahme_endet`, `tiere_sitzplatz`
+-- Modultabelle: §§ 1, 3, 8, 10, 13, 18, 19, 23, 24, 26, 28, 31 Oö. Taxi-BO: Ausnahmen, Übergang, Ausstattung, Tiere, Schülertransport | `repraesentation_genau`, `euro6_ausnahme_endet`, `tiere_sitzplatz`
 
 namespace AustrianLawLean.TaxiOOe.Fahrdienst
 
@@ -84,8 +83,8 @@ theorem repraesentation_genau :
 /-! ## Euro 6 und Klimaanlage (§§ 3, 8, 31) -/
 
 /-- § 8 Abs 1 und 2: Für die neue Verwendung oder Zulassung als Taxi gilt Euro 6; bis Ablauf des 31. Dezember 2025 ausgenommen
-waren Fahrzeuge ausschließlich für Fahrten nach § 14 Abs 1a Z 2 bis 4 GelverkG. Vor dem 1. Jänner 2024 `none` (frühere Fassung nicht
-gelesen). -/
+waren Fahrzeuge ausschließlich für Fahrten nach § 14 Abs 1a Z 2 bis 4 GelverkG. Vor dem 1. Jänner 2024 `none` (nicht modelliert,
+siehe ‚Geltungsbeginn‘). -/
 def euro6BeiNeuzulassung (stichtag : Datum) (nurSchuelerUndCo : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ then none
   else some (!(nurSchuelerUndCo && Datum.le stichtag ⟨2025, 12, 31⟩))
@@ -140,6 +139,8 @@ theorem tarifauszug : tarifauszugPflicht true false = true ∧ tarifauszugPflich
 def bekleidungZulaessig (sportbekleidung : Bool) : Option Bool :=
   if sportbekleidung then some false else none
 
+example : bekleidungZulaessig true = some false ∧ bekleidungZulaessig false = none := by decide
+
 /-- § 24 Abs 2: Speisen und Getränke sind während der Fahrt nicht gestattet; außerhalb der Fahrt sagt Abs 2 nichts. -/
 def essenTrinkenFahrgast (waehrendDerFahrt : Bool) : Option Bool :=
   if waehrendDerFahrt then some false else none
@@ -154,12 +155,14 @@ Bestimmung bekannt zu geben; in Tarifgebieten nur auf Verlangen (Abs 3, `none`).
 def preisUnaufgefordert (imTarifgebiet : Bool) : Option Bool :=
   if imTarifgebiet then none else some true
 
-/-- § 18 Abs 5: andere Personen nur mit Zustimmung des auftraggebenden Fahrgasts, außer bei platzweiser Vergabe der Sitzplätze
-(etwa Anrufsammeltaxis). -/
-def mitfahrerZulaessig (platzweiseVergabe zustimmung : Bool) : Bool :=
-  platzweiseVergabe || zustimmung
+example : preisUnaufgefordert false = some true ∧ preisUnaufgefordert true = none := by decide
 
-theorem mitfahrer_ooe : mitfahrerZulaessig true false = true ∧ mitfahrerZulaessig false false = false := by
+/-- § 18 Abs 5: andere Personen nur mit Zustimmung des auftraggebenden Fahrgasts, außer bei platzweiser Vergabe der Sitzplätze
+(etwa Anrufsammeltaxis). `some false`: die nötige Zustimmung fehlt; sonst `none`. -/
+def mitfahrerZulaessig (platzweiseVergabe zustimmung : Bool) : Option Bool :=
+  if platzweiseVergabe || zustimmung then none else some false
+
+theorem mitfahrer_ooe : mitfahrerZulaessig true false = none ∧ mitfahrerZulaessig false false = some false := by
   decide
 
 /-! ## Gestörter Fahrpreisanzeiger (§ 19 Abs 4) -/
@@ -167,6 +170,8 @@ theorem mitfahrer_ooe : mitfahrerZulaessig true false = true ∧ mitfahrerZulaes
 /-- § 19 Abs 4: Mit gestörtem Fahrpreisanzeiger dürfen Aufträge nicht übernommen und Standplätze nicht bezogen werden. -/
 def auftragUebernehmbar (gestoert : Bool) : Option Bool :=
   if gestoert then some false else none
+
+example : auftragUebernehmbar true = some false ∧ auftragUebernehmbar false = none := by decide
 
 /-! ## Standortgemeinde und Bestellung (§ 23 Abs 2) -/
 

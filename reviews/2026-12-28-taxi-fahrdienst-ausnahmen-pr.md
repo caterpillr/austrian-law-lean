@@ -67,3 +67,17 @@ und 2025, Jahrestag und Vierjahrestag in Sbg § 14, die Stichtage 1. April 2023,
 15. „keine Rechtsprechung“ und „Geltungsbeginn“ sind eigene Wörter in „…“; Hausstil ist ‚…‘.
 16. Ohne Satz oder Beispiel: `preisUnaufgefordert`, `bekleidungZulaessig`, `auftragUebernehmbar` (OÖ), `ausserDienstKennzeichnung` (Tirol),
     `kuerzesterWegPflicht`, `belegPflicht`, `ankuendigungZulaessig` (Sbg).
+
+## Erledigung
+
+| Fund | Was geschehen ist |
+|---|---|
+| 1 | Die Abschnitte ‚Rechtsprechung‘ nennen die Treffer zu Salzburg und Tirol als gefunden und nicht gelesen; zu OÖ und NÖ steht, dass nur die Kurzangaben gesehen wurden. |
+| 2, 3, 4, 6 | Antworten und Sätze in `Fragen/TaxiFahrdienst` angeglichen. |
+| 5 | `mitfahrtZulaessig`, `mitbefoerderungErlaubt` (Sbg, NÖ), `mitfahrerZulaessig`: fehlende Zustimmung ergibt `some false`, sonst `none`. |
+| 7 | Befund zur Klimaanlage nennt den Prüfzeitraum ab 1. April 2023. |
+| 8 | Vorbehalt zu 2025 im Doc-Kommentar von `hoechststrafeEuro`. |
+| 9 | Die Funktion zu § 9 der Salzburger Verordnung ist entfernt; § 9 steht unter ‚Nicht modelliert‘. |
+| 10 | Die vier Module `Betrieb` verweisen unter ‚Nicht modelliert‘ auf `Fahrdienst`. |
+| 11 bis 15 | Berichtigt. |
+| 16 | Beispiele ergänzt. |

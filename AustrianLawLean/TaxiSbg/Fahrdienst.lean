@@ -35,15 +35,14 @@ Funktionen mit Stichtag geben für frühere Tage `none`; frühere Fassungen sind
 ## Rechtsprechung
 
 Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
-LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
-Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
-den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Die zwei gelesenen Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051) betreffen die Wiener bzw. bundesweite Betriebsordnung. Die Trefferlisten
+nennen zu Salzburg unter anderem LVwG-2/96/6-2015 (Rauchen im Taxi), nicht gelesen. Die übrigen Treffer sind ebenfalls nicht gelesen.
 Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiSbg.Betrieb`.
 
 ## Befunde
 
-* **Auch der Altbestand braucht seit Juli 2021 eine Klimaanlage (`klima_auch_bestand`):** § 2 Abs 6 nimmt Bestandsfahrzeuge von
-  der Klimaanlage aus, Abs 7 verlangt sie ab 1. Juli 2021 doch. Für Elektro-, Hybrid- und Erdgasfahrzeuge gilt Abs 6 nach Abs 8
+* **Auch der Altbestand braucht heute eine Klimaanlage (`klima_auch_bestand`):** § 2 Abs 6 nimmt Bestandsfahrzeuge von
+  der Klimaanlage aus, Abs 7 verlangt sie ab 1. Juli 2021 doch (das Modell prüft erst ab 1. April 2023). Für Elektro-, Hybrid- und Erdgasfahrzeuge gilt Abs 6 nach Abs 8
   („Abs 5 bis 7 gelten nicht“) gar nicht, sie haben also keine Befreiung von Abs 4. Offen bleibt nur die Ausnahme nach Abs 9.
 * **Alte Mietwagen müssen die Mindestmaße und den Gepäckplatz nicht erfüllen (`mietwagen_2020`):** § 15 Abs 4 und § 19 Abs 2
   gelten bei bisherigem Zulassungsinhaber bis zur ersten Abmeldung oder Aufhebung; `AustrianLawLean.TaxiSbg.Betrieb.masseSbg`
@@ -58,13 +57,13 @@ vorlag (Eingabe).
 
 § 2 Abs 2 und 3 (Zustand, Sauberkeit: Wertungen), § 11 Abs 2 (Einschalten der Blinkanlage), § 13 (Rauchverbot bei Schülertransporten,
 schon von § 3 erfasst), § 33 Abs 2, 3 und 5, die Bestätigung der Interessenvertretung nach § 2 Abs 5 Satz 2, § 14 Abs 2 und 4,
-§ 15 Abs 3, § 44 Abs 1 bis 2 und 4 bis 9, 11 bis 15, § 4 bis § 7 und § 10 (Verhalten, Fundsachen, Krankentransport), § 17,
+§ 15 Abs 3, § 44 Abs 1 bis 2 und 4 bis 9, 11 bis 15, § 4 bis § 7, § 9 (Tiere auf Sitzplätzen) und § 10 (Verhalten, Fundsachen, Krankentransport), § 17,
 § 18, § 20, § 22, § 23, § 25 (Kleidung), § 31, § 38 und § 39, § 41 Abs 1, § 43a und 43b.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 9, 11, 12, 14, 15, 19, 29, 30, 32, 33, 36, 37, 41, 44 Sbg. Taxi-BO: Bestandsschutz, Euro-Norm, Begutachtung, Schülertransport, Fahrdienst | `klima_auch_bestand`, `mietwagen_2020`, `begutachtung_ein_jahr`
+-- Modultabelle: §§ 2, 3, 11, 12, 14, 15, 19, 29, 30, 32, 33, 36, 37, 41, 44 Sbg. Taxi-BO: Bestandsschutz, Euro-Norm, Begutachtung, Schülertransport, Fahrdienst | `klima_auch_bestand`, `mietwagen_2020`, `begutachtung_ein_jahr`
 
 namespace AustrianLawLean.TaxiSbg.Fahrdienst
 
@@ -149,16 +148,6 @@ theorem konsum_sbg :
     konsumErlaubtSbg .speisen = some false ∧ konsumErlaubtSbg .getraenke = some false ∧
       konsumErlaubtSbg .rauchen = some false ∧ konsumErlaubtSbg .suchtgift = some false ∧
       konsumErlaubtSbg .telefonieren = none := by
-  decide
-
-/-! ## Tiere auf Sitzplätzen (§ 9) -/
-
-/-- § 9: Ohne Zustimmung des Lenkers dürfen Tiere nicht auf Sitzplätzen untergebracht werden (`some false`); mit ihr sagt § 9
-nichts (`none`). Ob das Tier überhaupt befördert wird, regeln §§ 8 und 30. -/
-def tierAufSitzplatzSbg (lenkerStimmtZu : Bool) : Option Bool :=
-  if lenkerStimmtZu then none else some false
-
-theorem tier_sitz_sbg : tierAufSitzplatzSbg false = some false ∧ tierAufSitzplatzSbg true = none := by
   decide
 
 /-! ## Schülertransporte (§§ 11 und 12) -/
@@ -270,20 +259,25 @@ theorem gepaeck_75 :
 def kuerzesterWegPflicht (fahrgastBestimmtAnderes : Bool) : Bool :=
   !fahrgastBestimmtAnderes
 
+example : kuerzesterWegPflicht false = true ∧ kuerzesterWegPflicht true = false := by decide
+
 /-- § 30: andere Personen oder Tiere nur mit Zustimmung des auftraggebenden Fahrgasts; bei platzweiser Vergabe der Sitzplätze gilt
-die Zustimmung für andere Personen nicht (Tiere brauchen sie weiter, Lesart: die Ausnahme bezieht sich auf Personen). -/
-def mitbefoerderungErlaubt (tier platzweiseVergabe zustimmung : Bool) : Bool :=
-  zustimmung || (!tier && platzweiseVergabe)
+die Zustimmung für andere Personen nicht (Tiere brauchen sie weiter, Lesart: die Ausnahme bezieht sich auf Personen).
+`some false`: die nötige Zustimmung fehlt; sonst `none` (§ 30 nennt nur das Erfordernis, nicht die übrige Zulässigkeit). -/
+def mitbefoerderungErlaubt (tier platzweiseVergabe zustimmung : Bool) : Option Bool :=
+  if zustimmung || (!tier && platzweiseVergabe) then none else some false
 
 theorem mitbefoerderung :
-    mitbefoerderungErlaubt false true false = true ∧ mitbefoerderungErlaubt true true false = false ∧
-      mitbefoerderungErlaubt false false false = false ∧ mitbefoerderungErlaubt true false true = true := by
+    mitbefoerderungErlaubt false true false = none ∧ mitbefoerderungErlaubt true true false = some false ∧
+      mitbefoerderungErlaubt false false false = some false ∧ mitbefoerderungErlaubt true false true = none := by
   decide
 
 /-- § 32 Abs 2: elektronisch erzeugter Beleg mit Kennzeichen bei Barzahlung, Kredit- oder Bankomatkarte oder vergleichbaren
 Zahlungsformen (Eingabe `barOderKarte`); sonst nennt der Absatz nichts (`none`). Ausnahmen von der Registrierkassenpflicht (Satz 2) sind nicht geprüft. -/
 def belegPflicht (barOderKarte : Bool) : Option Bool :=
   if barOderKarte then some true else none
+
+example : belegPflicht true = some true ∧ belegPflicht false = none := by decide
 
 /-! ## Fahrpreisanzeiger im Betrieb (§ 33 Abs 4 und 6) -/
 
@@ -324,6 +318,9 @@ theorem heranwinken_sbg :
 ohne Bereithalten); Fahrpreistafeln sind zulässig. Mit Bereithalten bleiben die Grenzen der §§ 27 und 39 (`none`). -/
 def ankuendigungZulaessig (nurFahrpreistafel bereitgehalten : Bool) : Option Bool :=
   if nurFahrpreistafel then some true else if !bereitgehalten then some false else none
+
+example : ankuendigungZulaessig true false = some true ∧ ankuendigungZulaessig false false = some false ∧
+    ankuendigungZulaessig false true = none := by decide
 
 /-- § 37 Abs 3: Am Standplatz angenommene Aufträge sind mit den dortigen Taxis auszuführen; nicht anwesende dürfen nur
 herbeigerufen werden, wenn kein oder nicht genügend geeignete Taxis dort sind. -/

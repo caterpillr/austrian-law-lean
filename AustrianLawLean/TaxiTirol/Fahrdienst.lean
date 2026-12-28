@@ -1,6 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.TaxiTirol.Betrieb
-import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Tiroler Personenbeförderungs-Betriebsordnung 2020: Auskunft, Zahlung, Sitzplätze, Großveranstaltungen, Schülertransporte, Strafen
@@ -37,9 +36,9 @@ Stichtag und geben nur den gelesenen Text wieder.
 ## Rechtsprechung
 
 Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
-LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
-Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
-den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Die zwei gelesenen Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051) betreffen die Wiener bzw. bundesweite Betriebsordnung. Die Trefferlisten
+nennen zu Tirol unter anderem LVwG-2022/27/1053-1 (bargeldlose Bezahlung), LVwG-2017/41/0471-2 und LVwG-2014/17/2389-5 (Umherfahren),
+nicht gelesen. Die übrigen Treffer sind ebenfalls nicht gelesen.
 Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiTirol.Betrieb`.
 
 ## Befunde
@@ -63,7 +62,7 @@ eigens geführt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 bis 4, 11, 12, 15, 16, 19 bis 21 TPBBO 2020: Auskunft, Zahlung, Mitbeförderung, Großveranstaltung, Schülertransport, Strafen | `grossveranstaltung_3000`, `strafrahmen_tirol`, `assistenzhund_tirol`
+-- Modultabelle: §§ 2 bis 4, 11, 12, 15 bis 17, 19 bis 21 TPBBO 2020: Auskunft, Zahlung, Mitbeförderung, Großveranstaltung, Schülertransport, Strafen | `grossveranstaltung_3000`, `strafrahmen_tirol`, `assistenzhund_tirol`
 
 namespace AustrianLawLean.TaxiTirol.Fahrdienst
 
@@ -72,7 +71,7 @@ open AustrianLawLean.Grundlagen (Datum)
 /-! ## Fassung (Stichtag) -/
 
 /-- Grenze für die Funktionen mit Stichtag: Vor dem 1. Jänner 2025 geben sie `none`; frühere Fassungen sind nicht modelliert
-(siehe „Geltungsbeginn“). -/
+(siehe ‚Geltungsbeginn‘). -/
 def vorGelesenerFassung (stichtag : Datum) : Bool :=
   Datum.lt stichtag ⟨2025, 1, 1⟩
 
@@ -128,9 +127,9 @@ theorem mietfahrzeug_grenze :
 /-! ## Mitbeförderung und Assistenzhunde (§§ 11 und 12) -/
 
 /-- § 12 Abs 1: Außer bei Einzelvergabe von Sitzplätzen dürfen andere Personen, Tiere oder Sachen nur mit Zustimmung des
-Auftraggebers mit (`some false` ohne sie); bei Einzelvergabe sagt der Absatz nichts (`none`). -/
+Auftraggebers mit (`some false` ohne sie); mit Zustimmung und bei Einzelvergabe sagt der Absatz nichts Weiteres (`none`). -/
 def mitfahrtZulaessig (einzelvergabe zustimmung : Bool) : Option Bool :=
-  if einzelvergabe then none else if zustimmung then some true else some false
+  if einzelvergabe || zustimmung then none else some false
 
 /-- § 12 Abs 3: Ein Assistenz- oder Therapiebegleithund nach § 39a BBG ist zu befördern, wenn die Person auf seine Begleitung
 angewiesen ist; dann gelten keine Maulkorb- und Leinenpflicht. Sonst sagt Abs 3 nichts (`none`). -/
@@ -140,7 +139,7 @@ def assistenzhundBefoerderungsPflicht (hundNach39a angewiesen : Bool) : Option B
 theorem assistenzhund_tirol :
     assistenzhundBefoerderungsPflicht true true = some true ∧ assistenzhundBefoerderungsPflicht true false = none ∧
       assistenzhundBefoerderungsPflicht false true = none ∧ mitfahrtZulaessig false false = some false ∧
-      mitfahrtZulaessig true false = none := by
+      mitfahrtZulaessig true false = none ∧ mitfahrtZulaessig false true = none := by
   decide
 
 /-- § 11 Satz 2: Bei Einzelvergabe von Sitzplätzen sind alle verlangten Ziele anzufahren, außer die Zufahrt ist technisch oder rechtlich unmöglich oder den anderen
@@ -210,6 +209,8 @@ sonst sagt der Absatz nichts (`none`). -/
 def ausserDienstKennzeichnung (offensichtlichUmgehung : Bool) : Option Bool :=
   if offensichtlichUmgehung then some false else none
 
+example : ausserDienstKennzeichnung true = some false ∧ ausserDienstKennzeichnung false = none := by decide
+
 /-! ## Gästewagen und Schülertransporte (§ 19 Abs 1, § 20) -/
 
 /-- § 19 Abs 1: grüne quadratische Tafel hinten, 150 mm Seitenlänge, 10 mm schwarzer Rand, ‚G‘ 75 mm hoch. Abweichende Maße:
@@ -238,7 +239,8 @@ inductive Uebertretung where
   | andere
 
 /-- § 21 Abs 2: Höchststrafe in Euro, wenn der Unternehmer die genannte Übertretung begeht; `none`: § 21 Abs 2 gibt für diesen Fall
-keinen Rahmen (nach Abs 1 gilt das Gelegenheitsverkehrs-Gesetz 1996, hier nicht gelesen). Abs 2 gilt ‚abgesehen von‘ den Fällen des
+keinen Rahmen (nach Abs 1 gilt das Gelegenheitsverkehrs-Gesetz 1996, hier nicht gelesen). Für 2025 sagt `none` bei `andere` nichts
+über den damals zusätzlich genannten Fall (Ausnahmegenehmigung nach § 3 Abs 8 oder 9). Abs 2 gilt ‚abgesehen von‘ den Fällen des
 § 15 GelverkG. -/
 def hoechststrafeEuro (stichtag : Datum) (unternehmer : Bool) (u : Uebertretung) : Option Nat :=
   if vorGelesenerFassung stichtag then none else match u with

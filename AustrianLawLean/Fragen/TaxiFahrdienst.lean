@@ -21,20 +21,22 @@ open AustrianLawLean.TaxiSbg.Fahrdienst in
 /-- **Frage:** Darf ich als Fahrgast in einem Salzburger Taxi eine Semmel essen oder Wasser trinken? **Antwort:** Nein. § 3
 der Salzburger Taxi-Betriebsordnung verbietet Speisen und Getränke in den Fahrzeugen, ebenso das Rauchen. -/
 theorem frage_sbg_essen :
-    konsumErlaubtSbg .speisen = some false ∧ konsumErlaubtSbg .getraenke = some false := by
+    konsumErlaubtSbg .speisen = some false ∧ konsumErlaubtSbg .getraenke = some false ∧
+      konsumErlaubtSbg .rauchen = some false := by
   decide
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
 /-- **Frage:** Mein Salzburger Taxi ist am 1. März 2025 zuletzt begutachtet worden. Darf ich es am 1. März 2026 noch verwenden?
-**Antwort:** Ja, nach unserer Lesart. Am 2. März 2026 nicht mehr. -/
+**Antwort:** Die Jahresfrist ist an diesem Tag nach unserer Lesart noch gewahrt, am 2. März 2026 nicht mehr. Die übrigen
+Anforderungen der Salzburger Verordnung gelten daneben. -/
 theorem frage_sbg_begutachtung :
     pruefungAktuellSbg ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some true ∧ pruefungAktuellSbg ⟨2026, 3, 2⟩ ⟨2025, 3, 1⟩ = some false := by
   decide
 
 open AustrianLawLean.TaxiSbg.Fahrdienst in
-/-- **Frage:** Mein Taxi war schon vor Juli 2019 zugelassen und wurde seither nie abgemeldet. Es ist kein Elektro-, Hybrid- oder
-Erdgasfahrzeug. Reicht in Salzburg heute Euro 5? **Antwort:** Ja. Nach einer Abmeldung nicht mehr. Die Klimaanlage braucht das
-Fahrzeug seit Juli 2021 trotzdem. -/
+/-- **Frage:** Mein Fahrzeug war schon vor Juli 2019 als Taxi, Mietwagen oder Gästewagen zugelassen und wurde seither nie abgemeldet. Es ist kein Elektro-, Hybrid- oder
+Erdgasfahrzeug. Reicht in Salzburg heute Euro 5? **Antwort:** Ja. Nach einer Abmeldung nicht mehr. Eine Klimaanlage braucht das
+Fahrzeug heute trotzdem. -/
 theorem frage_sbg_euro :
     mindestEuro ⟨2026, 12, 27⟩ ⟨true, false, false⟩ false = some 5 ∧
       mindestEuro ⟨2026, 12, 27⟩ ⟨true, true, false⟩ false = some 6 ∧
@@ -48,12 +50,14 @@ open AustrianLawLean.TaxiTirol.Fahrdienst in
 **Antwort:** Ja, bei mehr als 3 000 erwarteten Personen dürfen Taxis aus angrenzenden Gemeinden und demselben Bezirk auffahren.
 Bei genau 3 000 nicht. -/
 theorem frage_tirol_konzert :
-    auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3500 = some true ∧ auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3000 = some false := by
+    auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3500 = some true ∧ auffahrenHerkunft ⟨2026, 1, 1⟩ .angrenzendeGemeinde 3000 = some false ∧
+      auffahrenHerkunft ⟨2026, 1, 1⟩ .selberBezirk 3500 = some true := by
   decide
 
 open AustrianLawLean.TaxiTirol.Fahrdienst in
 /-- **Frage:** Ich fahre in Tirol mit meinem Assistenzhund, auf dessen Begleitung ich angewiesen bin. Muss mich das Taxi mitnehmen?
-**Antwort:** Ja. Der Hund braucht auch weder Maulkorb noch Leine. -/
+**Antwort:** Wegen des Hundes darf es Sie in Tirol nicht abweisen. Die allgemeinen Grenzen der Beförderungspflicht (§ 10)
+bleiben. -/
 theorem frage_tirol_hund :
     assistenzhundBefoerderungsPflicht true true = some true := by
   decide
@@ -64,7 +68,8 @@ open AustrianLawLean.TaxiOOe.Fahrdienst in
 /-- **Frage:** Darf mein kleiner Hund in Oberösterreich im Taxi auf den Sitz? **Antwort:** Nein, außer er sitzt in einem für Tiere
 geeigneten Transportbehälter. Ausgenommen sind Assistenzhunde, auf deren Begleitung Sie angewiesen sind. -/
 theorem frage_ooe_hund :
-    tierAufSitzplatz false false false = false ∧ tierAufSitzplatz true false false = true := by
+    tierAufSitzplatz false false false = false ∧ tierAufSitzplatz true false false = true ∧
+      tierAufSitzplatz false true true = true := by
   decide
 
 open AustrianLawLean.TaxiOOe.Fahrdienst in

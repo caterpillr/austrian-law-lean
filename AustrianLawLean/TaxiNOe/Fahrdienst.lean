@@ -31,9 +31,8 @@ gelten seit 1. März 2022. Die Funktionen zu §§ 4, 6 und 20 geben für früher
 ## Rechtsprechung
 
 Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
-LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
-Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
-den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Die zwei gelesenen Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051) betreffen die Wiener bzw. bundesweite Betriebsordnung. In den Kurzangaben der
+Trefferlisten ist nichts zu den hier modellierten Bestimmungen aufgefallen; die Entscheidungen selbst sind nicht gelesen.
 Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiNOe.Betrieb`.
 
 ## Befunde
@@ -46,7 +45,8 @@ Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiNOe.Betrieb`
 
 **Lesarten (Annahmen):** (1) Die Ausnahmen des § 4 Z 4 (historische Fahrzeuge, Elektro, Hybrid, Erdgas, Stretch-Limousinen mit
 quer angeordneten Sitzen) betreffen den ganzen Satz (Euro 6, Klimaanlage und Heizung). (2) ‚Neu zugelassene Fahrzeuge‘ sind die
-seit dem 1. März 2022 zugelassenen; für vorher zugelassene, die schon eingesetzt waren, gilt Z 5.
+seit dem 1. März 2022 zugelassenen; für vorher zugelassene, die schon eingesetzt waren, gilt Z 5. (3) ‚Inkrafttreten dieser
+Verordnung‘ in Z 5 wird als 1. März 2022 (LGBl. Nr. 14/2022) gelesen.
 
 ## Nicht modelliert
 
@@ -183,13 +183,14 @@ theorem preis_anzeiger : preisZulaessig 1500 1500 = true ∧ preisZulaessig 1600
 /-! ## Mitbeförderung und Umherfahren (§ 14 Abs 2, § 18 Abs 3) -/
 
 /-- § 14 Abs 2: andere Personen als der Auftraggeber (außer bei platzweiser Vergabe) oder Tiere nur mit Zustimmung des
-auftraggebenden Fahrgasts. Lesart: die Ausnahme der platzweisen Vergabe steht bei den Personen. -/
-def mitbefoerderungErlaubt (tier platzweiseVergabe zustimmung : Bool) : Bool :=
-  zustimmung || (!tier && platzweiseVergabe)
+auftraggebenden Fahrgasts. Lesart: die Ausnahme der platzweisen Vergabe steht bei den Personen. `some false`: die nötige
+Zustimmung fehlt; sonst `none`. -/
+def mitbefoerderungErlaubt (tier platzweiseVergabe zustimmung : Bool) : Option Bool :=
+  if zustimmung || (!tier && platzweiseVergabe) then none else some false
 
 theorem mitbefoerderung_noe :
-    mitbefoerderungErlaubt false true false = true ∧ mitbefoerderungErlaubt true true false = false ∧
-      mitbefoerderungErlaubt false false false = false := by
+    mitbefoerderungErlaubt false true false = none ∧ mitbefoerderungErlaubt true true false = some false ∧
+      mitbefoerderungErlaubt false false false = some false := by
   decide
 
 /-- § 18 Abs 3: Umherfahren zum Gewinnen und Anwerben an Haltestellen, Bahnhöfen und Flughäfen sind verboten; aufgenommen werden
