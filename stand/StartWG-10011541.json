@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "10011541",
+  "indizes": [
+    "98/02 Wohnungsverbesserung, Startwohnungen, Beihilfen"
+  ],
+  "normen": [
+    {
+      "kurz": "StartWG",
+      "gesetzesnummer": "10011541",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11011806",
+      "ohne_normtext": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StartWG/Kern.lean"
+      ],
+      "notiz": "Kopf, Geltungsbeginn 1. Juli 1982"
+    },
+    {
+      "kurz": "StartWG",
+      "gesetzesnummer": "10011541",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12149277",
+      "hash": "sha256:70ad1a7c11fb76b5d20036ccf1ae4881dcd2488a9c0fa11dd6ab9e2c4dc6c0cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StartWG/Kern.lean"
+      ],
+      "notiz": "nur Abs 4 modelliert"
+    },
+    {
+      "kurz": "StartWG",
+      "gesetzesnummer": "10011541",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12149285",
+      "hash": "sha256:ea52ef02d19da60f6f863ece8f9b36b89647085ef46e47ee8f311254a62974d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StartWG/Kern.lean"
+      ],
+      "notiz": "nur Abs 2 modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StartWG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StartWG/Kern.lean"
+      ]
+    }
+  ]
+}
