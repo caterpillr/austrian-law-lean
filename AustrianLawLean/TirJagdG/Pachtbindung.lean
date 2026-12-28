@@ -63,7 +63,8 @@ def inDreiWochen (verlangt tag : Datum) : Wertung :=
 
 /-- @key 10000088/p18/abs2 Darf der Verpächter am Tag `heute` die Auskunft von der Bezirksverwaltungsbehörde verlangen (auf
     Antrag)? Wenn er binnen drei Wochen keine Auskunft vom Pächter erhalten hat (`antwort`: Tag der Antwort) oder dies nicht
-    möglich ist. Während der Frist `nein`, nach Ablauf `ja`. `none` vor dem 1. April 2022. -/
+    möglich ist. Während der Frist `nein`, nach Ablauf `ja`; **Lesart**: eine verspätete Auskunft beseitigt den Anspruch
+    nicht. `none` vor dem 1. April 2022. -/
 def auskunftBeiBehoerde (verlangt : Datum) (antwort : Option Datum) (nichtMoeglich : Bool) (heute : Datum) : Option Wertung :=
   if Datum.lt verlangt ⟨2022, 4, 1⟩ || Datum.lt heute verlangt then none
   else some <|

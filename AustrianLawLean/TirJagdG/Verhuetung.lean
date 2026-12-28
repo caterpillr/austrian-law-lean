@@ -130,7 +130,8 @@ def zaunVoraussetzung (am : Datum) (monate : Option Nat) : Option Wertung :=
     | some m => if m ≤ 48 then .ja else .offen
 
 /-- @key 10000088/p52/abs4/satz2 Müssen Maßnahmen nach lit b vorgeschrieben werden? Wenn die Schäden auf die ungünstige Lage
-    einer Fütterungsanlage oder das Fehlen einer Fütterung zurückgehen. `ja` ist eine Pflicht, sonst sagt Satz 2 nichts
+    einer Fütterungsanlage oder das Fehlen einer Fütterung zurückgehen (im Rahmen des Abs 2, also bei waldgefährdenden Schäden;
+    diese Voraussetzung prüft `massnahmeZulaessig`). `ja` ist eine Pflicht, sonst sagt Satz 2 nichts
     (`offen`; die Ermächtigung des Abs 2 bleibt). -/
 def fuetterungPflicht (am : Datum) (wegenFuetterung : Bool) : Option Wertung :=
   if Datum.lt am beginn then none else some (if wegenFuetterung then .ja else .offen)

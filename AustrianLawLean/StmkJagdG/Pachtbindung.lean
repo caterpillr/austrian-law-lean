@@ -143,8 +143,8 @@ inductive Wechsel where
   | unzulaessig
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p15/abs8/satz2 @key 20000850/p15/abs8/satz4 Abs 8: Auswechslung eines Mitglieds einer Jagdgesellschaft, die eine
-    Gemeindejagd gepachtet hat, braucht Zustimmung des Gemeinderates und Genehmigung der Bezirksverwaltungsbehörde, sonst erlischt
+/-- @key 20000850/p15/abs8/satz2 @key 20000850/p15/abs8/satz4 Abs 8: Auswechslung eines Mitglieds einer Jagdgesellschaft während der Pachtzeit
+    (**Lesart**: Gemeindejagd, denn verlangt wird die Zustimmung des Gemeinderates) braucht Zustimmung des Gemeinderates und Genehmigung der Bezirksverwaltungsbehörde, sonst erlischt
     die Pacht; eine Vergrößerung ist unzulässig. **Lesart** ‚widrigenfalls‘: Die Pacht erlischt erst, wenn eine der beiden
     versagt ist; solange eine aussteht, `schwebend`. Die Lesart, dass schon der Wechsel ohne vorherige Erteilung die Pacht beendet,
     wird nicht gewählt (Abs 8 Satz 3 setzt den Schwebezustand voraus). `none` vor dem 6. Februar 2015. -/
