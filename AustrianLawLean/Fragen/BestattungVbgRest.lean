@@ -14,8 +14,8 @@ namespace AustrianLawLean.Fragen.BestattungVbgRest
 open AustrianLawLean.VbgBestG
 
 /-- **Frage:** Jemand ist in Vorarlberg zu Hause gestorben. Dürfen Sie ihn am zweiten Tag noch zu Hause aufbahren?
-**Antwort:** Ja, bis höchstens 48 Stunden nach dem Tod, wenn die Totenbeschau war oder die Totenbeschau zustimmt und der
-Bürgermeister nicht untersagt hat. Während der Bestattungsfeier gilt diese Grenze nicht. Gesundheit und Pietät dürfen nicht
+**Antwort:** Ja, bis höchstens 48 Stunden nach dem Tod, wenn die Totenbeschau schon war oder der Totenbeschauer zustimmt und
+der Bürgermeister es nicht untersagt hat. Während der Bestattungsfeier gilt diese Grenze nicht. Gesundheit und Pietät dürfen nicht
 verletzt werden. -/
 theorem frage_vbg_aufbahrung_zuhause :
     Leiche.aufbahrungAusserhalb ⟨2026, 12, 1⟩ false true true false (47 * 60) = some .nichtGehindert ∧
