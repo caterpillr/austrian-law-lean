@@ -22,10 +22,10 @@ RIS-Normsuche vom 28. 12. 2026, `LStG Vlbg 2013 §30`: VwGH 11 Treffer, LVwG 9, 
 * LVwG Vorarlberg LVwG-343-1/2020-R16 (29. 9. 2020, `ECLI:AT:LVWGVO:2020:LVwG.343.1.2020.R16`): »Das Fehlen eines jeglichen Verkehrsbedürfnisses der Allgemeinheit steht dem Entstehen einer öffentlichen Privatstraße durch stillschweigende Widmung entgegen.«
 * LVwG Vorarlberg LVwG-343-3/2025-R19 (23. 3. 2026, `ECLI:AT:LVWGVO:2026:LVwG.343.3.2025.R19`): irrtümliche Einfahrten
   Ortsunkundiger sind keine allgemeine Nutzung.
-* VwGH 2008/06/0193 (27. 1. 2009, zu § 20 LStG 1969): Nach Vollendung der 20 Jahre ist § 1488 ABGB analog heranzuziehen (siehe
-  Spannungen).
-* VwGH Ro 2014/06/0083 (24. 4. 2017, `ECLI:AT:VWGH:2017:RO2014060083.J01`): Die Straße entsteht konstitutiv und darf nur mit
-  Bewilligung nach § 31 Abs 3 aufgelassen werden.
+* VwGH Ro 2014/06/0083 (24. 4. 2017, `ECLI:AT:VWGH:2017:RO2014060083.J06`): »Durch Ausschlusshandlungen des Grundeigentümers (zB.
+  Aufstellen von Tafeln) nach Ablauf des im § 30 Vlbg LStG 2013 vorgesehenen Zeitraums kann die Eigenschaft als öffentliche Privatstraße
+  nicht beseitigt werden«. Nach `.J01` entsteht die Straße konstitutiv und darf nur mit Bewilligung nach § 31 Abs 3 aufgelassen werden.
+* VwGH 2008/06/0193 (27. 1. 2009, zu § 20 LStG 1969): Bei Behinderung ist § 1488 ABGB analog heranzuziehen (siehe Spannungen).
 
 ## Geltungsbeginn
 
@@ -35,17 +35,19 @@ Die Funktionen nehmen den Stichtag und sagen vor dem Beginn `none`: § 30 Abs 1 
 
 ## Spannungen
 
-### Sperre nach Vollendung der 20 Jahre: Ersitzungsfreiheit oder nur Auflassung mit Bewilligung
+### Sperre nach Vollendung der 20 Jahre: § 1488 ABGB analog oder nur Auflassung mit Bewilligung
 **Art:** Höchstgericht
 
 **Wortlaut:** § 31 Abs 3 Satz 1: „Öffentliche Privatstraßen dürfen nur auf Antrag des Straßenerhalters mit Bewilligung der Behörde aufgelassen werden.“ (`LVB40041431`)
 
-**Rechtsprechung:** VwGH 2008/06/0193 vom 27. 1. 2009 und Ra 2014/06/0038 vom 22. 11. 2017 (`ECLI:AT:VWGH:2017:RA2014060038.L03`):
-bei Behinderungen nach Ablauf der 20 Jahre ist § 1488 ABGB analog heranzuziehen (drei Jahre vor dem Feststellungsverfahren);
-Ro 2014/06/0083 vom 24. 4. 2017: Die so entstandene Straße darf nur mit Bewilligung aufgelassen werden.
+**Rechtsprechung:** VwGH 2008/06/0193 vom 27. 1. 2009 (zu § 20 LStG 1969): Bei Behinderung des Gemeingebrauchs ist § 1488 ABGB analog
+heranzuziehen (drei Jahre vor dem Feststellungsverfahren); darauf verweist auch Ra 2014/06/0038 vom 22. 11. 2017
+(`ECLI:AT:VWGH:2017:RA2014060038.L03`). Ro 2014/06/0083 vom 24. 4. 2017 zum geltenden Gesetz (`.J06`): Ausschlusshandlungen nach Ablauf
+des Zeitraums beseitigen die Eigenschaft nicht.
 
-**Modell:** Nach Vollendung der 20 Jahre und einer unwidersprochenen Sperre seit mindestens drei Jahren antwortet
-`stillschweigendGewidmet` `offen`, sonst `ja` (`sperre_danach_drei_jahre_offen`).
+**Modell:** Sind die 20 Jahre ab dem 1. 1. 2013 vollendet, ist eine spätere Sperre unbeachtlich (`sperre_danach_unbeachtlich`). Waren sie
+schon vorher vollendet und blieb die Sperre drei Jahre unwidersprochen, ist die Antwort `offen` (`sperre_danach_altfall_offen`); diese
+Abgrenzung nach dem Vollendungstag ist eine Lesart.
 
 ## Befunde
 
@@ -60,7 +62,7 @@ Ro 2014/06/0083 vom 24. 4. 2017: Die so entstandene Straße darf nur mit Bewilli
 * § 59 Abs 2; Zuständigkeiten, die das Gesetz an anderer Stelle abweichend regelt (§ 59 Abs 1 Einleitung).
 -/
 
--- Modultabelle: §§ 30, 31, 59 Vorarlberger Straßengesetz (stillschweigende Widmung nach 20 Jahren, Entbindung, Auflassung, Behörde) | `keine_widmung_vor_zwanzig_jahren`, `sperre_danach_drei_jahre_offen`
+-- Modultabelle: §§ 30, 31, 59 Vorarlberger Straßengesetz (stillschweigende Widmung nach 20 Jahren, Entbindung, Auflassung, Behörde) | `keine_widmung_vor_zwanzig_jahren`, `sperre_danach_unbeachtlich`
 
 namespace AustrianLawLean.VbgStrG.Widmung
 
@@ -98,8 +100,9 @@ def vollendung (beginn : Datum) : Datum := beginn.plusJahre 20
 
 /-- **§ 30 Abs 1 Sätze 2 und 3**: Ist am `stichtag` eine stillschweigende Widmung eingetreten? Die Duldung beginnt mit `beginn`; `nutzung` ist
     die allgemeine Benützung durch einen unbestimmten Personenkreis mit Verkehrsbedürfnis (LVwG-343-1/2020, -3/2025), `sperre` die
-    Gegenhandlung. Eine zählende Sperre vor der Vollendung hindert die Widmung; nach der Vollendung ist die Antwort bei einer seit drei
-    Jahren unwidersprochenen Sperre `offen` (§ 1488 ABGB analog). `none` vor dem 1. 1. 2013.
+    Gegenhandlung. Eine zählende Sperre vor der Vollendung hindert die Widmung. Nach der Vollendung ist sie unbeachtlich (VwGH
+    Ro 2014/06/0083, J06); nur wenn die 20 Jahre schon vor dem 1. 1. 2013 um waren und die Sperre drei Jahre unwidersprochen blieb, ist die
+    Antwort `offen` (§ 1488 ABGB analog, VwGH 2008/06/0193). `none` vor dem 1. 1. 2013.
     @key 20000752/p30/abs1/satz2
     @key 20000752/p30/abs1/satz3 -/
 def stillschweigendGewidmet (stichtag beginn : Datum) (nutzung : Wertung) (sperre : Option Ereignis) : Option Wertung :=
@@ -112,7 +115,7 @@ def stillschweigendGewidmet (stichtag beginn : Datum) (nutzung : Wertung) (sperr
       | some e =>
         if !zaehlt e then grund
         else if e.beginn.lt (vollendung beginn) then Wertung.und grund .nein
-        else if !e.widersprochen && (e.beginn.plusJahre 3).le stichtag then Wertung.und grund .offen
+        else if (vollendung beginn).lt ab2013 && !e.widersprochen && (e.beginn.plusJahre 3).le stichtag then Wertung.und grund .offen
         else grund)
 
 /-- **§ 30 Abs 1 Satz 2**: Liegt eine öffentliche Privatstraße vor? Durch ausdrückliche Widmung (Willenserklärung des Eigentümers) oder
@@ -189,15 +192,26 @@ theorem keine_widmung_vor_zwanzig_jahren (stichtag beginn : Datum) (h : stichtag
 example : stillschweigendGewidmet ⟨2026, 3, 1⟩ ⟨2006, 3, 2⟩ .ja none = some .nein :=
   keine_widmung_vor_zwanzig_jahren _ _ (by decide) (by decide) _ _
 
-/-- **Eine seit drei Jahren unwidersprochene Sperre nach Vollendung der 20 Jahre macht die Antwort offen.** -/
-theorem sperre_danach_drei_jahre_offen (stichtag beginn sb : Datum) (h : stichtag.lt ab2013 = false)
-    (hv : stichtag.lt (vollendung beginn) = false) (hb : ¬ beginn.jahr < 1970) (hs : sb.lt (vollendung beginn) = false)
-    (hd : (sb.plusJahre 3).le stichtag = true) :
-    stillschweigendGewidmet stichtag beginn .ja (some ⟨.unmissverstaendlich, sb, false⟩) = some .offen := by
-  simp [stillschweigendGewidmet, seit, h, hv, hb, hs, hd, zaehlt, Wertung.und]
+/-- **Sind die 20 Jahre unter dem geltenden Gesetz vollendet, ändert eine spätere Sperre nichts.** -/
+theorem sperre_danach_unbeachtlich (stichtag beginn : Datum) (e : Ereignis) (h : stichtag.lt ab2013 = false)
+    (hv : stichtag.lt (vollendung beginn) = false) (hn : (vollendung beginn).lt ab2013 = false)
+    (hs : e.beginn.lt (vollendung beginn) = false) (n : Wertung) :
+    stillschweigendGewidmet stichtag beginn n (some e) = stillschweigendGewidmet stichtag beginn n none := by
+  simp [stillschweigendGewidmet, seit, h, hv, hn, hs]
 
-example : stillschweigendGewidmet ⟨2030, 3, 2⟩ ⟨2000, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2027, 3, 2⟩, false⟩) = some .offen :=
-  sperre_danach_drei_jahre_offen _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+example : stillschweigendGewidmet ⟨2030, 3, 2⟩ ⟨2000, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2022, 3, 2⟩, false⟩) =
+    stillschweigendGewidmet ⟨2030, 3, 2⟩ ⟨2000, 1, 1⟩ .ja none :=
+  sperre_danach_unbeachtlich _ _ _ (by decide) (by decide) (by decide) (by decide) _
+
+/-- **Waren die 20 Jahre schon vor 2013 um, macht eine seit drei Jahren unwidersprochene Sperre die Antwort offen.** -/
+theorem sperre_danach_altfall_offen (stichtag beginn sb : Datum) (h : stichtag.lt ab2013 = false)
+    (hv : stichtag.lt (vollendung beginn) = false) (hn : (vollendung beginn).lt ab2013 = true) (hb : ¬ beginn.jahr < 1970)
+    (hs : sb.lt (vollendung beginn) = false) (hd : (sb.plusJahre 3).le stichtag = true) :
+    stillschweigendGewidmet stichtag beginn .ja (some ⟨.unmissverstaendlich, sb, false⟩) = some .offen := by
+  simp [stillschweigendGewidmet, seit, h, hv, hn, hb, hs, hd, zaehlt, Wertung.und]
+
+example : stillschweigendGewidmet ⟨2026, 3, 2⟩ ⟨1975, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2000, 3, 2⟩, false⟩) = some .offen :=
+  sperre_danach_altfall_offen _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 -- Duldung ab 2. 3. 2006: am 1. 3. 2026 noch nicht, am 2. 3. 2026 vollendet.
 example : stillschweigendGewidmet ⟨2026, 3, 1⟩ ⟨2006, 3, 2⟩ .ja none = some .nein ∧
@@ -207,13 +221,18 @@ example : stillschweigendGewidmet ⟨2026, 3, 1⟩ ⟨2006, 3, 2⟩ .ja none = s
     stillschweigendGewidmet ⟨2026, 3, 2⟩ ⟨1969, 3, 2⟩ .ja none = some .offen ∧
     stillschweigendGewidmet ⟨2026, 3, 2⟩ ⟨1970, 3, 2⟩ .ja none = some .ja ∧
     stillschweigendGewidmet ⟨2012, 12, 31⟩ ⟨1980, 1, 1⟩ .ja none = none := by decide
--- Sperre am 1. 3. 2026 (vor der Vollendung) hindert; Schreiben und einmalige Aktion nicht; nach der Vollendung zählen erst drei Jahre.
+-- Sperre am 1. 3. 2026 (vor der Vollendung) hindert; Schreiben und einmalige Aktion nicht; nach der Vollendung ab 2013 nichts.
 example : stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 1⟩, false⟩) = some .nein ∧
     stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.schreiben, ⟨2020, 1, 1⟩, false⟩) = some .ja ∧
     stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.einmalig, ⟨2020, 1, 1⟩, false⟩) = some .ja ∧
-    stillschweigendGewidmet ⟨2029, 3, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 2⟩, false⟩) = some .ja ∧
-    stillschweigendGewidmet ⟨2029, 3, 2⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 2⟩, false⟩) = some .offen ∧
-    stillschweigendGewidmet ⟨2029, 3, 2⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 2⟩, true⟩) = some .ja := by
+    stillschweigendGewidmet ⟨2029, 3, 2⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 2⟩, false⟩) = some .ja := by
+  decide
+-- Vollendung am 31. 12. 2012 (Altfall) und am 1. 1. 2013: nur der Altfall wird offen; drei Jahre und Widerspruch als Grenzen.
+example : stillschweigendGewidmet ⟨2026, 1, 1⟩ ⟨1992, 12, 31⟩ .ja (some ⟨.unmissverstaendlich, ⟨2013, 3, 1⟩, false⟩) = some .offen ∧
+    stillschweigendGewidmet ⟨2026, 1, 1⟩ ⟨1993, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2013, 3, 1⟩, false⟩) = some .ja ∧
+    stillschweigendGewidmet ⟨2016, 3, 1⟩ ⟨1992, 12, 31⟩ .ja (some ⟨.unmissverstaendlich, ⟨2013, 3, 1⟩, false⟩) = some .offen ∧
+    stillschweigendGewidmet ⟨2016, 2, 29⟩ ⟨1992, 12, 31⟩ .ja (some ⟨.unmissverstaendlich, ⟨2013, 3, 1⟩, false⟩) = some .ja ∧
+    stillschweigendGewidmet ⟨2026, 1, 1⟩ ⟨1992, 12, 31⟩ .ja (some ⟨.unmissverstaendlich, ⟨2013, 3, 1⟩, true⟩) = some .ja := by
   decide
 example : oeffentlichePrivatstrasse false true .nein = .ja ∧ oeffentlichePrivatstrasse false false .offen = .offen ∧
     oeffentlichePrivatstrasse true true .ja = .nein := by decide
