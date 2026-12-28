@@ -67,4 +67,4 @@ Grenzen (§ 29 Abs 4: Hälfte, zweimal; § 28 Abs 2: Jahrestag, Samstag) und die
 | 9 Behörden | „Bundes-, Landes- oder Gemeindebehörden“. |
 | 10 Konstanten und Identitäten | Entfernt (auch die Funktion zu § 20 und zu § 28 Abs 4). |
 | 11 Fragen | Satz um die Funktionen ergänzt; „unverzüglich“. |
-| 12 § 21 Stichtag | Als vorsichtige Grenze begründet (Inkrafttreten nicht gelesen). |
+| 12 § 21 Stichtag | Auf den im RIS genannten Tag der Fassung, 25. Juli 2015, gesetzt (Dokument `LWI40010632`). |

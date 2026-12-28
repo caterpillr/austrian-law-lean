@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Wiener Wohn- und Pflegeheimgesetz (WWPG): Verschwiegenheit, Patientenbrief, Arzneimittelvorrat (§§ 21, 25, 26 WWPG)
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz (CC BY 4.0),
-Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: DOKNR.
+Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: § 4 `LWI40005157`, § 21 `LWI40010632`, § 25 `LWI40012847`,
+§ 26 `LWI40012848`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 25 Abs 1 WWPG:** „Der Heimträger und die in einem Heim tätigen Personen sind zur Verschwiegenheit über alle ihnen anvertrauten oder bekannt gewordenen Tatsachen verpflichtet.“
@@ -29,8 +30,7 @@ Annahmen (Lesarten):
 ## Geltungsbeginn
 
 Die RIS-Dokumente dieser Bestimmungen führen als Inkrafttreten den 1. Jänner 2014. Seither wurde das Gesetz durch LGBl Nr
-30/2015 (nur § 21), 49/2018 (§§ 17, 25 und 26, sprachlich und im Datenschutzverweis) und 30/2020 (§ 2) geändert. § 21 gilt in der Fassung LGBl Nr 30/2015 (ausgegeben am 24. Juli 2015); der Tag ihres Inkrafttretens ist nicht gelesen, darum antwortet das Modell dazu als vorsichtige Grenze erst ab
-1. Jänner 2016. Die Funktionen
+30/2015 (nur § 21), 49/2018 (§§ 17, 25 und 26, sprachlich und im Datenschutzverweis) und 30/2020 (§ 2) geändert. § 21 gilt in der Fassung LGBl Nr 30/2015 (ausgegeben am 24. Juli 2015); das RIS führt sie ab dem 25. Juli 2015, ab diesem Tag antwortet das Modell dazu. Die Funktionen
 mit `stichtag` geben für frühere Tage `none`; die Fassungen vor 2014 sind nicht gelesen.
 
 ## Rechtsprechung
@@ -149,13 +149,13 @@ def befreitAm (stichtag : AustrianLawLean.Grundlagen.Datum) (o : Offenbarung) : 
   if AustrianLawLean.Grundlagen.Datum.lt stichtag giltAb then none else some (befreit o)
 
 /-- Der erste Tag, für den § 21 in der Fassung LGBl Nr 30/2015 beantwortet wird. -/
-def arzneiGiltAb : AustrianLawLean.Grundlagen.Datum := ⟨2016, 1, 1⟩
+def arzneiGiltAb : AustrianLawLean.Grundlagen.Datum := ⟨2015, 7, 25⟩
 
 /-- § 21 Abs 1 und 2 am `stichtag`; `none` vor `arzneiGiltAb`. -/
 def vorratPflichtAm (stichtag : AustrianLawLean.Grundlagen.Datum) (v : Vorrat) : Option Bool :=
   if AustrianLawLean.Grundlagen.Datum.lt stichtag arzneiGiltAb then none else some (vorratPflicht v)
 
 example : befreitAm ⟨2013, 12, 31⟩ musterOhneGrund = none ∧ befreitAm ⟨2014, 1, 1⟩ musterOhneGrund = some .nein ∧
-    vorratPflichtAm ⟨2015, 12, 31⟩ .notwendig = none ∧ vorratPflichtAm ⟨2016, 1, 1⟩ .notwendig = some true := by decide
+    vorratPflichtAm ⟨2015, 7, 24⟩ .notwendig = none ∧ vorratPflichtAm ⟨2015, 7, 25⟩ .notwendig = some true := by decide
 
 end AustrianLawLean.WrWWPG.Betriebspflichten

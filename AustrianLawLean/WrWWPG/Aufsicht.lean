@@ -6,7 +6,8 @@ import AustrianLawLean.WrWWPG.Anzeige
 # Wiener Wohn- und Pflegeheimgesetz (WWPG): Aufsicht, Untersagung, Unterlagen, innovative Modelle, Heimkommission (§§ 22 Abs 2 und 5, 24, 28, 29, 32 Abs 9 WWPG)
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz (CC BY 4.0),
-Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: DOKNR.
+Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: § 22 `LWI40005175`, § 24 `LWI40005177`, § 28 `LWI40005181`, § 29 `LWI40005182`,
+§ 32 `LWI40005185`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 28 Abs 2 WWPG:** „Der Magistrat hat den Betrieb eines Heimes im Fall einer Beschwerde unverzüglich und darüber hinaus längstens in Abständen von einem Jahr von Amts wegen zu überprüfen.“
@@ -24,11 +25,11 @@ Annahmen (Lesarten):
 (1) Die Jahresfrist der Überprüfung (§ 28 Abs 2) rechnet das Modell vom Tag der letzten Überprüfung mit `Datum.plusJahre`. Ob
     sich ihr Ende an einem freien Tag verschiebt, sagt das Gesetz nicht: Am Jahrestag selbst ist sie noch gewahrt, danach nicht.
     Fällt der Jahrestag auf einen freien Tag, ist der nächste Werktag offen (`ueberpruefungUeberfaellig`).
-(2) „Kann … untersagen“ (§ 22 Abs 5) und „können … zugelassen werden“ (§ 24 Abs 1) sind Ermessen: Liegen die Voraussetzungen vor,
+(2) ‚Kann … untersagen‘ (§ 22 Abs 5) und ‚können … zugelassen werden‘ (§ 24 Abs 1) sind Ermessen: Liegen die Voraussetzungen vor,
     ist das Ergebnis `offen`; fehlt eine, `nein`. Die Pflichten des § 28 Abs 6 und des § 24 Abs 3 sind „hat“ und „ist“.
 (3) § 22 Abs 5 nennt Aufnahme, Erweiterung und „sonstige wesentliche Änderung“, nicht die wesentliche Einschränkung, nicht die
     Einstellung. Für diese gibt das Modell hier `nein` (keine Untersagung nach Abs 5).
-(4) „Mindestens der Hälfte der Mitglieder“ (§ 29 Abs 4): 2 · Verlangende ≥ Mitglieder. Ersatzmitglieder zählt das Gesetz eigens.
+(4) ‚Mindestens der Hälfte der Mitglieder‘ (§ 29 Abs 4): 2 · Verlangende ≥ Mitglieder. Ersatzmitglieder zählt das Gesetz eigens.
 
 ## Geltungsbeginn
 
