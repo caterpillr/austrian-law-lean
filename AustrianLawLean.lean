@@ -2380,6 +2380,7 @@ import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
+import AustrianLawLean.Fragen.Kraftfahrlinien
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.KrankenanstaltenBewilligung
@@ -3687,8 +3688,12 @@ import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.KFG.Zusatzlichter
 import AustrianLawLean.KFG.Zustaendigkeit
+import AustrianLawLean.KflG.Berufszugang
 import AustrianLawLean.KflG.Betrieb
+import AustrianLawLean.KflG.Erloeschen
+import AustrianLawLean.KflG.Haltestellen
 import AustrianLawLean.KflG.Konzession
+import AustrianLawLean.KflG.Pflichten
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
