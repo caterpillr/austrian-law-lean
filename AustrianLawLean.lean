@@ -2719,6 +2719,7 @@ import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
+import AustrianLawLean.Fragen.WienKindergartenBetrieb
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
@@ -6469,9 +6470,13 @@ import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrKampierV.Verbot
+import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.WrKGG.Betrieb
+import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
+import AustrianLawLean.WrKGG.Raeume
+import AustrianLawLean.WrKGG.Verordnung
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
