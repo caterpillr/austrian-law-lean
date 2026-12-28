@@ -65,6 +65,10 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 * @nicht-modelliert 10010804/p12/abs2: Zulassung auf Antrag; die Entscheidungsfristen stehen in `HebG.Gremium`.
 * @nicht-modelliert 10010804/p12/abs3: Verordnungsermächtigung.
 * @nicht-modelliert 10010804/p12/abs5: Vorzulegende Unterlagen; das Höchstalter steht in `HebG.Gremium`.
+* @nicht-modelliert 10010804/p12/abs6/satz2: Entscheidungsfristen: stehen in `HebG.Gremium`.
+* @nicht-modelliert 10010804/p12/abs6/z1: Entscheidungsfrist bei automatischer Anerkennung: ebenda.
+* @nicht-modelliert 10010804/p12/abs6/z2: Entscheidungsfrist ohne automatische Anerkennung: ebenda.
+* @nicht-modelliert 10010804/p12/abs6/s1: Fristbeginn (ebenda) und Verweis auf § 6 Dienstleistungsgesetz.
 * @nicht-modelliert 10010804/p12/abs7: Meldung gefälschter Nachweise.
 * @nicht-modelliert 10010804/p16/abs3: Verordnungsermächtigung.
 

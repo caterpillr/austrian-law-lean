@@ -29,6 +29,9 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/HebG/Berechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40099851"
       ]
     },
     {
@@ -172,7 +175,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/HebG/Ausuebung.lean"
+        "AustrianLawLean/HebG/Ausuebung.lean",
+        "AustrianLawLean/HebG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR12137379"
       ]
     },
     {
