@@ -59,11 +59,11 @@ beim Landesverwaltungsgericht angefochten werden.“
 
 Abfragen im RIS am 25. und 28. Dezember 2026 (LVwG, VwGH, VfGH, OGH; Suchworte ‚NÖ Feuerwehrgesetz‘ oder ‚NÖ FG 2015‘):
 
-* LVwG Niederösterreich LVwG-AV-35/001-2017, 29. März 2017 (Disziplinarstrafe, damalige Dienstordnung): Für die
+* LVwG Niederösterreich LVwG-AV-35/001-2017, 29. März 2017, ECLI:AT:LVWGNI:2017:LVwG.AV.35.001.2017 (Disziplinarstrafe, damalige Dienstordnung): Für die
   Zuständigkeit ist die Lage bei Erlassung des Bescheids maßgebend; wurde der vom Landesfeuerwehrkommandanten verliehene
   Dienstgrad vorher aberkannt, ist wieder der Feuerwehrkommandant zuständig. `disziplinarbehoerde` nimmt daher den Tag
   des Bescheids als Stichtag und den an diesem Tag geführten Dienstgrad.
-* LVwG Niederösterreich LVwG-AV-40/001-2017, 29. März 2017: Für den Ausschluss aus wichtigen Gründen (§ 76 Abs 4, 5)
+* LVwG Niederösterreich LVwG-AV-40/001-2017, 29. März 2017, ECLI:AT:LVWGNI:2017:LVwG.AV.40.001.2017: Für den Ausschluss aus wichtigen Gründen (§ 76 Abs 4, 5)
   ist der Feuerwehrkommandant zuständig. `disziplinarbehoerde` betrifft nur die Disziplinarstrafen nach Abs 3.
 
 Zu den übrigen hier modellierten Sätzen ist keine Entscheidung bekannt; das Modell folgt dem Wortlaut.
