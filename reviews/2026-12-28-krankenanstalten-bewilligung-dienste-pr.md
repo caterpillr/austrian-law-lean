@@ -111,4 +111,4 @@ genannt.
 ## Nachkontrolle der Korrekturen
 
 Ein weiterer frischer Reviewer hat die Korrekturen zu diesem Bericht gegen den Gesetzestext nachgelesen: keine Funde der Klasse 1 oder 2.
-Ein Punkt der Klasse 3 (Fristende an einem freien Tag in `StKAG/Betrieb.lean`) ist als Lesart genannt.
+Offen bleibt ein Punkt der Klasse 3: `StKAG/Betrieb.lean` nennt nicht, dass ein Ende der fünf Jahre an einem freien Tag nicht rückt (bestehendes Modul, hier nicht geändert).
