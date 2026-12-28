@@ -47,6 +47,10 @@ mit Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wurde, als Feuerwehrm
 * **Altersgrenzen der Jugendgruppen:** „bis zum 16. Lebensjahr“ (§ 23) und „ab dem 15. Lebensjahr“ (§ 30) lassen offen,
   ob das laufende Lebensjahr oder der Geburtstag gemeint ist. Bei 15 vollendeten Jahren (§ 23) und bei 14 (§ 30) ist
   das Ergebnis `offen`.
+* **‚Jugendliche‘ (§ 23 Abs 4):** Der Text nennt kein Mindestalter. Ob schon ein jüngeres Kind zu den Jugendlichen zählt,
+  ist die Eingabe `alsJugendlich`.
+* **Aufnahme in die Betriebsfeuerwehr (§ 30 Abs 7):** ‚nur … die‘ nennt notwendige Voraussetzungen. Sind sie erfüllt, ist
+  die Aufnahme noch nicht sicher (`offen`): Abs 5 verlangt Zustimmungen.
 * **Einjähriger Dienst:** vollendet am Jahrestag des Eintritts (Eintritt am 29. Februar: am 1. März); wann anstandslos, ist Wertung.
 * **Vorlagefristen:** Der Voranschlag ist bis Ende September vorzulegen (drei Monate vor dem Jahresende), gezählt
   rückwärts: Er rückt nicht auf den nächsten Werktag; liegt die Vorlage nach dem vorangehenden Werktag eines freien
@@ -55,6 +59,8 @@ mit Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wurde, als Feuerwehrm
 
 ## Nicht modelliert
 
+* § 30 Abs 10 Satz 1 (die Auflösung des Dienstverhältnisses gilt als Austritt, außer beim Übertritt in den Ruhestand):
+  eine reine Zuordnung ohne eigene Rechnung.
 * § 20 Abs 2 bis 5 und 7 bis 8 (Dienstbekleidung, Teilnahmepflichten), § 23 Abs 2 (Beitritt), § 25 Abs 1 (Aufgaben).
 * § 30 Abs 1 bis 6 und 11 (Einrichtung, Vereinbarungen und Zustimmung der Gemeinden).
 * § 44 Abs 2, 4 bis 11 (Fristablauf nach §§ 42, 43, Enthebung und Suspendierung der Organe des Landes-Feuerwehrverbandes).
@@ -86,11 +92,13 @@ def giltAb2015 : Datum := ⟨2015, 1, 1⟩
 
 /-! ## Jugendgruppe und Betriebsfeuerwehr (§§ 23, 30) -/
 
-/-- § 23 Abs 4: Aufnahme in die Jugendgruppe der Freiwilligen Feuerwehr, `alter` in vollendeten Jahren. Die Zustimmung
-der gesetzlichen Vertretung (§ 23 Abs 2) und eine Untergrenze des Alters werden nicht geprüft. -/
-def jugendFreiwillige (alter : Nat) (geeignet : Wertung) (stichtag : Datum) : Option Wertung :=
+/-- § 23 Abs 4: Aufnahme in die Jugendgruppe der Freiwilligen Feuerwehr, `alter` in vollendeten Jahren. `alsJugendlich`:
+ob das Kind zu den ‚Jugendlichen‘ zählt (der Text nennt kein Mindestalter). Die Zustimmung der gesetzlichen Vertretung
+(§ 23 Abs 2) wird nicht geprüft. -/
+def jugendFreiwillige (alter : Nat) (alsJugendlich geeignet : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2024 then none
-  else some (Wertung.und (if alter < 15 then .ja else if alter = 15 then .offen else .nein) geeignet)
+  else some (Wertung.und (if alter < 15 then .ja else if alter = 15 then .offen else .nein)
+    (Wertung.und alsJugendlich geeignet))
 
 /-- § 30 Abs 8: Aufnahme in die Jugendgruppe der Betriebsfeuerwehr. Der Text spricht von ‚Jugendlichen‘ ohne
 Obergrenze zu nennen; ab 18 Jahren ist das Ergebnis `offen`. Zustimmungen (Abs 5) werden nicht geprüft. -/
@@ -98,25 +106,19 @@ def jugendBetrieb (alter : Nat) (geeignet : Wertung) (stichtag : Datum) : Option
   if Datum.lt stichtag giltAbNovelle2024 then none
   else some (Wertung.und (if 18 ≤ alter then .offen else if 15 ≤ alter then .ja else if alter = 14 then .offen else .nein) geeignet)
 
-/-- § 30 Abs 7: die dort genannten persönlichen Voraussetzungen für die Aufnahme als aktives Mitglied der
-Betriebsfeuerwehr: Dienstverhältnis, gesundheitliche Eignung, 16. Lebensjahr vollendet. Die Zustimmungen nach Abs 5
-(Kommandant, Betrieb, bei Minderjährigen die gesetzliche Vertretung) werden nicht geprüft; `ja` heißt nicht, dass die
-Mitgliedschaft zustande kommt. -/
+/-- § 30 Abs 7: Aufnahme als aktives Mitglied der Betriebsfeuerwehr. ‚Nur‘ aufgenommen werden dürfen Personen mit
+Dienstverhältnis, gesundheitlicher Eignung und vollendetem 16. Lebensjahr. Fehlt eines, ist das Ergebnis `nein`; sonst
+`offen`, weil die Voraussetzungen nur notwendig sind (Zustimmungen nach Abs 5 nicht geprüft). -/
 def betriebsAufnahmeAbs7 (dienstverhaeltnis : Bool) (alter : Nat) (geeignet : Wertung) (stichtag : Datum) :
     Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2024 then none
-  else some (Wertung.und (Wertung.ofBool (dienstverhaeltnis && decide (16 ≤ alter))) geeignet)
+  else some (Wertung.und (Wertung.und (Wertung.ofBool (dienstverhaeltnis && decide (16 ≤ alter))) geeignet) .offen)
 
 /-- § 30 Abs 9: Reserve der Betriebsfeuerwehr mit Übertritt in den Ruhestand, spätestens mit Ablauf des Jahres, in dem
 das 65. Lebensjahr vollendet wurde. -/
 def betriebsReserve (ruhestand : Bool) (geburtsjahr jahr : Nat) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAbNovelle2024 then none
   else some (ruhestand || decide (geburtsjahr + 65 < jahr))
-
-/-- § 30 Abs 10 Satz 1: jede Auflösung des Dienstverhältnisses außer dem Übertritt in den Ruhestand gilt als Austritt
-aus der Betriebsfeuerwehr. -/
-def dienstverhaeltnisEndeIstAustritt (ruhestand : Bool) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag giltAbNovelle2024 then none else some (!ruhestand)
 
 /-- § 30 Abs 10 Satz 2: der Austritt aus anderen Gründen wird vier Wochen nach Einlangen der schriftlichen Erklärung
 wirksam. -/
@@ -200,19 +202,19 @@ def verbandsstrafeZustaendig (r : Reichweite) (stichtag : Datum) : Option Verban
 /-! ## Sätze -/
 
 theorem jugend_grenzen_ooe :
-    jugendFreiwillige 14 .ja ⟨2026, 1, 1⟩ = some .ja ∧ jugendFreiwillige 15 .ja ⟨2026, 1, 1⟩ = some .offen ∧
-    jugendFreiwillige 16 .ja ⟨2026, 1, 1⟩ = some .nein ∧ jugendBetrieb 15 .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    jugendFreiwillige 14 .ja .ja ⟨2026, 1, 1⟩ = some .ja ∧ jugendFreiwillige 15 .ja .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    jugendFreiwillige 16 .ja .ja ⟨2026, 1, 1⟩ = some .nein ∧ jugendFreiwillige 3 .offen .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    jugendFreiwillige 3 .nein .ja ⟨2026, 1, 1⟩ = some .nein ∧ jugendFreiwillige 14 .ja .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    jugendBetrieb 15 .ja ⟨2026, 1, 1⟩ = some .ja ∧
     jugendBetrieb 14 .ja ⟨2026, 1, 1⟩ = some .offen ∧ jugendBetrieb 13 .ja ⟨2026, 1, 1⟩ = some .nein ∧
     jugendBetrieb 17 .ja ⟨2026, 1, 1⟩ = some .ja ∧ jugendBetrieb 18 .ja ⟨2026, 1, 1⟩ = some .offen ∧
-    jugendFreiwillige 10 .ja ⟨2024, 11, 30⟩ = none := by decide +kernel
+    jugendFreiwillige 10 .ja .ja ⟨2024, 11, 30⟩ = none := by decide +kernel
 
 theorem betrieb_grenzen_ooe :
-    betriebsAufnahmeAbs7 true 16 .ja ⟨2026, 1, 1⟩ = some .ja ∧ betriebsAufnahmeAbs7 true 15 .ja ⟨2026, 1, 1⟩ = some .nein ∧
-    betriebsAufnahmeAbs7 false 30 .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    betriebsAufnahmeAbs7 true 16 .ja ⟨2026, 1, 1⟩ = some .offen ∧ betriebsAufnahmeAbs7 true 15 .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    betriebsAufnahmeAbs7 false 30 .ja ⟨2026, 1, 1⟩ = some .nein ∧ betriebsAufnahmeAbs7 true 30 .nein ⟨2026, 1, 1⟩ = some .nein ∧
     betriebsReserve false 1961 2026 ⟨2026, 1, 1⟩ = some false ∧ betriebsReserve false 1961 2027 ⟨2027, 1, 1⟩ = some true ∧
     betriebsReserve true 1980 2026 ⟨2026, 1, 1⟩ = some true ∧
-    dienstverhaeltnisEndeIstAustritt false ⟨2026, 1, 1⟩ = some true ∧
-    dienstverhaeltnisEndeIstAustritt true ⟨2026, 1, 1⟩ = some false ∧
     austrittWirksamAm ⟨2027, 3, 1⟩ = some ⟨2027, 3, 29⟩ ∧ austrittWirksamAm ⟨2024, 11, 30⟩ = none := by
   decide +kernel
 
@@ -222,7 +224,7 @@ theorem befehl_und_geloebnis :
     geloebnisAbzulegen ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = some .ja ∧
     geloebnisAbzulegen ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ .ja = some .nein ∧ geloebnisAbzulegen ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ .ja = some .ja := by decide +kernel
 
-theorem entlassung_grenzen :
+theorem entlassung_grenzen_fwg :
     ehrenvolleEntlassungZuGewaehren .nein .nein .nein ⟨2026, 1, 1⟩ = some .nein ∧
     ehrenvolleEntlassungZuGewaehren .nein .ja .nein ⟨2026, 1, 1⟩ = some .ja ∧
     ehrenvolleEntlassungZuGewaehren .nein .nein .offen ⟨2026, 1, 1⟩ = some .offen := by decide +kernel

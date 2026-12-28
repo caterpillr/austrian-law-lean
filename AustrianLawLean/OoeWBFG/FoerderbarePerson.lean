@@ -51,6 +51,16 @@ Novellen sind in der konsolidierten Fassung nicht enthalten und nicht gelesen; f
 * Z 2: Der Satzbau lässt offen, ob die 240 Monate nur die 54 Monate ersetzen oder auch den laufenden Bezug. Gehen beide
   Lesarten verschieden aus, ist das Ergebnis `offen`.
 * „Nach Vollendung des 60. Lebensjahres“: ab dem 60. Geburtstag (§ 903 ABGB).
+* **Asylberechtigte und subsidiär Schutzberechtigte:** Ein eigener Wert. Erfüllen sie die Voraussetzungen wie sonstige
+  Personen, ist das Ergebnis `erfuellt`; sonst `offen`: Ob ihnen ‚auf Grund eines Staatsvertrags‘ eine Förderung wie
+  Inländern zu gewähren ist, ist nicht geprüft. Die Richtlinie 2011/95/EU gewährt in Art 29 die ‚notwendige Sozialhilfe
+  wie Staatsangehörige‘ (für subsidiär Schutzberechtigte auf Kernleistungen beschränkbar) und in Art 32 Zugang zu
+  Wohnraum nur wie anderen rechtmäßig aufhältigen Drittstaatsangehörigen; ob die Wohnbauförderung Sozialhilfe ist, ist
+  offen.
+* **Personen mit vorübergehendem Schutz** (nicht zu verwechseln mit den zurückgekehrten Vertriebenen des Satzes 2): ebenso,
+  ihre Gleichstellung ist nicht geprüft.
+* **‚Daueraufenthalt-EU‘:** Fehlen einer Person mit fünf Jahren Hauptwohnsitz nur die Deutschkenntnisse oder die Zeiten der
+  Z 2, ist das Ergebnis `offen` (siehe Spannungen).
 * Abs 10 wendet das Modell auf alle Gruppen an (der Text sagt ‚von allen im gemeinsamen Haushalt lebenden Personen‘); weil er
   keine Folge nennt, ist ein fehlender Nachweis `offen`, nie `nicht`.
 * § 2 Z 13 lit a nennt die Abs 9 bis 13; Abs 14 wirkt als Ausnahme innerhalb von Abs 9 Z 3 auch hier.
@@ -70,10 +80,10 @@ LG Linz 32 R 119/19d, 8. 7. 2021 (ECLI:AT:LG00458:2021:03200R00119.19D.0708.000)
 Antidiskriminierungsgesetz abgewiesen, weil keine Diskriminierung wegen der ethnischen Herkunft vorliegt; die Frage der
 Kernleistung war dafür nicht mehr entscheidungsrelevant.
 
-**Modell:** `pruefeAbs9` folgt dem Wortlaut. `pruefeMitDaueraufenthalt` sagt `offen`, wenn einer Person mit dem Titel
-‚Daueraufenthalt-EU‘ nach fünf Jahren Hauptwohnsitz nur die Deutschkenntnisse oder die Zeiten der Z 2 fehlen (Beispiel
-`beispiel_daueraufenthalt_offen`). Für Z 2 und für andere Förderungen als die Wohnbeihilfe ist das eine **Analogie**; auf Z 1
-wendet das Modell sie nicht an (**Lesart**). Das Erstgericht hatte die Wohnbeihilfe als Kernleistung angesehen, das
+**Modell:** `abs9` folgt sonst dem Wortlaut. Es sagt `offen`, wenn einer Person mit dem Titel ‚Daueraufenthalt-EU‘ nach
+fünf Jahren Hauptwohnsitz nur die Deutschkenntnisse oder die Zeiten der Z 2 fehlen (Beispiel
+`beispiel_daueraufenthalt_offen`); `pruefeAbs9` und `foerderbar` rechnen damit. Für Z 2 und für andere Förderungen als die
+Wohnbeihilfe ist das eine **Analogie**; auf Z 1 wendet das Modell sie nicht an (**Lesart**). Das Erstgericht hatte die Wohnbeihilfe als Kernleistung angesehen, das
 Berufungsgericht ließ es offen.
 
 ## Rechtsprechung
@@ -84,6 +94,8 @@ Berufungsgericht ließ es offen.
 
 ## Befunde
 
+* Wer ‚Daueraufenthalt-EU‘ hat und nur den Deutschnachweis nicht erbringt, ist nach dem Modell nicht sicher ausgeschlossen
+  (`beispiel_daueraufenthalt_offen`).
 * Wer Staatsbürger, EWR- oder Unionsbürger, Familienangehöriger im Sinn der Richtlinie, Heimkehrer oder durch Staatsvertrag
   gleichgestellt ist, braucht weder die fünf Jahre noch Einkünfte noch Deutschkenntnisse (`gleichbehandelt_ohne_nachweise`; der Aufenthalt im Haushalt nach Abs 10 bleibt nachzuweisen).
 * Die fünf Jahre Hauptwohnsitz (Z 1) erspart keine der Ausnahmen der Abs 12 bis 14 (`ausnahmen_nicht_fuer_hauptwohnsitz`).
@@ -95,6 +107,8 @@ Berufungsgericht ließ es offen.
   gelesen): Die Funktionen prüfen nur Ansuchen ab 1. Jänner 2020 (§ 6) bzw. 8. September 2021 (§ 2) und sonst `none`.
 * Ob Unionsrecht auch die Zeiten der Z 2 für langfristig Aufenthaltsberechtigte verdrängt, ist nicht entschieden gefunden
   (im Modell `offen`).
+* Die Gleichstellung von Personen mit internationalem oder vorübergehendem Schutz: nicht geprüft (im Modell `offen`, wenn
+  sie nicht schon wie sonstige Personen gefördert werden dürfen).
 * § 6 Abs 12: ob die Unzumutbarkeit vorliegt, entscheidet das Gutachten; hier Tatsache.
 
 * @nicht-modelliert 10000366/p2/t1: Einleitung der Begriffsbestimmungen.
@@ -109,7 +123,8 @@ Berufungsgericht ließ es offen.
 * @nicht-modelliert 10000366/p2/z9: Gesamtbaukosten; Grenzen stehen in der Verordnung.
 * @nicht-modelliert 10000366/p2/z10: Baukosten einer Wohnung; von den modellierten Voraussetzungen nicht berechnet.
 * @nicht-modelliert 10000366/p2/z11: Ermittlung des Einkommens nach dem EStG; das Einkommen je Person ist Eingabe.
-* @nicht-modelliert 10000366/p2/z14: Begriff der nahestehenden Person; daran hängen nur nicht modellierte Bestimmungen.
+* @nicht-modelliert 10000366/p2/z14: Begriff der nahestehenden Person. Er wirkt in § 6 Abs 11 (Pflege); ob die gepflegte
+  Person nahestehend ist, ist Teil der Eingabe `pflegeStufe3`.
 * @nicht-modelliert 10000366/p2/z15: Begriff des Förderungsdarlehens.
 * @nicht-modelliert 10000366/p2/z16: Begriff des Hypothekardarlehens.
 * @nicht-modelliert 10000366/p2/s1: Novellenvermerk.
@@ -124,7 +139,8 @@ namespace AustrianLawLean.OoeWBFG.FoerderbarePerson
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Gruppen des § 6 Abs 9. Nur `sonstige` muss die Z 1 bis 3 erfüllen. -/
+/-- Die Gruppen des § 6 Abs 9. Die Z 1 bis 3 gelten für `sonstige` und, soweit nicht gleichgestellt, für die beiden
+Schutzstatus. -/
 inductive Herkunft where
   | oesterreich
   /-- Satz 2: nach dem 6. März 1933 aus politischen, rassischen oder religiösen Gründen ausgewandert, zurückgekehrt. -/
@@ -135,10 +151,15 @@ inductive Herkunft where
   | familienangehoeriger
   /-- Auf Grund eines Staatsvertrags wie Inländer zu fördern. -/
   | staatsvertrag
+  /-- Asylberechtigte und subsidiär Schutzberechtigte. -/
+  | internationalerSchutz
+  /-- Vorübergehend Schutzberechtigte (nicht die zurückgekehrten Vertriebenen des Satzes 2). -/
+  | voruebergehenderSchutz
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Zeiten in Monaten innerhalb eines Betrachtungszeitraums, ohne Überschneidung (§ 6 Abs 9 Z 2, Abs 11). -/
+/-- Zeiten in Monaten innerhalb eines Betrachtungszeitraums, ohne Überschneidung (§ 6 Abs 9 Z 2, Abs 11). Unmögliche
+Angaben (mehr Monate als der Zeitraum hat) prüft das Modell nicht. -/
 structure Zeiten where
   /-- Einkünfte mit österreichischer Einkommensteuer oder Leistungen aus der Sozialversicherung nach eigener Erwerbstätigkeit. -/
   einkuenfte : Nat
@@ -196,6 +217,8 @@ structure Person where
   pension : Option Pension
   /-- § 6 Abs 10: rechtmäßiger Aufenthalt aller im Haushalt nachgewiesen. -/
   haushaltAufenthaltNachgewiesen : Bool
+  /-- Aufenthaltstitel ‚Daueraufenthalt-EU‘ (langfristig aufenthaltsberechtigt, Richtlinie 2003/109/EG). -/
+  daueraufenthaltEU : Bool
   deriving Repr
 
 /-- § 6 Abs 9 Z 1: mehr als fünf Jahre am Tag des Ansuchens. -/
@@ -224,17 +247,26 @@ inductive Abs9 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 9 bis 14 ohne Datum. Fehlt Z 1 oder eine nicht erlassene Voraussetzung, steht `nicht` fest; ist nur der Nachweis
-    nach Abs 10 nicht erbracht, ist es `offen` (er gilt für alle im Haushalt, das Gesetz nennt keine Folge). -/
+/-- Der Weg der Z 1 bis 3 samt Ausnahmen (Abs 12 bis 14), ohne Datum. Fehlt Z 1 oder eine nicht erlassene Voraussetzung,
+steht `nicht` fest; ist nur der Nachweis nach Abs 10 nicht erbracht, ist es `offen` (er gilt für alle im Haushalt, das
+Gesetz nennt keine Folge). Fehlt bei ‚Daueraufenthalt-EU‘ nach fünf Jahren Hauptwohnsitz nur Z 2 oder Z 3, ist es `offen`
+(EuGH C-94/20, für Z 2 **Analogie**). -/
+def nachZ1bis3 (p : Person) (stichtag : Datum) : Abs9 :=
+  let zwei := if befreitVonZ2 p then Wertung.ja else z2 p.laufenderBezug p.letzteFuenfJahre p.gesamt
+  let drei := Wertung.ofBool (befreitVonZ3 p || p.deutschNachgewiesen)
+  match Wertung.und (Wertung.ofBool (z1 p stichtag)) (Wertung.und zwei drei) with
+  | .ja => if p.haushaltAufenthaltNachgewiesen then .erfuellt else .offen
+  | .nein => if p.daueraufenthaltEU && z1 p stichtag then .offen else .nicht
+  | .offen => .offen
+
+/-- § 6 Abs 9 bis 14 ohne Datum. Gleichgestellte sind wie Österreicher zu fördern. Internationaler und vorübergehender
+Schutz: `erfuellt`, wenn die Person auch als sonstige gefördert werden darf, sonst `offen` (Gleichstellung nicht
+geprüft). -/
 def abs9 (p : Person) (stichtag : Datum) : Abs9 :=
   match p.herkunft with
-  | .sonstige =>
-    let zwei := if befreitVonZ2 p then Wertung.ja else z2 p.laufenderBezug p.letzteFuenfJahre p.gesamt
-    let drei := Wertung.ofBool (befreitVonZ3 p || p.deutschNachgewiesen)
-    match Wertung.und (Wertung.ofBool (z1 p stichtag)) (Wertung.und zwei drei) with
-    | .ja => if p.haushaltAufenthaltNachgewiesen then .erfuellt else .offen
-    | .nein => .nicht
-    | .offen => .offen
+  | .sonstige => nachZ1bis3 p stichtag
+  | .internationalerSchutz | .voruebergehenderSchutz =>
+    if nachZ1bis3 p stichtag = .erfuellt then .erfuellt else .offen
   | _ => if p.haushaltAufenthaltNachgewiesen then .gleichbehandelt else .offen
 
 /-- Beginn der geltenden Abs 9 bis 14 (LGBl. Nr. 110/2019). -/
@@ -249,14 +281,6 @@ def abs9Seit : Datum := ⟨2020, 1, 1⟩
     @key 10000366/p6/abs14 -/
 def pruefeAbs9 (p : Person) (stichtag : Datum) : Option Abs9 :=
   if Datum.lt stichtag abs9Seit then none else some (abs9 p stichtag)
-
-/-- Wie `pruefeAbs9`, mit der Rechtsprechung des EuGH (C-94/20): Fehlen einer Person mit dem Titel ‚Daueraufenthalt-EU‘ nur
-    die Deutschkenntnisse oder die Zeiten der Z 2, ist das Ergebnis `offen` statt `nicht` (für Z 2 **Analogie**). -/
-def pruefeMitDaueraufenthalt (p : Person) (daueraufenthaltEU : Bool) (stichtag : Datum) : Option Abs9 :=
-  match pruefeAbs9 p stichtag with
-  | some .nicht =>
-    if daueraufenthaltEU && z1 p stichtag then some .offen else some .nicht
-  | r => r
 
 /-- Rechtsform der Nutzung, nach der sich der Zeitpunkt der Einkommensgrenze richtet (§ 2 Z 13 lit d). -/
 inductive Form where
@@ -351,12 +375,16 @@ def haushaltseinkommen (z : Zweck) (h : List Mitglied) (stichtag : Datum) : Opti
 
 /-! ## Sätze -/
 
-/-- Wer nicht `sonstige` ist, braucht keinen Nachweis nach Abs 9 Z 1 bis 3 (nur den Aufenthalt im Haushalt, Abs 10). -/
+/-- Österreicher, Heimkehrer, EWR- und Unionsbürger, deren Familienangehörige und durch Staatsvertrag Gleichgestellte
+brauchen keinen Nachweis nach Abs 9 Z 1 bis 3 (nur den Aufenthalt im Haushalt, Abs 10). -/
 theorem gleichbehandelt_ohne_nachweise (p : Person) (stichtag : Datum) (h : p.herkunft ≠ .sonstige)
+    (hi : p.herkunft ≠ .internationalerSchutz) (hv : p.herkunft ≠ .voruebergehenderSchutz)
     (h10 : p.haushaltAufenthaltNachgewiesen = true) : abs9 p stichtag = .gleichbehandelt := by
   unfold abs9
   split
   · exact absurd ‹_› h
+  · exact absurd ‹_› hi
+  · exact absurd ‹_› hv
   · simp [h10]
 
 /-- Ohne die fünf Jahre Hauptwohnsitz hilft keine Ausnahme der Abs 12 bis 14. -/
@@ -364,7 +392,7 @@ theorem ausnahmen_nicht_fuer_hauptwohnsitz (p : Person) (stichtag : Datum) (h : 
     (h1 : z1 p stichtag = false) : abs9 p stichtag = .nicht := by
   unfold abs9
   rw [h]
-  simp [h1, Wertung.ofBool, Wertung.und]
+  simp [nachZ1bis3, h1, Wertung.ofBool, Wertung.und]
 
 /-! ## Beispiele -/
 
@@ -375,7 +403,8 @@ def monate (n : Nat) : Zeiten := ⟨n, 0, 0, 0, 0⟩
 def muster : Person :=
   { herkunft := .sonstige, geburt := ⟨1985, 6, 15⟩, hauptwohnsitzSeit := some ⟨2018, 3, 1⟩,
     ersterHauptwohnsitz := ⟨2018, 3, 1⟩, laufenderBezug := true, letzteFuenfJahre := monate 54, gesamt := monate 90,
-    deutschNachgewiesen := true, gutachtenUnzumutbar := false, pension := none, haushaltAufenthaltNachgewiesen := true }
+    deutschNachgewiesen := true, gutachtenUnzumutbar := false, pension := none, haushaltAufenthaltNachgewiesen := true,
+    daueraufenthaltEU := false }
 
 /-- Der Tag des Muster-Ansuchens. -/
 def musterTag : Datum := ⟨2027, 1, 11⟩
@@ -416,22 +445,34 @@ example : abs9 { muster with herkunft := .unionsbuerger, hauptwohnsitzSeit := no
 example : pruefeAbs9 muster ⟨2019, 12, 31⟩ = none := by decide
 example : (pruefeAbs9 muster ⟨2020, 1, 1⟩).isSome = true := by decide
 
-/-- C-94/20: Fehlt mit ‚Daueraufenthalt-EU‘ nur Deutsch, sagt der Wortlaut `nicht`, das Modell mit Unionsrecht `offen`. -/
+/-- C-94/20: Fehlt mit ‚Daueraufenthalt-EU‘ nur Deutsch, ist das Ergebnis `offen`, ohne den Titel `nicht`; auch die
+Prüfung mit Datum und die der förderbaren Person sagen dasselbe. -/
 theorem beispiel_daueraufenthalt_offen :
     pruefeAbs9 { muster with deutschNachgewiesen := false } musterTag = some .nicht ∧
-    pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false } true musterTag = some .offen := by decide
+    pruefeAbs9 { muster with deutschNachgewiesen := false, daueraufenthaltEU := true } musterTag = some .offen ∧
+    abs9 { muster with deutschNachgewiesen := false, daueraufenthaltEU := true } musterTag = .offen := by decide
 
-example : pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false } false musterTag = some .nicht := by decide
-example : pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false, laufenderBezug := false } true musterTag
-    = some .offen := by decide
-example : pruefeMitDaueraufenthalt { muster with hauptwohnsitzSeit := none } true musterTag = some .nicht := by decide
+example : abs9 { muster with deutschNachgewiesen := false, laufenderBezug := false, daueraufenthaltEU := true } musterTag
+    = .offen := by decide
+example : abs9 { muster with hauptwohnsitzSeit := none, daueraufenthaltEU := true } musterTag = .nicht := by decide
+example : abs9 { muster with daueraufenthaltEU := true } musterTag = .erfuellt := by decide
 example : abs9 { muster with herkunft := .oesterreich, haushaltAufenthaltNachgewiesen := false } musterTag = .offen := by
+  decide
+
+/- Schutzstatus: wie sonstige erfüllt, sonst offen (nicht `nicht`). -/
+example : abs9 { muster with herkunft := .internationalerSchutz, hauptwohnsitzSeit := none } musterTag = .offen := by
+  decide
+example : abs9 { muster with herkunft := .internationalerSchutz } musterTag = .erfuellt := by decide
+example : abs9 { muster with herkunft := .voruebergehenderSchutz, deutschNachgewiesen := false } musterTag = .offen := by
   decide
 
 /-- Muster zu § 2 Z 13. -/
 def musterUebriges : Uebriges := ⟨true, ⟨1985, 6, 15⟩, 4000000, some 4000000⟩
 
 example : foerderbar muster musterUebriges musterTag = some .ja := by decide
+example : foerderbar { muster with deutschNachgewiesen := false, daueraufenthaltEU := true } musterUebriges musterTag
+    = some .offen := by decide
+example : foerderbar { muster with deutschNachgewiesen := false } musterUebriges musterTag = some .nein := by decide
 example : foerderbar muster { musterUebriges with einkommenCent := 4000001 } musterTag = some .nein := by decide
 example : foerderbar muster { musterUebriges with grenzeCent := none } musterTag = some .offen := by decide
 example : foerderbar muster { musterUebriges with geburt := ⟨2009, 1, 11⟩ } musterTag = some .ja := by decide

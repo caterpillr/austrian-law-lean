@@ -41,9 +41,11 @@ Ernennung vorzunehmen.“
 
 ## Lesarten
 
-* **Quote:** Sie gilt nur für die mit Bescheid vorgeschriebene Betriebsfeuerwehr (§ 10 Abs 2 Z 3). Die Untergrenze wird
-  auf alle Mitglieder der Betriebsfeuerwehr bezogen (Mitglieder nach § 10a Abs 1 Z 1 und 3 mindestens die Hälfte). Unter 30 % ist auch im Ausnahmefall ausgeschlossen; zwischen 30 und 50 % entscheidet die
-  Wertung ‚begründeter Ausnahmefall‘.
+* **Quote:** Sie gilt nur für die mit Bescheid vorgeschriebene Betriebsfeuerwehr (§ 10 Abs 2 Z 3). Maßgebend ist das im
+  Verpflichtungsbescheid festgelegte Zahlenverhältnis, hier als Anteil in Prozent aller Mitglieder. Ohne diese Angabe ist
+  das Ergebnis `offen`, unter 30 % aber in jedem Fall `nein` (§ 10 Abs 3). Ein Bescheid unter 30 % ist keine
+  modellierte Eingabe (`none`). Ein Bescheid zwischen 30 und 50 % gilt, ohne dass der Ausnahmefall nochmals geprüft
+  wird.
 * **Rückwärtsfristen (§§ 8 Abs 5 und 6, 12 Abs 5 und 6):** wie in `StmkFwG.Mitglieder.rueckwaerts`: nicht verschoben;
   liegt die Bekanntgabe zwischen dem vorangehenden Werktag und dem rechnerischen Tag, ist das Ergebnis `offen`.
 * **Freie Tage (§§ 29, 31 Abs 3, 41 Abs 2):** Ob das Ende nach § 33 Abs 2 AVG rückt, ist nicht entschieden: `offen`.
@@ -54,6 +56,8 @@ Ernennung vorzunehmen.“
 
 ## Nicht modelliert
 
+* § 26 Abs 6 Satz 3 (Ausschluss vom passiven Wahlrecht nach Nichtannahme in derselben Wahlperiode): eine reine Tatsache
+  ohne eigene Rechnung.
 * Die weiteren Aufgaben der §§ 8 Abs 1 bis 3 und 12 Abs 1 bis 3, die Vertretungsreihenfolge (Abs 7), § 10 Abs 2
   Z 1, 2 und 4 (Inhalt des Verpflichtungsbescheids) und die Genehmigungsverfahren der Abs 6 und 8.
 * Die Höhe der Funktionsgebühren (§ 40 Abs 2, Dienstordnung) und des Aufwandsersatzes.
@@ -67,9 +71,8 @@ Sätzen bekannt. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Spitze Untergrenze (`quote_grenzen`):** Bei einer vorgeschriebenen Betriebsfeuerwehr mit 30 bis unter 50 %
-  Mitgliedern nach § 10a Abs 1 Z 1 und 3 hängt die Zulässigkeit allein an
-  der Wertung; unter 30 % gibt es keine Ausnahme.
+* **Der Bescheid entscheidet (`quote_grenzen`):** Ab 30 % eigener Beschäftigter sagt erst der Verpflichtungsbescheid,
+  ob die Quote erfüllt ist; er kann auch mehr als 50 % verlangen. Unter 30 % ist sie nie erfüllt.
 -/
 
 -- Modultabelle: §§ 8, 10, 12, 26, 29, 30, 31, 40, 41 StFWG (Betriebsfeuerwehr-Quote, Fristen, Ämterzahl, Funktionsgebühren) | `quote_grenzen`, `ersatzwahl_nach_entlassung`
@@ -116,17 +119,19 @@ def zugskommandantEnde (geburt tag : Datum) : Option Wertung :=
 
 /-! ## Betriebsfeuerwehr (§ 10) -/
 
-/-- § 10 Abs 3: die gesetzliche Untergrenze für den Anteil der Mitglieder nach § 10a Abs 1 Z 1 und 3 in einer mit
-Bescheid vorgeschriebenen Betriebsfeuerwehr (§ 10 Abs 2 Z 3). Ab der Hälfte ja; von 30 % an nur im begründeten
-Ausnahmefall (Wertung); darunter nein. Ob ein strengerer Bescheid eingehalten ist, sagt das nicht. `none` für eine
-nicht verpflichtete Betriebsfeuerwehr, bei unmöglichen Zahlen und vor dem 20. August 2026. -/
-def quoteErfuellt (verpflichtet : Bool) (nachZ1oder3 gesamt : Nat) (begruendeterAusnahmefall : Wertung)
-    (stichtag : Datum) : Option Wertung :=
+/-- § 10 Abs 2 Z 3 und Abs 3: erfüllt eine mit Bescheid vorgeschriebene Betriebsfeuerwehr das Zahlenverhältnis?
+`bescheidProzent` ist der im Verpflichtungsbescheid festgelegte Mindestanteil der Mitglieder nach § 10a Abs 1 Z 1 und 3
+in Prozent (`none`: nicht angegeben). Ohne Bescheid sagt nur die Untergrenze von 30 % etwas: darunter `nein`, sonst
+`offen`. `none` für eine nicht verpflichtete Betriebsfeuerwehr, bei unmöglichen Zahlen, bei einem Bescheid unter 30 %
+oder über 100 % und vor dem 20. August 2026. -/
+def quoteErfuellt (verpflichtet : Bool) (nachZ1oder3 gesamt : Nat) (bescheidProzent : Option Nat) (stichtag : Datum) :
+    Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2026 || !verpflichtet || gesamt = 0 || gesamt < nachZ1oder3 then none
-  else some (
-    if gesamt ≤ 2 * nachZ1oder3 then .ja
-    else if 3 * gesamt ≤ 10 * nachZ1oder3 then begruendeterAusnahmefall
-    else .nein)
+  else match bescheidProzent with
+    | none => some (if 10 * nachZ1oder3 < 3 * gesamt then .nein else .offen)
+    | some q =>
+      if q < 30 || 100 < q then none
+      else some (Wertung.ofBool (decide (q * gesamt ≤ 100 * nachZ1oder3)))
 
 /-- § 10 Abs 8: ein Vertrag eines nach Abs 2 verpflichteten Betriebs mit der örtlichen Feuerwehr: nur wenn er die
 Verpflichtungen (Abs 2 Z 3) nicht erfüllen kann und ein Vertrag nach Abs 6 nicht möglich ist, für höchstens drei Jahre, mit einer
@@ -150,11 +155,6 @@ def dritteFunktionZulaessig (gewaehlteFunktionen : Nat) (erklaerungAbgegeben : B
     Option Bool :=
   if Datum.lt stichtag giltAbNovelle2026 || 2 < gewaehlteFunktionen then none
   else some (decide (gewaehlteFunktionen < 2) || erklaerungAbgegeben)
-
-/-- § 26 Abs 6 Satz 3: ob der Ausschluss vom passiven Wahlrecht nach dieser Regel greift (Nichtannahme, neuerliche Wahl
-in derselben Wahlperiode). `false` sagt nichts über die übrigen Voraussetzungen. -/
-def ausgeschlossenNachNichtannahme (selbeWahlperiode : Bool) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag giltAbNovelle2026 then none else some selbeWahlperiode
 
 /-- § 29 Satz 4: die Genehmigung der Wahlordnung gilt als erteilt, wenn die Landesregierung sie nicht innerhalb von
 drei Monaten ab der Vorlage (Lesart) versagt. Fällt das Ende auf einen freien Tag, ist offen, ob es nach § 33 Abs 2 AVG
@@ -199,44 +199,59 @@ inductive Funktion where
   | feuerwehrkommandant
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1 Satz 2: Anspruch auf angemessene Funktionsgebühren gegenüber dem Landesfeuerwehrverband. -/
-def funktionsgebuehrAnspruch (f : Funktion) (stichtag : Datum) : Option Bool :=
+/-- § 40 Abs 1 Satz 2: Anspruch auf angemessene Funktionsgebühren gegenüber dem Landesfeuerwehrverband. Die
+Bestimmung nennt nur Landes- und Bereichsfeuerwehrkommandanten samt Stellvertretern (`ja`). Für Abschnitts- und
+Feuerwehrkommandanten sagt sie zu Funktionsgebühren nichts (`offen`). -/
+def funktionsgebuehrAnspruch (f : Funktion) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2026 then none
   else some (match f with
     | .landesfeuerwehrkommandant | .landesfeuerwehrkommandantStellvertreter
-    | .bereichsfeuerwehrkommandant | .bereichsfeuerwehrkommandantStellvertreter => true
-    | .abschnittsfeuerwehrkommandant | .feuerwehrkommandant => false)
+    | .bereichsfeuerwehrkommandant | .bereichsfeuerwehrkommandantStellvertreter => .ja
+    | .abschnittsfeuerwehrkommandant | .feuerwehrkommandant => .offen)
 
 /-! ## Sätze -/
 
 theorem funktionsgebuehren :
-    funktionsgebuehrAnspruch .landesfeuerwehrkommandant ⟨2026, 9, 1⟩ = some true ∧
-    funktionsgebuehrAnspruch .bereichsfeuerwehrkommandantStellvertreter ⟨2026, 9, 1⟩ = some true ∧
-    funktionsgebuehrAnspruch .abschnittsfeuerwehrkommandant ⟨2026, 9, 1⟩ = some false ∧
-    funktionsgebuehrAnspruch .feuerwehrkommandant ⟨2026, 9, 1⟩ = some false := by decide +kernel
+    funktionsgebuehrAnspruch .landesfeuerwehrkommandant ⟨2026, 9, 1⟩ = some .ja ∧
+    funktionsgebuehrAnspruch .bereichsfeuerwehrkommandantStellvertreter ⟨2026, 9, 1⟩ = some .ja ∧
+    funktionsgebuehrAnspruch .abschnittsfeuerwehrkommandant ⟨2026, 9, 1⟩ = some .offen ∧
+    funktionsgebuehrAnspruch .feuerwehrkommandant ⟨2026, 9, 1⟩ = some .offen ∧
+    funktionsgebuehrAnspruch .feuerwehrkommandant ⟨2026, 8, 19⟩ = none := by decide +kernel
 
-/-- Ab der Hälfte eigener Beschäftigter ist die Quote unabhängig von der Wertung erfüllt, unter 30 % ist sie
-unabhängig von der Wertung nicht erfüllt. -/
-theorem quote_unabhaengig_von_wertung (e g : Nat) (w w' : Wertung) (d : Datum)
-    (h : g ≤ 2 * e ∨ 10 * e < 3 * g) : quoteErfuellt true e g w d = quoteErfuellt true e g w' d := by
-  unfold quoteErfuellt
-  split
-  · rfl
-  · rcases h with h | h
-    · simp [h]
-    · have h1 : ¬ g ≤ 2 * e := by omega
-      have h2 : ¬ 3 * g ≤ 10 * e := by omega
-      simp [h1, h2]
+/-- Unter 30 % eigener Beschäftigter ist die Quote auch mit Bescheid nie erfüllt. -/
+theorem quote_unter_dreissig (e g : Nat) (b : Option Nat) (d : Datum) (w : Wertung) (h : 10 * e < 3 * g)
+    (hw : quoteErfuellt true e g b d = some w) : w = .nein := by
+  unfold quoteErfuellt at hw
+  split at hw
+  · cases hw
+  · cases b with
+    | none => simpa [h] using hw.symm
+    | some q =>
+      simp only at hw
+      split at hw
+      · cases hw
+      · rename_i hq
+        simp only [Bool.or_eq_true, decide_eq_true_eq, not_or, Nat.not_lt] at hq
+        have h30 : 30 * g ≤ q * g := Nat.mul_le_mul_right g hq.1
+        have : ¬ q * g ≤ 100 * e := by omega
+        simpa [Wertung.ofBool, this] using hw.symm
 
 theorem quote_grenzen :
-    quoteErfuellt true 10 20 .nein ⟨2026, 9, 1⟩ = some .ja ∧
-    quoteErfuellt true 9 20 .offen ⟨2026, 9, 1⟩ = some .offen ∧
-    quoteErfuellt true 6 20 .ja ⟨2026, 9, 1⟩ = some .ja ∧
-    quoteErfuellt true 5 20 .ja ⟨2026, 9, 1⟩ = some .nein ∧
-    quoteErfuellt false 5 20 .ja ⟨2026, 9, 1⟩ = none ∧
-    quoteErfuellt true 0 0 .ja ⟨2026, 9, 1⟩ = none ∧
-    quoteErfuellt true 21 20 .ja ⟨2026, 9, 1⟩ = none ∧
-    quoteErfuellt true 10 20 .ja ⟨2026, 8, 19⟩ = none := by decide +kernel
+    quoteErfuellt true 10 20 none ⟨2026, 9, 1⟩ = some .offen ∧
+    quoteErfuellt true 6 20 none ⟨2026, 9, 1⟩ = some .offen ∧
+    quoteErfuellt true 5 20 none ⟨2026, 9, 1⟩ = some .nein ∧
+    quoteErfuellt true 8 20 (some 40) ⟨2026, 9, 1⟩ = some .ja ∧
+    quoteErfuellt true 8 20 (some 50) ⟨2026, 9, 1⟩ = some .nein ∧
+    quoteErfuellt true 10 20 (some 60) ⟨2026, 9, 1⟩ = some .nein ∧
+    quoteErfuellt true 12 20 (some 60) ⟨2026, 9, 1⟩ = some .ja ∧
+    quoteErfuellt true 8 20 (some 29) ⟨2026, 9, 1⟩ = none ∧
+    quoteErfuellt true 6 20 (some 30) ⟨2026, 9, 1⟩ = some .ja ∧
+    quoteErfuellt true 20 20 (some 100) ⟨2026, 9, 1⟩ = some .ja ∧
+    quoteErfuellt true 20 20 (some 101) ⟨2026, 9, 1⟩ = none ∧
+    quoteErfuellt false 5 20 none ⟨2026, 9, 1⟩ = none ∧
+    quoteErfuellt true 0 0 none ⟨2026, 9, 1⟩ = none ∧
+    quoteErfuellt true 21 20 none ⟨2026, 9, 1⟩ = none ∧
+    quoteErfuellt true 10 20 (some 50) ⟨2026, 8, 19⟩ = none := by decide +kernel
 
 theorem vertrag_grenzen :
     ortsfeuerwehrVertragZulaessig true true true 36 100 100 .ja .ja ⟨2026, 9, 1⟩ = some .ja ∧
@@ -250,9 +265,7 @@ theorem vertrag_grenzen :
 
 theorem aemter_und_wahl :
     dritteFunktionZulaessig 1 false ⟨2026, 9, 1⟩ = some true ∧ dritteFunktionZulaessig 2 false ⟨2026, 9, 1⟩ = some false ∧
-    dritteFunktionZulaessig 2 true ⟨2026, 9, 1⟩ = some true ∧ dritteFunktionZulaessig 3 true ⟨2026, 9, 1⟩ = none ∧
-    ausgeschlossenNachNichtannahme true ⟨2026, 9, 1⟩ = some true ∧
-    ausgeschlossenNachNichtannahme false ⟨2026, 9, 1⟩ = some false := by decide +kernel
+    dritteFunktionZulaessig 2 true ⟨2026, 9, 1⟩ = some true ∧ dritteFunktionZulaessig 3 true ⟨2026, 9, 1⟩ = none := by decide +kernel
 
 /-- Die Sitzung am Montag, 14. September 2026: der Feuerwehrausschuss braucht die Bekanntgabe bis Freitag, 11. September
 (3 Tage), die Wehrversammlung bis 31. August. -/

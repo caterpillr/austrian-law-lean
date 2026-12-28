@@ -8,13 +8,13 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Kärntner Feuerwehrgesetz 2021 (K-FWG 2021, LGBl. Nr. 32/2021; Gesetzesnummer 20000381), abgerufen am
-28. Dezember 2026. Dokumente: § 9 `LKT40015520`, § 10 `LKT40020511`, § 11 `LKT40020512`, § 59 `LKT40015570`,
+28. Dezember 2026. Dokumente: § 9 `LKT40015520`, § 10 `LKT40020511`, § 11 `LKT40020512`, § 59 `LKT40015570`, § 60 `LKT40020532`,
 § 61 `LKT40020533`, § 62 `LKT40020534`, § 63 `LKT40020535`, § 64 `LKT40015575`, § 75 `LKT40015586`.
 
 ## Geltungsbeginn
 
 § 9 gilt seit 1. April 2021, §§ 10, 11 und 61 bis 63 in der modellierten Fassung seit 1. August 2025, der Abschnitt über
-die Wahlen (darunter §§ 59 und 64) seit 1. Jänner 2022 (§ 75 Abs 2). Für frühere Tage geben die Funktionen `none`; die
+die Wahlen (darunter §§ 59, 60 und 64) seit 1. Jänner 2022 (§ 75 Abs 2). Für frühere Tage geben die Funktionen `none`; die
 früheren Fassungen sind nicht gelesen. § 75 Abs 2 Satz 2 lässt die im Jahr 2021 fälligen Wahlen nach dem früheren Gesetz
 durchführen.
 
@@ -29,6 +29,10 @@ Vollendung des 15. Lebensjahres oder mit dem Widerruf der Bewilligung durch den 
 **§ 59 Abs 5 Satz 2 K-FWG 2021:** „Mitglieder einer Freiwilligen Feuerwehr, die gleichzeitig Mitglieder einer
 Betriebsfeuerwehr sind, sind darüber hinaus zum Stellvertreter eines Ortsfeuerwehrkommandanten nur wählbar, wenn der
 gewählte Ortsfeuerwehrkommandant kein Angehöriger einer Betriebsfeuerwehr ist.“
+**§ 60 Abs 1 K-FWG 2021 (Auszug):** „… so ist der Gemeindefeuerwehr-kommandant von den Ortsfeuerwehr- und
+Betriebsfeuerwehrkommandanten sowie ihren Stellvertretern aus der Mitte der Ortsfeuerwehrkommandanten“ zu wählen.
+**§ 64 Satz 1 K-FWG 2021 (Auszug):** „Die nach § 63 Abs. 1 Wahlberechtigten haben mit einfacher Mehrheit der
+abgegebenen Stimmen zwei Rechnungsprüfer und ihre Stellvertreter zu wählen.“
 **§ 62 Abs 2 Satz 2 K-FWG 2021 (Auszug):** „… wer während eines gesamten Wahlabschnitts oder mindestens während sechs
 Jahren Kommandant einer Feuerwehr in Kärnten war.“
 
@@ -38,6 +42,8 @@ Jahren Kommandant einer Feuerwehr in Kärnten war.“
   dem Ablauf des Jahres, in dem das 70. vollendet wird; `geburtsjahr` ist das Geburtsjahr.
 * **Wählbarkeit zum Bezirks- und Landeskommandanten:** Die weiteren Voraussetzungen des § 59 Abs 2 (sinngemäß) kommen
   dazu; die Funktion prüft nur die zusätzliche Zeit als Kommandant.
+* **Jugendgruppe:** `jugendMitgliedschaftEndet` prüft nur Satz 2. Liegt keiner der beiden Gründe vor, ist das Ergebnis
+  `offen`: Satz 1 (Austritt, Ausschluss, Verurteilung) wird nicht geprüft.
 * **Sechs Jahre Strafregisternachweis:** Der Nachweis ist spätestens am sechsten Jahrestag des vorigen fällig.
 
 ## Nicht modelliert
@@ -45,7 +51,11 @@ Jahren Kommandant einer Feuerwehr in Kärnten war.“
 * § 9 Abs 2 Satz 1 (Dienstkleidung), Abs 3 bis 5 (Dienst bei anderen Feuerwehren, Vorrang, Schutz).
 * § 11 Abs 1, 3, 5 und 6 (Bedarf, Aufnahmealter und Widerruf: `KtnFwG.Mitglieder`).
 * §§ 61 bis 63 Abs 1, 3 und 4 (Wahlberechtigte, Stimmen).
-* § 56 (Wahlabschnitt: Der Zuschlag von vier Monaten kann verschieden verstanden werden), § 58, § 60.
+* § 56 (Wahlabschnitt: Der Zuschlag von vier Monaten kann verschieden verstanden werden), § 58. Von § 60 ist nur
+  modelliert, wer den Gemeindefeuerwehrkommandanten wählt; ob es in der Gemeinde mehrere Feuerwehren gibt und die
+  Städte Klagenfurt und Villach (Abs 3) sind nicht geprüft.
+* § 61 Abs 2 Satz 2 (Abschnittskommandant nur, wer Kommandant ist oder war): eine reine Tatsache ohne eigene Rechnung.
+* § 10 Abs 3 Satz 1 (Austritt, Ausschluss, Verurteilung).
 * § 63 Abs 3 (Wahlbehörde) und § 66 (Wahlordnung).
 
 ## Rechtsprechung
@@ -56,11 +66,11 @@ Sätzen bekannt. Das Modell folgt dem Wortlaut.
 ## Befunde
 
 * **Verschiedene Hürden (`wahlbarkeit_stufen`):** Zusätzlich zu § 59 Abs 2 verlangen die §§ 61 bis 63 für den Bezirks- und
-  den Landesfeuerwehrkommandanten alternativ einen ganzen Wahlabschnitt oder sechs Jahre als Kommandant, für den Abschnitt,
-  Kommandant zu sein oder gewesen zu sein.
+  den Landesfeuerwehrkommandanten alternativ einen ganzen Wahlabschnitt oder sechs Jahre als Kommandant; für den
+  Abschnitt genügt es, Kommandant zu sein oder gewesen zu sein.
 -/
 
--- Modultabelle: §§ 9, 10, 11, 59, 61 bis 64 K-FWG 2021 (Reserve, Einsatzalter, Wahlrecht, Jugendgruppe, Wählbarkeit) | `wahlbarkeit_stufen`, `reserve_grenzen_ktn`
+-- Modultabelle: §§ 9, 10, 11, 59 bis 64 K-FWG 2021 (Reserve, Einsatzalter, Wahlrecht, Jugendgruppe, Wählbarkeit) | `wahlbarkeit_stufen`, `reserve_grenzen_ktn`
 
 namespace AustrianLawLean.KtnFwG.Funktionen
 
@@ -85,33 +95,40 @@ def einsatzAusgeschlossen (alter : Nat) (aufProbe ausgebildet : Bool) (stichtag 
 
 inductive Abstimmung where
   | ortskommandant
+  | ortsstellvertreter
+  | gemeindekommandant
+  | rechnungsprueferLand
   | verbandskommandant
-  | stellvertreter
-  | sonstige
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 2 Satz 2: ob das Recht nach dieser Bestimmung möglich ist: aktive Mitglieder, bei der Wahl des
-Ortsfeuerwehrkommandanten auch die Reserve. Die Wahlen auf Abschnitts-, Bezirks- und Landesebene sind eigens geregelt
-(§§ 61 bis 63 Abs 1: es wählen Kommandanten, darunter Betriebsfeuerwehrkommandanten, die nicht Mitglied einer
-Freiwilligen Feuerwehr sein müssen); für sie ist das Ergebnis immer `offen`. Für die Stellvertreterwahl gelten die Abs 1 bis 4 sinngemäß (§ 59 Abs 5 Satz 1), also wählt auch die Reserve. -/
-def wahlrecht (aktiv reserve : Bool) (a : Abstimmung) (stichtag : Datum) : Option Wertung :=
+/-- Wahlrecht je Abstimmung. § 9 Abs 2 Satz 2 und § 59 Abs 1 und 5: den Ortsfeuerwehrkommandanten und seinen
+Stellvertreter wählen aktive Mitglieder und die Reserve. § 60 Abs 1: den Gemeindefeuerwehrkommandanten wählen nur die
+Kommandanten von Orts- und Betriebsfeuerwehren und ihre Stellvertreter (`kommandantOderStellvertreter`). § 64: die
+Rechnungsprüfer des Landesverbandes wählen nur die nach § 63 Abs 1 Wahlberechtigten (`nachParagraf63`). Die Wahlen auf
+Abschnitts-, Bezirks- und Landesebene (§§ 61 bis 63) sind hier nicht geprüft: `offen`. -/
+def wahlrecht (aktiv reserve kommandantOderStellvertreter nachParagraf63 : Bool) (a : Abstimmung) (stichtag : Datum) :
+    Option Wertung :=
   if Datum.lt stichtag giltAb then none
   else some (match a with
-    | .ortskommandant | .stellvertreter => Wertung.ofBool (aktiv || reserve)
-    | .verbandskommandant => .offen
-    | .sonstige => Wertung.ofBool aktiv)
+    | .ortskommandant | .ortsstellvertreter => Wertung.ofBool (aktiv || reserve)
+    | .gemeindekommandant => Wertung.ofBool kommandantOderStellvertreter
+    | .rechnungsprueferLand => Wertung.ofBool nachParagraf63
+    | .verbandskommandant => .offen)
 
 /-! ## Jugendgruppe (§§ 10, 11) -/
 
 /-- § 10 Abs 3 Satz 2: die Mitgliedschaft in der Jugendgruppe endet mit Vollendung des 15. Lebensjahres oder mit dem
-Widerruf der Bewilligung. -/
-def jugendMitgliedschaftEndet (alter : Nat) (bewilligungWiderrufen : Bool) (stichtag : Datum) : Option Bool :=
+Widerruf der Bewilligung (`ja`). Sonst `offen`: die Gründe des Satzes 1 (Austritt, Ausschluss, Verurteilung) prüft die
+Funktion nicht. -/
+def jugendMitgliedschaftEndet (alter : Nat) (bewilligungWiderrufen : Bool) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2025 then none
-  else some (decide (15 ≤ alter) || bewilligungWiderrufen)
+  else some (if decide (15 ≤ alter) || bewilligungWiderrufen then .ja else .offen)
 
-/-- § 11 Abs 2 Satz 2: die Jugendgruppe ist von mindestens zwei aktiven Mitgliedern gemeinsam zu leiten. -/
-def leitungGenuegt (leiter : Nat) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag giltAbNovelle2025 then none else some (decide (2 ≤ leiter))
+/-- § 11 Abs 2 Satz 2: die Jugendgruppe ist von mindestens zwei aktiven Mitgliedern gemeinsam zu leiten. Sie müssen zur
+Führung und Ausbildung geeignet sein (Abs 4 Z 3, Abs 4a); `leiterGeeignet` sagt, ob das zutrifft. -/
+def leitungGenuegt (leiter : Nat) (leiterGeeignet : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag giltAbNovelle2025 then none
+  else some (Wertung.und (Wertung.ofBool (decide (2 ≤ leiter))) leiterGeeignet)
 
 /-- § 11 Abs 4a Satz 2: der Strafregisternachweis ist vor Antritt und danach alle sechs Jahre zu erbringen; `true`,
 wenn am Tag `heute` der nächste Nachweis seit dem letzten überfällig ist. -/
@@ -128,10 +145,6 @@ def betriebsmitgliedAlsStellvertreter (selbstBetriebsfeuerwehr kommandantBetrieb
     (wahltag : Datum) : Option Bool :=
   if Datum.lt wahltag giltAbWahlen then none
   else some (!selbstBetriebsfeuerwehr || !kommandantBetriebsfeuerwehr)
-
-/-- § 61 Abs 2 Satz 2: Abschnittskommandant kann nur sein, wer Kommandant einer Feuerwehr in Kärnten ist oder war. -/
-def abschnittZusatz (istOderWarKommandant : Bool) (wahltag : Datum) : Option Bool :=
-  if Datum.lt wahltag giltAbNovelle2025 then none else some istOderWarKommandant
 
 /-- §§ 62 Abs 2 Satz 2 und 63 Abs 2 Satz 2: Bezirks- oder Landeskommandant kann nur sein, wer einen ganzen
 Wahlabschnitt oder mindestens sechs Jahre Kommandant einer Feuerwehr in Kärnten war. -/
@@ -160,23 +173,31 @@ theorem einsatz_und_wahlrecht :
     einsatzAusgeschlossen 15 false true ⟨2026, 1, 1⟩ = some true ∧
     einsatzAusgeschlossen 20 true false ⟨2026, 1, 1⟩ = some true ∧
     einsatzAusgeschlossen 20 true true ⟨2026, 1, 1⟩ = some false ∧
-    wahlrecht false true .ortskommandant ⟨2026, 1, 1⟩ = some .ja ∧
-    wahlrecht false true .sonstige ⟨2026, 1, 1⟩ = some .nein ∧
-    wahlrecht false true .stellvertreter ⟨2026, 1, 1⟩ = some .ja ∧
-    wahlrecht true false .sonstige ⟨2026, 1, 1⟩ = some .ja ∧
-    wahlrecht true false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
-    wahlrecht false false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
-    wahlrecht false false .ortskommandant ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+    wahlrecht false true false false .ortskommandant ⟨2026, 1, 1⟩ = some .ja ∧
+    wahlrecht false true false false .ortsstellvertreter ⟨2026, 1, 1⟩ = some .ja ∧
+    wahlrecht false false false false .ortskommandant ⟨2026, 1, 1⟩ = some .nein ∧
+    wahlrecht true false false false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
+    wahlrecht false false false false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+
+/-- Ein gewöhnliches aktives Mitglied wählt den Ortsfeuerwehrkommandanten, aber weder den Gemeindefeuerwehrkommandanten
+noch die Rechnungsprüfer des Landesverbandes. -/
+theorem gemeindewahl_nur_kommandanten :
+    wahlrecht true false false false .ortskommandant ⟨2026, 1, 1⟩ = some .ja ∧
+    wahlrecht true false false false .gemeindekommandant ⟨2026, 1, 1⟩ = some .nein ∧
+    wahlrecht true false true false .gemeindekommandant ⟨2026, 1, 1⟩ = some .ja ∧
+    wahlrecht true false true false .rechnungsprueferLand ⟨2026, 1, 1⟩ = some .nein ∧
+    wahlrecht false false false true .rechnungsprueferLand ⟨2026, 1, 1⟩ = some .ja ∧
+    wahlrecht true false true false .gemeindekommandant ⟨2021, 3, 31⟩ = none := by decide +kernel
 
 theorem jugend_grenzen_ktn :
-    jugendMitgliedschaftEndet 14 false ⟨2026, 1, 1⟩ = some false ∧ jugendMitgliedschaftEndet 15 false ⟨2026, 1, 1⟩ = some true ∧
-    jugendMitgliedschaftEndet 10 true ⟨2026, 1, 1⟩ = some true ∧ leitungGenuegt 1 ⟨2026, 1, 1⟩ = some false ∧
-    leitungGenuegt 2 ⟨2026, 1, 1⟩ = some true ∧ leitungGenuegt 2 ⟨2025, 7, 31⟩ = none ∧
+    jugendMitgliedschaftEndet 14 false ⟨2026, 1, 1⟩ = some .offen ∧ jugendMitgliedschaftEndet 15 false ⟨2026, 1, 1⟩ = some .ja ∧
+    jugendMitgliedschaftEndet 10 true ⟨2026, 1, 1⟩ = some .ja ∧ leitungGenuegt 1 .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    leitungGenuegt 2 .ja ⟨2026, 1, 1⟩ = some .ja ∧ leitungGenuegt 2 .offen ⟨2026, 1, 1⟩ = some .offen ∧
+    leitungGenuegt 2 .nein ⟨2026, 1, 1⟩ = some .nein ∧ leitungGenuegt 2 .ja ⟨2025, 7, 31⟩ = none ∧
     nachweisUeberfaellig ⟨2025, 9, 1⟩ ⟨2031, 9, 1⟩ = some false ∧
     nachweisUeberfaellig ⟨2025, 9, 1⟩ ⟨2031, 9, 2⟩ = some true := by decide +kernel
 
 theorem wahlbarkeit_stufen :
-    abschnittZusatz true ⟨2026, 1, 1⟩ = some true ∧ abschnittZusatz false ⟨2026, 1, 1⟩ = some false ∧
     bezirkOderLandZusatz false 5 ⟨2026, 1, 1⟩ = some false ∧ bezirkOderLandZusatz false 6 ⟨2026, 1, 1⟩ = some true ∧
     bezirkOderLandZusatz true 0 ⟨2026, 1, 1⟩ = some true ∧ bezirkOderLandZusatz true 0 ⟨2025, 7, 31⟩ = none ∧
     betriebsmitgliedAlsStellvertreter true true ⟨2026, 1, 1⟩ = some false ∧

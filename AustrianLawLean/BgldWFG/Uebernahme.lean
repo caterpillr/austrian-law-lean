@@ -48,6 +48,7 @@ alte Darlehen wendet das Modell §§ 7 und 8 an (**Lesart:** § 7 nennt ‚laufe
 ## Nicht modelliert
 
 * § 7 Abs 5 (Eintritt in Zusicherung und Darlehensvertrag): Rechtsfolge ohne Voraussetzung.
+* Die Voraussetzungen der Richtlinien (§ 16), die § 8 Abs 1 unberührt lässt (‚Unbeschadet‘): `genuegtNach8` prüft sie nicht.
 * § 4 Abs 1 Z 7 und § 16 Abs 4 und 5 (Richtlinienbedingungen und Ausnahmen im Einzelfall): `voraussetzungenFehlen` steht
   unter diesem Vorbehalt.
 * § 41 EPG (sinngemäß bei Auflösung der eingetragenen Partnerschaft) und § 98 Ehegesetz.
@@ -165,7 +166,8 @@ def entfallZulaessig (s : Sicherstellung) : Bool :=
   | some g => decide (s.darlehenCent ≤ g) && !s.besondereUmstaende
   | none => false
 
-/-- § 8 Abs 1 und 3: genügt die Sicherstellung? Ein anderer Rang als der erste ist wegen ‚grundsätzlich‘ `offen`.
+/-- § 8 Abs 1 und 3: genügt die Sicherstellung? Die Voraussetzungen der Richtlinien bleiben unberührt (Abs 1: ‚Unbeschadet‘)
+    und sind nicht geprüft; `ja` heißt nur, dass § 8 nicht entgegensteht. Ein anderer Rang als der erste ist wegen ‚grundsätzlich‘ `offen`.
     Die Treuhanderklärung nach Abs 2 ist nur eine Zwischensicherung: dann `offen`.
     @key 20001187/p8/abs1
     @key 20001187/p8/abs2

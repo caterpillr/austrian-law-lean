@@ -129,6 +129,20 @@
       "kurz": "KtnFwG",
       "gesetzesnummer": "20000381",
       "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LKT40020532",
+      "hash": "sha256:19d9b177cee6d42b48fe2ee485fcf70991f06dd77b0c49b7059bc85c8effe027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Funktionen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
       "nummer": "65",
       "dokumentnummer": "LKT40015576",
       "hash": "sha256:a260d5284b789673e3c4d6b985f091c5cecbe1fc9e672fa9c7ab43954ceaab32",

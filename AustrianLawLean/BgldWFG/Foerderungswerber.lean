@@ -45,6 +45,12 @@ bearbeiten (§ 24 Abs 5).
 
 * Die Funktionen nennen verletzte notwendige Voraussetzungen; eine leere Liste ist kein Anspruch.
 * § 13 Abs 1 Z 1 lit a bis e sind abschließend.
+* § 13 Abs 1 Z 4 (sonstige Bauträger) nennt nur Reihenhäuser und Wohnungen zur Übertragung ins Eigentum, Z 3 und Z 5
+  nennen Dienstnehmerwohnungen eigens. Ob sie bei Z 4 unter ‚Wohnungen‘ fallen, ist offen (Beispiel
+  `beispiel_bautraeger_dienstnehmerwohnungen`).
+* Langfristig Aufenthaltsberechtigte: Das Modell zählt sie zu den nach Unionsrecht Gleichgestellten (§ 24 Abs 6 Z 1 nennt
+  die Richtlinie 2003/109/EG als umgesetzt). Wie weit die Gleichbehandlung je Förderung reicht (Art 11 der Richtlinie),
+  ist nicht geprüft.
 * § 13 Abs 1 Z 2 nennt nur österreichische Staatsbürger; Abs 2 stellt gleich nur „gemäß Abs. 1 Z 1“. Ob Unionsrecht auch
   andere in Z 2 einbezieht, ist offen.
 * § 14 Abs 3 und 4 sind Alternativen (Abs 4 ersetzt auch die zwei Jahre Hauptwohnsitz). `maengel` ist für natürliche
@@ -137,7 +143,7 @@ inductive Massnahme where
 
 /-- § 13 Abs 1: Ist die Maßnahme beim Werber genannt? `zurUebertragung`: die Errichtung dient der Übertragung ins Eigentum
     (Wohnungseigentum), nur für Z 4 und Z 5 lit a erheblich. Reihenhäuser gelten als Wohnhäuser (§ 3 Z 2),
-    Dienstnehmerwohnungen als Wohnungen (**Lesart**).
+    Dienstnehmerwohnungen als Wohnungen (**Lesart**; für Z 4 siehe `genanntOffen`).
     @key 20001187/p13/abs1 -/
 def genannt : Werber → Massnahme → Bool → Bool
   | .natuerlichePerson, m, _ =>
@@ -153,7 +159,7 @@ def genannt : Werber → Massnahme → Bool → Bool
       || m == .errichtungDienstnehmerwohnungen || m == .sanierungReihenhaeuser || m == .sanierungWohnungen
       || m == .sanierungDienstnehmerwohnungen || m == .sanierungWohnheime || m == .schaffungWohnraum
   | .bautraeger, m, u =>
-    (m == .errichtungReihenhaeuser || m == .errichtungWohnungen || m == .errichtungDienstnehmerwohnungen) && u
+    (m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u
   | .andereJuristischePerson, m, u =>
     ((m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u)
       || m == .errichtungDienstnehmerwohnungen || m == .sanierungDienstnehmerwohnungen
@@ -162,18 +168,22 @@ def genannt : Werber → Massnahme → Bool → Bool
 /-- § 13 Abs 1 Z 1 lit b und Z 3 lit d: Ob die ‚Schaffung von Wohnraum‘ auch die Errichtung der dort sonst nicht genannten
     Bauten umfasst (bei natürlichen Personen Wohnungen und Reihenhäuser, bei Gemeinden und gemeinnützigen Bauvereinigungen
     Eigenheime und Gruppenwohnbauten), sagt das Gesetz nicht; ebenso, ob die Sanierung von Wohnungen (Z 3 lit c) die eines
-    ganzen Wohnhauses einschließt (offene **Lesarten**). -/
-def genanntOffen : Werber → Massnahme → Bool
-  | .natuerlichePerson, m =>
+    ganzen Wohnhauses einschließt. Ob sonstige Bauträger (Z 4) Dienstnehmerwohnungen als ‚Wohnungen zur Übertragung ins
+    Wohnungseigentum‘ errichten, sagt es auch nicht (offene **Lesarten**). -/
+def genanntOffen : Werber → Massnahme → Bool → Bool
+  | .natuerlichePerson, m, _ =>
     m == .errichtungWohnungen || m == .errichtungReihenhaeuser || m == .errichtungDienstnehmerwohnungen
-  | .gemeindeOderGemeinnuetzigeBauvereinigung, m =>
+  | .gemeindeOderGemeinnuetzigeBauvereinigung, m, _ =>
     m == .errichtungEigenheim || m == .errichtungGruppenwohnbau || m == .sanierungGruppenwohnbau || m == .sanierungWohnhaeuser
-  | _, _ => false
+  | .bautraeger, m, u => m == .errichtungDienstnehmerwohnungen && u
+  | _, _, _ => false
 
-/-- Staatsangehörigkeit und Status einer natürlichen Person. -/
+/-- Staatsangehörigkeit und Status einer natürlichen Person. Langfristig Aufenthaltsberechtigte (Richtlinie 2003/109/EG,
+§ 24 Abs 6 Z 1) wählen `gleichgestelltVoelkerrecht`. -/
 inductive Status where
   | oesterreich
-  /-- Nach Unionsrecht, Staatsvertrag, EWR- oder Schweiz-Abkommen gleichgestellt (§ 13 Abs 1 Z 1). -/
+  /-- Nach Unionsrecht (darunter Richtlinie 2003/109/EG), Staatsvertrag, EWR- oder Schweiz-Abkommen gleichgestellt
+  (§ 13 Abs 1 Z 1). -/
   | gleichgestelltVoelkerrecht
   | asylberechtigt
   | subsidiaerSchutzberechtigt
@@ -207,7 +217,8 @@ def werberZulaessig (w : Werber) (m : Massnahme) (zurUebertragung gesamtschuldUn
   if Datum.lt stichtag seit then none
   else some (
     if !genannt w m zurUebertragung then
-      if genanntOffen w m && (w != .natuerlichePerson || gleich status) then .offen else .nein
+      if genanntOffen w m zurUebertragung && (w != .natuerlichePerson || gleich status)
+          && (w != .bautraeger || sitz != .anderswo) then .offen else .nein
     else match w with
       | .natuerlichePerson => Wertung.ofBool (gleich status)
       | .interessensgemeinschaft =>
@@ -371,8 +382,15 @@ example : werberZulaessig .natuerlichePerson .errichtungWohnungen false false .o
     = some .offen := by decide
 example : werberZulaessig .natuerlichePerson .errichtungReihenhaeuser false false .sonstige .inland ⟨2027, 1, 11⟩
     = some .nein := by decide
-example : genannt .interessensgemeinschaft .sanierungDienstnehmerwohnungen false = true
-    ∧ genannt .bautraeger .errichtungDienstnehmerwohnungen true = true := by decide
+example : genannt .interessensgemeinschaft .sanierungDienstnehmerwohnungen false = true := by decide
+
+/-- § 13 Abs 1 Z 4 nennt keine Dienstnehmerwohnungen: bei Übertragung ins Eigentum `offen`, sonst `nein`. -/
+theorem beispiel_bautraeger_dienstnehmerwohnungen :
+    genannt .bautraeger .errichtungDienstnehmerwohnungen true = false ∧
+    werberZulaessig .bautraeger .errichtungDienstnehmerwohnungen true false .sonstige .inland ⟨2027, 1, 11⟩ = some .offen ∧
+    werberZulaessig .bautraeger .errichtungDienstnehmerwohnungen false false .sonstige .inland ⟨2027, 1, 11⟩ = some .nein ∧
+    werberZulaessig .bautraeger .errichtungDienstnehmerwohnungen true false .sonstige .anderswo ⟨2027, 1, 11⟩
+      = some .nein := by decide
 example : werberZulaessig .natuerlichePerson .schaffungWohnraum false false .oesterreich .inland ⟨2027, 1, 11⟩
     = some .ja := by decide
 example : werberZulaessig .natuerlichePerson .sanierungWohnungen false false .oesterreich .inland ⟨2027, 1, 11⟩

@@ -57,6 +57,7 @@ Sätzen bekannt. Das Modell folgt dem Wortlaut.
 namespace AustrianLawLean.VbgFwG.Funktionen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.VbgFwG
 
 def giltAb1949 : Datum := ⟨1949, 4, 9⟩
 def giltAb1980 : Datum := ⟨1980, 1, 1⟩
@@ -88,10 +89,10 @@ def ortsfeuerwehrEinreihungAusgeschlossen (betriebsfeuerwehr staendigAuswaertsBe
     (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAb2014 then none else some (betriebsfeuerwehr || staendigAuswaertsBeschaeftigt)
 
-/-- § 41 Abs 4: ob das Verbot der Einreihung in die Betriebsfeuerwehr greift (Angehörige der Ortsfeuerwehr). Gegenstück ohne Stichtag:
-`VbgFwG.Mitglieder.betriebsfeuerwehrMoeglich`. -/
+/-- § 41 Abs 4: ob das Verbot der Einreihung in die Betriebsfeuerwehr greift (Angehörige der Ortsfeuerwehr): das
+Gegenteil von `VbgFwG.Mitglieder.betriebsfeuerwehrMoeglich`, mit Stichtag. -/
 def betriebsfeuerwehrEinreihungAusgeschlossen (ortsfeuerwehr : Bool) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag giltAb1949 then none else some ortsfeuerwehr
+  if Datum.lt stichtag giltAb1949 then none else some (!Mitglieder.betriebsfeuerwehrMoeglich ortsfeuerwehr)
 
 /-- § 38 Abs 3: eine freiwillige Betriebsfeuerwehr braucht die Genehmigung der Bezirksverwaltungsbehörde und muss
 deren Bedingungen entsprechen. -/

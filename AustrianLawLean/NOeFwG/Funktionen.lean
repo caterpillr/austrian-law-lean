@@ -1,4 +1,5 @@
 import AustrianLawLean.NOeFwG.Pflichten
+import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
@@ -137,12 +138,13 @@ def pruefungsbestellungZulaessig (jahreInFolge : Nat) (stichtag : Datum) :
   if Datum.lt stichtag giltAb2016 then none
   else some (decide (jahreInFolge < 2))
 
-/-- § 44 Abs 3 Satz 2: fachkundige Laienrichter müssen aktive Mitglieder einer Feuerwehr in Niederösterreich sein und
-das 18. Lebensjahr vollendet haben. -/
-def laienrichterGeeignet (aktivInNoe : Bool) (alter : Nat) (stichtag : Datum) :
-    Option Bool :=
+/-- § 44 Abs 2 und 3: fachkundige Laienrichter aus dem Bereich der Feuerwehr müssen fachkundig sein (`fachkundig`),
+aktive Mitglieder einer Feuerwehr in Niederösterreich sein und das 18. Lebensjahr vollendet haben. Die Bestellung durch
+die Landesregierung ist nicht geprüft. -/
+def laienrichterGeeignet (aktivInNoe : Bool) (alter : Nat) (fachkundig : Wertung) (stichtag : Datum) :
+    Option Wertung :=
   if Datum.lt stichtag giltAb2016 then none
-  else some (aktivInNoe && decide (18 ≤ alter))
+  else some (Wertung.und (Wertung.ofBool (aktivInNoe && decide (18 ≤ alter))) fachkundig)
 
 /-- § 44 Abs 5: Aufwandsentschädigung der Laienrichter in Cent: 150 % der vollen Tagesgebühr, auf volle Euro
 aufgerundet. -/
@@ -178,7 +180,8 @@ def hoeherAmtZaehlt : Hoeheramt → Bool
   | _ => true
 
 /-- § 70 Abs 4: ein zweiter Feuerwehrkommandantstellvertreter **kann** nachträglich gewählt werden, wenn der
-Kommandant oder der erste Stellvertreter eine der genannten Funktionen innehat. -/
+Kommandant oder der erste Stellvertreter eine der genannten Funktionen innehat. `false` sagt nur, dass § 70 Abs 4 keine
+Nachwahl eröffnet; über andere Gründe für einen zweiten Stellvertreter sagt die Funktion nichts. -/
 def zweiterStellvertreterWaehlbar (kommandant ersterStellvertreter : Option Hoeheramt) (stichtag : Datum) :
     Option Bool :=
   if Datum.lt stichtag giltAb2020 then none
@@ -201,12 +204,9 @@ def disziplinarbehoerde (funktionaerFeuerwehr funktionaerVerband dienstgradVomLa
     some .disziplinarkommission
   else some .feuerwehrkommandant
 
-/-- §§ 66 Abs 4 und 76 Abs 7: Ende der vierwöchigen Frist für die Beschwerde an das Landesverwaltungsgericht, nach § 33
-Abs 2 AVG verschoben. `none` für Zustellungen vor dem 16. Oktober 2020. Dieselbe Frist wie
-`NOeFwG.Mitglieder.anfechtungsfristEnde`. -/
-def beschwerdeEnde (zustellung : Datum) : Option Datum :=
-  if Datum.lt zustellung giltAb2020 then none
-  else some (fristendeAvg33 (Datum.plusTage zustellung 28))
+/-- §§ 66 Abs 4 und 76 Abs 7: Ende der vierwöchigen Frist für die Beschwerde an das Landesverwaltungsgericht; dieselbe
+Frist wie `NOeFwG.Mitglieder.anfechtungsfristEnde` (§ 33 Abs 2 AVG). `none` für Zustellungen vor dem 16. Oktober 2020. -/
+def beschwerdeEnde (zustellung : Datum) : Option Datum := Mitglieder.anfechtungsfristEnde zustellung
 
 /-- § 76 Abs 7: die Beschwerde ist rechtzeitig. -/
 def beschwerdeRechtzeitig (zustellung einbringung : Datum) : Option Bool :=
@@ -231,8 +231,9 @@ theorem aufwand_grenzen :
 theorem sitzungen_und_pruefer :
     sitzungenGenuegen 6 ⟨2026, 1, 1⟩ = some true ∧ sitzungenGenuegen 5 ⟨2026, 1, 1⟩ = some false ∧
     pruefungsbestellungZulaessig 1 ⟨2026, 1, 1⟩ = some true ∧ pruefungsbestellungZulaessig 2 ⟨2026, 1, 1⟩ = some false ∧
-    laienrichterGeeignet true 18 ⟨2026, 1, 1⟩ = some true ∧ laienrichterGeeignet true 17 ⟨2026, 1, 1⟩ = some false ∧
-    laienrichterGeeignet false 40 ⟨2026, 1, 1⟩ = some false := by decide +kernel
+    laienrichterGeeignet true 18 .ja ⟨2026, 1, 1⟩ = some .ja ∧ laienrichterGeeignet true 17 .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    laienrichterGeeignet false 40 .ja ⟨2026, 1, 1⟩ = some .nein ∧ laienrichterGeeignet true 40 .offen ⟨2026, 1, 1⟩ = some .offen ∧
+    laienrichterGeeignet true 40 .nein ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
 
 theorem vertretung_reihenfolge :
     vertreterFeuerwehr true true true ⟨2026, 1, 1⟩ = some .ersterStellvertreter ∧
