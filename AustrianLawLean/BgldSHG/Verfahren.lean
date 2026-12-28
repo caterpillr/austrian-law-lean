@@ -93,7 +93,8 @@ def ruhtStationaer (aufnahme entlassung tag : Datum) (kostenTragen : Bool) : Wer
   else if tag.toTag = entlassung.toTag then .offen
   else .nein
 
-/-- § 21 Abs 1 Z 2: Verbüßung einer Strafe von *mehr als* sechs Monaten wegen Vorsatztaten (`monate` volle Monate und `tage` darüber).
+/-- § 21 Abs 1 Z 2: Verbüßung einer Strafe von *mehr als* sechs Monaten wegen Vorsatztaten (`monate` volle Monate und `tage` darüber). Das Ruhen
+    gilt nur für die Dauer der Verbüßung in einer Anstalt: nur für diese Zeit aufrufen (die Funktion hat dafür keine Eingabe).
     @key 20001460/p21/abs1/z2 -/
 def ruhtStrafhaft (monate tage : Nat) : Bool := decide (6 < monate) || (monate == 6 && decide (0 < tage))
 
@@ -126,7 +127,8 @@ inductive Antragsteller where
   | erwachsenenvertreter (imAufgabenbereich : Bool)
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 3: Antragsrecht.
+/-- § 38 Abs 3: Antragsrecht. Bei Haushaltsangehörigen (lit b) heißt `false` nur, dass sie ohne Nachweis der Bevollmächtigung nicht
+    stellen können; mit nachgewiesener Vollmacht gilt lit a (`vertreterOderBevollmaechtigter`).
     @key 20001460/p38/abs3
     @nicht-modelliert 20001460/p38/abs2: Pflicht zum Tätigwerden von Amts wegen, ohne Rechenregel
     @nicht-modelliert 20001460/p38/abs4: Verwendung des Formblatts bei der Antragstellung, ohne genannte Rechtsfolge
@@ -176,7 +178,14 @@ def hoechstfristGewahrt (l : Leistung) (vollstaendig bescheid : Datum) : Option 
     some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vollstaendig 3) bescheid)
   else none
 
-/-- § 42 Abs 3: Bei bestehender Notlage sind Leistungen schon vor Abschluss des Verfahrens zu gewähren und später anzurechnen.
+/-- § 42 Abs 3 Satz 1: Erfordert eine bestehende soziale Notlage eine sofortige Leistung (Wertung), ist vor Abschluss des
+    Ermittlungsverfahrens zu gewähren: `ja`; sonst `offen` (der Satz verbietet eine frühere Leistung nicht).
+    @key 20001460/p42/abs3 -/
+def sofortleistungPflicht : Wertung → Wertung
+  | .ja => .ja
+  | _ => .offen
+
+/-- § 42 Abs 3 Satz 2: Die vorläufigen Leistungen werden auf die zugesprochenen angerechnet.
     @key 20001460/p42/abs3 -/
 def vorschussAnrechnungCent (vorschussCent zugesprochenCent : Nat) : Nat := zugesprochenCent - vorschussCent
 
@@ -307,7 +316,8 @@ example : hoechstfristGewahrt .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ = so
     hoechstfristGewahrt .lebensunterhalt ⟨2026, 2, 2⟩ ⟨2026, 3, 1⟩ = none ∧
     hoechstfristGewahrt .bestattung ⟨2024, 9, 30⟩ ⟨2024, 10, 1⟩ = none := by decide +kernel
 
-example : vorschussAnrechnungCent 30000 100000 = 70000 ∧ neubemessungsFolge true false = .neuBemessen ∧
+example : sofortleistungPflicht .ja = .ja ∧ sofortleistungPflicht .offen = .offen ∧ sofortleistungPflicht .nein = .offen ∧
+    vorschussAnrechnungCent 30000 100000 = 70000 ∧ neubemessungsFolge true false = .neuBemessen ∧
     neubemessungsFolge false true = .einstellen ∧ neubemessungsFolge false false = .keine := by decide
 
 example : bescheidPflicht .zuerkennungOderNichtgewaehrung true false = some true ∧

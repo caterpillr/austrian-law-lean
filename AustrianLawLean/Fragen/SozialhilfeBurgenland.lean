@@ -29,11 +29,15 @@ theorem frage_fuenf_jahre_niedergelassen :
     Anspruch.persoenlichBerechtigt Anspruch.musterDrittstaat ⟨2026, 3, 1⟩ = some .ja := by
   decide +kernel
 
-/-- **Frage:** Ein Mensch mit Hauptwohnsitz im Burgenland stirbt dort ohne Vermögen, und niemand muss oder will die Bestattung zahlen.
-    Eine einfache Bestattung kostet 4 000 Euro. Übernimmt die Sozialhilfe die Kosten?
-    **Antwort:** Ja, darauf besteht ein Anspruch. Wer als Angehöriger selbst zahlen muss, bekommt diesen Teil nicht ersetzt. -/
+/-- **Frage:** Im Burgenland stirbt Ihr Nachbar ohne Vermögen, und niemand ist verpflichtet, die Bestattung zu zahlen. Sie wollen eine
+    einfache Bestattung um 4 000 Euro bestellen. Übernimmt die Sozialhilfe die Kosten?
+    **Antwort:** Ja, darauf kann ein Anspruch bestehen. Stellen Sie den Antrag möglichst vor der Bestattung: Leistungen gibt es frühestens
+    ab dem Antrag. Wer selbst zahlen muss, bekommt diesen Teil nicht ersetzt. Ob auch die persönlichen Voraussetzungen des Verstorbenen
+    zählen, sagt das Gesetz nicht. -/
 theorem frage_bestattung :
-    Anspruch.bestattungUebernahmeCent ⟨2026, 3, 1⟩ 400000 0 0 0 = some 400000 ∧ Anspruch.rechtsanspruch .bestattung = true := by
+    Anspruch.bestattungUebernahmeCent ⟨2026, 3, 1⟩ 400000 0 0 0 = some 400000 ∧
+    Anspruch.bestattungUebernahmeCent ⟨2026, 3, 1⟩ 400000 0 400000 0 = some 0 ∧ Anspruch.rechtsanspruch .bestattung = true ∧
+    Verfahren.fruehesterTag .bestattung ⟨2026, 3, 10⟩ = some ⟨2026, 3, 10⟩ := by
   decide
 
 /-- **Frage:** Sie haben im Burgenland Pflegegeld der Stufe 3 bis 7 und lassen eine Angehörige als Betreuungskraft anstellen. Müssen Sie
@@ -42,11 +46,11 @@ theorem frage_bestattung :
     Beitrag aus Ihrem Einkommen, soweit es über dem Höchstsatz liegt. -/
 theorem frage_betreuung_selbstbehalt :
     Leistungen.selbstbehaltProzent 3 = some 90 ∧ Leistungen.selbstbehaltProzent 5 = some 80 ∧
-    Leistungen.selbstbehaltProzent 7 = some 60 := by decide
+    Leistungen.selbstbehaltProzent 7 = some 60 ∧ Leistungen.einkommensBeitragCent 150000 130000 = 20000 := by decide
 
-/-- **Frage:** Wird bei einer Person im Burgenland mit österreichischem Pflegegeld der Stufe 4 angenommen, dass sie ins Pflegeheim muss?
-    **Antwort:** Ja, ab Stufe 4 wird die Notwendigkeit angenommen; unter Stufe 4 braucht es dafür ein Gutachten. Wie viel Pflege nötig
-    ist, wird trotzdem durch ein Gutachten festgestellt. -/
+/-- **Frage:** Sie haben im Burgenland österreichisches Pflegegeld der Stufe 4. Wird angenommen, dass Sie einen Platz im Pflegeheim
+    brauchen?
+    **Antwort:** Ja, ab Stufe 4 gilt die Unterbringung als notwendig. Unter Stufe 4 braucht es dafür ein Gutachten. -/
 theorem frage_stufe_vier :
     Leistungen.notwendigkeitAngenommen (some 4) = true ∧ Leistungen.gutachtenFuerNotwendigkeit (some 3) = true := by decide
 
@@ -55,12 +59,13 @@ theorem frage_stufe_vier :
     Gesetz nicht. Zweckgebundene Leistungen wie die Miete laufen bis zu 90 Tage weiter, und Angehörige oder Lebensgefährten dürfen
     nicht darunter leiden. -/
 theorem frage_urlaub_zehn_tage :
-    Verfahren.ruhtAusland 10 .nein = .ja ∧ Verfahren.ruhtAusland 7 .nein = .nein := by decide
+    Verfahren.ruhtAusland 10 .nein = .ja ∧ Verfahren.ruhtAusland 7 .nein = .nein ∧ Verfahren.zweckgebundenWeiter 90 false = true ∧
+    Verfahren.zweckgebundenWeiter 91 false = false := by decide
 
 /-- **Frage:** Sie haben im Burgenland gegen einen Bescheid, der Ihnen Sozialhilfe zuerkennt, Beschwerde erhoben. Gilt der Bescheid
     trotzdem sofort?
     **Antwort:** Ja. Diese Beschwerde hat keine aufschiebende Wirkung, außer das Gericht hebt den Ausschluss auf. Für die Beschwerde
-    haben Sie vier Wochen ab der Zustellung. -/
+    haben Sie vier Wochen ab der Zustellung; Sie bringen sie bei der zuständigen Behörde ein. -/
 theorem frage_sozialhilfe_beschwerde :
     Verfahren.aufschiebendeWirkung true false = some false ∧
     Verfahren.beschwerdeRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = .ja ∧ Verfahren.beschwerdeRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 8⟩ = .nein := by

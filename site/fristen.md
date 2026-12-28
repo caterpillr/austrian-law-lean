@@ -22,6 +22,8 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Organstrafverfügung bezahlen | 2 Wochen | Übergabe oder Hinterlassen am Tatort | nächster Werktag, auch nach dem 24.12. | Gilt als verweigert, es folgt eine Anzeige | [§ 50 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280811/NOR40280811.html) · [Modell](AustrianLawLean/VStG/Strafverfahren.lean) |
 | Vorstellung gegen einen Mandatsbescheid | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung | [§ 57 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280800/NOR40280800.html) · [Modell](AustrianLawLean/AVG/Erlassung.lean) |
 | Vorlageantrag gegen eine Beschwerdevorentscheidung | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung | [§ 15 VwGVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html) · [Modell](AustrianLawLean/VwGVG/Vorverfahren.lean) |
+| Burgenland: Beschwerde gegen einen Bescheid über Sozialhilfe (bei der zuständigen Behörde) | 4 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung | [§ 43 Bgld. SHG 2024](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026485/LBG40026485.html) · [Modell](AustrianLawLean/BgldSHG/Verfahren.lean) |
+| Burgenland: schriftlichen Bescheid verlangen, wenn eine einmalige Leistung Ihren Bedarf deckt oder Ihre Sozialhilfe erhöht, verringert, gekürzt oder eingestellt wurde (bei Leistungen mit Rechtsanspruch) | 2 Monate | Leistungserbringung oder Änderung | nicht sicher, früher handeln | Die Behörde muss keinen Bescheid mehr erlassen | [§ 42 Bgld. SHG 2024](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026484/LBG40026484.html) · [Modell](AustrianLawLean/BgldSHG/Verfahren.lean) |
 | Beschwerde gegen einen Bescheid des Finanzamts | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung (§ 308 BAO) | [§ 245 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html) · [Modell](AustrianLawLean/BAO/Beschwerde.lean) |
 | Vorlageantrag an das Bundesfinanzgericht | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung (§ 308 BAO) | [§ 264 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html) · [Modell](AustrianLawLean/BAO/Beschwerde.lean) |
 | Arbeitnehmerveranlagung beantragen | 5 Jahre | Ende des Veranlagungsjahres | hier nicht geprüft, früher handeln | Der Antrag ist verspätet | [§ 41 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html) · [Modell](AustrianLawLean/EStG/Veranlagung.lean) |
@@ -169,6 +171,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Gemeindeamt, die öffentlich kundgemacht wird:
   Gemeindebewohner können schriftlich Einwendungen erheben ([§ 93](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056181/LTI40056181.html), für den
   Rechnungsabschluss [§ 108 Abs 5 TGO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050188/LTI40050188.html)). Für die Städte mit eigenem Statut gilt das nicht.
+
+* **Sozialhilfe im Burgenland:** Stellen Sie den Antrag, bevor Sie zahlen, auch bei Bestattungskosten. Leistungen gibt es frühestens ab dem
+  Antrag oder ab dem Beginn eines Verfahrens von Amts wegen. Für die Unterbringung im Heim und für Sucht- und Alkoholkranke gilt das
+  nicht ([§ 42 Bgld. SHG 2024](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026484/LBG40026484.html), [Modell](AustrianLawLean/BgldSHG/Verfahren.lean)).
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.

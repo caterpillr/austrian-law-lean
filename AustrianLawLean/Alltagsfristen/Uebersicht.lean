@@ -13,6 +13,7 @@ import AustrianLawLean.VbgBestG.Grab
 import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
@@ -214,6 +215,8 @@ inductive Zeile
   | organmandat
   | vorstellung
   | vorlageantrag
+  | sozialhilfeBeschwerdeBgld
+  | sozialhilfeBescheidBgld
   | finanzamtBeschwerde
   | finanzamtVorlage
   | arbeitnehmerveranlagung
@@ -363,6 +366,8 @@ def dauer : Zeile → Dauer
   | .organmandat => .wochen 2
   | .vorstellung => .wochen 2
   | .vorlageantrag => .wochen 2
+  | .sozialhilfeBeschwerdeBgld => .wochen 4
+  | .sozialhilfeBescheidBgld => .monate 2
   | .finanzamtBeschwerde => .monate 1
   | .finanzamtVorlage => .monate 1
   | .arbeitnehmerveranlagung => .jahre 5
@@ -623,12 +628,14 @@ inductive Beginn
   | eintrittZivildienstpflicht
   | einlangenSperre
   | einlangenAnsuchen
+  | leistungOderAenderung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
-  | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag => .zustellung
+  | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
+  | .sozialhilfeBescheidBgld => .leistungOderAenderung
   | .anonymverfuegung => .ausfertigung
   | .organmandat => .uebergabeMandat
   | .finanzamtBeschwerde | .finanzamtVorlage => .bekanntgabe
@@ -763,7 +770,7 @@ inductive Frei
 
 def frei : Zeile → Frei
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
-  | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung => .auchHeiligabend
+  | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
   | .rekursAusserstreit => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
@@ -784,7 +791,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1227,6 +1234,18 @@ theorem dauer_passt_firma :
     UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = some .nein ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ((dauer .jahresabschlussEinreichen).ab ⟨2026, 12, 31⟩) = .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein := by decide +kernel
+
+/-- § 43 Abs 2 und § 42 Abs 1 und 6 Bgld. SHG 2024: Die beiden Zeilen zur Sozialhilfe, auch mit dem 24. Dezember, und dass es
+    außer bei Unterbringung und Sucht Leistungen frühestens ab dem Antrag gibt. -/
+theorem dauer_passt_sozialhilfe_bgld :
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sozialhilfeBeschwerdeBgld).ab ⟨2027, 1, 12⟩) = .ja ∧
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 10⟩ = .nein ∧
+    BgldSHG.Verfahren.beschwerdeRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = .ja ∧ frei .sozialhilfeBeschwerdeBgld = .auchHeiligabend ∧
+    BgldSHG.Verfahren.bescheidVerlangenRechtzeitig ⟨2027, 1, 12⟩ ((dauer .sozialhilfeBescheidBgld).ab ⟨2027, 1, 12⟩) = .ja ∧
+    BgldSHG.Verfahren.bescheidVerlangenRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 13⟩ = .nein ∧
+    BgldSHG.Verfahren.fruehesterTag .bestattung ⟨2027, 1, 12⟩ = some ⟨2027, 1, 12⟩ ∧
+    BgldSHG.Verfahren.fruehesterTag .unterbringung ⟨2027, 1, 12⟩ = none ∧
+    BgldSHG.Verfahren.fruehesterTag .sucht ⟨2027, 1, 12⟩ = none := by decide +kernel
 
 /-! ## Der 24. Dezember 2026 (Donnerstag) -/
 

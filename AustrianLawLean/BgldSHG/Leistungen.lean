@@ -42,8 +42,13 @@ Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). `unterbringungZulaessig` und
 
 * § 17 Abs 4 Z 2: Die zwei Jahre rechnen rückwärts vom Antragstag; eine Unterbrechung zählt höchstens sechs Monate und nur, wenn sie der
   Pflege in einem anderen Bundesland diente.
-* § 17 Abs 4 Z 4 lit c: ‚bezieht keine Pensionsleistungen … weil er die Voraussetzungen hierfür nicht erfüllt‘ wird als Eingabe
-  ‚bezieht keine Pension‘ gelesen; der Nebensatz ändert das Ergebnis im Modell nicht.
+* § 17 Abs 4 Z 4 lit c: ‚bezieht keine Pensionsleistungen … weil er die Voraussetzungen hierfür nicht erfüllt‘. Wer eine Pension
+  bezieht, erfüllt die Bedingung nicht. Wer keine bezieht, obwohl ein Anspruch besteht, ist offen: Man kann den Nebensatz als bloße
+  Begründung lesen (dann erfüllt) oder als Bedingung (dann nicht erfüllt).
+* § 17 Abs 7 Z 2 und 3: Der Text ordnet für Heim und 24-Stunden-Betreuung das Ende der Förderung an. Bei einem neuen Antrag in
+  dieser Lage gibt `foerderungsvoraussetzungen` beim Heim `offen`, bei 24-Stunden-Betreuung nach Abs 8 Satz 1 höchstens `offen`
+  (ohne berücksichtigungswürdigen Einzelfall `nein`).
+* § 16 Abs 2 verlangt das Gutachten für die ‚Unterbringung‘; das Modell verlangt es auch beim Kuraufenthalt (ohne Gutachten `offen`).
 * § 17 Abs 5: Die Förderung für 20 bzw. 30 Wochenstunden wird anteilig aus den Lohnkosten bei 40 Stunden gerechnet; der Cent wird
   abgerundet.
 * § 15 Abs 2: Auf die Ausschöpfung der mobilen und teilstationären Dienste und auf die tatsächliche Notwendigkeit ist nur ‚Bedacht zu
@@ -119,7 +124,8 @@ def kostenStufeMoeglich (bescheidStufe : Option Nat) (erhoehungsverfahrenOffen s
 /-! ## § 16: Sucht- und Alkoholkranke -/
 
 /-- § 16: Kosten eines Kuraufenthalts oder der Entwöhnung sind ganz oder zum Teil zu übernehmen, wenn er erforderlich ist; dafür ist ein
-    ärztliches Gutachten einzuholen (ohne Gutachten steht die Erforderlichkeit noch nicht fest).
+    ärztliches Gutachten einzuholen (ohne Gutachten steht die Erforderlichkeit noch nicht fest). Abs 2 nennt die ‚Unterbringung‘;
+    dass das Gutachten auch beim Kuraufenthalt gilt, ist eine **Lesart**.
     @key 20001460/p16/abs1
     @key 20001460/p16/abs2 -/
 def suchtKostenUebernahme (gutachtenEingeholt : Bool) (erforderlich : Wertung) : Wertung :=
@@ -146,6 +152,8 @@ structure Antrag17 where
   deutschA2 : Bool
   vollGeschaeftsfaehig : Bool
   beziehtPension : Bool
+  /-- Z 4 lit c: Die Voraussetzungen für eine solche Pension sind erfüllt (auch wenn sie nicht bezogen wird). -/
+  pensionsanspruchBesteht : Bool
   eignung : Wertung := .offen
   dienstverhaeltnisVerpflichtung : Bool
   betreuungUndUeberpruefungVerpflichtung : Bool
@@ -163,6 +171,12 @@ structure Antrag17 where
   keineAndereKraft : Bool
   /-- Abs 8 Satz 2: Die namhaft gemachte Kraft besorgt selbst die 24-Stunden-Betreuung und dafür wird schon aus Landesmitteln gefördert. -/
   kraftBesorgt24MitLandesfoerderung : Bool
+  /-- Abs 7 Z 3: Für die pflegebedürftige Person ist eine 24-Stunden-Betreuung erforderlich (wer auch immer sie besorgt). -/
+  vierundzwanzigStunden : Bool
+  /-- Abs 8 Satz 1: berücksichtigungswürdiger Einzelfall bei 24-Stunden-Betreuung. -/
+  einzelfall24 : Wertung := .offen
+  /-- Abs 7 Z 2: Die pflegebedürftige Person ist in einem Altenwohn- und Pflegeheim untergebracht. -/
+  imPflegeheim : Bool
 
 /-- § 17 Abs 4 Z 2: Zwei Jahre ununterbrochener Hauptwohnsitz vor der Antragstellung; die Unterbrechung für Pflege in einem anderen
     Land schadet bis insgesamt sechs Monate nicht (`monate` volle Monate und `tage` darüber).
@@ -170,27 +184,32 @@ structure Antrag17 where
 def wohnsitzZweiJahre (seit antrag : Datum) (monate tage : Nat) : Bool :=
   Datum.le (Datum.plusJahre seit 2) antrag && (decide (monate < 6) || (monate == 6 && tage == 0))
 
-/-- § 17 Abs 1, 3 und 4: Liegen die Voraussetzungen der Förderung vor? Sie wird nach Maßgabe des Landesbudgets gewährt (‚kann‘): `ja`
-    heißt, die Voraussetzungen sind erfüllt, nicht, dass ein Anspruch besteht. Die Beendigungsgründe des Abs 7 (etwa Heim oder
-    24-Stunden-Betreuung) prüft `foerderungEndet`, nicht diese Funktion. Besorgt die namhaft gemachte Kraft selbst die schon geförderte
-    24-Stunden-Betreuung, ist das Fehlen einer anderen Kraft nur notwendig (Abs 8 Satz 2, ‚nur …, sofern‘): ohne es `nein`, sonst `offen`. § 6 gilt nicht (Abs 6). `none` vor dem 1. Oktober 2024.
+/-- § 17 Abs 1, 3, 4 und 8: Liegen die Voraussetzungen der Förderung vor? Sie wird nach Maßgabe des Landesbudgets gewährt (‚kann‘):
+    `ja` heißt, die Voraussetzungen sind erfüllt, nicht, dass ein Anspruch besteht. Bei Heimunterbringung ist das Ergebnis höchstens
+    `offen` (Abs 7 Z 2 regelt nur das Ende), bei 24-Stunden-Betreuung höchstens `offen` und ohne Einzelfall `nein` (Abs 8 Satz 1). Pension
+    bezogen: `nein`; Anspruch ohne Bezug: höchstens `offen`. `none` auch bei unmöglichen Eingaben (Stufe über 7, die Kraft besorgt
+    eine 24-Stunden-Betreuung, die nicht erforderlich ist). Besorgt die namhaft gemachte Kraft selbst die schon geförderte
+    24-Stunden-Betreuung, ist das Fehlen einer anderen Kraft nur notwendig (Abs 8 Satz 2, ‚nur …, sofern‘): ohne es `nein`, sonst `offen`. § 6 gilt nicht (Abs 6). `none` auch vor dem 1. Oktober 2024.
     @key 20001460/p17/abs1
     @key 20001460/p17/abs3
     @key 20001460/p17/abs4
     @key 20001460/p17/abs6
     @nicht-modelliert 20001460/p17/abs2: Kreis der Betreuungskräfte; mit Z 9 jede sonstige Person -/
 def foerderungsvoraussetzungen (a : Antrag17) : Option Wertung :=
-  if !gilt a.antragstag then none
+  if !gilt a.antragstag || decide (7 < a.stufe) || (a.kraftBesorgt24MitLandesfoerderung && !a.vierundzwanzigStunden) then none
   else
     let fest := decide (3 ≤ a.stufe) && a.pflegebedarfStaatsbuergerOderGleichgestellt &&
       wohnsitzZweiJahre a.hauptwohnsitzSeit a.antragstag a.unterbrechungMonate a.unterbrechungTage && a.vertragPflegeservice && a.berufszugang &&
       a.deutschA2 && a.vollGeschaeftsfaehig && !a.beziehtPension && a.dienstverhaeltnisVerpflichtung &&
       a.betreuungUndUeberpruefungVerpflichtung && a.traegtSelbstbehalt && a.qualitaetspruefung && a.mitteilungen
-    let betreuung24 := if a.kraftBesorgt24MitLandesfoerderung then
-        Wertung.und (Wertung.ofBool a.keineAndereKraft) .offen else .ja
+    let betreuung24 := if a.kraftBesorgt24MitLandesfoerderung then Wertung.ofBool a.keineAndereKraft else .ja
     let vertreter := if a.istErwachsenenvertreter then
         Wertung.oder a.beruecksichtigungswuerdig (Wertung.ofBool a.keineAndereKraft) else .ja
-    some (Wertung.und (Wertung.ofBool fest) (Wertung.und a.eignung (Wertung.und vertreter betreuung24)))
+    let pension := if a.pensionsanspruchBesteht then Wertung.offen else .ja
+    let daheim := if a.imPflegeheim then Wertung.offen else .ja
+    let rundUmDieUhr := if a.vierundzwanzigStunden then Wertung.und a.einzelfall24 .offen else .ja
+    some (Wertung.und (Wertung.ofBool fest) (Wertung.und a.eignung (Wertung.und vertreter (Wertung.und betreuung24
+      (Wertung.und pension (Wertung.und daheim rundUmDieUhr))))))
 
 /-- § 17 Abs 4 Z 4 lit d: Die Grundausbildung oder die Heimhelferausbildung ist binnen eines Jahres ab Dienstantritt zu machen (die Frist
     kann erstreckt werden); wer schon Heimhelferin oder höher ausgebildet ist, braucht keine. `none`: keine Pflicht.
@@ -214,6 +233,10 @@ def selbstbehaltProzent : Nat → Option Nat
   | 4 | 5 => some 80
   | 6 | 7 => some 60
   | _ => none
+
+/-- § 17 Abs 4 Z 5 lit b: Der Beitrag aus dem Einkommen ist der Teil über dem Höchstsatz nach § 10 Abs 1 (beide in Cent, Eingaben).
+    @key 20001460/p17/abs4/z5 -/
+def einkommensBeitragCent (einkommenCent hoechstsatzCent : Nat) : Nat := einkommenCent - hoechstsatzCent
 
 /-- § 17 Abs 5: Geförderte Wochenstunden; `none` unter Stufe 3 oder über 7.
     @key 20001460/p17/abs5 -/
@@ -285,11 +308,11 @@ def spitalUeberEinMonat (aufnahme entlassung : Datum) : Bool := Datum.lt (Datum.
 
 /-- § 17 Abs 11: Bezieht die Betreuungskraft Pensionsleistungen und liegt das gemeinsame Nettoeinkommen unter dem Monatsgehalt nach
     Abs 5, *kann* die Differenz gefördert werden (ab Stufe 3). `uebrige` sind die verwiesenen Voraussetzungen (Abs 4 Z 1, 2, 4 lit a, e,
-    g und h, Z 6 und 7 lit b, Abs 6 bis 9). `none`: keine solche Förderung.
+    g und h, Z 6 und 7 lit b, Abs 6 bis 9). `none`: keine solche Förderung (auch für eine unmögliche Stufe über 7).
     @key 20001460/p17/abs11 -/
 def differenzFoerderungCent (stufe : Nat) (beziehtPension : Bool) (nettoGemeinsamCent gehaltAbs5Cent : Nat) (uebrige : Wertung) :
     Option (Nat × Wertung) :=
-  if decide (3 ≤ stufe) && beziehtPension && decide (nettoGemeinsamCent < gehaltAbs5Cent) then
+  if decide (3 ≤ stufe) && decide (stufe ≤ 7) && beziehtPension && decide (nettoGemeinsamCent < gehaltAbs5Cent) then
     some (gehaltAbs5Cent - nettoGemeinsamCent, uebrige)
   else none
 
@@ -321,7 +344,8 @@ def aufteilung24Cent (kostenCent : Nat) : Nat × Nat := (kostenCent * 40 / 100, 
 def musterAntrag : Antrag17 :=
   { stufe := 3, pflegebedarfStaatsbuergerOderGleichgestellt := true, hauptwohnsitzSeit := ⟨2024, 3, 1⟩, unterbrechungMonate := 0, unterbrechungTage := 0,
     antragstag := ⟨2026, 3, 1⟩, vertragPflegeservice := true, berufszugang := true, deutschA2 := true,
-    vollGeschaeftsfaehig := true, beziehtPension := false, eignung := .ja, dienstverhaeltnisVerpflichtung := true,
+    vollGeschaeftsfaehig := true, beziehtPension := false, pensionsanspruchBesteht := false,
+    vierundzwanzigStunden := false, imPflegeheim := false, eignung := .ja, dienstverhaeltnisVerpflichtung := true,
     betreuungUndUeberpruefungVerpflichtung := true, traegtSelbstbehalt := true, qualitaetspruefung := true, mitteilungen := true,
     istErwachsenenvertreter := false, keineAndereKraft := false, kraftBesorgt24MitLandesfoerderung := false }
 
@@ -336,8 +360,18 @@ example : foerderungsvoraussetzungen musterAntrag = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with eignung := .offen } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true, keineAndereKraft := true } = some .ja ∧
-    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true } = some .nein ∧
-    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true, keineAndereKraft := true } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true, vierundzwanzigStunden := true } = some .nein ∧
+    foerderungsvoraussetzungen { musterAntrag with vierundzwanzigStunden := true, keineAndereKraft := true, kraftBesorgt24MitLandesfoerderung := true } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true } = none ∧
+    foerderungsvoraussetzungen { musterAntrag with pensionsanspruchBesteht := true } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with beziehtPension := true, pensionsanspruchBesteht := true } = some .nein ∧
+    foerderungsvoraussetzungen { musterAntrag with vierundzwanzigStunden := true } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with vierundzwanzigStunden := true, einzelfall24 := .ja } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with vierundzwanzigStunden := true, einzelfall24 := .nein } = some .nein ∧
+    foerderungsvoraussetzungen { musterAntrag with imPflegeheim := true } = some .offen ∧
+    foerderungsvoraussetzungen { musterAntrag with imPflegeheim := true, traegtSelbstbehalt := false } = some .nein ∧
+    foerderungsvoraussetzungen { musterAntrag with stufe := 7 } = some .ja ∧
+    foerderungsvoraussetzungen { musterAntrag with stufe := 8 } = none ∧
     foerderungsvoraussetzungen { musterAntrag with antragstag := ⟨2024, 9, 30⟩ } = none := by decide +kernel
 
 example : notwendigkeitAngenommen (some 4) = true ∧ notwendigkeitAngenommen (some 3) = false ∧
@@ -379,7 +413,10 @@ example : foerderungEndet .tod .ja false false false = .ja ∧ foerderungEndet .
 
 example : differenzFoerderungCent 3 true 250000 300000 .ja = some (50000, .ja) ∧
     differenzFoerderungCent 3 true 300000 300000 .ja = none ∧ differenzFoerderungCent 2 true 250000 300000 .ja = none ∧
-    differenzFoerderungCent 3 false 250000 300000 .ja = none := by decide
+    differenzFoerderungCent 3 false 250000 300000 .ja = none ∧
+    differenzFoerderungCent 7 true 250000 300000 .ja = some (50000, .ja) ∧ differenzFoerderungCent 8 true 250000 300000 .ja = none ∧
+    einkommensBeitragCent 150000 130000 = 20000 ∧ einkommensBeitragCent 130000 130000 = 0 ∧ einkommensBeitragCent 100000 130000 = 0 := by
+  decide
 
 example : frauenhausZweck true true = true ∧ frauenhausZweck false true = false ∧ frauenhausZweck true false = false ∧
     sozialhausZweck true true .ja = .ja ∧ sozialhausZweck true true .nein = .nein ∧ sozialhausZweck true false .nein = .offen ∧

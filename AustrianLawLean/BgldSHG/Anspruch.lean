@@ -52,6 +52,9 @@ Leistungen des 3. Hauptstücks ist dieses Gesetz anzuwenden (`BgldSHG.Verfahren`
 
 ## Lesarten
 
+* § 12: Ob die persönlichen Voraussetzungen des § 6 auch für die verstorbene Person gelten, sagt § 12 nicht; `bestattungUebernahmeCent`
+  prüft sie nicht.
+* § 14 Abs 5: Der Relativsatz ‚mit denen ein Vertragsverhältnis mit dem Land besteht‘ wird auf Einrichtungen und Organisationen bezogen.
 * § 6 Abs 1 Z 3: Die fünf Jahre sind am Tag, an dem sie sich jähren, erfüllt (§ 902 Abs 2 ABGB); die Niederlassung und der
   ununterbrochene rechtmäßige Aufenthalt sind Eingaben.
 * § 6 Abs 6 Z 1 nennt ‚Bürger einer Vertragspartei des Abkommens über den Europäischen Wirtschaftsraum oder der Schweizer
@@ -79,6 +82,7 @@ neuesten neun Volltexte. Keine davon wird auf die Lesarten dieses Moduls übertr
 * § 7 Abs 4 (Verordnung und Richtlinien zur Höhe), Abs 5 (Absehen, Ermessen: ‚kann‘).
 * § 9 Abs 2 letzter Satz (Art und Weise der Leistung), § 10 Abs 1 (Verweis auf §§ 5 und 13 Bgld. SUG), § 11 Abs 1 und 4 (Verweis
   auf § 16 Bgld. SUG; Übernahme weiterer Kosten nach Ermessen), § 13 Abs 2, 4, 5 Satz 1 (Arten und Auflagen), Abs 7 (Verzicht, ‚kann‘).
+* § 30 Abs 3a und § 49 Abs 1 (nach § 51 Abs 4 wie § 10 Abs 3 in der Fassung LGBl. Nr. 108/2025 seit 30. Dezember 2025 in Kraft).
 * Der Höchstsatz nach § 13 Bgld. SUG und der Ausgleichszulagenrichtsatz (§ 293 ASVG) sind Eingaben in Cent.
 -/
 
@@ -262,11 +266,15 @@ def kuerzungVerboten (alleGebotenenHandlungen bedarfsdeckungErforderlich : Wertu
     @key 20001460/p14/abs2
     @key 20001460/p14/abs3
     @nicht-modelliert 20001460/p14/abs1: Aufzählung der Hilfen
-    @nicht-modelliert 20001460/p14/abs4: zumutbare Beitragsleistung für soziale Dienste und Form der Leistung, Wertung im Einzelfall
-    @nicht-modelliert 20001460/p14/abs5: Kostenübernahme nur für Einrichtungen und Organisationen mit Vertrag -/
+    @nicht-modelliert 20001460/p14/abs4: zumutbare Beitragsleistung für soziale Dienste und Form der Leistung, Wertung im Einzelfall -/
 def rechtsanspruch : Leistung → Bool
   | .krankenversicherung | .bestattung | .unterbringung | .sucht | .pflegeStationaer => true
   | _ => false
+
+/-- § 14 Abs 5: Kosten dürfen nur für Leistungen von Einrichtungen und Organisationen übernommen werden, mit denen das Land einen
+    Vertrag hat: ohne Vertrag `nein`; mit Vertrag `offen`, der Vertrag ist nur notwendig (‚können‘).
+    @key 20001460/p14/abs5 -/
+def kostenUebernahmeNachVertrag (vertragMitLand : Bool) : Wertung := if vertragMitLand then .offen else .nein
 
 /-! ## § 10 Abs 2: Bekleidungsbeihilfe -/
 
@@ -339,6 +347,8 @@ def darlehensSchrankenGewahrt (stichtag : Datum) (rueckersatzVerpflichtung : Boo
   if gilt stichtag then some (Wertung.und (Wertung.ofBool rueckersatzVerpflichtung) rueckzahlungZumutbar) else none
 
 /-! ## Beispiele -/
+
+example : kostenUebernahmeNachVertrag false = .nein ∧ kostenUebernahmeNachVertrag true = .offen := by decide
 
 /-- Muster: österreichische Person mit Hauptwohnsitz im Burgenland, keine Ausschlüsse. -/
 def musterPerson : Person :=
