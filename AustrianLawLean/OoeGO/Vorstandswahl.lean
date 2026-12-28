@@ -185,10 +185,12 @@ def geordnet : List Fraktion → Bool
   | _ => true
 
 /-- § 27 Abs 2 bis 4: Verteilung bei einem, zwei oder drei Vizebürgermeistern; `gesamt` ist die Zahl der
-Gemeinderatsmandate. `some none`: offen (Los, falsche Reihenfolge) oder eine Zahl, die die Stelle nicht kennt. -/
+Gemeinderatsmandate. `some none`: offen (Los, falsche Reihenfolge) oder eine Zahl, die das Gesetz nicht zulässt (§ 27 kennt ein bis drei; § 24 Abs 2
+verlangt bei 31 oder 37 Mandaten mindestens zwei). Ob die Zahl im Übrigen zur Vorstandsgröße passt, prüft
+`Vorstand.vizebuergermeisterZulaessig`; hier ist sie vorausgesetzt. -/
 def vizebuergermeister (stichtag : Datum) (f : List Fraktion) (gesamt anzahl : Nat) : Option (Option Vize) :=
   seit beginn stichtag
-    (if !geordnet f || f.isEmpty || gesamt = 0 then none
+    (if !geordnet f || f.isEmpty || gesamt = 0 || decide (anzahl = 1 ∧ (gesamt = 31 ∨ gesamt = 37)) then none
      else
       let n := f.length
       let zweiteStark := match f[1]? with
@@ -217,6 +219,9 @@ inductive Weg where
   | eigeneFraktion
   /-- lit b: Mitglied einer nicht anspruchsberechtigten Fraktion, bei einer Wahl nach § 26 gemeinsam vorgeschlagen. -/
   | gemeinsam
+  /-- § 29 Abs 3 und 4: Das Besetzungsrecht ist auf den ganzen Gemeinderat übergegangen; wählbar sind dann nicht nur die
+  Mitglieder der betreffenden Fraktion. -/
+  | nachUebergang
   | anders
   deriving DecidableEq, Repr
 
@@ -228,6 +233,7 @@ def waehlbar (stichtag : Datum) (mitgliedDesGemeinderats oesterreicher : Bool) (
     (let wegOk := match weg with
       | .eigeneFraktion => true
       | .gemeinsam => wahlNach26
+      | .nachUebergang => true
       | .anders => false
      let sperre : Wertung := match enthoben with
       | none => .ja
@@ -242,11 +248,19 @@ def waehlbar (stichtag : Datum) (mitgliedDesGemeinderats oesterreicher : Bool) (
 einen Vorschlag unterschrieben haben. Jeder Eintrag ist die Zahl der von einem Mitglied unterschriebenen Vorschläge. -/
 def zaehlendeUnterschriften (jeMitglied : List Nat) : Nat := (jeMitglied.filter (· == 1)).length
 
-/-- § 29 Abs 1: mehr als die Hälfte der Fraktion muss gültig unterschrieben haben. -/
-def vorschlagGueltig (stichtag : Datum) (jeMitglied : List Nat) (fraktionsstaerke : Nat) : Option Wertung :=
+/-- Mehr als die Hälfte der Fraktion hat gültig unterschrieben (§ 29 Abs 1). -/
+def mehrheitUnterschrieben (jeMitglied : List Nat) (fraktionsstaerke : Nat) : Wertung :=
+  pruefeZahl (zaehlendeUnterschriften jeMitglied) fraktionsstaerke
+    (mehrAlsHaelfte (zaehlendeUnterschriften jeMitglied) fraktionsstaerke)
+
+/-- § 29 Abs 1 Satz 1 und 2: mehr als die Hälfte der vorschlagsberechtigten Fraktion; im Fall des § 28 Abs 1 lit b überdies
+mehr als die Hälfte der nicht anspruchsberechtigten Fraktion (`zweite`: ihre Unterschriften und Stärke, sonst `none`). -/
+def vorschlagGueltig (stichtag : Datum) (jeMitglied : List Nat) (fraktionsstaerke : Nat)
+    (zweite : Option (List Nat × Nat)) : Option Wertung :=
   seit beginn stichtag
-    (pruefeZahl (zaehlendeUnterschriften jeMitglied) fraktionsstaerke
-      (mehrAlsHaelfte (zaehlendeUnterschriften jeMitglied) fraktionsstaerke))
+    (match zweite with
+     | none => mehrheitUnterschrieben jeMitglied fraktionsstaerke
+     | some z => Wertung.und (mehrheitUnterschrieben jeMitglied fraktionsstaerke) (mehrheitUnterschrieben z.1 z.2))
 
 /-- § 29 Abs 2: Teilwahl mit zwei Dritteln Anwesenheit und absoluter Mehrheit der anwesenden Wahlberechtigten. -/
 def teilwahl (stichtag : Datum) (stimmen anwesend berechtigte : Nat) : Option Wertung :=
@@ -276,7 +290,7 @@ example : nachWahlgang ⟨2027, 1, 1⟩ 13 25 false false = some (some .gewaehlt
     stichwahl ⟨2027, 1, 1⟩ 12 12 9 9 900 900 = some .los ∧
     stichwahl ⟨2001, 12, 31⟩ 1 0 1 1 1 1 = none := by decide +kernel
 
-/-- § 26: Fraktionen mit 15, 9, 4 und 3 von 31 Sitzen, sieben Vorstandsmandate (5, 3, 1, 0 bzw. nach d'Hondt 4, 2, 1, 0). -/
+/-- § 26: Fraktionen mit 15, 9, 4 und 3 von 31 Sitzen, sieben Vorstandsmandate: nach d'Hondt 4, 2, 1, 0. -/
 example : vorstandsmandate ⟨2027, 1, 1⟩ [⟨15, 1⟩, ⟨9, 1⟩, ⟨4, 1⟩, ⟨3, 1⟩] 7 = some (some [4, 2, 1, 0]) ∧
     vorstandsmandate ⟨2027, 1, 1⟩ [⟨19, 1⟩, ⟨18, 1⟩] 9 = some (some [5, 4]) ∧
     vorstandsmandate ⟨2027, 1, 1⟩ [⟨10, 500⟩, ⟨10, 500⟩] 3 = some none ∧
@@ -296,7 +310,8 @@ example : nochZuBesetzen ⟨2027, 1, 1⟩ 4 true = some 3 ∧ nochZuBesetzen ⟨
 
 /-- § 27: Ein Vizebürgermeister für die stärkste Fraktion; bei zwei entscheidet ein Sechstel (31 Mandate: 6 reichen, 5 nicht);
 bei drei erhält die zweite zumindest den dritten. -/
-example : vizebuergermeister ⟨2027, 1, 1⟩ [⟨20, 900⟩, ⟨11, 500⟩] 31 1 = some (some ⟨[1, 0], 0⟩) ∧
+example : vizebuergermeister ⟨2027, 1, 1⟩ [⟨15, 900⟩, ⟨10, 500⟩] 25 1 = some (some ⟨[1, 0], 0⟩) ∧
+    vizebuergermeister ⟨2027, 1, 1⟩ [⟨20, 900⟩, ⟨11, 500⟩] 31 1 = some none ∧
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨25, 900⟩, ⟨6, 500⟩] 31 2 = some (some ⟨[1, 1], 0⟩) ∧
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨26, 900⟩, ⟨5, 500⟩] 31 2 = some (some ⟨[1, 0], 1⟩) ∧
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨30, 900⟩, ⟨7, 500⟩] 37 3 = some (some ⟨[2, 1], 0⟩) ∧
@@ -309,6 +324,8 @@ example : vizebuergermeister ⟨2027, 1, 1⟩ [⟨20, 900⟩, ⟨11, 500⟩] 31 
 example : waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false none = some .ja ∧
     waehlbar ⟨2027, 1, 4⟩ true false .eigeneFraktion false none = some .nein ∧
     waehlbar ⟨2027, 1, 4⟩ true true .gemeinsam true none = some .ja ∧
+    waehlbar ⟨2027, 1, 4⟩ true true .nachUebergang false none = some .ja ∧
+    waehlbar ⟨2027, 1, 4⟩ true false .nachUebergang false none = some .nein ∧
     waehlbar ⟨2027, 1, 4⟩ true true .gemeinsam false none = some .nein ∧
     waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false (some ⟨2022, 1, 5⟩) = some .nein ∧
     waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false (some ⟨2022, 1, 4⟩) = some .offen ∧
@@ -316,10 +333,12 @@ example : waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false none = some 
 
 /-- § 29 Abs 1: Von zehn Mitgliedern genügen sechs Unterschriften, fünf nicht; wer zwei Vorschläge unterschreibt, zählt nicht. -/
 theorem ooe_unterschriften_mehrheit :
-    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 = some .ja ∧
-    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 5 1) 10 = some .nein ∧
-    vorschlagGueltig ⟨2027, 1, 1⟩ (2 :: List.replicate 5 1) 10 = some .nein ∧
-    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 11 1) 10 = some .offen := by decide +kernel
+    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 none = some .ja ∧
+    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 5 1) 10 none = some .nein ∧
+    vorschlagGueltig ⟨2027, 1, 1⟩ (2 :: List.replicate 5 1) 10 none = some .nein ∧
+    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 11 1) 10 none = some .offen ∧
+    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 (some (List.replicate 3 1, 4)) = some .ja ∧
+    vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 (some (List.replicate 2 1, 4)) = some .nein := by decide +kernel
 
 /-- § 29 Abs 2 und 3: zwei Drittel Anwesenheit (6 von 9) und absolute Mehrheit der Anwesenden; sonst geht das Recht über. -/
 example : teilwahl ⟨2027, 1, 1⟩ 4 6 9 = some .ja ∧ teilwahl ⟨2027, 1, 1⟩ 3 6 9 = some .nein ∧

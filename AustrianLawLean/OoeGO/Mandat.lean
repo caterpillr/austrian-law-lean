@@ -70,7 +70,7 @@ Hinderung der Wählbarkeit bei Parteiaustritt), WII-2/01 und VfGH 14. 3. 1997, W
 * § 18 Abs 3 (Informationsrecht), §§ 18a, 18b (Fraktionen, Ausschüsse), § 19 Abs 1 und 3 (Dauer der Funktionsperiode, sie endet
   mit der Angelobung der Nachfolger), § 20 Abs 3 bis 7 (Leitung, Gelöbnis, Reihenfolge der Wahlen), § 21 (Aufzählung der Enden).
 * Die Wählbarkeit nach §§ 24 Oö. Kommunalwahlordnung (Z 1 bis 3): Eingaben. Die Wertung ‚triftiger Grund‘.
-* § 23 Abs 2 Sätze 2 bis 4 (Verfahren, Erkenntnis des VfGH), § 30 Abs 5.
+* § 23 Abs 2 Sätze 2 bis 4 (Verfahren, Erkenntnis des VfGH).
 -/
 
 -- Modultabelle: §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_bescheid_noetig`, `ooe_verzicht_nicht_vor_einlangen`
@@ -173,12 +173,15 @@ def eintritt (stichtag : Datum) (g : Grund) : Option Eintritt :=
      | .waehlbarkeitZ2 | .umstandZ3 => .vonGesetzesWegen
      | _ => .bescheidDerLandesregierung)
 
-/-- § 23 Abs 1 Z 6: Weigerung, das Mandat auszuüben. `erklaert`: ausdrücklich verweigert; `inFolge`: Zahl der aufeinander
-folgenden ohne triftigen Grund versäumten Sitzungen; `triftig`: ein triftiger Grund rechtfertigt die erklärte Weigerung. -/
-def weigerung (stichtag : Datum) (aufgefordert erklaert triftig : Bool) (inFolge : Nat) : Option Wertung :=
+/-- § 23 Abs 1 Z 6: Weigerung, das Mandat auszuüben. `verweigert`: ausdrücklich oder durch schlüssiges Verhalten verweigert
+(Wertung des Falls, Eingabe); `inFolge`: Zahl der aufeinander folgenden ohne triftigen Grund versäumten Sitzungen; `triftig`: ein
+triftiger Grund rechtfertigt diese Verweigerung. Ohne Aufforderung durch den Bürgermeister ist eine Verweigerung kein Grund
+(`.nein`); beim bloßen dreimaligen Fernbleiben ist ohne Aufforderung offen, ob es genügt. -/
+def weigerung (stichtag : Datum) (aufgefordert verweigert triftig : Bool) (inFolge : Nat) : Option Wertung :=
   seit beginn stichtag
-    (if !(erklaert && !triftig || decide (3 ≤ inFolge)) then .nein
-     else if aufgefordert then .ja else .offen)
+    (if !(verweigert && !triftig || decide (3 ≤ inFolge)) then .nein
+     else if aufgefordert then .ja
+     else if decide (3 ≤ inFolge) then .offen else .nein)
 
 /-- § 23 Abs 1 Z 5: Fehlen in der konstituierenden Sitzung oder Entfernen vor Ende der Angelobung ohne triftigen Grund. -/
 def verlustKonstituierende (stichtag : Datum) (ferngeblieben vorEndeEntfernt triftig : Bool) : Option Wertung :=
@@ -282,6 +285,7 @@ example : verzichtWirksam ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true false none = so
 example : weigerung ⟨2027, 1, 1⟩ true false false 2 = some .nein ∧ weigerung ⟨2027, 1, 1⟩ true false false 3 = some .ja ∧
     weigerung ⟨2027, 1, 1⟩ false false false 3 = some .offen ∧ weigerung ⟨2027, 1, 1⟩ false false false 0 = some .nein ∧
     weigerung ⟨2027, 1, 1⟩ true true false 0 = some .ja ∧ weigerung ⟨2027, 1, 1⟩ true true true 0 = some .nein ∧
+    weigerung ⟨2027, 1, 1⟩ false true false 0 = some .nein ∧
     verlustKonstituierende ⟨2027, 1, 1⟩ false true false = some .ja ∧
     verlustKonstituierende ⟨2027, 1, 1⟩ true false true = some .nein ∧
     verlustKonstituierende ⟨2027, 1, 1⟩ false false false = some .nein := by decide +kernel
