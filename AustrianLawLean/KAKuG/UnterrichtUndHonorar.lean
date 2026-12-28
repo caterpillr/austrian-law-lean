@@ -16,7 +16,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §43`, `§44` und `§46`, dazu die Entscheidungstexte der Gerichte im Volltext.
 
 * **VfGH 17. 3. 2007, G 119/06:** Ein Land darf vorsehen, dass Vorstände Honorare in der Sonderklasse vereinbaren und andere Ärzte beteiligen. Regeln des Arbeits- und Dienstrechts darf es dabei aber nicht treffen. Es ging um Wien.
-* **OGH 24. 11. 2010, 9 ObA 156/09w:** In Tirol darf auch der Klinikchef nach § 46 nur dann ein Honorar vereinbaren, wenn es darüber eine Vereinbarung mit dem Betreiber des Spitals gibt.
+* **OGH 24. 11. 2010, 9 ObA 156/09w:** In Tirol darf auch der Klinikchef nach § 46 nur dann ein Honorar vereinbaren, wenn es darüber eine Vereinbarung mit dem Betreiber des Spitals gibt. So steht es auch heute in § 41 Abs 4 Tiroler Krankenanstaltengesetz, der § 46 ausdrücklich nennt.
 * **OLG Wien 10. 10. 2012, 7 Ra 5/12z:** Verliert ein beamteter Professor die Leitung der Klinik, kann er entgangene Honorare nach § 46 nicht vor dem Zivilgericht verlangen.
 
 ## Zweifel
@@ -110,20 +110,20 @@ theorem honorar_des_klinikchefs :
     [Arzt.klinikvorstand, .leiterKlinischeAbteilung].all (fun a => [Patient.sonderklasse, .ambulantAufEigeneKosten].all (fun p => honorarErlaubt a p true true == .ja && honorarErlaubt a p false true == .nein && honorarErlaubt a p true false == .nein) && honorarErlaubt a .allgemeineKlasse true true == .nein && honorarErlaubt a .ambulantAufKassenkosten true true == .offen) = true ∧
     honorarErlaubt .anderer .sonderklasse true true = .offen := by decide
 
-/-- Wer Geld für die Nutzung des Spitals verlangen kann. -/
+/-- Wer Geld für die Nutzung der Universitätsklinik verlangen kann. -/
 inductive Berechtigter where
   | betreiberDesSpitals
   /-- Der Bund als Träger der Universität. -/
   | bund
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 3 Satz 1: Wer kann eine Vergütung verlangen, wenn für eine wissenschaftliche Arbeit Personal oder Geräte des Spitals gebraucht werden? `auftragDritter`: Die Arbeit geschieht im Auftrag Dritter. `bundTraegtKosten`: Der Bund trägt diese Kosten als klinischen Mehraufwand (§ 55).
+/-- § 46 Abs 3 Satz 1: Wer kann eine Vergütung verlangen, wenn für eine wissenschaftliche Arbeit an der Universitätsklinik Personal oder Geräte des Spitals gebraucht werden? `klinik`: Es ist eine Universitätsklinik, nur für sie gilt der Paragraf. `auftragDritter`: Die Arbeit geschieht im Auftrag Dritter. `bundTraegtKosten`: Der Bund trägt diese Kosten als klinischen Mehraufwand (§ 55).
     * @key 10010285/p46/abs3/satz1 -/
-def verguetung (auftragDritter nutztSpital bundTraegtKosten : Bool) : Option Berechtigter :=
-  if auftragDritter && nutztSpital then some (if bundTraegtKosten then .bund else .betreiberDesSpitals) else none
+def verguetung (klinik auftragDritter nutztSpital bundTraegtKosten : Bool) : Option Berechtigter :=
+  if klinik && auftragDritter && nutztSpital then some (if bundTraegtKosten then .bund else .betreiberDesSpitals) else none
 
-/-- **Auftragsforschung im Spital:** Nutzt sie Personal oder Geräte, kann der Betreiber Geld verlangen, oder der Bund, wenn er die Kosten trägt. -/
+/-- **Auftragsforschung an der Universitätsklinik:** Nutzt sie Personal oder Geräte des Spitals, kann der Betreiber Geld verlangen, oder der Bund, wenn er die Kosten trägt. -/
 theorem auftragsforschung_kostet :
-    verguetung true true false = some .betreiberDesSpitals ∧ verguetung true true true = some .bund ∧ verguetung false true false = none ∧ verguetung true false false = none := by decide
+    verguetung true true true false = some .betreiberDesSpitals ∧ verguetung true true true true = some .bund ∧ verguetung true false true false = none ∧ verguetung true true false false = none ∧ verguetung false true true false = none := by decide
 
 end AustrianLawLean.KAKuG.UnterrichtUndHonorar
