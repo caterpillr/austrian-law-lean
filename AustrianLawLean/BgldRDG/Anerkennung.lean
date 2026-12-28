@@ -25,7 +25,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1). Die Funktionen mit `stichtag` geben davor `nichtGeregelt`; das Burgenländische
+Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1). Die Funktionen mit `stichtag` geben davor `nichtGeregelt` oder `offen`; das Burgenländische
 Rettungsgesetz 1995 ist nicht geprüft. Verordnungen auf Grund des alten Gesetzes gelten nach § 21 Abs 3 weiter, bis neue erlassen
 sind; ob darunter auch eine Anerkennung fällt, ist nicht geprüft.
 
@@ -165,6 +165,8 @@ structure Stand where
   anerkanntAm : Datum
   /-- Tag, an dem der erste Vertrag nach § 6 mit einer Gemeinde abgeschlossen wurde; `none`: bisher keiner. -/
   ersterGemeindevertrag : Option Datum
+  /-- Dieser Vertrag ist von der Landesregierung genehmigt (§ 6 Abs 3). -/
+  vertragGenehmigt : Bool
   /-- Eine Voraussetzung für die Erteilung ist weggefallen. -/
   voraussetzungWeggefallen : Wertung
   /-- Bedingungen oder Auflagen wurden wiederholt nicht erfüllt. -/
@@ -174,11 +176,17 @@ structure Stand where
 def Stand.fristEnde (s : Stand) : Datum := Datum.plusJahre s.anerkanntAm 1
 
 /-- Abs 6 Satz 2, erster Fall: Hat die Organisation am Prüfungstag `heute` die Jahresfrist versäumt? Vor dem Ende der Frist steht
-    das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. -/
+    das nie fest; zwischen rechnerischem und verschobenem Ende ist es offen. Ein rechtzeitig geschlossener, aber nicht genehmigter
+    Vertrag ist nach § 6 Abs 3 noch nicht rechtswirksam; ob er die Frist wahrt, ist `offen`. -/
 def Stand.vertragVersaeumt (s : Stand) (heute : Datum) : Wertung :=
   let abgelaufen : Wertung := Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde heute)
   match s.ersterGemeindevertrag with
-  | some v => if Datum.le v heute then Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde v) else abgelaufen
+  | some v =>
+    if Datum.le v heute then
+      match Wertung.nicht (rechtzeitigAvgOderArt5 s.fristEnde v) with
+      | .nein => if s.vertragGenehmigt then .nein else .offen
+      | w => w
+    else abgelaufen
   | none => abgelaufen
 
 /-- Ergebnis nach § 5 Abs 6. -/
@@ -193,11 +201,12 @@ inductive Widerruf
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 6: Einer der drei Gründe genügt. Für Organisationen nach Abs 8 (keine Erteilung, keine Anerkennungsentscheidung) ist
-    ein festgestellter Grund nur `offen` (Lesart). Ein nach `heute` liegender Vertrag zählt noch nicht. -/
+    ein festgestellter Grund nur `offen` (Lesart). Ein nach `heute` liegender Vertrag zählt noch nicht. Für eine Anerkennung vor
+    dem 1. Juli 2024 (altes Recht, kein Übergang geregelt) ist die Jahresfrist `offen`. -/
 def Stand.widerruf (s : Stand) (heute : Datum) : Widerruf :=
   if vorInkrafttreten heute then .nichtGeregelt
   else
-    let frist := s.vertragVersaeumt heute
+    let frist := if vorInkrafttreten s.anerkanntAm then .offen else s.vertragVersaeumt heute
     match Wertung.oder s.voraussetzungWeggefallen (Wertung.oder s.wiederholtAuflagenVerletzt frist) with
     | .ja => if s.kraftGesetzes then .offen else .zuWiderrufen
     | .nein => .keinGrund
@@ -205,14 +214,15 @@ def Stand.widerruf (s : Stand) (heute : Datum) : Widerruf :=
 
 /-- Ein Vertrag, der erst nach dem verschobenen Fristende geschlossen wird, rettet die Anerkennung nicht: Der Widerrufsgrund bleibt. -/
 theorem frist_vertrag_spaet (s : Stand) (heute v : Datum) (hk : s.kraftGesetzes = false) (hh : vorInkrafttreten heute = false)
+    (ha : vorInkrafttreten s.anerkanntAm = false)
     (hv : s.ersterGemeindevertrag = some v) (hab : Datum.le v heute = true) (hspaet : rechtzeitigAvgOderArt5 s.fristEnde v = .nein) :
     s.widerruf heute = .zuWiderrufen := by
   unfold Stand.widerruf Stand.vertragVersaeumt
-  simp only [hh, hk, hv, hab, hspaet]
+  simp only [hh, ha, hk, hv, hab, hspaet]
   cases s.voraussetzungWeggefallen <;> cases s.wiederholtAuflagenVerletzt <;> rfl
 
 /-- Muster: anerkannt am 1. März 2025 (ein Samstag; die Frist endet rechnerisch am Sonntag, 1. März 2026). -/
-def musterStand : Stand := ⟨false, ⟨2025, 3, 1⟩, none, .nein, .nein⟩
+def musterStand : Stand := ⟨false, ⟨2025, 3, 1⟩, none, true, .nein, .nein⟩
 
 example : musterStand.widerruf ⟨2026, 2, 28⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2026, 3, 1⟩ = .keinGrund := by decide +kernel
@@ -221,7 +231,7 @@ example : musterStand.widerruf ⟨2026, 3, 2⟩ = .keinGrund := by decide +kerne
 example : musterStand.widerruf ⟨2026, 3, 3⟩ = .zuWiderrufen := by decide +kernel
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 1⟩ }.widerruf ⟨2026, 6, 1⟩ = .keinGrund := by decide +kernel
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 3⟩ }.widerruf ⟨2026, 6, 1⟩ = .zuWiderrufen :=
-  frist_vertrag_spaet _ _ ⟨2026, 3, 3⟩ rfl (by decide +kernel) rfl (by decide +kernel) (by decide +kernel)
+  frist_vertrag_spaet _ _ ⟨2026, 3, 3⟩ rfl (by decide +kernel) (by decide +kernel) rfl (by decide +kernel) (by decide +kernel)
 /-- Ein erst später geschlossener Vertrag führt nicht schon vorher zum Widerruf. -/
 example : { musterStand with ersterGemeindevertrag := some ⟨2026, 3, 3⟩ }.widerruf ⟨2025, 6, 1⟩ = .keinGrund := by decide +kernel
 example : { musterStand with voraussetzungWeggefallen := .ja }.widerruf ⟨2025, 4, 1⟩ = .zuWiderrufen := by decide +kernel
@@ -229,6 +239,11 @@ example : { musterStand with wiederholtAuflagenVerletzt := .ja }.widerruf ⟨202
 example : { musterStand with kraftGesetzes := true }.widerruf ⟨2026, 6, 1⟩ = .offen := by decide +kernel
 example : { musterStand with kraftGesetzes := true }.widerruf ⟨2025, 6, 1⟩ = .keinGrund := by decide +kernel
 example : musterStand.widerruf ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +kernel
+/-- Anerkennung aus 2020: die Jahresfrist des neuen Gesetzes wird nicht rückwirkend angewandt. -/
+example : { musterStand with anerkanntAm := ⟨2020, 3, 1⟩ }.widerruf ⟨2025, 6, 1⟩ = .offen := by decide +kernel
+/-- Rechtzeitig geschlossen, aber nicht genehmigt: `offen`. -/
+example : { musterStand with ersterGemeindevertrag := some ⟨2025, 6, 1⟩, vertragGenehmigt := false }.widerruf ⟨2026, 6, 1⟩ = .offen := by
+  decide +kernel
 
 /-! ## § 5 Abs 9: Abschlusspflicht -/
 
@@ -284,11 +299,13 @@ example : standortZulaessig 1 1 .nein = .ja := rfl
 example : standortZulaessig 1 2 .offen = .offen := rfl
 
 /-- § 5 Abs 10: Ein zusätzlicher Standort einer Gemeinde oder eines Gemeindeverbands: auf eigene Kosten, nur durch Vertrag mit einer
-    anerkannten Organisation, der Landesregierung „im Vorfeld“ zur Kenntnis gebracht. -/
-def zusatzstandortZulaessig (eigeneKosten vertragMitAnerkannter vorherMitgeteilt : Bool) : Bool :=
-  eigeneKosten && vertragMitAnerkannter && vorherMitgeteilt
+    anerkannten Organisation, der Landesregierung „im Vorfeld“ zur Kenntnis gebracht. Der Standort liegt im Gebiet der Gemeinde
+    oder des Verbands (‚in ihrem Geltungsbereich‘). -/
+def zusatzstandortZulaessig (imGeltungsbereich eigeneKosten vertragMitAnerkannter vorherMitgeteilt : Bool) : Bool :=
+  imGeltungsbereich && eigeneKosten && vertragMitAnerkannter && vorherMitgeteilt
 
-example : zusatzstandortZulaessig true true true = true := rfl
-example : zusatzstandortZulaessig true true false = false := rfl
+example : zusatzstandortZulaessig true true true true = true := rfl
+example : zusatzstandortZulaessig true true true false = false := rfl
+example : zusatzstandortZulaessig false true true true = false := rfl
 
 end AustrianLawLean.BgldRDG.Anerkennung

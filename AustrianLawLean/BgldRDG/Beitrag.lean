@@ -27,7 +27,7 @@ nichts darüber, ob eine früher erlassene Verordnung an die neue Fassung anzupa
 
 ## Befunde
 
-* **Die Wertanpassung ist entfallen:** Bis 22. Dezember 2026 war der Fixbetrag „jährlich indexiert“, seit 23. Dezember 2026 nicht
+* **Die Wertanpassung ist entfallen:** Bis 22. Dezember 2026 war der Fixbetrag ‚jährlich indexiert‘, seit 23. Dezember 2026 nicht
   mehr (`indexierung_entfallen`).
 * **Der Beitrag des Jahres 2024 richtet sich nach zwei Gesetzen** (§ 12 Abs 8): bis 30. Juni nach § 9 des Gesetzes von 1995, ab
   1. Juli nach diesem Gesetz.

@@ -40,6 +40,9 @@ Organisation übertragen darf; das ist auf § 6 nicht übertragen (nicht modelli
 
 ## Nicht modelliert
 
+* Die Wirkung der Genehmigung gegenüber Dritten (§ 6 Abs 3 mit § 87 Abs 4 der Burgenländischen Gemeindeordnung: Beurkundung der
+  Genehmigung auf dem Vertrag).
+
 * Die Verlautbarungen (§ 6 Abs 4, § 7 Abs 4), die Verständigung des Landes „umgehend“ (§ 6 Abs 5, ohne Maß).
 * § 4 Abs 4 (Einsatzdokumentation), § 8 (Richtlinien), die Voraussetzung des § 7 Abs 1, dass die Organisation die Aufgaben
   „voraussichtlich gewährleistet“.
@@ -114,11 +117,12 @@ inductive Wirksamkeit
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 und 3: Ohne Genehmigung ist der Vertrag nicht rechtswirksam. Fehlt die Schriftform oder ist die Partnerin nicht
-    anerkannt, ist er kein Vertrag nach Abs 1. -/
+/-- § 6 Abs 1 und 3: Ohne Genehmigung ist der Vertrag nicht rechtswirksam. Ist er genehmigt, obwohl die Schriftform fehlt oder
+    die Partnerin nicht anerkannt ist, sagt § 6 nicht, was gilt (`offen`). -/
 def Gemeindevertrag.wirksamkeit (v : Gemeindevertrag) (stichtag : Datum) : Wirksamkeit :=
   if vorInkrafttreten stichtag then .nichtGeregelt
-  else if !v.genehmigt || !v.schriftlich || !v.mitAnerkannter then .unwirksam
+  else if !v.genehmigt then .unwirksam
+  else if !v.schriftlich || !v.mitAnerkannter then .offen
   else match v.zuVersagen with
     | .nein => .wirksam
     | _ => .offen
@@ -135,8 +139,8 @@ def musterVertrag : Gemeindevertrag := ⟨true, true, musterInhalte, .nein, true
 example : musterVertrag.wirksamkeit ⟨2025, 3, 1⟩ = .wirksam := by decide +kernel
 example : { musterVertrag with genehmigt := false }.wirksamkeit ⟨2025, 3, 1⟩ = .unwirksam :=
   ohne_genehmigung_unwirksam _ _ (by decide +kernel) rfl
-example : { musterVertrag with schriftlich := false }.wirksamkeit ⟨2025, 3, 1⟩ = .unwirksam := by decide +kernel
-example : { musterVertrag with mitAnerkannter := false }.wirksamkeit ⟨2025, 3, 1⟩ = .unwirksam := by decide +kernel
+example : { musterVertrag with schriftlich := false }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel
+example : { musterVertrag with mitAnerkannter := false }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel
 example : { musterVertrag with aufgabenOffensichtlichGefaehrdet := .offen }.wirksamkeit ⟨2025, 3, 1⟩ = .offen := by decide +kernel
 example : musterVertrag.wirksamkeit ⟨2024, 6, 30⟩ = .nichtGeregelt := by decide +kernel
 example : { musterVertrag with inhalte := { musterInhalte with leistungen := false } }.zuVersagen = .ja :=
@@ -164,7 +168,7 @@ example : neuerVertragRechtzeitig ⟨2024, 6, 30⟩ ⟨2024, 8, 1⟩ = .offen :=
 /-! ## § 3 Abs 2: Inanspruchnahme durch die Gemeinde -/
 
 /-- § 3 Abs 2: Darf die Gemeinde sich dieser Organisation bedienen? Sie muss anerkannt sein; ohne Vertrag nach § 6 nur bei Gefahr
-    in Verzug. -/
+    in Verzug. `vertragMitDieser` meint einen genehmigten, rechtswirksamen Vertrag (§ 6 Abs 3). -/
 def gemeindeDarfInanspruchnehmen (anerkannt vertragMitDieser : Bool) (gefahrInVerzug : Wertung) : Wertung :=
   if !anerkannt then .nein
   else if vertragMitDieser then .ja

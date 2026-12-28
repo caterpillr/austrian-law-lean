@@ -11,7 +11,7 @@ import AustrianLawLean.BgldRDG.Pflichten
 Keine Rechtsauskunft. Siehe README.
 
 Die Fassung ist die vom 25. Dezember 2026; vor dem 1. Juli 2024 gilt das Gesetz nicht (§ 21 Abs 1). Wo das Gesetz schweigt oder
-eine Wertung offen ist, steht „Offen“.
+eine Wertung offen ist, steht ‚Offen‘.
 -/
 
 namespace AustrianLawLean.Fragen.RettungsdienstBurgenland
@@ -26,14 +26,14 @@ example : ({ Pflichten.musterZeuge with nurUnterEigengefaehrdung := .ja } : Pfli
 
 /-- **Frage:** Die Rettung hat im Burgenland im Einsatz am 2. März 2026 Ihr Grundstück benützt. Reicht es, wenn Ihr schriftlicher
     Anspruch auf Entschädigung am 31. März 2026 bei der Gemeinde einlangt?
-    **Antwort:** Nein, wenn die vier Wochen am Einsatztag beginnen; dann endet die Frist am 30. März. Das Gesetz sagt nicht, wann sie
-    beginnt. Bei der Gemeinde ist im örtlichen Rettungsdienst geltend zu machen, im überörtlichen beim Land. -/
-example : Pflichten.anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
+    **Antwort:** Offen. Verlassen Sie sich nicht darauf: Beginnen die vier Wochen im Burgenland am Einsatztag, enden sie am
+    30. März. Das Gesetz sagt nicht, wann sie beginnen und ob es reicht, das Schreiben bis dahin abzuschicken. Bei der Gemeinde ist im örtlichen Rettungsdienst geltend zu machen, im überörtlichen beim Land. -/
+example : Pflichten.anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .offen = .offen := by decide +kernel
 
 /-- **Frage:** Im Burgenland verlangt nur der Einsatzleiter der Rettung, ohne Behörde, dass Sie Ihren Grund betreten lassen, und es
     ist Gefahr in Verzug. Müssen Sie das dulden?
     **Antwort:** Ja. Im Burgenland genügt bei Gefahr in Verzug die Aufforderung des Leiters des Rettungseinsatzes; Sie haben
-    Anspruch auf angemessene Entschädigung. -/
+    Anspruch auf angemessene Entschädigung; machen Sie ihn schriftlich und rasch geltend, sonst geht er nach vier Wochen verloren. -/
 example : Pflichten.duldungspflicht true false true .ja = .ja := rfl
 
 /-- **Frage:** Ein Verein im Burgenland erfüllt alle Voraussetzungen für den allgemeinen Rettungsdienst. Muss ihn die

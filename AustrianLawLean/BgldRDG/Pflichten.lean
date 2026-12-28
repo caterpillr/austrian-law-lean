@@ -32,10 +32,10 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1); davor geben die Funktionen 
 ## Lesarten
 
 * Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich auf den nächsten Werktag (Art 5 EuFrÜb wie
-  § 33 Abs 2 AVG); am 24. Dezember und Karfreitag gehen die Regeln auseinander (`offen`). Ob rechtzeitiges Absenden genügt, ist nicht geregelt; gemeint ist der Tag des Einlangens.
+  § 33 Abs 2 AVG); am 24. Dezember und Karfreitag gehen die Regeln auseinander (`offen`). Ob rechtzeitiges Absenden genügt (vgl. § 33 Abs 3 AVG), sagt § 16 Abs 5 nicht: Wurde der Anspruch bis zum Ende aufgegeben oder ist das unbekannt, ist ein späteres Einlangen `offen`.
 * § 16 Abs 5 Satz 2 nennt für den überörtlichen Dienst nur „der gleiche Anspruch auf Entschädigung“ und wiederholt weder den
   Schadenersatz noch die vier Wochen. Das Modell liest „solche Ansprüche“ als Verweis auf beide samt der Frist.
-* „Schriftlich“: Fehlt die Schriftform, ist der Anspruch nicht geltend gemacht.
+* ‚Schriftlich‘: Fehlt die Schriftform, ist der Anspruch nicht geltend gemacht.
 * Für den besonderen Rettungsdienst nennt Abs 5 keinen Adressaten: `offen`.
 
 ## Rechtsprechung
@@ -129,7 +129,8 @@ example : weiterleitungspflicht true false = false := rfl
 
 /-! ## § 16 Abs 1 bis 4: Hilfe, Sachen und Duldung während eines Einsatzes -/
 
-/-- § 16 Abs 1: Zumutbare Hilfe auf Aufforderung der Behörde, unentgeltlich. -/
+/-- § 16 Abs 1: Zumutbare Hilfe auf Aufforderung der Behörde, unentgeltlich. `aufforderungBehoerde` schließt eine gültige
+    Aufforderung des Einsatzleiters namens der Behörde ein (§ 17 Abs 2, `BgldRDG.Beirat.einsatzleiterDarf`). -/
 def hilfepflichtAufAufforderung (einsatzLaeuft aufforderungBehoerde : Bool) (zumutbar : Wertung) : Wertung :=
   if einsatzLaeuft && aufforderungBehoerde then zumutbar else .nein
 
@@ -137,7 +138,8 @@ example : hilfepflichtAufAufforderung true true .ja = .ja := rfl
 example : hilfepflichtAufAufforderung true false .ja = .nein := rfl
 example : hilfepflichtAufAufforderung false true .ja = .nein := rfl
 
-/-- § 16 Abs 3: Sachen beistellen, auf Aufforderung der Behörde, soweit sie nicht anderweitig verfügbar sind. -/
+/-- § 16 Abs 3: Sachen beistellen, auf Aufforderung der Behörde, soweit sie nicht anderweitig verfügbar sind.
+    `aufforderungBehoerde` schließt eine gültige Aufforderung nach § 17 Abs 2 ein. -/
 def beistellpflicht (einsatzLaeuft aufforderungBehoerde benoetigt : Bool) (anderweitigVerfuegbar : Wertung) : Wertung :=
   if einsatzLaeuft && aufforderungBehoerde && benoetigt then Wertung.nicht anderweitigVerfuegbar else .nein
 
@@ -193,27 +195,37 @@ example : adressat .besonders = none := rfl
 /-- Rechnerisches Ende der vier Wochen (28 Tage nach dem Beginn). -/
 def fristEnde (beginn : Datum) : Datum := Datum.plusTage beginn 28
 
-/-- Ob der Anspruch, am Tag `eingang` beim Adressaten eingelangt, gewahrt ist. -/
-def anspruchGewahrt (beginn eingang : Datum) (schriftlich beimRichtigen : Bool) : Wertung :=
+/-- Ob der Anspruch, am Tag `eingang` beim Adressaten eingelangt, gewahrt ist. `bisEndeAufgegeben`: Er wurde bis zum Fristende
+    zur Beförderung aufgegeben. Ob das genügt (vgl. § 33 Abs 3 AVG), sagt § 16 Abs 5 nicht: Bei späterem Einlangen ist nur ein
+    feststehend nicht rechtzeitig aufgegebener Anspruch `nein`, sonst `offen`. -/
+def anspruchGewahrt (beginn eingang : Datum) (schriftlich beimRichtigen : Bool) (bisEndeAufgegeben : Wertung) : Wertung :=
   if vorInkrafttreten beginn then .offen
   else if !schriftlich || !beimRichtigen then .nein
-  else rechtzeitigAvgOderArt5 (fristEnde beginn) eingang
+  else match rechtzeitigAvgOderArt5 (fristEnde beginn) eingang with
+    | .nein => match bisEndeAufgegeben with
+      | .nein => .nein
+      | _ => .offen
+    | w => w
 
 /-- Ohne Schriftform ist der Anspruch nicht gewahrt, auch wenn er früh einlangt. -/
-theorem muendlich_nicht_gewahrt (b e : Datum) (r : Bool) (h : vorInkrafttreten b = false) : anspruchGewahrt b e false r = .nein := by
+theorem muendlich_nicht_gewahrt (b e : Datum) (r : Bool) (w : Wertung) (h : vorInkrafttreten b = false) :
+    anspruchGewahrt b e false r w = .nein := by
   unfold anspruchGewahrt
   simp [h]
 
 /-- Einsatz am 2. März 2026: vier Wochen enden am Montag, 30. März. -/
 example : fristEnde ⟨2026, 3, 2⟩ = ⟨2026, 3, 30⟩ := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true = .ja := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true = .nein := muendlich_nicht_gewahrt _ _ _ (by decide +kernel)
-example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true false = .nein := by decide +kernel
+example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
+example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
+example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true .offen = .nein := muendlich_nicht_gewahrt _ _ _ _ (by decide +kernel)
+example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true false .offen = .nein := by decide +kernel
 /-- Fällt das Ende auf einen Samstag (28. März 2026), genügt der Montag, 30. März. -/
-example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true = .ja := by decide +kernel
-example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ true true = .nein := by decide +kernel
-example : anspruchGewahrt ⟨2024, 6, 30⟩ ⟨2024, 7, 2⟩ true true = .offen := by decide +kernel
+example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 30⟩ true true .offen = .ja := by decide +kernel
+example : anspruchGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ true true .nein = .nein := by decide +kernel
+example : anspruchGewahrt ⟨2024, 6, 30⟩ ⟨2024, 7, 2⟩ true true .nein = .offen := by decide +kernel
+
+/-- Spät eingelangt, Aufgabetag unbekannt: `offen`. -/
+example : anspruchGewahrt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true .offen = .offen := by decide +kernel
 
 /-- Die Lesart ‚Beginn an einem beliebigen Tag ab dem Einsatz‘: Wer binnen 28 Tagen ab dem Einsatztag einlangt, ist auch bei einem
     späteren Beginn im Rahmen dessen rechnerischer Frist. -/

@@ -130,13 +130,15 @@ example : aufsichtsschritt .nein none = .keiner := rfl
 example : aufsichtsschritt .offen none = .offen := rfl
 
 /-- § 14 Abs 4: Die Landesregierung „hat“ auf begründeten Antrag der Gemeinde eine Prüfung zu veranlassen und das Ergebnis
-    mitzuteilen. Ohne Begründung nennt das Gesetz keine Pflicht. -/
-def pruefungAufAntrag (antragDerGemeinde : Bool) (begruendet : Wertung) : Wertung :=
-  if antragDerGemeinde then begruendet else .nein
+    mitzuteilen. Ohne Begründung nennt das Gesetz keine Pflicht. Die Prüfung steht „im Hinblick auf die mit dieser Gemeinde
+    vereinbarte Übertragung“ (`vertragNachParagraf6`). -/
+def pruefungAufAntrag (antragDerGemeinde vertragNachParagraf6 : Bool) (begruendet : Wertung) : Wertung :=
+  if antragDerGemeinde && vertragNachParagraf6 then begruendet else .nein
 
-example : pruefungAufAntrag true .ja = .ja := rfl
-example : pruefungAufAntrag true .offen = .offen := rfl
-example : pruefungAufAntrag false .ja = .nein := rfl
+example : pruefungAufAntrag true true .ja = .ja := rfl
+example : pruefungAufAntrag true true .offen = .offen := rfl
+example : pruefungAufAntrag false true .ja = .nein := rfl
+example : pruefungAufAntrag true false .ja = .nein := rfl
 
 /-! ## § 17: Behörden und Einsatzleiter -/
 
