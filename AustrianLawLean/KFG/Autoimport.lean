@@ -121,10 +121,13 @@ structure Lage where
 def traegtEin (l : Lage) : Stelle :=
   if l.vertreterVorhanden && l.traegtUnverzueglichEin then .vertreter else if l.genehmigungUebermittelt && l.antrag then .landeshauptmann else .niemand
 
+/-- § 28b Abs 1a: Höchster Kostenersatz für die Eintragung, in Cent, mit Umsatzsteuer. -/
+def entgeltHoechstensCent : Nat := 18000
+
 /-- § 28b Abs 1a: Darf der Vertreter diesen Betrag (in Cent, mit Umsatzsteuer) für die Eintragung verlangen? Höchstens 180 Euro.
     * @key 10011384/p28b/abs1a/satz1
     * @key 10011384/p28b/abs1a/satz2 -/
-def entgeltErlaubt (cent : Nat) : Bool := decide (cent ≤ 18000)
+def entgeltErlaubt (cent : Nat) : Bool := decide (cent ≤ entgeltHoechstensCent)
 
 /-! ### Pickerl -/
 

@@ -63,7 +63,7 @@ theorem frage_oldtimer_tage :
 open Autoimport in
 /-- **Frage:** Ich kaufe ein gebrauchtes Auto in Deutschland. Wer trägt es in Österreich in die Genehmigungsdatenbank ein und was kostet das?
     **Antwort:** Der österreichische Vertreter der Marke, für höchstens 180 Euro samt Umsatzsteuer (§ 28b KFG). Gibt es keinen oder lässt er Sie warten, beantragen Sie die Eintragung beim Landeshauptmann. Sie brauchen die Übereinstimmungsbescheinigung (COC). Hat die Behörde in Deutschland sie eingezogen, genügt die deutsche Zulassungsbescheinigung. Die Steuern sind darin nicht enthalten. -/
-theorem frage_auto_aus_deutschland :
+theorem frage_importauto_anmelden :
     traegtEin ⟨true, true, true, false⟩ = .vertreter ∧ traegtEin ⟨true, false, true, true⟩ = .landeshauptmann ∧ traegtEin ⟨false, false, true, true⟩ = .landeshauptmann ∧ entgeltErlaubt 18000 = true ∧ entgeltErlaubt 18001 = false ∧ papierReicht true false false false = true ∧ papierReicht false true true true = true := by decide
 
 open Autoimport in

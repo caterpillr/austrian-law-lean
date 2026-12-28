@@ -45,6 +45,7 @@ import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.StVO.Abschleppen
 import AustrianLawLean.KFG.Kennzeichentafeln
 import AustrianLawLean.KFG.Pickerlpruefung
+import AustrianLawLean.KFG.TachoUndKilometerstand
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
@@ -198,6 +199,7 @@ inductive Zeile
   | kennzeichenHinterlegt
   | auslandskennzeichen
   | pickerlMangel
+  | fahrtschreiberPruefen
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
@@ -367,6 +369,7 @@ def dauer : Zeile → Dauer
   | .kennzeichenHinterlegt => .jahre 1
   | .auslandskennzeichen => .monate 1
   | .pickerlMangel => .monate 2
+  | .fahrtschreiberPruefen => .jahre 2
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
@@ -510,6 +513,7 @@ inductive Beginn
   | ausscheiden
   | ausscheidenFachverwendung
   | erteilungBewilligung
+  | letztePruefung
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
@@ -600,6 +604,7 @@ def beginn : Zeile → Beginn
   | .heeresFuehrerschein => .ausscheiden
   | .heeresFahrlehrer => .ausscheidenFachverwendung
   | .uebungsfahrten => .erteilungBewilligung
+  | .fahrtschreiberPruefen => .letztePruefung
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
@@ -672,7 +677,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -709,6 +714,10 @@ theorem wirkt_uebungsfahrten (a : Datum) :
     KFG.Uebungsfahrten.hoechstensBis .gewoehnlich a = (dauer .uebungsfahrten).ab a ∧ KFG.Uebungsfahrten.hoechstensBis .l17 a = (dauer .uebungsfahrten).ab a ∧
     KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 1⟩ } = true ∧ KFG.Uebungsfahrten.fahrtRichtig { KFG.Uebungsfahrten.fahrtBeispiel with tag := ⟨2028, 9, 2⟩ } = false := by
   exact ⟨rfl, rfl, by decide, by decide⟩
+
+/-- Fahrtschreiber: Ohne besonderen Anlass ist er in der Dauer der Tabelle ab der letzten Prüfung wieder zu prüfen (§ 24 Abs 4 KFG). -/
+theorem wirkt_fahrtschreiberPruefen (a : Datum) :
+    KFG.TachoUndKilometerstand.pruefungBis a none = (dauer .fahrtschreiberPruefen).ab a := rfl
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
     Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;

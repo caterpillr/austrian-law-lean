@@ -5,6 +5,7 @@ import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
+import AustrianLawLean.KFG.Tuning
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -443,6 +444,11 @@ theorem verlust_zulassungsschein :
 /-- Unfall mit einem geborgten Auto: unverzüglich dem Zulassungsbesitzer melden; mit dem eigenen Auto und ohne fremden Anhänger nicht (KFG § 102 Abs 7). -/
 theorem unfall_geborgtes_auto :
     KFG.AmSteuer.unfallMelden false none = true ∧ KFG.AmSteuer.unfallMelden true none = false := by decide
+
+/-- Umbau am Auto, der Sicherheit oder Umwelt beeinflussen kann: Anzeigen muss, wer beim Umbau Zulassungsbesitzer war, nicht der spätere Käufer; durch Verordnung ausgenommene Teile nicht (KFG § 33 Abs 1). -/
+theorem umbau_auto :
+    KFG.Tuning.mussAnzeigen true .besitzerBeimUmbau = true ∧ KFG.Tuning.mussAnzeigen true .spaetererKaeufer = false ∧
+    KFG.Tuning.anzeigepflichtig .ja false = .ja ∧ KFG.Tuning.anzeigepflichtig .ja true = .nein := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :

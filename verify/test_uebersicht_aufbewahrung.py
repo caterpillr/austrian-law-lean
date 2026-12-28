@@ -112,6 +112,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254915/NOR40254915.html',
      '',
      '·'),
+    ('oldtimer', 'Fahrtenbuch für ein Auto oder Motorrad, das als historisches Fahrzeug (Oldtimer) genehmigt ist',
+     '3 Jahre aufheben',
+     'letzte Eintragung', 'Pflicht',
+     '§ 34 KFG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277017/NOR40277017.html',
+     'AustrianLawLean/KFG/HistorischeFahrzeuge.lean',
+     '· · ·'),
     ('buecher', 'Bücher, Aufzeichnungen und Belege (Unternehmen, auch Vermietung)',
      '7 Jahre aufheben',
      'Ende des Kalenderjahres', 'Pflicht',
@@ -195,6 +202,13 @@ SOLL = [
      '§ 103 KFG',
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40253991/NOR40253991.html',
      'AustrianLawLean/KFG/Fahrtschreiber.lean',
+     '· · ·'),
+    ('fahrtschreiberPruefung', 'Werkstatt, die Fahrtschreiber prüft: Prüfnachweise (Prüfungen ab 1. Dezember 2026)',
+     '5 Jahre aufheben',
+     'nennt das Gesetz nicht; das Modell zählt ab der Prüfung', 'Pflicht',
+     '§ 24 KFG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279607/NOR40279607.html',
+     'AustrianLawLean/KFG/TachoUndKilometerstand.lean',
      '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
@@ -288,7 +302,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 26
+ERSTE_BERUFSZEILE = 28
 
 fehler: list[str] = []
 

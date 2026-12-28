@@ -2621,6 +2621,473 @@
       "dateien": [
         "AustrianLawLean/KFG/Beleuchtung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean",
+        "AustrianLawLean/KFG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean",
+        "AustrianLawLean/KFG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean",
+        "AustrianLawLean/KFG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean",
+        "AustrianLawLean/KFG/MasseUndGewichte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean",
+        "AustrianLawLean/KFG/MasseUndGewichte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugteile.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugteile.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Bremsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Bremsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Bremsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Kraftstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Leuchten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Blaulicht.lean",
+        "AustrianLawLean/KFG/Zusatzlichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Blaulicht.lean",
+        "AustrianLawLean/KFG/Zusatzlichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §20",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Blaulicht.lean",
+        "AustrianLawLean/KFG/Zusatzlichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Blaulicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/TachoUndKilometerstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/TachoUndKilometerstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §26a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §26a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Ausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Aufschriften.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §27a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Aufschriften.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Typenschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §30a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Typenschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean",
+        "AustrianLawLean/KFG/Typenschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean",
+        "AustrianLawLean/KFG/Typenschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Einzelgenehmigung.lean",
+        "AustrianLawLean/KFG/Typenschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Tuning.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/HistorischeFahrzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Fahrzeugteile.lean"
+      ]
     }
   ]
 }
