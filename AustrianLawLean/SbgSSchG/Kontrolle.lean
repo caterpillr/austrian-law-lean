@@ -65,7 +65,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgSSchG.Strafen
-open AustrianLawLean.SbgSSchG.Betrieb (bisEndeOffen)
+open AustrianLawLean.SbgSSchG.Betrieb (bisEndeOffen beruehrtCovid2020)
 
 /-- Inkrafttreten der Fassung des § 32 Abs 4 (die Gesamtfassung nennt für § 32 den 19. 11. 2015). -/
 def inkraft2015 : Datum := ⟨2015, 11, 19⟩
