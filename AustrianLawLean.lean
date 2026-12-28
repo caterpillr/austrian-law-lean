@@ -2265,6 +2265,7 @@ import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
 import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
+import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -3310,10 +3311,14 @@ import AustrianLawLean.Gruppen.Wirtschaftsvertraege
 import AustrianLawLean.Gruppen.WirtschaftsvertraegeListe
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
+import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.GSG.Aufsicht
 import AustrianLawLean.GSG.Dokumentation
 import AustrianLawLean.GSG.Einrichtung
+import AustrianLawLean.GSG.Gewebebank
 import AustrianLawLean.GSG.Spende
 import AustrianLawLean.GSG.Strafen
+import AustrianLawLean.GSG.Vereinbarungen
 import AustrianLawLean.GSpG.Abgabenschuld
 import AustrianLawLean.GSpG.Begriffe
 import AustrianLawLean.GSpG.Gluecksspielabgabe
