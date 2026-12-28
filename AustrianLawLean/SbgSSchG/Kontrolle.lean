@@ -111,17 +111,20 @@ def beschlagnahme (tat : Datum) (t : Tat) (g : Gruende) (geleistet gehoert : Boo
 
 /-- § 32 Abs 4 Z 4: Ist die Sicherheit am `tag` frei geworden? Bei eingestelltem Verfahren oder vollzogener Strafe sofort, sonst wenn nicht
     binnen zwölf Monaten ab der Einhebung `eingehoben` der Verfall ausgesprochen wurde (`verfallAm`). Am freien Tag nach dem Ende `offen`.
-    `none` vor dem 19. 11. 2015.
+    `none` vor dem 19. 11. 2015 und, wenn es auf die zwölf Monate ankommt, wenn diese den Zeitraum vom 22. März bis 30. April 2020
+    berühren (COVID-19-Fristenrecht des Bundes, nicht modelliert).
 
     @key 10001085/p32/abs4/z4 -/
 def sicherheitFrei (eingehoben tag : Datum) (eingestellt strafeVollzogen : Bool) (verfallAm : Option Datum) : Option Wertung :=
   if Datum.lt eingehoben inkraft2015 then none
+  else if eingestellt || strafeVollzogen then some ja
+  else if beruehrtCovid2020 eingehoben (eingehoben.plusMonate 12) then none
   else
     let fristEnde := eingehoben.plusMonate 12
     let ohneVerfall : Wertung := match verfallAm with
       | none => nicht (bisEndeOffen fristEnde tag)
       | some v => und (nicht (bisEndeOffen fristEnde v)) (nicht (bisEndeOffen fristEnde tag))
-    some (oder (ofBool (eingestellt || strafeVollzogen)) ohneVerfall)
+    some ohneVerfall
 
 /-- § 32 Abs 4 Z 5: Darf das Organ festnehmen? Auf frischer Tat, und (lit a oder b der Z 4 ohne erlegte Sicherheit) oder Verharren trotz
     Abmahnung.
@@ -188,7 +191,8 @@ theorem freiwerden_grenze :
     sicherheitFrei ⟨2026, 3, 3⟩ ⟨2027, 3, 4⟩ false false (some ⟨2027, 3, 3⟩) = some nein ∧
     sicherheitFrei ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ true false none = some ja ∧
     sicherheitFrei ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ false true none = some ja ∧
-    sicherheitFrei ⟨2015, 3, 3⟩ ⟨2026, 4, 1⟩ false false none = none := by
+    sicherheitFrei ⟨2015, 3, 3⟩ ⟨2026, 4, 1⟩ false false none = none ∧
+    sicherheitFrei ⟨2019, 6, 1⟩ ⟨2021, 1, 1⟩ false false none = none ∧ sicherheitFrei ⟨2019, 6, 1⟩ ⟨2021, 1, 1⟩ true false none = some ja := by
   decide
 
 theorem festnahme_faelle :

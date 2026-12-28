@@ -84,6 +84,7 @@ Auskunftspflichtgesetz, nicht die hier modellierten Regeln.
 @nicht-modelliert 10001085/p30/abs11/satz4: Vorsitzführung.
 @nicht-modelliert 10001085/p30/abs11/satz5: Mitgliederkartei.
 @nicht-modelliert 10001085/p31/abs1: Mindestinhalt der Satzungen (Katalog).
+@nicht-modelliert 10001085/p31/abs2: Genehmigung mit dem einen Versagungsgrund Gesetzesverstoß; nichts zu rechnen.
 @nicht-modelliert 10001085/p31/abs3: Kundmachung der Satzungen.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -324,12 +325,6 @@ def einberufungRechtzeitig (k : Fristkalender) (versendet termin : Datum) : Opti
   if Datum.lt versendet inkraft2018 || decide (termin.jahr < 2000) then none
   else some ((Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig versendet.toTag)
 
-/-- § 31 Abs 2 Satz 2: Darf die Landesregierung die Genehmigung der Satzungen versagen? Nur, wenn sie gegen gesetzliche Bestimmungen
-    verstoßen.
-
-    @key 10001085/p31/abs2 -/
-def genehmigungVersagbar (gesetzwidrig : Wertung) : Wertung := gesetzwidrig
-
 /-! ## Sätze und Beispiele -/
 
 example : pflichtmitglied ⟨2026, 1, 1⟩ .schulleiter = some ja := by decide
@@ -446,7 +441,5 @@ theorem einberufung_sonntag :
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 27⟩ ⟨2026, 10, 18⟩ = some offen ∧
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 28⟩ ⟨2026, 10, 18⟩ = some nein := by
   decide
-
-example : genehmigungVersagbar nein = nein ∧ genehmigungVersagbar offen = offen := by decide
 
 end AustrianLawLean.SbgSSchG.Verband
