@@ -203,13 +203,12 @@ inductive Rueckzahlung where
   | offen
   deriving DecidableEq
 
-/-- § 13 Abs 2 Z 3, Abs 3 und Abs 4. `betriebsJahre`: Jahre des Betriebs, `stilllegungJahre`:
+/-- § 13 Abs 2 Z 3, Abs 3 und Abs 4. Reihenfolge: zuerst die Pflicht nach Abs 3 (weniger als zehn Jahre: anteilig), dann die Stilllegung. `betriebsJahre`: Jahre des Betriebs, `stilllegungJahre`:
 zusammenhängende Jahre ohne Betrieb. Lesart: „abgestuft nach Jahren aliquot“ heißt, dass jedes
 fehlende Betriebsjahr einem Zehntel entspricht. -/
 def rueckzahlung (betriebsJahre stilllegungJahre : Nat) (vorzeitigVonAussen : Bool) : Rueckzahlung :=
   if vorzeitigVonAussen then .offen
-  else if 2 < stilllegungJahre then .offen
-  else if 10 ≤ betriebsJahre then .keine
+  else if 10 ≤ betriebsJahre then (if 2 < stilllegungJahre then .offen else .keine)
   else .anteilig (10 - betriebsJahre)
 
 /-- § 3 Abs 1: Förderung der Arbeitgeberin oder des Arbeitgebers von Tageseltern. -/

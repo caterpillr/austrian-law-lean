@@ -71,7 +71,7 @@ Nicht abgefragt.
   nach der Verordnung sind eine Eingabe, nicht ausgeführt.
 * **Gründe nach § 3 Abs 2** (Erkrankungen, Verurteilungen, Vormerkungen): Beispielliste, keine eigene Rechtsfolge;
   die Wertung „Wohl gefährdet“ fasst sie zusammen.
-* **Insolvenz** (§ 3 Abs 3 und § 3b Abs 1 Z 6): nur Widerruf, nicht als eigene Funktion.
+* **Insolvenz** (§ 3 Abs 3, Versagung der Bewilligung): nicht modelliert; § 3b Abs 1 Z 6 (Widerruf) ist als `widerrufWegenInsolvenz` modelliert.
 * **Mängel mit Gefahr für Leben oder Gesundheit und Fristen zur Behebung** (§ 3b Abs 1 Z 1 bis 4): Ermessen des
   Magistrats, nicht im Modell.
 * **Aufschiebende Wirkung der Beschwerde** (§ 3b Abs 2, § 6a Abs 4): nicht geprüft.
@@ -83,7 +83,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.WTBG.Tagesbetreuung
+namespace AustrianLawLean.WienTBG.Tagesbetreuung
 
 open AustrianLawLean.Grundlagen.Wertung
 
@@ -200,6 +200,6 @@ example : bewilligung false .nein = .nein := by decide
 theorem stichtage_wtbg : istTagesbetreuungAm (datumKey 2018 3 2) ⟨60, true, true, true, false, false⟩ = none ∧
     inklusionAm (datumKey 2024 10 21) 2 14 = none ∧ inklusionAm (datumKey 2024 10 22) 2 14 = some true := by decide
 
-end AustrianLawLean.WTBG.Tagesbetreuung
+end AustrianLawLean.WienTBG.Tagesbetreuung
 
 -- Modultabelle: § 1 Abs 1, § 3 Abs 1, § 3b Abs 1 Z 5 und Z 6, § 4 Abs 1, § 6a Abs 1 bis 3 WTBG | `istTagesbetreuungFestgestellt`, `inklusion_zwei_kinder`, `widerruf_sechs_monate`, `bewilligung_wertung`
