@@ -9,6 +9,7 @@ import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
@@ -892,5 +893,11 @@ theorem haus_pflegeeinrichtung_ooe :
     OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+
+/-- Psychotherapie (§ 52 Abs 1 PThG 2024): Die Beendigung der Berufsausübung ist binnen eines Monats mitzuteilen (hier ein Monatsende
+an einem Werktag). -/
+theorem arbeit_psychotherapie_ende :
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 12⟩ = some .ja ∧
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

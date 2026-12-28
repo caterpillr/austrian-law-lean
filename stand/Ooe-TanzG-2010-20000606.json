@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/OoeTanzG/Befugnis.lean",
         "AustrianLawLean/OoeTanzG/Betrieb.lean",
         "AustrianLawLean/OoeTanzG/Bewilligung.lean"
       ]
@@ -60,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/OoeTanzG/Befugnis.lean",
         "AustrianLawLean/OoeTanzG/Betrieb.lean",
         "AustrianLawLean/OoeTanzG/Bewilligung.lean"
       ]
@@ -145,6 +147,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/OoeTanzG/Befugnis.lean",
         "AustrianLawLean/OoeTanzG/Betrieb.lean"
       ]
     },
