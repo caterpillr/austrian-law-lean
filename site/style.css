@@ -795,3 +795,14 @@ table.koerperschaften .code-links { font-size: 0.85em; margin-top: 0.25rem; }
 /* Verträge mit anderen Ländern (tools/laendervertraege.py) */
 table.vertraege-thema td { font-size: .9rem; min-width: 8rem; }
 table.vertraege-thema td:first-child { min-width: 6rem; }
+
+/* Ein Suchfeld für alle Tabellen einer Seite (web/src/scripts/tabellensuche.ts) */
+.tabellensuche { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-end; margin: 1.2rem 0; }
+.tabellensuche:empty { display: none; }
+.tabellensuche label { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; color: var(--muted); }
+.tabellensuche label:first-child { flex: 1 1 16rem; }
+.tabellensuche input, .tabellensuche select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule);
+  border-radius: 6px; padding: .4rem .6rem; min-height: 2.6rem; }
+.tabellensuche p { flex-basis: 100%; margin: 0; }
+.tabellensuche p:empty { min-height: 0; }
+.suche-weg { display: none !important; }

@@ -6,9 +6,12 @@ import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UStG.Aufzeichnung
 import AustrianLawLean.VerG.Aufbewahrung
+import AustrianLawLean.StmkLBG.Ueberfuehrung
+import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.MTDG.Pflichten
@@ -94,6 +97,8 @@ inductive Zeile
   | arbeitszeit
   | urlaub
   | vereinGross
+  | thanatopraxie
+  | graeberverzeichnis
   | betriebskosten
   | bewerbung
   | fahrtschreiber
@@ -110,6 +115,7 @@ inductive Zeile
   | rechtsanwalt
   | mediator
   | fortpflanzung
+  | organspende
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -138,6 +144,8 @@ def jahre : Zeile → Nat
   | .arbeitszeit => 7
   | .urlaub => 7
   | .vereinGross => 7
+  | .thanatopraxie => 10
+  | .graeberverzeichnis => 30
   | .betriebskosten => 7
   | .bewerbung => 0
   | .fahrtschreiber => 2
@@ -154,6 +162,7 @@ def jahre : Zeile → Nat
   | .rechtsanwalt => 5
   | .mediator => 7
   | .fortpflanzung => 30
+  | .organspende => 30
 
 /-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
@@ -184,7 +193,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung, .organspende].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -234,6 +243,14 @@ theorem zahl_verjaehrung :
     BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027, 2032] = 2026 + jahre .veranlagung := by
   decide
 
+/-- §§ 20 und 38 Abs 3 StLBG (Steiermark): zehn Jahre für das Protokoll über die Thanatopraxie, dreißig für das Gräberverzeichnis. -/
+theorem zahl_stmk_bestattung :
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie)) = some true ∧
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie))) = some false ∧
+    StmkLBG.Grab.verwahrungEndet (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis)) ⟨2027, 1, 4⟩ false = some .nein ∧
+    StmkLBG.Grab.verwahrungEndet (tagDanach (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis))) ⟨2027, 1, 4⟩ false = some .ja := by
+  decide +kernel
+
 /-- **Befund (Gesundheit und Berufe):** An jeder Grenze gilt die Zahl der Tabelle: am letzten Tag noch aufbewahren, am nächsten nicht mehr
     (bei den Mindestfristen der Hebamme: nicht mehr sicher). -/
 theorem zahl_gesundheit :
@@ -269,6 +286,12 @@ theorem zahl_oldtimer_pruefnachweis :
 theorem zahl_arbeitsunfall :
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall)).toTag - 1)) = some .ja ∧
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall))) = some .nein := by
+  decide +kernel
+
+/-- §§ 3e und 3f KAKuG: Unterlagen über den Weg eines gespendeten Organs mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/
+theorem zahl_organspende :
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende)) = .ja ∧
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende))) = .offen := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/

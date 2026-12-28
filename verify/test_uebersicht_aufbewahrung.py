@@ -182,6 +182,20 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html',
      'AustrianLawLean/VerG/Aufbewahrung.lean',
      '· · ·'),
+    ('thanatopraxie', 'Bestattung (Steiermark): Protokoll über eine Thanatopraxie',
+     'mindestens 10 Jahre aufheben',
+     'nennt das Gesetz nicht', 'Pflicht',
+     '§ 20 Stmk. Leichenbestattungsgesetz',
+     'https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000221/LST40000221.html',
+     'AustrianLawLean/StmkLBG/Ueberfuehrung.lean',
+     '· · ·'),
+    ('graeberverzeichnis', 'Friedhofsträger (Steiermark): Gräberverzeichnis samt Übersichtsplan nach der Auflassung',
+     'mindestens 30 Jahre aufheben oder der Bezirksverwaltungsbehörde übergeben',
+     'Auflassung', 'Pflicht',
+     '§ 38 Stmk. Leichenbestattungsgesetz',
+     'https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000239/LST40000239.html',
+     'AustrianLawLean/StmkLBG/Grab.lean',
+     '· · ·'),
     ('betriebskosten', 'Belege zur Betriebskostenabrechnung (Vermieter)',
      '7 Jahre aufheben',
      'Ende des Kalenderjahres', 'Pflicht',
@@ -301,6 +315,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203414/NOR40203414.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168506/NOR40168506.html',
      'AustrianLawLean/FMedG/Aufzeichnungen.lean',
      '·, · · ·'),
+    ('organspende', 'Organspende (Krankenanstalt, die Organe entnimmt oder verpflanzt)',
+     'mindestens 30 Jahre aufheben',
+     'nennt das Gesetz nicht', 'hier nicht geprüft',
+     '§ 3e + § 3f KAKuG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143493/NOR40143493.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143494/NOR40143494.html',
+     'AustrianLawLean/KAKuG/OrganeUndAusland.lean',
+     '·, · · ·'),
 ]
 PRUEFSUMME = "cd9f7786065025907b8e8ae0a47266c8bc275a802813c0daa3349747ad6eb724"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
@@ -309,7 +330,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 29
+ERSTE_BERUFSZEILE = 31
 
 fehler: list[str] = []
 

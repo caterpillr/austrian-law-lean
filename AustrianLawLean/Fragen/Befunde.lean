@@ -30,11 +30,11 @@ theorem frage_ein_fall_genuegt :
   Befunde.Register.befund_vignette
 
 /-- **Frage:** Was heißt es, dass ein Befund im Register formal belegt ist: Ist er belegt, wenn die Aussage in der Form seiner Art bewiesen ist?
-    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der dreiundzwanzig Einträge des Registers trägt den Beweis seiner Aussage (achtzehn Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
-    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; fünfzehn Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
+    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der 41 Einträge des Registers trägt den Beweis seiner Aussage (27 Mehrdeutigkeiten, 10 tote Verweise, ein Widerspruch, ein Schwellenfehler,
+    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; 33 Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
 theorem frage_formal_belegt :
-    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 23 ∧
-    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 15 :=
+    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 41 ∧
+    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 33 :=
   ⟨Befunde.Register.register_belegt, Befunde.Register.register_laenge, Befunde.Register.register_offenes_recht.1⟩
 
 open Grundlagen.Befund Grundlagen.Stufenbau in
