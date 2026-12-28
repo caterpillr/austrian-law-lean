@@ -57,11 +57,17 @@ gerechnet. Ob ein Ende am freien Tag rückt, ist für die Anzeigen offen (§ 33 
 noch nicht. (5) Sachverhalte vor dem 1. Juli 2019 beurteilt das Modell nicht: Das ZTG 2019 gilt erst seit diesem Tag
 (§ 115 Abs 1).
 
+**COVID-19 (§ 119):** § 119 ermächtigte für die Jahre 2020 bis 2022 dazu, durch Verordnung Fristen zu hemmen. Ob eine Verordnung
+erging, ist nicht geprüft; die Antworten dieses Moduls nehmen für diesen Zeitraum an, dass keine die Frist gehemmt hat (die
+Unterbrechung des Frühjahrs 2020 bei § 94 Abs 4 steht in `Disziplinar` gesondert).
+
 ## Nicht modelliert
 
 * § 12 Abs 1 (Ehre und Würde des Standes: Wertung) und Abs 8 (Fortbildung: Inhalt in Kammerverordnungen), Abs 9 (Berufung auf die
   Vollmacht).
-* § 13 Abs 1, § 15 Abs 2 bis 6 (Verzeichnisse, Signatur, Urkundenarchiv), § 18 Abs 1, 3 und 4, §§ 19 und 20 (Siegel im Übrigen, Ausweis, freiwillige Vertretung).
+* § 13 Abs 1, § 15 Abs 2 und 4 bis 6 (Verzeichnisse, Signatur, Urkundenarchiv), § 18 Abs 1, 3 und 4, §§ 19 und 20 (Siegel im Übrigen, Ausweis, freiwillige Vertretung).
+* §§ 15 Abs 3, 20 Abs 3 und 21 Abs 3 (Ende der Signaturberechtigung beim Ruhen; Vertretung nur im Umfang der Befugnis des
+  Vertreters).
 * §§ 21 und 22 im Übrigen (Kanzleikurator, Substitut: Bestellung durch die Bundeskammer).
 
 Keine Rechtsauskunft. Siehe README.
@@ -161,6 +167,14 @@ def musterLage : Lage :=
   { eidAbgelegt := true, siegelGenehmigt := true, untersagt := false, ruhendGestellt := false, dienst := .keines, lehrer := false, zivilingenieur1957 := false,
     ueberschneidendesGewerbe := false }
 
+/-- Lesart (0) und Gegenlesart am Beispiel: Wer als Lehrer tätig ist und daneben ein privates Dienstverhältnis mit
+    überschneidender Tätigkeit hat, darf nach der Lesart des Modells ausüben; ohne die Ausnahme des Abs 6 (Gegenlesart: sie
+    erfasst nur das Lehrverhältnis) nicht. -/
+theorem lehrer_zweites_dienstverhaeltnis :
+    dienstHindert { musterLage with dienst := .privat true false, lehrer := true } = false ∧
+    dienstHindert { musterLage with dienst := .privat true false } = true := by
+  decide
+
 /-- § 117 Abs 2: Für Zivilingenieure nach dem Gesetz von 1957 hindert ein privates Dienstverhältnis nicht. -/
 theorem zivilingenieur1957_dienst_unschaedlich (l : Lage) (h : l.zivilingenieur1957 = true) (ue zt : Bool)
     (hd : l.dienst = .privat ue zt) : dienstHindert l = false := by
@@ -256,7 +270,7 @@ theorem anzeige_grenzen :
 /-! ## Stellvertretung über ein Jahr (§ 21 Abs 4) -/
 
 /-- § 21 Abs 4: Überschreitet die Vertretung vom `beginn` bis `heute` ein Jahr? `none` für Vertretungen, die vor dem 1. Juli 2019
-    begonnen haben (§ 117 Abs 11). -/
+    begonnen haben: Diese beurteilt das Modell nicht (Annahme; § 117 Abs 11 regelt nur anhängige Verfahren). -/
 def genehmigungNoetig (beginn heute : Datum) : Option Bool :=
   if Datum.lt beginn inkrafttreten then none else some (Datum.lt (Datum.plusJahre beginn 1) heute)
 

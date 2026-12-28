@@ -48,10 +48,9 @@ kommt die Verjährung nicht vor. Die übrigen 29 sind nicht gelesen. Die Modelle
 ## Befunde
 
 * **Halb genügt (`halb_genuegt`):** Genau 50 Prozent der Anteile und Stimmrechte reichen, weniger nicht; beides muss erreicht sein.
-* **Keine Prokura (`prokura_ohne_wirkung`):** Eine erteilte Prokura gibt in der Ziviltechnikergesellschaft keine
-  Vertretungsmacht.
+* **Keine Prokura (`prokura_nie`):** In der Ziviltechnikergesellschaft kann Prokura nicht wirksam erteilt werden.
 * **Ersatzfrist von sechs Monaten (`ersatzfrist_grenzen`):** Die fehlende Befugnis muss innerhalb von sechs Monaten ersetzt werden.
-* **Erlöschen bei Gesellschaften ist enger (`gesellschaft_keine_verurteilung`):** § 30 erklärt von § 16 Abs 1 nur die Z 1, 4 und 5
+* **Erlöschen bei Gesellschaften ist enger:** § 30 erklärt von § 16 Abs 1 nur die Z 1, 4 und 5
   für anwendbar; eine Verurteilung, der Verlust der Handlungsfähigkeit oder eine Disziplinarstrafe lassen die Befugnis nicht
   schon nach § 16 erlöschen.
 
@@ -60,6 +59,10 @@ Ziviltechnikergesellschaften (§ 29 Abs 1, § 37a Abs 3) ist in den Eingaben ent
 endet am selben Tag sechs Monate später (Klemmregel); eine Ersetzung an diesem Tag ist rechtzeitig, an einem folgenden Werktag
 nach einem freien Endtag offen. (3) Das Erlöschen nach
 § 25 Abs 1 Z 2 bis 4 folgt aus Tatsachen; ob Umstände dem Abschnitt widersprechen (Z 4), ist eine Wertung.
+
+**COVID-19 (§ 119):** § 119 ermächtigte für die Jahre 2020 bis 2022 dazu, durch Verordnung Fristen zu hemmen. Ob eine Verordnung
+erging, ist nicht geprüft; die Antworten dieses Moduls nehmen für diesen Zeitraum an, dass keine die Frist gehemmt hat (die
+Unterbrechung des Frühjahrs 2020 bei § 94 Abs 4 steht in `Disziplinar` gesondert).
 
 ## Nicht modelliert
 
@@ -71,7 +74,7 @@ nach einem freien Endtag offen. (3) Das Erlöschen nach
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 27 bis 30, 37a, 37c, 37f ZTG 2019 (Gesellschafter, Anteile, Organe, Prokura, Erlöschen) | `halb_genuegt`, `treuhand_nie`, `prokura_ohne_wirkung`, `ersatzfrist_grenzen`, `gesellschaft_keine_verurteilung`
+-- Modultabelle: §§ 25, 27 bis 30, 37a, 37c, 37f ZTG 2019 (Gesellschafter, Anteile, Organe, Prokura, Erlöschen) | `halb_genuegt`, `treuhand_nie`, `prokura_nie`, `ersatzfrist_grenzen`
 
 namespace AustrianLawLean.ZTG.Gesellschaft
 
@@ -216,15 +219,16 @@ example : organZulaessig ⟨2026, 12, 28⟩ .interdisziplinaer false ⟨true, fa
 example : organZulaessig ⟨2026, 12, 28⟩ .interdisziplinaer true ⟨true, false, true⟩ = some .nein := by decide
 example : organZulaessig ⟨2021, 7, 27⟩ .zt false ⟨true, true, true⟩ = none := by decide
 
-/-- § 29 Abs 6 (auch für interdisziplinäre Gesellschaften, § 37f): Prokura kann nicht wirksam erteilt werden; eine erteilte
-    Prokura gibt keine Vertretungsmacht. `organ`: Vertretung als organschaftliche Vertretung. -/
-def vertretungsmacht (stichtag : Datum) (organ _prokuraErteilt : Bool) : Option Bool :=
-  if fassung2021 stichtag then some organ else none
+/-- § 29 Abs 6 (auch für interdisziplinäre Gesellschaften, § 37f): Kann in der Gesellschaft am `stichtag` Prokura wirksam erteilt
+    werden? Ob eine Person aus anderem Grund (etwa Handlungsvollmacht) vertreten darf, sagt die Bestimmung nicht. -/
+def prokuraWirksam (stichtag : Datum) : Option Bool :=
+  if fassung2021 stichtag then some false else none
 
-/-- Eine erteilte Prokura ändert nichts. -/
-theorem prokura_ohne_wirkung (t : Datum) (o : Bool) : vertretungsmacht t o true = vertretungsmacht t o false := rfl
+/-- Zu keinem Tag sagt das Modell, dass Prokura wirksam erteilt werden kann. -/
+theorem prokura_nie (t : Datum) : prokuraWirksam t ≠ some true := by
+  unfold prokuraWirksam; split <;> simp
 
-example : vertretungsmacht ⟨2026, 12, 28⟩ false true = some false ∧ vertretungsmacht ⟨2021, 7, 27⟩ false true = none := by
+example : prokuraWirksam ⟨2026, 12, 28⟩ = some false ∧ prokuraWirksam ⟨2021, 7, 27⟩ = none := by
   decide
 
 /-- Rechtsform der Gesellschaft. -/
@@ -289,7 +293,7 @@ def erlischtNach16 : Erloeschen.Grund → Wertung
   | .mangelsVermoegen => .ja
   | _ => .nein
 
-/-- Verurteilung, Handlungsunfähigkeit und Disziplinarverlust wirken nur beim einzelnen Ziviltechniker nach § 16. -/
+/-- Ausgewiesen (entfaltet die Definition): Verurteilung, Handlungsunfähigkeit und Disziplinarverlust wirken nur beim einzelnen Ziviltechniker nach § 16. -/
 theorem gesellschaft_keine_verurteilung (v : Erloeschen.Verurteilung) (n : Bool) :
     erlischtNach16 (.verurteilung v n) = .nein ∧ erlischtNach16 .handlungsunfaehigkeit = .nein ∧
     erlischtNach16 .disziplinarverlust = .nein := ⟨rfl, rfl, rfl⟩

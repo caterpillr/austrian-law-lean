@@ -74,7 +74,7 @@ Rechtssatz (Ra 2021/11/0032 zu Auflagen; 97/16/0035 zu § 2 Abs 2 in einer alten
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 3, 2 Abs 6 bis 8 Oö. GVG 1994 | `cousin_nicht`, `ohne_bestaetigung_unterliegt`, `litD`
+-- Modultabelle: §§ 1 Abs 3, 2 Abs 6 bis 8 Oö. GVG 1994 | `cousin_nicht`, `zwei_geschwister_nicht`, `ausserhalb_frei`
 
 namespace AustrianLawLean.OoeGVG.Ausnahmen
 
@@ -109,43 +109,46 @@ structure Geltung where
 def ausserhalb (g : Geltung) : Bool :=
   g.eisenbahnbuch || g.vermessungBeurkundet || (g.bodenreform && g.agrarBestaetigt) || (g.foerderung && g.landesBestaetigt)
 
-/-- § 1 Abs 3: Unterliegt der Rechtserwerb dem Gesetz? `none` vor dem 28. Juli 2018.
+/-- § 1 Abs 3: Nimmt keine Ziffer des Abs 3 den Rechtserwerb aus dem Gesetz? `some true` heißt nur das: Ob der Erwerb zu den
+    in Abs 2 erfassten gehört (unter Lebenden, Z 1 bis 6), ist damit nicht geprüft. `none` vor dem 28. Juli 2018.
 
     @key p1/abs3 -/
-def unterliegt (stichtag : Datum) (g : Geltung) : Option Bool :=
+def nichtAusgenommen (stichtag : Datum) (g : Geltung) : Option Bool :=
   if Datum.lt stichtag paragraph1Ab then none else some (!ausserhalb g)
 
-/-- Bodenreform und Förderung nehmen den Erwerb ohne die Bestätigung nicht aus dem Gesetz. -/
-theorem ohne_bestaetigung_unterliegt (stichtag : Datum) (g : Geltung) (hs : Datum.lt stichtag paragraph1Ab = false)
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Bodenreform und Förderung nehmen den Erwerb ohne die Bestätigung nicht aus dem Gesetz. -/
+theorem ohne_bestaetigung_nicht_ausgenommen (stichtag : Datum) (g : Geltung) (hs : Datum.lt stichtag paragraph1Ab = false)
     (he : g.eisenbahnbuch = false) (hv : g.vermessungBeurkundet = false) (ha : g.agrarBestaetigt = false)
-    (hl : g.landesBestaetigt = false) : unterliegt stichtag g = some true := by
-  simp [unterliegt, hs, ausserhalb, he, hv, ha, hl]
+    (hl : g.landesBestaetigt = false) : nichtAusgenommen stichtag g = some true := by
+  simp [nichtAusgenommen, hs, ausserhalb, he, hv, ha, hl]
 
 /-- Die Ausnahme des § 1 Abs 3 geht jeder Prüfung nach § 4 vor: Erwerbe außerhalb brauchen keine Genehmigung nach
-    diesem Gesetz (`none`, wenn das Modell die Fassung nicht führt). Sonst entscheidet `OoeGVG.Genehmigung.ergebnis`. -/
+    diesem Gesetz (`none`, wenn das Modell die Fassung nicht führt). Sonst entscheidet `OoeGVG.Genehmigung.ergebnis`, das § 4 in
+    der Fassung bis 31. Dezember 2026 abbildet: ab dem 1. Jänner 2027 (LOO40027112) dann `none`. -/
 def ergebnis (stichtag : Datum) (g : Geltung) (e : Genehmigung.Erwerb) (w : Genehmigung.Wertungen) :
     Option Genehmigung.Ergebnis :=
-  (unterliegt stichtag g).map fun u => if u then Genehmigung.ergebnis e w else .frei
+  (nichtAusgenommen stichtag g).bind fun u =>
+    if u then (if Datum.lt stichtag ⟨2027, 1, 1⟩ then some (Genehmigung.ergebnis e w) else none) else some .frei
 
 /-- Ein Erwerb außerhalb des Gesetzes ist frei, gleich wie die Wertungen ausfallen. -/
 theorem ausserhalb_frei (stichtag : Datum) (g : Geltung) (e : Genehmigung.Erwerb) (w : Genehmigung.Wertungen)
     (hs : Datum.lt stichtag paragraph1Ab = false) (h : ausserhalb g = true) :
     ergebnis stichtag g e w = some .frei := by
-  simp [ergebnis, unterliegt, hs, h]
+  simp [ergebnis, nichtAusgenommen, hs, h]
 
 /-- Musterwerte für die Beispiele. -/
 def musterGeltung : Geltung :=
   { eisenbahnbuch := false, vermessungBeurkundet := false, bodenreform := false, agrarBestaetigt := false,
     foerderung := false, landesBestaetigt := false }
 
-example : unterliegt ⟨2026, 1, 1⟩ musterGeltung = some true
-    ∧ unterliegt ⟨2026, 1, 1⟩ { musterGeltung with eisenbahnbuch := true } = some false
-    ∧ unterliegt ⟨2026, 1, 1⟩ { musterGeltung with vermessungBeurkundet := true } = some false
-    ∧ unterliegt ⟨2026, 1, 1⟩ { musterGeltung with bodenreform := true } = some true
-    ∧ unterliegt ⟨2026, 1, 1⟩ { musterGeltung with bodenreform := true, agrarBestaetigt := true } = some false
-    ∧ unterliegt ⟨2026, 1, 1⟩ { musterGeltung with foerderung := true, landesBestaetigt := true } = some false
-    ∧ unterliegt ⟨2018, 7, 27⟩ musterGeltung = none
-    ∧ unterliegt ⟨2018, 7, 28⟩ musterGeltung = some true := by decide
+example : nichtAusgenommen ⟨2026, 1, 1⟩ musterGeltung = some true
+    ∧ nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with eisenbahnbuch := true } = some false
+    ∧ nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with vermessungBeurkundet := true } = some false
+    ∧ nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with bodenreform := true } = some true
+    ∧ nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with bodenreform := true, agrarBestaetigt := true } = some false
+    ∧ nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with foerderung := true, landesBestaetigt := true } = some false
+    ∧ nichtAusgenommen ⟨2018, 7, 27⟩ musterGeltung = none
+    ∧ nichtAusgenommen ⟨2018, 7, 28⟩ musterGeltung = some true := by decide
 
 example : ergebnis ⟨2026, 1, 1⟩ { musterGeltung with eisenbahnbuch := true }
     { art := .eigentum, landForstlich := true, freigebiet := false, anMiteigentuemer := false,
@@ -191,14 +194,14 @@ def naheAngehoerig (stichtag : Datum) (g : Grund) (partnerDavon : Bool) : Option
     | .wahlelternteil => .offen
     | .pflegeelternteil | .sonstige => .nein)
 
-/-- Cousins (vierter Grad) sind keine nahen Angehörigen, Onkel und Neffen (dritter Grad) schon, auch als Verschwägerte. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Cousins (vierter Grad) sind keine nahen Angehörigen, Onkel und Neffen (dritter Grad) schon, auch als Verschwägerte. -/
 theorem cousin_nicht (stichtag : Datum) (p : Bool) (hs : Datum.lt stichtag paragraph2Ab = false) :
     naheAngehoerig stichtag (.verwandtSeite 4) p = some .nein
     ∧ naheAngehoerig stichtag (.verwandtSeite 3) p = some .ja
     ∧ naheAngehoerig stichtag (.verschwaegertSeite 3) p = some .ja := by
   simp [naheAngehoerig, hs, Wertung.ofBool]
 
-/-- Partner eines Angehörigen zählen mit, Partner eines Partners (Stufe Z 1 „sowie deren“ gibt es nicht) nicht. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Partner eines Angehörigen zählen mit, Z 1 hat kein ‚sowie deren‘, der Partner eines Partners zählt nicht. -/
 theorem schwiegerkind_zaehlt (stichtag : Datum) (hs : Datum.lt stichtag paragraph2Ab = false) :
     naheAngehoerig stichtag .verwandtGerade true = some .ja
     ∧ naheAngehoerig stichtag .wahlStiefPflegekind true = some .ja
@@ -216,44 +219,46 @@ example : naheAngehoerig ⟨2021, 6, 30⟩ .partner false = none
 /-- § 4 Abs 1 lit d: Alle land- und forstwirtschaftlichen Grundstücke eines Betriebs gehen an einen nahen Angehörigen
     zu Alleineigentum oder an zwei nahe Angehörige zu Miteigentum, die untereinander Ehegatten, eingetragene Partner
     oder Lebensgefährten sind. `alleGrundstuecke`: alle Grundstücke des Betriebs werden übertragen. `gehoertDanachGanz`:
-    nach der Übertragung gehören sie zur Gänze den Erwerbenden (nicht etwa nur zur Hälfte). `erwerber` sind die
+    nach der Übertragung gehören sie zur Gänze den Erwerbenden (nicht etwa nur zur Hälfte). `eigentum`: es wird Eigentum
+    übertragen (lit d gilt nicht für die Verpachtung). Die Funktion hat keinen Stichtag und folgt der Fassung im Kopf. `erwerber` sind die
     Verhältnisse der Erwerbenden. Ohne Erwerber oder mit mehr als zweien ist die Ausnahme nicht erfüllt.
 
     @key p4/abs1/litd -/
-def litD (alleGrundstuecke gehoertDanachGanz untereinanderPaar : Bool) (erwerber : List Wertung) : Wertung :=
-  if !alleGrundstuecke || !gehoertDanachGanz then .nein
+def litD (eigentum alleGrundstuecke gehoertDanachGanz untereinanderPaar : Bool) (erwerber : List Wertung) : Wertung :=
+  if !eigentum || !alleGrundstuecke || !gehoertDanachGanz then .nein
   else match erwerber with
     | [a] => a
     | [a, b] => if untereinanderPaar then Wertung.und a b else .nein
     | _ => .nein
 
 /-- Zwei Kinder, die nicht miteinander verheiratet sind, fallen nicht unter lit d, auch wenn beide nahe Angehörige sind. -/
-theorem zwei_geschwister_nicht (alle ganz : Bool) (a b : Wertung) : litD alle ganz false [a, b] = .nein := by
+theorem zwei_geschwister_nicht (alle ganz : Bool) (a b : Wertung) : litD true alle ganz false [a, b] = .nein := by
   cases alle <;> cases ganz <;> simp [litD]
 
-/-- Wer nur einen Anteil überträgt, etwa den halben Hof, begründet weder Alleineigentum der Erwerbenden noch ihr
-    Miteigentum am Ganzen. -/
-theorem halber_hof_nicht (alle paar : Bool) (e : List Wertung) : litD alle false paar e = .nein := by
+/-- Gehören die Grundstücke den Erwerbenden nach der Übertragung nicht zur Gänze, ist lit d nicht erfüllt. -/
+theorem halber_hof_nicht (alle paar : Bool) (e : List Wertung) : litD true alle false paar e = .nein := by
   cases alle <;> simp [litD]
 
-example : litD true true false [.ja] = .ja ∧ litD true true true [.ja, .ja] = .ja
-    ∧ litD true true true [.ja, .nein] = .nein ∧ litD true true true [.ja, .offen] = .offen
-    ∧ litD false true false [.ja] = .nein ∧ litD true false false [.ja] = .nein ∧ litD true true true [] = .nein
-    ∧ litD true true true [.ja, .ja, .ja] = .nein := by decide
+example : litD true true true false [.ja] = .ja ∧ litD true true true true [.ja, .ja] = .ja
+    ∧ litD true true true true [.ja, .nein] = .nein ∧ litD true true true true [.ja, .offen] = .offen
+    ∧ litD true false true false [.ja] = .nein ∧ litD true true false false [.ja] = .nein ∧ litD true true true true [] = .nein
+    ∧ litD true true true true [.ja, .ja, .ja] = .nein := by decide
 
 /-! ## § 2 Abs 8: Lebensgefährten -/
 
 /-- § 2 Abs 8: mindestens drei Jahre in einer wirtschaftlich eheähnlichen Haushaltsgemeinschaft. Ob sie so eingerichtet
-    ist, ist eine Wertung; die drei Jahre werden gerechnet. `none` vor dem 1. Juli 2021.
+    ist, ist eine Wertung; die drei Jahre werden gerechnet. `ununterbrochen`: die Gemeinschaft besteht seit `beginn` ohne
+    Unterbrechung bis zum Stichtag. `none` vor dem 1. Juli 2021.
 
     @key p2/abs8 -/
-def lebensgefaehrten (beginn stichtag : Datum) (gleichEhe : Wertung) : Option Wertung :=
+def lebensgefaehrten (beginn stichtag : Datum) (ununterbrochen : Bool) (gleichEhe : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph2Ab then none
-  else some (if Datum.le (Datum.plusJahre beginn 3) stichtag then gleichEhe else .nein)
+  else some (if ununterbrochen && Datum.le (Datum.plusJahre beginn 3) stichtag then gleichEhe else .nein)
 
-example : lebensgefaehrten ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ .ja = some .ja
-    ∧ lebensgefaehrten ⟨2023, 3, 1⟩ ⟨2026, 2, 28⟩ .ja = some .nein
-    ∧ lebensgefaehrten ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ .offen = some .offen := by decide
+example : lebensgefaehrten ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ true .ja = some .ja
+    ∧ lebensgefaehrten ⟨2023, 3, 1⟩ ⟨2026, 2, 28⟩ true .ja = some .nein
+    ∧ lebensgefaehrten ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ true .offen = some .offen
+    ∧ lebensgefaehrten ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ false .ja = some .nein := by decide
 
 /-! ## § 2 Abs 6: Freizeitwohnsitz -/
 

@@ -21,8 +21,9 @@ open AustrianLawLean.KGVG.Ausnahmen
 /-- **Frage:** Braucht in Kärnten die Übergabe eines ganzen Bauernhofs an die Tochter eine Genehmigung der
     Grundverkehrskommission?
     **Antwort:** Nein (§ 8 Abs 2 lit f K-GVG 2002). Annahmen: Die Übertragung ist eine Übergabe, sie betrifft den Betrieb
-    als Ganzes, und außer der Tochter erwirbt niemand (ihr Ehemann dürfte miterwerben). Wer ausländisch ist, braucht zusätzlich die
-    Genehmigung nach dem 3. Abschnitt. -/
+    als Ganzes, und außer der Tochter erwirbt niemand (ihr Ehemann dürfte miterwerben). Für ausländische Personen gilt der 3. Abschnitt
+    gesondert; die Tochter nimmt dort aber § 13 Abs 2 lit c aus (Verwandte in gerader Linie). Stand der Fassung seit dem
+    12. Dezember 2020. -/
 theorem frage_ktn_hofuebergabe (w : AustrianLawLean.KGVG.Genehmigung.Wertungen) :
     ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz } w
       = some .frei :=
@@ -38,14 +39,16 @@ theorem frage_ktn_feld_ehefrau :
 
 /-- **Frage:** Ist in Kärnten die Übergabe des ganzen Hofs an den Stiefsohn genehmigungsfrei?
     **Antwort:** Nein, jedenfalls nicht nach § 8 Abs 2 lit f: Stiefkinder nennt das Gesetz nicht, und das
-    Landesverwaltungsgericht Kärnten hat eine Analogie abgelehnt (24. 2. 2025, KLVwG-S3-1707/8/2024). -/
+    Landesverwaltungsgericht Kärnten hat eine Analogie abgelehnt (24. 2. 2025, KLVwG-S3-1707/8/2024). Fassung seit dem
+    12. Dezember 2020. -/
 theorem frage_ktn_stiefsohn :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .sonstige, gegenstand := .betriebGanz } = .nein :=
   stiefsohn_nicht_frei _
 
 /-- **Frage:** Ist in Kärnten die Übergabe des Hofs vom Neffen an den Onkel genehmigungsfrei?
     **Antwort:** Offen: § 8 Abs 2 lit f nennt Verträge „mit … Nichten und Neffen“; ob auch der umgekehrte Weg
-    erfasst ist, sagt der Wortlaut nicht klar. -/
+    erfasst ist, sagt der Wortlaut nicht klar. Fassung seit dem 12. Dezember 2020 (davor waren Nichten und Neffen nicht
+    genannt). -/
 theorem frage_ktn_an_onkel :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .onkelOderTante, gegenstand := .betriebGanz } = .offen := by
   decide
@@ -56,7 +59,7 @@ section Oberoesterreich
 
 open AustrianLawLean.OoeGVG.Ausnahmen
 
-/-- **Frage:** Ist in Oberösterreich ein Cousin ein „naher Angehöriger“?
+/-- **Frage:** Ist in Oberösterreich ein Cousin ein ‚naher Angehöriger‘?
     **Antwort:** Nein: § 2 Abs 7 Z 2 reicht in der Seitenlinie nur bis zum dritten Grad, Cousins sind im vierten. -/
 theorem frage_ooe_cousin : naheAngehoerig ⟨2026, 1, 1⟩ (.verwandtSeite 4) false = some .nein :=
   (cousin_nicht _ false (by decide)).1
@@ -69,7 +72,7 @@ theorem frage_ooe_schwiegertochter : naheAngehoerig ⟨2026, 1, 1⟩ .verwandtGe
 /-- **Frage:** Gilt das Oö. Grundverkehrsgesetz für ein Grundstück, das im Eisenbahnbuch steht?
     **Antwort:** Nein (§ 1 Abs 3 Z 1). -/
 theorem frage_ooe_eisenbahnbuch :
-    unterliegt ⟨2026, 1, 1⟩ { musterGeltung with eisenbahnbuch := true } = some false := by decide
+    nichtAusgenommen ⟨2026, 1, 1⟩ { musterGeltung with eisenbahnbuch := true } = some false := by decide
 
 /-- **Frage:** Entsteht in Oberösterreich ein Freizeitwohnsitz, wenn jemand den ganzen Sommer in einem Wohnwagen auf
     einem bewilligten Campingplatz verbringt?

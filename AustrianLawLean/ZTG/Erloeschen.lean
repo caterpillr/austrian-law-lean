@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Erlöschen, Aberkennung und Ruhen der Befugnis (§ 16 ZTG 2019)
@@ -42,7 +43,7 @@ kommt die Verjährung nicht vor. Die übrigen 29 sind nicht gelesen. Die Modelle
 * **Konkurs erst nach einem Jahr (`konkurs_im_ersten_jahr_offen`, `konkurs_plan_rettet`):** Solange das Jahr läuft und kein Plan
   bestätigt ist, lässt das Modell das Erlöschen offen; ein innerhalb des Jahres bestätigter Plan verhindert es, ein später
   bestätigter nicht.
-* **Ruhen erlaubt Wettbewerbe (`ruhen_wettbewerb`):** Mit ruhender Befugnis ist die Teilnahme an einem Architekturwettbewerb
+* **Ruhen erlaubt Wettbewerbe:** Mit ruhender Befugnis ist die Teilnahme an einem Architekturwettbewerb
   zulässig, Leistungen und Urkunden nicht.
 
 **Annahmen (Lesarten):** (1) Die Jahresfrist des Abs 1 Z 4 läuft ab der Konkurseröffnung; der Jahrestag gehört noch dazu. (2) Das
@@ -51,15 +52,20 @@ ob es rückwirkt, daher `offen` während des Laufs. (3) Die Nachsicht („es sei
 steht nach der letzten Fallgruppe der Z 2; ob sie auch die übrigen erfasst, ist offen. (4) Ob ein Erfordernis bei der Verleihung fehlte (Abs 2 Z 1) und ob
 die Ausübung Mängel zeigt (Z 2), ist eine Eingabe.
 
+**COVID-19 (§ 119):** § 119 ermächtigte für die Jahre 2020 bis 2022 dazu, durch Verordnung Fristen zu hemmen. Ob eine Verordnung
+erging, ist nicht geprüft; die Antworten dieses Moduls nehmen für diesen Zeitraum an, dass keine die Frist gehemmt hat (die
+Unterbrechung des Frühjahrs 2020 bei § 94 Abs 4 steht in `Disziplinar` gesondert).
+
 ## Nicht modelliert
 
 * § 16 Abs 3 bis 5 (Feststellungsbescheid, Kenntnisbringung, Verlautbarung) und § 17 (Mitteilung der Strafgerichte).
+* § 86 Abs 4 (mit Ruhen oder Erlöschen enden die Kammerfunktionen).
 * § 16 Abs 9 (Wiederaufnahme vorher schriftlich anzeigen): ohne genannte Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 ZTG 2019 (Erlöschen, Aberkennung, Ruhen, Verzicht) | `verzicht_nie_vor_einlangen`, `konkurs_im_ersten_jahr_offen`, `konkurs_plan_rettet`, `ruhen_wettbewerb`, `aberkennung_gdw`
+-- Modultabelle: § 16 ZTG 2019 (Erlöschen, Aberkennung, Ruhen, Verzicht) | `verzicht_nie_vor_einlangen`, `konkurs_im_ersten_jahr_offen`, `konkurs_plan_rettet`, `aberkennung_gdw`
 
 namespace AustrianLawLean.ZTG.Erloeschen
 
@@ -112,7 +118,7 @@ inductive Verurteilung where
   | sonstige (vorsatz : Bool) (freiheitsstrafeMonate : Nat)
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 Z 2 ohne die Nachsicht: Fällt die rechtskräftige Verurteilung unter eine Fallgruppe? „Mehr als einjährig“ heißt
+/-- § 16 Abs 1 Z 2 ohne die Nachsicht: Fällt die rechtskräftige Verurteilung unter eine Fallgruppe? ‚Mehr als einjährig‘ heißt
     mehr als zwölf Monate. -/
 def Verurteilung.erfasst : Verurteilung → Bool
   | .bereicherungsvorsatz => true
@@ -146,14 +152,17 @@ theorem verurteilung_nachsicht :
 
 /-- § 16 Abs 1 Z 4: Konkurseröffnung am Tag `eroeffnet`; `planBestaetigt`: Tag der Bestätigung eines Sanierungs- oder
     Zahlungsplans, falls es eine gibt. Ist die Befugnis am Tag `heute` erloschen? Bei Eröffnung vor dem 1. Juli 2019 `offen`
-    (altes Recht, § 117 Abs 11). -/
+    (altes Recht, § 117 Abs 11). Welcher Tag als Bestätigung zählt (Beschluss oder Rechtskraft), sagt die Eingabe. Fällt der
+    Jahrestag auf einen freien Tag und wird am nächsten Werktag bestätigt, ist offen, ob das noch innerhalb des Jahres liegt. -/
 def erlischtDurchKonkurs (eroeffnet : Datum) (planBestaetigt : Option Datum) (heute : Datum) : Wertung :=
   let jahrestag := Datum.plusJahre eroeffnet 1
   if Datum.lt eroeffnet ⟨2019, 7, 1⟩ then .offen else
   match planBestaetigt with
   | some p =>
-      if Datum.le p jahrestag then .nein
-      else if Datum.lt jahrestag heute then .ja else .offen
+      match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung jahrestag p with
+      | .ja => .nein
+      | .offen => .offen
+      | .nein => if Datum.lt jahrestag heute then .ja else .offen
   | none => if Datum.lt jahrestag heute then .ja else .offen
 
 /-- Bis einschließlich Jahrestag ohne Plan offen, ab dem Tag danach erloschen. -/
@@ -250,7 +259,7 @@ def imRuhenZulaessig : Taetigkeit → Bool
   | .leistung => false
   | .wettbewerb => true
 
-/-- Nur der Wettbewerb. -/
+/-- Ausgewiesen (entfaltet die Definition): Nur der Wettbewerb. -/
 theorem ruhen_wettbewerb (t : Taetigkeit) : imRuhenZulaessig t = true ↔ t = .wettbewerb := by
   cases t <;> simp [imRuhenZulaessig]
 

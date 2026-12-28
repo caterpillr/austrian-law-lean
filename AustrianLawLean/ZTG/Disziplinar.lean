@@ -39,18 +39,22 @@ kommt die Verjährung nicht vor. Die übrigen 29 sind nicht gelesen. Die Modelle
 
 ## Befunde
 
-* **Zwei Fristen nebeneinander (`verfolgbar_gdw`):** Verfolgbar ist nur, wer innerhalb eines Jahres ab Vorlage der Anzeige ein
-  eingeleitetes Verfahren hat; ein Erkenntnis ist nach fünf Jahren ab Ende des Vergehens ausgeschlossen, auch bei rechtzeitiger
+* **Zwei Fristen nebeneinander (`verfolgbar_gdw`):** Nicht mehr verfolgbar ist, gegen wen nicht innerhalb eines Jahres ab Vorlage der Anzeige ein
+  Verfahren eingeleitet wird; ein Erkenntnis ist nach fünf Jahren ab Ende des Vergehens ausgeschlossen, auch bei rechtzeitiger
   Einleitung.
 * **Bedingte Nachsicht nur bei zwei Strafen (`nachsicht_nur_geld_und_untersagung`):** Probezeit gibt es nur für Geldstrafe und
   Untersagung (ob sie gewährt wird, ist offen), nicht für Verweis, Wahlrechtsentzug oder Verlust.
-* **Höchstmaße (`hoechstmasse`):** 18 150 €, fünf Jahre Wahlrechtsentzug, drei Jahre Untersagung.
+* **Höchstmaße:** 18 150 €, fünf Jahre Wahlrechtsentzug, drei Jahre Untersagung.
 
 **Annahmen (Lesarten):** (1) Fristen nach Jahren, Wochen und Tagen werden kalendarisch gerechnet; ob das Ende an einem freien Tag
 auf den nächsten Werktag rückt, ist offen (§ 33 Abs 2 AVG oder keine Verschiebung). (2) Das Erkenntnis darf am fünften Jahrestag
 noch gefällt werden, am Tag danach nicht. (3) Ob Disziplinarstrafen kombinierbar sind, die § 95 Abs 2 nicht nennt, ist offen.
 (4) Ob die COVID-19-Fristenunterbrechung des Frühjahrs 2020 die Fristen des § 94 Abs 4 verlängert hat, ist offen. (5) Verjährung
 der Verwaltungsübertretungen nach § 31 VStG ist nicht modelliert.
+
+**COVID-19 (§ 119):** § 119 ermächtigte für die Jahre 2020 bis 2022 dazu, durch Verordnung Fristen zu hemmen (§ 94 ist in der
+gelesenen Fassung nicht genannt). Ob eine Verordnung erging, ist nicht geprüft; die Fristen der §§ 97 und 108 nehmen an, dass
+keine sie gehemmt hat.
 
 ## Nicht modelliert
 
@@ -61,7 +65,7 @@ der Verwaltungsübertretungen nach § 31 VStG ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36, 74, 94, 95, 97, 105, 108, 110 ZTG 2019 (Geldstrafen, Disziplinarstrafen, Verfolgungsverjährung, Ladung) | `verfolgbar_gdw`, `nachsicht_nur_geld_und_untersagung`, `strafe_ueber_hoechstmass_nie`, `hoechstmasse`, `kosten_schuldspruch`
+-- Modultabelle: §§ 36, 74, 94, 95, 97, 105, 108, 110 ZTG 2019 (Geldstrafen, Disziplinarstrafen, Verfolgungsverjährung, Ladung) | `verfolgbar_gdw`, `nachsicht_nur_geld_und_untersagung`, `strafe_ueber_hoechstmass_nie`
 
 namespace AustrianLawLean.ZTG.Disziplinar
 
@@ -95,7 +99,8 @@ def hoechststrafeCent : Uebertretung → Nat
   | .kammerbezeichnung => 726000
   | _ => 1400000
 
-/-- § 74 Satz 2: Ersatzfreiheitsstrafe höchstens 14 Tage; für § 36 nennt das ZTG keine (`none`). -/
+/-- § 74 Satz 2: Ersatzfreiheitsstrafe höchstens 14 Tage; für § 36 nennt das ZTG keine (`none`: nicht geregelt in diesem Gesetz,
+    nicht „unbegrenzt“; ob § 16 VStG gilt, ist nicht modelliert). -/
 def ersatzfreiheitHoechstTage : Uebertretung → Option Nat
   | .kammerbezeichnung => some 14
   | _ => none
@@ -138,7 +143,7 @@ def Strafe.imRahmen : Strafe → Bool
   | .untersagung m => decide (m ≤ 36)
   | .verlust => true
 
-/-- Die Grenzen auf beiden Seiten. -/
+/-- Ausgewiesen (entfaltet die Definition): die Grenzen auf beiden Seiten. -/
 theorem hoechstmasse :
     (Strafe.geld 1815000).imRahmen = true ∧ (Strafe.geld 1815001).imRahmen = false ∧
     (Strafe.wahlrecht 60).imRahmen = true ∧ (Strafe.wahlrecht 61).imRahmen = false ∧
@@ -262,7 +267,8 @@ theorem ablehnung_grenzen :
     ablehnungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 12⟩ = .ja ∧ ablehnungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 13⟩ = .nein := by
   decide +kernel
 
-/-- § 105 Abs 1: Die Ladung erfolgt mindestens zwei Wochen vor der mündlichen Verhandlung. -/
+/-- § 105 Abs 1: Die Ladung erfolgt mindestens zwei Wochen vor der mündlichen Verhandlung. Lesart: ein Mindestabstand, der
+    an freien Tagen nicht verschoben wird; `ladung` ist der Tag, an dem geladen wird. -/
 def ladungRechtzeitig (ladung termin : Datum) : Bool := Datum.le (Datum.plusTage ladung 14) termin
 
 /-- Vierzehn Tage genügen, dreizehn nicht. -/
@@ -315,7 +321,7 @@ def kostentraegerAm (einleitung : Datum) (schuldspruch : Bool) : Option Kostentr
 
 example : kostentraegerAm ⟨2019, 6, 30⟩ true = none ∧ kostentraegerAm ⟨2019, 7, 1⟩ true = some .verurteilter := by decide
 
-/-- Nur der Schuldspruch belastet den Verurteilten; Einstellung und Freispruch trägt die Länderkammer. -/
+/-- Ausgewiesen (entfaltet die Definition): Nur der Schuldspruch belastet den Verurteilten; Einstellung und Freispruch trägt die Länderkammer. -/
 theorem kosten_schuldspruch : kostentraeger true = .verurteilter ∧ kostentraeger false = .laenderkammer := by decide
 
 end AustrianLawLean.ZTG.Disziplinar

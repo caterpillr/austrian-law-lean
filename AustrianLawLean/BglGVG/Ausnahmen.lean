@@ -35,8 +35,8 @@ Frühere Fassungen sind nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor 
 
 * LVwG Burgenland 17. 1. 2022, E 124/10/2021.004/006, Rechtssatz 1 (ECLI:AT:LVWGBU:2022:E.124.10.2021.004.006): Eine
   Wiese nur zu pflegen, damit sie nicht verholzt, ist keine landwirtschaftliche Nutzung, wenn weder pflanzliche
-  Erzeugnisse gewonnen werden noch die Wiese einem Betrieb als Weide dient. Ein solches Grundstück ist mit
-  `Nutzung.andere` anzugeben. Der Entscheidungstext ist nicht gelesen.
+  Erzeugnisse gewonnen werden noch die Wiese einem Betrieb als Weide dient. Die bloße Pflege ist also keine Nutzung;
+  ob die Bewirtschaftung nur ausgesetzt ist (§ 2 Abs 2 Satz 3), ist damit nicht entschieden. Der Entscheidungstext ist nicht gelesen.
 
 Abgefragt am 28. 12. 2026: ‚GVG Bgld 2007 §1‘ und ‚§2‘: VwGH kein Treffer; LVwG zu § 2 die genannte Entscheidung; LVwG zu
 § 1 und OGH nicht abgefragt.
@@ -66,7 +66,7 @@ Abgefragt am 28. 12. 2026: ‚GVG Bgld 2007 §1‘ und ‚§2‘: VwGH kein Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `hof_ist_landwirtschaft`, `erfasst`
+-- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `hof_ist_landwirtschaft`, `ausgenommene_arten`
 
 namespace AustrianLawLean.BglGVG.Ausnahmen
 
@@ -114,7 +114,7 @@ theorem nie_beides (g : Grundstueck) : ¬(landForst g = true ∧ baugrundstueck 
   simp only [landForst, baugrundstueck]
   cases g.bauland <;> cases g.wohnbebaut <;> cases (g.nutzung != .andere) <;> simp
 
-/-- Ein bewohnbarer Hof außerhalb des Baulands bleibt land- und forstwirtschaftlich, solange er so genutzt wird. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Ein bewohnbarer Hof außerhalb des Baulands bleibt land- und forstwirtschaftlich, solange er so genutzt wird. -/
 theorem hof_ist_landwirtschaft (g : Grundstueck) (hb : g.bauland = false) (hn : g.nutzung = .imBetrieb) :
     landForst g = true ∧ baugrundstueck g = false := by
   have h : landForst g = true := by
@@ -122,7 +122,7 @@ theorem hof_ist_landwirtschaft (g : Grundstueck) (hb : g.bauland = false) (hn : 
     simp [landForst, hb, hn, e]
   exact ⟨h, by simp [baugrundstueck, h, hb]⟩
 
-/-- § 1 Abs 2 und 3: Unterliegt der Verkehr mit dem Grundstück dem Gesetz? `auslaendisch`: ausländische Staatsangehörige
+/-- § 1 Abs 2 und 3: Unterliegt der Verkehr mit dem Grundstück dem Gesetz? `auslaendisch`: nicht gleichgestellte (§ 3) ausländische Staatsangehörige
     erwerben Rechte. `none` vor dem 1. Jänner 2014.
 
     @key p1/abs2
@@ -139,7 +139,7 @@ theorem eisenbahn_nie (stichtag : Datum) (g : Grundstueck) (a : Bool) (hs : Datu
     (h : g.eisenbahnbuch = true) : unterliegt stichtag g a = some .nein := by
   simp [unterliegt, hs, h]
 
-/-- Land- und forstwirtschaftliche Grundstücke und Baugrundstücke außerhalb des Eisenbahnbuchs sind immer erfasst. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Land- und forstwirtschaftliche Grundstücke und Baugrundstücke außerhalb des Eisenbahnbuchs sind immer erfasst. -/
 theorem erfasst (stichtag : Datum) (g : Grundstueck) (a : Bool) (hs : Datum.lt stichtag abFassung = false)
     (h : g.eisenbahnbuch = false) (hk : (landForst g || baugrundstueck g) = true) :
     unterliegt stichtag g a = some .ja := by

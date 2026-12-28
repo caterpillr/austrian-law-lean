@@ -48,12 +48,13 @@ bleibt ein Bruch.
 ## Nicht modelliert
 
 * § 91 Abs 1, 2, 4 bis 6 (Umlagen der Länderkammern, Eintreibung, Rückstandsausweis).
+* § 117 Abs 13 zu Sonderzahlungen (ob für sie die Stufen getrennt oder gemeinsam mit dem laufenden Genuss gelten).
 * § 117 Abs 13 Satz 1 im Übrigen (wer Bezugsberechtigter ist, Einbehalt durch die auszahlende Stelle).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 117 ZTG 2019 (Bundeskammerumlage, Pensionssicherungsbeitrag) | `beitrag_stetig`, `beitrag_monoton`, `beitrag_hoechstens_viertel`, `gewicht_ruhend_halb`
+-- Modultabelle: §§ 91, 117 ZTG 2019 (Bundeskammerumlage, Pensionssicherungsbeitrag) | `beitrag_stetig`, `beitrag_monoton`, `beitrag_hoechstens_viertel`
 
 namespace AustrianLawLean.ZTG.Kammer
 
@@ -67,7 +68,7 @@ def giltAm (stichtag : Datum) : Bool := !Datum.lt stichtag ⟨2019, 7, 1⟩
 /-- § 91 Abs 3: Gewicht in halben Mitgliedern: ausübende zählen zwei, ruhende eines. -/
 def gewicht (ausuebend ruhend : Nat) : Nat := 2 * ausuebend + ruhend
 
-/-- Ein ruhendes Mitglied zählt halb so viel wie ein ausübendes. -/
+/-- Ausgewiesen (entfaltet die Definition): Ein ruhendes Mitglied zählt halb so viel wie ein ausübendes. -/
 theorem gewicht_ruhend_halb : gewicht 1 0 = 2 * gewicht 0 1 := by decide
 
 /-- Anteil einer Länderkammer als Zähler und Nenner: Kosten mal eigenes Gewicht, geteilt durch die Summe. -/
@@ -77,12 +78,13 @@ def anteil (kostenCent eigenes summe : Nat) : Rat := (kostenCent * eigenes : Nat
 theorem anteil_beispiel : anteil 10000000 (gewicht 70 10) (gewicht 70 10 + gewicht 20 10) = 7500000 := by decide +kernel
 
 /-- `anteil` für eine am `stichtag` vorgeschriebene Umlage. Bis zur Konstituierung der neuen Organe (`konstituiert = false`) handeln
-    die Kammern nach dem ZTKG (§ 117 Abs 9): `none`. Den Tag der Konstituierung nennt das Gesetz nicht. -/
+    die Kammern nach dem ZTKG (§ 117 Abs 9): `none`, ebenso bei unmöglichen Gewichten. Den Tag der Konstituierung nennt das Gesetz nicht. -/
 def anteilAm (stichtag : Datum) (konstituiert : Bool) (kostenCent eigenes summe : Nat) : Option Rat :=
-  if giltAm stichtag && konstituiert then some (anteil kostenCent eigenes summe) else none
+  if giltAm stichtag && konstituiert && decide (0 < summe ∧ eigenes ≤ summe) then some (anteil kostenCent eigenes summe) else none
 
 example : anteilAm ⟨2019, 6, 30⟩ true 100 1 2 = none ∧ anteilAm ⟨2019, 7, 1⟩ false 100 1 2 = none ∧
-    anteilAm ⟨2019, 7, 1⟩ true 100 1 2 = some 50 := by decide +kernel
+    anteilAm ⟨2019, 7, 1⟩ true 100 1 2 = some 50 ∧ anteilAm ⟨2019, 7, 1⟩ true 100 3 2 = none ∧
+    anteilAm ⟨2019, 7, 1⟩ true 100 0 0 = none := by decide +kernel
 
 /-! ## Pensionssicherungsbeitrag (§ 117 Abs 13) -/
 

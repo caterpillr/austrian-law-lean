@@ -59,7 +59,7 @@ Niederösterreich zwei Entscheidungen, eine zu § 5 Abs 1 Z 5 (LVwG-AV-868/001-2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `ausnahme_macht_frei`, `ausnahme_auch_bei_umgehung`
+-- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `ausnahme_auch_bei_umgehung`, `teilung_nur_eigentum`
 
 namespace AustrianLawLean.NoeGVG.Ausnahmen
 
@@ -127,7 +127,7 @@ structure Objekt where
   lufGrundstueck : Bool
   /-- § 2 Z 1: Wohngebäude oder Wirtschaftsbauwerk (oder Teil), das dem land- und forstwirtschaftlichen Betrieb dient. -/
   betriebsgebaeude : Bool
-  /-- § 2 Z 2: eine ausländische Person erwirbt. -/
+  /-- § 2 Z 2: eine ausländische Person erwirbt, die nicht nach § 15 gleichgestellt ist (etwa nach Unionsrecht). -/
   auslaendisch : Bool
   deriving Repr
 
@@ -138,7 +138,8 @@ structure Objekt where
     @key p2/z2 -/
 def giltFuer (o : Objekt) : Bool := o.lufGrundstueck || o.betriebsgebaeude || o.auslaendisch
 
-/-- Ausländische Personen sind mit jedem Grundstück und jeder Wohnung erfasst. -/
+/-- Nicht gleichgestellte ausländische Personen (§ 15) sind mit jedem Grundstück und jeder Wohnung erfasst (ausgewiesen:
+    folgt aus der Definition). -/
 theorem auslaender_immer (o : Objekt) (h : o.auslaendisch = true) : giltFuer o = true := by
   simp [giltFuer, h]
 
@@ -170,7 +171,7 @@ def ergebnis (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (
   if Datum.lt stichtag abFassung then none
   else some (if weitereAusnahme r.art z then .frei else Genehmigung.ergebnis r w)
 
-/-- Steht eine der Ausnahmen fest, sind die Wertungen des § 6 ohne Bedeutung. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Steht eine der Ausnahmen fest, sind die Wertungen des § 6 ohne Bedeutung. -/
 theorem ausnahme_macht_frei (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (w : Genehmigung.Wertungen)
     (hs : Datum.lt stichtag abFassung = false) (h : weitereAusnahme r.art z = true) :
     ergebnis stichtag r z w = some .frei := by
@@ -213,7 +214,7 @@ example : weitereAusnahme .eigentum { liegenschaftsteilung := true, nurDienstbar
 def anderesGeschaeftPflichtig (lufGrundstueck ausgenommen : Bool) (selberZweck : Wertung) : Wertung :=
   if !lufGrundstueck || ausgenommen then .nein else selberZweck
 
-/-- Eine feststehende Ausnahme befreit auch dann, wenn der Zweck noch offen ist. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Eine feststehende Ausnahme befreit auch dann, wenn der Zweck noch offen ist. -/
 theorem ausnahme_auch_bei_umgehung (l : Bool) (z : Wertung) : anderesGeschaeftPflichtig l true z = .nein := by
   cases l <;> rfl
 

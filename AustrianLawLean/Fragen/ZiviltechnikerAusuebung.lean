@@ -26,7 +26,7 @@ theorem frage_angestellt_baukonzern :
     darfAusueben { musterLage with dienst := .privat true true } = .ja := by decide
 
 open AustrianLawLean.ZTG.Ausuebung in
-/-- **Frage:** Ich unterrichte an einer HTL und habe eine Befugnis. Darf ich sie ausüben? **Antwort:** Ja, das Dienstverhältnis
+/-- **Frage:** Ich unterrichte an einer öffentlichen HTL und habe eine Befugnis. Darf ich sie ausüben? **Antwort:** Ja, das Dienstverhältnis
     als Lehrerin oder Lehrer hindert nicht (§ 12 Abs 6 ZTG). Ein Gewerbe mit überschneidender Tätigkeit wäre aber auch für
     Lehrpersonen unvereinbar (Abs 7). -/
 theorem frage_htl_lehrer :
@@ -60,8 +60,8 @@ theorem frage_haelfte_haelfte :
 
 open AustrianLawLean.ZTG.Gesellschaft in
 /-- **Frage:** Kann unsere Ziviltechniker-GmbH einer Mitarbeiterin Prokura erteilen? **Antwort:** Nein, in der
-    Ziviltechnikergesellschaft kann Prokura nicht wirksam erteilt werden und gibt keine Vertretungsmacht (§ 29 Abs 6 ZTG, seit 28. Juli 2021). -/
-theorem frage_prokura : vertretungsmacht ⟨2026, 12, 28⟩ false true = some false := by decide
+    Ziviltechnikergesellschaft kann die Prokura nicht wirksam erteilt werden (§ 29 Abs 6 ZTG, hier ab 28. Juli 2021). -/
+theorem frage_prokura : prokuraWirksam ⟨2026, 12, 28⟩ = some false := by decide
 
 open AustrianLawLean.ZTG.Disziplinar in
 /-- **Frage:** Ein Disziplinarvergehen ist am 10. März 2021 beendet worden, das Verfahren läuft seit 2025. Kann am 11. März 2026

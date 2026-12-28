@@ -62,6 +62,10 @@ sowie Wahlkinder‘); diese Fassung ist nicht modelliert.
 * Die Gütergemeinschaft der lit e Z 1 heißt „nach § 1217 ABGB“; Lit d Z 1 nennt die eheliche Gütergemeinschaft. Beide
   sind eine Eingabe (`Gegenstand.gemeinschaft`).
 
+* Lit g: Der Text verlangt ein Geschäft „durch Miteigentümer“; die Eingabe `miteigentum` meint ein Geschäft unter Miteigentümern,
+  nicht den gemeinsamen Verkauf an Dritte.
+* Lit h: ‚Überlassung‘ wird weit gelesen und erfasst auch die Pacht.
+
 ## Nicht modelliert
 
 * Ob ein Betrieb „als Ganzes“ übergeben wird und ob ein Vertrag ein bäuerlicher Übergabsvertrag ist: Eingaben.
@@ -71,7 +75,7 @@ sowie Wahlkinder‘); diese Fassung ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2 K-GVG 2002 (Familie, Miteigentum, Ausgedinge) | `feld_zwischen_ehegatten`, `ausnahme_macht_frei`
+-- Modultabelle: § 8 Abs 2 K-GVG 2002 (Familie, Miteigentum, Ausgedinge) | `feld_zwischen_ehegatten`, `verwandte_nur_ganzer_betrieb`
 
 namespace AustrianLawLean.KGVG.Ausnahmen
 
@@ -198,7 +202,7 @@ def verwandtenAusnahme (art : Art) (z : Zusatz) : Wertung :=
 def familienAusnahme (art : Art) (z : Zusatz) : Wertung :=
   match z.erwerberin with
   | .ehegatte | .eingetragenerPartner =>
-    Wertung.und (paarAusnahme art z) (Wertung.ofBool (z.miterwerb == .niemand || z.miterwerb == .partnerDerPerson))
+    Wertung.und (paarAusnahme art z) (Wertung.ofBool (z.miterwerb == .niemand))
   | _ => verwandtenAusnahme art z
 
 /-- § 8 Abs 2 lit a zweiter Fall, g, h und i: Ausnahmen, die nicht an der Verwandtschaft hängen.
@@ -225,7 +229,7 @@ def ergebnis (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertunge
     | .nein => Genehmigung.ergebnis r w
     | .offen => if Genehmigung.ergebnis r w = .frei then .frei else .offen
 
-/-- Steht eine Ausnahme fest, ist der Vertrag frei, gleich wie die Wertungen des § 10 ausfallen. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Steht eine Ausnahme fest, ist der Vertrag frei, gleich wie die Wertungen des § 10 ausfallen. -/
 theorem ausnahme_macht_frei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertungen)
     (h : genehmigungsfrei stichtag r z = some .ja) : ergebnis stichtag r z w = some .frei := by
   simp [ergebnis, h]
@@ -239,7 +243,7 @@ theorem frei_bleibt_frei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (
   simp only [hs, Bool.false_eq_true, ite_false, Option.map_some, h]
   cases Wertung.oder (Wertung.ofBool (ausnahmeFestgestellt r || sachAusnahme r.art z)) (familienAusnahme r.art z) <;> rfl
 
-/-- Ein einzelnes Feld zwischen Ehegatten oder eingetragenen Partnern ist bei keiner Vertragsart nach lit d oder e frei. -/
+/-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Ein einzelnes Feld zwischen Ehegatten oder eingetragenen Partnern ist bei keiner Vertragsart nach lit d oder e frei. -/
 theorem feld_zwischen_ehegatten (art : Art) (z : Zusatz) (hg : z.gegenstand = .einzelnes)
     (he : z.erwerberin = .ehegatte ∨ z.erwerberin = .eingetragenerPartner) : familienAusnahme art z = .nein := by
   unfold familienAusnahme paarAusnahme
@@ -268,7 +272,7 @@ theorem verwandte_nur_ganzer_betrieb (art : Art) (z : Zusatz) (hg : z.gegenstand
 theorem fremder_miterwerb (art : Art) (z : Zusatz) (h : z.miterwerb = .andere) :     familienAusnahme art z = .nein := by
   have hk : ∀ e, kreis e .andere = .nein := fun e => by cases e <;> decide
   have hu : ∀ w : Wertung, Wertung.und w .nein = .nein := fun w => by cases w <;> rfl
-  have hb : (Miterwerb.andere == Miterwerb.niemand || Miterwerb.andere == Miterwerb.partnerDerPerson) = false := by decide
+  have hb : (Miterwerb.andere == Miterwerb.niemand) = false := by decide
   unfold familienAusnahme verwandtenAusnahme
   rw [h, hk, hb]
   split <;> first

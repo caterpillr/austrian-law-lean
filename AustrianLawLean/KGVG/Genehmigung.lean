@@ -77,7 +77,7 @@ Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das
 Inzwischen abgebildet, auch wenn unten noch genannt: `KGVG.Erwerber` (§§ 3, 5, 5a, § 10 Abs 4).
 
 * § 8 Abs 2 lit a zweiter Fall und lit d bis i (Dienstbarkeiten, Ehegatten, Partner, Verwandte, Miteigentum, Ausgedinge,
-  Enteignung) stehen in `KGVG.Ausnahmen`; `ergebnis` hier kennt sie nicht und kann dort „genehmigungspflichtig“ sagen,
+  Enteignung) stehen in `KGVG.Ausnahmen`; `ergebnis` hier kennt sie nicht und kann dort `.versagen` oder `.offen` sagen,
   wo das Gesetz befreit.
 * § 8 Abs 2 lit a erster Fall und lit b (Agrarverfahren, Liegenschaftsteilungsgesetz): nur als Eingabe-Tatsachen, ohne
   Prüfung ihrer Voraussetzungen.
