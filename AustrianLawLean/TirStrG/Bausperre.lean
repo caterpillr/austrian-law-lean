@@ -85,6 +85,8 @@ inductive Antragsteller where
 structure Antrag where
   strasse : Strasse
   antragsteller : Antragsteller
+  /-- Abs 2: Es ist ein Neubau geplant (kein Ausbau); zählt nur für den Antrag der Gemeinde. -/
+  neubau : Bool
   /-- lit a: Mit dem Baubeginn ist in absehbarer Zeit zu rechnen. -/
   baubeginnAbsehbar : Wertung
   /-- lit b: Die Freihaltung ist schon durch Flächenwidmungs- oder Bebauungsplan oder eine Bausperre des TROG gesichert. -/
@@ -92,10 +94,10 @@ structure Antrag where
   /-- lit b: Es ist anzunehmen, dass Anlagen errichtet werden, die den Bau erheblich erschweren oder wesentlich verteuern. -/
   erschwerendeAnlagenAnzunehmen : Wertung
 
-/-- Darf dieser Antragsteller den Antrag stellen? Die Gemeinde nur bei der Interessentenstraße ohne Interessentschaft (Abs 2). -/
-def antragsberechtigt (s : Strasse) : Antragsteller → Bool
+/-- Darf dieser Antragsteller den Antrag stellen? Die Gemeinde nur beim geplanten Neubau einer Interessentenstraße ohne Interessentschaft (Abs 2). -/
+def antragsberechtigt (s : Strasse) (neubau : Bool) : Antragsteller → Bool
   | .strassenverwalter => true
-  | .gemeinde => s == .interessentenstrasse false
+  | .gemeinde => s == .interessentenstrasse false && neubau
   | .sonstige => false
 
 /-- Gilt § 60 für die Straße überhaupt (Abs 9)? -/
@@ -109,18 +111,18 @@ def erfasst : Strasse → Bool
     @key 20000250/p60/abs2
     @key 20000250/p60/abs9 -/
 def zuVerordnen (a : Antrag) : Wertung :=
-  if !erfasst a.strasse || !antragsberechtigt a.strasse a.antragsteller || a.freihaltungGesichert then nein
+  if !erfasst a.strasse || !antragsberechtigt a.strasse a.neubau a.antragsteller || a.freihaltungGesichert then nein
   else und a.baubeginnAbsehbar a.erschwerendeAnlagenAnzunehmen
 
 /-- Muster: Landesstraße, alle Voraussetzungen erfüllt. -/
 def musterAntrag : Antrag :=
-  { strasse := .landesstrasse, antragsteller := .strassenverwalter, baubeginnAbsehbar := ja, freihaltungGesichert := false,
+  { strasse := .landesstrasse, antragsteller := .strassenverwalter, neubau := true, baubeginnAbsehbar := ja, freihaltungGesichert := false,
     erschwerendeAnlagenAnzunehmen := ja }
 
 /-- **Die Gemeinde kann den Antrag nur stellen, solange keine Interessentschaft besteht.** -/
 theorem gemeinde_nur_ohne_interessentschaft (a : Antrag) (h : a.antragsteller = .gemeinde)
     (hs : a.strasse ≠ .interessentenstrasse false) : zuVerordnen a = nein := by
-  have : antragsberechtigt a.strasse a.antragsteller = false := by
+  have : antragsberechtigt a.strasse a.neubau a.antragsteller = false := by
     rw [h]
     simp [antragsberechtigt, hs]
   simp [zuVerordnen, this]
@@ -133,7 +135,8 @@ example : zuVerordnen musterAntrag = ja ∧ zuVerordnen { musterAntrag with baub
     ∧ zuVerordnen { musterAntrag with strasse := .privatstrasse true } = ja
     ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeinde } = ja
     ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse true, antragsteller := .gemeinde } = nein
-    ∧ zuVerordnen { musterAntrag with antragsteller := .sonstige } = nein := by decide
+    ∧ zuVerordnen { musterAntrag with antragsteller := .sonstige } = nein
+    ∧ zuVerordnen { musterAntrag with strasse := .interessentenstrasse false, antragsteller := .gemeinde, neubau := false } = nein := by decide
 example : zuVerordnen { musterAntrag with antragsteller := .gemeinde } = nein :=
   gemeinde_nur_ohne_interessentschaft _ rfl (by decide)
 
@@ -221,6 +224,9 @@ structure Bau where
   /-- Mit der Ausführung wurde vor der Sperre in rechtlich zulässiger Weise begonnen (letzter Satz; der Satz nennt die Sperre durch
       Verordnung, für die Trassen der Anlage 3 und nach Abs 8 ist das eine **Analogie**). -/
   vorherBegonnen : Bool
+  /-- Die Sperre beruht auf einer Verordnung nach Abs 1. `false`: Trasse der Anlage 3 oder Abs 8; dort sagt der letzte Satz des
+      Abs 4 nichts, ein früherer Baubeginn führt auf `offen`. -/
+  durchVerordnung : Bool
   /-- lit a: Erschwert oder verteuert das Vorhaben den geplanten Bau erheblich bzw. wesentlich? -/
   erschwert : Wertung
   /-- lit b: Ist die Ausnahme zum Schutz des Lebens oder der Gesundheit von Menschen erforderlich? -/
@@ -243,14 +249,15 @@ inductive Zulassung where
     @key 20000250/p60/abs4/satz2
     @key 20000250/p60/abs4/s1/satz3 -/
 def zulassung (b : Bau) : Zulassung :=
-  if b.art = .anderes || b.vorherBegonnen then .nichtErfasst
+  if b.art = .anderes then .nichtErfasst
+  else if b.vorherBegonnen then (if b.durchVerordnung then .nichtErfasst else .offen)
   else match oder (nicht b.erschwert) b.schutzErforderlich with
     | ja => .ausnahmeZuBewilligen
     | nein => .verboten
     | Wertung.offen => .offen
 
 /-- Muster: erschwerende neue Anlage ohne Gesundheitsgrund. -/
-def musterBau : Bau := { art := .neueAnlage, vorherBegonnen := false, erschwert := ja, schutzErforderlich := nein }
+def musterBau : Bau := { art := .neueAnlage, vorherBegonnen := false, durchVerordnung := true, erschwert := ja, schutzErforderlich := nein }
 
 /-- **Der Schutz von Leben oder Gesundheit trägt die Ausnahme auch, wenn das Vorhaben den Straßenbau erschwert.** -/
 theorem schutz_genuegt (b : Bau) (ha : b.art ≠ .anderes) (hv : b.vorherBegonnen = false) (hs : b.schutzErforderlich = ja) :
@@ -261,7 +268,8 @@ theorem schutz_genuegt (b : Bau) (ha : b.art ≠ .anderes) (hv : b.vorherBegonne
 
 example : zulassung musterBau = .verboten ∧ zulassung { musterBau with erschwert := nein } = .ausnahmeZuBewilligen
     ∧ zulassung { musterBau with erschwert := offen } = .offen ∧ zulassung { musterBau with art := .anderes } = .nichtErfasst
-    ∧ zulassung { musterBau with vorherBegonnen := true } = .nichtErfasst := by decide
+    ∧ zulassung { musterBau with vorherBegonnen := true } = .nichtErfasst
+    ∧ zulassung { musterBau with vorherBegonnen := true, durchVerordnung := false } = .offen := by decide
 example : zulassung { musterBau with schutzErforderlich := ja } = .ausnahmeZuBewilligen :=
   schutz_genuegt _ (by decide) rfl rfl
 

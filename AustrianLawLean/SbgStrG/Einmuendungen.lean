@@ -125,7 +125,8 @@ example : strassenrechtsbehoerdeEntscheidet ⟨2026, 1, 1⟩ true true = some tr
 
 /-! ## § 16: Vorarbeiten -/
 
-/-- **§ 16 Abs 1 Satz 3**: Dürfen die bewilligten Arbeiten beginnen? Ohne Bewilligung nicht; hat der Betroffene eine Sicherstellung
+/-- **§ 16 Abs 1 Satz 3**: Dürfen die bewilligten Arbeiten beginnen? `bewilligt`: Es liegt eine
+    Bewilligung vor, deren Frist läuft (die Frist nach Satz 1 prüft die Funktion nicht). Ohne Bewilligung nicht; hat der Betroffene eine Sicherstellung
     verlangt und ist sie nicht geleistet, `offen` (siehe `## Spannungen`). -/
 def beginnZulaessig (bewilligt sicherstellungVerlangt sicherstellungGeleistet : Bool) : Wertung :=
   if !bewilligt then nein

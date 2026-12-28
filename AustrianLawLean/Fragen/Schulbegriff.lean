@@ -43,7 +43,7 @@ theorem frage_semester :
     schuleFuerSchulbeihilfeMitSemester .mittlereOderHoehere 9 true = true := by decide
 
 /-- **Frage:** Mein Sohn muss im Schülerheim seiner landwirtschaftlichen Fachschule in einem anderen Ort wohnen, weil
-    die Schule das gesetzlich vorschreibt. Der Weg nach Hause wäre zumutbar. Ist der Schulbesuch trotzdem „auswärtig“?
+    ein Gesetz das vorschreibt. Der Weg nach Hause wäre zumutbar. Ist der Schulbesuch trotzdem „auswärtig“?
     **Antwort:** Ja. Wer wegen einer land- oder forstwirtschaftlichen Schule im Heim wohnen muss, braucht keinen
     unzumutbaren Weg (§ 11 Abs 1 Z 4 SchBG). Annahme: eine gesetzliche Wohnpflicht besteht. -/
 theorem frage_heimpflicht : auswaerts ⟨2026, 9, 1⟩ fachschueler = some .ja := by decide

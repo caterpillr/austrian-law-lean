@@ -31,7 +31,7 @@ auslegt, ist nicht geprüft.
   31. Mai 2002 außer Kraft getreten (BGBl. I Nr. 59/2002; Inkrafttretensbestimmung des Forstgesetzes, geltende Fassung).
   Ob nun die Unterbringung im Schülerheim der Forstfachschule (§ 117 Abs 3 Z 1 Forstgesetz) zählt oder Z 3 leerläuft,
   sagt der Text nicht (§ 24 SchBG verweist auf die jeweils geltende Fassung; die Anlage zum SchBG fragt
-  in Punkt 8.11.8 weiterhin nach einer Forstfachschule mit angeschlossenem Schülerheim): Das Modell antwortet `offen`, wo sonst
+  in Punkt 8.11 weiterhin nach einer Forstfachschule mit angeschlossenem Schülerheim): Das Modell antwortet `offen`, wo sonst
   kein Grund feststeht.
 * **Die Heimpflicht ersetzt die Zumutbarkeitsprüfung (`heimpflicht_ohne_wegpruefung`).** Wer wegen einer land- oder
   forstwirtschaftlichen Schule im Schülerheim wohnen muss, braucht keinen unzumutbaren Schulweg.

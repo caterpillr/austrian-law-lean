@@ -199,6 +199,9 @@ das Modell nimmt die Angaben als gegeben.
 * § 1b (Schulbegriff, außerordentliche Schüler, Semester-Sonderformen) steht in `SchBG/Schulbegriff.lean`,
   § 11 Abs 1 Z 3, 4 und letzter Satz in `SchBG/Heimgruende.lean`. `grund` ruft beide nicht auf: Seine Eingaben
   `schulart`, `ordentlicherSchueler` und `auswaerts` werden dort bestimmt.
+  **Für in Semester gegliederte Sonderformen gilt das Ergebnis von `grund` zur Schulstufe nicht:** `grund` hat dafür keine Eingabe
+  und prüft die Schulstufe; maßgeblich ist `SchBG.Schulbegriff.schuleFuerSchulbeihilfeMitSemester` bzw.
+  `schuleFuerHeimbeihilfeMitSemester`.
 * Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
   Zivildienst: Eingaben.
 * § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3: die fünf Jahre als Tatsache
@@ -639,7 +642,8 @@ theorem beduerftig_ausgaenge :
     beduerftigNachRechnung (Hoehe.ergebnis Hoehe.betraege2026 (Hoehe.elternFall .schul 3000000)) = .nein := by
   decide +kernel
 
-/-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. -/
+/-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. Ohne in Semester gegliederte Sonderformen (siehe
+    `## Nicht modelliert`). -/
 def grund (a : Antrag) : Grund :=
   let gemeinsam := Wertung.und
     (anspruchsberechtigt a.stellung a.fuenfJahreSteuerpflichtig a.mittelpunktLebensbeziehungen)

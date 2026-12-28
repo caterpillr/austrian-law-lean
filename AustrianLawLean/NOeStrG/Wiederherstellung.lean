@@ -152,14 +152,17 @@ example : rechteWiederhergestellt true true false = true ∧ rechteWiederhergest
 def giltAb13b : Datum := ⟨2026, 1, 1⟩
 
 /-- **§ 13b Abs 4**: Hat die Behörde die Beseitigung auf Kosten des Betroffenen anzuordnen? `vorschriftswidrig`: Der Zustand ist durch
-    vorschriftswidriges Verhalten herbeigeführt. Ohne Antrag des Straßenerhalters nicht. `none`: vor der Fassung.
+    vorschriftswidriges Verhalten herbeigeführt. Ohne Antrag des Straßenerhalters nicht. `none`: keine Landesstraße (§ 13b handelt von Bauten an Landesstraßen) oder vor der
+    Fassung.
     @key 20000791/p13b/abs4 -/
-def beseitigungAnzuordnen (tag : Datum) (vorschriftswidrig : Wertung) (antragErhalter : Bool) : Option Wertung :=
-  if Datum.lt tag giltAb13b then none
+def beseitigungAnzuordnen (tag : Datum) (landesstrasse : Bool) (vorschriftswidrig : Wertung) (antragErhalter : Bool) :
+    Option Wertung :=
+  if Datum.lt tag giltAb13b || !landesstrasse then none
   else some (if antragErhalter then vorschriftswidrig else nein)
 
-example : beseitigungAnzuordnen ⟨2026, 1, 1⟩ ja true = some ja ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ offen true = some offen
-    ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ ja false = some nein ∧ beseitigungAnzuordnen ⟨2025, 12, 31⟩ ja true = none := by decide
+example : beseitigungAnzuordnen ⟨2026, 1, 1⟩ true ja true = some ja ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ true offen true = some offen
+    ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ true ja false = some nein ∧ beseitigungAnzuordnen ⟨2025, 12, 31⟩ true ja true = none
+    ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ false ja true = none := by decide
 
 /-- Was ersessen werden soll. -/
 inductive Gegenstand where

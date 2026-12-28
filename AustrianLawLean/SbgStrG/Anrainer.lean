@@ -51,13 +51,13 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 
 ## Nicht modelliert
 
-* § 16 Abs 1 Satz 1 und 2 (Ermessen und Umfang der Bewilligung), Abs 2 Satz 1 und 5; § 16 Abs 1 Satz 3, Abs 2 Satz 5 und Abs 3 stehen in
+* § 16 Abs 1 Satz 1 und 2 (Ermessen und Umfang der Bewilligung), Abs 2 Satz 1, 3 und 6; § 16 Abs 1 Satz 3, Abs 2 Satz 5 und Abs 3 stehen in
   `SbgStrG.Einmuendungen`, Abs 2 Satz 4 in `SbgStrG.Enteignung`.
 * § 20 Abs 1 (Verordnung nur in Gemeinden ohne Flächenwidmungsplan; das Modell setzt eine zulässige Verordnung voraus), Stellungnahme der Gemeinden;
   Abs 3 (Beseitigung), Abs 4 Satz 2 (Aufhebung bei Wegfall des Grundes, als Eingabe).
 * § 26 Abs 2 Satz 2 (Bedingungen und Auflagen); Abs 1 und Abs 2 Satz 3 stehen in `SbgStrG.Einmuendungen`.
-* § 42 (die §§ 25 und 26 gelten auch für andere Straßen nach Verordnung): `zustimmungZuErteilen` prüft den Inhalt, ob die Straße erfasst ist,
-  prüft `SbgStrG.Einmuendungen.brauchtZustimmung`.
+* § 42 (die §§ 25 und 26 gelten auch für andere Straßen nach Verordnung): `zustimmungZuErteilen` prüft nur den Inhalt. Ob die Straße erfasst
+  ist, prüft `SbgStrG.Einmuendungen.brauchtZustimmung`.
 * § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 

@@ -21,11 +21,12 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.TirStrG.Bausperre in
 /-- **Frage:** Mein Grundstück in Tirol liegt in einer Bausperre für eine neue Landesstraße. Darf ich trotzdem anbauen, wenn der Zubau aus
     Gesundheitsgründen nötig ist, obwohl er den Straßenbau erheblich erschwert?
-    **Antwort:** Ja, aber erst nach der Bewilligung einer Ausnahme. Die Behörde hat sie auf Ihren Antrag zu bewilligen: Der Schutz des
+    **Antwort:** Ja, nach dem Straßengesetz aber erst mit der Bewilligung einer Ausnahme (Baubewilligung, Abstände und andere
+    Vorschriften bleiben daneben nötig). Die Behörde hat sie auf Ihren Antrag zu bewilligen: Der Schutz des
     Lebens oder der Gesundheit genügt für sich (§ 60 Abs 4 lit b). Angenommen ist, dass das Erfordernis feststeht und die Ausführung nicht schon vor der Sperre begonnen
     wurde. -/
 theorem frage_tir_zubau_gesundheit :
-    zulassung { art := .zubau, vorherBegonnen := false, erschwert := ja, schutzErforderlich := ja } = .ausnahmeZuBewilligen := by
+    zulassung { art := .zubau, vorherBegonnen := false, durchVerordnung := true, erschwert := ja, schutzErforderlich := ja } = .ausnahmeZuBewilligen := by
   decide
 
 open AustrianLawLean.TirStrG.Bausperre in
@@ -40,7 +41,7 @@ theorem frage_tir_sperre_fuenf_jahre :
 open AustrianLawLean.TirStrG.Enteignung in
 /-- **Frage:** Mein enteignetes Grundstück bekomme ich zurück. Leben die Rechte, die durch die Enteignung erloschen sind (etwa ein
     Fruchtgenuss eines Dritten), wieder auf?
-    **Antwort:** Nein, bei der Rückübereignung des Eigentums (§ 73 Abs 1 lit a) leben die nach § 71 Abs 4 erloschenen Rechte nicht wieder
+    **Antwort:** Nein, nach dem Tiroler Straßengesetz leben bei der Rückübereignung des Eigentums (§ 73 Abs 1 lit a) leben die nach § 71 Abs 4 erloschenen Rechte nicht wieder
     auf (§ 73 Abs 2). Angenommen ist ein Ausspruch ab dem 1. Juni 2015. -/
 theorem frage_tir_rechte_leben_nicht_auf :
     erloscheneRechteLebenAuf ⟨2020, 1, 1⟩ .eigentum = some false := by
@@ -79,7 +80,8 @@ theorem frage_noe_verkauf :
 
 open AustrianLawLean.NOeStrG.Wiederherstellung in
 /-- **Frage:** Kann ich heute durch langjährige Nutzung ein Wegerecht am Straßengrund einer Landesstraße neu ersitzen?
-    **Antwort:** Nein. Die Ersitzung von Rechten an Straßengrund ist ausgeschlossen (§ 13b Abs 5). Das Modell beurteilt Tage ab dem 1.
+    **Antwort:** Nein, an niederösterreichischen Landesstraßen ist die Ersitzung von Rechten an Straßengrund ausgeschlossen
+    (§ 13b Abs 5 NÖ Straßengesetz). Das Modell beurteilt Tage ab dem 1.
     Jänner 2026. Ob jemand ein Recht schon früher ersessen hat, beurteilt es nicht. -/
 theorem frage_noe_ersitzung :
     ersitzungAusgeschlossen ⟨2026, 12, 1⟩ true .strassengrund = some true := by
@@ -89,7 +91,7 @@ theorem frage_noe_ersitzung :
 
 open AustrianLawLean.OoeStrG.Bauwerksverfahren in
 /-- **Frage:** Mein alter, rechtmäßig errichteter Zaun an einer Straße in Oberösterreich war kaputt, ich habe ihn auf dem alten Sockel
-    völlig neu gebaut. Schützt mich der alte Bestand noch?
+    oberhalb des Sockels zur Gänze neu gebaut. Schützt mich der alte Bestand noch?
     **Antwort:** Nein. Eine solche Neuherstellung ist eine Neuerrichtung (VwGH 2006/05/0060). Fehlt die für den Neubau nötige Zustimmung, hat die
     Behörde auf Antrag der Straßenverwaltung die Beseitigung aufzutragen (§ 18 Abs 2). Angenommen ist, dass sie fehlt. -/
 theorem frage_ooe_zaun_neu :
@@ -99,7 +101,9 @@ theorem frage_ooe_zaun_neu :
 open AustrianLawLean.OoeStrG.Bauwerksverfahren in
 /-- **Frage:** Ich habe in Oberösterreich schriftlich um Zustimmung für einen Zaun neben der Straße angesucht und seit über sechs
     Wochen keine Antwort. Ist jetzt die Behörde zuständig?
-    **Antwort:** Ja. Hat die Straßenverwaltung nicht binnen sechs Wochen zugestimmt, entscheidet die Behörde mit Bescheid (§ 18 Abs 1).
+    **Antwort:** Ja, wenn für den Zaun überhaupt die Zustimmung nach § 18 Abs 1 Oö. Straßengesetz nötig ist (er liegt im geschützten
+    Bereich neben der Straße, und der Bebauungsplan legt nichts anderes fest). Hat die Straßenverwaltung nicht binnen sechs Wochen
+    zugestimmt, entscheidet die Behörde mit Bescheid.
     Beispiel: Antrag am 2. März 2026, Stand am 14. April 2026. -/
 theorem frage_ooe_sechs_wochen :
     behoerdeEntscheidet ⟨2026, 3, 2⟩ none none ⟨2026, 4, 14⟩ = some ja := by

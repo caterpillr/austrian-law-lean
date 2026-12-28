@@ -146,7 +146,8 @@ structure Rueckfall where
   art : Uebereignungsart
   /-- Vor der Behörde abgeschlossenes und in einer Niederschrift beurkundetes Übereinkommen (Betrag in Cent). -/
   uebereinkommen : Option Nat
-  /-- Vergütung nach § 65 Abs 1 lit a in Cent. -/
+  /-- Vergütung nach § 65 Abs 1 lit a in Cent; bei teilweiser Aufhebung (Abs 1 ‚der betreffende Teil davon‘) der darauf
+      entfallende Teil. -/
   verguetung1a : Nat
   /-- Vergütung nach § 65 Abs 2 lit b in Cent. -/
   verguetung2b : Nat
@@ -173,7 +174,7 @@ def rueckerstattung (ausspruch : Datum) (r : Rueckfall) : Option Rueckerstattung
           | .offen => .offen
         else .betrag (r.verguetung1a + r.verguetung2b)
 
-/-- **Außerhalb der lit a spielen Wertänderungen keine Rolle.** -/
+/-- **Im Modell spielen Wertänderungen außerhalb der lit a keine Rolle** (Abs 3 nennt sie nur für lit a). -/
 theorem wertaenderung_nur_bei_eigentum (a : Datum) (r : Rueckfall) (w1 w2 : Wertung) (h : r.art ≠ .eigentum) :
     rueckerstattung a { r with wertaenderung := w1, erhoehtDurchErloeschen := w2 } = rueckerstattung a r := by
   simp [rueckerstattung, h]
