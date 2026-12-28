@@ -25,12 +25,13 @@ theorem frage_wappen :
 
 /-- **Frage:** Der Gemeinderat einer oberösterreichischen Gemeinde mit 3.000 Einwohnern beschließt im Oktober 2026 mit 13 von 25
 Stimmen den Antrag auf Erhebung zur Marktgemeinde. Kann die Landesregierung sie erheben?
-**Antwort:** Nein. Seit dem 1. September 2026 braucht der Antrag zwei Drittel, hier 17 Stimmen (§ 3 Abs 3 Oö. GemO). -/
+**Antwort:** Nein. Seit dem 1. September 2026 braucht der Antrag zwei Drittel, bei 25 Anwesenden also 17 Stimmen (§ 3 Abs 3 Oö. GemO). -/
 theorem frage_marktgemeinde :
     Name.erhebung ⟨2026, 10, 1⟩ .markt 3000 true true 13 25 = some .nein ∧
     Name.erhebung ⟨2026, 10, 1⟩ .markt 3000 true true 17 25 = some .ja := by decide +kernel
 
-/-- **Frage:** Ihre Gemeinde in Oberösterreich hat bei der Wahl 2027 2.400 Einwohnerinnen und Einwohner. Hat der Gemeinderat 25
+/-- **Frage:** Vor der Gemeinderatswahl 2027 weist die Statistik für Ihre oberösterreichische Gemeinde zum 31. Oktober 2025
+2.400 Einwohnerinnen und Einwohner aus (§ 18 Abs 2). Hat der Gemeinderat 25
 Mitglieder?
 **Antwort:** Ja. Von 2.301 bis 5.000 sind es 25 (§ 18 Abs 1 Oö. GemO). -/
 theorem frage_gemeinderatsgroesse : Mandat.gemeinderatGroesse 2027 2400 = some 25 := by decide
@@ -49,7 +50,7 @@ theorem frage_zwei_sitzungen :
     Mandat.weigerung ⟨2027, 1, 1⟩ true false false 2 = some .nein ∧
     Mandat.weigerung ⟨2027, 1, 1⟩ true false false 3 = some .ja := by decide +kernel
 
-/-- **Frage:** Zwei oberösterreichische Gemeinden wollen sich zusammenschließen: In der einen stimmen 20 von 30 Gemeinderäten dafür,
+/-- **Frage:** Zwei oberösterreichische Gemeinden wollen sich zusammenschließen: In der einen stimmen 20 von 30 Anwesenden dafür,
 in der anderen 12 von 19. Darf die Landesregierung die Vereinigung verordnen?
 **Antwort:** Nein. Beide Gemeinderäte brauchen zwei Drittel; 12 von 19 sind zu wenig (§ 8 Abs 1 Oö. GemO). -/
 theorem frage_vereinigung :
@@ -81,7 +82,7 @@ theorem frage_zweiter_vizebuergermeister :
 Gemeindevorstand. Ist er gültig?
 **Antwort:** Nein. Es braucht mehr als die Hälfte, also sechs Unterschriften (§ 29 Abs 1 Oö. GemO). -/
 theorem frage_wahlvorschlag :
-    Vorstandswahl.vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 5 1) 10 = some .nein ∧
-    Vorstandswahl.vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 = some .ja := by decide +kernel
+    Vorstandswahl.vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 5 1) 10 none = some .nein ∧
+    Vorstandswahl.vorschlagGueltig ⟨2027, 1, 1⟩ (List.replicate 6 1) 10 none = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.OoeGemeindeMandat

@@ -41,6 +41,8 @@ mit 1. Jänner 2019 an; Abs 5 führt anhängige individuelle Verfahren nach alte
 
 ## Lesarten
 
+* **Nachbarschaft und Übereinstimmung.** Dass die Gemeinden aneinander grenzen (§§ 8 und 10) und ihre Beschlüsse
+  übereinstimmen, ist vorausgesetzt und wird nicht geprüft.
 * **Zweidrittelmehrheit.** Von den anwesenden Stimmberechtigten, Enthaltung wirkt wie Nein (§ 51 Abs 1 und 2); Beschlussfähigkeit
   ist vorausgesetzt.
 * **„darf nur … bei Vorliegen“.** Die Beschlüsse sind notwendig, nicht hinreichend: Die Verordnung bleibt Ermessen und braucht
@@ -145,15 +147,15 @@ inductive Kosten where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 4: `vereinbart` ist der Tag der Vereinbarung, `tag` der Tag der Beurteilung. Eine Vereinbarung nach dem Jahr
-beurteilt die Stelle nicht (`offen`). -/
+/-- § 12 Abs 4: `vereinbart` ist der Tag der Vereinbarung, `tag` der Tag der Beurteilung. Eine erst nach dem Jahr
+zustande gekommene Vereinbarung ändert nichts daran, dass die Landesregierung entscheidet. -/
 def kosten (stichtag inkraft tag : Datum) (vereinbart : Option Datum) : Option Kosten :=
   seit beginn stichtag
     (match vereinbart with
      | some v =>
        match binnenMonaten inkraft v 12 with
        | .ja => .vereinbarung
-       | .nein => .offen
+       | .nein => .landesregierung
        | .offen => .offen
      | none =>
        match binnenMonaten inkraft tag 12 with
@@ -179,14 +181,16 @@ inductive Anzeigelage where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 2 und 3, § 13a Abs 2: `einlangen` beim Amt der Landesregierung, `untersagung` der Tag des Bescheides. -/
+/-- § 13 Abs 2 und 3, § 13a Abs 2: `einlangen` beim Amt der Landesregierung, `untersagung` der Tag, an dem der Bescheid erlassen (zugestellt) wird.
+Eine Untersagung nach Ablauf der acht Wochen hindert den Beginn bzw. die Wirksamkeit nicht (die Auflösung nach § 13 Abs 4
+ist nicht gerechnet). -/
 def anzeige (stichtag einlangen tag : Datum) (untersagung : Option Datum) : Option Anzeigelage :=
   seit beginn stichtag
     (match untersagung with
      | some u =>
        match binnenTagen einlangen u 56 with
        | .ja => .untersagt
-       | .nein => .offen
+       | .nein => .wirksam
        | .offen => .offen
      | none =>
        match binnenTagen einlangen tag 56 with
@@ -230,7 +234,7 @@ example : antragAuseinandersetzung ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3,
 example : kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 5, 3⟩) = some .vereinbarung ∧
     kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ none = some .nochOffenZurVereinbarung ∧
     kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ none = some .landesregierung ∧
-    kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 4, 3⟩) = some .offen := by decide +kernel
+    kosten ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 4, 3⟩) = some .landesregierung := by decide +kernel
 
 /-- § 12 Abs 5: Von 56 Mitgliedern 28 anwesend, 19 von 28 abgegebenen Stimmen ja, mit Volksbefragung. -/
 example : landesgesetzBeschluss ⟨2026, 1, 1⟩ 28 56 19 28 true = some .ja ∧
@@ -245,7 +249,7 @@ theorem ooe_verwaltungsgemeinschaft_beginnt :
     anzeige ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ none = some .fristLaeuft ∧
     anzeige ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ none = some .wirksam ∧
     anzeige ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ (some ⟨2027, 3, 1⟩) = some .untersagt ∧
-    anzeige ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 3, 3⟩) = some .offen ∧
+    anzeige ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 3, 3⟩) = some .wirksam ∧
     anzeige ⟨2018, 1, 1⟩ ⟨2018, 1, 1⟩ ⟨2018, 3, 1⟩ none = none := by decide +kernel
 
 end AustrianLawLean.OoeGO.Gemeindegebiet

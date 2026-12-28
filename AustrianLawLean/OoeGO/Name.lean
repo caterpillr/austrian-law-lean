@@ -151,8 +151,9 @@ inductive Wappenlage where
   deriving DecidableEq, Repr
 
 /-- § 4a Abs 2: Lage am Tag `verwendung`, wenn die Anzeige am Tag `anzeige` beim Gemeindeamt eingelangt ist und der
-Gemeindevorstand die Verwendung am Tag `untersagung` untersagt hat. Vor dem Einlangen der Anzeige und bis zum Ablauf der
-vier Wochen ist die Verwendung nicht gestattet. Eine nach Ablauf der Frist erlassene Untersagung prüft die Funktion nicht (offen). -/
+Gemeindevorstand die Untersagung am Tag `untersagung` erlassen (zugestellt) hat. Vor dem Einlangen der Anzeige und bis zum Ablauf der
+vier Wochen ist die Verwendung nicht gestattet. Eine nach Ablauf der Frist erlassene
+Untersagung bleibt `offen`: § 4a Abs 3 Z 3 erlaubt sie später, wenn die Art der Verwendung das Ansehen herabsetzt. -/
 def wappen (stichtag verwendung : Datum) (anzeige untersagung : Option Datum) : Option Wappenlage :=
   seit beginn4a stichtag
     (match anzeige with
