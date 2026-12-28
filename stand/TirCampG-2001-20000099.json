@@ -55,6 +55,7 @@
         "LTI40045714"
       ],
       "dateien": [
+        "AustrianLawLean/TirCampG/Betrieb.lean",
         "AustrianLawLean/TirCampG/Bewilligung.lean",
         "AustrianLawLean/TirCampG/Verfahren.lean"
       ]
@@ -135,6 +136,62 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/TirCampG/Ausserhalb.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000099",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40002805",
+      "hash": "sha256:d6ce5f4676e400bc536f9cfcfd4cd471fe7f98527e6b3389883e1c9da08afc1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000099",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40002807",
+      "hash": "sha256:939d48f983dea20973ff20700bedd7c70f2c24c05758b4f6e6f139c2cfeb0e81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000099",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40002808",
+      "hash": "sha256:111778b3375f7b5c4a4a51ee0c1cfc441e06fd013b7ffea39eac735c22d64d01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000099",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40035632",
+      "hash": "sha256:6ff32f6a84ff1f22ea1131bcafa9134d56fd81198f0f652104821c2d1554cc17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Betrieb.lean"
       ]
     }
   ],

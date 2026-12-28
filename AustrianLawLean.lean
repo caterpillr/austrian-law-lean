@@ -2099,6 +2099,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzBetrieb
 import AustrianLawLean.Fragen.CampingplatzBgld
 import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
@@ -4556,9 +4557,13 @@ import AustrianLawLean.SbgBSFG.Umfang
 import AustrianLawLean.SbgBSFG.Verband
 import AustrianLawLean.SbgCampG.Ausserhalb
 import AustrianLawLean.SbgCampG.Begriff
+import AustrianLawLean.SbgCampG.Betrieb
+import AustrianLawLean.SbgCampG.Bewilligung
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgCampG.Strafen
+import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
+import AustrianLawLean.SbgCampG.Wohnmobil
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
@@ -5444,6 +5449,7 @@ import AustrianLawLean.TirBWG.Wanderung
 import AustrianLawLean.TirBWG.Zucht
 import AustrianLawLean.TirCampG.Ausserhalb
 import AustrianLawLean.TirCampG.Begriff
+import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
@@ -5947,7 +5953,9 @@ import AustrianLawLean.VbgBZG.Strafen
 import AustrianLawLean.VbgBZG.Zucht
 import AustrianLawLean.VbgCampG.Ausserhalb
 import AustrianLawLean.VbgCampG.Begriff
+import AustrianLawLean.VbgCampG.Betrieb
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgCampG.Errichtung
 import AustrianLawLean.VbgCampG.Strafen
 import AustrianLawLean.VbgCampG.Verfahren
 import AustrianLawLean.VbgFischG.Aufsicht

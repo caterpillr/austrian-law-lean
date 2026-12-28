@@ -15,7 +15,8 @@
       "dateien": [
         "AustrianLawLean/Fragen/Campingplatz.lean",
         "AustrianLawLean/SbgCampG/Ausserhalb.lean",
-        "AustrianLawLean/SbgCampG/Begriff.lean"
+        "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Wohnmobil.lean"
       ],
       "hash": "sha256:c77d4a6cd13ff2859f273b1dab351faca50bb278014bdb43edf6a87c45512547",
       "hash_art": "norm-text-v1",
@@ -33,6 +34,7 @@
       "nummer": "5",
       "dokumentnummer": "LSB40014880",
       "dateien": [
+        "AustrianLawLean/SbgCampG/Bewilligung.lean",
         "AustrianLawLean/SbgCampG/Stellplatz.lean"
       ],
       "hash": "sha256:a56302a10dd8c674af58807b55f5d602c8d880c76020643569884681cf0690c5",
@@ -48,6 +50,7 @@
       "dokumentnummer": "LSB40014882",
       "dateien": [
         "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Bewilligung.lean",
         "AustrianLawLean/SbgCampG/Verfahren.lean"
       ],
       "hash": "sha256:0ac78bf957274181f7c6ff4e8ae2cffe3c6fb75fdd4e349b5ba208594484a2f2",
@@ -62,6 +65,7 @@
       "nummer": "7b",
       "dokumentnummer": "LSB40026104",
       "dateien": [
+        "AustrianLawLean/SbgCampG/Bewilligung.lean",
         "AustrianLawLean/SbgCampG/Stellplatz.lean"
       ],
       "hash": "sha256:a316407217558c239ac6bc816d34ec50743e029b185327dea59d957330d09a8c",
@@ -76,7 +80,8 @@
       "nummer": "7c",
       "dokumentnummer": "LSB40031101",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Stellplatz.lean"
+        "AustrianLawLean/SbgCampG/Stellplatz.lean",
+        "AustrianLawLean/SbgCampG/Uebergang.lean"
       ],
       "hash": "sha256:d446cbad9937b7256cb96a625fd3783cf86e29a949db596bd67cad09af13329e",
       "hash_art": "norm-text-v1",
@@ -97,6 +102,7 @@
         "LSB40026100"
       ],
       "dateien": [
+        "AustrianLawLean/SbgCampG/Betrieb.lean",
         "AustrianLawLean/SbgCampG/Verfahren.lean"
       ]
     },
@@ -126,7 +132,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Verfahren.lean"
+        "AustrianLawLean/SbgCampG/Verfahren.lean",
+        "AustrianLawLean/SbgCampG/Wohnmobil.lean"
       ]
     },
     {
@@ -156,6 +163,7 @@
       "dokumentnummer": "LSB40031106",
       "dateien": [
         "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Uebergang.lean",
         "AustrianLawLean/SbgCampG/Verfahren.lean"
       ],
       "hash": "sha256:c94e79cea9f919bdf9a261fc664d373c85c28ccee9bab905c8c10822ea85e769",
@@ -174,6 +182,114 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/SbgCampG/Ausserhalb.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40014876",
+      "hash": "sha256:06155f5e82c53ae20c9c89ba34b4de657b69a7906893517513bfbfbda378b44f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40031100",
+      "hash": "sha256:9266d9e2a664ed3073cccf03b7364904ac374a87e7032c0c675b3d6e4f37a27d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LSB40026098",
+        "LSB40027941"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LSB40026103",
+      "hash": "sha256:60a73b099891b5995b5958f00985d91678a5df36121bf28d61a8c2d929501b2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40031102",
+      "hash": "sha256:099a5c91b2a0d6a2b97c61fe99d6a4337ec3701fc9dd59ac926d23d3954dd7c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LSB40014883"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LSB40026106",
+      "hash": "sha256:2d3521f557cfe87d1820c57c6e16c5d3474ce9c8d448210ec11dda8a86128cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40014884",
+      "hash": "sha256:0c6685d138794a7df28726e1c89116f50737d615412dc9ff9ab6d8578ce38e08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40031103",
+      "hash": "sha256:e17c0e240cded32d1cd1c2fa0aea875e83ce11abe9ab379f73b2727b3e55db87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LSB40014885"
       ]
     }
   ],
