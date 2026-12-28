@@ -68,6 +68,8 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
   selbst).
 * § 26 Abs 2 Satz 2 und 3 (Auflagen, Ausfolgung des Scheins), § 28 Abs 2 im Übrigen (Zeitpunkt der Übergabe: ‚unmittelbar‘).
 * § 29 und § 30 stehen in `StmkLBG.Grab` und `StmkLBG.Totenbeschau`.
+
+@nicht-modelliert 20000024/p19/abs1: Pietät und Würde bei der Einsargung, ein Verhaltensmaßstab ohne eigene Rechtsfolge
 -/
 
 -- Modultabelle: §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen)
@@ -131,19 +133,19 @@ def ohneSargZulaessig (stichtag : Datum) (arealFreigegeben hygieneErfuellt sargB
 /-! ## § 20: Thanatopraxie -/
 
 /-- § 20 Satz 1: Darf Thanatopraxie durchgeführt werden?
-@key 20000024/p20/satz1 -/
+@key 20000024/p20/t1/satz1 -/
 def thanatopraxieZulaessig (stichtag : Datum) (berechtigtePerson geeigneterRaum : Wertung) : Option Wertung :=
   ab inKraft stichtag (Wertung.und berechtigtePerson geeigneterRaum)
 
 /-- § 20 Satz 2: Muss die Bestatterin das Protokoll an diesem Tag noch aufbewahren? Die zehn Jahre rechnen ab `beginn`
 (vom Gesetz nicht genannt); der gleich bezifferte Tag zehn Jahre später zählt noch mit (§ 902 Abs 2 ABGB, als Lesart).
-@key 20000024/p20/satz2 -/
+@key 20000024/p20/t1/satz2 -/
 def thanatopraxieProtokollAufzubewahren (beginn tag : Datum) : Option Bool :=
   ab inKraft tag (Datum.le tag (Datum.plusJahre beginn 10))
 
 /-- § 20 Satz 2 und 3: Sind die Pflichten nach einer Thanatopraxie erfüllt? Protokoll und Anzeige an die zuständige
 Totenbeschauerin.
-@key 20000024/p20/satz3 -/
+@key 20000024/p20/t1/satz3 -/
 def thanatopraxiePflichtenErfuellt (stichtag : Datum) (durchgefuehrt protokollGefuehrt angezeigt : Bool) : Option Bool :=
   ab inKraft stichtag (!durchgefuehrt || (protokollGefuehrt && angezeigt))
 

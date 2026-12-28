@@ -97,6 +97,22 @@ Wiederaufnahme von Verfahren zu einem Bestattungsraum.
   der Fertigstellung); § 22 Abs 1 (jede Beisetzung in einer Sonderanlage braucht eine Bewilligung).
 * § 23 Abs 3 (Desinfektionsmittel nach dem ‚Stand der Wissenschaften‘), § 26 (Ordnung; Mindestdauer und Mitteilung
   stehen in `KtnBStG.Grab`), § 27 Abs 2 (Gebühren nach Bundesrecht), § 27a (Enteignung, `KtnBStG.Grab`).
+
+@nicht-modelliert 10000046/p17/abs7: Einäscherungsanlagen als Bestandteile von Anlagen, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p17/abs8: allgemeine Sorgepflichten des Rechtsträgers, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p19/abs4: Platz für Leichenteile und Gebeine samt Bestimmung des Rechtsträgers, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p19/abs6: Kennzeichnung und Wege der Naturbestattungsflächen, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p19/abs9: Verordnungsermächtigung der Landesregierung
+@nicht-modelliert 10000046/p20/abs1: Bewilligungspflicht, Partei und Antragsrecht, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p20/abs5: Personenkreis im Bescheid, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p20/abs6: Versagungsgründe bei Auflassung oder Stilllegung und Höchstdauer des Weiterbetriebs, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p20/abs9: Bestattung später freigelegter Reste auf Kosten des Rechtsträgers, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p21/abs1: Anzeige der Fertigstellung, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p22/abs1: Bewilligung je Beisetzung in einer Sonderanlage und Antragsrecht, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p23/t1/satz1: Überschrift, kein Regelungsgehalt
+@nicht-modelliert 10000046/p23/abs3: Desinfektionsmittel nach dem Stand der Wissenschaften, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p23a/abs2a: Entnahme einer symbolischen Aschenmenge samt Rangfolge der Angehörigen, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p27/abs2: Vorbehalt bundesgesetzlicher Gebührenermächtigungen
 -/
 
 -- Modultabelle: §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettungspflicht_entfallen`, `sarg_erdgrab`
@@ -127,7 +143,8 @@ def ab {α : Type} (beginn stichtag : Datum) (f : α) : Option α :=
 
 /-! ## § 17: Arten und Familie -/
 
-/-- § 17 Abs 2: Arten der Bestattungsanlagen. -/
+/-- § 17 Abs 2: Arten der Bestattungsanlagen.
+@key 10000046/p17/abs2 -/
 inductive Anlage where
   | friedhof
   | urnenstaette

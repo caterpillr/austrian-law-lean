@@ -65,6 +65,13 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
   nach dem Kärntner Dienstrechtsgesetz 1994).
 * § 11 Abs 3 Satz 2 und 3 (Entgelt des Rechtsträgers, Kostentragung durch den Träger der Bezirksverwaltungsbehörde)
   und Abs 5 (Mitteilung der Todesursache an den Totenbeschauer).
+
+@nicht-modelliert 10000046/p7/t1/satz1: Überschrift, kein Regelungsgehalt
+@nicht-modelliert 10000046/p7/abs1: medizinische Ermittlungen des Totenbeschauers, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p9/abs1: Anspruch auf Vergütung und Barauslagenersatz dem Grunde nach, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p9/abs3: Reisegebühren verweisen auf das Kärntner Dienstrechtsgesetz 1994
+@nicht-modelliert 10000046/p11/t1/satz1: Überschrift, kein Regelungsgehalt
+@nicht-modelliert 10000046/p11/abs5: Mitteilung der Todesursache an den Totenbeschauer, in diesem Paket nicht modelliert
 -/
 
 -- Modultabelle: §§ 1, 4, 5, 7, 9, 11, 12 K-BStG (Kärnten) | `rundung_zehn_cent_nah`, `facharzt_vorrang`, `anzeige_ort` (ausgewiesen)
@@ -96,13 +103,13 @@ inductive Buergermeister where
   deriving DecidableEq, Repr
 
 /-- § 1 Satz 1.
-@key 10000046/p1 -/
+Ohne Stellenschlüssel: Die Gesetzesnummer trägt auch ein oberösterreichisches Gesetz, und die Schlüsselform kennt keine Landes-Dokumentnummer. -/
 def anzeigeAn (stichtag : Datum) (sterbeortFeststellbar : Bool) : Option Buergermeister :=
   ab inKraft1972 stichtag (if sterbeortFeststellbar then .sterbeort else .fundort)
 
 /-- § 4: Trifft die Auskunftspflicht? Sie trifft jedermann für die erforderlichen Auskünfte, einschließlich der Bekanntgabe
 des behandelnden Arztes.
-@key 10000046/p4 -/
+Ohne Stellenschlüssel: Die Gesetzesnummer trägt auch ein oberösterreichisches Gesetz, und die Schlüsselform kennt keine Landes-Dokumentnummer. -/
 def auskunftZuErteilen (stichtag : Datum) (erforderlich behandelnderArzt : Bool) : Option Bool :=
   ab inKraft1972 stichtag (erforderlich || behandelnderArzt)
 

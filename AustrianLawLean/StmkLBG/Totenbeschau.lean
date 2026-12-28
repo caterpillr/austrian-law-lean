@@ -166,21 +166,24 @@ def anzeigen (stichtag : Datum) (verdacht todesursacheKlar krankheit kindUnterEi
 /-- § 9 Abs 1 und 2 und § 13 Abs 3: Darf der Totenbeschauschein ausgestellt werden? `totenbeschauDurchgefuehrt`: die Totenbeschau ist
 durchgeführt; `faelleDesParagraph8`: Anzeigefall; `freigegeben`:
 die Leiche ist zur Bestattung freigegeben; `obduktionNichtBekanntgegeben`: eine Obduktion läuft oder ihr Ergebnis ist noch nicht
-bekanntgegeben bzw. ausgefolgt. -/
+bekanntgegeben bzw. ausgefolgt.
+@key 20000024/p13/abs3/satz5 -/
 def scheinAusstellbar (stichtag : Datum) (totenbeschauDurchgefuehrt faelleDesParagraph8 freigegeben
     obduktionNichtBekanntgegeben : Bool) : Option Bool :=
   ab inKraft stichtag (totenbeschauDurchgefuehrt && (!faelleDesParagraph8 || freigegeben) && !obduktionNichtBekanntgegeben)
 
 /-- § 12 Abs 2 Satz 2: Ist das dort verlangte Zustimmungserfordernis erfüllt oder gar nicht anwendbar? Das sagt nicht, dass
 obduziert werden darf: für öffentliche Krankenanstalten gilt das Krankenanstaltenrecht (nicht modelliert), für die Person des
-Obduzenten samt diesem Erfordernis `darfObduzieren`. -/
+Obduzenten samt diesem Erfordernis `darfObduzieren`.
+@key 20000024/p12/abs2/satz2 -/
 def zustimmungserfordernisErfuellt (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich : Bool) :
     Option Bool :=
   ab inKraft2014 stichtag (behoerdlich || oeffentlicheAnstalt || verfuegung || angehoerigeSchriftlich)
 
 /-- § 12 Abs 2: Steht fest, dass diese Ärztin oder dieser Arzt nicht obduzieren darf? `nein`, wenn das Zustimmungserfordernis
 (Satz 2) fehlt, die Berechtigung zur selbstständigen Berufsausübung fehlt (Satz 1) oder die Person die verstorbene unmittelbar vor
-dem Tod behandelt hat (Satz 4). Sonst nur `offen`: Die Sätze nennen notwendige Bedingungen und Ausschlüsse. -/
+dem Tod behandelt hat (Satz 4). Sonst nur `offen`: Die Sätze nennen notwendige Bedingungen und Ausschlüsse.
+@key 20000024/p12/abs2/satz4 -/
 def darfObduzieren (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich selbststaendigBerechtigt
     unmittelbarVorTodBehandelt : Bool) : Option Wertung :=
   (zustimmungserfordernisErfuellt stichtag behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich).map fun erfuellt =>
