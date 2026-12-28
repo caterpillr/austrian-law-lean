@@ -296,6 +296,110 @@
       "kurz": "KAKuG",
       "gesetzesnummer": "10010285",
       "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40260604",
+      "hash": "sha256:9523034bd4d89e98d9cdf2e5f7699a17f1a0e3520fdb5e7ea8fa6413f57f95b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aerztedienst.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40211923",
+      "hash": "sha256:bdc083593f881bd64d8c879a29f6aec499f597604998f5d8e806aef45bcd6a54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40010393",
+      "hash": "sha256:4142423cecdcf15729605f6cd4130f2652f09c9dd5aa0bd317d73212a1c4c539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8c",
+      "dokumentnummer": "NOR40179630",
+      "hash": "sha256:adf550d2fccaecc886cc012673790b73d856f02c83707c5a19347e36e34fc6db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ethikkommission.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8d",
+      "dokumentnummer": "NOR40120527",
+      "hash": "sha256:7e86ee82e077d6d6a54f1b4d4ce59ed24a856957a96b3a46afa22c9c2c941a00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8e",
+      "dokumentnummer": "NOR40211924",
+      "hash": "sha256:ef397f33de1a7ddb6daaed3f40c9cb71b4a83db9af5cfe9ca94faa1d5a02e5a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8f",
+      "dokumentnummer": "NOR40060867",
+      "hash": "sha256:e0af587a42e852548e1cc22647311810ffea01bdc29f9d3f56bb9443f25f845c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "8g",
+      "dokumentnummer": "NOR40179642",
+      "hash": "sha256:a9a0f8423a44f8e4e06e30fe9e7aee67cd96847bde4ff8a99b265e192fe385d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
       "nummer": "9",
       "dokumentnummer": "NOR40271164",
       "hash": "sha256:947035fb785ff81747a45ede6e974787593feb242c21328322646deca26613dd",
@@ -925,6 +1029,198 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KAKuG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aerztedienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aerztedienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aerztedienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ethikkommission.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ethikkommission.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Ethikkommission.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/HygieneUndTechnik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §8g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/BlutUndMuttermilch.lean"
       ]
     },
     {

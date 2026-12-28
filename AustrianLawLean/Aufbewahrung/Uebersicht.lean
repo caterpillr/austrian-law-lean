@@ -10,6 +10,7 @@ import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.KAKuG.BlutUndMuttermilch
 import AustrianLawLean.KAKuG.Krankengeschichte
 import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.GuKG.Pflichten
@@ -116,6 +117,7 @@ inductive Zeile
   | mediator
   | fortpflanzung
   | organspende
+  | blutdepot
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -163,6 +165,7 @@ def jahre : Zeile → Nat
   | .mediator => 7
   | .fortpflanzung => 30
   | .organspende => 30
+  | .blutdepot => 30
 
 /-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
@@ -193,7 +196,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung, .organspende].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung, .organspende, .blutdepot].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -292,6 +295,12 @@ theorem zahl_arbeitsunfall :
 theorem zahl_organspende :
     KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende)) = .ja ∧
     KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende))) = .offen := by
+  decide +kernel
+
+/-- § 8f Abs 3 KAKuG: Unterlagen des Blutdepots mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/
+theorem zahl_blutdepot :
+    KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot)) = .ja ∧
+    KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot))) = .offen := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
