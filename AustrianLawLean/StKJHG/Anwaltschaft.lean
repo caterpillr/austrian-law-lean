@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026. Gesetzesnummer 20001012. Dokumentnummern: § 39 `LST40017790` (ab
-31. 12. 2014), § 40 `LST40014826` (ab 31. 12. 2013). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+31. 12. 2014; davor `LST40014825`), § 40 `LST40014826` (ab 31. 12. 2013). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Wortlaut
 
@@ -42,7 +42,8 @@ Tätigkeitsbericht zu erstatten.“
 
 ## Geltungsbeginn
 
-§ 39 in dieser Fassung seit 31. 12. 2014 (§ 51a Abs 1), § 40 seit 31. 12. 2013.
+§§ 39 und 40 seit 31. 12. 2013. Die frühere Fassung des § 39 (`LST40014825`, bis 30. 12. 2014) wurde gelesen: Fünfjahresdauer und
+Weiterführung der Geschäfte standen schon darin; neu ist nur, dass bei Wiederbestellung von der Ausschreibung abgesehen werden kann.
 
 ## Nicht modelliert
 
@@ -59,9 +60,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 39 Abs 2 und 3: Führt die Person am Tag `tag` die Geschäfte? Verzicht, Tod oder Abberufung (`amtBeendet`, bis zum Tag
 `tag` eingetreten) beenden das Amt. Sonst ist sie ab der Bestellung für fünf Jahre bestellt und führt die Geschäfte danach bis
-zur Neubestellung weiter. `none` für Tage vor dem 31. 12. 2014. **Lesart:** auch für vorher Bestellte. -/
+zur Neubestellung weiter. `none` für Tage vor dem 31. 12. 2013. -/
 def fuehrtGeschaefte (bestellt tag : Datum) (neubestellt amtBeendet : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2014, 12, 31⟩ then none
+  if Datum.lt tag ⟨2013, 12, 31⟩ then none
   else some (!amtBeendet && Datum.le bestellt tag && (Datum.le tag (Datum.plusJahre bestellt 5) || !neubestellt))
 
 /-- Gründe der Abberufung (§ 39 Abs 3 Z 1 bis 3). -/
@@ -105,12 +106,12 @@ def berichtspflichtEingehalten (letzter heute : Datum) : Wertung :=
 /-! ## Sätze und Beispiele -/
 
 /-- Ohne Neubestellung und ohne Amtsende nach Abs 3 endet die Geschäftsführung nicht mit den fünf Jahren. -/
-theorem stkjhg_ohne_neubestellung_weiter (bestellt tag : Datum) (h : Datum.lt tag ⟨2014, 12, 31⟩ = false)
+theorem stkjhg_ohne_neubestellung_weiter (bestellt tag : Datum) (h : Datum.lt tag ⟨2013, 12, 31⟩ = false)
     (v : Datum.le bestellt tag = true) : fuehrtGeschaefte bestellt tag false false = some true := by
   simp [fuehrtGeschaefte, h, v]
 
 /-- Nach Verzicht, Tod oder Abberufung führt die Person die Geschäfte nicht mehr. -/
-theorem stkjhg_amtsende_beendet (bestellt tag : Datum) (h : Datum.lt tag ⟨2014, 12, 31⟩ = false) (neubestellt : Bool) :
+theorem stkjhg_amtsende_beendet (bestellt tag : Datum) (h : Datum.lt tag ⟨2013, 12, 31⟩ = false) (neubestellt : Bool) :
     fuehrtGeschaefte bestellt tag neubestellt true = some false := by
   simp [fuehrtGeschaefte, h]
 
@@ -121,8 +122,8 @@ example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2022, 1, 1⟩ false true = some f
 example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 1⟩ true false = some true := by decide +kernel
 example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ true false = some false := by decide +kernel
 example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2020, 2, 29⟩ false false = some false := by decide
-example : fuehrtGeschaefte ⟨2012, 1, 1⟩ ⟨2014, 12, 30⟩ false false = none := by decide
-example : fuehrtGeschaefte ⟨2012, 1, 1⟩ ⟨2020, 1, 1⟩ false false = some true := by decide +kernel
+example : fuehrtGeschaefte ⟨2012, 1, 1⟩ ⟨2013, 12, 30⟩ false false = none := by decide
+example : fuehrtGeschaefte ⟨2016, 1, 1⟩ ⟨2022, 1, 1⟩ false false = some true := by decide +kernel
 example : wichtigerGrund ⟨.nein, .nein, true⟩ = .ja := by decide
 example : wichtigerGrund ⟨.ja, .nein, false⟩ = .ja := by decide
 example : wichtigerGrund ⟨.nein, .ja, false⟩ = .ja := by decide
