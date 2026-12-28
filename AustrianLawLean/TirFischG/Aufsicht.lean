@@ -34,8 +34,7 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 ## Befunde
 
 * **Getilgte Verurteilung schadet nicht (`getilgt_schadet_nicht`).**
-* **Nur die dringende schwerwiegende Übertretung erlaubt die Verweisung (`verweisung_nur_schwerwiegend`).**
-* **§ 39 Abs 2 lit b verlangt die österreichische Staatsbürgerschaft (`ohne_staatsbuergerschaft_nicht`);** ob Unionsrecht anderes
+* **§ 39 Abs 2 lit b verlangt die österreichische Staatsbürgerschaft (`ohne_staatsbuergerschaft_nicht`, ausgewiesen);** ob Unionsrecht anderes
   verlangt, ist hier nicht geprüft.
 
 ## Annahmen und Lesarten
@@ -49,7 +48,7 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 * § 39 Abs 1 (Pflicht zur Bestellung, gemeinsames Organ), Abs 5 (Selbstausübung), Abs 6 und 7; § 40 Abs 2 bis 4 und 6; § 41 (Beauftragte); § 43 Abs 2 bis 6.
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht`, `verweisung_nur_schwerwiegend`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht`
 
 namespace AustrianLawLean.TirFischG
 
@@ -98,6 +97,7 @@ theorem getilgt_schadet_nicht :
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true, getilgtOderBeschraenkt := true } ⟨2026, 6, 1⟩ = some ja ∧
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true } ⟨2026, 6, 1⟩ = some nein := by decide +kernel
 
+/-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem ohne_staatsbuergerschaft_nicht (p : Aufsichtsbewerber) (tag : Datum) (h : p.oesterreicher = false)
     (ht : vorInkrafttreten tag = false) : aufsichtVoraussetzungen p tag = some nein := by
   simp [aufsichtVoraussetzungen, ht, h]
@@ -167,6 +167,7 @@ def darfVerweisen (a : Antreffen) : Bool := a.dringenderVerdacht && a.schwerwieg
 /-- § 43 Abs 1 lit c: vorläufig beschlagnahmen und untersuchen. -/
 def darfBeschlagnahmen (a : Antreffen) : Bool := a.verdacht || a.dringenderVerdacht
 
+/-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem verweisung_nur_schwerwiegend (a : Antreffen) (h : darfVerweisen a = true) :
     a.schwerwiegend = true ∧ darfAnhalten a = true := by
   simp only [darfVerweisen, Bool.and_eq_true] at h

@@ -13,8 +13,8 @@ Gesetzesnummer `20000855`.
 Zitate (Wortlaut aus dem RIS-Text):
 * **§ 2 Abs 7:** „Hochgebirgsseen sind natürliche stehende Gewässer mit einer Wasserfläche über 2.000 m² über einer Seehöhe von
   1.500 m.“
-* **§ 3 Abs 5:** „ist der Bezirksverwaltungsbehörde vom neuen Fischereiberechtigten innerhalb eines Monats nach dem Erwerb
-  schriftlich anzuzeigen“
+* **§ 3 Abs 5:** „Eine Änderung von Fischereirechten durch eine Veräußerung von Anteilen oder eine Realteilung ist der
+  Bezirksverwaltungsbehörde vom neuen Fischereiberechtigten innerhalb eines Monats nach dem Erwerb schriftlich anzuzeigen.“
 * **§ 5 Abs 1:** „Die Bezirksverwaltungsbehörde hat auf Antrag des Fischereiberechtigten“ ein Fischwasser, „an dem nur ein
   Fischereirecht besteht und das die Voraussetzungen nach § 4 Abs. 2 erfüllt“, als Eigenrevier festzulegen.
 * **§ 9 Abs 2:** Die Fischerei darf, außer in den Revieren nach Abs 3, nur von Personen ausgeübt werden, die
@@ -36,7 +36,7 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
 * VwGH 18. 10. 2016, Ro 2016/03/0019 (`ECLI:AT:VWGH:2016:RO2016030019.J03`, zum Antragserfordernis des § 5 Abs 1
   Fischereigesetz 2002, das § 5 Abs 1 heute ebenso enthält): Ein Eigenrevier darf nur auf Antrag des Fischereiberechtigten festgelegt werden; liegen die Voraussetzungen vor, hat
   er einen Rechtsanspruch darauf.
-* Zu §§ 2 bis 7, 9 und 19 des Gesetzes 2020 ist in den Rechtssätzen keine Entscheidung gefunden; Die einzige Entscheidung
+* Zu §§ 2 bis 7, 9 und 19 des Gesetzes 2020 ist in den Rechtssätzen keine Entscheidung gefunden. Die einzige Entscheidung
   zu § 7 Abs 3 (LVwG Tirol LVwG-2024/44/2680-23, 13. 1. 2026) behob den Bescheid, weil der Antrag im Beschwerdeverfahren
   zurückgezogen wurde; sie ist hier nicht verwendet
   (RIS-Abfragen am 28. Dezember 2026: VwGH, LVwG, Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
@@ -44,10 +44,10 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
 ## Befunde
 
 * **Ohne Antrag kein Eigenrevier (`eigenrevier_ohne_antrag`), aber Einbeziehung in ein benachbartes Gemeinschaftsrevier
-  (`einbeziehung_ohne_antrag`, § 6 Abs 2).**
+  (`einbeziehung_ohne_antrag`, § 6 Abs 2), wenn das Wasser als Eigenrevier taugt und es ein benachbartes gibt.**
 * **§ 9 Abs 3 verlangt mehr, nicht anderes (`berufsfischer_braucht_abs2`):** Wer über 130 ha beruflich und geeignet fischt, braucht
   weiterhin Volljährigkeit und Fischerkarte.
-* **Am Monatsende ohne Werktag offen (`anzeigefrist_wochenende`):** Ob sich die Monatsfrist der Anzeige nach § 33 Abs 2 AVG auf
+* **Fristende am Wochenende: offen (`anzeigefrist_wochenende`):** Ob sich die Monatsfrist der Anzeige nach § 33 Abs 2 AVG auf
   den nächsten Werktag verschiebt, sagt § 3 Abs 5 nicht.
 
 ## Annahmen und Lesarten
@@ -66,7 +66,7 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
   (Grenzänderung, „wesentlich verbessert“); § 7 (Zuweisung, angemessene Vergütung); § 8 (Kataster).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 2 bis 6, 9, 19, 65 (Reviere, Berufsfischer, Anzeige) | `eigenrevier_ohne_antrag`, `berufsfischer_braucht_abs2`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 2 bis 6, 9, 19, 65 (Reviere, Berufsfischer, Anzeige) | `anzeigefrist_wochenende`, `berufsfischer_braucht_abs2`
 
 namespace AustrianLawLean.TirFischG
 
@@ -81,19 +81,21 @@ def fristGewahrt (ende eingang : Datum) : Wertung :=
   else if Datum.le eingang (Fristende.fristendeAvg33 ende) then offen
   else nein
 
-/-- § 3 Abs 5: Anzeige eines Erwerbs innerhalb eines Monats; `none` für Erwerbe vor dem Inkrafttreten. -/
-def erwerbAnzeige (erwerb eingang : Datum) : Option Wertung :=
-  if vorInkrafttreten erwerb then none else some (fristGewahrt (erwerb.plusMonate 1) eingang)
+/-- § 3 Abs 5: Anzeige eines Erwerbs durch Veräußerung von Anteilen oder Realteilung innerhalb eines Monats. `none`, wenn der
+Absatz den Erwerb nicht nennt (dann keine Aussage) oder der Erwerb vor dem Inkrafttreten liegt. -/
+def erwerbAnzeige (anteileOderRealteilung : Bool) (erwerb eingang : Datum) : Option Wertung :=
+  if !anteileOderRealteilung || vorInkrafttreten erwerb then none else some (fristGewahrt (erwerb.plusMonate 1) eingang)
 
 /-- § 3 Abs 5 am Grenzfall: Der letzte Tag ist rechtzeitig. -/
-example : erwerbAnzeige ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some ja := by decide +kernel
-example : erwerbAnzeige ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = some nein := by decide +kernel
-example : erwerbAnzeige ⟨2020, 12, 1⟩ ⟨2020, 12, 2⟩ = none := by decide +kernel
+example : erwerbAnzeige true ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some ja := by decide +kernel
+example : erwerbAnzeige true ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = some nein := by decide +kernel
+example : erwerbAnzeige true ⟨2020, 12, 1⟩ ⟨2020, 12, 2⟩ = none := by decide +kernel
+example : erwerbAnzeige false ⟨2026, 3, 10⟩ ⟨2026, 6, 1⟩ = none := by decide +kernel
 
 /-- § 3 Abs 5: Die Monatsfrist nach einem Erwerb am 3. September 2026 endet rechnerisch am Samstag, 3. Oktober; am Montag danach
 ist die Antwort offen, am Dienstag verspätet. -/
 theorem anzeigefrist_wochenende :
-    erwerbAnzeige ⟨2026, 9, 3⟩ ⟨2026, 10, 5⟩ = some offen ∧ erwerbAnzeige ⟨2026, 9, 3⟩ ⟨2026, 10, 6⟩ = some nein := by
+    erwerbAnzeige true ⟨2026, 9, 3⟩ ⟨2026, 10, 5⟩ = some offen ∧ erwerbAnzeige true ⟨2026, 9, 3⟩ ⟨2026, 10, 6⟩ = some nein := by
   decide +kernel
 
 /-! ## § 2 Abs 7, § 4 Abs 2: Hochgebirgssee, Reviertauglichkeit -/
@@ -122,18 +124,23 @@ Gesamtheit tauglich sind. -/
 def gemeinschaftsrevierFestzulegen (verschiedenePersonen : Bool) (gesamtheitTauglich : Wertung) : Wertung :=
   if verschiedenePersonen then gesamtheitTauglich else nein
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem eigenrevier_ohne_antrag (r : Bool) (t : Wertung) : eigenrevierFestzulegen false r t = nein := by
   cases r <;> cases t <;> rfl
 
 /-- § 6 Abs 2: Fischwässer einer Person, die als Eigenrevier taugen, aber nicht beantragt werden, sind in ein benachbartes
-Gemeinschaftsrevier einzubeziehen. -/
-def einbeziehungPflicht (einRechteinhaber antrag : Bool) (tauglichAlsEigenrevier : Wertung) : Wertung :=
-  if einRechteinhaber && !antrag then tauglichAlsEigenrevier else nein
+Gemeinschaftsrevier einzubeziehen; das setzt voraus, dass es eines gibt (sonst bleibt die Zuweisung nach § 7). -/
+def einbeziehungPflicht (einRechteinhaber antrag benachbartesRevier : Bool) (tauglichAlsEigenrevier : Wertung) : Wertung :=
+  if einRechteinhaber && !antrag && benachbartesRevier then tauglichAlsEigenrevier else nein
 
-theorem einbeziehung_ohne_antrag (t : Wertung) : einbeziehungPflicht true false t = t ∧ einbeziehungPflicht true true t = nein :=
+/-- Ausgewiesen: entfaltet nur die Definition. -/
+theorem einbeziehung_ohne_antrag (t : Wertung) :
+    einbeziehungPflicht true false true t = t ∧ einbeziehungPflicht true true true t = nein :=
   ⟨rfl, rfl⟩
 
-example : einbeziehungPflicht false false ja = nein := by decide
+example : einbeziehungPflicht true false false ja = nein := by decide
+
+example : einbeziehungPflicht false false true ja = nein := by decide
 
 /-- § 5 Abs 1 und § 6 Abs 1 schließen sich beim selben Fischwasser aus (Personenfrage); § 6 Abs 2 gilt daneben. -/
 theorem eigen_oder_gemeinschaft (a : Bool) (t u : Wertung) (verschieden : Bool) :
@@ -168,9 +175,11 @@ def berufsfischerGeeignet (facharbeiter meister berufsfischerpatent : Bool) : Bo
 def abs2Erfuellt (p : Ausuebender) (tag : Datum) : Wertung :=
   if Datum.vollendetAmAnfang p.geburt tag 18 && !p.vertreten && p.tirolerKarte then p.entscheidungsfaehig else nein
 
-/-- § 9 Abs 2 und 3: Über 130 ha stehende Wasserfläche braucht es zusätzlich fachliche Eignung und berufliche Ausübung.
+/-- § 9 Abs 2 und 3, nur die persönlichen Voraussetzungen (‚nur von Personen‘): `ja` heißt nicht, dass die Person fischen darf;
+dafür braucht es außerdem ein Revier oder zugewiesenes Wasser (Abs 1) und die Befugnis (§ 2 Abs 12). Über 130 ha stehende
+Wasserfläche braucht es zusätzlich fachliche Eignung und berufliche Ausübung.
 `none`, wenn das Gesetz am `tag` noch nicht galt. -/
-def darfAusueben (p : Ausuebender) (stehendeFlaecheQm : Nat) (tag : Datum) : Option Wertung :=
+def persoenlichGeeignet (p : Ausuebender) (stehendeFlaecheQm : Nat) (tag : Datum) : Option Wertung :=
   if vorInkrafttreten tag then none
   else some <|
     if 1300000 < stehendeFlaecheQm && !(p.fachlichGeeignet && p.beruflich) then nein else abs2Erfuellt p tag
@@ -181,21 +190,22 @@ def musterFischer : Ausuebender :=
     beruflich := false }
 
 /-- § 9 Abs 3: „mehr als 130 ha“, 130 ha selbst zählen noch zu Abs 2. -/
-example : darfAusueben musterFischer 1300000 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
-example : darfAusueben musterFischer 1300001 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben { musterFischer with fachlichGeeignet := true, beruflich := true } 2000000 ⟨2026, 6, 1⟩ = some ja := by
+example : persoenlichGeeignet musterFischer 1300000 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
+example : persoenlichGeeignet musterFischer 1300001 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlichGeeignet { musterFischer with fachlichGeeignet := true, beruflich := true } 2000000 ⟨2026, 6, 1⟩ = some ja := by
   decide +kernel
-example : darfAusueben { musterFischer with geburt := ⟨2008, 6, 2⟩ } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben { musterFischer with geburt := ⟨2008, 6, 1⟩ } 0 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
-example : darfAusueben { musterFischer with entscheidungsfaehig := offen } 0 ⟨2026, 6, 1⟩ = some offen := by decide +kernel
-example : darfAusueben { musterFischer with vertreten := true } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben musterFischer 0 ⟨2020, 12, 31⟩ = none := by decide +kernel
+example : persoenlichGeeignet { musterFischer with geburt := ⟨2008, 6, 2⟩ } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlichGeeignet { musterFischer with geburt := ⟨2008, 6, 1⟩ } 0 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
+example : persoenlichGeeignet { musterFischer with entscheidungsfaehig := offen } 0 ⟨2026, 6, 1⟩ = some offen := by decide +kernel
+example : persoenlichGeeignet { musterFischer with vertreten := true } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlichGeeignet musterFischer 0 ⟨2020, 12, 31⟩ = none := by decide +kernel
 example : berufsfischerGeeignet false false true = true ∧ berufsfischerGeeignet false false false = false := by decide
 
-/-- § 9 Abs 3 verlangt „neben den Voraussetzungen nach Abs. 2“: Wo ein Berufsfischer fischen darf, erfüllt er auch Abs 2. -/
-theorem berufsfischer_braucht_abs2 (p : Ausuebender) (q : Nat) (tag : Datum) (h : darfAusueben p q tag = some ja) :
+/-- § 9 Abs 3 verlangt „neben den Voraussetzungen nach Abs. 2“: Wer die persönlichen Voraussetzungen erfüllt, erfüllt auch die des
+Abs 2. -/
+theorem berufsfischer_braucht_abs2 (p : Ausuebender) (q : Nat) (tag : Datum) (h : persoenlichGeeignet p q tag = some ja) :
     abs2Erfuellt p tag = ja := by
-  unfold darfAusueben at h
+  unfold persoenlichGeeignet at h
   split at h
   · cases h
   · simp only [Option.some.injEq] at h

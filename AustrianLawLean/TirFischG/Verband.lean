@@ -53,7 +53,8 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 
 ## Nicht modelliert
 
-* § 45, § 46, §§ 49, 50, 53, 57, 58, 60, 61 (Aufgaben, Organe, Geschäftsstelle, Satzung); § 48 Abs 6 letzte Sätze.
+* § 45, § 46, §§ 49, 50, 53, 57, 58, 60, 61 (Aufgaben, Organe, Geschäftsstelle, Satzung); § 48 Abs 6 letzte Sätze; weitere Absätze der §§ 44, 47, 54, 55 und 59
+  (bei § 59 Abs 3 die Erweislichkeit der Rechtswidrigkeit und ihr Einfluss auf das Ergebnis).
 -/
 
 -- Modultabelle: Tiroler Fischereigesetz 2020 §§ 44, 47, 48, 51, 52, 54 bis 56, 59 (Verband: Quoren, Disziplinarrecht) | `enthaltung_zaehlt_als_nein`, `ohne_hinweis_kein_quorum`
@@ -140,14 +141,15 @@ example : revierausschussBeschlussfaehig false true true 2 = true := by decide
 example : revierausschussBeschlussfaehig true true true 2 = false := by decide
 example : revierausschussBeschlussfaehig true true true 3 = true := by decide
 
-/-- § 48 Abs 3 Satz 1, § 52 Abs 3: Sitzung ist einzuberufen. Beim Landesvorstand vier Mitglieder, beim Revierausschuss zwei, in
+/-- § 48 Abs 3 Satz 1, § 52 Abs 3: Ob ein Verlangen zur Einberufung zwingt. Daneben ist ‚nach Bedarf‘ einzuberufen, `false`
+heißt also nicht, dass keine Sitzung einzuberufen ist. Beim Landesvorstand vier Mitglieder, beim Revierausschuss zwei, in
 beiden Fällen auch das Verlangen der Behörde. Verlangt wird ein schriftliches Verlangen; die Form ist nicht Eingabe. -/
-def sitzungZwingend (landesvorstand behoerdeVerlangt : Bool) (verlangendeMitglieder : Nat) : Bool :=
+def sitzungVerlangt (landesvorstand behoerdeVerlangt : Bool) (verlangendeMitglieder : Nat) : Bool :=
   behoerdeVerlangt || decide ((if landesvorstand then 4 else 2) ≤ verlangendeMitglieder)
 
-example : sitzungZwingend true false 4 = true ∧ sitzungZwingend true false 3 = false := by decide
-example : sitzungZwingend false false 2 = true ∧ sitzungZwingend false false 1 = false := by decide
-example : sitzungZwingend true true 0 = true := by decide
+example : sitzungVerlangt true false 4 = true ∧ sitzungVerlangt true false 3 = false := by decide
+example : sitzungVerlangt false false 2 = true ∧ sitzungVerlangt false false 1 = false := by decide
+example : sitzungVerlangt true true 0 = true := by decide
 
 /-- § 48 Abs 6, § 52 Abs 6: Umlaufbeschluss. Ab 1. Jänner 2024 in dringenden Fällen, vorher nur nach Satzung. -/
 def umlaufZulaessig (dringend satzungErlaubt : Bool) (tag : Datum) : Option Bool :=
@@ -195,9 +197,10 @@ def strafeImRahmen : Disziplinarstrafe → Bool
 example : strafeImRahmen (.geldstrafe 50000) = true ∧ strafeImRahmen (.geldstrafe 50001) = false := by decide
 example : strafeImRahmen .strengerVerweis = true := by decide
 
-/-- § 55 Abs 5: Verfolgungs- oder Vollstreckungsfrist von drei Jahren, verlängert um die Tage vor den Gerichten. -/
+/-- § 55 Abs 5: Verfolgungs- oder Vollstreckungsfrist von drei Jahren, verlängert um die Tage vor den Gerichten. `none`, wenn die
+Frist vor dem Inkrafttreten begonnen hat. -/
 def dreiJahresFristOffen (beginn tag : Datum) (tageVorGericht : Nat) : Option Bool :=
-  if beginn.jahr < 2000 ∨ tag.jahr < 2000 then none
+  if vorInkrafttreten beginn then none
   else some (decide (tag.toTag ≤ (beginn.plusJahre 3).toTag + tageVorGericht))
 
 theorem verjaehrung_am_jahrestag :
@@ -206,7 +209,7 @@ theorem verjaehrung_am_jahrestag :
 
 example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 14⟩ 10 = some true := by decide +kernel
 example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 15⟩ 10 = some false := by decide +kernel
-example : dreiJahresFristOffen ⟨1999, 5, 4⟩ ⟨2001, 5, 4⟩ 0 = none := by decide +kernel
+example : dreiJahresFristOffen ⟨2019, 5, 4⟩ ⟨2021, 5, 4⟩ 0 = none := by decide +kernel
 
 /-! ## § 56, § 59: Amtsdauer, Verzicht, Wahlprüfung -/
 

@@ -53,6 +53,8 @@ Zitate (Wortlaut aus dem RIS-Text):
   es offen.
 * **Vier Wochen, zwei Monate (Schweigen):** Ob § 33 Abs 2 AVG das Ende verschiebt, ist offen: Zwischen rechnerischem Ende und dem
   nächsten Werktag ist die Fiktion `offen`.
+* **Vollständige Anzeige (§ 12 Abs 2):** Auch eine Anzeige, die nicht genug Berechtigte unterfertigt haben, gilt hier als
+  ‚vollständig‘ und löst die zwei Monate aus; der Befund zum Schweigen hängt an dieser Lesart.
 * **‚Wiederholt‘** ist mindestens zweimal.
 * **Widerruf bei Streit:** Ist der Widerruf der Bestellung unter den Berechtigten strittig, gibt `widerrufPflicht` `offen`
   (LVwG-2020/46/2445-6).
@@ -60,7 +62,8 @@ Zitate (Wortlaut aus dem RIS-Text):
 ## Nicht modelliert
 
 * § 10 Abs 1 letzte Sätze (Auftrag, Versteigerung, Aufteilung des Erlöses), Abs 2, Abs 5 (Beilagen); § 11.
-* § 12 Abs 3 Inhalte im Einzelnen (nur die 75-%-Klausel); Abs 7 (Auftrag, Versteigerung).
+* § 12 Abs 3 (die Inhalte des Statuts sind eine einzige Wertung `statutGemaess`), Abs 4
+  (Statutänderung); Abs 7 (Auftrag, Versteigerung).
 * § 13 Abs 2 (Pächter nur, wer § 9 Abs 2 oder 3 erfüllt; sinngemäße Anwendung bei Mehrheiten), § 14 Abs 3 Satz 3 (Anzeige des Erlöschens).
 -/
 
@@ -115,18 +118,24 @@ structure Revierlage where
   /-- juristische Person oder Personenmehrheit. -/
   mehrheitOderJuristisch : Bool
   selbstbewirtschaftung : Bool
+  /-- der Pächter ist eine juristische Person oder Personenmehrheit (§ 13 Abs 2 Satz 2). -/
+  paechterMehrheitOderJuristisch : Bool
 
-/-- § 10 Abs 1 lit a bis d: Ein Bewirtschafter ist zu bestellen. -/
+/-- § 10 Abs 1 lit a bis d, § 13 Abs 2 Satz 2 (bei Verpachtung an eine juristische Person oder Personenmehrheit gilt § 10 Abs 1
+lit c sinngemäß): Ein Bewirtschafter ist zu bestellen. -/
 def bewirtschafterNoetig (l : Revierlage) : Bool :=
-  if l.gemeinschaftsrevier then l.selbstbewirtschaftung
-  else !l.verpachtet && (l.mehrheitOderJuristisch || !l.uebtSelbstAus)
+  if l.verpachtet then l.paechterMehrheitOderJuristisch
+  else if l.gemeinschaftsrevier then l.selbstbewirtschaftung
+  else l.mehrheitOderJuristisch || !l.uebtSelbstAus
 
-example : bewirtschafterNoetig ⟨false, false, false, false, false⟩ = true := by decide
-example : bewirtschafterNoetig ⟨false, false, true, false, false⟩ = false := by decide
-example : bewirtschafterNoetig ⟨false, false, true, true, false⟩ = true := by decide
-example : bewirtschafterNoetig ⟨false, true, false, true, false⟩ = false := by decide
-example : bewirtschafterNoetig ⟨true, false, true, false, true⟩ = true := by decide
-example : bewirtschafterNoetig ⟨true, true, false, true, false⟩ = false := by decide
+example : bewirtschafterNoetig ⟨false, false, false, false, false, false⟩ = true := by decide
+example : bewirtschafterNoetig ⟨false, false, true, false, false, false⟩ = false := by decide
+example : bewirtschafterNoetig ⟨false, false, true, true, false, false⟩ = true := by decide
+example : bewirtschafterNoetig ⟨false, true, false, true, false, false⟩ = false := by decide
+example : bewirtschafterNoetig ⟨true, false, true, false, true, false⟩ = true := by decide
+example : bewirtschafterNoetig ⟨true, true, false, true, false, false⟩ = false := by decide
+example : bewirtschafterNoetig ⟨false, true, false, false, false, true⟩ = true := by decide
+example : bewirtschafterNoetig ⟨true, true, false, false, false, true⟩ = true := by decide
 
 /-- Ein Verfahrensereignis mit Rechtskraftdatum liegt ‚in den letzten drei Jahren‘ vor dem `tag`; am dritten Jahrestag offen. -/
 def inDreiJahren (rechtskraft tag : Datum) : Wertung :=
@@ -232,10 +241,11 @@ example : weitereUntersagung 80 100 false = true := by decide
 example : weitereUntersagung 0 100 true = true := by decide
 example : weitereUntersagung 74 100 false = false := by decide
 
-/-- § 12 Abs 6 Satz 2: Der Beschluss zum Abschluss oder zur Verlängerung der Pacht braucht 75 v. H. -/
-def pachtbeschlussWirksam (zustimmend gesamt : Nat) : Bool := dreiViertel zustimmend gesamt
+/-- § 12 Abs 6 Satz 2: Der Beschluss zum Abschluss oder zur Verlängerung der Pacht braucht 75 v. H.; `true` heißt nur, dass diese
+Mehrheit erreicht ist, nicht dass der Vertrag wirksam ist (§ 13 Abs 3). -/
+def pachtbeschlussMehrheit (zustimmend gesamt : Nat) : Bool := dreiViertel zustimmend gesamt
 
-example : pachtbeschlussWirksam 75 100 = true ∧ pachtbeschlussWirksam 50 100 = false := by decide
+example : pachtbeschlussMehrheit 75 100 = true ∧ pachtbeschlussMehrheit 50 100 = false := by decide
 
 /-! ## § 13: Verpachtung -/
 
@@ -279,7 +289,7 @@ example : pachtvorlage ⟨2026, 6, 1⟩ ⟨2026, 6, 23⟩ = some nein := by deci
 def pachtVersagungPflicht (widerspricht fehltBewirtschafterregel aufloesung3J unverhaeltnis : Wertung) : Wertung :=
   ((widerspricht.oder aufloesung3J).und unverhaeltnis.nicht).oder fehltBewirtschafterregel
 
-/-- § 13 Abs 3: Die Ausnahme der Verhältnismäßigkeit gilt nicht für lit b. -/
+/-- § 13 Abs 3: Die Ausnahme der Verhältnismäßigkeit gilt nicht für lit b. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem keine_ausnahme_bei_lit_b (w a u : Wertung) : pachtVersagungPflicht w ja a u = ja := by
   cases w <;> cases a <;> cases u <;> rfl
 

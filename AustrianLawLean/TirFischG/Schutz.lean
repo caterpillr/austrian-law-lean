@@ -38,9 +38,9 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 
 ## Befunde
 
-* **Invasive Arten auch nicht durch Anordnung (`invasiv_nie`).**
+* **Invasive Arten auch nicht durch Anordnung (`invasiv_nie`,** ausgewiesen: folgt unmittelbar aus der Definition).
 * **Die Ausnahme des § 33 Abs 8 erfasst den ganzen Katalog (`untersuchung_nicht_erfasst`):** Sie nimmt die Abs 1 bis 6 aus, also
-  auch die Verbote von Sprengstoffen und Giften; ob andere Gesetze sie verbieten, sagt das Modell nicht.
+  auch die Verbote von Sprengstoffen und Giften und eine Verordnung nach Abs 4, nicht aber eine nach Abs 9; ob andere Gesetze sie verbieten, sagt das Modell nicht.
 * **Nach vier Wochen ohne Untersagung darf ausgesetzt werden (`schweigen_erlaubt_besatz`).**
 
 ## Annahmen und Lesarten
@@ -54,10 +54,13 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 ## Nicht modelliert
 
 * § 20 Abs 1 (Bewirtschaftungsziel), Abs 2 (Meldepflicht bei Missständen), Abs 3, Abs 5; § 21 Abs 3 Sätze 2 und 3 (Bewilligungsvoraussetzungen), Abs 7 und 8
-  (Umweltorganisationen); § 22 Abs 2, Abs 4; § 33 Abs 4, Abs 9 und 10.
+  (Umweltorganisationen); § 20 Abs 4 Satz 2 die Meldung der Tageslizenz-Inhaber; § 22 Abs 1 (Voraussetzungen der
+  Bewilligung), Abs 2, Abs 4; § 33 Inhalt der Verordnungen nach Abs 4 und 9, Abs 10.
+* § 23 (Bewirtschaftungsbeschränkungen, vor allem für Hochgebirgsseen, etwa beim Besatz und bei den Lizenzen): Ein solcher
+  Bescheid steht neben `aussetzenErlaubt` und `erteilbar` und ist dort nicht berücksichtigt. § 24 (Betreten fremder Grundstücke).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 20 Abs 4, 21, 22, 33 (Meldungen, Besatz, Weidgerechtigkeit) | `invasiv_nie`, `untersuchung_nicht_erfasst`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 20 Abs 4, 21, 22, 33 (Meldungen, Besatz, Weidgerechtigkeit) | `schweigen_erlaubt_besatz`, `untersuchung_nicht_erfasst`
 
 namespace AustrianLawLean.TirFischG
 
@@ -220,8 +223,10 @@ structure Fang where
   amVortagAngezeigt : Bool
   /-- Untersuchung nach Art 5 oder 8 oder Programm nach Art 11 der Richtlinie 2000/60/EG. -/
   wasserrahmenUntersuchung : Bool
-  /-- Eine Verordnung nach Abs 9 (oder Abs 4) verbietet es. -/
-  verordnungVerbietet : Bool
+  /-- Eine Verordnung nach Abs 4 verbietet es (fällt unter die Ausnahme des Abs 8). -/
+  verordnungAbs4Verbietet : Bool
+  /-- Eine Verordnung nach Abs 9 verbietet es (bleibt auch bei Abs 8). -/
+  verordnungAbs9Verbietet : Bool
 
 /-- Ergebnis zu § 33. -/
 inductive Weidgerecht where
@@ -240,8 +245,9 @@ def stromGedeckt (f : Fang) : Bool :=
 
 /-- § 33 Abs 2 bis 9. Abs 8 nimmt nur die Abs 1 bis 6 aus; ein Verbot der Verordnung nach Abs 9 bleibt. -/
 def weidgerecht (f : Fang) : Weidgerecht :=
-  if f.verordnungVerbietet then .verboten
+  if f.verordnungAbs9Verbietet then .verboten
   else if f.wasserrahmenUntersuchung then .nichtErfasst
+  else if f.verordnungAbs4Verbietet then .verboten
   else match f.mittel with
     | .sprengstoffOderGift => .verboten
     | .schussOderHarpune => .verboten
@@ -256,23 +262,34 @@ def weidgerecht (f : Fang) : Weidgerecht :=
 
 def musterFang : Fang :=
   { mittel := .netz, berufsfischer := false, laichgewinnung := false, bewilligt := false, ausschussAbfischung := false,
-    amVortagAngezeigt := false, wasserrahmenUntersuchung := false, verordnungVerbietet := false }
+    amVortagAngezeigt := false, wasserrahmenUntersuchung := false,
+    verordnungAbs4Verbietet := false, verordnungAbs9Verbietet := false }
 
-theorem untersuchung_nicht_erfasst :
-    weidgerecht { musterFang with mittel := .sprengstoffOderGift, wasserrahmenUntersuchung := true } = .nichtErfasst := by
+/-- § 33 Abs 8: Bei einer Bestandsuntersuchung gilt für jedes Fangmittel weder der Katalog der Abs 2 und 3 noch eine Verordnung
+nach Abs 4; nur ein Verbot nach Abs 9 bleibt. -/
+theorem untersuchung_nicht_erfasst (f : Fang) (hu : f.wasserrahmenUntersuchung = true) (h9 : f.verordnungAbs9Verbietet = false) :
+    weidgerecht f = .nichtErfasst := by
+  simp [weidgerecht, hu, h9]
+
+example : weidgerecht { musterFang with mittel := .sprengstoffOderGift, wasserrahmenUntersuchung := true } = .nichtErfasst :=
+  untersuchung_nicht_erfasst _ rfl rfl
+example : weidgerecht { musterFang with wasserrahmenUntersuchung := true, verordnungAbs4Verbietet := true } = .nichtErfasst := by
   decide
+example : weidgerecht { musterFang with wasserrahmenUntersuchung := true, verordnungAbs9Verbietet := true } = .verboten := by
+  decide
+example : weidgerecht { musterFang with berufsfischer := true, verordnungAbs4Verbietet := true } = .verboten := by decide
 
 /-- Sprengstoffe, Betäubungsmittel und Gifte: keine Ausnahme außer Abs 8. -/
 theorem sprengstoff_immer_verboten (f : Fang) (h : f.mittel = .sprengstoffOderGift)
     (hu : f.wasserrahmenUntersuchung = false) : weidgerecht f = .verboten := by
-  unfold weidgerecht; rw [hu, h]; cases f.verordnungVerbietet <;> rfl
+  unfold weidgerecht; rw [hu, h]; cases f.verordnungAbs9Verbietet <;> cases f.verordnungAbs4Verbietet <;> rfl
 
 example : weidgerecht { musterFang with mittel := .sprengstoffOderGift, berufsfischer := true, bewilligt := true } =
     .verboten := sprengstoff_immer_verboten _ rfl rfl
 example : weidgerecht musterFang = .verboten := by decide
 example : weidgerecht { musterFang with berufsfischer := true } = .ausnahme := by decide
 example : weidgerecht { musterFang with laichgewinnung := true } = .ausnahme := by decide
-example : weidgerecht { musterFang with berufsfischer := true, verordnungVerbietet := true } = .verboten := by decide
+example : weidgerecht { musterFang with berufsfischer := true, verordnungAbs9Verbietet := true } = .verboten := by decide
 example : weidgerecht { musterFang with mittel := .elektrofischen, berufsfischer := true } = .verboten := by decide
 example : weidgerecht { musterFang with mittel := .elektrofischen, bewilligt := true } = .ausnahme := by decide
 example : weidgerecht { musterFang with mittel := .elektrofischen, ausschussAbfischung := true } = .verboten := by decide
@@ -293,15 +310,17 @@ def ausnahmeBefristungZulaessig (erteilt ablauf : Datum) : Bool := Datum.le abla
 example : ausnahmeBefristungZulaessig ⟨2026, 5, 1⟩ ⟨2029, 5, 1⟩ = true := by decide +kernel
 example : ausnahmeBefristungZulaessig ⟨2026, 5, 1⟩ ⟨2029, 5, 2⟩ = false := by decide +kernel
 
-/-- § 33 Abs 6: Die Bewilligung ist zu erteilen, wenn die vier Voraussetzungen vorliegen und keine Verordnung entgegensteht. -/
-def ausnahmeZuBewilligen (zweck geeignet fachkundig einrichtungen keineNachbarBeeintraechtigung : Wertung)
-    (verordnungVerbietet : Bool) : Wertung :=
-  if verordnungVerbietet then nein
+/-- § 33 Abs 6: Die Bewilligung ist auf Antrag zu erteilen, wenn der Zweck (Forschung oder Fischereiwirtschaft) und die vier
+Voraussetzungen der lit a bis d vorliegen und kein Verbot einer Verordnung nach Abs 9 entgegensteht. -/
+def ausnahmeZuBewilligen (antrag : Bool) (zweck geeignet fachkundig einrichtungen keineNachbarBeeintraechtigung : Wertung)
+    (verordnungAbs9Verbietet : Bool) : Wertung :=
+  if !antrag || verordnungAbs9Verbietet then nein
   else zweck.und (geeignet.und (fachkundig.und (einrichtungen.und keineNachbarBeeintraechtigung)))
 
-example : ausnahmeZuBewilligen ja ja ja ja ja false = ja := by decide
-example : ausnahmeZuBewilligen ja ja ja ja offen false = offen := by decide
-example : ausnahmeZuBewilligen ja ja nein ja offen false = nein := by decide
-example : ausnahmeZuBewilligen ja ja ja ja ja true = nein := by decide
+example : ausnahmeZuBewilligen true ja ja ja ja ja false = ja := by decide
+example : ausnahmeZuBewilligen true ja ja ja ja offen false = offen := by decide
+example : ausnahmeZuBewilligen true ja ja nein ja offen false = nein := by decide
+example : ausnahmeZuBewilligen true ja ja ja ja ja true = nein := by decide
+example : ausnahmeZuBewilligen false ja ja ja ja ja false = nein := by decide
 
 end AustrianLawLean.TirFischG

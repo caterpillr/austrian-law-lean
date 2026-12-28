@@ -34,7 +34,6 @@ Zu §§ 29 und 30 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 
 * **Eine Tageslizenz zählt doppelt (`tageslizenz_zaehlt_doppelt`):** Bei 10 Einheiten passen neben dem eigenen Fischen höchstens
   vier Tageslizenzen; dann passt noch eine Jahreslizenz.
-* **Die Gastfischerkarte reicht nur für Tageslizenzen (`gast_nie_jahreslizenz`).**
 
 ## Annahmen und Lesarten
 
@@ -47,7 +46,7 @@ Zu §§ 29 und 30 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 * Die Pflicht, die Meldungen ‚ohne unnötigen Aufschub‘ zu erstatten (§ 30 Abs 4 lit a und c).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 29, 30 (Fanglizenzen, Einheiten) | `tageslizenz_zaehlt_doppelt`, `gast_nie_jahreslizenz`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 29, 30 (Fanglizenzen, Einheiten) | `tageslizenz_zaehlt_doppelt`
 
 namespace AustrianLawLean.TirFischG
 
@@ -70,6 +69,7 @@ def lizenzAn : Lizenzart → Karte → Bool
   | .tag, .gast => true
   | _, _ => false
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem gast_nie_jahreslizenz : lizenzAn .jahr .gast = false ∧ lizenzAn .tag .gast = true := by decide
 
 example : lizenzAn .jahr .keine = false ∧ lizenzAn .tag .keine = false := by decide
@@ -83,7 +83,8 @@ def erteilbar (art : Lizenzart) (hoechstzahl anzahlA anzahlB : Nat) (selbst : Bo
   decide (einheiten anzahlA anzahlB selbst + (match art with | .jahr => 1 | .tag => 2) ≤ hoechstzahl)
 
 theorem tageslizenz_zaehlt_doppelt :
-    einheiten 1 4 true = 10 ∧ erteilbar .tag 10 1 4 true = false ∧ erteilbar .jahr 10 1 3 true = true := by decide
+    einheiten 1 4 true = 10 ∧ erteilbar .tag 10 1 4 true = false ∧ erteilbar .jahr 10 1 3 true = true ∧
+    erteilbar .jahr 10 0 4 true = true ∧ erteilbar .tag 10 0 4 true = false := by decide
 
 example : erteilbar .jahr 10 1 4 true = false := by decide
 example : erteilbar .tag 10 0 4 false = true := by decide

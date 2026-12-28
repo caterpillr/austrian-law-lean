@@ -35,8 +35,6 @@ Zu §§ 34 bis 37 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 
 ## Befunde
 
-* **Genau 100 kg sind nur anzuzeigen (`hundert_kg_nur_anzeige`).**
-* **Ein Beauftragter ohne Fischerkarte genügt am Angelteich nicht (`beauftragter_ohne_karte_nicht`).**
 * **Ohne Untersagung nach acht Wochen darf die angezeigte Zucht beginnen (`zucht_durch_schweigen`);** Widerrufsgründe nach
   Abs 7 gelten sinngemäß (`zuchtWiderruf`).
 
@@ -53,7 +51,7 @@ Zu §§ 34 bis 37 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 * § 34 Abs 2, 4, 5, 8, 9; § 35 Abs 2 (Aufzeichnungen); § 36 Abs 2 und 5; § 37 Abs 3; § 26 (Verständigung der Anlagenbetreiber).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `hundert_kg_nur_anzeige`, `zucht_durch_schweigen`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `zucht_durch_schweigen`
 
 namespace AustrianLawLean.TirFischG
 
@@ -70,6 +68,7 @@ inductive Zulassung where
 /-- § 34 Abs 1: `produktion` ist die für Besatz oder Speise bestimmte Jahresmenge in kg. -/
 def zuchtZulassung (produktionKg : Nat) : Zulassung := if 100 < produktionKg then .bewilligung else .anzeige
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem hundert_kg_nur_anzeige : zuchtZulassung 100 = .anzeige ∧ zuchtZulassung 101 = .bewilligung := by decide
 
 /-- § 34 Abs 3 lit a bis d: Die Bewilligung ist zu erteilen, wenn alle vorliegen. -/
@@ -178,6 +177,7 @@ example : teichfischenErlaubt ⟨⟨1970, 1, 1⟩, true, none⟩ ⟨2026, 6, 1�
 example : teichfischenErlaubt ⟨⟨1970, 1, 1⟩, true, some ⟨1990, 1, 1⟩⟩ ⟨2026, 6, 1⟩ = some true := by decide +kernel
 example : teichfischenErlaubt musterKind ⟨2020, 6, 1⟩ = none := by decide +kernel
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem beauftragter_ohne_karte_nicht (a : Bool) : aufsichtAnwesend a true false = nein := by cases a <;> rfl
 
 example : aufsichtAnwesend true false false = offen ∧ aufsichtAnwesend true false true = ja := by decide

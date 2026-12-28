@@ -30,19 +30,19 @@ dürfen nur Personen mit gültiger Tiroler Fischerkarte erteilt werden (§ 30 Ab
 theorem frage_tirol_jahreslizenz_gast : lizenzAn .jahr .gast = false ∧ lizenzAn .tag .gast = true := by
   decide
 
-/-- **Frage:** In meinem Revier sind 10 Fanglizenzeinheiten festgelegt, ich fische selbst, eine Jahres- und vier Tageslizenzen sind
+/-- **Frage:** In meinem Tiroler Revier sind 10 Fanglizenzeinheiten festgelegt, ich fische selbst, eine Jahres- und vier Tageslizenzen sind
 vergeben. Darf ich noch eine Tageslizenz erteilen? **Antwort:** Nein. Die Tageslizenz zählt zwei Einheiten und mein eigenes
 Fischen wie eine Jahreslizenz (§ 30 Abs 1), das sind schon 10. -/
 theorem frage_tirol_lizenzeinheiten : erteilbar .tag 10 1 4 true = false := by
   decide
 
-/-- **Frage:** Ich habe am 2. März 2026 das Aussetzen einer anzeigepflichtigen Art vollständig angezeigt und nichts gehört. Darf
+/-- **Frage:** Ich habe in Tirol am 2. März 2026 das Aussetzen einer anzeigepflichtigen Art vollständig angezeigt und nichts gehört. Darf
 ich im April aussetzen? **Antwort:** Ja. Nach vier Wochen ohne Untersagung darf ausgesetzt werden (§ 21 Abs 2), sofern die Art
 nicht invasiv ist und die Fische das Brittelmaß nicht erreicht haben (Abs 4 und 6). -/
 theorem frage_tirol_besatz_schweigen : aussetzenErlaubt musterBesatz ⟨2026, 4, 1⟩ = some .ja := by
   decide +kernel
 
-/-- **Frage:** Darf ich ohne Bewilligung mit elektrischem Strom abfischen, wenn die Beauftragten des Revierausschusses das am selben
+/-- **Frage:** Darf ich in Tirol ohne Bewilligung mit elektrischem Strom abfischen, wenn die Beauftragten des Revierausschusses das am selben
 Tag anzeigen? **Antwort:** Nein. Ohne Bewilligung geht es nur, wenn das Vorhaben der Behörde spätestens am Vortag angezeigt wird
 (§ 33 Abs 7). -/
 theorem frage_tirol_elektro_ohne_vortag :
@@ -58,7 +58,7 @@ theorem frage_tirol_angelteich_kind :
     teichfischenErlaubt { musterKind with begleitung := some ⟨1985, 1, 1⟩ } ⟨2026, 3, 1⟩ = some true := by
   decide +kernel
 
-/-- **Frage:** Ich züchte 100 kg Forellen im Jahr. Brauche ich eine Bewilligung? **Antwort:** Nein. Erst bei mehr als 100 kg
+/-- **Frage:** Ich züchte in Tirol 100 kg Forellen im Jahr. Brauche ich eine Bewilligung? **Antwort:** Nein. Erst bei mehr als 100 kg
 jährlich; bis dahin genügt die Anzeige (§ 34 Abs 1). Mit der Zucht darf man dann erst beginnen, wenn die Behörde zugestimmt oder
 binnen acht Wochen nicht untersagt hat (Abs 10). -/
 theorem frage_tirol_forellen_hundert : zuchtZulassung 100 = .anzeige := by
@@ -71,7 +71,7 @@ theorem frage_tirol_aufsicht_staatsbuergerschaft :
     aufsichtVoraussetzungen { musterOrgan with oesterreicher := false } ⟨2026, 6, 1⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Bei der Bezirksversammlung sind nur 3 von 100 Mitgliedern da, eine Stunde nach Beginn. Sind sie beschlussfähig?
+/-- **Frage:** Bei der ordnungsgemäß bekanntgemachten Bezirksversammlung des Tiroler Fischereiverbandes sind nur 3 von 100 Mitgliedern da, eine Stunde nach Beginn. Sind sie beschlussfähig?
 **Antwort:** Offen. Nur wenn die Einladung ausdrücklich darauf hingewiesen hat, ist die Versammlung ab einer Viertelstunde nach
 Beginn unabhängig von der Zahl beschlussfähig (§ 51 Abs 5); das sagt die Frage nicht. -/
 theorem frage_tirol_quorum_viertelstunde :
