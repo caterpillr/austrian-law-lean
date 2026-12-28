@@ -45,3 +45,7 @@ und das Kalenderargument in `istWerktag`. Sonst 0 überlebt.
 
 Verzugszinsen und § 59 Abs 1 Z 2; Werte zu § 45 Abs 3 vor 2026; Betrag nach § 5 Abs 2 und Werte der Z 13 beim Krankengeld.
 Gate, Vollbau und `site/build.py --check-only` (Python-Paket markdown fehlt hier) nicht gelaufen.
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `347b7d0d1`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
