@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (46)](#15-bis-17-jahre) · [18 (41)](#18-jahre) · [19 bis 28 (29)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (46)](#15-bis-17-jahre) · [18 (41)](#18-jahre) · [19 bis 28 (30)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -210,6 +210,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 25 | Gesundheit und Körper | Eine Sterilisation durch eine Ärztin oder einen Arzt ist mit Einwilligung nicht rechtswidrig; davor kommt es auf die guten Sitten an. | am Geburtstag | [§ 90 StGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281263/NOR40281263.html) · [Modell](AustrianLawLean/StGB/Gefaehrdung.lean) |
 | 27 | Geld und Pension | Die Mitversicherung für die Ausbildung endet. | um den Geburtstag | [§ 123 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275019/NOR40275019.html) · [Modell](AustrianLawLean/ASVG/Kindeseigenschaft.lean) |
 | 27 | Geld und Pension | Die Waisenpension für die Ausbildung endet. | um den Geburtstag | [§ 252 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264354/NOR40264354.html) · [Modell](AustrianLawLean/ASVG/Kindeseigenschaft.lean) |
+| 27 | Verkehr | Sie können als Fahrprüferin oder Fahrprüfer für die Klasse B bestellt werden (mit Fahrpraxis, Ausbildung, Prüfung und weiteren Voraussetzungen). | am Geburtstag | [§ 34b Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277416/NOR40277416.html) · [Modell](AustrianLawLean/FSG/Fahrpruefer34.lean) |
 | 28 | Arbeit | Sie können in die Liste der Mediatorinnen und Mediatoren eingetragen werden (mit Ausbildung und Versicherung). | am Geburtstag | [§ 9 Zivilrechts-Mediations-Gesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40041414/NOR40041414.html) · [Modell](AustrianLawLean/ZivMediatG/Eintragung.lean) |
 | 28 | Familie und Recht | Waren Sie bei der Tat minderjährig und Opfer einer Tat gegen Leib und Leben, Freiheit oder sexuelle Selbstbestimmung, läuft die Verjährung frühestens ab Ihrem 28. Geburtstag. | am Geburtstag | [§ 58 StGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234378/NOR40234378.html) · [Modell](AustrianLawLean/StGB/Verjaehrungsablauf.lean) |
 
