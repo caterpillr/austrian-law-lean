@@ -61,7 +61,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SbgLVBG.Teilzeit (inFassung)
 
 /-- § 40 Abs 1 Z 1 und 2: Kuraufenthalt. `kostenOderBeitrag`: Träger oder Bundesamt trägt die Kosten oder leistet einen
-Kurkostenbeitrag. -/
+Kurkostenbeitrag. `gutachtenImAusland` gilt nur für die in § 40 Abs 3 genannten Bediensteten im Ausland. -/
 def kurVoraussetzungen (kostenOderBeitrag aerztlichAngeordnetUndUeberwacht gutachtenImAusland : Bool) : Bool :=
   (kostenOderBeitrag && aerztlichAngeordnetUndUeberwacht) || gutachtenImAusland
 
@@ -145,8 +145,8 @@ def weitereFreistellungKind (monate vorher : Nat) (weitereTherapie : Bool) : Boo
   decide (vorher ≤ 2) && weitereTherapie && decide (monate ≤ 9)
 
 /-- § 41b Abs 1: Ist die Freistellung zu gewähren? `angehoeriger`: Person nach Abs 1 (naher Angehöriger, Wahl-, Pflege- oder
-Schwiegereltern, Schwiegerkinder bzw das Kind im Haushalt). `monate`: die gesamte Dauer dieses Anlassfalls einschließlich
-Verlängerung. `vorher`: frühere Freistellungen für dasselbe Kind; für die Sterbebegleitung nennt der Text keine Höchstzahl, dort
+Schwiegereltern, Schwiegerkinder bzw das Kind im Haushalt). `monate`: die Dauer dieser Freistellung einschließlich
+Verlängerung. `vorher`: frühere Freistellungen für denselben Anlassfall (§ 41b Abs 1a; ein neuer Anlassfall beginnt bei 0); für die Sterbebegleitung nennt der Text keine Höchstzahl, dort
 wird `vorher` nicht gelesen. `none` außerhalb der Fassung. -/
 def hospizZuGewaehren (stichtag : Datum) (beantragt angehoeriger weitereTherapie : Bool) (a : Anlass) (monate vorher : Nat)
     (verlaengert : Bool) : Option Bool :=

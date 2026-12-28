@@ -19,6 +19,7 @@ Zitate:
 * **§ 22a Abs 2**: „Die gemäß Abs 1 vereinbarte regelmäßige Wochendienstzeit darf zehn Stunden nicht unterschreiten. Eine
   neuerliche Bildungsteilzeit kann frühestens nach dem Ablauf von vier Jahren ab dem Antritt der letzten Bildungsteilzeit
   vereinbart werden.“
+* **§ 22a Abs 1 Satz 2**: Die Ausbildung zum Mangelberuf muss ‚im Dienstgeberinteresse‘ liegen.
 * **§ 22a Abs 4**: „höchstens im halben Ausmaß des nicht-ausgeschöpften Teils“, mindestens zwei Monate Bildungskarenz.
 * **§ 22b Abs 1**: „mindestens sechs Wochen hindurch ununterbrochen im Krankenstand“, Dienstverhältnis davor „ununterbrochen drei
   Monate“.
@@ -38,6 +39,8 @@ die §§ 21a bis 27 mit 1. 7. 2027 in einer neuen Fassung in Kraft, die hier nic
   Antritts beginnen darf oder erst am Tag danach, sagt der Text nicht eindeutig: Am Jahrestag selbst ist die Antwort `offen`.
 * **Spätester Antritt.** Ob sich der letzte Tag bei einem freien Tag verschiebt, ist offen: beide Enden werden gerechnet (die
   Verschiebung nach dem Muster des § 33 Abs 2 AVG; § 903 ABGB nennt den Samstag nicht).
+* **Maß der Herabsetzung bei § 22b Abs 3.** ‚Um mindestens ein Viertel und höchstens die Hälfte‘ nennt kein Vollausmaß; gerechnet
+  wird von der bisherigen regelmäßigen Wochendienstzeit.
 * Die Dauern sind in ganzen Monaten vereinbart, die Wochendienstzeit in Minuten.
 
 ## Rechtsprechung
@@ -50,12 +53,13 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 
 ## Befunde
 
-* Die Bildungsteilzeit verlangt drei Jahre Dienst, in der SALK bei Mangelberufen sechs Monate (`bildungsteilzeit_grenzen`); die Sperre
+* Die Bildungsteilzeit verlangt drei Jahre Dienst, in der SALK bei einer im Dienstgeberinteresse gelegenen Ausbildung zu einem Mangelberuf sechs
+  Monate (`bildungsteilzeit_grenzen`); die Sperre
   von 18 Monaten nach einer Wiedereingliederungsteilzeit hindert eine neue Vereinbarung (`wiedereingliederung_sperre`).
 
 ## Nicht modelliert
 
-* Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 2 und 3).
+* Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 22a Abs 3 (Inhalt der Vereinbarung, Beiziehung der Dienstnehmervertretung).
 * § 22b Abs 4 (Entlohnung, keine Mehrarbeit) und Abs 6 (Ersatzanspruch nach § 50 Abs 3).
 * Der Eintritt des Beschäftigungsverbots, der Karenz oder des Präsenzdienstes selbst (Tatsachen).
@@ -72,42 +76,46 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def inFassung (ab stichtag : Datum) : Bool :=
   Datum.le ab stichtag && Datum.le stichtag ⟨2027, 6, 30⟩
 
-/-- § 22a Abs 1: Herabsetzung um mindestens ein Viertel und höchstens die Hälfte des Vollbeschäftigungsausmaßes. -/
-def herabsetzungImRahmen (vollMinuten neuMinuten : Nat) : Bool :=
-  decide (vollMinuten ≤ 4 * (vollMinuten - neuMinuten)) && decide (2 * (vollMinuten - neuMinuten) ≤ vollMinuten)
+/-- Herabsetzung von `bisherMinuten` auf `neuMinuten` um mindestens ein Viertel und höchstens die Hälfte von `masMinuten`.
+Das Maß ist bei § 22a Abs 1 das Vollbeschäftigungsausmaß, bei § 22b Abs 3 (Lesart) die bisherige regelmäßige Wochendienstzeit. -/
+def herabsetzungImRahmen (masMinuten bisherMinuten neuMinuten : Nat) : Bool :=
+  decide (masMinuten ≤ 4 * (bisherMinuten - neuMinuten)) && decide (2 * (bisherMinuten - neuMinuten) ≤ masMinuten)
 
 /-- Antrag auf eine Bildungsteilzeit. `dienstMonate`: ununterbrochene Dauer des Dienstverhältnisses. -/
 structure Bildungsantrag where
   schriftlich : Bool
+  /-- Für Vollbeschäftigung vorgesehenes Ausmaß. -/
   vollMinuten : Nat
+  /-- Wochendienstzeit vor der Herabsetzung. -/
+  bisherMinuten : Nat
   neuMinuten : Nat
   dauerMonate : Nat
   dienstMonate : Nat
   salkMangelberufImDienstgeberinteresse : Bool
   /-- Antritt der letzten Bildungsteilzeit; `none`: es gab noch keine. -/
   letzterAntritt : Option Datum
-  beginn : Datum
+  vereinbartAm : Datum
 
 /-- § 22a Abs 1: nötige Dauer des Dienstverhältnisses in Monaten. -/
 def noetigeDienstMonate (salk : Bool) : Nat := if salk then 6 else 36
 
-/-- § 22a Abs 2 Satz 2: Darf eine neuerliche Bildungsteilzeit am `beginn` angetreten werden, wenn die letzte am `letzterAntritt`
-angetreten wurde? Am vierten Jahrestag offen. -/
-def neuerlicheBildungsteilzeit (letzterAntritt beginn : Datum) : Wertung :=
-  if Datum.lt beginn (Datum.plusJahre letzterAntritt 4) then .nein
-  else if beginn = Datum.plusJahre letzterAntritt 4 then .offen else .ja
+/-- § 22a Abs 2 Satz 2: Darf eine neuerliche Bildungsteilzeit am Tag `vereinbarung` vereinbart werden, wenn die letzte am
+`letzterAntritt` angetreten wurde? Am vierten Jahrestag offen. -/
+def neuerlicheBildungsteilzeit (letzterAntritt vereinbarung : Datum) : Wertung :=
+  if Datum.lt vereinbarung (Datum.plusJahre letzterAntritt 4) then .nein
+  else if vereinbarung = Datum.plusJahre letzterAntritt 4 then .offen else .ja
 
 /-- § 22a Abs 1 und 2: Steht die Bestimmung einer Vereinbarung nicht entgegen? Ein Anspruch auf die Teilzeit folgt daraus nicht
 (‚können … vereinbaren‘). `none` außerhalb der Fassung. -/
 def bildungsteilzeitVereinbar (stichtag : Datum) (a : Bildungsantrag) : Option Wertung :=
   if !inFassung ⟨2015, 6, 1⟩ stichtag then none
   else some <|
-    if !(a.schriftlich && herabsetzungImRahmen a.vollMinuten a.neuMinuten && decide (600 ≤ a.neuMinuten) &&
+    if !(a.schriftlich && herabsetzungImRahmen a.vollMinuten a.bisherMinuten a.neuMinuten && decide (600 ≤ a.neuMinuten) &&
         decide (4 ≤ a.dauerMonate) && decide (a.dauerMonate ≤ 24) &&
         decide (noetigeDienstMonate a.salkMangelberufImDienstgeberinteresse ≤ a.dienstMonate)) then .nein
     else match a.letzterAntritt with
       | none => .ja
-      | some l => neuerlicheBildungsteilzeit l a.beginn
+      | some l => neuerlicheBildungsteilzeit l a.vereinbartAm
 
 /-- § 22a Abs 5 mit § 35a Abs 2: Die Vereinbarung ist nur für die Dauer eines in die Teilzeit fallenden Beschäftigungsverbots,
 einer Karenz oder eines Präsenz-, Ausbildungs- oder Zivildienstes unwirksam, nicht im Ganzen. `inSolcherZeit`: liegt der
@@ -140,7 +148,8 @@ structure Wiedereingliederung where
   praesenzOderZivildienst : Bool
   altersteilzeit : Bool
   schriftlich : Bool
-  vollMinuten : Nat
+  /-- Regelmäßige Wochendienstzeit vor der Herabsetzung. -/
+  bisherMinuten : Nat
   neuMinuten : Nat
   monatsentgeltCent : Nat
   geringfuegigkeitsgrenzeCent : Nat
@@ -159,7 +168,7 @@ def neuerlicheWiedereingliederung (endeLetzte vereinbarung : Datum) : Wertung :=
 def Wiedereingliederung.tatsachen (w : Wiedereingliederung) : Bool :=
   decide (42 ≤ w.krankenstandTage) && decide (3 ≤ w.dienstMonateVorKrankenstand) && w.dienstfaehig &&
     w.arbeitsmedizinischEmpfohlen && w.planLiegtVor && !w.beschaeftigungsverbot && !w.karenz && !w.praesenzOderZivildienst &&
-    !w.altersteilzeit && w.schriftlich && herabsetzungImRahmen w.vollMinuten w.neuMinuten && decide (720 ≤ w.neuMinuten) &&
+    !w.altersteilzeit && w.schriftlich && herabsetzungImRahmen w.bisherMinuten w.bisherMinuten w.neuMinuten && decide (720 ≤ w.neuMinuten) &&
     decide (w.geringfuegigkeitsgrenzeCent < w.monatsentgeltCent) && decide (1 ≤ w.dauerMonate) && decide (w.dauerMonate ≤ 6)
 
 /-- § 22b: Darf die Vereinbarung geschlossen werden? Ein fester Mangel (Tatsachen, dienstliche Interessen, Abstand zur letzten)
@@ -195,14 +204,14 @@ def endeNachEntziehung (entziehung : Datum) : Datum := Datum.folgetag entziehung
 
 /-- Ein Antrag auf Bildungsteilzeit: 40 auf 20 Stunden, zwölf Monate, drei Jahre Dienst. -/
 def musterBildung : Bildungsantrag :=
-  { schriftlich := true, vollMinuten := 2400, neuMinuten := 1200, dauerMonate := 12, dienstMonate := 36,
-    salkMangelberufImDienstgeberinteresse := false, letzterAntritt := none, beginn := ⟨2026, 3, 1⟩ }
+  { schriftlich := true, vollMinuten := 2400, bisherMinuten := 2400, neuMinuten := 1200, dauerMonate := 12, dienstMonate := 36,
+    salkMangelberufImDienstgeberinteresse := false, letzterAntritt := none, vereinbartAm := ⟨2026, 3, 1⟩ }
 
 /-- Ein Antrag auf Wiedereingliederungsteilzeit nach sechs Wochen Krankenstand. -/
 def musterWieder : Wiedereingliederung :=
   { krankenstandTage := 42, dienstMonateVorKrankenstand := 3, dienstfaehig := true, arbeitsmedizinischEmpfohlen := true,
     planLiegtVor := true, wichtigeInteressen := .nein, beschaeftigungsverbot := false, karenz := false,
-    praesenzOderZivildienst := false, altersteilzeit := false, schriftlich := true, vollMinuten := 2400, neuMinuten := 1200,
+    praesenzOderZivildienst := false, altersteilzeit := false, schriftlich := true, bisherMinuten := 2400, neuMinuten := 1200,
     monatsentgeltCent := 100000, geringfuegigkeitsgrenzeCent := 55000, dauerMonate := 6, endeLetzte := none,
     vereinbartAm := ⟨2026, 3, 1⟩ }
 
@@ -213,8 +222,8 @@ theorem bildungsteilzeit_grenzen :
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with neuMinuten := 1800 } = some .ja ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with neuMinuten := 1801 } = some .nein ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with neuMinuten := 1199 } = some .nein ∧
-    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with vollMinuten := 1200, neuMinuten := 600 } = some .ja ∧
-    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with vollMinuten := 1198, neuMinuten := 599 } = some .nein ∧
+    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with vollMinuten := 1200, bisherMinuten := 1200, neuMinuten := 600 } = some .ja ∧
+    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with vollMinuten := 1198, bisherMinuten := 1198, neuMinuten := 599 } = some .nein ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dauerMonate := 4 } = some .ja ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dauerMonate := 3 } = some .nein ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dauerMonate := 25 } = some .nein ∧
@@ -223,6 +232,8 @@ theorem bildungsteilzeit_grenzen :
       { musterBildung with dienstMonate := 6, salkMangelberufImDienstgeberinteresse := true } = some .ja ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with letzterAntritt := some ⟨2022, 3, 1⟩ } = some .offen ∧
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with letzterAntritt := some ⟨2022, 3, 2⟩ } = some .nein ∧
+    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with bisherMinuten := 1800, neuMinuten := 1440 } = some .nein ∧
+    bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with bisherMinuten := 1800, neuMinuten := 1080 } = some .ja ∧
     wirksamAnDiesemTag true = false ∧ wirksamAnDiesemTag false = true ∧
     bildungsteilzeitVereinbar ⟨2027, 7, 1⟩ musterBildung = none ∧
     bildungsteilzeitVereinbar ⟨2015, 5, 31⟩ musterBildung = none := by
@@ -246,8 +257,8 @@ theorem wiedereingliederung_grenzen :
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ musterWieder = some .ja ∧
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with krankenstandTage := 41 } = some .nein ∧
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with dienstMonateVorKrankenstand := 2 } = some .nein ∧
-    wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with neuMinuten := 720, vollMinuten := 1440 } = some .ja ∧
-    wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with neuMinuten := 719, vollMinuten := 1438 } = some .nein ∧
+    wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with neuMinuten := 720, bisherMinuten := 1440 } = some .ja ∧
+    wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with neuMinuten := 719, bisherMinuten := 1438 } = some .nein ∧
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with monatsentgeltCent := 55000 } = some .nein ∧
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with dauerMonate := 7 } = some .nein ∧
     wiedereingliederungVereinbar ⟨2026, 3, 1⟩ { musterWieder with altersteilzeit := true } = some .nein ∧
@@ -257,12 +268,13 @@ theorem wiedereingliederung_grenzen :
     wiedereingliederungVereinbar ⟨2019, 11, 30⟩ musterWieder = none := by
   decide +kernel
 
-/-- § 22b Abs 5: Antritt frühestens am Tag nach der Zustellung; endet der Anlassfall am 2. 3. 2026, ist spätester Antritt der 2. 4.; fällt der Monatstag auf Samstag, den 11. 4., ist Montag offen;
+/-- § 22b Abs 5: Antritt frühestens am Tag nach der Zustellung; endet der Anlassfall am 2. 3. 2026, ist spätester Antritt der 2. 4. (der 3. 4. ist zu spät); fällt der Monatstag auf Samstag, den 11. 4., ist Montag offen;
 die Verlängerung ist einmal zwischen einem und drei Monaten möglich, die Rückkehr frühestens am 21. Tag. -/
 theorem antritt_grenze :
     antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = .nein ∧
     antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = .ja ∧
     antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja ∧
+    antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = .nein ∧
     antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 8⟩ = .nein ∧
     antrittRechtzeitig ⟨2026, 3, 16⟩ ⟨2026, 3, 11⟩ ⟨2026, 4, 13⟩ = .offen ∧
     antrittRechtzeitig ⟨2026, 3, 16⟩ ⟨2026, 3, 11⟩ ⟨2026, 4, 14⟩ = .nein ∧

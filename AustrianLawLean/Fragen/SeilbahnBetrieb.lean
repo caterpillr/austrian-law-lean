@@ -19,8 +19,9 @@ open AustrianLawLean.SeilbG
 nicht öffentliche Seilbahnen (§§ 6 Abs 1, 16 Abs 1 SeilbG). -/
 theorem frage_schlepplift_konzession : Anlage.zulassung .schlepplift .allgemein = .genehmigung := by decide
 
-/-- **Frage:** Für eine neue Sesselbahn: Gibt der Landeshauptmann die Baugenehmigung? **Antwort:** Nein, der Bundesminister; der
-Landeshauptmann erteilt erst die Betriebsbewilligung (§§ 13 Abs 1 Z 3, 14 Abs 1 Z 2 SeilbG). -/
+/-- **Frage:** Für eine neue öffentliche Sesselbahn: Ist nach dem Gesetz der Landeshauptmann für die Baugenehmigung zuständig?
+**Antwort:** Nein, der Bundesminister (er kann den Landeshauptmann ermächtigen, § 14 Abs 4); der Landeshauptmann erteilt die
+Betriebsbewilligung (§§ 13 Abs 1 Z 3, 14 Abs 1 Z 2 SeilbG). -/
 theorem frage_sesselbahn_baugenehmigung :
     Anlage.behoerde .sesselbahn .allgemein .baugenehmigung = .bundesminister ∧
     Anlage.behoerde .sesselbahn .allgemein .betriebsbewilligung = .landeshauptmann := by decide
@@ -41,7 +42,7 @@ Strafen nach anderen Gesetzen sind nicht geprüft. -/
 theorem frage_strafe_anrainer :
     Strafen.strafrahmen .anrainerOderFahrgast ⟨2030, 3, 1⟩ = .bisCent 300000 := by decide +kernel
 
-/-- **Frage:** Die Überprüfung war am 1. Juni 2029 fällig, der Bericht kommt am 1. Oktober 2029. Muss die Behörde den Betrieb
+/-- **Frage:** Die wiederkehrende Überprüfung war am 1. Juni 2029 fällig, der Bericht kommt am 1. Oktober 2029. Muss die Behörde den Betrieb
 einstellen? **Antwort:** Nein: Die Frist darf bis zu einem halben Jahr überschritten werden (§ 3 Abs 7 SeilbÜV 2013); die
 nächste Frist bleibt unverändert. -/
 theorem frage_ueberpruefung_spaet :
@@ -62,7 +63,8 @@ theorem frage_genehmigung_erloschen :
     Betrieb.erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 5⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Mein Betrieb ohne Betriebsbewilligung war im Jahr 2017. Gilt schon der Rahmen bis 20 000 Euro? **Antwort:** Nein,
-damals reichte er bis 10 000 Euro (§ 114 in der Fassung vor BGBl. I Nr. 79/2018). -/
+damals reichte er bis 10 000 Euro (§ 114 in der Fassung vor BGBl. I Nr. 79/2018). Die Verjährung
+(§ 31 VStG) ist nicht geprüft. -/
 theorem frage_strafe_alt : Strafen.strafrahmen .ohneBewilligung ⟨2017, 3, 1⟩ = .bisCent 1000000 := by decide +kernel
 
 end AustrianLawLean.Fragen.SeilbahnBetrieb

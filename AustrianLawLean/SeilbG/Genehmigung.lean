@@ -192,7 +192,7 @@ example : bedenken [⟨true, 18, false⟩] false .offen = .ja := by
   exact bedenken_genannt _ ⟨true, 18, false⟩ (by simp) (by decide) _
 
 /-- § 23 Abs 1: Die Konzession ist zu erteilen, wenn öffentliche Interessen nicht entgegenstehen oder das Interesse an der Bahn
-überwiegt, und keine Bedenken gegen die Zuverlässigkeit bestehen. -/
+überwiegt, und keine Bedenken gegen die Zuverlässigkeit bestehen. Lesart: Die Bedenken gegen die Zuverlässigkeit werden auf beide Fälle des § 23 Abs 1 angewandt. -/
 def konzessionZuErteilen (interessenEntgegen interesseUeberwiegt zuverlaessigkeitBedenken : Wertung) : Wertung :=
   Wertung.und (Wertung.oder interessenEntgegen.nicht interesseUeberwiegt) zuverlaessigkeitBedenken.nicht
 
@@ -205,9 +205,9 @@ example : konzessionZuErteilen .nein .nein .nein = .ja ∧ konzessionZuErteilen 
 
 /-- § 23 Abs 2: die Frist zur Stellungnahme in Tagen ist höchstens drei Wochen (21 Tage). Ob sie angemessen ist, sagt die Zahl
 allein nicht. -/
-def stellungnahmefristZulaessig (tage : Nat) : Bool := decide (tage ≤ 21)
+def stellungnahmefristBisDreiWochen (tage : Nat) : Bool := decide (tage ≤ 21)
 
-example : stellungnahmefristZulaessig 21 = true ∧ stellungnahmefristZulaessig 22 = false := by decide
+example : stellungnahmefristBisDreiWochen 21 = true ∧ stellungnahmefristBisDreiWochen 22 = false := by decide
 
 /-- § 24 Abs 1 Z 10: Die Strafregisterbescheinigung darf höchstens drei Monate alt sein. `antrag` ist der Tag des Antrags
 (Lesart: auf ihn bezieht sich ‚zurückliegen‘). Es ist ein Alter, keine Handlungsfrist: Der Tag rückt nicht. -/

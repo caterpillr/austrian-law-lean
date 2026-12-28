@@ -41,6 +41,9 @@ VwGH, Normsuche ‚SeilbG 2003 §‘ 113 und 114 (28. Dezember 2026): keine Tref
 
 * Vor dem 3. Mai 2004 galten die Strafbestimmungen des Eisenbahngesetzes 1957 bzw. der Gewerbeordnung 1994 (§ 122 Abs 1
   Satz 2): `strafrahmen` gibt für frühere Tattage kein Ergebnis.
+* Ob ein Organ durch das Einstellen nach § 113 Abs 2 (etwa mit § 99 oder Anordnungen) strafbar ist: `einstellungStrafbar` und
+  `einstellungStrafbarZum` antworten nur für § 114 Abs 2.
+* Strafbehörde (§§ 14b, 14c).
 * § 116 vor dem 1. Dezember 2018 (frühere Fassung nicht gelesen).
 * Die einzelnen Unionsverstöße des § 116 Z 1 bis 24: hier nur der Strafrahmen.
 * Ob eine später geänderte Fassung für den Täter günstiger ist (§ 1 Abs 2 VStG), Verjährung (§§ 31, 32 VStG), Strafbemessung
@@ -147,15 +150,17 @@ def einstellungStrafbar (beginn : Datum) (wiederaufnahme : Option Datum) (heute 
 
 /-- § 114 Abs 2 mit Geltungsbeginn und Anwendungsbereich. Nicht öffentliche Anlagen (Schlepplifte, Werksverkehr): `none`, weil
 § 90 nur die öffentliche Seilbahn nennt und sie keine Betriebspflicht haben (§ 6 Abs 1). Endete die Einstellung vor dem
-1. Dezember 2018, gab es den Tatbestand nicht; begann sie davor und dauerte darüber hinaus, entscheidet das Modell nicht. -/
+3. Mai 2004, entscheidet das Modell nicht (§ 122 Abs 1). Endete sie bis zum 30. November 2018, gab es den Tatbestand des § 114 Abs 2 nicht
+(über § 113 Abs 2 sagt das nichts); begann sie davor und dauerte darüber hinaus, entscheidet das Modell nicht. -/
 def einstellungStrafbarZum (oeffentlich : Bool) (beginn : Datum) (wiederaufnahme : Option Datum) (heute : Datum)
     (genehmigtP90 : Bool) : Option Bool :=
   if !oeffentlich then none
+  else if Datum.lt (wiederaufnahme.getD heute) ⟨2004, 5, 3⟩ then none
   else if Datum.lt (wiederaufnahme.getD heute) ⟨2018, 12, 1⟩ then some false
   else if Datum.lt beginn ⟨2018, 12, 1⟩ then none
   else some (einstellungStrafbar beginn wiederaufnahme heute genehmigtP90)
 
-/-- § 114 Abs 2: genau dann strafbar, wenn ohne Genehmigung und die Einstellung über den Tag sechs Monate nach Beginn hinausgeht. -/
+/-- § 114 Abs 2 (nur dieser Tatbestand): genau dann strafbar, wenn ohne Genehmigung und die Einstellung über den Tag sechs Monate nach Beginn hinausgeht. -/
 theorem einstellung_strafbar_gdw (beginn : Datum) (w : Option Datum) (heute : Datum) (g : Bool) :
     einstellungStrafbar beginn w heute g = true ↔ g = false ∧ Datum.lt (beginn.plusMonate 6) (w.getD heute) = true := by
   cases g <;> simp [einstellungStrafbar]
@@ -166,6 +171,8 @@ example : einstellungStrafbarZum true ⟨2030, 1, 15⟩ none ⟨2030, 7, 15⟩ f
     einstellungStrafbarZum true ⟨2030, 1, 15⟩ (some ⟨2030, 3, 1⟩) ⟨2040, 1, 1⟩ false = some false ∧
     einstellungStrafbarZum true ⟨2030, 1, 15⟩ none ⟨2040, 1, 1⟩ true = some false ∧
     einstellungStrafbarZum true ⟨2015, 1, 1⟩ (some ⟨2016, 1, 1⟩) ⟨2030, 1, 1⟩ false = some false ∧
-    einstellungStrafbarZum true ⟨2018, 11, 30⟩ none ⟨2030, 1, 1⟩ false = none := by decide +kernel
+    einstellungStrafbarZum true ⟨2018, 11, 30⟩ none ⟨2030, 1, 1⟩ false = none ∧
+    einstellungStrafbarZum true ⟨1995, 1, 1⟩ (some ⟨2004, 5, 2⟩) ⟨2030, 1, 1⟩ false = none ∧
+    einstellungStrafbarZum true ⟨1995, 1, 1⟩ (some ⟨2004, 5, 3⟩) ⟨2030, 1, 1⟩ false = some false := by decide +kernel
 
 end AustrianLawLean.SeilbG.Strafen

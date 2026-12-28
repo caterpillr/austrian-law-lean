@@ -17,7 +17,7 @@ open AustrianLawLean.SbgLVBG.Teilzeit in
 /-- **Frage:** Sie arbeiten in Salzburg beim Land 40 Stunden und wollen ein Jahr lang auf 20 Stunden gehen, um eine Ausbildung zu
 machen. Sie sind seit zwei Jahren und elf Monaten dabei. Lässt das Gesetz eine Bildungsteilzeit schon zu?
 **Antwort:** Nein. Nötig sind drei Jahre Dienstverhältnis; nur für Ausbildungen zu einem Mangelberuf in den Spitälern der SALK
-reichen sechs Monate (§ 22a Abs 1 L-VBG). -/
+reichen sechs Monate, wenn die Ausbildung im Dienstgeberinteresse liegt (§ 22a Abs 1 L-VBG). -/
 theorem frage_bildungsteilzeit_zu_frueh :
     bildungsteilzeitVereinbar ⟨2026, 3, 1⟩ { musterBildung with dienstMonate := 35 } = some .nein := by decide +kernel
 
@@ -40,13 +40,13 @@ theorem frage_fruehkarenz :
 
 open AustrianLawLean.SbgLVBG.Karenz in
 /-- **Frage:** Sie nehmen im Salzburger Landesdienst einen Karenzurlaub, um sich beruflich weiterzubilden, ohne dass er für Ihre
-dienstliche Verwendung oder als Bildungskarenz gewährt wird. Zählt die Zeit für Ihre Vorrückung?
+dienstliche Verwendung oder als Bildungskarenz gewährt wird. Sie haben ein altes Dienstverhältnis (vor 2016, ohne Wechsel ins neue Gehaltsgesetz). Zählt die Zeit für Ihre Vorrückung?
 **Antwort:** Nein. In Salzburg zählt ein sonstiger Karenzurlaub nicht für Rechte, die von der Dauer des Dienstverhältnisses
 abhängen (§ 36 Abs 1 L-VBG). -/
 theorem frage_sonstige_karenz : angerechneteMonate .sonstig true true 12 0 = 0 := by decide
 
 open AustrianLawLean.SbgLVBG.Karenz in
-/-- **Frage:** Sie waren beim Land Salzburg in Pflegekarenz nach § 38. Zählt diese Zeit für die Vorrückung in die nächste
+/-- **Frage:** Sie waren beim Land Salzburg (altes Dienstverhältnis, vor 2016, ohne Wechsel ins neue Gehaltsgesetz) in Pflegekarenz nach § 38. Zählt diese Zeit für die Vorrückung in die nächste
 Entlohnungsstufe?
 **Antwort:** Ja. In Salzburg zählt sie für die Vorrückung zur Gänze (§ 36 Abs 3 L-VBG), für andere von der Dienstzeit abhängige
 Rechte nach diesem Absatz nicht. -/
@@ -74,9 +74,9 @@ L-VBG). -/
 theorem frage_sabbatical_entgelt : rahmenzeitEntgelt 300000 5 12 = some 240000 := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Auszeiten in
-/-- **Frage:** Sie betreuen im Salzburger Landesdienst Ihr schwerst erkranktes Kind und wollen nach der Verlängerung neun Monate
+/-- **Frage:** Sie betreuen im Salzburger Landesdienst Ihr schwerst erkranktes Kind, das bei Ihnen im gemeinsamen Haushalt lebt, und wollen nach der Verlängerung neun Monate
 Familienhospizfreistellung. Ist sie zu gewähren?
-**Antwort:** Ja. In Salzburg sind für die Betreuung eines Kindes je Anlassfall höchstens neun Monate vorgesehen (§ 41b Abs 1a
+**Antwort:** Ja. In Salzburg sind für die Betreuung eines Kindes je Anlassfall höchstens neun Monate vorgesehen, bei gemeinsamem Haushalt (§ 41b Abs 1a
 L-VBG). -/
 theorem frage_hospiz_neun :
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 9 0 true = some true := by decide +kernel

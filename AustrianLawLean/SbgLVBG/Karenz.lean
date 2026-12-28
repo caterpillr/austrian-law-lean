@@ -42,7 +42,8 @@ des RIS nennen für das Dokument den 1. 3. 2023. Das Modell antwortet erst ab de
 * **Rückkehr aus der Bildungskarenz**: Am dritten Jahrestag der Rückkehr ist offen, ob eine neue vereinbart werden kann.
 * **§ 36 Abs 3** rechnet die Karenzurlaube nach § 35 Abs 4 und § 38 für die Vorrückung voll; für andere Rechte, die von der Dauer
   abhängen, gilt die Grundregel des Abs 1. Ein kraft Gesetzes eintretender Karenzurlaub zählt nach Abs 4 Z 1 für alle Rechte.
-* **§ 38 Abs 1 Z 3**: ‚gemäß Z 2‘ wird so gelesen, dass auch die gänzliche Beanspruchung in häuslicher Umgebung nötig ist.
+* **§ 38 Abs 1 Z 3**: Ob ‚gemäß Z 2‘ auch die gänzliche Beanspruchung in häuslicher Umgebung verlangt, bleibt offen: Fehlt sie, ist die
+  Antwort `offen`.
 * **Zurückberechnete Fristen** (§ 35b Abs 2, § 38 Abs 2 letzter Satz): Fällt der letzte Tag auf einen Sonntag oder Feiertag, ist
   offen, ob schon der vorangehende Werktag der letzte ist.
   Die Bekanntgabefristen sind Ordnungsvorschriften ohne genannte Rechtsfolge; der Anspruch hängt im Modell nicht an ihnen.
@@ -63,8 +64,10 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 ## Nicht modelliert
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
-* § 35 Abs 1 (Gewährungsermessen ‚kann‘) außer als Voraussetzung `zwingendeGruende`, Abs 2 (Organ einer zwischenstaatlichen
+* § 35 Abs 1 (Gewährungsermessen ‚kann‘): nicht modelliert (die Eingabe `zwingendeGruende` gehört zu § 35a), Abs 2 (Organ einer zwischenstaatlichen
   Einrichtung: als kraft Gesetzes eintretender Urlaub zu übergeben), § 36 Abs 5 nur als Eingabe `angesucht`.
+* § 35b Abs 1 letzter Satz (vorzeitiges Ende bei Aufhebung des gemeinsamen Haushalts) und Abs 2 letzter Satz (unverzügliche
+  Mitteilung).
 * § 37 Abs 2 gilt nur für Karenz nach dem MSchG oder VKG; das MSchG und das VKG selbst (§ 72 L-VBG) sind nicht modelliert.
 * § 38 Abs 1 Satz über den vorübergehenden Aufenthalt außerhalb des Haushalts (Teil der Eingabe `imHaushalt`), Abs 2 letzter Satz
   nur als `zweiMonateRechtzeitig`.
@@ -123,23 +126,25 @@ structure Bildungskarenz where
   zwingendeGruende : Wertung
   dauerMonate : Nat
   letzteRueckkehr : Option Datum
+  /-- Tag der Vereinbarung. -/
+  vereinbartAm : Datum
   beginn : Datum
 
-/-- § 35a Abs 1 Satz 3: Sind seit der letzten Rückkehr drei Jahre vergangen? Am Jahrestag offen; `none` als letzte Rückkehr heißt,
+/-- § 35a Abs 1 Satz 3: Sind seit der letzten Rückkehr drei Jahre vergangen? Maßgebend ist der Tag der Vereinbarung. Am Jahrestag offen; `none` als letzte Rückkehr heißt,
 dass es noch keine Bildungskarenz gab. -/
-def abstandEingehalten (rueckkehr : Option Datum) (beginn : Datum) : Wertung :=
+def abstandEingehalten (rueckkehr : Option Datum) (vereinbarung : Datum) : Wertung :=
   match rueckkehr with
   | none => .ja
   | some r =>
-    if Datum.lt beginn (Datum.plusJahre r 3) then .nein
-    else if beginn = Datum.plusJahre r 3 then .offen else .ja
+    if Datum.lt vereinbarung (Datum.plusJahre r 3) then .nein
+    else if vereinbarung = Datum.plusJahre r 3 then .offen else .ja
 
 /-- § 35a Abs 1: Darf eine Bildungskarenz vereinbart werden? Ein Anspruch folgt nicht. `none` außerhalb der Fassung. -/
 def bildungskarenzVereinbar (b : Bildungskarenz) : Option Wertung :=
   if !inFassung ⟨2024, 3, 1⟩ b.beginn then none
   else some <|
-    if !(decide (36 ≤ b.dienstMonate) && decide (2 ≤ b.dauerMonate) && decide (b.dauerMonate ≤ 12)) || b.zwingendeGruende = .ja || abstandEingehalten b.letzteRueckkehr b.beginn = .nein then .nein
-    else if b.zwingendeGruende = .offen || abstandEingehalten b.letzteRueckkehr b.beginn = .offen then .offen
+    if !(decide (36 ≤ b.dienstMonate) && decide (2 ≤ b.dauerMonate) && decide (b.dauerMonate ≤ 12)) || b.zwingendeGruende = .ja || abstandEingehalten b.letzteRueckkehr b.vereinbartAm = .nein then .nein
+    else if b.zwingendeGruende = .offen || abstandEingehalten b.letzteRueckkehr b.vereinbartAm = .offen then .offen
     else .ja
 
 /-- § 35a Abs 2: Die Vereinbarung ist nur für die Dauer eines in die Bildungskarenz fallenden Beschäftigungsverbots, einer Karenz
@@ -234,7 +239,8 @@ def anspruchAngehoerige (stichtag : Datum) (angesucht angehoeriger ganzeArbeitsk
       (if ganzeArbeitskraft then .ja else .offen)
     else .nein
 
-/-- § 38 Abs 4: Meldung des Wegfalls binnen zwei Wochen. -/
+/-- § 38 Abs 4: Meldung des Wegfalls binnen zwei Wochen. Lesart: Endet die Frist an einem freien Tag, ist zwischen diesem und dem
+nächsten Werktag offen. -/
 def meldungRechtzeitig (wegfall meldung : Datum) : Wertung :=
   AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage wegfall 14) meldung
 
@@ -260,7 +266,7 @@ theorem karenz_zehn_jahre :
 /-- § 35a: zwei Monate und ein Jahr sind die Grenzen; drei Jahre Dienst; am dritten Jahrestag der Rückkehr offen; ein fester
 Mangel geht vor. -/
 theorem bildungskarenz_grenzen :
-    let b : Bildungskarenz := ⟨36, .nein, 2, none, ⟨2026, 3, 1⟩⟩
+    let b : Bildungskarenz := ⟨36, .nein, 2, none, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩
     bildungskarenzVereinbar b = some .ja ∧ bildungskarenzVereinbar { b with dauerMonate := 12 } = some .ja ∧
     bildungskarenzVereinbar { b with dauerMonate := 13 } = some .nein ∧
     bildungskarenzVereinbar { b with dauerMonate := 1 } = some .nein ∧
