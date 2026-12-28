@@ -2975,7 +2975,7 @@
 | [`KtnBSFG/Schulen.lean`](AustrianLawLean/KtnBSFG/Schulen.lean) | §§ 34, 36, 37 des Kärntner Berg- und Schiführergesetzes (Bergsteigerschulen) | `bergwanderschule_nie_allein`, `vertretung_nur_wenn` |
 | [`KtnBSFG/Wanderfuehrer.lean`](AustrianLawLean/KtnBSFG/Wanderfuehrer.lean) | §§ 20, 23, 27, 30 und Übergangsrecht des Kärntner Berg- und Schiführergesetzes | `gefaelle_neu_weiter_als_alt`, `abs3_gemischt_offen` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
-| [`KtnBStG/Anlagen.lean`](AustrianLawLean/KtnBStG/Anlagen.lean) | §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettungspflicht_entfallen`, `sarg_erdgrab` |
+| [`KtnBStG/Anlagen.lean`](AustrianLawLean/KtnBStG/Anlagen.lean) | §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettung_anordnung_alt`, `sarg_erdgrab` |
 | [`KtnBStG/Anzeige.lean`](AustrianLawLean/KtnBStG/Anzeige.lean) | §§ 1, 4, 5, 7, 9, 11, 12 K-BStG (Kärnten) | `rundung_zehn_cent_nah`, `facharzt_vorrang`, `anzeige_ort` (ausgewiesen) |
 | [`KtnBStG/Bestimmung.lean`](AustrianLawLean/KtnBStG/Bestimmung.lean) | §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
@@ -3784,7 +3784,7 @@
 | [`SbgGVBG/Teilzeit.lean`](AustrianLawLean/SbgGVBG/Teilzeit.lean) | §§ 24, 27a, 37a, 53 Gem-VBG (Salzburg) | `sbg_meldung_ohne_schwelle`, `sbg_kind_bis_dreissig` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |
 | [`SbgGVBG/Verbrauch.lean`](AustrianLawLean/SbgGVBG/Verbrauch.lean) | §§ 27 Abs 3, 41 Abs 2, 42, 44, 45, 46 Gem-VBG (Salzburg) | `sbg_anordnung_grenze`, `sbg_erkrankung_grenze` |
-| [`SbgGVBG/Vorrueckung.lean`](AustrianLawLean/SbgGVBG/Vorrueckung.lean) | §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten`, `ueberstellung_nicht_niedriger` |
+| [`SbgGVBG/Vorrueckung.lean`](AustrianLawLean/SbgGVBG/Vorrueckung.lean) | §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten_sbg`, `ueberstellung_nicht_niedriger` |
 | [`SbgGVG/Genehmigung.lean`](AustrianLawLean/SbgGVG/Genehmigung.lean) | §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt` |
 | [`SbgGWO/Wahlrecht.lean`](AustrianLawLean/SbgGWO/Wahlrecht.lean) | §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze` |
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
