@@ -5,7 +5,8 @@ import AustrianLawLean.VbgStrG.Zustimmung
 
 Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000752. § 23 `LVB40009685`, § 25
 `LVB40009687`, § 26 `LVB40009688`, § 29 `LVB40009690` (gültig ab 1. 1. 2013), § 27 `LVB40009716` (ab 1. 1. 2014; die Fassung
-`LVB40025551` von 2013 unterscheidet sich in den hier gerechneten Absätzen nicht).
+`LVB40025551` von 2013 weicht bei den hier gerechneten Absätzen in Abs 4 ab: Dort entscheidet die Behörde ohne ‚mit Bescheid‘;
+`behoerdeEntscheidetStreit` fragt nur, ob sie entscheidet).
 Zitate (RIS):
 * **§ 23 Abs 2:** „Eine Erklärung gemäß Abs. 1 bedarf eines mit einer Mehrheit von zwei Dritteln aller Stimmen gefassten Beschlusses der Mitglieder der Genossenschaft. Eine solche Erklärung ist der Behörde binnen zwei Wochen mitzuteilen.“
 * **§ 25 Abs 3 Satz 3:** „Vor Erlassung eines solchen Bescheides hat die Behörde insbesondere auch zu prüfen, ob jene Personen, welche den Antrag gestellt oder diesem zugestimmt haben, die Mehrheit bilden, wobei die Mehrheit dieser Personen nach dem Einheitswert ihrer zum Genossenschaftsgebiet gehörenden Grundstücke zu berechnen ist.“
@@ -33,7 +34,7 @@ Zufahrtsstraßen zu Eisenbahnen bleibt nach § 63 Abs 4 die alte Organisation al
 
 * § 23 Abs 1 und 3 (Begriff, Verzeichnis), Abs 5 (Straßenerhalter ist die Genossenschaft); § 25 Abs 1 Satz 5 (Kundmachung) und
   Abs 2 Sätze 1 und 2 (Zeitpunkte zu den Satzungen).
-* § 26 Abs 3 lit a (Verpflichtungen beim Ausscheiden) und § 26 Abs 3 lit b im Übrigen (Höhe des Rückersatzes).
+* § 26 Abs 3 lit b im Übrigen (Höhe des Rückersatzes).
 * § 27 Abs 2 Sätze 1 und 3 und Abs 3 (Voranschlag, Einbringung, Verzeichnis), § 28 (Aufsicht mit Entbindung, Beiträgen und
   Sachwalter), § 29 Abs 2 (Kundmachung).
 -/
@@ -174,20 +175,23 @@ def erwerberVerpflichtet (stichtag : Datum) (ausgeschieden aufgeloest : Bool) : 
 
 /-- Ergebnis zum Rückersatz von Baukosten nach § 26 Abs 3 lit b. -/
 inductive Rueckersatz where
-  /-- Sechs Jahre seit der Zahlung waren beim Antrag schon um: kein Rückersatz. -/
+  /-- Sechs Jahre seit der Zahlung waren beim Antrag sicher schon um: kein Rückersatz. -/
   | ausgeschlossen
   /-- Die Frist läuft noch; ob und wie viel, bestimmt die Behörde. -/
   | behoerdeBestimmt
-  /-- Der Antrag kam rechtzeitig, die Frist ist beim Bescheid um: Welcher Tag zählt, sagt der Text nicht. -/
+  /-- Offen: Der Antrag kam rechtzeitig und die Frist ist beim Bescheid um (welcher Tag zählt, sagt der Text nicht), oder der
+  Antrag fällt zwischen das rechnerische und das auf einen Werktag verschobene Fristende. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- **§ 26 Abs 3 lit b letzter Halbsatz**: Rückersatz des geleisteten Baukostenbetrags beim Ausscheiden auf Antrag. Die Frist von sechs
-    Jahren läuft seit der Zahlung; sie wird nicht auf einen Werktag verschoben (**Lesart**: bloßer Zeitablauf).
+    Jahren läuft seit der Zahlung. Ob ein Ende an einem freien Tag rückt, sagt der Text nicht: Zwischen rechnerischem und
+    verschobenem Ende (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`) ist das Ergebnis `offen`.
     @key 20000752/p26/abs3/litb -/
 def rueckersatz (zahlung antrag bescheid : Datum) : Option Rueckersatz :=
   seit ab2013 antrag (
-    if (zahlung.plusJahre 6).lt antrag then .ausgeschlossen
+    if (zahlung.plusJahre 6).lt antrag then
+      (if rechtzeitigAvgOderArt5 (zahlung.plusJahre 6) antrag = .nein then .ausgeschlossen else .offen)
     else if (zahlung.plusJahre 6).lt bescheid then .offen
     else .behoerdeBestimmt)
 
@@ -285,7 +289,10 @@ example : erwerberVerpflichtet ⟨2026, 1, 1⟩ false false = some true ∧ erwe
 example : rueckersatz ⟨2020, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .behoerdeBestimmt ∧
     rueckersatz ⟨2020, 3, 2⟩ ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = some .ausgeschlossen ∧
     rueckersatz ⟨2020, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = some .offen ∧
-    rueckersatz ⟨2005, 3, 2⟩ ⟨2012, 3, 1⟩ ⟨2012, 3, 1⟩ = none := by decide
+    rueckersatz ⟨2005, 3, 2⟩ ⟨2012, 3, 1⟩ ⟨2012, 3, 1⟩ = none := by decide +kernel
+-- Zahlung am 1. 3. 2020: Die sechs Jahre enden am Sonntag, 1. 3. 2026.
+example : rueckersatz ⟨2020, 3, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = some .offen ∧
+    rueckersatz ⟨2020, 3, 1⟩ ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = some .ausgeschlossen := by decide +kernel
 example : aufloesungZuGenehmigen ⟨2026, 1, 1⟩ true true true false = some true ∧
     aufloesungZuGenehmigen ⟨2026, 1, 1⟩ true true false true = some true ∧
     aufloesungZuGenehmigen ⟨2026, 1, 1⟩ true true false false = some false ∧

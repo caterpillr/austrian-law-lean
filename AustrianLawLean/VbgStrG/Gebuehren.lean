@@ -25,14 +25,14 @@ RIS-Normsuche vom 28. 12. 2026, `LStG Vlbg 2013 §58b` (VwGH, OGH, LVwG): je 0 T
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag und sagen vor dem 10. 8. 2024 `none`: Davor standen die Gebühren in den §§ 24 und 32, die nicht
+Die Funktionen mit einem Tag sagen vor dem 10. 8. 2024 `none`: Davor standen die Gebühren in den §§ 24 und 32, die nicht
 ausgewertet sind. Genehmigungen nach diesen Bestimmungen, die am 10. 8. 2024 aufrecht waren, gelten nach § 68 als Genehmigungen
 nach § 58e (`altgenehmigungGiltAls58e`).
 
 ## Befunde
 
 * **Ein Behindertenausweis nach § 29b StVO befreit nur im Personenkraftwagen (bis acht Fahrgäste), nach dem Wortlaut nicht im
-  Kleinbus oder im Lieferwagen (`ausweis_befreit_nur_im_pkw`).**
+  Kleinbus oder im Lieferwagen (im Modell; `ausweis_befreit_nur_im_pkw` entfaltet die Definition).**
 
 ## Nicht modelliert
 
@@ -41,10 +41,11 @@ nach § 58e (`altgenehmigungGiltAls58e`).
 * § 58c Abs 2 Satz 1: Die Höchstsätze des Anhangs II der Richtlinie 1999/62/EG für schwere Nutzfahrzeuge (Unionsrecht, nicht gelesen);
   Abs 1 (Verhältnis zur Dauer) ohne Maß.
 * § 58d (System der Einhebung, Verordnung), § 58f (Datenverarbeitung), § 58g Abs 1, 2 und 4 (Registerabfrage, Informationsschreiben).
-* Die Strafbarkeit (§ 62 Abs 1 lit n und o) steht in `VbgStrG.Pflichten`, soweit dort gerechnet.
+* Die Tatbestände der § 62 Abs 1 lit n und o sind nicht modelliert; `VbgStrG.Pflichten` rechnet nur die Höchststrafe für eine als
+  Eingabe festgestellte Übertretung.
 -/
 
--- Modultabelle: §§ 58a bis 58e, 58g, 68 Vorarlberger Straßengesetz (Maut: Fahrzeugklassen, Tarifdeckel, Befreiungen, Schuldner, Genehmigung) | `ausweis_befreit_nur_im_pkw`, `tagestarif_deckel_schwer`
+-- Modultabelle: §§ 58a bis 58e, 58g, 68 Vorarlberger Straßengesetz (Maut: Fahrzeugklassen, Tarifdeckel, Befreiungen, Schuldner, Genehmigung) | `deckel_schwer_strenger`
 
 namespace AustrianLawLean.VbgStrG.Gebuehren
 
@@ -262,8 +263,8 @@ def altgenehmigungGiltAls58e (nachAltemRecht aufrechtBeimInkrafttreten : Bool) :
     kein Widerruf nach diesen Sätzen.
     @key 20000752/p58e/abs3
     @key 20000752/p68/t1/satz2 -/
-def zuWiderrufen (tag : Datum) (altgenehmigung voraussetzungenFehlen : Bool) (einnahmenErheblichUeber : Wertung) : Option Wertung :=
-  seit ab2024 tag (Wertung.oder einnahmenErheblichUeber (.ofBool (altgenehmigung && voraussetzungenFehlen)))
+def zuWiderrufen (tag : Datum) (altgenehmigung : Bool) (voraussetzungenFehlen einnahmenErheblichUeber : Wertung) : Option Wertung :=
+  seit ab2024 tag (Wertung.oder einnahmenErheblichUeber (Wertung.und (.ofBool altgenehmigung) voraussetzungenFehlen))
 
 /-! ## Ersatzgebühr (§ 58g Abs 3) -/
 
@@ -279,7 +280,8 @@ def schritteAusgeschlossen (bezahlt : Bool) : Option Bool := if bezahlt then som
 
 /-! ## Sätze -/
 
-/-- **Der Ausweis nach § 29b StVO befreit nur im Personenkraftwagen.** Im Kleinbus und im Lieferwagen nach dem Wortlaut nicht. -/
+/-- **Der Ausweis nach § 29b StVO befreit nur im Personenkraftwagen.** Im Kleinbus und im Lieferwagen nach dem Wortlaut nicht.
+    Ausgewiesen: entfaltet die Definition. -/
 theorem ausweis_befreit_nur_im_pkw (tag : Datum) (h : tag.lt ab2024 = false) (k : Klasse) :
     befreit tag (.ausweis29b k) = some true ↔ k = .personenkraftwagen := by
   cases k <;> simp [befreit, seit, h]
@@ -287,7 +289,8 @@ theorem ausweis_befreit_nur_im_pkw (tag : Datum) (h : tag.lt ab2024 = false) (k 
 example : befreit ⟨2026, 6, 1⟩ (.ausweis29b (klasse 2000 (.personen 8))) = some true :=
   (ausweis_befreit_nur_im_pkw _ (by decide) _).2 (by decide)
 
-/-- **Ein Tagestarif für schwere Nutzfahrzeuge ist genau bis 2 % des Jahrestarifs im Deckel.** -/
+/-- **Ein Tagestarif für schwere Nutzfahrzeuge ist genau bis 2 % des Jahrestarifs im Deckel.** Ausgewiesen: entfaltet die
+    Definition. -/
 theorem tagestarif_deckel_schwer (tag : Datum) (h : tag.lt ab2024 = false) (t j : Nat) :
     tarifImDeckel tag .schweresNutzfahrzeug .tag t j = some (some (decide (t * 100 ≤ 2 * j))) := by
   simp [tarifImDeckel, seit, h, deckelProzent]
@@ -369,8 +372,9 @@ example : genehmigungZuErteilen ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ gene
     genehmigungZuErteilen ⟨2026, 1, 1⟩ .ja .offen .ja = some .offen := by decide
 example : altgenehmigungGiltAls58e true true = true ∧ altgenehmigungGiltAls58e true false = false ∧
     altgenehmigungGiltAls58e false true = false := by decide
-example : zuWiderrufen ⟨2026, 1, 1⟩ false true .nein = some .nein ∧ zuWiderrufen ⟨2026, 1, 1⟩ true true .nein = some .ja ∧
-    zuWiderrufen ⟨2026, 1, 1⟩ true false .nein = some .nein ∧ zuWiderrufen ⟨2026, 1, 1⟩ false false .ja = some .ja := by decide
+example : zuWiderrufen ⟨2026, 1, 1⟩ false .ja .nein = some .nein ∧ zuWiderrufen ⟨2026, 1, 1⟩ true .ja .nein = some .ja ∧
+    zuWiderrufen ⟨2026, 1, 1⟩ true .nein .nein = some .nein ∧ zuWiderrufen ⟨2026, 1, 1⟩ false .nein .ja = some .ja ∧
+    zuWiderrufen ⟨2026, 1, 1⟩ true .offen .nein = some .offen := by decide
 example : ersatzgebuehrZulaessig ⟨2026, 1, 1⟩ 10000 = some true ∧ ersatzgebuehrZulaessig ⟨2026, 1, 1⟩ 10001 = some false ∧
     schritteAusgeschlossen true = some true ∧ schritteAusgeschlossen false = none := by decide
 

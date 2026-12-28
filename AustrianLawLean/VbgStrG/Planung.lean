@@ -17,13 +17,14 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-RIS-Normsuche vom 28. 12. 2026, `LStG Vlbg 2013 §20` (VwGH, OGH, LVwG): je 0 Treffer; die übrigen Paragraphen nicht eigens abgefragt.
+RIS-Normsuche vom 28. 12. 2026: `LStG Vlbg 2013 §20` (VwGH, OGH, LVwG) und §§ 8, 12, 14, 16, 56 (VwGH, LVwG; OGH nicht
+abgefragt) je 0 Treffer; § 10 nicht abgefragt.
 
 ## Geltungsbeginn
 
 Die Funktionen nehmen den Stichtag und sagen vor dem Beginn `none`: §§ 8 und 12 ab 1. 1. 2013, § 14 ab 1. 1. 2014, die §§ 10, 16, 20 und 56
 ab 1. 7. 2022. Vor dem 1. 7. 2022 begonnene Veröffentlichungen nach §§ 10 Abs 3, 16 Abs 4, 20 Abs 6 und 56 Abs 1 laufen nach altem
-Recht (§ 67 Abs 2); § 12 Abs 4 gilt nicht für vor dem 1. 1. 2013 eingeleitete Verfahren (§ 64 Abs 4).
+Recht (§ 67 Abs 2; beim Rechtserwerb ergibt `erklaerungNichtAufgeschoben` dafür `none`); § 12 Abs 4 gilt nicht für vor dem 1. 1. 2013 eingeleitete Verfahren (§ 64 Abs 4).
 
 ## Spannungen
 
@@ -37,12 +38,12 @@ Keine bekannt.
 ## Nicht modelliert
 
 * §§ 9 und 17 (Pflicht zur Umweltprüfung), 10 Abs 1, 2 und 4 bis 9, 11, 18, 19 (Umweltprüfung und Veröffentlichung im Übrigen).
-* § 12 Abs 1 bis 3, 6 bis 10 und § 20 Abs 1 bis 3, 8 bis 10 (Begriff, Notwendigkeit, Verordnung, Eigentumsbedingung).
+* § 12 Abs 1, 3, 7, 8, 10 und § 20 Abs 1, 3, 8, 9 (Begriff, weitere Straßen, Form der Verordnung, Auflassung, Anhörung).
 * § 13 (Beauftragung der Gemeinde), § 14 Abs 5 (Streit entscheidet die Landesregierung) und Abs 6 (Verweis auf § 21).
-* § 16 Abs 3, 5 und 6; § 56 Abs 2 bis 5.
+* § 16 Abs 3 und 6; § 56 Abs 2 bis 5.
 -/
 
--- Modultabelle: §§ 8, 10, 12, 14, 16, 20, 56 Vorarlberger Straßengesetz (Korridorbreiten, Verlegung ohne Korridor, Auflagefristen, Kostenteilung Land und Gemeinde) | `gehsteig_zahlt_die_gemeinde`, `verlegung_gemeinde_halb_so_weit`
+-- Modultabelle: §§ 8, 10, 12, 14, 16, 20, 56 Vorarlberger Straßengesetz (Korridorbreiten, Verlegung ohne Korridor, Auflagefristen, Kostenteilung Land und Gemeinde) | `verlegung_gemeinde_halb_so_weit`
 
 namespace AustrianLawLean.VbgStrG.Planung
 
@@ -126,11 +127,14 @@ def erklaerungPflicht (stichtag : Datum) (e : Ebene) (notwendigerVerkehr anderwe
 
 /-- **§ 12 Abs 6 und § 20 Abs 6**: Ist die aufschiebende Bedingung erfüllt? Hat die Gebietskörperschaft schon das Verfügungsrecht, gibt
     es keine; sonst braucht es den Erwerb und beim Land dessen Kundmachung im Landesgesetzblatt (`imLgbl`), bei der Gemeinde die
-    Veröffentlichung auf dem Veröffentlichungsportal durch mindestens zwei Wochen (`portalTage`).
+    Veröffentlichung auf dem Veröffentlichungsportal durch mindestens zwei Wochen (`portalTage`). `beginn` ist der Tag, an dem diese
+    Veröffentlichung begonnen hat (ohne Bedeutung beim Land und bei vorhandenem Verfügungsrecht). Begann sie vor dem 1. 7. 2022, gilt
+    die alte Fassung (§ 67 Abs 2), die nicht ausgewertet ist: `none`.
     @key 20000752/p12/abs6 -/
-def erklaerungNichtAufgeschoben (stichtag : Datum) (e : Ebene) (verfuegungsrechtSchon erworben imLgbl : Bool) (portalTage : Nat) :
-    Option Bool :=
-  seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag
+def erklaerungNichtAufgeschoben (stichtag : Datum) (e : Ebene) (verfuegungsrechtSchon erworben imLgbl : Bool) (beginn : Datum)
+    (portalTage : Nat) : Option Bool :=
+  if e == .gemeinde && !verfuegungsrechtSchon && erworben && beginn.lt ab2022 then none
+  else seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag
     (verfuegungsrechtSchon || (erworben && match e with | .land => imLgbl | .gemeinde => decide (14 ≤ portalTage)))
 
 /-- Der Straßenerhalter. -/
@@ -270,13 +274,15 @@ example : erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .nein .nein .ja = some .j
     erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .nein .ja .nein = some .nein ∧
     erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .nein .ja = some .nein ∧
     erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .ja .ja = some .ja := by decide
-example : erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land true false false 0 = some true ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true true 0 = some true ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true false 14 = some false ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false false true 0 = some false ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true false 14 = some true ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true true 13 = some false ∧
-    erklaerungNichtAufgeschoben ⟨2022, 6, 30⟩ .gemeinde false true true 14 = none := by decide
+example : erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land true false false ⟨2025, 1, 1⟩ 0 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true true ⟨2025, 1, 1⟩ 0 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true false ⟨2025, 1, 1⟩ 14 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false false true ⟨2025, 1, 1⟩ 0 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true false ⟨2025, 1, 1⟩ 14 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true true ⟨2025, 1, 1⟩ 13 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2022, 6, 30⟩ .gemeinde false true true ⟨2025, 1, 1⟩ 14 = none ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true false ⟨2015, 1, 1⟩ 0 = none ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde true true false ⟨2015, 1, 1⟩ 0 = some true := by decide
 example : erhalter .land = .land ∧ erhalter .gemeinde = .gemeinde := by decide
 example : aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ true false = some true ∧
     aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ false true = some true ∧

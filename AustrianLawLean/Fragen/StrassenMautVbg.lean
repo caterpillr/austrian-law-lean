@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie haben einen Behindertenausweis nach § 29b StVO und fahren in Vorarlberg in einem Kleinbus für neun Fahrgäste auf einer
 mautpflichtigen Straße mit. Sind Sie von der Gebühr befreit?
-**Antwort:** Nein. Die Befreiung nennt in Vorarlberg nur Personenkraftwagen (§ 58b Abs 7 Straßengesetz), und als Personenkraftwagen gilt
+**Antwort:** Nein. Für Ausweisinhaber nennt die Befreiung nur Personenkraftwagen (§ 58b Abs 7 Straßengesetz), und als Personenkraftwagen gilt
 dort nur ein Fahrzeug für höchstens acht Fahrgäste. Im Pkw wären Sie befreit. -/
 theorem frage_vbg_maut_ausweis :
     AustrianLawLean.VbgStrG.Gebuehren.befreit ⟨2026, 6, 1⟩
