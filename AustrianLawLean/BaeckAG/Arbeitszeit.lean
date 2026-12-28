@@ -7,8 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bäckereiarbeiter/innengesetz 1996 (Gesetzesnummer `10009018`), Stand 29. Dezember 2026, abgerufen am
 28. Dezember 2026. Dokumentnummern: § 2 `NOR12112070`, § 3 `NOR12112071`, § 5 `NOR12112073` (seit 1. 7. 1996),
-§ 7 `NOR40044455` (seit 1. 7. 2003; die Vorfassung 1996 bis 2003 ist nicht gelesen, das Modell gilt nur für Sachverhalte
-ab dem 1. 7. 2003), § 8a `NOR40034244` (seit 1. 8. 2002), § 8b `NOR40034245` (seit 1. 8. 2002), § 9 `NOR12112077` (seit 1. 7. 1996).
+§ 7 `NOR40044455` (seit 1. 7. 2003), § 8a `NOR40034244` (seit 1. 8. 2002), § 8b `NOR40034245` (seit 1. 8. 2002), § 9 `NOR12112077` (seit 1. 7. 1996).
 
 Zeiten sind Minuten: ganz ab Mitternacht (`minuteAmTag`, 0 bis 1439) oder ab Montag 0:00 (Wochenminuten).
 
@@ -30,45 +29,28 @@ Die Lesarten unten sind eigene Lesarten, keine Rechtsprechung.
 
 ## Geltungsbeginn
 
-Die §§ 2, 3, 5 und 9 gelten seit 1. 7. 1996 in dieser Fassung (keine Vorfassung im RIS-Verzeichnis). § 8a und § 8b
-seit 1. 8. 2002, § 7 seit 1. 7. 2003 (Vorfassung 1996 bis 2003 nicht gelesen). Übergangsrecht ist nicht gesondert
-angewandt; die Lehrlingsregel des § 8 und der Kollektivvertrag bleiben außerhalb des Modells. Sachverhalte vor dem 1. 7. 2003
-erhalten von `ruhezeitAm` den Wert `none`; für Nachtregeln vor dem 1. 8. 2002 gibt das Modell keine Aussage.
+Die §§ 2, 3, 5 und 9 gelten seit 1. 7. 1996 in dieser Fassung (keine Vorfassung im RIS-Verzeichnis). § 8a und § 8b seit 1. 8. 2002:
+`nachtNach8a`, `nachtNach8b` und `istNachtarbeitnehmer` haben keinen Stichtag und gelten nur für Sachverhalte ab diesem Tag. § 7 seit
+1. 7. 2003 (in der Fassung 1996 bis 2003 war Abs 1 gleich, die Abs 2 und 3 verlangten für manche Arbeitnehmerinnen eine Ruhe, die
+20 bis 5 Uhr einschließt); `ruhezeitAm` gibt davor `none`. Für Jugendliche gelten § 2 Abs 5 und die §§ 3, 7 und 9 nicht (§ 1 Abs 4);
+die Modelle setzen Erwachsene voraus.
 
 ## Nicht modelliert
 
-* § 1 (Geltungsbereich: Gastgewerbe, Konditoren, Haushalte, Jugendliche): Abgrenzung nach Betriebsart, eine Wertung der
-  Betriebsart, nicht als Rechenregel modelliert.
-* § 2 Abs 2 bis 5 (Kollektivvertrag: andere Verteilung, Durchrechnung auf 43 Stunden, Schichtplan, Schichtwechsel bis 12 Stunden):
-  Die Schichtwechsel-Regel legt nicht fest, wie lange der Wechsel dauern darf; das Modell führt nur die Tagesgrenze mit oder ohne
-  Kollektivvertrag. Die Durchrechnung nach Abs 3 und 4 steht unter einem Kollektivvertrag, dessen Inhalt nicht eingegeben ist.
-* § 3 Abs 1 Satz 1 („bei Vorliegen eines erhöhten Arbeitsbedarfes“) ist als Voraussetzung nicht geprüft: die Überstundengrenzen
-  gelten nur, wenn sie eingegeben werden. § 3 Abs 2 (Überschreitung für unaufschiebbare Arbeiten bei unvorhergesehenen Gründen,
-  Betriebsstörung oder Verderb) und Abs 3 (Anzeige an das Arbeitsinspektorat) sind nicht modelliert und erlauben mehr als
-  § 3 Abs 1. Für Jugendliche gilt § 3 nicht (§ 1 Abs 4).
-* § 4 (Überstundenzuschlag mindestens 50 vH) und § 5 (Höhe des Zuschlags je Minute): Der Lohn je Stunde ist nicht im Modell;
-  nur der Prozentsatz nach § 5 ist modelliert.
-* § 8 (Lehrlinge ab 4 Uhr, Untersuchung): Lehrlingsrecht, nicht Gegenstand dieses Moduls.
-* § 8a Abs 2 bis 5 (Nachtarbeitnehmer nach Kollektivvertrag, Nachtschwerarbeiter, zusätzliche Ruhezeiten): der Kollektivvertrag
-  kann Abweichendes vorsehen; die Bezugsgrößen (Durchrechnung 26 Wochen, Überschreitung der acht Stunden) sind keine festen Zahlen.
-  Nur die Nachtdefinition und die Schwelle (regelmäßig oder mindestens 48 Nächte im Kalenderjahr, mit mindestens drei Stunden
-  Arbeit während der Nacht) sind modelliert; die Zahl der Nächte ist eine Eingabe. § 8b Abs 2 Z 2 (30 Nächte für Untersuchungen)
-  ist nicht modelliert.
-* § 8b Abs 1 (Untersuchungsansprüche in Abständen) und § 8c, § 8d (Versetzung, Information): Verfahren und Wertung.
-* § 9 Abs 2 und 3 (Abschluss-Arbeiten bis 15 Uhr; mehrschichtige Arbeitsweise): Die Überschneidung beider Regeln ist
-  nicht geregelt; das Modell gibt dafür `none`. Die Eingabe „Abschlussarbeit“ ist eine Tatsache für jede Person.
-* § 10 bis § 12 (Wochenruhe, Schichtarbeit, Ersatzruhe): § 10 Wochenruhe statt Wochenendruhe und § 11 Abs 2 (Kürzung auf
-  24 Stunden im Durchrechnungszeitraum von vier Wochen) sind nicht modelliert; § 12 Ersatzruhe ist eine Zuordnungsregel.
-* § 14 (Feiertagsruhe von 24 Stunden, Abs 7: fällt der Feiertag auf einen Sonntag, gelten §§ 9 bis 13), § 14a
-  (Urlaubsantritt): nicht modelliert.
-* § 15 (religiöse Freizeit), § 16 (Entgelt für Feiertage und Ersatzruhe): Anspruch und Entgelt, keine Rechenregel des Modells.
-* § 17 (Ausnahmen von der Wochenend- und Feiertagsruhe, Abs 2: höchstens fünfmal im Kalenderjahr an Wochenenden und zweimal
-  an Feiertagen; Abs 3: Landeshauptleute): Die Ausnahmen sind Tatsachen mit Zähler und Verordnung. Das Modell prüft die Ruhe
-  ohne sie: wer nach § 17 arbeitet, verletzt die Ruhe nicht, deshalb gibt die Funktion dann nichts Gültiges. Nicht modelliert.
-* § 18 (Aushang), § 19 (Aufzeichnung): Verfahren, nicht modelliert.
-* § 20 (Strafen: 20 bis 1 090 Euro, im Wiederholungsfall 145 bis 2 180 Euro), § 21 bis § 23 (Verweisungen, Übergangs- und
-  Inkrafttretensregeln): außerhalb dieses Moduls; das Inkrafttreten der §§ 7 (1. 7. 2003) und 8a, 8b (1. 8. 2002) ist im
-  Kopf berücksichtigt. § 22a (Normen der kollektiven Rechtsgestaltung bis 2002) betrifft nur Übergangsrecht.
+* § 1 (Geltungsbereich: Gastgewerbe, Konditoren, Haushalte, Jugendliche): Abgrenzung nach Betriebsart, nicht als Rechenregel modelliert.
+* § 2 Abs 1 (Wochenarbeitszeit von 40 Stunden), Abs 2 bis 4 (Verteilung und Durchrechnung bis 43 Stunden durch Kollektivvertrag,
+  Schichtplan) und Abs 5 Satz 2 (bis zwölf Stunden aus Anlass des Schichtwechsels): nur die Tagesgrenze von acht oder neun Stunden
+  ist modelliert.
+* § 3 Abs 1: Die Funktionen prüfen nicht, ob ein erhöhter Arbeitsbedarf vorliegt. § 3 Abs 2 (Überschreitung für unaufschiebbare
+  Arbeiten) und Abs 3 (Anzeige) erlauben mehr als Abs 1 und sind nicht modelliert.
+* § 4 (Überstundenzuschlag) und die Höhe des Lohns: nur der Prozentsatz nach § 5 ist modelliert.
+* § 6 (Ruhepause von einer halben Stunde, davon eine Viertelstunde Arbeitszeit).
+* § 8 (Lehrlinge), § 8a Abs 3 bis 5, § 8b Abs 1 und Abs 2 Z 2, § 8c, § 8d.
+* § 10 bis § 12 (Wochenruhe, Schichtarbeit, Ersatzruhe), § 13 (Sonntagszuschlag von 100 vH), § 14 und § 14a (Feiertagsruhe),
+  § 15 und § 16.
+* § 17 (Ausnahmen von der Wochenend- und Feiertagsruhe): Die Funktion zur Wochenendruhe prüft nicht, ob eine Ausnahme greift; ein
+  `false` heißt nur, dass § 9 ohne Ausnahme nicht eingehalten ist.
+* § 18, § 19 (Aushang, Aufzeichnung), § 20 (Strafen), § 21 bis § 23.
 
 ## Befunde
 
@@ -84,22 +66,24 @@ erhalten von `ruhezeitAm` den Wert `none`; für Nachtregeln vor dem 1. 8. 2002 g
 * **Wochenendruhe hat einen spätesten Beginn und ein frühestes Ende (`wochenendruheEingehalten`):** Die Ruhe muss mindestens
   36 Stunden dauern, spätestens am Samstag um 13 Uhr beginnen (15 Uhr bei Abschlussarbeiten, 18 Uhr im Schichtbetrieb) und nicht
   vor Sonntag 20 Uhr enden (Sonntag 18 Uhr im Schichtbetrieb, Sonntag 12 Uhr mit Betriebsvereinbarung oder schriftlicher
-  Vereinbarung nur dort). Sie deckt damit den Sonntag ab. Ist Abschlussarbeit und Schichtbetrieb zugleich eingegeben, gibt
-  das Modell `none`: der Text sagt nicht, welche Grenze dann gilt.
+  Vereinbarung nur dort). Sie deckt damit den Sonntag ab. Ist Abschlussarbeit und Schichtbetrieb zugleich eingegeben, sagt der
+  Text nicht, welche Regel gilt: Das Modell rechnet beide und gibt `none` nur, wenn sie verschieden ausgehen.
 -/
 -- Modultabelle: §§ 2, 3, 5, 7, 8a, 8b, 9 BäckAG | `nachtNach8a`, `nachtNach8b`, `wochenendruheEingehalten`, `wochenende_frueh_nach_sonntag`
 
-namespace AustrianLawLean.Baeckerei
+namespace AustrianLawLean.BaeckAG
 
 open AustrianLawLean.Grundlagen
 
-/-- Tagesgrenze nach § 2 Abs 1 (8 Stunden). Mit Kollektivvertrag auf neun Stunden nach § 2 Abs 2 und 3 (`kvNeunStunden`). -/
-def tagesgrenzeMin (kvNeunStunden : Bool) : Nat := if kvNeunStunden then 540 else 480
+/-- Tagesgrenze nach § 2 Abs 1 (8 Stunden). Neun Stunden (`neunStunden`) durch Kollektivvertrag nach § 2 Abs 2 oder 3, oder kraft
+    Gesetzes bei mehrschichtiger Arbeitsweise (Abs 5; nicht für Jugendliche). Die bis zu zwölf Stunden aus Anlass des
+    Schichtwechsels sind nicht modelliert. -/
+def tagesgrenzeMin (neunStunden : Bool) : Nat := if neunStunden then 540 else 480
 
 /-- Tagesarbeitszeit mit Überstunden nach § 3 Abs 1 (erhöhter Arbeitsbedarf, nicht geprüft): die Grenze plus zwei Stunden,
     höchstens zehn Stunden (§ 3 Abs 1 Satz 1 und 2). -/
-def tagesmaxMitUeberstundenMin (kvNeunStunden : Bool) : Nat :=
-  min (tagesgrenzeMin kvNeunStunden + 120) 600
+def tagesmaxMitUeberstundenMin (neunStunden : Bool) : Nat :=
+  min (tagesgrenzeMin neunStunden + 120) 600
 
 /-- Die Wochenarbeitszeit in einzelnen Wochen mit Überstunden: höchstens 50 Stunden (§ 3 Abs 1 Z 2). -/
 def wocheUeberstundenMaxMin : Nat := 3000
@@ -151,17 +135,23 @@ def spaetesterBeginn (abschluss mehrschichtig : Bool) : Nat :=
 def fruehestesEnde (mehrschichtig bvZwoelf : Bool) : Nat :=
   if mehrschichtig then (if bvZwoelf then sonntagUm 12 0 else sonntagUm 18 0) else sonntagUm 20 0
 
-/-- Wochenendruhe nach § 9: beginnt nicht später als der spätester Beginn, endet nicht früher als das früheste Ende,
-    und dauert mindestens 36 Stunden (2160 Minuten). `none`, wenn Abschlussarbeit und Schichtbetrieb zugleich gelten
-    (der Text regelt das nicht). -/
+/-- Die Bedingungen des § 9 für eine gewählte Grenze: Beginn nicht später als `spaetesterBeginn`, Ende nicht früher als
+    `fruehestesEnde`, Dauer mindestens 36 Stunden (2160 Minuten). -/
+def ruheErfuellt (beginn ende : Nat) (abschluss mehrschichtig bvZwoelf : Bool) : Bool :=
+  decide (beginn ≤ spaetesterBeginn abschluss mehrschichtig)
+    && decide (fruehestesEnde mehrschichtig bvZwoelf ≤ ende) && decide (2160 ≤ ende - beginn)
+
+/-- Wochenendruhe nach § 9. Gelten Abschlussarbeit und Schichtbetrieb zugleich, rechnet das Modell beide Regeln (Abs 3 und Abs 2)
+    und gibt nur bei gleichem Ergebnis eine Antwort, sonst `none`. -/
 def wochenendruheEingehalten (beginn ende : Nat) (abschluss mehrschichtig bvZwoelf : Bool) : Option Bool :=
-  if abschluss && mehrschichtig then none
-  else some (decide (beginn ≤ spaetesterBeginn abschluss mehrschichtig)
-    && decide (fruehestesEnde mehrschichtig bvZwoelf ≤ ende) && decide (2160 ≤ ende - beginn))
+  if abschluss && mehrschichtig then
+    (if ruheErfuellt beginn ende false true bvZwoelf == ruheErfuellt beginn ende true false bvZwoelf
+     then some (ruheErfuellt beginn ende false true bvZwoelf) else none)
+  else some (ruheErfuellt beginn ende abschluss mehrschichtig bvZwoelf)
 
 -- Beispiele und Sätze
 
-/-- Acht Stunden sind die Tagesgrenze ohne Kollektivvertrag, neun mit ihm. -/
+/-- Acht Stunden sind die Tagesgrenze, neun mit Kollektivvertrag oder im Schichtbetrieb. -/
 example : tagesgrenzeMin false = 480 := by decide
 example : tagesgrenzeMin true = 540 := by decide
 
@@ -204,28 +194,35 @@ example : ruhezeitAm ⟨2003, 6, 30⟩ = none := by decide
 example : ruhezeitAm ⟨2003, 7, 1⟩ = some 660 := by decide
 
 /-- Wochenendruhe (Normalbetrieb): von Samstag 13 Uhr bis Sonntag 20 Uhr sind 31 Stunden, zu wenig; bis Montag 1 Uhr sind
-    36 Stunden, genug. Eine Minute später beginnen reicht nicht. -/
+    36 Stunden, genug. -/
 example : wochenendruheEingehalten (samstagUm 13 0) (sonntagUm 20 0) false false false = some false := by decide
 example : wochenendruheEingehalten (samstagUm 13 0) (7 * 1440 + 60) false false false = some true := by decide
-example : wochenendruheEingehalten (samstagUm 13 1) (7 * 1440 + 60) false false false = some false := by decide
-example : wochenendruheEingehalten (samstagUm 14 0) (7 * 1440 + 60) false false false = some false := by decide
 
-/-- Abschlussarbeiten bis Samstag 15 Uhr: Beginn 14 Uhr ist mit Abschlussarbeit zulässig, ohne sie nicht. -/
-example : wochenendruheEingehalten (samstagUm 14 0) (7 * 1440 + 120) true false false = some true := by decide
-example : wochenendruheEingehalten (samstagUm 14 0) (7 * 1440 + 120) false false false = some false := by decide
+/-- Spätester Beginn, je eine Minute davor und danach bei genau 36 Stunden Ruhe: 13 Uhr, mit Abschlussarbeiten 15 Uhr, im
+    Schichtbetrieb 18 Uhr. -/
+example : wochenendruheEingehalten (samstagUm 13 1) (7 * 1440 + 61) false false false = some false := by decide
+example : wochenendruheEingehalten (samstagUm 15 0) (7 * 1440 + 3 * 60) true false false = some true := by decide
+example : wochenendruheEingehalten (samstagUm 15 1) (7 * 1440 + 3 * 60 + 1) true false false = some false := by decide
+example : wochenendruheEingehalten (samstagUm 18 0) (7 * 1440 + 6 * 60) false true false = some true := by decide
+example : wochenendruheEingehalten (samstagUm 18 1) (7 * 1440 + 6 * 60 + 1) false true false = some false := by decide
 
-/-- Schichtbetrieb: Beginn bis Samstag 18 Uhr, Ende ab Sonntag 18 Uhr; mit Betriebsvereinbarung ab Sonntag 12 Uhr. -/
-example : wochenendruheEingehalten (samstagUm 18 0) (7 * 1440 + 18 * 60) false true false = some true := by decide
+/-- Frühestes Ende, bei genau 36 Stunden Ruhe: Sonntag 20 Uhr, im Schichtbetrieb 18 Uhr, mit Vereinbarung 12 Uhr. -/
+example : wochenendruheEingehalten (samstagUm 8 0) (sonntagUm 20 0) false false false = some true := by decide
+example : wochenendruheEingehalten (samstagUm 7 59) (sonntagUm 19 59) false false false = some false := by decide
+example : wochenendruheEingehalten (samstagUm 6 0) (sonntagUm 18 0) false true false = some true := by decide
+example : wochenendruheEingehalten (samstagUm 5 59) (sonntagUm 17 59) false true false = some false := by decide
 example : wochenendruheEingehalten (samstagUm 0 0) (sonntagUm 12 0) false true true = some true := by decide
+example : wochenendruheEingehalten (4 * 1440 + 23 * 60) (sonntagUm 11 59) false true true = some false := by decide
 example : wochenendruheEingehalten (samstagUm 0 0) (sonntagUm 12 0) false true false = some false := by decide
 
-/-- Abschlussarbeit und Schichtbetrieb zugleich: der Text regelt das nicht, also `none`. -/
-example : wochenendruheEingehalten (samstagUm 14 0) (7 * 1440 + 120) true true false = none := by decide
+/-- Abschlussarbeit und Schichtbetrieb zugleich: gleiche Ergebnisse beider Regeln werden gegeben, verschiedene nicht. -/
+example : wochenendruheEingehalten (samstagUm 14 0) (7 * 1440 + 120) true true false = some true := by decide
+example : wochenendruheEingehalten (samstagUm 16 0) (7 * 1440 + 4 * 60) true true false = none := by decide
 
 /-- Ohne Schichtbetrieb endet eine zulässige Wochenendruhe nie vor Sonntag 20 Uhr (§ 9 Abs 2 Satz 2). -/
 theorem wochenende_frueh_nach_sonntag (beginn ende : Nat)
     (h : wochenendruheEingehalten beginn ende false false false = some true) : sonntagUm 20 0 ≤ ende := by
-  simp [wochenendruheEingehalten, fruehestesEnde, spaetesterBeginn, sonntagUm, samstagUm] at h ⊢
+  simp [wochenendruheEingehalten, ruheErfuellt, fruehestesEnde, spaetesterBeginn, sonntagUm, samstagUm] at h ⊢
   omega
 
-end AustrianLawLean.Baeckerei
+end AustrianLawLean.BaeckAG

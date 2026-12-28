@@ -812,7 +812,7 @@ import AustrianLawLean.AZG.Ueberstunden7
 import AustrianLawLean.AZG.UnionsLenkzeiten13a
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Zugpersonal18f
-import AustrianLawLean.Baeckerei.Arbeitszeit
+import AustrianLawLean.BaeckAG.Arbeitszeit
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
 import AustrianLawLean.BAO.Abaenderung300
@@ -1222,6 +1222,7 @@ import AustrianLawLean.BWAG.Abgabe
 import AustrianLawLean.BWG.Bankgeheimnis
 import AustrianLawLean.BWG.Bankgeschaefte
 import AustrianLawLean.BWG.Sparbuch
+import AustrianLawLean.BZG.Betriebszeiten
 import AustrianLawLean.ConHG.Hilfeleistungen
 import AustrianLawLean.DHG.Arbeitsgericht
 import AustrianLawLean.DHG.Fristen
@@ -4903,7 +4904,6 @@ import AustrianLawLean.SeilbG.Betrieb
 import AustrianLawLean.SeilbG.Genehmigung
 import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.SeilbG.Strafen
-import AustrianLawLean.SFBZG.Betriebszeiten
 import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze

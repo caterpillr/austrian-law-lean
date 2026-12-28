@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Sonn- und Feiertags-Betriebszeitengesetz: Tätigkeiten und Offenhalten an Sonntagen (§§ 2, 4 SFBZG)
+# Sonn- und Feiertags-Betriebszeitengesetz: Tätigkeiten und Offenhalten an Sonntagen (§§ 2, 4 BZG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -19,8 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026, „Sonn- und Feiertags-Betriebszeitengesetz“, Rechtssätze zu §§ 2 und 4): 12 Entscheidungen
-mit Rechtssatz oder Hinweis, die das Modell betreffen:
+Abfrage im RIS (28. 12. 2026, „Sonn- und Feiertags-Betriebszeitengesetz“, Rechtssätze zu §§ 2 und 4): 12 Einträge
+(Rechtssätze, Hinweise und Einträge ohne Rechtssatz) aus weniger Entscheidungen. Verwendet oder gesichtet:
 * **VwGH 1992-05-25, 92/18/0155** (RS, Ausübung außerhalb der Betriebsstätte): Nach § 2 Abs 1 Z 4 lit b darf der
   Gewerbetreibende außerhalb der Betriebsstätte nur persönliche Tätigkeiten ausüben, die für unbeteiligte Dritte nicht als
   typische Tätigkeiten des Gewerbes erkennbar sind. Umgesetzt als `persoenlichAusserhalb (erkennbar : Bool)`.
@@ -31,9 +31,10 @@ mit Rechtssatz oder Hinweis, die das Modell betreffen:
 * **VwGH 1997-03-19, 96/11/0370**: kein Rechtssatz (nur Fundstelle zu § 2 Abs 1 und § 4 Abs 1 Z 1).
 
 Die Entscheidungen zu Videokassetten und Videotheken (90/19/0049, 93/11/0246, 87/08/0134) betreffen § 2 Abs 2 und § 4 Abs 1 Z 2:
-dort geht es um die Frage, ob der Verleib unter eine Ausnahme fällt, also um das Offenhalten; die Ausnahme selbst (Anlage zur
+dort geht es um die Frage, ob der Verleih unter eine Ausnahme fällt, also um das Offenhalten; die Ausnahme selbst (Anlage zur
 ARG-V) ist hier nicht modelliert. Die Lesart, dass eine persönliche Tätigkeit kein Offenhalten rechtfertigt, folgt dem
-Wortlaut von § 2 Abs 2 und ist keine Rechtsprechung. VwGH 2006/04/0171 (§ 4) ist nicht gelesen und nicht verwendet.
+Wortlaut von § 2 Abs 2 und ist keine Rechtsprechung. 
+* **VwGH 2010-11-05, 2006/04/0171** (ebenso 2010/11/0226): »Eine Doppelbestrafung wird durch § 4 Sonn- und Feiertags-Betriebszeitengesetz (BZG) insofern ausgeschlossen, als nach der Subsidiaritätsklausel dieser Strafbestimmung (Geldstrafe bis zu EUR 726,--) die Tat nach dieser Bestimmung nur zu betrafen ist, wenn sie nicht nach anderen Vorschriften mit strengerer Strafe bedroht ist.« Umgesetzt als Eingabe `strengerRecht`.
 
 ## Geltungsbeginn
 
@@ -48,7 +49,7 @@ Die Verordnungen nach § 3 Abs 1 und das Übergangsrecht des § 6 bleiben außer
 * § 2 Abs 1 Z 3 (Gastgewerbe im Rahmen der Sperrzeiten nach § 198 GewO): Die Sperrzeit ist eine GewO-Regel; hier nur als Eingabe.
 * § 3 Abs 1 und 2 (Verordnungen der Landeshauptleute über regionalen Bedarf): Inhalt und Zeiten der Verordnung sind nicht
   eingegeben; das Modell kennt nur, ob eine Verordnung die Tätigkeit festsetzt (`betriebszeit`).
-* § 3 Abs 3 (Verkaufstätigkeiten nach dem Öffnungszeitengesetz 2003 sind ausgenommen): Das Verhältnis zwischen § 2 dieses
+* § 3 Abs 3 (Verkaufstätigkeiten nach dem Öffnungszeitengesetz 2003 sind von § 3 Abs 1 und 2 ausgenommen): Das Verhältnis zwischen § 2 dieses
   Gesetzes und dem Öffnungszeitengesetz für Verkaufstätigkeiten ist nicht geklärt; das Modell gibt für den Verkauf keine
   Aussage ab. Offen.
 * § 4 Abs 1 Z 1 und Z 3 (Tätigkeiten außerhalb von § 2 Abs 1; Verordnung zuwider): Z 1 nimmt Z 3 ausdrücklich aus;
@@ -57,6 +58,8 @@ Die Verordnungen nach § 3 Abs 1 und das Übergangsrecht des § 6 bleiben außer
   modelliert; das Modell nimmt nur den Gewerbetreibenden selbst.
 * § 4 Abs 1 Satzteil „sofern die Tat nicht nach arbeitsrechtlichen oder anderen Vorschriften mit strengerer Strafe bedroht ist“:
   nur als Eingabe (`strengerRecht`), nicht geprüft.
+* § 4 Abs 1 Einleitung: Täter nach dieser Vorschrift sind nur Gewerbetreibende und dem § 3 GewO unterliegende Personen; das ist
+  nicht eingegeben, sondern vorausgesetzt.
 * § 4 Abs 3 (verwaltungsstrafrechtliche Verantwortung des Pächters und Geschäftsführers nach § 370 GewO): Zurechnung, nicht hier.
 * § 5 und § 6 (Aufhebung des Gesetzes von 1895, Weitergelten von Verordnungen bis 31. 12. 1985): nur Übergangsrecht, für heutige
   Sachverhalte ohne Bedeutung.
@@ -79,7 +82,7 @@ Die Verordnungen nach § 3 Abs 1 und das Übergangsrecht des § 6 bleiben außer
 -/
 -- Modultabelle: §§ 2, 4 BZG | `darfOffenhalten`, `strafeOffenhaltenHoechstens`, `persoenlich_rechtfertigt_nie_offenhalten`, `offenhalten_setzt_zulaessig`
 
-namespace AustrianLawLean.SFBZG
+namespace AustrianLawLean.BZG
 
 open AustrianLawLean.Grundlagen
 
@@ -120,7 +123,7 @@ def darfOffenhalten : Grund → Bool
 
 /-- § 4 Abs 1 Z 2 (Offenhalten für den Kundenverkehr entgegen § 2 Abs 2): Geldstrafe höchstens 726 Euro, wenn weder
     strengeres Arbeitsrecht noch eine andere Vorschrift strenger straft. Gastgewerbe: `none` (§ 4 Abs 2, GewO). `kundenverkehr` ist die Tatsache, dass für Kundinnen und Kunden offen ist.
-    `none` heißt: keine Verwaltungsübertretung nach dieser Vorschrift. -/
+    `none` heißt: keine Strafe nach dieser Vorschrift (Gastgewerbe wird nach der GewO bestraft). -/
 def strafeOffenhaltenHoechstens (g : Grund) (kundenverkehr strengerRecht : Bool) : Option Nat :=
   match g with
   | .gastgewerbe _ => none
@@ -175,4 +178,4 @@ theorem offenhalten_setzt_zulaessig (g : Grund) (h : darfOffenhalten g = true) :
     taetigkeitZulaessig g = true := by
   cases g <;> simp_all [darfOffenhalten, taetigkeitZulaessig]
 
-end AustrianLawLean.SFBZG
+end AustrianLawLean.BZG
