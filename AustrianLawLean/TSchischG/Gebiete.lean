@@ -1,0 +1,254 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Tiroler Schischulgesetz 1995: Schischulgebiete, Rechte der Schischulinhaber, Lehrkräfte nach § 6 Abs 1c (§ 4, § 6, § 7)
+
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 28. Dezember 2026, Gesetz LGBl. Nr. 15/1995 (Gesetzesnummer 10000183).
+Dokumentnummern: § 4 `LTI40029382`, § 6 `LTI40053633`, § 7 `LTI40029387` (gilt ab 1. Oktober 2010).
+
+* **§ 4 Abs 1 TSchischG:** „Das Gebiet einer Gemeinde bildet ein Schischulgebiet, soweit sich aus Abs. 2 nichts anderes ergibt.“
+* **§ 4 Abs 2 TSchischG:** „Die Landesregierung kann durch Verordnung das Gebiet oder Teile des Gebietes mehrerer Gemeinden zu einem
+  Schischulgebiet zusammenfassen, wenn a) dies wegen des Fehlens eines geeigneten Schigebietes in einer Gemeinde der besseren Betreuung der
+  Gäste dient, b) wegen der zu geringen Anzahl an Beherbergungsbetrieben in einer Gemeinde nicht zu erwarten ist, daß in dieser Gemeinde eine
+  Schischule betrieben wird, oder c) dies wegen des Vorhandenseins eines in räumlicher und organisatorischer Hinsicht zusammenhängenden
+  Schigebietes, das sich über das Gebiet mehrerer Gemeinden erstreckt, eine bessere Organisation des Schischulbetriebes ermöglicht.“
+* **§ 6 Abs 1a Satz 2 und 4 TSchischG:** „Ergibt sich nach der Erteilung der Schischulbewilligung, dass ein ordnungsgemäßer Schischulbetrieb
+  unter Bedachtnahme insbesondere auf die Sicherheit der Gäste und Dritter nicht gewährleistet ist, so sind dem Schischulinhaber mit
+  schriftlichem Bescheid nachträglich Auflagen vorzuschreiben.“ „Nachträgliche Auflagen sind nur insoweit zulässig, als der damit verbundene
+  Aufwand in einem vertretbaren Verhältnis zum erzielbaren Erfolg steht.“
+* **§ 6 Abs 1c TSchischG (Auszug):** „Erfolgt innerhalb von vier Wochen nach dem Vorliegen der vollständig belegten Anzeige weder eine
+  Zustimmung noch eine Untersagung, so dürfen Lehrkräfte verwendet werden.“
+* **§ 6 Abs 4 Satz 2 und 3 TSchischG:** „Der Name der Schischule hat den Erfordernissen nach § 5 Abs. 9 zu entsprechen, widrigenfalls die
+  Führung des neuen Namens mit schriftlichem Bescheid zu untersagen ist. Erfolgt innerhalb von vier Wochen nach dem Einlangen der Anzeige keine
+  Untersagung, so darf der Name geführt werden.“
+* **§ 7 Abs 1 TSchischG:** „Der Schischulinhaber, der Spartenschischulinhaber jedoch nur im Rahmen des jeweiligen Berechtigungsumfanges, ist zur
+  Erbringung folgender Leistungen berechtigt: a) zur Erteilung von Schiunterricht, b) zum Führen oder Begleiten von Personen auf Schitouren
+  und Abfahrten im freien Schiraum, c) zur Errichtung und zum Betrieb der für die Erteilung von Schiunterricht, insbesondere für Anfänger und
+  Kinder, erforderlichen Anlagen, wie Schiförderbänder, Schikarusselle und dergleichen, und d) zur Betreuung der Kinder im zeitlichen und
+  örtlichen Zusammenhang mit der Erteilung von Schiunterricht für Kinder.“
+* **§ 7 Abs 2 TSchischG:** „Der Schischulinhaber ist berechtigt, zur Erbringung der Leistungen nach Abs. 1 Lehrkräfte nach Maßgabe des § 9
+  heranzuziehen. Zur Erbringung von Leistungen nach Abs. 1 lit. a dürfen auch Kinderbetreuungspersonen nach Maßgabe des § 10 herangezogen
+  werden. Zum Betrieb der Anlagen nach Abs. 1 lit. c und zur Erbringung von Leistungen nach Abs. 1 lit. d dürfen auch sonstige geeignete
+  Arbeitskräfte herangezogen werden.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 7 lautete bis 30. September 2010 anders (`LTI40044383`: Unterricht, Begleiten auf Pisten, Schirouten und Loipen, Führen oder Begleiten auf
+Schitouren; keine Anlagen, keine Kinderbetreuung); `recht` antwortet davor mit `offen`. § 6 Abs 1c und 4 sind in den Fassungen ab 1. Jänner 2012
+(`LTI40029386`, `LTI40035713`) gleich lautend; davor nicht gelesen, Ergebnis `offen`.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §4"`, `§6` und `§7` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur
+Rechtssätze). Kein Rechtssatz in diesem Modul.
+
+## Befunde
+
+* **Schweigen der Behörde wirkt wie eine Zustimmung (`lehrkraefte_nach_fristablauf`):** Ist vier Wochen nach der vollständig belegten Anzeige weder
+  zugestimmt noch untersagt, dürfen Lehrkräfte verwendet werden, auch wenn die Erfordernisse fehlen.
+* **Kinderbetreuungspersonen unterrichten dürfen, für die Anlagen nicht ausdrücklich (`kinderbetreuung_unterricht`):** § 7 Abs 2 Satz 2 nennt sie
+  für lit a; für Anlagen und Kinderbetreuung stehen „sonstige geeignete Arbeitskräfte“ offen.
+
+## Nicht modelliert
+
+* § 6 Abs 1, 1a Satz 1 und 3, 1b, 2, 3, Abs 4 Satz 1 und 4, Abs 5 (Bescheid, Auflagen bei Erteilung, Ausweis, Anzeigepflichten) und die Auflagen
+  in § 6 Abs 1c.
+* Ob eine Auflage verhältnismäßig ist, ob das Skigebiet „geeignet“ ist und ob eine Person als sonstige Arbeitskraft geeignet ist (Wertungen).
+* Die Anhörung nach § 4 Abs 3.
+
+**Lesart zum Fristende:** Ob ein Ende auf Samstag, Sonntag oder Feiertag nach § 33 Abs 2 AVG verschoben wird, ist offen (die Frist läuft für die
+Behörde); die Tage zwischen dem rechnerischen und dem verschobenen Ende sind `offen`. Die Untersagung nach Fristablauf ist nicht geregelt.
+
+* @nicht-modelliert 10000183/p4/abs3: Anhörung vor der Verordnung.
+* @nicht-modelliert 10000183/p6/abs1: Bescheid und Ausfertigungen.
+* @nicht-modelliert 10000183/p6/abs1a/satz1: Auflagen bei der Erteilung.
+* @nicht-modelliert 10000183/p6/abs1a/satz3: Ändern bestehender Auflagen.
+* @nicht-modelliert 10000183/p6/abs1b: Berechtigungsumfang im Bescheid.
+* @nicht-modelliert 10000183/p6/abs2: Schischulinhaberausweis.
+* @nicht-modelliert 10000183/p6/abs3: Verordnung und Inhalt des Ausweises.
+* @nicht-modelliert 10000183/p6/abs4/satz1: Anzeigepflicht.
+* @nicht-modelliert 10000183/p6/abs4/satz4: Mitteilung an den Verband.
+* @nicht-modelliert 10000183/p6/abs5: Meldung der Verlegung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 4, § 6 Abs 1a, 1c, 4, § 7 Tiroler Schischulgesetz 1995 | `lehrkraefte_nach_fristablauf`, `untersagung_in_frist`, `kinderbetreuung_unterricht`, `zusammenlegung_braucht_grund`
+
+namespace AustrianLawLean.TSchischG.Gebiete
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+
+/-- § 4 Abs 2: Darf die Landesregierung zusammenfassen? Einer der Gründe lit a bis c genügt („oder“); es ist eine Befugnis, keine Pflicht.
+
+    @key 10000183/p4/abs2 -/
+def zusammenlegungZulaessig (besserBetreuung wenigBetriebe zusammenhaengend : Wertung) : Wertung :=
+  Wertung.oder besserBetreuung (Wertung.oder wenigBetriebe zusammenhaengend)
+
+/-- § 4 Abs 1: Ist das Gemeindegebiet ein Schischulgebiet für sich? Nur ohne Zusammenfassung durch Verordnung.
+
+    @key 10000183/p4/abs1 -/
+def gemeindeIstGebiet (durchVerordnungZusammengefasst : Bool) : Bool := !durchVerordnungZusammengefasst
+
+/-- **Satz (§ 4 Abs 2):** Steht fest, dass keiner der drei Gründe vorliegt, ist eine Zusammenfassung nicht zulässig; liegt einer vor, ist
+    sie zulässig. -/
+theorem zusammenlegung_braucht_grund (a b c : Wertung) :
+    (zusammenlegungZulaessig a b c = .nein ↔ a = .nein ∧ b = .nein ∧ c = .nein) ∧
+    (zusammenlegungZulaessig a b c = .ja ↔ a = .ja ∨ b = .ja ∨ c = .ja) := by
+  cases a <;> cases b <;> cases c <;> simp [zusammenlegungZulaessig, Wertung.oder]
+
+/-- § 6 Abs 1a: Nachträgliche Auflagen sind vorzuschreiben, wenn der ordnungsgemäße Betrieb nicht gewährleistet ist, soweit der Aufwand
+    im vertretbaren Verhältnis steht.
+
+    @key 10000183/p6/abs1a/satz2
+    @key 10000183/p6/abs1a/satz4 -/
+def nachtraeglicheAuflage (betriebNichtGewaehrleistet verhaeltnismaessig : Wertung) : Wertung :=
+  Wertung.und betriebNichtGewaehrleistet verhaeltnismaessig
+
+/-- Beispiele zu § 6 Abs 1a. -/
+theorem auflage_beispiele :
+    nachtraeglicheAuflage .ja .ja = .ja ∧ nachtraeglicheAuflage .ja .nein = .nein ∧ nachtraeglicheAuflage .nein .ja = .nein ∧
+    nachtraeglicheAuflage .offen .ja = .offen := by decide
+
+/-! ## Die Vierwochenfrist (§ 6 Abs 1c und 4) -/
+
+/-- Entscheidung der Behörde: nichts, Zustimmung oder Untersagung am Tag. -/
+inductive Entscheidung where
+  | keine
+  | zustimmung (am : Datum)
+  | untersagung (am : Datum)
+  deriving DecidableEq, Repr
+
+/-- Ende der vier Wochen ab `beginn`: der gleiche Wochentag vier Wochen später; verschiebt sich das Ende nach § 33 Abs 2 AVG, ist der Zeitraum
+    dazwischen offen (**Lesart**). -/
+def fristende (k : Fristkalender) (beginn : Datum) : Ende :=
+  Ende.aus (beginn.toTag + 28) (Regel.avg33.ende k (beginn.toTag + 28)).spaet
+
+/-- Fassungsbeginn des gelesenen § 6. -/
+def gelesenAb : Datum := ⟨2012, 1, 1⟩
+
+/-- § 6 Abs 1c: Darf der Inhaber einer auf sich beschränkten Bewilligung am `tag` Lehrkräfte verwenden, wenn die vollständig belegte Anzeige am
+    `anzeige` vorlag? Nur für die Bewilligung mit der Einschränkung (§ 5 Abs 3a).
+
+    @key 10000183/p6/abs1c/satz2-9 -/
+def lehrkraefteErlaubt (k : Fristkalender) (anzeige : Datum) (e : Entscheidung) (tag : Datum) : Wertung :=
+  if Datum.lt anzeige gelesenAb then .offen else
+  match e with
+  | .zustimmung am => if Datum.le am tag then .ja else .nein
+  | .untersagung am =>
+    if am.toTag ≤ (fristende k anzeige).frueh then .nein
+    else if (fristende k anzeige).spaet < am.toTag then .offen
+    else .offen
+  | .keine =>
+    if tag.toTag ≤ (fristende k anzeige).frueh then .nein
+    else if (fristende k anzeige).spaet < tag.toTag then .ja
+    else .offen
+
+/-- § 6 Abs 4: Darf der angezeigte neue Name am `tag` geführt werden?
+
+    @key 10000183/p6/abs4/satz2-3 -/
+def neuerNameZulaessig (k : Fristkalender) (einlangen : Datum) (untersagt : Option Datum) (tag : Datum) : Wertung :=
+  if Datum.lt einlangen gelesenAb then .offen else
+  match untersagt with
+  | some am => if am.toTag ≤ (fristende k einlangen).frueh then .nein else .offen
+  | none =>
+    if tag.toTag ≤ (fristende k einlangen).frueh then .nein
+    else if (fristende k einlangen).spaet < tag.toTag then .ja
+    else .offen
+
+/-- **Satz (§ 6 Abs 1c letzter Teil):** Nach dem spätesten Fristende ohne Entscheidung darf der Inhaber Lehrkräfte verwenden. -/
+theorem lehrkraefte_nach_fristablauf (k : Fristkalender) (anzeige tag : Datum) (h1 : Datum.lt anzeige gelesenAb = false)
+    (h2 : (fristende k anzeige).spaet < tag.toTag) (h3 : (fristende k anzeige).frueh ≤ (fristende k anzeige).spaet) :
+    lehrkraefteErlaubt k anzeige .keine tag = .ja := by
+  have : ¬ tag.toTag ≤ (fristende k anzeige).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt h3 h2)
+  simp [lehrkraefteErlaubt, h1, this, h2]
+
+/-- **Satz (§ 6 Abs 1c):** Eine Untersagung innerhalb der Frist schließt die Verwendung aus, gleichgültig an welchem Tag man fragt. -/
+theorem untersagung_in_frist (k : Fristkalender) (anzeige am tag : Datum) (h1 : Datum.lt anzeige gelesenAb = false)
+    (h2 : am.toTag ≤ (fristende k anzeige).frueh) : lehrkraefteErlaubt k anzeige (.untersagung am) tag = .nein := by
+  simp [lehrkraefteErlaubt, h1, h2]
+
+/-- Beispiele: Anzeige am Montag, 2. März 2026; das rechnerische Ende ist Montag, 30. März 2026. Am 30. März noch nicht, am 31. März schon.
+    Eine Anzeige am Samstag, 7. März 2026 endet rechnerisch am Samstag, 4. April (Karsamstag); über Ostersonntag und Ostermontag auf Dienstag, 7. April, verschoben: 5. bis
+    7. April sind `offen`, der 8. April `ja`. -/
+theorem frist_beispiele :
+    let k := kalender2026
+    lehrkraefteErlaubt k ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 30⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 31⟩ = .ja ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.zustimmung ⟨2026, 3, 10⟩) ⟨2026, 3, 10⟩ = .ja ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.zustimmung ⟨2026, 3, 10⟩) ⟨2026, 3, 9⟩ = .nein ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 3, 30⟩) ⟨2026, 4, 30⟩ = .nein ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 4, 2⟩) ⟨2026, 4, 30⟩ = .offen ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 7⟩ .keine ⟨2026, 4, 5⟩ = .offen ∧ lehrkraefteErlaubt k ⟨2026, 3, 7⟩ .keine ⟨2026, 4, 4⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2026, 3, 7⟩ .keine ⟨2026, 4, 7⟩ = .offen ∧
+    lehrkraefteErlaubt k ⟨2026, 3, 7⟩ .keine ⟨2026, 4, 8⟩ = .ja ∧
+    neuerNameZulaessig k ⟨2026, 3, 2⟩ none ⟨2026, 3, 31⟩ = .ja ∧ neuerNameZulaessig k ⟨2026, 3, 2⟩ none ⟨2026, 3, 30⟩ = .nein ∧
+    neuerNameZulaessig k ⟨2026, 3, 2⟩ (some ⟨2026, 3, 20⟩) ⟨2026, 5, 1⟩ = .nein ∧
+    lehrkraefteErlaubt k ⟨2011, 3, 2⟩ .keine ⟨2011, 5, 1⟩ = .offen := by decide
+
+/-! ## Rechte der Schischulinhaber (§ 7) -/
+
+/-- § 7 Abs 1 lit a bis d. -/
+inductive Leistung where
+  | unterricht
+  | fuehrenFreierSchiraum
+  | anlagen
+  | kinderbetreuung
+  deriving DecidableEq, Repr
+
+/-- Beginn der geltenden Fassung des § 7. -/
+def fassungRechte : Datum := ⟨2010, 10, 1⟩
+
+/-- § 7 Abs 1: Ist der Inhaber zu der Leistung berechtigt? `sparte := none` für die allgemeine Schischule, `some w` für eine
+    Spartenschischule: ob die Leistung im Berechtigungsumfang liegt. -/
+def recht (l : Leistung) (sparte : Option Wertung) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungRechte then (if l = .unterricht ∧ sparte = none then .ja else .offen) else
+  match sparte with
+  | none => .ja
+  | some umfang => umfang
+
+/-- § 7 Abs 2: die Arbeitskräfte. -/
+inductive Kraft where
+  | lehrkraft
+  | kinderbetreuungsperson
+  /-- Sonstige Arbeitskraft, mit der Wertung „geeignet“. -/
+  | sonstige (geeignet : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 2: Darf die Kraft für die Leistung herangezogen werden (die Verwendung der Lehrkraft nach § 9 und der
+    Kinderbetreuungsperson nach § 10 prüfen die anderen Module)? Eine Kinderbetreuungsperson ist für Anlagen und Kinderbetreuung
+    nicht genannt, kann dort aber als sonstige geeignete Arbeitskraft in Frage kommen: `offen`.
+
+    @key 10000183/p7/abs2/satz1-3 -/
+def darfHeranziehen : Kraft → Leistung → Wertung
+  | .lehrkraft, _ => .ja
+  | .kinderbetreuungsperson, .unterricht => .ja
+  | .kinderbetreuungsperson, .fuehrenFreierSchiraum => .nein
+  | .kinderbetreuungsperson, _ => .offen
+  | .sonstige g, .anlagen => g
+  | .sonstige g, .kinderbetreuung => g
+  | .sonstige _, _ => .nein
+
+/-- **Satz (§ 7 Abs 2):** Sonstige Arbeitskräfte kommen weder für den Unterricht noch für das Führen in Betracht. -/
+theorem sonstige_nicht_fuer_unterricht (g : Wertung) :
+    darfHeranziehen (.sonstige g) .unterricht = .nein ∧ darfHeranziehen (.sonstige g) .fuehrenFreierSchiraum = .nein := by
+  exact ⟨rfl, rfl⟩
+
+/-- **Satz (§ 7 Abs 2 Satz 2):** Kinderbetreuungspersonen dürfen unterrichten, aber nicht führen. -/
+theorem kinderbetreuung_unterricht :
+    darfHeranziehen .kinderbetreuungsperson .unterricht = .ja ∧ darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum = .nein := by
+  decide
+
+/-- Beispiele zu § 4 und § 7. -/
+theorem rechte_beispiele :
+    recht .anlagen none ⟨2026, 1, 1⟩ = .ja ∧ recht .anlagen (some .nein) ⟨2026, 1, 1⟩ = .nein ∧
+    recht .anlagen none ⟨2010, 9, 30⟩ = .offen ∧ recht .unterricht none ⟨2010, 9, 30⟩ = .ja ∧
+    recht .unterricht (some .ja) ⟨2010, 9, 30⟩ = .offen ∧ recht .fuehrenFreierSchiraum (some .offen) ⟨2026, 1, 1⟩ = .offen ∧
+    gemeindeIstGebiet false = true ∧ gemeindeIstGebiet true = false ∧ darfHeranziehen (.sonstige .ja) .anlagen = .ja ∧
+    darfHeranziehen .lehrkraft .fuehrenFreierSchiraum = .ja ∧ darfHeranziehen .kinderbetreuungsperson .kinderbetreuung = .offen := by decide
+
+end AustrianLawLean.TSchischG.Gebiete
