@@ -1638,7 +1638,7 @@ theorem karenz_bis (o m a g : Bool) (n : Nat) :
 
 /-- § 4 Abs 4 NÖ VKUG 2000: Der Karenzurlaub des Vaters endet spätestens am Tag vor dem Geburtstag, den die Zeile nennt. -/
 theorem noeVaterKarenz_bis (g : Datum) :
-    NOeVKG.Karenzurlaub.spaetestesEnde g = (g.plusJahre (alter .noeVaterKarenz)).vortag := rfl
+    NOeVKG.Karenzurlaub.spaetestesEnde g false = NOeVKG.Karenzurlaub.fristEnde g (12 * alter .noeVaterKarenz) := rfl
 
 /-- § 8 Abs 8 FLAG: Die Erhöhung für August gibt es ab dem Jahr, in dem das Kind das sechste Lebensjahr vollendet (bis vor das
 sechzehnte). -/
