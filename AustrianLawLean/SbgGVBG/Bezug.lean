@@ -29,7 +29,7 @@ Ablauf dieser Frist „gilt die Unterbrechung als nicht eingetreten.“
 ## Geltungsbeginn
 
 Das RIS führt von den §§ 84 (LSB40003652), 86 (LSB40003654) und 87 (LSB40003655) nur die Fassung seit dem 1. Jänner 2002. Die
-Funktion zur Verjährung gibt für Ereignisse vor diesem Tag `none`.
+Funktionen zum Austritt, zur Auszahlung und zur Verjährung geben für Tage vor diesem Tag `none`.
 
 ## Lesarten
 
@@ -86,23 +86,23 @@ example : teilbezugCent 250000 31 ≤ 250000 := teilbezug_le 250000 31
 
 /-- § 84 Abs 3: Bezug in Cent im `monatImZeitraum`-ten Monat (gezählt ab 1) nach einem vorzeitigen Austritt. `gemeindeVerschuldet`:
 Trifft die Gemeinde ein Verschulden? `zeitraumMonate`: Monate bis zum
-Ablauf der Vertragszeit oder bis zum Ende bei ordnungsmäßiger Kündigung; danach 0. `anrechnungCent`: was erspart, erworben oder absichtlich versäumt wurde. -/
-def bezugNachAustritt (gemeindeVerschuldet : Wertung) (monatImZeitraum zeitraumMonate monatCent anrechnungCent : Nat) : Option Nat :=
-  if monatImZeitraum = 0 then none else
+Ablauf der Vertragszeit oder bis zum Ende bei ordnungsmäßiger Kündigung; danach 0. `stichtag`: Tag des Austritts. `anrechnungCent`: was erspart, erworben oder absichtlich versäumt wurde. -/
+def bezugNachAustritt (stichtag : Datum) (gemeindeVerschuldet : Wertung) (monatImZeitraum zeitraumMonate monatCent anrechnungCent : Nat) : Option Nat :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ ∨ monatImZeitraum = 0 then none else
   if zeitraumMonate < monatImZeitraum then some 0 else
   match gemeindeVerschuldet with
   | .nein => some 0
   | .ja => some (if monatImZeitraum ≤ 3 then monatCent else monatCent - anrechnungCent)
   | .offen => none
 
-example : bezugNachAustritt .ja 3 6 300000 100000 = some 300000 := by decide
-example : bezugNachAustritt .ja 4 6 300000 100000 = some 200000 := by decide
-example : bezugNachAustritt .ja 4 6 300000 400000 = some 0 := by decide
-example : bezugNachAustritt .nein 1 6 300000 0 = some 0 := by decide
-example : bezugNachAustritt .offen 1 6 300000 0 = none := by decide
-example : bezugNachAustritt .ja 6 6 300000 0 = some 300000 := by decide
-example : bezugNachAustritt .ja 7 6 300000 0 = some 0 := by decide
-example : bezugNachAustritt .ja 0 6 300000 0 = none := by decide
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 3 6 300000 100000 = some 300000 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 4 6 300000 100000 = some 200000 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 4 6 300000 400000 = some 0 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .nein 1 6 300000 0 = some 0 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .offen 1 6 300000 0 = none := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 6 6 300000 0 = some 300000 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 7 6 300000 0 = some 0 := by decide +kernel
+example : bezugNachAustritt ⟨2027, 1, 1⟩ .ja 0 6 300000 0 = none := by decide +kernel
 
 /-- § 86 Abs 1 und 2: Auszahlungstag für den Fälligkeitstag `soll`: der Tag selbst oder der vorhergehende Arbeitstag. `none`, wenn
 es auf die Einordnung des Karfreitags ankommt. -/
@@ -114,6 +114,7 @@ def auszahlungstag (soll : Datum) : Option Datum :=
 
 /-- § 86 Abs 1: Der Monatsbezug ist am 15. fällig, spätestens aber am Ende des Dienstverhältnisses (`ende`, `none`: läuft). -/
 def monatsauszahlung (jahr monat : Nat) (ende : Option Datum) : Option Datum :=
+  if jahr < 2002 then none else
   (auszahlungstag ⟨jahr, monat, 15⟩).map fun t =>
     match ende with
     | some e => if Datum.lt e t then e else t
@@ -121,6 +122,7 @@ def monatsauszahlung (jahr monat : Nat) (ende : Option Datum) : Option Datum :=
 
 /-- § 86 Abs 2: Auszahlungstag der Sonderzahlung des `quartal`s (1 bis 4); `none` sonst. -/
 def sonderzahlungstag (jahr quartal : Nat) : Option Datum :=
+  if Datum.lt ⟨jahr, 12, 31⟩ ⟨2002, 1, 1⟩ then none else
   match quartal with
   | 1 => auszahlungstag ⟨jahr, 3, 15⟩
   | 2 => auszahlungstag ⟨jahr, 6, 15⟩
@@ -163,6 +165,7 @@ oder gilt als nicht eingetreten (`nein`). Kommt die Entscheidung erst nach Ablau
 die drei Monate laufen: Beide Beginne werden gerechnet, `none`, wenn sie verschieden ausgehen. -/
 def unterbrechungGilt (geltend : Datum) (ablehnung klage : Option Datum) : Option Wertung :=
   let zwoelf := Datum.plusMonate geltend 12
+  if Datum.lt geltend ⟨2002, 1, 1⟩ then none else
   match klage with
   | none => some .nein
   | some t =>
@@ -185,5 +188,10 @@ example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2
 example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2027, 11, 2⟩) = some .ja := by decide +kernel
 /-- Auch nach dem späteren Beginn zu spät. -/
 example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 6, 1⟩) = some .nein := by decide +kernel
+
+example : bezugNachAustritt ⟨2001, 12, 31⟩ .ja 1 6 300000 0 = none := by decide +kernel
+example : monatsauszahlung 2001 6 none = none := by decide +kernel
+example : sonderzahlungstag 2001 1 = none := by decide +kernel
+example : unterbrechungGilt ⟨2001, 12, 31⟩ none none = none := by decide +kernel
 
 end AustrianLawLean.SbgGVBG.Bezug

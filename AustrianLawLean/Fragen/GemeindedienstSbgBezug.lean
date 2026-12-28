@@ -43,11 +43,11 @@ theorem frage_verjaehrung : Bezug.nichtVerjaehrt ⟨2027, 3, 15⟩ ⟨2030, 4, 1
 Diensten?
 **Antwort:** Nein. Die Ruhezeitregeln gelten für Gemeindeamtsleitungen nicht. -/
 theorem frage_amtsleitung :
-    Ruhezeit.tagesruheGenuegt { Ruhezeit.musterStellung with amtsleitung := true } 660 = none := by decide
+    Ruhezeit.tagesruheGenuegt ⟨2027, 1, 1⟩ { Ruhezeit.musterStellung with amtsleitung := true } 660 = none := by decide +kernel
 
 /-- **Frage:** Zählt Rufbereitschaft zu Ihrer Dienstzeit?
 **Antwort:** Nein. -/
-theorem frage_rufbereitschaft : Ruhezeit.zaehltAlsDienstzeit .rufbereitschaft = some false := by decide
+theorem frage_rufbereitschaft : Ruhezeit.zaehltAlsDienstzeit ⟨2027, 1, 1⟩ .rufbereitschaft = some false := by decide +kernel
 
 /-- **Frage:** Sie arbeiten Teilzeit und leisten im August 2026 eine bezahlte Mehrstunde um 23 Uhr. Beträgt der Zuschlag nur 25 %?
 **Antwort:** Nein. Seit dem 16. Juli 2026 sind es in der Nacht 75 %. -/

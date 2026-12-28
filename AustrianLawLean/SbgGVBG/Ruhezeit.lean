@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -29,7 +30,8 @@ zwingend entgegenstehen. Abs 4: nicht für Betriebe und wo „sonst das Krankena
 
 Von den §§ 33 (LSB40003601), 34 (LSB40003602) und 36 (LSB40003604) führt das RIS nur die Fassung seit dem 1. Jänner 2002. § 35
 ist in der geltenden Fassung gerechnet; seine früheren Fassungen sind nicht verglichen (Abs 4 wurde laut § 130 mit 1. Jänner 2012
-geändert). Die Funktionen rechnen keinen Stichtag.
+geändert). Die Funktionen nehmen den Tag als `stichtag`: §§ 33, 34 und 35 geben vor dem 1. Jänner 2012 `offen` bzw. `none`, § 36
+vor dem 1. Jänner 2002 `none`.
 
 ## Lesarten
 
@@ -55,6 +57,7 @@ Zu „Gem-VBG“ fand die Suche am 28. Dezember 2026 keinen Treffer (Justiz, VwG
 
 namespace AustrianLawLean.SbgGVBG.Ruhezeit
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- Wer im Dienst steht, für die Ausnahmen des § 35. -/
@@ -70,51 +73,53 @@ structure Stellung where
 /-- Muster: gewöhnliche Vertragsbedienstete ohne Ausnahme. -/
 def musterStellung : Stellung := { amtsleitung := false, betriebOderKaAzg := false, zwingendEntgegen := .nein }
 
-/-- § 35 Abs 1, 2 und 4: Ist § 33 (tägliche und wöchentliche Ruhezeit) anzuwenden? -/
-def paragraph33Anwendbar (s : Stellung) : Wertung :=
+/-- § 35 Abs 1, 2 und 4 (Fassung seit 2012, davor `offen`): Ist § 33 (tägliche und wöchentliche Ruhezeit) anzuwenden? -/
+def paragraph33Anwendbar (stichtag : Datum) (s : Stellung) : Wertung :=
+  if Datum.lt stichtag ⟨2012, 1, 1⟩ then .offen else
   if s.amtsleitung || s.betriebOderKaAzg then .nein else s.zwingendEntgegen.nicht
 
-example : paragraph33Anwendbar musterStellung = .ja := by decide
-example : paragraph33Anwendbar { musterStellung with amtsleitung := true } = .nein := by decide
-example : paragraph33Anwendbar { musterStellung with betriebOderKaAzg := true } = .nein := by decide
-example : paragraph33Anwendbar { musterStellung with zwingendEntgegen := .offen } = .offen := by decide
-example : paragraph33Anwendbar { musterStellung with zwingendEntgegen := .ja } = .nein := by decide
+example : paragraph33Anwendbar ⟨2027, 1, 1⟩ musterStellung = .ja := by decide +kernel
+example : paragraph33Anwendbar ⟨2027, 1, 1⟩ { musterStellung with amtsleitung := true } = .nein := by decide +kernel
+example : paragraph33Anwendbar ⟨2027, 1, 1⟩ { musterStellung with betriebOderKaAzg := true } = .nein := by decide +kernel
+example : paragraph33Anwendbar ⟨2027, 1, 1⟩ { musterStellung with zwingendEntgegen := .offen } = .offen := by decide +kernel
+example : paragraph33Anwendbar ⟨2027, 1, 1⟩ { musterStellung with zwingendEntgegen := .ja } = .nein := by decide +kernel
 
 /-- § 33 Abs 1: Ist die tägliche Ruhezeit (in Minuten) ausreichend? `none`, wenn § 33 nicht (oder nicht sicher) gilt. -/
-def tagesruheGenuegt (s : Stellung) (minuten : Nat) : Option Bool :=
-  if paragraph33Anwendbar s = .ja then some (660 ≤ minuten) else none
+def tagesruheGenuegt (stichtag : Datum) (s : Stellung) (minuten : Nat) : Option Bool :=
+  if paragraph33Anwendbar stichtag s = .ja then some (660 ≤ minuten) else none
 
 /-- § 33 Abs 2: Ist die Wochenruhezeit (in Minuten, einschließlich der täglichen) ausreichend? -/
-def wochenruheGenuegt (s : Stellung) (minuten : Nat) : Option Bool :=
-  if paragraph33Anwendbar s = .ja then some (2100 ≤ minuten) else none
+def wochenruheGenuegt (stichtag : Datum) (s : Stellung) (minuten : Nat) : Option Bool :=
+  if paragraph33Anwendbar stichtag s = .ja then some (2100 ≤ minuten) else none
 
 /-- § 33 Abs 3: Minuten, um die die Wochenruhezeit der nächsten Woche zu verlängern ist. -/
-def verlaengerungMinuten (s : Stellung) (minuten : Nat) : Option Nat :=
-  if paragraph33Anwendbar s = .ja then some (2100 - minuten) else none
+def verlaengerungMinuten (stichtag : Datum) (s : Stellung) (minuten : Nat) : Option Nat :=
+  if paragraph33Anwendbar stichtag s = .ja then some (2100 - minuten) else none
 
-example : tagesruheGenuegt musterStellung 660 = some true := by decide
-example : tagesruheGenuegt musterStellung 659 = some false := by decide
-example : wochenruheGenuegt musterStellung 2100 = some true := by decide
-example : wochenruheGenuegt musterStellung 2099 = some false := by decide
-example : verlaengerungMinuten musterStellung 1800 = some 300 := by decide
-example : verlaengerungMinuten musterStellung 2400 = some 0 := by decide
+example : tagesruheGenuegt ⟨2027, 1, 1⟩ musterStellung 660 = some true := by decide +kernel
+example : tagesruheGenuegt ⟨2027, 1, 1⟩ musterStellung 659 = some false := by decide +kernel
+example : wochenruheGenuegt ⟨2027, 1, 1⟩ musterStellung 2100 = some true := by decide +kernel
+example : wochenruheGenuegt ⟨2027, 1, 1⟩ musterStellung 2099 = some false := by decide +kernel
+example : verlaengerungMinuten ⟨2027, 1, 1⟩ musterStellung 1800 = some 300 := by decide +kernel
+example : verlaengerungMinuten ⟨2027, 1, 1⟩ musterStellung 2400 = some 0 := by decide +kernel
 
-theorem amtsleiter_ohne_ruhezeit (s : Stellung) (h : s.amtsleitung = true) (m : Nat) :
-    tagesruheGenuegt s m = none ∧ wochenruheGenuegt s m = none := by
-  simp [tagesruheGenuegt, wochenruheGenuegt, paragraph33Anwendbar, h]
+theorem amtsleiter_ohne_ruhezeit (stichtag : Datum) (s : Stellung) (h : s.amtsleitung = true) (m : Nat) :
+    tagesruheGenuegt stichtag s m = none ∧ wochenruheGenuegt stichtag s m = none := by
+  simp only [tagesruheGenuegt, wochenruheGenuegt, paragraph33Anwendbar, h]
+  split <;> simp
 
-example : tagesruheGenuegt { musterStellung with amtsleitung := true } 0 = none :=
-  (amtsleiter_ohne_ruhezeit _ rfl 0).1
+example : tagesruheGenuegt ⟨2027, 1, 1⟩ { musterStellung with amtsleitung := true } 0 = none :=
+  (amtsleiter_ohne_ruhezeit _ _ rfl 0).1
 
 /-- Die nachgeholte Zeit füllt genau die fehlenden Minuten auf. -/
-theorem verlaengerung_fuellt (s : Stellung) (m v : Nat) (h : verlaengerungMinuten s m = some v) (hm : m ≤ 2100) : m + v = 2100 := by
+theorem verlaengerung_fuellt (stichtag : Datum) (s : Stellung) (m v : Nat) (h : verlaengerungMinuten stichtag s m = some v) (hm : m ≤ 2100) : m + v = 2100 := by
   unfold verlaengerungMinuten at h
   split at h
   · simp only [Option.some.injEq] at h
     omega
   · simp at h
 
-example : 1800 + 300 = 2100 := verlaengerung_fuellt musterStellung 1800 300 (by decide) (by decide)
+example : 1800 + 300 = 2100 := verlaengerung_fuellt ⟨2027, 1, 1⟩ musterStellung 1800 300 (by decide) (by decide)
 
 /-- § 34 Abs 1: Nachtarbeit liegt vor, wenn regelmäßig mindestens drei Stunden zwischen 22 und 6 Uhr zu dienen ist
 (`minutenRegelmaessig`). -/
@@ -123,29 +128,29 @@ def istNachtarbeit (minutenRegelmaessig : Nat) : Bool := 180 ≤ minutenRegelmae
 /-- § 34 Abs 1 mit § 35 Abs 1 und 4: Wird der Durchschnitt von acht Stunden je Tag über 14 Kalendertage eingehalten?
 `minutenRegelmaessig`: regelmäßiger Dienst zwischen 22 und 6 Uhr; `tage`: die 14 Dienstzeiten in Minuten. `none`, wenn keine
 Nachtarbeit vorliegt (dann gilt die Grenze nicht) oder die Liste nicht 14 Tage hat. -/
-def nachtdurchschnittEingehalten (s : Stellung) (minutenRegelmaessig : Nat) (tage : List Nat) : Option Bool :=
-  if paragraph33Anwendbar s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ tage.length = 14 then
+def nachtdurchschnittEingehalten (stichtag : Datum) (s : Stellung) (minutenRegelmaessig : Nat) (tage : List Nat) : Option Bool :=
+  if paragraph33Anwendbar stichtag s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ tage.length = 14 then
     some (tage.sum ≤ 14 * 480) else none
 
 /-- § 34 Abs 2: Nachtschwerarbeit: in keinem 24-Stunden-Zeitraum mit Nachtarbeit mehr als acht Stunden. `nachtschwer`: Die
 Tätigkeit ist nach der Verordnung der Landesregierung Nachtschwerarbeit; `zeitraeume`: die Zeiträume mit Nachtarbeit. `none`,
 wenn keine Nachtschwerarbeit vorliegt (dann gilt die Grenze nicht) oder die Ausnahme nicht ausscheidet. -/
-def nachtschwerEingehalten (s : Stellung) (minutenRegelmaessig : Nat) (nachtschwer : Bool) (zeitraeume : List Nat) : Option Bool :=
-  if paragraph33Anwendbar s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ nachtschwer then
+def nachtschwerEingehalten (stichtag : Datum) (s : Stellung) (minutenRegelmaessig : Nat) (nachtschwer : Bool) (zeitraeume : List Nat) : Option Bool :=
+  if paragraph33Anwendbar stichtag s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ nachtschwer then
     some (zeitraeume.all (· ≤ 480)) else none
 
 example : istNachtarbeit 180 = true := by decide
 example : istNachtarbeit 179 = false := by decide
-example : nachtdurchschnittEingehalten musterStellung 180 (List.replicate 14 480) = some true := by decide
-example : nachtdurchschnittEingehalten musterStellung 180 (600 :: List.replicate 13 480) = some false := by decide
+example : nachtdurchschnittEingehalten ⟨2027, 1, 1⟩ musterStellung 180 (List.replicate 14 480) = some true := by decide +kernel
+example : nachtdurchschnittEingehalten ⟨2027, 1, 1⟩ musterStellung 180 (600 :: List.replicate 13 480) = some false := by decide +kernel
 /-- Ein Tag mit zehn Stunden ist erlaubt, wenn der Durchschnitt stimmt. -/
-example : nachtdurchschnittEingehalten musterStellung 180 (600 :: 360 :: List.replicate 12 480) = some true := by decide
-example : nachtdurchschnittEingehalten musterStellung 180 (List.replicate 13 480) = none := by decide
-example : nachtdurchschnittEingehalten musterStellung 179 (List.replicate 14 600) = none := by decide
-example : nachtschwerEingehalten musterStellung 180 true [480, 480] = some true := by decide
-example : nachtschwerEingehalten musterStellung 180 true [481] = some false := by decide
-example : nachtschwerEingehalten musterStellung 180 false [600] = none := by decide
-example : nachtschwerEingehalten musterStellung 179 true [600] = none := by decide
+example : nachtdurchschnittEingehalten ⟨2027, 1, 1⟩ musterStellung 180 (600 :: 360 :: List.replicate 12 480) = some true := by decide +kernel
+example : nachtdurchschnittEingehalten ⟨2027, 1, 1⟩ musterStellung 180 (List.replicate 13 480) = none := by decide +kernel
+example : nachtdurchschnittEingehalten ⟨2027, 1, 1⟩ musterStellung 179 (List.replicate 14 600) = none := by decide +kernel
+example : nachtschwerEingehalten ⟨2027, 1, 1⟩ musterStellung 180 true [480, 480] = some true := by decide +kernel
+example : nachtschwerEingehalten ⟨2027, 1, 1⟩ musterStellung 180 true [481] = some false := by decide +kernel
+example : nachtschwerEingehalten ⟨2027, 1, 1⟩ musterStellung 180 false [600] = none := by decide +kernel
+example : nachtschwerEingehalten ⟨2027, 1, 1⟩ musterStellung 179 true [600] = none := by decide +kernel
 
 /-- § 36 Abs 1 bis 3: die Arten der Bereitschaft. -/
 inductive Bereitschaft where
@@ -153,11 +158,17 @@ inductive Bereitschaft where
   deriving DecidableEq, Repr
 
 /-- § 36 Abs 3: Zählt die Bereitschaft als Dienstzeit? Nur die Rufbereitschaft ist geregelt. -/
-def zaehltAlsDienstzeit : Bereitschaft → Option Bool
+def zaehltAlsDienstzeit (stichtag : Datum) (b : Bereitschaft) : Option Bool :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none else
+  match b with
   | .rufbereitschaft => some false
   | .dienststelle | .wohnung => none
 
-example : zaehltAlsDienstzeit .rufbereitschaft = some false := by decide
-example : zaehltAlsDienstzeit .wohnung = none := by decide
+example : zaehltAlsDienstzeit ⟨2027, 1, 1⟩ .rufbereitschaft = some false := by decide +kernel
+example : zaehltAlsDienstzeit ⟨2027, 1, 1⟩ .wohnung = none := by decide +kernel
+
+example : paragraph33Anwendbar ⟨2012, 1, 1⟩ musterStellung = .ja := by decide +kernel
+example : paragraph33Anwendbar ⟨2011, 12, 31⟩ musterStellung = .offen := by decide +kernel
+example : zaehltAlsDienstzeit ⟨2001, 12, 31⟩ .rufbereitschaft = none := by decide +kernel
 
 end AustrianLawLean.SbgGVBG.Ruhezeit
