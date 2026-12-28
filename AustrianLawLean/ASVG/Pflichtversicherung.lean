@@ -131,13 +131,14 @@ Parameter.
 
 ## Nicht modelliert
 
-* Beginn und Ende der Pflichtversicherung (§§ 10, 11), Meldepflichten, Teilversicherung nach § 7 Z 4 und
-  § 8, die Pflichtversicherung nach GSVG, BSVG, FSVG.
-* Die Ausnahmen des § 6 ASVG, die Ausnahmen für geringfügig beschäftigte Hausbesorger (§ 5 Abs 3 Z 2),
-  die Zusammenrechnung für Selbständige (GSVG), die Beitragsgrundlage der Selbstversicherten (§ 76b) und
+* Beginn und Ende der Pflichtversicherung stehen in `ASVG/VersicherungsBeginn10` und `ASVG/VersicherungsEnde11`, die
+  Teilversicherung nach §§ 7 und 8 in `ASVG/Teilversicherung7`; hier fehlen Meldepflichten und die Pflichtversicherung
+  nach GSVG, BSVG, FSVG.
+* Die Ausnahmen des § 5 Abs 1 und des § 6 ASVG und die Hausbesorger (§ 5 Abs 3 Z 2) stehen in `ASVG/Vollversicherung4`;
+  nicht modelliert sind die Zusammenrechnung für Selbständige (GSVG), die Beitragsgrundlage der Selbstversicherten (§ 76b) und
   die Frage, wer den Beitrag nach § 18b zahlt.
-* Die Ausschlussgründe des § 123 Abs 9 und 10 ASVG bei § 19a, die Selbstversicherung nach § 18a
-  (behindertes Kind), die Weiterversicherung nach § 17.
+* Die Ausschlussgründe des § 123 Abs 9 und 10 ASVG bei § 19a. Die Selbstversicherung nach §§ 16, 16a, 18a, 19 und die
+  Weiterversicherung nach § 17 stehen in `ASVG/FreiwilligeVersicherung16`.
 * Die Grenze ab 2028: § 5 Abs 2 Satz 2 gilt dann wieder; die Aufwertung 2028 steht noch nicht fest.
 * Die Fassung ab 1. April 2027 (`NOR40281281`, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller und Zustellerinnen
   von Zeitungen und sonstigen Druckwerken) ist als Ausnahme von der Vollversicherung aufgehoben (Anmerkung im

@@ -85,6 +85,7 @@ SOLL = [
     ("paragleiter", "§ 3 ZLPV", "NOR40180637", "ZLPV/Mindestalter", "1dd8dbbc12"),
     ("feuerwehr", "Feuerwehrgesetze der Länder", "", "Altersgrenzen/Uebersicht", "5bf0352a78"),
     ("integrationskurs", "§ 4 Integrationsgesetz", "NOR40244536", "IntG/Zielgruppen", "860c55b088"),
+    ("selbstPension", "§ 16a ASVG", "NOR40027849", "ASVG/FreiwilligeVersicherung16", "665b78ceed"),
     ("schilehrerKaernten", "§ 9 Kärntner Schischulgesetz", "LKT40016794", "KtnSSchG/Ausbildung", "57f0856089"),
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "b5746a7493"),
     ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "1c7a110cd4"),
@@ -229,7 +230,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "26e82dba5eff47a2"
+REST = "e945626203ab693f"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

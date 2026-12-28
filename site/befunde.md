@@ -193,6 +193,9 @@ im Modell, keine Rechtsauskunft.
 - **Nein: Wer gegen den Bescheid klagt, verliert die schon zuerkannte Leistung nicht.** Was der Bescheid der Sozialversicherung zugesprochen hat, gilt in Österreich bei Leistungen wie Pension oder Pflegegeld als anerkannt und wird während des Verfahrens weiter gezahlt. Das gilt nicht, wenn die Versicherung wegen geänderter Verhältnisse neu entscheidet, nicht für Streit über Rückzahlungen und nicht für eine Heilbehandlung, um deren Wiederaufnahme gestritten wird.
 - **Nein: Wer den Streit gegen die Sozialversicherung verliert, zahlt deren Kosten nicht.** Die Versicherung trägt ihre Kosten selbst, außer bei Mutwillen, Verschleppung oder Irreführung. Gerichtsgebühren fallen nicht an. Den eigenen Anwalt ersetzt das Gericht beim vollen Verlust nur nach Billigkeit.
 - **Ja: Bejaht das erste Urteil im Kündigungsstreit den Fortbestand und spricht es Gehalt zu, muss der Arbeitgeber trotz Berufung zahlen.** Wird das Urteil später geändert, ist das Geld mit Zinsen zurückzuzahlen. Für die Kündigungsentschädigung gilt das nicht.
+- **Unbezahlter Urlaub bis zu einem Monat kostet die Versicherung nicht.** Die Pflichtversicherung läuft weiter, wenn die Arbeit höchstens einen Monat unterbrochen wird; dauert die Unterbrechung länger, endet sie (§ 11 Abs 3 lit a ASVG).
+- **Sie können versichert sein, obwohl niemand Sie angemeldet hat.** Die Pflichtversicherung als Dienstnehmer beginnt mit dem ersten Arbeitstag, unabhängig von der Meldung (§ 10 Abs 1 ASVG).
+- **Ein Verweis für geistliche Amtsträger zeigt auf die falsche Gruppe.** § 14 Abs 1 Z 7 ASVG nennt § 4 Abs 1 Z 12, die geistlichen Amtsträger stehen dort aber in Z 13.
 
 ## 3. Wohnen und Bauen
 

@@ -1,3 +1,4 @@
+import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
@@ -179,7 +180,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_sozialversicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -259,6 +260,9 @@ inductive Zeile
   | folgepraemie
   | versKlage
   | versVerjaehrung
+  | selbstKrankenNahtlos
+  | weiterPensionAntrag
+  | selbstGeringfuegigAntrag
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -419,6 +423,9 @@ def dauer : Zeile → Dauer
   | .folgepraemie => .wochen 2
   | .versKlage => .jahre 1
   | .versVerjaehrung => .jahre 3
+  | .selbstKrankenNahtlos => .wochen 6
+  | .weiterPensionAntrag => .monate 6
+  | .selbstGeringfuegigAntrag => .wochen 6
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -560,6 +567,9 @@ inductive Beginn
   /-- Rückwärts vom Wahltag gerechnet. -/
   | rueckwaertsWahltag
   | rueckwaertsPruefungstag
+  | endeKrankenversicherung
+  | ausscheidenPension
+  | beginnGeringfuegig
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -642,6 +652,9 @@ def beginn : Zeile → Beginn
   | .folgepraemie => .mahnung
   | .versKlage => .ablehnung
   | .versVerjaehrung => .faelligkeit
+  | .selbstKrankenNahtlos => .endeKrankenversicherung
+  | .weiterPensionAntrag => .ausscheidenPension
+  | .selbstGeringfuegigAntrag => .beginnGeringfuegig
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -694,7 +707,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -1398,6 +1411,16 @@ theorem dauer_passt_versicherung :
       ((dauer .versVerjaehrung).ab ⟨2027, 1, 11⟩) = some .nein ∧
     VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, ⟨2027, 1, 11⟩, none, none, false⟩
       (Datum.ofTag (((dauer .versVerjaehrung).ab ⟨2027, 1, 11⟩).toTag + 1)) = some .ja := by decide +kernel
+
+/-- Sozialversicherung: Selbstversicherung bei geringfügiger Beschäftigung rückwirkend (§ 19a Abs 2 ASVG), in der Krankenversicherung nahtlos nur mit Antrag binnen sechs Wochen (§ 16 Abs 3 Z 1
+    ASVG), Weiterversicherung bis zum Ende des sechsten Monats (§ 17 Abs 4 ASVG). -/
+theorem dauer_passt_sozialversicherung :
+    ASVG.FreiwilligeVersicherung16.beginnKv .andere ⟨2027, 1, 11⟩ ((dauer .selbstKrankenNahtlos).ab ⟨2027, 1, 11⟩) false =
+      some ⟨2027, 1, 12⟩ ∧
+    ASVG.FreiwilligeVersicherung16.weiterAntragsende ⟨2027, 1, 11⟩ 0 =
+      ASVG.FreiwilligeVersicherung16.monatsletzter ((dauer .weiterPensionAntrag).ab ⟨2027, 1, 11⟩) ∧
+    ASVG.FreiwilligeVersicherung16.beginnGeringfuegig
+      (.erstmalig ⟨2027, 1, 11⟩ ((dauer .selbstGeringfuegigAntrag).ab ⟨2027, 1, 11⟩)) = some ⟨2027, 1, 11⟩ := by decide +kernel
 
 /-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
     und am Tag danach. -/
