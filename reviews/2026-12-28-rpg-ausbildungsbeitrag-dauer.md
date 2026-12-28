@@ -41,3 +41,11 @@ Grenzfälle: (a) 1 500 / 3 000 Euro. (b) 1 000 Euro. (c) 12 nein, 13 ja. (d) 31.
 ## Gesamturteil
 
 Die Grundzahlen (50/100 vH, ein Dreißigstel, mehr als zwölf Arbeitstage, zwölfter Arbeitstag, 27 Monate) sind richtig umgesetzt und die Zitate stimmen. Vor der Übernahme zu beheben sind die falschen Aussagen und Ergebnisse (Klasse 1), vor allem die Eingabe `angelobt`, der fehlende Deckel beim Teilbetrag, die Halbierung ohne Strafsachen und die unvollständige Beschreibung der Teilbetragsfälle. Danach sollten die Lücken bei Sonderzahlung und § 9 Abs 5 und die Lesarten zu § 14 Abs 3 ausgewiesen werden.
+
+## Erledigung
+
+| Funde | Erledigung |
+|---|---|
+| Klasse 1 (Prozentsatz, Deckel beim Teilbetrag, Monotonie, Fälle des Teilbetrags, Ausbildung in Strafsachen, ausländische Leistungen, Geltungsbeginn zu § 18, Eingabe zur Angelobung) | behoben: Docstrings und Befunde berichtigt, `teilbetrag` gibt über 30 Tage `none` (`teilbetrag_ueber_30`), `monatsanspruch` fragt nach der Ausbildung in Strafsachen, `ausserKraft` nimmt die Weigerung als Eingabe; die übrigen Grenzen stehen im Kopf |
+| Klasse 2 (Behinderung, Sonderzahlung, Ausbildungsmonat, Wochenfrist, Arbeitstage, Fortsetzung, Grenztag der 27 Monate, § 15, Antworten der Fragen) | behoben oder als Annahme bzw. unter „Nicht modelliert“ ausgewiesen (Annahmen in beiden Modulköpfen) |
+| Klasse 3 und 4 | behoben; offen gebliebene Punkte hat die zweite Gegenprüfung (`2026-12-28-rpg-ausbildungsbeitrag-dauer-pr.md`) erneut geprüft |

@@ -61,3 +61,9 @@ Fristende 28. 2. 2026: rechnerisch 28. 3., Verschiebung aus diesen Texten allein
 Verlängerung: gleich.
 
 Keine Rechtsauskunft.
+
+## Nachprüfung der neuen Eingaben aus der Rechtsprechung
+
+Eine weitere Gegenprüfung der Eingaben zu RS0071033 und RS0070989 und des Abschnitts „Rechtsprechung“ fand keine Klasse 1. Behoben: RS0142727
+betrifft den Rechtsmissbrauch, nicht die Sorglosigkeit; RS0071202 gestrichen (kein Rechtssatz zur Sache); Widmungsänderung nur, wenn sie dem
+öffentlichen Recht nicht widerspricht; RS0071074 ergänzt; vier Formulierungen.

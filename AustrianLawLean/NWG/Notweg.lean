@@ -66,9 +66,9 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
   Nachweis rechtzeitig war, ist eine Eingabe (`pfandrechtW`); `vierWochenEnde` rechnet nur den letzten Tag.
 * **Die Verlängerung hängt an einem Antrag.** Ohne Antrag gibt es nach § 14 Satz 2 keine Verlängerung; das ist feststehend und ergibt `nein`.
 * **Der Ausschluss durch Gebäude, Hofräume und Gärten ist feststehend,** der Ausschluss durch erhebliche Beeinträchtigung ist eine Wertung.
-* **Die Rechtsprechung verengt den § 1 über den Wortlaut hinaus:** Die Möglichkeit der Selbstvorsorge schließt den Notstand aus (RS0071033), und
+* **Die Rechtsprechung verengt den Anspruch (§§ 1, 2) über den Wortlaut hinaus:** Die Möglichkeit der Selbstvorsorge schließt den Notstand aus (RS0071033), und
   maßgeblich ist die rechtlich zulässige, nicht die bloß tatsächliche Nutzung (RS0070989). Beides ist im Modell eine eigene Wertung
-  (`selbstvorsorge_schliesst_aus`).
+  (`selbstvorsorgeMoeglich`, `nutzungRechtlichMoeglich`; Satz `selbstvorsorge_schliesst_aus` für die erste).
 
 ## Rechtsprechung
 
@@ -77,22 +77,23 @@ Die Bestimmungen des Gesetzes sind nach RS0070966 einschränkend auszulegen.
 * OGH RS0071033 (`ECLI:AT:OGH0002:1984:RS0071033`): Die Möglichkeit der Selbstvorsorge und die grob fahrlässig versäumte Gelegenheit dazu schließen den
   Notstand aus. Im Modell: `Wegebedarf.selbstvorsorgeMoeglich`.
 * OGH RS0070989 (`ECLI:AT:OGH0002:1993:RS0070989`): Der Bedarf richtet sich nach der öffentlich-rechtlichen Widmung; eine angestrebte Umwidmung genügt nur,
-  wenn konkret in naher Zukunft mit ihr zu rechnen ist. Im Modell: `Wegebedarf.nutzungRechtlichMoeglich`. Ebenso RS0070979 (`ECLI:AT:OGH0002:1964:RS0070979`, Bauparzelle).
+  wenn konkret in naher Zukunft mit ihr zu rechnen ist und sie dem öffentlichen Recht nicht widerspricht. Im Modell: `Wegebedarf.nutzungRechtlichMoeglich`. Ebenso RS0070979 (`ECLI:AT:OGH0002:1964:RS0070979`, Bauparzelle).
 * OGH RS0070994 (`ECLI:AT:OGH0002:1974:RS0070994`), RS0079860 (`ECLI:AT:OGH0002:1982:RS0079860`), RS0079863 (`ECLI:AT:OGH0002:1976:RS0079863`): Was eine ordentliche
   Bewirtschaftung oder Benützung ist (Nutzen nach Natur und Beschaffenheit, auch als Baugrund, Zufahrt mit dem Auto); Teil der Wertung `unzulaenglich`.
   Nach RS0052715 (`ECLI:AT:OGH0002:1995:RS0052715`) ist die Notwendigkeit eine Frage des Einzelfalls.
 * OGH RS0071130 (`ECLI:AT:OGH0002:1977:RS0071130`): Auffallende Sorglosigkeit (§ 2) ist grobe Fahrlässigkeit. RS0071117, RS0118156, RS0118155
-  (`ECLI:AT:OGH0002:2003:RS0118155`), RS0071051 und RS0142727: Auch ein Käufer kann sorglos sein, der Erwerb ohne Anbindung oder im Wissen darum allein
-  schließt den Notweg aber nicht aus. Teil der Wertung `sorglosigkeit`.
+  (`ECLI:AT:OGH0002:2003:RS0118155`), RS0071051: Auch ein Käufer kann sorglos sein, der Erwerb ohne Anbindung allein
+  schließt den Notweg aber nicht aus. Nach RS0071074 soll nur der schuldlose Erwerber geschützt werden. Teil der Wertung `sorglosigkeit`.
+  Nach RS0142727 ist der Antrag nicht allein deshalb rechtsmissbräuchlich, weil im Bewusstsein des fehlenden Anschlusses gekauft wurde.
 * OGH RS0118157 (`ECLI:AT:OGH0002:2003:RS0118157`): § 4 Abs 2 schließt den Notweg aus, wenn er die einheitliche Bewirtschaftung oder Benützung unmöglich machte oder
   erheblich erschwerte. Teil der Wertung `erheblichBeeintraechtigt`.
-* OGH RS0071235 (`ECLI:AT:OGH0002:1956:RS0071235`), RS0071202, RS0125805: Der Schutz der Hausgärten (§ 4 Abs 3) hängt nicht an der Gartengröße und erfasst auch gewerblich
+* OGH RS0071235 (`ECLI:AT:OGH0002:1956:RS0071235`), RS0125805: Der Schutz der Hausgärten (§ 4 Abs 3) hängt nicht an der Gartengröße und erfasst auch gewerblich
   genützte Gärten und als Vorgarten genützte Nutzungsflächen; Teil der Tatsache `durchEingefriedetenGarten`. Zum geschlossenen Hof: RS0071230.
-* OGH RS0128862 (`ECLI:AT:OGH0002:2013:RS0128862`): Fehlt im Bebauungsplan eine dem Weg entsprechende Festlegung, ist er nicht schon deshalb zu versagen; Teil der
+* OGH RS0128862 (`ECLI:AT:OGH0002:2013:RS0128862`): Trifft der Bebauungsplan keine ausdrücklich dem Weg entsprechende Festlegung, ist er nicht schon deshalb zu versagen; Teil der
   Wertung `oeffentlicheRuecksichten`.
 * OGH RS0135439 (`ECLI:AT:OGH0002:2025:RS0135439`): § 4 Abs 1 Satz 2 ergänzt die Abwägung des § 2; Teil der Wertung `vorteilUeberwiegt`.
-* OGH RS0070896 (`ECLI:AT:OGH0002:1956:RS0070896`), RS0071034: Unter mehreren Eigentümern duldet den Notweg, für den er am wenigsten empfindlich ist. Nicht modelliert.
-* OGH RS0134373 (`ECLI:AT:OGH0002:2023:RS0134373`): Notweg über öffentliches Wassergut ist kein Fall des § 4 Abs 8 WRG. Nicht modelliert.
+* OGH RS0070896 (`ECLI:AT:OGH0002:1956:RS0070896`), RS0071034: Unter mehreren Eigentümern duldet grundsätzlich den Notweg, für den er am wenigsten empfindlich ist. Nicht modelliert.
+* OGH RS0134373 (`ECLI:AT:OGH0002:2023:RS0134373`): Notweg über öffentliches Wassergut ist kein Fall des § 4 Abs 8 zweiter Fall WRG. Nicht modelliert.
 * OGH 5 Ob 77/67, 31. Mai 1967, ECLI:AT:OGH0002:1967:0050OB00077.67.0531.000 (Entscheidungstext): Das Gericht muss zum Einwand der auffallenden Sorglosigkeit
   Stellung nehmen.
 
@@ -155,7 +156,7 @@ example : fassung (tagDatum 2004 12 31) = .vorher := by decide
 /-- Der Wegebedarf nach § 1 Satz 1. `fehlt` ist eine Tatsache (gänzlich keine Wegeverbindung; nach Satz 2 zählt auch eine Weggerechtigkeit ohne
     Weganlage als Verbindung). `selbstvorsorgeMoeglich` (`ja`: der Eigentümer kann sich selbst helfen oder hat die Gelegenheit grob fahrlässig
     versäumt, RS0071033) und `nutzungRechtlichMoeglich` (`ja`: die Nutzung entspricht der Widmung oder eine Umwidmung ist konkret in naher Zukunft zu
-    erwarten, RS0070989) sind Schranken der Rechtsprechung. `unzulaenglich` ist eine Wertung (die
+    erwarten, die dem öffentlichen Recht nicht widerspricht, RS0070989) sind Schranken der Rechtsprechung. `unzulaenglich` ist eine Wertung (die
     Wegeverbindung erscheint unzulänglich). `andereRegelung` ist eine Wertung (Enteignung oder unentgeltliche Gestattung nach § 365 ABGB
     oder einem anderen Gesetz treten ein). -/
 structure Wegebedarf where
