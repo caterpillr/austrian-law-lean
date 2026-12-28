@@ -55,6 +55,7 @@ import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
 import AustrianLawLean.SbgJagdG.Abschuss
+import AustrianLawLean.SbgJagdG.Verpachtung
 import AustrianLawLean.KtnJG.Abschuss
 import AustrianLawLean.WrJagdG.Abschuss
 import AustrianLawLean.VStG.Strafverfahren
@@ -237,7 +238,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -307,6 +308,7 @@ inductive Zeile
   | spitalRueckstandTirol
   | spitalZinsen
   | jagdpachtBgld
+  | jagdWiderspruchSbg
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
   | wahlkarteAntrag
@@ -643,6 +645,7 @@ def dauer : Zeile → Dauer
   | .mieterAufwand => .monate 6
   | .vermieterSchaden => .jahre 1
   | .jagdpachtBgld | .stmkBezug => .monate 6
+  | .jagdWiderspruchSbg => .wochen 4
   | .stmkHausstand => .jahre 1
   | .stmkWohnbelege => .monate 1
   | .karenzMelden => .wochen 8
@@ -955,6 +958,7 @@ inductive Beginn
   /-- § 16 Abs 5 Bgld. RettungsG nennt keinen Beginn; die Zeile rechnet als Lesart ab dem Einsatztag. -/
   | einsatztagRettung
   | vorschreibung
+  | kundmachungGemeindeamt
   | faelligkeitBeitraege
   | zahlungBeitraege
   | erteilungGenehmigung
@@ -1084,6 +1088,7 @@ def beginn : Zeile → Beginn
   | .mieterAufwand => .rueckstellung
   | .vermieterSchaden => .rueckstellung
   | .jagdpachtBgld => .behebungsfristBeginn
+  | .jagdWiderspruchSbg => .kundmachungGemeindeamt
   | .stmkBezug => .benuetzungsbewilligung
   | .stmkHausstand => .erwerbWohnung
   | .stmkWohnbelege => .foerderansuchen
@@ -1229,7 +1234,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch | .schugbkvWiderspruch | .schugbkvFernbleiben => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -2170,6 +2175,13 @@ theorem dauer_passt_stmk_bgld :
     StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩ ((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩) .nein = some .ja ∧
     StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩
       (Datum.ofTag (((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩).toTag + 1)) .nein = some .nein := by decide +kernel
+
+/-- Salzburg: Widerspruch der Grundeigentümer gegen die Vergabe der Gemeinschaftsjagd ohne Versteigerung (§ 30 Abs 2 Sbg. Jagdgesetz 1993),
+    am rechnerisch letzten Tag und am Tag danach (beide Tage Werktage). -/
+theorem dauer_passt_jagd_widerspruch :
+    SbgJagdG.Verpachtung.widerspruchRechtzeitig ⟨2027, 1, 12⟩ ((dauer .jagdWiderspruchSbg).ab ⟨2027, 1, 12⟩) = .ja ∧
+    SbgJagdG.Verpachtung.widerspruchRechtzeitig ⟨2027, 1, 12⟩ (Datum.ofTag (((dauer .jagdWiderspruchSbg).ab ⟨2027, 1, 12⟩).toTag + 1)) = .nein := by
+  decide +kernel
 
 /-- Jagdschutz (§ 34 Abs 11 Stmk JagdG, § 33a Abs 2 TJG) und Beitrag zum Tiroler Gemeindegut (§ 72 Abs 2 TGO): am rechnerisch letzten Tag
     und am Tag danach (alle Daten Werktage). -/

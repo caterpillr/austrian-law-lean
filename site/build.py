@@ -1952,10 +1952,12 @@ FRAGEN_GRUPPE = {
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
+    "KtnGemeindeorgane": 7,  # AustrianLawLean/Fragen/KtnGemeindeorgane.lean (K-AGO §§ 19 bis 50)
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "KollektivvertragUndBetrieb": 2,  # AustrianLawLean/Fragen/KollektivvertragUndBetrieb.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
+    "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
@@ -2149,6 +2151,7 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WohnbaufoerderungFoerderbar": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungFoerderbar.lean
     "FischereiPachtKtnSbg": 4,  # AustrianLawLean/Fragen/FischereiPachtKtnSbg.lean
+    "FischereiTirol": 4,  # AustrianLawLean/Fragen/FischereiTirol.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
@@ -2165,6 +2168,7 @@ FRAGEN_GRUPPE = {
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdschutz": 4,  # AustrianLawLean/Fragen/Jagdschutz.lean (Jagdschutz und Jagdstrafen Stmk, Tirol, Vbg)
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
+    "JagdPachtWildschaden": 4,  # AustrianLawLean/Fragen/JagdPachtWildschaden.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
