@@ -106,7 +106,11 @@ def zaunBefugnis (am : Datum) (f : Flaeche) : Option Bool :=
 def vorkehrungZulaessig (am : Datum) (zumFangen verletzend : Bool) : Option Bool :=
   if Datum.lt am beginn then none else some (!zumFangen && !verletzend)
 
-/-- @key 20000850/p82g/t1/z3 § 82g Z 3: Ein Wildschutzzaun, der beim Inkrafttreten auf einer Waldfläche ohne
+/-- @key 20000850/p82g/z3
+    @nicht-modelliert 20000850/p82g/t1: Einleitungssatz der Ziffern.
+    @nicht-modelliert 20000850/p82g/z1: Weitergeltung genehmigter Pachtverträge, keine Rechnung (im Kopf genannt).
+    @nicht-modelliert 20000850/p82g/z2: Weitergeltung ausgestellter Jagdkarten; anderes Sachgebiet (`StmkJagdG.Jagdkarte`).
+    § 82g Z 3: Ein Wildschutzzaun, der beim Inkrafttreten auf einer Waldfläche ohne
     Wiederbewaldung bestand. Er darf während seiner technischen Lebensdauer bestehen bleiben, solange er seine Schutzfunktion erfüllt;
     erfüllt er sie nicht mehr, ist er zu entfernen. `nein` nach Ablauf der Lebensdauer (**Umkehrschluss** aus ‚für den Zeitraum ihrer
     technischen Lebensdauer‘). `none` vor dem 29. November 2024 (gelesene Fassung). -/
@@ -153,7 +157,7 @@ def schreckschuss (am : Datum) (k : Kultur) (berechtigt geschuetzt ausnahmeErtei
     | .beerenobst => imJahresfenster am 315 731
     | .andere => false
 
-/-- @key 20000850/p62/abs2/satz1 @key 20000850/p62/abs2a Abs 2 Satz 1: Fernhalten durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch
+/-- @key 20000850/p62/abs2/satz1 @key 20000850/p62/abs2/satz6 Abs 2 Satz 1: Fernhalten durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch
     ohne frei laufende Hunde; Abs 2a: artenschutzrechtlich geschütztes Wild nur mit Ausnahme. `none` vor dem 6. Februar 2024. -/
 def vertreiben (am : Datum) (freiLaufendeHunde geschuetzt ausnahmeErteilt : Bool) : Option Bool :=
   if Datum.lt am beginn then none

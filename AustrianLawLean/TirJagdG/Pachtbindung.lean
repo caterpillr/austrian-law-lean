@@ -62,7 +62,12 @@ open AustrianLawLean.Grundlagen.Fristende
 def inDreiWochen (verlangt tag : Datum) : Wertung :=
   (Fristfunktion.zivilrecht.ende argKalender (verlangt.plusTage 21).toTag).rechtzeitig tag.toTag
 
-/-- @key 10000088/p18/abs2 Darf der Verpächter am Tag `heute` die Auskunft von der Bezirksverwaltungsbehörde verlangen (auf
+/-- @key 10000088/p18/abs2
+    @nicht-modelliert 10000088/p18/abs1: Gegenstand des Pachtvertrages (Teilverpachtung, Vorbehalt von Wildarten).
+    @nicht-modelliert 10000088/p18/abs3: in `TirJagdG.Pacht` (Pachtdauer, Tod eines Pächters).
+    @nicht-modelliert 10000088/p18/abs4: in `TirJagdG.Pacht` (Anzeige und Bestätigung).
+    @nicht-modelliert 10000088/p18/abs5: Einfluss von Gebietsfeststellungen auf laufende Pachtverträge.
+    Darf der Verpächter am Tag `heute` die Auskunft von der Bezirksverwaltungsbehörde verlangen (auf
     Antrag)? Wenn er binnen drei Wochen keine Auskunft vom Pächter erhalten hat (`antwort`: Tag der Antwort) oder dies nicht
     möglich ist. Während der Frist `nein`, nach Ablauf `ja`; **Lesart**: eine verspätete Auskunft beseitigt den Anspruch
     nicht. Eine Antwort nach `heute` zählt noch nicht. `none` vor dem 1. April 2022 und bei einer Antwort vor dem
@@ -134,7 +139,7 @@ def vorlageRechtzeitig (aufgefordert vorgelegt : Datum) : Option Bool :=
   if Datum.lt aufgefordert ⟨2015, 10, 1⟩ || Datum.lt vorgelegt aufgefordert then none
   else some (Datum.le vorgelegt (fristendeAvg33 (aufgefordert.plusTage 7)))
 
-/-- @key 10000088/p20a/abs2/satz6 Gilt die Vorlage des Wildabschussvertrags als bestätigt? Keine Versagung bis zum Ablauf von vier
+/-- @key 10000088/p20a/abs2/satz2 Gilt die Vorlage des Wildabschussvertrags als bestätigt? Keine Versagung bis zum Ablauf von vier
     Wochen nach Einlangen des vollständigen Vertrags; danach ist die Aussetzung nicht mehr zulässig. Bei freiem letzten Tag
     offen zwischen rechnerischem und verschobenem Ende. `none` vor dem 1. Oktober 2015. -/
 def alsBestaetigt (einlangen am : Datum) (versagtAm : Option Datum) : Option Wertung :=

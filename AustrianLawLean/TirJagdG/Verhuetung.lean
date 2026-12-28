@@ -79,7 +79,11 @@ def beginn : Datum := ⟨2026, 4, 1⟩
 
 /-! ## Abschuss (§ 52 Abs 1) -/
 
-/-- @key 10000088/p52/abs1 Muss die Bezirksverwaltungsbehörde Abschüsse vorschreiben („hat … vorzuschreiben“)? Notwendig zur
+/-- @key 10000088/p52/abs1
+    @nicht-modelliert 10000088/p52/abs1a: Maßnahmen gegen Tierkrankheiten, anderer Gegenstand als Wildschäden.
+    @nicht-modelliert 10000088/p52/abs6: Mitteilung an die Landwirtschaftskammer.
+    @nicht-modelliert 10000088/p52/abs7: Zustellung an die Landwirtschaftskammer und deren Beschwerde.
+    Muss die Bezirksverwaltungsbehörde Abschüsse vorschreiben („hat … vorzuschreiben“)? Notwendig zur
     Verhütung ernster Schäden bei Wildschäden, keine andere zufriedenstellende Lösung, und kein Fall des § 52a oder § 52b.
     Die Frage nach der Notwendigkeit und nach anderen Lösungen ist eine Wertung. `wildschadenAufgetreten` meint Wildschäden im
     unionsrechtlich weiten Sinn (VwGH Ra 2017/03/0104), nicht nur die des § 2 Abs 7. `none` vor dem 1. April 2026. -/
@@ -153,7 +157,7 @@ def fuetterungPflicht (am : Datum) (wegenFuetterung : Bool) : Option Wertung :=
     lit b zu dulden. -/
 def duldungEntfernung (am : Datum) : Option Bool := if Datum.lt am beginn then none else some true
 
-/-- Die längste Frist für die Stellungnahme des Bezirksjagdbeirats (Abs 3, „binnen längstens einer Woche“): eine Woche ab der
+/-- @key 10000088/p52/abs3 Die längste Frist für die Stellungnahme des Bezirksjagdbeirats (Abs 3, „binnen längstens einer Woche“): eine Woche ab der
     Aufforderung, Ende nach § 33 Abs 2 AVG verschoben. Die Behörde kann eine kürzere Frist setzen. -/
 def beiratFristende (aufforderung : Datum) : Datum := fristendeAvg33 (aufforderung.plusTage 7)
 
@@ -176,7 +180,15 @@ def befugt : Befugt → Bool
   | .sonstige => false
   | _ => true
 
-/-- @key 10000088/p52b/abs1 Entnahme bei gegenwärtiger Gefahr: Leben oder Gesundheit landwirtschaftlicher Nutztiere im
+/-- @key 10000088/p52b/abs1
+    @nicht-modelliert 10000088/p52b/abs3: Voraussetzungen und Inhalt der Verständigung durch die Landesregierung; ob verständigt wurde, ist Eingabe.
+    @nicht-modelliert 10000088/p52b/abs4: Gründe der Bekanntmachung; ob sie erfolgt ist, ist Eingabe.
+    @nicht-modelliert 10000088/p52b/abs5: Form und Bewirken der Verständigung.
+    @nicht-modelliert 10000088/p52b/abs6: Information weiterer Jagdkartenbesitzer.
+    @nicht-modelliert 10000088/p52b/abs7: Beauftragung einzelner Personen durch Bescheid.
+    @nicht-modelliert 10000088/p52b/abs8: zugelassene Methoden; als Wertung eingegeben.
+    @nicht-modelliert 10000088/p52b/abs10: Überwachung durch die Landesregierung.
+    Entnahme bei gegenwärtiger Gefahr: Leben oder Gesundheit landwirtschaftlicher Nutztiere im
     Alpschutzgebiet oder auf einer landwirtschaftlichen Weidefläche gegenwärtig gefährdet oder unmittelbar bedroht. Die
     zugelassenen Methoden (Abs 8) sind eine Wertung. `none` vor dem 1. April 2026. -/
 def entnahmeAkut (am : Datum) (wer : Befugt) (aufWeideOderAlpschutz gefaehrdet : Bool) (methodeZugelassen : Wertung) :
@@ -217,7 +229,15 @@ def meldungUndUebergabe (am : Datum) (stundenBisMeldung stundenAbMeldungBisUeber
   else some (if stundenBisMeldung ≤ 24 then .offen else .nein,
     if stundenAbMeldungBisUebergabe ≤ 72 then .offen else .nein)
 
-/-- @key 10000088/p52c/abs4/satz1 @key 10000088/p52d/abs4/satz1 Ist ein Abschuss nach einer Verordnung zu Kormoranen, Gänsesägern,
+/-- @key 10000088/p52c/abs4/satz1 @key 10000088/p52d/abs4/satz1
+    @nicht-modelliert 10000088/p52c/abs1: Verordnungsermächtigung.
+    @nicht-modelliert 10000088/p52c/abs2: Verhältnis der Verordnung zur naturschutzrechtlichen Bewilligung.
+    @nicht-modelliert 10000088/p52c/abs3: verbotene Abschussmittel.
+    @nicht-modelliert 10000088/p52c/abs5: Bestandserhebung der Behörde.
+    @nicht-modelliert 10000088/p52d/abs1: Verordnungsermächtigung.
+    @nicht-modelliert 10000088/p52d/abs2: Vergrämung und Verhältnis zum Naturschutzrecht.
+    @nicht-modelliert 10000088/p52d/abs3: verbotene Abschussmittel.
+    Ist ein Abschuss nach einer Verordnung zu Kormoranen, Gänsesägern,
     Reihern (§ 52c) oder Rabenkrähen (§ 52d) rechtzeitig gemeldet? Binnen zehn Tagen; ob ein Fristende an einem freien Tag auf den
     nächsten Werktag rückt, ist offen. `none` vor dem 1. April 2026. -/
 def abschussMeldung (abschuss gemeldet : Datum) : Option Wertung :=
