@@ -1,6 +1,6 @@
 # Muss ich heute länger arbeiten? Wann darf ich Überstunden ablehnen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Am Nachmittag heißt es: Heute bleibt ihr länger. Ob Sie müssen, hängt davon ab, ob es Überstunden sind, ob ein Notfall vorliegt, wie lang der Tag schon ist, was vereinbart ist und ob Sie einen guten Grund haben. Der Baum folgt den §§ 1, 6, 7, 9 und 20 des Arbeitszeitgesetzes. Er gilt für Überstunden wegen mehr Arbeit und für Vor- und Abschlussarbeiten.
 

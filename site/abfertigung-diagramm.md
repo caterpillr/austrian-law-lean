@@ -1,6 +1,6 @@
 # Abfertigung neu: Bekomme ich das Geld jetzt?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Seit 2003 zahlt der Arbeitgeber für die Abfertigung laufend in eine Vorsorgekasse ein. Ob Sie das Geld beim Ende eines Jobs schon haben können, hängt davon ab, wie und wann der Job endet. Der Baum folgt §§ 14, 17 und 47 des Betrieblichen Mitarbeiter- und Selbständigenvorsorgegesetzes.
 

@@ -1,6 +1,6 @@
 # Zivilprozess (ZPO)
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Zivilprozess in Bildern: vom Einbringen der Klage bis zum Urteil, mit Fristen, Mahnverfahren, Rechtsmitteln und dem Weg zurück,
 wenn man eine Frist versäumt hat. Geltende Fassung im Dezember 2026. Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht

@@ -1,6 +1,6 @@
 # Wann darf die Polizei auf einen Menschen schießen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Schuss auf einen Menschen gilt in Österreich als lebensgefährlich und ist nur in wenigen Fällen erlaubt. Der Baum folgt den §§ 7 und 8 des Waffengebrauchsgesetzes und dem Recht auf Leben in der Europäischen Menschenrechtskonvention.
 

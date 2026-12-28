@@ -587,16 +587,20 @@ example :
     jahresbeihilfeNachKuerzungCent 240480 16000 true = 240480 := by
   decide
 
+/-- § 5 Abs 1 und § 6 Abs 3: Eigenes zu versteuerndes Einkommen im Kalenderjahr, bis zu dem die Familienbeihilfe
+    nicht wegfällt, in Euro. -/
+def einkommensgrenzeEuro : Nat := 17212
+
 /-- Das kleinste zu versteuernde Einkommen in ganzen Euro, bei dem die gekürzte Jahresbeihilfe null ist
     (in einem Jahr nach dem Jahr des 19. Geburtstags): 17 212 € plus die Jahresbeihilfe in Euro, auf ganze Euro
     aufgerundet. Lesart: Das Modell rechnet mit ganzen Euro Einkommen; das Gesetz nennt keine Rundung. -/
-def wegfallsgrenzeEuro (jahresbeihilfeCent : Nat) : Nat := 17212 + (jahresbeihilfeCent + 99) / 100
+def wegfallsgrenzeEuro (jahresbeihilfeCent : Nat) : Nat := einkommensgrenzeEuro + (jahresbeihilfeCent + 99) / 100
 
 /-- Befund (scharf): Die gekürzte Jahresbeihilfe ist genau dann null, wenn das Einkommen mindestens
     `wegfallsgrenzeEuro` erreicht; für jede Jahresbeihilfe über null und jedes Einkommen. -/
 theorem wegfall_genau_ab_grenze (jahresbeihilfe e : Nat) (hj : 0 < jahresbeihilfe) :
     jahresbeihilfeNachKuerzungCent jahresbeihilfe e true = 0 ↔ wegfallsgrenzeEuro jahresbeihilfe ≤ e := by
-  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro wegfallsgrenzeEuro
+  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro wegfallsgrenzeEuro einkommensgrenzeEuro
   simp only [ite_true]
   omega
 

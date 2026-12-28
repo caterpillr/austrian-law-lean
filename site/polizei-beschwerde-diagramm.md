@@ -1,6 +1,6 @@
 # Ärger mit der Polizei: Wohin und bis wann?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Sie sind in Österreich mit der Polizei aneinandergeraten und halten ihr Vorgehen für falsch. Wo Sie sich beschweren können, hängt davon ab, was geschehen ist. Der Baum folgt den §§ 88 bis 90 des Sicherheitspolizeigesetzes und nennt auch die Wege nach der Strafprozessordnung.
 

@@ -149,6 +149,9 @@ Diese Texte wurden nicht einzeln geändert.
 4. Den Namen im Kopf an die Adresse lean-hat-recht.at angleichen: Wer die Adresse kennt, erkennt die Seite sonst nicht wieder.
 5. „Fristen“ in Unterseiten je Lebensbereich teilen: Die Seite ist am Handy sehr lang; Suche und Inhaltsverzeichnis mildern das nur.
 
+Harald hat die Vorschläge 1, 3 und 4 am 28. 12. 2026 angenommen; sie sind umgesetzt: „Entscheidungsbäume“ steht unter „Alltag“, die Themen haben keine
+Nummern, im Kopf und im Browsertab steht lean-hat-recht.at.
+
 ## Prüfungen und Offenes
 
 Grün: Bau mit allen Prüfungen, Verweise, Seitengröße, Tests der Alltagsseiten, der Gesetze, der Rechtsprechung, der Richtlinien und der Gruppen, Gate für
@@ -160,3 +163,7 @@ Nachgezogen wurden die Prüfsummen der Alltagsseiten, dazu in zwei Tests die Lis
 ## Gate
 
 Volles Gate am 28. Dezember 2026 auf `e32bcfcfb`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `86a259224`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

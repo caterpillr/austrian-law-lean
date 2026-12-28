@@ -1,6 +1,6 @@
 # Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Sie werden im Urlaub krank oder haben einen Unfall. Zählen diese Tage als Urlaub oder bleiben sie Ihnen? Der Baum folgt § 5 des Urlaubsgesetzes.
 

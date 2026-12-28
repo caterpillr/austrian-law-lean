@@ -37,7 +37,7 @@ Zu diesem Gesetz wurde keine Entscheidung ausgewertet; wer ohne Landesregel ents
 
 ## Nicht modelliert
 
-* Die Bewilligung nach § 21a Abs 2 für feste Gegenstände, die Überführung (§ 22), die Ausgrabung.
+* Die Bewilligung nach § 21a Abs 2 für feste Gegenstände, die Ausgrabung. Die Überführung (§ 22) steht in `SbgLBG/Ueberfuehrung.lean`.
 * Eine Teilmenge der Asche regeln Gesetz und Verordnung nicht (Negativbefund).
 -/
 

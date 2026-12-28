@@ -263,6 +263,205 @@
       "dateien": [
         "AustrianLawLean/OoeSHG/Leistung.lean"
       ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40025462",
+      "hash": "sha256:52239c6b1136ab13675e76b4ab437c70195b69f56ede1b0e6c75b862ee930b9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ],
+      "notiz": "Abs 2 bis 4"
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40025463",
+      "hash": "sha256:a04dcda8b16611655d8a524f89bb47ff3ea5af5175d3787873104622f40d39a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO12009175",
+      "hash": "sha256:e0898ec775af5958cc355c072c89cdab24c5ef295bc8faf385469d967748f1ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO12009176",
+      "hash": "sha256:96b55f25b52b372b3679a5115a8c536e00dd7c946cfabd15453b386dd399f9f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO12009177",
+      "hash": "sha256:176c0bee8bcadb2e56d9ba09e3e191702368c48c4ce29c74066555726a0eb950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "LOO40021457",
+      "hash": "sha256:9d09b7778bcce9bc81a8a5d888a126fa89591e1ccc9e5c7ef28232ab6fbd77ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64b",
+      "dokumentnummer": "LOO40021458",
+      "hash": "sha256:44f2f61f11e86ba99ae1e8fcac79f8b4ac4937018649eafe9784d424d4aa0f8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64e",
+      "dokumentnummer": "LOO40021461",
+      "hash": "sha256:c66a57702fa050f9807224276cd2bf7fd6d60b814cbe71ceb177694dce7a1a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LOO40021454",
+      "hash": "sha256:9db39368690cd029a43e1f0092c8be57495e194407e19689141586a3c1501a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LOO12009193",
+      "hash": "sha256:3185467035154d8230f9b19ec082e5c2dd4eac5371563bd645ab575340316ce7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64f",
+      "dokumentnummer": "LOO40021462",
+      "hash": "sha256:859add64e5d803ae5b6d58c78d1e9e98de2a096135d711eb142af6d52001bb2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LOO40025467",
+      "hash": "sha256:4a858ee8bdcd964133373c41973a22c195eaed01c9d216cf38a2e8423eec7e73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64c",
+      "dokumentnummer": "LOO40021459",
+      "hash": "sha256:ae87eda2e3580ca3fac26a15aec76344d5264f32944508e1e98d328ddeda1ca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ],
+      "notiz": "nur als Straftatbestand (§ 65)"
+    },
+    {
+      "kurz": "Oö. SHG",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "64d",
+      "dokumentnummer": "LOO40021460",
+      "hash": "sha256:c96238f294704810db05f35a6ec07ea5e2f335ac956bd9b46154a38fbb2d682b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Einrichtungen.lean"
+      ],
+      "notiz": "nur als Straftatbestand (§ 65)"
     }
   ]
 }

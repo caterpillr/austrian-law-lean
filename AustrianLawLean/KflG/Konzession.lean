@@ -69,7 +69,7 @@ Abgefragt: `ris.py judikatur "KflG 1999 §7"` (80 Treffer, die ersten zehn geseh
 ## Nicht modelliert
 
 * Der Inhalt des Konzessionsantrags (§ 2 Abs 2: Strecke, Fahrplanentwurf, Beförderungspreise und so weiter), die Zuständigkeit der Aufsichtsbehörde (§ 3), die Erteilung der Genehmigung nach § 1 Abs 3 im Einzelnen, Konzessionsbescheid
-  und Zustellung (§ 19), Übergang und Erlöschen der Konzession (§§ 26 bis 29), Berufszugang des Personenkraftverkehrsunternehmers (§ 8 mit Zuverlässigkeit, fachlicher Eignung und finanzieller Leistungsfähigkeit im Einzelnen), Verkehrsleiter (§ 10a).
+  und Zustellung (§ 19). Erlöschen und Übergang der Konzession stehen in `AustrianLawLean.KflG.Erloeschen`, Berufszugang und Verkehrsleiter in `AustrianLawLean.KflG.Berufszugang` (fachliche Eignung und finanzielle Leistungsfähigkeit dort nur als Eingabe).
 * Die Verkehrsbereiche (§ 14), die Ziele der Verkehrsplanung (§ 37 Abs 3), die Genehmigungsverfahren und das Verhältnis zur ÖPNRV-G 1999 und Verordnung (EG) Nr. 1370/2007.
 
 Keine Rechtsauskunft. Siehe README.

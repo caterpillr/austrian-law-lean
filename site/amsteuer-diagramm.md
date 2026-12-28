@@ -1,6 +1,6 @@
 # Beruflich am Steuer: Wann muss ich eine Pause machen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Wer für den Betrieb mit einem Lieferwagen, Bus oder Lkw unterwegs ist, muss nach einer bestimmten Lenkzeit eine Pause machen. Wie lang die Lenkzeit sein darf, hängt vom Fahrzeug, von Ausnahmen, vom Linienverkehr und vom Kollektivvertrag ab. Der Baum folgt den §§ 13, 13a, 15 und 15a des Arbeitszeitgesetzes und Art 3 und 7 der EU-Verordnung über die Lenkzeiten.
 

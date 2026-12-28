@@ -85,6 +85,8 @@ import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.KtnAG.Betriebskontrolle
+import AustrianLawLean.OoeSHG.Einrichtungen
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.TKBG.Anmeldung
 import AustrianLawLean.SbgSHG.Rueckerstattung
@@ -92,6 +94,7 @@ import AustrianLawLean.NOeBestG.Totenbeschau
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
+import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.StWUG.Wohnunterstuetzung
@@ -593,6 +596,12 @@ theorem tod_noe :
 theorem tod_ooe :
     OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) ∧ OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .einrichtung (fun _ => true) = some (some .leitungEinrichtung) := by decide
 
+/-- § 3 Abs 1 Salzburger Leichen- und Bestattungsgesetz: zuerst die Angehörigen im Haushalt; nicht nach Abs 1 bei einem Tod in einer
+    öffentlichen Krankenanstalt. In allen übrigen Fällen der Finder; in der Wohnung ohne eine der Personen ist das eine offene Lesart. -/
+theorem tod_sbg :
+    SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) ∧ SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true .wohnung (fun _ => true) = some .nichtNachAbs1 ∧
+    SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .sonst (fun _ => false) = some (.trifft .finder) ∧ SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .wohnung (fun _ => false) = some .finderNachLesart := by decide
+
 /-- § 5 Vbg. Bestattungsgesetz: unverzüglich beim Bürgermeister des Sterbeorts oder beim Totenbeschauer. -/
 theorem tod_vbg :
     VbgBestG.Leiche.todfallsanzeige ⟨2026, 3, 1⟩ false true false false false = some ⟨.angehoerigeImHaushalt, [.buergermeisterSterbeort, .totenbeschauer], .unverzueglich⟩ := by decide
@@ -867,5 +876,21 @@ theorem arbeit_ziviltechniker_wiederaufnahme :
 theorem arbeit_gewebe_reaktion :
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel
+
+/-- Unfall in einem überwachungsbedürftigen Aufzug in Kärnten: Aufzugswärter oder Betreuungsunternehmen melden unverzüglich der
+    Behörde, dem Betreiber und dem Aufzugsprüfer (§ 11a Abs 5 K-AG). Für den privaten Treppenschrägaufzug gilt § 11a nicht (§ 1 Abs 4). -/
+theorem haus_aufzug_unfall_ktn :
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ false true false = some ⟨true, true, true⟩ ∧
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true true false = some ⟨false, false, false⟩ := by decide +kernel
+
+/-- Oberösterreich, ab drei pflege- oder betreuungsbedürftigen Erwachsenen (ohne Einrichtungen nach dem Oö. ChG und ohne anerkannte
+    oder ausgenommene): Betriebsaufnahme spätestens acht Wochen, Einstellung spätestens zwölf Wochen vorher schriftlich melden
+    (§§ 64a, 64b Oö. SHG). -/
+theorem haus_pflegeeinrichtung_ooe :
+    OoeSHG.Einrichtungen.meldepflichtig ⟨false, false, 3, true⟩ ⟨2027, 1, 1⟩ = some true ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht
