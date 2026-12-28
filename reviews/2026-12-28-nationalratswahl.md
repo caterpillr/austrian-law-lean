@@ -43,3 +43,7 @@ Texten und Fragen.
   Vereine sammelt; sie stehen in der Ablauftabelle.
 * Die Oberfläche des Rechners (Meldungen, Fokus, Beschriftungen) ist nicht automatisch im Browser geprüft.
 * Amtliche Wahlergebnisse zeigt die Seite nicht.
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `26b31e493`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

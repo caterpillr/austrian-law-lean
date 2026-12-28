@@ -246,4 +246,4 @@ Wahlkarte im ganzen Bundesgebiet und im Ausland gewählt werden ([§ 116](https:
 ## Was nicht dabei ist
 
 Amtliche Wahlergebnisse zeigt diese Seite nicht. Formulare, Muster und reine Abläufe ohne Rechtsfolge sind nicht modelliert.
-Alle Module finden Sie unter [Gesetze](module.html).
+Alle Paragraphen stehen auf der Seite zur [NRWO](gesetze/nrwo.html).

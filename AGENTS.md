@@ -599,12 +599,17 @@ prüfbar und aussagekräftig** ist:
      „Gleichartige Verordnungen“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
      Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_GRUPPEN` in `site/build.py` (Zwischentitel mit
      Quelle, Ausgabe, Menüname, Satz); daraus kommen Bau, Menü „Alltag“ und die Tabellen auf `uebersichten.html`. Die vier Lebensbereiche
-     dort (Wohnen, Arbeit, Verkehr, Erben) sind Handarbeit in `site/uebersichten.md`: neue wichtige Fragenseiten dort verlinken.
+     (Wohnen, Arbeit, Verkehr, Erben) sind eigene Einstiegsseiten von Hand (`site/wohnen-und-miete.md`, `arbeit.md`, `auto-und-verkehr.md`,
+     `erben-und-testament.md`): neue wichtige Fragenseiten dort verlinken.
      Die Themenseiten der Verträge mit anderen Ländern (`VERTRAG_SEITEN`) stehen nicht im Menü: Dort steht nur die Dachseite
      `vertraege.html`, die nach Thema und Land zu ihnen führt (Haralds Entscheidung 28. 12. 2026).
+   * **Eigene Seiten statt Sprungmarken (Haralds Entscheidung 28. 12. 2026):** Unterkategorien und Themen bekommen je eine eigene Seite, die
+     Übersicht darüber verlinkt sie nur. Ein Menüpunkt oder ein Eintrag einer Übersicht führt nicht auf eine Sprungmarke mitten in einer
+     anderen Seite: Das verwirrt, und eigene Seiten sind aufgeräumter. Für das Menü prüft es der Bau. Sprungmarken bleiben für das
+     Inhaltsverzeichnis innerhalb einer Seite und für Verweise auf eine bestimmte Stelle (eine Frage, einen Paragraphen, eine Fundstelle).
    * **Suche:** Seiten (Titel, Name im Menü, Stichwörter), einzelne Fragen und Paragraphen („§ 1319a ABGB“); Regeln in `web/src/lib/suchkern.ts`,
      Test `web/test/suche.test.ts`. Jede neue Hauptseite bekommt in `site/suche.json` die Wörter, die Leute tippen, die aber nicht im Titel
-     stehen („Angeln“ für „Jagen und Fischen“).
+     stehen („Angeln“ für „Fischen“).
    * **Wort „Bestimmung“ (Haralds Entscheidung 17. 12. 2026):** Auf der Webseite heißen die gezählten Einheiten des RIS (Paragraph, Artikel,
      Anlage, Kopf „§ 0“) **Bestimmungen**, nicht „Dokumente“ (z. B. „9 528 von 269 513 Bestimmungen“); auf `gesetze.html` und `karte.html` steht einmal, was das heißt.
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.

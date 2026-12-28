@@ -1,39 +1,13 @@
-# Jagen und Fischen in den Bundesländern
+# Jagen
 
-Fischen und Jagen regelt jedes Bundesland selbst. Hier steht, was Sie brauchen und was Grundbesitzer über die Jagd auf ihrem Grund
-wissen sollten.
+Die Jagd regelt jedes Bundesland selbst. Hier steht, was Sie brauchen, was Grundbesitzer über die Jagd auf ihrem Grund wissen sollten
+und wie Sie Wildschäden melden. Zum Fischen gibt es die Seite [Fischen](fischen.html).
 
 <div class="warnung">
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-## Fischen
-
 In Nationalparks und Naturschutzgebieten können Jagd und Fischerei eingeschränkt sein ([Schutzgebiete](schutzgebiete.html)).
-
-Für alle gilt:
-
-* Sie brauchen die **Erlaubnis dessen, der dort fischen und Erlaubnisse vergeben darf** (oft der Pächter), meist als Lizenz oder
-  Erlaubnisschein.
-* Wo es eine Jahreskarte gibt, muss die **Jahresabgabe bezahlt** sein, sonst gilt sie nicht (Wien: befristete Karte).
-* Karte, Erlaubnis und Zahlungsbeleg mitnehmen, mit Gastkarte meist auch einen Lichtbildausweis.
-* Aufsicht heißt fast überall: eine volljährige Person, die dort selbst fischen darf.
-
-| Land | Karte und Nachweis | Kinder und Aufsicht | Gastkarte | Gesetz |
-|---|---|---|---|---|
-| Burgenland | Jahres- oder Gastkarte (mit Lichtbildausweis), dazu Lizenz. Jahreskarte nur mit Prüfung oder gleichwertiger Karte. | Karte ab 14. Ohne Karte mit Aufsicht: volljährig, mit Karte, muss eingreifen können; höchstens drei Kinder unter 14 oder eine ältere Person. | Nur mit Karte eines anderen Landes oder der EU; gilt 2 Monate. | [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40025837/LBG40025837.html), [§ 26](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40024442/LBG40024442.html), [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40024443/LBG40024443.html) · [Modell](AustrianLawLean/BgldFischG/Karte.lean) |
-| Kärnten | Jahres- oder Gastkarte, dazu Erlaubnisschein. Acht Stunden Unterweisung oder anderer Nachweis. | Karte ab 10, bis 14 nur mit Zustimmung der Eltern. 7 bis 9 ohne Karte mit Erwachsenen mit Karte und Schein; 10 bis 13 mit eigener Karte und volljähriger Aufsicht. | 1 oder 4 Wochen, vom Fischereiausübungsberechtigten. | [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011424/LKT40011424.html), [§ 26](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016969/LKT40016969.html), [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40001754/LKT40001754.html), [§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016972/LKT40016972.html) · [Modell](AustrianLawLean/KtnFischG/Fischkarte.lean), [Modell 2](AustrianLawLean/KtnFischG/Eignung.lean) |
-| Niederösterreich | Fischerkarte oder Gastkarte mit Ausweis, dazu Lizenz. Fischerkurs oder gleichwertige Ausbildung. | Unter 14 nur mit Lizenz, eigenen Fischereipapieren und unter Aufsicht Volljähriger, die ihre Papiere mithaben. | Eignung glaubhaft machen; 30 Tage ab Ausgabe je Kalenderjahr. | [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40010854/LNO40010854.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015318/LNO40015318.html), [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40010861/LNO40010861.html) · [Modell](AustrianLawLean/NOeFischG/Fischerkarte.lean) |
-| Oberösterreich | Jahres- oder Gastfischerkarte, dazu Lizenz (entfällt, wenn der Bewirtschafter dabei ist). Nachweis der Eignung. | Karte ab 12. Unter 12 mit volljähriger Aufsicht, die selbst fischen darf. | Ab 12; 21 Tage, höchstens zweimal im Jahr. | [§ 13](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021162/LOO40021162.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021163/LOO40021163.html), [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021165/LOO40021165.html) · [Modell](AustrianLawLean/OoeFischG/Legitimation.lean) |
-| Salzburg | Jahres- oder Gastfischerkarte, dazu Erlaubnis des Bewirtschafters. Prüfung (ab 11) oder gleichwertig. | Karte ab 12. Unter 15 ohne Karte mit volljähriger Person, die dort fischen darf. | Ab 12; 1 Tag, 1 oder 2 Wochen. | [§ 15](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023721/LSB40023721.html), [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023722/LSB40023722.html), [§ 18](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004137/LSB40004137.html) · [Modell](AustrianLawLean/SbgFischG/Fischkarte.lean), [Modell 2](AustrianLawLean/SbgFischG/Eignung.lean) |
-| Steiermark | Fischer- oder Gastkarte, dazu schriftliche Erlaubnis. Schriftliche Prüfung oder anderer Nachweis. | Karte ab 14. Unter 14 ohne Karte mit Begleitung und Aufsicht eines berechtigten Fischers. | Nur für bestimmte Gewässer; 4 Wochen. | [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036621/LST40036621.html), [§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40016584/LST40016584.html), [§ 11](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40016585/LST40016585.html) · [Modell](AustrianLawLean/StmkFischG/Fischerkarte.lean) |
-| Tirol | Fischer- oder Gastkarte, dazu Fanglizenz. Prüfung oder anderer Nachweis. | Karte ab 14. Unter 14 mit schriftlicher Zustimmung des Fischereiausübungsberechtigten und Begleitung, die selbst rechtmäßig fischt. | Ab 14, Eignung glaubhaft machen; 14 Tage. | [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050113/LTI40050113.html), [§ 28](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045334/LTI40045334.html), [§ 31](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045337/LTI40045337.html) · [Modell](AustrianLawLean/TirFischG/Fischkarte.lean), [Modell 2](AustrianLawLean/TirFischG/Gastkarte.lean) |
-| Vorarlberg | Keine Landeskarte: Erlaubnis des Bewirtschafters. Länger als zwei Wochen nur mit Fischerausweis (Prüfung). | Unter 7 keine Erlaubnis. | Bis 2 Wochen ohne Ausweis; die Erlaubnis mitführen, ohne Foto auch einen Lichtbildausweis. | [§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045593/LVB40045593.html) · [Modell](AustrianLawLean/VbgFischG/Fischkarte.lean) |
-| Wien | Fischer- oder Gastkarte, dazu Lizenz. Wiener Fischereiprüfung oder gleichwertig. | Karte ab 14. 6 bis 13 mit Gestattung und unter Aufsicht Erwachsener, die fischen dürfen; ohne eigene Lizenz. | 30 Tage, nur für genannte Gewässer. | [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015034/LWI40015034.html), [§ 28a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016219/LWI40016219.html), [§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015036/LWI40015036.html), [§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015037/LWI40015037.html), [§ 55](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008688/LWI40008688.html) · [Modell](AustrianLawLean/WrFischG/Fischkarte.lean), [Modell 2](AustrianLawLean/WrFischG/Aufsicht.lean) |
-
-<!-- SVG:fischen-darf-ich|Entscheidungsbaum: Darf ich hier fischen? -->
-
-## Jagen
 
 Für alle gilt: Jagdkarte oder Gastkarte, **Erlaubnis** dessen, der die Jagd ausüben darf, eine **Jagdhaftpflicht** (oft im
 Verbandsbeitrag) und die **bezahlte Abgabe**; ohne Nachweis gilt die Karte nicht. Mehr zu Waffen: [Übersicht Waffen](waffen.html). Unter 18 dürfen Sie nach dem
@@ -105,15 +79,12 @@ Die Fristen laufen ab dem Tag, an dem Sie den Schaden bemerkt haben. Wer zu spä
 
 Wann welche Tiere nicht gefangen oder erlegt werden dürfen, legen Verordnungen fest, die sich oft ändern. Die Rechtsgrundlagen:
 
-* **Fische:** [Burgenland § 32](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027124/LBG40027124.html), [Kärnten § 34](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40001761/LKT40001761.html), [Niederösterreich § 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015314/LNO40015314.html), [Oberösterreich § 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025092/LOO40025092.html), [Salzburg § 21](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023725/LSB40023725.html), [Steiermark § 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033148/LST40033148.html), [Tirol § 32](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045338/LTI40045338.html), [Vorarlberg § 15](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038847/LVB40038847.html), [Wien § 45](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40013523/LWI40013523.html)
-* **Wild:** [Burgenland § 78](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40021678/LBG40021678.html), [Kärnten § 51](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020199/LKT40020199.html), [Niederösterreich § 73](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40003934/LNO40003934.html), [Oberösterreich § 42](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024766/LOO40024766.html), [Salzburg § 54](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029473/LSB40029473.html), [Steiermark § 49](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036279/LST40036279.html), [Tirol § 36](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049077/LTI40049077.html), [Vorarlberg § 36](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045699/LVB40045699.html), [Wien § 69](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008252/LWI40008252.html)
+[Burgenland § 78](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40021678/LBG40021678.html), [Kärnten § 51](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020199/LKT40020199.html), [Niederösterreich § 73](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40003934/LNO40003934.html), [Oberösterreich § 42](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024766/LOO40024766.html), [Salzburg § 54](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029473/LSB40029473.html), [Steiermark § 49](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036279/LST40036279.html), [Tirol § 36](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049077/LTI40049077.html), [Vorarlberg § 36](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045699/LVB40045699.html), [Wien § 69](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008252/LWI40008252.html)
 
-Geltende Verordnungen, soweit mit einer Suche zu finden: [Kärnten, Fische](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019986/LKT40019986.html), [Salzburg, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB30000223/LSB30000223.html),
-[Steiermark, Wassertiere](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40005557/LST40005557.html), [Wien, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40007061/LWI40007061.html), [Wien, Fische](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40007043/LWI40007043.html).
+Geltende Verordnungen, soweit mit einer Suche zu finden: [Salzburg, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB30000223/LSB30000223.html), [Wien, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40007061/LWI40007061.html).
 
 ## Fragen dazu
 
 * [Jagd auf dem eigenen Grund und Gastkarten](AustrianLawLean/Fragen/JagdGrundstueck.lean)
 * [Jagd in den Bundesländern](AustrianLawLean/Fragen/JagdLaender.lean)
-* [Fischerei in den Bundesländern](AustrianLawLean/Fragen/FischereiLaender.lean)
 * [Wildschaden in Salzburg, Kärnten und Wien](AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean)
