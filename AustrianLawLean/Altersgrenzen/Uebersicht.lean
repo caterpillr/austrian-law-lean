@@ -1,4 +1,5 @@
 import AustrianLawLean.Altersgrenzen
+import AustrianLawLean.ASGG.Laienrichter15
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.WrJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Verbote
@@ -382,6 +383,7 @@ inductive Zeile
   /-- Ende der Freifahrt für Schüler und Lehrlinge (§§ 30g, 30k FLAG 1967). -/
   | freifahrtEnde
   | fischereiausschussWien
+  | laienrichterArbeit
   | familienbeihilfeBehindert
   | waffenbesitzkarte
   | adoption
@@ -413,6 +415,7 @@ inductive Zeile
   | korridor
   | regelpensionMaenner
   | geschworeneEnde
+  | laienrichterArbeitEnde
   | beamteRuhestand
   | fingerabdruckLoeschungAlter
   deriving DecidableEq, Repr
@@ -576,6 +579,7 @@ def alter : Zeile → Nat
   | .familienbeihilfeEnde => 24
   | .freifahrtEnde => 24
   | .fischereiausschussWien => 24
+  | .laienrichterArbeit => 24
   | .familienbeihilfeBehindert => 25
   | .waffenbesitzkarte => 25
   | .adoption => 25
@@ -607,6 +611,7 @@ def alter : Zeile → Nat
   | .abfertigungSelbstkuendigung => 60
   | .regelpensionMaenner => 65
   | .geschworeneEnde => 65
+  | .laienrichterArbeitEnde => 65
   | .beamteRuhestand => 65
   | .mopedOhneEinwilligung => 16
   | .auslandsFuehrerschein => 18
@@ -714,7 +719,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
-  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
+  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -1039,11 +1044,11 @@ def alleZeilen : List Zeile :=
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
-   .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
+   .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieWien, .arbeitslos39,
    .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
-   .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand, .fingerabdruckLoeschungAlter]
+   .korridor, .regelpensionMaenner, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
 theorem alleZeilen_vollstaendig (z : Zeile) : z ∈ alleZeilen := by cases z <;> decide
@@ -1096,10 +1101,10 @@ theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 46 := by decide +ker
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 41 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 30 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 31 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 22 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 23 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1135,7 +1140,7 @@ def thema : Zeile → Thema
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
     .gemeindeWaehlen | .volksbegehren | .wehrpflicht | .waehlbarNR | .landtagWaehlbar | .gemeindeWaehlbar |
-    .geschworene | .bundespraesident | .fischereiausschussWien | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde => .waehlenStaat
+    .geschworene | .bundespraesident | .fischereiausschussWien | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde => .waehlenStaat
   | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .treiberJagd | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .bordellZutritt | .hundGefaehrlich | .waffenKategorieC |
@@ -2068,6 +2073,22 @@ theorem geschworene_ab (g : Datum) (j : Nat) :
       Datum.vollendetAmAnfang g (GSchG.Berufung.jahresbeginn j) (alter .geschworene) ∧
     GSchG.Berufung.hoechstalterErreicht g j =
       Datum.vollendetAmAnfang g (GSchG.Berufung.jahresbeginn j) (alter .geschworeneEnde) := ⟨rfl, rfl⟩
+
+/-- § 24 Z 1 ASGG: Wer als fachkundige Laienrichterin oder Laienrichter gewählt werden kann, hat 24 vollendet, gemessen am Stichtag
+    (ob Wahl oder Amtsbeginn zählt, sagt der Text nicht). -/
+theorem laienrichterArbeit_ab (geb stichtag : Datum) (vorige : ASGG.Laienrichter15.Amtszeit)
+    (h : ASGG.Laienrichter15.alterPasst geb stichtag vorige = true) :
+    Datum.vollendetAmAnfang geb stichtag (alter .laienrichterArbeit) = true := by
+  simp only [ASGG.Laienrichter15.alterPasst, Bool.and_eq_true] at h
+  exact h.1
+
+/-- § 24 Z 1 ASGG: Ab 65 nur, wenn der 65. Geburtstag in der zuletzt abgelaufenen Amtszeit liegt. -/
+theorem laienrichterArbeitEnde_ab (geb stichtag : Datum) (vorige : ASGG.Laienrichter15.Amtszeit)
+    (h : Datum.vollendetAmAnfang geb stichtag (alter .laienrichterArbeitEnde) = true)
+    (hv : (Datum.le vorige.von (Datum.geburtstag geb 65) && Datum.le (Datum.geburtstag geb 65) vorige.bis_) = false) :
+    ASGG.Laienrichter15.alterPasst geb stichtag vorige = false := by
+  have h' : Datum.vollendetAmAnfang geb stichtag 65 = true := h
+  simp [ASGG.Laienrichter15.alterPasst, h', hv]
 
 /-- § 90 Abs 2 StGB: Die ärztliche Sterilisation ist ab 25 mit Einwilligung nicht rechtswidrig. -/
 theorem sterilisation_ab (w : Grundlagen.Wertung.Wertung) (n : Nat) (h : alter .sterilisation ≤ n) :

@@ -456,7 +456,8 @@ THEMA_DATEI = {
     "Rundfunkabgabe": 7,
     "FLAG/BeitragLandwirtschaft": 5, "GSpG/Gluecksspielabgabe": 5, "GSpG/Abgabenschuld": 5, "GSpG/Konzessionsabgabe": 5, "GSpG/Spielbankabgabe": 5,
     "GSpG/Landesabgaben": 5,
-    "ASGG/Zustaendigkeit": 2, "Gerichte/Uebersicht": 7, "Gerichte/Diagramm": 7,
+    "ASGG/Zustaendigkeit": 2, "ASGG/Gerichtsstand5": 2, "ASGG/Wohnsitzausland7": 2, "ASGG/Vereinbarungen9": 2,
+    "ASGG/Senat10": 2, "ASGG/Laienrichter15": 2, "Gerichte/Uebersicht": 7, "Gerichte/Diagramm": 7,
     "tools/gesetzesgruppen": 9,  # das Werkzeug der kleinen Vorschriften (`RIS_ABWEICHUNG_WERKZEUGE`)
 }
 # ABGB: Familien-, Erwachsenenschutz- und Erbrecht (§§ 40 bis 284, 531 bis 824, 1217 bis 1266) gehören zum Thema 1, Gemeinschaft und
@@ -1886,6 +1887,7 @@ FRAGEN_GRUPPE = {
     "SchuelerbeihilfeEinkommen": 2,
     "KKBBGFoerderung": 2,  # AustrianLawLean/Fragen/KKBBGFoerderung.lean (Förderung, Tagesbetreuung in Kärnten)
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
+    "Arbeitsgericht": 2,  # AustrianLawLean/Fragen/Arbeitsgericht.lean (ASGG §§ 7, 9 bis 11a, 24)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
