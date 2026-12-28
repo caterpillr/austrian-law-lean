@@ -69,10 +69,12 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
   Gemeinde muss keinen zweiten Friedhof errichten. § 27 steht in `SbgLBG/Anlagen.lean`.
 * **VwGH 21. 11. 2006, 2003/11/0191** (ECLI:AT:VWGH:2006:2003110191.X00): Kostenersatz in dieser Enteignung (§ 27 in Verbindung
   mit § 44 EisbEG). Nicht modelliert.
+* **VwGH 26. 6. 1997, 95/11/0359** (ECLI:AT:VWGH:1997:1995110359.X01): Ist ein Benutzungsrecht durch Zeitablauf erloschen
+  (§ 32 Abs 1 lit a), »so kann eine neuerliche Verleihung nur durch schriftlichen Bescheid des Bürgermeisters gem § 29 Abs 1 Slbg
+  LeichenbestattungsG iVm § 80 Abs 1 Slbg GdO 1994 (zuvor § 63 Abs 1 Slbg GdO 1976) erfolgen«; die Zahlung für eine weitere Belegfrist
+  und ein Eintrag in der Friedhofskartei genügen nicht. § 29 Abs 1 ist hier nicht modelliert.
 
-Sonst zu den modellierten Bestimmungen keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
-‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu
-diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
+Abfrage am 28. 12. 2026 unter ‚LeichenbestattungsG Slbg 1986‘ (VwGH 7 Rechtssätze zu § 27 und §§ 29 bis 32; LVwG, VfGH, Justiz 0).
 
 ## Nicht modelliert
 

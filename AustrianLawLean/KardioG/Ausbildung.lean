@@ -27,8 +27,7 @@ Modelliert ist die Fassung vom 28. Dezember 2026. § 35 ist eine Übergangsbesti
 
 ## Rechtsprechung
 
-Für § 20 und § 35 nicht gesondert abgefragt (bei § 9 des Gesetzes: 0 Treffer, siehe Berufsberechtigung). Die Modelle sind aus dem
-Wortlaut gebildet.
+Abfragen am 28. 12. 2026 unter ‚KTG‘ und ‚KardiotechnikerG‘ (VwGH, LVwG): 0 Treffer. Die Modelle sind aus dem Wortlaut gebildet.
 
 ## Befunde
 

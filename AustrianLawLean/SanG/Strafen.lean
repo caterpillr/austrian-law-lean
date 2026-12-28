@@ -44,9 +44,11 @@ Inkrafttreten am 1. Juli 2002 (§ 64 Abs 1 SanG); davor gibt sie `none`. Die Bet
 
 ## Rechtsprechung
 
-Keine Entscheidung angeführt. Abfragen am 28. 12. 2026 (`Sanitätergesetz`, Vwgh und Lvwg): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
-Entscheidungen führt. Die Modelle sind aus
-dem Wortlaut gebildet.
+* **LVwG Niederösterreich 16. 11. 2022, LVwG-S-2255/001-2021** (ECLI:AT:LVWGNI:2022:LVwG.S.2255.001.2021, zu § 53 Abs 1): »§ 53 Abs 1
+  Z 2 SanitäterG enthält eine spezifische Sanktionsnorm, welche sowohl einen spezifischen Ausschnitt des Bezeichnungsvorbehaltes als auch
+  den Berufsvorbehalt schützt«. In dem Fall blieb neben Z 2 kein Raum für eine weitere Bestrafung nach Z 1 (Spruchpunkt I aufgehoben).
+  Das Modell rechnet Strafrahmen je Verstoß und nicht das Zusammentreffen mehrerer.
+* Abfragen am 28. 12. 2026 unter ‚SanG‘: VwGH 3 Rechtssätze, LVwG 12 Treffer, Justiz (§ 53) 0.
 
 ## Befunde
 
@@ -58,6 +60,8 @@ dem Wortlaut gebildet.
 
 ## Nicht modelliert
 
+* **Zusammentreffen von Abs 1 Z 1 und Z 2:** ob neben Z 2 noch nach Z 1 bestraft wird (LVwG NÖ LVwG-S-2255/001-2021), ist nicht
+  modelliert.
 * **§ 5 Abs 1 und 3, § 6, § 22 Abs 3, § 23, § 25 Abs 2:** die Pflichten, deren Verletzung nach Z 3 strafbar ist, sind nicht im Modell;
   ein Verstoß wird als Eingabe `anordnungZuwider` geführt.
 * **Die Strafbarkeit des Versuchs** wird im Modell nicht gerechnet; der Wortlaut bestätigt sie für alle Absätze.

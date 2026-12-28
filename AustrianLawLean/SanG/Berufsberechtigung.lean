@@ -28,7 +28,7 @@ Modelliert ist die Fassung vom 28. Dezember 2026. Abruf der Fassung vom 1. Jänn
 modelliert ist. § 15 (`NOR40027456`) hat dieselbe Dokumentnummer wie heute, also unverändert. § 54 Abs 2 (abweichender Stichtag für Übergangsfälle) ist im Modell nicht umgesetzt.
 Das Gesetz trat am 1. Juli 2002 in Kraft (§ 64 Abs 1). Für eine Erlangung davor gibt `toleranzRechtzeitig` `offen`.
 
-**§ 64 Abs 9 Satz 3** (aus der RIS-Gesamtfassung): In die Fristen zur Aufrechterhaltung der Berufs- und Tätigkeitsberechtigungen wird der
+**§ 64 Abs 9 Satz 3** (`NOR40253491`, in Kraft seit 1. Juli 2023): In die Fristen zur Aufrechterhaltung der Berufs- und Tätigkeitsberechtigungen wird der
 Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verlängerung ist nicht berechnet: Bei einer Erlangung bis zum
 21. März 2021 gibt die Funktion nach dem rechnerischen Ende `offen` statt `nein`.
 
@@ -56,9 +56,9 @@ Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verl�
 
 ## Rechtsprechung
 
-Keine Entscheidung angeführt. Abfragen am 28. 12. 2026 (`Sanitätergesetz`, Vwgh und Lvwg): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
-Entscheidungen führt. Die Modelle sind aus
-dem Wortlaut gebildet.
+Keine Entscheidung zu den hier modellierten Bestimmungen angeführt. Die Voraussetzung der Vertrauenswürdigkeit (§ 16) ist nicht
+modelliert. Abfragen am 28. 12. 2026 unter ‚SanG‘: VwGH 3 Rechtssätze, LVwG 12 Treffer, Justiz (§ 53) 0. Die Modelle sind aus dem
+Wortlaut gebildet.
 
 ## Befunde
 

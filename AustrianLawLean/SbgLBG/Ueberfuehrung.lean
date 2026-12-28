@@ -32,8 +32,8 @@ Bedenken; für frühere Tage geben die Funktionen `none`.
 
 ## Rechtsprechung
 
-Keine Entscheidung angeführt. Abfragen der RIS-Rechtssätze (VwGH, LVwG, VfGH, Justiz, 28. Dezember 2026): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
-Entscheidungen führt.
+Abfrage der Rechtssätze unter ‚LeichenbestattungsG Slbg 1986‘ (28. 12. 2026; VwGH 7, alle zu § 27 und §§ 29 bis 32; LVwG, VfGH,
+Justiz 0): keine Entscheidung zu den hier modellierten Bestimmungen.
 
 ## Lesarten
 

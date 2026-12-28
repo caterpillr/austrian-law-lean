@@ -31,7 +31,9 @@ der Wortlaut der Höchstdauern ist also unverändert.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Die Modelle sind aus dem Wortlaut gebildet.
+Abgefragt am 28. 12. 2026 unter ‚SanG‘ (VwGH 3, LVwG 12 Treffer): kein Rechtssatz zu den hier modellierten Ausbildungsbestimmungen.
+LVwG Tirol LVwG-2018/24/1514-1 vom 8. 1. 2019 betrifft die Bewilligung einer Ausbildung (§ 45); sie ist hier nicht ausgewertet. Die
+Modelle sind aus dem Wortlaut gebildet.
 
 ## Befunde
 

@@ -33,9 +33,7 @@ dieselbe Dokumentnummer (`NOR40204897`), also unveränderter Wortlaut des § 9.
 
 ## Rechtsprechung
 
-Keine Entscheidung angeführt. Abfragen am 28. 12. 2026 (`Kardiotechnikergesetz`, Vwgh und Lvwg): 0 Treffer. Die Suche ist noch nicht verlässlich: abgefragt wurde unter dem vollen Gesetzesnamen, nicht unter der Kurzbezeichnung, die das RIS bei
-Entscheidungen führt. Die Modelle sind
-aus dem Wortlaut gebildet.
+Abfragen am 28. 12. 2026 unter ‚KTG‘ und ‚KardiotechnikerG‘ (VwGH, LVwG): 0 Treffer. Die Modelle sind aus dem Wortlaut gebildet.
 
 ## Befunde
 
