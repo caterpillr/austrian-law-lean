@@ -59,7 +59,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §66"` und `"§71"`: je 
 
 * § 65 (Wechselwild ersetzt, wo der Schaden entstand: keine Rechnung), § 67 (Rückgriff gegen den unmittelbar Schuldtragenden),
   § 69 (Bewertungsgrundsätze im Wald), § 70 (Bestellung der Schiedsrichter), § 71 Abs 2 Satz 1 (Verständigung: in
-  `StmkJagdG.Wildschaden`), Abs 3, Abs 4 Satz 2 und 3 (Exekutionstitel, Gebühren des Schiedsrichters).
+  `StmkJagdG.Wildschaden`), Abs 3, Abs 4 Satz 2 und 3 (Exekutionstitel, Gebühren des Schiedsrichters), § 73 Satz 2 (Kosten der einstweiligen
+  Verfügung).
 * Ob dem Schiedsrichter das Einhalten der Frist „nicht zumutbar“ war, ob ein Ausbruch „nachweislich“ ist, ob eine einstweilige
   Verfügung „notwendig“ ist: Wertungen, als Eingaben.
 * Die Fristenunterbrechungen des Jahres 2020 wegen COVID-19: nicht gelesen und nicht gerechnet.
@@ -118,8 +119,8 @@ def werktagNach (samstagFrei : Bool) : Nat → Nat → Datum → Datum
       else werktagNach samstagFrei fuel (n - 1) m
 
 /-- @key 20000850/p66/t1/satz3 Ist die Meldung des Abschusses an den Bezirksjägermeister binnen sieben Werktagen erfolgt? Ob der
-    Samstag ein Werktag ist, lässt das Gesetz offen: `ja` bis zum siebenten Werktag ohne Samstage zu zählen als Arbeitstage
-    (früheres Ende), `nein` nach dem siebenten Werktag ohne Samstage, dazwischen `offen`. -/
+    Samstag ein Werktag ist, sagt das Gesetz nicht: `ja` bis zum siebenten Werktag, wenn der Samstag mitzählt (früheres Ende),
+    `nein` nach dem siebenten Werktag ohne Samstage, dazwischen `offen`. -/
 def abschussMeldungRechtzeitig (abschuss gemeldet : Datum) : Option Wertung :=
   if Datum.lt abschuss beginn66 || Datum.lt gemeldet abschuss then none
   else some <|
