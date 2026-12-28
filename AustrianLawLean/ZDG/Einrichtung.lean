@@ -310,7 +310,7 @@ theorem kuerzung_antiton (s₁ s₂ p : Nat) (h : s₁ ≤ s₂) (hk : unterSieb
 example : unterSiebzigProzent 15 10 = true := kuerzung_antiton 15 20 10 (by decide) (by decide)
 
 /-- Beispiele bei 10 Plätzen: 20 angemeldete Plätze in drei Jahren liegen unter 70 Prozent, 21 nicht; je 6 werden auf 6 gekürzt, 7, 7 und 6
-    (zusammen 20, jedes Jahr höchstens 7) sind kein Fall, weil 7 von 10 genau 70 Prozent sind. -/
+    (zusammen 20) bleiben offen, weil 7 von 10 genau 70 Prozent sind. -/
 example : unterSiebzigProzent 20 10 = true ∧ unterSiebzigProzent 21 10 = false ∧ kuerzungErlaubt 6 6 6 10 ⟨2027, 1, 4⟩ = some .ja ∧
     kuerzungErlaubt 6 6 6 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 6 6 6 10 ⟨2019, 1, 1⟩ = some 6 ∧
     gekuerztAuf 6 6 6 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 6 6 5 10 ⟨2027, 1, 4⟩ = none ∧
