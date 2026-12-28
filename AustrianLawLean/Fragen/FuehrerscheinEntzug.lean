@@ -3,6 +3,7 @@ import AustrianLawLean.FSG.EntziehungAusland30
 import AustrianLawLean.FSG.Fahrpruefung10
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.FSG.Entziehungsdauer26
 
 /-!
 # Fragen: Führerschein entzogen
@@ -64,6 +65,17 @@ theorem frage_deutscher :
     EntziehungAusland30.massnahme ⟨2026, 12, 1⟩ .ja .ja = .entziehung ∧
     EntziehungAusland30.neuerFuehrerschein ⟨2026, 12, 1⟩ true .nein = .antragOesterreichisch ∧
     EntziehungAusland30.neuerFuehrerschein ⟨2026, 12, 1⟩ true .ja = .mitPraktischerPruefung := by
+  decide
+
+/-- **Frage:** Sie haben in Österreich zum ersten Mal den Alkotest verweigert, können aber mit einem Befund beweisen, dass Sie
+    nüchtern waren: Ist der Führerschein weg?
+    **Antwort:** Nein, nach dem Verwaltungsgerichtshof darf dann nicht entzogen werden. Nach dem Wortlaut des Gesetzes allein wären es
+    mindestens sechs Monate. Beim zweiten Mal binnen fünf Jahren hilft der Nachweis nicht. -/
+theorem frage_verweigert_nuechtern :
+    Entziehungsdauer26.entziehungBeiVerweigerung {} {} true = .unzulaessigNachVwGH ∧
+    Entziehungsdauer26.entziehungBeiVerweigerung {} {} false = .entziehung (.mindestens 6) ∧
+    Entziehungsdauer26.entziehungBeiVerweigerung { fruehereDelikteBinnenFuenfJahren := [.abs1] } {} true
+      = .entziehung (.mindestens 12) := by
   decide
 
 end AustrianLawLean.Fragen.FuehrerscheinEntzug

@@ -1,0 +1,26 @@
+digraph "Ich habe ein Vormerkdelikt: Was passiert?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ich habe ein Vormerkdelikt: Was passiert?"; labelloc=t; fontname="Helvetica";
+  "bestraft" [label="Sind Sie wegen des Delikts\nrechtskräftig bestraft?", URL="docs/AustrianLawLean/FSG/Vormerkdelikte30a.html#AustrianLawLean.FSG.Vormerkdelikte30a.eintragung", tooltip="Sind Sie wegen des Delikts rechtskräftig bestraft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277414/NOR40277414.html", fillcolor="#dbe9f7"];
+  "drittes" [label="Waren schon zwei Delikte\nvorgemerkt, und liegt alles\nim Zeitraum?", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Waren schon zwei Delikte vorgemerkt, und liegt alles im Zeitraum?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236370/NOR40236370.html", fillcolor="#f2f2f2"];
+  "bereits" [label="Wurde schon einmal eine Maßnahme\nangeordnet (oder davon abgesehen),\ndie noch zählt?", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Wurde schon einmal eine Maßnahme angeordnet (oder davon abgesehen), die noch zählt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236370/NOR40236370.html", fillcolor="#f2f2f2"];
+  "zweites" [label="Zweites Delikt binnen zwei Jahren\noder zwei Delikte auf einmal?", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Zweites Delikt binnen zwei Jahren oder zwei Delikte auf einmal?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277351/NOR40277351.html", fillcolor="#f2f2f2"];
+  "abstand" [label="Wird dafür eine Nachschulung oder\nbegleitende Maßnahme angeordnet?", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Wird dafür eine Nachschulung oder begleitende Maßnahme angeordnet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277351/NOR40277351.html", fillcolor="#f2f2f2"];
+  "b-noch-nicht" [label="Noch keine Eintragung: Erst nach\nRechtskraft wird vorgemerkt.", URL="docs/AustrianLawLean/FSG/Vormerkdelikte30a.html#AustrianLawLean.FSG.Vormerkdelikte30a.eintragung", tooltip="Noch keine Eintragung: Erst nach Rechtskraft wird vorgemerkt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277414/NOR40277414.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-entziehung" [label="Entziehung droht, dann\nmindestens drei Monate.", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Entziehung droht, dann mindestens drei Monate.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236370/NOR40236370.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-massnahme" [label="Die Behörde ordnet eine\nbesondere Maßnahme an.", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Die Behörde ordnet eine besondere Maßnahme an.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277351/NOR40277351.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-abstand" [label="Keine zusätzliche besondere\nMaßnahme. Das zählt wie eine.", URL="docs/AustrianLawLean/FSG/Vormerksystem.html#AustrianLawLean.FSG.Vormerksystem.folge", tooltip="Keine zusätzliche besondere Maßnahme. Das zählt wie eine.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277351/NOR40277351.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nur" [label="Nur die Vormerkung im\nFührerscheinregister.", URL="docs/AustrianLawLean/FSG/Vormerkdelikte30a.html#AustrianLawLean.FSG.Vormerkdelikte30a.eintragung", tooltip="Nur die Vormerkung im Führerscheinregister.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277414/NOR40277414.html", fillcolor="#d0d0d0", peripheries=2];
+  "bestraft" -> "drittes" [label="ja"];
+  "bestraft" -> "b-noch-nicht" [label="nein"];
+  "drittes" -> "b-entziehung" [label="ja"];
+  "drittes" -> "bereits" [label="nein"];
+  "bereits" -> "b-entziehung" [label="ja"];
+  "bereits" -> "zweites" [label="nein"];
+  "zweites" -> "abstand" [label="ja"];
+  "zweites" -> "b-nur" [label="nein"];
+  "abstand" -> "b-abstand" [label="ja"];
+  "abstand" -> "b-massnahme" [label="nein"];
+}

@@ -57,6 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Wie aus der gesetzlichen Dauer des § 26 die ausgesprochene Dauer wird (VwGH Ra 2025/11/0054,
   `ECLI:AT:VWGH:2026:RA2025110054.L01`, und Ra 2025/11/0097, `ECLI:AT:VWGH:2026:RA2025110097.L02`),
   steht in `FSG/Entziehung.lean`.
+* Verweigerung der Untersuchung, Entziehung erst nach Rechtskraft, Fristen nach Tattagen:
+  `FSG/Entziehungsdauer26.lean`.
 
 ## Befunde
 
@@ -252,7 +254,9 @@ inductive Sanktion where
   | nachParagraf37
   deriving DecidableEq, Repr
 
-/-- Strafrahmen nach § 99 Abs 1, 1a, 1b StVO und § 37a FSG. -/
+/-- Strafrahmen nach § 99 Abs 1, 1a, 1b StVO und § 37a FSG.
+@key 10012723/p37a/t1/satz1
+@nicht-modelliert 10012723/p37a/t1/satz2: Strafbemessung nach Grad und Häufigkeit, eine Wertung der Behörde. -/
 def sanktion (l : Lenker) (m : Messung) : Sanktion :=
   match stufe l m with
   | .stvo99Abs1 => .geldstrafe ⟨1600, 5900⟩
@@ -346,9 +350,10 @@ def Stufe.delikt? : Stufe → Option Delikt
 
 /-- Vorgeschichte des Lenkers. -/
 structure Vorgeschichte where
-  /-- Letztes Delikt nach § 99 Abs 1 bis 1b StVO, sofern es höchstens fünf Jahre zurückliegt
-      (§ 26 Abs 2 „innerhalb von fünf Jahren“, Abs 5); `none`, wenn es keines gibt. -/
-  letztesDeliktBinnenFuenfJahren : Option Delikt := none
+  /-- Alle früheren Delikte nach § 99 Abs 1 bis 1b StVO, die innerhalb von fünf Jahren vor der neuen
+      Tat begangen wurden (§ 26 Abs 2 „innerhalb von fünf Jahren“, Abs 5); leer, wenn es keine gibt.
+      Welche das sind, rechnet `FSG.Entziehungsdauer26` aus den Tattagen. -/
+  fruehereDelikteBinnenFuenfJahren : List Delikt := []
   /-- § 26 Abs 1: Zuvor wurde eine andere Übertretung nach § 7 Abs 3 Z 1 und 2 FSG begangen. Der
       Wortlaut nennt keine Frist, daher ein eigener Parameter. -/
   fruehereUebertretungZ1oderZ2 : Bool := false
@@ -373,33 +378,61 @@ structure Begleitumstaende where
 def mitAbs2a (b : Begleitumstaende) (n : Nat) : EntziehungsDauer :=
   if b.auchZ3 && b.z3Erstmalig then .mindestens (max n 6) else .mindestens n
 
-/-- Gesetzliche Entziehungsdauer nach § 26 Abs 1, 2, 2a und 5 FSG für ein Alkoholdelikt. -/
+/-- Abs 2a in den Fällen, für die § 26 Abs 1 nichts anordnet: Bei erstmaliger Z-3-Übertretung gelten
+    auch dort mindestens sechs Monate. -/
+def nurAbs2a (b : Begleitumstaende) : EntziehungsDauer :=
+  if b.auchZ3 && b.z3Erstmalig then .mindestens 6 else .nichtIn26Geregelt
+
+/-- Gesetzliche Entziehungsdauer nach § 26 Abs 1, 2, 2a und 5 FSG für ein Alkoholdelikt, begangen
+    beim Lenken oder Inbetriebnehmen eines **Kraftfahrzeugs** (für andere Fahrzeuge siehe
+    `entziehungsdauerNachStufe`). Liegen mehrere Vortaten vor, gilt die längste Mindestdauer, die eine
+    von ihnen auslöst. `.abs1` steht auch für die Verweigerung (§ 99 Abs 1 lit b und c StVO).
+@key 10012723/p26/abs1/satz1
+@key 10012723/p26/abs1/satz2
+@key 10012723/p26/abs1/z1
+@key 10012723/p26/abs1/z2
+@key 10012723/p26/abs1/s1/satz1
+@key 10012723/p26/abs1/s1/satz2
+@key 10012723/p26/abs2/satz1
+@key 10012723/p26/abs2/z1
+@key 10012723/p26/abs2/z2
+@key 10012723/p26/abs2/z3
+@key 10012723/p26/abs2/z4
+@key 10012723/p26/abs2/z5
+@key 10012723/p26/abs2/z6
+@key 10012723/p26/abs2/z7/satz1
+@key 10012723/p26/abs2a/satz1 -/
 def entziehungsdauer (jetzt : Delikt) (v : Vorgeschichte) (b : Begleitumstaende) :
     EntziehungsDauer :=
-  match jetzt, v.letztesDeliktBinnenFuenfJahren with
-  -- Abs 2 Z 1: erstmalig Abs 1 (eine Vortat nach Abs 1b ist nicht „der gleichen Art“)
-  | .abs1, none => mitAbs2a b 6
-  | .abs1, some .abs1b => mitAbs2a b 6
-  -- Abs 2 Z 2 und Z 5
-  | .abs1, some .abs1 => mitAbs2a b 12
-  | .abs1, some .abs1a => mitAbs2a b 10
-  -- Abs 2 Z 4: erstmalig Abs 1a
-  | .abs1a, none => mitAbs2a b 4
-  | .abs1a, some .abs1b => mitAbs2a b 4
-  -- Abs 2 Z 3 und Z 6
-  | .abs1a, some .abs1 => mitAbs2a b 8
-  | .abs1a, some .abs1a => mitAbs2a b 8
-  -- Abs 2 Z 3 und Z 7
-  | .abs1b, some .abs1 => mitAbs2a b 8
-  | .abs1b, some .abs1a => mitAbs2a b 6
-  -- Abs 1b nach Abs 1b binnen fünf Jahren: in § 26 nicht geregelt
-  | .abs1b, some .abs1b => .nichtIn26Geregelt
-  -- Abs 1: erstmalig Abs 1b
-  | .abs1b, none =>
-    if b.lenkerKlasseCoderD || v.fruehereUebertretungZ1oderZ2 then .nichtIn26Geregelt
+  let frueher1 := v.fruehereDelikteBinnenFuenfJahren.contains .abs1
+  let frueher1a := v.fruehereDelikteBinnenFuenfJahren.contains .abs1a
+  let frueher1b := v.fruehereDelikteBinnenFuenfJahren.contains .abs1b
+  match jetzt with
+  -- Abs 2 Z 1, Z 2 und Z 5 (eine Vortat nach Abs 1b ist nicht „der gleichen Art“)
+  | .abs1 => mitAbs2a b (if frueher1 then 12 else if frueher1a then 10 else 6)
+  -- Abs 2 Z 3, Z 4 und Z 6
+  | .abs1a => mitAbs2a b (if frueher1 || frueher1a then 8 else 4)
+  | .abs1b =>
+    -- Abs 2 Z 3 und Z 7
+    if frueher1 then mitAbs2a b 8
+    else if frueher1a then mitAbs2a b 6
+    -- Abs 1b nach Abs 1b binnen fünf Jahren: in § 26 nur über Abs 2a geregelt
+    else if frueher1b then nurAbs2a b
+    -- Abs 1: erstmalig Abs 1b
+    else if b.lenkerKlasseCoderD || v.fruehereUebertretungZ1oderZ2 then nurAbs2a b
     else if b.auchZ3 then .mindestens 6
     else if b.auchZ4bisZ6 || b.unfallVerschuldet then .mindestens 3
     else .fix 1
+
+/-- § 26 Abs 1 und 2 gelten nur „beim Lenken oder Inbetriebnehmen eines Kraftfahrzeuges“: Aus
+    Fahrzeugart und Messwert gerechnet. Für ein anderes Fahrzeug (etwa ein Fahrrad) und ohne Delikt
+    nach § 99 Abs 1 bis 1b StVO regelt § 26 keine Dauer; ob die Verkehrszuverlässigkeit sonst
+    wegfällt (§ 7 FSG), sagt das Ergebnis nicht. -/
+def entziehungsdauerNachStufe (l : Lenker) (m : Messung) (v : Vorgeschichte)
+    (b : Begleitumstaende) : EntziehungsDauer :=
+  match (stufe l m).delikt? with
+  | some d => if l.fahrzeug = .kraftfahrzeug then entziehungsdauer d v b else .nichtIn26Geregelt
+  | none => .nichtIn26Geregelt
 
 /-- Beispiele: erstmalig 0,9 ‰ ohne Begleitumstände ein Monat fix; erstmalig 1,7 ‰ mindestens sechs
     Monate; 1,7 ‰ zum zweiten Mal binnen fünf Jahren mindestens zwölf Monate; als Lkw-Lenker
@@ -407,27 +440,65 @@ def entziehungsdauer (jetzt : Delikt) (v : Vorgeschichte) (b : Begleitumstaende)
 example :
     entziehungsdauer .abs1b {} {} = .fix 1 ∧
     entziehungsdauer .abs1 {} {} = .mindestens 6 ∧
-    entziehungsdauer .abs1 { letztesDeliktBinnenFuenfJahren := some .abs1 } {} = .mindestens 12 ∧
+    entziehungsdauer .abs1 { fruehereDelikteBinnenFuenfJahren := [.abs1] } {} = .mindestens 12 ∧
     entziehungsdauer .abs1b {} { lenkerKlasseCoderD := true } = .nichtIn26Geregelt ∧
     entziehungsdauer .abs1b {} { unfallVerschuldet := true } = .mindestens 3 ∧
     entziehungsdauer .abs1a {} { auchZ3 := true } = .mindestens 6 := by
   decide
 
-/-- Befund: Eine Vortat nach § 99 Abs 1 bis 1b StVO binnen fünf Jahren macht die Mindestdauer der
+/-- Eine ältere Vortat zählt auch dann, wenn danach noch ein leichteres Delikt begangen wurde: nach
+    1,6 ‰ und 0,8 ‰ sind es beim neuerlichen 0,8 ‰ mindestens acht Monate (Z 3), beim neuerlichen
+    1,2 ‰ ebenfalls. -/
+theorem fsg_aeltere_vortat_zaehlt :
+    entziehungsdauer .abs1b { fruehereDelikteBinnenFuenfJahren := [.abs1, .abs1b] } {}
+      = .mindestens 8 ∧
+    entziehungsdauer .abs1a { fruehereDelikteBinnenFuenfJahren := [.abs1b, .abs1] } {}
+      = .mindestens 8 := by decide
+
+/-- § 26 Abs 2 Z 1 bis 7 als Tabelle: ohne Vortat und nach je einer Vortat nach Abs 1, Abs 1a und Abs 1b.
+    Dazu § 26 Abs 1 Schlussteil: Kommt eine Übertretung nach § 7 Abs 3 Z 3 dazu, sind es auch dann sechs
+    Monate, wenn sie nicht erstmalig ist. -/
+theorem fsg_dauer_tabelle :
+    ([[], [.abs1], [.abs1a], [.abs1b]].map fun v : List Delikt =>
+      [Delikt.abs1, .abs1a, .abs1b].map fun d =>
+        entziehungsdauer d { fruehereDelikteBinnenFuenfJahren := v } {}) =
+    [[.mindestens 6, .mindestens 4, .fix 1],
+     [.mindestens 12, .mindestens 8, .mindestens 8],
+     [.mindestens 10, .mindestens 8, .mindestens 6],
+     [.mindestens 6, .mindestens 4, .nichtIn26Geregelt]] ∧
+    entziehungsdauer .abs1b {} { auchZ3 := true, z3Erstmalig := false } = .mindestens 6 := by decide
+
+/-- § 26 Abs 2a gilt auch, wenn § 26 Abs 1 nicht greift: Lenker der Klasse C oder D, frühere
+    Übertretung oder ein zweites Delikt nach § 99 Abs 1b. -/
+theorem fsg_abs2a_ohne_abs1 :
+    entziehungsdauer .abs1b {} { lenkerKlasseCoderD := true, auchZ3 := true } = .mindestens 6 ∧
+    entziehungsdauer .abs1b { fruehereDelikteBinnenFuenfJahren := [.abs1b] } { auchZ3 := true }
+      = .mindestens 6 := by decide
+
+/-- Wer mit 1,7 ‰ Rad fährt, fällt nicht unter § 26 Abs 2; dieselbe Fahrt mit dem Auto schon. -/
+theorem fsg_entziehung_nur_kraftfahrzeug :
+    entziehungsdauerNachStufe { fahrzeug := .sonstigesFahrzeug } (.blut 170) {} {}
+      = .nichtIn26Geregelt ∧
+    entziehungsdauerNachStufe {} (.blut 170) {} {} = .mindestens 6 := by decide
+
+/-- Befund: Vortaten nach § 99 Abs 1 bis 1b StVO binnen fünf Jahren machen die Mindestdauer der
     Entziehung für dieselbe neue Tat und dieselben Begleitumstände nie kürzer als beim ersten Mal,
     soweit beide Fälle in § 26 FSG geregelt sind. -/
-theorem wiederholung_nie_kuerzer (jetzt vor : Delikt) (fr : Bool) (b : Begleitumstaende)
-    (m₀ m : Nat)
-    (h₀ : (entziehungsdauer jetzt
-      { letztesDeliktBinnenFuenfJahren := none, fruehereUebertretungZ1oderZ2 := fr } b).untergrenze
-      = some m₀)
+theorem wiederholung_nie_kuerzer (jetzt : Delikt) (vor : List Delikt) (fr : Bool)
+    (b : Begleitumstaende) (m₀ m : Nat)
+    (h₀ : (entziehungsdauer jetzt { fruehereUebertretungZ1oderZ2 := fr } b).untergrenze = some m₀)
     (h : (entziehungsdauer jetzt
-      { letztesDeliktBinnenFuenfJahren := some vor, fruehereUebertretungZ1oderZ2 := fr } b).untergrenze
+      { fruehereDelikteBinnenFuenfJahren := vor, fruehereUebertretungZ1oderZ2 := fr } b).untergrenze
       = some m) :
     m₀ ≤ m := by
+  unfold entziehungsdauer at h₀ h
+  simp only [List.contains_nil] at h₀
+  generalize vor.contains Delikt.abs1 = x at h
+  generalize vor.contains Delikt.abs1a = y at h
+  generalize vor.contains Delikt.abs1b = z at h
   obtain ⟨c, z4, u, z3, z3e⟩ := b
-  cases jetzt <;> cases vor <;> cases c <;> cases z4 <;> cases u <;> cases z3 <;> cases z3e <;>
-    cases fr <;>
-    simp_all [entziehungsdauer, mitAbs2a, EntziehungsDauer.untergrenze] <;> omega
+  cases jetzt <;> cases x <;> cases y <;> cases z <;> cases c <;> cases z4 <;> cases u <;>
+    cases z3 <;> cases z3e <;> cases fr <;>
+    simp_all [mitAbs2a, nurAbs2a, EntziehungsDauer.untergrenze] <;> omega
 
 end AustrianLawLean.StVO.Alkohol

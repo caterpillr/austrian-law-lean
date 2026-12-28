@@ -163,7 +163,9 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffe
 /-! ## Fristen: Verschiebung und § 41b (Frühjahr 2020) -/
 
 /-- § 41b FSG: Kann eine Frist mit dem Beginn `beginn` und dem rechnerischen Ende `ende` gehemmt gewesen und am Tag `tag` deshalb noch offen sein? Die Frist endet nach dem 13. 3. 2020, begann bis zum 31. 5. 2020, und `tag` liegt höchstens
-    83 Tage nach dem Ende: 79 Tage vom 14. 3. bis zum 31. 5. 2020 und vier für einen freien letzten Tag. **Annahme**: keine Verordnung nach § 41b Abs 2 (siehe Kopf). -/
+    83 Tage nach dem Ende: 79 Tage vom 14. 3. bis zum 31. 5. 2020 und vier für einen freien letzten Tag. **Annahme**: keine Verordnung nach § 41b Abs 2 (siehe Kopf).
+@key 10012723/p41b/abs1/satz1
+@key 10012723/p41b/abs1/satz2 -/
 def hemmung41bMoeglich (beginn ende tag : Datum) : Bool :=
   Datum.lt ⟨2020, 3, 13⟩ ende && Datum.le beginn ⟨2020, 5, 31⟩ && Datum.le tag (Datum.plusTage ende 83)
 

@@ -95,7 +95,8 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 /-! ## Dauer (Abs 1 und 2, § 41 Abs 12) -/
 
 /-- § 41 Abs 12: Ist die Lenkberechtigung vor dem 1. Juli 2017 erteilt, gelten § 4 Abs 1 und 2 in der alten Fassung (zwei Jahre), sonst drei Jahre.
-    * @key 10012723/p4/abs1/satz1 -/
+    * @key 10012723/p4/abs1/satz1
+@key 10012723/p41/abs12 -/
 def dauerJahre (erteilt : Datum) : Nat := if erteilt.lt ⟨2017, 7, 1⟩ then 2 else 3
 
 /-- § 4 Abs 1: Löst die Erteilung eine Probezeit aus? Nicht bei den Klassen AM und F und nicht, wenn die Person schon vorher eine in- oder ausländische Lenkberechtigung für eine andere Klasse als
