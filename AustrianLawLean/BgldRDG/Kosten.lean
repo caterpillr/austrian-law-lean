@@ -49,14 +49,11 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 13 Bgld. RettungsG 2024
 * **Das Recht der Organisationen auf Ersatz** (§ 13 Satz 1, „berührt nicht deren Recht … zu verlangen“): Das Gesetz gibt der
   Organisation das Recht, Kosten zu verlangen; das Modell sagt nur, wer nach Satz 2 zu tragen hat, nicht, ob und in welcher Höhe
   die Organisation fordert.
-* **Entschädigung und Frist nach § 16 Abs 3 bis 5**: Für beigestellte Sachen, das Betreten von Grund und Baulichkeiten verlangt das
-  Gesetz eine angemessene Entschädigung; der Anspruch gegenüber der Gemeinde ist bei sonstigem Verlust binnen vier Wochen schriftlich
-  geltend zu machen. Das ist keine Kostenregel im Sinn des § 13 und ist nicht modelliert.
+* Entschädigung und Frist nach § 16 Abs 3 bis 5 (keine Kostenregel im Sinn des § 13): `BgldRDG.Pflichten`.
 * Die Bereitstellung bei Veranstaltungen ‚auf Kosten des Veranstalters‘ (§ 3 Abs 1 Z 3); wo sie greift, ist sie als besondere
   Regelung einzugeben (`besondereRegelung`).
-* Die Pflicht der Rettungsorganisationen selbst und die Hilfeleistungspflicht (§§ 15, 16 Abs 1 und 2).
-* Der Rettungsbeitrag nach § 12 (jährlicher Beitrag von Gemeinden und Land an die Rettungsorganisationen, Höhe durch Verordnung der
-  Landesregierung). Er ist kein Einzelkostenersatz, sondern eine Finanzierung.
+* Die Pflichten der Rettungsorganisationen (§§ 3 bis 7: `BgldRDG.Anerkennung`, `BgldRDG.Vertraege`), die Hilfeleistungspflicht
+  (§§ 15, 16: `BgldRDG.Pflichten`) und der Rettungsbeitrag (§ 12, eine Finanzierung: `BgldRDG.Beitrag`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

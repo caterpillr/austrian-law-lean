@@ -44,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiNOe/Betrieb.lean"
+        "AustrianLawLean/TaxiNOe/Betrieb.lean",
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
       ]
     },
     {
@@ -72,7 +73,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiNOe/Betrieb.lean"
+        "AustrianLawLean/TaxiNOe/Betrieb.lean",
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
       ]
     },
     {
@@ -86,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiNOe/Betrieb.lean"
+        "AustrianLawLean/TaxiNOe/Betrieb.lean",
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
       ]
     },
     {
@@ -114,7 +117,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiNOe/Betrieb.lean"
+        "AustrianLawLean/TaxiNOe/Betrieb.lean",
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NoeTaxiBO",
+      "gesetzesnummer": "20000642",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40060565",
+      "hash": "sha256:6eec2ea62bab6cb8dbcf21b2d6c292d7b7613a899e339a42a2fac6c357d48feb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NoeTaxiBO",
+      "gesetzesnummer": "20000642",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40005551",
+      "hash": "sha256:6db77f4e0acf9d01b2bb5a73152b176480a19ef5e8c5f7e200a202126f5713eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NoeTaxiBO",
+      "gesetzesnummer": "20000642",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40005552",
+      "hash": "sha256:f84476ba26f0fbb566b5abdf1b95997029dac40a99ae81e5a3e91460f74976e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NoeTaxiBO",
+      "gesetzesnummer": "20000642",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40060581",
+      "hash": "sha256:fce45ae8f95af634008eaf36d3dae1a7afdb055a512ecafccaa8fb326dadcece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiNOe/Fahrdienst.lean"
       ]
     }
   ]
