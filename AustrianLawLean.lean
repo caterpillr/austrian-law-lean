@@ -2690,6 +2690,7 @@ import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
+import AustrianLawLean.Fragen.UebergangArbeitslosigkeitPension
 import AustrianLawLean.Fragen.Umgruendung
 import AustrianLawLean.Fragen.UmlaufvermoegenAllaussagen
 import AustrianLawLean.Fragen.Umweltinformation
@@ -5580,6 +5581,8 @@ import AustrianLawLean.StVStGermain.Volksschule
 import AustrianLawLean.StVWien.Minderheitenrechte
 import AustrianLawLean.StWUG.Wohnunterstuetzung
 import AustrianLawLean.StWUGDVO.Verordnung
+import AustrianLawLean.SUG.Anspruch
+import AustrianLawLean.SUG.Leistung
 import AustrianLawLean.SVG.Schriftform
 import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
@@ -5819,6 +5822,7 @@ import AustrianLawLean.UbG.Ueberpruefung
 import AustrianLawLean.UbG.Verfahren
 import AustrianLawLean.UbG.Vertretung
 import AustrianLawLean.UbG.Voraussetzungen
+import AustrianLawLean.UeberbrG.Anspruch
 import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
 import AustrianLawLean.UG.Pruefungen
