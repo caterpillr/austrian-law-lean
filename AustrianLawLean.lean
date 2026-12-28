@@ -2218,6 +2218,7 @@ import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Jagdpacht
+import AustrianLawLean.Fragen.JagdpachtSalzburg
 import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
@@ -4394,8 +4395,12 @@ import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Abschuss
 import AustrianLawLean.SbgJagdG.Grund
+import AustrianLawLean.SbgJagdG.Jagdgebiet
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgJagdG.Pachtende
+import AustrianLawLean.SbgJagdG.Paechter
 import AustrianLawLean.SbgJagdG.Verbote
+import AustrianLawLean.SbgJagdG.Verpachtung
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
