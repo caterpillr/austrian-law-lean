@@ -18,7 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- **Frage:** Sie sind 17 und Ihre Eltern sind einverstanden. Kann Sie eine steirische Gemeinde 2027 ohne Weiteres als
 Vertragsbedienstete aufnehmen?
 **Antwort:** Nein. Vorausgesetzt ist das vollendete 18. Lebensjahr. Die Zustimmung der Eltern zählt nur, wenn der Gemeinderat in
-einem besonders begründeten Ausnahmefall vom Alter Nachsicht erteilt. -/
+einem besonders begründeten Ausnahmefall vom Alter Nachsicht erteilt. So liest das Modell § 2 Abs 1 lit b und c; nach einer
+anderen Lesart genügt die Zustimmung. -/
 theorem frage_siebzehn :
     Aufnahme.darfAufgenommenWerden
       { Aufnahme.muster with geburt := ⟨2010, 3, 1⟩, zustimmungVertreter := true } ⟨2027, 9, 1⟩ = some .nein := by decide
@@ -57,8 +58,8 @@ dienstliche Gründe entgegen. Steht die Dienstbefreiung trotzdem zu?
 theorem frage_kur_gruende :
     Befreiung.kurBefreiung ⟨2027, 1, 4⟩ true .kneipp true true .ja = some .nein := by decide
 
-/-- **Frage:** Sie haben Ihren Dienst in einer steirischen Gemeinde zum vereinbarten Tag nicht angetreten und sich nicht
-gerechtfertigt. Gilt Ihr Dienstvertrag noch?
+/-- **Frage:** Sie haben Ihren Dienst in einer steirischen Gemeinde zum vereinbarten Tag nicht angetreten und sich auch in den
+zwei Wochen danach nicht gerechtfertigt. Gilt Ihr Dienstvertrag noch?
 **Antwort:** Nein, er tritt außer Kraft. -/
 theorem frage_dienstantritt (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fristkalender) (d : Grundlagen.Datum) :
     Aufnahme.vertragAusserKraft r k true d none .ja = .ja := rfl

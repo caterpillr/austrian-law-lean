@@ -111,3 +111,9 @@ Die Korrekturen wurden mit Build und Prüfskripten kontrolliert; eine weitere Ge
 | 4.5, 4.6 | Annahmen in den Docstrings |
 | 4.7 | Nicht geändert: Unionsrecht bleibt ungeprüft, so im Kopf genannt |
 | 4.8 | Prüfblatt berichtigt |
+
+## Schlussdurchsicht
+
+Ein weiterer KI-Agent hat nach diesen Korrekturen die Definitionen Satz für Satz mit dem gespeicherten Gesetzestext verglichen. Dabei kam
+dazu: Die Gegenlesart zu § 2 Abs 1 lit b und c ist gerechnet (`darfNachGegenlesart`, `minderjaehrige_lesarten_verschieden`), Frage und
+Befund nennen sie; `frage_dienstantritt` setzt den Ablauf der zwei Wochen des § 7 Abs 2 voraus.

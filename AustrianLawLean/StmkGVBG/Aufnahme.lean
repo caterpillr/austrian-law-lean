@@ -59,7 +59,7 @@ nennt § 43 keine spätere Änderung oder ein früheres Datum (§ 4a: 1. Jänner
 * **18. Lebensjahr:** ab Beginn des Geburtstags (§§ 902 und 903 ABGB); nach einem Geburtstag am 29. Februar im Gemeinjahr am
   28. Februar.
 * **§ 2 Abs 1 lit b und c:** Das Modell verlangt das Alter neben der Zustimmung. Die Gegenlesart versteht lit c Satz 2 als
-  Ausnahme auch von lit b.
+  Ausnahme auch von lit b (`darfNachGegenlesart`; der Unterschied: `minderjaehrige_lesarten_verschieden`).
 * **§ 3 Abs 2:** Der Relativsatz ‚die nach Abs. 1 die Aufnahme ausschließen‘ gehört nach dem Satzbau nur zu den verschwiegenen
   Umständen; die Erschleichung mit ungültigen Dokumenten führt ohne weiteres zur Entlassung. Die Gegenlesart verlangt auch dort
   einen Grund nach Abs 1.
@@ -77,7 +77,7 @@ den hier modellierten Paragraphen), VwGH und VfGH keine. Wortsuchen und das Land
 
 ## Befunde
 
-* **Minderjährige (`minderjaehrige_nur_mit_nachsicht`):** Die Klausel über die Zustimmung des gesetzlichen Vertreters wirkt nur,
+* **Minderjährige (`minderjaehrige_nur_mit_nachsicht`, Lesart):** Die Klausel über die Zustimmung des gesetzlichen Vertreters wirkt nur,
   wenn der Gemeinderat vom Mindestalter Nachsicht erteilt hat, weil lit b das vollendete 18. Lebensjahr verlangt.
 * **Dienstprüfung (`keine_dritte_wiederholung`):** Nach zwei Wiederholungen ist bei einem Antreten ab dem 14. Oktober 2020 keine weitere zulässig.
 
@@ -173,7 +173,7 @@ structure Bewerbung where
   dienstpostenFrei : Bool
 
 /-- § 2 Abs 1 und 2, § 5 Abs 1 letzter Satz: Darf die Person am `tag` aufgenommen werden? Feststehende Mängel gehen offenen Fragen vor. `none` vor dem
-14. Oktober 2020.
+14. Oktober 2020. **Lesart:** Das Alter (lit b) gilt neben der Zustimmung (lit c); siehe `darfNachGegenlesart`.
 
 @key 20001642/p2/abs1
 @key 20001642/p2/abs2 -/
@@ -199,6 +199,11 @@ theorem minderjaehrige_nur_mit_nachsicht (b : Bewerbung) (tag : Datum) (ht : tag
   simp [darfAufgenommenWerden, ht, hn, ha, h, Wertung.ofBool]
 
 /-! ## Strafregister (§ 2 Abs 1a) -/
+
+/-- Gegenlesart zu § 2 Abs 1 lit b und c: Die Zustimmung des gesetzlichen Vertreters ersetzt bei Minderjährigen auch das
+vollendete 18. Lebensjahr. Das Modell folgt ihr nicht. -/
+def darfNachGegenlesart (b : Bewerbung) (tag : Datum) : Option Wertung :=
+  darfAufgenommenWerden { b with nachsichtAlter := b.nachsichtAlter || b.zustimmungVertreter } tag
 
 /-- § 2 Abs 1a: Ist die Auskunft beim Vorlegen nicht älter als ein Monat?
 
@@ -321,7 +326,7 @@ def fristgerecht (r : Fristende.Regel) (k : Fristende.Fristkalender) (ende handl
 
 /-- § 7 Abs 2: Tritt der Dienstvertrag wegen Verzugs außer Kraft? `verzug`: Der Dienst wurde nicht am vereinbarten Tag
 (oder in der Frist) angetreten; ohne Verzug `nein`. `vorgesehen`: der vereinbarte Tag des Dienstantritts oder der
-letzte Tag der vorgesehenen Frist; `gerechtfertigt`: Tag der Rechtfertigung, `none` ohne eine.
+letzte Tag der vorgesehenen Frist; `gerechtfertigt`: Tag der Rechtfertigung, `none`, wenn die Frist ohne eine abgelaufen ist.
 
 @key 20001642/p7/abs2 -/
 def vertragAusserKraft (r : Fristende.Regel) (k : Fristende.Fristkalender) (verzug : Bool) (vorgesehen : Datum)
@@ -387,6 +392,11 @@ def muster : Bewerbung :=
   { staat := .oesterreich, hoheitlich := true, nachsichtStaat := false, nachsichtAlter := false, geburt := ⟨2000, 5, 1⟩,
     handlungsfaehig := .ja, zustimmungVertreter := false, eignung := .ja, vorleben := .ja, ausschliessung := .nein,
     hindernis := .nein, dienstpostenFrei := true }
+
+/-- Mit 17 und mit Zustimmung, aber ohne Nachsicht: nach dem Modell nein, nach der Gegenlesart ja. -/
+theorem minderjaehrige_lesarten_verschieden :
+    darfAufgenommenWerden { muster with geburt := ⟨2010, 1, 1⟩, zustimmungVertreter := true } ⟨2027, 1, 4⟩ = some .nein ∧
+    darfNachGegenlesart { muster with geburt := ⟨2010, 1, 1⟩, zustimmungVertreter := true } ⟨2027, 1, 4⟩ = some .ja := by decide
 
 example : darfAufgenommenWerden muster ⟨2027, 1, 4⟩ = some .ja := by decide
 example : darfAufgenommenWerden { muster with dienstpostenFrei := false } ⟨2027, 1, 4⟩ = some .nein := by decide
