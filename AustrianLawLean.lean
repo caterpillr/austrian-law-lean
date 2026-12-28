@@ -2653,6 +2653,7 @@ import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
 import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.TanzschulenAusbau
+import AustrianLawLean.Fragen.TanzschulenVertiefung
 import AustrianLawLean.Fragen.Taxi
 import AustrianLawLean.Fragen.TaxiFahrdienst
 import AustrianLawLean.Fragen.Teilzeitnutzung
@@ -4505,6 +4506,7 @@ import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.OoeStrG.Enteignung
 import AustrianLawLean.OoeStrG.Pflichten
 import AustrianLawLean.OoeStrG.Strafen
+import AustrianLawLean.OoeTanzG.Befugnis
 import AustrianLawLean.OoeTanzG.Betrieb
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeTourismusG.Campieren
@@ -5224,8 +5226,10 @@ import AustrianLawLean.StmkStrG.Enteignung
 import AustrianLawLean.StmkStrG.Kosten
 import AustrianLawLean.StmkStrG.Pflichten
 import AustrianLawLean.StmkStrG.Strafen
+import AustrianLawLean.StmkTanzG.Anerkennung
 import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung
+import AustrianLawLean.StmkTanzG.Fortbetrieb
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVAG.Betrieb
 import AustrianLawLean.StmkVAG.Geltung
@@ -6634,8 +6638,10 @@ import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
+import AustrianLawLean.WrTanzG.Anerkennung
 import AustrianLawLean.WrTanzG.Betrieb
 import AustrianLawLean.WrTanzG.Bewilligung
+import AustrianLawLean.WrTanzG.Erloeschen
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.HundefuehrscheinFristen
 import AustrianLawLean.WrTHG.Leinenpflicht
