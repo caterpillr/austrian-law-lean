@@ -127,9 +127,8 @@ theorem gliederung_heute_bao : gliederung .heute .bao57abs4 = [1, 2, 3] := by
 theorem verweis_teilweise_leer (z : Ziel) : TeilweiseLeer besteht z :=
   ⟨⟨.heute, (verweis_alt_ja_heute_nein z).2⟩, ⟨.alt, (verweis_alt_ja_heute_nein z).1⟩⟩
 
-/-- Die §§ 49 bis 61 sind für Lohnzahlungszeiträume, die 1994 oder später enden, nicht mehr anzuwenden
-    (§ 127 Abs 1); 1993 noch.
--/
+/-- Die §§ 48 bis 61, 65 und 71 bis 75 sind für Lohnzahlungszeiträume, die 1994 oder später enden, nicht mehr
+    anzuwenden (§ 127 Abs 1); 1993 noch. § 10 gehört nicht dazu. -/
 theorem verweisende_stellen_nicht_mehr_angewendet :
     LohnsteuerkarteGemeinde.anwendbar (some 1989) 1993 = true ∧
     LohnsteuerkarteGemeinde.anwendbar (some 1989) 2026 = false := by

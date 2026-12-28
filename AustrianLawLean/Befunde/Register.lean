@@ -64,7 +64,7 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Mehrdeutigkeit | ABGB § 219 Abs 1: „oder“ der Ausschlussgründe, alternativ oder kumulativ | `befund_abgb219` | `ABGB.MuendelsichereLiegenschaften.lesarten_weichen_ab_gdw` | Befund 10 |
 | Mehrdeutigkeit | ABGB § 345: Eindringen, heimliches Einschleichen, Verwandeln | `befund_abgb345` | `ABGB.UnechterBesitz.lesarten_weichen_ab_gdw` | Befund 11 |
 | Mehrdeutigkeit | ABGB § 413: „Überhaupt“ und die Uferbefestigung (entschieden) | `befund_abgb413` | `ABGB.Uferbefestigung.lesarten_weichen_ab_gdw` | Befund 12 |
-| Mehrdeutigkeit | ABGB § 1468: „und“ und „oder wenn“ der dreißigjährigen Ersitzung | `befund_abgb1468`, `befund_estg45`, `befund_estg35`, `befund_estg49`, `befund_estg69` | `ABGB.ErsitzungDreissigJahre.lesarten_weichen_ab_gdw` | Befund 13 |
+| Mehrdeutigkeit | ABGB § 1468: „und“ und „oder wenn“ der dreißigjährigen Ersitzung | `befund_abgb1468` | `ABGB.ErsitzungDreissigJahre.lesarten_weichen_ab_gdw` | Befund 13 |
 | Mehrdeutigkeit | ABGB § 1084 Satz 2: „bey dem Kaufe auf die Probe angenommene Zeitraum“ seit der Neufassung des § 1082 | `befund_abgb1084` | `ABGB.BessererKaeufer.lesarten_zeit_weichen_ab_gdw` | Befund 14 |
 | Mehrdeutigkeit | KSchG § 27g Abs 1: Kaution bei Sozialhilfe, 300 Euro anstelle oder zusätzlich zum Monatsentgelt | `befund_kschg27g` | `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw` | Befund 15 |
 | Mehrdeutigkeit | EStG § 45 Abs 1: 300-Euro-Grenze vor oder nach dem Abrunden | `befund_estg45` | `EStG.Veranlagungsverfahren.vorauszahlung_lesarten_weichen_ab_gdw` | Befund 16 |
@@ -124,7 +124,7 @@ Bei Befund 25 und 32 kommen wir zu einem anderen Ergebnis als Offenes Recht (Ver
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Register: 41 Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`
+-- Modultabelle: Register: 41 Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`, `befund_estg45`, `befund_estg35`, `befund_estg49`, `befund_estg69`
 
 namespace AustrianLawLean.Befunde.Register
 
