@@ -40,7 +40,7 @@ theorem frage_kreditlaufzeit :
       { Kreditbedingungen.musterKredit with art := .sonstig 3500 2100, laufzeitMonate := 180, zehnJahreGenuegen := true,
                                             errichtungEigentumswohnungen := false } = some true := by decide
 
-/-- Ich habe 4,100 % Sollzins bei einem variablen Kredit und der Euribor steht bei 2,100 %. Ist der Kredit für die Tiroler Förderung
+/-- Ich habe 4,100 % Sollzins bei einem variablen Kredit einer gewöhnlichen Bank (keine Bausparkasse, nicht die Wohnbauinvestitionsbank), der Euribor steht bei 2,100 %. Ist der Kredit für die Tiroler Förderung
     geeignet? **Nein**: Höchstens 3,850 % (1,75 Prozentpunkte über dem Euribor). -/
 theorem frage_sollzins :
     Kreditbedingungen.kreditZulaessig Kreditbedingungen.heute2026
@@ -58,9 +58,9 @@ theorem frage_buergschaft_sechs_monate :
     Buergschaft.zahlungNachBedingung ⟨2026, 9, 10⟩ Buergschaft.musterVerlangen = some .nein := by decide
 
 /-- Deckt die Bürgschaft des Landes eine Rate, die vor mehr als drei Jahren fällig war, wenn der Anspruch erst heute erhoben wird?
-    **Nein** (§ 12 Abs 2). -/
+    **Nein** (§ 12 Abs 2; angenommen: fällig am 9. März 2023, erhoben am 7. Mai 2026). -/
 theorem frage_buergschaft_alte_rate :
-    Buergschaft.rueckstandGedeckt ⟨2023, 5, 2⟩ ⟨2026, 5, 3⟩ = some false := by decide
+    Buergschaft.rueckstandGedeckt AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2023, 3, 9⟩ ⟨2026, 5, 7⟩ = some .nein := by decide
 
 /-- Der Vorsitzende des Fachausschusses ist krank. Kann der Ausschuß mit allen anderen Mitgliedern beschließen? **Nein** nach dem Wortlaut
     des § 42 Abs 5, der keinen Stellvertreter nennt (angenommen: alle eingeladen). -/
