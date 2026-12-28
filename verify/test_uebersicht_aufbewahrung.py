@@ -301,6 +301,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203414/NOR40203414.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168506/NOR40168506.html',
      'AustrianLawLean/FMedG/Aufzeichnungen.lean',
      '·, · · ·'),
+    ('organspende', 'Organspende (Krankenanstalt, die Organe entnimmt oder verpflanzt)',
+     'mindestens 30 Jahre aufheben',
+     'nennt das Gesetz nicht', 'hier nicht geprüft',
+     '§ 3e + § 3f KAKuG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143493/NOR40143493.html https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143494/NOR40143494.html',
+     'AustrianLawLean/KAKuG/OrganeUndAusland.lean',
+     '·, · · ·'),
 ]
 PRUEFSUMME = "cd9f7786065025907b8e8ae0a47266c8bc275a802813c0daa3349747ad6eb724"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
