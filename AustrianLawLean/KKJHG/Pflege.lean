@@ -69,9 +69,13 @@ zum dritten Grad Verwandte oder Verschwägerte, Ehepartner, Lebensgefährten ode
   noch regelmäßig‘ wäre enger (`z1_wortlaut_statt_weder_noch`).
 * **§ 29 Abs 1** („dürfen … ohne Pflegebewilligung vorläufig übernehmen, wenn es das Kindeswohl dringend erfordert“): Ohne
   dringendes Erfordernis bleibt es beim Bewilligungserfordernis des § 27 Abs 1.
-* **Acht-Tage-Frist (§ 29 Abs 2).** Der Tag der Übernahme zählt nicht mit (§ 32 Abs 1 AVG); fällt das Ende auf einen Samstag,
-  Sonntag, Feiertag, Karfreitag oder den 24. Dezember, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, `fristendeAvg33`).
-  Angenommen ist, dass der Antrag an die Bezirksverwaltungsbehörde dem AVG unterliegt.
+* **Acht-Tage-Frist (§ 29 Abs 2).** Der Tag der Übernahme zählt nicht mit. Ob die Frist eine verfahrensrechtliche ist (§ 33
+  Abs 2 AVG: auch Karfreitag und 24. Dezember verschieben) oder eine materiellrechtliche (Art 5 EuFrÜb: nur Samstag, Sonntag
+  und Feiertag), sagt der Text nicht; zwischen beiden Enden gibt das Modell `offen`. „ehestmöglich, spätestens acht Tage“:
+  Auch innerhalb der acht Tage muss der Antrag so früh wie möglich gestellt werden; das ist die Eingabe `ehestmoeglich`.
+* **„Vorübergehend“** (§ 24 Abs 1, § 28 Z 1) ist eine Eingabe, für beide Bestimmungen dieselbe.
+* **Krisenpflegeplatz** (§ 30) braucht eine eigene Bewilligung der Landesregierung; ob daneben § 27 gilt, gibt das Modell als
+  `offen`.
 
 ## Rechtsprechung
 
@@ -98,7 +102,9 @@ Jugendwohlfahrtsgesetz ist nicht modelliert. Nach § 69 Abs 8 gelten alte Pflege
 * § 28 Z 4 nimmt jede Übernahme „für einen Teil des Tages“ aus; damit ändert der zweite Teil der Z 1 (nicht gewerbsmäßig oder
   nicht regelmäßig) für Teilzeitpflege nichts (`teil_des_tages_immer_ausgenommen`).
 * § 27 Abs 7 reiht „jedenfalls in den Fällen gemäß Abs. 4, dies das Wohl des Pflegekindes erfordert“; das Modell liest die
-  Aufzählung als vier selbständige Entziehungsgründe.
+  Aufzählung als selbständige Entziehungsgründe. Die Gegenlesart (Fälle des Abs 4 nur, wenn das Wohl es erfordert) ergäbe
+  dort „nein“, wo das Modell bei einer Wegweisung ohne Erfordernis des Kindeswohls „ja“ gibt (`entziehung_bei_wegweisung`);
+  für „jedenfalls“ spricht, dass Abs 4 Fälle nennt, in denen die Voraussetzungen des Abs 2 fehlen.
 
 ## Befunde
 
@@ -136,6 +142,8 @@ structure Betreuung where
   naheAngehoerige : Bool
   /-- § 45: Die Betreuung geschieht im Rahmen der vollen Erziehung. -/
   volleErziehung : Bool
+  /-- § 30: Übernahme auf einen bewilligten Krisenpflegeplatz. -/
+  krisenpflegeplatz : Bool
 
 /-- § 24 Abs 1 und 2: Ist das Kind am Tag `tag` ein Pflegekind? -/
 def pflegekind (b : Betreuung) (tag : Datum) : Option Wertung :=
@@ -146,8 +154,6 @@ def pflegekind (b : Betreuung) (tag : Datum) : Option Wertung :=
 
 /-- Die Umstände der Ausnahmen des § 28. -/
 structure Ausnahme where
-  /-- Z 1: für vorübergehende Dauer. -/
-  voruebergehend : Wertung
   /-- Z 1 und 4: für einen Teil des Tages. -/
   teilDesTages : Bool
   gewerbsmaessig : Bool
@@ -160,32 +166,36 @@ structure Ausnahme where
   auswaertigerSchulbesuch : Bool
 
 /-- § 28 Z 1: vorübergehend oder Teil des Tages, und nicht gewerbsmäßig oder nicht regelmäßig. -/
-def ausnahmeZ1 (a : Ausnahme) : Wertung :=
-  und (oder a.voruebergehend (ofBool a.teilDesTages)) (ofBool (!a.gewerbsmaessig || !a.regelmaessig))
+def ausnahmeZ1 (a : Ausnahme) (voruebergehend : Wertung) : Wertung :=
+  und (oder voruebergehend (ofBool a.teilDesTages)) (ofBool (!a.gewerbsmaessig || !a.regelmaessig))
 
 /-- § 28: Braucht die Übernahme aus einem der vier Gründe keine Bewilligung? -/
-def ausgenommen (a : Ausnahme) : Wertung :=
-  oder (ausnahmeZ1 a)
+def ausgenommen (a : Ausnahme) (voruebergehend : Wertung) : Wertung :=
+  oder (ausnahmeZ1 a voruebergehend)
     (ofBool (a.lehrberechtigter || a.gerichtlicheUebertragung || a.teilDesTages || a.auswaertigerSchulbesuch))
 
 /-- § 27 Abs 1: Braucht die private Pflege eine Bewilligung? Nur für Pflegekinder bis 14 außerhalb der vollen Erziehung,
 die nicht unter § 28 fallen. -/
 def bewilligungErforderlich (b : Betreuung) (a : Ausnahme) (tag : Datum) : Option Wertung :=
   (pflegekind b tag).map fun p =>
-    und (und p (ofBool (!b.volleErziehung && !vollendetAmAnfang b.geburt tag 14))) (nicht (ausgenommen a))
+    und (und p (ofBool (!b.volleErziehung && !vollendetAmAnfang b.geburt tag 14)))
+      (und (nicht (ausgenommen a (nicht b.nichtNurVoruebergehend))) (if b.krisenpflegeplatz then .offen else .ja))
 
-/-- § 29 Abs 1: Darf ein Kind bis 14 ohne Bewilligung vorläufig übernommen werden? `none` vor dem Inkrafttreten und für
+/-- § 29 Abs 1: Darf ein Kind bis 14 ohne Bewilligung vorläufig übernommen werden? `.nein` heißt nur, dass § 29 es nicht
+erlaubt; ob überhaupt eine Bewilligung nötig ist, sagen §§ 27 und 28. `none` vor dem Inkrafttreten und für
 Kinder ab 14, für die § 27 keine Bewilligung verlangt. -/
 def vorlaeufigErlaubt (geburt tag : Datum) (dringend : Wertung) : Option Wertung :=
   if tag.lt giltAb || vollendetAmAnfang geburt tag 14 then none else some dringend
 
-/-- § 29 Abs 2: Das Ende der Acht-Tage-Frist für den Antrag (mit § 33 Abs 2 AVG). -/
-def antragsFristEnde (uebernahme : Datum) : Option Datum :=
-  if uebernahme.lt giltAb then none else some (fristendeAvg33 (uebernahme.plusTage 8))
+/-- § 29 Abs 2: Das Ende der Acht-Tage-Frist für den Antrag, offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb. -/
+def antragsFristEnde (uebernahme : Datum) : Option Ende :=
+  if uebernahme.lt giltAb then none
+  else some (endeAvgOderArt5 (uebernahme.plusTage 8))
 
-/-- Ist der Antrag am Tag `antrag` rechtzeitig? -/
-def antragRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
-  (antragsFristEnde uebernahme).map fun ende => antrag.le ende
+/-- § 29 Abs 2: Ist der Antrag am Tag `antrag` rechtzeitig („ehestmöglich, spätestens acht Tage“)? -/
+def antragRechtzeitig (uebernahme antrag : Datum) (ehestmoeglich : Wertung) : Option Wertung :=
+  if antrag.lt giltAb then none
+  else (antragsFristEnde uebernahme).map fun ende => und ehestmoeglich (ende.rechtzeitig antrag.toTag)
 
 /-- Die Versagungsgründe des § 27 Abs 4; „Person“ ist ein Bewilligungswerber oder eine in Wohngemeinschaft lebende Person. -/
 structure Gruende where
@@ -232,19 +242,28 @@ theorem ausschluss_schlaegt_offen (e : Wertung) (g : Gruende) (tag : Datum) (h :
   cases e <;> rfl
 
 /-- Teil des Tages: immer ausgenommen (Z 4), gleichgültig ob gewerbsmäßig und regelmäßig. -/
-theorem teil_des_tages_immer_ausgenommen (a : Ausnahme) (h : a.teilDesTages = true) : ausgenommen a = .ja := by
+theorem teil_des_tages_immer_ausgenommen (a : Ausnahme) (v : Wertung) (h : a.teilDesTages = true) :
+    ausgenommen a v = .ja := by
   simp [ausgenommen, h, ofBool]
-  cases ausnahmeZ1 a <;> rfl
+  cases ausnahmeZ1 a v <;> rfl
 
 /-- Nahe Angehörige außerhalb der vollen Erziehung brauchen keine Bewilligung. -/
 theorem angehoerige_ohne_bewilligung (b : Betreuung) (a : Ausnahme) (tag : Datum) (w : Wertung)
     (hn : b.naheAngehoerige = true) (hv : b.volleErziehung = false)
     (h : bewilligungErforderlich b a tag = some w) : w = .nein := by
-  unfold bewilligungErforderlich pflegekind at h
-  split at h
-  · simp at h
-  · simp [hn, hv, ofBool, und] at h
-    exact h.symm
+  unfold bewilligungErforderlich at h
+  obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
+  have hp' : p = .nein := by
+    unfold pflegekind at hp
+    split at hp
+    · simp at hp
+    · simp only [hn, hv, Bool.not_true, Bool.false_or, Bool.and_false, Option.some.injEq] at hp
+      subst hp
+      cases b.nichtNurVoruebergehend <;> rfl
+  subst hp'
+  generalize ausgenommen a (nicht b.nichtNurVoruebergehend) = x
+  generalize (!b.volleErziehung && !vollendetAmAnfang b.geburt tag 14) = y
+  cases x <;> cases y <;> cases b.krisenpflegeplatz <;> rfl
 
 /-- Versagungsfrei und geeignet: zu erteilen. -/
 theorem geeignet_ohne_grund (g : Gruende) (tag : Datum) (h : tag.lt giltAb = false) (hg : versagungsgrund g = .nein) :
@@ -261,11 +280,11 @@ def musterGruende : Gruende :=
 /-- Muster: Kind, geboren am 1. 3. 2019, bei Bekannten auf Dauer. -/
 def musterBetreuung : Betreuung :=
   { geburt := ⟨2019, 3, 1⟩, elternOderBetraute := false, nichtNurVoruebergehend := .ja, naheAngehoerige := false,
-    volleErziehung := false }
+    volleErziehung := false, krisenpflegeplatz := false }
 
 /-- Muster: keine Ausnahme des § 28. -/
 def musterAusnahme : Ausnahme :=
-  { voruebergehend := .nein, teilDesTages := false, gewerbsmaessig := false, regelmaessig := true,
+  { teilDesTages := false, gewerbsmaessig := false, regelmaessig := true,
     lehrberechtigter := false, gerichtlicheUebertragung := false, auswaertigerSchulbesuch := false }
 
 example : bewilligungErforderlich musterBetreuung musterAusnahme ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
@@ -283,14 +302,16 @@ example : pflegekind { musterBetreuung with naheAngehoerige := true, volleErzieh
 
 /-- Z 1 folgt dem Wortlaut („nicht gewerbsmäßig oder nicht regelmäßig“): regelmäßig, aber unentgeltlich genügt. -/
 theorem z1_wortlaut_statt_weder_noch :
-    ausnahmeZ1 { musterAusnahme with voruebergehend := .ja } = .ja
-      ∧ ausnahmeZ1 { musterAusnahme with voruebergehend := .ja, gewerbsmaessig := true } = .nein := by decide
-example : ausgenommen { musterAusnahme with teilDesTages := true, gewerbsmaessig := true } = .ja :=
-  teil_des_tages_immer_ausgenommen _ rfl
-example : ausgenommen { musterAusnahme with lehrberechtigter := true } = .ja := by decide
-example : ausgenommen { musterAusnahme with gerichtlicheUebertragung := true } = .ja := by decide
-example : ausgenommen { musterAusnahme with auswaertigerSchulbesuch := true } = .ja := by decide
-example : ausgenommen musterAusnahme = .nein := by decide
+    ausnahmeZ1 musterAusnahme .ja = .ja
+      ∧ ausnahmeZ1 { musterAusnahme with gewerbsmaessig := true } .ja = .nein := by decide
+example : ausgenommen { musterAusnahme with teilDesTages := true, gewerbsmaessig := true } .nein = .ja :=
+  teil_des_tages_immer_ausgenommen _ _ rfl
+example : ausgenommen { musterAusnahme with lehrberechtigter := true } .nein = .ja := by decide
+example : ausgenommen { musterAusnahme with gerichtlicheUebertragung := true } .nein = .ja := by decide
+example : ausgenommen { musterAusnahme with auswaertigerSchulbesuch := true } .nein = .ja := by decide
+example : ausgenommen musterAusnahme .nein = .nein := by decide
+example : bewilligungErforderlich { musterBetreuung with krisenpflegeplatz := true } musterAusnahme ⟨2027, 1, 4⟩
+    = some .offen := by decide +kernel
 
 example : bewilligungZuErteilen .offen { musterGruende with wegweisung := true } ⟨2027, 1, 4⟩ = some .nein :=
   ausschluss_schlaegt_offen _ _ _ (by decide) (by decide)
@@ -304,11 +325,13 @@ example : versagungsgrund { musterGruende with betreuungsdefizite := .ja } = .ja
 example : versagungsgrund { musterGruende with keineRaeume := .offen } = .offen := by decide
 
 /- Übernahme am Montag 4. 1. 2027: acht Tage später ist Dienstag, der 12. 1. -/
-example : antragsFristEnde ⟨2027, 1, 4⟩ = some ⟨2027, 1, 12⟩ := by decide +kernel
-example : antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 12⟩ = some true := by decide +kernel
-example : antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 13⟩ = some false := by decide +kernel
-/- Übernahme am 16. 12. 2026: rechnerisch 24. 12., frei; Ende am Montag 28. 12. 2026. -/
-theorem frist_ueber_weihnachten : antragsFristEnde ⟨2026, 12, 16⟩ = some ⟨2026, 12, 28⟩ := by decide +kernel
+example : antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 12⟩ .ja = some .ja := by decide +kernel
+example : antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 13⟩ .ja = some .nein := by decide +kernel
+example : antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 12⟩ .nein = some .nein := by decide +kernel
+/- Übernahme am 16. 12. 2026: rechnerisch 24. 12.; nach § 33 Abs 2 AVG frei bis 28. 12., nach Art 5 EuFrÜb nicht. -/
+theorem frist_ueber_weihnachten : antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 24⟩ .ja = some .ja
+    ∧ antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 28⟩ .ja = some .offen
+    ∧ antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 29⟩ .ja = some .nein := by decide +kernel
 example : antragsFristEnde ⟨2013, 12, 30⟩ = none := by decide +kernel
 
 example : anhoerungNoetig ⟨2017, 1, 4⟩ ⟨2027, 1, 4⟩ .ja .ja = .ja := by decide +kernel
@@ -320,5 +343,9 @@ example : vorlaeufigErlaubt ⟨2010, 3, 1⟩ ⟨2027, 1, 4⟩ .ja = none := by d
 example : zuEntziehen .ja musterGruende .nein .nein ⟨2027, 1, 4⟩ = some .nein := by decide
 example : zuEntziehen .ja musterGruende .nein .ja ⟨2027, 1, 4⟩ = some .ja := by decide
 example : zuEntziehen .nein musterGruende .nein .nein ⟨2027, 1, 4⟩ = some .ja := by decide
+
+/-- Lesart § 27 Abs 7: Ein Fall des Abs 4 genügt ohne besonderes Erfordernis des Kindeswohls. -/
+theorem entziehung_bei_wegweisung :
+    zuEntziehen .ja { musterGruende with wegweisung := true } .nein .nein ⟨2027, 1, 4⟩ = some .ja := by decide
 
 end AustrianLawLean.KKJHG.Pflege
