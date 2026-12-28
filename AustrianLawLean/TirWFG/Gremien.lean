@@ -57,22 +57,22 @@ Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modell
 ## Nicht modelliert
 
 * § 36 und § 39 (Aufgaben ohne Schwelle).
-* @nicht-modelliert 20000205/p37/abs3: Ersatzmitglieder und wer wen vertritt; an der Zahl der Sitze, an Fristen und Mehrheiten ändert das nichts.
+* @nicht-modelliert 20000205/p37/abs3/satz1: Bestellung je eines Ersatzmitglieds; Organisationsakt.
 * @nicht-modelliert 20000205/p37/abs4: Bestellung und Reihenfolge der zwei Stellvertreter; in die Beschlußfähigkeit geht nur ein, ob ein Stellvertreter da ist.
 * @nicht-modelliert 20000205/p37/abs5: Gelöbnis; das Gesetz knüpft keine Rechtsfolge daran.
 * @nicht-modelliert 20000205/p37/abs7: Amtsdauer nach der des Landtags und Weiterführung bis zur Neubestellung; keine eigene Zahl oder Frist.
 * @nicht-modelliert 20000205/p37/abs9: Nachbestellung für die restliche Amtsdauer; Organisationsakt ohne Frist.
-* @nicht-modelliert 20000205/p37/abs10: Ehrenamt; die Höhe der Reisevergütung steht in den Vorschriften für Landesbeamte, die volle Tagesgebühr ist nicht nachgebildet.
+* @nicht-modelliert 20000205/p37/abs10: Ehrenamt; Reisekostenvergütung und Reisezulage richten sich nach den Vorschriften für Landesbeamte, die hier nicht modelliert sind (die volle Tagesgebühr wirkt nur in dieser Rechnung).
 * @nicht-modelliert 20000205/p38/abs2/satz1: Zulassung der Videokonferenz; die Wirkung auf die Anwesenheit steht in lit a.
+* @nicht-modelliert 20000205/p38/abs2/satz2: Einleitung zu lit a bis d.
 * @nicht-modelliert 20000205/p38/abs2/litb: Ordnungsvorschrift über die Unterlagen ohne genannte Rechtsfolge.
 * @nicht-modelliert 20000205/p38/abs2/litc: Inhalt der Niederschrift.
 * @nicht-modelliert 20000205/p38/abs2/litd: Zuschaltung beigezogener Personen ohne Stimmrecht.
-* @nicht-modelliert 20000205/p38/abs6: Nichtöffentlichkeit und Beiziehung ohne Stimmrecht; zählt weder für Beschlußfähigkeit noch für Mehrheit.
-* @nicht-modelliert 20000205/p38/abs7: Auftrag zu einer Geschäftsordnung; ihr Inhalt steht nicht im Gesetz.
+* @nicht-modelliert 20000205/p38/abs6: Nichtöffentlichkeit; Recht und auf Verlangen des Vorsitzenden Pflicht des Abteilungsleiters zur Teilnahme mit beratender Stimme sowie Sachverständige; zählt weder für Beschlußfähigkeit noch für Mehrheit.
+* @nicht-modelliert 20000205/p38/abs7: Auftrag zu einer Geschäftsordnung; das Gesetz nennt nur die zu regelnden Gegenstände.
 * @nicht-modelliert 20000205/p38/abs8: Kanzleiarbeiten.
 * @nicht-modelliert 20000205/p40/abs3: Bestellung eines Stellvertreters; ob er da ist, ist Eingabe der Beschlußfähigkeit.
 * @nicht-modelliert 20000205/p42/abs1: Einrichtung und Aufgabe des Fachausschusses.
-* @nicht-modelliert 20000205/p42/abs2: Besetzung nach benannten Stellen; keine Schwelle außer der Beschlußfähigkeit nach Abs 5 hängt daran.
 * @nicht-modelliert 20000205/p42/abs8: Mitteilung ermittelter Änderungen; keine Frist außer „unverzüglich“ und keine Rechtsfolge.
 * @nicht-modelliert 20000205/p42/abs9: Geschäftsführung und Kanzleiarbeiten.
 
@@ -105,6 +105,20 @@ def gesamtzahl : Gremium → Option Nat
   | .beirat => some 11
   | .kuratorium => some 5
   | .fachausschuss => none
+
+/-- Zahl der weiteren Mitglieder neben dem Vorsitzenden (§ 37 Abs 1: zehn; § 40 Abs 1: vier; § 42 Abs 2: der Abteilungsleiter, je ein Vertreter
+    von sechs Stellen und zwei des Revisionsverbandes, zusammen neun).
+    @key 20000205/p42/abs2 -/
+def weitereMitglieder : Gremium → Nat
+  | .beirat => 10
+  | .kuratorium => 4
+  | .fachausschuss => 9
+
+/-- § 37 Abs 3 Satz 2 (nach § 40 Abs 4 auch für das Kuratorium): Darf dieses Ersatzmitglied das verhinderte Mitglied vertreten? Das eigene oder
+    ein anderes von derselben Partei vorgeschlagenes. Vorausgesetzt ist, dass das Mitglied verhindert ist und die vertretende Person Ersatzmitglied ist.
+    @key 20000205/p37/abs3/satz2 -/
+def vertretungZulaessig (stichtag : Datum) (eigenesErsatzmitglied vonDerselbenParteiVorgeschlagen : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none else some (eigenesErsatzmitglied || vonDerselbenParteiVorgeschlagen)
 
 /-- Ist der letzte Sitz zwischen zwei Parteien gleichauf? Dann ist der Quotient des letzten Sitzes einer Partei gleich dem nächsten einer
     anderen. -/
@@ -139,6 +153,7 @@ def vorschlagRechtzeitig (k : Fristkalender) (neuwahl erstattet : Datum) : Optio
   (vorschlagEnde k neuwahl).map fun e => e.rechtzeitig (Datum.toTag erstattet)
 
 /-- § 37 Abs 6 und 8: Muss die Landesregierung die Bestellung widerrufen? Wer die Wählbarkeit zum Landtag verliert.
+    Für das Kuratorium nach § 40 Abs 4 (davon hier nur der Widerruf aus § 37 Abs 8).
     @key 20000205/p37/abs8
     @key 20000205/p40/abs4 -/
 def widerrufPflicht (stichtag : Datum) (waehlbarZumLandtag : Bool) : Option Bool :=
@@ -195,15 +210,17 @@ structure Sitzung where
   /-- Weitere anwesende Mitglieder (ohne Vorsitzenden und den vertretenden Stellvertreter). -/
   weitere : Nat
 
-/-- § 38 Abs 3, § 41 Abs 2, § 42 Abs 5: Beschlußfähigkeit. Per Video Zugeschaltete gelten als anwesend (§ 38 Abs 2 lit a, nach § 42 Abs 4
-    auch im Fachausschuß) und sind in `Sitzung.weitere` mitzuzählen.
+/-- § 38 Abs 3, § 41 Abs 2, § 42 Abs 5: Beschlußfähigkeit. Per Video Zugeschaltete gelten als anwesend (§ 38 Abs 2 lit a, nach § 41 Abs 3 auch
+    im Kuratorium, nach § 42 Abs 4 im Fachausschuß): Sie werden wie persönlich Anwesende in `vorsitzender`, `stellvertreter` oder `weitere`
+    eingetragen. Die mündliche Stimmabgabe nach Aufruf (lit a zweiter Teil) ist nicht modelliert. Mehr weitere Anwesende, als das Gremium
+    Mitglieder hat: `none`. Ob ein Ersatzmitglied wirksam vertritt, prüft `vertretungZulaessig`; `weitere` zählt nur wirksam Vertretende.
     @key 20000205/p38/abs2/lita
     @key 20000205/p42/abs4
     @key 20000205/p38/abs3
     @key 20000205/p41/abs2
     @key 20000205/p42/abs5 -/
 def beschlussfaehig (stichtag : Datum) (g : Gremium) (s : Sitzung) : Option Bool :=
-  if Datum.lt stichtag fassung2024 then none
+  if Datum.lt stichtag fassung2024 || decide (weitereMitglieder g < s.weitere) then none
   else some <|
     s.alleEingeladen &&
       match g with
@@ -272,12 +289,22 @@ theorem beschlussfaehig_grenzen :
     beschlussfaehig sitzung2026 .kuratorium ⟨true, true, false, 1⟩ = some false ∧
     beschlussfaehig sitzung2026 .fachausschuss ⟨true, true, false, 5⟩ = some true := by decide
 
-/-- Ohne den Vorsitzenden ist der Fachausschuß nicht beschlußfähig, mit wie vielen Mitgliedern auch immer. -/
-theorem fachausschuss_ohne_vorsitz (alle stv : Bool) (n : Nat) :
+/-- Ohne den Vorsitzenden ist der Fachausschuß nicht beschlußfähig, auch wenn alle neun weiteren Mitglieder da sind. -/
+theorem fachausschuss_ohne_vorsitz (alle stv : Bool) (n : Nat) (h : n ≤ 9) :
     beschlussfaehig sitzung2026 .fachausschuss ⟨alle, false, stv, n⟩ = some false := by
-  simp [beschlussfaehig, sitzung2026, fassung2024, Datum.lt]
+  simp [beschlussfaehig, weitereMitglieder, sitzung2026, fassung2024, Datum.lt, Nat.not_lt.mpr h]
 
-example : beschlussfaehig sitzung2026 .fachausschuss ⟨true, false, true, 9⟩ = some false := fachausschuss_ohne_vorsitz _ _ _
+example : beschlussfaehig sitzung2026 .fachausschuss ⟨true, false, true, 9⟩ = some false :=
+  fachausschuss_ohne_vorsitz _ _ _ (by decide)
+
+theorem besetzung_und_vertretung :
+    beschlussfaehig sitzung2026 .beirat ⟨true, true, false, 10⟩ = some true ∧
+    beschlussfaehig sitzung2026 .beirat ⟨true, true, false, 11⟩ = none ∧
+    beschlussfaehig sitzung2026 .kuratorium ⟨true, true, false, 5⟩ = none ∧
+    beschlussfaehig sitzung2026 .fachausschuss ⟨true, true, false, 10⟩ = none ∧
+    vertretungZulaessig sitzung2026 true false = some true ∧ vertretungZulaessig sitzung2026 false true = some true ∧
+    vertretungZulaessig sitzung2026 false false = some false ∧ vertretungZulaessig ⟨2023, 12, 31⟩ true true = none ∧
+    bestellungNichtAusgeschlossen ⟨2023, 12, 31⟩ true = none := by decide
 
 theorem mehrheit_grenzen :
     angenommen 4 3 0 false = true ∧ angenommen 3 2 1 false = false ∧ angenommen 3 2 1 true = true ∧

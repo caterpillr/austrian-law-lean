@@ -113,3 +113,16 @@ Richtlinien, nicht ein Ausschluss des Rechtsanspruchs. § 2 ist nicht ganz ohne 
 | 3.9 | OLG Innsbruck 1 R 7/25a in den Köpfen von `Altfoerderungen` und `Eigentum` genannt. |
 | 3.10 | Satz-Schlüssel für § 45 Abs 2 und 5, übrige Sätze unter ‚Nicht modelliert‘. |
 | 4.1 bis 4.6 | Docstrings und Köpfe berichtigt, `…Zulaessig` zu `…InGrenzen`, Gegenlesarten genannt. |
+
+## Nachprüfung der Ergänzung (§§ 22 Abs 2 und 4, 37 Abs 6, Zuordnung der Stellen)
+
+Zweiter Durchgang eines Agenten (Sonnet) ohne Vorwissen über den Commit mit den drei neuen Definitionen; die Rechenlogik stimmte mit dem
+Wortlaut überein. Funde und Erledigung:
+
+| Fund | Was geschehen ist |
+|---|---|
+| Video-Zugeschaltete sollten in `weitere` stehen, auch der Vorsitzende | Docstring berichtigt; mündliche Stimmabgabe als nicht modelliert genannt. |
+| § 22 Abs 4 „kann“ als Pflicht formuliert | Docstring berichtigt. |
+| § 42 Abs 2 und § 37 Abs 3 Satz 2 haben eine Rechtsfolge | `weitereMitglieder` (zu viele Anwesende: `none`) und `vertretungZulaessig` ergänzt. |
+| Gründe zu § 37 Abs 10, § 38 Abs 6 und 7 zu kurz | Neu gefasst. |
+| § 38 Abs 2 Satz 2 ohne Zuordnung, Stichtagsgrenzen ungeprüft, Annahmen und Teilumfang ungenannt | Ergänzt. |
