@@ -22,7 +22,10 @@ Zitate (wörtlich):
 2. **§ 2 lit b.** ‚bis zu 0,15 m/s‘ schließt 0,15 m/s ein (höchstens).
 3. **§ 1 Abs 5 lit d und j.** Anlagen in Seilbahn- und Stationsgebäuden oder als Zubringer sind ausdrücklich nicht ausgenommen; sie
    gehen deshalb nicht unter die Ausnahme ‚seilgeführte Einrichtung‘ oder ‚Zahnradbahn‘.
-4. **§ 1 Abs 4.** Für Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen gelten nur die aufgezählten Bestimmungen
+4. **§ 1 Abs 2.** Eine räumlich vollständig festgelegte Bahn ersetzt im Modell die Voraussetzungen des Abs 1 (dauerhafte Verbindung
+   und festgelegte Ebenen), weil Abs 2 solche Anlagen ‚ebenfalls‘ erfasst (Lesart; anders, wer Abs 2 nur für die starren Führungen
+   liest).
+5. **§ 1 Abs 4.** Für Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen gelten nur die aufgezählten Bestimmungen
    sinngemäß. ‚Im Übrigen unterliegen sie nicht den Bestimmungen dieses Gesetzes‘ liest das Modell auch für die §§ 1 bis 4 nicht als
    Ausschluss der Begriffe und Zuständigkeiten (Lesart; `bestimmungGilt` beantwortet nur die Paragraphen 5 bis 16).
 
@@ -86,17 +89,23 @@ inductive Art where
 def aufzugOderHebeeinrichtung (cmProSekunde : Nat) : Art :=
   if cmProSekunde ≤ 15 then .hebeeinrichtungFuerPersonen else .aufzug
 
-/-- § 2 lit d und e: ein Güteraufzug ist ein Kleingüteraufzug, wenn sein Lastträger wegen Maßen und Ausführung für Personen
-    nicht betretbar ist. -/
-def gueterArt (betretbar : Bool) : Art :=
-  if betretbar then .gueteraufzug else .kleingueteraufzug
+/-- § 2 lit a Z 3, lit d und e, für ein Hebezeug nur zur Güterbeförderung. Ist der Lastträger betretbar und liegen die
+    Steuereinrichtungen innen oder in Reichweite, ist es ein Aufzug (lit a Z 3; bei bis zu 0,15 m/s `aufzugOderHebeeinrichtung`);
+    betretbar mit Steuerung außen ein Güteraufzug; nicht betretbar ein Kleingüteraufzug. `none`: nicht betretbar und doch Steuerung
+    innen, was lit a bis e nicht vorsehen. -/
+def gueterArt (betretbar steuerungInnen : Bool) : Option Art :=
+  match betretbar, steuerungInnen with
+  | true, true => some .aufzug
+  | true, false => some .gueteraufzug
+  | false, false => some .kleingueteraufzug
+  | false, true => none
 
 /-! ## Ausnahmen (§ 1 Abs 5) und Geltung (§ 1 Abs 1 und 2) -/
 
 /-- § 1 Abs 5 lit a bis j (lit b ist entfallen). -/
 inductive Ausnahme where
   /-- lit a: Eisenbahn-, Luftfahrt-, öffentliche Schifffahrts-, Bergwerks-, militärische Anlagen und gewerbliche Betriebsanlagen. -/
-  | bundesanlage
+  | verkehrsMilitaerGewerbeanlage
   /-- lit c. -/
   | baustellenaufzug
   /-- lit d: seilgeführte Einrichtungen einschließlich Seilbahnen. -/
@@ -151,7 +160,7 @@ def ueberwachungsbeduerftig (tag : Datum) (a : Anlage) : Option Bool :=
 /-- Die Bestimmungen der Abschnitte 2 bis 5, deren Anwendung § 1 Abs 4 einschränkt. `p11abs1` und `p11abs2` sind die Absätze des
     § 11, `p11a` und `p11b` die §§ 11a und 11b. -/
 inductive Bestimmung where
-  | p5abs1 | p5abs2 | p6 | p7 | p8 | p9abs1 | p9abs2 | p9abs3 | p10 | p11abs1 | p11abs2 | p11a | p11b | p12 | p13 | p14
+  | p5abs1 | p5abs2 | p5abs3 | p6 | p7 | p8 | p9abs1 | p9abs2 | p9abs3 | p10 | p11abs1 | p11abs2 | p11a | p11b | p12 | p13 | p14
   | p15b | p16
   deriving DecidableEq, Repr
 
@@ -179,7 +188,7 @@ inductive Behoerde where
 
 /-- § 3 Abs 2, § 4 und § 16: welche Behörde nach welchem Paragraphen (1 bis 19) zuständig ist. -/
 def behoerde (tag : Datum) (paragraph : Nat) : Option Behoerde :=
-  if tag.lt fassungAb then none
+  if tag.lt fassungAb || paragraph == 0 || 19 < paragraph then none
   else some (if paragraph = 15 then .landesregierung
     else if paragraph = 16 then .bezirksverwaltungsbehoerde
     else .buergermeister)
@@ -199,7 +208,7 @@ theorem privater_treppenlift_ohne_regelpruefung (tag : Datum) (ht : tag.lt fassu
       bestimmungGilt tag true .p12 = some false := by
   simp [bestimmungGilt, ht, giltPrivatemTreppenlift]
 
-/-- § 1 Abs 4: Für andere Anlagen gelten alle Bestimmungen. -/
+/-- § 1 Abs 4: Für andere Anlagen schränkt Abs 4 nichts ein (ob das Gesetz für sie gilt, sagt `ueberwachungsbeduerftig`). -/
 theorem sonst_alles (tag : Datum) (b : Bestimmung) (ht : tag.lt fassungAb = false) :
     bestimmungGilt tag false b = some true := by
   simp [bestimmungGilt, ht]
@@ -225,7 +234,7 @@ example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme 
 example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme := some .zahnradbahn } = some false := by decide
 example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme := some .zahnradbahn, imStationsgebaeudeOderZubringer := true } = some true := by decide
 example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme := some .seilgefuehrt } = some false := by decide
-example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme := some .bundesanlage, imStationsgebaeudeOderZubringer := true } = some false := by decide
+example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with ausnahme := some .verkehrsMilitaerGewerbeanlage, imStationsgebaeudeOderZubringer := true } = some false := by decide
 example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with art := .hubtisch } = some true := by decide
 example : ueberwachungsbeduerftig ⟨2027, 1, 1⟩ { musterAufzug with art := .hubtisch, befoerdertPersonen := false } = some false :=
   hubtisch_nur_gueter_nie _ _ rfl rfl (by decide)
@@ -236,8 +245,10 @@ example : ueberwachungsbeduerftig ⟨2014, 1, 31⟩ musterAufzug = none := by de
 example : ueberwachungsbeduerftig ⟨2014, 2, 1⟩ musterAufzug = some true := by decide
 example : aufzugOderHebeeinrichtung 15 = .hebeeinrichtungFuerPersonen := by decide
 example : aufzugOderHebeeinrichtung 16 = .aufzug := by decide
-example : gueterArt true = .gueteraufzug := by decide
-example : gueterArt false = .kleingueteraufzug := by decide
+example : gueterArt true false = some .gueteraufzug := by decide
+example : gueterArt true true = some .aufzug := by decide
+example : gueterArt false false = some .kleingueteraufzug := by decide
+example : gueterArt false true = none := by decide
 example : bestimmungGilt ⟨2027, 1, 1⟩ false .p6 = some true := sonst_alles _ .p6 (by decide)
 example : bestimmungGilt ⟨2027, 1, 1⟩ true .p7 = some true := (privater_treppenlift_ohne_regelpruefung _ (by decide)).1
 example : bestimmungGilt ⟨2027, 1, 1⟩ true .p5abs2 = some false := by decide
@@ -246,5 +257,6 @@ example : behoerde ⟨2027, 1, 1⟩ 7 = some .buergermeister := by decide
 example : behoerde ⟨2027, 1, 1⟩ 15 = some .landesregierung := by decide
 example : behoerde ⟨2027, 1, 1⟩ 16 = some .bezirksverwaltungsbehoerde := by decide
 example : behoerde ⟨2014, 1, 31⟩ 7 = none := by decide
+example : behoerde ⟨2027, 1, 1⟩ 99 = none := by decide
 
 end AustrianLawLean.KtnAG.Geltung

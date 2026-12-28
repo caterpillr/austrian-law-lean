@@ -39,13 +39,15 @@ theorem frage_zeugnis_nicht_hinterlegt : inbetriebnahmeZulaessig ⟨2027, 1, 1�
     **Antwort:** Nein, der Anschluss an ein Leitsystem für Fernnotrufe ist eine Voraussetzung (§ 13 Abs 1 lit a). Ohne
     Unternehmen ist ein Hebeanlagenwärter zu bestellen (§ 11 Abs 2). -/
 theorem frage_ohne_leitsystem :
-    unternehmenBeauftragbar ⟨2027, 1, 1⟩ true false .ja true = .nein ∧
+    unternehmenBeauftragbar ⟨2027, 1, 1⟩ true false .ja true false = .nein ∧
       betreuungSichergestellt ⟨2027, 1, 1⟩ false false = some false := by decide
 
 /-- **Frage:** Ich habe einen HTL-Abschluss in Maschinenbau und drei Jahre im Aufzugsbau gearbeitet. Kann ich in Kärnten als
     Aufzugsprüfer bestellt werden?
-    **Antwort:** Ja, wenn die Praxis in zeitlichem Zusammenhang mit der Ausbildung steht, der Antrag schriftlich ist, Sie
-    verlässlich und von Bau- und Instandhaltungsunternehmen wirtschaftlich nicht abhängig sind (§ 15 Abs 1, 2 und 5). -/
+    **Antwort:** Offen. Die Dauer von 36 Monaten genügt, aber zusätzlich müssen die Richtung passen (Maschinenbau tut das), die
+    Praxis die in § 15 Abs 2 lit b genannten Tätigkeiten umfassen und in zeitlichem Zusammenhang mit der Ausbildung stehen, der
+    Antrag schriftlich sein und Sie verlässlich und wirtschaftlich unabhängig sein (§ 15 Abs 1, 2 und 5). Sind alle erfüllt, sind
+    Sie zu bestellen. -/
 theorem frage_htl_als_pruefer :
     bestellbar ⟨2027, 1, 1⟩ musterBewerbung = .ja ∧
       bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with praxisDauerMonate := 35 } = .nein := by decide

@@ -19,7 +19,9 @@ Zitate (wörtlich):
 2. **§ 6 Abs 4** legt Pflichten des Aufzugsprüfers und der Behörde fest, keine des Betreibers. § 16 Abs 1 lit b nennt ihn dennoch
    beim Betreiber; das Modell führt die Pflicht wie der Wortlaut (etwa die vom Prüfer vorgeschlagene Verbesserung, die der
    Betreiber nicht durchführt, Lesart).
-3. **Höchststrafe, Versuch und Ersatzfreiheitsstrafe** stehen in `KtnAG.Betrieb`; die Subsidiarität nach § 22 Abs 1 VStG ist
+3. **Private Treppenschrägaufzüge.** Nach § 1 Abs 4 gilt § 16 für sie nur sinngemäß; welche Tatbestände dann greifen, folgt aus
+   den anwendbaren Pflichten (`KtnAG.Geltung.bestimmungGilt`). `stufe` setzt voraus, dass die verletzte Pflicht gilt.
+4. **Höchststrafe, Versuch und Ersatzfreiheitsstrafe** stehen in `KtnAG.Betrieb`; die Subsidiarität nach § 22 Abs 1 VStG ist
    vorausgesetzt.
 
 ## Geltungsbeginn
@@ -53,7 +55,7 @@ das dem Betreiber keine Pflicht auferlegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 K-AG (welche Pflichtverletzung von Betreiber, Wärter, Betreuungsunternehmen, Prüfer in welche Stufe fällt) | `behebungsfrist_keine_eigene_strafe`, `pruefer_nie_hohe_stufe`
+-- Modultabelle: § 16 K-AG (welche Pflichtverletzung von Betreiber, Wärter, Betreuungsunternehmen, Prüfer in welche Stufe fällt) | `behebungsfrist_keine_eigene_strafe`, `pruefer_hohe_stufe_nur_wiederbetrieb`
 
 namespace AustrianLawLean.KtnAG.Strafen
 
@@ -67,7 +69,7 @@ inductive Adressat where
   | waerter
   | unternehmen
   | aufzugspruefer
-  /-- Jede andere Person (nur lit d, e der Abs 1 und 2, die nicht nach der Stellung fragen). -/
+  /-- Jede andere Person (nur Abs 1 lit d und e und Abs 2 lit d, die nicht nach der Stellung fragen). -/
   | sonstige
   deriving DecidableEq, Repr
 
@@ -122,9 +124,9 @@ def hoechststrafe (tattag : Datum) (a : Adressat) (v : Verstoss) : Option Nat :=
 
 /-! ## Sätze -/
 
-/-- § 16 Abs 2 lit e: Der Aufzugsprüfer kann nur mit der höheren Stufe bestraft werden, wenn er wie jede Person eine Anlage
+/-- § 16 Abs 2 lit e: Den Aufzugsprüfer trifft die höhere Stufe nur, wenn er wie jede Person eine Anlage
     entgegen § 10 wieder oder trotz Untersagung in Betrieb nimmt. -/
-theorem pruefer_nie_hohe_stufe (v : Verstoss) (h : stufe .aufzugspruefer v = some .abs1) :
+theorem pruefer_hohe_stufe_nur_wiederbetrieb (v : Verstoss) (h : stufe .aufzugspruefer v = some .abs1) :
     v = .wiederbetriebEntgegenP10 ∨ v = .betriebTrotzUntersagung := by
   cases v <;> simp [stufe] at h <;> simp
 
@@ -173,6 +175,6 @@ example : hoechststrafe ⟨2027, 1, 1⟩ .unternehmen .waerterOhneEintragung = n
 example : hoechststrafe ⟨2013, 12, 31⟩ .betreiber .p9abs1 = none := by decide
 example : (.wiederbetriebEntgegenP10 : Verstoss) = .wiederbetriebEntgegenP10 ∨
     (.wiederbetriebEntgegenP10 : Verstoss) = .betriebTrotzUntersagung :=
-  pruefer_nie_hohe_stufe .wiederbetriebEntgegenP10 (by decide)
+  pruefer_hohe_stufe_nur_wiederbetrieb .wiederbetriebEntgegenP10 (by decide)
 
 end AustrianLawLean.KtnAG.Strafen

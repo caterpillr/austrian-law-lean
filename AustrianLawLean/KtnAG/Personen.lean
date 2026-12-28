@@ -27,11 +27,13 @@ Zitate (wörtlich):
 5. **§ 15 Abs 10 lit e.** ‚länger als zwei Jahre‘: Genau zwei Jahre nach der letzten Ausübung ist die Frist noch nicht
    überschritten; ein Ende an einem freien Tag wird nicht verschoben (bloßer Zeitablauf).
 6. **Anwendungsbereich** nach § 1 ist vorausgesetzt.
+7. **Übergang.** Verfahren, die beim Inkrafttreten des LGBl. Nr. 48/2021 anhängig waren, laufen nach bisherigem Recht weiter
+   (Art VI Abs 2); die Funktionen zu § 15 beantworten solche Verfahren nicht.
 
 ## Geltungsbeginn
 
 §§ 8 (Fassung ab 1. Jänner 2014), 11 bis 14 (ab 1. Juli 2011): Das Modell rechnet ab dem 1. Jänner 2014. § 15 ab 1. Juni 2021;
-davor verlangte er Erfahrung mit ‚der betroffenen Hebeanlagengruppe(n)‘, weshalb `bestellbar`, `giltAlsBestellt` und
+in der Fassung vom 1. Jänner 2014 verlangte er Erfahrung mit ‚der betroffenen Hebeanlagengruppe(n)‘, weshalb `bestellbar`, `giltAlsBestellt` und
 `zuWiderrufen` vor diesem Tag `offen` oder `none` sagen. Aufzugsprüfer und Aufzugswärter nach früherem Recht gelten weiter
 (§ 18 Abs 3; Art II Abs 3 LGBl. Nr. 47/2011).
 
@@ -86,13 +88,15 @@ def prueferAnzeige (tag : Datum) (waerterBestellt unternehmenBestellt : Bool) : 
 
 /-! ## Wärter (§ 12 Abs 2 und 4) -/
 
-/-- § 12 Abs 2 Satz 3 und Abs 4: Darf der Wärter tätig sein? Erst nach der Eintragung durch den Prüfer und nicht mehr nach der
-    Streichung. -/
+/-- § 12 Abs 2 Satz 3 und Abs 4: Steht die Eintragung der Tätigkeit nicht entgegen? Erst nach der Eintragung durch den Prüfer
+    und nicht mehr nach der Streichung. Die Voraussetzungen der Bestellung (§ 12 Abs 1: Alter, Eignung, Verlässlichkeit) prüft
+    `KtnAG.Betrieb.waerterBestellbar`. -/
 def waerterDarfTaetigSein (tag : Datum) (eingetragen gestrichen : Bool) : Option Bool :=
   if tag.lt fassungAb then none else some (eingetragen && !gestrichen)
 
 /-- § 12 Abs 4: Streichung, Entzug des Zeugnisses und Untersagung der Tätigkeit, wenn sich der Wärter als unzuverlässig oder als
-    geistig oder körperlich nicht geeignet erwiesen hat. Die fachliche Eignung nennt Abs 4 nicht. -/
+    geistig oder körperlich nicht geeignet erwiesen hat. Die fachliche Eignung nennt Abs 4 nicht; die Funktion beantwortet nur
+    die Streichung nach Abs 4. -/
 def waerterZuStreichen (tag : Datum) (unzuverlaessig koerperlichOderGeistigUngeeignet _fachlichUngeeignet : Bool) :
     Option Bool :=
   if tag.lt fassungAb then none else some (unzuverlaessig || koerperlichOderGeistigUngeeignet)
@@ -100,11 +104,12 @@ def waerterZuStreichen (tag : Datum) (unzuverlaessig koerperlichOderGeistigUngee
 /-! ## Betreuungsunternehmen (§ 13) -/
 
 /-- § 13 Abs 1: darf der Betreiber das Unternehmen beauftragen? Schriftlich, mit Anschluss an ein Leitsystem für Fernnotrufe
-    (lit a), Eignung des Unternehmens (lit b, Wertung) und Ausfertigung des Vertrags im Aufzugsbuch (lit c). -/
-def unternehmenBeauftragbar (tag : Datum) (schriftlich fernueberwachung : Bool) (geeignet : Wertung) (vertragImBuch : Bool) :
-    Wertung :=
+    (lit a), Eignung des Unternehmens (lit b, Wertung) und Ausfertigung des Vertrags im Aufzugsbuch (lit c). `untersagt`: die
+    Behörde hat die Tätigkeit nach § 13 Abs 3 untersagt. -/
+def unternehmenBeauftragbar (tag : Datum) (schriftlich fernueberwachung : Bool) (geeignet : Wertung)
+    (vertragImBuch untersagt : Bool) : Wertung :=
   if tag.lt fassungAb then .offen
-  else (Wertung.ofBool (schriftlich && fernueberwachung && vertragImBuch)).und geeignet
+  else (Wertung.ofBool (schriftlich && fernueberwachung && vertragImBuch && !untersagt)).und geeignet
 
 /-- § 13 Abs 3: Untersagung der Tätigkeit eines als unzuverlässig erwiesenen Unternehmens. -/
 def unternehmenZuUntersagen (tag : Datum) (unzuverlaessig : Wertung) : Wertung :=
@@ -120,6 +125,7 @@ inductive Person where
   | ausfuehrendesUnternehmen
   | betreiber
   | waerter
+  | betreuungsunternehmen
   deriving DecidableEq, Repr
 
 /-- Die Art der Eintragung. -/
@@ -128,16 +134,20 @@ inductive Eintragung where
   | behebungsbestaetigung
   /-- § 11 Abs 2: Vermerk über Wärter oder Betreuungsunternehmen. -/
   | betreuungsvermerk
+  /-- § 8 Abs 4: Unterschrift zur Kenntnisnahme des Befundes. -/
+  | kenntnisnahme
   /-- Alle übrigen Eintragungen. -/
   | sonstige
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 2 letzter Satz: Eintragungen macht nur der Prüfer oder die Behörde; abgesehen von der Bestätigung nach § 9 Abs 1
-    (ausführendes Unternehmen) und dem Vermerk nach § 11 Abs 2 (Betreiber, Lesart: er ist zur Bestellung verpflichtet). -/
+    (ausführendes Unternehmen) und dem Vermerk nach § 11 Abs 2 (Betreiber, Lesart: er ist zur Bestellung verpflichtet). Die
+    Unterschrift zur Kenntnisnahme nach § 8 Abs 4 leisten Wärter oder Betreuungsunternehmen. -/
 def darfEintragen (tag : Datum) (p : Person) (e : Eintragung) : Option Bool :=
   if tag.lt fassungAb then none
   else some (p = .aufzugspruefer || p = .behoerde || (e = .behebungsbestaetigung && p = .ausfuehrendesUnternehmen)
-    || (e = .betreuungsvermerk && p = .betreiber))
+    || (e = .betreuungsvermerk && p = .betreiber)
+    || (e = .kenntnisnahme && (p = .waerter || p = .betreuungsunternehmen)))
 
 /-! ## Aufzugsprüfer (§ 15) -/
 
@@ -172,6 +182,8 @@ inductive Praxisart where
 /-- Der Antrag auf Bestellung. -/
 structure Bewerbung where
   ausbildung : Ausbildung
+  /-- § 15 Abs 2 lit a Z 1 bis 3: Elektrotechnik, Maschinenbau oder eine vergleichbare Richtung. -/
+  richtungPasst : Wertung
   praxisDauerMonate : Nat
   praxisart : Praxisart
   /-- § 15 Abs 2 lit b Satz 1: zeitlicher Zusammenhang mit der Ausbildung. -/
@@ -183,16 +195,18 @@ structure Bewerbung where
   /-- § 15 Abs 5 Satz 1: wirtschaftliche Abhängigkeit von Bau- oder Instandhaltungsunternehmen. -/
   wirtschaftlichAbhaengig : Bool
 
-/-- § 15 Abs 2 lit b und Abs 3: Nachweis der Praxis in Art und Zusammenhang. Mit anderem Nachweis bleibt es beim Ermessen. -/
+/-- § 15 Abs 2 lit b und Abs 3: Nachweis der Praxis in Art und Zusammenhang. Der zeitliche Zusammenhang muss auch beim anderen
+    Nachweis bestehen (Lesart); ob von den Nachweisen abgesehen wird, ist Ermessen. -/
 def praxisNachgewiesen (b : Bewerbung) : Wertung :=
-  if b.praxisart != .andere then b.zusammenhang
-  else if b.andersNachgewiesen then .offen else .nein
+  b.zusammenhang.und
+    (if b.praxisart != .andere then .ja else if b.andersNachgewiesen then .offen else .nein)
 
 /-- § 15 Abs 1, 2, 3 und 5: Ist die Person zu bestellen? Sie „hat“ bestellt zu werden, wenn alles vorliegt. -/
 def bestellbar (tag : Datum) (b : Bewerbung) : Wertung :=
   if tag.lt prueferAb then .offen
   else ((Wertung.ofBool (b.schriftlich && !b.wirtschaftlichAbhaengig
-      && decide (praxisMonate b.ausbildung ≤ b.praxisDauerMonate))).und (praxisNachgewiesen b)).und b.verlaesslich
+      && decide (praxisMonate b.ausbildung ≤ b.praxisDauerMonate))).und b.richtungPasst).und
+      ((praxisNachgewiesen b).und b.verlaesslich)
 
 /-- § 15 Abs 5 Satz 2: Die Bestellung nach Bundes- oder anderem Landesrecht gilt als Bestellung nach diesem Gesetz. -/
 def giltAlsBestellt (tag : Datum) (bestelltNachKaernten bestelltAnderswo : Bool) : Option Bool :=
@@ -221,13 +235,13 @@ def zuWiderrufen (tag : Datum) (l : Widerrufslage) : Option Bool :=
 
 /-! ## Sätze -/
 
-/-- § 12 Abs 4: Die fachliche Eignung ändert an der Streichung nichts. -/
+/-- § 12 Abs 4: Die fachliche Eignung ändert an der Streichung nach Abs 4 nichts (ausgewiesen: entfaltet die Definition). -/
 theorem fachliche_eignung_kein_streichungsgrund (tag : Datum) (u k f : Bool) :
     waerterZuStreichen tag u k f = waerterZuStreichen tag u k false := rfl
 
 /-- § 13 Abs 1 lit a: Ohne Anschluss an ein Leitsystem für Fernnotrufe ist kein Unternehmen beauftragbar. -/
-theorem ohne_fernueberwachung_kein_unternehmen (tag : Datum) (s v : Bool) (g : Wertung) (h : tag.lt fassungAb = false) :
-    unternehmenBeauftragbar tag s false g v = .nein := by
+theorem ohne_fernueberwachung_kein_unternehmen (tag : Datum) (s v u : Bool) (g : Wertung) (h : tag.lt fassungAb = false) :
+    unternehmenBeauftragbar tag s false g v u = .nein := by
   cases s <;> cases g <;> simp [unternehmenBeauftragbar, h, Wertung.ofBool, Wertung.und]
 
 /-- § 15 Abs 2 lit a: Die verlangte Praxis sinkt mit der höheren Ausbildung. -/
@@ -238,8 +252,8 @@ theorem praxis_sinkt :
 /-- § 15 Abs 5: Ein wirtschaftlich abhängiger Bewerber ist nie zu bestellen. -/
 theorem abhaengig_nie_bestellbar (tag : Datum) (b : Bewerbung) (h : b.wirtschaftlichAbhaengig = true)
     (ht : tag.lt prueferAb = false) : bestellbar tag b = .nein := by
-  cases hv : b.verlaesslich <;> cases hz : praxisNachgewiesen b <;>
-    simp [bestellbar, ht, h, hv, hz, Wertung.ofBool, Wertung.und]
+  cases hv : b.verlaesslich <;> cases hz : praxisNachgewiesen b <;> cases hr : b.richtungPasst <;>
+    simp [bestellbar, ht, h, hv, hz, hr, Wertung.ofBool, Wertung.und]
 
 /-! ## Beispiele -/
 
@@ -263,13 +277,14 @@ example : waerterZuStreichen ⟨2027, 1, 1⟩ false false true = waerterZuStreic
   fachliche_eignung_kein_streichungsgrund _ _ _ _
 example : waerterZuStreichen ⟨2013, 1, 1⟩ true true true = none := by decide
 
-example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .ja true = .ja := by decide
-example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ false true .ja true = .nein := by decide
-example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .ja false = .nein := by decide
-example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true false .ja true = .nein :=
-  ohne_fernueberwachung_kein_unternehmen _ _ _ _ (by decide)
-example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .offen true = .offen := by decide
-example : unternehmenBeauftragbar ⟨2013, 1, 1⟩ true true .ja true = .offen := by decide
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .ja true false = .ja := by decide
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .ja true true = .nein := by decide
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ false true .ja true false = .nein := by decide
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .ja false false = .nein := by decide
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true false .ja true false = .nein :=
+  ohne_fernueberwachung_kein_unternehmen _ _ _ _ _ (by decide)
+example : unternehmenBeauftragbar ⟨2027, 1, 1⟩ true true .offen true false = .offen := by decide
+example : unternehmenBeauftragbar ⟨2013, 1, 1⟩ true true .ja true false = .offen := by decide
 example : unternehmenZuUntersagen ⟨2027, 1, 1⟩ .ja = .ja := by decide
 example : unternehmenZuUntersagen ⟨2027, 1, 1⟩ .nein = .nein := by decide
 example : unternehmenZuUntersagen ⟨2013, 1, 1⟩ .ja = .offen := by decide
@@ -281,11 +296,14 @@ example : darfEintragen ⟨2027, 1, 1⟩ .ausfuehrendesUnternehmen .behebungsbes
 example : darfEintragen ⟨2027, 1, 1⟩ .ausfuehrendesUnternehmen .betreuungsvermerk = some false := by decide
 example : darfEintragen ⟨2027, 1, 1⟩ .betreiber .betreuungsvermerk = some true := by decide
 example : darfEintragen ⟨2027, 1, 1⟩ .betreiber .behebungsbestaetigung = some false := by decide
+example : darfEintragen ⟨2027, 1, 1⟩ .waerter .kenntnisnahme = some true := by decide
+example : darfEintragen ⟨2027, 1, 1⟩ .betreuungsunternehmen .kenntnisnahme = some true := by decide
+example : darfEintragen ⟨2027, 1, 1⟩ .betreiber .kenntnisnahme = some false := by decide
 example : darfEintragen ⟨2013, 1, 1⟩ .behoerde .sonstige = none := by decide
 
 /-- Eine Bewerbung mit HTL-Abschluss und drei Jahren im Aufzugsbau. -/
 def musterBewerbung : Bewerbung :=
-  { ausbildung := .htl, praxisDauerMonate := 36, praxisart := .aufzugsbau, zusammenhang := .ja, andersNachgewiesen := false,
+  { ausbildung := .htl, richtungPasst := .ja, praxisDauerMonate := 36, praxisart := .aufzugsbau, zusammenhang := .ja, andersNachgewiesen := false,
     schriftlich := true, verlaesslich := .ja, wirtschaftlichAbhaengig := false }
 
 example : bestellbar ⟨2027, 1, 1⟩ musterBewerbung = .ja := by decide
@@ -304,6 +322,10 @@ example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with praxisart := .ander
 example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with praxisart := .andere, andersNachgewiesen := true } = .offen := by
   decide
 example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with zusammenhang := .nein } = .nein := by decide
+example : bestellbar ⟨2027, 1, 1⟩
+    { musterBewerbung with praxisart := .andere, andersNachgewiesen := true, zusammenhang := .nein } = .nein := by decide
+example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with richtungPasst := .nein } = .nein := by decide
+example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with richtungPasst := .offen } = .offen := by decide
 example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with schriftlich := false } = .nein := by decide
 example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with verlaesslich := .offen } = .offen := by decide
 example : bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with wirtschaftlichAbhaengig := true } = .nein :=
