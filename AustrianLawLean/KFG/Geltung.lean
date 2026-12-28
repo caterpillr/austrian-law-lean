@@ -11,7 +11,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **E-Scooter** bis 600 Watt und 25 km/h sind keine Kraftfahrzeuge. Mit Sitz, großen Rädern oder mehr Leistung schon.
 * **Sehr langsame Fahrzeuge** bis 10 km/h sind von den meisten Regeln befreit. Der Höchstwert muss aber angeschrieben sein, und die Behörde darf sie überprüfen.
 * **Auf der gesperrten Rennstrecke** gelten die meisten Regeln während der Veranstaltung und des Trainings nicht.
-* **Seit wann:** Der Satz über L1e-B gilt seit 1. Oktober 2026. Dass E-Scooter keine Kraftfahrzeuge sind, steht seit 24. April 2026 ausdrücklich im Gesetz. 250 Watt und 25 km/h galten beim E-Bike auch davor schon. Für die Zeit vor dem 23. April 2026 ist das Modell nicht geprüft.
+* **Seit wann:** Der Satz über L1e-B gilt seit 1. Oktober 2026. Dass E-Scooter keine Kraftfahrzeuge sind, steht seit 1. Mai 2026 ausdrücklich im Gesetz. 250 Watt und 25 km/h galten beim E-Bike auch davor schon. Für die Zeit vor dem 1. Mai 2026 ist das Modell nicht geprüft.
 
 ## Rechtsprechung
 
