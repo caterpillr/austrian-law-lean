@@ -28,15 +28,16 @@ Quelle: RIS, Kärntner Gemeindehaushaltsgesetz (K-GHG), Gesetzesnummer 20000355,
   auf § 35 Abs 2 der alten Gemeindehaushaltsordnung): für 2020 und 2021 höchstens „45 Prozent der veranschlagten
   Einnahmen des Abschnittes 92“ des Finanzjahres 2019. Art. VII Abs 5 (LGBl. Nr. 78/2023): „Art. I Z 17a dieses Gesetzes tritt
   mit Ablauf des 31. Dezember 2026 außer Kraft. Gleichzeitig tritt § 37 Abs. 2 zweiter Satz K-GHG in der Fassung des Gesetzes
-  LGBl. Nr. 80/2019 wieder in Kraft.“
+  LGBl. Nr. 80/2019 wieder in Kraft.“ Die Novelle LGBl. Nr. 72/2026 (`LGBLA_KA_20261119_72`, kundgemacht am 19. November 2026)
+  hebt diese Übergangsbestimmung in ihrem Art. XIV Abs 1 auf; § 37 selbst ändert sie nicht. Die Anlage 1 im RIS zeigt Abs 5 am
+  28. Dezember 2026 noch.
 
 ## Geltungsbeginn
 
 §§ 23 bis 55 gelten seit dem 1. Jänner 2020. `kontokorrentZulaessig` gibt vor dem 1. August 2020 `none` (die Grenze nach der alten
 Gemeindehaushaltsordnung ist nicht modelliert), dann 45 Prozent (bis Ende 2021, auf die Einnahmen 2019), 33
-Prozent (2022 bis 17. November 2023), 50 Prozent (18. November 2023 bis 31. Dezember 2026) und ab 1. Jänner 2027 wieder 33
-Prozent (Art. VII Abs 5). Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt in § 37 noch 50 Prozent; das Modell folgt der
-Übergangsbestimmung. Eine spätere, nicht berücksichtigte Novelle kann sie ändern. Die Fassungen vor 2020 sind nicht modelliert. Funktionen ohne
+Prozent (2022 bis 17. November 2023) und seither 50 Prozent. Die in Art. VII Abs 5 angeordnete Rückkehr zu 33 Prozent ab 1. Jänner
+2027 ist durch LGBl. Nr. 72/2026 vorher weggefallen; auch die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt in § 37 50 Prozent. Die Fassungen vor 2020 sind nicht modelliert. Funktionen ohne
 Angabe von Träger und Tag (etwa `kontokorrentProzent`, `kontokorrentAnlass`, `zweckwidmungAenderbar`, `tagesabschlussGemeinsam`)
 prüfen Beginn und Träger nicht.
 
@@ -48,15 +49,15 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 
 ## Lesarten
 
-* **Ab dem 1. Jänner 2027:** Art. VII Abs 5 lässt „Art. I Z 17a“ außer Kraft treten und die alte Fassung des zweiten Satzes wieder
-  gelten, also 33 Prozent.
+* **Ab dem 1. Jänner 2027:** Die Novelle LGBl. Nr. 72/2026 nennt für ihr Inkrafttreten keinen eigenen Tag. Das Modell nimmt an, dass
+  sie vor dem Ablauf des 31. Dezember 2026 in Kraft war, die Befristung also nie wirksam wurde.
 * **45 Prozent:** Art. V Abs 4 ersetzt für 2020 und 2021 die 33 Prozent; die Basis sind die Einnahmen 2019, nicht die
   zweitvorangegangenen Jahre.
 
 ## Befunde
 
-* **Die Grenze sinkt am 1. Jänner 2027 (`kontokorrent_2027_sinkt`).** Was am 31. Dezember 2026 noch zulässig ist, kann am
-  nächsten Tag über der Grenze liegen: zwischen 33 und 50 Prozent der Basis.
+* **Die Grenze bleibt ab 2027 bei 50 Prozent (`kontokorrent_ab_2024`).** Die Befristung bis Ende 2026 wurde wenige Wochen
+  vor ihrem Ablauf aufgehoben; wer nur die Übergangsbestimmung von 2023 liest, rechnet ab 2027 zu Unrecht mit 33 Prozent.
 * **Die Darlehen aus Reserven waren nicht durchgehend gleich weit offen (`gleichgewicht_luecke_2022`):** 2022 bis November 2023
   nur für investive Vorhaben.
 
@@ -67,7 +68,7 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 § 41 Abs 1 letzter Satz (Ratenbewilligung durch den Bürgermeister).
 -/
 
--- Modultabelle: §§ 36 bis 39, 41, 52 Abs 6 K-GHG samt Art. V Abs 4 und VII Abs 5 der Anlage | `kontokorrent_2027_sinkt`, `gleichgewicht_luecke_2022`, `fehlbetrag_ersatz`
+-- Modultabelle: §§ 36 bis 39, 41, 52 Abs 6 K-GHG samt Art. V Abs 4 und VII Abs 5 der Anlage | `kontokorrent_ab_2024`, `gleichgewicht_luecke_2022`, `fehlbetrag_ersatz`
 
 namespace AustrianLawLean.KtnGHG.Kasse
 
@@ -82,12 +83,12 @@ def seit2020 {α : Type} (t : Traeger) (tag : Datum) (x : α) : Option α :=
 
 /-! ## § 37: Kontokorrentrahmen -/
 
-/-- § 37 Abs 2 Satz 2 mit Art. V Abs 4 und Art. VII Abs 5: der Prozentsatz an dem Tag. -/
+/-- § 37 Abs 2 Satz 2 mit Art. V Abs 4: der Prozentsatz an dem Tag. Die Befristung der 50 Prozent (Art. VII Abs 5) ist durch LGBl.
+Nr. 72/2026 aufgehoben. -/
 def kontokorrentProzent (tag : Datum) : Nat :=
   if Datum.lt tag ⟨2022, 1, 1⟩ then 45
   else if Datum.lt tag ⟨2023, 11, 18⟩ then 33
-  else if Datum.lt tag ⟨2027, 1, 1⟩ then 50
-  else 33
+  else 50
 
 /-- Die beiden Basen: die Abgaben (Abschnitt 92) des zweitvorangegangenen Jahres und die veranschlagten Einnahmen 2019 (für 2020
 und 2021). Beträge in Cent. -/
@@ -104,16 +105,21 @@ def kontokorrentZulaessig (t : Traeger) (b : Basis) (gesamt : Nat) (tag : Datum)
   if Datum.lt tag ⟨2020, 8, 1⟩ then none
   else seit2020 t tag (imAnteil gesamt (kontokorrentBasis b tag) (kontokorrentProzent tag) 100)
 
-/-- Mit der Basis 1 000 000 Euro: am 31. Dezember 2026 sind 400 000 Euro zulässig, am 1. Jänner 2027 nicht. Am Jahreswechsel
-ändert sich in der Wirklichkeit auch die Basis (das zweitvorangegangene Jahr); hier ist sie in beiden Jahren gleich angenommen. -/
-theorem kontokorrent_2027_sinkt :
-    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2026, 12, 31⟩ = some true ∧
-    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2027, 1, 1⟩ = some false := by decide +kernel
+/-- Ab dem Jahr 2024 beträgt die Grenze an jedem Tag 50 Prozent, auch ab 2027. -/
+theorem kontokorrent_ab_2024 (tag : Datum) (h : 2024 ≤ tag.jahr) : kontokorrentProzent tag = 50 := by
+  have h1 : Datum.lt tag ⟨2022, 1, 1⟩ = false := by simp [Datum.lt]; omega
+  have h2 : Datum.lt tag ⟨2023, 11, 18⟩ = false := by simp [Datum.lt]; omega
+  simp [kontokorrentProzent, h1, h2]
+
+/-- Mit der Basis 1 000 000 Euro sind 400 000 Euro am 31. Dezember 2026 und am 1. Jänner 2027 zulässig. Am Jahreswechsel ändert sich
+in der Wirklichkeit auch die Basis (das zweitvorangegangene Jahr); hier ist sie in beiden Jahren gleich angenommen. -/
+example : kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2026, 12, 31⟩ = some true ∧
+    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2027, 1, 1⟩ = some true := by decide +kernel
 
 example : kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 50000000 ⟨2026, 6, 1⟩ = some true ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 50000001 ⟨2026, 6, 1⟩ = some false ∧
-    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 33000000 ⟨2027, 6, 1⟩ = some true ∧
-    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 33000001 ⟨2027, 6, 1⟩ = some false ∧
+    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 50000000 ⟨2027, 6, 1⟩ = some true ∧
+    kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 50000001 ⟨2027, 6, 1⟩ = some false ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 33000001 ⟨2023, 11, 17⟩ = some false ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 33000001 ⟨2023, 11, 18⟩ = some true ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 45000000 ⟨2021, 12, 31⟩ = some true ∧

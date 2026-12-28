@@ -19,10 +19,10 @@ open AustrianLawLean.KtnGHG
 
 /-- **Frage:** Eine Kärntner Gemeinde hat 2026 ihr Konto bis zu 40 Prozent der Abgaben des zweitvorangegangenen Jahres überzogen.
 Darf sie das auch noch am 1. Jänner 2027?
-**Antwort:** Nein. Bis Ende 2026 liegt die Grenze bei 50 Prozent, ab 2027 wieder bei 33 Prozent (§ 37 Abs 2 K-GHG mit Art. VII
-Abs 5 der Novelle LGBl. Nr. 78/2023). Eine spätere Novelle ist nicht berücksichtigt. -/
+**Antwort:** Ja, was die Höchstgrenze betrifft, wenn auch die Abgaben des dann maßgeblichen Jahres so hoch sind: Sie bleibt bei 50 Prozent (§ 37 Abs 2 K-GHG). Die
+Rückkehr zu 33 Prozent, die die Novelle LGBl. Nr. 78/2023 für 2027 vorsah, hat LGBl. Nr. 72/2026 aufgehoben. -/
 theorem ueberziehung_2027 :
-    Kasse.kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2027, 1, 1⟩ = some false := by decide +kernel
+    Kasse.kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2027, 1, 1⟩ = some true := by decide +kernel
 
 /-- **Frage:** Darf eine Kärntner Gemeinde Geld aus ihren Rücklagen vorübergehend nehmen, um 2027 das Budget im Gleichgewicht zu
 halten, wenn der Gemeinderat es beschließt?

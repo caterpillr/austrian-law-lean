@@ -85,3 +85,15 @@ Von den als wirkungslos vermerkten Abschnitten nachgelesen: §§ 3 und 4 (ohne F
 | 13 | Fehlende Paragraphen in `## Nicht modelliert` ergänzt. |
 
 Die Änderungen nach diesem Review wurden gebaut und mit den Zitat- und Hinweisprüfungen geprüft, nicht noch einmal unabhängig gegengelesen.
+
+## Nachtrag: Schlussprüfung (28. 12. 2026)
+
+**Falsches Ergebnis (Klasse 1), von beiden Reviews nicht gefunden:** `kontokorrentProzent` gab ab dem 1. Jänner 2027 33 Prozent (Art. VII
+Abs 5 der Novelle LGBl. Nr. 78/2023). Die Novelle LGBl. Nr. 72/2026, kundgemacht am 19. November 2026, hebt diese Übergangsbestimmung in
+Art. XIV Abs 1 auf. Die Grenze bleibt bei 50 Prozent, wie es auch die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt. Die Aussagen oben und im
+ersten Review zu 33 Prozent ab 2027 sind damit überholt.
+
+Erledigt: `kontokorrentProzent`, Satz `kontokorrent_ab_2024` statt `kontokorrent_2027_sinkt`, die Frage `ueberziehung_2027` (jetzt „Ja“),
+der Befund auf der Webseite. Dieselbe Novelle fasst § 99 Abs 1 K-AGO neu; keine Funktion hängt daran, der Kopf von `KtnAGO/Aufsicht` nennt
+es. Für die Steiermark und das Burgenland ergab die Suche in den Landesgesetzblättern (Titel, neueste Treffer) keine spätere Änderung der
+hier verwendeten Gesetze.

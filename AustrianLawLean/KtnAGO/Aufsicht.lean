@@ -37,7 +37,8 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung (K-AGO), Gesetzesnummer 100002
 
 § 15 ab 1. Jänner 2017, § 99 ab 1. Februar 2015, § 100 und § 101 ab 1. Jänner 2014, § 103 ab 8. Oktober 2020, §§ 93 Abs 3,
 98a, 102 und 104a ab 1. Jänner 2023, §§ 96 und 98 ab 6. Oktober 1998. Die Funktionen nehmen den Tag der Maßnahme und geben für
-einen früheren Tag `none`; `innerhalbDreiJahre`, `unbedingtNotwendig` und `unbedeutend` prüfen den Beginn nicht. Ältere Fassungen sind nicht gelesen. Die K-AGO gilt nicht für Klagenfurt und Villach (eigene
+einen früheren Tag `none`. § 99 Abs 1 (Mitteilung kundgemachter Verordnungen) hat LGBl. Nr. 72/2026, kundgemacht am 19. November 2026, neu
+gefasst; das RIS zeigt am 28. Dezember 2026 noch die alte Fassung. Keine Funktion hängt daran. `innerhalbDreiJahre`, `unbedingtNotwendig` und `unbedeutend` prüfen den Beginn nicht. Ältere Fassungen sind nicht gelesen. Die K-AGO gilt nicht für Klagenfurt und Villach (eigene
 Stadtrechte); die Funktionen setzen eine Gemeinde nach der K-AGO voraus.
 
 ## Annahme zum Anwendungsbereich

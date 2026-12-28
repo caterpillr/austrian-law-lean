@@ -86,3 +86,11 @@ die Mängel der Wahlkarte.
 | F5 | Beispiele an den Grenzen für Landeswahlvorschlag, Ergänzung, Erklärung nach § 38 Abs 4 und Rückzug 16:00/16:01; Befund zur Überzahl als „zum Beispiel“ formuliert. |
 | F6 | Wahltag 19. Jänner 2025 (RIS, Verordnung über die Landtagswahl 2025, § 2, `LBG40027136`), Eingang 13. Dezember 2024; die zweite Frage nennt das Burgenland. |
 | F7 | Docstring von `vor_giltAb_offen`, Befund zu `frist_nie_frueher`, Docstring von `verschiedene_parteien` und Kopf von `Stichzeit` enger gefasst. |
+
+## Nachtrag: Schlussprüfung (28. 12. 2026)
+
+| Fund | Erledigung |
+|---|---|
+| `pruefe`: Vorzugsstimmen für verschiedene Parteien, keine davon gültig, und ein Kreuz für genau eine Partei ergaben „gültig“. § 61 Abs 4 nennt den Fall nicht, ebenso wenig wie den in F3. | `offen` (Lesart 5, `nurKreuz`); Satz `verschiedene_parteien` angepasst |
+| `kuvert`: Zwei offene Zettel verschiedener Parteien ergaben immer „ungültig“. Das stimmt nur, wenn beide an derselben Lesart 3 hängen. | sonst `offen`; Satz `kuvert_offen` ergänzt |
+| `aufnahmeNachAusschluss`: „ja“ auch für ein Begehren vor dem Ende des Ausschlusses, wozu § 21 Abs 2 nichts sagt | `offen`, mit Beispiel |

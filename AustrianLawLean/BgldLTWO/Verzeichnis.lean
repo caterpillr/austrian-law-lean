@@ -101,10 +101,12 @@ def berichtigungRechtzeitig (ausschreibung : Datum) (stichtag eingang : Nat) : W
   abGiltAb ausschreibung
     (if eingang < auflageBeginn stichtag then .nein else (auflageEnde stichtag).rechtzeitig eingang)
 
-/-- § 21 Abs 2 Satz 2: Aufnahme begehren kann, wessen Ausschluss erst nach dem Stichtag endet, bis zum Ende der Einsichtsfrist. -/
+/-- § 21 Abs 2 Satz 2: Aufnahme begehren kann, wessen Ausschluss erst nach dem Stichtag endet, bis zum Ende der Einsichtsfrist.
+    Ob das schon vor dem Ende des Ausschlusses geht, sagt der Text nicht (`offen`). -/
 def aufnahmeNachAusschluss (ausschreibung : Datum) (stichtag ausschlussEnde eingang : Nat) : Wertung :=
   abGiltAb ausschreibung
-    (if ausschlussEnde ≤ stichtag then .offen else (auflageEnde stichtag).rechtzeitig eingang)
+    (if ausschlussEnde ≤ stichtag then .offen
+     else ((auflageEnde stichtag).rechtzeitig eingang).und (if ausschlussEnde ≤ eingang then .ja else .offen))
 
 /-- § 26 Abs 2: Verlangen nach Ausdrucken bis zum achten Tag nach dem Stichtag. -/
 def ausdruckeRechtzeitig (ausschreibung : Datum) (stichtag eingang : Nat) : Wertung :=
@@ -190,6 +192,7 @@ example :
     let a : Datum := ⟨2024, 10, 30⟩
     let s := Datum.toTag ⟨2024, 11, 12⟩
     aufnahmeNachAusschluss a s (s + 1) (Datum.toTag ⟨2024, 12, 5⟩) = .ja ∧
+    aufnahmeNachAusschluss a s (Datum.toTag ⟨2024, 12, 5⟩) (Datum.toTag ⟨2024, 12, 4⟩) = .offen ∧
     aufnahmeNachAusschluss a s s (Datum.toTag ⟨2024, 12, 5⟩) = .offen := by
   decide +kernel
 

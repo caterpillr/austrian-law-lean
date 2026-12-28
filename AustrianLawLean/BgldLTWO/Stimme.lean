@@ -56,7 +56,8 @@ geprüft; die Regel trifft nur die danach gültigen Stimmen. (3) § 61 Abs 4 Z 2
 einer der beiden Listen reicht, ist offen.
 (4) Ob die vom Wahltag zurückgerechnete Frist des § 54c Abs 3 Z 1 nach § 88 Abs 1 auf den nächsten Werktag rückt, ist offen (siehe
 `Wahlen.Stichzeit`). (5) Überzählige Vorzugsstimmen für eine Partei und ein Kreuz bei einer anderen: § 61 Abs 4 nennt den Fall
-nicht; ob nach § 62 Abs 1 Z 5 noch eindeutig ist, welche Partei gewählt wurde, ist offen.
+nicht; ob nach § 62 Abs 1 Z 5 noch eindeutig ist, welche Partei gewählt wurde, ist offen. Ebenso, wenn Vorzugsstimmen für verschiedene
+Parteien alle ungültig sind und ein Kreuz genau eine Partei bezeichnet.
 
 ## Nicht modelliert
 
@@ -137,7 +138,8 @@ def gueltigeVorzugsstimmen (z : Zettel) : List Nat :=
 inductive Ergebnis where
   | gueltig (partei : Nat)
   | ungueltig
-  /-- Der Text lässt es offen (Lesart 3): gültig für `partei` oder ungültig. -/
+  /-- Der Text lässt es offen (Lesarten 3 und 5): bei einem Zettel gültig für `partei` oder ungültig; bei einem Kuvert mit offenen
+      Zetteln verschiedener Parteien ist `partei` nur die erste davon. -/
   | offen (partei : Nat)
   deriving DecidableEq, Repr
 
@@ -147,6 +149,13 @@ def nachPartei (parteien : List Nat) : Ergebnis :=
   | [p] => .gueltig p
   | _ => .ungueltig
 
+/-- Lesart 5: Neben ungültigen Vorzugsstimmen, für die § 61 Abs 4 nichts sagt, macht ein Kreuz für genau eine Partei den Zettel nicht
+    sicher gültig (`offen`); ohne ein solches Kreuz ist er ungültig. -/
+def nurKreuz (parteien : List Nat) : Ergebnis :=
+  match nachPartei parteien with
+  | .gueltig q => .offen q
+  | x => x
+
 /-- § 61 Abs 4 Z 2: Mehrere Vorzugsstimmen derselben Partei über die Höchstzahl hinaus, ohne andere bezeichnete Partei. Ist zugleich
     genau eine andere Partei angezeichnet, regelt § 61 Abs 4 den Fall nicht; ob die Partei dann eindeutig hervorgeht (§ 62 Abs 1 Z 5),
     ist offen (Lesart 5). -/
@@ -155,22 +164,22 @@ def nachUeberzahl (z : Zettel) (p : Nat) : Ergebnis :=
     if 1 < z.landes.length && 3 < z.kreis.length then .gueltig p
     else if 1 < z.landes.length || 3 < z.kreis.length then (if z.parteien.isEmpty then .offen p else .gueltig p)
     else nachPartei z.parteien
-  else match nachPartei z.parteien with
-    | .gueltig q => .offen q
-    | x => x
+  else nurKreuz z.parteien
 
-/-- §§ 61, 62: Gültigkeit eines Stimmzettels. -/
+/-- §§ 61, 62: Gültigkeit eines Stimmzettels. Ist keine Vorzugsstimme gültig, stehen aber welche für verschiedene Parteien auf dem Zettel,
+    nennt § 61 Abs 4 den Fall nicht: Ein Kreuz für genau eine Partei bleibt `offen` (Lesart 5). -/
 def pruefe (z : Zettel) : Ergebnis :=
   match gueltigeVorzugsstimmen z with
   | p :: _ => .gueltig p
   | [] =>
     match z.landes ++ z.kreis with
-    | p :: _ => if einePartei (z.landes ++ z.kreis) then nachUeberzahl z p else nachPartei z.parteien
+    | p :: _ => if einePartei (z.landes ++ z.kreis) then nachUeberzahl z p else nurKreuz z.parteien
     | [] => nachPartei z.parteien
 
 /-- § 61 Abs 6 und § 62 Abs 2 und 3: das Wahlkuvert mit seinen Stimmzetteln. Die offenen Zettel hängen an den Lesarten 3 und 5:
     Stehen zwei Parteien fest, ist die Stimme ungültig; steht eine fest, schadet nur ein offener Zettel einer anderen Partei; steht keine
-    fest, ist sie nur bei lauter offenen Zetteln derselben Partei offen. -/
+    fest, ist sie bei offenen Zetteln einer Partei offen. Bei offenen Zetteln verschiedener Parteien ist sie nur dann sicher ungültig, wenn
+    alle an derselben Lesart 3 hängen (kein Kreuz); sonst kann einer gelten und der andere nicht (`offen`). -/
 def kuvert (zettel : List Zettel) : Ergebnis :=
   let e := zettel.map pruefe
   let offene := e.filterMap (fun x => match x with | .offen p => some p | _ => none)
@@ -178,7 +187,9 @@ def kuvert (zettel : List Zettel) : Ergebnis :=
   | p :: r => if !r.all (· == p) then .ungueltig else if offene.all (· == p) then .gueltig p else .offen p
   | [] => match offene with
     | [] => .ungueltig
-    | q :: r => if r.all (· == q) then .offen q else .ungueltig
+    | q :: r =>
+      let ohneKreuz := zettel.all (fun z => match pruefe z with | .offen _ => z.parteien.isEmpty | _ => true)
+      if !r.all (· == q) && ohneKreuz then .ungueltig else .offen q
 
 /-- §§ 61, 62 für die Wahl am `wahltag`. -/
 def pruefeAm (wahltag : Datum) (z : Zettel) : Option Ergebnis := amWahltag wahltag (pruefe z)
@@ -229,9 +240,10 @@ theorem hoechstzahlen_bgld_ltwo :
   decide
 
 /-- **Satz (verschiedene Parteien, § 61 Abs 3 Z 6):** Vorzugsstimmen für zwei Parteien (innerhalb der Höchstzahlen) zählen nur für die
-    bezeichnete; ist keine bezeichnet, ist der Zettel ungültig. -/
+    bezeichnete; ist keine bezeichnet, ist der Zettel ungültig. Ist eine dritte bezeichnet, bleibt keine Vorzugsstimme gültig, und ob das Kreuz
+    zählt, ist offen (Lesart 5). -/
 theorem verschiedene_parteien :
-    pruefe ⟨[2], [1], [2]⟩ = .gueltig 2 ∧ pruefe ⟨[], [1], [2]⟩ = .ungueltig ∧ pruefe ⟨[3], [1], [2]⟩ = .gueltig 3 := by
+    pruefe ⟨[2], [1], [2]⟩ = .gueltig 2 ∧ pruefe ⟨[], [1], [2]⟩ = .ungueltig ∧ pruefe ⟨[3], [1], [2]⟩ = .offen 3 := by
   decide
 
 /-- **Satz (Überzahl, § 61 Abs 4 Z 2):** Zu viele Stimmen auf beiden Listen zählen für die Partei; auf nur einer Liste ohne
@@ -250,10 +262,12 @@ theorem kuvert_faelle_bgld_ltwo :
   decide
 
 /-- **Satz (offene Zettel im Kuvert):** Was feststeht, bleibt: zwei Parteien ungültig, gleiche Partei gültig; nur ein offener Zettel
-    einer anderen Partei lässt die Antwort offen. -/
+    einer anderen Partei lässt die Antwort offen. Zwei offene Zettel verschiedener Parteien sind ungültig, wenn beide nur an Lesart 3 hängen,
+    sonst offen. -/
 theorem kuvert_offen :
     kuvert [⟨[1], [], []⟩, ⟨[2], [], []⟩, ⟨[], [1, 1], []⟩] = .ungueltig ∧ kuvert [⟨[1], [], []⟩, ⟨[], [1, 1], []⟩] = .gueltig 1 ∧
-    kuvert [⟨[2], [], []⟩, ⟨[], [1, 1], []⟩] = .offen 2 ∧ kuvert [⟨[], [1, 1], []⟩, ⟨[], [2, 2], []⟩] = .ungueltig := by
+    kuvert [⟨[2], [], []⟩, ⟨[], [1, 1], []⟩] = .offen 2 ∧ kuvert [⟨[], [1, 1], []⟩, ⟨[], [2, 2], []⟩] = .ungueltig ∧
+    kuvert [⟨[], [1, 1], []⟩, ⟨[3], [1], [2]⟩] = .offen 1 := by
   decide
 
 /-- **Satz (Briefwahl, § 54c Abs 3):** Wahl am 19. Jänner 2025: Freitag, 17., 14 Uhr rechtzeitig, eine Minute später nicht; die Abgabe
