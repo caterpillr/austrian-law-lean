@@ -117,7 +117,8 @@ theorem meldepflicht_befuerchtung_offen : meldepflicht ⟨true, false, .offen⟩
 /-- Ob der Nachweis nach der Militärentlassung rechtzeitig ist (§ 7: längstens zwei Wochen nach der Entlassung `entlassung`,
 Nachweis am Tag `nachweis`). Ende ist der vierzehnte Tag danach; ein freier letzter Tag rückt nach Art 5 EuFrÜb (Lesart, siehe Kopf). -/
 def militaerNachweisRechtzeitig (entlassung nachweis : Datum) : Wertung.Wertung :=
-  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage entlassung 14).toTag).rechtzeitig nachweis.toTag
+  if entlassung.jahr < 2000 then .offen  -- Tageszählung erst ab 2000
+  else ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage entlassung 14).toTag).rechtzeitig nachweis.toTag
 
 /-- § 7 (Beispiel): Entlassung am Donnerstag, 1. Oktober 2026; Ende am Donnerstag, 15. Oktober: rechtzeitig am 15. Oktober. -/
 theorem militaer_frist_donnerstag : militaerNachweisRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .ja := by decide

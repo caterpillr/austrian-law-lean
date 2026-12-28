@@ -133,7 +133,8 @@ def meldeberechtigtePflicht : Rolle → Bool
 /-- § 3 Abs 1 AIDSG: Meldung innerhalb einer Woche nach Feststehen der Diagnose (`diagnose`), Eingang am Tag `eingang`.
 Das Ende ist der siebte Tag nach der Diagnose; ein freier letzter Tag rückt nach Art 5 EuFrÜb (Lesart, siehe Kopf). -/
 def meldungRechtzeitig (diagnose eingang : Datum) : Wertung.Wertung :=
-  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage diagnose 7).toTag).rechtzeitig eingang.toTag
+  if diagnose.jahr < 2000 then .offen  -- Tageszählung erst ab 2000
+  else ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusTage diagnose 7).toTag).rechtzeitig eingang.toTag
 
 /-- Das Untersuchungsergebnis nach § 4 Abs 2 AIDSG. -/
 inductive Untersuchungsergebnis where
@@ -150,7 +151,8 @@ def gewerblichVerboten (hivNachgewiesen : Bool) (u : Untersuchungsergebnis) : Bo
 /-- § 4 Abs 2 AIDSG (Lesart): die nächste Untersuchung ist spätestens drei Kalendermonate nach der letzten fällig; ein freies
 Fristende rückt nach Art 5 EuFrÜb (Lesart). -/
 def untersuchungRechtzeitig (letzte heute : Datum) : Wertung.Wertung :=
-  ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusMonate letzte 3).toTag).rechtzeitig heute.toTag
+  if letzte.jahr < 2000 then .offen  -- Tageszählung erst ab 2000
+  else ((Fristende.Fristfunktion.handlung .art5).ende Fristende.argKalender (Datum.plusMonate letzte 3).toTag).rechtzeitig heute.toTag
 
 /-- Der Strafrahmen einer Verwaltungsübertretung nach § 9 AIDSG. -/
 inductive Strafrahmen where
