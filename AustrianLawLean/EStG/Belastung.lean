@@ -281,8 +281,7 @@ theorem freibetrag_lesarten_weichen_ab_gdw (grad : Nat) (eigene andere : Bool) :
   cases eigene <;> cases andere <;> simp <;> omega
 
 /-- § 35 Abs 1 und 3: Der Freibetrag in Cent. Stimmen die beiden Lesarten des Schlussteils nicht überein, ist das
-    Ergebnis `none`.
-    @key p35/abs1/s1 -/
+    Ergebnis `none`. -/
 def freibetragCent (grad : Nat) (eigene andere : Bool) : Option Nat :=
   if freibetragLesartGesamtCent grad eigene andere = freibetragLesartPersonCent grad eigene then
     some (freibetragLesartPersonCent grad eigene)

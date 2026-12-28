@@ -140,6 +140,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `
 
 ## Nicht modelliert
 
+* @nicht-modelliert p22/t1, p22/z1/satz1, p22/z1/satz2, p22/z1/strich1, p22/z1/strich2, p22/z1/s1, p22/z1/lita/satz1, p22/z1/lita/satz2, p22/z1/litb, p22/z1/litc: § 22 ist hier nur für den Stipendiensatz (Z 1 lit a Satz 3) erfasst; die Kataloge der selbständigen Einkünfte gehören nicht zum Befund.
+* @nicht-modelliert p22/z2, p22/z3, p22/z4, p22/z5: Weitere Arten selbständiger Arbeit; außerhalb des Stipendienfalls, noch nicht modelliert.
 * @nicht-modelliert p2/abs8/satz1: Einleitungssatz zu Z 1 bis 4 (ausländische Einkünfte); die Ziffern sind einzeln zugeordnet oder begründet.
 * @nicht-modelliert p2/abs8/z1: Verweisnorm: Für ausländische Einkünfte gelten die Bestimmungen dieses Bundesgesetzes; sie hat keine eigene Rechenregel und keine Voraussetzung.
 * @nicht-modelliert p2/abs8/z2: Gewinnermittlungsart, Wirtschaftsjahr und Betriebsstätte ausländischer Betriebe richten sich nach der inländischen Gewinnermittlung (§§ 4, 5, 2 Abs 5); der Satz ordnet nur zu und hat keine Zahl oder Frist, die zu prüfen wäre.

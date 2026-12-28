@@ -235,8 +235,7 @@ def mifiFreiAusschuettungGedeckeltCent (ausschuettungCent : Nat) : Nat := min au
 /-- Lesart B zu § 27 Abs 7 (so EStR 2000 Rz 6220): Die 15 000 Euro begrenzen den steuerfreien Betrag. -/
 def mifiFreiBetragGedeckeltCent (ausschuettungCent : Nat) : Nat := min (ausschuettungCent * 75 / 100) 1500000
 
-/-- Die Lesarten weichen genau dann ab, wenn 75 % der Ausschüttungen über 11 250 Euro liegen.
-    @key p27/abs7/satz1 -/
+/-- Die Lesarten weichen genau dann ab, wenn 75 % der Ausschüttungen über 11 250 Euro liegen. -/
 theorem mifi_lesarten_weichen_ab_gdw (a : Nat) :
     mifiFreiAusschuettungGedeckeltCent a ≠ mifiFreiBetragGedeckeltCent a ↔ 1125000 < a * 75 / 100 := by
   unfold mifiFreiAusschuettungGedeckeltCent mifiFreiBetragGedeckeltCent
