@@ -40,7 +40,10 @@ Gesetzesnummer 20000355, Fassung vom 27. Dezember 2026, CC BY 4.0. Die Bestimmun
 ## Geltungsbeginn
 
 §§ 1 bis 22 sind erstmals für den Voranschlag des Finanzjahres 2020 anzuwenden (Art. V Abs 2). Die Funktionen nehmen das
-Finanzjahr und geben für 2019 und früher `none`, für Klagenfurt und Villach ebenfalls `none`.
+Finanzjahr und geben für 2019 und früher `none`, für Klagenfurt und Villach ebenfalls `none`. Das Provisorium (§ 10) gibt
+erst ab 2021 eine Antwort: War der Voranschlag 2020 zu Beginn des Jahres nicht beschlossen, galt nach Art. V Abs 7 bis zum
+Beschluss „§ 16 K-GHO iVm. § 89 K-AGO“ in der alten Fassung. Funktionen ohne Träger und Finanzjahr (etwa `zustimmungNoetig`,
+`deckungsfaehig`, `anteilRichtig`) prüfen Beginn und Träger nicht.
 
 ## Rechtsprechung
 
@@ -59,7 +62,9 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
   gelegen; wird am siebenten Tag selbst beschlossen, ist es `offen`.
 * **Verfügungs- und Verstärkungsmittel ab 2022:** § 11 und § 14 Abs 2 verlangen einen Betrag aus den Zahlen von zwei Jahren
   davor, Art. V Abs 3 eine Untergrenze aus 2019. Liegt diese über dem Prozentsatz, verlangt der Text beides zugleich; das Modell
-  gibt `offen`, wenn der veranschlagte Betrag einer der beiden Vorgaben genügt, sonst `nein`.
+  gibt `offen`, wenn der veranschlagte Betrag der Betrag von 2019 ist oder dem Prozentsatz (§ 11) bzw. der Höchstgrenze (§ 14)
+  genügt, sonst `nein`.
+* **Deckungsfähigkeit:** „Für Abschnitte“ kann die Deckung innerhalb eines Abschnitts oder auch zwischen Abschnitten meinen.
 * **Zwölftel:** Ob termingemäße Verpflichtungen den Spielraum der übrigen Ausgaben mit aufbrauchen, sagt § 10 Abs 2 nicht.
 
 ## Befunde
@@ -114,13 +119,15 @@ example : auflageVorBeschluss .gemeinde 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩
     auflageVorBeschluss .gemeinde 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 6⟩ = some .nein ∧
     auflageVorBeschluss .klagenfurtOderVillach 2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ = none := by decide +kernel
 
-/-- § 6 Abs 1: Kann der Voranschlag mit Beginn des Finanzjahres wirksam werden? `inkraft` ist der Tag des Inkrafttretens der
-Verordnung. -/
-def rechtzeitigBeschlossen (t : Traeger) (finanzjahr : Nat) (inkraft : Datum) : Option Wertung :=
-  ab2020 t finanzjahr (Wertung.ofBool (Datum.le inkraft ⟨finanzjahr, 1, 1⟩))
+/-- § 6 Abs 1: Ist der Voranschlag so rechtzeitig beschlossen, dass er mit Beginn des Finanzjahres wirksam werden kann? Der
+Beschluss muss vor dem 1. Jänner liegen und die Verordnung (`inkraft`) spätestens an diesem Tag in Kraft treten; ein später
+Beschluss mit Rückwirkung genügt nicht. -/
+def rechtzeitigBeschlossen (t : Traeger) (finanzjahr : Nat) (beschluss inkraft : Datum) : Option Wertung :=
+  ab2020 t finanzjahr (Wertung.ofBool (Datum.lt beschluss ⟨finanzjahr, 1, 1⟩ && Datum.le inkraft ⟨finanzjahr, 1, 1⟩))
 
-example : rechtzeitigBeschlossen .gemeinde 2027 ⟨2027, 1, 1⟩ = some .ja ∧
-    rechtzeitigBeschlossen .gemeinde 2027 ⟨2027, 1, 2⟩ = some .nein := by decide +kernel
+example : rechtzeitigBeschlossen .gemeinde 2027 ⟨2026, 12, 15⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+    rechtzeitigBeschlossen .gemeinde 2027 ⟨2026, 12, 15⟩ ⟨2027, 1, 2⟩ = some .nein ∧
+    rechtzeitigBeschlossen .gemeinde 2027 ⟨2027, 3, 15⟩ ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
 
 /-- § 8 Abs 1: Ist ein Nachtragsvoranschlag zu beschließen? Wesentliche Veränderung des Voranschlags oder drohende wesentliche
 Störung des Haushaltsausgleichs. -/
@@ -129,22 +136,25 @@ def nachtragNoetig (wesentlichVeraendert stoerungDroht : Wertung) : Wertung := w
 /-- Eine drohende Störung allein genügt, auch wenn die Veränderung offen ist. -/
 theorem stoerung_genuegt_fuer_nachtrag (a : Wertung) : nachtragNoetig a .ja = .ja := by cases a <;> decide
 
-/-- § 8 Abs 2: Tritt der Nachtrag spätestens am 1. Dezember des laufenden Finanzjahres in Kraft? Ein Nachtrag für ein anderes
-als das laufende Jahr ist unzulässig. -/
-def nachtragRechtzeitig (t : Traeger) (finanzjahr : Nat) (inkraft : Datum) : Option Wertung :=
-  ab2020 t finanzjahr (Wertung.ofBool (inkraft.jahr = finanzjahr && Datum.le inkraft ⟨finanzjahr, 12, 1⟩))
+/-- § 8 Abs 1 und 2: Ist der Nachtrag so beschlossen, dass er spätestens am 1. Dezember des laufenden Finanzjahres in Kraft
+treten kann? Beschluss und Inkrafttreten dürfen nicht nach diesem Tag liegen; ein Nachtrag für ein anderes als das laufende
+Jahr ist unzulässig. -/
+def nachtragRechtzeitig (t : Traeger) (finanzjahr : Nat) (beschluss inkraft : Datum) : Option Wertung :=
+  ab2020 t finanzjahr (Wertung.ofBool (inkraft.jahr = finanzjahr && Datum.le beschluss ⟨finanzjahr, 12, 1⟩
+    && Datum.le inkraft ⟨finanzjahr, 12, 1⟩))
 
 /-- Nach dem 1. Dezember tritt ein Nachtrag nie rechtzeitig in Kraft. -/
-theorem nachtrag_nach_dezember_nie (t : Traeger) (j : Nat) (d : Datum) (h : Datum.le d ⟨j, 12, 1⟩ = false) :
-    nachtragRechtzeitig t j d ≠ some .ja := by
+theorem nachtrag_nach_dezember_nie (t : Traeger) (j : Nat) (b d : Datum) (h : Datum.le d ⟨j, 12, 1⟩ = false) :
+    nachtragRechtzeitig t j b d ≠ some .ja := by
   unfold nachtragRechtzeitig ab2020
   split
   · simp
   · simp [h, Wertung.ofBool]
 
-example : nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 1⟩ = some .ja ∧
-    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 2⟩ = some .nein ∧
-    nachtragRechtzeitig .gemeinde 2027 ⟨2028, 1, 5⟩ = some .nein := by decide +kernel
+example : nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2027, 12, 1⟩ = some .ja ∧
+    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2027, 12, 2⟩ = some .nein ∧
+    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 2⟩ ⟨2027, 12, 1⟩ = some .nein ∧
+    nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2028, 1, 5⟩ = some .nein := by decide +kernel
 
 /-! ## § 10: Voranschlagsprovisorium -/
 
@@ -152,7 +162,7 @@ example : nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 1⟩ = some .ja ∧
 Verpflichtung fällig oder bei sparsamster Wirtschaftsführung für die laufende Verwaltung notwendig. -/
 def provisoriumAuszahlung (t : Traeger) (finanzjahr : Nat) (gesetzOderVerpflichtungFaellig laufendeVerwaltungNotwendig : Wertung) :
     Option Wertung :=
-  ab2020 t finanzjahr (gesetzOderVerpflichtungFaellig.oder laufendeVerwaltungNotwendig)
+  if finanzjahr = 2020 then none else ab2020 t finanzjahr (gesetzOderVerpflichtungFaellig.oder laufendeVerwaltungNotwendig)
 
 example : provisoriumAuszahlung .gemeinde 2027 .ja .nein = some .ja ∧
     provisoriumAuszahlung .gemeinde 2027 .nein .nein = some .nein ∧
@@ -162,25 +172,27 @@ example : provisoriumAuszahlung .gemeinde 2027 .ja .nein = some .ja ∧
 termingemäßen Verpflichtungen, `termin` die termingemäßen (Beträge in Cent). Liegen die übrigen darüber, `nein`; passen alle
 zusammen darunter, `ja`; dazwischen `offen`. -/
 def monatsZwoelftel (t : Traeger) (finanzjahr vorjahr uebrige termin : Nat) : Option Wertung :=
-  ab2020 t finanzjahr
+  if finanzjahr = 2020 then none else ab2020 t finanzjahr
     (if (uebrige + termin) * 12 ≤ vorjahr then .ja else if uebrige * 12 ≤ vorjahr then .offen else .nein)
 
 /-- Genau ein Zwölftel ohne Terminzahlungen ist erlaubt, ein Cent mehr nicht. -/
 theorem zwoelftel_genau (k : Nat) :
     monatsZwoelftel .gemeinde 2027 (12 * k) k 0 = some .ja ∧ monatsZwoelftel .gemeinde 2027 (12 * k) (k + 1) 0 = some .nein := by
   have h0 : ¬ (Traeger.gemeinde = Traeger.klagenfurtOderVillach ∨ 2027 < 2020) := by decide
+  have hj : ¬ (2027 = 2020) := by decide
   have h1 : (k + 0) * 12 ≤ 12 * k := by omega
   have h2 : ¬ (k + 1 + 0) * 12 ≤ 12 * k := by omega
   have h3 : ¬ (k + 1) * 12 ≤ 12 * k := by omega
   unfold monatsZwoelftel ab2020
   constructor
-  · rw [ite_eq_right h0, ite_eq_left h1]
-  · rw [ite_eq_right h0, ite_eq_right h2, ite_eq_right h3]
+  · rw [ite_eq_right hj, ite_eq_right h0, ite_eq_left h1]
+  · rw [ite_eq_right hj, ite_eq_right h0, ite_eq_right h2, ite_eq_right h3]
 
 example : monatsZwoelftel .gemeinde 2027 1200 100 0 = some .ja ∧
     monatsZwoelftel .gemeinde 2027 1200 100 1 = some .offen ∧
     monatsZwoelftel .gemeinde 2027 1200 101 0 = some .nein ∧
-    monatsZwoelftel .gemeindeverband 2027 1200 50 50 = some .ja := by decide +kernel
+    monatsZwoelftel .gemeindeverband 2027 1200 50 50 = some .ja ∧
+    monatsZwoelftel .gemeinde 2020 1200 101 0 = none ∧ provisoriumAuszahlung .gemeinde 2020 .ja .ja = none := by decide +kernel
 
 /-! ## §§ 11 und 14 Abs 2 mit Art. V Abs 3: Verfügungs- und Verstärkungsmittel -/
 
@@ -195,7 +207,7 @@ def verfuegungsmittelRichtig (t : Traeger) (finanzjahr abschnitt92 betrag2019 ve
   ab2020 t finanzjahr
     (if finanzjahr ≤ 2021 then Wertung.ofBool (decide (veranschlagt = betrag2019))
      else if betrag2019 * 100 ≤ abschnitt92 * 1 then istProzent veranschlagt abschnitt92 1
-     else if betrag2019 ≤ veranschlagt ∨ istProzent veranschlagt abschnitt92 1 = .ja then .offen else .nein)
+     else if veranschlagt = betrag2019 ∨ istProzent veranschlagt abschnitt92 1 ≠ .nein then .offen else .nein)
 
 /-- Liegt ein Prozent unter dem Betrag von 2019, ergibt kein veranschlagter Betrag ein `ja`. -/
 theorem verfuegungsmittel_widerspruch_offen (j b a v : Nat) (hj : 2022 ≤ j) (h : a < b * 100) :
@@ -214,6 +226,7 @@ example : verfuegungsmittelRichtig .gemeinde 2027 100000000 500000 1000000 = som
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1000000 = some .offen ∧
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1200000 = some .offen ∧
     verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 999999 = some .nein ∧
+    verfuegungsmittelRichtig .gemeinde 2027 100000000 1200000 1200001 = some .nein ∧
     verfuegungsmittelRichtig .gemeinde 2021 100000000 500000 500000 = some .ja ∧
     verfuegungsmittelRichtig .gemeinde 2021 100000000 500000 1000000 = some .nein ∧
     verfuegungsmittelRichtig .gemeinde 2022 100000000 500000 500000 = some .nein := by decide +kernel
@@ -225,7 +238,7 @@ def verstaerkungsmittelRichtig (t : Traeger) (finanzjahr abschnitt92 betrag2019 
     (if finanzjahr ≤ 2021 then Wertung.ofBool (decide (veranschlagt = betrag2019))
      else if betrag2019 * 100 ≤ abschnitt92 * 2 then
        Wertung.ofBool (decide (betrag2019 ≤ veranschlagt ∧ veranschlagt * 100 ≤ abschnitt92 * 2))
-     else if betrag2019 ≤ veranschlagt ∨ veranschlagt * 100 ≤ abschnitt92 * 2 then .offen else .nein)
+     else if veranschlagt = betrag2019 ∨ veranschlagt * 100 ≤ abschnitt92 * 2 then .offen else .nein)
 
 example : verstaerkungsmittelRichtig .gemeinde 2027 100000000 500000 2000000 = some .ja ∧
     verstaerkungsmittelRichtig .gemeinde 2027 100000000 500000 2000001 = some .nein ∧
@@ -233,6 +246,8 @@ example : verstaerkungsmittelRichtig .gemeinde 2027 100000000 500000 2000000 = s
     verstaerkungsmittelRichtig .gemeinde 2027 100000000 500000 499999 = some .nein ∧
     verstaerkungsmittelRichtig .gemeinde 2027 100000000 3000000 1500000 = some .offen ∧
     verstaerkungsmittelRichtig .gemeinde 2027 100000000 3000000 2500000 = some .nein ∧
+    verstaerkungsmittelRichtig .gemeinde 2027 100000000 3000000 3000000 = some .offen ∧
+    verstaerkungsmittelRichtig .gemeinde 2027 100000000 3000000 3000001 = some .nein ∧
     verstaerkungsmittelRichtig .gemeinde 2020 100000000 3000000 3000000 = some .ja ∧
     verstaerkungsmittelRichtig .klagenfurtOderVillach 2027 100000000 0 0 = none := by decide +kernel
 
@@ -261,7 +276,8 @@ inductive Art where
 
 /-- § 13 Abs 1 bis 3: Ist vorher die Zustimmung des Gemeinderates nötig? Überplanmäßig nicht, wenn Ersparnisse im sachlichen
 Zusammenhang oder Voranschlagsbeträge für unvermeidliche Überschreitungen decken (Abs 2) oder die Bedeckung durch
-Deckungsfähigkeit oder Verstärkungsmittel erfolgt (Abs 3). -/
+Deckungsfähigkeit oder Verstärkungsmittel erfolgt (Abs 3). § 73 K-AGO bleibt nach § 13 Abs 1 unberührt und ist nicht
+modelliert. -/
 def zustimmungNoetig (a : Art) (ersparnisOderUnvermeidlich deckungsfaehigOderVerstaerkung : Bool) : Bool :=
   match a with
   | .imRahmen => false
@@ -298,25 +314,27 @@ structure Konto where
   einheit : Option Nat
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1: Dürfen Einsparungen auf `a` Mehraufwand auf `b` decken? Nur im selben Abschnitt mit Beschluss des Gemeinderates
-im Voranschlag, nur innerhalb des Sach- oder Personalaufwandes; bei Betrieben und Einzelvorhaben nur innerhalb derselben
-Einheit. -/
-def deckungsfaehig (imVoranschlagBeschlossen : Bool) (a b : Konto) : Bool :=
-  imVoranschlagBeschlossen && a.abschnitt = b.abschnitt && a.art = b.art && a.art != .anderes && a.einheit = b.einheit
+/-- § 14 Abs 1: Dürfen Einsparungen auf `a` Mehraufwand auf `b` decken? Nur mit Beschluss des Gemeinderates im Voranschlag,
+nur innerhalb des Sach- oder Personalaufwandes; bei Betrieben und Einzelvorhaben nur innerhalb derselben Einheit. Über die
+Grenze eines Abschnitts hinaus ist es `offen`. -/
+def deckungsfaehig (imVoranschlagBeschlossen : Bool) (a b : Konto) : Wertung :=
+  if imVoranschlagBeschlossen && a.art = b.art && a.art != .anderes && a.einheit = b.einheit then
+    (if a.abschnitt = b.abschnitt then .ja else .offen)
+  else .nein
 
 /-- Ohne Beschluss gibt es keine Deckungsfähigkeit (ausgewiesen: folgt aus der Definition). -/
-theorem ohne_beschluss_keine_deckung (a b : Konto) : deckungsfaehig false a b = false := rfl
+theorem ohne_beschluss_keine_deckung (a b : Konto) : deckungsfaehig false a b = .nein := rfl
 
 /-- Sach- und Personalaufwand decken einander nie. -/
-theorem sach_personal_nie (x : Bool) (n : Nat) (e : Option Nat) :
-    deckungsfaehig x ⟨n, .sachaufwand, e⟩ ⟨n, .personalaufwand, e⟩ = false := by
+theorem sach_personal_nie (x : Bool) (n m : Nat) (e : Option Nat) :
+    deckungsfaehig x ⟨n, .sachaufwand, e⟩ ⟨m, .personalaufwand, e⟩ = .nein := by
   cases x <;> simp [deckungsfaehig]
 
-example : deckungsfaehig true ⟨21, .sachaufwand, none⟩ ⟨21, .sachaufwand, none⟩ = true ∧
-    deckungsfaehig true ⟨21, .sachaufwand, none⟩ ⟨22, .sachaufwand, none⟩ = false ∧
-    deckungsfaehig true ⟨21, .personalaufwand, some 1⟩ ⟨21, .personalaufwand, some 2⟩ = false ∧
-    deckungsfaehig true ⟨21, .sachaufwand, some 1⟩ ⟨21, .sachaufwand, none⟩ = false ∧
-    deckungsfaehig true ⟨21, .anderes, none⟩ ⟨21, .anderes, none⟩ = false := by decide
+example : deckungsfaehig true ⟨21, .sachaufwand, none⟩ ⟨21, .sachaufwand, none⟩ = .ja ∧
+    deckungsfaehig true ⟨21, .sachaufwand, none⟩ ⟨22, .sachaufwand, none⟩ = .offen ∧
+    deckungsfaehig true ⟨21, .personalaufwand, some 1⟩ ⟨21, .personalaufwand, some 2⟩ = .nein ∧
+    deckungsfaehig true ⟨21, .sachaufwand, some 1⟩ ⟨21, .sachaufwand, none⟩ = .nein ∧
+    deckungsfaehig true ⟨21, .anderes, none⟩ ⟨21, .anderes, none⟩ = .nein := by decide
 
 /-! ## § 21: mittelfristiger Plan -/
 

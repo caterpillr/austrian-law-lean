@@ -24,17 +24,21 @@ Quelle: RIS, Kärntner Gemeindehaushaltsgesetz (K-GHG), Gesetzesnummer 20000355,
   darf der Bürgermeister aus persönlichen Gründen „im Hinblick auf soziale Erwägungen“ bewilligen.
 * **§ 52 Abs 6** (`LKT40013290`): Der Bürgermeister darf anordnen, dass der Tagesabschluss nach Bedarf erfolgt, „längstens aber
   für fünf Tage gleichzeitig“.
-* **Anlage 1** (`LKT40018411`): Art. V Abs 4 (LGBl. Nr. 80/2019): für 2020 und 2021 höchstens „45 Prozent der veranschlagten
+* **Anlage 1** (`LKT40018411`): Art. V Abs 4 in der Fassung der Novelle LGBl. Nr. 66/2020 (seit 1. August 2020; davor verwies er
+  auf § 35 Abs 2 der alten Gemeindehaushaltsordnung): für 2020 und 2021 höchstens „45 Prozent der veranschlagten
   Einnahmen des Abschnittes 92“ des Finanzjahres 2019. Art. VII Abs 5 (LGBl. Nr. 78/2023): „Art. I Z 17a dieses Gesetzes tritt
   mit Ablauf des 31. Dezember 2026 außer Kraft. Gleichzeitig tritt § 37 Abs. 2 zweiter Satz K-GHG in der Fassung des Gesetzes
   LGBl. Nr. 80/2019 wieder in Kraft.“
 
 ## Geltungsbeginn
 
-§§ 23 bis 55 gelten seit dem 1. Jänner 2020. `kontokorrentProzent` gibt 45 Prozent (2020, 2021, auf die Einnahmen 2019), 33
+§§ 23 bis 55 gelten seit dem 1. Jänner 2020. `kontokorrentZulaessig` gibt vor dem 1. August 2020 `none` (die Grenze nach der alten
+Gemeindehaushaltsordnung ist nicht modelliert), dann 45 Prozent (bis Ende 2021, auf die Einnahmen 2019), 33
 Prozent (2022 bis 17. November 2023), 50 Prozent (18. November 2023 bis 31. Dezember 2026) und ab 1. Jänner 2027 wieder 33
 Prozent (Art. VII Abs 5). Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigt in § 37 noch 50 Prozent; das Modell folgt der
-Übergangsbestimmung. Eine spätere, nicht berücksichtigte Novelle kann sie ändern. Die Fassungen vor 2020 sind nicht modelliert.
+Übergangsbestimmung. Eine spätere, nicht berücksichtigte Novelle kann sie ändern. Die Fassungen vor 2020 sind nicht modelliert. Funktionen ohne
+Angabe von Träger und Tag (etwa `kontokorrentProzent`, `kontokorrentAnlass`, `zweckwidmungAenderbar`, `tagesabschlussGemeinsam`)
+prüfen Beginn und Träger nicht.
 
 ## Rechtsprechung
 
@@ -59,7 +63,8 @@ Aussage zu den hier umgesetzten Bestimmungen. Übrige Paragraphen: nicht abgefra
 ## Nicht modelliert
 
 §§ 29, 31 bis 34, 40, 42 bis 46 (Kassenführung im Einzelnen, Zeichnungsbefugnis), § 30 (Finanzverwalter), § 35 (Zahlungsmittel),
-§ 38 Abs 1 und 2 (Ansammlung nach der Finanzlage), § 39 Abs 1 Satz 2 bis 4 und Abs 2, 3 (Verzinsung, Nachweis).
+§ 38 Abs 1 und 2 (Ansammlung nach der Finanzlage), § 39 Abs 1 Satz 2 bis 4 und Abs 2, 3 (Verzinsung, Nachweis),
+§ 41 Abs 1 letzter Satz (Ratenbewilligung durch den Bürgermeister).
 -/
 
 -- Modultabelle: §§ 36 bis 39, 41, 52 Abs 6 K-GHG samt Art. V Abs 4 und VII Abs 5 der Anlage | `kontokorrent_2027_sinkt`, `gleichgewicht_luecke_2022`, `fehlbetrag_ersatz`
@@ -96,9 +101,11 @@ def kontokorrentBasis (b : Basis) (tag : Datum) : Nat :=
 
 /-- Bleibt die Gesamtinanspruchnahme aller Kontokorrentrahmen (Cent) an dem Tag in der Grenze? -/
 def kontokorrentZulaessig (t : Traeger) (b : Basis) (gesamt : Nat) (tag : Datum) : Option Bool :=
-  seit2020 t tag (imAnteil gesamt (kontokorrentBasis b tag) (kontokorrentProzent tag) 100)
+  if Datum.lt tag ⟨2020, 8, 1⟩ then none
+  else seit2020 t tag (imAnteil gesamt (kontokorrentBasis b tag) (kontokorrentProzent tag) 100)
 
-/-- Mit der Basis 1 000 000 Euro: am 31. Dezember 2026 sind 400 000 Euro zulässig, am 1. Jänner 2027 nicht. -/
+/-- Mit der Basis 1 000 000 Euro: am 31. Dezember 2026 sind 400 000 Euro zulässig, am 1. Jänner 2027 nicht. Am Jahreswechsel
+ändert sich in der Wirklichkeit auch die Basis (das zweitvorangegangene Jahr); hier ist sie in beiden Jahren gleich angenommen. -/
 theorem kontokorrent_2027_sinkt :
     kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2026, 12, 31⟩ = some true ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 40000000 ⟨2027, 1, 1⟩ = some false := by decide +kernel
@@ -112,7 +119,8 @@ example : kontokorrentZulaessig .gemeinde ⟨100000000, 0⟩ 50000000 ⟨2026, 6
     kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 45000000 ⟨2021, 12, 31⟩ = some true ∧
     kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 45000000 ⟨2022, 1, 1⟩ = some false ∧
     kontokorrentZulaessig .klagenfurtOderVillach ⟨100000000, 0⟩ 1 ⟨2027, 6, 1⟩ = none ∧
-    kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 1 ⟨2019, 12, 31⟩ = none := by decide +kernel
+    kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 1 ⟨2020, 7, 31⟩ = none ∧
+    kontokorrentZulaessig .gemeinde ⟨100000000, 100000000⟩ 45000000 ⟨2020, 8, 1⟩ = some true := by decide +kernel
 
 /-- § 37 Abs 3 und 4: Darf der Rahmen in Anspruch genommen werden, was die Voraussetzungen angeht? Nur wenn die Reserven für
 rechtzeitige Auszahlungen den Bedarf nicht decken (seit 18. November 2023 ohne die Reserven der Betriebe nach § 38 Abs 2) und
@@ -200,10 +208,6 @@ theorem fehlbetrag_ersatz (b d : Nat) (h : 0 < d) : kassenunterschied (b + d) b 
 
 example : kassenunterschied 1000 1000 = .keiner ∧ kassenunterschied 1000 999 = .ersetzen 1 ∧
     kassenunterschied 1000 1001 = .ueberschuss 1 := by decide
-
-/-- § 41 Abs 1 letzter Satz: Dürfen Raten bewilligt werden? Nur wenn es aus persönlichen Gründen im Hinblick auf soziale
-Erwägungen erforderlich ist („darf“). -/
-def ratenBewilligbar (sozialErforderlich : Wertung) : Wertung := sozialErforderlich
 
 /-- § 41 Abs 2 letzter Satz: Ein bis zum Ablauf des Finanzjahres nicht aufgeklärter Überschuss ist als Einzahlung zu
 vereinnahmen. `jahr` ist das Finanzjahr, `heute` der Tag. -/

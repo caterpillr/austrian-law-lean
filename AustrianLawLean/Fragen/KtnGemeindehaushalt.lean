@@ -35,19 +35,20 @@ theorem inneres_darlehen_2027 :
 
 /-- **Frage:** Das Budget für 2027 ist im Jänner noch nicht beschlossen. Darf die Gemeinde im Jänner für nicht
 termingebundene Ausgaben ein Zehntel der Ausgaben des Vorjahres ausgeben?
-**Antwort:** Nein. Im Monat ist höchstens ein Zwölftel erlaubt (§ 10 Abs 2 K-GHG); Zahlungen mit festem Termin zählen nicht mit.
+**Antwort:** Nein. Im Monat ist höchstens ein Zwölftel erlaubt (§ 10 Abs 2 K-GHG); Für Zahlungen mit festem Termin gilt die Grenze nicht.
 -/
 theorem provisorium_zehntel : Voranschlag.monatsZwoelftel .gemeinde 2027 1200 120 0 = some .nein := by decide +kernel
 
 /-- **Frage:** Der Gemeinderat beschließt den Nachtragsvoranschlag so, dass er am 2. Dezember 2027 in Kraft tritt. Ist das
 rechtzeitig?
 **Antwort:** Nein. Er muss spätestens am 1. Dezember des laufenden Jahres in Kraft treten (§ 8 Abs 2 K-GHG). -/
-theorem nachtrag_2_dezember : Voranschlag.nachtragRechtzeitig .gemeinde 2027 ⟨2027, 12, 2⟩ = some .nein := by decide +kernel
+theorem nachtrag_2_dezember : Voranschlag.nachtragRechtzeitig .gemeinde 2027 ⟨2027, 11, 20⟩ ⟨2027, 12, 2⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Eine Gemeinde will ein Vorhaben um 120 000 Euro als Darlehen finanzieren, die Abgaben betrugen vor zwei Jahren
 1 000 000 Euro. Muss das Land das Vorhaben genehmigen?
 **Antwort:** Ja. Ein investives Einzelvorhaben über zehn Prozent der Abgaben oder über 1 000 000 Euro braucht die Genehmigung der
-Landesregierung (§ 104 Abs 6 K-AGO); auch das Darlehen selbst braucht sie (Abs 1 lit a). -/
+Landesregierung (§ 104 Abs 6 K-AGO); auch das Darlehen selbst braucht sie in der Regel (Abs 1 lit a, Ausnahmen in Abs 2, etwa
+Förderdarlehen). -/
 theorem vorhaben_genehmigung :
     Investition.genehmigungspflichtig .gemeinde 100000000 12000000 ⟨2027, 3, 1⟩ = some true := by decide +kernel
 

@@ -24,7 +24,8 @@ Quelle: RIS, Kärntner Gemeindehaushaltsgesetz (K-GHG), Gesetzesnummer 20000355,
 ## Geltungsbeginn
 
 Die Funktionen über den Abschluss nehmen das Finanzjahr, in dem beschlossen wird, und geben für 2020 und früher `none` (erst der
-Abschluss 2020, beschlossen 2021, folgt dem K-GHG). Für Klagenfurt und Villach `none` (§ 1 Abs 3).
+Abschluss 2020, beschlossen 2021, folgt dem K-GHG). Für Klagenfurt und Villach `none` (§ 1 Abs 3). `ausscheidbar`,
+`auflageNachBeschlussEnde`, `inventarPflicht` und `inventurAbstandGewahrt` prüfen Beginn und Träger nicht.
 
 ## Rechtsprechung
 
@@ -147,8 +148,8 @@ def inventarPflicht (kosten : Nat) : Bool := decide (40000 < kosten)
 /-- Genau 400 Euro sind noch keine Pflicht, ein Cent mehr ist eine. -/
 theorem inventar_grenze : inventarPflicht 40000 = false ∧ inventarPflicht 40001 = true := by decide
 
-/-- § 53 Abs 7 Satz 1: Ist zwischen den Finanzjahren zweier Inventuren der Abstand eingehalten? „Einmal innerhalb von fünf
-Finanzjahren“: Spätestens im fünften Jahr nach der letzten; ob schon im sechsten, sagt der Text nicht anders. -/
+/-- § 53 Abs 7 Satz 1: Liegt die nächste Inventur „zumindest einmal innerhalb von fünf Finanzjahren“? Lesart: spätestens im
+fünften Finanzjahr nach dem der letzten. -/
 def inventurAbstandGewahrt (letzte naechste : Nat) : Bool := decide (naechste ≤ letzte + 5)
 
 example : inventurAbstandGewahrt 2022 2027 = true ∧ inventurAbstandGewahrt 2022 2028 = false := by decide
