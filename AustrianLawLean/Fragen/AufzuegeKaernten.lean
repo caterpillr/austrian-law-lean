@@ -29,10 +29,10 @@ theorem frage_antrieb_tauschen :
     wesentlich ⟨2027, 1, 1⟩ { musterKeine with antriebsart := true } .offen = .ja ∧
       vorpruefungNoetig ⟨2027, 1, 1⟩ false .ja = .ja := by decide
 
-/-- **Frage:** Nach dem Umbau meines Aufzugs liegt das Prüfzeugnis über die Abnahmeprüfung noch beim Prüfer und ist nicht im
+/-- **Frage:** Nach einem wesentlichen Umbau meines Aufzugs liegt das Prüfzeugnis über die Abnahmeprüfung noch beim Prüfer und ist nicht im
     Aufzugsbuch hinterlegt. Darf ich fahren?
     **Antwort:** Nein, die Anlage darf erst nach Ausstellung **und** Hinterlegung des Zeugnisses in Betrieb (§ 7 Abs 2). -/
-theorem frage_zeugnis_nicht_hinterlegt : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true false = some false := by decide
+theorem frage_zeugnis_nicht_hinterlegt : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true true false = some false := by decide
 
 /-- **Frage:** Reicht es, ein Betreuungsunternehmen schriftlich zu beauftragen, wenn mein Aufzug an kein Notrufleitsystem
     angeschlossen ist?
@@ -46,10 +46,12 @@ theorem frage_ohne_leitsystem :
     Aufzugsprüfer bestellt werden?
     **Antwort:** Offen. Die Dauer von 36 Monaten genügt, aber zusätzlich müssen die Richtung passen (Maschinenbau tut das), die
     Praxis die in § 15 Abs 2 lit b genannten Tätigkeiten umfassen und in zeitlichem Zusammenhang mit der Ausbildung stehen, der
-    Antrag schriftlich sein und Sie verlässlich und wirtschaftlich unabhängig sein (§ 15 Abs 1, 2 und 5). Sind alle erfüllt, sind
+    Antrag schriftlich sein und Sie Ihre besondere Befähigung nachweisen sowie verlässlich und wirtschaftlich unabhängig sein (§ 15 Abs 1, 2 und 5). Sind alle erfüllt, sind
     Sie zu bestellen. -/
 theorem frage_htl_als_pruefer :
-    bestellbar ⟨2027, 1, 1⟩ musterBewerbung = .ja ∧
+    bestellbar ⟨2027, 1, 1⟩
+        { musterBewerbung with besondereBefaehigung := .offen, zusammenhang := .offen, verlaesslich := .offen } = .offen ∧
+      bestellbar ⟨2027, 1, 1⟩ musterBewerbung = .ja ∧
       bestellbar ⟨2027, 1, 1⟩ { musterBewerbung with praxisDauerMonate := 35 } = .nein := by decide
 
 /-- **Frage:** Ich betreibe einen Aufzug in Kärnten und lasse einen festgestellten Mangel nicht beheben. Kann die Strafe höher

@@ -38,7 +38,7 @@ LGBl. Nr. 48/2021 (anhängige Verfahren nach bisherigem Recht) betrifft Verfahre
 
 ## Rechtsprechung
 
-Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte, ohne Datumsgrenze): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
+Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte; LVwG ab 1. Jänner 2014): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
 Treffer, VfGH ‚K-AG‘ 2 und ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten; die Suchworte treffen auch Bauverfahren und andere Gesetze).
 Dazu ‚Aufzugsgesetz UND Kärnten‘ (LVwG, 14 Treffer, Bauverfahren). Eine Entscheidung zu den hier modellierten Paragraphen ist darunter
 nicht bekannt; die Trefferlisten sind nicht Text für Text gelesen.

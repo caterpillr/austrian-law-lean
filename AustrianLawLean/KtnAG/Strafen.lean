@@ -31,7 +31,7 @@ Strafrecht); für frühere Tattage geben `stufe` und `hoechststrafe` `none`.
 
 ## Rechtsprechung
 
-Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte, ohne Datumsgrenze): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
+Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte; LVwG ab 1. Jänner 2014): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
 Treffer, VfGH ‚K-AG‘ 2 und ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten; die Suchworte treffen auch Bauverfahren und andere Gesetze).
 Dazu ‚Aufzugsgesetz UND Kärnten‘ (LVwG, 14 Treffer, Bauverfahren). Eine Entscheidung zu den hier modellierten Paragraphen ist darunter
 nicht bekannt; die Trefferlisten sind nicht Text für Text gelesen.
@@ -45,7 +45,7 @@ das dem Betreiber keine Pflicht auferlegt.
 
 * Für den Verstoß gegen die Behebungspflicht nach § 9 Abs 1 droht dem Betreiber die höhere Stufe (15 000 Euro); wer den Mangel
   nicht fristgerecht behoben hat und deswegen vom Prüfer angezeigt wird, hat dafür keine eigene Strafe nach § 9 Abs 2
-  (`behebungsfrist_keine_eigene_strafe`).
+  (`behebungsfrist_keine_eigene_strafe`, ausgewiesen).
 
 ## Nicht modelliert
 
@@ -55,7 +55,7 @@ das dem Betreiber keine Pflicht auferlegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 K-AG (welche Pflichtverletzung von Betreiber, Wärter, Betreuungsunternehmen, Prüfer in welche Stufe fällt) | `behebungsfrist_keine_eigene_strafe`, `pruefer_hohe_stufe_nur_wiederbetrieb`
+-- Modultabelle: § 16 K-AG (welche Pflichtverletzung von Betreiber, Wärter, Betreuungsunternehmen, Prüfer in welche Stufe fällt) | `pruefer_hohe_stufe_nur_wiederbetrieb`
 
 namespace AustrianLawLean.KtnAG.Strafen
 
@@ -97,7 +97,8 @@ inductive Verstoss where
       § 12 Abs 3, § 14 Abs 1, § 15 Abs 7, 8, 9 oder Eintragung nach § 12 Abs 2 ohne Voraussetzungen. -/
   | prueferP6abs4 | p7abs2uebermittlung | p8abs4 | p9abs2 | p10abs1 | p12abs3 | prueferP14abs1 | p15abs789
   | eintragungOhneVoraussetzung
-  /-- Abs 2 lit f: Wärter tätig vor Eintragung oder nach Streichung. -/
+  /-- Abs 2 lit f: Wärter tätig vor Eintragung oder nach Streichung. Für nach früherem Recht bestellte Wärter ist offen, ob sie
+      eine Eintragung brauchen (`KtnAG.Personen.waerterDarfTaetigSein`). -/
   | waerterOhneEintragung
   deriving DecidableEq, Repr
 
@@ -139,7 +140,8 @@ theorem pruefer_hohe_stufe_nur_wiederbetrieb (stichtag : Datum) (v : Verstoss)
   · cases h
   · cases v <;> simp [stufeLautText] at h <;> simp
 
-/-- § 16: § 9 Abs 2 (Behebungsfrist) ist nur beim Aufzugsprüfer genannt; für den Betreiber steht dort keine Strafe. -/
+/-- § 16: § 9 Abs 2 (Behebungsfrist) ist nur beim Aufzugsprüfer genannt; für den Betreiber steht dort keine Strafe (ausgewiesen: liest die
+    Zuordnung ab). -/
 theorem behebungsfrist_keine_eigene_strafe (stichtag : Datum) (h : stichtag.lt fassungAb = false) :
     stufe stichtag .betreiber .p9abs2 = none ∧ stufe stichtag .betreiber .p9abs1 = some .abs1 := by
   simp [stufe, stufeLautText, h]

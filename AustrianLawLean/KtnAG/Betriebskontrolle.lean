@@ -32,7 +32,7 @@ Zitate (wörtlich):
 
 ## Rechtsprechung
 
-Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte, ohne Datumsgrenze): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
+Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte; LVwG ab 1. Jänner 2014): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
 Treffer, VfGH ‚K-AG‘ 2 und ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten; die Suchworte treffen auch Bauverfahren und andere Gesetze).
 Dazu ‚Aufzugsgesetz UND Kärnten‘ (LVwG, 14 Treffer, Bauverfahren). Eine Entscheidung zu den hier modellierten Paragraphen ist darunter
 nicht bekannt; die Trefferlisten sind nicht Text für Text gelesen.
@@ -46,17 +46,18 @@ HBV 2009 (Fassung seit 18. September 2014), den der Verweis nicht nennt.
 ## Befunde
 
 * In Kärnten muss ein Aufzug ohne besondere Ausstattung an jedem Betriebstag kontrolliert werden, ein Güteraufzug spätestens alle
-  sieben Tage (`ausstattung_nur_bei_aufzuegen`).
+  sieben Tage (`ohne_ausstattung_taeglich`, `gueteraufzug_woechentlich`).
 
 ## Nicht modelliert
 
 * Die Kontrollpunkte selbst (§ 6 HBV 2009) und § 11a Abs 1 (offensichtlich betriebsgefährliche Mängel: Tatsache).
-* § 16 Abs 2 Z 1 bis 5 und 7 bis 10 sowie Abs 3 HBV 2009 (technische Grundsätze ohne Schwelle).
+* § 16 Abs 2 Z 1 bis 5 und 7 bis 10 HBV 2009 (technische Grundsätze ohne Schwelle) und Abs 3 (Vermutung bei eingehaltenen
+  Normen samt Entfall von Anzeige- und Genehmigungspflichten).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11a K-AG, §§ 7, 16 HBV 2009 (Abstände der Betriebskontrolle, Meldungen bei Mängeln und Unfällen) | `ausstattung_nur_bei_aufzuegen`, `voll_ausgestattet_quartalsweise`
+-- Modultabelle: § 11a K-AG, §§ 7, 16 HBV 2009 (Abstände der Betriebskontrolle, Meldungen bei Mängeln und Unfällen) | `ausstattung_nur_bei_aufzuegen`, `ohne_ausstattung_taeglich`, `gueteraufzug_woechentlich`
 
 namespace AustrianLawLean.KtnAG.Betriebskontrolle
 
@@ -145,9 +146,9 @@ def meldung (stichtag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bo
 
 /-- § 16 Abs 2 Z 6: Bei der Modernisierung eines Aufzugs oder einer Hebeeinrichtung für Personen, die vor der ASV 1996 in Verkehr
     gebracht wurden und nicht CE-gekennzeichnet sind (`altOhneCE`), ist das Bremsfangsystem ein Grundsatz bei mehr als 0,6 m/s
-    (60 cm/s). -/
+    (60 cm/s). Eine Hebeeinrichtung fährt nach § 2 lit b K-AG höchstens 0,15 m/s; eine schnellere gibt es nicht (`none`). -/
 def bremsfangGrundsatz (stichtag : Datum) (art : Art) (modernisierung altOhneCE : Bool) (cmProSekunde : Nat) : Option Bool :=
-  if stichtag.lt fassungAb then none
+  if stichtag.lt fassungAb || (art == .hebeeinrichtungFuerPersonen && decide (15 < cmProSekunde)) then none
   else some ((art == .aufzug || art == .hebeeinrichtungFuerPersonen) && modernisierung && altOhneCE
     && decide (60 < cmProSekunde))
 
@@ -157,6 +158,16 @@ def bremsfangGrundsatz (stichtag : Datum) (art : Art) (modernisierung altOhneCE 
 theorem ausstattung_nur_bei_aufzuegen (stichtag : Datum) (art : Art) (a b : Ausstattung) (h1 : art ≠ .aufzug)
     (h2 : art ≠ .hebeeinrichtungFuerPersonen) : abstand stichtag art a = abstand stichtag art b := by
   cases art <;> simp [abstand] at h1 h2 ⊢
+
+/-- § 7 Abs 1: Ohne besondere Ausstattung ist ein Aufzug an jedem Betriebstag zu kontrollieren. -/
+theorem ohne_ausstattung_taeglich (stichtag : Datum) (ht : stichtag.lt fassungAb = false) :
+    abstand stichtag .aufzug musterOhne = some .jedenBetriebstag := by
+  simp [abstand, ht, abs2Erfuellt, abs3Erfuellt, musterOhne]
+
+/-- § 7 Abs 4: Ein Güteraufzug ist bei jeder Ausstattung in längstens einwöchigen Abständen zu kontrollieren. -/
+theorem gueteraufzug_woechentlich (stichtag : Datum) (a : Ausstattung) (ht : stichtag.lt fassungAb = false) :
+    abstand stichtag .gueteraufzug a = some .laengstensWoechentlich := by
+  simp [abstand, ht]
 
 /-- § 7 Abs 3: Sind alle sechs Voraussetzungen erfüllt, ist viermal jährlich zu kontrollieren. -/
 theorem voll_ausgestattet_quartalsweise (stichtag : Datum) (a : Ausstattung) (h : abs3Erfuellt a = true)
@@ -186,6 +197,9 @@ example : abstand ⟨2027, 1, 1⟩ .aufzug
 example : abstand ⟨2027, 1, 1⟩ .gueteraufzug musterOhne = some .laengstensWoechentlich := by decide
 example : abstand ⟨2027, 1, 1⟩ .fahrtreppe musterVoll = abstand ⟨2027, 1, 1⟩ .fahrtreppe musterOhne :=
   ausstattung_nur_bei_aufzuegen _ _ _ _ (by decide) (by decide)
+example : abstand ⟨2027, 1, 1⟩ .aufzug musterOhne = some .jedenBetriebstag := ohne_ausstattung_taeglich _ (by decide)
+example : abstand ⟨2027, 1, 1⟩ .gueteraufzug musterVoll = some .laengstensWoechentlich :=
+  gueteraufzug_woechentlich _ _ (by decide)
 example : abstand ⟨2011, 6, 30⟩ .aufzug musterOhne = none := by decide
 
 example : quartalRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 14⟩ = .ja := by decide +kernel
@@ -201,7 +215,8 @@ example : meldung ⟨2011, 6, 30⟩ true true = none := by decide
 
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 60 = some false := by decide
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 61 = some true := by decide
-example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .hebeeinrichtungFuerPersonen true true 61 = some true := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .hebeeinrichtungFuerPersonen true true 61 = none := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .hebeeinrichtungFuerPersonen true true 15 = some false := by decide
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .gueteraufzug true true 100 = some false := by decide
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug false true 100 = some false := by decide
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true false 100 = some false := by decide

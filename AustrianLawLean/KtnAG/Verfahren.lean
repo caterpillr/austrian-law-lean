@@ -40,7 +40,7 @@ Verbesserungen vorzuschreiben, soweit § 5 es verlangt (hier nicht modelliert).
 
 ## Rechtsprechung
 
-Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte, ohne Datumsgrenze): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
+Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte; LVwG ab 1. Jänner 2014): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
 Treffer, VfGH ‚K-AG‘ 2 und ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten; die Suchworte treffen auch Bauverfahren und andere Gesetze).
 Dazu ‚Aufzugsgesetz UND Kärnten‘ (LVwG, 14 Treffer, Bauverfahren). Eine Entscheidung zu den hier modellierten Paragraphen ist darunter
 nicht bekannt; die Trefferlisten sind nicht Text für Text gelesen.
@@ -54,19 +54,21 @@ Keine bekannt.
 * Jede Änderung der Antriebsart eines Aufzugs ist ohne Wertung wesentlich (`antriebsart_immer_wesentlich`). Eine Verschiebung
   einer Haltestelle um höchstens 25 cm allein ist kein genannter Fall; dann entscheidet die Wertung nach dem ersten Satz des § 6
   Abs 5 (`verschiebung_bis_25cm_zaehlt_nicht`).
-* Beanspruchungen zählen gegen den Stand bei der Errichtung: Zwei Erhöhungen um je 6 % sind zusammen wesentlich
-  (`zwei_kleine_erhoehungen`).
+* Beanspruchungen zählen gegen den Stand bei der Errichtung: Zwei Erhöhungen um je 6 % liegen zusammen über der Grenze von
+  10 %, jede für sich nicht (`zwei_kleine_erhoehungen`).
 
 ## Nicht modelliert
 
 * § 5 Abs 1 (Stand der Technik und die Anforderungen als Wertung), § 6 Abs 2 (Konformitätsvermutung: Nachweis in den Unterlagen),
   die Vorschreibung von Verbesserungen durch die Behörde (§ 6 Abs 4 Satz 3) im Einzelnen.
+* Die Pflicht der Behörde, bei Anlagen mit alter rechtskräftiger Bewilligung Mängelbehebung und Verbesserungen vorzuschreiben
+  (§ 18 Abs 1; Art II Abs 2 LGBl. Nr. 47/2011), und die Ausnahme des § 23 Abs 2 HBV 2009 bei § 15b.
 * § 15a (Ermächtigung der Landesregierung; die Kärntner Aufzugsverordnung steht in `KtnAG.Sicherheitspruefung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 7, 9, 15b K-AG (technische Verordnung, wesentliche Änderung, Vor- und Abnahmeprüfung, Untersagung, Modernisierung) | `verschiebung_bis_25cm_zaehlt_nicht`, `zwei_kleine_erhoehungen`, `ohne_zeugnis_nie_betrieb`
+-- Modultabelle: §§ 5 bis 7, 9, 15b K-AG (technische Verordnung, wesentliche Änderung, Vor- und Abnahmeprüfung, Untersagung, Modernisierung) | `verschiebung_bis_25cm_zaehlt_nicht`, `antriebsart_immer_wesentlich`, `zwei_kleine_erhoehungen`
 
 namespace AustrianLawLean.KtnAG.Verfahren
 
@@ -97,7 +99,7 @@ def massgeblicheVerordnung (stichtag : Datum) (art : Art) : Option Verordnung :=
 
 /-! ## Wesentliche Änderung (§ 6 Abs 5 und 6) -/
 
-/-- § 6 Abs 5: die Maße einer Änderung an einer Anlage, die keine Fahrtreppe und kein Fahrsteig ist. Längen in Millimetern;
+/-- § 6 Abs 5: die Maße einer Änderung an einer überwachungsbedürftigen Hebeanlage. Längen in Millimetern;
     Lasten, Massen, Geschwindigkeiten und Beanspruchungen in einer beliebigen, aber je Paar gleichen Einheit. -/
 structure Aenderung where
   /-- lit a: mehr Halte- oder Ladestellen. -/
@@ -170,10 +172,11 @@ structure FahrtreppenAenderung where
   balustrade : Bool
   einbauortImGebaeude : Bool
 
-/-- § 6 Abs 6 und Abs 5 Satz 1: bei Fahrtreppen und Fahrsteigen. -/
-def fahrtreppeWesentlich (stichtag : Datum) (a : FahrtreppenAenderung) (einfluss : Wertung) : Wertung :=
+/-- § 6 Abs 5 und 6: bei Fahrtreppen und Fahrsteigen. Abs 6 nennt weitere Fälle und schließt Abs 5 nicht aus, der für jede
+    überwachungsbedürftige Hebeanlage gilt (`sonst`, etwa die Antriebsart, lit h). -/
+def fahrtreppeWesentlich (stichtag : Datum) (a : FahrtreppenAenderung) (sonst : Aenderung) (einfluss : Wertung) : Wertung :=
   if stichtag.lt fassungAb then .offen
-  else (Wertung.ofBool (a.geschwindigkeit || a.traggeruest || a.balustrade || a.einbauortImGebaeude)).oder einfluss
+  else (Wertung.ofBool (a.geschwindigkeit || a.traggeruest || a.balustrade || a.einbauortImGebaeude || genannterFall sonst)).oder einfluss
 
 /-! ## Vorprüfung und Abnahmeprüfung (§§ 6 und 7) -/
 
@@ -188,7 +191,7 @@ def vorpruefungNoetig (stichtag : Datum) (einbau : Bool) (wesentlicheAenderung :
 structure PrueferPflichten where
   /-- Abs 3: Prüfzeugnis ausstellen. -/
   pruefzeugnis : Bool
-  /-- Abs 4 und 7: die Behörde schriftlich (Abs 4) bzw. unverzüglich (Abs 7) verständigen. -/
+  /-- Abs 4: die Behörde unverzüglich schriftlich verständigen; Abs 7: unverzüglich. -/
   behoerdeVerstaendigen : Bool
   deriving DecidableEq, Repr
 
@@ -198,16 +201,18 @@ def nachVorpruefung (stichtag : Datum) (positiv verbesserungenOffen : Bool) : Op
   if stichtag.lt fassungAb then none
   else some ⟨positiv, !positiv || verbesserungenOffen⟩
 
-/-- § 7 Abs 2 Satz 2: Darf die neu eingebaute oder wesentlich geänderte Anlage in Betrieb gehen? Erst wenn das Prüfzeugnis
-    ausgestellt und im Aufzugsbuch hinterlegt ist. -/
-def inbetriebnahmeZulaessig (stichtag : Datum) (zeugnisAusgestellt zeugnisHinterlegt : Bool) : Option Bool :=
-  if stichtag.lt fassungAb then none
+/-- § 7 Abs 1 und 2: Darf die neu eingebaute oder wesentlich geänderte Anlage (`neuOderGeaendert`) in Betrieb gehen? Erst
+    wenn das Prüfzeugnis ausgestellt und im Aufzugsbuch hinterlegt ist. Ohne erstmalige Inbetriebnahme oder wesentliche
+    Änderung ist keine Abnahmeprüfung vorgesehen (`none`). -/
+def inbetriebnahmeZulaessig (stichtag : Datum) (neuOderGeaendert zeugnisAusgestellt zeugnisHinterlegt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb || !neuOderGeaendert then none
   else some (zeugnisAusgestellt && zeugnisHinterlegt)
 
 /-- § 7 Abs 1: Wer die Abnahmeprüfung durchführen darf. `befasst`: der Prüfer der Vorprüfung; ein anderer nur in begründeten
-    Fällen (Wertung). -/
-def abnahmeDurch (stichtag : Datum) (befasst : Bool) (begruendeterFall : Wertung) : Wertung :=
-  if stichtag.lt fassungAb then .offen
+    Fällen (Wertung). `vorpruefung`: es gab eine Vorprüfung; ohne sie (etwa beim privaten Treppenschrägaufzug, für den § 6 nicht
+    gilt und § 7 nur sinngemäß) sagt der Wortlaut nicht, wer prüft (`offen`). -/
+def abnahmeDurch (stichtag : Datum) (vorpruefung befasst : Bool) (begruendeterFall : Wertung) : Wertung :=
+  if stichtag.lt fassungAb || !vorpruefung then .offen
   else (Wertung.ofBool befasst).oder begruendeterFall
 
 /-- § 7 Abs 3: Die Folge eines Betriebs ohne Prüfzeugnis. -/
@@ -244,7 +249,8 @@ def behebungsauftrag (stichtag : Datum) (entsprichtGesetz : Wertung) : Wertung :
 
 /-- § 15b: Muss beim Umbau oder der Modernisierung eine Verbesserung der Sicherheit sichergestellt werden? Nur bei Anlagen, die
     vor Inkrafttreten der MSV oder der ASV 1996 in Verkehr gebracht und/oder in Betrieb genommen und daher nicht CE-gekennzeichnet
-    sind (`altOhneCE`, Tatsache). Die Modernisierung von Aufzügen und Hebeeinrichtungen folgt zusätzlich § 16 Abs 2 HBV 2009. -/
+    sind (`altOhneCE`, Tatsache). Die nach § 15b Satz 2 sinngemäß anzuwendende Ausnahme des § 23 Abs 2 HBV 2009 (Ersatzbauteile
+    bei technischer Inkompatibilität) ist nicht modelliert. Die Modernisierung von Aufzügen und Hebeeinrichtungen folgt zusätzlich § 16 Abs 2 HBV 2009. -/
 def verbesserungBeiUmbau (stichtag : Datum) (altOhneCE umbauOderModernisierung : Bool) : Option Bool :=
   if stichtag.lt fassung2021 then none else some (altOhneCE && umbauOderModernisierung)
 
@@ -271,15 +277,16 @@ theorem verschiebung_bis_25cm_zaehlt_nicht (stichtag : Datum) (mm : Nat) (w : We
 theorem zwei_kleine_erhoehungen :
     mehrAls10Prozent 100 106 = false ∧ mehrAls10Prozent 106 112 = false ∧ mehrAls10Prozent 100 112 = true := by decide
 
-/-- § 7 Abs 2: Ohne ausgestelltes oder ohne hinterlegtes Zeugnis darf die Anlage nie in Betrieb. -/
-theorem ohne_zeugnis_nie_betrieb (stichtag : Datum) (a b : Bool) (h : inbetriebnahmeZulaessig stichtag a b = some true) :
+/-- § 7 Abs 2: Ohne ausgestelltes oder ohne hinterlegtes Zeugnis darf die neue oder wesentlich geänderte Anlage nie in Betrieb
+    (ausgewiesen: entfaltet die Definition). -/
+theorem ohne_zeugnis_nie_betrieb (stichtag : Datum) (n a b : Bool) (h : inbetriebnahmeZulaessig stichtag n a b = some true) :
     a = true ∧ b = true := by
   unfold inbetriebnahmeZulaessig at h
   split at h
   · cases h
   · simpa using h
 
-/-- § 7 Abs 2 und 3: Wird die Anlage ohne Zeugnis betrieben, ist der Betrieb zu untersagen, auch ohne Gefahr. -/
+/-- § 7 Abs 2 und 3: Wird die neu eingebaute oder wesentlich geänderte Anlage ohne Zeugnis betrieben, ist der Betrieb zu untersagen, auch ohne Gefahr. -/
 theorem untersagung_auch_ohne_gefahr (stichtag : Datum) (g : Wertung) (ht : stichtag.lt fassungAb = false) :
     (betriebOhneZeugnis stichtag true true false g).map (·.untersagen) = some true := by
   simp [betriebOhneZeugnis, ht]
@@ -320,13 +327,14 @@ example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with zugangEingeschraenkt :=
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with beanspruchungNeu := 111 } .nein = .ja := by decide
 example : wesentlich ⟨2013, 12, 31⟩ { musterKeine with antriebsart := true } .ja = .offen := by decide
 
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ .nein = .nein := by decide
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨true, false, false, false⟩ .nein = .ja := by decide
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, true, false, false⟩ .nein = .ja := by decide
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, true, false⟩ .nein = .ja := by decide
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ .nein = .ja := by decide
-example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ .offen = .offen := by decide
-example : fahrtreppeWesentlich ⟨2013, 12, 31⟩ ⟨true, false, false, false⟩ .nein = .offen := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ musterKeine .nein = .nein := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨true, false, false, false⟩ musterKeine .nein = .ja := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, true, false, false⟩ musterKeine .nein = .ja := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, true, false⟩ musterKeine .nein = .ja := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ musterKeine .nein = .ja := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ musterKeine .offen = .offen := by decide
+example : fahrtreppeWesentlich ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ { musterKeine with antriebsart := true } .nein = .ja := by decide
+example : fahrtreppeWesentlich ⟨2013, 12, 31⟩ ⟨true, false, false, false⟩ musterKeine .nein = .offen := by decide
 
 example : vorpruefungNoetig ⟨2027, 1, 1⟩ true .nein = .ja := by decide
 example : vorpruefungNoetig ⟨2027, 1, 1⟩ false .nein = .nein := by decide
@@ -338,16 +346,18 @@ example : nachVorpruefung ⟨2027, 1, 1⟩ true true = some ⟨true, true⟩ := 
 example : nachVorpruefung ⟨2027, 1, 1⟩ false false = some ⟨false, true⟩ := by decide
 example : nachVorpruefung ⟨2013, 1, 1⟩ false false = none := by decide
 
-example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true true = some true := by decide
-example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true false = some false := by decide
-example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ false true = some false := by decide
-example : true = true ∧ true = true := ohne_zeugnis_nie_betrieb ⟨2027, 1, 1⟩ true true (by decide)
-example : inbetriebnahmeZulaessig ⟨2013, 1, 1⟩ true true = none := by decide
+example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true true true = some true := by decide
+example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true true false = some false := by decide
+example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ true false true = some false := by decide
+example : true = true ∧ true = true := ohne_zeugnis_nie_betrieb ⟨2027, 1, 1⟩ true true true (by decide)
+example : inbetriebnahmeZulaessig ⟨2013, 1, 1⟩ true true true = none := by decide
 
-example : abnahmeDurch ⟨2027, 1, 1⟩ true .nein = .ja := by decide
-example : abnahmeDurch ⟨2027, 1, 1⟩ false .nein = .nein := by decide
-example : abnahmeDurch ⟨2027, 1, 1⟩ false .offen = .offen := by decide
-example : abnahmeDurch ⟨2013, 1, 1⟩ true .ja = .offen := by decide
+example : inbetriebnahmeZulaessig ⟨2027, 1, 1⟩ false true true = none := by decide
+example : abnahmeDurch ⟨2027, 1, 1⟩ false true .ja = .offen := by decide
+example : abnahmeDurch ⟨2027, 1, 1⟩ true true .nein = .ja := by decide
+example : abnahmeDurch ⟨2027, 1, 1⟩ true false .nein = .nein := by decide
+example : abnahmeDurch ⟨2027, 1, 1⟩ true false .offen = .offen := by decide
+example : abnahmeDurch ⟨2013, 1, 1⟩ true true .ja = .offen := by decide
 
 example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true true false .ja = some ⟨true, .ja⟩ := by decide
 example : (betriebOhneZeugnis ⟨2027, 1, 1⟩ true true false .nein).map (·.untersagen) = some true :=
