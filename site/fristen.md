@@ -125,9 +125,12 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Auto und Kennzeichen:** Verkaufen Sie Ihr Auto, müssen Sie es spätestens am Tag der Übergabe abmelden
   ([§ 43 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277026/NOR40277026.html), [Modell](AustrianLawLean/KFG/Abmeldung.lean)). Sind die Kennzeichentafeln weg, dürfen Sie
   mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Den Verlust müssen Sie sofort anzeigen. Rechnen Sie den Tag des Verlusts mit
-  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Die Zulassungsstelle muss einen
+  ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Genauso lange ersetzt die
+  Bestätigung über die Verlustanzeige einen verlorenen Zulassungsschein ([§ 102](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/VorDerFahrt.lean)). Die Zulassungsstelle muss einen
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).
+* **Winterreifen:** Liegt auf der Straße Schnee, Matsch oder Eis, brauchen Sie am Auto von 1. November bis 15. April Winterreifen auf allen Rädern
+  ([§ 102 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/Winterreifen.lean)). Liegt überall Schnee, genügen auch Schneeketten auf zwei Antriebsrädern.
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).

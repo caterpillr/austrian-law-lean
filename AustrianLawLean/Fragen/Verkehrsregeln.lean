@@ -1,3 +1,4 @@
+import AustrianLawLean.KFG.Beleuchtung
 import AustrianLawLean.StVO.Aufstellen
 import AustrianLawLean.StVO.BesondereAnlagen
 import AustrianLawLean.StVO.Bodenmarkierungen
@@ -46,9 +47,11 @@ theorem frage_verkehr_umkehren :
     StVO.Geltungsbereich.geregelteKreuzung .gelbBlinkend = false := by decide
 
 open StVO.Fahrmanoever in
-/-- **Frage:** Ist es strafbar, andere mit der Lichthupe vor einer Radarkontrolle zu warnen? **Antwort:** Nein, nach der österreichischen Straßenverkehrsordnung nicht, solange Sie niemanden blenden. Das hat der Verwaltungsgerichtshof 2006 entschieden. Unnötiges Hupen ist dagegen verboten. Das Kraftfahrgesetz hat eigene Regeln für die Lichthupe, die hier nicht geprüft sind. -/
+/-- **Frage:** Ist es strafbar, andere mit der Lichthupe vor einer Radarkontrolle zu warnen? **Antwort:** Nein, nach der österreichischen Straßenverkehrsordnung nicht, solange Sie niemanden blenden. Das hat der Verwaltungsgerichtshof 2006 entschieden. Nach dem Kraftfahrgesetz dürfen Sie aber nur kurz blinken. Blendet das den Gegenverkehr, ist es im Ort und bei Dunkelheit auch danach verboten. Unnötiges Hupen ist ebenfalls verboten. -/
 theorem frage_verkehr_lichthupe :
-    warnzeichenVerboten .blinkzeichen nein none nein = nein ∧ warnzeichenVerboten .blinkzeichen nein none ja = ja ∧ warnzeichenVerboten .hupe nein none nein = ja := by decide
+    warnzeichenVerboten .blinkzeichen nein none nein = nein ∧ warnzeichenVerboten .blinkzeichen nein none ja = ja ∧ warnzeichenVerboten .hupe nein none nein = ja ∧
+    KFG.Beleuchtung.lichthupe KFG.Beleuchtung.tagsStadt ja = ja ∧ KFG.Beleuchtung.lichthupe KFG.Beleuchtung.tagsStadt nein = nein ∧
+    KFG.Beleuchtung.lichthupe { KFG.Beleuchtung.tagsStadt with ruecksicht := some .gegenverkehr } ja = nein ∧ KFG.Beleuchtung.lichthupe { KFG.Beleuchtung.nachtsFreiland with ruecksicht := some .gegenverkehr } ja = nein := by decide
 
 open StVO.Vorrangverzicht in
 /-- **Frage:** Ein Auto mit Vorrang bleibt vor der Kreuzung stehen. Dürfen Sie fahren? **Antwort:** Ja, denn wer stehen bleibt, verzichtet in Österreich auf den Vorrang, egal warum er hält. Er muss aber noch stehen, wenn Sie ihn sehen; langsamer werden genügt nicht. Der Verzicht gilt nur für dieses eine Auto. Kommt noch jemand mit Vorrang, müssen Sie weiter warten. Für eine Straßenbahn in der Haltestelle gilt das nicht. -/

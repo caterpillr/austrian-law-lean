@@ -4,6 +4,7 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
+import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -436,6 +437,10 @@ theorem verlust_unverzueglich :
 /-- Zulassungsschein verloren: unverzüglich einen neuen beantragen; taucht der alte wieder auf, ist er abzuliefern (KFG § 41 Abs 4). -/
 theorem verlust_zulassungsschein :
     KFG.Zulassungsschein.neuBeantragen ⟨true, false, false⟩ = true ∧ KFG.Zulassungsschein.alterSchein true = .abliefern := by decide
+
+/-- Unfall mit einem geborgten Auto: unverzüglich dem Zulassungsbesitzer melden; mit dem eigenen Auto und ohne fremden Anhänger nicht (KFG § 102 Abs 7). -/
+theorem unfall_geborgtes_auto :
+    KFG.AmSteuer.unfallMelden false none = true ∧ KFG.AmSteuer.unfallMelden true none = false := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :

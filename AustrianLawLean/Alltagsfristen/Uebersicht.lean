@@ -46,6 +46,8 @@ import AustrianLawLean.KFG.Pickerlpruefung
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.KFG.VorDerFahrt
+import AustrianLawLean.KFG.Winterreifen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.ZPO.Versaeumungsurteil396
@@ -1713,12 +1715,19 @@ theorem auslandskennzeichen_hinweis :
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
-    bis 11. März, der 12. ist offen; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
+    bis 11. März, der 12. ist offen, ebenso die Bestätigung über den verlorenen Zulassungsschein; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
 theorem auto_kennzeichen_hinweis :
     KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = false ∧
     KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧
-    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true := by
+    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true ∧
+    KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = .ja ∧ KFG.VorDerFahrt.verlustbestaetigungGilt ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = .offen := by
   decide +kernel
+
+/-- **Satz:** Der Hinweis zu Winterreifen: am Auto von 1. November bis 15. April, wenn Schnee, Matsch oder Eis auf der Straße liegt; auf geschlossener Schneedecke genügen Ketten. -/
+theorem winterreifen_hinweis :
+    KFG.Winterreifen.winterzeit .pkw ⟨2026, 10, 31⟩ = false ∧ KFG.Winterreifen.winterzeit .pkw ⟨2026, 11, 1⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 15⟩ = true ∧ KFG.Winterreifen.winterzeit .pkw ⟨2027, 4, 16⟩ = false ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .winterlich KFG.Winterreifen.sommerreifen = false ∧ KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .frei KFG.Winterreifen.sommerreifen = true ∧
+    KFG.Winterreifen.reifenErlaubt .pkw none ⟨2027, 1, 10⟩ .geschlosseneDecke ⟨false, false, 2⟩ = true := by decide
 
 /-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und
     Kärnten bis 15. Jänner, in Wien bis 31. Jänner des Folgejahres. -/
