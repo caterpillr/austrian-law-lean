@@ -101,6 +101,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean"
       ],
       "land": "Salzburg"
@@ -174,6 +175,149 @@
         "AustrianLawLean/SbgStrG/Anrainer.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12002270",
+      "hash": "sha256:fd5aff70361a4990da0563525d14b1f1906ecc86ff288da4a6ea262be7650ad0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40002891",
+      "hash": "sha256:4c7e501142c6860463f04e534eaa2ecc877b0e780992adb9910477a8711535b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40002892",
+      "hash": "sha256:050974f3fc01db67f34f1a5f7466e0be1e26605af8e8964241fdb8f67ec362a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40002898",
+      "hash": "sha256:dafee12d060cf1e80a4c5826fdcacc8135a27dbec3f167795db53903c1013f00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40029694",
+      "hash": "sha256:5ce98d51cb46e1fae6a0361a1e76108792fa7687d294abe3e871f3c44e9dedfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ],
+      "historisch": [
+        "LSB40002911"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40002901",
+      "hash": "sha256:f09a09d2f1ae51c1f0425845a7bf81317b469c998e8932f33c56538dfa23caef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40002903",
+      "hash": "sha256:066fec8246ad2af563acd85ae39d375f8e401cc5ec9ebd438faf60c83fe2d007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40002905",
+      "hash": "sha256:4dd502078ac038d3cfeb8b9923e1bc7f9ced750994b625e7d7f63d9a90a617f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40002906",
+      "hash": "sha256:cf67559bd7113ab9868dd1f1a0a159532cdbf8ad9f9498c1c9ae42249b238a6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40004254",
+      "hash": "sha256:f28b81f50c3ff9197f56ac2291caa4a051e029e49d9bc9bc6c5a0fc20ce02d05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Genossenschaft.lean"
+      ]
     }
   ],
   "judikatur": [

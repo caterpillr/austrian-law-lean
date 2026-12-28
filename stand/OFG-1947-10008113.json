@@ -176,6 +176,306 @@
       "historisch": [
         "NOR40136929"
       ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40149294",
+      "hash": "sha256:44a2294db99bd108dc877493761305a86afa0bf56d47e5979c82ad6b1312926e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40274866",
+      "hash": "sha256:5c60bf5651c67f77a31688c190df3608690bb0924505fc2dead691e61edf40b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Beguenstigungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40019734",
+      "hash": "sha256:bfe85ac114518501e7de2ef0598d729d19fda650f9c7f9bdc45d1e3a60c16fe5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Beguenstigungen.lean",
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40067004",
+      "hash": "sha256:e3959a7b4aae379ad75e6fe65673b12f9f918fe238183360a755d6096fb879f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Beguenstigungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40065060",
+      "hash": "sha256:d6f0ea8b5b7f85d4156ae48dded60b4c9c96a0b8a2c71c8006cb8524ccb6b196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40210619",
+      "hash": "sha256:1045a8c04b9e9300dda0d6cf57dc8c32bcc88ee40faf6292f08e0bac5c1c60f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40149291",
+      "hash": "sha256:1d44adfd1de645c40f677c4941a69798d98de2b803e373795e6b54dd03f38651",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "NOR40019750",
+      "hash": "sha256:dc541298f8d905b7ab0035ce53cb2228adb118628a9f20fb16c4d51ba0c197a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17c",
+      "dokumentnummer": "NOR40019751",
+      "hash": "sha256:a7fe7dbf98d341bf6f57027015c536762db1c9d0a8885915e9a5557d62d7f61f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17d",
+      "dokumentnummer": "NOR40019753",
+      "hash": "sha256:7fc39614c6cd9baa1fa43196d18493ff4036b86083c13eec45952d54cd1196ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17e",
+      "dokumentnummer": "NOR40102108",
+      "hash": "sha256:dca5193d6fb2caca7f729f285b2e272767343319c9e02f8870154820e6c639d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17f",
+      "dokumentnummer": "NOR40102109",
+      "hash": "sha256:7bc5f37bd665a3e178d70f69be4603b8429d9a02af0cacbc4bf30b02616c519f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17g",
+      "dokumentnummer": "NOR40102110",
+      "hash": "sha256:edc492dff03283a79b8e816ecc87caabc486a18ed0afec2fea5cdd50f4f0db8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17h",
+      "dokumentnummer": "NOR40102111",
+      "hash": "sha256:53426a746e2423f616c5aa8f82f98ff04cb85d324b1235f8805d1a30ac614344",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17i",
+      "dokumentnummer": "NOR40114196",
+      "hash": "sha256:ce8e67d0ef939b21a3d55f2bf894d90b7251f7ddebb34ca1ddd7ec5803713a59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17k",
+      "dokumentnummer": "NOR40189099",
+      "hash": "sha256:3f6a3dc1807aab83a6468b8069f82d3edc5286ec1e8b4a405e708c86ad778dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17l",
+      "dokumentnummer": "NOR40198273",
+      "hash": "sha256:d9da5576a6b503f9fb8d560b758258f679a16eb058ee8a9f4e89ff4288f170da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17m",
+      "dokumentnummer": "NOR40209629",
+      "hash": "sha256:ba8fd5c19a2143b6d4545b3a09c66df15b9c3198d465ceeca7935dd86082af2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17n",
+      "dokumentnummer": "NOR40218032",
+      "hash": "sha256:33f79724b2f0fd8f11ce360ecb84b074f2cbbd54a3e933e7f8387f357d89234e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17o",
+      "dokumentnummer": "NOR40227550",
+      "hash": "sha256:848e875e3fc0ba59f8a3fae592bdc4e8280eef03c9921489eb915716f8017778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17p",
+      "dokumentnummer": "NOR40239085",
+      "hash": "sha256:b01c6eb15c51c28a49e4432411702f3d97f28d939cf2bf9c95706b3d7cc1a3c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "17q",
+      "dokumentnummer": "NOR40249296",
+      "hash": "sha256:3235aca5c3c4df1cd5c7dec616289c4081cc48dbc8d3956dece4f5c591f8cba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40136932",
+      "hash": "sha256:8e1981022f7ecf3507e6a4a466356883991d5044fcc2d62d7411718397e11c10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Verfahren.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -193,6 +493,46 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OFG/Beguenstigungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OFG/Beguenstigungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OFG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG §11a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Anpassung.lean"
       ]
     }
   ]

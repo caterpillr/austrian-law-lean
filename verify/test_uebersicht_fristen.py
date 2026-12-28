@@ -60,6 +60,8 @@ AB_WANN = {
     "ausfertigungGutachten": "Ausfertigung des Gutachtens", "ablaufBefundfrist": "Ablauf der Frist für die Untersuchung",
     "wohnsitzbegruendung": "Begründung des Wohnsitzes", "einreise": "Einreise", "behoerdlicheEntscheidung": "Entscheidung der Behörde",
     "ausscheiden": "Ausscheiden aus Bundesheer oder Heeresverwaltung", "ausscheidenFachverwendung": "Ausscheiden aus der Fachverwendung beim Verteidigungsministerium", "letztePruefung": "Letzte Prüfung", "ausscheidenSicherheitsvertrauensperson": "Abberufung, Rücktritt oder Ende des Arbeitsverhältnisses", "verstaendigungProbe": "Verständigung, dass die Probe nicht entspricht", "bekanntgabeReservierung": "Bekanntgabe der Reservierung", "ersteZuweisungWunschkennzeichen": "Erste Zuweisung oder Bekanntgabe der Reservierung; danach je 15 Jahre", "erteilungBewilligung": "Erteilung der Bewilligung",
+    "widerrufZivildienst": "Widerruf", "eintrittZivildienstpflicht": "Eintritt der Zivildienstpflicht",
+    "einlangenSperre": "Einlangen Ihrer Sperrerklärung bei der Behörde", "einlangenAnsuchen": "Einlangen Ihres Ansuchens",
 }
 FREI = {
     "auchHeiligabend": "nächster Werktag, auch nach dem 24.12.", "ohneHeiligabend": "nächster Werktag, der 24.12. zählt",
@@ -170,6 +172,18 @@ SOLL = [
      "§ 32 NRWO", "NOR40152564", "NRWO/Waehlerverzeichnis"),
     ("wahlkarteAntrag", "Nationalratswahl: Wahlkarte schriftlich beantragen (mündlich bis zum zweiten Tag vorher, 12 Uhr; zur Briefwahl muss sie am Wahltag bis 17 Uhr einlangen)", "Mündlich geht es noch bis zum zweiten Tag vorher",
      "§ 39 NRWO", "NOR40250834", "NRWO/Wahlkarte"),
+    ("zivildienstWiderruf", "Zivildiensterklärung widerrufen", "Erst wieder, wenn der Dienst vorzeitig endet; nach vollständig geleistetem Zivildienst nicht mehr",
+     "§ 6 ZDG", "NOR40211696", "ZDG/Widerruf"),
+    ("zivildienstAufnahme", "Zivildienst: für den Polizeidienst aufgenommen werden und die Aufnahme nachweisen", "Ohne Aufnahme sind Sie wieder zivildienstpflichtig; ob ein fehlender Nachweis allein genügt, ist offen",
+     "§ 6b ZDG", "NOR40211679", "ZDG/Erloeschen"),
+    ("zivildienstErklaerungSperre", "Nach einem Widerruf wieder eine Zivildiensterklärung abgeben", "Bis dahin ruht dieses Recht",
+     "§ 6 ZDG", "NOR40211696", "ZDG/Widerruf"),
+    ("waffenverbotZivildienst", "Zivildienstpflichtige: Waffenverbot", "Bis dahin dürfen Sie bestimmte Waffen nicht erwerben oder besitzen und keine Schusswaffen führen; Ausnahmen sind möglich",
+     "§ 5 ZDG", "NOR40263248", "ZDG/Zivildiensterklaerung"),
+    ("wettenSelbstsperre", "Wien: Selbstsperre für Wetten aufheben lassen (frühestens)", "Vorher gibt es keine Aufhebung, danach nur auf Ihr Verlangen",
+     "§ 19 Wiener Wettengesetz", "LWI40012705", "WrWettG/Spielerschutz"),
+    ("zufahrtBurgenland", "Burgenland: auf die Zustimmung zu einer Zufahrt an eine Straße warten", "Schweigen ist keine Zustimmung; Sie können dann bei der Behörde eine Ausnahmebewilligung beantragen",
+     "§ 35 Bgld. Straßengesetz", "LBG40007624", "BgldStrG/Benuetzung"),
     ("zahlungsbefehl", "Einspruch gegen einen Zahlungsbefehl", "Der Zahlungsbefehl kann vollstreckt werden; Wiedereinsetzung",
      "§ 248 ZPO", "NOR40030230", "ZPO/Notfristen464"),
     ("klagebeantwortung", "Klagebeantwortung", "Versäumungsurteil auf Antrag der Gegenseite",
@@ -370,7 +384,7 @@ MONATE = "Jänner Februar März April Mai Juni Juli August September Oktober Nov
 BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "versicherung": "Versicherung", "wohnen": "Wohnen",
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
-SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7176923382 f3d5391184 19328d398c b3bf748746 f3d1ec9cf9 7c6e44fc2d c9493593d4 dd8428e58b a539bbfb11 c3f7037764 2abe8433c7 ef9e08beac 093d6b5e3f 598b7e9b09 51bb884623 afc9c75ddb c7fa2fabef 76b3f6171c 1b642bff64 a7d7f885ac 0f251de190 5b084fc311 639c2d40f0 bd9bdc5ca2 3f8afbcfa7 f0f000011b a3fe98cdf3 24f64568aa dfb5ec875b 8d767eb10a d9e53a91d2 0259952f7d d9d07e3c79 0914af9010 ffb9077953 c89f099428 22cd377d11 468afd6d96 ee445b2b6d 836bb6bbd6 74f2231e7f 5a60476a27 2b3931a799 5ac9ea2612 7f98368aef 6cb44e4181 af9156807a 23f41e85fe 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 05c5e1ee85 2d70477df9 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 182c0261e0 7f98368aef 603c9a7cee 7fa43e9638 e0506fedd7 1e0c72f7e7 f0d5813ced 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 58e7132983 e5f4f820bc 3e1c718da1 eb0b010a69 bcb9ad7d73 7f98368aef 05a19cff13 9f4d8a2442 0e728a7cd1 de65fd5266 ece4e3b08a aec03468b6 2ecde1c35c c541eb11c5 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 3b8419316d 0f581ad972 cb8157cc6e 3c92952b28 9c8b378a8c 948abcbbbb a29e717a99 aaa873b9f6 07670fd804 b5b6e8505a 78ff2cacd8 52786e40bf 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 5ae9ed5752 7346d7747f 0c72eab451 ff8d13ea84 1cd95c68ca a769744820 7f98368aef 84a3c51d60 d719d51502 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
+SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7176923382 f3d5391184 19328d398c b3bf748746 f3d1ec9cf9 7c6e44fc2d c9493593d4 dd8428e58b a539bbfb11 c3f7037764 2abe8433c7 ef9e08beac 093d6b5e3f 598b7e9b09 51bb884623 afc9c75ddb c7fa2fabef 76b3f6171c 1b642bff64 a7d7f885ac 0f251de190 5b084fc311 639c2d40f0 bd9bdc5ca2 3f8afbcfa7 f0f000011b a3fe98cdf3 24f64568aa dfb5ec875b 8d767eb10a d9e53a91d2 0259952f7d d9d07e3c79 0914af9010 ffb9077953 c89f099428 22cd377d11 468afd6d96 ee445b2b6d 836bb6bbd6 ceca38bcfe 40b7c43d8c ed05ebd342 6443153e66 4ea48b9485 58c1b7ba23 74f2231e7f 5a60476a27 2b3931a799 5ac9ea2612 7f98368aef 6cb44e4181 af9156807a 23f41e85fe 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 05c5e1ee85 2d70477df9 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 182c0261e0 7f98368aef 603c9a7cee 7fa43e9638 e0506fedd7 1e0c72f7e7 f0d5813ced 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 58e7132983 e5f4f820bc 3e1c718da1 eb0b010a69 bcb9ad7d73 7f98368aef 05a19cff13 9f4d8a2442 0e728a7cd1 de65fd5266 ece4e3b08a aec03468b6 2ecde1c35c c541eb11c5 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 3b8419316d 0f581ad972 cb8157cc6e 3c92952b28 9c8b378a8c 948abcbbbb a29e717a99 aaa873b9f6 07670fd804 b5b6e8505a 78ff2cacd8 52786e40bf 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 5ae9ed5752 7346d7747f 0c72eab451 ff8d13ea84 1cd95c68ca a769744820 7f98368aef 84a3c51d60 d719d51502 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
 SOLL_REST = "02681c7813"
 # Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
 SOLL_FEHLERSEITE = "ccada39ab1"
