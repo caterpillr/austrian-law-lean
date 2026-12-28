@@ -1,14 +1,17 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgCampG.Verfahren
 
 /-!
 # Vorarlberger Campingplatzgesetz: Ausnahmen, Unterkünfte, Antrag, Bewilligung und Aufnahme des Betriebes (§§ 1 Abs 3 und 4, 2 Abs 6, 3, 4, 6 Campingplatzgesetz)
 
-Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 28. Dezember 2026, CC BY 4.0. Campingplatzgesetz (Gesetzesnummer `20000745`): § 1 (`LVB40045786`, ab 11. Juli 2026), § 2 (`LVB40045787`, ab 11. Juli 2026), § 3 (`LVB40045788`), § 4 (`LVB40041564`, ab 1. Jänner 2021), § 6 (`LVB40033088`, ab 1. Jänner 2018), § 11 (`LVB40045792`, ab 11. Juli 2026).
+Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 28. Dezember 2026, CC BY 4.0. Campingplatzgesetz (Gesetzesnummer `20000745`): § 1 (`LVB40045786`, ab 11. Juli 2026), § 2 (`LVB40045787`, ab 11. Juli 2026), § 9 (`LVB40045790`, ab 11. Juli 2026, gerechnet in `VbgCampG.Verfahren`), § 3 (`LVB40045788`), § 4 (`LVB40041564`, ab 1. Jänner 2021), § 6 (`LVB40033088`, ab 1. Jänner 2018), § 11 (`LVB40045792`, ab 11. Juli 2026).
 
 Zitate:
 * **§ 1 Abs 4 Campingplatzgesetz:** „Die Bestimmungen des § 2 Abs. 2 lit. c und § 11 gelten nicht für Campingplätze, die den gewerberechtlichen Vorschriften unterliegen.“
-* **§ 2 Abs 6 Campingplatzgesetz:** „Sie dürfen nur an ständig wechselnde Gäste überlassen werden.“
+* **§ 2 Abs 6 Campingplatzgesetz:** „Sie dürfen nur an ständig wechselnde Gäste überlassen werden.“ Weiter: „Ansonsten dürfen auf Standplätzen keine anderen Unterkünfte als Zelte und Wohnwagen sowie Anlagen nach § 9 aufgestellt werden.“
+* **§ 9 Abs 1 Campingplatzgesetz:** „dass sie jederzeit ortsveränderlich sind.“
 * **§ 3 Abs 2 Campingplatzgesetz:** „die Zustimmung des Eigentümers, sofern die antragstellende Person nicht selbst Eigentümer des Baugrundstückes ist;“
 * **§ 4 Abs 3 Campingplatzgesetz:** „hat jedenfalls die Anzahl der Standplätze festzulegen.“
 * **§ 6 Abs 1 Campingplatzgesetz:** „Der Betrieb eines Campingplatzes darf erst aufgenommen werden, wenn“
@@ -26,6 +29,7 @@ Abfrage im RIS am 28. Dezember 2026. VwGH, Suche ‚Campingplatzgesetz Vorarlber
 ## Befunde
 
 * **Gewerberechtliche Plätze sind von § 2 Abs 2 lit c und § 11 ausgenommen (`gewerbe_ausnahmen`).** Lit c ist nach dem geltenden Text der Naturschutz; siehe ‚Spannungen‘.
+* **Zelt, Wohnwagen und Anlagen nach § 9 sind nur unter den Bedingungen des § 9 zulässig (`zelt_wohnwagen_anlage_bedingungen`).**
 * **Die Bewilligung verlangt eine Wertung zu den öffentlichen Interessen (`bewilligung_offen`).**
 * **Der Betrieb darf nur beginnen, wenn auch die Platzordnung vorliegt (`beginn_ohne_platzordnung`).**
 
@@ -43,7 +47,7 @@ Abfrage im RIS am 28. Dezember 2026. VwGH, Suche ‚Campingplatzgesetz Vorarlber
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 3 und 4, 2 Abs 6, 3, 4, 6 Campingplatzgesetz Vorarlberg | `gewerbe_ausnahmen`, `bewilligung_offen`, `beginn_ohne_platzordnung`, `mobilheim_nur_inhaber`
+-- Modultabelle: §§ 1 Abs 3 und 4, 2 Abs 6, 3, 4, 6 Campingplatzgesetz Vorarlberg | `gewerbe_ausnahmen`, `bewilligung_offen`, `beginn_ohne_platzordnung`, `mobilheim_nur_inhaber`, `zelt_wohnwagen_anlage_bedingungen`
 
 namespace AustrianLawLean.VbgCampG.Errichtung
 
@@ -109,20 +113,37 @@ theorem gewerbe_ausnahmen :
 
 /-! ## Unterkünfte auf Standplätzen (§ 2 Abs 6) -/
 
+/-- Wie Zelt oder Wohnwagen auf dem Standplatz stehen. -/
+structure Aufstellung where
+  /-- § 9 Abs 1 Satz 1: jederzeit ortsveränderlich aufgestellt. (Wertung.) -/
+  ortsveraenderlich : Wertung
+  /-- Wie viele Tage aufgestellt (§ 9 Abs 2; kurze Unterbrechungen zählen mit). -/
+  tage : Nat
+  dauerstandplatz : Bool
+  /-- § 2 Abs 6 vierter Satz: Ergebnis von `VbgCampG.Bewilligung.dauerAnteilOk` für den Platz; `none`, wenn nicht geprüft. Nur beim Dauerstandplatz erheblich. -/
+  dauerAnteil : Option Bool
+  deriving DecidableEq, Repr
+
 /-- Eine Unterkunft auf einem Standplatz. -/
 inductive Unterkunft where
-  | zelt
-  | wohnwagen
+  | zelt (a : Aufstellung)
+  | wohnwagen (a : Aufstellung)
   | mobilheimOderBungalow
-  | anlageNachPar9
+  | anlageNachPar9 (b : Verfahren.Bauteil)
   | andere
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 6 erster bis dritter Satz: Darf die Unterkunft auf dem Standplatz sein? Mobilheime und Bungalows nur, wenn der Inhaber sie aufstellt und sie nur an ständig wechselnde Gäste überlässt; `uebrigeVoraussetzungen` steht für Anteil (höchstens die Hälfte, `VbgCampG.Bewilligung`), Bewilligung (§ 3 Abs 1 lit b) und Größe (§ 2 Abs 7). `none` vor dem 11. Juli 2026. -/
+/-- § 9 Abs 1 und 2 und § 2 Abs 6 vierter Satz für Zelt und Wohnwagen: `nein`, wenn länger als acht Wochen ohne Dauerstandplatz oder nicht ortsveränderlich. Ist beim Dauerstandplatz die Höchstzahl des Platzes nicht als gewahrt bekannt, `offen`: Die Grenze gilt für die Anzahl und sagt nicht, welcher Dauerstandplatz zu viel ist. -/
+def zeltOderWohnwagen (stichtag : Datum) (a : Aufstellung) : Wertung :=
+  if Verfahren.aufstelldauerZulaessig stichtag a.tage a.dauerstandplatz == some false then .nein
+  else Wertung.und a.ortsveraenderlich (if !a.dauerstandplatz || a.dauerAnteil == some true then .ja else .offen)
+
+/-- § 2 Abs 6 erster bis dritter Satz: Darf die Unterkunft auf dem Standplatz sein? Zelt und Wohnwagen nach `zeltOderWohnwagen`. Eine Anlage nach § 9 nur, soweit § 9 Abs 1 und 3 (`VbgCampG.Verfahren.bauteilZulaessig`) sie erlaubt; `uebrigeVoraussetzungen` steht bei ihr für die Vorgaben einer Verordnung nach § 2 Abs 8 lit c. Mobilheime und Bungalows nur, wenn der Inhaber sie aufstellt und sie nur an ständig wechselnde Gäste überlässt; `uebrigeVoraussetzungen` steht bei ihnen für Anteil (höchstens die Hälfte, `VbgCampG.Bewilligung`), Bewilligung (§ 3 Abs 1 lit b) und Größe (§ 2 Abs 7). `none` vor dem 11. Juli 2026. -/
 def unterkunftZulaessig (stichtag : Datum) (u : Unterkunft) (aufgestelltVomInhaber nurWechselndeGaeste : Bool) (uebrigeVoraussetzungen : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (match u with
-    | .zelt | .wohnwagen | .anlageNachPar9 => .ja
+    | .zelt a | .wohnwagen a => zeltOderWohnwagen stichtag a
+    | .anlageNachPar9 b => Wertung.und ((Verfahren.bauteilZulaessig stichtag b).getD .offen) uebrigeVoraussetzungen
     | .mobilheimOderBungalow => if aufgestelltVomInhaber && nurWechselndeGaeste then uebrigeVoraussetzungen else .nein
     | .andere => .nein)
 
@@ -131,8 +152,23 @@ theorem mobilheim_nur_inhaber :
     unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true true .ja = some .ja ∧
       unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow false true .ja = some .nein ∧
       unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true false .ja = some .nein ∧
-      unterkunftZulaessig ⟨2026, 9, 1⟩ .andere true true .ja = some .nein ∧ unterkunftZulaessig ⟨2026, 9, 1⟩ .zelt false false .nein = some .ja ∧
+      unterkunftZulaessig ⟨2026, 9, 1⟩ .andere true true .ja = some .nein ∧
+      unterkunftZulaessig ⟨2026, 7, 11⟩ .andere true true .ja = some .nein ∧
       unterkunftZulaessig ⟨2026, 7, 10⟩ .andere true true .ja = none := by
+  decide
+
+/-- **Satz:** Zelt und Wohnwagen sind nicht in jedem Fall zulässig, und eine Anlage nach § 9 mit durchgehendem Fundament ist es nie. -/
+theorem zelt_wohnwagen_anlage_bedingungen :
+    let t : Datum := ⟨2026, 9, 1⟩
+    unterkunftZulaessig t (.zelt ⟨.ja, 56, false, none⟩) false false .nein = some .ja ∧
+      unterkunftZulaessig t (.wohnwagen ⟨.ja, 57, false, none⟩) false false .ja = some .nein ∧
+      unterkunftZulaessig t (.wohnwagen ⟨.nein, 10, false, none⟩) false false .ja = some .nein ∧
+      unterkunftZulaessig t (.wohnwagen ⟨.ja, 200, true, some true⟩) false false .ja = some .ja ∧
+      unterkunftZulaessig t (.wohnwagen ⟨.ja, 200, true, some false⟩) false false .ja = some .offen ∧
+      unterkunftZulaessig t (.wohnwagen ⟨.ja, 200, true, none⟩) false false .ja = some .offen ∧
+      unterkunftZulaessig t (.anlageNachPar9 (.anbau false ⟨true, .nein, .ja, .ja⟩)) false false .ja = some .nein ∧
+      unterkunftZulaessig t (.anlageNachPar9 (.anbau false Verfahren.musterBauweise)) false false .ja = some .ja ∧
+      unterkunftZulaessig t (.anlageNachPar9 (.anbau false Verfahren.musterBauweise)) false false .offen = some .offen := by
   decide
 
 /-! ## Bewilligungspflicht und Antrag (§ 3) -/
@@ -244,7 +280,7 @@ theorem beginn_ohne_platzordnung :
 def anzeigePflichtig (stichtag : Datum) (aufnahme inhaberwechsel : Bool) : Option Bool :=
   if Datum.lt stichtag seit2018 then none else some (aufnahme || inhaberwechsel)
 
-theorem anzeige_faelle :
+theorem anzeige_faelle_vbgcamp :
     anzeigePflichtig ⟨2026, 9, 1⟩ true false = some true ∧ anzeigePflichtig ⟨2018, 1, 1⟩ false true = some true ∧
       anzeigePflichtig ⟨2026, 9, 1⟩ false false = some false ∧ anzeigePflichtig ⟨2017, 12, 31⟩ true true = none := by
   decide

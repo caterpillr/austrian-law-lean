@@ -22,7 +22,7 @@ open AustrianLawLean.SbgCampG.Uebergang in
 /-- **Frage:** Ihr Wohnwagen stand am 1. Oktober 2022 schon auf einem Salzburger Campingplatz und entsprach damals dem Gesetz. Müssen Sie ihn jetzt an die Flächen- und Bauvorschriften von 2022 anpassen?
     **Antwort:** Nein, noch nicht. Sie haben zehn Jahre, bis zum 1. Oktober 2032. Ab dem 2. Oktober 2032 müssen die Vorschriften erfüllt sein. -/
 theorem frage_salzburg_alter_wohnwagen :
-    neueRegelnGelten ⟨2026, 12, 28⟩ .wohnwagen true .ja = some .nein ∧ neueRegelnGelten ⟨2032, 10, 2⟩ .wohnwagen true .ja = some .ja := by
+    neueRegelnGelten ⟨2026, 12, 28⟩ .wohnwagen true .ja .offen = some .nein ∧ neueRegelnGelten ⟨2032, 10, 2⟩ .wohnwagen true .ja .offen = some .ja := by
   decide
 
 open AustrianLawLean.SbgCampG.Uebergang in
@@ -33,7 +33,7 @@ theorem frage_salzburg_weiteres_mobilheim :
   decide
 
 open AustrianLawLean.SbgCampG.Betrieb in
-/-- **Frage:** Dürfen Sie in Salzburg einem Gast eines Ihrer acht Stellplätze verkaufen?
+/-- **Frage:** Dürfen Sie in Salzburg einem Gast einen Ihrer acht Stellplätze verkaufen?
     **Antwort:** Nein. Wer mehr als fünf eigene Stellplätze hat, darf an ihnen nur touristische Bestandrechte (Miete, Pacht) einräumen; ein Verkauf ist nichtig. -/
 theorem frage_salzburg_verkauf :
     einraeumungZulaessig ⟨2026, 12, 28⟩ ⟨false, false, false, 8⟩ = some false ∧ nichtig ⟨2026, 12, 28⟩ ⟨false, false, false, 8⟩ = some .ja := by
@@ -48,7 +48,7 @@ theorem frage_salzburg_partei :
 
 open AustrianLawLean.SbgCampG.Wohnmobil in
 /-- **Frage:** Brauchen Sie in Salzburg für einen Platz mit zehn Stellplätzen nur für Wohnmobile mit festen Abwassertanks eine Campingplatzbewilligung?
-    **Antwort:** Nein, wenn der Platz bereits befestigte Flächen außerhalb geschützter Gebiete nutzt, die Wohnmobile feste Abwassertanks oder Kassettentoiletten haben und er sonst ein Campingplatz ist (unter anderem länger als eine Woche für mindestens zehn Gäste): Dann ist er ein Wohnmobil-Campingplatz, für den die Bewilligungspflicht nicht gilt. Die Aufnahme des Betriebs ist aber anzuzeigen. -/
+    **Antwort:** Nein, wenn Ihr Platz ein Wohnmobil-Campingplatz ist. Dafür muss er schon befestigte Flächen außerhalb geschützter Gebiete nutzen. Die Wohnmobile brauchen feste Abwassertanks oder Kassettentoiletten. Auch sonst muss es ein Campingplatz sein, etwa länger als eine Woche für mindestens zehn Gäste. Den Betrieb müssen Sie aber anzeigen. -/
 theorem frage_salzburg_wohnmobil_bewilligung :
     istWohnmobilPlatz ⟨2026, 12, 28⟩ ⟨true, false, true, 10⟩ .ja = some .ja ∧ anzuwenden ⟨2026, 12, 28⟩ .par3 = some false := by
   decide
@@ -82,7 +82,7 @@ open AustrianLawLean.TirCampG.Betrieb in
 /-- **Frage:** Dürfen Sie in Tirol auf Ihrem Standplatz eine Terrasse auf Betonfundament bauen?
     **Antwort:** Nein, feste Anbauten und Terrassen dürfen keine dauerhaften Fundamente haben. -/
 theorem frage_tirol_fundament :
-    errichtungZulaessig ⟨2026, 12, 28⟩ .festerAnbau false true .ja = some .nein := by
+    errichtungZulaessig ⟨2026, 12, 28⟩ .festerAnbau false true .ja none = some .nein := by
   decide
 
 open AustrianLawLean.TirCampG.Betrieb in

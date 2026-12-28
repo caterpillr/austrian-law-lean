@@ -38,8 +38,8 @@ sich von der früheren (`LBG12006084`) nur im Zitat des AVG. Vor dem 22. Oktober
 Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): § 42: 0 Treffer, § 43: 2, § 44: 0, § 45: 2.
 
 * VwGH 92/07/0143, 22. September 1992 (§§ 43, 45): Zur ‚Aufhebung‘ einer Miteigentumsgemeinschaft durch Kauf der Anteile; die Regeln dieses Moduls berührt das nicht.
-* VwGH 2003/16/0036, 25. März 2004 (§ 45 Abs 2): betrifft die amtswegige Veranlassung der Durchführung im Grundbuch in einem
-  Einzelfall.
+* VwGH 2003/16/0036, 25. März 2004 (§ 45 Abs 2): Veranlasst die Agrarbehörde die Durchführung eines Flurbereinigungsübereinkommens
+  von Amts wegen, ist das keine Eingabe, für die Gerichtsgebühr nach TP 9 lit a GGG anfällt. Die Gebühr ist nicht modelliert.
 
 ## Lesarten
 
@@ -48,6 +48,11 @@ Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): �
 * **Rebersatz je Teil:** § 35 Abs 1 lässt den Ersatz teilen (‚soweit‘); die Funktion antwortet für den Teil, für den gefragt wird.
 * **Außerhalb der Weinbaufluren:** ‚Flureinteilung und zur Herstellung gemeinsamer Anlagen‘ führt das Modell als ‚oder‘.
 * **Unbedingt notwendiges Ausmaß:** Die Notwendigkeit ist eine Wertung; das Modell prüft die Lage der Grundstücke nur über die Eingabe.
+
+## Zweifel
+
+* **Ziele des § 1:** VwGH 2006/07/0063, 27. November 2008, verlangt, bei der Flurbereinigung die Ziele des § 1 mit zu berücksichtigen.
+  Die Entscheidung betrifft das Kärntner Gesetz. Dass Gleiches im Burgenland gilt, ist eine Lesart, gestützt auf § 45 Abs 4.
 
 ## Befunde
 
@@ -64,7 +69,7 @@ Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): �
 * § 40 Abs 1 (Waldwert, amtliche Einschätzung).
 * § 42 Abs 1 (Abfindungsanspruch nach § 40) und Abs 3 (Ausgleich in Holz möglich).
 * § 37 (Waldgebiet) und § 38 Satz 1 (Befugnis zu Nutzungsbeschränkungen).
-* Die Ziele des § 1 bei der Flurbereinigung; Bescheide, die ihnen widersprechen, bedroht § 45 Abs 4 mit Nichtigkeit.
+* Was die Ziele des § 1 im Einzelnen verlangen (Eingabe `zieleBeruecksichtigt`).
 * § 44 Z 1 bis 7 (Einleitung, Bezeichnung, Gemeinschaft, Vollversammlung statt Ausschuss, entfallende Pläne, Flurbereinigungsplan).
 * § 45 Abs 2 Satz 1 (Mitteilung an das Finanzamt), Abs 3 (keine Genehmigung nach Landesgesetzen) und Abs 4 (Nichtigkeitsdrohung).
 * Übergangsbestimmungen: nicht untersucht für anhängige Verfahren.
@@ -146,12 +151,15 @@ example : wirtschaftswaldAenderung ⟨2026, 12, 28⟩ 10000 15000 false = some t
 
 /-! ## § 43 bis § 45: Flurbereinigung -/
 
-/-- § 43: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? `ja` heißt nur, dass die Merkmale des § 43
-vorliegen; ob das Verfahren den Zielen des § 1 entspricht, prüft die Funktion nicht (anders als `KtnFLG.Flurbereinigung.flurbereinigung`). -/
-def flurbereinigung (stichtag : Datum) (v : Vorhaben) : Wertung :=
-  if gilt inKraft stichtag then flurbereinigungMoeglich v else .offen
+/-- § 43: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? `zieleBeruecksichtigt`: Die Ziele des § 1 sind
+mit zu berücksichtigen (Lesart, siehe ‚Zweifel‘; § 45 Abs 4 bedroht Bescheide, die ihnen widersprechen, mit Nichtigkeit). -/
+def flurbereinigung (stichtag : Datum) (v : Vorhaben) (zieleBeruecksichtigt : Wertung) : Wertung :=
+  if gilt inKraft stichtag then (flurbereinigungMoeglich v).und zieleBeruecksichtigt else .offen
 
-example : flurbereinigung ⟨2026, 12, 28⟩ { musterVorhaben with begleitetMassnahmen := .ja } = .ja := by decide
+example : flurbereinigung ⟨2026, 12, 28⟩ { musterVorhaben with begleitetMassnahmen := .ja } .ja = .ja := by decide
+example : flurbereinigung ⟨2026, 12, 28⟩ { musterVorhaben with begleitetMassnahmen := .ja } .offen = .offen := by decide
+example : flurbereinigung ⟨1970, 10, 21⟩ { musterVorhaben with begleitetMassnahmen := .ja } .ja = .offen ∧
+    flurbereinigung ⟨1970, 10, 22⟩ { musterVorhaben with begleitetMassnahmen := .ja } .ja = .ja := by decide
 
 /-- § 45 Abs 1 Satz 1. -/
 def grundlage (stichtag : Datum) (e : Einigung) (erforderlichFestgestellt : Bool) : Option Bool :=

@@ -58,27 +58,33 @@ inductive Errichtet where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 lit c: Darf es errichtet werden? Infrastruktur (Z 1); handelsübliche Bestandteile nur jederzeit ortsveränderlich (Z 2); feste An- und Unterbauten, Balkone, Terrassen nur ohne dauerhaftes Fundament und wenn sie der Erholung dienen oder der Standsicherheit nötig sind (Z 3); Mobilheime (Z 4) sind hier `offen`, weil Flächenanteil, Größe und Altbestand in `TirCampG.Bewilligung` geprüft werden. `ja` betrifft nur die Liste der lit c, nicht die Flächengrenzen von 45 und 60 m² im Schlusssatz (`TirCampG.Bewilligung.mobilheimGroesseOk`); sonst nichts. `none` vor dem 26. März 2021. -/
-def errichtungZulaessig (stichtag : Datum) (e : Errichtet) (ortsveraenderlich dauerhaftesFundament : Bool) (zweck : Wertung) : Option Wertung :=
+/-- § 6 Abs 1 lit c: Darf es errichtet werden? Infrastruktur (Z 1); handelsübliche Bestandteile nur jederzeit ortsveränderlich (Z 2); feste An- und Unterbauten, Balkone, Terrassen nur ohne dauerhaftes Fundament und wenn sie der Erholung dienen oder der Standsicherheit nötig sind (Z 3); Mobilheime (Z 4) sind hier `offen`, weil Flächenanteil, Größe und Altbestand in `TirCampG.Bewilligung` geprüft werden. Für Bestandteile und Anbauten gelten zusätzlich die Flächengrenzen des Schlussteils: `flaecheGewahrt` ist das Ergebnis von `TirCampG.Bewilligung.mobilheimGroesseOk` für die mobile Unterkunft mit allem, was dazukommt (`none`, wenn nicht geprüft, dann höchstens `offen`). `none` vor dem 26. März 2021. -/
+def errichtungZulaessig (stichtag : Datum) (e : Errichtet) (ortsveraenderlich dauerhaftesFundament : Bool) (zweck : Wertung) (flaecheGewahrt : Option Bool) : Option Wertung :=
   if Datum.lt stichtag seit2021 then none
-  else some (match e with
+  else
+    let flaeche : Wertung := match flaecheGewahrt with | some true => .ja | some false => .nein | none => .offen
+    some (match e with
     | .infrastruktur => .ja
     | .mobilheim => .offen
-    | .handelsueblicherBestandteil => if ortsveraenderlich then .ja else .nein
-    | .festerAnbau => if dauerhaftesFundament then .nein else zweck
+    | .handelsueblicherBestandteil => if ortsveraenderlich then flaeche else .nein
+    | .festerAnbau => if dauerhaftesFundament then .nein else zweck.und flaeche
     | .anderes => .nein)
 
 /-- **Satz:** Ein fester Anbau mit dauerhaftem Fundament ist unzulässig, auch bei Erholungszweck; ohne Fundament entscheidet der Zweck. -/
 theorem fundament_schliesst_aus :
-    errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false true .ja = some .nein ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .ja = some .ja ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .nein = some .nein ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .handelsueblicherBestandteil false false .nein = some .nein ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .handelsueblicherBestandteil true false .nein = some .ja ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .anderes true false .ja = some .nein ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .mobilheim true false .ja = some .offen ∧
-      errichtungZulaessig ⟨2026, 9, 1⟩ .infrastruktur false true .nein = some .ja ∧
-      errichtungZulaessig ⟨2021, 3, 25⟩ .anderes true false .ja = none := by
+    errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false true .ja (some true) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .ja (some true) = some .ja ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .ja (some false) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .ja none = some .offen ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .festerAnbau false false .nein (some true) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .handelsueblicherBestandteil false false .nein (some true) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .handelsueblicherBestandteil true false .nein (some true) = some .ja ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .handelsueblicherBestandteil true false .nein (some false) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .anderes true false .ja (some true) = some .nein ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .mobilheim true false .ja (some true) = some .offen ∧
+      errichtungZulaessig ⟨2026, 9, 1⟩ .infrastruktur false true .nein none = some .ja ∧
+      errichtungZulaessig ⟨2021, 3, 26⟩ .anderes true false .ja none = some .nein ∧
+      errichtungZulaessig ⟨2021, 3, 25⟩ .anderes true false .ja none = none := by
   decide
 
 /-! ## Behördliche Befugnisse (§ 7) -/
@@ -126,7 +132,7 @@ def herstellungAufzutragen (stichtag : Datum) (abs1Erfuellt platzordnungErfuellt
     | .nein => .ja
     | .offen => .offen)
 
-theorem herstellung_faelle :
+theorem herstellung_faelle_tircamp :
     let t : Datum := ⟨2026, 9, 1⟩
     herstellungAufzutragen t .ja .ja = some .nein ∧ herstellungAufzutragen t .nein .ja = some .ja ∧
       herstellungAufzutragen t .ja .nein = some .ja ∧ herstellungAufzutragen t .ja .offen = some .offen ∧

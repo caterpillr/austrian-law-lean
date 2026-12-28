@@ -39,14 +39,14 @@ Abfrage im RIS am 28. Dezember 2026. VwGH, Suche „Salzburger Campingplatzgeset
 
 ## Nicht modelliert
 
-* § 16 Abs 2 (bestehende Bewilligungen bleiben unberührt: welche Bedingungen der alte Bescheid enthält, ist Sache des Bescheids); § 16 Abs 9 (§ 4 Abs 1 in der Fassung LGBl Nr 14/2024, ohne Übergangsregel).
+* § 16 Abs 2 (bestehende Bewilligungen bleiben unberührt: was der alte Bescheid deckt, ist Eingabe, seine Schutzwirkung bleibt `offen`); § 16 Abs 9 (§ 4 Abs 1 in der Fassung LGBl Nr 14/2024, ohne Übergangsregel).
 * Abs 4 ist eine Auslegungsregel zu § 2 in der Fassung LGBl Nr 44/2013; ob ein Objekt „einteilig“ und „ortsbeweglich“ war, ist Eingabe.
 * Ob ein Fristende, das auf einen freien Tag fällt, verschoben wird (kein Fall bei diesem Stichtag; der 1. Oktober 2032 ist ein Freitag).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7c Abs 1a und 5, 16 Abs 3 bis 8 und 11 S.CampG | `alt_wohnmobil_erst_2032`, `alt_mobilheim_als_wohnwagen`, `anteil_alt_grenze`, `auskunft_lesarten`, `verzeichnis_grenze`
+-- Modultabelle: §§ 7c Abs 1a und 5, 16 Abs 3 bis 8 und 11 S.CampG | `alt_wohnmobil_erst_2032`, `alt_mobilheim_als_wohnwagen`, `anteil_alt_grenze`, `auskunft_lesarten`, `mobilheim_verzeichnis_grenze`
 
 namespace AustrianLawLean.SbgCampG.Uebergang
 
@@ -72,9 +72,11 @@ inductive Objekt where
 
 /-- § 16 Abs 7: Müssen die §§ 7a, 7b und 7c Abs 2 bis 4 (Fassung LGBl Nr 52/2022) für dieses Objekt am `stichtag` erfüllt sein?
     `bestandAm2022`: das Objekt stand am 1. Oktober 2022 auf dem Campingplatz. `altRechtErfuellt`: es entsprach dem bisher geltenden Gesetz.
-    Für Zelte und für mehrteilige Mobilheime gibt Abs 7 keine Schonfrist. `none`: vor dem 1. Oktober 2022 galten die neuen Regeln noch nicht.
+    Für Zelte und für mehrteilige Mobilheime gibt Abs 7 keine Schonfrist. `durchBescheidGedeckt`: Ein Bewilligungsbescheid deckt diesen Bestand;
+    § 16 Abs 2 lässt bestehende Bewilligungen unberührt. Wo Abs 7 keine Schonfrist gibt, ist es für Bestand mit (möglicher) Deckung deshalb `offen`
+    statt `ja`: Was der Bescheid schützt, sagt das Gesetz nicht. `none`: vor dem 1. Oktober 2022 galten die neuen Regeln noch nicht.
     Am 1. Oktober 2032 selbst, dem letzten Tag der zehn Jahre, ist es `offen`. -/
-def neueRegelnGelten (stichtag : Datum) (o : Objekt) (bestandAm2022 : Bool) (altRechtErfuellt : Wertung) : Option Wertung :=
+def neueRegelnGelten (stichtag : Datum) (o : Objekt) (bestandAm2022 : Bool) (altRechtErfuellt durchBescheidGedeckt : Wertung) : Option Wertung :=
   if Datum.lt stichtag novelle2022 then none
   else some (
     let geschuetzt : Wertung :=
@@ -82,7 +84,8 @@ def neueRegelnGelten (stichtag : Datum) (o : Objekt) (bestandAm2022 : Bool) (alt
       | .wohnmobil | .wohnwagen | .zubehoer | .einteiligesMobilheim => if bestandAm2022 then altRechtErfuellt else .nein
       | .anderesMobilheim | .zelt => .nein
     match geschuetzt with
-    | .nein => .ja
+    | .nein =>
+      if bestandAm2022 then (match durchBescheidGedeckt with | .nein => .ja | _ => .offen) else .ja
     | g =>
       if Datum.lt schonfristEnde stichtag then .ja
       else if stichtag = schonfristEnde then .offen
@@ -90,24 +93,27 @@ def neueRegelnGelten (stichtag : Datum) (o : Objekt) (bestandAm2022 : Bool) (alt
 
 /-- **Satz:** Ein am 1. Oktober 2022 bestehendes, altrechtskonformes Wohnmobil muss die neuen Regeln bis 30. September 2032 nicht erfüllen, am 1. Oktober 2032 ist es offen, ab 2. Oktober 2032 muss es. -/
 theorem alt_wohnmobil_erst_2032 :
-    neueRegelnGelten ⟨2022, 10, 1⟩ .wohnmobil true .ja = some .nein ∧ neueRegelnGelten ⟨2032, 9, 30⟩ .wohnmobil true .ja = some .nein ∧
-      neueRegelnGelten ⟨2032, 10, 1⟩ .wohnmobil true .ja = some .offen ∧ neueRegelnGelten ⟨2032, 10, 2⟩ .wohnmobil true .ja = some .ja ∧
-      neueRegelnGelten ⟨2022, 9, 30⟩ .wohnmobil true .ja = none := by
+    neueRegelnGelten ⟨2022, 10, 1⟩ .wohnmobil true .ja .offen = some .nein ∧ neueRegelnGelten ⟨2032, 9, 30⟩ .wohnmobil true .ja .offen = some .nein ∧
+      neueRegelnGelten ⟨2032, 10, 1⟩ .wohnmobil true .ja .offen = some .offen ∧ neueRegelnGelten ⟨2032, 10, 2⟩ .wohnmobil true .ja .offen = some .ja ∧
+      neueRegelnGelten ⟨2026, 9, 1⟩ .wohnmobil true .offen .nein = some .offen ∧
+      neueRegelnGelten ⟨2022, 9, 30⟩ .wohnmobil true .ja .offen = none := by
   decide
 
-/-- **Satz:** Ein einteiliges ortsbewegliches Mobilheim aus der Zeit davor fällt wie ein Wohnwagen unter die Schonfrist, ein mehrteiliges nicht (Lesart zu § 16 Abs 4 und 7). -/
+/-- **Satz:** Ein einteiliges ortsbewegliches Mobilheim aus der Zeit davor fällt wie ein Wohnwagen unter die Schonfrist, ein mehrteiliges nicht (Lesart zu § 16 Abs 4 und 7). Deckt ein Bescheid das mehrteilige, ist die Antwort offen. -/
 theorem alt_mobilheim_als_wohnwagen :
-    neueRegelnGelten ⟨2026, 9, 1⟩ .einteiligesMobilheim true .ja = some .nein ∧
-      neueRegelnGelten ⟨2026, 9, 1⟩ .anderesMobilheim true .ja = some .ja := by
+    neueRegelnGelten ⟨2026, 9, 1⟩ .einteiligesMobilheim true .ja .nein = some .nein ∧
+      neueRegelnGelten ⟨2026, 9, 1⟩ .anderesMobilheim true .ja .nein = some .ja ∧
+      neueRegelnGelten ⟨2026, 9, 1⟩ .anderesMobilheim true .ja .ja = some .offen ∧
+      neueRegelnGelten ⟨2026, 9, 1⟩ .zelt true .ja .offen = some .offen := by
   decide
 
-/-- **Satz:** Wer am 1. Oktober 2022 nicht dort stand oder dem alten Recht nicht entsprach, hat keine Schonfrist, gleich welches Objekt. -/
-theorem ohne_bestand_keine_schonfrist (o : Objekt) (a : Wertung) (t : Datum) (h : Datum.lt t novelle2022 = false) :
-    neueRegelnGelten t o false a = some .ja ∧ neueRegelnGelten t o true .nein = some .ja := by
+/-- **Satz:** Wer am 1. Oktober 2022 nicht dort stand, hat keine Schonfrist, gleich welches Objekt; wer dem alten Recht nicht entsprach und keinen deckenden Bescheid hat, auch nicht. -/
+theorem ohne_bestand_keine_schonfrist (o : Objekt) (a b : Wertung) (t : Datum) (h : Datum.lt t novelle2022 = false) :
+    neueRegelnGelten t o false a b = some .ja ∧ neueRegelnGelten t o true .nein .nein = some .ja := by
   cases o <;> simp [neueRegelnGelten, h]
 
-example : neueRegelnGelten ⟨2024, 5, 1⟩ .wohnwagen false .ja = some .ja :=
-  (ohne_bestand_keine_schonfrist .wohnwagen .ja ⟨2024, 5, 1⟩ (by decide)).1
+example : neueRegelnGelten ⟨2024, 5, 1⟩ .wohnwagen false .ja .ja = some .ja :=
+  (ohne_bestand_keine_schonfrist .wohnwagen .ja .ja ⟨2024, 5, 1⟩ (by decide)).1
 
 /-! ## Die 30-Prozent-Grenze für Altplätze (§ 16 Abs 8, § 15 Abs 1 Z 2) -/
 
@@ -161,7 +167,7 @@ def verzeichnisGenuegt (verlangt erstellt uebermittelt : Datum) : Option Wertung
       | .offen => .offen)
 
 /-- **Satz (Grenztage):** Verlangt am 1. September 2026: Übermittlung am 1. Oktober mit einem Verzeichnis vom 1. September genügt, am 2. Oktober nicht; ein Verzeichnis, das einen Tag älter als ein Monat ist, genügt nicht. -/
-theorem verzeichnis_grenze :
+theorem mobilheim_verzeichnis_grenze :
     verzeichnisGenuegt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ = some .ja ∧
       verzeichnisGenuegt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 2⟩ = some .nein ∧
       verzeichnisGenuegt ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ ⟨2026, 10, 1⟩ = some .nein ∧

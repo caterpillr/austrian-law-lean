@@ -113,7 +113,7 @@ theorem keine_bewilligung :
 def ausstattungGenuegt (stichtag : Datum) (versorgungsstation faekalentsorgung abfall bodenmarkierungen : Bool) : Option Bool :=
   if Datum.lt stichtag seit2026 then none else some (versorgungsstation && faekalentsorgung && abfall && bodenmarkierungen)
 
-theorem ausstattung_faelle :
+theorem ausstattung_faelle_wohnmobil :
     let t : Datum := ⟨2026, 9, 1⟩
     ausstattungGenuegt t true true true true = some true ∧ ausstattungGenuegt t false true true true = some false ∧
       ausstattungGenuegt t true false true true = some false ∧ ausstattungGenuegt t true true false true = some false ∧
@@ -134,7 +134,7 @@ def unterlagen (stichtag : Datum) (eigentuemer : Bool) : Option (List Unterlage)
   if Datum.lt stichtag seit2026 then none
   else some [.lageplan, .betriebsbeschreibungPlaene, .gestaltungskonzept, if eigentuemer then .eigentumsnachweis else .eigentuemerZustimmung]
 
-theorem unterlagen_fremdgrund :
+theorem unterlagen_fremdgrund_wohnmobil :
     unterlagen ⟨2026, 9, 1⟩ false = some [.lageplan, .betriebsbeschreibungPlaene, .gestaltungskonzept, .eigentuemerZustimmung] ∧
       unterlagen ⟨2026, 9, 1⟩ true = some [.lageplan, .betriebsbeschreibungPlaene, .gestaltungskonzept, .eigentumsnachweis] ∧
       unterlagen ⟨2026, 7, 31⟩ true = none := by

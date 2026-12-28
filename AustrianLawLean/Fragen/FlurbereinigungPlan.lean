@@ -59,9 +59,9 @@ open AustrianLawLean.BgldFLG.Flurbereinigung in
 theorem frage_bgld_ausnahme : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .nein := by decide
 
 open AustrianLawLean.KtnFLG.Flurbereinigung in
-/-- **Frage:** Sie und Ihre Nachbarin tauschen in Kärnten in einem Flurbereinigungsvertrag Grundstücke, den die Agrarbehörde mit
-    Bescheid für die Flurbereinigung erforderlich erklärt hat. Eine Bank, die ein Recht
-    daran hat, stimmt nicht zu, hätte aber keinen erheblichen Nachteil. Scheitert der Tausch an der fehlenden Zustimmung der Bank?
+/-- **Frage:** Sie und Ihre Nachbarin tauschen in Kärnten Grundstücke. Die Agrarbehörde hat den Vertrag mit Bescheid für die
+    Flurbereinigung erforderlich erklärt. Eine Bank mit einem Recht am Grundstück stimmt nicht zu, hätte aber keinen erheblichen
+    Nachteil. Scheitert der Tausch daran?
     **Antwort:** Nein. Die Agrarbehörde ersetzt die fehlende Einwilligung durch Bescheid. -/
 theorem frage_ktn_tausch : grundbuchHandlung ⟨2026, 12, 28⟩ .vertragVerbuecherungsfaehig false true .nein = some .einwilligungErsetzen := by decide
 

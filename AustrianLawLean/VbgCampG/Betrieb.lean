@@ -60,20 +60,24 @@ structure Ordnung where
   aufenthaltsdauer : Bool
   deutschUndEnglischSichtbar : Bool
 
-/-- § 8 Abs 1, 2 und 4: Zusammenfassung der melde-, abgaben-, jugendschutz-, sicherheits- und feuerpolizeilichen Vorschriften (Abs 1), Bestimmungen über Einrichtungen, Lärm, Verkehrsflächen und Aufenthaltsdauer (Abs 2 Satz 2, „insbesondere“) und der Aushang in Deutsch und Englisch (Abs 4). `true` heißt, keines der hier genannten Merkmale fehlt. `none` vor dem 11. Juli 2026. -/
-def ordnungGenuegt (stichtag : Datum) (o : Ordnung) : Option Bool :=
+/-- § 8 Abs 1, 2 und 4: Genügt die Platzordnung? Sie fasst die melde-, abgaben-, jugendschutz-, sicherheits- und feuerpolizeilichen Vorschriften zusammen (Abs 1), regelt Einrichtungen, Lärm, Verkehrsflächen und Aufenthaltsdauer (Abs 2 Satz 2, „Insbesondere“) und hängt in Deutsch und Englisch aus (Abs 4). Fehlt eines davon: `nein`. Abs 2 Satz 1 verlangt darüber hinaus alle Benützungsbedingungen, die für einen sicheren und geordneten Betrieb erforderlich sind; ob alle drinstehen, ist die Wertung `erforderlicheBedingungen`. `none` vor dem 11. Juli 2026. -/
+def ordnungGenuegt (stichtag : Datum) (o : Ordnung) (erforderlicheBedingungen : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
-  else some (o.vorschriftenZusammengefasst && o.einrichtungen && o.laerm && o.verkehrsflaechen && o.aufenthaltsdauer && o.deutschUndEnglischSichtbar)
+  else some (if o.vorschriftenZusammengefasst && o.einrichtungen && o.laerm && o.verkehrsflaechen && o.aufenthaltsdauer && o.deutschUndEnglischSichtbar
+    then erforderlicheBedingungen else .nein)
 
 theorem platzordnung_ohne_vorschriften :
-    ordnungGenuegt ⟨2026, 9, 1⟩ ⟨false, true, true, true, true, true⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, false, true, true, true, true⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, false, true, true, true⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, false, true, true⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, false, true⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, false⟩ = some false ∧
-      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, true⟩ = some true ∧
-      ordnungGenuegt ⟨2026, 7, 10⟩ ⟨true, true, true, true, true, true⟩ = none := by
+    ordnungGenuegt ⟨2026, 9, 1⟩ ⟨false, true, true, true, true, true⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, false, true, true, true, true⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, false, true, true, true⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, false, true, true⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, false, true⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, false⟩ .ja = some .nein ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, true⟩ .ja = some .ja ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, true⟩ .offen = some .offen ∧
+      ordnungGenuegt ⟨2026, 9, 1⟩ ⟨true, true, true, true, true, true⟩ .nein = some .nein ∧
+      ordnungGenuegt ⟨2026, 7, 11⟩ ⟨true, true, true, true, true, true⟩ .ja = some .ja ∧
+      ordnungGenuegt ⟨2026, 7, 10⟩ ⟨true, true, true, true, true, true⟩ .ja = none := by
   decide
 
 /-- § 8 Abs 5: Das Verzeichnis über Anzahl und Lage der Dauerstandplätze ist zu führen und auf Verlangen vorzuweisen. Erfüllt, wenn es geführt wird und, sofern verlangt, vorgewiesen wird. `none` vor dem 11. Juli 2026. -/
