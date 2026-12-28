@@ -2,7 +2,7 @@
 # Oö. Luftreinhalte- und Energietechnikgesetz 2002: Wiederkehrende Überprüfung von Feuerungsanlagen und Klimaanlagen
 
 Fassung: RIS, Gesamtfassung am 28. Dezember 2026 (Gesetzesnummer 20000208). Dokumentnummern in Klammern.
-§ 25 Abs 1 Z 1 bis 3 stimmt in der Fassung ab 1. Mai 2026 (`LOO40026797`) mit der Fassung vom 1. Juni 2025 (`LOO40021774`, abgerufen) überein; Abs 1a, 1c und 2 tragen die Anmerkung LGBl. Nr. 30/2026, deren Wortlaut nicht geprüft ist. Für § 31a Abs 1 gilt dasselbe gegenüber `LOO40021781` (Fassung vom 1. Juni 2025, abgerufen).
+§ 25 Abs 1 Z 1 bis 3 stimmt in der Fassung ab 1. Mai 2026 (`LOO40026797`) mit der Fassung überein, die vom 11. Dezember 2020 bis 30. April 2026 galt (`LOO40021774`, abgerufen mit Stand 1. Juni 2025); Abs 1a, 1c und 2 tragen die Anmerkung LGBl. Nr. 30/2026, deren Wortlaut nicht geprüft ist. Für § 31a Abs 1 gilt dasselbe gegenüber `LOO40021781` (Fassung vom 1. Juni 2025, abgerufen).
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 25 Abs 1 Z 1** (`LOO40026797`): „Feuerungsanlagen mit einer Nennwärmeleistung bis zu 15 kW sind alle drei Jahre auf die Einhaltung der Sicherheitsvorschriften gemäß § 18“.
