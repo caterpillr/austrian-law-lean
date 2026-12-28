@@ -300,7 +300,7 @@ def freizeitwohnsitz (stichtag : Datum) (o : Ort) (zeitweiligZurErholung : Wertu
     | .gastgewerbe | .kurheim | .privatzimmer | .campingBewilligt => some .nein
 
 /-- In einem ausgeschlossenen Ort entsteht kein Freizeitwohnsitz, was auch die Absicht ist. -/
-theorem ausgeschlossen_nie (stichtag : Datum) (o : Ort) (a : Wertung) (hs : Datum.lt stichtag paragraph2Ab = false)
+theorem ausgeschlossen_nie_ooe (stichtag : Datum) (o : Ort) (a : Wertung) (hs : Datum.lt stichtag paragraph2Ab = false)
     (h : ausgeschlossen o = true) : freizeitwohnsitz stichtag o a = some .nein := by
   cases o with
   | wohnwagenSonst von bis =>

@@ -110,7 +110,7 @@ def landForst (g : Grundstueck) : Bool := !g.bauland && g.nutzung != .andere
 def baugrundstueck (g : Grundstueck) : Bool := g.bauland || (g.wohnbebaut && !landForst g)
 
 /-- Kein Grundstück ist beides zugleich (§ 2 Abs 2 letzter Satz; ausgewiesen: folgt aus den Definitionen). -/
-theorem nie_beides (g : Grundstueck) : ¬(landForst g = true ∧ baugrundstueck g = true) := by
+theorem nie_beides_bgld (g : Grundstueck) : ¬(landForst g = true ∧ baugrundstueck g = true) := by
   simp only [landForst, baugrundstueck]
   cases g.bauland <;> cases g.wohnbebaut <;> cases (g.nutzung != .andere) <;> simp
 
@@ -135,7 +135,7 @@ def unterliegt (stichtag : Datum) (g : Grundstueck) (auslaendisch : Bool) : Opti
 
 /-- Was im Eisenbahnbuch steht, ist nie erfasst, auch nicht beim Erwerb durch Ausländer (ausgewiesen: folgt unmittelbar
     aus der Definition). -/
-theorem eisenbahn_nie (stichtag : Datum) (g : Grundstueck) (a : Bool) (hs : Datum.lt stichtag abFassung = false)
+theorem eisenbahn_nie_bgld (stichtag : Datum) (g : Grundstueck) (a : Bool) (hs : Datum.lt stichtag abFassung = false)
     (h : g.eisenbahnbuch = true) : unterliegt stichtag g a = some .nein := by
   simp [unterliegt, hs, h]
 

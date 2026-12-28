@@ -55,7 +55,8 @@ Ausnahme für Lehrer (Abs 6) erfasst nur die Abs 3 bis 5, wie der Wortlaut sagt.
 gerechnet. Ob ein Ende am freien Tag rückt, ist für die Anzeigen offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb).
 (4) Das Ansuchen nach § 21 Abs 4 ist fällig, sobald die Vertretung ein Jahr überschreitet; der Jahrestag selbst überschreitet
 noch nicht. (5) Sachverhalte vor dem 1. Juli 2019 beurteilt das Modell nicht: Das ZTG 2019 gilt erst seit diesem Tag
-(§ 115 Abs 1).
+(§ 115 Abs 1). Die datierten Funktionen (`…Am`, dazu `anzeigeRechtzeitig` und `genehmigungNoetig`) geben davor `none`;
+die Regeln ohne Datum beschreiben den Text.
 
 **COVID-19 (§ 119):** § 119 ermächtigte für die Jahre 2020 bis 2022 dazu, durch Verordnung Fristen zu hemmen. Ob eine Verordnung
 erging, ist nicht geprüft; die Antworten dieses Moduls nehmen für diesen Zeitraum an, dass keine die Frist gehemmt hat (die
@@ -73,7 +74,7 @@ Unterbrechung des Frühjahrs 2020 bei § 94 Abs 4 steht in `Disziplinar` gesonde
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 11, 12, 13, 15, 21 ZTG 2019 (Eid, Dienstverhältnisse, Gewerbe, Anzeigefristen, Aufbewahrung) | `darfAusueben_gdw`, `dienst_bei_zt_unschaedlich`, `beurkundung_angehoerige_nie`, `anzeige_grenzen`, `aufbewahrung_dreissig_jahre`
+-- Modultabelle: §§ 9, 11, 12, 13, 15, 21 ZTG 2019 (Eid, Dienstverhältnisse, Gewerbe, Anzeigefristen, Aufbewahrung) | `darfAusueben_gdw`, `dienst_bei_zt_unschaedlich`, `beurkundung_angehoerige_nie`, `anzeige_grenzen_zt`, `aufbewahrung_dreissig_jahre`
 
 namespace AustrianLawLean.ZTG.Ausuebung
 
@@ -249,7 +250,7 @@ theorem beurkundung_sonstige :
     darfBeurkunden .sonstige .nein = .ja ∧ darfBeurkunden .sonstige .ja = .nein ∧
     darfBeurkunden .sonstige .offen = .offen := by decide
 
-/-! ## Anzeigen an die Landeskammer (§ 12 Abs 5 und 7, § 13 Abs 2, § 16 Abs 6) -/
+/-! ## Anzeigen an die Landeskammer (§ 12 Abs 5 und 7, § 13 Abs 2, § 16 Abs 6 und 9) -/
 
 /-- Schriftliche Anzeige „innerhalb von zwei Wochen“ ab dem Ereignis (Eintritt in den Dienst, Gewerbeausübung, Sitzverlegung,
     Ruhen). `none` vor dem 1. Juli 2019. -/
@@ -259,13 +260,25 @@ def anzeigeRechtzeitig (ereignis anzeige : Datum) : Option Wertung :=
 
 /-- Grenzen: Ereignis am Montag, 2. November 2026; der 14. Tag ist der 16. (rechtzeitig), der 17. nicht. Fällt der 14. Tag auf
     einen Sonntag (15. November 2026 bei Ereignis am 1.), ist auch der Montag rechtzeitig. Vor dem Inkrafttreten: keine Aussage. -/
-theorem anzeige_grenzen :
+theorem anzeige_grenzen_zt :
     anzeigeRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 16⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 17⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2026, 11, 1⟩ ⟨2026, 11, 15⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2026, 11, 1⟩ ⟨2026, 11, 16⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩ = none := by
   decide +kernel
+
+/-- § 16 Abs 9: Die Wiederaufnahme der Ausübung ist „vorher“ schriftlich anzuzeigen. Am Tag der Wiederaufnahme selbst ist
+    offen, was früher war. `none` vor dem 1. Juli 2019. -/
+def wiederaufnahmeAnzeigeRechtzeitig (anzeige wiederaufnahme : Datum) : Option Wertung :=
+  if Datum.lt wiederaufnahme inkrafttreten then none
+  else some (if Datum.lt anzeige wiederaufnahme then .ja else if Datum.lt wiederaufnahme anzeige then .nein else .offen)
+
+example : wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .ja ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = some .offen ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2019, 6, 1⟩ ⟨2019, 6, 30⟩ = none ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩ = some .ja := by decide
 
 /-! ## Stellvertretung über ein Jahr (§ 21 Abs 4) -/
 
@@ -295,7 +308,7 @@ def festsetzungZulaessig (betragCent betriebsleistungCent : Nat) : Bool :=
   decide (100 * betragCent ≤ 65 * betriebsleistungCent)
 
 /-- 65 Prozent sind noch zulässig, ein Cent mehr nicht. -/
-theorem festsetzung_grenze : festsetzungZulaessig 65000 100000 = true ∧ festsetzungZulaessig 65001 100000 = false := by
+theorem festsetzung_grenze_zt : festsetzungZulaessig 65000 100000 = true ∧ festsetzungZulaessig 65001 100000 = false := by
   decide
 
 /-! ## Aufbewahrung der Urkunden (§ 15 Abs 1) -/
@@ -328,5 +341,35 @@ theorem pflichtAbgelaufen_grenzen :
     pflichtAbgelaufen ⟨2020, 1, 15⟩ ⟨2050, 1, 16⟩ (some 35) = .nein ∧ pflichtAbgelaufen ⟨2020, 1, 15⟩ ⟨2055, 1, 16⟩ (some 35) = .ja ∧
     pflichtAbgelaufen ⟨2020, 1, 15⟩ ⟨2050, 1, 16⟩ none = .offen ∧ pflichtAbgelaufen ⟨2019, 6, 30⟩ ⟨2026, 1, 1⟩ (some 30) = .offen := by
   decide +kernel
+
+/-! ## Datiert -/
+
+/-- `weitererAntritt` für eine Prüfung am `tag`. -/
+def weitererAntrittAm (tag : Datum) (bisherigeNegative : Nat) : Option Bool :=
+  if Datum.lt tag inkrafttreten then none else some (weitererAntritt bisherigeNegative)
+
+/-- `darfAusueben` am Tag `tag`. -/
+def darfAusuebenAm (tag : Datum) (l : Lage) : Option Wertung :=
+  if Datum.lt tag inkrafttreten then none else some (darfAusueben l)
+
+/-- `darfBeurkunden` am Tag `tag`. -/
+def darfBeurkundenAm (tag : Datum) (b : Beteiligter) (befangenheitsgrund : Wertung) : Option Wertung :=
+  if Datum.lt tag inkrafttreten then none else some (darfBeurkunden b befangenheitsgrund)
+
+/-- `genehmigung` über ein Ansuchen am `tag`. -/
+def genehmigungAm (tag : Datum) (verhinderungBesteht : Bool) : Option Wertung :=
+  if Datum.lt tag inkrafttreten then none else some (genehmigung verhinderungBesteht)
+
+/-- `festsetzungZulaessig` für eine Festsetzung am `tag`. -/
+def festsetzungZulaessigAm (tag : Datum) (betragCent betriebsleistungCent : Nat) : Option Bool :=
+  if Datum.lt tag inkrafttreten then none else some (festsetzungZulaessig betragCent betriebsleistungCent)
+
+/-- Der Tag vor dem Inkrafttreten und der erste Tag. -/
+example : weitererAntrittAm ⟨2019, 6, 30⟩ 0 = none ∧ weitererAntrittAm ⟨2019, 7, 1⟩ 0 = some true ∧
+    darfAusuebenAm ⟨2019, 6, 30⟩ musterLage = none ∧ darfAusuebenAm ⟨2019, 7, 1⟩ musterLage = some .ja ∧
+    darfBeurkundenAm ⟨2019, 6, 30⟩ .selbst .nein = none ∧ darfBeurkundenAm ⟨2019, 7, 1⟩ .selbst .nein = some .nein ∧
+    genehmigungAm ⟨2019, 6, 30⟩ false = none ∧ genehmigungAm ⟨2019, 7, 1⟩ false = some .nein ∧
+    festsetzungZulaessigAm ⟨2019, 6, 30⟩ 1 100 = none ∧ festsetzungZulaessigAm ⟨2019, 7, 1⟩ 1 100 = some true := by
+  decide
 
 end AustrianLawLean.ZTG.Ausuebung

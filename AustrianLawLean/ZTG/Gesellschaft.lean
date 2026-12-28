@@ -16,7 +16,10 @@ Verglichen mit der RIS-Fassung vom 27. Juli 2021: Damals mussten die Geschäftsf
 halten (ohne Stimmrechtsregel), ein Prokuraverbot fehlte, interdisziplinäre Gesellschaften waren nicht als Gesellschafter genannt und die
 §§ 37a bis 37f gab es nicht. Gesellschafter, Anteile, Organe und Prokura beurteilt das Modell daher nur für Tage ab dem 28. Juli 2021
 (`fassung2021`), davor `none`. § 25 hat die Dokumentnummer von 2019; das Ersatzfristmodell rechnet ab dem 1. Juli 2019.
-Die Regeln ohne Datum (`gesellschafterRegel`, `zugelassen`) beschreiben den geltenden Text, nicht frühere Sachverhalte.
+§ 29 Abs 4 und 5 (Stellung in der Personengesellschaft, Satzung der Aktiengesellschaft) lauten in der Fassung vom 1. Juli 2019
+gleich; `stellungZulaessigAm` und `satzungZulaessigAm` rechnen ab diesem Tag (bei interdisziplinären Gesellschaften die Stellung
+erst ab dem 28. Juli 2021). `erlischtNach16Am` und `erlischtNach25Am` ebenso: Ziviltechnikergesellschaft ab 1. Juli 2019,
+interdisziplinäre ab 28. Juli 2021. Die Regeln ohne Datum beschreiben den geltenden Text, nicht frühere Sachverhalte.
 
 Zitate (wörtlich, Auszug):
 * **§ 25 Abs 1 ZTG** (Auszug): „Die Befugnis erlischt: 1. mit Verlust der Rechtsfähigkeit oder 2. sechs Monate nach dem Wegfall einer
@@ -317,5 +320,50 @@ theorem ziffer_genuegt (a b c : Bool) (h : (a || b || c) = true) (w : Wertung) :
 example : erlischtNach25 true false false .offen = .ja := ziffer_genuegt _ _ _ rfl _
 example : erlischtNach25 false false false .offen = .offen ∧ erlischtNach25 false false false .nein = .nein ∧
     erlischtNach25 false false false .ja = .ja := by decide
+
+/-! ## Datiert: Stellung, Satzung, Erlöschen -/
+
+/-- Ab welchem Tag die Regeln der Gesellschaftsart gerechnet werden: Ziviltechnikergesellschaft ab dem 1. Juli 2019
+    (§ 115 Abs 1), interdisziplinäre Gesellschaft ab dem 28. Juli 2021. -/
+def artGiltAm (art : Art) (stichtag : Datum) : Bool :=
+  match art with
+  | .zt => Erloeschen.giltAm stichtag
+  | .interdisziplinaer => fassung2021 stichtag
+
+/-- `stellungZulaessig` am Tag `stichtag` (§ 29 Abs 4, § 37f). -/
+def stellungZulaessigAm (stichtag : Datum) (art : Art) (form : Rechtsform) (ausgeuebteBefugnis kommanditist : Bool) :
+    Option Bool :=
+  if artGiltAm art stichtag then some (stellungZulaessig form ausgeuebteBefugnis kommanditist) else none
+
+/-- `satzungZulaessig` einer Ziviltechniker-Aktiengesellschaft am Tag `stichtag` (§ 29 Abs 5; § 37f nennt Abs 5 nicht). -/
+def satzungZulaessigAm (stichtag : Datum) (nurNamensaktien uebertragungZustimmung zustimmungGebunden : Bool) :
+    Option Bool :=
+  if Erloeschen.giltAm stichtag then some (satzungZulaessig nurNamensaktien uebertragungZustimmung zustimmungGebunden)
+  else none
+
+/-- `erlischtNach16` für ein Ereignis am `tag`. -/
+def erlischtNach16Am (tag : Datum) (art : Art) (g : Erloeschen.Grund) : Option Wertung :=
+  if artGiltAm art tag then some (erlischtNach16 g) else none
+
+/-- `erlischtNach25` für Umstände am `tag`. -/
+def erlischtNach25Am (tag : Datum) (art : Art) (rechtsfaehigkeitVerloren ersatzFehlt vertragWidrig : Bool)
+    (sonstigesWiderspricht : Wertung) : Option Wertung :=
+  if artGiltAm art tag then
+    some (erlischtNach25 rechtsfaehigkeitVerloren ersatzFehlt vertragWidrig sonstigesWiderspricht)
+  else none
+
+/-- Die Grenztage je Gesellschaftsart. -/
+example : stellungZulaessigAm ⟨2019, 6, 30⟩ .zt .personengesellschaft false false = none ∧
+    stellungZulaessigAm ⟨2019, 7, 1⟩ .zt .personengesellschaft false false = some false ∧
+    stellungZulaessigAm ⟨2021, 7, 27⟩ .interdisziplinaer .personengesellschaft false false = none ∧
+    stellungZulaessigAm ⟨2021, 7, 28⟩ .interdisziplinaer .personengesellschaft false false = some false ∧
+    satzungZulaessigAm ⟨2019, 6, 30⟩ true true true = none ∧ satzungZulaessigAm ⟨2019, 7, 1⟩ true true true = some true ∧
+    erlischtNach16Am ⟨2019, 6, 30⟩ .zt .verzicht = none ∧ erlischtNach16Am ⟨2019, 7, 1⟩ .zt .verzicht = some .ja ∧
+    erlischtNach16Am ⟨2021, 7, 27⟩ .interdisziplinaer .verzicht = none ∧
+    erlischtNach25Am ⟨2019, 6, 30⟩ .zt true false false .nein = none ∧
+    erlischtNach25Am ⟨2019, 7, 1⟩ .zt true false false .nein = some .ja ∧
+    erlischtNach25Am ⟨2021, 7, 27⟩ .interdisziplinaer true false false .nein = none ∧
+    erlischtNach25Am ⟨2021, 7, 28⟩ .interdisziplinaer true false false .nein = some .ja ∧
+    erlischtNach25Am ⟨2026, 1, 1⟩ .zt false false false .nein = some .nein := by decide
 
 end AustrianLawLean.ZTG.Gesellschaft

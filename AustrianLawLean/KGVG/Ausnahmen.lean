@@ -171,10 +171,13 @@ def uebergabeOderPacht (art : Art) (z : Zusatz) : Wertung :=
     @key p8/abs2/z1
     @key p8/abs2/z2
     @key p8/abs2/z3
+    Eine Gemeinschaft wird durch Übertragung des Eigentums begründet oder aufgelöst; mit einer anderen Vertragsart
+    widerspricht sich die Eingabe, dann ist das Ergebnis `offen`.
+
     @key p8/abs2/lite -/
 def paarAusnahme (art : Art) (z : Zusatz) : Wertung :=
   match z.gegenstand with
-  | .gemeinschaft => .ja
+  | .gemeinschaft => if art == .eigentum then .ja else .offen
   | .betriebGanz => if art == .fruchtgenuss then .ja else uebergabeOderPacht art z
   | .einzelnes => .nein
 
@@ -207,11 +210,21 @@ def familienAusnahme (art : Art) (z : Zusatz) : Wertung :=
 
 /-- § 8 Abs 2 lit a zweiter Fall, g, h und i: Ausnahmen, die nicht an der Verwandtschaft hängen.
 
+    Lit a zweiter Fall: Eigentum ist keine der genannten Dienstbarkeiten, und auch Fruchtgenuss, Baurecht und
+    Überlassung der Nutzung nennt der Text nicht. Die Angabe hilft daher bei Eigentum nicht und sonst höchstens zu
+    `offen`. Eine Änderung der Miteigentumsquoten ohne Übertragung des Eigentums widerspricht sich (`offen`).
+
     @key p8/abs2/litg
     @key p8/abs2/lith
     @key p8/abs2/liti -/
-def sachAusnahme (art : Art) (z : Zusatz) : Bool :=
-  z.nurDienstbarkeiten || z.miteigentum != .keines || (z.ausgedinge && nutzungsrecht art) || z.enteignung
+def sachAusnahme (art : Art) (z : Zusatz) : Wertung :=
+  let miteigentum : Wertung := match z.miteigentum with
+    | .keines => .nein
+    | .aufhebung => .ja
+    | .quotenaenderung => if art == .eigentum then .ja else .offen
+  let dienstbarkeit : Wertung := if z.nurDienstbarkeiten && art != .eigentum then .offen else .nein
+  Wertung.oder (Wertung.oder miteigentum dienstbarkeit)
+    (Wertung.ofBool ((z.ausgedinge && nutzungsrecht art) || z.enteignung))
 
 /-- Alle Ausnahmen des § 8 Abs 2 und 3, die von `KGVG.Genehmigung.ausnahmeFestgestellt` und die hier geführten. `none`
     vor dem 12. Dezember 2020.
@@ -219,10 +232,15 @@ def sachAusnahme (art : Art) (z : Zusatz) : Bool :=
     @key p8/abs2 -/
 def genehmigungsfrei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) : Option Wertung :=
   if Datum.lt stichtag abFassung then none
-  else some (Wertung.oder (Wertung.ofBool (ausnahmeFestgestellt r || sachAusnahme r.art z)) (familienAusnahme r.art z))
+  else some (Wertung.oder (Wertung.oder (Wertung.ofBool (ausnahmeFestgestellt r)) (sachAusnahme r.art z))
+    (familienAusnahme r.art z))
 
 /-- `KGVG.Genehmigung.ergebnis` mit allen Ausnahmen davor. Ist eine Ausnahme offen, bleibt das Ergebnis `offen`, außer
-    das Grundgeschäft ist ohnehin frei. -/
+    das Grundgeschäft ist ohnehin frei.
+
+    `frei` meint nur die Genehmigung nach dem 2. Abschnitt. Der 3. Abschnitt (Ausländer, `KGVG.Auslaender`) gilt
+    daneben. Etwa ausländische Nichten und Neffen befreit § 8 Abs 2 lit f, § 13 Abs 2 lit c aber nicht: Er reicht in
+    der Seitenlinie nur bis zum zweiten Grad. -/
 def ergebnis (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertungen) : Option Genehmigung.Ergebnis :=
   (genehmigungsfrei stichtag r z).map fun
     | .ja => .frei
@@ -230,7 +248,7 @@ def ergebnis (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertunge
     | .offen => if Genehmigung.ergebnis r w = .frei then .frei else .offen
 
 /-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Steht eine Ausnahme fest, ist der Vertrag frei, gleich wie die Wertungen des § 10 ausfallen. -/
-theorem ausnahme_macht_frei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertungen)
+theorem ausnahme_macht_frei_ktn (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (w : Wertungen)
     (h : genehmigungsfrei stichtag r z = some .ja) : ergebnis stichtag r z w = some .frei := by
   simp [ergebnis, h]
 
@@ -241,7 +259,8 @@ theorem frei_bleibt_frei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (
     ergebnis stichtag r z w = some .frei := by
   unfold ergebnis genehmigungsfrei
   simp only [hs, Bool.false_eq_true, ite_false, Option.map_some, h]
-  cases Wertung.oder (Wertung.ofBool (ausnahmeFestgestellt r || sachAusnahme r.art z)) (familienAusnahme r.art z) <;> rfl
+  cases Wertung.oder (Wertung.oder (Wertung.ofBool (ausnahmeFestgestellt r)) (sachAusnahme r.art z))
+    (familienAusnahme r.art z) <;> rfl
 
 /-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Ein einzelnes Feld zwischen Ehegatten oder eingetragenen Partnern ist bei keiner Vertragsart nach lit d oder e frei. -/
 theorem feld_zwischen_ehegatten (art : Art) (z : Zusatz) (hg : z.gegenstand = .einzelnes)
@@ -311,7 +330,7 @@ theorem stiefsohn_nicht_frei (art : Art) :
 /-- Hofübergabe an die Tochter. -/
 example : ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz }
     { spekulativ := .ja } = some .frei :=
-  ausnahme_macht_frei _ _ _ _ (by decide)
+  ausnahme_macht_frei_ktn _ _ _ _ (by decide)
 
 /-- Ein Feld an die Tochter: § 10 entscheidet, hier versagt. -/
 example : ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie } { spekulativ := .ja } =
@@ -343,16 +362,24 @@ example : ergebnis ⟨2026, 1, 1⟩ musterAcker
     { musterZusatz with erwerberin := .onkelOderTante, gegenstand := .betriebGanz } { spekulativ := .ja } = some .offen := by
   decide
 
-/-- Aufhebung des Miteigentums, Ausgedinge (nur als Nutzungsrecht), Enteignung, reines Wegerecht. -/
-example : sachAusnahme .eigentum { musterZusatz with miteigentum := .aufhebung } = true
-    ∧ sachAusnahme .eigentum { musterZusatz with miteigentum := .quotenaenderung } = true
-    ∧ sachAusnahme .fruchtgenuss { musterZusatz with ausgedinge := true } = true
-    ∧ sachAusnahme .ueberlassung { musterZusatz with ausgedinge := true } = true
-    ∧ sachAusnahme .eigentum { musterZusatz with ausgedinge := true } = false
-    ∧ sachAusnahme .baurecht { musterZusatz with ausgedinge := true } = false
-    ∧ sachAusnahme .eigentum { musterZusatz with enteignung := true } = true
-    ∧ sachAusnahme .fruchtgenuss { musterZusatz with nurDienstbarkeiten := true } = true
-    ∧ sachAusnahme .eigentum musterZusatz = false := by decide
+/-- Aufhebung des Miteigentums, Ausgedinge (nur als Nutzungsrecht), Enteignung. -/
+example : sachAusnahme .eigentum { musterZusatz with miteigentum := .aufhebung } = .ja
+    ∧ sachAusnahme .eigentum { musterZusatz with miteigentum := .quotenaenderung } = .ja
+    ∧ sachAusnahme .fruchtgenuss { musterZusatz with ausgedinge := true } = .ja
+    ∧ sachAusnahme .ueberlassung { musterZusatz with ausgedinge := true } = .ja
+    ∧ sachAusnahme .eigentum { musterZusatz with ausgedinge := true } = .nein
+    ∧ sachAusnahme .baurecht { musterZusatz with ausgedinge := true } = .nein
+    ∧ sachAusnahme .eigentum { musterZusatz with enteignung := true } = .ja
+    ∧ sachAusnahme .eigentum musterZusatz = .nein := by decide
+
+/-- Widersprüchliche Eingaben sind nie frei: Die bloßen Dienstbarkeiten helfen bei Eigentum nicht und bei den übrigen
+    Arten höchstens zu `offen`; eine Gemeinschaft oder neue Quoten ohne Übertragung des Eigentums sind `offen`. -/
+example : genehmigungsfrei ⟨2026, 1, 1⟩ musterAcker { musterZusatz with nurDienstbarkeiten := true } = some .nein
+    ∧ sachAusnahme .fruchtgenuss { musterZusatz with nurDienstbarkeiten := true } = .offen
+    ∧ sachAusnahme .baurecht { musterZusatz with miteigentum := .quotenaenderung } = .offen
+    ∧ familienAusnahme .baurecht { musterZusatz with erwerberin := .ehegatte, gegenstand := .gemeinschaft } = .offen
+    ∧ familienAusnahme .ueberlassung { musterZusatz with erwerberin := .ehegatte, gegenstand := .gemeinschaft } = .offen := by
+  decide
 
 /-- Der Tag vor der Fassung. -/
 example : genehmigungsfrei ⟨2020, 12, 11⟩ musterAcker musterZusatz = none := by decide

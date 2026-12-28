@@ -60,7 +60,7 @@ Unterbrechung des Frühjahrs 2020 bei § 94 Abs 4 steht in `Disziplinar` gesonde
 
 * § 16 Abs 3 bis 5 (Feststellungsbescheid, Kenntnisbringung, Verlautbarung) und § 17 (Mitteilung der Strafgerichte).
 * § 86 Abs 4 (mit Ruhen oder Erlöschen enden die Kammerfunktionen).
-* § 16 Abs 9 (Wiederaufnahme vorher schriftlich anzeigen): ohne genannte Rechtsfolge.
+* § 16 Abs 9 (Wiederaufnahme vorher schriftlich anzeigen): die Anzeige steht in `Ausuebung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,7 +98,7 @@ example : Datum.lt ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = false :=
   verzicht_nie_vor_einlangen ⟨2026, 1, 1⟩ ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ (by decide)
 
 /-- Rückdatiert: Einlangen zählt; vordatiert: das angegebene Datum; ohne Datum keine Aussage. -/
-theorem verzicht_beispiele :
+theorem verzicht_beispiele_zt :
     verzichtWirksam (some ⟨2026, 1, 1⟩) ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ ∧
     verzichtWirksam (some ⟨2026, 7, 1⟩) ⟨2026, 5, 4⟩ = some ⟨2026, 7, 1⟩ ∧
     verzichtWirksam none ⟨2026, 5, 4⟩ = none := by decide

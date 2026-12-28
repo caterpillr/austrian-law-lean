@@ -27,12 +27,12 @@ open AustrianLawLean.KGVG.Ausnahmen
 theorem frage_ktn_hofuebergabe (w : AustrianLawLean.KGVG.Genehmigung.Wertungen) :
     ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz } w
       = some .frei :=
-  ausnahme_macht_frei _ _ _ _ (by decide)
+  ausnahme_macht_frei_ktn _ _ _ _ (by decide)
 
 /-- **Frage:** Ist in Kärnten die Schenkung eines ganzen einzelnen Ackers an die Ehefrau nach § 8 Abs 2 lit d befreit?
     **Antwort:** Nein: Befreit sind nur Gemeinschaft oder Miteigentum zwischen Ehegatten (auch die Schenkung eines halben
     Ackers, die Miteigentum begründet) und der Betrieb als Ganzes. Ob die Schenkung genehmigt wird, entscheidet § 10
-    (Annahme: keine andere Ausnahme). -/
+    (Annahme: keine andere Ausnahme). Stand der Fassung seit dem 12. Dezember 2020. -/
 theorem frage_ktn_feld_ehefrau :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .ehegatte } = .nein :=
   feld_zwischen_ehegatten _ _ rfl (Or.inl rfl)
@@ -48,7 +48,8 @@ theorem frage_ktn_stiefsohn :
 /-- **Frage:** Ist in Kärnten die Übergabe des Hofs vom Neffen an den Onkel genehmigungsfrei?
     **Antwort:** Offen: § 8 Abs 2 lit f nennt Verträge „mit … Nichten und Neffen“; ob auch der umgekehrte Weg
     erfasst ist, sagt der Wortlaut nicht klar. Fassung seit dem 12. Dezember 2020 (davor waren Nichten und Neffen nicht
-    genannt). -/
+    genannt). Für ausländische Onkel, Tanten, Nichten und Neffen gilt zusätzlich der Ausländerabschnitt: Als Angehörige sind
+    sie dort nicht befreit, weil § 13 Abs 2 lit c in der Seitenlinie nur bis zum zweiten Grad reicht. -/
 theorem frage_ktn_an_onkel :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .onkelOderTante, gegenstand := .betriebGanz } = .offen := by
   decide
@@ -78,7 +79,7 @@ theorem frage_ooe_eisenbahnbuch :
     einem bewilligten Campingplatz verbringt?
     **Antwort:** Nein: § 2 Abs 6 Z 4 schließt das aus, unabhängig von der Dauer. -/
 theorem frage_ooe_camping : freizeitwohnsitz ⟨2026, 6, 1⟩ .campingBewilligt .ja = some .nein :=
-  ausgeschlossen_nie _ _ _ (by decide) (by decide)
+  ausgeschlossen_nie_ooe _ _ _ (by decide) (by decide)
 
 end Oberoesterreich
 
@@ -103,8 +104,7 @@ section Burgenland
 
 open AustrianLawLean.BglGVG.Ausnahmen
 
-/-- **Frage:** Ist im Burgenland eine Ferienwohnung, die man im Urlaub als Privatzimmer mietet, ein
-    Freizeitwohnsitz?
+/-- **Frage:** Ist ein Privatzimmer, das Sie im Urlaub mieten, im Burgenland ein Freizeitwohnsitz?
     **Antwort:** Nein: Wohnräume der Privatzimmervermietung gelten nicht als Freizeitwohnsitz (§ 2 Abs 6). -/
 theorem frage_bgld_privatzimmer : freizeitwohnsitz ⟨2026, 1, 1⟩ .privatzimmer .ja = some .nein :=
   ausgenommene_arten _ _ _ (by decide) (by decide)

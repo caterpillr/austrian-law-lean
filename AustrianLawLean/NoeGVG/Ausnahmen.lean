@@ -101,7 +101,7 @@ def landForst (stichtag : Datum) (w : Widmung) (n : Nutzung) (eisenbahnbuch : Bo
 
 /-- Ein Grundstück im Eisenbahnbuch ist nie land- und forstwirtschaftlich, gleich wie es gewidmet und genutzt ist
     (ausgewiesen: folgt unmittelbar aus der Definition). -/
-theorem eisenbahn_nie (stichtag : Datum) (w : Widmung) (n : Nutzung) (hs : Datum.lt stichtag abFassung = false) :
+theorem eisenbahn_nie_noe (stichtag : Datum) (w : Widmung) (n : Nutzung) (hs : Datum.lt stichtag abFassung = false) :
     landForst stichtag w n true = some false := by
   simp [landForst, hs]
 
@@ -172,7 +172,7 @@ def ergebnis (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (
   else some (if weitereAusnahme r.art z then .frei else Genehmigung.ergebnis r w)
 
 /-- Ausgewiesen (folgt unmittelbar aus den Definitionen): Steht eine der Ausnahmen fest, sind die Wertungen des § 6 ohne Bedeutung. -/
-theorem ausnahme_macht_frei (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (w : Genehmigung.Wertungen)
+theorem ausnahme_macht_frei_noe (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (w : Genehmigung.Wertungen)
     (hs : Datum.lt stichtag abFassung = false) (h : weitereAusnahme r.art z = true) :
     ergebnis stichtag r z w = some .frei := by
   simp [ergebnis, hs, h]
@@ -194,7 +194,7 @@ def musterAcker : Genehmigung.Rechtsgeschaeft :=
     agrarbehoerde := false }
 
 example : ergebnis ⟨2026, 1, 1⟩ musterAcker { liegenschaftsteilung := true, nurDienstbarkeiten := false }
-    { preisUeberhoeht := .ja } = some .frei := ausnahme_macht_frei _ _ _ _ (by decide) (by decide)
+    { preisUeberhoeht := .ja } = some .frei := ausnahme_macht_frei_noe _ _ _ _ (by decide) (by decide)
 
 example : ergebnis ⟨2026, 1, 1⟩ musterAcker { liegenschaftsteilung := false, nurDienstbarkeiten := false }
     {} = some .offen := by decide

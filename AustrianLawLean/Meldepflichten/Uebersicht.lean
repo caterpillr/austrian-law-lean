@@ -748,4 +748,20 @@ theorem arbeit_ziviltechniker_ruhen :
     ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
+/-- Ziviltechniker: Dauert die Stellvertretung länger als ein Jahr, ist beim Präsidenten der Landeskammer um Genehmigung
+    anzusuchen (§ 21 Abs 4 ZTG 2019). -/
+theorem arbeit_ziviltechniker_vertretung :
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some true := by decide +kernel
+
+/-- Ziviltechniker: Verlegung des Kanzleisitzes binnen zwei Wochen anzeigen (§ 13 Abs 2 ZTG 2019). -/
+theorem arbeit_ziviltechniker_sitz :
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Ziviltechniker: Die Wiederaufnahme nach dem Ruhen ist vorher anzuzeigen (§ 16 Abs 9 ZTG 2019). -/
+theorem arbeit_ziviltechniker_wiederaufnahme :
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.Meldepflichten.Uebersicht

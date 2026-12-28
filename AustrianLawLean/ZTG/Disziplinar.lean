@@ -56,6 +56,18 @@ der Verwaltungsübertretungen nach § 31 VStG ist nicht modelliert.
 gelesenen Fassung nicht genannt). Ob eine Verordnung erging, ist nicht geprüft; die Fristen der §§ 97 und 108 nehmen an, dass
 keine sie gehemmt hat.
 
+**Unterbrechung des Frühjahrs 2020 und §§ 97, 108:** Die gesetzliche Unterbrechung des § 1 Abs 1 COVID-19-VwBG
+(BGBl. I Nr. 16/2020, `NOR40222502`) gilt nur für Verfahren der Verwaltungsbehörden, auf die die
+Verwaltungsverfahrensgesetze anzuwenden sind. In den Angelegenheiten des Disziplinarrechts sind diese nur anzuwenden,
+soweit ausdrücklich angeordnet (Art I Abs 3 Z 5 EGVG 2008, `NOR40148193`). Das ZTG ordnet für das Verfahren vor dem
+Disziplinarausschuss der Länderkammer (§ 96) das AVG nur für die Rechtsmittelbelehrung an (§ 108 Abs 3), für
+Ausschließung und Ablehnung die Strafprozessordnung (§ 97 Abs 1). § 57 Abs 4 (AVG) betrifft nur Verfahren der
+Bundeskammer im übertragenen Wirkungsbereich. § 2 Abs 1 COVID-19-VwBG (`NOR40222503`) nennt Fristen für
+verfahrenseinleitende Anträge, Entscheidungs- und Verjährungsfristen; die Wochenfrist der Ablehnung ist keine davon,
+und die Ausfertigung eines verkündeten Erkenntnisses verstehen wir nicht als Entscheidungsfrist (Lesart). Die §§ 97 und
+108 sind daher ohne Unterbrechung gerechnet. Bei § 94 Abs 4 bleibt die Frage offen, weil § 2 Abs 1 Z 3
+Verjährungsfristen nennt.
+
 ## Nicht modelliert
 
 * § 35 Abs 1 bis 5 (Bezeichnungsschutz im Einzelnen): die Befugnis zur Führung ist Eingabe.
@@ -106,7 +118,7 @@ def ersatzfreiheitHoechstTage : Uebertretung → Option Nat
   | _ => none
 
 /-- Die beiden Höchstmaße. -/
-theorem hoechststrafen :
+theorem hoechststrafen_zt :
     hoechststrafeCent .leistungImRuhen = 1400000 ∧ hoechststrafeCent .kammerbezeichnung = 726000 ∧
     ersatzfreiheitHoechstTage .kammerbezeichnung = some 14 ∧ ersatzfreiheitHoechstTage .bezeichnung = none := by decide
 
@@ -233,13 +245,13 @@ theorem verfolgbar_gdw (b v : Datum) (e : Option Datum) (h : Datum) (hv : Datum.
 
 /-- Fünf Jahre nach Beendigung am 10. März 2021 (Dienstag, 10. März 2026): an diesem Tag noch, am Tag danach nicht, trotz
     rechtzeitiger Einleitung. -/
-theorem verjaehrung_grenzen :
+theorem verjaehrung_grenzen_zt :
     verfolgbar ⟨2021, 3, 10⟩ ⟨2025, 6, 2⟩ (some ⟨2025, 9, 1⟩) ⟨2026, 3, 10⟩ = .ja ∧
     verfolgbar ⟨2021, 3, 10⟩ ⟨2025, 6, 2⟩ (some ⟨2025, 9, 1⟩) ⟨2026, 3, 11⟩ = .nein := by decide +kernel
 
 /-- Ein Jahr ab Vorlage am 3. März 2026: Einleitung am 3. März 2027 rechtzeitig, am 4. nicht. Ohne Einleitung ist nach dem Jahrestag
     keine Verfolgung mehr möglich. -/
-theorem einleitung_grenzen :
+theorem einleitung_grenzen_zt :
     rechtzeitigEingeleitet ⟨2026, 3, 3⟩ (some ⟨2027, 3, 3⟩) ⟨2028, 1, 1⟩ = .ja ∧
     rechtzeitigEingeleitet ⟨2026, 3, 3⟩ (some ⟨2027, 3, 4⟩) ⟨2028, 1, 1⟩ = .nein ∧
     rechtzeitigEingeleitet ⟨2026, 3, 3⟩ none ⟨2027, 3, 4⟩ = .nein := by decide +kernel
@@ -263,7 +275,7 @@ def ablehnungRechtzeitig (zustellung tag : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zustellung 7) tag
 
 /-- Zustellung Montag, 5. Oktober 2026: der 12. ja, der 13. nein. -/
-theorem ablehnung_grenzen :
+theorem ablehnung_grenzen_zt :
     ablehnungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 12⟩ = .ja ∧ ablehnungRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 10, 13⟩ = .nein := by
   decide +kernel
 
@@ -281,7 +293,7 @@ def ausfertigungRechtzeitig (verkuendung zustellung : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verkuendung 21) zustellung
 
 /-- Verkündung Montag, 2. November 2026: der 23. ja, der 24. nein. -/
-theorem ausfertigung_grenzen :
+theorem ausfertigung_grenzen_zt :
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 23⟩ = .ja ∧
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 24⟩ = .nein := by decide +kernel
 
@@ -322,6 +334,6 @@ def kostentraegerAm (einleitung : Datum) (schuldspruch : Bool) : Option Kostentr
 example : kostentraegerAm ⟨2019, 6, 30⟩ true = none ∧ kostentraegerAm ⟨2019, 7, 1⟩ true = some .verurteilter := by decide
 
 /-- Ausgewiesen (entfaltet die Definition): Nur der Schuldspruch belastet den Verurteilten; Einstellung und Freispruch trägt die Länderkammer. -/
-theorem kosten_schuldspruch : kostentraeger true = .verurteilter ∧ kostentraeger false = .laenderkammer := by decide
+theorem kosten_schuldspruch_zt : kostentraeger true = .verurteilter ∧ kostentraeger false = .laenderkammer := by decide
 
 end AustrianLawLean.ZTG.Disziplinar

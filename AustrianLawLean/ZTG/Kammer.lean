@@ -37,7 +37,7 @@ kommt die Verjährung nicht vor. Die übrigen 29 sind nicht gelesen. Die Modelle
 
 * **Kein Sprung (`beitrag_stetig`):** Der Beitrag ist stufenweise, jede Stufe nur auf ihren Teil: An den Grenzen springt er nicht.
 * **Unter der Höchstbeitragsgrundlage nichts (`beitrag_null_bis_hbg`), höchstens ein Viertel (`beitrag_hoechstens_viertel`).**
-* **Mehr Genuss, nie weniger Beitrag (`beitrag_monoton`).**
+* **Mehr Genuss, nie weniger Beitrag (`beitrag_monoton_zt`).**
 
 **Annahmen (Lesarten):** (1) Der Beitrag wird ohne Rundung in Zweihundertstel-Cent gerechnet (das Gesetz nennt keine Rundung).
 (2) Die Stufen sind Teilbeträge („für jenen Teil“), nicht Sätze auf den ganzen Genuss. (3) Die Höchstbeitragsgrundlage nach § 108
@@ -54,7 +54,7 @@ bleibt ein Bruch.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 117 ZTG 2019 (Bundeskammerumlage, Pensionssicherungsbeitrag) | `beitrag_stetig`, `beitrag_monoton`, `beitrag_hoechstens_viertel`
+-- Modultabelle: §§ 91, 117 ZTG 2019 (Bundeskammerumlage, Pensionssicherungsbeitrag) | `beitrag_stetig`, `beitrag_monoton_zt`, `beitrag_hoechstens_viertel`
 
 namespace AustrianLawLean.ZTG.Kammer
 
@@ -75,7 +75,7 @@ theorem gewicht_ruhend_halb : gewicht 1 0 = 2 * gewicht 0 1 := by decide
 def anteil (kostenCent eigenes summe : Nat) : Rat := (kostenCent * eigenes : Nat) / (summe : Rat)
 
 /-- Beispiel: 100 000 € bei Gewichten 150 und 50 (Summe 200) ergeben 75 000 €. -/
-theorem anteil_beispiel : anteil 10000000 (gewicht 70 10) (gewicht 70 10 + gewicht 20 10) = 7500000 := by decide +kernel
+theorem anteil_beispiel_zt : anteil 10000000 (gewicht 70 10) (gewicht 70 10 + gewicht 20 10) = 7500000 := by decide +kernel
 
 /-- `anteil` für eine am `stichtag` vorgeschriebene Umlage. Bis zur Konstituierung der neuen Organe (`konstituiert = false`) handeln
     die Kammern nach dem ZTKG (§ 117 Abs 9): `none`, ebenso bei unmöglichen Gewichten. Den Tag der Konstituierung nennt das Gesetz nicht. -/
@@ -128,10 +128,10 @@ theorem beitrag_null_bis_asvg (d : Bool) (g h a : Nat) (hle : g ≤ a) : beitrag
 example : beitrag true 900000 600000 900000 = 0 := beitrag_null_bis_asvg _ _ _ _ (by decide)
 
 /-- Mehr Genuss ergibt nie weniger Beitrag. -/
-theorem beitrag_monoton (d : Bool) (g g' h a : Nat) (hle : g ≤ g') : beitrag d g h a ≤ beitrag d g' h a := by
+theorem beitrag_monoton_zt (d : Bool) (g g' h a : Nat) (hle : g ≤ g') : beitrag d g h a ≤ beitrag d g' h a := by
   unfold beitrag beitragStufen teil; split <;> omega
 
-example : beitrag true 800000 600000 0 ≤ beitrag true 900000 600000 0 := beitrag_monoton _ _ _ _ _ (by decide)
+example : beitrag true 800000 600000 0 ≤ beitrag true 900000 600000 0 := beitrag_monoton_zt _ _ _ _ _ (by decide)
 
 /-- Höchstens ein Viertel des Genusses (in Zweihundertstel-Cent: 50 mal Cent). -/
 theorem beitrag_hoechstens_viertel (d : Bool) (g h a : Nat) : beitrag d g h a ≤ 50 * g := by
@@ -148,7 +148,7 @@ example : beitrag true 900001 600000 0 ≤ beitrag true 900000 600000 0 + 50 := 
 /-- Beispiel mit 6 000 € Grundlage und ohne ASVG-Teil: 9 000 € Genuss liegen am Ende der ersten Stufe (5 % von 3 000 € =
     150 €), 12 000 € am Ende der zweiten (150 € + 300 €), 18 000 € am Ende der dritten (+ 1 200 €), 20 000 € darüber
     (+ 25 % von 2 000 €). Stammen 7 500 € aus dem ASVG, zählt bei 9 000 € nur der Teil darüber (75 €). -/
-theorem beitrag_stufen :
+theorem beitrag_stufen_zt :
     beitragCent true 900000 600000 0 = 15000 ∧ beitragCent true 1200000 600000 0 = 45000 ∧
     beitragCent true 1800000 600000 0 = 165000 ∧ beitragCent true 2000000 600000 0 = 215000 ∧
     beitragCent true 900000 600000 750000 = 7500 := by decide +kernel
