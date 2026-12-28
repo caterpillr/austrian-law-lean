@@ -335,8 +335,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   der Index neben der Suche und den Übersichtsseiten überhaupt etwas bringt: zuerst nur die Kandidatenliste erzeugen und ansehen, erst
   dann über die Seite entscheiden. Kein Termin.
 - **Nationalratswahl (28. 12. 2026):** Mandatsrechner (D’Hondt mit Grundmandaten), Seite `nationalratswahl.md` und zwei Entscheidungsbäume
-  (wählen, kandidieren) sind da; Bericht `reviews/2026-12-28-nationalratswahl.md`. Offen aus der NRWO: Wahlbehörden, Auszählung,
-  Niederschriften (§§ 99, 103 bis 105) und Wiederholungswahl.
+  (wählen, kandidieren) sind da; Bericht `reviews/2026-12-28-nationalratswahl.md`. Der Rest der NRWO (Wahlbehörden,
+  Auszählung, Niederschriften, Wiederholungswahl) ist auch modelliert; Berichte `reviews/2026-12-28-nrwo-rest.md`,
+  `reviews/2026-12-28-nrwo-rest-review.md`, `reviews/2026-12-28-nrwo-rest-fixes.md`.
 - **TODO, nicht dringend: Seiten zur Nationalratswahl angenehmer machen (Haralds Wunsch, 28. 12. 2026):** Die Grundlagen passen.
   - Der Mandatsrechner ist noch nicht intuitiv. Die Stimmen je Partei sollen auch Schieberegler bekommen, neben dem Zahlenfeld. Beide
     zeigen immer denselben Wert, das Ergebnis ändert sich sofort mit. Auch am Handy und mit der Tastatur prüfen.

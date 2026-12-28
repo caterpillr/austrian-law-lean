@@ -31,6 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001199/p21/abs2: Die Voraussetzungen werden als Eingaben zum Stichtag gegeben (das Alter zum
+  Wahltag); eine eigene Rechnung dazu gibt es nicht.
 * Der Ausschluss vom Wahlrecht (§ 22 NRWO) ist eine Entscheidung des Gerichts „unter
   Zugrundelegung der Umstände des Einzelfalls“, also Ermessen. Hier ist er ein Parameter; Voraussetzungen und Dauer
   rechnet `NRWO.Ausschluss`.
@@ -56,7 +58,8 @@ structure Person where
   ausgeschlossen : Bool
   deriving DecidableEq, Repr
 
-/-- § 21 NRWO: Staatsbürgerschaft, 16 Jahre am Wahltag, nicht ausgeschlossen. -/
+/-- § 21 NRWO: Staatsbürgerschaft, 16 Jahre am Wahltag, nicht ausgeschlossen.
+    @key 10001199/p21/abs1 -/
 def wahlberechtigt (p : Person) : Bool :=
   p.staatsbuergerAmStichtag && 16 ≤ p.alterAmWahltag && !p.ausgeschlossen
 
