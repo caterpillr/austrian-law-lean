@@ -74,15 +74,15 @@ Entscheidungen betreffen den Leichnam; zur Urne haben wir keine gefunden
 
 **Kleine Menge Asche zum Gedenken:** Sie ist in Kärnten ([§ 23a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40013042/LKT40013042.html)), Niederösterreich ([§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014729/LNO40014729.html)), Oberösterreich
 ([§ 20](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024878/LOO40024878.html)), Tirol ([§ 47](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051853/LTI40051853.html)), Vorarlberg ([§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005467/LVB40005467.html)) und Wien ([§ 30](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016406/LWI40016406.html)) möglich. Wer das verlangen
-darf, ist je Land verschieden; fragen Sie das Bestattungsunternehmen.
+darf, ist je Land verschieden; in Vorarlberg nur Ehegatte, Partner, Lebensgefährte, Kinder und Eltern. Fragen Sie das Bestattungsunternehmen.
 
 Die **Mindestruhezeit** ist die Zeit, in der eine Grabstätte in Ruhe bleiben soll; wie lange Sie das Grab
 bezahlen, steht in der Friedhofsordnung. Ausgrabungen brauchen in der Regel eine Bewilligung.
 
 ## Die ersten Schritte
 
-1. **Lassen Sie alles, wie es ist,** und rufen Sie einen Arzt. Bewegen Sie die verstorbene Person nicht, bevor die Totenbeschau
-   da war; bei Verdacht auf ein Verbrechen rufen Sie die Polizei ([§ 3 NÖ](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046224/LNO40046224.html), [§ 30 Tirol](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051850/LTI40051850.html)).
+1. **Lassen Sie alles, wie es ist,** und rufen Sie einen Arzt. Vor der Totenbeschau darf die verstorbene
+   Person nur unter Bedingungen weggebracht werden, meist braucht es die Zustimmung eines Arztes. Bei Verdacht auf ein Verbrechen rufen Sie die Polizei ([§ 3 NÖ](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046224/LNO40046224.html), [§ 30 Tirol](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051850/LTI40051850.html)).
 2. **Den Tod melden** (Tabelle unten). Im Spital oder Heim übernimmt das meist das Haus.
 3. **Die Totenbeschau abwarten.** Ohne sie wird nicht bestattet.
 4. **Ein Bestattungsunternehmen beauftragen.** Aufbahren, Überführen und Bestatten brauchen die Gewerbeberechtigung
@@ -96,7 +96,7 @@ bezahlen, steht in der Friedhofsordnung. Ausgrabungen brauchen in der Regel eine
 |---|---|---|
 | Burgenland | Totenbeschauer [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020386/LBG40020386.html) | Leichenpass der Bezirksverwaltungsbehörde [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020407/LBG40020407.html) |
 | Kärnten | Bürgermeister [§ 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000274/LKT12000274.html) | Bewilligung der Bezirksverwaltungsbehörde, wenn die Leiche Kärnten verlässt [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40013039/LKT40013039.html) |
-| Niederösterreich | Gemeinde, Totenbeschauer oder Bestatter [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40009923/LNO40009923.html) | internationales Abkommen; beide Gemeinden werden schriftlich verständigt [§ 18](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014731/LNO40014731.html) |
+| Niederösterreich | Gemeinde, Totenbeschauer oder Bestatter, unverzüglich (nicht bei Tod im Spital) [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40009923/LNO40009923.html) | internationales Abkommen; beide Gemeinden werden schriftlich verständigt [§ 18](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014731/LNO40014731.html) |
 | Oberösterreich | Totenbeschauer oder Gemeindeamt [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024865/LOO40024865.html) | internationale Abkommen [§ 22](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024881/LOO40024881.html) |
 | Salzburg | Totenbeschauer [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40006754/LSB40006754.html) | für das Ausland nicht eigens geregelt [§ 22](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40005715/LSB40005715.html) |
 | Steiermark | Gemeinde oder Totenbeschauer [§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000205/LST40000205.html) | Bewilligung der Bezirksverwaltungsbehörde [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000226/LST40000226.html) |

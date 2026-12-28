@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Wo klage ich mit Wohnsitz im Ausland gegen den Bescheid der Sozialversicherung? (§ 7 Abs 2 bis 4 ASGG)
 
-Fassung: RIS, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 7 (`NOR40119934`) gilt ab 1. August 2010 bis 31. Dezember 2026, § 7 (`NOR40279872`) ab 1. Jänner 2027 (BGBl. I Nr. 70/2026); § 38 Abs 3 ist nur erwähnt (Frist der Geltendmachung, nicht gelesen als Rechenregel). Der Unterschied liegt in Abs 2 Z 4.
+Fassung: RIS, CC BY 4.0, ASGG (Gesetzesnummer `10000813`): § 7 (`NOR40119934`) gilt ab 1. August 2010 bis 31. Dezember 2026, § 7 (`NOR40279872`) ab 1. Jänner 2027 (BGBl. I Nr. 70/2026); die Rechtzeitigkeit der Geltendmachung nach § 38 Abs 3 rechnet `ASGG.Zustaendigkeitsmangel37.geltendmachung38`. Der Unterschied liegt in Abs 2 Z 4.
 
 **Befund** (`asgg_ab2027_klagenfurt`): Für Versicherte in Bosnien und Herzegowina, Nordmazedonien, Kroatien oder Slowenien wird für Klagen ab 2027 das Landesgericht Klagenfurt zuständig statt des Landesgerichts für Zivilrechtssachen Graz.
 

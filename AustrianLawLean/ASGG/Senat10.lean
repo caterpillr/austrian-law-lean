@@ -46,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 OGH-Rechtssätze, abgefragt am 28. Dezember 2026 (`ASGG §10` 4 Treffer, `§11` 18, `§11a` 22, `§11b` 5, `§12` 12, `§13` 1, `§14` 0; je höchstens zehn gelesen). VwGH und VfGH nicht abgefragt.
-* § 10, OGH **RS0085489** (`ECLI:AT:OGH0002:1992:RS0085489`, 9ObA1/92; 4Ob84/22i; 2022-10-18): Ein Verstoß gegen die Besetzung wird nach § 37 ASGG behandelt, der hier nicht modelliert ist.
+* § 10, OGH **RS0085489** (`ECLI:AT:OGH0002:1992:RS0085489`, 9ObA1/92; 4Ob84/22i; 2022-10-18): Ein Verstoß gegen die Besetzung wird nach § 37 ASGG behandelt (`ASGG.Zustaendigkeitsmangel37`).
 * § 11, OGH **RS0085500** (`ECLI:AT:OGH0002:1988:RS0085500`, 9ObA198/88; 9ObA132/07p; 2007-11-28): »Eine unrichtige Gerichtsbesetzung liegt im Falle eines Verstoßes gegen § 11 ASGG immer dann vor, wenn die Senatsbesetzung der in dieser Bestimmung vorgesehenen Regelung nicht entspricht, gleichgültig ob die Zahl der Richter oder fachkundigen Laienrichter überschritten oder unterschritten wird, oder ob nur (ein) Richter oder nur fachkundige Laienrichter dem Senat angehört haben.«
 * § 11, OGH **RS0064122** (`ECLI:AT:OGH0002:1995:RS0064122`, 8ObA294/95; 9ObA116/98v; 1998-06-10): »Über die Einrede der mangelnden inländischen Gerichtsbarkeit hat das Arbeitsgericht und Sozialgericht stets in der in den §§ 10 und 11 Abs 1 ASGG vorgesehenen Besetzung, also unter Beiziehung der fachkundigen Laienrichter zu entscheiden.«
 * § 11, OGH **RS0036611** (`ECLI:AT:OGH0002:1989:RS0036611`, 10ObS23/89; 9ObA132/07p; 2007-11-28): Beim Antrag auf Wiedereinsetzung gegen die Versäumung einer Rechtsmittelfrist sind in erster Instanz zwei Laienrichter beizuziehen.
@@ -73,7 +73,7 @@ OGH-Rechtssätze, abgefragt am 28. Dezember 2026 (`ASGG §10` 4 Treffer, `§11` 
 
 ## Nicht modelliert
 
-Die Heilung eines Besetzungsmangels (§ 37 ASGG) und die Ablehnungsgründe. Die Reihenfolge der übrigen Richter richtet sich nach § 10 JN (`JN.Abstimmung.reihenfolge`).
+Die Ablehnungsgründe; die Heilung eines Besetzungsmangels (§ 37 ASGG) rechnet `ASGG.Zustaendigkeitsmangel37`. Die Reihenfolge der übrigen Richter richtet sich nach § 10 JN (`JN.Abstimmung.reihenfolge`).
 
 * @nicht-modelliert p11/abs3: Verweis: § 7a Abs 1 und 2 JN (Einzelrichter beim Gerichtshof) gilt nicht; eine eigene Rechtsfolge steht nicht da.
 * @nicht-modelliert p12/abs2: Sollvorschrift über die Berufsgruppen, keine Pflicht mit Rechtsfolge (RS0133522).
