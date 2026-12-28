@@ -108,9 +108,20 @@ gezeigten Fassungen, mit den Vorbehalten in Fund 5 und 9.
 | 10 | behoben: Werterhöhung modelliert (`werterhoehungZuVergueten`), übrige Auslassungen genannt; Rechtsprechungssätze `entsprechen_notwendig_nicht_hinreichend` und `vorlaeufige_zaehlt` mit ECLI |
 | 11 | behoben: Satzzählung |
 | 12 | behoben: eigene Wörter in ‚…‘, Dokumente `LBG12001427` und `LBG12001439` geholt; `zitate.py` ohne Befund |
-| 13 | geändert: Abs 2 wird durchgehend angewandt. Der VwGH hat ihn 1990 (88/07/0106) und 1997 (94/07/0145) angewandt, die Anmerkungen der Novellen nennen nur Abs 1; die Kundmachungen LGBl 55/1979 und 61/2003 sind im RIS nicht abrufbar |
+| 13 | für 1979 bis 2003 als offene Lesart geführt (`BgldFLG.Plan.abs2Belegt`), Gründe für beide Seiten im Modulkopf; die Kundmachungen LGBl 55/1979 und 61/2003 sind im RIS nicht abrufbar |
 | 14 | behoben: Zusatz gestrichen |
 | 15 | behoben: Satz abgeschwächt |
 | 16 | behoben: Docstring trennt Abs 1 und Abs 2 |
 | 17 | behoben: „nach dem Wortlaut“ |
 | 18 | behoben: Frage nennt die besonders ungünstige Größe |
+
+## Nachprüfung der späten Änderungen
+
+Ein zweiter Durchgang prüfte § 23 Abs 2 Bgld. FLG, § 27a Bgld. FLG und die Rechtsprechung zu § 27 K-FLG.
+
+| Fund | Was geschehen ist |
+|---|---|
+| Abs 2 für 1979 bis 2003 zu fest als geltend behandelt | behoben: `offen`, außer der Abschlag scheidet ohnehin aus |
+| Wortlaut zu VwGH 88/07/0106 verkürzt | behoben: vollständig zitiert |
+| § 27a ab 8. September 1979 | ohne Beanstandung |
+| `massgeblicheUebernahme`: „sonst die spätere“ steht nicht im Rechtssatz | behoben: als Lesart gekennzeichnet, eigenes Beispiel |

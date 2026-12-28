@@ -37,9 +37,8 @@ Stammfassung in Kraft seit 22. Oktober 1970. §§ 25, 27 und 31 haben nach RIS e
 
 * 22. Oktober 1970 bis 7. September 1979 (`LBG12006088`): Abs 1 ohne den Satz über die Richtung der Geldausgleiche, Abs 2 über den
   Wertabschlag vorhanden.
-* 8. September 1979 bis 26. September 2003 (`LBG40009649`, `LBG40009650`): Die im RIS gezeigten Texte enthalten nur Abs 1. Das
-  Modell liest das als Lücke der Dokumentation und wendet Abs 2 durchgehend an: Die Anmerkungen zu den Novellen 1979 und 2003
-  nennen nur Abs 1, und der VwGH hat Abs 2 in dieser Zeit angewandt (1990 und 1997, siehe Rechtsprechung).
+* 8. September 1979 bis 26. September 2003 (`LBG40009649`, `LBG40009650`): Die im RIS gezeigten Texte enthalten nur Abs 1. Ob Abs 2
+  damals galt, lässt das Modell offen (siehe Lesarten).
 * ab 27. September 2003 (`LBG40003785`): Abs 1 und Abs 2.
 
 § 27a steht seit 8. September 1979 im Text (LGBl. Nr. 55/1979); für frühere Stichtage antworten seine Funktionen mit `offen`.
@@ -57,7 +56,7 @@ zu § 25:
 
 Zu § 23:
 
-* VwGH 88/07/0106, 3. Juli 1990: »nicht jede unregelmäßige Form aber schon insgesamt als "ungünstig"« anzusehen ist
+* VwGH 88/07/0106, 3. Juli 1990: »nicht jede unregelmäßige Form aber schon insgesamt als "ungünstig" (für die Nutzung) angesehen werden muß«
   (ECLI:AT:VWGH:1990:1988070106.X04).
 * VwGH 94/07/0145, 14. Mai 1997: Ob die Ungünstigkeit der Form einem Wertabschlag nach § 23 Abs 2 entgegensteht, ist bei
   entsprechendem Vorbringen im Bescheid näher darzulegen (ECLI:AT:VWGH:1997:1994070145.X03).
@@ -66,6 +65,11 @@ Zu § 23:
 ## Lesarten
 
 * **Kein Antrag beim Nachteilsausgleich:** § 27a Abs 1 nennt keinen Antrag; Kärnten verlangt ihn (`KtnFLG.Plan.nachteilsausgleich`).
+* **Abs 2 zwischen 1979 und 2003 (offen):** Dafür, dass er galt, spricht: Die Anmerkung der geltenden Fassung nennt LGBl. Nr. 55/1979
+  und 61/2003 nur bei Abs 1 (LGBl. Nr. 68/1996 fehlt dort), und die VwGH-Rechtssätze von 1990 und 1997 führen § 23 Abs 2 an
+  (Entscheidungstexte und angewandte Fassung nicht gelesen; für 1996 bis 2003 kein Beleg). Dagegen: Die RIS-Texte dieser Zeit
+  enthalten ihn nicht. Die Novellen selbst sind nicht gelesen. `wertabschlag` gibt dann `offen`, außer ein Abschlag scheidet ohnehin
+  aus.
 * **Ungünstige Form im alten Besitz:** Hatte der Eigentümer schon eine derart ungünstige Form, gibt es keinen Abschlag.
 * **Plan der Parteien:** Bestandteile nach Abs 3 und Eignung nach § 1 sind zwei selbständige Abweisungsgründe.
 
@@ -140,21 +144,29 @@ example : bodenwertaenderung ⟨2026, 12, 28⟩ true ⟨2026, 10, 1⟩ (some ⟨
     geldfluss ⟨2026, 12, 28⟩ true true = some .anGemeinschaft ∧ geldfluss ⟨2026, 12, 28⟩ true false = some .vonGemeinschaft := by
   decide
 
+/-- Ob § 23 Abs 2 am Stichtag im RIS-Text steht: `offen` vom 8. September 1979 bis 26. September 2003. -/
+def abs2Belegt (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨1979, 9, 8⟩ || gilt ⟨2003, 9, 27⟩ stichtag then .ja else .offen
+
 /-- § 23 Abs 2: Wertabschlag bei unvermeidbarer, besonders ungünstiger Form, wenn der Eigentümer im alten Besitzstand keine
 derart ungünstige Form hatte. Die Größe nennt der Text nicht; ein `nein` heißt nur: kein Abschlag nach diesem Absatz
-wegen der Form, nichts über die Größe. Nicht jede unregelmäßige Form ist ‚ungünstig‘ (VwGH 88/07/0106). -/
+wegen der Form, nichts über die Größe. Nicht jede unregelmäßige Form ist ‚ungünstig‘ (VwGH 88/07/0106). Vom 8. September 1979 bis 26. September 2003 ist offen, ob der Absatz galt (die RIS-Texte
+enthalten ihn nicht). -/
 def wertabschlag (stichtag : Datum) (unvermeidbar formBesondersUnguenstig : Wertung) (alteFormEbensoUnguenstig : Wertung) :
     Wertung :=
-  if gilt inKraft stichtag then (unvermeidbar.und formBesondersUnguenstig).und alteFormEbensoUnguenstig.nicht else .offen
+  if gilt inKraft stichtag then
+    (abs2Belegt stichtag).und ((unvermeidbar.und formBesondersUnguenstig).und alteFormEbensoUnguenstig.nicht)
+  else .offen
 
 /-- Wer schon eine derart ungünstige Form hatte, bekommt keinen Abschlag. -/
 theorem alte_form_kein_abschlag (d : Datum) (u f : Wertung) (h : gilt inKraft d = true) : wertabschlag d u f .ja = .nein := by
   simp only [wertabschlag, h, ite_true]
-  cases u <;> cases f <;> rfl
+  cases abs2Belegt d <;> cases u <;> cases f <;> rfl
 
 example : wertabschlag ⟨2026, 12, 28⟩ .ja .ja .nein = .ja := by decide
-example : wertabschlag ⟨1970, 10, 22⟩ .ja .ja .nein = .ja ∧ wertabschlag ⟨1990, 7, 3⟩ .ja .ja .nein = .ja ∧
-    wertabschlag ⟨1970, 10, 21⟩ .ja .ja .nein = .offen := by decide
+example : wertabschlag ⟨1979, 9, 7⟩ .ja .ja .nein = .ja ∧ wertabschlag ⟨1979, 9, 8⟩ .ja .ja .nein = .offen ∧
+    wertabschlag ⟨2003, 9, 26⟩ .ja .ja .nein = .offen ∧ wertabschlag ⟨2003, 9, 27⟩ .ja .ja .nein = .ja ∧
+    wertabschlag ⟨1990, 7, 3⟩ .ja .ja .ja = .nein ∧ wertabschlag ⟨1970, 10, 21⟩ .ja .ja .nein = .offen := by decide
 example : geldfluss ⟨1979, 9, 7⟩ true true = none ∧ geldfluss ⟨1979, 9, 8⟩ true true = some .anGemeinschaft := by decide
 
 /-! ## § 25: Zusammenlegungsplan -/
