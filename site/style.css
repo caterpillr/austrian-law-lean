@@ -284,6 +284,20 @@ details > summary { cursor: pointer; }
 .hinweis a { color: inherit; }
 .warnung { margin: 2rem 0; padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid var(--offen); font: 1rem/1.5 var(--sans); }
 
+/* Stand und Hinweis einer Seite: eine leise Zeile statt eines Kastens, damit die Tabelle früher kommt */
+.hinweiszeile { margin: .6rem 0 1.2rem; color: var(--muted); font: .92rem/1.45 var(--sans); }
+.annahmen { color: var(--muted); font-size: .95rem; }
+
+/* Am Handy zählt jede Zeile über dem Inhalt: Rückweg, Titel, Inhaltsverzeichnis und Stand rücken zusammen */
+@media (max-width: 40rem) {
+  main { padding-top: 1rem; }
+  main > p.quelle:first-child { margin: 0 0 .4rem; }
+  h1 { margin-bottom: .7rem; }
+  .toc { margin-bottom: .7rem; }
+  .hinweiszeile { margin: .4rem 0 .9rem; font-size: .88rem; }
+  .hinweiszeile + h2, .toc + h2 { margin-top: 1.5rem; }
+}
+
 /* --- Startseite --- */
 .start h1 { font-size: clamp(2.1rem, 4.4vw, 2.95rem); line-height: 1.1; letter-spacing: -.025em; margin-top: 1rem; }
 .start main, .start footer { max-width: 68rem; }

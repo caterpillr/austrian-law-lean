@@ -619,6 +619,10 @@ prüfbar und aussagekräftig** ist:
      (samt Satz im Übersichtsmodul und Test `verify/test_uebersicht_*.py`). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
+   * **Aufbau einer Seite (28. 12. 2026):** Rückweg über der Überschrift (`rueckweg` in `site/build.py`; Alltagsseiten zu `uebersichten.html`), Titel wie im
+     Menü, ein Satz zur Sache, Hinweis und Stand als leise Zeile `<p class="hinweiszeile">`, dann Tabelle oder Bild. Der Kasten
+     `<div class="warnung">` bleibt für Hinweise, ohne die jemand einen Fehler macht. Begriffe und Annahmen stehen bei der Tabelle, die sie braucht,
+     nicht im Vorspann. Seiten mit mehreren Abschnitten kommen in `MIT_INHALTSVERZEICHNIS`, statt eine Sprungleiste von Hand zu führen.
    * **Texte für interessierte Menschen (Haralds Vorgabe 23. 12. 2026):** Kurz und in Alltagssprache. Keine Werkzeuge, Dateinamen (`stand.json`),
      Tags oder Hashes in den Texten der Seiten, keine Erklärung, wie man Links oder Tabellen bedient, nichts Selbstverständliches (etwa dass die
      Gliederung aus dem Gesetz stammt). Technisches gehört in AGENTS.md, CONTRIBUTING.md oder Code-Kommentare. Auf eine Übersicht verlinken, statt sie zu wiederholen.
