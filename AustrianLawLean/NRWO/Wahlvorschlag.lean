@@ -81,7 +81,7 @@ Nach § 123 Abs 1 verschieben Sonn- und Feiertage kein Fristende. Die 17-Uhr-Fri
   Listen (§ 43 Abs 1 Z 1 und 3, Abs 2 und 3); § 45.
 * § 44 (unterscheidende Parteibezeichnung, mit eigenen Regeln zu zehn Jahren und zur Nichteinbringung) und § 45
   (Vertreter, Unterschrift von mehr als der Hälfte der Bewerber), § 49 außer der Streichung überzähliger Bewerber,
-  § 106 (Bundeswahlvorschlag).
+  § 106 (Bundeswahlvorschlag, siehe `NRWO.Bundeswahlvorschlag`).
 * Die Strafregisterauskunft.
 * @nicht-modelliert 10001199/p42/abs4: Pflicht der Gemeinde, die Bestätigung unverzüglich und gebührenfrei auszustellen und Vermerke zu löschen; Verfahren der Gemeinde.
 * @nicht-modelliert 10001199/p42/abs1/satz2: Eingangsvermerk des Landeswahlleiters.
