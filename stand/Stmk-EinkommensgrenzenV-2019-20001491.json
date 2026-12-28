@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001491",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2019",
+      "gesetzesnummer": "20001491",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40024800",
+      "hash": "sha256:ea20e2f949acc7fd975c64c764618cec7fbf28072dae9b5c9e390601fc454895",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2019",
+      "gesetzesnummer": "20001491",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40024801",
+      "hash": "sha256:0bd15911346fa653849ec2902362fc653d5dcded45ed43a6f4b9120715a001ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    }
+  ]
+}

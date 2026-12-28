@@ -27,6 +27,7 @@ import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
@@ -274,9 +275,21 @@ theorem arbeit_krankmeldung :
 theorem arbeit_unfall :
     ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true := by decide
 
+/-- Arbeitsunfall der Unfallversicherung melden: bei Tod oder mehr als drei Tagen Arbeitsunfähigkeit, binnen fünf Tagen (ASVG § 363 Abs 1). -/
+theorem arbeit_unfallversicherung :
+    ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
+
+/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). -/
+theorem arbeit_sicherheitsvertrauensperson :
+    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false := by decide
+
 /-- Krebserzeugende Stoffe vor dem Beginn, Keime der Gruppen 2 bis 4 mindestens 30 Tage vorher dem Arbeitsinspektorat (ASchG § 42 Abs 5 und 6). -/
 theorem arbeit_gefaehrliche_stoffe :
     ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
+
+/-- Arbeiten mit Asbeststaub vor jedem Beginn dem Arbeitsinspektorat melden, mit Ausnahmen für geringe Belastung (Grenzwerteverordnung § 22). -/
+theorem arbeit_asbest :
+    ASchG.ArbeitsstoffeErsetzen.asbestMelden .nein .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.asbestMelden .ja .ja .ja = .nein := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

@@ -81,6 +81,19 @@
       "dateien": [
         "AustrianLawLean/ASchG/Arbeitsraeume.lean"
       ]
+    },
+    {
+      "kurz": "AStV",
+      "gesetzesnummer": "10009098",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12115169",
+      "hash": "sha256:1d0e2f63627079a715fbcbd06116fb593feb2217b1e5fae27c08bc62add539f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sozialraeume.lean"
+      ]
     }
   ]
 }

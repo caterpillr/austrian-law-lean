@@ -5,11 +5,12 @@ import AustrianLawLean.ASchG.Arbeitsstoffe
 
 Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 41 (`NOR40170192`), § 42 (`NOR40170193`).
 
-Dazu aus der Grenzwerteverordnung 2025 (BGBl. II Nr. 253/2001): § 11 (`NOR40020037`), § 12 (`NOR40020038`). Aus der Verordnung biologische Arbeitsstoffe (BGBl. II Nr. 237/1998): § 1 (`NOR40172372`), § 11 (`NOR12115750`).
+Dazu aus der Grenzwerteverordnung 2025 (BGBl. II Nr. 253/2001): § 11 (`NOR40020037`), § 12 (`NOR40020038`), § 13 (`NOR40274762`), § 22 (`NOR40274765`). Aus der Verordnung biologische Arbeitsstoffe (BGBl. II Nr. 237/1998): § 1 (`NOR40172372`), § 11 (`NOR12115750`).
 
 * **Etikett:** Auf eine Kennzeichnung darf sich der Betrieb verlassen, solange er nichts anderes weiß. Steht nichts drauf, darf er annehmen, dass keine Kennzeichnung nötig war.
 * **Ersetzen:** Gibt es einen harmloseren Stoff mit gleichwertigem Ergebnis, sind krebserzeugende, erbgutverändernde, fortpflanzungsgefährdende und gefährliche biologische Stoffe verboten. Bei anderen gefährlichen Stoffen gilt das nur, wenn der Aufwand vertretbar ist.
 * **Melden:** Krebserzeugende und ähnlich gefährliche Stoffe sind dem Arbeitsinspektorat vor Beginn schriftlich zu melden, biologische der Gruppen 2 bis 4 mindestens 30 Tage vorher.
+* **Asbest:** Arbeiten mit Asbeststaub sind jedes Mal vor Beginn schriftlich zu melden, auch beim Abbruch oder beim Entfernen alter Platten. Nur für kurze, harmlose Arbeiten gibt es Ausnahmen (§ 22 der Grenzwerteverordnung).
 * **Ganz verboten:** vier krebserzeugende Stoffe, etwa Benzidin (§ 12 der Grenzwerteverordnung).
 * **Seit wann:** beide Paragrafen gelten in dieser Fassung seit 1. Juni 2015.
 
@@ -19,8 +20,9 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
-* **Verdacht auf Krebs (Kategorie 2):** § 11 der Grenzwerteverordnung nimmt diese Stoffe von der Meldung und vom strengen Verbot aus. Für Stoffe, die nur im Verdacht stehen, das Erbgut oder die Fortpflanzung zu schädigen, gibt es keine solche Ausnahme. Das Modell behandelt sie streng nach dem Gesetz.
+* **Verdacht auf Krebs (Kategorie 2):** § 11 der Grenzwerteverordnung nimmt diese Stoffe von der Meldung und vom strengen Verbot aus. Für Stoffe, die nur im Verdacht stehen, das Erbgut oder die Fortpflanzung zu schädigen, gibt es keine solche Ausnahme. Das Modell behandelt sie streng nach dem Gesetz. § 13 der Verordnung, der den Inhalt der Meldung regelt, nennt in der Überschrift aber nur die Kategorien 1A und 1B.
 * **Keime ohne Absicht:** Im Spital oder in der Kläranlage kommen Beschäftigte mit Keimen in Kontakt, ohne dass das der Zweck der Arbeit ist. Das Gesetz verlangt die Meldung der „erstmaligen Verwendung“, die Verordnung regelt sie nur für die beabsichtigte Verwendung. Das Ergebnis ist `offen`.
+* **Labor:** Gemeint sind Labors in Forschung und Entwicklung. Klinische, tierärztliche und allgemein diagnostische Labors nimmt die Verordnung aus (§ 1 Abs 3 Z 2). Für sie ist die Meldung ebenfalls `offen`.
 * **Letzter Tag der Meldung:** Das Modell zählt 30 volle Tage zurück. Wann die Meldung ankommen muss, sagt § 42 nicht. Besser früher melden.
 
 ## Nicht modelliert
@@ -109,7 +111,7 @@ inductive Meldung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 5 und 6 Satz 1: Welche Meldung ist vor der ersten Verwendung nötig? `beabsichtigt`: Der Zweck der Arbeit ist die Verwendung des biologischen Stoffs, etwa im Labor.
+/-- § 42 Abs 5 und 6 Satz 1: Welche Meldung ist vor der ersten Verwendung nötig? `beabsichtigt`: Der Zweck der Arbeit ist die Verwendung des biologischen Stoffs, etwa in einem Forschungslabor. Klinische und allgemein diagnostische Labors zählen nicht dazu.
     * @key 10008910/p42/abs5
     * @key 10008910/p42/abs6/satz1 -/
 def meldung (s : Stoffart) (beabsichtigt : Bool) : Meldung :=
@@ -133,6 +135,14 @@ def neuMelden (wesentlich ueberholt : Wertung) : Wertung := Wertung.und wesentli
     * @key 10008910/p42/abs7 -/
 def untersagen (s : Stoffart) (verlangt begruendet antrag : Bool) : Bool := streng s && verlangt && !begruendet && antrag
 
+/-- § 22 Abs 1 und 4 der Grenzwerteverordnung: Sind Arbeiten, bei denen Beschäftigte Asbeststaub ausgesetzt sein können, vor Beginn zu melden? `seltenUndGering`: Sie sind dem Staub nur gelegentlich und in geringer Höhe ausgesetzt. `grenzwertEingehalten`: Nach der Gefahrenermittlung wird der TRK-Wert nicht überschritten. `genannteArbeit`: eine der vier Arbeiten des Abs 4, etwa kurze Wartung an nicht brüchigem Material oder Entfernen unbeschädigter Platten, ohne sie zu beschädigen. -/
+def asbestMelden (seltenUndGering grenzwertEingehalten genannteArbeit : Wertung) : Wertung :=
+  (Wertung.und seltenUndGering (Wertung.und grenzwertEingehalten genannteArbeit)).nicht
+
+/-- § 11 Abs 4 der Verordnung biologische Arbeitsstoffe: Ist ein Zwischenfall dem Arbeitsinspektorat zu melden? `deutlichMehrKontakt`: Beschäftigte waren dem biologischen Stoff dadurch beträchtlich stärker ausgesetzt. -/
+def zwischenfallMelden (g : Risikogruppe) (deutlichMehrKontakt : Wertung) : Wertung :=
+  if g = .drei ∨ g = .vier then deutlichMehrKontakt else .nein
+
 /-- § 12 der Grenzwerteverordnung: Ist einer der vier dort genannten Stoffe erlaubt? `promille`: Gehalt in der Zubereitung in Promille des Gewichts. -/
 def verbotenerStoffErlaubt (promille : Nat) : Bool := promille < 1
 
@@ -153,10 +163,18 @@ theorem harmloserer_stoff_geht_vor :
 theorem krebserzeugend_vor_beginn_melden :
     meldung .krebserzeugend true = .vorBeginn ∧ meldung .erbgutveraendernd false = .vorBeginn ∧ meldung .fortpflanzungsgefaehrdend true = .vorBeginn ∧ meldung .krebsverdacht true = .keine ∧ meldung .andererGefaehrlicher true = .keine := by decide
 
-/-- **Keime melden:** Für ein Labor sind es mindestens 30 Tage vorher. Beginnt die Arbeit am 1. März 2027, ist spätestens am 30. Jänner 2027 zu melden. Ohne Absicht ist die Pflicht offen. -/
+/-- **Keime melden:** Für ein Forschungslabor sind es mindestens 30 Tage vorher. Beginnt die Arbeit am 1. März 2027, ist spätestens am 30. Jänner 2027 zu melden. Ohne Absicht ist die Pflicht offen. -/
 theorem keime_dreissig_tage_vorher_melden :
     meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ meldung (.biologisch .vier) true = .dreissigTageVorher ∧ meldung (.biologisch .drei) false = .offen ∧ meldung (.biologisch .eins) true = .keine ∧
     meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ ∧ alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 3, 1⟩ false = true ∧ alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 2, 28⟩ false = false ∧ alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 3, 1⟩ true = false := by decide +kernel
+
+/-- **Asbest melden:** Das ist die Regel. Die Ausnahme gilt nur, wenn alle drei Bedingungen erfüllt sind. -/
+theorem asbest_vor_beginn_melden :
+    asbestMelden .nein .ja .ja = .ja ∧ asbestMelden .ja .nein .ja = .ja ∧ asbestMelden .ja .ja .nein = .ja ∧ asbestMelden .ja .ja .ja = .nein ∧ asbestMelden .ja .offen .ja = .offen := by decide
+
+/-- **Zwischenfall mit gefährlichen Keimen:** Er ist zu melden, wenn Beschäftigte den Keimen der Gruppen 3 oder 4 deutlich stärker ausgesetzt waren. -/
+theorem zwischenfall_mit_keimen_melden :
+    zwischenfallMelden .drei .ja = .ja ∧ zwischenfallMelden .vier .ja = .ja ∧ zwischenfallMelden .vier .nein = .nein ∧ zwischenfallMelden .zwei .ja = .nein ∧ zwischenfallMelden .eins .ja = .nein := by decide
 
 /-- **Neue Meldung:** nur wenn die Änderung für die Sicherheit wichtig ist und die alte Meldung nicht mehr stimmt. -/
 theorem neue_meldung_bei_aenderung : neuMelden .ja .ja = .ja ∧ neuMelden .ja .nein = .nein ∧ neuMelden .nein .ja = .nein := by decide

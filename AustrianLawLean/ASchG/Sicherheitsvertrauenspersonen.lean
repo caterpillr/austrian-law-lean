@@ -99,6 +99,7 @@ derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbei
 * @nicht-modelliert 10008910/p10/abs1/satz2: Mindestanzahl, durch Verordnung festgelegt.
 * @nicht-modelliert 10008910/p10/abs1/satz3: Beschreibung der Funktion.
 * @nicht-modelliert 10008910/p10/abs2/z4/satz1: gesonderte Bestellung, wenn zweckmäßig.
+* @nicht-modelliert 10008910/p10/abs4/z2/satz1: schriftliche Information aller über die geplante Bestellung. Was gilt, wenn sie fehlt, sagt das Gesetz nicht.
 * @nicht-modelliert 10008910/p10/abs4/z3: gesonderte Bestellung für Baustellen.
 * @nicht-modelliert 10008910/p10/abs6/satz3: Gelegenheit zur Fortbildung.
 * @nicht-modelliert 10008910/p10/abs7: Zeit, Mittel und Unterweisung.
@@ -155,7 +156,6 @@ def mindestensEinDrittel (n k : Nat) : Bool := decide (0 < n) && decide (n ≤ 3
     Person bestellt werden.
     * @key 10008910/p10/abs2/z3/satz1
     * @key 10008910/p10/abs2/z3/satz2
-    * @key 10008910/p10/abs4/z2/satz1
     * @key 10008910/p10/abs4/z2/satz2 -/
 def bestellungWirksam (s : Stelle) (organStimmtZu : Bool) (einwendende : Nat) : Bool :=
   if s.belegschaftsorgan then organStimmtZu

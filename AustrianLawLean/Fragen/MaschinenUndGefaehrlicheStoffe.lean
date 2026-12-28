@@ -34,20 +34,20 @@ theorem frage_gefaehrliche_maschine_putzen : gefaehrlichesErlaubt .ja .reinigung
 /-! ## Prüfungen -/
 
 open ASchG.ArbeitsmittelPruefung in
-/-- **Frage:** Muss ich den Hubstapler in meinem Betrieb in Österreich prüfen lassen? **Antwort:** Ja, mindestens einmal im Kalenderjahr und längstens nach 15 Monaten, wenn für ihn keine Prüfpflicht nach dem Kraftfahrgesetz besteht (§ 37 ASchG, § 8 Arbeitsmittelverordnung). -/
-theorem frage_stapler_pruefen : jaehrlichePruefung (.selbstfahrend false) = true := by decide
+/-- **Frage:** Muss ich den Hubstapler in meinem Betrieb in Österreich prüfen lassen? **Antwort:** Ja, mindestens einmal im Kalenderjahr und längstens nach 15 Monaten, wenn für ihn keine Prüfpflicht nach dem Kraftfahrgesetz besteht (§ 37 ASchG, § 8 Arbeitsmittelverordnung). Besteht eine, ist nicht sicher, ob die jährliche Prüfung zusätzlich nötig ist. -/
+theorem frage_stapler_pruefen : jaehrlichePruefung (.hubstapler false false) = .ja ∧ jaehrlichePruefung (.hubstapler true false) = .offen := by decide
 
 open ASchG.ArbeitsmittelPruefung in
 /-- **Frage:** Unsere Hebebühne wurde zuletzt am 5. November 2026 geprüft. Wann ist die nächste Prüfung in Österreich fällig? **Antwort:** Spätestens am 31. Dezember 2027. Die 15 Monate würden bis Februar 2028 reichen, aber es muss jedes Kalenderjahr eine Prüfung geben (§ 8 Arbeitsmittelverordnung). -/
-theorem frage_hebebuehne_naechste_pruefung : jaehrlichePruefung .fahrzeughebebuehne = true ∧ naechstePruefungBis ⟨2026, 11, 5⟩ = ⟨2027, 12, 31⟩ := by decide +kernel
+theorem frage_hebebuehne_naechste_pruefung : jaehrlichePruefung .fahrzeughebebuehne = .ja ∧ naechstePruefungBis ⟨2026, 11, 5⟩ = ⟨2027, 12, 31⟩ := by decide +kernel
 
 open ASchG.ArbeitsmittelPruefung in
 /-- **Frage:** Bei der jährlichen Prüfung wurde am Garagentor der Firma ein Mangel gefunden. Muss das Tor in Österreich sofort stillstehen? **Antwort:** Ja, außer der Prüfer erlaubt die weitere Benutzung schriftlich im Prüfbefund und die betroffenen Beschäftigten wissen vom Mangel (§ 37 Abs 8 ASchG). -/
 theorem frage_tor_mit_mangel : benutzbar (.maengel true false true) = false ∧ benutzbar (.maengel true true true) = true := by decide
 
 open ASchG.ArbeitsmittelPruefung in
-/-- **Frage:** Muss in Österreich jede Bohrmaschine in der Firma jedes Jahr geprüft werden? **Antwort:** Nein, nach § 8 der Arbeitsmittelverordnung nicht. In Ordnung halten muss sie der Arbeitgeber trotzdem. Für die Elektrik gelten eigene Vorschriften, die hier nicht geprüft sind. -/
-theorem frage_bohrmaschine_pruefen : jaehrlichePruefung .handwerkzeug = false := by decide
+/-- **Frage:** Muss in Österreich jede Bohrmaschine in der Firma jedes Jahr geprüft werden? **Antwort:** Nein, auf der Liste für die jährliche Prüfung steht sie nicht (§ 8 Arbeitsmittelverordnung). Hat sie einen Schutzleiter, kann aber eine elektrische Prüfung nötig sein, in Arbeitsstätten meist spätestens alle fünf Jahre, in manchen Betrieben öfter (§ 9 Elektroschutzverordnung). Baustellen sind hier nicht geprüft. -/
+theorem frage_bohrmaschine_pruefen : jaehrlichePruefung .handwerkzeug = .nein ∧ elektrischePruefung true false = true := by decide
 
 /-! ## Chemikalien und andere gefährliche Stoffe -/
 
@@ -60,8 +60,12 @@ open ASchG.ArbeitsstoffeErsetzen in
 theorem frage_krebserzeugender_stoff_ersatz : verbotenWegenErsatz .krebserzeugend .ja .nein = .ja := by decide
 
 open ASchG.ArbeitsstoffeErsetzen in
-/-- **Frage:** Wir wollen in Österreich ab 1. März 2027 erstmals mit krank machenden Bakterien der Risikogruppe 2 im Labor arbeiten. Bis wann müssen wir das melden? **Antwort:** Spätestens am 30. Jänner 2027, das sind 30 Tage vorher, schriftlich beim Arbeitsinspektorat (§ 42 Abs 6 ASchG). -/
+/-- **Frage:** Wir wollen in Österreich ab 1. März 2027 erstmals mit krank machenden Bakterien der Risikogruppe 2 in einem Forschungslabor arbeiten. Bis wann müssen wir das melden? **Antwort:** Spätestens am 30. Jänner 2027, das sind 30 Tage vorher, schriftlich beim Arbeitsinspektorat (§ 42 Abs 6 ASchG). -/
 theorem frage_bakterien_im_labor_melden : meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
+
+open ASchG.ArbeitsstoffeErsetzen in
+/-- **Frage:** Unsere Firma soll in Österreich alte Asbestplatten entfernen. Müssen wir das vorher melden? **Antwort:** Ja, schriftlich beim Arbeitsinspektorat, vor jedem solchen Auftrag. Eine Ausnahme gibt es nur, wenn die Beschäftigten selten und wenig Staub ausgesetzt sind, der Grenzwert eingehalten wird und die Platten unbeschädigt sind und bleiben (§ 22 Grenzwerteverordnung). -/
+theorem frage_asbestplatten_melden : asbestMelden .nein .ja .ja = .ja ∧ asbestMelden .ja .ja .ja = .nein := by decide
 
 open ASchG.ArbeitsstoffeSchutz in
 /-- **Frage:** Mein Chef gibt uns nur Masken gegen die Dämpfe, statt sie abzusaugen. Genügt das in Österreich? **Antwort:** Nein, wenn sich die Dämpfe dort absaugen lassen, wo sie entstehen. Masken kommen erst dazu, wenn Absaugen und Lüften nicht reichen (§ 43 Abs 2 ASchG). -/

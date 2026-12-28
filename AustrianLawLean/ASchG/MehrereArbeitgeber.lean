@@ -6,8 +6,8 @@ import AustrianLawLean.ASchG.Geltung
 
 Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 8 (`NOR40026119`), § 9 (`NOR40149485`).
 
-* **Fremdfirmen:** Arbeiten Leute mehrerer Firmen am selben Ort, müssen die Firmen zusammenarbeiten und einander über Gefahren informieren.
-* **Eigene Leute:** Für die eigenen Beschäftigten bleibt jede Firma verantwortlich.
+* **Fremdfirmen:** Arbeiten Leute mehrerer Firmen am selben Ort, müssen die Firmen zusammenarbeiten und einander über Gefahren informieren. Das gilt auch, wenn sie nicht gleichzeitig dort sind, etwa bei der Putzfirma am Abend.
+* **Eigene Leute:** Für die eigenen Beschäftigten bleibt jede Firma verantwortlich. Für fremde nur, soweit § 8 das ausdrücklich sagt.
 * **Baustelle:** Die Firmen müssen die Arbeiten aufeinander abstimmen und auf den Baustellenkoordinator hören. Dessen Bestellung entlastet sie nicht.
 * **Leiharbeit:** Solange jemand überlassen ist, gilt der Betrieb, in dem er arbeitet, als Arbeitgeber.
 * **Seit wann:** § 8 gilt in dieser Fassung seit 1. Jänner 2002, § 9 seit 1. Jänner 2014. Für frühere Zeiten ist das Modell nicht geprüft.
@@ -25,6 +25,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
+* **Leiharbeit und weitere Firmen:** § 8 gilt „nicht bei einer Überlassung“ (Abs 6). Das Modell bezieht das nur auf das Verhältnis zur Leiharbeitsfirma. Gegenüber anderen Firmen am selben Ort bleiben die Pflichten.
 * **Selbständige:** Auf der Baustelle ist auch auf Personen zu achten, die keine Arbeitnehmer sind (Abs 4 Satz 2), aber nur, soweit das die Arbeitnehmer schützt. Was das im Einzelfall verlangt, sagt das Gesetz nicht.
 
 ## Nicht modelliert
@@ -62,17 +63,21 @@ inductive Pflicht where
 /-- Lage an einem Ort mit Beschäftigten mehrerer Arbeitgeber. -/
 structure Lage where
   ort : Ortsart
-  /-- Arbeiten die Leute gleichzeitig dort? `false`: nacheinander. -/
-  gleichzeitig : Bool
   /-- Ist die gefragte Firma für die Arbeitsstätte verantwortlich? -/
   hausherr : Bool
   /-- Gibt es auf der Baustelle Personen mit Koordinationsaufgaben? -/
   koordinator : Bool
-  /-- Geht es um überlassene Arbeitskräfte? Dann gilt § 9 statt § 8. -/
-  ueberlassung : Bool
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 bis 4 und 6: Welche Pflichten hat die gefragte Firma?
+/-- Welche andere Firma gemeint ist. -/
+inductive Gegenueber where
+  /-- Eine andere Firma, deren Leute am selben Ort arbeiten, gleichzeitig oder zu anderen Zeiten. -/
+  | fremdfirma
+  /-- Die Leiharbeitsfirma oder der Betrieb, dem sie Leute überlässt. Für dieses Verhältnis gilt § 9 statt § 8. -/
+  | ausUeberlassung
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 1 bis 4 und 6: Welche Pflichten hat die gefragte Firma gegenüber dieser anderen Firma und deren Leuten? Gleichzeitig müssen sie nicht dort arbeiten.
     * @key 10008910/p8/abs1/satz1
     * @key 10008910/p8/abs1/satz2
     * @key 10008910/p8/abs1/z1
@@ -85,17 +90,23 @@ structure Lage where
     * @key 10008910/p8/abs3
     * @key 10008910/p8/abs4/satz1
     * @key 10008910/p8/abs6 -/
-def pflichten (l : Lage) : List Pflicht :=
-  if l.ueberlassung then []
-  else (if l.gleichzeitig then [.zusammenarbeiten] else []) ++
-    (match l.ort with
-      | .arbeitsstaette => if l.hausherr then [.fremdeInformieren, .dokumenteZeigen, .massnahmenFestlegenUndDurchfuehren] else []
-      | .baustelle => .arbeitenAbstimmen :: (if l.koordinator then [.koordinatorBeachten] else [])
-      | .auswaertigeArbeitsstelle => [])
+def pflichten (l : Lage) (g : Gegenueber) : List Pflicht := match g, l.ort with
+  | .ausUeberlassung, _ => []
+  | .fremdfirma, .arbeitsstaette => .zusammenarbeiten :: (if l.hausherr then [.fremdeInformieren, .dokumenteZeigen, .massnahmenFestlegenUndDurchfuehren] else [])
+  | .fremdfirma, .baustelle => .zusammenarbeiten :: .arbeitenAbstimmen :: (if l.koordinator then [.koordinatorBeachten] else [])
+  | .fremdfirma, .auswaertigeArbeitsstelle => [.zusammenarbeiten]
 
-/-- § 8 Abs 5: Bleibt die Firma für ihre eigenen Leute verantwortlich, was immer andere tun? Für fremde Leute nur, soweit Abs 2 bis 4 es sagen. `eigene`: Es sind ihre eigenen Leute.
+/-- Wie weit eine Firma für jemanden verantwortlich ist. -/
+inductive Umfang where
+  /-- Für die Einhaltung aller Arbeitnehmerschutzvorschriften. -/
+  | voll
+  /-- Nur für diese Pflichten aus § 8 Abs 2 bis 4. -/
+  | nur (pflichten : List Pflicht)
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 5: Wie weit ist die Firma verantwortlich? `eigene`: Es geht um ihre eigenen Leute; für sie bleibt sie es voll, was immer andere tun. Für fremde nur, soweit Abs 2 bis 4 es ausdrücklich sagen. Die Zusammenarbeit nach Abs 1 zählt nicht dazu.
     * @key 10008910/p8/abs5 -/
-def verantwortlich (l : Lage) (eigene : Bool) : Bool := eigene || (pflichten l).any (fun p => p != .zusammenarbeiten)
+def verantwortung (l : Lage) (g : Gegenueber) (eigene : Bool) : Umfang := if eigene then .voll else .nur ((pflichten l g).filter (fun p => p != .zusammenarbeiten))
 
 /-- Wer bei Leiharbeit gemeint ist. -/
 inductive Firma where
@@ -122,23 +133,25 @@ def informiert (anArbeitskraft : Bool) : Firma := if anArbeitskraft then .ueberl
     * @key 10008910/p9/abs5/satz2 -/
 def ueberlassungErlaubt (untersuchungVorgeschrieben untersucht ungeeignet : Bool) : Bool := !untersuchungVorgeschrieben || (untersucht && !ungeeignet)
 
-/-- **Putzfirma im Büro:** Die Firma, der das Büro gehört, muss die Putzkräfte einer anderen Firma wenn nötig über Gefahren informieren und mit deren Firma die Schutzmaßnahmen festlegen. Die Putzfirma muss zusammenarbeiten. -/
+/-- **Putzfirma im Büro:** Die Firma, der das Büro gehört, muss die Putzkräfte einer anderen Firma wenn nötig über Gefahren informieren und mit deren Firma die Schutzmaßnahmen festlegen. Die Putzfirma muss zusammenarbeiten, auch wenn sie erst am Abend kommt. -/
 theorem fremdfirma_im_haus :
-    pflichten ⟨.arbeitsstaette, true, true, false, false⟩ = [.zusammenarbeiten, .fremdeInformieren, .dokumenteZeigen, .massnahmenFestlegenUndDurchfuehren] ∧
-    pflichten ⟨.arbeitsstaette, true, false, false, false⟩ = [.zusammenarbeiten] ∧ pflichten ⟨.auswaertigeArbeitsstelle, true, false, false, false⟩ = [.zusammenarbeiten] := by decide
+    pflichten ⟨.arbeitsstaette, true, false⟩ .fremdfirma = [.zusammenarbeiten, .fremdeInformieren, .dokumenteZeigen, .massnahmenFestlegenUndDurchfuehren] ∧
+    pflichten ⟨.arbeitsstaette, false, false⟩ .fremdfirma = [.zusammenarbeiten] ∧ pflichten ⟨.auswaertigeArbeitsstelle, false, false⟩ .fremdfirma = [.zusammenarbeiten] := by decide
 
-/-- **Baustelle:** Die Firmen müssen ihre Arbeiten auch dann abstimmen, wenn sie nacheinander kommen. Gibt es einen Koordinator, sind seine Hinweise zu beachten. -/
+/-- **Baustelle:** Die Firmen müssen zusammenarbeiten und ihre Arbeiten abstimmen, auch wenn sie nacheinander kommen. Gibt es einen Koordinator, sind seine Hinweise zu beachten. -/
 theorem baustelle_abstimmen :
-    pflichten ⟨.baustelle, false, false, false, false⟩ = [.arbeitenAbstimmen] ∧ pflichten ⟨.baustelle, true, false, true, false⟩ = [.zusammenarbeiten, .arbeitenAbstimmen, .koordinatorBeachten] := by decide
+    pflichten ⟨.baustelle, false, false⟩ .fremdfirma = [.zusammenarbeiten, .arbeitenAbstimmen] ∧ pflichten ⟨.baustelle, false, true⟩ .fremdfirma = [.zusammenarbeiten, .arbeitenAbstimmen, .koordinatorBeachten] := by decide
 
-/-- **Eigene Leute:** Für die eigenen Beschäftigten bleibt jede Firma verantwortlich, in jeder Lage. Für fremde nur im Rahmen der Koordination. -/
-theorem eigene_firma_bleibt_verantwortlich (l : Lage) :
-    verantwortlich l true = true ∧ verantwortlich ⟨.arbeitsstaette, true, false, false, false⟩ false = false ∧ verantwortlich ⟨.arbeitsstaette, true, true, false, false⟩ false = true := by
-  refine ⟨by simp [verantwortlich], by decide, by decide⟩
+/-- **Eigene Leute:** Für die eigenen Beschäftigten bleibt jede Firma voll verantwortlich, in jeder Lage. Für fremde nur im Umfang der einzelnen Pflichten: im eigenen Haus die Information und die Schutzmaßnahmen, auf der Baustelle das Abstimmen. -/
+theorem eigene_firma_bleibt_verantwortlich (l : Lage) (g : Gegenueber) :
+    verantwortung l g true = .voll ∧ verantwortung ⟨.arbeitsstaette, false, false⟩ .fremdfirma false = .nur [] ∧ verantwortung ⟨.baustelle, false, false⟩ .fremdfirma false = .nur [.arbeitenAbstimmen] ∧
+    verantwortung ⟨.arbeitsstaette, true, false⟩ .fremdfirma false = .nur [.fremdeInformieren, .dokumenteZeigen, .massnahmenFestlegenUndDurchfuehren] := by
+  refine ⟨by simp [verantwortung], by decide, by decide, by decide⟩
 
-/-- **Leiharbeit:** Während der Überlassung ist der Betrieb, in dem Sie arbeiten, für die Sicherheit zuständig. Die Leiharbeitsfirma informiert Sie vorher schriftlich. Die Pflichten für Fremdfirmen gelten dabei nicht. -/
+/-- **Leiharbeit:** Während der Überlassung ist der Betrieb, in dem Sie arbeiten, für die Sicherheit zuständig. Die Leiharbeitsfirma informiert Sie vorher schriftlich. Die Pflichten für Fremdfirmen gelten zwischen diesen beiden nicht, gegenüber einer dritten Firma am selben Ort aber schon. -/
 theorem leiharbeit_schutz :
-    giltAlsArbeitgeber true = .beschaeftiger ∧ giltAlsArbeitgeber false = .ueberlasser ∧ informiert true = .ueberlasser ∧ informiert false = .beschaeftiger ∧ pflichten ⟨.arbeitsstaette, true, true, true, true⟩ = [] := by decide
+    giltAlsArbeitgeber true = .beschaeftiger ∧ giltAlsArbeitgeber false = .ueberlasser ∧ informiert true = .ueberlasser ∧ informiert false = .beschaeftiger ∧
+    pflichten ⟨.arbeitsstaette, true, true⟩ .ausUeberlassung = [] ∧ (pflichten ⟨.arbeitsstaette, true, true⟩ .fremdfirma).contains .zusammenarbeiten = true := by decide
 
 /-- **Untersuchung:** Ist eine Untersuchung vorgeschrieben, darf niemand ohne sie überlassen werden, und auch nicht, wer dafür ungeeignet ist. -/
 theorem leiharbeit_untersuchung :

@@ -1,3 +1,6 @@
+import AustrianLawLean.BgldJagdG.Pachtbetrag
+import AustrianLawLean.StmkWFG.Kuendigung
+import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.ZDG.Widerruf
 import AustrianLawLean.ZDG.Erloeschen
@@ -89,6 +92,8 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.Arbeitsraeume
 import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.ASchG.ArbeitsmittelPruefung
 import AustrianLawLean.BMSVG.KassenAuswahl9
@@ -190,7 +195,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -250,6 +255,7 @@ inductive Zeile
   | heeresFahrlehrer
   | uebungsfahrten
   | spitalRueckstandTirol
+  | jagdpachtBgld
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
   | wahlkarteAntrag
@@ -290,6 +296,8 @@ inductive Zeile
   | mietErsatz
   | mieterAufwand
   | vermieterSchaden
+  | stmkBezug
+  | stmkHausstand
   | kuendigungsanfechtung
   | noeAnfechtung
   | ooeAnfechtung
@@ -309,6 +317,8 @@ inductive Zeile
   | bvKasseBeitritt
   | bvKasseAufforderung
   | sicherheitsvertrauensperson
+  | arbeitsunfallMelden
+  | ersthelferAuffrischung
   | arbeitsmittelPruefen
   | abfertigungTod
   | selbstKasseWaehlen
@@ -459,6 +469,8 @@ def dauer : Zeile → Dauer
   | .mietErsatz => .tage 14
   | .mieterAufwand => .monate 6
   | .vermieterSchaden => .jahre 1
+  | .jagdpachtBgld | .stmkBezug => .monate 6
+  | .stmkHausstand => .jahre 1
   | .karenzMelden => .wochen 8
   | .karenzNachAblehnung => .wochen 1
   | .papamonat => .monate 3
@@ -466,6 +478,8 @@ def dauer : Zeile → Dauer
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
   | .sicherheitsvertrauensperson => .wochen 8
+  | .arbeitsunfallMelden => .tage 5
+  | .ersthelferAuffrischung => .jahre 4
   | .arbeitsmittelPruefen => .monate 15
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
@@ -535,6 +549,9 @@ inductive Beginn
   | kenntnisEintritt
   | urlaubsjahrEnde
   | anspruchErhebbar
+  | behebungsfristBeginn
+  | benuetzungsbewilligung
+  | erwerbWohnung
   | kenntnisTatsachen
   | todBeamten
   | voraussetzungErfuellt
@@ -574,6 +591,8 @@ inductive Beginn
   | erteilungBewilligung
   | letztePruefung
   | ausscheidenSicherheitsvertrauensperson
+  | arbeitsunfall
+  | letzteAuffrischung
   | verstaendigungProbe
   | bekanntgabeReservierung
   | ersteZuweisungWunschkennzeichen
@@ -705,6 +724,9 @@ def beginn : Zeile → Beginn
   | .mietErsatz => .mietende
   | .mieterAufwand => .rueckstellung
   | .vermieterSchaden => .rueckstellung
+  | .jagdpachtBgld => .behebungsfristBeginn
+  | .stmkBezug => .benuetzungsbewilligung
+  | .stmkHausstand => .erwerbWohnung
   | .karenzMelden => .entbindung
   | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
@@ -714,6 +736,8 @@ def beginn : Zeile → Beginn
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
+  | .arbeitsunfallMelden => .arbeitsunfall
+  | .ersthelferAuffrischung => .letzteAuffrischung
   | .arbeitsmittelPruefen => .letztePruefung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
@@ -764,7 +788,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1127,9 +1151,20 @@ theorem wirkt_abfertigung :
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
   decide +kernel
 
-/-- Sicherheitsvertrauensperson nachbesetzen: acht Wochen (§ 7 der Verordnung über die Sicherheitsvertrauenspersonen). -/
+/-- Sicherheitsvertrauensperson nachbesetzen: acht Wochen (§§ 6 und 7 der Verordnung über die Sicherheitsvertrauenspersonen), am Tag danach zu spät. -/
 theorem wirkt_sicherheitsvertrauensperson :
-    ASchG.Mitsprache.nachbesetzenBis ⟨2027, 1, 11⟩ false = (dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩ := by
+    ASchG.Mitsprache.nachbesetzenBis ⟨2027, 1, 11⟩ false = (dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩ ∧
+    ASchG.Mitsprache.rechtzeitigNachbesetzt ⟨2027, 1, 11⟩ false ((dauer .sicherheitsvertrauensperson).ab ⟨2027, 1, 11⟩) = .ja := by
+  decide +kernel
+
+/-- Arbeitsunfall der Unfallversicherung melden: fünf Tage (§ 363 Abs 1 ASVG); danach ist es offen. -/
+theorem wirkt_arbeitsunfallMelden :
+    ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 1, 11⟩ = (dauer .arbeitsunfallMelden).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/
+theorem wirkt_ersthelferAuffrischung :
+    ASchG.Arbeitsraeume.auffrischungBis ⟨2027, 1, 11⟩ false = (dauer .ersthelferAuffrischung).ab ⟨2027, 1, 11⟩ := by
   decide +kernel
 
 /-- Arbeitsmittel prüfen: 15 Monate, aber nie über das nächste Jahresende hinaus (§ 8 der Arbeitsmittelverordnung). -/
@@ -1522,6 +1557,19 @@ theorem dauer_passt_wohnen :
     MRG.VeraenderungErsatz.anzeigefristEnde (.kuendigungDurchHauptmieter ⟨2027, 1, 11⟩) = (dauer .mietErsatz).ab ⟨2027, 1, 11⟩ ∧
     ABGB.BestandGebrauch.fristende1097 ⟨2027, 1, 11⟩ = (dauer .mieterAufwand).ab ⟨2027, 1, 11⟩ ∧
     ABGB.BestandGebrauch.fristende1111 .wortlaut ⟨2027, 1, 11⟩ none = (dauer .vermieterSchaden).ab ⟨2027, 1, 11⟩ := by decide +kernel
+
+/-- Jagdpachtgeld Burgenland (§ 50 Abs 5 JagdG), Bezug der geförderten Wohnung (§ 13 Abs 3 Z 5 Stmk WFG) und Hausstandsgründung
+    (§ 35 Abs 2): je am letzten Tag und am Tag danach. -/
+theorem dauer_passt_stmk_bgld :
+    BgldJagdG.Pachtbetrag.behebbar ⟨2027, 1, 12⟩ ((dauer .jagdpachtBgld).ab ⟨2027, 1, 12⟩) 0 false = some .ja ∧
+    BgldJagdG.Pachtbetrag.behebbar ⟨2027, 1, 12⟩ (Datum.ofTag (((dauer .jagdpachtBgld).ab ⟨2027, 1, 12⟩).toTag + 1)) 0 false = some .nein ∧
+    StmkWFG.Kuendigung.tatbestand argKalender ⟨2027, 9, 1⟩ (.nichtBezogen ⟨2027, 1, 12⟩ (some ((dauer .stmkBezug).ab ⟨2027, 1, 12⟩)) none) =
+      .keinGrund ∧
+    StmkWFG.Kuendigung.tatbestand argKalender ⟨2027, 9, 1⟩
+      (.nichtBezogen ⟨2027, 1, 12⟩ (some (Datum.ofTag (((dauer .stmkBezug).ab ⟨2027, 1, 12⟩).toTag + 1))) none) = .kuendigen ∧
+    StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩ ((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩) .nein = some .ja ∧
+    StmkWFG.Beguenstigte.hausstandErwerbRechtzeitig ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .stmkHausstand).ab ⟨2027, 1, 11⟩).toTag + 1)) .nein = some .nein := by decide +kernel
 
 /-- Arbeit und Familie: Karenz melden (§ 15 Abs 3 MSchG, acht Wochen nach der Geburt), Papamonat (§ 1a VKG, drei Monate vor dem Termin),
     Aufteilung (§ 95 EheG), Betretungsverbot (§ 38a SPG). -/

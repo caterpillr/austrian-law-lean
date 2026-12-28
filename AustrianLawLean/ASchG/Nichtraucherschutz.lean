@@ -8,7 +8,7 @@ Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltend
 * **Im Gebäude:** Arbeitet dort auch nur ein Nichtraucher, ist das Rauchen verboten, auch für den Chef.
 * **E-Zigarette und Wasserpfeife:** Für sie gilt dasselbe.
 * **Raucherraum:** erlaubt, wenn genug Räume da sind und kein Rauch herauskommt. Ein Arbeitsraum, Pausenraum oder Umkleideraum darf es nicht sein.
-* **Im Freien:** kein Verbot nach diesem Gesetz, aber Nichtraucher sind am Arbeitsplatz zu schützen, soweit es geht.
+* **Im Freien:** kein ausdrückliches Verbot. Nichtraucher sind aber auch dort am Arbeitsplatz zu schützen, soweit es geht. Das kann ein Verbot nötig machen.
 * **Seit wann:** § 30 gilt in dieser Fassung seit 1. Mai 2018. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
@@ -19,6 +19,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
+* **Rauchen im Freien neben Nichtrauchern:** Ob der Schutz nach § 30 Abs 1 dort ein Verbot verlangt, sagt das Gesetz nicht. Ergebnis `offen`.
 * **Nur Raucher im Betrieb:** Dann verbietet § 30 Abs 2 das Rauchen nicht. Andere Gesetze können es verbieten, vor allem das Tabak- und Nichtraucherschutzgesetz (`TNRSG.Rauchverbot`), dazu der Arbeitgeber selbst.
 
 ## Nicht modelliert
@@ -58,11 +59,11 @@ inductive Erzeugnis where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2 bis 4: Verbietet das ASchG das Rauchen hier? `imGebaeude`: in einer Arbeitsstätte in einem Gebäude. `nichtraucher`: Zahl der dort beschäftigten Nichtraucher. `raucherraum`: Es ist ein zulässiger Raucherraum.
+/-- § 30 Abs 1 bis 4: Verbietet das ASchG das Rauchen hier? Im Freien ist es `offen`, wenn dort Nichtraucher arbeiten (siehe Zweifel). `imGebaeude`: in einer Arbeitsstätte in einem Gebäude. `nichtraucher`: Zahl der dort beschäftigten Nichtraucher. `raucherraum`: Es ist ein zulässiger Raucherraum.
     * @key 10008910/p30/abs2
     * @key 10008910/p30/abs4 -/
 def rauchenVerboten (e : Erzeugnis) (imGebaeude : Bool) (nichtraucher : Nat) (raucherraum : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (e != .anderes && imGebaeude && decide (0 < nichtraucher))) raucherraum.nicht
+  if e == .anderes || nichtraucher == 0 then .nein else if imGebaeude then raucherraum.nicht else .offen
 
 /-- § 30 Abs 1: Hat der Arbeitgeber seine Nichtraucher am Arbeitsplatz genug geschützt, auch im Freien? `moeglich`: Nach der Art des Betriebs ist der Schutz möglich.
     * @key 10008910/p30/abs1 -/
@@ -72,8 +73,8 @@ def schutzOk (geschuetzt : Bool) (moeglich : Wertung) : Wertung := Wertung.oder 
 theorem ein_nichtraucher_genuegt :
     [Erzeugnis.zigarette, .verwandtesErzeugnis, .wasserpfeife].all (fun e => rauchenVerboten e true 1 .nein == .ja) = true ∧ rauchenVerboten .anderes true 1 .nein = .nein ∧ rauchenVerboten .zigarette true 1 .ja = .nein ∧ rauchenVerboten .zigarette true 1 .offen = .offen := by decide
 
-/-- **Nur Raucher oder im Freien:** Dann verbietet dieses Gesetz das Rauchen nicht. Andere Gesetze können es verbieten. -/
-theorem rauchen_nur_unter_rauchern : rauchenVerboten .zigarette true 0 .nein = .nein ∧ rauchenVerboten .zigarette false 5 .nein = .nein := by decide
+/-- **Nur Raucher oder im Freien:** Arbeiten nur Raucher im Betrieb, verbietet dieses Gesetz das Rauchen nicht. Im Freien neben Nichtrauchern ist es offen. Andere Gesetze können es verbieten. -/
+theorem rauchen_nur_unter_rauchern : rauchenVerboten .zigarette true 0 .nein = .nein ∧ rauchenVerboten .zigarette false 0 .nein = .nein ∧ rauchenVerboten .zigarette false 5 .nein = .offen ∧ rauchenVerboten .anderes false 5 .nein = .nein := by decide
 
 /-- **Raucherraum:** Ein Büro oder der Pausenraum darf nie Raucherraum sein. Ein anderer Raum nur, wenn genug Räume da sind, der Rauch drinnen bleibt und das Verbot nicht umgangen wird. -/
 theorem pausenraum_kein_raucherraum :

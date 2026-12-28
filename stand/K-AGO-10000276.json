@@ -361,6 +361,191 @@
       "hash": "sha256:e6b5efdf3ed8980088bdd6448a9467be5c2f67c67071d39243e11b881bb0f46f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40010145",
+      "hash": "sha256:7b12d6ed3cb3546923c25a35e6ef131acd790514dae9d442177979658865db06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LKT40017206",
+      "hash": "sha256:71f6095ac19c0478503776210953422495edfe244c9b36951817c5697ef32325",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LKT12005057",
+      "hash": "sha256:2e9aba5129e165e217fe4e2dde9ee824bcdfabcd180c6e821c1a19f13be46629",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LKT12005059",
+      "hash": "sha256:aa51a6479db2f1bb9dd6e25bab828bcae9a6bd4fd183ec878ce2ee5ef92b9f77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "98a",
+      "dokumentnummer": "LKT40017163",
+      "hash": "sha256:db5d9a5caaec62510125fdd10f890842c3fb9d69791e35e68015e4784aafc113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "LKT40010183",
+      "hash": "sha256:f70c2b162d1067283a03413f313c2a755749d660294762f02cfb9d50ac2d5777",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "LKT40009157",
+      "hash": "sha256:be461790c1a38c9168a952bf0d8100d77b432e7b597799b0f6e7a1e2fe9cc0f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "LKT40009158",
+      "hash": "sha256:cccacd3345d0ada5ea110c43e5cf7d1eb30ce3225839f5655096986a07fa738f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "LKT40017207",
+      "hash": "sha256:51b79888d17e73f491bb2835ce18924e0418ceb812873b0fb41b998a8bc55864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LKT40015011",
+      "hash": "sha256:ecb610b70736bef3a30414f11f56e5ef85ec5da552e447f7213a5133d2370226",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "104a",
+      "dokumentnummer": "LKT40017164",
+      "hash": "sha256:75da367203c1341533780ae0e9e825fc939b99a6dd371497c38a56ec643f9f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "LKT40017208",
+      "hash": "sha256:4b73009751a5f5cacbd8ba8ae142b5f7ab13c65b2e8cd3f6be996eb60ab8c89b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Genehmigung.lean"
+      ],
+      "historisch": [
+        "LKT40013228"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LKT40009161",
+      "hash": "sha256:9db97b640f96b91be445d96a41bdcb69f879e8d3009a9992983dba62ea7df7f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
     }
   ],
   "judikatur": [

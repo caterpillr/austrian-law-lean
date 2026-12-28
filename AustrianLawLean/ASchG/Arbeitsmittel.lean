@@ -11,7 +11,7 @@ Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltend
 * **Beschädigt:** Kann ein Schaden die Sicherheit beeinträchtigen, darf niemand mehr damit arbeiten.
 * **Umgebaut oder neu kombiniert:** nur nach einer Gefahrenanalyse.
 * **Gefährliche Arbeitsmittel:** nur für Beschäftigte, die eigens damit beauftragt sind.
-* **Seit wann:** § 35 gilt in dieser Fassung seit 1. Jänner 2002, § 33 seit 1. Jänner 1995.
+* **Seit wann:** § 35 gilt in dieser Fassung seit 1. Jänner 2002, § 33 seit 1. Jänner 1995. Frühere Zeiten sind nicht geprüft.
 
 ## Rechtsprechung
 
