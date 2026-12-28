@@ -102,9 +102,9 @@ Vorgängergesetz 1992 nur Dienstrecht der Totenbeschauer, Steuerrecht und Urnenf
 ## Nicht modelliert
 
 * Obduktionen in öffentlichen Krankenanstalten (Krankenanstaltenrecht).
-* §§ 2, 4, 5, 7 (Beschau, Todesfallsanzeige, Behandlungsschein, Durchführung), § 6 Abs 3 (Einsargung) und 4, §§ 10 und 11 (Protokoll,
-  Formblätter), § 12 Abs 1 und 3, § 13 Abs 1, 2 und 4, §§ 14 und 15 (Durchführung der Obduktion), §§ 19 und 20 (Einsargung, Thanatopraxie), § 25
-  Abs 3, 5 und 6, §§ 26 bis 28 (Verfahren und Durchführung der Überführung).
+* § 2 (Begriffe), § 6 Abs 3 (Einsargung) und 4, § 12 Abs 1, § 13 Abs 1 und 4, § 25 Abs 3, 5 und 6.
+* §§ 4, 5, 7, 10 bis 15 (Anzeige, Behandlungsschein, Protokoll, Obduktion) stehen in Teilen in `StmkLBG/Anzeige.lean`,
+  §§ 19, 20, 22 und 26 bis 28 (Sarg, Thanatopraxie, Einäscherung, Überführung) in `StmkLBG/Ueberfuehrung.lean`.
 -/
 
 -- Modultabelle: §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen)
