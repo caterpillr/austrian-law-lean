@@ -24,13 +24,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 22: Die §§ 2 Abs 2, 3, 4, 6 Abs 1 und 2, 11 Abs 4, 11a, 12 Abs 4, 13 Abs 1, 14 Abs 1, 20 und 21 in der Fassung LGBl. Nr. 14/2022
-gelten seit 1. März 2022. Die Funktionen zu §§ 4, 6 und 20 geben für frühere Tage `none`; was vorher galt, ist nicht gelesen.
+gelten seit 1. März 2022. Die Funktionen zu §§ 4, 6 und 20 geben für frühere Tage `none`. Die früheren Fassungen der §§ 4 und 6
+(1. Jänner 2015 bis 28. Februar 2022) verlangten weder Euro 6 noch Klimaanlage, Navigation oder Beleg; die des § 20 ist nicht gelesen.
 §§ 8, 9, 12 Abs 1 bis 3 und 18 sind nicht in § 22 genannt.
 
 ## Rechtsprechung
 
-Zu den hier modellierten Bestimmungen nicht eigens abgefragt. Die Abfragen zum Kern der Verordnung stehen in
-`AustrianLawLean.TaxiNOe.Betrieb`; die übrige Judikatur ist „nicht abgefragt“, nicht „keine“.
+Am 28. Dezember 2026 im RIS nach Stichworten gesucht (VwGH: Taxi mit Assistenzhund, Rauchverbot, Euro 6 Betriebsordnung, Begutachtung;
+LVwG: dieselben, Klimaanlage und Schülertransport; VfGH: Taxi Betriebsordnung). Unter den Trefferlisten und den zwei gelesenen
+Entscheidungen (VfGH E 2597/2025, VwGH Ra 2026/03/0051, beide zur Wiener bzw. bundesweiten Betriebsordnung) ist keine Entscheidung zu
+den hier modellierten Bestimmungen gefunden worden. Die übrigen Treffer sind nicht gelesen; ein „keine Rechtsprechung“ folgt daraus nicht.
+Die Abfragen zum Kern der Verordnung stehen in `AustrianLawLean.TaxiNOe.Betrieb`.
 
 ## Befunde
 
