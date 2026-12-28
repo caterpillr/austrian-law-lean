@@ -59,6 +59,9 @@ Abfrage Justiz, VwGH (je Paragraph) und VfGH (§§ 26, 28, 29) nach der Norm ‚
 ## Nicht modelliert
 
 * @nicht-modelliert 10008166/p23/abs2: Ziel der Heilfürsorge.
+* § 8a Abs 2 (Antrag binnen einem Jahr nach einer Änderung der Richtsatzverordnung) und § 8a Abs 1 (Übergang) sind nicht
+  modelliert.
+* Der Postlauf (§ 33 Abs 3 AVG) ist nicht gerechnet: `geltend` ist der Tag, an dem die Geltendmachung als eingebracht gilt.
 * § 26 Abs 2 Satz 2 und 3: Art und Umfang der Leistungen wie bei Pflichtversicherten der Österreichischen Gesundheitskasse
   (ASVG, Satzung). Das Krankengeld nach § 28 steht in `KOVG.Krankengeld`.
 * @nicht-modelliert 10008166/p27/abs1: Mehrleistungen, soweit sie das Ziel der Heilfürsorge erreichen: eine Wertung ohne weitere
@@ -112,9 +115,10 @@ theorem kovg_fremde_stoerung :
     anspruch false .schwer true true false = false ∧ anspruch false .schwer true false true = false ∧
     anspruch false .schwer false false false = false ∧ anspruch false .gering true false false = false := by decide
 
-/-- § 23 Abs 1 Satz 2 KOVG: Rezeptgebührenersatz nur für Bezieher einer Zusatzrente.
+/-- § 23 Abs 1 Satz 2 KOVG: Rezeptgebührenersatz ist „lediglich“ Beziehern einer Zusatzrente zu leisten. Ohne Zusatzrente
+`nein`; mit ihr ist nur eine notwendige Bedingung erfüllt (`offen`).
 @key 10008166/p23/abs1/satz2 -/
-def rezeptgebuehrenersatz (zusatzrente : Bool) : Bool := zusatzrente
+def rezeptgebuehrenersatz (zusatzrente : Bool) : Wertung := if zusatzrente then .offen else .nein
 
 /-! ## Umfang (§ 24) -/
 
@@ -139,16 +143,21 @@ def Leistung.erweitert : Leistung → Bool
   | _ => false
 
 /-- § 24 KOVG: Die erweiterte Heilbehandlung gebührt nur, wenn die Maßnahmen nach Abs 1 keinen genügenden Erfolg zeitigen
-oder erwarten lassen (`ohneErfolg`); die Leistungen des Abs 1 hängen daran nicht.
+oder erwarten lassen (`ohneErfolg`); die Leistungen des Abs 1 hängen daran nicht. Die Kur gibt es nur „gemäß den behördlich
+anerkannten Indikationen“ (`indikation`). `ja` heißt nur, dass die Leistung vom Umfang des § 24 erfasst ist. Beim Krankengeld
+sagt der Umfang noch nichts: Zugeteilte erhalten es nur nach Maßgabe des § 28 (§ 26 Abs 2 Satz 3), daher `offen`.
 @key 10008166/p24/abs1
 @key 10008166/p24/abs2 -/
-def gebuehrt (l : Leistung) (ohneErfolg : Wertung) : Wertung :=
-  if l.erweitert then ohneErfolg else .ja
+def gebuehrt (l : Leistung) (ohneErfolg : Wertung) (indikation : Wertung := .offen) : Wertung :=
+  if l == .krankengeld then .offen
+  else if l == .kur then ohneErfolg.und indikation
+  else if l.erweitert then ohneErfolg else .ja
 
 /-- § 24 Abs 1 und 2: Ärztliche Hilfe hängt nicht an der Erfolgsfrage, die Kur schon. -/
 theorem kovg_erweitert_nur_ohne_erfolg :
-    gebuehrt .aerztlicheHilfe .nein = .ja ∧ gebuehrt .kur .nein = .nein ∧ gebuehrt .kur .ja = .ja ∧
-    gebuehrt .genesungsheim .offen = .offen := by decide
+    gebuehrt .aerztlicheHilfe .nein = .ja ∧ gebuehrt .kur .nein = .nein ∧ gebuehrt .kur .ja .ja = .ja ∧
+    gebuehrt .kur .ja = .offen ∧ gebuehrt .kur .ja .nein = .nein ∧ gebuehrt .genesungsheim .offen = .offen ∧
+    gebuehrt .krankengeld .nein = .offen := by decide
 
 /-- § 24 Abs 3 Satz 2 KOVG: Aufenthaltskosten einer Begleitperson bei Rehabilitationsanstalt (Abs 2 Z 1) und Kur (Z 2), wenn
 der Beschädigte auf Hilfe angewiesen ist und die Anstalt kein Personal dafür hat.
@@ -193,17 +202,19 @@ theorem kovg_kasse_weiter (b t r : Nat) :
 
 example : kvTageGesamt 182 10 30 = 10 := by decide
 
-/-- § 26 Abs 1 Satz 3 KOVG: Erweiterte Heilbehandlung (§ 24 Abs 2) gibt es bei Erkrankungen aus einer Dienstbeschädigung nicht
-aus den Mitteln der Sozialversicherung; über andere Erkrankungen sagt der Satz nichts.
+/-- § 26 Abs 1 Satz 3 KOVG: Schließt der Satz die Leistung aus den Mitteln der Sozialversicherung aus? Ja bei der erweiterten
+Heilbehandlung (§ 24 Abs 2) für Erkrankungen aus einer Dienstbeschädigung. `false` heißt nur, dass dieser Satz sie nicht
+ausschließt, nicht, dass die Sozialversicherung sie gewährt.
 @key 10008166/p26/abs1/satz3 -/
-def ausSozialversicherung (ausDienstbeschaedigung : Bool) (l : Leistung) : Bool := !(ausDienstbeschaedigung && l.erweitert)
+def sozialversicherungAusgeschlossen (ausDienstbeschaedigung : Bool) (l : Leistung) : Bool := ausDienstbeschaedigung && l.erweitert
 
 /-- § 26 Abs 1 letzter Satz KOVG: Die Heilfürsorge nach dem KOVG ruht, solange und soweit der Beschädigte Anspruch auf
 Leistungen der gesetzlichen Krankenversicherung hat. Für erweiterte Leistungen wegen einer Dienstbeschädigung, die die
-Sozialversicherung nach Satz 3 nicht gewährt, ruht sie daher nicht.
+Sozialversicherung nach Satz 3 nicht gewährt, ruht sie daher nicht. `kvAnspruch`: die Kasse schuldet diese Leistung; `true`
+als Ergebnis heißt: Die Heilfürsorge ruht, „insoweit“ die Kasse leistet (das Maß ist nicht gerechnet).
 @key 10008166/p26/abs1/satz5 -/
 def kovgRuht (l : Leistung) (ausDienstbeschaedigung kvAnspruch : Bool) : Bool :=
-  kvAnspruch && ausSozialversicherung ausDienstbeschaedigung l
+  kvAnspruch && !sozialversicherungAusgeschlossen ausDienstbeschaedigung l
 
 /-- § 26 Abs 1: Die Kur wegen der Dienstbeschädigung bleibt Sache der Kriegsopferversorgung, auch mit Krankenversicherung; die
 ärztliche Hilfe ruht, und eine Kur wegen einer anderen Krankheit ruht, soweit die Kasse sie leistet. -/
@@ -224,11 +235,12 @@ theorem kovg_zuteilung : zugeteilt true false = .ja ∧ zugeteilt true true = .n
 /-- § 26 Abs 3 KOVG: Von welchem Tag an das Krankengeld nach dem Ende der Leistungspflicht zusteht. `ende`: letzter Tag der
 Leistungspflicht; `geltend`: Tag der Geltendmachung. Bis 42 Tage nach dem Ende rückwirkend ab dem Folgetag, sonst erst ab der
 Geltendmachung. Fällt der 42. Tag auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag offen (`none`); `none` auch,
-wenn die Frist die Unterbrechung 2020 berührt oder der Satz nicht gilt (nicht pflicht- oder freiwillig versichert).
+wenn die Frist die Unterbrechung 2020 berührt, der Satz nicht gilt (nicht pflicht- oder freiwillig versichert) oder die
+Leistungspflicht vor der heutigen Fassung (1. 1. 2020) endete.
 @key 10008166/p26/abs3 -/
 def krankengeldAb (pflichtOderFreiwilligVersichert : Bool) (ende geltend : Datum) : Option Datum :=
   let letzter := Datum.plusTage ende 42
-  if !pflichtOderFreiwilligVersichert || Frist.beruehrt2020 ende letzter then none
+  if !pflichtOderFreiwilligVersichert || Datum.lt ende (Fassungen.seit .p26) || Frist.beruehrt2020 ende letzter then none
   else if Datum.le geltend letzter then some (Datum.folgetag ende)
   else if Datum.le geltend (fristendeAvg33 letzter) then none
   else some geltend
@@ -244,7 +256,8 @@ theorem kovg_sechs_wochen_grenze :
 /-! ## Kostenersatz (§§ 27, 31, 60) -/
 
 /-- § 27 Abs 2 KOVG: Ersatz selbst getragener Kosten nur, wenn die Inanspruchnahme aus zwingenden Gründen nicht möglich war;
-höchstens in der Höhe, die der Bund nach § 31 getragen hätte.
+höchstens in der Höhe, die der Bund nach § 31 getragen hätte. Vorausgesetzt ist, dass ein Anspruch auf Heilfürsorge (§ 23)
+besteht.
 `nurUnzumutbar`: es wird nur geltend gemacht, die Inanspruchnahme sei unzumutbar gewesen; das ist kein zwingender Grund
 (VwGH 83/09/0196).
 @key 10008166/p27/abs2 -/
@@ -268,13 +281,10 @@ theorem vwgh_83_09_0196 (w : Wertung) (k b : Nat) : ersatzOhneInanspruchnahme w 
 example : ersatzOhneInanspruchnahme .ja true 50000 40000 = some 0 := vwgh_83_09_0196 _ _ _
 
 /-- **Rechtsprechungssatz** (VwGH 84/09/0093, ECLI:AT:VWGH:1986:1984090093.X01): Ein krankenversicherter Erwerbsunfähiger hat
-auch für eine fremde Störung Anspruch, und das KOVG ruht für eine Leistung nur, wenn die Krankenversicherung sie schuldet. -/
-theorem vwgh_84_09_0093 (z u : Bool) (l : Leistung) (d kv : Bool) :
-    anspruch false .erwerbsunfaehig z true u = true ∧ (kovgRuht l d kv = true → kv = true) := by
-  refine ⟨rfl, ?_⟩
-  cases kv <;> simp [kovgRuht]
+auch für eine fremde Störung Anspruch; er geht nicht nur so weit wie die Ansprüche gegen die Krankenkasse. -/
+theorem vwgh_84_09_0093 (z u : Bool) : anspruch false .erwerbsunfaehig z true u = true := rfl
 
-example : anspruch false .erwerbsunfaehig false true true = true := (vwgh_84_09_0093 false true .kur true true).1
+example : anspruch false .erwerbsunfaehig false true true = true := vwgh_84_09_0093 false true
 
 /-- § 31 Abs 1 Satz 1 KOVG: Öffentlichen Krankenanstalten ersetzt der Bund die Pflegegebühren der allgemeinen Klasse, sofern
 nicht ein Sozialversicherungsträger leisten muss.
@@ -291,7 +301,8 @@ inductive Auslandsleistung where
 
 /-- § 60 KOVG: Geldleistungen bleiben unberührt; für eine notwendige Heilbehandlung und für selbst beschaffte Hilfsmittel
 gibt es nur Kostenersatz bis zur Höhe dessen, was der Bund im Inland getragen hätte. `betragCent`: die Geldleistung bzw. die
-eigenen Kosten; `inlandCent`: der Aufwand des Bundes im Inland; `notwendig` zählt nur bei der Heilbehandlung.
+eigenen Kosten; `inlandCent`: der Aufwand des Bundes im Inland; `notwendig` zählt nur bei der Heilbehandlung. Vorausgesetzt
+ist, dass der Anspruch auf die Leistung im Inland besteht.
 @key 10008166/p60/t1 -/
 def auslandCent (l : Auslandsleistung) (notwendig : Wertung) (betragCent inlandCent : Nat) : Option Nat :=
   match l with

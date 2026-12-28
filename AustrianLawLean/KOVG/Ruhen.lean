@@ -45,7 +45,8 @@ Abfrage Justiz, VwGH (je Paragraph) und VfGH (§§ 26, 28, 29) nach der Norm ‚
 ## Nicht modelliert
 
 * § 29 Abs 1 Z 1 Satz 2: „besondere Härte“ ist eine Wertung (Eingabe `haerte`); die Höhe der nachgewiesenen pflegebedingten
-  Aufwendungen ist Eingabe.
+  Aufwendungen und damit die Höhe der Weiterzahlung sind nicht gerechnet.
+* Der Postlauf (§ 33 Abs 3 AVG) ist nicht gerechnet: `antrag` ist der Tag, an dem der Antrag als eingebracht gilt.
 * § 29 Abs 3: Die Aliquotierung im Monat, in dem die Behandlung endet, ist nicht gerechnet.
 * @nicht-modelliert 10008166/p29/abs5: Meldepflicht der Versicherungsträger.
 
@@ -57,7 +58,7 @@ namespace AustrianLawLean.KOVG.Ruhen
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
-/-- § 29 Abs 1 Satz 1 KOVG: Ruht die Pflege- oder Blindenzulage am Tag `tag`? `beginn` und `ende` (letzter Tag, `none`: die
+/-- § 29 Abs 1 Satz 1 KOVG (heutige Fassung, für Tage ab 1. 1. 2003; die Funktion prüft das nicht, siehe `…Am`): Ruht die Pflege- oder Blindenzulage am Tag `tag`? `beginn` und `ende` (letzter Tag, `none`: die
 Behandlung läuft) einer mit voller Verpflegung verbundenen Heilbehandlung.
 @key 10008166/p29/abs1/satz1 -/
 def ruht (beginn : Datum) (ende : Option Datum) (tag : Datum) : Bool :=
@@ -80,13 +81,11 @@ def ruhensBehandlung (l : Heilfuersorge.Leistung) (volleVerpflegung : Bool) : Bo
   volleVerpflegung && (l == .anstaltspflege || l.erweitert)
 
 /-- **Rechtsprechungssatz** (VwGH 99/09/0178, ECLI:AT:VWGH:2000:1999090178.X01): Auch jede erweiterte Heilbehandlung mit voller
-Verpflegung lässt die Zulage ruhen; ambulante ärztliche Hilfe nicht. -/
-theorem vwgh_99_09_0178 (l : Heilfuersorge.Leistung) (h : l.erweitert = true) :
-    ruhensBehandlung l true = true ∧ ruhensBehandlung .aerztlicheHilfe true = false := by
-  refine ⟨?_, by decide⟩
+Verpflegung lässt die Zulage ruhen. -/
+theorem vwgh_99_09_0178 (l : Heilfuersorge.Leistung) (h : l.erweitert = true) : ruhensBehandlung l true = true := by
   simp [ruhensBehandlung, h]
 
-example : ruhensBehandlung .kur true = true := (vwgh_99_09_0178 .kur rfl).1
+example : ruhensBehandlung .kur true = true := vwgh_99_09_0178 .kur rfl
 
 /-- Die Antragsfälle des § 29 Abs 1 Satz 2. -/
 structure Weiterzahlung where
@@ -181,7 +180,7 @@ inductive Antragsfolge where
 
 /-- § 29 Abs 2 Satz 2 KOVG: Wird die Leistung während der Behandlung beantragt, besteht der Anspruch frühestens vom Ersten des
 Monats an, in dem die Behandlung beendet wurde. Die Zusatzrente eines Beschädigten mit unterhaltsberechtigten Angehörigen
-erfasst der Satz nicht. `ende`: der Tag des Endes.
+erfasst der Satz nicht. `ende`: der Tag des Endes. Gilt für die heutige Fassung (seit 1. 1. 2003); die Funktion prüft das nicht.
 @key 10008166/p29/abs2/satz2 -/
 def fruehestensAb (l : Leistung) (angehoerige : Bool) (ende : Datum) : Antragsfolge :=
   if !angehoerige then .ab ⟨ende.jahr, ende.monat, 1⟩
@@ -196,10 +195,12 @@ theorem kovg_antrag_in_behandlung :
   decide
 
 /-- § 29 Abs 3 KOVG: Gebührte Dreißigstel der Pflege- oder Blindenzulage im Monat, in dem die Behandlung beginnt (bis
-einschließlich Aufnahmetag). `none`, wenn das einheitliche 30-Tage-Jahr die Frage nicht beantwortet.
+einschließlich Aufnahmetag). Endet die Behandlung noch im selben Monat, stimmt die Zahl nicht (nicht gerechnet). `none`, wenn
+das einheitliche 30-Tage-Jahr die Frage nicht beantwortet oder die Behandlung vor der heutigen Fassung (1. 1. 2003) begann.
 @key 10008166/p29/abs3 -/
 def dreissigstelImBeginnmonat (beginn : Datum) : Option Nat :=
-  if beginn.tag = Datum.tageImMonat beginn.jahr beginn.monat then some 30
+  if Datum.lt beginn (Fassungen.seit .p29) then none
+  else if beginn.tag = Datum.tageImMonat beginn.jahr beginn.monat then some 30
   else if beginn.tag < 30 then some beginn.tag
   else none
 
@@ -210,12 +211,14 @@ theorem kovg_aliquot_dreissig :
     dreissigstelImBeginnmonat ⟨2026, 3, 30⟩ = none ∧ dreissigstelImBeginnmonat ⟨2026, 3, 29⟩ = some 29 := by decide
 
 /-- § 29 Abs 4 KOVG: Ein Bescheid über das Ruhen wird nur erlassen, wenn er binnen drei Monaten nach Wegfall des
-Ruhensgrundes beantragt wird. Fällt das Ende auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag offen; `none`,
+Ruhensgrundes beantragt wird. Ein Antrag vor dem Wegfall ist nicht „nach Wegfall“; ob er genügt, sagt der Text nicht
+(`offen`). `none` auch für einen Wegfall vor der heutigen Fassung (1. 1. 2003). Fällt das Ende auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag offen; `none`,
 wenn die Frist die Unterbrechung 2020 berührt.
 @key 10008166/p29/abs4 -/
 def bescheidAufAntrag (wegfall antrag : Datum) : Option Wertung :=
   let letzter := Datum.plusMonate wegfall 3
-  if Frist.beruehrt2020 wegfall letzter then none
+  if Datum.lt wegfall (Fassungen.seit .p29) || Frist.beruehrt2020 wegfall letzter then none
+  else if Datum.lt antrag wegfall then some .offen
   else if Datum.le antrag letzter then some .ja
   else if Datum.le antrag (fristendeAvg33 letzter) then some .offen
   else some .nein
@@ -224,7 +227,8 @@ def bescheidAufAntrag (wegfall antrag : Datum) : Option Wertung :=
 ist offen. -/
 theorem kovg_bescheid_drei_monate :
     bescheidAufAntrag ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .ja ∧ bescheidAufAntrag ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .nein ∧
-    bescheidAufAntrag ⟨2026, 2, 10⟩ ⟨2026, 5, 11⟩ = some .offen ∧ bescheidAufAntrag ⟨2026, 2, 10⟩ ⟨2026, 5, 12⟩ = some .nein := by
+    bescheidAufAntrag ⟨2026, 2, 10⟩ ⟨2026, 5, 11⟩ = some .offen ∧ bescheidAufAntrag ⟨2026, 2, 10⟩ ⟨2026, 5, 12⟩ = some .nein ∧
+    bescheidAufAntrag ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .offen ∧ bescheidAufAntrag ⟨2002, 3, 10⟩ ⟨2002, 4, 1⟩ = none := by
   decide +kernel
 
 /-- § 29 Abs 6 KOVG: Zu viel Angewiesenes wird auf künftige Versorgungsleistungen angerechnet.
@@ -245,9 +249,11 @@ example : (nachAnrechnung 100000 30000).1 + 30000 = 100000 + (nachAnrechnung 100
 def weiterAm (stichtag : Grundlagen.Datum) (w : Weiterzahlung) (monat : Nat) : Option Wertung :=
   Fassungen.gilt .p29 stichtag (weiter w monat)
 
-/-- § 29 Abs 2: `eingestellt` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung. -/
+/-- § 29 Abs 2: `eingestellt` zum Stichtag (Tag, für den gefragt wird): `none`, wenn der Stichtag oder der gefragte Monat vor
+der heutigen Fassung liegt. -/
 def eingestelltAm (stichtag : Grundlagen.Datum) (l : Leistung) (angehoerige : Bool) (beginn : Datum) (ende : Option Datum) (jahr monat : Nat) : Option Bool :=
-  Fassungen.gilt .p29 stichtag (eingestellt l angehoerige beginn ende jahr monat)
+  if Datum.lt ⟨jahr, monat, 1⟩ (Fassungen.seit .p29) then none
+  else Fassungen.gilt .p29 stichtag (eingestellt l angehoerige beginn ende jahr monat)
 
 example : eingestelltAm ⟨2002, 12, 31⟩ .zusatzrente false ⟨2002, 1, 10⟩ none 2002 12 = none := by decide
 

@@ -42,6 +42,7 @@ Abfrage Justiz, VwGH (je Paragraph) und VfGH (§§ 26, 28, 29) nach der Norm ‚
 * @nicht-modelliert 10008166/p49/abs1/satz6: Kosten der Beförderung notwendiger Hilfsmittel, in gleicher Weise zu ersetzen.
 * @nicht-modelliert 10008166/p49/abs2: Mehraufwand und Zeitversäumnis wie für Zeugen nach dem Gebührenanspruchsgesetz 1975.
 * @nicht-modelliert 10008166/p32/abs3: Verordnung über Art, Umfang, Gebrauchsdauer und Höhe (nicht gelesen).
+* § 49 Abs 1: welcher Anlass die Reise ersatzfähig macht, ist vorausgesetzt.
 * § 32 Abs 2 Satz 2: Ausführung nach dem Stand der Technik und Eigentumsvorbehalt („kann“).
 
 Keine Rechtsauskunft. Siehe README.
@@ -104,7 +105,8 @@ theorem kovg_selbstbeschafft (k b : Nat) : selbstbeschafftCent k b ≤ b ∧ sel
 
 example : selbstbeschafftCent 90000 60000 ≤ 60000 := (kovg_selbstbeschafft _ _).1
 
-/-- § 32 Abs 2 Satz 2 KOVG nach VwGH 2002/09/0077: Besteht Anspruch auf eine gewünschte, bestimmte Ausführung eines
+/-- § 32 Abs 2 Satz 2 KOVG nach VwGH 2002/09/0077 (ergangen zu einem elektronischen Kniegelenk; die Anwendung auf andere
+Hilfsmittel ist eine Analogie): Besteht Anspruch auf eine gewünschte, bestimmte Ausführung eines
 Hilfsmittels? Ohne tatsächliche Verbesserung gegenüber der bisherigen Versorgung nein; mit ihr ist es noch nicht entschieden. -/
 def wunschausfuehrung (verbessert : Wertung) : Wertung :=
   match verbessert with
@@ -118,7 +120,9 @@ theorem vwgh_2002_09_0077 (w : Wertung) : wunschausfuehrung .nein = .nein ∧ wu
 
 example : wunschausfuehrung .ja ≠ .ja := (vwgh_2002_09_0077 .ja).2
 
-/-! ## Reisekosten (§ 49) -/
+/-! ## Reisekosten (§ 49)
+
+Alle Funktionen setzen voraus, dass eine Reise vorliegt, für die § 49 Abs 1 Kosten zu ersetzen sind; das prüfen sie nicht. -/
 
 /-- § 49 Abs 1 Satz 1: 1. Klasse bei offensichtlicher Gebrechlichkeit oder schwerem Leiden, sonst 2. Klasse.
 @key 10008166/p49/abs1/satz1 -/

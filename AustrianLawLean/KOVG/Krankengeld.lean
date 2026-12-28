@@ -64,7 +64,8 @@ structure Fall where
   euRenteCent : Nat
 
 /-- § 28 Abs 1 KOVG: Besteht Anspruch auf Krankengeld? Die Einkommensgrenze des Satzes 3 schließt erst aus, wenn das
-Einkommen sie „übersteigt“.
+Einkommen sie „übersteigt“. Vorausgesetzt ist, dass ein Anspruch auf Heilfürsorge nach dem KOVG besteht und dass er nicht nach
+§ 26 Abs 1 letzter Satz ruht, weil die gesetzliche Krankenversicherung leistet; beides prüft die Funktion nicht.
 @key 10008166/p28/abs1 -/
 def anspruch (f : Fall) : Wertung :=
   if decide (f.euRenteCent < f.einkommenWaehrendCent) then .nein

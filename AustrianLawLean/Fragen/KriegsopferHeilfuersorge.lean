@@ -28,7 +28,9 @@ von der Kasse bekommen. Beginnt die Dauer bei einer neuen Erkrankung aus derselb
 **Antwort:** Nein. Nach dem österreichischen Kriegsopferversorgungsgesetz sind die 26 Wochen dann für diese Dienstbeschädigung
 verbraucht. Solange Ihnen nach den Kassenvorschriften ein Anspruch zusteht,
 muss die Kasse trotzdem weiterleisten, gegen Ersatz ihrer Aufwendungen. -/
-theorem frage_kovg_26_wochen : Fassungen.gilt .p26 ⟨2026, 3, 1⟩ (Heilfuersorge.kvTage 182 10) = some 0 := by decide
+theorem frage_kovg_26_wochen :
+    Fassungen.gilt .p26 ⟨2026, 3, 1⟩ (Heilfuersorge.kvTage 182 10) = some 0 ∧
+    Fassungen.gilt .p26 ⟨2026, 3, 1⟩ (Heilfuersorge.kvTageGesamt 182 10 30) = some 10 := by decide
 
 /-- **Frage:** Sie haben während einer Krankheit außer der Beschädigtenrente ein Einkommen, das genau so hoch ist wie Grund- und
 Zusatzrente eines Erwerbsunfähigen samt Familienzulagen. Entfällt dadurch das Krankengeld?
