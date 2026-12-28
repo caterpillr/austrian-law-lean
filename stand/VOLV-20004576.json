@@ -1,0 +1,101 @@
+{
+  "gesetzesnummer": "20004576",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40075155",
+      "hash": "sha256:f99d9dff244b9e7042e4e847c04a255db130ca3cbce5eaef33fbc57bff10e285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean",
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40110592",
+      "hash": "sha256:3148a5b12d593a09266e162e432c0008e37f92f8117751b33c4a48359059913e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean",
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40075157",
+      "hash": "sha256:c6e71efcf93f73d19c6046f7de634639bd70ac990c165ea147e34a60670abf36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40075160",
+      "hash": "sha256:64b17e6ff6013d28b9d0701ee237c1b20ef86dd0acc74c646bc1b820c739129c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40075161",
+      "hash": "sha256:89367b5045bfe62b66ac3d584b38bcdc5cfcfda8385e762d5b14ef4c77b87cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40075166",
+      "hash": "sha256:c8c738bf483dc56e16325a58f51e9a688d6823c3552f3c5f6c717ac69431da91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "VOLV",
+      "gesetzesnummer": "20004576",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40110594",
+      "hash": "sha256:482a4b0fd2ad128a9804e1e7138929da34d66e2b92e17ab832d9981dc6be6133",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    }
+  ]
+}

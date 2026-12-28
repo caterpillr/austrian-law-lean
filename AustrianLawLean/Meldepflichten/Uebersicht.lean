@@ -30,6 +30,7 @@ import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
+import AustrianLawLean.ASchG.Fachkenntnisse
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -299,6 +300,10 @@ theorem arbeit_keime_zwischenfall :
 /-- Neue Meldung nach wesentlichen Änderungen bei Keimen (ASchG § 42 Abs 6) und bei deutlich mehr Asbeststaub (Grenzwerteverordnung § 22 Abs 2). -/
 theorem arbeit_stoffe_neu_melden :
     ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .nein = .nein ∧ ASchG.ArbeitsstoffeErsetzen.asbestNeuMelden .ja .ja = .ja := by decide
+
+/-- Umstände, die zum Entzug eines Nachweises führen könnten, etwa des Staplerscheins (ASchG § 63 Abs 5). Eine Frist nennt das Gesetz nicht. -/
+theorem arbeit_nachweis_entzug :
+    ASchG.Fachkenntnisse.melden true .ja = .ja ∧ ASchG.Fachkenntnisse.melden true .nein = .nein ∧ ASchG.Fachkenntnisse.melden false .ja = .nein := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

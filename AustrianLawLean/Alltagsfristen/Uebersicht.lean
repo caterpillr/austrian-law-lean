@@ -102,6 +102,8 @@ import AustrianLawLean.ASchG.Arbeitsraeume
 import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.ASchG.ArbeitsmittelPruefung
 import AustrianLawLean.ASchG.Grenzwerte
+import AustrianLawLean.ASchG.Bildschirmarbeit
+import AustrianLawLean.ASchG.Schutzausruestung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
@@ -333,6 +335,8 @@ inductive Zeile
   | arbeitsmittelPruefen
   | elektrogeraetePruefen
   | grenzwertKontrollmessung
+  | augenuntersuchungAnbieten
+  | schutzausruestungUnterweisen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -500,6 +504,8 @@ def dauer : Zeile → Dauer
   | .arbeitsmittelPruefen => .monate 15
   | .elektrogeraetePruefen => .jahre 5
   | .grenzwertKontrollmessung => .monate 15
+  | .augenuntersuchungAnbieten => .jahre 3
+  | .schutzausruestungUnterweisen => .jahre 1
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -615,6 +621,8 @@ inductive Beginn
   | erteilungBewilligung
   | letztePruefung
   | letzteMessung
+  | letzteUntersuchung
+  | letzteUnterweisung
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -774,6 +782,8 @@ def beginn : Zeile → Beginn
   | .arbeitsmittelPruefen => .letztePruefung
   | .elektrogeraetePruefen => .letztePruefung
   | .grenzwertKontrollmessung => .letzteMessung
+  | .augenuntersuchungAnbieten => .letzteUntersuchung
+  | .schutzausruestungUnterweisen => .letzteUnterweisung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -827,7 +837,7 @@ def frei : Zeile → Frei
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1221,6 +1231,17 @@ theorem wirkt_elektrogeraetePruefen :
 theorem wirkt_grenzwertKontrollmessung :
     ASchG.Grenzwerte.nachMessung false 15 20 = .jaehrlich ∧
     ASchG.Grenzwerte.kontrollmessungBis ⟨2027, 1, 11⟩ = (dauer .grenzwertKontrollmessung).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Augenuntersuchung bei Bildschirmarbeit: wieder nach drei Jahren, am Tag davor noch nicht (§ 11 Abs 1 der Bildschirmarbeitsverordnung). -/
+theorem wirkt_augenuntersuchungAnbieten :
+    ASchG.Bildschirmarbeit.augenuntersuchung true (.regelmaessig ⟨2027, 1, 11⟩ ((dauer .augenuntersuchungAnbieten).ab ⟨2027, 1, 11⟩)) = .ja ∧
+    ASchG.Bildschirmarbeit.augenuntersuchung true (.regelmaessig ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .augenuntersuchungAnbieten).ab ⟨2027, 1, 11⟩).toTag - 1))) = .nein := by
+  decide +kernel
+
+/-- Unterweisung zur Schutzausrüstung: zwölf Monate, wenn der Betrieb nichts anderes festgelegt hat (§ 7 Abs 1 der Verordnung Persönliche Schutzausrüstung). -/
+theorem wirkt_schutzausruestungUnterweisen :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.unterweisungMonate true none) = (dauer .schutzausruestungUnterweisen).ab ⟨2027, 1, 11⟩ := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

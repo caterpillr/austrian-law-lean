@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20008821",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "PSA-V",
+      "gesetzesnummer": "20008821",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40161915",
+      "hash": "sha256:c1eb52de1f617fc796e78f20e13f63a11e74b9ca31b7de4657061b90371106cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "PSA-V",
+      "gesetzesnummer": "20008821",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40161916",
+      "hash": "sha256:bb73419e1ef02b28f2fbef638bd84551161ff09794fcd4ba420b2eeb13e7dad0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "PSA-V",
+      "gesetzesnummer": "20008821",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40161920",
+      "hash": "sha256:3d21f1f38d738e893928bba032a88fc2c2fbd511ff7d154e21257979a996b052",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "PSA-V",
+      "gesetzesnummer": "20008821",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40161927",
+      "hash": "sha256:3b95b48c3ba8d38370eedde4a7e7f6bed9bc26036c619f8a64a85debcf735e43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    }
+  ]
+}

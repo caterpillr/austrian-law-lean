@@ -1,0 +1,138 @@
+{
+  "gesetzesnummer": "10009034",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274800",
+      "hash": "sha256:4ec89f5061b02cc6ae3e371cbc944df7d348993d4064bb313786d1bbbb7fd0c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40161230",
+      "hash": "sha256:54c7cf81448485da76c9d5df97806255ad14d31de29d795d178dc5a77c33965d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40035721",
+      "hash": "sha256:14867b445ecfb0d79639b11d58b7dc21c10e0ecd40bef54c7846e778aac370ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean",
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40266597",
+      "hash": "sha256:dd4e90fd6c9bba8065b648d05e044948f3b970abc3765d34f10f5a7bdd1b2bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40161232",
+      "hash": "sha256:dfafa24aa747035b7cf530ceb3a39c1c516fc2b2289bccfcdd9b1af2c7eb6f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean",
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40274797",
+      "hash": "sha256:710b63895505bd2fb29b27b38310660b8b0842170a6673424cd0e894430b1735",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean",
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40266599",
+      "hash": "sha256:403f7c5938e0c118eb186d343868e102f6f5a0bec3f381942f1697e9f7935a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40161235",
+      "hash": "sha256:311796748a1791f17ad833f3d9877718fb0ae092b3d145c1331ce10302e0c879",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40090966",
+      "hash": "sha256:8c83a43ee916dff271524e1a25604f5e476f555e09373da33a716bdf17d0c7ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "VGÜ",
+      "gesetzesnummer": "10009034",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274799",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    }
+  ]
+}
