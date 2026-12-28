@@ -54,7 +54,9 @@ Wien vier Entscheidungen; Norm „KindergartenG Wien 2019 §11“ beim VwGH ohne
 * **LVwG Wien 21. 9. 2020, VGW-122/008/403/2020** (ECLI:AT:LVWGWI:2020:VGW.122.008.403.2020): Bei Z 2 hat die Behörde eine
   angemessene Frist zur Mängelbehebung zu setzen; eine Frist von rund eineinhalb Jahren für eine fehlende Leitung war angemessen.
   Der Widerrufsgrund der Z 4 lag nicht vor, weil die beanstandeten Auflagen inzwischen erfüllt wurden: `Grund.auflagenVerstoss`
-  meint deshalb einen Verstoß, der im Zeitpunkt der Entscheidung noch besteht (**Lesart** dieser einen Entscheidung).
+  meint deshalb einen Verstoß, der im Zeitpunkt der Entscheidung noch besteht (**Lesart** dieser einen Entscheidung). Die
+  Aussage zu Z 4 steht dort nur der Vollständigkeit halber; die Revision wurde zurückgewiesen (VwGH 5. 11. 2020,
+  Ra 2020/10/0146, laut Anmerkung im RIS; nicht gelesen).
 * **VwGH 11. 11. 2022, Ro 2020/10/0036** und **5. 11. 2020, Ra 2020/10/0060** betreffen den Widerruf nach § 11, heben aber wegen
   des Verfahrens auf (Berichtigung des mündlich verkündeten Erkenntnisses); auf welchen Zeitpunkt ein Widerrufsgrund zu beurteilen
   ist, entscheiden sie nicht.
@@ -70,14 +72,17 @@ Wien vier Entscheidungen; Norm „KindergartenG Wien 2019 §11“ beim VwGH ohne
 
 ## Nicht modelliert
 
+Der Anspruch auf Darlegung der Konzepte und Namen und die Information der Erziehungsberechtigten (§ 4 Abs 1 und 6).
 Die Sonderauskünfte (§ 10a), die Datenverarbeitung (§ 12a), die Kontrolle der Förderungen (§ 12 Abs 3), die Dokumentation des
 Überprüfungsergebnisses (§ 12 Abs 1 letzter Satz), die Verwaltungsübertretungen (`WrKGG.Betrieb`) und der Elternabend auf Verlangen
 (§ 4 Abs 4, `WrKGG.Betrieb`).
 
+Projekte mit Abweichungen (§ 3 Abs 1b WKGG) sind nicht berücksichtigt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 1 bis 3 und 5, 11, 12 Abs 1 und 2 WKGG | `auflagenverstoss_ohne_frist`, `stillstand_grenze`, `aufschiebende_wirkung_gdw`, `aufsicht_organ_gdw`
+-- Modultabelle: §§ 4 Abs 2, 3 und 5, 11, 12 Abs 1 und 2 WKGG | `auflagenverstoss_ohne_frist`, `stillstand_grenze`, `aufschiebende_wirkung_gdw`, `aufsicht_organ_gdw`
 
 namespace AustrianLawLean.WrKGG.Aufsicht
 
@@ -88,6 +93,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Stand der Behebung eines Mangels mit Frist oder Behebungspflicht. -/
 inductive Behebung where
+  /-- Sofort (Z 1) bzw. innerhalb der gesetzten Frist (Z 2, 3) behoben; verspätete Behebung zählt als `unterblieben`
+      (**Lesart**, gestützt auf VGW-122/008/403/2020). -/
   | behoben
   /-- Die vom Magistrat gesetzte Frist läuft noch. -/
   | fristLaeuft
@@ -101,11 +108,11 @@ inductive Grund where
   | gefahr (sofortBehoben : Bool)
   /-- Z 2: gesetzliche oder verordnete Voraussetzungen fehlen. -/
   | voraussetzungen (stand : Behebung)
-  /-- Z 3: Bildungsarbeit entspricht nicht den §§ 1, 1a und 2. -/
+  /-- Z 3: Bildungsarbeit entspricht nicht den §§ 1, 1a und 2 (vor 10. Dezember 2022 ohne § 1a). -/
   | paedagogik (stand : Behebung)
   /-- Z 4: Verstoß gegen Auflagen, Bedingungen oder Befristungen, der im Zeitpunkt der Entscheidung besteht (siehe Kopf). -/
   | auflagenVerstoss
-  /-- Z 5: nicht betrieben vom `seit` bis `bis`. -/
+  /-- Z 5: nicht betrieben ab dem Tag `seit`; `bis_` ist der erste Tag, an dem wieder betrieben wird (bzw. der Tag der Frage). -/
   | stillstand (seit bis_ : Datum)
   /-- Z 6: Insolvenzverfahren eröffnet oder mangels kostendeckenden Vermögens nicht eröffnet. -/
   | insolvenz (eroeffnet oderMangelsMasseNichtEroeffnet : Bool)
@@ -120,12 +127,11 @@ inductive Folge where
   | keinGrund
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1 Z 5: „länger als sechs Monate nicht betrieben“: der letzte Tag des Stillstands liegt nach dem Tag, der sechs
-    Monate nach seinem Beginn kommt (**Lesart** der Monatszählung, `Datum.plusMonate`). -/
+/-- § 11 Abs 1 Z 5: „länger als sechs Monate nicht betrieben“: der erste Tag des Wiederbetriebs liegt nach dem Tag, der sechs
+    Monate nach dem ersten Tag des Stillstands kommt (**Lesart** der Monatszählung, `Datum.plusMonate`). -/
 def laengerAlsSechsMonate (seit bis_ : Datum) : Bool := Datum.lt (Datum.plusMonate seit 6) bis_
 
-/-- § 11 Abs 1: die Folge eines Grundes.
-    @key 20000263/p11/abs1 -/
+/-- § 11 Abs 1: die Folge eines Grundes. -/
 def widerruf : Grund → Folge
   | .gefahr sofort => if sofort then .keinGrund else .widerruf
   | .voraussetzungen s | .paedagogik s =>
@@ -153,7 +159,7 @@ theorem auflagenverstoss_ohne_frist :
     widerruf (.gefahr true) = .keinGrund ∧ widerruf (.gefahr false) = .widerruf ∧
     widerruf (.insolvenz false true) = .widerruf ∧ widerruf (.insolvenz false false) = .keinGrund := by decide
 
-/-- **Satz (sechs Monate):** Vom 1. Februar bis 1. August sind es sechs Monate (kein Widerrufsgrund), bis 2. August mehr. -/
+/-- **Satz (sechs Monate):** Still ab 1. Februar und am 1. August wieder in Betrieb sind es sechs Monate (kein Widerrufsgrund), erst am 2. August mehr. -/
 theorem stillstand_grenze :
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 1⟩) = .keinGrund ∧
     widerruf (.stillstand ⟨2027, 2, 1⟩ ⟨2027, 8, 2⟩) = .widerruf := by decide
@@ -177,8 +183,7 @@ def ohneAufschiebendeWirkung : Grund → Bool
   | _ => false
 
 /-- § 11 Abs 2 für den Bescheid: ohne aufschiebende Wirkung, wenn er auf Z 1 oder Z 6 gestützt ist. Ein nicht erfüllter Grund
-    trägt den Widerruf nicht.
-    @key 20000263/p11/abs2 -/
+    trägt den Widerruf nicht. -/
 def beschwerdeOhneWirkung (gruende : List Grund) : Bool :=
   gruende.any (fun g => widerruf g == .widerruf && ohneAufschiebendeWirkung g)
 
@@ -212,8 +217,7 @@ inductive Ueberschreitung where
 
 /-- § 11 Abs 3: Von der Höchstzahl kann vorübergehend abgesehen werden, wenn nach einem Widerruf (Abs 1) die Überschreitung zur
     Sicherstellung der weiteren Betreuung notwendig ist und die Bildungsarbeit den §§ 1, 1a und 2 entspricht. Ohne Widerruf gilt die
-    Höchstzahl.
-    @key 20000263/p11/abs3 -/
+    Höchstzahl. -/
 def ueberschreitung (nachWiderruf : Bool) (notwendig paedagogikGewahrt : Wertung) : Ueberschreitung :=
   if !nachWiderruf then .unzulaessig
   else match notwendig, paedagogikGewahrt with
@@ -233,8 +237,7 @@ example : ueberschreitung true .ja .ja = .vorübergehendZulaessig ∧ ueberschre
 /-! ## Aufsicht (§ 12) -/
 
 /-- § 12 Abs 2: „Aufsichtsorgane müssen die fachlichen Voraussetzungen nach § 3 Abs. 2 Z 1 erfüllen und als Leitung in einem
-    Kindergarten tätig gewesen sein.“
-    @key 20000263/p12/abs2 -/
+    Kindergarten tätig gewesen sein.“ -/
 def aufsichtsorganGeeignet (fachlicheVoraussetzungen warLeitung : Bool) : Bool := fachlicheVoraussetzungen && warLeitung
 
 /-- **Satz:** Beide Voraussetzungen zusammen. -/
@@ -243,8 +246,7 @@ theorem aufsicht_organ_gdw (f l : Bool) : aufsichtsorganGeeignet f l = true ↔ 
 
 /-- § 12 Abs 1 Satz 2: „mindestens aber einmal jährlich“. Ob „jährlich“ das Kalenderjahr oder zwölf Monate meint, sagt der Text
     nicht; das Modell prüft beide Lesarten und antwortet nur, wo sie übereinstimmen. `letzte` ist die letzte Überprüfung,
-    `stichtag` der Tag der Frage.
-    @key 20000263/p12/abs1/satz2 -/
+    `stichtag` der Tag der Frage. -/
 def ueberpruefungUeberfaellig (letzte stichtag : Datum) : Option Wertung :=
   let kalenderjahr : Bool := decide (letzte.jahr + 1 < stichtag.jahr)
   let zwoelfMonate : Bool := Datum.lt (Datum.plusMonate letzte 12) stichtag
@@ -260,7 +262,7 @@ theorem ueberpruefung_grenzen :
     ueberpruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = some .ja ∧
     ueberpruefungUeberfaellig ⟨2021, 1, 1⟩ ⟨2023, 7, 13⟩ = none := by decide
 
-/-! ## Zusammenarbeit mit den Erziehungsberechtigten (§ 4 Abs 1 bis 3 und 5) -/
+/-! ## Zusammenarbeit mit den Erziehungsberechtigten (§ 4 Abs 2, 3 und 5) -/
 
 /-- § 4 Abs 2: Das Kindergartenjahr „vom 1. September bis zum 31. August des Folgejahres“, benannt nach dem Jahr seines
     Beginns. -/
@@ -271,13 +273,11 @@ theorem kindergartenjahr_grenze :
     kindergartenjahr ⟨2027, 8, 31⟩ = 2026 ∧ kindergartenjahr ⟨2027, 9, 1⟩ = 2027 ∧ kindergartenjahr ⟨2028, 1, 15⟩ = 2027 := by
   decide
 
-/-- § 4 Abs 2: Im Kindergartenjahr hat mindestens ein Elternabend stattgefunden.
-    @key 20000263/p4/abs2 -/
+/-- § 4 Abs 2: Im Kindergartenjahr hat mindestens ein Elternabend stattgefunden. -/
 def elternabendImJahr (jahr : Nat) (abende : List Datum) : Bool := abende.any (fun t => kindergartenjahr t == jahr)
 
 /-- § 4 Abs 3 Satz 2: Im Kindergartenjahr ist mindestens ein Gespräch mit dem pädagogischen Fachpersonal anzubieten. Maßgeblich
-    ist das Angebot, nicht die Teilnahme.
-    @key 20000263/p4/abs3 -/
+    ist das Angebot, nicht die Teilnahme. -/
 def gespraechAngeboten (jahr : Nat) (angebote : List Datum) : Bool := angebote.any (fun t => kindergartenjahr t == jahr)
 
 /-- **Satz:** Ein Abend am 31. August zählt für das alte Jahr, nicht für das neue. -/
@@ -292,8 +292,7 @@ inductive Stelle where
   | traeger
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 5 Satz 2: Ging das Vorbringen nicht bei der Leitung ein, ist sie unverzüglich zu verständigen.
-    @key 20000263/p4/abs5 -/
+/-- § 4 Abs 5 Satz 2: Ging das Vorbringen nicht bei der Leitung ein, ist sie unverzüglich zu verständigen. -/
 def leitungZuVerstaendigen (s : Stelle) : Bool := s != .leitung
 
 /-- **Satz:** Nur beim Vorbringen an die Leitung selbst entfällt die Verständigung. -/
