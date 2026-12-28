@@ -46,7 +46,7 @@ Die Normsuche im RIS (`KflG 1999 §32b`, `§39` bis `§42`; VwGH, 28. 12. 2026) 
 
 * **40 Fahrzeuge reichen noch nicht (`leiter_ab_41_fahrzeugen`):** Ohne Anordnung ist ein Leiter des Betriebsdienstes erst bei mehr als 40 regelmäßig verwendeten Fahrzeugen zu bestellen.
 * **§ 47 Abs 8 nennt nur Lenker und Verkehrsleiter (`haftung_nur_lenker_und_verkehrsleiter`):** Über andere Personen sagt Abs 8 nichts; eine Haftung aus anderen Vorschriften (etwa § 9 Abs 7 VStG) ist nicht geprüft.
-* **Ein Taxi ist nur ausnahmsweise Linienfahrzeug (`taxi_nur_mit_bewilligung`).**
+* **Ein Taxi ohne besondere Bewilligung ist nie Linienfahrzeug (`taxi_nur_mit_bewilligung`).**
 
 ## Spannungen
 
