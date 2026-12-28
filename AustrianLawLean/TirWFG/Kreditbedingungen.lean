@@ -93,8 +93,8 @@ def fassung31 : Datum := ⟨2012, 7, 1⟩
 def fassung32 : Datum := ⟨2017, 10, 1⟩
 
 /-- `some x` ab dem Beginn der Fassung, davor `none`. -/
-def ab {α : Type} (beginn heute : Datum) (x : α) : Option α :=
-  if Datum.lt heute beginn then none else some x
+def ab {α : Type} (beginn stichtag : Datum) (x : α) : Option α :=
+  if Datum.lt stichtag beginn then none else some x
 
 /-! ## § 6: Errichtung, Ersterwerb, Sanierung -/
 
@@ -110,8 +110,8 @@ structure Neubau where
 /-- § 6 Abs 1: Sind die Bedingungen der lit a bis c erfüllt? lit a gilt nur bei verdichteter Bauweise, lit c nur bei mehr als zwei Wohnungen
     oder Gesamtanlagen.
     @key 20000205/p6/abs1 -/
-def neubauBedingungen (heute : Datum) (n : Neubau) : Option Wertung :=
-  ab fassung6 heute <|
+def neubauBedingungen (stichtag : Datum) (n : Neubau) : Option Wertung :=
+  ab fassung6 stichtag <|
     Wertung.und (if n.verdichtet then n.preisAngemessen else .ja)
       (Wertung.und n.gestaltungZeitgemaess (if n.mehrAlsZweiOderGesamtanlage then n.architekturQualitaetsvoll else .ja))
 
@@ -144,8 +144,8 @@ def heizungErfuellt (s : Sanierung) : Bool :=
 
 /-- § 6 Abs 3: Sind die Bedingungen der lit a bis e erfüllt?
     @key 20000205/p6/abs3 -/
-def sanierungBedingungen (heute : Datum) (s : Sanierung) : Option Wertung :=
-  ab fassung6 heute <|
+def sanierungBedingungen (stichtag : Datum) (s : Sanierung) : Option Wertung :=
+  ab fassung6 stichtag <|
     Wertung.und (Wertung.ofBool (alterErfuellt s && heizungErfuellt s))
       (Wertung.und s.kostenAngemessen
         (Wertung.und s.wirtschaftlichVertretbar
@@ -197,8 +197,8 @@ def z5 (k : Kredit) : Bool := !k.errichtungEigentumswohnungen || k.pfandaufteilu
     lit b nicht, ob er unter lit c fällt, hängt von seinem Sollzins ab; dann als `sonstig` angeben) und beim zinsenlosen Kredit, der die
     Z 2 bis 4 nicht alle erfüllt (ob sie ohne Zinsen gelten, ist offen).
     @key 20000205/p6/abs5 -/
-def kreditZulaessig (heute : Datum) (k : Kredit) : Option Bool :=
-  if Datum.lt heute fassung6 then none
+def kreditZulaessig (stichtag : Datum) (k : Kredit) : Option Bool :=
+  if Datum.lt stichtag fassung6 then none
   else if !z5 k then some false
   else
     match k.art with
@@ -210,7 +210,7 @@ def kreditZulaessig (heute : Datum) (k : Kredit) : Option Bool :=
 
 /-- § 6 Abs 4: Ohne gesicherte Finanzierung darf nicht gefördert werden.
     @key 20000205/p6/abs4 -/
-def abs4Erfuellt (heute : Datum) (finanzierungGesichert : Bool) : Option Bool := ab fassung6 heute finanzierungGesichert
+def abs4Erfuellt (stichtag : Datum) (finanzierungGesichert : Bool) : Option Bool := ab fassung6 stichtag finanzierungGesichert
 
 /-! ## § 23 Abs 3 und 4: Teilkündigung und Zins nach der Kündigung -/
 
@@ -222,8 +222,8 @@ def teilbetrag (kreditCent anteil gesamt : Nat) : Option Rat :=
 
 /-- § 23 Abs 4: Höchster Zinssatz, den das Land ab dem Eintritt des Kündigungsgrundes verlangen kann (Tausendstel-Prozent).
     @key 20000205/p23/abs4 -/
-def zinsNachKuendigungHoechstens (heute : Datum) (euriborTausendstel : Int) : Option Int :=
-  ab ⟨2021, 1, 1⟩ heute (hoechstsatz euriborTausendstel)
+def zinsNachKuendigungHoechstens (stichtag : Datum) (euriborTausendstel : Int) : Option Int :=
+  ab ⟨2021, 1, 1⟩ stichtag (hoechstsatz euriborTausendstel)
 
 /-- § 6 Abs 5 lit c Z 4 (sinngemäß nach § 23 Abs 4): Ist der Tag ein Anpassungstermin? -/
 def anpassungstermin (d : Datum) : Bool :=
@@ -233,23 +233,23 @@ def anpassungstermin (d : Datum) : Bool :=
 
 /-- § 31 Abs 1: Ist eine Stundung, Ratenzahlung oder ein Erlass von Verzugszinsen nach einem der zwei Zwecke gedeckt?
     @key 20000205/p31/abs1 -/
-def erleichterungGedeckt (heute : Datum) (sozialeHaerte ausserordentlicheBelastung : Wertung) : Option Wertung :=
-  ab fassung31 heute (Wertung.oder sozialeHaerte ausserordentlicheBelastung)
+def erleichterungGedeckt (stichtag : Datum) (sozialeHaerte ausserordentlicheBelastung : Wertung) : Option Wertung :=
+  ab fassung31 stichtag (Wertung.oder sozialeHaerte ausserordentlicheBelastung)
 
 /-- Die Grenzen der Verordnung nach § 32 Abs 1 (Förderungskredit: `false`) und Abs 2 (Eigenmittelersatzdarlehen: `true`). Zinssatz in
     Tausendstel-Prozent, Laufzeiten in Monaten.
     @key 20000205/p32/abs1
     @key 20000205/p32/abs2 -/
-def neufestlegungInGrenzen (heute : Datum) (eigenmittelersatz : Bool) (alteLaufzeit neueLaufzeit : Nat) (zinsTausendstel : Int) :
+def neufestlegungInGrenzen (stichtag : Datum) (eigenmittelersatz : Bool) (alteLaufzeit neueLaufzeit : Nat) (zinsTausendstel : Int) :
     Option Bool :=
   let mindest := if eigenmittelersatz then 120 else 240
-  ab fassung32 heute
+  ab fassung32 stichtag
     (!(decide (neueLaufzeit < alteLaufzeit) && decide (neueLaufzeit < mindest)) && decide (zinsTausendstel ≤ 6000))
 
 /-- § 32 Abs 3: Der neue Annuitätenzuschuss unterschreitet die Hälfte des ursprünglichen nicht.
     @key 20000205/p32/abs3 -/
-def zuschussNeuInGrenzen (heute : Datum) (urspruenglichCent neuCent : Nat) : Option Bool :=
-  ab fassung32 heute (decide (urspruenglichCent ≤ 2 * neuCent))
+def zuschussNeuInGrenzen (stichtag : Datum) (urspruenglichCent neuCent : Nat) : Option Bool :=
+  ab fassung32 stichtag (decide (urspruenglichCent ≤ 2 * neuCent))
 
 /-! ## Beispiele und Sätze -/
 

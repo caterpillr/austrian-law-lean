@@ -98,14 +98,14 @@ def gleichauf (n : Nat) (mandate sitze : Nat → Nat) : Bool :=
     Mandate im Landtag der Parteien 0 bis n-1; `vorsitz` ist die Partei des Vorsitzenden, dessen Sitz angerechnet wird.
     @key 20000205/p37/abs2
     @key 20000205/p40/abs2 -/
-def vorschlagsrechte (tag : Datum) (g : Gremium) (mandate : List Nat) (vorsitz : Nat) : Option (List Nat) :=
+def vorschlagsrechte (stichtag : Datum) (g : Gremium) (mandate : List Nat) (vorsitz : Nat) : Option (List Nat) :=
   match gesamtzahl g with
   | none => none
   | some k =>
     let n := mandate.length
     let m := fun i => mandate.getD i 0
     let s := AustrianLawLean.NRWO.Mandatsverteilung.dhondt n k m
-    if Datum.lt tag fassung2024 || !decide (vorsitz < n) || gleichauf n m s || s vorsitz = 0 then none
+    if Datum.lt stichtag fassung2024 || !decide (vorsitz < n) || gleichauf n m s || s vorsitz = 0 then none
     else some ((List.range n).map fun i => if i = vorsitz then s i - 1 else s i)
 
 /-- § 37 Abs 2: Frist eines Monats ab der Neuwahl der Landesregierung für den Vorschlag. -/
@@ -122,8 +122,8 @@ def vorschlagRechtzeitig (k : Fristkalender) (neuwahl erstattet : Datum) : Optio
 
 /-- § 37 Abs 6 und 8: Muss die Landesregierung die Bestellung widerrufen? Wer die Wählbarkeit zum Landtag verliert.
     @key 20000205/p37/abs8 -/
-def widerrufPflicht (tag : Datum) (waehlbarZumLandtag : Bool) : Option Bool :=
-  if Datum.lt tag fassung2024 then none else some (!waehlbarZumLandtag)
+def widerrufPflicht (stichtag : Datum) (waehlbarZumLandtag : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none else some (!waehlbarZumLandtag)
 
 /-- § 37 Abs 8: Wirksamkeit eines schriftlichen Verzichts: mit dem Einlangen, außer die Erklärung nennt einen späteren Zeitpunkt. Ein früher
     genannter Zeitpunkt ist nicht geregelt (`none`), ein mündlicher Verzicht wirkt nicht.
@@ -145,8 +145,8 @@ def mindestSitzungenJaehrlich : Gremium → Nat
     Mitglieder des Beirats oder zwei des Kuratoriums; § 42 kennt kein Verlangen (`none`).
     @key 20000205/p38/abs1
     @key 20000205/p41/abs1 -/
-def einberufungAufVerlangen (tag : Datum) (g : Gremium) (landesregierung : Bool) (mitglieder : Nat) : Option Bool :=
-  if Datum.lt tag fassung2024 then none
+def einberufungAufVerlangen (stichtag : Datum) (g : Gremium) (landesregierung : Bool) (mitglieder : Nat) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none
   else
     match g with
     | .beirat => some (landesregierung || decide (3 ≤ mitglieder))
@@ -172,8 +172,8 @@ structure Sitzung where
     @key 20000205/p38/abs3
     @key 20000205/p41/abs2
     @key 20000205/p42/abs5 -/
-def beschlussfaehig (tag : Datum) (g : Gremium) (s : Sitzung) : Option Bool :=
-  if Datum.lt tag fassung2024 then none
+def beschlussfaehig (stichtag : Datum) (g : Gremium) (s : Sitzung) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none
   else some <|
     s.alleEingeladen &&
       match g with
