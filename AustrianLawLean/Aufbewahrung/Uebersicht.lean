@@ -6,6 +6,8 @@ import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UStG.Aufzeichnung
 import AustrianLawLean.VerG.Aufbewahrung
+import AustrianLawLean.StmkLBG.Ueberfuehrung
+import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.KAKuG.Krankengeschichte
@@ -95,6 +97,8 @@ inductive Zeile
   | arbeitszeit
   | urlaub
   | vereinGross
+  | thanatopraxie
+  | graeberverzeichnis
   | betriebskosten
   | bewerbung
   | fahrtschreiber
@@ -140,6 +144,8 @@ def jahre : Zeile → Nat
   | .arbeitszeit => 7
   | .urlaub => 7
   | .vereinGross => 7
+  | .thanatopraxie => 10
+  | .graeberverzeichnis => 30
   | .betriebskosten => 7
   | .bewerbung => 0
   | .fahrtschreiber => 2
@@ -236,6 +242,14 @@ theorem zahl_verjaehrung :
     BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027] = 2032 ∧
     BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027, 2032] = 2026 + jahre .veranlagung := by
   decide
+
+/-- §§ 20 und 38 Abs 3 StLBG (Steiermark): zehn Jahre für das Protokoll über die Thanatopraxie, dreißig für das Gräberverzeichnis. -/
+theorem zahl_stmk_bestattung :
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie)) = some true ∧
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie))) = some false ∧
+    StmkLBG.Grab.verwahrungEndet (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis)) ⟨2027, 1, 4⟩ false = some .nein ∧
+    StmkLBG.Grab.verwahrungEndet (tagDanach (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis))) ⟨2027, 1, 4⟩ false = some .ja := by
+  decide +kernel
 
 /-- **Befund (Gesundheit und Berufe):** An jeder Grenze gilt die Zahl der Tabelle: am letzten Tag noch aufbewahren, am nächsten nicht mehr
     (bei den Mindestfristen der Hebamme: nicht mehr sicher). -/

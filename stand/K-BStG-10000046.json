@@ -51,8 +51,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnBStG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/KtnBStG/Anlagen.lean",
+        "AustrianLawLean/KtnBStG/Grab.lean"
+      ],
+      "historisch": [
+        "LKT40009202"
       ]
     },
     {
@@ -267,9 +271,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean",
         "AustrianLawLean/KtnBStG/Bestimmung.lean"
       ],
-      "notiz": "Beisetzung nur in Bestattungsanlagen"
+      "notiz": "Beisetzung nur in Bestattungsanlagen",
+      "historisch": [
+        "LKT40007302"
+      ]
     },
     {
       "kurz": "K-BStG",
@@ -282,11 +290,209 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
         "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
-        "AustrianLawLean/Fragen/BestattungUebersicht.lean"
+        "AustrianLawLean/Fragen/BestattungUebersicht.lean",
+        "AustrianLawLean/KtnBStG/Anlagen.lean",
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean"
       ],
       "notiz": "Abs 2a: Teilasche"
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000274",
+      "hash": "sha256:0031874e119ada82fc0ef3602c419b7ebc0f249dc02e54355fd9cd39940007dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000277",
+      "hash": "sha256:848093e22cb0b02b77fa871266760dca63a7d059e2e3634603481c481e6dc485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000278",
+      "hash": "sha256:e98b487fe83fde29641ee85d117c4f6de0f851c63faa2dc3890572abe82b77f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40005372",
+      "hash": "sha256:b257e82992b4181c5eb0748ce0825c785a29e6fcba93da69ad0e7ab8f3917c42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40013035",
+      "hash": "sha256:66598abf4eae4db4b40114da0d3d65a419293b5fcfc07225ac3485d28e1f24fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ],
+      "historisch": [
+        "LKT40005588"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT12000284",
+      "hash": "sha256:a373a0aad5a15146024496cb2578aec3db95b14ff6e014ff46d7e9d8fed61fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40005373",
+      "hash": "sha256:698ddfe3e85f3627f768e212df975c9ee8b59be593538783ebf890f59bf39c84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT12000291",
+      "hash": "sha256:1e576a704d61b9790f183c80f7f7da775a7a34f01e340ff53f46269b2230aba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40016613",
+      "hash": "sha256:39e59dca759c80326daaa927d2404b3fe920b347cff57c9eb9eca86ad5fe5e56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LKT40007303"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40009203",
+      "hash": "sha256:f8bcef6c10089c2066689bea4c915ddebcc4ba0afbbacc98e8f529d52bbf6953",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LKT40007305"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40013041",
+      "hash": "sha256:655825df09647ddfb5c895bdad6eca152dca18bbe1cce5fd24b36ed703edf348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LKT40009204"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT12000296",
+      "hash": "sha256:72bc5bb4119be00b04b916c46ab6e7db8ead5fadcdd2ee7debe12795071714df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "gesetzesnummer": "10000046",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40007309",
+      "hash": "sha256:34c880550432ef851daea45311ada4f3516659c9c2c5908b656a4f48952a7442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LKT12000300"
+      ]
     }
   ],
   "judikatur": [
@@ -296,6 +502,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KtnBStG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-BStG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Anlagen.lean"
       ]
     }
   ]

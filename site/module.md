@@ -3019,6 +3019,8 @@
 | [`KtnBSFG/Schulen.lean`](AustrianLawLean/KtnBSFG/Schulen.lean) | §§ 34, 36, 37 des Kärntner Berg- und Schiführergesetzes (Bergsteigerschulen) | `bergwanderschule_nie_allein`, `vertretung_nur_wenn` |
 | [`KtnBSFG/Wanderfuehrer.lean`](AustrianLawLean/KtnBSFG/Wanderfuehrer.lean) | §§ 20, 23, 27, 30 und Übergangsrecht des Kärntner Berg- und Schiführergesetzes | `gefaelle_neu_weiter_als_alt`, `abs3_gemischt_offen` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
+| [`KtnBStG/Anlagen.lean`](AustrianLawLean/KtnBStG/Anlagen.lean) | §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettung_anordnung_alt`, `sarg_erdgrab` |
+| [`KtnBStG/Anzeige.lean`](AustrianLawLean/KtnBStG/Anzeige.lean) | §§ 1, 4, 5, 7, 9, 11, 12 K-BStG (Kärnten) | `rundung_zehn_cent_nah`, `facharzt_vorrang`, `anzeige_ort` (ausgewiesen) |
 | [`KtnBStG/Bestimmung.lean`](AustrianLawLean/KtnBStG/Bestimmung.lean) | §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
 | [`KtnBStG/Grab.lean`](AustrianLawLean/KtnBStG/Grab.lean) | §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `benuetzungsdauer_grenzen_ktn`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn` |
@@ -4301,10 +4303,13 @@
 | [`StmkKBBG/Gruppen.lean`](AustrianLawLean/StmkKBBG/Gruppen.lean) | §§ 14, 15 und 54 StKBBG 2019 (Steiermark): Höchstzahlen je Gruppenart mit Faktor 1,5 bzw. Doppelzählung, Kindergarten 22, 21, 20 nach Betreuungsjahr, Überschreitung, Sammelgruppen, Nachmittagsbetreuung | `stmk_krippe_grenzen`, `kiga_staffel`, `stmk_aeg_grenzen` |
 | [`StmkKBBG/Personal.lean`](AustrianLawLean/StmkKBBG/Personal.lean) | §§ 17, 19, 24 und 26 StKBBG 2019 (Steiermark): Personal je Gruppe, Krippenschlüssel, Leitung und Freistellung, gemeinsame Leitung, Vertretung ab sechs Wochen, drei Fortbildungstage | `krippe_personal`, `stmkLeitung_grenzen` |
 | [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
+| [`StmkLBG/Anzeige.lean`](AustrianLawLean/StmkLBG/Anzeige.lean) | §§ 4, 5, 7, 10, 11, 12, 13, 14, 15 StLBG (Steiermark) | `rang_nach_frueherem`, `protokoll_zehn_jahre`, `totgeburt_aerztin_immer` (ausgewiesen) |
+| [`StmkLBG/Friedhof.lean`](AustrianLawLean/StmkLBG/Friedhof.lean) | §§ 36, 37, 39, 40 StLBG (Steiermark) | `halle_anzeige_statt_bewilligung`, `ordnung_bewilligung_nur_mit_inhalt`, `kein_ausschluss_ohne_alternative` (ausgewiesen) |
 | [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
 | [`StmkLBG/Grab.lean`](AustrianLawLean/StmkLBG/Grab.lean) | §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen`, `stmk_urne_voraussetzungen` |
 | [`StmkLBG/Strafen.lean`](AustrianLawLean/StmkLBG/Strafen.lean) | § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen` (ausgewiesen), `frist_nicht_im_katalog` (ausgewiesen), `subsidiaer` (ausgewiesen) |
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
+| [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
@@ -4762,10 +4767,14 @@
 | [`TirVAG/Untersagung.lean`](AustrianLawLean/TirVAG/Untersagung.lean) | §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `vier_tage_grenzen`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre` |
 | [`TirVAG/Veranstalter.lean`](AustrianLawLean/TirVAG/Veranstalter.lean) | §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_grenze` |
 | [`TirVAG/Vollzug.lean`](AustrianLawLean/TirVAG/Vollzug.lean) | §§ 8, 10, 25, 26, 32, 33 Abs 2 Tiroler Veranstaltungsgesetz (Zuständigkeit, Einstellung, Räumung, Auflagen, Verfall) | `einstellung_gruende`, `bezirk_schlaegt_gemeinde` |
+| [`TirWFG/Altfoerderungen.lean`](AustrianLawLean/TirWFG/Altfoerderungen.lean) | § 45 Abs 1 bis 5, 8, 9 TWFG 1991 | `regelQuelle`, `loeschungAlt`, `verwaltungskostenbeitrag` |
 | [`TirWFG/Beihilfe.lean`](AustrianLawLean/TirWFG/Beihilfe.lean) | §§ 11, 17 Abs 4 TWFG 1991 | `anspruchsvoraussetzungen`, `ueber_viertel_immer_belastet`, `einstellungsGrund` |
+| [`TirWFG/Buergschaft.lean`](AustrianLawLean/TirWFG/Buergschaft.lean) | §§ 12, 22 TWFG 1991 | `rueckstandGedeckt`, `zahlungNachBedingung`, `vorrangEinraeumbar` |
 | [`TirWFG/Eigentum.lean`](AustrianLawLean/TirWFG/Eigentum.lean) | §§ 9 Abs 4, 25, 26, 33, 45 Abs 9 und 10 TWFG 1991 | `loeschungsAnspruch`, `nachlassHoechstens`, `beguenstigt_sperrt_fuenf_jahre` |
 | [`TirWFG/Foerderungswerber.lean`](AustrianLawLean/TirWFG/Foerderungswerber.lean) | §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze` |
 | [`TirWFG/Gleichstellung.lean`](AustrianLawLean/TirWFG/Gleichstellung.lean) | §§ 2 Abs 12, 17 Abs 3 bis 7, 17a TWFG 1991 | `ewr_ohne_wartefrist`, `nachkomme_bis_21` |
+| [`TirWFG/Gremien.lean`](AustrianLawLean/TirWFG/Gremien.lean) | §§ 37, 38, 40, 41, 42 TWFG 1991 | `vorschlagsrechte`, `beschlussfaehig`, `fachausschuss_ohne_vorsitz` |
+| [`TirWFG/Kreditbedingungen.lean`](AustrianLawLean/TirWFG/Kreditbedingungen.lean) | §§ 6, 23 Abs 3 und 4, 31, 32 TWFG 1991 | `kreditZulaessig`, `fixzins_ohne_deckel`, `hoechstsatz_negativer_euribor` |
 | [`TirWFG/Kuendigung.lean`](AustrianLawLean/TirWFG/Kuendigung.lean) | §§ 23, 24, 45 Abs 9 TWFG 1991 | `kuendigungsPflicht`, `faelligstellungMoeglich`, `vorwohnung_eigentum` |
 | [`TirWFG/Nutzung.lean`](AustrianLawLean/TirWFG/Nutzung.lean) | § 18 Abs 3 bis 5 TWFG 1991 | `ausnahme_nie_ausgeschlossen`, `miete_ohne_staatsbuergerschaft` |
 | [`TJG/Aufenthalt.lean`](AustrianLawLean/TJG/Aufenthalt.lean) | §§ 14, 16 TJG (Veranstaltungen, Gasträume, Nächtigung) | `kinder_begleitet_bis_24`, `gasthaus_kind_allein_nie` |
