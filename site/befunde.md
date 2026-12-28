@@ -39,7 +39,7 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
-- **Gleitsichtgläser zahlt die österreichische Krankenkasse nicht, auch nicht für Kinder.** Bei anderen Brillen übernimmt sie für Kinder unter 15 auch den Selbstbehalt, der ohne Befreiung 2026 mindestens 138,60 Euro ausmacht, aber nur bis zu ihrem Höchstbetrag. Für Dreistärkengläser gilt das nicht (§ 137 Abs 2a und 4 ASVG).
+- **Gleitsichtgläser und andere Dreistärkengläser zahlt die österreichische Krankenkasse nicht, auch nicht für Kinder.** Bei anderen Brillen übernimmt sie für Kinder unter 15 auch den Selbstbehalt, der ohne Befreiung 2026 mindestens 138,60 Euro ausmacht, aber nur bis zu ihrem Höchstbetrag (§ 137 Abs 2a und 4 ASVG).
 - **Hauskrankenpflege der Krankenkasse ist in Österreich nur medizinische Pflege.** Hauskrankenpflege der Krankenkasse braucht eine ärztliche Anordnung und ab dem 29. Tag eine chefärztliche Bewilligung; Grundpflege und Haushalt sind nicht dabei (§ 151 ASVG).
 - **Ausgeschöpftes Krankengeld kommt in Österreich für dieselbe Krankheit nicht von selbst zurück.** Es braucht erst wieder mindestens 13 Wochen Versicherung mit Krankengeldanspruch oder 52 Wochen andere gesetzliche Krankenversicherung, auch anteilig gemischt (§ 139 Abs 4 ASVG).
 - **Sicherheitsschuhe und Helm zahlt immer der Arbeitgeber.** Was dem Schutz bei der Arbeit dient, darf Beschäftigte keinen Cent kosten (§ 3 ASchG).
