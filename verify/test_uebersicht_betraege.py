@@ -37,7 +37,7 @@ TABELLEN = [
      "pendlereuro", "familienbonus", "kinderzuschlag"],
     ["existenzminimumMitSonderzahlung", "existenzminimumOhneSonderzahlung", "unterhaltsZuschlag", "hoechstberechnungsgrundlage"],
     ["vignettePkwJahr", "vignetteMotorradJahr", "vignettePkwZehnTage", "vignettePkwEinTag", "zulassungKostenersatz", "reisepass", "personalausweis",
-     "orfBeitrag"],
+     "orfBeitrag", "fuehrerscheinGutachten", "verkehrspsychologie"],
 ]
 
 SOLL_ZEILEN: list[str] = [
@@ -46,7 +46,7 @@ SOLL_ZEILEN: list[str] = [
     "60ae71b3fa", "be5d00d681", "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa", "e355d6d2e4", "fcc89771ba", "7e062471cb",
     "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f", "c68693f0b3", "9ed5929fb7", "622fe324f9",
     "85feac046b", "aeffd2366d", "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "bb2e527de3", "fa01f5c090", "d431dbdb78",
-    "3a128b30c4", "194ef71b08", "d2b0749754", "a76a53210f", "eb09d4f20f",
+    "3a128b30c4", "194ef71b08", "d2b0749754", "a76a53210f", "eb09d4f20f", "af2093303b", "0e88b805e2",
 ]
 SOLL_REST = "09be2e078b"
 

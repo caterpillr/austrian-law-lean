@@ -18,6 +18,7 @@ import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Schuelerfreifahrt
+import AustrianLawLean.FSGGV.AerzteKosten22
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -355,6 +356,16 @@ def orfBeitrag : Jahr → List Nat
   | .j2026 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2026).toList
   | .j2027 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2027).toList
 
+/-- Ärztliches Gutachten für den Führerschein beim sachverständigen Arzt (§ 23 Abs 1 FSG-GV): Gruppe 1 und Gruppe 2, in Cent. -/
+def fuehrerscheinGutachten : Jahr → List Nat
+  | .j2026 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2026, 7, 1⟩ · false false)
+  | .j2027 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2027, 7, 1⟩ · false false)
+
+/-- Volle verkehrspsychologische Untersuchung ohne Umsatzsteuer (§ 23 Abs 3 FSG-GV), in Cent. -/
+def verkehrspsychologie : Jahr → List Nat
+  | .j2026 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2026, 7, 1⟩ .voll).toList
+  | .j2027 => (FSGGV.AerzteKosten22.kostenPsychologie ⟨2027, 7, 1⟩ .voll).toList
+
 theorem zeileGeringfuegigkeit : geringfuegigkeit .j2026 = [55110] ∧ geringfuegigkeit .j2027 = [55110] := by decide
 theorem zeileHoechstbeitragsgrundlage : hoechstbeitragsgrundlage .j2026 = [693000] ∧ hoechstbeitragsgrundlage .j2027 = [741000] := by decide
 theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j2027 = [790] := by decide
@@ -410,5 +421,7 @@ theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ z
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
+theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
+theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
 
 end AustrianLawLean.Betraege.Uebersicht
