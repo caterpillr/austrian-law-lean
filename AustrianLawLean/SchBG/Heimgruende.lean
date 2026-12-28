@@ -46,7 +46,7 @@ vorsichtig: Ob sich Abs 1 schon länger nicht geändert hat, ist nicht gelesen.
 ## Lesarten
 
 * „außerhalb des Wohnortes der Eltern“ und der Grund (Z 1, 3 oder 4) müssen beide vorliegen (Satzbau „wenn …, weil“).
-* Gegenlesart: „wenn der Schulbesuch außerhalb des Wohnortes erfolgt, weil …“ nur auf die Schulen nach § 9 Abs 1 zu
+* Gegenlesart: ‚wenn der Schulbesuch außerhalb des Wohnortes erfolgt, weil …‘ nur auf die Schulen nach § 9 Abs 1 zu
   beziehen (`SchBG.Anspruch`, Annahme 3); dann bräuchte es an den anderen Schulen keinen dieser Gründe.
 * „der Wohnort eines Elternteils“ bei Halbwaisen ist der des überlebenden.
 
