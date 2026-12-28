@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Ausnahmen.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1; Abs 2 (Umgehung) nicht modelliert"
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Ausnahmen.lean",
         "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
@@ -78,6 +80,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Ausnahmen.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Geltungsbereich (Kopf)"
@@ -94,6 +97,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/NoeGVG/Auslaender.lean",
+        "AustrianLawLean/NoeGVG/Ausnahmen.lean",
         "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],

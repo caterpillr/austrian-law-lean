@@ -1017,6 +1017,7 @@ import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
 import AustrianLawLean.BgldWFG.Uebernahme
 import AustrianLawLean.BglGVG.Auslaender
+import AustrianLawLean.BglGVG.Ausnahmen
 import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
@@ -2263,6 +2264,7 @@ import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
 import AustrianLawLean.Fragen.GrundverkehrAusbau
 import AustrianLawLean.Fragen.GrundverkehrAuslaender
+import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
@@ -3668,6 +3670,7 @@ import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Auslaender
+import AustrianLawLean.KGVG.Ausnahmen
 import AustrianLawLean.KGVG.Erwerber
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
@@ -4202,6 +4205,7 @@ import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Auslaender
+import AustrianLawLean.NoeGVG.Ausnahmen
 import AustrianLawLean.NoeGVG.Erwerber
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
@@ -4332,6 +4336,7 @@ import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
 import AustrianLawLean.OoeGVG.Auslaender
+import AustrianLawLean.OoeGVG.Ausnahmen
 import AustrianLawLean.OoeGVG.Erwerber
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
