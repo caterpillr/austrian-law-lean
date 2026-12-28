@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Wahlfristen: vom Wahltag zurückgerechnet und vorwärts laufend
 
-Fassung: RIS, Landesrecht in der geltenden Fassung am 28. Dezember 2026. Gemeinsame Rechnung für die Landtagswahlordnungen
-(`BgldLTWO`), die eine Regel wie § 88 LTWO Burgenland (Gesetzesnummer `10000427`, `LBG40024405`) kennen.
+Fassung: RIS, Landesrecht in der geltenden Fassung am 28. Dezember 2026. Gemeinsame Rechnung für die burgenländische Landtagswahlordnung
+(`BgldLTWO`) mit ihrem § 88 (Gesetzesnummer `10000427`, `LBG40024405`).
 
 Zitate:
 * **§ 88 Abs 1 LTWO Burgenland:** „Der Beginn und der Lauf einer in diesem Gesetz vorgesehenen Frist wird durch Samstage, Sonntage,

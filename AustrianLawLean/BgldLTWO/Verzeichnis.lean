@@ -45,7 +45,7 @@ nichts ergaben, nicht, dass es keine Entscheidung gibt.
 
 * **Ob der erste Auflagetag mitzählt, ist offen (`auflage_beispiel`):** Die Auflage beginnt am 14. Tag nach dem Stichtag und dauert zehn
   Tage. Zählt der erste Tag mit, endet sie am 23. Tag nach dem Stichtag, sonst am 24.; dazwischen antwortet das Modell `offen`.
-* **Ein Fristende am freien Tag rückt (`frist_nie_frueher`):** § 88 Abs 1 verlängert nur.
+* **§ 88 Abs 1 verlegt ein Fristende nie vor den rechnerischen Tag (`frist_nie_frueher`).**
 
 ## Annahmen (Lesarten)
 
@@ -146,7 +146,8 @@ theorem auflage_beispiel :
     berichtigungRechtzeitig a s (Datum.toTag ⟨2024, 12, 7⟩) = .nein := by
   decide +kernel
 
-/-- **Satz (Geltungsbeginn):** Vor dem 3. September 2024 ist jede Antwort offen, ab diesem Tag nicht. -/
+/-- **Satz (Geltungsbeginn, am Beispiel der Einwendungsfrist):** Für den 2. September 2024 ist die Antwort offen, für den 3. September
+    nicht. -/
 theorem vor_giltAb_offen :
     einwendungRechtzeitig ⟨2024, 9, 2⟩ 100 101 = .offen ∧ einwendungRechtzeitig ⟨2024, 9, 3⟩ 100 101 = .ja := by
   decide +kernel

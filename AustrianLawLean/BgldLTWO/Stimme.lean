@@ -44,7 +44,8 @@ nichts ergaben, nicht, dass es keine Entscheidung gibt.
 
 * **Die Vorzugsstimme schlägt das Parteikreuz (`vorzugsstimme_schlaegt_kreuz`):** Eine gültige Vorzugsstimme zählt für ihre Partei, auch
   wenn daneben eine andere Partei angekreuzt ist (§ 61 Abs 5), sofern alle gültigen Vorzugsstimmen dieselbe Partei betreffen.
-* **Überzählige Stimmen der einen Liste schaden der anderen nicht (`ueberzahl_schadet_nicht`, § 61 Abs 3 Z 4 und 5, Abs 4 Z 1).**
+* **Überzählige Stimmen der einen Liste nehmen der gültigen Stimme der anderen nichts, zum Beispiel in den Fällen von
+  `ueberzahl_schadet_nicht` (§ 61 Abs 3 Z 4 und 5, Abs 4 Z 1).**
 * **Ohne Vorzugsstimme braucht es genau eine Partei (`ohne_vorzug`).**
 
 ## Annahmen (Lesarten)
@@ -54,7 +55,8 @@ Höchstzahl (eine auf der Landesliste, drei auf der Wahlkreisliste) wird vor der
 geprüft; die Regel trifft nur die danach gültigen Stimmen. (3) § 61 Abs 4 Z 2 verlangt Überschreitungen „auf der Landesliste sowie auf der Wahlkreisliste“: Ob eine Überschreitung auf nur
 einer der beiden Listen reicht, ist offen.
 (4) Ob die vom Wahltag zurückgerechnete Frist des § 54c Abs 3 Z 1 nach § 88 Abs 1 auf den nächsten Werktag rückt, ist offen (siehe
-`Wahlen.Stichzeit`).
+`Wahlen.Stichzeit`). (5) Überzählige Vorzugsstimmen für eine Partei und ein Kreuz bei einer anderen: § 61 Abs 4 nennt den Fall
+nicht; ob nach § 62 Abs 1 Z 5 noch eindeutig ist, welche Partei gewählt wurde, ist offen.
 
 ## Nicht modelliert
 
@@ -96,9 +98,10 @@ structure Karte where
   datenErkennbar : Bool
 
 /-- § 54c Abs 3 Z 1 mit § 88 Abs 1: rechtzeitig am zweiten Tag vor dem Wahltag bis 14 Uhr bei der Gemeinde (nach beiden Lesarten der
-    Verschiebung `ja`, nach keiner `nein`, sonst `offen`) oder am Wahltag bei einer Wahlbehörde. -/
+    Verschiebung `ja`, nach keiner `nein`, sonst `offen`) oder am Wahltag bei einer Wahlbehörde. Wer erst am Wahltag oder danach bei der
+    Gemeinde einlangt, ist in jeder Lesart verspätet (Z 1: „vor dem Wahltag“). -/
 def rechtzeitig (wahltag : Nat) : Weg → Wertung
-  | .gemeinde e => rueck wahltag 2 840 e
+  | .gemeinde e => if wahltag ≤ e.tag then .nein else rueck wahltag 2 840 e
   | .wahltagWahlbehoerde => .ja
 
 /-- § 54c Abs 3: Die Stimmabgabe im Wege der Briefwahl ist nichtig. -/
@@ -144,13 +147,17 @@ def nachPartei (parteien : List Nat) : Ergebnis :=
   | [p] => .gueltig p
   | _ => .ungueltig
 
-/-- § 61 Abs 4 Z 2: Mehrere Vorzugsstimmen derselben Partei über die Höchstzahl hinaus, ohne andere bezeichnete Partei. -/
+/-- § 61 Abs 4 Z 2: Mehrere Vorzugsstimmen derselben Partei über die Höchstzahl hinaus, ohne andere bezeichnete Partei. Ist zugleich
+    genau eine andere Partei angezeichnet, regelt § 61 Abs 4 den Fall nicht; ob die Partei dann eindeutig hervorgeht (§ 62 Abs 1 Z 5),
+    ist offen (Lesart 5). -/
 def nachUeberzahl (z : Zettel) (p : Nat) : Ergebnis :=
   if z.parteien.all (· == p) then
     if 1 < z.landes.length && 3 < z.kreis.length then .gueltig p
     else if 1 < z.landes.length || 3 < z.kreis.length then (if z.parteien.isEmpty then .offen p else .gueltig p)
     else nachPartei z.parteien
-  else nachPartei z.parteien
+  else match nachPartei z.parteien with
+    | .gueltig q => .offen q
+    | x => x
 
 /-- §§ 61, 62: Gültigkeit eines Stimmzettels. -/
 def pruefe (z : Zettel) : Ergebnis :=
@@ -161,7 +168,7 @@ def pruefe (z : Zettel) : Ergebnis :=
     | p :: _ => if einePartei (z.landes ++ z.kreis) then nachUeberzahl z p else nachPartei z.parteien
     | [] => nachPartei z.parteien
 
-/-- § 61 Abs 6 und § 62 Abs 2 und 3: das Wahlkuvert mit seinen Stimmzetteln. Die offenen Zettel hängen alle an derselben Lesart 3:
+/-- § 61 Abs 6 und § 62 Abs 2 und 3: das Wahlkuvert mit seinen Stimmzetteln. Die offenen Zettel hängen an den Lesarten 3 und 5:
     Stehen zwei Parteien fest, ist die Stimme ungültig; steht eine fest, schadet nur ein offener Zettel einer anderen Partei; steht keine
     fest, ist sie nur bei lauter offenen Zetteln derselben Partei offen. -/
 def kuvert (zettel : List Zettel) : Ergebnis :=
@@ -221,17 +228,17 @@ theorem hoechstzahlen :
     innerhalbHoechstzahl ⟨[], [1], [1, 1, 1, 1]⟩ = [1] := by
   decide
 
-/-- **Satz (verschiedene Parteien, § 61 Abs 3 Z 6):** Vorzugsstimmen für zwei Parteien zählen nur für die bezeichnete; ist keine
-    bezeichnet, ist der Zettel ungültig. -/
+/-- **Satz (verschiedene Parteien, § 61 Abs 3 Z 6):** Vorzugsstimmen für zwei Parteien (innerhalb der Höchstzahlen) zählen nur für die
+    bezeichnete; ist keine bezeichnet, ist der Zettel ungültig. -/
 theorem verschiedene_parteien :
     pruefe ⟨[2], [1], [2]⟩ = .gueltig 2 ∧ pruefe ⟨[], [1], [2]⟩ = .ungueltig ∧ pruefe ⟨[3], [1], [2]⟩ = .gueltig 3 := by
   decide
 
 /-- **Satz (Überzahl, § 61 Abs 4 Z 2):** Zu viele Stimmen auf beiden Listen zählen für die Partei; auf nur einer Liste ohne
-    bezeichnete Partei ist es offen, mit ihr gültig; mit anderer bezeichneter Partei gilt das Kreuz. -/
+    bezeichnete Partei ist es offen, mit ihr gültig; mit anderer bezeichneter Partei ist offen, ob das Kreuz zählt (Lesart 5). -/
 theorem ueberzahl :
     pruefe ⟨[], [1, 1], [1, 1, 1, 1]⟩ = .gueltig 1 ∧ pruefe ⟨[], [1, 1], []⟩ = .offen 1 ∧
-    pruefe ⟨[1], [1, 1], []⟩ = .gueltig 1 ∧ pruefe ⟨[2], [1, 1], [1, 1, 1, 1]⟩ = .gueltig 2 := by
+    pruefe ⟨[1], [1, 1], []⟩ = .gueltig 1 ∧ pruefe ⟨[2], [1, 1], [1, 1, 1, 1]⟩ = .offen 2 := by
   decide
 
 /-- **Satz (Kuvert, § 61 Abs 6, § 62):** leeres Kuvert ungültig, gleiche Parteien zählen einmal, verschiedene gar nicht, ein
@@ -269,6 +276,12 @@ theorem briefwahl_grenze :
     der Verschiebung. -/
 theorem briefwahl_feiertag :
     briefwahlNichtig ⟨2029, 10, 28⟩ (.gemeinde ⟨Datum.toTag ⟨2029, 10, 27⟩, 600⟩) ⟨true, true, true, 1, true⟩ = .offen := by
+  decide +kernel
+
+/-- **Satz (Einlangen nach dem Wahltag, § 54c Abs 3 Z 1):** Wahl am 28. Oktober 2029: Der zweite Tag davor ist der Nationalfeiertag;
+    eine Karte, die erst am Montag, 29., bei der Gemeinde einlangt, ist nichtig. -/
+theorem briefwahl_nach_wahltag :
+    briefwahlNichtig ⟨2029, 10, 28⟩ (.gemeinde ⟨Datum.toTag ⟨2029, 10, 29⟩, 600⟩) ⟨true, true, true, 1, true⟩ = .ja := by
   decide +kernel
 
 /-! ## Beispiele (Geltungsbeginn) -/

@@ -127,11 +127,16 @@ def reststimmen (kreise : List Nat) (w : Nat) : Nat := (kreise.map (· % w)).sum
 def nimmtTeil (grundmandate partei gueltig : Nat) (landesvorschlag : Bool) : Bool :=
   (decide (0 < grundmandate) || vierProzent partei gueltig) && landesvorschlag
 
-/-- § 82 Abs 3 bis 5: Restmandate der Partei mit Index `i` unter `n` teilnehmenden Parteien; `none`, wenn bei gleichem Anspruch das Los
-    entscheidet (Abs 5: die Zuteilung hinge an der Reihenfolge der Parteien). -/
+/-- Vertauscht die Stellen `a` und `b` einer Parteiliste. -/
+def tausche (a b j : Nat) : Nat := if j = a then b else if j = b then a else j
+
+/-- § 82 Abs 3 bis 5: Restmandate der Partei mit Index `i < n` unter `n` teilnehmenden Parteien. Gerechnet wird mit der Partei einmal an
+    der ersten Stelle (sie gewinnt jeden Gleichstand) und einmal an der letzten (sie verliert jeden); weichen die Ergebnisse ab,
+    entscheidet bei gleichem Anspruch das Los (Abs 5) und die Antwort ist `none`. Ebenso `none` für `n ≤ i`. -/
 def restmandate (n frei : Nat) (rest : Nat → Nat) (i : Nat) : Option Nat :=
-  let vorwaertsReihe := NRWO.Mandatsverteilung.dhondt n frei rest i
-  if vorwaertsReihe = NRWO.Mandatsverteilung.dhondt n frei (fun j => rest (n - 1 - j)) (n - 1 - i) then some vorwaertsReihe else none
+  if n ≤ i then none else
+  let vorne := NRWO.Mandatsverteilung.dhondt n frei (fun j => rest (tausche 0 i j)) 0
+  if vorne = NRWO.Mandatsverteilung.dhondt n frei (fun j => rest (tausche (n - 1) i j)) (n - 1) then some vorne else none
 
 /-- § 77 Abs 1 und 2: Wahlwerber mit Vorzugsstimmen und Listenplatz (kleiner ist weiter vorne): kommt `a` vor `b`? -/
 def reihtVor (aStimmen aPlatz bStimmen bPlatz : Nat) : Bool :=
@@ -224,6 +229,8 @@ example : grundmandateKreis 56000 8000000 = 7 := by decide
 example : restmandate 2 1 (fun i => if i = 0 then 20 else 10) 0 = some 1 := by decide
 example : restmandate 2 1 (fun _ => 10) 0 = none ∧ restmandate 2 1 (fun _ => 10) 1 = none ∧
     restmandate 2 2 (fun _ => 10) 0 = some 1 := by decide
+example : restmandate 3 1 (fun _ => 10) 0 = none ∧ restmandate 3 1 (fun _ => 10) 1 = none ∧ restmandate 3 1 (fun _ => 10) 2 = none ∧
+    restmandate 3 2 (fun _ => 10) 1 = none ∧ restmandate 3 3 (fun _ => 10) 1 = some 1 := by decide
 example : vorzugsvorrang 4 100 = true ∧ vorzugsvorrang 3 100 = false := by decide
 example : reihtVor 5 2 5 3 = true ∧ reihtVor 5 3 5 2 = false ∧ reihtVor 6 9 5 1 = true := by decide
 example : restmandatKreis 0 1 1 = .ja := restmandatKreis_mono 0 0 1 1 (by decide) (by decide)

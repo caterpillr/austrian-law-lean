@@ -157,10 +157,11 @@ def vertreterwechselWirksam (letzterUnterschrieben : Bool) (unterschriftenBewerb
     weder die Überlänge der Liste (§ 40 Abs 1) noch den Vertreter (§ 37 Abs 1), Lesart 5. -/
 def zurueckzuweisen (unterstuetzung angabenVollstaendig : Bool) : Bool := !unterstuetzung || !angabenVollstaendig
 
-/-- § 38 Abs 2: Die Zurückziehung einer Unterstützungserklärung wird nur bei glaubhaftem wesentlichem Irrtum, Täuschung oder Drohung
-    und bis zum 34. Tag, 16 Uhr, zur Kenntnis genommen. -/
-def unterstuetzungsRueckzugWirksam (willensmangelGlaubhaft : Wertung) (wahltag : Datum) (eingang : Eingang) : Wertung :=
-  willensmangelGlaubhaft.und (rechtzeitig .unterstuetzungZurueck wahltag eingang)
+/-- § 38 Abs 2: Die Zurückziehung einer Unterstützungserklärung nach Einlangen des Kreiswahlvorschlages wird nur bei glaubhaftem wesentlichem Irrtum, Täuschung oder Drohung
+    und bis zum 34. Tag, 16 Uhr, zur Kenntnis genommen. Zur Zurückziehung vor dem Einlangen sagt die Stelle nichts (`offen`). -/
+def unterstuetzungsRueckzugWirksam (nachEinlangen : Bool) (willensmangelGlaubhaft : Wertung) (wahltag : Datum) (eingang : Eingang) :
+    Wertung :=
+  if nachEinlangen then willensmangelGlaubhaft.und (rechtzeitig .unterstuetzungZurueck wahltag eingang) else .offen
 
 /-- § 41 Abs 1: Die Zurückziehung trägt die Unterschrift des Landtagsmitglieds oder die von mehr als der Hälfte der Unterstützer. -/
 def zurueckziehungGefertigt (mitgliedUnterschrieben : Bool) (unterschriften unterstuetzer : Nat) : Bool :=
@@ -228,8 +229,21 @@ example :
     zurueckgezogen ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 23⟩, 960⟩ false false = .nein := by
   decide +kernel
 
-example : unterstuetzungsRueckzugWirksam .offen ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 960⟩ = .offen ∧
-    unterstuetzungsRueckzugWirksam .ja ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 960⟩ = .ja := by
+example : unterstuetzungsRueckzugWirksam true .offen ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 960⟩ = .offen ∧
+    unterstuetzungsRueckzugWirksam true .ja ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 960⟩ = .ja ∧
+    unterstuetzungsRueckzugWirksam true .ja ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 961⟩ = .nein ∧
+    unterstuetzungsRueckzugWirksam false .nein ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 960⟩ = .offen := by
+  decide +kernel
+
+/-- Wahl am 19. Jänner 2025: Landeswahlvorschlag bis Mittwoch, 18. Dezember, 13 Uhr (§ 81 Abs 1); Ergänzung bis Freitag, 20., 13 Uhr
+    (§ 39); Erklärung nach § 38 Abs 4 bis Montag, 16. -/
+example :
+    rechtzeitig .landesvorschlag ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 18⟩, 780⟩ = .ja ∧
+    rechtzeitig .landesvorschlag ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 18⟩, 781⟩ = .nein ∧
+    rechtzeitig .ergaenzung ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 20⟩, 780⟩ = .ja ∧
+    rechtzeitig .ergaenzung ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 20⟩, 781⟩ = .nein ∧
+    rechtzeitig .erklaerungSelberKreis ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 16⟩, 1440⟩ = .ja ∧
+    rechtzeitig .erklaerungSelberKreis ⟨2025, 1, 19⟩ ⟨Datum.toTag ⟨2024, 12, 17⟩, 0⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.BgldLTWO.Vorschlag
