@@ -8,6 +8,7 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.AZG.Teilzeit19d
 import AustrianLawLean.BPGG.Angehoerigenbonus
@@ -130,6 +131,11 @@ def selbstversicherung : Jahr → List Nat
 def serviceEntgelt : Jahr → List Nat
   | .j2026 => (ASVG.RezeptgebuehrAufwertung.serviceEntgeltCent 2026).toList
   | .j2027 => (ASVG.RezeptgebuehrAufwertung.serviceEntgeltCent 2027).toList
+
+/-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
+def zuverdienstSchutzfrist : Jahr → List Nat
+  | .j2026 => (ASVG.Schutzfrist122.zuverdienstgrenze 2026).toList
+  | .j2027 => (ASVG.Schutzfrist122.zuverdienstgrenze 2027).toList
 
 /-- Familienbeihilfe je Kind und Monat: unter 3, ab 3, ab 10, ab 19 Jahren, in Cent. -/
 def familienbeihilfe : Jahr → List Nat
@@ -420,6 +426,7 @@ theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j20
 theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1219] ∧ wochengeldSelbstversichert .j2027 = [1260] := by decide
 theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
 theorem zeileServiceEntgelt : serviceEntgelt .j2026 = [2685] ∧ serviceEntgelt .j2027 = [2810] := by decide
+theorem zeileZuverdienstSchutzfrist : zuverdienstSchutzfrist .j2026 = [70874] ∧ zuverdienstSchutzfrist .j2027 = [74134] := by decide
 theorem zeileDienstgeberFreibetrag : dienstgeberFreibetrag .j2026 = [146000, 109500] ∧ dienstgeberFreibetrag .j2027 = [146000, 109500] := by decide
 theorem zeileTeilzeitStellen : teilzeitStellen .j2026 = [10000] ∧ teilzeitStellen .j2027 = [10000] := by decide
 theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
