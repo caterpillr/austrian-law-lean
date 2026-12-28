@@ -62,6 +62,7 @@ Suche im RIS (`Oö. GemO 1990 §8`, `§12`, `§13`, Vfgh und Vwgh, 28. Dezember 
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln wegen der COVID-19-Pandemie (2020) zu Fristen: nicht geprüft und nicht gerechnet.
 * § 6 (öffentliche Interessen, Abwägung, Gebietszuweisung bei Landesgrenzen), § 11 (Grenzstreit), die vermögensrechtliche
   Auseinandersetzung selbst, § 12 Abs 2 bis 3b (§ 108, Auflösung, Verordnungen des Regierungskommissärs): Organisation und
   Ermessen.

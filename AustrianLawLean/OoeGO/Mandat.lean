@@ -53,7 +53,11 @@ Amtsverschwiegenheit durch die Geheimhaltungsverpflichtung und ändern nichts an
 
 ## Rechtsprechung
 
-Suche im RIS (`Oö. GemO 1990 §18`, `§20`, `§22`, `§23`, `§30`, Vfgh und Vwgh, 28. Dezember 2026): kein Rechtssatz.
+Suche im RIS am 28. Dezember 2026: nach Norm (`Oö. GemO 1990 §18`, `§20`, `§22`, `§23`, `§30`, Vfgh und Vwgh) kein Treffer, nach
+den Worten ‚Oö. Gemeindeordnung Mandatsverlust‘ (Vfgh) vier Treffer. Keiner legt die hier gerechneten Regeln der geltenden
+Fassung aus: VfGH 7. 3. 2002, WII-1/01 (ECLI:AT:VFGH:2002:WII1.2001) betrifft einen früheren Verlustgrund des § 30 (nachträgliche
+Hinderung der Wählbarkeit bei Parteiaustritt), WII-2/01 und VfGH 14. 3. 1997, WII-1/96 die Abberufung (`OoeGO.Vorstand`), VfGH
+10. 12. 1951, B177/51 die Niederlegung nach einer älteren Gemeindeordnung.
 
 ## Befunde
 
@@ -62,6 +66,7 @@ Suche im RIS (`Oö. GemO 1990 §18`, `§20`, `§22`, `§23`, `§30`, Vfgh und Vw
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln wegen der COVID-19-Pandemie (2020) zu Fristen: nicht geprüft und nicht gerechnet.
 * § 18 Abs 3 (Informationsrecht), §§ 18a, 18b (Fraktionen, Ausschüsse), § 19 Abs 1 und 3 (Dauer der Funktionsperiode, sie endet
   mit der Angelobung der Nachfolger), § 20 Abs 3 bis 7 (Leitung, Gelöbnis, Reihenfolge der Wahlen), § 21 (Aufzählung der Enden).
 * Die Wählbarkeit nach §§ 24 Oö. Kommunalwahlordnung (Z 1 bis 3): Eingaben. Die Wertung ‚triftiger Grund‘.

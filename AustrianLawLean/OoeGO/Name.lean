@@ -58,6 +58,8 @@ Suche im RIS (`Oö. GemO 1990 §3`, `§4a`, Vfgh und Vwgh, 28. Dezember 2026): k
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln wegen der COVID-19-Pandemie (2020) zu Fristen: nicht geprüft und nicht gerechnet.
+* Die Verjährung der Verwaltungsübertretungen (§§ 31 VStG) und die Strafbemessung.
 * §§ 1, 2 und 4 (Begriff, Namensänderung, Verleihung des Wappens): Organisation und Ermessen ohne Zahl; § 2 Abs 1 verlangt nur,
   dass öffentliche Rücksichten die Versagung tragen.
 * § 4a Abs 3 Z 1 und 3 (Missbrauch, Herabsetzung des Ansehens): Wertungen; § 4a Abs 1 (Verwendung unter Wahrung des Ansehens).
