@@ -2160,6 +2160,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinAbnahme
 import AustrianLawLean.Fragen.FuehrerscheinAusland
+import AustrianLawLean.Fragen.FuehrerscheinCodes
 import AustrianLawLean.Fragen.FuehrerscheinEntzug
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinKrankheit
@@ -2409,6 +2410,7 @@ import AustrianLawLean.Fragen.OGAnmeldungBeteiligung
 import AustrianLawLean.Fragen.OGGeschaeftsfuehrungAllaussagen
 import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
+import AustrianLawLean.Fragen.OldtimerUndAutostrafen
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeLandesbedienstete
@@ -2749,6 +2751,12 @@ import AustrianLawLean.FSG.Vormerkdelikte30a
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSG.Zuverlaessigkeit7
+import AustrianLawLean.FSGDV.Auslandsklassen8
+import AustrianLawLean.FSGDV.Codes2
+import AustrianLawLean.FSGDV.ErsteHilfe6
+import AustrianLawLean.FSGDV.Mopedpruefung11
+import AustrianLawLean.FSGDV.MotorradAusbildung7
+import AustrianLawLean.FSGDV.Verkehrscoaching14
 import AustrianLawLean.FSGGV.AerzteKosten22
 import AustrianLawLean.FSGGV.Anfaelle12
 import AustrianLawLean.FSGGV.DiagrammAnfall
@@ -3516,6 +3524,7 @@ import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Abschleppen
+import AustrianLawLean.KFG.AlteFahrzeuge
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Anhaenger
 import AustrianLawLean.KFG.Aufschriften
@@ -3524,6 +3533,7 @@ import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Ausruestung
 import AustrianLawLean.KFG.Autoimport
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.KFG.Beiraete
 import AustrianLawLean.KFG.Beladung
 import AustrianLawLean.KFG.Beleuchtung
 import AustrianLawLean.KFG.Blaulicht
@@ -3540,6 +3550,7 @@ import AustrianLawLean.KFG.Fristenhemmung
 import AustrianLawLean.KFG.Geltung
 import AustrianLawLean.KFG.GurtUndHelm
 import AustrianLawLean.KFG.HistorischeFahrzeuge
+import AustrianLawLean.KFG.Inkrafttreten
 import AustrianLawLean.KFG.InsAusland
 import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Kennzeichentafeln
@@ -3558,6 +3569,7 @@ import AustrianLawLean.KFG.Plakettendatenbank
 import AustrianLawLean.KFG.Probefahrten
 import AustrianLawLean.KFG.Pruefstellen
 import AustrianLawLean.KFG.Radarblocker
+import AustrianLawLean.KFG.Sachverstaendige
 import AustrianLawLean.KFG.Schulfahrten
 import AustrianLawLean.KFG.Sonderfahrzeuge
 import AustrianLawLean.KFG.Strafen

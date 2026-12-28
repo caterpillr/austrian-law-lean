@@ -3,8 +3,8 @@ import AustrianLawLean.VStG.Strafverfahren
 /-!
 # Strafen des KFG (§ 134 Abs 1 bis 5 KFG)
 
-Fassung: RIS, geltende Fassung am 6. Dezember 2026. KFG 1967 § 134 (`NOR40279612`); VStG § 50
-(`NOR40280811`, siehe `VStG/Strafverfahren`).
+Fassung: RIS, geltende Fassung am 28. Dezember 2026. KFG 1967 § 134 (`NOR40279612`). Zu § 50 VStG
+siehe `VStG/Strafverfahren`. Die übrigen Absätze des § 134 stehen in `KFG/Strafrahmen`.
 
 Zitate:
 * **§ 134 Abs 1 KFG** (Auszug): „Wer 1. diesem Bundesgesetz oder 2. den auf Grund dieses Bundesgesetzes
@@ -68,13 +68,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs1" --gericht Vwgh --text` (151 Treffer, die zehn
-neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rechtssätzen (Wortlaut):
+neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer), am 28. Dezember 2026 auch `"KFG 1967 §134 Abs2"` (8 Treffer, drei Entscheidungen gelesen). Aus den Rechtssätzen (Wortlaut):
 * VwGH Ra 2025/02/0124 (3. November 2025, `ECLI:AT:VWGH:2025:RA2025020124.L05`): Die Wertigkeit des geschützten Rechtsgutes »findet ihren Ausdruck auch in der Höhe des gesetzlichen Strafrahmens, der für
   entsprechende Zuwiderhandlungen gemäß § 134 Abs. 1 Z 1 KFG 1967 immerhin Geldstrafen bis zu € 10.000« (im Original `10.000,--`)
   »vorsieht«. Das bestätigt den Wortlaut (Strafrahmen) und gibt ihm nichts hinzu.
 * VwGH Ra 2026/11/0032 (22. Juni 2026, `.L02`): Die Nichterteilung einer fristgerechten Lenkerauskunft
   »erfüllt […] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134 Abs. 1 Z 1 KFG 1967 in
   objektiver Hinsicht« (siehe `KFG/Lenkerauskunft`).
+* VwGH Ra 2016/02/0016 (22. Februar 2016, `ECLI:AT:VWGH:2016:RA2016020016.L01`): Der Lenker gilt »nicht ohne
+  weiteres als Vertreter des Zulassungsbesitzers«, sondern »nur dann, wenn ein Verdacht einer Übertretung
+  durch den Zulassungsbesitzer besteht«. Sonst kann sich der Zulassungsbesitzer gegen die
+  Sicherheit nicht beschweren, wenn ihn die Maßnahme auch nicht anders betrifft.
+* VwGH 98/03/0356 (21. April 1999, `ECLI:AT:VWGH:1999:1998030356.X05`), zu Abs 2 Z 1: Die Ausnahme »setzt voraus, dass durch die Tat, also durch die
+  (straffrei bleibende) Verwaltungsübertretung, ein Sachschaden entstanden ist«. Bei Fehlern mit dem Schaublatt ist das nicht so.
+* VwGH 90/02/0051 (19. Dezember 1990, `ECLI:AT:VWGH:1990:1990020051.X03`), zu Abs 2 Z 1: Wer durch die Übertretung keinen Unfall verursacht hat, kann
+  sich nicht darauf berufen, dann erst recht straffrei zu sein.
+* VwGH 98/10/0040 (11. Mai 1998, `ECLI:AT:VWGH:1998:1998100040.X01`), zu Abs 2 Z 2: Es genügt, wenn das Verhalten ein wesentlicher Teil einer gerichtlich strafbaren
+  Handlung sein könnte. Die Tatbestände müssen nicht gleich sein.
 * Zu Abs 3c, 3d und 5 wurde keine Rechtsprechung des VwGH gefunden (Abs 5: Abfrage ohne Treffer; zu
   Abs 3c und 3d nur die Treffer zu `§134 Abs1`).
 
@@ -86,10 +96,10 @@ neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rec
   Vorstrafen auch beides nebeneinander, aber nur, wenn es einer Freiheitsstrafe bedarf (der Satz
   zeigt: mehr Vorstrafen machen die schärfste zulässige Strafe nie milder; ohne Bedarf bleibt es bei der
   Geldstrafe).
-* **Sachschaden und Meldung: keine Verwaltungsübertretung (`unfall_beispiele`):** Bei einem Unfall nur
-  mit Sachschaden gilt die Tat nicht als Verwaltungsübertretung, wenn die Polizei verständigt oder die
-  Identität nachgewiesen wurde; gilt auch bei Personenschaden nicht, außer die Tat ist gerichtlich
-  strafbar (Z 2). Ohne Meldung bleibt es eine Verwaltungsübertretung.
+* **Sachschaden und Meldung: keine Verwaltungsübertretung (`unfall_beispiele`):** Ist durch die Tat
+  selbst nur Sachschaden entstanden, gilt sie nicht als Verwaltungsübertretung, wenn die Polizei verständigt oder die
+  Identität nachgewiesen wurde. Bei Personenschaden hilft die Meldung nicht. Ist die Tat gerichtlich
+  strafbar (Z 2), gilt sie ebenfalls nicht als Verwaltungsübertretung. Ohne Meldung bleibt sie eine.
 * **Das Organmandat für das Telefonieren (100 Euro) liegt über der allgemeinen Grenze des VStG
   (`organmandat_ueber_vstg_grenze`):** § 50 Abs 1 VStG lässt Organstrafverfügungen nur bis 90 Euro zu,
   soweit die Verwaltungsvorschriften nicht anderes bestimmen; Abs 3c nennt 100 Euro, Abs 3d 50 Euro. Die
@@ -97,8 +107,8 @@ neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rec
   Behördenhöchstbetrag (`organ_unter_behoerde`). Wem das Telefonieren aus bildgebender Verkehrsüberwachung vorgeworfen
   wird, dem kann kein Organmandat vorgeschrieben werden (`strafe_bildgebend`).
 * **Vorläufige Sicherheit und Vertreter (`sicherheit_beispiele`, `lenker_vertreter_beispiele`):** Bis
-  6 500 Euro; der Lenker gilt als Vertreter des Zulassungsbesitzers nur, wenn dieser oder sein Vertreter
-  nicht anwesend ist und der Lenker Dienstnehmer oder sonst in einem Arbeitsverhältnis ist oder im
+  6 500 Euro; der Lenker gilt als Vertreter des Zulassungsbesitzers nur, wenn der Verdacht den
+  Zulassungsbesitzer trifft (VwGH Ra 2016/02/0016), dieser oder sein Vertreter nicht anwesend ist und der Lenker Dienstnehmer oder sonst in einem Arbeitsverhältnis ist oder im
   Auftrag oder Interesse des Zulassungsbesitzers fährt.
 * **Beleg an den Zulassungsbesitzer (`beleg_beispiele`):** Nur wenn die Organstrafverfügung nach § 50
   Abs 1 VStG zulässig wäre, der Lenker dem Organ unbekannt ist und weder Übergabe noch Hinterlassung am
@@ -112,10 +122,16 @@ berechnet.
 
 ## Nicht modelliert
 
-* Die anderen Absätze: Abs 1a bis 1d (Fahrpersonal, Hersteller, Reifenkennzeichnung), Abs 1b
-  (Mindeststrafen bei Fahrzeitverstößen), Abs 3 (Sofortkassierung bis 210 Euro, Fehlzündungen), Abs 3a
-  und 3b (Geschwindigkeitsfeststellung mit Fahrtschreiber und Abschnittskontrolle), Abs 4a und 4b
-  (Fahrtunterbrechung, Beschlagnahme), Abs 6 bis 8 (Verfall).
+* @nicht-modelliert 10011384/p134/abs1/z1: Verstoß gegen das KFG selbst; die Strafe ist bei allen Ziffern gleich.
+* @nicht-modelliert 10011384/p134/abs1/z2: Verstoß gegen Verordnungen und Bescheide dazu.
+* @nicht-modelliert 10011384/p134/abs1/z3: Lenkzeiten, Pausen und Ruhezeiten nach der VO (EG) 561/2006.
+* @nicht-modelliert 10011384/p134/abs1/z4: Fahrtschreiber nach der VO (EU) 165/2014.
+* @nicht-modelliert 10011384/p134/abs1/z5: Lenkzeiten nach dem AETR.
+* @nicht-modelliert 10011384/p134/abs1/z6: Lenkzeiten nach dem Abkommen mit dem Vereinigten Königreich.
+* @nicht-modelliert 10011384/p134/abs1/s1/satz2: Taten auf dem Weg von einer Grenzstelle im Ausland zur Grenze.
+* @nicht-modelliert 10011384/p134/abs1/s1/satz6: Auch der Versuch ist strafbar.
+* @nicht-modelliert 10011384/p134/abs3c/satz3: Handy am Steuer in der Probezeit: Die Führerscheinbehörde wird verständigt.
+* @nicht-modelliert 10011384/p134/abs4/satz2: Dieselbe Grenze gilt für die Beschlagnahme nach § 37a VStG.
 * Die Strafbemessung im Rahmen, Verjährung (siehe `VStG/Verjaehrung`), Kumulation (§ 22 VStG), die
   Ausnahme vom Strafrahmen bei der Anonymverfügung (§ 49a VStG) im Einzelnen.
 * Die Erreichbarkeit der Bestrafung selbst (Tatbestände stehen in anderen Modulen, etwa
@@ -135,10 +151,13 @@ open AustrianLawLean.VStG.Strafverfahren
 /-- § 134 Abs 1 Satz 1 KFG: Höchste Geldstrafe in Euro. -/
 def hoechststrafeEuro : Nat := 10000
 
-/-- § 134 Abs 1 Satz 1 KFG: Ersatzfreiheitsstrafe bei Uneinbringlichkeit, höchstens in Wochen. -/
+/-- § 134 Abs 1 Satz 1 KFG: Ersatzfreiheitsstrafe bei Uneinbringlichkeit, höchstens in Wochen.
+    * @key 10011384/p134/abs1/s1/satz1 -/
 def ersatzfreiheitsstrafeWochen : Nat := 6
 
-/-- § 134 Abs 1 KFG: Ist die Geldstrafe im Rahmen? -/
+/-- § 134 Abs 1 KFG: Liegt die Geldstrafe unter der Höchststrafe? Mindestens 7 Euro sind es nach § 13 VStG, siehe `KFG.Strafrahmen.strafeImRahmen`.
+    * @key 10011384/p134/abs1/satz1
+    * @key 10011384/p134/abs1/s1/satz1 -/
 def geldstrafeImRahmen (euro : Nat) : Bool := decide (euro ≤ hoechststrafeEuro)
 
 /-- Die schärfste zulässige Strafe. -/
@@ -159,7 +178,10 @@ def Strafmittel.rang : Strafmittel → Nat
 
 /-- § 134 Abs 1 Satz 3 bis 5 KFG: Die schärfste zulässige Strafe, wenn der Täter wegen der gleichen
     Zuwiderhandlung schon `vorstrafen` Mal bestraft wurde. Freiheitsstrafe nur, wenn es ihrer bedarf
-    (`bedarf`, Parameter). -/
+    (`bedarf`, Parameter).
+    * @key 10011384/p134/abs1/s1/satz3
+    * @key 10011384/p134/abs1/s1/satz4
+    * @key 10011384/p134/abs1/s1/satz5 -/
 def schaerfsteZulaessige (vorstrafen : Nat) (bedarf : Bool) : Strafmittel :=
   if bedarf && 2 ≤ vorstrafen then .geldUndFreiheitsstrafe
   else if bedarf && 1 ≤ vorstrafen then .geldOderFreiheitsstrafe
@@ -171,7 +193,7 @@ theorem rueckfall_beispiele :
     schaerfsteZulaessige 1 true = .geldOderFreiheitsstrafe ∧
     schaerfsteZulaessige 2 true = .geldUndFreiheitsstrafe ∧
     schaerfsteZulaessige 5 false = .nurGeldstrafe ∧
-    geldstrafeImRahmen 10000 = true ∧ geldstrafeImRahmen 10001 = false := by
+    geldstrafeImRahmen 10000 = true ∧ geldstrafeImRahmen 10001 = false ∧ ersatzfreiheitsstrafeWochen = 6 := by
   decide
 
 /-- Befund: Mehr Vorstrafen machen die schärfste zulässige Strafe nie milder. -/
@@ -184,12 +206,17 @@ theorem schaerfste_nie_milder (n m : Nat) (b : Bool) (h : n ≤ m) :
 
 /-! ## Unfall mit Sachschaden (Abs 2) -/
 
-/-- § 134 Abs 2 KFG: Gilt die Zuwiderhandlung nicht als Verwaltungsübertretung? Bei einem Unfall nur
-    mit Sachschaden, wenn die Polizeiinspektion ohne Aufschub verständigt wurde oder die Beteiligten
-    ihre Identität nachgewiesen haben (Z 1), oder wenn die Tat gerichtlich strafbar ist (Z 2). -/
-def keineVerwaltungsuebertretung (nurSachschaden polizeiVerstaendigt identitaetNachgewiesen
+/-- § 134 Abs 2 KFG: Gilt die Zuwiderhandlung nicht als Verwaltungsübertretung? Wenn durch die Tat bei einem
+    Unfall nur Sachschaden entstanden ist (`nurSachschadenDurchTat`; die Übertretung muss den Schaden verursacht haben) und die Polizeiinspektion ohne Aufschub verständigt wurde oder die Beteiligten
+    ihre Identität nachgewiesen haben (Z 1), oder wenn die Tat gerichtlich strafbar ist (Z 2).
+    * @key 10011384/p134/abs2/satz1
+    * @key 10011384/p134/abs2/z1/satz1
+    * @key 10011384/p134/abs2/z1/lita
+    * @key 10011384/p134/abs2/z1/litb
+    * @key 10011384/p134/abs2/z2 -/
+def keineVerwaltungsuebertretung (nurSachschadenDurchTat polizeiVerstaendigt identitaetNachgewiesen
     gerichtlichStrafbar : Bool) : Bool :=
-  (nurSachschaden && (polizeiVerstaendigt || identitaetNachgewiesen)) || gerichtlichStrafbar
+  (nurSachschadenDurchTat && (polizeiVerstaendigt || identitaetNachgewiesen)) || gerichtlichStrafbar
 
 /-- Beispiele: Sachschaden mit Meldung: keine Verwaltungsübertretung; ohne Meldung: doch; bei
     Personenschaden: doch (auch mit Meldung), außer gerichtlich strafbar. -/
@@ -239,7 +266,14 @@ def behoerdeHoechst : Delikt → Nat
   | .gurtOderHelm => 100
 
 /-- § 134 Abs 3c und 3d KFG: Bei einer Anhaltung mit Organstrafverfügung; wird die Zahlung verweigert
-    oder bei Feststellung aus bildgebender Überwachung von der Behörde bis zum Höchstbetrag. -/
+    oder bei Feststellung aus bildgebender Überwachung von der Behörde bis zum Höchstbetrag.
+    * @key 10011384/p134/abs3c/satz1
+    * @key 10011384/p134/abs3c/satz2
+    * @key 10011384/p134/abs3d/satz1
+    * @key 10011384/p134/abs3d/z1
+    * @key 10011384/p134/abs3d/z2
+    * @key 10011384/p134/abs3d/s1/satz1
+    * @key 10011384/p134/abs3d/s1/satz2 -/
 def strafe (d : Delikt) (f : Feststellung) (zahlungVerweigert : Bool) : Strafe :=
   match f with
   | .anhaltung => if zahlungVerweigert then .geldstrafeBis (behoerdeHoechst d)
@@ -279,16 +313,19 @@ theorem organmandat_ueber_vstg_grenze :
     `sicherheit_novelle`). Dort stehen auch die übrigen Absätze des § 134. -/
 def sicherheitHoechstEuro : Nat := 6500
 
-/-- § 134 Abs 4 Satz 1 KFG: Darf diese Sicherheit festgesetzt werden? -/
+/-- § 134 Abs 4 Satz 1 KFG: Ist dieser Betrag als Sicherheit erlaubt? Geprüft wird nur die Höhe. Ob überhaupt eine Sicherheit verlangt werden darf, richtet sich nach § 37a VStG, siehe `VStG.Sicherheit37`: Der Täter muss auf frischer Tat betreten werden, und die Verfolgung muss sonst erheblich erschwert sein oder ein Grund für eine Festnahme vorliegen.
+    * @key 10011384/p134/abs4/satz1 -/
 def sicherheitZulaessig (euro : Nat) : Bool := decide (euro ≤ sicherheitHoechstEuro)
 
-/-- § 134 Abs 4 Satz 3 KFG: Gilt der Lenker als Vertreter des Zulassungsbesitzers? Nur, wenn weder
+/-- § 134 Abs 4 Satz 3 KFG: Gilt der Lenker als Vertreter des Zulassungsbesitzers? Nur, wenn der
+    Verdacht den Zulassungsbesitzer trifft (`verdachtGegenBesitzer`), weder
     der Zulassungsbesitzer noch sein bestellter Vertreter anwesend ist und der Lenker Dienstnehmer,
     in einem sonstigen Arbeitsverhältnis oder im Auftrag oder Interesse des Zulassungsbesitzers
-    unterwegs ist. -/
-def lenkerAlsVertreter (zulassungsbesitzerOderVertreterAnwesend dienstnehmer sonstigesArbeitsverhaeltnis
+    unterwegs ist.
+    * @key 10011384/p134/abs4/satz3 -/
+def lenkerAlsVertreter (verdachtGegenBesitzer zulassungsbesitzerOderVertreterAnwesend dienstnehmer sonstigesArbeitsverhaeltnis
     imAuftragOderInteresse : Bool) : Bool :=
-  !zulassungsbesitzerOderVertreterAnwesend &&
+  verdachtGegenBesitzer && !zulassungsbesitzerOderVertreterAnwesend &&
     (dienstnehmer || sonstigesArbeitsverhaeltnis || imAuftragOderInteresse)
 
 /-- Beispiele: alle Ausgänge. -/
@@ -297,18 +334,23 @@ theorem sicherheit_beispiele :
   decide
 
 /-- Beispiele: Der Fahrer des Firmenwagens vertritt den abwesenden Zulassungsbesitzer; nicht, wenn der
-    Zulassungsbesitzer selbst dabei ist, und nicht, wenn der Lenker keinerlei Verbindung hat. -/
+    Zulassungsbesitzer selbst dabei ist, nicht, wenn der Lenker keinerlei Verbindung hat, und nicht, wenn
+    nur der Lenker selbst verdächtig ist. -/
 theorem lenker_vertreter_beispiele :
-    lenkerAlsVertreter false true false false = true ∧
-    lenkerAlsVertreter true true false false = false ∧
-    lenkerAlsVertreter false false false false = false := by
+    lenkerAlsVertreter true false true false false = true ∧
+    lenkerAlsVertreter true false false true false = true ∧
+    lenkerAlsVertreter true false false false true = true ∧
+    lenkerAlsVertreter true true true false false = false ∧
+    lenkerAlsVertreter true false false false false = false ∧
+    lenkerAlsVertreter false false true false false = false := by
   decide
 
 /-! ## Beleg an den Zulassungsbesitzer (Abs 5) -/
 
 /-- § 134 Abs 5 KFG: Darf der Beleg (Organstrafverfügung) dem Zulassungsbesitzer zugestellt werden?
     Voraussetzungen: eine unter § 50 Abs 1 VStG fallende Übertretung, ein dem anzeigenden Organ
-    unbekannter Lenker, und weder Übergabe an den Täter noch Hinterlassung am Tatort möglich. -/
+    unbekannter Lenker, und weder Übergabe an den Täter noch Hinterlassung am Tatort möglich.
+    * @key 10011384/p134/abs5 -/
 def belegAnZulassungsbesitzer (unterOrganstrafverfuegung lenkerUnbekannt uebergabeMoeglich : Bool) :
     Bool :=
   unterOrganstrafverfuegung && lenkerUnbekannt && !uebergabeMoeglich
