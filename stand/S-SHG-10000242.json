@@ -16,9 +16,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/SbgSHG/Ersatz.lean"
+        "AustrianLawLean/SbgSHG/Ersatz.lean",
+        "AustrianLawLean/SbgSHG/Heim.lean"
       ],
-      "notiz": "nur Verweis in § 45 Abs 1 (Unterbringung), Inhalt nicht modelliert"
+      "historisch": [
+        "LSB40024115",
+        "LSB40027685"
+      ]
     },
     {
       "kurz": "S.SHG",
@@ -102,6 +106,159 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40011858",
+      "hash": "sha256:00fb552ae28a764f339d8a331653287a92a5315c5d40f73757d679c76ee1d1ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40031123",
+      "hash": "sha256:b48831c99edd502ab878cf2554b80a8cdd132d930e38a7e53f55b1b8e7377dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12002799",
+      "hash": "sha256:b4f20e56a3e3a6594b27a23315489cc26c22c95a87e324bd0aa95592cde91042",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40024114",
+      "hash": "sha256:5469ebef72bf37feb48646b0955d061d3a107b8d7127194b803c912f209a0c23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean",
+        "AustrianLawLean/SbgSHG/Heim.lean"
+      ],
+      "historisch": [
+        "LSB40007234"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40012693",
+      "hash": "sha256:f6f05d8b591f97b3cd483cd64758ae3c08addc8936a5fda1a42d1e7a977c3f45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Richtsatz.lean"
+      ],
+      "historisch": [
+        "LSB40011162"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LSB12009906",
+      "hash": "sha256:317b4f3a16391847f1779d7045a487b4745c291b8d6be2fe195887b903888fbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Richtsatz.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40029211",
+      "hash": "sha256:64184fb1f400fe21beb4420b5402411c5912cdd0d2be1c231da65bf85130f293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LSB40027686"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40029212",
+      "hash": "sha256:ef5e4efb79bc918f3fa1b6274ba1a901577855b691fe324454e81f5b6b82a1d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LSB12002841",
+      "hash": "sha256:97f3cfbb60fa9ae0749f9c55b687a38f7ed4073bf159699cb935f5ca711a6941",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "S-SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40026268",
+      "hash": "sha256:c02cdfc95b5686984488017f10cf09f25444656e92bd17d37d5db564c2f88d42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Rueckerstattung.lean"
+      ],
+      "historisch": [
+        "LSB40015883"
       ]
     }
   ]
