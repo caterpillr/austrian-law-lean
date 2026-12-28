@@ -29,7 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 15 gilt ab 6. Februar 2015, § 23 Abs 2 ab 6. Februar 2024. § 82g Z 1 lässt die bei Inkrafttreten der Novelle LGBl Nr 21/2024
 bestehenden genehmigten Pachtverträge für die restliche Vertragsdauer in Geltung; ob das auch den Aufwandersatz bei Altverträgen
-berührt, sagt er nicht (**Lesart**: § 23 Abs 2 gilt für die Bestellung ab 6. Februar 2024). Vor dem jeweiligen Beginn: `none`.
+berührt, sagt er nicht (**Lesart**: § 23 Abs 2 gilt für die Bestellung ab 6. Februar 2024; liegt nur die Aufforderung davor,
+ist offen, ob sie die Pflicht auslösen kann). Vor dem jeweiligen Beginn: `none`.
 
 ## Rechtsprechung
 
@@ -47,8 +48,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §15"`: Justiz 0, Vwgh 1
 ## Befunde
 
 * **Versagung beendet die Pacht, bis dahin haftet das alte Mitglied:** Wird bei der Auswechslung von Jagdgesellschaftern die Zustimmung oder die Genehmigung versagt,
-  erlischt nach Abs 8 Satz 2 das Pachtverhältnis; solange eine Entscheidung fehlt, ist der Ausgang offen und die alte solidarische
-  Haftung bleibt (`haftung_bis_zur_genehmigung`).
+  erlischt nach Abs 8 Satz 2 das Pachtverhältnis (`versagung_beendet`); solange eine Entscheidung fehlt, ist der Ausgang offen und
+  die alte solidarische Haftung bleibt (`haftung_bis_zur_genehmigung`, entfaltet die Definition).
 
 ## Nicht modelliert
 
@@ -60,7 +61,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §15"`: Justiz 0, Vwgh 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 23 Steiermärkisches Jagdgesetz 1986 | `haftung_bis_zur_genehmigung`, `neuer_verwalter_nur_mit_voraussetzungen`
+-- Modultabelle: §§ 15, 23 Steiermärkisches Jagdgesetz 1986 | `versagung_beendet`, `wirksam_nur_mit_beiden`
 
 namespace AustrianLawLean.StmkJagdG.Pachtbindung
 
@@ -95,6 +96,10 @@ inductive Jagdart where
     @nicht-modelliert 20000850/p15/abs3: Ausschluss durch die Behörde.
     @nicht-modelliert 20000850/p15/abs4: Ausschluss durch die Behörde.
     @nicht-modelliert 20000850/p15/abs5: Ausschluss bekannter Pachtwerber von der Versteigerung.
+    @nicht-modelliert 20000850/p15/abs7/satz1: Zulassung einer Jagdgesellschaft, in `StmkJagdG.Pacht`.
+    @nicht-modelliert 20000850/p15/abs7/satz2: Vertretung der Jagdgesellschaft durch Obmann oder Bevollmächtigten, keine Rechnung.
+    @nicht-modelliert 20000850/p15/abs7/satz3: Bekanntgabe des Jagdverwalters bei der Bewerbung, Verfahrensschritt ohne genannte Rechtsfolge.
+    @nicht-modelliert 20000850/p15/abs8/satz5: Anmerkung des RIS zur Fassung, keine Norm.
     Abs 6 Satz 1: Gemeinden können zur Pachtung von Eigenjagden zugelassen werden, Agrargemeinschaften
     und andere juristische Personen zur Pachtung von Eigen- und Gemeindejagden; beide brauchen für die ganze Pachtdauer einen
     Jagdverwalter. `some true` heißt nur „kann zugelassen werden“; eine Gemeinde bei einer Gemeindejagd nennt der Satz nicht
@@ -120,7 +125,11 @@ def verwalterwechsel (am : Datum) (erfuelltVoraussetzungen : Bool) : Option Wech
   if Datum.lt am beginn15 then none else some (if erfuelltVoraussetzungen then .bestellen else .erlischt)
 
 /-- @key 20000850/p23/abs1/satz2 § 23 Abs 1 Satz 2: Ein Jagdverwalter erfüllt die Voraussetzungen des § 15 Abs 1 und 2: gültige
-    Jagdkarte und Nachweis des Besitzes durch 5 Jahre. -/
+    Jagdkarte und Nachweis des Besitzes durch 5 Jahre.
+    @nicht-modelliert 20000850/p23/abs1/satz1: Verwaltungsaufgabe ohne Rechnung.
+    @nicht-modelliert 20000850/p23/abs1/satz3: Höchstdauer der Bestellung (eine Jagdpachtperiode); ohne Beginn und Ende der Periode nicht gerechnet.
+    @nicht-modelliert 20000850/p23/abs1/satz4: Haftung gegenüber der Behörde, keine Rechnung.
+    @nicht-modelliert 20000850/p23/abs1/satz5: Abberufung nach § 29, nicht modelliert. -/
 def verwalterGeeignet (gueltigeKarte : Bool) (kartenjahre : Nat) : Bool := gueltigeKarte && decide (5 ≤ kartenjahre)
 
 /-! ## Haftung der Gesellschafter (Abs 7 und 8) -/
@@ -196,20 +205,37 @@ def namhaftmachungBis (aufforderung tag : Datum) : Bool :=
 
 /-- @key 20000850/p23/abs2/satz1 Ist Aufwandersatz zu leisten? Nur, wenn die Jagdberechtigte trotz Aufforderung binnen eines
     Monats nicht namhaft gemacht hat (`namhaft`: Tag der Namhaftmachung, `none` gar nicht) **und** von Amts wegen bestellt wird.
-    `none` vor dem 6. Februar 2024. -/
-def aufwandersatzPflicht (aufforderung : Datum) (namhaft : Option Datum) (amtswegigBestellt : Bool) : Option Bool :=
-  if Datum.lt aufforderung beginn23 then none
-  else some <|
-    amtswegigBestellt && (match namhaft with
+    `bestellung` ist der Tag der amtswegigen Bestellung (ohne eine solche: der Tag der Beurteilung). `none` bei einer Bestellung
+    vor dem 6. Februar 2024 oder vor der Aufforderung; lag nur die Aufforderung davor, `offen` (**Lesart**).
+    @nicht-modelliert 20000850/p23/abs2/satz2: Höhe nach dem Gebührenanspruchsgesetz, durch Bescheid festgesetzt.
+    @nicht-modelliert 20000850/p23/abs2/satz3: Aufhebung der amtswegigen Bestellung, Verfahrensschritt.
+    @nicht-modelliert 20000850/p23/abs2/satz4: Anmerkung des RIS zur Fassung, keine Norm. -/
+def aufwandersatzPflicht (aufforderung bestellung : Datum) (namhaft : Option Datum) (amtswegigBestellt : Bool) :
+    Option Wertung :=
+  if Datum.lt bestellung beginn23 || Datum.lt bestellung aufforderung then none
+  else
+    let pflicht : Wertung := Wertung.ofBool (amtswegigBestellt && (match namhaft with
       | none => true
-      | some d => !namhaftmachungBis aufforderung d)
+      | some d => !namhaftmachungBis aufforderung d))
+    some (if Datum.lt aufforderung beginn23 then pflicht.und .offen else pflicht)
 
 /-! ## Sätze -/
 
-/-- Solange die Genehmigung nicht erteilt ist, haftet das ausgeschiedene Mitglied weiter. -/
+/-- Solange die Genehmigung nicht erteilt ist, haftet das ausgeschiedene Mitglied weiter (ausgewiesen: entfaltet die
+    Definition). -/
 theorem haftung_bis_zur_genehmigung (am : Datum) (h : Datum.lt am beginn15 = false) :
     ausgeschiedenHaftet am .gemeindejagd false = some .ja ∧ ausgeschiedenHaftet am .gemeindejagd true = some .offen := by
   simp [ausgeschiedenHaftet, h]
+
+/-- Ist die Zustimmung oder die Genehmigung versagt, erlischt das Pachtverhältnis, wie immer die andere Entscheidung ausfällt. -/
+theorem versagung_beendet (am : Datum) (h : Datum.lt am beginn15 = false) (g b : Entscheidung) (hv : g = .versagt ∨ b = .versagt) :
+    auswechslung am false g b = some .pachtErlischt := by
+  rcases hv with rfl | rfl
+  · cases b <;> simp [auswechslung, h]
+  · cases g <;> simp [auswechslung, h]
+
+example : auswechslung ⟨2026, 1, 1⟩ false .ausstehend .versagt = some .pachtErlischt :=
+  versagung_beendet _ (by decide) _ _ (.inr rfl)
 
 /-- Wirksam ist der Wechsel nur, wenn beide Entscheidungen erteilt sind und der Mitgliederstand nicht wächst. -/
 theorem wirksam_nur_mit_beiden (am : Datum) (v : Bool) (g b : Entscheidung) (h : auswechslung am v g b = some .wirksam) :
@@ -219,7 +245,8 @@ theorem wirksam_nur_mit_beiden (am : Datum) (v : Bool) (g b : Entscheidung) (h :
   · simp at h
   · cases v <;> cases g <;> cases b <;> simp_all
 
-/-- Bei einem Verwalterwechsel erlischt die Verpachtung genau dann, wenn die Voraussetzungen fehlen. -/
+/-- Bei einem Verwalterwechsel erlischt die Verpachtung genau dann, wenn die Voraussetzungen fehlen (ausgewiesen: entfaltet
+    die Definition). -/
 theorem neuer_verwalter_nur_mit_voraussetzungen (am : Datum) (h : Datum.lt am beginn15 = false) (g : Bool) :
     verwalterwechsel am g = some .erlischt ↔ g = false := by
   cases g <;> simp [verwalterwechsel, h]
@@ -262,12 +289,15 @@ example : ausgeschiedenHaftet ⟨2026, 1, 1⟩ .gemeindejagd false = some .ja :=
 /-- Aufforderung Montag, 1. Juni 2026: Ein Monat endet am Mittwoch, 1. Juli. Aufforderung 1. August 2026: Ende Dienstag,
     1. September. Aufforderung 15. Juli 2026: rechnerisch Samstag, 15. August (Feiertag), verschoben auf Montag, 17. August. -/
 example :
-    aufwandersatzPflicht ⟨2026, 6, 1⟩ (some ⟨2026, 7, 1⟩) true = some false ∧
-    aufwandersatzPflicht ⟨2026, 6, 1⟩ (some ⟨2026, 7, 2⟩) true = some true ∧
-    aufwandersatzPflicht ⟨2026, 7, 15⟩ (some ⟨2026, 8, 17⟩) true = some false ∧
-    aufwandersatzPflicht ⟨2026, 7, 15⟩ (some ⟨2026, 8, 18⟩) true = some true ∧
-    aufwandersatzPflicht ⟨2026, 6, 1⟩ none true = some true ∧
-    aufwandersatzPflicht ⟨2026, 6, 1⟩ none false = some false ∧
-    aufwandersatzPflicht ⟨2024, 2, 5⟩ none true = none := by decide +kernel
+    aufwandersatzPflicht ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 7, 1⟩) true = some .nein ∧
+    aufwandersatzPflicht ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 7, 2⟩) true = some .ja ∧
+    aufwandersatzPflicht ⟨2026, 7, 15⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 8, 17⟩) true = some .nein ∧
+    aufwandersatzPflicht ⟨2026, 7, 15⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 8, 18⟩) true = some .ja ∧
+    aufwandersatzPflicht ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ none true = some .ja ∧
+    aufwandersatzPflicht ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ none false = some .nein ∧
+    aufwandersatzPflicht ⟨2024, 1, 15⟩ ⟨2024, 3, 1⟩ none true = some .offen ∧
+    aufwandersatzPflicht ⟨2024, 1, 15⟩ ⟨2024, 3, 1⟩ none false = some .nein ∧
+    aufwandersatzPflicht ⟨2024, 1, 1⟩ ⟨2024, 2, 5⟩ none true = none ∧
+    aufwandersatzPflicht ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ none true = none := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Pachtbindung

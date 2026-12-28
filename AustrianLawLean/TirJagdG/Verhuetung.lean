@@ -40,6 +40,10 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Tir §52"`, Vwgh: 17 Treffer,
 Alle gelesenen Rechtssätze ergingen zu früheren Fassungen.
 * VwGH 2011/03/0177 vom 18. September 2013 (`ECLI:AT:VWGH:2013:2011030177.X05`): Maßnahmen nach § 52 dürfen nur erlassen
   werden, wenn die Voraussetzungen vorliegen und von der Behörde geprüft wurden.
+* VwGH 2003/03/0184 vom 4. Mai 2006 (`ECLI:AT:VWGH:2006:2003030184.X01`), zum Jagdgesetz 1983 (dort „Auflassung von
+  Futterplätzen“, Abs 4 Satz 2 wie heute): Daraus folge, dass die Auflassung nur angeordnet werden darf, wenn die Wildschäden
+  auf die ungünstige Lage des Futterplatzes zurückzuführen sind. Weil der Satz zur früheren Fassung erging, führt das Modell die
+  Auflassung ohne festgestellte ungünstige Lage als `offen` (`massnahmeZulaessig`, `.auflassung`).
 * VwGH 92/03/0266 vom 15. Juni 1994 (`ECLI:AT:VWGH:1994:1992030266.X01`), zum Jagdgesetz 1983: Es kommt auf die im
   Zeitpunkt des Bescheids aufgetretenen Wildschäden an, auch wenn sie ein früherer Pächter verursacht hat.
 * VwGH Ra 2017/03/0104 vom 19. Juni 2018 (`ECLI:AT:VWGH:2018:RA2017030104.L03`): Die Voraussetzungen der Vogelschutzrichtlinie
@@ -50,9 +54,9 @@ Alle gelesenen Rechtssätze ergingen zu früheren Fassungen.
 
 * **Akute Wolfsgefahr braucht keine Verständigung:** Die Entnahme nach Abs 1 hängt nur an der gegenwärtigen Gefahr auf
   Weide oder Alpschutzgebiet; Schadereignis, Verständigung und Verordnung spielen dort keine Rolle (`akut_ohne_verstaendigung`).
-* **Wildzaun nie ohne vier Jahre:** Haben sich die anderen Maßnahmen nicht als unzureichend erwiesen, ist der Zaunauftrag
+* **Wildzaun nie ohne erwiesene Unzulänglichkeit:** Haben sich die anderen Maßnahmen nicht als unzureichend erwiesen, ist der Zaunauftrag
   unzulässig, gleich wie die übrigen Voraussetzungen ausgehen (`zaun_nie_ohne_unzulaenglichkeit`).
-* **Eine Verordnung nach § 52a schließt nur Abs 2 aus:** Abs 1 bleibt „unbeschadet“ (`verordnung_sperrt_nur_abs2`).
+* **Eine Verordnung nach § 52a sperrt die Entnahme nach einem Ereignis (Abs 2):** (`verordnung_sperrt_abs2`).
 
 ## Nicht modelliert
 
@@ -116,8 +120,10 @@ def antragsberechtigt : Antragsteller → Bool
 inductive Massnahme where
   /-- lit a: Einzelschutz gefährdeter Forstpflanzen. -/
   | einzelschutz
-  /-- lit b: Fütterungsanlagen. -/
+  /-- lit b: Errichtung, Änderung oder Verlegung von Fütterungsanlagen. -/
   | fuetterung
+  /-- lit b: Auflassung von Fütterungsanlagen; `unguenstigeLage`: die Schäden gehen auf die ungünstige Lage zurück. -/
+  | auflassung (unguenstigeLage : Wertung)
   /-- lit c: Wildzäune. -/
   | wildzaun
   deriving DecidableEq, Repr
@@ -134,8 +140,10 @@ def zaunVoraussetzung (am : Datum) (monate : Option Nat) : Option Wertung :=
 /-- @key 10000088/p52/abs2 @key 10000088/p52/abs4/satz1 Darf diese Maßnahme des Abs 2 vorgeschrieben werden? Bei
     waldgefährdenden Wildschäden (in Schutzwaldsanierungsgebieten auch, wenn das Sanierungsziel durch vermehrte Schäden
     gefährdet wird), soweit erforderlich und verhältnismäßig ohne unzumutbare Erschwerung der Bewirtschaftung (Abs 4 Satz 1,
-    Wertung `verhaeltnismaessig`); Wildzäune zusätzlich nur nach `zaunVoraussetzung` (`monate`). `ja` heißt „zulässig“,
-    nicht „geboten“. `none` vor dem 1. April 2026. -/
+    Wertung `verhaeltnismaessig`); Wildzäune zusätzlich nur nach `zaunVoraussetzung` (`monate`). Die Auflassung einer
+    Fütterungsanlage ist ohne festgestellte ungünstige Lage `offen` (VwGH 2003/03/0184 zum Jagdgesetz 1983). `ja` heißt
+    „zulässig“, nicht „geboten“. `none` vor dem 1. April 2026.
+    @nicht-modelliert 10000088/p52/abs5/satz2: sinngemäße Anwendung des § 43 Abs 2 (Verfahren bei anderen Anlagen), nicht gelesen und nicht gerechnet. -/
 def massnahmeZulaessig (am : Datum) (waldgefaehrdend schutzwaldsanierung sanierungszielGefaehrdet : Bool)
     (erforderlich verhaeltnismaessig : Wertung) (m : Massnahme) (monate : Option Nat) : Option Wertung :=
   if Datum.lt am beginn then none
@@ -144,17 +152,24 @@ def massnahmeZulaessig (am : Datum) (waldgefaehrdend schutzwaldsanierung sanieru
       erforderlich).und verhaeltnismaessig
     match m with
     | .wildzaun => grund.und ((zaunVoraussetzung am monate).getD .offen)
+    | .auflassung lage => grund.und (match lage with | .ja => .ja | _ => .offen)
     | _ => grund
 
 /-- @key 10000088/p52/abs4/satz2 Müssen Maßnahmen nach lit b vorgeschrieben werden? Wenn die Schäden auf die ungünstige Lage
-    einer Fütterungsanlage oder das Fehlen einer Fütterung zurückgehen (im Rahmen des Abs 2, also bei waldgefährdenden Schäden;
-    diese Voraussetzung prüft `massnahmeZulaessig`). `ja` ist eine Pflicht, sonst sagt Satz 2 nichts
-    (`offen`; die Ermächtigung des Abs 2 bleibt). -/
-def fuetterungPflicht (am : Datum) (wegenFuetterung : Bool) : Option Wertung :=
-  if Datum.lt am beginn then none else some (if wegenFuetterung then .ja else .offen)
+    einer Fütterungsanlage oder das Fehlen einer Fütterung zurückgehen (`wegenFuetterung`). Die Pflicht besteht nur im Rahmen
+    des Abs 2 (waldgefährdende Schäden oder gefährdetes Sanierungsziel, sonst `nein`), bei Erforderlichkeit (Abs 2) und
+    Verhältnismäßigkeit (Abs 4 Satz 1). Geht der Schaden nicht auf die Fütterung zurück, sagt Satz 2 nichts (`offen`; die
+    Ermächtigung des Abs 2 bleibt). -/
+def fuetterungPflicht (am : Datum) (waldgefaehrdend schutzwaldsanierung sanierungszielGefaehrdet wegenFuetterung : Bool)
+    (erforderlich verhaeltnismaessig : Wertung) : Option Wertung :=
+  if Datum.lt am beginn then none
+  else some <|
+    if !(waldgefaehrdend || (schutzwaldsanierung && sanierungszielGefaehrdet)) then .nein
+    else if wegenFuetterung then erforderlich.und verhaeltnismaessig
+    else .offen
 
 /-- @key 10000088/p52/abs5/satz1 Die Grundeigentümerin oder der Grundeigentümer hat die Entfernung einer Fütterungsanlage nach
-    lit b zu dulden. -/
+    lit b zu dulden (ausgewiesen: Konstante ab dem Stichtag). -/
 def duldungEntfernung (am : Datum) : Option Bool := if Datum.lt am beginn then none else some true
 
 /-- @key 10000088/p52/abs3 Die längste Frist für die Stellungnahme des Bezirksjagdbeirats (Abs 3, „binnen längstens einer Woche“): eine Woche ab der
@@ -237,6 +252,8 @@ def meldungUndUebergabe (am : Datum) (stundenBisMeldung stundenAbMeldungBisUeber
     @nicht-modelliert 10000088/p52d/abs1: Verordnungsermächtigung.
     @nicht-modelliert 10000088/p52d/abs2: Vergrämung und Verhältnis zum Naturschutzrecht.
     @nicht-modelliert 10000088/p52d/abs3: verbotene Abschussmittel.
+    @nicht-modelliert 10000088/p52c/abs4/satz2: jährlicher Bericht der Landesregierung.
+    @nicht-modelliert 10000088/p52d/abs4/satz2: jährlicher Bericht der Landesregierung.
     Ist ein Abschuss nach einer Verordnung zu Kormoranen, Gänsesägern,
     Reihern (§ 52c) oder Rabenkrähen (§ 52d) rechtzeitig gemeldet? Binnen zehn Tagen; ob ein Fristende an einem freien Tag auf den
     nächsten Werktag rückt, ist offen. `none` vor dem 1. April 2026. -/
@@ -252,8 +269,8 @@ theorem akut_ohne_verstaendigung (am : Datum) (h : Datum.lt am beginn = false) (
     (m : Wertung) : entnahmeAkut am wer true true m = some m := by
   cases m <;> simp [entnahmeAkut, h, hw] <;> decide
 
-/-- Eine Verordnung nach § 52a sperrt die Entnahme nach einem Ereignis, nicht die akute. -/
-theorem verordnung_sperrt_nur_abs2 (am : Datum) (e : Ereignis) (wer : Befugt) (w : Wertung)
+/-- Eine Verordnung nach § 52a sperrt die Entnahme nach einem Ereignis (Abs 2). -/
+theorem verordnung_sperrt_abs2 (am : Datum) (e : Ereignis) (wer : Befugt) (w : Wertung)
     (h : entnahmeNachEreignis am wer true e .ja = some w) : w = .nein := by
   unfold entnahmeNachEreignis at h
   split at h
@@ -290,7 +307,14 @@ example : massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .einzelsc
     massnahmeZulaessig ⟨2026, 3, 1⟩ true false false .ja .ja .einzelschutz none = none ∧
     zaunVoraussetzung ⟨2026, 5, 1⟩ (some 48) = some .ja ∧ zaunVoraussetzung ⟨2026, 5, 1⟩ (some 49) = some .offen ∧
     zaunVoraussetzung ⟨2026, 3, 1⟩ none = none ∧
-    fuetterungPflicht ⟨2026, 5, 1⟩ true = some .ja ∧ fuetterungPflicht ⟨2026, 5, 1⟩ false = some .offen ∧
+    fuetterungPflicht ⟨2026, 5, 1⟩ true false false true .ja .ja = some .ja ∧
+    fuetterungPflicht ⟨2026, 5, 1⟩ true false false false .ja .ja = some .offen ∧
+    fuetterungPflicht ⟨2026, 5, 1⟩ false true false true .ja .ja = some .nein ∧
+    fuetterungPflicht ⟨2026, 5, 1⟩ false true true true .ja .ja = some .ja ∧
+    fuetterungPflicht ⟨2026, 5, 1⟩ true false false true .nein .ja = some .nein ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja (.auflassung .ja) none = some .ja ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja (.auflassung .nein) none = some .offen ∧
+    massnahmeZulaessig ⟨2026, 5, 1⟩ false false false .ja .ja (.auflassung .ja) none = some .nein ∧
     duldungEntfernung ⟨2026, 5, 1⟩ = some true ∧ duldungEntfernung ⟨2026, 3, 1⟩ = none := by decide
 
 example : massnahmeZulaessig ⟨2026, 5, 1⟩ true false false .ja .ja .wildzaun none = some .nein :=
@@ -322,7 +346,7 @@ example : entnahmeAkut ⟨2026, 5, 2⟩ .jagdschutzorgan true true .ja = some .j
 example : entnahmeAkut ⟨2026, 5, 2⟩ .jagdausuebungsberechtigt true true .offen = some .offen :=
   akut_ohne_verstaendigung _ (by decide) _ (by decide) _
 example (w : Wertung) (h : entnahmeNachEreignis ⟨2026, 5, 2⟩ .jagdschutzorgan true musterEreignis .ja = some w) : w = .nein :=
-  verordnung_sperrt_nur_abs2 _ _ _ _ h
+  verordnung_sperrt_abs2 _ _ _ _ h
 
 example : meldungUndUebergabe ⟨2026, 5, 1⟩ 24 72 = some (.offen, .offen) ∧
     meldungUndUebergabe ⟨2026, 5, 1⟩ 25 73 = some (.nein, .nein) ∧ meldungUndUebergabe ⟨2026, 3, 1⟩ 1 1 = none := by decide

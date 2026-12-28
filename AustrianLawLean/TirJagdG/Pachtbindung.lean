@@ -41,9 +41,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Tir §19"`, `"TJG 2004 §18"`
 ## Nicht modelliert
 
 * § 18 Abs 1, 3 und 4 (in `TirJagdG.Pacht`); ob eine Auskunft „nicht möglich“ ist (Eingabe).
-* § 20a Abs 1 Satz 1 im Einzelnen (Verpflichtung zur Verpachtung nach § 11: Eingabe), Abs 2 Satz 5 (Aussetzung ist
-  unzulässig, wenn unverhältnismäßig) und Satz 4 (die Versagungsgründe lit a und b im Einzelnen; ob versagt wurde, ist
-  Eingabe).
+* § 20a Abs 1 Satz 1 im Einzelnen (Verpflichtung zur Verpachtung nach § 11: Eingabe), Abs 2 Satz 1 (Aufforderung bei
+  Verdacht), Satz 3, Satz 4 (Versagung als Ermessen; ob versagt wurde, ist Eingabe) und die Verhältnismäßigkeit der Versagung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,14 +123,25 @@ inductive Uebertragung where
   | abschuss
   deriving DecidableEq, Repr
 
-/-- @key 10000088/p20a/abs1/satz2 Darf der Wildabschussvertrag diese Aufgabe auf den Abschussnehmer übertragen? Die sechs der
-    lit a bis f nie; der Abschuss selbst, soweit die Überlassung nicht gänzlich ohne Einflussmöglichkeit ist und § 11 nicht
-    entgegensteht. `none` vor dem 1. Oktober 2015. -/
-def uebertragungZulaessig (am : Datum) (u : Uebertragung) (ohneEinfluss para11steht : Bool) : Option Bool :=
+/-- @key 10000088/p20a/abs1
+    @nicht-modelliert 10000088/p20a/abs2/satz1: Aufforderung zur Vorlage bei Verdacht (Wertung der Behörde); die Versagung wegen
+    Unverhältnismäßigkeit (Schlussteil) ist Ermessen.
+    @nicht-modelliert 10000088/p20a/abs2/satz3: Bestätigung der Vorlage durch die Behörde, Verfahrensschritt.
+    @nicht-modelliert 10000088/p20a/abs2/satz4: Versagung als Ermessen („kann“); ob versagt wurde, ist Eingabe in `alsBestaetigt`.
+    @nicht-modelliert 10000088/p20a/abs2/lita: Versagungsgrund; als Wertung `gesetzwidrig` in `uebertragungZulaessig` eingegeben.
+    @nicht-modelliert 10000088/p20a/abs2/litb: Versagungsgrund; als Wertung `unterverpachtung` in `uebertragungZulaessig` eingegeben.
+    Darf der Wildabschussvertrag diese Aufgabe auf den Abschussnehmer übertragen? Die sechs der lit a bis f nie. Der Abschuss
+    selbst nur, soweit die Überlassung nicht gänzlich ohne Einflussmöglichkeit ist, § 11 nicht entgegensteht und der Vertrag
+    insgesamt keine Unterverpachtung ist (§ 19 Abs 2: `unterverpachtung`). Widerspricht er sonst jagdrechtlichen Vorschriften
+    oder ist das unklar (`gesetzwidrig` nicht `nein`), bleibt es `offen`: Die Behörde kann dann aussetzen. `none` vor dem
+    1. Oktober 2015. -/
+def uebertragungZulaessig (am : Datum) (u : Uebertragung) (ohneEinfluss para11steht : Bool)
+    (unterverpachtung gesetzwidrig : Wertung) : Option Wertung :=
   if Datum.lt am ⟨2015, 10, 1⟩ then none
   else some <| match u with
-    | .abschuss => !ohneEinfluss && !para11steht
-    | _ => false
+    | .abschuss => ((Wertung.ofBool (!ohneEinfluss && !para11steht)).und unterverpachtung.nicht).und
+        (match gesetzwidrig with | .nein => .ja | _ => .offen)
+    | _ => .nein
 
 /-- @key 10000088/p20a/abs2/satz2 Ist der angeforderte Vertrag rechtzeitig vorgelegt? Binnen einer Woche nach der Aufforderung;
     Verfahrensfrist nach § 33 Abs 2 AVG. `none` vor dem 1. Oktober 2015. -/
@@ -155,8 +165,8 @@ def alsBestaetigt (einlangen am : Datum) (versagtAm : Option Datum) : Option Wer
 /-! ## Sätze -/
 
 /-- Keine der Aufgaben der lit a bis f kann ein Wildabschussvertrag übertragen, auch nicht mit Einflussvorbehalt. -/
-theorem uebertragung_nie_zulaessig (am : Datum) (u : Uebertragung) (h : u ≠ .abschuss) (e p : Bool) :
-    uebertragungZulaessig am u e p ≠ some true := by
+theorem uebertragung_nie_zulaessig (am : Datum) (u : Uebertragung) (h : u ≠ .abschuss) (e p : Bool) (v g : Wertung) :
+    uebertragungZulaessig am u e p v g ≠ some .ja := by
   cases u <;> simp_all [uebertragungZulaessig]
 
 /-- Die Frist zur Bestätigung läuft nur ohne Versagung: eine rechtzeitige Versagung hindert die Bestätigung. -/
@@ -184,14 +194,17 @@ example : solidarhaftung ⟨2026, 1, 1⟩ .pachtzins = some .ja ∧ solidarhaftu
     solidarhaftung ⟨2026, 1, 1⟩ .anderes = some .offen ∧ solidarhaftung ⟨2004, 6, 30⟩ .pachtzins = none ∧
     unterverpachtungZulaessig ⟨2026, 1, 1⟩ = some false ∧ unterverpachtungZulaessig ⟨2004, 6, 30⟩ = none := by decide
 
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false false = some true ∧
-    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss true false = some false ∧
-    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false true = some false ∧
-    uebertragungZulaessig ⟨2026, 1, 1⟩ .haftung false false = some false ∧
-    uebertragungZulaessig ⟨2015, 9, 30⟩ .abschuss false false = none := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false false .nein .nein = some .ja ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss true false .nein .nein = some .nein ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false true .nein .nein = some .nein ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false false .ja .nein = some .nein ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false false .offen .nein = some .offen ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .abschuss false false .nein .ja = some .offen ∧
+    uebertragungZulaessig ⟨2026, 1, 1⟩ .haftung false false .nein .nein = some .nein ∧
+    uebertragungZulaessig ⟨2015, 9, 30⟩ .abschuss false false .nein .nein = none := by decide
 
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ .jagdschutz false false ≠ some true :=
-  uebertragung_nie_zulaessig _ _ (by decide) _ _
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ .jagdschutz false false .nein .nein ≠ some .ja :=
+  uebertragung_nie_zulaessig _ _ (by decide) _ _ _ _
 
 /-- Aufforderung Freitag, 5. Juni 2026: Ende Freitag, 12. Juni. -/
 example : vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 12⟩ = some true ∧ vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 13⟩ = some false ∧

@@ -26,7 +26,7 @@ theorem frage_zaun_nach_kultursicherung :
   decide
 
 /-- **Frage:** Darf ich in der Steiermark am 1. August in meinem Ribiselgarten mit blinden Schreckschüssen Wild vertreiben?
-    **Antwort:** Nein: In Beerenobstanlagen ist das vom 15. März bis 31. Juli erlaubt (§ 62 Abs 2 Stmk. Jagdgesetz), in
+    **Antwort:** Nein, nicht nach § 62: In Beerenobstanlagen ist das vom 15. März bis 31. Juli erlaubt (§ 62 Abs 2 Stmk. Jagdgesetz), in
     Weingärten vom 1. September bis 15. November; außerhalb dieser Zeit gibt § 62 die Befugnis nicht. Angenommen ist, dass
     kein artenschutzrechtlich geschütztes Wild betroffen ist. Klappern und Wildscheuchen bleiben erlaubt. -/
 theorem frage_schreckschuss_ribisel :
@@ -35,9 +35,10 @@ theorem frage_schreckschuss_ribisel :
   decide
 
 /-- **Frage:** Der Schiedsrichter hat in der Steiermark keinen Wildschaden festgestellt. Muss die Jagd seine Kosten bezahlen?
-    **Antwort:** Nein: Dann trägt sie, wer den Antrag gestellt hat (§ 71 Abs 4 Stmk. Jagdgesetz), außer man einigt sich anders. -/
+    **Antwort:** Nein: Dann trägt sie, wer den Antrag gestellt hat (§ 71 Abs 4 Stmk. Jagdgesetz), außer die Tragung ist einvernehmlich
+    geregelt. -/
 theorem frage_schiedsrichterkosten :
-    StmkJagdG.Schadensverfahren.kosten ⟨2026, 6, 1⟩ false = some .antragsteller := by
+    StmkJagdG.Schadensverfahren.kosten ⟨2026, 6, 1⟩ false false = some .antragsteller := by
   decide
 
 /-- **Frage:** Aus einem Wildgatter in der Steiermark ist am 1. August 2026 ein Damhirsch ausgebrochen, der Halter hat es am
@@ -61,7 +62,7 @@ theorem frage_ausgeschieden_haftung :
 /-- **Frage:** In Tirol reißt gerade ein Wolf auf meiner Weide Schafe. Darf der Jäger ihn erlegen, ohne auf eine Verständigung
     der Landesregierung zu warten?
     **Antwort:** Ja, wenn er zum berechtigten Kreis gehört (Jagdausübungsberechtigte, Jagdschutzorgane, Jagdkarte mit
-    ganzjähriger Erlaubnis), das Leben oder die Gesundheit der Tiere gegenwärtig gefährdet ist und nur zugelassene Methoden
+    ganzjähriger Erlaubnis), das Leben oder die Gesundheit der Tiere gegenwärtig gefährdet oder unmittelbar bedroht ist und nur zugelassene Methoden
     verwendet werden (§ 52b Abs 1 Tir. Jagdgesetz, seit 1. April 2026). Bauern ohne diese Stellung nennt die Bestimmung nicht. -/
 theorem frage_wolf_auf_der_weide :
     TirJagdG.Verhuetung.entnahmeAkut ⟨2026, 6, 1⟩ .jagdausuebungsberechtigt true true .ja = some .ja ∧
@@ -89,7 +90,7 @@ theorem frage_auskunft :
     Jagdleitung noch Jagdschutz noch die Haftung für Wildschäden übertragen (§ 20a Abs 1). -/
 theorem frage_unterverpachtung :
     TirJagdG.Pachtbindung.unterverpachtungZulaessig ⟨2026, 6, 1⟩ = some false ∧
-    TirJagdG.Pachtbindung.uebertragungZulaessig ⟨2026, 6, 1⟩ .haftung false false = some false := by
+    TirJagdG.Pachtbindung.uebertragungZulaessig ⟨2026, 6, 1⟩ .haftung false false .nein .nein = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.JagdPachtWildschaden

@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.StmkJagdG.Wildschaden
 
 /-!
-# Steiermärkisches Jagdgesetz 1986: Besichtigung, Bezahlung, Kosten und ausgebrochenes Schalenwild (§§ 66, 67, 68, 71, 73)
+# Steiermärkisches Jagdgesetz 1986: Besichtigung, Bezahlung, Kosten und ausgebrochenes Schalenwild (§§ 66, 68, 71, 73)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026 (CC BY 4.0). Steiermärkisches Jagdgesetz 1986 (Gesetzesnummer 20000850):
 § 65 (`LST40018219`), § 66 (`LST40036285`, ab 7. Juli 2026), § 67 (`LST40036286`, ab 7. Juli 2026), § 68 (`LST40018222`, ab
@@ -127,10 +127,14 @@ def abschussMeldungRechtzeitig (abschuss gemeldet : Datum) : Option Wertung :=
     let spaet := werktagNach true 30 7 abschuss
     if Datum.le gemeldet frueh then .ja else if Datum.lt spaet gemeldet then .nein else .offen
 
-/-- @key 20000850/p66/t1/satz1 Muss der Ausbruch mitgeteilt werden? Von Wildhaltern und Tiergartenbetreibern, an die
-    Jagdausübungsberechtigten der angrenzenden Jagdgebiete **und** an die Behörde; „unverzüglich“ hat keine Zahl. -/
-def mitteilungErfuellt (am : Datum) (angrenzendeVerstaendigt behoerdeVerstaendigt : Bool) : Option Bool :=
-  if Datum.lt am beginn66 then none else some (angrenzendeVerstaendigt && behoerdeVerstaendigt)
+/-- @key 20000850/p66/t1/satz1
+    @nicht-modelliert 20000850/p66/t1/satz4: Anmerkung des RIS zur Fassung, keine Norm.
+    Muss der Ausbruch mitgeteilt werden? Von Wildhaltern und Tiergartenbetreibern, an die
+    Jagdausübungsberechtigten der angrenzenden Jagdgebiete **und** an die Behörde, „unverzüglich“ (Wertung, keine Zahl). -/
+def mitteilungErfuellt (am : Datum) (angrenzendeVerstaendigt behoerdeVerstaendigt : Bool) (unverzueglich : Wertung) :
+    Option Wertung :=
+  if Datum.lt am beginn66 then none
+  else some ((Wertung.ofBool (angrenzendeVerstaendigt && behoerdeVerstaendigt)).und unverzueglich)
 
 /-! ## Schadensermittlung (§ 68) -/
 
@@ -160,6 +164,7 @@ def massgebend (am : Datum) (erstZurErnte dauerkulturSpaeter : Bool) : Option Ze
 /-! ## Besichtigung (§ 71 Abs 2) -/
 
 /-- @key 20000850/p71/abs2/satz2 @key 20000850/p71/abs2/satz3
+    @nicht-modelliert 20000850/p71/abs2/satz1: Verständigung durch die Geschädigten, in `StmkJagdG.Wildschaden`.
     @nicht-modelliert 20000850/p71/abs1: in `StmkJagdG.Wildschaden` (`gewahrt`).
     @nicht-modelliert 20000850/p71/abs3: Einladung und Verständigung durch den Schiedsrichter, ohne genannte Rechtsfolge.
     @nicht-modelliert 20000850/p71/abs5: in `StmkJagdG.Wildschaden` (`rechtsweg`).
@@ -197,7 +202,10 @@ inductive Zahlung where
   | satzGreiftNicht
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p71/abs4/satz1 Ist der festgesetzte Betrag rechtzeitig bezahlt? Voraussetzung: Beide haben die Schadenshöhe
+/-- @key 20000850/p71/abs4/satz1
+    @nicht-modelliert 20000850/p71/abs4/satz2: Schriftform und Exekutionstitel, keine Rechnung.
+    @nicht-modelliert 20000850/p71/abs4/satz3: Gebühren nach dem Gebührenanspruchsgesetz, nicht gerechnet.
+    Ist der festgesetzte Betrag rechtzeitig bezahlt? Voraussetzung: Beide haben die Schadenshöhe
     binnen 14 Tagen schriftlich anerkannt (**Lesart**: ab der Verständigung `verstaendigt` nach Abs 3). Für die „weiteren 14
     Tage“ gibt es zwei Lesarten: ab der späteren Anerkennung oder anschließend an die ersten 14 Tage (Tag 28 nach der
     Verständigung). Rechtzeitig nach der ersten ist `ja`, verspätet auch nach der zweiten `nein`, dazwischen `offen`. `none` vor
@@ -222,14 +230,18 @@ inductive Traeger where
   | jagdausuebungsberechtigte
   /-- Die Antragstellerin oder der Antragsteller. -/
   | antragsteller
+  /-- Wer die Kosten trägt, ist einvernehmlich geregelt (Satz 5). -/
+  | einvernehmlich
   deriving DecidableEq, Repr
 
 /-- @key 20000850/p71/abs4/satz4 Kostentragung: Wurde ein Jagd- oder Wildschaden festgestellt, die oder der
-    Jagdausübungsberechtigte, andernfalls wer den Antrag gestellt hat. Eine abweichende Einigung geht vor (Abs 4 Satz 5: erst wenn
-    keine Einigung zustande kommt, setzt die Behörde fest). `none` vor dem 14. Mai 2025. -/
-def kosten (am : Datum) (schadenFestgestellt : Bool) : Option Traeger :=
+    Jagdausübungsberechtigte, andernfalls wer den Antrag gestellt hat. **Lesart:** Eine einvernehmliche Regelung (`geregelt`,
+    Satz 5) geht vor. `none` vor dem 14. Mai 2025. -/
+def kosten (am : Datum) (geregelt schadenFestgestellt : Bool) : Option Traeger :=
   if Datum.lt am beginn71 then none
-  else some (if schadenFestgestellt then .jagdausuebungsberechtigte else .antragsteller)
+  else some <|
+    if geregelt then .einvernehmlich
+    else if schadenFestgestellt then .jagdausuebungsberechtigte else .antragsteller
 
 /-- Wer die Kosten festsetzt. -/
 inductive Festsetzung where
@@ -246,9 +258,13 @@ def kostenfestsetzung (am : Datum) (einig : Bool) : Option Festsetzung :=
 
 /-! ## Einstweilige Verfügung (§ 73) -/
 
-/-- @key 20000850/p73/t1/satz1 Darf die Bezirksverwaltungsbehörde eine einstweilige Verfügung treffen? Auf Begehren oder von Amts
+/-- @key 20000850/p73/t1/satz1
+    @nicht-modelliert 20000850/p73/t1/satz2: Tragung der Kosten der einstweiligen Verfügung, nicht gerechnet.
+    @nicht-modelliert 20000850/p73/t1/satz3: Anmerkung des RIS zur Fassung, keine Norm.
+    Darf die Bezirksverwaltungsbehörde eine einstweilige Verfügung treffen? Auf Begehren oder von Amts
     wegen, aber nur, wenn vorübergehende Maßnahmen zur Sicherung einer geregelten Ausübung und Verwaltung der Jagd notwendig sind
-    (`kann`: `ja` sagt nur „zulässig“). `none` vor dem 6. Februar 2024. -/
+    (`kann`: `ja` sagt nur „zulässig“; ausgewiesen: Die Funktion gibt die Wertung ab dem Stichtag
+    unverändert zurück). `none` vor dem 6. Februar 2024. -/
 def einstweiligeVerfuegungZulaessig (am : Datum) (notwendig : Wertung) : Option Wertung :=
   if Datum.lt am beginn73 then none else some notwendig
 
@@ -307,13 +323,15 @@ example :
     abschussMeldungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 8, 2⟩ = none ∧
     abschussMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 8⟩ = none := by decide +kernel
 
-example : mitteilungErfuellt ⟨2026, 8, 1⟩ true true = some true ∧ mitteilungErfuellt ⟨2026, 8, 1⟩ true false = some false ∧
-    mitteilungErfuellt ⟨2026, 8, 1⟩ false true = some false ∧ mitteilungErfuellt ⟨2026, 7, 6⟩ true true = none ∧
+example : mitteilungErfuellt ⟨2026, 8, 1⟩ true true .ja = some .ja ∧ mitteilungErfuellt ⟨2026, 8, 1⟩ true true .nein = some .nein ∧
+    mitteilungErfuellt ⟨2026, 8, 1⟩ true true .offen = some .offen ∧ mitteilungErfuellt ⟨2026, 8, 1⟩ true false .ja = some .nein ∧
+    mitteilungErfuellt ⟨2026, 8, 1⟩ false true .ja = some .nein ∧ mitteilungErfuellt ⟨2026, 7, 6⟩ true true .ja = none ∧
     massgebend ⟨2026, 1, 1⟩ false false = some .sofort ∧ massgebend ⟨2026, 1, 1⟩ true false = some .ernteverlust ∧
     massgebend ⟨2026, 1, 1⟩ true true = some .spaetereFeststellung ∧ massgebend ⟨2015, 2, 5⟩ true true = none ∧
     kostenfestsetzung ⟨2026, 1, 1⟩ true = some .einvernehmlich ∧ kostenfestsetzung ⟨2026, 1, 1⟩ false = some .behoerde ∧
-    kostenfestsetzung ⟨2025, 5, 13⟩ true = none ∧ kosten ⟨2026, 1, 1⟩ true = some .jagdausuebungsberechtigte ∧
-    kosten ⟨2026, 1, 1⟩ false = some .antragsteller ∧ kosten ⟨2025, 5, 13⟩ true = none ∧
+    kostenfestsetzung ⟨2025, 5, 13⟩ true = none ∧ kosten ⟨2026, 1, 1⟩ false true = some .jagdausuebungsberechtigte ∧
+    kosten ⟨2026, 1, 1⟩ false false = some .antragsteller ∧ kosten ⟨2026, 1, 1⟩ true false = some .einvernehmlich ∧
+    kosten ⟨2025, 5, 13⟩ false true = none ∧
     festsetzungErstVorErnte ⟨2026, 1, 1⟩ true true = some .ja ∧ festsetzungErstVorErnte ⟨2026, 1, 1⟩ true false = some .offen ∧
     festsetzungErstVorErnte ⟨2026, 1, 1⟩ false true = some .nein ∧ festsetzungErstVorErnte ⟨2025, 5, 13⟩ true true = none := by
   decide
@@ -332,7 +350,7 @@ example :
     besichtigungRechtzeitig ⟨2025, 5, 13⟩ none ⟨2025, 5, 20⟩ = none := by decide +kernel
 
 /-- Ernte Freitag, 28. August 2026: spätestens Freitag, 21. August. Ernte Sonntag, 30. August: rechnerisch Sonntag, 23. August,
-    der vorangehende Werktag ist Samstag, 22. August: offen. -/
+    der vorangehende Werktag ist Samstag, 22. August: bis dahin `ja`, am 23. offen. -/
 example :
     ernteverstaendigungRechtzeitig ⟨2026, 8, 28⟩ ⟨2026, 8, 21⟩ = some .ja ∧
     ernteverstaendigungRechtzeitig ⟨2026, 8, 28⟩ ⟨2026, 8, 22⟩ = some .nein ∧

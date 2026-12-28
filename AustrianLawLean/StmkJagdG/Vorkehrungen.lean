@@ -59,8 +59,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §62"`: Justiz 0 Treffer
 
 ## Nicht modelliert
 
-* § 62 Abs 2 Satz 1 und 2 außer dem Hundeverbot (Arten des Fernhaltens), die Satz 4 verlangte Schonung beim Vertreiben
-  („tunlichst“), Abs 1 Satz 3 (Einzelschutz von
+* § 62 Abs 2 Satz 1 und 2: die Arten des Fernhaltens (modelliert sind Berechtigung, Zweck, Hundeverbot), die Satz 4 verlangte
+  Schonung beim Vertreiben („tunlichst“), Abs 1 Satz 3 (Einzelschutz von
   Forstpflanzen und Bäumen: Befugnis ohne Voraussetzung), Abs 3 Satz 2 (Information der Betroffenen); ob eine Ausnahme vom
   Artenschutz erteilt ist, ist Eingabe.
 * Ob eine Vorkehrung zum Fangen eingerichtet oder verletzend ausgeführt ist (Wertung, Eingabe), die forstrechtliche Zulässigkeit
@@ -70,7 +70,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §62"`: Justiz 0 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62, 82g Steiermärkisches Jagdgesetz 1986 | `wald_nur_wiederbewaldung`, `vereitelung_nur_bewiesen`
+-- Modultabelle: §§ 62, 82g Steiermärkisches Jagdgesetz 1986 | `kultursicherung_beendet`, `jaegerzaun_enger`
 
 namespace AustrianLawLean.StmkJagdG.Vorkehrungen
 
@@ -157,11 +157,16 @@ def schreckschuss (am : Datum) (k : Kultur) (berechtigt geschuetzt ausnahmeErtei
     | .beerenobst => imJahresfenster am 315 731
     | .andere => false
 
-/-- @key 20000850/p62/abs2/satz1 @key 20000850/p62/abs2/satz6 Abs 2 Satz 1: Fernhalten durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch
-    ohne frei laufende Hunde; Abs 2a: artenschutzrechtlich geschütztes Wild nur mit Ausnahme. `none` vor dem 6. Februar 2024. -/
-def vertreiben (am : Datum) (freiLaufendeHunde geschuetzt ausnahmeErteilt : Bool) : Option Bool :=
+/-- @key 20000850/p62/abs2/satz1 @key 20000850/p62/abs2/satz2 @key 20000850/p62/abs2/satz6
+    @nicht-modelliert 20000850/p62/abs2/satz4: Art der Ausführung („tunlichst“), Sorgfaltsmaßstab ohne genannte Rechtsfolge.
+    Abs 2 Satz 1: Fernhalten von den eigenen Grundstücken (selbst oder durch bestimmte Personen: `berechtigt`) zur Vermeidung von
+    Wildschäden (`zurSchadensvermeidung`) durch Klappern, Wildscheuchen, Nachtfeuer und dergleichen, jedoch ohne frei laufende
+    Hunde; Abs 2a: artenschutzrechtlich geschütztes Wild nur mit Ausnahme. `some false` heißt: § 62 gibt die Befugnis nicht.
+    `none` vor dem 6. Februar 2024. -/
+def vertreiben (am : Datum) (berechtigt zurSchadensvermeidung freiLaufendeHunde geschuetzt ausnahmeErteilt : Bool) :
+    Option Bool :=
   if Datum.lt am beginn then none
-  else some (!freiLaufendeHunde && (!geschuetzt || ausnahmeErteilt))
+  else some (berechtigt && zurSchadensvermeidung && !freiLaufendeHunde && (!geschuetzt || ausnahmeErteilt))
 
 /-- Wild, das in eine Wildschutzeinzäunung eingedrungen ist. -/
 inductive Eindringling where
@@ -212,7 +217,7 @@ def bleibtErsatzpflichtig (am : Datum) (verschuldenDargetan : Bool) : Option Boo
 /-! ## Sätze -/
 
 /-- Im Wald gibt es außerhalb einer Wiederbewaldungsfläche zwischen Verjüngungseinleitung und Kultursicherung keine
-    Zaunbefugnis. -/
+    Zaunbefugnis (ausgewiesen: entfaltet die Definition). -/
 theorem wald_nur_wiederbewaldung (am : Datum) (h : Datum.lt am beginn = false) (f : Flaeche) (hw : f.wald = true) :
     zaunBefugnis am f = some true ↔
       f.wiederbewaldung = true ∧ f.verjuengungEingeleitet = true ∧ f.kulturGesichert = false := by
@@ -227,7 +232,8 @@ theorem kultursicherung_beendet (am : Datum) (h : Datum.lt am beginn = false) (f
     (hk : f.kulturGesichert = true) : zaunBefugnis am f = some false := by
   simp [zaunBefugnis, h, hw, hk]
 
-/-- Ohne den Nachweis eines Verschuldens bleibt die Ersatzpflicht: Die Vorkehrungen allein befreien nicht. -/
+/-- Ohne den Nachweis eines Verschuldens bleibt die Ersatzpflicht: Die Vorkehrungen allein befreien nicht (ausgewiesen:
+    entfaltet die Definition). -/
 theorem vereitelung_nur_bewiesen (am : Datum) (h : Datum.lt am beginn = false) :
     bleibtErsatzpflichtig am false = some true ∧ bleibtErsatzpflichtig am true = some false := by
   simp [bleibtErsatzpflichtig, h]
@@ -304,8 +310,12 @@ example : erlegenUeberAbschussplan ⟨2026, 4, 1⟩ .schalenwild false .ja = som
     erlegenUeberAbschussplan ⟨2023, 4, 1⟩ .schalenwild false .ja = none := by decide
 
 example :
-    vertreiben ⟨2026, 1, 1⟩ false false false = some true ∧ vertreiben ⟨2026, 1, 1⟩ true false false = some false ∧
-    vertreiben ⟨2026, 1, 1⟩ false true false = some false ∧ vertreiben ⟨2026, 1, 1⟩ false true true = some true ∧
+    vertreiben ⟨2026, 1, 1⟩ true true false false false = some true ∧
+    vertreiben ⟨2026, 1, 1⟩ false true false false false = some false ∧
+    vertreiben ⟨2026, 1, 1⟩ true false false false false = some false ∧
+    vertreiben ⟨2026, 1, 1⟩ true true true false false = some false ∧
+    vertreiben ⟨2026, 1, 1⟩ true true false true false = some false ∧
+    vertreiben ⟨2026, 1, 1⟩ true true false true true = some true ∧
     erlegenImZaun ⟨2026, 4, 1⟩ .schalenwild false = some .ja ∧ erlegenImZaun ⟨2026, 4, 1⟩ .feldhase true = some .nein ∧
     erlegenImZaun ⟨2026, 4, 1⟩ .wildkaninchen false = some .ja ∧ erlegenImZaun ⟨2026, 4, 1⟩ .anderes false = some .offen ∧
     erlegenImZaun ⟨2023, 4, 1⟩ .schalenwild false = none := by decide
