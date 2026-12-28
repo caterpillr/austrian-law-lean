@@ -33,13 +33,15 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 * **Tod beendet, aber das Fortbetriebsrecht lebt (`stmk_endigung_tod`):** § 17 Abs 1 Z 3 nennt den Tod als Endigungsgrund; daneben entsteht nach § 15
   Abs 2 Z 1 das Fortbetriebsrecht der Verlassenschaft.
-* **Auffangtatbestand (`stmk_auffang`):** Ein Verstoß, den die Z 1 bis 7 nicht nennen (etwa Unterricht durch eine Person ohne Prüfung), fällt unter die Z 8.
+* **Auffangtatbestand (`stmk_auffang`):** Ein Verstoß, den die Z 1 bis 7 nicht nennen (etwa die unterlassene Ruhendmeldung nach § 16), fällt unter die Z 8.
 
 **Annahmen und Lesarten:**
 * *Offene Lesart (§ 15 Abs 4):* Ob es genügt, wenn die gesetzliche Vertretung die Voraussetzungen erfüllt, die berechtigte Person selbst aber nicht,
   lässt das „oder“ offen.
 * *Lesart (§ 24 Abs 1 Z 8):* Die Z 8 erfasst jeden Verstoß gegen ein Gebot oder Verbot des Gesetzes, den die Z 1 bis 7 nicht schon nennen.
 * *Lesart (§ 8):* Wer nicht Inhaber ist, darf die Bezeichnung im geschäftlichen Verkehr nicht verwenden; außerhalb davon sagt § 8 nichts (`offen`).
+  Ob Fortbetriebsberechtigte (§ 15) als „Tanzschulinhaber“ zählen und ob § 8 für die nach § 1 ausgenommenen Tänze gilt, entscheidet die
+  Eingabe `inhaber` bzw. ist nicht geprüft.
 
 ## Nicht modelliert
 
@@ -50,7 +52,7 @@ Inkrafttreten).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 6, 8, 13, 15, 17, 24 Steiermärkisches Tanzschulgesetz 2014 | `stmk_endigung_tod`, `stmk_auffang`
+-- Modultabelle: §§ 3, 6, 8, 13, 15, 17, 24 Steiermärkisches Tanzschulgesetz 2014 | `stmk_endigung_tod`, `stmk_bezeichnung_faelle`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -169,7 +171,7 @@ def ziffer : Verhalten → Nat
   | .uebergangNichtAngezeigt => 7
   | .sonstigerVerstoss => 8
 
-/-- Der Auffangtatbestand trägt die Z 8; die Ziffern sind verschieden, und § 24 Abs 2 nennt für alle denselben Höchstbetrag
+/-- Ausgewiesen (entfaltet nur `ziffer`): Der Auffangtatbestand trägt die Z 8; die Ziffern sind verschieden, und § 24 Abs 2 nennt für alle denselben Höchstbetrag
 (`StmkTanzG.Betrieb.strafeHoechstensCent`, 2 200 Euro). -/
 theorem stmk_auffang :
     ziffer .sonstigerVerstoss = 8 ∧ ziffer .unterrichtOhneVoraussetzungen = 1 ∧ ziffer .raeume = 2 ∧ ziffer .bezeichnung = 3 ∧

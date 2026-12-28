@@ -34,6 +34,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 3 Abs 1 Satz 2):* Ob ein anderer Lehrgang „vergleichbar“ ist, ist eine Wertung.
+* *Lesart (§ 13 Abs 1 Z 4):* ‚reine Unterhaltungsveranstaltung‘ wird mit ‚vorwiegend der reinen Unterhaltung dienend‘ (§ 11 Abs 1) gleichgesetzt.
 * *Lesart (§ 10 Abs 2):* Eine wirksame Verfügung der Inhaberin geht vor; ohne sie steht das Recht allen, die es geltend machen und nicht verzichtet
   haben, gemeinsam zu.
 
@@ -55,16 +56,22 @@ namespace AustrianLawLean.OoeTanzG.Befugnis
 /-! ## Fachkenntnisse (§ 3 Abs 1 Satz 2) -/
 
 /-- § 3 Abs 1 Satz 2: Der Nachweis der Fachkenntnisse: Prüfung vor einer gesetzlich gebildeten Kommission eines anderen Bundeslandes, der Lehrgang der
-Fachschule des Verbands der Tanzlehrer Wiens oder ein vergleichbarer (Wertung). -/
-def fachkenntnisseNachgewiesen (stichtag : Datum) (pruefungAnderesLand lehrgangWien : Bool) (vergleichbarerLehrgang : Wertung) : Option Wertung :=
-  abFassung ab2017 stichtag (Wertung.oder (Wertung.ofBool (pruefungAnderesLand || lehrgangWien)) vergleichbarerLehrgang)
+Fachschule des Verbands der Tanzlehrer Wiens oder ein vergleichbarer (Wertung). Daneben kann eine Anerkennung nach § 5 (Oö. BAG, Verordnung) den
+Nachweis ersetzen (`ersatzNachPar5`, Wertung). -/
+def fachkenntnisseNachgewiesen (stichtag : Datum) (pruefungAnderesLand lehrgangWien : Bool) (vergleichbarerLehrgang ersatzNachPar5 : Wertung) :
+    Option Wertung :=
+  abFassung ab2017 stichtag
+    (Wertung.oder (Wertung.ofBool (pruefungAnderesLand || lehrgangWien)) (Wertung.oder vergleichbarerLehrgang ersatzNachPar5))
 
-/-- Jeder der drei Wege genügt. -/
+/-- Jeder Weg genügt. -/
 theorem ooe_fachkenntnisse_faelle :
-    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ true false .nein = some .ja ∧ fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false true .nein = some .ja ∧
-    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .ja = some .ja ∧ fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .nein = some .nein ∧
-    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .offen = some .offen ∧
-    fachkenntnisseNachgewiesen ⟨2017, 7, 20⟩ true false .nein = none := by decide +kernel
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ true false .nein .nein = some .ja ∧
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false true .nein .nein = some .ja ∧
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .ja .nein = some .ja ∧
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .nein .ja = some .ja ∧
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .nein .nein = some .nein ∧
+    fachkenntnisseNachgewiesen ⟨2027, 1, 1⟩ false false .nein .offen = some .offen ∧
+    fachkenntnisseNachgewiesen ⟨2017, 7, 20⟩ true false .nein .nein = none := by decide +kernel
 
 /-! ## Erteilen ohne Berechtigung (§ 13 Abs 1 Z 1, 4) -/
 
@@ -72,13 +79,15 @@ theorem ooe_fachkenntnisse_faelle :
 def unterrichtOhneBerechtigung (stichtag : Datum) (erwerbsmaessig gesellschaftOderVolkstanz berechtigt : Bool) : Option Bool :=
   abFassung ab2013 stichtag (erwerbsmaessig && gesellschaftOderVolkstanz && !berechtigt)
 
-/-- § 13 Abs 1 Z 4 mit § 11 Abs 1: Übertretung bei einer Veranstaltung in der Tanzschule, die nicht vorwiegend dem Unterricht dient oder vorwiegend
-reine Unterhaltung ist (`OoeTanzG.Betrieb.veranstaltungVorwiegendUnterricht`). -/
+/-- § 13 Abs 1 Z 4 mit § 11 Abs 1: Übertretung durch eine reine Unterhaltungsveranstaltung. Dient die Veranstaltung vorwiegend der reinen
+Unterhaltung, ja; dient sie das nicht und vorwiegend dem Unterricht, nein. Ist sie beides nicht (weder vorwiegend Unterricht noch reine
+Unterhaltung), bleibt offen: § 11 Abs 1 ist verletzt, § 13 nennt nur ‚reine Unterhaltungsveranstaltungen‘. -/
 def unterhaltungsveranstaltungUebertretung (stichtag : Datum) (vorwiegendUnterricht vorwiegendUnterhaltung : Wertung) : Option Wertung :=
   abFassung ab2013 stichtag <|
-    Wertung.nicht (Wertung.und vorwiegendUnterricht (Wertung.nicht vorwiegendUnterhaltung))
+    Wertung.oder vorwiegendUnterhaltung (Wertung.und .offen (Wertung.nicht vorwiegendUnterricht))
 
-/-- Nur erwerbsmäßiger Unterricht in diesen Tänzen ohne Berechtigung; eine reine Unterhaltungsveranstaltung ist eine Übertretung. -/
+/-- Nur erwerbsmäßiger Unterricht in diesen Tänzen ohne Berechtigung; eine reine Unterhaltungsveranstaltung ist eine Übertretung, ohne
+reine Unterhaltung und ohne Unterricht bleibt es offen. -/
 theorem ooe_uebertretung_faelle :
     unterrichtOhneBerechtigung ⟨2027, 1, 1⟩ true true false = some true ∧
     unterrichtOhneBerechtigung ⟨2027, 1, 1⟩ true true true = some false ∧
@@ -87,7 +96,8 @@ theorem ooe_uebertretung_faelle :
     unterrichtOhneBerechtigung ⟨2013, 1, 31⟩ true true false = none ∧
     unterhaltungsveranstaltungUebertretung ⟨2027, 1, 1⟩ .nein .ja = some .ja ∧
     unterhaltungsveranstaltungUebertretung ⟨2027, 1, 1⟩ .ja .nein = some .nein ∧
-    unterhaltungsveranstaltungUebertretung ⟨2027, 1, 1⟩ .offen .nein = some .offen := by decide +kernel
+    unterhaltungsveranstaltungUebertretung ⟨2027, 1, 1⟩ .offen .nein = some .offen ∧
+    unterhaltungsveranstaltungUebertretung ⟨2027, 1, 1⟩ .nein .nein = some .offen := by decide +kernel
 
 /-! ## Gemeinschaftliche Fortführung (§ 10 Abs 2) -/
 

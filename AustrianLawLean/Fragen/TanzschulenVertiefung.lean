@@ -32,15 +32,16 @@ theorem frage_wien_sprache :
 
 open WrTanzG.Anerkennung in
 /-- **Frage:** Sie haben in einem EU-Staat ohne Regelung für diesen Beruf zehn Monate lang Tanzunterricht gegeben und wollen in Wien vorübergehend unterrichten. Genügt das für die Qualifikation?
-**Antwort:** Nein, ist der Beruf dort nicht geregelt, braucht es mindestens ein Jahr Ausübung in den letzten zehn Jahren (§ 25 Abs 2 Wiener Tanzschulgesetz 1996). -/
+**Antwort:** Nein, sind dort weder der Beruf noch die Ausbildung dazu geregelt, braucht es mindestens ein Jahr Ausübung in den letzten zehn Jahren (§ 25 Abs 2 Wiener Tanzschulgesetz 1996). -/
 theorem frage_wien_dienstleistung :
     dienstleistungZulaessig ⟨2027, 1, 1⟩ .ja true false 10 = some .nein := by decide
 
 open WrTanzG.Erloeschen in
 /-- **Frage:** In Wien behebt eine Tanzschule wesentliche Mängel im Saal trotz Aufforderung der Behörde nicht. Muss die Befugnis entzogen werden?
-**Antwort:** Ja, sie ist zu entziehen (§ 12 Abs 2 Z 5 Wiener Tanzschulgesetz 1996); die Behörde kann die Ausübung aber stattdessen auf Zeit untersagen, wenn das für künftig einwandfreies Verhalten genügt (§ 12 Abs 5). -/
+**Antwort:** Offen. Ein Entziehungsgrund liegt vor (§ 12 Abs 2 Z 5 Wiener Tanzschulgesetz 1996); die Behörde kann die Ausübung aber stattdessen auf
+Zeit untersagen, wenn das für künftig einwandfreies Verhalten genügt (§ 12 Abs 5). -/
 theorem frage_wien_maengel :
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } = some .ja ∧
     WrTanzG.Betrieb.zeitweiseUntersagbar .z5 .ja = .ja := by decide
 
 open StmkTanzG.Anerkennung in

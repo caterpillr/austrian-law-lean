@@ -40,7 +40,7 @@ gebildet.
 
 ## Befunde
 
-* **Sechs Entziehungsgründe nebeneinander (`wr_entziehung_beispiele`):** Jeder Grund des § 12 Abs 2 und 3 genügt für sich; die Ausnahmen der
+* **Sieben Entziehungsgründe nebeneinander (`wr_entziehung_beispiele`):** Jeder Grund des § 12 Abs 2 und 3 genügt für sich; die Ausnahmen der
   Abs 4 und 5 (`WrTanzG.Betrieb.absehenZulaessig`, `zeitweiseUntersagbar`) kommen erst danach.
 * **Tod beendet die Befugnis nicht immer (`wr_erloeschen_tod`):** Wird nach § 13 fortgeführt, erlischt sie erst mit dem Fortführungsrecht.
 * **Strafen auf zwei Stufen (`wr_stufe_hoeher`):** Unterricht ohne Befugnis und in einer nicht geeigneten Stätte kostet bis 3 500 Euro, die
@@ -111,29 +111,30 @@ def grundLiegtVor (l : Lage) : Betrieb.Grund → Wertung
   | .z6 => l.nichtAusgeuebtDreiJahre
   | .abs3 => Wertung.und (Wertung.ofBool (decide (2 ≤ l.bestrafungen))) l.befuerchtung
 
-/-- § 12 Abs 2 und 3: Ist die Befugnis zu entziehen? Ein Grund genügt. -/
-def zuEntziehen (stichtag : Datum) (l : Lage) : Option Wertung :=
+/-- § 12 Abs 2 und 3: Liegt ein Entziehungsgrund vor? Ein Grund genügt. Das Absehen (Abs 4, Insolvenz) und die zeitweise Untersagung (Abs 5)
+kommen danach (`WrTanzG.Betrieb.absehenZulaessig`, `zeitweiseUntersagbar`). -/
+def entziehungsgrundVorliegt (stichtag : Datum) (l : Lage) : Option Wertung :=
   inFassung stichtag <|
     [Betrieb.Grund.z1, .z2, .z3, .z4, .z5, .z6, .abs3].foldl (fun w g => Wertung.oder w (grundLiegtVor l g)) .nein
 
 /-- Jeder Grund genügt für sich; Z 4 braucht zwei Bestrafungen und den weiteren Einsatz, Z 5 Mängel und Nichtbehebung, Abs 3 zwei Bestrafungen
 und die Befürchtung. -/
 theorem wr_entziehung_beispiele :
-    zuEntziehen ⟨2027, 1, 1⟩ unauffaellig = some .nein ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with voraussetzungFehltOhneGf := true } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with unzuverlaessig := true } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with traegerAusgeschlossen := true } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 2, ungeeigneterGfImEinsatz := true } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 1, ungeeigneterGfImEinsatz := true } = some .nein ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 2 } = some .nein ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .offen, trotzAufforderungNichtBehoben := true } = some .offen ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja } = some .nein ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with nichtAusgeuebtDreiJahre := .ja } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 2, befuerchtung := .ja } = some .ja ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 1, befuerchtung := .ja } = some .nein ∧
-    zuEntziehen ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 2, befuerchtung := .nein } = some .nein ∧
-    zuEntziehen ⟨2025, 3, 4⟩ unauffaellig = none := by decide
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ unauffaellig = some .nein ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with voraussetzungFehltOhneGf := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with unzuverlaessig := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with traegerAusgeschlossen := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 2, ungeeigneterGfImEinsatz := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 1, ungeeigneterGfImEinsatz := true } = some .nein ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungenGf := 2 } = some .nein ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .offen, trotzAufforderungNichtBehoben := true } = some .offen ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja } = some .nein ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with nichtAusgeuebtDreiJahre := .ja } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 2, befuerchtung := .ja } = some .ja ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 1, befuerchtung := .ja } = some .nein ∧
+    entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with bestrafungen := 2, befuerchtung := .nein } = some .nein ∧
+    entziehungsgrundVorliegt ⟨2025, 3, 4⟩ unauffaellig = none := by decide
 
 /-- § 10 Abs 4: Die Bestellung der Geschäftsführung ist zu widerrufen, wenn ein Grund des § 12 Abs 2 vorliegt und ihrem Verantwortungsbereich
 zuzurechnen ist. Die Gründe des Abs 3 nennt § 10 Abs 4 nicht. -/
@@ -293,16 +294,19 @@ example : rahmen ⟨2027, 1, 1⟩ .unterrichtUnbefugt = some ⟨350000, 336⟩ �
   wr_stufe_hoeher _ (by decide) _ _ rfl rfl
 
 /-- § 29 Abs 1 Z 1: Ist der Unterricht unbefugt? Er ist es, wenn weder Befugnis noch rechtswirksames Fortführungsrecht besteht, die Stätte nicht
-geeignet ist oder trotz Untersagung unterrichtet wird. -/
-def unterrichtUnbefugt (stichtag : Datum) (befugnis fortfuehrung staetteGeeignet untersagt : Bool) : Option Bool :=
-  inFassung stichtag (!(befugnis || fortfuehrung) || !staetteGeeignet || untersagt)
+geeignet oder nicht als geeignet festgestellt ist oder trotz Untersagung unterrichtet wird. Die Feststellung ist entbehrlich bei einer
+entsprechenden Betriebsanlagengenehmigung oder Eignungsfeststellung nach dem Veranstaltungsgesetz (§ 14 Abs 6,
+`festgestelltOderEntbehrlich`). -/
+def unterrichtUnbefugt (stichtag : Datum) (befugnis fortfuehrung staetteGeeignet festgestelltOderEntbehrlich untersagt : Bool) : Option Bool :=
+  inFassung stichtag (!(befugnis || fortfuehrung) || !staetteGeeignet || !festgestelltOderEntbehrlich || untersagt)
 
-/-- Jeder der Fälle für sich macht den Unterricht unbefugt. -/
+/-- Jeder der Fälle für sich macht den Unterricht unbefugt, auch die geeignete, aber nie festgestellte Stätte. -/
 theorem wr_unbefugt_beispiele :
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false true false = some false ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ false true true false = some false ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false true false = some true ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false false = some true ∧
-    unterrichtUnbefugt ⟨2027, 1, 1⟩ true true true true = some true := by decide
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false true true false = some false ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false true true true false = some false ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ false false true true false = some true ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false false true false = some true ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true false true false false = some true ∧
+    unterrichtUnbefugt ⟨2027, 1, 1⟩ true true true true true = some true := by decide
 
 end AustrianLawLean.WrTanzG.Erloeschen
