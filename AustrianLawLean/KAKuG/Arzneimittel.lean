@@ -21,7 +21,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 ## Zweifel
 
 * **Teures Mittel ohne gleichwertiges:** § 19a Abs 4 regelt nur die Wahl zwischen gleichwertigen Mitteln. Sonst ist das Ergebnis `offen`.
-* **„mindestens einmal vierteljährlich“:** Das Modell rechnet drei Monate ab der letzten Prüfung. Man kann es auch als einmal in jedem Kalendervierteljahr lesen.
+* **„mindestens einmal vierteljährlich“:** Das Modell rechnet drei Monate ab der letzten Prüfung. Man kann es auch als einmal in jedem Kalendervierteljahr lesen, dann wäre oft auch eine spätere Prüfung rechtzeitig. Bei „mindestens einmal in zwei Jahren“ (Abs 2) ist es ebenso. Das Modell nimmt jeweils die vorsichtige Lesart.
 
 ## Nicht modelliert
 
@@ -32,6 +32,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 * @nicht-modelliert 10010285/p19a/abs3/z4: Forschung und Lehre an Universitätsspitälern.
 * @nicht-modelliert 10010285/p19a/abs4/satz1: Einleitung, Zweckmäßigkeit und Wirtschaftlichkeit.
 * @nicht-modelliert 10010285/p19a/abs4/z2: andere Maßnahmen statt Arzneimitteln, medizinische Beurteilung.
+* § 19a Abs 4 Z 3, zweiter Teil: Beim Rezept für die Zeit nach der Entlassung sind der Erstattungskodex und die Richtlinien für ökonomisches Verschreiben zu berücksichtigen, „wenn medizinisch vertretbar“. Das ist eine medizinische Beurteilung.
+* § 20 Abs 2 und 5, übrige Teile: Der Amtsarzt kann das Bundesinstitut für Arzneimittel beiziehen. Der Konsiliarapotheker meldet Mängel dem ärztlichen Leiter und berät ihn, ohne Frist.
 * @nicht-modelliert 10010285/p19a/abs6/satz2: Die Länder können mehr regeln, reine Möglichkeit.
 * @nicht-modelliert 10010285/p19a/abs7/satz1: Geschäftsordnung der Kommission, ohne nähere Regel zum Inhalt.
 * @nicht-modelliert 10010285/p19a/abs7/satz2: Auftrag an die Länder, Weisungen auszuschließen.
@@ -47,16 +49,29 @@ open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-! ## Arzneimittelkommission (§ 19a) -/
 
-/-- § 19a Abs 5: Steht die Arzneimittelliste der Anwendung entgegen? `notwendig`: Das Mittel ist in diesem Einzelfall medizinisch notwendig. -/
-def listeStehtEntgegen (aufDerListe : Bool) (notwendig : Wertung) : Wertung := if aufDerListe then .nein else notwendig.nicht
+/-- Was für ein Arzneimittel im Spital nach der Liste gilt. -/
+inductive Verwendung where
+  /-- Es steht auf der Liste. -/
+  | nachListe
+  /-- Abweichung im Einzelfall. Sie ist der Kommission nachträglich zur Kenntnis zu bringen und zu begründen. -/
+  | mitBegruendung
+  /-- Die Liste steht der Anwendung entgegen. -/
+  | listeStehtEntgegen
+  | offen
+  deriving DecidableEq, Repr
 
-/-- § 19a Abs 5: Muss das Spital die Anwendung der Kommission nachträglich melden und begründen?
+/-- § 19a Abs 5: Was gilt für dieses Mittel? `notwendig`: Es ist in diesem Einzelfall medizinisch notwendig.
     * @key 10010285/p19a/abs5 -/
-def nachtraeglichBegruenden (aufDerListe : Bool) : Bool := !aufDerListe
+def verwendung (aufDerListe : Bool) (notwendig : Wertung) : Verwendung :=
+  if aufDerListe then .nachListe
+  else match notwendig with
+    | .ja => .mitBegruendung
+    | .nein => .listeStehtEntgegen
+    | .offen => .offen
 
 /-- **Mittel, das nicht auf der Liste steht:** Ist es medizinisch notwendig, kann es der Patient trotzdem bekommen. Das Spital begründet es nachträglich. -/
 theorem mittel_ausserhalb_der_liste :
-    listeStehtEntgegen false .ja = .nein ∧ listeStehtEntgegen false .nein = .ja ∧ listeStehtEntgegen true .nein = .nein ∧ nachtraeglichBegruenden false = true ∧ nachtraeglichBegruenden true = false := by decide
+    verwendung false .ja = .mitBegruendung ∧ verwendung false .nein = .listeStehtEntgegen ∧ verwendung false .offen = .offen ∧ verwendung true .nein = .nachListe := by decide
 
 /-- Worauf es bei der Anwendung ankommt. -/
 inductive Grund where
@@ -74,12 +89,12 @@ def grundZulaessig : Grund → Bool
   | .gesundheitszustand | .anerkannteMethode => true
   | .versicherungOderKlasse => false
 
-/-- § 19a Abs 4 Z 1 und 3: Soll das günstigere Mittel genommen werden? Das gilt im Spital und beim Rezept für die Zeit nach der Entlassung. `gleichwertig`: Es ist therapeutisch gleichwertig.
+/-- § 19a Abs 4 Z 1 und 3: Soll das günstigere Mittel genommen werden? Das gilt im Spital und beim Rezept für die Zeit nach der Entlassung. `gleichwertig`: Es ist therapeutisch gleichwertig. Den Erstattungskodex (Z 3) rechnet das Modell nicht.
     * @key 10010285/p19a/abs4/z1
     * @key 10010285/p19a/abs4/z3 -/
 def guenstigeresNehmen (gleichwertig : Wertung) : Wertung := if gleichwertig = .ja then .ja else .offen
 
-/-- **Günstigeres Mittel:** nur, wenn es gleich gut wirkt. Welche Versicherung oder Klasse jemand hat, darf nicht entscheiden. -/
+/-- **Günstigeres Mittel:** Wirkt es gleich gut, soll es genommen werden. Sonst sagt Abs 4 nichts. Welche Versicherung oder Klasse jemand hat, darf nicht entscheiden. -/
 theorem guenstiger_nur_wenn_gleichwertig :
     guenstigeresNehmen .ja = .ja ∧ guenstigeresNehmen .nein = .offen ∧ guenstigeresNehmen .offen = .offen ∧
     [Grund.gesundheitszustand, .anerkannteMethode, .versicherungOderKlasse].map grundZulaessig = [true, true, false] := by decide
@@ -130,19 +145,19 @@ def regel : Handlung → Regel
 theorem spital_ohne_apotheke :
     [Handlung.vorratHalten, .beziehenImEWR].all (fun h => regel h == .vorgeschrieben) = true ∧ [Handlung.beziehenAnderswo, .zubereiten, .verabreichen false].all (fun h => regel h == .verboten) = true ∧ regel (.verabreichen true) = .nichtVerboten := by decide
 
-/-- § 20 Abs 4 Satz 1: Braucht das Spital einen Konsiliarapotheker? `apothekeUebernimmt`: Die liefernde Apotheke gewährleistet die Prüfung und Beratung nach Abs 5.
+/-- § 20 Abs 4 Satz 1: Braucht das Spital einen Konsiliarapotheker? `apothekeUebernimmt`: Die liefernde Apotheke gewährleistet die Prüfung und Beratung nach Abs 5. Für private Spitäler sagt § 20 nichts, das Ergebnis ist `offen`. `nein` heißt nur, dass § 20 es nicht verlangt.
     * @key 10010285/p20/abs4/satz1 -/
 def konsiliarapothekerNoetig (oeffentlich anstaltsapotheke : Bool) (apothekeUebernimmt : Wertung) : Wertung :=
-  if oeffentlich && !anstaltsapotheke then apothekeUebernimmt.nicht else .nein
+  if !oeffentlich then .offen else if anstaltsapotheke then .nein else apothekeUebernimmt.nicht
 
 /-- § 20 Abs 4 Satz 2 und 3: Darf diese Person Konsiliarapotheker werden? `berechtigt`: Magister der Pharmazie mit Berechtigung nach der praktischen Ausbildung. `ueberwiegendInApotheke`: Sie arbeitet überwiegend in einer Apotheke in Österreich. `genehmigt`: Die Landesregierung hat zugestimmt.
     * @key 10010285/p20/abs4/satz2
     * @key 10010285/p20/abs4/satz3 -/
 def konsiliarapothekerPasst (berechtigt ueberwiegendInApotheke genehmigt : Bool) (faehig : Wertung) : Wertung := und (ofBool (berechtigt && ueberwiegendInApotheke && genehmigt)) faehig
 
-/-- **Konsiliarapotheker:** nur nötig, wenn das öffentliche Spital keine eigene Apotheke hat und die liefernde Apotheke die Aufgaben nicht übernimmt. -/
+/-- **Konsiliarapotheker:** Ein öffentliches Spital ohne eigene Apotheke braucht einen, wenn die liefernde Apotheke die Aufgaben nicht übernimmt. Für private Spitäler sagt § 20 nichts. -/
 theorem wann_ein_konsiliarapotheker :
-    konsiliarapothekerNoetig true false .nein = .ja ∧ konsiliarapothekerNoetig true false .ja = .nein ∧ konsiliarapothekerNoetig true true .nein = .nein ∧ konsiliarapothekerNoetig false false .nein = .nein ∧
+    konsiliarapothekerNoetig true false .nein = .ja ∧ konsiliarapothekerNoetig true false .ja = .nein ∧ konsiliarapothekerNoetig true true .nein = .nein ∧ konsiliarapothekerNoetig false false .nein = .offen ∧ konsiliarapothekerNoetig false true .nein = .offen ∧
     konsiliarapothekerPasst true true true .ja = .ja ∧ konsiliarapothekerPasst false true true .ja = .nein ∧ konsiliarapothekerPasst true false true .ja = .nein ∧ konsiliarapothekerPasst true true false .ja = .nein ∧ konsiliarapothekerPasst true true true .nein = .nein := by decide
 
 /-- Wer den Vorrat prüft. -/
@@ -151,7 +166,7 @@ inductive Pruefer where
   | konsiliarapotheker
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 2 und 5: Bis wann ist der Vorrat spätestens wieder zu prüfen?
+/-- § 20 Abs 2 und 5: Bis wann ist der Vorrat spätestens wieder zu prüfen? Vorsichtige Lesart ab der letzten Prüfung. Rechnet man nach Kalendervierteljahren oder festen Abschnitten von zwei Jahren, wäre auch später rechtzeitig.
     * @key 10010285/p20/abs2
     * @key 10010285/p20/abs5 -/
 def naechstePruefung (zuletzt : Datum) : Pruefer → Datum

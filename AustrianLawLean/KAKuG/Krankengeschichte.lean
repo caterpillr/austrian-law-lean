@@ -67,14 +67,12 @@ Wertung (Parameter).
 
 ## Nicht modelliert
 
-* Die Landesausführungsgesetze und die tatsächlich vorgesehenen Fristen je Land (Landesrecht, Tabelle nicht gelesen),
-  die Mikrofilmung und Lesbarkeit, die Übermittlung von Kopien an Gerichte und Behörden (Z 4), die Aufbewahrung bei
-  Dritten (Abs 5), Kosten der Kopien nach Art 15 Abs 3 DSGVO (Satz 1: eine Kopie ist zur Verfügung zu stellen; Satz 2: für weitere Kopien kann ein
-  angemessenes Entgelt verlangt werden; das Modul `DSGVO.Betroffenenrechte` kennt nur die erste Kopie ohne Kosten, § 10 Abs 1 Z 4a
-  verweist darauf und gibt nicht selbst eine Regel für das Entgelt).
-* Die Ahndung von Zuwiderhandlungen gegen die Geheimhaltung (§ 9 Abs 3), das Verhältnis zum Datenschutzrecht, die Z 1, 4, 5, 6 und 8 des
-  § 10 Abs 1 (Vormerke, Übermittlung an Gerichte und Behörden, Mitteilungen, Entnahmen, Widersprüche) und § 10 Abs 3 und 4 (wer die
-  Krankengeschichte führt; keine Aufzeichnung psychologischer und psychotherapeutischer Geheimnisse).
+* Die Ausführungsgesetze der Länder und ihre tatsächlichen Fristen (Tabelle nicht gelesen), Mikrofilme und Lesbarkeit.
+* Entgelt für weitere Kopien nach Art 15 Abs 3 Satz 2 DSGVO. Das Modul `DSGVO.Betroffenenrechte` kennt nur die erste Kopie ohne Kosten, § 10 Abs 1 Z 4a
+  verweist darauf und gibt selbst keine Regel für das Entgelt.
+* Strafen (§ 9 Abs 3) und Mitteilungen an Gesundheitsbehörden (§ 10 Abs 1 Z 5).
+* § 9a und § 10 Abs 1 Z 1, 4, 6 und 8 sowie Abs 3 bis 5 (Vormerke, Kopien an andere Stellen, Entnahmen, Widersprüche, wer die Krankengeschichte
+  führt, Geheimnisse aus der Therapie, Speicherung bei Dritten, Datenschutz) stehen in `KAKuG/Krankenakte.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

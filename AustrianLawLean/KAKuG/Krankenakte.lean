@@ -8,10 +8,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 9 (`NOR40271164`), § 9a (`NOR40203843`), § 10 (`NOR40203841`).
 
 * **Schweigepflicht:** Sie gilt für alle Beschäftigten des Spitals und seines Trägers, auch für Mitglieder der Ausbildungs- und der Ethikkommission. Geschützt sind Gesundheit und persönliche Verhältnisse der Patienten.
-* **Eigene Akte:** Patienten dürfen ihre Krankengeschichte einsehen und Kopien bekommen.
-* **Andere Stellen:** Ärzte, die einweisen oder weiterbehandeln, bekommen Kopien kostenlos. Gerichte, Behörden und Sozialversicherung bekommen sie, soweit es für ihre Aufgabe nötig ist.
+* **Eigene Akte:** Patienten dürfen ihre Krankengeschichte einsehen und Kopien bekommen. Die erste Kopie ist kostenlos (Art 15 Abs 3 DSGVO, `DSGVO/Betroffenenrechte.lean`).
+* **Andere Stellen:** Auch sie bekommen Kopien kostenlos. Das gilt für Ärzte und Spitäler, die einweisen oder weiterbehandeln. Gerichte und Behörden bekommen sie, wenn der Gesundheitszustand für eine Entscheidung im öffentlichen Interesse von Bedeutung ist, Sozialversicherung und Landesgesundheitsfonds, soweit sie sie für ihre Aufgaben brauchen.
 * **Was in die Akte muss:** Auch eine Patientenverfügung, ein Widerspruch gegen die Organspende und der Grund, warum jemand nicht aufgenommen wurde, sind zu dokumentieren.
-* **Was nicht hinein darf:** Geheimnisse, die jemand Psychologen oder Psychotherapeuten anvertraut hat.
+* **Was nicht hinein darf:** Geheimnisse, die Psychologen, Psychotherapeuten oder ihren Hilfspersonen im Beruf anvertraut oder bekannt geworden sind. Dass es eine solche Betreuung gab, ist dagegen zu dokumentieren.
 * **Aufheben:** Krankengeschichten mindestens 30 Jahre. Kürzere Fristen kann das Land nur in wenigen Fällen vorsehen (`Krankengeschichte.fristZulaessig`).
 * **Grundsatzgesetz:** Der Bund verpflichtet hier die Länder, den Spitälern diese Pflichten aufzuerlegen. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 9 gilt in dieser Fassung seit 1. September 2025, §§ 9a und 10 seit 25. Mai 2018. Frühere Zeiten sind nicht geprüft.
@@ -24,9 +24,13 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 
 * **OGH RS0119345** (1 Ob 139/04d, 7 Ob 235/11a): Jeder Arzt muss dokumentieren, nicht nur Ärzte in Spitälern.
 
+Im Volltext gelesen:
+
+* **OGH 25. 5. 2000, 1 Ob 341/99z:** Der OGH gibt dort seine Entscheidung SZ 57/98 so wieder: »Auch die Erben oder nahen Angehörigen des Verstorbenen seien zur Einsicht berechtigt, wenn sie ein berechtigtes Interesse haben und der Persönlichkeitsschutz des Verstorbenen nicht entgegensteht.« Der Patient selbst hat das Recht auf Einsicht auch aus dem Behandlungsvertrag, »sofern therapeutische Gründe nicht entgegenstehen«. Die Entscheidung ist älter als die Datenschutz-Grundverordnung und als der heutige Wortlaut der Z 4a.
+
 ## Zweifel
 
-* **Angehörige und private Versicherungen:** § 10 Abs 1 nennt sie nicht. Das Ergebnis ist `offen`, daneben gelten die Schweigepflicht und andere Gesetze, etwa zur Vollmacht oder zum Versicherungsvertrag.
+* **Angehörige und private Versicherungen:** § 10 Abs 1 nennt sie nicht. Das Ergebnis ist `offen`, daneben gelten die Schweigepflicht und andere Gesetze, etwa zur Vollmacht oder zum Versicherungsvertrag. Nach dem Tod des Patienten können nahe Angehörige und Erben nach der Rechtsprechung ein Recht auf Einsicht haben (OGH 1 Ob 341/99z). Das rechnet das Modell nicht.
 * **Weitergabe durch einen Dienstleister:** Sie ist „nur an Ärzte, Zahnärzte oder Krankenanstalten zulässig“, bei denen der Patient in Behandlung ist. Auch dann müssen andere Regeln erfüllt sein, das Ergebnis ist `offen`.
 * **Beginn der 30 Jahre in § 9a:** Das Gesetz nennt ihn nicht. Das Modell rechnet ab dem Tag, den man eingibt.
 
@@ -136,7 +140,7 @@ inductive Eintrag where
   | widerspruchOrganspende
   /-- Niederschrift über eine Entnahme von Organen oder Gewebe. -/
   | entnahme
-  /-- Geheimnis, das jemand in der Psychologie oder Psychotherapie anvertraut hat. -/
+  /-- Geheimnis, das in der Psychologie oder Psychotherapie anvertraut oder bekannt wurde, auch einer Hilfsperson. -/
   | anvertrautInDerTherapie
   deriving DecidableEq, Repr
 
@@ -180,7 +184,7 @@ def kopieGeben : Empfaenger → Wertung
   | .gerichtOderBehoerde w | .sozialversicherungOderFonds w => jaOderOffen w
   | .andere => .offen
 
-/-- **Kopien der Krankengeschichte:** Patienten und behandelnde Ärzte bekommen sie, Behörden und Sozialversicherung nur, wenn sie sie für ihre Aufgabe brauchen. Angehörige nennt das Gesetz nicht. -/
+/-- **Kopien der Krankengeschichte:** Das Spital muss sie Patienten und behandelnden Ärzten geben. Gerichte und Behörden bekommen sie, wenn der Gesundheitszustand für eine Entscheidung im öffentlichen Interesse von Bedeutung ist, die Sozialversicherung, wenn sie sie für ihre Aufgaben braucht. Angehörige nennt das Gesetz nicht. -/
 theorem kopien_der_krankengeschichte :
     kopieGeben .patient = .ja ∧ kopieGeben (.arztOderSpital true) = .ja ∧ kopieGeben (.arztOderSpital false) = .offen ∧
     kopieGeben (.gerichtOderBehoerde .ja) = .ja ∧ kopieGeben (.gerichtOderBehoerde .nein) = .offen ∧ kopieGeben (.sozialversicherungOderFonds .ja) = .ja ∧ kopieGeben (.sozialversicherungOderFonds .offen) = .offen ∧ kopieGeben .andere = .offen := by decide

@@ -24,7 +24,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 
 * **„Zahl der für die Sonderklasse bestimmten Betten“:** Das Modell vergleicht sie mit allen Betten für die Anstaltspflege, die Sonderklasse eingeschlossen.
 * **Personengesellschaften als Betreiber öffentlicher Spitäler:** § 15 nennt eine „Vereinigung von juristischen Personen“. Ob eine Gesellschaft, an der auch Menschen beteiligt sind, genügt, ist `offen`.
-* **Einweisung ins Nachbarland:** § 18 erlaubt sie für Menschen aus dem Grenzgebiet. Das Modell schließt aus „im eigenen Land“, dass sie für andere nicht genügt.
+* **Einweisung ins Nachbarland:** § 18 sagt nur für Menschen aus dem Grenzgebiet, dass sie genügt. Ein Verbot für andere steht dort nicht, etwa für eine Behandlung, die es im eigenen Land nicht gibt. Das Ergebnis ist `offen`.
 * **Angliederung, wenn der Plan eingehalten ist:** Der Verstoß gegen den Plan ist nur „insbesondere“ ein Grund zur Versagung. Ob es andere Gründe gibt, sagt das Landesgesetz, das Ergebnis ist `offen`.
 
 ## Nicht modelliert
@@ -167,7 +167,7 @@ inductive Veraenderung where
   | sonstige (erheblich : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 2: Muss die Landesregierung das Öffentlichkeitsrecht neu überprüfen? Ergebnis und Verleihung sind zu verlautbaren.
+/-- § 17 Abs 2: Muss die Landesregierung das Öffentlichkeitsrecht neu überprüfen? Ergebnis und Verleihung sind zu verlautbaren. `nein` heißt nur, dass § 17 es nicht verlangt.
     * @key 10010285/p17/abs1
     * @key 10010285/p17/abs2 -/
 def neuUeberpruefen : Veraenderung → Wertung
@@ -190,16 +190,16 @@ inductive Weg where
   | nachbarland (grenzgebiet : Bool)
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 1: Erfüllt das Land seine Pflicht für diese Person auf diesem Weg?
+/-- § 18 Abs 1: Erfüllt das Land seine Pflicht für diese Person auf diesem Weg? `offen` heißt: § 18 sagt es nicht.
     * @key 10010285/p18/abs1/satz1
     * @key 10010285/p18/abs1/satz3 -/
-def landErfuelltPflicht : Weg → Bool
-  | .eigeneSpitaeler | .vereinbarung => true
-  | .nachbarland grenzgebiet => grenzgebiet
+def landErfuelltPflicht : Weg → Wertung
+  | .eigeneSpitaeler | .vereinbarung => .ja
+  | .nachbarland grenzgebiet => if grenzgebiet then .ja else .offen
 
-/-- **Spital im Nachbarland:** Darauf darf das Land nur Menschen verweisen, die im Grenzgebiet wohnen. -/
+/-- **Spital im Nachbarland:** Für Menschen aus dem Grenzgebiet genügt auch ein Spital im Nachbarland. Für andere sagt § 18 es nicht. -/
 theorem spital_im_nachbarland :
-    landErfuelltPflicht .eigeneSpitaeler = true ∧ landErfuelltPflicht .vereinbarung = true ∧ landErfuelltPflicht (.nachbarland true) = true ∧ landErfuelltPflicht (.nachbarland false) = false := by decide
+    landErfuelltPflicht .eigeneSpitaeler = .ja ∧ landErfuelltPflicht .vereinbarung = .ja ∧ landErfuelltPflicht (.nachbarland true) = .ja ∧ landErfuelltPflicht (.nachbarland false) = .offen := by decide
 
 /-- § 10a Abs 1 Satz 1: Muss die Landesregierung einen eigenen Landeskrankenanstaltenplan verordnen? `einvernehmen`: Land und Sozialversicherung haben sich über die verbindlichen Teile des regionalen Strukturplans geeinigt.
     * @key 10010285/p10a/abs1/satz1 -/
@@ -219,20 +219,14 @@ def angliederungGenehmigt (verschiedeneLaender eigeneRegierung andereRegierung :
     * @key 10010285/p19/abs1/satz3 -/
 def angliederungVersagen (widersprichtDemPlan : Wertung) : Wertung := if widersprichtDemPlan = .ja then .ja else .offen
 
-/-- Das Spital, dessen Patient jemand ist. -/
-inductive Zugehoerig where
-  | hauptanstalt
-  | angegliederteAnstalt
-  deriving DecidableEq, Repr
-
-/-- § 19 Abs 3: Wessen Patient ist, wer im angegliederten Spital liegt? `vonDerHauptanstalt`: Die Hauptanstalt hat ihn dort untergebracht.
+/-- § 19 Abs 3: Gilt, wer im angegliederten Spital liegt, als Patient der Hauptanstalt? `dortUntergebracht`: Die Hauptanstalt hat ihn dort untergebracht. Für andere Patienten sagt Abs 3 nichts.
     * @key 10010285/p19/abs3 -/
-def patientVon (vonDerHauptanstalt : Bool) : Zugehoerig := if vonDerHauptanstalt then .hauptanstalt else .angegliederteAnstalt
+def patientDerHauptanstalt (dortUntergebracht : Bool) : Wertung := if dortUntergebracht then .ja else .offen
 
 /-- **Angegliedertes Spital:** Der Vertrag braucht bei zwei Ländern beide Genehmigungen. Wer von der Hauptanstalt dorthin gebracht wird, bleibt ihr Patient. -/
 theorem angliederung_zweier_spitaeler :
     angliederungGenehmigt true true false = false ∧ angliederungGenehmigt true true true = true ∧ angliederungGenehmigt false true false = true ∧ angliederungGenehmigt false false true = false ∧
-    angliederungVersagen .ja = .ja ∧ angliederungVersagen .nein = .offen ∧ patientVon true = .hauptanstalt ∧ patientVon false = .angegliederteAnstalt := by decide
+    angliederungVersagen .ja = .ja ∧ angliederungVersagen .nein = .offen ∧ patientDerHauptanstalt true = .ja ∧ patientDerHauptanstalt false = .offen := by decide
 
 /-! ## Ausschreibung (§ 21) -/
 
