@@ -1777,7 +1777,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             hilfen.clear()
 
     for t in teile:
-        m = re.match(r"/-!\s*##\s*(.*?)\s*-/", t, re.S)
+        m = re.match(r"/-!\s*#{2,}\s*(.*?)\s*-/", t, re.S)
         if m and m.group(1).partition("\n")[0].strip() == "Hinweis":
             text = " ".join(m.group(1).partition("\n")[2].split())
             hinweise.append(f'<p class="a"><b>Hinweis.</b> {kursiv(text)}</p>')
