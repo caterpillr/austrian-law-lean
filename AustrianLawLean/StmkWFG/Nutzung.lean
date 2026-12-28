@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Abs 3a ab dem 12. September 2018 (§ 56 Abs 33). Abs 1, 3, 5 und 6 in der gelesenen Fassung ab dem 1. Jänner 2024 (§ 56 Abs 39); für frühere
+Abs 3a ab dem 12. September 2018 (§ 56 Abs 33). Abs 1, 3, 5 und 6 ab dem 1. Jänner 2024 (§ 56 Abs 39 ändert nur Abs 3 Satz 3; für Abs 1, 5 und 6 ist der Tag eine vorsichtige Untergrenze); für frühere
 Tage geben die Funktionen `none`. § 55 Abs 4 wendet § 8 sinngemäß auch auf Förderungen nach den früheren Gesetzen an.
 
 ## Rechtsprechung
@@ -75,12 +75,15 @@ inductive Erwerber where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1: Darf die geförderte Wohnung in das Wohnungseigentum dieser Person übertragen werden? `none` vor dem 1. Jänner 2024.
-    @key p8/abs1 -/
-def uebertragungZulaessig (stichtag : Datum) (e : Erwerber) : Option Bool :=
+/-- § 8 Abs 1 und 6: Darf die geförderte Wohnung in das Wohnungseigentum dieser Person übertragen werden? Eine natürliche Person muss
+    sich außerdem verpflichten, ausschließlich diese Wohnung für ihr dringendes Wohnbedürfnis zu verwenden (`verpflichtet`, Abs 6).
+    `none` vor dem 1. Jänner 2024.
+    @key p8/abs1
+    @key p8/abs6 -/
+def uebertragungZulaessig (stichtag : Datum) (e : Erwerber) (verpflichtet : Bool) : Option Bool :=
   if Datum.lt stichtag fassung8 then none
   else some (match e with
-    | .person b s => b && s
+    | .person b s => b && s && verpflichtet
     | .gemeindeOderGbv w => w
     | .sonstige => false)
 
@@ -99,12 +102,14 @@ inductive Miete where
   | anBehindertenbetreuung (vermieterGemeindeOderGbv : Bool)
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 3: Zulässigkeit der Vermietung. Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
-    Beschränkung auf Dienstnehmer entfällt: `offen`. `none` vor dem 1. Jänner 2024.
+/-- § 8 Abs 3 und 6: Zulässigkeit der Vermietung. Ohne die Verpflichtung des Mieters zur ausschließlichen Nutzung (`verpflichtet`,
+    Abs 6) ist sie unzulässig. Bei `anKoerperschaft` mit Weitergabe an nicht Begünstigte sagt der Text nur, dass die
+    Beschränkung auf Dienstnehmer entfällt, und die Bedingung „begünstigte Personen“ steht im Satz über die Dienstnehmer: `offen`.
+    `none` vor dem 1. Jänner 2024.
     @key p8/abs3 -/
-def vermietungZulaessig (stichtag : Datum) (m : Miete) : Option Wertung :=
+def vermietungZulaessig (stichtag : Datum) (m : Miete) (verpflichtet : Bool) : Option Wertung :=
   if Datum.lt stichtag fassung8 then none
-  else some (match m with
+  else some (if !verpflichtet then .nein else match m with
     | .anPerson b => if b then .ja else .nein
     | .zurWeitergabeAnDienstnehmer v b => if v && b then .ja else .nein
     | .anKoerperschaft v b => if !v then .nein else if b then .ja else .offen
@@ -150,12 +155,6 @@ def bewerberEignung (stichtag : Datum) (weg : Erwerbsweg) (beimMietvertrag beimK
     | .miete => beimMietvertrag
     | .kaufDurchMieter => beimMietvertrag)
 
-/-- § 8 Abs 6: Die Übertragung an eine Person (Abs 1 Z 1) und die Vermietung (Abs 1 Z 2 und Abs 3) sind nur mit der Verpflichtung zur
-    ausschließlichen Nutzung zulässig: Fehlt sie, `false`; sonst entscheiden die übrigen Voraussetzungen. `none` vor dem 1. Jänner 2024.
-    @key p8/abs6 -/
-def nutzungsverpflichtungErfuellt (stichtag : Datum) (verpflichtetSichZurNutzung : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung8 then none else some verpflichtetSichZurNutzung
-
 /-! ## Sätze -/
 
 /-- Ohne Zustimmung des Landes bleibt Abs 3 anwendbar, wie lange auch gesucht wurde. -/
@@ -180,23 +179,23 @@ example : bewerberEignung ⟨2026, 1, 1⟩ .kaufDurchMieter true false = some tr
 
 /-! ## Beispiele -/
 
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) = some true := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true false) = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person false true) = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv true) = some true := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv false) = some false := by decide
-example : uebertragungZulaessig ⟨2026, 1, 1⟩ .sonstige = some false := by decide
-example : uebertragungZulaessig ⟨2023, 12, 31⟩ .sonstige = none := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true true) = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer false true) = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true false) = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true true) = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true false) = some .offen := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft false true) = some .nein := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) = some .ja := by decide
-example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung false) = some .nein := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) true = some true := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true false) true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person false true) true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv true) true = some true := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.gemeindeOderGbv false) true = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ .sonstige true = some false := by decide
+example : uebertragungZulaessig ⟨2023, 12, 31⟩ .sonstige true = none := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) true = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson false) true = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true true) true = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer false true) true = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.zurWeitergabeAnDienstnehmer true false) true = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true true) true = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft true false) true = some .offen := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anKoerperschaft false true) true = some .nein := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung true) true = some .ja := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anBehindertenbetreuung false) true = some .nein := by decide
 example : abgehen ⟨2026, 1, 1⟩ 6 true true 1 = some .abzusehen := by decide
 example : abgehen ⟨2026, 1, 1⟩ 5 true true 0 = some .nein := by decide
 example : abgehen ⟨2026, 1, 1⟩ 6 false true 0 = some .nein := by decide
@@ -204,6 +203,7 @@ example : abgehen ⟨2018, 9, 11⟩ 6 true true 0 = none := by decide
 example : bewerberEignung ⟨2026, 1, 1⟩ .miete false true = some false := by decide
 example : bewerberEignung ⟨2026, 1, 1⟩ .ersterVertragKaufOderAnwartschaft false true = some true := by decide
 example : bewerberEignung ⟨2023, 12, 31⟩ .miete true true = none := by decide
-example : nutzungsverpflichtungErfuellt ⟨2026, 1, 1⟩ false = some false := by decide
+example : uebertragungZulaessig ⟨2026, 1, 1⟩ (.person true true) false = some false := by decide
+example : vermietungZulaessig ⟨2026, 1, 1⟩ (.anPerson true) false = some .nein := by decide
 
 end AustrianLawLean.StmkWFG.Nutzung

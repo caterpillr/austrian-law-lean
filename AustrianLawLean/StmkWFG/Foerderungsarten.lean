@@ -88,13 +88,13 @@ inductive Darlehen where
   deriving DecidableEq, Repr
 
 /-- §§ 11 Abs 1, 27 Abs 1, 42 Abs 1: Liegen Laufzeit (Monate) und Zinssatz (Basispunkte im Jahr) innerhalb der Höchstgrenzen?
-    `basiszinsBp` ist nur für § 11 von Belang. `none` vor dem Beginn der jeweiligen Fassung.
+    `basiszinsBp` (er kann negativ sein) ist nur für § 11 von Belang. `none` vor dem Beginn der jeweiligen Fassung.
     @key p11/abs1
     @key p27/abs1
     @key p42/abs1 -/
-def darlehenZulaessig (stichtag : Datum) (d : Darlehen) (laufzeitMonate zinsBp basiszinsBp : Nat) : Option Bool :=
+def darlehenZulaessig (stichtag : Datum) (d : Darlehen) (laufzeitMonate zinsBp : Nat) (basiszinsBp : Int) : Option Bool :=
   match d with
-  | .errichtung => if Datum.lt stichtag fassung1999 then none else some (decide (laufzeitMonate ≤ 600) && decide (zinsBp ≤ basiszinsBp + 300))
+  | .errichtung => if Datum.lt stichtag fassung1999 then none else some (decide (laufzeitMonate ≤ 600) && decide ((zinsBp : Int) ≤ basiszinsBp + 300))
   | .sanierung => if Datum.lt stichtag fassung2001 then none else some (decide (laufzeitMonate ≤ 420) && decide (zinsBp ≤ 600))
   | .wohnumfeld => if Datum.lt stichtag fassung2001 then none else some (decide (laufzeitMonate ≤ 600) && decide (zinsBp ≤ 600))
 
@@ -192,7 +192,7 @@ structure Rueckstand where
 
 /-- Liegt der Rückstand höchstens die zulässigen Jahre vor der Geltendmachung? Lesart: Genau drei bzw. ein Jahr zurück zählt noch. -/
 def erfasst (b : Buergschaft) (geltendmachung : Datum) (r : Rueckstand) : Bool :=
-  Datum.le geltendmachung (Datum.plusJahre r.faellig (rueckstandsJahre b))
+  Datum.le r.faellig geltendmachung && Datum.le geltendmachung (Datum.plusJahre r.faellig (rueckstandsJahre b))
 
 /-- Summe der erfassten Rückstände. -/
 def erfassteRueckstaende (b : Buergschaft) (geltendmachung : Datum) (rs : List Rueckstand) : Nat :=
@@ -230,7 +230,7 @@ def sanierungszuschussEinzustellen (stichtag : Datum) (f : Sanierungsfoerderung)
 /-- § 28 Abs 3 und § 38 Abs 3: Zinssatz (Basispunkte im Jahr) für nach dem Einstellungsgrund ausbezahlte Zuschüsse.
     @key p28/abs3
     @key p38/abs3 -/
-def rueckzahlungszinsBp (stichtag : Datum) (basiszinsBp : Nat) : Option Nat :=
+def rueckzahlungszinsBp (stichtag : Datum) (basiszinsBp : Int) : Option Int :=
   if Datum.lt stichtag fassung1999 then none else some (basiszinsBp + 500)
 
 /-- § 38 Abs 3 Satz 1: Zinsenzuschüsse zum Wohnungserwerb sind einzustellen.
@@ -238,16 +238,21 @@ def rueckzahlungszinsBp (stichtag : Datum) (basiszinsBp : Nat) : Option Nat :=
 def zinsenzuschussEinzustellen (stichtag : Datum) (darlehenGekuendigt auflagenVerletzt : Bool) : Option Bool :=
   if Datum.lt stichtag fassung1999 then none else some (darlehenGekuendigt || auflagenVerletzt)
 
-/-- § 39a Abs 2: Beiträge sind zurückzuzahlen, wenn Bedingungen oder Auflagen nicht erfüllt werden.
+/-- § 56 Zitat in `AustrianLawLean.StmkWFG.Kuendigung`: Fassung des § 47 Abs 8 ab dem 1. September 2016. -/
+def fassung47 : Datum := ⟨2016, 9, 1⟩
+
+/-- § 39a Abs 2: Beiträge sind zurückzuzahlen, wenn Bedingungen oder Auflagen nicht erfüllt werden; bei widmungswidriger Verwendung
+    ordnet § 47 Abs 8 die Rückzahlung von Förderungen an.
     @key p39a/abs2 -/
-def beitragZurueck (stichtag : Datum) (auflagenVerletzt : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung2024 then none else some auflagenVerletzt
+def beitragZurueck (stichtag : Datum) (auflagenVerletzt widmungswidrig : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung2024 then none else some (auflagenVerletzt || (widmungswidrig && !Datum.lt stichtag fassung47))
 
 /-- § 15 Abs 2: Förderungsbeiträge sind bei Kündigungsgründen nach § 13 Abs 1 und 3 zurückzuzahlen (§ 13 in
-    `AustrianLawLean.StmkWFG.Kuendigung`; hier die Tatsache, dass ein solcher Grund vorliegt).
+    `AustrianLawLean.StmkWFG.Kuendigung`; hier die Tatsache, dass ein solcher Grund vorliegt) und bei widmungswidriger Verwendung
+    (§ 47 Abs 8).
     @key p15/abs2 -/
-def errichtungsbeitragZurueck (stichtag : Datum) (grundNachParagraph13 : Bool) : Option Bool :=
-  if Datum.lt stichtag fassungWv then none else some grundNachParagraph13
+def errichtungsbeitragZurueck (stichtag : Datum) (grundNachParagraph13 widmungswidrig : Bool) : Option Bool :=
+  if Datum.lt stichtag fassungWv then none else some (grundNachParagraph13 || (widmungswidrig && !Datum.lt stichtag fassung47))
 
 /-! ## Sätze -/
 
@@ -316,8 +321,11 @@ example : rueckzahlungszinsBp ⟨2026, 1, 1⟩ 153 = some 653 := by decide
 example : zinsenzuschussEinzustellen ⟨2026, 1, 1⟩ false true = some true := by decide
 example : zinsenzuschussEinzustellen ⟨2026, 1, 1⟩ true false = some true := by decide
 example : zinsenzuschussEinzustellen ⟨2026, 1, 1⟩ false false = some false := by decide
-example : beitragZurueck ⟨2026, 1, 1⟩ true = some true := by decide
-example : beitragZurueck ⟨2024, 7, 24⟩ true = none := by decide
-example : errichtungsbeitragZurueck ⟨2026, 1, 1⟩ false = some false := by decide
+example : beitragZurueck ⟨2026, 1, 1⟩ false true = some true := by decide
+example : erfasst .errichtung ⟨2026, 6, 1⟩ ⟨⟨2026, 6, 2⟩, 100⟩ = false := by decide +kernel
+example : beitragZurueck ⟨2026, 1, 1⟩ true false = some true := by decide
+example : beitragZurueck ⟨2024, 7, 24⟩ true false = none := by decide
+example : errichtungsbeitragZurueck ⟨2026, 1, 1⟩ false false = some false := by decide
+example : errichtungsbeitragZurueck ⟨2026, 1, 1⟩ false true = some true := by decide
 
 end AustrianLawLean.StmkWFG.Foerderungsarten

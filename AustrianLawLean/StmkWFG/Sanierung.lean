@@ -26,7 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Nach § 56: §§ 22, 23 und 50 ab dem 10. September 2009 (Abs 23), § 24 Abs 1 und 2 ab dem 26. Oktober 2022 (Abs 38), § 24 Abs 3 ab dem
+Nach § 56: §§ 22, 23 und 50 ab dem 10. September 2009 (Abs 23 nennt §§ 21, 22, § 23 Abs 1 Z 1 und 2 und § 50 Abs 3; für § 23 Abs 2 und
+§ 50 Abs 1 und 2 ist der Tag eine vorsichtige Untergrenze), § 24 Abs 1 und 2 ab dem 26. Oktober 2022 (Abs 38), § 24 Abs 3 ab dem
 10. Dezember 2019 (Abs 36), § 47 Abs 3 ab dem 8. Oktober 2004 (Abs 18), § 49 ab dem 17. Oktober 1998 (Abs 7). §§ 24 Abs 4 und 25 tragen
 keinen eigenen Zeitpunkt; das Modell antwortet ab dem 1. Jänner 1993 (**Lesart**). Vorher `none`.
 
@@ -53,6 +54,9 @@ genannten Rechtssatz zu § 47 keine Treffer.
 
 * § 22 Z 1 und 4 (Raumordnung, Sicherstellung der Fertigstellung) sind Eingaben in `ersterwerbZustimmung`; der Verweis in Z 3 auf § 5 Abs 1
   Z 1 bis 8 ist die Eingabe `paragraph5Erfuellt`. Der Höchstbetrag von 2550 Euro.
+* § 21 (Voraussetzungen der Förderung des Ersterwerbs: als erste Eigentumswohnung, Benützungsbewilligung grundsätzlich höchstens drei Jahre
+  alt, begünstigt) ist nicht modelliert.
+* @nicht-modelliert 20000948/p24/abs2/satz3: zeitgemäßer Ausstattungsstandard, unbefristete Mietverträge und Vorrang begünstigter Personen.
 * @nicht-modelliert 20000948/p23/abs1/z3: Planung und Ausführung „sollen“ die Bausubstanz schonen; kein Ausschluss.
 * @nicht-modelliert 20000948/p24/abs1: Katalog der Sanierungsmaßnahmen („insbesondere“); nur Z 13 (Assanierung) ist gerechnet.
 * @nicht-modelliert 20000948/p47/abs4: Bedingungen der Zusicherung über die Aufgabe der bisherigen Wohnung.
@@ -176,7 +180,7 @@ def ausgeschlossen (stichtag : Datum) (g : Gebaeude) : Option Bool :=
 /-- § 24 Abs 2: umfassende Sanierung. `begruendet` und `gemeindeOderGbv` eröffnen die Unterschreitung der drei Wohnungen; Maßnahmen für
     Schwerbehinderte (mindestens 80 % Erwerbsminderung) sind gleichgestellt. `ueberErhaltung` ist die Wertung „in beträchtlichem Umfang
     über die notwendige Erhaltung hinaus“. `none` vor dem 26. Oktober 2022.
-    @key p24/abs2 -/
+    @key p24/abs2/satz1 -/
 def umfassend (stichtag : Datum) (ueberErhaltung : Wertung) (wohnungen : Nat) (wohnheim gemeindeOderGbv : Bool) (begruendet : Wertung)
     (erwerbsminderungProzent : Nat) : Option Wertung :=
   if Datum.lt stichtag fassung2022 then none
@@ -205,18 +209,22 @@ def heizungFoerderbar (stichtag : Datum) (wohnungen : Nat) (verbrauchserfassung 
 inductive Antragsteller where
   /-- Eigentümer des Gebäudes, Bauberechtigter oder bestellter Verwalter. -/
   | eigentuemerOderVerwalter
-  /-- Mieter, Wohnungseigentümer oder Miteigentümer, der eine in seinem Haus gelegene Wohnung selbst benützt. -/
+  /-- Wohnungseigentümer oder Miteigentümer, der eine in seinem Haus gelegene Wohnung selbst benützt. -/
   | bewohner
+  /-- Mieter; `vermieterZustimmung`: Zustimmung des Vermieters zu den Arbeiten nachgewiesen (§ 45 Abs 3, bei Förderung nach § 28). -/
+  | mieter (vermieterZustimmung : Bool)
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25: Darf diesem Werber eine Förderung gewährt werden? Die Bewohner nur bei Maßnahmen innerhalb einer Wohnung.
+/-- § 25: Darf diesem Werber eine Förderung gewährt werden? Die Bewohner nur bei Maßnahmen innerhalb einer Wohnung; Mieter, die um
+    Zuschüsse nach § 28 ansuchen, brauchen nach § 45 Abs 3 die Zustimmung des Vermieters.
     @key p25 -/
 def werberZulaessig (stichtag : Datum) (a : Antragsteller) (innerhalbEinerWohnung : Bool) : Option Bool :=
   if Datum.lt stichtag fassungWv then none
   else some (match a with
     | .eigentuemerOderVerwalter => true
     | .bewohner => innerhalbEinerWohnung
+    | .mieter z => innerhalbEinerWohnung && z
     | .sonstige => false)
 
 /-! ## Zusicherung, Baubeginn, Endabrechnung (§§ 47, 49, 50) -/
@@ -239,13 +247,16 @@ inductive Bauart where
   deriving DecidableEq, Repr
 
 /-- § 49 Abs 1: Darf vor der Zusicherung oder Zustimmung begonnen worden sein? Für Eigenheime gilt statt des Verbots: Die ohne wesentliche
-    Unterbrechung geführte Bauführung darf beim Ansuchen nicht abgeschlossen sein. `none` vor dem 17. Oktober 1998.
+    Unterbrechung geführte Bauführung darf beim Ansuchen nicht abgeschlossen sein. Zu einer wesentlich unterbrochenen Bauführung sagt der
+    Text nichts (`offen`). `none` vor dem 17. Oktober 1998.
     @key p49/abs1 -/
 def baubeginnUnschaedlich (stichtag : Datum) (art : Bauart) (schriftlicheZusicherungOderZustimmung bauAbgeschlossenBeiAnsuchen : Bool)
     (ohneWesentlicheUnterbrechung : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassung1998 then none
   else some (if schriftlicheZusicherungOderZustimmung then .ja else match art with
-    | .eigenheim => Wertung.und ohneWesentlicheUnterbrechung (if bauAbgeschlossenBeiAnsuchen then .nein else .ja)
+    | .eigenheim => match ohneWesentlicheUnterbrechung with
+      | .ja => if bauAbgeschlossenBeiAnsuchen then .nein else .ja
+      | _ => .offen
     | .sonstigeSanierung => .ja
     | .andere => .nein)
 
@@ -286,7 +297,7 @@ def nachweisNachAbschluss (stichtag : Datum) : Abschlussart → Option Nachweis
 
 /-! ## Sätze -/
 
-/-- In Graz ohne Ausnahmefall: zwischen 10 und 30 Prozent offen; über 30 Prozent nein. -/
+/-- In Graz ohne Ausnahmefall: an den Werten 11, 25 und 30 Prozent offen (die Grenze bei 31 Prozent zeigt ein Beispiel). -/
 theorem graz_ohne_ausnahmefall_offen :
     ∀ g ∈ [11, 25, 30], grundkostenanteil ⟨true, true, 3, false, true, g, 100, .nein, true, true⟩ = .offen := by decide
 
@@ -297,7 +308,7 @@ theorem dreissig_jahre_grenze :
 /-- Ein nicht fertiges Eigenheim darf ohne Zusicherung in Bau sein, ein Geschoßbau nicht. -/
 theorem eigenheim_ohne_zusicherung (s : Datum) (h : Datum.lt s fassung1998 = false) :
     baubeginnUnschaedlich s .eigenheim false false .ja = some .ja ∧ baubeginnUnschaedlich s .andere false false .ja = some .nein := by
-  simp [baubeginnUnschaedlich, h, Wertung.und]
+  simp [baubeginnUnschaedlich, h]
 
 /-! ## Beispiele -/
 
@@ -341,12 +352,15 @@ example : heizungFoerderbar ⟨2026, 1, 1⟩ 2 false = some true := by decide
 example : heizungFoerderbar ⟨2026, 1, 1⟩ 3 false = some false := by decide
 example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner true = some true := by decide
 example : werberZulaessig ⟨2026, 1, 1⟩ .bewohner false = some false := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter true) true = some true := by decide
+example : werberZulaessig ⟨2026, 1, 1⟩ (.mieter false) true = some false := by decide
 example : werberZulaessig ⟨2026, 1, 1⟩ .sonstige true = some false := by decide
 example : werberZulaessig ⟨2026, 1, 1⟩ .eigentuemerOderVerwalter false = some true := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 2 false false = some false := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 3 false false = some true := by decide
 example : bankkontoPflicht ⟨2026, 1, 1⟩ 0 false true = some true := by decide
 example : baubeginnUnschaedlich ⟨2026, 1, 1⟩ .eigenheim false true .ja = some .nein := by decide
+example : baubeginnUnschaedlich ⟨2026, 1, 1⟩ .eigenheim false false .nein = some .offen := by decide
 example : baubeginnUnschaedlich ⟨2026, 1, 1⟩ .sonstigeSanierung false true .nein = some .ja := by decide
 example : baubeginnUnschaedlich ⟨2026, 1, 1⟩ .andere true false .offen = some .ja := by decide
 example : vorzeitigerBaubeginnMoeglich ⟨2026, 1, 1⟩ false = some .nein := by decide

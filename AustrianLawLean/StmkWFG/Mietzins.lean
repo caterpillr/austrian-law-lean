@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 51 Abs 1 ab dem 17. Oktober 1998 (§ 56 Abs 7), Abs 5 in der gelesenen Fassung ab dem 9. Jänner 2024 (Abs 40). § 52 Abs 2 ab dem 1. Jänner
-1993 (**Lesart**, kein eigener Zeitpunkt), Abs 6a ab dem 7. Februar 2019 (Abs 34), Abs 7 ab dem 13. Juli 2011 (Abs 27), Abs 8 ab dem
+1993 (**Lesart**, kein eigener Zeitpunkt), Abs 4 ab dem 18. Juni 1994 (Abs 2), Abs 6a ab dem 7. Februar 2019 (Abs 34), Abs 7 ab dem 13. Juli 2011 (Abs 27), Abs 8 ab dem
 26. Oktober 2022 (Abs 38). Vorher `none`. Die Funktionen nehmen den Richtwert als Eingabe; sein jeweiliger Betrag ergibt sich aus dem
 Richtwertgesetz und ist hier nicht festgehalten.
 
@@ -72,26 +72,35 @@ def fassung2019 : Datum := ⟨2019, 2, 7⟩
 def fassung2011 : Datum := ⟨2011, 7, 13⟩
 /-- § 56 Abs 38. -/
 def fassung2022 : Datum := ⟨2022, 10, 26⟩
+/-- § 56 Abs 2: Änderung des § 52 Abs 1 und 4. -/
+def fassung1994 : Datum := ⟨1994, 6, 18⟩
 /-- Wiederverlautbarte Fassung. -/
 def fassungWv : Datum := ⟨1993, 1, 1⟩
 
 /-! ## Neubauten (§ 51) -/
 
+/-- § 51 Abs 1 gilt nur für Wohnungen, die von Gemeinden, Gemeindeverbänden oder gewerblichen Bauträgern errichtet und nach dem
+    II. Hauptstück gefördert wurden, und nur, „sofern nicht eine andere Höhe in Form einer Förderungsvoraussetzung festgelegt wird“. -/
+def abs1Anwendbar (errichtetVonGemeindeVerbandOderBautraeger andereHoeheFestgelegt : Bool) : Bool :=
+  errichtetVonGemeindeVerbandOderBautraeger && !andereHoeheFestgelegt
+
 /-- § 51 Abs 1 Z 2: Abstattungszeitraum der Eigenmittel (Monate) und Verzinsung (Basispunkte im Jahr).
     @key p51/abs1/z2 -/
-def eigenmittelAbstattungZulaessig (stichtag : Datum) (monate zinsBp : Nat) : Option Bool :=
-  if Datum.lt stichtag fassung1998 then none
+def eigenmittelAbstattungZulaessig (stichtag : Datum) (anwendbar : Bool) (monate zinsBp : Nat) : Option Bool :=
+  if Datum.lt stichtag fassung1998 || !anwendbar then none
   else some (decide (240 ≤ monate) && decide (monate ≤ 420) && decide (zinsBp ≤ 600))
 
-/-- § 51 Abs 1 Z 3: höchstens 6 % des Einheitswerts bei Baubeginn im Jahr (Grundkostenanteil).
+/-- § 51 Abs 1 Z 3: höchstens 6 % des Einheitswerts bei Baubeginn im Jahr (Grundkostenanteil). Bei einem Baurecht tritt an die Stelle der
+    Bauzins; diese Prüfung gilt dann nicht.
     @key p51/abs1/z3 -/
-def grundkostenanteilZulaessig (stichtag : Datum) (jahresbetragCent einheitswertCent : Nat) : Option Bool :=
-  if Datum.lt stichtag fassung1998 then none else some (decide (100 * jahresbetragCent ≤ 6 * einheitswertCent))
+def grundkostenanteilZulaessig (stichtag : Datum) (anwendbar : Bool) (jahresbetragCent einheitswertCent : Nat) : Option Bool :=
+  if Datum.lt stichtag fassung1998 || !anwendbar then none else some (decide (100 * jahresbetragCent ≤ 6 * einheitswertCent))
 
 /-- § 51 Abs 5 Satz 1 und 2: höchstzulässiger Anteil am Richtwert in Prozentpunkten des Richtwerts, als Bruch `(Zähler, Nenner)`.
     `programmAb2015`: Förderung im Rahmen der Förderungsprogramme ab 2015; sonst gilt Abs 5 nicht (`none`). `none` auch vor dem
     9. Jänner 2024. `entlastetUndEigenmittelProzent`: keine dauernde Belastung mit Grund- und auswärtigen Aufschließungskosten, und
-    Eigenmittel gemeinnütziger Bauvereinigungen in diesem Prozentausmaß (mindestens 10 für die niedrigere Grenze).
+    Eigenmittel gemeinnütziger Bauvereinigungen (oder gleichgestellte Mittel zu gleichen oder günstigeren Bedingungen) in diesem
+    Prozentausmaß (mindestens 10 für die niedrigere Grenze).
     @key p51/abs5 -/
 def deckelNeubau (stichtag : Datum) (programmAb2015 keineBelastung : Bool) (eigenmittelProzent : Nat) : Option (Nat × Nat) :=
   if Datum.lt stichtag fassung2024 || !programmAb2015 then none
@@ -115,17 +124,18 @@ inductive Massnahme where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 2: Sind alle Mieter des Hauses an die Vereinbarung gebunden? `mietgegenstaende` sind die bei der Vereinbarung vermieteten.
-    `none` vor dem 1. Jänner 1993. Ohne Mehrheit ist es `false`; die Vereinbarung bindet dann jedenfalls nicht nach Abs 2.
+    `none` vor dem 1. Jänner 1993 und bei mehr Zustimmungen als vermieteten Mietgegenständen. Ohne Mehrheit ist es `false`; die Vereinbarung bindet dann jedenfalls nicht nach Abs 2.
     @key p52/abs2 -/
 def alleMieterGebunden (stichtag : Datum) (m : Massnahme) (allgemeineTeile belastungNachAufteilung : Bool)
     (zustimmend mietgegenstaende : Nat) : Option Bool :=
   if Datum.lt stichtag fassungWv then none
+  else if mietgegenstaende < zustimmend then none
   else some (decide (m ≠ .sonstige) && allgemeineTeile && belastungNachAufteilung && decide (0 < mietgegenstaende)
     && decide (3 * mietgegenstaende ≤ 4 * zustimmend))
 
 /-- § 52 Abs 4: Eine Erhöhung darf unter Berücksichtigung der Mietzinsreserve das zur Deckung der Kosten Notwendige nicht übersteigen. -/
 def erhoehungZulaessig (stichtag : Datum) (deckungsbedarfCent mietzinsreserveCent erhoehungCent : Nat) : Option Bool :=
-  if Datum.lt stichtag fassungWv then none
+  if Datum.lt stichtag fassung1994 then none
   else some (decide (erhoehungCent ≤ deckungsbedarfCent - mietzinsreserveCent))
 
 /-- Art der geförderten Sanierung für die Mietzinsgrenzen. -/
@@ -134,8 +144,10 @@ structure Sanierung where
   vorrangigBeitraege : Bool
   /-- Assanierung (Abs 7 und 8). -/
   assanierung : Bool
-  /-- Umfassende Sanierung (Abs 8). -/
+  /-- Umfassende Sanierung (Abs 6a, 8). -/
   umfassendeSanierung : Bool
+  /-- Neuvermietung der Wohnung nach der umfassenden Sanierung (Abs 6, von dem Abs 6a abweicht). -/
+  neuvermietung : Bool
   /-- Tag der Gewährung der Förderung. -/
   gewaehrt : Datum
   /-- Volle Jahre seit Bezug der Wohnung. -/
@@ -143,8 +155,10 @@ structure Sanierung where
   /-- Abs 7: erhöhter Schwierigkeitsgrad. -/
   erschwert : Wertung
 
-/-- Abs 6a: zwei Drittel des Richtwerts bei vorrangiger Beitragsförderung. -/
-def deckel6a (stichtag : Datum) (s : Sanierung) : Bool := !Datum.lt stichtag fassung2019 && s.vorrangigBeitraege
+/-- Abs 6a: zwei Drittel des Richtwerts bei vorrangiger Beitragsförderung, abweichend von Abs 6, also bei der Neuvermietung nach einer
+    umfassenden Sanierung. -/
+def deckel6a (stichtag : Datum) (s : Sanierung) : Bool :=
+  !Datum.lt stichtag fassung2019 && s.vorrangigBeitraege && s.umfassendeSanierung && s.neuvermietung
 
 /-- Abs 8: zwei Drittel für ab 1. Jänner 2023 gewährte Förderungen umfassender Sanierungen und Assanierungen. -/
 def deckel8 (stichtag : Datum) (s : Sanierung) : Bool :=
@@ -152,7 +166,8 @@ def deckel8 (stichtag : Datum) (s : Sanierung) : Bool :=
 
 /-- § 52 Abs 6a, 7, 8: Liegt der Hauptmietzins unter den Höchstgrenzen (Cent je Quadratmeter)? `ja` und `nein` nach den anwendbaren
     Grenzen, `offen`, soweit es am erhöhten Schwierigkeitsgrad hängt. Die Abstellplätze sind nach Abs 8 nicht erfasst. Die Grenzen nach
-    Abs 6 sind nicht modelliert. `none`, wenn keine der Grenzen anwendbar ist.
+    Abs 6 sind nicht modelliert. `mietzins` ist ohne die daneben zulässige Erhaltungsrücklage; bei Abs 8 zählt die Küchen- und sonstige
+    Erstausstattung mit. `none`, wenn keine der Grenzen anwendbar ist.
     @key p52/abs6a
     @key p52/abs7
     @key p52/abs8 -/
@@ -184,7 +199,7 @@ theorem drei_viertel_grenze :
 /-! ## Beispiele -/
 
 /-- Muster: Assanierung, 2024 gewährt, erschwert. -/
-def musterAssanierung : Sanierung := ⟨false, true, false, ⟨2024, 1, 1⟩, 0, .ja⟩
+def musterAssanierung : Sanierung := ⟨false, true, false, false, ⟨2024, 1, 1⟩, 0, .ja⟩
 
 example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ musterAssanierung 667 1000 = some .nein :=
   assanierung_ab_2023_zwei_drittel _ _ _ _ (by decide) (by decide)
@@ -197,8 +212,10 @@ example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ { musterAssanierung with g
     = some .ja := by decide
 example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ { musterAssanierung with gewaehrt := ⟨2022, 12, 31⟩, jahreSeitBezug := 15 } 2000 1000
     = none := by decide
-example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, false, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = some .nein := by decide
-example : mietzinsSanierungZulaessig ⟨2019, 2, 6⟩ ⟨true, false, false, ⟨2018, 1, 1⟩, 0, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = some .nein := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, false, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2026, 1, 1⟩ ⟨true, false, false, true, ⟨2020, 1, 1⟩, 3, .offen⟩ 700 1000 = none := by decide
+example : mietzinsSanierungZulaessig ⟨2019, 2, 6⟩ ⟨true, false, true, true, ⟨2018, 1, 1⟩, 0, .offen⟩ 700 1000 = none := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true true 10 = some (60, 100) := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true true 9 = some (2, 3) := by decide
 example : deckelNeubau ⟨2026, 1, 1⟩ true false 50 = some (2, 3) := by decide
@@ -206,16 +223,21 @@ example : deckelNeubau ⟨2026, 1, 1⟩ false true 10 = none := by decide
 example : deckelNeubau ⟨2024, 1, 8⟩ true true 10 = none := by decide
 example : innerhalb 600 1000 (60, 100) = true := by decide
 example : innerhalb 601 1000 (60, 100) = false := by decide
-example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ 240 600 = some true := by decide
-example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ 239 600 = some false := by decide
-example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ 421 600 = some false := by decide
-example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ 420 601 = some false := by decide
-example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ 6 100 = some true := by decide
-example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ 7 100 = some false := by decide
+example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ true 240 600 = some true := by decide
+example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ true 239 600 = some false := by decide
+example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ true 421 600 = some false := by decide
+example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ true 420 601 = some false := by decide
+example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ true 6 100 = some true := by decide
+example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ true 7 100 = some false := by decide
 example : alleMieterGebunden ⟨2026, 1, 1⟩ .sonstige true true 4 4 = some false := by decide
 example : alleMieterGebunden ⟨2026, 1, 1⟩ .sanitaerOderHeizung false true 4 4 = some false := by decide
 example : alleMieterGebunden ⟨2026, 1, 1⟩ .paragraph24Z2456 true false 4 4 = some false := by decide
 example : alleMieterGebunden ⟨2026, 1, 1⟩ .leitungen true true 0 0 = some false := by decide
+example : eigenmittelAbstattungZulaessig ⟨2026, 1, 1⟩ (abs1Anwendbar false false) 240 600 = none := by decide
+example : grundkostenanteilZulaessig ⟨2026, 1, 1⟩ (abs1Anwendbar true true) 6 100 = none := by decide
+example : abs1Anwendbar true false = true := by decide
+example : alleMieterGebunden ⟨2026, 1, 1⟩ .leitungen true true 5 4 = none := by decide
+example : erhoehungZulaessig ⟨1994, 6, 17⟩ 100 30 70 = none := by decide
 example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 70 = some true := by decide
 example : erhoehungZulaessig ⟨2026, 1, 1⟩ 100 30 71 = some false := by decide
 
