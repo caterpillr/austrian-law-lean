@@ -78,8 +78,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/TirStrG/Enteignung.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/Fragen/Strassen.lean",
+        "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean",
+        "AustrianLawLean/TirStrG/Enteignung.lean"
       ]
     },
     {
@@ -337,6 +338,49 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LTI40019112",
+      "hash": "sha256:013613441e58e922132e9e3947e3d53e2f5cc9ae29c41195e6db1723636aab54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bausperre.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LTI40049844",
+      "hash": "sha256:e31fa3e7d193da48af9d695b74987e6bae7fcd4b03b1f1ff2a31264bad315b55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bausperre.lean",
+        "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "75a",
+      "dokumentnummer": "LTI40039649",
+      "hash": "sha256:30c4d339f3b15106ed0ef737edaa96bcf3c1a64340997ea92e894ee6df7b1dfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bausperre.lean"
       ]
     }
   ]
