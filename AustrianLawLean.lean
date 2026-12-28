@@ -2649,6 +2649,7 @@ import AustrianLawLean.Fragen.TendenzbetriebUndSchlichtung
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
+import AustrianLawLean.Fragen.TeureMedikamenteImSpital
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
@@ -3565,6 +3566,7 @@ import AustrianLawLean.KAKuG.Arzneimittel
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Begriffe
 import AustrianLawLean.KAKuG.Betriebsformen
+import AustrianLawLean.KAKuG.Bewertungsboard
 import AustrianLawLean.KAKuG.Bewilligung
 import AustrianLawLean.KAKuG.BlutUndMuttermilch
 import AustrianLawLean.KAKuG.Ethikkommission

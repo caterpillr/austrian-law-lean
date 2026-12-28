@@ -1272,6 +1272,84 @@
       "kurz": "KAKuG",
       "gesetzesnummer": "10010285",
       "art": "§",
+      "nummer": "62d",
+      "dokumentnummer": "NOR40258585",
+      "hash": "sha256:51d6d3ae83f326797d9b0271952badd1b159f9fab434836b5441efd9b846034a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62e",
+      "dokumentnummer": "NOR40258586",
+      "hash": "sha256:edcf5f50faa8cde952a230198fe2b1a82c915cecb585e80c85704178e42045c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62f",
+      "dokumentnummer": "NOR40258587",
+      "hash": "sha256:0a1d69591bafb3d6774a4fb84fc04b5dd6b49be6c1fe92f81f8a1f5d3997fa0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62g",
+      "dokumentnummer": "NOR40258588",
+      "hash": "sha256:d263060a25106757caab1ee88ef69bec04948140ee560c5b502a2f70af7f05a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62h",
+      "dokumentnummer": "NOR40258589",
+      "hash": "sha256:9e3e71be35c67c136d1da76cc01356075fe3068663cd994714eef72c55d99043",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62i",
+      "dokumentnummer": "NOR40258590",
+      "hash": "sha256:2444ba89b93dea3092ca430c2fd91cb0680ae00938d384ee6791e0b5d9cac813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
       "nummer": "64",
       "dokumentnummer": "NOR40060903",
       "hash": "sha256:de76e348f2d7ed4128cc2893eab7b50b4d46a54f4787d48175455b52c5e4f37e",
@@ -3565,6 +3643,150 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KAKuG/SanitaereAufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62h",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62i",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §62i",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Bewertungsboard.lean"
       ]
     },
     {
