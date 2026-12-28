@@ -13,6 +13,9 @@ Zitate:
 * **§ 22 Abs 1:** „Der Gemeinderat besteht in Gemeinden mit a) höchstens 100 Einwohnern aus 7, b) 101 bis 200 Einwohnern aus 9, c) 201 bis
   1000 Einwohnern aus 11, d) 1001 bis 2000 Einwohnern aus 13, e) 2001 bis 4000 Einwohnern aus 15, f) 4001 bis 6000 Einwohnern aus 17, g) 6001
   bis 10.000 Einwohnern aus 19 und h) mehr als 10.000 Einwohnern aus 21 Mitgliedern.“
+* **Art II Abs 2 LGBl. Nr. 92/2026** (abgedruckt in der RIS-Gesamtfassung; ohne eigene Dokumentnummer, daher hier in eigenen Worten): Die
+  Mitgliederzahl der bei Inkrafttreten amtierenden Gemeinderäte und Gemeindevorstände bleibt, bis sich der Gemeinderat konstituiert, der nach
+  dem Inkrafttreten bei den allgemeinen Wahlen des Gemeinderates und des Bürgermeisters gewählt wird.
 * **§ 22 Abs 2:** „Für die Ermittlung der Einwohnerzahl ist das letzte vor dem Tag der Wahlausschreibung für die Wahl des Gemeinderates
   kundgemachte endgültige Ergebnis der letzten Volkszählung heranzuziehen.“
 * **§ 23 Abs 6:** „Ist ein Mitglied des Gemeindevorstandes nur vorübergehend, voraussichtlich aber länger als drei Monate an der Ausübung seines
@@ -28,10 +31,13 @@ Zitate:
 
 ## Geltungsbeginn
 
-§ 22 in der heutigen Fassung gilt seit 14. November 2026. Die Zahl der Mitglieder hängt nach Abs 2 am Tag der Wahlausschreibung; das Modell
-wählt die Tabelle nach diesem Tag (**Lesart**: Eine vor dem 14. November 2026 ausgeschriebene Wahl richtet sich nach der früheren Tabelle,
-`LTI40016987`; so auch das Merkblatt des Landes Tirol, November 2026: die Verkleinerung wirkt ‚ab der nächsten Funktionsperiode‘). Vor dem
-1. Juli 2001 `none`. Die §§ 24 und 26 sind erst ab 20. November 2021 modelliert, § 23 Abs 6 ab 25. August 2017; davor `none`.
+§ 22 in der heutigen Fassung gilt seit 14. November 2026, für die Größe der Gemeinderäte aber erst mit dem bei den nächsten allgemeinen Wahlen
+neu gewählten Gemeinderat (Art II Abs 2 LGBl. Nr. 92/2026). Eine Wahl, die seit diesem Tag ausgeschrieben wird und keine allgemeine Wahl ist
+(Neuwahl in einer einzelnen Gemeinde), beantwortet das Modell nur, wo alte und neue Tabelle (`LTI40016987`, `LTI40056171`) übereinstimmen;
+sonst `none` (**Lesart**: Ob Art II Abs 2 auch den außerhalb der allgemeinen Wahlen neu gewählten Gemeinderat erfasst, sagt der Wortlaut nicht
+ausdrücklich). Der Tag der Wahlausschreibung wählt die Tabelle (**Lesart**, gestützt auf § 22 Abs 2 und Art II Abs 2; eine vor dem
+14. November 2026 ausgeschriebene Wahl folgt der früheren Tabelle). Vor dem 1. Juli 2001 `none`. Die §§ 24 und 26 sind erst ab 20. November 2021
+modelliert, § 23 Abs 6 ab 25. August 2017; davor `none` bzw. `offen`.
 
 ## Rechtsprechung
 
@@ -49,14 +55,15 @@ wurden nicht durchsucht.
 
 ## Befunde
 
-* **Gemeinden bis 100 Einwohner haben ab den nächsten Wahlen sieben statt neun Gemeinderatsmitglieder, und im Vorstand höchstens ein
-  weiteres Mitglied (`TirGO.Mandat.kleine_gemeinde_ein_weiteres`).**
+* **Gemeinden bis 100 Einwohner bekommen erst ab den nächsten allgemeinen Wahlen sieben statt neun Gemeinderatsmitglieder
+  (`TirGO.Mandat.aenderung_gdw`); im verkleinerten Gemeinderat ist dann höchstens ein weiteres Vorstandsmitglied zulässig
+  (`TirGO.Mandat.kleine_gemeinde_ein_weiteres`). Die Größe amtierender Gemeinderäte und Vorstände bleibt unberührt.**
 
 ## Nicht modelliert
 
 * § 22 Abs 3 (Nachrücken der Ersatzmitglieder) und § 23 Abs 1, 2 und 5; § 24 Abs 1, 3 bis 5 (Einrichtung, Zuhörer, beratende
   Mitglieder, Wahl des Obmannes).
-* § 26 Abs 1 (Beurlaubung) und Abs 3 (Vertretung); die Form der Erklärung.
+* § 26 Abs 1 (Beurlaubung) und Abs 3 (Vertretung); die Form der Erklärung; der Widerruf des vorübergehenden Verzichts.
 * Die Wahl des Ersatzmitgliedes nach § 79 TGWO 1994.
 -/
 
@@ -85,11 +92,14 @@ def tabelleAlt (e : Nat) : Nat :=
 /-- § 22 Abs 1 in der geltenden Fassung (`LTI40056171`). -/
 def tabelleNeu (e : Nat) : Nat := if e ≤ 100 then 7 else tabelleAlt e
 
-/-- § 22 Abs 1 und 2: Zahl der Gemeinderatsmitglieder nach dem Tag der Wahlausschreibung und der Einwohnerzahl aus der letzten
-    Volkszählung (Lesart zum Übergang, siehe Kopf). -/
-def mitgliederZahl (ausschreibung : Datum) (einwohner : Nat) : Option Nat :=
-  seit beginnGO ausschreibung
-    (if Datum.le beginn22 ausschreibung then tabelleNeu einwohner else tabelleAlt einwohner)
+/-- § 22 Abs 1 und 2 mit Art II Abs 2 LGBl. Nr. 92/2026: Zahl der Gemeinderatsmitglieder nach dem Tag der Wahlausschreibung und der
+    Einwohnerzahl aus der letzten Volkszählung. `allgemeineWahl`: Es sind die allgemeinen Wahlen des Gemeinderates und des Bürgermeisters.
+    Eine andere seit dem 14. November 2026 ausgeschriebene Wahl ist nur beantwortet, wo beide Tabellen dasselbe ergeben (Lesart, siehe Kopf). -/
+def mitgliederZahl (ausschreibung : Datum) (allgemeineWahl : Bool) (einwohner : Nat) : Option Nat :=
+  if Datum.lt ausschreibung beginnGO then none
+  else if Datum.lt ausschreibung beginn22 then some (tabelleAlt einwohner)
+  else if allgemeineWahl || tabelleNeu einwohner == tabelleAlt einwohner then some (tabelleNeu einwohner)
+  else none
 
 /-- Mehr Einwohner ergeben nie einen kleineren Gemeinderat (alte Tabelle). -/
 theorem tabelleAlt_monoton {a b : Nat} (h : a ≤ b) : tabelleAlt a ≤ tabelleAlt b := by
@@ -121,15 +131,17 @@ theorem aenderung_gdw (e : Nat) : tabelleNeu e ≠ tabelleAlt e ↔ e ≤ 100 :=
 example : tabelleNeu 90 ≠ tabelleAlt 90 := (aenderung_gdw 90).mpr (by omega)
 
 /-- Beide Seiten der Stufen und beider Stichtage. -/
-example : mitgliederZahl ⟨2027, 12, 1⟩ 100 = some 7 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 101 = some 9 ∧
-    mitgliederZahl ⟨2026, 11, 13⟩ 100 = some 9 ∧ mitgliederZahl ⟨2026, 11, 14⟩ 100 = some 7 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 200 = some 9 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 201 = some 11 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 1000 = some 11 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 1001 = some 13 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 2000 = some 13 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 2001 = some 15 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 4000 = some 15 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 4001 = some 17 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 6000 = some 17 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 6001 = some 19 ∧
-    mitgliederZahl ⟨2027, 12, 1⟩ 10000 = some 19 ∧ mitgliederZahl ⟨2027, 12, 1⟩ 10001 = some 21 ∧
-    mitgliederZahl ⟨2001, 6, 30⟩ 100 = none ∧ mitgliederZahl ⟨2001, 7, 1⟩ 100 = some 9 := by decide +kernel
+example : mitgliederZahl ⟨2027, 12, 1⟩ true 100 = some 7 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 101 = some 9 ∧
+    mitgliederZahl ⟨2026, 11, 13⟩ true 100 = some 9 ∧ mitgliederZahl ⟨2026, 11, 14⟩ true 100 = some 7 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 200 = some 9 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 201 = some 11 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 1000 = some 11 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 1001 = some 13 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 2000 = some 13 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 2001 = some 15 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 4000 = some 15 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 4001 = some 17 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 6000 = some 17 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 6001 = some 19 ∧
+    mitgliederZahl ⟨2027, 12, 1⟩ true 10000 = some 19 ∧ mitgliederZahl ⟨2027, 12, 1⟩ true 10001 = some 21 ∧
+    mitgliederZahl ⟨2001, 6, 30⟩ true 100 = none ∧ mitgliederZahl ⟨2001, 7, 1⟩ true 100 = some 9 ∧
+    mitgliederZahl ⟨2027, 3, 1⟩ false 90 = none ∧ mitgliederZahl ⟨2027, 3, 1⟩ false 150 = some 9 ∧
+    mitgliederZahl ⟨2026, 11, 13⟩ false 90 = some 9 := by decide +kernel
 
 /-- Gemeinden bis 100 Einwohner haben nach der geltenden Tabelle mit § 23 Abs 4 höchstens ein weiteres stimmberechtigtes
     Vorstandsmitglied; genau eines ist zulässig. -/
@@ -202,7 +214,8 @@ inductive Ausschussart where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 2: Wählbar in den Ausschuss nach dem Kreis, aus dem gewählt wird. Personen mit beratender Stimme (Abs 4) sind nicht erfasst. -/
+/-- § 24 Abs 2: Wählbar in den Ausschuss nach dem Kreis, aus dem gewählt wird. Personen mit beratender Stimme (Abs 4) sind nicht erfasst,
+    ebenso wenig die Ausschlüsse vom Überprüfungsausschuss nach § 109 Abs 1 (`TirGO.Aufsicht.darfImAusschuss`). -/
 def waehlbar (art : Ausschussart) (mitgliedGR ersatzmitgliedGR : Bool) : Bool :=
   match art with
   | .sonstiger => mitgliedGR || ersatzmitgliedGR
@@ -237,6 +250,8 @@ structure Verzicht where
   ende : Datum
   gemeinsamerHaushalt : Bool
   andererElternteilInKarenz : Bool
+  /-- Tag, an dem die Erklärung beim Gemeindeamt eingebracht wurde. -/
+  eingebracht : Datum
 
 /-- § 26 Abs 2 lit a bis c: Liegt das Ende im Zeitraum bis zum Ablauf des ersten Lebensjahres? Am ersten Geburtstag offen (Lesart). -/
 def endeImLebensjahr (geburt ende : Datum) : Wertung :=
@@ -254,10 +269,30 @@ def haushaltErfuellt (v : Verzicht) : Bool :=
   | .erwartung => true
   | _ => v.gemeinsamerHaushalt && !v.andererElternteilInKarenz
 
-/-- § 26 Abs 2: Ist der vorübergehende Verzicht für diesen Zeitraum zulässig? `none` vor dem 20. November 2021. -/
+/-- Der gleichbezeichnete Tag des Vormonats (fehlt er, dessen letzter Tag). -/
+def einMonatVorher (d : Datum) : Datum :=
+  if d.monat = 1 then ⟨d.jahr - 1, 12, d.tag⟩
+  else ⟨d.jahr, d.monat - 1, min d.tag (Datum.tageImMonat d.jahr (d.monat - 1))⟩
+
+/-- § 26 Abs 2: Ist die Erklärung „spätestens bis einen Monat vor dem beabsichtigten Beginn“ beim Gemeindeamt eingebracht? -/
+def erklaerungRechtzeitig (beginn eingebracht : Datum) : Wertung :=
+  if eingebracht.jahr < 2000 ∨ beginn.jahr < 2001 ∨ Datum.lt beginn beginn24 then .offen
+  else (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (einMonatVorher beginn).toTag).rechtzeitig eingebracht.toTag
+
+/-- Ein Monat vor dem 1. März ist der 1. Februar, vor dem 31. März der 28. Februar (2027); der 3. Mai 2027 ist ein Montag, der 3. April 2027 ein
+    Samstag (offen ab Freitag, 2. April). -/
+theorem monatsfrist_grenze :
+    erklaerungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 2⟩ = .nein ∧
+    erklaerungRechtzeitig ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ = .nein ∧ einMonatVorher ⟨2027, 3, 31⟩ = ⟨2027, 2, 28⟩ ∧
+    einMonatVorher ⟨2027, 1, 15⟩ = ⟨2026, 12, 15⟩ ∧
+    erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 2⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 3⟩ = .offen ∧
+    erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 4⟩ = .nein := by decide +kernel
+
+/-- § 26 Abs 2: Ist der vorübergehende Verzicht für diesen Zeitraum zulässig und rechtzeitig erklärt? `none` vor dem 20. November 2021. -/
 def verzichtZulaessig (stichtag : Datum) (v : Verzicht) : Option Wertung :=
   seit beginn24 stichtag
-    (if beginnZulaessig v && haushaltErfuellt v && Datum.le v.beginn v.ende then endeImLebensjahr v.geburt v.ende else .nein)
+    (if beginnZulaessig v && haushaltErfuellt v && Datum.le v.beginn v.ende then
+      (endeImLebensjahr v.geburt v.ende).und (erklaerungRechtzeitig v.beginn v.eingebracht) else .nein)
 
 /-- Lit a braucht weder den gemeinsamen Haushalt noch den Verzicht des anderen Elternteils auf Karenz. -/
 theorem erwartung_ohne_haushalt (stichtag : Datum) (v : Verzicht) (h : v.anlass = .erwartung) (a b : Bool) :
@@ -267,12 +302,14 @@ theorem erwartung_ohne_haushalt (stichtag : Datum) (v : Verzicht) (h : v.anlass 
 /-- Beispiel: Geburt am 1. März 2027 (lit a, voraussichtlich derselbe Tag). -/
 def beispielMutter : Verzicht :=
   { anlass := .erwartung, ereignis := ⟨2027, 3, 1⟩, geburt := ⟨2027, 3, 1⟩, beginn := ⟨2027, 1, 4⟩, ende := ⟨2028, 2, 29⟩,
-    gemeinsamerHaushalt := false, andererElternteilInKarenz := true }
+    gemeinsamerHaushalt := false, andererElternteilInKarenz := true,
+    eingebracht := ⟨2026, 12, 1⟩ }
 
 /-- Beispiel: Vater, Geburt am 1. März 2027. -/
 def beispielVater : Verzicht :=
   { anlass := .geburtVater, ereignis := ⟨2027, 3, 1⟩, geburt := ⟨2027, 3, 1⟩, beginn := ⟨2027, 3, 1⟩, ende := ⟨2027, 9, 1⟩,
-    gemeinsamerHaushalt := true, andererElternteilInKarenz := false }
+    gemeinsamerHaushalt := true, andererElternteilInKarenz := false,
+    eingebracht := ⟨2027, 1, 4⟩ }
 
 /-- Beispiele zu beiden Seiten: 56 Tage vor dem 1. März 2027 ist der 4. Jänner 2027; das erste Lebensjahr endet vor dem 1. März 2028. -/
 example : verzichtZulaessig ⟨2027, 1, 4⟩ beispielMutter = some .ja ∧
@@ -285,43 +322,31 @@ example : verzichtZulaessig ⟨2027, 1, 4⟩ beispielMutter = some .ja ∧
     verzichtZulaessig ⟨2027, 3, 1⟩ { beispielVater with andererElternteilInKarenz := true } = some .nein ∧
     verzichtZulaessig ⟨2027, 3, 1⟩ { beispielVater with anlass := .adoption } = some .ja ∧
     verzichtZulaessig ⟨2027, 3, 1⟩ { beispielVater with ende := ⟨2027, 2, 1⟩ } = some .nein ∧
+    verzichtZulaessig ⟨2027, 1, 4⟩ { beispielMutter with eingebracht := ⟨2026, 12, 7⟩ } = some .nein ∧
     verzichtZulaessig ⟨2021, 11, 19⟩ beispielVater = none := by decide +kernel
 
 example : verzichtZulaessig ⟨2027, 1, 4⟩ { beispielMutter with gemeinsamerHaushalt := true, andererElternteilInKarenz := false } =
     verzichtZulaessig ⟨2027, 1, 4⟩ beispielMutter :=
   erwartung_ohne_haushalt ⟨2027, 1, 4⟩ beispielMutter rfl true false
 
-/-- Der gleichbezeichnete Tag des Vormonats (fehlt er, dessen letzter Tag). -/
-def einMonatVorher (d : Datum) : Datum :=
-  if d.monat = 1 then ⟨d.jahr - 1, 12, d.tag⟩
-  else ⟨d.jahr, d.monat - 1, min d.tag (Datum.tageImMonat d.jahr (d.monat - 1))⟩
-
-/-- § 26 Abs 2: Ist die Erklärung „spätestens bis einen Monat vor dem beabsichtigten Beginn“ beim Gemeindeamt eingebracht? -/
-def erklaerungRechtzeitig (beginn eingebracht : Datum) : Wertung :=
-  if eingebracht.jahr < 2000 ∨ beginn.jahr < 2001 then .offen
-  else (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (einMonatVorher beginn).toTag).rechtzeitig eingebracht.toTag
-
-/-- Ein Monat vor dem 1. März ist der 1. Februar, vor dem 31. März der 28. Februar (2027); der 3. Mai 2027 ist ein Montag, der 3. April 2027 ein
-    Samstag (offen ab Freitag, 2. April). -/
-theorem monatsfrist_grenze :
-    erklaerungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 2⟩ = .nein ∧
-    erklaerungRechtzeitig ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ = .nein ∧ einMonatVorher ⟨2027, 3, 31⟩ = ⟨2027, 2, 28⟩ ∧
-    einMonatVorher ⟨2027, 1, 15⟩ = ⟨2026, 12, 15⟩ ∧
-    erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 2⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 3⟩ = .offen ∧
-    erklaerungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 4, 4⟩ = .nein := by decide +kernel
-
-/-- § 26 Abs 2 letzter Satz: Verlängerung einer kürzeren Dauer, einmal und höchstens bis zum Ende des möglichen Zeitraums. -/
-def verlaengerungZulaessig (schonVerlaengert : Bool) (erklaertesEnde moeglichesEnde neuesEnde : Datum) : Bool :=
-  !schonVerlaengert && Datum.lt erklaertesEnde moeglichesEnde && Datum.lt erklaertesEnde neuesEnde && Datum.le neuesEnde moeglichesEnde
+/-- § 26 Abs 2 letzter Satz: Verlängerung einer kürzeren Dauer, einmal und höchstens bis zum Ende des möglichen Zeitraums.
+    `none` vor dem 20. November 2021. -/
+def verlaengerungZulaessig (stichtag : Datum) (schonVerlaengert : Bool) (erklaertesEnde moeglichesEnde neuesEnde : Datum) : Option Bool :=
+  seit beginn24 stichtag
+    (!schonVerlaengert && Datum.lt erklaertesEnde moeglichesEnde && Datum.lt erklaertesEnde neuesEnde && Datum.le neuesEnde moeglichesEnde)
 
 /-- Eine zweite Verlängerung gibt es nicht. -/
-theorem nur_einmal (a b c : Datum) : verlaengerungZulaessig true a b c = false := by simp [verlaengerungZulaessig]
+theorem nur_einmal (s a b c : Datum) (w : Bool) (h : verlaengerungZulaessig s true a b c = some w) : w = false := by
+  unfold verlaengerungZulaessig seit at h
+  split at h <;> simp at h
+  exact h
 
-example : verlaengerungZulaessig false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ = true ∧
-    verlaengerungZulaessig false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ = false ∧
-    verlaengerungZulaessig false ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ = false ∧
-    verlaengerungZulaessig true ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ = false ∧
-    verlaengerungZulaessig false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2027, 6, 1⟩ = false := by decide +kernel
+example : verlaengerungZulaessig ⟨2027, 3, 1⟩ false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ = some true ∧
+    verlaengerungZulaessig ⟨2027, 3, 1⟩ false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ = some false ∧
+    verlaengerungZulaessig ⟨2027, 3, 1⟩ false ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ = some false ∧
+    verlaengerungZulaessig ⟨2027, 3, 1⟩ true ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ = some false ∧
+    verlaengerungZulaessig ⟨2027, 3, 1⟩ false ⟨2027, 6, 1⟩ ⟨2028, 2, 29⟩ ⟨2027, 6, 1⟩ = some false ∧
+    verlaengerungZulaessig ⟨2021, 11, 19⟩ false ⟨2021, 6, 1⟩ ⟨2022, 2, 28⟩ ⟨2022, 2, 28⟩ = none := by decide +kernel
 
 /-! ## § 26 Abs 4 und 5: Verzicht auf Mandat oder Amt -/
 
@@ -331,7 +356,7 @@ def verzichtWirksam (einlangen tag : Datum) : Option Wertung :=
   seit beginn24 einlangen
     (if tag.toTag < einlangen.toTag + 7 then .nein else if einlangen.toTag + 7 < tag.toTag then .ja else .offen)
 
-/-- **Vor Ablauf von sechs Tagen wirkt kein Verzicht**, nach dem siebenten Tag sicher. -/
+/-- **Vor dem siebenten Tag nach dem Einlangen wirkt kein Verzicht**, nach dem siebenten Tag sicher. -/
 theorem verzicht_grenzen (einlangen tag : Datum) (h : Datum.le beginn24 einlangen = true) :
     (verzichtWirksam einlangen tag = some .nein ↔ tag.toTag < einlangen.toTag + 7) ∧
     (verzichtWirksam einlangen tag = some .ja ↔ einlangen.toTag + 7 < tag.toTag) := by

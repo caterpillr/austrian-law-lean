@@ -14,10 +14,10 @@ namespace AustrianLawLean.Fragen.TirGemeindeVerband
 
 open AustrianLawLean AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** In einer Tiroler Gemeinde mit 90 Einwohnern wird 2028 gewählt. Hat der neue Gemeinderat noch neun Mitglieder?
+/-- **Frage:** In einer Tiroler Gemeinde mit 90 Einwohnern wird 2028 bei den allgemeinen Wahlen gewählt. Hat der neue Gemeinderat noch neun Mitglieder?
 **Antwort:** Nein, sieben (§ 22 Abs 1 lit a TGO, seit 14. November 2026); bei einer vor diesem Tag ausgeschriebenen Wahl waren es neun. -/
 theorem frage_gemeinderat_klein :
-    TirGO.Mandat.mitgliederZahl ⟨2028, 1, 10⟩ 90 = some 7 ∧ TirGO.Mandat.mitgliederZahl ⟨2026, 1, 10⟩ 90 = some 9 := by decide +kernel
+    TirGO.Mandat.mitgliederZahl ⟨2028, 1, 10⟩ true 90 = some 7 ∧ TirGO.Mandat.mitgliederZahl ⟨2026, 1, 10⟩ true 90 = some 9 := by decide +kernel
 
 /-- **Frage:** Darf ein Ersatzmitglied des Gemeinderates in Tirol in den Überprüfungsausschuss gewählt werden?
 **Antwort:** Nein, dafür nur Mitglieder des Gemeinderates (§ 24 Abs 2 TGO). -/
@@ -33,7 +33,7 @@ theorem frage_verzicht_geburt :
 **Antwort:** Nein, ab mehr als zwölf Gemeinden ist einer zu bilden (§ 134 Abs 1 TGO). -/
 theorem frage_verbandsausschuss : TirGO.Verband.ausschuss 13 .nein = .pflicht := by decide
 
-/-- **Frage:** Eine Gemeinde trägt 35 % der Mittel eines Tiroler Gemeindeverbandes. Darf sie höchstens zwei weitere Vertreter entsenden
+/-- **Frage:** Eine Gemeinde trägt 35 % der Mittel eines Tiroler Gemeindeverbandes. Hat sie höchstens zwei weitere Vertreter zu entsenden
 (die Satzung sagt nichts anderes)?
 **Antwort:** Ja, je angefangene 10 Prozentpunkte über 20 % einen (§ 135 Abs 1 TGO). -/
 theorem frage_weitere_vertreter : TirGO.Verband.hoechstensWeitere ⟨2027, 1, 4⟩ false 3500 = some 2 := by decide +kernel
@@ -54,18 +54,18 @@ theorem frage_haftung_unbefristet : TirGO.Gemeindegut.haftungGedeckt ⟨2027, 1,
 
 /-- **Frage:** Jemand übertritt eine ortspolizeiliche Verordnung einer Tiroler Gemeinde. Kostet die Organstrafverfügung 40 Euro, und bleibt das
 unter der Höchststrafe?
-**Antwort:** Ja, 40 Euro sind es mit Organstrafverfügung (§ 18 Abs 3 TGO), verhängt werden dürfen höchstens 2 000 Euro (Abs 2). -/
+**Antwort:** Ja (wenn die Verordnung die Übertretung als Verwaltungsübertretung erklärt), 40 Euro sind es mit Organstrafverfügung (§ 18 Abs 3 TGO), verhängt werden dürfen höchstens 2 000 Euro (Abs 2). -/
 theorem frage_organstrafe :
     TirGO.Ortspolizei.organStrafeCent = 4000 ∧
-      TirGO.Ortspolizei.geldstrafeImRahmen ⟨2027, 1, 4⟩ true TirGO.Ortspolizei.organStrafeCent = some true := by decide +kernel
+      TirGO.Ortspolizei.geldstrafeImRahmen ⟨2027, 1, 4⟩ true TirGO.Ortspolizei.organStrafeCent = some .ja := by decide +kernel
 
 /-- **Frage:** Eine Verordnung der Gemeinde wird am 4. Jänner 2027 im Verordnungsblatt kundgemacht und sagt nichts zum Beginn. Gilt sie schon
 an diesem Tag?
 **Antwort:** Nein, sie wirkt erst mit Ablauf dieses Tages (§ 60 Abs 5 TGO). -/
 theorem frage_kundmachung : TirGO.Ortspolizei.wirksamAm ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ none = some false := by decide +kernel
 
-/-- **Frage:** Hängt eine Mitteilung der Gemeinde lang genug an der Amtstafel, wenn sie am 4. Jänner 2027 angeschlagen und am 17. Jänner
-abgenommen wird?
+/-- **Frage:** Hängt eine Mitteilung der Gemeinde lang genug an der Amtstafel, wenn sie am 4. Jänner 2027 angeschlagen und zuletzt am
+17. Jänner den ganzen Tag aushängt?
 **Antwort:** Offen: Zählt der Anschlagtag mit, sind zwei Wochen erreicht, sonst nicht (§ 60 Abs 8 TGO). -/
 theorem frage_amtstafel : TirGO.Ortspolizei.aushangErfuellt ⟨2027, 1, 4⟩ ⟨2027, 1, 17⟩ none = some .offen := by decide +kernel
 
