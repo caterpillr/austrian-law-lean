@@ -1,0 +1,159 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Gemeinde-Vertragsbedienstetengesetz 2001 Salzburg (Gem-VBG): Ruhezeiten, Nachtarbeit, Bereitschaft (§§ 33 bis 36)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Salzburger Gemeinde-Vertragsbedienstetengesetz 2001 (Gesetzesnummer 20000153), Gesamtfassung vom
+28. Dezember 2026. Die Dokumentnummern stehen in `stand/`.
+
+**§ 33 Gem-VBG (LSB40003601, in Kraft seit 1. Jänner 2002).** Abs 1: „Nach Beendigung der Tagesdienstzeit ist den
+Vertragsbediensteten eine ununterbrochene Ruhezeit von mindestens elf Stunden zu gewähren.“ Abs 2: „eine ununterbrochene wöchentliche
+Ruhezeit (Wochenruhezeit) von mindestens 35 Stunden einschließlich der täglichen Ruhezeit“. Abs 3: „Wird die Wochenruhezeit während
+einer Kalenderwoche unterschritten, ist sie in der nächstfolgenden Kalenderwoche um jenes Ausmaß zu verlängern, um das sie
+unterschritten wurde.“
+
+**§ 34 Gem-VBG.** Abs 1: „Die Dienstzeit der Vertragsbediensteten, die regelmäßig in der Zeit zwischen 22:00 und 6:00 Uhr mindestens
+drei Stunden Dienst zu versehen haben (Nachtarbeit), darf je 24-Stunden-Zeitraum im Durchschnitt von 14 Kalendertagen acht Stunden
+nicht überschreiten.“ Abs 2: Nachtschwerarbeit „darf in einem 24-Stunden-Zeitraum, während dessen sie Nachtarbeit verrichten, acht
+Stunden nicht überschreiten.“
+
+**§ 35 Gem-VBG.** Abs 1: „Die §§ 31 bis 33 und 34 Abs. 1 und 2 sind auf die Gemeinde- oder Stadtamtsleiterinnen und -leiter nicht
+anzuwenden.“ Abs 2: nicht bei unaufschiebbaren spezifischen staatlichen Tätigkeiten, „soweit“ deren Besonderheiten der Anwendung
+zwingend entgegenstehen. Abs 4: nicht für Betriebe und wo „sonst das Krankenanstalten-Arbeitszeitgesetzes Anwendung findet.“
+
+**§ 36 Gem-VBG.** Abs 3 letzter Satz: „Rufbereitschaft gilt nicht als Dienstzeit.“
+
+## Geltungsbeginn
+
+Von den §§ 33 (LSB40003601), 34 (LSB40003602) und 36 (LSB40003604) führt das RIS nur die Fassung seit dem 1. Jänner 2002. § 35
+ist in der geltenden Fassung gerechnet; seine früheren Fassungen sind nicht verglichen (Abs 4 wurde laut § 130 mit 1. Jänner 2012
+geändert). Die Funktionen rechnen keinen Stichtag.
+
+## Lesarten
+
+* **Durchschnitt (§ 34 Abs 1):** Die Dienstminuten der 14 Kalendertage, geteilt durch 14; ein Tag entspricht einem 24-Stunden-Zeitraum.
+* **§ 35 Abs 2:** Ob die Besonderheiten einer Tätigkeit der Anwendung zwingend entgegenstehen, ist eine Wertung des Aufrufers.
+* **Bereitschaft:** Für Dienststellenbereitschaft, Journaldienst und Wohnungsbereitschaft sagt § 36 nicht, ob sie Dienstzeit sind.
+
+## Rechtsprechung
+
+Zu „Gem-VBG“ fand die Suche am 28. Dezember 2026 keinen Treffer (Justiz, VwGH, LVwG).
+
+## Befunde
+
+* Eine Amtsleiterin hat nach diesem Abschnitt keine Mindestruhezeit von elf Stunden (`amtsleiter_ohne_ruhezeit`), wohl aber den
+  Anspruch auf ärztliche Untersuchung nach § 34 Abs 3.
+
+## Nicht modelliert
+
+* § 31 und § 32 (`SbgGVBG.Teilzeit`); für welche Personen das Gesetz nicht gilt (§ 1, darunter die Stadt Salzburg), § 34 Abs 3 und 4 (ärztliche Untersuchung, Arbeitsplatz ohne Nachtarbeit), § 35 Abs 3
+  (Schutzziel). Unionsrecht (Richtlinie 2003/88/EG), das neben den Ausnahmen gilt.
+-/
+
+-- Modultabelle: §§ 33 bis 36 Gem-VBG (Salzburg): Ruhezeiten, Nachtarbeit, Bereitschaft | `amtsleiter_ohne_ruhezeit`, `verlaengerung_fuellt`
+
+namespace AustrianLawLean.SbgGVBG.Ruhezeit
+
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Wer im Dienst steht, für die Ausnahmen des § 35. -/
+structure Stellung where
+  /-- § 35 Abs 1: Gemeinde- oder Stadtamtsleitung. -/
+  amtsleitung : Bool
+  /-- § 35 Abs 4: in einem Betrieb beschäftigt oder dem Krankenanstalten-Arbeitszeitgesetz unterliegend. -/
+  betriebOderKaAzg : Bool
+  /-- § 35 Abs 2: Stehen Besonderheiten einer unaufschiebbaren staatlichen Tätigkeit zwingend entgegen? -/
+  zwingendEntgegen : Wertung := .offen
+  deriving Repr, DecidableEq
+
+/-- Muster: gewöhnliche Vertragsbedienstete ohne Ausnahme. -/
+def musterStellung : Stellung := { amtsleitung := false, betriebOderKaAzg := false, zwingendEntgegen := .nein }
+
+/-- § 35 Abs 1, 2 und 4: Ist § 33 (tägliche und wöchentliche Ruhezeit) anzuwenden? -/
+def paragraph33Anwendbar (s : Stellung) : Wertung :=
+  if s.amtsleitung || s.betriebOderKaAzg then .nein else s.zwingendEntgegen.nicht
+
+example : paragraph33Anwendbar musterStellung = .ja := by decide
+example : paragraph33Anwendbar { musterStellung with amtsleitung := true } = .nein := by decide
+example : paragraph33Anwendbar { musterStellung with betriebOderKaAzg := true } = .nein := by decide
+example : paragraph33Anwendbar { musterStellung with zwingendEntgegen := .offen } = .offen := by decide
+example : paragraph33Anwendbar { musterStellung with zwingendEntgegen := .ja } = .nein := by decide
+
+/-- § 33 Abs 1: Ist die tägliche Ruhezeit (in Minuten) ausreichend? `none`, wenn § 33 nicht (oder nicht sicher) gilt. -/
+def tagesruheGenuegt (s : Stellung) (minuten : Nat) : Option Bool :=
+  if paragraph33Anwendbar s = .ja then some (660 ≤ minuten) else none
+
+/-- § 33 Abs 2: Ist die Wochenruhezeit (in Minuten, einschließlich der täglichen) ausreichend? -/
+def wochenruheGenuegt (s : Stellung) (minuten : Nat) : Option Bool :=
+  if paragraph33Anwendbar s = .ja then some (2100 ≤ minuten) else none
+
+/-- § 33 Abs 3: Minuten, um die die Wochenruhezeit der nächsten Woche zu verlängern ist. -/
+def verlaengerungMinuten (s : Stellung) (minuten : Nat) : Option Nat :=
+  if paragraph33Anwendbar s = .ja then some (2100 - minuten) else none
+
+example : tagesruheGenuegt musterStellung 660 = some true := by decide
+example : tagesruheGenuegt musterStellung 659 = some false := by decide
+example : wochenruheGenuegt musterStellung 2100 = some true := by decide
+example : wochenruheGenuegt musterStellung 2099 = some false := by decide
+example : verlaengerungMinuten musterStellung 1800 = some 300 := by decide
+example : verlaengerungMinuten musterStellung 2400 = some 0 := by decide
+
+theorem amtsleiter_ohne_ruhezeit (s : Stellung) (h : s.amtsleitung = true) (m : Nat) :
+    tagesruheGenuegt s m = none ∧ wochenruheGenuegt s m = none := by
+  simp [tagesruheGenuegt, wochenruheGenuegt, paragraph33Anwendbar, h]
+
+example : tagesruheGenuegt { musterStellung with amtsleitung := true } 0 = none :=
+  (amtsleiter_ohne_ruhezeit _ rfl 0).1
+
+/-- Die nachgeholte Zeit füllt genau die fehlenden Minuten auf. -/
+theorem verlaengerung_fuellt (s : Stellung) (m v : Nat) (h : verlaengerungMinuten s m = some v) (hm : m ≤ 2100) : m + v = 2100 := by
+  unfold verlaengerungMinuten at h
+  split at h
+  · simp only [Option.some.injEq] at h
+    omega
+  · simp at h
+
+example : 1800 + 300 = 2100 := verlaengerung_fuellt musterStellung 1800 300 (by decide) (by decide)
+
+/-- § 34 Abs 1: Nachtarbeit liegt vor, wenn regelmäßig mindestens drei Stunden zwischen 22 und 6 Uhr zu dienen ist
+(`minutenRegelmaessig`). -/
+def istNachtarbeit (minutenRegelmaessig : Nat) : Bool := 180 ≤ minutenRegelmaessig
+
+/-- § 34 Abs 1 mit § 35 Abs 1 und 4: Wird der Durchschnitt von acht Stunden je Tag über 14 Kalendertage eingehalten?
+`minutenRegelmaessig`: regelmäßiger Dienst zwischen 22 und 6 Uhr; `tage`: die 14 Dienstzeiten in Minuten. `none`, wenn keine
+Nachtarbeit vorliegt (dann gilt die Grenze nicht) oder die Liste nicht 14 Tage hat. -/
+def nachtdurchschnittEingehalten (s : Stellung) (minutenRegelmaessig : Nat) (tage : List Nat) : Option Bool :=
+  if paragraph33Anwendbar s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ tage.length = 14 then
+    some (tage.sum ≤ 14 * 480) else none
+
+/-- § 34 Abs 2: Nachtschwerarbeit: in keinem 24-Stunden-Zeitraum mehr als acht Stunden. -/
+def nachtschwerEingehalten (s : Stellung) (zeitraeume : List Nat) : Option Bool :=
+  if paragraph33Anwendbar s = .ja then some (zeitraeume.all (· ≤ 480)) else none
+
+example : istNachtarbeit 180 = true := by decide
+example : istNachtarbeit 179 = false := by decide
+example : nachtdurchschnittEingehalten musterStellung 180 (List.replicate 14 480) = some true := by decide
+example : nachtdurchschnittEingehalten musterStellung 180 (600 :: List.replicate 13 480) = some false := by decide
+/-- Ein Tag mit zehn Stunden ist erlaubt, wenn der Durchschnitt stimmt. -/
+example : nachtdurchschnittEingehalten musterStellung 180 (600 :: 360 :: List.replicate 12 480) = some true := by decide
+example : nachtdurchschnittEingehalten musterStellung 180 (List.replicate 13 480) = none := by decide
+example : nachtdurchschnittEingehalten musterStellung 179 (List.replicate 14 600) = none := by decide
+example : nachtschwerEingehalten musterStellung [480, 480] = some true := by decide
+example : nachtschwerEingehalten musterStellung [481] = some false := by decide
+
+/-- § 36 Abs 1 bis 3: die Arten der Bereitschaft. -/
+inductive Bereitschaft where
+  | dienststelle | wohnung | rufbereitschaft
+  deriving DecidableEq, Repr
+
+/-- § 36 Abs 3: Zählt die Bereitschaft als Dienstzeit? Nur die Rufbereitschaft ist geregelt. -/
+def zaehltAlsDienstzeit : Bereitschaft → Option Bool
+  | .rufbereitschaft => some false
+  | .dienststelle | .wohnung => none
+
+example : zaehltAlsDienstzeit .rufbereitschaft = some false := by decide
+example : zaehltAlsDienstzeit .wohnung = none := by decide
+
+end AustrianLawLean.SbgGVBG.Ruhezeit
