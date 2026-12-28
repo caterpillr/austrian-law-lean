@@ -47,6 +47,9 @@ TWFG 1991 (§ 45 Abs 9 nennt weder § 9 noch § 26).
 
 Abgefragt am 24. Dezember 2026: `ris.py judikatur` ‚Veräußerungsverbot Wohnbauförderung Tirol Zustimmung‘ (Justiz, Rechtssätze: kein Treffer).
 Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
+Nachtrag vom 28. Dezember 2026: Das OLG Innsbruck (17. April 2025, 1 R 7/25a, ECLI:AT:OLG0819:2025:00100R00007.25A.0417.000, zweite Instanz)
+geht davon aus, dass nach Ablauf von acht Jahren und voller Rückzahlung die Einwilligung zur Löschung nach § 25 Abs 5 nicht mehr im Ermessen
+des Landes steht.
 
 ## Lesarten
 

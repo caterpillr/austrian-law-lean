@@ -19,7 +19,7 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag der Beurteilung und antworten vor dem 1. Oktober 2017 (Fassung `LTI40040209`) mit `none`. Das Gesetz selbst
+Die Funktionen, die den Tag der Beurteilung nehmen, antworten vor dem 1. Oktober 2017 (Fassung `LTI40040209`) mit `none`. Das Gesetz selbst
 ist am 1. Oktober 1991 in Kraft getreten (`inkrafttreten`); auf diesen Tag stellt Abs 3 ab. Die Fassung vom 30. September 2017 weicht nur in einer zitierten Fundstelle ab.
 
 ## Rechtsprechung
@@ -27,12 +27,16 @@ ist am 1. Oktober 1991 in Kraft getreten (`inkrafttreten`); auf diesen Tag stell
 Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eigenmittelersatzdarlehen‘ und ‚Eigenmittelersatzdarlehen Tirol‘ (drei
 Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
 Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
-Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
+Suchworten durchgesehen; keiner wendet § 45 an. Das OLG Innsbruck (17. April 2025, 1 R 7/25a, ECLI:AT:OLG0819:2025:00100R00007.25A.0417.000,
+zweite Instanz) stützt sich auf § 25 TWFG 1991: Nach acht Jahren und voller Rückzahlung muss das Land die Löschung des Veräußerungsverbotes
+bewilligen (vgl. `Eigentum.loeschungsAnspruch`).
 
 ## Lesarten
 
 * **Abs 1 und Abs 9 nebeneinander:** Abs 9 ordnet die dort genannten Bestimmungen „auch“ für frühere Förderungen an. Für sie antwortet das
   Modell mit diesem Gesetz, auch wenn Abs 1 sonst das frühere Recht weitergelten lässt. Für §§ 11 und 27 Abs 1 lit d sagt Abs 1 das selbst.
+* **Abs 4 (Gesetz 1954):** Welche Vorschriften weiter gelten, ergibt sich erst aus § 36 Abs 1 lit c WBFG 1968; das Modell antwortet dort
+  `ungeklaert`, wo nicht Abs 5 oder Abs 9 das neue Gesetz anordnen.
 * **Die Listen sind verschieden:** Abs 1 nennt die Gesetze 1968, 1984, Wohnungsverbesserung, Wohnhaussanierung und Stadterneuerung, Abs 9 die
   Gesetze 1954, 1968, 1984, Wohnhaussanierung und Landeswohnbaufonds. Wo ein Gesetz nur in einer Liste steht, gilt nur diese Anordnung.
 * **Abs 3 „mindestens die in Aussicht gestellte Förderung“:** eine Untergrenze, keine Höhe. Sie setzt voraus, dass sich nichts geändert hat;
@@ -53,6 +57,8 @@ Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen a
 * Abs 8: der Rest zur Geschäftsführung und zur Überweisung an das Land.
 * Abs 9 Satz 2 (Eintritt in eine alte Förderung im Ausmaß der nach diesem Gesetz zulässigen Förderung): die zulässige Förderung ist Sache der
   Richtlinien.
+* @nicht-modelliert 20000205/p45/abs2/satz1: § 2 Abs 2 „kann“ bei der Endabrechnung angewendet werden; Ermessen.
+* @nicht-modelliert 20000205/p45/abs5/satz3: schrittweise Verringerung alter Wohnbeihilfen ohne Stufen und Frist.
 * @nicht-modelliert 20000205/p45/abs6: Fortbestellung von Organen des Jahres 1991.
 * @nicht-modelliert 20000205/p45/abs7: Auflösung eines Fonds.
 * @nicht-modelliert 20000205/p45/abs11: Verweisungen in anderen Gesetzen.
@@ -127,6 +133,11 @@ inductive Bestimmung where
   | par30oder31
   deriving DecidableEq, Repr
 
+/-- Abs 5: Gesetze, für deren noch bestehende Förderungen das Land Beihilfen in sinngemäßer Anwendung dieses Gesetzes gewährt. -/
+def inAbs5 : Gesetz → Bool
+  | .wfg1954 | .wfg1968 | .wfg1984 | .wohnungsverbesserung | .wohnhaussanierung => true
+  | _ => false
+
 /-- Nennt Abs 9 Satz 1 die Bestimmung? -/
 def abs9Liste : Bestimmung → Bool
   | .par2 | .par5_9_12_17_18_20 | .sicherstellung22 | .par23Abs4bis6 | .par25Abs2bis4 | .par27Abs3bis7 | .par30oder31
@@ -141,26 +152,33 @@ inductive Quelle where
   | frueher
   /-- § 45 ordnet für diese Förderung nichts an. -/
   | nichtGeregelt
+  /-- Abs 4 lässt für das Gesetz 1954 nur bestimmte Vorschriften (§ 36 Abs 1 lit c WBFG 1968) weiter gelten; welche Fragen sie betreffen,
+      sagt dieses Gesetz nicht. -/
+  | ungeklaert
   deriving DecidableEq, Repr
 
-/-- § 45 Abs 1, 8 und 9: Nach welchem Recht ist die Frage für eine Förderung nach einem früheren Gesetz zu beurteilen? `zugesichert`: Es
-    wurde vor dem 1. Oktober 1991 eine schriftliche Zusicherung erteilt bzw. eine Förderung gewährt.
+/-- § 45 Abs 1, 4, 5, 8 und 9: Nach welchem Recht ist die Frage für eine Förderung nach einem früheren Gesetz zu beurteilen? `zugesichert`:
+    Vor dem 1. Oktober 1991 wurde eine schriftliche Zusicherung erteilt (Abs 1, 4) bzw. eine Förderung gewährt (Abs 5, 8, 9).
     @key 20000205/p45/abs1
+    @key 20000205/p45/abs5/satz1
     @key 20000205/p45/abs9/satz1 -/
 def regelQuelle (heute : Datum) (g : Gesetz) (zugesichert : Bool) (b : Bestimmung) : Option Quelle :=
   if Datum.lt heute fassung45 then none
   else some <|
     if !zugesichert then .nichtGeregelt
     else if inAbs9 g && abs9Liste b then .dieses
+    else if inAbs5 g && b = .wohnbeihilfe then .dieses
     else if inAbs1 g && (b = .wohnbeihilfe || b = .erhaltungskosten) then .dieses
+    else if g = .landeswohnbaufonds then .frueher
+    else if g = .wfg1954 then .ungeklaert
     else if b = .eigenmittelersatz then .nichtGeregelt
-    else if inAbs1 g || g = .landeswohnbaufonds then .frueher
+    else if inAbs1 g then .frueher
     else .nichtGeregelt
 
-/-- § 45 Abs 2 Satz 2 samt § 25 Abs 5 und § 33 Abs 2: die Einwilligung zur Löschung des Veräußerungsverbotes bei einer Förderung nach den
+/-- § 45 Abs 2 Satz 2 und § 33 Abs 2: die Einwilligung zur Löschung des Veräußerungsverbotes bei einer Förderung nach den
     Gesetzen 1968 oder 1984. Solange ein Eigenmittelersatzdarlehen offen ist, steht `nein` fest; sonst gilt, was
     `Eigentum.loeschungsAnspruch` für frühere Förderungen sagt. `none` für andere Gesetze.
-    @key 20000205/p45/abs2 -/
+    @key 20000205/p45/abs2/satz2 -/
 def loeschungAlt (heute : Datum) (g : Gesetz) (emdGewaehrt emdZurGaenzeZurueck : Bool) (l : Eigentum.Loeschung) : Option Wertung :=
   if Datum.lt heute fassung45 || !(g = .wfg1968 || g = .wfg1984) then none
   else if emdGewaehrt && !emdZurGaenzeZurueck then some .nein
@@ -175,10 +193,11 @@ def mindestFoerderung (heute : Datum) (g : Gesetz) (inAussichtGestelltAm : Datum
       || unveraendert = .nein then none
   else some (unveraendert, betragCent)
 
-/-- § 45 Abs 3 Satz 2: Gilt die Mindestnutzfläche des § 2 Abs 2? Nicht für Vorhaben mit Baubewilligung vor dem Inkrafttreten.
+/-- § 45 Abs 3 Satz 2: Nimmt Abs 3 das Vorhaben von der Mindestnutzfläche des § 2 Abs 2 aus? (`false` sagt nicht, dass sie gilt: § 2 Abs 2
+    hat eigene Ausnahmen.)
     @key 20000205/p45/abs3 -/
-def mindestflaecheGilt (heute baubewilligtAm : Datum) : Option Bool :=
-  if Datum.lt heute fassung45 then none else some (!Datum.lt baubewilligtAm inkrafttreten)
+def mindestflaecheAusgenommen (heute baubewilligtAm : Datum) : Option Bool :=
+  if Datum.lt heute fassung45 then none else some (Datum.lt baubewilligtAm inkrafttreten)
 
 /-- § 45 Abs 4: Für Zusicherungen nach dem Gesetz 1954 gelten die dort genannten Vorschriften dieses alten Gesetzes weiter.
     @key 20000205/p45/abs4 -/
@@ -186,7 +205,7 @@ def quelle1954 (heute : Datum) (schriftlicheZusicherung : Bool) : Option Quelle 
   if Datum.lt heute fassung45 then none else some (if schriftlicheZusicherung then .frueher else .nichtGeregelt)
 
 /-- § 45 Abs 5 Satz 2: Bei Beihilfen für Wohnungen mit alter Bundesförderung zählt auch das Eigenmittelersatzdarlehen zum Wohnungsaufwand.
-    @key 20000205/p45/abs5 -/
+    @key 20000205/p45/abs5/satz2 -/
 def wohnungsaufwandCent (heute : Datum) (sonstigerAufwandCent emdBelastungCent : Nat) : Option Nat :=
   if Datum.lt heute fassung45 then none else some (sonstigerAufwandCent + emdBelastungCent)
 
@@ -211,16 +230,20 @@ def heute2026 : Datum := ⟨2026, 12, 28⟩
 theorem kuendigungsgruende_nie_dieses (g : Gesetz) (z : Bool) : regelQuelle heute2026 g z .par23Abs1bis3 ≠ some .dieses := by
   cases g <;> cases z <;> decide
 
-/-- Die Abs-9-Bestimmungen gelten für genau die Gesetze des Abs 9 (bei erteilter Zusicherung oder Förderung). -/
+/-- Der Zins nach der Kündigung (§ 23 Abs 4 bis 6) richtet sich bei genau den Gesetzen des Abs 9 nach diesem Gesetz. -/
 theorem zins_nach_kuendigung_gdw (g : Gesetz) : regelQuelle heute2026 g true .par23Abs4bis6 = some .dieses ↔ inAbs9 g = true := by
   cases g <;> decide
 
-/-- Wohnbeihilfe und Erhaltungskosten: nach Abs 1 gilt dieses Gesetz; Eigenmittelersatzdarlehen laufen nicht nach altem Recht weiter. -/
+/-- Wohnbeihilfe und Erhaltungskosten: nach Abs 1 gilt dieses Gesetz; bei den Gesetzen des Abs 1 laufen die Bestimmungen über
+    Eigenmittelersatzdarlehen nicht nach altem Recht weiter. -/
 theorem quellen_beispiele :
     regelQuelle heute2026 .wfg1984 true .wohnbeihilfe = some .dieses ∧
     regelQuelle heute2026 .wfg1984 true .par23Abs1bis3 = some .frueher ∧
     regelQuelle heute2026 .wfg1984 true .eigenmittelersatz = some .nichtGeregelt ∧
-    regelQuelle heute2026 .wfg1954 true .wohnbeihilfe = some .nichtGeregelt ∧
+    regelQuelle heute2026 .wfg1954 true .wohnbeihilfe = some .dieses ∧
+    regelQuelle heute2026 .wfg1954 true .par23Abs1bis3 = some .ungeklaert ∧
+    regelQuelle heute2026 .landeswohnbaufonds true .eigenmittelersatz = some .frueher ∧
+    regelQuelle heute2026 .landeswohnbaufonds true .wohnbeihilfe = some .frueher ∧
     regelQuelle heute2026 .wfg1954 true .par25Abs2bis4 = some .dieses ∧
     regelQuelle heute2026 .wfg1954 true .erhaltungskosten = some .dieses ∧
     regelQuelle heute2026 .stadterneuerung true .erhaltungskosten = some .dieses ∧
@@ -254,7 +277,7 @@ theorem zusage_und_flaeche :
     mindestFoerderung heute2026 .wfg1968 ⟨1991, 9, 30⟩ .ja 500000 = none ∧
     mindestFoerderung heute2026 .wohnhaussanierung ⟨1991, 9, 30⟩ .offen 500000 = some (.offen, 500000) ∧
     mindestFoerderung heute2026 .wohnhaussanierung ⟨1991, 9, 30⟩ .nein 500000 = none ∧
-    mindestflaecheGilt heute2026 ⟨1991, 9, 30⟩ = some false ∧ mindestflaecheGilt heute2026 ⟨1991, 10, 1⟩ = some true ∧
+    mindestflaecheAusgenommen heute2026 ⟨1991, 9, 30⟩ = some true ∧ mindestflaecheAusgenommen heute2026 ⟨1991, 10, 1⟩ = some false ∧
     wohnungsaufwandCent heute2026 30000 5000 = some 35000 := by decide
 
 theorem fonds_beitrag :

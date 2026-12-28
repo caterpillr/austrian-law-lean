@@ -78,7 +78,7 @@ inductive Gremium where
   | fachausschuss
   deriving DecidableEq, Repr
 
-/-- Zahl der weiteren Mitglieder, die nach Parteien vorgeschlagen werden (§§ 37 Abs 1, 40 Abs 1); beim Fachausschuß gibt es kein
+/-- Gesamtzahl für die d'Hondt-Rechnung samt Vorsitzendem (§§ 37 Abs 2, 40 Abs 2: elf bzw. fünf, also zehn bzw. vier weitere Mitglieder); beim Fachausschuß gibt es kein
     Vorschlagsrecht der Parteien. -/
 def gesamtzahl : Gremium → Option Nat
   | .beirat => some 11
@@ -187,11 +187,17 @@ def angenommen (ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Bool :=
   decide (nein + enthaltung < ja) || (decide (ja = nein + enthaltung) && decide (0 < ja) && vorsitzendeStimmeJa)
 
 /-- § 38 Abs 5 (Umlaufweg, nach § 41 Abs 3 und § 42 Abs 7 sinngemäß): Keine Stimmabgabe binnen offener Frist gilt als Ablehnung. `uebrige`
-    ist die Zahl der Mitglieder, denen der Antrag zugeht. `none`, wenn mehr Stimmen als Adressaten angegeben sind.
+    ist die Zahl der Mitglieder außer dem Vorsitzenden, denen der Antrag zugeht. Ob die Stimme des Vorsitzenden mitzählt, sagt Abs 5 nicht:
+    Das Modell antwortet nur, wenn beide Lesarten gleich ausgehen. `none` auch, wenn kein dringender Fall vorliegt (dann nennt Abs 5 keinen
+    Umlaufweg) oder mehr Stimmen als Adressaten angegeben sind.
     @key 20000205/p38/abs5 -/
-def umlaufAngenommen (uebrige ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
-  if uebrige < ja + nein + enthaltung then none
-  else some (angenommen ja nein (enthaltung + (uebrige - (ja + nein + enthaltung))) vorsitzendeStimmeJa)
+def umlaufAngenommen (dringend : Bool) (uebrige ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
+  if !dringend || uebrige < ja + nein + enthaltung then none
+  else
+    let ablehnend := nein + enthaltung + (uebrige - (ja + nein + enthaltung))
+    let ohne := angenommen ja ablehnend 0 vorsitzendeStimmeJa
+    let mit_ := if vorsitzendeStimmeJa then angenommen (ja + 1) ablehnend 0 true else angenommen ja (ablehnend + 1) 0 false
+    if ohne = mit_ then some ohne else none
 
 /-! ## Beispiele und Sätze -/
 
@@ -242,8 +248,9 @@ example : beschlussfaehig sitzung2026 .fachausschuss ⟨true, false, true, 9⟩ 
 theorem mehrheit_grenzen :
     angenommen 4 3 0 false = true ∧ angenommen 3 2 1 false = false ∧ angenommen 3 2 1 true = true ∧
     angenommen 3 4 0 true = false ∧ angenommen 0 0 0 true = false ∧
-    umlaufAngenommen 10 6 0 0 false = some true ∧ umlaufAngenommen 10 5 0 0 false = some false ∧
-    umlaufAngenommen 10 5 0 0 true = some true ∧ umlaufAngenommen 10 8 3 0 true = none := by decide
+    umlaufAngenommen true 10 7 0 0 false = some true ∧ umlaufAngenommen true 10 4 0 0 true = some false ∧
+    umlaufAngenommen true 9 5 0 0 false = none ∧ umlaufAngenommen true 10 5 0 0 true = some true ∧
+    umlaufAngenommen false 10 10 0 0 true = none ∧ umlaufAngenommen true 10 8 3 0 true = none := by decide
 
 theorem verzicht_beispiele :
     verzichtWirksamAm true ⟨2026, 2, 3⟩ none = some ⟨2026, 2, 3⟩ ∧

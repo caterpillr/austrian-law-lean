@@ -1,5 +1,5 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.DatumOrdnung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.TirWFG.Kreditbedingungen
 
 /-!
 # Tiroler Wohnbauförderungsgesetz 1991: Bürgschaft und Sicherstellung des Kredits (§§ 12, 22 TWFG 1991)
@@ -37,10 +37,11 @@ Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen a
 
 ## Lesarten
 
-* **„nicht länger als drei Jahre … zurückliegen“:** Ein vor genau drei Jahren fälliger Rückstand ist noch gedeckt (§ 902 Abs 2 ABGB analog).
+* **„nicht länger als drei Jahre … zurückliegen“:** Ein vor genau drei Jahren fälliger Rückstand ist noch gedeckt (§ 902 Abs 2 ABGB analog);
+  ob sich ein Ende am Wochenende verschiebt, ist offen.
   Der Tag der Fälligkeit des Rückstands ist der Bezugstag (**Lesart**).
 * **„seit dem Eintritt der Vollstreckbarkeit sechs Monate verstrichen“:** am Tag sechs Monate danach noch nicht, erst am folgenden. Ein bloßer
-  Zeitablauf, ein Wochenende verschiebt nichts.
+  Zeitablauf, ein Wochenende verschiebt nichts. Gegenlesart: Verschiebung nach § 903 ABGB.
 * **Absehen vom Exekutionstitel:** „kann“ lässt die übrigen Voraussetzungen unberührt; ohne Titel gibt es keine Vollstreckbarkeit, aus der die
   sechs Monate laufen könnten. Das Modell antwortet dann `offen`.
 
@@ -65,6 +66,7 @@ namespace AustrianLawLean.TirWFG.Buergschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 
 /-- Beginn der geltenden Fassung des § 12 (`LTI40033761`). -/
 def fassung12 : Datum := ⟨2012, 7, 1⟩
@@ -72,12 +74,15 @@ def fassung12 : Datum := ⟨2012, 7, 1⟩
 /-- Beginn der geltenden Fassung des § 22 (`LTI40034645`). -/
 def fassung22 : Datum := ⟨2012, 12, 21⟩
 
-/-- § 12 Abs 2: Deckt die Bürgschaft den Rückstand, der an `faellig` fällig war, wenn der Anspruch aus ihr an `geltend` erhoben wird?
-    `none` vor der Fassung und für einen noch nicht fälligen Betrag.
+/-- § 12 Abs 2: Deckt die Bürgschaft den Rückstand, der an `faellig` fällig war, wenn der Anspruch aus ihr an `geltend` erhoben wird? Endet der
+    Zeitraum auf einen Samstag, Sonntag oder Feiertag, ist bis zum nächsten Werktag `offen`. `none` vor der Fassung und für einen noch nicht
+    fälligen Betrag.
     @key 20000205/p12/abs2 -/
-def rueckstandGedeckt (faellig geltend : Datum) : Option Bool :=
+def rueckstandGedeckt (k : Fristkalender) (faellig geltend : Datum) : Option Wertung :=
   if Datum.lt geltend fassung12 || Datum.lt geltend faellig then none
-  else some (Datum.le geltend (Datum.plusJahre faellig 3))
+  else
+    let tag := Datum.toTag (Datum.plusJahre faellig 3)
+    some ((Ende.aus tag (Regel.zivilrecht.ende k tag).spaet).rechtzeitig (Datum.toTag geltend))
 
 /-- Die Lage beim Verlangen auf Zahlung aus der Bürgschaft. -/
 structure Verlangen where
@@ -99,9 +104,11 @@ def zahlungNachBedingung (heute : Datum) (v : Verlangen) : Option Wertung :=
       | some t => Wertung.ofBool (Datum.lt (Datum.plusMonate t 6) heute)
       | none => if v.vomTitelAbgesehen then .offen else .nein
 
-/-- § 12 Abs 1 Satz 2: Die Bürgschaft setzt einen Kredit voraus, der § 6 Abs 5 entspricht (dessen Prüfung: `Kreditbedingungen.kreditZulaessig`).
+/-- § 12 Abs 1 Satz 1 und 2: Entspricht der zu verbürgende Kapitalmarktkredit dem § 6 Abs 5? `none`, wenn es kein Kapitalmarktkredit ist (dazu
+    sagt Abs 1 nichts) oder `Kreditbedingungen.kreditZulaessig` keine Antwort gibt.
     @key 20000205/p12/abs1 -/
-def kreditBuergschaftsfaehig (kreditEntsprichtPar6Abs5 : Bool) : Bool := kreditEntsprichtPar6Abs5
+def kreditBuergschaftsfaehig (heute : Datum) (kapitalmarktkredit : Bool) (k : Kreditbedingungen.Kredit) : Option Bool :=
+  if !kapitalmarktkredit then none else Kreditbedingungen.kreditZulaessig heute k
 
 /-- Die Sicherstellung des Förderungskredits (§ 22 Abs 1 und 5). -/
 inductive Sicherstellung where
@@ -112,7 +119,8 @@ inductive Sicherstellung where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1 und 5: Genügt die Form der Sicherstellung? Ohne grundbücherliches Eigentum oder Baurecht gilt Abs 5 (andere geeignete Weise).
-    Die Treuhanderklärung genügt nur vorläufig, wenn die sofortige Einverleibung nicht möglich oder nicht zweckmäßig ist.
+    Die Treuhanderklärung genügt nur vorläufig, wenn die sofortige Einverleibung nicht möglich oder nicht zweckmäßig ist. Beim Eigentümer
+    ist eine andere Sicherstellung `offen`, weil nach Abs 4 die grundbücherliche bis zu einer festgelegten Höhe entfallen kann.
     @key 20000205/p22/abs1
     @key 20000205/p22/abs5 -/
 def sicherstellungZulaessig (heute : Datum) (grundbuecherlicherEigentuemer sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
@@ -123,7 +131,7 @@ def sicherstellungZulaessig (heute : Datum) (grundbuecherlicherEigentuemer sofor
       match s with
       | .pfandrecht => .ja
       | .treuhanderklaerung => Wertung.ofBool sofortigeEinverleibungUnmoeglichOderUnzweckmaessig
-      | .andere => .nein
+      | .andere => .offen
     else
       match s with
       | .andere => geeignet
@@ -140,9 +148,15 @@ def vorrangEinraeumbar (heute : Datum) (nachErstfinanzierungsplanErforderlich si
 
 def heute2026 : Datum := ⟨2026, 12, 28⟩
 
+/-- Am dritten Jahrestag (hier ein Donnerstag) noch gedeckt, am Tag danach nicht; endet der Zeitraum auf einen Samstag, bleibt es bis zum
+    Montag offen. -/
 theorem rueckstand_grenze :
-    rueckstandGedeckt ⟨2023, 5, 2⟩ ⟨2026, 5, 2⟩ = some true ∧ rueckstandGedeckt ⟨2023, 5, 2⟩ ⟨2026, 5, 3⟩ = some false ∧
-    rueckstandGedeckt ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none ∧ rueckstandGedeckt ⟨2008, 1, 1⟩ ⟨2012, 6, 30⟩ = none := by decide
+    rueckstandGedeckt kalender2026 ⟨2023, 5, 7⟩ ⟨2026, 5, 7⟩ = some .ja ∧
+    rueckstandGedeckt kalender2026 ⟨2023, 5, 7⟩ ⟨2026, 5, 8⟩ = some .nein ∧
+    rueckstandGedeckt kalender2026 ⟨2023, 5, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
+    rueckstandGedeckt kalender2026 ⟨2023, 5, 2⟩ ⟨2026, 5, 5⟩ = some .nein ∧
+    rueckstandGedeckt kalender2026 ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none ∧
+    rueckstandGedeckt kalender2026 ⟨2008, 1, 1⟩ ⟨2012, 6, 30⟩ = none := by decide +kernel
 
 def musterVerlangen : Verlangen :=
   { vollstreckbarSeit := some ⟨2026, 3, 10⟩, vomTitelAbgesehen := false, bedingungenErfuellt := true }
@@ -159,10 +173,11 @@ theorem sicherstellung_beispiele :
     sicherstellungZulaessig heute2026 true false .pfandrecht .offen = some .ja ∧
     sicherstellungZulaessig heute2026 true false .treuhanderklaerung .offen = some .nein ∧
     sicherstellungZulaessig heute2026 true true .treuhanderklaerung .offen = some .ja ∧
-    sicherstellungZulaessig heute2026 true true .andere .ja = some .nein ∧
+    sicherstellungZulaessig heute2026 true true .andere .ja = some .offen ∧
     sicherstellungZulaessig heute2026 false false .andere .ja = some .ja ∧
     sicherstellungZulaessig heute2026 false false .pfandrecht .ja = some .offen ∧
     vorrangEinraeumbar heute2026 .ja .ja = some .ja ∧ vorrangEinraeumbar heute2026 .ja .nein = some .nein ∧
-    kreditBuergschaftsfaehig false = false := by decide
+    kreditBuergschaftsfaehig heute2026 true Kreditbedingungen.musterKredit = some true ∧
+    kreditBuergschaftsfaehig heute2026 false Kreditbedingungen.musterKredit = none := by decide
 
 end AustrianLawLean.TirWFG.Buergschaft

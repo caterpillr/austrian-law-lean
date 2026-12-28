@@ -26,7 +26,8 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und antwortet vor dem Beginn der zitierten Fassung mit `none`. Welche Fassung des § 6 für ein vor dem
+Die Funktionen, die einen Stichtag nehmen, antworten vor dem Beginn der zitierten Fassung mit `none`; `teilbetrag` und
+`anpassungstermin` nehmen keinen. Welche Fassung des § 6 für ein vor dem
 1. September 2024 eingebrachtes Ansuchen gilt, sagt der Text nicht; das Modell stellt auf den Tag der Beurteilung ab (**Lesart**).
 
 Bis 31. August 2024 verlangte § 6 Abs 5 lit b einen Fixzinssatz über mindestens zehn statt fünf Jahre (RIS, Fassung vom 31. August 2024);
@@ -44,9 +45,10 @@ Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen a
 
 * **„darf nur gewährt werden, wenn“** (§ 6 Abs 1, 3, 4, 5) nennt notwendige Bedingungen: Fehlt eine, ist das Ergebnis `nein`; `ja` heißt
   nur, dass die genannten Bedingungen erfüllt sind, nicht, dass gefördert wird (Abs 6 erlaubt weitere).
-* **„länger als 20 Jahre zurückliegt“:** Am 20. Jahrestag der Baubewilligung ist die Bedingung noch nicht erfüllt (§ 902 Abs 2 ABGB analog).
+* **„länger als 20 Jahre zurückliegt“:** Am 20. Jahrestag der Baubewilligung ist die Bedingung noch nicht erfüllt (§ 902 Abs 2 ABGB analog). Gegenlesart: schon am Jahrestag.
 * **Kaufmännisch gerundet:** die Hälfte vom Nullpunkt weg, auch bei negativem Euribor.
-* **Die Ausnahme für zinsenlose Kredite** steht in Z 1 und betrifft nur die Laufzeit, nicht die Z 2 bis 5.
+* **Die Ausnahme für zinsenlose Kredite** („dies gilt nicht für zinsenlose Kredite“) steht in Z 1. Ob die Z 2 bis 4 für einen Kredit ohne
+  Zinsen gelten, sagt der Text nicht; erfüllt er sie nicht, ist das Ergebnis `none`.
 * **§ 32 „nicht auf weniger als 20 Jahre verkürzt“:** Verboten ist die Verkürzung unter die Grenze; eine schon kürzere Laufzeit, die nicht
   weiter verkürzt wird, verstößt nicht.
 * **§ 31:** „kann“ gibt eine Befugnis zu den zwei genannten Zwecken; ein Anspruch des Förderungswerbers folgt daraus nicht.
@@ -187,15 +189,20 @@ def z1 (k : Kredit) : Bool :=
 /-- Z 5: nur bei Errichtung von Eigentumswohnungen. -/
 def z5 (k : Kredit) : Bool := !k.errichtungEigentumswohnungen || k.pfandaufteilungZugestimmt
 
-/-- § 6 Abs 5: Erfüllt der Kredit eine der lit a bis c? Ein Fixzins unter fünf Jahren erfüllt lit b nicht; ob derselbe Kredit auch unter lit c
-    fiele, hängt von seinem Sollzins ab und ist als `sonstig` anzugeben.
+/-- § 6 Abs 5: Erfüllt der Kredit eine der lit a bis c? `none`, wo das Modell nicht entscheidet: beim Fixzins unter fünf Jahren (er erfüllt
+    lit b nicht, ob er unter lit c fällt, hängt von seinem Sollzins ab; dann als `sonstig` angeben) und beim zinsenlosen Kredit, der die
+    Z 2 bis 4 nicht alle erfüllt (ob sie ohne Zinsen gelten, ist offen).
     @key 20000205/p6/abs5 -/
 def kreditZulaessig (heute : Datum) (k : Kredit) : Option Bool :=
-  ab fassung6 heute <|
+  if Datum.lt heute fassung6 then none
+  else if !z5 k then some false
+  else
     match k.art with
-    | .bausparOderWbib => z5 k
-    | .fixzins m => decide (60 ≤ m) && z1 k && k.zinsenDekursiv && z5 k
-    | .sonstig s e => z1 k && k.zinsenDekursiv && decide (s ≤ hoechstsatz e) && k.anpassungVereinbart && z5 k
+    | .bausparOderWbib => some true
+    | .fixzins m => if m < 60 then none else some (z1 k && k.zinsenDekursiv)
+    | .sonstig s e =>
+      let z2bis4 := k.zinsenDekursiv && decide (s ≤ hoechstsatz e) && k.anpassungVereinbart
+      if k.zinsenlos then (if z2bis4 then some true else none) else some (z1 k && z2bis4)
 
 /-- § 6 Abs 4: Ohne gesicherte Finanzierung darf nicht gefördert werden.
     @key 20000205/p6/abs4 -/
@@ -229,7 +236,7 @@ def erleichterungGedeckt (heute : Datum) (sozialeHaerte ausserordentlicheBelastu
     Tausendstel-Prozent, Laufzeiten in Monaten.
     @key 20000205/p32/abs1
     @key 20000205/p32/abs2 -/
-def neufestlegungZulaessig (heute : Datum) (eigenmittelersatz : Bool) (alteLaufzeit neueLaufzeit : Nat) (zinsTausendstel : Int) :
+def neufestlegungInGrenzen (heute : Datum) (eigenmittelersatz : Bool) (alteLaufzeit neueLaufzeit : Nat) (zinsTausendstel : Int) :
     Option Bool :=
   let mindest := if eigenmittelersatz then 120 else 240
   ab fassung32 heute
@@ -237,7 +244,7 @@ def neufestlegungZulaessig (heute : Datum) (eigenmittelersatz : Bool) (alteLaufz
 
 /-- § 32 Abs 3: Der neue Annuitätenzuschuss unterschreitet die Hälfte des ursprünglichen nicht.
     @key 20000205/p32/abs3 -/
-def zuschussNeuZulaessig (heute : Datum) (urspruenglichCent neuCent : Nat) : Option Bool :=
+def zuschussNeuInGrenzen (heute : Datum) (urspruenglichCent neuCent : Nat) : Option Bool :=
   ab fassung32 heute (decide (urspruenglichCent ≤ 2 * neuCent))
 
 /-! ## Beispiele und Sätze -/
@@ -260,7 +267,8 @@ theorem laufzeit_grenze :
     kreditZulaessig heute2026 { musterKredit with laufzeitMonate := 239, zehnJahreGenuegen := true } = some true ∧
     kreditZulaessig heute2026 { musterKredit with laufzeitMonate := 119, zehnJahreGenuegen := true } = some false ∧
     kreditZulaessig heute2026 { musterKredit with laufzeitMonate := 120, zehnJahreGenuegen := true } = some true ∧
-    kreditZulaessig heute2026 { musterKredit with laufzeitMonate := 12, zinsenlos := true } = some true := by decide
+    kreditZulaessig heute2026 { musterKredit with laufzeitMonate := 12, zinsenlos := true } = some true ∧
+    kreditZulaessig heute2026 { musterKredit with zinsenlos := true, anpassungVereinbart := false } = none := by decide
 
 /-- Ohne Zustimmung zur Pfandaufteilung, ohne Anpassungsvereinbarung oder mit antizipativen Zinsen scheitert der Kredit. -/
 theorem weitere_bedingungen :
@@ -270,15 +278,16 @@ theorem weitere_bedingungen :
     kreditZulaessig heute2026 { musterKredit with zinsenDekursiv := false } = some false ∧
     kreditZulaessig ⟨2024, 8, 31⟩ musterKredit = none := by decide
 
-/-- Beim Fixzinskredit über mindestens fünf Jahre kommt es auf den Zinssatz nicht an (es gibt keinen): 59 Monate genügen nicht. -/
+/-- Beim Fixzinskredit über mindestens fünf Jahre prüft das Gesetz keine Zinshöhe; unter fünf Jahren gibt das Modell keine Antwort. -/
 theorem fixzins_ohne_deckel :
     kreditZulaessig heute2026 { musterKredit with art := .fixzins 60, anpassungVereinbart := false } = some true ∧
-    kreditZulaessig heute2026 { musterKredit with art := .fixzins 59 } = some false := by decide
+    kreditZulaessig heute2026 { musterKredit with art := .fixzins 59 } = none := by decide
 
 /-- Beim Bauspar- oder WBIB-Kredit prüft das Gesetz nur die Pfandaufteilung. -/
 theorem bauspar_nur_aufteilung (k : Kredit) (h : k.art = .bausparOderWbib) :
     kreditZulaessig heute2026 k = some (z5 k) := by
-  simp [kreditZulaessig, ab, h, fassung6, heute2026, Datum.lt]
+  have hd : Datum.lt heute2026 fassung6 = false := by decide
+  cases hz : z5 k <;> simp [kreditZulaessig, h, hd, hz]
 
 example : kreditZulaessig heute2026 { musterKredit with art := .bausparOderWbib, laufzeitMonate := 1 } = some true := by decide
 
@@ -325,13 +334,13 @@ theorem teilkuendigung_und_termine :
 
 /-- § 32: 20 Jahre (Eigenmittelersatzdarlehen 10) als Untergrenze der Verkürzung und 6 % als Obergrenze. -/
 theorem neufestlegung_grenzen :
-    neufestlegungZulaessig heute2026 false 300 240 6000 = some true ∧
-    neufestlegungZulaessig heute2026 false 300 239 6000 = some false ∧
-    neufestlegungZulaessig heute2026 true 300 120 6000 = some true ∧
-    neufestlegungZulaessig heute2026 true 300 119 6000 = some false ∧
-    neufestlegungZulaessig heute2026 false 180 180 6000 = some true ∧
-    neufestlegungZulaessig heute2026 false 300 300 6001 = some false ∧
-    zuschussNeuZulaessig heute2026 1000 500 = some true ∧ zuschussNeuZulaessig heute2026 1000 499 = some false := by decide
+    neufestlegungInGrenzen heute2026 false 300 240 6000 = some true ∧
+    neufestlegungInGrenzen heute2026 false 300 239 6000 = some false ∧
+    neufestlegungInGrenzen heute2026 true 300 120 6000 = some true ∧
+    neufestlegungInGrenzen heute2026 true 300 119 6000 = some false ∧
+    neufestlegungInGrenzen heute2026 false 180 180 6000 = some true ∧
+    neufestlegungInGrenzen heute2026 false 300 300 6001 = some false ∧
+    zuschussNeuInGrenzen heute2026 1000 500 = some true ∧ zuschussNeuInGrenzen heute2026 1000 499 = some false := by decide
 
 theorem erleichterung_ein_zweck_genuegt :
     erleichterungGedeckt heute2026 .ja .nein = some .ja ∧ erleichterungGedeckt heute2026 .nein .nein = some .nein ∧
