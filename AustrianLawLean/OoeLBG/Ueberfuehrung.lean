@@ -77,9 +77,10 @@ def erdbestattungsortZulaessig (stichtag : Datum) (ort : Ort) (beisetzungBeschei
     | .bewilligteStaette => beisetzungBescheid
     | .sonst => false
 
-/-- § 18 Abs 2: Der Friedhofsinhaber darf nur bei vorher beigebrachtem Totenbeschauschein zulassen. -/
-def beerdigungZulassen (stichtag : Datum) (scheinVorher : Bool) : Option Bool :=
-  ab inKraft stichtag scheinVorher
+/-- § 18 Abs 2: Der Friedhofsinhaber darf „nur“ bei vorher beigebrachtem Totenbeschauschein zulassen: ohne Schein `nein`, mit
+ihm ist nur diese notwendige Bedingung erfüllt (`offen`). -/
+def beerdigungZulassen (stichtag : Datum) (scheinVorher : Bool) : Option Wertung :=
+  ab inKraft stichtag (if scheinVorher then .offen else .nein)
 
 /-- § 18 Abs 3 Satz 2 bis 4: Ist die Begräbnisstätte außerhalb eines Friedhofs zu bewilligen? Grund ist die Bedeutung der
 Persönlichkeit im öffentlichen Interesse oder eine Vorschrift einer anerkannten Kirche; `voraussetzungen31` sind die
@@ -93,9 +94,10 @@ def staetteZuBewilligen (stichtag : Datum) (oeffentlichesInteresse kirchlichVorg
 def sargNoetigErfuellt (stichtag : Datum) (inSarg : Bool) : Option Bool :=
   ab inKraft19 stichtag inSarg
 
-/-- § 20 Abs 1 und 2: Darf eingeäschert werden? -/
-def einaescherungZulaessig (stichtag : Datum) (bewilligteAnstalt feuerbestattungBestimmt schein : Bool) : Option Bool :=
-  ab inKraft stichtag (bewilligteAnstalt && feuerbestattungBestimmt && schein)
+/-- § 20 Abs 1 und 2: Eingeäschert wird „nur“ in einer bewilligten Feuerbestattungsanstalt und „nur“, wenn die Feuerbestattung
+bestimmt und der Schein vorliegt: fehlt eines, `nein`; sonst sind nur diese notwendigen Bedingungen erfüllt (`offen`). -/
+def einaescherungZulaessig (stichtag : Datum) (bewilligteAnstalt feuerbestattungBestimmt schein : Bool) : Option Wertung :=
+  ab inKraft stichtag (if bewilligteAnstalt && feuerbestattungBestimmt && schein then .offen else .nein)
 
 /-- § 20 Abs 3: Die gesamte Asche in eine Urne; gekennzeichnet (außer in den Fällen des Abs 4). `gesamteAsche`: alles außer
 einer nach Abs 5 zulässig entnommenen Teilmenge (`OoeLBG.Grab.teilascheZulaessig`). -/
@@ -156,9 +158,10 @@ def sargVorschrift (stichtag : Datum) (bewilligungspflichtig : Bool) (s : Sarg) 
         | .sonst => false)
     else none
 
-/-- § 24 Satz 1: Nur Bestattungsunternehmen mit vorschriftsmäßig ausgestatteten Fahrzeugen. -/
-def ueberfuehrerBerechtigt (stichtag : Datum) (bestattungsunternehmen fahrzeugOrdnungsgemaess : Bool) : Option Bool :=
-  ab inKraft stichtag (bestattungsunternehmen && fahrzeugOrdnungsgemaess)
+/-- § 24 Satz 1: „Nur“ Bestattungsunternehmen mit vorschriftsmäßig ausgestatteten Fahrzeugen: fehlt eines, `nein`; sonst ist
+nur diese notwendige Bedingung erfüllt (`offen`). -/
+def ueberfuehrerBerechtigt (stichtag : Datum) (bestattungsunternehmen fahrzeugOrdnungsgemaess : Bool) : Option Wertung :=
+  ab inKraft stichtag (if bestattungsunternehmen && fahrzeugOrdnungsgemaess then .offen else .nein)
 
 /-- Die Schritte um den Leichenpass (§ 22 Abs 7, § 25). -/
 inductive Pflicht where
@@ -188,7 +191,7 @@ theorem ueberfuehrung_bewilligung (stichtag : Datum) (h : Datum.le inKraft stich
 example : bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true true = some .ja :=
   (ueberfuehrung_bewilligung _ (by decide) _ _).2 ⟨rfl, rfl⟩
 
-theorem ueberfuehrung_faelle :
+theorem ooe_ueberfuehrung_faelle :
     bewilligungNoetig ⟨2026, 1, 1⟩ .leiche false true = some .nein ∧
     bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true false = some .nein ∧
     bewilligungNoetig ⟨2026, 1, 1⟩ .urne true true = some .nein ∧
@@ -215,8 +218,8 @@ theorem sarg_und_unternehmen :
     sargVorschrift ⟨2026, 1, 1⟩ true .sonst = some (some false) ∧
     sargVorschrift ⟨2026, 1, 1⟩ true .holzNichtAbgedichtet = some (some false) ∧
     sargVorschrift ⟨2026, 1, 1⟩ false .sonst = some none ∧
-    ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true true = some true ∧ ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ false true = some false ∧
-    ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true false = some false ∧
+    ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true true = some .offen ∧ ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ false true = some .nein ∧
+    ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true false = some .nein ∧
     unternehmerPflichten ⟨2026, 1, 1⟩ true false true = some [.scheinBeilegen, .passUebermitteln, .anlageVerstaendigen] ∧
     unternehmerPflichten ⟨2026, 1, 1⟩ true false false = some [.scheinBeilegen, .passUebermitteln] ∧
     unternehmerPflichten ⟨2026, 1, 1⟩ false false true = some [.anlageVerstaendigen] ∧
@@ -227,15 +230,15 @@ theorem erdbestattung_und_einaescherung :
     erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .bewilligteStaette true = some true ∧
     erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .bewilligteStaette false = some false ∧
     erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .sonst true = some false ∧
-    beerdigungZulassen ⟨2026, 1, 1⟩ true = some true ∧ beerdigungZulassen ⟨2026, 1, 1⟩ false = some false ∧
+    beerdigungZulassen ⟨2026, 1, 1⟩ true = some .offen ∧ beerdigungZulassen ⟨2026, 1, 1⟩ false = some .nein ∧
     staetteZuBewilligen ⟨2026, 1, 1⟩ true false .ja = some .ja ∧
     staetteZuBewilligen ⟨2026, 1, 1⟩ false true .offen = some .offen ∧
     staetteZuBewilligen ⟨2026, 1, 1⟩ false false .ja = some .offen ∧
     sargNoetigErfuellt ⟨2026, 1, 1⟩ false = some false ∧ sargNoetigErfuellt ⟨2002, 7, 31⟩ true = none ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true true true = some true ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ false true true = some false ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true false true = some false ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true true false = some false ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true true = some .offen ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ false true true = some .nein ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true false true = some .nein ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true false = some .nein ∧
     urneOrdnungsgemaess ⟨2026, 1, 1⟩ true false true = some true ∧
     urneOrdnungsgemaess ⟨2026, 1, 1⟩ true false false = some false ∧
     urneOrdnungsgemaess ⟨2026, 1, 1⟩ false true false = some false := by decide

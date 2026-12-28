@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Niederösterreichische Taxi-Betriebsordnung: Fahrzeug, Kennzeichnung, Standplatz und Beförderungspflicht (§§ 2, 3, 6, 11, 12, 14, 15, 18)
 
-**Landesrecht (Niederösterreich).** NÖ Taxi-Betriebsordnung, Verordnung der Landeshauptfrau von Niederösterreich (aufgrund § 13 Abs 3 und 4 GelverkG), LGBl. 7001/20-4, zuletzt geändert durch LGBl. Nr. 14/2022, Gesetzesnummer 20000642. Fassung: RIS, Landesrecht Niederösterreich, Stand 27. Dezember 2026, CC BY 4.0. Dokumentnummern: § 2 `LNO40060563`, § 3 `LNO40060564`, § 6 `LNO40060567`, § 11 `LNO40060572`, § 12 `LNO40060573`, § 14 `LNO40060575`, § 15 `LNO40005558`, § 18 `LNO40005561`.
+**Landesrecht (Niederösterreich).** NÖ Taxi-Betriebsordnung, Verordnung der Landeshauptfrau von Niederösterreich (aufgrund § 13 Abs 3 und 4 GelverkG), LGBl. 7001/20-4, zuletzt geändert durch LGBl. Nr. 14/2022, Gesetzesnummer 20000642. Fassung: RIS, Landesrecht Niederösterreich, Stand 27. Dezember 2026, CC BY 4.0. Die Betriebsordnung 1994 (BGBl. Nr. 951/1993) gilt für das Taxi-Gewerbe nur mit den Anforderungen an die Lenker (§ 1 Abs 1); Fahrzeug und Betrieb regelt das Land. Dokumentnummern: § 2 `LNO40060563`, § 3 `LNO40060564`, § 6 `LNO40060567`, § 11 `LNO40060572`, § 12 `LNO40060573`, § 14 `LNO40060575`, § 15 `LNO40005558`, § 18 `LNO40005561`.
 
 Zitate (wörtlich):
 * **§ 2 Abs 1:** „Eine Schiebetüre, die eine lichte Öffnung von mindestens 1.000 mm freigibt, darf anstelle zweier Türen angebracht werden.“ Der Satz davor verlangt „mindestens vier Türen“.
@@ -35,12 +36,12 @@ Abgefragt: Vwgh-Rechtssätze zu „GelverkG 1996 §14“ (keine Treffer zu den T
 
 Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
 
-* **Die Beförderungspflicht reicht über die Standortgemeinde hinaus nur mit einem Standplatz im verbindlichen Tarifgebiet (`befoerderungspflichtNOe`):** Außerhalb der Standortgemeinde zählt die Fahrt nur, wenn der Fahrgast im Tarifgebiet in ein dort auf dem Standplatz bereitgehaltenes Taxi einsteigen will (`befoerderungspflicht_tarifgebiet`).
+* **Die Beförderungspflicht reicht über die Standortgemeinde hinaus nur mit einem Standplatz im verbindlichen Tarifgebiet (`befoerderungspflichtNOe`):** Außerhalb der Standortgemeinde zählt die Fahrt nur, wenn der Fahrgast im Tarifgebiet in ein dort auf dem Standplatz bereitgehaltenes Taxi einsteigen will (`befoerderungspflicht_tarifgebiet`). In der Standortgemeinde ist ein Anruf ohne Einsteigen am Standplatz nach der zweiten Lesart des Satzbaus nicht erfasst, das bleibt offen (`befoerderungspflicht_anruf_offen`).
 * **Eine Schiebetür mit 999 mm Öffnung ist keine Ersatztür (`schiebetuer_1000`):** Die Mindestöffnung von 1000 mm und die Zählung „anstelle zweier Türen“ gelten gemeinsam.
 * **Der Wechselgeldbetrag hängt an der Herausgabe, nicht an einem Festbetrag (`wechselgeld_50_euro`):** Bei 30 Euro Fahrpreis und einer 50-Euro-Note genügen 20 Euro Wechselgeld.
 * **Schweigen ist nicht „nein“ (`auffahren_schweigt`):** Außerhalb eines Standorts mit Standplätzen entscheidet § 15 nichts; dort gibt es `none`, kein Verbot.
 
-**Lesarten (Annahmen):** (1) Die Herausgabe nach § 6 Abs 1 ist 50 Euro abzüglich des Fahrpreises; die Verordnung nennt keinen Fahrpreis, deshalb ist der Fahrpreis eine Eingabe. (2) „Anstelle zweier Türen“ zählt die Schiebetür als zwei Türen (wie in Oberösterreich). (3) Die fünf Sitzplätze des § 2 Abs 2 zählen den Lenker mit. (4) § 4 Z 5 lässt Fahrzeuge, die beim Inkrafttreten schon im Gewerbe waren, beim bisherigen Zulassungsinhaber „weiterhin“ zu; ob das auch Türen, Länge und Kofferraum (§§ 2, 3) deckt, ist offen und hier nicht modelliert: Die Maße gelten im Modell ohne Bestandsschutz. (5) § 18 Abs 1 nennt Fälle, in denen das Halten gestattet ist („wenn“), keine ausschließlichen; sonst schweigt die Vorschrift (`none`).
+**Lesarten (Annahmen):** (1) Die Herausgabe nach § 6 Abs 1 ist 50 Euro abzüglich des Fahrpreises; die Verordnung nennt keinen Fahrpreis, deshalb ist der Fahrpreis eine Eingabe. (2) „Anstelle zweier Türen“ zählt die Schiebetür als zwei Türen (wie in Oberösterreich). (3) Die fünf Sitzplätze des § 2 Abs 2 zählen den Lenker mit. (4) § 4 Z 5 lässt Fahrzeuge, die beim Inkrafttreten schon im Gewerbe waren, beim bisherigen Zulassungsinhaber „weiterhin“ zu; ob das auch Türen, Länge und Kofferraum (§§ 2, 3) deckt, ist offen und hier nicht modelliert: Die Maße gelten im Modell ohne Bestandsschutz. (5) § 18 Abs 1 nennt Fälle, in denen das Halten gestattet ist („wenn“), keine ausschließlichen; sonst schweigt die Vorschrift (`none`). (6) § 14 Abs 1: Der Satz ‚wenn der Kunde in ein dort auf einem Standplatz bereitgehaltenes Taxi einsteigen will‘ lässt sich auf das Tarifgebiet allein oder auch auf die Standortgemeinde beziehen. Das Modell lässt das offen: In der Standortgemeinde ist ein Auftrag ohne Einsteigen am Standplatz (etwa ein Anruf) `offen`, mit Einsteigen am Standplatz `ja`.
 
 ## Nicht modelliert
 
@@ -54,6 +55,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.TaxiNOe.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Türen, Kofferraum und Länge (§ 2 Abs 1 und 2, § 3) -/
 
@@ -99,13 +101,15 @@ theorem wechselgeld_50_euro :
 
 /-! ## Dachschild und Taxameter (§ 11 Abs 1 und 4, § 12 Abs 4) -/
 
-/-- § 11 Abs 1: Dachschild mindestens 18 x 10 cm; Abs 4 nimmt die Fahrten nach § 14 Abs 1a bis 1c GelverkG aus (Eingabe `ausgenommen`). Maße in mm. -/
-def dachschildNOe (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
-  ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
+/-- § 11 Abs 1 und 4: Ein Dachschild unter 180 x 100 mm (mindestens 18 x 10 cm) genügt nicht (`some false`). Die Maße sind nur eine
+Voraussetzung (auch Beleuchtbarkeit innen mit weißem oder gelbem Licht, Aufschrift “Taxi”, Anbringung am Dach); deshalb ergibt ein
+großes Schild `none`. Abs 4 nimmt die Fahrten nach § 14 Abs 1a bis 1c GelverkG aus (Eingabe `ausgenommen`, `some true`). Maße in mm. -/
+def dachschildNOe (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Option Bool :=
+  if ausgenommen then some true else if 180 ≤ breiteMm && 100 ≤ hoeheMm then none else some false
 
 theorem dachschild_grenze_noe :
-    dachschildNOe false 180 100 = true ∧ dachschildNOe false 180 99 = false ∧
-      dachschildNOe false 179 100 = false ∧ dachschildNOe true 0 0 = true := by
+    dachschildNOe false 180 100 = none ∧ dachschildNOe false 180 99 = some false ∧
+      dachschildNOe false 179 100 = some false ∧ dachschildNOe true 0 0 = some true := by
   decide
 
 /-- § 12 Abs 4: Fahrpreisanzeiger ist in einem Tarifgebiet einzubauen und zu verwenden, ausgenommen Taxis, die ausschließlich für Fahrten nach § 14 Abs 1a bis 1c GelverkG verwendet werden, und Fälle, in denen die Tarifordnung diese Ausnahme vorsieht; `ausschliesslichAusgenommen` fasst beide Fälle als Eingabe zusammen. In Niederösterreich gibt es keine Einwohnerschwelle. -/
@@ -119,22 +123,35 @@ theorem fahrpreisanzeiger_beispiel :
 
 /-! ## Beförderungspflicht (§ 14 Abs 1) -/
 
-/-- § 14 Abs 1: Beförderungspflicht innerhalb der Standortgemeinde oder in einem Tarifgebiet, wenn der Kunde in ein dort auf einem Standplatz bereitgehaltenes Taxi einsteigen will, außer ein Ausschließungsgrund nach § 6 liegt vor. In der Fassung vom 1. März 2022 (`stichtag`). Vor dem Stichtag ergibt die Funktion `none`. -/
-def befoerderungspflichtNOe (stichtag : Datum) (inStandortgemeinde tarifgebietAufStandplatz ausschliessungNach6 : Bool) :
-    Option Bool :=
+/-- § 14 Abs 1: Beförderungspflicht in der Standortgemeinde sowie in einem Tarifgebiet, wenn der Kunde in ein dort auf einem
+Standplatz bereitgehaltenes Taxi einsteigen will (`amStandplatz`), außer ein Ausschließungsgrund nach § 6 liegt vor. In der
+Standortgemeinde ohne Einsteigen am Standplatz `offen` (Lesart 6). In der Fassung vom 1. März 2022 (`stichtag`), davor `none`. -/
+def befoerderungspflichtNOe (stichtag : Datum) (inStandortgemeinde tarifgebiet amStandplatz ausschliessungNach6 : Bool) :
+    Option Wertung :=
   if Datum.lt stichtag ⟨2022, 3, 1⟩ then none
-  else some ((inStandortgemeinde || tarifgebietAufStandplatz) && !ausschliessungNach6)
+  else some <|
+    if ausschliessungNach6 then .nein
+    else if inStandortgemeinde then (if amStandplatz then .ja else .offen)
+    else Wertung.ofBool (tarifgebiet && amStandplatz)
 
 theorem befoerderungspflicht_stichtag :
-    befoerderungspflichtNOe ⟨2022, 2, 28⟩ true false false = none ∧
-      befoerderungspflichtNOe ⟨2022, 3, 1⟩ true false false = some true ∧
-      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true true = some false := by
+    befoerderungspflichtNOe ⟨2022, 2, 28⟩ true false true false = none ∧
+      befoerderungspflichtNOe ⟨2022, 3, 1⟩ true false true false = some .ja ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true true true = some .nein := by
   decide
 
 /-- Außerhalb der Standortgemeinde: mit Standplatz im Tarifgebiet besteht die Pflicht, sonst nicht. -/
 theorem befoerderungspflicht_tarifgebiet :
-    befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true false = some true ∧
-      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false false false = some false := by
+    befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true true false = some .ja ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true false false = some .nein ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false false true false = some .nein := by
+  decide
+
+/-- In der Standortgemeinde: am Standplatz ja, beim Anruf offen (Lesart 6), mit Ausschließungsgrund nein. -/
+theorem befoerderungspflicht_anruf_offen :
+    befoerderungspflichtNOe ⟨2026, 12, 27⟩ true false false false = some .offen ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ true false true false = some .ja ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ true false false true = some .nein := by
   decide
 
 /-- § 6 Abs 2: Tiere, die nicht in Behältnissen sicher verwahrt sind oder den Verkehr oder Betrieb gefährden oder behindern oder das Fahrzeug beschmutzen oder beschädigen können (in der Eingabe zusammengefasst), dürfen ausgeschlossen werden; für Hunde besteht Beförderungspflicht, wenn die Person auf einen Assistenzhund angewiesen ist. -/
@@ -156,7 +173,7 @@ theorem auffahren_schweigt :
       auffahrenNOe true false true false = some true ∧ auffahrenNOe true true false false = none ∧ auffahrenNOe true false false true = none := by
   decide
 
-/-- § 18 Abs 1: außerhalb der Standplätze darf ein Taxi halten oder parken, wenn der Fahrpreisanzeiger eingeschaltet ist, das Taxi als besetzt oder bestellt gekennzeichnet ist oder eine Tafel ‚außer Dienst‘ trägt. „Wenn“ nennt hinreichende Fälle; sonst schweigt die Vorschrift. -/
+/-- § 18 Abs 1: außerhalb der Standplätze darf ein Taxi halten oder parken, wenn der Fahrpreisanzeiger eingeschaltet ist, das Taxi als besetzt oder bestellt gekennzeichnet ist oder eine Tafel ‚außer Dienst‘ trägt. „Wenn“ nennt hinreichende Fälle; sonst schweigt die Vorschrift. `some true` heißt nur: nach § 18 Abs 1 erlaubt. Die straßenpolizeilichen Vorschriften (etwa Halte- und Parkverbote der StVO) und § 18 Abs 3 bleiben unberührt. -/
 def haltenNOe (fahrpreisanzeigerEin besetztOderBestellt ausserDienstTafel : Bool) : Option Bool :=
   if fahrpreisanzeigerEin || besetztOderBestellt || ausserDienstTafel then some true else none
 

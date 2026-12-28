@@ -42,8 +42,8 @@ lautete, ist eine ungeprüfte Annahme.
 * **§ 10 Abs 2:** Die Bestimmungen über Obduktionen in Krankenanstalten (§ 49 Oö. KAG 1997, `LOO40011355`) und die
   strafprozessualen Obduktionen bleiben unberührt. § 49 Oö. KAG ist nicht modelliert: Bei Verstorbenen einer öffentlichen
   Krankenanstalt sagt `privateObduktion` deshalb nur, ob eine Grundlage nach § 10 Abs 4 feststeht, sonst `none`.
-* **§ 10 Abs 5:** Die Rangfolge ist Ehegattin, Ehegatte, Partnerin oder Partner; dann Nachkommen (samt deren Ehegatten) nach
-  dem Grad; dann Vorfahren nach dem Grad; dann Geschwister und deren Kinder. Zwischen einem Geschwister und einem Kind eines
+* **§ 10 Abs 5:** Die Rangfolge ist Ehegattin, Ehegatte, Partnerin oder Partner; dann Nachkommen (samt deren Ehegatten und eingetragenen Partnern,
+  Stellung `nachkommePartner` im selben Rang) nach dem Grad; dann Vorfahren nach dem Grad; dann Geschwister und deren Kinder. Zwischen einem Geschwister und einem Kind eines
   Geschwisters ordnet der Wortlaut nichts an (verschiedener Grad, eine Gruppe): Widersprechen sie einander, ist das Ergebnis
   `offen`. Verschwägerte haben im Modell keinen Rang: Stimmen sie anders als die übrigen oder untereinander verschieden, ist das
   Ergebnis `offen`.
@@ -227,14 +227,18 @@ def obduktionAnzuordnen (stichtag : Datum) (staatsanwaltschaft wichtigeGruende a
   ab inKraft stichtag <|
     if staatsanwaltschaft then none else some (wichtigeGruende && !anderweitigFeststellbar)
 
-/-- § 10 Abs 3: Darf nach dem Stand des Verfahrens schon obduziert werden? -/
-def obduktionBeginnZulaessig (stichtag : Datum) (behoerdlich beschauErfolgt scheinAusgestellt : Bool) : Option Bool :=
-  ab inKraft stichtag (beschauErfolgt && (behoerdlich || scheinAusgestellt))
+/-- § 10 Abs 3: Darf nach dem Stand des Verfahrens schon obduziert werden? Fehlt eine Voraussetzung, `nein`; sonst sind nur
+diese notwendigen Bedingungen erfüllt (`offen`). -/
+def obduktionBeginnZulaessig (stichtag : Datum) (behoerdlich beschauErfolgt scheinAusgestellt : Bool) : Option Wertung :=
+  ab inKraft stichtag (if beschauErfolgt && (behoerdlich || scheinAusgestellt) then .offen else .nein)
 
 /-- Verwandtschaftliche Stellung im Sinn des § 10 Abs 5; der Grad zählt ab 1. -/
 inductive Stellung where
+  /-- Ehegattin, Ehegatte, eingetragene Partnerin, eingetragener Partner, Lebensgefährtin oder Lebensgefährte. -/
   | partner
   | nachkomme (grad : Nat)
+  /-- Ehegattin, Ehegatte, eingetragene Partnerin oder Partner eines Nachkommen vom Grad `grad`. -/
+  | nachkommePartner (grad : Nat)
   | vorfahr (grad : Nat)
   | geschwister
   | geschwisterKind
@@ -251,6 +255,7 @@ structure Angehoeriger where
 def rang : Stellung → Nat × Nat
   | .partner => (0, 0)
   | .nachkomme g => (1, g)
+  | .nachkommePartner g => (1, g)
   | .vorfahr g => (2, g)
   | .geschwister => (3, 0)
   | .geschwisterKind => (3, 0)
@@ -356,9 +361,10 @@ def obduktionsrechtGilt (stichtag : Datum) (e : Eingriff) : Option Bool :=
     | .teilEingriff => true
     | .entnahme => false
 
-/-- § 14 Satz 1: Thanatopraxie erst nach der Totenbeschau in geeigneten Räumen. -/
-def thanatopraxieZulaessig (stichtag : Datum) (beschauErfolgt geeigneterRaum : Bool) : Option Bool :=
-  ab inKraft stichtag (beschauErfolgt && geeigneterRaum)
+/-- § 14 Satz 1: Thanatopraxie erst nach der Totenbeschau und in geeigneten Räumen: fehlt eines, `nein`; sonst sind nur diese
+notwendigen Bedingungen erfüllt (`offen`). -/
+def thanatopraxieZulaessig (stichtag : Datum) (beschauErfolgt geeigneterRaum : Bool) : Option Wertung :=
+  ab inKraft stichtag (if beschauErfolgt && geeigneterRaum then .offen else .nein)
 
 /-! ## Sätze -/
 
@@ -388,7 +394,7 @@ theorem anzeiger_faelle :
     anzeigepflichtig ⟨2024, 4, 18⟩ .wohnung (fun _ => true) = none := by decide
 
 /-- Berufene, zuständige Gemeinde und Meldestellen. -/
-theorem beschauer_faelle :
+theorem ooe_beschauer_faelle :
     berufen ⟨2026, 1, 1⟩ true true = some .anstalt ∧ berufen ⟨2026, 1, 1⟩ false true = some .gemeinde ∧
     berufen ⟨2026, 1, 1⟩ false false = some .herangezogen ∧ berufen ⟨2023, 11, 30⟩ true true = none ∧
     zustaendigeGemeinde ⟨2026, 1, 1⟩ (some "Wels") "Steyr" = some "Wels" ∧
@@ -425,7 +431,7 @@ theorem schein_wartet_bei_meldung (stichtag : Datum) (h : Datum.le inKraft stich
 example : scheinAusstellbar ⟨2026, 1, 1⟩ .behoerde false = some false :=
   (schein_wartet_bei_meldung _ (by decide) _ (by decide)).1
 
-theorem meldung_faelle :
+theorem ooe_meldung_faelle :
     meldung ⟨2026, 1, 1⟩ true true true true = some .strafverfolgung ∧
     meldung ⟨2026, 1, 1⟩ false false false false = some .behoerde ∧
     meldung ⟨2026, 1, 1⟩ false false true false = some .keine ∧
@@ -434,7 +440,7 @@ theorem meldung_faelle :
     scheinAusstellbar ⟨2026, 1, 1⟩ .keine false = some true := by decide
 
 /-- § 8 Abs 5 an den Jahrestagen, auch für eine Ausstellung am 29. Februar. -/
-theorem aufbewahrung_grenzen :
+theorem ooe_aufbewahrung_grenzen :
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 9⟩ = some .ja ∧
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 10⟩ = some .offen ∧
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 11⟩ = some .nein ∧
@@ -443,13 +449,13 @@ theorem aufbewahrung_grenzen :
 
 /-- § 10 Abs 3: Ohne Totenbeschau nie, ohne Schein nur die behördliche Obduktion. -/
 theorem obduktion_erst_nach_beschau (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (b s : Bool) :
-    obduktionBeginnZulaessig stichtag b false s = some false ∧
-    obduktionBeginnZulaessig stichtag false true false = some false ∧
-    obduktionBeginnZulaessig stichtag true true false = some true ∧
-    obduktionBeginnZulaessig stichtag false true true = some true := by
+    obduktionBeginnZulaessig stichtag b false s = some .nein ∧
+    obduktionBeginnZulaessig stichtag false true false = some .nein ∧
+    obduktionBeginnZulaessig stichtag true true false = some .offen ∧
+    obduktionBeginnZulaessig stichtag false true true = some .offen := by
   simp [obduktionBeginnZulaessig, ab, h]
 
-example : obduktionBeginnZulaessig ⟨2026, 1, 1⟩ true false true = some false :=
+example : obduktionBeginnZulaessig ⟨2026, 1, 1⟩ true false true = some .nein :=
   (obduktion_erst_nach_beschau _ (by decide) true true).1
 
 theorem anordnung_faelle :
@@ -468,6 +474,9 @@ theorem rangfolge_obduktion :
     einwilligung [⟨.partner, false⟩, ⟨.nachkomme 1, true⟩] = .nein ∧
     einwilligung [⟨.partner, true⟩, ⟨.nachkomme 1, false⟩] = .ja ∧
     einwilligung [⟨.nachkomme 1, false⟩, ⟨.nachkomme 2, true⟩] = .nein ∧
+    einwilligung [⟨.nachkommePartner 1, true⟩, ⟨.vorfahr 1, false⟩] = .ja ∧
+    einwilligung [⟨.nachkommePartner 1, true⟩, ⟨.nachkomme 1, false⟩] = .nein ∧
+    einwilligung [⟨.nachkommePartner 1, false⟩, ⟨.nachkomme 1, true⟩] = .nein ∧
     einwilligung [⟨.nachkomme 2, true⟩, ⟨.vorfahr 1, false⟩] = .ja ∧
     einwilligung [⟨.vorfahr 1, true⟩, ⟨.vorfahr 2, false⟩] = .ja ∧
     einwilligung [⟨.vorfahr 2, true⟩, ⟨.geschwister, false⟩] = .ja ∧
@@ -506,8 +515,8 @@ theorem eingriffe_faelle :
     obduktionsrechtGilt ⟨2026, 1, 1⟩ .obduktion = some true ∧
     obduktionsrechtGilt ⟨2026, 1, 1⟩ .teilEingriff = some true ∧
     obduktionsrechtGilt ⟨2026, 1, 1⟩ .entnahme = some false ∧
-    thanatopraxieZulaessig ⟨2026, 1, 1⟩ true true = some true ∧
-    thanatopraxieZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
-    thanatopraxieZulaessig ⟨2026, 1, 1⟩ true false = some false := by decide
+    thanatopraxieZulaessig ⟨2026, 1, 1⟩ true true = some .offen ∧
+    thanatopraxieZulaessig ⟨2026, 1, 1⟩ false true = some .nein ∧
+    thanatopraxieZulaessig ⟨2026, 1, 1⟩ true false = some .nein := by decide
 
 end AustrianLawLean.OoeLBG.Totenbeschau

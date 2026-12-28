@@ -122,9 +122,11 @@ der Zustand nicht dem Bewilligungsbescheid entspricht. `ja`: zu untersagen. -/
 def privatUntersagen (stichtag : Datum) (entsprichtBescheid : Wertung) : Option Wertung :=
   seit fassung2015 stichtag (Wertung.nicht entsprichtBescheid)
 
-/-- § 16 Abs 2: Einäscherung nur in einem behördlich bewilligten Krematorium. -/
-def einaescherungZulaessig (stichtag : Datum) (krematoriumBewilligt : Bool) : Option Bool :=
-  seit fassungJuli2015 stichtag krematoriumBewilligt
+/-- § 16 Abs 2: Einäscherung „nur“ in einem behördlich bewilligten Krematorium. Ohne Bewilligung `nein`; mit ihr ist nur diese
+notwendige Bedingung erfüllt, ob die Einäscherung sonst zulässig ist (etwa Totenbeschau, Bestimmung der Bestattungsart), bleibt
+`offen`. -/
+def einaescherungZulaessig (stichtag : Datum) (krematoriumBewilligt : Bool) : Option Wertung :=
+  seit fassungJuli2015 stichtag (if krematoriumBewilligt then .offen else .nein)
 
 /-- § 16 Abs 4: Die Entfernung medizinischer Implantate kann der Betreiber aus Sicherheitsgründen veranlassen; vornehmen darf
 sie nur ein zur selbständigen Berufsausübung berechtigter Arzt. Ohne Arzt nein; die Befugnis des Betreibers deckt den Fall mit
@@ -161,13 +163,14 @@ inductive Empfaenger where
   | angehoerige
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 4. -/
-def urneUebergabeZulaessig (stichtag : Datum) (e : Empfaenger) : Option Bool :=
+/-- § 17 Abs 4: Das Krematorium darf „nur“ an diese Empfänger übergeben. An Angehörige oder ein unbefugtes Unternehmen `nein`;
+sonst ist nur diese notwendige Bedingung erfüllt (`offen`). -/
+def urneUebergabeZulaessig (stichtag : Datum) (e : Empfaenger) : Option Wertung :=
   seit fassungJuli2015 stichtag <| match e with
-    | .bestattungsunternehmen befugt => befugt
-    | .betreiberBestattungsanlage => true
-    | .bewilligtePerson => true
-    | .angehoerige => false
+    | .bestattungsunternehmen befugt => if befugt then .offen else .nein
+    | .betreiberBestattungsanlage => .offen
+    | .bewilligtePerson => .offen
+    | .angehoerige => .nein
 
 /-! ## Überführung (§ 18) -/
 
@@ -199,10 +202,10 @@ def anzeigeOrdnungsgemaess (stichtag ueberfuehrung eingang : Datum) (schriftlich
   seit fassungJuli2015 stichtag
     (schriftlich && durchUnternehmen && anStandort && anBestattung && Datum.le eingang ueberfuehrung)
 
-/-- § 18 Abs 2: Wer darf überführen? Eine Leiche nur ein befugtes Bestattungsunternehmen; für Urnen ordnet der Absatz nichts an
-(`none`). -/
-def ueberfuehrungDurch (stichtag : Datum) (g : Gegenstand) (befugtesUnternehmen : Bool) : Option Bool :=
-  if g = .urne then none else seit fassungJuli2015 stichtag befugtesUnternehmen
+/-- § 18 Abs 2: Wer darf überführen? Eine Leiche „nur“ ein befugtes Bestattungsunternehmen: ohne Befugnis `nein`, mit ihr ist
+nur diese notwendige Bedingung erfüllt (`offen`). Für Urnen ordnet der Absatz nichts an (`none`). -/
+def ueberfuehrungDurch (stichtag : Datum) (g : Gegenstand) (befugtesUnternehmen : Bool) : Option Wertung :=
+  if g = .urne then none else seit fassungJuli2015 stichtag (if befugtesUnternehmen then .offen else .nein)
 
 /-! ## Sätze -/
 
@@ -217,12 +220,14 @@ example : aufbahrung ⟨2026, 3, 1⟩ false true false .offen ≠ some .zulaessi
   (aufbahrung_ohne_gutachten _ _ _).1
 
 /-- Ohne befugtes Bestattungsunternehmen gibt es keine zulässige Überführung einer Leiche, gleich welchen Anlass sie hat. -/
-theorem ueberfuehrung_nur_unternehmen (stichtag : Datum) : ueberfuehrungDurch stichtag .leiche false ≠ some true := by
-  unfold ueberfuehrungDurch seit
-  split <;> simp
+theorem ueberfuehrung_nur_unternehmen (stichtag : Datum) (w : Wertung)
+    (h : ueberfuehrungDurch stichtag .leiche false = some w) : w = .nein := by
+  unfold ueberfuehrungDurch seit at h
+  split at h <;> simp at h
+  exact h.2.symm
 
 /-- Anwendung: ein Angehöriger am 1. März 2026. -/
-example : ueberfuehrungDurch ⟨2026, 3, 1⟩ .leiche false ≠ some true := ueberfuehrung_nur_unternehmen _
+example : Wertung.nein = .nein := ueberfuehrung_nur_unternehmen ⟨2026, 3, 1⟩ _ (by decide)
 
 /-- Die fünf Ausgänge der Aufbahrung. -/
 theorem aufbahrung_faelle :
@@ -236,7 +241,7 @@ theorem aufbahrung_faelle :
   decide
 
 /-- Erdbestattung, Feuerbestattung, Urne. -/
-theorem bestattung_faelle :
+theorem noe_bestattung_faelle :
     erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ .friedhof = some true ∧
     erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ (.privat true true) = some true ∧
     erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ (.privat false true) = some false ∧
@@ -244,7 +249,7 @@ theorem bestattung_faelle :
     erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ .sonst = some false ∧ erdbestattungOrtZulaessig ⟨2014, 12, 31⟩ .friedhof = none ∧
     privatUntersagen ⟨2026, 3, 1⟩ .ja = some .nein ∧ privatUntersagen ⟨2026, 3, 1⟩ .nein = some .ja ∧
     privatUntersagen ⟨2026, 3, 1⟩ .offen = some .offen ∧
-    einaescherungZulaessig ⟨2026, 3, 1⟩ false = some false ∧ einaescherungZulaessig ⟨2026, 3, 1⟩ true = some true ∧
+    einaescherungZulaessig ⟨2026, 3, 1⟩ false = some .nein ∧ einaescherungZulaessig ⟨2026, 3, 1⟩ true = some .offen ∧
     implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true true true = some true ∧
     implantatEntfernungZulaessig ⟨2026, 3, 1⟩ false true true = none ∧
     implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true false true = none ∧
@@ -254,15 +259,15 @@ theorem bestattung_faelle :
     vermischenZulaessig ⟨2026, 3, 1⟩ true = some false ∧ vermischenZulaessig ⟨2026, 3, 1⟩ false = some true := by decide
 
 /-- § 17 Abs 4: Angehörige ohne Bewilligung bekommen die Urne nicht vom Krematorium. -/
-theorem uebergabe_faelle :
-    urneUebergabeZulaessig ⟨2026, 3, 1⟩ (.bestattungsunternehmen true) = some true ∧
-    urneUebergabeZulaessig ⟨2026, 3, 1⟩ (.bestattungsunternehmen false) = some false ∧
-    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .betreiberBestattungsanlage = some true ∧
-    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .bewilligtePerson = some true ∧
-    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .angehoerige = some false := by decide
+theorem noe_uebergabe_faelle :
+    urneUebergabeZulaessig ⟨2026, 3, 1⟩ (.bestattungsunternehmen true) = some .offen ∧
+    urneUebergabeZulaessig ⟨2026, 3, 1⟩ (.bestattungsunternehmen false) = some .nein ∧
+    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .betreiberBestattungsanlage = some .offen ∧
+    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .bewilligtePerson = some .offen ∧
+    urneUebergabeZulaessig ⟨2026, 3, 1⟩ .angehoerige = some .nein := by decide
 
 /-- Anzeige der Überführung: Nur die Überführung einer Leiche zu einem anderen als den ausgenommenen Zwecken. -/
-theorem anzeige_faelle :
+theorem noe_ueberfuehrungsanzeige_faelle :
     anzeigepflichtig ⟨2026, 3, 1⟩ .leiche .sonst = some true ∧
     anzeigepflichtig ⟨2026, 3, 1⟩ .urne .sonst = some false ∧
     anzeigepflichtig ⟨2026, 3, 1⟩ .leiche .innerhalbDerGemeinde = some false ∧
@@ -275,7 +280,7 @@ theorem anzeige_faelle :
     anzeigeOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ true false true true = some false ∧
     anzeigeOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ true true false true = some false ∧
     anzeigeOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ true true true false = some false ∧
-    ueberfuehrungDurch ⟨2026, 3, 1⟩ .leiche true = some true ∧ ueberfuehrungDurch ⟨2026, 3, 1⟩ .urne false = none := by
+    ueberfuehrungDurch ⟨2026, 3, 1⟩ .leiche true = some .offen ∧ ueberfuehrungDurch ⟨2026, 3, 1⟩ .urne false = none := by
   decide
 
 end AustrianLawLean.NOeBestG.Ueberfuehrung

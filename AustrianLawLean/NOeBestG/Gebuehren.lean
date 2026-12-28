@@ -78,8 +78,9 @@ Schuldner (§§ 35 bis 38). -/
 def vorschreibungsGrundlage (stichtag : Datum) (gemeindeBetreibt verordnungGemeinderat : Bool) : Option Bool :=
   seit fassung2015 stichtag (gemeindeBetreibt && verordnungGemeinderat)
 
-/-- § 34 Abs 2: Hält der voraussichtliche Jahresertrag die Grenze des doppelten Jahreserfordernisses? -/
-def ertragZulaessig (stichtag : Datum) (ertragCent erfordernisCent : Nat) : Option Bool :=
+/-- § 34 Abs 2: Hält der voraussichtliche Jahresertrag die Grenze des doppelten Jahreserfordernisses? Geprüft ist nur diese
+Grenze, nicht ob die Gebührenordnung sonst rechtmäßig ist. -/
+def ertragsGrenzeGewahrt (stichtag : Datum) (ertragCent erfordernisCent : Nat) : Option Bool :=
   seit fassung2015 stichtag (decide (ertragCent ≤ 2 * erfordernisCent))
 
 /-- Die Gebührenarten des § 35 Abs 1. -/
@@ -95,8 +96,8 @@ inductive Gebuehrenart where
   | enterdigung
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 3: Die Verlängerungsgebühr darf nicht höher sein als die Grabstellengebühr. -/
-def verlaengerungsgebuehrZulaessig (stichtag : Datum) (grabstelleCent verlaengerungCent : Nat) : Option Bool :=
+/-- § 36 Abs 3: Die Verlängerungsgebühr darf nicht höher sein als die Grabstellengebühr. Geprüft ist nur diese Höchstgrenze. -/
+def verlaengerungsHoechstgrenzeGewahrt (stichtag : Datum) (grabstelleCent verlaengerungCent : Nat) : Option Bool :=
   seit fassungJuli2015 stichtag (decide (verlaengerungCent ≤ grabstelleCent))
 
 /-- § 37 Abs 1: Die Zahl der begonnenen Tage aus Kalendertagen und 24-Stunden-Abschnitten: nur wenn beide gleich zählen. -/
@@ -201,10 +202,10 @@ def guthabenSpanne (verzicht : Datum) (gebuehrCent dauerJahre endeJahr : Nat) : 
 
 /-! ## Sätze -/
 
-/-- Eine zulässige Verlängerungsgebühr ist nie höher als die Grabstellengebühr. -/
+/-- Wahrt die Verlängerungsgebühr die Höchstgrenze, ist sie nie höher als die Grabstellengebühr. -/
 theorem verlaengerung_nie_hoeher (stichtag : Datum) (g v : Nat)
-    (h : verlaengerungsgebuehrZulaessig stichtag g v = some true) : v ≤ g := by
-  unfold verlaengerungsgebuehrZulaessig seit at h
+    (h : verlaengerungsHoechstgrenzeGewahrt stichtag g v = some true) : v ≤ g := by
+  unfold verlaengerungsHoechstgrenzeGewahrt seit at h
   split at h <;> simp at h
   exact h
 
@@ -233,10 +234,10 @@ example : (5000 : Nat) ≤ 6000 ∧ 6000 ≤ 10000 :=
 
 /-- Rahmen: doppeltes Jahreserfordernis, Verlängerungsgebühr, Vorschreibung. -/
 theorem rahmen_faelle :
-    ertragZulaessig ⟨2026, 3, 1⟩ 200 100 = some true ∧ ertragZulaessig ⟨2026, 3, 1⟩ 201 100 = some false ∧
-    verlaengerungsgebuehrZulaessig ⟨2026, 3, 1⟩ 100 100 = some true ∧
-    verlaengerungsgebuehrZulaessig ⟨2026, 3, 1⟩ 100 101 = some false ∧
-    verlaengerungsgebuehrZulaessig ⟨2015, 7, 6⟩ 100 1 = none ∧
+    ertragsGrenzeGewahrt ⟨2026, 3, 1⟩ 200 100 = some true ∧ ertragsGrenzeGewahrt ⟨2026, 3, 1⟩ 201 100 = some false ∧
+    verlaengerungsHoechstgrenzeGewahrt ⟨2026, 3, 1⟩ 100 100 = some true ∧
+    verlaengerungsHoechstgrenzeGewahrt ⟨2026, 3, 1⟩ 100 101 = some false ∧
+    verlaengerungsHoechstgrenzeGewahrt ⟨2015, 7, 6⟩ 100 1 = none ∧
     vorschreibungsGrundlage ⟨2026, 3, 1⟩ true true = some true ∧ vorschreibungsGrundlage ⟨2026, 3, 1⟩ true false = some false ∧
     vorschreibungsGrundlage ⟨2026, 3, 1⟩ false true = some false ∧ vorschreibungsGrundlage ⟨2014, 12, 31⟩ true true = none := by decide
 
@@ -272,7 +273,7 @@ theorem schuld_faelle :
     beerdigungsgebuehrCent ⟨2026, 3, 1⟩ 30000 10000 = some 30000 := by decide +kernel
 
 /-- § 39: Anspruch nur bei leerer Grabstelle vor Ablauf; 100 Euro für zehn Jahre bis 2035, Verzicht 2030: zwischen 50 und 60 Euro. -/
-theorem rueckerstattung_faelle :
+theorem noe_rueckerstattung_faelle :
     rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true true false = some true ∧
     rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false true = some true ∧
     rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false false = some false ∧

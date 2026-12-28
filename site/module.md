@@ -3258,7 +3258,7 @@
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
 | [`NOeAufzO/Verfahren.lean`](AustrianLawLean/NOeAufzO/Verfahren.lean) | §§ 4, 6, 12, 15, 20 NÖ Aufzugsordnung 2016 (Bewilligung, Abnahme, Betriebsanlagen, Inspektionsstellen) | `bewilligungspflichtig`, `betriebsregelnGelten`, `betriebsanlage_vorher_nachher` |
-| [`NOeBestG/Anlagen.lean`](AustrianLawLean/NOeBestG/Anlagen.lean) | §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_hoechstens_acht` |
+| [`NOeBestG/Anlagen.lean`](AustrianLawLean/NOeBestG/Anlagen.lean) | §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_ueber_acht_nie_ja` |
 | [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBestG/Gebuehren.lean`](AustrianLawLean/NOeBestG/Gebuehren.lean) | §§ 34 bis 39 NÖ Bestattungsgesetz 2007 (Friedhofsgebühren) | `verlaengerung_nie_hoeher`, `rueckerstattung_hoechstens_gebuehr` |
@@ -3428,7 +3428,7 @@
 | [`OoeKBBG/Gruppen.lean`](AustrianLawLean/OoeKBBG/Gruppen.lean) | § 7 Oö. KBBG mit Übergangsrecht LGBl 56/2023, 45/2024 | `hoechst_fallend`, `mindest_le_hoechst`, `krabbelstube_teilung_grenzen`, `aufteilung_haelt_hoechstzahl`, `aufteilung_unter_mindest_formen` |
 | [`OoeKBBG/Kindergartenpflicht.lean`](AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean) | §§ 3a, 3b, 3c Oö. KBBG | `beginn_lesarten_verschieden_gdw`, `kein_zugleich_pflichtig`, `kindergartenpflichtig_gdw`, `abmeldung_frist_grenze` |
 | [`OoeKWO/Wahlrecht.lean`](AustrianLawLean/OoeKWO/Wahlrecht.lean) | §§ 1, 2, 17, 24 Oö. KWO (Gemeindewahl OÖ) | `ooe_sechs_jahre`, `ooe_eu_buerger_waehlen` |
-| [`OoeLBG/Anlagen.lean`](AustrianLawLean/OoeLBG/Anlagen.lean) | §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage` |
+| [`OoeLBG/Anlagen.lean`](AustrianLawLean/OoeLBG/Anlagen.lean) | §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `ooe_fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage` |
 | [`OoeLBG/Fristen.lean`](AustrianLawLean/OoeLBG/Fristen.lean) | § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`, `zehnter_tag_offen` |
 | [`OoeLBG/Grab.lean`](AustrianLawLean/OoeLBG/Grab.lean) | §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden` |
 | [`OoeLBG/Pflicht.lean`](AustrianLawLean/OoeLBG/Pflicht.lean) | §§ 15, 16 Oö. Leichenbestattungsgesetz 1985 | `bewilligung_ohne_bedenken`, `anatomie_ausgeschlossen`, `sterbehaus_grenze` |
@@ -4969,12 +4969,12 @@
 | [`VbgBergfG/Strafen.lean`](AustrianLawLean/VbgBergfG/Strafen.lean) | §§ 45, 46 Vbg. Bergführergesetz | `sicherheitspflicht_abs1`, `persoenlich_ohne_strafe` |
 | [`VbgBergfG/Verband.lean`](AustrianLawLean/VbgBergfG/Verband.lean) | §§ 36–42 Vbg. Bergführergesetz | `wahlantrag_grenzen` |
 | [`VbgBergfG/Wanderfuehrer.lean`](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) | §§ 22, 23, 26, 47 Abs 4 des Vorarlberger Bergführergesetzes (Wanderführer) | `altberechtigung_enger`, `untersagung_braucht_beides` |
-| [`VbgBestG/Anlagen.lean`](AustrianLawLean/VbgBestG/Anlagen.lean) | §§ 4, 28, 29, 30, 32, 34, 36, 37, 52, 53, 54, 56, 57, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen` |
+| [`VbgBestG/Anlagen.lean`](AustrianLawLean/VbgBestG/Anlagen.lean) | §§ 4, 28, 29, 30, 32, 34, 36, 37, 52, 53, 54, 56, 57, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `vbg_pauschale_grenzen` |
 | [`VbgBestG/Bestimmung.lean`](AustrianLawLean/VbgBestG/Bestimmung.lean) | §§ 3 Abs 2 und 6, 25 Abs 7 Vorarlberger Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `teil_auf_friedhof_noetig` |
 | [`VbgBestG/Fristen.lean`](AustrianLawLean/VbgBestG/Fristen.lean) | §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen` |
-| [`VbgBestG/Gebuehren.lean`](AustrianLawLean/VbgBestG/Gebuehren.lean) | §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 50 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie` |
+| [`VbgBestG/Gebuehren.lean`](AustrianLawLean/VbgBestG/Gebuehren.lean) | §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 50 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `vbg_uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie` |
 | [`VbgBestG/Grab.lean`](AustrianLawLean/VbgBestG/Grab.lean) | §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle` |
-| [`VbgBestG/Leiche.lean`](AustrianLawLean/VbgBestG/Leiche.lean) | §§ 3, 5, 6, 12, 13, 16, 18, 20, 24, 25 Vorarlberger Bestattungsgesetz (Umgang mit der Leiche) | `ueberlassung_faelle`, `obduktion_ohne_zustimmung`, `ueberfuehrung_faelle` |
+| [`VbgBestG/Leiche.lean`](AustrianLawLean/VbgBestG/Leiche.lean) | §§ 3, 5, 6, 12, 13, 16, 18, 20, 24, 25 Vorarlberger Bestattungsgesetz (Umgang mit der Leiche) | `ueberlassung_faelle`, `vbg_obduktion_ohne_zustimmung`, `vbg_ueberfuehrung_faelle` |
 | [`VbgBestG/Strafen.lean`](AustrianLawLean/VbgBestG/Strafen.lean) | § 65 Vorarlberger Bestattungsgesetz, Verwaltungsstrafen | `ordnung_nur_groeblich` |
 | [`VbgBZG/Bienenstand.lean`](AustrianLawLean/VbgBZG/Bienenstand.lean) | §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_und_beeintraechtigung` |
 | [`VbgBZG/Strafen.lean`](AustrianLawLean/VbgBZG/Strafen.lean) | §§ 8, 9 Vbg. Bienenzuchtgesetz | `vbg_strafrahmen` |

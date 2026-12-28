@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Salzburger Taxi- und Gästewagen-Betriebsordnung: Fahrzeug, Dachschild, Fahrpreisanzeiger, Standplatz und Beförderungspflicht (§§ 8, 15, 16, 21, 24, 26, 27, 32 bis 35, 37, 43)
 
-**Landesrecht (Salzburg).** Salzburger Taxi- und Gästewagen-Betriebsordnung, Verordnung des Landeshauptmannes von Salzburg vom 14. April 1994 (aufgrund § 13 Abs 2 bis 4 GelverkG 1996), LGBl. Nr. 56/1994, zuletzt geändert durch LGBl. Nr. 13/2023, Gesetzesnummer 10000848. Fassung: RIS, Landesrecht Salzburg, Stand 27. Dezember 2026, CC BY 4.0. Dokumentnummern: § 8 `LSB40021111`, § 15 `LSB40027035`, § 16 `LSB12009455`, § 21 `LSB40027038`, § 24 `LSB40027040`, § 26 `LSB40027042`, § 27 `LSB40027043`, § 32 `LSB40027044`, § 33 `LSB40027045`, § 34 `LSB40027046`, § 35 `LSB40027047`, § 37 `LSB40027049`, § 43 `LSB40009839`.
+**Landesrecht (Salzburg).** Salzburger Taxi- und Gästewagen-Betriebsordnung, Verordnung des Landeshauptmannes von Salzburg vom 14. April 1994 (aufgrund § 13 Abs 2 bis 4 GelverkG 1996), LGBl. Nr. 56/1994, zuletzt geändert durch LGBl. Nr. 13/2023, Gesetzesnummer 10000848. Fassung: RIS, Landesrecht Salzburg, Stand 27. Dezember 2026, CC BY 4.0. Die Betriebsordnung 1994 (BGBl. Nr. 951/1993) gilt für das Taxi-Gewerbe nur mit den Anforderungen an die Lenker (§ 1 Abs 1); Fahrzeug und Betrieb regelt das Land. Dokumentnummern: § 8 `LSB40021111`, § 15 `LSB40027035`, § 16 `LSB12009455`, § 21 `LSB40027038`, § 24 `LSB40027040`, § 26 `LSB40027042`, § 27 `LSB40027043`, § 32 `LSB40027044`, § 33 `LSB40027045`, § 34 `LSB40027046`, § 35 `LSB40027047`, § 37 `LSB40027049`, § 43 `LSB40009839`.
 
 Zitate (wörtlich):
 * **§ 15 Abs 1:** „Anstelle zweier Türen genügt eine Schiebetüre an der rechten Fahrzeugseite.“ Der Satz davor verlangt „mindestens vier Türen“.
@@ -13,6 +13,7 @@ Zitate (wörtlich):
 * **§ 21 Abs 1:** „Taxifahrzeuge müssen durch ein gut sichtbares gelbschwarzes Dachschild (mind 180 x 100 mm) gekennzeichnet sein“; „Die verpflichtende Kennzeichnung mit einem TAXI-Dachschild gilt nicht für Fahrzeuge, mit denen ausschließlich Fahrten gemäß § 14 Abs 1a oder b GelverkG 1996 angeboten und/oder durchgeführt werden.“
 * **§ 24 Abs 1:** „Taxifahrzeuge sind mit einem beleuchtbaren und nach den Bestimmungen des Maß- und Eichgesetzes geeichten Fahrpreisanzeiger auszustatten, wenn für die Gemeinde des Standorts der Taxikonzession ein verbindlicher Taxitarif (§ 14 Abs 1 GelverkG 1996) festgelegt ist“
 * **§ 24 Abs 2:** „Die Anbringung eines Fahrpreisanzeigers in Taxifahrzeugen ist unzulässig, wenn für die Gemeinde des Standorts der Konzession für das Personenbeförderungsgewerbe mit Pkw – Taxi kein verbindlicher Tarif (§ 14 Abs. 1 GelVerkG) festgelegt ist.“
+* **§ 26 Abs 1 lit a:** „Das Auffahren und Bereithalten von Taxifahrzeugen ist zulässig: a) nur innerhalb der Gemeinde des Standortes der Konzession für das Personenbeförderungsgewerbe mit Pkw – Taxi“
 * **§ 26 Abs 2:** „Außerhalb der Standortgemeinde dürfen Fahrgäste nur aufgenommen werden, wenn der Fahrtauftrag innerhalb der Standortgemeinde entgegengenommen wurde.“
 * **§ 27:** „Für das Personenbeförderungsgewerbe mit Pkw – Taxi besteht Beförderungspflicht a) innerhalb des Gebiets der Standortgemeinde und b) innerhalb des Tarifgebiets, für das durch Verordnung verbindliche Tarife festgelegt sind, wenn nicht ein Ausschließungsgrund nach den §§ 7, 8 Abs. 1 und 2, 9 oder 28 vorliegt.“
 * **§ 34 Abs 1:** „In Gemeinden, in denen Standplätze für das Personenbeförderungsgewerbe mit Pkw – Taxi festgelegt sind (§ 96 Abs. 4 StVO 1960) dürfen Taxifahrzeuge nur auf diesen Plätzen auffahren“
@@ -39,6 +40,7 @@ Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Fo
 
 * **Eine Übertretung, die zum Ausschluss geführt hat, ist keine Übertretung nach § 43 Abs 1 (`ausschluss_keine_uebertretung`):** § 43 Abs 2 nimmt die Bestimmungen aus, deren Verletzung zum Ausschluss von der Beförderung geführt hat. Die Funktion bildet nur diesen Satz ab, nicht die Strafbemessung.
 * **Ohne verbindlichen Tarif am Standort darf kein Fahrpreisanzeiger eingebaut sein (`fahrpreisanzeiger_schweigt`):** Für Gemeinden ohne verbindlichen Tarif verbietet § 24 Abs 2 den Einbau, mit verbindlichem Tarif verlangt Abs 1 ihn. Liegt bei verbindlichem Tarif eine Ausnahme nach § 14 Abs 1a oder 1b GelverkG vor, sagt die Verordnung nichts (`none`).
+* **Aufgefahren wird nur in der Standortgemeinde (`auffahren_sbg_standort`):** § 26 Abs 1 lit a beschränkt Auffahren und Bereithalten auf die Gemeinde des Standorts. Nach unserer Lesart gilt das auch bei Großveranstaltungen, an Flughäfen und Bahnhöfen.
 * **Maßgeblich sind allein die Maße des Typenscheins (`masse_grenze`):** Nach § 15 Abs 3 genügen 4200 mm Länge, 4199 mm nicht.
 
 **Lesarten (Annahmen):** (1) Die Schiebetür des § 15 Abs 1 zählt als zwei Türen, wie in Oberösterreich und Niederösterreich. (2) „Taxi ... auf diesen Plätzen“ bezieht die Standplatzpflicht nur auf Gemeinden mit festgelegten Standplätzen; wo keine festgelegt sind, schweigt § 34 (`none`). (3) Die drei Fälle des § 35 Abs 1 (nicht erkennbar, besetzt oder bestellt, außer Dienst) sind hinreichende Gründe, keine ausschließlichen.
@@ -96,13 +98,16 @@ theorem sitzabstand_grenze :
 
 /-! ## Dachschild (§ 21 Abs 1) -/
 
-/-- § 21 Abs 1: gelbschwarzes Dachschild mindestens 180 x 100 mm; nicht verpflichtend für Fahrzeuge, die ausschließlich Fahrten nach § 14 Abs 1a oder 1b GelverkG anbieten oder durchführen (Eingabe `ausgenommen`). -/
-def dachschildSbg (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
-  ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
+/-- § 21 Abs 1: Ein Dachschild unter 180 x 100 mm genügt nicht (`some false`). Die Maße sind nur eine Voraussetzung (auch
+gelbschwarz und vorne und hinten nur die Aufschrift „TAXI“, Abs 2 Beleuchtung); deshalb ergibt ein großes Schild `none`. Nicht
+verpflichtend für Fahrzeuge, die ausschließlich Fahrten nach § 14 Abs 1a oder 1b GelverkG anbieten oder durchführen (Eingabe
+`ausgenommen`, `some true`). -/
+def dachschildSbg (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Option Bool :=
+  if ausgenommen then some true else if 180 ≤ breiteMm && 100 ≤ hoeheMm then none else some false
 
 theorem dachschild_sbg_grenze :
-    dachschildSbg false 180 100 = true ∧ dachschildSbg false 180 99 = false ∧
-      dachschildSbg true 0 0 = true := by
+    dachschildSbg false 180 100 = none ∧ dachschildSbg false 180 99 = some false ∧
+      dachschildSbg false 179 100 = some false ∧ dachschildSbg true 0 0 = some true := by
   decide
 
 /-! ## Fahrpreisanzeiger (§ 24 Abs 1 und 2) -/
@@ -161,12 +166,14 @@ theorem auftrag_sbg :
 
 /-! ## Ausschluss und Strafbarkeit (§ 43 Abs 2) -/
 
-/-- § 43 Abs 2: eine Übertretung, die zu einem Ausschluss von der Beförderung geführt hat, gilt nicht als Übertretung im Sinne des Abs 1. `true` heißt nur, dass Abs 2 sie nicht ausnimmt; ob sie nach Abs 1 strafbar ist, prüft die Funktion nicht. -/
-def strafbarSbg (ausschlussVonBefoerderung uebertretung : Bool) : Bool :=
-  uebertretung && !ausschlussVonBefoerderung
+/-- § 43 Abs 2: eine Übertretung, die zu einem Ausschluss von der Beförderung geführt hat, gilt nicht als Übertretung im Sinne des
+Abs 1 (`some false`, ebenso ohne Übertretung). Sonst `none`: Ob die Übertretung nach Abs 1 in Verbindung mit dem GelverkG strafbar
+ist, prüft die Funktion nicht. -/
+def strafbarSbg (ausschlussVonBefoerderung uebertretung : Bool) : Option Bool :=
+  if uebertretung && !ausschlussVonBefoerderung then none else some false
 
 theorem ausschluss_keine_uebertretung :
-    strafbarSbg true true = false ∧ strafbarSbg false true = true := by
+    strafbarSbg true true = some false ∧ strafbarSbg false true = none ∧ strafbarSbg false false = some false := by
   decide
 
 /-! ## Standplatz und Halten (§ 26 Abs 2, § 34 Abs 1, § 35, § 37 Abs 1) -/
@@ -180,21 +187,28 @@ theorem aufnahme_ausserhalb :
       aufnahmeAusserhalbStandortZulaessig true = none := by
   decide
 
-/-- § 34 Abs 1 bis 3, wo Standplätze festgelegt sind: außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei Großveranstaltungen (Abs 2) und auf nicht öffentlichen Vorfahrten an Flughäfen und Bahnhöfen mit Erlaubnis des Berechtigten (Abs 3), dort `some true`. Abs 3 gilt für Flächen ohne öffentlichen Verkehr und wird deshalb unabhängig von festgelegten Standplätzen und Anordnungen beantwortet (Lesart). Sonst entscheidet die Funktion auf dem Standplatz selbst, ohne festgelegte Standplätze oder bei besonderen straßenpolizeilichen Anordnungen (Abs 1) nichts (`none`), auch bei Großveranstaltungen. -/
-def auffahrenSbg (standplatzFestgelegt besondereAnordnung grossveranstaltung flughafenBahnhofMitErlaubnis aufStandplatz : Bool) :
-    Option Bool :=
-  if flughafenBahnhofMitErlaubnis then some true
+/-- § 26 Abs 1 lit a und § 34 Abs 1 bis 3: Außerhalb der Gemeinde des Standorts der Konzession ist das Auffahren nicht zulässig (`some false`), auch bei Großveranstaltungen und auf Vorfahrten (Lesart: § 34 Abs 2 und 3 sagen nichts Gegenteiliges). In der Standortgemeinde, wo Standplätze festgelegt sind: außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei Großveranstaltungen (Abs 2) und auf nicht öffentlichen Vorfahrten an Flughäfen und Bahnhöfen mit Erlaubnis des Berechtigten (Abs 3), dort `some true`. Abs 3 gilt für Flächen ohne öffentlichen Verkehr und wird deshalb unabhängig von festgelegten Standplätzen und Anordnungen beantwortet (Lesart). Sonst entscheidet die Funktion auf dem Standplatz selbst, ohne festgelegte Standplätze oder bei besonderen straßenpolizeilichen Anordnungen (Abs 1) nichts (`none`), auch bei Großveranstaltungen. -/
+def auffahrenSbg (inStandortgemeinde standplatzFestgelegt besondereAnordnung grossveranstaltung flughafenBahnhofMitErlaubnis
+    aufStandplatz : Bool) : Option Bool :=
+  if !inStandortgemeinde then some false
+  else if flughafenBahnhofMitErlaubnis then some true
   else if !standplatzFestgelegt || besondereAnordnung || aufStandplatz then none
   else some grossveranstaltung
 
 theorem auffahren_sbg_schweigt :
-    auffahrenSbg false false false false false = none ∧ auffahrenSbg true false false false false = some false ∧
-      auffahrenSbg true false true false false = some true ∧ auffahrenSbg true false false true false = some true ∧
-      auffahrenSbg true true false false false = none ∧ auffahrenSbg true true true false false = none ∧
-      auffahrenSbg false true false true false = some true := by
+    auffahrenSbg true false false false false false = none ∧ auffahrenSbg true true false false false false = some false ∧
+      auffahrenSbg true true false true false false = some true ∧ auffahrenSbg true true false false true false = some true ∧
+      auffahrenSbg true true true false false false = none ∧ auffahrenSbg true true true true false false = none ∧
+      auffahrenSbg true false true false true false = some true := by
   decide
 
-/-- § 35 Abs 1: Halten oder Parken außerhalb der Standplätze ist gestattet, wenn das Fahrzeug nicht als Taxi erkennbar, als besetzt oder bestellt oder als außer Dienst gekennzeichnet ist. Der Satz nennt hinreichende Fälle; sonst schweigt er (`none`). -/
+/-- Außerhalb der Standortgemeinde auch bei Großveranstaltungen und mit Erlaubnis am Flughafen nicht (§ 26 Abs 1 lit a). -/
+theorem auffahren_sbg_standort :
+    auffahrenSbg false true false true false false = some false ∧ auffahrenSbg false true false false true false = some false ∧
+      auffahrenSbg false false false false false false = some false := by
+  decide
+
+/-- § 35 Abs 1: Halten oder Parken außerhalb der Standplätze ist gestattet, wenn das Fahrzeug nicht als Taxi erkennbar, als besetzt oder bestellt oder als außer Dienst gekennzeichnet ist. Der Satz nennt hinreichende Fälle; sonst schweigt er (`none`). `some true` heißt nur: nach § 35 Abs 1 erlaubt. Die straßenpolizeilichen Vorschriften (etwa Halte- und Parkverbote der StVO) und § 34 Abs 2 bleiben unberührt. -/
 def haltenSbg (nichtErkennbar besetztOderBestellt ausserDienst : Bool) : Option Bool :=
   if nichtErkennbar || besetztOderBestellt || ausserDienst then some true else none
 

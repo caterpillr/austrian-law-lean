@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Oberösterreichische Taxi-Betriebsordnung: Fahrzeug, Wechselgeld, Dachschild, Standplatz und Beförderungspflicht (§§ 6, 11, 13, 15, 17, 21, 27)
 
-**Landesrecht (Oberösterreich).** Verordnung des Landeshauptmanns von Oberösterreich betreffend die Betriebsordnung für das Personenbeförderungsgewerbe mit PKW (Taxi) in Oberösterreich (Oö. Taxi-Betriebsordnung), LGBl. Nr. 47/2021, zuletzt geändert durch LGBl. Nr. 111/2023, Gesetzesnummer 20001151. Fassung: RIS, Landesrecht Oberösterreich, Stand 27. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 `LOO40022219`, § 11 `LOO40022224`, § 13 `LOO40022226`, § 15 `LOO40022228`, § 17 `LOO40022230`, § 21 `LOO40022234`, § 27 `LOO40022240`.
+**Landesrecht (Oberösterreich).** Verordnung des Landeshauptmanns von Oberösterreich betreffend die Betriebsordnung für das Personenbeförderungsgewerbe mit PKW (Taxi) in Oberösterreich (Oö. Taxi-Betriebsordnung), LGBl. Nr. 47/2021, zuletzt geändert durch LGBl. Nr. 111/2023, Gesetzesnummer 20001151. Fassung: RIS, Landesrecht Oberösterreich, Stand 27. Dezember 2026, CC BY 4.0. Die Betriebsordnung 1994 (BGBl. Nr. 951/1993) gilt für das Taxi-Gewerbe nur mit den Anforderungen an die Lenker (§ 1 Abs 1); Fahrzeug und Betrieb regelt das Land. Dokumentnummern: § 6 `LOO40022219`, § 11 `LOO40022224`, § 13 `LOO40022226`, § 15 `LOO40022228`, § 17 `LOO40022230`, § 21 `LOO40022234`, § 27 `LOO40022240`.
 
 Zitate (wörtlich):
 * **§ 6 Abs 1:** „Das Kraftfahrzeug muss mindestens vier Türen haben und muss dem Fahrgast einen bequemen Ein- und Ausstieg ermöglichen. Eine Schiebetüre darf anstelle zweier Türen angebracht werden.“
@@ -30,6 +30,7 @@ Abgefragt: Rechtssätze von Vwgh, Vfgh und Lvwg zu „Taxi-Betriebsordnung“ (N
 
 Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
 
+* **Die vier Wochen gelten nur für ein Ersatzfahrzeug, das nicht auf den Betrieb zugelassen ist (`ersatz_eigene_zulassung`):** § 27 Abs 1 nennt Fahrzeuge, deren Zulassung nicht auf den Gewerbetreibenden lautet oder nicht für seinen Betrieb erfolgte; für ein eigenes, für den Betrieb zugelassenes Fahrzeug sagt die Vorschrift nichts.
 * **Bei den vier Wochen ist der 29. Kalendertag offen (`ersatz_oo_grenze`):** Bis zum 28. Kalendertag (Tag der Inbetriebnahme als Tag 1) ist die Frist eingehalten, ab dem 30. überschritten; für den 29. führen die beiden Zählweisen auseinander.
 * **Eine Schiebetür zählt in der Mindestzahl als zwei Türen (`tueren_schiebe_zaehlt`):** Drei Drehtüren und eine Schiebetür genügen, zwei Drehtüren und eine Schiebetür genügen ebenfalls, eine Drehtür und eine Schiebetür nicht.
 * **Die Taxameterpflicht hängt in Oberösterreich an der Einwohnerzahl, nicht nur am Tarif (`fahrpreisanzeiger_grenze`):** Eine Gemeinde mit genau 100 000 Einwohnern und ohne verbindlichen Tarif fällt nicht unter die Pflicht, eine mit 100 001 schon.
@@ -38,7 +39,7 @@ Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Fo
 
 ## Nicht modelliert
 
-§ 1 (Geltungsbereich; Abs 2 nimmt lange Fahrten mit Repräsentationsfahrzeugen für besondere Ereignisse ganz aus, auch von §§ 6 und 15), § 2 (Sauberkeit und Schäden, allgemein), § 3 (Kilometerzähler, Klimaanlage), § 4 (Rauchverbot), § 5 (besondere Überprüfung durch Stelle nach § 57a KFG), § 7 (Ausnahme durch den Landeshauptmann von § 6), § 8 (Euro 6), § 31 (Übergangsregeln, darunter Ausnahmen von § 6), § 9 (Videoüberwachung), § 10 (Name, Standort, Kennzeichen, Tarifauszug), § 12 bis 14 (Abdruck der Verordnung, Verhalten nach § 13 Abs 1 bis 3, Fundgegenstände), § 16 (Taxilenkerausweis), § 18 bis 19 (Kürzester Weg, Fahrpreisanzeiger im Einzelnen), § 20 Abs 2 (Großveranstaltungen), § 22 bis 26 (Fahrgastpflichten, Ausschluss im Einzelnen, Gepäck und Tiere, Assistenzhunde), § 28 (Schülertransporte), § 30 (Strafen nach GelverkG), Anlage 1 (Muster).
+§ 1 (Geltungsbereich; Abs 2 nimmt lange Fahrten mit Repräsentationsfahrzeugen für besondere Ereignisse ganz aus, auch von §§ 6 und 15), § 2 (Sauberkeit und Schäden, allgemein), § 3 (Kilometerzähler, Klimaanlage), § 4 (Rauchverbot), § 5 (besondere Überprüfung durch Stelle nach § 57a KFG), § 7 (Ausnahme durch den Landeshauptmann von § 6), § 8 (Euro 6), § 31 (Übergangsregeln, darunter Ausnahmen von § 6), § 9 (Videoüberwachung), § 10 (Name, Standort, Kennzeichen, Tarifauszug), § 12 bis 14 (Abdruck der Verordnung, Verhalten nach § 13 Abs 1 bis 3, Fundgegenstände), § 16 (Taxilenkerausweis), § 18 bis 19 (Kürzester Weg, Fahrpreisanzeiger im Einzelnen), § 20 (Auffahren auf Standplätzen, Großveranstaltungen), § 22 (Umherfahren), § 23 (Standplatzordnung; Abs 2 verbietet Standplätze außerhalb der Standortgemeinde), § 24 bis 26 (Ausschluss, Gepäck und Tiere, Assistenzhunde), § 28 (Schülertransporte), § 30 (Strafen nach GelverkG), Anlage 1 (Muster).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,13 +111,15 @@ theorem fahrpreisanzeiger_tarif :
 
 /-! ## Dachschild (§ 15 Abs 1 und 2) -/
 
-/-- § 15 Abs 1: Dachschild mindestens 18 x 10 cm (180 x 100 mm). Abs 2 nimmt die Fahrten nach § 14 Abs 1a Z 1 bis 4 und 6 bis 8 GelverkG aus (Eingabe `ausgenommen`). -/
-def dachschildErfuellt (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
-  ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
+/-- § 15 Abs 1 und 2: Ein Dachschild unter 180 x 100 mm (mindestens 18 x 10 cm) genügt nicht (`some false`). Die Maße sind nur eine
+Voraussetzung (auch Aufschrift „TAXI“, Beleuchtung innen, kein Lauftext); deshalb ergibt ein großes Schild `none`. Abs 2 nimmt die
+Fahrten nach § 14 Abs 1a Z 1 bis 4 und 6 bis 8 GelverkG aus (Eingabe `ausgenommen`, `some true`). -/
+def dachschildErfuellt (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Option Bool :=
+  if ausgenommen then some true else if 180 ≤ breiteMm && 100 ≤ hoeheMm then none else some false
 
 theorem dachschild_grenze_ooe :
-    dachschildErfuellt false 180 100 = true ∧ dachschildErfuellt false 179 100 = false ∧
-      dachschildErfuellt false 180 99 = false ∧ dachschildErfuellt true 0 0 = true := by
+    dachschildErfuellt false 180 100 = none ∧ dachschildErfuellt false 179 100 = some false ∧
+      dachschildErfuellt false 180 99 = some false ∧ dachschildErfuellt true 0 0 = some true := by
   decide
 
 /-! ## Beförderungspflicht (§ 17 Abs 1 und 2) -/
@@ -163,20 +166,21 @@ theorem wechselgeld_100_euro :
 
 /-! ## Außer Fahrdienst und Halten (§ 21) -/
 
-/-- § 21 Abs 2 Satz 2: außer Fahrdienst gilt ein Fahrzeug, dessen Lenker mehr als 15 Minuten abwesend ist. Die Umkehrung sagt der Satz nicht; ein kürzerer Zeitraum macht das Fahrzeug nicht zwingend zu einem im Fahrdienst befindlichen. -/
-def ausserFahrdienst (abwesendMinuten : Nat) : Bool :=
-  15 < abwesendMinuten
+/-- § 21 Abs 2 Satz 2: Als außer Fahrdienst gilt ein Fahrzeug, dessen Lenker mehr als 15 Minuten abwesend ist (`some true`). Die
+Umkehrung sagt der Satz nicht: bei kürzerer Abwesenheit `none`. -/
+def ausserFahrdienst (abwesendMinuten : Nat) : Option Bool :=
+  if 15 < abwesendMinuten then some true else none
 
 /-- § 21 Abs 2 Satz 1: ein außer Fahrdienst befindliches Fahrzeug darf auf Taxistandplätzen nicht abgestellt werden (`some true`: das Verbot greift). Das Verbot folgt nur aus `ausserFahrdienst`; bei kürzerer Abwesenheit schweigt der Satz (`none`). -/
 def aufStandplatzAbstellenVerboten (abwesendMinuten : Nat) : Option Bool :=
-  if ausserFahrdienst abwesendMinuten then some true else none
+  if ausserFahrdienst abwesendMinuten == some true then some true else none
 
 theorem ausser_fahrdienst_grenze :
-    ausserFahrdienst 15 = false ∧ ausserFahrdienst 16 = true ∧
+    ausserFahrdienst 15 = none ∧ ausserFahrdienst 16 = some true ∧
       aufStandplatzAbstellenVerboten 15 = none ∧ aufStandplatzAbstellenVerboten 16 = some true := by
   decide
 
-/-- § 21 Abs 1 Satz 1: Parken oder Aufstellen eines im Fahrdienst befindlichen Fahrzeugs außerhalb der Taxistandplätze ist in Standortgemeinden mit Taxistandplätzen gestattet, wenn es als besetzt oder bestellt gekennzeichnet ist. Der Satz nennt nur einen hinreichenden Fall; sonst schweigt er (`none`, nicht „nein“). -/
+/-- § 21 Abs 1 Satz 1: Parken oder Aufstellen eines im Fahrdienst befindlichen Fahrzeugs außerhalb der Taxistandplätze ist in Standortgemeinden mit Taxistandplätzen gestattet, wenn es als besetzt oder bestellt gekennzeichnet ist. Der Satz nennt nur einen hinreichenden Fall; sonst schweigt er (`none`, nicht „nein“). `some true` heißt nur: nach § 21 Abs 1 erlaubt. Die straßenpolizeilichen Vorschriften (etwa Halte- und Parkverbote der StVO) und § 20 Abs 2 bleiben unberührt. -/
 def parkenGestattetAbs1 (imFahrdienst standortMitStandplaetzen besetztOderBestellt : Bool) : Option Bool :=
   if imFahrdienst && standortMitStandplaetzen && besetztOderBestellt then some true else none
 
@@ -189,13 +193,23 @@ theorem parken_schweigt_nicht_nein :
 
 /-! ## Ersatzfahrzeug (§ 27 Abs 1) -/
 
-/-- § 27 Abs 1, nur die Frist: ein Ersatzfahrzeug längstens vier Wochen, gerechnet ab der erstmaligen Inbetriebnahme. `kalendertag` zählt ab dem Tag der Inbetriebnahme als Tag 1: bis 28 eingehalten, 29 offen (Lesart 1), ab 30 überschritten; 0 liegt vor der Inbetriebnahme (`none`). Die weiteren Bedingungen („nur unter Einhaltung“ der Abs 2 bis 4) prüft die Funktion nicht. -/
-def ersatzfahrzeugInFrist (kalendertag : Nat) : Option Bool :=
-  if kalendertag == 0 || kalendertag == 29 then none else some (kalendertag ≤ 28)
+/-- § 27 Abs 1, nur die Frist: Ein Ersatzfahrzeug, dessen Zulassung nicht auf den Gewerbetreibenden lautet oder nicht für seinen
+Betrieb erfolgte (`fremdzulassung`), längstens vier Wochen, gerechnet ab der erstmaligen Inbetriebnahme. `kalendertag` zählt ab dem
+Tag der Inbetriebnahme als Tag 1: bis 28 eingehalten, 29 offen (Lesart 1), ab 30 überschritten; 0 liegt vor der Inbetriebnahme
+(`none`). Ohne Fremdzulassung sagt Abs 1 nichts (`none`). Die weiteren Bedingungen („nur unter Einhaltung“ der Abs 2 bis 4) prüft die
+Funktion nicht. -/
+def ersatzfahrzeugInFrist (fremdzulassung : Bool) (kalendertag : Nat) : Option Bool :=
+  if !fremdzulassung || kalendertag == 0 || kalendertag == 29 then none else some (kalendertag ≤ 28)
 
 theorem ersatz_oo_grenze :
-    ersatzfahrzeugInFrist 28 = some true ∧ ersatzfahrzeugInFrist 29 = none ∧
-      ersatzfahrzeugInFrist 30 = some false ∧ ersatzfahrzeugInFrist 0 = none := by
+    ersatzfahrzeugInFrist true 28 = some true ∧ ersatzfahrzeugInFrist true 29 = none ∧
+      ersatzfahrzeugInFrist true 30 = some false ∧ ersatzfahrzeugInFrist true 0 = none := by
+  decide
+
+/-- Beispiel: Am 31. Tag ist das gemietete Ersatzfahrzeug zu spät, für das eigene, für den Betrieb zugelassene nennt § 27 Abs 1 keine
+Grenze. -/
+theorem ersatz_eigene_zulassung :
+    ersatzfahrzeugInFrist true 31 = some false ∧ ersatzfahrzeugInFrist false 31 = none := by
   decide
 
 end AustrianLawLean.TaxiOOe.Betrieb

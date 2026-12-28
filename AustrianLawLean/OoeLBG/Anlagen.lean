@@ -52,7 +52,7 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 * Was ein dauernder und pietätvoller Betrieb ist: Wertungen.
 -/
 
--- Modultabelle: §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage`
+-- Modultabelle: §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `ooe_fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage`
 
 namespace AustrianLawLean.OoeLBG.Anlagen
 
@@ -63,9 +63,6 @@ open AustrianLawLean.OoeLBG.Grab (ab inKraft)
 
 /-- Inkrafttreten der Fassung der §§ 30, 34 und 36. -/
 def inKraft30 : Datum := ⟨2010, 5, 1⟩
-
-/-- Inkrafttreten der Fassung des § 35. -/
-def inKraft35 : Datum := ⟨2002, 8, 1⟩
 
 /-- Die Bestattungsanlagen (§ 30 Abs 1). -/
 inductive Anlage where
@@ -142,7 +139,7 @@ def aufzeichnungAufbewahrenGenuegt (stichtag : Datum) (jahre : Nat) : Option Boo
   ab inKraft stichtag (decide (5 ≤ jahre))
 
 /-- § 31 Abs 6: Gilt die Weiterführung nach Eigentumsübergang als genehmigt? `anzeige`: Tag der Anzeige; `untersagt`: Tag
-eines anderslautenden Bescheids, `none` wenn keiner erging; `heute`: Tag der Frage. Liegt `heute` vor der Anzeige, ist die
+der Erlassung eines anderslautenden Bescheids, `none` wenn keiner erging; `heute`: Tag der Frage. Liegt `heute` vor der Anzeige, ist die
 Eingabe widersprüchlich (`offen`). -/
 def weiterfuehrungGenehmigt (anzeige heute : Datum) (untersagt : Option Datum) : Option Wertung :=
   ab inKraft anzeige <|
@@ -191,7 +188,8 @@ inductive Unterlage where
   | uebersichtsplan
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1 und § 35; § 38: sinngemäß auch für andere bewilligungsbedürftige Anlagen. -/
+/-- § 34 Abs 1 und § 35; § 38: sinngemäß auch für andere bewilligungsbedürftige Anlagen. Vor dem 1. Mai 2010 `none`, weil die
+frühere Fassung des § 34 nicht geprüft ist, obwohl § 35 schon seit 1. August 2002 in dieser Fassung gilt. -/
 def unterlagen (stichtag : Datum) : Option (List Unterlage) :=
   ab inKraft30 stichtag [.friedhofsordnung, .graeberbuch, .uebersichtsplan]
 
@@ -213,7 +211,7 @@ def sperre (stichtag : Datum) (voraussetzungenFallenWeg angehoert : Bool) : Opti
 
 /-- § 31 Abs 6: Ohne Bescheid ist am rechnerischen Ende der drei Monate noch nichts fingiert; am nächsten Werktag `offen`,
 danach genehmigt. Anzeige am 30. September 2026: drei Monate später ist Mittwoch, der 30. Dezember 2026. -/
-theorem fiktion_drei_monate :
+theorem ooe_fiktion_drei_monate :
     weiterfuehrungGenehmigt ⟨2026, 9, 30⟩ ⟨2026, 12, 30⟩ none = some .nein ∧
     weiterfuehrungGenehmigt ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ none = some .ja ∧
     weiterfuehrungGenehmigt ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ (some ⟨2026, 12, 30⟩) = some .nein ∧

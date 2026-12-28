@@ -79,7 +79,7 @@ def anatomieUnzulaessig (stichtag : Datum) (schriftlichAusgeschlossen obduktionV
 inductive Rueckgriff where
   /-- Kein Rückgriff nach diesem Absatz. -/
   | keiner
-  /-- Aufforderung; bei Nichtzahlung Vorschreibung mit Bescheid. -/
+  /-- Aufforderung; bei Nichtzahlung können die Kosten mit Bescheid vorgeschrieben werden. -/
   | aufforderung
   | bescheid
   deriving DecidableEq, Repr
@@ -153,7 +153,7 @@ theorem bewilligung_ohne_bedenken (stichtag : Datum) (h : Datum.le inKraft stich
 example : spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .ja .offen = some .offen :=
   (bewilligung_ohne_bedenken _ (by decide) _).2
 
-theorem bewilligung_faelle :
+theorem ooe_bewilligung_faelle :
     spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .nein .ja = some .offen ∧
     spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .nein .offen = some .offen ∧
     spaeteBestattungZuBewilligen ⟨2024, 4, 18⟩ .nein .nein = none := by decide

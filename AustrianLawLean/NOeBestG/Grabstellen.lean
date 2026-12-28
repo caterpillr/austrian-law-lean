@@ -21,6 +21,10 @@ benützungsberechtigte Person zu entfernen, sofern nicht eine nachweisliche Eige
 benützungsberechtigte Person dieser Grabstelle erfolgt. Andernfalls geht das Eigentum auf die Gemeinde über“. Abs 5: Nach
 Ablauf kann die Gemeinde Leichenreste und Urnen in einer gemeindeeigenen Grabstelle beisetzen.
 
+**§ 31 Abs 1:** „Die beabsichtigte Bestattung von Leichen und Urnen auf Friedhöfen ist der Gemeinde von der
+benützungsberechtigten Person der Grabstelle anzuzeigen. Bei Tod der benützungsberechtigten Person ist die Anzeige von den nahen
+Angehörigen (§ 11 Abs. 3) zu erstatten.“
+
 **§ 31 Abs 2:** „Die Bestattung einer Leiche in einer Grabstelle ist nur bis zur Höchstbelagszahl zulässig, soferne nicht eine
 Zusammenlegung von Leichenresten möglich ist (§ 27 Abs. 4).“ Abs 3: „Ist eine Bestattung nach Abs. 2 nicht möglich, hat die
 Gemeinde der anzeigenden Person eine freie Grabstelle anzubieten.“
@@ -67,7 +71,8 @@ ergab die Suche (27. Dezember 2026) keine Entscheidung.
 ## Nicht modelliert
 
 * § 26 Abs 1 bis 3 (Grabarten, Inhalt des Ansuchens und des Bescheids).
-* § 31 Abs 1 (Anzeige der Bestattung und wer sie erstattet); die Strafe steht in `NOeBestG.Strafen`.
+* § 31 Abs 1: modelliert ist nur, wer anzeigt (`bestattungAnzeigenVon`); welcher nahe Angehörige das bei mehreren tut, sagt der
+  Absatz nicht. Die Strafe steht in `NOeBestG.Strafen`.
 * § 32 Abs 1 (Beilagen), Abs 3 (Gestattung vor Fristablauf), Abs 4 (Pflanzen und Bäume).
 * § 33 Abs 1 (Höchstfrist: `NOeBestG.Grab.instandsetzungsfristZulaessig`), Abs 2 (Sofortmaßnahmen) und Abs 5 (Mahnung:
   `NOeBestG.Grab.entzugMitEndeVon`).
@@ -153,6 +158,17 @@ def umbettungZulaessig (kundmachung tag : Datum) : Option Wertung :=
      | r => if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen else Wertung.nicht r)
 
 /-! ## Bestattung in der Grabstelle (§ 31) -/
+
+/-- Wer die beabsichtigte Bestattung bei der Gemeinde anzeigt (§ 31 Abs 1). -/
+inductive BestattungsAnzeiger where
+  | benuetzungsberechtigte
+  /-- Nahe Angehörige (§ 11 Abs 3). -/
+  | naheAngehoerige
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1: Wer zeigt die beabsichtigte Bestattung von Leichen und Urnen auf einem Friedhof der Gemeinde an? -/
+def bestattungAnzeigenVon (stichtag : Datum) (berechtigteVerstorben : Bool) : Option BestattungsAnzeiger :=
+  seit fassung2015 stichtag (if berechtigteVerstorben then .naheAngehoerige else .benuetzungsberechtigte)
 
 /-- Ergebnis für eine weitere Leiche in der Grabstelle. -/
 inductive Belegung where
@@ -245,7 +261,7 @@ theorem denkmal_grenze :
     umbettungZulaessig ⟨2026, 4, 15⟩ ⟨2026, 8, 17⟩ = some .offen := by decide +kernel
 
 /-- § 26: Sperre nur mit Beschluss, Kundmachung und Belagsgrund; bestimmter Friedhof nur bei mehreren Friedhöfen. -/
-theorem zuweisung_faelle :
+theorem noe_zuweisung_faelle :
     ablehnbar ⟨2026, 3, 1⟩ ⟨false, false, false, false⟩ true true true = some true ∧
     ablehnbar ⟨2026, 3, 1⟩ ⟨false, false, false, false⟩ false true true = some false ∧
     ablehnbar ⟨2026, 3, 1⟩ ⟨false, false, false, false⟩ true false true = some false ∧
@@ -259,6 +275,12 @@ theorem zuweisung_faelle :
     friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false true false = some true ∧
     friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false true true = some false ∧
     friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false false false = some false := by decide
+
+/-- § 31 Abs 1: die benützungsberechtigte Person, nach ihrem Tod die nahen Angehörigen. -/
+theorem noe_bestattungsanzeige_faelle :
+    bestattungAnzeigenVon ⟨2026, 3, 1⟩ false = some .benuetzungsberechtigte ∧
+    bestattungAnzeigenVon ⟨2026, 3, 1⟩ true = some .naheAngehoerige ∧
+    bestattungAnzeigenVon ⟨2014, 12, 31⟩ false = none := by decide
 
 /-- § 31: Höchstbelag, Zusammenlegung, freie Grabstelle. -/
 theorem belegung_faelle :

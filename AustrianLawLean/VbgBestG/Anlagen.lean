@@ -1,4 +1,5 @@
 import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Vorarlberger Bestattungsgesetz: Bestattungsanlagen, private Urnenstätten, Notstand, Enteignung
@@ -50,12 +51,16 @@ der auslösenden Handlung maßgebend.
 
 ## Lesarten
 
-* **Fristen nach Jahren (§ 4 Abs 5, § 36 Abs 1, § 57 Abs 1):** Ob das Ende auf den nächsten Werktag rückt, sagt das Gesetz
-  nicht; dazwischen ist das Ergebnis `offen`. Berührt die Antragsfrist des § 4 Abs 5 die Zeit vom 22. März bis 30. April 2020
-  (Unterbrechung nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz), kann sie höchstens länger sein: nach dem
-  gewöhnlichen Ende und bis zum Ende einer am 30. April 2020 neu begonnenen Frist ist das Ergebnis `offen`.
+* **§ 4 Abs 5:** Beide Fristen rechnen mit `Grundlagen.GrundverkehrFrist`: ein Ende am freien Tag nach § 33 Abs 2 AVG oder
+  Art 5 EuFrÜb (das Gesetz schweigt dazu), Frühjahr 2020 nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz. Satz 1 als
+  verfahrenseinleitender Antrag (die Zeit vom 22. März bis 30. April 2020 wird nicht eingerechnet), Satz 2 nach Geltendmachung
+  als Frist in einem anhängigen Verfahren (dort auch Neubeginn ab 1. Mai 2020). Welche der beiden Regeln des Gesetzes trifft,
+  entscheidet das Modell nicht: bis zum späteren Ende `offen`.
+* **Fristen nach Jahren (§ 36 Abs 1, § 57 Abs 1):** Ob das Ende auf den nächsten Werktag rückt, sagt das Gesetz nicht;
+  dazwischen ist das Ergebnis `offen`.
 * **‚Mindestens … vorher anzeigen‘:** `BgldLBG.Grab.mindestensMonateVor`.
-* **§ 34 Abs 2 und § 37 Abs 1:** notwendige Bedingungen: fehlt sie, darf nicht beschlossen oder enteignet werden.
+* **§ 34 Abs 2 und § 37 Abs 1:** notwendige Bedingungen: fehlt eine, darf nicht beschlossen oder enteignet werden (`nein`);
+  sind sie erfüllt, bleibt es `offen` (§ 37 Abs 1: „kann“, Ermessen).
 * **§ 59 Abs 1:** Die Genehmigung ist zu erteilen, wenn alle Buchstaben a bis f vorliegen; fehlt einer, besteht kein
   Anspruch (`keinAnspruch`). Die Dauer des Verfügungsrechts in ganzen Jahren (lit b: mindestens 30).
 * **§ 36 Abs 1 und § 57 Abs 1:** „in Abständen von höchstens drei Jahren“: die letzte Prüfung plus drei Jahre ist der letzte
@@ -79,7 +84,7 @@ Bestimmungen keine Rechtssätze außer VwGH 4. 2. 2009, 2006/15/0220, zur Gebüh
   eine Anzeige an die Gemeinde; beides ist nicht modelliert.
 -/
 
--- Modultabelle: §§ 4, 28, 29, 30, 32, 34, 36, 37, 52, 53, 54, 56, 57, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen`
+-- Modultabelle: §§ 4, 28, 29, 30, 32, 34, 36, 37, 52, 53, 54, 56, 57, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `vbg_pauschale_grenzen`
 
 namespace AustrianLawLean.VbgBestG.Anlagen
 
@@ -96,26 +101,16 @@ def inKraft2022 : Datum := ⟨2022, 7, 1⟩
 
 /-! ## § 4 Notstand: Entschädigung -/
 
-/-- Unterbrechung von Fristen im Frühjahr 2020 (COVID-19-VwBG). -/
-def beruehrtUnterbrechung (beginn ende : Datum) : Bool :=
-  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
-
-/-- Frist in Jahren. Berührt sie die Unterbrechung 2020, kann sie nur länger sein: Was schon nach dem gewöhnlichen Ende
-rechtzeitig ist, bleibt es; was auch nach einem Neubeginn am 30. April 2020 zu spät wäre, bleibt zu spät; dazwischen
-`offen`. -/
-def fristJahre (n : Nat) (beginn tag : Datum) : Wertung :=
-  let regulaer := Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre n) tag
-  if beruehrtUnterbrechung beginn (beginn.plusJahre n) && regulaer != .ja then
-    if Fristende.rechtzeitigMitOderOhneVerschiebung ((⟨2020, 4, 30⟩ : Datum).plusJahre n) tag = .nein then .nein else .offen
-  else regulaer
-
 /-- § 4 Abs 5 Satz 1: Antrag auf Entschädigung oder Einlösung binnen zwei Jahren nach der tatsächlichen Inanspruchnahme. -/
 def entschaedigungRechtzeitig (inanspruchnahme antrag : Datum) : Option Wertung :=
-  ab inKraft2014 inanspruchnahme (fristJahre 2 inanspruchnahme antrag)
+  ab inKraft2014 inanspruchnahme
+    (GrundverkehrFrist.antragsfrist inanspruchnahme (inanspruchnahme.plusJahre 2) antrag)
 
 /-- § 4 Abs 5 Satz 2: ohne Einigung Antrag an die Bezirkshauptmannschaft binnen eines Jahres nach Geltendmachung. -/
 def bhAntragRechtzeitig (geltendmachung antrag : Datum) : Option Wertung :=
-  ab inKraft2014 geltendmachung (fristJahre 1 geltendmachung antrag)
+  ab inKraft2014 geltendmachung
+    (GrundverkehrFrist.antragsfristAnhaengig geltendmachung (geltendmachung.plusJahre 1)
+      (GrundverkehrFrist.covidNeubeginn.plusJahre 1) antrag)
 
 /-- § 4 Abs 3: Wann die Inanspruchnahme aufzuheben ist. -/
 inductive Aufhebung where
@@ -191,6 +186,20 @@ def aufnahmePflicht (stichtag : Datum) (bestimmt gesetzSteht : Bool) : Option Bo
 def pruefungInDerZeit (letzte tag : Datum) : Option Wertung :=
   ab inKraft2009 letzte (Fristende.rechtzeitigMitOderOhneVerschiebung (letzte.plusJahre 3) tag)
 
+/-- Was geschieht, wenn eine Bestattungsanlage nicht den Vorschriften entspricht. -/
+inductive Abhilfe where
+  | keine
+  /-- § 36 Abs 2: Die Gemeinde hat unverzüglich die nötigen Maßnahmen zu treffen. -/
+  | gemeindeTrifftMassnahmen
+  /-- § 57 Abs 2: Der Bürgermeister trägt sie dem Rechtsträger mit Bescheid auf. -/
+  | bescheidAnRechtstraeger
+  deriving DecidableEq, Repr
+
+/-- § 36 Abs 2 (gemeindliche Anlage) und § 57 Abs 2 (konfessionelle). -/
+def abhilfe (stichtag : Datum) (gemeindlich entspricht : Bool) : Option Abhilfe :=
+  ab (if gemeindlich then inKraft2009 else Grab.inKraft) stichtag
+    (if entspricht then .keine else if gemeindlich then .gemeindeTrifftMassnahmen else .bescheidAnRechtstraeger)
+
 /-- Anzeigen an den Bürgermeister bei konfessionellen Anlagen. -/
 inductive AnzeigeArt where
   /-- § 53 Abs 1: Errichtung. -/
@@ -224,11 +233,13 @@ def zwangsStilllegung (stichtag : Datum) (schwereMaengel : Wertung) (angedrohtMi
 
 /-! ## § 37 Enteignung -/
 
-/-- § 37 Abs 1: Darf enteignet werden? Nur für Errichtung oder Erweiterung, notwendig und bei Bedarf. -/
+/-- § 37 Abs 1: Darf enteignet werden? Die Bezirkshauptmannschaft „kann“ es nur für Errichtung oder Erweiterung, wenn es
+notwendig ist und Bedarf besteht. Fehlt eines, `nein`; sonst `offen` (Ermessen). -/
 def enteignungZulaessig (stichtag : Datum) (antragGemeinde friedhofOderKrematorium : Bool) (notwendig bedarf : Wertung) :
     Option Wertung :=
   ab inKraft2014 stichtag
-    (Wertung.und (Wertung.ofBool (antragGemeinde && friedhofOderKrematorium)) (Wertung.und notwendig bedarf))
+    (Wertung.und .offen
+      (Wertung.und (Wertung.ofBool (antragGemeinde && friedhofOderKrematorium)) (Wertung.und notwendig bedarf)))
 
 /-- § 37 Abs 6 letzter Satz: Kostenersatz des Enteignungsgegners. -/
 inductive Kostenersatz where
@@ -327,14 +338,16 @@ theorem raum_faelle :
     obduktionsraumPflicht ⟨2026, 1, 1⟩ true .offen = some .offen := by decide
 
 /-- Verwendung, Stilllegung, Aufnahme, Enteignung, Zwangsstilllegung, Aufhebung. -/
-theorem anlage_faelle :
+theorem vbg_anlage_faelle :
     verwendungZulaessig ⟨2026, 1, 1⟩ true true true = some .offen ∧ verwendungZulaessig ⟨2026, 1, 1⟩ false true true = some .nein ∧
     verwendungZulaessig ⟨2026, 1, 1⟩ true false true = some .nein ∧ verwendungZulaessig ⟨2026, 1, 1⟩ true true false = some .nein ∧
     stilllegungBeschliessbar ⟨2026, 1, 1⟩ false false = some .nein ∧ stilllegungBeschliessbar ⟨2026, 1, 1⟩ true false = some .offen ∧
     stilllegungBeschliessbar ⟨2026, 1, 1⟩ false true = some .offen ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ true false = some true ∧ aufnahmePflicht ⟨2026, 1, 1⟩ true true = some false ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ false false = some false ∧
-    enteignungZulaessig ⟨2026, 1, 1⟩ true true .ja .ja = some .ja ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ true true .ja .ja = some .offen ∧
+    abhilfe ⟨2026, 1, 1⟩ true false = some .gemeindeTrifftMassnahmen ∧
+    abhilfe ⟨2026, 1, 1⟩ false false = some .bescheidAnRechtstraeger ∧ abhilfe ⟨2026, 1, 1⟩ true true = some .keine ∧
     enteignungZulaessig ⟨2026, 1, 1⟩ true false .ja .ja = some .nein ∧
     enteignungZulaessig ⟨2026, 1, 1⟩ false true .ja .ja = some .nein ∧
     enteignungZulaessig ⟨2026, 1, 1⟩ true true .ja .nein = some .nein ∧
@@ -345,20 +358,27 @@ theorem anlage_faelle :
     aufhebung ⟨2026, 1, 1⟩ false true = some .nachUmbettungOderRuhezeit ∧ aufhebung ⟨2026, 1, 1⟩ true true = some .nachUmbettungOderRuhezeit ∧
     aufhebung ⟨2026, 1, 1⟩ true false = some .unverzueglich := by decide
 
-/-- Entschädigung: am 3. März 2026 beansprucht, Antrag am 3. März 2028 rechtzeitig, am 4. März nicht; die Unterbrechung 2020
-kann nur verlängern. -/
-theorem entschaedigung_grenze :
+/-- Entschädigung: am 3. März 2026 beansprucht, Antrag am 3. März 2028 rechtzeitig, am 4. März nicht. Wer am 1. Jänner 2019
+beansprucht hat, war nach dem 10. Februar 2021 jedenfalls zu spät (die 40 Tage im Frühjahr 2020 zählten nicht). -/
+theorem vbg_entschaedigung_grenze :
     entschaedigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2028, 3, 3⟩ = some .ja ∧
     entschaedigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2028, 3, 4⟩ = some .nein ∧
     entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2019, 6, 1⟩ = some .ja ∧
     entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2021, 2, 1⟩ = some .offen ∧
-    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2023, 1, 1⟩ = some .nein ∧
+    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2021, 2, 11⟩ = some .nein ∧
+    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ = some .nein ∧
     bhAntragRechtzeitig ⟨2026, 3, 3⟩ ⟨2027, 3, 3⟩ = some .ja ∧
     bhAntragRechtzeitig ⟨2026, 3, 3⟩ ⟨2027, 3, 4⟩ = some .nein ∧
-    entschaedigungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none := by decide +kernel
+    entschaedigungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none ∧
+    bhAntragRechtzeitig ⟨2019, 6, 1⟩ ⟨2021, 4, 30⟩ = some .offen ∧
+    bhAntragRechtzeitig ⟨2019, 6, 1⟩ ⟨2021, 5, 10⟩ = some .nein ∧
+    bhAntragRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none ∧
+    abhilfe ⟨2009, 1, 1⟩ false false = some .bescheidAnRechtstraeger ∧ abhilfe ⟨2009, 1, 1⟩ true false = none ∧
+    abhilfe ⟨2010, 1, 1⟩ true false = some .gemeindeTrifftMassnahmen ∧
+    enteignungZulaessig ⟨2013, 12, 31⟩ true true .ja .ja = none := by decide +kernel
 
 /-- Prüfung alle drei Jahre; Anzeigen mindestens ein bzw. sechs Monate vorher. -/
-theorem fristen_grenzen :
+theorem vbg_fristen_grenzen :
     pruefungInDerZeit ⟨2026, 3, 3⟩ ⟨2029, 3, 3⟩ = some .ja ∧ pruefungInDerZeit ⟨2026, 3, 3⟩ ⟨2029, 3, 6⟩ = some .nein ∧
     anzeigeRechtzeitig .errichtung ⟨2026, 2, 16⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     anzeigeRechtzeitig .errichtung ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = some .nein ∧
@@ -366,7 +386,7 @@ theorem fristen_grenzen :
     anzeigeRechtzeitig .stilllegungOderAuflassung ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = some .nein := by decide +kernel
 
 /-- Die Pauschale an ihren Grenzen: unter 500 Euro nie, über 7.500 Euro nie; dazwischen 1,5 %. -/
-theorem pauschale_grenzen :
+theorem vbg_pauschale_grenzen :
     pauschaleCent 1000000 = 50000 ∧ pauschaleCent 10000000 = 150000 ∧ pauschaleCent 100000000 = 750000 ∧
     kostenersatz ⟨2026, 1, 1⟩ false .erfolg 10000000 = some (.pauschale 150000) ∧
     kostenersatz ⟨2026, 1, 1⟩ false .abgewiesen 10000000 = some .voll ∧

@@ -308,7 +308,7 @@ theorem transport_bei_obduktion_oder_krankheit :
     beschauPflichten ⟨2015, 7, 6⟩ .ja .ja .ja = none := by decide
 
 /-- Stellen, Pflicht und Weiterleitung bei der Todesfallanzeige. -/
-theorem anzeige_faelle :
+theorem noe_anzeige_faelle :
     stelleZulaessig ⟨2026, 3, 1⟩ false .sicherheitsdienst = some false ∧
     stelleZulaessig ⟨2026, 3, 1⟩ true .sicherheitsdienst = some true ∧
     stelleZulaessig ⟨2026, 3, 1⟩ false .gemeinde = some true ∧
@@ -329,7 +329,7 @@ theorem abtransport_faelle :
     abtransport ⟨2020, 2, 10⟩ true false .nein = none := by decide
 
 /-- Anordnung zum Abtransport, Ärzte und Leiche. -/
-theorem beschauer_faelle :
+theorem noe_beschauer_faelle :
     anordnungVollstaendig ⟨2026, 3, 1⟩ .arzt true true false false false = some true ∧
     anordnungVollstaendig ⟨2026, 3, 1⟩ .arzt true true false true false = some false ∧
     anordnungVollstaendig ⟨2026, 3, 1⟩ .sicherheitsorgan true true false false false = some false ∧
@@ -351,7 +351,7 @@ theorem verguetung_faelle :
 
 /-- § 9: Anordnung oder Verfügung genügen; ein schriftliches Verlangen der nächsten Angehörigen auch, das einer nachrangigen
 Person ist offen, das einer nicht vorhandenen zählt nicht. -/
-theorem obduktion_faelle :
+theorem noe_obduktion_faelle :
     obduktionZulaessig ⟨2026, 3, 1⟩ false true false none (fun _ => false) = some .ja ∧
     obduktionZulaessig ⟨2026, 3, 1⟩ false false true none (fun _ => false) = some .ja ∧
     obduktionZulaessig ⟨2026, 3, 1⟩ false false false none (fun _ => true) = some .nein ∧

@@ -37,6 +37,13 @@ berücksichtigen.“
 einen Monat nach Zustellung des Bescheides fällig.“ Abs 4: „Ist ein Schuldner im Sinne des Abs. 2 nicht oder nicht mehr
 vorhanden, so sind bis zur Einantwortung der Nachlass nach dem Bestatteten, danach die Erben Schuldner der Gebühren.“
 
+**§ 50 Abs 3:** „Sind nach Abs. 2 mehrere Personen zur Entrichtung der Gebühr verpflichtet, so sind sie Gesamtschuldner.“
+Abs 5: „Dem Schuldner steht ein Ersatzanspruch in der Höhe der geleisteten Friedhofsgebühren gegenüber den Personen zu, die
+auf Grund gesetzlicher, vertraglicher oder sonstiger Verpflichtungen zur Übernahme der Bestattungskosten verpflichtet sind.“
+
+Die §§ 38 bis 41 (Benützungsrecht) stehen im Abschnitt über **gemeindliche** Bestattungsanlagen. Für kirchliche und private
+Friedhöfe sagen die Funktionen dazu nichts.
+
 ## Geltungsbeginn
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung und sagt für frühere Tage nichts (`none`): §§ 38 bis 41
@@ -82,7 +89,7 @@ diesen Bestimmungen.
   die Verjährung und Einhebung nach der BAO, § 51.
 -/
 
--- Modultabelle: §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 50 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie`
+-- Modultabelle: §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 50 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `vbg_uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie`
 
 namespace AustrianLawLean.VbgBestG.Gebuehren
 
@@ -95,15 +102,15 @@ def inKraft2009 : Datum := ⟨2009, 8, 14⟩
 
 /-! ## Benützungsrecht -/
 
-/-- § 38 Abs 1 Satz 3: Dem Antrag auf Zuweisung ist stattzugeben, wenn die Grabstätte für eine Leiche in Anspruch genommen
+/-- § 38 Abs 1 Satz 3 (gemeindliche Anlagen): Dem Antrag auf Zuweisung ist stattzugeben, wenn die Grabstätte für eine Leiche in Anspruch genommen
 wird, für deren Bestattung der Friedhof bestimmt ist. Der Antrag hat die gewünschte Grabstättenart zu nennen (Satz 4). -/
 def zuweisungAnspruch (stichtag : Datum) (leicheFuerFriedhofBestimmt : Bool) : Option Wertung :=
   ab inKraft stichtag (if leicheFuerFriedhofBestimmt then .ja else .offen)
 
-/-- § 38 Abs 1 Satz 6: Auf die Zuweisung einer bestimmten Grabstättenart besteht kein Rechtsanspruch. -/
+/-- § 38 Abs 1 Satz 6 (gemeindliche Anlagen): Auf die Zuweisung einer bestimmten Grabstättenart besteht kein Rechtsanspruch. -/
 def bestimmteArtAnspruch (stichtag : Datum) : Option Wertung := ab inKraft stichtag .nein
 
-/-- § 39 Abs 1 (VwGH Ro 2020/11/0019): Ist das Recht an andere Personen zu übertragen? Es braucht den Antrag der (aller)
+/-- § 39 Abs 1 (gemeindliche Anlagen; VwGH Ro 2020/11/0019): Ist das Recht an andere Personen zu übertragen? Es braucht den Antrag der (aller)
 Berechtigten und die weitere Nutzung für eine bestattungsberechtigte Person. -/
 def uebertragung (stichtag : Datum) (alleBerechtigtenBeantragen fuerBestattungsberechtigte : Bool) : Option Bool :=
   ab inKraft stichtag (alleBerechtigtenBeantragen && fuerBestattungsberechtigte)
@@ -117,7 +124,7 @@ inductive Erloeschensgrund where
   | auflassung
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1: Erlischt das Recht? Ein Verzicht nur schriftlich. Zum Zeitablauf: Endet das Recht vor Ablauf der
+/-- § 40 Abs 1 (gemeindliche Anlagen): Erlischt das Recht? Ein Verzicht nur schriftlich. Zum Zeitablauf: Endet das Recht vor Ablauf der
     Mindestruhezeit, ist es bis dahin zu verlängern (§ 38 Abs 5, siehe `Grab.aufrechtBis`). -/
 def erlischt (stichtag : Datum) (g : Erloeschensgrund) : Option Bool :=
   ab inKraft stichtag
@@ -125,11 +132,11 @@ def erlischt (stichtag : Datum) (g : Erloeschensgrund) : Option Bool :=
      | .verzicht s => s
      | .zeitablauf | .entzug | .auflassung => true)
 
-/-- § 40 Abs 3: Darf der Bürgermeister das Recht entziehen? -/
+/-- § 40 Abs 3 (gemeindliche Anlagen): Darf der Bürgermeister das Recht entziehen? -/
 def entzugZulaessig (stichtag : Datum) (vernachlaessigt angedrohtMitFrist fristVerstrichen : Bool) : Option Wertung :=
   ab inKraft stichtag (if vernachlaessigt && angedrohtMitFrist && fristVerstrichen then .offen else .nein)
 
-/-- § 41: Ab der Stilllegung bleiben nur Ausgestaltung und Instandhaltung; eine Bestattung ist nicht mehr möglich. Ohne
+/-- § 41 (gemeindliche Anlagen): Ab der Stilllegung bleiben nur Ausgestaltung und Instandhaltung; eine Bestattung ist nicht mehr möglich. Ohne
 Stilllegung sagt die Bestimmung nichts (`offen`). -/
 def bestattungInGrabMoeglich (stichtag : Datum) (stillgelegt : Bool) : Option Wertung :=
   ab inKraft stichtag (if stillgelegt then .nein else .offen)
@@ -197,10 +204,24 @@ def schuldner (stichtag : Datum) (g : Gebuehr) (vorhanden eingeantwortet : Bool)
       | .aufbahrung | .sonstigeFriedhofsgebuehr | .feuerbestattung => .sorgepflichtiger
     else if eingeantwortet then .erben else .nachlass
 
+/-- § 50 Abs 3: Sind mehrere nach Abs 2 verpflichtet, schulden sie gemeinsam (jeder haftet für alles). -/
+def gesamtschuld (stichtag : Datum) (mehrereVerpflichtete : Bool) : Option Bool := ab inKraft stichtag mehrereVerpflichtete
+
+/-- § 50 Abs 5: Ersatzanspruch des Schuldners in Höhe der geleisteten Friedhofsgebühren (in Cent) gegen die, die zur
+Übernahme der Bestattungskosten verpflichtet sind; gibt es niemanden, gibt es keinen (0). -/
+def ersatzanspruchCent (stichtag : Datum) (geleistetCent : Nat) (kostenpflichtigeVorhanden : Bool) : Option Nat :=
+  ab inKraft stichtag (if kostenpflichtigeVorhanden then geleistetCent else 0)
+
 /-! ## Sätze -/
 
+/-- § 50 Abs 3 und 5. -/
+theorem vbg_gesamtschuld_ersatz_faelle :
+    gesamtschuld ⟨2026, 1, 1⟩ true = some true ∧ gesamtschuld ⟨2026, 1, 1⟩ false = some false ∧
+    ersatzanspruchCent ⟨2026, 1, 1⟩ 30000 true = some 30000 ∧ ersatzanspruchCent ⟨2026, 1, 1⟩ 30000 false = some 0 := by
+  decide
+
 /-- Zuweisung, Übertragung, Erlöschen, Entzug und Stilllegung. -/
-theorem uebertragung_faelle :
+theorem vbg_uebertragung_faelle :
     uebertragung ⟨2026, 1, 1⟩ true true = some true ∧ uebertragung ⟨2026, 1, 1⟩ false true = some false ∧
     uebertragung ⟨2026, 1, 1⟩ true false = some false ∧
     zuweisungAnspruch ⟨2026, 1, 1⟩ true = some .ja ∧ zuweisungAnspruch ⟨2026, 1, 1⟩ false = some .offen ∧

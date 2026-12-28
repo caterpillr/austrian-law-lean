@@ -136,9 +136,10 @@ def besorgung {G : Type} (stichtag : Datum) (verpflichteteVorhanden anatomieUebe
       | .nichtErmittelbar => .gemeinde fundgemeinde
       | .anderswoInOesterreich => .nichtGeregelt
 
-/-- § 20 Abs 3: Darf die Leiche an ein anatomisches Institut übergeben werden? -/
-def anatomieUebergabeStehtNichtEntgegen (stichtag : Datum) (infektioes starkVerwest : Bool) : Option Bool :=
-  abInKraft stichtag (!infektioes && !starkVerwest)
+/-- § 20 Abs 3: Steht der Übergabe an ein anatomisches Institut nichts entgegen? Ausgenommen sind „Leichen von
+Infektionskranken oder -verdächtigen und stark verweste“ Leichen. -/
+def anatomieUebergabeStehtNichtEntgegen (stichtag : Datum) (infektionskrankOderVerdaechtig starkVerwest : Bool) : Option Bool :=
+  abInKraft stichtag (!infektionskrankOderVerdaechtig && !starkVerwest)
 
 /-- § 20 Abs 3 Satz 2: Abholung binnen 48 Stunden ab Verständigung. -/
 def abholungRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
@@ -148,18 +149,19 @@ def abholungRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
 
 /-- § 21: Erdbestattung nur auf Friedhöfen, mit vorher beigebrachter Kopie des Totenbeschaubefundes (Abs 1). Bewilligte
 Begräbnisstätten außerhalb bleiben unberührt (Abs 2); ob dort die Befundpflicht gegenüber der Friedhofsverwaltung gilt, sagt
-der Text nicht (`offen` ohne Befund). -/
+der Text nicht. Fehlt eine Voraussetzung, `nein`; sonst sind nur diese notwendigen Bedingungen erfüllt (`offen`). -/
 def erdbestattungZulaessig (stichtag : Datum) (friedhof altBewilligteStaette befundVorher : Bool) : Option Wertung :=
   abInKraft stichtag <|
-    if friedhof then Wertung.ofBool befundVorher
-    else if altBewilligteStaette then (if befundVorher then .ja else .offen)
+    if friedhof then (if befundVorher then .offen else .nein)
+    else if altBewilligteStaette then .offen
     else .nein
 
 /-- § 22 Abs 1 und 2. `fristenGewahrt`: die nach Abs 2 Satz 2 sinngemäß geltenden Bestattungsfristen des § 19
-(`BgldLBG.Fristen`). -/
+(`BgldLBG.Fristen`). Ohne genehmigte Anlage, Befund oder gewahrte Fristen `nein`; sonst sind nur diese notwendigen Bedingungen
+erfüllt (`offen`). -/
 def einaescherungZulaessig (stichtag : Datum) (genehmigteAnlage befundVorher : Bool) (fristenGewahrt : Wertung) :
     Option Wertung :=
-  abInKraft stichtag (if genehmigteAnlage && befundVorher then fristenGewahrt else .nein)
+  abInKraft stichtag (if genehmigteAnlage && befundVorher then Wertung.und .offen fristenGewahrt else .nein)
 
 /-- § 22 Abs 3 Satz 2: Wer darf Implantate entnehmen? Nur die Person; der Anlass (Satz 1: Sicherheitsgründe) und das Verhältnis
 zu § 14 (operative Eingriffe) sind nicht geprüft. -/
@@ -181,13 +183,13 @@ def vermischenZulaessig (stichtag : Datum) (sammelbestattung totOderNeugeborenMi
 /-- § 24 Abs 1: Darf überführt werden? `zurBehoerdlichenObduktion`: Überführung in den Obduktionsraum zur behördlich
 angeordneten Obduktion. Der Befund darf dann erst nach der Freigabe ausgestellt werden (§ 8 Abs 2), und § 12 Abs 2 und § 24
 Abs 4 setzen diese Überführung voraus, während § 24 Abs 1 Satz 3 sie ohne Befund verbietet: ohne Befund `offen`. Der
-Abtransport zur Totenbeschau nach § 5 Abs 2 ist nicht Gegenstand dieser Funktion. -/
+Abtransport zur Totenbeschau nach § 5 Abs 2 ist nicht Gegenstand dieser Funktion. Fehlt das Unternehmen oder der Befund
+(außer zur behördlichen Obduktion), `nein`; sonst sind nur notwendige Bedingungen erfüllt (`offen`). -/
 def ueberfuehrungZulaessig (stichtag : Datum) (bestattungsunternehmen befundLiegtVor zurBehoerdlichenObduktion : Bool) :
     Option Wertung :=
   abInKraft stichtag <|
     if !bestattungsunternehmen then .nein
-    else if befundLiegtVor then .ja
-    else if zurBehoerdlichenObduktion then .offen else .nein
+    else if befundLiegtVor || zurBehoerdlichenObduktion then .offen else .nein
 
 /-- Zweck eines Leichentransports. -/
 inductive Zweck where
@@ -312,12 +314,13 @@ theorem bestattung_orte_bgld :
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst true false = some false ∧
     fremderSargZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ fremderSargZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
     fremderSargZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false true = some .ja ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true true = some .ja ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false true = some .offen ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true true = some .offen ∧
     erdbestattungZulaessig ⟨2026, 1, 1⟩ false true false = some .offen ∧
     erdbestattungZulaessig ⟨2026, 1, 1⟩ false false true = some .nein ∧
     erdbestattungZulaessig ⟨2026, 1, 1⟩ true false false = some .nein ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true .ja = some .offen ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true .nein = some .nein ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ true false .ja = some .nein ∧
     implantatEntnahmeBerechtigtePerson ⟨2026, 1, 1⟩ false true = some true ∧
@@ -328,7 +331,7 @@ theorem bestattung_orte_bgld :
     urneZulaessig ⟨2026, 1, 1⟩ true true true false = some false := by decide
 
 theorem transport_faelle_bgld :
-    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true true false = some .ja ∧
+    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true true false = some .offen ∧
     ueberfuehrungZulaessig ⟨2026, 1, 1⟩ false true false = some .nein ∧
     ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false true = some .offen ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ .bestattung = some true ∧ anzeigeNoetig ⟨2026, 1, 1⟩ .wissenschaft = some false ∧

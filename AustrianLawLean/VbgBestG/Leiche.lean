@@ -15,6 +15,10 @@ Verstorbene ausdrücklich angeordnet hat und die Befolgung der Anordnung durchf�
 Leiche aus Gewinnsucht oder anderen unlauteren Beweggründen sowie die Überlassung und Verwendung einer Leiche zu anderen als
 den angeführten Zwecken ist nicht zulässig.“
 
+**§ 5 Abs 1:** „Jeder Todfall ist unverzüglich dem Bürgermeister des Sterbeortes oder, wenn die Leiche an einem anderen Ort
+als dem Sterbeort gefunden wird, dem Bürgermeister des Fundortes anzuzeigen.“ Im Bodenseegebiet: dem Bürgermeister der
+Gemeinde, in der die Leiche an Land gebracht wird. Abs 2: statt dessen auch dem Totenbeschauer.
+
 **§ 5 Abs 3:** „Die Erstattung der Todfallsanzeige obliegt der Reihenfolge nach den Angehörigen, die mit dem Verstorbenen im
 gemeinsamen Haushalt gelebt haben, sonstigen Personen, die mit dem Verstorbenen im gemeinsamen Haushalt gelebt oder ihn
 gepflegt haben, und schließlich den Personen, die zuerst den Todesfall bemerkt oder die Leiche gefunden haben. Erfolgt der Tod
@@ -84,7 +88,8 @@ Enterdigung beantragen). `ueberlassung` hat dafür keine Eingabe: Vorausgesetzt 
 
 ## Nicht modelliert
 
-* § 1 Abs 4 und 6, § 6 Abs 3 bis 5 und 7, § 2 (Verhalten gegenüber Leichen: Wertungen), § 4 (Notstand; die
+* § 1 Abs 4 und 6, § 3 Abs 4 Satz 2 (bescheidmäßige Vorschreibung der Kosten), § 16 Abs 1 und 2 (Pietät und Gesundheit bei
+  der Aufbahrung; Verbringen in die Leichenhalle), § 18 Abs 3 und 4 (Sarg), § 6 Abs 3 bis 5 und 7, § 2 (Verhalten gegenüber Leichen: Wertungen), § 4 (Notstand; die
   Entschädigungsfristen in `VbgBestG/Anlagen.lean`), § 5 Abs 4 und 5, §§ 7 bis 11
   (Totenbeschau; die Frist in `VbgBestG/Fristen.lean`), § 13 Abs 2, 4 und 5 (Anzeige, Niederschrift), § 14 (sinngemäße
   Geltung für sonstige Eingriffe: Eingabe des Aufrufers), § 19 (Beförderung: Gesundheit und Pietät, Fahrzeuge),
@@ -93,7 +98,7 @@ Enterdigung beantragen). `ueberlassung` hat dafür keine Eingabe: Vorausgesetzt 
   Friedhofs in `VbgBestG/Bestimmung.lean`).
 -/
 
--- Modultabelle: §§ 3, 5, 6, 12, 13, 16, 18, 20, 24, 25 Vorarlberger Bestattungsgesetz (Umgang mit der Leiche) | `ueberlassung_faelle`, `obduktion_ohne_zustimmung`, `ueberfuehrung_faelle`
+-- Modultabelle: §§ 3, 5, 6, 12, 13, 16, 18, 20, 24, 25 Vorarlberger Bestattungsgesetz (Umgang mit der Leiche) | `ueberlassung_faelle`, `vbg_obduktion_ohne_zustimmung`, `vbg_ueberfuehrung_faelle`
 
 namespace AustrianLawLean.VbgBestG.Leiche
 
@@ -129,13 +134,13 @@ inductive Ueberlassung where
 
 /-- § 3 Abs 3. `gegenanordnung`: Der Verstorbene hat das Gegenteil angeordnet; `angeordnet`: er hat die Überlassung
 ausdrücklich angeordnet; `unlauter`: Gewinnsucht oder andere unlautere Beweggründe; `zweckZulaessig`: einer der genannten
-Zwecke. -/
-def ueberlassung (stichtag : Datum) (gegenanordnung angeordnet unlauter zweckZulaessig : Bool) (zumutbar : Wertung) :
+Zwecke; `durchfuehrbarUndZumutbar`: die Befolgung der Anordnung ist durchführbar und zumutbar. -/
+def ueberlassung (stichtag : Datum) (gegenanordnung angeordnet unlauter zweckZulaessig : Bool) (durchfuehrbarUndZumutbar : Wertung) :
     Option Ueberlassung :=
   ab inKraft2014 stichtag <|
     if unlauter || !zweckZulaessig || gegenanordnung then .verboten
     else if angeordnet then
-      (match zumutbar with | .ja => .pflicht | .nein => .erlaubt | .offen => .offen)
+      (match durchfuehrbarUndZumutbar with | .ja => .pflicht | .nein => .erlaubt | .offen => .offen)
     else .erlaubt
 
 /-- Wer die Bestattung veranlassen muss, wenn die Angehörigen nicht sorgen (§ 3 Abs 4 und 5). -/
@@ -172,6 +177,37 @@ def anzeigepflichtig (stichtag : Datum) (inAnstalt angehoerigeImHaushalt mitbewo
     else if angehoerigeImHaushalt then .angehoerigeImHaushalt
     else if mitbewohnerOderPfleger then .mitbewohnerOderPflegende
     else .finder
+
+/-- Bei wem die Todfallsanzeige erstattet werden kann (§ 5 Abs 1 und 2). -/
+inductive AnzeigeStelle where
+  | buergermeisterSterbeort
+  | buergermeisterFundort
+  /-- Bodensee: Bürgermeister der Gemeinde, in der die Leiche an Land gebracht wird. -/
+  | buergermeisterAnlandung
+  | totenbeschauer
+  deriving DecidableEq, Repr
+
+/-- Die Zeit für die Anzeige. -/
+inductive AnzeigeFrist where
+  | unverzueglich
+  deriving DecidableEq, Repr
+
+/-- Wer anzeigt, bei wem (eine der Stellen genügt) und bis wann. -/
+structure Todfallsanzeige where
+  wer : Anzeiger
+  stellen : List AnzeigeStelle
+  frist : AnzeigeFrist
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 bis 3. `bodensee`: Sterbe- oder Fundort im unmittelbar vorgelagerten Gebiet des Bodensees; `gefundenAnderswo`:
+an einem anderen Ort als dem Sterbeort gefunden. -/
+def todfallsanzeige (stichtag : Datum) (inAnstalt angehoerigeImHaushalt mitbewohnerOderPfleger bodensee gefundenAnderswo : Bool) :
+    Option Todfallsanzeige :=
+  (anzeigepflichtig stichtag inAnstalt angehoerigeImHaushalt mitbewohnerOderPfleger).map fun wer =>
+    { wer
+      stellen := [if bodensee then .buergermeisterAnlandung
+                  else if gefundenAnderswo then .buergermeisterFundort else .buergermeisterSterbeort, .totenbeschauer]
+      frist := .unverzueglich }
 
 /-- § 6 Abs 1: Jede Leiche, ausgenommen eine Fehlgeburt, ist vor der Bestattung der Totenbeschau zu unterziehen. -/
 def totenbeschauPflicht (stichtag : Datum) (fehlgeburt : Bool) : Option Bool := ab inKraft2020 stichtag (!fehlgeburt)
@@ -350,7 +386,7 @@ def urneAusfolgbar (stichtag : Datum) (bestaetigung genehmigungAbs7ab : Bool) : 
 /-! ## Sätze -/
 
 /-- Überlassung: verboten bei unlauteren Gründen, fremdem Zweck oder Gegenanordnung, auch wenn angeordnet wäre; Pflicht nur
-bei ausdrücklicher und zumutbarer Anordnung. -/
+bei ausdrücklicher, durchführbarer und zumutbarer Anordnung. -/
 theorem ueberlassung_faelle :
     ueberlassung ⟨2026, 1, 1⟩ false true true true .ja = some .verboten ∧
     ueberlassung ⟨2026, 1, 1⟩ false true false false .ja = some .verboten ∧
@@ -372,7 +408,7 @@ theorem ersatzpflicht_faelle :
     bestattungsSorgePflicht ⟨2026, 1, 1⟩ false true = some false := by decide
 
 /-- Die Reihenfolge der Anzeigepflicht, und die Fehlgeburt ohne Totenbeschau. -/
-theorem anzeige_faelle :
+theorem vbg_anzeige_faelle :
     anzeigepflichtig ⟨2026, 1, 1⟩ true true true = some .anstaltsleiter ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ false true true = some .angehoerigeImHaushalt ∧
     anzeigepflichtig ⟨2026, 1, 1⟩ false false true = some .mitbewohnerOderPflegende ∧
@@ -380,16 +416,26 @@ theorem anzeige_faelle :
     totenbeschauPflicht ⟨2026, 1, 1⟩ true = some false ∧ totenbeschauPflicht ⟨2026, 1, 1⟩ false = some true ∧
     totenbeschauPflicht ⟨2020, 4, 17⟩ false = none := by decide
 
+/-- § 5: wer anzeigt und wo, immer unverzüglich. -/
+theorem vbg_todfallsanzeige_faelle :
+    todfallsanzeige ⟨2026, 1, 1⟩ false true false false false =
+      some ⟨.angehoerigeImHaushalt, [.buergermeisterSterbeort, .totenbeschauer], .unverzueglich⟩ ∧
+    todfallsanzeige ⟨2026, 1, 1⟩ false false false false true =
+      some ⟨.finder, [.buergermeisterFundort, .totenbeschauer], .unverzueglich⟩ ∧
+    todfallsanzeige ⟨2026, 1, 1⟩ true false false true true =
+      some ⟨.anstaltsleiter, [.buergermeisterAnlandung, .totenbeschauer], .unverzueglich⟩ ∧
+    todfallsanzeige ⟨2009, 8, 13⟩ false true false false false = none := by decide
+
 /-- Ohne Anordnung, Zustimmung, Überlassung und Krankenanstalt ist die Leichenöffnung nie zulässig, gleich wie es um
 Totenbeschau und Arzt steht. -/
-theorem obduktion_ohne_zustimmung (l : Obduktionslage) (ha : l.anordnung = .keine) (hz : l.zustimmung = false)
+theorem vbg_obduktion_ohne_zustimmung (l : Obduktionslage) (ha : l.anordnung = .keine) (hz : l.zustimmung = false)
     (hu : l.ueberlassen = false) (hk : l.krankenanstalt = false) (t : Datum) (ht : Datum.le inKraft2020 t = true) :
     obduktionZulaessig t l = some .nein := by
   simp [obduktionZulaessig, ab, ht, ha, hz, hu, hk, Wertung.und]
 
 /-- Anordnung des Bürgermeisters: ohne Totenbeschauschein, aber erst nach der Totenbeschau und nur durch Amtsarzt oder
 Sachverständige. In der Krankenanstalt entscheidet ohne Zustimmung die Wertung. -/
-theorem obduktion_faelle :
+theorem vbg_obduktion_faelle :
     let l : Obduktionslage :=
       ⟨.buergermeister, false, .nein, false, false, true, false, .amtsarztOderGerichtsmedizinPathologie⟩
     obduktionZulaessig ⟨2026, 1, 1⟩ l = some .ja ∧
@@ -426,7 +472,7 @@ theorem sarg_faelle :
     eigenerSargNoetig ⟨2026, 1, 1⟩ .menschlicheFruchtOderLeichenteil false = some false := by decide
 
 /-- Überführung: Bürgermeister, nur Anzeige mit Vermerk, Bezirkshauptmannschaft, nichts; Vermerk hilft nicht ins Ausland. -/
-theorem ueberfuehrung_faelle :
+theorem vbg_ueberfuehrung_faelle :
     ueberfuehrung ⟨2026, 1, 1⟩ .vorarlberg true false false false = some .buergermeister ∧
     ueberfuehrung ⟨2026, 1, 1⟩ .vorarlberg true false true false = some .nurAnzeige ∧
     ueberfuehrung ⟨2026, 1, 1⟩ .andersBundeslandEinrichtung true false false false = some .buergermeister ∧
@@ -442,7 +488,7 @@ theorem ueberfuehrung_faelle :
     ueberfuehrung ⟨2017, 12, 31⟩ .ausland true false false false = none := by decide
 
 /-- Ohne Gefahr ist die Genehmigung zu erteilen; mit Gefahr bleibt offen. -/
-theorem genehmigung_faelle :
+theorem vbg_genehmigung_faelle :
     genehmigungZuErteilen ⟨2026, 1, 1⟩ .nein .nein = some .ja ∧
     genehmigungZuErteilen ⟨2026, 1, 1⟩ .ja .nein = some .offen ∧
     genehmigungZuErteilen ⟨2026, 1, 1⟩ .nein .offen = some .offen ∧
@@ -465,8 +511,8 @@ theorem urne_faelle :
     urneAusfolgbar ⟨2026, 1, 1⟩ true false = some .offen ∧
     urneAusfolgbar ⟨2011, 5, 10⟩ true true = none := by decide
 
-/-- Die Anwendung von `obduktion_ohne_zustimmung` auf einen Fall. -/
+/-- Die Anwendung von `vbg_obduktion_ohne_zustimmung` auf einen Fall. -/
 example : obduktionZulaessig ⟨2026, 3, 1⟩ ⟨.keine, false, .ja, false, false, true, true, .arzt⟩ = some .nein :=
-  obduktion_ohne_zustimmung _ rfl rfl rfl rfl _ (by decide)
+  vbg_obduktion_ohne_zustimmung _ rfl rfl rfl rfl _ (by decide)
 
 end AustrianLawLean.VbgBestG.Leiche

@@ -40,6 +40,9 @@ Bewilligungen aufrecht; `bewilligungZuErteilen` und `betreiberZulaessig` sagen n
 
 * § 21 Abs 2 Z 2: Die Ausnahme ‚außer bei privaten Begräbnisstätten‘ steht beim sonstigen dauerhaften Verfügungsrecht; dort
   zählt nur das Eigentum.
+* § 21 Abs 4: „Private Begräbnisstätten sind auf maximal acht Grabstellen zu beschränken.“ § 21 Abs 2 nennt die Zahl nicht als
+  Voraussetzung der Bewilligung. Ein Antrag auf mehr kann versagt oder mit der Beschränkung auf acht bewilligt werden; das
+  bleibt `offen`.
 * § 22 Abs 3 Satz 2 nennt einen Grund, aus dem die Auflassung zu bewilligen ist. Aus seinem Fehlen folgt nicht, dass sie zu
   versagen ist (`offen`).
 
@@ -66,7 +69,7 @@ Bewilligungen aufrecht; `bewilligungZuErteilen` und `betreiberZulaessig` sagen n
 * § 24 Abs 2, 3 und 5 (Inhalt der Friedhofsordnung; Abs 3 in `NOeBestG.Grab.ruhejahre`), § 25 Abs 2 und 3 (Plan, Einsicht).
 -/
 
--- Modultabelle: §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_hoechstens_acht`
+-- Modultabelle: §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_ueber_acht_nie_ja`
 
 namespace AustrianLawLean.NOeBestG.Anlagen
 
@@ -122,11 +125,14 @@ def grundrechtGenuegt (a : Anlage) : Grundrecht → Bool
   | .keines => false
 
 /-- § 21 Abs 2 und 4: Ist die Bewilligung zu erteilen? `sanitaer`: entspricht den sanitätspolizeilichen Erfordernissen;
-`grabstellen` zählt bei privaten Begräbnisstätten. Wer betreiben darf (§§ 20, 20a: `betreiberZulaessig`), ist hier vorausgesetzt. Feststehende Mängel gehen der offenen Wertung vor. -/
+`grabstellen` zählt bei privaten Begräbnisstätten. Wer betreiben darf (§§ 20, 20a: `betreiberZulaessig`), ist hier vorausgesetzt. Feststehende Mängel gehen der offenen Wertung vor. Bei mehr als acht Grabstellen einer privaten Begräbnisstätte nie `ja`: § 21 Abs 4
+sagt nicht, ob die Bewilligung zu versagen oder auf acht Grabstellen zu beschränken ist (siehe Lesarten). -/
 def bewilligungZuErteilen (stichtag : Datum) (a : Anlage) (r : Grundrecht) (grabstellen : Nat) (sanitaer : Wertung) :
     Option Wertung :=
   seit fassung21 stichtag <|
-    if !grundrechtGenuegt a r || (a == .privateBegraebnisstaette && decide (8 < grabstellen)) then .nein else sanitaer
+    if !grundrechtGenuegt a r then .nein
+    else if a == .privateBegraebnisstaette && decide (8 < grabstellen) then Wertung.und .offen sanitaer
+    else sanitaer
 
 /-- § 21 Abs 5 Z 5: Ein Gutachten über Boden und Grundwasser braucht es bei Bestattungsanlagen, nicht bei Krematorien. -/
 def gutachtenNoetig (stichtag : Datum) (a : Anlage) : Option Bool :=
@@ -209,15 +215,15 @@ theorem ohne_dauerhaftes_recht_keine_bewilligung (stichtag : Datum) (a : Anlage)
 example : bewilligungZuErteilen ⟨2026, 3, 1⟩ .naturbestattungsanlage (.sonstiges false) 0 .ja = some .nein :=
   (ohne_dauerhaftes_recht_keine_bewilligung _ _ _ _ (by decide)).1
 
-/-- Eine private Begräbnisstätte mit mehr als acht Grabstellen wird nie bewilligt. -/
-theorem private_hoechstens_acht (stichtag : Datum) (r : Grundrecht) (n : Nat) (w : Wertung)
-    (h : Datum.le fassung21 stichtag = true) (hn : 8 < n) :
-    bewilligungZuErteilen stichtag .privateBegraebnisstaette r n w = some .nein := by
-  simp [bewilligungZuErteilen, seit, h, hn]
+/-- Eine private Begräbnisstätte mit mehr als acht Grabstellen wird im Modell nie ohne Weiteres bewilligt. -/
+theorem private_ueber_acht_nie_ja (stichtag : Datum) (r : Grundrecht) (n : Nat) (w : Wertung) (hn : 8 < n) :
+    bewilligungZuErteilen stichtag .privateBegraebnisstaette r n w ≠ some .ja := by
+  unfold bewilligungZuErteilen seit
+  split <;> cases r <;> cases w <;> simp [grundrechtGenuegt, Wertung.und, hn]
 
 /-- Anwendung: neun Grabstellen auf eigenem Grund. -/
-example : bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eigentum 9 .ja = some .nein :=
-  private_hoechstens_acht _ _ _ _ (by decide) (by decide)
+example : bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eigentum 9 .ja ≠ some .ja :=
+  private_ueber_acht_nie_ja _ _ _ _ (by decide)
 
 /-- Betreiber, Bedarf und Gutachten. -/
 theorem betreiber_faelle :
@@ -232,18 +238,20 @@ theorem betreiber_faelle :
     gutachtenNoetig ⟨2026, 3, 1⟩ .krematorium = some false ∧ gutachtenNoetig ⟨2026, 3, 1⟩ .privateBegraebnisstaette = some true ∧
     gutachtenNoetig ⟨2018, 1, 31⟩ .friedhof = none := by decide
 
-/-- Bewilligung: Eigentum oder dauerhaftes Recht, bei privaten Begräbnisstätten nur Eigentum und höchstens acht Grabstellen. -/
-theorem bewilligung_faelle :
+/-- Bewilligung: Eigentum oder dauerhaftes Recht, bei privaten Begräbnisstätten nur Eigentum; über acht Grabstellen bleibt es offen. -/
+theorem noe_anlagen_bewilligung_faelle :
     bewilligungZuErteilen ⟨2026, 3, 1⟩ .friedhof (.sonstiges true) 500 .ja = some .ja ∧
     bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette (.sonstiges true) 2 .ja = some .nein ∧
     bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eigentum 8 .ja = some .ja ∧
+    bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eigentum 9 .ja = some .offen ∧
+    bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eigentum 9 .nein = some .nein ∧
     bewilligungZuErteilen ⟨2026, 3, 1⟩ .krematorium .eigentum 0 .nein = some .nein ∧
     bewilligungZuErteilen ⟨2026, 3, 1⟩ .krematorium .eigentum 0 .offen = some .offen ∧
     bewilligungZuErteilen ⟨2018, 1, 31⟩ .friedhof .eigentum 0 .ja = none ∧
     bewilligungZuErteilen ⟨2018, 2, 1⟩ .friedhof .eigentum 0 .ja = some .ja := by decide
 
 /-- Sperre, Schließung, Auflassung und Entzug. -/
-theorem massnahme_faelle :
+theorem noe_anlagen_massnahme_faelle :
     massnahme22 ⟨2026, 3, 1⟩ .ja .ja = some .sperren ∧ massnahme22 ⟨2026, 3, 1⟩ .ja .nein = some .schliessen ∧
     massnahme22 ⟨2026, 3, 1⟩ .nein .nein = some .keine ∧ massnahme22 ⟨2026, 3, 1⟩ .offen .ja = some .offen ∧
     massnahme22 ⟨2026, 3, 1⟩ .ja .offen = some .offen ∧
@@ -253,7 +261,7 @@ theorem massnahme_faelle :
     entzug22a ⟨2026, 3, 1⟩ .nein .offen .ja = some .offen := by decide
 
 /-- Aufbahrungshalle, Friedhofsordnung und Verzeichnis. -/
-theorem pflichten_faelle :
+theorem noe_anlagen_pflichten_faelle :
     kammerPflicht ⟨2026, 3, 1⟩ .friedhof false false = some true ∧ kammerPflicht ⟨2026, 3, 1⟩ .friedhof true false = some true ∧
     kammerPflicht ⟨2026, 3, 1⟩ .krematorium true true = some false ∧
     kammerPflicht ⟨2026, 3, 1⟩ .naturbestattungsanlage false false = none ∧

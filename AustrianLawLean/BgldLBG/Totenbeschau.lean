@@ -40,7 +40,8 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 ## Nicht modelliert
 
 * § 1 Abs 2 (Zweck), § 2 Abs 2, 3, 5 und 6 (Stellvertretung, Bestellung, Gelöbnis), § 4 (Auskunftspflicht), § 6 Abs 2 (Inhalt der
-  Feststellungen), § 7 Abs 3, § 8 Abs 1, § 9 Abs 2, § 10 (Aufsicht), § 11 Abs 1 (Verhältnis zu Bundes- und Anstaltsrecht),
+  Feststellungen), § 7 Abs 3, § 8 Abs 1, § 8 Abs 3 (Übermittlung des Befunds über das
+  Bestattungsunternehmen an die Bürgermeisterin oder den Bürgermeister, Aufbewahrung zehn Jahre), § 9 Abs 2, § 10 (Aufsicht), § 11 Abs 1 (Verhältnis zu Bundes- und Anstaltsrecht),
   § 12 Abs 3 (Niederschrift).
 * § 2 Abs 4 (Aushilfsbeschauer), § 15 Abs 1 und § 16 Abs 3 (Vermerk und Meldung), § 15 Abs 3 und § 16 Abs 4 (keine Anzeige;
   Sanitätssarg: `BgldLBG.Ueberfuehrung.transportZulaessig`), § 13 sinngemäß für §§ 15 und 16, § 16 Abs 3 Satz 1 (keine
