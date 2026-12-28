@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Vorarlberger Straßengesetz: strategische Lärmkarten und Aktionspläne (§§ 53 bis 57)
 
-Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000752. § 53 `LVB40009703` und § 54
+Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer `20000752`. § 53 `LVB40009703` und § 54
 `LVB40009704` (ab 1. 1. 2013), § 55 `LVB40042552` und § 56 `LVB40042553` (ab 1. 7. 2022), § 57 `LVB40009707` (ab 1. 1. 2013).
 Frühere Fassungen: § 55 `LVB40009705` (bis 30. 6. 2022, ohne den Satz zur Überprüfung 2023), § 56 `LVB40041439` (18. 2. 2021 bis
 30. 6. 2022, vier Wochen Veröffentlichung) und `LVB40009706` (bis 17. 2. 2021, ein Monat Auflage).
@@ -52,6 +52,7 @@ Veröffentlichung. § 67 Abs 2: Vor dem 1. 7. 2022 begonnene Veröffentlichungen
 
 ## Nicht modelliert
 
+* @nicht-modelliert p57/abs4/satz2-3: Grenze der Verordnungsermächtigung und sinngemäße Verweise.
 * @nicht-modelliert p53/abs3: Ein Ballungsraum folgt der Umgebungslärmrichtlinie; er ist die Eingabe `Gruppe.ballungsraum`.
 * @nicht-modelliert p54/abs2: Inhalt der Karten (Anhänge IV und VI der Richtlinie, gesonderte Darstellung von Überschreitungen) als Beschreibung.
 * @nicht-modelliert p54/abs3: Datenerhebung durch die Gemeinden auf Verlangen.
