@@ -32,16 +32,17 @@ der „dem Monat der Vollendung des betreffenden Dienstjubiläums“ als nächst
 gemeinsam mit dem Monatsentgelt für den Monat ausgezahlt werden, in das das Dienstjubiläum fällt.“ Abs 1 bis 4 sind seit dem
 1. Juni 2014 (LSB40016149) gleich.
 
-**§ 70 Abs 4 Gem-VBG.** „Durch die Verwendungszulage nach Abs 1 Z 3 gelten – ausgenommen bei Pflegedienstleiterinnen und
+**§ 70 Gem-VBG (LSB40026952, in Kraft seit 1. Jänner 2023).** Abs 4: „Durch die Verwendungszulage nach Abs 1 Z 3 gelten – ausgenommen bei Pflegedienstleiterinnen und
 Pflegedienstleitern sowie Verwalterinnen und Verwaltern eines Seniorenwohnheimes – alle Mehrleistungen der Vertragsbediensteten in
 zeitlicher und mengenmäßiger Hinsicht als abgegolten.“ Für zeitliche Mehrleistungen kann der Zulagen- und Nebengebührenkatalog
 der Gemeinde einen Grenzwert vorsehen.
 
-**§§ 95 und 96 Gem-VBG.** Die Journaldienstzulage steht „an Stelle der Vergütungen nach den §§ 92 und 94“, die
+**§ 95 Gem-VBG (LSB40003663) und § 96 Gem-VBG (LSB40003664), beide seit 1. Jänner 2002.** Die Journaldienstzulage steht „an Stelle der Vergütungen nach den §§ 92 und 94“, die
 Bereitschaftsentschädigung „an Stelle der in den §§ 92 bis 94 bestimmten Nebengebühren“.
 
 ## Geltungsbeginn
 
+§ 70 Abs 4 ist in der Fassung seit 2023 gelesen, die früheren Fassungen nicht; ob eine Stunde abgegolten ist, ist Eingabe.
 §§ 92 und 94: die Funktionen nehmen den Tag der Dienstleistung als `stichtag`, ab dem 16. Juli 2026 die geltende, davor (ab dem
 1. Jänner 2016) die frühere Fassung; vor 2016 `none`. § 104: ab dem 1. Juni 2014. Übergang: Wer am 1. April 2001 schon 35 Dienstjahre
 hatte, unterliegt statt § 104 Abs 1 und 3 dem alten Gehaltsgesetz (§ 128 Abs 4); für Dienstbeginn vor dem 1. Mai 2009 zählt die

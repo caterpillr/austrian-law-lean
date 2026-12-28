@@ -35,7 +35,7 @@ Erfahrungsstufe eingereiht, die ein zumindest gleich hohes Monatsentgelt ergibt.
 niedrigere Entlohnungsgruppe auf Antrag der oder des Vertragsbediensteten erfolgt.“ Abs 7: „Eine Überstellung kann zu jedem
 Monatsersten erfolgen und darf maximal sechs Monate rückwirkend vereinbart werden.“
 
-**§ 129 Abs 10 Gem-VBG:** Bei Dienstbeginn vor dem 1. Mai 2009 ist bei Überstellung „aus der Entlohnungsgruppe a in eine
+**§ 129 Gem-VBG (LSB40017982, in Kraft seit 1. Jänner 2016).** Abs 10: Bei Dienstbeginn vor dem 1. Mai 2009 ist bei Überstellung „aus der Entlohnungsgruppe a in eine
 niedrigere Entlohnungsgruppe“ das Besoldungsdienstalter „um vier Jahre zu verbessern“, in die Gruppe a „um vier Jahre zu
 vermindern.“
 

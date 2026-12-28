@@ -19,7 +19,7 @@ drei Stunden Dienst zu versehen haben (Nachtarbeit), darf je 24-Stunden-Zeitraum
 nicht überschreiten.“ Abs 2: Nachtschwerarbeit „darf in einem 24-Stunden-Zeitraum, während dessen sie Nachtarbeit verrichten, acht
 Stunden nicht überschreiten.“
 
-**§ 35 Gem-VBG.** Abs 1: „Die §§ 31 bis 33 und 34 Abs. 1 und 2 sind auf die Gemeinde- oder Stadtamtsleiterinnen und -leiter nicht
+**§ 35 Gem-VBG (LSB40013213, in Kraft seit 1. Jänner 2012).** Abs 1: „Die §§ 31 bis 33 und 34 Abs. 1 und 2 sind auf die Gemeinde- oder Stadtamtsleiterinnen und -leiter nicht
 anzuwenden.“ Abs 2: nicht bei unaufschiebbaren spezifischen staatlichen Tätigkeiten, „soweit“ deren Besonderheiten der Anwendung
 zwingend entgegenstehen. Abs 4: nicht für Betriebe und wo „sonst das Krankenanstalten-Arbeitszeitgesetzes Anwendung findet.“
 
