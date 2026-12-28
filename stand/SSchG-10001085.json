@@ -46,8 +46,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgSSchG/Erloeschen.lean",
         "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
-        "AustrianLawLean/SbgSSchG/Erloeschen.lean"
+        "AustrianLawLean/SbgSSchG/Snowboard.lean"
       ]
     },
     {
@@ -77,7 +78,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SbgSSchG/Erloeschen.lean",
-        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/SbgSSchG/Snowboard.lean"
       ]
     },
     {
@@ -106,7 +108,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/SbgSSchG/Uebergang.lean"
       ]
     },
     {
@@ -162,7 +165,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Betrieb.lean"
+        "AustrianLawLean/SbgSSchG/Betrieb.lean",
+        "AustrianLawLean/SbgSSchG/Snowboard.lean"
       ]
     },
     {
@@ -261,7 +265,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/SbgSSchG/Befugnis.lean",
-        "AustrianLawLean/SbgSSchG/Erloeschen.lean"
+        "AustrianLawLean/SbgSSchG/Erloeschen.lean",
+        "AustrianLawLean/SbgSSchG/Snowboard.lean"
       ]
     },
     {
@@ -276,6 +281,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/SbgSSchG/Betrieb.lean",
+        "AustrianLawLean/SbgSSchG/Snowboard.lean",
         "AustrianLawLean/SbgSSchG/Strafen.lean"
       ]
     },
@@ -306,7 +312,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Betrieb.lean"
+        "AustrianLawLean/SbgSSchG/Betrieb.lean",
+        "AustrianLawLean/SbgSSchG/Verband.lean"
       ]
     },
     {
@@ -320,7 +327,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Betrieb.lean"
+        "AustrianLawLean/SbgSSchG/Betrieb.lean",
+        "AustrianLawLean/SbgSSchG/Verband.lean"
       ]
     },
     {
@@ -518,6 +526,76 @@
       "dateien": [
         "AustrianLawLean/SbgSSchG/Ausbildung.lean"
       ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "LSB40015438",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Snowboard.lean"
+      ],
+      "hash": "sha256:11309ed5bfadfc3b75eb0bcd0ba654a15aac85e3c9793b1c25bea6d0f3ffdcba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40021517",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Verband.lean"
+      ],
+      "hash": "sha256:dbe69f551100e63292e402b51c7247cf676c2287534c43cad4afaef4248d8519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40021518",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Verband.lean"
+      ],
+      "hash": "sha256:205c8b434b95849acc23cb8534a30a2d9f282ad0b65911f83b222e37b386711c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40017787",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Kontrolle.lean"
+      ],
+      "hash": "sha256:d114f6706885235368f664f4200f71208f3bc8174469f15b63ccf6326a0c0e0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40005866",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Uebergang.lean"
+      ],
+      "hash": "sha256:bbde9e72b6a49b7f384b16f95b843bdf7b243f031893ab895cbeb4770b80a3be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
     }
   ]
 }

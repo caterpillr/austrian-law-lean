@@ -1,4 +1,8 @@
+import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.StmkJagdG.Jagdschutz
 import AustrianLawLean.TirJagdG.Jagdschutz
@@ -24,6 +28,7 @@ import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
@@ -202,10 +207,15 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
   befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
   Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
+* Die Zeilen zu Arbeitslosengeld, Kinderbetreuungs- und Pflegegeld, Studium, Wohnsitz, Aufenthalt, Miete, Versicherung, Insolvenz
+  und ähnlichen Alltagsfragen (Kennungen ab `alvg`, `kbgg`, `bpgg`, `stud`, `melde`, `nag` und weitere) halten Zahl und Einheit nur
+  aus dem Normtext fest. Sie sind nicht einzeln an die Fachfunktionen gebunden. § 55 StudFG, §§ 23 und 54 NAG und § 57 StbG haben
+  kein Modell.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -227,10 +237,16 @@ inductive Zeile
   | vorlageantrag
   | sozialhilfeBeschwerdeBgld
   | sozialhilfeBescheidBgld
+  | geldstrafeZahlen
   | finanzamtBeschwerde
   | finanzamtVorlage
   | arbeitnehmerveranlagung
-  | geldstrafeZahlen
+  | steuerNachzahlung
+  | finanzAufhebung
+  | baoAnzeige
+  | schenkungsmeldung
+  | abrechnungsbescheid
+  | grestEhewohnung
   | lenkerauskunft
   | abschleppen
   | kennzeichenHinterlegt
@@ -240,10 +256,6 @@ inductive Zeile
   | kraftstoffprobe
   | wunschkennzeichenZahlen
   | wunschkennzeichenVerlaengern
-  | steuerNachzahlung
-  | finanzAufhebung
-  | schulwiderspruch
-  | schulbeschwerde
   | nachschulung
   | zweitePhaseB
   | zweitePhaseMotorrad
@@ -266,6 +278,8 @@ inductive Zeile
   | heeresFuehrerschein
   | heeresFahrlehrer
   | uebungsfahrten
+  | schulwiderspruch
+  | schulbeschwerde
   | spitalRueckstandTirol
   | jagdpachtBgld
   | waehlerverzeichnisBerichtigung
@@ -281,6 +295,9 @@ inductive Zeile
   | tirJagdschutzFortbildung
   | gemeindegutBeitrag
   | ooeZaunZustimmung
+  | dsgBeschwerde
+  | gewoRuhen
+  | gewoGeschaeftsfuehrer
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -291,6 +308,9 @@ inductive Zeile
   | strafurteil
   | exekutionEinspruch
   | exekutionRekurs
+  | ioEroeffnung
+  | ioZahlungsplan
+  | ioRekurs
   | onlineKauf
   | ruecktrittUmstaende
   | kreditRuecktritt
@@ -298,6 +318,8 @@ inductive Zeile
   | gewaehrleistungImmobilie
   | gewaehrleistungSonstige
   | grundverkehrAntrag
+  | tkgRufnummer
+  | abgbRueckgriff
   | versRuecktritt
   | erstpraemie
   | folgepraemie
@@ -307,6 +329,10 @@ inductive Zeile
   | weiterPensionAntrag
   | selbstGeringfuegigAntrag
   | beitragGeringfuegig
+  | krankmeldung
+  | versPolizze
+  | versGruppe
+  | versHaftpflicht
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -318,6 +344,14 @@ inductive Zeile
   | vermieterSchaden
   | stmkBezug
   | stmkHausstand
+  | mrgGemeinde
+  | mrgUntermiete
+  | mrgEintritt
+  | mrgVeraenderung
+  | heizNachzahlung
+  | heizEinwendungen
+  | wggKaufangebot
+  | wggErsatz
   | kuendigungsanfechtung
   | krankenschutzNachJob
   | krankenschutzNachVersicherung
@@ -325,6 +359,9 @@ inductive Zeile
   | noeAnfechtung
   | ooeAnfechtung
   | sbgAnfechtung
+  | stmkDienstantritt
+  | stmkDienstpruefung
+  | stmkStrafregisterauskunft
   | buagTodesfall
   | buagAbgeltung
   | buagWinterfeiertage
@@ -334,8 +371,10 @@ inductive Zeile
   | teilzeitAnkuendigen
   | karenzAustritt
   | karenzMelden
+  | karenzVerlaengern
   | karenzNachAblehnung
   | papamonat
+  | wiedereingliederungAntreten
   | abfertigungErklaerung
   | bvKasseBeitritt
   | bvKasseAufforderung
@@ -347,6 +386,27 @@ inductive Zeile
   | selbstBeitragWeiter
   | selbstFreiwillig
   | selbstErklaerung
+  | avragWiderspruch
+  | glbgBewerbung
+  | glbgSexBelaestigung
+  | glbgBelaestigung
+  | glbgKuendigung
+  | alvgBescheidEinstellung
+  | alvgBescheidAnspruch
+  | alvgMeldung
+  | alvgSteuerbescheid
+  | alvgUmschulungsgeld
+  | alvgPensionsvorschuss
+  | kbggWahl
+  | kbggDauer
+  | kbggMeldung
+  | bpggMeldung
+  | bpggRuhen
+  | bpggNachlass
+  | bpggKarenzgeld
+  | bpggBescheid
+  | studMeldung
+  | studAusland
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -359,6 +419,18 @@ inductive Zeile
   | beihilfeMelden
   | bbpgVersorgungAntrag
   | bbpgErhoehungAntrag
+  | abgbNichtabstammung
+  | abgbObsorgeWiderruf
+  | eheAufhebung
+  | epgAufteilung
+  | meldeAnmeldung
+  | meldeAbmeldung
+  | meldeUmmeldung
+  | nagAnmeldung
+  | nagAufenthaltskarte
+  | nagBehebung
+  | nagVerspaetet
+  | stbgAnzeige
   | schadenersatz
   | vbgBauschaden
   | sbgVorarbeitenSchaden
@@ -367,9 +439,12 @@ inductive Zeile
   | tirRueckuebereignung
   | rechnungen
   | allgemeineVerjaehrung
+  | vogAntrag
   | jahresabschlussAufstellen
   | jahresabschlussVersammlung
   | jahresabschlussEinreichen
+  | ugbEinspruch
+  | gmbhAnfechtung
   deriving DecidableEq, Repr
 
 /-- Dauer einer Frist. -/
@@ -424,6 +499,9 @@ def dauer : Zeile → Dauer
   | .noeAnfechtung => .monate 1
   | .ooeAnfechtung => .monate 6
   | .sbgAnfechtung => .monate 6
+  | .stmkDienstantritt => .wochen 2
+  | .stmkDienstpruefung => .jahre 2
+  | .stmkStrafregisterauskunft => .monate 1
   | .buagTodesfall => .monate 3
   | .buagAbgeltung => .jahre 1
   | .buagWinterfeiertage => .jahre 3
@@ -505,6 +583,8 @@ def dauer : Zeile → Dauer
   | .weiterPensionAntrag => .monate 6
   | .selbstGeringfuegigAntrag => .wochen 6
   | .beitragGeringfuegig => .monate 2
+  | .krankmeldung => .wochen 1
+  | .wiedereingliederungAntreten => .monate 1
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -537,6 +617,66 @@ def dauer : Zeile → Dauer
   | .stmkJagdschutzKurs => .jahre 5
   | .tirJagdschutzFortbildung => .jahre 3
   | .gemeindegutBeitrag => .monate 1
+  | .baoAnzeige => .monate 1
+  | .schenkungsmeldung => .monate 3
+  | .abrechnungsbescheid => .jahre 5
+  | .grestEhewohnung => .monate 3
+  | .dsgBeschwerde => .jahre 1
+  | .gewoRuhen => .wochen 3
+  | .gewoGeschaeftsfuehrer => .monate 6
+  | .ioEroeffnung => .tage 60
+  | .ioZahlungsplan => .tage 14
+  | .ioRekurs => .tage 14
+  | .tkgRufnummer => .monate 1
+  | .abgbRueckgriff => .monate 3
+  | .versPolizze => .monate 1
+  | .versGruppe => .monate 1
+  | .versHaftpflicht => .wochen 1
+  | .mrgGemeinde => .wochen 4
+  | .mrgUntermiete => .jahre 3
+  | .mrgEintritt => .tage 14
+  | .mrgVeraenderung => .monate 2
+  | .heizNachzahlung => .monate 2
+  | .heizEinwendungen => .monate 6
+  | .wggKaufangebot => .monate 6
+  | .wggErsatz => .tage 14
+  | .avragWiderspruch => .monate 1
+  | .glbgBewerbung => .monate 6
+  | .glbgSexBelaestigung => .jahre 3
+  | .glbgBelaestigung => .jahre 1
+  | .glbgKuendigung => .tage 14
+  | .alvgBescheidEinstellung => .wochen 4
+  | .alvgBescheidAnspruch => .monate 3
+  | .alvgMeldung => .wochen 1
+  | .alvgSteuerbescheid => .wochen 2
+  | .alvgUmschulungsgeld => .wochen 4
+  | .alvgPensionsvorschuss => .tage 14
+  | .kbggWahl => .tage 14
+  | .kbggDauer => .tage 91
+  | .kbggMeldung => .wochen 2
+  | .bpggMeldung => .wochen 4
+  | .bpggRuhen => .monate 3
+  | .bpggNachlass => .monate 6
+  | .bpggKarenzgeld => .monate 2
+  | .bpggBescheid => .wochen 4
+  | .studMeldung => .wochen 2
+  | .studAusland => .monate 3
+  | .abgbNichtabstammung => .jahre 2
+  | .abgbObsorgeWiderruf => .wochen 8
+  | .eheAufhebung => .jahre 1
+  | .epgAufteilung => .jahre 1
+  | .meldeAnmeldung => .tage 3
+  | .meldeAbmeldung => .tage 3
+  | .meldeUmmeldung => .monate 1
+  | .nagAnmeldung => .monate 4
+  | .nagAufenthaltskarte => .monate 4
+  | .nagBehebung => .monate 6
+  | .nagVerspaetet => .wochen 2
+  | .stbgAnzeige => .monate 6
+  | .vogAntrag => .jahre 3
+  | .ugbEinspruch => .tage 14
+  | .gmbhAnfechtung => .monate 1
+  | .karenzVerlaengern => .monate 3
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -557,6 +697,8 @@ def zusatz : Zeile → Zusatz
   | .pflichtteil | .schadenersatz => .hoechstens (.jahre 30)
   | .vbgBauschaden => .danach (.jahre 1)
   | .scheidungVerschulden | .tirRueckuebereignung => .hoechstens (.jahre 10)
+  | .dsgBeschwerde => .hoechstens (.jahre 3)
+  | .abgbRueckgriff => .hoechstens (.jahre 5)
   | _ => .keiner
 
 /-- Die Frist, die nach der ersten läuft. -/
@@ -576,6 +718,8 @@ inductive Beginn
   /-- Kenntnis; war man durch den Zwang an der Beschwerde gehindert, das Ende der Behinderung. -/
   | kenntnisOderFreiheit
   | ausfertigung
+  | dienstantritt
+  | erstesAntreten
   | uebergabeMandat
   | bekanntgabe
   | zustellungUrteil
@@ -632,6 +776,7 @@ inductive Beginn
   | einreise
   | behoerdlicheEntscheidung
   | ausscheiden
+  | endeArbeitsunfaehigkeit
   | ausscheidenFachverwendung
   | erteilungBewilligung
   | letztePruefung
@@ -675,6 +820,7 @@ inductive Beginn
   | ausscheidenPension
   | beginnGeringfuegig
   | ablaufBeitragsmonat
+  | beginnArbeitsunfaehigkeit
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
@@ -686,6 +832,54 @@ inductive Beginn
   | kenntnisVomSchaden
   | verstaendigungRueckuebereignung
   | rueckuebereignungsAnlass
+  | zustellungMitteilung
+  | eintrittAenderung
+  | erlassungBescheid
+  | feststellungPv
+  | ausstellungBestaetigung
+  | ersterAntrag
+  | rueckwaertsAnspruchsende
+  | bekanntwerdenVeraenderung
+  | wegfallRuhensgrund
+  | todPflege
+  | beginnPflegekarenz
+  | unterkunftnahme
+  | aufgabeUnterkunft
+  | aenderungWohnsitz
+  | mitteilungTitel
+  | kenntnisFalschbehandlung
+  | kenntnisSachverhalt
+  | beginnAuslandsstudium
+  | eintrittEreignis
+  | erwerbSchenkung
+  | ablaufVerbuchungsjahr
+  | uebergabeWohnstaette
+  | kenntnisEreignis
+  | koerperverletzung
+  | ruhenWiederaufnahme
+  | ausscheidenGeschaeftsfuehrer
+  | zustellungOderBekanntmachung
+  | zahlungsunfaehigkeit
+  | mietvertragUntermiete
+  | todMieter
+  | zugangAnzeige
+  | abrechnung
+  | rechnungslegung
+  | angebotBauvereinigung
+  | aufloesungOderKuendigung
+  | ablehnungUebernahme
+  | ablehnungBewerbung
+  | belaestigung
+  | kenntnisAbstammung
+  | wirksamkeitBestimmung
+  | kenntnisIrrtumZwang
+  | rechtskraftAufloesung
+  | empfangPolizze
+  | ausscheidenGruppe
+  | eintrittHaftungstatsachen
+  | vertragsende
+  | erfuellungGewaehrleistung
+  | absendungKopie
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -711,6 +905,9 @@ def beginn : Zeile → Beginn
   | .wohnungszusage => .zusage
   | .kuendigungsanfechtung | .sbgAnfechtung => .zugangKuendigung
   | .noeAnfechtung | .ooeAnfechtung => .zugangBeendigung
+  | .stmkDienstantritt => .dienstantritt
+  | .stmkDienstpruefung => .erstesAntreten
+  | .stmkStrafregisterauskunft => .ausfertigung
   | .vbgBauschaden => .kenntnisEintritt
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
@@ -789,6 +986,8 @@ def beginn : Zeile → Beginn
   | .weiterPensionAntrag => .ausscheidenPension
   | .selbstGeringfuegigAntrag => .beginnGeringfuegig
   | .beitragGeringfuegig => .ablaufBeitragsmonat
+  | .krankmeldung => .beginnArbeitsunfaehigkeit
+  | .wiedereingliederungAntreten => .endeArbeitsunfaehigkeit
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -824,6 +1023,66 @@ def beginn : Zeile → Beginn
   | .stmkJagdschutzKurs => .letzteKursbestaetigung
   | .tirJagdschutzFortbildung => .fortbildungsfristBeginn
   | .gemeindegutBeitrag => .zustellung
+  | .baoAnzeige => .eintrittEreignis
+  | .schenkungsmeldung => .erwerbSchenkung
+  | .abrechnungsbescheid => .ablaufVerbuchungsjahr
+  | .grestEhewohnung => .uebergabeWohnstaette
+  | .dsgBeschwerde => .kenntnisEreignis
+  | .gewoRuhen => .ruhenWiederaufnahme
+  | .gewoGeschaeftsfuehrer => .ausscheidenGeschaeftsfuehrer
+  | .ioEroeffnung => .zahlungsunfaehigkeit
+  | .ioZahlungsplan => .mahnung
+  | .ioRekurs => .zustellungOderBekanntmachung
+  | .tkgRufnummer => .vertragsende
+  | .abgbRueckgriff => .erfuellungGewaehrleistung
+  | .versPolizze => .empfangPolizze
+  | .versGruppe => .ausscheidenGruppe
+  | .versHaftpflicht => .eintrittHaftungstatsachen
+  | .mrgGemeinde => .zustellung
+  | .mrgUntermiete => .mietvertragUntermiete
+  | .mrgEintritt => .todMieter
+  | .mrgVeraenderung => .zugangAnzeige
+  | .heizNachzahlung => .abrechnung
+  | .heizEinwendungen => .rechnungslegung
+  | .wggKaufangebot => .angebotBauvereinigung
+  | .wggErsatz => .aufloesungOderKuendigung
+  | .avragWiderspruch => .ablehnungUebernahme
+  | .glbgBewerbung => .ablehnungBewerbung
+  | .glbgSexBelaestigung => .belaestigung
+  | .glbgBelaestigung => .belaestigung
+  | .glbgKuendigung => .zugangKuendigung
+  | .alvgBescheidEinstellung => .zustellungMitteilung
+  | .alvgBescheidAnspruch => .zustellungMitteilung
+  | .alvgMeldung => .eintrittAenderung
+  | .alvgSteuerbescheid => .erlassungBescheid
+  | .alvgUmschulungsgeld => .feststellungPv
+  | .alvgPensionsvorschuss => .ausstellungBestaetigung
+  | .kbggWahl => .ersterAntrag
+  | .kbggDauer => .rueckwaertsAnspruchsende
+  | .kbggMeldung => .eintrittAenderung
+  | .bpggMeldung => .bekanntwerdenVeraenderung
+  | .bpggRuhen => .wegfallRuhensgrund
+  | .bpggNachlass => .todPflege
+  | .bpggKarenzgeld => .beginnPflegekarenz
+  | .bpggBescheid => .zustellungMitteilung
+  | .studMeldung => .kenntnisSachverhalt
+  | .studAusland => .beginnAuslandsstudium
+  | .abgbNichtabstammung => .kenntnisAbstammung
+  | .abgbObsorgeWiderruf => .wirksamkeitBestimmung
+  | .eheAufhebung => .kenntnisIrrtumZwang
+  | .epgAufteilung => .rechtskraftAufloesung
+  | .meldeAnmeldung => .unterkunftnahme
+  | .meldeAbmeldung => .aufgabeUnterkunft
+  | .meldeUmmeldung => .aenderungWohnsitz
+  | .nagAnmeldung => .einreise
+  | .nagAufenthaltskarte => .einreise
+  | .nagBehebung => .mitteilungTitel
+  | .nagVerspaetet => .wegfallHindernis
+  | .stbgAnzeige => .kenntnisFalschbehandlung
+  | .vogAntrag => .koerperverletzung
+  | .ugbEinspruch => .zustellung
+  | .gmbhAnfechtung => .absendungKopie
+  | .karenzVerlaengern => .karenzEnde
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -842,6 +1101,8 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .stmkDienstantritt | .stmkDienstpruefung => .offen
+  | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
@@ -855,7 +1116,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -867,6 +1128,9 @@ def frei : Zeile → Frei
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
+  | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
+  | .karenzVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1663,6 +1927,19 @@ theorem dauer_passt_sozialversicherung :
       ASVG.FreiwilligeVersicherung16.monatsletzter
         ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
 
+/-- Krankmeldung (§ 143 Abs 1 Z 1 und Abs 2 ASVG): Wird am letzten Tag der Woche gemeldet, ruht das Krankengeld nicht; einen
+    Tag später ruht es für die Tage davor. Tag 1 ist der Beginn der Arbeitsunfähigkeit. -/
+theorem dauer_passt_wiedereingliederungAntreten :
+    ASVG.Wiedereingliederung143d.antrittRechtzeitig ⟨2026, 4, 1⟩ ((dauer .wiedereingliederungAntreten).ab ⟨2026, 4, 1⟩) = .ja ∧
+    ASVG.Wiedereingliederung143d.antrittRechtzeitig ⟨2026, 4, 1⟩ (((dauer .wiedereingliederungAntreten).ab ⟨2026, 4, 1⟩).plusTage 4)
+      = .nein := by decide +kernel
+
+theorem dauer_passt_krankmeldung :
+    ASVG.Krankengeld.ruhtWegenMeldungAm
+      (((dauer .krankmeldung).ab ⟨2027, 1, 11⟩).toTag - (⟨2027, 1, 11⟩ : Datum).toTag + 1) 1 = false ∧
+    ASVG.Krankengeld.ruhtWegenMeldungAm
+      (((dauer .krankmeldung).ab ⟨2027, 1, 11⟩).toTag - (⟨2027, 1, 11⟩ : Datum).toTag + 2) 1 = true := by decide +kernel
+
 /-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
     und am Tag danach. -/
 theorem dauer_passt_wohnen :
@@ -1812,6 +2089,17 @@ theorem frei_passt_vertragsbedienstete_laender :
     SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
     (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
 
+/-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
+    rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei
+    Dienstantritt und Prüfung auf den nächsten Werktag rückt, ist offen). -/
+theorem dauer_passt_stmk_gemeindedienst :
+    StmkGVBG.Aufnahme.vertragAusserKraft .keine argKalender true ⟨2027, 1, 12⟩ (some ((dauer .stmkDienstantritt).ab ⟨2027, 1, 12⟩)) .ja = .nein ∧
+    StmkGVBG.Aufnahme.vertragAusserKraft .keine argKalender true ⟨2027, 1, 12⟩ (some ⟨2027, 1, 27⟩) .ja = .ja ∧
+    StmkGVBG.Aufnahme.wiederholungZulaessig .keine argKalender ⟨2027, 1, 12⟩ ((dauer .stmkDienstpruefung).ab ⟨2027, 1, 12⟩) 1 = some .ja ∧
+    StmkGVBG.Aufnahme.wiederholungZulaessig .keine argKalender ⟨2027, 1, 12⟩ ⟨2029, 1, 13⟩ 1 = some .nein ∧
+    StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ((dauer .stmkStrafregisterauskunft).ab ⟨2027, 1, 12⟩) = true ∧
+    StmkGVBG.Aufnahme.auskunftAktuell ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = false := by decide +kernel
+
 /-- Vorarlberg § 38 Abs 7: Bei Kenntnis am 12. Jänner 2027 ist die Geltendmachung am 12. Jänner 2029 rechtzeitig, am 16. nicht mehr;
     die Festsetzung ist binnen eines Jahres nach der Geltendmachung zu beantragen (Satz 2). -/
 theorem dauer_passt_vbgBauschaden :
@@ -1870,6 +2158,7 @@ theorem dauer_passt_strassenrecht :
     (frei .tirRueckuebereignung).nachHeiligabend = none := by
   decide +kernel
 
+
 /-! ## Ein Beispiel je Lebensbereich -/
 
 /-- Die Lebensbereiche der Seite. -/
@@ -1880,7 +2169,9 @@ inductive Bereich
   | versicherung
   | wohnen
   | arbeit
+  | arbeitslosKind
   | familieErbe
+  | wohnsitz
   | schaden
   | firma
   deriving DecidableEq, Repr
@@ -1893,7 +2184,9 @@ def beispiel : Bereich → Datum × Datum
   | .versicherung => (⟨2027, 3, 5⟩, ⟨2030, 3, 5⟩)
   | .wohnen => (⟨2027, 1, 31⟩, ⟨2026, 12, 31⟩)
   | .arbeit => (⟨2024, 12, 31⟩, ⟨2026, 12, 31⟩)
+  | .arbeitslosKind => (⟨2026, 12, 10⟩, ⟨2027, 3, 10⟩)
   | .familieErbe => (⟨2027, 3, 12⟩, ⟨2030, 3, 12⟩)
+  | .wohnsitz => (⟨2027, 1, 15⟩, ⟨2027, 2, 15⟩)
   | .schaden => (⟨2026, 12, 3⟩, ⟨2029, 12, 3⟩)
   | .firma => (⟨2026, 12, 31⟩, ⟨2027, 9, 30⟩)
 
@@ -2196,5 +2489,18 @@ theorem dauer_passt_kjht_massnahme :
 theorem friedhofsgebuehr_hinweis :
     VbgBestG.Gebuehren.faellig ⟨2027, 3, 1⟩ = some (.am (⟨2027, 4, 1⟩ : Datum).toTag) := by
   decide +kernel
+
+/-- Mitteilung über das Arbeitslosengeld, zugestellt am 10. Dezember 2026: Bis 10. März 2027 kann ein Bescheid verlangt werden. -/
+theorem beispiel_arbeitslosKind :
+    AlVG.ZustaendigkeitAntragVerfahren.folgeMitteilung AVG.Fristen.kalender2026 true true (beispiel .arbeitslosKind).1 none
+      (beispiel .arbeitslosKind).2 = .fristLaeuft ∧
+    AlVG.ZustaendigkeitAntragVerfahren.folgeMitteilung AVG.Fristen.kalender2026 true true (beispiel .arbeitslosKind).1 none
+      ⟨2027, 3, 11⟩ = .entschiedeneSache ∧
+    (dauer .alvgBescheidAnspruch).zahl = 3 := by decide +kernel
+
+/-- Änderung der Wohnsitzqualität am 15. Jänner 2027: Die Ummeldung am 15. Februar ist rechtzeitig. -/
+theorem beispiel_wohnsitz :
+    MeldeG.Meldepflicht.ummeldungQualitaetRechtzeitig argKalender (beispiel .wohnsitz).1 (beispiel .wohnsitz).2 = .ja ∧
+    (dauer .meldeUmmeldung).zahl = 1 := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

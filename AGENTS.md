@@ -600,6 +600,8 @@ prüfbar und aussagekräftig** ist:
      Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_GRUPPEN` in `site/build.py` (Zwischentitel mit
      Quelle, Ausgabe, Menüname, Satz); daraus kommen Bau, Menü „Alltag“ und die Tabellen auf `uebersichten.html`. Die vier Lebensbereiche
      dort (Wohnen, Arbeit, Verkehr, Erben) sind Handarbeit in `site/uebersichten.md`: neue wichtige Fragenseiten dort verlinken.
+     Die Themenseiten der Verträge mit anderen Ländern (`VERTRAG_SEITEN`) stehen nicht im Menü: Dort steht nur die Dachseite
+     `vertraege.html`, die nach Thema und Land zu ihnen führt (Haralds Entscheidung 28. 12. 2026).
    * **Suche:** Seiten (Titel, Name im Menü, Stichwörter), einzelne Fragen und Paragraphen („§ 1319a ABGB“); Regeln in `web/src/lib/suchkern.ts`,
      Test `web/test/suche.test.ts`. Jede neue Hauptseite bekommt in `site/suche.json` die Wörter, die Leute tippen, die aber nicht im Titel
      stehen („Angeln“ für „Jagen und Fischen“).
@@ -620,6 +622,11 @@ prüfbar und aussagekräftig** ist:
      `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
      `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/sachgebiet/<id>.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
+   * **Suche über alle Tabellen einer Seite:** Eine Übersichtsseite mit vielen Tabellen setzt vor die erste
+     `<div class="tabellensuche" data-ohne="Spalte|Spalte" data-dauer="Spalte"></div>` (Muster: `site/fristen.md`). `data-ohne` nennt
+     Spalten, die nicht durchsucht werden; `data-dauer` (wahlweise) eine Spalte mit „2 Wochen“, „1 Jahr, höchstens 3 Jahre“ und
+     ähnlich für die Auswahl nach Dauer. `web/src/scripts/tabellensuche.ts` zeigt die Trefferzahl und blendet Abschnitte ohne Treffer
+     aus; ohne JavaScript bleibt das Element leer.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.

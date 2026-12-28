@@ -86,6 +86,7 @@ SOLL = [
     ("feuerwehr", "Feuerwehrgesetze der Länder", "", "Altersgrenzen/Uebersicht", "5bf0352a78"),
     ("integrationskurs", "§ 4 Integrationsgesetz", "NOR40244536", "IntG/Zielgruppen", "860c55b088"),
     ("selbstPension", "§ 16a ASVG", "NOR40027849", "ASVG/FreiwilligeVersicherung16", "665b78ceed"),
+    ("heilbehelfeFrei", "§ 137 ASVG", "NOR40061065", "ASVG/Heilbehelfe137", "8c73512596"),
     ("jugendlichenuntersuchung", "§ 132a ASVG", "NOR40211066", "ASVG/Vorsorge132", "95b4e16422"),
     ("schilehrerKaernten", "§ 9 Kärntner Schischulgesetz", "LKT40016794", "KtnSSchG/Ausbildung", "57f0856089"),
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "b5746a7493"),
@@ -117,7 +118,7 @@ SOLL = [
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
-    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437", "SbgSSchG/Ausbildung", "a62f484b5b"),
+    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a + § 18b Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437 LSB40015438", "SbgSSchG/Ausbildung SbgSSchG/Snowboard", "a3f2f9db4f"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
     ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "6bda9f8b4a"),
@@ -133,6 +134,7 @@ SOLL = [
     ("lehrvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "a171c30b2f"),
     ("eigenhaendigTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "ae844ab10b"),
     ("ehe", "§ 1 Ehegesetz", "NOR40270601", "EheG/Ehefaehigkeit", "4b7c00f837"),
+    ("zahnspange", "§ 153a ASVG", "NOR40211074", "ASVG/Zahn153", "ee33c76676"),
     ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "40b29ff7e1"),
     ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8ad2f242cd"),
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
@@ -235,7 +237,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "cb324d443bcabc40"
+REST = "017f6c421e01bbf8"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

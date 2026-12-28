@@ -9,6 +9,7 @@ import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.MTDG.Pflichten
@@ -110,6 +111,7 @@ inductive Zeile
   | rechtsanwalt
   | mediator
   | fortpflanzung
+  | organspende
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -154,6 +156,7 @@ def jahre : Zeile → Nat
   | .rechtsanwalt => 5
   | .mediator => 7
   | .fortpflanzung => 30
+  | .organspende => 30
 
 /-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
@@ -184,7 +187,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung, .organspende].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -269,6 +272,12 @@ theorem zahl_oldtimer_pruefnachweis :
 theorem zahl_arbeitsunfall :
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall)).toTag - 1)) = some .ja ∧
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall))) = some .nein := by
+  decide +kernel
+
+/-- §§ 3e und 3f KAKuG: Unterlagen über den Weg eines gespendeten Organs mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/
+theorem zahl_organspende :
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende)) = .ja ∧
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende))) = .offen := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
