@@ -2562,6 +2562,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
+import AustrianLawLean.Fragen.SeilbahnBetrieb
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
 import AustrianLawLean.Fragen.Sonderabgaben
@@ -4745,7 +4746,11 @@ import AustrianLawLean.SchVG.Landesvertretung
 import AustrianLawLean.SchVG.Sitzungen
 import AustrianLawLean.SchVG.Wahl
 import AustrianLawLean.SchZG.Schuljahr
+import AustrianLawLean.SeilbG.Anlage
+import AustrianLawLean.SeilbG.Betrieb
+import AustrianLawLean.SeilbG.Genehmigung
 import AustrianLawLean.SeilbG.Konzession
+import AustrianLawLean.SeilbG.Strafen
 import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze

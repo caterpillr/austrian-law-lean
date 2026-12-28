@@ -3970,7 +3970,11 @@
 | [`SchVG/Sitzungen.lean`](AustrianLawLean/SchVG/Sitzungen.lean) | §§ 4, 30, 30a, 33 und 34 Abs 2 SchVG (Antwortfrist, Sitzungen, Schülerparlament, Beschlüsse) | `ausschuss_ohne_erleichterung`, `nach_einer_stunde_lesarten`, `erste_sitzung_2026` |
 | [`SchVG/Wahl.lean`](AustrianLawLean/SchVG/Wahl.lean) | §§ 7 Abs 4, 8 bis 20 SchVG (Wahl der Landesschülervertretung) | `punkte_ueberzaehlige_namen`, `sichere_mitglieder_le`, `anfechtung_gemischt_offen` |
 | [`SchZG/Schuljahr.lean`](AustrianLawLean/SchZG/Schuljahr.lean) | § 2 SchZG | `schulbeginn_fenster`, `fenster_aneinander` |
+| [`SeilbG/Anlage.lean`](AustrianLawLean/SeilbG/Anlage.lean) | §§ 2, 3, 5, 6, 13, 14, 16 SeilbG | `behoerde_sesselbahn`, `oeffentlich_gdw`, `neueGenehmigung_schlepplift` |
+| [`SeilbG/Betrieb.lean`](AustrianLawLean/SeilbG/Betrieb.lean) | § 3 SeilbÜV 2013, §§ 49, 51, 81 Abs 1, 84, 104 Abs 2, 110 Abs 2, 121 SeilbG | `pruefstand_grenzen`, `unfallmeldung_systeme`, `genehmigung_erloschen_grenzen` |
+| [`SeilbG/Genehmigung.lean`](AustrianLawLean/SeilbG/Genehmigung.lean) | §§ 18, 19, 20, 22 Abs 2, 23, 24 Abs 1 Z 10, 38, 43 Abs 1, 53, 54, 56 Abs 1 SeilbG | `bauverbot_grenzen`, `genehmigungsfrei_gdw`, `bedenken_nur_hinreichend` |
 | [`SeilbG/Konzession.lean`](AustrianLawLean/SeilbG/Konzession.lean) | §§ 27 Z 2, 28 Abs 1, 3, 4, 49a Abs 2 SeilbG, § 4 SeilGV, LVwG-2026/15/0885-5 | `verlaengerungsAntrag_gdw`, `einstellung_lesarten_offen`, `entscheidung_spaet_verlaengert_gdw`, `generalrevision_lvwg_tirol` |
+| [`SeilbG/Strafen.lean`](AustrianLawLean/SeilbG/Strafen.lean) | §§ 113, 114, 115, 116, 122 Abs 1 SeilbG | `strafrahmen_alt`, `einstellung_strafbar_gdw`, `strafrahmen_hoechstens` |
 | [`SHGG/Anrechnung.lean`](AustrianLawLean/SHGG/Anrechnung.lean) | §§ 3, 7 SH-GG (Anrechnung, Schonvermögen 600 %, Erwerbsfreibetrag) | `schonvermoegen_freibetrag`, `leistung_antiton`, `befristung_hoechstens_zwoelf` |
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
