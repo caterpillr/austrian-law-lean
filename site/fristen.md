@@ -11,6 +11,8 @@ Vertrag oder ein Sondergesetz etwas anderes vorsehen.
 In der Spalte „Freie Tage“ heißt „nächster Werktag“: Endet die Frist an einem Samstag, Sonntag oder Feiertag (bei Behörden und Gerichten
 auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember dazu zählt, ist verschieden. Mehr unter [Freie Tage und Post](#freie-tage-und-post).
 
+<div class="tabellensuche" data-ohne="Ab wann|Freie Tage|Versäumt?|Beispiel" data-dauer="Dauer"></div>
+
 ## Behörde und Steuer
 
 ### Bescheide und Strafen
