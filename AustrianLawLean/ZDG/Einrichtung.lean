@@ -26,7 +26,8 @@ Zitate:
   keine Zivildienstpflichtigen durch Bedarfsanmeldung im Sinne des § 8 Abs. 3 beantragt hat.“
 * **§ 4 Abs 4a:** „Der Ausspruch nach Abs. 1 Z 2 kann vom Landeshauptmann von Amts wegen abgeändert werden, wenn im Zuge der behördlichen
   Überwachung festgestellt wird, dass in den drei vorangegangenen Jahren der angemeldete Bedarf jährlich im Durchschnitt weniger als
-  70 Prozent der in der Einrichtung zugelassenen Zivildienstplätze beträgt.“
+  70 Prozent der in der Einrichtung zugelassenen Zivildienstplätze beträgt. Die zugelassene Anzahl der Zivildienstplätze kann auf den
+  Durchschnittswert der Bedarfsmeldungen der vorangegangenen drei Jahre abgesenkt werden.“
 * **§ 4 Abs 5** (Satz über die Bedarfsdeckung): „Unterschreitet die Bedarfsdeckung der Zivildiensteinrichtungen im Bundesgebiet im
   vorangegangenen Kalenderjahr den Wert von 90%, können Anerkennungen zusätzlicher Einrichtungen und Plätze nur im Bereich der in den § 8
   Abs. 1 angeführten Sparten erfolgen.“
@@ -43,7 +44,7 @@ ZDG-Module (`AustrianLawLean.ZDG.Dienstfreistellung`) nimmt das Modell den 19. J
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §4" --gericht Vwgh --text` (41 Treffer, die ersten 10 gelesen), `"ZDG §38"`
+Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §4" --gericht Vwgh --text` (41 Treffer, die ersten 10 gelesen, die übrigen überflogen, kein Widerspruch gefunden), `"ZDG §38"`
 (3 Treffer).
 * **VwGH 14. 2. 2024, Ro 2021/11/0009** (Rechtssatz, `ECLI:AT:VWGH:2024:RO2021110009.J04`): Bei § 4 Abs 4 Z 3 kommt es »nicht auf die bloße
   Anzahl der festgestellten Pflichtverstöße, sondern vielmehr auf Art und Ausmaß des Fehlverhaltens des Rechtsträgers an. Auch eine
@@ -55,12 +56,11 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §4" --gericht Vwgh --tex
 Gelesen in `NOR40270926` (§ 76c ZDG): § 4 Abs 1 Z 2 gilt in der Fassung seit 1. Oktober 2013 (Abs 31), § 4 Abs 4a seit 1. Jänner 2019
 (Abs 37), § 4 Abs 3 Z 2 und 3, Abs 4 Z 5 und § 38 Abs 5a seit 1. Juli 2019 (Abs 38; Übergang in § 76b Abs 13), § 4 Abs 5 und § 39 Abs 1 Z 1
 in der Fassung BGBl. I Nr. 104/2024 (Abs 39, Tag dort als ‚XX. XXXX 202X‘; Annahme 19. Juli 2024). Für frühere Tage geben die Funktionen
-mit Stichtag `none`. `inBetracht`, `keineBedarfsanmeldung` und `unterSiebzigProzent` sind Bausteine ohne eigenen Stichtag.
+mit Stichtag `none`. `widerrufen` antwortet für alle sechs Gründe erst ab 1. Juli 2019, weil die Z 5 erst seit diesem Tag gilt (die
+Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSiebzigProzent` sind Bausteine ohne eigenen Stichtag.
 
 ## Befunde
 
-* **Gewinnorientierte Firmen kommen nicht in Betracht** (`gewinnorientiert_nein`): eine sonstige juristische Person nur, wenn sie nicht auf
-  Gewinn berechnet ist und Leitung oder Sitz im Inland hat.
 * **Jeder Widerrufsgrund genügt** (`grund_genuegt`): Steht eine der sechs Ziffern fest, ist zu widerrufen.
 * **Genau 70 Prozent schützen die Plätze** (`siebzig_prozent_genau_keine_kuerzung`): Gekürzt werden darf nur bei weniger.
 * **Genau 90 Prozent sperren nichts** (`neunzig_prozent_genau_offen`): Die Sparten-Beschränkung greift nur darunter.
@@ -99,7 +99,7 @@ mit Stichtag `none`. `inBetracht`, `keineBedarfsanmeldung` und `unterSiebzigProz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 38, 39 ZDG (Anerkennung und Widerruf der Einrichtungen, Vorgesetzte, Meldungen) | `gewinnorientiert_nein`, `grund_genuegt`, `siebzig_prozent_genau_keine_kuerzung`
+-- Modultabelle: §§ 4, 38, 39 ZDG (Anerkennung und Widerruf der Einrichtungen, Vorgesetzte, Meldungen) | `grund_genuegt`, `siebzig_prozent_genau_keine_kuerzung`
 
 namespace AustrianLawLean.ZDG.Einrichtung
 
@@ -139,7 +139,7 @@ def inBetracht : Traeger → Bool
   | .juristischePerson n s => n && s
   | .keineJuristischePerson => false
 
-/-- Befund: Ein auf Gewinn berechnetes Unternehmen kommt nicht in Betracht. -/
+/-- Befund: Ein auf Gewinn berechnetes Unternehmen kommt nicht in Betracht. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem gewinnorientiert_nein (s : Bool) : inBetracht (.juristischePerson false s) = false := by rfl
 
 example : inBetracht (.juristischePerson false true) = false := gewinnorientiert_nein true
@@ -195,7 +195,7 @@ def keinModulnachweis (anerkannt : Datum) (letzter : Option Datum) (stichtag : D
       | some n => (rechtzeitigMitOderOhneVerschiebung (n.plusJahre 3) stichtag).nicht
       | none =>
         if Datum.lt anerkannt abJuli2019 then .ja
-        else if Datum.lt (anerkannt.plusJahre 3) stichtag then .ja else .offen)
+        else (rechtzeitigMitOderOhneVerschiebung (anerkannt.plusJahre 3) stichtag).nicht.oder .offen)
 
 /-- § 4 Abs 4 Z 6: Wurden drei Jahre lang keine Zivildienstpflichtigen angemeldet? `seit`: letzte Bedarfsanmeldung, sonst die Anerkennung.
     @key 10005603/p4/abs4/z6 -/
@@ -362,7 +362,8 @@ example :
 example :
     keinModulnachweis ⟨2010, 1, 1⟩ none ⟨2020, 6, 30⟩ = some .nein ∧ keinModulnachweis ⟨2010, 1, 1⟩ none ⟨2020, 7, 1⟩ = some .ja ∧
     keinModulnachweis ⟨2019, 6, 30⟩ none ⟨2020, 6, 30⟩ = some .nein ∧ keinModulnachweis ⟨2019, 1, 1⟩ none ⟨2020, 7, 1⟩ = some .ja ∧ keinModulnachweis ⟨2019, 7, 1⟩ none ⟨2020, 6, 30⟩ = some .offen ∧
-    keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 10⟩ = some .offen ∧ keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 11⟩ = some .ja := by
+    keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 10⟩ = some .offen ∧ keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 11⟩ = some .offen ∧
+    keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 12⟩ = some .ja := by
   decide
 
 end AustrianLawLean.ZDG.Einrichtung

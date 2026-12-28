@@ -54,8 +54,6 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 
 ## Befunde
 
-* **Ein Streik allein unterbricht nicht** (`streik_ohne_einfluss_auf_unterbrechung`): § 19 Abs 3 nennt nur die Z 1, 2 und 3 des § 18. Ein
-  Streik verlangt eine andere Zuweisung; ob unterbrochen wird, hängt nicht von ihm ab.
 * **Erst die andere Tätigkeit im Haus** (`andere_taetigkeit_schliesst_wechsel_aus`): Fehlen Eignung oder Bedarf und ist eine andere
   Tätigkeit in derselben Einrichtung möglich, ist kein Wechsel nach Z 2 oder Z 3 geboten.
 * **Beschwerde bremst nicht von selbst** (`ohne_antrag_keine_wirkung`): Gegen Zuweisung und Entlassung gibt es die aufschiebende Wirkung nur
@@ -71,6 +69,7 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 
 ## Nicht modelliert
 
+* Das Ende des Dienstes (`dienstverhaeltnisBegonnen` sagt nur, dass er begonnen hat; ohne Stichtag).
 * @nicht-modelliert 10005603/p11/abs1: Inhalt des Zuweisungsbescheids.
 * @nicht-modelliert 10005603/p19/abs1: wer die Verfügung anstößt (Amts wegen, Antrag); kein Merkmal, das eine Folge ändert.
 * @nicht-modelliert 10005603/p19/abs2: amtsärztliches Gutachten im Zweifel, Verfahren.
@@ -84,7 +83,7 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2a, 11, 17 bis 19 ZDG (Änderung der Zuweisung, aufschiebende Wirkung, Beginn) | `streik_ohne_einfluss_auf_unterbrechung`, `andere_taetigkeit_schliesst_wechsel_aus`, `beginn_ist_monatserster`
+-- Modultabelle: §§ 2a, 11, 17 bis 19 ZDG (Änderung der Zuweisung, aufschiebende Wirkung, Beginn) | `andere_taetigkeit_schliesst_wechsel_aus`, `beginn_ist_monatserster`
 
 namespace AustrianLawLean.ZDG.Aenderung
 
@@ -150,7 +149,7 @@ def unterbrechung (l : Lage) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag abNovelle2005 then none
   else some ((paragraf18Z1bis3 l).und l.andereEinrichtungZuFinden.nicht)
 
-/-- Befund: Ob ein Streik vorliegt, ändert an der Unterbrechung nichts. -/
+/-- Befund: Ob ein Streik vorliegt, ändert an der Unterbrechung nichts. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem streik_ohne_einfluss_auf_unterbrechung (l : Lage) (s : Bool) (t : Datum) :
     unterbrechung { l with streikOderAussperrung := s } t = unterbrechung l t := rfl
 
@@ -245,8 +244,9 @@ def beginnAbleistung (antritt : Datum) (ordentlich : Bool) : Option Datum :=
   else some (if ordentlich then ⟨antritt.jahr, antritt.monat, 1⟩ else antritt)
 
 /-- § 11 Abs 2 Satz 1: Zivildienstleistender ist man ab dem Tag, an dem der Dienst anzutreten ist, nicht schon ab dem Monatsersten.
+    `true` heißt nur, dass das Dienstverhältnis begonnen hat; sein Ende ist nicht modelliert.
     @key 10005603/p11/abs2/satz1 -/
-def zivildienstleistenderAm (antritt heute : Datum) : Bool := Datum.le antritt heute
+def dienstverhaeltnisBegonnen (antritt heute : Datum) : Bool := Datum.le antritt heute
 
 /-- Befund: Beim ordentlichen Zivildienst ist der Beginn der Monatserste des Antrittsmonats. -/
 theorem beginn_ist_monatserster (a : Datum) (h : Datum.lt a abNovelle2005 = false) :
@@ -260,7 +260,7 @@ example : beginnAbleistung ⟨2027, 3, 2⟩ true = some ⟨2027, 3, 1⟩ := begi
 example :
     beginnAbleistung ⟨2027, 3, 1⟩ true = some ⟨2027, 3, 1⟩ ∧ beginnAbleistung ⟨2027, 3, 2⟩ false = some ⟨2027, 3, 2⟩ ∧
     beginnAbleistung ⟨2005, 9, 2⟩ true = none ∧
-    zivildienstleistenderAm ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = false ∧ zivildienstleistenderAm ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = true := by decide
+    dienstverhaeltnisBegonnen ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = false ∧ dienstverhaeltnisBegonnen ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = true := by decide
 
 /-! ## Grenztage der Fassungen -/
 

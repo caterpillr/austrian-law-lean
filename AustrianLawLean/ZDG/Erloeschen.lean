@@ -171,8 +171,8 @@ example :
 
 /-- § 6b Abs 3 und 4: Ist die Person wieder zivildienstpflichtig, weil die Aufnahme in eine der Verwendungen nicht rechtzeitig erfolgt ist?
     `beginn`: Rechtskraft des Bescheides (Lesart), `aufnahme`: Tag der tatsächlichen Aufnahme, `none`: (noch) keine; `nachgewiesen`: Die
-    Aufnahme ist der Zivildienstserviceagentur nachgewiesen. `ja`: wieder zivildienstpflichtig. Fehlt nur der Nachweis, ist es offen: Der
-    Text nennt dafür keine eigene Frist. `none` vor 2019.
+    Aufnahme ist der Zivildienstserviceagentur nachgewiesen. `ja`: wieder zivildienstpflichtig. Fehlt nur der Nachweis, ist es innerhalb der
+    Frist des Abs 3 `nein` (sie läuft noch), danach `offen`: Ob ‚Andernfalls‘ auch am Nachweis hängt, sagt der Text nicht. `none` vor 2019.
     @key 10005603/p6b/abs4/satz1
     @key 10005603/p6b/abs4/satz2 -/
 def wiederZivildienstpflichtig (beginn : Datum) (aufnahme : Option Datum) (nachgewiesen : Bool) (heute : Datum) : Option Wertung :=
@@ -180,7 +180,7 @@ def wiederZivildienstpflichtig (beginn : Datum) (aufnahme : Option Datum) (nachg
   else
     let ende := beginn.plusMonate 12
     match aufnahme with
-    | some a => some ((rechtzeitigMitOderOhneVerschiebung ende a).nicht.oder (if nachgewiesen then .nein else .offen))
+    | some a => some ((rechtzeitigMitOderOhneVerschiebung ende a).nicht.oder (if nachgewiesen then .nein else (rechtzeitigMitOderOhneVerschiebung ende heute).nicht.und .offen))
     | none => some (rechtzeitigMitOderOhneVerschiebung ende heute).nicht
 
 /-- Beispiele: Rechtskraft am 1. März 2027: Aufnahme am 1. März 2028 rechtzeitig, am 2. März 2028 zu spät; ohne Aufnahme ist die Person nach
@@ -193,8 +193,9 @@ example :
     wiederZivildienstpflichtig ⟨2018, 3, 1⟩ none true ⟨2028, 3, 2⟩ = none := by
   decide +kernel
 
-/-- Beispiel: Rechtzeitig aufgenommen, aber nicht nachgewiesen: offen. -/
-example : wiederZivildienstpflichtig ⟨2027, 3, 1⟩ (some ⟨2027, 6, 1⟩) false ⟨2028, 6, 1⟩ = some .offen := by
+/-- Beispiel: Rechtzeitig aufgenommen, aber nicht nachgewiesen: während der Frist nicht wieder zivildienstpflichtig, danach offen. -/
+example : wiederZivildienstpflichtig ⟨2027, 3, 1⟩ (some ⟨2027, 6, 1⟩) false ⟨2027, 7, 1⟩ = some .nein ∧
+    wiederZivildienstpflichtig ⟨2027, 3, 1⟩ (some ⟨2027, 6, 1⟩) false ⟨2028, 6, 1⟩ = some .offen := by
   decide +kernel
 
 /-- Die drei Wege aus der Zivildienstpflicht. -/

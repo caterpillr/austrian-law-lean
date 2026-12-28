@@ -67,6 +67,8 @@ und Abs 3 Z 3 stammen aus der Novelle BGBl. I Nr. 106/2005 (§ 76c Abs 21). Für
 ## Nicht modelliert
 
 * Ob überhaupt ein Verstoß gegen § 5 Abs 5 vorliegt (15 Jahre, Ausnahmebescheid, Feststellung nach dem 30. September 2005): Eingabe.
+* Spätere Änderungen der Zuweisung und die neue Zuweisung nach einer Unterbrechung (§ 19 Abs 3): Die Eingabe `zustellung` ist die erste
+  Zustellung des laufenden Dienstes.
 * Teile eines Monats beim Anrechnen des Zivildienstes (`grundwehrdienstRest` rechnet ganze Monate).
 * @nicht-modelliert 10005603/p6/abs4: Unterliegen der Wehrpflicht und Verständigung des Militärkommandos, ohne Zahl oder Frist.
 * Der Feststellungsbescheid nach Abs 2 Satz 2 (er stellt nur fest), die Verständigung des Militärkommandos (Abs 4).
@@ -93,7 +95,9 @@ def abNovelle2019 : Datum := ⟨2019, 1, 1⟩
 
 /-- Was § 6 Abs 1 letzter Satz über die Lage wissen muss. -/
 structure Lage where
-  /-- Tag der Zustellung des letzten Zuweisungsbescheides; `none`: keiner zugestellt. -/
+  /-- Tag der Zustellung des ersten Zuweisungsbescheides des laufenden oder vorzeitig beendeten Dienstes: Das Recht ruht ab dem 15. Tag
+      nach der Zustellung ‚eines‘ Zuweisungsbescheides bis zur vorzeitigen Beendigung, eine spätere Zuweisung im laufenden Dienst beginnt
+      keine neue Frist; `none`: keiner zugestellt. -/
   zustellung : Option Datum
   /-- Tag der vorzeitigen Beendigung des Zivildienstes aufgrund dieser Zuweisung (nicht vor der Zustellung); `none`: nicht vorzeitig
       beendet. -/

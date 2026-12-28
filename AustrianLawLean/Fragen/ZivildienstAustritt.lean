@@ -26,7 +26,7 @@ theorem frage_widerruf_nach_zustellung :
 
 open ZDG.Widerruf in
 /-- **Frage:** Ihr Zivildienst wurde nach einem Monat vorzeitig beendet, und Sie widerrufen dann. Sind die sechs Monate Grundwehrdienst
-    auf fünf verkürzt? **Antwort:** Ja, im Modell (mit sechs Monaten Grundwehrdienst als Ausgangsdauer). Während einer laufenden Zuweisung
+    auf fünf verkürzt? **Antwort:** Ja, bei sechs Monaten Grundwehrdienst als Ausgangsdauer. Während einer laufenden Zuweisung
     können Sie nicht widerrufen. Mindestens vier Monate bleiben immer. -/
 theorem frage_grundwehrdienst_nach_widerruf :
     widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 4, 30⟩, false⟩ ⟨2027, 5, 3⟩ = some .ja ∧ grundwehrdienstRest 6 1 = 5 := by
@@ -67,7 +67,8 @@ theorem frage_streik :
 
 open ZDG.Aenderung in
 /-- **Frage:** Hält eine Beschwerde gegen Ihre Zuweisung diese von selbst auf? **Antwort:** Nein. Die aufschiebende Wirkung gibt es nur auf
-    Antrag, wenn keine zwingenden öffentlichen Interessen entgegenstehen und der Vollzug unverhältnismäßig wäre. -/
+    Antrag, wenn keine zwingenden öffentlichen Interessen entgegenstehen und der Vollzug nach Abwägung der berührten Interessen ein
+    unverhältnismäßiger Nachteil wäre. -/
 theorem frage_beschwerde : aufschiebendeWirkung .zuweisung false .nein .ja ⟨2027, 1, 4⟩ = some .nein ∧
     aufschiebendeWirkung .zuweisung true .nein .ja ⟨2027, 1, 4⟩ = some .ja := by
   decide
@@ -75,7 +76,8 @@ theorem frage_beschwerde : aufschiebendeWirkung .zuweisung false .nein .ja ⟨20
 open ZDG.Aenderung in
 /-- **Frage:** Ihr Dienstantritt zum ordentlichen Zivildienst ist erst für den 2. März festgesetzt. Zählt die Zeit ab dem 1. März? **Antwort:** Ja. Der
     Monatserste gilt als Beginn der Ableistung, Zivildienstleistender sind Sie aber erst ab dem 2. März. -/
-theorem frage_antritt_am_zweiten : beginnAbleistung ⟨2027, 3, 2⟩ true = some ⟨2027, 3, 1⟩ := by
+theorem frage_antritt_am_zweiten : beginnAbleistung ⟨2027, 3, 2⟩ true = some ⟨2027, 3, 1⟩ ∧
+    dienstverhaeltnisBegonnen ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = false := by
   decide
 
 /-! ## Die Einrichtungen -/
@@ -88,7 +90,7 @@ theorem frage_firma : inBetracht (.juristischePerson false true) = false := by
 
 open ZDG.Einrichtung in
 /-- **Frage:** Widerruft schon eine einzige Pflichtverletzung die Anerkennung? **Antwort:** Offen. Es kommt auf Art und Gewicht an; eine einmalige Verletzung genügt nur ausnahmsweise (VwGH Ro
-    2021/11/0009); das Modell führt die Gesamtbetrachtung als Wertung. -/
+    2021/11/0009). Maßgeblich ist die Gesamtbetrachtung des Falls. -/
 theorem frage_eine_pflichtverletzung :
     widerrufen ⟨false, .nein, .offen, .nein, .nein, .nein⟩ ⟨2027, 1, 4⟩ = some .offen := by
   decide
