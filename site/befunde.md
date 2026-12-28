@@ -39,6 +39,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Zwischen Gratisgutschein und Lohn liegen wenige Euro.** Essensgutscheine sind in Österreich bis 8 € je Arbeitstag beitragsfrei, wenn man damit nur Mahlzeiten bekommt. Kann man sie auch für Lebensmittel einlösen, sind es nur 2 € (§ 49 Abs 3 ASVG).
+- **Den Pauschalbeitrag aus dem geringfügigen Nebenjob schuldet in Österreich der Beschäftigte selbst.** Wer neben einer Vollversicherung geringfügig arbeitet, zahlt 14,12 % davon für Kranken- und Pensionsversicherung (§§ 53a und 58 Abs 2 ASVG).
+- **Drei Tage Verspätung kosten beim Einzahlen der Sozialversicherungsbeiträge nichts.** Die Frist in Österreich beträgt 15 Tage; wird bis drei Tage danach gezahlt, bleibt das ohne Folgen (§ 59 ASVG).
 - **Gleitsichtgläser und andere Dreistärkengläser zahlt die österreichische Krankenkasse nicht, auch nicht für Kinder.** Bei anderen Brillen übernimmt sie für Kinder unter 15 auch den Selbstbehalt, der ohne Befreiung 2026 mindestens 138,60 Euro ausmacht, aber nur bis zu ihrem Höchstbetrag (§ 137 Abs 2a und 4 ASVG).
 - **Hauskrankenpflege der Krankenkasse ist in Österreich nur medizinische Pflege.** Hauskrankenpflege der Krankenkasse braucht eine ärztliche Anordnung und ab dem 29. Tag eine chefärztliche Bewilligung; Grundpflege und Haushalt sind nicht dabei (§ 151 ASVG).
 - **Ausgeschöpftes Krankengeld kommt in Österreich für dieselbe Krankheit nicht von selbst zurück.** Es braucht erst wieder mindestens 13 Wochen Versicherung mit Krankengeldanspruch oder 52 Wochen andere gesetzliche Krankenversicherung, auch anteilig gemischt (§ 139 Abs 4 ASVG).
