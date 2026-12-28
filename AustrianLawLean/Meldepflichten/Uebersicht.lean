@@ -1,8 +1,10 @@
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
+import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Tuning
@@ -259,6 +261,12 @@ theorem heirat_reisepass :
     PassG.Versagung.entziehungReisepass ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ {} ⟨2027, 1, 1⟩ = false := by
   decide
 
+/-- Gemeindedienst Steiermark (§ 15 GVBG): Änderungen des Personenstandes binnen zwei Wochen mit Urkunden anzeigen (hier ohne
+    Verschiebung gerechnet). -/
+theorem heirat_gemeindedienst_steiermark :
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
 /-- Familienbeihilfe: ein Monat ab Bekanntwerden (FLAG § 25); hier 4. 11. bis 4. 12. 2026. -/
 theorem familienbeihilfe_meldefrist :
     FLAG.Rueckforderung.meldefristEnde kalender2026 ⟨2026, 11, 4⟩ = some (tagNr 2026 12 4) := by decide +kernel
@@ -318,6 +326,12 @@ theorem arbeit_ausland :
 theorem arbeit_selbstaendig :
     GSVG.Meldung.meldeFrist true false = some (.monate 1) ∧ BAO.Anzeigen.anzeigeFrist true false = some (.monate 1) := by
   decide
+
+/-- Erkrankung auf Dienstreise außerhalb von EU, EWR, Schweiz und Abkommensstaaten: Der Dienstgeber meldet den Fall binnen einem
+    Monat (ASVG § 130 Abs 2). -/
+theorem arbeit_dienstreise_erkrankung :
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
 
 /-! ## Änderungen bei Leistungen -/
 

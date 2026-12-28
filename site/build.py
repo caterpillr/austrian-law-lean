@@ -89,7 +89,9 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
+import zoneinfo
 from pathlib import Path
 from typing import Callable
 
@@ -160,6 +162,7 @@ UEBERSICHT_GRUPPEN = [
     ]),
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
+        ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
         ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
@@ -170,18 +173,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
     ]),
     ("Andere Länder", [
-        ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, nach Thema und Land."),
-        ("site/rechtshilfe.md", "rechtshilfe.html", "Rechtshilfe und Auslieferung", "Auf welchen Vertrag sich Österreich mit einem Land bei Auslieferung und Rechtshilfe beruft."),
-        ("site/steuervertraege.md", "steuervertraege.html", "Steuern und Zoll mit anderen Ländern", "Welche Verträge es mit einem Land über Einkommen, Erbschaft, Auskünfte und Zoll gibt."),
-        ("site/sozialvertraege.md", "sozialvertraege.html", "Pension und Krankenversicherung mit anderen Ländern", "Mit welchem Land es Abkommen über Pension, Krankheit, Unfall und Arbeitslosigkeit gibt."),
-        ("site/reisevertraege.md", "reisevertraege.html", "Reisen, Visum und Aufenthalt: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Visum, Rückübernahme, Grenzübertritt und Arbeit gibt."),
-        ("site/verkehrsvertraege.md", "verkehrsvertraege.html", "Flug, Bahn, Straße und Schiff: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Flüge, Lkw, Busse, Bahn und Schiffe gibt."),
-        ("site/kulturvertraege.md", "kulturvertraege.html", "Schule, Studium, Kultur und Wissenschaft: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Zeugnisse, Studium, Kultur, Forschung und Film gibt."),
-        ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html", "Polizei, Sicherheit und Katastrophenhilfe: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Polizei, Militär, Rettung und Strahlenschutz gibt."),
-        ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html", "Investitionen, Handel und Wirtschaft: Verträge mit anderen Ländern", "Mit welchem Land es Abkommen über Investitionsschutz, Handel, Marken, Entwicklung und Kredite gibt."),
-        ("site/grenzvertraege.md", "grenzvertraege.html", "Grenze, Flüsse und Umwelt: Verträge mit anderen Ländern", "Welche Verträge es mit den Nachbarn über Staatsgrenze, Grenzübergänge, Flüsse und Umwelt gibt."),
-        ("site/konsularvertraege.md", "konsularvertraege.html", "Botschaften, Konsulate und internationale Organisationen", "Konsularverträge je Land und Verträge mit UNO, OPEC und anderen Organisationen."),
-        ("site/weiterevertraege.md", "weiterevertraege.html", "Freundschaft, Kirche, Kriegsfolgen und anderes", "Konkordat, Entschädigung nach den Kriegen, alte Verträge, Amateurfunk und mehr."),
+        ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, von Auslieferung bis Zoll, nach Thema und Land."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
@@ -189,6 +181,22 @@ UEBERSICHT_GRUPPEN = [
     ]),
 ]
 SEITEN += [(z[0], z[1]) for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen if z[0]]
+# Themenseiten der Verträge mit anderen Ländern: (Quelle, Ausgabe). Sie stehen nicht im Menü, sondern in der Tabelle „Themen“ auf
+# `vertraege.html` (Daten: `site/laendervertraege.json`); im Kopf ist dort „Verträge mit anderen Ländern“ markiert.
+VERTRAG_SEITEN = [
+    ("site/rechtshilfe.md", "rechtshilfe.html"),
+    ("site/steuervertraege.md", "steuervertraege.html"),
+    ("site/sozialvertraege.md", "sozialvertraege.html"),
+    ("site/reisevertraege.md", "reisevertraege.html"),
+    ("site/verkehrsvertraege.md", "verkehrsvertraege.html"),
+    ("site/kulturvertraege.md", "kulturvertraege.html"),
+    ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html"),
+    ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html"),
+    ("site/grenzvertraege.md", "grenzvertraege.html"),
+    ("site/konsularvertraege.md", "konsularvertraege.html"),
+    ("site/weiterevertraege.md", "weiterevertraege.html"),
+]
+SEITEN += VERTRAG_SEITEN
 
 
 def uebersichten_tabelle() -> str:
@@ -1864,7 +1872,9 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
+    "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
+    "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
@@ -1927,6 +1937,7 @@ FRAGEN_GRUPPE = {
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
+    "SchischulVerbandSalzburg": 2,  # AustrianLawLean/Fragen/SchischulVerbandSalzburg.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
@@ -1993,6 +2004,7 @@ FRAGEN_GRUPPE = {
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
+    "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
@@ -2442,13 +2454,14 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[
 
 
 def menue_pruefen() -> None:
-    """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
+    """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo, und den Themenseiten der Verträge)."""
     ziele = [e[0] for _, e in menue_eintraege()]
     unter = [z for _, e in menue_eintraege() for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
+    ohne_menue = {"index.html"} | {ausgabe for _, ausgabe in VERTRAG_SEITEN}
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
-        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
+        if ausgabe not in ohne_menue and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
 
 
@@ -2598,11 +2611,21 @@ def _stand_datum() -> str:
     return stand_gesamt()["stand"]
 
 
-def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(_stand_datum())
+def datum_text(tag: datetime.date) -> str:
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
-    return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
+    return f"{tag.day}. {monate[tag.month - 1]} {tag.year}"
+
+
+def rechtsstand() -> str:
+    return datum_text(datetime.date.fromisoformat(_stand_datum()))
+
+
+def veroeffentlicht() -> dict[str, str]:
+    """Für die Fußzeile: Tag dieses Baus (Wiener Zeit) und der Commit, aus dem gebaut wird. So ist klar, welcher Stand auf der
+    Webseite steht. Der Tag kann jünger sein als der Commit, weil `docs.yml` auch ohne Push neu baut."""
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return {"tag": datum_text(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Vienna")).date()), "commit": commit}
 
 
 def _zahl(n: int) -> str:
@@ -3251,7 +3274,8 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool, fragen: list[
         return {"ziel": e[0], "name": e[1], **({"unter": unter} if unter else {})}
     gruppen = [{"titel": g, "abschnitte": [{"titel": titel, "eintraege": [eintrag(e) for e in eintraege]} for titel, eintraege in abschnitte]}
                for g, _, abschnitte in menue(hat_docs, hat_leanviz)]
-    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen,
+    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(),
+                 "veroeffentlicht": veroeffentlicht(), "menue": gruppen,
                  "suchziele": [[titel, z, bereich, stichworte.get(z, "")] for titel, z, bereich in suche_sprungziele()]}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
     seiten = [{"id": s["pfad"], "nr": nr, **s, **({"stichworte": stichworte[s["pfad"]]} if s["pfad"] in stichworte else {})}
@@ -3490,10 +3514,11 @@ def main() -> None:
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        aktuell = "vertraege.html" if (quelle, ausgabe) in VERTRAG_SEITEN else ausgabe
         if einschuebe:
-            eintragen(titel, ausgabe, teile=teile)
+            eintragen(titel, aktuell, pfad=ausgabe, teile=teile)
         else:
-            eintragen(titel, ausgabe, body=teile[0]["html"])
+            eintragen(titel, aktuell, pfad=ausgabe, body=teile[0]["html"])
 
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),

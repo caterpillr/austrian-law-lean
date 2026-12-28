@@ -191,6 +191,19 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "notiz": "Inkrafttreten Abs 1 Z 32, 34, 57 (Stichtage)"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40268857",
+      "hash": "sha256:cb95dc4c807ade35ba902ffaf4959beea7f33940165b59b68621791bc084ef35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
+      ]
     }
   ],
   "judikatur": [

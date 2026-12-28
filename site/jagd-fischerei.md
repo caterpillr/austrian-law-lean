@@ -36,7 +36,7 @@ Für alle gilt:
 ## Jagen
 
 Für alle gilt: Jagdkarte oder Gastkarte, **Erlaubnis** dessen, der die Jagd ausüben darf, eine **Jagdhaftpflicht** (oft im
-Verbandsbeitrag) und die **bezahlte Abgabe**; ohne Nachweis gilt die Karte nicht. Unter 18 dürfen Sie nach dem
+Verbandsbeitrag) und die **bezahlte Abgabe**; ohne Nachweis gilt die Karte nicht. Mehr zu Waffen: [Übersicht Waffen](waffen.html). Unter 18 dürfen Sie nach dem
 [Waffengesetz](AustrianLawLean/WaffG/Dokumente.lean) keine Waffen und Munition besitzen; ab 16 kann die Behörde auf Antrag der
 Eltern für Jagdgewehre der Kategorie C eine Ausnahme bewilligen.
 
