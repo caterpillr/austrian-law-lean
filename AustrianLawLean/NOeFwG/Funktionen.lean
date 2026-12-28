@@ -202,7 +202,8 @@ def disziplinarbehoerde (funktionaerFeuerwehr funktionaerVerband dienstgradVomLa
   else some .feuerwehrkommandant
 
 /-- §§ 66 Abs 4 und 76 Abs 7: Ende der vierwöchigen Frist für die Beschwerde an das Landesverwaltungsgericht, nach § 33
-Abs 2 AVG verschoben. `none` für Zustellungen vor dem 16. Oktober 2020. -/
+Abs 2 AVG verschoben. `none` für Zustellungen vor dem 16. Oktober 2020. Dieselbe Frist wie
+`NOeFwG.Mitglieder.anfechtungsfristEnde`. -/
 def beschwerdeEnde (zustellung : Datum) : Option Datum :=
   if Datum.lt zustellung giltAb2020 then none
   else some (fristendeAvg33 (Datum.plusTage zustellung 28))

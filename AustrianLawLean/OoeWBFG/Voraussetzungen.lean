@@ -133,7 +133,8 @@ def maengelErrichtung (e : Errichtung) : List Mangel :=
         | some n => if decide (n < 240) && !e.eigenheim then [.zusatzdarlehenNichtZwanzigJahre] else []
         | none => [])
 
-/-- § 6 Abs 2, 3, 6 und § 12 für ein Ansuchen am `stichtag`; `none` vor dem 8. September 2021.
+/-- § 6 Abs 2, 3, 6 und § 12 für ein Ansuchen am `stichtag`; `none` vor dem 8. September 2021. § 12 ist unter der Annahme
+    geprüft, dass es um eine Förderung nach § 9 oder § 10 geht.
     @key 10000366/p6/abs2
     @key 10000366/p6/abs3
     @key 10000366/p6/abs6
@@ -157,7 +158,8 @@ def zuschussLaufzeitReicht (monate : Nat) (stichtag : Datum) : Option Bool :=
 
 /-- Wer um die Sanierungsförderung ansucht (§ 13 Abs 1). -/
 inductive Antragsteller where
-  | eigentuemerOderBauberechtigter
+  | eigentuemer
+  | bauberechtigter
   | eigentuemergemeinschaft
   | mieterDerWohnung
   | andere
@@ -175,10 +177,10 @@ inductive Objekt where
 /-- § 13 Abs 1: die Ziffer, unter der gefördert werden kann; `none`: nicht genannt.
     @key 10000366/p13/abs1 -/
 def ziffer : Antragsteller → Objekt → Option Nat
-  | .eigentuemerOderBauberechtigter, .wohnhaus | .eigentuemerOderBauberechtigter, .wohnheim => some 1
+  | .eigentuemer, .wohnhaus | .eigentuemer, .wohnheim | .bauberechtigter, .wohnhaus | .bauberechtigter, .wohnheim => some 1
   | .eigentuemergemeinschaft, .wohnungen => some 2
-  | .eigentuemerOderBauberechtigter, .eigenesEigenheimOderReihenhaus => some 3
-  | .eigentuemerOderBauberechtigter, .innerhalbDerWohnung | .mieterDerWohnung, .innerhalbDerWohnung => some 4
+  | .eigentuemer, .eigenesEigenheimOderReihenhaus | .bauberechtigter, .eigenesEigenheimOderReihenhaus => some 3
+  | .eigentuemer, .innerhalbDerWohnung | .mieterDerWohnung, .innerhalbDerWohnung => some 4
   | _, _ => none
 
 /-- § 13 Abs 2: Braucht die Person selbst die Eigenschaft ‚förderbar‘?
@@ -202,6 +204,8 @@ def litADGelten (u : Ueberlassung) (z : Nat) (verwandterGeraderLinie : Bool) : B
 structure Empfaenger where
   litA : Wertung
   daueraufenthaltEU : Bool
+  /-- § 6 Abs 10: Nachweis des rechtmäßigen Aufenthalts aller im Haushalt; der Titel ‚Daueraufenthalt EU‘ ersetzt nur Abs 9. -/
+  abs10 : Wertung
   litB : Bool
   litC : Bool
   litD : Wertung
@@ -214,7 +218,7 @@ def ueberlassungZulaessig (u : Ueberlassung) (z : Nat) (verwandter : Bool) (e : 
   if Datum.lt stichtag seit2021 then none
   else
     let bc := Wertung.und (Wertung.ofBool e.litB) (Wertung.ofBool e.litC)
-    let a := if e.daueraufenthaltEU then Wertung.ja else e.litA
+    let a := if e.daueraufenthaltEU then e.abs10 else e.litA
     some (if litADGelten u z verwandter then Wertung.und bc (Wertung.und a e.litD) else bc)
 
 /-- Welches Gesetz den Träger erfasst (§ 13 Abs 3 und 4). -/
@@ -231,7 +235,7 @@ def traegerZulaessig (t : Traeger) (verrechnetCent hauptmietCent : Nat) (bewohne
     Option Wertung :=
   if Datum.lt stichtag seit2021 then none
   else
-    let a := if bewohner.daueraufenthaltEU then Wertung.ja else bewohner.litA
+    let a := if bewohner.daueraufenthaltEU then bewohner.abs10 else bewohner.litA
     let person := match t with
       | .chancengleichheit => a
       | .sozialhilfe =>
@@ -278,7 +282,8 @@ def maengelSanierung (s : Sanierung) : List Sanierungsmangel :=
     ++ (if s.massnahme == .erhaltungOderVerbesserung && ungedecktCent s == 0 then [.kostenGedeckt] else [])
     ++ (if s.eigentumBundOderLand && !s.mieterSuchtAn then [.eigentumBundOderLand] else [])
 
-/-- § 17 für ein Ansuchen am `stichtag`; `none` vor dem 1. Jänner 2003.
+/-- § 17 für ein Ansuchen am `stichtag`; `none` vor dem 1. Jänner 2003. Die für jede Förderung geltenden Bedingungen des
+    § 6 Abs 3 (normale Ausstattung, gesicherte Finanzierung) sind hier nicht geprüft.
     @key 10000366/p17 -/
 def sanierung (s : Sanierung) (stichtag : Datum) : Option (List Sanierungsmangel) :=
   if Datum.lt stichtag ⟨2003, 1, 1⟩ then none else some (maengelSanierung s)
@@ -317,24 +322,25 @@ example : zuschussLaufzeitReicht 120 ⟨2027, 1, 11⟩ = some true ∧ zuschussL
     ∧ zuschussLaufzeitReicht 120 ⟨2021, 9, 7⟩ = none := by decide
 example : ziffer .mieterDerWohnung .innerhalbDerWohnung = some 4 ∧ ziffer .mieterDerWohnung .wohnhaus = none
     ∧ ziffer .eigentuemergemeinschaft .wohnungen = some 2
-    ∧ ziffer .eigentuemerOderBauberechtigter .wohnheim = some 1 := by decide
+    ∧ ziffer .bauberechtigter .wohnheim = some 1 ∧ ziffer .bauberechtigter .innerhalbDerWohnung = none
+    ∧ ziffer .eigentuemer .innerhalbDerWohnung = some 4 := by decide
 example : personMussFoerderbarSein 3 false = true ∧ personMussFoerderbarSein 4 true = false
     ∧ personMussFoerderbarSein 1 false = false := by decide
 
 /-- Ein Empfänger, der nur die lit a erfüllt. -/
-def nurLitA : Empfaenger := ⟨.ja, false, false, false, .nein⟩
+def nurLitA : Empfaenger := ⟨.ja, false, .ja, false, false, .nein⟩
 
 /-- Ein Empfänger ohne lit a und d, aber mit lit b und c. -/
-def ohneAD : Empfaenger := ⟨.nein, false, true, true, .nein⟩
+def ohneAD : Empfaenger := ⟨.nein, false, .ja, true, true, .nein⟩
 
 example : ueberlassungZulaessig .neuvermietung 1 false ohneAD ⟨2027, 1, 11⟩ = some .nein := by decide
 example : ueberlassungZulaessig .neuvermietung 2 false ohneAD ⟨2027, 1, 11⟩ = some .ja := by decide
 example : ueberlassungZulaessig .eigentumsuebertragung 3 false ohneAD ⟨2027, 1, 11⟩ = some .nein := by decide
 example : ueberlassungZulaessig .eigentumsuebertragung 3 true ohneAD ⟨2027, 1, 11⟩ = some .ja := by decide
 example : ueberlassungZulaessig .eigentumsuebertragung 2 false ohneAD ⟨2027, 1, 11⟩ = some .ja := by decide
-example : ueberlassungZulaessig .neuvermietung 1 false ⟨.nein, true, true, true, .ja⟩ ⟨2027, 1, 11⟩ = some .ja := by
+example : ueberlassungZulaessig .neuvermietung 1 false ⟨.nein, true, .ja, true, true, .ja⟩ ⟨2027, 1, 11⟩ = some .ja := by
   decide
-example : ueberlassungZulaessig .neuvermietung 1 false ⟨.ja, false, true, true, .offen⟩ ⟨2027, 1, 11⟩ = some .offen := by
+example : ueberlassungZulaessig .neuvermietung 1 false ⟨.ja, false, .ja, true, true, .offen⟩ ⟨2027, 1, 11⟩ = some .offen := by
   decide
 
 /-- Derselbe Bewohner genügt beim Träger nach dem Chancengleichheitsgesetz, nicht beim Träger der Sozialhilfe. -/
@@ -343,6 +349,9 @@ theorem beispiel_traeger_unterschied :
     traegerZulaessig .sozialhilfe 500 500 nurLitA ⟨2027, 1, 11⟩ = some .nein := by decide
 
 example : traegerZulaessig .chancengleichheit 501 500 nurLitA ⟨2027, 1, 11⟩ = some .nein := by decide
+
+example : ueberlassungZulaessig .neuvermietung 1 false ⟨.nein, true, .offen, true, true, .ja⟩ ⟨2027, 1, 11⟩ = some .offen := by
+  decide
 
 def musterSanierung : Sanierung := ⟨true, .erhaltungOderVerbesserung, 1000, 400, 599, false, false⟩
 

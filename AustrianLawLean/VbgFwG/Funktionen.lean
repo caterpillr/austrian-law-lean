@@ -88,7 +88,8 @@ def ortsfeuerwehrEinreihungAusgeschlossen (betriebsfeuerwehr staendigAuswaertsBe
     (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAb2014 then none else some (betriebsfeuerwehr || staendigAuswaertsBeschaeftigt)
 
-/-- § 41 Abs 4: ob das Verbot der Einreihung in die Betriebsfeuerwehr greift (Angehörige der Ortsfeuerwehr). -/
+/-- § 41 Abs 4: ob das Verbot der Einreihung in die Betriebsfeuerwehr greift (Angehörige der Ortsfeuerwehr). Gegenstück ohne Stichtag:
+`VbgFwG.Mitglieder.betriebsfeuerwehrMoeglich`. -/
 def betriebsfeuerwehrEinreihungAusgeschlossen (ortsfeuerwehr : Bool) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAb1949 then none else some ortsfeuerwehr
 

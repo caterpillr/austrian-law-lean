@@ -303,7 +303,8 @@ def litA : Abs9 → Wertung
 /-- Beginn der geltenden Fassung des § 2 (LGBl. Nr. 91/2021). -/
 def paragraph2Seit : Datum := ⟨2021, 9, 8⟩
 
-/-- § 2 Z 13: förderbare Person. `alterAm` ist der Tag, an dem die Volljährigkeit vorliegen muss (im Modell der Tag des
+/-- § 2 Z 13: förderbare Person. Die Einkommensgrenze entfällt in den Fällen des § 7 Abs 1a und § 13 Abs 2a (nicht hier
+    geprüft). `alterAm` ist der Tag, an dem die Volljährigkeit vorliegen muss (im Modell der Tag des
     Ansuchens, **Lesart**). `none` vor dem 8. September 2021.
     @key 10000366/p2/z13 -/
 def foerderbar (p : Person) (u : Uebriges) (stichtag : Datum) : Option Wertung :=

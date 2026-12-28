@@ -98,7 +98,9 @@ def vorlaufTage : Sitzung → Nat
   | .wahlversammlung => 14
 
 /-- §§ 8 Abs 5 und 6, 12 Abs 5 und 6: rechtzeitige schriftliche Bekanntgabe (§ 8 Abs 6 nennt nur Wehr- und
-Wahlversammlung, je 14 Tage). `inhaltVollstaendig` heißt: Zeitpunkt, Tagesordnung und, wo Abs 6 es verlangt, der Ort;
+Wahlversammlung, je 14 Tage). `inhaltVollstaendig` heißt: alles, was die Bestimmung für den Empfänger verlangt (für die
+Wahlversammlung gegenüber Bürgermeister und Betriebsinhaber nach § 8 Abs 5 bzw. § 12 Abs 5 nur der Zeitpunkt; gegenüber den
+in Abs 6 genannten Kommandanten auch Tagesordnung und Ort);
 die Empfänger sind nicht geprüft. Vor dem 20. August 2026 `none`. -/
 def bekanntgabeRechtzeitig (s : Sitzung) (schriftlich inhaltVollstaendig : Bool) (bekanntgabe sitzung : Datum) : Option Wertung :=
   if Datum.lt sitzung giltAbNovelle2026 then none
@@ -127,7 +129,7 @@ def quoteErfuellt (verpflichtet : Bool) (nachZ1oder3 gesamt : Nat) (begruendeter
     else .nein)
 
 /-- § 10 Abs 8: ein Vertrag eines nach Abs 2 verpflichteten Betriebs mit der örtlichen Feuerwehr: nur wenn er die
-Verpflichtungen nicht erfüllen kann und ein Vertrag nach Abs 6 nicht möglich ist, für höchstens drei Jahre, mit einer
+Verpflichtungen (Abs 2 Z 3) nicht erfüllen kann und ein Vertrag nach Abs 6 nicht möglich ist, für höchstens drei Jahre, mit einer
 Beitragsleistung nicht über den Errichtungskosten. Ob ein Ausnahmefall vorliegt und ob Ausrüstung und Einsatzstärke der
 örtlichen Feuerwehr reichen (sonst ist die Genehmigung zu versagen), sind Wertungen. Die Genehmigung selbst wird nicht
 geprüft; die Dauer zählt in begonnenen Monaten. Vor dem 20. August 2026 `none`. -/
@@ -164,10 +166,12 @@ def wahlordnungGiltAlsGenehmigt (vorlage heute : Datum) (versagtFristgerecht : B
 
 /-- § 30 Abs 3 Z 4 Satz 3 (bis 19. August 2026: Z 5 Satz 3, gleichen Inhalts): wer die Lehrgänge nicht innerhalb von
 zwei Jahren nach der ersten Wahl besucht, verliert die Organfunktion mit Ablauf des letzten Tages der Frist.
-`fristgerechtBesucht` heißt: innerhalb dieser Frist. `none` für eine erste Wahl vor dem 18. Februar 2012. -/
-def funktionErloschenOhneLehrgang (ersteWahl tag : Datum) (fristgerechtBesucht : Bool) : Option Bool :=
+`fristgerechtBesucht` heißt: innerhalb dieser Frist. Fällt das Ende auf einen freien Tag, ist offen, ob es nach § 33 Abs 2 AVG
+rückt. `none` für eine erste Wahl vor dem 18. Februar 2012. -/
+def funktionErloschenOhneLehrgang (ersteWahl tag : Datum) (fristgerechtBesucht : Bool) : Option Wertung :=
   if Datum.lt ersteWahl giltAb2012 then none
-  else some (!fristgerechtBesucht && Datum.lt (Datum.plusMonate ersteWahl 24) tag)
+  else some (Wertung.und (Wertung.ofBool (!fristgerechtBesucht))
+    (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ersteWahl 24) tag)))
 
 /-! ## Betriebsinhaber und Entlassung (§§ 31, 41) -/
 
@@ -267,10 +271,12 @@ theorem wahlordnung_und_lehrgang :
     wahlordnungGiltAlsGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ false = some .ja ∧
     wahlordnungGiltAlsGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ true = some .nein ∧
     wahlordnungGiltAlsGenehmigt ⟨2026, 1, 11⟩ ⟨2026, 4, 12⟩ false = some .offen ∧
-    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 1⟩ false = some false ∧
-    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 2⟩ false = some true ∧
-    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 2⟩ true = some false ∧
-    funktionErloschenOhneLehrgang ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ false = some true ∧
+    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 1⟩ false = some .nein ∧
+    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 2⟩ false = some .ja ∧
+    funktionErloschenOhneLehrgang ⟨2027, 2, 1⟩ ⟨2029, 2, 2⟩ true = some .nein ∧
+    funktionErloschenOhneLehrgang ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ false = some .ja ∧
+    funktionErloschenOhneLehrgang ⟨2027, 2, 3⟩ ⟨2029, 2, 4⟩ false = some .offen ∧
+    funktionErloschenOhneLehrgang ⟨2027, 2, 3⟩ ⟨2029, 2, 6⟩ false = some .ja ∧
     funktionErloschenOhneLehrgang ⟨2012, 2, 17⟩ ⟨2029, 1, 1⟩ false = none := by decide +kernel
 
 /-- Der 31. Jänner 2027 ist ein Sonntag, der 29. März 2027 der Ostermontag. -/

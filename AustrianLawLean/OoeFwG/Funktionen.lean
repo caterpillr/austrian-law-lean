@@ -87,7 +87,7 @@ def giltAb2015 : Datum := ⟨2015, 1, 1⟩
 /-! ## Jugendgruppe und Betriebsfeuerwehr (§§ 23, 30) -/
 
 /-- § 23 Abs 4: Aufnahme in die Jugendgruppe der Freiwilligen Feuerwehr, `alter` in vollendeten Jahren. Die Zustimmung
-der gesetzlichen Vertretung (§ 23 Abs 2) wird nicht geprüft. -/
+der gesetzlichen Vertretung (§ 23 Abs 2) und eine Untergrenze des Alters werden nicht geprüft. -/
 def jugendFreiwillige (alter : Nat) (geeignet : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2024 then none
   else some (Wertung.und (if alter < 15 then .ja else if alter = 15 then .offen else .nein) geeignet)
@@ -174,7 +174,7 @@ def voranschlagRechtzeitig (jahr : Nat) (vorlage : Datum) : Option Wertung :=
 
 /-- § 25 Abs 3: der Rechnungsabschluss für `jahr` ist bis Ende Februar des Folgejahres vorzulegen. -/
 def rechnungsabschlussRechtzeitig (jahr : Nat) (vorlage : Datum) : Option Wertung :=
-  if Datum.lt vorlage giltAb2015 then none
+  if jahr < 2014 || Datum.lt vorlage giltAb2015 then none
   else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 2, Datum.tageImMonat (jahr + 1) 2⟩ vorlage)
 
 inductive Reichweite where

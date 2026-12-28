@@ -24,7 +24,7 @@ theorem frage_ooe_kinderbetreuungsgeld :
 open AustrianLawLean.OoeWBFG.FoerderbarePerson in
 /-- **Frage:** Und wenn ich statt Kinderbetreuungsgeld Notstandshilfe bezogen habe?
     **Antwort:** Nein. Zeiten mit Notstandshilfe werden nach § 6 Abs 11 nicht angerechnet; es bleiben 40 Monate, und ohne
-    240 Monate insgesamt fehlt die Voraussetzung. -/
+    240 Monate insgesamt fehlt die Voraussetzung. Angenommen ist, dass keine Befreiung nach § 6 Abs 12 oder 13 greift. -/
 theorem frage_ooe_notstandshilfe :
     pruefeAbs9 { muster with letzteFuenfJahre := ⟨40, 0, 0, 0, 14⟩ } musterTag = some .nicht := by decide
 

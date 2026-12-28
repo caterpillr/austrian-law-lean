@@ -55,9 +55,9 @@ Sätzen bekannt. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Verschiedene Hürden (`wahlbarkeit_stufen`):** Für den Bezirks- und den Landesfeuerwehrkommandanten genügt
-  alternativ ein ganzer Wahlabschnitt oder sechs Jahre als Kommandant; für den Abschnitt genügt irgendwann Kommandant
-  gewesen zu sein.
+* **Verschiedene Hürden (`wahlbarkeit_stufen`):** Zusätzlich zu § 59 Abs 2 verlangen die §§ 61 bis 63 für den Bezirks- und
+  den Landesfeuerwehrkommandanten alternativ einen ganzen Wahlabschnitt oder sechs Jahre als Kommandant, für den Abschnitt,
+  Kommandant zu sein oder gewesen zu sein.
 -/
 
 -- Modultabelle: §§ 9, 10, 11, 59, 61 bis 64 K-FWG 2021 (Reserve, Einsatzalter, Wahlrecht, Jugendgruppe, Wählbarkeit) | `wahlbarkeit_stufen`, `reserve_grenzen_ktn`
@@ -86,17 +86,18 @@ def einsatzAusgeschlossen (alter : Nat) (aufProbe ausgebildet : Bool) (stichtag 
 inductive Abstimmung where
   | ortskommandant
   | verbandskommandant
+  | stellvertreter
   | sonstige
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 2 Satz 2: ob das Recht nach dieser Bestimmung möglich ist: aktive Mitglieder, bei der Wahl des
 Ortsfeuerwehrkommandanten auch die Reserve. Die Wahlen auf Abschnitts-, Bezirks- und Landesebene sind eigens geregelt
 (§§ 61 bis 63 Abs 1: es wählen Kommandanten); für sie gibt die Funktion nur bei fehlender aktiver Mitgliedschaft `nein`,
-sonst `offen`. Ob die Reserve bei der Stellvertreterwahl (§ 59 Abs 5) mitwählt, ist hier nicht entschieden. -/
+sonst `offen`. Für die Stellvertreterwahl gelten die Abs 1 bis 4 sinngemäß (§ 59 Abs 5 Satz 1), also wählt auch die Reserve. -/
 def wahlrecht (aktiv reserve : Bool) (a : Abstimmung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAb then none
   else some (match a with
-    | .ortskommandant => Wertung.ofBool (aktiv || reserve)
+    | .ortskommandant | .stellvertreter => Wertung.ofBool (aktiv || reserve)
     | .verbandskommandant => if aktiv then .offen else .nein
     | .sonstige => Wertung.ofBool aktiv)
 
@@ -161,6 +162,7 @@ theorem einsatz_und_wahlrecht :
     einsatzAusgeschlossen 20 true true ⟨2026, 1, 1⟩ = some false ∧
     wahlrecht false true .ortskommandant ⟨2026, 1, 1⟩ = some .ja ∧
     wahlrecht false true .sonstige ⟨2026, 1, 1⟩ = some .nein ∧
+    wahlrecht false true .stellvertreter ⟨2026, 1, 1⟩ = some .ja ∧
     wahlrecht true false .sonstige ⟨2026, 1, 1⟩ = some .ja ∧
     wahlrecht true false .verbandskommandant ⟨2026, 1, 1⟩ = some .offen ∧
     wahlrecht false false .ortskommandant ⟨2026, 1, 1⟩ = some .nein := by decide +kernel

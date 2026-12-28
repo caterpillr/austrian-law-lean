@@ -48,6 +48,8 @@ alte Darlehen wendet das Modell §§ 7 und 8 an (**Lesart:** § 7 nennt ‚laufe
 ## Nicht modelliert
 
 * § 7 Abs 5 (Eintritt in Zusicherung und Darlehensvertrag): Rechtsfolge ohne Voraussetzung.
+* § 4 Abs 1 Z 7 und § 16 Abs 4 und 5 (Richtlinienbedingungen und Ausnahmen im Einzelfall): `voraussetzungenFehlen` steht
+  unter diesem Vorbehalt.
 * § 41 EPG (sinngemäß bei Auflösung der eingetragenen Partnerschaft) und § 98 Ehegesetz.
 
 * @nicht-modelliert 20001187/p7/abs5: Eintritt in Zusicherung und Darlehensvertrag; deren Inhalt steht nicht im Gesetz.
@@ -139,8 +141,8 @@ inductive Haftung where
 
 /-- § 7 Abs 4 Satz 1: zumindest Ausfallsbürge (`ausfallsbuerge` ist die Mindesthaftung), wenn das Land der gänzlichen Entlassung nicht zustimmt.
     @key 20001187/p7/abs4 -/
-def haftungNachScheidung (entlassungZugestimmt : Bool) (stichtag : Datum) : Option Haftung :=
-  if Datum.lt stichtag Foerderungswerber.seit then none
+def haftungNachScheidung (entlassungZugestimmt altNichtZugezaehlt : Bool) (stichtag : Datum) : Option Haftung :=
+  if Datum.lt stichtag Foerderungswerber.seit || altNichtZugezaehlt then none
   else some (if entlassungZugestimmt then .entlassen else .ausfallsbuerge)
 
 /-- Die Sicherstellung (§ 8). -/
@@ -212,8 +214,9 @@ example : imTodesfall muster ⟨2027, 1, 11⟩ = some .moeglich
     ∧ imTodesfall muster ⟨2018, 8, 31⟩ = none := by decide
 example : uebernahme { muster with altNichtZugezaehlt := true } ⟨2027, 1, 11⟩ = none := by decide
 example : genuegtNach8 ⟨true, true, false, false, 2000, none, false, true⟩ = .offen := by decide
-example : haftungNachScheidung false ⟨2027, 1, 11⟩ = some .ausfallsbuerge
-    ∧ haftungNachScheidung true ⟨2018, 9, 1⟩ = some .entlassen ∧ haftungNachScheidung true ⟨2018, 8, 31⟩ = none := by decide
+example : haftungNachScheidung false false ⟨2027, 1, 11⟩ = some .ausfallsbuerge
+    ∧ haftungNachScheidung true false ⟨2018, 9, 1⟩ = some .entlassen ∧ haftungNachScheidung true false ⟨2018, 8, 31⟩ = none
+    ∧ haftungNachScheidung false true ⟨2027, 1, 11⟩ = none := by decide
 
 example : uebernahme muster ⟨2018, 9, 1⟩ = some .moeglich ∧ uebernahme muster ⟨2018, 8, 31⟩ = none := by decide
 

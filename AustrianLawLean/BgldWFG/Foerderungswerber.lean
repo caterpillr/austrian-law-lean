@@ -58,12 +58,14 @@ bearbeiten (§ 24 Abs 5).
 
 ## Befunde
 
-* Gleichgestellte, die nicht österreichische Staatsbürger sind, können als Interessensgemeinschaft nach dem Wortlaut nicht
-  nach § 13 Abs 1 Z 2 eingeordnet werden (`beispiel_interessensgemeinschaft_offen`).
+* Gleichgestellte, die nicht österreichische Staatsbürger sind, sind in § 13 Abs 1 Z 2 (Interessensgemeinschaft) nicht
+  genannt; das Modell lässt ihre Gemeinschaft offen (`beispiel_interessensgemeinschaft_offen`).
 * Wer seit fünf Jahren steuerpflichtige Einkünfte hat, braucht die zwei Jahre Hauptwohnsitz nicht
   (`fuenf_jahre_einkuenfte_genuegen`).
 
 ## Nicht modelliert
+
+* § 4 Abs 1 Z 8 und 9 (Ausschluss von Bauvereinigungen mit Mängeln, Erfüllungsgarantie der Bauträger).
 
 * Richtlinien nach § 16 (Einkommensgrenzen, Mindesteinkommen): Eingaben.
 * Ausnahmen: Die Landesregierung kann für natürliche Personen in begründeten Sonderfällen (§ 4 Abs 1 Z 7) und bei sozialen
@@ -142,17 +144,27 @@ def genannt : Werber → Massnahme → Bool → Bool
     m == .errichtungEigenheim || m == .errichtungGruppenwohnbau || m == .sanierungGruppenwohnbau
       || m == .sanierungWohnhaeuser || m == .sanierungWohnungen || m == .sanierungReihenhaeuser
       || m == .schaffungWohnraum || m == .ankaufEigenheimOderWohnung || m == .sonstigeZusammenhaengende
+      || m == .sanierungDienstnehmerwohnungen
   | .interessensgemeinschaft, m, _ =>
     m == .sanierungWohnhaeuser || m == .sanierungWohnungen || m == .sanierungReihenhaeuser
+      || m == .sanierungDienstnehmerwohnungen
   | .gemeindeOderGemeinnuetzigeBauvereinigung, m, _ =>
     m == .errichtungWohnungen || m == .errichtungReihenhaeuser || m == .errichtungWohnheime
       || m == .errichtungDienstnehmerwohnungen || m == .sanierungReihenhaeuser || m == .sanierungWohnungen
       || m == .sanierungDienstnehmerwohnungen || m == .sanierungWohnheime || m == .schaffungWohnraum
-  | .bautraeger, m, u => (m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u
+  | .bautraeger, m, u =>
+    (m == .errichtungReihenhaeuser || m == .errichtungWohnungen || m == .errichtungDienstnehmerwohnungen) && u
   | .andereJuristischePerson, m, u =>
     ((m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u)
       || m == .errichtungDienstnehmerwohnungen || m == .sanierungDienstnehmerwohnungen
   | .gemeinnuetzigeJuristischePerson, m, _ => m == .errichtungWohnheime || m == .sanierungWohnheime
+
+/-- § 13 Abs 1 Z 1 lit b: Ob die ‚Schaffung von Wohnraum‘ durch eine natürliche Person auch die Errichtung von Wohnungen und
+    Reihenhäusern umfasst, sagt das Gesetz nicht (offene **Lesart**). -/
+def genanntOffen : Werber → Massnahme → Bool
+  | .natuerlichePerson, m =>
+    m == .errichtungWohnungen || m == .errichtungReihenhaeuser || m == .errichtungDienstnehmerwohnungen
+  | _, _ => false
 
 /-- Staatsangehörigkeit und Status einer natürlichen Person. -/
 inductive Status where
@@ -179,7 +191,9 @@ inductive Sitz where
   | anderswo
   deriving DecidableEq, Repr
 
-/-- § 13: Darf an diesen Werber für diese Maßnahme gefördert werden? `status` ist der Status der natürlichen Person bzw. der
+/-- § 13 (nur die Nennung des Werbers, der Status und der Sitz; die Ausschlüsse des § 4 Abs 1 Z 8 und 9, etwa nicht behobene
+    Mängel oder die fehlende Erfüllungsgarantie eines Bauträgers, sind nicht geprüft): Darf an diesen Werber für diese
+    Maßnahme gefördert werden? `status` ist der Status der natürlichen Person bzw. der
     Mitglieder der Gemeinschaft, `sitz` der Sitz der juristischen Person. `gesamtschuldUndEigentum`: nur für die
     Interessensgemeinschaft (Gesamtschuldverhältnis, Gebäude im Eigentum der Mitglieder). `offen`: Interessensgemeinschaft
     Gleichgestellter. `none` vor dem 1. September 2018.
@@ -188,7 +202,8 @@ def werberZulaessig (w : Werber) (m : Massnahme) (zurUebertragung gesamtschuldUn
     (sitz : Sitz) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag seit then none
   else some (
-    if !genannt w m zurUebertragung then .nein
+    if !genannt w m zurUebertragung then
+      if genanntOffen w m && gleich status then .offen else .nein
     else match w with
       | .natuerlichePerson => Wertung.ofBool (gleich status)
       | .interessensgemeinschaft =>
@@ -348,6 +363,12 @@ example : werberZulaessig .natuerlichePerson .errichtungEigenheim false false .a
     = some .ja := by decide
 example : werberZulaessig .natuerlichePerson .errichtungEigenheim false false .sonstige .inland ⟨2027, 1, 11⟩
     = some .nein := by decide
+example : werberZulaessig .natuerlichePerson .errichtungWohnungen false false .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .offen := by decide
+example : werberZulaessig .natuerlichePerson .errichtungReihenhaeuser false false .sonstige .inland ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : genannt .interessensgemeinschaft .sanierungDienstnehmerwohnungen false = true
+    ∧ genannt .bautraeger .errichtungDienstnehmerwohnungen true = true := by decide
 example : werberZulaessig .natuerlichePerson .schaffungWohnraum false false .oesterreich .inland ⟨2027, 1, 11⟩
     = some .ja := by decide
 example : werberZulaessig .natuerlichePerson .sanierungWohnungen false false .oesterreich .inland ⟨2027, 1, 11⟩
