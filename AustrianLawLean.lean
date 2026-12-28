@@ -2562,6 +2562,7 @@ import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.SbgLandesbedienstete
+import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
@@ -2598,6 +2599,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
+import AustrianLawLean.Fragen.SeilbahnBetrieb
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
 import AustrianLawLean.Fragen.Sonderabgaben
@@ -4741,10 +4743,14 @@ import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Abfertigung
+import AustrianLawLean.SbgLVBG.Auszeiten
 import AustrianLawLean.SbgLVBG.Beendigung
 import AustrianLawLean.SbgLVBG.Dienstverhinderung
+import AustrianLawLean.SbgLVBG.Entgelt
 import AustrianLawLean.SbgLVBG.Freistellung
+import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.SbgLVBG.Kuendigung
+import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
@@ -4877,7 +4883,11 @@ import AustrianLawLean.SchVG.Landesvertretung
 import AustrianLawLean.SchVG.Sitzungen
 import AustrianLawLean.SchVG.Wahl
 import AustrianLawLean.SchZG.Schuljahr
+import AustrianLawLean.SeilbG.Anlage
+import AustrianLawLean.SeilbG.Betrieb
+import AustrianLawLean.SeilbG.Genehmigung
 import AustrianLawLean.SeilbG.Konzession
+import AustrianLawLean.SeilbG.Strafen
 import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
