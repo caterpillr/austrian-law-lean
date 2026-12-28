@@ -2,15 +2,18 @@
 // Hover, Klick-Zoom und Suche. grund.ts lädt dieses Modul, wenn die Karte sichtbar wird; die Daten (`data-daten`, gut 1 MB)
 // kommen erst dann (konzepte/astro-umstieg.md, Abschnitt 3e).
 
-/** Ein Gesetz: Kreis (Bund oder Land), Gesetzesnummer, Titel, Bestimmungen im RIS, davon im Modell, Kürzel, davon nur als Instanz einer
+/** Ein Kasten: Kreis (Bund oder Land), Gesetzesnummer, Titel, Bestimmungen (nur die dieses Kastens, siehe `Daten`), davon im Modell, Kürzel, davon nur als Instanz einer
  *  formal erfassten Gruppe im Modell (`stand/` nennt sie nicht; tools/gruppen_erfasst.py). */
 type Gesetz = [string, string, string, number, number, string, number];
 interface Anteil { x: number; n: number }
-/** `z`: beide Anteile (tools/katalog.py), `o`: was der Regelungsgehalt nicht zählt, `k`: "Kreis|Gesetzesnummer" → je eingestuftem
- *  Katalog oder Vordruck [Zahl, Art, geschätzt]. */
-interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string>; z: { alle: Anteil; gehalt: Anteil }; o: string; k: Record<string, [number, 'katalog' | 'vordruck', boolean][]> }
+/** `gesetze`: was zum Ziel zählt, `nicht`: was nicht nachgebaut wird (Verträge, Kataloge; ein Gesetz kann in beiden stehen, felder in
+ *  tools/umfang_karte.py), `z`: die Summen (tools/katalog.py), `o`: Satz dazu, was nicht mitzählt, `k`: "Kreis|Gesetzesnummer" → je eingestuftem
+ *  Katalog oder Vordruck [Zahl, Art, geschätzt], `v`: Seite → Gesetzesnummern der Staatsverträge, die dort verzeichnet sind. */
+interface Daten { stand: string | null; gesetze: Gesetz[]; nicht: Gesetz[]; d?: Record<string, string>; z: { gehalt: Anteil }; o: string; k: Record<string, [number, 'katalog' | 'vordruck', boolean][]>; v?: Record<string, string[]> }
 type Kasten = [number, number, number, number];
 
+/** Zone für alles, was nicht zum Ziel zählt (`NICHT` in tools/umfang_karte.py). */
+const NICHT = 'Nicht mitgezählt';
 const NS = 'http://www.w3.org/2000/svg';
 const LR: Record<string, string> = { 'Burgenland': 'LrBgld', 'Kärnten': 'LrK', 'Niederösterreich': 'LrNO', 'Oberösterreich': 'LrOO',
   'Salzburg': 'LrSbg', 'Steiermark': 'LrStmk', 'Tirol': 'LrT', 'Vorarlberg': 'LrVbg', 'Wien': 'LrW' };
@@ -67,38 +70,50 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   let fokus: string | null = null, q = '';
   const kreise: Record<string, Gesetz[]> = {};
   G.forEach((g) => { (kreise[g[0]] ??= []).push(g); });
-  const reihe = Object.keys(kreise).sort((a, b) => sum(kreise[b]!) - sum(kreise[a]!));
+  if (D.nicht.length) kreise[NICHT] = D.nicht;
+  const reihe = Object.keys(kreise).sort((a, b) => Number(a === NICHT) - Number(b === NICHT) || sum(kreise[b]!) - sum(kreise[a]!));
 
+  const liste = new Map(Object.entries(D.v ?? {}).flatMap(([seite, nrn]) => nrn.map((n) => [n, seite] as const)));
+  const uebersicht = (g: Gesetz) => (g[0] === 'Bund' ? liste.get(g[1]) : undefined);
+
+  /** Hinweis im Kasten des Ziels: was vom selben Gesetz nicht mitzählt; im blauen Kasten: warum. */
+  const hinweis = (g: Gesetz, blau: boolean) => (blau ? ' · ' + (D.k[g[0] + '|' + g[1]] ? 'Lehrplan, anderer Katalog oder Vordruck' : 'Staatsvertrag')
+    + ', wird nicht nachgebaut' : katalog(g));
   const katalog = (g: Gesetz) => (D.k[g[0] + '|' + g[1]] ?? []).map(([n, art, geschaetzt]) => {
     const was = art === 'vordruck' ? (n === 1 ? 'Vordruck' : 'Vordrucke') : 'Katalog';
-    return ' · ' + (geschaetzt ? 'etwa ' : '') + fmt(n) + (n === 1 ? ' Bestimmung ist ' : ' Bestimmungen sind ') + was
-      + ' (' + (n === 1 ? 'zählt' : 'zählen') + ' nicht zum Regelungsgehalt)';
+    return ' · weitere ' + (geschaetzt ? 'etwa ' : '') + fmt(n) + (n === 1 ? ' Bestimmung ist ' : ' Bestimmungen sind ') + was
+      + ' (' + (n === 1 ? 'zählt' : 'zählen') + ' nicht mit)';
   }).join('');
 
   function zeichneKreis(kn: string, x: number, y: number, w: number, h: number, gross: boolean) {
-    const l = kreise[kn]!.slice().sort((a, b) => b[3] - a[3]), top = gross ? 0 : (h > 40 && w > 90 ? 15 : 0);
+    const blau = kn === NICHT, l = kreise[kn]!.slice().sort((a, b) => b[3] - a[3]), top = gross ? 0 : (h > 40 && w > 90 ? 15 : 0);
     const z = squarify(l.map((g) => g[3]), x, y + top, w, h - top);
     l.forEach((g, i) => {
       const r = z[i]!;
       if (r[2] * r[3] < 0.4) return;
       const c = g[4] > 0, treffer = !!q && (g[2] + ' ' + g[5]).toLowerCase().includes(q);
       const e = el('rect', { x: r[0].toFixed(1), y: r[1].toFixed(1), width: r[2].toFixed(1), height: r[3].toFixed(1),
-        class: (c ? 'zm' : 'zk') + (c && nurGruppe(g) ? ' zq' : '') + (treffer ? ' zs' : ''), fill: c ? farbe(Math.min(g[4], g[3]) / g[3]) : 'var(--zelle)' });
+        class: (c ? 'zm' : 'zk') + (c && nurGruppe(g) ? ' zq' : '') + (treffer ? ' zs' : ''), fill: c ? farbe(Math.min(g[4], g[3]) / g[3]) : blau ? 'var(--liste)' : 'var(--zelle)' });
       e.addEventListener('mousemove', (ev) => {
         const m = ev as MouseEvent;
         tip.style.display = 'block'; tip.style.left = Math.min(m.clientX + 14, innerWidth - 420) + 'px'; tip.style.top = (m.clientY + 14) + 'px';
         tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' Bestimmung' : ' Bestimmungen')
           + (c ? ' · ' + g[4] + ' im Modell (' + Math.round(100 * Math.min(g[4], g[3]) / g[3]) + ' %)'
-            + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '') + katalog(g);
+            + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '') + hinweis(g, blau);
       });
       e.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       e.addEventListener('click', (ev) => {
         ev.stopPropagation(); info.innerHTML = ''; info.appendChild(document.createElement('b')).textContent = g[2] || g[1];
         info.appendChild(document.createElement('br'));
         info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' geltende Bestimmung' : ' geltende Bestimmungen') + ' im RIS · im Modell: '
-          + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + katalog(g) + ' · '));
+          + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + hinweis(g, blau) + ' · '));
         const a = document.createElement('a'); a.href = rislink(g); a.textContent = 'Gesetz im RIS'; a.target = '_blank'; a.rel = 'noopener';
         info.appendChild(a);
+        const u = blau ? uebersicht(g) : undefined;
+        if (u) {
+          info.appendChild(document.createTextNode(' · '));
+          const b = document.createElement('a'); b.href = import.meta.env.BASE_URL + u; b.textContent = 'Übersicht mit diesem Vertrag'; info.appendChild(b);
+        }
         const s = D.d?.[g[1]];
         if (g[0] === 'Bund' && s) {
           info.appendChild(document.createTextNode(' · '));
@@ -115,7 +130,7 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
       }
     });
     svg.appendChild(el('rect', { class: 'zg', x, y, width: w, height: h }));
-    if (top) svg.appendChild(el('text', { x: x + 4, y: y + 11.5, 'font-size': 12, 'font-weight': 700 }, kn + ' · ' + fmt(sum(l)) + ' Bestimmungen'));
+    if (top) svg.appendChild(el('text', { x: x + 4, y: y + 11.5, 'font-size': 12, 'font-weight': 700 }, kurz(kn + ' · ' + fmt(sum(l)) + ' Bestimmungen', w, 12)));
   }
   function neu() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -133,16 +148,15 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
         c.addEventListener('click', () => { fokus = k; neu(); }); svg.appendChild(c);
       });
     }
-    const n = q ? G.filter((g) => (g[2] + ' ' + g[5]).toLowerCase().includes(q)).length : 0;
+    const n = q ? new Set([...G, ...D.nicht].filter((g) => (g[2] + ' ' + g[5]).toLowerCase().includes(q)).map((g) => g[0] + g[1])).size : 0;
     tr.textContent = q ? n + ' Treffer (rot umrandet)' : '';
   }
   zur.addEventListener('click', () => { fokus = null; neu(); }); such.addEventListener('input', neu);
   const mg = G.filter((g) => g[4] > 0).length;
   const gv = G.reduce((a, g) => a + davonGruppe(g), 0), gn = G.filter((g) => g[6] > 0).length;
-  const { alle, gehalt } = D.z;
-  info.insertAdjacentHTML('afterend', '<p><b>Anteil am Regelungsgehalt (Ziel): ' + fmt(gehalt.x) + ' von ' + fmt(gehalt.n) + ' Bestimmungen (' + prozent(gehalt)
-    + ')</b> ' + D.o + '<br><b>Anteil an allen Bestimmungen: ' + fmt(alle.x) + ' von ' + fmt(alle.n) + ' (' + prozent(alle) + ')</b> in ' + mg + ' von ' + fmt(G.length)
-    + ' Gesetzen (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' kleinen Vorschriften, die als Gruppe erfasst sind). Stand ' + D.stand
-    + '. <a href="#kataloge-und-vordrucke">Was nicht zum Regelungsgehalt zählt</a></p>');
+  const { gehalt } = D.z;
+  info.insertAdjacentHTML('afterend', '<p><b>Erfasst: ' + fmt(gehalt.x) + ' von ' + fmt(gehalt.n) + ' Bestimmungen (' + prozent(gehalt) + ')</b> in ' + fmt(mg)
+    + ' von ' + fmt(G.length) + ' Gesetzen, darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' kleinen Vorschriften, die als Gruppe erfasst sind. Stand ' + D.stand
+    + '.' + (D.o ? '<br>' + D.o + '. <a href="#was-nicht-mitzahlt">Mehr dazu</a>' : '') + '</p>');
   neu();
 }

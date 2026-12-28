@@ -2,6 +2,7 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
+import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
@@ -138,6 +139,11 @@ theorem umzug_versicherung : ASVG.Meldungen.meldeFrist .sonstige .wohnsitz = .wo
 
 /-- Schule: Eltern melden eine erhebliche Änderung der Angaben unverzüglich (SchUG § 61 Abs 3). -/
 theorem umzug_schule : SchUG.Eltern.meldung true true = some .unverzueglich := by decide
+
+/-- Auto mit ausländischem Kennzeichen: Fahren ohne Zulassung nur einen Monat ab der ersten Einbringung, hier am 10. März 2027 (KFG § 82 Abs 8). -/
+theorem umzug_auslandsauto :
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 10⟩ = some .ja ∧
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 11⟩ = some .nein := by decide +kernel
 
 /-! ## Kind -/
 
