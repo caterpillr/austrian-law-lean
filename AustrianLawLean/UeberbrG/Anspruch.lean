@@ -123,12 +123,14 @@ def vorAlvg (tag : Datum) : Option Datum → Wertung
   | none => ja
   | some a => if lt tag a then ja else if tag = a then Wertung.offen else nein
 
-/-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (§ 13 ÜHG). -/
+/-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (§ 13 ÜHG).
+    @key 10008193/art3p13 -/
 def geltungsbeginn2013 : Datum := { jahr := 2013, monat := 1, tag := 1 }
 
 /-- Überbrückungshilfe am Tag `tag` (§ 1 Abs 1 mit §§ 3 und 6). Feststehende Ausschlüsse gehen offenen Fragen vor.
     `zuGewaehren` heißt dem Grunde nach; Höhe und Dauer richten sich nach dem AlVG (§ 2 Abs 1).
     @key 10008193/art1p1/abs1
+    @key 10008193/art1p6
     @nicht-modelliert 10008193/art1p1/abs3: besondere Überbrückungshilfe statt Übergangsgeld (§ 39a AlVG), Anspruchsvoraussetzungen liegen im AlVG
     @nicht-modelliert 10008193/art1p2/abs1: Anwendung des AlVG (Verweis)
     @nicht-modelliert 10008193/art1p2/abs3: Zuschläge und Zuschüsse wie beim AlVG, Verweis -/

@@ -132,7 +132,13 @@ inductive Sonderzahlung where
 
 /-- § 5 Abs 4: Sonderzahlung für April und Oktober. `erstmalig`: es ist die erste Sonderzahlung; `monateOhneBezug`:
     Kalendermonate ohne Bezug unter dem Sonderzahlungsmonat und den fünf Monaten davor.
-    @key 10008279/p5/abs4 -/
+    @key 10008279/p5/abs4
+    @key 10008147/p105/abs3a
+    @nicht-modelliert 10008147/p105/abs1: Sonderzahlungen zu Pensionen; hier gilt § 5 Abs 4 SUG
+    @nicht-modelliert 10008147/p105/abs2: Überweisung an eine andere Person oder Stelle
+    @nicht-modelliert 10008147/p105/abs3: Höhe bei Pensionen; hier gilt § 5 Abs 4 Satz 1 SUG
+    @nicht-modelliert 10008147/p105/abs4: nur Pensionen und Renten
+    @nicht-modelliert 10008147/p105/abs5: nur Pensionen und Renten -/
 def sonderzahlung (monat ausgezahltCent : Nat) (erstmalig : Bool) (monateOhneBezug : Nat) : Sonderzahlung :=
   if monat = 4 ∨ monat = 10 then
     if erstmalig && decide (0 < monateOhneBezug) then
