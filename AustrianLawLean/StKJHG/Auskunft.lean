@@ -53,7 +53,7 @@ Vor diesen Tagen geben die Funktionen `offen`.
 ## Nicht modelliert
 
 * § 10 Abs 1 bis 3 und 5 (Inhalt und Schutz der Dokumentation), Abs 4 (Einsicht nur im Rahmen der Auskunftsrechte), Abs 7
-  (Übermittlung beim Zuständigkeitswechsel); § 36 Abs 1 bis 5 (Mitwirkung an der Adoption).
+  (Übermittlung beim Zuständigkeitswechsel). Die Mitwirkung an der Adoption (§ 36 Abs 1 bis 5) steht in `StKJHG.Adoption`.
 * § 11 (Verschwiegenheit; die Strafe steht in `Strafen`), § 13 (Datenverarbeitung).
 -/
 
