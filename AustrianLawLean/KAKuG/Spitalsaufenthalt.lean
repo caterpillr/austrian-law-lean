@@ -10,7 +10,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Notfall:** Dringend nötige erste ärztliche Hilfe darf kein Spital verweigern, auch kein privates.
 * **Säugling oder Mutter im Spital:** Geht es nur gemeinsam, werden beide aufgenommen. Für andere Begleitpersonen entscheidet das Landesgesetz.
 * **Entlassung:** Ein Spitalsarzt untersucht vorher. Den Entlassungsbrief schreibt das Spital unverzüglich, und der Patient bestimmt, wer ihn bekommt.
-* **Obduktion:** Bei unklarer Diagnose oder nach einer Operation kann sie auch ohne Zustimmung der Familie nötig sein.
+* **Obduktion:** Ist sie wegen einer unklaren Diagnose oder einer Operation erforderlich, braucht es keine Zustimmung der Familie.
 * **Private Spitäler:** §§ 22 bis 25 stehen im Abschnitt über öffentliche Spitäler. Für private gilt, was § 40 Abs 1 aufzählt.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 22 gilt in dieser Fassung seit 30. Dezember 2011, § 23 seit 27. November 1993, § 24 seit 1. Jänner 2020, § 25 seit 17. Dezember 2009. Frühere Zeiten sind nicht geprüft.
@@ -40,6 +40,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §22
 ## Nicht modelliert
 
 * @nicht-modelliert 10010285/p22/abs6: In welchem Spital jemand Patient ist, wenn er in einer ausgelagerten Einheit liegt, reine Zuordnung.
+* @nicht-modelliert 10010285/p23/abs2/satz2: Auftrag an das Land, andere Begleitpersonen je nach Platz zuzulassen. Ob es das getan hat, ist bei `mitaufnehmen` eine Eingabe.
 * @nicht-modelliert 10010285/p24/abs2/satz2: Aufbau des Entlassungsbriefs, „übersichtlich und zusammengefasst“.
 * @nicht-modelliert 10010285/p40/abs1/satz1: Was für private Spitäler gilt, Verweis auf die Hauptstücke A bis C.
 * @nicht-modelliert 10010285/p40/abs1/litb/satz2: Niederschrift über jede Obduktion auch im Privatspital, Pflicht ohne Bedingung.
@@ -61,7 +62,7 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-- Warum jemand stationär aufgenommen werden soll. -/
 inductive Grund where
-  /-- Krankheit oder Verletzung. `noetig`: Der Zustand erfordert nach ärztlicher Untersuchung die Aufnahme. -/
+  /-- Geistiger oder körperlicher Zustand. `noetig`: Er erfordert nach ärztlicher Untersuchung die Aufnahme. -/
   | gesundheitszustand (noetig : Wertung)
   | operation
   /-- Befund oder Gutachten in einem Verfahren über Leistungen. `eingewiesen`: Ein Sozialversicherungsträger oder ein Gericht weist dafür ein. -/
@@ -70,31 +71,39 @@ inductive Grund where
   | klinischePruefung
   /-- Maßnahme der Fortpflanzungsmedizin. `noetig`: Dafür braucht es die Aufnahme. -/
   | fortpflanzungsmedizin (noetig : Wertung)
+  /-- Die Entbindung steht unmittelbar bevor (§ 22 Abs 4). -/
+  | entbindung
+  /-- Einweisung durch eine Behörde auf Grund besonderer Vorschriften (§ 22 Abs 4). -/
+  | behoerdlicheEinweisung
   /-- Etwas anderes, etwa Erholung oder Pflege ohne ärztliche Behandlung. -/
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 Satz 1 und Abs 3: Darf ein öffentliches Spital jemanden aus diesem Grund stationär aufnehmen? Für Begleitpersonen gilt § 23 Abs 2.
+/-- § 22 Abs 2 Satz 1 und Abs 3: Darf das Spital jemanden aus diesem Grund stationär aufnehmen? Unabweisbare nach Abs 4 muss es sogar aufnehmen (`Aufnahme.aufnahme`). Für Begleitpersonen gilt § 23 Abs 2. Für private Spitäler gilt § 22 nicht allgemein, dort ist es `offen`.
     * @key 10010285/p22/abs2/satz1
     * @key 10010285/p22/abs3 -/
-def grundGenuegt : Grund → Wertung
-  | .gesundheitszustand noetig | .fortpflanzungsmedizin noetig => noetig
-  | .operation | .klinischePruefung => .ja
-  | .begutachtung eingewiesen => ofBool eingewiesen
-  | .anderer => .nein
+def grundGenuegt (oeffentlich : Bool) (g : Grund) : Wertung :=
+  if oeffentlich then (match g with
+    | .gesundheitszustand noetig | .fortpflanzungsmedizin noetig => noetig
+    | .operation | .klinischePruefung | .entbindung | .behoerdlicheEinweisung => .ja
+    | .begutachtung eingewiesen => ofBool eingewiesen
+    | .anderer => .nein)
+  else .offen
 
-/-- **Wer ins Spital darf:** Es braucht einen Grund aus dem Gesetz. Erholung oder Pflege ohne ärztliche Behandlung genügt nicht, eine Operation schon. -/
+/-- **Wer ins öffentliche Spital darf:** Eine Operation, eine bevorstehende Geburt oder die Einweisung durch eine Behörde genügen. Erholung oder Pflege ohne ärztliche Behandlung genügt nicht. -/
 theorem gruende_der_aufnahme :
-    grundGenuegt (.gesundheitszustand .ja) = .ja ∧ grundGenuegt (.gesundheitszustand .nein) = .nein ∧ grundGenuegt (.fortpflanzungsmedizin .ja) = .ja ∧ grundGenuegt (.fortpflanzungsmedizin .nein) = .nein ∧
-    grundGenuegt .operation = .ja ∧ grundGenuegt .klinischePruefung = .ja ∧ grundGenuegt (.begutachtung true) = .ja ∧ grundGenuegt (.begutachtung false) = .nein ∧ grundGenuegt .anderer = .nein := by decide
+    grundGenuegt true (.gesundheitszustand .ja) = .ja ∧ grundGenuegt true (.gesundheitszustand .nein) = .nein ∧ grundGenuegt true (.fortpflanzungsmedizin .ja) = .ja ∧ grundGenuegt true (.fortpflanzungsmedizin .nein) = .nein ∧
+    grundGenuegt true .operation = .ja ∧ grundGenuegt true .klinischePruefung = .ja ∧ grundGenuegt true .entbindung = .ja ∧ grundGenuegt true .behoerdlicheEinweisung = .ja ∧ grundGenuegt true (.begutachtung true) = .ja ∧ grundGenuegt true (.begutachtung false) = .nein ∧ grundGenuegt true .anderer = .nein ∧
+    grundGenuegt false .operation = .offen ∧ grundGenuegt false .anderer = .offen := by decide
 
-/-- § 22 Abs 1 Satz 2: Steht der Aufnahme für höchstens einen Tag etwas entgegen? `eigeneEinheit`: Das Spital hat eine Abteilung, ein Department oder einen Fachschwerpunkt für das Fach. `voraussichtlichNoetig`: Bei einem Zwischenfall würde man eine solche Einheit voraussichtlich brauchen.
+/-- § 22 Abs 1 Satz 2: Steht der Aufnahme für höchstens einen Tag etwas entgegen? `eigeneEinheit`: Das Spital hat eine Abteilung, ein Department oder einen Fachschwerpunkt für das Fach. `voraussichtlichNoetig`: Bei einem Zwischenfall würde man eine solche Einheit voraussichtlich brauchen. § 40 nennt Abs 1 für private Spitäler nicht, dort ist es `offen`.
     * @key 10010285/p22/abs1/satz2 -/
-def tagesaufnahmeUnzulaessig (eigeneEinheit : Bool) (voraussichtlichNoetig : Wertung) : Wertung := und (ofBool (!eigeneEinheit)) voraussichtlichNoetig
+def tagesaufnahmeUnzulaessig (oeffentlich eigeneEinheit : Bool) (voraussichtlichNoetig : Wertung) : Wertung :=
+  if oeffentlich then und (ofBool (!eigeneEinheit)) voraussichtlichNoetig else .offen
 
-/-- **Tagesklinik ohne eigene Abteilung:** Ist bei einem Zwischenfall voraussichtlich eine Abteilung des Fachs nötig, darf das Spital den Patienten nicht für einen Tag aufnehmen. -/
+/-- **Tagesklinik ohne eigene Abteilung:** Ist bei einem Zwischenfall voraussichtlich eine Abteilung des Fachs nötig, darf das öffentliche Spital den Patienten nicht für einen Tag aufnehmen. -/
 theorem tagesklinik_ohne_abteilung :
-    tagesaufnahmeUnzulaessig false .ja = .ja ∧ tagesaufnahmeUnzulaessig false .nein = .nein ∧ tagesaufnahmeUnzulaessig true .ja = .nein := by decide
+    tagesaufnahmeUnzulaessig true false .ja = .ja ∧ tagesaufnahmeUnzulaessig true false .nein = .nein ∧ tagesaufnahmeUnzulaessig true true .ja = .nein ∧ tagesaufnahmeUnzulaessig false false .ja = .offen := by decide
 
 /-! ## Notfall und Begleitung (§ 23) -/
 
@@ -114,8 +123,7 @@ inductive Begleitung where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 2: Darf die Begleitperson im Spital bleiben? § 40 nennt Abs 2 für private Spitäler nicht, dort ist es `offen`.
-    * @key 10010285/p23/abs2/satz1
-    * @key 10010285/p23/abs2/satz2 -/
+    * @key 10010285/p23/abs2/satz1 -/
 def mitaufnehmen (oeffentlich : Bool) (b : Begleitung) : Wertung :=
   if oeffentlich then (match b with
     | .saeuglingNurGemeinsam => .ja
@@ -152,7 +160,7 @@ inductive Schritt where
     * @key 10010285/p24/abs1/satz3
     * @key 10010285/p24/abs2/satz1 -/
 def schritte (oeffentlich alleinMoeglich vorzeitig : Bool) : List Schritt :=
-  [.untersuchung, .entlassungsbrief] ++ (if oeffentlich && Aufnahme.sozialhilfetraegerVerstaendigen alleinMoeglich then [.sozialhilfeVerstaendigen] else []) ++
+  [.untersuchung, .entlassungsbrief] ++ (if Aufnahme.sozialhilfetraegerVerstaendigen oeffentlich alleinMoeglich = .ja then [.sozialhilfeVerstaendigen] else []) ++
     (if vorzeitig then [.warnungMitNiederschrift] else [])
 
 /-- **Entlassung:** Untersuchung und Entlassungsbrief gehören immer dazu. Kommt jemand allein nicht zurecht, verständigt das öffentliche Spital vorher die Sozialhilfe. Wer früher gehen will, wird gewarnt. -/
@@ -234,13 +242,13 @@ def obduktion (t : Todesfall) : Obduktion :=
     else if grund = .nein && (t.oeffentlich || andererGrund = .nein) then .darfNicht
     else .offen
 
-/-- **Obduktion im öffentlichen Spital:** Anordnung, unklare Diagnose, Operation oder ein anderes öffentliches Interesse genügen, dann braucht es keine Zustimmung. Sonst muss der Verstorbene oder die Familie zugestimmt haben. -/
+/-- **Obduktion im öffentlichen Spital:** Ohne Zustimmung geht es, wenn eine Behörde sie anordnet oder wenn sie wegen einer unklaren Diagnose, einer Operation oder eines anderen öffentlichen oder wissenschaftlichen Interesses erforderlich ist. Sonst muss der Verstorbene oder die Familie zugestimmt haben. -/
 theorem obduktion_oeffentlich :
     obduktion ⟨true, false, .ja, .nein, false, false⟩ = .muss ∧ obduktion ⟨true, true, .nein, .nein, false, false⟩ = .muss ∧ obduktion ⟨true, false, .nein, .ja, false, false⟩ = .muss ∧
     obduktion ⟨true, false, .nein, .nein, true, false⟩ = .darf ∧ obduktion ⟨true, false, .nein, .nein, false, true⟩ = .darf ∧ obduktion ⟨true, false, .nein, .nein, false, false⟩ = .darfNicht ∧
     obduktion ⟨true, false, .offen, .nein, false, false⟩ = .offen := by decide
 
-/-- **Obduktion im Privatspital:** Auch dort genügt eine unklare Diagnose oder eine Operation. Bei anderen Gründen sagt das Gesetz ohne Zustimmung nichts Klares. -/
+/-- **Obduktion im Privatspital:** Auch dort geht es ohne Zustimmung, wenn die Obduktion wegen einer unklaren Diagnose oder einer Operation erforderlich ist. Bei anderen Gründen sagt das Gesetz ohne Zustimmung nichts Klares. -/
 theorem obduktion_privat :
     obduktion ⟨false, false, .ja, .nein, false, false⟩ = .muss ∧ obduktion ⟨false, true, .nein, .nein, false, false⟩ = .offen ∧ obduktion ⟨false, false, .nein, .ja, false, false⟩ = .offen ∧
     obduktion ⟨false, true, .nein, .nein, false, true⟩ = .darf ∧ obduktion ⟨false, false, .nein, .nein, false, false⟩ = .darfNicht := by decide

@@ -24,6 +24,10 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §26
 * **Andere Anlässe:** Abs 1 sagt nicht, dass die Ambulanz sonst niemanden behandeln darf. Das Ergebnis ist `offen`.
 * **Vertrag mit einer Einzelordination:** Abs 3 nennt sie nicht. Das Ergebnis ist `offen`.
 
+## Nicht modelliert
+
+* @nicht-modelliert 10010285/p26/abs2/satz2: Anzeige an die Landesregierung, wenn das Spital mit Vorsorgeuntersuchungen beginnt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 24 Abs 5, 26 KAKuG: Wann die Spitalsambulanz behandeln muss, Vorsorge, Auslagerung, Abschlussbericht, VwGH Ra 2016/08/0114 | `ambulanz_muss_behandeln`, `ambulanz_nachbehandlung`, `ambulanz_auslagern`
@@ -74,8 +78,7 @@ inductive Pflicht where
     * @key 10010285/p26/abs1/z7
     * @key 10010285/p26/abs1/z8
     * @key 10010285/p26/abs1/s1
-    * @key 10010285/p26/abs2/satz1
-    * @key 10010285/p26/abs2/satz2 -/
+    * @key 10010285/p26/abs2/satz1 -/
 def behandeln (passendesSpital : Bool) (a : Anlass) : Pflicht :=
   if passendesSpital then (match a with
     | .ersteHilfe | .spende | .klinischePruefung | .fortpflanzungsmedizin | .aufgabeLautPlan => .muss
