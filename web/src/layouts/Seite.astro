@@ -18,6 +18,6 @@ const ziel = (z: string) => (z.startsWith('https:') ? z : basis + z);
 <main id="text">
 <slot />
 </main>
-<footer>Rechtsstand {allgemein.rechtsstand}. Gesetzestexte: RIS, CC BY 4.0. Code: <a href={allgemein.repo}>GitHub</a>, Apache-2.0. <a href={`${basis}impressum.html`}>Impressum und Datenschutz</a></footer>
+<footer>Rechtsstand {allgemein.rechtsstand}. Webseite vom {allgemein.veroeffentlicht.tag}, Commit <a href={`${allgemein.repo}/commit/${allgemein.veroeffentlicht.commit}`}><code>{allgemein.veroeffentlicht.commit.slice(0, 7)}</code></a>. Gesetzestexte: RIS, CC BY 4.0. Code: <a href={allgemein.repo}>GitHub</a>, Apache-2.0. <a href={`${basis}impressum.html`}>Impressum und Datenschutz</a></footer>
 <script>import '../scripts/grund';</script>
 </body></html>
