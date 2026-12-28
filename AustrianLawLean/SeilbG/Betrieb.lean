@@ -35,7 +35,7 @@ gerechnet, im Ergebnis gleich (§ 110 Abs 2 gelesen ab dem 14. November 2007). �
 
 ## Rechtsprechung
 
-VwGH 30. 6. 2015, 2013/03/0045 (Schleppliftanlagen, § 110 Abs 2): Ein nicht näher dargelegter bloßer ‚Probebetrieb‘ und
+VwGH 30. 6. 2015, 2013/03/0045 (ECLI:AT:VWGH:2015:2013030045.X00; Schleppliftanlagen, § 110 Abs 2): Ein nicht näher dargelegter bloßer ‚Probebetrieb‘ und
 ‚Einzelfahrten‘ konnten die Feststellung der Behörde, der Betrieb sei durch mehr als fünf Jahre unterbrochen gewesen, nicht in
 Frage stellen. Ob einzelne Fahrten eine Unterbrechung beenden, sagt die Entscheidung damit nicht allgemein; das Modell nimmt den
 Zeitraum der Unterbrechung als Eingabe. Normsuche zu § 81: keine Treffer. Zu den §§ 49, 51, 84 und 104 sowie zur SeilbÜV 2013
