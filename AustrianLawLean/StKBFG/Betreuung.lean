@@ -1,0 +1,297 @@
+/-!
+# Steiermärkisches Kinderbetreuungsförderungsgesetz 2019 – StKBFG 2019 (Mindestzahlen, Öffnungszeiten, Beitragsersätze, Rückzahlung)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001504, abgerufen am 28. Dezember 2026
+(letzte Änderung LGBl. Nr. 83/2026). Dokumentnummern (LST…): § 1 LST40036602 (ab 14. 9. 2026),
+§ 2 LST40031021 (ab 11. 9. 2023), § 3 LST40031022 (ab 1. 1. 2024), § 5 LST40025153 und § 6 LST40025154
+(ab 14. 9. 2020), § 8 LST40036613 (ab 14. 9. 2026), § 13 LST40025161 (ab 14. 9. 2020).
+
+§ 5 Abs 1 StKBFG (Wortlaut, Auszug): „Die Mindestzahlen der eingeschriebenen Kinder haben in den einzelnen
+Gruppen zu betragen: a) Kinderkrippen: drei b) Kindergärten: zehn c) Horte: acht d) Kinderhäuser: 16
+e) Alterserweiterte Gruppen: acht f) Heilpädagogische Kindergärten und Heilpädagogische Horte: aa)
+kooperative Gruppen: vier Kinder mit besonderen Erziehungsansprüchen […] bb) Integrationsgruppen: vier
+Kinder mit besonderen Erziehungsansprüchen […], und sechs Kinder ohne besondere Erziehungsansprüche, cc)
+Integrative Zusatzbetreuung: fünf Kinder mit besonderen Erziehungsansprüchen […].“
+
+§ 5 Abs 2 StKBFG (Wortlaut, Auszug): „Für den Erhalt der Förderung für den Ganztag und Erweiterten Ganztag
+beträgt die Mindestzahl der ganztags eingeschriebenen Kinder in den einzelnen Gruppen: – Kinderkrippe: drei
+Kinder – Kindergarten, Hort, Kinderhaus und Alterserweiterte Gruppe: fünf Kinder. Ganztags eingeschriebene
+Kinder sind Kinder, die mindestens 40 Wochenstunden oder nur am Nachmittag eingeschrieben sind.“
+
+§ 6 Abs 1 und 2 StKBFG (Wortlaut, Auszug): „Die tägliche Mindestöffnungszeit hat von Montag bis Freitag […]
+in Kinderbetreuungsgruppen zu betragen: a) in Halbtagsform: fünf Stunden, b) in Ganztagsform: acht Stunden,
+c) in der erweiterten Ganztagsform: zwölf Stunden […]. (2) Wird die jeweilige Mindestöffnungszeit
+unterschritten, gebührt die Förderung für die nächstniedrigere Öffnungszeit.“
+
+§ 8 Abs 1 und 2 StKBFG (Wortlaut, Auszug): „[…] einen Pflichtjahr-Beitragsersatz in der Höhe von € 150,54
+monatlich pro Kind zu gewähren […] wird für ein Betreuungsausmaß von mindestens 30 Wochenstunden kein
+Kostenbeitrag eingehoben. Für die Hauptferien gemäß § 2 Abs. 3 Steiermärkisches Schulzeit-Ausführungsgesetz
+1999, LGBl. Nr. 105/1999, können für jedes Wochenstundenausmaß Beiträge eingehoben werden.“ (2) „[…] Der
+Beitragsersatz gebührt nur für volle Betriebsmonate außerhalb der Hauptferien […] somit höchstens zehnmal
+jährlich.“
+
+§ 13 Abs 2 und 3 StKBFG (Wortlaut, Auszug): „(2) […] 3. die betreffende Kinderbildungs- und -betreuungseinrichtung
+wird durch mindestens zehn Jahre (weiter-)betrieben […]. (3) Sofern der Betrieb weniger als zehn Jahre aufrechterhalten
+wird, sind die Förderungen des Landes zu den Baukosten abgestuft nach Jahren aliquot an das Land zurückzuzahlen. Wird der
+Betrieb für höchstens zwei Betriebsjahre stillgelegt, so führt dies nicht zur Rückzahlungspflicht, sofern insgesamt zehn
+Betriebsjahre erreicht werden.“
+
+§ 3 Abs 1 und 2 StKBFG (Wortlaut, Auszug): „Arbeitgeberinnen/Arbeitgeber von Tageseltern erhalten monatliche
+Landesbeiträge, sofern die Tagesmutter/der Tagesvater zumindest 100 Stunden pro Kalendermonat nachweislich
+eine Betreuungstätigkeit ausgeübt hat und die vertraglich vereinbarte Betreuungszeit für jedes Kind zumindest
+fünf Wochenstunden beträgt. (2) Der monatliche Landesbeitrag beläuft sich auf 3,88 Euro pro voller
+Betreuungsstunde.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 8 (Pflichtjahr-Beitragsersatz, 150,54 Euro) ist in der Fassung vom 14. September 2026 (LGBl. Nr. 83/2026) ab diesem
+Tag geltend; vorher galt eine andere Fassung (LGBl. Nr. 71/2023), die nicht geprüft ist. §§ 5, 6 und 13 gelten laut
+RIS seit 14. September 2020, § 2 seit 11. September 2023, § 3 seit 1. Jänner 2024. Die Beträge sind nominal.
+
+## Rechtsprechung
+
+Nicht abgefragt.
+
+## Befunde
+
+* **Die Mindestzahl für den Ganztag ist kleiner als für die Gruppe.** Ein Kindergarten braucht zehn
+  eingeschriebene Kinder für die Förderung, für den Ganztag genügen fünf ganztags eingeschriebene. Nur
+  Kinder mit mindestens 40 Wochenstunden oder ausschließlich am Nachmittag zählen dafür
+  (`kindergarten_mindestzahl`, `ganztag_zaehlt_ab_40_stunden`).
+* **Integrationsgruppen brauchen beide Zahlen.** Vier Kinder mit besonderen Erziehungsansprüchen allein
+  genügen nicht; es müssen sechs ohne solche Ansprüche hinzukommen (`integration_beide_zahlen`).
+* **Eine zu kurze Öffnung senkt die Förderform, sie beendet sie nicht** (§ 6 Abs 2). Eine erweiterte
+  Ganztagsgruppe mit elf Stunden am Tag gilt als Ganztagsgruppe (`oeffnung_naechstniedriger`).
+* **Der Pflichtjahr-Beitragsersatz ist bei höchstens zehn Monaten gedeckelt.** Die Summe bleibt auch bei
+  mehr Betriebsmonaten bei zehn Monatsbeträgen (`pflichtjahr_hoechstens_zehn`).
+* **Unter 30 Wochenstunden regelt § 8 die Kostenfrage nicht.** Das Modell sagt dort „nicht geregelt“
+  und nicht „erlaubt“ (`kostenbeitrag_grenze_30`).
+* **Die Rückzahlung der Baukosten ist nur bei Stilllegung von mehr als zwei Jahren offen.** Bis zwei
+  Stilllegungsjahre bleibt die Pflicht aus, wenn insgesamt zehn Betriebsjahre erreicht werden; für
+  Stilllegungen über zwei Jahre schweigt der Text (`rueckzahlung_stilllegung_offen`).
+
+## Nicht modelliert
+
+* **Monatsbeiträge nach den Tabellen des § 1 Abs 2** (Gehaltsstufen, Gruppen, StKBBG-Personalschlüssel) und
+  die **Sozialstaffeln** der §§ 9 und 10 (Elternbeitrag nach Familiennettoeinkommen): Tabellenwerte, die
+  ein Schema brauchen; nicht in diesem Modul.
+* **Wertsicherung** der Beträge (§ 2 Abs 3, § 3 Abs 2, § 8 Abs 4, § 28 Abs 3): alle Beträge gelten
+  nominal, wie im Gesetzestext genannt; Anpassungen sind nicht geprüft.
+* **Einnahmen-Ausgaben-Prüfung und Bedarf** (§ 4 Abs 1 lit a und d) und die Voraussetzungen des StKBBG
+  (Personalausstattung, § 50 Abs 1 lit b, Heilpädagogische Gruppen mit sechs Stunden, § 6 Abs 1 Z 4).
+* **Baukosten-Förderung** (§§ 12 bis 15 ohne Rückzahlung): ohne Rechtsanspruch, nach Richtlinien.
+* **Fortbildung** (§ 23), **Modellversuche** (§ 23a), **Datenverarbeitung** (§ 24), **Übergangsbestimmungen**
+  (§ 28, Entgelterhöhung 2020).
+* **Kinderbetreuungsjahr** (das verpflichtende Jahr vor dem Schuleintritt): Eingabe, nicht aus dem StKBFG.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.StKBFG.Betreuung
+
+/-- § 5 Abs 1: die Gruppenarten mit ihren Mindestzahlen. -/
+inductive Gruppe where
+  | krippe
+  | kindergarten
+  | hort
+  | kinderhaus
+  | alterserweitert
+  | kooperativ
+  | integration
+  | integrativeZusatz
+  deriving DecidableEq
+
+/-- § 5 Abs 1: die eingeschriebenen Kinder erfüllen die Mindestzahl der Gruppe. `besondere` sind Kinder
+mit besonderen Erziehungsansprüchen, `ohne` die übrigen. Krippe, Kindergarten, Hort, Kinderhaus und
+alterserweiterte Gruppen zählen alle Kinder (besondere und ohne). -/
+def erfuelltMindestzahl (g : Gruppe) (besondere ohne : Nat) : Bool :=
+  match g with
+  | .krippe => decide (3 ≤ besondere + ohne)
+  | .kindergarten => decide (10 ≤ besondere + ohne)
+  | .hort => decide (8 ≤ besondere + ohne)
+  | .kinderhaus => decide (16 ≤ besondere + ohne)
+  | .alterserweitert => decide (8 ≤ besondere + ohne)
+  | .kooperativ => decide (4 ≤ besondere)
+  | .integration => decide (4 ≤ besondere) && decide (6 ≤ ohne)
+  | .integrativeZusatz => decide (5 ≤ besondere)
+
+/-- § 5 Abs 2 zweiter Satz: ganztags eingeschrieben sind Kinder mit mindestens 40 Wochenstunden oder
+nur am Nachmittag. -/
+def ganztagsKind (wochenstunden : Nat) (nurNachmittag : Bool) : Bool :=
+  decide (40 ≤ wochenstunden) || nurNachmittag
+
+/-- § 5 Abs 2 erster Satz: Mindestzahl der ganztags eingeschriebenen Kinder (Krippe drei, sonst fünf). -/
+def erfuelltGanztag (krippe : Bool) (ganztagsKinder : Nat) : Bool :=
+  decide ((if krippe then 3 else 5) ≤ ganztagsKinder)
+
+/-- § 6 Abs 1: Öffnungsform. -/
+inductive Form where
+  | halbtag
+  | ganztag
+  | erweitert
+  deriving DecidableEq
+
+/-- § 6 Abs 2: die Förderung für die höchste Form, deren Mindestöffnungszeit erreicht ist, aber
+nicht über der beantragten Form. Halbtag 5 Stunden, Ganztag 8, erweitert 12. -/
+def gebuehrtHalbtag (stunden : Nat) : Option Form :=
+  if 5 ≤ stunden then some .halbtag else none
+
+def gebuehrtGanztag (stunden : Nat) : Option Form :=
+  if 8 ≤ stunden then some .ganztag else gebuehrtHalbtag stunden
+
+def gebuehrtErweitert (stunden : Nat) : Option Form :=
+  if 12 ≤ stunden then some .erweitert else gebuehrtGanztag stunden
+
+/-- § 6 Abs 1 und 2: die Form, für die die Förderung gebührt; `none`: unter fünf Stunden. -/
+def gebuehrt : Form → Nat → Option Form
+  | .halbtag, stunden => gebuehrtHalbtag stunden
+  | .ganztag, stunden => gebuehrtGanztag stunden
+  | .erweitert, stunden => gebuehrtErweitert stunden
+
+/-- § 2 Abs 1: Zuzahlung zum Personalaufwand (300 Euro je Monat und Gruppe, in Cent) für Ganztags-
+und erweiterte Ganztagsgruppen. Für Halbtagsgruppen regelt § 2 nichts (`none`). Grundbetrag ohne
+Wertsicherung (§ 2 Abs 3). -/
+def zuzahlungCent : Form → Option Nat
+  | .halbtag => none
+  | .ganztag => some 30000
+  | .erweitert => some 30000
+
+/-- § 6 Abs 3: Nachmittagsbetreuung braucht mindestens zehn Wochenstunden. -/
+def nachmittagZulaessig (wochenstunden : Nat) : Bool := decide (10 ≤ wochenstunden)
+
+/-- § 8 Abs 1: Ergebnis der Kostenfrage für ein Kind im Pflichtjahr. -/
+inductive Kostenbeitrag where
+  | frei
+  | befugtInHauptferien
+  | nichtVonDerRegelErfasst
+  | nichtGeregelt
+  deriving DecidableEq
+
+/-- § 8 Abs 1 Z 2: ab 30 Wochenstunden wird kein Kostenbeitrag eingehoben, außer in den Hauptferien
+(dort können Beiträge für jedes Ausmaß eingehoben werden). Ohne Pflichtjahr gilt § 8 nicht. Unter
+30 Wochenstunden schweigt § 8: „nicht geregelt“, nicht „erlaubt“. -/
+def kostenbeitrag (imPflichtjahr : Bool) (wochenstunden : Nat) (hauptferien : Bool) : Kostenbeitrag :=
+  if !imPflichtjahr then .nichtVonDerRegelErfasst
+  else if hauptferien then .befugtInHauptferien
+  else if 30 ≤ wochenstunden then .frei
+  else .nichtGeregelt
+
+/-- § 8 Abs 1 Z 1: Anspruch auf Förderung für die Gruppe, oder die Förderung scheitert nur an zu
+geringen Kinderzahlen. -/
+def pflichtjahrAnspruch (gruppeFoerdert nurWegenKinderzahl : Bool) : Bool :=
+  gruppeFoerdert || nurWegenKinderzahl
+
+/-- § 8 Abs 1: monatlicher Pflichtjahr-Beitragsersatz je Kind, 150,54 Euro in Cent (Grundbetrag; die
+Wertsicherung nach Abs 4 ist nicht gerechnet). -/
+def pflichtjahrBetragCent : Nat := 15054
+
+/-- § 8 Abs 2: höchstens zehn volle Betriebsmonate im Jahr. -/
+def pflichtjahrMonate (volleMonate : Nat) : Nat := min volleMonate 10
+
+/-- § 8 Abs 1 und 2: Summe des Beitragsersatzes je Kind in Cent (nominal). -/
+def pflichtjahrSumme (volleMonate : Nat) : Nat := pflichtjahrBetragCent * pflichtjahrMonate volleMonate
+
+/-- Ergebnis der Rückzahlung der Baukosten-Förderung (§ 13 Abs 3): `anteilig f`, mit `f` fehlenden
+Zehnteln; `offen`, wenn der Text schweigt. -/
+inductive Rueckzahlung where
+  | keine
+  | anteilig (fehlendeZehntel : Nat)
+  | offen
+  deriving DecidableEq
+
+/-- § 13 Abs 2 Z 3, Abs 3 und Abs 4. `betriebsJahre`: Jahre des Betriebs, `stilllegungJahre`:
+zusammenhängende Jahre ohne Betrieb. Lesart: „abgestuft nach Jahren aliquot“ heißt, dass jedes
+fehlende Betriebsjahr einem Zehntel entspricht. -/
+def rueckzahlung (betriebsJahre stilllegungJahre : Nat) (vorzeitigVonAussen : Bool) : Rueckzahlung :=
+  if vorzeitigVonAussen then .offen
+  else if 2 < stilllegungJahre then .offen
+  else if 10 ≤ betriebsJahre then .keine
+  else .anteilig (10 - betriebsJahre)
+
+/-- § 3 Abs 1: Förderung der Arbeitgeberin oder des Arbeitgebers von Tageseltern. -/
+def tagesmutterFoerderungFestgestellt (stundenProMonat kleinsteWochenstunden : Nat)
+    (erhalterOeffentlichOderPrivat : Bool) : Bool :=
+  decide (100 ≤ stundenProMonat) && decide (5 ≤ kleinsteWochenstunden) && erhalterOeffentlichOderPrivat
+
+/-- § 3 Abs 2: 3,88 Euro je volle Betreuungsstunde, in Cent (Grundbetrag ohne Wertsicherung). -/
+def tagesmutterBetragCent (stunden : Nat) : Nat := 388 * stunden
+
+/-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
+def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
+
+/-- Stichtag: der Betrag des § 8 Abs 1 (150,54 Euro) gilt laut RIS ab 14. September 2026; vor diesem Tag keine Aussage. -/
+def pflichtjahrSummeAm (stichtag volleMonate : Nat) : Option Nat :=
+  if stichtag < datumKey 2026 9 14 then none else some (pflichtjahrSumme volleMonate)
+
+/-! ## Sätze und Beispiele -/
+
+/-- Grenzen § 5 Abs 1 (Kindergarten): neun Kinder genügen nicht, zehn genügen. -/
+theorem kindergarten_mindestzahl : erfuelltMindestzahl .kindergarten 0 9 = false ∧
+    erfuelltMindestzahl .kindergarten 0 10 = true := by decide
+
+/-- Grenzen § 5 Abs 2 (Ganztag): 40 Wochenstunden zählen, 39 nicht; die Nachmittagseinschreibung zählt immer. -/
+theorem ganztag_zaehlt_ab_40_stunden : ganztagsKind 39 false = false ∧ ganztagsKind 40 false = true ∧
+    ganztagsKind 10 true = true := by decide
+
+/-- § 5 Abs 1 lit f bb: Integrationsgruppen brauchen beide Zahlen. -/
+theorem integration_beide_zahlen : erfuelltMindestzahl .integration 4 5 = false ∧
+    erfuelltMindestzahl .integration 4 6 = true ∧ erfuelltMindestzahl .integration 3 6 = false := by decide
+
+/-- § 6 Abs 2: eine erweiterte Ganztagsgruppe mit elf Stunden gilt als Ganztag; zwölf Stunden erweitert. -/
+theorem oeffnung_naechstniedriger : gebuehrt .erweitert 11 = some .ganztag ∧
+    gebuehrt .erweitert 12 = some .erweitert := by decide
+
+/-- § 6 Abs 1: Halbtag beginnt bei fünf Stunden, unter fünf gebührt nichts. -/
+theorem oeffnung_halbtag_grenze : gebuehrt .halbtag 4 = none ∧ gebuehrt .halbtag 5 = some .halbtag := by decide
+
+/-- § 8 Abs 2: höchstens zehn Monate. Die Summe steigt nicht über zehn Monatsbeträge. -/
+theorem pflichtjahr_hoechstens_zehn (m : Nat) : pflichtjahrSumme m ≤ 150540 := by
+  unfold pflichtjahrSumme pflichtjahrMonate pflichtjahrBetragCent
+  exact Nat.mul_le_mul_left _ (Nat.min_le_right _ _)
+
+/-- § 8 Abs 2: neun Monate bleiben neun, elf Monate werden zehn. -/
+theorem pflichtjahr_monate_grenze : pflichtjahrMonate 9 = 9 ∧ pflichtjahrMonate 11 = 10 := by decide
+
+/-- § 8 Abs 1 Z 2: 30 Wochenstunden sind frei, 29 nicht geregelt, in den Hauptferien befugt. -/
+theorem kostenbeitrag_grenze_30 : kostenbeitrag true 29 false = .nichtGeregelt ∧
+    kostenbeitrag true 30 false = .frei ∧ kostenbeitrag true 29 true = .befugtInHauptferien := by decide
+
+/-- § 8 Abs 1: ohne Kinderbetreuungsjahr gilt § 8 nicht. -/
+example : kostenbeitrag false 40 false = .nichtVonDerRegelErfasst := by decide
+
+/-- § 13 Abs 3: zehn Jahre sind keine Rückzahlung, neun Jahre sind ein Zehntel. -/
+theorem rueckzahlung_grenze : rueckzahlung 10 0 false = .keine ∧ rueckzahlung 9 0 false = .anteilig 1 := by
+  decide
+
+/-- § 13 Abs 3 zweiter Satz: bis zu zwei Stilllegungsjahre ändern nichts, wenn zehn Betriebsjahre erreicht sind. -/
+theorem rueckzahlung_stilllegung_bis_zwei : rueckzahlung 10 2 false = .keine := by decide
+
+/-- § 13: über zwei Stilllegungsjahre schweigt der Text: offen. -/
+theorem rueckzahlung_stilllegung_offen : rueckzahlung 10 3 false = .offen := by decide
+
+/-- § 13 Abs 4: bei einer vorzeitigen Schließung von außen ist der Teilbetrag nicht berechnet: offen. -/
+example : rueckzahlung 4 0 true = .offen := by decide
+
+/-- § 3 Abs 1: 100 Stunden im Monat und mindestens fünf Wochenstunden je Kind. -/
+theorem tagesmutter_grenzen : tagesmutterFoerderungFestgestellt 99 5 true = false ∧
+    tagesmutterFoerderungFestgestellt 100 5 true = true ∧
+    tagesmutterFoerderungFestgestellt 100 4 true = false := by decide
+
+/-- § 3 Abs 2: 100 Stunden zu 3,88 Euro sind 388,00 Euro (38 800 Cent). -/
+example : tagesmutterBetragCent 100 = 38800 := by decide
+
+/-- § 2 Abs 1: die Zuzahlung gilt nur für Ganztags- und erweiterte Ganztagsgruppen. -/
+theorem zuzahlung_nur_ganztag : zuzahlungCent .halbtag = none ∧ zuzahlungCent .ganztag = some 30000 := by
+  decide
+
+/-- Stichtag: am 13. September 2026 noch keine Aussage, am 14. September 2026 gilt der Betrag. -/
+theorem pflichtjahr_stichtag : pflichtjahrSummeAm (datumKey 2026 9 13) 10 = none ∧
+    pflichtjahrSummeAm (datumKey 2026 9 14) 10 = some 150540 := by decide
+
+end AustrianLawLean.StKBFG.Betreuung
+
+-- Modultabelle: § 2 Abs 1, § 3, § 5 Abs 1 und 2, § 6, § 8 Abs 1 und 2, § 13 Abs 3 StKBFG 2019 | `erfuelltMindestzahl`, `gebuehrt`, `kostenbeitrag`, `rueckzahlung`
