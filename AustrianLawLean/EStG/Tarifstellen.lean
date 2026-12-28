@@ -153,6 +153,7 @@ Keine neuen belegten Spannungen. Die Spannung zum Kindermehrbetrag (Wortlaut geg
 * Die Anpassung nach § 33a Abs 4 (zwei Drittel der Inflationsrate, auf volle Euro aufgerundet) ist bei einer Rate von 3,4 % für alle Beträge dieselbe Rechnung wie die Verordnung für 2027 (`anpassung_2027_ist_verordnung`).
 * An den Grenzen der Absetzbeträge ändert sich der Betrag stetig, außer an den Voraussetzungen: AVAB nur bei mehr als sechs Monaten Partnerschaft und Partnereinkünften bis 7 411 Euro, AEAB nur bei mehr als sechs Monaten ohne Partner; bei genau sechs Monaten besteht weder der eine noch der andere Anspruch (`abs4_betraege_2026`).
 * Der Alleinverdienerabsetzbetrag steht bei gleich hohen Einkünften der Partner dem haushaltsführenden Partner zu (`avab_wer_bekommt_ihn`).
+* **Gehört der Höchststeuersatz-Grenzbetrag zum abzugeltenden Volumen? (Offenes Recht Befund 24, teilweise)** Abs 1 und Abs 5 sprechen von der „kalten Progression“, die Abs 2 nur mit § 33 Abs 1a definiert (also ohne den Grenzbetrag über einer Million Euro); Abs 6 Z 1 lit c verlangt den Bericht aber auch mit diesem Grenzbetrag, und der Bericht ist „Grundlage“ (Abs 5 Satz 2). Der Wortlaut spricht für Abs 2, weil Abs 5 den definierten Begriff gebraucht; ob die Zahl des Berichts gilt, sagt er nicht ausdrücklich (`restVolumen`, `restVolumen_lesarten_weichen_ab_gdw`). Materialien nicht durchgesehen.
 
 **Annahmen:** Beträge sind ganze Cent, soweit nicht ausdrücklich Euro genannt sind (die Absetzbeträge in `Betraege` stehen in Euro). Die Tarifbeträge sind die des Jahres 2026 (Fassung vom 3. Dezember 2026); die Beträge 2027 stehen in `Tarif.tarif2027` und `Absetzbetraege.betraege2027`. Die Inflationsrate rundet kaufmännisch auf das Zehntel; bei genau der Hälfte wird aufgerundet (der Text sagt nur „auf das Zehntel eines Prozentpunktes zu runden“). Der Durchschnittssteuersatz wird als Bruch Steuer durch Einkommen geführt und abgerundet angewandt. Der Kinderabsetzbetrag ist ein Parameter, weil er jährlich valorisiert wird; der Gesetzestext nennt 67,80 Euro und die Anmerkung für 2025 70,90 Euro. Die Berechtigung zum Kindermehrbetrag fasst die Ziffern des Abs 7 zusammen; wann sich beim Partner eine Einkommensteuer unter 700 Euro ergibt, ist Eingabe.
 
@@ -574,5 +575,24 @@ theorem kalte_progression_beispiel : kalteProgressionCent 1000 400 = 600 := by d
 theorem inflationsrate_runden_ab :
     inflationsrateZehntel [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1] = some 0 := by
   decide
+
+/-! ## § 33a Abs 2 und Abs 6 Z 1 lit c: das abzugeltende Restvolumen -/
+
+/-- Das noch nicht nach Abs 4 erfasste Volumen: Aufkommen nach der Anpassung gemäß Abs 4 minus Aufkommen bei voller
+    Anpassung. `mitHoechststeuersatz = false` misst die volle Anpassung wie Abs 2 (nur die Beträge nach § 33 Abs 1a),
+    `true` wie der Progressionsbericht nach Abs 6 Z 1 lit c, der zusätzlich den Grenzbetrag des Höchststeuersatzes
+    anpasst. -/
+def restVolumen (mitHoechststeuersatz : Bool) (aufkommenAbs4 angepasstAbs2 angepasstLitC : Int) : Int :=
+  aufkommenAbs4 - (if mitHoechststeuersatz then angepasstLitC else angepasstAbs2)
+
+/-- Die Lesarten weichen genau dann ab, wenn die Anpassung des Höchststeuersatz-Grenzbetrags das Aufkommen ändert. -/
+theorem restVolumen_lesarten_weichen_ab_gdw (d a c : Int) :
+    restVolumen false d a c ≠ restVolumen true d a c ↔ a ≠ c := by
+  unfold restVolumen
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  omega
+
+/-- Zahlenbeispiel: 100 nach Abs 4, 90 nach Abs 2, 89 mit Höchststeuersatz: 10 oder 11. -/
+theorem restVolumen_fall : restVolumen false 100 90 89 = 10 ∧ restVolumen true 100 90 89 = 11 := by decide
 
 end AustrianLawLean.EStG.Tarifstellen

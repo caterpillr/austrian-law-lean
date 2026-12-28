@@ -1547,6 +1547,7 @@ import AustrianLawLean.EStG.LohnsteuerBesondere
 import AustrianLawLean.EStG.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
 import AustrianLawLean.EStG.LohnsteuerkarteGemeinde
+import AustrianLawLean.EStG.LohnsteuerkarteVerweise
 import AustrianLawLean.EStG.LohnsteuerPruefung
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.Lohnzettel
