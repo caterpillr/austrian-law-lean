@@ -2075,6 +2075,7 @@ import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungNoeRest
 import AustrianLawLean.Fragen.BestattungOoeBgldRest
 import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.Fragen.BestattungStmkKtnRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BestattungVbgRest
 import AustrianLawLean.Fragen.BetraegeDesJahres
@@ -2618,6 +2619,7 @@ import AustrianLawLean.Fragen.TirGemeindeVerband
 import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
+import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -3768,6 +3770,8 @@ import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBSFG.Schulen
 import AustrianLawLean.KtnBSFG.Wanderfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
+import AustrianLawLean.KtnBStG.Anlagen
+import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Bestimmung
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBStG.Grab
@@ -5050,10 +5054,13 @@ import AustrianLawLean.StmkKBBG.Betrieb
 import AustrianLawLean.StmkKBBG.Gruppen
 import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkLBG.Angehoerige
+import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.StmkLBG.Friedhof
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
+import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
@@ -5514,10 +5521,14 @@ import AustrianLawLean.TirVAG.Pflichten
 import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
+import AustrianLawLean.TirWFG.Altfoerderungen
 import AustrianLawLean.TirWFG.Beihilfe
+import AustrianLawLean.TirWFG.Buergschaft
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TirWFG.Gleichstellung
+import AustrianLawLean.TirWFG.Gremien
+import AustrianLawLean.TirWFG.Kreditbedingungen
 import AustrianLawLean.TirWFG.Kuendigung
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TJG.Aufenthalt
