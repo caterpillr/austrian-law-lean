@@ -39,8 +39,9 @@ Zitate:
   23 und 23c Abs. 2 Z 2 obliegenden Pflichten vernachlässigt oder insgesamt 24 Kalendertage aus gesundheitlichen Gründen dienstunfähig
   ist (§ 19a) oder wenn die Voraussetzungen für eine Änderung des Zuweisungsbescheides nach den §§ 17 und 18 eintreten,“
 
-**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 als Tag ‚XX. XXXX 202X‘. Wie die übrigen
-ZDG-Module (`AustrianLawLean.ZDG.Dienstfreistellung`) nimmt das Modell den 19. Juli 2024 an (**Annahme**).
+**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 als Tag ‚XX. XXXX 202X‘; so ist es im
+Bundesgesetzblatt selbst kundgemacht (ausgegeben am 18. Juli 2024). Das Modell nimmt den Ablauf des Kundmachungstages (Art 49 Abs 1 B-VG),
+also den 19. Juli 2024 (**Annahme**).
 
 ## Rechtsprechung
 
@@ -55,7 +56,8 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §4" --gericht Vwgh --tex
 
 Gelesen in `NOR40270926` (§ 76c ZDG): § 4 Abs 1 Z 2 gilt in der Fassung seit 1. Oktober 2013 (Abs 31), § 4 Abs 4a seit 1. Jänner 2019
 (Abs 37), § 4 Abs 3 Z 2 und 3, Abs 4 Z 5 und § 38 Abs 5a seit 1. Juli 2019 (Abs 38; Übergang in § 76b Abs 13), § 4 Abs 5 und § 39 Abs 1 Z 1
-in der Fassung BGBl. I Nr. 104/2024 (Abs 39, Tag dort als ‚XX. XXXX 202X‘; Annahme 19. Juli 2024). Für frühere Tage geben die Funktionen
+in der Fassung BGBl. I Nr. 104/2024 (Abs 39, Tag im Bundesgesetzblatt als ‚XX. XXXX 202X‘; Annahme
+19. Juli 2024). Für frühere Tage geben die Funktionen
 mit Stichtag `none`. `widerrufen` antwortet für alle sechs Gründe erst ab 1. Juli 2019, weil die Z 5 erst seit diesem Tag gilt (die
 Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSiebzigProzent` sind Bausteine ohne eigenen Stichtag.
 
@@ -71,6 +73,9 @@ Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSi
   Tages drei Jahre später. Hat es nie einen Nachweis gegeben und ist die Anerkennung jünger als drei Jahre, ist es offen.
 * Fällt der Jahrestag auf einen freien Tag, sind die Tage bis zum nächsten Werktag offen (Lesart zu § 33 Abs 2 AVG; Gegenlesart: reiner
   Zeitablauf ohne Verschiebung).
+* **§ 4 Abs 4a, ‚jährlich im Durchschnitt weniger als 70 Prozent‘:** gerechnet wird der Durchschnitt der drei Jahre (Lesart A). Lesart B
+  verlangt, dass der Bedarf in jedem der drei Jahre unter 70 Prozent liegt. Wo beide auseinandergehen, ist das Ergebnis `offen` (bei 10
+  Plätzen: 10, 5 und 5 angemeldet, im Mittel 66,7 Prozent).
 * ‚längstens alle drei Jahre zu wiederholen‘: ebenso bis einschließlich des Jahrestages. Wurde das Modul nie absolviert, sagt der Text
   nicht, ab wann die Funktion unzulässig ist: offen.
 
@@ -272,17 +277,24 @@ example :
 /-- Liegt der Durchschnitt der Bedarfsmeldungen dreier Jahre (`summe3` geteilt durch drei) unter 70 Prozent der `plaetze`? -/
 def unterSiebzigProzent (summe3 plaetze : Nat) : Bool := decide (summe3 * 100 < 70 * (3 * plaetze))
 
-/-- § 4 Abs 4a Satz 1: Darf der Landeshauptmann die Zahl der Plätze kürzen? `summe3`: angemeldeter Bedarf der drei vorangegangenen Jahre,
-    zusammengezählt; `plaetze`: zugelassene Plätze (Lesart: unverändert in den drei Jahren). Weniger als 70 Prozent im Jahresdurchschnitt.
+/-- Liegt der Bedarf in jedem der drei Jahre unter 70 Prozent der `plaetze` (Lesart B)? -/
+def jedesJahrUnterSiebzig (j1 j2 j3 plaetze : Nat) : Bool :=
+  decide (j1 * 100 < 70 * plaetze) && decide (j2 * 100 < 70 * plaetze) && decide (j3 * 100 < 70 * plaetze)
+
+/-- § 4 Abs 4a Satz 1: Darf der Landeshauptmann die Zahl der Plätze kürzen? `j1`, `j2`, `j3`: angemeldeter Bedarf der drei vorangegangenen
+    Jahre; `plaetze`: zugelassene Plätze (Lesart: unverändert in den drei Jahren). `ja`, wenn der Bedarf im Durchschnitt und in jedem Jahr unter
+    70 Prozent liegt; `nein`, wenn er im Durchschnitt nicht darunter liegt; dazwischen `offen` (Lesarten, siehe Dateikopf). `none` vor 2019.
     @key 10005603/p4/abs4a/satz1 -/
-def kuerzungErlaubt (summe3 plaetze : Nat) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag ⟨2019, 1, 1⟩ then none else some (unterSiebzigProzent summe3 plaetze)
+def kuerzungErlaubt (j1 j2 j3 plaetze : Nat) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag ⟨2019, 1, 1⟩ then none
+  else some (if !unterSiebzigProzent (j1 + j2 + j3) plaetze then .nein
+    else if jedesJahrUnterSiebzig j1 j2 j3 plaetze then .ja else .offen)
 
 /-- § 4 Abs 4a Satz 2: Auf welche Zahl darf gekürzt werden? Auf den Durchschnitt der Bedarfsmeldungen. `none`: Eine Kürzung ist nicht
-    erlaubt, oder der Durchschnitt ist keine ganze Zahl und der Text sagt nicht, wie gerundet wird.
+    erlaubt oder offen, oder der Durchschnitt ist keine ganze Zahl und der Text sagt nicht, wie gerundet wird.
     @key 10005603/p4/abs4a/satz2 -/
-def gekuerztAuf (summe3 plaetze : Nat) (stichtag : Datum) : Option Nat :=
-  if kuerzungErlaubt summe3 plaetze stichtag == some true && summe3 % 3 == 0 then some (summe3 / 3) else none
+def gekuerztAuf (j1 j2 j3 plaetze : Nat) (stichtag : Datum) : Option Nat :=
+  if kuerzungErlaubt j1 j2 j3 plaetze stichtag == some .ja && (j1 + j2 + j3) % 3 == 0 then some ((j1 + j2 + j3) / 3) else none
 
 /-- Befund: Bei genau 70 Prozent ist keine Kürzung erlaubt. -/
 theorem siebzig_prozent_genau_keine_kuerzung (s p : Nat) (h : s * 100 = 70 * (3 * p)) : unterSiebzigProzent s p = false := by
@@ -297,11 +309,18 @@ theorem kuerzung_antiton (s₁ s₂ p : Nat) (h : s₁ ≤ s₂) (hk : unterSieb
 
 example : unterSiebzigProzent 15 10 = true := kuerzung_antiton 15 20 10 (by decide) (by decide)
 
-/-- Beispiele bei 10 Plätzen: 20 angemeldete Plätze in drei Jahren erlauben die Kürzung, 21 nicht; 18 werden auf 6 gekürzt, 20 ist keine
-    ganze Zahl. -/
-example : unterSiebzigProzent 20 10 = true ∧ unterSiebzigProzent 21 10 = false ∧ kuerzungErlaubt 18 10 ⟨2027, 1, 4⟩ = some true ∧
-    kuerzungErlaubt 18 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 18 10 ⟨2019, 1, 1⟩ = some 6 ∧ gekuerztAuf 18 10 ⟨2018, 12, 31⟩ = none ∧
-    gekuerztAuf 20 10 ⟨2027, 1, 4⟩ = none ∧ gekuerztAuf 60 10 ⟨2027, 1, 4⟩ = none := by decide
+/-- Beispiele bei 10 Plätzen: 20 angemeldete Plätze in drei Jahren liegen unter 70 Prozent, 21 nicht; je 6 werden auf 6 gekürzt, 7, 7 und 6
+    (zusammen 20, jedes Jahr höchstens 7) sind kein Fall, weil 7 von 10 genau 70 Prozent sind. -/
+example : unterSiebzigProzent 20 10 = true ∧ unterSiebzigProzent 21 10 = false ∧ kuerzungErlaubt 6 6 6 10 ⟨2027, 1, 4⟩ = some .ja ∧
+    kuerzungErlaubt 6 6 6 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 6 6 6 10 ⟨2019, 1, 1⟩ = some 6 ∧
+    gekuerztAuf 6 6 6 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 6 6 5 10 ⟨2027, 1, 4⟩ = none ∧
+    kuerzungErlaubt 7 7 6 10 ⟨2027, 1, 4⟩ = some .offen ∧ gekuerztAuf 7 7 6 10 ⟨2027, 1, 4⟩ = none ∧
+    kuerzungErlaubt 7 7 7 10 ⟨2027, 1, 4⟩ = some .nein := by decide
+
+/-- Befund: Wo die beiden Lesarten auseinandergehen, ist die Kürzung offen: 10, 5 und 5 angemeldete Plätze bei 10 zugelassenen. -/
+theorem kuerzung_lesarten_offen :
+    kuerzungErlaubt 10 5 5 10 ⟨2027, 1, 4⟩ = some .offen ∧ unterSiebzigProzent (10 + 5 + 5) 10 = true ∧
+    jedesJahrUnterSiebzig 10 5 5 10 = false := by decide
 
 /-- § 4 Abs 5: Sind neue Einrichtungen oder Plätze außerhalb der Sparten des § 8 Abs 1 gesperrt? `deckungPromille`: Bedarfsdeckung im
     Bundesgebiet im vorangegangenen Jahr in Promille. `ja` heißt gesperrt. `nein` heißt nur: diese Sperre greift nicht. Vor 2024 `none`.

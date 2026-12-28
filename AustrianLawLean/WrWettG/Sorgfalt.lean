@@ -40,6 +40,9 @@ Die §§ 21a bis 21g stehen seit dem 7. August 2019 im Gesetz (am 7. Jänner 201
 Fassung vom 1. September 2020 (LGBl. Nr. 52/2020) ergänzte in § 21d den Abs 8 und Verweise, in § 21f Verweise; die hier gerechneten
 Fälle und Schwellen blieben gleich. Vor dem 7. August 2019 geben alle Funktionen mit Stichtag `none`.
 
+Ab 10. Juli 2027 gilt die Verordnung (EU) 2024/1624 unmittelbar auch für Anbieter von Wetten (Art 2 Nr 12, Art 3 Z 3; Ausnahmen nach
+Art 4 sind für Sportwetten-Anbieter nur eingeschränkt möglich); Schwellen und Pflichten sind dann neu zu prüfen (hier nicht geprüft).
+
 ## Rechtsprechung
 
 Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §21"` und je `§21d`, `§21f`, `§21g` (0 Treffer). Keine Rechtsprechung gefunden.

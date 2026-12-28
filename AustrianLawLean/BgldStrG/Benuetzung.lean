@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -25,11 +26,23 @@ Keine Rechtsauskunft. Siehe README.
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
 modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 
+## Anschlüsse und Zufahrten (§ 35 Abs 1)
+
+* **§ 35 Abs 1 Satz 1 bis 3:** „Anschlüsse von öffentlichen oder nicht öffentlichen Straßen sowie Anschlüsse von Zu- und Abfahrten zu
+  einzelnen Grundstücken an Landesstraßen, Gemeindestraßen oder Güterwegen dürfen nur mit Zustimmung der jeweiligen Straßenverwaltung
+  angelegt oder abgeändert werden. Die Zustimmung ist zu erteilen, wenn hiedurch für die Leistungsfähigkeit der Straße keine Nachteile zu
+  erwarten sind und dies den in den §§ 7 und 8 enthaltenen Grundsätzen nicht widerspricht. Wird die Zustimmung nicht binnen sechs Wochen ab
+  Einlangen des Ansuchens erteilt, entscheidet die Behörde auf Antrag über die Ausnahmebewilligung.“ Schweigen ist keine Zustimmung. Das Ende
+  der sechs Wochen wird mit der Regel des Aufrufers verschoben; zwischen rechnerischem und verschobenem Ende ist der Stand `offen`.
+
 ## Lesarten
 
 * **Wahlfenster (§ 37 Abs 2 Satz 2):** Zehn Wochen sind 70 Tage, zwei Wochen 14 Tage; beide Randtage zählen mit (Lesart: ‚im Zeitraum von …
   vor bis … nach‘ schließt sie ein). Es ist ein bloßer Zeitraum, ohne Verschiebung auf Werktage.
-* **Die Ausnahme ist eine von ‚dieser Regelung‘** (der Zustimmungspflicht des Satzes 1). Sie befreit nicht von StVO und KFG.
+* **Die Ausnahme ist eine von ‚dieser Regelung‘** (der Zustimmungspflicht des Satzes 1). Sie befreit nicht von StVO und KFG: Für Werbung auf
+  der Straße verlangt § 82 Abs 1 StVO eine Bewilligung der Behörde, und § 82 Abs 3 nimmt Wahlwerbeständer nicht aus
+  (`StVO.Verkehrsfremd`). Suchen nach Rechtssätzen zu Wahlplakaten (LVwG ‚Wahlplakatständer § 82 StVO‘; VwGH ‚StVO 1960 §82‘ mit
+  ‚Wahlwerbung‘ und ‚Plakatständer Gehsteig Bewilligung‘, 28. 12. 2026): je 0 Treffer.
 
 ## Rechtsprechung
 
@@ -44,13 +57,13 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p26/abs2: vorübergehende Beschränkung bei üblicher landwirtschaftlicher Nutzung
 * @nicht-modelliert 20000352/p26/abs3: Beschränkungen durch Verordnung der Behörde (‚kann‘)
 * @nicht-modelliert 20000352/p35/abs3: Beseitigung eines ohne Zustimmung herbeigeführten Zustands durch die Behörde
-* @nicht-modelliert 20000352/p35/abs1/satz1-3: Zustimmung zu Anschlüssen, Zustimmungsmaßstab und Entscheidung der Behörde nach sechs Wochen; offen für ein weiteres Paket.
+* Die Ausnahmebewilligung der Behörde selbst (Maßstab, Verfahren).
 * @nicht-modelliert 20000352/p35/abs2/satz1: Zustimmung bei Änderung eines Anschlusses; gerechnet wird nur die Kostentragung (Satz 2).
 * @nicht-modelliert 20000352/p37/abs1/satz1: Gemeingebrauch: Benützung im Rahmen der Widmung, Grundsatz ohne Eingaben.
 * @nicht-modelliert 20000352/p37/abs3/satz2: Beseitigungsauftrag der Behörde auf Antrag, Verfahren.
 -/
 
--- Modultabelle: §§ 26, 35 Abs 2, 37 Bgld. Straßengesetz 2005 (Sondernutzung, Wahlwerbung, Wege für Fußgänger) | `wahlwerbung_frei_gdw`, `sondernutzung_nie_erlaubt_bei_schaden`
+-- Modultabelle: §§ 26, 35 Abs 1 und 2, 37 Bgld. Straßengesetz 2005 (Sondernutzung, Wahlwerbung, Wege für Fußgänger) | `wahlwerbung_frei_gdw`, `sondernutzung_nie_erlaubt_bei_schaden`
 
 namespace AustrianLawLean.BgldStrG.Benuetzung
 
@@ -88,20 +101,23 @@ inductive Zustimmungsbedarf where
 
 /-- **§ 37 Abs 2 Satz 1 und 2**: Braucht die Einrichtung am Tag `t` die Zustimmung? `zweckfremd` sagt, ob die Straße für einen anderen als
     ihren bestimmungsgemäßen Zweck benützt wird; `wahltag` ist der Wahl- oder Abstimmungstag, falls es einen gibt, um den es geht.
-    `none` vor dem 1. 10. 2005.
+    `none` vor dem 1. 10. 2005 und bei einem Wahltag vor 2000 für politische Werbung (die Tageszählung beginnt 2000).
     @key 20000352/p37/abs2/satz1 -/
 def zustimmungsbedarf (zweckfremd : Bool) (e : Einrichtung) (wahltag : Option Datum) (t : Datum) : Option Zustimmungsbedarf :=
   if t.lt geltung then none
-  else some (
-    if !zweckfremd then .keineSondernutzung
-    else match e, wahltag with
-      | .politischeWerbung, some w => if imWahlfenster w t then .ausgenommen else .erforderlich
-      | _, _ => .erforderlich)
+  else if !zweckfremd then some .keineSondernutzung
+  else match e, wahltag with
+    | .politischeWerbung, some w =>
+      if w.jahr < 2000 then none else some (if imWahlfenster w t then .ausgenommen else .erforderlich)
+    | _, _ => some .erforderlich
 
 /-- **Politische Werbung ist genau im Wahlfenster zustimmungsfrei** (ab der modellierten Fassung). -/
 theorem wahlwerbung_frei_gdw (w t : Datum) (h : t.lt geltung = false) :
     zustimmungsbedarf true .politischeWerbung (some w) t = some .ausgenommen ↔ imWahlfenster w t = true := by
-  cases hb : imWahlfenster w t <;> simp [zustimmungsbedarf, h, hb]
+  by_cases hw : w.jahr < 2000
+  · have : ¬ 2000 ≤ w.jahr := by omega
+    simp [zustimmungsbedarf, h, hw, imWahlfenster, this]
+  · cases hb : imWahlfenster w t <;> simp [zustimmungsbedarf, h, hw, hb]
 
 example : zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨2026, 4, 5⟩ = some .ausgenommen
     ∧ zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨2026, 4, 4⟩ = some .erforderlich
@@ -110,7 +126,9 @@ example : zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨
     ∧ zustimmungsbedarf true .sonstige (some ⟨2026, 6, 14⟩) ⟨2026, 6, 14⟩ = some .erforderlich
     ∧ zustimmungsbedarf true .politischeWerbung none ⟨2026, 6, 14⟩ = some .erforderlich
     ∧ zustimmungsbedarf false .sonstige none ⟨2026, 6, 14⟩ = some .keineSondernutzung
-    ∧ zustimmungsbedarf true .sonstige none ⟨2005, 9, 30⟩ = none := by decide +kernel
+    ∧ zustimmungsbedarf true .sonstige none ⟨2005, 9, 30⟩ = none
+    ∧ zustimmungsbedarf true .politischeWerbung (some ⟨1999, 12, 19⟩) ⟨2006, 1, 1⟩ = none
+    ∧ zustimmungsbedarf true .politischeWerbung (some ⟨2000, 1, 1⟩) ⟨2006, 1, 1⟩ = some .erforderlich := by decide +kernel
 example : zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨2026, 6, 14⟩ = some .ausgenommen :=
   (wahlwerbung_frei_gdw _ _ (by decide)).2 (by decide +kernel)
 
@@ -225,6 +243,76 @@ example : wegeerhaltungZuDulden true true true true false = true ∧ wegeerhaltu
     ∧ wegeerhaltungZuDulden true true true false false = false ∧ wegeerhaltungZuDulden false true true true false = false
     ∧ markierungZuDulden true true true false = true ∧ markierungZuDulden true true false false = false := by decide
 example : wegeerhaltungZuDulden true true true true true = false := (forst_nie _ _ _ _).1
+
+/-! ## § 35 Abs 1: Zustimmung zu Anschlüssen -/
+
+/-- **§ 35 Abs 1 Satz 2**: Ist die Zustimmung zu erteilen? Keine Nachteile für die Leistungsfähigkeit der Straße **und** kein Widerspruch zu
+    den Grundsätzen der §§ 7 und 8.
+    @key 20000352/p35/abs1/satz2 -/
+def zustimmungGeboten (keineNachteile grundsaetzeNichtWidersprochen : Wertung) : Wertung :=
+  Wertung.und keineNachteile grundsaetzeNichtWidersprochen
+
+/-- Stand eines Ansuchens um Zustimmung zu einem Anschluss. -/
+inductive Anschlussstand where
+  /-- Die Straßenverwaltung hat zugestimmt: Der Anschluss darf angelegt werden. -/
+  | zugestimmt
+  /-- Noch keine Zustimmung, die sechs Wochen laufen: nicht anlegen. -/
+  | wartenOhneZustimmung
+  /-- Sechs Wochen ohne Zustimmung: Antrag an die Behörde auf Ausnahmebewilligung; ohne Zustimmung oder Bewilligung nicht anlegen. -/
+  | antragAnBehoerde
+  /-- Zwischen rechnerischem und verschobenem Fristende. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die sechs Wochen des § 35 Abs 1 in Tagen. -/
+def anschlussFristTage : Nat := 42
+
+/-- Ab diesem Tag gilt § 35 in der modellierten Fassung. -/
+def geltung35 : Datum := ⟨2007, 2, 10⟩
+
+/-- **§ 35 Abs 1 Satz 1 und 3**: Stand am Tag `stichtag` eines am Tag `einlangen` eingelangten Ansuchens; `zustimmungAm`: Tag der Zustimmung
+    der Straßenverwaltung, `none`: keine erteilt (auch bei Ablehnung). `none` für ein Einlangen vor dem 10. 2. 2007 oder einen Stichtag vor dem
+    Einlangen.
+    @key 20000352/p35/abs1/satz1
+    @key 20000352/p35/abs1/satz3 -/
+def anschlussStand (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fristkalender) (einlangen stichtag : Datum)
+    (zustimmungAm : Option Datum) : Option Anschlussstand :=
+  if einlangen.lt geltung35 || stichtag.lt einlangen then none
+  else
+    let ende := einlangen.toTag + anschlussFristTage
+    let spaet := max ende (r.ende k ende).spaet
+    some (if zustimmungAm.any (fun z => !Datum.lt stichtag z) then .zugestimmt
+      else if stichtag.toTag ≤ ende then .wartenOhneZustimmung
+      else if spaet < stichtag.toTag then .antragAnBehoerde
+      else .offen)
+
+/-- Befund: Schweigen ist keine Zustimmung: Ohne Zustimmung ist der Stand nie `zugestimmt`, so lange auch gewartet wird. -/
+theorem schweigen_ist_keine_zustimmung (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fristkalender) (e s : Datum) :
+    anschlussStand r k e s none ≠ some .zugestimmt := by
+  unfold anschlussStand
+  split
+  · simp
+  · simp only [Option.any_none, Bool.false_eq_true, ite_false, ne_eq, Option.some.injEq]
+    split
+    · simp
+    · split <;> simp
+
+/-- Beispiele: Einlangen am 2. März 2026, sechs Wochen bis 13. April: am 13. April noch warten, am 14. April Antrag an die Behörde; mit
+    Zustimmung am 10. April ab diesem Tag zugestimmt. Fällt das Ende auf den 24. Dezember (Einlangen 12. November 2026), ist der Stand in den
+    Tagen danach offen (§ 33 Abs 2 AVG). -/
+example :
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ none = some .wartenOhneZustimmung ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ none = some .antragAnBehoerde ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 9⟩ (some ⟨2026, 4, 10⟩) =
+      some .wartenOhneZustimmung ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 10⟩ (some ⟨2026, 4, 10⟩) =
+      some .zugestimmt ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 11, 12⟩ ⟨2026, 12, 28⟩ none = some .offen ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 11, 12⟩ ⟨2026, 12, 29⟩ none = some .antragAnBehoerde ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2007, 2, 9⟩ ⟨2007, 3, 9⟩ none = none ∧
+    anschlussStand Grundlagen.Fristende.Regel.avg33 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ none = none ∧
+    zustimmungGeboten .ja .ja = .ja ∧ zustimmungGeboten .ja .nein = .nein ∧ zustimmungGeboten .offen .ja = .offen := by
+  decide +kernel
 
 /-! ## Mit Stichtag -/
 

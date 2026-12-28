@@ -32,9 +32,10 @@ ausgeschlossen. Die Funktionen geben für einen Stichtag vor dem 1. Jänner 2019
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6" --gericht Vwgh --text` (9 Treffer).
-* **VwGH 26. 1. 2010, 2009/11/0196** (Rechtssatz, `ECLI:AT:VWGH:2010:2009110196.X01`): Die Neuformulierung bedeutet, »dass ab dem 15. Tag
-  nach der Zustellung des Zuweisungsbescheides bis zu einer vorzeitigen Beendigung des Zivildienstes eine Widerrufserklärung nicht wirksam
-  abgegeben und ein Erlöschen der Zivildienstpflicht nicht bewirkt werden kann« (zur Fassung nach der Novelle 2005).
+* **VwGH 26. 1. 2010, 2009/11/0196** (Rechtssatz, `ECLI:AT:VWGH:2010:2009110196.X01`): »Auch die nunmehrige Formulierung bedeutet nur, dass
+  ab dem 15. Tag nach der Zustellung des Zuweisungsbescheides bis zu einer vorzeitigen Beendigung des Zivildienstes eine
+  Widerrufserklärung nicht wirksam abgegeben und ein Erlöschen der Zivildienstpflicht nicht bewirkt werden kann.« (zur Fassung nach der
+  Novelle 2005).
 * **VwGH 20. 3. 2001, 99/11/0219** (Rechtssatz, `ECLI:AT:VWGH:2001:1999110219.X01`): »Von sich aus kann der Zivildienstpflichtige nur die
   Zivildiensterklärung widerrufen«; die Aufhebung nach Abs 3 erfolgt von Amts wegen (zur damaligen Zuständigkeit des Zivildienstrates).
 
@@ -59,6 +60,8 @@ und Abs 3 Z 3 stammen aus der Novelle BGBl. I Nr. 106/2005 (§ 76c Abs 21). Für
 
 * Das Ruhen beginnt am fünfzehnten Tag nach der Zustellung (Tag der Zustellung nicht mitgezählt). Am Tag der vorzeitigen Beendigung selbst
   ist offen, ob die Erklärung schon wieder abgegeben werden kann.
+* Der Stichtag des Widerrufs ist der Tag, an dem die Erklärung einlangt oder mündlich abgegeben wird. Ob bei Postaufgabe der Aufgabetag
+  genügt (§ 33 Abs 3 AVG), sagt § 6 nicht: `widerrufPostalisch` gibt `offen`, wenn die Aufgabe noch rechtzeitig war und das Einlangen nicht.
 * „für die Dauer eines Jahres nach“: Das Recht ruht vom Einbringungstag bis einschließlich des gleich bezeichneten Tages im Folgejahr
   (Lesart, § 32 Abs 2 AVG sinngemäß).
 * „mindestens ein Grundwehrdienst in der Dauer von vier Monaten zu leisten“: vier Monate sind noch zu leisten, unabhängig von der schon
@@ -71,8 +74,8 @@ und Abs 3 Z 3 stammen aus der Novelle BGBl. I Nr. 106/2005 (§ 76c Abs 21). Für
   Zustellung des laufenden Dienstes.
 * Teile eines Monats beim Anrechnen des Zivildienstes (`grundwehrdienstRest` rechnet ganze Monate).
 * @nicht-modelliert 10005603/p6/abs4: Unterliegen der Wehrpflicht und Verständigung des Militärkommandos, ohne Zahl oder Frist.
-* @nicht-modelliert 10005603/p6/abs2/satz2: Feststellungsbescheid der Zivildienstserviceagentur über das Erlöschen, Verfahren.
-* Der Feststellungsbescheid nach Abs 2 Satz 2 (er stellt nur fest), die Verständigung des Militärkommandos (Abs 4).
+* @nicht-modelliert 10005603/p6/abs2/satz2: Feststellungsbescheid der Zivildienstserviceagentur über das Erlöschen (er stellt nur fest), Verfahren.
+* Die Verständigung des Militärkommandos (Abs 4).
 * Ob die Zivildienstserviceagentur eine bei einer anderen Stelle eingebrachte Erklärung weiterleiten muss (§ 6 AVG): eine andere Stelle
   ergibt `offen`.
 * Die Altersgrenzen der Wehrpflicht; das Erlöschen nach § 6b steht in `AustrianLawLean.ZDG.Erloeschen`.
@@ -106,7 +109,8 @@ structure Lage where
   /-- Der ordentliche Zivildienst wurde vollständig geleistet. -/
   vollstaendigGeleistet : Bool
 
-/-- § 6 Abs 1 letzter Satz: Kann am Tag `stichtag` wirksam widerrufen werden? `none` vor 2019.
+/-- § 6 Abs 1 letzter Satz: Kann am Tag `stichtag` (Tag des Einlangens oder der mündlichen Erklärung) wirksam widerrufen werden? `none` vor
+    2019 und bei einer Beendigung vor der Zustellung (unmögliche Eingabe).
     @key 10005603/p6/abs1/satz4
 
     @key 10005603/p6/abs1/satz1 -/
@@ -118,7 +122,8 @@ def widerrufMoeglich (l : Lage) (stichtag : Datum) : Option Wertung :=
     | some z =>
       match l.beendet with
       | some e =>
-        if Datum.lt e stichtag then some .ja
+        if Datum.lt e z then none
+        else if Datum.lt e stichtag then some .ja
         else if e = stichtag then some ((rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag).oder .offen)
         else some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag)
       | none => some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag)
@@ -182,12 +187,35 @@ example :
   decide +kernel
 
 /-- Befund: Wird die Zuweisung vorzeitig beendet, lebt das Recht wieder auf. -/
-theorem nach_beendigung_wieder (z e t : Datum) (h : Datum.lt e t = true) (ht : Datum.lt t abNovelle2019 = false) :
+theorem nach_beendigung_wieder (z e t : Datum) (hz : Datum.lt e z = false) (h : Datum.lt e t = true) (ht : Datum.lt t abNovelle2019 = false) :
     widerrufMoeglich ⟨some z, some e, false⟩ t = some .ja := by
-  simp [widerrufMoeglich, h, ht]
+  simp [widerrufMoeglich, hz, h, ht]
 
 example : widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 6, 30⟩, false⟩ ⟨2027, 7, 1⟩ = some .ja :=
-  nach_beendigung_wieder _ _ _ (by decide) (by decide)
+  nach_beendigung_wieder _ _ _ (by decide) (by decide) (by decide)
+
+/-- Beispiel: Eine Beendigung vor der Zustellung gibt es nicht; das Modell antwortet nicht. -/
+example : widerrufMoeglich ⟨some ⟨2027, 3, 10⟩, some ⟨2027, 3, 1⟩, false⟩ ⟨2027, 4, 1⟩ = none ∧
+    widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 3, 1⟩, false⟩ ⟨2027, 4, 1⟩ = some .ja := by
+  decide +kernel
+
+/-- § 6 Abs 1 letzter Satz bei Übermittlung mit der Post: Am Tag des Einlangens rechtzeitig: `ja`. Nur am Aufgabetag noch möglich: `offen`
+    (ob § 33 Abs 3 AVG gilt, sagt § 6 nicht). `none`, wenn das Einlangen vor der Aufgabe liegt oder `widerrufMoeglich` nicht antwortet. -/
+def widerrufPostalisch (l : Lage) (aufgabe einlangen : Datum) : Option Wertung :=
+  if Datum.lt einlangen aufgabe then none
+  else match widerrufMoeglich l einlangen, widerrufMoeglich l aufgabe with
+    | some .ja, _ => some .ja
+    | some e, some a => some (if a = .nein then e else .offen)
+    | _, _ => none
+
+/-- Beispiel: Zustellung am 1. März 2027: am 15. März zur Post, am 17. März eingelangt: offen. Am 16. März aufgegeben: nicht mehr. Am
+    15. März eingelangt: ja. -/
+theorem widerruf_postlauf_offen :
+    widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 17⟩ = some .offen ∧
+    widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 16⟩ ⟨2027, 3, 17⟩ = some .nein ∧
+    widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 17⟩ ⟨2027, 3, 15⟩ = none := by
+  decide +kernel
 
 /-- Beispiel: Vor der Beendigung bleibt es beim Ruhen, am Tag der Beendigung selbst ist es offen. -/
 example :

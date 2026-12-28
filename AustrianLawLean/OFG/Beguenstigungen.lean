@@ -41,7 +41,8 @@ Teil zu Z 4 und 5); Justiz `OFG §5a` 16 Treffer (10 gelesen), `§6` 10, `§7` 2
   Gewinnanteil zugesagt wurde« (`gesellschaftZulaessig`).
 * **RS0071009** (OGH 4 Ob 78/65, 21. 9. 1965, zu § 6 Z 6): »Die Begünstigung dieser Gesetzesstelle kommt nur denjenigen
   Beamten zugute, denen die Haftzeit schon nach den geltenden Vorschriften« angerechnet werden kann (Eingabe `erfasst`).
-* **RS0071002** (OGH 4 Ob 108/51, 18. 10. 1951): Die Begünstigungen stehen nur Inhabern zu, nicht schon ab dem Antrag
+* **RS0071002** (OGH 4 Ob 108/51, 18. 10. 1951, ergangen zu § 6 Z 4, Kündigungsschutz vor 1949): Die Begünstigung steht nur
+  Inhabern zu, nicht schon ab dem Antrag. Der allgemein gefasste Satz wird hier für Z 1 und Z 6 entsprechend benützt
   (Eingabe `ausweis` in `gewerbeBeguenstigung` und `haftAnrechnung`).
 
 ## Befunde

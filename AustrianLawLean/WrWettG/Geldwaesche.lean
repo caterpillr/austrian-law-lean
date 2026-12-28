@@ -37,6 +37,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ergänzte in §§ 21b und 21c Sätze (Leitungsorgane, Ersuchen aus anderen Mitgliedsstaaten, anhängige Verfahren von 2015); die hier
 gerechneten Regeln sind gleich geblieben. Vor dem 7. August 2019 geben die Funktionen mit Stichtag `none`.
 
+Ab 10. Juli 2027 gilt die Verordnung (EU) 2024/1624 unmittelbar auch für Anbieter von Wetten (Art 2 Nr 12, Art 3 Z 3; Ausnahmen nach
+Art 4 sind für Sportwetten-Anbieter nur eingeschränkt möglich); Fristen und Pflichten sind dann neu zu prüfen (hier nicht geprüft).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WettenG Wr §21" --gericht Vwgh` (0 Treffer). Keine Rechtsprechung zu diesen Bestimmungen.
@@ -163,7 +166,8 @@ example : ausfuehrung ⟨2026, 3, 1⟩ true .nein = some .zurueckhalten ∧ ausf
 
 /-- § 21b Abs 7 Satz 1: Darf die Wettunternehmerin die Kundschaft oder eine sonstige dritte Person über eine Meldung in Kenntnis
     setzen? Nein. § 20 Abs 2 FM-GwG (sinngemäß) betrifft die Auskunft über eine Anordnung nach § 17 Abs 4, nicht über die Meldung;
-    Auskünfte an die Behörde (Abs 5) sind nicht gemeint. `none` vor dem 7. August 2019. -/
+    Auskünfte an die Behörde (Abs 5) sind nicht gemeint. § 21b Abs 7 wendet auch § 20 Abs 3 FM-GwG sinngemäß an: Zulässig bleibt die
+    Weitergabe etwa an die FMA oder zu Zwecken der Strafverfolgung (nicht gerechnet). `none` vor dem 7. August 2019. -/
 def meldungOffenlegen (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag geltungAb then none else some false
 

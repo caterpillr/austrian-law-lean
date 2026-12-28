@@ -188,7 +188,8 @@ example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz false ⟨2020, 1, 1�
 
 /-- Die Anlagenteile, deren Erhaltung § 12 Abs 6 Satz 1 nennt. -/
 inductive Erhaltungsteil where
-  /-- Gehsteig, Gehweg, Hauszufahrtsbereich, Fahrgastaufstellfläche, Radweg, Parkplatz, Grünfläche oder Straßenbeleuchtung. -/
+  /-- Gehsteig, Gehweg, Hauszufahrtsbereich, Fahrgastaufstellfläche, Fußgängeraufstandsfläche bei Fahrbahnteilern, Radweg, Geh- und Radweg,
+      Parkplatz, Grünfläche, Bepflanzung oder Straßenbeleuchtung. -/
   | nebenanlage
   /-- Fahrbahn der Landesstraße. -/
   | fahrbahn

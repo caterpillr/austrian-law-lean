@@ -293,6 +293,12 @@ theorem teuerungsausgleich_grenze :
     teuerungsausgleich true false 110000 110000 = 45000 ∧ teuerungsausgleich true false 110001 110000 = 0 ∧
     teuerungsausgleich true true 100000 110000 = 0 := by decide
 
+/-- Die Lesart zu § 17q Abs 2 (Summe der beiden ASVG-Ausgleiche) und ihre Gegenlesarten liefern verschiedene Beträge: nur der
+eine (150 €) oder nur der andere (300 €) Ausgleich wäre weniger als die 450 €, die das Modell ausgibt. -/
+theorem teuerungsausgleich_lesarten :
+    teuerungsausgleich true false 110000 120000 = 15000 + 30000 ∧ teuerungsausgleich true false 110000 120000 ≠ 15000 ∧
+    teuerungsausgleich true false 110000 120000 ≠ 30000 := by decide
+
 theorem anrechenbare_leistung_schliesst_aus (r : Nat) :
     einmal2022 true true r = (0, 1) ∧ direkt2023 true true r = (0, 1) := ⟨rfl, rfl⟩
 

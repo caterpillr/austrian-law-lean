@@ -45,8 +45,9 @@ Anrechnung von Einkommen (`ECLI:AT:VWGH:2000:1998090098.X03`, `…X04`), nicht z
   ist zudem monoton (`anpassen_mono`).
 * **Die Beträge folgen der Regel (`sterbegeld_reihe`, `sterbegeld_deckel_reihe`, `fonds_reihe`):** Das volle Sterbegeld, der
   Deckel und der Fondsbetrag des § 6 Z 5 sind von 2002 bis 2026 in jedem Jahr aus dem Vorjahr mit einem einheitlichen Faktor
-  nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung, für die anderen Jahre (auch 1,015 für
-  2005) ist er aus den Beträgen erschlossen.
+  nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung. Die übrigen Faktoren setzen die
+  Verordnungen nach § 11a Abs 1 fest; gelesen ist die für 2005 (BGBl. II Nr. 504/2004: 1,015), die anderen sind aus den Beträgen
+  erschlossen und nicht an den Verordnungen geprüft.
 * **Zwei Zahlen der RIS-Anmerkungen sind falsch:** Für das volle Sterbegeld 2005 nennt die Anmerkung zu § 12a 1 003,90 €,
   BGBl. II Nr. 504/2004 verordnet 1 003,40 €; für den Fondsbetrag 2009 nennt die Anmerkung 735 361,90 €, BGBl. II Nr. 442/2008
   verordnet 736 361,90 €. Das Modell führt die verordneten Beträge.
@@ -124,8 +125,9 @@ def faktorGesetz : Nat → Option Nat
   | 2026 => some 1027
   | _ => none
 
-/-- Faktoren 2002 bis 2026, die die Beträge der RIS-Anmerkungen nachrechnen. Für 2002 bis 2008 und 2010 bis 2017 sind sie aus
-den Beträgen **erschlossen**, nicht aus einer Quelle übernommen; sie dienen nur der Prüfung der Reihen. -/
+/-- Faktoren 2002 bis 2026, die die Beträge der RIS-Anmerkungen nachrechnen. Die Verordnungen nach § 11a Abs 1 setzen sie fest
+(für 2005 gelesen: BGBl. II Nr. 504/2004, 1,015); die übrigen für 2002 bis 2008 und 2010 bis 2017 sind aus den Beträgen
+**erschlossen** und nicht an den Verordnungen geprüft. Sie dienen nur der Prüfung der Reihen. -/
 def faktorRechnerisch : Nat → Option Nat
   | 2002 => some 1011 | 2003 => some 1005 | 2004 => some 1010 | 2005 => some 1015 | 2006 => some 1025
   | 2007 => some 1016 | 2008 => some 1017 | 2010 => some 1015 | 2011 => some 1012 | 2012 => some 1027

@@ -34,6 +34,12 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 
 * **§ 28 Abs 1 Satz 2:** Beide Bedingungen (‚in den besonderen Bedürfnissen der Ortsbewohner seinen Grund‘ **und** ‚im unverbauten Gebiet
   entbehrlich‘) müssen vorliegen.
+* **§ 28 Abs 1 Satz 1:** Der Betrag, den die Straßenverwaltung bestreitet, ist das Kleinere aus den Kosten der Strecke in der
+  Ortschaft und dem Betrag für eine gleich lange anstoßende Strecke im Freien; beide Beträge sind Eingaben. Wer den Rest trägt, sagt Satz 1
+  nicht (die Gemeinde nur die Mehrkosten nach Satz 2).
+* **Verschiebung der vier Wochen:** Die Einwendung geht an die Straßenverwaltung, die Landesregierung entscheidet; das ist eine
+  Verwaltungssache. Die Beispiele nehmen deshalb § 33 Abs 2 AVG (auch Karfreitag und 24. Dezember frei) an (**Lesart**; das Gesetz sagt
+  dazu nichts). Die Regel ist Eingabe `r`; mit der zivilrechtlichen wäre der 24. Dezember kein freier Tag.
 * **§ 28 Abs 4:** Womit die vier Wochen beginnen, sagt das Gesetz nicht (etwa Kundmachung oder Zustellung der Kostenberechnung). Der Beginn ist
   Eingabe; das Ende wird mit der Regel des Aufrufers verschoben.
 * **§ 33 Abs 2:** Die Anteile sind Drittel; wie auf Cent gerundet wird, sagt das Gesetz nicht, daher rechnet das Modell in Dritteln.
@@ -49,8 +55,6 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 * @nicht-modelliert 20000068/p31/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
 * @nicht-modelliert 20000068/p31/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
 * @nicht-modelliert 20000068/p33/abs2/satz4-5: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung; Anmerkung zur Fassung
-* @nicht-modelliert 20000068/p28/abs1/satz1: Deckel in geschlossenen Ortschaften: Die Straßenverwaltung bestreitet nur den Betrag, der auf gleich
-  lange Strecken im Freien entfällt; offene Rechenregel
 * @nicht-modelliert 20000068/p28/abs2/satz1: jährliche Festsetzung des Kostenbetrags nach dem Aufwand, ohne Maß
 * @nicht-modelliert 20000068/p28/abs4/satz2-3: Entscheidung über Einwendungen durch die Landesregierung; Anmerkung zur Fassung
 * @nicht-modelliert 20000068/p32/abs1: Zuständigkeit für die Erhaltung der Landesstraßen
@@ -87,6 +91,19 @@ example : gemeindeTraegtMehrkosten ja ja = ja ∧ gemeindeTraegtMehrkosten ja ne
     ∧ gemeindeTraegtMehrkosten offen ja = offen := by decide
 example : gemeindeTraegtMehrkosten ja ja = ja := (mehrkosten_braucht_beides ja ja).2 ⟨rfl, rfl⟩
 
+/-- **§ 28 Abs 1 Satz 1**: Höchstbetrag in Cent, den die Straßenverwaltung für eine Strecke in einer geschlossenen Ortschaft bestreitet: die
+    Kosten dieser Strecke, höchstens aber der Betrag, der auf eine gleich lange anstoßende Strecke im Freien entfällt.
+    @key 20000068/p28/abs1/satz1 -/
+def verwaltungBestreitetCent (kostenOrtschaftCent freilandGleicherLaengeCent : Nat) : Nat :=
+  min kostenOrtschaftCent freilandGleicherLaengeCent
+
+/-- **Die Straßenverwaltung zahlt nie mehr als den Freilandbetrag und nie mehr als die Kosten.** -/
+theorem verwaltung_gedeckelt (k f : Nat) : verwaltungBestreitetCent k f ≤ f ∧ verwaltungBestreitetCent k f ≤ k :=
+  ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+
+example : verwaltungBestreitetCent 500000 300000 = 300000 ∧ verwaltungBestreitetCent 200000 300000 = 200000 := by decide
+example : verwaltungBestreitetCent 1 2 ≤ 2 := (verwaltung_gedeckelt 1 2).1
+
 /-- **§ 28 Abs 2 Satz 2**: Ist der Festsetzungszeitraum von `jahre` Jahren zulässig? Ein Jahr ist die Regel; die Straßenverwaltung kann bis auf
     fünf erweitern.
     @key 20000068/p28/abs2/satz2 -/
@@ -107,6 +124,14 @@ def einwendungEnde (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
 def einwendungRechtzeitig (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) : Option Wertung :=
   if beginn.lt geltung then none
   else some ((einwendungEnde r k beginn).rechtzeitig eingebracht.toTag)
+
+/-- Befund: Endet die Frist rechnerisch am 24. Dezember (Beginn 26. November 2026), macht es einen Unterschied, welche Regel gilt: nach § 33
+    Abs 2 AVG ist eine Einwendung am 28. Dezember `offen` (nur durch die Verschiebung rechtzeitig), nach der zivilrechtlichen Regel zu spät. -/
+theorem einwendung_24_dezember :
+    einwendungRechtzeitig Regel.avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = some offen ∧
+    einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = some nein ∧
+    einwendungRechtzeitig Regel.avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 29⟩ = some nein := by
+  decide +kernel
 
 example : einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some ja
     ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein
@@ -140,7 +165,8 @@ inductive Aufgabe where
   | uebernahmeInstandsetzung
   deriving DecidableEq, Repr
 
-/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe im Grundsatz trägt. Bei Bau und Erhaltung bleiben in Ortschaften § 28 Abs 1
+/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe im Grundsatz trägt. Bei Bau und Erhaltung bestreitet die Straßenverwaltung in
+    Ortschaften nur bis zum Freilandbetrag (§ 28 Abs 1 Satz 1, `verwaltungBestreitetCent`); dort bleiben auch § 28 Abs 1 Satz 2
     (`gemeindeTraegtMehrkosten`) und beim Bau eine vereinbarte Beteiligung (§ 30 Abs 2) unberührt; § 31 Abs 3 lässt das Land Kosten nach Abs 2
     und § 28 übernehmen.
     @key 20000068/p29

@@ -44,7 +44,7 @@ Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 (`LSB40002911`, b
 
 **Wortlaut:** § 40 Abs 1: „Eine solche Ausschließung darf soweit nicht erfolgen, als“ (`LSB40029694`)
 
-**Rechtsprechung:** VwGH 22. 11. 2017, Ra 2014/06/0038 (ECLI:AT:VWGH:2017:RA2014060038.L03): »Es ist zwar zutreffend, dass zur Frage der Rechtserheblichkeit von Hinderungshandlungen nach Ablauf der 20-jährigen Frist des § 40 Slbg LStG 1972 die Bestimmung des § 1488 ABGB analog heranzuziehen ist«
+**Rechtsprechung:** VwGH 17. 5. 2004, 2003/06/0149 (ECLI:AT:VWGH:2004:2003060149.X03): »die Bestimmung des § 1488 ABGB analog heranzuziehen. Es kommt also darauf an, ob und inwieweit schon drei Jahre vor der Einleitung des Feststellungsverfahrens die Wegbenützung behindert worden ist.«
 
 **Modell:** folgt der Rechtsprechung über die Wertung `verlorenDurchHinderung`; `spannung_verlust` zeigt den Unterschied.
 
@@ -57,8 +57,11 @@ Fassung vor LGBl. Nr. 78/2025, lit a und b wortgleich):
 
 * VwGH 2017-11-22, Ro 2014/06/0080 (ECLI:AT:VWGH:2017:RO2014060080.J02): Benützung auf Grund von Servituten zählt nicht zur Übung.
   Die Eingabe `uebung` meint daher nur die allgemeine Benützung.
-* VwGH 2017-11-22, Ra 2014/06/0038 (ECLI:AT:VWGH:2017:RA2014060038.L03): Für Hinderungshandlungen nach Ablauf der zwanzig Jahre ist
-  § 1488 ABGB analog heranzuziehen. Das steht nicht im Wortlaut; das Modell führt es als Wertung `verlorenDurchHinderung`.
+* VwGH 2004-05-17, 2003/06/0149 (ECLI:AT:VWGH:2004:2003060149.X03): Für Hinderungshandlungen nach Ablauf der zwanzig Jahre ist § 1488 ABGB
+  analog heranzuziehen (tragend). Ra 2014/06/0038 (22. 11. 2017, Zurückweisungsbeschluss zum Vorarlberger Straßengesetz) bestätigt das am
+  Rand. Das steht nicht im Wortlaut; das Modell führt es als Wertung `verlorenDurchHinderung`.
+* VwGH 2009-11-17, 2009/06/0145 (ECLI:AT:VWGH:2009:2009060145.X04): Nur nachhaltige Handlungen sind taugliche Hinderungshandlungen; ein
+  bloßer Wortwechsel oder ein kurzes Versperren genügt nicht.
 * VwGH 2018-11-29, Ra 2017/06/0155 (ECLI:AT:VWGH:2018:RA2017060155.L03): Benützung und dringendes Verkehrsbedürfnis müssen beide
   vorliegen; die Eingabe `uebung` setzt beides voraus.
 
@@ -171,7 +174,7 @@ structure Privatstrasse where
   /-- Beginn und Ende der allgemeinen und ungehinderten Benützung aus dringendem Verkehrsbedürfnis. -/
   uebung : Option (Datum × Datum)
   /-- Ist die durch Übung erworbene Öffentlichkeit nach den zwanzig Jahren wieder verloren gegangen (Hinderung und Zeitablauf analog
-      § 1488 ABGB, VwGH Ra 2014/06/0038)? Die Frist und die Hinderungshandlungen prüft das Modell nicht. -/
+      § 1488 ABGB, VwGH 2003/06/0149)? Die Frist und die Hinderungshandlungen prüft das Modell nicht. -/
   verlorenDurchHinderung : Wertung
 
 /-- Hat die Übung mindestens zwanzig Jahre gedauert? -/

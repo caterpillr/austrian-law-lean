@@ -34,7 +34,8 @@ Anzeigen.
 * **§ 22 Abs 2 Satz 2:** `ende` ist der letzte Auflagetag. Endet die Auflage genau am Tag vor dem Tag, der drei Monate nach dem Beginn liegt, hängt
   das Ergebnis davon ab, ob der erste Tag mitzählt: `offen`.
 * **§ 19 Abs 4:** Das Ende der vier Wochen wird mit der Regel des Aufrufers verschoben; welches Verfahrensrecht für das Untersagen gilt, sagt das
-  Gesetz nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist die Genehmigung `offen`.
+  Gesetz nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist die Genehmigung `offen`. Die Untersagung der Gemeinde ist eine
+  Verwaltungssache; die Beispiele nehmen deshalb § 33 Abs 2 AVG (auch 24. Dezember frei) an (**Lesart**).
 
 ## Rechtsprechung
 
@@ -136,6 +137,14 @@ theorem genehmigt_nach_fristablauf (r : Regel) (k : Fristkalender) (e s : Datum)
   have h1 : ¬ s.toTag ≤ (fristEnde r k e).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt hf h)
   simp [genehmigt, hg, h1, h, Wertung.und, Wertung.oder, Wertung.nicht]
 
+/-- Befund: Endet die Frist rechnerisch am 24. Dezember (Einlangen 26. November 2026), ist die Gemeinschaft am 28. Dezember nach § 33 Abs 2
+    AVG noch `offen`, nach der zivilrechtlichen Regel schon genehmigt. -/
+theorem genehmigt_24_dezember :
+    genehmigt Regel.avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ none none = some offen ∧
+    genehmigt Regel.avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 29⟩ none none = some ja ∧
+    genehmigt Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ none none = some ja := by
+  decide +kernel
+
 /-! ## § 20 Abs 6: Mehrheiten -/
 
 /-- Eine Abstimmung in der Mitgliederversammlung: Stimmen nach Beitragsanteilen und zustimmende bzw. anwesende Mitglieder nach Köpfen. -/
@@ -151,10 +160,11 @@ structure Abstimmung where
   deriving DecidableEq, Repr
 
 /-- **§ 20 Abs 6**: Ist ein Beschluss (oder eine Wahl) zustande gekommen? Mehr Ja- als Nein-Stimmen **und** die Zustimmung von mehr als einem
-    Drittel der anwesenden Mitglieder. `none`, wenn die Zahlen nicht möglich sind (mehr Zustimmende als Anwesende).
+    Drittel der anwesenden Mitglieder. `none`, wenn die Zahlen nicht möglich sind (mehr Zustimmende als Anwesende, oder Ja-Stimmen ohne ein
+    zustimmendes Mitglied).
     @key 20000352/p20/abs6/satz1 -/
 def beschlossen (a : Abstimmung) : Option Bool :=
-  if a.anwesend < a.zustimmend then none
+  if a.anwesend < a.zustimmend || (a.zustimmend == 0 && decide (0 < a.jaStimmen)) then none
   else some (decide (a.neinStimmen < a.jaStimmen) && decide (a.anwesend < 3 * a.zustimmend))
 
 /-- **Die Stimmenmehrheit allein genügt nicht**: Ohne die Zustimmung von mehr als einem Drittel der anwesenden Mitglieder ist nichts
@@ -165,6 +175,9 @@ theorem beschluss_braucht_drittel (a : Abstimmung) (h : 3 * a.zustimmend ≤ a.a
   split
   · simp
   · simp; omega
+
+/-- Befund: Ja-Stimmen ohne ein zustimmendes Mitglied sind eine unmögliche Eingabe. -/
+theorem beschlossen_ohne_zustimmende_none : beschlossen ⟨90, 10, 6, 0⟩ = none ∧ beschlossen ⟨0, 10, 6, 0⟩ = some false := by decide
 
 example : beschlossen ⟨90, 10, 6, 2⟩ = some false ∧ beschlossen ⟨90, 10, 6, 3⟩ = some true
     ∧ beschlossen ⟨50, 50, 6, 6⟩ = some false ∧ beschlossen ⟨10, 90, 6, 5⟩ = some false ∧ beschlossen ⟨1, 0, 2, 3⟩ = none := by decide

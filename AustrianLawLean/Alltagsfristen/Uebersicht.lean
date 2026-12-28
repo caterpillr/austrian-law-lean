@@ -1,4 +1,9 @@
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.ZDG.Widerruf
+import AustrianLawLean.ZDG.Erloeschen
+import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
 import AustrianLawLean.VbgBestG.Grab
@@ -179,7 +184,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -237,6 +242,12 @@ inductive Zeile
   | waehlerverzeichnisBerichtigung
   | waehlerverzeichnisBeschwerde
   | wahlkarteAntrag
+  | zivildienstWiderruf
+  | zivildienstAufnahme
+  | zivildienstErklaerungSperre
+  | waffenverbotZivildienst
+  | wettenSelbstsperre
+  | zufahrtBurgenland
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -381,6 +392,12 @@ def dauer : Zeile → Dauer
   | .waehlerverzeichnisBerichtigung => .tage 30
   | .waehlerverzeichnisBeschwerde => .tage 2
   | .wahlkarteAntrag => .tage 4
+  | .zivildienstWiderruf => .tage 14
+  | .zivildienstAufnahme => .monate 12
+  | .zivildienstErklaerungSperre => .jahre 1
+  | .waffenverbotZivildienst => .jahre 15
+  | .wettenSelbstsperre => .jahre 2
+  | .zufahrtBurgenland => .wochen 6
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .kennzeichenHinterlegt => .jahre 1
@@ -560,6 +577,10 @@ inductive Beginn
   /-- Rückwärts vom Wahltag gerechnet. -/
   | rueckwaertsWahltag
   | rueckwaertsPruefungstag
+  | widerrufZivildienst
+  | eintrittZivildienstpflicht
+  | einlangenSperre
+  | einlangenAnsuchen
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -634,6 +655,12 @@ def beginn : Zeile → Beginn
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
   | .wahlkarteAntrag => .rueckwaertsWahltag
+  | .zivildienstWiderruf => .zustellung
+  | .zivildienstAufnahme => .rechtskraft
+  | .zivildienstErklaerungSperre => .widerrufZivildienst
+  | .waffenverbotZivildienst => .eintrittZivildienstpflicht
+  | .wettenSelbstsperre => .einlangenSperre
+  | .zufahrtBurgenland => .einlangenAnsuchen
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -700,6 +727,8 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
+  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
+  | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .buagUeberbrueckung | .pruefungsabsage => .offen
@@ -1366,6 +1395,24 @@ theorem dauer_passt_spital_tirol :
       Grundlagen.Fristende.kalender2026 = .ja ∧
     TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
     (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
+
+/-- Zivildienst, Selbstsperre bei Wetten in Wien und Zufahrt im Burgenland: Die Fachfunktionen rechnen mit den Dauern der Tabelle. -/
+theorem dauer_passt_zivildienst_wetten_zufahrt :
+    ZDG.Widerruf.widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, none, false⟩
+      (Datum.plusTage ⟨2027, 3, 1⟩ (dauer .zivildienstWiderruf).zahl) = some .ja ∧
+    ZDG.Widerruf.widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, none, false⟩
+      (Datum.plusTage ⟨2027, 3, 1⟩ ((dauer .zivildienstWiderruf).zahl + 1)) = some .nein ∧
+    ZDG.Erloeschen.wiederZivildienstpflichtig ⟨2027, 3, 1⟩ none false ((dauer .zivildienstAufnahme).ab ⟨2027, 3, 1⟩) = some .nein ∧
+    ZDG.Erloeschen.wiederZivildienstpflichtig ⟨2027, 3, 1⟩ none false
+      (Datum.plusTage ((dauer .zivildienstAufnahme).ab ⟨2027, 3, 1⟩) 1) = some .ja ∧
+    ZDG.Widerruf.neueErklaerungRuht ⟨2027, 2, 10⟩ ((dauer .zivildienstErklaerungSperre).ab ⟨2027, 2, 10⟩) = some true ∧
+    ZDG.Widerruf.neueErklaerungRuht ⟨2027, 2, 10⟩
+      (Datum.plusTage ((dauer .zivildienstErklaerungSperre).ab ⟨2027, 2, 10⟩) 1) = some false ∧
+    ZDG.Zivildiensterklaerung.waffenverbotBis ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ((dauer .waffenverbotZivildienst).ab ⟨2027, 3, 1⟩) ∧
+    WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) = false ∧
+    WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ (Datum.plusTage ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) 1) = true ∧
+    BgldStrG.Benuetzung.anschlussFristTage = 7 * (dauer .zufahrtBurgenland).zahl := by
+  decide +kernel
 
 /-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
     Wahlkarte schriftlich bis zum vierten Tag vor dem Wahltag; kein freier Tag verschiebt das Ende. -/

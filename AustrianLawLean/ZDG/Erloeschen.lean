@@ -32,7 +32,17 @@ Monate zu verlängern, wenn die Aufnahme aus nicht zu vertretenden Gründen unte
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6b" --gericht Vwgh` (0 Treffer).
+Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6b" --gericht Vwgh` (0 Treffer); am 28. Dezember 2026 dieselbe Norm beim BVwG (drei
+Entscheidungen, alle gelesen). Keine davon bindet wie ein Höchstgericht.
+* **BVwG 8. 7. 2025, W208 2312557-1** (`ECLI:AT:BVWG:2025:W208.2312557.1.00`, Revision zugelassen): Ein Dienst bei der Polizei eines anderen
+  Staates fällt nicht unter Abs 1; es ging dem Gesetzgeber darum, »ehemaligen Zivildienern die Möglichkeit zu eröffnen in den österreichischen
+  Polizeidienst einzutreten«. Eine solche Verwendung ist `andere`. Ob der Verwaltungsgerichtshof entschieden hat, wurde nicht geprüft.
+* **BVwG 6. 7. 2018, W208 2198045-1** (`ECLI:AT:BVWG:2018:W208.2198045.1.00`, zur Fassung bis 2018): Der Betroffene wird wieder
+  zivildienstpflichtig, »wenn er den oa. Nachweis nicht erbringt«. Die Erläuterungen 871 BlgNR 24. GP zur Einführung des § 6b, im Erkenntnis
+  W208 2312557-1 wiedergegeben, sagen dagegen: ‚Nur für den Fall der Nichtaufnahme in eine der im Gesetz genannten Verwendungen wird der
+  Betroffene erneut zivildienstpflichtig‘. Ob ‚Andernfalls‘ auch am Nachweis hängt, bleibt deshalb `offen`.
+* **BVwG 29. 6. 2017, W122 2149933-1** (`ECLI:AT:BVWG:2017:W122.2149933.1.00`): gekürzte Ausfertigung ohne Begründung.
+Zur Frage, ob ein abgelehnter Antrag mitzählt, hat keine der drei etwas Tragendes.
 
 ## Geltungsbeginn
 
@@ -91,7 +101,7 @@ inductive Verwendung where
   | wachkoerper
   /-- Z 5: sonstiger öffentlich Bediensteter, der eine Schusswaffe führen muss. -/
   | mitSchusswaffe
-  /-- Eine andere Verwendung. -/
+  /-- Eine andere Verwendung, auch ein Polizeidienst in einem anderen Staat (BVwG 8. 7. 2025, W208 2312557-1). -/
   | andere
   deriving DecidableEq, Repr
 

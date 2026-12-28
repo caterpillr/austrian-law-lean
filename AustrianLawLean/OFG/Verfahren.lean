@@ -97,7 +97,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 3 Abs 2 OFG: Stelle, bei der der Antrag (Amtsbescheinigung, Opferausweis, orthopädische Versorgung, Sterbegeld)
 eingebracht werden darf. `ausland`: dauernder Aufenthalt im Ausland; `vertretung`: bei der österreichischen Vertretungsbehörde
 des Aufenthaltsbereichs. Sonst ist es das Bundesamt für Soziales und Behindertenwesen. `none` vor dem 1. April 2012 (§ 19
-Abs 15: Zuständigkeit des Bundesamtes; davor der Landeshauptmann, nicht modelliert).
+Abs 15: Zuständigkeit des Bundesamtes; davor der Landeshauptmann, nicht modelliert). `false` heißt nur, dass § 3 Abs 2 diese
+Stelle nicht nennt, nicht, dass der Antrag unwirksam ist: Für die Anmeldung bei einer nicht zuständigen Stelle verweist § 16
+Abs 1 auf das Kriegsopferversorgungsgesetz 1957, dessen Regel hier nicht gelesen und nicht gerechnet ist.
 @key 10008113/p3/abs2/satz1
 @key 10008113/p3/abs2/satz2 -/
 def einbringungZulaessig (stichtag : Datum) (ausland vertretung : Bool) : Option Bool :=
@@ -179,13 +181,15 @@ inductive Rueckwirkung where
   deriving DecidableEq, Repr
 
 /-- Liegt der Antrag in der Jahres- bzw. Antragsfrist? Für Abs 6 (1995) rechnet das Modell keine Tagesnummern (`Datum.toTag`
-zählt erst ab 2000): bis 30. September 1995 `ja`, am Sonntag, 1., und Montag, 2. Oktober 1995 `offen` (Verschiebung nicht
-gerechnet), danach `nein`.
+zählt erst ab 2000): vor dem 1. Jänner 1995 (Inkrafttreten der Novelle, § 19 Abs 3; kundgemacht erst am 30. Juni 1995,
+BGBl. Nr. 433/1995) `offen`, danach bis 30. September 1995 `ja`, am Sonntag, 1., und Montag, 2. Oktober 1995 `offen`
+(Verschiebung nicht gerechnet), danach `nein`.
 Angenommen ist bei allen Fenstern, dass Antrag und Person zu den in der jeweiligen Bestimmung genannten gehören. Für die übrigen Fenster ist ein Antrag vor dem Inkrafttreten `offen`. -/
 def inFrist (k : Fristkalender) (f : Fenster) (antrag : Datum) : Wertung :=
   match f with
   | .abs6 =>
-    if Datum.le antrag ⟨1995, 9, 30⟩ then .ja else if Datum.le antrag ⟨1995, 10, 2⟩ then .offen else .nein
+    if Datum.lt antrag ⟨1995, 1, 1⟩ then .offen
+    else if Datum.le antrag ⟨1995, 9, 30⟩ then .ja else if Datum.le antrag ⟨1995, 10, 2⟩ then .offen else .nein
   | f =>
     let beginn : Datum := ⟨(rechnerischesEnde f).jahr - 1, (rechnerischesEnde f).monat, (rechnerischesEnde f).tag⟩
     if Datum.lt antrag beginn then .offen
@@ -233,6 +237,12 @@ theorem fruehester_monat :
     leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2006 * 12 + 2) false = .ab (2006 * 12 + 2) := by decide +kernel
 
 example : leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2000 * 12 + 1) true = .offen := by decide +kernel
+
+/-- Befund: Vor dem Inkrafttreten der Novelle 1995 sagt § 18 Abs 6 nichts über die Frist. -/
+theorem abs6_vor_1995_offen :
+    inFrist kalender .abs6 ⟨1980, 5, 1⟩ = .offen ∧ inFrist kalender .abs6 ⟨1994, 12, 31⟩ = .offen ∧
+    inFrist kalender .abs6 ⟨1995, 1, 1⟩ = .ja ∧ leistungAbMonat kalender .abs6 ⟨1980, 5, 1⟩ 0 false = .offen := by
+  decide +kernel
 
 theorem rueckwirkung_nach_frist :
     leistungAbMonat kalender .abs6 ⟨1995, 9, 30⟩ 0 false = .ab (1995 * 12 + 1) ∧
