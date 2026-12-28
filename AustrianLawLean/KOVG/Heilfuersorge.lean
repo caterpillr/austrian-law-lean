@@ -281,7 +281,7 @@ theorem vwgh_83_09_0196 (w : Wertung) (k b : Nat) : ersatzOhneInanspruchnahme w 
 example : ersatzOhneInanspruchnahme .ja true 50000 40000 = some 0 := vwgh_83_09_0196 _ _ _
 
 /-- **Rechtsprechungssatz** (VwGH 84/09/0093, ECLI:AT:VWGH:1986:1984090093.X01): Ein krankenversicherter Erwerbsunfähiger hat
-auch für eine fremde Störung Anspruch; er geht nicht nur so weit wie die Ansprüche gegen die Krankenkasse. -/
+auch für eine fremde Störung Anspruch (zum Umfang sagt der Satz im Modell nichts). -/
 theorem vwgh_84_09_0093 (z u : Bool) : anspruch false .erwerbsunfaehig z true u = true := rfl
 
 example : anspruch false .erwerbsunfaehig false true true = true := vwgh_84_09_0093 false true
@@ -330,8 +330,9 @@ def anspruchAm (stichtag : Grundlagen.Datum) (ausDienstbeschaedigung : Bool) (gr
 example : anspruchAm ⟨1997, 12, 31⟩ true .erwerbsunfaehig false false false = none := by decide
 
 /-- § 24: `gebuehrt` zum Stichtag (Tag, für den gefragt wird): `none` vor der heutigen Fassung. -/
-def gebuehrtAm (stichtag : Grundlagen.Datum) (l : Leistung) (ohneErfolg : Wertung) : Option Wertung :=
-  Fassungen.gilt .p24 stichtag (gebuehrt l ohneErfolg)
+def gebuehrtAm (stichtag : Grundlagen.Datum) (l : Leistung) (ohneErfolg : Wertung) (indikation : Wertung := .offen) :
+    Option Wertung :=
+  Fassungen.gilt .p24 stichtag (gebuehrt l ohneErfolg indikation)
 
 example : gebuehrtAm ⟨2001, 12, 31⟩ .kur .ja = none := by decide
 

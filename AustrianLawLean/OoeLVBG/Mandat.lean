@@ -31,7 +31,7 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 30d: j
 
 ## Befunde
 
-* **Mandatare in Nationalrat, Bundesrat und Landtag arbeiten höchstens halb**: Eine Freistellung unter 50 % genügt dem § 30a Abs 1 nicht
+* **Mandatare in Nationalrat, Bundesrat und Landtag arbeiten höchstens halb**: Bei Vollbeschäftigung genügt eine Freistellung unter 50 % dem § 30a Abs 1 nicht
   (`freistellung_beispiele`).
 * **Bürgermeister bekommen die doppelte freie Zeit**: 180 statt 90 Stunden im Kalenderjahr (Vertragslehrer: 90 statt 45 Unterrichtsstunden), anteilig je begonnenem Monat
   (`freieZeit_beispiele`).
@@ -60,14 +60,16 @@ namespace AustrianLawLean.OoeLVBG.Mandat
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
-/-- § 30a Abs 1: genügt das beantragte Ausmaß der Dienstfreistellung? Die verbleibende Dienstverpflichtung darf 50 % nicht
-    überschreiten. `none`: mehr als 100 Prozent oder Stichtag vor dem 1. 7. 1998.
+/-- § 30a Abs 1: genügt das beantragte Ausmaß der Dienstfreistellung? Die verbleibende Dienstverpflichtung darf 50 % der
+    regelmäßigen Wochendienstzeit nicht überschreiten. `beschaeftigung` (Beschäftigungsausmaß) und `prozent` (Freistellung) sind
+    Prozente der regelmäßigen Wochendienstzeit. `none`: Beschäftigung über 100 Prozent, Freistellung über der Beschäftigung oder Stichtag vor dem 1. 7. 1998.
     @key 10000420/p30a/abs1
     @nicht-modelliert 10000420/p30a/abs2: Festlegung des Prozentsatzes im Vorhinein; Über- und Unterschreitungen
     @nicht-modelliert 10000420/p30a/abs4: Zuweisung eines gleichwertigen Arbeitsplatzes
     @nicht-modelliert 10000420/p30a/abs5: Entscheidung bei fehlendem Einvernehmen -/
-def freistellungGenuegt (stichtag : Datum) (prozent : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨1998, 7, 1⟩ = true ∨ 100 < prozent then none else some (decide (50 ≤ prozent))
+def freistellungGenuegt (stichtag : Datum) (beschaeftigung prozent : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨1998, 7, 1⟩ = true ∨ 100 < beschaeftigung ∨ beschaeftigung < prozent then none
+  else some (decide (beschaeftigung - prozent ≤ 50))
 
 /-- § 30a Abs 3 Z 1 und 2 (Nationalrat, Bundesrat, Landtag): außer Dienst unter Entfall der Bezüge auf Antrag oder bei Ablehnung des zugewiesenen Arbeitsplatzes.
     @key 10000420/p30a/abs3 -/
@@ -118,7 +120,8 @@ def freieZeit (stichtag : Datum) (vertragslehrer buergermeister : Bool) (begonne
 def freistellungZuGewaehren (ansuchenMitKuerzung : Bool) (genuegtAnderes beeintraechtigt : Wertung) : Wertung :=
   if ansuchenMitKuerzung = true then genuegtAnderes.nicht.und beeintraechtigt.nicht else .nein
 
-/-- § 30d Abs 3: die Freistellung verkürzt sich um die gewährte freie Zeit und wird nur in vollen Stunden gewährt.
+/-- § 30d Abs 3: die Freistellung verkürzt sich um die gewährte freie Zeit und wird nur in vollen Stunden gewährt. Gerechnet wird
+    in ganzen Stunden (Eingaben als ganze Zahlen); eine freie Zeit mit Bruchteilen, wie 37,5 Stunden, erfasst das Modell nicht.
     @key 10000420/p30d/abs3 -/
 def freistellungStunden (bedarfStunden freieZeitStunden : Nat) : Nat :=
   bedarfStunden - freieZeitStunden
@@ -146,8 +149,10 @@ def wocheZulaessig (monatsdurchschnittStunden wocheStunden : Nat) : Bool :=
 
 /-- § 30a Abs 1 und 3: die 50-Prozent-Grenze, Außerdienststellung, Beginn nach zwei Monaten. -/
 theorem freistellung_beispiele :
-    freistellungGenuegt ⟨2026, 1, 1⟩ 49 = some false ∧ freistellungGenuegt ⟨2026, 1, 1⟩ 50 = some true ∧
-    freistellungGenuegt ⟨2026, 1, 1⟩ 101 = none ∧ freistellungGenuegt ⟨1998, 6, 30⟩ 60 = none ∧
+    freistellungGenuegt ⟨2026, 1, 1⟩ 100 49 = some false ∧ freistellungGenuegt ⟨2026, 1, 1⟩ 100 50 = some true ∧
+    freistellungGenuegt ⟨2026, 1, 1⟩ 60 9 = some false ∧ freistellungGenuegt ⟨2026, 1, 1⟩ 60 10 = some true ∧
+    freistellungGenuegt ⟨2026, 1, 1⟩ 100 101 = none ∧ freistellungGenuegt ⟨2026, 1, 1⟩ 101 60 = none ∧
+    freistellungGenuegt ⟨1998, 6, 30⟩ 100 60 = none ∧
     ausserDienstMandat false false = false ∧ ausserDienstMandat false true = true ∧
     wirksamBeiAblehnung ⟨2026, 3, 15⟩ = ⟨2026, 6, 1⟩ ∧ wirksamBeiAblehnung ⟨2026, 11, 1⟩ = ⟨2027, 2, 1⟩ ∧
     wirksamBeiAblehnung ⟨2026, 10, 31⟩ = ⟨2027, 1, 1⟩ := by decide +kernel

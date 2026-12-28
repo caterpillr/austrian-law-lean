@@ -27,7 +27,8 @@ Zitate:
 
 Die Grenze des Abs 4 war in der Vorfassung 291 Euro statt 400 Euro; `ansuchenNoetig` rechnet nach dem Stichtag und gibt vor dem
 1. Dezember 2011 `none`. `vorlaeufigErlaubt` gibt bei einer Einbringung vor dem 1. Dezember 2011 `none`. Die Verbotsgründe (`verboten`)
-sind nach dem heutigen Wortlaut gefasst; ältere Fassungen (seit 1994) wurden nicht verglichen.
+sind nach dem heutigen Wortlaut gefasst; ältere Fassungen (seit 1994) wurden nicht verglichen. Auch `istNebenbeschaeftigung` mit den
+Ausnahmen des Abs 1 Satz 3 folgt dem heutigen Wortlaut; die Fassung bis 31. Dezember 2014 kennt diese Ausnahmen nicht.
 
 ## Rechtsprechung
 
@@ -109,7 +110,8 @@ def ansuchenNoetig (stichtag : Datum) (entgelteCent : List Nat) (konsiliarfachar
 def keine : Hindernisse := ⟨.nein, .nein, .nein, .nein, .nein⟩
 
 /-- § 14 Abs 8 Satz 1 und Abs 7 Satz 1: der Dienstgeber hat zu untersagen, wenn die Tätigkeit den Gründen widerspricht, sonst zu
-    genehmigen. `none`: Konsiliarfacharzt. `ja` heißt: die Genehmigung ist zu erteilen.
+    genehmigen. `none`: Konsiliarfacharzt. `ja` heißt: die Genehmigung ist zu erteilen. Lesart: `nein` setzt voraus, dass auch
+    Bedingungen, Befristungen oder Auflagen den Grund nicht ausräumen.
     @key 10000420/p14/abs7/satz1
     @key 10000420/p14/abs8/satz1
     @nicht-modelliert 10000420/p14/abs8/satz2: Widerruf einer erteilten Genehmigung; nicht bearbeitet -/
@@ -154,7 +156,8 @@ def vorlaeufigErlaubt (a : Ansuchen) (heute : Datum) (k : Fristkalender) : Optio
 
 /-- § 14 Abs 2 und 7a: darf ausgeübt werden? Nie, wenn ein Verbotsgrund nach Abs 2 zutrifft (auch für Konsiliarfachärzte und unter der
     Grenze); sonst mit Genehmigung, ohne Genehmigungspflicht, oder wenn die Grenze bei einer schon zulässig ausgeübten Tätigkeit erstmals
-    erreicht wird und noch nicht entschieden ist. `none`: Stichtag vor dem 1. 12. 2011.
+    erreicht wird und noch nicht entschieden ist. `genehmigt` schließt die vorläufig als erteilt geltende Genehmigung ein (Abs 6a, 7;
+    zu prüfen mit `vorlaeufigErlaubt`). `none`: Stichtag vor dem 1. 12. 2011.
     @key 10000420/p14/abs7a -/
 def darfAusgeuebt (stichtag : Datum) (h : Hindernisse) (genehmigt : Bool) (entgelteCent : List Nat)
     (konsiliarfacharzt grenzeErstmals entschieden : Bool) : Option Wertung :=
@@ -185,11 +188,13 @@ example : ansuchenNoetig ⟨2026, 1, 1⟩ [15000, 15000, 10001] false = ansuchen
   summe_entscheidet _ _ _ _ (by decide)
 
 /-- § 14 Abs 2: Schon ein einziger zutreffender Grund verbietet, gleich wie die anderen ausgehen. -/
-theorem ein_grund_genuegt (h : Hindernisse) (g : h.befangenheit = .ja) : verboten h = .ja := by
+theorem ein_grund_genuegt (h : Hindernisse)
+    (g : h.behindertAufgaben = .ja ∨ h.befangenheit = .ja ∨ h.zusaetzlicheBelastung = .ja ∨ h.widersprichtTeilzeit = .ja ∨
+      h.interessenDesLandes = .ja) : verboten h = .ja := by
   cases h with
-  | mk a b c d e => cases a <;> cases c <;> cases d <;> cases e <;> simp_all [verboten, Wertung.oder]
+  | mk a b c d e => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp_all [verboten, Wertung.oder]
 
-example : verboten ⟨.offen, .ja, .nein, .offen, .nein⟩ = .ja := ein_grund_genuegt _ rfl
+example : verboten ⟨.offen, .ja, .nein, .offen, .nein⟩ = .ja := ein_grund_genuegt _ (Or.inr (Or.inl rfl))
 
 /-- § 14 Abs 2 und 7: Beispiele für Genehmigung, Untersagung, offene Wertung und Konsiliarfacharzt. -/
 theorem genehmigung_beispiele :

@@ -112,3 +112,8 @@ Zusatzrente gemäß § 12 Abs. 2“ (ebenso 98/09/0224: »nur dann«). Vorschlag
 | 4: § 49 Reiseanlass | Als Voraussetzung genannt. |
 | 4: § 30 Abs 2 | Begründung steht in der Zeile (Anmeldung zwischen Träger und Bund); keine Änderung. |
 | 4: §§ 27, 60 Voraussetzung § 23 | In den Docstrings genannt. |
+
+## Nachkontrolle der Korrekturen
+
+Ein weiterer frischer Reviewer hat die Korrekturen zu diesem Bericht gegen den Gesetzestext nachgelesen: keine Funde der Klasse 1 oder 2.
+Zwei Punkte der Klasse 3 sind behoben (`gebuehrtAm` reicht die Indikation durch; Doc-Kommentar zu VwGH 84/09/0093).

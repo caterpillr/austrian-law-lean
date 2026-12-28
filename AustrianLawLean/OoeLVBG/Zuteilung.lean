@@ -30,7 +30,7 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 10a: j
 * **Zwei Stufen.** Ohne Zustimmung sind 91 Tage im Kalenderjahr ohne weitere Voraussetzung möglich, mehr nur, wenn der Dienstbetrieb
   anders nicht aufrechtzuerhalten ist (`zulaessig_ohne_zustimmung_beispiele`).
 * **Offene Grenze.** Ob die „Dauer von einem Jahr“ die ganze Zuteilung oder nur den Teil über 13 Wochen misst, sagt der Text nicht;
-  zwischen 366 und 456 Tagen bleibt das Ergebnis offen.
+  zwischen 366 Tagen und einem Jahr zuzüglich der je Kalenderjahr höchstens 91 Tage bleibt das Ergebnis offen.
 
 ## Lesarten
 
@@ -64,7 +64,7 @@ structure Zuteilung where
   dienstlicheGruende : Wertung
   /-- § 10a Abs 2 Satz 2: schriftliche Zustimmung. -/
   zustimmung : Bool
-  /-- § 10a ist nach § 72a Abs 3 (Verwaltungspraktikum), § 30a Abs 4 (Mandat), § 23e Abs 3 oder § 81 Abs 3 (Nachtarbeit) nicht
+  /-- § 10a ist nach § 72a Abs 3 (Verwaltungspraktikum), § 30a Abs 4 (Mandat) oder § 23e Abs 3 (Nachtarbeit) nicht
   anzuwenden. -/
   ausgenommen : Bool
   /-- Kalendertage der Zuteilung, je Kalenderjahr ein Eintrag (bei Jahreswechsel mehrere). -/
@@ -73,11 +73,12 @@ structure Zuteilung where
   betriebNotwendig : Wertung
 
 /-- § 10a Abs 2 und 3 ohne Zustimmung: in jedem Kalenderjahr bis 91 Tage ja; sonst nur, wenn der Betrieb es verlangt und die ganze
-    Zuteilung (Summe) höchstens ein Jahr dauert; zwischen 366 und 456 Tagen offen (Lesart: nur der Teil über 13 Wochen wird gemessen). -/
+    Zuteilung (Summe) höchstens ein Jahr dauert; darüber offen, solange der Teil über die je Kalenderjahr höchstens 91 Tage ein Jahr nicht
+    übersteigt (Lesart: nur dieser Teil wird gemessen). -/
 def dauerZulaessig (z : Zuteilung) : Wertung :=
   if z.zustimmung = true ∨ z.tageJeKalenderjahr.all (· ≤ 91) = true then .ja
   else if z.tageJeKalenderjahr.sum ≤ 365 then z.betriebNotwendig
-  else if z.tageJeKalenderjahr.sum ≤ 456 then z.betriebNotwendig.und .offen
+  else if z.tageJeKalenderjahr.sum ≤ 365 + (z.tageJeKalenderjahr.map (min · 91)).sum then z.betriebNotwendig.und .offen
   else .nein
 
 /-- § 10a Abs 2 bis 4: ist die Zuteilung zulässig? `none`: Zuweisung zur Ausbildung, die nicht als Dienstzuteilung gilt, § 10a ist
@@ -109,7 +110,10 @@ theorem zulaessig_ohne_zustimmung_beispiele :
     zulaessig { muster with dienstlicheGruende := .nein, zustimmung := true } = some .nein ∧
     zulaessig { muster with tageJeKalenderjahr := [300, 65], betriebNotwendig := .ja } = some .ja ∧
     zulaessig { muster with tageJeKalenderjahr := [300, 66], betriebNotwendig := .ja } = some .offen ∧
-    zulaessig { muster with tageJeKalenderjahr := [300, 157], betriebNotwendig := .ja } = some .nein ∧
+    zulaessig { muster with tageJeKalenderjahr := [300, 157], betriebNotwendig := .ja } = some .offen ∧
+    zulaessig { muster with tageJeKalenderjahr := [365, 92], betriebNotwendig := .ja } = some .offen ∧
+    zulaessig { muster with tageJeKalenderjahr := [366, 181], betriebNotwendig := .ja } = some .offen ∧
+    zulaessig { muster with tageJeKalenderjahr := [366, 182], betriebNotwendig := .ja } = some .nein ∧
     zulaessig { muster with tageJeKalenderjahr := [367] } = none ∧
     zulaessig { muster with zurAusbildung := true } = none ∧ zulaessig { muster with ausgenommen := true } = none ∧
     zulaessig { muster with stichtag := ⟨1994, 2, 28⟩ } = none ∧ zulaessig { muster with stichtag := ⟨1994, 3, 1⟩ } = some .ja := by

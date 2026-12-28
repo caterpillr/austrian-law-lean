@@ -107,3 +107,8 @@ genannt.
 | 4 (`StKAG/Dienste.lean`) | Doc-Kommentar berichtigt. |
 | 4 (`SKAG/Dienste.lean`) | Berufsberechtigung und Eignung als Annahme genannt; `hauptberuflichGeltend` ist außerhalb der Zentralkrankenanstalt `offen` statt `nein`. |
 | 4 (Übersichtsseiten) | Nicht ergänzt: Die Fristen und Beträge dieser Module richten sich an Rechtsträger von Spitälern, nicht an Menschen im Alltag. |
+
+## Nachkontrolle der Korrekturen
+
+Ein weiterer frischer Reviewer hat die Korrekturen zu diesem Bericht gegen den Gesetzestext nachgelesen: keine Funde der Klasse 1 oder 2.
+Ein Punkt der Klasse 3 (Fristende an einem freien Tag in `StKAG/Betrieb.lean`) ist als Lesart genannt.

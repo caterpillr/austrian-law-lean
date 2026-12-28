@@ -42,10 +42,10 @@ haben, die man glaubhaft macht?
 theorem frage_ooe_hindernis : bezuegeEntfallen .ja .ja = .nein := by decide
 
 open AustrianLawLean.OoeLVBG.Mandat in
-/-- **Frage:** Kann eine Landtagsabgeordnete im Landesdienst bei einer Freistellung von nur 40 Prozent weiterarbeiten?
+/-- **Frage:** Kann eine vollbeschäftigte Landtagsabgeordnete im Landesdienst bei einer Freistellung von nur 40 Prozent weiterarbeiten?
     **Antwort:** Nein. Die Dienstverpflichtung darf 50 Prozent nicht überschreiten, also braucht es mindestens 50 Prozent Freistellung
     (§ 30a Abs 1). Angenommen ist, dass kein Fall des § 30c vorliegt (etwa Klubvorsitz). -/
-theorem frage_ooe_landtag_40_prozent : freistellungGenuegt ⟨2026, 12, 28⟩ 40 = some false := by decide
+theorem frage_ooe_landtag_40_prozent : freistellungGenuegt ⟨2026, 12, 28⟩ 100 40 = some false := by decide
 
 open AustrianLawLean.OoeLVBG.Jubilaeum in
 /-- **Frage:** Jemand (nicht unter dem Oö. GG 2001) ist genau zwei Jahre vor dem Jubiläum der Pensionskasse beigetreten. Sind es 80 Prozent der Jubiläumszuwendung?

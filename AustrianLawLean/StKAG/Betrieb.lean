@@ -58,7 +58,7 @@ ohne Treffer; ebenso ‚§ 67‘ und ‚§ 87‘.
   der alten Fassung, seit 15. November 2024 nicht mehr.
 
 **Annahmen (Lesarten):** (1) ‚Nicht innerhalb von fünf Jahren‘: eine Betriebsbewilligung am fünften Jahrestag ist noch
-rechtzeitig. (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
+rechtzeitig; ein Fristende an einem freien Tag rückt nicht (Lesart; Gegenlesart: erst nach dem nächsten Werktag). (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
 ein auf einen freien Tag fallender letzter Antragstag verschiebt, sagt der Text nicht, das Modell rechnet den rechnerischen Tag und
 gibt danach bis zum nächsten Werktag `offen`. Am Monatsende (Ablauf 28. Februar, Antrag am 29. November) gehen Vorwärts- und
 Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse. Bei der Aufnahmepflicht privater Anstalten (§ 105 Z 1) heißt ‚nach Maßgabe

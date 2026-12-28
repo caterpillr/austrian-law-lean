@@ -60,7 +60,7 @@ vorgesehene Dauer gekürzt; dann ist als `beginn` dieser Tag einzusetzen.
   Verwaltungspraktikantin oder Verwaltungspraktikant ist (§ 72a Abs 3 nimmt §§ 15 bis 20, 28 und 30 bis 30d aus).
 
 * § 13 Abs 1 bis 3 (Meldung der Verhinderung, Glaubhaftmachung, Untersuchung), der zumutbare Zeitraum für die Bescheinigung (Wertung; `saeumig`
-  ist Eingabe), § 15 Abs 1a und 2 (Zusammensetzung des Monatsbezugs), § 16 bis § 19 (Einreihung, Überstellung), das Verfahren der
+  ist Eingabe), § 15 Abs 1a und 2 (Zusammensetzung des Monatsbezugs), § 16 bis § 19 (Einreihung, Überstellung), § 25c Abs 7 (keine Kürzung nach § 15 Abs 4 im dort genannten Fall), das Verfahren der
   Dienstbeurteilung. §§ 15 bis 20 gelten nur, wenn das Oö. GG 2001 nicht anzuwenden ist (`gg2001`).
 -/
 
@@ -110,7 +110,8 @@ def kuerzungAb (festsetzung : Datum) : Datum :=
   if festsetzung.monat = 12 then ⟨festsetzung.jahr + 1, 1, 1⟩ else ⟨festsetzung.jahr, festsetzung.monat + 1, 1⟩
 
 /-- § 15 Abs 4 Satz 2: besteht die Kürzung am `tag`? Ab `ab` bis zu dem Monatsersten, der auf die nächste ‚entsprechend‘ lautende
-    Beurteilung folgt; an diesem Tag selbst offen. `naechste`: der Tag dieser Beurteilung, `none`, solange es keine gibt.
+    Beurteilung folgt; an diesem Tag selbst offen. `naechste`: der Tag dieser Beurteilung, `none`, solange es keine gibt. Vorausgesetzt: das Oö.
+    GG 2001 ist nicht anzuwenden und `ab` liegt nicht vor dem 1. August 2021 (Fassung des § 15).
     @key 10000420/p15/abs4 -/
 def kuerzungBesteht (ab : Datum) (naechste : Option Datum) (tag : Datum) : Wertung :=
   if Datum.lt tag ab = true then .nein
@@ -133,7 +134,7 @@ theorem kuerzungBesteht_beispiele :
     @nicht-modelliert 10000420/p80/abs3: besoldungsrechtliche Folgen des Vorrückungsstichtags
     @nicht-modelliert 10000420/p80/abs4: Jubiläumszuwendung nach verbessertem Stichtag
     @nicht-modelliert 10000420/p80/abs5: weitere Vordienstzeiten auf Antrag
-    @nicht-modelliert 10000420/p80/abs6: Übergang zum Ersatz der Ausbildungskosten nach § 59 -/
+    @nicht-modelliert 10000420/p80/abs6: Übergang zum Ersatz der Ausbildungskosten nach § 59 Vorausgesetzt: das Oö. GG 2001 ist nicht anzuwenden; eine Zeitgrenze für die Fassung prüft die Funktion nicht. -/
 def kuerzungBeginn (festsetzung : Datum) (imUebergang2007 : Bool) : Datum :=
   let b := kuerzungAb festsetzung
   if imUebergang2007 = true ∧ Datum.lt b ⟨2009, 1, 1⟩ = true then ⟨2009, 1, 1⟩ else b

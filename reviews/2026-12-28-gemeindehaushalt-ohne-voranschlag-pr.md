@@ -64,3 +64,8 @@ außerdem drei Stellen, die laut Prüfblatt kein Ergebnis ändern (NÖ § 75 fr�
 | 9 | Behoben: „Das Fehlen steht nicht fest“. |
 | 10 | Behoben: Doc-Kommentar des Feldes bezieht es auf den gefragten Tag. |
 | 11 | Behoben: Satz im Kopf auf `ermaechtigt` eingeschränkt. |
+
+## Nachkontrolle der Korrekturen
+
+Ein weiterer frischer Reviewer hat die Korrekturen zu diesem Bericht gegen den Gesetzestext nachgelesen: keine Funde der Klasse 1 oder 2.
+Ein Punkt der Klasse 3 (Doc-Kommentar von `zweckaenderungAusgeschlossen`, Verfügungsmittel) ist ergänzt.

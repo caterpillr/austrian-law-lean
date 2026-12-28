@@ -90,6 +90,9 @@ def bemessung (stichtag : Datum) (gg2001 : Bool) (monatsentgeltCent kinderbeihil
 /-- § 28 Abs 4: an den vollen Jahren 1 bis 8 nennt die Tabelle zwei Sätze, bei genau neun Jahren nur 10 %, danach nichts. -/
 theorem grenzen_doppelt :
     saetze false ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ = some [80, 90] ∧ saetze false ⟨2022, 1, 1⟩ ⟨2024, 1, 1⟩ = some [70, 80] ∧
+    saetze false ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩ = some [60, 70] ∧ saetze false ⟨2022, 1, 1⟩ ⟨2026, 1, 1⟩ = some [50, 60] ∧
+    saetze false ⟨2022, 1, 1⟩ ⟨2027, 1, 1⟩ = some [40, 50] ∧ saetze false ⟨2022, 1, 1⟩ ⟨2028, 1, 1⟩ = some [30, 40] ∧
+    saetze false ⟨2022, 1, 1⟩ ⟨2029, 1, 1⟩ = some [20, 30] ∧
     saetze false ⟨2022, 1, 1⟩ ⟨2030, 1, 1⟩ = some [10, 20] ∧ saetze false ⟨2022, 1, 1⟩ ⟨2031, 1, 1⟩ = some [10] ∧
     saetze false ⟨2022, 1, 1⟩ ⟨2031, 1, 2⟩ = some [0] := by decide +kernel
 

@@ -223,7 +223,8 @@ example : berichtRechtzeitigOhneVoranschlag 2027 ⟨2027, 4, 14⟩ ⟨2027, 1, 1
 /-! ## § 79: Vollzug des Voranschlags -/
 
 /-- § 79 Abs 2: Ist eine Änderung der Zweckbestimmung ohne Nachtragsvoranschlag ausgeschlossen? `investivesEinzelvorhaben`: dann
-ordnet der Text nichts an (`offen`); `deckungsfaehigkeitBeschlossen`: bei Genehmigung des Voranschlags. -/
+ordnet der Text nichts an (`offen`); `verfuegungsmittel`: Abs 2 gilt nicht (Abs 5), die Bindung nach Abs 1 ist
+nicht geprüft (`offen`); `deckungsfaehigkeitBeschlossen`: bei Genehmigung des Voranschlags. -/
 def zweckaenderungAusgeschlossen (investivesEinzelvorhaben deckungsfaehigkeitBeschlossen verfuegungsmittel : Bool) (stichtag : Datum) :
     Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
