@@ -51,8 +51,8 @@ untersagt wurden, „bedürfen keiner neuerlichen Anzeige gemäß § 38.“ (LKT
   `altAngezeigt`. Für welche späteren Durchführungen eines Ferienlagers sie wirkt, sagt der Text nicht; das Modell nimmt die
   Eingabe so, wie sie gestellt wird.
 * **„acht Wochen vor“** (Abs 3): Die Anzeige ist rechtzeitig, wenn sie spätestens 56 Tage vor dem Beginn einlangt. Fällt
-  dieser Tag auf ein Wochenende oder einen Feiertag, ist offen, ob eine rückwärts gerechnete Frist nach § 33 Abs 2 AVG auf
-  den nächsten Werktag rückt; dazwischen gibt das Modell `offen`.
+  dieser Tag auf ein Wochenende oder einen Feiertag, ist offen, ob die rückwärts gerechnete Frist schon am letzten Werktag
+  davor endet (§ 33 Abs 2 AVG spiegelbildlich, `Fristfunktion.rueckwaertsBehoerde`); dazwischen gibt das Modell `offen`.
 * **„älter als 21 Jahre“** (Abs 2) und „das 21. Lebensjahr noch nicht vollendet“ (Abs 4): Vor dem 21. Geburtstag ist beides
   klar verfehlt, ab dem 22. Geburtstag beides klar erfüllt. Dazwischen ist `leiterAlt` offen, weil „älter als 21“ auch
   „mindestens 22“ heißen kann; der Untersagungsgrund des Abs 4 liegt aber ab dem 21. Geburtstag jedenfalls nicht vor.
@@ -120,7 +120,7 @@ def anzeigepflichtig (traeger15Geeignet schulbehoerde altAngezeigt : Bool) (tag 
 /-- § 38 Abs 3: Ist die Anzeige am Tag `anzeige` acht Wochen vor `beginn` erfolgt? -/
 def anzeigeRechtzeitig (beginn anzeige : Datum) : Option Wertung :=
   if beginn.lt giltAb38 then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.ofTag (beginn.toTag - 56)) anzeige)
+  else some ((Fristfunktion.rueckwaertsBehoerde.ende argKalender (beginn.toTag - 56)).rechtzeitig anzeige.toTag)
 
 /-- § 38 Abs 2: Ist die fachliche Leitung „älter als 21 Jahre“? -/
 def leiterAlt (geburt tag : Datum) : Wertung :=
@@ -183,10 +183,10 @@ example : anzeigepflichtig true false false ⟨2027, 1, 4⟩ = some false := tra
 example : anzeigepflichtig false false true ⟨2027, 1, 4⟩ = some false := by decide
 example : anzeigepflichtig false false false ⟨2017, 2, 3⟩ = none := by decide
 
-/- Beginn Montag 12. 7. 2027: 56 Tage davor ist Montag, der 17. 5. 2027 (Pfingstmontag): bis dahin jedenfalls rechtzeitig. -/
-example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 17⟩ = some .ja := by decide +kernel
-example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 18⟩ = some .offen := by decide +kernel
-example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 19⟩ = some .nein := by decide +kernel
+/- Beginn Montag 12. 7. 2027: 56 Tage davor ist Pfingstmontag, der 17. 5.; sicher rechtzeitig bis Freitag, 14. 5. -/
+example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 14⟩ = some .ja := by decide +kernel
+example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 17⟩ = some .offen := by decide +kernel
+example : anzeigeRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 5, 18⟩ = some .nein := by decide +kernel
 /- Beginn Freitag 16. 7. 2027: 56 Tage davor ist Freitag, der 21. 5., ein Werktag. -/
 example : anzeigeRechtzeitig ⟨2027, 7, 16⟩ ⟨2027, 5, 21⟩ = some .ja := by decide +kernel
 example : anzeigeRechtzeitig ⟨2027, 7, 16⟩ ⟨2027, 5, 22⟩ = some .nein := by decide +kernel

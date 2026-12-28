@@ -23,18 +23,19 @@ nicht anvertraut. Brauchen Sie dafür eine Bewilligung?
 Kind unter 14 Jahren ist (§ 27 Abs 1 K-KJHG). Als nahe Angehörige bräuchten Sie keine. -/
 theorem frage_ktn_bewilligung :
     AustrianLawLean.KKJHG.Pflege.bewilligungErforderlich
-      ⟨⟨2019, 6, 1⟩, false, .ja, false, false⟩ ⟨.nein, false, false, true, false, false, false⟩ ⟨2027, 1, 4⟩ = some .ja
+      ⟨⟨2019, 6, 1⟩, false, .ja, false, false, false⟩ ⟨false, false, true, false, false, false⟩ ⟨2027, 1, 4⟩ = some .ja
     ∧ AustrianLawLean.KKJHG.Pflege.bewilligungErforderlich
-      ⟨⟨2019, 6, 1⟩, false, .ja, true, false⟩ ⟨.nein, false, false, true, false, false, false⟩ ⟨2027, 1, 4⟩ = some .nein := by
+      ⟨⟨2019, 6, 1⟩, false, .ja, true, false, false⟩ ⟨false, false, true, false, false, false⟩ ⟨2027, 1, 4⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** Sie nehmen in Kärnten am 16. Dezember 2026 ein Kind vorläufig auf, weil sein Wohl es dringend verlangt. Reicht der
 Antrag auf die Pflegebewilligung am 28. Dezember noch?
-**Antwort:** Ja. Die Frist beträgt acht Tage (§ 29 Abs 2 K-KJHG). Der achte Tag ist der 24. Dezember; die Frist endet erst am
-nächsten Werktag, am 28. Dezember. Am 29. Dezember wäre es zu spät. -/
+**Antwort:** Offen. Der Antrag ist ehestmöglich, spätestens acht Tage nach der Übernahme zu stellen (§ 29 Abs 2 K-KJHG). Der
+achte Tag ist der 24. Dezember; ob die Frist erst am 28. endet, hängt davon ab, ob sie als Verfahrensfrist gilt. Bis 24.
+Dezember ist der Antrag sicher in der Frist, am 29. zu spät. Angenommen ist, dass er so früh wie möglich gestellt wurde. -/
 theorem frage_ktn_frist :
-    AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 28⟩ = some true
-    ∧ AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 29⟩ = some false := by
+    AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 28⟩ .ja = some .offen
+    ∧ AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 24⟩ .ja = some .ja := by
   decide +kernel
 
 /-- **Frage:** In Kärnten wurde gegen den Partner, mit dem Sie zusammenwohnen, wegen häuslicher Gewalt ein Betretungsverbot
@@ -109,11 +110,11 @@ theorem frage_wien_adoption_alter :
 
 /-- **Frage:** Sie wurden in Wien adoptiert, sind 20 und wollen wissen, wer Ihre leiblichen Eltern sind, ohne einen besonderen Grund
 zu nennen. Muss man Ihnen Auskunft geben?
-**Antwort:** Offen. Ab 14 steht das Recht dem Adoptivkind selbst zu (§ 49 Abs 4 WKJHG 2013); ob es dafür wichtige medizinische oder
-soziale Gründe braucht, sagt der Text nicht klar. Mit solchen Gründen wäre die Antwort ja. -/
+**Antwort:** Ja, soweit nicht überwiegende persönliche Interessen der Eltern oder anderer gefährdet werden: Volljährige erhalten
+in Wien auf Verlangen Auskunft über die bekannten Tatsachen ihres Lebens (§ 12 Abs 3 WKJHG 2013). -/
 theorem frage_wien_herkunft :
-    AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = some .offen
-    ∧ AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by
+    AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = some .ja
+    ∧ AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .offen = some .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.PflegeverhaeltnisseWienKaernten

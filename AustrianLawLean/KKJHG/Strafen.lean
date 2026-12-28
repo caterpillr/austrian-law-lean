@@ -35,7 +35,8 @@ ihrer Verhängung ganz oder teilweise abzusehen.“
   anzuwenden; `strengereStrafe` ist eine Eingabe.
 * **Versuch** (Abs 3): Er ist nach dem Wortlaut strafbar, für jede Übertretung des Abs 1.
 * **Verfall** (Abs 5): Ein für eine Übertretung nach Z 3 oder 6 empfangenes Entgelt ist für verfallen zu erklären, sonst eine
-  Verfallensersatzstrafe in dessen Höhe zu verhängen; bei Unverhältnismäßigkeit ganz oder teilweise nicht.
+  Verfallensersatzstrafe in dessen Höhe zu verhängen; von dieser Ersatzstrafe ist bei Unverhältnismäßigkeit ganz oder teilweise
+  abzusehen.
 
 ## Rechtsprechung
 

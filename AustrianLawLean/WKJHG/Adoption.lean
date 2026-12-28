@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 /-!
 # Wiener Kinder- und Jugendhilfegesetz 2013 (WKJHG 2013): Adoptionsvermittlung und Auskunft über die leiblichen Eltern (§ 49)
 
-Fassung: RIS, abgerufen am 28. Dezember 2026. § 49: LWI40004891 (ab 1. 1. 2014; der Abruf zum 20. 12. 2013 findet nichts).
+Fassung: RIS, abgerufen am 28. Dezember 2026. § 12: LWI40018339; § 49: LWI40004891 (ab 1. 1. 2014; der Abruf zum 20. 12. 2013 findet nichts).
 Gesetzesnummer 20000259. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 49 (Wortlaut):
@@ -23,7 +23,18 @@ Personen können aus besonders wichtigen medizinischen oder sozialen Gründen da
 Adoptivkind das 14. Lebensjahr noch nicht vollendet hat. Nach Vollendung des 14. Lebensjahres steht dieses Recht dem
 Adoptivkind selbst zu.“
 
+§ 12 Abs 1 bis 3 (Auszug, LWI40018339): Kinder und Jugendliche haben das Recht, Auskünfte über die dem Träger „bekannten
+Tatsachen ihres Privat- und Familienlebens zu erhalten“, soweit die Kenntnis zumutbar ist und keine überwiegenden
+Interessen gefährdet werden; „sobald sie über die notwendige Einsichts- und Urteilsfähigkeit verfügen“ (ab 14 vermutet).
+Abs 3: „Nach Erreichung der Volljährigkeit ist ihnen auf Verlangen Auskunft“ über alle bekannten Tatsachen zu erteilen,
+soweit nicht überwiegende, berücksichtigungswürdige, persönliche Interessen anderer gefährdet werden.
+
 ## Lesarten
+
+* **§ 12 neben § 49.** Die Herkunft gehört zum Privat- und Familienleben des Adoptivkindes. `auskunft49` ist der Anspruch
+  nach § 49 Abs 4 allein; `auskunft` nimmt § 12 dazu und sagt darum nie „nein“, wo § 12 noch greifen kann. Vor der
+  Volljährigkeit (§ 12 Abs 1 und 2: Zumutbarkeit, Einsichtsfähigkeit, Interessen) bleibt § 12 `offen`; danach entscheidet
+  die Eingabe `interessenGefaehrdet`. Für Obsorgebetraute ist ein Anspruch aus § 12 Abs 4 nicht modelliert (`offen`).
 
 * **Vermittlung, nicht Adoption.** § 49 Abs 1 steht unter den Grundsätzen der Adoptionsvermittlung. Ob eine Annahme an Kindes
   statt bewilligt wird, richtet sich nach §§ 191 ff ABGB (Modul `ABGB.Adoption`); § 193 ABGB verlangt dort nur, dass die
@@ -42,6 +53,11 @@ Adoptivkind selbst zu.“
 Abgefragt am 28. 12. 2026: `ris.py judikatur "KJHG Wr 2013" --gericht Lvwg` (12 Treffer) und `--gericht Vwgh` (4 Treffer);
 keiner nennt § 49. Keine Rechtsprechung zu § 49 im Modell.
 
+`ris.py judikatur "KJHG Wr 2013 §12" --gericht Lvwg`: LVwG Wien VGW-101/V/092/13301/2023, 11. 3. 2024
+(ECLI:AT:LVWGWI:2024:VGW.101.V.092.13301.2023): Obsorgebetraute Eltern können das Einsichtsrecht für ihre noch nicht
+einsichtsfähigen Kinder ausüben, beschränkt durch die Interessen nach § 12. Das Modell entscheidet das nicht und gibt für
+Obsorgebetraute aus § 12 `offen`.
+
 ## Geltungsbeginn
 
 Gilt ab 1. 1. 2014 in der gelesenen Fassung; davor geben die Funktionen `none`.
@@ -55,12 +71,12 @@ Gilt ab 1. 1. 2014 in der gelesenen Fassung; davor geben die Funktionen `none`.
 ## Nicht modelliert
 
 * Abs 1 Satz 2 und 5 (Aussicht auf eine Eltern-Kind-Beziehung, Vorrang der Interessen), Abs 2 und 3, §§ 50 bis 52.
-* Die Auskunftsrechte nach § 12 und die Datenschutzrechte.
+* § 12 Abs 4 (Eltern und Pflegepersonen), Zumutbarkeit und Einsichtsfähigkeit nach § 12 Abs 1 und 2, Datenschutzrechte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 49 WKJHG 2013 | `zu_wenig_abstand`, `aufbewahrung`, `kind_ab_14_nie_nein`
+-- Modultabelle: § 49 WKJHG 2013 | `zu_wenig_abstand`, `aufbewahrung`, `volljaehrig_ohne_gruende`
 
 namespace AustrianLawLean.WKJHG.Adoption
 
@@ -79,8 +95,8 @@ inductive Anfragende where
   | obsorgebetraute | adoptivkind
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 4: Kann Auskunft verlangt werden? `gruende` sind ‚besonders wichtige medizinische oder soziale Gründe‘. -/
-def auskunft (wer : Anfragende) (kind tag : Datum) (gruende : Wertung) : Option Wertung :=
+/-- § 49 Abs 4 allein: `gruende` sind ‚besonders wichtige medizinische oder soziale Gründe‘. -/
+def auskunft49 (wer : Anfragende) (kind tag : Datum) (gruende : Wertung) : Option Wertung :=
   if tag.lt giltAb then none
   else some
     (match wer, vollendetAmAnfang kind tag 14 with
@@ -88,6 +104,13 @@ def auskunft (wer : Anfragende) (kind tag : Datum) (gruende : Wertung) : Option 
      | .obsorgebetraute, true => .nein
      | .adoptivkind, false => .nein
      | .adoptivkind, true => oder gruende .offen)
+
+/-- § 49 Abs 4 zusammen mit § 12: Kann Auskunft über die leiblichen Eltern verlangt werden? -/
+def auskunft (wer : Anfragende) (kind tag : Datum) (gruende interessenGefaehrdet : Wertung) : Option Wertung :=
+  (auskunft49 wer kind tag gruende).map fun a =>
+    match wer, vollendetAmAnfang kind tag 18 with
+    | .adoptivkind, true => oder a (nicht interessenGefaehrdet)
+    | _, _ => oder a .offen
 
 /-- § 49 Abs 4 Satz 1: Bis zu diesem Tag sind die Informationen aufzubewahren (50 Jahre ab rechtskräftiger Bewilligung). -/
 def aufbewahrungBis (bewilligung : Datum) : Datum := bewilligung.plusJahre 50
@@ -97,15 +120,13 @@ theorem zu_wenig_abstand (e k tag : Datum) (h : tag.lt giltAb = false) (ha : vol
     alterErfuellt e k tag = some false := by
   simp [alterErfuellt, h, ha]
 
-/-- Ab 14 ist die Antwort an das Kind nie „nein“. -/
-theorem kind_ab_14_nie_nein (k tag : Datum) (g w : Wertung) (h14 : vollendetAmAnfang k tag 14 = true)
-    (h : auskunft .adoptivkind k tag g = some w) : w ≠ .nein := by
+/-- Mit § 12 ist die Antwort an das Adoptivkind nie „nein“, solange nach Abs 3 keine Interessen anderer feststehen. -/
+theorem volljaehrig_ohne_gruende (k tag : Datum) (g w : Wertung) (h18 : vollendetAmAnfang k tag 18 = true)
+    (h : auskunft .adoptivkind k tag g .nein = some w) : w = .ja := by
   unfold auskunft at h
-  split at h
-  · simp at h
-  · simp only [h14, Option.some.injEq] at h
-    subst h
-    cases g <;> decide
+  obtain ⟨a, _, rfl⟩ := Option.map_eq_some_iff.mp h
+  simp only [h18]
+  cases a <;> rfl
 
 theorem aufbewahrung (j m t : Nat) (h : t ≤ tageImMonat (j + 50) m) :
     aufbewahrungBis ⟨j, m, t⟩ = ⟨j + 50, m, t⟩ ∨ m = 0 ∨ 12 < m := by
@@ -126,16 +147,22 @@ theorem sechzehn_jahre_abstand : alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 3, 1⟩
     ∧ alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 2, 29⟩ ⟨2027, 1, 4⟩ = some false := by decide +kernel
 example : alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 2, 29⟩ ⟨2027, 1, 4⟩ = some false :=
   zu_wenig_abstand _ _ _ (by decide) (by decide +kernel)
-example : auskunft .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
-example : auskunft .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .nein = some .nein := by decide +kernel
-example : auskunft .obsorgebetraute ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .ja = some .nein := by decide +kernel
-example : auskunft .adoptivkind ⟨2013, 1, 5⟩ ⟨2027, 1, 4⟩ .ja = some .nein := by decide +kernel
-example : auskunft .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .nein = some .offen := by decide +kernel
-example : auskunft .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
-example : auskunft .adoptivkind ⟨2013, 1, 4⟩ ⟨2013, 12, 31⟩ .ja = none := by decide
+example : auskunft49 .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
+example : auskunft49 .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .nein = some .nein := by decide +kernel
+example : auskunft49 .obsorgebetraute ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .ja = some .nein := by decide +kernel
+example : auskunft49 .adoptivkind ⟨2013, 1, 5⟩ ⟨2027, 1, 4⟩ .ja = some .nein := by decide +kernel
+example : auskunft49 .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .nein = some .offen := by decide +kernel
+example : auskunft49 .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
+example : auskunft .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
+example : auskunft .adoptivkind ⟨2013, 1, 5⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
+/- Am 18. Geburtstag greift § 12 Abs 3, am Tag davor noch nicht. -/
+example : auskunft .adoptivkind ⟨2009, 1, 4⟩ ⟨2027, 1, 4⟩ .nein .nein = some .ja := by decide +kernel
+example : auskunft .adoptivkind ⟨2009, 1, 5⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
+example : auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = some .offen := by decide +kernel
+example : auskunft .adoptivkind ⟨2013, 1, 4⟩ ⟨2013, 12, 31⟩ .ja .nein = none := by decide
 example : aufbewahrungBis ⟨2027, 3, 15⟩ = ⟨2077, 3, 15⟩ := by decide
-example : (.offen : Wertung) ≠ .nein :=
-  kind_ab_14_nie_nein ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .nein .offen (by decide +kernel) (by decide +kernel)
+example : (.ja : Wertung) = .ja :=
+  volljaehrig_ohne_gruende ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja (by decide +kernel) (by decide +kernel)
 example : aufbewahrungBis ⟨2027, 3, 15⟩ = ⟨2077, 3, 15⟩ ∨ 3 = 0 ∨ 12 < 3 := aufbewahrung 2027 3 15 (by decide)
 
 end AustrianLawLean.WKJHG.Adoption

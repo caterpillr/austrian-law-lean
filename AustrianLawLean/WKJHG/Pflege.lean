@@ -65,8 +65,9 @@ Besichtigung von Räumlichkeiten zuzulassen.“
   Betreuungen gelten nicht als Pflegeverhältnisse, es sei denn sie erfolgen im Rahmen der Vollen Erziehung (§ 39 Z 2 und
   Z 4).“ Das Modell liest die Ausnahme auf den ganzen Satz: Sie gilt bei voller Erziehung in einem Verhältnis nach Z 2
   oder Z 4, für Verwandte wie für vorübergehende Betreuung.
-* **Tagesbetreuung** (§ 45). Tagesmütter, Tagesväter und Kindergruppen brauchen nach § 45 Abs 2 eine eigene Bewilligung
-  nach einem eigenen Landesgesetz. Ob daneben § 44a gilt, sagt der Text nicht; das Modell gibt `offen`.
+* **Teil des Tages.** § 38 Abs 1 nimmt nur ‚vorübergehende Betreuungen‘ aus; ob Betreuung für einen Teil des Tages (etwa
+  durch Nachbarn oder die Tagesbetreuung nach § 45, die nach § 45 Abs 2 eigene Bewilligungen kennt) eine Pflege im Sinne des
+  § 44a ist, sagt der Text nicht; das Modell gibt dort `offen`.
 * **§ 41 Abs 5** (Altersunterschied) und die Ausnahme für das Kindeswohl sind Wertungen; eine Zahl nennt das Gesetz nicht.
 * **§ 44a Abs 3** verweist auf § 41 Abs 3 bis 5 und befreit von der Ausbildung nach § 43 Abs 1.
 
@@ -125,8 +126,8 @@ structure Betreuung where
   voruebergehend : Wertung
   volleErziehung : Bool
   art : Art
-  /-- § 45 Abs 1: Tagesbetreuung (berufsmäßig, für einen Teil des Tages, nicht im Kindergarten- oder Schulbetrieb). -/
-  tagesbetreuung : Bool
+  /-- Die Betreuung geschieht nur für einen Teil des Tages (etwa Tagesbetreuung nach § 45). -/
+  teilDesTages : Bool
 
 /-- § 38 Abs 1 Satz 1: Pflegekind? -/
 def pflegekind (b : Betreuung) (tag : Datum) : Option Bool :=
@@ -144,7 +145,7 @@ def pflegeverhaeltnis (b : Betreuung) (tag : Datum) : Option Wertung :=
 def bewilligungErforderlich (b : Betreuung) (tag : Datum) : Option Wertung :=
   (pflegekind b tag).map fun p =>
     und (ofBool (p && !vollendetAmAnfang b.geburt tag 14 && !b.verwandtBisDrittenGrad && !b.volleErziehung))
-      (und (nicht b.voruebergehend) (if b.tagesbetreuung then .offen else .ja))
+      (und (nicht b.voruebergehend) (if b.teilDesTages then .offen else .ja))
 
 /-- Die Voraussetzungen der Eignung nach § 41 Abs 3 bis 5. -/
 structure Eignung where
@@ -206,7 +207,7 @@ theorem verwandte_ohne_bewilligung (b : Betreuung) (tag : Datum) (w : Wertung) (
   unfold bewilligungErforderlich at h
   obtain ⟨p, _, rfl⟩ := Option.map_eq_some_iff.mp h
   simp only [hv, Bool.not_true, Bool.and_false, Bool.false_and]
-  cases b.voruebergehend <;> cases b.tagesbetreuung <;> rfl
+  cases b.voruebergehend <;> cases b.teilDesTages <;> rfl
 
 /-- In der Krisenpflege genügt ohne Ausbildung nichts. -/
 theorem krise_braucht_ausbildung (e : Eignung) (tag : Datum) (h : tag.lt giltAb = false) (ha : e.ausbildung = false) :
@@ -232,14 +233,14 @@ def musterEignung : Eignung :=
 /-- Muster: Kind, geboren am 1. 3. 2019, auf Dauer bei Bekannten, private Pflege. -/
 def musterBetreuung : Betreuung :=
   { geburt := ⟨2019, 3, 1⟩, elternOderBetraute := false, verwandtBisDrittenGrad := false, voruebergehend := .nein,
-    volleErziehung := false, art := .allgemein, tagesbetreuung := false }
+    volleErziehung := false, art := .allgemein, teilDesTages := false }
 
 example : bewilligungErforderlich musterBetreuung ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
 example : bewilligungErforderlich { musterBetreuung with verwandtBisDrittenGrad := true } ⟨2027, 1, 4⟩ = some .nein := by
   decide +kernel
 example : bewilligungErforderlich { musterBetreuung with voruebergehend := .offen } ⟨2027, 1, 4⟩ = some .offen := by
   decide +kernel
-example : bewilligungErforderlich { musterBetreuung with tagesbetreuung := true } ⟨2027, 1, 4⟩ = some .offen := by
+example : bewilligungErforderlich { musterBetreuung with teilDesTages := true } ⟨2027, 1, 4⟩ = some .offen := by
   decide +kernel
 example : bewilligungErforderlich musterBetreuung ⟨2033, 2, 28⟩ = some .ja := by decide +kernel
 example : bewilligungErforderlich musterBetreuung ⟨2033, 3, 1⟩ = some .nein := by decide +kernel
