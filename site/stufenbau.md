@@ -1,6 +1,6 @@
 # Stufenbau der Rechtsordnung
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nicht jede Rechtsvorschrift ist gleich viel wert. Eine Verordnung ändert ein Gesetz grundsätzlich nicht, ein einfaches Gesetz ändert keine Verfassungsbestimmung,
 und ein Bescheid steht unter beiden. Diese Ordnung heißt **Stufenbau der Rechtsordnung**. Die Bilder zeigen, wer über wem

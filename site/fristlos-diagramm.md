@@ -1,6 +1,6 @@
 # Fristlos entlassen oder ausgetreten: Was steht mir zu und bis wann klagen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nach einer fristlosen Entlassung oder einem Austritt geht es um zwei Fragen: Wer zahlt wem etwas, und wie lange darf man warten. Der Baum folgt den §§ 26 bis 34 des Angestelltengesetzes.
 

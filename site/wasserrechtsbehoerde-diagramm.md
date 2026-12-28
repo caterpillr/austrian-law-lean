@@ -1,6 +1,6 @@
 # Welche Behörde entscheidet über mein Wasserprojekt?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Brunnen, eine Kläranlage, ein Wasserkraftwerk oder ein Staudamm: Wer führt das Verfahren? Der Baum folgt den §§ 98 bis 100 des Wasserrechtsgesetzes.
 
