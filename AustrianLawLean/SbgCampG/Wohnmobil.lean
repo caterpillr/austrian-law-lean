@@ -53,7 +53,7 @@ structure Platz where
   nurWohnmobileMitFestenTanks : Bool
   stellplaetze : Nat
 
-/-- § 2 Z 2a: Ist es ein Wohnmobil-Campingplatz `merkmaleZ2`: die übrigen Merkmale des § 2 Z 2. Die Flächen müssen bereits befestigt sein; das Feld `nurWohnmobileMitFestenTanks` umfasst auch Kassettentoiletten, wie der Text sie zulässt. `none` vor dem 1. August 2026. -/
+/-- § 2 Z 2a: Ist es ein Wohnmobil-Campingplatz? `merkmaleZ2` steht für die übrigen Merkmale des § 2 Z 2. Die Flächen müssen bereits befestigt sein; das Feld `nurWohnmobileMitFestenTanks` umfasst auch Kassettentoiletten, wie der Text sie zulässt. `none` vor dem 1. August 2026. -/
 def istWohnmobilPlatz (stichtag : Datum) (p : Platz) (merkmaleZ2 : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (if p.befestigteFlaechen && !p.imGeschuetztenBereich && p.nurWohnmobileMitFestenTanks && decide (p.stellplaetze ≤ 12)

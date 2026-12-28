@@ -27,7 +27,7 @@ Abfrage im RIS am 28. Dezember 2026. Wie in `SbgCampG.Uebergang`: zu den §§ 4,
 ## Befunde
 
 * **Nachbarn sind bis einschließlich 50 Meter Partei (`partei_abstand_grenze`), aber nur für ihr Recht nach § 5 Abs 3 Z 4.**
-* **Ein Stellplatz trägt höchstens eine der drei Wohneinheiten (`nur_eine_wohneinheit`):** Wohnmobil und Wohnwagen zusammen sind nicht zulässig, ein Auto daneben schon.
+* **Zwei Wohnwagen oder Mobilheime auf einem Stellplatz sind nicht zulässig, ein Auto neben dem Wohnwagen schon (`nur_eine_wohneinheit`).** Offen ist, ob ein Wohnmobil auch als das eine Kraftfahrzeug der Z 5 zählt; deshalb sind Wohnmobil mit Auto und Wohnmobil mit Wohnwagen `offen`.
 * **Feste Schutzdächer sind über Wohnmobil, Wohnwagen und Vorzelt möglich, nicht über einem Zelt (`kein_schutzdach_ueber_zelt`, Lesart der Aufzählung).**
 
 ## Nicht modelliert
@@ -97,7 +97,7 @@ inductive Rolle where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3: Parteistellung. `abstandCm`: Abstand des Grundstücks von der Grenze des Campingplatzes, bei wesentlicher Änderung von der beantragten Änderung. ‚Bis 50 m‘ schließt 50 m ein. Die Landesumweltanwaltschaft war nach § 4 Abs 3 Z 4 alter Fassung Partei, seit 1. August 2026 nennt ihn der Text nicht mehr. `stichtag` ist der Tag, an dem das Verfahren anhängig wird: am 1. August 2026 schon anhängige Verfahren führen das alte Recht (§ 16 Abs 11). `false` heißt nur ‚nicht nach § 4 Abs 3‘. `none` vor dem 1. Oktober 2022. -/
+/-- § 4 Abs 3: Parteistellung. `abstandCm`: Abstand des Grundstücks von der Grenze des Campingplatzes, bei wesentlicher Änderung von der beantragten Änderung. ‚Bis 50 m‘ schließt 50 m ein. Die Landesumweltanwaltschaft war nach § 4 Abs 3 Z 4 alter Fassung Partei, seit 1. August 2026 nennt sie der Text nicht mehr. `stichtag` ist der Tag, an dem das Verfahren anhängig wird: am 1. August 2026 schon anhängige Verfahren führen das alte Recht (§ 16 Abs 11). `false` heißt nur ‚nicht nach § 4 Abs 3‘. `none` vor dem 1. Oktober 2022. -/
 def istPartei (stichtag : Datum) (r : Rolle) (abstandCm : Nat) : Option Bool :=
   if Datum.lt stichtag seit2022 then none
   else some (match r with

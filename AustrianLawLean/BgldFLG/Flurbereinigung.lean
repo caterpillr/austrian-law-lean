@@ -64,6 +64,7 @@ Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): �
 * § 40 Abs 1 (Waldwert, amtliche Einschätzung).
 * § 42 Abs 1 (Abfindungsanspruch nach § 40) und Abs 3 (Ausgleich in Holz möglich).
 * § 37 (Waldgebiet) und § 38 Satz 1 (Befugnis zu Nutzungsbeschränkungen).
+* Die Ziele des § 1 bei der Flurbereinigung; Bescheide, die ihnen widersprechen, bedroht § 45 Abs 4 mit Nichtigkeit.
 * § 44 Z 1 bis 7 (Einleitung, Bezeichnung, Gemeinschaft, Vollversammlung statt Ausschuss, entfallende Pläne, Flurbereinigungsplan).
 * § 45 Abs 2 Satz 1 (Mitteilung an das Finanzamt), Abs 3 (keine Genehmigung nach Landesgesetzen) und Abs 4 (Nichtigkeitsdrohung).
 * Übergangsbestimmungen: nicht untersucht für anhängige Verfahren.
@@ -145,7 +146,8 @@ example : wirtschaftswaldAenderung ⟨2026, 12, 28⟩ 10000 15000 false = some t
 
 /-! ## § 43 bis § 45: Flurbereinigung -/
 
-/-- § 43: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? -/
+/-- § 43: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? `ja` heißt nur, dass die Merkmale des § 43
+vorliegen; ob das Verfahren den Zielen des § 1 entspricht, prüft die Funktion nicht (anders als `KtnFLG.Flurbereinigung.flurbereinigung`). -/
 def flurbereinigung (stichtag : Datum) (v : Vorhaben) : Wertung :=
   if gilt inKraft stichtag then flurbereinigungMoeglich v else .offen
 

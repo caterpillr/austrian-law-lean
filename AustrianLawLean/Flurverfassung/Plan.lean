@@ -76,7 +76,8 @@ def zustimmungNoetig (alt neu : Nat) : Option Bool :=
   if alt = 0 then none
   else some (decide (alt < 2 * (if alt ≤ neu then neu - alt else alt - neu)))
 
-/-- Ob das Flächenausmaß geändert werden darf: bei vorhandenem Wirtschaftswald mit Zustimmung immer, ohne sie nur bis zur Hälfte. -/
+/-- Ob diese Grenze der Änderung des Flächenausmaßes entgegensteht: bei vorhandenem Wirtschaftswald mit Zustimmung nie, ohne sie ab mehr
+als der Hälfte. `true` heißt nur: Dieser Satz steht nicht entgegen; die übrigen Anforderungen an die Abfindung prüft er nicht. -/
 def waldaenderungZulaessig (alt neu : Nat) (zustimmung : Bool) : Option Bool :=
   (zustimmungNoetig alt neu).map (fun noetig => zustimmung || !noetig)
 
@@ -96,7 +97,7 @@ example : zustimmungNoetig 10000 5000 = some false ∧ zustimmungNoetig 10000 49
     zustimmungNoetig 10000 15000 = some false ∧ zustimmungNoetig 10000 15001 = some true ∧ zustimmungNoetig 0 1 = none := by
   decide
 
-/-- Mit Zustimmung ist jede Änderung zulässig. -/
+/-- Mit Zustimmung steht diese Grenze keiner Änderung entgegen. -/
 theorem waldaenderung_mit_zustimmung (alt neu : Nat) (h : 0 < alt) : waldaenderungZulaessig alt neu true = some true := by
   have : ¬ alt = 0 := by omega
   simp [waldaenderungZulaessig, zustimmungNoetig, this]

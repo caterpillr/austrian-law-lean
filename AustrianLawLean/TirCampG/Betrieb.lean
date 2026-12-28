@@ -2,14 +2,14 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Tiroler Campingplatzgesetz 2001: Anlagen auf Standplätzen, Aufsicht, Mängel, Nachfolge (§§ 6 Abs 1 lit c und Abs 3, 7 Abs 1, 2 und 4, 8 und 11)
+# Tiroler Campinggesetz 2001: Anlagen auf Standplätzen, Aufsicht, Mängel, Nachfolge (§§ 6 Abs 1 lit c und Abs 3, 7 Abs 1, 2 und 4, 8 und 11)
 
 Fassung: RIS, Landesrecht Tirol, Fassung vom 28. Dezember 2026, CC BY 4.0. Tiroler Campinggesetz 2001 (Gesetzesnummer `20000099`): § 5 (`LTI40002805`, seit 1. Juni 2001), § 6 (`LTI40051521`, ab 16. November 2024; § 6 Abs 1 lit c und Abs 3 gleichlautend seit 26. März 2021), § 7 (`LTI40002807`, seit 1. Juni 2001), § 8 (`LTI40002808`, seit 1. Juni 2001), § 11 (`LTI40035632`, ab 1. Jänner 2014).
 
 Zitate:
-* **§ 6 Abs 1 lit c Z 3 Tiroler Campingplatzgesetz 2001:** „die dem Erholungszweck dienen oder aus Gründen der Standsicherheit erforderlich sind, sofern sie keine dauerhaften Fundamente aufweisen;“
-* **§ 7 Abs 2 Tiroler Campingplatzgesetz 2001:** „Bei Gefahr im Verzug ist der Zutritt auch außerhalb der Betriebszeiten zulässig.“
-* **§ 8 Abs 1 Tiroler Campingplatzgesetz 2001:** „die Einfluss auf die Erfordernisse nach § 5 Abs. 2 haben können, unverzüglich zu beheben oder beheben zu lassen.“
+* **§ 6 Abs 1 lit c Z 3 Tiroler Campinggesetz 2001:** „die dem Erholungszweck dienen oder aus Gründen der Standsicherheit erforderlich sind, sofern sie keine dauerhaften Fundamente aufweisen;“
+* **§ 7 Abs 2 Tiroler Campinggesetz 2001:** „Bei Gefahr im Verzug ist der Zutritt auch außerhalb der Betriebszeiten zulässig.“
+* **§ 8 Abs 1 Tiroler Campinggesetz 2001:** „die Einfluss auf die Erfordernisse nach § 5 Abs. 2 haben können, unverzüglich zu beheben oder beheben zu lassen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -37,7 +37,7 @@ Abfrage im RIS am 28. Dezember 2026. VwGH 18. November 2025, Ra 2025/06/0226: De
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 Abs 1 lit c und Abs 3, 7 Abs 1, 2 und 4, 8, 11 Tiroler Campingplatzgesetz 2001 | `fundament_schliesst_aus`, `ausserhalb_nur_bei_gefahr`, `maengel_auftrag`
+-- Modultabelle: §§ 6 Abs 1 lit c und Abs 3, 7 Abs 1, 2 und 4, 8, 11 Tiroler Campinggesetz 2001 | `fundament_schliesst_aus`, `ausserhalb_nur_bei_gefahr`, `maengel_auftrag`
 
 namespace AustrianLawLean.TirCampG.Betrieb
 

@@ -151,7 +151,7 @@ def zutrittZuGewaehren (stichtag : Datum) (organOderZugezogen zurPruefung : Bool
   if Datum.lt stichtag seit2014 then none
   else some (organOderZugezogen && zurPruefung)
 
-/-- **Satz:** Zutritt verlangen beide Merkmale. -/
+/-- **Satz:** Der Anspruch auf Zutritt setzt beide Merkmale voraus. -/
 theorem zutritt_zur_pruefung :
     zutrittZuGewaehren ⟨2026, 9, 1⟩ true true = some true ∧ zutrittZuGewaehren ⟨2026, 9, 1⟩ true false = some false ∧
       zutrittZuGewaehren ⟨2026, 9, 1⟩ false true = some false ∧ zutrittZuGewaehren ⟨2013, 12, 31⟩ true true = none := by
