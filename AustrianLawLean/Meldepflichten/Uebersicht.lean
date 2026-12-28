@@ -1,3 +1,4 @@
+import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.OoeLVBG.Bezuege
@@ -240,6 +241,16 @@ theorem kind_karenz_teilen :
 theorem kind_fruehkarenz_steiermark :
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein := by decide +kernel
+
+/-- Frühkarenz im Salzburger Landesdienst: Bekanntgabe spätestens zwei Monate vor dem voraussichtlichen Geburtstermin (§ 35b Abs 2 L-VBG). -/
+theorem kind_fruehkarenz_salzburg_land :
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 2, 28⟩ = .ja ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 3, 1⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst (§ 38 Abs 4 L-VBG): Wegfall der Voraussetzungen des Pflegekarenzurlaubs binnen zwei Wochen melden. -/
+theorem arbeit_sbg_pflegekarenz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein := by decide +kernel
 
 /-- Frühkarenz bei einer Salzburger Gemeinde: Meldung spätestens eine Woche vor dem Antritt (§ 52a Abs 4). -/
 theorem kind_fruehkarenz_salzburg :

@@ -8,6 +8,7 @@ import AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Wiedereingliederung143d
+import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.StmkJagdG.Jagdschutz
@@ -393,6 +394,7 @@ inductive Zeile
   | karenzNachAblehnung
   | papamonat
   | wiedereingliederungAntreten
+  | sbgWiedereingliederungAntreten
   | abfertigungErklaerung
   | bvKasseBeitritt
   | bvKasseAufforderung
@@ -610,6 +612,7 @@ def dauer : Zeile → Dauer
   | .beitragGeringfuegig => .monate 2
   | .krankmeldung => .wochen 1
   | .wiedereingliederungAntreten => .monate 1
+  | .sbgWiedereingliederungAntreten => .monate 1
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -1033,6 +1036,7 @@ def beginn : Zeile → Beginn
   | .beitragGeringfuegig => .ablaufBeitragsmonat
   | .krankmeldung => .beginnArbeitsunfaehigkeit
   | .wiedereingliederungAntreten => .endeArbeitsunfaehigkeit
+  | .sbgWiedereingliederungAntreten => .endeArbeitsunfaehigkeit
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -1163,7 +1167,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -2042,6 +2046,12 @@ theorem dauer_passt_sozialversicherung :
     ASVG.FreiwilligeVersicherung16.beitragsFristEnde19a ⟨2027, 1, 11⟩ =
       ASVG.FreiwilligeVersicherung16.monatsletzter
         ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
+
+/-- Salzburger Landesdienst, § 22b Abs 5 L-VBG: ein Monat nach dem Ende des Anlassfalles. -/
+theorem dauer_passt_sbgWiedereingliederungAntreten :
+    SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩) = .ja ∧
+    SbgLVBG.Teilzeit.antrittRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ (((dauer .sbgWiedereingliederungAntreten).ab ⟨2026, 3, 2⟩).plusTage 1) = .nein := by
+  decide +kernel
 
 /-- Krankmeldung (§ 143 Abs 1 Z 1 und Abs 2 ASVG): Wird am letzten Tag der Woche gemeldet, ruht das Krankengeld nicht; einen
     Tag später ruht es für die Tage davor. Tag 1 ist der Beginn der Arbeitsunfähigkeit. -/

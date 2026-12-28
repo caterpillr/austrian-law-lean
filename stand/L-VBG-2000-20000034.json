@@ -234,7 +234,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean"
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/SbgLVBG/Entgelt.lean"
       ]
     },
     {
@@ -278,6 +279,202 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LSB40017253",
+      "hash": "sha256:329d0e48b23ab1c8597204e0d73da8358f089d46e1b892499d987a5829232bec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "LSB40023122",
+      "hash": "sha256:148307f2e49e2765c719750032b098827823db5161a7b9973208e2ddbbf2bcb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40027289",
+      "hash": "sha256:6cffc0a4b8ab9743076418c3bb7277166c2ad6fbc8629c146f3bc6c151aaeff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "LSB40027959",
+      "hash": "sha256:39fe4ec22efece29459cd6c51be55f28a5eaf432f3128b0559a06faebc3aa765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35b",
+      "dokumentnummer": "LSB40027290",
+      "hash": "sha256:91c769d679cec22a6f5529d9aa04bbf08b5c13cbf33cbb152d48681afd963e39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40020904",
+      "hash": "sha256:f8c3fd147603967d7f23f57e8f123f753b47a48e57b6cff35934138f3a169ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40009414",
+      "hash": "sha256:8d5bdd26cea8b5ac51ed9ee696f6e2014261292e5450ea76ab352ebcea056f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40020227",
+      "hash": "sha256:992ea717c6d7a07e2a0f45ff40f85c77c22b37e31f0ced7d6a39d1c7d158043f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40024173",
+      "hash": "sha256:9616f44edda2dad9c4c3c902765427512420d97e243ef5c2f355c52b2eabe3f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Auszeiten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "LSB40011663",
+      "hash": "sha256:9d0fc1d8a0a4b18233bce11eb97639554427357a76e982600887f9accaa449ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Auszeiten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41b",
+      "dokumentnummer": "LSB40024174",
+      "hash": "sha256:f70f9a365390e73e480a12764d4316b863e6a50469d6a1c9eb564d45600c9663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Auszeiten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40014435",
+      "hash": "sha256:8ec92f618e4a3734b19135d57dffe2cccdfae81905cfa272643ceafbd2d39363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LSB40020230",
+      "hash": "sha256:7e5910f46d48c787dd83f0f0cebd7b03f0561cde877d157c5369cdcd2753c8e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LSB40014871",
+      "hash": "sha256:1f789209bfe260bd4e07597cd8758f0efb2486072a7e25f97b3239412591e443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Entgelt.lean"
       ]
     }
   ]

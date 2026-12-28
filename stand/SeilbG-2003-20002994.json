@@ -80,6 +80,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean",
         "AustrianLawLean/SeilbG/Konzession.lean"
       ],
       "notiz": "zitiert, nicht modelliert (Baufrist)"
@@ -138,6 +139,382 @@
         "AustrianLawLean/SeilbG/Konzession.lean"
       ],
       "notiz": "Abs 4 Z 2 (Inkrafttreten)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40209201",
+      "hash": "sha256:1c5cbd2e09f5abbc9d106cb2444f51cf3070cb4322a23662e5c8476fd1c887be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40209202",
+      "hash": "sha256:ebc6e3b2214a688082891f4195baaaa136815f35b9a84ee1de354b1a5b21487e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40046133",
+      "hash": "sha256:f3e2c49111c11b14335aff9c119df702dc3818fbcd781f5ea504506566c4202a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40209203",
+      "hash": "sha256:0ff040a4fe1523b9924b8df87cdfd4d2a55447b7e43a54505f2f34bee2975dc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40209209",
+      "hash": "sha256:643f3e9b7c74c734684eec8734991217d177b68d3294133fda5aed1b93c445cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40209210",
+      "hash": "sha256:79984b7b95cafe72d81eb4f61e51ccf7c10bb69e911ed34e5a52af3368a1f722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40209212",
+      "hash": "sha256:31c4228544c92a2a6e5da2fc34e18825dbc05437f69e0c37ba01f22d5d43d761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Anlage.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40209214",
+      "hash": "sha256:55fdc6df8f8847773a314d98a6ea7c2428da4b85e4745b7c8b274c537719fc69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40046147",
+      "hash": "sha256:b4afeca71a99a0becb2166678c8adf740ae504cb81c98aa3a30829262482e2b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40209215",
+      "hash": "sha256:48186247406565360ceff53bb041fac97672521efe03ad547d564c61f41a62a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40209216",
+      "hash": "sha256:37bad6e29905ab58bde8cd55436e58aac3bcd2f61062d0deb10051e21e9e2b0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ],
+      "historisch": [
+        "NOR40092124"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40209217",
+      "hash": "sha256:0350f6dc17cd278bdd2eab3d3233bd7f730caf493da602742cc521638575799c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40209218",
+      "hash": "sha256:dad934162c982aa819e01fe339a6d1a5f5230b4f840b49724834a2f327a7b829",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40209230",
+      "hash": "sha256:15e2613dae18af70387d359979bb78e21ef49684fc3442549cad44e70560a890",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40209239",
+      "hash": "sha256:cd4440af8cbb3135e4df9c68418fb48db3d96bc49f61ca5a92badd7b41c500b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ],
+      "historisch": [
+        "NOR40046181"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40209240",
+      "hash": "sha256:ff96b90c8aadf0938a618ebdc421e16133505222c9da15229f8731b3e42d20a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40209241",
+      "hash": "sha256:0df1bfdaad5ec201b5080bb649845e20f1820deb8f5922bf8c21ccd83eae6882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Genehmigung.lean"
+      ],
+      "historisch": [
+        "NOR40046184"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40209236",
+      "hash": "sha256:6ed0ae92b9ffa7afd6c6263bfe75c25c450fd6d9aca15c86ec21d63d3bec9f4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40209235",
+      "hash": "sha256:8287cb3d84bcc4fffdd1fbac46175875b3c00e3315136ead032b996556b644bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ],
+      "historisch": [
+        "NOR40046177"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40209247",
+      "hash": "sha256:0dab17664c2a4eb456e4a474d77c4fa157ae331d5dd2131c82109c3c43560d9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ],
+      "historisch": [
+        "NOR40092166"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40209250",
+      "hash": "sha256:c5fb8c7cc4a87f790ab9bf61bfdfb3c8563556a0c9f68491a08c4c85850ec278",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40209255",
+      "hash": "sha256:80938f48df7026bbeadde4e1a6ef73b87138191305abbd2502233dad4fbcfc92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40209257",
+      "hash": "sha256:600b9f46cea2147ba3ea71a3627acf885bda816f396a37c3b5940fe8d1659b6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40209259",
+      "hash": "sha256:a6a97b25a574af9c79cbd9b0bb1d6044f77daa9dc0cd0152cbff748a4114a016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40046241",
+        "NOR40092171"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40209260",
+      "hash": "sha256:83c0fe94448f3fefeafa64d295295703528d376abc855ab4d4f575f0b0e1f959",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40046242"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40209261",
+      "hash": "sha256:8ebeca03b48d85f2dc23774fac359fa8ea4bcb54f2134a2d45bc71e82cc93ff7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40046243"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40209262",
+      "hash": "sha256:21023f472776baa8f5146c8316e86e71e10aec4715e435bfc7cc259ce690201b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
