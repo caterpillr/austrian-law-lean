@@ -54,6 +54,11 @@ Rundung an. Jede Funktion sagt für Tage davor nichts (`none`).
   Landesregierung mit Verordnung fest (gutachterliche Angemessenheit, Index); das Modell rechnet nur die Rundung.
 * § 11 Abs 1 Satz 3: Die anderen Ärzte dürfen nur, wenn kein Facharzt für Pathologie erreichbar ist.
 
+## Rechtsprechung
+
+Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 28. Dezember 2026 bei VwGH und LVwG nach
+‚Kärntner Bestattungsgesetz‘: Die gefundenen Entscheidungen betreffen keine Regel dieses Moduls.
+
 ## Nicht modelliert
 
 * § 7 Abs 1 (medizinische Ermittlungen), § 9 Abs 2 Satz 1 bis 3 im Übrigen (Verordnung, Indexreihe) und Abs 3 (Reisegebühren
@@ -180,7 +185,7 @@ def gemeindeStelltKostenlos (stichtag : Datum) (sterbegemeindeHatRaum behoerdlic
 def transportDurchBehoerde (stichtag : Datum) (gemeindeHatRaum behoerdlichAngeordnet : Bool) : Option Bool :=
   ab inKraft1972 stichtag (behoerdlichAngeordnet && !gemeindeHatRaum)
 
-/-- § 11 Abs 4: Muss die Niederschrift noch ergänzt werden? Sie muss Identität, Befund und Todesursache ersichtlich machen
+/-- § 11 Abs 4: Ist die Niederschrift vollständig? Sie muss Identität, Befund und Todesursache ersichtlich machen
 und vom Obduzenten unterfertigt sein.
 @key 10000046/p11/abs4 -/
 def niederschriftVollstaendig (stichtag : Datum) (identitaet befund todesursache unterfertigt : Bool) : Option Bool :=

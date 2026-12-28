@@ -54,6 +54,11 @@ fragt nach dem Tag der Errichtung bzw. Einbringung und lässt anhängige Verfahr
 * **Fehlt am Sterbeort sowohl ein Friedhof der eigenen Kirche als auch ein Gemeindefriedhof, darf ein konfessioneller
   Friedhof Andersgläubige nicht ausschließen (`kein_ausschluss_ohne_alternative`, ausgewiesen).**
 
+## Rechtsprechung
+
+Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 28. Dezember 2026 bei VwGH und LVwG nach
+‚Leichenbestattungsgesetz‘ (ab 2014 zwei Treffer, beide LVwG Tirol; zur Norm Stmk keine).
+
 ## Nicht modelliert
 
 * § 36 Abs 3 Satz 2 (freiwillige Inhalte), § 41 (Genehmigungsfiktion, siehe `StmkLBG.Grab`), § 38 (Verzeichnis, siehe
@@ -118,13 +123,17 @@ def kundgemacht (stichtag : Datum) (amHaupteingang anAufbahrung aufgelegt : Bool
 
 /-! ## § 37: konfessionelle Friedhöfe -/
 
-/-- § 37 Satz 1: Verbietet das Gesetz eine Bestimmung, die die Bestattung Andersgläubiger ausschließt? `familiengrab`: Es
-geht um die Beisetzung in einem Familiengrab; `eigenerFriedhofAmSterbeort`: dort gibt es einen Friedhof der Kirche oder
-Religionsgesellschaft der verstorbenen Person; `gemeindefriedhofAmSterbeort`.
-@key 20000024/p37/satz1 -/
-def ausschlussVerboten (stichtag : Datum) (familiengrab eigenerFriedhofAmSterbeort gemeindefriedhofAmSterbeort : Bool) :
-    Option Bool :=
-  ab inKraft stichtag (familiengrab || (!eigenerFriedhofAmSterbeort && !gemeindefriedhofAmSterbeort))
+/-- § 37 Satz 1: Verbietet § 37 diesen Ausschluss? Er gilt nur für den Friedhof einer gesetzlich anerkannten Kirche oder
+Religionsgesellschaft und den Ausschluss Andersgläubiger (sonst `none`). `familiengrab`: es geht um die Beisetzung in einem
+Familiengrab; `eigenerFriedhofAmSterbeort`: am Sterbeort gibt es einen Friedhof der Kirche oder Religionsgesellschaft der
+verstorbenen Person; `gemeindefriedhofAmSterbeort`: dort gibt es einen Gemeindefriedhof. `false` heißt nur: § 37 verbietet
+nicht.
+@key 20000024/p37 -/
+def ausschlussVerboten (stichtag : Datum) (konfessionell andersglaeubig familiengrab eigenerFriedhofAmSterbeort
+    gemeindefriedhofAmSterbeort : Bool) : Option Bool :=
+  if konfessionell && andersglaeubig then
+    ab inKraft stichtag (familiengrab || (!eigenerFriedhofAmSterbeort && !gemeindefriedhofAmSterbeort))
+  else none
 
 /-! ## § 39: andere Bestattungsanlagen -/
 
@@ -177,7 +186,7 @@ theorem ordnung_bewilligung_nur_mit_inhalt (i : Inhalt) (w : Wertung) (h : i.vol
 
 /-- **Satz (ausgewiesen):** Ohne eigenen und ohne Gemeindefriedhof am Sterbeort ist ein Ausschluss verboten. -/
 theorem kein_ausschluss_ohne_alternative (familiengrab : Bool) :
-    ausschlussVerboten ⟨2026, 3, 1⟩ familiengrab false false = some true := by cases familiengrab <;> decide
+    ausschlussVerboten ⟨2026, 3, 1⟩ true true familiengrab false false = some true := by cases familiengrab <;> decide
 
 /-- Eine Friedhofsordnung ohne Regel zur Abfallbeseitigung. -/
 def ohneAbfall : Inhalt := ⟨true, false, true, true, true, true, true⟩
@@ -201,9 +210,9 @@ example : erlass ⟨2026, 3, 1⟩ true = some .gemeindeVerordnung ∧ erlass ⟨
   decide
 example : kundgemacht ⟨2026, 3, 1⟩ true true true = some true ∧ kundgemacht ⟨2026, 3, 1⟩ false true true = some false ∧
     kundgemacht ⟨2026, 3, 1⟩ true false true = some false ∧ kundgemacht ⟨2026, 3, 1⟩ true true false = some false := by decide
-example : ausschlussVerboten ⟨2026, 3, 1⟩ true true true = some true ∧
-    ausschlussVerboten ⟨2026, 3, 1⟩ false true false = some false ∧
-    ausschlussVerboten ⟨2026, 3, 1⟩ false false true = some false := by decide
+example : ausschlussVerboten ⟨2026, 3, 1⟩ true true true true true = some true ∧
+    ausschlussVerboten ⟨2026, 3, 1⟩ true true false true false = some false ∧
+    ausschlussVerboten ⟨2026, 3, 1⟩ true true false false true = some false := by decide
 example : sinngemaess ⟨2026, 3, 1⟩ true .ja = some .ja ∧ sinngemaess ⟨2026, 3, 1⟩ true .offen = some .offen ∧
     sinngemaess ⟨2026, 3, 1⟩ false .ja = none := by decide
 example : errichtungspflicht ⟨2026, 3, 1⟩ true false = some true ∧ errichtungspflicht ⟨2026, 3, 1⟩ true true = some false ∧
@@ -211,5 +220,8 @@ example : errichtungspflicht ⟨2026, 3, 1⟩ true false = some true ∧ erricht
 example : obduktionsraumVorzusehen ⟨2026, 3, 1⟩ false = some true ∧ obduktionsraumVorzusehen ⟨2026, 3, 1⟩ true = some false := by
   decide
 example : verfahrenHalle ⟨2026, 3, 1⟩ true = none := by decide
+
+example : ausschlussVerboten ⟨2026, 3, 1⟩ false true true false false = none ∧
+    ausschlussVerboten ⟨2026, 3, 1⟩ true false true false false = none := by decide
 
 end AustrianLawLean.StmkLBG.Friedhof

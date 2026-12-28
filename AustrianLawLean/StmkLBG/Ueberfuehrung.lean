@@ -54,8 +54,13 @@ Das Gesetz gilt seit 17. September 2010 (§ 46). Jede Funktion sagt für Tage da
 ## Befunde
 
 * **Ein Metallsarg darf nicht in die Erde, in die Gruft schon (`metallsarg_erde_gruft`, ausgewiesen).**
-* **Eine Überführungsbewilligung ist zu erteilen, sobald keine sanitätspolizeilichen Bedenken bestehen und im Ausland die
-  internationalen Regeln gesichert sind (`bewilligung_gebunden`).**
+* **Ist der Totenbeschauschein beigelegt, ist die Überführungsbewilligung zu erteilen, wenn keine sanitätspolizeilichen
+  Bedenken bestehen und im Ausland die internationalen Regeln gesichert sind (`bewilligung_gebunden`).**
+
+## Rechtsprechung
+
+Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 28. Dezember 2026 bei VwGH und LVwG nach
+‚Leichenbestattungsgesetz‘ (ab 2014 zwei Treffer, beide LVwG Tirol; zur Norm Stmk keine).
 
 ## Nicht modelliert
 
@@ -96,12 +101,13 @@ inductive Zweck where
 
 /-- § 19 Abs 2 bis 4: Darf dieser Sarg verwendet werden? `dicht`: dichtschließend; `zerfallNichtBehindert`: behindert den
 Zerfall nicht; `gleichwertigVerrottbar` (nur für `anderesMaterial` in der Erde): gleichwertig und nachweislich zur Gänze
-verrottbar; `brennbarGleichwertig` (nur für anderes Material bei Feuerbestattung).
+verrottbar; `brennbarGleichwertig` (nur für anderes Material bei Feuerbestattung); `beigabenBrennbar` (nur
+Feuerbestattung): Sargeinlagen und Sargbeigaben erfüllen dieselbe Anforderung.
 @key 20000024/p19/abs2/satz1
 @key 20000024/p19/abs3
 @key 20000024/p19/abs4 -/
 def sargZulaessig (stichtag : Datum) (zweck : Zweck) (s : Sarg) (dicht zerfallNichtBehindert : Bool)
-    (gleichwertigVerrottbar brennbarGleichwertig : Wertung) : Option Wertung :=
+    (gleichwertigVerrottbar brennbarGleichwertig beigabenBrennbar : Wertung) : Option Wertung :=
   ab inKraft stichtag <|
     match zweck, s with
     | .beerdigung, .holz => Wertung.ofBool (dicht && zerfallNichtBehindert)
@@ -110,16 +116,17 @@ def sargZulaessig (stichtag : Datum) (zweck : Zweck) (s : Sarg) (dicht zerfallNi
     | .beerdigung, _ => .nein
     | .gruft, .metall | .gruft, .holzMetallausgelegt | .gruft, .holzMitMetallUebersarg => .ja
     | .gruft, _ => .nein
-    | .feuerbestattung, .holz => .ja
-    | .feuerbestattung, .anderesMaterial => brennbarGleichwertig
+    | .feuerbestattung, .holz => beigabenBrennbar
+    | .feuerbestattung, .anderesMaterial => Wertung.und brennbarGleichwertig beigabenBrennbar
     | .feuerbestattung, _ => .nein
 
-/-- § 19 Abs 2 Satz 2 und 3: Darf ohne Sarg beerdigt werden? Nur auf einem von der Friedhofsordnung freigegebenen Areal,
-und bis zum offenen Grab ist ein Sarg zu verwenden.
+/-- § 19 Abs 2 Satz 2 und 3: Darf ohne Sarg beerdigt werden? Nur auf einem Areal, das die Friedhofsordnung unter
+Festsetzung der hygienischen Voraussetzungen freigegeben hat, und bis zum offenen Grab ist ein Sarg zu verwenden.
+`hygieneErfuellt`: die festgesetzten Voraussetzungen sind eingehalten.
 @key 20000024/p19/abs2/satz2
 @key 20000024/p19/abs2/satz3 -/
-def ohneSargZulaessig (stichtag : Datum) (arealFreigegeben sargBisZumOffenenGrab : Bool) : Option Bool :=
-  ab inKraft stichtag (arealFreigegeben && sargBisZumOffenenGrab)
+def ohneSargZulaessig (stichtag : Datum) (arealFreigegeben hygieneErfuellt sargBisZumOffenenGrab : Bool) : Option Bool :=
+  ab inKraft stichtag (arealFreigegeben && hygieneErfuellt && sargBisZumOffenenGrab)
 
 /-! ## § 20: Thanatopraxie -/
 
@@ -189,10 +196,12 @@ def bewilligungUeberfuehrung (stichtag : Datum) (scheinBeigelegt ausland : Bool)
 def versargungsauflagen (stichtag : Datum) (verwesungsgefahrBeiLangemTransport umstaendeErfordern : Wertung) : Option Wertung :=
   ab inKraft stichtag (Wertung.oder verwesungsgefahrBeiLangemTransport umstaendeErfordern)
 
-/-- § 26 Abs 4: Muss das Bestattungsunternehmen die Maßnahmen des Abs 3 selbst verantworten?
+/-- § 26 Abs 4: Hat das Bestattungsunternehmen Maßnahmen im Sinne des Abs 3 eigenverantwortlich durchzuführen?
+`massnahmenNoetig`: Maßnahmen im Sinne des Abs 3 sind nötig.
 @key 20000024/p26/abs4 -/
-def unternehmenVerantwortet (stichtag : Datum) (bewilligungNachParagraph25Noetig : Bool) : Option Bool :=
-  ab inKraft stichtag (!bewilligungNachParagraph25Noetig)
+def unternehmenVerantwortet (stichtag : Datum) (bewilligungNachParagraph25Noetig : Bool) (massnahmenNoetig : Wertung) :
+    Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!bewilligungNachParagraph25Noetig)) massnahmenNoetig)
 
 /-- § 27: Darf die Überführung so durchgeführt werden? `geschlossenerSarg`; `durchBestattungsunternehmen`;
 `fahrzeugEntspricht`: den Anforderungen der Verordnung.
@@ -219,10 +228,12 @@ def ankunftErfuellt (stichtag : Datum) (a : Ankunft) : Option Bool :=
 
 /-- § 31: Ist die Enterdigung regelgerecht? Soll die Leiche überführt werden, muss die Bewilligung zur Überführung zugleich
 mit der zur Enterdigung erteilt sein (Satz 1) und bei der Enterdigung der den Auflagen entsprechende Sarg bereitstehen
-(Satz 2). Ohne geplante Überführung verlangt § 31 nichts.
+(Satz 2) und die Leiche bzw. die Leichenreste sofort darin aufgenommen werden. Ohne geplante Überführung verlangt § 31
+nichts.
 @key 20000024/p31 -/
-def enterdigungRegelgerecht (stichtag : Datum) (ueberfuehrungGeplant zugleichBewilligt sargBereit : Bool) : Option Bool :=
-  ab inKraft stichtag (!ueberfuehrungGeplant || (zugleichBewilligt && sargBereit))
+def enterdigungRegelgerecht (stichtag : Datum) (ueberfuehrungGeplant zugleichBewilligt sargBereit sofortAufgenommen : Bool) :
+    Option Bool :=
+  ab inKraft stichtag (!ueberfuehrungGeplant || (zugleichBewilligt && sargBereit && sofortAufgenommen))
 
 /-! ## Sätze -/
 
@@ -238,34 +249,38 @@ theorem bewilligung_gebunden (ausland : Bool) (w : Wertung) (h : ausland = false
 example : bewilligungUeberfuehrung ⟨2026, 3, 1⟩ true true .ja .ja = some .zuErteilen :=
   bewilligung_gebunden true .ja (Or.inr rfl)
 
-/-- **Satz:** Ein dichter Holzsarg geht in Erde und Feuer, nicht in die Gruft; ein Metallsarg nur in die Gruft. -/
+/-- **Satz:** Ein dichter Holzsarg geht in Erde und Feuer (Beigaben vorausgesetzt), nicht in die Gruft; ein Metallsarg geht in die
+Gruft, nicht ins Feuer. -/
 theorem sarg_erde_gruft_feuer :
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz true true .offen .offen = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holz true true .offen .offen = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .holz true true .offen .offen = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall true true .offen .offen = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .metall true true .offen .offen = some .nein := by decide
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz true true .offen .offen .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holz true true .offen .offen .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .holz true true .offen .offen .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall true true .offen .offen .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .metall true true .offen .offen .ja = some .nein := by decide
 
 /-- **Satz (ausgewiesen):** Der Metallsarg ist für die Erde ausgeschlossen, für die Gruft erlaubt. -/
 theorem metallsarg_erde_gruft :
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall false false .nein .nein = some .ja := by decide
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall false false .nein .nein .ja = some .ja := by decide
 
 /-! ## Beispiele -/
 
-example : sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz false true .ja .ja = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz true false .ja .ja = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .anderesMaterial true true .offen .ja = some .offen ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .anderesMaterial true true .ja .ja = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holzMetallausgelegt true true .ja .ja = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holzMetallausgelegt true true .ja .ja = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holzMitMetallUebersarg true true .ja .ja = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .gruft .anderesMaterial true true .ja .ja = some .nein ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .anderesMaterial true true .ja .ja = some .ja ∧
-    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .anderesMaterial true true .ja .nein = some .nein ∧
-    sargZulaessig ⟨2010, 9, 16⟩ .gruft .holz true true .ja .ja = none := by decide
-example : ohneSargZulaessig ⟨2026, 3, 1⟩ true true = some true ∧ ohneSargZulaessig ⟨2026, 3, 1⟩ false true = some false ∧
-    ohneSargZulaessig ⟨2026, 3, 1⟩ true false = some false := by decide
+example : sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz false true .ja .ja .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holz true false .ja .ja .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .anderesMaterial true true .offen .ja .ja = some .offen ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .anderesMaterial true true .ja .ja .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .holzMetallausgelegt true true .ja .ja .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holzMetallausgelegt true true .ja .ja .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .holzMitMetallUebersarg true true .ja .ja .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .anderesMaterial true true .ja .ja .ja = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .anderesMaterial true true .ja .ja .ja = some .ja ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .anderesMaterial true true .ja .nein .ja = some .nein ∧
+    sargZulaessig ⟨2010, 9, 16⟩ .gruft .holz true true .ja .ja .ja = none := by decide
+example : sargZulaessig ⟨2026, 3, 1⟩ .feuerbestattung .holz true true .ja .ja .nein = some .nein ∧
+    sargZulaessig ⟨2026, 3, 1⟩ .gruft .metall true true .ja .ja .nein = some .ja := by decide
+example : ohneSargZulaessig ⟨2026, 3, 1⟩ true true true = some true ∧ ohneSargZulaessig ⟨2026, 3, 1⟩ false true true = some false ∧
+    ohneSargZulaessig ⟨2026, 3, 1⟩ true false true = some false ∧ ohneSargZulaessig ⟨2026, 3, 1⟩ true true false = some false := by
+  decide
 example : thanatopraxieZulaessig ⟨2026, 3, 1⟩ .ja .ja = some .ja ∧ thanatopraxieZulaessig ⟨2026, 3, 1⟩ .ja .nein = some .nein ∧
     thanatopraxieZulaessig ⟨2026, 3, 1⟩ .nein .ja = some .nein := by decide
 example : thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ ⟨2036, 3, 1⟩ = some true ∧
@@ -287,8 +302,8 @@ example : bewilligungUeberfuehrung ⟨2026, 3, 1⟩ true false .nein .ja = some 
     bewilligungUeberfuehrung ⟨2026, 3, 1⟩ true true .ja .offen = some .offen := by decide
 example : versargungsauflagen ⟨2026, 3, 1⟩ .ja .nein = some .ja ∧ versargungsauflagen ⟨2026, 3, 1⟩ .nein .ja = some .ja ∧
     versargungsauflagen ⟨2026, 3, 1⟩ .nein .nein = some .nein := by decide
-example : unternehmenVerantwortet ⟨2026, 3, 1⟩ false = some true ∧ unternehmenVerantwortet ⟨2026, 3, 1⟩ true = some false := by
-  decide
+example : unternehmenVerantwortet ⟨2026, 3, 1⟩ false .ja = some .ja ∧ unternehmenVerantwortet ⟨2026, 3, 1⟩ true .ja = some .nein ∧
+    unternehmenVerantwortet ⟨2026, 3, 1⟩ false .nein = some .nein := by decide
 example : durchfuehrungZulaessig ⟨2026, 3, 1⟩ true true true = some true ∧
     durchfuehrungZulaessig ⟨2026, 3, 1⟩ false true true = some false ∧
     durchfuehrungZulaessig ⟨2026, 3, 1⟩ true false true = some false ∧
@@ -298,9 +313,10 @@ example : ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, true, true⟩ = some t
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, false, true, true⟩ = some false ∧
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, false, true⟩ = some false ∧
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, true, false⟩ = some false := by decide
-example : enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true true = some true ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true = some false ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false = some false ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ false false false = some true := by decide
+example : enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true true true = some true ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true true false = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ false false false false = some true := by decide
 
 end AustrianLawLean.StmkLBG.Ueberfuehrung
