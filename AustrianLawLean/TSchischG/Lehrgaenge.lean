@@ -50,8 +50,8 @@ für diese drei Lehrgänge mit `offen` (ältere Fassungen nicht modelliert); vor
 
 ## Rechtsprechung
 
-Nicht verlässlich gesucht: Die Abfragen zu §§ 17 und 34 (28. 12. 2026) liefen nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“; zu §§ 21,
-23 und 33 wurde nicht abgefragt. Kein Rechtssatz in diesem Modul.
+Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SchischulG Tir 1995‘ bei VwGH, VfGH, LVwG und Justiz: zu §§ 17, 19, 21, 23, 33, 34 und
+35 keine Treffer.
 
 ## Befunde
 

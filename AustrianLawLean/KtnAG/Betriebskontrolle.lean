@@ -32,10 +32,10 @@ Zitate (wörtlich):
 
 ## Rechtsprechung
 
-Abfragen im RIS am 28. Dezember 2026 (Rechtssätze und Entscheidungstexte; LVwG ab 1. Jänner 2014): LVwG ‚K-AG‘ 27 Treffer, VwGH ‚K-AG‘ 76
-Treffer, VfGH ‚K-AG‘ 2 und ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten; die Suchworte treffen auch Bauverfahren und andere Gesetze).
-Dazu ‚Aufzugsgesetz UND Kärnten‘ (LVwG, 14 Treffer, Bauverfahren). Eine Entscheidung zu den hier modellierten Paragraphen ist darunter
-nicht bekannt; die Trefferlisten sind nicht Text für Text gelesen.
+Abfragen im RIS am 28. Dezember 2026. Im Normfeld bei VwGH und LVwG unter ‚K-AG‘, ‚K-AG 2000‘, ‚AufzugsG Krnt‘ und ‚Aufzugsgesetz Krnt‘:
+0 Treffer; welche Schreibweise das RIS führt, ist damit nicht belegt. Mit Suchworten: LVwG ‚K-AG‘ 27 Treffer, keiner nennt im Normenfeld
+dieses Gesetz; VwGH ‚K-AG‘ 76 und VfGH ‚K-AG‘ 2 sowie ‚Aufzugsprüfer‘ 1 Treffer (nur Trefferlisten, nicht Text für Text gelesen). Eine
+Entscheidung zu den hier modellierten Paragraphen ist darunter nicht bekannt.
 
 ## Spannungen
 

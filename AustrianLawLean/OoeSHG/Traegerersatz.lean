@@ -60,8 +60,8 @@ das Jahr oder den Beginn der Hilfe und antworten vor dem ersten Tag der gerechne
   Oö. BMSG und zu Kosten der vollen Erziehung nach dem Oö. Jugendwohlfahrtsgesetz (§§ 41 bis 44 kraft Verweisung).
 * **VwGH 26. 2. 2002, 2001/11/0011** (ECLI:AT:VWGH:2002:2001110011.X01): Die Fristen des § 43 Abs 1 und des § 44 Abs 1 sind keine bloßen
   Ordnungsfristen. Sie bestätigt den Wortlaut, den `kostenErsatzfaehig` und `antrag44Rechtzeitig` rechnen.
-* Abfragen je Norm (§§ 41, 43, 44) beim VwGH und beim LVwG Oberösterreich, 28. Dezember 2026: beim VwGH nur die beiden Entscheidungen;
-  die LVwG-Suche zeigte keine Treffer (ob sie die Schreibweise der Norm erfasst, ist nicht geprüft).
+* Abfragen je Norm im Normfeld ‚SHG OÖ 1998‘ beim VwGH und LVwG, 28. Dezember 2026: zu §§ 41, 43 und 44 nur die beiden Entscheidungen
+  des VwGH, zu §§ 40 und 42 keine Treffer; beim LVwG keine Treffer.
 
 ## Befunde
 

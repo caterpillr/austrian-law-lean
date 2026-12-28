@@ -46,8 +46,8 @@ Kinderbetreuungspersonen ohne Beschränkung auf den Unterricht.
 
 ## Rechtsprechung
 
-Nicht verlässlich gesucht: Die Abfragen zu §§ 4, 6 und 7 (28. 12. 2026) liefen nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“; ihr
-Ergebnis (0 Treffer) sagt nichts. Kein Rechtssatz in diesem Modul.
+Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SchischulG Tir 1995‘ bei VwGH, VfGH, LVwG und Justiz: zu §§ 4, 6 und 7 keine
+Treffer.
 
 ## Befunde
 

@@ -37,8 +37,7 @@ unterscheiden sich in den Sätzen des Abs 3 nicht. Vor dem 1. Jänner 2012 antwo
 
 ## Rechtsprechung
 
-Nicht verlässlich gesucht: Die Abfrage zu § 34 (28. 12. 2026) lief nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“. Kein Rechtssatz in
-diesem Modul.
+Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SchischulG Tir 1995‘ bei VwGH, VfGH, LVwG und Justiz: zu § 34 keine Treffer.
 
 ## Befunde
 

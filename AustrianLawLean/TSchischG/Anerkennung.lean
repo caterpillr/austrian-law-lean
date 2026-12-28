@@ -37,8 +37,26 @@ ohne die Blaue Karte.
 
 ## Rechtsprechung
 
-Nicht verlässlich gesucht: Die Abfrage zu § 37 (28. 12. 2026) lief nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“. Kein Rechtssatz in
-diesem Modul.
+Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SchischulG Tir 1995‘ bei VwGH, VfGH, LVwG und Justiz: zu § 37 je eine Entscheidung bei LVwG und (unter
+‚Tir SchischulG 1995‘) VfGH, zu § 38 eine beim LVwG, zu § 58 keine.
+
+* **VfGH 27. 2. 2009, G160/08** (ECLI:AT:VFGH:2009:G160.2008): Die Beschränkung in § 37 Abs 4 in der Fassung LGBl. Nr. 89/2002 auf Prüfungen
+  nach Vorschriften einer Gebietskörperschaft wurde nicht aufgehoben.
+* **LVwG Tirol 14. 4. 2020, LVwG-2019/28/2321-5** (ECLI:AT:LVWGTI:2020:LVwG.2019.28.2321.5): siehe „Spannungen“.
+* **LVwG Tirol 26. 3. 2015, LVwG-2014/18/2209-8** (ECLI:AT:LVWGTI:2015:LVwG.2014.18.2209.8): erging zu § 38 in einer früheren Fassung
+  (Anerkennung nach der Richtlinie 2005/36/EG ohne Ergänzungsprüfung); für die heutige Fassung nicht verwendet.
+
+## Spannungen
+
+### Fehlender Anerkennungsbescheid bei einem Diplom, das der internationale Schilehrerverband anerkennt
+**Art:** Unionsrecht
+
+**Wortlaut:** § 37 Abs 2 und 4 TSchischG verlangen die Anerkennung „mit schriftlichem Bescheid“ (LTI40039195).
+
+**Rechtsprechung:** LVwG Tirol 14. 4. 2020, LVwG-2019/28/2321-5 (ein Erkenntnis, kein Rechtssatz eines Höchstgerichts), zu einer spanischen Schilehrerin:
+LVwG-2019/28/2321-5: »Der Anerkennungsbescheid nach § 37 Tiroler Schischulgesetz hat nur deklaratorische Wirkung.«
+
+**Modell:** Das Modul sagt nur, wann anzuerkennen ist, nicht, ob ohne Bescheid unterrichtet werden darf oder ob das strafbar ist.
 
 ## Befunde
 

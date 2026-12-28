@@ -39,8 +39,8 @@ Zitate (wörtlich):
 
 ## Rechtsprechung
 
-Zu §§ 60 und 64a bis 67 wurde nicht abgefragt; die Abfragen dieses Pakets betrafen die §§ 41, 43, 44 und 61 (siehe
-`OoeSHG.Traegerersatz`).
+Abfragen im RIS am 28. Dezember 2026 im Normfeld ‚SHG OÖ 1998‘ bei VwGH und LVwG zu §§ 60, 64a, 64b, 64e, 64f, 65 und 67: keine
+Treffer; die Wortsuche ‚Sozialhilfegesetz UND Pflegeeinrichtung UND Meldepflicht‘ ergab ebenfalls keine.
 
 ## Befunde
 
