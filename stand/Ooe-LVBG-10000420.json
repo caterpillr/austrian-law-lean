@@ -521,6 +521,169 @@
       "dateien": [
         "AustrianLawLean/OoeLVBG/Beendigung.lean"
       ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "LOO40021138",
+      "hash": "sha256:f1c1841d843e655c0713659d7d4b889dd3c3f0e41a78db8fa6ba701533dd33e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Zuteilung.lean"
+      ],
+      "historisch": [
+        "LOO12005926"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO12005929",
+      "hash": "sha256:54d753e5d10f7221c7bb129501e05132af68a8b1c45787995c51b14a3211a2fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40015966",
+      "hash": "sha256:85aea9a671e1d99412b7517a4fbaf6e8e034979e8d251a65c2051d870de815a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Nebenbeschaeftigung.lean"
+      ],
+      "historisch": [
+        "LOO40011649"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40022558",
+      "hash": "sha256:bceeeb1177af8e8009a09a520a1e1796a27190b16c03860c9c859f60f16a8bef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40025405",
+      "hash": "sha256:2450c719c23d357f34695abea5d79a8b3ecf022f85bc7a26d81df35ecf50060a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Jubilaeum.lean"
+      ],
+      "historisch": [
+        "LOO40022563"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "LOO40000928",
+      "hash": "sha256:06ce6b74bc6c9f31be76edf7ff736c172fdbf8537f6ba4d90930d9cd3e6c15a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "LOO40019075",
+      "hash": "sha256:e6be1c8fd720ea6ca08dfa7134d3263cfdbe84a028dd4161e9da4642ba37ebdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "LOO40000931",
+      "hash": "sha256:a234c96a54ffe3ae502691e6f7282fec3d111428f59e5f41d17fc9e2b64aa085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "LOO40000933",
+      "hash": "sha256:3308089de0d7b8c7f3cf016f10fbf66c87d164d7a77fdc09dfbef9e2459c823c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LOO40000916",
+      "hash": "sha256:023f49f307ff5bbfa8a3e6c3933f03c79efb842440f45e89cc58123cfe6c83c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Nebenbeschaeftigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LOO40010088",
+      "hash": "sha256:9fe89cb1fd0c6200ce81fb2aef53e456b88ebad01203dc4d9e222b34a7f4f39f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bezuege.lean"
+      ]
     }
   ],
   "judikatur": [
