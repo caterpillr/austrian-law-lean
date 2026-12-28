@@ -99,6 +99,7 @@ die Kinder- und Jugendhilfe trägt.
 * @nicht-modelliert 10008220/p2/abs8/satz2: Begriff des Mittelpunkts der Lebensinteressen: Eingabe `lebensmittelpunktInland`.
 * @nicht-modelliert 10008220/p2/abs10/satz1: Ausschluss der Person selbst; beim Eigenanspruch ist sie das Kind (Satz 2).
 * @nicht-modelliert 10008220/p2/abs10/satz3: Ausnahme bei erheblicher Behinderung, nicht modelliert.
+* § 5 Abs 3 (ständiger Aufenthalt im Ausland) fragt die Funktion hier nicht eigens ab.
 * @nicht-modelliert 10008220/p6/abs7: COVID-Verlängerung der Anspruchsdauer für Volljährige, nicht modelliert.
 * Die Volljährigen nach § 6 Abs 2 stehen in `FLAG.WaisenVolljaehrig`; die Funktion hier beantwortet nur Minderjährige
   (`volljaehrig` gibt `none`). Die COVID-Verlängerung nach Abs 7 ist nicht modelliert.
