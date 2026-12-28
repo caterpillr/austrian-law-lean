@@ -203,6 +203,8 @@ im Modell, keine Rechtsauskunft.
 - **Wer den Streit gegen die Sozialversicherung verliert, zahlt deren Kosten nicht.** Die Versicherung trägt ihre Kosten selbst, außer bei Mutwillen, Verschleppung oder Irreführung. Gerichtsgebühren fallen nicht an. Den eigenen Anwalt ersetzt das Gericht beim vollen Verlust nur nach Billigkeit.
 - **Für eine Belehrung, die ein Gesetz durch das Arbeits- und Sozialgericht verlangt, können Sie in Österreich zu jedem dieser Gerichte gehen.** Wo Sie wohnen, ist egal. Gerichtsgebühren zahlen Sie dafür nicht (§ 92 ASGG).
 - **Bejaht das erste Urteil im Kündigungsstreit den Fortbestand und spricht es Gehalt zu, muss der Arbeitgeber trotz Berufung zahlen.** Wird das Urteil später geändert, ist das Geld mit Zinsen zurückzuzahlen. Für die Kündigungsentschädigung gilt das nicht.
+- **Unbezahlter Urlaub bis zu einem Monat kostet die Versicherung in Österreich nicht.** Die Pflichtversicherung läuft weiter, wenn das Beschäftigungsverhältnis nicht früher endet und der Urlaub höchstens einen Monat dauert, außer er dient einer Familienzeit. Für längere Urlaube gilt diese Regel nicht (§ 11 Abs 3 lit a ASVG); ob dann wenigstens der erste Monat zählt, sagt der Wortlaut nicht eindeutig.
+- **In Österreich können Sie versichert sein, obwohl niemand Sie angemeldet hat.** Die Pflichtversicherung als Dienstnehmer beginnt mit dem ersten Arbeitstag, unabhängig von der Meldung (§ 10 Abs 1 ASVG).
 
 ## 3. Wohnen und Bauen
 
