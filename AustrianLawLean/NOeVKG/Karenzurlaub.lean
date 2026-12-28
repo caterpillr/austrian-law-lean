@@ -311,12 +311,13 @@ def meldefristFruehesterBeginn (geburt : Datum) : Datum := geburt.plusTage (8 * 
 
 example : meldefristFruehesterBeginn ⟨2027, 3, 1⟩ = ⟨2027, 4, 26⟩ := by decide +kernel
 
-/-- Das Ende der Achtwochenfrist nach der Verschiebung; die Regel `r` (Rahmen) ist eine Eingabe. -/
-def meldefristEnde (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt : Datum) : Fristende.Ende :=
-  r.ende k (meldefristFruehesterBeginn geburt).toTag
+/-- Das Ende der Achtwochenfrist nach der Verschiebung; die Regel `r` (Rahmen) ist eine Eingabe. Vor 2000 `none` (die
+Tageszählung beginnt 2000). -/
+def meldefristEnde (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt : Datum) : Option Fristende.Ende :=
+  if geburt.jahr < 2000 then none else some (r.ende k (meldefristFruehesterBeginn geburt).toTag)
 
 /-- Geburt am 6. März 2027: Der 56. Tag ist Samstag, der 1. Mai; letzter Tag ist Montag, der 3. Mai. -/
-example : meldefristEnde .art5 Fristende.kalender2026 ⟨2027, 3, 6⟩ = .am (Datum.toTag ⟨2027, 5, 3⟩) := by
+example : meldefristEnde .art5 Fristende.kalender2026 ⟨2027, 3, 6⟩ = some (.am (Datum.toTag ⟨2027, 5, 3⟩)) := by
   decide +kernel
 
 /-- § 5 Abs 1 letzter Satz: Bei versäumter Frist „kann“ der Karenzurlaub gewährt werden, „sofern nicht zwingende dienstliche Gründe

@@ -118,11 +118,14 @@ open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 /-- § 190 mit § 33 Abs 2 AVG (Fassung BGBl. I Nr. 10/2004): Fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder den Karfreitag, ist der nächste Werktag der letzte Tag;
 der 24. Dezember zählt nicht dazu. Diese freien Tage sind dieselben wie in § 126 Abs 2 ZPO, daher die Regel `zpo126`. -/
 def fristende (rechnerisch : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.Grundlagen.Datum :=
-  AustrianLawLean.Grundlagen.Datum.ofTag (Regel.zpo126.verschiebe (argKalender .offen) true rechnerisch.toTag)
+  if rechnerisch.jahr < 2000 then rechnerisch  -- die Tageszählung beginnt 2000; `binnen` gibt davor `offen`
+  else AustrianLawLean.Grundlagen.Datum.ofTag (Regel.zpo126.verschiebe (argKalender .offen) true rechnerisch.toTag)
 
-/-- Rechtzeitig ist eine Handlung am Tag `tag` zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. -/
+/-- Rechtzeitig ist eine Handlung am Tag `tag` zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. Für
+Ereignisse vor 2000 rechnet das Modell nicht (`offen`). -/
 def binnen (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
+  if ab.jahr < 2000 then .offen
+  else Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
     AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
 
 /-- § 14 Abs 3: ein Volksbegehren liegt vor bei mindestens 17.000 Stimmberechtigten (Unterstützer sind Eingabe). -/
