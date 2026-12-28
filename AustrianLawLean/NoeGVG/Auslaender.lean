@@ -48,7 +48,6 @@ Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 * §§ 16 (Verordnung über gleichgestellte Staaten), 20 (Zuständigkeit), 22 bis 24 (Verfahren: `NoeGVG.Verfahren`).
 * § 18 Abs 2 (Umgehungshandlungen) ist nur Verbot ohne eigene Rechtsfolge.
 * @nicht-modelliert p3/t1: Einleitungssatz.
-* @nicht-modelliert p3/z1: land- und forstwirtschaftliches Grundstück, für die anderen Abschnitte.
 * @nicht-modelliert p3/z2: Landwirt, für die anderen Abschnitte.
 * @nicht-modelliert p3/z3: Betrieb, für die anderen Abschnitte.
 * @nicht-modelliert p3/z4: Interessent, für das Interessentenverfahren.
