@@ -482,6 +482,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Sozialberufe in Spitälern und Heimen [§ 124 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053091/LTI40053091.html)). Das
   Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt; sonst gibt es die Erstattung erst ab
   dem Monat nach dem Ansuchen (bei einem Ansuchen am Monatsersten ab diesem Tag) ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+* **Sanitäterin oder Sanitäter:** Auch ehrenamtlich müssen Sie alle zwei Jahre Ihre Fortbildungen machen und Ihre Kenntnisse in der
+  Wiederbelebung samt Defibrillation von einer Ärztin oder einem Arzt überprüfen lassen (Rezertifizierung). Beides können Sie noch bis zum
+  Ablauf des zwölften Kalendermonats nach dem Stichtag nachholen. Sonst ruht Ihre Berechtigung. Wie weit die Nachfrist genau reicht, ist
+  nicht eindeutig; erledigen Sie es deshalb früh ([§ 14](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221519/NOR40221519.html), [§ 15](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027456/NOR40027456.html), [§ 26](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221520/NOR40221520.html), [§ 51 SanG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027492/NOR40027492.html), [Modell](AustrianLawLean/SanG/Berufsberechtigung.lean)).
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
@@ -585,7 +589,12 @@ können Sie bis Mittwoch, 10. März 2027, verlangen; am 11. März ist es zu spä
   ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
 * **Grabstein nach dem Ende des Grabrechts:** In Niederösterreich entfernen Sie ihn binnen vier Monaten ab der Kundmachung der Gemeinde, sonst
   gehört er der Gemeinde. In Vorarlberg haben Sie drei Monate ab dem Erlöschen, danach entfernt die Gemeinde ihn auf Ihre Kosten; das gilt nicht
-  für Grabsteine, die die Gemeinde beigestellt hat ([§ 29 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 40 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005436/LVB40005436.html), [Modell](AustrianLawLean/NOeBestG/Grabstellen.lean), [Modell](AustrianLawLean/VbgBestG/Grab.lean)).
+  für Grabsteine, die die Gemeinde beigestellt hat ([§ 29 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 40 Vorarlberger Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40005436/LVB40005436.html), [Modell](AustrianLawLean/NOeBestG/Grabstellen.lean), [Modell](AustrianLawLean/VbgBestG/Grab.lean)). In Salzburg haben Sie sechs Monate
+  ab dem Ende des Grabrechts: In dieser Zeit lassen Sie Urnen und Leichenreste anderswo beisetzen, sonst können sie in ein Gemeinschaftsgrab
+  kommen. In derselben Zeit räumen Sie Grabstein und anderes Zubehör ab, soweit das ohne Schaden an der Grabstelle geht, oder übergeben es
+  nachweislich an den neuen Berechtigten. Sonst kann die Gemeinde es auf Ihre Kosten entfernen und lagern; holen Sie es trotz schriftlicher
+  Aufforderung nicht ab, gehört es nach drei Jahren Lagerung der Gemeinde. Bei Schließung oder Auflassung des Friedhofs gilt anderes
+  ([§ 33 Salzburger Leichen- und Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12005894/LSB12005894.html), [Modell](AustrianLawLean/SbgLBG/Grab.lean)).
 * **Grab verlängern in Niederösterreich:** Die Gemeinde verständigt Sie mindestens sechs Monate vor dem Ablauf. Die Gebühr für die Verlängerung
   zahlen Sie bis zum Ende der laufenden Zeit, sonst erlischt Ihr Recht am Grab ([§ 29](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40014742/LNO40014742.html), [§ 38 NÖ Bestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40046261/LNO40046261.html), [Modell](AustrianLawLean/NOeBestG/Gebuehren.lean)).
 * **Friedhofsgebühr in Vorarlberg:** Sie ist einen Monat nach der Zustellung des Bescheides zu zahlen. Kommt er am Montag, 1. März 2027, ist das
