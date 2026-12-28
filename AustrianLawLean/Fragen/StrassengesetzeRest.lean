@@ -25,7 +25,7 @@ theorem frage_bgld_wahlplakat :
     BgldStrG.Benuetzung.zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨2026, 5, 1⟩ = some .ausgenommen := by
   decide +kernel
 
-/-- **Frage:** Sie bilden im Burgenland eine Interessentengemeinschaft für einen Güterweg und haben sie am 2. März 2026 der Gemeinde angezeigt. Die Gemeinde schweigt. Gilt die Gemeinschaft am 15. April 2026 als genehmigt?
+/-- **Frage:** Sie bilden im Burgenland eine Interessentengemeinschaft für einen Güterweg und haben sie am 2. März 2026 unter Vorlage der Satzung der Gemeinde angezeigt. Die Gemeinde schweigt. Gilt die Gemeinschaft am 15. April 2026 als genehmigt?
 **Antwort:** Ja, die Bildung gilt als genehmigt, wenn die Gemeinde nicht binnen vier Wochen ab Einlangen untersagt. -/
 theorem frage_bgld_gueterweg :
     BgldStrG.Gueterweg.genehmigt Grundlagen.Fristende.Regel.zivilrecht Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ none none

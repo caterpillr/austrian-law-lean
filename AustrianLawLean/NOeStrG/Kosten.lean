@@ -41,8 +41,10 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 
 
 ## Nicht modelliert
 
-* § 15 Abs 4 bei `grunderwerb`: Für die in Abs 4 genannten Teile an den übertragenen Straßen trägt die Gemeinde die Baukosten; ihren Grunderwerb
-  rechnet das Modell nicht.
+* § 15 Abs 4 bei `grunderwerb`: Für die in Abs 4 genannten Teile an den übertragenen Straßen sagt das Modell beim Grunderwerb `none`, weil die
+  Ausnahmen der Z 1 und 2 nicht geprüft werden.
+* § 15 Abs 4 Z 5 Grundregel: Im Ortsbereich trägt die Gemeinde an den übertragenen Straßen Bau- und Erhaltungskosten der Über- und Unterführungen
+  für Fußgänger und Radfahrer; keine Funktion rechnet das.
 * @nicht-modelliert 20000791/p15/abs3: Mehrkosten und Winterdienst der Gemeinde im Ortsbereich (Einzelfallzuordnung, dazu Schneeabfuhr)
 * § 15 Abs 4 Z 1 bis 4: Kostenteile an den 2002 übertragenen Straßen; der Klammersatz zu Gehsteigen auf Kunstbauten ‚bis zu einer Breite von je 1,50 m‘ ist sprachlich nicht eindeutig
 * @nicht-modelliert 20000791/p16/abs3: Maßstab der Höhe (Art und Umfang, höhere Kosten), ohne Satz
@@ -51,7 +53,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 
 * @nicht-modelliert 20000791/p17/abs6: Neufestsetzung bei wesentlicher Änderung nach Verhandlung
 -/
 
--- Modultabelle: §§ 15 bis 17 NÖ Straßengesetz 1999 (Grunderwerb in Ortsbereichen, Mehrkosten durch Unternehmen, Beitragsgemeinschaft) | `ortsbereich_grunderwerb_gdw`, `gleichstand_waehlt_nicht`
+-- Modultabelle: §§ 15 bis 17 NÖ Straßengesetz 1999 (Grunderwerb in Ortsbereichen, Mehrkosten durch Unternehmen, Beitragsgemeinschaft) | `bestand_braucht_steigerung`, `gleichstand_waehlt_nicht`
 
 namespace AustrianLawLean.NOeStrG.Kosten
 
@@ -80,15 +82,18 @@ def allgemeineBaulast (sonderbestimmung vereinbarungOderDrittertitel : Bool) : T
   if sonderbestimmung || vereinbarungOderDrittertitel then .andereRegelung else .strassenerhalter
 
 /-- **§ 15 Abs 2 Satz 1 und 2**: Wer den Grunderwerb zahlt, wenn eine Landesstraße im Ortsbereich oder als Umfahrung errichtet wird. Für die
-    nach dem Bundesstraßen-Übertragungsgesetz 2002 übertragenen Straßen gilt Satz 1 nicht.
+    nach dem Bundesstraßen-Übertragungsgesetz 2002 übertragenen Straßen gilt Satz 1 nicht. `teilNachAbs4`: Der Grund wird für einen in Abs 4
+    genannten Teil (etwa Gehsteig, Parkplatz, Abstellstreifen) gebraucht; bei übertragenen Straßen trägt dann im Ortsbereich die Gemeinde die
+    Baukosten samt Grunderwerb (Abs 1), mit Ausnahmen in Z 1 und 2, die das Modell nicht prüft: `none`.
     @key 20000791/p15/abs2/satz1
     @key 20000791/p15/abs2/satz2 -/
-def grunderwerb (imOrtsbereichOderUmfahrung uebertragen2002 : Bool) : Traeger :=
-  if imOrtsbereichOderUmfahrung && !uebertragen2002 then .gemeinde else .strassenerhalter
+def grunderwerb (imOrtsbereichOderUmfahrung uebertragen2002 teilNachAbs4 : Bool) : Option Traeger :=
+  if uebertragen2002 && teilNachAbs4 then none
+  else some (if imOrtsbereichOderUmfahrung && !uebertragen2002 then .gemeinde else .strassenerhalter)
 
 /-- **Die Gemeinde zahlt den Grund genau bei Ortsbereich oder Umfahrung ohne Übertragung 2002.** -/
-theorem ortsbereich_grunderwerb_gdw (a b : Bool) : grunderwerb a b = .gemeinde ↔ a = true ∧ b = false := by
-  cases a <;> cases b <;> decide
+theorem ortsbereich_grunderwerb_gdw (a b c : Bool) : grunderwerb a b c = some .gemeinde ↔ a = true ∧ b = false := by
+  cases a <;> cases b <;> cases c <;> decide
 
 /-- **§ 15 Abs 4 Z 5**: höchster freiwilliger Beitrag des Landes zum Bau einer Über- oder Unterführung für Fußgänger und Radfahrer im Ortsbereich
     in Cent, abgerundet. Abs 4 gilt nur für die 2002 übertragenen Straßen; sonst `none`.
@@ -108,10 +113,11 @@ theorem beitrag_hoechstens_haelfte (u : Bool) (k b : Nat) (h : landesbeitragHoec
 
 example : allgemeineBaulast false false = .strassenerhalter ∧ allgemeineBaulast false true = .andereRegelung
     ∧ allgemeineBaulast true false = .andereRegelung
-    ∧ grunderwerb true false = .gemeinde ∧ grunderwerb true true = .strassenerhalter ∧ grunderwerb false false = .strassenerhalter
+    ∧ grunderwerb true false false = some .gemeinde ∧ grunderwerb true true false = some .strassenerhalter
+    ∧ grunderwerb true true true = none ∧ grunderwerb false false false = some .strassenerhalter
     ∧ landesbeitragHoechstensCent true 3000001 = some 1500000 ∧ landesbeitragHoechstensCent false 3000001 = none
     ∧ wiederherstellungTraeger true = some .land ∧ wiederherstellungTraeger false = none := by decide
-example : grunderwerb true false = .gemeinde := (ortsbereich_grunderwerb_gdw _ _).2 ⟨rfl, rfl⟩
+example : grunderwerb true false false = some .gemeinde := (ortsbereich_grunderwerb_gdw _ _ _).2 ⟨rfl, rfl⟩
 example : 2 * 3 ≤ 7 := beitrag_hoechstens_haelfte true 7 3 (by decide)
 
 /-! ## § 16: Mehrkosten durch Unternehmen -/
@@ -180,7 +186,8 @@ theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt i
   simp [amStichtag, h]
 
 /-- **§ 15 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
-def grunderwerbAm (stichtag : Datum) (imOrtsbereichOderUmfahrung uebertragen2002 : Bool) : Option (Traeger) := amStichtag stichtag (grunderwerb imOrtsbereichOderUmfahrung uebertragen2002)
+def grunderwerbAm (stichtag : Datum) (imOrtsbereichOderUmfahrung uebertragen2002 teilNachAbs4 : Bool) : Option (Traeger) :=
+  (amStichtag stichtag (grunderwerb imOrtsbereichOderUmfahrung uebertragen2002 teilNachAbs4)).join
 
 /-- **§ 15 Abs 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def allgemeineBaulastAm (stichtag : Datum) (sonderbestimmung vereinbarungOderDrittertitel : Bool) : Option (Traeger) :=
@@ -196,7 +203,7 @@ def unternehmenTraegtMehrkostenAm (stichtag : Datum) (durchDasUnternehmen : Wert
 /-- **§ 17 Abs 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def darfGebildetWerdenAm (stichtag : Datum) (oeffentlich : Bool) (ueberwiegendBestimmbar : Wertung) (entsprichtAllenBewohnern : Bool) : Option (Wertung) := amStichtag stichtag (darfGebildetWerden oeffentlich ueberwiegendBestimmbar entsprichtAllenBewohnern)
 
-example : grunderwerbAm ⟨2015, 6, 8⟩ true false = none ∧ grunderwerbAm ⟨2015, 6, 9⟩ true false = some (Traeger.gemeinde) := by decide
+example : grunderwerbAm ⟨2015, 6, 8⟩ true false false = none ∧ grunderwerbAm ⟨2015, 6, 9⟩ true false false = some (Traeger.gemeinde) := by decide
 example : allgemeineBaulastAm ⟨2015, 6, 8⟩ false false = none ∧ allgemeineBaulastAm ⟨2015, 6, 9⟩ false false = some (Traeger.strassenerhalter) := by decide
 example : landesbeitragAm ⟨2015, 6, 8⟩ true 10 = none ∧ landesbeitragAm ⟨2015, 6, 9⟩ true 10 = some (5) := by decide
 example : unternehmenTraegtMehrkostenAm ⟨2015, 6, 8⟩ .ja (.bauOderAusbau .ja) = none ∧ unternehmenTraegtMehrkostenAm ⟨2015, 6, 9⟩ .ja (.bauOderAusbau .ja) = some (Wertung.ja) := by decide

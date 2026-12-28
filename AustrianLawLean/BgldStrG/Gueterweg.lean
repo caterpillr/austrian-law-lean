@@ -59,7 +59,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p23/abs1: Umbildung bei geänderten Umständen
 -/
 
--- Modultabelle: §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `beschluss_braucht_drittel`, `aufgeloest_gdw`
+-- Modultabelle: §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `genehmigt_nach_fristablauf`, `beschluss_braucht_drittel`
 
 namespace AustrianLawLean.BgldStrG.Gueterweg
 
@@ -98,8 +98,8 @@ def fristEnde (r : Regel) (k : Fristkalender) (einlangen : Datum) : Ende :=
 
 /-- **§ 19 Abs 4** (ebenso die Satzungsänderung nach § 21 Abs 2 Satz 3): Gilt die Bildung am Stichtag als genehmigt? Nach einer rechtzeitigen
     Untersagung nie; nach ausdrücklicher Genehmigung (§ 19 Abs 3, Tag `genehmigtAm`) `ja`; sonst `ja` nach Ablauf der vier Wochen, vorher `nein`,
-    dazwischen `offen`. `untersagtAm` ist der Tag, an dem die
-    Untersagung erging. Eine Untersagung nach Fristablauf hindert die Fiktion nicht. `none` für ein Einlangen vor dem 1. 10. 2005.
+    dazwischen `offen`. Vorausgesetzt ist eine Anzeige unter Vorlage der Satzung. `untersagtAm` ist
+    der Tag, an dem die Untersagung zugestellt wurde (erst damit wirkt sie). Eine Untersagung nach Fristablauf hindert die Fiktion nicht. `none` für ein Einlangen vor dem 1. 10. 2005.
     @key 20000352/p19/abs4
     @key 20000352/p21/abs2/satz3 -/
 def genehmigt (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (untersagtAm genehmigtAm : Option Datum) : Option Wertung :=
@@ -192,16 +192,20 @@ example : ersteVersammlungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlage
     ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = ja ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = offen
     ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 5, 31⟩ = nein := by decide +kernel
 
-/-- **§ 23 Abs 2**: Gilt die Gemeinschaft als aufgelöst? Herstellung abgeschlossen, Erfüllung aller Verpflichtungen bei der Kollaudierung
-    festgestellt und Weg zum Güterweg erklärt.
+/-- **§ 23 Abs 2**: Greift die Auflösungsfiktion? `some true`: Herstellung abgeschlossen, Erfüllung aller Verpflichtungen bei der Kollaudierung
+    festgestellt und Weg zum Güterweg erklärt. Sonst `none`: Der Satz sagt nur, wann die Gemeinschaft als aufgelöst gilt.
     @key 20000352/p23/abs2 -/
-def aufgeloest (abgeschlossen erfuelltFestgestellt gueterwegErklaert : Bool) : Bool :=
-  abgeschlossen && erfuelltFestgestellt && gueterwegErklaert
+def aufgeloest (abgeschlossen erfuelltFestgestellt gueterwegErklaert : Bool) : Option Bool :=
+  if abgeschlossen && erfuelltFestgestellt && gueterwegErklaert then some true else none
 
-/-- **Die Gemeinschaft ist genau dann aufgelöst, wenn alle drei Voraussetzungen vorliegen.** -/
-theorem aufgeloest_gdw (a b c : Bool) : aufgeloest a b c = true ↔ a = true ∧ b = true ∧ c = true := by
+/-- **Die Fiktion greift genau dann, wenn alle drei Voraussetzungen vorliegen** (entfaltet die Definition). -/
+theorem aufgeloest_gdw (a b c : Bool) : aufgeloest a b c = some true ↔ a = true ∧ b = true ∧ c = true := by
   cases a <;> cases b <;> cases c <;> decide
 
-example : aufgeloest true true true = true ∧ aufgeloest true true false = false ∧ aufgeloest true false true = false := by decide
+example : aufgeloest true true true = some true ∧ aufgeloest true true false = none ∧ aufgeloest true false true = none := by decide
+
+/-- Enthaltungen zählen nicht (Lesart): 40 Ja, 30 Nein und 30 von 100 Anteilen Enthaltung ist eine einfache Mehrheit der abgegebenen Stimmen,
+    obwohl 40 nicht die Hälfte aller Anteile ist. -/
+example : beschlossen ⟨40, 30, 6, 3⟩ = some true := by decide
 
 end AustrianLawLean.BgldStrG.Gueterweg

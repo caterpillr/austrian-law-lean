@@ -38,6 +38,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000068/p20/abs3/satz1: Pflicht, auf Verlangen bereits vor der endgültigen Vorschreibung Sicherheit oder Vorschuss zu leisten; nur die Folge (Satz 2) ist gerechnet
 * @nicht-modelliert 20000068/p18/abs2: Abschlagszahlungen und Sicherstellung auf Verlangen, ohne Maß
 * @nicht-modelliert 20000068/p19/abs3: Ersatz schuldhaft verursachter Schäden nach allgemeinem Schadenersatzrecht
 * @nicht-modelliert 20000068/p23/abs2: Fortbestand alter Verpflichtungen bei Umreihung, außer bei abweichender Anordnung oder Vereinbarung

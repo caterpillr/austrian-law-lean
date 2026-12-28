@@ -34,6 +34,11 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 * **§ 33 Abs 3:** Was gilt, wenn ein Miteigentümer gar nicht abstimmt, sagt das Gesetz nicht; `stimmen` enthält nur abgegebene Stimmen.
 * **§ 32 Abs 3 und 5:** Wer als Interessent in Betracht kommt, ist eine Vorfrage; das Modell nimmt die Zahlen.
 
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze): VwGH und Justiz zu ‚LStG Slbg 1972‘ §§ 32 und 33: 0 Treffer. § 34 wurde nicht abgefragt. Das Modell
+folgt dem Wortlaut.
+
 ## Nicht modelliert
 
 * § 32 Abs 2: Voraussetzungen der Genehmigung einer Vereinbarung (Verkehrsbedeutung, Grundverträge, Satzung); Prüfung durch die Behörde

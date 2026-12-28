@@ -17,7 +17,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 § 18 gilt in dieser Fassung seit 1. 1. 2015, § 5 seit 9. 6. 2015; die Funktionen mit Stichtag beginnen einheitlich am 9. 6. 2015. Die Vorfassung des § 5 (`LNO40007530`, gelesen zum 1. 5. 2015) hat in Abs 3
-dieselben drei Voraussetzungen. § 26 Abs 1 lässt Bescheide aus der Zeit vor dem Gesetz bestehen.
+dieselben drei Voraussetzungen. § 26 Abs 1 lässt Bescheide aus der Zeit vor dem Gesetz bestehen; Bewilligungen nach § 5 Abs 2 und 3 des früheren NÖ Landesstraßengesetzes
+sind nach der bisherigen Rechtslage zu behandeln. Für so bewilligte Benützungen sagt das Modell nichts (das alte Recht ist nicht gelesen).
 
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
 modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.

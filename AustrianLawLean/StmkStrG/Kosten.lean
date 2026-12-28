@@ -44,17 +44,19 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p28/abs3/satz1: Übertragung der Erhaltung an die Gemeinde (‚kann‘) gegen Widerruf; die Vergütung im Einheitsausmaß hat keinen Satz im Gesetz
+* @nicht-modelliert 20000068/p28/abs3: Übertragung der Erhaltung an die Gemeinde (‚kann‘) gegen Widerruf; die Vergütung im Einheitsausmaß hat keinen Satz im Gesetz
 * @nicht-modelliert 20000068/p30/abs2: Beteiligung der Gemeinden nur durch Vereinbarung
 * @nicht-modelliert 20000068/p31/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
 * @nicht-modelliert 20000068/p31/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
-* @nicht-modelliert 20000068/p33/abs2/satz3: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung
-* @nicht-modelliert 20000068/p28/abs1/satz1: Erhaltung der Durchzugsstrecken durch das Land, Verweis auf die allgemeine Regel
+* @nicht-modelliert 20000068/p33/abs2/satz4-5: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung; Anmerkung zur Fassung
+* @nicht-modelliert 20000068/p28/abs1/satz1: Deckel in geschlossenen Ortschaften: Die Straßenverwaltung bestreitet nur den Betrag, der auf gleich
+  lange Strecken im Freien entfällt; offene Rechenregel
 * @nicht-modelliert 20000068/p28/abs2/satz1: jährliche Festsetzung des Kostenbetrags nach dem Aufwand, ohne Maß
-* @nicht-modelliert 20000068/p28/abs4/satz2: Entscheidung über Einwendungen, Verfahren
+* @nicht-modelliert 20000068/p28/abs4/satz2-3: Entscheidung über Einwendungen durch die Landesregierung; Anmerkung zur Fassung
 * @nicht-modelliert 20000068/p32/abs1: Zuständigkeit für die Erhaltung der Landesstraßen
-* @nicht-modelliert 20000068/p32/abs3: Verfahren bei Auflassung oder Umlegung
-* @nicht-modelliert 20000068/p33/abs1: Begriff der Eisenbahn-Zufahrtstraße
+* @nicht-modelliert 20000068/p32/abs3: Instandhaltung durch eigene Organe oder Übertragung an Gemeinden gegen Vergütung; vergütet wird nur, wenn
+  sich die Landesregierung von der ordnungsmäßigen Instandhaltung überzeugt hat (nicht gerechnet)
+* @nicht-modelliert 20000068/p33/abs1: Beschluss der Landesregierung über Herstellung, Umwandlung und Auflassung nach örtlicher Verhandlung
 * @nicht-modelliert 20000068/p36/abs1: Besorgung der Erhaltung durch das Land, Zuständigkeit
 * §§ 34 und 35 (Ausführung, Vorschüsse), §§ 37 und 38 (Zufahrtstraßen und Konkurrenzstraßen).
 -/
@@ -71,7 +73,8 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 /-! ## § 28: Durchzugsstrecken in Ortschaften -/
 
 /-- **§ 28 Abs 1 Satz 2**: Muss die Gemeinde für die Mehrkosten einer besonderen Ausführung oder der Reinigung aufkommen? Nur wenn sie in den
-    besonderen Bedürfnissen der Ortsbewohner begründet **und** im unverbauten Gebiet entbehrlich wären.
+    besonderen Bedürfnissen der Ortsbewohner begründet **und** im unverbauten Gebiet entbehrlich wären. Vorausgesetzt ist eine Strecke einer
+    Landes- oder Konkurrenzstraße in einer geschlossenen Ortschaft (Abs 1 Satz 1).
     @key 20000068/p28/abs1/satz2 -/
 def gemeindeTraegtMehrkosten (beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich : Wertung) : Wertung :=
   Wertung.und beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich
@@ -137,9 +140,9 @@ inductive Aufgabe where
   | uebernahmeInstandsetzung
   deriving DecidableEq, Repr
 
-/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe im Grundsatz trägt. Beim Bau bleiben die Mehrkosten der Gemeinde in Ortschaften
-    (§ 28 Abs 1, `gemeindeTraegtMehrkosten`) und eine vereinbarte Beteiligung (§ 30 Abs 2) unberührt, nach der Übernahme ins Landesstraßennetz
-    auch § 31 Abs 3.
+/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe im Grundsatz trägt. Bei Bau und Erhaltung bleiben in Ortschaften § 28 Abs 1
+    (`gemeindeTraegtMehrkosten`) und beim Bau eine vereinbarte Beteiligung (§ 30 Abs 2) unberührt; § 31 Abs 3 lässt das Land Kosten nach Abs 2
+    und § 28 übernehmen.
     @key 20000068/p29
     @key 20000068/p30/abs1
     @key 20000068/p31/abs2
@@ -167,7 +170,8 @@ structure Drittel where
 /-- **§ 33 Abs 2**: die Herstellungs- oder Umwandlungskosten. `nurGemeinden` (Wertung) gilt, wenn die Straße nur einer oder mehreren Gemeinden
     zugute kommt oder der Bahnhof nur ihnen dienen soll (Satz 2 und 3 des Abs); offen ergibt `none`.
     @key 20000068/p33/abs2/satz1
-    @key 20000068/p33/abs2/satz2 -/
+    @key 20000068/p33/abs2/satz2
+    @key 20000068/p33/abs2/satz3 -/
 def herstellung (nurGemeinden : Wertung) : Option Drittel :=
   match nurGemeinden with
   | .ja => some ⟨1, 1, 1⟩

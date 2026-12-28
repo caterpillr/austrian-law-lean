@@ -24,7 +24,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-§ 12 wird in der Fassung ab 23. 5. 2025 modelliert (LGBl. Nr. 34/2025 ließ Abs 3 entfallen): `ortsgebietBaukosten` und `ortsgebietErhaltung`
+§ 12 wird in der Fassung ab 23. 5. 2025 modelliert (LGBl. Nr. 34/2025 änderte Abs 2 und ließ Abs 3 entfallen): `ortsgebietBaukosten` und `ortsgebietErhaltung`
 sagen für frühere Tage `none`. Die §§ 7, 10, 11, 13 und 14 gelten in der modellierten Fassung seit 1. 10. 2005 (§ 7 siehe unten).
 § 7 gilt in dieser Fassung seit 23. 5. 2025; die Vorfassung (`LBG40007623`, gelesen zum 1. 1. 2025) hat in Abs 5 und 6
 denselben Wortlaut.
@@ -36,7 +36,9 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 
 * **§ 12 Abs 2 lit b und § 42 Abs 2:** Der Oberbau der Anlagen des Abs 1 lit f fällt der Gemeinde nur für nach dem 1. 10. 2005 fertiggestellte
   Bestandteile zu. Gelesen wird ‚nach dem Inkrafttreten‘ als ab dem 2. 10. 2005; der 1. 10. 2005 selbst bleibt `none`. Für ältere Bestandteile
-  sagt das Modell nicht, wer zahlt (`nichtGeregelt`).
+  trifft die Gemeinde die Pflicht nicht, es zahlt das Land (§ 11 Abs 1).
+* **§ 11 Abs 1:** Wo § 12 Abs 2 die Gemeinde nicht verpflichtet (ohne Einvernehmen, alter Oberbau) und § 11 Abs 2 nicht greift, bleibt es bei den
+  Landesmitteln.
 * **§ 12 Abs 2 letzter Satz:** Die Einschränkung nennt lit c bis e, nicht lit a, b und f.
 * **§ 12 Abs 2 lit a und f:** Die von lit f ausgenommene Beleuchtung von Schutzwegen und Verkehrsanlagen nennt Abs 1 nicht. Sie kann unter den
   Auffangtatbestand der lit a fallen, oder die Ausnahme in lit f will sie der Gemeinde gerade abnehmen. Beides ist vertretbar; das Modell sagt `none`.
@@ -54,7 +56,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 
 * @nicht-modelliert 20000352/p12/abs4: Vereinbarung eines Kostenersatzes mit Anliegern (‚können‘), ohne Maß außer der Angemessenheit
 * Welche Anlage im Einzelfall unter welche Litera fällt (etwa ‚in der verkehrstechnisch notwendigen Breite‘): Der Aufrufer nennt den Anlagenteil.
-* § 11 Abs 1 und 3, § 12 Abs 6 Satz 2, § 15 (Entscheidung im Streit), §§ 16 und 17.
+* § 11 Abs 3, § 12 Abs 6 Satz 2, § 15 (Entscheidung im Streit), §§ 16 und 17.
 * @nicht-modelliert 20000352/p7/abs1: Planung, Bau und Erhaltung nach dem Stand der Technik, Programmsatz
 * @nicht-modelliert 20000352/p7/abs2: Abwägung bei Bauvorhaben
 * @nicht-modelliert 20000352/p7/abs2a: Umweltprüfung der Straßenplanung, Verfahren mit Verweis auf das Raumplanungsgesetz
@@ -62,7 +64,6 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p7/abs4: Überprüfungspflicht für Brücken und Stützmauern, ohne Maß für ‚regelmäßig‘
 * @nicht-modelliert 20000352/p7/abs5: der Winterdienst obliegt dem Straßenerhalter; Zuständigkeit ohne Eingaben, im Kopf zitiert
 * @nicht-modelliert 20000352/p7/abs7: Vereinbarungen des Straßenerhalters mit anderen Rechtsträgern (‚kann‘)
-* @nicht-modelliert 20000352/p11/abs1: Landesmittel für Landesstraßen, soweit nichts anderes bestimmt ist
 * @nicht-modelliert 20000352/p11/abs3: Beleuchtung von Fahrbahnteilern auf Gemeindewunsch: Gemeinde zahlt, nicht gerechnet
 * @nicht-modelliert 20000352/p12/abs3: entfallen mit LGBl. Nr. 34/2025
 * @nicht-modelliert 20000352/p13/abs1: Baulast der Gemeinden für Gemeindestraßen, Grundregel ohne Eingaben
@@ -78,7 +79,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p42/abs10: Übergang zu Entschädigungen für die Mitbenützung von Kanälen (früherer § 12 Abs 3)
 -/
 
--- Modultabelle: §§ 7, 10 bis 14, 42 Abs 2 Bgld. Straßengesetz 2005 (Baulast, Ortsgebiet, Winterdienst, Mehrkosten) | `winterdienstEntfallMoeglich_gdw`, `beitrag_hoechstens_haelfte`, `grenzstrasse_haelften`
+-- Modultabelle: §§ 7, 10 bis 14, 42 Abs 2 Bgld. Straßengesetz 2005 (Baulast, Ortsgebiet, Winterdienst, Mehrkosten) | `winterdienstEntfallMoeglich_gdw`, `gehsteig_geteilt`, `grenzstrasse_haelften`
 
 namespace AustrianLawLean.BgldStrG.Baulast
 
@@ -126,7 +127,9 @@ inductive Anlage where
 
 /-- **§ 12 Abs 1, 2 und 5 Satz 2**: Wer die Baukosten eines Anlagenteils einer Landesstraße im Ortsgebiet trägt, am Tag `stichtag`.
     `durchLandMassnahme`: Eine bestehende Anlage muss wegen Baumaßnahmen an der Landesstraße erweitert oder wiederhergestellt werden. Ohne
-    Einvernehmen (lit c bis e) trägt die Gemeinde nicht; wer dann zahlt, sagt § 12 nicht. `none`: vor dem 23. 5. 2025 und bei offenen Lesarten.
+    Einvernehmen (lit c bis e) und für vor dem 1. 10. 2005 fertiggestellten Oberbau trägt die Gemeinde nicht; dann bleibt es bei den
+    Landesmitteln (§ 11 Abs 1). `none`: vor dem 23. 5. 2025 und bei offenen Lesarten.
+    @key 20000352/p11/abs1
     @key 20000352/p12/abs1
     @key 20000352/p12/abs2
     @key 20000352/p12/abs5/satz2
@@ -136,16 +139,16 @@ def ortsgebietBaukosten (stichtag : Datum) (a : Anlage) (durchLandMassnahme : Bo
   else match a with
     | .fahrbahn => some .land
     | .unterbauNebenanlage => some .land
-    | .unterfuehrung e => some (if durchLandMassnahme then .land else if e then .gemeinde else .nichtGeregelt)
+    | .unterfuehrung e => some (if durchLandMassnahme then .land else if e then .gemeinde else .land)
     | a =>
       if durchLandMassnahme then none
       else match a with
         | .oberbauNebenanlage fertig =>
             if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde
-            else if fertig = ⟨2005, 10, 1⟩ then none else some .nichtGeregelt
+            else if fertig = ⟨2005, 10, 1⟩ then none else some .land
         | .parkplatz e fertig =>
-            if !e then some .nichtGeregelt else if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde else none
-        | .nebenfahrbahn e => some (if e then .gemeinde else .nichtGeregelt)
+            if !e then some .land else if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde else none
+        | .nebenfahrbahn e => some (if e then .gemeinde else .land)
         | .beleuchtung v => if v then none else some .gemeinde
         | _ => some .gemeinde
 
@@ -166,13 +169,13 @@ theorem gehsteig_geteilt (d f : Datum) (hd : d.lt geltungP12 = false) (hf : Datu
 
 example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 2⟩) false = some .gemeinde
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 1⟩) false = none
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 9, 30⟩) false = some .nichtGeregelt
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 9, 30⟩) false = some .land
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2010, 6, 1⟩) true = none
     ∧ ortsgebietBaukosten ⟨2025, 5, 22⟩ .fahrbahn false = none ∧ ortsgebietBaukosten ⟨2025, 5, 23⟩ .fahrbahn false = some .land
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.nebenfahrbahn true) false = some .gemeinde
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz true ⟨2005, 10, 2⟩) false = some .gemeinde
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz true ⟨2005, 10, 1⟩) false = none
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) false = some .nichtGeregelt
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) false = some .land
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) true = some .land
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung false) false = some .gemeinde
     ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung true) false = none
@@ -228,10 +231,11 @@ def allgemeineBaulast (sonderbestimmung dritterMitTitel : Bool) : Traeger :=
   if sonderbestimmung || dritterMitTitel then .nichtGeregelt else .strassenerhalter
 
 /-- **§ 11 Abs 2**: Asphaltierung von Begleitwegen, Gehsteigen, Gehwegen und Radwegen neben Landesstraßen im Freiland: Die Gemeinde zahlt,
-    wenn sie auf ihren Wunsch errichtet werden; sonst sagt die Bestimmung nichts.
+    wenn sie auf ihren Wunsch errichtet werden; sonst bleibt es bei den Landesmitteln (§ 11 Abs 1).
+    @key 20000352/p11/abs1
     @key 20000352/p11/abs2 -/
 def asphaltierungFreiland (wunschDerGemeinde : Bool) : Traeger :=
-  if wunschDerGemeinde then .gemeinde else .nichtGeregelt
+  if wunschDerGemeinde then .gemeinde else .land
 
 /-- **§ 13 Abs 2**: Anteile der beiden Gemeinden an einer Grenzstraße in Cent, `(erste, zweite)`; der Cent bei ungeradem Betrag wird der ersten
     zugeschlagen (Lesart: die Teilung in ganze Cent regelt das Gesetz nicht). Bei auffallendem Missverhältnis der Benützung teilt die
@@ -267,7 +271,7 @@ example : mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 500000 300000 = some 
     ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 300000 500000 = none
     ∧ allgemeineBaulast false false = .strassenerhalter ∧ allgemeineBaulast true false = .nichtGeregelt
     ∧ allgemeineBaulast false true = .nichtGeregelt
-    ∧ asphaltierungFreiland true = .gemeinde ∧ asphaltierungFreiland false = .nichtGeregelt
+    ∧ asphaltierungFreiland true = .gemeinde ∧ asphaltierungFreiland false = .land
     ∧ grenzstrasseAnteileCent nein 101 = some (51, 50) ∧ grenzstrasseAnteileCent ja 101 = none
     ∧ grenzstrasseAnteileCent offen 101 = none := by decide
 example : 51 + 50 = 101 := (grenzstrasse_haelften 101 (51, 50) (by decide)).1

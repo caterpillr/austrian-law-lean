@@ -32,7 +32,7 @@ Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 (`LSB40002911`, b
 * **§ 40 Abs 1 Satz 1:** ‚äußere Kennzeichen‘ (Beispiele: Abschrankungen, Benützungsverbot) sind eine Tatsache des Aufrufers.
 * **§ 40 Abs 1 lit b:** Die zwanzig Jahre werden bis zum Stichtag gerechnet (Jahrestag); ob sie vor der Kennzeichnung liegen müssen, sagt der
   Text nicht, daher nimmt das Modell den Tag, an dem die Übung endet, als Eingabe `bis`.
-* **§ 40 Abs 1 letzter Satz:** Für Bringungsanlagen nach dem Güter- und Seilwegegesetz oder dem Forstgesetz gelten lit a und b nicht; dann ist
+* **§ 40 Abs 1 letzter Satz:** Für Bringungsanlagen nach § 3 Abs 1 Z 1 Güter- und Seilwegegesetz 1970 oder § 59 Abs 2 Forstgesetz 1975 gelten lit a und b nicht; dann ist
   die Ausschließung nicht an diesen Bedingungen gehindert.
 * **§ 28 Abs 2:** Der Beitrag ist ‚bis zur Höhe‘ der genannten Kosten eine Obergrenze, kein fester Betrag. Gedeckelt sind Zufuhr des Materials und
   die Erhaltungsarbeit mit ihm, nicht der Preis des Materials.
@@ -44,8 +44,7 @@ Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 (`LSB40002911`, b
 
 **Wortlaut:** § 40 Abs 1: „Eine solche Ausschließung darf soweit nicht erfolgen, als“ (`LSB40029694`)
 
-**Rechtsprechung:** VwGH 22. 11. 2017, Ra 2014/06/0038: für Hinderungshandlungen nach Ablauf der zwanzig Jahre ist § 1488 ABGB analog
-heranzuziehen.
+**Rechtsprechung:** VwGH 22. 11. 2017, Ra 2014/06/0038 (ECLI:AT:VWGH:2017:RA2014060038.L03): »Es ist zwar zutreffend, dass zur Frage der Rechtserheblichkeit von Hinderungshandlungen nach Ablauf der 20-jährigen Frist des § 40 Slbg LStG 1972 die Bestimmung des § 1488 ABGB analog heranzuziehen ist«
 
 **Modell:** folgt der Rechtsprechung über die Wertung `verlorenDurchHinderung`; `spannung_verlust` zeigt den Unterschied.
 
@@ -78,7 +77,7 @@ Fassung vor LGBl. Nr. 78/2025, lit a und b wortgleich):
 * §§ 1 bis 6, 9, 11 (Schneezäune), 23, 24 und 41 bis 43.
 -/
 
--- Modultabelle: §§ 7, 8, 10, 28, 40 Sbg. Landesstraßengesetz 1972 (Mehrkosten und Beiträge, Sondernutzung, Gräben, Privatstraßen) | `privatstrasse_nach_20_jahren`, `beitrag_entsteht_erst_mit_vorschreibung`
+-- Modultabelle: §§ 7, 8, 10, 28, 40 Sbg. Landesstraßengesetz 1972 (Mehrkosten und Beiträge, Sondernutzung, Gräben, Privatstraßen) | `privatstrasse_nach_20_jahren`, `spannung_verlust`
 
 namespace AustrianLawLean.SbgStrG.Benuetzung
 
@@ -123,10 +122,10 @@ def erhaltungsbeitragGeschuldet (aussergewoehnlicheAbnuetzung dadurchVerursacht 
 
 /-- **§ 7 Abs 7**: Ist die Verpflichtung zur Beitragsleistung schon entstanden? Ohne Streit mit der Vorschreibung, im Streit erst mit der
     Rechtskraft der Entscheidung. -/
-def beitragEntstanden (vorgeschrieben strittig entscheidungRechtskraeftig : Bool) : Bool :=
-  if strittig then entscheidungRechtskraeftig else vorgeschrieben
+def beitragEntstanden (vorgeschrieben strittig pflichtRechtskraeftigFestgestellt : Bool) : Bool :=
+  if strittig then pflichtRechtskraeftigFestgestellt else vorgeschrieben
 
-/-- **Im Streit entsteht die Pflicht erst mit der Rechtskraft, auch wenn schon vorgeschrieben wurde.** -/
+/-- **Im Streit entsteht die Pflicht erst mit der Rechtskraft, auch wenn schon vorgeschrieben wurde** (entfaltet die Definition). -/
 theorem beitrag_entsteht_erst_mit_vorschreibung (r : Bool) : beitragEntstanden false false r = false ∧ beitragEntstanden true true false = false := by
   cases r <;> decide
 
@@ -165,7 +164,7 @@ def geltung40 : Datum := ⟨2025, 8, 1⟩
 structure Privatstrasse where
   /-- Schließt ein äußeres Kennzeichen (Abschrankung, Benützungsverbot) den öffentlichen Verkehr aus? -/
   gesperrt : Bool
-  /-- Bringungsanlage nach dem Güter- und Seilwegegesetz oder dem Forstgesetz. -/
+  /-- Bringungsanlage nach § 3 Abs 1 Z 1 Güter- und Seilwegegesetz 1970 oder § 59 Abs 2 Forstgesetz 1975. -/
   bringungsanlage : Bool
   /-- Vom Grundeigentümer für den allgemeinen Verkehr dauernd gewidmet. -/
   dauerndGewidmet : Bool
