@@ -188,6 +188,8 @@ im Modell, keine Rechtsauskunft.
 - **Ja: Die Karenz kann bei der Adoption mit 17 Monaten kürzer sein als mit 19, wenn Sie weder alleinerziehend sind noch die Karenz teilen.** Kurz vor Ende des 18. Lebensmonats reicht sie bis zum 22. Lebensmonat, danach gibt es bis zu sechs Monate, auch über den zweiten Geburtstag hinaus (§ 15c Abs 2 Z 3 MSchG).
 - **Nein: Eine Klausel im Arbeitsvertrag, die schon im Voraus für alle Streitigkeiten ein Gericht festlegt, ändert den Ort nicht.** Die örtliche Zuständigkeit können Arbeitgeber und Arbeitnehmer nur für einen bestimmten einzelnen Rechtsstreit vereinbaren, die sachliche gar nicht. Völkerrecht und besondere Gesetze können anderes vorsehen (§ 9 Abs 1 und 3 ASGG).
 - **Ja: Aus Bosnien und Herzegowina, Nordmazedonien, Kroatien und Slowenien wird ab 2027 in Klagenfurt geklagt, bis Ende 2026 in Graz.** Das betrifft Versicherte ohne Wohnsitz und gewöhnlichen Aufenthalt in Österreich in Sozialrechtssachen (§ 7 Abs 2 Z 4 ASGG).
+- **Ja: Zahlt der Arbeitgeber zu spät, sind die Zinsen meist viel höher als vier Prozent.** Für Forderungen aus dem Arbeitsverhältnis sind es 9,2 Prozentpunkte über dem Basiszinssatz des Tages nach der Fälligkeit. Wer aus einer vertretbaren Rechtsansicht nicht zahlt, schuldet nur vier Prozent (§ 49a ASGG).
+- **Nein: Während der Feststellungsklage des Betriebsrats läuft die Verfallsfrist nicht weiter.** Nach dem Ende bleiben mindestens drei Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). Die Klage muss die Voraussetzungen des § 54 erfüllen.
 
 ## 3. Wohnen und Bauen
 

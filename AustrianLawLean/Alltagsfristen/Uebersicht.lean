@@ -1,4 +1,5 @@
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.ASGG.Feststellung54
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -1707,5 +1708,12 @@ theorem jagd_abschussplan_und_liste :
     WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
     SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
+
+/-- Zum Hinweis „Betriebsrat klagt auf Feststellung“: Während des Verfahrens sind die Fristen gehemmt; danach bleiben mindestens drei
+    Monate, bei einer kürzeren ursprünglichen Frist nur diese (§ 54 Abs 5 ASGG). -/
+theorem arbeit_feststellungsklage_hemmt_verfall :
+    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩ } = ⟨2027, 8, 31⟩ ∧
+    ASGG.Feststellung54.gehemmtBis { ASGG.Feststellung54.musterFrist with ablauf := ⟨2027, 3, 1⟩, monate := 2 } = ⟨2027, 7, 31⟩ := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

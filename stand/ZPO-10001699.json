@@ -3288,7 +3288,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASGG/Zustaendigkeitsmangel37.lean",
         "AustrianLawLean/ZPO/Prozesseinreden260.lean"
+      ],
+      "historisch": [
+        "NOR40030240"
       ]
     },
     {
