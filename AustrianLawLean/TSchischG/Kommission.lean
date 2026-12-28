@@ -31,9 +31,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die geltende Fassung gilt ab 30. Juli 2020; die Fassungen vom 1. Jänner 2012 (`LTI40029412`) und 1. Jänner 2019 (`LTI40041913`) unterscheiden sich
-in den gelesenen Sätzen des Abs 3 nicht, zuletzt geändert wurde die Bezeichnung des EU-Gesetzes in Abs 1. Vor dem 1. Jänner 2012 ist der
-Text nicht gelesen: `befugtAm` antwortet dort mit `offen`.
+Die geltende Fassung gilt ab 30. Juli 2020; die zum 1. Jänner 2012 (`LTI40029412`) und 1. Jänner 2019 (`LTI40041913`) gelesenen Fassungen
+unterscheiden sich in den Sätzen des Abs 3 nicht. Vor dem 1. Jänner 2012 antwortet `befugtAm` mit `offen`.
 
 ## Rechtsprechung
 
@@ -59,6 +58,7 @@ Rechtssatz in diesem Modul.
 * @nicht-modelliert 10000183/p34/abs4/lita: Vorsitz durch einen Bediensteten des Amtes (Eingabe `vorsitzender`).
 * @nicht-modelliert 10000183/p34/abs4/s1/satz1-2: Ersatzmitglieder.
 * @nicht-modelliert 10000183/p34/abs6: Kanzleiarbeiten.
+* @nicht-modelliert 10000183/p34/abs5/satz1-2: Ende des Amtes durch Widerruf oder Verzicht; Widerrufspflicht bei wiederholter Pflichtverletzung (Wertung ohne eigene Rechnung).
 * @nicht-modelliert 10000183/p34/abs5/satz5: Bestellung eines Nachfolgers für die restliche Dauer.
 
 Keine Rechtsauskunft. Siehe README.
@@ -165,11 +165,6 @@ def verzichtWirksamAb (einlangen : Datum) (angegeben : Option Datum) : Datum :=
   | none => einlangen
   | some d => if Datum.lt einlangen d then d else einlangen
 
-/-- § 34 Abs 5 Satz 2: Die Bestellung ist zu widerrufen, wenn das Mitglied seinen Pflichten wiederholt nicht nachgekommen ist.
-
-    @key 10000183/p34/abs5/satz1-2 -/
-def widerrufPflicht (wiederholtPflichtwidrig : Wertung) : Wertung := wiederholtPflichtwidrig
-
 /-- **Satz (§ 34 Abs 3 letzter Satz):** Unter sechs Monaten Tätigkeit ist niemand befugt, gleichgültig, welche Prüfungen vorliegen. -/
 theorem unter_sechs_monaten_nie (p : Pruefung) (q : Pruefer) (h : q.monate < 6) : befugt p q = .nein := by
   have hm : decide (mindestmonate ≤ q.monate) = false := decide_eq_false (by unfold mindestmonate; omega)
@@ -230,10 +225,10 @@ theorem kommission_beispiele :
     unternehmerkommissionRichtig false [muster, muster, { muster with inhaberVorgeschlagen := true }] = false ∧
     unternehmerkommissionRichtig true [{ muster with inhaberVorgeschlagen := true }] = false := by decide
 
-/-- Beispiele (Verzicht, Widerruf, Stichtag). -/
+/-- Beispiele (Verzicht, Stichtag). -/
 theorem verzicht_und_stichtag :
     verzichtWirksamAb ⟨2026, 5, 4⟩ none = ⟨2026, 5, 4⟩ ∧ verzichtWirksamAb ⟨2026, 5, 4⟩ (some ⟨2026, 9, 1⟩) = ⟨2026, 9, 1⟩ ∧
-    verzichtWirksamAb ⟨2026, 5, 4⟩ (some ⟨2026, 1, 1⟩) = ⟨2026, 5, 4⟩ ∧ widerrufPflicht .offen = .offen ∧
+    verzichtWirksamAb ⟨2026, 5, 4⟩ (some ⟨2026, 1, 1⟩) = ⟨2026, 5, 4⟩ ∧
     befugtAm .landesschilehrer { muster with diplomAlpin := true } ⟨2011, 12, 31⟩ = .offen ∧
     befugtAm .landesschilehrer { muster with diplomAlpin := true } ⟨2012, 1, 1⟩ = .ja := by decide
 

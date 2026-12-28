@@ -50,6 +50,7 @@ Rechtssatz in diesem Modul.
 ## Nicht modelliert
 
 * Die Verordnungen nach § 37 Abs 1 und 3 (welche Ausbildung oder Prüfung welche ersetzt): Eingabe `verordnung`.
+* Ein nicht erfolgreich abgelegter Prüfungsversuch: die Eingaben setzen die erfolgreiche Prüfung voraus.
 * Die Gleichwertigkeit selbst (Wertung `Gleichwertigkeit`) und die Anerkennung nach dem Tiroler EU-Berufsangelegenheiten-Gesetz.
 * Ob eine in § 37 Abs 1 oder 3 genannte Ausbildung, die die Verordnung nicht ersetzt, über Abs 2 oder 4 anerkannt werden kann: Die Absätze
   nennen „sonstige“ Vorschriften; das Modell liest die in Abs 1 und 3 genannten als davon ausgenommen und antwortet `nichtGeregelt` (**Lesart**).
@@ -86,7 +87,7 @@ inductive Gegenstand where
   | unternehmer
   deriving DecidableEq, Repr
 
-/-- Woher die Ausbildung oder Prüfung stammt. -/
+/-- Woher die Ausbildung oder Prüfung stammt. Bei Prüfungen ist vorausgesetzt, dass sie erfolgreich abgelegt ist (§ 37 Abs 4 und 5). -/
 inductive Herkunft where
   /-- Abs 1 und 3: Bundesgesetz über Schulen zur Ausbildung von Leibeserziehern und Sportlehrern, Universitätsstudium der
       Sportwissenschaften, Tiroler Bergsportführergesetz (§ 10 Lehrgang, § 11 Prüfung). -/
@@ -100,7 +101,7 @@ inductive Herkunft where
 
 /-- Ergebnis. -/
 inductive Ergebnis where
-  /-- Ersetzt durch die Verordnung nach § 37 Abs 1 oder 3. -/
+  /-- Ersetzt, soweit die Verordnung nach § 37 Abs 1 oder 3 es bestimmt („inwieweit“: auch nur teilweise). -/
   | durchVerordnung
   /-- Mit schriftlichem Bescheid der Bezirksverwaltungsbehörde ganz anzuerkennen. -/
   | bescheidGanz
