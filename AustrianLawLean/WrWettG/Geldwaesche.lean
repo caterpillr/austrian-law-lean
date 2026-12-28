@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, Wiener Landesrecht, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000511): § 21 (`LWI40013601`), § 21a
 (`LWI40013607`), § 21b (`LWI40014286`), § 21c (`LWI40014287`). Verwiesene Fassungen des FM-GwG (§ 28 Z 6: in der Fassung BGBl. I
-Nr. 62/2019): § 16 (`NOR40216675`), § 21 (`NOR40216676`).
+Nr. 62/2019): § 16 (`NOR40216675`), § 17 (`NOR40189678`), § 20 (`NOR40216658`), § 21 (`NOR40216676`).
 
 Kernzitate (wörtlich):
 
@@ -43,15 +43,15 @@ Abgefragt: `ris.py judikatur "WettenG Wr §21" --gericht Vwgh` (0 Treffer). Kein
 
 ## Befunde
 
-* **Zurückhalten ist nicht die Regel ohne Ausnahme** (§ 21b Abs 2): Vermutet die Wettunternehmerin eine Verbindung mit Straftaten,
+* **Zurückhalten ist nicht die Regel ohne Ausnahme** (§ 21b Abs 2 Satz 1 und 2 allein, ohne § 17 FM-GwG): Vermutet die Wettunternehmerin eine Verbindung mit Straftaten,
   wartet sie mit Einsatz und Gewinn, außer wenn gerade die Verzögerung die Ermittlung erschweren würde.
-* **Die Kundschaft erfährt von der Meldung nichts** (§ 21b Abs 7; vorbehaltlich der Ausnahmen des § 20 FM-GwG;
-  `meldung_nie_offenlegen`).
+* **Die Kundschaft erfährt von der Meldung nichts** (§ 21b Abs 7). § 20 Abs 2 FM-GwG erlaubt nur, nach der Verständigung der
+  Kundschaft über eine Anordnung auf Nachfrage an die Meldestelle zu verweisen oder mit deren Zustimmung selbst zu informieren.
 * **Ein Verdacht reicht zur Meldung**, eine Kenntnis ist nicht nötig, und auch versuchte Vorgänge sind erfasst
   (§ 21b Abs 1 und 5 mit § 16 Abs 1 FM-GwG; Wortlaut, nicht eigens gerechnet).
 * **Sieben gegen zehn Jahre:** § 19 Abs 3 verlangt für die Identitätsdaten der Wettkundschaft sieben Jahre; die Aufbewahrung nach
   § 21c mit § 21 Abs 1 FM-GwG läuft zehn Jahre nach Ende der Geschäftsbeziehung oder nach der gelegentlichen Transaktion. Wo die
-  Sorgfaltspflichten griffen, gilt also die längere Frist (`zehn_jahre`; siehe `Betrieb.aufbewahrungOhneBeginn` für die sieben Jahre).
+  Sorgfaltspflichten griffen, gilt also die längere Frist (siehe `Betrieb.aufbewahrungOhneBeginn` für die sieben Jahre).
 
 ## Nicht modelliert
 
@@ -59,7 +59,12 @@ Abgefragt: `ris.py judikatur "WettenG Wr §21" --gericht Vwgh` (0 Treffer). Kein
   Gruppen: ohne Maß); nur der Meldekanal des Abs 3 als Pflicht in `Pflichtpunkt`.
 * § 21b Abs 1 letzte Sätze, Abs 4, Abs 6 (Verweise auf §§ 16 f FM-GwG, Auskünfte), Abs 3 im Einzelnen (Schutzmaßnahmen); nur die
   Beschwerde an die Behörde.
-* § 21b Abs 2 Satz 3 und 4 (Nichtabwicklung nach §§ 17 und 19 FM-GwG, auch auf Anordnung der Geldwäschemeldestelle).
+* § 21b Abs 2 Satz 3 und 4: die Nichtabwicklung nach § 17 Abs 1 bis 5 und § 19 Abs 1 FM-GwG. Sie kann `ausfuehrung` ändern: Nach
+  abgegebener Verdachtsmeldung ist jede weitere Abwicklung zu unterlassen (§ 17 Abs 1); geht das nicht oder behindert es die
+  Verfolgung, ist danach zu melden, und im Zweifel dürfen Eingänge durchgeführt und müssen Ausgänge unterlassen werden (Abs 2);
+  äußert sich die Meldestelle auf Verlangen nicht bis zum Ende des folgenden Bankarbeitstages, darf abgewickelt werden (Abs 3);
+  sie kann Aufschub anordnen (Abs 4, 5). § 19 Abs 1 (kein Haftungsanspruch) ändert kein Ergebnis.
+* Unterlagen zu Beziehungen, die vor dem 7. August 2019 endeten: `unterlagen` gibt `none`.
 * § 21c Abs 2 letzter Satz (am 25. Juni 2015 anhängige Gerichtsverfahren: weitere fünf Jahre).
 * § 21c Abs 1 (Fernidentifizierung), Abs 2 im Übrigen (Datenschutzpflichten nach § 21 Abs 4 bis 6 FM-GwG).
 * Ob die Aufbewahrung nach anderen Bundesgesetzen länger erlaubt ist: Eingabe `laengerNachBundesrecht`.
@@ -67,7 +72,7 @@ Abgefragt: `ris.py judikatur "WettenG Wr §21" --gericht Vwgh` (0 Treffer). Kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21 bis 21c Wiener Wettengesetz, §§ 16 und 21 FM-GwG | `meldung_nie_offenlegen`, `zehn_jahre`
+-- Modultabelle: §§ 21 bis 21c Wiener Wettengesetz, §§ 16, 17, 20 und 21 FM-GwG | `meldepflicht`, `unterlagen`
 
 namespace AustrianLawLean.WrWettG.Geldwaesche
 
@@ -141,7 +146,7 @@ inductive Ausfuehrung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 21b Abs 2 Satz 1 und 2: `vermutet` gilt nur für diesen Einsatz oder Gewinn; `gefahrDerErschwerung` ist die Wertung, ob die
+/-- § 21b Abs 2 Satz 1 und 2 allein (ohne die Regeln des § 17 FM-GwG, siehe „Nicht modelliert“): `vermutet` gilt nur für diesen Einsatz oder Gewinn; `gefahrDerErschwerung` ist die Wertung, ob die
     Verzögerung die Ermittlung erschwert oder verhindert. Ohne Vermutung greift Abs 2 nicht (`keineSperreNachSatz1`); andere Sperren
     (etwa `Sorgfalt.treuhand`) bleiben unberührt. `none` vor dem 7. August 2019. -/
 def ausfuehrung (stichtag : Datum) (vermutet : Bool) (gefahrDerErschwerung : Wertung) : Option Ausfuehrung :=
@@ -157,8 +162,8 @@ example : ausfuehrung ⟨2026, 3, 1⟩ true .nein = some .zurueckhalten ∧ ausf
     ausfuehrung ⟨2019, 1, 1⟩ true .nein = none := by decide
 
 /-- § 21b Abs 7 Satz 1: Darf die Wettunternehmerin die Kundschaft oder eine sonstige dritte Person über eine Meldung in Kenntnis
-    setzen? Nein. Vorbehalten bleiben die sinngemäß anzuwendenden Ausnahmen des § 20 FM-GwG (nicht gelesen); Auskünfte an die
-    Behörde (Abs 5) sind nicht gemeint. `none` vor dem 7. August 2019. -/
+    setzen? Nein. § 20 Abs 2 FM-GwG (sinngemäß) betrifft die Auskunft über eine Anordnung nach § 17 Abs 4, nicht über die Meldung;
+    Auskünfte an die Behörde (Abs 5) sind nicht gemeint. `none` vor dem 7. August 2019. -/
 def meldungOffenlegen (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag geltungAb then none else some false
 
@@ -193,22 +198,22 @@ inductive Aufbewahrung where
   deriving DecidableEq, Repr
 
 /-- § 21c Abs 1 mit § 21 Abs 1 und 2 FM-GwG: `ende` ist das Ende der Geschäftsbeziehung oder der Tag der gelegentlichen
-    Transaktion. `verfahrenBekannt`: ein Verfahren wegen §§ 165, 278a bis 278e StGB ist anhängig und die Wettunternehmerin weiß
+    Transaktion. Für ein Ende vor dem 7. August 2019 ordnet der Text nichts an (`none`). `verfahrenBekannt`: ein Verfahren wegen §§ 165, 278a bis 278e StGB ist anhängig und die Wettunternehmerin weiß
     davon nachweislich. **Lesart:** Der zehnte Jahrestag zählt noch zur Frist. `none`, wenn `tag` vor `ende` oder vor dem
     7. August 2019 liegt (§ 21c steht erst seitdem im Gesetz). -/
 def unterlagen (ende tag : Datum) (verfahrenBekannt laengerNachBundesrecht nurGeldwaeschezweck : Bool) : Option Aufbewahrung :=
-  if Datum.lt tag geltungAb || Datum.lt tag ende then none
+  if Datum.lt tag geltungAb || Datum.lt tag ende || Datum.lt ende geltungAb then none
   else some (if Datum.le tag (Datum.plusJahre ende 10) || verfahrenBekannt then .aufbewahren
     else if !nurGeldwaeschezweck then .keinLoeschauftrag
     else if laengerNachBundesrecht then .laengerNachBundesrecht else .loeschen)
 
-/-- Befund: Vor Ablauf von zehn Jahren nach dem Ende wird nie gelöscht, auch wenn kein Verfahren läuft. -/
+/-- Ausgewiesen (entfaltet nur `unterlagen`): Vor Ablauf von zehn Jahren nach dem Ende wird nie gelöscht, auch wenn kein Verfahren läuft. -/
 theorem zehn_jahre (e t : Datum) (v l n : Bool) (hg : Datum.lt t geltungAb = false) (he : Datum.lt t e = false)
-    (h : Datum.le t (Datum.plusJahre e 10) = true) : unterlagen e t v l n = some .aufbewahren := by
-  simp [unterlagen, hg, he, h]
+    (ha : Datum.lt e geltungAb = false) (h : Datum.le t (Datum.plusJahre e 10) = true) : unterlagen e t v l n = some .aufbewahren := by
+  simp [unterlagen, hg, he, ha, h]
 
 example : unterlagen ⟨2020, 5, 4⟩ ⟨2028, 5, 4⟩ false false true = some .aufbewahren :=
-  zehn_jahre _ _ _ _ _ (by decide) (by decide) (by decide)
+  zehn_jahre _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- Beispiele (Grenzen): am zehnten Jahrestag noch aufbewahren, am Tag danach löschen; mit anhängigem, bekanntem Verfahren weiter. -/
 example : unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 4⟩ false false true = some .aufbewahren ∧
@@ -216,7 +221,8 @@ example : unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 4⟩ false false true = some .
     unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 5⟩ true false true = some .aufbewahren ∧
     unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 5⟩ false true true = some .laengerNachBundesrecht ∧
     unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 5⟩ false false false = some .keinLoeschauftrag ∧
-    unterlagen ⟨2020, 5, 4⟩ ⟨2020, 5, 3⟩ false false true = none ∧ unterlagen ⟨2018, 1, 1⟩ ⟨2019, 8, 6⟩ false false true = none := by
+    unterlagen ⟨2020, 5, 4⟩ ⟨2020, 5, 3⟩ false false true = none ∧ unterlagen ⟨2018, 1, 1⟩ ⟨2019, 8, 6⟩ false false true = none ∧
+    unterlagen ⟨2019, 8, 6⟩ ⟨2026, 1, 1⟩ false false true = none := by
   decide
 
 end AustrianLawLean.WrWettG.Geldwaesche

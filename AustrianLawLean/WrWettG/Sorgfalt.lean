@@ -7,7 +7,8 @@ import AustrianLawLean.WrWettG.Spielerschutz
 
 Fassung: RIS, Wiener Landesrecht, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000511): § 21d (`LWI40014288`), § 21e
 (`LWI40013611`), § 21f (`LWI40014289`), § 21g (`LWI40013613`). Zum Geltungsbeginn verglichen: § 21d (`LWI40013610`) und § 21f
-(`LWI40013612`) am 1. September 2019.
+(`LWI40013612`) am 1. September 2019. Verwiesene Bestimmungen des FM-GwG (Gesetzesnummer 20009769, § 28 Z 6 Wiener Wettengesetz:
+Fassung BGBl. I Nr. 62/2019): § 7 (`NOR40216650`), § 8 (`NOR40189669`), § 20 (`NOR40216658`).
 
 Kernzitate (wörtlich):
 
@@ -24,7 +25,10 @@ Kernzitate (wörtlich):
   diesem Wettkunden keine weiteren Wetten abgeschlossen, keine weiteren Wetten dieser Person vermittelt werden, darf diese Wettkundin
   oder dieser Wettkunde nicht vermittelt werden und dürfen keine Gewinne ausgezahlt werden.“
 
-Aus dem FM-GwG, auf das § 21e verweist (`NOR40189669`): **§ 8 Abs 2 Satz 2:** „Insbesondere dürfen sie nicht von einem geringen
+Aus dem FM-GwG: **§ 7 Abs 6 Satz 1** (§ 21d Abs 7): die Sorgfaltspflichten sind „zu geeigneter Zeit auch auf die bestehende
+Kundschaft auf risikobasierter Grundlage anzuwenden“. **§ 20 Abs 1 Satz 2** (§ 21b Abs 7): Liegt ein meldepflichtiger Sachverhalt nahe
+und würde die Anwendung die Verfolgung der Begünstigten behindern können, sind sie „auszusetzen“, stattdessen ist zu melden.
+**§ 8 Abs 2 Satz 2** (§ 21e): „Insbesondere dürfen sie nicht von einem geringen
 Risiko der Geldwäscherei oder der Terrorismusfinanzierung ausgehen, wenn die ihnen vorliegenden Informationen darauf schließen
 lassen, dass das Risiko der Geldwäscherei oder der Terrorismusfinanzierung möglicherweise nicht gering ist.“
 
@@ -44,19 +48,24 @@ Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §21"` und je `§21d`, `§21f`, 
 
 * **Die Schwellen sind nur ein Fall von mehreren** (§ 21d Abs 1 und 7): Bei Verdacht, bei Zweifeln an früheren Identitätsdaten, bei
   Begründung einer Geschäftsbeziehung, bei geänderten Umständen und bei Kontaktpflichten (§ 21d Abs 7) gelten die Sorgfaltspflichten auch bei einem Einsatz von einem Cent (`verdacht_reicht`).
+* **Bei Verdacht kann Prüfen verboten sein** (§ 21b Abs 7 mit § 20 Abs 1 FM-GwG): Könnte die Prüfung die Verfolgung behindern, ist
+  sie auszusetzen und stattdessen zu melden (`warnung_setzt_aus`).
 * **Vereinfachung ist eine Befugnis, keine Pflicht**, und sie lässt die Überwachung stehen (§ 21e Abs 1 und 2, Wortlaut; nicht gerechnet). Sobald die
   vorliegenden Informationen auf ein nicht geringes Risiko schließen lassen, ist sie nach § 8 Abs 2 FM-GwG ausgeschlossen.
 * **Nach dem Ausscheiden aus dem Amt** sind mindestens zwölf Monate lang angemessene, risikoorientierte Maßnahmen zu treffen; danach
   entscheidet eine Wertung, kein Datum (`pep_nach_zwoelf_monaten_offen`).
 * **Die Sperre des § 21g Abs 2 trifft auch die Auszahlung:** Wer den geforderten Nachweis schuldig bleibt, darf nicht nur nicht
-  mehr wetten, es darf der Person auch kein Gewinn ausgezahlt werden (`ohne_nachweis_keine_auszahlung`).
+  mehr wetten, es darf der Person auch kein Gewinn ausgezahlt werden (Wortlaut; in `treuhand`).
 
 ## Nicht modelliert
 
 * § 21f Abs 7 bis 9 (besondere Schritte bei politisch exponierten Personen, nachträgliches Bekanntwerden, Familie und
   Nahestehende).
+* § 21d Abs 7 Satz 1 mit § 7 Abs 7 FM-GwG, ein Verbot: Können die Sorgfaltspflichten (außer § 6 Abs 1 Z 6 und 7 FM-GwG) nicht
+  erfüllt werden, dürfen keine Transaktionen ausgeführt und keine Geschäftsbeziehung begründet werden, eine bestehende ist zu
+  beenden, und eine Verdachtsmeldung ist zu erwägen.
 * § 21d Abs 2 bis 6, Abs 7 im Übrigen und Abs 8 (Inhalt der Sorgfaltspflichten, Überprüfung nach FM-GwG, Zeitpunkt, Ausführung durch Dritte): Verweise auf das
-  FM-GwG, dessen Bestimmungen hier nur für § 8 gelesen sind.
+  FM-GwG.
 * § 21f Abs 2 und 3 (besondere Aufmerksamkeit, Risikofaktoren der Richtlinie), Abs 6 (Beschränkung der Geschäfte ohne Maß), Abs 11.
 * § 21g Abs 1 (Identität und Befugnis vertretungsberechtigter Personen; Meldung von Änderungen).
 * Wer in einem ‚Drittland mit hohem Risiko‘ ist (§ 2 Z 19 mit Verweis auf § 16 FM-GwG): Tatsache (Eingabe).
@@ -64,7 +73,7 @@ Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §21"` und je `§21d`, `§21f`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21d bis 21g Wiener Wettengesetz, § 8 FM-GwG | `verdacht_reicht`, `pep_nach_zwoelf_monaten_offen`, `ohne_nachweis_keine_auszahlung`
+-- Modultabelle: §§ 21d bis 21g Wiener Wettengesetz, §§ 7, 8 und 20 FM-GwG | `warnung_setzt_aus`, `anzeichen_schliessen_aus`, `pep_nach_zwoelf_monaten_offen`
 
 namespace AustrianLawLean.WrWettG.Sorgfalt
 
@@ -98,33 +107,64 @@ structure Vorgang where
   /-- § 21d Abs 7: Die Wettunternehmerin ist rechtlich verpflichtet, die Kundschaft im Kalenderjahr zur Überprüfung von Angaben zum
       wirtschaftlichen Eigentümer zu kontaktieren, oder nach der Richtlinie 2011/16/EU dazu verpflichtet. -/
   kontaktpflicht : Bool
+  /-- § 21d Abs 7 mit § 7 Abs 6 Satz 1 FM-GwG: Ist bei bestehender Kundschaft auf risikobasierter Grundlage jetzt eine Prüfung
+      fällig, auch ohne besonderen Anlass? -/
+  risikobasiertFaellig : Wertung
+  /-- § 21b Abs 7 mit § 20 Abs 1 Satz 2 FM-GwG: Kann vernünftigerweise angenommen werden, dass die Prüfung die Verfolgung der
+      Begünstigten behindern könnte? Nur bei Verdacht gelesen. -/
+  pruefungWuerdeWarnen : Wertung
+
+/-- § 21b Abs 7 mit § 20 Abs 1 Satz 2 FM-GwG: Sind die Sorgfaltspflichten auszusetzen und ist stattdessen umgehend zu melden?
+    `none` vor dem 7. August 2019. -/
+def aussetzenUndMelden (stichtag : Datum) (v : Vorgang) : Option Wertung :=
+  if Datum.lt stichtag geltungAb then none
+  else some (Wertung.und (Wertung.ofBool v.verdacht) v.pruefungWuerdeWarnen)
 
 /-- § 21d Abs 1 und Abs 7 Satz 2: Sorgfaltspflichten sind „in folgenden Fällen“ und auch bei geänderten Umständen oder einer
-    Kontaktpflicht anzuwenden; ein Fall genügt. `none` vor dem 7. August 2019. -/
+    Kontaktpflicht anzuwenden, bei bestehender Kundschaft auch auf risikobasierter Grundlage; ein Fall genügt. `nein` heißt ‚jetzt nicht
+    anzuwenden‘: kein Fall, oder auszusetzen (`aussetzenUndMelden`). `none` vor dem 7. August 2019. -/
 def pflicht (stichtag : Datum) (v : Vorgang) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.oder (Wertung.ofBool (v.begruendung || v.verdacht || v.zweifel || v.umstaendeGeaendert || v.kontaktpflicht))
-    (Wertung.oder v.gelegentlich
-      (Wertung.oder (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleEinsatzCent v.einsaetze v.zeitnah)
-        (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleGewinnCent v.gewinne v.zeitnah))))
+  else some (Wertung.und (Wertung.nicht (Wertung.und (Wertung.ofBool v.verdacht) v.pruefungWuerdeWarnen))
+    (Wertung.oder (Wertung.ofBool (v.begruendung || v.verdacht || v.zweifel || v.umstaendeGeaendert || v.kontaktpflicht))
+      (Wertung.oder v.risikobasiertFaellig
+        (Wertung.oder v.gelegentlich
+          (Wertung.oder (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleEinsatzCent v.einsaetze v.zeitnah)
+            (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleGewinnCent v.gewinne v.zeitnah))))))
 
-/-- Ein gewöhnlicher kleiner Vorgang ohne Anlass. -/
+/-- Ein gewöhnlicher kleiner Vorgang ohne Anlass. Angenommen ist, dass weder eine risikobasierte Prüfung fällig ist noch eine
+    Prüfung jemanden warnen könnte. -/
 def musterVorgang : Vorgang :=
   { begruendung := false, einsaetze := [1000], gewinne := [], zeitnah := .nein, gelegentlich := .nein, verdacht := false,
-    zweifel := false, umstaendeGeaendert := false, kontaktpflicht := false }
+    zweifel := false, umstaendeGeaendert := false, kontaktpflicht := false, risikobasiertFaellig := .nein,
+    pruefungWuerdeWarnen := .nein }
 
 /-- Befund: Bei Verdacht gelten die Sorgfaltspflichten unabhängig von den Beträgen (lit d), für jeden Vorgang ab dem
-    7. August 2019. -/
-theorem verdacht_reicht (s : Datum) (v : Vorgang) (hs : Datum.lt s geltungAb = false) (h : v.verdacht = true) :
-    pflicht s v = some .ja := by
+    7. August 2019, solange die Prüfung nicht warnen könnte. -/
+theorem verdacht_reicht (s : Datum) (v : Vorgang) (hs : Datum.lt s geltungAb = false) (h : v.verdacht = true)
+    (hw : v.pruefungWuerdeWarnen = .nein) : pflicht s v = some .ja := by
   unfold pflicht
-  simp only [hs, h, Bool.or_true, Bool.true_or, Wertung.ofBool, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
-  cases Wertung.oder v.gelegentlich
+  simp only [hs, h, hw, Bool.or_true, Bool.true_or, Wertung.ofBool, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
+  cases v.risikobasiertFaellig <;> cases Wertung.oder v.gelegentlich
     (Wertung.oder (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleEinsatzCent v.einsaetze v.zeitnah)
       (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleGewinnCent v.gewinne v.zeitnah)) <;> rfl
 
+/-- Befund: Bei Verdacht und Warngefahr wird nicht geprüft, sondern gemeldet. -/
+theorem warnung_setzt_aus (s : Datum) (v : Vorgang) (hs : Datum.lt s geltungAb = false) (h : v.verdacht = true)
+    (hw : v.pruefungWuerdeWarnen = .ja) : pflicht s v = some .nein ∧ aussetzenUndMelden s v = some .ja := by
+  simp [pflicht, aussetzenUndMelden, hs, h, hw, Wertung.und, Wertung.nicht, Wertung.ofBool]
+
+example : pflicht ⟨2026, 3, 1⟩ { musterVorgang with verdacht := true, pruefungWuerdeWarnen := .ja } = some .nein :=
+  (warnung_setzt_aus _ _ (by decide) rfl rfl).1
+
+example : pflicht ⟨2026, 3, 1⟩ { musterVorgang with verdacht := true, pruefungWuerdeWarnen := .offen } = some .offen ∧
+    pflicht ⟨2026, 3, 1⟩ { musterVorgang with risikobasiertFaellig := .ja } = some .ja ∧
+    pflicht ⟨2026, 3, 1⟩ { musterVorgang with risikobasiertFaellig := .offen } = some .offen ∧
+    aussetzenUndMelden ⟨2026, 3, 1⟩ { musterVorgang with pruefungWuerdeWarnen := .ja } = some .nein ∧
+    aussetzenUndMelden ⟨2019, 8, 6⟩ musterVorgang = none := by decide
+
 example : pflicht ⟨2026, 3, 1⟩ { musterVorgang with verdacht := true } = some .ja :=
-  verdacht_reicht _ _ (by decide) rfl
+  verdacht_reicht _ _ (by decide) rfl rfl
 
 /-- Beispiele (Grenzen): 1 000 Euro Einsatz nein, 1 000,01 Euro ja; 2 000 Euro Gewinn nein, 2 000,01 Euro ja; zwei Einsätze zu je
     600 Euro hängen an „zeitnah“; vor dem 7. August 2019 keine Antwort. -/
@@ -266,7 +306,7 @@ def treuhand (stichtag : Datum) (verdachtFremdeRechnung treugeberJuristisch : Bo
       | .nein => .folge ⟨treugeberJuristisch, false, false, true⟩
       | .offen => .offen)
 
-/-- Befund: Ohne genügenden Nachweis darf kein Gewinn ausgezahlt werden, und die Behörde ist zu informieren. -/
+/-- Ausgewiesen (entfaltet nur `treuhand`): Ohne genügenden Nachweis darf kein Gewinn ausgezahlt werden, und die Behörde ist zu informieren. -/
 theorem ohne_nachweis_keine_auszahlung (s : Datum) (hs : Datum.lt s geltungAb = false) (j : Bool) (f : Treuhandfolge)
     (h : treuhand s true j .nein = some (.folge f)) : f.auszahlungErlaubt = false ∧ f.behoerdeInformieren = true := by
   simp [treuhand, hs] at h

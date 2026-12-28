@@ -119,17 +119,18 @@ inductive Rolle where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 1 Z 16 bis 18: Ziffer der Übertretung, `none` wenn die Merkmale dieser Rolle nicht erfüllt sind. `verstossOderDuldung`:
-    die Handlung der Rolle (verstoßen oder ermöglichen, dulden, zur Verfügung stellen) liegt vor; `wussteOderMusste`: nur für Z 18.
-    Auch `none` vor dem 7. August 2019. -/
-def ziffer (stichtag : Datum) (rolle : Rolle) (verstossOderDuldung wussteOderMusste : Bool) : Option Nat :=
+    die Handlung der Rolle (verstoßen oder ermöglichen, dulden, zur Verfügung stellen) liegt vor; `wussteOderMusste` und `geraeteVerstossen`
+    („mit denen gegen die Bestimmungen dieses Gesetzes verstoßen wird“): nur für Z 18. `none` heißt ‚Merkmale dieser Rolle nicht
+    erfüllt‘ oder ‚vor dem 7. August 2019‘. -/
+def ziffer (stichtag : Datum) (rolle : Rolle) (verstossOderDuldung wussteOderMusste geraeteVerstossen : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2019, 8, 7⟩ || !verstossOderDuldung then none
   else match rolle with
     | .wettunternehmer => some 16
     | .duldetImLokal => some 17
-    | .geraetelieferant => if wussteOderMusste then some 18 else none
+    | .geraetelieferant => if wussteOderMusste && geraeteVerstossen then some 18 else none
 
 /-- Befund: Wer im Lokal duldet, hat die Mindeststrafe von 2 200 Euro, wer nur Geräte liefert, keine. -/
-theorem duldung_hat_mindeststrafe (s : Datum) (w : Bool) (z : Nat) (h : ziffer s .duldetImLokal true w = some z) :
+theorem duldung_hat_mindeststrafe (s : Datum) (w : Bool) (z : Nat) (g : Bool) (h : ziffer s .duldetImLokal true w g = some z) :
     Spielerschutz.mindeststrafeCent z = 220000 := by
   unfold ziffer at h
   split at h
@@ -139,10 +140,11 @@ theorem duldung_hat_mindeststrafe (s : Datum) (w : Bool) (z : Nat) (h : ziffer s
     rfl
 
 example : Spielerschutz.mindeststrafeCent 17 = 220000 :=
-  duldung_hat_mindeststrafe ⟨2026, 3, 1⟩ false 17 (by decide)
+  duldung_hat_mindeststrafe ⟨2026, 3, 1⟩ false 17 false (by decide)
 
-example : ziffer ⟨2026, 3, 1⟩ .wettunternehmer true false = some 16 ∧ ziffer ⟨2026, 3, 1⟩ .geraetelieferant true true = some 18 ∧
-    ziffer ⟨2026, 3, 1⟩ .geraetelieferant true false = none ∧ ziffer ⟨2026, 3, 1⟩ .duldetImLokal false true = none ∧
-    Spielerschutz.mindeststrafeCent 18 = 0 ∧ ziffer ⟨2019, 8, 6⟩ .wettunternehmer true true = none := by decide
+example : ziffer ⟨2026, 3, 1⟩ .wettunternehmer true false false = some 16 ∧ ziffer ⟨2026, 3, 1⟩ .geraetelieferant true true true = some 18 ∧
+    ziffer ⟨2026, 3, 1⟩ .geraetelieferant true true false = none ∧ ziffer ⟨2026, 3, 1⟩ .geraetelieferant true false true = none ∧
+    ziffer ⟨2026, 3, 1⟩ .duldetImLokal false true true = none ∧
+    Spielerschutz.mindeststrafeCent 18 = 0 ∧ ziffer ⟨2019, 8, 6⟩ .wettunternehmer true true true = none := by decide
 
 end AustrianLawLean.WrWettG.Verbote

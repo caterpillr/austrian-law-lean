@@ -44,8 +44,9 @@ theorem frage_strohmann :
 
 open WrWettG.Geldwaesche in
 /-- **Frage:** Ein Wiener Wettanbieter meldet mich wegen Geldwäscheverdachts. Muss er mir das sagen?
-    **Antwort:** Nein, er darf weder Sie noch eine sonstige dritte Person über die Meldung in Kenntnis setzen (§ 21b Abs 7; die Ausnahmen des
-    § 20 FM-GwG für Unternehmen untereinander sind nicht geprüft). -/
+    **Antwort:** Nein, er darf weder Sie noch eine sonstige dritte Person über die Meldung in Kenntnis setzen (§ 21b Abs 7). Erst wenn die
+    Geldwäschemeldestelle Sie selbst über eine Anordnung verständigt hat, darf er Sie auf Nachfrage an sie verweisen oder Sie mit
+    deren Zustimmung über die Anordnung informieren (§ 20 Abs 2 FM-GwG). -/
 theorem frage_meldung_erfahren : meldungOffenlegen ⟨2026, 3, 1⟩ = some false := by decide
 
 open WrWettG.Geldwaesche in
@@ -79,16 +80,18 @@ theorem frage_boxen :
 open WrWettG.Verbote in
 /-- **Frage:** Ich betreibe ein Café in Wien und lasse zu, dass ein Gast dort verbotene Wetten gewerbsmäßig annimmt. Ist das für mich strafbar?
     **Antwort:** Ja, als Inhaber eines allgemein zugänglichen Betriebsraums, der das duldet (§ 24 Abs 1 Z 17); die Strafe beträgt
-    mindestens 2 200 und höchstens 22 000 Euro (§ 24 Abs 1 und 3), sofern die Tat nicht ohnehin gerichtlich strafbar ist. -/
+    mindestens 2 200 und höchstens 22 000 Euro (§ 24 Abs 1 und 3), sofern die Tat nicht ohnehin gerichtlich strafbar ist. Eine außerordentliche Milderung (§ 20 VStG) ist nicht
+    geprüft. -/
 theorem frage_dulden :
-    ziffer ⟨2026, 3, 1⟩ .duldetImLokal true false = some 17 ∧ WrWettG.Spielerschutz.mindeststrafeCent 17 = 220000 := by
+    ziffer ⟨2026, 3, 1⟩ .duldetImLokal true false false = some 17 ∧ WrWettG.Spielerschutz.mindeststrafeCent 17 = 220000 := by
   decide
 
 open WrWettG.Aufsicht in
 /-- **Frage:** Die Behörde hat in Wien meine Wettterminals beschlagnahmt, ich bin Eigentümer. Kann ich mich beim Verwaltungsgericht
     wehren, und bleiben die Geräte bis zur Entscheidung weg?
     **Antwort:** Ja, als Eigentümer können Sie mit Nachweis Ihres Eigentums Beschwerde erheben (§ 23 Abs 4), und die Beschwerde hat
-    keine aufschiebende Wirkung (§ 23 Abs 6). -/
+    keine aufschiebende Wirkung (§ 23 Abs 6). Ergeht über die Beschlagnahme aber nicht binnen eines Monats ein schriftlicher
+    Bescheid, gilt sie als aufgehoben (§ 23 Abs 4). -/
 theorem frage_beschlagnahme :
     beschwerdeGegenBeschlagnahme ⟨2026, 3, 1⟩ .eigentuemer true = some true ∧ beschwerdeAufschiebend ⟨2026, 3, 1⟩ = some false := by
   decide

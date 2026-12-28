@@ -45,7 +45,7 @@ Abfrage zu § 26.
   Verdacht **und** einen offenkundigen Verstoß mit dem Gerät; die Schließung nur den Verdacht. Die Schließung nennt dafür nur die
   Ausübung ohne oder entgegen der „Bewilligung“, nicht entgegen einer Anzeige, die Abs 2 eigens anführt (Wortlautfrage; das Modell
   gibt für den bloßen Verstoß gegen eine Anzeige „nach Abs 3 keine Befugnis“ als `offen`).
-* **Keine Beratung statt Strafe** (§ 24 Abs 6, `keine_beratung_statt_strafe`).
+* **Keine Beratung statt Strafe** (§ 24 Abs 6, Wortlaut).
 * **Die Beschwerde hält die Vollstreckung nicht auf** (§ 23 Abs 6).
 
 ## Nicht modelliert
@@ -60,7 +60,7 @@ Abfrage zu § 26.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23, 24 Abs 2, 4 und 6, 26 Wiener Wettengesetz, VwGH Ra 2020/02/0057 und Ra 2021/02/0223 | `keine_beratung_statt_strafe`, `kunden_ohne_vorstrafen_beim_jugendschutz`
+-- Modultabelle: §§ 23, 24 Abs 2, 4 und 6, 26 Wiener Wettengesetz, VwGH Ra 2020/02/0057 und Ra 2021/02/0223 | `beschlagnahmeMoeglich`, `schliessungMoeglich`
 
 namespace AustrianLawLean.WrWettG.Aufsicht
 
@@ -113,7 +113,7 @@ inductive Bescheinigung where
 
 /-- § 23 Abs 2 Satz 2 und 3: Organe der öffentlichen Aufsicht können vorläufig beschlagnahmen, um sicherzustellen, dass die
     Übertretungen nicht fortgesetzt oder wiederholt werden (`zurVerhinderung`); dann ist die Bescheinigung sofort auszustellen oder
-    zu hinterlassen und die Anzeige an die Behörde zu erstatten. `none`: keine vorläufige Beschlagnahme oder vor dem 7. Juli 2018. -/
+    zu hinterlassen und die Anzeige an die Behörde zu erstatten. Vorausgesetzt ist, dass Übertretungen vorliegen. `none`: keine vorläufige Beschlagnahme oder vor dem 7. Juli 2018. -/
 def vorlaeufigeBeschlagnahme (stichtag : Datum) (zurVerhinderung eigentuemerAnwesend : Bool) : Option Bescheinigung :=
   if Datum.lt stichtag ⟨2018, 7, 7⟩ || !zurVerhinderung then none
   else some (if eigentuemerAnwesend then .ausstellen else .hinterlassen)
@@ -195,7 +195,7 @@ def vernichtungPflicht (stichtag : Datum) (nurZumWetten : Wertung) (rechtskraeft
 def beratungStattStrafe (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2019, 1, 7⟩ then none else some false
 
-/-- Befund (ausgewiesen): Ab dem 7. Jänner 2019 gibt es nie Beratung statt Strafe. -/
+/-- Ausgewiesen (entfaltet nur die Definition). Befund (ausgewiesen): Ab dem 7. Jänner 2019 gibt es nie Beratung statt Strafe. -/
 theorem keine_beratung_statt_strafe (s : Datum) (hs : Datum.lt s ⟨2019, 1, 7⟩ = false) : beratungStattStrafe s = some false := by
   simp [beratungStattStrafe, hs]
 
@@ -278,7 +278,7 @@ def datenartZulaessig : Zweck → Datenart → Bool
 def verarbeitungErmaechtigt (stichtag : Datum) (zweck : Zweck) (wer : Betroffene) (art : Datenart) : Option Bool :=
   if Datum.lt stichtag ⟨2019, 8, 7⟩ then none else some (erfasst zweck wer && datenartZulaessig zweck art)
 
-/-- Befund: Zum Zweck des Kundschafts- und Jugendschutzes ermächtigt Abs 4 zu keinen Vorstrafen, bei keiner Personengruppe. -/
+/-- Ausgewiesen (entfaltet nur die Definition). Befund: Zum Zweck des Kundschafts- und Jugendschutzes ermächtigt Abs 4 zu keinen Vorstrafen, bei keiner Personengruppe. -/
 theorem kunden_ohne_vorstrafen_beim_jugendschutz (s : Datum) (hs : Datum.lt s ⟨2019, 8, 7⟩ = false) (wer : Betroffene) :
     verarbeitungErmaechtigt s .kundenschutz wer .strafgerichtlicheVerurteilungen = some false := by
   simp [verarbeitungErmaechtigt, hs, datenartZulaessig]
