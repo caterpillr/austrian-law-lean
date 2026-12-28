@@ -88,7 +88,7 @@ def zuEntziehen (stichtag : Datum) (v : Voraussetzungen) (fristenFruchtlosAbgela
 /-- § 8 Abs 2 KflG: Ist am Tag `tag` die nächste Überprüfung schon überfällig? Eine Überprüfung im Rahmen der Gemeinschaftslizenz zählt. Endet
     die Fünfjahresfrist an einem freien Tag, ist die Verschiebung offen. -/
 def ueberpruefungUeberfaellig (letzteUeberpruefung tag : Datum) : Option Wertung :=
-  if !(Datum.le fassungAb tag) then none
+  if !(Datum.le fassungAb tag) || Datum.lt letzteUeberpruefung ⟨2000, 1, 1⟩ then none
   else
     let t := Datum.toTag (letzteUeberpruefung.plusJahre 5)
     some ((Ende.aus t (Regel.zivilrecht.ende argKalender t).spaet).rechtzeitig (Datum.toTag tag)).nicht
