@@ -23,7 +23,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Salzburg Heizungs
 
 * **Die Inspektion entfällt bei Gebäuden mit Gebäudeautomation, je nach Gebäudeart.** Für Nichtwohngebäude genügt eine Automation nach Art 14 Abs 4 der Richtlinie (EU) 2018/844; für Wohngebäude ist es eine Überwachungsfunktion zusammen mit einer Steuerungsfunktion (`entfall_nichtwohn`, `entfall_wohn`). Eine Automation im Wohngebäude allein reicht nicht (`wohn_ohne_monitoring`).
 * **Die Grenze liegt bei 70 kW, ausgeschlossen.** Genau 70 000 W sind nicht erfasst, 70 001 W schon (`grenze_70kw`). Ob der Kessel „ausschließlich oder überwiegend“ der Beheizung oder Warmwasserbereitung dient, ist eine Tatsache, die als Eingabe verlangt wird.
-* **Die Fassung ist ein Stichtag.** Vor dem 1. Juni 2020 kennt der Text keinen Entfall nach Abs 3; das Modell liefert dort `offen`, weil die Anwendung auf ältere Anlagen (§ 38 Abs 3 nennt nur die §§ 25 und 26) nicht geklärt ist.
+* **Die Fassung ist ein Stichtag.** Vor dem 1. Juni 2020 kennt die Vorgängerfassung keinen Entfall nach Abs 3; dort wäre nach dem Wortlaut „zehn Jahre“ die Antwort. Welche Fassung für Sachverhalte davor gilt, ist nicht geklärt (§ 38 Abs 3 nennt nur die §§ 25 und 26), deshalb liefert das Modell dort `offen`.
 
 ## Nicht modelliert
 

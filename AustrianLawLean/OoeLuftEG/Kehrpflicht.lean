@@ -20,7 +20,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Oö. Luftreinhalte- und Energ
 
 ## Befunde
 
-* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck ist doppelt so lange gültig wie einer im Überdruck (`unterdruck_laenger`). Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
+* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck wird nur halb so oft auf Dichtheit geprüft wie einer im Überdruck (`unterdruck_laenger`). Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
 * **Anzeige nur bei Beauftragung oder Wechsel.** Die Meldung an die Behörde ist für die erste Beauftragung und jeden Wechsel fällig, sonst nicht (`anzeige_nur_bei_beauftragung`). Das Wort „unverzüglich“ ist ohne Frist im Text; es wird nicht als Tagesfrist gerechnet.
 
 ## Nicht modelliert
@@ -43,7 +43,7 @@ inductive Druckbereich where
   | unterdruck
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 3: Dichtheitsprüfung durch den Rauchfangkehrer, im Überdruckbereich alle fünf, im Unterdruckbereich alle zehn Jahre. -/
+/-- § 32 Abs 3: Dichtheitsprüfung durch den Rauchfangkehrer, im Überdruckbereich alle fünf, im Unterdruckbereich alle zehn Jahre. Annahme: der Fang ist „benützt“ (Abs 3 setzt das voraus); die Behörde kann die Zahl nach Abs 4 ändern, das ist nicht modelliert. -/
 def dichtheitJahre : Druckbereich → Nat
   | .ueberdruck => 5
   | .unterdruck => 10

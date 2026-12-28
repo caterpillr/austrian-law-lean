@@ -20,6 +20,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- Lüftun
 ## Befunde
 
 * **Anders als Burgenland: „mehr als 12 kW“.** Die Pflicht nach § 30 Abs 1 beginnt bei mehr als 12 000 W; eine Anlage mit genau 12 000 W ist nicht erfasst (`grenze_12kw`). Burgenland erfasst dieselbe Leistung „ab 12 kW“ (`BgldHKV.Ueberpruefung`, Satz `zwoelf_kw_grenze`); der Vergleich steht in den Fragen zu diesem Paket.
+* **Abs 7 nimmt Anlagen aus, die die Kriterien des § 23a erfüllen.** Die Überprüfungen müssen dann nicht durchgeführt werden. Das Modell kennt diese Kriterien nicht; alle Ergebnisse gelten nur ohne diese Ausnahme.
 * **Ergebnis bei genau 12 000 W: nicht geregelt, kein Nein.** Der Text legt eine Grenze fest, sagt aber für Anlagen an der Grenze nichts Weiteres; das Modell gibt deshalb `nichtGeregelt` aus und nicht `Nein`.
 * **Zwölfjährige Prüfung über dreijährige hinaus.** Für dieselbe Anlage gelten die dreijährige Überprüfung nach Abs 2 und die zwölfjährige nach Abs 3 zugleich (`zwoelf_ueber_drei`).
 

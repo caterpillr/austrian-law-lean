@@ -21,13 +21,13 @@ theorem frage_bgld_12kw_ja :
   decide
 
 /-- **Frage:** Muss in Wien eine Klimaanlage mit genau 12 kW überprüft werden?
-    **Antwort:** Offen, weil § 30 Abs 1 des Wiener WHLKG 2015 nur „mehr als 12 kW“ erfasst: für genau 12 kW ist keine Pflicht geregelt, das Modell sagt deshalb „nicht geregelt“ und nicht „Nein“. -/
+    **Antwort:** Nein, aus § 30 Abs 1 des Wiener WHLKG 2015 folgt keine Pflicht: sie beginnt bei „mehr als 12 kW“. Das Modell gibt dafür „nicht geregelt“ aus. -/
 theorem frage_wien_12kw_nicht_geregelt :
     AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 = .nichtGeregelt := by
   decide
 
 /-- **Frage:** Muss in Wien eine Klimaanlage mit 13 kW alle drei Jahre überprüft werden?
-    **Antwort:** Ja, nach § 30 Abs 1 WHLKG 2015 (mehr als 12 kW, dreijährige Überprüfung nach Abs 2). -/
+    **Antwort:** Ja, nach § 30 Abs 1 WHLKG 2015 (mehr als 12 kW, dreijährige Überprüfung nach Abs 2), sofern nicht die Ausnahme des Abs 7 greift (Überprüfungen entfallen, wenn die Kriterien des § 23a eingehalten werden; das Modell bildet das nicht ab). -/
 theorem frage_wien_13kw_ja :
     AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 13000 = .jahre 3 := by
   decide
@@ -47,7 +47,7 @@ theorem frage_ooe_biogen_30kw_offen :
   decide
 
 /-- **Frage:** Muss eine Klimaanlage mit 80 kW Kühlleistung in Oberösterreich jährlich überprüft werden?
-    **Antwort:** Ja, nach § 31a Abs 1 (mehr als 70 kW, jährlich), sofern das Gebäude nicht mit Gebäudeautomatisierung nach § 7 Abs 2 ausgestattet ist (dann entfällt die Inspektion nach Abs 1b). -/
+    **Antwort:** Ja, nach § 31a Abs 1 (mehr als 70 kW, jährlich), sofern das Gebäude nicht mit Gebäudeautomatisierung nach § 7 Abs 2 ausgestattet ist (dann entfällt die Inspektion nach Abs 1b). Ein Vertrag nach Abs 1a ist eine Ausnahme nur bei gleichwertiger Wirkung; das Modell gibt dann „offen“ aus. -/
 theorem frage_ooe_klima_80kw_ja :
     AustrianLawLean.OoeLuftEG.Ueberpruefung.klimaPruefung 80000 false false = .jaehrlich := by
   decide
@@ -82,8 +82,8 @@ theorem frage_sbg_wohn_monitoring_entfaellt :
 
 /-! ## Vergleich der Schwellen -/
 
-/-- **Frage:** Ist eine Wärmepumpe mit genau 12 kW in Burgenland und in Wien gleich zu behandeln?
-    **Antwort:** Nein. Burgenland erfasst sie (§ 39 Abs 1, „ab 12 kW“), Wien nicht (§ 30 Abs 1, „mehr als 12 kW“). Das Ergebnis für Wien ist „nicht geregelt“, nicht „Nein“. -/
+/-- **Frage:** Ist eine Klimaanlage mit genau 12 kW in Burgenland und in Wien gleich zu behandeln?
+    **Antwort:** Nein. Burgenland erfasst sie (§ 39 Abs 1, „ab 12 kW“), Wien nicht (§ 30 Abs 1, „mehr als 12 kW“). Burgenland erfasst außerdem Wärmepumpen, Wien nennt sie in § 30 nicht. -/
 theorem frage_bgld_wien_12kw_unterschied :
     AustrianLawLean.BgldHKV.Ueberpruefung.klimaWaermepumpePruefung 12000 false = .jahre 3 ∧
     AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 = .nichtGeregelt := by
