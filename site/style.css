@@ -362,7 +362,7 @@ details > summary { cursor: pointer; }
 .parteien .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .parteien .name svg { flex: none; width: .85rem; fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .parteien button.name { cursor: pointer; } .parteien button.name:hover span { text-decoration: underline; } .parteien button.name:hover svg { stroke: var(--accent); }
-.parteien .stimmen, .parteien .anteil { color: var(--muted); font-size: .92rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.parteien .stimmen, .parteien .prozent { color: var(--muted); font-size: .92rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .parteien [hidden] { display: none; }
 .parteien output { font-size: 1.35rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--farbe); }
 .parteien .draussen output { color: var(--muted); }
@@ -400,7 +400,8 @@ details > summary { cursor: pointer; }
 .eingabe input[type=checkbox] { accent-color: var(--accent); }
 .eingabe small { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
 .eingabe .fehler { margin: .8rem 0 0; color: var(--nein); font-weight: 600; } .eingabe .fehler:empty { display: none; }
-.eingabe .knoepfe { justify-content: flex-end; margin: 1.2rem 0 0; }
+.eingabe .knoepfe { position: sticky; bottom: -1.3rem; justify-content: flex-end; margin: .6rem -1.3rem -1.3rem; padding: .8rem 1.3rem 1.1rem; background: var(--bg); }
+@media (max-width: 26rem) { .eingabe .knoepfe button { padding-inline: .55rem; font-size: .9rem; } }
 .eingabe .knoepfe .haupt { color: var(--bg); background: var(--accent); }
 .eingabe .knoepfe .weg { margin-right: auto; color: var(--nein); border-color: var(--nein); }
 .bogen svg { display: block; width: 100%; max-width: 25rem; margin: 0 auto; overflow: visible; }

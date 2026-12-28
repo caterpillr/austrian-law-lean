@@ -137,11 +137,11 @@ tupel = lambda t: re.findall(r"⟨(\d+), (\d+), (\d+), true⟩", t)
 if not satz or tupel(satz[0]) != tupel(START) or f"some [{satz[1]}]" not in START:
     fehler.append("Startseite: Lean-Beispiel der Wahl weicht von `rechner_beispiele` ab")
 for ort, text in (("Mandatsrechner", SEITE), ("Startseite", START)):
-    zeilen = re.findall(r'<span class="stimmen">([\d\u00a0]+) Stimmen</span><span class="anteil">[\d,]+ %</span><output>(\d+)</output>', text)
+    zeilen = re.findall(r'<span class="stimmen">([\d\u00a0]+) Stimmen</span><span class="prozent">[\d,]+ %</span><output>(\d+)</output>', text)
     if not satz or [z.replace("\u00a0", "") for z, _ in zeilen] != [t[0] for t in tupel(satz[0])] or ", ".join(m for _, m in zeilen) != satz[1]:
         fehler.append(f"{ort}: Beispielzeilen weichen von `rechner_beispiele` ab")
 
-REST = "fc75dff4f66366c1"
+REST = "d5b4ffba9fba7979"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:

@@ -147,7 +147,7 @@ export function einrichten(wurzel: HTMLElement): void {
     liste.innerHTML = ps.map((p, i) => `<li class="p${i % 8}"><button type="button" class="name" data-i="${i}" aria-haspopup="dialog" aria-label="${esc(p.name)} bearbeiten">`
       + `<span>${esc(p.name)}</span>${STIFT}</button><span class="stimmen"></span>`
       + `<button type="button" class="chip" data-i="${i}" title="Ein Mandat direkt in einem Regionalwahlkreis gewonnen" hidden>Grundmandat</button>`
-      + `<span class="anteil"></span><output></output><span class="schiene"><i title="4-Prozent-Hürde"></i>${regler(`data-i="${i}"`, p.stimmen, ende, 5000, `Stimmen ${p.name}`)}</span></li>`).join('');
+      + `<span class="prozent"></span><output></output><span class="schiene"><i title="4-Prozent-Hürde"></i>${regler(`data-i="${i}"`, p.stimmen, ende, 5000, `Stimmen ${p.name}`)}</span></li>`).join('');
   }
   function rechnen() {
     const ein = eingabe(ps), gesamt = ein.reduce((a, p) => a + p.stimmen, 0), e = drittes(ein);
@@ -170,7 +170,7 @@ export function einrichten(wurzel: HTMLElement): void {
       z.querySelector<HTMLElement>('.stimmen')!.hidden = unter;
       const chip = z.querySelector<HTMLElement>('.chip')!; chip.hidden = !unter; chip.setAttribute('aria-pressed', String(p.grundmandate > 0));
       chip.setAttribute('aria-label', `${p.name}: Grundmandat`);
-      z.querySelector('.anteil')!.textContent = prozent(p.stimmen, gesamt);
+      z.querySelector('.prozent')!.textContent = prozent(p.stimmen, gesamt);
       z.querySelector('output')!.textContent = e.art === 'verteilt' ? mandate[i] + (e.los[i] ? '+?' : '') : '–';
       z.querySelector('input')!.setAttribute('aria-valuetext', `${zahl(p.stimmen)} Stimmen, ${prozent(p.stimmen, gesamt)}, ${mehrzahl(mandate[i]!, 'Mandat', 'Mandate')}`);
       // 4 % aller Stimmen, die eigenen mitgezählt: ein Vierundzwanzigstel der übrigen
@@ -179,7 +179,7 @@ export function einrichten(wurzel: HTMLElement): void {
     const [titel, text] = begruendung(ein, e, gesamt).split('|');
     aus.innerHTML = `<b>${esc(titel!)}</b> ${esc(text!)}`;
     if (!probe || !beispiel || !womit) return;
-    probe.innerHTML = ein.map((p, i) => {
+    probe.innerHTML = ein.map((p) => {
       const drin = ueberSperrklausel(p.stimmen, gesamt, p.grundmandate), g = drin && 25 * p.stimmen < gesamt;
       return `<li${drin ? '' : ' class="nein"'}><code>${g ? `0 &lt; ${p.grundmandate}` : `${gesamt} ≤ 25 * ${p.stimmen}`}</code><span>${esc(p.name)}${g ? ': Grundmandat' : ''}</span></li>`;
     }).join('');
@@ -206,12 +206,12 @@ export function einrichten(wurzel: HTMLElement): void {
       { k: 'name', label: 'Name', wert: p.name },
       { k: 'stimmen', label: 'Gültige Stimmen', wert: p.stimmen },
       { k: 'grundmandate', label: 'Grundmandate', wert: jetzt.grundmandate, hoechstens: MITGLIEDER,
-        hinweis: 'Direkt in einem Regionalwahlkreis gewonnen (1. Verfahren). Eines genügt, um auch unter 4 % hineinzukommen. Ohne eigene Angabe schätzt die App sie nach den Stimmen.' },
-      { k: 'vorher', label: 'Mandate aus dem 1. und 2. Verfahren zusammen', wert: jetzt.vorher, hoechstens: MITGLIEDER,
-        hinweis: 'Samt den Grundmandaten. Diese behält die Partei jedenfalls.' },
+        hinweis: 'Direkt in einem Regionalwahlkreis gewonnen. Eines genügt, um auch unter 4 % hineinzukommen.' },
+      { k: 'vorher', label: 'Mandate aus den Bundesländern', wert: jetzt.vorher, hoechstens: MITGLIEDER,
+        hinweis: 'Aus dem 1. und 2. Verfahren, samt den Grundmandaten. Die Partei behält sie.' },
       { k: 'bundesvorschlag', label: 'Bundeswahlvorschlag eingebracht', wert: p.bundesvorschlag, hinweis: 'Nur damit nimmt sie an der bundesweiten Verteilung teil.' },
     ], (w) => {
-      if (Number(w.vorher) < Number(w.grundmandate)) return 'Die Grundmandate zählen mit: Aus dem 1. und 2. Verfahren können es nicht weniger sein.';
+      if (Number(w.vorher) < Number(w.grundmandate)) return 'Die Mandate aus den Bundesländern enthalten die Grundmandate, es können also nicht weniger sein.';
       const { grundmandate, vorher, ...rest } = w;
       Object.assign(p, rest);
       if (grundmandate !== jetzt.grundmandate || vorher !== jetzt.vorher) Object.assign(p, { grundmandate, vorher, fest: true });
@@ -245,7 +245,7 @@ export function landEinrichten(wurzel: HTMLElement): void {
     const ende = skala(ps.flatMap((p) => p.regional), 100_000);
     kreise.innerHTML = Array.from({ length: anzahl() }, (_, k) => `<section><h4>Regionalwahlkreis ${k + 1}</h4><ul class="parteien">`
       + ps.map((p, i) => `<li class="p${i % 8}"><button type="button" class="name" data-i="${i}" aria-haspopup="dialog" aria-label="${esc(p.name)} bearbeiten"><span>${esc(p.name)}</span>${STIFT}</button>`
-        + `<span class="stimmen"></span><span class="anteil"></span><output></output><span class="schiene">`
+        + `<span class="stimmen"></span><span class="prozent"></span><output></output><span class="schiene">`
         + `${regler(`data-i="${i}" data-kreis="${k}"`, p.regional[k]!, ende, 500, `Stimmen ${p.name} im Regionalwahlkreis ${k + 1}`)}</span></li>`).join('') + '</ul></section>').join('');
     weg.disabled = anzahl() === 1; rechnen();
   }
@@ -256,7 +256,7 @@ export function landEinrichten(wurzel: HTMLElement): void {
       const summe = ps.reduce((a, p) => a + p.regional[k]!, 0);
       [...s.querySelectorAll('li')].forEach((z, i) => {
         const st = ps[i]!.regional[k]!, m = e.zeilen[i]!.regional[k]!;
-        z.querySelector('.stimmen')!.textContent = `${zahl(st)} Stimmen`; z.querySelector('.anteil')!.textContent = prozent(st, summe);
+        z.querySelector('.stimmen')!.textContent = `${zahl(st)} Stimmen`; z.querySelector('.prozent')!.textContent = prozent(st, summe);
         z.querySelector('output')!.textContent = String(m);
         z.querySelector('input')!.setAttribute('aria-valuetext', `${zahl(st)} Stimmen, ${mehrzahl(m, 'Grundmandat', 'Grundmandate')}`);
       });

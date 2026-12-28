@@ -553,19 +553,23 @@ theorem summe_183 (ps : List Partei) (v : Verteilung) (h : ermittlung ps = .vert
     exact (rechne_verteilt ps hs' _ _ _ _ h).1
   · simp at h
 
-/-- Stehen die Mandate ohne Los fest, sind es zusammen 183. -/
-theorem ohne_los_183 (ps : List Partei) (m : List Nat) (h : mandateOhneLos (ermittlung ps) = some m) : m.sum = 183 := by
-  cases he : ermittlung ps with
+private theorem mandateOhneLos_some {e : Ergebnis} {m : List Nat} (h : mandateOhneLos e = some m) :
+    ∃ v, e = .verteilt v ∧ v.losMandate = 0 ∧ v.mandate = m := by
+  cases e with
   | verteilt v =>
-    have hs := summe_183 ps v he
-    simp only [he, mandateOhneLos] at h
+    simp only [mandateOhneLos] at h
     split at h
     · rename_i hl
-      have hl' : v.losMandate = 0 := by simpa using hl
-      have hm : v.mandate = m := by simpa using h
-      rw [← hm]; omega
+      exact ⟨v, rfl, by simpa using hl, by simpa using h⟩
     · simp at h
-  | _ => simp [he, mandateOhneLos] at h
+  | _ => simp [mandateOhneLos] at h
+
+/-- Stehen die Mandate ohne Los fest, sind es zusammen 183. -/
+theorem ohne_los_183 (ps : List Partei) (m : List Nat)
+    (h : mandateOhneLos (ermittlung ps) = some m) : m.sum = 183 := by
+  obtain ⟨v, he, _, rfl⟩ := mandateOhneLos_some h
+  have := summe_183 ps v he
+  omega
 
 /-- Das Ausgangsbeispiel des Mandatsrechners und ein Gleichstand. -/
 theorem rechner_beispiele :
