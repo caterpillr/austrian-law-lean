@@ -48,21 +48,21 @@ theorem frage_fernbleiben : verbleibendeWiederholungen 0 1 = 2 := by decide
 /-- **Frage:** Können Sie den Widerspruch gegen die Entscheidung der Schule per E-Mail schicken?
     **Antwort:** Nein. E-Mail ist ausgeschlossen, auch innerhalb der fünf Tage (§ 62 Abs 1 SchUG-BKV). -/
 theorem frage_email :
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 2⟩ .email = .nein :=
-  email_nie _ _ _ _
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 2⟩ .email true = .nein :=
+  email_nie _ _ _ _ _
 
 /-- **Frage:** Die Entscheidung wurde Ihnen am Dienstag, 1. Juli 2025, zugestellt. Reicht der schriftliche Widerspruch am
     Montag, 7. Juli?
     **Antwort:** Offen. Der fünfte Tag ist ein Sonntag, und ob sich das Ende verschiebt, sagt das Gesetz nicht (§ 62 Abs 1 und 2
     SchUG-BKV). Sicher ist der Freitag davor. -/
 theorem frage_widerspruch_montag :
-    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich = .offen := by
+    widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich true = .offen := by
   decide +kernel
 
 /-- **Frage:** Sie wurden in einem Modul gar nicht beurteilt, weil Sie zur angeordneten Leistungsfeststellung nicht gekommen
     sind: Dürfen Sie dazu ein Kolloquium ablegen?
     **Antwort:** Ja, auch ein nicht beurteiltes Modul berechtigt dazu (§ 23 Abs 1 SchUG-BKV). -/
-theorem frage_kolloquium_unbeurteilt : kolloquiumOffen .nichtBeurteilt = true := by decide
+theorem frage_kolloquium_unbeurteilt : kolloquiumOffen .nichtBeurteilt false = .ja := by decide
 
 /-- **Frage:** Sie treten als Externistin oder Externist an und haben für ein Prüfungsgebiet schon ein Zeugnis einer öffentlichen
     Schule: Können Sie sich die Prüfung darin ersparen?

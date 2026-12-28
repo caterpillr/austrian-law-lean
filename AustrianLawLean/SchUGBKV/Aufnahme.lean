@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 28. Dezember 2026 (Abruf über die Webseite des RIS), CC BY 4.0.
-SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 5 `NOR40136189` (ab 15. Februar 2012), § 6 `NOR40119680` (ab
-1. September 2010), § 7 `NOR40196894` (ab 1. September 2017).
+SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 5 (`NOR40136189`) (ab 15. Februar 2012), § 6 (`NOR40119680`) (ab
+1. September 2010), § 7 (`NOR40196894`) (ab 1. September 2017).
 
 Zitate (wörtlich):
 * **§ 6 Abs 1 Z 2:** „die Voraussetzungen gemäß § 5 Abs. 1 nicht erfüllt und wichtige in seiner Person liegende Gründe, die die
@@ -31,12 +31,16 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV‘ (BVwG, 32 Treffer; die ze
 
 * **Wichtige Gründe helfen nur, wenn alle ordentlichen Bewerber untergekommen sind (`wichtige_gruende_nachrangig`).**
 
+**Lesart zu § 7 Abs 4:** Ob die fehlenden ‚schulrechtlichen Aufnahmsvoraussetzungen‘ auch bei einer Aufnahme als außerordentlicher
+Studierender nach § 6 Abs 1 Z 2 den Vertrag unwirksam machen, sagt der Text nicht: `offen`.
+
 **Annahmen:** Die Eignung (§ 5 Abs 1 Z 2) und die gesetzlichen Aufnahmsvoraussetzungen (Z 1) sind Eingaben. Die Ausnahme des
 § 6 Abs 4 (Privatschulen ohne Beitrag des Bundes zum Personalaufwand) gilt für Abs 2 zweiter Satz und Abs 3.
 
 ## Geltungsbeginn
 
-§ 6 in der geltenden Fassung seit 1. September 2010, § 7 seit 1. September 2017; `ausserordentlichStichtag` und
+§ 6 in der geltenden Fassung wirkt je Schule nach Verordnung ab dem Schuljahr 2010/11 oder 2011/12 (§ 69 Abs 6); `ausserordentlichStichtag`
+antwortet erst ab 1. September 2011. § 7 seit 1. September 2017; `ausserordentlichStichtag` und
 `verspaetetStichtag` geben davor `none`. § 5 Abs 1 Z 3 und seine Stichtage stehen in `SchUGBKV.Dauer`.
 
 ## Nicht modelliert
@@ -44,7 +48,7 @@ Abgefragt am 28. Dezember 2026 im RIS: ‚SchUG-BKV‘ (BVwG, 32 Treffer; die ze
 * @nicht-modelliert 10010057/p7/abs2: Aufnahmsentscheidung nach selbst festzulegenden Kriterien des Schulleiters und ihre Bekanntmachung.
 * Einstufungsprüfung (§ 5 Abs 3), Aufnahmsverfahren mit Kriterien und Bekanntmachung (§ 7 Abs 2), Aufnahms- und
   Eignungsprüfungen (§§ 8 bis 10).
-* Die Beachtung des § 32 Abs 1 Z 5 bei der Aufnahme zu einzelnen Modulen (§ 6 Abs 2 Satz 1) als eigene Prüfung.
+* @nicht-modelliert 10010057/p7/abs1/satz1: Festlegung und Bekanntmachung der Anmeldefrist durch den Schulleiter.
 
 ## Keine Lücke behauptet
 
@@ -76,24 +80,28 @@ structure Bewerbung where
   wichtigeGruende : Wertung
   /-- Die Aufnahme zu einzelnen Modulen verursacht zusätzlichen Aufwand. -/
   zusatzaufwand : Bool
+  /-- § 6 Abs 2 Satz 1: Beim Besuch einzelner Module ist § 32 Abs 1 Z 5 beachtet (kein Modul, dessen letztmögliches Kolloquium
+      negativ war). -/
+  z5Beachtet : Wertung
   /-- Alle als ordentliche Studierende in Betracht kommenden Bewerber sind aufgenommen. -/
   alleOrdentlichenAufgenommen : Bool
   /-- Privatschule ohne Beitrag des Bundes zum Personalaufwand (§ 6 Abs 4). -/
   privatOhneBundesbeitrag : Bool
 
-/-- @key 10010057/p6/abs1, 10010057/p6/abs2/satz2, 10010057/p6/abs3, 10010057/p6/abs4
+/-- @key 10010057/p6/abs1, 10010057/p6/abs2, 10010057/p6/abs3, 10010057/p6/abs4
     § 6: Kommt die Aufnahme als außerordentlicher Studierender in Betracht? Z 1 (einzelne Module) nur ohne Zusatzaufwand; Z 2
     (Voraussetzungen nicht erfüllt, wichtige Gründe) nur, wenn alle ordentlichen Bewerber aufgenommen sind. Abs 4 hebt beide
     Schranken für bestimmte Privatschulen auf. -/
 def ausserordentlich (b : Bewerbung) : Wertung :=
-  let z1 := Wertung.ofBool (b.einzelneModule && (b.privatOhneBundesbeitrag || !b.zusatzaufwand))
+  let z1 := Wertung.und (Wertung.ofBool (b.einzelneModule && (b.privatOhneBundesbeitrag || !b.zusatzaufwand))) b.z5Beachtet
   let z2 := Wertung.und (Wertung.ofBool (!b.erfuelltOrdentlich && (b.privatOhneBundesbeitrag || b.alleOrdentlichenAufgenommen)))
     b.wichtigeGruende
   Wertung.oder z1 z2
 
 def muster : Bewerbung :=
   { erfuelltOrdentlich := false, einzelneModule := false, wichtigeGruende := .ja, zusatzaufwand := false,
-    alleOrdentlichenAufgenommen := true, privatOhneBundesbeitrag := false }
+    alleOrdentlichenAufgenommen := true, privatOhneBundesbeitrag := false,
+    z5Beachtet := .ja }
 
 /-- Für jede Bewerbung ohne Wunsch nach einzelnen Modulen: Ist an einer nicht befreiten Schule noch ein ordentlicher Bewerber
     offen, gibt es keine Aufnahme, auch bei wichtigen Gründen. -/
@@ -112,13 +120,14 @@ example : ausserordentlich muster = .ja ∧ ausserordentlich { muster with wicht
     ausserordentlich { muster with alleOrdentlichenAufgenommen := false } = .nein ∧
     ausserordentlich { muster with alleOrdentlichenAufgenommen := false, privatOhneBundesbeitrag := true } = .ja ∧
     ausserordentlich { muster with erfuelltOrdentlich := true, einzelneModule := true } = .ja ∧
+    ausserordentlich { muster with erfuelltOrdentlich := true, einzelneModule := true, z5Beachtet := .offen } = .offen ∧
     ausserordentlich { muster with erfuelltOrdentlich := true, einzelneModule := true, zusatzaufwand := true } = .nein ∧
     ordentlich true true false = true ∧ ordentlich true true true = false := by decide
 
 def ausserordentlichStichtag (tag : Datum) (b : Bewerbung) : Option Wertung :=
-  if Datum.le ⟨2010, 9, 1⟩ tag then some (ausserordentlich b) else none
+  if Datum.le ⟨2011, 9, 1⟩ tag then some (ausserordentlich b) else none
 
-example : ausserordentlichStichtag ⟨2010, 8, 31⟩ muster = none ∧ ausserordentlichStichtag ⟨2010, 9, 1⟩ muster = some .ja := by
+example : ausserordentlichStichtag ⟨2011, 8, 31⟩ muster = none ∧ ausserordentlichStichtag ⟨2011, 9, 1⟩ muster = some .ja := by
   decide +kernel
 
 /-- @key 10010057/p7/abs1/satz2, 10010057/p7/abs4
@@ -128,12 +137,16 @@ def verspaetetNichtAusgeschlossen (privat verspaetet zusatzaufwand : Bool) : Opt
   if privat then none else some (!verspaetet || !zusatzaufwand)
 
 /-- @key 10010057/p7/abs4/satz3
-    § 7 Abs 4: Der Aufnahmevertrag einer Privatschule ist unwirksam, wenn die schulrechtlichen Voraussetzungen fehlen. -/
-def privatvertragUnwirksamFestgestellt (privat voraussetzungen : Bool) : Bool := privat && !voraussetzungen
+    § 7 Abs 4: Ist der Aufnahmevertrag einer Privatschule unwirksam? `voraussetzungen`: die schulrechtlichen
+    Aufnahmsvoraussetzungen sind erfüllt; `ausserordentlichZ2`: aufgenommen nach § 6 Abs 1 Z 2 (Lesart im Kopf). Für andere
+    Schulen ist der Satz nicht einschlägig (`nein`: es gibt keinen Vertrag, den er unwirksam macht). -/
+def privatvertragUnwirksam (privat voraussetzungen ausserordentlichZ2 : Bool) : Wertung :=
+  if !privat || voraussetzungen then .nein else if ausserordentlichZ2 then .offen else .ja
 
 example : verspaetetNichtAusgeschlossen false true false = some true ∧ verspaetetNichtAusgeschlossen false true true = some false ∧
-    verspaetetNichtAusgeschlossen true true true = none ∧ privatvertragUnwirksamFestgestellt true false = true ∧
-    privatvertragUnwirksamFestgestellt false false = false := by decide
+    verspaetetNichtAusgeschlossen true true true = none ∧ privatvertragUnwirksam true false false = .ja ∧
+    privatvertragUnwirksam true false true = .offen ∧
+    privatvertragUnwirksam false false false = .nein := by decide
 
 def verspaetetStichtag (anmeldung : Datum) (privat verspaetet zusatzaufwand : Bool) : Option (Option Bool) :=
   abTag ⟨2017, 9, 1⟩ anmeldung (verspaetetNichtAusgeschlossen privat verspaetet zusatzaufwand)

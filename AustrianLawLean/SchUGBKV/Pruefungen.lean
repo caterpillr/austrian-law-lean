@@ -1,5 +1,6 @@
 import AustrianLawLean.SchUGBKV.Aufnahme
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # SchUG-BKV: abschließende Prüfungen und Externistenprüfungen (§§ 35, 36, 38, 40, 42)
@@ -7,9 +8,9 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 28. Dezember 2026 (Abruf über die Webseite des RIS), CC BY 4.0.
-SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 35 `NOR40275527` (ab 19. Februar 2026), § 36 `NOR40247620` (ab
-1. November 2022), § 38 `NOR40282017` (ab 3.
-Dezember 2026; Abs 6 lautet ebenso in `NOR40240079`, Stand 2. Dezember 2026, und `NOR40182203`, Stand 1. Jänner 2017), § 40 `NOR40240080` (31. Dezember 2021 bis 31. August 2027), § 42 `NOR40282019` (ab
+SchUG-BKV, Gesetzesnummer `10010057`. Dokumentnummern: § 35 (`NOR40275527`) (ab 19. Februar 2026), § 36 (`NOR40247620`) (ab
+1. November 2022), § 38 (`NOR40282017`) (ab 3.
+Dezember 2026; Abs 6 lautet ebenso in `NOR40240079`, Stand 2. Dezember 2026, und `NOR40182203`, Stand 1. Jänner 2017), § 40 (`NOR40240080`) (31. Dezember 2021 bis 31. August 2027), § 42 (`NOR40282019`) (ab
 3. Dezember 2026).
 
 Zitate (wörtlich):
@@ -76,6 +77,19 @@ steht so in der Fassung ab 3. Dezember 2026 und in der unmittelbar vorigen (`NOR
 * @nicht-modelliert 10010057/p42/abs9: Aufgabenstellung und Prüfungsform; die schriftliche Form hängt an Schularbeiten im Lehrplan.
 * @nicht-modelliert 10010057/p42/abs12: Protokoll und sinngemäße Anwendung der §§ 20, 24, 35, 36, 38 bis 40; wie weit § 40 neben
   Abs 10 reicht, ist nicht geprüft.
+* @nicht-modelliert 10010057/p36/abs2/satz1: Antrag auf Zulassung und dessen Zurücknahme.
+* @nicht-modelliert 10010057/p36/abs2/satz2: Zeitpunkt der zulässigen Zurücknahme.
+* @nicht-modelliert 10010057/p38/abs2/satz1: Zuständigkeit für die Beurteilung der abschließenden Arbeit.
+* @nicht-modelliert 10010057/p38/abs5/satz1: Festsetzung aus Teilbeurteilungen durch die Kommission.
+* @nicht-modelliert 10010057/p40/abs3/satz2: Übergangsregeln in der Prüfungsordnung bei geänderten standardisierten Gebieten.
+* @nicht-modelliert 10010057/p40/abs3/satz3: Nach drei Jahren geltende Vorschriften; Vergleichbarkeit früherer Prüfungen.
+* @nicht-modelliert 10010057/p42/abs1/satz1: Gegenstände der Externistenprüfung (Z 1 bis 4).
+* @nicht-modelliert 10010057/p42/abs1/z1: Art der Externistenprüfung.
+* @nicht-modelliert 10010057/p42/abs1/z2: Art der Externistenprüfung.
+* @nicht-modelliert 10010057/p42/abs1/z3: Art der Externistenprüfung.
+* @nicht-modelliert 10010057/p42/abs1/z4: Art der Externistenprüfung.
+* Beschlussfassung der Prüfungskommission (§ 34 Abs 3: Anwesenheit, unbedingte Mehrheit, Stimme des Vorsitzes), rechenbar, aber
+  hier nicht geführt.
 * Prüfungskommission (§ 34), Aufgabenstellung und Prüfungsvorgang (§ 37), Zeugnisse (§ 39), Zusatzprüfungen (§ 41).
 * Die Prüfungsfenster des § 35 Abs 2 (Wochen des Schuljahres nach Schulzeitrecht) und die Vorprüfungstermine (Abs 1).
 * Die Übergangsfrist von drei Jahren des § 40 Abs 3 für geänderte Prüfungsvorschriften.
@@ -92,6 +106,7 @@ namespace AustrianLawLean.SchUGBKV.Pruefungen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SchUGBKV.Aufnahme (abTag)
+open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## Gesamtbeurteilung (§ 38 Abs 6) -/
 
@@ -177,9 +192,10 @@ example : zulassungsvoraussetzungen true true true false false = true ∧ zulass
 
 /-! ## Wiederholungen (§§ 36 Abs 2, 40 Abs 1, 42 Abs 10) -/
 
-/-- @key 10010057/p40/abs1, 10010057/p36/abs2
+/-- @key 10010057/p40/abs1, 10010057/p36/abs2/satz3
     § 40 Abs 1 mit § 36 Abs 2: höchstens drei Wiederholungen; jede genommene Wiederholung und jedes nicht gerechtfertigte
-    Fernbleiben (ohne zulässige Zurücknahme des Antrags) kostet eine. -/
+    Fernbleiben (ohne zulässige Zurücknahme des Antrags) kostet eine. Beim Fernbleiben von der mündlichen Kompensationsprüfung
+    geht nach § 36 Abs 2 diese verloren; dafür gilt die Funktion nicht. -/
 def verbleibendeWiederholungen (wiederholt unentschuldigt : Nat) : Nat := 3 - (wiederholt + unentschuldigt)
 
 /-- Für alle Zahlen: Ein unentschuldigtes Fernbleiben wirkt wie eine verbrauchte Wiederholung. -/
@@ -208,12 +224,14 @@ example : wiederholungenStichtag ⟨2022, 10, 31⟩ 0 0 = none ∧ wiederholunge
 
 /-- @key 10010057/p35/abs3
     § 35 Abs 3: Teilprüfungen vor dem ersten Hauptprüfungstermin auf Antrag, wenn die Unterrichtsgegenstände positiv
-    abgeschlossen sind oder in ihnen Modulprüfungen (§ 23a) bestanden wurden. -/
-def vorgezogenZulaessig (antrag gegenstaendePositiv modulpruefungen : Bool) : Bool :=
-  antrag && (gegenstaendePositiv || modulpruefungen)
+    abgeschlossen sind oder in ihnen Modulprüfungen (§ 23a) bestanden wurden. `vorHaupttermin`: Die Teilprüfung liegt vor dem
+    Termin der erstmaligen Zulassung zur Hauptprüfung. -/
+def vorgezogenZulaessig (antrag vorHaupttermin gegenstaendePositiv modulpruefungen : Bool) : Bool :=
+  antrag && vorHaupttermin && (gegenstaendePositiv || modulpruefungen)
 
-example : vorgezogenZulaessig true false true = true ∧ vorgezogenZulaessig true true false = true ∧
-    vorgezogenZulaessig false true true = false ∧ vorgezogenZulaessig true false false = false := by decide
+example : vorgezogenZulaessig true true false true = true ∧ vorgezogenZulaessig true true true false = true ∧
+    vorgezogenZulaessig false true true true = false ∧ vorgezogenZulaessig true false true true = false ∧
+    vorgezogenZulaessig true true false false = false := by decide
 
 /-- @key 10010057/p38/abs5/satz2
     § 38 Abs 5 Satz 2: Nach negativer Klausurarbeit und mündlicher Kompensationsprüfung lautet das Prüfungsgebiet auf
@@ -224,23 +242,25 @@ example : kompensationsnoteMoeglich 2 = false ∧ kompensationsnoteMoeglich 3 = 
     kompensationsnoteMoeglich 6 = false := by decide
 
 /-- @key 10010057/p40/abs3/satz1
-    § 40 Abs 3 Satz 1: Gelten für die Wiederholung einer Teilprüfung der Vorprüfung oder eines nicht standardisierten
-    Prüfungsgebiets noch die Prüfungsvorschriften des ersten Antretens? Drei Jahre ab dem ersten Antreten; die drei Tage nach
-    dem rechnerischen Ende sind `offen` (Verschiebung nicht geführt). -/
-def alteVorschriften (erstesAntreten wiederholung : Datum) : Wertung :=
-  if Datum.le wiederholung (Datum.plusJahre erstesAntreten 3) then .ja
-  else if Datum.le wiederholung (Datum.plusTage (Datum.plusJahre erstesAntreten 3) 3) then .offen
-  else .nein
+    § 40 Abs 3 Satz 1: Gelten für die Wiederholung noch die Prüfungsvorschriften des ersten Antretens? Drei Jahre ab diesem;
+    fällt das Ende auf einen freien Tag, ist die Verschiebung offen. Der Satz gilt für Teilprüfungen der Vorprüfung und nicht
+    standardisierte Prüfungsgebiete; für standardisierte `none`. -/
+def alteVorschriften (r : Regel) (k : Fristkalender) (standardisiert : Bool) (erstesAntreten wiederholung : Datum) :
+    Option Wertung :=
+  let t := Datum.toTag (Datum.plusJahre erstesAntreten 3)
+  if standardisiert then none else some ((Ende.aus t (r.verschiebe k true t)).rechtzeitig (Datum.toTag wiederholung))
 
-example : alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja ∧ alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = .offen ∧
-    alteVorschriften ⟨2023, 6, 1⟩ ⟨2026, 6, 5⟩ = .nein := by decide +kernel
+example : alteVorschriften .art5 { freieTage := [], keineFeiertage := [] } false ⟨2023, 6, 7⟩ ⟨2026, 6, 7⟩ = some .ja ∧
+    alteVorschriften .art5 { freieTage := [], keineFeiertage := [] } false ⟨2023, 6, 7⟩ ⟨2026, 6, 8⟩ = some .offen ∧
+    alteVorschriften .art5 { freieTage := [], keineFeiertage := [] } false ⟨2023, 6, 7⟩ ⟨2026, 6, 9⟩ = some .nein ∧
+    alteVorschriften .art5 { freieTage := [], keineFeiertage := [] } true ⟨2023, 6, 7⟩ ⟨2026, 6, 7⟩ = none := by decide +kernel
 
 /-! ## Externistenprüfungen (§ 42 Abs 1, 7, 8, 11) -/
 
-/-- @key 10010057/p42/abs1
-    § 42 Abs 1 letzter Satz: An Schulen und Sonderformen für Berufstätige nur, wenn es keinen vergleichbaren Lehrplan einer
-    Tagesform gibt. -/
-def externistenAnBerufstaetigenform (vergleichbareTagesform : Bool) : Bool := !vergleichbareTagesform
+/-- @key 10010057/p42/abs1/s1
+    § 42 Abs 1 letzter Satz: An Schulen und Sonderformen für Berufstätige nur dann, wenn es keinen vergleichbaren Lehrplan einer
+    Tagesform gibt. Notwendige Bedingung: `true` heißt nur, dass dieser Satz nicht entgegensteht. -/
+def externistenAnBerufstaetigenformNichtAusgeschlossen (vergleichbareTagesform : Bool) : Bool := !vergleichbareTagesform
 
 /-- @key 10010057/p42/abs7, 10010057/p42/abs8
     § 42 Abs 7 und 8: Aufnahmsvoraussetzungen der Ausbildung; bei praktischer Unterweisung im Lehrplan zusätzlich der Nachweis
@@ -253,27 +273,30 @@ def externistenZulassung (aufnahmsvoraussetzungen praktisch fertigkeitenNachgewi
     Schule mit Öffentlichkeitsrecht oder ein Externistenprüfungszeugnis. -/
 def externistenBefreiung (antrag zeugnisNachweis : Bool) : Bool := antrag && zeugnisNachweis
 
-example : externistenAnBerufstaetigenform true = false ∧ externistenAnBerufstaetigenform false = true ∧
+example : externistenAnBerufstaetigenformNichtAusgeschlossen true = false ∧ externistenAnBerufstaetigenformNichtAusgeschlossen false = true ∧
     externistenZulassung true true false = false ∧ externistenZulassung true true true = true ∧
     externistenZulassung true false false = true ∧ externistenZulassung false false true = false ∧
     externistenBefreiung true true = true ∧ externistenBefreiung false true = false ∧
     externistenBefreiung true false = false := by decide
 
-def vorgezogenStichtag (antragstag : Datum) (antrag positiv module : Bool) : Option Bool :=
-  abTag ⟨2017, 9, 16⟩ antragstag (vorgezogenZulaessig antrag positiv module)
+def vorgezogenStichtag (antragstag : Datum) (antrag vor positiv module : Bool) : Option Bool :=
+  abTag ⟨2017, 9, 16⟩ antragstag (vorgezogenZulaessig antrag vor positiv module)
 
 def kompensationsnoteStichtag (haupttermin note : Nat) : Option Bool :=
   if 2017 ≤ haupttermin then some (kompensationsnoteMoeglich note) else none
 
-def alteVorschriftenStichtag (erstesAntreten wiederholung : Datum) : Option Wertung :=
-  abTag ⟨2021, 12, 31⟩ wiederholung (alteVorschriften erstesAntreten wiederholung)
+def alteVorschriftenStichtag (r : Regel) (k : Fristkalender) (standardisiert : Bool) (erstesAntreten wiederholung : Datum) :
+    Option Wertung :=
+  if Datum.le ⟨2021, 12, 31⟩ wiederholung then alteVorschriften r k standardisiert erstesAntreten wiederholung else none
 
 def externistenZulassungStichtag (antrag : Datum) (voraussetzungen praktisch nachgewiesen : Bool) : Option Bool :=
   abTag ⟨2021, 8, 25⟩ antrag (externistenZulassung voraussetzungen praktisch nachgewiesen)
 
-example : vorgezogenStichtag ⟨2017, 9, 15⟩ true true true = none ∧ vorgezogenStichtag ⟨2017, 9, 16⟩ true true true = some true ∧
+example : vorgezogenStichtag ⟨2017, 9, 15⟩ true true true true = none ∧
+    vorgezogenStichtag ⟨2017, 9, 16⟩ true true true true = some true ∧
     kompensationsnoteStichtag 2016 3 = none ∧ kompensationsnoteStichtag 2017 3 = some true ∧
-    alteVorschriftenStichtag ⟨2018, 1, 1⟩ ⟨2021, 1, 1⟩ = none ∧ alteVorschriftenStichtag ⟨2023, 1, 1⟩ ⟨2024, 1, 1⟩ = some .ja ∧
+    alteVorschriftenStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2018, 1, 1⟩ ⟨2021, 1, 1⟩ = none ∧
+    alteVorschriftenStichtag .art5 { freieTage := [], keineFeiertage := [] } false ⟨2023, 1, 1⟩ ⟨2024, 1, 1⟩ = some .ja ∧
     externistenZulassungStichtag ⟨2021, 8, 24⟩ true false false = none ∧
     externistenZulassungStichtag ⟨2021, 8, 25⟩ true false false = some true := by decide +kernel
 
@@ -291,22 +314,22 @@ example : mindestabstandEingehalten 13 = .nein ∧ mindestabstandEingehalten 14 
 
 /-- @key 10010057/p38/abs2/satz2
     § 38 Abs 2: Gilt die abschließende Arbeit als nicht beurteilt? `terminEnde`: Ende des Prüfungstermins des ersten Antretens zur
-    Hauptprüfung; `erfolgt`: Tag, an dem Abgabe bzw. Präsentation und Diskussion erfolgten. Ein Ende der Dreijahresfrist am
-    selben Kalendertag ist rechtzeitig; ob ein freier Tag das Ende verschiebt, ist nicht geführt, die drei folgenden Tage sind
-    `offen`. -/
-def arbeitNichtBeurteilt (terminEnde erfolgt : Datum) : Wertung :=
-  if Datum.le erfolgt (Datum.plusJahre terminEnde 3) then .nein
-  else if Datum.le erfolgt (Datum.plusTage (Datum.plusJahre terminEnde 3) 3) then .offen
-  else .ja
+    Hauptprüfung; `erfolgt`: Tag, an dem Abgabe bzw. Präsentation und Diskussion erfolgten. Fällt das Ende der drei Jahre auf
+    einen freien Tag, ist die Verschiebung offen. -/
+def arbeitNichtBeurteilt (r : Regel) (k : Fristkalender) (terminEnde erfolgt : Datum) : Wertung :=
+  let t := Datum.toTag (Datum.plusJahre terminEnde 3)
+  Wertung.nicht ((Ende.aus t (r.verschiebe k true t)).rechtzeitig (Datum.toTag erfolgt))
 
 /-- Wie `arbeitNichtBeurteilt`, nur für abschließende Prüfungen ab dem Haupttermin 2027 (`haupttermin`: Jahr). -/
-def arbeitStandStichtag (haupttermin : Nat) (terminEnde erfolgt : Datum) : Option Wertung :=
-  if 2027 ≤ haupttermin then some (arbeitNichtBeurteilt terminEnde erfolgt) else none
+def arbeitStandStichtag (r : Regel) (k : Fristkalender) (haupttermin : Nat) (terminEnde erfolgt : Datum) : Option Wertung :=
+  if 2027 ≤ haupttermin then some (arbeitNichtBeurteilt r k terminEnde erfolgt) else none
 
-example : arbeitStandStichtag 2026 ⟨2026, 6, 30⟩ ⟨2030, 1, 1⟩ = none ∧
-    arbeitStandStichtag 2027 ⟨2027, 6, 30⟩ ⟨2030, 6, 30⟩ = some .nein ∧
-    arbeitStandStichtag 2027 ⟨2027, 6, 30⟩ ⟨2030, 7, 1⟩ = some .offen ∧
-    arbeitStandStichtag 2027 ⟨2027, 6, 30⟩ ⟨2030, 7, 4⟩ = some .ja := by decide +kernel
+/-- Der 30. Juni 2030 ist ein Sonntag. -/
+example : arbeitStandStichtag .art5 { freieTage := [], keineFeiertage := [] } 2026 ⟨2026, 6, 30⟩ ⟨2030, 1, 1⟩ = none ∧
+    arbeitStandStichtag .art5 { freieTage := [], keineFeiertage := [] } 2027 ⟨2027, 6, 30⟩ ⟨2030, 6, 30⟩ = some .nein ∧
+    arbeitStandStichtag .art5 { freieTage := [], keineFeiertage := [] } 2027 ⟨2027, 6, 30⟩ ⟨2030, 7, 1⟩ = some .offen ∧
+    arbeitStandStichtag .art5 { freieTage := [], keineFeiertage := [] } 2027 ⟨2027, 6, 30⟩ ⟨2030, 7, 2⟩ = some .ja := by
+  decide +kernel
 
 def gesamtStichtag (haupttermin : Nat) (g : Gebiete) : Option Erfolg :=
   if 2017 ≤ haupttermin then gesamt g else none
