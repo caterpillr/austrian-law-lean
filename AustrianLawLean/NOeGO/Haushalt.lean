@@ -99,8 +99,8 @@ LGBl. Nr. 34/2020 hat §§ 73 Abs 6 und 83 Abs 6 eingefügt; sie gelten unbefris
 * § 90 Abs 4 Z 2 bis 11 im Einzelnen (Förderdarlehen, Wasser und Abfall, Gemeindeverbände, Breitband): die Befreiung ist eine
   Wertung des Aufrufers (`Massnahme.befreit`).
 * § 90 Abs 5 und 6 (Versagungsgründe).
-* § 73 Abs 3 bis 6, § 74 (Ermächtigung ohne Voranschlag), § 75, § 76, § 77 (Voraussetzungen und Laufzeit), § 78 (Gewähren von
-  Darlehen und Haftungen), § 83 Abs 1 bis 4 und 6.
+* § 73 Abs 3 und 4, § 83 Abs 1 bis 4 und 6. § 73 Abs 5 und die §§ 74 bis 78 (Haushaltsführung ohne Voranschlag, Nachtrag,
+  Durchführung, Darlehen, Haftungen) stehen, mit dem dort Offengelassenen, in `NOeGO.Haushaltsfuehrung`.
 
 -/
 
