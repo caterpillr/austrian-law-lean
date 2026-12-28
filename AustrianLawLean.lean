@@ -2611,6 +2611,7 @@ import AustrianLawLean.Fragen.SpitalKostenUndSchliessung
 import AustrianLawLean.Fragen.SpitalPatientenUndKontrolle
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
+import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
@@ -3572,6 +3573,8 @@ import AustrianLawLean.KAKuG.Betriebsformen
 import AustrianLawLean.KAKuG.Bewertungsboard
 import AustrianLawLean.KAKuG.Bewilligung
 import AustrianLawLean.KAKuG.BlutUndMuttermilch
+import AustrianLawLean.KAKuG.Bundesgeld
+import AustrianLawLean.KAKuG.Bundesgesundheitsagentur
 import AustrianLawLean.KAKuG.Ethikkommission
 import AustrianLawLean.KAKuG.Finanzierung
 import AustrianLawLean.KAKuG.Gebuehren
