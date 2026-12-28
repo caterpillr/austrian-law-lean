@@ -1986,6 +1986,7 @@ FRAGEN_GRUPPE = {
     "JungeErwachsene": 1,  # AustrianLawLean/Fragen/JungeErwachsene.lean (Kinder- und Jugendhilfe)
     "JungeErwachsene2": 1,  # AustrianLawLean/Fragen/JungeErwachsene2.lean (Kinder- und Jugendhilfe, Tirol und Steiermark)
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
+    "PflegeverhaeltnisseWienKaernten": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseWienKaernten.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "FamilienbeihilfeVerlaengerung": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeVerlaengerung.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean

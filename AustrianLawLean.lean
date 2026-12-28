@@ -2519,6 +2519,7 @@ import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.PflegekarenzVersicherung
 import AustrianLawLean.Fragen.PflegeverhaeltnisseStmkTirol
+import AustrianLawLean.Fragen.PflegeverhaeltnisseWienKaernten
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pflichtversicherung
@@ -3765,7 +3766,10 @@ import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKBBG.GruppenAusnahmen
 import AustrianLawLean.KKBBG.Personal
 import AustrianLawLean.KKBBG.Tagesbetreuung
+import AustrianLawLean.KKJHG.Einrichtungen
 import AustrianLawLean.KKJHG.JungeErwachsene
+import AustrianLawLean.KKJHG.Pflege
+import AustrianLawLean.KKJHG.Strafen
 import AustrianLawLean.KlGG.Aufkuendigung
 import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
@@ -6499,7 +6503,10 @@ import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
+import AustrianLawLean.WKJHG.Adoption
 import AustrianLawLean.WKJHG.JungeErwachsene
+import AustrianLawLean.WKJHG.Pflege
+import AustrianLawLean.WKJHG.Strafen
 import AustrianLawLean.WKlG.Altbestand
 import AustrianLawLean.WKlG.Anlagen
 import AustrianLawLean.WKlG.Bebauung
