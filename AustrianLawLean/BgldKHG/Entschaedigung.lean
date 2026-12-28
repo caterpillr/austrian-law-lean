@@ -1,0 +1,150 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Burgenländisches Katastrophenhilfegesetz: Entschädigung und Anmeldung (§§ 25, 26, 29)
+
+Fassung: RIS, Burgenländisches Landesrecht, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 10000189,
+Katastrophenhilfegesetz, LGBl. Nr. 5/1986, zuletzt geändert durch LGBl. Nr. 40/2018). Dokumentnummern je Bestimmung in Klammern.
+
+Zitate (wörtlich, teils mit […] gekürzt):
+* **§ 29 Abs 1** (`LBG40015886`): „Leistungsverpflichteten nach den §§ 25 und 26 gebührt eine angemessene Entschädigung (Schadloshaltung). Entgangener Gewinn ist nicht zu ersetzen. Ein solcher Anspruch besteht nicht, insoweit die schädliche Maßnahme ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten selbst oder seinen Angehörigen diente. […]“
+* **§ 29 Abs 2** (`LBG40015886`): „Erleidet eine im Katastrophenhilfsdienst tätige oder im Sinne des § 27 zur Hilfeleistung aufgebotene Person bei Durchführung ihrer auf Grund dieses Gesetzes obliegenden Verpflichtung an ihrem Leben oder an ihrer Gesundheit Schaden, hat das Land den Schaden nur insoweit zu ersetzen, als dieser nicht auf Grund anderer gesetzlicher Bestimmungen oder privatrechtlicher Vereinbarungen abgegolten ist.“
+* **§ 29 Abs 3 Satz 1 und 2** (`LBG40015886`): „Ansprüche nach Abs. 1 und 2 sind bei sonstigem Verlust binnen drei Monaten ab Kenntnis schriftlich beim Land anzumelden. Sofern über die begehrte Entschädigung dem Grunde oder der Höhe nach innerhalb von sechs Monaten ab Anmeldung keine Übereinkunft erzielt wird, können solche Ansprüche bei jener Bezirksverwaltungsbehörde, in deren Sprengel die die Forderung begründende Handlung gesetzt wurde, geltend gemacht werden.“
+* **§ 25 Abs 1 und 2** (`LBG40015884`, gekürzt): „Über Anordnung des Einsatzleiters (§ 19) hat jedermann im notwendigen Umfang den Einsatzkräften das Betreten von Liegenschaften, Gebäuden und Betriebsanlagen, die im Einsatzbereich liegen, zu gestatten […]“ und „Jedermann ist verpflichtet, dem Einsatzleiter im Katastrophenfall die in seinem Besitz befindlichen, benötigten Hilfsmittel, insbesondere Fahrzeuge, Baumaschinen und sonstige Arbeitsgeräte zur Verfügung zu stellen bzw. deren Benützung zu gestatten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Nicht abgefragt. Dieses Modul stützt sich auf keinen Rechtssatz; die Abfrage beim Verwaltungsgerichtshof und beim Obersten Gerichtshof nach der Entschädigung nach § 29 steht aus.
+
+## Befunde
+
+* **Entgangener Gewinn ist nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn ohne Ausnahme aus. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
+* **Eigenschutz schließt den Schaden aus (`anspruch_eigenschutz_schliesst_aus`)**: Diente die Maßnahme ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten selbst oder seinen Angehörigen, besteht der Anspruch nach Abs 1 nicht. Das Gesetz sagt „überwiegend“; ob das im Einzelfall zutrifft, ist eine Eingabe.
+* **Teilweise Abgeltung bei Personenschaden (`Anspruch.besteht`, Beispiel)**: Ist der Schaden an Leben oder Gesundheit anderweitig abgegolten, hat das Land nur den Rest zu ersetzen (Abs 2 „nur insoweit“). Das Modell antwortet dann `offen`, weil der Rest nicht berechnet wird.
+* **Anmeldefrist (`anmeldungRechtzeitig`)**: Die Anmeldung ist binnen drei Monaten ab Kenntnis zu machen, „bei sonstigem Verlust“. Das Modell rechnet das Ende als gleichnamigen Tag des dritten Monats danach (Lesart: Klemmregel wie in § 32 Abs 2 AVG, `Datum.plusMonate`). Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt, sagt das Gesetz nicht. Dazwischen ist das Ergebnis `offen`, nie ein einzelner Tag.
+* **Weg zur Bezirksverwaltungsbehörde (`bvgWegOffen`)**: Erst nach sechs Monaten ab Anmeldung ohne Übereinkunft ist der Weg zur Bezirksverwaltungsbehörde eröffnet. Ist eine Übereinkunft erzielt, ist der Weg nicht eröffnet; vor Ablauf der sechs Monate ohne Übereinkunft bleibt es `offen`.
+
+## Geltungsbeginn
+
+Die Fristen des § 29 Abs 3 gelten in der Fassung, die mit LGBl. Nr. 79/2013 am 1. Jänner 2014 in Kraft trat (§ 36 Abs 4 in der RIS-Fassung gelesen). Für Kenntnis bis 31. Dezember 2013 rechnet das Modell nicht (`offen`, Stichtag im Modul `anmeldungRechtzeitig` und `bvgWegOffen`). Gelesen: §§ 25, 26, 29, 36 im RIS-Volltext.
+
+## Nicht modelliert
+
+* Die Höhe der Entschädigung (Schadloshaltung, Verweis auf das Eisenbahn-Enteignungsentschädigungsgesetz in § 29 Abs 3 Satz 3) und das Verfahren der Bezirksverwaltungsbehörde (Bescheid).
+* § 25 Abs 3 (Bescheinigung über die Inanspruchnahme) und § 25 Abs 4, § 26 (Unterkunft, Aufhebung), § 27 (Dienstleistungen, Mindestalter 16 Jahre, Zumutbarkeit), § 28 (Schonung, Rückstellung von Hilfsmitteln, militärische Sachen) und § 30 (Kostenersatz an Gemeinden; Ermessen der Landesregierung).
+* § 29 Abs 4 (mutwillig veranlasster Einsatz: Kostenersatz nach zivilrechtlichen Vorschriften). Die Strafbestimmungen stehen in `BgldKHG/Strafen.lean`.
+* Der Beginn der Dreimonatsfrist, wenn die Kenntnis erst nach dem Ereignis entsteht; was „Kenntnis“ bedeutet (Wertung).
+* Die Zuständigkeit nach dem Sprengel (`Sprengel`), der Inhalt der Anmeldung und die Schriftlichkeit (keine Prüfung).
+* Frühere Fassungen dieser Paragraphen (Änderungen LGBl. Nr. 79/2013 zu § 25 Abs 4, § 26 Abs 2 und § 29 Abs 3, in Kraft 1. Jänner 2014): Die Fristen rechnet das Modell nach der Fassung ab 1. Jänner 2014. Für Kenntnis bis 31. Dezember 2013 antwortet es `offen` (`anmeldung_vor_2014_offen`); der Inhalt der älteren Fassung ist nicht geprüft.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 25, 29 Bgld. Katastrophenhilfegesetz | `anspruch_eigenschutz_schliesst_aus`, `anmeldung_sonntag_ende`
+
+namespace AustrianLawLean.BgldKHG.Entschaedigung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-! ## § 29 Abs 1 und 2: Anspruch dem Grunde nach -/
+
+/-- Was der Anspruch ersetzt haben will (§ 29 Abs 1 und 2). -/
+inductive Posten where
+  /-- Schaden des Leistungsverpflichteten nach §§ 25 und 26 (§ 29 Abs 1 Satz 1). -/
+  | schaden
+  /-- Entgangener Gewinn: nie zu ersetzen (§ 29 Abs 1 Satz 2). -/
+  | entgangenerGewinn
+  /-- Schaden an Leben oder Gesundheit einer im Katastrophenhilfsdienst tätigen oder aufgebotenen Person (§ 29 Abs 2). -/
+  | personenschaden
+  deriving DecidableEq, Repr
+
+/-- Tatsachen zu einem Anspruch nach § 29. Alle Felder sind Pflichtangaben, ohne Voreinstellung. -/
+structure Anspruch where
+  /-- Die Art des geltend gemachten Schadens. -/
+  posten : Posten
+  /-- Die schädliche Maßnahme diente ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten
+      selbst oder seinen Angehörigen (§ 29 Abs 1 Satz 3). Gilt nur für `schaden`. -/
+  eigenschutz : Bool
+  /-- Der Schaden an Leben oder Gesundheit ist auf Grund anderer gesetzlicher Bestimmungen oder privatrechtlicher
+      Vereinbarungen abgegolten (§ 29 Abs 2). Gilt nur für `personenschaden`. -/
+  abgegolten : Bool
+
+/-- Ob der Anspruch dem Grunde nach besteht (§ 29 Abs 1 und 2). `ja` heißt nur „dem Grunde nach“; die Höhe rechnet das Modell
+    nicht. Entgangener Gewinn ist `nein`. Eigenschutz schließt den Schaden nach Abs 1 aus (`nein`). Bei Abs 2 ist der Rest nach
+    anderweitiger Abgeltung `offen` (das Gesetz sagt „nur insoweit“). -/
+def Anspruch.besteht (a : Anspruch) : Wertung :=
+  match a.posten with
+  | .entgangenerGewinn => .nein
+  | .schaden => if a.eigenschutz then .nein else .ja
+  | .personenschaden => if a.abgegolten then .offen else .ja
+
+/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. -/
+theorem anspruch_entgangener_gewinn_nie (e ab : Bool) :
+    Anspruch.besteht ⟨.entgangenerGewinn, e, ab⟩ = .nein := rfl
+
+/-- § 29 Abs 1 Satz 3: Eigenschutz schließt den Schaden aus, unabhängig von einer Abgeltung; ohne Eigenschutz besteht er. -/
+theorem anspruch_eigenschutz_schliesst_aus (ab : Bool) :
+    Anspruch.besteht ⟨.schaden, true, ab⟩ = .nein ∧ Anspruch.besteht ⟨.schaden, false, ab⟩ = .ja := by
+  cases ab <;> decide
+
+/-- Nicht-Leerheit: ein Schaden an der Sache eines Leistungsverpflichteten, ohne Eigenschutz, besteht dem Grunde nach. -/
+example : Anspruch.besteht ⟨.schaden, false, false⟩ = .ja := by decide
+
+/-- Nicht-Leerheit: Personenschaden, anderweitig abgegolten, nur der Rest bleibt offen; ohne Abgeltung besteht er. -/
+example : Anspruch.besteht ⟨.personenschaden, false, true⟩ = .offen ∧
+    Anspruch.besteht ⟨.personenschaden, false, false⟩ = .ja := by decide
+
+/-! ## § 29 Abs 3: Anmeldung und Weg zur Bezirksverwaltungsbehörde -/
+
+/-- Stichtag: Fassung ab 1. Jänner 2014 (LGBl. Nr. 79/2013); Kenntnis bis zu diesem Tag ist `offen`. -/
+def stichtag : Datum := ⟨2013, 12, 31⟩
+
+
+/-- Ob die Anmeldung am Tag `anmeldung` rechtzeitig ist (Stichtag 31. Dezember 2013): § 29 Abs 3 Satz 1 („binnen drei Monaten ab Kenntnis“, „bei sonstigem
+    Verlust“). Rechnerisches Ende ist der gleichnamige Tag des dritten Monats nach der Kenntnis (`Datum.plusMonate`, Klemmregel).
+    Ob ein freier Tag das Ende verschiebt, sagt das Gesetz nicht (§ 33 Abs 2 AVG ist nicht ausdrücklich anwendbar): dazwischen `offen`. -/
+def anmeldungRechtzeitig (kenntnis anmeldung : Datum) : Wertung :=
+  if Datum.le kenntnis stichtag then .offen
+  else rechtzeitigMitOderOhneVerschiebung (kenntnis.plusMonate 3) anmeldung
+
+/-- Vor dem 1. Jänner 2014 gilt die Fassung von § 29 Abs 3 nicht, die hier gerechnet ist (§ 36 Abs 4 in der Fassung LGBl. Nr. 79/2013):
+    für Kenntnis bis 31. Dezember 2013 antwortet das Modell `offen`. -/
+theorem anmeldung_vor_2014_offen (anmeldung : Datum) :
+    anmeldungRechtzeitig ⟨2013, 12, 31⟩ anmeldung = .offen := by
+  simp [anmeldungRechtzeitig, Datum.le, stichtag]
+
+/-- § 29 Abs 3 Satz 2: Der Weg zur Bezirksverwaltungsbehörde steht nach sechs Monaten ab Anmeldung offen, wenn keine
+    Übereinkunft erzielt wurde. `einigung` ist der Stand am Tag `heute` (Tatsache, Pflichtangabe). Ist eine Übereinkunft da,
+    ist der Weg `nein`. Vor Ablauf der sechs Monate ohne Übereinkunft ist es `offen`. -/
+def bvgWegOffen (anmeldung heute : Datum) (einigung : Bool) : Wertung :=
+  if Datum.le anmeldung stichtag then .offen
+  else if einigung then .nein
+  else if Datum.le (anmeldung.plusMonate 6) heute then .ja
+  else .offen
+
+/-- Die Frist endet am 30. April 2027 (Freitag, Werktag): am 30. April rechtzeitig, am 1. Mai (Feiertag) nicht mehr. -/
+theorem anmeldung_grenze_april_2027 :
+    anmeldungRechtzeitig ⟨2027, 1, 30⟩ ⟨2027, 4, 30⟩ = .ja ∧
+    anmeldungRechtzeitig ⟨2027, 1, 30⟩ ⟨2027, 5, 1⟩ = .nein := by decide +kernel
+
+/-- Klemmregel: Kenntnis am 31. Jänner 2027, das Ende ist der 30. April 2027 (Freitag). -/
+example : anmeldungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = .ja := by decide +kernel
+
+/-- Rechnerisches Ende auf einem Sonntag (9. Mai 2027, Kenntnis 9. Februar 2027): nach § 33 Abs 2 AVG, wenn das gilt, am
+    Montag, 10. Mai. Ob das Gesetz das anwendet, ist offen; deshalb am 10. Mai `offen`, am 9. Mai `ja`, am 11. Mai `nein`. -/
+theorem anmeldung_sonntag_ende :
+    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 9⟩ = .ja ∧
+    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 10⟩ = .offen ∧
+    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 11⟩ = .nein := by decide +kernel
+
+/-- Nicht-Leerheit für die Weg-Frage: ohne Übereinkunft, nach sechs Monaten: ja; mit Übereinkunft: nein; davor: offen. -/
+example : bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ false = .ja ∧
+    bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 9⟩ false = .offen ∧
+    bvgWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ true = .nein := by decide +kernel
+
+end AustrianLawLean.BgldKHG.Entschaedigung
