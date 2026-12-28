@@ -183,7 +183,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/StmkGO/Haushalt.lean"
+        "AustrianLawLean/StmkGO/Haushalt.lean",
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LST40003485"
       ]
     },
     {
@@ -239,7 +243,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/StmkGO/Haushalt.lean"
+        "AustrianLawLean/StmkGO/Haushalt.lean",
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LST40024907"
       ]
     },
     {
@@ -496,6 +504,65 @@
       "dateien": [
         "AustrianLawLean/StmkGO/Aufsicht.lean",
         "AustrianLawLean/StmkGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LST40024906",
+      "hash": "sha256:32bba437206080390643974d0190e2ea5cc82c94a0bf4136580eb05832092e96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LST40024909",
+      "hash": "sha256:f13cc7bbc97baebeaead74ecc4e003477c5d47259070979aa85f7b265a29a0e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "79a",
+      "dokumentnummer": "LST40024910",
+      "hash": "sha256:150b93f8952bf369b22df638b69feb846a1a524a89f11642c1e6ef594b266295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LST40024949",
+      "hash": "sha256:fb0e36d7da9095535e3600996fc1386ddb5b8a7ff00f854f4bf6ff80186b4346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LST40023471"
       ]
     }
   ]
