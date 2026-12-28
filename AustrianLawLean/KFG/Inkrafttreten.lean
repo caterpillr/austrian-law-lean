@@ -156,7 +156,7 @@ theorem kfg_seit_1968 : geltendesGesetz ⟨1967, 12, 31⟩ = .kfg1955 ∧ gelten
 /-- **Neu in den Jahren 2026 und 2027:** Am 28. Dezember 2026 gelten alle Neuerungen außer den neuen Abständen für das Pickerl. Diese gelten ab 19. Mai 2027. -/
 theorem novellen_2026 :
     giltSchon .escooter ⟨2026, 4, 30⟩ = false ∧ giltSchon .escooter ⟨2026, 5, 1⟩ = true ∧ giltSchon .ebike ⟨2026, 9, 30⟩ = false ∧ giltSchon .ebike ⟨2026, 10, 1⟩ = true ∧ giltSchon .novelleApril2026 ⟨2026, 4, 23⟩ = false ∧ giltSchon .novelleApril2026 ⟨2026, 4, 24⟩ = true ∧ giltSchon .novelleJuli2026 ⟨2026, 7, 29⟩ = false ∧ giltSchon .novelleJuli2026 ⟨2026, 7, 30⟩ = true ∧
-    giltSchon .aufhebungDerZulassung ⟨2026, 6, 30⟩ = false ∧ giltSchon .parkaufsichtPruefPickerl ⟨2026, 7, 1⟩ = true ∧ giltSchon .sicherheitUndPapiere ⟨2026, 9, 30⟩ = false ∧ giltSchon .pruefnachweise ⟨2026, 11, 30⟩ = false ∧ giltSchon .pickerlAbstaende ⟨2027, 5, 18⟩ = false ∧ giltSchon .pickerlAbstaende ⟨2027, 5, 19⟩ = true ∧
+    giltSchon .aufhebungDerZulassung ⟨2026, 6, 30⟩ = false ∧ giltSchon .parkaufsichtPruefPickerl ⟨2026, 7, 1⟩ = true ∧ giltSchon .sicherheitUndPapiere ⟨2026, 9, 30⟩ = false ∧ giltSchon .pruefnachweise ⟨2026, 11, 30⟩ = false ∧ giltSchon .pruefnachweise ⟨2026, 12, 1⟩ = true ∧ giltSchon .pickerlAbstaende ⟨2027, 5, 18⟩ = false ∧ giltSchon .pickerlAbstaende ⟨2027, 5, 19⟩ = true ∧
     [Neuerung.novelleApril2026, .escooter, .aufhebungDerZulassung, .parkaufsichtPruefPickerl, .novelleJuli2026, .ebike, .sicherheitUndPapiere, .pruefnachweise].all (giltSchon · ⟨2026, 12, 28⟩) = true := by decide
 
 end AustrianLawLean.KFG.Inkrafttreten

@@ -5,7 +5,7 @@ import AustrianLawLean.KFG.Inkrafttreten
 /-!
 # Alte Fahrzeuge, alte Kennzeichen, alte Führerscheine: Übergangsregeln (§§ 132, 133 KFG)
 
-Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 132 (`NOR40279604`), § 133 (`NOR40029623`). Ab 19. Mai 2027 gilt § 132 in einer neuen Fassung (`NOR40279611`); neu ist Abs 37 über das Pickerl, siehe `KFG.Begutachtung`. Was historische Fahrzeuge sind, steht in `KFG.HistorischeFahrzeuge`.
+Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 132 (`NOR40279604`), § 133 (`NOR40029623`). Ab 19. Mai 2027 gilt § 132 in einer neuen Fassung (`NOR40279611`); neu ist Abs 37 über das Pickerl, siehe `KFG.Begutachtung`. Was historische Fahrzeuge sind, steht in `KFG.HistorischeFahrzeuge`. Anstößige alte Wunschkennzeichen (§ 132 Abs 30) stehen in `KFG.Kennzeichen`.
 
 * **Vor 1968 zugelassen:** Solche Autos brauchen keine Gurte, keine Scheibenwaschanlage und keinen Tacho. Alte Traktoren brauchen auch keinen Blinker und kein zweites Bremslicht.
 * **Später gebaut:** Bei den modellierten Novellen gilt für schon genehmigte Autos das alte Recht weiter. Nachrüsten müssen Sie dann nicht.
@@ -66,7 +66,6 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §133` 6 Treffer
 * @nicht-modelliert 10011384/p132/abs29/z7: Ausbildung von Fahrschullehrern aus dem Jahr 2013.
 * @nicht-modelliert 10011384/p132/abs29/z8: Übungsfahrten aus dem Jahr 2013.
 * @nicht-modelliert 10011384/p132/abs29/z9: Verfahren aus dem Jahr 2013.
-* @nicht-modelliert 10011384/p132/abs30: Alte Wunschkennzeichen, die heute verboten wären, laufen aus.
 * @nicht-modelliert 10011384/p132/abs31: Klassen alter Motorräder, Stichtag ohne Datum.
 * @nicht-modelliert 10011384/p132/abs32: Klassen alter Fahrzeuge und Pickerl im Jahr 2018.
 * @nicht-modelliert 10011384/p132/abs33: Fahrschulkurse bis 30. September 2019, abgelaufen.
