@@ -2597,6 +2597,7 @@ import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
+import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -3549,6 +3550,7 @@ import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.Jugendschutz.Uebersicht
 import AustrianLawLean.KAKuG.Aenderungen
 import AustrianLawLean.KAKuG.Aerztedienst
+import AustrianLawLean.KAKuG.Arzneimittel
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Begriffe
 import AustrianLawLean.KAKuG.Betriebsformen
@@ -3559,11 +3561,14 @@ import AustrianLawLean.KAKuG.Gewaltschutz
 import AustrianLawLean.KAKuG.Haftpflicht
 import AustrianLawLean.KAKuG.HygieneUndTechnik
 import AustrianLawLean.KAKuG.Kostenbeitrag
+import AustrianLawLean.KAKuG.Krankenakte
 import AustrianLawLean.KAKuG.Krankengeschichte
 import AustrianLawLean.KAKuG.Leitung
+import AustrianLawLean.KAKuG.OeffentlicheSpitaeler
 import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.KAKuG.Patientenrechte
 import AustrianLawLean.KAKuG.Versorgungsstufen
+import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
 import AustrianLawLean.KartG.Abstellung
 import AustrianLawLean.KartG.Amtshilfe
 import AustrianLawLean.KartG.Anmeldeschwellen
