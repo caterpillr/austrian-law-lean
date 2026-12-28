@@ -5,7 +5,7 @@ import AustrianLawLean.KAKuG.Versorgungsstufen
 
 Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 5b (`NOR40211920`), § 6a (`NOR40179626`), § 7 (`NOR40179627`), § 7a (`NOR40112688`), § 7b (`NOR40179628`).
 
-* **Ärztlicher Leiter:** Jede Krankenanstalt braucht einen geeigneten Arzt als Leiter. Nur bei Pflegeanstalten für chronisch Kranke kann das Land darauf verzichten, wenn ein Arzt die Aufsicht hat.
+* **Ärztlicher Leiter:** Eine Krankenanstalt braucht einen geeigneten Arzt als Leiter, und bei dessen Verhinderung einen geeigneten Arzt als Vertretung. Für Zahnambulatorien gilt eine eigene Regel. Sonst kann nur bei Pflegeanstalten für chronisch Kranke das Land darauf verzichten, wenn ein Arzt die Aufsicht hat.
 * **Abteilungen:** Sie leitet ein Facharzt des Fachs, auch als Vertretung. Für zusammengelegte Abteilungen für Orthopädie und Traumatologie gibt es eine Sonderregel.
 * **Genehmigung:** Den ärztlichen Leiter, den Leiter der Prosektur (Pathologie) und den Leiter eines Zahnambulatoriums muss die Landesregierung genehmigen, Leiter von Abteilungen nach § 7 nicht. Stellen, die nach Universitätsrecht besetzt werden, sind ausgenommen.
 * **Rücknahme:** Bei schweren oder wiederholten Pflichtverletzungen muss die Landesregierung die Genehmigung zurücknehmen.
@@ -19,11 +19,12 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §5b`, `§6a`, `§7`, `§7a` und `§7b`. Zwei weitere Treffer betreffen Tierspitäler und Kärntner Landesrecht.
 
 * **VwGH 9. 11. 2016, Ro 2014/11/0092:** Auch ein selbständiges Ambulatorium braucht die verantwortliche Leitung eines Arztes, der selbständig arbeiten darf.
-* **VwGH 24. 11. 2026, Ro 2025/11/0003:** Leiter eines Zahnambulatoriums ist, wer als ärztlicher Leiter nach § 7a Abs 1 bestellt ist. Für den Titel „Primarius“ müssen ihm nach dem Zahnärztegesetz außerdem genug hauptberufliche Zahnärzte unterstellt sein.
+* **VwGH 24. 11. 2026, Ro 2025/11/0003:** Den Titel „Primarius“ darf ein Zahnarzt nur führen, wenn er zum Leiter eines selbständigen Zahnambulatoriums bestellt ist und ihm dort eine Mindestzahl hauptberuflicher Zahnärzte unterstellt ist. Zahnärzte, die ihm anderswo unterstellt sind, zählen nicht.
 
 ## Zweifel
 
 * **Verweis in § 7b:** Er nennt „Departments gemäß § 3 Abs. 4“. Dort steht nichts über Departments. Das Modell versteht darunter die Departments nach § 2a Abs 5 und § 2b.
+* **„entsprechend dem vorgesehenen Leistungsspektrum“ (§ 7a Abs 1):** Das Modell liest daraus: Bei reiner Zahnmedizin leitet ein Zahnarzt, bei reiner Kieferchirurgie ein Kieferchirurg. Ausdrücklich steht das nicht im Gesetz.
 * **Wiederholte Verstöße:** Das Modell nimmt sie ab dem zweiten Verstoß an.
 
 ## Nicht modelliert
@@ -47,19 +48,24 @@ namespace AustrianLawLean.KAKuG.Leitung
 
 open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
-/-- § 7 Abs 1 Satz 1 und 2: Muss es einen ärztlichen Leiter geben? `landVerzichtet`: Die Landesregierung sieht davon ab. Das kann sie nur bei Pflegeanstalten für chronisch Kranke unter der Aufsicht eines geeigneten Arztes.
+/-- § 7 Abs 1 Satz 1 und 2: Muss es einen Arzt als ärztlichen Leiter geben? `zahnambulatorium`: Dort gilt § 7a, die Leitung kann auch ein Zahnarzt haben (`imZahnambulatorium`). `landVerzichtet`: Die Landesregierung sieht davon ab. Das kann sie nur bei Pflegeanstalten für chronisch Kranke unter der Aufsicht eines geeigneten Arztes.
     * @key 10010285/p7/abs1/satz1
     * @key 10010285/p7/abs1/satz2 -/
-def leiterNoetig (pflegeanstalt aerztlicheAufsicht landVerzichtet : Bool) : Bool := !(pflegeanstalt && aerztlicheAufsicht && landVerzichtet)
+def leiterNoetig (zahnambulatorium pflegeanstalt aerztlicheAufsicht landVerzichtet : Bool) : Bool :=
+  !zahnambulatorium && !(pflegeanstalt && aerztlicheAufsicht && landVerzichtet)
+
+/-- § 7 Abs 1 Satz 1 und Abs 2 Satz 1: Kann diese Person ärztlicher Leiter sein oder ihn bei Verhinderung vertreten? Für beides verlangt das Gesetz einen geeigneten Arzt.
+    * @key 10010285/p7/abs2/satz1 -/
+def alsLeiterOderVertretung (istArzt : Bool) (geeignet : Wertung) : Wertung := und (ofBool istArzt) geeignet
 
 /-- Ausbildung der Person, die leiten soll. -/
 inductive Ausbildung where
   /-- Facharzt des Fachs der Abteilung. -/
   | facharztDesFachs
-  /-- Facharzt für Orthopädie und Orthopädische Chirurgie. -/
-  | facharztOrthopaedie
+  /-- Facharzt für Orthopädie und Orthopädische Chirurgie. `fachlichQualifiziert`: Er kennt das Gebiet der Abteilung. -/
+  | facharztOrthopaedie (fachlichQualifiziert : Bool)
   /-- Facharzt für Unfallchirurgie. -/
-  | facharztUnfallchirurgie
+  | facharztUnfallchirurgie (fachlichQualifiziert : Bool)
   /-- Anderer Arzt. `fachlichQualifiziert`: Er kennt das Gebiet der Abteilung. -/
   | andererArzt (fachlichQualifiziert : Bool)
   deriving DecidableEq, Repr
@@ -73,15 +79,14 @@ inductive Abteilung where
   | zusammengelegt (orthopaeden unfallchirurgen : Nat)
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 2 Satz 1, Abs 4 und 4a: Hat die Person die Ausbildung, die für die Leitung einer Abteilung, Prosektur oder Ambulanz verlangt wird? Dasselbe gilt für die Vertretung.
-    * @key 10010285/p7/abs2/satz1
+/-- § 7 Abs 4 und 4a: Hat die Person die Ausbildung, die für die Leitung einer Abteilung, Prosektur oder Ambulanz verlangt wird? Dasselbe gilt nach Abs 4 Satz 2 für die Vertretung. `fachlichQualifiziert` zählt nur, wenn es kein eigenes Sonderfach gibt.
     * @key 10010285/p7/abs4
     * @key 10010285/p7/abs4a -/
 def ausbildungGenuegt : Abteilung → Ausbildung → Bool
   | _, .facharztDesFachs => true
-  | .ohneSonderfach, .andererArzt qualifiziert => qualifiziert
-  | .zusammengelegt _ unfallchirurgen, .facharztOrthopaedie => decide (2 ≤ unfallchirurgen)
-  | .zusammengelegt orthopaeden _, .facharztUnfallchirurgie => decide (2 ≤ orthopaeden)
+  | .ohneSonderfach, .andererArzt qualifiziert | .ohneSonderfach, .facharztOrthopaedie qualifiziert | .ohneSonderfach, .facharztUnfallchirurgie qualifiziert => qualifiziert
+  | .zusammengelegt _ unfallchirurgen, .facharztOrthopaedie _ => decide (2 ≤ unfallchirurgen)
+  | .zusammengelegt orthopaeden _, .facharztUnfallchirurgie _ => decide (2 ≤ orthopaeden)
   | _, _ => false
 
 /-- Was ein Zahnambulatorium anbietet. -/
@@ -131,12 +136,22 @@ inductive Stelle where
     * @key 10010285/p7a/abs4 -/
 def genehmigungNoetig (nachUniversitaetsrecht : Bool) (s : Stelle) : Bool := !nachUniversitaetsrecht && decide (s ≠ .abteilung)
 
-/-- § 7 Abs 5 Satz 2 und 3, § 7a Abs 3 Satz 2 und 3: Muss die Landesregierung die Bestellung genehmigen? `geeignet`: Die Person ist für die Stelle geeignet. `ausbildungUndBeruf`: Sie hat die verlangte Ausbildung und darf den Beruf ausüben. Die Genehmigung muss vor dem Dienstantritt vorliegen, bei einem neuen Haus zugleich mit der Betriebsbewilligung.
+/-- § 7 Abs 5 Satz 2, § 7a Abs 3 Satz 2: Muss die Landesregierung die Bestellung genehmigen? `geeignet`: Die Person ist für die Stelle geeignet. `ausbildungUndBeruf`: Sie hat die verlangte Ausbildung und darf den Beruf ausüben.
     * @key 10010285/p7/abs5/satz2
-    * @key 10010285/p7/abs5/satz3
-    * @key 10010285/p7a/abs3/satz2
-    * @key 10010285/p7a/abs3/satz3 -/
+    * @key 10010285/p7a/abs3/satz2 -/
 def genehmigen (geeignet : Wertung) (ausbildungUndBeruf : Bool) : Wertung := und (ofBool ausbildungUndBeruf) geeignet
+
+/-- Wann das Land die Bestellung genehmigen muss. -/
+inductive Zeitpunkt where
+  | mitDerBetriebsbewilligung
+  | vorDienstantritt
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 5 Satz 3, § 7a Abs 3 Satz 3: Wann ist die Genehmigung zu erteilen? `neuesHaus`: Die Krankenanstalt wird gerade errichtet. `none`: Diese Absätze verlangen keine Genehmigung.
+    * @key 10010285/p7/abs5/satz3
+    * @key 10010285/p7a/abs3/satz3 -/
+def wannGenehmigen (nachUniversitaetsrecht neuesHaus : Bool) (s : Stelle) : Option Zeitpunkt :=
+  if !genehmigungNoetig nachUniversitaetsrecht s then none else some (if neuesHaus then .mitDerBetriebsbewilligung else .vorDienstantritt)
 
 /-- § 7 Abs 7, § 7a Abs 5: Muss die Landesregierung die Genehmigung zurücknehmen? `voraussetzungFehlt`: Eine Voraussetzung ist weggefallen, oder es stellt sich heraus, dass sie nie vorlag. `verstoesse`: Zahl der Verstöße gegen die Pflichten.
     * @key 10010285/p7/abs7
@@ -150,15 +165,16 @@ inductive Einheit where
   /-- Klinische Abteilung einer Universitätsklinik oder eines Klinischen Instituts. -/
   | klinischeAbteilung
   | department
-  /-- Gemeinsame Einrichtung von Kliniken einer Medizinischen Universität oder Fakultät. -/
-  | gemeinsameEinrichtung
+  /-- Gemeinsame Einrichtung von Kliniken einer Medizinischen Universität oder Fakultät. `aerztlicheLeistungen`: Zu ihren Aufgaben gehören auch ärztliche Leistungen. -/
+  | gemeinsameEinrichtung (aerztlicheLeistungen : Bool)
   deriving DecidableEq, Repr
 
-/-- § 7b: Trägt der Leiter dieser Einheit selbst die Verantwortung für die ärztlichen Aufgaben, statt des Leiters der übergeordneten Abteilung oder Klinik? Bei einer gewöhnlichen Abteilung gibt es keinen solchen Wechsel.
+/-- § 7b: Verlagert dieser Paragraf die Verantwortung für die ärztlichen Aufgaben auf den Leiter dieser Einheit? `false` heißt nicht, dass ihr Leiter keine Verantwortung hat: In einer gewöhnlichen Abteilung bleibt sie beim Arzt, der sie nach § 7 Abs 4 führt, § 7b ändert daran nichts.
     * @key 10010285/p7b -/
-def eigeneVerantwortung : Einheit → Bool
+def verantwortungVerlagert : Einheit → Bool
   | .abteilung => false
-  | .klinischeAbteilung | .department | .gemeinsameEinrichtung => true
+  | .klinischeAbteilung | .department => true
+  | .gemeinsameEinrichtung aerztlicheLeistungen => aerztlicheLeistungen
 
 /-- Verbindung des Hauses zu einer Universität. -/
 inductive Universitaet where
@@ -199,17 +215,22 @@ inductive Zustaendig where
     * @key 10010285/p5b/abs3 -/
 def fuerQualitaetZustaendig (kollegialeFuehrung : Bool) : Zustaendig := if kollegialeFuehrung then .kollegialeFuehrung else .traeger
 
-/-- **Ärztlicher Leiter:** Ohne ihn geht es nur in einer Pflegeanstalt, und nur, wenn das Land verzichtet und ein Arzt die Aufsicht hat. -/
-theorem kein_spital_ohne_aerztlichen_leiter :
-    leiterNoetig false true true = true ∧ leiterNoetig true true true = false ∧ leiterNoetig true false true = true ∧ leiterNoetig true true false = true := by decide
+/-- **Ärztlicher Leiter:** Verzichten kann das Land auf ihn nur in einer Pflegeanstalt, und nur, wenn ein Arzt die Aufsicht hat. Für Zahnambulatorien gilt § 7a. -/
+theorem wann_es_einen_aerztlichen_leiter_braucht :
+    leiterNoetig false false true true = true ∧ leiterNoetig false true true true = false ∧ leiterNoetig false true false true = true ∧ leiterNoetig false true true false = true ∧ leiterNoetig true false false false = false := by decide
+
+/-- **Vertretung des ärztlichen Leiters:** Auch sie muss ein geeigneter Arzt übernehmen. -/
+theorem vertretung_des_leiters :
+    alsLeiterOderVertretung true .ja = .ja ∧ alsLeiterOderVertretung false .ja = .nein ∧ alsLeiterOderVertretung true .nein = .nein := by decide
 
 /-- **Abteilung:** Es braucht einen Facharzt des Fachs. Ein anderer qualifizierter Arzt genügt nur, wenn es für das Gebiet kein Sonderfach gibt. -/
 theorem abteilung_nur_mit_facharzt :
-    ausbildungGenuegt .mitSonderfach .facharztDesFachs = true ∧ ausbildungGenuegt .mitSonderfach (.andererArzt true) = false ∧ ausbildungGenuegt .ohneSonderfach (.andererArzt true) = true ∧ ausbildungGenuegt .ohneSonderfach (.andererArzt false) = false ∧ ausbildungGenuegt .mitSonderfach .facharztOrthopaedie = false := by decide
+    ausbildungGenuegt .mitSonderfach .facharztDesFachs = true ∧ ausbildungGenuegt .mitSonderfach (.andererArzt true) = false ∧ ausbildungGenuegt .ohneSonderfach (.andererArzt true) = true ∧ ausbildungGenuegt .ohneSonderfach (.andererArzt false) = false ∧ ausbildungGenuegt .mitSonderfach (.facharztOrthopaedie true) = false ∧
+    ausbildungGenuegt .ohneSonderfach (.facharztOrthopaedie true) = true ∧ ausbildungGenuegt .ohneSonderfach (.facharztOrthopaedie false) = false ∧ ausbildungGenuegt .ohneSonderfach (.facharztUnfallchirurgie true) = true ∧ ausbildungGenuegt .ohneSonderfach (.facharztUnfallchirurgie false) = false := by decide
 
 /-- **Orthopädie und Traumatologie zusammengelegt:** Ein Orthopäde darf leiten, wenn dort mindestens zwei Unfallchirurgen arbeiten, und umgekehrt. -/
 theorem orthopaedie_und_traumatologie :
-    ausbildungGenuegt (.zusammengelegt 1 2) .facharztOrthopaedie = true ∧ ausbildungGenuegt (.zusammengelegt 5 1) .facharztOrthopaedie = false ∧ ausbildungGenuegt (.zusammengelegt 2 1) .facharztUnfallchirurgie = true ∧ ausbildungGenuegt (.zusammengelegt 1 5) .facharztUnfallchirurgie = false ∧
+    ausbildungGenuegt (.zusammengelegt 1 2) (.facharztOrthopaedie false) = true ∧ ausbildungGenuegt (.zusammengelegt 5 1) (.facharztOrthopaedie true) = false ∧ ausbildungGenuegt (.zusammengelegt 2 1) (.facharztUnfallchirurgie false) = true ∧ ausbildungGenuegt (.zusammengelegt 1 5) (.facharztUnfallchirurgie true) = false ∧
     ausbildungGenuegt (.zusammengelegt 5 5) (.andererArzt true) = false := by decide
 
 /-- **Zahnambulatorium:** Bietet es beides an, kann ein Zahnarzt oder ein Kieferchirurg leiten. Ein anderer Arzt nie. -/
@@ -226,13 +247,18 @@ theorem genehmigung_der_leitung :
     [Stelle.aerztlicherLeiter, .prosektur, .abteilung, .zahnambulatorium].map (genehmigungNoetig false) = [true, true, false, true] ∧ genehmigungNoetig true .aerztlicherLeiter = false ∧
     genehmigen .ja true = .ja ∧ genehmigen .ja false = .nein ∧ genehmigen .nein true = .nein ∧ genehmigen .offen true = .offen := by decide
 
+/-- **Wann genehmigt wird:** bei einem neuen Haus zugleich mit der Betriebsbewilligung, sonst vor dem Dienstantritt. -/
+theorem genehmigung_vor_dienstantritt :
+    [Stelle.aerztlicherLeiter, .prosektur, .zahnambulatorium].all (fun s => wannGenehmigen false false s == some .vorDienstantritt && wannGenehmigen false true s == some .mitDerBetriebsbewilligung && wannGenehmigen true false s == none) = true ∧
+    wannGenehmigen false false .abteilung = none := by decide
+
 /-- **Genehmigung verlieren:** Ein schwerer Verstoß genügt, sonst braucht es wiederholte. -/
 theorem genehmigung_zuruecknehmen :
     zuruecknehmen .nein .nein 1 = .nein ∧ zuruecknehmen .nein .nein 2 = .ja ∧ zuruecknehmen .nein .ja 1 = .ja ∧ zuruecknehmen .ja .nein 0 = .ja ∧ zuruecknehmen .nein .offen 1 = .offen := by decide
 
-/-- **Verantwortung im Department:** Sie liegt beim Leiter des Departments, nicht beim Leiter der Abteilung. -/
+/-- **Verantwortung im Department:** Sie liegt beim Leiter des Departments, nicht beim Leiter der Abteilung. In einer gewöhnlichen Abteilung ändert § 7b nichts, sie bleibt bei deren Leiter. -/
 theorem department_eigene_verantwortung :
-    [Einheit.klinischeAbteilung, .department, .gemeinsameEinrichtung].all eigeneVerantwortung = true ∧ eigeneVerantwortung .abteilung = false := by decide
+    [Einheit.klinischeAbteilung, .department, .gemeinsameEinrichtung true].all verantwortungVerlagert = true ∧ verantwortungVerlagert .abteilung = false ∧ verantwortungVerlagert (.gemeinsameEinrichtung false) = false := by decide
 
 /-- Vollständige Kommission ohne Universität. -/
 def musterKommission : Kommission := ⟨true, true, true, true, true, false⟩

@@ -6,11 +6,11 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 5a (`NOR40203839`).
 
-* **Besuch:** Es muss ausreichend Besuchszeiten geben. Wird der Zustand nachhaltig schlechter oder stirbt jemand, müssen Vertrauenspersonen auch außerhalb der Besuchszeiten Kontakt haben können.
+* **Besuch:** Es muss ausreichend Besuchszeiten geben. Wird der Zustand nachhaltig schlechter, müssen Vertrauenspersonen auch außerhalb der Besuchszeiten Kontakt haben können. Auch mit Sterbenden müssen sie Kontakt pflegen können.
 * **Auskunft:** Auf Wunsch erklärt ein Arzt die Behandlung, dem Patienten oder einer Vertrauensperson, möglichst verständlich und schonend.
 * **Seelsorge und psychologische Hilfe:** Beides muss auf Wunsch möglich sein.
 * **Kosten:** Das Spital muss Preise nennen, soweit sie bei der Aufnahme vorhersehbar sind und weder Krankenkasse noch Landesgesundheitsfonds zahlen.
-* **Warteliste und Versicherung:** Wer für einen Eingriff vorgemerkt ist, erfährt auf Verlangen die Wartezeit. Auf Nachfrage sagt das Spital auch, wie es haftpflichtversichert ist.
+* **Warteliste und Versicherung:** Wer auf einer vorgeschriebenen Warteliste für einen Eingriff steht, erfährt auf Verlangen die Wartezeit. Auf Nachfrage sagt das Spital auch, wie es haftpflichtversichert ist.
 * **Grundsatzgesetz:** Der Bund verpflichtet hier die Länder, den Spitälern diese Pflichten aufzuerlegen. `ja` heißt: Das Land muss es vorsehen. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 5a gilt in dieser Fassung seit 25. Mai 2018. Frühere Zeiten sind nicht geprüft.
 
@@ -23,12 +23,13 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 ## Zweifel
 
 * **„Unter Beachtung des Anstaltszwecks und des Leistungsangebotes“:** Die Rechte nach Abs 1 gelten in diesem Rahmen. Wie weit er sie im einzelnen Haus einschränkt, sagt das Gesetz nicht.
+* **Sterbende außerhalb der Besuchszeiten:** Z 9 nennt keine Besuchszeiten, nur Z 4 bei nachhaltiger Verschlechterung. Das Modell versteht das Sterben als eine solche Verschlechterung und kommt deshalb zu `ja`.
+* **Wartezeit ohne vorgeschriebene Warteliste:** Abs 3 meint mit „den Eingriff“ den Eingriff auf der Warteliste nach Abs 2. Für andere Eingriffe ist die Auskunft `offen`.
 * **Besuch außerhalb der Besuchszeiten ohne schweren Verlauf:** Das Gesetz sagt dazu nichts, das Ergebnis ist `offen`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10010285/p5a/abs1/satz1: Einleitung, Auftrag an die Länder.
-* @nicht-modelliert 10010285/p5a/abs1/z8: Arzt für allgemeine medizinische Anliegen, Pflicht zur Organisation ohne Bedingung.
 * @nicht-modelliert 10010285/p5a/abs1/z10: üblicher Lebensrhythmus, nur „möglichst“.
 * @nicht-modelliert 10010285/p5a/abs1/z11: kindergerechte Räume, nur „möglichst“.
 * @nicht-modelliert 10010285/p5a/abs2/satz2: Ablauf der Wartelisten, Sache der Länder.
@@ -57,8 +58,10 @@ inductive Anliegen where
   | psychologischeHilfe
   /-- Schutz der Intimsphäre im Mehrbettzimmer. -/
   | intimsphaere
-  /-- Wartezeit für einen Eingriff. `vorgemerkt`: Die Person steht auf der Liste. -/
-  | wartezeit (vorgemerkt : Bool)
+  /-- Ein Arzt für allgemeine medizinische Anliegen, neben den Fachärzten. -/
+  | arztFuerAllgemeines
+  /-- Wartezeit für einen Eingriff. `vorgemerkt`: Die Person ist dafür vorgemerkt. `regime`: ob für den Eingriff eine Warteliste nach Abs 2 vorgeschrieben ist. -/
+  | wartezeit (vorgemerkt : Bool) (regime : Aufnahme.Wartelistenregime)
   /-- Preise. `andereZahlen`: Die Leistungen werden über den Landesgesundheitsfonds abgerechnet oder von einem inländischen Träger der Sozialversicherung oder Krankenfürsorge übernommen. -/
   | preise (vorhersehbar andereZahlen : Bool)
   /-- Auskunft über die Haftpflichtversicherung des Spitals. -/
@@ -73,13 +76,15 @@ inductive Anliegen where
     * @key 10010285/p5a/abs1/z5
     * @key 10010285/p5a/abs1/z6
     * @key 10010285/p5a/abs1/z7
+    * @key 10010285/p5a/abs1/z8
     * @key 10010285/p5a/abs1/z9
     * @key 10010285/p5a/abs3/satz1
     * @key 10010285/p5a/abs4
     * @key 10010285/p5a/abs5 -/
 def vorgeschrieben : Anliegen → Wertung
-  | .rechte | .krankengeschichteEinsehen | .aufklaerungUndMitentscheiden | .seelsorge | .psychologischeHilfe | .intimsphaere | .haftpflichtversicherung => .ja
-  | .auskunftDurchArzt gewuenscht | .wartezeit gewuenscht => if gewuenscht then .ja else .offen
+  | .rechte | .krankengeschichteEinsehen | .aufklaerungUndMitentscheiden | .seelsorge | .psychologischeHilfe | .intimsphaere | .arztFuerAllgemeines | .haftpflichtversicherung => .ja
+  | .auskunftDurchArzt gewuenscht => if gewuenscht then .ja else .offen
+  | .wartezeit vorgemerkt regime => if vorgemerkt && regime = .vorgeschrieben then .ja else .offen
   | .besuchAusserhalbDerZeiten verschlechterung sterbend => if verschlechterung || sterbend then .ja else .offen
   | .preise vorhersehbar andereZahlen => ofBool (vorhersehbar && !andereZahlen)
 
@@ -93,13 +98,17 @@ theorem preise_vor_der_aufnahme :
 
 /-- **Auskunft an Angehörige:** Die Vertrauensperson bekommt sie, wenn der Patient es wünscht. Ohne seinen Wunsch gibt dieser Paragraf sie nicht. -/
 theorem auskunft_auf_wunsch :
-    vorgeschrieben (.auskunftDurchArzt true) = .ja ∧ vorgeschrieben (.auskunftDurchArzt false) = .offen ∧ vorgeschrieben (.wartezeit true) = .ja ∧ vorgeschrieben (.wartezeit false) = .offen := by decide
+    vorgeschrieben (.auskunftDurchArzt true) = .ja ∧ vorgeschrieben (.auskunftDurchArzt false) = .offen := by decide
 
-/-- **Ohne weitere Bedingung:** Information über Rechte, Einsicht, Aufklärung, Seelsorge, psychologische Hilfe, Intimsphäre und Auskunft über die Versicherung. -/
+/-- **Ohne weitere Bedingung:** Information über Rechte, Einsicht, Aufklärung, Seelsorge, psychologische Hilfe, Intimsphäre, ein Arzt für allgemeine Anliegen und Auskunft über die Versicherung. -/
 theorem rechte_ohne_bedingung :
-    [Anliegen.rechte, .krankengeschichteEinsehen, .aufklaerungUndMitentscheiden, .seelsorge, .psychologischeHilfe, .intimsphaere, .haftpflichtversicherung].all (fun a => vorgeschrieben a == .ja) = true := by decide
+    [Anliegen.rechte, .krankengeschichteEinsehen, .aufklaerungUndMitentscheiden, .seelsorge, .psychologischeHilfe, .intimsphaere, .arztFuerAllgemeines, .haftpflichtversicherung].all (fun a => vorgeschrieben a == .ja) = true := by decide
 
-/-- **Warteliste:** Für geplante Operationen an Augen, Gelenken oder Gehirn muss es eine geben, wenn man länger als vier Wochen wartet (`Aufnahme.wartelistenregime`).
+/-- **Wartezeit erfahren:** Wer in der Orthopädie für eine geplante Operation vorgemerkt ist und länger als vier Wochen wartet, erfährt die Wartezeit auf Verlangen. Ohne vorgeschriebene Warteliste ist es `offen`. -/
+theorem wartezeit_auf_verlangen :
+    vorgeschrieben (.wartezeit true (Aufnahme.wartelistenregime .orthopaedie true 29)) = .ja ∧ vorgeschrieben (.wartezeit false (Aufnahme.wartelistenregime .orthopaedie true 29)) = .offen ∧ vorgeschrieben (.wartezeit true (Aufnahme.wartelistenregime .anderes true 100)) = .offen := by decide
+
+/-- **Warteliste:** Öffentliche und private gemeinnützige Spitäler, für die das nach Zweck und Angebot in Betracht kommt, müssen sie für geplante Operationen und invasive Diagnostik zumindest in Augenheilkunde, Orthopädie und Neurochirurgie führen, wenn man länger als vier Wochen wartet (`Aufnahme.wartelistenregime`).
     * @key 10010285/p5a/abs2/satz1 -/
 theorem warteliste_ab_vier_wochen :
     Aufnahme.wartelistenregime .augenheilkunde true 29 = .vorgeschrieben ∧ Aufnahme.wartelistenregime .augenheilkunde true 28 = .vomGrundsatzgesetzNichtVorgeschrieben := by decide

@@ -8,7 +8,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Private Häuser:** Sie müssen eine Haftpflichtversicherung haben, solange sie die Betriebsbewilligung haben. Das gilt auch für Ambulatorien.
 * **Öffentliche Häuser:** Bund, Land, Gemeinde, andere Körperschaften öffentlichen Rechts und ihre Gesellschaften müssen das nicht. Hat eine solche Gesellschaft keine passende Versicherung, haftet die Körperschaft dahinter.
 * **Mindestens zwei Millionen Euro je Schadensfall:** Eine Grenze für das ganze Jahr darf nicht unter zehn Millionen liegen.
-* **Klage gegen die Versicherung:** Wer geschädigt wurde, kann im Rahmen des Vertrags auch direkt die Versicherung klagen. Sie haftet gemeinsam mit dem Spital.
+* **Klage gegen die Versicherung:** Ist die Versicherung vorgeschrieben, kann der Geschädigte im Rahmen des Vertrags auch direkt die Versicherung klagen. Sie haftet gemeinsam mit dem Spital. Bei einer freiwilligen Versicherung ist das nur für Vorarlberg entschieden.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** § 5c gilt in dieser Fassung seit 19. August 2010. Frühere Zeiten sind nicht geprüft.
 
@@ -21,7 +21,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 ## Zweifel
 
 * **Gesellschaft, die der öffentlichen Hand nur zum Teil gehört:** Das Gesetz sagt nur „im Eigentum“. Das Ergebnis ist `offen`.
-* **Freiwillige Versicherung:** Abs 3 unterscheidet nicht, ob die Versicherung Pflicht ist. Der OGH hat die direkte Klage zum Vorarlberger Gesetz bejaht. Für andere Länder ist sie im Modell `offen`.
+* **Grenze je Jahr:** „das Fünffache der Mindestversicherungssumme“ rechnet das Modell von den zwei Millionen aus Z 1, also zehn Millionen. Man könnte auch die im Vertrag vereinbarte Summe je Fall nehmen, dann läge die Grenze bei höheren Summen höher.
+* **Freiwillige Versicherung:** Abs 3 unterscheidet nicht, ob die Versicherung Pflicht ist. Der OGH hat die direkte Klage zum Vorarlberger Gesetz bejaht. Für andere Länder ist sie im Modell `offen`. Ob die Vorarlberger Bestimmung heute noch so gilt, ist nicht geprüft.
 * **Ordensspitäler:** Ob ein kirchlicher Träger eine Körperschaft öffentlichen Rechts in diesem Sinn ist, ist hier nicht geprüft.
 
 ## Nicht modelliert

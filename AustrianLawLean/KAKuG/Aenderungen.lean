@@ -21,6 +21,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 ## Zweifel
 
 * **Wann eine Veränderung „wesentlich“ ist:** Das sagt das Gesetz nicht. Es ist eine Eingabe.
+* **Unwesentliche Veränderung:** Das Gesetz verlangt die Bewilligung nur für wesentliche. Das Modell schließt daraus, dass das KAKuG für andere keine verlangt. Das Land kann mehr verlangen.
 * **Anzeige bei anderen Vorgängen:** Der Absatz verlangt sie nur bei räumlichen Veränderungen. Sonst ist das Ergebnis `offen`.
 * **„Insbesondere nur dann“ bei Fondskrankenanstalten:** Fehlt eine der zwei Voraussetzungen, ist die Bewilligung ausgeschlossen. Sind beide erfüllt, ist das Ergebnis `offen`.
 
