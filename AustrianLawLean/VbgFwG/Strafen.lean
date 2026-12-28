@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VbgFwG.Pflichten
 
 /-!
 # Vorarlberger Feuerpolizeiordnung: Verwaltungsübertretungen (§ 58)
@@ -75,10 +76,11 @@ def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
     | .rauch w v u m => w && v && u && m
     | .medaille t ok => t && !ok)
 
-/-- § 58 Abs 2: Höchststrafe in Cent.
+/-- § 58 Abs 2: Höchststrafe in Cent. Gerechnet in `VbgFwG.Pflichten.hoechststrafe` (dort derselbe Betrag für jeden
+Tatbestand und den Versuch), ab 1. Jänner 2023.
 @key 20000264/p58/abs2 -/
 def hoechststrafe (tag : Datum) : Option Nat :=
-  if Datum.lt tag giltAb then none else some 200000
+  VbgFwG.Pflichten.hoechststrafe .pflichtVerletzt false tag
 
 /-- Bei lit e fehlt ein Merkmal, so ist der Tatbestand nicht verwirklicht. -/
 theorem rauch_braucht_alles (w v u m : Bool) :

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.NOeFwG.Feuerbeschau
 
 /-!
 # NÖ Feuerwehrgesetz 2015: Überprüfen und Kehren, Ausbrennen, Mängel (§§ 17 bis 21)
@@ -29,6 +30,10 @@ bei Dunkelheit, starkem Wind oder anhaltend trockener Witterung.“
 
 * **§ 18 Abs 2:** „länger als ein Jahr“: die Pflicht entfällt erst nach dem gleich bezeichneten Tag ein Jahr nach dem letzten
   Gebrauch.
+* **§ 17 Abs 3 Satz 2:** Wer die Bekanntgabe schuldet, sagt der passive Satz nicht; nach Satz 1 und 3 der Eigentümer oder
+  Nutzungsberechtigte. § 85 Abs 1 nennt dafür keine eigene Ziffer.
+* **§ 18 Abs 2 Satz 2:** Die Anzeige betrifft die Gegenstände des Satz 1 (länger als ein Jahr unbenützt). Sie ist eine
+  eigene Pflicht und ändert die Pflichtfreiheit nicht (Rechtsprechung unten). Eine Frist nennt der Satz nicht.
 * **§ 18 Abs 3:** zwei Wochen sind 14 Tage zwischen Bekanntgabe und Termin; an freien Tagen rückwärts offen.
 * **§ 19 Abs 1 Z 1:** Ansätze, die nicht mehr entfernbar sind, und Selbstentzündungsgefahr müssen zusammen vorliegen.
 * **§ 19 Abs 2:** Dunkelheit, starker Wind und anhaltende Trockenheit genügen als Beispiele für erhöhte Brandgefahr
@@ -45,7 +50,8 @@ bei Dunkelheit, starkem Wind oder anhaltend trockener Witterung.“
 * § 17 Abs 2: welche Rauchfangkehrer berechtigt sind (§ 120 GewO 1994).
 
 @nicht-modelliert 20001094/p17/abs1/satz1: Zweck der Überprüfung und Kehrung (Ablagerungen, Abgase), ohne Rechengröße.
-@nicht-modelliert 20001094/p17/abs3: Pflicht, einen Rauchfangkehrer zu beauftragen, die Termine zu veranlassen und ihn ungehindert arbeiten zu lassen; die Folge der Säumnis in `NOeFwG.Strafen`.
+@nicht-modelliert 20001094/p17/abs3/satz1: Pflicht, einen Rauchfangkehrer zu beauftragen, ohne weitere Rechengröße; die Folge versäumter Arbeiten in `NOeFwG.Strafen`.
+@nicht-modelliert 20001094/p17/abs3/satz3: Pflicht, die Termine zu veranlassen und den Rauchfangkehrer ungehindert arbeiten zu lassen; die Folge der Säumnis in `NOeFwG.Strafen`.
 @nicht-modelliert 20001094/p17/abs5: Schonung der Benützer, ohne Rechtsfolge.
 @nicht-modelliert 20001094/p18/abs1: Überprüfungsperioden durch Verordnung der Landesregierung.
 @nicht-modelliert 20001094/p18/abs4: Neuer Termin bei Verhinderung; die Folge in `NOeFwG.Strafen`.
@@ -54,7 +60,6 @@ bei Dunkelheit, starkem Wind oder anhaltend trockener Witterung.“
 @nicht-modelliert 20001094/p21/abs1: Pflicht zur Bekanntgabe an den Eigentümer.
 @nicht-modelliert 20001094/p19/abs3: Verständigungspflicht des Rauchfangkehrers vor dem Ausbrennen.
 @nicht-modelliert 20001094/p19/abs4: Untersuchung und Befund bei der Errichtung (Baurecht).
-@nicht-modelliert 20001094/p18/abs2/satz2: Die schriftliche Anzeige der Nichtbenützung ändert die Pflichtfreiheit nicht (Rechtsprechung unten).
 
 ## Rechtsprechung
 
@@ -101,6 +106,19 @@ Verbindungsstücken darf ohne ihn geschehen.
 def rauchfangkehrerNoetig (tag : Datum) (arbeit : Arbeit) (ofenOderLoesbaresStueck : Bool) : Option Bool :=
   if Datum.lt tag giltAb then none else
   some (!(decide (arbeit = .kehren) && ofenOderLoesbaresStueck))
+
+/-- § 17 Abs 3 Satz 2: Ist die Bekanntgabe an die Gemeinde erfüllt? Auftrag und Wechsel des Rauchfangkehrers sind
+‚unverzüglich‘ bekannt zu geben; ohne beides ist nichts zu melden.
+@key 20001094/p17/abs3/satz2 -/
+def bekanntgabeErfuellt (tag : Datum) (auftragErteilt kehrerGewechselt : Bool) (unverzueglich : Wertung) : Option Wertung :=
+  if Datum.lt tag giltAb then none else
+  some (if auftragErteilt || kehrerGewechselt then unverzueglich else .ja)
+
+/-- § 18 Abs 2 Satz 2: Ist die Nichtbenützung dem Rauchfangkehrer schriftlich angezeigt, soweit sie anzuzeigen ist
+(länger als ein Jahr unbenützt)?
+@key 20001094/p18/abs2/satz2 -/
+def nichtbenuetzungAngezeigt (tag : Datum) (laengerAlsEinJahrUnbenuetzt schriftlichAngezeigt : Bool) : Option Bool :=
+  if Datum.lt tag giltAb then none else some (!laengerAlsEinJahrUnbenuetzt || schriftlichAngezeigt)
 
 /-- § 17 Abs 4: Ablagerungen nach Bedarf, mindestens aber einmal jährlich ausräumen; `monate` seit dem letzten Ausräumen.
 @key 20001094/p17/abs4 -/
@@ -175,13 +193,13 @@ theorem ausbrennen_nie_bei_witterung (tag : Datum) (a : Anlage) (hd : Datum.lt t
 def bestaetigungErfuellt (tag : Datum) (erfolgt unterschriebenMitDatumUhrzeit : Bool) : Option Bool :=
   if Datum.lt tag giltAb then none else some (!erfolgt || unterschriebenMitDatumUhrzeit)
 
-/-- § 21 Abs 2 mit § 15 Abs 2: Muss der Rauchfangkehrer der Gemeinde schriftlich anzeigen? Bei einem Mangel, der nicht in
-angemessener Frist behoben wurde (`fristAbgelaufen`; bei laufender Frist keine Anzeige) oder eine unmittelbare Gefahr ist,
-und bei Verweigerung.
+/-- § 21 Abs 2 mit § 15 Abs 2 (sinngemäß): Muss der Rauchfangkehrer der Gemeinde schriftlich anzeigen? Gerechnet wird wie bei
+der feuerpolizeilichen Beschau (`Feuerbeschau.anzeigePflicht`): bei einem Mangel, der nicht in angemessener Frist behoben
+wurde (`inFristBehoben := false`; Frist abgelaufen, bei ihrem Ablauf nicht behoben; solange sie läuft `true`) oder eine
+unmittelbare Gefahr ist, und bei Verweigerung.
 @key 20001094/p21/abs2 -/
-def mangelAnzeige (tag : Datum) (mangel fristAbgelaufen behoben unmittelbareGefahr verweigert : Bool) : Option Bool :=
-  if Datum.lt tag giltAb then none
-  else some ((mangel && ((fristAbgelaufen && !behoben) || unmittelbareGefahr)) || verweigert)
+def mangelAnzeige (tag : Datum) (mangel inFristBehoben unmittelbareGefahr verweigert : Bool) : Option Bool :=
+  AustrianLawLean.NOeFwG.Feuerbeschau.anzeigePflicht tag ⟨mangel, inFristBehoben, unmittelbareGefahr, verweigert⟩
 
 /-! ## Beispiele -/
 
@@ -228,11 +246,21 @@ example : ausbrennenJetzt ⟨2026, 1, 1⟩ { beispielAnlage with belagErkennbar 
 example : bestaetigungErfuellt ⟨2026, 1, 1⟩ true false = some false := by decide +kernel
 example : bestaetigungErfuellt ⟨2026, 1, 1⟩ true true = some true := by decide +kernel
 example : bestaetigungErfuellt ⟨2026, 1, 1⟩ false false = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true true true false false = some false := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true true false false false = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true false false false false = some false := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true false false true false = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ false false false false true = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ false false false true false = some false := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true true false false = some false := by decide +kernel
+-- Verspätet behoben (in der Frist nicht behoben) bleibt anzuzeigen.
+example : mangelAnzeige ⟨2026, 1, 1⟩ true false false false = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true true true false = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ false true false true = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ false false true false = some false := by decide +kernel
+example : mangelAnzeige ⟨2015, 1, 1⟩ true false false false = none := by decide +kernel
+example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ true false .nein = some .nein := by decide +kernel
+example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false true .ja = some .ja := by decide +kernel
+example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false true .offen = some .offen := by decide +kernel
+example : bekanntgabeErfuellt ⟨2026, 1, 1⟩ false false .nein = some .ja := by decide +kernel
+example : bekanntgabeErfuellt ⟨2015, 1, 1⟩ true false .ja = none := by decide +kernel
+example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ true false = some false := by decide +kernel
+example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ true true = some true := by decide +kernel
+example : nichtbenuetzungAngezeigt ⟨2026, 1, 1⟩ false false = some true := by decide +kernel
+example : nichtbenuetzungAngezeigt ⟨2015, 1, 1⟩ true true = none := by decide +kernel
 
 end AustrianLawLean.NOeFwG.Rauchfang

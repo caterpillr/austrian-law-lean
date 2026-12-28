@@ -60,12 +60,13 @@ import AustrianLawLean.SbgGVBG.Freistellung
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.NOeFwG.Rauchfang
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
 
 Die Seite `meldepflichten.html` ordnet nach dem Ereignis (Umzug, Geburt, Heirat, Arbeit, Leistungen, Todesfall, Fund und
-Verlust, Jagd, Fischen), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
+Verlust, Haus und Wohnung, Jagd, Fischen), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
 an den Grenzen aus, auf die sich die Zelle „Bis wann“ stützt. Quellen mit Wortlaut und RIS-Nummer stehen in den
 Gesetzesmodulen. Ohne Satz bleiben nur Zeilen, deren Inhalt ein RIS-Verweis ist (Abmeldung nach einem Tod).
 
@@ -513,5 +514,24 @@ theorem jagd_unverzueglich_bgld :
 theorem fischen_fangverzeichnis_sbg :
     SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 1, 31⟩ = some .ja ∧
     SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 2, 1⟩ = some .nein := by decide +kernel
+
+/-- Ausfang mit der Gastfischerkarte in Salzburg: nach Beendigung des Fischfanges mitteilen (§ 10 Abs 1 Sbg.
+Fischereigesetz 2002). -/
+theorem fischen_ausfang_gast_sbg :
+    SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧
+    SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true := by decide
+
+/-- Rauchfangkehrer in Niederösterreich beauftragt oder gewechselt: der Gemeinde unverzüglich bekannt geben (§ 17 Abs 3
+NÖ FG 2015). -/
+theorem haus_rauchfang_bekanntgabe_noe :
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ true false .nein = some .nein ∧
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧
+    NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja := by decide +kernel
+
+/-- Länger als ein Jahr unbenützte Feuerstätte in Niederösterreich: dem Rauchfangkehrer schriftlich anzeigen (§ 18 Abs 2
+NÖ FG 2015). -/
+theorem haus_rauchfang_nichtbenuetzung_noe :
+    NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧
+    NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

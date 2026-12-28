@@ -94,7 +94,8 @@ structure Bauwerk where
   gleichwertigNachBauordnung : Bool
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1: Kann die Gemeinde mit Bescheid Hilfeeinrichtungen, Geräte und Löschmittel vorschreiben?
+/-- § 24 Abs 1: Ist der Eigentümer oder Nutzungsberechtigte mit Bescheid der Gemeinde zur Bereithaltung von
+Hilfeeinrichtungen, Geräten und Löschmitteln zu verpflichten (‚ist … zu verpflichten‘)?
 @key 20001094/p24/abs1 -/
 def geraetePflicht (tag : Datum) (b : Bauwerk) : Option Wertung :=
   if Datum.lt tag giltAb then none else

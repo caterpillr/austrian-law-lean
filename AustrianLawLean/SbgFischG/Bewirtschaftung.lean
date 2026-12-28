@@ -57,7 +57,6 @@ ist zitiert.
 
 ## Nicht modelliert
 
-* § 10 Abs 1 Satz 2 (Mitteilung des Ausfangs durch Gastfischerkarten-Besitzer).
 * § 9 Abs 1 und 2 (ordnungsgemäße Bewirtschaftung, Vorschreibungen: Wertungen), Inhalt der Besatzmeldung.
 * § 11 Abs 4 im Einzelnen (Bedingungen der Freisetzung: `offen`), § 27 Abs 1 (Fischaufstiegshilfen), Abs 6 (keine Nutzung
   während des Ruhens), § 14 Abs 2 (Wassergeflügel), Abs 4 (IAS-Verordnung).
@@ -89,6 +88,19 @@ def besatzmeldungRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=
 /-- § 10 Abs 1: Fangverzeichnis des Inhabers einer Jahresfischerkarte bis 31. Jänner des folgenden Jahres. -/
 def fangverzeichnisRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=
   abGeltung eingang (rechtzeitigAvgOderArt5 ⟨jahr + 1, 1, 31⟩ eingang)
+
+/-- § 10 Abs 1 Satz 2: Wer mit einer Gastfischerkarte gefischt hat, teilt den Ausfang nach Beendigung des Fischfanges mit. Ist
+diese Pflicht erfüllt? Eine Frist in Tagen nennt der Satz nicht. -/
+def gastAusfangErfuellt (stichtag : Datum) (gastfischerkarte fischfangBeendet mitgeteilt : Bool) : Option Bool :=
+  abGeltung stichtag (!(gastfischerkarte && fischfangBeendet) || mitgeteilt)
+
+/-- Vor der Beendigung ist nichts versäumt, ohne Gastfischerkarte gilt der Satz nicht. -/
+theorem gastAusfang_faelle :
+    gastAusfangErfuellt ⟨2026, 6, 1⟩ true true false = some false ∧
+    gastAusfangErfuellt ⟨2026, 6, 1⟩ true true true = some true ∧
+    gastAusfangErfuellt ⟨2026, 6, 1⟩ true false false = some true ∧
+    gastAusfangErfuellt ⟨2026, 6, 1⟩ false true false = some true ∧
+    gastAusfangErfuellt ⟨2019, 6, 1⟩ true true false = none := by decide
 
 /-- § 10 Abs 2: Gesamtverzeichnis des Bewirtschafters bis 1. März des folgenden Jahres. -/
 def gesamtverzeichnisRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=

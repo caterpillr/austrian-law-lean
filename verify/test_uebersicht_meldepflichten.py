@@ -13,8 +13,8 @@ SEITE = (ROOT / "site/meldepflichten.md").read_text(encoding="utf-8")
 MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(encoding="utf-8")
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
-              "Fund, Schenkung, Verlust", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 12, 7, 7, 6, 7, 23, 10, 1]
+              "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
+ZEILEN_JE_ABSCHNITT = [11, 12, 7, 7, 6, 7, 23, 2, 10, 2]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -91,17 +91,20 @@ AUS_MODUL = {
     (6, 21): ("waffe_weitergegeben", "geborgt 4).pflicht = .beideMelden", "schriftlich"),
     (6, 22): ("waffe_weitergegeben", "aufReise.melden = .nein", "Für eine Reise melden Sie nichts"),
     (6, 23): ("waffe_griffstueck", "⟨2027, 4, 29⟩ = .nein", "bis 28. April 2027"),
-    (7, 1): ("jagd_abschuss_stmk", "⟨2026, 11, 5⟩ = some .nein", "sieben Werktagen"),
-    (7, 2): ("jagd_abschuss_tirol", "⟨2026, 10, 13⟩ = some .nein", "zehn Tagen"),
-    (7, 3): ("jagd_abschuss_sbg", "⟨2026, 9, 8⟩ = some .nein", "fünf Tagen"),
-    (7, 4): ("jagd_abschuss_ktn", "⟨2026, 9, 9⟩ false = some .nein", "einer Woche"),
-    (7, 5): ("jagd_krankes_wild_sbg", "some [.hegemeister, .jagdbehoerde]", "unverzüglich"),
-    (7, 6): ("jagd_krankes_wild_ktn", "some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister]", "unverzüglich"),
-    (7, 7): ("jagd_abschuss_ooe", "⟨2027, 10, 16⟩ = some .nein", "binnen zwei Wochen"),
-    (7, 8): ("jagd_abschuss_vbg", "⟨2027, 10, 12⟩ = some .nein", "binnen einer Woche"),
-    (7, 9): ("jagd_unverzueglich_noe", "true false true = [.abschussliste, .bezirksverwaltungsbehoerde]", "unverzüglich"),
-    (7, 10): ("jagd_unverzueglich_bgld", "true = [.abschussliste, .bezirksverwaltungsbehoerde]", "unverzüglich"),
-    (8, 1): ("fischen_fangverzeichnis_sbg", "⟨2028, 2, 1⟩ = some .nein", "bis spätestens 31. Jänner"),
+    (7, 1): ("haus_rauchfang_bekanntgabe_noe", "true false .nein = some .nein", "unverzüglich"),
+    (7, 2): ("haus_rauchfang_nichtbenuetzung_noe", "true false = some false", "schriftlich anzeigen"),
+    (8, 1): ("jagd_abschuss_stmk", "⟨2026, 11, 5⟩ = some .nein", "sieben Werktagen"),
+    (8, 2): ("jagd_abschuss_tirol", "⟨2026, 10, 13⟩ = some .nein", "zehn Tagen"),
+    (8, 3): ("jagd_abschuss_sbg", "⟨2026, 9, 8⟩ = some .nein", "fünf Tagen"),
+    (8, 4): ("jagd_abschuss_ktn", "⟨2026, 9, 9⟩ false = some .nein", "einer Woche"),
+    (8, 5): ("jagd_krankes_wild_sbg", "some [.hegemeister, .jagdbehoerde]", "unverzüglich"),
+    (8, 6): ("jagd_krankes_wild_ktn", "some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister]", "unverzüglich"),
+    (8, 7): ("jagd_abschuss_ooe", "⟨2027, 10, 16⟩ = some .nein", "binnen zwei Wochen"),
+    (8, 8): ("jagd_abschuss_vbg", "⟨2027, 10, 12⟩ = some .nein", "binnen einer Woche"),
+    (8, 9): ("jagd_unverzueglich_noe", "true false true = [.abschussliste, .bezirksverwaltungsbehoerde]", "unverzüglich"),
+    (8, 10): ("jagd_unverzueglich_bgld", "true = [.abschussliste, .bezirksverwaltungsbehoerde]", "unverzüglich"),
+    (9, 1): ("fischen_fangverzeichnis_sbg", "⟨2028, 2, 1⟩ = some .nein", "bis spätestens 31. Jänner"),
+    (9, 2): ("fischen_ausfang_gast_sbg", "true true false = some false", "nach Beendigung des Fischfanges"),
 }
 # Zeilen ohne Satz im Übersichtsmodul: nur der RIS-Verweis, ohne Modell.
 SOLL_NUR_RIS = {(5, 2)}
@@ -182,12 +185,15 @@ SOLL_SAETZE = {
     "jagd_unverzueglich_noe": "NOeJagdG.Abschuss.unverzueglicheMeldungen true false false = [.abschussliste] ∧ NOeJagdG.Abschuss.unverzueglicheMeldungen true false true = [.abschussliste, .bezirksverwaltungsbehoerde]",
     "jagd_unverzueglich_bgld": "BgldJagdG.Abschuss.unverzueglicheMeldungen false = [.abschussliste] ∧ BgldJagdG.Abschuss.unverzueglicheMeldungen true = [.abschussliste, .bezirksverwaltungsbehoerde]",
     "fischen_fangverzeichnis_sbg": "SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 1, 31⟩ = some .ja ∧ SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 2, 1⟩ = some .nein",
+    "fischen_ausfang_gast_sbg": "SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧ SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true",
+    "haus_rauchfang_bekanntgabe_noe": "NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ true false .nein = some .nein ∧ NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧ NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja",
+    "haus_rauchfang_nichtbenuetzung_noe": "NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧ NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true",
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "e90dd62589", "b8d0ad9585", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "1c11c026ea"
+SOLL_REST = "5e3c3bbf0c"
 
 
 def summe(s: str) -> str:

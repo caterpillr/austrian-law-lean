@@ -46,10 +46,11 @@ RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechts
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 5 Abs 3 Satz 2 schließt ‚künstliche Wasseransammlungen‘ von der Festlegung aus; § 22 Abs 2 und 3 spricht von
-  künstlichen Speicherseen als Fischereirevieren, und § 4 lit h kennt künstliche Fischgewässer. Das Modell folgt § 5 Abs 3
-  (`revierfaehig_kuenstlich`); ob ein bestimmter Speichersee eine ‚künstliche Wasseransammlung‘ in diesem Sinn ist, ist
-  die Eingabe `kuenstlicheWasseransammlung`.
+* § 5 Abs 3 Satz 2 sagt, künstliche Wasseransammlungen seien bei der Festlegung nicht ‚miteinzubeziehen‘ (im Anschluss an
+  die Gerinne und Altarme des Satzes 1); § 22 Abs 2 und 3 spricht von künstlichen Speicherseen als Fischereirevieren, und
+  § 4 lit h kennt künstliche Fischgewässer. Ob Satz 2 nur das Miteinbeziehen oder jede Festlegung ausschließt, ist offen:
+  `revierfaehig_kuenstlich`. Ob ein bestimmter Speichersee eine ‚künstliche Wasseransammlung‘ in diesem Sinn ist, ist die
+  Eingabe `kuenstlicheWasseransammlung`.
 
 ## Befunde
 
@@ -93,9 +94,11 @@ structure Gewaesser where
   angebot : Wertung
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 und 3 Satz 2: Darf das Gewässer als Revier festgelegt werden? Feststehende Mängel gehen vor der Wertung. -/
+/-- § 5 Abs 2 und 3 Satz 2: Darf das Gewässer als Revier festgelegt werden? Feststehende Mängel gehen vor der Wertung. Bei
+einer künstlichen Wasseransammlung ist es `offen` (Satz 2 regelt das ‚Miteinbeziehen‘), außer das Angebot genügt nicht. -/
 def revierfaehig (g : Gewaesser) : Wertung :=
-  if !g.ununterbrochenOderZusammenhaengend || !g.staendigeWasserfuehrung || g.kuenstlicheWasseransammlung then nein
+  if !g.ununterbrochenOderZusammenhaengend || !g.staendigeWasserfuehrung then nein
+  else if g.kuenstlicheWasseransammlung then Wertung.und offen g.angebot
   else g.angebot
 
 /-- Ein musterhaftes Gewässer: durchgehend, ständig wasserführend, nicht künstlich, Angebot ausreichend. -/
@@ -103,14 +106,20 @@ def musterGewaesser : Gewaesser := ⟨true, true, false, ja⟩
 
 theorem revierfaehig_muster : revierfaehig musterGewaesser = ja := by decide
 
-/-- Ein künstliches Gewässer kann auch bei gutem Angebot kein Revier sein. -/
-theorem revierfaehig_kuenstlich (g : Gewaesser) (h : g.kuenstlicheWasseransammlung = true) : revierfaehig g = nein := by
-  simp [revierfaehig, h]
+/-- Ein künstliches Gewässer wird auch bei gutem Angebot nicht bejaht. -/
+theorem revierfaehig_kuenstlich (g : Gewaesser) (h : g.kuenstlicheWasseransammlung = true) : revierfaehig g ≠ ja := by
+  unfold revierfaehig
+  rw [h]
+  split
+  · decide
+  · simp only [ite_true]
+    cases g.angebot <;> decide
 
 theorem revierfaehig_maengel :
     revierfaehig { musterGewaesser with staendigeWasserfuehrung := false } = nein ∧
     revierfaehig { musterGewaesser with ununterbrochenOderZusammenhaengend := false } = nein ∧
-    revierfaehig { musterGewaesser with kuenstlicheWasseransammlung := true } = nein ∧
+    revierfaehig { musterGewaesser with kuenstlicheWasseransammlung := true } = offen ∧
+    revierfaehig { musterGewaesser with kuenstlicheWasseransammlung := true, angebot := nein } = nein ∧
     revierfaehig { musterGewaesser with angebot := offen } = offen := by decide
 
 /-- § 5 Abs 4: Sind die Beilagen des Antrags vollzählig (lit a bis e)? -/

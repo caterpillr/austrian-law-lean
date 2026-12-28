@@ -51,6 +51,7 @@ Richtlinien der Feuerwehrverbände oder Brandverhütungsstellen …“
 @nicht-modelliert 20001094/p11/abs1: Lagerverbot nach unbestimmtem ‚unüblichen Ausmaß‘ und ‚wesentlich‘; keine Rechengröße.
 @nicht-modelliert 20001094/p11/abs2: Selbstentzündung vermeiden, ohne Maß.
 @nicht-modelliert 20001094/p11/abs6: Verordnung über die Materialien; die Eigenschaft ist Eingabe.
+@nicht-modelliert 20001094/p13/abs4: Mit Betriebsfeuerwehr übernimmt deren Kommandant die Funktion; das sagt der Satz selbst, es ist nichts zu rechnen.
 @nicht-modelliert 20001094/p13/abs5: Verständigung über die Bestellung, ohne Rechtsfolge im Modell.
 
 ## Rechtsprechung
@@ -237,7 +238,6 @@ structure Betrieb where
   erhoehterBrandschutzErforderlich : Wertung
   /-- § 13 Abs 2: alle Maßnahmen sind schon nach anderen Vorschriften getroffen. -/
   alleAnderweitigGetroffen : Bool
-  betriebsfeuerwehr : Bool
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 1 und 2: Muss die Geschäftsführung einen Brandschutzbeauftragten, Brandschutzplan, Brandschutzordnung,
@@ -257,11 +257,6 @@ def beauftragtenEignung (tag : Datum) (ausbildungStunden : Nat) (nachRichtlinien
     (andereGleichwertig : Wertung) : Option Wertung :=
   if Datum.lt tag giltAb then none else
   some (Wertung.oder (Wertung.ofBool (nachRichtlinien && decide (16 ≤ ausbildungStunden))) andereGleichwertig)
-
-/-- § 13 Abs 4: Mit Betriebsfeuerwehr übernimmt deren Kommandant die Funktion.
-@key 20001094/p13/abs4 -/
-def kommandantIstBeauftragter (tag : Datum) (b : Betrieb) : Option Bool :=
-  if Datum.lt tag giltAb then none else some b.betriebsfeuerwehr
 
 /-! ## Beispiele -/
 
@@ -340,7 +335,7 @@ example : fluchtwegeErfuellt ⟨2026, 7, 1⟩ true true false = some false := by
 example : fluchtwegeErfuellt ⟨2026, 7, 1⟩ true false false = some true := by decide +kernel
 example : fluchtwegeErfuellt ⟨2015, 7, 1⟩ true false false = none := by decide +kernel
 
-def beispielBetrieb : Betrieb := ⟨true, false, false, false, .ja, false, false⟩
+def beispielBetrieb : Betrieb := ⟨true, false, false, false, .ja, false⟩
 
 example : brandschutzPflicht ⟨2026, 7, 1⟩ beispielBetrieb = some .ja := by decide +kernel
 example : brandschutzPflicht ⟨2026, 7, 1⟩ { beispielBetrieb with gefaehrdung := false } = some .nein := by decide +kernel
@@ -348,13 +343,11 @@ example : brandschutzPflicht ⟨2026, 7, 1⟩ { beispielBetrieb with alleAnderwe
   decide +kernel
 example : brandschutzPflicht ⟨2026, 7, 1⟩ { beispielBetrieb with erhoehterBrandschutzErforderlich := .nein } =
     some .nein := by decide +kernel
-example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, true, false, false, .ja, false, false⟩ = some .ja := by decide +kernel
-example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, false, true, false, .ja, false, false⟩ = some .ja := by decide +kernel
-example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, false, false, true, .ja, false, false⟩ = some .ja := by decide +kernel
+example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, true, false, false, .ja, false⟩ = some .ja := by decide +kernel
+example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, false, true, false, .ja, false⟩ = some .ja := by decide +kernel
+example : brandschutzPflicht ⟨2026, 7, 1⟩ ⟨false, false, false, true, .ja, false⟩ = some .ja := by decide +kernel
 example : beauftragtenEignung ⟨2026, 7, 1⟩ 16 true .nein = some .ja := by decide +kernel
 example : beauftragtenEignung ⟨2026, 7, 1⟩ 15 true .nein = some .nein := by decide +kernel
 example : beauftragtenEignung ⟨2026, 7, 1⟩ 16 false .nein = some .nein := by decide +kernel
-example : kommandantIstBeauftragter ⟨2026, 7, 1⟩ { beispielBetrieb with betriebsfeuerwehr := true } = some true := by
-  decide +kernel
 
 end AustrianLawLean.NOeFwG.Brandverhuetung

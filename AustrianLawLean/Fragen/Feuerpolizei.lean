@@ -20,9 +20,10 @@ namespace AustrianLawLean.Fragen.Feuerpolizei
 open NOeFwG.Feuerbeschau in
 /-- **Frage:** Der Rauchfangkehrer in Niederösterreich hat mir die Feuerbeschau nur eine Woche vorher angesagt. Muss ich ihn
     dafür ins Haus lassen?
-    **Antwort:** Nein, im Modell nicht. Er muss spätestens zwei Monate vorher verständigen (§ 15 Abs 1 NÖ FG 2015), und das
-    Landesverwaltungsgericht Niederösterreich hat eine Strafe in so einem Fall aufgehoben. Angenommen ist eine gewöhnliche
-    Beschau (alle zehn Jahre), nicht eine wegen eines Verdachts auf Mängel, dass kein Bescheid zur Duldung vorliegt und dass ich mit der kurzen Frist nicht einverstanden war. -/
+    **Antwort:** Nein. In Niederösterreich muss er Sie spätestens zwei Monate vor der Beschau, die alle zehn Jahre fällig ist,
+    verständigen (§ 15 Abs 1 NÖ FG 2015). Das Landesverwaltungsgericht (kein Höchstgericht) hat in so einem Fall eine Strafe
+    aufgehoben. Anders kann es sein, wenn Sie mit der kurzen Frist einverstanden waren, ein Bescheid Sie verpflichtet oder die
+    Beschau wegen eines Verdachts auf Mängel stattfindet. -/
 theorem beschau_eine_woche_vorher :
     verstaendigungRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 5, 11⟩ = some .nein ∧
     zutrittZuGestatten ⟨2026, 5, 11⟩ .regelmaessig false false false = some .nein := by decide +kernel
@@ -52,11 +53,11 @@ theorem selbst_kehren :
 open NOeFwG.Brandfall in
 /-- **Frage:** Bei einem Brand in der Nachbarschaft in Niederösterreich steht mein Auto so, dass die Feuerwehr nicht vorbeikommt. Ich habe nichts
     verständigt, weil das schon jemand getan hat. Habe ich trotzdem eine Pflicht verletzt?
-    **Antwort:** Ja, wenn Sie es wegfahren könnten und es stehen lassen: Wer die Brandbekämpfung durch Gegenstände
-    behindert, verletzt § 26 Z 2 NÖ FG 2015, ohne dass es auf Zumutbarkeit ankommt. Ob das auch gilt, wenn Sie vom Brand
-    nichts wissen oder nicht wegfahren können, ist nicht geprüft. -/
+    **Antwort:** Ja, wenn Ihr Auto die Feuerwehr behindert (§ 26 Z 2 NÖ FG 2015). Dabei zählt in Niederösterreich nicht,
+    ob Ihnen das Wegfahren zumutbar ist. Ob Sie selbst noch alarmieren mussten, obwohl schon jemand angerufen hat, sagt das
+    Gesetz nicht. -/
 theorem auto_im_weg :
-    brandfallPflichtVerletzt ⟨2026, 1, 1⟩ ⟨.nein, false, true, true, true, true, true, .ja⟩ = some .ja := by decide +kernel
+    brandfallPflichtVerletzt ⟨2026, 1, 1⟩ ⟨.nein, true, true, true, true, true, true, .ja⟩ = some .ja := by decide +kernel
 
 open NOeFwG.Brandfall in
 /-- **Frage:** Kann die Gemeinde in Niederösterreich dem Eigentümer eines dreigeschossigen Wohnhauses Feuerlöscher mit Bescheid vorschreiben,
@@ -95,9 +96,9 @@ theorem schliefbarer_rauchfang :
 open VbgFwG.Strafen in
 /-- **Frage:** Ich habe in Vorarlberg im Garten ein stark rauchendes Feuer gemacht, ohne die Feuerwehr zu informieren. Die
     Feuerwehr ist aber nicht ausgerückt. Ist das eine Übertretung nach der Feuerpolizeiordnung wegen der Rauchentwicklung?
-    **Antwort:** Nein, wenn Sie einen Feuerwehreinsatz weder auslösen wollten noch in Kauf genommen haben: § 58 Abs 1 lit e verlangt, dass unnötig
-    Feuerwehrmaßnahmen ausgelöst werden. Wer einen Einsatz vorsätzlich auslösen will oder das in Kauf nimmt, kann schon für
-    den Versuch bestraft werden (§ 58 Abs 3). Andere Verbote (§ 58 Abs 1 lit a mit § 1, Luftreinhalterecht) sind nicht
+    **Antwort:** Nach der Bestimmung über Rauchentwicklung nein: In Vorarlberg muss dadurch unnötig ein Feuerwehreinsatz
+    ausgelöst worden sein (§ 58 Abs 1 lit e Feuerpolizeiordnung). Wer das aber vorsätzlich will oder in Kauf nimmt, kann schon
+    für den Versuch bestraft werden (§ 58 Abs 3). Andere Verbote der Feuerpolizeiordnung und der Luftreinhaltung sind nicht
     geprüft. -/
 theorem rauch_ohne_einsatz :
     verwirklicht ⟨2026, 6, 1⟩ (.rauch true true true false) = some false := by decide +kernel

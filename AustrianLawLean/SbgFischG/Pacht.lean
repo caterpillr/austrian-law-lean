@@ -197,6 +197,26 @@ theorem unterpacht_grenze :
     unterpachtDauerPasst ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ = true ∧
     unterpachtDauerPasst ⟨2034, 12, 31⟩ ⟨2034, 12, 30⟩ = false := by decide
 
+/-- § 4 Abs 5 Satz 1 und 2: Prüfung eines Unterpachtvertrags. Die Abs 1 bis 4 gelten sinngemäß: Unterpächter nach Abs 2 (bei
+Bedarf mit Bewirtschafter, `verpachtbar`), Schriftform (Abs 3), ordnungsgemäße Bewirtschaftung (Abs 1, `bedingungen`); statt
+der neun Jahre gilt die restliche Dauer (`unterpachtDauerPasst`). Ein Verstoß gibt `nein`, sonst `offen`: Die Überprüfung des
+Vertrags durch den Verband (Abs 4) und die Vorlage (Abs 3, `uebermittlungRechtzeitig`) sind nicht gerechnet. Vor dem
+Geltungsbeginn (nach dem Beginn) `none`. -/
+def unterpachtPruefung (beginn : Datum) (p : Paechter) (bewirtschafter schriftlich : Bool)
+    (pachtEnde unterpachtEnde : Datum) (bedingungen : Wertung) : Option Wertung :=
+  abGeltung beginn
+    (if verpachtbar p bewirtschafter && schriftlich && unterpachtDauerPasst pachtEnde unterpachtEnde then
+       Wertung.und offen bedingungen
+     else nein)
+
+theorem unterpacht_pruefung_faelle :
+    unterpachtPruefung ⟨2026, 1, 1⟩ (.natuerlich true true false false) false true ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ ja = some nein ∧
+    unterpachtPruefung ⟨2026, 1, 1⟩ (.natuerlich true true false false) true true ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ ja = some offen ∧
+    unterpachtPruefung ⟨2026, 1, 1⟩ .juristisch true false ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ ja = some nein ∧
+    unterpachtPruefung ⟨2026, 1, 1⟩ .juristisch true true ⟨2034, 12, 31⟩ ⟨2033, 12, 31⟩ ja = some nein ∧
+    unterpachtPruefung ⟨2026, 1, 1⟩ .juristisch true true ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ nein = some nein ∧
+    unterpachtPruefung ⟨2019, 1, 1⟩ .juristisch true true ⟨2034, 12, 31⟩ ⟨2034, 12, 31⟩ ja = none := by decide
+
 /-! ## Auflösung (§ 5 Abs 1) -/
 
 /-- Die Gründe des § 5 Abs 1. -/

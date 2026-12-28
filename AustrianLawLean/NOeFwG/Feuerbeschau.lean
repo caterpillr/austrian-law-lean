@@ -71,7 +71,7 @@ Verhinderung 48 Stunden vor dem Beschautermin beim Rauchfangkehrer einlangte.“
 Abfrage ‚feuerpolizeiliche Beschau‘ im RIS am 27. Dezember 2026 (Entscheidungstexte): ordentliche Gerichte 12, VwGH 6,
 LVwG 39 Treffer. Ausgewertet sind nur die unten genannten Entscheidungen; nicht alle Treffer sind gelesen.
 
-* LVwG Niederösterreich LVwG-S-1757/001-2018, 17. 5. 2019: die Strafbarkeit nach § 16 »setzt die Durchführung einer feuerpolizeilichen Beschau im Sinne des § 15 NÖ Feuerwehrgesetz 2015 tatbildlich voraus« (ECLI:AT:LVWGNI:2019:LVwG.S.1757.001.2018).
+* LVwG Niederösterreich LVwG-S-1757/001-2018, 17. 5. 2019: die Verletzung der Mitwirkungspflicht ‚Gestattung des Zutritts‘ »setzt die Durchführung einer feuerpolizeilichen Beschau im Sinne des § 15 NÖ Feuerwehrgesetz 2015 tatbildlich voraus« (ECLI:AT:LVWGNI:2019:LVwG.S.1757.001.2018).
 * LVwG Niederösterreich LVwG-S-1553/001-2022, 14. 7. 2023, nach einer verkürzt angekündigten Beschau: »war der Beschwerdeführer somit gegenständlich auch nicht verpflichtet, den Zutritt zur Durchführung der feuerpolizeilichen Beschau zu gestatten« (ECLI:AT:LVWGNI:2023:LVwG.S.1553.001.2022). Darauf stützt sich `zutrittZuGestatten`.
 * LVwG Niederösterreich LVwG-S-978/001-2023, 4. 7. 2024 (ECLI:AT:LVWGNI:2024:LVwG.S.978.001.2023): das Überprüfungsintervall
   läuft rückwirkend ab 1. Jänner 2011, unabhängig von Fertigstellungsmeldungen (stützt `naechsteBis`).
@@ -147,8 +147,9 @@ def kommandantBeizuziehen (tag : Datum) (erhoehteBrandgefahrOderErschwernis pers
   if Datum.lt tag giltAb then none else
   some (erhoehteBrandgefahrOderErschwernis || personenrisiko || brandschutzeinrichtung)
 
-/-- Ergebnis einer Beschau, soweit § 15 Abs 2 daran anknüpft. `inAngemessenerFristBehoben := false` heißt: die vom
-Rauchfangkehrer gesetzte Frist ist abgelaufen und der Mangel besteht noch. -/
+/-- Ergebnis einer Beschau, soweit § 15 Abs 2 daran anknüpft. `inAngemessenerFristBehoben := false` heißt: Die vom
+Rauchfangkehrer gesetzte Frist ist abgelaufen, und bei ihrem Ablauf war der Mangel nicht behoben (auch wenn er später
+behoben wurde). Solange die Frist läuft, ist die Eingabe `true`: Sie ist nicht versäumt. -/
 structure Befund where
   mangel : Bool
   inAngemessenerFristBehoben : Bool

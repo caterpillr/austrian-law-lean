@@ -49,13 +49,28 @@ früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
   Auf die geltende Mindestdauer übertragen wäre das eine **Analogie**; das Modell sagt für jeden unbefristeten Vertrag
   `offen` (`pachtdauer_unbefristet`).
 
+## Lesarten
+
+* **§ 16:** Beginnt der Vertrag nicht am 1. Jänner, ist zwischen fünf Zeitjahren und dem Ende des fünften vollen Pachtjahres
+  (1. Jänner bis 31. Dezember, Abs 2) offen, was Abs 1 verlangt. Unter fünf Zeitjahren genügt die Dauer jedenfalls nicht.
+
 ## Befunde
 
 * **Drei Karteijahre müssen ununterbrochen sein (`paechterEignung_karte`):** Am dritten Jahrestag genügt es, am Tag davor
   nicht. Ein früherer abgeschlossener Zeitraum zählt auch (`paechterEignung_frueher`).
 * **Die Auflösung ist Pflicht (`aufloesungPflicht`):** „hat … aufzulösen“, anders als in Salzburg, wo der Verband
   auflösen kann.
-* **Die Feststellung der Nichtigkeit hat eine Frist (`feststellungNochMoeglich`):** drei Monate nach der Anzeige.
+* **Die Feststellung der Nichtigkeit hat eine Frist ohne genannte Folge (`feststellungNochMoeglich`):** drei Monate nach der
+  Anzeige; danach sagt das Modell `offen`.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 12 Abs 3 Satz 4 ordnet für die Bestellung eines Fischereiverwalters an, dass nach drei Monaten keine Unwirksamerklärung
+  mehr erfolgen kann (`verwalterUnwirksamErklaerbar`). § 15 Abs 3 setzt für die Feststellung der Nichtigkeit eines
+  Pachtvertrags ebenfalls drei Monate, nennt aber keine Folge des Ablaufs. Ob die Behörde danach noch feststellen darf, lässt
+  der Text offen (`feststellungNochMoeglich`).
 
 ## Nicht modelliert
 
@@ -143,30 +158,50 @@ theorem vertragsanzeige_grenze :
     vertragsanzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some ja ∧
     vertragsanzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some nein := by decide +kernel
 
-/-- § 15 Abs 3 Satz 2: Kann die Behörde die Mängel noch feststellen (drei Monate nach der Anzeige)? Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
+/-- § 15 Abs 3 Satz 2: Kann die Behörde die Nichtigkeit noch feststellen? Innerhalb von drei Monaten nach der Anzeige `ja`.
+Danach `offen`: Der Text nennt keine Folge des Ablaufs, anders als § 12 Abs 3 Satz 4 für den Fischereiverwalter („kann eine
+Unwirksamerklärung nicht mehr erfolgen“, `verwalterUnwirksamErklaerbar`). Ob die Frist nur eine Ordnungsfrist ist, sagt das
+Gesetz nicht. -/
 def feststellungNochMoeglich (anzeige bescheid : Datum) : Option Wertung :=
-  abGeltung anzeige (rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 3) bescheid)
+  abGeltung anzeige (Wertung.oder (rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 3) bescheid) offen)
 
 theorem feststellung_grenze :
     feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some ja ∧
-    feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by decide +kernel
+    feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some offen := by decide +kernel
 
-/-- Fristende am Samstag, 4. Juli 2026: Am Montag ist es offen. -/
+/-- Fristende am Samstag, 4. Juli 2026: Bis dahin `ja`, danach `offen`. -/
 theorem feststellung_wochenende :
     feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 4⟩ = some ja ∧ feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
-    feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some nein := by decide +kernel
+    feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some offen := by decide +kernel
 
-/-- § 16 Abs 1: Die Pachtdauer beträgt mindestens fünf Jahre: Der letzte Tag liegt frühestens am Tag vor dem fünften
-Jahrestag des Beginns. `letzterTag = none`: auf unbestimmte Zeit, `offen` (Analogie zu VwGH 2006/03/0167, Dateikopf). -/
+/-- Ab dem Fristende sagt das Modell nie `nein`, anders als beim Fischereiverwalter. -/
+theorem feststellung_und_verwalter_nach_ablauf :
+    feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ = some offen ∧
+    verwalterUnwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ = some nein := by decide +kernel
+
+/-- § 16 Abs 1 und 2: Die Pachtdauer beträgt mindestens fünf Jahre: Unter fünf Zeitjahren (letzter Tag vor dem Tag vor dem
+fünften Jahrestag) `nein`. Bei Beginn am 1. Jänner genügen fünf Zeitjahre. Sonst `offen`, bis der Vertrag das fünfte volle
+Pachtjahr (31. Dezember) erfasst, dann `ja`. `letzterTag = none`: auf unbestimmte Zeit, `offen` (Analogie zu VwGH
+2006/03/0167, Dateikopf). -/
 def pachtdauerGenuegt (beginn : Datum) (letzterTag : Option Datum) : Option Wertung :=
   abGeltung beginn
     (match letzterTag with
      | none => offen
-     | some l => ofBool (Datum.le (beginn.plusJahre 5).vortag l))
+     | some l =>
+       if Datum.lt l (beginn.plusJahre 5).vortag then nein
+       else if (beginn.monat = 1 ∧ beginn.tag = 1) ∨ Datum.le ⟨beginn.jahr + 5, 12, 31⟩ l then ja
+       else offen)
 
 theorem pachtdauer_grenze :
     pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 31⟩) = some ja ∧
     pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 30⟩) = some nein := by decide +kernel
+
+/-- Beginn am 1. Juni 2026: Fünf Zeitjahre bis 31. Mai 2031 sind `offen`, erst bis 31. Dezember 2031 `ja`. -/
+theorem pachtdauer_mitten_im_jahr :
+    pachtdauerGenuegt ⟨2026, 6, 1⟩ (some ⟨2031, 5, 30⟩) = some nein ∧
+    pachtdauerGenuegt ⟨2026, 6, 1⟩ (some ⟨2031, 5, 31⟩) = some offen ∧
+    pachtdauerGenuegt ⟨2026, 6, 1⟩ (some ⟨2031, 12, 30⟩) = some offen ∧
+    pachtdauerGenuegt ⟨2026, 6, 1⟩ (some ⟨2031, 12, 31⟩) = some ja := by decide +kernel
 
 /-- Lesart des Modells: Ein unbefristeter Vertrag ist `offen`. Der Rechtssatz zur früheren Fassung (Dateikopf) hält eine
 unbestimmte Dauer mit jährlichem Kündigungsrecht für unzulässig; als harte Bedingung des geltenden Textes rechnet das
@@ -219,7 +254,8 @@ theorem paechterEignung_herkunft :
 lit c (sonstige öffentliche Interessen) ist eine Wertung. `jederStaat` sind die Zeiträume, in denen ununterbrochen eine
 Karte oder gleichartige Bescheinigung irgendeines Staates besessen wurde (lit b). Abs 1 lit b verlangt für `geeignet`
 trotzdem die Karte eines österreichischen Landes oder eines EU- oder EWR-Staates (`karten`): Die beiden Absätze zählen
-verschieden. -/
+verschieden. Vorausgesetzt ist, dass die Person die Genehmigung braucht (Abs 2 Satz 1: weder österreichische noch
+EU- oder EWR-Staatsangehörige noch gleichgestellt); für andere sagt die Antwort nichts. -/
 def genehmigungZuVersagen (p : Paechter) (jederStaat : List (Datum × Datum)) (tag : Datum)
     (oeffentlicheInteressen : Wertung) : Option Wertung :=
   abGeltung tag
@@ -232,13 +268,16 @@ theorem versagen_faelle :
     genehmigungZuVersagen { musterPaechter with karten := [(⟨2026, 3, 1⟩, ⟨2099, 12, 31⟩)] }
       [(⟨2012, 1, 1⟩, ⟨2015, 12, 31⟩)] ⟨2026, 3, 2⟩ nein = some nein := by decide +kernel
 
-/-- § 17 Abs 4: Darf an einen Verein verpachtet werden? Zweck und Sicherung der Pflichten (lit a), Verwalter nach Abs 1
-(lit b), gesetzesgemäße Ausübung nach der Satzung (lit c). -/
-def anVereinVerpachtbar (zweckUmfasstPacht pflichtenGesichert verwalterGeeignet satzungGewaehrleistet : Bool) : Bool :=
-  zweckUmfasstPacht && pflichtenGesichert && verwalterGeeignet && satzungGewaehrleistet
+/-- § 17 Abs 4: Prüfung der drei Voraussetzungen für die Verpachtung an einen Verein: Zweck und Sicherung der Pflichten
+(lit a), Verwalter nach Abs 1 (lit b), gesetzesgemäße Ausübung nach der Satzung (lit c). Fehlt eine, `nein`. Sonst `offen`:
+Die übrigen Erfordernisse des Vertrags (§§ 15 und 16) sind hier nicht geprüft. -/
+def vereinspachtPruefung (zweckUmfasstPacht pflichtenGesichert verwalterGeeignet satzungGewaehrleistet : Bool) : Wertung :=
+  if zweckUmfasstPacht && pflichtenGesichert && verwalterGeeignet && satzungGewaehrleistet then offen else nein
 
-theorem verein_gdw (a b c d : Bool) :
-    anVereinVerpachtbar a b c d = true ↔ a = true ∧ b = true ∧ c = true ∧ d = true := by
+/-- Die Prüfung sagt `nein`, genau wenn eine Voraussetzung fehlt, und nie `ja`. -/
+theorem vereinspacht_gdw (a b c d : Bool) :
+    (vereinspachtPruefung a b c d = nein ↔ a = false ∨ b = false ∨ c = false ∨ d = false) ∧
+    vereinspachtPruefung a b c d ≠ ja := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- § 17 Abs 5: Mitpächter: jede Person muss die Voraussetzungen erfüllen. -/
@@ -253,22 +292,23 @@ theorem mitpacht_einer_reicht_nicht :
 
 /-! ## Unterverpachtung und Auflösung (§§ 18, 19) -/
 
-/-- § 18 Abs 1 und 2: die drei Bedingungen des Abs 1, dazu sinngemäß aus den §§ 15 und 16 Schriftform, Umfang
-(`umfang`, siehe `verpachtungUmfangZulaessig`) und Mindestdauer (`dauer`, siehe `pachtdauerGenuegt`). Die Anzeige
+/-- § 18 Abs 1 und 2: Prüfung der drei Bedingungen des Abs 1 und, sinngemäß aus den §§ 15 und 16, von Schriftform, Umfang
+(`umfang`, siehe `verpachtungUmfangZulaessig`) und Mindestdauer (`dauer`, siehe `pachtdauerGenuegt`). Ein Verstoß gibt
+`nein`, sonst `offen`: Der Inhalt nach § 15 Abs 2 und die Feststellung nach § 15 Abs 3 sind nicht geprüft. Die Anzeige
 (§ 15 Abs 3) folgt dem Abschluss und ist nicht gerechnet. -/
-def unterverpachtungZulaessig (imVertragVorgesehen unterpaechterGeeignet schriftlich : Bool)
+def unterverpachtungPruefung (imVertragVorgesehen unterpaechterGeeignet schriftlich : Bool)
     (umfang dauer keinWiderspruch : Wertung) : Wertung :=
   if imVertragVorgesehen && unterpaechterGeeignet && schriftlich then
-    Wertung.und umfang (Wertung.und dauer keinWiderspruch)
+    Wertung.und offen (Wertung.und umfang (Wertung.und dauer keinWiderspruch))
   else nein
 
 theorem unterpacht_faelle :
-    unterverpachtungZulaessig true true true ja ja ja = ja ∧ unterverpachtungZulaessig false true true ja ja ja = nein ∧
-    unterverpachtungZulaessig true false true ja ja ja = nein ∧
-    unterverpachtungZulaessig true true false ja ja ja = nein ∧
-    unterverpachtungZulaessig true true true ja nein ja = nein ∧
-    unterverpachtungZulaessig true true true nein ja ja = nein ∧
-    unterverpachtungZulaessig true true true ja ja offen = offen := by decide
+    unterverpachtungPruefung true true true ja ja ja = offen ∧ unterverpachtungPruefung false true true ja ja ja = nein ∧
+    unterverpachtungPruefung true false true ja ja ja = nein ∧
+    unterverpachtungPruefung true true false ja ja ja = nein ∧
+    unterverpachtungPruefung true true true ja nein ja = nein ∧
+    unterverpachtungPruefung true true true nein ja ja = nein ∧
+    unterverpachtungPruefung true true true ja ja offen = offen := by decide
 
 /-- § 19 Abs 1: Muss die Behörde den Vertrag auflösen? Revier verliert seine Eigenschaft (lit a), Pächter erfüllt § 17 nicht
 mehr, befolgt trotz wiederholter Aufforderung die Aufsichtsvorschriften nicht oder wurde wiederholt rechtskräftig

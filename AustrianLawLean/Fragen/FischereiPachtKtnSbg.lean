@@ -36,8 +36,8 @@ theorem frage_ktn_pachtdauer : pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030,
 
 open AustrianLawLean.KtnFischG.Pacht in
 /-- **Frage:** Sie haben in Kärnten am 2. März 2026 einen Pachtvertrag angezeigt. Am 3. Juni will die Behörde feststellen, dass er nichtig ist. Kann sie das noch?
-**Antwort:** Nein. Sie hat dafür drei Monate ab der Anzeige. -/
-theorem frage_ktn_nichtigkeit_zu_spaet : feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by
+**Antwort:** Offen. Die Behörde hat in Kärnten drei Monate ab der Anzeige. Ob sie danach noch darf, sagt das Gesetz nicht. -/
+theorem frage_ktn_nichtigkeit_nach_fristablauf : feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some offen := by
   decide +kernel
 
 /-! ## Kärnten: Besatz und Beiträge -/

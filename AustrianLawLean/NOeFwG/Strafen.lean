@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.NOeFwG.Pflichten
+import AustrianLawLean.NOeFwG.Feuerbeschau
 
 /-!
 # NÖ Feuerwehrgesetz 2015: die fünfzehn Verwaltungsübertretungen (§ 85 Abs 1)
@@ -28,9 +29,12 @@ Kehrtermin durchführen lässt, noch diese zu einem mit dem Rauchfangkehrer vere
   Nachbeschau, § 21 Abs 2). Die Entscheidung betraf einen Fall, in dem nur für die Bescheinigung, nicht für die Behebung
   selbst eine Frist gesetzt war; die Übertragung auf den Regelfall ist eine **Analogie**. Bei § 10 gibt es keine
   Nachbeschau, dort zählt der Wortlaut.
-* **Z 6:** Ohne ordnungsgemäße Ankündigung und ohne Bescheid besteht bei der regelmäßigen Beschau keine Mitwirkungspflicht
-  (LVwG). Bei Anlass- und Nachbeschau (`ausserRegel`) nennt der Text die zwei Monate nicht: ohne Ankündigung und Bescheid
-  `none`.
+* **Z 6, Zutritt:** Ob Zutritt zu gestatten war, rechnet allein `NOeFwG.Feuerbeschau.zutrittZuGestatten` (mit Zustimmung zur
+  kürzeren Frist): Bei der regelmäßigen Beschau ohne Ankündigung, Zustimmung und Bescheid besteht keine Pflicht (LVwG); bei
+  Anlass- und Nachbeschau (`ausserRegel`) ist sie ohne Bescheid offen (`none`).
+* **Z 6, Auskunft und Vorlage (§ 16 Abs 1):** Die Entscheidung betraf nur den Zutritt. Ist die regelmäßige Beschau weder
+  angekündigt noch mit Zustimmung angesetzt, oder geht es um Anlass- oder Nachbeschau, lässt das Modell eine verweigerte
+  Auskunft offen (`none`).
 * **Z 7:** ‚weder … noch‘: Wer zum Kehrtermin oder zum vereinbarten späteren Termin durchführen lässt, handelt nicht
   tatbildlich.
 
@@ -79,8 +83,10 @@ inductive Tat where
   /-- Z 5: Verpflichtung nach § 13 nicht erfüllt. -/
   | brandschutz (erfuellt : Bool)
   /-- Z 6: Verpflichtung nach § 16 (Zutritt, Auskunft, Vorlage); `angekuendigt`: die Beschau wurde ordnungsgemäß nach § 15
-  Abs 1 angekündigt; `ausserRegel`: es geht um eine Anlassbeschau (§ 14 Abs 2) oder Nachbeschau (§ 15 Abs 4). -/
-  | mitwirkung (angekuendigt erfuellt zutrittVerweigert zutrittBescheid ausserRegel : Bool)
+  Abs 1 angekündigt; `zugestimmt`: Zustimmung zur kürzeren Frist; `auskunftErfuellt`: Auskunft und Vorlage wurden erbracht;
+  `zutrittBescheid`: ein Bescheid verpflichtet zum Zutritt; `ausserRegel`: Anlassbeschau (§ 14 Abs 2) oder Nachbeschau
+  (§ 15 Abs 4). -/
+  | mitwirkung (angekuendigt zugestimmt auskunftErfuellt zutrittVerweigert zutrittBescheid ausserRegel : Bool)
   /-- Z 7: Überprüfung und Kehrung (§ 17 Abs 1 bis 3); `unbenuetzt`: der Gegenstand war beim Kehrtermin länger als ein Jahr
   unbenützt (§ 18 Abs 2). Gemeint sind nur Arbeiten, für die der Rauchfangkehrer nötig ist (§ 17 Abs 2 erlaubt, lösbare
   Verbindungsstücke und raumluftabhängige Öfen selbst zu kehren). `zumVereinbartenTermin = false` setzt voraus, dass ein vereinbarter Ersatztermin verstrichen ist
@@ -106,8 +112,8 @@ inductive Tat where
 
 /-- § 85 Abs 1: Ist der Tatbestand am Tag der Tat verwirklicht? Vor dem 1. Jänner 2016 `none`. Bei Z 3 auch `none`, wenn bei
 einem Mangel nach § 15 oder § 21 die
-Frist abgelaufen, die Nichtbehebung aber noch nicht festgestellt ist, und bei Z 6 außerhalb der regelmäßigen Beschau ohne
-Ankündigung und Bescheid. Zu Z 3: Der Wortlaut verlangt keine Feststellung, das LVwG
+Frist abgelaufen, die Nichtbehebung aber noch nicht festgestellt ist, und bei Z 6, wenn offen ist, ob die verweigerte
+Mitwirkung geschuldet war. Zu Z 3: Der Wortlaut verlangt keine Feststellung, das LVwG
 Niederösterreich setzt den Beginn der Tat erst mit ihr an.
 @key 20001094/p85/abs1 -/
 def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
@@ -116,11 +122,16 @@ def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
     | .mangel b abgelaufen nachbeschau festgestellt behoben =>
         if !b || behoben || !abgelaufen then some false
         else if !nachbeschau || festgestellt then some true else none
-    | .mitwirkung angekuendigt erfuellt verweigert bescheid ausserRegel =>
+    | .mitwirkung angekuendigt zugestimmt auskunft verweigert bescheid ausserRegel =>
         if Datum.lt tag neuAb then some (verweigert && bescheid)
-        else if angekuendigt || bescheid then some (!erfuellt || verweigert)
-        else if ausserRegel && (!erfuellt || verweigert) then none
-        else some false
+        else
+          (NOeFwG.Feuerbeschau.zutrittZuGestatten tag (if ausserRegel then .anlass else .regelmaessig) angekuendigt
+              zugestimmt bescheid).bind fun pflicht =>
+            match Wertung.oder (if verweigert then pflicht else .nein)
+                (if auskunft then .nein else if !ausserRegel && (angekuendigt || zugestimmt) then .ja else .offen) with
+            | .ja => some true
+            | .nein => some false
+            | .offen => none
     | t => some (match t with
     | .ueberwachung noetig ueberwacht => noetig && !ueberwacht
     | .dekorationLagerungFluchtweg e => !e
@@ -139,13 +150,20 @@ def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
     | .abzeichen zweck zustimmung => zweck && !zustimmung)
 
 /-- Die geltende Z 6 ist weiter als die frühere: Was früher strafbar war, ist es (bei denselben Tatsachen) auch jetzt. -/
-theorem z6_neu_weiter (a e v b r : Bool) (h : verwirklicht ⟨2017, 1, 1⟩ (.mitwirkung a e v b r) = some true) :
-    verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung a e v b r) = some true := by
-  have h1 : Datum.lt ⟨2017, 1, 1⟩ giltAb = false := by decide
-  have h2 : Datum.lt ⟨2017, 1, 1⟩ neuAb = true := by decide
-  have h3 : Datum.lt ⟨2026, 1, 1⟩ giltAb = false := by decide
-  have h4 : Datum.lt ⟨2026, 1, 1⟩ neuAb = false := by decide
-  cases a <;> cases e <;> cases v <;> cases b <;> simp [verwirklicht, h1, h2, h3, h4] at h ⊢
+theorem z6_neu_weiter (a z e v b r : Bool) (h : verwirklicht ⟨2017, 1, 1⟩ (.mitwirkung a z e v b r) = some true) :
+    verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung a z e v b r) = some true := by
+  revert h
+  cases a <;> cases z <;> cases e <;> cases v <;> cases b <;> cases r <;> decide +kernel
+
+/-- Bei erfüllter Auskunft und verweigertem Zutritt ist Z 6 genau dann verwirklicht, wenn `zutrittZuGestatten` die Pflicht
+bejaht, und offen, wenn sie offen ist. -/
+theorem z6_folgt_zutritt (a z b r : Bool) :
+    verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung a z true true b r) =
+      (match NOeFwG.Feuerbeschau.zutrittZuGestatten ⟨2026, 1, 1⟩ (if r then .anlass else .regelmaessig) a z b with
+        | some .ja => some true
+        | some .nein => some false
+        | _ => none) := by
+  cases a <;> cases z <;> cases b <;> cases r <;> decide +kernel
 
 /-- Wer zum Kehrtermin kehren lässt, verwirklicht Z 7 nie, unabhängig vom Ersatztermin und von der Benützung. -/
 theorem kehrtermin_eingehalten_straffrei (u v : Bool) :
@@ -165,15 +183,25 @@ example : verwirklicht ⟨2026, 1, 1⟩ (.mangel true true true true true) = som
 example : verwirklicht ⟨2026, 1, 1⟩ (.mangel true true false false false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.verbrennen false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.brandschutz true) = some false := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false false false false) = some true := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true false false) = some false := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true false) = some true := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true false true) = none := by decide +kernel
-example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false false false false) = some false := by decide +kernel
-example : verwirklicht ⟨2017, 8, 22⟩ (.mitwirkung true false false false false) = some true := by decide +kernel
-example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false true true false) = some true := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false true true false) = some true :=
-  z6_neu_weiter _ _ _ _ _ (by decide +kernel)
+-- (angekündigt, zugestimmt, Auskunft erfüllt, Zutritt verweigert, Bescheid, außer der Reihe)
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false false false false false) = some true := by decide +kernel
+-- Wer der kürzeren Frist zugestimmt hat und aussperrt, ist strafbar.
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false true true true false false) = some true := by decide +kernel
+-- Ohne Ankündigung, Zustimmung und Bescheid kein Zutritt geschuldet.
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true false false) = some false := by decide +kernel
+-- Die verweigerte Auskunft bleibt dann offen.
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false false true false false) = none := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false false false false false) = none := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true true false) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true false true) = none := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false true false false false) = some false := by decide +kernel
+example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false false false false false) = some false := by decide +kernel
+example : verwirklicht ⟨2017, 8, 22⟩ (.mitwirkung true false false false false false) = some true := by decide +kernel
+example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false false true true false) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false false true true false) = some true :=
+  z6_neu_weiter _ _ _ _ _ _ (by decide +kernel)
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false true true true false false) = some true := by
+  rw [z6_folgt_zutritt]; decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren false false true) = some false := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren false false false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren true false false) = some false := by decide +kernel

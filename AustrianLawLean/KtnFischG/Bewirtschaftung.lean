@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.KtnFischG.Eignung
 
 /-!
 # Kärntner Fischereigesetz (K-FG): Besatz, Fangverbote, Überflutung, Revierbeitrag und Strafrahmen (§§ 21 bis 23, 35, 45, 46, 52, 63)
@@ -44,7 +45,7 @@ Zitate (Wortlaut aus dem RIS-Text):
 ## Geltungsbeginn
 
 Funktionen mit Datum gelten einheitlich ab 1. Juli 2024 (`inkraft`, die jüngste der gelesenen Fassungen), der Mindestbeitrag
-ab 1. Jänner 2026. Davor `none`. Der Mindestbeitrag nach der
+ab 1. Jänner 2026, der Strafrahmen wie in `KtnFischG.Eignung` ab 23. September 2022. Davor `none`. Der Mindestbeitrag nach der
 Reviermindestbeitragsverordnung 2023 ist nicht gelesen.
 
 ## Rechtsprechung
@@ -132,16 +133,19 @@ def hoechstdauerJahre : Besatzgrund → Nat
   | .veraendert => 5
   | .katastrophe => 3
 
-/-- Ist eine Genehmigung vom `beginn` bis zum `letzterTag` zulässig? -/
+/-- Ist eine Genehmigung vom `beginn` bis zum `letzterTag` zulässig? Ein Ende vor dem Beginn ist keine Dauer: `none`. -/
 def besatzdauerZulaessig (g : Besatzgrund) (beginn letzterTag : Datum) : Option Bool :=
-  abGeltung beginn (Datum.le letzterTag (beginn.plusJahre (hoechstdauerJahre g)).vortag)
+  if Datum.lt letzterTag beginn then none
+  else abGeltung beginn (Datum.le letzterTag (beginn.plusJahre (hoechstdauerJahre g)).vortag)
 
 theorem besatzdauer_grenzen :
     besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ = some true ∧
     besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = some false ∧
     besatzdauerZulaessig .katastrophe ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = some true ∧
     besatzdauerZulaessig .katastrophe ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = some false ∧
-    besatzdauerZulaessig .katastrophe ⟨2024, 6, 30⟩ ⟨2027, 6, 29⟩ = none := by decide +kernel
+    besatzdauerZulaessig .katastrophe ⟨2024, 6, 30⟩ ⟨2027, 6, 29⟩ = none ∧
+    besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2025, 12, 31⟩ = none ∧
+    besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some true := by decide +kernel
 
 /-- § 23 Abs 2: Dürfen Wassertiere ausgesetzt werden? Standortgerecht und im Gewässer heimisch ohne Bewilligung, andere nur
 mit Bewilligung. -/
@@ -307,18 +311,22 @@ inductive Strafabsatz where
   | abs2
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 3: Höchststrafe in Euro. -/
-def hoechststrafeEuro : Strafabsatz → Nat
-  | .abs1 => 4000
-  | .abs2 => 2000
+/-- § 63 Abs 3: Höchststrafe in Cent am Tattag, gerechnet in `KtnFischG.Eignung` an je einer Übertretung des Absatzes
+(die Beträge sind je Absatz gleich); `none` vor dem 23. September 2022. -/
+def hoechststrafeAbsatzCent (a : Strafabsatz) (tat : Datum) : Option Nat :=
+  AustrianLawLean.KtnFischG.hoechststrafeCent
+    (match a with
+     | .abs1 => .ohneKarte
+     | .abs2 => .nichtMitfuehren) tat
 
 /-- Ist eine Geldstrafe in dieser Höhe zulässig? -/
 def geldstrafeImRahmen (a : Strafabsatz) (euro : Nat) (tat : Datum) : Option Bool :=
-  abGeltung tat (decide (euro ≤ hoechststrafeEuro a))
+  (hoechststrafeAbsatzCent a tat).map (fun m => decide (euro * 100 ≤ m))
 
 theorem ktn_fischerei_strafrahmen_grenzen :
     geldstrafeImRahmen .abs1 4000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs1 4001 ⟨2026, 1, 1⟩ = some false ∧
-    geldstrafeImRahmen .abs2 2000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs2 2001 ⟨2026, 1, 1⟩ = some false := by
+    geldstrafeImRahmen .abs2 2000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs2 2001 ⟨2026, 1, 1⟩ = some false ∧
+    geldstrafeImRahmen .abs1 4000 ⟨2023, 6, 1⟩ = some true ∧ geldstrafeImRahmen .abs1 4000 ⟨2022, 9, 22⟩ = none := by
   decide
 
 end AustrianLawLean.KtnFischG.Bewirtschaftung
