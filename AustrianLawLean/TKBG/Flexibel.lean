@@ -42,10 +42,10 @@ wenn eine der Voraussetzungen für die Einrichtung nachträglich weggefallen ist
 
 § 21a Abs 3: „Waldkindergärten und Waldkindergartengruppen müssen über ein feststehendes und überdachtes Gebäude verfügen.
 Abweichend von § 12 Abs. 2 haben sie folgende räumliche Mindestausstattung aufzuweisen:“ „a) einen Innenraum mit einer
-Mindestfläche vom 46 m2, davon eine Rückzugsmöglichkeit mit einer Fläche von mindestens 6 m2,“ „b) eine Garderobe mit
-einer Fläche von mindestens 15 m2,“ „c) einen Küchen- und Essbereich mit einer Mindestfläche von 12 m2,“ „d) einen
-überdachten und nach drei Seiten geschlossenen Außenbereich in der Größe von mindestens 20 m2,“ „e) ein WC mit einer
-Fläche von mindestens 8 m2 mit jeweils einem Erwachsenen-WC-Sitz und einem Kinder-WC-Sitz,“ „f) einem
+Mindestfläche vom 46 m 2, davon eine Rückzugsmöglichkeit mit einer Fläche von mindestens 6 m 2,“ „b) eine Garderobe mit
+einer Fläche von mindestens 15 m 2,“ „c) einen Küchen- und Essbereich mit einer Mindestfläche von 12 m 2,“ „d) einen
+überdachten und nach drei Seiten geschlossenen Außenbereich in der Größe von mindestens 20 m 2,“ „e) ein WC mit einer
+Fläche von mindestens 8 m 2 mit jeweils einem Erwachsenen-WC-Sitz und einem Kinder-WC-Sitz,“ „f) einem
 Mitarbeitergarderobenbereich sowie einem Bürobereich bei mehrgruppigen Einrichtungen.“ „Die Erfordernisse der lit. a, b, d
 und e müssen für jede Gruppe erfüllt werden.“
 
@@ -68,8 +68,9 @@ Entscheidungen zu §§ 15, 21 und 21a wurden nicht gefunden. Stand der Suche (28
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
 Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
-Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
-(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), mit der Kurzbezeichnung der
+Rechtsdatenbank (‚KinderbetreuungsG Tir‘, LVwG, 28. Dezember 2026) kamen 10 Treffer, nach den Normangaben keiner zu den hier behandelten
+Paragraphen (Volltexte nicht gelesen).
 
 ## Befunde
 
@@ -87,6 +88,8 @@ Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichn
 * § 21 Abs 2 und 3 (Aufgaben, ‚nach Möglichkeit‘), Abs 8 (gemeindeübergreifende Gruppen ohne weitere Genehmigung).
 * § 21 Abs 1 letzter Satz (keine Überschreitung der Gruppengröße nach § 10 Abs 4), Abs 6 letzter Satz (Auflage einer
   zusätzlichen Assistenzkraft) und Abs 9 (Entzug nach Wegfall einer Voraussetzung).
+* § 21 Abs 5 Satz 2 (Inhalt der Anzeige) und Satz 3: Werden es während des Jahres mehr alterserweitert aufgenommene Kinder, ist das
+  der Landesregierung unverzüglich schriftlich mitzuteilen.
 * § 21a Abs 2 (im Übrigen Kindergartenrecht); die Personaleinsatzregeln außer der dritten Person ab dem 17. Kind; bei
   Wald-Integrationsgruppen die Grenze von drei Kindern mit erhöhtem Förderbedarf (§ 10 Abs 1 lit d).
 * **Lesart zu § 21a Abs 3 lit f:** ‚bei mehrgruppigen Einrichtungen‘ wird nur auf den Bürobereich bezogen, nicht auf den

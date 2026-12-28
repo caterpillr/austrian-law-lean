@@ -1,3 +1,4 @@
+import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.TKBG.Gruppen
@@ -39,8 +40,9 @@ Entscheidungen zu § 11 wurden nicht gefunden. Stand der Suche (28. Dezember 202
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
 Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
-Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
-(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), mit der Kurzbezeichnung der
+Rechtsdatenbank (‚KinderbetreuungsG Tir‘, LVwG, 28. Dezember 2026) kamen 10 Treffer, nach den Normangaben keiner zu den hier behandelten
+Paragraphen (Volltexte nicht gelesen).
 
 ## Befunde
 
@@ -109,15 +111,15 @@ def randzeitKinderGrenze : Art → Nat
 
 /-- § 11 Abs 3 als Prüfung: Wochenöffnung `w`, Randzeit je Woche `rand`, längste tägliche Randzeit `taeglich` (alles in
 Minuten), regelmäßig anwesende Kinder `kinder`. Die Randzeit liegt innerhalb der Öffnungszeit und ist höchstens vier
-Stunden je Tag. -/
+Stunden je Tag; ein Tag kann nicht mehr Randzeit haben als die ganze Woche. -/
 def randzeitZulaessig (a : Art) (w rand taeglich kinder : Nat) : Bool :=
-  decide (rand ≤ w ∧ rand ≤ randzeitHoechstens w ∧ taeglich ≤ 4 * 60 ∧ kinder ≤ randzeitKinderGrenze a)
+  decide (rand ≤ w ∧ rand ≤ randzeitHoechstens w ∧ taeglich ≤ 4 * 60 ∧ taeglich ≤ rand ∧ kinder ≤ randzeitKinderGrenze a)
 
 /-- § 11 Abs 3: die Kernzeit ist die Öffnungszeit ohne die Randzeit. -/
 def kernzeit (w rand : Nat) : Nat := w - rand
 
-/-- § 11 Abs 4: Muss die Einrichtung am Tag `d` geschlossen sein? `feiertag`: `d` ist gesetzlicher Feiertag. -/
-def geschlossenZuHalten (d : Datum) (feiertag : Bool) : Bool := d.wochentag == 6 || feiertag
+/-- § 11 Abs 4: Muss die Einrichtung am Tag `d` geschlossen sein? Die gesetzlichen Feiertage sind die des § 7 ARG. -/
+def geschlossenZuHalten (d : Datum) : Bool := d.wochentag == 6 || ARG.Feiertage.istFeiertag d
 
 /-- § 11 Abs 3 am Stichtag: die Randzeit-Prüfung. `none` vor `beginn11`. -/
 def randzeitAm (stichtag : Datum) (a : Art) (w rand taeglich kinder : Nat) : Option Bool :=
@@ -184,18 +186,19 @@ theorem kernzeit_stufe_45 :
 /-- Beispiel: 25 Stunden Öffnung, fünf Stunden Randzeit zu je einer Stunde, sechs Kinder im Kindergarten. -/
 example : randzeitZulaessig .kindergarten 1500 300 60 6 = true := by decide
 
-/-- Sieben Kinder, vier Kinder in der Krippe, mehr als vier Stunden an einem Tag oder mehr Randzeit als die Stufe
+/-- Sieben Kinder, vier Kinder in der Krippe, mehr als vier Stunden an einem Tag, an einem Tag mehr als in der Woche oder mehr Randzeit als die Stufe
 schließen die Randzeit aus. -/
 theorem randzeit_verstoesse :
     randzeitZulaessig .kindergarten 1500 300 60 7 = false ∧ randzeitZulaessig .krippe 1500 300 60 4 = false ∧
       randzeitZulaessig .krippe 1500 300 60 3 = true ∧ randzeitZulaessig .hort 1500 300 241 6 = false ∧
-      randzeitZulaessig .hort 1500 300 240 6 = true ∧ randzeitZulaessig .hort 1500 301 60 6 = false := by
+      randzeitZulaessig .hort 1500 300 240 6 = true ∧ randzeitZulaessig .hort 1500 301 60 6 = false ∧
+      randzeitZulaessig .hort 1500 60 61 6 = false ∧ randzeitZulaessig .hort 1500 60 60 6 = true := by
   decide
 
 /-- Sonntag (27. Dezember 2026) und Feiertag (26. Dezember 2026, ein Samstag) schließen, ein Montag nicht. -/
 theorem sonn_und_feiertage :
-    geschlossenZuHalten ⟨2026, 12, 27⟩ false = true ∧ geschlossenZuHalten ⟨2026, 12, 26⟩ true = true ∧
-      geschlossenZuHalten ⟨2026, 12, 28⟩ false = false := by
+    geschlossenZuHalten ⟨2026, 12, 27⟩ = true ∧ geschlossenZuHalten ⟨2026, 12, 26⟩ = true ∧
+      geschlossenZuHalten ⟨2026, 12, 28⟩ = false := by
   decide
 
 end AustrianLawLean.TKBG.Oeffnungszeiten

@@ -43,8 +43,9 @@ Entscheidungen zu §§ 18 und 31a wurden nicht gefunden. Stand der Suche (28. De
 Kinderbetreuungsgesetz‘ (20 Treffer, davon 16 aus Tirol, nach Titel und Stichwort gesichtet, sechs Volltexte gelesen) und mit
 ‚Stützstunden‘ (ein Treffer, zu einer Strafsache); VwGH mit dem Gesetzestitel (drei Treffer, keiner zum TKBG in diesen
 Bestimmungen) und mit ‚Stützstunden‘ (keiner); VfGH mit dem Gesetzestitel (keiner). Nach der Norm wurde nur zu § 18 und nur mit dem
-Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichnung der Rechtsdatenbank
-(‚KinderbetreuungsG Tir‘); diese Suche steht aus.
+Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), mit der Kurzbezeichnung der
+Rechtsdatenbank (‚KinderbetreuungsG Tir‘, LVwG, 28. Dezember 2026) kamen 10 Treffer, nach den Normangaben keiner zu den hier behandelten
+Paragraphen (Volltexte nicht gelesen).
 
 ## Befunde
 
@@ -54,6 +55,8 @@ Langtitel und mit ‚TKBG‘ gefragt (keine Treffer), nicht mit der Kurzbezeichn
   wo sie auseinandergehen (`stuetzstunden_lesarten`). Für die zweite Lesart spricht, dass lit c Maßnahmen ausschließt,
   die den Auftrag erfüllbar machen; die Eingaben ‚Auftrag sonst nicht erfüllbar‘ und ‚keine anderen Maßnahmen‘ hängen
   also zusammen, was das Modell nicht erzwingt.
+* **Genehmigt ist nach Ablauf der Frist nur die Gruppe.** § 18 Abs 1 lit a verlangt für Stützstunden eine befürwortende Analyse. Ob
+  das Schweigen der Behörde sie ersetzt, sagt der Text nicht.
 
 ## Nicht modelliert
 
