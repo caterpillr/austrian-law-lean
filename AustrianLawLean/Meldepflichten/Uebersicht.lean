@@ -63,6 +63,10 @@ import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.BUAG.Ueberbrueckungsgeld
+import AustrianLawLean.TKBG.Anmeldung
+import AustrianLawLean.SbgSHG.Rueckerstattung
 import AustrianLawLean.NOeBestG.Totenbeschau
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
@@ -224,6 +228,15 @@ theorem kind_fruehkarenz_salzburg :
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein := by decide +kernel
 
+/-- Kinderbetreuung in Tirol: Anmeldung, Änderung oder Abmeldung für 2027/28 bis 31. Jänner, für den Hort bis 30. April;
+    bei aufrechtem Vertrag keine neue Anmeldung (TKBG § 22d Abs 1 und 2). -/
+theorem kind_tirol_anmeldung :
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, false⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 2, 2⟩, false, .anmeldung, false⟩ = .nachEnde ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich := by decide +kernel
+
 /-! ## Heirat, Scheidung, Name -/
 
 /-- In Österreich geändert: keine Frist für Sie; im Ausland: ein Monat (MeldeG § 11 Abs 1a, 2). -/
@@ -320,6 +333,26 @@ theorem leistungen_ausgleichszulage :
 theorem leistungen_studienbeihilfe : StudFG.Meldung.meldeFrist false false true = some (.wochen 2) := by decide
 
 
+
+/-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
+    wäre (S.SHG § 50 Abs 1). -/
+theorem aenderung_sozialhilfe_salzburg :
+    SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false true = true ∧
+    SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false false = false := by decide +kernel
+
+/-- Sozialhilfe in Niederösterreich: unverzüglich und längstens binnen zwei Wochen (NÖ SAG § 29 Abs 1). -/
+theorem aenderung_sozialhilfe_noe :
+    NOeSHAG.Ansprueche.anzeigeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ .ja = some .ja ∧
+    NOeSHAG.Ansprueche.anzeigeRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ .ja = some .nein := by decide +kernel
+
+/-- Überbrückungsgeld nach dem BUAG: Verschiebung und Unterbrechung drei Arbeitstage vorher, neuerlicher Bezug zwei Wochen
+    vor Ende der Unterbrechung (§ 13n Abs 3 und 3a). -/
+theorem aenderung_buag_ueberbrueckung :
+    BUAG.Ueberbrueckungsgeld.verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧
+    BUAG.Ueberbrueckungsgeld.verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = some false ∧
+    BUAG.Ueberbrueckungsgeld.unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧
+    BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧
+    BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false := by decide +kernel
 
 /-! ## Todesfall -/
 

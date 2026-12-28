@@ -64,8 +64,9 @@ Rechtssätze zur Fassung vor 2026. § 14 Abs 1 Z 1 bis 5 und Abs 2 Sätze 1 bis 
 ## Nicht modelliert
 
 * Sachleistungen und ihre Bewertung außer der Anrechnung (§ 14 Abs 6), die Aliquotierung nicht monatlich anfallender Wohnkosten (VwGH Ra 2020/10/0110),
-  die jährliche Neubemessung (§ 14 Abs 8), die rückwirkende Neubemessung und Einstellung bei geänderten oder weggefallenen Voraussetzungen und die
-  Neubemessung bei geänderter Personenzahl (§ 27), § 15 (entfallen), §§ 18 bis 20 (Krankheit, Zusatzleistungen, Bestattung).
+  die jährliche Neubemessung (§ 14 Abs 8), § 15 (entfallen). Krankheit, Zusatzleistungen und Bestattung (§§ 18 bis 20)
+  stehen in `NOeSHAG.Zusatzleistungen`, die Neubemessung und Einstellung bei geänderten Voraussetzungen (§ 27) in
+  `NOeSHAG.Verfahren`.
 * @nicht-modelliert 20001239/p12/abs1: Aufzählung der Leistungsarten ohne eigene Regel.
 * @nicht-modelliert 20001239/p12/abs2: Geld- und Sachleistungen, Begriff.
 * @nicht-modelliert 20001239/p12/abs4: Vorrang der Sachleistung, Ermessen und Zweckmäßigkeit.

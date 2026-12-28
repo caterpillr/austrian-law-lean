@@ -26,6 +26,7 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.SbgSHG.Heim
 import AustrianLawLean.SchBG.Hoehe
 
 /-!
@@ -254,6 +255,12 @@ def angehoerigenbonus : Jahr → List Nat
   | .j2026 => (BPGG.Angehoerigenbonus.bonusBetrag 2026).toList
   | .j2027 => (BPGG.Angehoerigenbonus.bonusBetrag 2027).toList
 
+/-- Salzburg: Geld für persönliche Bedürfnisse im Heim je Monat und in den Sonderzahlungsmonaten, in Cent (§ 2 der Verordnung
+    ‚Einsatz der eigenen Mittel‘; die Richtsätze aus LGBl Nr. 124/2025 und 124/2026). -/
+def heimgeldSalzburg : Jahr → List Nat
+  | .j2026 => (SbgSHG.Heim.heimgeld ⟨2026, 1, 1⟩ 122989 3 0 0).toList ++ (SbgSHG.Heim.heimgeld ⟨2026, 3, 1⟩ 122989 3 0 0).toList
+  | .j2027 => (SbgSHG.Heim.heimgeld ⟨2027, 1, 1⟩ 127048 3 0 0).toList ++ (SbgSHG.Heim.heimgeld ⟨2027, 3, 1⟩ 127048 3 0 0).toList
+
 /-- Einkommensteuer: Stufengrenze 1 des Jahreseinkommens (bis hierher 0 %), in Cent. -/
 def tarifgrenze1 : Jahr → List Nat
   | .j2026 => [100 * EStG.Tarif.tarif2026.g1]
@@ -416,6 +423,7 @@ theorem zeilePflegegeldStufe5 : pflegegeldStufe5 .j2026 = [120690] ∧ pflegegel
 theorem zeilePflegegeldStufe6 : pflegegeldStufe6 .j2026 = [168540] ∧ pflegegeldStufe6 .j2027 = [174270] := by decide
 theorem zeilePflegegeldStufe7 : pflegegeldStufe7 .j2026 = [221480] ∧ pflegegeldStufe7 .j2027 = [229010] := by decide
 theorem zeileAngehoerigenbonus : angehoerigenbonus .j2026 = [13430] ∧ angehoerigenbonus .j2027 = [13890] := by decide
+theorem zeileHeimgeldSalzburg : heimgeldSalzburg .j2026 = [24598, 36897] ∧ heimgeldSalzburg .j2027 = [25410, 38115] := by decide
 theorem zeileTarifgrenze1 : tarifgrenze1 .j2026 = [1353900] ∧ tarifgrenze1 .j2027 = [1384600] := by decide
 theorem zeileTarifgrenze2 : tarifgrenze2 .j2026 = [2199200] ∧ tarifgrenze2 .j2027 = [2249100] := by decide
 theorem zeileTarifgrenze3 : tarifgrenze3 .j2026 = [3645800] ∧ tarifgrenze3 .j2027 = [3728500] := by decide

@@ -27,7 +27,9 @@ AB_WANN = {
     "zugangBeendigung": "Zugang der Kündigung oder Entlassung", "kenntnisEintritt": "Kenntnis vom Eintritt des Schadens",
     "urlaubsjahrEnde": "Ende des Urlaubsjahres", "anspruchErhebbar": "Tag, an dem Sie klagen konnten",
     "kenntnisTatsachen": "Kenntnis der maßgebenden Tatsachen", "teilzeitBeginn": "rückwärts vom gewünschten Beginn",
-    "karenzEnde": "rückwärts vom Ende der Karenz", "kenntnisScheidungsgrund": "Kenntnis des Scheidungsgrundes",
+    "karenzEnde": "rückwärts vom Ende der Karenz",
+    "todArbeitnehmer": "Tod des Arbeitnehmers", "pensionsantritt": "Antritt der Pension oder Bezugsbeginn des Sonderruhegelds (bei der Invaliditätspension: Zuerkennung)",
+    "auszahlungMaerz": "Auszahlungstermin, der 15. März nach dem Winter", "rueckwaertsBezug": "rückwärts vom Beginn des Bezugs", "kenntnisScheidungsgrund": "Kenntnis des Scheidungsgrundes",
     "vertragsabschluss": "Vertragsabschluss", "kenntnisSchaden": "Kenntnis von Schaden und Schädiger",
     "rechnung": "Tag, an dem eine Rechnung möglich war", "nichtgebrauch": "erste Möglichkeit, das Recht auszuüben",
     "rechtskraft": "Eintritt der Rechtskraft",
@@ -230,6 +232,14 @@ SOLL = [
      "§ 51 Oö. LVBG", "LOO40022570", "OoeLVBG/Beendigung"),
     ("sbgAnfechtung", "Als Vertragsbediensteter im Land Salzburg die Kündigung bei Gericht anfechten (bis 30. Juni 2027, mit Personalvertretung)", "Anfechtung nicht mehr möglich",
      "§ 66 L-VBG", "LSB40026057", "SbgLVBG/Beendigung"),
+    ("buagTodesfall", "Tod eines Bauarbeiters: als Ehegatte, eingetragener Partner oder Kind das Geld von der Urlaubs- und Abfertigungskasse verlangen (schriftlich)", "Die Ansprüche fallen in die Verlassenschaft",
+     "§ 3c BUAG", "NOR40232184", "BUAG/Todesfall"),
+    ("buagAbgeltung", "Bauarbeit: Überbrückungsabgeltung beantragen, wenn Sie kein Überbrückungsgeld bezogen haben (es genügt der Antrag von Ihnen oder Ihrem Arbeitgeber; bei der Invaliditätspension müssen Sie selbst beantragen)", "Antrag nicht mehr möglich",
+     "§ 13n BUAG", "NOR40232189", "BUAG/UeberbrueckungsAbgeltung"),
+    ("buagWinterfeiertage", "Bauarbeit: Geld für die Winterfeiertage von der Kasse verlangen, wenn das Arbeitsverhältnis davor geendet hat", "Der Anspruch ist verfallen",
+     "§ 13j BUAG", "NOR40153933", "BUAG/Winterfeiertage"),
+    ("buagUeberbrueckung", "Bauarbeit: Überbrückungsgeld vor der Pension bei der Urlaubs- und Abfertigungskasse beantragen (mindestens so lange vorher)", "Der Antrag ist zu spät; welche Folge das hat, sagt das Gesetz nicht",
+     "§ 13n BUAG", "NOR40232189", "BUAG/Ueberbrueckungsgeld"),
     ("urlaubVerjaehrt", "Urlaub verjährt", "Der Urlaub ist verjährt",
      "§ 4 UrlG", "NOR40137145", "UrlG/Verjaehrung"),
     ("kuendigungsentschaedigung", "Nach Entlassung oder Austritt Entschädigung einklagen", "Der Anspruch ist verloren",
@@ -348,7 +358,7 @@ MONATE = "Jänner Februar März April Mai Juni Juli August September Oktober Nov
 BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "versicherung": "Versicherung", "wohnen": "Wohnen",
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
-SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7176923382 f3d5391184 19328d398c b3bf748746 f3d1ec9cf9 7c6e44fc2d 7cdd778282 2abe8433c7 ef9e08beac 093d6b5e3f 598b7e9b09 51bb884623 afc9c75ddb c7fa2fabef 76b3f6171c 1b642bff64 5b084fc311 639c2d40f0 bd9bdc5ca2 3f8afbcfa7 f0f000011b a3fe98cdf3 24f64568aa dfb5ec875b 8d767eb10a d9e53a91d2 0259952f7d d9d07e3c79 0914af9010 ffb9077953 c89f099428 22cd377d11 468afd6d96 ee445b2b6d 836bb6bbd6 74f2231e7f 5a60476a27 2b3931a799 5ac9ea2612 7f98368aef 6cb44e4181 af9156807a 23f41e85fe 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 05c5e1ee85 2d70477df9 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 182c0261e0 7f98368aef 603c9a7cee 7fa43e9638 e0506fedd7 1e0c72f7e7 f0d5813ced 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 58e7132983 e5f4f820bc 3e1c718da1 eb0b010a69 bcb9ad7d73 7f98368aef 05a19cff13 9f4d8a2442 0e728a7cd1 de65fd5266 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 3b8419316d 0f581ad972 cb8157cc6e 3c92952b28 9c8b378a8c 948abcbbbb aaa873b9f6 07670fd804 b5b6e8505a 78ff2cacd8 52786e40bf 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 5ae9ed5752 7346d7747f 0c72eab451 ff8d13ea84 1cd95c68ca a769744820 7f98368aef 84a3c51d60 d719d51502 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
+SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7176923382 f3d5391184 19328d398c b3bf748746 f3d1ec9cf9 7c6e44fc2d 7cdd778282 2abe8433c7 ef9e08beac 093d6b5e3f 598b7e9b09 51bb884623 afc9c75ddb c7fa2fabef 76b3f6171c 1b642bff64 5b084fc311 639c2d40f0 bd9bdc5ca2 3f8afbcfa7 f0f000011b a3fe98cdf3 24f64568aa dfb5ec875b 8d767eb10a d9e53a91d2 0259952f7d d9d07e3c79 0914af9010 ffb9077953 c89f099428 22cd377d11 468afd6d96 ee445b2b6d 836bb6bbd6 74f2231e7f 5a60476a27 2b3931a799 5ac9ea2612 7f98368aef 6cb44e4181 af9156807a 23f41e85fe 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 05c5e1ee85 2d70477df9 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 182c0261e0 7f98368aef 603c9a7cee 7fa43e9638 e0506fedd7 1e0c72f7e7 f0d5813ced 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 58e7132983 e5f4f820bc 3e1c718da1 eb0b010a69 bcb9ad7d73 7f98368aef 05a19cff13 9f4d8a2442 0e728a7cd1 de65fd5266 ece4e3b08a aec03468b6 2ecde1c35c c541eb11c5 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 3b8419316d 0f581ad972 cb8157cc6e 3c92952b28 9c8b378a8c 948abcbbbb aaa873b9f6 07670fd804 b5b6e8505a 78ff2cacd8 52786e40bf 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 5ae9ed5752 7346d7747f 0c72eab451 ff8d13ea84 1cd95c68ca a769744820 7f98368aef 84a3c51d60 d719d51502 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
 SOLL_REST = "02681c7813"
 # Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
 SOLL_FEHLERSEITE = "ccada39ab1"
