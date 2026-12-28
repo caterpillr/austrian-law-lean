@@ -69,7 +69,11 @@ Ansuchen antworten die Funktionen `none`.
 ## Nicht modelliert
 
 * Die Verordnungen nach § 33 (Alter des Gebäudes, Selbstbehalt): Eingaben.
-* Art und Höhe der Förderung (§§ 8 bis 10a, 14 bis 16a außer § 16 Abs 1), begünstigte Rückzahlung (§§ 31, 31a): nur ‚kann‘.
+* Art und Höhe der Förderung (§§ 8 bis 10a, 14 bis 16a außer § 16 Abs 1), auch die Bedingungen darin (§ 9 Abs 2 Satz 2
+  Gleichbehandlung der Mietwohnungen, § 9 Abs 4 und § 15 Abs 3 Änderung der Pläne, § 9 Abs 5 und § 15 Abs 4 Pfandrecht);
+  begünstigte Rückzahlung (§§ 31, 31a).
+* § 18 (Vorhaben zur Verbesserung der Wohnversorgung: eine Förderung „darf“ nur für die dort genannten Vorhaben gewährt
+  werden) und §§ 19 bis 21.
 * § 6 Abs 4 (Eigenmittel ‚kann‘ verlangt werden), Abs 5, 7 und 8 (Grundsätze ohne Rechtsfolge).
 * Die Übergangsbestimmungen der Novellen (in der konsolidierten Fassung nicht enthalten, nicht gelesen).
 

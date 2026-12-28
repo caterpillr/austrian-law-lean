@@ -47,8 +47,9 @@ bearbeiten (§ 24 Abs 5).
 * § 13 Abs 1 Z 1 lit a bis e sind abschließend.
 * § 13 Abs 1 Z 2 nennt nur österreichische Staatsbürger; Abs 2 stellt gleich nur „gemäß Abs. 1 Z 1“. Ob Unionsrecht auch
   andere in Z 2 einbezieht, ist offen.
-* § 14 Abs 3 und 4 sind Alternativen (Abs 4 ersetzt auch die zwei Jahre Hauptwohnsitz). Abs 3 und 4 gelten im Modell nur für
-  natürliche Personen.
+* § 14 Abs 3 und 4 sind Alternativen (Abs 4 ersetzt auch die zwei Jahre Hauptwohnsitz). `maengel` ist für natürliche
+  Personen gedacht und fragt den Werber nicht ab.
+* § 14 Abs 5: ‚Gemeinsames‘ Hälfteeigentum setzt Anteile beider voraus; hat nur der Partner die Hälfte, bleibt es offen.
 * „Mindestens zwei Jahre“: am zweiten Jahrestag des Beginns sind sie erreicht.
 
 ## Rechtsprechung
@@ -65,6 +66,9 @@ bearbeiten (§ 24 Abs 5).
 ## Nicht modelliert
 
 * Richtlinien nach § 16 (Einkommensgrenzen, Mindesteinkommen): Eingaben.
+* Ausnahmen: Die Landesregierung kann für natürliche Personen in begründeten Sonderfällen (§ 4 Abs 1 Z 7) und bei sozialen
+  Härten (§ 16 Abs 5) Ausnahmen zulassen, und Sonderförderaktionen (§ 12) können von Fördervoraussetzungen abweichen. Ein
+  Mangel im Modell steht unter diesem Vorbehalt.
 * § 14 Abs 6 (Nachweis des Bezugs): Nachweispflicht ohne genannte Rechtsfolge.
 * Übergang: Ansuchen, die am 1. September 2018 anhängig waren, sind nach bisherigem Recht zu bearbeiten (§ 24 Abs 5); für
   Ansuchen vor diesem Tag antworten die Funktionen `none`. Wohnbeihilfen nach dem Gesetz 2005 (§ 24 Abs 2) sind nicht modelliert.
@@ -92,37 +96,45 @@ inductive Werber where
   | gemeinnuetzigeJuristischePerson
   deriving DecidableEq, Repr
 
-/-- Die geförderten Maßnahmen. -/
+/-- Die geförderten Maßnahmen, je Bauwerk getrennt. -/
 inductive Massnahme where
   | errichtungEigenheim
-  | sanierungOderSchaffungWohnraum
-  | gruppenwohnbau
+  | errichtungGruppenwohnbau
+  | sanierungGruppenwohnbau
+  | errichtungWohnungen
+  | errichtungReihenhaeuser
+  | errichtungWohnheime
+  | errichtungDienstnehmerwohnungen
+  | sanierungWohnhaeuser
+  | sanierungWohnungen
+  | sanierungReihenhaeuser
+  | sanierungWohnheime
+  | sanierungDienstnehmerwohnungen
+  | schaffungWohnraum
   | ankaufEigenheimOderWohnung
   | sonstigeZusammenhaengende
-  | errichtungWohnungenUndReihenhaeuser
-  | errichtungWohnheimeUndDienstnehmerwohnungen
-  | sanierungReihenhaeuserWohnungenWohnheime
-  | schaffungWohnraum
-  | errichtungZurEigentumsuebertragung
-  | errichtungOderSanierungDienstnehmerwohnungen
-  | errichtungOderSanierungWohnheime
-  | sanierungWohnhaeuserUndWohnungen
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1: Ist die Maßnahme beim Werber genannt?
+/-- § 13 Abs 1: Ist die Maßnahme beim Werber genannt? `zurUebertragung`: die Errichtung dient der Übertragung ins Eigentum
+    (Wohnungseigentum), nur für Z 4 und Z 5 lit a erheblich. Reihenhäuser gelten als Wohnhäuser (§ 3 Z 2),
+    Dienstnehmerwohnungen als Wohnungen (**Lesart**).
     @key 20001187/p13/abs1 -/
-def genannt : Werber → Massnahme → Bool
-  | .natuerlichePerson, m =>
-    m == .errichtungEigenheim || m == .sanierungOderSchaffungWohnraum || m == .gruppenwohnbau
-      || m == .ankaufEigenheimOderWohnung || m == .sonstigeZusammenhaengende
-  | .interessensgemeinschaft, m => m == .sanierungWohnhaeuserUndWohnungen
-  | .gemeindeOderGemeinnuetzigeBauvereinigung, m =>
-    m == .errichtungWohnungenUndReihenhaeuser || m == .errichtungWohnheimeUndDienstnehmerwohnungen
-      || m == .sanierungReihenhaeuserWohnungenWohnheime || m == .schaffungWohnraum
-  | .bautraeger, m => m == .errichtungZurEigentumsuebertragung
-  | .andereJuristischePerson, m =>
-    m == .errichtungZurEigentumsuebertragung || m == .errichtungOderSanierungDienstnehmerwohnungen
-  | .gemeinnuetzigeJuristischePerson, m => m == .errichtungOderSanierungWohnheime
+def genannt : Werber → Massnahme → Bool → Bool
+  | .natuerlichePerson, m, _ =>
+    m == .errichtungEigenheim || m == .errichtungGruppenwohnbau || m == .sanierungGruppenwohnbau
+      || m == .sanierungWohnhaeuser || m == .sanierungWohnungen || m == .sanierungReihenhaeuser
+      || m == .schaffungWohnraum || m == .ankaufEigenheimOderWohnung || m == .sonstigeZusammenhaengende
+  | .interessensgemeinschaft, m, _ =>
+    m == .sanierungWohnhaeuser || m == .sanierungWohnungen || m == .sanierungReihenhaeuser
+  | .gemeindeOderGemeinnuetzigeBauvereinigung, m, _ =>
+    m == .errichtungWohnungen || m == .errichtungReihenhaeuser || m == .errichtungWohnheime
+      || m == .errichtungDienstnehmerwohnungen || m == .sanierungReihenhaeuser || m == .sanierungWohnungen
+      || m == .sanierungDienstnehmerwohnungen || m == .sanierungWohnheime || m == .schaffungWohnraum
+  | .bautraeger, m, u => (m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u
+  | .andereJuristischePerson, m, u =>
+    ((m == .errichtungReihenhaeuser || m == .errichtungWohnungen) && u)
+      || m == .errichtungDienstnehmerwohnungen || m == .sanierungDienstnehmerwohnungen
+  | .gemeinnuetzigeJuristischePerson, m, _ => m == .errichtungWohnheime || m == .sanierungWohnheime
 
 /-- Staatsangehörigkeit und Status einer natürlichen Person. -/
 inductive Status where
@@ -150,17 +162,20 @@ inductive Sitz where
   deriving DecidableEq, Repr
 
 /-- § 13: Darf an diesen Werber für diese Maßnahme gefördert werden? `status` ist der Status der natürlichen Person bzw. der
-    Mitglieder der Gemeinschaft, `sitz` der Sitz der juristischen Person. `offen`: Interessensgemeinschaft Gleichgestellter.
-    `none` vor dem 1. September 2018.
+    Mitglieder der Gemeinschaft, `sitz` der Sitz der juristischen Person. `gesamtschuldUndEigentum`: nur für die
+    Interessensgemeinschaft (Gesamtschuldverhältnis, Gebäude im Eigentum der Mitglieder). `offen`: Interessensgemeinschaft
+    Gleichgestellter. `none` vor dem 1. September 2018.
     @key 20001187/p13 -/
-def werberZulaessig (w : Werber) (m : Massnahme) (status : Status) (sitz : Sitz) (stichtag : Datum) : Option Wertung :=
+def werberZulaessig (w : Werber) (m : Massnahme) (zurUebertragung gesamtschuldUndEigentum : Bool) (status : Status)
+    (sitz : Sitz) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag seit then none
   else some (
-    if !genannt w m then .nein
+    if !genannt w m zurUebertragung then .nein
     else match w with
       | .natuerlichePerson => Wertung.ofBool (gleich status)
       | .interessensgemeinschaft =>
-        if status == .oesterreich then .ja else if gleich status then .offen else .nein
+        if !gesamtschuldUndEigentum then .nein
+        else if status == .oesterreich then .ja else if gleich status then .offen else .nein
       | .bautraeger | .andereJuristischePerson => Wertung.ofBool (sitz != .anderswo)
       | _ => .ja)
 
@@ -213,10 +228,17 @@ structure Ansuchen where
   partnerAnteilPromille : Nat
   deriving Repr
 
-/-- § 14 Abs 5: Hälfte, bei Paaren gemeinsam. -/
-def haelfte (a : Ansuchen) : Bool := decide (500 ≤ a.anteilPromille + a.partnerAnteilPromille)
+/-- § 14 Abs 5: Hälfte, bei Paaren gemeinsam (beide mit Anteil). -/
+def haelfte (a : Ansuchen) : Bool :=
+  decide (500 ≤ a.anteilPromille)
+    || (decide (0 < a.anteilPromille) && decide (0 < a.partnerAnteilPromille)
+      && decide (500 ≤ a.anteilPromille + a.partnerAnteilPromille))
 
-/-- § 14 Abs 1 bis 5. `offen` bei fehlender Einkommensgrenze bleibt in der zweiten Komponente stehen. `none` vor dem 1. September 2018.
+/-- Die Person selbst hat keinen Anteil, nur der Partner die Hälfte: Ob das ‚gemeinsames Hälfteeigentum‘ ist, ist offen. -/
+def haelfteOffen (a : Ansuchen) : Bool := decide (a.anteilPromille = 0) && decide (500 ≤ a.partnerAnteilPromille)
+
+/-- § 14 Abs 1 bis 5, für natürliche Personen. Die zweite Komponente ist `true`, wenn etwas offen bleibt (keine
+    Einkommensgrenze angegeben oder `haelfteOffen`). `none` vor dem 1. September 2018.
     @key 20001187/p14/abs1
     @key 20001187/p14/abs2
     @key 20001187/p14/abs3
@@ -230,8 +252,9 @@ def maengel (a : Ansuchen) (n : Nachweis) (stichtag : Datum) : Option (List Mang
           | some g => if decide (g < a.einkommenCent) then [.einkommenUeberschritten] else []
           | none => [])
       ++ (if abs3 n stichtag || abs4 n stichtag then [] else [.wederAbs3NochAbs4])
-      ++ (if a.vorhaben == .errichtungOderAnkaufEigenheim && !haelfte a then [.wenigerAlsHaelfte] else []),
-    a.grenzeCent.isNone)
+      ++ (if a.vorhaben == .errichtungOderAnkaufEigenheim && !haelfte a && !haelfteOffen a then [.wenigerAlsHaelfte]
+          else []),
+    a.grenzeCent.isNone || (a.vorhaben == .errichtungOderAnkaufEigenheim && haelfteOffen a))
 
 /-- Wer um Sanierungsförderung ansuchen kann (§ 14 Abs 7). -/
 inductive Sanierer where
@@ -256,8 +279,9 @@ def foerderungswuerdig (zulaessigNach13 verpflichtetZumHauptwohnsitz weiteresGef
     Bool :=
   zulaessigNach13 && verpflichtetZumHauptwohnsitz && !weiteresGefoerdertesObjekt && kriterienErfuellt
 
-/-- Die Wohnbeihilfe (§ 18 Abs 1): „kann“ zuerkannt werden. `nein`: eine Voraussetzung fehlt; `offen`: alle liegen vor,
-    die Gewährung bleibt Ermessen nach den Richtlinien.
+/-- Die Wohnbeihilfe (§ 18 Abs 1): „kann“ zuerkannt werden. `nein`: Mieterstellung, Bedarf, Status oder unzumutbare
+    Belastung fehlt; `offen`: diese liegen vor oder die Belastung ist offen. Einkommen und Aufenthalt (§ 14 Abs 2 bis 4)
+    prüft diese Funktion nicht; die Gewährung bleibt Ermessen nach den Richtlinien.
     @key 20001187/p18/abs1 -/
 def wohnbeihilfe (mieter : Bool) (dringenderWohnbedarf : Bool) (unzumutbarBelastet : Wertung) (status : Status)
     (stichtag : Datum) : Option Wertung :=
@@ -280,6 +304,9 @@ theorem fuenf_jahre_einkuenfte_genuegen (a : Ansuchen) (n : Nachweis) (stichtag 
 
 /-! ## Beispiele -/
 
+example : maengel ⟨true, 1, some 1, .errichtungOderAnkaufEigenheim, 0, 500⟩ ⟨some ⟨2025, 1, 11⟩, true, none⟩ ⟨2027, 1, 11⟩
+    = some ([], true) := by decide
+
 def muster : Ansuchen := ⟨true, 3000000, some 3000000, .errichtungOderAnkaufEigenheim, 250, 250⟩
 
 def musterNachweis : Nachweis := ⟨some ⟨2025, 1, 11⟩, true, none⟩
@@ -299,22 +326,36 @@ example : maengel { muster with dringenderWohnbedarf := false } ⟨some ⟨2025,
     = some ([.keinDringenderWohnbedarf, .wederAbs3NochAbs4], false) := by decide
 example : maengel muster musterNachweis ⟨2018, 8, 31⟩ = none := by decide
 
-example : werberZulaessig .natuerlichePerson .errichtungEigenheim .asylberechtigt .anderswo ⟨2027, 1, 11⟩ = some .ja := by
-  decide
-example : werberZulaessig .natuerlichePerson .errichtungEigenheim .sonstige .inland ⟨2027, 1, 11⟩ = some .nein := by decide
-example : werberZulaessig .natuerlichePerson .schaffungWohnraum .oesterreich .inland ⟨2027, 1, 11⟩ = some .nein := by decide
-example : werberZulaessig .bautraeger .errichtungZurEigentumsuebertragung .sonstige .euStaat ⟨2027, 1, 11⟩ = some .ja := by
-  decide
-example : werberZulaessig .bautraeger .errichtungZurEigentumsuebertragung .oesterreich .anderswo ⟨2027, 1, 11⟩
-    = some .nein := by decide
-example : werberZulaessig .gemeinnuetzigeJuristischePerson .errichtungOderSanierungWohnheime .sonstige .anderswo
-    ⟨2027, 1, 11⟩ = some .ja := by decide
-example : werberZulaessig .interessensgemeinschaft .sanierungWohnhaeuserUndWohnungen .oesterreich .inland ⟨2027, 1, 11⟩
+example : werberZulaessig .natuerlichePerson .errichtungEigenheim false false .asylberechtigt .anderswo ⟨2027, 1, 11⟩
     = some .ja := by decide
+example : werberZulaessig .natuerlichePerson .errichtungEigenheim false false .sonstige .inland ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : werberZulaessig .natuerlichePerson .schaffungWohnraum false false .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .ja := by decide
+example : werberZulaessig .natuerlichePerson .sanierungWohnungen false false .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .ja := by decide
+example : werberZulaessig .natuerlichePerson .errichtungWohnheime false false .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : werberZulaessig .gemeindeOderGemeinnuetzigeBauvereinigung .sanierungWohnheime false false .sonstige .inland
+    ⟨2027, 1, 11⟩ = some .ja := by decide
+example : werberZulaessig .bautraeger .errichtungReihenhaeuser true false .sonstige .euStaat ⟨2027, 1, 11⟩
+    = some .ja := by decide
+example : werberZulaessig .bautraeger .errichtungReihenhaeuser false false .sonstige .inland ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : werberZulaessig .bautraeger .errichtungWohnungen true false .oesterreich .anderswo ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : werberZulaessig .andereJuristischePerson .sanierungDienstnehmerwohnungen false false .sonstige .inland
+    ⟨2027, 1, 11⟩ = some .ja := by decide
+example : werberZulaessig .gemeinnuetzigeJuristischePerson .errichtungWohnheime false false .sonstige .anderswo
+    ⟨2027, 1, 11⟩ = some .ja := by decide
+example : werberZulaessig .interessensgemeinschaft .sanierungWohnungen false true .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .ja := by decide
+example : werberZulaessig .interessensgemeinschaft .sanierungWohnungen false false .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .nein := by decide
 
 /-- § 13 Abs 1 Z 2 nennt nur Österreicher: Für Gleichgestellte bleibt es offen. -/
 theorem beispiel_interessensgemeinschaft_offen :
-    werberZulaessig .interessensgemeinschaft .sanierungWohnhaeuserUndWohnungen .asylberechtigt .inland ⟨2027, 1, 11⟩
+    werberZulaessig .interessensgemeinschaft .sanierungWohnhaeuser false true .asylberechtigt .inland ⟨2027, 1, 11⟩
       = some .offen := by decide
 
 example : sanierungsAnsuchen .mieterOderPaechter .offen = .offen ∧ sanierungsAnsuchen .verwalter .nein = .ja

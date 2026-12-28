@@ -51,6 +51,8 @@ Novellen sind in der konsolidierten Fassung nicht enthalten und nicht gelesen; f
 * Z 2: Der Satzbau lässt offen, ob die 240 Monate nur die 54 Monate ersetzen oder auch den laufenden Bezug. Gehen beide
   Lesarten verschieden aus, ist das Ergebnis `offen`.
 * „Nach Vollendung des 60. Lebensjahres“: ab dem 60. Geburtstag (§ 903 ABGB).
+* Abs 10 wendet das Modell auf alle Gruppen an (der Text sagt ‚von allen im gemeinsamen Haushalt lebenden Personen‘); weil er
+  keine Folge nennt, ist ein fehlender Nachweis `offen`, nie `nicht`.
 * § 2 Z 13 lit a nennt die Abs 9 bis 13; Abs 14 wirkt als Ausnahme innerhalb von Abs 9 Z 3 auch hier.
 
 ## Spannungen
@@ -69,8 +71,10 @@ Antidiskriminierungsgesetz abgewiesen, weil keine Diskriminierung wegen der ethn
 Kernleistung war dafür nicht mehr entscheidungsrelevant.
 
 **Modell:** `pruefeAbs9` folgt dem Wortlaut. `pruefeMitDaueraufenthalt` sagt `offen`, wenn einer Person mit dem Titel
-‚Daueraufenthalt-EU‘ allein die Deutschkenntnisse fehlen (Beispiel `beispiel_daueraufenthalt_offen`). Bei anderen
-Förderungen als der Wohnbeihilfe ist das eine **Analogie**.
+‚Daueraufenthalt-EU‘ nach fünf Jahren Hauptwohnsitz nur die Deutschkenntnisse oder die Zeiten der Z 2 fehlen (Beispiel
+`beispiel_daueraufenthalt_offen`). Für Z 2 und für andere Förderungen als die Wohnbeihilfe ist das eine **Analogie**; auf Z 1
+wendet das Modell sie nicht an (**Lesart**). Das Erstgericht hatte die Wohnbeihilfe als Kernleistung angesehen, das
+Berufungsgericht ließ es offen.
 
 ## Rechtsprechung
 
@@ -81,7 +85,7 @@ Förderungen als der Wohnbeihilfe ist das eine **Analogie**.
 ## Befunde
 
 * Wer Staatsbürger, EWR- oder Unionsbürger, Familienangehöriger im Sinn der Richtlinie, Heimkehrer oder durch Staatsvertrag
-  gleichgestellt ist, braucht weder die fünf Jahre noch Einkünfte noch Deutschkenntnisse (`gleichbehandelt_ohne_nachweise`).
+  gleichgestellt ist, braucht weder die fünf Jahre noch Einkünfte noch Deutschkenntnisse (`gleichbehandelt_ohne_nachweise`; der Aufenthalt im Haushalt nach Abs 10 bleibt nachzuweisen).
 * Die fünf Jahre Hauptwohnsitz (Z 1) erspart keine der Ausnahmen der Abs 12 bis 14 (`ausnahmen_nicht_fuer_hauptwohnsitz`).
 
 ## Nicht modelliert
@@ -89,7 +93,8 @@ Förderungen als der Wohnbeihilfe ist das eine **Analogie**.
 * Die Verordnung über die Deutschkenntnisse (§ 33 Abs 1 Z 14) und die Einkommensgrenzen (Z 11): Nachweis und Grenze sind Eingaben.
 * Die Übergangsbestimmungen der Novellen LGBl. Nr. 110/2019 und 91/2021 (in der konsolidierten Fassung nicht enthalten, nicht
   gelesen): Die Funktionen prüfen nur Ansuchen ab 1. Jänner 2020 (§ 6) bzw. 8. September 2021 (§ 2) und sonst `none`.
-* Ob Unionsrecht auch die 54 Monate (Z 2) für langfristig Aufenthaltsberechtigte verdrängt: nicht entschieden gefunden.
+* Ob Unionsrecht auch die Zeiten der Z 2 für langfristig Aufenthaltsberechtigte verdrängt, ist nicht entschieden gefunden
+  (im Modell `offen`).
 * § 6 Abs 12: ob die Unzumutbarkeit vorliegt, entscheidet das Gutachten; hier Tatsache.
 
 Keine Rechtsauskunft. Siehe README.
@@ -203,7 +208,7 @@ inductive Abs9 where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 9 bis 14 ohne Datum. Fehlt Z 1 oder eine nicht erlassene Voraussetzung, steht `nicht` fest; ist nur der Nachweis
-    nach Abs 10 nicht erbracht, ist es `offen` (das Gesetz nennt dafür keine Folge). -/
+    nach Abs 10 nicht erbracht, ist es `offen` (er gilt für alle im Haushalt, das Gesetz nennt keine Folge). -/
 def abs9 (p : Person) (stichtag : Datum) : Abs9 :=
   match p.herkunft with
   | .sonstige =>
@@ -213,7 +218,7 @@ def abs9 (p : Person) (stichtag : Datum) : Abs9 :=
     | .ja => if p.haushaltAufenthaltNachgewiesen then .erfuellt else .offen
     | .nein => .nicht
     | .offen => .offen
-  | _ => .gleichbehandelt
+  | _ => if p.haushaltAufenthaltNachgewiesen then .gleichbehandelt else .offen
 
 /-- Beginn der geltenden Abs 9 bis 14 (LGBl. Nr. 110/2019). -/
 def abs9Seit : Datum := ⟨2020, 1, 1⟩
@@ -228,12 +233,12 @@ def abs9Seit : Datum := ⟨2020, 1, 1⟩
 def pruefeAbs9 (p : Person) (stichtag : Datum) : Option Abs9 :=
   if Datum.lt stichtag abs9Seit then none else some (abs9 p stichtag)
 
-/-- Wie `pruefeAbs9`, mit der Rechtsprechung des EuGH (C-94/20): Fehlen einer Person mit dem Titel ‚Daueraufenthalt-EU‘ nur die
-    Deutschkenntnisse, ist das Ergebnis `offen` statt `nicht`. -/
+/-- Wie `pruefeAbs9`, mit der Rechtsprechung des EuGH (C-94/20): Fehlen einer Person mit dem Titel ‚Daueraufenthalt-EU‘ nur
+    die Deutschkenntnisse oder die Zeiten der Z 2, ist das Ergebnis `offen` statt `nicht` (für Z 2 **Analogie**). -/
 def pruefeMitDaueraufenthalt (p : Person) (daueraufenthaltEU : Bool) (stichtag : Datum) : Option Abs9 :=
   match pruefeAbs9 p stichtag with
   | some .nicht =>
-    if daueraufenthaltEU && abs9 { p with deutschNachgewiesen := true } stichtag != .nicht then some .offen else some .nicht
+    if daueraufenthaltEU && z1 p stichtag then some .offen else some .nicht
   | r => r
 
 /-- Rechtsform der Nutzung, nach der sich der Zeitpunkt der Einkommensgrenze richtet (§ 2 Z 13 lit d). -/
@@ -328,13 +333,13 @@ def haushaltseinkommen (z : Zweck) (h : List Mitglied) (stichtag : Datum) : Opti
 
 /-! ## Sätze -/
 
-/-- Wer nicht `sonstige` ist, ist ohne jeden weiteren Nachweis gleichbehandelt. -/
-theorem gleichbehandelt_ohne_nachweise (p : Person) (stichtag : Datum) (h : p.herkunft ≠ .sonstige) :
-    abs9 p stichtag = .gleichbehandelt := by
+/-- Wer nicht `sonstige` ist, braucht keinen Nachweis nach Abs 9 Z 1 bis 3 (nur den Aufenthalt im Haushalt, Abs 10). -/
+theorem gleichbehandelt_ohne_nachweise (p : Person) (stichtag : Datum) (h : p.herkunft ≠ .sonstige)
+    (h10 : p.haushaltAufenthaltNachgewiesen = true) : abs9 p stichtag = .gleichbehandelt := by
   unfold abs9
   split
   · exact absurd ‹_› h
-  · rfl
+  · simp [h10]
 
 /-- Ohne die fünf Jahre Hauptwohnsitz hilft keine Ausnahme der Abs 12 bis 14. -/
 theorem ausnahmen_nicht_fuer_hauptwohnsitz (p : Person) (stichtag : Datum) (h : p.herkunft = .sonstige)
@@ -400,7 +405,10 @@ theorem beispiel_daueraufenthalt_offen :
 
 example : pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false } false musterTag = some .nicht := by decide
 example : pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false, laufenderBezug := false } true musterTag
-    = some .nicht := by decide
+    = some .offen := by decide
+example : pruefeMitDaueraufenthalt { muster with hauptwohnsitzSeit := none } true musterTag = some .nicht := by decide
+example : abs9 { muster with herkunft := .oesterreich, haushaltAufenthaltNachgewiesen := false } musterTag = .offen := by
+  decide
 
 /-- Muster zu § 2 Z 13. -/
 def musterUebriges : Uebriges := ⟨true, ⟨1985, 6, 15⟩, 4000000, some 4000000⟩

@@ -23,14 +23,17 @@ Fassung: RIS, Landesrecht Burgenland, Burgenländisches Wohnbauförderungsgesetz
 
 ## Geltungsbeginn
 
-Rückwirkend ab 1. September 2018 (§ 23 Abs 1). § 24 Abs 4 und 5 und § 22 Abs 3 (gelesen): Alte Förderungsverträge gelten
-weiter; ob § 7 auch auf Darlehen nach den früheren Gesetzen anzuwenden ist, sagt § 24 nicht ausdrücklich (**Lesart:** § 7 nennt
-‚laufende Förderungsdarlehen‘ ohne Einschränkung). Vor dem 1. September 2018 antworten die Funktionen `none`.
+Rückwirkend ab 1. September 2018 (§ 23 Abs 1). Nach § 24 Abs 5 (`LBG40029815`) sind „noch nicht zur Gänze zugezählte
+Darlehen“ aus der Zeit davor nach den bisherigen Bestimmungen weiter zu bearbeiten (ebenso § 24 Abs 1 Satz 2): Dafür
+(Eingabe `altNichtZugezaehlt`) und vor dem 1. September 2018 antworten die Funktionen `none`. Für zur Gänze zugezählte
+alte Darlehen wendet das Modell §§ 7 und 8 an (**Lesart:** § 7 nennt ‚laufende Förderungsdarlehen‘ ohne Einschränkung;
+§ 22 Abs 3 lässt alte Förderungsverträge weiter gelten).
 
 ## Lesarten
 
 * „Mit Zustimmung möglich“: Fehlt eine Voraussetzung, ist die Übernahme nicht möglich; liegen alle vor, entscheidet das Land.
-* § 7 Abs 6 Todesfall: Die Voraussetzungen des Abs 1 gelten sinngemäß.
+* § 7 Abs 6 Todesfall: Abs 1 gilt sinngemäß, samt Zustimmung des Landes.
+* § 8 Abs 2: Mit Treuhanderklärung statt Einverleibung ist die Sicherstellung `offen` (das Land ‚kann‘ sie annehmen).
 * „Erster Rang“ steht unter ‚grundsätzlich‘: Ein anderer Rang ist nicht ausgeschlossen (`offen`).
 
 ## Rechtsprechung
@@ -83,6 +86,8 @@ structure Uebernahme where
   monatEinkommenCent : Nat
   mindestCent : Nat
   zustimmungDesLandes : Bool
+  /-- § 24 Abs 5: Darlehen aus der Zeit vor dem 1. September 2018, an diesem Tag noch nicht zur Gänze zugezählt. -/
+  altNichtZugezaehlt : Bool
   deriving Repr
 
 /-- § 7 Abs 1: förderungswürdig und beide Einkommensgrenzen. -/
@@ -113,14 +118,16 @@ def ausgang (u : Uebernahme) : Ausgang :=
   | .gemeindeOderGemeinnuetzigeBauvereinigung, .gemeindeOderGemeinnuetzigeBauvereinigung =>
     if u.zustimmungDesLandes then .moeglich else .ohneZustimmung
 
-/-- § 7 Abs 1 bis 3 für eine Übernahme am `stichtag`; `none` vor dem 1. September 2018. -/
+/-- § 7 Abs 1 bis 3 für eine Übernahme am `stichtag`; `none` vor dem 1. September 2018 und im Fall des § 24 Abs 5. -/
 def uebernahme (u : Uebernahme) (stichtag : Datum) : Option Ausgang :=
-  if Datum.lt stichtag Foerderungswerber.seit then none else some (ausgang u)
+  if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none else some (ausgang u)
 
-/-- § 7 Abs 6: Übernahme im Todesfall: Abs 1 gilt sinngemäß.
+/-- § 7 Abs 6: Übernahme im Todesfall durch eine natürliche Person: Abs 1 gilt sinngemäß, samt Zustimmung des Landes.
     @key 20001187/p7/abs6 -/
-def imTodesfall (u : Uebernahme) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag Foerderungswerber.seit then none else some (abs1 u)
+def imTodesfall (u : Uebernahme) (stichtag : Datum) : Option Ausgang :=
+  if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none
+  else some (if !abs1 u then .voraussetzungenFehlen
+    else if u.zustimmungDesLandes then .moeglich else .ohneZustimmung)
 
 /-- Stellung des Ehegatten, der die Ehewohnung verlässt (§ 7 Abs 4). -/
 inductive Haftung where
@@ -128,7 +135,7 @@ inductive Haftung where
   | entlassen
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 4 Satz 1: Ausfallsbürge, wenn das Land der gänzlichen Entlassung nicht zustimmt.
+/-- § 7 Abs 4 Satz 1: zumindest Ausfallsbürge (`ausfallsbuerge` ist die Mindesthaftung), wenn das Land der gänzlichen Entlassung nicht zustimmt.
     @key 20001187/p7/abs4 -/
 def haftungNachScheidung (entlassungZugestimmt : Bool) (stichtag : Datum) : Option Haftung :=
   if Datum.lt stichtag Foerderungswerber.seit then none
@@ -144,6 +151,8 @@ structure Sicherstellung where
   /-- Grenze der Richtlinien, bis zu der die Sicherstellung entfallen kann; `none`: keine festgelegt. -/
   richtliniengrenzeCent : Option Nat
   besondereUmstaende : Bool
+  /-- § 8 Abs 2: Treuhanderklärung als Zwischensicherung. -/
+  treuhanderklaerung : Bool
   deriving Repr
 
 /-- Darf die grundbücherliche Sicherstellung entfallen (§ 8 Abs 3)? -/
@@ -153,33 +162,35 @@ def entfallZulaessig (s : Sicherstellung) : Bool :=
   | none => false
 
 /-- § 8 Abs 1 und 3: genügt die Sicherstellung? Ein anderer Rang als der erste ist wegen ‚grundsätzlich‘ `offen`.
-    Die Treuhanderklärung nach Abs 2 ist nur eine Zwischensicherung.
+    Die Treuhanderklärung nach Abs 2 ist nur eine Zwischensicherung: dann `offen`.
     @key 20001187/p8/abs1
+    @key 20001187/p8/abs2
     @key 20001187/p8/abs3 -/
 def genuegtNach8 (s : Sicherstellung) : Wertung :=
   if entfallZulaessig s then .ja
-  else if !s.grundbuecherlich then .nein
+  else if !s.grundbuecherlich then (if s.treuhanderklaerung then .offen else .nein)
   else if s.eigenheim && s.nurAufEinzelnenAnteilen then .nein
   else if s.ersterRang then .ja
   else .offen
 
-/-- § 8 für eine Sicherstellung am `stichtag`; `none` vor dem 1. September 2018. -/
-def genuegt (s : Sicherstellung) (stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag Foerderungswerber.seit then none else some (genuegtNach8 s)
+/-- § 8 für eine Sicherstellung am `stichtag`; `none` vor dem 1. September 2018 und für alte, damals noch nicht zur Gänze
+    zugezählte Darlehen (§ 24 Abs 5). -/
+def genuegt (s : Sicherstellung) (altNichtZugezaehlt : Bool) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag Foerderungswerber.seit || altNichtZugezaehlt then none else some (genuegtNach8 s)
 
 /-! ## Sätze -/
 
 /-- Sprechen besondere Umstände dafür, hilft die Richtliniengrenze nicht. -/
 theorem umstaende_verlangen_sicherstellung (s : Sicherstellung) (h : s.besondereUmstaende = true)
-    (hg : s.grundbuecherlich = false) : genuegtNach8 s = .nein := by
+    (hg : s.grundbuecherlich = false) (ht : s.treuhanderklaerung = false) : genuegtNach8 s = .nein := by
   have he : entfallZulaessig s = false := by
     unfold entfallZulaessig
     cases s.richtliniengrenzeCent <;> simp [h]
-  simp [genuegtNach8, he, hg]
+  simp [genuegtNach8, he, hg, ht]
 
 /-! ## Beispiele -/
 
-def muster : Uebernahme := ⟨.natuerlichePerson, .natuerlichePerson, false, true, 500, 500, 100, 100, true⟩
+def muster : Uebernahme := ⟨.natuerlichePerson, .natuerlichePerson, false, true, 500, 500, 100, 100, true, false⟩
 
 example : ausgang muster = .moeglich := by decide
 example : ausgang { muster with jahresEinkommenCent := 501 } = .voraussetzungenFehlen := by decide
@@ -192,16 +203,19 @@ example : ausgang { muster with von := .gemeindeOderGemeinnuetzigeBauvereinigung
 example : ausgang { muster with von := .gemeindeOderGemeinnuetzigeBauvereinigung, beiEigentumserwerb := true }
     = .moeglich := by decide
 example : ausgang ⟨.gemeindeOderGemeinnuetzigeBauvereinigung, .gemeindeOderGemeinnuetzigeBauvereinigung, false, false,
-    0, 0, 0, 0, false⟩ = .ohneZustimmung := by decide
-example : imTodesfall muster ⟨2027, 1, 11⟩ = some true
-    ∧ imTodesfall { muster with foerderungswuerdig := false } ⟨2027, 1, 11⟩ = some false
+    0, 0, 0, 0, false, false⟩ = .ohneZustimmung := by decide
+example : imTodesfall muster ⟨2027, 1, 11⟩ = some .moeglich
+    ∧ imTodesfall { muster with zustimmungDesLandes := false } ⟨2027, 1, 11⟩ = some .ohneZustimmung
+    ∧ imTodesfall { muster with foerderungswuerdig := false } ⟨2027, 1, 11⟩ = some .voraussetzungenFehlen
     ∧ imTodesfall muster ⟨2018, 8, 31⟩ = none := by decide
+example : uebernahme { muster with altNichtZugezaehlt := true } ⟨2027, 1, 11⟩ = none := by decide
+example : genuegtNach8 ⟨true, true, false, false, 2000, none, false, true⟩ = .offen := by decide
 example : haftungNachScheidung false ⟨2027, 1, 11⟩ = some .ausfallsbuerge
     ∧ haftungNachScheidung true ⟨2018, 9, 1⟩ = some .entlassen ∧ haftungNachScheidung true ⟨2018, 8, 31⟩ = none := by decide
 
 example : uebernahme muster ⟨2018, 9, 1⟩ = some .moeglich ∧ uebernahme muster ⟨2018, 8, 31⟩ = none := by decide
 
-def mustersicherung : Sicherstellung := ⟨true, true, false, true, 2000, none, false⟩
+def mustersicherung : Sicherstellung := ⟨true, true, false, true, 2000, none, false, false⟩
 
 example : genuegtNach8 mustersicherung = .ja := by decide
 example : genuegtNach8 { mustersicherung with ersterRang := false } = .offen := by decide
@@ -212,6 +226,7 @@ example : genuegtNach8 { mustersicherung with grundbuecherlich := false, richtli
 example : genuegtNach8 { mustersicherung with grundbuecherlich := false, richtliniengrenzeCent := some 1999 } = .nein := by
   decide
 
-example : genuegt mustersicherung ⟨2027, 1, 11⟩ = some .ja ∧ genuegt mustersicherung ⟨2018, 8, 31⟩ = none := by decide
+example : genuegt mustersicherung false ⟨2027, 1, 11⟩ = some .ja ∧ genuegt mustersicherung false ⟨2018, 8, 31⟩ = none
+    ∧ genuegt mustersicherung true ⟨2027, 1, 11⟩ = none := by decide
 
 end AustrianLawLean.BgldWFG.Uebernahme
