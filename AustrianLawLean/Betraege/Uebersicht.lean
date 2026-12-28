@@ -214,6 +214,11 @@ def kinderbetreuungsgeldEinkommen : Jahr → List Nat
   | .j2026 => (KBGG.Kinderbetreuungsgeld.eaeTagesbetragImJahrCent 2026 sehrViel.laufend).toList
   | .j2027 => (KBGG.Kinderbetreuungsgeld.eaeTagesbetragImJahrCent 2027 sehrViel.laufend).toList
 
+/-- Eigenes zu versteuerndes Einkommen eines Kindes oder einer Vollwaise im Kalenderjahr, bis zu dem die Familienbeihilfe
+    ungekürzt bleibt (§ 5 Abs 1, § 6 Abs 3 FLAG), in Cent; 2027 gleich, weil die Anpassung ausgesetzt ist (§ 55 Abs 68 FLAG). -/
+def familienbeihilfeEinkommensgrenze : Jahr → List Nat
+  | _ => [100 * FLAG.Familienbeihilfe.wegfallsgrenzeEuro 0]
+
 /-- Familienzeitbonus je Tag, in Cent. -/
 def familienzeitbonus : Jahr → List Nat
   | .j2026 => (FamZeitbG.Hoehe.tagesbetrag true 2026).toList
@@ -478,6 +483,8 @@ theorem zeileBehinderungszuschlag : behinderungszuschlag .j2026 = [18920] ∧ be
 theorem zeileMehrkindzuschlag : mehrkindzuschlag .j2026 = [2440] ∧ mehrkindzuschlag .j2027 = [2440] := by decide
 theorem zeileKinderbetreuungsgeldKonto : kinderbetreuungsgeldKonto .j2026 = [4114] ∧ kinderbetreuungsgeldKonto .j2027 = [4114] := by decide
 theorem zeileKinderbetreuungsgeldEinkommen : kinderbetreuungsgeldEinkommen .j2026 = [8012] ∧ kinderbetreuungsgeldEinkommen .j2027 = [8012] := by decide
+theorem zeileFamilienbeihilfeEinkommensgrenze : familienbeihilfeEinkommensgrenze .j2026 = [1721200] ∧ familienbeihilfeEinkommensgrenze .j2027 = [1721200] := by decide
+
 theorem zeileFamilienzeitbonus : familienzeitbonus .j2026 = [5487] ∧ familienzeitbonus .j2027 = [5487] := by decide
 theorem zeileSchulbeihilfe : schulbeihilfe .j2026 = [189500] ∧ schulbeihilfe .j2027 = [] := by decide
 theorem zeileHeimbeihilfe : heimbeihilfe .j2026 = [231500] ∧ heimbeihilfe .j2027 = [] := by decide

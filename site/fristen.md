@@ -92,6 +92,7 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 |---|---|---|---|---|---|
 | Entscheidung der Schule bekämpfen, etwa kein Aufsteigen oder eine nicht bestandene Prüfung (Widerspruch) | 5 Tage | Zustellung oder mündliche Verkündung | nächster Werktag, der 24.12. zählt | Die Entscheidung der Schule bleibt | [§ 71 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256599/NOR40256599.html), [§ 74](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12124161/NOR12124161.html) · [Modell](AustrianLawLean/SchUG/Widerspruch.lean) |
 | Wiederholungsprüfung nicht bestanden, Widerspruch abgewiesen: Beschwerde an das Verwaltungsgericht | 5 Tage | Zustellung | nicht sicher, früher handeln | Der Bescheid wird rechtskräftig | [§ 73 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273733/NOR40273733.html) · [Modell](AustrianLawLean/SchUG/Entscheidungsfristen.lean) |
+| Entscheidung einer Schule für Berufstätige oder eines Kollegs bekämpfen (Widerspruch, nicht per E-Mail) | 5 Tage | Zustellung oder mündliche Verkündung | nicht sicher, früher handeln | Die Entscheidung der Schule bleibt | [§ 62 SchUG-BKV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150790/NOR40150790.html) · [Modell](AustrianLawLean/SchUGBKV/Verfahren.lean) |
 
 ### Wahlen, Zivildienst, Gewerbe und Weiteres
 
