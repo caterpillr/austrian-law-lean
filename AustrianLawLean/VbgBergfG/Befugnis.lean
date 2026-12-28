@@ -59,12 +59,14 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 
 ## Nicht modelliert
 
-* §§ 12 bis 16 (Ausweis, Pflichten bei Touren, Versicherung) außer als Tatbestände in § 46: Verhaltenspflichten ohne Rechenregel.
-* § 21 (Ausflugsverkehr: Anzeige, Prüfung), §§ 24 und 25 (Wanderführerausbildung, Pflichten), §§ 28 bis 32 und 34 (Schulen) außer
-  § 29 Abs 4, § 35. §§ 22, 23 und 26 stehen in `VbgBergfG.Wanderfuehrer`, §§ 27, 29 Abs 4 und 33 in `VbgBergfG.Schulen`.
-* § 46 Abs 1 lit b, d bis h und j bis p (weitere Tatbestände); Abs 4 ist als `auslandstatStrafbar` modelliert.
+* § 2 Abs 1 lit a und c (Umfang der Berechtigung des Bergführers und des Sportkletterlehrers): `berechtigt` ist eine Eingabe.
+* §§ 12 bis 16 und 25 stehen in `VbgBergfG.Fuehrerpflichten`, §§ 21 und 34 in `VbgBergfG.Ausflugsverkehr`, §§ 8, 11 und 24 in
+  `VbgBergfG.Anerkennung`, §§ 22, 23 und 26 in `VbgBergfG.Wanderfuehrer`, §§ 27 bis 33 in `VbgBergfG.Schulen` und
+  `VbgBergfG.SchulBetrieb`, §§ 36 bis 42 in `VbgBergfG.Verband`; § 35 ist nicht modelliert.
+* § 46 Abs 1 lit d bis h, k, l und n stehen in `VbgBergfG.Strafen`; lit b, i, j, m, o und p sind nicht gerechnet. Abs 4 ist als
+  `auslandstatStrafbar` modelliert.
 * § 47 Abs 3 und 6 (Canyoning-Abschlussprüfung vor 2002, Abzeichen); Abs 4 steht in `VbgBergfG.Wanderfuehrer`.
-* § 48 Abs 2 (Abs 3 steht in `VbgBergfG.Schulen`), § 45 (Mitwirkung der Bundespolizei).
+* § 48 Abs 2 (Abs 3 steht in `VbgBergfG.Schulen`); § 45 steht in `VbgBergfG.Strafen`.
 * Verfolgungsverjährung (§ 31 VStG) und das Günstigkeitsprinzip (§ 1 Abs 2 VStG).
 
 Keine Rechtsauskunft. Siehe README.

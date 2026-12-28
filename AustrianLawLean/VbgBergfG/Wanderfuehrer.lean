@@ -59,8 +59,8 @@ kein Treffer.
 * § 22 Abs 1 (Umfang der Berechtigung) und die Aufnahme in andere Berufe; § 23 Abs 1 Satz 1 (Staatsbürgerschaft, Alter, Verlässlichkeit,
   Eignung, Befähigung) außer dem Alter und der Anzeige; die Nachweise nach § 4 Abs 3 bis 7.
 * § 23 Abs 2 und 3 (Bescheinigung, Untersagung bei fehlenden Voraussetzungen), Abs 6 (Ausweisen), Abs 8 (Europäischer Berufsausweis),
-  Abs 9 (Grenzwanderungen) und § 24 (Ausbildung); § 23 Abs 7 ist nur im Feld `gemeldet` erfasst.
-* § 25 (sinngemäße Pflichten und Versicherung), § 26 Abs 1 und 3 (Zurücklegung, Rückstellung).
+  Abs 9 (Grenzwanderungen) und § 24 (Ausbildung; das Wahlrecht des Abs 5 steht in `VbgBergfG.Anerkennung`); § 23 Abs 7 ist nur im Feld `gemeldet` erfasst.
+* § 25 steht in `VbgBergfG.Fuehrerpflichten`; § 26 Abs 1 und 3 (Zurücklegung, Rückstellung) ist nicht modelliert.
 * Sonstige Übergangsregeln des § 47 (`VbgBergfG.Befugnis`).
 * Die Anerkennung für den partiellen Berufszugang (§ 35).
 * Die Ausnahmen vom Geltungsbereich des § 1 Abs 2 (etwa Führen ohne Entgelt im Familien- und Freundeskreis oder auf leicht begehbaren
