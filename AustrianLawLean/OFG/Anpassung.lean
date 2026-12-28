@@ -43,15 +43,13 @@ Anrechnung von Einkommen (`ECLI:AT:VWGH:2000:1998090098.X03`, `…X04`), nicht z
 
 * **Rundung auf volle 10 Cent, nie mehr als 5 Cent daneben (`anpassen_vielfaches_von_zehn`, `anpassen_abstand`):** Die Rechnung
   ist zudem monoton (`anpassen_mono`).
-* **Die Beträge des RIS folgen der Regel (`sterbegeld_reihe_2007_bis_2026`, `sterbegeld_deckel_reihe`):** Das volle
-  Sterbegeld ab 2007, der Deckel ab 2002 und der Fondsbetrag des § 6 Z 5 (außer 2009 und 2010) sind aus dem Vorjahr mit einem
-  einheitlichen Faktor nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung, für die anderen
-  Jahre (auch 1,015 für 2005) ist er aus den Beträgen erschlossen.
-* **Zwei Werte der Anmerkungen weichen ab (`sterbegeld_2005_weicht_ab`, `fonds_2009_weicht_ab`):** Nach der Rundungsregel
-  wäre das volle Sterbegeld 2005 1 003,40 € und nicht 1 003,90 € wie in der Anmerkung des RIS zu § 12a; der Wert für 2006
-  (1 028,50 €) baut auf 1 003,40 € auf. Der Fondsbetrag 2009 wäre 736 361,90 € und nicht 735 361,90 €; der Wert für 2010
-  baut auf 736 361,90 € auf. Die Kundmachungen BGBl. II Nr. 504/2004 und 442/2008 sind nicht gelesen; ob der Fehler dort oder
-  in der Anmerkung liegt, ist offen. `Rentenfuersorge.sterbegeld` führt für 2005 den Wert der Anmerkung.
+* **Die Beträge folgen der Regel (`sterbegeld_reihe`, `sterbegeld_deckel_reihe`, `fonds_reihe`):** Das volle Sterbegeld, der
+  Deckel und der Fondsbetrag des § 6 Z 5 sind von 2002 bis 2026 in jedem Jahr aus dem Vorjahr mit einem einheitlichen Faktor
+  nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung, für die anderen Jahre (auch 1,015 für
+  2005) ist er aus den Beträgen erschlossen.
+* **Zwei Zahlen der RIS-Anmerkungen sind falsch:** Für das volle Sterbegeld 2005 nennt die Anmerkung zu § 12a 1 003,90 €,
+  BGBl. II Nr. 504/2004 verordnet 1 003,40 €; für den Fondsbetrag 2009 nennt die Anmerkung 735 361,90 €, BGBl. II Nr. 442/2008
+  verordnet 736 361,90 €. Das Modell führt die verordneten Beträge.
 * **Die Unterhaltsrenten folgen 2023 nicht dem Faktor (`unterhaltsrente_2023_besondere_erhoehung`):** 133 770 Cent mal 1,058
   sind 141 530 Cent, die Anmerkung nennt 141 750 Cent: eine besondere Erhöhung nach § 11a Abs 2 (Lesart: der Unterschied
   stammt aus ihr).
@@ -74,7 +72,7 @@ angewendet (§ 11a Abs 3 Satz 2).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11a, 17e, 17g, 17l bis 17p OFG | `anpassen_abstand`, `sterbegeld_reihe_2007_bis_2026`, `fonds_2009_weicht_ab`
+-- Modultabelle: §§ 11a, 17e, 17g, 17l bis 17p OFG | `anpassen_abstand`, `sterbegeld_reihe`, `fonds_reihe`
 
 namespace AustrianLawLean.OFG.Anpassung
 
@@ -171,7 +169,7 @@ Gesetzesbetrag). Die Anmerkung steht im Text des RIS nach Z 6, daher der Schlüs
 def fondsJahr : Nat → Option Nat
   | 2001 => some 64554661
   | 2002 => some 65264760 | 2003 => some 65591080 | 2004 => some 66246990 | 2005 => some 67240690
-  | 2006 => some 68921710 | 2007 => some 70024460 | 2008 => some 71214880 | 2009 => some 73536190
+  | 2006 => some 68921710 | 2007 => some 70024460 | 2008 => some 71214880 | 2009 => some 73636190
   | 2010 => some 74740730 | 2011 => some 75637620 | 2012 => some 77679840 | 2013 => some 79854880
   | 2014 => some 81771400 | 2015 => some 83161510 | 2016 => some 84159450 | 2017 => some 84832730
   | 2018 => some 86699050 | 2019 => some 88953230 | 2020 => some 92155550 | 2021 => some 95380990
@@ -198,26 +196,10 @@ def sterbegeldDeckel (jahr : Nat) : Option Nat :=
 theorem sterbegeld_deckel_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel sterbegeldDeckel j = some true := by
   decide
 
-/-- Das volle Sterbegeld folgt der Regel von 2007 bis 2026. -/
-theorem sterbegeld_reihe_2007_bis_2026 :
-    ∀ j ∈ (List.range 20).map (· + 2007), folgtRegel sterbegeldVoll j = some true := by decide
+/-- Das volle Sterbegeld folgt der Regel in jedem Jahr von 2002 bis 2026. -/
+theorem sterbegeld_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel sterbegeldVoll j = some true := by decide
 
-/-- Das volle Sterbegeld folgt der Regel 2002 bis 2004. -/
-theorem sterbegeld_reihe_2002_bis_2004 : ∀ j ∈ [2002, 2003, 2004], folgtRegel sterbegeldVoll j = some true := by decide
-
-/-- **2005 weicht die Anmerkung ab:** nachgerechnet 100 340 Cent, angemerkt 100 390; 2006 schließt an 100 340 an. -/
-theorem sterbegeld_2005_weicht_ab :
-    anpassen 98860 1015 = 100340 ∧ sterbegeldVoll 2005 = some 100390 ∧ anpassen 100340 1025 = 102850 ∧
-    anpassen 100390 1025 ≠ 102850 := by decide
-
-/-- Der Fondsbetrag folgt der Regel in jedem Jahr von 2002 bis 2026 außer 2009 und 2010. -/
-theorem fonds_reihe :
-    ∀ j ∈ (List.range 25).map (· + 2002), j ≠ 2009 → j ≠ 2010 → folgtRegel fondsJahr j = some true := by decide
-
-/-- **2009 weicht die Anmerkung ab:** nachgerechnet 73 636 190 Cent, angemerkt 73 536 190 (1 000 € weniger); 2010 schließt an
-den nachgerechneten Wert an. @key 10008113/p6/z5/satz1 -/
-theorem fonds_2009_weicht_ab :
-    anpassen 71214880 1034 = 73636190 ∧ fondsJahr 2009 = some 73536190 ∧ anpassen 73636190 1015 = 74740730 ∧
-    anpassen 73536190 1015 ≠ 74740730 := by decide
+/-- Der Fondsbetrag folgt der Regel in jedem Jahr von 2002 bis 2026. @key 10008113/p6/z5/satz1 -/
+theorem fonds_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel fondsJahr j = some true := by decide
 
 end AustrianLawLean.OFG.Anpassung

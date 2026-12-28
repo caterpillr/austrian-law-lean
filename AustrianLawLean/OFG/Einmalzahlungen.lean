@@ -68,6 +68,9 @@ der Wortlaut „betraglich festzusetzen“ nennt keine Summe.
 * §§ 17e, 17g und 17l bis 17p (Anpassung: `OFG.Anpassung`); § 17j (Verweis auf § 113h KOVG).
 * Die Auszahlungstermine und die Befreiungen von Einkommensteuer, Krankenversicherungsbeitrag und Pfändung (§§ 17h Abs 3,
   17i Abs 3, 17k Abs 3, 17q Abs 4 und 5) rechnen keinen Betrag.
+* § 638 Abs 1 Satz 3 ASVG, zweiter Halbsatz (Witwen- bzw. Witwerpension neben Waisenpensionen im gemeinsamen Haushalt: nur
+  zur Witwen- bzw. Witwerpension): `energiezuschuss` unterscheidet keine Waisen; angenommen ist, dass keine Waisenleistung im
+  Haushalt zusammentrifft.
 * § 17q Abs 3 nimmt „Abs. 1 letzter Satz“ sinngemäß: Basis ist die laufende Rente (Eingabe).
 * Rundung der Prozentrechnungen: Das Gesetz sagt nichts; die Ergebnisse sind Brüche (Zähler und Nenner in Cent).
 
@@ -192,7 +195,7 @@ theorem offen_bei_gleicher_hoehe : zusatz2001 { paar with andere := 50000 } = no
 /-- § 17f OFG mit § 638 Abs 1 ASVG: 210 € im November 2008. `l.bezug`: einkommensabhängige Leistung nach dem OFG;
 `l.ausgleichszulage`: die Person oder ihr Ehegatte hat eine Ausgleichszulage oder eine einkommensabhängige Leistung nach dem
 KOVG. Haben beide Ehegatten im gemeinsamen Haushalt Anspruch, gebührt der Zuschuss nur zur höheren Leistung (§ 638 Abs 1 Satz 3,
-entsprechend angewendet).
+entsprechend angewendet). Der Fall mit Waisenpensionen ist nicht modelliert (siehe Kopf).
 @key 10008113/p17f
 @key 10008147/p638/abs1 -/
 def energiezuschuss (l : Haushaltslage) : Option Nat := zusatz 21000 21000 l

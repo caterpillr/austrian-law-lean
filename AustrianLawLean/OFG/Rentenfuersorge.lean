@@ -61,8 +61,8 @@ Treffer (B 123/73, B 106/59, nicht gelesen), `OFG §12a` keiner; OGH und BVwG zu
   Staatsbürgerschaft. **Lesart:** Das Modell rechnet nach Abs 12.
 * **Sterbegeld nie negativ und nie unter dem Rest (`sterbegeld_mindestens`):** Angerechnet wird höchstens der Deckel, also
   bleiben vom vollen Sterbegeld immer mindestens das volle abzüglich des Deckels.
-* **2005:** Der Wert 1 003,90 € der Anmerkung folgt nicht der Rundungsregel des § 11a Abs 3; nachgerechnet wären es
-  1 003,40 € (`OFG.Anpassung.sterbegeld_2005_weicht_ab`).
+* **2005:** Die Anmerkung des RIS nennt 1 003,90 €; BGBl. II Nr. 504/2004 verordnet 1 003,40 €, und diesen Wert führt das
+  Modell (`OFG.Anpassung.sterbegeld_reihe`).
 
 **Annahmen:** (1) Die Beträge sind Cent je Monat; `jahr` und `monat` bezeichnen den Monat, für den geleistet wird.
 (2) Die berechnete Person hat den Anspruch dem Grunde nach (Amtsbescheinigung,
@@ -238,12 +238,12 @@ def abs6 (stichtag : Datum) (v : Verwandtschaft) (geburt : Datum) (erstrecktBis 
         | none => some (Wertung.und .offen (Wertung.und weitere opferBescheinigung))
     | .eltern | .grosselternStiefPflege | .enkelGeschwister => some .nein
 
-/-- Volles Sterbegeld und Anrechnungsdeckel nach § 12a Abs 1 OFG in Cent je Kalenderjahr (Anmerkungen 1 und 2 des RIS). -/
+/-- Volles Sterbegeld und Anrechnungsdeckel nach § 12a Abs 1 OFG in Cent je Kalenderjahr (Anmerkungen 1 und 2 des RIS; 2005 nach BGBl. II Nr. 504/2004). -/
 def sterbegeldJahr : Nat → Option (Nat × Nat)
   | 2002 => some (97390, 39000)
   | 2003 => some (97880, 39200)
   | 2004 => some (98860, 39590)
-  | 2005 => some (100390, 40180)
+  | 2005 => some (100340, 40180)
   | 2006 => some (102850, 41180)
   | 2007 => some (104500, 41840)
   | 2008 => some (106280, 42550)

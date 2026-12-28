@@ -42,7 +42,7 @@ Teil zu Z 4 und 5); Justiz `OFG §5a` 16 Treffer (10 gelesen), `§6` 10, `§7` 2
 * **RS0071009** (OGH 4 Ob 78/65, 21. 9. 1965, zu § 6 Z 6): »Die Begünstigung dieser Gesetzesstelle kommt nur denjenigen
   Beamten zugute, denen die Haftzeit schon nach den geltenden Vorschriften« angerechnet werden kann (Eingabe `erfasst`).
 * **RS0071002** (OGH 4 Ob 108/51, 18. 10. 1951): Die Begünstigungen stehen nur Inhabern zu, nicht schon ab dem Antrag
-  (Eingabe `ausweis`).
+  (Eingabe `ausweis` in `gewerbeBeguenstigung` und `haftAnrechnung`).
 
 ## Befunde
 
@@ -165,15 +165,16 @@ inductive Zweck where
   deriving DecidableEq, Repr
 
 /-- § 6 Z 6 OFG: Haftmonate, die angerechnet werden. `anrechenbar`: die Zeit ist nach den geltenden Vorschriften
-anrechenbar (RS0071009; sonst `none`, Z 6 ordnet dafür nichts an); `erfasst`: Haft aus den in Z 6 genannten Gründen in 1933 bis
+anrechenbar (RS0071009; sonst `none`, Z 6 ordnet dafür nichts an); `ausweis`: Inhaber einer Amtsbescheinigung oder eines Opferausweises; `oeffentlicherDienst`: die Zeit hat
+ein Beamter oder Vertragsbediensteter des öffentlichen Dienstes zugebracht (ohne eines von beiden `none`); `erfasst`: Haft aus den in Z 6 genannten Gründen in 1933 bis
 1938 oder 1938 bis 1945 (nicht NSDAP, nicht Heimatschutz Kammerhofer) durch Gericht oder Polizei; `unwuerdig`: die Haft
 geht auf Handlungen zurück, die den Betroffenen der Begünstigung unwürdig erscheinen lassen; `hoehere`: höhere Anrechnung wegen
 Dienstunfähigkeit oder Tod durch die Haft. `none`: Unwürdigkeit nicht entschieden.
 @key 10008113/p6/z6/satz1
 @key 10008113/p6/z6/satz2 -/
-def haftAnrechnung (zweck : Zweck) (anrechenbar erfasst : Bool) (unwuerdig : Wertung) (hoehere : Bool) (monate : Nat) :
-    Option Nat :=
-  if !anrechenbar then none
+def haftAnrechnung (zweck : Zweck) (ausweis oeffentlicherDienst anrechenbar erfasst : Bool) (unwuerdig : Wertung)
+    (hoehere : Bool) (monate : Nat) : Option Nat :=
+  if !ausweis || !oeffentlicherDienst || !anrechenbar then none
   else if !erfasst then some monate
   else match unwuerdig with
     | .ja => some monate
@@ -182,14 +183,16 @@ def haftAnrechnung (zweck : Zweck) (anrechenbar erfasst : Bool) (unwuerdig : Wer
 
 /-- Die höhere Anrechnung schaltet nur die doppelte Anrechnung für den Ruhegenuss aus. -/
 theorem haft_doppelt_nur_fuer_vorrueckung (m : Nat) :
-    haftAnrechnung .vorrueckung true true .nein true m = some (2 * m) ∧
-    haftAnrechnung .ruhegenuss true true .nein true m = some m ∧
-    haftAnrechnung .ruhegenuss true true .nein false m = some (2 * m) := ⟨rfl, rfl, rfl⟩
+    haftAnrechnung .vorrueckung true true true true .nein true m = some (2 * m) ∧
+    haftAnrechnung .ruhegenuss true true true true .nein true m = some m ∧
+    haftAnrechnung .ruhegenuss true true true true .nein false m = some (2 * m) := ⟨rfl, rfl, rfl⟩
 
-example : haftAnrechnung .vorrueckung true true .offen false 12 = none ∧
-    haftAnrechnung .vorrueckung true false .nein false 12 = some 12 ∧
-    haftAnrechnung .vorrueckung true true .ja false 12 = some 12 ∧
-    haftAnrechnung .vorrueckung false true .nein false 12 = none := by decide
+example : haftAnrechnung .vorrueckung true true true true .offen false 12 = none ∧
+    haftAnrechnung .vorrueckung true true true false .nein false 12 = some 12 ∧
+    haftAnrechnung .vorrueckung true true true true .ja false 12 = some 12 ∧
+    haftAnrechnung .vorrueckung true true false true .nein false 12 = none ∧
+    haftAnrechnung .vorrueckung false true true true .nein false 12 = none ∧
+    haftAnrechnung .vorrueckung true false true true .nein false 12 = none := by decide
 
 /-- § 7 Abs 1 OFG: Zahl der an Bewerber mit Amtsbescheinigung zu vergebenden Geschäftsstellen: ein Viertel, höchstens die Zahl
 der zu berücksichtigenden Anbote geeigneter Bewerber. `none`, wenn die Zahl nicht durch vier teilbar ist und die Anbote über die

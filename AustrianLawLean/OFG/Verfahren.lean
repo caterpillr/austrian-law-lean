@@ -113,7 +113,9 @@ theorem einbringung_werte :
 Auszahlung? Ende nach § 32 Abs 2 AVG (gleiche Tageszahl) und § 33 Abs 2 AVG. `none`: Auszahlung vor dem 1. 1. 2014 (frühere
 Fassung nicht gelesen). Bis zum unverlängerten Ende ist der Antrag jedenfalls rechtzeitig; danach `offen`, wenn das verschobene Ende
 in die COVID-19-Fristenunterbrechung (22. März bis 30. April 2020) reicht (ob sie diese Antragsfrist erfasst, ist nicht
-geprüft). Ein Antrag vor der Auszahlung ist `offen` (‚nach der Auszahlung‘). **Lesart:** Die Frist rechnet ab dem Auszahlungstag.
+geprüft); nach dem 1. Juli 2020 (zwei volle Monate ab 1. Mai 2020, dem spätesten möglichen Neubeginn) ist er jedenfalls
+verspätet. `antrag` ist der Tag der Postaufgabe oder des Einlangens ohne Postlauf (§ 33 Abs 3 AVG). **Lesart:** § 33 Abs 2 AVG
+gilt für die Frist des § 16 Abs 3. Ein Antrag vor der Auszahlung ist `offen` (‚nach der Auszahlung‘). **Lesart:** Die Frist rechnet ab dem Auszahlungstag.
 @key 10008113/p16/abs3 -/
 def neubemessungRechtzeitig (k : Fristkalender) (auszahlung antrag : Datum) : Option Wertung :=
   if Datum.lt auszahlung ⟨2014, 1, 1⟩ then none
@@ -123,7 +125,8 @@ def neubemessungRechtzeitig (k : Fristkalender) (auszahlung antrag : Datum) : Op
     match ende.rechtzeitig (Datum.toTag antrag) with
     | .ja => some .ja
     | e =>
-      if Datum.le auszahlung ⟨2020, 4, 30⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ ende.spaet) then some .offen else some e
+      if Datum.le auszahlung ⟨2020, 4, 30⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ ende.spaet) &&
+          Datum.le antrag ⟨2020, 7, 1⟩ then some .offen else some e
 
 /-- Rechnerisches Ende Sonntag, 3. Jänner 2027: bis Montag, 4. Jänner 2027, rechtzeitig. -/
 theorem neubemessung_wochenende :
@@ -135,7 +138,9 @@ theorem neubemessung_wochenende :
     neubemessungRechtzeitig {} ⟨2020, 1, 21⟩ ⟨2020, 3, 24⟩ = some .offen ∧
     neubemessungRechtzeitig {} ⟨2026, 11, 3⟩ ⟨2026, 11, 2⟩ = some .offen ∧
     neubemessungRechtzeitig {} ⟨2020, 1, 21⟩ ⟨2020, 3, 23⟩ = some .ja ∧
-    neubemessungRechtzeitig {} ⟨2020, 5, 4⟩ ⟨2020, 7, 6⟩ = some .ja := by decide +kernel
+    neubemessungRechtzeitig {} ⟨2020, 5, 4⟩ ⟨2020, 7, 6⟩ = some .ja ∧
+    neubemessungRechtzeitig {} ⟨2020, 2, 3⟩ ⟨2020, 7, 1⟩ = some .offen ∧
+    neubemessungRechtzeitig {} ⟨2020, 2, 3⟩ ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
 
 /-- Die Regeln des § 18 mit Rückwirkung bei rechtzeitigem Antrag. -/
 inductive Fenster where
@@ -175,7 +180,8 @@ inductive Rueckwirkung where
 
 /-- Liegt der Antrag in der Jahres- bzw. Antragsfrist? Für Abs 6 (1995) rechnet das Modell keine Tagesnummern (`Datum.toTag`
 zählt erst ab 2000): bis 30. September 1995 `ja`, am Sonntag, 1., und Montag, 2. Oktober 1995 `offen` (Verschiebung nicht
-gerechnet), danach `nein`. Für die übrigen Fenster ist ein Antrag vor dem Inkrafttreten `offen`. -/
+gerechnet), danach `nein`.
+Angenommen ist bei allen Fenstern, dass Antrag und Person zu den in der jeweiligen Bestimmung genannten gehören. Für die übrigen Fenster ist ein Antrag vor dem Inkrafttreten `offen`. -/
 def inFrist (k : Fristkalender) (f : Fenster) (antrag : Datum) : Wertung :=
   match f with
   | .abs6 =>
@@ -186,10 +192,14 @@ def inFrist (k : Fristkalender) (f : Fenster) (antrag : Datum) : Wertung :=
     else (Regel.avg33.ende k (Datum.toTag (rechnerischesEnde f))).rechtzeitig (Datum.toTag antrag)
 
 /-- § 18 Abs 6, 10, 12, 13 Satz 3 und 14 OFG (Abs 13 Satz 3 hat Frist und Stichtag wie Abs 12, Fenster `.abs12`): ab wann die Leistung gewährt wird, wenn der Antrag am Tag `antrag` eingebracht ist und
-die Voraussetzungen ab dem Monat `voraussetzungen` (Jahr × 12 + Monat) vorliegen. @key 10008113/p18/abs6
+die Voraussetzungen ab dem Monat `voraussetzungen` (Jahr × 12 + Monat) vorliegen. `abs11`: die Voraussetzungen des § 18
+Abs 11 sind schon gegeben (im Weg der Nachsicht zuerkannte Ansprüche); dann greift Abs 12 nicht, und das Modell sagt `offen`.
+Für die anderen Fenster (auch Abs 13 Satz 3 im Fenster `.abs12`: `false`) ohne Wirkung. @key 10008113/p18/abs6
 @key 10008113/p18/abs10 @key 10008113/p18/abs12 @key 10008113/p18/abs14
 @key 10008113/p18/abs13/satz3 -/
-def leistungAbMonat (k : Fristkalender) (f : Fenster) (antrag : Datum) (voraussetzungen : Nat) : Rueckwirkung :=
+def leistungAbMonat (k : Fristkalender) (f : Fenster) (antrag : Datum) (voraussetzungen : Nat) (abs11 : Bool) :
+    Rueckwirkung :=
+  if f = .abs12 ∧ abs11 = true then .offen else
   match inFrist k f antrag with
   | .ja => .ab (max voraussetzungen (fruehesterMonat f))
   | .nein => .keine
@@ -219,12 +229,14 @@ theorem jahresfristen_enden :
 
 /-- Frühestens ab Inkrafttreten, später ab dem Monat der Voraussetzungen. -/
 theorem fruehester_monat :
-    leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2000 * 12 + 1) = .ab (2005 * 12 + 7) ∧
-    leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2006 * 12 + 2) = .ab (2006 * 12 + 2) := by decide +kernel
+    leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2000 * 12 + 1) false = .ab (2005 * 12 + 7) ∧
+    leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2006 * 12 + 2) false = .ab (2006 * 12 + 2) := by decide +kernel
+
+example : leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2000 * 12 + 1) true = .offen := by decide +kernel
 
 theorem rueckwirkung_nach_frist :
-    leistungAbMonat kalender .abs6 ⟨1995, 9, 30⟩ 0 = .ab (1995 * 12 + 1) ∧
-    leistungAbMonat kalender .abs6 ⟨1995, 10, 2⟩ 0 = .offen ∧ leistungAbMonat kalender .abs6 ⟨1995, 10, 3⟩ 0 = .keine ∧
-    leistungAbMonat kalender .abs10 ⟨2003, 3, 4⟩ 0 = .keine := by decide +kernel
+    leistungAbMonat kalender .abs6 ⟨1995, 9, 30⟩ 0 false = .ab (1995 * 12 + 1) ∧
+    leistungAbMonat kalender .abs6 ⟨1995, 10, 2⟩ 0 false = .offen ∧ leistungAbMonat kalender .abs6 ⟨1995, 10, 3⟩ 0 false = .keine ∧
+    leistungAbMonat kalender .abs10 ⟨2003, 3, 4⟩ 0 false = .keine := by decide +kernel
 
 end AustrianLawLean.OFG.Verfahren

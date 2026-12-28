@@ -22,9 +22,9 @@ theorem frage_rundung : OFG.Anpassung.anpassen 1001 1005 = 1010 ∧ OFG.Anpassun
 
 /-- **Frage:** Ich hatte im Oktober 2022 eine einkommensabhängige Rente von 1 100 € nach dem Opferfürsorgegesetz, keine
 anrechenbare Pension, und mein Richtsatz lag darüber. Gab es 450 € Teuerungsausgleich?
-**Antwort:** Ja, im Modell (Lesart: die Summe der beiden Ausgleiche von 150 € und 300 € aus dem ASVG; § 17q Abs 2 OFG nennt
+**Antwort:** Ja (Lesart: die Summe der beiden Ausgleiche von 150 € und 300 € aus dem ASVG; § 17q Abs 2 OFG nennt
 keinen Betrag). Die Begründung des Initiativantrags 3013/A nennt
-diese beiden Ausgleiche. -/
+diese beiden Ausgleiche. Wäre nur einer der beiden gemeint, wäre der Betrag niedriger (Stand Dezember 2026). -/
 theorem frage_teuerungsausgleich : OFG.Einmalzahlungen.teuerungsausgleich true false 110000 120000 = 45000 := by decide
 
 /-- **Frage:** Kann mein Ausweis nach dem Opferfürsorgegesetz eine gewerbliche Begünstigung zweimal verschaffen?
