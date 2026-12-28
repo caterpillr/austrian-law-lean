@@ -22,6 +22,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §122` 2 Treffer
 * **„besonderen Naheverhältnis“:** Das Gesetz sagt nicht, ob Freunde oder Nachbarn genügen. Eingabe des Modells.
 * **Klassen mit schwerem Anhänger (BE, CE):** Abs 1 spricht von einer „Lenkberechtigung für Kraftwagen“. Ob das auch Züge mit Anhänger meint, ist offen.
 * **Zweite Bewilligung mit ausländischem Führerschein:** Abs 3 erlaubt nur eine Bewilligung. Ob das auch für die eigene Bewilligung nach Abs 4 zählt, ist offen.
+* **Letzter Tag der 18 Monate:** Ob eine Bewilligung „für nicht länger als 18 Monate“ am gleichnamigen Tag noch gelten darf oder am Tag davor enden muss, sagt das Gesetz nicht. Dieser eine Tag ist `offen` (`bescheidDauerErlaubt`), wie bei den Bewilligungen für ein Jahr (`KFG.Beladung.hoechstensEinJahr`). Es zählt ohnehin der Tag, der im Bescheid steht.
 * **Drei Jahre Protokoll:** Das Gesetz sagt nicht, ab wann gerechnet wird. Das Modell rechnet ab der Abgabe in der Fahrschule.
 * **Gurt:** Die Pflichten des Fahrlehrers gelten für den Begleiter nur bis § 114 Abs 4 Z 5 lit a. Die Pflicht, für den Gurt zu sorgen (Z 6), fehlt (`KFG.Schulfahrten`). Wer lenkt, muss sich trotzdem anschnallen.
 
@@ -139,6 +140,10 @@ def bewilligen (b : Bewerber) (begleiter : List Begleiter) (tag : Datum) : Wertu
 /-- § 122 Abs 3 Satz 1 und Abs 4 Satz 1: Bis wann darf die Bewilligung höchstens gelten? Im Bescheid kann ein früherer Tag stehen.
     * @key 10011384/p122/abs3/satz1 -/
 def hoechstensBis (a : Art) (erteilt : Datum) : Datum := erteilt.plusMonate (if a == .auslaendischerSchein then 6 else 18)
+
+/-- § 122 Abs 3 Satz 1 und Abs 4 Satz 1: Darf im Bescheid dieser letzte Tag stehen? Am gleichnamigen Tag ist es `offen` (siehe Zweifel). `none`: Das Ende liegt vor dem Beginn. -/
+def bescheidDauerErlaubt (a : Art) (erteilt bis : Datum) : Option Wertung :=
+  if Datum.lt bis erteilt then none else if Datum.lt bis (hoechstensBis a erteilt) then some .ja else if bis = hoechstensBis a erteilt then some .offen else some .nein
 
 /-- Wo man den Antrag stellt. -/
 inductive Antragsstelle where
@@ -292,6 +297,8 @@ theorem uebungsfahrt_klassen :
 
 /-- **Dauer:** höchstens 18 Monate, mit ausländischem Führerschein höchstens sechs. Den Antrag stellt man in der Fahrschule. -/
 theorem uebungsfahrt_achtzehn_monate :
+    bescheidDauerErlaubt .gewoehnlich ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ = some .ja ∧ bescheidDauerErlaubt .gewoehnlich ⟨2027, 3, 1⟩ ⟨2028, 9, 1⟩ = some .offen ∧ bescheidDauerErlaubt .gewoehnlich ⟨2027, 3, 1⟩ ⟨2028, 9, 2⟩ = some .nein ∧
+    bescheidDauerErlaubt .auslaendischerSchein ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .nein ∧ bescheidDauerErlaubt .gewoehnlich ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧ bescheidDauerErlaubt .gewoehnlich ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧
     hoechstensBis .gewoehnlich ⟨2027, 3, 1⟩ = ⟨2028, 9, 1⟩ ∧ hoechstensBis .l17 ⟨2027, 3, 1⟩ = ⟨2028, 9, 1⟩ ∧ hoechstensBis .auslaendischerSchein ⟨2027, 3, 1⟩ = ⟨2027, 9, 1⟩ ∧
     antragBei .gewoehnlich = .eigeneFahrschule ∧ antragBei .l17 = .eigeneFahrschule ∧ antragBei .auslaendischerSchein = .jedeBehoerde := by decide
 

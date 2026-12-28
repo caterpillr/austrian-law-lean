@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 106 (`NOR40251915`).
 
-* **Gurt:** Hat der Sitz einen Gurt, muss ihn jeder verwenden, der dort sitzt. Jeder ist für sich selbst verantwortlich, bei Kindern unter 14 Jahren der Lenker.
+* **Gurt:** Hat der Sitz einen Gurt, muss ihn jeder verwenden, der dort sitzt. Jeder ist für sich selbst verantwortlich, bei Kindern unter 14 Jahren der Lenker. Braucht ein Kind keinen Kindersitz, etwa im Taxi, muss es sich trotzdem angurten.
 * **Ausnahmen:** etwa beim Einparken, für Taxilenker mit Fahrgast und in Linienbussen auf Strecken bis 100 km.
 * **Helm:** auf Motorrad und Moped, auf Quads und auf vielen Dreirädern. In einer geschlossenen Kabine mit gleichwertigem Gurtsystem nicht.
 * **Unfall ohne Gurt oder Helm:** Man bekommt weniger Schmerzengeld, wenn die Verletzung mit Gurt oder Helm leichter gewesen wäre. Beweisen muss das Gegenteil der Verletzte. Andere Ansprüche, etwa Heilungskosten oder Verdienstausfall, werden deswegen nicht gekürzt.
@@ -16,8 +16,8 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §106` 17 Treffer, OGH 11, VfGH 2, alle gelesen.
 
 * **OGH 2 Ob 130/21p, 27. 1. 2022** (RS0133911): Wer nicht angegurtet war und dadurch das Auto beschädigt, haftet dafür nicht wegen der Gurtpflicht. Sie soll keine »Sachschäden durch beförderte Personen am Fahrzeug« verhindern.
-* **OGH 8 Ob 45/87, 9. 2. 1988** (RS0038671): Das Schmerzengeld wird nicht gekürzt, wenn auch mit Gurt gleich schwere Verletzungen entstanden wären. Der Verletzte muss das nur wahrscheinlich machen.
-* **OGH 2 Ob 119/99k, 24. 6. 1999** (RS0038646): Wer in einem Pkw ohne Gurte mitfährt, trägt deswegen kein Mitverschulden.
+* **OGH 8 Ob 98/79, 13. 9. 1979** (RS0038671, zuletzt 8 Ob 45/87, 9. 2. 1988): Das Schmerzengeld wird nicht gekürzt, wenn auch mit Gurt gleich schwere Verletzungen entstanden wären. Der Verletzte muss das nur wahrscheinlich machen.
+* **OGH 2 Ob 67/81, 26. 5. 1981** (RS0038646): Wer in einem Pkw ohne Gurte mitfährt, trägt deswegen kein Mitverschulden.
 * **OGH 2 Ob 51/86, 14. 10. 1986** (RS0065859): Mitfahrer dürfen Liegesitze auch während der Fahrt benützen.
 
 ## Zweifel
@@ -33,7 +33,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §106` 17 Treffe
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 106 Abs 2, 3, 4, 7 bis 9 KFG: Gurtpflicht und Helmpflicht mit Ausnahmen, weniger Schmerzengeld ohne Gurt oder Helm, Hinweis im Reisebus | `gurt_taxi`, `gurt_linienbus_hundert_km`, `ohne_gurt_nur_schmerzengeld`, `helm_beispiele`
+-- Modultabelle: § 106 Abs 2, 3, 4, 7 bis 9 KFG: Gurtpflicht und Helmpflicht mit Ausnahmen, weniger Schmerzengeld ohne Gurt oder Helm, Hinweis im Reisebus | `gurt_taxi`, `gurt_kind_im_taxi`, `gurt_linienbus_hundert_km`, `ohne_gurt_nur_schmerzengeld`, `helm_beispiele`
 
 namespace AustrianLawLean.KFG.GurtUndHelm
 
@@ -77,6 +77,9 @@ def gurtpflicht (sitzHatGurt : Bool) (u : Umstand) : Wertung :=
   | .verkehrslage w | .einsatz w | .transportbegleitung w => Wertung.nicht w
   | .taxilenker mitFahrgast schuelertransport => Wertung.ofBool (!mitFahrgast || schuelertransport)
   | .linienbus km => Wertung.ofBool (decide (100 < km))
+
+/-- § 106 Abs 2 Satz 1 letzter Satzteil: Muss ein Kind unter 14 Jahren selbst den Gurt verwenden? `abs5Gilt`: Der Lenker muss das Kind nach Abs 5 sichern, siehe `KFG.Kindersitz`; dann `none`. Gilt Abs 5 nicht, etwa im Taxi, bleibt es bei der Gurtpflicht für alle. Sie fällt weg, wenn der Gurt wegen der Körpergröße nicht passt. -/
+def gurtpflichtKind (abs5Gilt sitzHatGurt : Bool) (u : Umstand) : Option Wertung := if abs5Gilt then none else some (gurtpflicht sitzHatGurt u)
 
 /-- Fahrzeuge, bei denen die Helmpflicht in Frage kommt (Abs 7). -/
 inductive Fahrzeug where
@@ -186,6 +189,10 @@ theorem gurt_beispiele :
 /-- **Taxi:** Der Lenker muss sich mit Fahrgast nicht angurten, auf der Leerfahrt und beim Schülertransport schon. -/
 theorem gurt_taxi :
     gurtpflicht true (.taxilenker true false) = .nein ∧ gurtpflicht true (.taxilenker false false) = .ja ∧ gurtpflicht true (.taxilenker true true) = .ja := by decide
+
+/-- **Kind im Taxi:** Es muss sich angurten, außer der Gurt passt wegen der Körpergröße nicht. -/
+theorem gurt_kind_im_taxi :
+    gurtpflichtKind false true .keiner = some .ja ∧ gurtpflichtKind false true .koerperlichUnmoeglich = some .nein ∧ gurtpflichtKind false false .keiner = some .nein ∧ gurtpflichtKind true true .keiner = none := by decide
 
 /-- **Linienbus:** Bis 100 km Streckenlänge keine Gurtpflicht. -/
 theorem gurt_linienbus_hundert_km : gurtpflicht true (.linienbus 100) = .nein ∧ gurtpflicht true (.linienbus 101) = .ja := by decide

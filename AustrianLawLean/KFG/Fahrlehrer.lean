@@ -15,7 +15,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §118` 2 Treffer, beide gelesen; `§116` 24 und `§117` 31, davon je die 20 neuesten gelesen. OGH und VfGH keine. Bis Ende 2023 stand die Fahrlehrerberechtigung in § 117.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §118` 2 Treffer, beide gelesen; `§116` 24 und `§117` 31, alle gelesen. OGH und VfGH keine. Bis Ende 2023 stand die Fahrlehrerberechtigung in § 117.
 
 * **VwGH 92/11/0032, 30. 6. 1992** (`ECLI:AT:VWGH:1992:1992110032.X01`): Verliert ein Fahrlehrer den Führerschein, verliert er auch die Fahrlehrerberechtigung, auch bei Krankheit. Der Fahrschullehrer kann noch Theorie unterrichten.
 * **VwGH 93/11/0101, 28. 9. 1993** (`ECLI:AT:VWGH:1993:1993110101.X01`): Nach einem Alkoholdelikt am Steuer ist die Vertrauenswürdigkeit nach § 109 »nicht mehr gegeben«.
@@ -268,7 +268,7 @@ set_option maxRecDepth 20000 in
 theorem fahrlehrer_pruefung_wiederholen :
     nochmalAntreten 1 ⟨2027, 2, 10⟩ ⟨2027, 3, 10⟩ = false ∧ nochmalAntreten 1 ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = true ∧ nochmalAntreten 4 ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = true ∧ nochmalAntreten 5 ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = false ∧
     neuerAntragAb ⟨2027, 2, 10⟩ = ⟨2029, 2, 11⟩ ∧ befaehigt true true = true ∧ befaehigt true false = false ∧ befaehigt false true = false ∧
-    praktischePruefungMoeglich none ⟨2027, 3, 10⟩ = false ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 10⟩ = true ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 11⟩ = false ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 3, 9⟩ = false ∧
+    praktischePruefungMoeglich none ⟨2027, 3, 10⟩ = false ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 3, 10⟩ = true ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 10⟩ = true ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 11⟩ = false ∧ praktischePruefungMoeglich (some ⟨2027, 3, 10⟩) ⟨2027, 3, 9⟩ = false ∧
     vortragNoetig .fahrlehrer .fahrschullehrer false = true ∧ vortragNoetig .fahrlehrer .fahrschullehrer true = false ∧ vortragNoetig .fahrschullehrer .fahrschullehrer false = false ∧ vortragNoetig .keine .fahrlehrer false = false := by decide
 
 /-- **Weiterbildung und Entzug:** 16 Einheiten in vier Jahren. Aus gesundheitlichen Gründen verliert nur der Fahrlehrer die Berechtigung. -/

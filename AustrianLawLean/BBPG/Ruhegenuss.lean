@@ -111,7 +111,8 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 * § 66 Abs 3 bis 6 (Höhe der APG-Pension, Frühstarterbonus), §§ 67 bis 72, § 1 Abs 8 und 9.
 * § 10 (günstigerer früherer Ruhegenuss; 75 % nach Verurteilung zu mehr als einem Jahr Freiheitsstrafe): Alle Sätze
   setzen voraus, dass kein Fall des § 10 vorliegt.
-* Hinterbliebenenversorgung.
+* Hinterbliebenenversorgung: `AustrianLawLean.BBPG.Witwen`, `AustrianLawLean.BBPG.Waisen`,
+  `AustrianLawLean.BBPG.Hinterbliebene`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

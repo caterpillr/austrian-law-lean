@@ -142,9 +142,9 @@ structure Antrag where
   wohnsitzInland : Bool
   /-- Hauptwohnsitz außerhalb von EU und EWR, aber rechtmäßig in Österreich beschäftigt. -/
   drittstaatMitArbeit : Bool
-  /-- Führerschein für Fahrzeuge, die unter die EU-Regeln über Lenkzeiten fallen. -/
-  fuehrerschein : Bool
-  /-- Der Führerschein ist gerade entzogen. Das hindert den Antrag nicht. -/
+  /-- Lenkberechtigung für Fahrzeuge, die unter die EU-Regeln über Lenkzeiten fallen. Auch `true`, solange sie nur vorübergehend entzogen ist; `false`, wenn sie erloschen ist oder nie erteilt wurde. -/
+  lenkberechtigung : Bool
+  /-- Sie ist gerade vorübergehend entzogen. Nach Satz 2 hindert das den Antrag nicht. -/
   entzogen : Bool
   hatSchonKarte : Bool
   ersatzOderErneuerung : Bool
@@ -155,7 +155,7 @@ structure Antrag where
     * @key 10011384/p102a/abs1/satz2
     * @key 10011384/p102a/abs1/satz3
     * @key 10011384/p102a/abs1/satz7 -/
-def antragErlaubt (a : Antrag) : Bool := (a.wohnsitzInland || a.drittstaatMitArbeit) && (a.fuehrerschein || a.entzogen) && (!a.hatSchonKarte || a.ersatzOderErneuerung)
+def antragErlaubt (a : Antrag) : Bool := (a.wohnsitzInland || a.drittstaatMitArbeit) && a.lenkberechtigung && (!a.hatSchonKarte || a.ersatzOderErneuerung)
 
 /-- Was mit einer Fahrerkarte zu tun ist. -/
 inductive Karte where
@@ -221,10 +221,11 @@ theorem fahrerkarte_abgelaufen_mitfuehren :
 /-- Wohnsitz in Österreich, passender Führerschein, noch keine Karte. -/
 def antragBeispiel : Antrag := ⟨true, false, true, false, false, false⟩
 
-/-- **Fahrerkarte trotz Entzug:** Der Antrag ist auch möglich, während der Führerschein entzogen ist. Eine zweite Karte gibt es nicht. -/
+/-- **Fahrerkarte trotz Entzug:** Der Antrag ist auch möglich, während der Führerschein entzogen ist. Wer keine Lenkberechtigung (mehr) hat, bekommt keine Karte. Eine zweite Karte gibt es nicht. -/
 theorem fahrerkarte_trotz_entzug :
-    antragErlaubt antragBeispiel = true ∧ antragErlaubt { antragBeispiel with fuehrerschein := false, entzogen := true } = true ∧ antragErlaubt { antragBeispiel with fuehrerschein := false } = false ∧ antragErlaubt { antragBeispiel with hatSchonKarte := true } = false ∧ antragErlaubt { antragBeispiel with hatSchonKarte := true, ersatzOderErneuerung := true } = true ∧
-    antragErlaubt { antragBeispiel with wohnsitzInland := false } = false ∧ antragErlaubt { antragBeispiel with wohnsitzInland := false, drittstaatMitArbeit := true } = true := by decide
+    antragErlaubt antragBeispiel = true ∧ (∀ a : Antrag, antragErlaubt { a with entzogen := true } = antragErlaubt { a with entzogen := false }) ∧ antragErlaubt { antragBeispiel with entzogen := true } = true ∧ antragErlaubt { antragBeispiel with lenkberechtigung := false } = false ∧ antragErlaubt { antragBeispiel with lenkberechtigung := false, entzogen := true } = false ∧ antragErlaubt { antragBeispiel with hatSchonKarte := true } = false ∧ antragErlaubt { antragBeispiel with hatSchonKarte := true, ersatzOderErneuerung := true } = true ∧
+    antragErlaubt { antragBeispiel with wohnsitzInland := false } = false ∧ antragErlaubt { antragBeispiel with wohnsitzInland := false, drittstaatMitArbeit := true } = true := by
+  refine ⟨by decide, fun _ => rfl, by decide⟩
 
 /-- **Karte verlieren:** Verwendet sie jemand anderer, wird sie eingezogen. Endet die Arbeit in Österreich, muss sie zurückgeben, wer sie deswegen bekommen hat. -/
 theorem fahrerkarte_zurueckgeben :

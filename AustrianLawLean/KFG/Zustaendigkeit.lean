@@ -8,19 +8,19 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Behörde:** Zuständig ist die Bezirkshauptmannschaft oder der Magistrat, in Städten mit Landespolizeidirektion als Sicherheitsbehörde diese. Für Fahrschulen nennt das Gesetz überall die Bezirksverwaltungsbehörde.
 * **ASFINAG:** Ihre geschulten Organe kontrollieren Sondertransporte auf Autobahnen und Schnellstraßen. Sie dürfen die Fahrt stoppen und bis zu 6 500 Euro Sicherheit verlangen.
 * **Parkraumüberwachung und Pickerl:** Ein Parkorgan darf ein fehlendes oder abgelaufenes Pickerl nur dort anzeigen, wo es dafür eine Verordnung gibt und die Gemeinde zugestimmt hat.
-* **Wer ist gefahren?** Die Behörde fragt den Besitzer schriftlich oder telefonisch. Dieselbe Behörde straft auch, wenn die Auskunft fehlt.
+* **Wer ist gefahren?** Die Behörde fragt den Besitzer schriftlich oder telefonisch. Fragt sie trotzdem persönlich, muss er nach dem VwGH auch antworten. Dieselbe Behörde straft auch, wenn die Auskunft fehlt.
 * **Seit wann:** § 123 gilt in dieser Fassung seit 1. Oktober 2026, § 123a seit 30. Juli 2026. Zum 29. Juli 2026 ist der einzige inhaltliche Unterschied der weggefallene Abs 3a über Ökopunkte. Für frühere Zeiten ist das Modell nicht geprüft.
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §123` 103 Treffer, davon die 20 neuesten gelesen, VfGH 6, OGH keine. `§123a` überall keine.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §123` 103 Treffer, davon die 100 neuesten gelesen (viele betreffen den Rechtszug bis 2013), VfGH 6, OGH keine. `§123a` überall keine.
 
 * **VwGH Ra 2016/02/0113, 9. 9. 2016** (`ECLI:AT:VWGH:2016:RA2016020113.L01`): Geht es um den Lufthunderter, führt das Verfahren auch in Innsbruck die Bezirksverwaltungsbehörde und nicht die Landespolizeidirektion.
 * **VwGH 98/02/0214, 23. 11. 2001** (`ECLI:AT:VWGH:2001:1998020214.X01`): Hat der Besitzer im Strafverfahren einen Vertreter, muss die Behörde diesen nach dem Lenker fragen, auch am Telefon.
+* **VwGH 90/02/0136, 28. 11. 1990** (`ECLI:AT:VWGH:1990:1990020136.X01`): Abs 4 ist nur eine Anordnung an die Behörde, »aus der die Partei keine Rechte für sich ableiten kann«. Der Besitzer muss auch antworten, wenn sie ohne Gefahr im Verzug mündlich fragt. Das betraf eine frühere Fassung mit demselben Grundsatz.
 
 ## Zweifel
 
-* **Persönliche Befragung:** Abs 4 erlaubt sie nur bei Gefahr im Verzug. Ob eine Auskunft ungültig ist, die die Polizei trotzdem an der Tür holt, prüft das Modell nicht.
 * **Waage verweigert, aber doch gewogen:** Dann zählt im Modell das Ergebnis der Waage.
 
 ## Nicht modelliert
@@ -123,7 +123,7 @@ inductive Weg where
   | persoenlich
   deriving DecidableEq, Repr
 
-/-- § 123 Abs 4 Satz 1: Darf die Behörde auf diesem Weg nach dem Lenker fragen (§§ 103 Abs 2, 103a Abs 2)? Schriftlich oder telefonisch, persönlich nur bei Gefahr im Verzug.
+/-- § 123 Abs 4 Satz 1: Darf die Behörde auf diesem Weg nach dem Lenker fragen (§§ 103 Abs 2, 103a Abs 2)? Schriftlich oder telefonisch, persönlich nur bei Gefahr im Verzug. Antworten muss der Besitzer auch auf eine unzulässige persönliche Frage (VwGH 90/02/0136).
     * @key 10011384/p123/abs4/satz1 -/
 def erhebungswegRichtig (w : Weg) (gefahrImVerzug : Bool) : Bool := w != .persoenlich || gefahrImVerzug
 

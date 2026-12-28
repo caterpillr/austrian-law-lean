@@ -26,10 +26,6 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §102 Abs12` 11 
 * **Verweigern und Weiterfahrt:** Abs 11 erlaubt nur die Annahme, dass das Fahrzeug gefährlich ist, und verweist auf § 57 Abs 8 (Abnahme von Zulassungsschein und Kennzeichentafeln). Dort muss Gefahr im Verzug sein. Ob die Weigerung allein dafür reicht, ist `offen`.
 * **Weiterfahrt mit Begleitung:** Ist ein zu schweres Fahrzeug an Ort und Stelle nicht abzuladen, »kann« die Polizei es zu einer geeigneten Stelle begleiten. Ein Anspruch darauf ist damit nicht gesagt. Ergebnis `offen`.
 
-## Befunde
-
-* **Anderer Lenker hilft auch beim Moped:** Darf ein ausländisches Moped nach § 85 nicht fahren, muss die Polizei die Maßnahme nach dem Wortlaut schon aufheben, wenn jemand anderer es lenken will. Der Fehler liegt dann aber am Moped und nicht am Lenker (`moped_anderer_lenker_wortlaut`).
-
 ## Nicht modelliert
 
 * @nicht-modelliert 10011384/p102/abs11a: Kontrolle der Lenk- und Ruhezeiten.
@@ -46,7 +42,7 @@ namespace AustrianLawLean.KFG.Lenkerkontrolle
 
 open Grundlagen.Wertung (Wertung)
 
-/-- § 102 Abs 11 Satz 1: Muss der Lenker das Fahrzeug, einen Teil oder die Ausrüstung zugänglich machen? `fuerKontrolle`: Es dient der Kontrolle kraftfahrrechtlicher Vorschriften. `ohneWerkzeug`: Es geht ohne Werkzeug und besondere Kenntnisse. `gefaehrlich`: Er würde sich oder andere gefährden.
+/-- § 102 Abs 11 Satz 1: Muss der Lenker das Fahrzeug, einen Teil oder die Ausrüstung zugänglich machen? `fuerKontrolle`: Es dient der Kontrolle kraftfahrrechtlicher Vorschriften. `ohneWerkzeug`: Es geht ohne Werkzeug und besondere Kenntnisse. `gefaehrlich`: Es würde die Polizisten oder andere Personen gefährden.
     * @key 10011384/p102/abs11/satz1 -/
 def zugaenglichMachen (fuerKontrolle ohneWerkzeug gefaehrlich : Bool) (zumutbar : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (fuerKontrolle && ohneWerkzeug && !gefaehrlich)) zumutbar
@@ -108,12 +104,12 @@ def weiterfahrtVerhindern (g : Grund) : Wertung :=
   | .anderer => .nein
   | _ => .ja
 
-/-- § 102 Abs 12 Satz 3 und 4: Muss die Polizei die Maßnahme aufheben? `grundWeg`: Der Grund ist weggefallen. `andererLenker`: Jemand, der fahren darf, will das Fahrzeug übernehmen. `umgeladen`: Die Überlast ist abgeladen oder umgeladen.
+/-- § 102 Abs 12 Satz 3 und 4: Muss die Polizei die Maßnahme aufheben? `grundWeg`: Der Grund ist weggefallen. `andererLenker`: Eine andere Person, „bei der keine Hinderungsgründe gegeben sind“, will das Fahrzeug lenken. Bei einem ausländischen Moped, das nach § 85 nicht fahren darf (Lit d), hilft das nicht: Es ist für jeden Lenker verboten. `umgeladen`: Die Überlast ist abgeladen oder umgeladen.
     * @key 10011384/p102/abs12/s1/satz2
     * @key 10011384/p102/abs12/s1/satz3 -/
 def aufheben (g : Grund) (grundWeg andererLenker umgeladen : Bool) : Bool :=
   grundWeg || match g with
-    | .auslaendischesMoped | .uebermuedet _ | .fahrtschreiber | .lenkzeit => andererLenker
+    | .uebermuedet _ | .fahrtschreiber | .lenkzeit => andererLenker
     | .ladungOderAnhaenger _ => umgeladen
     | _ => false
 
@@ -150,14 +146,10 @@ theorem weiterfahrt_verhindern :
     weiterfahrtVerhindern .keineZulassung = .ja ∧ weiterfahrtVerhindern .kennzeichen = .ja ∧ weiterfahrtVerhindern .auslaendischesMoped = .ja ∧ weiterfahrtVerhindern .fahrtschreiber = .ja ∧ weiterfahrtVerhindern .lenkzeit = .ja ∧ weiterfahrtVerhindern .anderer = .nein ∧
     weiterfahrtVerhindern (.winterausruestung .nein) = .nein ∧ weiterfahrtVerhindern (.winterausruestung .ja) = .ja ∧ weiterfahrtVerhindern (.auflagen .offen) = .offen ∧ weiterfahrtVerhindern (.ladungOderAnhaenger .ja) = .ja ∧ weiterfahrtVerhindern (.uebermuedet .ja) = .ja := by decide
 
-/-- **Anderer Lenker:** Bei Übermüdung darf jemand anderer weiterfahren, ohne Zulassung niemand. -/
+/-- **Anderer Lenker:** Bei Übermüdung darf jemand anderer weiterfahren. Ohne Zulassung und mit einem ausländischen Moped, das nicht fahren darf, niemand. -/
 theorem weiterfahrt_anderer_lenker :
-    aufheben (.uebermuedet .ja) false true false = true ∧ aufheben .fahrtschreiber false true false = true ∧ aufheben .lenkzeit false true false = true ∧ aufheben .keineZulassung false true true = false ∧ aufheben .keineZulassung true false false = true ∧
+    aufheben (.uebermuedet .ja) false true false = true ∧ aufheben .fahrtschreiber false true false = true ∧ aufheben .lenkzeit false true false = true ∧ aufheben .keineZulassung false true true = false ∧ aufheben .keineZulassung true false false = true ∧ aufheben .auslaendischesMoped false true false = false ∧ aufheben .auslaendischesMoped true false false = true ∧
     aufheben (.ladungOderAnhaenger .ja) false true false = false ∧ aufheben (.ladungOderAnhaenger .ja) false false true = true := by decide
-
-/-- **Befund:** Ein ausländisches Moped, das nicht fahren darf, ist nach dem Wortlaut freizugeben, sobald ein anderer es lenken will. -/
-theorem moped_anderer_lenker_wortlaut :
-    weiterfahrtVerhindern .auslaendischesMoped = .ja ∧ aufheben .auslaendischesMoped false true false = true ∧ aufheben .auslaendischesMoped false false true = false := by decide
 
 /-- **Begleitung bei Überladung:** nur, wenn man nicht gleich abladen kann. Die Kosten trägt der Zulassungsbesitzer. -/
 theorem ueberladung_begleitung :

@@ -14,12 +14,13 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §108` 20 Treffer, `§108a` 2, `§110` 10, `§111` 2, alle gelesen; `§109` 102, davon die 20 neuesten gelesen. VfGH `§108` 2, `§109` 6, `§110` 2, `§111` 2. OGH keine.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §108` 20 Treffer, `§108a` 2, `§110` 10, `§111` 2, alle gelesen; `§109` 102, davon die 100 neuesten gelesen. VfGH `§108` 2, `§109` 6, `§110` 2, `§111` 2. OGH keine.
 
 * **VwGH Ro 2017/11/0010, 26. 4. 2018** (`ECLI:AT:VWGH:2018:RO2017110010.J01`): »schwere Verstöße« in lit g heißt mehr als einer, »und dass jeder dieser Verstöße "schwer" sein muss«.
 * **VwGH 2000/11/0220, 24. 10. 2000** (`ECLI:AT:VWGH:2000:2000110220.X01`): Die Vertrauenswürdigkeit kann schon ein einziges Delikt außerhalb des Berufs kosten, »wie etwa bei einem Alkoholdelikt«. Fahrerflucht nach einem Schaden am Gartenzaun genügte dafür nicht.
 * **VwGH Ra 2022/11/0014, 22. 4. 2024** (`ECLI:AT:VWGH:2024:RA2022110014.L01`): Bei jedem Standort prüft die Behörde alle Voraussetzungen neu.
 * **VwGH 99/03/0144, 23. 5. 2002** (`ECLI:AT:VWGH:2002:1999030144.X01`): § 108 Abs 2 war als Grundlage für eine Strafe zu unbestimmt. Das betraf die damalige Fassung.
+* **VwGH 87/11/0258, 17. 5. 1988** (`ECLI:AT:VWGH:1988:1987110258.X01`) und **97/11/0098, 10. 11. 1998** (`ECLI:AT:VWGH:1998:1997110098.X01`): Als Erfahrung zählen nur »die tatsächlich zurückgelegten Verwendungszeiten«, nicht Vorbereitung oder Fortbildung. Sie muss Theorie und Praxis umfassen. Deutlich weniger als eine Halbtagsbeschäftigung reichte nicht. Damals waren drei Jahre verlangt.
 * **VfGH G 66/04, 16. 12. 2004:** Die verlangte technische Ausbildung ist nicht verfassungswidrig.
 
 ## Zweifel
@@ -173,7 +174,7 @@ structure Antragsteller where
   nurKlasseF : Bool
   /-- Zahl seiner Strafen wegen schwerer Verstöße gegen das Kraftfahr- oder Verkehrsrecht. -/
   schwereVerstoesse : Nat
-  /-- Monate als Fahrschullehrer in den letzten zehn Jahren. -/
+  /-- Monate als Fahrschullehrer in den letzten zehn Jahren, in Theorie und Praxis. Ob eine Teilzeit genügt, ist damit nicht gesagt. -/
   erfahrungMonate : Nat
   deriving DecidableEq, Repr
 

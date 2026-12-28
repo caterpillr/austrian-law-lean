@@ -6,6 +6,8 @@ import AustrianLawLean.KFG.Radarblocker
 import AustrianLawLean.KFG.Lenkerkontrolle
 import AustrianLawLean.KFG.Abschleppen
 import AustrianLawLean.KFG.GurtUndHelm
+import AustrianLawLean.FSG.Fuehrerschein13
+import AustrianLawLean.StVO.Autobahn
 
 /-!
 # Fragen: Autofahren im Alltag
@@ -22,9 +24,9 @@ open AustrianLawLean.KFG
 
 open AmSteuer in
 /-- **Frage:** Darf ich in Österreich beim Fahren eine Nachricht lesen, wenn das Handy in der Halterung steckt?
-    **Antwort:** Nein. Während der Fahrt dürfen Sie nur mit Freisprecheinrichtung telefonieren und ein befestigtes Handy als Navi verwenden (§ 102 Abs 3 KFG). Das Handy nur anzugreifen, etwa um es aufzuheben und in die Halterung zu stecken, ist erlaubt (VwGH Ra 2023/11/0133). Ob das Verbot auch an der roten Ampel gilt, ist nicht geklärt. Lassen Sie es dort besser auch. -/
+    **Antwort:** Nein. Während der Fahrt dürfen Sie nur mit Freisprecheinrichtung telefonieren und ein befestigtes Handy als Navi verwenden (§ 102 Abs 3 KFG). Das Handy nur anzugreifen, etwa um es aufzuheben und in die Halterung zu stecken, ist erlaubt (VwGH Ra 2023/11/0133). Das Verbot gilt auch, wenn Sie kurz stehen und den Gegenverkehr abwarten (VwGH 2012/02/0070). Lesen Sie auch an der roten Ampel nicht: Ob das Verbot dort gilt, hat das Gericht in den gelesenen Entscheidungen nicht gesagt, der Zweck spricht dafür. -/
 theorem frage_nachricht_lesen :
-    handyErlaubt .faehrt .andereFunktion = .nein ∧ handyErlaubt .faehrt .telefonierenMitFreisprecheinrichtung = .ja ∧ handyErlaubt .faehrt .naviBefestigt = .ja ∧ handyErlaubt .faehrt .nurAngreifen = .ja ∧ handyErlaubt .wartet .andereFunktion = .offen := by decide
+    handyErlaubt .faehrt .andereFunktion = .nein ∧ handyErlaubt .faehrt .telefonierenMitFreisprecheinrichtung = .ja ∧ handyErlaubt .faehrt .naviBefestigt = .ja ∧ handyErlaubt .faehrt .nurAngreifen = .ja ∧ handyErlaubt .wartetAufmerksam .andereFunktion = .nein ∧ handyErlaubt .wartetAufmerksam .telefonierenOhneFreisprecheinrichtung = .nein ∧ handyErlaubt .wartet .andereFunktion = .offen := by decide
 
 open AmSteuer in
 /-- **Frage:** Darf ich im Winter in Österreich den Motor im Stand warmlaufen lassen?
@@ -48,7 +50,7 @@ theorem frage_tagfahrlicht :
 
 open Beleuchtung in
 /-- **Frage:** Darf ich im Ort mit Fernlicht fahren?
-    **Antwort:** Meistens nicht. Im Ortsgebiet ist Fernlicht in Österreich nur erlaubt, wo Sie schneller als 50 km/h fahren dürfen und die Fahrbahn nicht ausreichend beleuchtet ist (§ 99 Abs 4 KFG). Kommt jemand entgegen, müssen Sie abblenden. Dasselbe gilt, wenn Sie knapp hinter einem anderen Fahrzeug fahren, ohne zu überholen. -/
+    **Antwort:** Meistens nicht. Im Ortsgebiet ist Fernlicht in Österreich nur erlaubt, wo Sie schneller als 50 km/h fahren dürfen und die Fahrbahn nicht ausreichend beleuchtet ist (§ 99 Abs 3 KFG). Kommt jemand entgegen, müssen Sie abblenden. Dasselbe gilt, wenn Sie knapp hinter einem anderen Fahrzeug fahren, ohne zu überholen. -/
 theorem frage_fernlicht_im_ort :
     fernlicht { nachtsFreiland with ortsgebiet := true, ueber50Erlaubt := false } = .nein ∧ fernlicht { nachtsFreiland with ortsgebiet := true, strasseBeleuchtet := true } = .nein ∧ fernlicht { nachtsFreiland with ortsgebiet := true } = .ja ∧
     fernlicht { nachtsFreiland with ortsgebiet := true, ruecksicht := some .gegenverkehr } = .nein ∧ fernlicht { nachtsFreiland with ortsgebiet := true, ruecksicht := some .dichtDahinter } = .nein := by decide
@@ -69,9 +71,10 @@ theorem frage_zulassungsschein_handy :
 
 open VorDerFahrt in
 /-- **Frage:** Was muss ich in Österreich im Auto immer mithaben?
-    **Antwort:** Verbandzeug, ein Pannendreieck und eine Warnweste (§ 102 Abs 10 KFG). Am Motorrad reicht das Verbandzeug. Die Weste müssen Sie tragen, wenn Sie bei einer Panne das Pannendreieck aufstellen oder auf der Autobahn neben dem Auto stehen. Dazu kommen der Zulassungsschein und der Führerschein. -/
+    **Antwort:** Verbandzeug, ein Pannendreieck und eine Warnweste (§ 102 Abs 10 KFG). Am Motorrad reicht das Verbandzeug. Die Weste müssen Sie tragen, wenn Sie bei einer Panne das Pannendreieck aufstellen oder auf der Autobahn neben dem Auto stehen. Dazu kommen der Führerschein (§ 14 FSG) und der Zulassungsschein, mit Beiblättern, wenn solche vorgeschrieben sind (§ 102 Abs 5 KFG). -/
 theorem frage_ausruestung :
-    ausruestung true true 1900 0 = [.verbandzeug, .warneinrichtung, .warnweste] ∧ ausruestung false false 400 0 = [.verbandzeug] ∧ westeTragen true true false = .ja ∧ westeTragen true false true = .ja ∧ papiere .gewoehnlich false = [.zulassungsschein] := by decide
+    ausruestung true true 1900 0 = [.verbandzeug, .warneinrichtung, .warnweste] ∧ ausruestung false false 400 0 = [.verbandzeug] ∧ westeTragen true true false = .ja ∧ westeTragen true false true = .ja ∧ papiere .gewoehnlich false false = [.zulassungsschein] ∧ papiere .gewoehnlich true false = [.zulassungsschein, .beiblaetter] ∧
+    FSG.Fuehrerschein13.mitzufuehren ⟨true, false, false, false⟩ = [.fuehrerschein] := by decide
 
 open VorDerFahrt in
 /-- **Frage:** Darf ich in zweiter Spur halten, wenn ich die Warnblinkanlage einschalte?
@@ -94,10 +97,10 @@ theorem frage_kofferraum :
 
 open Abschleppen in
 /-- **Frage:** Darf mich ein Freund in Österreich mit dem Seil abschleppen?
-    **Antwort:** Ja, wenn Lenkung und mindestens eine Bremse Ihres Autos funktionieren und jemand darin lenkt (§ 105 KFG). Das Seil darf höchstens 8 Meter lang sein und muss gut sichtbar markiert sein, etwa mit einem Tuch. Beide brauchen einen passenden Führerschein, für das gezogene Auto genügt Klasse B. Das ziehende Auto fährt mit Abblendlicht. Funktioniert keine Bremse, geht es nur mit einer Stange und einem wesentlich schwereren Zugfahrzeug. -/
+    **Antwort:** Ja, mit höchstens 40 km/h und nur, wenn Lenkung und mindestens eine Bremse Ihres Autos funktionieren und jemand darin lenkt (§ 105 KFG, § 58 KDV). Das Seil darf höchstens 8 Meter lang sein und muss gut sichtbar markiert sein, etwa mit einem Tuch. Beide brauchen einen passenden Führerschein, für das gezogene Auto genügt Klasse B, und das ziehende Auto fährt mit Abblendlicht. Von der Autobahn müssen Sie bei der nächsten Abfahrt hinunter (§ 46 Abs 3 StVO). Funktioniert keine Bremse, geht es nur mit einer Stange und einem wesentlich schwereren Zugfahrzeug. -/
 theorem frage_abschleppen :
     technischErlaubt .seil { allesInOrdnung with laengeCm := 800 } = .ja ∧ technischErlaubt .seil { allesInOrdnung with laengeCm := 801 } = .nein ∧ technischErlaubt .seil { allesInOrdnung with markiert := false } = .nein ∧ technischErlaubt .seil { allesInOrdnung with bremseWirksam := false } = .nein ∧ technischErlaubt .seil { allesInOrdnung with lenkungWirksam := false } = .nein ∧
-    technischErlaubt (.stange .ja) { allesInOrdnung with bremseWirksam := false } = .ja ∧ fuehrerscheineReichen true true false true true = true ∧ lichtRichtig .abblendlicht = true := by decide
+    technischErlaubt (.stange .ja) { allesInOrdnung with bremseWirksam := false } = .ja ∧ fuehrerscheineReichen true true false true true = true ∧ lichtRichtig .abblendlicht = true ∧ tempoHoechstens false false = 40 ∧ tempoHoechstens false true = 40 ∧ StVO.Autobahn.nachPanne .nein = some .naechsteAbfahrt := by decide
 
 open GurtUndHelm in
 /-- **Frage:** Ich war beim Unfall nicht angegurtet. Bekomme ich in Österreich trotzdem Schadenersatz?

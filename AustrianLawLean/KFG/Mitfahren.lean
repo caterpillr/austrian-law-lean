@@ -24,6 +24,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §106` 17 Treffe
 ## Zweifel
 
 * **Kinder von 8 bis 11 Jahren auf der Ladefläche:** Die Rechtsprechung nennt nur Kinder bis sieben. Ob sich ein älteres Kind sicher festhalten kann, ist Eingabe des Modells.
+* **Beiwagen:** Mit einem Motorrad darf neben dem Lenker nur eine weitere Person mitfahren (Abs 12 Satz 1). Ob das auch für ein Motorrad mit Beiwagen gilt, das für mehr Personen genehmigt ist, sagt das Gesetz nicht. Ergebnis `offen`.
 * **Schülertransport und Taxi:** Für Lenker im Personenbeförderungsgewerbe gilt § 106 Abs 10 nicht. Welche Grenze für sie gilt, ist hier nicht geprüft.
 
 ## Nicht modelliert
@@ -109,9 +110,10 @@ def zweiradMitfahren (z : Zweirad) (alter : Nat) : Bool :=
   | .beiwagen gesichert geschuetzt => decide (12 ≤ alter) || (gesichert && geschuetzt)
   | .moped kindersitz => decide (8 ≤ alter) || kindersitz
 
-/-- § 106 Abs 12 Satz 1: So viele dürfen auf Motorrad oder Moped neben dem Lenker mitfahren. `genehmigt`: Zahl der genehmigten Plätze ohne Lenker. Der Beiwagen ist hier nicht mitgezählt.
+/-- § 106 Abs 12 Satz 1: Dürfen so viele auf Motorrad oder Moped neben dem Lenker mitfahren? `genehmigt`: Zahl der genehmigten Plätze ohne Lenker. `beiwagen`: Es ist ein Motorrad mit Beiwagen (siehe Zweifel).
     * @key 10011384/p106/abs12/satz1 -/
-def zweiradHoechstzahl (genehmigt : Nat) : Nat := min 1 genehmigt
+def zweiradAnzahlErlaubt (beiwagen : Bool) (genehmigt mitfahrer : Nat) : Wertung :=
+  if genehmigt < mitfahrer then .nein else if mitfahrer ≤ 1 then .ja else if beiwagen then .offen else .nein
 
 /-- § 106 Abs 13 Satz 1 und 4: Dürfen Personen in einem Anhänger mitfahren? `busanhaenger`: Omnibusanhänger. `verordnungErfuellt`: Die Bedingungen der Verordnung sind erfüllt.
     * @key 10011384/p106/abs13/satz1
@@ -122,7 +124,7 @@ def anhaengerMitPersonen (busanhaenger verordnungErfuellt zugelassen : Bool) (km
 inductive Fahrt where
   /-- Schulpflichtige zur Schule, zu Schulveranstaltungen oder zum Hort, auch zurück. -/
   | schule
-  /-- Schulpflichtige aus einem Heim zu dessen Veranstaltungen. -/
+  /-- Schulpflichtige aus einem Heim, die ihre Schulpflicht nicht erfüllen, von und zu dessen Veranstaltungen. -/
   | heim
   /-- Kinder zum Kindergarten oder zu dessen Veranstaltungen. -/
   | kindergarten
@@ -186,7 +188,7 @@ theorem traktor_mitfahren :
 /-- **Motorrad ab 12,** wenn die Füße die Rasten erreichen. Im sicheren Beiwagen und am Moped auch jünger. -/
 theorem motorrad_mitfahren_ab_zwoelf :
     zweiradMitfahren (.motorrad true) 11 = false ∧ zweiradMitfahren (.motorrad true) 12 = true ∧ zweiradMitfahren (.motorrad false) 12 = false ∧ zweiradMitfahren (.beiwagen true true) 6 = true ∧ zweiradMitfahren (.beiwagen true false) 11 = false ∧ zweiradMitfahren (.beiwagen false true) 11 = false ∧ zweiradMitfahren (.beiwagen false false) 12 = true ∧
-    zweiradMitfahren (.moped false) 7 = false ∧ zweiradMitfahren (.moped true) 7 = true ∧ zweiradMitfahren (.moped false) 8 = true ∧ zweiradHoechstzahl 0 = 0 ∧ zweiradHoechstzahl 1 = 1 ∧ zweiradHoechstzahl 2 = 1 := by decide
+    zweiradMitfahren (.moped false) 7 = false ∧ zweiradMitfahren (.moped true) 7 = true ∧ zweiradMitfahren (.moped false) 8 = true ∧ zweiradAnzahlErlaubt false 0 1 = .nein ∧ zweiradAnzahlErlaubt false 1 1 = .ja ∧ zweiradAnzahlErlaubt false 2 2 = .nein ∧ zweiradAnzahlErlaubt true 2 2 = .offen ∧ zweiradAnzahlErlaubt true 1 2 = .nein ∧ zweiradAnzahlErlaubt true 2 1 = .ja := by decide
 
 /-- **Anhänger:** Mitfahren nur nach der Verordnung, ohne Zulassung höchstens mit 10 km/h. -/
 theorem anhaenger_mitfahren :

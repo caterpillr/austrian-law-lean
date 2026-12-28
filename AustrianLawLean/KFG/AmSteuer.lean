@@ -15,20 +15,21 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §102 Abs3` 29 Treffer und `§102 Abs4` 24, davon je die 20 neuesten gelesen; `§102 Abs6` 10, alle gelesen; `§102 Abs3a` keine.
+Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §102 Abs3` 29 Treffer, alle gelesen; `§102 Abs4` 24, davon die 20 neuesten gelesen; `§102 Abs6` 10, alle gelesen; `§102 Abs3a` keine.
 
 * **VwGH Ra 2023/11/0101, 29. 8. 2023** (`ECLI:AT:VWGH:2023:RA2023110101.L01`): »nicht jegliches Anfassen bzw. Ergreifen eines Mobiltelefons« ist verboten. Es kommt darauf an, ob man eine Funktion des Geräts nutzt, etwa im Internet surft oder Nachrichten liest. Ebenso Ra 2023/11/0133 (12. 6. 2025): Ein hinuntergefallenes Handy aufheben und in die Halterung stecken ist erlaubt.
+* **VwGH 2012/02/0070, 28. 3. 2014** (`ECLI:AT:VWGH:2014:2012020070.X02`): Wer auf der Fahrbahn »nur kurzfristig verkehrsbedingt« wartet, etwa den Gegenverkehr ab, und dabei voll aufmerksam sein muss, darf nicht ohne Freisprecheinrichtung telefonieren. Das Verbot soll Ablenkung »während seiner Teilnahme am Verkehr« verhindern (`.X01`).
 * **VwGH Ra 2025/11/0018, 1. 7. 2025** (`ECLI:AT:VWGH:2025:RA2025110018.L01`): Ein nicht befestigtes Handy als Navi zu nutzen ist verboten.
 * **VwGH Ra 2023/02/0175, 22. 11. 2023** (`ECLI:AT:VWGH:2023:RA2023020175.L01`): Das bloße Halten ist dann strafbar, »wenn mit dem Halten eine Verwendung verbunden ist«.
 * **VwGH Ra 2018/11/0220, 15. 11. 2018** (`ECLI:AT:VWGH:2018:RA2018110220.L01`): Mit dem Motorrad absichtlich nur auf dem Hinterrad zu fahren widerspricht seiner Eigenart.
 * **VwGH Ra 2026/02/0117, 29. 6. 2026** (`ECLI:AT:VWGH:2026:RA2026020117.L01`): Es ist gleichgültig, durch welche eingebauten Einrichtungen das verbotene Fahrverhalten entsteht.
 * **VwGH 88/02/0123, 16. 11. 1988** (`ECLI:AT:VWGH:1988:1988020123.X04`): Kein ungebührlicher Lärm, wenn man so fährt, wie es im Straßenverkehr üblich ist. Kommt der Lärm von einem Defekt, gilt § 102 Abs 1 (`.X01`).
 * **VwGH 95/03/0083, 14. 5. 1997** (`ECLI:AT:VWGH:1997:1995030083.X01`): Wer das Auto verlässt, muss jede zumutbare Sicherung treffen. Den Schlüssel stecken zu lassen ist verboten, »selbst wenn sich Sicherheitswacheorgane in der Nähe des Fahrzeuges befinden«.
-* **VwGH 0327/72, 3. 11. 1972:** Den Schlüssel abzuziehen genügt in der Regel. Es darf aber kein zweiter Schlüssel im Auto liegen.
+* **VwGH 0327/72, 3. 11. 1972** (`ECLI:AT:VWGH:1972:1972000327.X01`): Wer den Zündschlüssel abzieht, schafft ein beträchtliches Hindernis für Unbefugte. Es darf aber kein zweiter Schlüssel im Auto sein.
 
 ## Zweifel
 
-* **Handy an der roten Ampel oder im Stau:** Das Verbot gilt »während des Fahrens«. Ob ein kurzer Halt dazugehört, klären die gelesenen Entscheidungen nicht. Ergebnis `offen`.
+* **Handy an der roten Ampel oder im Stau:** Das Verbot gilt »während des Fahrens«. Beim kurzen Warten auf den Gegenverkehr gilt es (VwGH 2012/02/0070). Zur roten Ampel und zum Stau sagen die gelesenen Rechtssätze nichts. Ergebnis `offen`. Der Zweck des Verbots spricht auch dort dafür.
 * **Hände weg vom Lenkrad mit Assistenzsystem:** Eine Verordnung nach Abs 3a kann das für bestimmte Systeme erlauben. Sie ist hier nicht geprüft, das Ergebnis ist dann `offen`.
 * **Aus Gründen der Lage durchdrehende Reifen** (Glatteis, Notbremsung) nimmt Abs 3c Z 1 und 2 aus. Ob ein Fall so liegt, ist eine Eingabe.
 
@@ -49,7 +50,9 @@ open Grundlagen.Wertung (Wertung)
 
 inductive Bewegung where
   | faehrt
-  /-- Kurzer Halt im Verkehr, etwa bei Rot oder im Stau. -/
+  /-- Ganz kurzer Halt, der volle Aufmerksamkeit verlangt, etwa um den Gegenverkehr abzuwarten. -/
+  | wartetAufmerksam
+  /-- Halt bei Rot oder im Stau. -/
   | wartet
   | geparkt
   deriving DecidableEq, Repr
@@ -74,7 +77,7 @@ def handyErlaubt (b : Bewegung) (n : Handynutzung) : Wertung :=
   | .telefonierenMitFreisprecheinrichtung | .naviBefestigt | .nurAngreifen => .ja
   | .telefonierenOhneFreisprecheinrichtung | .naviLose | .andereFunktion =>
     match b with
-    | .faehrt => .nein
+    | .faehrt | .wartetAufmerksam => .nein
     | .wartet => .offen
     | .geparkt => .ja
 
@@ -119,7 +122,7 @@ def weiterfahrtUnterbinden (m : Manoever) (durchLageBedingt : Wertung) (wahrgeno
 inductive Belastung where
   /-- Motor am Stand warmlaufen lassen. -/
   | warmlaufen
-  /-- Kühlung der Ladung auf Rast- oder Parkplätzen mit Verbrennungsmotor. `stromanschluss`: Ein freier Anschluss ist da und das Fahrzeug kann ihn nutzen. -/
+  /-- Kühlung der Ladung auf Raststationen und Rastplätzen mit Verbrennungsmotor. `stromanschluss`: Ein freier Anschluss ist da und das Fahrzeug kann ihn nutzen. -/
   | ladungKuehlen (stromanschluss : Bool)
   /-- Lärm, Rauch, Geruch oder Abgase. `vermeidbar`: mehr, als bei ordentlichem Zustand und sachgemäßem Betrieb nötig ist. -/
   | sonst (vermeidbar : Wertung)
@@ -165,9 +168,9 @@ def weitergeben (eigenesAuto zustimmung : Bool) : Bool := eigenesAuto || zustimm
 
 /-! ### Sätze -/
 
-/-- **Handy während der Fahrt:** Erlaubt sind Freisprechen, das befestigte Navi und bloßes Angreifen, sonst nichts. -/
+/-- **Handy während der Fahrt:** Erlaubt sind Freisprechen, das befestigte Navi und bloßes Angreifen, sonst nichts. Dasselbe gilt, während man kurz den Gegenverkehr abwartet. -/
 theorem handy_am_steuer (n : Handynutzung) :
-    handyErlaubt .faehrt n = .ja ↔ n = .telefonierenMitFreisprecheinrichtung ∨ n = .naviBefestigt ∨ n = .nurAngreifen := by
+    (handyErlaubt .faehrt n = .ja ↔ n = .telefonierenMitFreisprecheinrichtung ∨ n = .naviBefestigt ∨ n = .nurAngreifen) ∧ handyErlaubt .wartetAufmerksam n = handyErlaubt .faehrt n := by
   cases n <;> decide
 
 /-- **Handy an der Ampel und geparkt:** Im geparkten Auto ist alles erlaubt, bei Rot ist es für die verbotenen Nutzungen `offen`. -/

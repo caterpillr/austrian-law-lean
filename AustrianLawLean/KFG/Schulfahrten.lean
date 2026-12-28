@@ -218,6 +218,7 @@ theorem fahrstunde_lenkzeiten :
 /-- **Angebot und Kontrolle:** jedes Vierteljahr eine Schulung für Übungsfahrten, alle drei Jahre eine Inspektion. -/
 theorem fahrschule_kontrolle :
     schulungenReichen 2027 [⟨2027, 3, 31⟩, ⟨2027, 4, 1⟩, ⟨2027, 9, 30⟩, ⟨2027, 10, 1⟩] = true ∧ schulungenReichen 2027 [⟨2027, 1, 10⟩, ⟨2027, 4, 1⟩, ⟨2027, 6, 30⟩, ⟨2027, 10, 1⟩] = false ∧
+    schulungenReichen 2027 [⟨2027, 3, 31⟩, ⟨2027, 9, 30⟩, ⟨2027, 10, 1⟩] = false ∧ schulungenReichen 2027 [⟨2027, 3, 31⟩, ⟨2027, 4, 1⟩, ⟨2027, 9, 30⟩] = false ∧
     schulungenReichen 2027 [⟨2026, 3, 31⟩, ⟨2027, 4, 1⟩, ⟨2027, 9, 30⟩, ⟨2027, 12, 31⟩] = false ∧ naechsteInspektionBis ⟨2026, 9, 14⟩ = ⟨2029, 9, 14⟩ := by decide
 
 end AustrianLawLean.KFG.Schulfahrten
