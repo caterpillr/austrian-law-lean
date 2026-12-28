@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das ZTG 2019 gilt seit 1. Juli 2019 (§ 115 Abs 1). § 91 Abs 3 und § 117 Abs 13 lauten in den RIS-Fassungen vom 1. Juli 2019, vom
-27. Juli 2021 und in der geltenden gleich. Die datierten Funktionen (`…Am`) geben für Tage davor `none`.
+27. Juli 2021 und in der geltenden gleich. Die datierten Funktionen (`…Am`) geben für Tage davor `none`; `anteilAm` auch, solange die neuen Kammerorgane nicht konstituiert sind (§ 117 Abs 9).
 
 ## Rechtsprechung
 
@@ -76,11 +76,13 @@ def anteil (kostenCent eigenes summe : Nat) : Rat := (kostenCent * eigenes : Nat
 /-- Beispiel: 100 000 € bei Gewichten 150 und 50 (Summe 200) ergeben 75 000 €. -/
 theorem anteil_beispiel : anteil 10000000 (gewicht 70 10) (gewicht 70 10 + gewicht 20 10) = 7500000 := by decide +kernel
 
-/-- `anteil` für eine am `stichtag` vorgeschriebene Umlage. -/
-def anteilAm (stichtag : Datum) (kostenCent eigenes summe : Nat) : Option Rat :=
-  if giltAm stichtag then some (anteil kostenCent eigenes summe) else none
+/-- `anteil` für eine am `stichtag` vorgeschriebene Umlage. Bis zur Konstituierung der neuen Organe (`konstituiert = false`) handeln
+    die Kammern nach dem ZTKG (§ 117 Abs 9): `none`. Den Tag der Konstituierung nennt das Gesetz nicht. -/
+def anteilAm (stichtag : Datum) (konstituiert : Bool) (kostenCent eigenes summe : Nat) : Option Rat :=
+  if giltAm stichtag && konstituiert then some (anteil kostenCent eigenes summe) else none
 
-example : anteilAm ⟨2019, 6, 30⟩ 100 1 2 = none ∧ anteilAm ⟨2019, 7, 1⟩ 100 1 2 = some 50 := by decide +kernel
+example : anteilAm ⟨2019, 6, 30⟩ true 100 1 2 = none ∧ anteilAm ⟨2019, 7, 1⟩ false 100 1 2 = none ∧
+    anteilAm ⟨2019, 7, 1⟩ true 100 1 2 = some 50 := by decide +kernel
 
 /-! ## Pensionssicherungsbeitrag (§ 117 Abs 13) -/
 

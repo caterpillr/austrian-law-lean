@@ -279,12 +279,25 @@ theorem ausfertigung_grenzen :
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 23⟩ = .ja ∧
     ausfertigungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 24⟩ = .nein := by decide +kernel
 
-/-- Die drei Verfahrensfristen ab dem 1. Juli 2019 (fristauslösender Tag); davor `none` (§ 117 Abs 12). -/
-def verfahrensfristAm (ausloeser : Datum) (ergebnis : Wertung) : Option Wertung :=
-  if giltAm ausloeser then some ergebnis else none
+/-- § 97 Abs 2 in einem am `einleitung` eingeleiteten Verfahren; vor dem 1. Juli 2019 eingeleitet: `none` (§ 117 Abs 12). -/
+def ablehnungRechtzeitigAm (einleitung zustellung tag : Datum) : Option Wertung :=
+  if giltAm einleitung then some (ablehnungRechtzeitig zustellung tag) else none
 
-example : verfahrensfristAm ⟨2019, 6, 30⟩ (ablehnungRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩) = none ∧
-    verfahrensfristAm ⟨2019, 7, 1⟩ (ablehnungRechtzeitig ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩) = some .ja := by decide +kernel
+/-- § 105 Abs 1, ebenso nach dem Tag der Einleitung. -/
+def ladungRechtzeitigAm (einleitung ladung termin : Datum) : Option Bool :=
+  if giltAm einleitung then some (ladungRechtzeitig ladung termin) else none
+
+/-- § 108 Abs 2, ebenso nach dem Tag der Einleitung. -/
+def ausfertigungRechtzeitigAm (einleitung verkuendung zustellung : Datum) : Option Wertung :=
+  if giltAm einleitung then some (ausfertigungRechtzeitig verkuendung zustellung) else none
+
+/-- Ein am 30. Juni 2019 eingeleitetes Verfahren beurteilt das Modell auch für spätere Schritte nicht. -/
+example : ablehnungRechtzeitigAm ⟨2019, 6, 30⟩ ⟨2019, 8, 5⟩ ⟨2019, 8, 6⟩ = none ∧
+    ablehnungRechtzeitigAm ⟨2019, 7, 1⟩ ⟨2019, 8, 5⟩ ⟨2019, 8, 6⟩ = some .ja ∧
+    ladungRechtzeitigAm ⟨2019, 6, 30⟩ ⟨2019, 8, 1⟩ ⟨2019, 9, 1⟩ = none ∧
+    ladungRechtzeitigAm ⟨2019, 7, 1⟩ ⟨2019, 8, 1⟩ ⟨2019, 9, 1⟩ = some true ∧
+    ausfertigungRechtzeitigAm ⟨2019, 6, 30⟩ ⟨2019, 8, 5⟩ ⟨2019, 8, 6⟩ = none ∧
+    ausfertigungRechtzeitigAm ⟨2019, 7, 1⟩ ⟨2019, 8, 5⟩ ⟨2019, 8, 6⟩ = some .ja := by decide +kernel
 
 /-! ## Kosten (§ 110) -/
 
