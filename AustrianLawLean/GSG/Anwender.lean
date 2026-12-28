@@ -95,7 +95,8 @@ def fehlendeAngaben (anwendung : Datum) (d : Dokumentation) : Option (List Nat) 
     (if d.produkt then [] else [4]) ++ (if d.empfaenger then [] else [5]) ++ (if d.datum then [] else [6]) ++
     (if d.codeVorhanden && !d.code then [7] else []))
 
-/-- § 32 Abs 1: mindestens dreißig Jahre ab der Verwendung aufzubewahren. `none` vor dem 29. April 2017. -/
+/-- § 32 Abs 1: mindestens dreißig Jahre aufzubewahren, hier gezählt ab der Verwendung (Lesart: den Beginn nennt der Text nicht).
+`none` vor dem 29. April 2017. -/
 def aufzubewahren (anwendung stichtag : Datum) : Option Bool :=
   if Datum.lt anwendung einfuhrRegelAb then none else some (Datum.le stichtag (anwendung.plusJahre 30))
 

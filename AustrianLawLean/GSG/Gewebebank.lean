@@ -145,7 +145,7 @@ def qualifiziert (a : Ausbildung) (t : Taetigkeit) : Bool :=
   (a.studiumEwrOderSchweiz || a.alsGleichwertigAnerkannt) && zweiJahreNachAbschluss a.abschluss t && t.praktischeErfahrung
 
 /-- § 9 Abs 1: eine Gewebebank muss ununterbrochen eine verantwortliche Person haben. `besetzt` sind die Zeiträume (erster und letzter
-Tag) mit einer qualifizierten Person; `ununterbrochen` prüft den Zeitraum von `von` bis `bis`. Die Liste muss nach dem Beginn geordnet
+Tag) mit einer qualifizierten Person; `lueckenlos` prüft den Zeitraum von `von` bis `bis`. Die Liste muss nach dem Beginn geordnet
 sein. -/
 def lueckenlos (von bis : Datum) : List (Datum × Datum) → Bool
   | [] => Datum.lt bis von
@@ -215,7 +215,7 @@ inductive Richtung where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 1 (seit 29. April 2017, BGBl. I Nr. 105/2016) und § 31 Abs 2 Z 2: ob die Ein- oder Ausfuhr aus oder nach einem
-Drittstaat zulässig ist. Die weiteren Bedingungen der Abs 2 (gleichwertige Standards, Unterlagen, Rückverfolgbarkeit) sind damit
+Drittstaat zulässig ist. Die weiteren Bedingungen des Abs 2 (gleichwertige Standards, Unterlagen, Rückverfolgbarkeit) sind damit
 nicht geprüft. Nach dem Wortlaut des § 31 Abs 2 Z 2 wird der Anwender nur beim direkten
 Einführen oder Entgegennehmen genannt, die Entnahmeeinrichtung nur beim Ausführen. -/
 def einUndAusfuhrZulaessig (stichtag : Datum) (e : Einfuehrer) (r : Richtung) (direktverwendbar : Bool) : Option Bool :=

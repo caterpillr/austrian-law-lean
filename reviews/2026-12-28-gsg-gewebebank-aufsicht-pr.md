@@ -83,3 +83,7 @@ Fund 10.
 | 8 | Im Modulkopf vermerkt, dass die Entscheidungen nur als Treffer gesehen sind. |
 | 9 | Hinweis in `GSG/Einrichtung.lean` berichtigt. |
 | 10 | §§ 25 und 25a unter „Nicht modelliert“. |
+
+Nachtrag aus der Schlussprüfung vor dem Pull Request: `Aufsicht.altbetriebUntersagung` bejahte die Untersagung bei einem verspäteten
+Antrag auch für Tage, an denen die Sechsmonatsfrist des § 37 Abs 1 noch lief. Jetzt zählt der Stichtag mit (Beispiel in
+`altbank_weiter`). Der Beginn der dreißig Jahre nach § 32 Abs 1 ist als Lesart gekennzeichnet.

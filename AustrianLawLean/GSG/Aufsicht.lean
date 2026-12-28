@@ -216,11 +216,12 @@ def altbankWeiterbetrieb (antragAm : Option Datum) (entschieden : Bool) (schutzG
       else if !entschieden && Datum.le a altbetriebFristEnde then schutzGewaehrleistet else .nein)
 
 /-- § 37 Abs 4: ob der Betrieb mit Bescheid zu untersagen ist: die Meldung oder der Antrag unterblieb in der Frist, oder
-Anordnungen nach Abs 3 wurden nicht befolgt. -/
+Anordnungen nach Abs 3 wurden nicht befolgt. Solange die Frist am `stichtag` noch läuft, ist nichts unterblieben, auch wenn der
+Antrag später verspätet einlangt. -/
 def altbetriebUntersagung (antragAm : Option Datum) (anordnungenBefolgt : Bool) (stichtag : Datum) : Bool :=
-  (match antragAm with
+  (Datum.lt altbetriebFristEnde stichtag && (match antragAm with
     | some a => Datum.lt altbetriebFristEnde a
-    | none => Datum.lt altbetriebFristEnde stichtag) || !anordnungenBefolgt
+    | none => true)) || !anordnungenBefolgt
 
 /-! ## Sätze -/
 
@@ -309,6 +310,7 @@ theorem altbank_weiter :
     altbetriebUntersagung none true ⟨2008, 9, 23⟩ = true ∧
     altbetriebUntersagung (some ⟨2008, 9, 22⟩) true ⟨2030, 1, 1⟩ = false ∧
     altbetriebUntersagung (some ⟨2008, 9, 23⟩) true ⟨2030, 1, 1⟩ = true ∧
+    altbetriebUntersagung (some ⟨2008, 9, 23⟩) true ⟨2008, 9, 22⟩ = false ∧
     altbetriebUntersagung (some ⟨2008, 9, 1⟩) false ⟨2030, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.GSG.Aufsicht
