@@ -45,7 +45,7 @@ open AustrianLawLean.TKBG.Versorgung AustrianLawLean.TKBG.Anmeldung in
 /-- **Frage:** Sie ziehen im Oktober 2027 in eine Tiroler Gemeinde und melden Ihr Kind sofort an. Muss die Gemeinde Ihnen noch
     für das laufende Jahr einen Platz vermitteln?
     **Antwort:** Nein, dieser Auftrag gilt nur für Kinder, die in der Anmeldezeit angemeldet wurden. Freie Plätze muss
-    der Erhalter aber vergeben (§ 22e Abs 4, nicht modelliert). -/
+    der Erhalter aber vergeben (§ 22e Abs 4). -/
 theorem frage_umzug :
     vermittlungsauftrag ⟨2023, 5, 5⟩ true ⟨2027, ⟨2027, 10, 1⟩, false, .anmeldung, false⟩ = some .nachAbs1Nicht := by
   decide +kernel
