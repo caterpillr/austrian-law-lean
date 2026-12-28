@@ -34,7 +34,7 @@ Notständen.“
 * § 37 Abs 4 bis 6 (Rechnung, Zweckbindung), § 38 (Berechnung, Tarifordnung; die Beträge stehen in Verordnungen).
 * § 39 Abs 3 außer der Frist (Einbringung bei der Gemeinde, bei überörtlichen Einsätzen bei der
   Bezirksverwaltungsbehörde; Entscheidung durch die Bezirksverwaltungsbehörde mit Bescheid).
-* §§ 35 und 36 (Kosten der Feuerwehren und Verbände), § 40 (Funktionsgebühren).
+* §§ 35 und 36 (Kosten der Feuerwehren und Verbände). § 40: `StmkFwG.Funktionen`.
 * Ob jemand „vorsätzlich“ oder „grob fahrlässig“ handelt, ob der Grund hinreicht und was ein Elementarereignis ist
   (Wertungen).
 

@@ -86,7 +86,92 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean",
+        "AustrianLawLean/BgldWFG/Uebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020305",
+      "hash": "sha256:625b725eb6f73c1b917d25f53117cdc670f302df3fddfd327feb332e83684cfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40020309",
+      "hash": "sha256:45767d1819fad43548b8cfcecde067e02331edfc66d18673ca82b38cc3996ccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Uebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020310",
+      "hash": "sha256:d8bec43f5c2a2a5da1d25be74757ffdda18ba00fa9a09a0126f5d5ebf360bf8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Uebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40020315",
+      "hash": "sha256:2b6e803ba313988097a52222c27f6fbe163439569ccd5fd4fef19b8be8f7b818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40020316",
+      "hash": "sha256:0e5ba43cfdc36d7de04e2af93432aa00d3c6dd434cc1291cc02b3126c5e5ac58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40020320",
+      "hash": "sha256:0e4feddac3670dca273422f9dd9ee9c1b8cc3b69b43621c10cfd0790af1c5843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Foerderungswerber.lean"
       ]
     }
   ]

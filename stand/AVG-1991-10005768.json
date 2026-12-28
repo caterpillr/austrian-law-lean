@@ -57,6 +57,7 @@
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
@@ -64,11 +65,11 @@
         "AustrianLawLean/Grundlagen/Fristende.lean",
         "AustrianLawLean/Grundlagen/FristendeWerktag.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/SPG/Sicherstellung.lean",
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VbgFLG/Verfahren.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/SPG/Sicherstellung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ],
       "historisch": [
         "NOR12063020",

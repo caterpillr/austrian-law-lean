@@ -42,8 +42,7 @@ Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu zwei Wochen, zu bestra
 * Die Höhe der Kosten (Tarifordnung, Verordnung des Gemeinderates) und die Berechnung nach § 80 Abs 1.
 * Die einzelnen Tatbestände des § 85 Abs 1 Z 1 bis 15: nur der Strafrahmen.
 * Vorschriften des VStG (Verjährung, Strafbemessung).
-* § 66 Abs 4 (Beschwerde an das Landesverwaltungsgericht gegen die Entscheidung über die Wahlanfechtung, binnen vier
-  Wochen).
+* Die Beschwerdefrist des § 66 Abs 4 steht in `NOeFwG.Funktionen`.
 
 ## Rechtsprechung
 
