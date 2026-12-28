@@ -951,6 +951,8 @@ import AustrianLawLean.BgldCampG.Verfahren
 import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFischG.Karte
 import AustrianLawLean.BgldFLG.Abfindung
+import AustrianLawLean.BgldFLG.Flurbereinigung
+import AustrianLawLean.BgldFLG.Plan
 import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
@@ -1970,6 +1972,7 @@ import AustrianLawLean.Flurverfassung.Abfindung
 import AustrianLawLean.Flurverfassung.Belastungen
 import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.Fristen
+import AustrianLawLean.Flurverfassung.Plan
 import AustrianLawLean.Flurverfassung.Umlage
 import AustrianLawLean.Flurverfassung.UVP
 import AustrianLawLean.Flurverfassung.Zustimmung
@@ -2116,6 +2119,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzBetrieb
 import AustrianLawLean.Fragen.CampingplatzBgld
 import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
@@ -2192,6 +2196,7 @@ import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurTeilungKtn
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
@@ -3844,6 +3849,8 @@ import AustrianLawLean.KtnFischG.Pacht
 import AustrianLawLean.KtnFischG.Reviere
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Agrargemeinschaft
+import AustrianLawLean.KtnFLG.Flurbereinigung
+import AustrianLawLean.KtnFLG.Plan
 import AustrianLawLean.KtnFLG.Regelung
 import AustrianLawLean.KtnFLG.Teilung
 import AustrianLawLean.KtnFLG.Verfahren
@@ -4626,9 +4633,13 @@ import AustrianLawLean.SbgBSFG.Umfang
 import AustrianLawLean.SbgBSFG.Verband
 import AustrianLawLean.SbgCampG.Ausserhalb
 import AustrianLawLean.SbgCampG.Begriff
+import AustrianLawLean.SbgCampG.Betrieb
+import AustrianLawLean.SbgCampG.Bewilligung
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgCampG.Strafen
+import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
+import AustrianLawLean.SbgCampG.Wohnmobil
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
@@ -5528,6 +5539,7 @@ import AustrianLawLean.TirBWG.Wanderung
 import AustrianLawLean.TirBWG.Zucht
 import AustrianLawLean.TirCampG.Ausserhalb
 import AustrianLawLean.TirCampG.Begriff
+import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
@@ -6039,7 +6051,9 @@ import AustrianLawLean.VbgBZG.Strafen
 import AustrianLawLean.VbgBZG.Zucht
 import AustrianLawLean.VbgCampG.Ausserhalb
 import AustrianLawLean.VbgCampG.Begriff
+import AustrianLawLean.VbgCampG.Betrieb
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgCampG.Errichtung
 import AustrianLawLean.VbgCampG.Strafen
 import AustrianLawLean.VbgCampG.Verfahren
 import AustrianLawLean.VbgFischG.Aufsicht

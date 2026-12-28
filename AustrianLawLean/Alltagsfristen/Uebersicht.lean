@@ -1,3 +1,6 @@
+import AustrianLawLean.SbgCampG.Uebergang
+import AustrianLawLean.SbgCampG.Verfahren
+import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.KOVG.Heilfuersorge
 import AustrianLawLean.KOVG.Ruhen
 import AustrianLawLean.MeldeG.Meldepflicht
@@ -301,6 +304,10 @@ inductive Zeile
   | dsgBeschwerde
   | gewoRuhen
   | gewoGeschaeftsfuehrer
+  | campVerzeichnisSbg
+  | campWohnmobilSbg
+  | campAltbestandSbg
+  | campMobilheimAnteilSbg
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -633,6 +640,9 @@ def dauer : Zeile → Dauer
   | .dsgBeschwerde => .jahre 1
   | .gewoRuhen => .wochen 3
   | .gewoGeschaeftsfuehrer => .monate 6
+  | .campVerzeichnisSbg => .monate 1
+  | .campWohnmobilSbg => .wochen 4
+  | .campAltbestandSbg | .campMobilheimAnteilSbg => .jahre 10
   | .ioEroeffnung => .tage 60
   | .ioZahlungsplan => .tage 14
   | .ioRekurs => .tage 14
@@ -722,6 +732,9 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 
 /-- Womit die Frist beginnt. -/
 inductive Beginn
+  | verlangenBehoerde
+  | vollstaendigeAnzeigeCamping
+  | novelle2022Camping
   | endeLeistungKasse
   | zustellung
   | zustellungOderVerkuendung
@@ -895,6 +908,9 @@ inductive Beginn
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
+  | .campVerzeichnisSbg => .verlangenBehoerde
+  | .campWohnmobilSbg => .vollstaendigeAnzeigeCamping
+  | .campAltbestandSbg | .campMobilheimAnteilSbg => .novelle2022Camping
   | .kovgKrankengeld => .endeLeistungKasse
   | .kovgRuhen => .wegfallRuhensgrund
   | .bescheidbeschwerde => .zustellungOderVerkuendung
@@ -1118,6 +1134,7 @@ inductive Frei
 def frei : Zeile → Frei
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
   | .kovgKrankengeld | .kovgRuhen => .offen
+  | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
   | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
@@ -1370,6 +1387,29 @@ theorem dauer_passt_kovg :
       some ⟨2026, 8, 12⟩ ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ ((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩) = some .ja ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ (((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩).plusTage 1) = some .nein := by
+  decide +kernel
+
+/-- Camping in Salzburg: ein Monat für das Mobilheim-Verzeichnis (§ 7c Abs 1a), vier Wochen Wartezeit nach der Anzeige eines
+Wohnmobil-Platzes (§ 12a Abs 6), zehn Jahre ab 1. Oktober 2022 für Altbestand und Mobilheim-Grenze (§ 16 Abs 7 und 8). -/
+theorem dauer_passt_camping_sbg :
+    SbgCampG.Uebergang.verzeichnisGenuegt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ((dauer .campVerzeichnisSbg).ab ⟨2026, 9, 1⟩) = some .ja ∧
+    SbgCampG.Uebergang.verzeichnisGenuegt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ (((dauer .campVerzeichnisSbg).ab ⟨2026, 9, 1⟩).plusTage 1) =
+      some .nein ∧
+    SbgCampG.Verfahren.betriebsbeginn ⟨2026, 9, 1⟩ ((dauer .campWohnmobilSbg).ab ⟨2026, 9, 1⟩) none none = some .nein ∧
+    SbgCampG.Verfahren.betriebsbeginn ⟨2026, 9, 1⟩ (((dauer .campWohnmobilSbg).ab ⟨2026, 9, 1⟩).plusTage 1) none none = some .ja ∧
+    SbgCampG.Uebergang.neueRegelnGelten (((dauer .campAltbestandSbg).ab ⟨2022, 10, 1⟩).plusTage 1) .wohnwagen true .ja .offen =
+      some .ja ∧
+    SbgCampG.Uebergang.neueRegelnGelten ((dauer .campAltbestandSbg).ab ⟨2022, 10, 1⟩) .wohnwagen true .ja .offen = some .offen ∧
+    SbgCampG.Uebergang.anteil (((dauer .campMobilheimAnteilSbg).ab ⟨2022, 10, 1⟩).plusTage 1) true 40 100 40 100 =
+      some .ueberschritten := by
+  decide +kernel
+
+/-- Vorarlberg, § 24 Abs 2: Über der Höchstzahl hängt der Weiterbetrieb alter Dauerstandplätze an der Anzeige bis 31. Dezember 2026
+(das Modell prüft die Anzeige nicht und gibt dann `none`); neue Plätze über der Grenze sind unzulässig. -/
+theorem campingplatz_dauerstandplaetze_vbg :
+    VbgCampG.Bewilligung.dauerAnteilOk ⟨2021, 1, 1⟩ true 50 100 none = some true ∧
+    VbgCampG.Bewilligung.dauerAnteilOk ⟨2026, 12, 31⟩ true 60 100 none = none ∧
+    VbgCampG.Bewilligung.dauerAnteilOk ⟨2026, 12, 31⟩ false 60 100 none = some false := by
   decide +kernel
 
 /-- Wohnen: ein Monat Kündigungsfrist (monatlicher Zins), drei Jahre zur Überprüfung. -/

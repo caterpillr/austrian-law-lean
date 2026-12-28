@@ -38,7 +38,7 @@ Abgefragt am 25. Dezember 2026 im RIS (LVwG, Suchworte ‚Campinggesetz‘; LVwG
 
 ## Nicht modelliert
 
-Die Unterlagen nach § 4 Abs 2, 3 und 11, die elektronische Einbringung (§ 4a; nach einer Zurückweisung gemäß § 4a Abs 3 ist die Ausführung `offen`, weil § 4 Abs 5 sie nicht nennt), die Hinterlegung (§ 4 Abs 6), die Herstellung des früheren Zustandes außerhalb der genannten Fälle, § 4 Abs 9 zweiter Satz (Wiederherstellung nach Untersagung eines vorzeitig begonnenen Vorhabens) und Abs 10, die Befugnisse der §§ 7 und 8, die Aufhebung der Untersagung (§ 9 Abs 2), § 11 (dingliche Wirkung) und § 17 Abs 1 und 2.
+Die Unterlagen nach § 4 Abs 2, 3 und 11, die elektronische Einbringung (§ 4a; nach einer Zurückweisung gemäß § 4a Abs 3 ist die Ausführung `offen`, weil § 4 Abs 5 sie nicht nennt), die Hinterlegung (§ 4 Abs 6), die Herstellung des früheren Zustandes außerhalb der genannten Fälle, § 4 Abs 9 zweiter Satz (Wiederherstellung nach Untersagung eines vorzeitig begonnenen Vorhabens) und Abs 10, die Aufhebung der Untersagung (§ 9 Abs 2) und § 17 Abs 1 und 2; § 7 Abs 1, 2 und 4 sowie §§ 8 und 11 stehen (zum Teil) in `TirCampG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
