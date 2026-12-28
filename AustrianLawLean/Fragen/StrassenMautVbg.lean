@@ -38,7 +38,7 @@ theorem frage_vbg_genossenschaft_mehrheit :
 /-- **Frage:** Über Ihr Grundstück in Vorarlberg gehen seit März 2006 alle, die zum See wollen. Sie haben nur den Nachbarn geschrieben,
 dass Sie das nicht dulden. Ist der Weg nach 20 Jahren eine öffentliche Privatstraße?
 **Antwort:** Ja, wenn ein Verkehrsbedürfnis der Allgemeinheit besteht. Schreiben an bestimmte Personen sind nach dem VwGH nicht
-unmissverständlich; eine dauerhafte Absperrung oder Aufschrift vor März 2026 hätte die Widmung verhindert (§ 30 Abs 1
+unmissverständlich; eine dauerhafte Absperrung oder Aufschrift vor Ablauf der 20 Jahre hätte die Widmung verhindert (§ 30 Abs 1
 Straßengesetz). -/
 theorem frage_vbg_weg_zwanzig_jahre :
     AustrianLawLean.VbgStrG.Widmung.stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja
