@@ -65,7 +65,7 @@ zum privaten Rechtsträger hinzugekommen, die Fristen gleich); §§ 63, 65, 66, 
 * § 64 (Parteien), § 65 Abs 2 lit a und b (Höhe), Abs 4 (Stichtag), § 66 Abs 1 und 2 (Verkehrswert).
 * § 67, § 68 (Verfahren, Verhandlung, Kennzeichnung), § 69 Abs 1, 3, 5, § 70 Abs 1, 2 (Inhalt des Bescheides).
 * § 71 Abs 8 und 9 (Verwaltungsvollstreckung, abweichende Verträge).
-* § 75a (Beschwerden ohne aufschiebende Wirkung, Zuerkennung auf Antrag).
+* § 75a steht in `TirStrG.Bausperre`.
 * § 73 und § 74 stehen in `AustrianLawLean.TirStrG.Enteignung`.
 -/
 

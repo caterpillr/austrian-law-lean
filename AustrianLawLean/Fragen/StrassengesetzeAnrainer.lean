@@ -1,0 +1,108 @@
+import AustrianLawLean.TirStrG.Bausperre
+import AustrianLawLean.TirStrG.Enteignung
+import AustrianLawLean.SbgStrG.Einmuendungen
+import AustrianLawLean.NOeStrG.Wiederherstellung
+import AustrianLawLean.OoeStrG.Bauwerksverfahren
+
+/-!
+# Fragen: Bausperre, Rückübereignung, Zufahrten und Anrainerpflichten an Straßen in Tirol, Salzburg, NÖ und OÖ
+
+Beispielfragen an die Module `TirStrG.Bausperre`, `TirStrG.Enteignung`, `SbgStrG.Einmuendungen`, `NOeStrG.Wiederherstellung` und
+`OoeStrG.Bauwerksverfahren`. Die Antworten gelten im Modell (siehe Dateiköpfe); Tatsachen und Wertungen gibt der Aufrufer an.
+Stand: Landesgesetze laut RIS am 28. Dezember 2026. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.StrassengesetzeAnrainer
+
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-! ## Tirol -/
+
+open AustrianLawLean.TirStrG.Bausperre in
+/-- **Frage:** Mein Grundstück in Tirol liegt in einer Bausperre für eine neue Landesstraße. Darf ich trotzdem anbauen, wenn der Zubau aus
+    Gesundheitsgründen nötig ist, obwohl er den Straßenbau erheblich erschwert?
+    **Antwort:** Ja. Die Behörde hat auf Ihren Antrag die Ausnahme zu bewilligen: Der Schutz des Lebens oder der Gesundheit genügt für
+    sich (§ 60 Abs 4 lit b). Angenommen ist, dass das Erfordernis feststeht und die Ausführung nicht schon vor der Sperre begonnen
+    wurde. -/
+theorem frage_tir_zubau_gesundheit :
+    zulassung { art := .zubau, vorherBegonnen := false, erschwert := ja, schutzErforderlich := ja } = .ausnahmeZuBewilligen := by
+  decide
+
+open AustrianLawLean.TirStrG.Bausperre in
+/-- **Frage:** Eine Tiroler Bausperre wurde am 3. März 2025 wirksam, eine Straßenbaubewilligung gibt es noch nicht. Gilt sie am 4. März
+    2030 noch?
+    **Antwort:** Nein. Die Verordnung tritt spätestens nach fünf Jahren außer Kraft (§ 60 Abs 7). Am 3. März 2030 selbst antwortet das
+    Modell `offen`. Trassen der Anlage 3 sind ausgenommen: Dort besteht die Sperre kraft Gesetzes. -/
+theorem frage_tir_sperre_fuenf_jahre :
+    verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 4⟩ = nein ∧ verordnungGilt ⟨2025, 3, 3⟩ none ⟨2030, 3, 3⟩ = offen := by
+  decide
+
+open AustrianLawLean.TirStrG.Enteignung in
+/-- **Frage:** Mein enteignetes Grundstück bekomme ich zurück. Leben die Rechte, die durch die Enteignung erloschen sind (etwa ein
+    Fruchtgenuss eines Dritten), wieder auf?
+    **Antwort:** Nein, bei der Rückübereignung des Eigentums (§ 73 Abs 1 lit a) leben die nach § 71 Abs 4 erloschenen Rechte nicht wieder
+    auf (§ 73 Abs 2). Angenommen ist ein Ausspruch ab dem 1. Juni 2015. -/
+theorem frage_tir_rechte_leben_nicht_auf :
+    erloscheneRechteLebenAuf ⟨2020, 1, 1⟩ .eigentum = some false := by
+  decide
+
+/-! ## Salzburg -/
+
+open AustrianLawLean.SbgStrG.Einmuendungen in
+/-- **Frage:** Ich will meine Zufahrt in eine Salzburger Landesstraße künftig für Lastwagen eines Betriebs nutzen, baulich ändert sich
+    nichts. Brauche ich eine Zustimmung?
+    **Antwort:** Ja, auch die Änderung der Art der Benutzung braucht die Zustimmung der Landesstraßenverwaltung (§ 26 Abs 1). Angenommen
+    ist, dass dieser Wechsel eine Änderung der Art der Benutzung ist. -/
+theorem frage_sbg_zufahrt_nutzung :
+    brauchtZustimmung ⟨2026, 12, 1⟩ .landesstrasse .benutzungsartAendern = some .landesstrassenverwaltung := by
+  decide
+
+open AustrianLawLean.SbgStrG.Einmuendungen in
+/-- **Frage:** Gilt das auch für eine Zufahrt in eine Salzburger Gemeindestraße?
+    **Antwort:** Nein, nicht nach § 26, solange die Landesregierung die Straße nicht durch Verordnung nach § 42 erfasst hat; dann
+    wäre die Zustimmung der zuständigen Straßenverwaltung nötig. Andere Vorschriften (etwa zu Gemeindestraßen) bleiben unberührt. -/
+theorem frage_sbg_gemeindestrasse :
+    brauchtZustimmung ⟨2026, 12, 1⟩ (.andere false) .anlegen = none
+      ∧ brauchtZustimmung ⟨2026, 12, 1⟩ (.andere true) .anlegen = some .zustaendigeStrassenverwaltung := by
+  decide
+
+/-! ## Niederösterreich -/
+
+open AustrianLawLean.NOeStrG.Wiederherstellung in
+/-- **Frage:** Darf der Straßenerhalter in Niederösterreich das enteignete Grundstück verkaufen, solange ich noch Rückübereignung
+    verlangen kann?
+    **Antwort:** Nein, die Veräußerung ist unzulässig und nichtig, solange der Anspruch nicht erloschen ist und ich nicht verzichtet
+    habe (§ 11a Abs 5). -/
+theorem frage_noe_verkauf :
+    veraeusserung ⟨2026, 12, 1⟩ nein false = some .nichtig := by
+  decide
+
+open AustrianLawLean.NOeStrG.Wiederherstellung in
+/-- **Frage:** Kann ich ein Wegerecht über den Straßengrund einer Landesstraße durch jahrzehntelange Nutzung ersitzen?
+    **Antwort:** Nein. Die Ersitzung von Rechten an Straßengrund ist ausgeschlossen (§ 13b Abs 5). Das Modell beurteilt Tage ab dem 1.
+    Jänner 2026; wie es vorher war, sagt es nicht. -/
+theorem frage_noe_ersitzung :
+    ersitzungAusgeschlossen ⟨2026, 12, 1⟩ .strassengrund = some true := by
+  decide
+
+/-! ## Oberösterreich -/
+
+open AustrianLawLean.OoeStrG.Bauwerksverfahren in
+/-- **Frage:** Mein alter, rechtmäßig errichteter Zaun an einer Straße in Oberösterreich war kaputt, ich habe ihn auf dem alten Sockel
+    völlig neu gebaut. Schützt mich der alte Bestand noch?
+    **Antwort:** Nein. Eine solche Neuherstellung ist eine Neuerrichtung (VwGH 2006/05/0060). Fehlt die heute nötige Zustimmung, hat die
+    Behörde auf Antrag der Straßenverwaltung die Beseitigung aufzutragen (§ 18 Abs 2). Angenommen ist, dass die Zustimmung fehlt. -/
+theorem frage_ooe_zaun_neu :
+    beseitigungAufzutragen ⟨2026, 12, 1⟩ ja ja ja true = some ja := by
+  decide
+
+open AustrianLawLean.OoeStrG.Bauwerksverfahren in
+/-- **Frage:** Ich habe in Oberösterreich schriftlich um Zustimmung für einen Zaun neben der Straße angesucht und seit über sechs
+    Wochen keine Antwort. Ist jetzt die Behörde zuständig?
+    **Antwort:** Ja. Hat die Straßenverwaltung nicht binnen sechs Wochen zugestimmt, entscheidet die Behörde mit Bescheid (§ 18 Abs 1).
+    Beispiel: Antrag am 2. März 2026, Stand am 14. April 2026. -/
+theorem frage_ooe_sechs_wochen :
+    behoerdeEntscheidet ⟨2026, 3, 2⟩ none none ⟨2026, 4, 14⟩ = some ja := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.StrassengesetzeAnrainer
