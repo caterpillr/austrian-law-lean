@@ -61,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+        "AustrianLawLean/VbgBergfG/Befugnis.lean",
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
       ]
     },
     {
@@ -75,7 +76,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+        "AustrianLawLean/VbgBergfG/Befugnis.lean",
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
       ]
     },
     {
@@ -103,6 +105,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/VbgBergfG/Anerkennung.lean",
         "AustrianLawLean/VbgBergfG/Befugnis.lean"
       ]
     },
@@ -117,7 +120,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+        "AustrianLawLean/VbgBergfG/Befugnis.lean",
+        "AustrianLawLean/VbgBergfG/Strafen.lean"
       ]
     },
     {
@@ -188,6 +192,7 @@
       "hash_stand": "2026-12-26",
       "land": "Vorarlberg",
       "dateien": [
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean",
         "AustrianLawLean/VbgBergfG/Schulen.lean"
       ]
     },
@@ -202,8 +207,9 @@
       "hash_stand": "2026-12-26",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean",
-        "AustrianLawLean/VbgBergfG/Schulen.lean"
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean",
+        "AustrianLawLean/VbgBergfG/Schulen.lean",
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean"
       ],
       "historisch": [
         "LVB40006146"
@@ -220,6 +226,7 @@
       "hash_stand": "2026-12-26",
       "land": "Vorarlberg",
       "dateien": [
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean",
         "AustrianLawLean/VbgBergfG/Schulen.lean"
       ]
     },
@@ -234,10 +241,316 @@
       "hash_stand": "2026-12-26",
       "land": "Vorarlberg",
       "dateien": [
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean",
         "AustrianLawLean/VbgBergfG/Schulen.lean"
       ],
       "historisch": [
         "LVB40011852"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40039719",
+      "hash": "sha256:9c221fbfd6e97c05592983566cd8cf8a330647f6dc621292292286659052aaaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40011822",
+      "hash": "sha256:005a239c37cebefb786a30bebaac0b920a2b084dbe8a03af4dcec9169d1acce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40011825",
+      "hash": "sha256:7d2bb15f2d0cf67cdb863fbd4d0ea8c1f7b22e39587d1170d6ebbf37fdcec952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40011867",
+      "hash": "sha256:c28ba9715dcc881b94d503bd436ec39d5023619993fcb7657dc3fb38e9efbc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40011868",
+      "hash": "sha256:e09518157d9b9b6e49f5af98390047d239c5606707fbe455f54fcd10e3cf5e6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40011826",
+      "hash": "sha256:6e4d13e86be082ea849a490a679efd17f0193264d31d2a85e2f43babd3724fcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40011827",
+      "hash": "sha256:fa3d7d94e1e357cf04d91641a612d094b875834382515a834535f75586b18413",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40011828",
+      "hash": "sha256:c2bc0cfff0224cdcf951f7c69e82150d11b6a2e8bb1f0f8a47bd049f85352c0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40011833",
+      "hash": "sha256:23425fde81aeb694b6faeac8d266eddbdb1b50f8f45b5097c355542c7231cf8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40011843",
+      "hash": "sha256:b5ddd37da284cfc15412b058a44555e5bd9b5112b5c6cc7cf908b49965dea202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40011844",
+      "hash": "sha256:b49fda6018af95cdc495993c74f6987afbcf90a55060b4d02a98e1b26f1a769d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LVB40039728",
+      "hash": "sha256:e81ec3902990bcd04d56ff01815841b00f20c92192790c004b0c7b0d97a17f9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LVB40011850",
+      "hash": "sha256:83085c691682e9425c2a46acc1b24307eca61746f47bec5d25042e9f5f7685aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/SchulBetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40039731",
+      "hash": "sha256:ebec59ce7a186cdc1e9c22f99aa0fdbbe6a78c156eb48801002d2003e978b4a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40039733",
+      "hash": "sha256:0fdc95260cb46d9c442c7bd5cf4a28d8bec90f26edebd27b347eccdb18988920",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40039734",
+      "hash": "sha256:844599f8bc5b0474e84c6d4aa257a93f873135ddb9c41c30a3e30c717a177bfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LVB40011857",
+      "hash": "sha256:f444e5bc40f1bfd92f4fcb98b92dce2839a2c5287a1cdaa9b0126d43bfc8c7bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40011858",
+      "hash": "sha256:1be84aa9df0af1a791b74a84bf550e5f366e312d53bb4a37020c4bbe80f48b4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LVB40011859",
+      "hash": "sha256:6a53f7dda3719aa7c60b3b85242c015eee4ce46a7bd39efb3f6cddfc30029c5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LVB40039736",
+      "hash": "sha256:b6366e106c70aa1307096d2dc33c704f327d611c742cb03b693e270650eb8638",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LVB40011863",
+      "hash": "sha256:f5e8ad438d142880d6d1b94bde528dcbed5e26c7a48434e0378680d3a43c1f4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vbg. BergfG §13",
+      "land": "Vorarlberg",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean"
       ]
     }
   ]

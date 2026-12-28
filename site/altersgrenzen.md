@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (27)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (46)](#15-bis-17-jahre) · [18 (41)](#18-jahre) · [19 bis 28 (30)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (27)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (47)](#15-bis-17-jahre) · [18 (42)](#18-jahre) · [19 bis 28 (30)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -127,6 +127,7 @@ Mit 14 sind Sie mündig minderjährig: Vieles entscheiden Sie nun selbst, und Si
 | 17 | Freizeit | Privatpilotenschein (PPL oder LAPL) und Ultraleichtschein. | am Geburtstag | [Pilotenverordnung (EU)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1178-20260430) und [§ 3 ZLPV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40180637/NOR40180637.html) · [Modell](AustrianLawLean/ZLPV/Mindestalter.lean) |
 | 17 | Arbeit | Freiwilliges Sozialjahr frühestens ab 17 und nur ohne einschlägige Berufsausbildung, einmal im Leben. Jünger geht es bei besonderer Eignung. | am Geburtstag | [§ 7 Freiwilligengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254763/NOR40254763.html) · [Modell](AustrianLawLean/FreiwG/Sozialjahr.lean) |
 | 17 | Arbeit | Als Assistenzkraft in der Tiroler Kinderbetreuung dürfen Sie ab 17 arbeiten, wenn Sie in einschlägiger Ausbildung sind oder sie abgeschlossen haben (sonst ab 18). | am Geburtstag | [§ 29 Tiroler Kinderbildungs- und Kinderbetreuungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051532/LTI40051532.html) · [Modell](AustrianLawLean/TKBG/Personal.lean) |
+| 17 | Arbeit | In Vorarlberg als Bergführeranwärter, Canyoning-Führeranwärter oder Sportkletterlehreranwärter anerkannt werden (weitere Voraussetzungen gelten). | am Geburtstag | [§ 20 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039723/LVB40039723.html) · [Modell](AustrianLawLean/VbgBergfG/Befugnis.lean) |
 
 ## 18 Jahre
 
@@ -153,6 +154,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Arbeit | Sie können selbst ein Gewerbe anmelden (voll geschäftsfähig). | am Geburtstag | [§ 8 Gewerbeordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html) · [Modell](AustrianLawLean/GewO/Voraussetzungen8.lean) |
 | 18 | Arbeit | Frühestens Ernennung zur Beamtin oder zum Beamten im Bundesdienst. | am Geburtstag | [§ 4 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185488/NOR40185488.html) · [Modell](AustrianLawLean/BDG/Ernennung.lean) |
 | 18 | Arbeit | Als Wanderführerin oder Wanderführer in Vorarlberg Bergwanderungen führen (außerdem Ausbildung und Anzeige beim Bergführerverband). | am Geburtstag | [§ 23 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) |
+| 18 | Arbeit | Konzession als Bergführer, Canyoning-Führer oder Sportkletterlehrer in Vorarlberg (weitere Voraussetzungen gelten). | am Geburtstag | [§ 4 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039721/LVB40039721.html) · [Modell](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) |
 | 18 | Arbeit | Assistenzkraft in einer Kinderbetreuung in Vorarlberg sein; jünger nur mit abgeschlossener berufsspezifischer Ausbildung. | am Geburtstag | [§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40043017/LVB40043017.html) · [Modell](AustrianLawLean/VbgKBBG/Personal.lean) |
 | 18 | Arbeit | In Salzburg zum Ausbildungslehrgang für Berg- und Schiführer oder Canyoningführer zugelassen werden (außerdem Eignungsprüfung). | am Geburtstag | [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015805/LSB40015805.html) und [§ 10 Salzburger Bergsportführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015806/LSB40015806.html) · [Modell](AustrianLawLean/SbgBSFG/Ausbildung.lean) |
 | 18 | Gesundheit und Körper | Sie dürfen als lebende Person ein Organ spenden. | am Geburtstag | [§ 8 Organtransplantationsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144657/NOR40144657.html) · [Modell](AustrianLawLean/OTPG/Lebendspende.lean) |

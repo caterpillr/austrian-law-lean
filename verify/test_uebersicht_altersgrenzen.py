@@ -122,6 +122,7 @@ SOLL = [
     ("privatpilot", "Pilotenverordnung (EU) + § 3 ZLPV", "02011R1178-20260430 NOR40180637", "ZLPV/Mindestalter", "71c2476c93"),
     ("sozialjahr", "§ 7 Freiwilligengesetz", "NOR40254763", "FreiwG/Sozialjahr", "3ece6ec7a0"),
     ("kinderbetreuungTirol", "§ 29 Tiroler Kinderbildungs- und Kinderbetreuungsgesetz", "LTI40051532", "TKBG/Personal", "4e162f067c"),
+    ("anwaerterVbg", "§ 20 Vorarlberger Bergführergesetz", "LVB40039723", "VbgBergfG/Befugnis", "0001992d2f"),
     ("volljaehrig", "§ 21 ABGB", "NOR40192976", "ABGB/Geschaeftsfaehigkeit", "5d7ca8d7af"),
     ("lehrvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "a171c30b2f"),
     ("eigenhaendigTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "ae844ab10b"),
@@ -141,6 +142,7 @@ SOLL = [
     ("gewerbe", "§ 8 Gewerbeordnung", "NOR40032551", "GewO/Voraussetzungen8", "fed8f2471e"),
     ("beamte", "§ 4 Beamten-Dienstrechtsgesetz", "NOR40185488", "BDG/Ernennung", "e37df412bf"),
     ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
+    ("konzessionBergfuehrerVbg", "§ 4 Vorarlberger Bergführergesetz", "LVB40039721", "VbgBergfG/Bergfuehrer", "ead0c6f8cf"),
     ("assistenzKinderbetreuungVbg", "§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz", "LVB40043017", "VbgKBBG/Personal", "2ed064e9e2"),
     ("bergsportfuehrerSbg", "§ 9 + § 10 Salzburger Bergsportführergesetz", "LSB40015805 LSB40015806", "SbgBSFG/Ausbildung", "ff075a54bd"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
@@ -221,7 +223,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "e1e5451ce64a0d19"
+REST = "787e5183d17dd7fe"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

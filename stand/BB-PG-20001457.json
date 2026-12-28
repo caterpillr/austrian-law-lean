@@ -45,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/BBPG/Hinterbliebene.lean",
         "AustrianLawLean/BBPG/Ruhegenuss.lean"
       ],
       "notiz": "Abs 2 modelliert; Abs 1 nicht"
@@ -104,9 +105,214 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+        "AustrianLawLean/BBPG/Ruhegenuss.lean",
+        "AustrianLawLean/BBPG/Waisen.lean",
+        "AustrianLawLean/BBPG/Witwen.lean"
       ],
       "notiz": "Abs 1 und 2 modelliert; Abs 3 bis 6 nicht"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40229510",
+      "hash": "sha256:baee2c9cf8ab84e6497b7cfa28a60e632d19f16a9a5ddc94250a5d4ef423c371",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40020574",
+      "hash": "sha256:bb47d4eebc53e911acf71bdde4ebc48a7a713165e4c20b19adbd2faad35428dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40229512",
+      "hash": "sha256:ab7906d2ef36fdccd0ccfe76484d7b54ea31cd28aba4d7cbffec7126a56bdb62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ],
+      "historisch": [
+        "NOR40080721",
+        "NOR40172013"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40104575",
+      "hash": "sha256:34d2829d364700b8e84c14a85926fad341ae2c60499c34857c27ea8b561c58eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40137733",
+      "hash": "sha256:7878ad58b002eb4a0163b03b79c173ef15c863fbfce93f30eebbb5a3a0dca97b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40058615",
+      "hash": "sha256:9223ecdd7ecd8f89dd08d7b96f1245486e3b5f322bcf12f638ff4db81da6f846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40031431",
+      "hash": "sha256:c28726d74a6e7190a4e9dda3a6a8d8038164849df6d8cdad0d042d77ceef9ea8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40229513",
+      "hash": "sha256:84127f14b30125e60c911602d1f2028d6d6290070ef3037b4c91176478a78f65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40235236",
+      "hash": "sha256:fe101ab8bba50dd3dca41daa7d6055119e0eae319fc672d88e70f47f8f328a10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Waisen.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40229515",
+      "hash": "sha256:c1348bdf71d8aeb915a7fecdbec96c625af6ddceb0f6bf7763c71194f1f137f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Waisen.lean"
+      ],
+      "historisch": [
+        "NOR40020688"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40160121",
+      "hash": "sha256:5ade700def17bb914465c50ceb08451105d88059bd8b23b72f398d8e5be2febc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40020589",
+      "hash": "sha256:db796d4daa22ce169caba1b0faff7e2c7e917b8c294a2f98fcdf144b453f3066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40020590",
+      "hash": "sha256:8698dd2d9af58b0e88c9b412c1322a359095234a4fefdbe973d634c51b9db3e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40031436",
+      "hash": "sha256:49d35aeebcbc25855d6f76190209c4c650dfdfbeac4845e2887c218a1950cfbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40058627",
+      "hash": "sha256:f6261f9eb39a2d1e03c9a5d1dc6f11b867c9686a850bd30b03cfcaf8e9bcbe44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BBPG/Witwen.lean",
+        "AustrianLawLean/BBPG/Waisen.lean"
+      ]
     }
   ]
 }

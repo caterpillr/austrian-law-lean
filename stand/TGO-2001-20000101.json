@@ -294,6 +294,255 @@
       "historisch": [
         "LTI40016990"
       ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LTI40042528",
+      "hash": "sha256:128f470d98856f42e465147bba4c8049d3b63bdc4be00241642c02f9548b8f9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LTI40042532",
+      "hash": "sha256:04116de21f8a9d82cf08fc0fd25da0119e204de4b87b7dddc222930de7f1945b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LTI40056181",
+      "hash": "sha256:e1f823cdb74f9fe7ccb00d2423fc394e7724e4e557e02db2e5f3951b69a93e8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LTI40049781"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LTI40046612",
+      "hash": "sha256:cde9b3b97264a5c81ac720c6eb270572b730ef60910b94db6e844fa5ed8a4e07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LTI40042535"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LTI40042536",
+      "hash": "sha256:c77c267aa5b4540e32cb683c535fec7817602c817f777ac5f73732039e8b6ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LTI40056182",
+      "hash": "sha256:19331ce3c5c66961488cbeb82a00bb107f442e304369c6034bcfa6583c32fef5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LTI40050185"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "LTI40050186",
+      "hash": "sha256:8958d9afce0ff3d9095b6ece49a0fac583d9fbe2e28640f63881fe87860677c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LTI40042539",
+      "hash": "sha256:1fc113385e8ca0b4d8466fd05f7e419fcb0920d97611751be423f30b49586f25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "LTI40050188",
+      "hash": "sha256:3846fdd9f87fbf7cc9c09a5901f0f8d0a05b9101c1c97455efa1a9b4cf896422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "LTI40042545",
+      "hash": "sha256:1c81f22387f94e3a4cea17721bb2c277d6150c9229890616aa1f22fd8fa39f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "LTI40056185",
+      "hash": "sha256:96fc8b2ff79055df22519ac189d10310cd39869f67aec18d039a8231b9c6fc52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LTI40042548"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "LTI40046665",
+      "hash": "sha256:2a80be92c6d7912695dcca62095cb56bf556e1089b18d6a3a5c78d0be253a9a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LTI40042530",
+      "hash": "sha256:d465ae18fcd15e2163d4321f4635527acbc0e4f3e9ac3e77bfa9c532da4086f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "LTI40017078",
+      "hash": "sha256:e800759ba9c643df97e4ffd940906e59e9f0fb5d08a68137d734e840d9b3860b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LTI40056184",
+      "hash": "sha256:43a4a3542ab39220f39ea37ed31fdb782317ae9e1ce7e590d8fbff565c0d8f55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LTI40017079"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "LTI40037805",
+      "hash": "sha256:93b8863dc6084344a80f3d75de9b28cfed3d22681a1c55bbba04fd1c5f2f38e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TGO 2001 §123",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirGO/Aufsicht.lean"
+      ]
     }
   ]
 }
