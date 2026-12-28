@@ -96,10 +96,11 @@ inductive Pruefstand where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 2 und 3: `einlangen` der Anzeige, `heute`, und ob die Behörde fristgerecht aufgehoben hat. Am letzten Tag der acht Wochen läuft die
-    Frist noch. Eine Verschiebung eines freien Endtags rechnet die Funktion nicht (`none` in der Woche danach, wenn nicht aufgehoben). -/
-def nachAnzeige (einlangen heute : Datum) (aufgehobenFristgerecht : Bool) : Option Pruefstand :=
+    Frist noch. `erklaert`: Die Behörde hat erklärt, dass keine Aufhebungsgründe vorliegen. Eine Verschiebung eines freien Endtags rechnet die Funktion nicht (`none` in der Woche danach, wenn nicht aufgehoben). -/
+def nachAnzeige (einlangen heute : Datum) (aufgehobenFristgerecht erklaert : Bool) : Option Pruefstand :=
   if Datum.lt einlangen giltAb then none
   else if aufgehobenFristgerecht then some .aufgehoben
+  else if erklaert then some .kundzumachen
   else if Datum.le heute (einlangen.plusTage 56) then some .offenBeiBehoerde
   else if Datum.lt heute (einlangen.plusTage 63) then none
   else some .kundzumachen
@@ -162,12 +163,20 @@ def nachErfolglos (versuch : Nat) (vorpachtrecht : Bool) : Option NachErfolglos 
   else if vorpachtrecht then none
   else some .verwalter
 
-/-- § 43 Abs 2: Die neuerliche Versteigerung bei Verwaltung innerhalb dreier Monate nach Beginn der Jagdperiode am 1. Jänner `jahr`. -/
-def wiederversteigerungRechtzeitig (jahr : Nat) (termin : Datum) : Wertung := rechtzeitigAvgOderArt5 ⟨jahr, 4, 1⟩ termin
+/-- § 43 Abs 2: Die neuerliche Versteigerung bei Verwaltung innerhalb dreier Monate nach dem ersten Tag `beginn` der Jagdperiode. -/
+def wiederversteigerungRechtzeitig (beginn termin : Datum) : Option Wertung :=
+  if Datum.lt beginn giltAb then none else some (rechtzeitigAvgOderArt5 (beginn.plusMonate 3) termin)
 
-/-- § 45 Abs 1: Kundmachung der Abrechnung im Februar nach dem Jagdjahr (§ 12 Abs 2: Kalenderjahr). -/
-def abrechnungKundgemacht (jagdjahr : Nat) (kundmachung : Datum) : Bool :=
-  decide (kundmachung.jahr = jagdjahr + 1) && decide (kundmachung.monat = 2)
+/-- § 45 Abs 1: Kundmachung der Abrechnung im Februar nach dem Jagdjahr (§ 12 Abs 2: Kalenderjahr). Ist der letzte Februartag frei, ist bis zum
+    verschobenen Ende offen. -/
+def abrechnungKundgemacht (jagdjahr : Nat) (kundmachung : Datum) : Option Wertung :=
+  let jahr := jagdjahr + 1
+  let letzter : Datum := ⟨jahr, 2, if jahr % 4 = 0 ∧ (jahr % 100 ≠ 0 ∨ jahr % 400 = 0) then 29 else 28⟩
+  if jagdjahr < 2017 then none
+  else some (if Datum.lt kundmachung ⟨jahr, 2, 1⟩ then nein
+    else if Datum.le kundmachung letzter then ja
+    else if rechtzeitigAvgOderArt5 letzter kundmachung = nein then nein
+    else offen)
 
 /-- § 45 Abs 3 und § 46: Zahlung binnen zweier Wochen (Zahlungsauftrag nach Rechtskraft, Verpachtungskosten nach Rechtswirksamkeit). -/
 def zahlungRechtzeitig (ab zahlung : Datum) : Option Wertung :=
@@ -184,16 +193,17 @@ example : anzeigeRechtzeitig 5 = true ∧ anzeigeRechtzeitig 6 = false := by dec
 /-- § 37 Abs 2 und 3: Anzeige am 4. März 2030: bis 29. April liegt die Sache bei der Behörde, die folgende Woche lässt das Modell offen,
     ab 6. Mai ist kundzumachen. -/
 theorem pruefung_acht_wochen :
-    nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 4, 29⟩ false = some .offenBeiBehoerde ∧ nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 4, 30⟩ false = none ∧
-    nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 5, 6⟩ false = some .kundzumachen ∧ nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 3, 5⟩ true = some .aufgehoben := by
+    nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 4, 29⟩ false false = some .offenBeiBehoerde ∧ nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 4, 30⟩ false false = none ∧
+    nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 5, 6⟩ false false = some .kundzumachen ∧ nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 3, 5⟩ true false = some .aufgehoben ∧
+    nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 3, 14⟩ false true = some .kundzumachen := by
   decide +kernel
 
 /-- § 37 Abs 3: Ohne Aufhebung ist spätestens nach neun Wochen kundzumachen. -/
 theorem ohne_aufhebung_kundmachung (e h : Datum) (he : Datum.lt e giltAb = false) (h56 : Datum.le h (e.plusTage 56) = false)
-    (h63 : Datum.lt h (e.plusTage 63) = false) : nachAnzeige e h false = some .kundzumachen := by
+    (h63 : Datum.lt h (e.plusTage 63) = false) : nachAnzeige e h false false = some .kundzumachen := by
   simp [nachAnzeige, he, h56, h63]
 
-example : nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 6, 1⟩ false = some .kundzumachen :=
+example : nachAnzeige ⟨2030, 3, 4⟩ ⟨2030, 6, 1⟩ false false = some .kundzumachen :=
   ohne_aufhebung_kundmachung _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 /-- § 37 Abs 4: ein zweiter freihändiger Beschluss binnen acht Wochen; nach der zweiten Aufhebung keiner mehr. -/
@@ -267,12 +277,14 @@ theorem erfolglos_folge :
 
 /-- § 43 Abs 2: bis 1. April 2030 (ein Montag). -/
 theorem drei_monate :
-    wiederversteigerungRechtzeitig 2030 ⟨2030, 4, 1⟩ = ja ∧ wiederversteigerungRechtzeitig 2030 ⟨2030, 4, 2⟩ = nein := by decide +kernel
+    wiederversteigerungRechtzeitig ⟨2030, 1, 1⟩ ⟨2030, 4, 1⟩ = some ja ∧ wiederversteigerungRechtzeitig ⟨2030, 1, 1⟩ ⟨2030, 4, 2⟩ = some nein := by decide +kernel
 
 /-- § 45 Abs 1: im Februar des Folgejahres. -/
 theorem abrechnung_februar :
-    abrechnungKundgemacht 2030 ⟨2031, 2, 28⟩ = true ∧ abrechnungKundgemacht 2030 ⟨2031, 3, 1⟩ = false ∧
-    abrechnungKundgemacht 2030 ⟨2030, 2, 28⟩ = false := by decide
+    abrechnungKundgemacht 2030 ⟨2031, 2, 28⟩ = some ja ∧ abrechnungKundgemacht 2030 ⟨2031, 3, 1⟩ = some nein ∧
+    abrechnungKundgemacht 2026 ⟨2027, 3, 1⟩ = some offen ∧
+    abrechnungKundgemacht 2030 ⟨2030, 2, 28⟩ = some nein ∧
+    abrechnungKundgemacht 2030 ⟨2031, 3, 4⟩ = some nein := by decide
 
 /-- § 45 Abs 3 und 5, § 46: zwei und vier Wochen. -/
 theorem kosten_fristen :

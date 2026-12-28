@@ -80,12 +80,12 @@ open BgldJagdG.Jagdschutz in
     **Antwort:** Offen. Der Satz mit den 200 Metern kann nur Katzen meinen oder auch Hunde. Bei einer Katze in 150 Metern lautet die Antwort
     nein. -/
 theorem frage_hund_150_meter :
-    toetenDurchOrgan ⟨true, true, 150, false⟩ = offen ∧ toetenDurchOrgan ⟨false, true, 150, false⟩ = nein := by decide
+    toetenDurchOrgan ⟨true, true, 150, true, false⟩ = offen ∧ toetenDurchOrgan ⟨false, true, 150, true, false⟩ = nein := by decide
 
 open BgldJagdG.Jagdschutz in
 /-- **Frage:** Darf ein als solcher erkennbarer Assistenzhund, der kurz davongelaufen ist, getötet werden, wenn er wildert?
     **Antwort:** Nein, solange er für seine Aufgaben verwendet wird und nur vorübergehend entlaufen ist. -/
-theorem frage_assistenzhund : toetenDurchOrgan ⟨true, true, 500, true⟩ = nein := by decide
+theorem frage_assistenzhund : toetenDurchOrgan ⟨true, true, 500, true, true⟩ = nein := by decide
 
 open BgldJagdG.Jagdschutz in
 /-- **Frage:** Sie jagen allein in einem fremden Revier, ohne Begleitung, mit gültiger Jagdkarte. Reicht die Jagdkarte?
@@ -97,7 +97,7 @@ open BgldJagdG.Jagdschutz in
 /-- **Frage:** Sie sind durch die Prüfung zum Jagdschutzorgan dreimal gefallen. Dürfen Sie ein viertes Mal antreten?
     **Antwort:** Nein. Die Wiederholung ist nur zweimal zulässig; bei der Beizjagdprüfung wären es drei Wiederholungen. -/
 theorem frage_vierter_antritt :
-    antrittZulaessig 2 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some false ∧ antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some true := by
+    antrittZulaessig 2 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some nein ∧ antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2031, 3, 4⟩ = some ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.JagdBurgenlandOrganisation

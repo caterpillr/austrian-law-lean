@@ -57,7 +57,7 @@ keine Entscheidung gibt.
 
 * **Ob die 200 m auch für Hunde gelten, lässt der Satzbau offen (`hund_nahe_offen`).** ‚wildernde Hunde sowie Katzen, welche in einer
   Entfernung von mehr als 200 m […] umherstreunen‘ kann nur die Katzen oder beide meinen. Ein wildernder Hund in 150 m Entfernung ist
-  darum weder sicher erlaubt noch sicher verboten.
+  darum weder sicher erlaubt noch sicher verboten. Dasselbe gilt für ‚in Feld oder Wald‘.
 * **Ab wann ein weiteres Organ nötig ist, lässt „je weitere 500 ha“ offen (`organe_offen`):** Bei 1 001 ha genügen zwei sicher dann
   nicht, wenn die angefangene Stufe zählt.
 * **Der Weiterbildungskurs hat zwei Lesarten (`kurs_grenzen`):** Ob das Jahr der Bestellung als erstes Kalenderjahr zählt.
@@ -111,10 +111,11 @@ def meldepflichtig (eigenjagd : Bool) (gueltigTage : Nat) : Bool := !eigenjagd |
 /-! ## Prüfungen (§§ 67, 75) -/
 
 /-- § 67 Abs 4 und § 75 Abs 7: Ein weiterer Antritt nach `antritte` erfolglosen Antritten, `letzter` am letzten Prüfungstag. `wiederholungen`
-    ist 3 (Beizjagd) oder 2 (Jagdschutzorgan). Frühestens nach drei Monaten. -/
-def antrittZulaessig (wiederholungen antritte : Nat) (letzter heute : Datum) : Option Bool :=
+    ist 3 (Beizjagd) oder 2 (Jagdschutzorgan). Frühestens nach drei Monaten: am letzten Tag der drei Monate offen. -/
+def antrittZulaessig (wiederholungen antritte : Nat) (letzter heute : Datum) : Option Wertung :=
   if Datum.lt letzter giltAb || decide (antritte = 0) then none
-  else some (decide (antritte ≤ wiederholungen) && Datum.le (letzter.plusMonate 3) heute)
+  else some (und (ofBool (decide (antritte ≤ wiederholungen)))
+    (if Datum.lt (letzter.plusMonate 3) heute then ja else if Datum.lt heute (letzter.plusMonate 3) then nein else offen))
 
 /-- § 75 Abs 2 Z 1 bis 3: Zulassung zur Prüfung zum Jagdschutzorgan. `voraussetzungen`: § 72 Abs 1 Z 1 bis 4; `ausgeschlossen`: § 72 Abs 2;
     `kartenjahre`: Jahre mit passender Jagdkarte in den letzten zehn Jagdjahren. -/
@@ -131,23 +132,22 @@ structure Tier where
   wildert : Bool
   /-- Entfernung von Wohn- und Wirtschaftsgebäuden in Metern. -/
   meterVomHaus : Nat
+  /-- Streunt das Tier in Feld oder Wald umher? -/
+  inFeldOderWald : Bool
   /-- Jagd-, Assistenz-, Polizei- oder Hirtenhund, als solcher erkennbar, in seiner Aufgabe verwendet und nur vorübergehend entlaufen. -/
   geschuetzterHund : Bool
   deriving DecidableEq, Repr
 
-/-- § 70 Abs 3: Tötung durch ein Jagdschutzorgan. Bei Hunden bis 200 m ist offen, ob die Entfernung auch für sie gilt. -/
+/-- § 70 Abs 3: Tötung durch ein Jagdschutzorgan. Bei Katzen verlangt der Text mehr als 200 m und Feld oder Wald. Ob dieser Relativsatz auch für
+    wildernde Hunde gilt, lässt der Satzbau offen. -/
 def toetenDurchOrgan (t : Tier) : Wertung :=
   if !t.wildert || (t.hund && t.geschuetzterHund) then nein
-  else if 200 < t.meterVomHaus then ja
+  else if decide (200 < t.meterVomHaus) && t.inFeldOderWald then ja
   else if t.hund then offen
   else nein
 
-/-- § 70 Abs 4: Abschuss durch die Jagdausübungsberechtigten. Ob für sie dieselben Schranken wie in Abs 3 gelten, sagt Abs 4 nicht: Wo Abs 3 für
-    Organe `nein` sagt, weil das Tier geschützt ist oder nicht wildert, bleibt es `nein`, sonst im Nahbereich `offen`. -/
-def toetenDurchBerechtigte (t : Tier) : Wertung :=
-  if !t.wildert || (t.hund && t.geschuetzterHund) then nein
-  else if 200 < t.meterVomHaus then ja
-  else offen
+/-- § 70 Abs 4: Jagdausübungsberechtigte sind „ebenso wie Jagdschutzorgane“ berechtigt; **Lesart:** mit denselben Schranken. -/
+def toetenDurchBerechtigte (t : Tier) : Wertung := toetenDurchOrgan t
 
 /-- § 70 Abs 5: Meldung des Hundeabschusses binnen einer Woche. -/
 def meldungRechtzeitig (abschuss meldung : Datum) : Option Wertung :=
@@ -186,7 +186,7 @@ structure Bewerber where
   deriving DecidableEq, Repr
 
 /-- § 72 Abs 1 und 2: Ist die Person zu bestätigen? Alter am Tag `am` (19. Lebensjahr, mit Beginn des 19. Geburtstags). Die Sperre nach Abs 2
-    Z 2 dauert drei Jahre; am dritten Jahrestag ist sie **Lesart** abgelaufen. -/
+    Z 2 dauert drei Jahre; der dritte Jahrestag zählt noch zur Sperre (§ 902 Abs 2 ABGB, **Lesart**). -/
 def bestaetigungsfaehig (am : Datum) (b : Bewerber) : Option Bool :=
   if Datum.lt am giltAb then none
   else
@@ -194,7 +194,7 @@ def bestaetigungsfaehig (am : Datum) (b : Bewerber) : Option Bool :=
       b.pruefungBestanden && !b.verurteilt &&
       (match b.karteWiedererlangt with
        | none => true
-       | some d => Datum.le (d.plusJahre 3) am))
+       | some d => Datum.lt (d.plusJahre 3) am))
 
 /-- § 73 Abs 2: Wohnt das Organ so, dass es bestellt werden kann: im Jagdbezirk des Jagdgebiets oder einem angrenzenden. -/
 def wohnsitzZulaessig (imBezirk imAngrenzendenBezirk : Bool) : Bool := imBezirk || imAngrenzendenBezirk
@@ -211,10 +211,11 @@ def kursErfuellt (bestellung : Datum) (kursjahr stunden : Nat) : Option Wertung 
 
 /-! ## Befugnisse (§§ 76, 77) -/
 
-/-- § 76 Abs 2: Festnahme. `imDienstMitAbzeichen`, `betreten` (bei einem Eingriff in fremdes Jagdrecht oder einer Übertretung nach Jagd-,
-    Naturschutz- oder Tierschutzrecht), und die drei Gründe. -/
-def festnahmeZulaessig (imDienstMitAbzeichen betreten unbekanntOhneAusweis fluchtverdacht verharrt : Bool) : Bool :=
-  imDienstMitAbzeichen && betreten && (unbekanntOhneAusweis || fluchtverdacht || verharrt)
+/-- § 76 Abs 2: Festnahme. `imDienst`, `abzeichen` (sichtbar getragen), `betreten` (bei einem Eingriff in fremdes Jagdrecht oder einer
+    Übertretung nach Jagd-, Naturschutz- oder Tierschutzrecht) und die drei Gründe. Abs 2 verlangt nur die Ausübung des Dienstes; das sichtbare
+    Abzeichen nennt Abs 1 für die Stellung als Organ der öffentlichen Aufsicht, darum ohne Abzeichen `offen`. -/
+def festnahmeZulaessig (imDienst abzeichen betreten unbekanntOhneAusweis fluchtverdacht verharrt : Bool) : Wertung :=
+  und (ofBool (imDienst && betreten && (unbekanntOhneAusweis || fluchtverdacht || verharrt))) (if abzeichen then ja else offen)
 
 /-- § 77 Abs 1: Anlass für den Waffengebrauch: rechtswidriger Angriff auf Leib und Leben, oder eine bewaffnete Person, die beim verbotenen
     Durchstreifen betreten wird und die Waffe nicht ablegt oder wieder aufnimmt. -/
@@ -222,9 +223,9 @@ def waffenAnlass (angriff bewaffnetBetreten waffeNichtAbgelegt waffeWiederAufgen
   angriff || (bewaffnetBetreten && (waffeNichtAbgelegt || waffeWiederAufgenommen))
 
 /-- § 77 Abs 2: Der Gebrauch ist nur so weit zulässig, wie er notwendig ist, und mit der am wenigsten gefährlichen geeigneten Waffe.
-    `notwendig` ist eine Wertung des Einzelfalls. -/
-def waffengebrauch (anlass : Bool) (notwendig : Wertung) (gelindesteWaffe : Bool) : Wertung :=
-  und (ofBool anlass) (und notwendig (ofBool gelindesteWaffe))
+    `notwendig` ist eine Wertung des Einzelfalls. Berechtigt sind die Organe nur „in Ausübung ihres Dienstes“ (Abs 1). -/
+def waffengebrauch (imDienst anlass : Bool) (notwendig : Wertung) (gelindesteWaffe : Bool) : Wertung :=
+  und (ofBool (imDienst && anlass)) (und notwendig (ofBool gelindesteWaffe))
 
 /-! ## Sätze -/
 
@@ -243,9 +244,10 @@ theorem scheine_je_115 : scheineAngemessen 230 2 = ja ∧ scheineAngemessen 230 
 
 /-- § 67 Abs 4 und § 75 Abs 7: drei Monate Abstand; die Beizjagdprüfung lässt vier Antritte zu, die Organprüfung drei. -/
 theorem wiederholungen :
-    antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2030, 6, 4⟩ = some true ∧ antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2030, 6, 3⟩ = some false ∧
-    antrittZulaessig 3 4 ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ = some false ∧ antrittZulaessig 2 2 ⟨2030, 3, 4⟩ ⟨2030, 6, 4⟩ = some true ∧
-    antrittZulaessig 2 3 ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ = some false := by decide +kernel
+    antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2030, 6, 5⟩ = some ja ∧ antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2030, 6, 4⟩ = some offen ∧
+    antrittZulaessig 3 3 ⟨2030, 3, 4⟩ ⟨2030, 6, 3⟩ = some nein ∧ antrittZulaessig 3 4 ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ = some nein ∧
+    antrittZulaessig 2 2 ⟨2030, 3, 4⟩ ⟨2030, 6, 5⟩ = some ja ∧ antrittZulaessig 2 3 ⟨2030, 3, 4⟩ ⟨2031, 1, 1⟩ = some nein := by
+  decide +kernel
 
 /-- § 75 Abs 2: drei Jagdkartenjahre genügen, zwei nicht; ein Ausschlussgrund hindert. -/
 theorem pruefung_zulassung :
@@ -255,14 +257,15 @@ theorem pruefung_zulassung :
 /-- § 70 Abs 3: Über 200 m darf ein wildernder Hund oder eine streunende Katze getötet werden, bis 200 m eine Katze nicht; bei Hunden ist es offen.
     Erkennbare Diensthunde in ihrer Aufgabe dürfen nicht getötet werden. -/
 theorem hund_nahe_offen :
-    toetenDurchOrgan ⟨true, true, 201, false⟩ = ja ∧ toetenDurchOrgan ⟨true, true, 200, false⟩ = offen ∧
-    toetenDurchOrgan ⟨false, true, 201, false⟩ = ja ∧ toetenDurchOrgan ⟨false, true, 200, false⟩ = nein ∧
-    toetenDurchOrgan ⟨true, true, 500, true⟩ = nein ∧ toetenDurchOrgan ⟨true, false, 500, false⟩ = nein := by decide
+    toetenDurchOrgan ⟨true, true, 201, true, false⟩ = ja ∧ toetenDurchOrgan ⟨true, true, 200, true, false⟩ = offen ∧
+    toetenDurchOrgan ⟨true, true, 201, false, false⟩ = offen ∧ toetenDurchOrgan ⟨false, true, 201, true, false⟩ = ja ∧
+    toetenDurchOrgan ⟨false, true, 200, true, false⟩ = nein ∧ toetenDurchOrgan ⟨false, true, 300, false, false⟩ = nein ∧
+    toetenDurchOrgan ⟨true, true, 500, true, true⟩ = nein ∧ toetenDurchOrgan ⟨true, false, 500, true, false⟩ = nein := by decide
 
-/-- § 70 Abs 4: Für Jagdausübungsberechtigte ist der Nahbereich offen, auch bei Katzen. -/
-theorem berechtigte_nahe :
-    toetenDurchBerechtigte ⟨false, true, 100, false⟩ = offen ∧ toetenDurchBerechtigte ⟨false, true, 201, false⟩ = ja ∧
-    toetenDurchBerechtigte ⟨true, true, 500, true⟩ = nein := by decide
+/-- § 70 Abs 4 (Lesart): Jagdausübungsberechtigte und Jagdschutzorgane werden gleich beantwortet (ausgewiesen). -/
+theorem berechtigte_wie_organe (t : Tier) : toetenDurchBerechtigte t = toetenDurchOrgan t := rfl
+
+example : toetenDurchBerechtigte ⟨false, true, 100, true, false⟩ = nein := by decide
 
 /-- § 70 Abs 5: Abschuss am 4. März 2030: bis 11. März zu melden. -/
 theorem meldung_woche :
@@ -295,8 +298,8 @@ theorem bestellung_grenzen :
 theorem bestaetigung_grenzen :
     bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨2011, 3, 4⟩, true, true, true, false, none⟩ = some true ∧
     bestaetigungsfaehig ⟨2030, 3, 3⟩ ⟨true, ⟨2011, 3, 4⟩, true, true, true, false, none⟩ = some false ∧
-    bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, some ⟨2027, 3, 4⟩⟩ = some true ∧
-    bestaetigungsfaehig ⟨2030, 3, 3⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, some ⟨2027, 3, 4⟩⟩ = some false ∧
+    bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, some ⟨2027, 3, 3⟩⟩ = some true ∧
+    bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, some ⟨2027, 3, 4⟩⟩ = some false ∧
     bestaetigungsfaehig ⟨2030, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, true, none⟩ = some false ∧
     bestaetigungsfaehig ⟨2016, 3, 4⟩ ⟨true, ⟨1980, 1, 1⟩, true, true, true, false, none⟩ = none := by decide +kernel
 
@@ -306,16 +309,16 @@ theorem kurs_grenzen :
     kursErfuellt ⟨2030, 3, 4⟩ 2034 4 = some nein ∧ kursErfuellt ⟨2030, 3, 4⟩ 2031 3 = some nein ∧
     kursErfuellt ⟨2020, 3, 4⟩ 2021 4 = none := by decide +kernel
 
-/-- § 76 Abs 2: Ohne sichtbares Abzeichen keine Festnahme; ein Grund genügt. -/
+/-- § 76 Abs 2: außer Dienst nie; im Dienst ohne sichtbares Abzeichen offen; ein Grund genügt. -/
 theorem festnahme_faelle :
-    festnahmeZulaessig true true true false false = true ∧ festnahmeZulaessig true true false false true = true ∧
-    festnahmeZulaessig true true false false false = false ∧ festnahmeZulaessig false true true true true = false ∧
-    festnahmeZulaessig true false true true true = false := by decide
+    festnahmeZulaessig true true true true false false = ja ∧ festnahmeZulaessig true true true false false true = ja ∧
+    festnahmeZulaessig true true true false false false = nein ∧ festnahmeZulaessig true false true true true true = offen ∧
+    festnahmeZulaessig false true true true true true = nein ∧ festnahmeZulaessig true true false true true true = nein := by decide
 
 /-- § 77 Abs 1 und 2: Ohne Anlass nie; mit Anlass hängt es an der Notwendigkeit und am gelindesten Mittel. -/
 theorem waffe_faelle :
     waffenAnlass false true true false = true ∧ waffenAnlass false true false false = false ∧ waffenAnlass true false false false = true ∧
-    waffengebrauch true offen true = offen ∧ waffengebrauch true ja false = nein ∧ waffengebrauch false ja true = nein ∧
-    waffengebrauch true ja true = ja := by decide
+    waffengebrauch true true offen true = offen ∧ waffengebrauch true true ja false = nein ∧ waffengebrauch true false ja true = nein ∧
+    waffengebrauch false true ja true = nein ∧ waffengebrauch true true ja true = ja := by decide
 
 end AustrianLawLean.BgldJagdG.Jagdschutz
