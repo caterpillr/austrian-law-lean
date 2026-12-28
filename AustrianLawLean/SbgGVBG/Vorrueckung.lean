@@ -69,7 +69,7 @@ geprüft.
 ## Befunde
 
 * Sieben Jahre Hochschulstudium zählen nach der einen Lesart 33 Monate (55 % von 60), nach der anderen 46,2 Monate (55 % von
-  84, höchstens 60; `deckel_lesarten`).
+  84, höchstens 60; `deckel_lesarten_sbg`).
 * Eine Überstellung zum Monatsersten darf am selben Tag des Monats sechs Monate später noch vereinbart werden, am Tag danach
   nicht mehr (`ueberstellung_grenze`).
 
@@ -81,7 +81,7 @@ geprüft.
   eine Annahme an die Eingaben; die freie Höherreihung (§ 77 Abs 6); die Überleitung (§ 131).
 -/
 
--- Modultabelle: §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten`, `ueberstellung_nicht_niedriger`
+-- Modultabelle: §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten_sbg`, `ueberstellung_nicht_niedriger`
 
 namespace AustrianLawLean.SbgGVBG.Vorrueckung
 
@@ -202,7 +202,9 @@ def anrechnungErgebnisDeckel (art : Zeitart) (monate : Nat) : Nat :=
 /-- Beginn der gerechneten Fassung von § 76 Abs 2 bis 4. -/
 def fassung76 : Datum := ⟨2019, 1, 1⟩
 
-/-- § 76 Abs 3: anrechenbare Hundertstelmonate, wenn beide Lesarten übereinstimmen, sonst `none` (offen). Auch `none` vor 2019. -/
+/-- § 76 Abs 3: anrechenbare Hundertstelmonate, wenn beide Lesarten übereinstimmen, sonst `none` (offen). Auch `none` vor 2019.
+`monate` sind nur Monate nach der Vollendung der allgemeinen Schulpflicht, die als dienstverwandt festgestellt sind (Annahme
+an die Eingabe). -/
 def dienstverwandtHundertstel (stichtag : Datum) (art : Zeitart) (monate : Nat) : Option Nat :=
   if Datum.lt stichtag fassung76 then none
   else if anrechnungZeitraumDeckel art monate = anrechnungErgebnisDeckel art monate then
@@ -215,7 +217,7 @@ example : dienstverwandtHundertstel ⟨2019, 1, 1⟩ .wehrOderZivildienst 9 = so
 example : dienstverwandtHundertstel ⟨2018, 12, 31⟩ .wehrOderZivildienst 9 = none := by decide +kernel
 
 /-- Befund: Bei sieben Jahren Hochschulstudium liegen die beiden Lesarten um 13,2 Monate auseinander. -/
-theorem deckel_lesarten :
+theorem deckel_lesarten_sbg :
     anrechnungZeitraumDeckel .hochschule 84 = 3300 ∧ anrechnungErgebnisDeckel .hochschule 84 = 4620 := by decide
 
 /-- Die Lesart A rechnet nie mehr an als die Lesart B, für jede Art und Dauer. -/
@@ -264,15 +266,16 @@ example : nachweisRechtzeitig ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ = some .ja := 
 example : nachweisRechtzeitig ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 example : nachweisRechtzeitig ⟨2015, 12, 31⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
 
-/-- § 76 Abs 5: Eine Vordienstzeit zählt nur, wenn sie rechtzeitig mitgeteilt und nachgewiesen wurde. -/
-def vordienstzeitZaehlt (belehrung mitteilung nachweis : Datum) : Option Wertung :=
+/-- § 76 Abs 5: Sind Mitteilungs- und Nachweisfrist gewahrt? Ob die Zeit nach Abs 2, 3 oder 3a überhaupt anrechenbar ist, sagt
+das Ergebnis nicht. -/
+def vordienstzeitFristenGewahrt (belehrung mitteilung nachweis : Datum) : Option Wertung :=
   match mitteilungRechtzeitig belehrung mitteilung, nachweisRechtzeitig belehrung nachweis with
   | some m, some n => some (Wertung.und m n)
   | _, _ => none
 
-example : vordienstzeitZaehlt ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
-example : vordienstzeitZaehlt ⟨2026, 1, 15⟩ ⟨2026, 5, 1⟩ ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
-example : vordienstzeitZaehlt ⟨2015, 1, 15⟩ ⟨2015, 2, 1⟩ ⟨2015, 3, 1⟩ = none := by decide +kernel
+example : vordienstzeitFristenGewahrt ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
+example : vordienstzeitFristenGewahrt ⟨2026, 1, 15⟩ ⟨2026, 5, 1⟩ ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
+example : vordienstzeitFristenGewahrt ⟨2015, 1, 15⟩ ⟨2015, 2, 1⟩ ⟨2015, 3, 1⟩ = none := by decide +kernel
 
 /-- § 77 Abs 3 und 4: Erfahrungsstufe (ihr Entgelt) nach einer Überstellung im Schema VD oder aus HD und KD in VD. `regulaer` ist
 das Entgelt der Stufe, die sich aus dem Besoldungsdienstalter ergibt (Abs 2), `stufen` die Entgelte der neuen Gruppe,

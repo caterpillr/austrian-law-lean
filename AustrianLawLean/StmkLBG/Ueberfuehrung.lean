@@ -70,6 +70,9 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 * § 29 und § 30 stehen in `StmkLBG.Grab` und `StmkLBG.Totenbeschau`.
 
 @nicht-modelliert 20000024/p19/abs1: Pietät und Würde bei der Einsargung, ein Verhaltensmaßstab ohne eigene Rechtsfolge
+@nicht-modelliert 20000024/p26/abs2/satz2: sanitätspolizeiliche Auflagen der Bewilligung, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p26/abs2/satz3: Ausfolgung des Totenbeschauscheins mit der Bewilligung, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p27/abs2/satz2: Verantwortung der Bestattungsunternehmen, in diesem Paket nicht modelliert
 -/
 
 -- Modultabelle: §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen)
@@ -231,11 +234,14 @@ def ankunftErfuellt (stichtag : Datum) (a : Ankunft) : Option Bool :=
 /-- § 31: Ist die Enterdigung regelgerecht? Soll die Leiche überführt werden, muss die Bewilligung zur Überführung zugleich
 mit der zur Enterdigung erteilt sein (Satz 1) und bei der Enterdigung der den Auflagen entsprechende Sarg bereitstehen
 (Satz 2) und die Leiche bzw. die Leichenreste sofort darin aufgenommen werden. Ohne geplante Überführung verlangt § 31
-nichts.
+nichts. Bei einer behördlich angeordneten Enterdigung (§ 29 Abs 1) gibt es keine Enterdigungsbewilligung; wie § 31 dann
+gilt, ist offen (`none`).
 @key 20000024/p31 -/
-def enterdigungRegelgerecht (stichtag : Datum) (ueberfuehrungGeplant zugleichBewilligt sargBereit sofortAufgenommen : Bool) :
+def enterdigungRegelgerecht (stichtag : Datum)
+    (ueberfuehrungGeplant behoerdlichAngeordnet zugleichBewilligt sargBereit sofortAufgenommen : Bool) :
     Option Bool :=
-  ab inKraft stichtag (!ueberfuehrungGeplant || (zugleichBewilligt && sargBereit && sofortAufgenommen))
+  if ueberfuehrungGeplant && behoerdlichAngeordnet then none
+  else ab inKraft stichtag (!ueberfuehrungGeplant || (zugleichBewilligt && sargBereit && sofortAufgenommen))
 
 /-! ## Sätze -/
 
@@ -315,10 +321,11 @@ example : ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, true, true⟩ = some t
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, false, true, true⟩ = some false ∧
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, false, true⟩ = some false ∧
     ankunftErfuellt ⟨2026, 3, 1⟩ ⟨true, true, true, false⟩ = some false := by decide
-example : enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true true true = some true ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true = some false ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true = some false ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true true false = some false ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ false false false false = some true := by decide
+example : enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true true = some true ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false false true true = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true false true = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true false = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ false false false false false = some true ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true true = none := by decide
 
 end AustrianLawLean.StmkLBG.Ueberfuehrung

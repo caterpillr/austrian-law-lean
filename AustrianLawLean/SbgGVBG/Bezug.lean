@@ -159,17 +159,22 @@ example : nichtVerjaehrt ⟨2027, 3, 16⟩ ⟨2030, 3, 18⟩ = some .ja := by de
 example : nichtVerjaehrt ⟨2027, 3, 16⟩ ⟨2030, 3, 19⟩ = some .nein := by decide +kernel
 example : nichtVerjaehrt ⟨2001, 3, 16⟩ ⟨2002, 3, 19⟩ = none := by decide +kernel
 
-/-- § 87 Abs 5: Gilt die durch schriftliche Geltendmachung am `geltend` bewirkte Unterbrechung? `ablehnung`: Zugang einer
+/-- § 87 Abs 5: Gilt die durch schriftliche Geltendmachung am `geltend` bewirkte Unterbrechung? `stichtag`: heute; ohne Klage ist
+das Ergebnis `offen`, solange noch fristgerecht geklagt werden kann. `ablehnung`: Zugang einer
 endgültigen abschlägigen Entscheidung (`none`: keine); `klage`: Tag der Klage (`none`: keine). Ergebnis: Unterbrechung gilt (`ja`)
 oder gilt als nicht eingetreten (`nein`). Kommt die Entscheidung erst nach Ablauf der zwölf Monate, lässt der Text offen, ab wann
 die drei Monate laufen: Beide Beginne werden gerechnet, `none`, wenn sie verschieden ausgehen. -/
-def unterbrechungGilt (geltend : Datum) (ablehnung klage : Option Datum) : Option Wertung :=
+def unterbrechungGilt (geltend : Datum) (ablehnung klage : Option Datum) (stichtag : Datum) : Option Wertung :=
   let zwoelf := Datum.plusMonate geltend 12
   if Datum.lt geltend ⟨2002, 1, 1⟩ then none else
+  let frist := fun (b : Datum) => Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate b 3).toTag
   match klage with
-  | none => some .nein
+  | none =>
+    -- der spätere mögliche Beginn: die Ablehnung, sonst der Ablauf der zwölf Monate
+    let beginn := ablehnung.getD zwoelf
+    some (if (frist beginn).rechtzeitig stichtag.toTag = .nein then .nein else .offen)
   | some t =>
-    let ab := fun (b : Datum) => (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate b 3).toTag).rechtzeitig t.toTag
+    let ab := fun (b : Datum) => (frist b).rechtzeitig t.toTag
     match ablehnung with
     | some a =>
       if Datum.le a zwoelf then some (ab a)
@@ -177,21 +182,24 @@ def unterbrechungGilt (geltend : Datum) (ablehnung klage : Option Datum) : Optio
     | none => some (ab zwoelf)
 
 /-- Ablehnung am 15. Jänner 2027: Klage bis 15. April 2027 (Donnerstag). -/
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) (some ⟨2027, 4, 15⟩) = some .ja := by decide +kernel
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) (some ⟨2027, 4, 16⟩) = some .nein := by decide +kernel
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) none = some .nein := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) (some ⟨2027, 4, 15⟩) ⟨2028, 12, 31⟩ = some .ja := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) (some ⟨2027, 4, 16⟩) ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) none ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
+/-- Ohne Klage: solange die Frist läuft, offen; danach nicht eingetreten. -/
+example : unterbrechungGilt ⟨2026, 9, 1⟩ none none ⟨2026, 12, 28⟩ = some .offen := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ none none ⟨2027, 12, 2⟩ = some .nein := by decide +kernel
 /-- Keine Entscheidung: zwölf Monate ab 1. September 2026, dann drei Monate bis 1. Dezember 2027 (Mittwoch). -/
-example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 1⟩) = some .ja := by decide +kernel
-example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 2⟩) = some .nein := by decide +kernel
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 1, 1⟩) = none := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 1⟩) ⟨2028, 12, 31⟩ = some .ja := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 2⟩) ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 1, 1⟩) ⟨2028, 12, 31⟩ = none := by decide +kernel
 /-- Späte Ablehnung, die Klage liegt schon in den drei Monaten nach Ablauf der zwölf Monate: nach beiden Lesarten rechtzeitig. -/
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2027, 11, 2⟩) = some .ja := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2027, 11, 2⟩) ⟨2028, 12, 31⟩ = some .ja := by decide +kernel
 /-- Auch nach dem späteren Beginn zu spät. -/
-example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 6, 1⟩) = some .nein := by decide +kernel
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 6, 1⟩) ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
 
 example : bezugNachAustritt ⟨2001, 12, 31⟩ .ja 1 6 300000 0 = none := by decide +kernel
 example : monatsauszahlung 2001 6 none = none := by decide +kernel
 example : sonderzahlungstag 2001 1 = none := by decide +kernel
-example : unterbrechungGilt ⟨2001, 12, 31⟩ none none = none := by decide +kernel
+example : unterbrechungGilt ⟨2001, 12, 31⟩ none none ⟨2028, 12, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.SbgGVBG.Bezug

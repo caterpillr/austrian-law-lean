@@ -24,6 +24,9 @@ Stunden nicht überschreiten.“
 anzuwenden.“ Abs 2: nicht bei unaufschiebbaren spezifischen staatlichen Tätigkeiten, „soweit“ deren Besonderheiten der Anwendung
 zwingend entgegenstehen. Abs 4: nicht für Betriebe und wo „sonst das Krankenanstalten-Arbeitszeitgesetzes Anwendung findet.“
 
+**§ 28 Gem-VBG (Gesamtfassung vom 28. Dezember 2026).** Abs 1 Z 1: Zur ‚Dienstzeit‘ gehören neben den Dienststunden auch die Zeit
+einer Dienststellenbereitschaft (lit b) und eines Journaldienstes (lit c). Diese Fassung gilt seit dem 1. Jänner 2012 (§ 130).
+
 **§ 36 Gem-VBG.** Abs 3 letzter Satz: „Rufbereitschaft gilt nicht als Dienstzeit.“
 
 ## Geltungsbeginn
@@ -31,13 +34,15 @@ zwingend entgegenstehen. Abs 4: nicht für Betriebe und wo „sonst das Krankena
 Von den §§ 33 (LSB40003601), 34 (LSB40003602) und 36 (LSB40003604) führt das RIS nur die Fassung seit dem 1. Jänner 2002. § 35
 ist in der geltenden Fassung gerechnet; seine früheren Fassungen sind nicht verglichen (Abs 4 wurde laut § 130 mit 1. Jänner 2012
 geändert). Die Funktionen nehmen den Tag als `stichtag`: §§ 33, 34 und 35 geben vor dem 1. Jänner 2012 `offen` bzw. `none`, § 36
-vor dem 1. Jänner 2002 `none`.
+vor dem 1. Jänner 2002 `none`, für die
+Dienststellenbereitschaft (§ 28) vor dem 1. Jänner 2012 `none`.
 
 ## Lesarten
 
 * **Durchschnitt (§ 34 Abs 1):** Die Dienstminuten der 14 Kalendertage, geteilt durch 14; ein Tag entspricht einem 24-Stunden-Zeitraum.
 * **§ 35 Abs 2:** Ob die Besonderheiten einer Tätigkeit der Anwendung zwingend entgegenstehen, ist eine Wertung des Aufrufers.
-* **Bereitschaft:** Für Dienststellenbereitschaft, Journaldienst und Wohnungsbereitschaft sagt § 36 nicht, ob sie Dienstzeit sind.
+* **Bereitschaft:** Dienststellenbereitschaft und Journaldienst sind nach § 28 Abs 1 Z 1 Dienstzeit. Für die Wohnungsbereitschaft
+  sagen weder § 28 noch § 36 etwas: `none`.
 
 ## Rechtsprechung
 
@@ -49,7 +54,7 @@ Zu „Gem-VBG“ fand die Suche am 28. Dezember 2026 keinen Treffer (Justiz, VwG
 
 ## Nicht modelliert
 
-* § 31 und § 32 (`SbgGVBG.Teilzeit`); für welche Personen das Gesetz nicht gilt (§ 1, darunter die Stadt Salzburg), § 34 Abs 3 und 4 (ärztliche Untersuchung, Arbeitsplatz ohne Nachtarbeit), § 35 Abs 3
+* § 31 und § 32; § 33 Abs 2 Satz 2 (die Wochenruhe schließt grundsätzlich den Sonntag ein); für welche Personen das Gesetz nicht gilt (§ 1, darunter die Stadt Salzburg), § 34 Abs 3 und 4 (ärztliche Untersuchung, Arbeitsplatz ohne Nachtarbeit), § 35 Abs 3
   (Schutzziel). Unionsrecht (Richtlinie 2003/88/EG), das neben den Ausnahmen gilt.
 -/
 
@@ -157,15 +162,19 @@ inductive Bereitschaft where
   | dienststelle | wohnung | rufbereitschaft
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 3: Zählt die Bereitschaft als Dienstzeit? Nur die Rufbereitschaft ist geregelt. -/
+/-- § 36 Abs 3 und § 28 Abs 1 Z 1: Zählt die Bereitschaft als Dienstzeit? `dienststelle` umfasst den Journaldienst (§ 36 Abs 1).
+Für die Wohnungsbereitschaft sagt der Text nichts. -/
 def zaehltAlsDienstzeit (stichtag : Datum) (b : Bereitschaft) : Option Bool :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then none else
   match b with
   | .rufbereitschaft => some false
-  | .dienststelle | .wohnung => none
+  | .dienststelle => if Datum.lt stichtag ⟨2012, 1, 1⟩ then none else some true
+  | .wohnung => none
 
 example : zaehltAlsDienstzeit ⟨2027, 1, 1⟩ .rufbereitschaft = some false := by decide +kernel
 example : zaehltAlsDienstzeit ⟨2027, 1, 1⟩ .wohnung = none := by decide +kernel
+example : zaehltAlsDienstzeit ⟨2012, 1, 1⟩ .dienststelle = some true := by decide +kernel
+example : zaehltAlsDienstzeit ⟨2011, 12, 31⟩ .dienststelle = none := by decide +kernel
 
 example : paragraph33Anwendbar ⟨2012, 1, 1⟩ musterStellung = .ja := by decide +kernel
 example : paragraph33Anwendbar ⟨2011, 12, 31⟩ musterStellung = .offen := by decide +kernel

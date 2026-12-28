@@ -253,7 +253,8 @@ inductive Verweigerung where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 6: Darf die Bewilligung zur Auflassung oder Stilllegung verweigert werden? `erforderlich`: Weiterbetrieb aus Gründen
-der öffentlichen Ordnung oder Gesundheit; `anderweitigDeckbar`: der Bedarf kann anderweitig gedeckt werden. -/
+der öffentlichen Ordnung oder Gesundheit; `anderweitigDeckbar`: der Bedarf kann anderweitig gedeckt werden.
+@key 10000046/p20/abs6 -/
 def verweigern (stichtag : Datum) (sonderanlage gemeindeIstTraeger : Bool) (erforderlich anderweitigDeckbar : Wertung) :
     Option Verweigerung :=
   ab inKraft2019 stichtag <|
@@ -264,7 +265,8 @@ def verweigern (stichtag : Datum) (sonderanlage gemeindeIstTraeger : Bool) (erfo
       | .nein => .darfNicht
       | .offen => .offen
 
-/-- § 20 Abs 6 Satz 2: Eine Weiterbetriebspflicht für `monate` Monate hält die Grenze von zwei Jahren ein. -/
+/-- § 20 Abs 6 Satz 2: Eine Weiterbetriebspflicht für `monate` Monate hält die Grenze von zwei Jahren ein.
+@key 10000046/p20/abs6 -/
 def weiterbetriebImRahmen (stichtag : Datum) (monate : Nat) : Option Bool :=
   ab inKraft2019 stichtag (decide (monate ≤ 24))
 

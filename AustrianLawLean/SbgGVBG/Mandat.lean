@@ -90,8 +90,8 @@ def ausserDienstAb (angelobung : Datum) : Datum :=
   Datum.plusMonate ⟨ende.jahr, ende.monat, 1⟩ 1
 
 example : ausserDienstAb ⟨2027, 1, 10⟩ = ⟨2027, 4, 1⟩ := by decide +kernel
-/-- Angelobung am Monatsersten: die zwei Monate enden am letzten Tag des zweiten Monats, die Wirkung beginnt am nächsten
-Ersten. -/
+/-- Angelobung am 1. Jänner: Die zwei Monate enden nach der hier gerechneten Zählung (wie § 902 ABGB, Lesart) mit dem 1. März, die
+Wirkung beginnt am nächsten Monatsersten. -/
 example : ausserDienstAb ⟨2027, 1, 1⟩ = ⟨2027, 4, 1⟩ := by decide +kernel
 example : ausserDienstAb ⟨2027, 11, 20⟩ = ⟨2028, 2, 1⟩ := by decide +kernel
 

@@ -183,6 +183,7 @@ def zustimmungserfordernisErfuellt (stichtag : Datum) (behoerdlich oeffentlicheA
 /-- § 12 Abs 2: Steht fest, dass diese Ärztin oder dieser Arzt nicht obduzieren darf? `nein`, wenn das Zustimmungserfordernis
 (Satz 2) fehlt, die Berechtigung zur selbstständigen Berufsausübung fehlt (Satz 1) oder die Person die verstorbene unmittelbar vor
 dem Tod behandelt hat (Satz 4). Sonst nur `offen`: Die Sätze nennen notwendige Bedingungen und Ausschlüsse.
+@key 20000024/p12/abs2/satz1
 @key 20000024/p12/abs2/satz4 -/
 def darfObduzieren (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich selbststaendigBerechtigt
     unmittelbarVorTodBehandelt : Bool) : Option Wertung :=

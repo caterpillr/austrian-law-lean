@@ -107,7 +107,8 @@ inductive Art where
   | mehrstunde
   deriving DecidableEq, Repr
 
-/-- § 92 Abs 4: Zuschlag in vom Hundert der Grundvergütung; `nacht`: 22:00 bis 6:00 Uhr. `none` vor 2016. -/
+/-- § 92 Abs 4: Zuschlag in vom Hundert der Grundvergütung; `nacht`: 22:00 bis 6:00 Uhr. `none` vor 2016. Nur für Werktage
+(Annahme): An Sonn- und Feiertagen tritt § 94 an die Stelle (`sonntagsZuschlag`). -/
 def zuschlag (stichtag : Datum) (art : Art) (nacht : Bool) : Option Nat :=
   if Datum.lt stichtag altBeginn then none
   else some <| match art with
@@ -133,7 +134,8 @@ inductive Abgeltung where
 
 /-- § 70 Abs 4: Ist eine Stunde Mehrleistung durch die Verwendungszulage abgegolten? `zulageZ3`: Zulage nach § 70 Abs 1 Z 3;
 `pflegeOderHeim`: Pflegedienstleitung oder Verwaltung eines Seniorenwohnheimes; `ueberGrenzwert`: Die Stunde liegt über einem im
-Katalog der Gemeinde vorgesehenen Grenzwert (ohne Grenzwert `false`). -/
+Katalog der Gemeinde vorgesehenen Grenzwert (ohne Grenzwert `false`). Nach § 71 Abs 2 gilt § 70 Abs 4 auch für die
+Verwendungsabgeltung; dieser Fall ist nicht erfasst, die Vergütung kann dann zu hoch sein. -/
 def abgegolten70 (zulageZ3 pflegeOderHeim ueberGrenzwert : Bool) : Bool := zulageZ3 && !pflegeOderHeim && !ueberGrenzwert
 
 example : abgegolten70 true false false = true := by decide
@@ -141,7 +143,8 @@ example : abgegolten70 true true false = false := by decide
 example : abgegolten70 true false true = false := by decide
 example : abgegolten70 false false false = false := by decide
 
-/-- § 92 Abs 2 und 4: Vergütung einer Stunde in Cent nach Abgeltungsart, außerhalb von Journaldienst und Bereitschaft (§§ 95, 96).
+/-- § 92 Abs 2 und 4: Vergütung einer Stunde in Cent nach Abgeltungsart, außerhalb von Journaldienst und Bereitschaft (§§ 95, 96),
+an Werktagen (an Sonn- und Feiertagen gilt § 94).
 `abgegolten`: nach § 70 Abs 4 (`abgegolten70`), dann 0. -/
 def verguetung (stichtag : Datum) (art : Art) (nacht abgegolten : Bool) (abgeltung : Abgeltung) (bemessungCent wochenstunden : Nat) : Option Rat :=
   if abgegolten then (zuschlag stichtag art nacht).map (fun _ => 0) else
@@ -212,12 +215,13 @@ example : voraussetzung { musterAnlass with endetSonst := true, lebensmonate := 
 example : voraussetzung { musterAnlass with dienstjahre := 34, endetDurchTod := true } 40 = false := by decide
 example : voraussetzung musterAnlass 30 = false := by decide
 
-/-- § 104 Abs 1 Satz 2: Höhe in Cent. -/
+/-- § 104 Abs 1 Satz 2: Höhe in Cent. `monatsentgeltCent` samt den nach § 61 Abs 1 zuzuzählenden Zulagen (ohne
+Verwendungsabgeltung und Kinderzulage). -/
 def betragCent (monatsentgeltCent : Nat) : Nat := 2 * monatsentgeltCent
 
 example : betragCent 300000 = 600000 := by decide
 
-/-- § 104 Abs 1: Gibt es einen Anspruch? Der Wortlaut sagt „kann“: auch bei erfüllten Voraussetzungen ist die Gewährung eine
+/-- § 104 Abs 1: Wird die Zuwendung gewährt? Der Wortlaut sagt „kann“: auch bei erfüllten Voraussetzungen ist die Gewährung eine
 Ermessensentscheidung (`offen`), ohne sie steht `nein` fest. -/
 def gewaehrung (a : Anlass) (jahre : Nat) : Wertung := if voraussetzung a jahre then .offen else .nein
 

@@ -72,6 +72,12 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 @nicht-modelliert 10000046/p9/abs3: Reisegebühren verweisen auf das Kärntner Dienstrechtsgesetz 1994
 @nicht-modelliert 10000046/p11/t1/satz1: Überschrift, kein Regelungsgehalt
 @nicht-modelliert 10000046/p11/abs5: Mitteilung der Todesursache an den Totenbeschauer, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p5/t1/satz1: Anforderung und Inhalt des Behandlungsberichts, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p9/abs2/satz1: Verordnung der Landesregierung über die Höhe der Vergütung
+@nicht-modelliert 10000046/p9/abs2/satz2: Indexreihe der Anpassung, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p9/abs2/satz3: Ausgangsmonat der Indexzahl, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p11/abs3/satz2: Entgelt für die Einrichtungen des Rechtsträgers, in diesem Paket nicht modelliert
+@nicht-modelliert 10000046/p11/abs3/satz3: Kostentragung durch den Träger der Bezirksverwaltungsbehörde, in diesem Paket nicht modelliert
 -/
 
 -- Modultabelle: §§ 1, 4, 5, 7, 9, 11, 12 K-BStG (Kärnten) | `rundung_zehn_cent_nah`, `facharzt_vorrang`, `anzeige_ort` (ausgewiesen)
@@ -115,7 +121,7 @@ def auskunftZuErteilen (stichtag : Datum) (erforderlich behandelnderArzt : Bool)
 
 /-- § 5: Ist die Frist für den Behandlungsbericht gewahrt? `uebermittelt` und `scheinAusgestellt` sind Zeitpunkte auf
 derselben Skala (etwa Minuten); `none`: der Totenbeschauschein ist noch nicht ausgestellt.
-@key 10000046/p5 -/
+@key 10000046/p5/t1/satz2 -/
 def berichtRechtzeitig (stichtag : Datum) (uebermittelt : Nat) (scheinAusgestellt : Option Nat) : Option Bool :=
   ab inKraft1972 stichtag <|
     match scheinAusgestellt with
@@ -188,7 +194,7 @@ def gemeindeStelltKostenlos (stichtag : Datum) (sterbegemeindeHatRaum behoerdlic
   ab inKraft1972 stichtag (sterbegemeindeHatRaum && behoerdlichAngeordnet)
 
 /-- § 11 Abs 3: Hat die Bezirksverwaltungsbehörde den Transport in die nächste Prosektur zu veranlassen?
-@key 10000046/p11/abs3 -/
+@key 10000046/p11/abs3/satz1 -/
 def transportDurchBehoerde (stichtag : Datum) (gemeindeHatRaum behoerdlichAngeordnet : Bool) : Option Bool :=
   ab inKraft1972 stichtag (behoerdlichAngeordnet && !gemeindeHatRaum)
 

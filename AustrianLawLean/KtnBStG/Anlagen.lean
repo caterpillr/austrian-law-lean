@@ -26,6 +26,12 @@ welcher die letzten Erdbestattungen vor weniger als 20 Jahren vorgenommen wurden
 Rechtsträgers der Bestattungsanlage die Umbettung jener Leichen anzuordnen, die innerhalb dieser Frist bestattet worden
 sind.“ Die heutige Fassung hat diesen Satz nicht.
 
+**§ 20 Abs 8** (seit 1. August 2019) Satz 1 und 2: „Der Rechtsträger einer Bestattungsanlage oder dessen Rechtsnachfolger hat
+im Falle der Auflassung oder Stilllegung der Bestattungsanlage sowie des Erlöschens des Rechts zur Verwendung der
+Bestattungsanlage (§ 21) für eine ordnungsgemäße Bestattung der Leichenreste und eine ordnungsgemäße Beisetzung der
+Aschenreste (Urnen) in einer anderen Bestattungsanlage zu sorgen. Kommt der Rechtsträger oder dessen Rechtsnachfolger
+seiner Verpflichtung nicht nach, hat ihm der Bürgermeister dies mit Bescheid aufzutragen.“
+
 **§ 22 Abs 3:** „Die Bewilligung darf nur versagt werden, wenn die Beisetzung in der Bewilligung (§ 20) nach der Art der
 Sonderbestattungsanlage keine Deckung hat oder sonst sanitäre Interessen verletzt werden.“
 
@@ -61,7 +67,7 @@ nach dem Recht des Stichtags, nicht den Bestand einer alten Bewilligung. LGBl. N
 * § 19 Abs 3 Satz 2 und 3: ‚darf absehen‘ (Größe) ist Ermessen (`offen`), ‚hat abzusehen‘ (Art der Anlage) eine Pflicht.
 * § 20 Abs 7 alte Fassung: ‚letzte Erdbestattungen vor weniger als 20 Jahren‘: Der Jahrestag zwanzig Jahre nach der letzten
   Erdbestattung zählt nicht mehr als ‚weniger als 20 Jahre‘ (Lesart). Die Übergangsbestimmungen der Novellen wurden
-  nicht gelesen; `umbettungNachAuflassung` fragt nach dem Tag der Auflassung.
+  nicht gelesen; `umbettungAnordnungAlt` fragt nach dem Tag der Auflassung.
 * § 22 Abs 3: Die Bewilligung darf nur aus den zwei Gründen versagt werden.
 * § 23 sagt nichts zu Särgen, die weder in einem Erdgrab noch in einer ausgemauerten Grabstelle stehen (etwa offen in
   einem Bestattungsraum); dort gilt nur Abs 1 Satz 2, sonst `offen`. VwGH 24. 9. 2003, 2003/11/0079
@@ -77,8 +83,9 @@ nach dem Recht des Stichtags, nicht den Bestand einer alten Bewilligung. LGBl. N
 
 * **Verwandte vierten Grades der Seitenlinie zählen zur Familie, fünften Grades nennt das Gesetz nicht
   (`familie_seitenlinie_grenze`).**
-* **Die Umbettungspflicht bei Auflassung nach Erdbestattungen der letzten zwanzig Jahre ist mit 1. August 2019 entfallen
-  (`umbettungspflicht_entfallen`).**
+* **Bei der Auflassung sorgt seit 1. August 2019 der Rechtsträger dafür, dass Leichenreste und Urnen in eine andere Anlage
+  kommen, ohne Rücksicht auf das Alter der Gräber (`sorgeFuerReste`). Bis 31. Juli 2019 ordnete der Bürgermeister die
+  Umbettung nur an, wenn die letzten Erdbestattungen weniger als zwanzig Jahre zurücklagen (`umbettung_anordnung_alt`).**
 * **Ein Metallsarg ist in Kärnten für das Erdgrab genannt, in der Steiermark nicht (`KtnBStG.Anlagen.sarg_erdgrab`,
   `StmkLBG.Ueberfuehrung.metallsarg_erde_gruft`).**
 
@@ -105,7 +112,6 @@ Wiederaufnahme von Verfahren zu einem Bestattungsraum.
 @nicht-modelliert 10000046/p19/abs9: Verordnungsermächtigung der Landesregierung
 @nicht-modelliert 10000046/p20/abs1: Bewilligungspflicht, Partei und Antragsrecht, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p20/abs5: Personenkreis im Bescheid, in diesem Paket nicht modelliert
-@nicht-modelliert 10000046/p20/abs6: Versagungsgründe bei Auflassung oder Stilllegung und Höchstdauer des Weiterbetriebs, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p20/abs9: Bestattung später freigelegter Reste auf Kosten des Rechtsträgers, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p21/abs1: Anzeige der Fertigstellung, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p22/abs1: Bewilligung je Beisetzung in einer Sonderanlage und Antragsrecht, in diesem Paket nicht modelliert
@@ -113,9 +119,11 @@ Wiederaufnahme von Verfahren zu einem Bestattungsraum.
 @nicht-modelliert 10000046/p23/abs3: Desinfektionsmittel nach dem Stand der Wissenschaften, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p23a/abs2a: Entnahme einer symbolischen Aschenmenge samt Rangfolge der Angehörigen, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p27/abs2: Vorbehalt bundesgesetzlicher Gebührenermächtigungen
+@nicht-modelliert 10000046/p17/abs5/satz1: Begriffsbestimmung der Sonderbestattungsanlage ohne eigene Rechtsfolge
+@nicht-modelliert 10000046/p17/abs5/satz3: Verweis auf § 13 für die Art der Bestattung, in diesem Paket nicht modelliert
 -/
 
--- Modultabelle: §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettungspflicht_entfallen`, `sarg_erdgrab`
+-- Modultabelle: §§ 17 bis 23a und 27 K-BStG (Kärnten) | `familie_seitenlinie_grenze`, `umbettung_anordnung_alt`, `sarg_erdgrab`
 
 namespace AustrianLawLean.KtnBStG.Anlagen
 
@@ -346,21 +354,22 @@ def antragErrichtung (stichtag : Datum) (unterlagenVollstaendig : Bool) (vorauss
       | .offen => .offen
 
 /-- § 20 Abs 7 in der Fassung vom 1. Jänner 2014 bis 31. Juli 2019: Hat der Bürgermeister bei der Auflassung die Umbettung
-anzuordnen? `letzteErdbestattung`: Tag der letzten Erdbestattung. Seit 1. August 2019 enthält Abs 7 diese Pflicht nicht
-(`false`). Vor 2014 `none`.
+anzuordnen? `letzteErdbestattung`: Tag der letzten Erdbestattung. `none` vor 2014 und ab 1. August 2019: Dann gilt Abs 8
+(`sorgeFuerReste`).
 @key 10000046/p20/abs7 -/
-def umbettungNachAuflassung (auflassung letzteErdbestattung : Datum) : Option Bool :=
-  ab inKraft2014 auflassung
-    (Datum.lt auflassung inKraft2019 && Datum.lt auflassung (Datum.plusJahre letzteErdbestattung 20))
+def umbettungAnordnungAlt (auflassung letzteErdbestattung : Datum) : Option Bool :=
+  if Datum.lt auflassung inKraft2019 then
+    ab inKraft2014 auflassung (Datum.lt auflassung (Datum.plusJahre letzteErdbestattung 20))
+  else none
 
-/-- **Satz:** Vor dem 1. August 2019 umzubetten, wenn die letzte Erdbestattung weniger als zwanzig Jahre zurückliegt; ab dem
-1. August 2019 nicht mehr. -/
-theorem umbettungspflicht_entfallen :
-    umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
-    umbettungNachAuflassung ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = some false ∧
-    umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨1999, 7, 31⟩ = some false ∧
-    umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨1999, 8, 1⟩ = some true ∧
-    umbettungNachAuflassung ⟨2013, 12, 31⟩ ⟨2010, 5, 5⟩ = none := by decide +kernel
+/-- **Satz:** Die Anordnung nach Abs 7 alter Fassung trifft nur, wenn die letzte Erdbestattung weniger als zwanzig Jahre
+zurückliegt; ab dem 1. August 2019 sagt diese Funktion nichts mehr. -/
+theorem umbettung_anordnung_alt :
+    umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
+    umbettungAnordnungAlt ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = none ∧
+    umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨1999, 7, 31⟩ = some false ∧
+    umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨1999, 8, 1⟩ = some true ∧
+    umbettungAnordnungAlt ⟨2013, 12, 31⟩ ⟨2010, 5, 5⟩ = none := by decide +kernel
 
 /-! ## § 20 Abs 8: Leichen- und Aschenreste -/
 
@@ -388,7 +397,8 @@ def rueckgriff (stichtag : Datum) (gemeindeSorgte kostenErwachsen : Bool) : Opti
 
 /-! ## § 21 und § 22: Verwendung und Beisetzung -/
 
-/-- § 21 Abs 3 Satz 1: Darf die Anlage an diesem Tag verwendet werden? `bewilligtAm`: Tag der Bewilligung zur Verwendung,
+/-- § 21 Abs 3 Satz 1: Darf die Anlage an diesem Tag verwendet werden? Ja heißt nur: § 21 steht nicht entgegen (ein Verbot
+nach § 24 Abs 2 ist nicht geprüft). `bewilligtAm`: Tag der Bewilligung zur Verwendung,
 `none` ohne Bewilligung.
 @key 10000046/p21/abs3/satz1 -/
 def verwendungZulaessig (tag : Datum) (bewilligtAm : Option Datum) : Option Bool :=
