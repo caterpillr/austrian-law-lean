@@ -30,6 +30,10 @@ Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauf
 Suchworten durchgesehen; keiner wendet § 45 an. Das OLG Innsbruck (17. April 2025, 1 R 7/25a, ECLI:AT:OLG0819:2025:00100R00007.25A.0417.000,
 zweite Instanz) stützt sich auf § 25 TWFG 1991: Nach acht Jahren und voller Rückzahlung muss das Land die Löschung des Veräußerungsverbotes
 bewilligen (vgl. `Eigentum.loeschungsAnspruch`).
+Norm-Abfragen ‚TWFG 1991 §6‘, ‚§12‘, ‚§45‘ und ‚WohnbauförderungsG Tir 1991‘ (VwGH, Justiz): kein Treffer. Volltext VwGH ‚Tiroler
+Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modellierten Bestimmungen aus. Nach VwGH 9. Juni 1994, 94/06/0100
+(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt; das Modell verschiebt Fristen daher nach der
+Zivilrechtsregel, nicht nach dem AVG.
 
 ## Lesarten
 
