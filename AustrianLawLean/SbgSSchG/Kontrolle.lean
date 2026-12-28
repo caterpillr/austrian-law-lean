@@ -49,6 +49,7 @@ Entscheidungen ab 2002). LVwG Salzburg 405-10/134/1/6-2017, Rechtssatz 1, nennt 
 @nicht-modelliert 10001085/p32/abs2: Bestellung der Kontrollorgane zur Überwachung, Bericht und Anzeige.
 @nicht-modelliert 10001085/p32/abs3: Bestellung der Kontrollorgane und sinngemäße Geltung eines anderen Gesetzes.
 @nicht-modelliert 10001085/p32/abs4/z1: Anhalten zur Feststellung der Identität.
+@nicht-modelliert 10001085/p32/abs4/satz1: Einleitungssatz zu den Befugnissen der Kontrollorgane.
 @nicht-modelliert 10001085/p32/abs4/z2: Auskunftsrecht.
 @nicht-modelliert 10001085/p32/abs5: Pflicht, den Aufforderungen nachzukommen; Strafe in § 33.
 

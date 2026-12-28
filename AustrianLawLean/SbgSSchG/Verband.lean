@@ -76,6 +76,13 @@ Auskunftspflichtgesetz, nicht die hier modellierten Regeln.
 @nicht-modelliert 10001085/p28/abs3: Anhörung vor Verordnungen; eine Rechtsfolge ihres Unterbleibens nennt der Satz nicht.
 @nicht-modelliert 10001085/p28/abs4: Anwendung des AVG.
 @nicht-modelliert 10001085/p29/abs2: Freiwillige Aufnahme durch den Vorstand; Ermessen. Die Folgen stehen in `Art`.
+@nicht-modelliert 10001085/p29/abs4/satz2: Bemessung der Beitragshöhe durch den Verband; Ermessen.
+@nicht-modelliert 10001085/p29/abs4/satz3: Einforderung rückständiger Beiträge im ordentlichen Rechtsweg.
+@nicht-modelliert 10001085/p30/abs2/satz1: Zusammensetzung der Vollversammlung; die Mitgliedschaft steht in § 29.
+@nicht-modelliert 10001085/p30/abs3/satz1: Persönliche Ausübung des Stimmrechts.
+@nicht-modelliert 10001085/p30/abs3/satz3: Vorsitz in der Vollversammlung bis zur Neuwahl.
+@nicht-modelliert 10001085/p30/abs7/satz2: Zeitpunkt der Nachwahlen.
+@nicht-modelliert 10001085/p30/abs7/satz3: Vorläufige Berufung eines Vorstandsmitglieds; Ermessen der Gruppe.
 @nicht-modelliert 10001085/p29/abs3: Ehrenmitgliedschaft; Ermessen. Die Folgen stehen in `Art`.
 @nicht-modelliert 10001085/p29/abs5: Mitteilungs- und Auskunftspflicht ohne genannte Voraussetzung.
 @nicht-modelliert 10001085/p29/abs6: Datenübermittlung durch den Krankenversicherungsträger und Zweckbindung.

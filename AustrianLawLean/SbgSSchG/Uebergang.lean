@@ -44,6 +44,8 @@ Zu §§ 35 und 36 wurde in den gelesenen Entscheidungen keine Aussage gefunden. 
 
 @nicht-modelliert 10001085/p35/t1: Überschrift.
 @nicht-modelliert 10001085/p35/abs2: Fortgeltung alter Verordnungen.
+@nicht-modelliert 10001085/p35/abs3/satz1: Gleichhaltung früherer Ausbildungslehrgänge; Vergleich von Lehrstoff und Ausbildungsziel.
+@nicht-modelliert 10001085/p35/abs3/satz3: Recht zur Führung der Bezeichnung und des Abzeichens.
 @nicht-modelliert 10001085/p35/abs4: Überleitung des Verbandes und seiner Satzungen und Organe.
 @nicht-modelliert 10001085/p35/abs5: Gleichhaltung alter Bestrafungen.
 @nicht-modelliert 10001085/p36/t1: Überschrift.
