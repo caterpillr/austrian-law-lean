@@ -2433,6 +2433,7 @@ import AustrianLawLean.Fragen.MitbestimmungImKonzern
 import AustrianLawLean.Fragen.MitfahrenUndLadung
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.MtdBerufsausuebung
+import AustrianLawLean.Fragen.MtdKompetenzen
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.MusikschulenFoerderung
 import AustrianLawLean.Fragen.Mutterschutz
@@ -4060,10 +4061,14 @@ import AustrianLawLean.MSchG.StrafenUebergang35
 import AustrianLawLean.MSchG.TeilzeitVerfahren15k
 import AustrianLawLean.MSchG.VerboteneArbeiten4
 import AustrianLawLean.MTDG.Anerkennung
+import AustrianLawLean.MTDG.Anordnung
 import AustrianLawLean.MTDG.Ausuebung
 import AustrianLawLean.MTDG.Berechtigung
 import AustrianLawLean.MTDG.Dienstleistung
+import AustrianLawLean.MTDG.Kompetenzen
+import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
+import AustrianLawLean.MTDG.Vorbehalt
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.Meldungen
