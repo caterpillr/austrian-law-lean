@@ -2099,6 +2099,7 @@ import AustrianLawLean.Fragen.Freiwilligenorganisation
 import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
+import AustrianLawLean.Fragen.FuehrerscheinAbnahme
 import AustrianLawLean.Fragen.FuehrerscheinAusland
 import AustrianLawLean.Fragen.FuehrerscheinEntzug
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
@@ -2620,10 +2621,12 @@ import AustrianLawLean.FreiwG.Rat
 import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.FreiwG.Traeger
 import AustrianLawLean.FSchStG.Steuer
+import AustrianLawLean.FSG.AlteFuehrerscheine40
 import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Antrag5
 import AustrianLawLean.FSG.AuslaendischerFuehrerschein23
+import AustrianLawLean.FSG.DiagrammAbnahme39
 import AustrianLawLean.FSG.DiagrammAuslandsfuehrerschein
 import AustrianLawLean.FSG.DiagrammBefristung
 import AustrianLawLean.FSG.DiagrammFuehrerscheinZurueck
@@ -2633,7 +2636,9 @@ import AustrianLawLean.FSG.Duplikat15
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.EntziehungAusland30
 import AustrianLawLean.FSG.EntziehungEnde27
+import AustrianLawLean.FSG.Ermaechtigungen36
 import AustrianLawLean.FSG.Erteilung
+import AustrianLawLean.FSG.Fahrpruefer34
 import AustrianLawLean.FSG.Fahrpruefung10
 import AustrianLawLean.FSG.Fahrpruefungsverwaltung
 import AustrianLawLean.FSG.Fuehrerschein13
@@ -2658,8 +2663,10 @@ import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
 import AustrianLawLean.FSG.Registerloeschung17
 import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.FSG.Strafen37
 import AustrianLawLean.FSG.Umschreibung23
 import AustrianLawLean.FSG.Vorgezogen19
+import AustrianLawLean.FSG.VorlaeufigeAbnahme39
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSG.Zuverlaessigkeit7

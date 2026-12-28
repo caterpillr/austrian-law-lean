@@ -84,7 +84,7 @@ Abgefragt: VwGH, Norm „FSG 1997 §8“ (Treffer gelesen: 10 von 100) und „FS
 
 ## Nicht modelliert
 
-* § 8 Abs 1 Satz 3 (militärärztliche Feststellung), § 8 Abs 2a (Gebührenbefreiung), Abs 6 (Verordnungsermächtigung); die Bestellung der Sachverständigen (§ 34).
+* § 8 Abs 1 Satz 3 (militärärztliche Feststellung), § 8 Abs 2a (Gebührenbefreiung), Abs 6 (Verordnungsermächtigung); die Bestellung der Sachverständigen (§ 34, siehe `FSG/Fahrpruefer34`).
 * § 9 Abs 1 (technisches Gutachten über Bauart und Ausrüstung), Abs 2 (Beobachtungsfahrt vor Erstellung), Abs 4 (Begleiter bei der Beobachtungsfahrt), Abs 5 Satz 2 (Berichtigung des Führerscheins bei Fahrzeugwechsel).
 * Die Antragstellung bei einer Behörde nach Wahl (Abs 3a Satz 2), die Ausstellung der Bestätigung (Abs 5 Satz 2) und die sinngemäße Anwendung der §§ 24 ff auf die Berechtigung des Abs 5 (Satz 3).
 * Die Beweisfragen (Nachvollziehbarkeit des Gutachtens, Würdigung), und welche Gutachter „in die Ärzteliste eingetragen“ sind.
