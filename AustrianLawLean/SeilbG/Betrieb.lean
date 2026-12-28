@@ -121,9 +121,13 @@ inductive Pruefstand where
 
 /-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt
 sein. Rückwärts gerechnet; fällt der Termin auf einen freien Tag, ist zwischen dem Werktag davor und dem danach offen
-(`SeilbG.Konzession.terminRueckwaerts`). -/
+(`SeilbG.Konzession.terminRueckwaerts`). Vor 2000 kennt die Tageszählung keine Tage: `offen`. -/
 def antragRechtzeitig (faellig antrag : Datum) : Wertung :=
-  (terminRueckwaerts (Datum.ofTag ((faellig.plusMonate 6).toTag - 28))).rechtzeitig antrag.toTag
+  if faellig.jahr < 2000 then .offen
+  else (terminRueckwaerts (Datum.ofTag ((faellig.plusMonate 6).toTag - 28))).rechtzeitig antrag.toTag
+
+/-- Die Antragsfrist wird für Fälligkeiten vor 2000 nicht gerechnet. -/
+theorem antrag_vor_2000_offen : antragRechtzeitig ⟨1999, 6, 1⟩ ⟨1999, 1, 1⟩ = .offen := by decide +kernel
 
 /-- § 3 Abs 6 bis 8 SeilbÜV 2013: `faellig` ist der Fälligkeitstag, `bericht` der Tag der Übergabe des Überprüfungsberichts
 (Abs 6), `antrag` der Tag des Verlängerungsantrags, `erstreckungBis` das bewilligte Ende der Erstreckung (höchstens ein weiteres
