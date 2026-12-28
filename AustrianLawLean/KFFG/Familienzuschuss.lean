@@ -1,0 +1,254 @@
+/-!
+# Kärntner Familienförderungsgesetz – K-FFG (Familienzuschuss, §§ 3, 5, 6, 8, 9a)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000132, abgerufen am 28. Dezember 2026.
+Die Bestimmungen sind in den Fassungen vom 1. März 2022 (§ 2, § 5), 1. Jänner 2025 (§ 3, § 6, § 8,
+§ 9, § 9a, § 13a, § 18) und 1. September 2025 (§ 11, Anlage 1) in Kraft gewesen; die Dokumentnummern
+(LKT…): § 2 LKT40016566, § 3 LKT40019942, § 5 LKT40016568, § 6 LKT40019943, § 8 LKT40019945,
+§ 9a LKT40019947. Der Familienzuschuss ist Gegenstand dieses Moduls; Familienkarte (§ 13a),
+Familienförderungsbeirat (§§ 10 bis 12), Datenschutz (§ 15) und Abgabenfreiheit (§ 16) sind nicht
+modelliert.
+
+§ 6 Abs 1 K-FFG (Wortlaut, Auszug): „Das Ergebnis ist auf volle Eurobeträge auf- oder abzurunden.“
+
+§ 6 Abs 2 K-FFG (Wortlaut): „a) 1,0 Gewichtungseinheiten für einen unterhaltspflichtigen Erwachsenen;
+b) 0,8 Gewichtungseinheiten für einen zweiten Erwachsenen; c) 0,5 Gewichtungseinheiten für jedes
+unterhaltsberechtigte Kind mit Anspruch auf Familienbeihilfe; d) 1,6 Gewichtungseinheiten für
+Alleinerzieher.“
+
+§ 5 Abs 1 lit a K-FFG (Wortlaut, Auszug): „… und das zehnte Lebensjahr noch nicht vollendet hat …“
+
+§ 8 Abs 6 K-FFG (Wortlaut): „In jenem Monat, in dem das im gemeinsamen Haushalt lebende Kind das
+zehnte Lebensjahr vollendet, darf der Familienzuschuss letztmalig gewährt werden.“
+
+§ 3 Abs 4 K-FFG (Wortlaut): „Der Familienzuschuss ist jeweils für höchstens sechs Monate zu gewähren.
+[…] Der Gesamtzeitraum des Förderbezuges darf 48 Monate nicht übersteigen.“
+
+§ 9a Abs 1 K-FFG (Wortlaut): „Die Einstellung erfolgt jeweils mit dem dem Entfall folgenden
+Monatsersten.“
+
+§ 9a Abs 4 K-FFG (Wortlaut, Auszug): „Das Recht zur Einforderung der Rückerstattung … verjährt drei
+Jahre nach Ablauf jenes Jahres, in dem die Familienförderung zuletzt ausgezahlt wurde.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Das Modell gibt die Fassungen wieder, die das RIS am 28. Dezember 2026 ausweist: § 5 Abs 1 ab 1. März 2022,
+§ 3, § 6, § 8, § 9 und § 9a ab 1. Jänner 2025. Die Beträge des § 6 Abs 3 gelten in dieser Fassung; für einen Monat
+vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
+
+## Rechtsprechung
+
+Nicht abgefragt. Die Suche nach einer Verordnung nach § 6 Abs 4 (Valorisierung der Beträge) über
+`ris.py gesetz` mit dem Titel „Familienzuschuss“ blieb ohne Treffer (mehrere oder keine Gesetze);
+die Verordnung ist deshalb nicht geprüft.
+
+## Befunde
+
+* **Die Stufen sind lückenlos.** Jedes gewichtete Pro-Kopf-Einkommen bis 1 143 Euro (ganze Euro)
+  hat genau einen Monatsbetrag, darüber keinen (`betrag_lueckenlos`). Die Grenze von 1 143,50 Euro
+  ist in ganzen Euro nicht darstellbar: 1 143,50 Euro wird je nach Rundung zu 1 143 oder 1 144
+  (`grenze_1143_50_offen`).
+* **Ein Alleinerzieher hat das höhere Gewicht nicht zusätzlich.** Nach § 6 Abs 2 lit d ersetzt
+  das Gewicht 1,6 die Gewichte für den Erwachsenen; die wörtliche Summe 1,0 + 1,6 = 2,6 würde den
+  Zuschuss halbieren (`alleinerzieher_nicht_summe`). Das ist eine Lesart.
+* **Der Zuschuss endet mit dem Monat, in dem das Kind das zehnte Lebensjahr vollendet.** Ein
+  Monat ist zahlbar, wenn zu Monatsbeginn höchstens 119 Monate vollendet sind (`monat_zahlbar_grenze`).
+* **Die Gesamtdauer ist 48 Monate, die Antragsdauer sechs Monate.** Beide Grenzen gelten getrennt
+  (`dauer_grenzen`).
+* **Die Stufenbeträge sind Stand des Gesetzestextes (Fassung 1. Jänner 2025).** Ob die Verordnung nach
+  § 6 Abs 4 neuere Beträge festgesetzt hat, ist nicht geprüft; das Modell rechnet mit dem Gesetzestext.
+
+## Spannungen
+
+Keine.
+
+## Nicht modelliert
+
+* **Einkommensbegriff** (§ 7 Abs 3 und 4: Bruttobezüge, Werbungskosten, Abfertigungen, Familienbonus,
+  Lohnsteuer, Sonderausgaben): das anrechenbare Jahreseinkommen wird als Eingabe übergeben.
+* **Verweis § 5 Abs 1 lit c auf § 7 Abs 2:** § 7 Abs 2 ist entfallen; das gewichtete Pro-Kopf-Einkommen
+  ist in § 6 Abs 1 und 2 bestimmt. Das Modell folgt § 6.
+* **Verordnung nach § 6 Abs 4** (Valorisierung der Beträge über den Verbraucherpreisindex): nicht
+  abgefragt; die Beträge sind Stand des Gesetzes.
+* **Familienkarte** (§ 13a), **Familienförderungsbeirat** (§§ 10 bis 12), **Förderung ohne Zuschuss**
+  (§ 13), **Datenschutz** (§ 15) und **Abgabenfreiheit** (§ 16).
+* **Rückerstattung** (§ 9a Abs 2 und 3: Teilbeträge, Stundung, Nachsicht) und die **Unterbrechung der
+  Verjährung** (§ 9a Abs 4 letzter Satz): der Verjährungssatz gilt ohne Unterbrechung.
+* **Übergangsbestimmungen** (Anlage 1, Art II des Gesetzes LGBl. Nr. 67/2010: Neubemessung laufender
+  Leistungen): nicht modelliert; das Modell gilt nur für Zuschüsse nach der Fassung von 2025.
+* **Förderungswerber mit Kind im Haushalt** (§ 2 Abs 1) ist eine eigene Eingabe in `Tatsachen`; ein Wahl-, Stief-
+  oder Pflegekind (§ 2 Abs 2) muss der Anwender selbst als Kind im Haushalt angeben.
+* **Härtefall** (§ 5 Abs 2: Kind nicht im Haushalt, Bezug zwischen Elternteil und Kind): nicht modelliert.
+* **Einkommensgrenze in § 5 Abs 1 lit c** wird über die Stufen von § 6 Abs 3 geprüft (Obergrenze 1 143,50 Euro).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KFFG.Familienzuschuss
+
+/-- § 6 Abs 2: Haushaltsform. `alleinerziehend` ist lit d (1,6), `zweiErwachsene` sind lit a und b
+(1,0 und 0,8). Lesart: lit d ersetzt lit a, es addiert sich nicht. -/
+inductive Haushalt where
+  | alleinerziehend
+  | zweiErwachsene
+  deriving DecidableEq
+
+/-- § 6 Abs 2: Gewichtung in Hundertsteln (1,0 = 100, 0,8 = 80, 0,5 = 50, 1,6 = 160). -/
+def gewichtung (h : Haushalt) (kinder : Nat) : Nat :=
+  (match h with
+   | .alleinerziehend => 160
+   | .zweiErwachsene => 100 + 80) + 50 * kinder
+
+/-- § 6 Abs 1: gewichtetes Pro-Kopf-Einkommen in ganzen Euro. `jahrCent` ist das Jahreseinkommen in Cent,
+`w` die Gewichtung in Hundertsteln. Monatlich in Euro ist `jahrCent / (12 · w)`; die Rundung auf volle
+Euro ist kaufmännisch (halbe Euro aufrunden), eine Lesart: der Gesetzestext sagt nur „auf- oder abzurunden“. -/
+def proKopfEuro (jahrCent w : Nat) : Nat := (2 * jahrCent + 12 * w) / (24 * w)
+
+/-- § 6 Abs 3: Stufen (Obergrenze einschließlich, Monatsbetrag in Euro). Der Gesetzestext nennt die
+Obergrenze 1 143,50 Euro; bei ganzen Euro gilt 1 143 als letzte Stufe. -/
+def stufen : List (Nat × Nat) :=
+  [(353, 269), (460, 244), (574, 216), (685, 188), (793, 159), (903, 131), (1043, 108), (1143, 60)]
+
+/-- § 6 Abs 3: Monatsbetrag zu einem gewichteten Pro-Kopf-Einkommen in ganzen Euro.
+`none`: über der Obergrenze, dann fehlt die Voraussetzung des § 5 Abs 1 lit c. -/
+def betragZu (p : Nat) : Option Nat :=
+  (stufen.find? (fun s => decide (p ≤ s.1))).map (fun s => s.2)
+
+/-- Die Tatsachen des § 5 Abs 1 (Pflichtangaben, keine Voreinstellung). Lit c wird über das
+Pro-Kopf-Einkommen geprüft, nicht hier. -/
+structure Tatsachen where
+  /-- § 5 Abs 1 lit a: österreichische Staatsbürgerschaft (oder gleichgestellt) des Kindes. -/
+  staatsbuergerschaft : Bool
+  /-- § 5 Abs 1 lit b: Hauptwohnsitz von Förderungswerbern und Kind in Kärnten. -/
+  hauptwohnsitzKaernten : Bool
+  /-- § 5 Abs 1 lit d: Anspruch auf Familienbeihilfe für das Kind. -/
+  familienbeihilfe : Bool
+  /-- § 5 Abs 1 lit e: richtige und vollständige Angaben versichert. -/
+  angabenRichtig : Bool
+  /-- § 5 Abs 1 lit f: kein Anspruch auf Kinderbetreuungsgeld für das Kind. -/
+  keinKinderbetreuungsgeld : Bool
+  /-- § 5 Abs 1 lit g: überwiegende Betreuung durch die Förderungswerber. -/
+  ueberwiegendBetreut : Bool
+  /-- § 2 Abs 1: Förderungswerber (Alleinerziehende oder Paare), die mindestens ein im gemeinsamen
+  Haushalt lebendes eigenes Kind versorgen. Ein Kind im Sinne des § 2 Abs 2 (Wahl-, Stief-, Pflegekind)
+  ist eine Eingabe. -/
+  foerderungswerber : Bool
+
+/-- § 5 Abs 1 lit a (Teil): das Kind hat das zehnte Lebensjahr noch nicht vollendet; vollendete
+Monate zu Monatsbeginn (Lesart: Kalendermonate, Vollendung = 120 Monate). -/
+def alterZahlbar (vollendeteMonate : Nat) : Bool := decide (vollendeteMonate ≤ 119)
+
+/-- § 5 Abs 1: alle Voraussetzungen außer dem Alter stehen fest (lit a bis g), und das
+gewichtete Pro-Kopf-Einkommen liegt innerhalb der Grenzbeträge (lit c). -/
+def voraussetzungenFestgestellt (t : Tatsachen) (p : Nat) : Bool :=
+  t.foerderungswerber && t.staatsbuergerschaft && t.hauptwohnsitzKaernten && t.familienbeihilfe
+    && t.angabenRichtig && t.keinKinderbetreuungsgeld && t.ueberwiegendBetreut && (betragZu p).isSome
+
+/-- § 6 Abs 1 bis 3 mit § 5 Abs 1: Monatsbetrag des Familienzuschusses für einen Monat, in dem
+das Kind noch zahlbar ist (siehe `alterZahlbar`). `none`: keine Förderung. -/
+def monatsbetrag (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
+  let p := proKopfEuro jahrCent (gewichtung h kinder)
+  if voraussetzungenFestgestellt t p then betragZu p else none
+
+/-- § 3 Abs 4: ein Antrag gilt für höchstens sechs Monate. -/
+def antragsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 6)
+
+/-- § 3 Abs 4: die Gesamtdauer des Förderbezugs darf 48 Monate nicht übersteigen. -/
+def gesamtdauerZulaessig (bisher neu : Nat) : Bool := decide (bisher + neu ≤ 48)
+
+/-- § 8 Abs 6: der Zuschuss wird ab dem der Antragstellung folgenden Monatsersten gewährt.
+Monate sind als fortlaufende Nummern gezählt; der Antrag im Monat `m` wirkt ab `m + 1`. -/
+def beginnMonat (antragMonat : Nat) : Nat := antragMonat + 1
+
+/-- § 9a Abs 1: Entfällt eine Voraussetzung im Monat `m` an einem Tag nach dem Ersten, wird mit dem
+folgenden Monatsersten eingestellt; der Monat `m` wird noch gezahlt (letzter Zahlungsmonat `m`).
+Lesart für den Ersten des Monats: der „folgende Monatserste“ ist der des nächsten Monats, `m` wird
+noch gezahlt. Die Gegenlesart (der Entfall am Ersten zählt schon zur Einstellung) gibt `m - 1`. -/
+def letzterZahlungsmonat (entfallMonat : Nat) (amErstenTag gegenlesart : Bool) : Nat :=
+  if amErstenTag && gegenlesart then entfallMonat - 1 else entfallMonat
+
+/-- § 9a Abs 4: die Rückforderung verjährt drei Jahre nach Ablauf des Jahres der letzten Auszahlung,
+also ab dem 1. Jänner des vierten Jahres danach (ohne Unterbrechung). Beide Lesarten (‚nach Ablauf
+des Jahres‘ oder ‚ab dem 1. Jänner des folgenden Jahres‘) ergeben dasselbe Ende. -/
+def rueckforderungVerjaehrt (letzteAuszahlungsjahr jetzt : Nat) : Bool :=
+  decide (letzteAuszahlungsjahr + 4 ≤ jetzt)
+
+/-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
+def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
+
+/-- Stichtag (§ 6 Abs 3 in der Fassung ab 1. Jänner 2025): vor diesem Tag keine Aussage, `none`. -/
+def monatsbetragAm (stichtag : Nat) (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
+  if stichtag < datumKey 2025 1 1 then none else monatsbetrag h kinder jahrCent t
+
+/-! ## Sätze und Beispiele -/
+
+/-- Beispiel: Zwei Erwachsene mit zwei Kindern haben 2,80 (280 Hundertstel). -/
+example : gewichtung .zweiErwachsene 2 = 280 := by decide
+
+/-- Alleinerzieher mit einem Kind: 1,6 + 0,5 = 2,1, nicht 2,6 (Lesart zu § 6 Abs 2 lit d). -/
+theorem alleinerzieher_nicht_summe : gewichtung .alleinerziehend 1 = 210 := by decide
+
+/-- Gegenbeispiel zur wörtlichen Summe: 1,0 + 1,6 + 0,5 = 3,1 wäre 310, das Modell nimmt 210. -/
+example : gewichtung .alleinerziehend 1 ≠ 310 := by decide
+
+/-- § 6 Abs 1: 1 200 Euro Jahreseinkommen, zwei Erwachsene ohne Kinder: 55,56 Euro monatlich pro Kopf,
+gerundet 56. -/
+example : proKopfEuro 120000 180 = 56 := by decide
+
+/-- Rundung: 187,50 Euro monatlich (3 000 Euro im Jahr, Alleinerzieher ohne Kind) wird 188. -/
+theorem rundung_halbe_euro_aufrunden : proKopfEuro 360000 160 = 188 := by decide
+
+/-- § 6 Abs 3, Grenzen: 353 Euro ist noch 269 Euro, 354 Euro schon 244 Euro. -/
+theorem betrag_grenze_unten : betragZu 353 = some 269 ∧ betragZu 354 = some 244 := by decide
+
+/-- § 6 Abs 3, Grenzen oben: 1 143 Euro ergibt 60 Euro, 1 144 Euro ist über der Grenze. -/
+theorem betrag_grenze_oben : betragZu 1143 = some 60 ∧ betragZu 1144 = none := by decide
+
+set_option maxRecDepth 20000 in
+/-- Lückenlos: jedes ganze Euro bis 1 143 hat genau einen Betrag. -/
+theorem betrag_lueckenlos : ∀ n, n < 1144 → (betragZu n).isSome = true := by decide
+
+/-- § 9a Abs 1, Grenzfall: Entfall am Ersten des Monats 3 zählt je nach Lesart zum Monat 2 oder 3. -/
+theorem einstellung_erster_tag : letzterZahlungsmonat 3 true true = 2 ∧
+    letzterZahlungsmonat 3 true false = 3 ∧ letzterZahlungsmonat 3 false true = 3 := by decide
+
+/-- § 5 Abs 1 lit a: 119 vollendete Monate sind zahlbar, 120 nicht mehr (zehn Lebensjahre). -/
+theorem monat_zahlbar_grenze : alterZahlbar 119 = true ∧ alterZahlbar 120 = false := by decide
+
+/-- § 3 Abs 4: sechs Monate je Antrag sind zulässig, sieben nicht; 48 Monate insgesamt sind zulässig,
+49 nicht. -/
+theorem dauer_grenzen :
+    antragsdauerZulaessig 6 = true ∧ antragsdauerZulaessig 7 = false ∧
+    gesamtdauerZulaessig 42 6 = true ∧ gesamtdauerZulaessig 43 6 = false := by decide
+
+/-- § 8 Abs 6: ein Antrag im Mai wirkt ab Juni. -/
+example : beginnMonat 5 = 6 := by decide
+
+/-- § 9a Abs 4: letzte Auszahlung 2024, Rückforderung am 31. Dezember 2027 noch nicht verjährt,
+am 1. Jänner 2028 verjährt. -/
+theorem verjaehrung_grenze : rueckforderungVerjaehrt 2024 2027 = false ∧
+    rueckforderungVerjaehrt 2024 2028 = true := by decide
+
+/-- Beispiel für einen bewilligten Zuschuss: zwei Erwachsene, zwei Kinder, 36 000 Euro im Jahr.
+Monatlich 3 000 Euro, geteilt durch 2,8 ergibt 1 071 Euro pro Kopf; Stufe bis 1 143 Euro: 60 Euro. -/
+example : monatsbetrag .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60 := by decide
+
+/-- Beispiel für einen Ausschluss: dieselbe Familie, aber Hauptwohnsitz außerhalb Kärntens. -/
+example : monatsbetrag .zweiErwachsene 2 3600000 ⟨true, false, true, true, true, true, true⟩ = none := by decide
+
+/-- Über der Obergrenze: 60 000 Euro im Jahr, zwei Erwachsene, 2 778 Euro pro Kopf, kein Zuschuss. -/
+example : monatsbetrag .zweiErwachsene 0 6000000 ⟨true, true, true, true, true, true, true⟩ = none := by decide
+
+/-- Stichtag: vor dem 1. Jänner 2025 gibt das Modell keinen Betrag an. -/
+example : monatsbetragAm (datumKey 2024 12 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = none := by decide
+
+/-- Stichtag: am 1. Jänner 2025 gilt die Fassung, der Betrag ist 60 Euro. -/
+example : monatsbetragAm (datumKey 2025 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60 := by decide
+
+end AustrianLawLean.KFFG.Familienzuschuss
+
+-- Modultabelle: § 3 Abs 4, § 5 Abs 1, § 6 Abs 1 bis 3, § 8 Abs 6, § 9a K-FFG | `monatsbetrag`, `betrag_grenze_oben`, `monat_zahlbar_grenze`, `verjaehrung_grenze`
