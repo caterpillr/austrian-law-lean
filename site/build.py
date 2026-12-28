@@ -2071,6 +2071,7 @@ FRAGEN_GRUPPE = {
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
+    "JagdBurgenlandOrganisation": 4,  # AustrianLawLean/Fragen/JagdBurgenlandOrganisation.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean

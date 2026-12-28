@@ -910,9 +910,13 @@ import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Grund
+import AustrianLawLean.BgldJagdG.Jagdausschuss
 import AustrianLawLean.BgldJagdG.Jagdgebiet
 import AustrianLawLean.BgldJagdG.Jagdkarte
+import AustrianLawLean.BgldJagdG.Jagdschutz
 import AustrianLawLean.BgldJagdG.Pacht
+import AustrianLawLean.BgldJagdG.Pachtbetrag
+import AustrianLawLean.BgldJagdG.Versteigerung
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
@@ -2199,6 +2203,7 @@ import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdAbschuss
 import AustrianLawLean.Fragen.JagdAbschussSbgWienKtn
+import AustrianLawLean.Fragen.JagdBurgenlandOrganisation
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
