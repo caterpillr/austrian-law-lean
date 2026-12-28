@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Oö. GVG 1994: Geltungsbereich, Freizeitwohnsitz, nahe Angehörige (§§ 1 Abs 3, 2 Abs 6 bis 8, 4 Abs 1 lit d)
 
 Fassung: RIS, Oö. Grundverkehrsgesetz 1994 (Oö. GVG 1994), Gesetzesnummer `10000413`, CC BY 4.0. Dokumentnummern:
-§ 1 (`LOO40018975`, in Kraft seit 28. Juli 2018), § 2 (`LOO40022310`, seit 1. Juli 2021), § 4 (`LOO40018977`).
+§ 1 (`LOO40018975`, in Kraft seit 28. Juli 2018), § 2 (`LOO40022310`, seit 1. Juli 2021), § 4 (`LOO40018977`; ab
+1. Jänner 2027 gilt eine neue Fassung des § 4, siehe `OoeGVG.Genehmigung`).
 
 Zitate (wörtlich, RIS):
 * **§ 1 Abs 3:** „Den Bestimmungen dieses Landesgesetzes unterliegen nicht Rechtserwerbe an Grundstücken, wenn
@@ -53,6 +54,17 @@ von vor dem 1. Dezember 1994 nimmt § 36 Abs 3 ganz aus.
 * Ob jemand die Absicht hat, den Ort nur zeitweilig zu nutzen, ist eine Wertung.
 * `naheAngehoerig` und `litD` liefern eine `Wertung`, `Genehmigung.Erwerb` verlangt `Bool`: Nur ein entschiedenes
   Ergebnis darf dort eingetragen werden, ein `offen` nicht als `false`.
+* @nicht-modelliert 10000413/p1/abs1: Ziele des Gesetzes, ohne eigene Rechtsfolge.
+* @nicht-modelliert 10000413/p1/abs2: die erfassten Rechtserwerbe; die Art ist in `OoeGVG.Genehmigung` Eingabe.
+* @nicht-modelliert 10000413/p1/abs4: Vorbehalt anderer Landesgesetze und der Zuständigkeit des Bundes.
+* @nicht-modelliert 10000413/p4/abs2: Genehmigungsvoraussetzungen, in `OoeGVG.Genehmigung`.
+* @nicht-modelliert 10000413/p4/abs3: ordnungsgemäße Bewirtschaftung, in `OoeGVG.Erwerber`.
+* @nicht-modelliert 10000413/p4/abs4: zweijährige Tätigkeit, in `OoeGVG.Erwerber`.
+* @nicht-modelliert 10000413/p4/abs4a: juristische Personen, in diesem Modul nicht geführt.
+* @nicht-modelliert 10000413/p4/abs5: überwiegendes Interesse, in `OoeGVG.Genehmigung` als `offen`.
+* @nicht-modelliert 10000413/p4/abs6: Untersagungsgründe, in `OoeGVG.Genehmigung`.
+* @nicht-modelliert 10000413/p4/abs7: Verordnung über Freigebiete; ob ein Gebiet darunter fällt, ist Eingabe.
+* @nicht-modelliert 10000413/p4/abs8: Anteilserwerb an Gesellschaften, in `OoeGVG.Erwerber`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -53,6 +53,8 @@ das RIS die geltende Fassung des § 8. Frühere Fassungen sind nicht modelliert.
 ## Nicht modelliert
 
 * Ob ein Betrieb „als Ganzes“ übergeben wird und ob ein Vertrag ein bäuerlicher Übergabsvertrag ist: Eingaben.
+* @nicht-modelliert 20000167/p8/abs1: die genehmigungspflichtigen Geschäfte stehen in `KGVG.Genehmigung`.
+* @nicht-modelliert 20000167/p8/abs3: die Arrondierung steht in `KGVG.Genehmigung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -150,7 +152,9 @@ def uebergabeOderPacht (art : Art) (z : Zusatz) : Wertung :=
 
 /-- § 8 Abs 2 lit d und e: Ehegatten und eingetragene Partner.
 
-    @key p8/abs2/litd
+    @key p8/abs2/z1
+    @key p8/abs2/z2
+    @key p8/abs2/z3
     @key p8/abs2/lite -/
 def paarAusnahme (art : Art) (z : Zusatz) : Wertung :=
   match z.gegenstand with

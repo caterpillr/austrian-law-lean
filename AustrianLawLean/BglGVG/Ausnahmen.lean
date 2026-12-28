@@ -51,6 +51,7 @@ Frühere Fassungen sind nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor 
 
 * Ob ein Grundstück in einer für die Land- und Forstwirtschaft typischen Weise genutzt wird und ob die Flächenwidmung
   Bauland ist: Eingaben.
+* @nicht-modelliert 20000615/p1/abs1: Ziele des Gesetzes, ohne eigene Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
