@@ -2503,6 +2503,7 @@ import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.StrassenAnrainerOst
 import AustrianLawLean.Fragen.StrassenEnteignung
+import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenPflichten
 import AustrianLawLean.Fragen.StrassenRest
@@ -4105,6 +4106,7 @@ import AustrianLawLean.NOeSHAG.Ruhen
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
+import AustrianLawLean.NOeStrG.Wiederherstellung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
@@ -4229,6 +4231,7 @@ import AustrianLawLean.OoeSHG.Rueckerstattung
 import AustrianLawLean.OoeSHG.Verjaehrung
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
+import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.OoeStrG.Enteignung
 import AustrianLawLean.OoeStrG.Pflichten
 import AustrianLawLean.OoeStrG.Strafen
@@ -4481,6 +4484,7 @@ import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Anrainer
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgStrG.Einmuendungen
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
@@ -5324,6 +5328,7 @@ import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirStrG.Bausperre
 import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten

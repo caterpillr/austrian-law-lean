@@ -16,8 +16,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/Fragen/StrassenRest.lean",
+        "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean",
         "AustrianLawLean/NOeStrG/Bauabstand.lean",
-        "AustrianLawLean/Fragen/StrassenRest.lean"
+        "AustrianLawLean/NOeStrG/Wiederherstellung.lean"
       ]
     },
     {
@@ -44,7 +46,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/NOeStrG/Enteignung.lean"
+        "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean",
+        "AustrianLawLean/NOeStrG/Enteignung.lean",
+        "AustrianLawLean/NOeStrG/Wiederherstellung.lean"
       ],
       "land": "Niederösterreich"
     },
