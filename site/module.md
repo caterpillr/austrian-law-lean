@@ -963,6 +963,7 @@
 | [`BgldGO/Aufsicht.lean`](AustrianLawLean/BgldGO/Aufsicht.lean) | §§ 86, 86b, 87 und 89 bis 93 Bgld. GemO (Burgenland, Aufsicht) | `innehalten_braucht_beides`, `nichtigkeit_ohne_frist_der_gemo`, `unter_haelfte_muss` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
 | [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
+| [`BgldGO/Haushaltsfuehrung.lean`](AustrianLawLean/BgldGO/Haushaltsfuehrung.lean) | §§ 68 bis 73 Bgld. GemO 2003 (Burgenland): Provisorium, Nachtrag, Anordnung, Darlehen, Haftungen | `mit_provisorium_keine_ermaechtigung`, `operativ_ohne_konsolidierung_ausgeschlossen` |
 | [`BgldGO/Kontrolle.lean`](AustrianLawLean/BgldGO/Kontrolle.lean) | §§ 49, 78, 92a, 93 BgldGO (Burgenland) | `befangen_seitenlinie`, `obmann_opposition`, `aufloesung_pflicht_haelfte` |
 | [`BgldGO/Mandate.lean`](AustrianLawLean/BgldGO/Mandate.lean) | §§ 15, 15a, 16, 19, 32 BgldGO (Burgenland) | `gemeinderat_grenzen`, `ortsausschuss_grenzen`, `funktionsdauer_vorjahr` |
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
@@ -2939,14 +2940,20 @@
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
 | [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
 | [`KOVG/Elternrente.lean`](AustrianLawLean/KOVG/Elternrente.lean) | §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen` |
+| [`KOVG/Fassungen.lean`](AustrianLawLean/KOVG/Fassungen.lean) | KOVG, Geltungsbeginn der heutigen Fassungen | `kovg_vor_der_fassung` |
 | [`KOVG/Frist.lean`](AustrianLawLean/KOVG/Frist.lean) | KOVG, Fristen über die Unterbrechung 2020 | `raender` |
+| [`KOVG/Heilfuersorge.lean`](AustrianLawLean/KOVG/Heilfuersorge.lean) | §§ 23, 24, 26, 27, 31, 60 KOVG, Heilfürsorge | `kovg_26_wochen`, `kovg_ersatz_nie_ueber_kosten` |
+| [`KOVG/Krankengeld.lean`](AustrianLawLean/KOVG/Krankengeld.lean) | § 28 KOVG, Krankengeld | `kovg_krankengeld_deckel`, `kovg_krankengeld_einkommensgrenze` |
 | [`KOVG/Krankenversicherung.lean`](AustrianLawLean/KOVG/Krankenversicherung.lean) | §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `kovg_gruppen`, `hauptversicherter_faelle`, `kovg_anzeige_faelle` |
 | [`KOVG/Leistungsbeginn.lean`](AustrianLawLean/KOVG/Leistungsbeginn.lean) | §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `kovg_rueckersatz_grenzen`, `kovg_auszahlung_beispiele`, `kovg_zahlung_bis_monatsende` |
 | [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
+| [`KOVG/Orthopaedie.lean`](AustrianLawLean/KOVG/Orthopaedie.lean) | §§ 32, 49 KOVG, orthopädische Versorgung und Reisekosten | `kovg_fahrtklasse_monoton`, `kovg_reisekosten_grenzen` |
 | [`KOVG/Pflegezulage.lean`](AustrianLawLean/KOVG/Pflegezulage.lean) | §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025` |
+| [`KOVG/Rehabilitation.lean`](AustrianLawLean/KOVG/Rehabilitation.lean) | §§ 8, 21, 22, 22a, 22b KOVG, Ausbildung, Versicherung und Zuschüsse | `kovg_jugend_mindestens`, `kovg_zuschuss_ohne_voraussetzung` |
 | [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat` |
 | [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `voraussetzungenAbs2_iff` |
+| [`KOVG/Ruhen.lean`](AustrianLawLean/KOVG/Ruhen.lean) | § 29 KOVG, Ruhen während der Heilbehandlung | `kovg_einstellung_vierter_monat`, `kovg_weiterzahlung_drei_monate` |
 | [`KOVG/Schwerstbeschaedigt.lean`](AustrianLawLean/KOVG/Schwerstbeschaedigt.lean) | § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `eine_kleine_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger` |
 | [`KOVG/Sterbefall.lean`](AustrianLawLean/KOVG/Sterbefall.lean) | §§ 46b bis 48a, 113k KOVG, VwGH 91/09/0194 | `sterbegeld_entfaellt`, `ohne_vierteljahr_offen`, `kovg_reihenfolge_beispiele` |
 | [`KOVG/Verfahren.lean`](AustrianLawLean/KOVG/Verfahren.lean) | §§ 86, 87, 92, 93 KOVG, Bescheide, Anmeldung, Vertretung und Rechtsmittel | `nachzahlung_drei_jahre`, `sechs_wochen_rechtsmittel` |
@@ -3419,6 +3426,7 @@
 | [`NOeGO/Aufsicht.lean`](AustrianLawLean/NOeGO/Aufsicht.lean) | §§ 86, 88 bis 94 NÖ GemO (Niederösterreich, Aufsicht) | `beschluss_muss`, `innehalten_eines_genuegt`, `nach_sechs_monaten_sicher` |
 | [`NOeGO/Gemeinderat.lean`](AustrianLawLean/NOeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `noe_beschluss_gleichstand_abgelehnt` |
 | [`NOeGO/Haushalt.lean`](AustrianLawLean/NOeGO/Haushalt.lean) | §§ 73, 79, 83, 84 und 90 NÖ GO (Niederösterreich) | `bis_zehn_prozent_sicher`, `ueber_zehn_immer`, `verkauf_unter_wert_nicht_befreit` |
+| [`NOeGO/Haushaltsfuehrung.lean`](AustrianLawLean/NOeGO/Haushaltsfuehrung.lean) | §§ 73 bis 78 NÖ GO (Niederösterreich): Haushaltsführung ohne Voranschlag, Durchführung, Darlehen, Haftungen | `darlehen_nur_investiv`, `haftung_ohne_leistungsfaehigkeit_ausgeschlossen` |
 | [`NOeGO/Sitzung.lean`](AustrianLawLean/NOeGO/Sitzung.lean) | §§ 45 Abs 2, 46, 50, 52, 53 NÖ GdO 1973 | `frist_getrennt`, `mitwirkung_ohne_folge` |
 | [`NOeGO/Volksrechte.lean`](AustrianLawLean/NOeGO/Volksrechte.lean) | §§ 16, 16a, 16b, 63 bis 66 NÖ GemO | `anordnungspflicht_beharren_offen` |
 | [`NOeGO/Vorstand.lean`](AustrianLawLean/NOeGO/Vorstand.lean) | §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden` |
@@ -3564,7 +3572,10 @@
 | [`OoeJagdG/Verbote.lean`](AustrianLawLean/OoeJagdG/Verbote.lean) | §§ 56, 60, 61, 89 Oö. Jagdgesetz 2024: Nachtjagd, Schrot- und Kugelschuss auf Schalenwild, Fütterung 100 m, Fallen, Bewegungsjagd | `posten_auf_schwarzwild`, `schwarzwild_nachtzielhilfe_ohne_seuche` |
 | [`OoeJagdG/Wild.lean`](AustrianLawLean/OoeJagdG/Wild.lean) | §§ 42, 63, 64 Oö. Jagdgesetz 2024 | `ganzjaehrig_geschont_kein_ersatz`, `abgelehnte_schutzmassnahme_verliert`, `wechselwild_rueckgriff_nur_bei_fehlenden_vorkehrungen` |
 | [`OoeJSchG/QuerschnittAllaussagen.lean`](AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean) | §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw` |
+| [`OoeKAG/Aufsicht.lean`](AustrianLawLean/OoeKAG/Aufsicht.lean) | §§ 37, 96 Oö. KAG 1997 (Gemeinnützigkeit, Strafen) | `gemeinnuetzig_grenze`, `ueber_viertel_nie` |
 | [`OoeKAG/Betrieb.lean`](AustrianLawLean/OoeKAG/Betrieb.lean) | §§ 41a, 42, 75 bis 77, 89 Oö. KAG (Arzneimittelkommission, Abgangsdeckung, Gemeindebeiträge, Fortbetrieb) | `hoechstdeckung` |
+| [`OoeKAG/Bewilligung.lean`](AustrianLawLean/OoeKAG/Bewilligung.lean) | §§ 4 Abs 5, 5, 6, 27a, 98 Oö. KAG 1997 (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `bedarf_unerheblich`, `zu_kleine_summe` |
+| [`OoeKAG/Dienste.lean`](AustrianLawLean/OoeKAG/Dienste.lean) | §§ 16, 18, 18a, 18b Oö. KAG 1997 (Hygiene, Ethikkommission, Schutzgruppen, Blutdepot) | `hygiene_grenze` |
 | [`OoeKAG/Gebuehren.lean`](AustrianLawLean/OoeKAG/Gebuehren.lean) | §§ 51, 53 bis 56 Oö. KAG (Pflegegebühren, Ärztehonorar, Zahlungspflicht, Rechnung, Zinsen, Einspruch) | `zinsen_erst_nach_sechs_wochen` |
 | [`OoeKAG/Kostenbeitrag.lean`](AustrianLawLean/OoeKAG/Kostenbeitrag.lean) | § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `ooe_hoechstens_2026` |
 | [`OoeKAG/Patient.lean`](AustrianLawLean/OoeKAG/Patient.lean) | §§ 20 Abs 5, 21, 46, 48, 49 Oö. KAG (Auskunft, Aufbewahrung, Einsicht, Aufnahme, Entlassung, Obduktion) | `unabweisbar_muss_aufgenommen` |
@@ -3585,12 +3596,17 @@
 | [`OoeLVBG/Ausbildungskosten.lean`](AustrianLawLean/OoeLVBG/Ausbildungskosten.lean) | § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle` |
 | [`OoeLVBG/Auszahlung.lean`](AustrianLawLean/OoeLVBG/Auszahlung.lean) | §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `ooe_lvbg_unterbrechung_beispiele` |
 | [`OoeLVBG/Beendigung.lean`](AustrianLawLean/OoeLVBG/Beendigung.lean) | §§ 51, 53 Abs 2 und 4, 54, 55 Oö. LVBG (Gründe, Entlassungsfolge, Fristende, Klagefristen, Auflösung durch Urteil) | `ooeEnde_bestimmte_arbeit_offen`, `ooeEnde_entlassungFolge_tafel`, `ooeEnde_ziffer7_genau` |
+| [`OoeLVBG/Bezuege.lean`](AustrianLawLean/OoeLVBG/Bezuege.lean) | §§ 13, 15, 80 Abs 7 OÖ LVBG, Entfall und Kürzung der Bezüge | `kuerzung_beispiele`, `pruefung_beispiele` |
 | [`OoeLVBG/Dienstverhinderung.lean`](AustrianLawLean/OoeLVBG/Dienstverhinderung.lean) | § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `ooe_anspruchstage_grenzen`, `ooe_gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung` |
 | [`OoeLVBG/Familienfreistellung.lean`](AustrianLawLean/OoeLVBG/Familienfreistellung.lean) | §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `ooe_lvbg_hospiz_grenzen`, `pflegekarenz_voraussetzungen` |
 | [`OoeLVBG/Freistellungen.lean`](AustrianLawLean/OoeLVBG/Freistellungen.lean) | § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `zwoelftes_jahr_offen`, `umrechnen_grenzen` |
+| [`OoeLVBG/Jubilaeum.lean`](AustrianLawLean/OoeLVBG/Jubilaeum.lean) | § 28 Abs 2 bis 4 OÖ LVBG, Jubiläumszuwendung nach Pensionskassenbeitritt | `grenzen_doppelt`, `staffel_beispiele` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
+| [`OoeLVBG/Mandat.lean`](AustrianLawLean/OoeLVBG/Mandat.lean) | §§ 30a, 30c, 30d OÖ LVBG, Mandate: 50 %, 90 und 180 Stunden | `freistellung_beispiele`, `freieZeit_beispiele` |
+| [`OoeLVBG/Nebenbeschaeftigung.lean`](AustrianLawLean/OoeLVBG/Nebenbeschaeftigung.lean) | §§ 14, 79 Abs 3 OÖ LVBG, Nebenbeschäftigung: 400 Euro, sechs und zwei Monate | `genehmigungspflicht_grenze`, `vorlaeufig_beispiele` |
 | [`OoeLVBG/Ueberstunden.lean`](AustrianLawLean/OoeLVBG/Ueberstunden.lean) | §§ 24, 25 OÖ LVBG, Überstunden und Rufbereitschaft | `sonntag_grenze`, `teilzeit_grenze` |
 | [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 47 Abs 5, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
+| [`OoeLVBG/Zuteilung.lean`](AustrianLawLean/OoeLVBG/Zuteilung.lean) | § 10a OÖ LVBG, Dienstzuteilung: 13 Wochen und ein Jahr | `zulaessig_ohne_zustimmung_beispiele` |
 | [`OoeMSchG/Foerderung.lean`](AustrianLawLean/OoeMSchG/Foerderung.lean) | §§ 5, 8 bis 12 und 16 O.ö. MSchG (55 % Instrumente und Personal, Ausschluss, Fristen, Einstellung) | `errichtung_neben_landesmusikschule_schliesst_aus`, `einstellung_nur_nach_aufforderung` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
 | [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `ooe_nicht_erklaert`, `ooe_erklaert` |
@@ -3975,7 +3991,10 @@
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
 | [`SJG/Aufenthalt.lean`](AustrianLawLean/SJG/Aufenthalt.lean) | §§ 25, 26, 33, 40 S.JG (Gasthaus, Übernachten, Veranstaltungen, Strafbarkeit) | `tabak_ab_16_straffrei` |
+| [`SKAG/Aufsicht.lean`](AustrianLawLean/SKAG/Aufsicht.lean) | §§ 42, 93 Abs 3 SKAG (Gemeinnützigkeit, Geld- und Freiheitsstrafe nebeneinander) | `gemeinnuetzig_grenze`, `nebeneinander_faelle` |
 | [`SKAG/Betrieb.lean`](AustrianLawLean/SKAG/Betrieb.lean) | §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert` |
+| [`SKAG/Bewilligung.lean`](AustrianLawLean/SKAG/Bewilligung.lean) | §§ 6, 7, 10, 11, 12, 13, 20a SKAG (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `errichtung_lesart` |
+| [`SKAG/Dienste.lean`](AustrianLawLean/SKAG/Dienste.lean) | §§ 28, 30, 30a, 51b SKAG (Hygiene, Ethikkommission, Schutzgruppen, Blutdepot) | `blutdepot_faelle` |
 | [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
@@ -4218,7 +4237,10 @@
 | [`StGG/Volksstaemme.lean`](AustrianLawLean/StGG/Volksstaemme.lean) | Art 19 StGG (Gleichberechtigung der Volksstämme): Lesarten der Fortgeltung (VfGH B160/52 und B251/61 „derogiert“, B161/58 „dahingestellt“, RIS „Geltung fraglich“), nie anwendbar `ja`; Spannung Höchstgericht | `keine_lesart_ja`, `nie_ableitbar`, `derogiert_ableitung_nein`, `rechtsprechung_strenger` |
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
+| [`StKAG/Aufsicht.lean`](AustrianLawLean/StKAG/Aufsicht.lean) | §§ 51, 117 Abs 2 StKAG (Gemeinnützigkeit) | `gemeinnuetzig_grenze` |
 | [`StKAG/Betrieb.lean`](AustrianLawLean/StKAG/Betrieb.lean) | §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu` |
+| [`StKAG/Bewilligung.lean`](AustrianLawLean/StKAG/Bewilligung.lean) | §§ 4, 6, 15, 17 StKAG (Errichtung, Betrieb, Zurücknahme, Haftpflicht) | `nichtaufnahme_grenze`, `errichtung_lesart` |
+| [`StKAG/Dienste.lean`](AustrianLawLean/StKAG/Dienste.lean) | §§ 26, 28, 32 bis 34 StKAG (Hygiene, Ethikkommission, Blutdepot, Schutzgruppen) | `schutzgruppen_faelle` |
 | [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
@@ -4258,6 +4280,7 @@
 | [`StmkGO/Aufsicht.lean`](AustrianLawLean/StmkGO/Aufsicht.lean) | §§ 98a, 100 bis 103 Stmk. GemO (Steiermark, Aufsicht) | `beschluss_nach_drei_jahren_nicht_nach_100a`, `bescheid_nach_drei_jahren_gesperrt`, `anonym_nie_stmk` |
 | [`StmkGO/Gemeinderat.lean`](AustrianLawLean/StmkGO/Gemeinderat.lean) | §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `stmk_vorlauf_woche`, `stmk_vorlauf_geheilt`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `stmk_beschluss_gleichstand_abgelehnt` |
 | [`StmkGO/Haushalt.lean`](AustrianLawLean/StmkGO/Haushalt.lean) | §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie_ab_2027` |
+| [`StmkGO/Haushaltsfuehrung.lean`](AustrianLawLean/StmkGO/Haushaltsfuehrung.lean) | §§ 76, 77, 79, 79a, 80 und 81 Stmk. GemO 1967 (Steiermark): vorläufige Haushaltsführung, Vollzug, Darlehen | `anderes_ausgeschlossen`, `interesse_fehlt_vertrag_bleibt` |
 | [`StmkGO/Kontrolle.lean`](AustrianLawLean/StmkGO/Kontrolle.lean) | §§ 86a, 101c, 103 StmkGO (Steiermark) | `buergermeisterpartei_kein_vorschlagsrecht`, `strafe_amtspflicht`, `aufloesung_braucht_vertretenmuessen` |
 | [`StmkGO/Mandate.lean`](AustrianLawLean/StmkGO/Mandate.lean) | §§ 15, 20, 22, 23, 24, 29, 31, 32a StmkGO (Steiermark) | `vorstandssitze_beispiel`, `engere_wahl_gleichstand`, `verzicht_grenzen` |
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |

@@ -958,6 +958,7 @@ import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
+import AustrianLawLean.BgldGO.Haushaltsfuehrung
 import AustrianLawLean.BgldGO.Kontrolle
 import AustrianLawLean.BgldGO.Mandate
 import AustrianLawLean.BgldGO.Sitzung
@@ -2223,6 +2224,7 @@ import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeindehaushalt
 import AustrianLawLean.Fragen.GemeindeHaushaltSbgTir
+import AustrianLawLean.Fragen.GemeindeHaushaltsfuehrung
 import AustrianLawLean.Fragen.Gemeindeorgane
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
@@ -2371,6 +2373,7 @@ import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenanstalten
+import AustrianLawLean.Fragen.KrankenanstaltenBewilligung
 import AustrianLawLean.Fragen.KrankenanstaltenOoe
 import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.KrankenanstaltenTirol
@@ -2380,6 +2383,7 @@ import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
 import AustrianLawLean.Fragen.Kriegsopfer
+import AustrianLawLean.Fragen.KriegsopferHeilfuersorge
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.Krypto
@@ -2462,6 +2466,7 @@ import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeLandesbedienstete
 import AustrianLawLean.Fragen.OoeLandesbedienstete2
+import AustrianLawLean.Fragen.OoeLandesdienstBezuege
 import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.OpferfuersorgeLeistungen
@@ -3707,14 +3712,20 @@ import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Auszahlung
 import AustrianLawLean.KOVG.Elternrente
+import AustrianLawLean.KOVG.Fassungen
 import AustrianLawLean.KOVG.Frist
+import AustrianLawLean.KOVG.Heilfuersorge
+import AustrianLawLean.KOVG.Krankengeld
 import AustrianLawLean.KOVG.Krankenversicherung
 import AustrianLawLean.KOVG.Leistungsbeginn
 import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.KOVG.Minderung
+import AustrianLawLean.KOVG.Orthopaedie
 import AustrianLawLean.KOVG.Pflegezulage
+import AustrianLawLean.KOVG.Rehabilitation
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
+import AustrianLawLean.KOVG.Ruhen
 import AustrianLawLean.KOVG.Schwerstbeschaedigt
 import AustrianLawLean.KOVG.Sterbefall
 import AustrianLawLean.KOVG.Verfahren
@@ -4192,6 +4203,7 @@ import AustrianLawLean.NOeFwG.Strafen
 import AustrianLawLean.NOeGO.Aufsicht
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Haushalt
+import AustrianLawLean.NOeGO.Haushaltsfuehrung
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
@@ -4339,7 +4351,10 @@ import AustrianLawLean.OoeJagdG.Verbote
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKAG.Aufsicht
 import AustrianLawLean.OoeKAG.Betrieb
+import AustrianLawLean.OoeKAG.Bewilligung
+import AustrianLawLean.OoeKAG.Dienste
 import AustrianLawLean.OoeKAG.Gebuehren
 import AustrianLawLean.OoeKAG.Kostenbeitrag
 import AustrianLawLean.OoeKAG.Patient
@@ -4360,12 +4375,17 @@ import AustrianLawLean.OoeLVBG.Arbeitszeit
 import AustrianLawLean.OoeLVBG.Ausbildungskosten
 import AustrianLawLean.OoeLVBG.Auszahlung
 import AustrianLawLean.OoeLVBG.Beendigung
+import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Dienstverhinderung
 import AustrianLawLean.OoeLVBG.Familienfreistellung
 import AustrianLawLean.OoeLVBG.Freistellungen
+import AustrianLawLean.OoeLVBG.Jubilaeum
 import AustrianLawLean.OoeLVBG.Kuendigung
+import AustrianLawLean.OoeLVBG.Mandat
+import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.OoeLVBG.Ueberstunden
 import AustrianLawLean.OoeLVBG.Urlaub
+import AustrianLawLean.OoeLVBG.Zuteilung
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoeNSchG.Baeume
@@ -4751,7 +4771,10 @@ import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
 import AustrianLawLean.SJG.Aufenthalt
 import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.SKAG.Aufsicht
 import AustrianLawLean.SKAG.Betrieb
+import AustrianLawLean.SKAG.Bewilligung
+import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
@@ -4995,7 +5018,10 @@ import AustrianLawLean.StGG.Volksstaemme
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
+import AustrianLawLean.StKAG.Aufsicht
 import AustrianLawLean.StKAG.Betrieb
+import AustrianLawLean.StKAG.Bewilligung
+import AustrianLawLean.StKAG.Dienste
 import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
@@ -5035,6 +5061,7 @@ import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGO.Aufsicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGO.Haushalt
+import AustrianLawLean.StmkGO.Haushaltsfuehrung
 import AustrianLawLean.StmkGO.Kontrolle
 import AustrianLawLean.StmkGO.Mandate
 import AustrianLawLean.StmkGO.Sitzung
