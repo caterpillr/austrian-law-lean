@@ -26,16 +26,20 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 23 Abs 3 Satz 3:** „Die Inanspruchnahme von eingefriedeten Grundstücken und Anlagen ist nur nach vorheriger Verständigung des
   Eigentümers zulässig.“
 
-**Geltungsbeginn.** § 12 Abs 1 und 5 gelten nach § 34 Abs 1 rückwirkend ab 1. Jänner 2026; davor verlangte Abs 1 eine
-„schriftlich erteilten“ Erlaubnis. § 12 Abs 2 bis 4: Fassung ab 19. Februar 2026. § 14 Abs 1 bis 4: seit 1. Jänner 2017 im hier
+## Geltungsbeginn
+
+§ 12 Abs 1 und 5 gelten nach § 34 Abs 1 rückwirkend ab 1. Jänner 2026; in der Fassung von 2017 bis 2025 sprach Abs 1 von
+einer ‚schriftlich erteilten‘ Erlaubnis. § 12 Abs 2 bis 4: gerechnet ab 20. Februar 2026. Das RIS führt die geltende Fassung
+ab 19. Februar 2026 und die vorige ‚bis 19.02.2026‘, die übrigen Änderungen derselben Novelle ab 20. Februar; für den 19. Februar
+gibt das Modell deshalb `none` (Kundmachung nicht gelesen). § 14 Abs 1 bis 4: seit 1. Jänner 2017 im hier
 gerechneten Teil gleich, nur Abs 4 Satz 2 sagt erst seit 20. Februar 2026 ‚physisch ausgestellt‘ (davor war jeder Ausweis
 zurückzustellen). § 23 Abs 1 bis 3 gelten im Wortlaut seit 2001. Vor der jeweiligen Grenze geben die Funktionen `none`.
 
-**Lesarten.**
+## Lesarten
+
 * **Fischerausweis bei Vermerk:** Abs 5 Satz 2 verlangt den Fischerausweis bei jeder Erlaubnis über zwei Wochen; eine Person nach
   Abs 2 Satz 2 kann die Eignung aber gerade nicht durch den Ausweis nachweisen. Ob sie ihn mitzuführen hat, ist `offen`.
-* **Höchstbetrag:** Die Indexänderung des zweitvorangegangenen Jahres ist Eingabe (eine je Kalenderjahr ab 2018, in Prozent mal
-  100); eine Rundung nennt § 14 Abs 2 nicht, der Betrag bleibt eine Bruchzahl.
+* **Höchstbetrag:** Die Indexänderung des zweitvorangegangenen Jahres ist Eingabe (eine je Kalenderjahr ab 2018, in Zehntelprozent); eine Rundung nennt § 14 Abs 2 nicht, der Betrag bleibt eine Bruchzahl.
 * **§ 23:** Befahren und Benützen gibt Abs 2 den Fischfangberechtigten nicht. Das ist kein Verbot aus anderem Grund, deshalb
   `none` und nicht „nein“.
 
@@ -44,12 +48,12 @@ zurückzustellen). § 23 Abs 1 bis 3 gelten im Wortlaut seit 2001. Vor der jewei
 Keine Entscheidung zu §§ 12, 14 oder 23 in der geltenden Fassung gefunden (Abfragen am 28. Dezember 2026: VwGH und
 Landesverwaltungsgerichte zur Norm ‚Vlbg FischereiG‘, Landesverwaltungsgerichte Volltext ‚Fischereigesetz‘, Justiz Volltext
 ‚Vorarlberg Fischereigesetz‘; VfGH nicht abgefragt). Die 13 Treffer des VwGH betreffen das Fischereirecht als Privatrecht, Verfahren
-und das alte Gesetz; der eine Treffer der Justiz (OGH 11 Ob 26/91) ist nicht gelesen.
+und das alte Gesetz; der eine Treffer der Justiz (OGH 1 Ob 26/91) ist nicht gelesen.
 
 ## Befunde
 
-* **Eingefriedete Grundstücke (`eingefriedet_ohne_verstaendigung`):** Ohne vorherige Verständigung des Eigentümers darf niemand ein
-  eingefriedetes Grundstück in Anspruch nehmen, auch nicht der Bewirtschafter.
+* **Eingefriedete Grundstücke (`eingefriedet_ohne_verstaendigung`):** Nach § 23 dürfen weder der Bewirtschafter noch
+  Fischfangberechtigte ein eingefriedetes Grundstück ohne vorherige Verständigung des Eigentümers in Anspruch nehmen.
 * **Fischfangberechtigte nur zu Fuß (`inanspruchnahme`):** § 23 Abs 2 gibt ihnen das Betreten, nicht das Befahren.
 
 ## Nicht modelliert
@@ -77,7 +81,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 @nicht-modelliert 20000571/p14/abs5: Geltung nach dem Bodenseefischereigesetz, das hier nicht modelliert ist. -/
 def standErlaubnis : Datum := ⟨2026, 1, 1⟩
 /-- Seit diesem Tag gelten § 12 Abs 2 bis 4 und 6 in der gelesenen Fassung. -/
-def standInhalt : Datum := ⟨2026, 2, 19⟩
+def standInhalt : Datum := ⟨2026, 2, 20⟩
 /-- Seit diesem Tag ist § 14 Abs 4 Satz 2 auf physisch ausgestellte Ausweise beschränkt, und § 27 Abs 2 gilt in der gelesenen Fassung. -/
 def standNovelle2026 : Datum := ⟨2026, 2, 20⟩
 /-- Beginn der Fassung von § 14 Abs 1 bis 4 nach LGBl Nr 80/2016 (Vorfassung, soweit hier gerechnet, gleich). -/
@@ -131,22 +135,25 @@ example : erlaubnisVollstaendig ⟨2026, 3, 1⟩ musterAngaben 15 true false = s
     erlaubnisVollstaendig ⟨2026, 3, 1⟩ musterAngaben 15 false false = some true ∧
     erlaubnisVollstaendig ⟨2026, 3, 1⟩ { musterAngaben with gebiet := false } 1 false false = some false ∧
     erlaubnisVollstaendig ⟨2026, 3, 1⟩ { musterAngaben with wohnort := false } 1 false false = some false ∧
-    erlaubnisVollstaendig ⟨2026, 2, 19⟩ musterAngaben 1 false false = some true ∧
-    erlaubnisVollstaendig ⟨2026, 2, 18⟩ musterAngaben 1 false false = none := by decide
+    erlaubnisVollstaendig ⟨2026, 2, 20⟩ musterAngaben 1 false false = some true ∧
+    erlaubnisVollstaendig ⟨2026, 2, 19⟩ musterAngaben 1 false false = none := by decide
 
-/-- § 12 Abs 4: Die Aufzeichnungen über die Erlaubnisse müssen die Angaben des Abs 3 enthalten, und der Behörde wie dem Aufseher ist
-auf Verlangen Einsicht zu gewähren.
+/-- § 12 Abs 4: Die Aufzeichnungen müssen die Angaben des Abs 3 enthalten, und Behörde wie Aufseher ist auf Verlangen Einsicht zu
+gewähren. Ob zu den „Angaben“ auch der Begleitvermerk (Abs 3 Satz 2) gehört, sagt der Text nicht eindeutig: Fehlt nur er, ist das
+Ergebnis `offen`.
 
 @key 20000571/p12/abs4 -/
-def aufzeichnungGenuegt (stichtag : Datum) (eintrag : Angaben) (einsichtBeiVerlangen : Bool) : Option Bool :=
+def aufzeichnungGenuegt (stichtag : Datum) (eintrag : Angaben) (vermerkNoetig vermerk einsichtBeiVerlangen : Bool) : Option Wertung :=
   if Datum.lt stichtag standInhalt then none else
-    some (eintrag.name && eintrag.geburtsdatum && eintrag.wohnort && eintrag.bewirtschafter && eintrag.zeitraum &&
-      eintrag.gebiet && einsichtBeiVerlangen)
+    some (und (ofBool (eintrag.name && eintrag.geburtsdatum && eintrag.wohnort && eintrag.bewirtschafter && eintrag.zeitraum &&
+      eintrag.gebiet && einsichtBeiVerlangen)) (if vermerkNoetig && !vermerk then offen else ja))
 
-example : aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben true = some true ∧
-    aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben false = some false ∧
-    aufzeichnungGenuegt ⟨2026, 3, 1⟩ { musterAngaben with name := false } true = some false ∧
-    aufzeichnungGenuegt ⟨2026, 2, 18⟩ musterAngaben true = none := by decide
+example : aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben false false true = some ja ∧
+    aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben false false false = some nein ∧
+    aufzeichnungGenuegt ⟨2026, 3, 1⟩ { musterAngaben with name := false } false false true = some nein ∧
+    aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben true false true = some offen ∧
+    aufzeichnungGenuegt ⟨2026, 3, 1⟩ musterAngaben true true true = some ja ∧
+    aufzeichnungGenuegt ⟨2026, 2, 19⟩ musterAngaben false false true = none := by decide
 
 /-! ## Was beim Fischen mitzuführen ist (§ 12 Abs 5) -/
 
@@ -227,12 +234,13 @@ example : ausweisAuszustellen ⟨2026, 3, 1⟩ true ja = some ja ∧ ausweisAusz
 
 @key 20000571/p14/abs1/satz2 -/
 def zusatzNoetig (geburt ausstellung : Datum) (behinderungLitB : Bool) : Option Wertung :=
-  if Datum.lt ausstellung standAusweis then none else
+  if Datum.lt ausstellung standAusweis || Datum.lt ausstellung geburt then none else
     some (oder (ofBool behinderungLitB) (Fischerei.unterBisVollendet geburt ausstellung 16))
 
 example : zusatzNoetig ⟨2010, 3, 1⟩ ⟨2026, 2, 28⟩ false = some ja ∧ zusatzNoetig ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ false = some offen ∧
     zusatzNoetig ⟨2010, 3, 1⟩ ⟨2026, 3, 2⟩ false = some nein ∧ zusatzNoetig ⟨1990, 3, 1⟩ ⟨2026, 3, 1⟩ true = some ja ∧
-    zusatzNoetig ⟨2005, 3, 1⟩ ⟨2016, 12, 31⟩ false = none := by decide
+    zusatzNoetig ⟨2005, 3, 1⟩ ⟨2016, 12, 31⟩ false = none ∧
+    zusatzNoetig ⟨2030, 1, 1⟩ ⟨2026, 1, 1⟩ false = none := by decide
 
 /-- § 14 Abs 2 Satz 3: Höchstbetrag des Kostenersatzes in Cent (nicht gerundet) nach einer Kette von Indexänderungen. Jeder Eintrag
 ist die durchschnittliche Änderung des Lebenshaltungskostenindex im zweitvorangegangenen Jahr in Zehntelprozent, der erste für 2018,
@@ -276,9 +284,9 @@ example : mitBescheidZuEntziehen ⟨2026, 3, 1⟩ ja false = some ja ∧ mitBesc
 ausgestellter, davor nach dem Wortlaut jeder. `tag`: Tag des Entzugs.
 
 @key 20000571/p14/abs4/satz2 -/
-def zurueckzustellen (tag : Datum) (entzogen physisch : Bool) : Option Bool :=
-  if Datum.lt tag standAusweis then none else
-    some (entzogen && (physisch || Datum.lt tag standNovelle2026))
+def zurueckzustellen (stichtag : Datum) (entzogen physisch : Bool) : Option Bool :=
+  if Datum.lt stichtag standAusweis then none else
+    some (entzogen && (physisch || Datum.lt stichtag standNovelle2026))
 
 example : zurueckzustellen ⟨2026, 3, 1⟩ true true = some true ∧ zurueckzustellen ⟨2026, 2, 20⟩ true false = some false ∧
     zurueckzustellen ⟨2026, 2, 19⟩ true false = some true ∧ zurueckzustellen ⟨2026, 3, 1⟩ false true = some false ∧
@@ -294,22 +302,26 @@ Personen mit Hauptwohnsitz im Land nennt das Gesetz keine bestimmte Bezirkshaupt
 (Vorfassung nicht gelesen).
 
 @key 20000571/p27/abs2/satz2 -/
-def entzugsBehoerde (tag : Datum) (hauptwohnsitzInVorarlberg : Bool) : Option EntzugsBehoerde :=
-  if Datum.lt tag standNovelle2026 || hauptwohnsitzInVorarlberg then none else some .bregenz
+def entzugsBehoerde (stichtag : Datum) (hauptwohnsitzInVorarlberg : Bool) : Option EntzugsBehoerde :=
+  if Datum.lt stichtag standNovelle2026 || hauptwohnsitzInVorarlberg then none else some .bregenz
 
 example : entzugsBehoerde ⟨2026, 3, 1⟩ false = some .bregenz ∧ entzugsBehoerde ⟨2026, 3, 1⟩ true = none ∧
     entzugsBehoerde ⟨2026, 2, 19⟩ false = none := by decide
 
 /-- § 32b Abs 2: Ein vor dem 1. Jänner 2022 ausgestellter Ausweis einer Person, die die fachliche Eignung nach § 13 Abs 3 (alte
-Zählung) nachgewiesen hatte, gilt weiterhin als Nachweis der fachlichen Eignung zur Ausübung des Fischfangs. `none`: die Regel erfasst
-den Ausweis nicht.
+Zählung) nachgewiesen hatte, gilt weiterhin als Nachweis der fachlichen Eignung zur Ausübung des Fischfangs. `abgelaufen`: Der
+Ausweis hat seine Gültigkeit nach § 14 Abs 1 letzter Satz verloren; ob er dann noch als Nachweis gilt, sagt § 32b nicht (`none`).
+`none` auch, wenn die Regel den Ausweis nicht erfasst.
 
-@key 20000571/p32b/abs2 -/
-def altausweisGiltAlsNachweis (ausstellung : Datum) (eignungNachAltemAbs3 : Bool) : Option Bool :=
-  if Datum.lt ausstellung ⟨2022, 1, 1⟩ && eignungNachAltemAbs3 then some true else none
+@key 20000571/p32b/abs2
+@nicht-modelliert 20000571/p32b/abs1: Inkrafttreten der Novelle und Verordnungserlassung.
+@nicht-modelliert 20000571/p34/abs1: Inkrafttreten; als Stichtag `standErlaubnis` verwendet. -/
+def altausweisGiltAlsNachweis (ausstellung : Datum) (eignungNachAltemAbs3 abgelaufen : Bool) : Option Bool :=
+  if Datum.lt ausstellung ⟨2022, 1, 1⟩ && eignungNachAltemAbs3 && !abgelaufen then some true else none
 
-example : altausweisGiltAlsNachweis ⟨2021, 12, 31⟩ true = some true ∧ altausweisGiltAlsNachweis ⟨2022, 1, 1⟩ true = none ∧
-    altausweisGiltAlsNachweis ⟨2015, 5, 1⟩ false = none := by decide
+example : altausweisGiltAlsNachweis ⟨2021, 12, 31⟩ true false = some true ∧
+    altausweisGiltAlsNachweis ⟨2022, 1, 1⟩ true false = none ∧ altausweisGiltAlsNachweis ⟨2018, 5, 1⟩ true true = none ∧
+    altausweisGiltAlsNachweis ⟨2015, 5, 1⟩ false false = none := by decide
 
 /-! ## Fremde Grundstücke und Anlagen (§ 23) -/
 
@@ -332,6 +344,8 @@ structure Lage where
   erforderlich : Wertung
   sonstNichtZumutbar : Wertung
   imNotwendigenAusmass : Wertung
+  /-- Abs 3 Satz 2: unter möglichster Schonung der Interessen der Eigentümer. -/
+  schonend : Wertung
   eingefriedet : Bool
   verstaendigt : Bool
 
@@ -343,12 +357,12 @@ Fischfangberechtigte gibt § 23 kein Recht (ein anderer Titel, etwa die Zustimmu
 @key 20000571/p23/abs1
 @key 20000571/p23/abs2
 @key 20000571/p23/abs3 -/
-def inanspruchnahme (tag : Datum) (w : Wer) (a : Art) (l : Lage) : Option Wertung :=
-  if Datum.lt tag ⟨2001, 1, 1⟩ || (w == .fischfangberechtigte && a != .betreten) then none else
+def inanspruchnahme (stichtag : Datum) (w : Wer) (a : Art) (l : Lage) : Option Wertung :=
+  if Datum.lt stichtag ⟨2001, 1, 1⟩ || (w == .fischfangberechtigte && a != .betreten) then none else
     some (und (und l.erforderlich l.sonstNichtZumutbar)
-      (und l.imNotwendigenAusmass (ofBool (!l.eingefriedet || l.verstaendigt))))
+      (und l.imNotwendigenAusmass (und l.schonend (ofBool (!l.eingefriedet || l.verstaendigt)))))
 
-def musterLage : Lage := ⟨ja, ja, ja, false, false⟩
+def musterLage : Lage := ⟨ja, ja, ja, ja, false, false⟩
 
 example : inanspruchnahme ⟨2026, 3, 1⟩ .bewirtschafter .befahren musterLage = some ja ∧
     inanspruchnahme ⟨2026, 3, 1⟩ .fischfangberechtigte .betreten musterLage = some ja ∧
@@ -358,10 +372,11 @@ example : inanspruchnahme ⟨2026, 3, 1⟩ .bewirtschafter .befahren musterLage 
     inanspruchnahme ⟨2026, 3, 1⟩ .fischfangberechtigte .betreten
       { musterLage with eingefriedet := true, verstaendigt := true } = some ja ∧
     inanspruchnahme ⟨2026, 3, 1⟩ .fischfangberechtigte .betreten { musterLage with sonstNichtZumutbar := nein } = some nein ∧
+    inanspruchnahme ⟨2026, 3, 1⟩ .bewirtschafter .betreten { musterLage with schonend := nein } = some nein ∧
     inanspruchnahme ⟨2001, 1, 1⟩ .bewirtschafter .betreten { musterLage with erforderlich := offen } = some offen ∧
     inanspruchnahme ⟨2000, 12, 31⟩ .bewirtschafter .betreten musterLage = none := by decide
 
-/-- Ein eingefriedetes Grundstück darf ohne Verständigung nie in Anspruch genommen werden, gleich wie dringend. -/
+/-- Nach § 23 darf ein eingefriedetes Grundstück ohne Verständigung nicht in Anspruch genommen werden, gleich wie dringend. -/
 theorem eingefriedet_ohne_verstaendigung (t : Datum) (w : Wer) (a : Art) (l : Lage) (h : l.eingefriedet = true)
     (hv : l.verstaendigt = false) (r : Wertung) (e : inanspruchnahme t w a l = some r) : r = nein := by
   unfold inanspruchnahme at e
@@ -369,7 +384,7 @@ theorem eingefriedet_ohne_verstaendigung (t : Datum) (w : Wer) (a : Art) (l : La
   · simp at e
   · simp only [h, hv, Bool.not_true, Bool.or_self, ofBool, Option.some.injEq] at e
     subst e
-    cases l.erforderlich <;> cases l.sonstNichtZumutbar <;> cases l.imNotwendigenAusmass <;> rfl
+    cases l.erforderlich <;> cases l.sonstNichtZumutbar <;> cases l.imNotwendigenAusmass <;> cases l.schonend <;> rfl
 
 example : ∀ r, inanspruchnahme ⟨2026, 3, 1⟩ .bewirtschafter .betreten { musterLage with eingefriedet := true } = some r →
     r = nein := fun r e => eingefriedet_ohne_verstaendigung _ _ _ _ rfl rfl r e

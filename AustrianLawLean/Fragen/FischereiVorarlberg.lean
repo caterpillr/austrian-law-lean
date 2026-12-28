@@ -17,14 +17,14 @@ open AustrianLawLean.VbgFischG
 
 /-- **Frage:** Der Weg zum Bach führt nur über eine eingezäunte Wiese. Sie haben eine Erlaubnis zum Fischen. Dürfen Sie einfach
 darüber gehen? **Antwort:** Nein. Ein eingefriedetes Grundstück darf erst nach Verständigung des Eigentümers betreten werden (§ 23
-Abs 3); mit Verständigung ja, wenn es keinen zumutbaren öffentlichen Weg gibt. -/
+Abs 3); mit Verständigung ja, wenn es keinen zumutbaren, jedermann zugänglichen Weg gibt. -/
 theorem frage_eingezaeunte_wiese :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten { Erlaubnis.musterLage with eingefriedet := true } = some nein ∧
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten
       { Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some ja := by decide
 
-/-- **Frage:** Darf man dort auch mit dem Auto über das fremde Feld zum Wasser fahren? **Antwort:** Offen im Gesetz: § 23 gibt
-Fischfangberechtigten nur das Betreten; das Befahren erlaubt er nur dem Bewirtschafter. Ein anderes Recht, etwa eine Zustimmung,
+/-- **Frage:** Darf man dort auch mit dem Auto über das fremde Feld zum Wasser fahren? **Antwort:** § 23 gibt
+Fischfangberechtigten kein Recht dazu, nur das Betreten; das Befahren erlaubt er nur dem Bewirtschafter. Ein anderes Recht, etwa eine Zustimmung,
 ist nicht geprüft. -/
 theorem frage_mit_dem_auto :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .befahren Erlaubnis.musterLage = none ∧
@@ -51,16 +51,17 @@ theorem frage_gar_nicht_fischen :
 Nein. § 22 Abs 3 lit c nennt mitgeführte Geräte, Behältnisse und Transportmittel, nicht die Person; das Auto und den Rucksack darf er
 bei einer angehaltenen Person durchsuchen. -/
 theorem frage_aufseher_durchsuchung :
-    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ Aufseher.musterAngler .koerper true = some false ∧
-    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ Aufseher.musterAngler .behaeltnis true = some true ∧
-    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ Aufseher.musterAngler .transportmittel true = some true := by decide
+    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .koerper true = some nein ∧
+    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .behaeltnis true = some ja ∧
+    Aufseher.darfDurchsuchen ⟨2026, 6, 1⟩ true Aufseher.musterAngler .transportmittel true = some ja := by decide
 
-/-- **Frage:** Ihr Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen? **Antwort:** Nein, wenn Sie die
-Eignung damals nach dem früheren § 13 Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
-theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true = some true := by decide
+/-- **Frage:** Ihr Fischerausweis wurde 2018 ausgestellt. Müssen Sie die Eignung neu nachweisen? **Antwort:** Nein, wenn es kein
+abgelaufener Jugendausweis ist und Sie die Eignung damals nach dem früheren § 13 Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
+theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true false = some true := by decide
 
 /-- **Frage:** Eine Behörde lässt eine geschützte Fischart mit Bescheid fangen und stellt den Bescheid am 1. Juni 2026 ins Internet.
-Kann eine Umweltorganisation noch am 13. Juli Beschwerde erheben? **Antwort:** Ja. Der Bescheid gilt zwei Wochen nach Beginn der
+Die Art ist nach der FFH-Richtlinie
+geschützt. Kann eine anerkannte Umweltorganisation noch am 13. Juli Beschwerde erheben? **Antwort:** Ja. Der Bescheid gilt zwei Wochen nach Beginn der
 Veröffentlichung als zugestellt, von da läuft die vierwöchige Frist bis 13. Juli (§ 29b Abs 2, § 7 Abs 4 VwGVG). -/
 theorem frage_beschwerde_umweltorganisation :
     Verfahren.beschwerdeberechtigt ⟨2026, 6, 1⟩ true (.ausnahme15 true) = some true ∧
