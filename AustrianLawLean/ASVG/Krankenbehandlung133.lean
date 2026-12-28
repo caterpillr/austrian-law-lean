@@ -175,18 +175,21 @@ inductive Dauerlage where
   | neuNachEnde
   deriving DecidableEq, Repr
 
-/-- § 134 Abs 1 bis 3: Wird die Krankenbehandlung am `tag` noch gewährt? Widersprechen Lage und Daten einander (`tag` nach dem Ende
-bei `waehrendVersicherung`, Versicherungsfall nicht nach dem Ende bei `neuNachEnde`), `offen`. Bei neuem Fall nach dem Ende höchstens 182 Tage ab
-Versicherungsfall `vf` oder ab Ende `ende`; weichen die Lesarten ab, `offen`. `gedeckt` sagt, ob der Fall überhaupt gedeckt ist
+/-- § 134 Abs 1 bis 3: Wird die Krankenbehandlung am `tag` noch gewährt? `ende` ist das Ende der Versicherung,
+`endeAnspruchZ1` das Ende eines Anspruchs auf eine Leistung nach § 122 Abs 2 Z 1 (`none`, wenn es keinen gibt). Derselbe
+Versicherungsfall bleibt ohne Grenze nur, wenn er vor einem der beiden Enden eingetreten ist. Widersprechen Lage und Daten einander
+(`tag` nach dem Ende bei `waehrendVersicherung`, Versicherungsfall nach beiden Enden bei `selberVersicherungsfall`,
+Versicherungsfall nicht nach dem Ende bei `neuNachEnde`), `offen`. Bei neuem Fall nach dem Ende höchstens 182 Tage ab
+Versicherungsfall `vf` oder ab `ende`; weichen die Lesarten ab, `offen`. `gedeckt` sagt, ob der Fall überhaupt gedeckt ist
 (Modul `ASVG.Schutzfrist122`).
     @key 10008147/p134/abs1
     @key 10008147/p134/abs2
     @key 10008147/p134/abs3 -/
-def wirdGewaehrt (lage : Dauerlage) (gedeckt : Wertung) (ende vf tag : Datum) : Wertung :=
+def wirdGewaehrt (lage : Dauerlage) (gedeckt : Wertung) (ende : Datum) (endeAnspruchZ1 : Option Datum) (vf tag : Datum) : Wertung :=
   if tag.lt vf then nein
   else match lage with
-    | .waehrendVersicherung => if tag.le ende then ja else offen
-    | .selberVersicherungsfall => ja
+    | .waehrendVersicherung => if tag.le ende then gedeckt else offen
+    | .selberVersicherungsfall => if vf.le ende || endeAnspruchZ1.any (fun z => vf.le z) then gedeckt else offen
     | .neuNachEnde =>
       if vf.le ende then offen else und gedeckt
         (if tag.toTag ≤ ende.toTag + 182 then ja
@@ -196,14 +199,25 @@ def wirdGewaehrt (lage : Dauerlage) (gedeckt : Wertung) (ende vf tag : Datum) : 
 /-- Neuer Fall 20 Tage nach Ende: in den ersten 26 Wochen ja, zwischen den beiden Lesarten offen, danach nein; derselbe Fall ohne
 Grenze. -/
 theorem asvg_dauer_26_wochen :
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 9, 29⟩ = ja ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 9, 30⟩ = offen ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 10, 19⟩ = nein ∧
-    wirdGewaehrt .selberVersicherungsfall nein ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ = ja ∧
-    wirdGewaehrt .waehrendVersicherung offen ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = nein ∧
-    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = ja ∧
-    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = offen ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = offen := by decide +kernel
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 20⟩ ⟨2026, 9, 29⟩ = ja ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 20⟩ ⟨2026, 9, 30⟩ = offen ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 20⟩ ⟨2026, 10, 19⟩ = nein ∧
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ = ja ∧
+    wirdGewaehrt .waehrendVersicherung offen ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = nein ∧
+    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = ja ∧
+    wirdGewaehrt .waehrendVersicherung ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = offen ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = offen := by decide +kernel
+
+/-- § 134 Abs 2: Derselbe Fall ohne Zeitgrenze nur mit Deckung und wenn er vor dem Ende der Versicherung (auch am letzten Tag) oder
+vor dem Ende eines Anspruchs nach § 122 Abs 2 Z 1 eingetreten ist. -/
+theorem asvg_derselbe_fall_vor_dem_ende :
+    wirdGewaehrt .selberVersicherungsfall nein ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ = nein ∧
+    wirdGewaehrt .selberVersicherungsfall offen ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ = offen ∧
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 31⟩ ⟨2029, 1, 1⟩ = ja ∧
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 1⟩ ⟨2029, 1, 1⟩ = offen ∧
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 6, 30⟩ ⟨2029, 1, 1⟩ = ja ∧
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 7, 1⟩ ⟨2029, 1, 1⟩ = offen := by
+  decide +kernel
 
 /-! ## § 135: ärztliche Hilfe und Gleichgestelltes -/
 
@@ -229,8 +243,9 @@ structure Nachweise where
   psychotherapeutischeZuweisung : Bool
   /-- Nummer der Behandlung im Abrechnungszeitraum (ab 1). -/
   nummer : Nat
-  /-- Ärztliche Untersuchung (§ 2 Abs 2 Z 1 Ärztegesetz) nachgewiesen. -/
-  untersucht : Bool
+  /-- Ärztliche Untersuchung (§ 2 Abs 2 Z 1 Ärztegesetz) nachgewiesen, die vor der zweiten Behandlung dieses
+  Abrechnungszeitraums stattgefunden hat (vor oder nach der ersten). Eine spätere Untersuchung zählt nicht. -/
+  untersuchtVorZweiter : Bool
 
 /-- Klinisch-psychologische Behandlung gibt es erst seit 1. Jänner 2024. -/
 def klinischAb : Datum := ⟨2024, 1, 1⟩
@@ -246,7 +261,7 @@ Verschreibung; Diagnostik auf Verschreibung oder Zuweisung; klinisch-psychologis
 def gleichgestellt (b : Behandlung) (n : Nachweise) (tag : Datum) : Option Wertung :=
   if n.nummer = 0 then none
   else
-    let untersuchung : Wertung := if n.untersucht then ja else if n.nummer = 1 then offen else nein
+    let untersuchung : Wertung := if n.untersuchtVorZweiter then ja else if n.nummer = 1 then offen else nein
     some (seit stichtag135 tag <| und (ofBool n.berechtigt) <| match b with
       | .physiotherapie => ofBool n.verschreibung
       | .logopaedie => ofBool n.verschreibung
@@ -328,13 +343,16 @@ def transportMoeglich (gehunfaehig satzung aerztlichBescheinigt : Wertung) : Wer
 theorem asvg_transport_braucht_attest (g s : Wertung) : transportMoeglich g s nein = nein ∧ begleitperson nein g = nein := by
   cases g <;> cases s <;> decide +kernel
 
-/-- § 135 Abs 6: 20 Prozent des Vertragshonorars bei Psychotherapie, nur wenn Gesamtverträge nach § 349 Abs 2 bestehen; `none` sonst.
+/-- § 135 Abs 6: 20 Prozent des Vertragshonorars bei Psychotherapie, zu zahlen an den Vertragspartner, wenn Gesamtverträge nach
+§ 349 Abs 2 bestehen. `none`: Abs 6 ordnet keinen Beitrag an (kein Vertragspartner, etwa Wahltherapie, oder kein Gesamtvertrag);
+was dann zu zahlen und zu erstatten ist, rechnet diese Funktion nicht.
     @key 10008147/p135/abs6 -/
-def behandlungsbeitrag (gesamtvertrag : Bool) (vertragshonorarCent : Nat) : Option Nat :=
-  if gesamtvertrag then some (vertragshonorarCent * 20 / 100) else none
+def behandlungsbeitrag (beiVertragspartner gesamtvertrag : Bool) (vertragshonorarCent : Nat) : Option Nat :=
+  if beiVertragspartner && gesamtvertrag then some (vertragshonorarCent * 20 / 100) else none
 
 theorem asvg_behandlungsbeitrag_nur_mit_vertrag (h : Nat) :
-    behandlungsbeitrag false h = none ∧ behandlungsbeitrag true 10000 = some 2000 := by
+    behandlungsbeitrag true false h = none ∧ behandlungsbeitrag false true h = none ∧
+    behandlungsbeitrag true true 10000 = some 2000 := by
   simp [behandlungsbeitrag]
 
 /-! ## §§ 131a, 131b: vertragsloser Zustand -/
@@ -381,9 +399,9 @@ theorem asvg_tumorzuschuss_nur_ambulant (a b : Bool) :
 /-! ## Weitere Grenzfälle -/
 
 /-- Versicherungsfall am Tag nach dem Ende: Beide Lesarten der 26 Wochen fallen zusammen. -/
-example : wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 29⟩ = ja ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ = nein ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2026, 10, 18⟩ = offen := by decide +kernel
+example : wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 1⟩ ⟨2026, 9, 29⟩ = ja ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 1⟩ ⟨2026, 9, 30⟩ = nein ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 20⟩ ⟨2026, 10, 18⟩ = offen := by decide +kernel
 
 example : geschuldet nein ja nein = nein ∧ transportMoeglich nein ja ja = nein ∧
     gleichgestellt .physiotherapie ⟨true, true, false, 1, false⟩ ⟨2020, 1, 1⟩ = some ja := by decide +kernel

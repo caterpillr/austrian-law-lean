@@ -34,14 +34,14 @@ open ASVG.Krankenbehandlung133 AustrianLawLean.Grundlagen.Wertung.Wertung in
     (§ 134 Abs 2 ASVG). Eine neue Krankheit, die erst nach dem Ende eintritt und noch gedeckt ist, wird höchstens 26 Wochen lang
     behandelt (§ 134 Abs 3 ASVG). -/
 theorem frage_asvg_dauer_nach_ende :
-    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = ja ∧
-    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ ⟨2026, 4, 20⟩ ⟨2027, 3, 1⟩ = nein := by
+    wirdGewaehrt .selberVersicherungsfall ja ⟨2026, 3, 31⟩ none ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = ja ∧
+    wirdGewaehrt .neuNachEnde ja ⟨2026, 3, 31⟩ none ⟨2026, 4, 20⟩ ⟨2027, 3, 1⟩ = nein := by
   decide +kernel
 
 open ASVG.Schutzfrist122 AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Sie waren beim Antritt Ihrer neuen Stelle in Österreich schon krank. Zahlt die Kasse die Behandlung?
-    **Antwort:** Ja. Die Leistungen aus der Krankheit werden auch gewährt, wenn die Krankheit bei Beginn der Versicherung schon
-    bestanden hat (§ 122 Abs 1 ASVG). Für Leistungen, die nicht aus der Krankheit kommen, sagt dieser Satz nichts. -/
+    **Antwort:** Ja, wenn Sie bei der neuen Stelle krankenversichert sind, also nicht nur geringfügig arbeiten. Dann zahlt die Kasse
+    auch für eine Krankheit, die bei Beginn schon bestanden hat (§ 122 Abs 1 ASVG). Für andere Leistungen sagt dieser Satz nichts. -/
 theorem frage_asvg_vorerkrankung :
     gedecktKrankheit ⟨2026, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2026, 1, 5⟩ ja = ja := by
   decide +kernel
@@ -91,9 +91,9 @@ theorem frage_asvg_schoenheitsoperation :
 
 open ASVG.Krankenbehandlung133 AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Zählt in Österreich Physiotherapie oder Psychotherapie ohne ärztliche Verschreibung als Kassenleistung?
-    **Antwort:** Nicht unbedingt. Physiotherapie braucht eine ärztliche Verschreibung. Psychotherapie braucht keine, aber eine ärztliche
-    Untersuchung vor der zweiten Stunde im selben Abrechnungszeitraum (§ 135 Abs 1 ASVG). Beides gilt nur bei dazu berechtigten
-    Behandelnden. -/
+    **Antwort:** Physiotherapie nein, sie braucht eine ärztliche Verschreibung. Psychotherapie ja, wenn vor der zweiten Stunde im
+    selben Abrechnungszeitraum eine ärztliche Untersuchung stattgefunden hat (§ 135 Abs 1 ASVG). Beides gilt nur bei dazu
+    berechtigten Behandelnden. -/
 theorem frage_asvg_physio_psychotherapie :
     gleichgestellt .physiotherapie ⟨true, false, false, 1, false⟩ ⟨2026, 3, 2⟩ = some nein ∧
     gleichgestellt .psychotherapie ⟨true, false, false, 2, false⟩ ⟨2026, 3, 2⟩ = some nein ∧

@@ -315,6 +315,8 @@ inductive Zeile
   | stmkHausstand
   | kuendigungsanfechtung
   | krankenschutzNachJob
+  | krankenschutzNachVersicherung
+  | wochengeldNachJob
   | noeAnfechtung
   | ooeAnfechtung
   | sbgAnfechtung
@@ -412,6 +414,8 @@ def dauer : Zeile → Dauer
   | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
   | .krankenschutzNachJob => .wochen 6
+  | .krankenschutzNachVersicherung => .wochen 6
+  | .wochengeldNachJob => .wochen 32
   | .noeAnfechtung => .monate 1
   | .ooeAnfechtung => .monate 6
   | .sbgAnfechtung => .monate 6
@@ -649,6 +653,7 @@ inductive Beginn
   | endeMassnahme
   | endeArbeitsverhaeltnis
   | endePflichtversicherung
+  | endeAnspruchsberechtigung
   | beginnErstesArbeitsverhaeltnis
   | todAnwartschaft
   | antragsmonat
@@ -783,7 +788,8 @@ def beginn : Zeile → Beginn
   | .kjhtMassnahmeBeendet => .endeMassnahme
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
-  | .krankenschutzNachJob => .endePflichtversicherung
+  | .krankenschutzNachJob | .wochengeldNachJob => .endePflichtversicherung
+  | .krankenschutzNachVersicherung => .endeAnspruchsberechtigung
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
@@ -837,7 +843,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
-  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .krankenschutzNachJob => .keine
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
   | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
@@ -888,6 +894,20 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     ohne Verschiebung vom freien Tag. -/
 theorem wirkt_krankenschutzNachJob (a : Datum) :
     ASVG.Schutzfrist122.fristende ⟨true, 365, 365, Grundlagen.Wertung.Wertung.ja, a, none, 0, 0⟩ = (dauer .krankenschutzNachJob).ab a := rfl
+
+/-- § 122 Abs 3a ASVG: Die Schutzfrist der Fachfunktion endet mit dem letzten Tag der Tabelle. -/
+theorem wirkt_krankenschutzNachVersicherung :
+    ASVG.Schutzfrist122.gedecktDreia true ⟨2026, 3, 31⟩ ((dauer .krankenschutzNachVersicherung).ab ⟨2026, 3, 31⟩) .nein .krankheit
+        = .ja ∧
+    ASVG.Schutzfrist122.gedecktDreia true ⟨2026, 3, 31⟩ (((dauer .krankenschutzNachVersicherung).ab ⟨2026, 3, 31⟩).plusTage 1) .nein
+        .krankheit = .nein := by decide +kernel
+
+/-- § 122 Abs 3 ASVG: Die 32 Wochen der Fachfunktion sind die Dauer der Tabelle, der Versicherungsfall am letzten Tag zählt noch. -/
+theorem wirkt_wochengeldNachJob :
+    ASVG.Schutzfrist122.mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ((dauer .wochengeldNachJob).ab ⟨2025, 12, 31⟩) 12 .sonst none
+        = some .ja ∧
+    ASVG.Schutzfrist122.mutterschaft ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ (((dauer .wochengeldNachJob).ab ⟨2025, 12, 31⟩).plusTage 1) 12
+        .sonst none = some .nein := by decide +kernel
 
 /-- Heeresfahrlehrer (§ 116 Abs 5 KFG): Die Fachfunktion rechnet mit der Dauer der Tabelle. -/
 theorem wirkt_heeresfahrlehrer (a b : Datum) :

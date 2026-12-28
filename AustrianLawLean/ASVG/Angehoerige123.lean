@@ -85,13 +85,16 @@ inductive Verhaeltnis123 where
   deriving DecidableEq, Repr
 
 /-- § 123 Abs 2 Z 5 und Satz nach Z 6: Die ständige Hausgemeinschaft besteht auch bei vorübergehendem Aufenthalt, Ausbildung,
-Heilbehandlung oder Obsorge durch Dritte weiter. -/
-def hausgemeinschaft (lebtImHaushalt voruebergehendOderAusbildungOderHeilbehandlung obsorgeDritterAufKosten : Wertung) : Wertung :=
-  oder lebtImHaushalt (oder voruebergehendOderAusbildungOderHeilbehandlung obsorgeDritterAufKosten)
+zeitweiliger Heilbehandlung weiter, und bei Obsorge durch Dritte, die auf Veranlassung der versicherten Person und überwiegend auf
+ihre Kosten oder auf Anordnung der Jugendfürsorge oder des Pflegschaftsgerichtes besteht. -/
+def hausgemeinschaft (lebtImHaushalt voruebergehendOderAusbildungOderHeilbehandlung obsorgeDritterAufKostenOderAnordnung : Wertung) :
+    Wertung :=
+  oder lebtImHaushalt (oder voruebergehendOderAusbildungOderHeilbehandlung obsorgeDritterAufKostenOderAnordnung)
 
 /-- § 123 Abs 2: Wer als Ehegatte, Partner oder Kind Angehöriger ist. Die übrigen Angaben zählen nur für die Art, die sie nennt: `hausgemeinschaft` für
 Stiefkinder und Enkel, `unentgeltlichOderBewilligt` und `dritterGradImHaushalt` (beide gepflegt und erzogen) für Pflegekinder.
-Die Altersgrenzen der Kinder rechnet das Modul `ASVG.Kindeseigenschaft`; `ja` heißt hier nur: im Kreis.
+Die Altersgrenzen der Kinder rechnet das Modul `ASVG.Kindeseigenschaft`; `ja` heißt hier nur: im Kreis
+(die Altersgrenze nimmt `anspruch` als eigene Eingabe).
     @key 10008147/p123/abs2
     @key 10008147/p123/abs11 -/
 def kreis (art : Verhaeltnis123) (gemeinschaft unentgeltlichOderBewilligt dritterGradImHaushalt : Wertung) : Wertung :=
@@ -236,19 +239,24 @@ theorem asvg_kinder_nie_nach_abs9 (w : Wertung) : ausgeschlossen .kindUndEnkel w
 
 /-! ## Zusammen -/
 
-/-- § 123: Anspruch des Angehörigen, wenn die Voraussetzungen vorliegen, die Kategorie erfüllt ist und weder Abs 9 noch Abs 10
-ausschließt. -/
-def anspruch (voraussetzungen kategorie ausschlussAbs9 ausschlussAbs10 : Wertung) : Wertung :=
-  alle [voraussetzungen, kategorie, nicht ausschlussAbs9, nicht ausschlussAbs10]
+/-- § 123: Anspruch des Angehörigen, wenn die Voraussetzungen vorliegen, die Kategorie erfüllt ist, die Altersgrenze des Abs 4
+eingehalten ist und weder Abs 9 noch Abs 10 ausschließt. `altersgrenze` kommt bei Kindern und Enkeln aus
+`ASVG.Kindeseigenschaft.angehoerig` (bis 18 ohne weiteres, danach nur mit den Gründen des Abs 4); bei allen anderen `ja`. -/
+def anspruch (voraussetzungen kategorie altersgrenze ausschlussAbs9 ausschlussAbs10 : Wertung) : Wertung :=
+  alle [voraussetzungen, kategorie, altersgrenze, nicht ausschlussAbs9, nicht ausschlussAbs10]
 
-theorem asvg_ausschluss_schlaegt (v k a : Wertung) :
-    anspruch v k ja a = nein ∧ anspruch v k a ja = nein ∧ anspruch ja ja nein nein = ja := by
-  cases v <;> cases k <;> cases a <;> decide
+theorem asvg_ausschluss_schlaegt (v k g a : Wertung) :
+    anspruch v k g ja a = nein ∧ anspruch v k g a ja = nein ∧ anspruch ja ja ja nein nein = ja := by
+  cases v <;> cases k <;> cases g <;> cases a <;> decide
+
+/-- Ein 40-jähriges Kind ohne Grund nach Abs 4 ist im Kreis, hat aber keinen Anspruch; ungeklärtes Alter bleibt offen. -/
+example : anspruch ja (kreis .kindOderWahlkind nein nein nein) nein nein nein = nein ∧
+    anspruch ja (kreis .kindOderWahlkind nein nein nein) offen nein nein = offen := by decide
 
 /-! ## Weitere Grenzfälle -/
 
 example : hausgemeinschaft nein ja nein = ja ∧ hausgemeinschaft nein nein ja = ja ∧ hausgemeinschaft nein nein nein = nein ∧
     kreis .ehegatteOderPartner nein nein nein = ja ∧ haushaltsfuehrend ⟨.imKreis, 10, ja, nein, nein, nein, nein⟩ = ja ∧
-    pflegend .verwandt 3 ja ja nein = nein ∧ durchSatzung ja ja nein = nein ∧ anspruch nein ja nein nein = nein := by decide
+    pflegend .verwandt 3 ja ja nein = nein ∧ durchSatzung ja ja nein = nein ∧ anspruch nein ja ja nein nein = nein := by decide
 
 end AustrianLawLean.ASVG.Angehoerige123

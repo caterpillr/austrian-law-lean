@@ -30,6 +30,10 @@ Zitate:
   die betreffende Person auf Grund dieses Bundesgesetzes oder auf Grund anderer gesetzlicher Vorschrift in der Krankenversicherung
   versichert ist oder wenn sie sich ins Ausland begibt.“
 
+* **§ 21a Abs 1 Satz 1 AlVG:** „Das aus vorübergehender Erwerbstätigkeit erzielte Nettoeinkommen in einem Kalendermonat ist auf das an
+  den verbleibenden Anspruchstagen gebührende Arbeitslosengeld in diesem Kalendermonat anzurechnen.“ (AlVG, Gesetzesnummer
+  `10008407`, `NOR40053737`.)
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -48,6 +52,8 @@ abgefragt.
 
 ## Annahmen und Lesarten
 
+* **Abs 2 Z 3:** Die Eigenschaft ‚nach § 21a AlVG kein Anspruch‘ wird für den Tag des Versicherungsfalls gefragt, weil § 21a das
+  Einkommen eines Monats auf die Anspruchstage dieses Monats anrechnet. Eine Frist nennt Z 3 nicht.
 * **Arbeitstag:** Sonntag und Feiertag nach dem ARG sind keine Arbeitstage. Ob der Samstag einer ist, ist offen; beide Lesarten
   werden gerechnet, bei Abweichung `offen`.
 * **Wortlautfragen:** Abs 3 Satz 2 nennt noch das Karenzgeld nach dem KGG (heute Kinderbetreuungsgeld); Abs 4 Satz 4 nennt Abs 3a
@@ -96,32 +102,41 @@ def arbeitsfrei (samstagFrei : Bool) (t : Tag) : Bool :=
 def naechsterArbeitstag (samstagFrei : Bool) (ende : Datum) : Tag :=
   verschiebeP (arbeitsfrei samstagFrei) 14 (ende.toTag + 1)
 
-/-- § 122 Abs 1 lit a und b: Tritt der Versicherungsfall am `vf` ein, wenn die Versicherung mit `ende` endet? Bis zum Ende `ja`;
-danach nur vor dem nächsten Arbeitstag. Ist der Samstag dabei entscheidend, `offen`.
+/-- § 122 Abs 1 lit a und b: Tritt der Versicherungsfall am `vf` in dieser Versicherung ein, die mit `beginn` begann und mit `ende`
+endet? Vor dem Beginn `nein` (für eine schon bestehende Krankheit siehe `gedecktKrankheit`; andere Versicherungen sind nicht
+gefragt), bis zum Ende `ja`, danach nur vor dem nächsten Arbeitstag. Ist der Samstag dabei entscheidend, `offen`; ebenso, wenn die
+Versicherung vor ihrem Beginn endet.
     @key 10008147/p122/abs1 -/
-def gedecktAbs1 (ende vf : Datum) : Wertung :=
+def gedecktAbs1 (beginn ende vf : Datum) : Wertung :=
   seit stichtag vf
-    (if vf.le ende then ja
+    (if ende.lt beginn then offen
+     else if vf.lt beginn then nein
+     else if vf.le ende then ja
      else if vf.toTag < naechsterArbeitstag false ende then ja
      else if naechsterArbeitstag true ende ≤ vf.toTag then nein
      else offen)
 
-/-- Am letzten Tag der Versicherung gedeckt, auch ohne Arbeitstagfrage. -/
-theorem asvg_abs1_waehrend_versicherung (e v : Datum) (h : v.le e = true) (h2 : v.lt stichtag = false) :
-    gedecktAbs1 e v = ja := by
-  simp [gedecktAbs1, seit, h, h2]
+/-- Vom Beginn bis zum letzten Tag der Versicherung gedeckt, auch ohne Arbeitstagfrage. -/
+theorem asvg_abs1_waehrend_versicherung (b e v : Datum) (h : v.le e = true) (hb : v.lt b = false) (he : e.lt b = false)
+    (h2 : v.lt stichtag = false) : gedecktAbs1 b e v = ja := by
+  simp [gedecktAbs1, seit, h, hb, he, h2]
+
+/-- Vor dem Beginn der Versicherung nicht gedeckt, auch wenn er vor dem Ende liegt. -/
+example : gedecktAbs1 ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 2, 28⟩ = nein ∧ gedecktAbs1 ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 3, 1⟩ = ja ∧
+    gedecktAbs1 ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 3, 1⟩ = offen := by decide +kernel
 
 /-- Endet die Versicherung am Freitag, 11. Dezember 2026, so sind Samstag und Sonntag offen (arbeitet man am Samstag, ist er schon
 der nächste Arbeitstag) und der Montag nicht mehr gedeckt. -/
-example : gedecktAbs1 ⟨2026, 12, 11⟩ ⟨2026, 12, 12⟩ = offen ∧ gedecktAbs1 ⟨2026, 12, 11⟩ ⟨2026, 12, 13⟩ = offen ∧
-    gedecktAbs1 ⟨2026, 12, 11⟩ ⟨2026, 12, 14⟩ = nein := by decide +kernel
+example : gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 12, 11⟩ ⟨2026, 12, 12⟩ = offen ∧
+    gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 12, 11⟩ ⟨2026, 12, 13⟩ = offen ∧
+    gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 12, 11⟩ ⟨2026, 12, 14⟩ = nein := by decide +kernel
 
 /-- § 122 Abs 1 Schlussteil Satz 2: Eine Krankheit, die bei Beginn der Versicherung schon bestand, ist mitgedeckt, obwohl der
 Versicherungsfall vor der Versicherung eingetreten ist. `bestehtBeiBeginn` zählt nur für eine Krankheit, die vor `beginn` begann;
 sonst entscheidet lit a und b.
     @key 10008147/p122/abs1/s1/satz2 -/
 def gedecktKrankheit (beginn ende krankheitBeginn : Datum) (bestehtBeiBeginn : Wertung) : Wertung :=
-  if krankheitBeginn.lt beginn then seit stichtag beginn bestehtBeiBeginn else gedecktAbs1 ende krankheitBeginn
+  if krankheitBeginn.lt beginn then seit stichtag beginn bestehtBeiBeginn else gedecktAbs1 beginn ende krankheitBeginn
 
 /-- Die schon bestehende Krankheit ist gedeckt, eine bereits ausgeheilte nicht; eine während der Versicherung begonnene auch. -/
 theorem asvg_vorerkrankung_gedeckt :
@@ -232,15 +247,19 @@ theorem asvg_frist_ab_erloeschen :
 theorem asvg_verlaengerung :
     verlaengerung 0 42 = 0 ∧ verlaengerung 0 43 = 1 ∧ verlaengerung 0 0 = 0 ∧ verlaengerung 180 56 = 194 := by decide
 
-/-- § 122 Abs 2 Z 3: Wer nach § 21a AlVG keinen Anspruch auf Arbeitslosengeld oder Notstandshilfe hat, ist für Fälle nach dem Ende
-der Versicherung gedeckt; eine Frist nennt Z 3 nicht.
+/-- § 122 Abs 2 Z 3: Wer nach § 21a AlVG keinen Anspruch auf Arbeitslosengeld oder Notstandshilfe hat, ist für Versicherungsfälle
+nach dem Ende der Versicherung gedeckt. § 21a AlVG rechnet das Einkommen aus vorübergehender Erwerbstätigkeit eines
+Kalendermonats auf die verbleibenden Anspruchstage dieses Monats an; die Eigenschaft ist also befristet und muss am Tag des
+Versicherungsfalls vorliegen (`amVfOhneAnspruchNach21a`). Eine eigene Frist nennt Z 3 nicht. Die Behandlung dauert höchstens nach
+§ 134 Abs 3.
     @key 10008147/p122/abs2/z3 -/
-def gedecktZ3 (ohneAnspruchNach21a : Wertung) (ende vf : Datum) : Wertung :=
-  seit stichtag vf (und ohneAnspruchNach21a (ofBool (ende.lt vf)))
+def gedecktZ3 (amVfOhneAnspruchNach21a : Wertung) (ende vf : Datum) : Wertung :=
+  seit stichtag vf (und amVfOhneAnspruchNach21a (ofBool (ende.lt vf)))
 
-theorem asvg_z3_ohne_frist :
-    gedecktZ3 ja ⟨2026, 3, 31⟩ ⟨2027, 3, 31⟩ = ja ∧ gedecktZ3 nein ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = nein ∧
-    gedecktZ3 ja ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = nein := by decide +kernel
+theorem asvg_z3_am_versicherungsfall :
+    gedecktZ3 ja ⟨2026, 3, 31⟩ ⟨2026, 4, 15⟩ = ja ∧ gedecktZ3 nein ⟨2026, 3, 31⟩ ⟨2026, 4, 15⟩ = nein ∧
+    gedecktZ3 offen ⟨2026, 3, 31⟩ ⟨2026, 4, 15⟩ = offen ∧ gedecktZ3 ja ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = nein := by
+  decide +kernel
 
 /-! ## Abs 3: Mutterschaft nach dem Ende der Pflichtversicherung -/
 
@@ -397,10 +416,10 @@ theorem asvg_dreia_selbstversicherung_beendet (g : Grund) :
 
 /-! ## Weitere Grenzfälle -/
 
-example : gedecktAbs1 ⟨2017, 8, 1⟩ ⟨2017, 7, 1⟩ = ja ∧ gedecktAbs1 ⟨2017, 8, 1⟩ ⟨2017, 6, 30⟩ = offen := by decide +kernel
+example : gedecktAbs1 ⟨2017, 1, 1⟩ ⟨2017, 8, 1⟩ ⟨2017, 7, 1⟩ = ja ∧ gedecktAbs1 ⟨2017, 1, 1⟩ ⟨2017, 8, 1⟩ ⟨2017, 6, 30⟩ = offen := by decide +kernel
 
 /-- Endet die Versicherung am Samstag, 12. Dezember 2026, ist der Sonntag noch gedeckt. -/
-example : gedecktAbs1 ⟨2026, 12, 12⟩ ⟨2026, 12, 13⟩ = ja := by decide +kernel
+example : gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 12, 12⟩ ⟨2026, 12, 13⟩ = ja := by decide +kernel
 
 example : fristende ⟨true, 200, 100, ja, ⟨2026, 3, 31⟩, none, 10, 43⟩ = ⟨2026, 5, 23⟩ := by decide +kernel
 
