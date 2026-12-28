@@ -32,7 +32,7 @@ vor dem 5. August 2011 nicht.
 * VwGH 11. 11. 2015, 2013/11/0266, ECLI:AT:VWGH:2015:2013110266.X01: »Einer Errichtungsbewilligung nach § 4 OÖ KAG 1997 kommt keine
   dingliche Wirkung zu« (Rechtsträgerwechsel, nicht modelliert).
 * VfGH 8. 6. 2006, B 239/06 (zu § 5 Abs 2 in der Fassung LGBl. Nr. 99/2005): Die Bedarfsprüfung verletzte die Erwerbsausübungsfreiheit
-  nicht.
+  nicht. Die Entscheidung betraf ein selbstständiges Ambulatorium (nicht modelliert).
 * Zu § 27a ergab die Suche nach der Norm bei VwGH, VfGH und LVwG am 28. Dezember 2026 keine Treffer.
 
 ## Annahmen und Lesarten
@@ -48,6 +48,8 @@ vor dem 5. August 2011 nicht.
 * Ambulatorien und Gruppenpraxen (§§ 4a, 6a bis 6c), Verlegung und Verpachtung (§§ 7 bis 9).
 * Sperre (§ 100), Entziehung des Öffentlichkeitsrechts (§ 99), Verfahren und Parteistellung.
 * § 27a Abs 3 und 4 (Direktanspruch gegen den Versicherer, Meldepflichten).
+* Militärische Krankenanstalten (§ 91): Sie brauchen zur Errichtung keine Bewilligung; die Funktionen setzen eine nicht militärische Anstalt voraus.
+* Die Anzeige vor Baubeginn durch einen Krankenversicherungsträger (§ 4 Abs 5 Satz 2).
 -/
 
 -- Modultabelle: §§ 4 Abs 5, 5, 6, 27a, 98 Oö. KAG 1997 (Errichtung, Betrieb, Haftpflicht, Zurücknahme) | `bedarf_unerheblich`, `zu_kleine_summe`

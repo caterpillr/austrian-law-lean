@@ -22,7 +22,8 @@ Bundes (RIS), CC BY 4.0.
 
 * VwGH 27. 1. 2014, 2013/11/0123, ECLI:AT:VWGH:2014:2013110123.X02: Die Pflicht zum ununterbrochenen Betrieb (§ 78 Abs 1 iVm § 96 Abs 2
   Z 8) trifft den »Rechtsträger öffentlicher Krankenanstalten«, nicht schon einen Abteilungsleiter.
-* Zu § 37 ergab die Suche keine einschlägige Entscheidung (ein Treffer des VwGH betraf das Wiener Gesetz).
+* Zu § 37 ergab die Suche keine einschlägige Entscheidung. Der eine Rechtssatz des VwGH (2013/04/0144) führt neben dem Wiener Gesetz auch
+  § 37 Oö. KAG an, betrifft aber die Gebarungskontrolle des Rechnungshofs.
 
 ## Annahmen und Lesarten
 

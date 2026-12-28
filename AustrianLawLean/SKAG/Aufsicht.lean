@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.OoeKAG.Aufsicht
 
 /-!
-# Salzburger Krankenanstaltengesetz 2000: Gemeinnützigkeit und Strafbestimmungen (§§ 42, 93, 95 SKAG)
+# Salzburger Krankenanstaltengesetz 2000: Gemeinnützigkeit und Strafbestimmungen (§§ 42, 93 Abs 3, 95 SKAG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -24,15 +24,15 @@ Bundes (RIS), CC BY 4.0.
 
 ## Annahmen und Lesarten
 
-* Die Merkmale der lit a bis f sind Wertungen. Die Strafrahmen sind Höchstbeträge; die Ersatzfreiheitsstrafe steht daneben.
-* § 22 VStG nur, soweit Abs 2 selbst die Subsidiarität anordnet.
+* Die Merkmale der lit a bis f sind Wertungen.
 
 ## Nicht modelliert
 
+* Die Strafrahmen des § 93 Abs 1 und 2 samt § 22 VStG: siehe `SKAG.Betrieb.strafrahmen`.
 * Verleihung und Entziehung des Öffentlichkeitsrechts (§§ 41, 43 bis 45); Abs 4 (Anzeige der Werbeverstöße an die Landesregierung).
 -/
 
--- Modultabelle: §§ 42, 93 SKAG (Gemeinnützigkeit, Strafen) | `gemeinnuetzig_grenze`, `strafe_faelle`
+-- Modultabelle: §§ 42, 93 Abs 3 SKAG (Gemeinnützigkeit, Geld- und Freiheitsstrafe nebeneinander) | `gemeinnuetzig_grenze`, `nebeneinander_faelle`
 
 namespace AustrianLawLean.SKAG.Aufsicht
 
@@ -52,41 +52,11 @@ theorem gemeinnuetzig_grenze :
     ∧ gemeinnuetzigGeltend { OoeKAG.Aufsicht.musterAnstalt with sonderklasseBetten := 51 } = .nein
     ∧ gemeinnuetzigGeltend { OoeKAG.Aufsicht.musterAnstalt with keineEntlohnungDurchPatienten := .offen } = .offen := by decide
 
-/-- Die Taten des § 93. -/
-inductive Tat where
-  /-- Abs 1: eine Krankenanstalt entgegen dem Gesetz errichten oder betreiben. -/
-  | errichtenOderBetreiben
-  /-- Abs 2: andere Übertretungen; `strengerOderGerichtlich`: die Tat ist gerichtlich strafbar oder nach einer anderen Vorschrift
-      strenger bedroht. -/
-  | andere (strengerOderGerichtlich : Bool)
-  deriving DecidableEq, Repr
-
-/-- Höchststrafe: Geld in Euro und Ersatzfreiheitsstrafe in Wochen. -/
-structure Strafrahmen where
-  euro : Nat
-  ersatzfreiheitWochen : Nat
-  deriving DecidableEq, Repr
-
-/-- Beginn der Fassung des § 93 (1. Jänner 2002, Eurobeträge). -/
-def strafenAb : Datum := ⟨2002, 1, 1⟩
-
-/-- § 93 Abs 1 und 2. `none`: Tat vor dem Stand des Modells oder nach Abs 2 nicht strafbar, weil strenger oder gerichtlich bedroht. -/
-def hoechststrafe (tatzeit : Datum) (t : Tat) : Option Strafrahmen :=
-  if Datum.lt tatzeit strafenAb then none
-  else match t with
-    | .errichtenOderBetreiben => some ⟨7300, 6⟩
-    | .andere false => some ⟨2200, 2⟩
-    | .andere true => none
-
 /-- § 93 Abs 3: Geld- und Freiheitsstrafe dürfen bei besonders erschwerenden Umständen nebeneinander verhängt werden. -/
 def nebeneinanderZulaessigGeltend (besondersErschwerend : Wertung) : Wertung := besondersErschwerend
 
-theorem strafe_faelle :
-    hoechststrafe ⟨2026, 3, 9⟩ .errichtenOderBetreiben = some ⟨7300, 6⟩
-    ∧ hoechststrafe ⟨2026, 3, 9⟩ (.andere false) = some ⟨2200, 2⟩
-    ∧ hoechststrafe ⟨2026, 3, 9⟩ (.andere true) = none
-    ∧ hoechststrafe ⟨2001, 12, 31⟩ .errichtenOderBetreiben = none
-    ∧ nebeneinanderZulaessigGeltend .offen = .offen ∧ nebeneinanderZulaessigGeltend .ja = .ja := by decide +kernel
+theorem nebeneinander_faelle :
+    nebeneinanderZulaessigGeltend .offen = .offen ∧ nebeneinanderZulaessigGeltend .ja = .ja := by decide
 
 /-! ## Mit Stichtag
 
