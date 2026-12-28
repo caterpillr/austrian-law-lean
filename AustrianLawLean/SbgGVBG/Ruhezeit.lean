@@ -43,8 +43,7 @@ Zu „Gem-VBG“ fand die Suche am 28. Dezember 2026 keinen Treffer (Justiz, VwG
 
 ## Befunde
 
-* Eine Amtsleiterin hat nach diesem Abschnitt keine Mindestruhezeit von elf Stunden (`amtsleiter_ohne_ruhezeit`), wohl aber den
-  Anspruch auf ärztliche Untersuchung nach § 34 Abs 3.
+* Eine Amtsleiterin hat nach diesem Abschnitt keine Mindestruhezeit von elf Stunden (`amtsleiter_ohne_ruhezeit`).
 
 ## Nicht modelliert
 
@@ -128,9 +127,12 @@ def nachtdurchschnittEingehalten (s : Stellung) (minutenRegelmaessig : Nat) (tag
   if paragraph33Anwendbar s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ tage.length = 14 then
     some (tage.sum ≤ 14 * 480) else none
 
-/-- § 34 Abs 2: Nachtschwerarbeit: in keinem 24-Stunden-Zeitraum mehr als acht Stunden. -/
-def nachtschwerEingehalten (s : Stellung) (zeitraeume : List Nat) : Option Bool :=
-  if paragraph33Anwendbar s = .ja then some (zeitraeume.all (· ≤ 480)) else none
+/-- § 34 Abs 2: Nachtschwerarbeit: in keinem 24-Stunden-Zeitraum mit Nachtarbeit mehr als acht Stunden. `nachtschwer`: Die
+Tätigkeit ist nach der Verordnung der Landesregierung Nachtschwerarbeit; `zeitraeume`: die Zeiträume mit Nachtarbeit. `none`,
+wenn keine Nachtschwerarbeit vorliegt (dann gilt die Grenze nicht) oder die Ausnahme nicht ausscheidet. -/
+def nachtschwerEingehalten (s : Stellung) (minutenRegelmaessig : Nat) (nachtschwer : Bool) (zeitraeume : List Nat) : Option Bool :=
+  if paragraph33Anwendbar s = .ja ∧ istNachtarbeit minutenRegelmaessig ∧ nachtschwer then
+    some (zeitraeume.all (· ≤ 480)) else none
 
 example : istNachtarbeit 180 = true := by decide
 example : istNachtarbeit 179 = false := by decide
@@ -140,8 +142,10 @@ example : nachtdurchschnittEingehalten musterStellung 180 (600 :: List.replicate
 example : nachtdurchschnittEingehalten musterStellung 180 (600 :: 360 :: List.replicate 12 480) = some true := by decide
 example : nachtdurchschnittEingehalten musterStellung 180 (List.replicate 13 480) = none := by decide
 example : nachtdurchschnittEingehalten musterStellung 179 (List.replicate 14 600) = none := by decide
-example : nachtschwerEingehalten musterStellung [480, 480] = some true := by decide
-example : nachtschwerEingehalten musterStellung [481] = some false := by decide
+example : nachtschwerEingehalten musterStellung 180 true [480, 480] = some true := by decide
+example : nachtschwerEingehalten musterStellung 180 true [481] = some false := by decide
+example : nachtschwerEingehalten musterStellung 180 false [600] = none := by decide
+example : nachtschwerEingehalten musterStellung 179 true [600] = none := by decide
 
 /-- § 36 Abs 1 bis 3: die Arten der Bereitschaft. -/
 inductive Bereitschaft where

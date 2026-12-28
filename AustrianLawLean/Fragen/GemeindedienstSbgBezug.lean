@@ -21,13 +21,13 @@ schon am 1. Jänner 2028 vor?
 theorem frage_vorrueckung :
     Vorrueckung.vorrueckungstermin ⟨2027, 1, 1⟩ 1 = some ⟨2029, 1, 1⟩ := by decide +kernel
 
-/-- **Frage:** Sie haben sieben Jahre studiert. Zählen diese Jahre fest mit 55 % von höchstens fünf Jahren?
+/-- **Frage:** Sie haben sieben Jahre studiert und werden 2027 aufgenommen. Zählen diese Jahre fest mit 55 % von höchstens fünf Jahren?
 **Antwort:** Offen. Der Text lässt zu, dass die fünf Jahre den Zeitraum oder die Anrechnung begrenzen. -/
-theorem frage_studium : Vorrueckung.dienstverwandtHundertstel .hochschule 84 = none := by decide
+theorem frage_studium : Vorrueckung.dienstverwandtHundertstel ⟨2027, 1, 1⟩ .hochschule 84 = none := by decide +kernel
 
 /-- **Frage:** Ihre Gemeinde überweist das Gehalt für Mai 2027 erst am 17. Mai, weil der 15. ein Samstag ist. Ist das rechtzeitig?
 **Antwort:** Nein. Ist der 15. kein Arbeitstag, ist am Arbeitstag davor zu zahlen, hier am 14. Mai. -/
-theorem frage_gehalt_samstag : Bezug.monatsauszahlung 2027 5 = some ⟨2027, 5, 14⟩ := by decide +kernel
+theorem frage_gehalt_samstag : Bezug.monatsauszahlung 2027 5 none = some ⟨2027, 5, 14⟩ := by decide +kernel
 
 /-- **Frage:** Sie beginnen am 17. Februar 2027 und sind damit nur 12 Tage in diesem Monat beschäftigt. Bekommen Sie 12/28 des
 Monatsgehalts?

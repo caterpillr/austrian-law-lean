@@ -32,6 +32,14 @@ der „dem Monat der Vollendung des betreffenden Dienstjubiläums“ als nächst
 gemeinsam mit dem Monatsentgelt für den Monat ausgezahlt werden, in das das Dienstjubiläum fällt.“ Abs 1 bis 4 sind seit dem
 1. Juni 2014 (LSB40016149) gleich.
 
+**§ 70 Abs 4 Gem-VBG.** „Durch die Verwendungszulage nach Abs 1 Z 3 gelten – ausgenommen bei Pflegedienstleiterinnen und
+Pflegedienstleitern sowie Verwalterinnen und Verwaltern eines Seniorenwohnheimes – alle Mehrleistungen der Vertragsbediensteten in
+zeitlicher und mengenmäßiger Hinsicht als abgegolten.“ Für zeitliche Mehrleistungen kann der Zulagen- und Nebengebührenkatalog
+der Gemeinde einen Grenzwert vorsehen.
+
+**§§ 95 und 96 Gem-VBG.** Die Journaldienstzulage steht „an Stelle der Vergütungen nach den §§ 92 und 94“, die
+Bereitschaftsentschädigung „an Stelle der in den §§ 92 bis 94 bestimmten Nebengebühren“.
+
 ## Geltungsbeginn
 
 §§ 92 und 94: die Funktionen nehmen den Tag der Dienstleistung als `stichtag`, ab dem 16. Juli 2026 die geltende, davor (ab dem
@@ -41,11 +49,13 @@ Dienstzeit nach § 129 Abs 11 anders. Die Funktion nimmt die Dienstzeit als Eing
 
 ## Lesarten
 
+* **Sonntagsdienst und Verwendungszulage (§ 70 Abs 4):** Ob jeder Dienst am Sonn- oder Feiertag eine Mehrleistung ist, sagt das
+  Gesetz nicht; `sonntagsZuschlag` gibt mit dieser Zulage `none`.
 * **Bemessungsgrundlage (§ 92 Abs 3):** Die Grundvergütung ist die Bemessungsgrundlage geteilt durch 4,33 mal Wochenstunden; gerechnet
   wird mit Brüchen, gerundet wird erst bei der Auszahlung (§ 86 Abs 3, nicht hier).
 * **Zählung der Stunden (§ 94 Abs 2):** „bis einschließlich der achten Stunde“ zählt je Sonn- oder Feiertag ab der ersten Stunde.
-* **§ 104 Abs 3 Z 2:** Der 738. Lebensmonat ist mit Ablauf des Tages vor dem Tag vollendet, an dem 738 Monate seit der Geburt vergangen
-  sind (61 Jahre und 6 Monate).
+* **§ 104 Abs 3 Z 2:** Die vollendeten Lebensmonate am Tag der Beendigung sind Eingabe (738 sind 61 Jahre und 6 Monate); das
+  Modell rechnet sie nicht aus dem Geburtsdatum.
 * **Auszahlung im Übergang:** Fällt das Jubiläum in die zweite Jahreshälfte 2026, liegt die Auszahlung nach altem Recht im Jänner
   2027, also unter dem neuen Abs 5. Eine Übergangsregel nennt das Gesetz nicht (`offen`).
 
@@ -63,7 +73,8 @@ Gemeinde-Vertragsbedienstetengesetz‘ bei der Justiz brachte neun Treffer; ihre
 ## Nicht modelliert
 
 * Welche Abgeltungsart angeordnet wird (§ 30 Abs 3 und 4), die Pauschalierung und die Nebengebühren der §§ 90, 91, 95 bis 103,
-  § 92 Abs 5, 7 und 8, § 94 Abs 4 (Zulage für Dienst im Turnus nach § 29 Abs 6), § 1 (Geltungsbereich, nicht die Stadt Salzburg), § 104 Abs 2 (Anrechnung der Zeiten), Abs 4 (Hinterbliebene).
+  Journaldienst und Bereitschaft (§§ 95, 96; dort gelten `verguetung` und `sonntagsZuschlag` nicht),
+  der Grenzwert im Katalog der Gemeinde (§ 70 Abs 4, Eingabe), die Verwendungsabgeltung, § 92 Abs 5, 7 und 8, § 94 Abs 4 (Zulage für Dienst im Turnus nach § 29 Abs 6), § 1 (Geltungsbereich, nicht die Stadt Salzburg), § 104 Abs 2 (Anrechnung der Zeiten), Abs 4 (Hinterbliebene).
 -/
 
 -- Modultabelle: §§ 92, 94, 104 Gem-VBG (Salzburg): Überstunden, Sonntagsdienst, Jubiläum | `nachtmehrstunde_reform`, `termin_nach_jubilaeum`
@@ -119,8 +130,20 @@ inductive Abgeltung where
   | freizeitUndGeld
   deriving DecidableEq, Repr
 
-/-- § 92 Abs 2 und 4: Vergütung einer Stunde in Cent nach Abgeltungsart. -/
-def verguetung (stichtag : Datum) (art : Art) (nacht : Bool) (abgeltung : Abgeltung) (bemessungCent wochenstunden : Nat) : Option Rat :=
+/-- § 70 Abs 4: Ist eine Stunde Mehrleistung durch die Verwendungszulage abgegolten? `zulageZ3`: Zulage nach § 70 Abs 1 Z 3;
+`pflegeOderHeim`: Pflegedienstleitung oder Verwaltung eines Seniorenwohnheimes; `ueberGrenzwert`: Die Stunde liegt über einem im
+Katalog der Gemeinde vorgesehenen Grenzwert (ohne Grenzwert `false`). -/
+def abgegolten70 (zulageZ3 pflegeOderHeim ueberGrenzwert : Bool) : Bool := zulageZ3 && !pflegeOderHeim && !ueberGrenzwert
+
+example : abgegolten70 true false false = true := by decide
+example : abgegolten70 true true false = false := by decide
+example : abgegolten70 true false true = false := by decide
+example : abgegolten70 false false false = false := by decide
+
+/-- § 92 Abs 2 und 4: Vergütung einer Stunde in Cent nach Abgeltungsart, außerhalb von Journaldienst und Bereitschaft (§§ 95, 96).
+`abgegolten`: nach § 70 Abs 4 (`abgegolten70`), dann 0. -/
+def verguetung (stichtag : Datum) (art : Art) (nacht abgegolten : Bool) (abgeltung : Abgeltung) (bemessungCent wochenstunden : Nat) : Option Rat :=
+  if abgegolten then (zuschlag stichtag art nacht).map (fun _ => 0) else
   match zuschlag stichtag art nacht, grundverguetung bemessungCent wochenstunden with
   | some z, some g =>
     some <| match abgeltung with
@@ -129,34 +152,37 @@ def verguetung (stichtag : Datum) (art : Art) (nacht : Bool) (abgeltung : Abgelt
       | .freizeitUndGeld => g * (z : Rat) / 100
   | _, _ => none
 
-example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false .geld 173200 40 = some 1500 := by decide +kernel
-example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false .freizeitUndGeld 173200 40 = some 500 := by decide +kernel
-example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false .freizeit 173200 40 = some 0 := by decide +kernel
-example : verguetung ⟨2015, 1, 4⟩ .ueberstunde false .geld 173200 40 = none := by decide +kernel
+example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false false .geld 173200 40 = some 1500 := by decide +kernel
+example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false false .freizeitUndGeld 173200 40 = some 500 := by decide +kernel
+example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false false .freizeit 173200 40 = some 0 := by decide +kernel
+example : verguetung ⟨2015, 1, 4⟩ .ueberstunde false false .geld 173200 40 = none := by decide +kernel
+example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false true .geld 173200 40 = some 0 := by decide +kernel
 
 /-- § 94 Abs 2, 2a und 3: Zuschlag für die `stunde` (ab 1) an einem Sonntag oder Feiertag in vom Hundert. `zusaetzlich`: Dienst
 nach § 37 Abs 2; `turnus`: regelmäßiger Sonn- und Feiertagsdienst mit Ersatzruhezeit (§ 29 Abs 6, § 94 Abs 3: Werktagsdienst,
-für ihn keine Vergütung nach Abs 2, sondern allenfalls die Zulage nach Abs 4; `none`). `none` auch vor
-2016 und bei Stunde 0. -/
-def sonntagsZuschlag (stichtag : Datum) (stunde : Nat) (zusaetzlich turnus : Bool) : Option Nat :=
-  if Datum.lt stichtag altBeginn ∨ stunde = 0 ∨ turnus then none
+für ihn keine Vergütung nach Abs 2, sondern allenfalls die Zulage nach Abs 4; `none`); `zulageZ3`: Verwendungszulage nach § 70
+Abs 1 Z 3 ohne Ausnahme (Lesart oben: `none`). `none` auch vor 2016 und bei Stunde 0. Gilt nicht im Journaldienst und in der
+Bereitschaft. -/
+def sonntagsZuschlag (stichtag : Datum) (stunde : Nat) (zusaetzlich turnus zulageZ3 : Bool) : Option Nat :=
+  if Datum.lt stichtag altBeginn ∨ stunde = 0 ∨ turnus ∨ zulageZ3 then none
   else some <|
     if zusaetzlich then
       if Datum.le reform stichtag then (if stunde ≤ 8 then 75 else 150) else (if stunde ≤ 8 then 25 else 50)
     else (if stunde ≤ 8 then 100 else 200)
 
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 8 false false = some 100 := by decide +kernel
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 9 false false = some 200 := by decide +kernel
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 8 true false = some 75 := by decide +kernel
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 9 true false = some 150 := by decide +kernel
-example : sonntagsZuschlag ⟨2026, 7, 12⟩ 8 true false = some 25 := by decide +kernel
-example : sonntagsZuschlag ⟨2026, 7, 12⟩ 9 true false = some 50 := by decide +kernel
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 1 false true = none := by decide +kernel
-example : sonntagsZuschlag ⟨2027, 1, 3⟩ 0 false false = none := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 8 false false false = some 100 := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 9 false false false = some 200 := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 8 true false false = some 75 := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 9 true false false = some 150 := by decide +kernel
+example : sonntagsZuschlag ⟨2026, 7, 12⟩ 8 true false false = some 25 := by decide +kernel
+example : sonntagsZuschlag ⟨2026, 7, 12⟩ 9 true false false = some 50 := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 1 false true false = none := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 0 false false false = none := by decide +kernel
+example : sonntagsZuschlag ⟨2027, 1, 3⟩ 1 false false true = none := by decide +kernel
 
 theorem nachtmehrstunde_reform :
     zuschlag ⟨2026, 7, 16⟩ .mehrstunde true = some 75 ∧ zuschlag ⟨2026, 7, 15⟩ .mehrstunde true = some 25 ∧
-    sonntagsZuschlag ⟨2026, 7, 19⟩ 1 true false = some 75 ∧ sonntagsZuschlag ⟨2026, 7, 12⟩ 1 true false = some 25 := by decide +kernel
+    sonntagsZuschlag ⟨2026, 7, 19⟩ 1 true false false = some 75 ∧ sonntagsZuschlag ⟨2026, 7, 12⟩ 1 true false false = some 25 := by decide +kernel
 
 /-- § 104 Abs 1 bis 3: Voraussetzungen für eine Jubiläumszuwendung zur Dienstzeit von `jahre` Jahren. `endetDurchTod`,
 `endetSonst`: Ende des Dienstverhältnisses; `monate` Lebensalter am Tag der Beendigung in vollendeten Monaten. -/
@@ -217,9 +243,9 @@ inductive Auszahlung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 104 Abs 5 für ein Jubiläum im Monat `j` ohne Ende des Dienstverhältnisses. `none` vor 2014 und bei unmöglichem Monat. -/
+/-- § 104 Abs 5 für ein Jubiläum im Monat `j` ohne Ende des Dienstverhältnisses. `none` vor dem Juni 2014 und bei unmöglichem Monat. -/
 def auszahlung (j : Monat) : Option Auszahlung :=
-  if j.jahr < 2015 ∨ j.monat = 0 ∨ 12 < j.monat then none
+  if j.jahr < 2014 ∨ (j.jahr = 2014 ∧ j.monat < 6) ∨ j.monat = 0 ∨ 12 < j.monat then none
   else if 2027 ≤ j.jahr then some (.fruehestens j)
   else if 2027 ≤ (naechsterTermin j).jahr then some .offen
   else some (.mit (naechsterTermin j))
@@ -229,7 +255,8 @@ example : auszahlung ⟨2026, 6⟩ = some (.mit ⟨2026, 7⟩) := by decide
 example : auszahlung ⟨2026, 7⟩ = some .offen := by decide
 example : auszahlung ⟨2025, 12⟩ = some (.mit ⟨2026, 1⟩) := by decide
 example : auszahlung ⟨2027, 3⟩ = some (.fruehestens ⟨2027, 3⟩) := by decide
-example : auszahlung ⟨2014, 8⟩ = none := by decide
+example : auszahlung ⟨2014, 5⟩ = none := by decide
+example : auszahlung ⟨2014, 6⟩ = some (.mit ⟨2014, 7⟩) := by decide
 example : auszahlung ⟨2026, 13⟩ = none := by decide
 
 /-- Bis 2026 liegt der Auszahlungstermin immer nach dem Jubiläumsmonat. -/

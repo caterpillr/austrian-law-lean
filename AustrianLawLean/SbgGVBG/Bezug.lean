@@ -17,7 +17,7 @@ für einen Teil des Monats oder ändert sich im Lauf des Monats die Höhe des Mo
 Dreißigstel des entsprechenden Monatsbezugs.“
 
 **§ 86 Gem-VBG.** Abs 1: „am 15. jedes Monats oder, wenn dieser Tag kein Arbeitstag ist, am vorhergehenden Arbeitstag für den
-laufenden Kalendermonat“. Abs 2: Sonderzahlungen am 15. März, 15. Juni, 15. September und 15. November. Abs 3: „Beträge ab
+laufenden Kalendermonat, spätestens aber am Ende des Dienstverhältnisses auszuzahlen.“ Abs 2: Sonderzahlungen am 15. März, 15. Juni, 15. September und 15. November. Abs 3: „Beträge ab
 einschließlich 0,5 Cent aufzurunden“.
 
 **§ 87 Gem-VBG.** Abs 1: „Der Anspruch auf Leistungen nach diesem Gesetz verjährt, wenn er nicht innerhalb von drei Jahren geltend
@@ -52,6 +52,7 @@ Zu „Gem-VBG“ fand die Suche am 28. Dezember 2026 keinen Treffer (Justiz, VwG
 
 ## Nicht modelliert
 
+* Die vorzeitige Auszahlung aus organisatorischen Gründen (§ 86 Abs 1 Satz 2).
 * Die Höhe des Monatsbezugs und der Sonderzahlung, § 84 Abs 2, § 86 Abs 2 letzter Satz und Abs 4, § 87 Abs 3 (was trotz Verjährung
   geleistet wurde, kann nicht zurückgefordert werden), Abs 4 (Hemmung), §§ 85 und 88.
 -/
@@ -84,18 +85,24 @@ theorem teilbezug_le (monatCent tage : Nat) : teilbezugCent monatCent tage ≤ m
 example : teilbezugCent 250000 31 ≤ 250000 := teilbezug_le 250000 31
 
 /-- § 84 Abs 3: Bezug in Cent im `monatImZeitraum`-ten Monat (gezählt ab 1) nach einem vorzeitigen Austritt. `gemeindeVerschuldet`:
-Trifft die Gemeinde ein Verschulden? `anrechnungCent`: was erspart, erworben oder absichtlich versäumt wurde. -/
-def bezugNachAustritt (gemeindeVerschuldet : Wertung) (monatImZeitraum monatCent anrechnungCent : Nat) : Option Nat :=
+Trifft die Gemeinde ein Verschulden? `zeitraumMonate`: Monate bis zum
+Ablauf der Vertragszeit oder bis zum Ende bei ordnungsmäßiger Kündigung; danach 0. `anrechnungCent`: was erspart, erworben oder absichtlich versäumt wurde. -/
+def bezugNachAustritt (gemeindeVerschuldet : Wertung) (monatImZeitraum zeitraumMonate monatCent anrechnungCent : Nat) : Option Nat :=
+  if monatImZeitraum = 0 then none else
+  if zeitraumMonate < monatImZeitraum then some 0 else
   match gemeindeVerschuldet with
   | .nein => some 0
   | .ja => some (if monatImZeitraum ≤ 3 then monatCent else monatCent - anrechnungCent)
   | .offen => none
 
-example : bezugNachAustritt .ja 3 300000 100000 = some 300000 := by decide
-example : bezugNachAustritt .ja 4 300000 100000 = some 200000 := by decide
-example : bezugNachAustritt .ja 4 300000 400000 = some 0 := by decide
-example : bezugNachAustritt .nein 1 300000 0 = some 0 := by decide
-example : bezugNachAustritt .offen 1 300000 0 = none := by decide
+example : bezugNachAustritt .ja 3 6 300000 100000 = some 300000 := by decide
+example : bezugNachAustritt .ja 4 6 300000 100000 = some 200000 := by decide
+example : bezugNachAustritt .ja 4 6 300000 400000 = some 0 := by decide
+example : bezugNachAustritt .nein 1 6 300000 0 = some 0 := by decide
+example : bezugNachAustritt .offen 1 6 300000 0 = none := by decide
+example : bezugNachAustritt .ja 6 6 300000 0 = some 300000 := by decide
+example : bezugNachAustritt .ja 7 6 300000 0 = some 0 := by decide
+example : bezugNachAustritt .ja 0 6 300000 0 = none := by decide
 
 /-- § 86 Abs 1 und 2: Auszahlungstag für den Fälligkeitstag `soll`: der Tag selbst oder der vorhergehende Arbeitstag. `none`, wenn
 es auf die Einordnung des Karfreitags ankommt. -/
@@ -105,8 +112,12 @@ def auszahlungstag (soll : Datum) : Option Datum :=
   let mit := rueckVerschiebeP (Regel.art5.frei k true) maxVerschiebung soll.toTag
   if ohne = mit then some (Datum.ofTag ohne) else none
 
-/-- § 86 Abs 1: Der Monatsbezug ist am 15. fällig. -/
-def monatsauszahlung (jahr monat : Nat) : Option Datum := auszahlungstag ⟨jahr, monat, 15⟩
+/-- § 86 Abs 1: Der Monatsbezug ist am 15. fällig, spätestens aber am Ende des Dienstverhältnisses (`ende`, `none`: läuft). -/
+def monatsauszahlung (jahr monat : Nat) (ende : Option Datum) : Option Datum :=
+  (auszahlungstag ⟨jahr, monat, 15⟩).map fun t =>
+    match ende with
+    | some e => if Datum.lt e t then e else t
+    | none => t
 
 /-- § 86 Abs 2: Auszahlungstag der Sonderzahlung des `quartal`s (1 bis 4); `none` sonst. -/
 def sonderzahlungstag (jahr quartal : Nat) : Option Datum :=
@@ -118,12 +129,14 @@ def sonderzahlungstag (jahr quartal : Nat) : Option Datum :=
   | _ => none
 
 /-- 15. Jänner 2027 (Freitag) und 15. Mai 2027 (Samstag: Freitag, 14.). -/
-example : monatsauszahlung 2027 1 = some ⟨2027, 1, 15⟩ := by decide +kernel
-example : monatsauszahlung 2027 5 = some ⟨2027, 5, 14⟩ := by decide +kernel
+example : monatsauszahlung 2027 1 none = some ⟨2027, 1, 15⟩ := by decide +kernel
+example : monatsauszahlung 2027 5 none = some ⟨2027, 5, 14⟩ := by decide +kernel
 /-- 15. August 2027 ist ein Sonntag und Feiertag: Freitag, 13. -/
-example : monatsauszahlung 2027 8 = some ⟨2027, 8, 13⟩ := by decide +kernel
+example : monatsauszahlung 2027 8 none = some ⟨2027, 8, 13⟩ := by decide +kernel
 /-- Der 15. April 2022 war Karfreitag: offen. -/
-example : monatsauszahlung 2022 4 = none := by decide +kernel
+example : monatsauszahlung 2022 4 none = none := by decide +kernel
+example : monatsauszahlung 2027 1 (some ⟨2027, 1, 8⟩) = some ⟨2027, 1, 8⟩ := by decide +kernel
+example : monatsauszahlung 2027 1 (some ⟨2027, 1, 31⟩) = some ⟨2027, 1, 15⟩ := by decide +kernel
 /-- Die vierte Sonderzahlung ist im November. -/
 example : sonderzahlungstag 2027 4 = some ⟨2027, 11, 15⟩ := by decide +kernel
 example : sonderzahlungstag 2027 2 = some ⟨2027, 6, 15⟩ := by decide +kernel
@@ -145,18 +158,20 @@ example : nichtVerjaehrt ⟨2027, 3, 16⟩ ⟨2030, 3, 19⟩ = some .nein := by 
 example : nichtVerjaehrt ⟨2001, 3, 16⟩ ⟨2002, 3, 19⟩ = none := by decide +kernel
 
 /-- § 87 Abs 5: Gilt die durch schriftliche Geltendmachung am `geltend` bewirkte Unterbrechung? `ablehnung`: Zugang einer
-endgültigen abschlägigen Entscheidung (`none`: keine innerhalb von zwölf Monaten); `klage`: Tag der Klage (`none`: keine).
-Ergebnis: Unterbrechung gilt (`ja`) oder gilt als nicht eingetreten (`nein`); eine Entscheidung nach Ablauf der zwölf Monate
-lässt den Beginn offen (`none`). -/
+endgültigen abschlägigen Entscheidung (`none`: keine); `klage`: Tag der Klage (`none`: keine). Ergebnis: Unterbrechung gilt (`ja`)
+oder gilt als nicht eingetreten (`nein`). Kommt die Entscheidung erst nach Ablauf der zwölf Monate, lässt der Text offen, ab wann
+die drei Monate laufen: Beide Beginne werden gerechnet, `none`, wenn sie verschieden ausgehen. -/
 def unterbrechungGilt (geltend : Datum) (ablehnung klage : Option Datum) : Option Wertung :=
   let zwoelf := Datum.plusMonate geltend 12
-  let beginn : Option Datum := match ablehnung with
-    | some a => if Datum.le a zwoelf then some a else none
-    | none => some zwoelf
-  beginn.map fun b =>
-    match klage with
-    | some t => (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate b 3).toTag).rechtzeitig t.toTag
-    | none => .nein
+  match klage with
+  | none => some .nein
+  | some t =>
+    let ab := fun (b : Datum) => (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate b 3).toTag).rechtzeitig t.toTag
+    match ablehnung with
+    | some a =>
+      if Datum.le a zwoelf then some (ab a)
+      else if ab zwoelf = ab a then some (ab a) else none
+    | none => some (ab zwoelf)
 
 /-- Ablehnung am 15. Jänner 2027: Klage bis 15. April 2027 (Donnerstag). -/
 example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) (some ⟨2027, 4, 15⟩) = some .ja := by decide +kernel
@@ -166,5 +181,9 @@ example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 1, 15⟩) none = som
 example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 1⟩) = some .ja := by decide +kernel
 example : unterbrechungGilt ⟨2026, 9, 1⟩ none (some ⟨2027, 12, 2⟩) = some .nein := by decide +kernel
 example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 1, 1⟩) = none := by decide +kernel
+/-- Späte Ablehnung, die Klage liegt schon in den drei Monaten nach Ablauf der zwölf Monate: nach beiden Lesarten rechtzeitig. -/
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2027, 11, 2⟩) = some .ja := by decide +kernel
+/-- Auch nach dem späteren Beginn zu spät. -/
+example : unterbrechungGilt ⟨2026, 9, 1⟩ (some ⟨2027, 12, 1⟩) (some ⟨2028, 6, 1⟩) = some .nein := by decide +kernel
 
 end AustrianLawLean.SbgGVBG.Bezug
