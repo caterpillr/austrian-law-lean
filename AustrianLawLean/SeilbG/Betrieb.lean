@@ -1,4 +1,5 @@
 import AustrianLawLean.SeilbG.Anlage
+import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -70,6 +71,7 @@ namespace AustrianLawLean.SeilbG.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.SeilbG.Anlage
+open AustrianLawLean.SeilbG.Konzession (terminRueckwaerts)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
@@ -117,9 +119,11 @@ inductive Pruefstand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt sein. -/
-def antragRechtzeitig (faellig antrag : Datum) : Bool :=
-  Datum.le (antrag.plusTage 28) (faellig.plusMonate 6)
+/-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt
+sein. Rückwärts gerechnet; fällt der Termin auf einen freien Tag, ist zwischen dem Werktag davor und dem danach offen
+(`SeilbG.Konzession.terminRueckwaerts`). -/
+def antragRechtzeitig (faellig antrag : Datum) : Wertung :=
+  (terminRueckwaerts (Datum.ofTag ((faellig.plusMonate 6).toTag - 28))).rechtzeitig antrag.toTag
 
 /-- § 3 Abs 6 bis 8 SeilbÜV 2013: `faellig` ist der Fälligkeitstag, `bericht` der Tag der Übergabe des Überprüfungsberichts
 (Abs 6), `antrag` der Tag des Verlängerungsantrags, `erstreckungBis` das bewilligte Ende der Erstreckung (höchstens ein weiteres
@@ -143,7 +147,11 @@ def pruefstand (faellig bericht : Datum) (antrag erstreckungBis : Option Datum) 
         | .nein => .einstellung
       | none =>
         match antrag with
-        | some a => if antragRechtzeitig faellig a then .antragOhneErstreckung else .einstellung
+        | some a =>
+          match antragRechtzeitig faellig a with
+          | .ja => .antragOhneErstreckung
+          | .offen => .offen
+          | .nein => .einstellung
         | none => .einstellung
 
 /-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen. Fällig am Freitag, 1. Juni 2029; das halbe Jahr endet am Samstag, 1. Dezember 2029,
@@ -154,8 +162,9 @@ theorem pruefstand_grenzen :
     pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 1⟩ none none = .imHalbenJahr ∧
     pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 3⟩ none none = .offen ∧
     pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ none none = .einstellung ∧
-    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 3⟩) none = .antragOhneErstreckung ∧
-    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 4⟩) none = .einstellung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 2⟩) none = .antragOhneErstreckung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 4⟩) none = .offen ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 6⟩) none = .einstellung ∧
     pruefstand ⟨2029, 6, 1⟩ ⟨2030, 3, 1⟩ none (some ⟨2030, 3, 1⟩) = .mitErstreckung ∧
     pruefstand ⟨2029, 6, 1⟩ ⟨2030, 3, 5⟩ none (some ⟨2030, 3, 1⟩) = .einstellung ∧
     pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 4⟩ none (some ⟨2031, 1, 1⟩) = .einstellung := by decide +kernel
