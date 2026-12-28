@@ -1,4 +1,5 @@
 -- Erzeugt von tools/module_erzeugen.py aus den Dateien unter AustrianLawLean/; nicht von Hand ändern.
+import AustrianLawLean.ABAG.Anrechnung
 import AustrianLawLean.Abgaben.Lebenslage
 import AustrianLawLean.ABGB.AbstammungAllgemein
 import AustrianLawLean.ABGB.AbstammungNichtabstammung
@@ -1662,6 +1663,7 @@ import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Faelle.Behindertenpass
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Faelle.Bemessungsgrundlagen
+import AustrianLawLean.Faelle.Berufspruefung
 import AustrianLawLean.Faelle.Bestattung
 import AustrianLawLean.Faelle.Betriebsuntersagung
 import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
@@ -2103,6 +2105,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
+import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
@@ -2561,6 +2564,7 @@ import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
+import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Register
@@ -4385,6 +4389,7 @@ import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NotariatsaktsG.Pflicht
+import AustrianLawLean.NotPG.Pruefung
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
@@ -4681,6 +4686,7 @@ import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Verschwiegenheit
+import AustrianLawLean.RAPG.Pruefung
 import AustrianLawLean.RATG.Bemessungsgrundlage
 import AustrianLawLean.RATG.BewertungBemaengeln
 import AustrianLawLean.RATG.Einheitssatz
