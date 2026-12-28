@@ -73,7 +73,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (0 Tre
 ## Spannungen
 
 **Wortlautfragen ohne Rechtsprechung** (nicht als Spannung geführt):
-* § 69 Abs 3 Satz 1 sagt „20 % der Lohnsteuer“, Abs 2 und Abs 4 Z 1 dagegen „20 % Lohnsteuer“. Ob 20 % des Überschusses (Lesart A) oder 20 % der nach dem Tarif berechneten Lohnsteuer (Lesart B) gemeint sind, sagt der Wortlaut nicht; das Modell zeigt beide Lesarten (`heeres_lesarten`), ohne zu entscheiden.
+* § 69 Abs 3 Satz 1 sagt „20 % der Lohnsteuer“, Abs 2 und Abs 4 Z 1 dagegen „20 % Lohnsteuer“. Ob 20 % des Überschusses (Lesart A) oder 20 % der nach dem Tarif berechneten Lohnsteuer (Lesart B) gemeint sind, sagt der Wortlaut nicht; das Modell zeigt beide Lesarten (`heeres_lesarten`, `heeres_lesarten_weichen_ab_gdw`), ohne zu entscheiden (Offenes Recht Befund 33). Für Lesart A spricht viel: Abs 2 und Abs 4 Z 1 sagen „20% Lohnsteuer“, die frühere Fassung von Abs 3 (Stand 1. Juni 1993 und 1. Juli 2001) hatte ‚22% Lohnsteuer‘ ohne „der“, das Wort kam mit der Umstellung auf das Heeresgebührengesetz 2001 (Stand 1. Juni 2002), und **LStR 2002 Rz 1173** (Register-Id `bmf-findok/lstr-2002/rz-1173`) spricht von „20% Lohnsteuer“. VwGH: Rechtssätze zu § 69 mit dem Suchwort Heeresgebühren, keine Treffer (28. Dezember 2026).
 * § 69 Abs 1: Dass der Bundesminister für Finanzen den Pauschbetrag „gestatten“ kann, ist Ermessen; das Modell gibt bei erfüllten Voraussetzungen `offen`, nie `ja` (`pauschbetrag_voraussetzungen`). Offen ist auch, ob „ununterbrochen nicht länger als eine Woche“ sieben Kalendertage meint; das Modell nimmt sieben Tage an.
 * § 69 Abs 2 „soweit diese Bezüge 30 Euro täglich übersteigen“: Das Modell verteilt die Bezüge gleichmäßig auf die Tage (`ueberschussCent`).
 * § 69 Abs 6 Z 2 Satz 3 und Abs 4 Z 2 Satz 1 verweisen auf Einzelheiten des § 67; § 69 Abs 4 Z 2 Satz 2 verweist auf § 77 Abs 1 zweiter Satz.
@@ -421,6 +421,12 @@ theorem heeres_lesarten :
     heeresBemessungCent 10000 2 = 6000 ∧ heeresBemessungCent 4000 2 = 0 ∧
     heeresEinbehaltLesartA 12000 1 = 2000 ∧ heeresEinbehaltLesartB 3000 = 600 ∧
     heeresEinbehaltLesartA 12000 1 ≠ heeresEinbehaltLesartB 3000 := by decide
+
+/-- Die Lesarten zu § 69 Abs 3 Satz 1 weichen genau dann ab, wenn 20 % des Überschusses und 20 % der Lohnsteuer
+    verschieden sind. -/
+theorem heeres_lesarten_weichen_ab_gdw (bezuege tage tarif : Nat) :
+    heeresEinbehaltLesartA bezuege tage ≠ heeresEinbehaltLesartB tarif ↔
+      heeresBemessungCent bezuege tage * 20 / 100 ≠ tarif * 20 / 100 := Iff.rfl
 
 /-- Winterfeiertagsvergütung 20 %, Urlaubskassen-Bezüge 6 %. -/
 theorem prozentsaetze :

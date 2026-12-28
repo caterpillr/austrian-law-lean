@@ -9,6 +9,7 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 27 (`NOR4027842
 (`NOR40254919`).
 
 Zitate:
+* **§ 27 Abs 7 EStG:** „Steuerfrei sind 75% der Ausschüttungen aus Anteilen und Genussrechten an natürliche Personen bis zu einer Höhe von 15 000 Euro pro Kalenderjahr, die von Mittelstandsfinanzierungsgesellschaften im Sinne des § 6b Abs. 1 des Körperschaftsteuergesetzes 1988 in der Fassung des Bundesgesetzes BGBl. I Nr. 106/2017 ausgegeben worden sind.“
 * **§ 27 Abs 2 Z 1 lit a EStG:** „Zu den Einkünften aus der Überlassung von Kapital gehören: 1. a)
   Gewinnanteile (Dividenden) und sonstige Bezüge aus Aktien, Anteilen an Gesellschaften mit
   beschränkter Haftung oder Flexiblen Kapitalgesellschaften;“
@@ -81,6 +82,7 @@ GmbH. Keine Rechtsprechung zu dem hier Modellierten gefunden.
   für 10 000 Euro Dividende nicht.
 * **Eine Mutter-Kapitalgesellschaft mit mindestens einem Zehntel Beteiligung bekommt ohne Abzug
   ausgeschüttet (`mutter_ohne_abzug`)**, eine Privatperson nie (`privatperson_immer_abzug`).
+* **Deckel der Befreiung für Mittelstandsfinanzierungsgesellschaften (§ 27 Abs 7, Offenes Recht Befund 23):** Die 15 000 Euro können die Ausschüttungen oder den steuerfreien Betrag begrenzen (`mifiFreiAusschuettungGedeckeltCent`, `mifiFreiBetragGedeckeltCent`, `mifi_lesarten_weichen_ab_gdw`). Die Verwaltung deckelt den steuerfreien Betrag: **EStR 2000 Rz 6220** (Register-Id `bmf-findok/estr-2000/rz-6220`): „75% des Ausschüttungsbetrages betragen 18.750 Euro, daher sind lediglich 15.000 Euro steuerfrei.“ Keine der Lesarten ist hier Voreinstellung; die Ziffern 1 und 2 (Erstattung der Kapitalertragsteuer, Liste) sind nicht modelliert. Rechtsprechung nicht abgefragt.
 
 **Annahmen:** Beträge in Cent, die Steuer wird auf volle Cent abgerundet (Rundung ist im Gesetz hier
 nicht geregelt). Die Regelbesteuerungsoption vergleicht den Tarif mit der Kapitalertragsteuer nur dann
@@ -224,5 +226,26 @@ example : kest .privatdarlehen 100 = none ∧ kest .stilleBeteiligung 100 = none
 example : zufluss 10 (some 20) = 20 ∧ zufluss 10 none = 11 := by decide
 
 example : kestKoerperschaft 2026 = some 23 ∧ kestKoerperschaft 2023 = some 24 := by decide
+
+/-! ## § 27 Abs 7: Mittelstandsfinanzierungsgesellschaften -/
+
+/-- Lesart A zu § 27 Abs 7: „bis zu einer Höhe von 15 000 Euro“ begrenzt die Ausschüttungen; davon sind 75 % frei. -/
+def mifiFreiAusschuettungGedeckeltCent (ausschuettungCent : Nat) : Nat := min ausschuettungCent 1500000 * 75 / 100
+
+/-- Lesart B zu § 27 Abs 7 (so EStR 2000 Rz 6220): Die 15 000 Euro begrenzen den steuerfreien Betrag. -/
+def mifiFreiBetragGedeckeltCent (ausschuettungCent : Nat) : Nat := min (ausschuettungCent * 75 / 100) 1500000
+
+/-- Die Lesarten weichen genau dann ab, wenn 75 % der Ausschüttungen über 11 250 Euro liegen.
+    @key p27/abs7/satz1 -/
+theorem mifi_lesarten_weichen_ab_gdw (a : Nat) :
+    mifiFreiAusschuettungGedeckeltCent a ≠ mifiFreiBetragGedeckeltCent a ↔ 1125000 < a * 75 / 100 := by
+  unfold mifiFreiAusschuettungGedeckeltCent mifiFreiBetragGedeckeltCent
+  omega
+
+/-- 15 000 Euro Ausschüttung: beide 11 250 Euro. 25 000 Euro: 11 250 oder 15 000 Euro. -/
+theorem mifi_fall :
+    mifiFreiAusschuettungGedeckeltCent 1500000 = 1125000 ∧ mifiFreiBetragGedeckeltCent 1500000 = 1125000 ∧
+    mifiFreiAusschuettungGedeckeltCent 2500000 = 1125000 ∧ mifiFreiBetragGedeckeltCent 2500000 = 1500000 := by
+  decide
 
 end AustrianLawLean.EStG.Kapitalertraege

@@ -93,7 +93,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Materialien:** ErläutRV 190 BlgNR XXVI. GP (Jahressteuergesetz 2018, Zu Z 11 lit f, <https://www.parlament.gv.at/dokument/XXVI/I/190/fnameorig_698480.html>, damals mit dem Ursprungsbetrag von 250 Euro): „Bei Vorhandensein von mehreren Kindern gemäß § 106 Abs. 1 ist der Betrag von 250 Euro entsprechend zu vervielfachen. Beispiel 2: Ein nichtselbständiger Alleinerzieher bezieht für zwei in Österreich lebende Kinder für mehr als sechs Monate im Kalenderjahr Familienbeihilfe. Seine Tarifsteuer vor Berücksichtigung des Familienbonus Plus und sonstiger Absetzbeträge beträgt 300 Euro. Dem Steuerpflichtigen steht ein Kindermehrbetrag von 200 Euro zu (Differenz zwischen 500 Euro und der Steuer gemäß Abs. 1 in Höhe von 300 Euro).“ Eine VwGH-Entscheidung zu dieser Mehrkinder-Schwelle wurde nicht gefunden.
 
-**Modell:** `kindermehrbetragCent` folgt den Materialien und vervielfacht auch die Einkommensteuerschwelle mit der Kinderzahl (`70000 * kinder`). Die isolierte Wortlautlesart mit fester 700-Euro-Eingangsschwelle (`kindermehrbetragFesteSchwelleCent`) ergibt bei zwei Kindern ab 700 Euro Tarifsteuer 0 Euro statt der Differenz zu 1 400 Euro (`kindermehrbetrag_lesarten_unterschied`: bei zwei Kindern und 800 Euro Tarifsteuer 600 Euro gegen 0 Euro, sowie ein Sprung von 700,01 Euro auf 0 Euro an der 700-Euro-Grenze). Bei einem Kind stimmen beide Lesarten für jede Tarifsteuer überein (`kindermehrbetrag_lesarten_ein_kind`). Die Partner-Schwelle nach lit b ist im Parameter `berechtigt` gekapselt und nicht eigens ausmodelliert.
+**Modell:** `kindermehrbetragCent` folgt den Materialien und vervielfacht auch die Einkommensteuerschwelle mit der Kinderzahl (`70000 * kinder`). Die isolierte Wortlautlesart mit fester 700-Euro-Eingangsschwelle (`kindermehrbetragFesteSchwelleCent`) ergibt bei zwei Kindern ab 700 Euro Tarifsteuer 0 Euro statt der Differenz zu 1 400 Euro (`kindermehrbetrag_lesarten_unterschied`: bei zwei Kindern und 800 Euro Tarifsteuer 600 Euro gegen 0 Euro, sowie ein Sprung von 700,01 Euro auf 0 Euro an der 700-Euro-Grenze). Bei einem Kind stimmen beide Lesarten für jede Tarifsteuer überein (`kindermehrbetrag_lesarten_ein_kind`). Die Partner-Schwelle nach lit b ist im Parameter `berechtigt` gekapselt; ob sie sich je weiterem Kind erhöht, führen `kindermehrPartnerUnterGrenzeFest` und `kindermehrPartnerUnterGrenzeVervielfacht` als zwei Lesarten (`kindermehr_partner_lesarten_weichen_ab_gdw`, Offenes Recht Befund 17). Die Materialien nennen die Partnergrenze nicht, und **LStR 2002 Rz 810a** (Register-Id `bmf-findok/lstr-2002/rz-810a`) sagt: „Der Betrag von 700 Euro (bis 2023: 550 Euro) kommt bei einem Kind zur Anwendung und erhöht sich für jedes weitere Kind (§ 106 Abs. 1 EStG 1988) um den Betrag von 700 Euro (bis 2023: 550 Euro).“ Ob damit auch die Grenzen wachsen, sagt die Randzahl nicht.
 
 ## Befunde
 
@@ -760,6 +760,30 @@ theorem kindermehrbetrag_lesarten_ein_kind (berechtigt : Bool) (tarifSteuerCent 
     kindermehrbetragCent berechtigt 1 tarifSteuerCent =
     kindermehrbetragFesteSchwelleCent berechtigt 1 tarifSteuerCent := by
   simp [kindermehrbetragCent, kindermehrbetragFesteSchwelleCent]
+
+/-- § 33 Abs 7 lit b, Lesart A (Wortlaut): Die Einkommensteuer des (Ehe-)Partners muss unter 700 Euro liegen. -/
+def kindermehrPartnerUnterGrenzeFest (partnerSteuerCent : Nat) : Bool := decide (partnerSteuerCent < 70000)
+
+/-- § 33 Abs 7 lit b, Lesart B: Die Grenze erhöht sich wie der Betrag je weiterem Kind (700 Euro mal Kinderzahl). -/
+def kindermehrPartnerUnterGrenzeVervielfacht (kinder partnerSteuerCent : Nat) : Bool :=
+  decide (partnerSteuerCent < 70000 * kinder)
+
+/-- Die Lesarten zur Partnergrenze weichen (bei mindestens einem Kind) genau dann ab, wenn die Steuer des Partners von
+    700 Euro an, aber unter 700 Euro mal Kinderzahl liegt. -/
+theorem kindermehr_partner_lesarten_weichen_ab_gdw (kinder s : Nat) (h : 1 ≤ kinder) :
+    kindermehrPartnerUnterGrenzeFest s ≠ kindermehrPartnerUnterGrenzeVervielfacht kinder s ↔
+      70000 ≤ s ∧ s < 70000 * kinder := by
+  unfold kindermehrPartnerUnterGrenzeFest kindermehrPartnerUnterGrenzeVervielfacht
+  by_cases h1 : s < 70000 <;> by_cases h2 : s < 70000 * kinder <;> simp [h1, h2] <;> omega
+
+/-- Zwei Kinder, Partnersteuer 900 Euro: nach dem Wortlaut kein Anspruch nach lit b, vervielfacht ja; bei genau 700 Euro
+    beginnt der Unterschied. -/
+theorem kindermehr_partner_beispiele :
+    kindermehrPartnerUnterGrenzeFest 90000 = false ∧ kindermehrPartnerUnterGrenzeVervielfacht 2 90000 = true ∧
+    kindermehrPartnerUnterGrenzeFest 69999 = true ∧ kindermehrPartnerUnterGrenzeFest 70000 = false ∧
+    kindermehrPartnerUnterGrenzeVervielfacht 2 139999 = true ∧
+    kindermehrPartnerUnterGrenzeVervielfacht 2 140000 = false := by
+  decide
 
 /-- Die Erstattung nach § 33 Abs 8 Z 1 überschreitet nie die negative Steuer (Z 5) und nie den AVAB. -/
 theorem avab_erstattung_schranken (steuerCent : Int) (avabCent : Nat) :
