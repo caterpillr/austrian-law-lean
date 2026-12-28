@@ -39,7 +39,9 @@ def ende (ablauf : Datum) (erfasst : Bool) (beginn endeVerhinderung : Datum) : E
 /-- Ende am Sonntag, 28. Februar 2027 (nach dem Kern bleibt offen, ob es auf Montag rückt); am Freitag steht es fest. -/
 theorem ablaufhemmung_am_freien_tag_offen :
     ende ⟨2027, 2, 28⟩ false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .offen (Datum.toTag ⟨2027, 2, 28⟩) (Datum.toTag ⟨2027, 3, 1⟩) ∧
-    ende ⟨2027, 3, 1⟩ false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
+    ende ⟨2027, 3, 1⟩ false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) ∧
+    ende ⟨2027, 3, 26⟩ false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩) := by
+  decide +kernel
 
 /-- Grenztage: Freistellung von 9. bis 13. März 2026. Eine Frist, die am ersten Tag oder bis zum 13. Tag danach abliefe, läuft am
 14. Tag ab (27. März, Freitag); war der Anspruch nicht erfasst, bleibt der 10. März. -/

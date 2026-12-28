@@ -347,6 +347,16 @@ theorem asgg_hemmung_voraussetzungen :
     fristende { musterFrist with fristbeginn := ⟨2027, 5, 31⟩, dauer := .monate 1 } =
       some (.am (Datum.toTag ⟨2027, 6, 30⟩)) ∧
     fristende { musterFrist with verfahrensende := ⟨2027, 2, 28⟩ } = none ∧
-    fristende { musterFrist with ablauf := .am ⟨2024, 5, 31⟩ } = none := by decide +kernel
+    fristende { musterFrist with ablauf := .am ⟨2024, 5, 31⟩ } = none ∧
+    fristende { musterFrist with ablauf := .am ⟨2024, 6, 1⟩, verfahrensbeginn := ⟨2024, 6, 1⟩, verfahrensende := ⟨2024, 6, 1⟩ } =
+      some (.am (Datum.toTag ⟨2024, 6, 3⟩)) := by decide +kernel
+
+/-- Verfahren, das am Tag des Fristbeginns endet, hemmt nicht; ein Ablauf am Karfreitag (26. März 2027) lässt offen, ob er auf den
+    Dienstag nach Ostern rückt. -/
+theorem asgg_hemmung_grenztage :
+    fristende { musterFrist with fristbeginn := ⟨2027, 5, 31⟩, dauer := .monate 1, ablauf := .am ⟨2027, 6, 15⟩ } =
+      some (.am (Datum.toTag ⟨2027, 6, 15⟩)) ∧
+    fristende { musterFrist with ablauf := .am ⟨2027, 3, 26⟩, derselbeSachverhalt := .nein } =
+      some (.offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩)) := by decide +kernel
 
 end AustrianLawLean.ASGG.Feststellung54
