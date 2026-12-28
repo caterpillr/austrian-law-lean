@@ -317,11 +317,11 @@ def Angelegenheit.vorbehaltenVersammlung : Angelegenheit → Bool
 def versammlungFehltImJahr (jahr : Nat) (jahre : List Nat) : Bool := !jahre.contains jahr
 
 /-- § 30 Abs 11 Satz 3: Ist die schriftliche Einberufung am `versendet` spätestens drei Wochen (21 Tage) vor dem Termin? Rückwärtsfrist:
-    fällt der 21. Tag davor auf einen Sonn- oder Feiertag, ist der Zeitraum ab dem vorangehenden Werktag `offen`. `none` vor dem 1. 12. 2018.
+    fällt der 21. Tag davor auf einen Sonn- oder Feiertag, ist der Zeitraum ab dem vorangehenden Werktag `offen`. `none` für Schreiben vor dem 1. 12. 2018 und Termine vor 2000 (dort rechnet `Datum.toTag` nicht).
 
     @key 10001085/p30/abs11/satz3 -/
 def einberufungRechtzeitig (k : Fristkalender) (versendet termin : Datum) : Option Wertung :=
-  if Datum.lt versendet inkraft2018 then none
+  if Datum.lt versendet inkraft2018 || decide (termin.jahr < 2000) then none
   else some ((Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig versendet.toTag)
 
 /-- § 31 Abs 2 Satz 2: Darf die Landesregierung die Genehmigung der Satzungen versagen? Nur, wenn sie gegen gesetzliche Bestimmungen
@@ -436,7 +436,8 @@ example : versammlungFehltImJahr 2026 [2024, 2025] = true ∧ versammlungFehltIm
 theorem einberufung_grenze :
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 10, 15⟩ = some ja ∧
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 25⟩ ⟨2026, 10, 15⟩ = some nein ∧
-    einberufungRechtzeitig kalender2026 ⟨2018, 11, 30⟩ ⟨2019, 1, 15⟩ = none := by
+    einberufungRechtzeitig kalender2026 ⟨2018, 11, 30⟩ ⟨2019, 1, 15⟩ = none ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨1999, 10, 15⟩ = none := by
   decide
 
 /-- Fällt der 21. Tag davor auf einen Sonntag (27. September 2026), bleibt dieser Sonntag offen. -/
