@@ -582,6 +582,7 @@ import AustrianLawLean.ASchG.Gefahrenermittlung
 import AustrianLawLean.ASchG.Praeventivdienste
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.Strafbestimmungen
+import AustrianLawLean.ASGG.Berufungsurteil91
 import AustrianLawLean.ASGG.DiagrammKlage67
 import AustrianLawLean.ASGG.Feststellung54
 import AustrianLawLean.ASGG.Fristen
@@ -592,13 +593,16 @@ import AustrianLawLean.ASGG.Laienrichter15
 import AustrianLawLean.ASGG.LaienrichterAmt25
 import AustrianLawLean.ASGG.Lohnzinsen49a
 import AustrianLawLean.ASGG.Parteien51
+import AustrianLawLean.ASGG.Rechtsbelehrung92
 import AustrianLawLean.ASGG.Senat10
 import AustrianLawLean.ASGG.Sozialklage67
 import AustrianLawLean.ASGG.Sozialkosten77
 import AustrianLawLean.ASGG.Sozialurteil89
 import AustrianLawLean.ASGG.Sozialverfahren75
+import AustrianLawLean.ASGG.Uebergang98
 import AustrianLawLean.ASGG.Urteilswirkung61
 import AustrianLawLean.ASGG.Vereinbarungen9
+import AustrianLawLean.ASGG.Vertretung40
 import AustrianLawLean.ASGG.Wohnsitzausland7
 import AustrianLawLean.ASGG.Zustaendigkeit
 import AustrianLawLean.ASGG.Zustaendigkeitsmangel37
@@ -1973,6 +1977,7 @@ import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitsgericht
+import AustrianLawLean.Fragen.ArbeitsgerichtVertretung
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.ArbeitsprozessGeld
 import AustrianLawLean.Fragen.Arbeitsvertragscheck

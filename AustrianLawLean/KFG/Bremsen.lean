@@ -8,8 +8,8 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 * **Zwei Bremsen:** Jedes Kraftfahrzeug braucht zwei Bremsanlagen, die unabhängig zu bedienen sind. Langsame Traktoren und Arbeitsmaschinen kommen mit einer aus.
 * **Über 40 km/h** muss die Betriebsbremse zwei Kreise haben: Fällt einer aus, bremst der andere.
-* **Lkw und Busse** brauchen ein Antiblockiersystem. Die schwersten brauchen dazu eine Dauerbremse.
-* **Anhänger:** Eine Auflaufbremse genügt bis 3.500 kg. Ganz ohne Bremse darf nur ein leichter Anhänger hinter einem genügend schweren Auto fahren.
+* **Größere Lkw und Busse:** Lkw über 3.500 kg und Busse brauchen ein Antiblockiersystem, wenn sie über 25 km/h fahren und höchstens vier Achsen haben. Die schwersten brauchen dazu eine Dauerbremse. Das gilt für neuere Fahrzeuge; für ältere gibt es Ausnahmen (§ 132 KFG).
+* **Anhänger:** Eine Auflaufbremse genügt bis 3.500 kg. Ganz ohne Bremse darf nur ein leichter Anhänger oder ein langsamer Anhänger aus der Landwirtschaft fahren, und nur hinter einem genügend schweren Fahrzeug.
 * **Reißt der Anhänger ab,** muss er selbst stehen bleiben. Kleine Anhänger dürfen stattdessen ein Sicherungsseil haben.
 * **Seit wann:** Diese Fassung gilt seit 16. Dezember 2020. Für frühere Zeiten ist das Modell nicht geprüft.
 
@@ -23,6 +23,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §6` 8 Treffer, 
 ## Zweifel
 
 * **Anhänger mit zwei Achsen (Abs 12):** Der Satz nennt die Grenze von 1.500 kg nur einmal, vor den Worten „und nur einer Achse oder mit zwei Achsen“. Das Modell wendet sie auf beide an.
+* **Alte Fahrzeuge:** Ob eine Ausnahme des § 132 gilt, ist beim Antiblockiersystem und bei der Auflaufbremse eine Eingabe. Gilt eine, bleibt das Ergebnis `offen`, denn frühere Fassungen rechnet das Modell nicht.
 * **Radstand:** Das RIS schreibt „1 m m nicht übersteigt“. Das Modell liest 1 Meter.
 * **Nachläufer:** Für lenkbare Räder von Nachläufern gibt es bei Abs 10a eine Ausnahme. Sie ist nicht abgebildet.
 
@@ -61,7 +62,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KFG.Bremsen
 
-open Fahrzeugarten (KlasseM KlasseN KlasseO)
+open Grundlagen.Wertung (Wertung)
+open Fahrzeugarten (KlasseM KlasseN KlasseO ohneAltausnahme)
 
 /-! ### Kraftfahrzeuge -/
 
@@ -117,12 +119,12 @@ inductive Nutzfahrzeug where
     * @key 10011384/p6/abs6 -/
 def dauerbremseNoetig (f : Nutzfahrzeug) (kmh : Nat) : Bool := (f == .person .m3 || f == .gueter .n3) && decide (25 < kmh)
 
-/-- § 6 Abs 7a Satz 2: Ist ein Antiblockiersystem nötig? Bei M2, M3, N2 und N3 über 25 km/h mit höchstens vier Achsen. Für andere Fahrzeuge verlangt es dieser Satz nicht.
+/-- § 6 Abs 7a Satz 2: Ist ein Antiblockiersystem nötig? Bei M2, M3, N2 und N3 über 25 km/h mit höchstens vier Achsen. Für andere Fahrzeuge verlangt es dieser Satz nicht. `alt`: Für das Fahrzeug gilt eine Ausnahme des § 132 Abs 12, weil es älter ist als diese Vorschrift; dann `offen`.
     * @key 10011384/p6/abs7a/satz2 -/
-def absNoetig (f : Nutzfahrzeug) (kmh achsen : Nat) : Bool := f != .person .m1 && f != .gueter .n1 && decide (25 < kmh) && decide (achsen ≤ 4)
+def absNoetig (f : Nutzfahrzeug) (kmh achsen : Nat) (alt : Wertung) : Wertung := ohneAltausnahme alt (Wertung.ofBool (f != .person .m1 && f != .gueter .n1 && decide (25 < kmh) && decide (achsen ≤ 4)))
 
-/-- § 6 Abs 7a Satz 2: Braucht auch der Anhänger ein Antiblockiersystem? Über 3.500 kg (O3, O4) hinter einem Fahrzeug, das selbst eines braucht. -/
-def absAnhaengerNoetig (a : KlasseO) (f : Nutzfahrzeug) (kmh achsen : Nat) : Bool := (a == .o3 || a == .o4) && absNoetig f kmh achsen
+/-- § 6 Abs 7a Satz 2: Braucht auch der Anhänger ein Antiblockiersystem? Über 3.500 kg (O3, O4) hinter einem Fahrzeug, das selbst eines braucht. `alt`: wie bei `absNoetig`, für Anhänger oder Zugfahrzeug. -/
+def absAnhaengerNoetig (a : KlasseO) (f : Nutzfahrzeug) (kmh achsen : Nat) (alt : Wertung) : Wertung := Wertung.und (Wertung.ofBool (a == .o3 || a == .o4)) (absNoetig f kmh achsen alt)
 
 /-! ### Anhänger -/
 
@@ -140,8 +142,8 @@ structure Anhaenger where
 inductive Bremsart where
   /-- Bremst mit, wenn der Lenker bremst. -/
   | mitBetriebsbremse
-  /-- Bremst, wenn der Anhänger auf das Auto aufläuft. -/
-  | auflaufbremse
+  /-- Bremst, wenn der Anhänger auf das Auto aufläuft. `alt`: Anhänger, der vor 2006 genehmigt wurde und unter § 132 Abs 21 fällt; dann `offen`. -/
+  | auflaufbremse (alt : Wertung)
   /-- Wird unabhängig von der Betriebsbremse betätigt. -/
   | unabhaengig
   | keine
@@ -154,13 +156,13 @@ inductive Bremsart where
     * @key 10011384/p6/abs10/litb
     * @key 10011384/p6/abs11/satz1
     * @key 10011384/p6/abs11/satz4 -/
-def bremsartReicht (a : Anhaenger) (eigengewichtZug gesamt : Nat) : Bremsart → Bool
-  | .mitBetriebsbremse => true
-  | .auflaufbremse => (decide (a.hoechstes ≤ 3500) && !a.sattelGelenkBus) || a.landwirtschaft25
-  | .unabhaengig => a.landwirtschaft25 && decide (a.hoechstes ≤ 8000)
-  | .keine => KFG.Anhaenger.ohneBremseErlaubt eigengewichtZug a.hoechstes gesamt || KFG.Anhaenger.landwirtschaftOhneBremse eigengewichtZug a.hoechstes a.landwirtschaft25
+def bremsartReicht (a : Anhaenger) (eigengewichtZug gesamt : Nat) : Bremsart → Wertung
+  | .mitBetriebsbremse => .ja
+  | .auflaufbremse alt => ohneAltausnahme alt (Wertung.ofBool ((decide (a.hoechstes ≤ 3500) && !a.sattelGelenkBus) || a.landwirtschaft25))
+  | .unabhaengig => Wertung.ofBool (a.landwirtschaft25 && decide (a.hoechstes ≤ 8000))
+  | .keine => Wertung.ofBool (KFG.Anhaenger.ohneBremseErlaubt eigengewichtZug a.hoechstes gesamt || KFG.Anhaenger.landwirtschaftOhneBremse eigengewichtZug a.hoechstes a.landwirtschaft25)
 
-/-- § 6 Abs 10a: Muss die Bremse des Anhängers auf alle Räder wirken? Wenn er schneller als 25 km/h fahren darf oder über 5.000 kg wiegt. `leichtOhneBremse`: Er ist ein leichter Anhänger, der keine Bremse braucht.
+/-- § 6 Abs 10a: Muss die Bremse des Anhängers auf alle Räder wirken? Wenn er schneller als 25 km/h fahren darf oder über 5.000 kg wiegt. `leichtOhneBremse`: Er ist ein leichter Anhänger, der keine Bremse braucht. Für lenkbare Räder mehrachsiger Nachläufer gibt es eine Ausnahme, die die Funktion nicht rechnet.
     * @key 10011384/p6/abs10a -/
 def anhaengerAlleRaeder (hoechstes : Nat) (ueber25 leichtOhneBremse : Bool) : Bool := (ueber25 && !leichtOhneBremse) || decide (5000 < hoechstes)
 
@@ -192,14 +194,14 @@ theorem alle_raeder_zwei_kreise :
 /-- **Lkw und Bus:** Dauerbremse in den schwersten Klassen, Antiblockiersystem ab der mittleren Klasse und auch am Anhänger über 3.500 kg. -/
 theorem lkw_bus_bremsen :
     dauerbremseNoetig (.gueter .n3) 26 = true ∧ dauerbremseNoetig (.person .m3) 26 = true ∧ dauerbremseNoetig (.gueter .n3) 25 = false ∧ dauerbremseNoetig (.gueter .n2) 90 = false ∧ dauerbremseNoetig (.person .m2) 90 = false ∧
-    [Nutzfahrzeug.person .m2, .person .m3, .gueter .n2, .gueter .n3].all (fun f => absNoetig f 26 4 && !absNoetig f 25 4 && !absNoetig f 26 5) = true ∧ absNoetig (.person .m1) 130 2 = false ∧ absNoetig (.gueter .n1) 130 2 = false ∧
-    absAnhaengerNoetig .o3 (.gueter .n3) 90 3 = true ∧ absAnhaengerNoetig .o4 (.gueter .n3) 90 3 = true ∧ absAnhaengerNoetig .o2 (.gueter .n3) 90 3 = false ∧ absAnhaengerNoetig .o3 (.gueter .n1) 90 2 = false := by decide
+    [Nutzfahrzeug.person .m2, .person .m3, .gueter .n2, .gueter .n3].all (fun f => absNoetig f 26 4 .nein == .ja && absNoetig f 25 4 .nein == .nein && absNoetig f 26 5 .nein == .nein && absNoetig f 26 4 .ja == .offen) = true ∧ absNoetig (.person .m1) 130 2 .nein = .nein ∧ absNoetig (.gueter .n1) 130 2 .nein = .nein ∧
+    absAnhaengerNoetig .o3 (.gueter .n3) 90 3 .nein = .ja ∧ absAnhaengerNoetig .o4 (.gueter .n3) 90 3 .nein = .ja ∧ absAnhaengerNoetig .o2 (.gueter .n3) 90 3 .nein = .nein ∧ absAnhaengerNoetig .o3 (.gueter .n1) 90 2 .nein = .nein ∧ absAnhaengerNoetig .o3 (.gueter .n3) 90 3 .ja = .offen := by decide
 
 /-- **Bremse am Anhänger:** Die Auflaufbremse reicht bis 3.500 kg, am langsamen Anhänger des Bauern auch darüber. Ein Anhänger mit 750 kg darf hinter einem Auto mit 1.426 kg ohne Bremse fahren, hinter einem mit 1.425 kg nicht. -/
 theorem anhaenger_bremsart :
-    bremsartReicht ⟨3500, false, false⟩ 2000 3500 .auflaufbremse = true ∧ bremsartReicht ⟨3501, false, false⟩ 2000 3500 .auflaufbremse = false ∧ bremsartReicht ⟨3500, false, true⟩ 2000 3500 .auflaufbremse = false ∧ bremsartReicht ⟨9000, true, false⟩ 5000 9000 .auflaufbremse = true ∧
-    bremsartReicht ⟨8000, true, false⟩ 5000 8000 .unabhaengig = true ∧ bremsartReicht ⟨8001, true, false⟩ 5000 8000 .unabhaengig = false ∧ bremsartReicht ⟨3000, false, false⟩ 5000 3000 .unabhaengig = false ∧
-    bremsartReicht ⟨750, false, false⟩ 1426 750 .keine = true ∧ bremsartReicht ⟨750, false, false⟩ 1425 750 .keine = false ∧ bremsartReicht ⟨750, false, false⟩ 1400 700 .keine = true ∧ bremsartReicht ⟨751, false, false⟩ 3000 700 .keine = false ∧ bremsartReicht ⟨1500, true, false⟩ 1500 1500 .keine = true ∧ bremsartReicht ⟨1500, false, false⟩ 1500 1500 .keine = false ∧ bremsartReicht ⟨9000, false, true⟩ 7000 9000 .mitBetriebsbremse = true ∧
+    bremsartReicht ⟨3500, false, false⟩ 2000 3500 (.auflaufbremse .nein) = .ja ∧ bremsartReicht ⟨3501, false, false⟩ 2000 3500 (.auflaufbremse .nein) = .nein ∧ bremsartReicht ⟨3500, false, true⟩ 2000 3500 (.auflaufbremse .nein) = .nein ∧ bremsartReicht ⟨9000, true, false⟩ 5000 9000 (.auflaufbremse .nein) = .ja ∧
+    bremsartReicht ⟨8000, true, false⟩ 5000 8000 .unabhaengig = .ja ∧ bremsartReicht ⟨8001, true, false⟩ 5000 8000 .unabhaengig = .nein ∧ bremsartReicht ⟨3000, false, false⟩ 5000 3000 .unabhaengig = .nein ∧
+    bremsartReicht ⟨750, false, false⟩ 1426 750 .keine = .ja ∧ bremsartReicht ⟨750, false, false⟩ 1425 750 .keine = .nein ∧ bremsartReicht ⟨750, false, false⟩ 1400 700 .keine = .ja ∧ bremsartReicht ⟨751, false, false⟩ 3000 700 .keine = .nein ∧ bremsartReicht ⟨1500, true, false⟩ 1500 1500 .keine = .ja ∧ bremsartReicht ⟨1500, false, false⟩ 1500 1500 .keine = .nein ∧ bremsartReicht ⟨9000, false, true⟩ 7000 9000 .mitBetriebsbremse = .ja ∧ bremsartReicht ⟨3000, false, false⟩ 2000 3000 (.auflaufbremse .ja) = .offen ∧
     anhaengerAlleRaeder 5000 false false = false ∧ anhaengerAlleRaeder 5001 false false = true ∧ anhaengerAlleRaeder 1000 true false = true ∧ anhaengerAlleRaeder 700 true true = false := by decide
 
 /-- **Anhänger reißt ab:** Über 1.500 kg muss er von selbst bremsen. Darunter genügt ein Sicherungsseil, wenn er eine Achse hat oder zwei eng beieinander. -/

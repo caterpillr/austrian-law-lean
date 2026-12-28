@@ -8,7 +8,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Pkw oder Bus:** Bis acht Plätze neben dem Lenkerplatz ist es ein Pkw, ab neun ein Omnibus.
 * **Lkw-Klassen:** bis 3.500 kg N1, bis 12.000 kg N2, darüber N3. Es zählt das zulässige Gesamtgewicht.
 * **Anhänger:** Bis 750 kg ist er ein leichter Anhänger (O1). Darüber folgen O2 bis 3.500 kg, O3 bis 10.000 kg und O4.
-* **Moped:** höchstens 45 km/h und beim Hubkolbenmotor höchstens 50 cm³. Wer es frisiert, fährt ein Motorrad und braucht dessen Führerschein.
+* **Moped:** ein Kraftfahrzeug mit höchstens 45 km/h und beim Hubkolbenmotor höchstens 50 cm³. Wer es frisiert, fährt ein Motorrad und braucht dessen Führerschein.
 * **Wohnmobil:** Tisch und Sitze, Betten, Kochstelle und Stauraum müssen da sein, und zwar fest eingebaut. Nur der Tisch darf herausnehmbar sein.
 * **Seit wann:** § 2 gilt in dieser Fassung seit 24. April 2026, § 3 seit 21. April 2023. Für frühere Zeiten ist das Modell nicht geprüft.
 
@@ -25,6 +25,10 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §2` 97 Treffer,
 
 * **Pkw und Omnibus nach der Klasse:** Für den Pkw nennt § 2 die Zahl von acht Personen außer dem Lenker, für den Omnibus mehr als acht. Dazwischen gibt es keine Lücke.
 * **Bauart und Bestimmung,** etwa ob ein Auto vorwiegend Güter befördern soll, sind Eingaben.
+
+* **Frisiertes Moped der Klasse L1e:** Nach § 2 Z 14 zählt jedes Fahrzeug dieser Klasse als Moped. Fährt es nach einem Umbau schneller als 45 km/h, spricht OGH RS0065535 für ein Motorrad. Das Modell gibt `offen` an.
+* **Nachläufer:** Für ihn nennt § 2 Z 39 den Überhang von einem Fünftel der Ladung. Als Anhänger fällt er dem Wortlaut nach auch unter die Grenze von einem Viertel seiner Länge. Ist nur diese überschritten, bleibt das Ergebnis `offen`.
+* **Alternative Kraftstoffe:** Die Liste in § 2 Z 47 beginnt mit „dazu zählt“. Andere Energien sind also nicht ausgeschlossen, das Modell gibt für sie `offen` an.
 
 ## Nicht modelliert
 
@@ -93,6 +97,9 @@ namespace AustrianLawLean.KFG.Fahrzeugarten
 
 open Grundlagen.Wertung (Wertung)
 
+/-- § 132: Was gilt für ältere Fahrzeuge? `ausnahme`: Für dieses Fahrzeug gilt eine Ausnahme von der heutigen Vorschrift, weil es vor ihr genehmigt oder zugelassen wurde. Dann bleibt das Ergebnis `offen`, denn oft gilt für das Fahrzeug eine frühere Fassung, die das Modell nicht rechnet. Die Module zu Ausrüstung, Leuchten und Bremsen verwenden diese Funktion. -/
+def ohneAltausnahme (ausnahme ergebnis : Wertung) : Wertung := if ausnahme == .nein then ergebnis else .offen
+
 /-! ### Klassen nach Plätzen und Gewicht -/
 
 /-- Klassen für Autos zur Beförderung von Personen. -/
@@ -136,7 +143,7 @@ inductive KlasseO where
   | o4
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1 Z 4: Klasse eines Anhängers nach dem zulässigen Gesamtgewicht in kg. O1 ist der leichte Anhänger (§ 2 Z 2).
+/-- § 3 Abs 1 Z 4: Klasse eines Anhängers nach dem zulässigen Gesamtgewicht in kg. O1 ist der leichte Anhänger (§ 2 Z 2). Bei Sattel-, Zentralachs- und Starrdeichselanhängern zählt statt des Gesamtgewichts die Summe der Achslasten.
     * @key 10011384/p3/abs1/z4/strich1
     * @key 10011384/p3/abs1/z4/strich2
     * @key 10011384/p3/abs1/z4/strich3
@@ -150,35 +157,41 @@ def anhaengerklasse (kg : Nat) : KlasseO := if kg ≤ 750 then .o1 else if kg �
     * @key 10011384/p2/z3 -/
 def istKraftwagen (mehrspurig : Bool) (raeder zwillingspaare : Nat) : Bool := mehrspurig && decide (4 ≤ raeder - zwillingspaare)
 
-/-- Ein motorisiertes Zwei- oder Dreirad. -/
+/-- Ein Zwei- oder Dreirad mit Motor. -/
 structure Kraftrad where
+  /-- Es ist ein Kraftfahrzeug, siehe `KFG.Geltung`. Ein gewöhnliches E-Bike ist keines. -/
+  kraftfahrzeug : Bool
   raeder : Nat
+  /-- Bauartgeschwindigkeit, wie das Fahrzeug jetzt gebaut ist, also auch nach einem Umbau. -/
   bauartKmh : Nat
   /-- Hubraum in cm³, wenn es einen Hubkolbenmotor hat. -/
   hubraum : Option Nat
-  /-- Klasse L1e nach der EU-Verordnung. -/
+  /-- Als Klasse L1e nach der EU-Verordnung genehmigt. -/
   klasseL1e : Bool
   deriving DecidableEq, Repr
 
 /-- Höchstens 50 cm³ oder kein Hubkolbenmotor. -/
 def kleinerMotor (k : Kraftrad) : Bool := k.hubraum.all (fun h => decide (h ≤ 50))
 
-/-- § 2 Z 14 mit Z 4: Ist es ein Moped (Motorfahrrad)? Zwei oder drei Räder, höchstens 45 km/h und kleiner Motor, oder Klasse L1e.
+/-- § 2 Z 14 mit Z 4: Ist es ein Moped (Motorfahrrad)? Zwei oder drei Räder, höchstens 45 km/h und kleiner Motor, oder Klasse L1e. Fährt ein Fahrzeug der Klasse L1e nach einem Umbau schneller, bleibt es `offen`. Was kein Kraftfahrzeug ist, ist auch kein Moped.
     * @key 10011384/p2/z4
     * @key 10011384/p2/z14 -/
-def istMoped (k : Kraftrad) : Bool := ((k.raeder == 2 || k.raeder == 3) && decide (k.bauartKmh ≤ 45) && kleinerMotor k) || k.klasseL1e
+def istMoped (k : Kraftrad) : Wertung :=
+  if !k.kraftfahrzeug then .nein
+  else if decide (k.bauartKmh ≤ 45) && (((k.raeder == 2 || k.raeder == 3) && kleinerMotor k) || k.klasseL1e) then .ja
+  else if k.klasseL1e then .offen else .nein
 
 /-- § 2 Z 15: Ist es ein Motorrad? Zwei Räder, Klasse L3e und kein Moped.
     * @key 10011384/p2/z15 -/
-def istMotorrad (k : Kraftrad) (klasseL3e : Bool) : Bool := k.raeder == 2 && klasseL3e && !istMoped k
+def istMotorrad (k : Kraftrad) (klasseL3e : Bool) : Wertung := Wertung.und (Wertung.ofBool (k.kraftfahrzeug && k.raeder == 2 && klasseL3e)) (Wertung.nicht (istMoped k))
 
 /-- § 2 Z 15a: Ist es ein Kleinmotorrad? Ein Motorrad mit höchstens 50 cm³ (wenn Hubkolbenmotor).
     * @key 10011384/p2/z15a -/
-def istKleinmotorrad (k : Kraftrad) (klasseL3e : Bool) : Bool := istMotorrad k klasseL3e && kleinerMotor k
+def istKleinmotorrad (k : Kraftrad) (klasseL3e : Bool) : Wertung := Wertung.und (istMotorrad k klasseL3e) (Wertung.ofBool (kleinerMotor k))
 
 /-- § 2 Z 4a: Ist es ein dreirädriges Kraftfahrzeug? Drei symmetrische Räder und mehr als 50 cm³ oder mehr als 45 km/h.
     * @key 10011384/p2/z4a -/
-def istDreiraedrig (k : Kraftrad) (symmetrisch : Bool) : Bool := k.raeder == 3 && symmetrisch && (k.hubraum.any (fun h => decide (50 < h)) || decide (45 < k.bauartKmh))
+def istDreiraedrig (k : Kraftrad) (symmetrisch : Bool) : Bool := k.kraftfahrzeug && k.raeder == 3 && symmetrisch && (k.hubraum.any (fun h => decide (50 < h)) || decide (45 < k.bauartKmh))
 
 /-- § 2 Z 20: Passt das Fahrzeug nach Gewicht (kg) und Geschwindigkeit in die Gruppe der Motorkarren? Es muss auch zur wahlweisen Verwendung bestimmt sein, etwa als Lkw oder Zugmaschine.
     * @key 10011384/p2/z20 -/
@@ -231,11 +244,11 @@ inductive Lang where
   | ohneAnhaenger (fahrzeug : Nat)
   /-- Letzter Anhänger: seine Länge. -/
   | mitAnhaenger (anhaenger : Nat)
-  /-- Letzter Anhänger ist ein Nachläufer: Länge der Ladung. -/
-  | nachlaeufer (ladung : Nat)
+  /-- Letzter Anhänger ist ein Nachläufer: seine Länge und die Länge der Ladung. -/
+  | nachlaeufer (anhaenger ladung : Nat)
   deriving DecidableEq, Repr
 
-/-- § 2 Z 39: Ist es eine Langgutfuhr? Fahrzeug samt Ladung länger als 14 m, oder die Ladung ragt hinten um mehr als ein Viertel der Fahrzeuglänge hinaus; beim Nachläufer um mehr als ein Fünftel der Ladungslänge. Alle Längen in cm.
+/-- § 2 Z 39: Ist es eine Langgutfuhr? Fahrzeug samt Ladung länger als 14 m, oder die Ladung ragt hinten um mehr als ein Viertel der Fahrzeuglänge hinaus; beim Nachläufer um mehr als ein Fünftel der Ladungslänge. Ragt sie dort nur über ein Viertel des Nachläufers hinaus, bleibt es `offen`. Alle Längen in cm.
     * @key 10011384/p2/z39/satz1
     * @key 10011384/p2/z39/lita/satz1
     * @key 10011384/p2/z39/lita/litaa
@@ -244,11 +257,11 @@ inductive Lang where
     * @key 10011384/p2/z39/litb/litaa
     * @key 10011384/p2/z39/litb/litbb
     * @key 10011384/p2/z39/litb/litcc -/
-def istLanggutfuhr (l : Lang) (samtLadung ueberhang : Nat) : Bool :=
-  decide (1400 < samtLadung) || (match l with
-    | .ohneAnhaenger f => decide (f < 4 * ueberhang)
-    | .mitAnhaenger a => decide (a < 4 * ueberhang)
-    | .nachlaeufer lad => decide (lad < 5 * ueberhang))
+def istLanggutfuhr (l : Lang) (samtLadung ueberhang : Nat) : Wertung :=
+  if 1400 < samtLadung then .ja else match l with
+    | .ohneAnhaenger f => Wertung.ofBool (decide (f < 4 * ueberhang))
+    | .mitAnhaenger a => Wertung.ofBool (decide (a < 4 * ueberhang))
+    | .nachlaeufer a lad => if lad < 5 * ueberhang then .ja else if a < 4 * ueberhang then .offen else .nein
 
 /-- Ziel der Straßenfahrt im kombinierten Verkehr. -/
 inductive Umschlag where
@@ -258,15 +271,15 @@ inductive Umschlag where
   | hafen (luftlinieKm : Nat)
   deriving DecidableEq, Repr
 
-/-- § 2 Z 40: Zählt die Straßenfahrt als Vorlauf oder Nachlauf im kombinierten Verkehr? Zum nächsten geeigneten Bahnhof oder zu einem Hafen bis 150 km Luftlinie, auf der kürzesten zumutbaren Route. Container für die Hauptstrecke mindestens 6 m und höchstens 45 Fuß lang (Eingabe `behaelterPasst`).
+/-- § 2 Z 40: Zählt die Straßenfahrt als Vorlauf oder Nachlauf im kombinierten Verkehr? Zum nächsten geeigneten Bahnhof oder zu einem Hafen bis 150 km Luftlinie, auf der kürzesten zumutbaren Route. Container für die Hauptstrecke mindestens 6 m und höchstens 45 Fuß lang (Eingabe `behaelterPasst`). `hauptstreckeBahnOderSchiff`: Dazwischen fährt die Ladung mit Eisenbahn oder Schiff.
     * @key 10011384/p2/z40/satz1
     * @key 10011384/p2/z40/lita
     * @key 10011384/p2/z40/litb
     * @key 10011384/p2/z40/litc
     * @key 10011384/p2/z40/s1/satz1
     * @key 10011384/p2/z40/s1/satz2 -/
-def istVorOderNachlauf (u : Umschlag) (behaelterPasst kuerzesteRoute : Bool) : Bool :=
-  (match u with | .bahnhof n => n | .hafen km => decide (km ≤ 150)) && behaelterPasst && kuerzesteRoute
+def istVorOderNachlauf (u : Umschlag) (hauptstreckeBahnOderSchiff behaelterPasst kuerzesteRoute : Bool) : Bool :=
+  (match u with | .bahnhof n => n | .hafen km => decide (km ≤ 150)) && hauptstreckeBahnOderSchiff && behaelterPasst && kuerzesteRoute
 
 /-- § 2 Z 41: Ist es eine Luftfederung? Mindestens 75 Prozent der Federwirkung durch Luft.
     * @key 10011384/p2/z41 -/
@@ -276,12 +289,15 @@ def istLuftfederung (prozentLuft : Nat) : Bool := decide (75 ≤ prozentLuft)
     * @key 10011384/p2/z44 -/
 def istKlimatisiert (temperaturgefuehrt : Bool) (wandMm : Nat) : Bool := temperaturgefuehrt && decide (45 ≤ wandMm)
 
-/-- § 2 Z 45: Ist die Ladung unteilbar? Teilen wäre unverhältnismäßig teuer oder riskant, und ein normales Fahrzeug kann sie nicht befördern. Ballast und Zubehör zählen dazu, wenn sie höchstens 10 Prozent wiegen; bei Kränen immer.
-    * @key 10011384/p2/z45/satz1
+/-- § 2 Z 45: Ist die Ladung unteilbar? Teilen wäre unverhältnismäßig teuer oder riskant, und ein normales Fahrzeug kann sie nicht befördern. Ob auch Ballast und Zubehör dazuzählen, sagt `zubehoerZaehltMit`.
+    * @key 10011384/p2/z45/satz1 -/
+def istUnteilbar (teilenUnverhaeltnismaessig : Wertung) (passtAufNormalesFahrzeug : Bool) : Wertung := Wertung.und teilenUnverhaeltnismaessig (Wertung.ofBool (!passtAufNormalesFahrzeug))
+
+/-- § 2 Z 45 lit a und b: Gelten auch Ballastgewichte und Zubehör als unteilbar? Bei einer unteilbaren Ladung bis 10 Prozent ihres Gewichts, bei Kränen immer. Mehr Zubehör macht die Ladung selbst nicht teilbar.
     * @key 10011384/p2/z45/lita
     * @key 10011384/p2/z45/litb -/
-def istUnteilbar (teilenUnverhaeltnismaessig : Wertung) (passtAufNormalesFahrzeug kran : Bool) (ladungKg zubehoerKg : Nat) : Wertung :=
-  Wertung.und teilenUnverhaeltnismaessig (Wertung.ofBool (!passtAufNormalesFahrzeug && (kran || decide (10 * zubehoerKg ≤ ladungKg))))
+def zubehoerZaehltMit (ladungUnteilbar : Wertung) (kran : Bool) (ladungKg zubehoerKg : Nat) : Wertung :=
+  if kran then .ja else Wertung.und ladungUnteilbar (Wertung.ofBool (decide (10 * zubehoerKg ≤ ladungKg)))
 
 /-- Womit ein Fahrzeug angetrieben wird. -/
 inductive Energie where
@@ -292,16 +308,19 @@ inductive Energie where
   | fluessiggas
   /-- Mechanische Energie aus Speichern im Fahrzeug. -/
   | mechanischerSpeicher
+  /-- Energie, die das Gesetz nicht nennt, etwa ein synthetischer Kraftstoff. -/
+  | nichtGenannt
   deriving DecidableEq, Repr
 
-/-- § 2 Z 47: Hat das Fahrzeug einen alternativen Antrieb? Ganz oder teilweise mit einer dieser Energien und nach der EU-Verordnung 2018/858 genehmigt.
+/-- § 2 Z 47: Hat das Fahrzeug einen alternativen Antrieb? Ganz oder teilweise mit einer dieser Energien und nach der EU-Verordnung 2018/858 genehmigt. Die Liste ist nicht abschließend, für andere Energien bleibt es `offen`.
     * @key 10011384/p2/z47/satz1
     * @key 10011384/p2/z47/lita
     * @key 10011384/p2/z47/litb
     * @key 10011384/p2/z47/litc
     * @key 10011384/p2/z47/litd
     * @key 10011384/p2/z47/lite -/
-def alternativerAntrieb (nachEuGenehmigt : Bool) (energien : List Energie) : Bool := nachEuGenehmigt && energien.any (· != .benzinOderDiesel)
+def alternativerAntrieb (nachEuGenehmigt : Bool) (energien : List Energie) : Wertung :=
+  if !nachEuGenehmigt then .nein else if energien.any (fun e => e != .benzinOderDiesel && e != .nichtGenannt) then .ja else if energien.contains .nichtGenannt then .offen else .nein
 
 /-! ### Sätze -/
 
@@ -317,12 +336,13 @@ theorem lkw_klassen :
 theorem anhaenger_klassen :
     anhaengerklasse 750 = .o1 ∧ anhaengerklasse 751 = .o2 ∧ anhaengerklasse 3500 = .o2 ∧ anhaengerklasse 3501 = .o3 ∧ anhaengerklasse 10000 = .o3 ∧ anhaengerklasse 10001 = .o4 := by decide
 
-/-- **Moped:** 45 km/h und 50 cm³. Frisiert auf 46 km/h ist es ein Motorrad, wenn es sonst zur Klasse L3e passt. -/
+/-- **Moped:** 45 km/h und 50 cm³. Frisiert auf 46 km/h ist es ein Motorrad, wenn es sonst zur Klasse L3e passt. War es als L1e genehmigt, bleibt das offen. Ein E-Bike ist kein Moped. -/
 theorem moped_grenzen :
-    istMoped ⟨2, 45, some 50, false⟩ = true ∧ istMoped ⟨2, 46, some 50, false⟩ = false ∧ istMoped ⟨2, 45, some 51, false⟩ = false ∧ istMoped ⟨2, 45, none, false⟩ = true ∧ istMoped ⟨3, 45, none, false⟩ = true ∧ istMoped ⟨4, 45, none, false⟩ = false ∧ istMoped ⟨2, 46, none, true⟩ = true ∧
-    istMotorrad ⟨2, 90, some 50, false⟩ true = true ∧ istMotorrad ⟨2, 45, some 50, false⟩ true = false ∧ istMotorrad ⟨3, 90, some 50, false⟩ true = false ∧ istMotorrad ⟨2, 90, some 50, false⟩ false = false ∧
-    istKleinmotorrad ⟨2, 90, some 50, false⟩ true = true ∧ istKleinmotorrad ⟨2, 90, some 51, false⟩ true = false ∧
-    istDreiraedrig ⟨3, 45, some 51, false⟩ true = true ∧ istDreiraedrig ⟨3, 46, none, false⟩ true = true ∧ istDreiraedrig ⟨3, 45, some 50, false⟩ true = false ∧ istDreiraedrig ⟨3, 46, none, false⟩ false = false ∧ istDreiraedrig ⟨2, 46, none, false⟩ true = false := by decide
+    istMoped ⟨true, 2, 45, some 50, false⟩ = .ja ∧ istMoped ⟨true, 2, 46, some 50, false⟩ = .nein ∧ istMoped ⟨true, 2, 45, some 51, false⟩ = .nein ∧ istMoped ⟨true, 2, 45, none, false⟩ = .ja ∧ istMoped ⟨true, 3, 45, none, false⟩ = .ja ∧ istMoped ⟨true, 4, 45, none, false⟩ = .nein ∧
+    istMoped ⟨true, 2, 45, some 51, true⟩ = .ja ∧ istMoped ⟨true, 2, 46, none, true⟩ = .offen ∧ istMoped ⟨false, 2, 25, none, false⟩ = .nein ∧
+    istMotorrad ⟨true, 2, 90, some 50, false⟩ true = .ja ∧ istMotorrad ⟨true, 2, 90, some 50, true⟩ true = .offen ∧ istMotorrad ⟨true, 2, 45, some 50, false⟩ true = .nein ∧ istMotorrad ⟨true, 3, 90, some 50, false⟩ true = .nein ∧ istMotorrad ⟨true, 2, 90, some 50, false⟩ false = .nein ∧ istMotorrad ⟨false, 2, 90, some 50, false⟩ true = .nein ∧
+    istKleinmotorrad ⟨true, 2, 90, some 50, false⟩ true = .ja ∧ istKleinmotorrad ⟨true, 2, 90, some 51, false⟩ true = .nein ∧
+    istDreiraedrig ⟨true, 3, 45, some 51, false⟩ true = true ∧ istDreiraedrig ⟨true, 3, 46, none, false⟩ true = true ∧ istDreiraedrig ⟨true, 3, 45, some 50, false⟩ true = false ∧ istDreiraedrig ⟨true, 3, 46, none, false⟩ false = false ∧ istDreiraedrig ⟨true, 2, 46, none, false⟩ true = false ∧ istDreiraedrig ⟨false, 3, 46, none, false⟩ true = false := by decide
 
 /-- **Kraftwagen und Motorkarren:** vier Räder, Zwillingsräder zählen als eines. Der Motorkarren hat höchstens 7.000 kg und 40 km/h. -/
 theorem kraftwagen_raeder :
@@ -341,19 +361,25 @@ theorem zug_und_lasten :
     anhaengelastEingehalten 1500 1500 1575 75 true = true ∧ anhaengelastEingehalten 1500 1500 1576 75 true = false ∧ anhaengelastEingehalten 1500 1500 1575 75 false = false ∧ anhaengelastEingehalten 2000 1500 1501 0 false = false ∧ anhaengelastEingehalten 1500 2000 1501 0 false = false ∧ anhaengelastEingehalten 1500 1500 1500 0 false = true ∧
     hoechsteBelastung 3500 2100 = 1400 := by decide
 
-/-- **Lange Ladung:** über 14 m oder mehr als ein Viertel Überhang, beim Nachläufer mehr als ein Fünftel der Ladung. -/
+/-- **Lange Ladung:** über 14 m oder mehr als ein Viertel Überhang, beim Nachläufer mehr als ein Fünftel der Ladung. Ragt sie dort nur mehr als ein Viertel über den kurzen Nachläufer hinaus, bleibt es offen. -/
 theorem langgutfuhr_grenzen :
-    istLanggutfuhr (.ohneAnhaenger 800) 1400 200 = false ∧ istLanggutfuhr (.ohneAnhaenger 800) 1401 200 = true ∧ istLanggutfuhr (.ohneAnhaenger 800) 1001 201 = true ∧
-    istLanggutfuhr (.mitAnhaenger 600) 750 150 = false ∧ istLanggutfuhr (.mitAnhaenger 600) 751 151 = true ∧ istLanggutfuhr (.nachlaeufer 1000) 1300 200 = false ∧ istLanggutfuhr (.nachlaeufer 1000) 1300 201 = true := by decide
+    istLanggutfuhr (.ohneAnhaenger 800) 1400 200 = .nein ∧ istLanggutfuhr (.ohneAnhaenger 800) 1401 200 = .ja ∧ istLanggutfuhr (.ohneAnhaenger 800) 1001 201 = .ja ∧
+    istLanggutfuhr (.mitAnhaenger 600) 750 150 = .nein ∧ istLanggutfuhr (.mitAnhaenger 600) 751 151 = .ja ∧
+    istLanggutfuhr (.nachlaeufer 800 1000) 1300 200 = .nein ∧ istLanggutfuhr (.nachlaeufer 800 1000) 1300 201 = .ja ∧ istLanggutfuhr (.nachlaeufer 799 1000) 1300 200 = .offen ∧ istLanggutfuhr (.nachlaeufer 300 1000) 1401 0 = .ja := by decide
 
 /-- **Kombinierter Verkehr und Technik:** Hafen bis 150 km Luftlinie; Luftfederung ab 75 Prozent; Kühlwagen ab 45 mm Wand. -/
 theorem kombinierter_verkehr :
-    istVorOderNachlauf (.hafen 150) true true = true ∧ istVorOderNachlauf (.hafen 151) true true = false ∧ istVorOderNachlauf (.bahnhof true) true true = true ∧ istVorOderNachlauf (.bahnhof false) true true = false ∧ istVorOderNachlauf (.bahnhof true) false true = false ∧ istVorOderNachlauf (.bahnhof true) true false = false ∧
+    istVorOderNachlauf (.hafen 150) true true true = true ∧ istVorOderNachlauf (.hafen 151) true true true = false ∧ istVorOderNachlauf (.bahnhof true) true true true = true ∧ istVorOderNachlauf (.bahnhof false) true true true = false ∧ istVorOderNachlauf (.bahnhof true) false true true = false ∧ istVorOderNachlauf (.bahnhof true) true false true = false ∧ istVorOderNachlauf (.bahnhof true) true true false = false ∧
     istLuftfederung 75 = true ∧ istLuftfederung 74 = false ∧ istKlimatisiert true 45 = true ∧ istKlimatisiert true 44 = false ∧ istKlimatisiert false 45 = false := by decide
 
-/-- **Unteilbar und alternativ:** Zubehör bis 10 Prozent zählt zur unteilbaren Ladung. Hybrid zählt als alternativer Antrieb, reiner Diesel nicht. -/
+/-- **Unteilbar und alternativ:** Zubehör bis 10 Prozent zählt zur unteilbaren Ladung. Ist es schwerer, zählt nur das Zubehör nicht mit. Hybrid zählt als alternativer Antrieb, reiner Diesel nicht. -/
 theorem unteilbar_und_alternativ :
-    istUnteilbar .ja false false 50000 5000 = .ja ∧ istUnteilbar .ja false false 50000 5001 = .nein ∧ istUnteilbar .ja false true 50000 20000 = .ja ∧ istUnteilbar .ja true false 50000 0 = .nein ∧ istUnteilbar .nein false false 50000 0 = .nein ∧ istUnteilbar .offen false false 50000 0 = .offen ∧
-    alternativerAntrieb true [.benzinOderDiesel, .strom] = true ∧ alternativerAntrieb true [.benzinOderDiesel] = false ∧ alternativerAntrieb false [.strom] = false ∧ [Energie.strom, .wasserstoff, .erdgas, .fluessiggas, .mechanischerSpeicher].all (fun e => alternativerAntrieb true [e]) = true := by decide
+    istUnteilbar .ja false = .ja ∧ istUnteilbar .ja true = .nein ∧ istUnteilbar .nein false = .nein ∧ istUnteilbar .offen false = .offen ∧
+    zubehoerZaehltMit .ja false 50000 5000 = .ja ∧ zubehoerZaehltMit .ja false 50000 5001 = .nein ∧ zubehoerZaehltMit .ja true 50000 20000 = .ja ∧ zubehoerZaehltMit .nein false 50000 5000 = .nein ∧ zubehoerZaehltMit .offen false 50000 5000 = .offen ∧
+    alternativerAntrieb true [.benzinOderDiesel, .strom] = .ja ∧ alternativerAntrieb true [.benzinOderDiesel] = .nein ∧ alternativerAntrieb false [.strom] = .nein ∧ alternativerAntrieb true [.benzinOderDiesel, .nichtGenannt] = .offen ∧ alternativerAntrieb true [.nichtGenannt, .strom] = .ja ∧ [Energie.strom, .wasserstoff, .erdgas, .fluessiggas, .mechanischerSpeicher].all (fun e => alternativerAntrieb true [e] == .ja) = true := by decide
+
+/-- **Alte Fahrzeuge:** Nur wenn keine Ausnahme des § 132 greift, gilt das heutige Ergebnis. -/
+theorem altausnahme_offen :
+    ohneAltausnahme .nein .ja = .ja ∧ ohneAltausnahme .nein .nein = .nein ∧ ohneAltausnahme .ja .ja = .offen ∧ ohneAltausnahme .ja .nein = .offen ∧ ohneAltausnahme .offen .ja = .offen := by decide
 
 end AustrianLawLean.KFG.Fahrzeugarten

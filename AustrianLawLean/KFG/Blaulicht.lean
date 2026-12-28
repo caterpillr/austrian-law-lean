@@ -8,7 +8,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Ohne Bewilligung** haben Blaulicht: Polizei, Feuerwehr, Rettung von Bund, Land und Gemeinde, die großen Rettungsorganisationen und einige Behörden.
 * **Mit Bewilligung** des Landeshauptmanns bekommen es andere, etwa Ärzte im Bereitschaftsdienst, Tierärzte und Hebammen für Hausgeburten. Drei Dinge müssen zusammenkommen: ein Zweck aus der Liste, öffentliches Interesse und keine Bedenken für die Sicherheit.
 * **Kein Ermessen:** Liegen alle drei vor, muss die Behörde bewilligen.
-* **Privat** gibt es kein Blaulicht. Auch ein ausgeschaltetes darf nicht am Auto angebracht sein.
+* **Ohne Bewilligung** darf es niemand sonst haben, auch kein ausgeschaltetes. Bei der Feuerwehr gibt es die Bewilligung nur für Autos, die ausschließlich oder vorwiegend für die Feuerwehr bestimmt sind.
 * **Fällt der Grund weg,** wird die Bewilligung widerrufen, und das Blaulicht muss herunter.
 * **Folgetonhorn** folgt denselben Regeln. Postbusse dürfen das Posthorn haben.
 * **Hupe:** Jedes Kraftfahrzeug braucht eine. Sie darf nicht auf- und abschwellen und nicht schrill sein. Eine Glocke ist nur beim Moped erlaubt.
@@ -23,11 +23,13 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §20` 70 Treffer
 * **VwGH Ro 2016/11/0021, 26. 1. 2017** (`ECLI:AT:VWGH:2017:RO2016110021.J05`): Kommt der Notarzt nicht rechtzeitig, darf das Gericht annehmen, dass für den Ort kein Rettungsdienst mit Arzt zur Verfügung steht.
 * **VwGH Ra 2023/11/0098, 17. 12. 2024** (`ECLI:AT:VWGH:2024:RA2023110098.L07`): Transporte von Blut, Organen oder Notfallgeräten sind nicht von vornherein ausgeschlossen. Anders noch VwGH 98/11/0123, 24. 3. 1999 (`ECLI:AT:VWGH:1999:1998110123.X01`).
 * **VwGH Ra 2025/11/0157, 13. 5. 2026** (`ECLI:AT:VWGH:2026:RA2025110157.L09`): Ein Arzt kann die Bewilligung auch für mehrere Fahrzeuge bekommen.
+* **LVwG Steiermark 14. 6. 2019, LVwG 30.13-960/2019** (`ECLI:AT:LVWGST:2019:LVwG.30.13.960.2019`): Ein Kommandantenwagen, der ausschließlich oder vorwiegend für die Feuerwehr bestimmt, aber kein Feuerwehrfahrzeug ist, braucht die Bewilligung.
 * **VwGH Ra 2020/02/0039, 4. 3. 2020** (`ECLI:AT:VWGH:2020:RA2020020039.L02`): Ob ein Blaulicht auf dem Armaturenbrett »angebracht« ist, hängt vom Einzelfall ab.
 
 ## Zweifel
 
 * **Große Rettungsorganisationen:** Im Gesetz steht nach der Aufzählung „die für dringende Einsätze im Rettungsdienst“ verwendet werden. Ob das auch für die Fahrzeuge der Organisationen selbst gilt oder nur für Berg-, Höhlen- und Wasserrettung, ist nicht klar. Bei ihren Autos ohne dringende Einsätze bleibt das Ergebnis `offen`.
+* **Vorwiegend für die Feuerwehr:** Eine Zahl nennt das Gesetz nicht. Dass ein privat genutztes Auto das in der Regel nicht erfüllt, ist eine Folgerung aus dem Wortlaut. Eingabe des Modells.
 * **Öffentliches Interesse, Bedenken und verkehrsreiches Gebiet** sind Eingaben.
 
 ## Nicht modelliert
@@ -60,10 +62,10 @@ inductive Halter where
   | feuerwehr
   /-- lit e: Rettungsdienst einer Gebietskörperschaft. -/
   | rettungGebietskoerperschaft
-  /-- lit f: im Sanitätergesetz namentlich genannte Rettungsorganisation. -/
-  | rettungsorganisation (dringendeEinsaetze : Bool)
-  /-- lit f: Berg-, Höhlen- oder Wasserrettung. -/
-  | bergHoehlenWasserrettung (dringendeEinsaetze : Bool)
+  /-- lit f: im Sanitätergesetz namentlich genannte Rettungsorganisation. `einsatzzweck`: Das Fahrzeug wird für dringende Einsätze im Rettungsdienst, bei Großschadensereignissen oder zur Katastrophenhilfe verwendet; einer der drei Zwecke genügt. -/
+  | rettungsorganisation (einsatzzweck : Bool)
+  /-- lit f: Berg-, Höhlen- oder Wasserrettung. `einsatzzweck`: einer derselben drei Zwecke. -/
+  | bergHoehlenWasserrettung (einsatzzweck : Bool)
   /-- lit g: beeidetes Straßenaufsichtsorgan als Begleitung eines Sondertransports. `auflage`: Der Bescheid schreibt Blaulicht vor. -/
   | transportbegleitung (auflage waehrendBegleitung : Bool)
   /-- lit h: Justizwache. -/
@@ -94,8 +96,8 @@ inductive Halter where
     * @key 10011384/p20/abs1/z4/litj
     * @key 10011384/p20/abs1/z4/litk -/
 def ohneBewilligung : Halter → Wertung
-  | .rettungsorganisation dringend => if dringend then .ja else .offen
-  | .bergHoehlenWasserrettung dringend => Wertung.ofBool dringend
+  | .rettungsorganisation zweck => if zweck then .ja else .offen
+  | .bergHoehlenWasserrettung zweck => Wertung.ofBool zweck
   | .transportbegleitung auflage waehrend => Wertung.ofBool (auflage && waehrend)
   | .andere => .nein
   | _ => .ja
@@ -104,8 +106,8 @@ def ohneBewilligung : Halter → Wertung
 
 /-- Zwecke, für die der Landeshauptmann Blaulicht bewilligen darf (Abs 5). `verkehrsreich`: verkehrsreiches Gebiet. -/
 inductive Zweck where
-  /-- lit a. -/
-  | feuerwehr
+  /-- lit a. `vorwiegend`: Das Fahrzeug ist ausschließlich oder vorwiegend für die Feuerwehr bestimmt. Diese Worte stehen nur bei der Feuerwehr. -/
+  | feuerwehr (vorwiegend : Wertung)
   /-- lit b. -/
   | oeffentlicherHilfsdienst
   /-- lit c. -/
@@ -143,7 +145,7 @@ inductive Zweck where
     * @key 10011384/p20/abs5/litj -/
 def zweckAusListe : Zweck → Wertung
   | .arzt v k | .tierarzt v k => Wertung.und v k
-  | .facharztRufbereitschaft v => v
+  | .facharztRufbereitschaft v | .feuerwehr v => v
   | .geburtshelfer h => Wertung.ofBool h
   | .anderer => .nein
   | _ => .ja
@@ -239,16 +241,17 @@ def folgetonhornBewilligen (z : Zweck) (oeffentlichesInteresse bedenken : Wertun
 
 /-! ### Sätze -/
 
-/-- **Ohne Bewilligung:** Feuerwehr und Polizei immer, Bergrettung bei dringenden Einsätzen, Transportbegleitung nur mit Auflage und nur während der Begleitung, Private nie. -/
+/-- **Ohne Bewilligung:** Feuerwehr und Polizei immer, Bergrettung für Rettung, Großschaden und Katastrophenhilfe, Transportbegleitung nur mit Auflage und nur während der Begleitung, Private nie. -/
 theorem blaulicht_ohne_bewilligung :
     [Halter.sicherheitsdienst, .militaerschutzEntminung, .betrugsbekaempfungZoll, .feuerwehr, .rettungGebietskoerperschaft, .strafvollzug, .bahnNotfall, .unfalluntersuchung, .fernmeldebehoerde].all (fun h => ohneBewilligung h == .ja) = true ∧
     ohneBewilligung (.rettungsorganisation true) = .ja ∧ ohneBewilligung (.rettungsorganisation false) = .offen ∧ ohneBewilligung (.bergHoehlenWasserrettung true) = .ja ∧ ohneBewilligung (.bergHoehlenWasserrettung false) = .nein ∧
     ohneBewilligung (.transportbegleitung true true) = .ja ∧ ohneBewilligung (.transportbegleitung false true) = .nein ∧ ohneBewilligung (.transportbegleitung true false) = .nein ∧ ohneBewilligung .andere = .nein := by decide
 
-/-- **Bewilligung:** nur bei Zweck aus der Liste, öffentlichem Interesse und ohne Bedenken. Fehlt eines, darf die Behörde nicht bewilligen. -/
+/-- **Bewilligung:** nur bei Zweck aus der Liste, öffentlichem Interesse und ohne Bedenken. Fehlt eines, darf die Behörde nicht bewilligen. Ein Auto, das nur nebenbei der Feuerwehr dient, bekommt keine. -/
 theorem blaulicht_bewilligung :
     bewilligen .hebamme .ja .nein = .ja ∧ bewilligen .hebamme .nein .nein = .nein ∧ bewilligen .hebamme .ja .ja = .nein ∧ bewilligen .hebamme .offen .nein = .offen ∧ bewilligen .anderer .ja .nein = .nein ∧
-    [Zweck.feuerwehr, .oeffentlicherHilfsdienst, .rettungsdienst, .aerztlicherBereitschaftsdienst, .gefahrgutunfall, .behoerdenfunk, .geburtshelfer true].all (fun z => bewilligen z .ja .nein == .ja) = true ∧ bewilligen (.geburtshelfer false) .ja .nein = .nein := by decide
+    bewilligen (.feuerwehr .nein) .ja .nein = .nein ∧ bewilligen (.feuerwehr .offen) .ja .nein = .offen ∧
+    [Zweck.feuerwehr .ja, .oeffentlicherHilfsdienst, .rettungsdienst, .aerztlicherBereitschaftsdienst, .gefahrgutunfall, .behoerdenfunk, .geburtshelfer true].all (fun z => bewilligen z .ja .nein == .ja) = true ∧ bewilligen (.geburtshelfer false) .ja .nein = .nein := by decide
 
 /-- **Ärzte und Tierärzte:** nur in verkehrsreichen Gebieten ohne eigenen Rettungsdienst. Vorher ist ihre Kammer zu fragen. -/
 theorem blaulicht_aerzte :

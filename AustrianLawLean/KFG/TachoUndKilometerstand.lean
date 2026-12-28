@@ -8,7 +8,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 * **Kilometerstand:** Zurückdrehen und jedes andere Verfälschen ist verboten. Wird ein elektronischer Zähler getauscht, ist der bisherige Stand einzustellen.
 * **Tacho:** Pflicht bei Fahrzeugen über 40 km/h und bei jedem Moped.
-* **Fahrtschreiber:** Pflicht bei Omnibussen und bei Lkw über 3.500 kg Eigengewicht. Er ist mindestens alle zwei Jahre zu prüfen.
+* **Fahrtschreiber:** Pflicht bei Omnibussen und bei Lkw über 3.500 kg Eigengewicht. Er ist mindestens alle zwei Jahre zu prüfen, außerdem nach Einbau, Reparatur oder anderem Reifenumfang.
 * **Tempobegrenzer:** Busse höchstens 100 km/h, Lkw über 3.500 kg Gesamtgewicht höchstens 90 km/h. Er darf nicht abschaltbar sein.
 * **Bauern:** Fahrten für den eigenen Betrieb bis 100 km im Umkreis sind von den EU-Regeln für Lenkzeiten ganz ausgenommen.
 * **Werkstätten** müssen die Prüfnachweise fünf Jahre aufheben.
@@ -24,6 +24,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §24` 6 Treffer,
 ## Zweifel
 
 * **Zweijahresfrist:** Das Gesetz sagt „mindestens einmal innerhalb von zwei Jahren seit der letzten Prüfung“. Das Modell rechnet den letzten Tag als denselben Kalendertag zwei Jahre später.
+* **Prüfung nach Einbau, Reparatur oder anderem Reifenumfang:** Wie schnell sie sein muss, sagt § 24 Abs 4 nicht. Das Modell nimmt den Tag des Anlasses als letzten Tag, also ohne Aufschub.
 * **Mechanischer Kilometerzähler:** Den Satz über das Einstellen beim Tausch hat nur der elektronische. Für mechanische gibt das Modell `offen` an; Verfälschen ist auch dort verboten.
 * **Sonstige Ausnahmen der EU-Verordnung** (Art 3 der VO 561/2006) prüft das Modell nicht.
 
@@ -55,7 +56,6 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §24` 6 Treffer,
 * @nicht-modelliert 10011384/p24/abs10/satz4: Eintrag im Register.
 * @nicht-modelliert 10011384/p24/abs11/satz3: Anmerkung des RIS.
 * @nicht-modelliert 10011384/p24a/abs2/satz1: Einleitung der Ausnahmen.
-* @nicht-modelliert 10011384/p24a/abs3/satz2: Der Begrenzer darf die Bremse nicht beeinflussen.
 * @nicht-modelliert 10011384/p24a/abs4: Der Begrenzer gilt als Teil der Fahrtschreiberanlage.
 * @nicht-modelliert 10011384/p24a/abs5: Ermächtigung zur Prüfung von Begrenzern.
 * @nicht-modelliert 10011384/p24a/abs6: Nachträglicher Einbau durch ermächtigte Stellen.
@@ -111,10 +111,13 @@ inductive Fahrzeug where
     * @key 10011384/p24/abs2/s1/satz1 -/
 def fahrtschreiberPflicht (f : Fahrzeug) (ausgenommen : Bool) : Bool := !ausgenommen && (match f with | .omnibus => true | .lkw e => decide (3500 < e) | .anderes => false)
 
-/-- § 24 Abs 4: Bis wann ist der Fahrtschreiber zu prüfen? Nach Einbau, Reparatur oder anderen Reifen (`anlass`) sofort, sonst binnen zwei Jahren ab der letzten Prüfung.
+/-- § 24 Abs 4: Bis wann ist der Fahrtschreiber zu prüfen? Binnen zwei Jahren ab der letzten Prüfung, nach Einbau, Reparatur oder anderem Reifenumfang (`anlass`) erneut. Liegt ein Anlass nach der letzten Prüfung, zählt der frühere der beiden Tage; eine schon versäumte Frist verschiebt er nicht. Ein Anlass bis zum Tag der letzten Prüfung ist mit ihr erledigt.
     * @key 10011384/p24/abs4/satz1
     * @key 10011384/p24/abs4/satz2 -/
-def pruefungBis (letzte : Datum) (anlass : Option Datum) : Datum := anlass.getD (letzte.plusJahre 2)
+def pruefungBis (letzte : Datum) (anlass : Option Datum) : Datum :=
+  match anlass with
+  | none => letzte.plusJahre 2
+  | some a => if letzte.lt a && a.lt (letzte.plusJahre 2) then a else letzte.plusJahre 2
 
 /-- § 24 Abs 4 Satz 3 und Abs 10 Satz 5: Bis wann sind gesicherte Daten des Kontrollgeräts oder der Werkstattkarte mindestens aufzuheben? Zwei Jahre.
     * @key 10011384/p24/abs4/satz3
@@ -151,7 +154,7 @@ inductive Einsatz where
   | lehrprojekt
   /-- Z 1 lit g: nur auf Straßen in Hafen oder Umschlagplatz. -/
   | gueterverteilzentrum
-  /-- Z 1 lit h: lebende Tiere zwischen Hof, Markt und Schlachthof. Umkreis in km. -/
+  /-- Z 1 lit h: lebende Tiere vom Betrieb zu lokalen Märkten und zurück und von den Märkten zu lokalen Schlachthäusern. Die Fahrt direkt vom Betrieb zum Schlachthaus nennt das Gesetz nicht. Umkreis in km. -/
   | tiertransport (km : Nat)
   /-- Z 1 lit i: nicht gewerbliche Fahrt mit so vielen Sitzen. -/
   | vereinsbus (sitze : Nat)
@@ -159,7 +162,7 @@ inductive Einsatz where
   | elektroLkw (kg km : Nat)
   /-- Z 2: Kanal, Wasser, Strom, Gas, Telefon, Rundfunk. `haupttaetigkeit`: Der Mitarbeiter ist vor allem Lenker. -/
   | versorgung (haupttaetigkeit : Bool)
-  /-- Z 3: Rohmilch, Geldtransport, Müllabfuhr, Winterdienst im Auftrag, Transportbeton. -/
+  /-- Z 3: Rohmilch, Geldtransport, Müllabfuhr, Winterdienst durch den Straßenerhalter oder in seinem Auftrag, Transportbeton. -/
   | milchGeldMuellWinterBeton
   | anderer
   deriving DecidableEq, Repr
@@ -237,9 +240,10 @@ def begrenzerKmh (f : Schwerfahrzeug) (bauartKmh : Nat) (s : Sonderfall) : Optio
   | .person _ => if bauartKmh ≤ 100 then none else some 100
   | .gueter _ => if bauartKmh ≤ 90 then none else some 90
 
-/-- § 24a Abs 3 Satz 1: Ist der Begrenzer vorschriftsgemäß? Nicht abschaltbar und gegen Eingriffe geschützt.
-    * @key 10011384/p24a/abs3/satz1 -/
-def begrenzerRichtig (abschaltbar geschuetzt : Bool) : Bool := !abschaltbar && geschuetzt
+/-- § 24a Abs 3: Ist der Begrenzer vorschriftsgemäß? Nicht abschaltbar, gegen Abnützung und Eingriffe geschützt und ohne Einfluss auf die Betriebsbremse.
+    * @key 10011384/p24a/abs3/satz1
+    * @key 10011384/p24a/abs3/satz2 -/
+def begrenzerRichtig (abschaltbar geschuetzt beeinflusstBremse : Bool) : Bool := !abschaltbar && geschuetzt && !beeinflusstBremse
 
 /-! ### Sätze -/
 
@@ -250,10 +254,10 @@ theorem kilometerstand_verfaelschen :
 /-- **Tacho:** über 40 km/h und an jedem Moped. -/
 theorem tacho_pflicht : tachoPflicht 40 false = false ∧ tachoPflicht 41 false = true ∧ tachoPflicht 25 true = true := by decide
 
-/-- **Fahrtschreiber:** im Bus immer, im Lkw über 3.500 kg Eigengewicht. Prüfung alle zwei Jahre oder gleich nach einer Reparatur. -/
+/-- **Fahrtschreiber:** im Bus immer, im Lkw über 3.500 kg Eigengewicht. Prüfung alle zwei Jahre und nach einer Reparatur erneut. Wer die zwei Jahre versäumt hat, gewinnt durch eine spätere Reparatur keine Zeit. -/
 theorem fahrtschreiber_pruefung :
     fahrtschreiberPflicht .omnibus false = true ∧ fahrtschreiberPflicht (.lkw 3501) false = true ∧ fahrtschreiberPflicht (.lkw 3500) false = false ∧ fahrtschreiberPflicht .anderes false = false ∧ fahrtschreiberPflicht .omnibus true = false ∧
-    pruefungBis ⟨2025, 3, 10⟩ none = ⟨2027, 3, 10⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2026, 1, 5⟩) = ⟨2026, 1, 5⟩ ∧ plombeOeffnen true true = true ∧ plombeOeffnen true false = false ∧ plombeOeffnen false true = false := by decide +kernel
+    pruefungBis ⟨2025, 3, 10⟩ none = ⟨2027, 3, 10⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2026, 1, 5⟩) = ⟨2026, 1, 5⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2026, 10, 1⟩) = ⟨2026, 10, 1⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2027, 10, 1⟩) = ⟨2027, 3, 10⟩ ∧ pruefungBis ⟨2020, 1, 1⟩ (some ⟨2026, 5, 5⟩) = ⟨2022, 1, 1⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2025, 3, 10⟩) = ⟨2027, 3, 10⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2025, 3, 11⟩) = ⟨2025, 3, 11⟩ ∧ pruefungBis ⟨2025, 3, 10⟩ (some ⟨2024, 6, 1⟩) = ⟨2027, 3, 10⟩ ∧ plombeOeffnen true true = true ∧ plombeOeffnen true false = false ∧ plombeOeffnen false true = false := by decide +kernel
 
 /-- **Aufbewahren:** Gerätedaten zwei Jahre, Prüfnachweise seit 1. Dezember 2026 fünf Jahre. -/
 theorem fahrtschreiber_aufbewahrung :
@@ -269,6 +273,6 @@ theorem lenkzeiten_freistellung :
 theorem tempobegrenzer :
     begrenzerKmh (.person .m3) 120 .keiner = some 100 ∧ begrenzerKmh (.person .m2) 101 .keiner = some 100 ∧ begrenzerKmh (.person .m2) 100 .keiner = none ∧ begrenzerKmh (.gueter .n2) 91 .keiner = some 90 ∧ begrenzerKmh (.gueter .n3) 90 .keiner = none ∧
     begrenzerKmh (.gueter .n1) 160 .keiner = none ∧ begrenzerKmh (.person .m1) 200 .keiner = none ∧ [Sonderfall.heer, .sicherheitsdienstOderFinanz, .feuerwehrOderBlaulicht, .versuch, .dienstNurImOrtsgebiet].all (fun s => begrenzerKmh (.gueter .n3) 120 s == none) = true ∧
-    begrenzerRichtig false true = true ∧ begrenzerRichtig true true = false ∧ begrenzerRichtig false false = false := by decide
+    begrenzerRichtig false true false = true ∧ begrenzerRichtig true true false = false ∧ begrenzerRichtig false false false = false ∧ begrenzerRichtig false true true = false := by decide
 
 end AustrianLawLean.KFG.TachoUndKilometerstand

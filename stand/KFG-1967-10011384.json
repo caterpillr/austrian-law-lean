@@ -390,6 +390,8 @@
       "dateien": [
         "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/KFG/Fahrzeugarten.lean",
+        "AustrianLawLean/KFG/Geltung.lean",
+        "AustrianLawLean/KFG/HistorischeFahrzeuge.lean",
         "AustrianLawLean/KHVG/VersicherungssummeAllaussagen.lean"
       ],
       "notiz": "Z 7 Omnibus (Begriffsbestimmung) zitiert; Geltung für das KHVG nicht geprüft"

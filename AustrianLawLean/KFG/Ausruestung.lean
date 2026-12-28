@@ -1,11 +1,11 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fahrzeugarten
 
 /-!
-# Gurte, Spiegel, Scheibenwischer, Abschleppöse und andere Ausrüstung (§§ 4, 7 bis 10, 12, 13, 21, 23, 25, 26 und 26a KFG)
+# Gurte, Scheibenwischer, Reifen, Abschleppöse und andere Ausrüstung (§§ 4, 7 bis 10, 12, 13, 21, 23, 25, 26 und 26a KFG)
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 4 (`NOR40279580`), § 7 (`NOR40030457`), § 8 (`NOR12147139`), § 9 (`NOR12147140`), § 10 (`NOR12147141`), § 12 (`NOR40030459`), § 13 (`NOR40089367`), § 21 (`NOR12147152`), § 23 (`NOR40069709`), § 25 (`NOR12147156`), § 26 (`NOR40030498`), § 26a (`NOR40277004`). Maße und Gewichte stehen in `KFG.MasseUndGewichte`, Bremsen in `KFG.Bremsen`, Licht in `KFG.Leuchten`.
 
-* **Gurte:** Autos, Lkw und Busse brauchen für jeden Sitz einen Gurt. Ausgenommen sind Stadtbusse mit Stehplätzen, Feuerwehr und Bundesheer.
+* **Gurte:** Autos, Lkw und Busse brauchen für jeden Sitz einen Gurt. Ausgenommen sind Stadtbusse mit Stehplätzen, Feuerwehr und Bundesheer, außerdem Längsbänke und manche Notsitze. Für ältere Fahrzeuge gelten Ausnahmen (§ 132), vor allem bei erster Zulassung vor 1968.
 * **Kopfstützen:** verlangt für die äußeren Vordersitze, wenn dort ein Gurt sein muss.
 * **Abschleppöse:** Das Auto braucht vorne und hinten eine, Lkw und größere Busse nur vorne.
 * **Diebstahlschutz:** Auto, Motorrad und Moped brauchen etwas, das Unbefugte am Wegfahren hindert.
@@ -29,8 +29,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze, VwGH / OGH / VfGH): `§4` 101 / 
 ## Zweifel
 
 * **Sitze quer zur Fahrtrichtung:** Die Ausnahme für Sitze, „die nicht quer zur Fahrtrichtung angeordnet sind“, meint nach dem Modell Längsbänke. Eine übliche Sitzreihe steht quer im Auto und braucht Gurte.
-* **Abschleppöse:** Autos, „die nicht zum Ziehen einer Anhängelast geeignet sind“, nimmt Z 2 aus. Ob das nur die Öse hinten betrifft, sagt der Text nicht. Das Modell folgt dem Wortlaut: Es verlangt dann keine der beiden.
-* **Alte Fahrzeuge:** Die Übergangsregeln des § 132 sind nicht abgebildet.
+* **Abschleppöse:** Autos, „die nicht zum Ziehen einer Anhängelast geeignet sind“, nimmt Z 2 aus. Ob das nur die Öse hinten betrifft, sagt der Text nicht. Eine Öse hinten ist dann jedenfalls nicht verlangt. Für vorne gibt das Modell `offen` an.
+* **Alte Fahrzeuge:** Ob eine Ausnahme des § 132 gilt, ist bei den Gurten eine Eingabe. Gilt eine, bleibt das Ergebnis `offen`, denn frühere Fassungen rechnet das Modell nicht. Bei den übrigen Funktionen ist § 132 nicht berücksichtigt.
 
 ## Nicht modelliert
 
@@ -66,6 +66,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KFG.Ausruestung
 
+open Grundlagen.Wertung (Wertung)
+open Fahrzeugarten (ohneAltausnahme)
+
 /-! ### Gurte und Kopfstützen -/
 
 /-- Fahrzeug, soweit die Gurtausrüstung unterscheidet. -/
@@ -91,18 +94,18 @@ inductive Sitz where
   | notsitz (klappt verankerung : Bool)
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 5: Muss dieser Sitz einen Gurt haben?
+/-- § 4 Abs 5: Muss dieser Sitz einen Gurt haben? `alt`: Für das Fahrzeug gilt eine Ausnahme des § 132 (Abs 2, 11 oder 21), weil es älter ist als diese Vorschrift; dann `offen`.
     * @key 10011384/p4/abs5/satz1
     * @key 10011384/p4/abs5/z1
     * @key 10011384/p4/abs5/z2
     * @key 10011384/p4/abs5/z3 -/
-def gurtNoetig (f : Gurtfahrzeug) (feuerwehrOderHeer : Bool) (s : Sitz) : Bool :=
-  (match f with | .autoOderLieferwagen | .lkw => true | .omnibus n => !n | .dreiradOderQuad a => a | .anderes => false) && !feuerwehrOderHeer &&
-  (match s with | .sitzreihe => true | .laengsbank => false | .notsitz klappt verankerung => !klappt || verankerung)
+def gurtNoetig (f : Gurtfahrzeug) (feuerwehrOderHeer : Bool) (s : Sitz) (alt : Wertung) : Wertung :=
+  ohneAltausnahme alt (Wertung.ofBool ((match f with | .autoOderLieferwagen | .lkw => true | .omnibus n => !n | .dreiradOderQuad a => a | .anderes => false) && !feuerwehrOderHeer &&
+  (match s with | .sitzreihe => true | .laengsbank => false | .notsitz klappt verankerung => !klappt || verankerung)))
 
 /-- § 26 Abs 2a Satz 1: Braucht der Sitz eine Kopfstütze? Wenn er einen Gurt haben muss, direkt hinter der Windschutzscheibe liegt und außen an der Seitenwand.
     * @key 10011384/p26/abs2a/satz1 -/
-def kopfstuetzeNoetig (gurt hinterWindschutzscheibe aussen : Bool) : Bool := gurt && hinterWindschutzscheibe && aussen
+def kopfstuetzeNoetig (gurt : Wertung) (hinterWindschutzscheibe aussen : Bool) : Wertung := Wertung.und gurt (Wertung.ofBool (hinterWindschutzscheibe && aussen))
 
 /-! ### Abschleppen, Diebstahl, Aufprall von hinten -/
 
@@ -117,18 +120,18 @@ inductive Abschleppfahrzeug where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 5a: Wo muss man ein Abschleppseil befestigen können? Ergebnis: vorne, hinten. `nurHochgehoben`: Das Fahrzeug kann nur teilweise hochgehoben abgeschleppt werden.
+/-- § 4 Abs 5a: Wo muss man ein Abschleppseil befestigen können? Ergebnis: vorne, hinten. Beim Auto, das keine Anhängelast ziehen kann, ist nur die Öse vorne `offen`. `nurHochgehoben`: Das Fahrzeug kann nur teilweise hochgehoben abgeschleppt werden.
     * @key 10011384/p4/abs5a/satz1
     * @key 10011384/p4/abs5a/z1
     * @key 10011384/p4/abs5a/z2
     * @key 10011384/p4/abs5a/s1 -/
-def abschleppoesen (f : Abschleppfahrzeug) (nurHochgehoben : Bool) : Bool × Bool :=
-  let (vorne, hinten) := match f with
-    | .busOderLkw => (true, false)
-    | .auto a => (a, a)
-    | .andererKraftwagen => (true, true)
-    | .anderes => (false, false)
-  (vorne && !nurHochgehoben, hinten)
+def abschleppoesen (f : Abschleppfahrzeug) (nurHochgehoben : Bool) : Wertung × Wertung :=
+  let (vorne, hinten) : Wertung × Wertung := match f with
+    | .busOderLkw => (.ja, .nein)
+    | .auto a => (if a then .ja else .offen, Wertung.ofBool a)
+    | .andererKraftwagen => (.ja, .ja)
+    | .anderes => (.nein, .nein)
+  (Wertung.und vorne (Wertung.ofBool (!nurHochgehoben)), hinten)
 
 /-- Bauart, soweit Diebstahlschutz, Anlasser, Rückwärtsgang und Unterfahrschutz unterscheiden. -/
 inductive Bauart where
@@ -192,9 +195,12 @@ def beiwagenSitzeErlaubt (sitze : Nat) : Bool := decide (sitze ≤ 2)
     * @key 10011384/p13/abs3/satz4 -/
 def selbsttaetigeKupplungNoetig (hoechstes : Nat) (landOderForst busanhaengerDoppeltGesichert : Bool) : Bool := decide (3500 < hoechstes) && !landOderForst && !busanhaengerDoppeltGesichert
 
-/-- § 13 Abs 5 und Abs 2 Satz 1: Braucht der Anhänger eine Sicherungsverbindung (Seil oder Kette)? Wenn er beim Abreißen nicht von selbst bremst. Nicht bei Sattelanhängern und langsamen landwirtschaftlichen Anhängern. Das Zugfahrzeug braucht dann die passende Öse; ausgenommen sind dort landwirtschaftliche Zugmaschinen bis 25 km/h.
-    * @key 10011384/p13/abs5
+/-- § 13 Abs 2 Satz 1: Muss man am Zugfahrzeug eine Sicherungsverbindung anschließen können? Wenn es Anhänger ziehen soll, die beim Abreißen nicht von selbst bremsen, ausgenommen Sattelanhänger. Nicht bei landwirtschaftlichen Zugmaschinen bis 25 km/h.
     * @key 10011384/p13/abs2/satz1 -/
+def anschlussAmZugfahrzeugNoetig (fuerAnhaengerOhneAbreissbremse traktor25 : Bool) : Bool := fuerAnhaengerOhneAbreissbremse && !traktor25
+
+/-- § 13 Abs 5: Braucht der Anhänger eine Sicherungsverbindung (Seil oder Kette)? Wenn er beim Abreißen nicht von selbst bremst. Nicht bei Sattelanhängern und langsamen landwirtschaftlichen Anhängern. Was das Zugfahrzeug braucht, sagt `anschlussAmZugfahrzeugNoetig`.
+    * @key 10011384/p13/abs5 -/
 def sicherungsverbindungNoetig (bremstBeimAbreissen sattel landwirtschaft25 : Bool) : Bool := !bremstBeimAbreissen && !sattel && !landwirtschaft25
 
 /-- Anhänger für die Stützen. -/
@@ -215,18 +221,18 @@ def stuetzenNoetig : Stuetzanhaenger → Bool
 
 /-! ### Sätze -/
 
-/-- **Gurte:** im Auto, Lkw und Reisebus für jeden Sitz. Nicht im Stadtbus mit Stehplätzen, bei der Feuerwehr und auf Längsbänken. -/
+/-- **Gurte:** im Auto, Lkw und Reisebus für jeden Sitz. Nicht im Stadtbus mit Stehplätzen, bei der Feuerwehr und auf Längsbänken. Für alte Fahrzeuge mit einer Ausnahme bleibt es offen. -/
 theorem gurte_ausruestung :
-    gurtNoetig .autoOderLieferwagen false .sitzreihe = true ∧ gurtNoetig .lkw false .sitzreihe = true ∧ gurtNoetig (.omnibus false) false .sitzreihe = true ∧ gurtNoetig (.omnibus true) false .sitzreihe = false ∧ gurtNoetig (.dreiradOderQuad true) false .sitzreihe = true ∧ gurtNoetig (.dreiradOderQuad false) false .sitzreihe = false ∧ gurtNoetig .anderes false .sitzreihe = false ∧
-    gurtNoetig .lkw true .sitzreihe = false ∧ gurtNoetig .autoOderLieferwagen false .laengsbank = false ∧ gurtNoetig .autoOderLieferwagen false (.notsitz true false) = false ∧ gurtNoetig .autoOderLieferwagen false (.notsitz true true) = true ∧ gurtNoetig .autoOderLieferwagen false (.notsitz false false) = true := by decide
+    gurtNoetig .autoOderLieferwagen false .sitzreihe .nein = .ja ∧ gurtNoetig .lkw false .sitzreihe .nein = .ja ∧ gurtNoetig (.omnibus false) false .sitzreihe .nein = .ja ∧ gurtNoetig (.omnibus true) false .sitzreihe .nein = .nein ∧ gurtNoetig (.dreiradOderQuad true) false .sitzreihe .nein = .ja ∧ gurtNoetig (.dreiradOderQuad false) false .sitzreihe .nein = .nein ∧ gurtNoetig .anderes false .sitzreihe .nein = .nein ∧
+    gurtNoetig .lkw true .sitzreihe .nein = .nein ∧ gurtNoetig .autoOderLieferwagen false .laengsbank .nein = .nein ∧ gurtNoetig .autoOderLieferwagen false (.notsitz true false) .nein = .nein ∧ gurtNoetig .autoOderLieferwagen false (.notsitz true true) .nein = .ja ∧ gurtNoetig .autoOderLieferwagen false (.notsitz false false) .nein = .ja ∧ gurtNoetig .autoOderLieferwagen false .sitzreihe .ja = .offen ∧ gurtNoetig .lkw false .sitzreihe .offen = .offen := by decide
 
 /-- **Kopfstützen:** nur an den äußeren Vordersitzen verlangt, hinten nicht. -/
 theorem kopfstuetzen :
-    kopfstuetzeNoetig (gurtNoetig .autoOderLieferwagen false .sitzreihe) true true = true ∧ kopfstuetzeNoetig true false true = false ∧ kopfstuetzeNoetig true true false = false ∧ kopfstuetzeNoetig false true true = false := by decide
+    kopfstuetzeNoetig (gurtNoetig .autoOderLieferwagen false .sitzreihe .nein) true true = .ja ∧ kopfstuetzeNoetig (gurtNoetig .autoOderLieferwagen false .sitzreihe .ja) true true = .offen ∧ kopfstuetzeNoetig .ja false true = .nein ∧ kopfstuetzeNoetig .ja true false = .nein ∧ kopfstuetzeNoetig .nein true true = .nein := by decide
 
-/-- **Abschleppöse:** am Auto vorne und hinten, an Lkw und Bus nur vorne. -/
+/-- **Abschleppöse:** am Auto vorne und hinten, an Lkw und Bus nur vorne. Beim Auto, das nichts ziehen kann, ist die vordere offen. -/
 theorem abschleppoese :
-    abschleppoesen (.auto true) false = (true, true) ∧ abschleppoesen (.auto false) false = (false, false) ∧ abschleppoesen .busOderLkw false = (true, false) ∧ abschleppoesen .andererKraftwagen false = (true, true) ∧ abschleppoesen (.auto true) true = (false, true) ∧ abschleppoesen .busOderLkw true = (false, false) ∧ abschleppoesen .anderes false = (false, false) := by decide
+    abschleppoesen (.auto true) false = (.ja, .ja) ∧ abschleppoesen (.auto false) false = (.offen, .nein) ∧ abschleppoesen (.auto false) true = (.nein, .nein) ∧ abschleppoesen .busOderLkw false = (.ja, .nein) ∧ abschleppoesen .andererKraftwagen false = (.ja, .ja) ∧ abschleppoesen (.auto true) true = (.nein, .ja) ∧ abschleppoesen .busOderLkw true = (.nein, .nein) ∧ abschleppoesen .anderes false = (.nein, .nein) := by decide
 
 /-- **Diebstahlschutz:** Auto, Motorrad und Traktor mit Führerhaus brauchen ihn. -/
 theorem diebstahlschutz :
@@ -255,10 +261,11 @@ theorem motorrad_ausruestung :
     fussrastenInOrdnung false false true false false = true ∧ fussrastenInOrdnung false false false false true = false ∧ fussrastenInOrdnung false false false true true = true ∧ fussrastenInOrdnung false false false true false = false ∧ fussrastenInOrdnung true false false false false = true ∧ fussrastenInOrdnung false true false false false = true ∧
     beiwagenSitzeErlaubt 2 = true ∧ beiwagenSitzeErlaubt 3 = false := by decide
 
-/-- **Anhänger kuppeln:** Über 3.500 kg rastet die Kupplung von selbst ein. Bremst der Anhänger beim Abreißen nicht selbst, braucht er ein Sicherungsseil. -/
+/-- **Anhänger kuppeln:** Über 3.500 kg rastet die Kupplung von selbst ein. Bremst der Anhänger beim Abreißen nicht selbst, braucht er ein Sicherungsseil, und am Auto muss man es anschließen können. -/
 theorem anhaenger_kuppeln :
     selbsttaetigeKupplungNoetig 3500 false false = false ∧ selbsttaetigeKupplungNoetig 3501 false false = true ∧ selbsttaetigeKupplungNoetig 9000 true false = false ∧ selbsttaetigeKupplungNoetig 9000 false true = false ∧
     sicherungsverbindungNoetig false false false = true ∧ sicherungsverbindungNoetig true false false = false ∧ sicherungsverbindungNoetig false true false = false ∧ sicherungsverbindungNoetig false false true = false ∧
+    anschlussAmZugfahrzeugNoetig true false = true ∧ anschlussAmZugfahrzeugNoetig true true = false ∧ anschlussAmZugfahrzeugNoetig false false = false ∧
     stuetzenNoetig .sattel = true ∧ stuetzenNoetig (.eineAchsgruppe false) = true ∧ stuetzenNoetig (.eineAchsgruppe true) = false ∧ stuetzenNoetig .nachlaeufer = false ∧ stuetzenNoetig .anderer = false := by decide
 
 end AustrianLawLean.KFG.Ausruestung

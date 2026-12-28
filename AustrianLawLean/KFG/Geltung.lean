@@ -1,3 +1,4 @@
+import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.StVO.Geltungsbereich
 
 /-!
@@ -7,11 +8,11 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 * **Kraftfahrzeug** ist jedes Fahrzeug mit Motor, das für Straßen bestimmt ist oder dort gefahren wird und nicht auf Schienen fährt. Dann braucht es im Regelfall Zulassung, Versicherung und Führerschein.
 * **E-Bike:** Bis 250 Watt Nenndauerleistung und 25 km/h ist es ein Fahrrad. Ein Watt oder ein km/h mehr macht es zum Kraftfahrzeug.
-* **E-Mopeds der Klasse L1e-B** sind seit 1. Oktober 2026 immer Kraftfahrzeuge, auch wenn sie nicht stärker und nicht schneller sind.
+* **E-Mopeds der Klasse L1e-B** sind immer Kraftfahrzeuge, auch wenn sie nicht stärker und nicht schneller sind.
 * **E-Scooter** bis 600 Watt und 25 km/h sind keine Kraftfahrzeuge. Mit Sitz, großen Rädern oder mehr Leistung schon.
 * **Sehr langsame Fahrzeuge** bis 10 km/h sind von den meisten Regeln befreit. Der Höchstwert muss aber angeschrieben sein, und die Behörde darf sie überprüfen.
 * **Auf der gesperrten Rennstrecke** gelten die meisten Regeln während der Veranstaltung und des Trainings nicht.
-* **Seit wann:** Der Satz über L1e-B gilt seit 1. Oktober 2026. Dass E-Scooter keine Kraftfahrzeuge sind, steht seit 1. Mai 2026 ausdrücklich im Gesetz. 250 Watt und 25 km/h galten beim E-Bike auch davor schon. Für die Zeit vor dem 1. Mai 2026 ist das Modell nicht geprüft.
+* **Seit wann:** Der Satz über E-Bikes gilt in dieser Fassung seit 1. Oktober 2026, der über E-Scooter seit 1. Mai 2026. Für die Zeit davor gibt das Modell `offen` an. Beim E-Bike standen 250 Watt auch am 1. Jänner 2024 und am 1. April 2026 im Gesetz, am 1. Jänner 2016 waren es noch 600 Watt.
 
 ## Rechtsprechung
 
@@ -24,7 +25,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §1` 30 Treffer,
 
 ## Zweifel
 
-* **Fahrzeuge auf Ketten:** Der OGH hat eine Planierraupe auf Gleisketten nicht als Kraftfahrzeug angesehen (RS0058078, `ECLI:AT:OGH0002:1985:RS0058078`). Das Gesetz nennt aber in § 2 Z 23 ein „Kraftfahrzeug, das nicht oder nicht ausschließlich auf Rädern läuft“. Das Modell folgt hier keiner Seite: Ob das Gerät für Straßen bestimmt ist, bleibt eine Eingabe.
+* **Fahrzeuge auf Ketten:** Der OGH hat eine Planierraupe auf Gleisketten nicht als Kraftfahrzeug angesehen (RS0058078, `ECLI:AT:OGH0002:1985:RS0058078`). Sie wurde nicht auf der Straße verwendet. Das Gesetz nennt aber in § 2 Z 23 ein „Kraftfahrzeug, das nicht oder nicht ausschließlich auf Rädern läuft“. Das Modell folgt hier keiner Seite: Ob das Gerät für Straßen bestimmt ist, bleibt eine Eingabe.
 * **Ganz kurze Strecken:** Das Gesetz nennt keine Zahl. Eingabe des Modells.
 * **Mehrere Ausnahmen zugleich:** Nach dem Modell genügt eine davon.
 
@@ -41,17 +42,28 @@ namespace AustrianLawLean.KFG.Geltung
 
 open Grundlagen.Wertung (Wertung)
 open Grundlagen (Datum)
+open FSG.Stichtag (seit)
 open StVO.Geltungsbereich (Geraet ERoller istFahrzeug istEScooter istFahrrad l1eBAusgenommen grenzRoller)
+
+/-- Seit diesem Tag gilt § 1 Abs 2a in der heutigen Fassung, mit der Ausnahme für die Klasse L1e-B. -/
+def standEbike : Datum := ⟨2026, 10, 1⟩
+
+/-- Seit diesem Tag nimmt § 1 Abs 2b E-Scooter aus. -/
+def standEScooter : Datum := ⟨2026, 5, 1⟩
 
 /-- § 1 Abs 2a: Bleibt der Elektroantrieb in den Grenzen für ein Fahrrad? Höchstens 250 Watt Nenndauerleistung und höchstens 25 km/h Bauartgeschwindigkeit.
     * @key 10011384/p1/abs2a/z1
     * @key 10011384/p1/abs2a/z2 -/
 def antriebFuerFahrrad (watt kmh : Nat) : Bool := decide (watt ≤ 250) && decide (kmh ≤ 25)
 
-/-- § 1 Abs 2a: Gilt das elektrische Rad als Fahrrad und nicht als Kraftfahrzeug? Seit 1. Oktober 2026 darf es nicht zur Klasse L1e-B gehören.
+/-- § 1 Abs 2a: Gilt das elektrische Rad als Fahrrad und nicht als Kraftfahrzeug? Es darf auch nicht zur Klasse L1e-B gehören. Vor dem 1. Oktober 2026 `offen`. Auch `FSG.Geltung1` rechnet damit.
     * @key 10011384/p1/abs2a/satz1
     * @key 10011384/p1/abs2a/s1 -/
-def ebikeIstFahrrad (amTag : Datum) (watt kmh : Nat) (l1eB : Bool) : Bool := antriebFuerFahrrad watt kmh && !(l1eB && l1eBAusgenommen.le amTag)
+def ebikeIstFahrrad (amTag : Datum) (watt kmh : Nat) (l1eB : Bool) : Wertung := seit standEbike amTag (Wertung.ofBool (antriebFuerFahrrad watt kmh && !l1eB))
+
+/-- § 1 Abs 2b: Ist der E-Scooter in den Grenzen der StVO und deshalb kein Kraftfahrzeug? Vor dem 1. Mai 2026 `offen`. Auch `FSG.Geltung1` rechnet damit.
+    * @key 10011384/p1/abs2b -/
+def eScooterAusgenommen (amTag : Datum) (r : ERoller) : Wertung := seit standEScooter amTag (Wertung.ofBool (istEScooter amTag r))
 
 /-- Womit jemand unterwegs ist. -/
 inductive Gefaehrt where
@@ -63,12 +75,14 @@ inductive Gefaehrt where
   | anderes (g : Geraet) (motor gleise : Bool)
   deriving DecidableEq, Repr
 
-/-- § 2 Z 1 mit § 1 Abs 2a und 2b: Ist es ein Kraftfahrzeug? `strasse`: für Straßen bestimmt oder dort gefahren.
-    * @key 10011384/p2/z1
-    * @key 10011384/p1/abs2b -/
+/-- § 2 Z 1 mit § 1 Abs 2a und 2b: Ist es ein Kraftfahrzeug? `strasse`: für Straßen bestimmt oder dort gefahren. E-Bikes vor dem 1. Oktober 2026 und E-Scooter vor dem 1. Mai 2026 bleiben `offen`.
+    * @key 10011384/p2/z1 -/
 def istKraftfahrzeug (amTag : Datum) (strasse : Wertung) : Gefaehrt → Wertung
-  | .ebike w v l => if ebikeIstFahrrad amTag w v l then .nein else strasse
-  | .eroller r => if istEScooter amTag r then .nein else Wertung.und strasse (istFahrzeug amTag (.miniroller r.felgeMm true r.sitz))
+  | .ebike w v l => Wertung.und strasse (Wertung.nicht (ebikeIstFahrrad amTag w v l))
+  | .eroller r => Wertung.und strasse (match eScooterAusgenommen amTag r with
+    | .ja => .nein
+    | .nein => istFahrzeug amTag (.miniroller r.felgeMm true r.sitz)
+    | .offen => .offen)
   | .anderes g motor gleise => if motor && !gleise then Wertung.und strasse (istFahrzeug amTag g) else .nein
 
 /-! ### Wo und wofür das Gesetz gilt -/
@@ -129,26 +143,28 @@ theorem kraftfahrzeug_ebike :
     istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.ebike 250 25 false) = .nein ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.ebike 251 25 false) = .ja ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.ebike 250 26 false) = .ja ∧
     istKraftfahrzeug ⟨2026, 12, 28⟩ .nein (.ebike 750 45 false) = .nein := by decide
 
-/-- **L1e-B:** Seit 1. Oktober 2026 ist so ein Fahrzeug immer ein Kraftfahrzeug, davor war es bis 250 Watt und 25 km/h ein Fahrrad. -/
+/-- **L1e-B:** Seit 1. Oktober 2026 ist so ein Fahrzeug immer ein Kraftfahrzeug. Für die Zeit davor antwortet das Modell bei keinem E-Bike. -/
 theorem kraftfahrzeug_l1eb :
-    istKraftfahrzeug ⟨2026, 9, 30⟩ .ja (.ebike 250 25 true) = .nein ∧ istKraftfahrzeug ⟨2026, 10, 1⟩ .ja (.ebike 250 25 true) = .ja ∧ istKraftfahrzeug ⟨2026, 9, 30⟩ .ja (.ebike 251 25 true) = .ja := by decide
+    istKraftfahrzeug ⟨2026, 9, 30⟩ .ja (.ebike 250 25 true) = .offen ∧ istKraftfahrzeug ⟨2026, 10, 1⟩ .ja (.ebike 250 25 true) = .ja ∧ istKraftfahrzeug ⟨2026, 10, 1⟩ .ja (.ebike 250 25 false) = .nein ∧ istKraftfahrzeug ⟨2026, 9, 30⟩ .ja (.ebike 500 25 false) = .offen ∧ istKraftfahrzeug ⟨2026, 9, 30⟩ .nein (.ebike 500 25 false) = .nein := by decide
 
-/-- **E-Scooter:** An den Grenzen der StVO (600 Watt, 25 km/h, 300 mm) ist er kein Kraftfahrzeug. Mit 601 Watt, 26 km/h oder Sitz ist er eines. -/
+/-- **E-Scooter:** An den Grenzen der StVO (600 Watt, 25 km/h, 300 mm) ist er kein Kraftfahrzeug. Mit 601 Watt, 26 km/h oder Sitz ist er eines. Vor dem 1. Mai 2026 bleibt es offen. -/
 theorem kraftfahrzeug_escooter :
     istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.eroller grenzRoller) = .nein ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.eroller { grenzRoller with hoechstleistungWatt := 601 }) = .ja ∧
     istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.eroller { grenzRoller with bauartgeschwindigkeitKmh := 26 }) = .ja ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.eroller { grenzRoller with sitz := true }) = .ja ∧
-    istKraftfahrzeug ⟨2026, 12, 28⟩ .nein (.eroller { grenzRoller with hoechstleistungWatt := 601 }) = .nein := by decide
+    istKraftfahrzeug ⟨2026, 12, 28⟩ .nein (.eroller { grenzRoller with hoechstleistungWatt := 601 }) = .nein ∧ istKraftfahrzeug ⟨2026, 5, 1⟩ .ja (.eroller grenzRoller) = .nein ∧ istKraftfahrzeug ⟨2026, 5, 1⟩ .ja (.eroller { grenzRoller with hoechstleistungWatt := 5000 }) = .ja ∧
+    istKraftfahrzeug ⟨2026, 4, 30⟩ .ja (.eroller grenzRoller) = .offen ∧ istKraftfahrzeug ⟨2026, 4, 30⟩ .ja (.eroller { grenzRoller with hoechstleistungWatt := 5000 }) = .offen := by decide
 
 /-- **Andere Geräte:** Das Auto ist ein Kraftfahrzeug, die Straßenbahn nicht, ein Rad ohne Motor nicht und ein Rollstuhl auch mit Motor nicht. -/
 theorem kraftfahrzeug_andere :
     istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.anderes .anderes true false) = .ja ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.anderes .anderes true true) = .nein ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.anderes .anderes false false) = .nein ∧
     istKraftfahrzeug ⟨2026, 12, 28⟩ .ja (.anderes .rollstuhl true false) = .nein ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .nein (.anderes .anderes true false) = .nein ∧ istKraftfahrzeug ⟨2026, 12, 28⟩ .offen (.anderes .anderes true false) = .offen := by decide
 
-/-- **Fahrrad oder Kraftfahrzeug:** StVO und KFG passen zusammen. Auf der Straße ist ein elektrisches Rad an jedem Tag genau dann kein Kraftfahrzeug, wenn es nach der StVO ein Fahrrad ist. -/
-theorem fahrrad_genau_wenn_kein_kfz (amTag : Datum) (w v : Nat) (l : Bool) :
+/-- **Fahrrad oder Kraftfahrzeug:** StVO und KFG passen zusammen. Auf der Straße ist ein elektrisches Rad an jedem Tag seit 1. Oktober 2026 genau dann kein Kraftfahrzeug, wenn es nach der StVO ein Fahrrad ist. -/
+theorem fahrrad_genau_wenn_kein_kfz (amTag : Datum) (w v : Nat) (l : Bool) (hl : l1eBAusgenommen.le amTag = true) :
     (istKraftfahrzeug amTag .ja (.ebike w v l) = .nein) ↔ istFahrrad amTag .menschlicheKraftUndElektro (antriebFuerFahrrad w v) l = true := by
-  show (if ebikeIstFahrrad amTag w v l = true then Wertung.nein else Wertung.ja) = .nein ↔ ebikeIstFahrrad amTag w v l = true
-  by_cases h : ebikeIstFahrrad amTag w v l = true <;> simp [h]
+  have h : amTag.lt standEbike = false := Datum.lt_eq_false_of_le amTag standEbike hl
+  simp only [istKraftfahrzeug, ebikeIstFahrrad, seit, h, istFahrrad, hl]
+  cases antriebFuerFahrrad w v <;> cases l <;> decide
 
 /-- **Ausnahmen:** Ein Fahrzeug mit 10 km/h ist von der Zulassung frei, nicht von Aufschrift und Überprüfung. Mit 11 km/h gilt alles. Auf der gesperrten Rennstrecke gilt der II. bis XI. Abschnitt nicht. -/
 theorem kfg_ausnahmen :

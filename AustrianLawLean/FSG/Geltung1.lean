@@ -1,5 +1,6 @@
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.KFG.Geltung
 import AustrianLawLean.StVO.Geltungsbereich
 
 /-!
@@ -82,9 +83,6 @@ open AustrianLawLean.FSG.Stichtag (seit)
 /-- § 43 Abs 19 FSG: § 1 Abs 1a und 3 bis 6 in der Fassung BGBl. I Nr. 61/2011 gelten seit diesem Tag; ihr Stand dieses Tages ist gelesen. -/
 def stand2013 : Datum := ⟨2013, 1, 19⟩
 
-/-- § 1 Abs 2a KFG mit der Ausnahme für die Klasse L1e-B. -/
-def standKfg : Datum := ⟨2026, 10, 1⟩
-
 /-- Ältester gelesener Stand mit den Anhängersätzen bis 5 500 kg. -/
 def standAnhaenger : Datum := ⟨2017, 7, 1⟩
 
@@ -140,8 +138,8 @@ def ausgenommen (f : Fall) (tag : Datum) : Wertung :=
     | .arbeitsgeraet fahrt bestimmungsgemaess => Wertung.und (Wertung.ofBool (fahrt != .sonstige)) bestimmungsgemaess
     | .motorsport g w => Wertung.ofBool (g && w)
     | .anhaengerNichtZugelassen d => Wertung.ofBool d
-    | .elektrofahrrad w v l1eB => seit standKfg tag (Wertung.ofBool (w ≤ 250 && v ≤ 25 && !l1eB))
-    | .eroller r => seit ⟨2026, 5, 1⟩ tag (Wertung.ofBool (StVO.Geltungsbereich.istEScooter tag r))
+    | .elektrofahrrad w v l1eB => KFG.Geltung.ebikeIstFahrrad tag w v l1eB
+    | .eroller r => KFG.Geltung.eScooterAusgenommen tag r
     | .heeresfahrzeug => .ja
     | .keiner => .nein)
 

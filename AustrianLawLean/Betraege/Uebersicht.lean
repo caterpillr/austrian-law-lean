@@ -2,6 +2,7 @@ import AustrianLawLean.HG.Beitrag
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.KFG.Autoimport
+import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
@@ -366,6 +367,10 @@ def zulassungKostenersatz : Jahr → List Nat
 def importEintragung : Jahr → List Nat
   | .j2026 | .j2027 => [KFG.Autoimport.entgeltHoechstensCent]
 
+/-- Einzelnes Fahrzeug einer auslaufenden Serie: Verwaltungsabgabe beim Landeshauptmann, in Cent. Sie steht fest im Gesetz. -/
+def auslaufmodellAusnahme : Jahr → List Nat
+  | .j2026 | .j2027 => [100 * KFG.Einzelgenehmigung.abgabeEuro .landeshauptmann 1]
+
 /-- Reisepass: Gebühr ab 12 Jahren, unter 12 Jahren, in Cent. -/
 def reisepass : Jahr → List Nat
   | .j2026 => [GebG.Reisedokumente.Dokument.reisepass .normal false, .reisepass .normal true].filterMap (GebG.Reisedokumente.gebuehrImJahrCent 2026)
@@ -451,6 +456,7 @@ theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vigne
 theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
 theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ zulassungKostenersatz .j2027 = [] := by decide
 theorem zeileImportEintragung : importEintragung .j2026 = [18000] ∧ importEintragung .j2027 = [18000] := by decide
+theorem zeileAuslaufmodellAusnahme : auslaufmodellAusnahme .j2026 = [5000] ∧ auslaufmodellAusnahme .j2027 = [5000] := by decide
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide

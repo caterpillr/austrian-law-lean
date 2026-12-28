@@ -1,13 +1,16 @@
+import AustrianLawLean.KFG.Fahrzeugarten
+
 /-!
 # Welche Leuchten Auto und Anhänger haben müssen (§§ 14 bis 19 KFG)
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 14 (`NOR40166254`), § 15 (`NOR40180847`), § 16 (`NOR40148521`), § 17 (`NOR40030461`), § 18 (`NOR40147603`), § 19 (`NOR40147604`). Wann das Licht einzuschalten ist, steht in `KFG.Beleuchtung`.
 
+* **Alte Fahrzeuge:** Alles hier gilt für neuere Fahrzeuge. Für ältere gibt es Ausnahmen (§ 132 KFG), etwa bei der dritten Bremsleuchte, der Nebelschlussleuchte, der Konturmarkierung und dem Rückfahrscheinwerfer am Anhänger.
 * **Bremslichter:** Ein Pkw braucht drei, andere mehrspurige Fahrzeuge zwei.
 * **Nebelschlussleuchte:** eine oder zwei. Eine einzelne sitzt links oder in der Mitte.
 * **Rückfahrscheinwerfer:** einer oder zwei. Anhänger über 750 kg brauchen ihn auch, über 6 m Länge zwei.
-* **Anhänger:** hinten zwei rote dreieckige Rückstrahler mit der Spitze nach oben, vorne zwei weiße. Autos dürfen hinten keine dreieckigen haben.
-* **Breite Fahrzeuge** über 2,10 m brauchen Umrissleuchten, lange über 6 m Seitenmarkierungsleuchten.
+* **Anhänger:** hinten rote dreieckige Rückstrahler mit der Spitze nach oben, immer in gerader Zahl, vorne zwei weiße. Für kleine Anhänger hinter dem Motorrad gilt eine Erleichterung. Autos dürfen hinten keine dreieckigen haben.
+* **Breite Fahrzeuge:** Pkw, Busse, Lkw und Anhänger über 2,10 m Breite brauchen Umrissleuchten, über 6 m Länge Seitenmarkierungsleuchten.
 * **Warnblinkanlage:** Jedes mehrspurige Kraftfahrzeug mit Blinkern braucht sie.
 * **Motorräder und Mopeds:** Für sie gelten die Vorschriften der EU.
 * **Seit wann:** § 14 gilt seit 17. Dezember 2014, § 15 seit 9. Juni 2016, § 16 seit 1. März 2013, § 17 seit 25. Mai 2002, §§ 18 und 19 seit 26. Februar 2013. Für frühere Zeiten ist das Modell nicht geprüft.
@@ -17,12 +20,13 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §14` 15 Treffer, `§15` 4, `§16` 1, `§17` 1, `§18` 2, `§19` 3, OGH 1, 0, 1, 1, 0 und 0, VfGH 0, alle gelesen.
 
 * **VwGH Ra 2024/02/0223, 7. 5. 2026** (`ECLI:AT:VWGH:2026:RA2024020223.L03`): Für den Anbau der Leuchten verweist das EU-Recht auf die UN-Regelung Nr. 48.
-* **OGH RS0065642, 29. 2. 1984** (`ECLI:AT:OGH0002:1984:RS0065642`): Für Autos und Anhänger, die im Ausland zugelassen sind, gelten diese Ausrüstungsvorschriften nicht.
+* **OGH RS0065642, 29. 2. 1984** (`ECLI:AT:OGH0002:1984:RS0065642`): Der OGH sagte 1984 zu den Rückstrahlern nach § 16 Abs 2, dass sie für im Ausland zugelassene Anhänger nicht gelten.
 
 ## Zweifel
 
 * **Kleine Anhänger ohne Bremslicht oder Blinker:** Maßgeblich ist, ob die Leuchten des Zugfahrzeugs für die Nachfolgenden sichtbar bleiben. Eine Größe nennt das Gesetz nicht. Eingabe des Modells.
-* **Alte Fahrzeuge:** Für sie gelten zum Teil noch frühere Vorschriften (§ 132 KFG). Das prüft das Modell nicht.
+* **Alte Fahrzeuge:** Ob eine Ausnahme des § 132 gilt, ist eine Eingabe. Gilt eine, bleibt das Ergebnis `offen`, denn frühere Fassungen rechnet das Modell nicht.
+* **Kleiner Anhänger hinter dem Motorrad:** Nach § 16 Abs 1 müssen solche Anhänger „mit nur einer der sonst für Anhänger vorgeschriebenen Leuchten ausgerüstet sein“. Das Modell liest das als Erleichterung, zwei Leuchten sind also auch richtig. Ob auch ein einzelner Rückstrahler genügt, sagt der Satz nicht klar. Bei nur einem bleibt das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -81,6 +85,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KFG.Leuchten
 
+open Grundlagen.Wertung (Wertung)
+open Fahrzeugarten (ohneAltausnahme)
+
 /-! ### Auto (§ 14) -/
 
 /-- Leuchten vorne am Auto: Zahl der Paare für Abblend- und Fernlicht, Begrenzungsleuchten, Tagfahrleuchten, Abbiegescheinwerfer. -/
@@ -92,7 +99,7 @@ structure Vorne where
   abbiegescheinwerfer : Nat
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1, 1a, 2 und 3: Ist das Auto vorne richtig ausgerüstet? Abblendlicht immer genau ein Paar, Fernlicht nur über 45 km/h Pflicht, zwei Begrenzungsleuchten. Tagfahrlicht und Abbiegelicht sind freiwillig, dann je zwei.
+/-- § 14 Abs 1, 1a, 2 und 3: Ist das Auto vorne richtig ausgerüstet? Abblendlicht immer genau ein Paar, Fernlicht nur über 45 km/h Pflicht, zwei Begrenzungsleuchten. Tagfahrlicht und Abbiegelicht sind freiwillig, dann je zwei. Überbreite Fahrzeuge brauchen auf jeder Seite noch eine Begrenzungsleuchte (Abs 7); für sie ist die Funktion nicht gedacht.
     * @key 10011384/p14/abs1/satz1
     * @key 10011384/p14/abs1/satz4
     * @key 10011384/p14/abs1a
@@ -107,7 +114,7 @@ inductive Platz where
   | rechts
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 4a: Sind die Nebelschlussleuchten richtig? Eine: links oder in der Mitte. Zwei: symmetrisch. Mehr sind verboten. Klassen M und N müssen eine haben (`pflicht`).
+/-- § 14 Abs 4a: Sind die Nebelschlussleuchten richtig? Eine: links oder in der Mitte. Zwei: symmetrisch. Mehr sind verboten. `pflicht`: Das Fahrzeug muss eine haben. Das trifft die Klassen M und N, außer sie wurden vor dieser Vorschrift genehmigt (§ 132 Abs 13).
     * @key 10011384/p14/abs4a/satz1
     * @key 10011384/p14/abs4a/satz3
     * @key 10011384/p14/abs4a/satz4 -/
@@ -129,15 +136,32 @@ inductive Form where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 4 Satz 1, Abs 5 Satz 1 und 2, § 16 Abs 1 Satz 3: Sind Schlussleuchten und Rückstrahler hinten richtig? Gerade Anzahl. Am Anhänger müssen die Rückstrahler ein Dreieck mit der Spitze nach oben sein, am Auto dürfen sie kein Dreieck sein.
+/-- § 16 Abs 1 Satz 4: Genügt am Anhänger je eine Leuchte statt zwei? Hinter dem Motorrad, wenn er höchstens 80 cm breit ist.
+    * @key 10011384/p16/abs1/satz4 -/
+def eineLeuchteGenuegt (fuerEinspurig : Bool) (breiteCm : Nat) : Bool := fuerEinspurig && decide (breiteCm ≤ 80)
+
+/-- Fahrzeug, soweit es für die Leuchten hinten zählt. -/
+inductive Hinten where
+  | auto
+  /-- Anhänger. `kleinHinterMotorrad`: `eineLeuchteGenuegt`. `alt`: vor dem 25. Mai 2002 genehmigt, siehe § 132 Abs 22. -/
+  | anhaenger (kleinHinterMotorrad : Bool) (alt : Wertung)
+  deriving DecidableEq, Repr
+
+/-- Eine gerade Anzahl, mindestens zwei. -/
+def paarweise (n : Nat) : Bool := decide (0 < n) && n % 2 == 0
+
+/-- § 14 Abs 4 Satz 1, Abs 5 Satz 1 und 2, § 16 Abs 1 Satz 3 und 4: Sind Schlussleuchten und Rückstrahler hinten richtig? Gerade Anzahl. Am Anhänger müssen die Rückstrahler ein Dreieck mit der Spitze nach oben sein, am Auto dürfen sie kein Dreieck sein. Am kleinen Anhänger hinter dem Motorrad genügt eine Schlussleuchte; bei nur einem Rückstrahler bleibt es dort `offen`.
     * @key 10011384/p14/abs4/satz1
     * @key 10011384/p14/abs5/satz1
     * @key 10011384/p14/abs5/satz2
     * @key 10011384/p16/abs1/satz1
     * @key 10011384/p16/abs1/satz3 -/
-def hintenRichtig (anhaenger : Bool) (schlussleuchten rueckstrahler : Nat) (f : Form) : Bool :=
-  let gerade (n : Nat) := decide (0 < n) && n % 2 == 0
-  gerade schlussleuchten && gerade rueckstrahler && (if anhaenger then f == .dreieckSpitzeOben else f == .andere)
+def hintenRichtig (h : Hinten) (schlussleuchten rueckstrahler : Nat) (f : Form) : Wertung :=
+  match h with
+  | .auto => Wertung.ofBool (paarweise schlussleuchten && paarweise rueckstrahler && f == .andere)
+  | .anhaenger klein alt => ohneAltausnahme alt (Wertung.und
+      (Wertung.ofBool ((paarweise schlussleuchten || (klein && schlussleuchten == 1)) && f == .dreieckSpitzeOben))
+      (if klein && rueckstrahler == 1 then .offen else Wertung.ofBool (paarweise rueckstrahler)))
 
 /-- § 14 Abs 6: Ist das Kennzeichen hinten beleuchtet genug? Auf mindestens 20 m ablesbar.
     * @key 10011384/p14/abs6/satz1
@@ -154,18 +178,29 @@ inductive Regel where
   | keineAngabe
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 6a und § 16 Abs 4: Umrissleuchten nach der Breite in mm. Pflicht über 2.100 mm; von 1.800 bis 2.100 mm erlaubt. Landwirtschaftliche Anhänger bis 25 km/h (`landwirtschaft25`) müssen keine haben.
+/-- Fahrzeug, soweit es für Leuchten nach der Größe zählt. -/
+inductive Groessenklasse where
+  /-- Pkw, Bus oder Lkw (Klassen M und N). -/
+  | klasseMN
+  /-- Anderer Kraftwagen, etwa eine Zugmaschine. -/
+  | andererKraftwagen
+  /-- Anhänger. `landwirtschaft25`: landwirtschaftlich und höchstens 25 km/h. -/
+  | anhaenger (landwirtschaft25 : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 6a und § 16 Abs 4: Umrissleuchten nach der Breite in mm. Pflicht über 2.100 mm bei den Klassen M und N und bei Anhängern; von 1.800 bis 2.100 mm erlaubt. Landwirtschaftliche Anhänger bis 25 km/h und andere Kraftwagen müssen keine haben.
     * @key 10011384/p14/abs6a/satz1
     * @key 10011384/p14/abs6a/satz2
     * @key 10011384/p16/abs4/satz1
     * @key 10011384/p16/abs4/satz2 -/
-def umrissleuchten (landwirtschaft25 : Bool) (breite : Nat) : Regel :=
-  if 2100 < breite then (if landwirtschaft25 then .keineAngabe else .pflicht) else if 1800 ≤ breite then .erlaubt else .keineAngabe
+def umrissleuchten (g : Groessenklasse) (breite : Nat) : Regel :=
+  if 2100 < breite then (match g with | .klasseMN | .anhaenger false => .pflicht | .andererKraftwagen | .anhaenger true => .keineAngabe) else if 1800 ≤ breite then .erlaubt else .keineAngabe
 
-/-- § 14 Abs 6b und § 16 Abs 3 Satz 1: Sind Seitenmarkierungsleuchten Pflicht? Über 6 m Länge (in cm). Nicht bei Fahrgestellen mit Führerhaus und nicht bei landwirtschaftlichen Anhängern bis 25 km/h (`ausgenommen`).
+/-- § 14 Abs 6b und § 16 Abs 3 Satz 1: Sind Seitenmarkierungsleuchten Pflicht? Über 6 m Länge (in cm) bei den Klassen M und N und bei Anhängern. Nicht bei Fahrgestellen mit Führerhaus (`fahrgestell`) und nicht bei landwirtschaftlichen Anhängern bis 25 km/h.
     * @key 10011384/p14/abs6b/satz1
     * @key 10011384/p16/abs3/satz1 -/
-def seitenmarkierungPflicht (ausgenommen : Bool) (laenge : Nat) : Bool := decide (600 < laenge) && !ausgenommen
+def seitenmarkierungPflicht (g : Groessenklasse) (fahrgestell : Bool) (laenge : Nat) : Bool :=
+  decide (600 < laenge) && (match g with | .klasseMN => !fahrgestell | .andererKraftwagen => false | .anhaenger landwirtschaft25 => !landwirtschaft25)
 
 /-- § 14 Abs 5 Satz 4 und § 16 Abs 3 Satz 3: Sind seitliche gelbrote Rückstrahler Pflicht? Am Auto über 6 m Länge (in cm), am Anhänger immer.
     * @key 10011384/p14/abs5/satz4
@@ -188,7 +223,7 @@ inductive Markierung where
   | teilkonturSeitlich
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 6c und § 16 Abs 6: Ist die Konturmarkierung Pflicht? Lkw über 7,5 t und Anhänger über 3,5 t. Hinten ab mehr als 2.100 mm Breite, seitlich ab mehr als 6 m Länge (in cm). `ausgenommen`: Fahrgestell, unvollständiges Fahrzeug, Sattelzugfahrzeug oder Anhänger für landwirtschaftliche Zugmaschinen. Bei der Feuerwehr reicht eine Linie.
+/-- § 14 Abs 6c und § 16 Abs 6: Ist die Konturmarkierung Pflicht? Lkw über 7,5 t und Anhänger über 3,5 t. Hinten ab mehr als 2.100 mm Breite, seitlich ab mehr als 6 m Länge (in cm). `ausgenommen`: Fahrgestell, unvollständiges Fahrzeug, Sattelzugfahrzeug oder Anhänger für landwirtschaftliche Zugmaschinen. Bei der Feuerwehr reicht eine Linie. `alt`: Für das Fahrzeug gilt eine Ausnahme des § 132 Abs 29 Z 3, weil es älter ist als diese Vorschrift; dann `offen`.
     * @key 10011384/p14/abs6c/satz1
     * @key 10011384/p14/abs6c/z1
     * @key 10011384/p14/abs6c/z2
@@ -199,15 +234,11 @@ inductive Markierung where
     * @key 10011384/p16/abs6/z2
     * @key 10011384/p16/abs6/s1/satz2
     * @key 10011384/p16/abs6/s1/satz4 -/
-def konturPflicht (s : Schwer) (ausgenommen feuerwehr : Bool) (breite laenge : Nat) (m : Markierung) : Bool :=
-  (match s with | .lkw kg => decide (7500 < kg) | .anhaenger kg => decide (3500 < kg)) && !ausgenommen && !feuerwehr &&
-  (match m with | .vollkonturHinten => decide (2100 < breite) | .teilkonturSeitlich => decide (600 < laenge))
+def konturPflicht (s : Schwer) (ausgenommen feuerwehr : Bool) (alt : Wertung) (breite laenge : Nat) (m : Markierung) : Wertung :=
+  ohneAltausnahme alt (Wertung.ofBool ((match s with | .lkw kg => decide (7500 < kg) | .anhaenger kg => decide (3500 < kg)) && !ausgenommen && !feuerwehr &&
+    (match m with | .vollkonturHinten => decide (2100 < breite) | .teilkonturSeitlich => decide (600 < laenge))))
 
 /-! ### Anhänger (§ 16) -/
-
-/-- § 16 Abs 1 Satz 4: Genügt am Anhänger je eine Leuchte statt zwei? Hinter dem Motorrad, wenn er höchstens 80 cm breit ist.
-    * @key 10011384/p16/abs1/satz4 -/
-def eineLeuchteGenuegt (fuerEinspurig : Bool) (breiteCm : Nat) : Bool := fuerEinspurig && decide (breiteCm ≤ 80)
 
 /-- § 16 Abs 2 Satz 1: Sind die Rückstrahler vorne am Anhänger richtig? Zwei weiße, nicht dreieckig.
     * @key 10011384/p16/abs2/satz1 -/
@@ -218,10 +249,11 @@ def anhaengerVorneRichtig (weisseRueckstrahler : Nat) (f : Form) : Bool := weiss
     * @key 10011384/p16/abs2/satz3 -/
 def begrenzungsleuchtenPflicht (landwirtschaft25 : Bool) (breiteCm : Nat) : Bool := decide (160 < breiteCm) && !landwirtschaft25
 
-/-- § 16 Abs 5: Wie viele Rückfahrscheinwerfer braucht der Anhänger mindestens? Über 750 kg einen, über 6 m Länge (in cm) zwei. Hinter landwirtschaftlichen Zugmaschinen keinen.
+/-- § 16 Abs 5: Wie viele Rückfahrscheinwerfer braucht der Anhänger mindestens? Über 750 kg einen, über 6 m Länge (in cm) zwei. Hinter landwirtschaftlichen Zugmaschinen keinen. `none`: Es gilt eine Ausnahme des § 132 Abs 29 Z 4 (`alt`: vor dem 1. März 2013 genehmigt) oder das ist nicht geklärt; dann sagt das Modell nichts.
     * @key 10011384/p16/abs5/satz1
     * @key 10011384/p16/abs5/satz2 -/
-def rueckfahrscheinwerferAnhaenger (kg laenge : Nat) (fuerTraktor : Bool) : Nat := if kg ≤ 750 || fuerTraktor then 0 else if 600 < laenge then 2 else 1
+def rueckfahrscheinwerferAnhaenger (kg laenge : Nat) (fuerTraktor : Bool) (alt : Wertung) : Option Nat :=
+  if alt != .nein then none else some (if kg ≤ 750 || fuerTraktor then 0 else if 600 < laenge then 2 else 1)
 
 /-- § 16 Abs 1 Satz 2: Braucht der Anhänger eine Nebelschlussleuchte? Nicht hinter Zugmaschinen.
     * @key 10011384/p16/abs1/satz2 -/
@@ -231,7 +263,8 @@ def nebelschlussleuchteAnhaenger (fuerZugmaschine : Bool) : Bool := !fuerZugmasc
 
 /-- Fahrzeug, soweit es für Bremslichter zählt. -/
 inductive Bremsfahrzeug where
-  | pkw
+  /-- Pkw (Klasse M1). `alt`: vor der Pflicht zur dritten Bremsleuchte genehmigt (§ 132 Abs 17). -/
+  | pkw (alt : Wertung)
   /-- Anderes mehrspuriges Fahrzeug. -/
   | anderesMehrspurig
   | zugmaschine (kmh : Nat)
@@ -243,7 +276,7 @@ inductive Bremsfahrzeug where
   | anhaenger (ausgenommen : Bool)
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 1 und 2: Wie viele Bremslichter sind Pflicht? Pkw drei, sonst zwei. Langsame Zugmaschinen und Arbeitsmaschinen bis 25 km/h keine.
+/-- § 18 Abs 1 und 2: Wie viele Bremslichter sind Pflicht? Pkw drei, sonst zwei. Langsame Zugmaschinen und Arbeitsmaschinen bis 25 km/h keine. `none`: älterer Pkw, für den die dritte Bremsleuchte nicht oder nicht sicher Pflicht ist.
     * @key 10011384/p18/abs1/satz1
     * @key 10011384/p18/abs2/z2
     * @key 10011384/p18/abs2/z3
@@ -252,22 +285,32 @@ inductive Bremsfahrzeug where
     * @key 10011384/p18/abs2/z6
     * @key 10011384/p18/abs2/z7
     * @key 10011384/p18/abs2/z8 -/
-def bremslichterPflicht : Bremsfahrzeug → Nat
-  | .pkw => 3
-  | .anderesMehrspurig => 2
-  | .zugmaschine v | .arbeitsmaschine v => if v ≤ 25 then 0 else 2
-  | .motorkarren v kg => if v ≤ 25 && kg ≤ 3500 then 0 else 2
-  | .einachszugmaschine => 0
-  | .anhaenger a => if a then 0 else 2
+def bremslichterPflicht : Bremsfahrzeug → Option Nat
+  | .pkw alt => if alt == .nein then some 3 else none
+  | .anderesMehrspurig => some 2
+  | .zugmaschine v | .arbeitsmaschine v => some (if v ≤ 25 then 0 else 2)
+  | .motorkarren v kg => some (if v ≤ 25 && kg ≤ 3500 then 0 else 2)
+  | .einachszugmaschine => some 0
+  | .anhaenger a => some (if a then 0 else 2)
 
 /-- § 18 Abs 1 Satz 2: Dürfen zusätzliche hochgesetzte Bremslichter angebracht sein? Eine in der Mitte oder ein Paar, solange noch keine dritte in der Mitte da ist.
     * @key 10011384/p18/abs1/satz2 -/
 def zusatzbremslichtErlaubt (dritteVorhanden : Bool) (zusaetzlich : Nat) : Bool := zusaetzlich == 0 || (!dritteVorhanden && decide (zusaetzlich ≤ 2))
 
-/-- § 19 Abs 1 Satz 1 und Abs 1a: Was braucht das Kraftfahrzeug beim Blinken? Alle außer Klasse L Blinker, Klassen M und N auch seitliche, mehrspurige eine Warnblinkanlage. Für Klasse L gilt EU-Recht.
+/-- Kraftfahrzeug, soweit es für die Blinker zählt. -/
+inductive Blinkerklasse where
+  /-- Pkw, Bus oder Lkw. -/
+  | klasseMN
+  /-- Motorrad, Moped, Mopedauto, Quad. Für sie gilt EU-Recht (§ 15). -/
+  | klasseL
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 1 Satz 1 und Abs 1a: Was braucht das Kraftfahrzeug beim Blinken? Alle außer Klasse L Blinker, Klassen M und N auch seitliche, mehrspurige eine Warnblinkanlage. Für Klasse L gilt EU-Recht, dort bleibt es `offen`.
     * @key 10011384/p19/abs1/satz1
     * @key 10011384/p19/abs1a/satz1 -/
-def blinkerRichtig (klasseMN mehrspurig blinker seitlich warnblinkanlage : Bool) : Bool := blinker && (!klasseMN || seitlich) && (!mehrspurig || warnblinkanlage)
+def blinkerRichtig (k : Blinkerklasse) (mehrspurig blinker seitlich warnblinkanlage : Bool) : Wertung :=
+  if k == .klasseL then .offen else Wertung.ofBool (blinker && (k != .klasseMN || seitlich) && (!mehrspurig || warnblinkanlage))
 
 /-- § 19 Abs 3: Braucht der Anhänger hinten Blinker? Nicht, wenn er so klein ist, dass die Blinker des Autos sichtbar bleiben.
     * @key 10011384/p19/abs3 -/
@@ -286,30 +329,32 @@ theorem nebelschlussleuchte_platz :
     nebelschlussleuchtenRichtig true [.links, .mitte, .rechts] = false ∧ nebelschlussleuchtenRichtig true [] = false ∧ nebelschlussleuchtenRichtig false [] = true ∧
     rueckfahrscheinwerferRichtig true 1 = true ∧ rueckfahrscheinwerferRichtig true 2 = true ∧ rueckfahrscheinwerferRichtig true 0 = false ∧ rueckfahrscheinwerferRichtig true 3 = false ∧ rueckfahrscheinwerferRichtig false 0 = true := by decide
 
-/-- **Hinten:** Rote Dreiecke gehören an den Anhänger, Spitze nach oben. Am Auto sind sie verboten. -/
+/-- **Hinten:** Rote Dreiecke gehören an den Anhänger, Spitze nach oben. Am Auto sind sie verboten. Am kleinen Anhänger hinter dem Motorrad genügt ein Schlusslicht. Für alte Anhänger bleibt es offen. -/
 theorem rueckstrahler_dreieck :
-    hintenRichtig true 2 2 .dreieckSpitzeOben = true ∧ hintenRichtig true 2 2 .dreieckAnders = false ∧ hintenRichtig true 2 2 .andere = false ∧ hintenRichtig false 2 2 .andere = true ∧ hintenRichtig false 2 2 .dreieckSpitzeOben = false ∧
-    hintenRichtig false 1 2 .andere = false ∧ hintenRichtig false 2 1 .andere = false ∧ hintenRichtig false 0 2 .andere = false ∧ hintenRichtig false 2 0 .andere = false ∧ hintenRichtig false 4 4 .andere = true ∧ kennzeichenLesbar 20 = true ∧ kennzeichenLesbar 19 = false := by decide
+    hintenRichtig (.anhaenger false .nein) 2 2 .dreieckSpitzeOben = .ja ∧ hintenRichtig (.anhaenger false .nein) 2 2 .dreieckAnders = .nein ∧ hintenRichtig (.anhaenger false .nein) 2 2 .andere = .nein ∧ hintenRichtig (.anhaenger false .nein) 1 2 .dreieckSpitzeOben = .nein ∧ hintenRichtig (.anhaenger false .nein) 2 1 .dreieckSpitzeOben = .nein ∧
+    hintenRichtig (.anhaenger (eineLeuchteGenuegt true 80) .nein) 1 2 .dreieckSpitzeOben = .ja ∧ hintenRichtig (.anhaenger true .nein) 1 1 .dreieckSpitzeOben = .offen ∧ hintenRichtig (.anhaenger true .nein) 2 2 .dreieckSpitzeOben = .ja ∧ hintenRichtig (.anhaenger true .nein) 0 2 .dreieckSpitzeOben = .nein ∧ hintenRichtig (.anhaenger true .nein) 1 0 .dreieckSpitzeOben = .nein ∧ hintenRichtig (.anhaenger true .nein) 1 1 .andere = .nein ∧
+    hintenRichtig (.anhaenger false .ja) 2 2 .dreieckAnders = .offen ∧ hintenRichtig .auto 2 2 .andere = .ja ∧ hintenRichtig .auto 2 2 .dreieckSpitzeOben = .nein ∧
+    hintenRichtig .auto 1 2 .andere = .nein ∧ hintenRichtig .auto 2 1 .andere = .nein ∧ hintenRichtig .auto 0 2 .andere = .nein ∧ hintenRichtig .auto 2 0 .andere = .nein ∧ hintenRichtig .auto 4 4 .andere = .ja ∧ kennzeichenLesbar 20 = true ∧ kennzeichenLesbar 19 = false := by decide
 
-/-- **Nach Größe:** Umrissleuchten über 2,10 m Breite, Seitenmarkierung über 6 m Länge, Konturmarkierung bei Lkw über 7,5 t und Anhängern über 3,5 t. -/
+/-- **Nach Größe:** Umrissleuchten über 2,10 m Breite, Seitenmarkierung über 6 m Länge, Konturmarkierung bei Lkw über 7,5 t und Anhängern über 3,5 t. Eine Zugmaschine braucht auch über 2,10 m keine Umrissleuchten. -/
 theorem leuchten_nach_groesse :
-    umrissleuchten false 2101 = .pflicht ∧ umrissleuchten false 2100 = .erlaubt ∧ umrissleuchten false 1800 = .erlaubt ∧ umrissleuchten false 1799 = .keineAngabe ∧ umrissleuchten true 2101 = .keineAngabe ∧
-    seitenmarkierungPflicht false 601 = true ∧ seitenmarkierungPflicht false 600 = false ∧ seitenmarkierungPflicht true 601 = false ∧ seitlicheRueckstrahlerPflicht false 601 = true ∧ seitlicheRueckstrahlerPflicht false 600 = false ∧ seitlicheRueckstrahlerPflicht true 200 = true ∧
-    konturPflicht (.lkw 7501) false false 2101 601 .vollkonturHinten = true ∧ konturPflicht (.lkw 7500) false false 2101 601 .vollkonturHinten = false ∧ konturPflicht (.anhaenger 3501) false false 2101 601 .teilkonturSeitlich = true ∧ konturPflicht (.anhaenger 3500) false false 2101 601 .teilkonturSeitlich = false ∧
-    konturPflicht (.lkw 9000) false false 2100 601 .vollkonturHinten = false ∧ konturPflicht (.lkw 9000) false false 2101 600 .teilkonturSeitlich = false ∧ konturPflicht (.lkw 9000) true false 2101 601 .vollkonturHinten = false ∧ konturPflicht (.lkw 9000) false true 2101 601 .vollkonturHinten = false := by decide
+    umrissleuchten .klasseMN 2101 = .pflicht ∧ umrissleuchten .klasseMN 2100 = .erlaubt ∧ umrissleuchten .klasseMN 1800 = .erlaubt ∧ umrissleuchten .klasseMN 1799 = .keineAngabe ∧ umrissleuchten .andererKraftwagen 2200 = .keineAngabe ∧ umrissleuchten (.anhaenger false) 2101 = .pflicht ∧ umrissleuchten (.anhaenger true) 2101 = .keineAngabe ∧
+    seitenmarkierungPflicht .klasseMN false 601 = true ∧ seitenmarkierungPflicht .klasseMN false 600 = false ∧ seitenmarkierungPflicht .klasseMN true 601 = false ∧ seitenmarkierungPflicht .andererKraftwagen false 700 = false ∧ seitenmarkierungPflicht (.anhaenger false) false 601 = true ∧ seitenmarkierungPflicht (.anhaenger true) false 601 = false ∧ seitlicheRueckstrahlerPflicht false 601 = true ∧ seitlicheRueckstrahlerPflicht false 600 = false ∧ seitlicheRueckstrahlerPflicht true 200 = true ∧
+    konturPflicht (.lkw 7501) false false .nein 2101 601 .vollkonturHinten = .ja ∧ konturPflicht (.lkw 7500) false false .nein 2101 601 .vollkonturHinten = .nein ∧ konturPflicht (.anhaenger 3501) false false .nein 2101 601 .teilkonturSeitlich = .ja ∧ konturPflicht (.anhaenger 3500) false false .nein 2101 601 .teilkonturSeitlich = .nein ∧
+    konturPflicht (.lkw 9000) false false .nein 2100 601 .vollkonturHinten = .nein ∧ konturPflicht (.lkw 9000) false false .nein 2101 600 .teilkonturSeitlich = .nein ∧ konturPflicht (.lkw 9000) true false .nein 2101 601 .vollkonturHinten = .nein ∧ konturPflicht (.lkw 9000) false true .nein 2101 601 .vollkonturHinten = .nein ∧ konturPflicht (.lkw 9000) false false .ja 2101 601 .vollkonturHinten = .offen := by decide
 
-/-- **Anhänger:** Rückfahrscheinwerfer über 750 kg, zwei über 6 m Länge. Hinter dem Motorrad genügt bis 80 cm Breite je eine Leuchte. -/
+/-- **Anhänger:** Rückfahrscheinwerfer über 750 kg, zwei über 6 m Länge. Hinter dem Motorrad genügt bis 80 cm Breite je eine Leuchte. Für Anhänger aus der Zeit vor März 2013 nennt das Modell keine Zahl. -/
 theorem anhaenger_leuchten :
-    rueckfahrscheinwerferAnhaenger 750 700 false = 0 ∧ rueckfahrscheinwerferAnhaenger 751 600 false = 1 ∧ rueckfahrscheinwerferAnhaenger 751 601 false = 2 ∧ rueckfahrscheinwerferAnhaenger 9000 700 true = 0 ∧ eineLeuchteGenuegt true 80 = true ∧ eineLeuchteGenuegt true 81 = false ∧ eineLeuchteGenuegt false 80 = false ∧
+    rueckfahrscheinwerferAnhaenger 750 700 false .nein = some 0 ∧ rueckfahrscheinwerferAnhaenger 751 600 false .nein = some 1 ∧ rueckfahrscheinwerferAnhaenger 751 601 false .nein = some 2 ∧ rueckfahrscheinwerferAnhaenger 9000 700 true .nein = some 0 ∧ rueckfahrscheinwerferAnhaenger 9000 700 false .ja = none ∧ rueckfahrscheinwerferAnhaenger 9000 700 false .offen = none ∧ eineLeuchteGenuegt true 80 = true ∧ eineLeuchteGenuegt true 81 = false ∧ eineLeuchteGenuegt false 80 = false ∧
     anhaengerVorneRichtig 2 .andere = true ∧ anhaengerVorneRichtig 1 .andere = false ∧ anhaengerVorneRichtig 2 .dreieckSpitzeOben = false ∧ begrenzungsleuchtenPflicht false 161 = true ∧ begrenzungsleuchtenPflicht false 160 = false ∧ begrenzungsleuchtenPflicht true 161 = false ∧ nebelschlussleuchteAnhaenger true = false ∧ nebelschlussleuchteAnhaenger false = true := by decide
 
-/-- **Bremslichter:** Pkw drei, andere zwei, langsame Zugmaschinen und Arbeitsmaschinen keine. -/
+/-- **Bremslichter:** neuerer Pkw drei, andere zwei, langsame Zugmaschinen und Arbeitsmaschinen keine. -/
 theorem bremslichter_anzahl :
-    bremslichterPflicht .pkw = 3 ∧ bremslichterPflicht .anderesMehrspurig = 2 ∧ bremslichterPflicht (.zugmaschine 25) = 0 ∧ bremslichterPflicht (.zugmaschine 26) = 2 ∧ bremslichterPflicht (.arbeitsmaschine 25) = 0 ∧ bremslichterPflicht (.motorkarren 25 3500) = 0 ∧ bremslichterPflicht (.motorkarren 25 3501) = 2 ∧ bremslichterPflicht (.motorkarren 26 3500) = 2 ∧
-    bremslichterPflicht .einachszugmaschine = 0 ∧ bremslichterPflicht (.anhaenger true) = 0 ∧ bremslichterPflicht (.anhaenger false) = 2 ∧ zusatzbremslichtErlaubt false 1 = true ∧ zusatzbremslichtErlaubt false 2 = true ∧ zusatzbremslichtErlaubt false 3 = false ∧ zusatzbremslichtErlaubt true 1 = false ∧ zusatzbremslichtErlaubt true 0 = true := by decide
+    bremslichterPflicht (.pkw .nein) = some 3 ∧ bremslichterPflicht (.pkw .ja) = none ∧ bremslichterPflicht .anderesMehrspurig = some 2 ∧ bremslichterPflicht (.zugmaschine 25) = some 0 ∧ bremslichterPflicht (.zugmaschine 26) = some 2 ∧ bremslichterPflicht (.arbeitsmaschine 25) = some 0 ∧ bremslichterPflicht (.motorkarren 25 3500) = some 0 ∧ bremslichterPflicht (.motorkarren 25 3501) = some 2 ∧ bremslichterPflicht (.motorkarren 26 3500) = some 2 ∧
+    bremslichterPflicht .einachszugmaschine = some 0 ∧ bremslichterPflicht (.anhaenger true) = some 0 ∧ bremslichterPflicht (.anhaenger false) = some 2 ∧ zusatzbremslichtErlaubt false 1 = true ∧ zusatzbremslichtErlaubt false 2 = true ∧ zusatzbremslichtErlaubt false 3 = false ∧ zusatzbremslichtErlaubt true 1 = false ∧ zusatzbremslichtErlaubt true 0 = true := by decide
 
-/-- **Blinker:** Am Auto auch seitlich und mit Warnblinkanlage. Kleine Anhänger brauchen keine, wenn die des Autos sichtbar bleiben. -/
+/-- **Blinker:** Am Auto auch seitlich und mit Warnblinkanlage. Kleine Anhänger brauchen keine, wenn die des Autos sichtbar bleiben. Für Motorräder und Mopeds antwortet das Modell nicht. -/
 theorem blinker_warnblinkanlage :
-    blinkerRichtig true true true true true = true ∧ blinkerRichtig true true true false true = false ∧ blinkerRichtig true true true true false = false ∧ blinkerRichtig true true false true true = false ∧ blinkerRichtig false true true false true = true ∧ blinkerRichtig false false true false false = true ∧ anhaengerBlinkerPflicht true = false ∧ anhaengerBlinkerPflicht false = true := by decide
+    blinkerRichtig .klasseMN true true true true = .ja ∧ blinkerRichtig .klasseMN true true false true = .nein ∧ blinkerRichtig .klasseMN true true true false = .nein ∧ blinkerRichtig .klasseMN true false true true = .nein ∧ blinkerRichtig .andere true true false true = .ja ∧ blinkerRichtig .andere false true false false = .ja ∧ blinkerRichtig .klasseL true false false false = .offen ∧ anhaengerBlinkerPflicht true = false ∧ anhaengerBlinkerPflicht false = true := by decide
 
 end AustrianLawLean.KFG.Leuchten
