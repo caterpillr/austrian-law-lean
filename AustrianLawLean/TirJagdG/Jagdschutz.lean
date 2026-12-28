@@ -1,0 +1,302 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Jagdgesetz 2004: Jagdschutzorgane (§§ 31 bis 35 und 33a TJG 2004)
+
+Fassung: RIS, Landesrecht Tirol, Gesetzesnummer 10000088, Abruf 28. Dezember 2026. Dokumentnummern: § 31 (`LTI40052253`),
+§ 32 (`LTI40050103`), § 33 (`LTI40049076`), § 33a (`LTI40051032`), § 34 (`LTI40052254`), § 35 (`LTI40051034`).
+
+Zitate (wörtlich):
+* **§ 31 Abs 2 Satz 1:** „Für Jagdgebiete über 2000 Hektar, die wenigstens zu 1500 Hektar aus Waldungen bestehen, und für alle
+  Jagdgebiete über 3000 Hektar ist ein Berufsjäger zu bestellen.“
+* **§ 32 Abs 2 lit. a und b:** „die sich in den letzten drei Jahren einer schwerwiegenden Übertretung oder wiederholter
+  Übertretungen jagdrechtlicher Vorschriften schuldig gemacht haben,“ und „denen gegenüber in den letzten drei Jahren eine
+  Auflösung des Jagdpachtvertrages nach § 20 ausgesprochen wurde oder“
+* **§ 32 Abs 3 Satz 2:** „Wurde diese Ausbildung oder Prüfung mehr als drei Jahre vor der Bestellung absolviert bzw. abgelegt, so
+  gilt die Person nur dann als fachlich geeignet, wenn sie innerhalb dieses Zeitraums an einer Fortbildungsveranstaltung nach
+  § 33a oder einer nach § 33a Abs. 3 anerkannten Veranstaltung teilgenommen hat.“
+* **§ 33 Abs 11:** „dürfen höchstens zweimal wiederholt werden.“
+* **§ 33a Abs 2:** „ist verpflichtet, innerhalb von drei Jahren an einer Fortbildungsveranstaltung im Ausmaß von zumindest sechs
+  Stunden teilzunehmen.“
+* **§ 34 Abs 2 Satz 1:** „Eine Person darf gleichzeitig höchstens zwei Bestellungen zum Jagdschutzorgan innehaben.“
+* **§ 35 Abs 2 lit. c:** „Katzen, die in einer Entfernung von mehr als 1.000 Metern vom nächstgelegenen bewohnten Haus oder
+  wildernd angetroffen werden, zu töten,“
+* **§ 35 Abs 2 lit. c (Satz 2):** „Haushunde sowie Gebrauchshunde, wie etwa Jagd-, Such-, Blinden-, Polizei- und Hirtenhunde,
+  dürfen nicht getötet werden, wenn sie als solche erkennbar sind, in dem ihnen zukommenden Dienst verwendet werden und sich nur
+  vorübergehend der Einwirkung ihres Herrn entzogen haben.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Die §§ 31 und 34 in der gelesenen Fassung gelten seit 10. Mai 2025, § 35 und § 33a seit 20. August 2024, § 32 seit 1. Jänner
+2024, § 33 seit 1. April 2023. Die Funktionen mit einem Tag als Eingabe geben vor dem Beginn der Fassung ihres Paragraphen `none`; `verlaesslich` und
+`befugnisNachLitC` haben keinen Stichtag. Nach § 69 Abs 8 gelten
+die vor LGBl. Nr. 55/2024 bestellten Organe als nach der neuen Fassung bestellt.
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (VwGH, je Bestimmung): § 31 dreizehn Rechtssätze, § 32 acht, § 33 einer, § 33a keiner, § 34
+zehn, § 35 siebzehn.
+
+* VwGH 12. September 2025, Ra 2024/03/0089, ECLI:AT:VWGH:2025:RA2024030089.L02: Die Pflicht zum Berufsjäger gilt für das ganze
+  Jagdgebiet, auch bei Verpachtung in Teilen; Jagdaufseher genügen dafür nicht. `berufsjaegerPflicht` nimmt darum die Fläche des
+  ganzen Jagdgebiets.
+* VwGH 27. Februar 2008, 2007/03/0228, ECLI:AT:VWGH:2008:2007030228.X01: Über 3 000 Hektar ist bei nicht bloß geringer
+  Einstandsmöglichkeit der Waldanteil ohne Belang; befreit wird nur in begründeten Ausnahmefällen (Parameter `abgesehen`).
+* VwGH 16. Jänner 2018, Ro 2017/03/0017, ECLI:AT:VWGH:2018:RO2017030017.J04 und J05 (zur früheren Fassung mit Bestätigung
+  durch die Behörde): Die Aufzählung des § 32 Abs 2 ist nicht abschließend; liegt ein Regelfall vor, unterbleibt die Versagung
+  dennoch, wenn sie außer Verhältnis stünde. So rechnet `verlaesslich`: ohne Regelfall entscheidet die übrige Verlässlichkeit.
+
+## Befunde
+
+* **Berufsjäger: über 2 000 Hektar mit mindestens 1 500 Hektar Wald oder über 3 000 Hektar (`berufsjaeger_grenzen`).** Die
+  Behörde kann davon absehen.
+* **Eine alte Prüfung trägt nur mit Fortbildung innerhalb der drei Jahre (`fach_grenze`).**
+* **Eine Katze darf ab mehr als 1 000 Metern vom nächsten bewohnten Haus getötet werden, sonst nur wildernd (`katze_grenze`).**
+
+## Annahmen
+
+Die Befugnisse nach § 35 setzen voraus, dass das Organ in Ausübung seines Dienstes handelt; das ist keine Eingabe.
+
+## Nicht modelliert
+
+* § 33 Abs 10 (Teilprüfung in einem Gegenstand und deren Frist).
+* Verlässlichkeit nach § 32 Abs 1 lit. d über die gesetzlichen Regelfälle hinaus und die Eignung: Wertungen.
+* § 32 Abs 1 lit. a bis c, f und g (Staatsbürgerschaft, Alter, Jagdkarte, Nähe, Zeit) und die Bestellung nach § 34 Abs 1 und 6
+  (Frist von vier Wochen, Widerruf).
+* § 33 außer den Zulassungsvoraussetzungen und der Wiederholung (Prüfungskommission, Prüfungsgegenstände, Gebühren).
+* § 33a Abs 3 bis 5 (Anerkennung, Verlängerung der Frist, Verordnung), § 34 Abs 3, 4, 7 und 8 (Angelobung, Ausweis).
+* § 35 Abs 3 (Anhaltung und Behandlung Festgenommener) über die Freilassung hinaus.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 31 bis 35 und 33a TJG 2004 | `berufsjaeger_grenzen`, `katze_grenze`
+
+namespace AustrianLawLean.TirJagdG.Jagdschutz
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Beginn der Fassung der §§ 31 und 34. -/
+def ab2025 : Datum := ⟨2025, 5, 10⟩
+
+/-- Beginn der Fassung der §§ 33a und 35. -/
+def ab2024August : Datum := ⟨2024, 8, 20⟩
+
+/-- Beginn der Fassung des § 32. -/
+def ab2024 : Datum := ⟨2024, 1, 1⟩
+
+/-- Beginn der Fassung des § 33. -/
+def ab2023 : Datum := ⟨2023, 4, 1⟩
+
+/-- § 31 Abs 2 und 3: Ist für ein Jagdgebiet ein Berufsjäger zu bestellen? Über 3 000 Hektar immer; über 2 000 Hektar, wenn
+    wenigstens 1 500 Hektar Wald sind. Mehr Wald als Fläche ist eine unmögliche Eingabe (`none`). `abgesehen`: die Bezirksverwaltungsbehörde hat nach Abs 3 mit Feststellungsbescheid
+    abgesehen (ihr Ermessen). Die Teilverpachtung oder teilweise Selbstbewirtschaftung ändert nichts (Abs 2 letzter Satz).
+    @key 10000088/p31/abs2 -/
+def berufsjaegerPflicht (hektar wald : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2025 || decide (hektar < wald) then none
+  else some (!abgesehen && (decide (3000 < hektar) || (decide (2000 < hektar) && decide (1500 ≤ wald))))
+
+/-- Die Tatsachen nach § 32 Abs 2: Zeitpunkte der schwerwiegenden bzw. wiederholten jagdrechtlichen Übertretung und der
+    Auflösung des Pachtvertrages, und die gerichtliche Verurteilung nach lit c, die weder getilgt noch nur beschränkt
+    auskunftspflichtig ist. -/
+structure Unzuverlaessigkeit where
+  uebertretung : Option Datum
+  pachtaufloesung : Option Datum
+  verurteilungOhneTilgung : Bool
+  deriving Repr
+
+/-- § 32 Abs 2: Liegt ein Regelfall mangelnder Verlässlichkeit vor, gemessen am Tag `tag`? **Lesart:** „in den letzten drei
+    Jahren“ reicht bis zum dritten Jahrestag des Ereignisses.
+    @key 10000088/p32/abs2 -/
+def regelfallUnzuverlaessig (u : Unzuverlaessigkeit) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2024 then none
+  else
+    let juenger := fun d : Option Datum => match d with
+      | none => false
+      | some d => Datum.le tag (Datum.plusJahre d 3)
+    some (juenger u.uebertretung || juenger u.pachtaufloesung || u.verurteilungOhneTilgung)
+
+/-- § 34 Abs 1 lit a: Ein Regelfall nach § 32 Abs 2 schadet nicht, wenn die Annahme mangelnder Verlässlichkeit nach Art und Schwere
+    außer Verhältnis stünde (`ausserVerhaeltnis`, eine Wertung). Ohne Regelfall entscheidet die übrige Verlässlichkeit
+    (`sonstVerlaesslich`).
+    @key 10000088/p34/abs1/lita -/
+def verlaesslich (regelfall : Bool) (ausserVerhaeltnis sonstVerlaesslich : Wertung) : Wertung :=
+  Wertung.und (if regelfall then ausserVerhaeltnis else .ja) sonstVerlaesslich
+
+/-- § 32 Abs 3: Ist die Person fachlich geeignet? `pruefung` ist der Tag der Prüfung oder anerkannten Ausbildung, `fortbildung`
+    der Tag einer Fortbildungsveranstaltung nach § 33a. **Lesart:** „mehr als drei Jahre vor der Bestellung“ ist erst nach dem
+    dritten Jahrestag erfüllt. „innerhalb dieses Zeitraums“ lässt zwei Lesarten zu: die letzten drei Jahre vor der Bestellung
+    oder die ganze Zeit seit der Prüfung. Liegt die Fortbildung zwischen Prüfung und Bestellung, aber vor mehr als drei Jahren,
+    ist das Ergebnis deshalb offen.
+    @key 10000088/p32/abs3 -/
+def fachlichGeeignet (pruefung : Option Datum) (fortbildung : Option Datum) (bestellung : Datum) : Option Wertung :=
+  if Datum.lt bestellung ab2024 then none
+  else some (match pruefung with
+    | none => .nein
+    | some p =>
+      if Datum.lt bestellung p then .nein
+      else if Datum.le bestellung (Datum.plusJahre p 3) then .ja
+      else match fortbildung with
+        | none => .nein
+        | some f =>
+          if Datum.lt bestellung f || Datum.lt f p then .nein
+          else if Datum.le bestellung (Datum.plusJahre f 3) then .ja else .offen)
+
+/-- § 34 Abs 2: Darf die Person eine weitere Bestellung annehmen? `bisher` zählt ihre Bestellungen (ein gemeinsames Organ
+    mehrerer Jagdgebiete zählt als eine). Die Behörde kann von der Grenze absehen (`abgesehen`, Wertung der Behörde).
+    @key 10000088/p34/abs2 -/
+def weitereBestellungZulaessig (bisher : Nat) (abgesehen : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2025 then none else some (decide (bisher < 2) || abgesehen)
+
+/-- § 33a Abs 2 und 4: Ist die Fortbildungspflicht am Tag `tag` verletzt? Zumindest sechs Stunden innerhalb von drei Jahren.
+    `fristBeginn`: Tag, ab dem die drei Jahre laufen (**Lesart:** die Bestellung, danach die letzte erfüllte Frist; der Text
+    nennt den Beginn nicht). `stunden`: seither besucht. `verlaengertBis`: Ende einer Verlängerung nach Abs 4. Erst nach Ablauf
+    der Frist (Jahrestag bzw. Verlängerung) ist sie verletzt. `none` vor dem 20. August 2024.
+    @key 10000088/p33a/abs2 -/
+def fortbildungVerletzt (stunden : Nat) (fristBeginn : Datum) (verlaengertBis : Option Datum) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2024August then none
+  else
+    let abgelaufen := Datum.lt (Datum.plusJahre fristBeginn 3) tag &&
+      (match verlaengertBis with
+       | none => true
+       | some v => Datum.lt v tag)
+    some (decide (stunden < 6) && abgelaufen)
+
+/-- § 33 Abs 5: Zulassung zur Jagdaufseherprüfung: gültige Tiroler Jagdkarte, in den fünf vorausgegangenen Jagdjahren eine
+    Jagdkarte, ein Lehrgang, mindestens 250 Stunden Revierpraxis, Erste Hilfe.
+    @key 10000088/p33/abs5 -/
+def aufseherZulassung (gueltigeKarte jagdjahreImBesitz lehrgang : Bool) (praxisStunden : Nat) (ersteHilfe : Bool) (tag : Datum) :
+    Option Bool :=
+  if Datum.lt tag ab2023 then none
+  else some (gueltigeKarte && jagdjahreImBesitz && lehrgang && decide (250 ≤ praxisStunden) && ersteHilfe)
+
+/-- § 33 Abs 6: Zulassung zur Berufsjägerprüfung: 18 Jahre, gültige Jagdkarte, Berufsjägerlehre, Waldaufseher-Ausbildung,
+    Lehrgang, Erste Hilfe.
+    @key 10000088/p33/abs6 -/
+def berufsjaegerZulassung (alter : Nat) (karte lehre waldaufseherKenntnisse lehrgang ersteHilfe : Bool) (tag : Datum) :
+    Option Bool :=
+  if Datum.lt tag ab2023 then none
+  else some (decide (18 ≤ alter) && karte && lehre && waldaufseherKenntnisse && lehrgang && ersteHilfe)
+
+/-- § 33 Abs 11: Sowohl ein Prüfungsgegenstand als auch die ganze Prüfung höchstens zweimal wiederholen. `antritte` sind die
+    bisherigen Antritte (der erste ist keine Wiederholung). -/
+def wiederholungZulaessig (antritte : Nat) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2023 then none else some (decide (antritte ≤ 2))
+
+/-- Was ein Jagdschutzorgan antrifft (§ 35 Abs 2 lit c). `erkennbarerDiensthund`: als Haus- oder Gebrauchshund erkennbar, in
+    Dienst verwendet und nur vorübergehend der Einwirkung entzogen. -/
+inductive Tier where
+  | hund (wildernd ausserEinwirkung gefahrFuerWild erkennbarerDiensthund : Bool)
+  | katze (meterZumHaus : Nat) (wildernd : Bool)
+  deriving Repr
+
+/-- § 35 Abs 2 lit c: Darf das Organ das Tier töten? Hunde: wildernd, oder außer der Einwirkung und offensichtlich eine Gefahr
+    für das Wild; der erkennbare Diensthund nie. Katzen: mehr als 1 000 Meter vom nächsten bewohnten Haus oder wildernd.
+    **Lesart:** Der Schutz des Satz 2 gilt für jeden Hund, auf den seine Merkmale zutreffen, auch für einen wildernden.
+    @key 10000088/p35/abs2/litc -/
+def toetenZulaessig (t : Tier) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2024August then none
+  else some (match t with
+    | .hund wildernd ausser gefahr dienst => (wildernd || (ausser && gefahr)) && !dienst
+    | .katze m wildernd => decide (1000 < m) || wildernd)
+
+/-- § 35 Abs 2 lit b: Darf das Organ auf frischer Tat Betretene festnehmen? Einer der drei Gründe: unbekannt, ohne Ausweis und
+    nicht sofort feststellbar; Fluchtgefahr; Fortsetzung trotz Abmahnung. Ohne Betreten auf frischer Tat nie.
+    @key 10000088/p35/abs2/litb -/
+def festnahmeZulaessig (aufFrischerTat unbekanntOhneAusweisNichtFeststellbar fluchtgefahr setztFort : Bool) (tag : Datum) :
+    Option Bool :=
+  if Datum.lt tag ab2024August then none
+  else some (aufFrischerTat && (unbekanntOhneAusweisNichtFeststellbar || fluchtgefahr || setztFort))
+
+/-- § 35 Abs 1: Waffengebrauch nur gegen einen gegenwärtigen oder unmittelbar drohenden rechtswidrigen Angriff auf ein Leben
+    und nur so weit notwendig.
+    @key 10000088/p35/abs1 -/
+def waffengebrauchZulaessig (angriffAufLeben rechtswidrig gegenwaertigOderDrohend notwendig : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag ab2024August then none else some (angriffAufLeben && rechtswidrig && gegenwaertigOderDrohend && notwendig)
+
+/-- § 35 Abs 5: Wer darf außer den Organen wildernde Hunde und Katzen töten? Die Jagdausübungsberechtigten und mit ihrer
+    schriftlichen Zustimmung Jagdgäste mit einer für das ganze Jagdjahr gültigen Jagderlaubnis.
+    @key 10000088/p35/abs5 -/
+def befugnisNachLitC (jagdausuebungsberechtigt jagdgast schriftlicheZustimmung ganzjahresErlaubnis : Bool) : Bool :=
+  jagdausuebungsberechtigt || (jagdgast && schriftlicheZustimmung && ganzjahresErlaubnis)
+
+/-! ## Sätze -/
+
+/-- 2 000 Hektar mit viel Wald genügen nicht, 2 001 mit 1 500 Hektar Wald schon, 1 499 Hektar Wald nicht; über 3 000 ohne
+    Wald genügt. -/
+theorem berufsjaeger_grenzen :
+    berufsjaegerPflicht 2000 2000 false ⟨2026, 1, 1⟩ = some false ∧
+    berufsjaegerPflicht 2001 1500 false ⟨2026, 1, 1⟩ = some true ∧
+    berufsjaegerPflicht 2001 1499 false ⟨2026, 1, 1⟩ = some false ∧
+    berufsjaegerPflicht 3000 0 false ⟨2026, 1, 1⟩ = some false ∧
+    berufsjaegerPflicht 3001 0 false ⟨2026, 1, 1⟩ = some true ∧
+    berufsjaegerPflicht 3001 0 true ⟨2026, 1, 1⟩ = some false ∧
+    berufsjaegerPflicht 3001 0 false ⟨2025, 5, 9⟩ = none ∧
+    berufsjaegerPflicht 2001 5000 false ⟨2026, 1, 1⟩ = none := by decide +kernel
+
+/-- Am dritten Jahrestag zählt die Übertretung noch, am Tag danach nicht; eine Verurteilung zählt ohne Fristende. -/
+theorem unzuverlaessig_grenze :
+    regelfallUnzuverlaessig ⟨some ⟨2023, 6, 1⟩, none, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+    regelfallUnzuverlaessig ⟨some ⟨2023, 6, 1⟩, none, false⟩ ⟨2026, 6, 2⟩ = some false ∧
+    regelfallUnzuverlaessig ⟨none, some ⟨2023, 6, 1⟩, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+    regelfallUnzuverlaessig ⟨none, none, true⟩ ⟨2036, 6, 1⟩ = some true := by decide +kernel
+
+/-- Die Verhältnismäßigkeit kann den Regelfall aufheben, ersetzt aber die übrige Verlässlichkeit nicht. -/
+theorem verlaesslich_faelle :
+    verlaesslich true .ja .ja = .ja ∧ verlaesslich true .offen .ja = .offen ∧ verlaesslich true .nein .ja = .nein ∧
+    verlaesslich true .ja .nein = .nein ∧ verlaesslich false .nein .ja = .ja := by decide
+
+/-- Bis zum dritten Jahrestag genügt die Prüfung allein; danach braucht es eine Fortbildung. Eine ältere als drei Jahre
+    lässt die Frage offen. -/
+theorem fach_grenze :
+    fachlichGeeignet (some ⟨2022, 3, 1⟩) none ⟨2025, 3, 1⟩ = some .ja ∧
+    fachlichGeeignet (some ⟨2022, 3, 1⟩) none ⟨2025, 3, 2⟩ = some .nein ∧
+    fachlichGeeignet (some ⟨2015, 1, 1⟩) (some ⟨2023, 6, 1⟩) ⟨2026, 6, 1⟩ = some .ja ∧
+    fachlichGeeignet (some ⟨2015, 1, 1⟩) (some ⟨2023, 6, 1⟩) ⟨2026, 6, 2⟩ = some .offen ∧
+    fachlichGeeignet (some ⟨2015, 1, 1⟩) (some ⟨2014, 6, 1⟩) ⟨2026, 6, 1⟩ = some .nein ∧
+    fachlichGeeignet none (some ⟨2025, 1, 1⟩) ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+
+/-- Mehr als 1 000 Meter, nicht schon 1 000; wildernd auch beim Haus. -/
+theorem katze_grenze :
+    toetenZulaessig (.katze 1000 false) ⟨2026, 1, 1⟩ = some false ∧ toetenZulaessig (.katze 1001 false) ⟨2026, 1, 1⟩ = some true ∧
+    toetenZulaessig (.katze 10 true) ⟨2026, 1, 1⟩ = some true := by decide +kernel
+
+/-- Der erkennbare Diensthund darf nie getötet werden. -/
+theorem diensthund_nie (w a g : Bool) (tag : Datum) (h : Datum.lt tag ab2024August = false) :
+    toetenZulaessig (.hund w a g true) tag = some false := by
+  simp [toetenZulaessig, h]
+
+/-- Ein Hund, der nur außer der Einwirkung ist, ohne Gefahr für das Wild, darf nicht getötet werden. -/
+theorem hund_ohne_gefahr :
+    toetenZulaessig (.hund false true false false) ⟨2026, 1, 1⟩ = some false ∧
+    toetenZulaessig (.hund false true true false) ⟨2026, 1, 1⟩ = some true ∧
+    toetenZulaessig (.hund true false false false) ⟨2026, 1, 1⟩ = some true := by decide +kernel
+
+example : weitereBestellungZulaessig 1 false ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : weitereBestellungZulaessig 2 false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : weitereBestellungZulaessig 2 true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none ⟨2025, 9, 1⟩ = some false ∧
+    fortbildungVerletzt 5 ⟨2022, 9, 1⟩ none ⟨2025, 9, 2⟩ = some true ∧
+    fortbildungVerletzt 6 ⟨2022, 9, 1⟩ none ⟨2026, 1, 1⟩ = some false ∧
+    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 6, 30⟩ = some false ∧
+    fortbildungVerletzt 0 ⟨2022, 9, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 7, 1⟩ = some true := by decide +kernel
+example : aufseherZulassung true true true 250 true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : aufseherZulassung true true true 249 true ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : berufsjaegerZulassung 18 true true true true true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : berufsjaegerZulassung 17 true true true true true ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : wiederholungZulaessig 2 ⟨2026, 1, 1⟩ = some true ∧ wiederholungZulaessig 3 ⟨2026, 1, 1⟩ = some false := by
+  decide +kernel
+example : festnahmeZulaessig false true true true ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : festnahmeZulaessig true false false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : festnahmeZulaessig true false true false ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : waffengebrauchZulaessig true true true true ⟨2026, 1, 1⟩ = some true := by decide +kernel
+example : waffengebrauchZulaessig false true true true ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : befugnisNachLitC false true true false = false ∧ befugnisNachLitC false true true true = true ∧
+    befugnisNachLitC true false false false = true := by decide
+
+end AustrianLawLean.TirJagdG.Jagdschutz
