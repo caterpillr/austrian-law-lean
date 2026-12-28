@@ -56,7 +56,8 @@ Rechtssatz in diesem Modul.
 
 * @nicht-modelliert 10000183/p34/abs1: Zusammensetzung der Kommission, Vorsitz beim Amt; die Zahl der Prüfenden rechnet Abs 3.
 * @nicht-modelliert 10000183/p34/abs2: Bestellung für fünf Jahre durch die Landesregierung.
-* @nicht-modelliert 10000183/p34/abs4/satz3-4: Ersatzmitglieder.
+* @nicht-modelliert 10000183/p34/abs4/lita: Vorsitz durch einen Bediensteten des Amtes (Eingabe `vorsitzender`).
+* @nicht-modelliert 10000183/p34/abs4/s1/satz1-2: Ersatzmitglieder.
 * @nicht-modelliert 10000183/p34/abs6: Kanzleiarbeiten.
 * @nicht-modelliert 10000183/p34/abs5/satz5: Bestellung eines Nachfolgers für die restliche Dauer.
 
@@ -151,7 +152,8 @@ def kommissionRichtig (vorsitzender : Bool) (p : Pruefung) (weitere : List Pruef
     auf Vorschlag des Verbandes.
 
     @key 10000183/p34/abs4/satz1-2
-    @key 10000183/p34/abs4/satz5 -/
+    @key 10000183/p34/abs4/litb
+    @key 10000183/p34/abs4/s1/satz3 -/
 def unternehmerkommissionRichtig (vorsitzender : Bool) (weitere : List Pruefer) : Bool :=
   vorsitzender && weitere.length == 3 && weitere.any (·.inhaberVorgeschlagen)
 
