@@ -17,8 +17,8 @@ open AustrianLawLean.Grundlagen
 open HG.Pruefungen in
 /-- **Frage:** Ich habe die letzte Prüfung meines Studiums an der Pädagogischen Hochschule schon viermal nicht
     bestanden. Darf ich noch einmal antreten? **Antwort:** Ja. Nach dem vierten negativen Antritt an der letzten
-    Prüfung steht im Studienjahr 2022/23 und später ein weiterer zu (§ 43a Abs 2 HG), auch wenn ich die Satzung
-    nicht kenne. Nach der früheren Fassung gab es diesen Zusatz nicht. -/
+    Prüfung steht seit dem Studienjahr 2022/23 ein weiterer zu (§ 43a Abs 2 HG), unabhängig von der Satzung der
+    Hochschule. Nach der früheren Fassung gab es diesen Zusatz nicht. -/
 theorem frage_letzte_pruefung :
     weitererAntritt ⟨4, none, true⟩ = .ja ∧ weitererAntritt ⟨4, none, false⟩ = .offen ∧
     weitererAntrittAlt ⟨4, some 0, true⟩ = .nein := by decide
@@ -26,8 +26,8 @@ theorem frage_letzte_pruefung :
 open HG.Pruefungen in
 /-- **Frage:** Ich habe an der Pädagogischen Hochschule am Montag, 11. Jänner 2027 das negative Ergebnis erfahren und halte die Durchführung der
     Prüfung für mangelhaft. Bis wann kann ich die Aufhebung beantragen? **Antwort:** Bis Montag, 8. Februar 2027
-    (§ 44 Abs 1 HG). Ob der Mangel schwer genug ist, ist damit nicht gesagt. Wer die Frist ohne eigenes Verschulden
-    versäumt, kann unter Umständen Wiedereinsetzung beantragen; das prüft das Modell nicht. -/
+    (§ 44 Abs 1 HG). Aufgehoben wird die Prüfung nur, wenn der Mangel schwer ist. Haben Sie die Frist ohne eigenes
+    Verschulden versäumt, kommt eine Wiedereinsetzung in Betracht. -/
 theorem frage_aufhebung_frist :
     antragsfristEnde44 ⟨2027, 1, 11⟩ = ⟨2027, 2, 8⟩ ∧
     antrag44Rechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by
@@ -58,12 +58,10 @@ theorem frage_neuntes_semester_ph :
 
 open HG.Beitrag in
 /-- **Frage:** Ich war vom 1. März bis 1. Mai 2027 schwer krank. Wird mir an der Pädagogischen Hochschule der Studienbeitrag für dieses Semester
-    erlassen? **Antwort:** Ja, wenn die Krankheit und die Hinderung nachgewiesen sind, ich unter § 69 Abs 1 falle und
-    den Antrag rechtzeitig stelle: Es sind mehr als zwei Monate (§ 71 Abs 1 Z 6 HG). Den Antrag auf Erlass stellt man
-    vor Semesterbeginn (für das Sommersemester 2027 bis 28. Februar 2027, hier also zu spät); weil der Grund erst
-    später eintrat, beantragen Sie die Rückerstattung des bezahlten Beitrags bis 30. September 2027 (§ 4 Abs 5 und 7
-    Studienbeitragsverordnung). Bis 30. April wären es genau zwei Monate und damit nicht genug nach Z 6 (offen, weil
-    die Liste der Gründe nicht abschließend ist). -/
+    erlassen? **Antwort:** Ja, wenn Sie die Krankheit nachweisen und sie Sie mehr als zwei Monate am Studium gehindert
+    hat (§ 71 Abs 1 Z 6 HG). Für den Antrag auf Erlass ist es zu spät, er war bis 28. Februar 2027 zu stellen. Beantragen
+    Sie daher bis 30. September 2027 die Rückerstattung (§ 4 Abs 5 und 7 Studienbeitragsverordnung). Bei genau zwei
+    Monaten, also bis 30. April, ist es offen. -/
 theorem frage_krankheit :
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, some ⟨⟨2027, 3, 1⟩, ⟨2027, 5, 1⟩, .ja, .ja⟩, none, false⟩ = .ja ∧
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, some ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 30⟩, .ja, .ja⟩, none, false⟩ =
