@@ -199,11 +199,17 @@ theorem zahnarzt_nur_weiterverordnung :
     anordnungGenuegt ⟨2026, 12, 28⟩ .orthoptik false (some ⟨.zahnarzt, false⟩) = some .nein ∧
     weiterverordnen ⟨2026, 12, 28⟩ (some ⟨.zahnarzt, false⟩) .ja = some .ja := by decide +kernel
 
-/-- Die Lesart am Beispiel: Dieselbe Anordnung genügt in der Ergotherapie vom Arzt, vom Zahnarzt nicht. Die Gegenlesart, die die
-zahnärztliche Anordnung als ärztliche zählt, gäbe auch dort `ja`. -/
+/-- Die Gegenlesart: ‚Ärztliche Anordnung‘ umfasst auch die zahnärztliche, die zahnärztliche wird also wie die ärztliche geprüft. -/
+def anordnungGenuegtGegenlesart (stichtag : Datum) (b : Beruf) (praevention : Bool) (a : Option Anordnung) : Option Wertung :=
+  anordnungGenuegt stichtag b praevention (a.map fun x => if x.von = .zahnarzt then { x with von := .arzt } else x)
+
+/-- Die beiden Lesarten trennen sich bei der zahnärztlichen Anordnung in der Ergotherapie: Das Modell verneint, die Gegenlesart
+bejaht. -/
 theorem zahnarzt_lesarten :
-    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .nein ∧
-    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.arzt, false⟩) = some .ja := by decide +kernel
+    anordnungGenuegt ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) ≠
+      anordnungGenuegtGegenlesart ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) ∧
+    anordnungGenuegtGegenlesart ⟨2026, 12, 28⟩ .ergotherapie false (some ⟨.zahnarzt, false⟩) = some .ja ∧
+    anordnungGenuegtGegenlesart ⟨2026, 12, 28⟩ .ergotherapie false none = some .nein := by decide +kernel
 
 example : weiterverordnen ⟨2025, 8, 31⟩ (some ⟨.arzt, false⟩) .ja = some .nein ∧
     weiterverordnen ⟨2025, 9, 1⟩ (some ⟨.arzt, false⟩) .ja = some .ja ∧

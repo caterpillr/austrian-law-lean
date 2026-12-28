@@ -25,27 +25,27 @@ theorem frage_eingezaeunte_wiese :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .betreten
       { Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some ja := by decide
 
-/-- **Frage:** Darf man in Vorarlberg zum Fischen auch mit dem Auto über das fremde Feld zum Wasser fahren?
+/-- **Frage:** Dürfen Sie in Vorarlberg zum Fischen auch mit dem Auto über das fremde Feld zum Wasser fahren?
 **Antwort:** Nein, nicht nach dem Fischereigesetz: Es gibt Fischfangberechtigten nur das Betreten, das Befahren nur dem Bewirtschafter
-des Reviers (§ 23 Abs 1 und 2). Ein anderes Recht, etwa die Zustimmung des Eigentümers, ist nicht geprüft. -/
+des Reviers (§ 23 Abs 1 und 2). Mit Zustimmung des Eigentümers kann anderes gelten. -/
 theorem frage_mit_dem_auto :
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .fischfangberechtigte .befahren Erlaubnis.musterLage = none ∧
     Erlaubnis.inanspruchnahme ⟨2026, 6, 1⟩ .bewirtschafter .befahren Erlaubnis.musterLage = some ja := by decide
 
-/-- **Frage:** Sie haben in Vorarlberg eine Jahreserlaubnis ohne Lichtbild. Reicht sie allein beim Kontrollieren?
+/-- **Frage:** Sie haben in Vorarlberg eine Jahreserlaubnis ohne Lichtbild und ohne Begleitvermerk. Reicht sie allein beim Kontrollieren?
 **Antwort:** Nein. Dazu kommen ein amtlicher Lichtbildausweis und der Fischerausweis (§ 12 Abs 5). -/
 theorem frage_nur_die_erlaubnis :
-    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .lichtbildausweis false false 365 = some ja ∧
-    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false 365 = some ja ∧
-    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false 7 = some nein := by decide
+    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .lichtbildausweis false false false 365 = some ja ∧
+    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false false 365 = some ja ∧
+    Erlaubnis.mussMitfuehren ⟨2026, 6, 1⟩ .fischerausweis false false false 7 = some nein := by decide
 
-/-- **Frage:** Darf in Vorarlberg die Regenbogenforelle in einen Bach eingesetzt werden, in dem die Bachforelle ihren natürlichen Lebensraum
-hat, wenn der Bewirtschafter eine Bewilligung hat?
+/-- **Frage:** Sie bewirtschaften in Vorarlberg ein Fischereirevier und haben eine Bewilligung. Dürfen Sie Regenbogenforellen in einen
+Bach einsetzen, in dem die Bachforelle ihren natürlichen Lebensraum hat?
 **Antwort:** Nein. § 16 Abs 3 verbietet das ohne Ausnahme. -/
 theorem frage_regenbogenforelle : Bewirtschaftung.darfAussetzen ⟨2026, 6, 1⟩ Bewirtschaftung.mitBewilligung = some nein := by decide
 
-/-- **Frage:** Der Bewirtschafter lässt in einem Vorarlberger Gewässer gar nicht fischen. Bewirtschaftet er es trotzdem nachhaltig?
-**Antwort:** Ja, soweit keine besonderen Verhältnisse Maßnahmen erfordern (§ 17 Abs 1); erfordern sie welche, nein, solange auch der
+/-- **Frage:** Sie lassen in Ihrem Vorarlberger Gewässer gar nicht fischen. Bewirtschaften Sie es trotzdem nachhaltig?
+**Antwort:** Ja, soweit keine besonderen Verhältnisse Maßnahmen erfordern (§ 17 Abs 1). Erfordern sie welche, nein, solange auch der
 Bestand nicht passt. -/
 theorem frage_gar_nicht_fischen :
     Bewirtschaftung.nachhaltig nein ja nein = ja ∧ Bewirtschaftung.nachhaltig nein ja ja = nein := by decide
@@ -63,18 +63,20 @@ theorem frage_aufseher_durchsuchung :
 Abs 3 nachgewiesen haben (§ 32b Abs 2). -/
 theorem frage_alter_ausweis : Erlaubnis.altausweisGiltAlsNachweis ⟨2018, 4, 1⟩ true false false = some true := by decide
 
-/-- **Frage:** Eine Vorarlberger Behörde lässt eine geschützte Fischart mit Bescheid fangen und stellt den Bescheid am 1. Juni 2026 ins
-Internet. Die Art ist nach der FFH-Richtlinie geschützt. Kann eine anerkannte Umweltorganisation noch am 13. Juli Beschwerde erheben?
+/-- **Frage:** Eine Vorarlberger Behörde lässt mit Bescheid eine nach der FFH-Richtlinie geschützte Fischart fangen und stellt den
+Bescheid am 1. Juni 2026 ins Internet. Sie vertreten eine anerkannte Umweltorganisation: Können Sie noch am 13. Juli Beschwerde
+erheben?
 **Antwort:** Ja. Der Bescheid gilt zwei Wochen nach Beginn der Veröffentlichung als zugestellt, von da läuft die vierwöchige Frist bis
-13. Juli (§ 29b Abs 2, § 7 Abs 4 VwGVG). -/
+13. Juli (§ 29b Abs 2, § 7 Abs 4 VwGVG). Rügen können Sie nur die Verletzung unionsrechtlich bedingter Umweltschutzvorschriften
+(§ 29b Abs 1). -/
 theorem frage_beschwerde_umweltorganisation :
     Verfahren.beschwerdeberechtigt ⟨2026, 6, 1⟩ true (.ausnahme15 true) = some true ∧
     Verfahren.beschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 6, 1⟩ =
       some (AustrianLawLean.Grundlagen.Datum.toTag ⟨2026, 7, 13⟩) := by decide +kernel
 
-/-- **Frage:** Der Verpächter will ein Vorarlberger Fischereirevier neu abgrenzen lassen, der Pachtvertrag läuft bis 31. März 2030 und der
-Pächter stimmt nicht zu. Kann die Änderung schon 2027 wirken?
-**Antwort:** Nein. Sie darf erst nach Ende des Pachtverhältnisses wirksam werden (§ 7 Abs 4); ab 1. April 2030 steht § 7 Abs 4 nicht
+/-- **Frage:** Sie verpachten in Vorarlberg ein Fischereirevier bis 31. März 2030 und wollen es neu abgrenzen lassen, der Pächter stimmt
+nicht zu. Kann die Änderung schon 2027 wirken?
+**Antwort:** Nein. Sie darf erst nach Ende des Pachtverhältnisses wirksam werden (§ 7 Abs 4). Ab 1. April 2030 steht § 7 Abs 4 nicht
 mehr entgegen. -/
 theorem frage_revieraenderung_bei_pacht :
     Bewirtschaftung.aenderungWirksamAm ⟨2027, 1, 1⟩ [⟨2030, 3, 31⟩] = some nein ∧

@@ -207,8 +207,9 @@ structure Besatz where
   bewilligungNoetig : Bool
   bewilligt : Bool
 
-/-- § 16 Abs 2 Satz 2: Darf die Bewilligung nach der Verordnung erteilt werden? Nur, wenn Lebensräume und einheimische Arten im
-Gewässer nicht gefährdet werden (`ungefaehrdet`) und die Ziele des § 2 gewahrt bleiben. `none` vor dem 4. September 2019 (die
+/-- § 16 Abs 2 Satz 2: Steht diese Bestimmung der Bewilligung nach der Verordnung entgegen? Sie darf nur erteilt werden, wenn
+Lebensräume und einheimische Arten im Gewässer nicht gefährdet werden (`ungefaehrdet`) und die Ziele des § 2 gewahrt bleiben. `ja`
+heißt nur, dass Satz 2 nicht entgegensteht. `none` vor dem 4. September 2019 (die
 Vorfassung nennt die Bedingungen nicht). In `Besatz` ist `bewilligt` die erteilte Bewilligung.
 
 @key 20000571/p16/abs2 -/

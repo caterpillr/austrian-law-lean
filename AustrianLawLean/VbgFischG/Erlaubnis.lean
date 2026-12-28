@@ -162,30 +162,35 @@ inductive Dokument where
   | erlaubnis | lichtbildausweis | fischerausweis
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 5 Satz 1 und 2: Was ist mitzuführen oder abrufbar zu halten? Immer die Erlaubnis; ohne Lichtbild darauf zusätzlich ein
-amtlicher Lichtbildausweis; bei einer Erlaubnis für mehr als zwei Wochen der Fischerausweis.
+/-- § 12 Abs 5 Satz 1 und 2: Was ist mitzuführen oder abrufbar zu halten? Mit Erlaubnis immer die Erlaubnis; ohne Lichtbild darauf
+zusätzlich ein amtlicher Lichtbildausweis; bei einer Erlaubnis für mehr als zwei Wochen der Fischerausweis.
+
+`istBewirtschafter`: Der Bewirtschafter, der den Fischfang selbst ausübt, braucht keine Erlaubnis (Abs 1); zu seinen Dokumenten
+sagt Abs 5 nichts (`none`).
 
 `mitVermerk`: die Erlaubnis trägt den Begleitvermerk nach Abs 2 Satz 2. Diese Personen können den Fischerausweis nicht vorweisen;
 ob Satz 2 sie dennoch verpflichtet, ist eine Frage des Wortlauts, die das Modell offen lässt (`offen` für den Ausweis).
 
 @key 20000571/p12/abs5/satz1
 @key 20000571/p12/abs5/satz2 -/
-def mussMitfuehren (stichtag : Datum) (d : Dokument) (lichtbildAufErlaubnis mitVermerk : Bool) (dauerTage : Nat) :
-    Option Wertung :=
-  if Datum.lt stichtag standErlaubnis then none else
+def mussMitfuehren (stichtag : Datum) (d : Dokument) (istBewirtschafter lichtbildAufErlaubnis mitVermerk : Bool)
+    (dauerTage : Nat) : Option Wertung :=
+  if Datum.lt stichtag standErlaubnis || istBewirtschafter then none else
     some <| match d with
     | .erlaubnis => ja
     | .lichtbildausweis => ofBool (!lichtbildAufErlaubnis)
     | .fischerausweis => if 14 < dauerTage then (if mitVermerk then offen else ja) else nein
 
-example : mussMitfuehren ⟨2026, 3, 1⟩ .erlaubnis true false 1 = some ja ∧
-    mussMitfuehren ⟨2026, 3, 1⟩ .lichtbildausweis true false 1 = some nein ∧
-    mussMitfuehren ⟨2026, 3, 1⟩ .lichtbildausweis false false 1 = some ja ∧
-    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false false 14 = some nein ∧
-    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false false 15 = some ja ∧
-    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false true 15 = some offen ∧
-    mussMitfuehren ⟨2026, 1, 1⟩ .erlaubnis true false 1 = some ja ∧
-    mussMitfuehren ⟨2025, 12, 31⟩ .erlaubnis true false 1 = none := by decide
+example : mussMitfuehren ⟨2026, 3, 1⟩ .erlaubnis false true false 1 = some ja ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .lichtbildausweis false true false 1 = some nein ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .lichtbildausweis false false false 1 = some ja ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false false false 14 = some nein ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false false false 15 = some ja ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis false false true 15 = some offen ∧
+    mussMitfuehren ⟨2026, 1, 1⟩ .erlaubnis false true false 1 = some ja ∧
+    mussMitfuehren ⟨2025, 12, 31⟩ .erlaubnis false true false 1 = none ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .erlaubnis true false false 365 = none ∧
+    mussMitfuehren ⟨2026, 3, 1⟩ .fischerausweis true false false 365 = none := by decide
 
 /-- § 12 Abs 5 Satz 4: Ein mitzuführendes Dokument (`mitzufuehren`, siehe `mussMitfuehren`) ist dem Fischereiaufseher auf Verlangen
 vorzuweisen.

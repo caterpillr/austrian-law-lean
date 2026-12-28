@@ -12,6 +12,10 @@ Zitate (am 28. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 26 Abs 1 Z 2 MTD-Gesetz 2024:** „die eigenverantwortliche Durchführung lebensrettender Sofortmaßnahmen, solange und soweit eine Ärztin / ein Arzt nicht zur Verfügung steht; die unverzügliche Verständigung einer Ärztin / eines Arztes ist zu veranlassen.“
 * **§ 26 Abs 2 MTD-Gesetz 2024:** „Lebensrettende Sofortmaßnahmen gemäß Abs. 1 Z 2 umfassen insbesondere“, „Herzdruckmassagen und Beatmung,“ „Durchführung der Defibrillation mit halbautomatischen Geräten oder Geräten im halbautomatischen Modus sowie“ „Verabreichung von Sauerstoff.“
 * **§ 32 Abs 3 MTD-Gesetz 2024:** „Angehörige der MTD-Berufe müssen die Grenzen ihres eigenverantwortlichen Handelns erkennen.“
+  „Sie sind im Rahmen der Berufsausübung verpflichtet, ärztliche Hilfe beizuziehen, insbesondere wenn“ „es der Gesundheitszustand der
+  Patientin / des Patienten erfordert bzw. gefahrdrohende Zustände für die Patientin / den Patienten auftreten, die eine ärztliche
+  Diagnose und Behandlung erforderlich machen, und“ „Risikofaktoren erkennbar werden oder Komplikationen auftreten, die eine ärztliche
+  Abklärung erforderlich machen.“
 * **§ 33 Abs 2 MTD-Gesetz 2024:** „haben im Rahmen der Sekundärprävention die behandelnde Ärztin / den behandelnden Arzt über relevante Änderungen des Zustandsbilds der Patientin/ des Patienten zu informieren oder die Patientin / den Patienten an die behandelnde Ärztin / den behandelnden Arzt weiterzuverweisen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
@@ -35,8 +39,9 @@ Notfallregeln wurde kein Rechtssatz gefunden.
 
 ## Annahmen
 
-* *Lesart* zu § 32 Abs 3: Die beiden Ziffern sind mit ‚und‘ aufgezählt. Ob jede für sich die Pflicht auslöst, führt das Modell als
-  Eingabe (Voreinstellung `.offen`); treffen beide zu, ist die Pflicht gegeben, weil ‚insbesondere‘ die Fälle nur beispielhaft nennt.
+* *Lesart* zu § 32 Abs 3: ‚Insbesondere wenn‘ leitet Beispiele ein, das ‚und‘ reiht die beiden Fälle aneinander. Jede Ziffer löst die
+  Pflicht für sich aus. Gegenlesart: Nur beide Ziffern zusammen bilden das Beispiel; dann wäre eine Ziffer allein offen. Trifft keine
+  Ziffer zu, ist die Pflicht wegen ‚insbesondere‘ nicht ausgeschlossen (`.offen`).
 * Die Liste der Sofortmaßnahmen ist mit ‚insbesondere‘ nicht abschließend; Ungenanntes ist `.offen`.
 
 ## Nicht modelliert
@@ -129,21 +134,20 @@ example : genannteSofortmassnahme .herzdruckmassage = true ∧ genannteSofortmas
 
 /-- § 32 Abs 3: Muss ärztliche Hilfe beigezogen werden? `gefahr`: der Gesundheitszustand erfordert es oder es treten gefahrdrohende
 Zustände auf, die eine ärztliche Diagnose und Behandlung erforderlich machen (Z 1); `risiko`: Risikofaktoren werden erkennbar oder
-Komplikationen treten auf, die eine ärztliche Abklärung erforderlich machen (Z 2). `jedeGenuegt`: Lesart, dass jede Ziffer für sich
-die Pflicht auslöst. `none` vor dem 1. September 2024.
+Komplikationen treten auf, die eine ärztliche Abklärung erforderlich machen (Z 2). Jede Ziffer genügt (*Lesart*, die Ziffern sind
+Beispiele nach ‚insbesondere‘; nach der Gegenlesart, die beide verlangt, wäre eine allein offen). Ohne beide bleibt es `.offen`.
+`none` vor dem 1. September 2024.
 @key 20012653/p32/abs3 -/
-def arztBeizuziehen (stichtag : Datum) (gefahr risiko : Bool) (jedeGenuegt : Wertung := .offen) : Option Wertung :=
-  abStichtag inkrafttreten stichtag
-    (if gefahr && risiko then .ja else if gefahr || risiko then Wertung.oder jedeGenuegt .offen else .offen)
+def arztBeizuziehen (stichtag : Datum) (gefahr risiko : Bool) : Option Wertung :=
+  abStichtag inkrafttreten stichtag (if gefahr || risiko then .ja else .offen)
 
-/-- Ausgewiesen: Treffen beide Ziffern zu, ist die Pflicht gegeben; trifft keine zu, sagt der Absatz nichts. -/
-theorem beide_ziffern_ja_keine_offen (w : Wertung) :
-    arztBeizuziehen ⟨2026, 12, 28⟩ true true w = some .ja ∧ arztBeizuziehen ⟨2026, 12, 28⟩ false false w = some .offen := by
-  cases w <;> decide +kernel
+/-- Jede Ziffer für sich löst die Pflicht aus; trifft keine zu, ist sie nicht ausgeschlossen. -/
+theorem eine_ziffer_genuegt :
+    arztBeizuziehen ⟨2026, 12, 28⟩ true false = some .ja ∧ arztBeizuziehen ⟨2026, 12, 28⟩ false true = some .ja ∧
+    arztBeizuziehen ⟨2026, 12, 28⟩ false false = some .offen := by decide +kernel
 
-example : arztBeizuziehen ⟨2026, 12, 28⟩ true false .ja = some .ja ∧ arztBeizuziehen ⟨2026, 12, 28⟩ false true = some .offen ∧
-    arztBeizuziehen ⟨2026, 12, 28⟩ false true .nein = some .offen ∧ arztBeizuziehen ⟨2024, 8, 31⟩ true true = none := by
-  decide +kernel
+example : arztBeizuziehen ⟨2026, 12, 28⟩ true true = some .ja ∧ arztBeizuziehen ⟨2024, 8, 31⟩ true true = none ∧
+    arztBeizuziehen ⟨2024, 9, 1⟩ true false = some .ja := by decide +kernel
 
 /-! ## § 33 Abs 2: Sekundärprävention -/
 

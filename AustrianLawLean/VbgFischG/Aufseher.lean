@@ -64,11 +64,11 @@ def standBestellung : Datum := ⟨2019, 9, 4⟩
 /-! ## Bewilligung und Widerruf (§ 21 Abs 1 und 2, § 20 Abs 2) -/
 
 /-- § 21 Abs 1 Satz 1: Die Bestellung ist nur mit Bewilligung der Behörde rechtswirksam. `bestellt`: der Bewirtschafter hat die Person
-bestellt. -/
+bestellt. `true` heißt nur, dass Satz 1 nicht entgegensteht. -/
 def bestellungWirksam (bestellt bewilligt : Bool) : Bool := bestellt && bewilligt
 
-/-- § 21 Abs 1 Satz 2 mit § 20 Abs 3: Die Bewilligung darf nur erteilt werden, wenn die Person die Voraussetzungen erfüllt. `ja` heißt:
-sie darf erteilt werden. `none` vor dem 1. Jänner 2022 (wie `Aufsicht.bestellbar`).
+/-- § 21 Abs 1 Satz 2 mit § 20 Abs 3: Die Bewilligung darf nur erteilt werden, wenn die Person die Voraussetzungen erfüllt. `ja` heißt
+nur, dass diese Bestimmung nicht entgegensteht. `none` vor dem 1. Jänner 2022 (wie `Aufsicht.bestellbar`).
 
 @key 20000571/p21/abs1 -/
 def bewilligungZulaessig (stichtag : Datum) (b : Aufsicht.Bewerber) : Option Wertung := Aufsicht.bestellbar stichtag b

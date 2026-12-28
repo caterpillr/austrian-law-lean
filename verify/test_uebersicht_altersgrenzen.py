@@ -118,6 +118,7 @@ SOLL = [
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
+    ("jugendfischerausweisVbg", "§ 14 Vorarlberger Fischereigesetz", "LVB40045594", "VbgFischG/Fischkarte", "69b3deaf0f"),
     ("schilehrerSalzburg", "§ 17 + § 18 + § 18a + § 18b Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437 LSB40015438", "SbgSSchG/Ausbildung SbgSSchG/Snowboard", "a3f2f9db4f"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
     ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
@@ -237,7 +238,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "017f6c421e01bbf8"
+REST = "c9396295f7d921e9"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

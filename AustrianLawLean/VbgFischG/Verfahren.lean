@@ -51,8 +51,6 @@ abgefragt).
   auf eine FFH-Art an, sondern auf die Verordnung (EU) Nr. 1143/2014.
 * **Sechs Wochen (`beschwerde_sechs_wochen_nach_beginn`):** Zum Beispiel: Bei Veröffentlichung ab 1. Juni 2026 läuft die Beschwerde
   der Umweltorganisation bis 13. Juli.
-* **Mangel der Anhörung schadet der Verordnung nicht (§ 29a Abs 4, `verordnungsmangel_unerheblich`):** Das gilt für unterlassene
-  Übermittlung, Anhörung und Veröffentlichung, nicht für andere Fehler.
 
 ## Nicht modelliert
 
@@ -186,15 +184,16 @@ example : veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = ja ∧
     veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 29⟩ = offen ∧
     veroeffentlichungLangGenug ⟨2026, 3, 2⟩ ⟨2026, 3, 28⟩ = nein := by decide +kernel
 
-/-- § 29a Abs 4: Ist die Verordnung trotz eines Mangels wirksam? `sonstWirksam`: ihre Wirksamkeit aus allen anderen Gründen; ob
-Übermittlung, Anhörung oder Veröffentlichung unterblieben sind (`verfahrensmangel`), ändert daran nichts. `none` vor dem 1. Juli 2022
+/-- § 29a Abs 4, ausgewiesen als Wiedergabe der Rechtsfolge: Ist die Verordnung trotz eines Mangels wirksam? `sonstWirksam`: ihre
+Wirksamkeit aus allen anderen Gründen, das Ergebnis ist genau dieser Wert. Ob Übermittlung, Anhörung oder Veröffentlichung
+unterblieben sind (`verfahrensmangel`), ändert daran nichts; der Satz dazu folgt aus der Definition. `none` vor dem 1. Juli 2022
 (Vorfassung nicht gelesen). `stichtag`: Tag der Kundmachung.
 
 @key 20000571/p29a/abs4 -/
 def verordnungWirksam (stichtag : Datum) (sonstWirksam : Wertung) (verfahrensmangel : Bool) : Option Wertung :=
   if Datum.lt stichtag standPortal then none else some (if verfahrensmangel then sonstWirksam else sonstWirksam)
 
-/-- Der Mangel ist für die Wirksamkeit unerheblich. -/
+/-- Ausgewiesen: Der Mangel ist für die Wirksamkeit unerheblich (folgt aus der Definition). -/
 theorem verordnungsmangel_unerheblich (tag : Datum) (w : Wertung) :
     verordnungWirksam tag w true = verordnungWirksam tag w false := by
   simp [verordnungWirksam]
