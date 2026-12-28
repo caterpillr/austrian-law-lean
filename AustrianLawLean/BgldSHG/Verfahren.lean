@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). Nach § 48 Abs 7 (`BgldSHG.Ansprueche.rueckerstattung`) gilt für Kostenersatz,
-Rückerstattung und Einstellung zu Leistungen davor weiter das alte Recht. `entscheidungRechtzeitig` antwortet für einen Tag davor mit
+Rückerstattung und Einstellung zu Leistungen davor weiter das alte Recht. `hoechstfristGewahrt` antwortet für einen Tag davor mit
 `none`; die Ruhensfunktionen rechnen mit Tagen und kennen kein Gesetzesdatum.
 
 ## Befunde
@@ -44,6 +44,8 @@ Rückerstattung und Einstellung zu Leistungen davor weiter das alte Recht. `ents
 * § 21 Abs 2: Die 90 Tage zählen vom ersten Tag des Ruhens.
 * § 48 Abs 3 und 7: Abs 3 nennt Zuerkennung, Weitergewährung, Erhöhung und Kürzung; Einstellung, Kostenersatz und Rückerstattung zu
   früher gewährten Leistungen führt Abs 7 dem alten Recht zu.
+* § 39 Abs 1 Z 2 nennt die stationäre Pflege nicht ausdrücklich; sie fällt hier nur als Förderung im Weg ‚vertraglicher Kostenersätze‘
+  an die Landesregierung (`zustaendig`).
 * § 42 Abs 2: Die drei Monate laufen ab Vollständigkeit; ein Ende an einem freien Tag rückt (§ 33 AVG, § 37 verweist auf das AVG) oder
   nicht (Höchstfrist der Behörde), das Modell rechnet beides (`offen` dazwischen).
 * § 43 Abs 2: Die vier Wochen laufen ab der Zustellung des Bescheides (§ 7 Abs 4 VwGVG, nicht modelliert); ein freies Ende rückt
@@ -165,9 +167,10 @@ def fruehesterTag (l : Leistung) (antragOderEinleitung : Datum) : Option Datum :
   | _ => some antragOderEinleitung
 
 /-- § 42 Abs 2: Entscheidung über Leistungen mit Rechtsanspruch spätestens drei Monate ab Vollständigkeit der Unterlagen. `ja` bis zum
-    rechnerischen Tag, `nein` nach dem verschobenen, dazwischen `offen`; `none` ohne Rechtsanspruch oder vor dem 1. Oktober 2024.
+    rechnerischen Tag, `nein` nach dem verschobenen, dazwischen `offen`. Geprüft wird nur die Höchstfrist: Entschieden werden muss
+    schon ‚ohne unnötigen Aufschub‘, das sagt `ja` nicht; `none` ohne Rechtsanspruch oder vor dem 1. Oktober 2024.
     @key 20001460/p42/abs2 -/
-def entscheidungRechtzeitig (l : Leistung) (vollstaendig bescheid : Datum) : Option Wertung :=
+def hoechstfristGewahrt (l : Leistung) (vollstaendig bescheid : Datum) : Option Wertung :=
   if gilt vollstaendig && Anspruch.rechtsanspruch l then
     some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vollstaendig 3) bescheid)
   else none
@@ -215,7 +218,8 @@ def bescheidVerlangenRechtzeitig (ab verlangt : Datum) : Wertung :=
 
 /-! ## § 43: Beschwerde -/
 
-/-- § 43 Abs 2: Die Beschwerde ist binnen vier Wochen ab der Zustellung rechtzeitig. Vor der Zustellung sagt der Text nichts (`offen`).
+/-- § 43 Abs 2: Die Beschwerde ist binnen vier Wochen ab der Zustellung rechtzeitig. Vor der Zustellung sagt der Text nichts (`offen`). Für Beschwerden zu Kostenersatz, Rückerstattung oder
+    Einstellung von vor dem 1. Oktober 2024 gewährten Leistungen gilt nach § 48 Abs 7 altes Recht; das prüft die Funktion nicht.
     @key 20001460/p43/abs2
     @nicht-modelliert 20001460/p43/abs1: Beschwerderecht und Unwirksamkeit eines Verzichts, ohne Rechenregel
     @nicht-modelliert 20001460/p43/abs3: Landesverwaltungsgericht und Revision -/
@@ -224,7 +228,7 @@ def beschwerdeRechtzeitig (zustellung eingebracht : Datum) : Wertung :=
   else Wertung.ofBool (Datum.le eingebracht (fristendeAvg33 (Datum.plusTage zustellung 28)))
 
 /-- § 43 Abs 2 Satz 2: Beschwerden gegen Bescheide über die **Zuerkennung** von Leistungen haben keine aufschiebende Wirkung; das Gericht
-    kann den Ausschluss aufheben. Für andere Bescheide (Einstellung, Kürzung, Rückerstattung) sagt die Stelle nichts (`none`).
+    kann den Ausschluss aufheben. Für andere Bescheide (Einstellung, Kürzung, Rückerstattung) sagt die Stelle nichts (`none`). Altfälle nach § 48 Abs 7 sind nicht erfasst.
     @key 20001460/p43/abs2 -/
 def aufschiebendeWirkung (zuerkennungsbescheid gerichtHebtAuf : Bool) : Option Bool :=
   if zuerkennungsbescheid then some gerichtHebtAuf else none
@@ -262,12 +266,13 @@ inductive Vergleich where
   deriving DecidableEq, Repr
 
 /-- § 48 Abs 5 und 6: Ab wann wirkt die Neubemessung? Minderung oder Einstellung erst ab 1. Juli 2025, eine höhere Leistung rückwirkend
-    ab dem Inkrafttreten; bei gleicher Höhe ändert sich nichts (hier: ab Inkrafttreten).
+    ab dem Inkrafttreten; für gleiche Höhe ordnet der Text keinen Tag an (`none`).
     @key 20001460/p48/abs5
     @key 20001460/p48/abs6 -/
-def neubemessungWirksamAb : Vergleich → Datum
-  | .niedriger => ⟨2025, 7, 1⟩
-  | _ => ⟨2024, 10, 1⟩
+def neubemessungWirksamAb : Vergleich → Option Datum
+  | .niedriger => some ⟨2025, 7, 1⟩
+  | .hoeher => some ⟨2024, 10, 1⟩
+  | .gleich => none
 
 /-! ## Beispiele -/
 
@@ -295,11 +300,11 @@ example : zustaendig .betreuungsfoerderung false = .landesregierung ∧ zustaend
     fruehesterTag .lebensunterhalt ⟨2026, 3, 1⟩ = some ⟨2026, 3, 1⟩ ∧ fruehesterTag .unterbringung ⟨2026, 3, 1⟩ = none := by decide
 
 -- Vollständig am 2. Februar 2026: drei Monate bis Samstag, 2. Mai 2026 (verschoben: Montag, 4. Mai).
-example : entscheidungRechtzeitig .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
-    entscheidungRechtzeitig .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
-    entscheidungRechtzeitig .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ = some .nein ∧
-    entscheidungRechtzeitig .lebensunterhalt ⟨2026, 2, 2⟩ ⟨2026, 3, 1⟩ = none ∧
-    entscheidungRechtzeitig .bestattung ⟨2024, 9, 30⟩ ⟨2024, 10, 1⟩ = none := by decide +kernel
+example : hoechstfristGewahrt .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
+    hoechstfristGewahrt .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
+    hoechstfristGewahrt .bestattung ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ = some .nein ∧
+    hoechstfristGewahrt .lebensunterhalt ⟨2026, 2, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    hoechstfristGewahrt .bestattung ⟨2024, 9, 30⟩ ⟨2024, 10, 1⟩ = none := by decide +kernel
 
 example : vorschussAnrechnungCent 30000 100000 = 70000 ∧ neubemessungsFolge true false = .neuBemessen ∧
     neubemessungsFolge false true = .einstellen ∧ neubemessungsFolge false false = .keine := by decide
@@ -326,8 +331,8 @@ example : aufschiebendeWirkung true false = some false ∧ aufschiebendeWirkung 
     neuesRechtAufOffenesVerfahren .kostenersatzRueckerstattungEinstellung false true true = some false ∧
     neuesRechtAufOffenesVerfahren .kostenersatzRueckerstattungEinstellung false true false = none := by decide
 
-example : neubemessungsFristEnde = ⟨2025, 4, 1⟩ ∧ neubemessungWirksamAb .niedriger = ⟨2025, 7, 1⟩ ∧
-    neubemessungWirksamAb .hoeher = ⟨2024, 10, 1⟩ := by decide
+example : neubemessungsFristEnde = ⟨2025, 4, 1⟩ ∧ neubemessungWirksamAb .niedriger = some ⟨2025, 7, 1⟩ ∧
+    neubemessungWirksamAb .hoeher = some ⟨2024, 10, 1⟩ ∧ neubemessungWirksamAb .gleich = none := by decide
 
 /-! ## Sätze -/
 
@@ -338,7 +343,7 @@ theorem strafhaft_ruht_nie_mit_anspruch (p : Person) (tag : Datum) (tage : Nat) 
   exact Anspruch.sechs_monate_ohne_anspruch p tag (by simp at h; omega) hg
 
 /-- **§ 48 Abs 5:** Genau die Minderung wirkt erst ab dem 1. Juli 2025 oder später. -/
-theorem minderung_nie_vor_juli (v : Vergleich) : v = .niedriger ↔ Datum.le ⟨2025, 7, 1⟩ (neubemessungWirksamAb v) = true := by
+theorem minderung_nie_vor_juli (v : Vergleich) : v = .niedriger ↔ (neubemessungWirksamAb v).any (Datum.le ⟨2025, 7, 1⟩) = true := by
   cases v <;> decide
 
 /-- **§ 21 Abs 1 Z 1:** Am Aufnahmetag und davor ruht nie etwas. -/
@@ -352,7 +357,7 @@ theorem vor_dem_zweiten_tag_kein_ruhen (a e t : Datum) (k : Bool) (h : t.toTag �
 
 example : persoenlichBerechtigt { musterPerson with strafhaftMonate := 7 } ⟨2026, 1, 1⟩ = some .nein :=
   strafhaft_ruht_nie_mit_anspruch _ _ 0 (by decide) (by decide)
-example : Vergleich.niedriger = .niedriger ↔ Datum.le ⟨2025, 7, 1⟩ (neubemessungWirksamAb .niedriger) = true :=
+example : Vergleich.niedriger = .niedriger ↔ (neubemessungWirksamAb .niedriger).any (Datum.le ⟨2025, 7, 1⟩) = true :=
   minderung_nie_vor_juli .niedriger
 example : ruhtStationaer ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ true = .nein :=
   vor_dem_zweiten_tag_kein_ruhen _ _ _ _ (Nat.le_refl _) (by decide)

@@ -35,7 +35,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). `persoenlichBerechtigt`, `bekleidungsbeihilfeHoechstCent`,
-`bestattungUebernahmeCent` und `darlehenZulaessig` antworten für einen Tag davor mit `none` (dafür galt das Bgld. SHG 2000, nicht modelliert).
+`bestattungUebernahmeCent` und `darlehensSchrankenGewahrt` antworten für einen Tag davor mit `none` (dafür galt das Bgld. SHG 2000, nicht modelliert).
 Die übrigen Funktionen kennen kein Datum. § 10 Abs 3 (Schonvermögen) wurde durch LGBl. Nr. 108/2025 angefügt und gilt seit
 30. Dezember 2025 (§ 51 Abs 4: der Kundmachung am 29. Dezember 2025 folgender Tag); `ueberSchonvermoegenCent` antwortet davor mit `none`
 (die Vorfassung `LBG40026452` enthält keine Regel über Ersparnisse). § 48 Abs 3: Auf beim Inkrafttreten nicht rechtskräftig abgeschlossene Verfahren über
@@ -45,8 +45,8 @@ Leistungen des 3. Hauptstücks ist dieses Gesetz anzuwenden (`BgldSHG.Verfahren`
 
 * **Sechs Monate sind zu viel für den Anspruch, aber nicht für das Ruhen (`sechs_monate_ohne_anspruch`):** § 6 Abs 6 Z 4 schließt
   schon bei *mindestens* sechs Monaten aus, § 21 Abs 1 Z 2 lässt erst bei *mehr als* sechs Monaten ruhen
-  (`BgldSHG.Verfahren.strafhaft_ruht_nie_mit_anspruch`). Jeder Fall des Ruhens wegen Strafhaft ist deshalb schon ohne Anspruch; neu
-  regelt § 21 Abs 1 Z 2 nur die vorbeugende Maßnahme mit Freiheitsentziehung.
+  (`BgldSHG.Verfahren.strafhaft_ruht_nie_mit_anspruch`). Jeder Fall des Ruhens wegen Strafhaft ist deshalb schon ohne Anspruch.
+  Dazu steht in Spannung, dass § 21 Abs 2 während des Ruhens zweckgebundene Leistungen wie die Miete bis zu 90 Tage weiterlaufen lässt.
 * **Kostenbeitrag nie über den Kosten (`kostenbeitrag_hoechstens_kosten`).**
 
 ## Lesarten
@@ -229,13 +229,14 @@ inductive Drittanspruch where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 6 Satz 1, 3 und 4: Ist die Verfolgung eines Anspruchs gegen Dritte zu verlangen? Nicht bei offensichtlicher
+/-- § 7 Abs 6 Satz 1, 3 und 4: Ist die Verfolgung eines Anspruchs gegen Dritte zu verlangen? Nur, wenn bei seiner Erfüllung die
+    Leistung nicht oder nicht im erhaltenen Ausmaß erforderlich wäre (`wuerdeMindern`). Nicht bei offensichtlicher
     Unmöglichkeit oder Unzumutbarkeit. Ab vollendetem 25. Lebensjahr bei Unterhalt nur, wenn die fehlende Selbsterhaltungsfähigkeit
     festgestellt ist (Satz 4); für titulierte oder Ehegattenansprüche über 25 ist offen, welcher Satz vorgeht.
     @key 20001460/p7/abs6 -/
 def verfolgungVerlangt (a : Drittanspruch) (vollendet25 : Bool) (selbsterhaltungsFehltFestgestellt : Bool)
-    (unmoeglichOderUnzumutbar : Wertung) : Wertung :=
-  let zumutbar := Wertung.nicht unmoeglichOderUnzumutbar
+    (wuerdeMindern unmoeglichOderUnzumutbar : Wertung) : Wertung :=
+  let zumutbar := Wertung.und wuerdeMindern (Wertung.nicht unmoeglichOderUnzumutbar)
   match a with
   | .anderer => zumutbar
   | .sonstigerUnterhalt =>
@@ -244,10 +245,11 @@ def verfolgungVerlangt (a : Drittanspruch) (vollendet25 : Bool) (selbsterhaltung
       if vollendet25 && !selbsterhaltungsFehltFestgestellt then Wertung.und .offen zumutbar else zumutbar
 
 /-- § 7 Abs 6 Satz 2: Solange alle gebotenen Handlungen zur Durchsetzung unternommen werden, dürfen die zur unmittelbaren
-    Bedarfsdeckung erforderlichen Leistungen weder verwehrt noch gekürzt werden. `ja`: Kürzen ist verboten.
+    Bedarfsdeckung erforderlichen Leistungen weder verwehrt noch gekürzt werden. `ja`: Kürzen ist verboten. Sonst `offen`: Der Satz sagt
+    nicht, wann gekürzt werden darf.
     @key 20001460/p7/abs6 -/
 def kuerzungVerboten (alleGebotenenHandlungen bedarfsdeckungErforderlich : Wertung) : Wertung :=
-  Wertung.und alleGebotenenHandlungen bedarfsdeckungErforderlich
+  if Wertung.und alleGebotenenHandlungen bedarfsdeckungErforderlich = .ja then .ja else .offen
 
 /-! ## § 9: Rechtsanspruch auf Hilfe zum Lebensbedarf; § 14: auf Hilfe in Einrichtungen -/
 
@@ -269,7 +271,8 @@ def rechtsanspruch : Leistung → Bool
 
 /-- § 10 Abs 2: Höchstbetrag der Bekleidungsbeihilfe in Cent: nur bei stationärer Unterbringung nach § 15 Abs 1, nur im Juni und
     Dezember, nur wenn das Einkommen nach § 7 die Kleidung nicht sicherstellt, höchstens 30 % des Netto-Ausgleichszulagenrichtsatzes
-    für Alleinstehende. Null: kein Anspruch auf mehr; `none` vor dem 1. Oktober 2024.
+    für Alleinstehende. Die Beihilfe *kann* gewährt werden, zusätzlich zur Hilfe zum Lebensunterhalt, deren Bezug angenommen ist. Null:
+    keine Beihilfe nach diesem Absatz; `none` vor dem 1. Oktober 2024.
     @key 20001460/p10/abs2
     @nicht-modelliert 20001460/p10/abs1: Verweis auf §§ 5 und 13 Bgld. SUG -/
 def bekleidungsbeihilfeHoechstCent (stichtag : Datum) (stationaerNach15 : Bool) (einkommenSichert : Wertung)
@@ -313,7 +316,8 @@ def bestattungUebernahmeCent (stichtag : Datum) (einfacheKostenCent vermoegenCen
   if gilt stichtag then some (einfacheKostenCent - vermoegenCent - verpflichteteCent - vonAndererSeiteCent) else none
 
 /-- § 12 Abs 2: Die Überführung gehört zu den Bestattungskosten, wenn sie innerhalb des Landes oder aus grenznahen Gebieten erfolgt
-    und in familiären oder gleichgelagerten Interessen begründet ist.
+    und in familiären oder gleichgelagerten Interessen begründet ist. Dass Vermögen und Verpflichtete vorgehen (Abs 1, sinngemäß),
+    prüft `bestattungUebernahmeCent`, wenn die Kosten dort mitgerechnet werden.
     @key 20001460/p12/abs2 -/
 def ueberfuehrungErsatzfaehig (imLand grenznah : Bool) (familiaeresInteresse : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (imLand || grenznah)) familiaeresInteresse
@@ -330,7 +334,7 @@ def ueberfuehrungErsatzfaehig (imLand grenznah : Bool) (familiaeresInteresse : W
     @nicht-modelliert 20001460/p13/abs3: Hilfe unabhängig von der Hilfe zum Lebensunterhalt, ohne Rechenregel
     @nicht-modelliert 20001460/p13/abs4: Form der Leistung
     @nicht-modelliert 20001460/p13/abs7: Verzicht und Stundung nach Ermessen („kann“) -/
-def darlehenZulaessig (stichtag : Datum) (rueckersatzVerpflichtung : Bool) (rueckzahlungZumutbar : Wertung) : Option Wertung :=
+def darlehensSchrankenGewahrt (stichtag : Datum) (rueckersatzVerpflichtung : Bool) (rueckzahlungZumutbar : Wertung) : Option Wertung :=
   if gilt stichtag then some (Wertung.und (Wertung.ofBool rueckersatzVerpflichtung) rueckzahlungZumutbar) else none
 
 /-! ## Beispiele -/
@@ -388,13 +392,14 @@ example : kostenbeitragCent 90000 70000 = 70000 ∧ kostenbeitragCent 50000 7000
     pflegegeldBeitragCent .pflegeMobil 100000 5 4 = some 100000 ∧ pflegegeldBeitragCent .lebensunterhalt 100000 1 1 = none ∧
     einkommenCent 150000 30000 = 120000 ∧ pflegegeldBeitragCent .unterbringung 100000 1 0 = none := by decide
 
-example : verfolgungVerlangt .anderer true false .nein = .ja ∧ verfolgungVerlangt .anderer false false .ja = .nein ∧
-    verfolgungVerlangt .sonstigerUnterhalt true false .nein = .nein ∧ verfolgungVerlangt .sonstigerUnterhalt true true .nein = .ja ∧
-    verfolgungVerlangt .sonstigerUnterhalt false false .nein = .ja ∧
-    verfolgungVerlangt .partnerOderTitulierterUnterhalt true false .nein = .offen ∧
-    verfolgungVerlangt .partnerOderTitulierterUnterhalt true false .ja = .nein ∧
-    verfolgungVerlangt .partnerOderTitulierterUnterhalt false false .nein = .ja ∧
-    kuerzungVerboten .ja .ja = .ja ∧ kuerzungVerboten .nein .ja = .nein := by decide
+example : verfolgungVerlangt .anderer true false .ja .nein = .ja ∧ verfolgungVerlangt .anderer false false .ja .ja = .nein ∧
+    verfolgungVerlangt .anderer false false .nein .nein = .nein ∧
+    verfolgungVerlangt .sonstigerUnterhalt true false .ja .nein = .nein ∧ verfolgungVerlangt .sonstigerUnterhalt true true .ja .nein = .ja ∧
+    verfolgungVerlangt .sonstigerUnterhalt false false .ja .nein = .ja ∧
+    verfolgungVerlangt .partnerOderTitulierterUnterhalt true false .ja .nein = .offen ∧
+    verfolgungVerlangt .partnerOderTitulierterUnterhalt true false .ja .ja = .nein ∧
+    verfolgungVerlangt .partnerOderTitulierterUnterhalt false false .ja .nein = .ja ∧
+    kuerzungVerboten .ja .ja = .ja ∧ kuerzungVerboten .nein .ja = .offen ∧ kuerzungVerboten .ja .nein = .offen := by decide
 
 example : rechtsanspruch .bestattung = true ∧ rechtsanspruch .unterbringung = true ∧ rechtsanspruch .lebensunterhalt = false ∧
     rechtsanspruch .pflegeMobil = false ∧ rechtsanspruch .kurzzeitpflege = false := by decide
@@ -420,8 +425,8 @@ example : bestattungUebernahmeCent ⟨2026, 1, 1⟩ 400000 100000 50000 0 = some
     ueberfuehrungErsatzfaehig true false .ja = .ja ∧ ueberfuehrungErsatzfaehig false true .ja = .ja ∧
     ueberfuehrungErsatzfaehig false false .ja = .nein ∧ ueberfuehrungErsatzfaehig true false .offen = .offen := by decide
 
-example : darlehenZulaessig ⟨2026, 1, 1⟩ true .ja = some .ja ∧ darlehenZulaessig ⟨2026, 1, 1⟩ false .ja = some .nein ∧
-    darlehenZulaessig ⟨2026, 1, 1⟩ true .nein = some .nein ∧ darlehenZulaessig ⟨2024, 9, 30⟩ true .ja = none := by decide
+example : darlehensSchrankenGewahrt ⟨2026, 1, 1⟩ true .ja = some .ja ∧ darlehensSchrankenGewahrt ⟨2026, 1, 1⟩ false .ja = some .nein ∧
+    darlehensSchrankenGewahrt ⟨2026, 1, 1⟩ true .nein = some .nein ∧ darlehensSchrankenGewahrt ⟨2024, 9, 30⟩ true .ja = none := by decide
 
 /-! ## Sätze -/
 

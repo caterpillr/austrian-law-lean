@@ -46,8 +46,9 @@ Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). `unterbringungZulaessig` und
   ‚bezieht keine Pension‘ gelesen; der Nebensatz ändert das Ergebnis im Modell nicht.
 * § 17 Abs 5: Die Förderung für 20 bzw. 30 Wochenstunden wird anteilig aus den Lohnkosten bei 40 Stunden gerechnet; der Cent wird
   abgerundet.
-* § 15 Abs 2: Auf die Ausschöpfung der mobilen und teilstationären Dienste ist nur ‚Bedacht zu nehmen‘; fehlt sie, ist das Ergebnis
-  `offen`, nicht `nein`. Die Notwendigkeit ist vor einer Langzeitpflege Voraussetzung.
+* § 15 Abs 2: Auf die Ausschöpfung der mobilen und teilstationären Dienste und auf die tatsächliche Notwendigkeit ist nur ‚Bedacht zu
+  nehmen‘; fehlt eines davon, ist das Ergebnis `offen`, nicht `nein`.
+* § 17 Abs 4 Z 6: Bei abweichendem Bedarf und bei Stufe 3 mit diplomierter Kraft gibt `pruefTakt` keinen Takt an.
 * § 19 Abs 2: Ob ‚bei diesen‘ nur die Familien meint, ist offen.
 * § 17 Abs 7 Z 4: ‚mehr als ein durchgehender einmonatiger Spitalsaufenthalt‘ heißt länger als ein Monat.
 
@@ -87,29 +88,29 @@ def notwendigkeitAngenommen (stufe : Option Nat) : Bool :=
     @key 20001460/p15/abs3 -/
 def gutachtenFuerNotwendigkeit (stufe : Option Nat) : Bool := !notwendigkeitAngenommen stufe
 
-/-- § 15 Abs 2 Langzeitpflege: Auf die Ausschöpfung mobiler und teilstationärer Dienste ist Bedacht zu nehmen: Sie spricht dafür, ihr
-    Fehlen schließt nicht zwingend aus (`offen`). -/
+/-- § 15 Abs 2 Langzeitpflege: Auf die Ausschöpfung mobiler und teilstationärer Dienste und auf die tatsächliche Notwendigkeit ist
+    Bedacht zu nehmen: Ihr Vorliegen spricht dafür, ihr Fehlen schließt nicht zwingend aus (`offen`). -/
 def bedacht : Wertung → Wertung
   | .ja => .ja
   | _ => .offen
 
 /-- § 15 Abs 1 und 2: Die stationäre Unterbringung verlangt Zustimmung, eine geeignete Einrichtung und Unfähigkeit zu selbstständigem
-    Leben oder besonderen Pflegebedarf. Vor einer Unterbringung in der Langzeitpflege kommt die Notwendigkeit dazu und der Bedacht auf
-    die Ausschöpfung der Dienste (`bedacht`). `none` vor dem 1. Oktober 2024.
+    Leben oder besonderen Pflegebedarf. Vor einer Unterbringung in der Langzeitpflege kommt der Bedacht auf die Notwendigkeit und auf die
+    Ausschöpfung der Dienste dazu (`bedacht`). `none` vor dem 1. Oktober 2024.
     @key 20001460/p15/abs1
     @key 20001460/p15/abs2 -/
 def unterbringungZulaessig (stichtag : Datum) (zustimmung einrichtungGeeignet : Bool) (unselbststaendigOderPflege : Wertung)
     (langzeitpflege : Bool) (notwendig diensteAusgeschoepft : Wertung) : Option Wertung :=
   if gilt stichtag then
     some (Wertung.und (Wertung.und (Wertung.ofBool (zustimmung && einrichtungGeeignet)) unselbststaendigOderPflege)
-      (if langzeitpflege then Wertung.und notwendig (bedacht diensteAusgeschoepft) else .ja))
+      (if langzeitpflege then Wertung.und (bedacht notwendig) (bedacht diensteAusgeschoepft) else .ja))
   else none
 
 /-- § 15 Abs 4: Nach welcher Pflegegeldstufe werden die Kosten getragen? Nach der festgestellten Stufe. Ist sofortige Hilfe nötig und
     noch kein Bescheid wirksam oder ein Erhöhungsverfahren offen, *können* sie vorläufig auf Basis der Stufe 4 getragen werden (mindestens
     die festgestellte Stufe). Sonst `none` (der Text ordnet nichts an).
     @key 20001460/p15/abs4 -/
-def kostenStufe (bescheidStufe : Option Nat) (erhoehungsverfahrenOffen sofortNoetig : Bool) : Option Nat :=
+def kostenStufeMoeglich (bescheidStufe : Option Nat) (erhoehungsverfahrenOffen sofortNoetig : Bool) : Option Nat :=
   match bescheidStufe with
   | some s => some (if erhoehungsverfahrenOffen && sofortNoetig then max s 4 else s)
   | none => if sofortNoetig then some 4 else none
@@ -159,6 +160,8 @@ structure Antrag17 where
   beruecksichtigungswuerdig : Wertung := .offen
   /-- Abs 3: keine andere Betreuungskraft kann namhaft gemacht werden. -/
   keineAndereKraft : Bool
+  /-- Abs 8 Satz 2: Die namhaft gemachte Kraft besorgt selbst die 24-Stunden-Betreuung und dafür wird schon aus Landesmitteln gefördert. -/
+  kraftBesorgt24MitLandesfoerderung : Bool
 
 /-- § 17 Abs 4 Z 2: Zwei Jahre ununterbrochener Hauptwohnsitz vor der Antragstellung; die Unterbrechung für Pflege in einem anderen
     Land schadet bis insgesamt sechs Monate nicht (`monate` volle Monate und `tage` darüber).
@@ -167,7 +170,8 @@ def wohnsitzZweiJahre (seit antrag : Datum) (monate tage : Nat) : Bool :=
   Datum.le (Datum.plusJahre seit 2) antrag && (decide (monate < 6) || (monate == 6 && tage == 0))
 
 /-- § 17 Abs 1, 3 und 4: Liegen die Voraussetzungen der Förderung vor? Sie wird nach Maßgabe des Landesbudgets gewährt (‚kann‘): `ja`
-    heißt, die Voraussetzungen sind erfüllt, nicht, dass ein Anspruch besteht. § 6 gilt nicht (Abs 6). `none` vor dem 1. Oktober 2024.
+    heißt, die Voraussetzungen sind erfüllt, nicht, dass ein Anspruch besteht. Die Beendigungsgründe des Abs 7 (etwa Heim oder
+    24-Stunden-Betreuung) prüft `foerderungEndet`, nicht diese Funktion. § 6 gilt nicht (Abs 6). `none` vor dem 1. Oktober 2024.
     @key 20001460/p17/abs1
     @key 20001460/p17/abs3
     @key 20001460/p17/abs4
@@ -179,7 +183,8 @@ def foerderungsvoraussetzungen (a : Antrag17) : Option Wertung :=
     let fest := decide (3 ≤ a.stufe) && a.pflegebedarfStaatsbuergerOderGleichgestellt &&
       wohnsitzZweiJahre a.hauptwohnsitzSeit a.antragstag a.unterbrechungMonate a.unterbrechungTage && a.vertragPflegeservice && a.berufszugang &&
       a.deutschA2 && a.vollGeschaeftsfaehig && !a.beziehtPension && a.dienstverhaeltnisVerpflichtung &&
-      a.betreuungUndUeberpruefungVerpflichtung && a.traegtSelbstbehalt && a.qualitaetspruefung && a.mitteilungen
+      a.betreuungUndUeberpruefungVerpflichtung && a.traegtSelbstbehalt && a.qualitaetspruefung && a.mitteilungen &&
+      (!a.kraftBesorgt24MitLandesfoerderung || a.keineAndereKraft)
     let vertreter := if a.istErwachsenenvertreter then
         Wertung.oder a.beruecksichtigungswuerdig (Wertung.ofBool a.keineAndereKraft) else .ja
     some (Wertung.und (Wertung.ofBool fest) (Wertung.und a.eignung vertreter))
@@ -189,6 +194,13 @@ def foerderungsvoraussetzungen (a : Antrag17) : Option Wertung :=
     @key 20001460/p17/abs4/z4/litd -/
 def ausbildungsFristende (dienstantritt : Datum) (schonAusgebildet : Bool) : Option Ende :=
   if schonAusgebildet then none else some (endeAvgOderArt5 (Datum.plusJahre dienstantritt 1))
+
+/-- § 17 Abs 4 Z 4 lit d: Ist die Ausbildung rechtzeitig abgeschlossen? Innerhalb des Jahres ja; danach nur, wenn die Frist aus
+    besonders berücksichtigungswürdigen Gründen bis dahin erstreckt wurde (`erstreckt`). Dass ein freies Fristende rückt, ist eine
+    **Lesart**: Die Förderung ist privatrechtlich (§ 14 Abs 3), für sie gilt das AVG nicht schon nach § 37.
+    @key 20001460/p17/abs4/z4/litd -/
+def ausbildungRechtzeitig (dienstantritt abschluss : Datum) (erstreckt : Wertung) : Wertung :=
+  Wertung.oder ((endeAvgOderArt5 (Datum.plusJahre dienstantritt 1)).rechtzeitig abschluss.toTag) erstreckt
 
 /-- § 17 Abs 4 Z 5 lit a: Der Beitrag aus dem Pflegegeld in Prozent; `none` unter Stufe 3 oder über 7.
     @key 20001460/p17/abs4/z5 -/
@@ -219,13 +231,14 @@ inductive Takt where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 4 Z 6: Stufe 3 einmal monatlich, 4 und 5 zweimal monatlich, 6 und 7 wöchentlich; hat die Betreuungskraft die
-    Berufsberechtigung der Gesundheits- und Krankenpflege, in den Stufen 4 bis 7 einmal monatlich. Bei abweichendem Bedarf ordnet der
+    Berufsberechtigung der Gesundheits- und Krankenpflege, in den Stufen 4 bis 7 einmal monatlich. Für Stufe 3 mit solcher Kraft
+    ist offen, ob es beim monatlichen Takt bleibt (`none`). Bei abweichendem Bedarf ordnet der
     Text keinen Takt an (`none`), ebenso außerhalb 3 bis 7.
     @key 20001460/p17/abs4/z6 -/
 def pruefTakt (stufe : Nat) (diplomierteKraft abweichenderBedarf : Bool) : Option Takt :=
   if abweichenderBedarf then none else
   match stufe with
-  | 3 => some .monatlich
+  | 3 => if diplomierteKraft then none else some .monatlich
   | 4 | 5 => some (if diplomierteKraft then .monatlich else .zweimalMonatlich)
   | 6 | 7 => some (if diplomierteKraft then .monatlich else .woechentlich)
   | _ => none
@@ -248,17 +261,18 @@ inductive Endereignis where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 7 und 8: Endet die Förderung mit Beendigung des Dienstverhältnisses? Ja bei jedem Ereignis. Bei der 24-Stunden-
-    Betreuung im berücksichtigungswürdigen Einzelfall (macht die Betreuungskraft diese selbst und wird dafür schon gefördert, nur wenn
-    keine andere Kraft namhaft gemacht werden kann) *kann* trotzdem gefördert werden: `offen`.
+    Betreuung *kann* im berücksichtigungswürdigen Einzelfall trotzdem gefördert werden (`offen`). Besorgt die namhaft gemachte Kraft die
+    24-Stunden-Betreuung selbst **und** wird dafür schon aus Landesmitteln gefördert, gilt das nur, wenn keine andere Kraft namhaft gemacht
+    werden kann.
     @key 20001460/p17/abs7
     @key 20001460/p17/abs8
     @nicht-modelliert 20001460/p17/abs9: Richtlinien
     @nicht-modelliert 20001460/p17/abs10: Abdeckung der Aufwendungen der GmbH
     @nicht-modelliert 20001460/p17/abs12: Ausbildungskosten nach Ermessen („kann“) -/
-def foerderungEndet (e : Endereignis) (einzelfall : Wertung) (kraftBesorgtSelbst24 keineAndereKraft : Bool) : Wertung :=
+def foerderungEndet (e : Endereignis) (einzelfall : Wertung) (kraftBesorgtSelbst24 dafuerLandesfoerderung keineAndereKraft : Bool) : Wertung :=
   match e with
   | .vierundzwanzigStunden =>
-      Wertung.oder (Wertung.nicht (Wertung.und einzelfall (Wertung.ofBool (!kraftBesorgtSelbst24 || keineAndereKraft)))) .offen
+      Wertung.oder (Wertung.nicht (Wertung.und einzelfall (Wertung.ofBool (!(kraftBesorgtSelbst24 && dafuerLandesfoerderung) || keineAndereKraft)))) .offen
   | _ => .ja
 
 /-- § 17 Abs 7 Z 4: Spitalsaufenthalt länger als ein Monat (Aufnahme bis Entlassung). -/
@@ -304,7 +318,7 @@ def musterAntrag : Antrag17 :=
     antragstag := ⟨2026, 3, 1⟩, vertragPflegeservice := true, berufszugang := true, deutschA2 := true,
     vollGeschaeftsfaehig := true, beziehtPension := false, eignung := .ja, dienstverhaeltnisVerpflichtung := true,
     betreuungUndUeberpruefungVerpflichtung := true, traegtSelbstbehalt := true, qualitaetspruefung := true, mitteilungen := true,
-    istErwachsenenvertreter := false, keineAndereKraft := false }
+    istErwachsenenvertreter := false, keineAndereKraft := false, kraftBesorgt24MitLandesfoerderung := false }
 
 example : foerderungsvoraussetzungen musterAntrag = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with stufe := 2 } = some .nein ∧
@@ -317,6 +331,8 @@ example : foerderungsvoraussetzungen musterAntrag = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with eignung := .offen } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true } = some .offen ∧
     foerderungsvoraussetzungen { musterAntrag with istErwachsenenvertreter := true, keineAndereKraft := true } = some .ja ∧
+    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true } = some .nein ∧
+    foerderungsvoraussetzungen { musterAntrag with kraftBesorgt24MitLandesfoerderung := true, keineAndereKraft := true } = some .ja ∧
     foerderungsvoraussetzungen { musterAntrag with antragstag := ⟨2024, 9, 30⟩ } = none := by decide +kernel
 
 example : notwendigkeitAngenommen (some 4) = true ∧ notwendigkeitAngenommen (some 3) = false ∧
@@ -326,13 +342,13 @@ example : unterbringungZulaessig ⟨2026, 1, 1⟩ true true .ja true .ja .ja = s
     unterbringungZulaessig ⟨2026, 1, 1⟩ false true .ja true .ja .ja = some .nein ∧
     unterbringungZulaessig ⟨2026, 1, 1⟩ true false .ja true .ja .ja = some .nein ∧
     unterbringungZulaessig ⟨2026, 1, 1⟩ true true .offen true .ja .ja = some .offen ∧
-    unterbringungZulaessig ⟨2026, 1, 1⟩ true true .ja true .nein .ja = some .nein ∧
+    unterbringungZulaessig ⟨2026, 1, 1⟩ true true .ja true .nein .ja = some .offen ∧
     unterbringungZulaessig ⟨2026, 1, 1⟩ true true .ja true .ja .nein = some .offen ∧
     unterbringungZulaessig ⟨2026, 1, 1⟩ true true .ja false .nein .nein = some .ja ∧
     unterbringungZulaessig ⟨2024, 9, 30⟩ true true .ja true .ja .ja = none := by decide
 
-example : kostenStufe (some 2) false true = some 2 ∧ kostenStufe (some 2) true true = some 4 ∧ kostenStufe (some 6) true true = some 6 ∧
-    kostenStufe none false true = some 4 ∧ kostenStufe none false false = none := by decide
+example : kostenStufeMoeglich (some 2) false true = some 2 ∧ kostenStufeMoeglich (some 2) true true = some 4 ∧ kostenStufeMoeglich (some 6) true true = some 6 ∧
+    kostenStufeMoeglich none false true = some 4 ∧ kostenStufeMoeglich none false false = none := by decide
 
 example : suchtKostenUebernahme true .ja = .ja ∧ suchtKostenUebernahme false .ja = .offen ∧
     suchtKostenUebernahme false .nein = .nein := by decide
@@ -347,12 +363,13 @@ example : selbstbehaltProzent 3 = some 90 ∧ selbstbehaltProzent 5 = some 80 �
     foerderungCent 2 400000 = none := by decide
 
 example : pruefTakt 3 false false = some .monatlich ∧ pruefTakt 4 false false = some .zweimalMonatlich ∧
-    pruefTakt 6 false false = some .woechentlich ∧ pruefTakt 7 true false = some .monatlich ∧ pruefTakt 2 false false = none ∧
+    pruefTakt 6 false false = some .woechentlich ∧ pruefTakt 7 true false = some .monatlich ∧ pruefTakt 3 true false = none ∧ pruefTakt 2 false false = none ∧
     pruefTakt 6 false true = none := by decide
 
-example : foerderungEndet .tod .ja false false = .ja ∧ foerderungEndet .vierundzwanzigStunden .ja false false = .offen ∧
-    foerderungEndet .vierundzwanzigStunden .nein false false = .ja ∧ foerderungEndet .vierundzwanzigStunden .offen false false = .offen ∧
-    foerderungEndet .vierundzwanzigStunden .ja true false = .ja ∧ foerderungEndet .vierundzwanzigStunden .ja true true = .offen ∧
+example : foerderungEndet .tod .ja false false false = .ja ∧ foerderungEndet .vierundzwanzigStunden .ja false false false = .offen ∧
+    foerderungEndet .vierundzwanzigStunden .nein false false false = .ja ∧ foerderungEndet .vierundzwanzigStunden .offen false false false = .offen ∧
+    foerderungEndet .vierundzwanzigStunden .ja true false false = .offen ∧ foerderungEndet .vierundzwanzigStunden .ja true true false = .ja ∧
+    foerderungEndet .vierundzwanzigStunden .ja true true true = .offen ∧
     spitalUeberEinMonat ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = false ∧ spitalUeberEinMonat ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ = true := by decide
 
 example : differenzFoerderungCent 3 true 250000 300000 .ja = some (50000, .ja) ∧
@@ -363,6 +380,10 @@ example : frauenhausZweck true true = true ∧ frauenhausZweck false true = fals
     sozialhausZweck true true .ja = .ja ∧ sozialhausZweck true true .nein = .nein ∧ sozialhausZweck true false .nein = .offen ∧
     sozialhausZweck false true .ja = .nein ∧
     aufteilung24Cent 100000 = (40000, 60000) ∧ aufteilung24Cent 101 = (40, 61) := by decide
+
+example : ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ .nein = .ja ∧ ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .nein = .nein ∧
+    ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .offen = .offen ∧ ausbildungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .ja = .ja := by
+  decide +kernel
 
 /-! ## Sätze -/
 
@@ -381,13 +402,13 @@ theorem fachkraft_nie_haeufiger (s : Nat) (t u : Takt) (ht : pruefTakt s true fa
   split at ht <;> simp at ht hu <;> subst ht <;> subst hu <;> decide
 
 /-- **§ 33:** Die beiden Anteile ergeben immer die Kosten. -/
-theorem aufteilung_vollstaendig (k : Nat) : (aufteilung24Cent k).1 + (aufteilung24Cent k).2 = k := by
+theorem aufteilung24_vollstaendig (k : Nat) : (aufteilung24Cent k).1 + (aufteilung24Cent k).2 = k := by
   unfold aufteilung24Cent
   simp only
   omega
 
 example : (60 : Nat) ≤ 90 := selbstbehalt_antiton 3 7 90 60 (by decide) (by decide) (by decide)
 example : Takt.monatlich.jeMonat ≤ Takt.woechentlich.jeMonat := fachkraft_nie_haeufiger 6 _ _ (by decide) (by decide)
-example : (aufteilung24Cent 101).1 + (aufteilung24Cent 101).2 = 101 := aufteilung_vollstaendig 101
+example : (aufteilung24Cent 101).1 + (aufteilung24Cent 101).2 = 101 := aufteilung24_vollstaendig 101
 
 end AustrianLawLean.BgldSHG.Leistungen
