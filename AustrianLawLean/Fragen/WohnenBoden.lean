@@ -5,7 +5,7 @@ import AustrianLawLean.StartWG.Kern
 # Fragen: Landpacht (Landpachtgesetz) und Startwohnung (Startwohnungsgesetz § 5 Abs 4, § 13 Abs 2)
 
 Beispielfragen an das Modul `AustrianLawLean.LPachtG.Kern`. Die Antworten gelten im Modell (Richtpachtzeiten, Sperren, Antragsfristen,
-Pachtzins; siehe Dateikopf des Moduls). Keine Rechtsauskunft. Siehe README.
+Pachtzins; siehe Dateikopf des Moduls) und an `AustrianLawLean.StartWG.Kern`. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.WohnenBoden
@@ -13,11 +13,12 @@ namespace AustrianLawLean.Fragen.WohnenBoden
 /-! ## Verlängerung eines Landpachtvertrags -/
 
 open AustrianLawLean.LPachtG in
-/-- **Frage:** Ich habe einen Weingarten gepachtet, der Vertrag ist auf zehn Jahre befristet. Kann ich nach Ablauf einen Antrag auf Verlängerung stellen?
+/-- **Frage:** Ich habe ein einzelnes Grundstück als Weingarten gepachtet, ausdrücklich auf zehn Jahre befristet. Kann das Gericht den
+    Vertrag auf meinen Antrag verlängern?
     **Antwort:** Nein. Ein einzelnes Grundstück mit Sonderkultur hat eine Richtpachtzeit von zehn Jahren (§ 5 Abs 1 Z 2), und eine Befristung
-    auf diese Zeit sperrt die Verlängerung (§ 6 Abs 3). -/
+    auf diese Zeit sperrt die Verlängerung (§ 6 Abs 3 LPachtG). -/
 theorem frage_weingarten_gesperrt :
-    verlaengerungZulaessig ⟨richtpacht .grundstueck .sonderkultur, some 120, false, false, 0⟩ = .nein := by
+    verlaengerungZulaessig ⟨richtpacht .grundstueck .sonderkultur, some 120, false, false, 0⟩ .offen = .nein := by
   decide
 
 open AustrianLawLean.LPachtG in
@@ -25,7 +26,7 @@ open AustrianLawLean.LPachtG in
     Sonderkultur ist fünf Jahre. Ich will verlängern. **Antwort:** Offen: Die Befristung (vier Jahre) liegt unter der Richtpachtzeit, also
     sperrt § 6 Abs 3 nicht. Ob das Gericht verlängert, entscheidet die Interessenabwägung nach § 6 Abs 1 und 2; das Modell rechnet sie nicht. -/
 theorem frage_acker_offen :
-    verlaengerungZulaessig ⟨richtpacht .grundstueck .andere, some 48, false, false, 0⟩ = .offen := by
+    verlaengerungZulaessig ⟨richtpacht .grundstueck .andere, some 48, false, false, 0⟩ .offen = .offen := by
   decide
 
 open AustrianLawLean.LPachtG in
@@ -51,7 +52,7 @@ theorem frage_pacht_zu_hoch :
 
 open AustrianLawLean.StartWG in
 /-- **Frage:** Ich wohne in einer Startwohnung. Im Mai 2027 ziehe ich wegen eines neuen Arbeitsplatzes in eine andere Stadt. Wann kann ich
-    kündigen? **Antwort:** Ja, wenn ein wichtiger Grund vorliegt (§ 5 Abs 4; berufliche Gründe, die einen Wohnsitzwechsel erfordern, nennt der Text als Beispiel).
+    kündigen? **Antwort:** Offen ohne den Grund; liegt ein wichtiger Grund vor, zum 31. August 2027 (§ 5 Abs 4; berufliche Gründe, die einen Wohnsitzwechsel erfordern, nennt der Text als Beispiel).
     Die Kündigung ist dann schriftlich und wirkt zum Monatsletzten nach drei Monaten: Zugang am 31. Mai 2027 bedeutet das Ende am 31. August 2027.
     Ohne wichtigen Grund ist die vorzeitige Kündigung nach dieser Vorschrift nicht möglich. -/
 theorem frage_startwohnung_kuendigung :
@@ -59,11 +60,12 @@ theorem frage_startwohnung_kuendigung :
   decide
 
 open AustrianLawLean.StartWG in
-/-- **Frage:** Die Startwohnung hat eine Nutzfläche von 90 m². Muss ich bei der Eintragung des Mietvertrags Gerichtsgebühren zahlen? **Antwort:**
-    Ja, wenn die Eingabe durch die Finanzierung des geförderten Objekts veranlasst ist und die Nutzfläche höchstens 90 m² beträgt (§ 13 Abs 2).
-    Bei 90,01 m² ist sie ausgeschlossen. Ob die Eingabe veranlasst ist, entscheidet im Modell die Eingabe; sie ist hier mit `ja` angenommen. -/
+/-- **Frage:** Meine Startwohnung hat 90 m² Nutzfläche. Bin ich bei einer durch die Finanzierung veranlassten Eingabe von den
+    Gerichtsgebühren befreit?
+    **Antwort:** Offen. § 13 Abs 2 StartWG sieht die Befreiung bis 90 m² vor; § 13 Abs 1 GGG erklärt aber sachliche Befreiungen in anderen
+    Gesetzen für unwirksam, und ob das StartWG vorgeht, ist nicht geprüft. Über 90 m² gibt es die Befreiung sicher nicht. -/
 theorem frage_startwohnung_gebuehr :
-    befreitNachAbs2 .ja 9000 = .ja ∧ befreitNachAbs2 .ja 9001 = .nein := by
+    befreitNachAbs2 .ja .offen 9000 = .offen ∧ befreitNachAbs2 .ja .offen 9001 = .nein := by
   decide
 
 end AustrianLawLean.Fragen.WohnenBoden

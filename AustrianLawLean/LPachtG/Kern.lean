@@ -30,8 +30,8 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 * **Die Sperren des § 6 Abs 3 und Abs 4:** `befristungSperrt` (Abs 3: ausdrücklich vereinbarte Dauer mindestens gleich der Richtpachtzeit)
   und `weitereVerlaengerung` (Abs 4: weitere Verlängerung nach einer früheren). Für Altverträge (§ 17 Abs 1) entfällt Abs 3 ganz und
   Abs 4 Z 1 (siehe Lesarten).
-* **Die Gesamtwertung (§ 6 Abs 1, Abs 2):** `verlaengerungZulaessig`: `nein`, wenn eine Sperre nach Abs 3 feststeht; sonst die Wertung des
-  Abs 4, verbunden mit `offen` für die Interessenabwägung, die das Modell nicht rechnet.
+* **Die Gesamtwertung (§ 6 Abs 1, Abs 2):** `verlaengerungZulaessig`: `nein`, wenn eine Sperre nach Abs 3 feststeht oder ein Fall des
+  Abs 2 Z 1 bis 5 vorliegt (Eingabe); sonst die Wertung des Abs 4, verbunden mit `offen` für die Interessenabwägung.
 * **Die Antragsfristen (§ 10 Abs 1 Z 1 und Z 2):** `antragZ1` (zwei Monate vor dem Ablauf, rückwärts) und `antragZ2` (14 Tage nach der
   Zustellung, mit der Fristfunktion als Parameter).
 * **Die Pachtzinsanpassung (§ 11 Abs 1):** `anpassungVoraussetzung`. Ohne Antrag `nein`; sonst `ja`, wenn der Pachtzins den Ertrag übersteigt
@@ -45,28 +45,28 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 * **Befristung ‚entspricht oder übersteigt‘ (§ 6 Abs 3).** Der Text verlangt, dass die Befristung der Richtpachtzeit entspricht oder sie
   übersteigt. Das Modell vergleicht die Monate der ausdrücklichen Befristung mit der Richtpachtzeit in Monaten (`≤`, also Gleichheit sperrt).
 * **Abs 4 als Verbindung (§ 6 Abs 4).** Die Nummern 1 und 2 stehen ohne Verbindungswort. Das Modell liest sie als zusammen erforderlich
-  (befristet und Richtpachtzeit erreicht). Trifft nur eine von beiden zu, ist das Ergebnis `offen` (die Gegenlesart, jede für sich sperrt,
-  würde `nein` ergeben).
+  (befristet und Richtpachtzeit erreicht). Trifft nur eine von beiden zu, ist das Ergebnis `offen`. Für die Gegenlesart (jede für sich
+  sperrt, dann `nein`) spricht § 17 Abs 1 Z 1: Er nimmt Altverträge nur von der Nummer 1 aus, was bei einer kumulativen Lesart die
+  Sperre für sie erweitern würde. Das Modell entscheidet die Frage nicht.
 * **Altverträge (§ 17 Abs 1 Z 1).** § 6 Abs 3 ist für sie „nicht anzuwenden“; von Abs 4 entfällt die Nummer 1 („nicht anzuwenden“), sodass
   nur Nummer 2 (tatsächliche Dauer erreicht) übrig bleibt. Für einen einmal verlängerten Altvertrag mit erreichter Richtpachtzeit ist die weitere
   Verlängerung darum `nein`.
 * **Zählweise der Frist (§ 10 Abs 1 Z 1).** „Spätestens zwei Monate vor dem Ablauf der Vertragsdauer“: Annahme des Modells ist die
-  Kalenderrechnung, gleicher Tag zwei Monate früher; fehlt der Tag im Zielmonat, dessen letzter Tag. Eine Zählung in vollen Monaten ab dem
-  Antragstag führte zu einem Tag später; der Text entscheidet das nicht, das Modell nennt es als Annahme. Ob ein Wochenend- oder Feiertagsende
+  Kalenderrechnung, gleicher Tag zwei Monate früher; fehlt der Tag im Zielmonat, dessen letzter Tag. Der Text regelt die Zählweise nicht, das Modell nennt sie als Annahme. Ob ein Wochenend- oder Feiertagsende
   verschoben wird, sagt der Text nicht; das Ende ist darum `offen` zwischen dem rechnerischen Tag und dem vorangehenden Werktag
   (`Fristfunktion.rueckwaerts`).
 * **Vorwärts berechnete Frist (§ 10 Abs 1 Z 2).** „innerhalb von 14 Tagen nach der Zustellung“: der Tag der Zustellung zählt nicht mit; das
   Ende ist der 14. Tag danach (Annahme). Die Verschiebung ist ein Parameter (`Fristfunktion`), keine feste Regel.
-* **„insbesondere dann nicht“ (§ 6 Abs 2 Satz 2).** Die Fälle Z 1 bis 5 sind nach dem Wortlaut Regelbeispiele für das Nichtüberwiegen der
-  Pächterinteressen. Das Modell nimmt sie nicht als Ausschlussgrund; sie entscheiden nichts, die Abwägung bleibt `offen`. Eine Lesart, nach der
-  sie das Ergebnis des Gerichts vorwegnehmen, übernimmt das Modell nicht.
+* **„insbesondere dann nicht“ (§ 6 Abs 2 Satz 2).** Liegt ein Fall der Z 1 bis 5 vor, überwiegen die Interessen des Pächters nach dem
+  Wortlaut nicht, die Verlängerung scheidet aus. ‚Insbesondere‘ heißt, dass die Aufzählung nicht abschließend ist: Ohne einen dieser
+  Fälle bleibt die Abwägung offen. Ob ein Fall vorliegt, prüft das Modell nicht (Eingabe).
 * **Der Abweichungsmaßstab (§ 11 Abs 1).** „Um mehr als die Hälfte“ wird auf den angemessenen Pachtzins (§ 4) bezogen:
   2 × |Zins − angemessen| > angemessen. Das ist die naheliegende Lesart des Satzbaus, aber kein Satz des Gesetzes.
 
 ## Rechtsprechung
 
 * OGH 8. April 1976, 7 Ob 565/76 (SZ 49/54), ECLI:AT:OGH0002:1976:0070OB00565.76.0408.000: Die Entscheidung zu § 11 setzt den Pachtzins
-  »immer in einer absoluten Größe« fest. Der Wortlaut des § 11 damals ist nicht geprüft. Das Modell rechnet darum mit Beträgen in Cent. Die
+  »immer in einer absoluten Größe« fest. Die Entscheidung gibt den damaligen Wortlaut des § 11 wieder; er entspricht dem heutigen. Das Modell rechnet darum mit Beträgen in Cent. Die
   Entscheidung enthält keinen Rechtssatz mit RS-Nummer; ein Theorem dazu gibt es nicht.
 * Suche (28. Dezember 2026, RIS, Justiz): Rechtssätze zu ‚LPachtG § 5‘, ‚§ 6‘, ‚§ 7‘, ‚§ 10‘, ‚§ 11‘ und ‚Landpachtgesetz‘ ergeben keinen
   Treffer; Entscheidungstexte zu ‚Landpachtgesetz‘ ergeben die eine Entscheidung oben. Zu § 6 Abs 3 und Abs 4 und zu § 10 gibt es darum
@@ -88,7 +88,7 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 * § 2 (Unabdingbarkeit, Schiedsverbot), § 3 (Wirkung der gerichtlichen Anordnungen), § 4 (angemessener Pachtzins): die Angemessenheit ist eine
   Wertung des Gerichts; im Modell ist sie Eingabe.
 * § 5 Abs 2 (Zeiten des Vormanns): als Eingabe in `tatsaechlichMonate` und `befristetMonate` einzurechnen; das Modell rechnet sie nicht selbst.
-* § 6 Abs 1 und Abs 2 (Interessenabwägung im Einzelnen) und die Gründe Z 1 bis 5 als Regelbeispiele: nur als Lesart genannt.
+* § 6 Abs 1 und Abs 2: die Interessenabwägung im Einzelnen und die Prüfung, ob ein Fall der Z 1 bis 5 vorliegt (Eingabe `grundAbs2`).
 * § 7 Abs 2 (Fristen „nicht auszuschöpfen“, Zusammenhang mit dem Bewirtschaftungsjahr): die Obergrenze gilt ohne Kürzung.
 * § 8 und § 9 (Teilverlängerung, Verzicht, Erklärungsfrist von 14 Tagen nach Rechtskraft), § 10 Abs 2 (Beginn der Verlängerungsdauer).
 * § 11 Abs 1 (Wirkung ab dem Zinstermin nach der Antragstellung), Abs 2 und Abs 3 (Festsetzung bei Teilverlängerung).
@@ -97,7 +97,7 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 * § 16 (Verlängerung langjähriger Verträge, die am 1. Juli 1969 mindestens zehn Jahre bestanden) und § 17 Abs 1 Z 2 (Zählung der vor dem
   1. Juli 1969 angeordneten Verlängerungen): ohne Modell; die Eingabe `einmalVerlaengert` muss diese Zählung schon berücksichtigen.
 * § 18 (anhängige Verfahren), § 19 Abs 2 und Abs 3 (Aufhebung älterer Vorschriften), § 20 (Vollziehung).
-* Art 10 § 2 BGBl. I Nr. 113/2003 (Verfahren über Rechtsmittel und Vertretung ab 31. Dezember 2004): kein Pachtzins- oder Fristsatz.
+* Art 10 § 2 BGBl. I Nr. 113/2003 (Verfahren über Rechtsmittel und Vertretung nach dem 31. Dezember 2004): kein Pachtzins- oder Fristsatz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -186,11 +186,12 @@ def weitereVerlaengerung (v : Vertrag) : Wertung :=
     else if zeitErreicht || befristet then .offen
     else .ja
 
-/-- Ist die Verlängerung eines Landpachtvertrags zulässig? Die Interessenabwägung des § 6 Abs 1 und Abs 2 ist eine Wertung des Gerichts und
-    wird nicht berechnet; die Regelbeispiele des Abs 2 (Z 1 bis 5) entscheiden hier nichts (siehe Kopf). Feststehende Sperre nach Abs 3
-    schlägt die offene Abwägung: `nein`; sonst die Wertung des Abs 4, verbunden mit `offen` für die Abwägung. -/
-def verlaengerungZulaessig (v : Vertrag) : Wertung :=
-  if befristungSperrt v then .nein
+/-- Ist die Verlängerung eines Landpachtvertrags zulässig? `grundAbs2`: Es liegt ein Fall des § 6 Abs 2 Z 1 bis 5 vor (dann
+    überwiegen die Interessen des Pächters nach dem Wortlaut nicht; Eingabe). Die übrige Interessenabwägung nach Abs 1 und 2 ist eine
+    Wertung des Gerichts und wird nicht berechnet. Sperre nach Abs 3 oder ein Fall des Abs 2: `nein`; sonst die Wertung des Abs 4,
+    verbunden mit `offen` für die Abwägung. -/
+def verlaengerungZulaessig (v : Vertrag) (grundAbs2 : Wertung) : Wertung :=
+  if befristungSperrt v || grundAbs2 == .ja then .nein
   else AustrianLawLean.Grundlagen.Wertung.Wertung.und (weitereVerlaengerung v) .offen
 
 /-- § 10 Abs 1 Z 1: „spätestens zwei Monate vor dem Ablauf der Vertragsdauer“. Annahme des Modells: gleicher Tag zwei Monate früher; fehlt er im
@@ -313,8 +314,10 @@ theorem weitere_und_zulaessig :
     weitereVerlaengerung ⟨.z3, some 48, false, true, 48⟩ = .offen ∧
     weitereVerlaengerung ⟨.z3, none, false, true, 60⟩ = .offen ∧
     weitereVerlaengerung ⟨.z3, none, false, true, 0⟩ = .ja ∧
-    verlaengerungZulaessig ⟨.z3, some 60, false, false, 0⟩ = .nein ∧
-    verlaengerungZulaessig ⟨.z3, none, false, false, 0⟩ = .offen := by
+    verlaengerungZulaessig ⟨.z3, some 60, false, false, 0⟩ .offen = .nein ∧
+    verlaengerungZulaessig ⟨.z3, none, false, false, 0⟩ .offen = .offen ∧
+    verlaengerungZulaessig ⟨.z3, none, false, false, 0⟩ .nein = .offen ∧
+    verlaengerungZulaessig ⟨.z3, none, false, false, 0⟩ .ja = .nein := by
   decide
 
 /-- Der Geltungszeitpunkt an den Grenzen: vor dem 1. Juli 1969 mit Einschränkung (`nein`), am Stichtag selbst fehlt der Text (`offen`), danach
