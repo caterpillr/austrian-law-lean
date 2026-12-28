@@ -118,21 +118,21 @@ inductive Unterkunft where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 6 erster bis dritter Satz: Darf die Unterkunft auf dem Standplatz sein? Mobilheime und Bungalows nur, wenn der Inhaber sie aufstellt und sie nur an ständig wechselnde Gäste überlässt; der Anteil (höchstens die Hälfte) steht in `VbgCampG.Bewilligung`. `none` vor dem 11. Juli 2026. -/
-def unterkunftZulaessig (stichtag : Datum) (u : Unterkunft) (aufgestelltVomInhaber nurWechselndeGaeste : Bool) : Option Bool :=
+/-- § 2 Abs 6 erster bis dritter Satz: Darf die Unterkunft auf dem Standplatz sein? Mobilheime und Bungalows nur, wenn der Inhaber sie aufstellt und sie nur an ständig wechselnde Gäste überlässt; `uebrigeVoraussetzungen` steht für Anteil (höchstens die Hälfte, `VbgCampG.Bewilligung`), Bewilligung (§ 3 Abs 1 lit b) und Größe (§ 2 Abs 7). `none` vor dem 11. Juli 2026. -/
+def unterkunftZulaessig (stichtag : Datum) (u : Unterkunft) (aufgestelltVomInhaber nurWechselndeGaeste : Bool) (uebrigeVoraussetzungen : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (match u with
-    | .zelt | .wohnwagen | .anlageNachPar9 => true
-    | .mobilheimOderBungalow => aufgestelltVomInhaber && nurWechselndeGaeste
-    | .andere => false)
+    | .zelt | .wohnwagen | .anlageNachPar9 => .ja
+    | .mobilheimOderBungalow => if aufgestelltVomInhaber && nurWechselndeGaeste then uebrigeVoraussetzungen else .nein
+    | .andere => .nein)
 
 /-- **Satz:** Ein Mobilheim eines Gastes oder für Dauergäste ist nicht zulässig; andere Unterkünfte gibt es nicht. -/
 theorem mobilheim_nur_inhaber :
-    unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true true = some true ∧
-      unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow false true = some false ∧
-      unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true false = some false ∧
-      unterkunftZulaessig ⟨2026, 9, 1⟩ .andere true true = some false ∧ unterkunftZulaessig ⟨2026, 9, 1⟩ .zelt false false = some true ∧
-      unterkunftZulaessig ⟨2026, 7, 10⟩ .andere true true = none := by
+    unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true true .ja = some .ja ∧
+      unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow false true .ja = some .nein ∧
+      unterkunftZulaessig ⟨2026, 9, 1⟩ .mobilheimOderBungalow true false .ja = some .nein ∧
+      unterkunftZulaessig ⟨2026, 9, 1⟩ .andere true true .ja = some .nein ∧ unterkunftZulaessig ⟨2026, 9, 1⟩ .zelt false false .nein = some .ja ∧
+      unterkunftZulaessig ⟨2026, 7, 10⟩ .andere true true .ja = none := by
   decide
 
 /-! ## Bewilligungspflicht und Antrag (§ 3) -/
@@ -209,21 +209,22 @@ inductive Interesse where
   | naturUndLandschaft
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 4: Hat ein Nachbar im Verfahren nach § 3 Abs 1 lit a (Errichtung, Erweiterung) einen Rechtsanspruch? `none` vor dem 11. Juli 2026. Der Wortlaut nennt § 2 Abs 2 lit c, seit LGBl.Nr. 34/2026 den Naturschutz; gemeint war bis dahin mit lit c die Nachbarregel, jetzt lit b. Deshalb: lit c `ja` (Wortlaut), lit b `offen`. Zu lit a und zu anderen Verfahren sagt der Absatz nichts (`offen`). -/
-def nachbarRechtsanspruch (stichtag : Datum) (istNachbar : Bool) (v : Vorhaben) (i : Interesse) : Option Wertung :=
+/-- § 4 Abs 4: Hat ein Nachbar im Verfahren nach § 3 Abs 1 lit a (Errichtung, Erweiterung) einen Rechtsanspruch? `none` vor dem 11. Juli 2026. Der Wortlaut nennt § 2 Abs 2 lit c, seit LGBl.Nr. 34/2026 den Naturschutz; gemeint war bis dahin mit lit c die Nachbarregel, jetzt lit b. Deshalb: lit c `ja` (Wortlaut), lit b `offen`. Für gewerberechtliche Plätze nimmt § 1 Abs 4 die lit c aus (`nein` nach dem Wortlaut). Zu lit a und zu anderen Verfahren sagt der Absatz nichts (`offen`). -/
+def nachbarRechtsanspruch (stichtag : Datum) (gewerblich istNachbar : Bool) (v : Vorhaben) (i : Interesse) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (
     if !istNachbar then .nein
     else if !istVorhabenLitA v then .offen
-    else match i with | .naturUndLandschaft => .ja | _ => .offen)
+    else match i with | .naturUndLandschaft => (if gewerblich then .nein else .ja) | _ => .offen)
 
 theorem nachbar_anspruch :
     let t : Datum := ⟨2026, 9, 1⟩
-    nachbarRechtsanspruch t true .erweiterung .naturUndLandschaft = some .ja ∧
-      nachbarRechtsanspruch t true .errichtung .nachbarn = some .offen ∧
-      nachbarRechtsanspruch t true .mobilheimAufstellen .naturUndLandschaft = some .offen ∧
-      nachbarRechtsanspruch t false .errichtung .nachbarn = some .nein ∧
-      nachbarRechtsanspruch ⟨2026, 7, 10⟩ true .errichtung .nachbarn = none := by
+    nachbarRechtsanspruch t false true .erweiterung .naturUndLandschaft = some .ja ∧
+      nachbarRechtsanspruch t false true .errichtung .nachbarn = some .offen ∧
+      nachbarRechtsanspruch t false true .mobilheimAufstellen .naturUndLandschaft = some .offen ∧
+      nachbarRechtsanspruch t false false .errichtung .nachbarn = some .nein ∧
+      nachbarRechtsanspruch t true true .erweiterung .naturUndLandschaft = some .nein ∧
+      nachbarRechtsanspruch ⟨2026, 7, 10⟩ false true .errichtung .nachbarn = none := by
   decide
 
 /-! ## Aufnahme des Betriebes (§ 6) -/

@@ -53,16 +53,17 @@ structure Platz where
   nurWohnmobileMitFestenTanks : Bool
   stellplaetze : Nat
 
-/-- § 2 Z 2a: Ist es ein Wohnmobil-Campingplatz (soweit die Merkmale dieser Ziffer reichen; die Merkmale des § 2 Z 2 gelten dazu)? `none` vor dem 1. August 2026. -/
-def istWohnmobilPlatz (stichtag : Datum) (p : Platz) : Option Bool :=
+/-- § 2 Z 2a: Ist es ein Wohnmobil-Campingplatz `merkmaleZ2`: die übrigen Merkmale des § 2 Z 2. Die Flächen müssen bereits befestigt sein; das Feld `nurWohnmobileMitFestenTanks` umfasst auch Kassettentoiletten, wie der Text sie zulässt. `none` vor dem 1. August 2026. -/
+def istWohnmobilPlatz (stichtag : Datum) (p : Platz) (merkmaleZ2 : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
-  else some (p.befestigteFlaechen && !p.imGeschuetztenBereich && p.nurWohnmobileMitFestenTanks && decide (p.stellplaetze ≤ 12))
+  else some (if p.befestigteFlaechen && !p.imGeschuetztenBereich && p.nurWohnmobileMitFestenTanks && decide (p.stellplaetze ≤ 12)
+    then merkmaleZ2 else .nein)
 
 /-- **Satz (Grenze):** Zwölf Stellplätze gehen, dreizehn nicht; ein Schutzgebiet oder fehlende Tanks schließen den Begriff aus. -/
 theorem stellplatz_grenze :
-    istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, true, 12⟩ = some true ∧ istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, true, 13⟩ = some false ∧
-      istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨false, false, true, 5⟩ = some false ∧ istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, true, true, 5⟩ = some false ∧
-      istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, false, 5⟩ = some false ∧ istWohnmobilPlatz ⟨2026, 7, 31⟩ ⟨true, false, true, 5⟩ = none := by
+    istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, true, 12⟩ .ja = some .ja ∧ istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, true, 13⟩ .ja = some .nein ∧
+      istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨false, false, true, 5⟩ .ja = some .nein ∧ istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, true, true, 5⟩ .ja = some .nein ∧
+      istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, false, 5⟩ .ja = some .nein ∧ istWohnmobilPlatz ⟨2026, 9, 1⟩ ⟨true, false, true, 5⟩ .offen = some .offen ∧ istWohnmobilPlatz ⟨2026, 7, 31⟩ ⟨true, false, true, 5⟩ .ja = none := by
   decide
 
 /-! ## Welche Bestimmungen gelten (§ 12a Abs 1) -/

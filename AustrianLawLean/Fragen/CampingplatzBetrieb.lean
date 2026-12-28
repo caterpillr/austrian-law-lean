@@ -29,7 +29,7 @@ open AustrianLawLean.SbgCampG.Uebergang in
 /-- **Frage:** Ein Salzburger Campingplatz hatte am 1. Oktober 2022 schon auf 40 von 100 Stellplätzen Mobilheime. Darf der Betreiber ein weiteres aufstellen?
     **Antwort:** Nein. Die alte Überschreitung ist bis 2032 geduldet, aber nicht zu vergrößern. Die Zahl von 41 Mobilheimen wäre eine Erhöhung und strafbar. -/
 theorem frage_salzburg_weiteres_mobilheim :
-    anteil ⟨2026, 12, 28⟩ true 40 41 100 = some .erhoeht ∧ anteil ⟨2026, 12, 28⟩ true 40 40 100 = some .geduldet := by
+    anteil ⟨2026, 12, 28⟩ true 40 100 41 100 = some .erhoeht ∧ anteil ⟨2026, 12, 28⟩ true 40 100 40 100 = some .geduldet := by
   decide
 
 open AustrianLawLean.SbgCampG.Betrieb in
@@ -48,9 +48,9 @@ theorem frage_salzburg_partei :
 
 open AustrianLawLean.SbgCampG.Wohnmobil in
 /-- **Frage:** Brauchen Sie in Salzburg für einen Platz mit zehn Stellplätzen nur für Wohnmobile mit festen Abwassertanks eine Campingplatzbewilligung?
-    **Antwort:** Nein, wenn der Platz auf befestigten Flächen außerhalb geschützter Gebiete liegt: Dann ist er ein Wohnmobil-Campingplatz, für den die Bewilligungspflicht nicht gilt. Die Aufnahme des Betriebs ist aber anzuzeigen. -/
+    **Antwort:** Nein, wenn der Platz bereits befestigte Flächen außerhalb geschützter Gebiete nutzt, die Wohnmobile feste Abwassertanks oder Kassettentoiletten haben und er sonst ein Campingplatz ist (unter anderem länger als eine Woche für mindestens zehn Gäste): Dann ist er ein Wohnmobil-Campingplatz, für den die Bewilligungspflicht nicht gilt. Die Aufnahme des Betriebs ist aber anzuzeigen. -/
 theorem frage_salzburg_wohnmobil_bewilligung :
-    istWohnmobilPlatz ⟨2026, 12, 28⟩ ⟨true, false, true, 10⟩ = some true ∧ anzuwenden ⟨2026, 12, 28⟩ .par3 = some false := by
+    istWohnmobilPlatz ⟨2026, 12, 28⟩ ⟨true, false, true, 10⟩ .ja = some .ja ∧ anzuwenden ⟨2026, 12, 28⟩ .par3 = some false := by
   decide
 
 /-! ## Vorarlberg -/
@@ -59,7 +59,7 @@ open AustrianLawLean.VbgCampG.Errichtung in
 /-- **Frage:** Dürfen Sie in Vorarlberg als Gast Ihr eigenes Mobilheim auf einen Standplatz stellen?
     **Antwort:** Nein. Mobilheime dürfen nur vom Inhaber des Campingplatzes aufgestellt und nur an ständig wechselnde Gäste überlassen werden. -/
 theorem frage_vbg_eigenes_mobilheim :
-    unterkunftZulaessig ⟨2026, 12, 28⟩ .mobilheimOderBungalow false true = some false := by
+    unterkunftZulaessig ⟨2026, 12, 28⟩ .mobilheimOderBungalow false true .ja = some .nein := by
   decide
 
 open AustrianLawLean.VbgCampG.Errichtung in
@@ -89,7 +89,7 @@ open AustrianLawLean.TirCampG.Betrieb in
 /-- **Frage:** Dürfen Organe der Behörde Ihren Tiroler Campingplatz nachts außerhalb der Betriebszeiten betreten, um Kontrollen zu machen?
     **Antwort:** Nein, außerhalb der Betriebszeiten nur bei Gefahr im Verzug. -/
 theorem frage_tirol_nachts :
-    zutrittZulaessig false true .nein = .nein := by
+    zutrittZulaessig false true .ja .nein = .nein := by
   decide
 
 end AustrianLawLean.Fragen.CampingplatzBetrieb

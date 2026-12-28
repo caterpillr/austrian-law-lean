@@ -63,6 +63,7 @@ def schonfristEnde : Datum := ⟨2032, 10, 1⟩
 inductive Objekt where
   | wohnmobil
   | wohnwagen
+  /-- Zubehör von Wohnmobilen und Wohnwagen (§ 16 Abs 7), nicht von Zelten. -/
   | zubehoer
   | einteiligesMobilheim
   | anderesMobilheim
@@ -120,32 +121,34 @@ inductive Anteil where
   | erhoeht
   /-- Überschreitung ohne Schonfrist. -/
   | ueberschritten
-  /-- Offen: am 1. Oktober 2032 selbst, ob die Schonfrist noch läuft; bei einer Erhöhung vor dem 1. August 2026, was für sie galt. -/
+  /-- Offen: wenn Zahl der Mobilheime und Überschreitung der Grenze sich verschieden ändern; am 1. Oktober 2032 selbst, ob die Schonfrist noch läuft; bei einer Erhöhung vor dem 1. August 2026, was für sie galt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 8 und § 7c Abs 1: `altUeberschritten` sagt, dass der bestehende und betriebene Platz die Grenze am 1. Oktober 2022 schon überschritten hatte; `vorher` ist die Zahl der Mobilheime vor der Änderung, `mobilheime` die jetzige. Die Erhöhung misst das Modell an der Zahl der Mobilheime (Lesart). Den Straftatbestand der Erhöhung gibt es erst seit 1. August 2026 (LGBl Nr 64/2026); für eine Erhöhung davor gibt das Modell `offen`. `none` vor dem 1. Oktober 2022. -/
-def anteil (stichtag : Datum) (altUeberschritten : Bool) (vorher mobilheime stellplaetze : Nat) : Option Anteil :=
+/-- § 16 Abs 8 und § 7c Abs 1: `altUeberschritten` sagt, dass der bestehende und betriebene Platz die Grenze am 1. Oktober 2022 schon überschritten hatte; `vorher` und `stellplaetzeVorher` sind Mobilheime und Stellplätze vor der Änderung, `mobilheime` und `stellplaetze` die jetzigen. Zwei Lesarten der Erhöhung: an der Zahl der Mobilheime oder an der Zahl der Mobilheime über der 30-Prozent-Grenze; gehen sie auseinander, ist die Antwort `offen`. Den Straftatbestand der Erhöhung gibt es erst seit 1. August 2026 (LGBl Nr 64/2026); für eine Erhöhung davor gibt das Modell `offen`. `none` vor dem 1. Oktober 2022. -/
+def anteil (stichtag : Datum) (altUeberschritten : Bool) (vorher stellplaetzeVorher mobilheime stellplaetze : Nat) : Option Anteil :=
   if Datum.lt stichtag novelle2022 then none
   else some (
     if Stellplatz.mobilheimAnteilGenuegt mobilheime stellplaetze then .eingehalten
     else if !altUeberschritten || Datum.lt schonfristEnde stichtag then .ueberschritten
+    else if decide (vorher < mobilheime) != decide (10 * vorher + 3 * stellplaetze < 10 * mobilheime + 3 * stellplaetzeVorher) then .offen
     else if vorher < mobilheime then (if Datum.lt stichtag ⟨2026, 8, 1⟩ then .offen else .erhoeht)
     else if stichtag = schonfristEnde then .offen
     else .geduldet)
 
 /-- **Satz (Grenzen):** Ein Altplatz mit 40 von 100 Mobilheimen ist bis 30. September 2032 geduldet, ein 41. Mobilheim erhöht die Überschreitung, ab 2. Oktober 2032 ist auch 40 zu viel; ein neuer Platz ist es sofort. -/
 theorem anteil_alt_grenze :
-    anteil ⟨2032, 9, 30⟩ true 40 40 100 = some .geduldet ∧ anteil ⟨2032, 9, 30⟩ true 40 41 100 = some .erhoeht ∧
-      anteil ⟨2032, 10, 1⟩ true 40 40 100 = some .offen ∧ anteil ⟨2032, 10, 2⟩ true 40 40 100 = some .ueberschritten ∧
-      anteil ⟨2026, 7, 31⟩ true 40 41 100 = some .offen ∧ anteil ⟨2026, 8, 1⟩ true 40 41 100 = some .erhoeht ∧
-      anteil ⟨2026, 9, 1⟩ false 40 40 100 = some .ueberschritten ∧ anteil ⟨2026, 9, 1⟩ true 40 30 100 = some .eingehalten ∧
-      anteil ⟨2022, 9, 30⟩ true 40 40 100 = none := by
+    anteil ⟨2032, 9, 30⟩ true 40 100 40 100 = some .geduldet ∧ anteil ⟨2032, 9, 30⟩ true 40 100 41 100 = some .erhoeht ∧
+      anteil ⟨2032, 10, 1⟩ true 40 100 40 100 = some .offen ∧ anteil ⟨2032, 10, 2⟩ true 40 100 40 100 = some .ueberschritten ∧
+      anteil ⟨2026, 7, 31⟩ true 40 100 41 100 = some .offen ∧ anteil ⟨2026, 8, 1⟩ true 40 100 41 100 = some .erhoeht ∧
+      anteil ⟨2026, 9, 1⟩ false 40 100 40 100 = some .ueberschritten ∧ anteil ⟨2026, 9, 1⟩ true 40 100 30 100 = some .eingehalten ∧
+      anteil ⟨2026, 9, 1⟩ true 40 100 41 120 = some .offen ∧ anteil ⟨2026, 9, 1⟩ true 40 100 40 90 = some .offen ∧
+      anteil ⟨2022, 9, 30⟩ true 40 100 40 100 = none := by
   decide
 
 /-! ## Verzeichnis und Auskunft (§ 7c Abs 1a und 5) -/
 
-/-- § 7c Abs 1a: Das Verzeichnis ist auf Verlangen binnen eines Monats zu übermitteln und darf dabei nicht älter als einen Monat sein. Rechtzeitig und frisch? `offen`, wenn das Ende der Monatsfrist auf einen freien Tag fiele (Verschiebung nicht geregelt). Lesart: ‚älter als ein Monat‘ ab Erstellungstag, gleicher Tag des Folgemonats noch frisch. `none` vor dem 1. August 2026. -/
+/-- § 7c Abs 1a: Das Verzeichnis ist auf Verlangen binnen eines Monats zu übermitteln und darf dabei nicht älter als einen Monat sein. Rechtzeitig und frisch? Den Inhalt des Verzeichnisses (Gesamtzahl, Zahl der Mobilheime) prüft die Funktion nicht. `offen`, wenn das Ende der Monatsfrist auf einen freien Tag fiele (Verschiebung nicht geregelt). Lesart: ‚älter als ein Monat‘ ab Erstellungstag, gleicher Tag des Folgemonats noch frisch. `none` vor dem 1. August 2026. -/
 def verzeichnisGenuegt (verlangt erstellt uebermittelt : Datum) : Option Wertung :=
   if Datum.lt verlangt ⟨2026, 8, 1⟩ then none
   else some (

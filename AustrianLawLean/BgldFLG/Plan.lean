@@ -58,8 +58,8 @@ Zu § 23:
 
 * VwGH 88/07/0106, 3. Juli 1990: »nicht jede unregelmäßige Form aber schon insgesamt als "ungünstig" (für die Nutzung) angesehen werden muß«
   (ECLI:AT:VWGH:1990:1988070106.X04).
-* VwGH 94/07/0145, 14. Mai 1997: Ob die Ungünstigkeit der Form einem Wertabschlag nach § 23 Abs 2 entgegensteht, ist bei
-  entsprechendem Vorbringen im Bescheid näher darzulegen (ECLI:AT:VWGH:1997:1994070145.X03).
+* VwGH 94/07/0145, 14. Mai 1997: Ob eine vergleichbar ungünstige Form eines Altgrundstücks (gemessen an der Bewirtschaftung) dem Abschlag
+  nach § 23 Abs 2 entgegensteht, ist bei entsprechendem Vorbringen im Bescheid näher darzulegen (ECLI:AT:VWGH:1997:1994070145.X03).
 * VwGH 90/07/0143, 12. Oktober 1993: nennt § 23 nur in der Normliste.
 
 ## Lesarten
@@ -83,9 +83,10 @@ Zu § 23:
 
 ## Nicht modelliert
 
-* § 23 Abs 1 Satz 1 (Grundlage der Abfindungsrechnung) und die Feststellung der Änderungen nach § 12 (Satz 2); die Ursache ist
-  die Eingabe `ursacheVerfahren`.
+* § 23 Abs 1 Satz 1 (Grundlage der Abfindungsrechnung) und die Feststellung der Änderungen nach § 12 (Satz 2); die Ursache geht
+  als Eingabe ein.
 * § 25 Abs 3 (Behelfe).
+* § 27a Abs 1 Satz 2 (übliche Ausstattung eines vergleichbaren Betriebs).
 * § 24 (Anpassung der Geldausgleichungen an den Verkehrswert): ohne Zeitpunkt und Zahl.
 * § 27 Abs 4 und § 28 Abs 1 und 2: `BgldFLG.Wirkungen`; § 28 Abs 3 bis 5 (Übergang lagegebundener Belastungen, Mitgliedschaften,
   Bergbauberechtigungen).
@@ -122,11 +123,11 @@ inductive Geldfluss where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 1 Sätze 2 und 3: Erfasst sind nur Bodenwertänderungen, die durch gemeinsame Anlagen und Maßnahmen oder durch
-Änderungen der Weinbaufluren im Zuge des Verfahrens bewirkt werden (`ursacheVerfahren`; die Stammfassung nennt nur Anlagen und
-Maßnahmen, das prüft der Aufrufer). `none` für andere Ursachen und vor dem Geltungsbeginn. -/
-def bodenwertaenderung (stichtag : Datum) (ursacheVerfahren : Bool) (aenderung : Datum) (uebernahme : Option Datum) :
+Änderungen der Weinbaufluren im Zuge des Verfahrens bewirkt werden (`anlagenMassnahmen`, `weinbaufluren`; die Weinbaufluren
+zählen erst seit 8. September 1979). `none` für andere Ursachen und vor dem Geltungsbeginn. -/
+def bodenwertaenderung (stichtag : Datum) (anlagenMassnahmen weinbaufluren : Bool) (aenderung : Datum) (uebernahme : Option Datum) :
     Option Behandlung :=
-  if gilt inKraft stichtag && ursacheVerfahren then some (nachbewertung aenderung uebernahme) else none
+  if gilt inKraft stichtag && (anlagenMassnahmen || (weinbaufluren && gilt ⟨1979, 9, 8⟩ stichtag)) then some (nachbewertung aenderung uebernahme) else none
 
 /-- § 23 Abs 1 Satz 4: Richtung eines gesondert in Geld auszugleichenden Wertunterschieds. `none` vor dem 8. September 1979 (die
 Stammfassung hat den Satz nicht) und für andere Ursachen. -/
@@ -137,10 +138,13 @@ def geldfluss (stichtag : Datum) (ursacheVerfahren steigerung : Bool) : Option G
 
 /-- Eine Änderung aus anderer Ursache, etwa eine Umwidmung, erfasst § 23 nicht. -/
 theorem andere_ursache_nicht_erfasst (d a : Datum) (u : Option Datum) (s : Bool) :
-    bodenwertaenderung d false a u = none ∧ geldfluss d false s = none := by
+    bodenwertaenderung d false false a u = none ∧ geldfluss d false s = none := by
   simp [bodenwertaenderung, geldfluss]
 
-example : bodenwertaenderung ⟨2026, 12, 28⟩ true ⟨2026, 10, 1⟩ (some ⟨2026, 9, 1⟩) = some .inGeld ∧
+example : bodenwertaenderung ⟨1979, 9, 7⟩ false true ⟨1975, 3, 1⟩ none = none ∧
+    bodenwertaenderung ⟨1979, 9, 8⟩ false true ⟨1979, 9, 8⟩ none = some .imWert := by decide
+
+example : bodenwertaenderung ⟨2026, 12, 28⟩ true false ⟨2026, 10, 1⟩ (some ⟨2026, 9, 1⟩) = some .inGeld ∧
     geldfluss ⟨2026, 12, 28⟩ true true = some .anGemeinschaft ∧ geldfluss ⟨2026, 12, 28⟩ true false = some .vonGemeinschaft := by
   decide
 

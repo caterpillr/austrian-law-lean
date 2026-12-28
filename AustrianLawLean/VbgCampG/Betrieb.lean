@@ -34,7 +34,7 @@ Abfrage im RIS am 28. Dezember 2026. Wie in `VbgCampG.Errichtung`; zu den §§ 8
 
 * § 8 Abs 3 (Vorbehalt der sofortigen Vertragsauflösung): eine Vertragsklausel, eine Folge; § 8 Abs 2 nennt seine vier Gegenstände nur „insbesondere“.
 * § 10 Abs 2 (Betriebsbereitschaft, Sauberkeit, Beachtung) und Abs 3 (Verständigung schon bei Verdacht einer ansteckenden Krankheit).
-* § 9 und § 12 stehen in `VbgCampG.Verfahren`; § 13 Abs 3 ist die Anordnung nach Abs 2 („erforderlichenfalls“); der Kostenersatz nach § 18 zweiter Satz.
+* § 9 und § 12 stehen in `VbgCampG.Verfahren`; § 13 Abs 3 ist die Anordnung nach Abs 2 („erforderlichenfalls“); der Kostenersatz nach § 18 zweiter Satz; die Auskunftspflicht nach § 17.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -157,7 +157,7 @@ theorem zutritt_zur_pruefung :
       zutrittZuGewaehren ⟨2026, 9, 1⟩ false true = some false ∧ zutrittZuGewaehren ⟨2013, 12, 31⟩ true true = none := by
   decide
 
-/-- § 18: Unmittelbare Befehls- und Zwangsgewalt zur Herstellung des Zustands nach § 12 Abs 1 zweiter Satz, Abs 2 und § 14 ist nur zulässig, wenn sie zur Abwehr unmittelbar drohender Gefahren für Leben oder Gesundheit erforderlich ist. `none` vor dem 1. Jänner 2014 (früher nicht modelliert, obwohl der Paragraph seit 1981 gilt: die Bezugsbestimmungen sind älter nicht geprüft). -/
+/-- § 18 (Zwangsbefugnisse ohne vorausgegangenes Verfahren; zur Vollstreckung von Bescheiden sagt er nichts): Unmittelbare Befehls- und Zwangsgewalt ohne vorausgegangenes Verfahren zur Herstellung des Zustands nach § 12 Abs 1 zweiter Satz, Abs 2 und § 14 ist nur zulässig, wenn sie zur Abwehr unmittelbar drohender Gefahren für Leben oder Gesundheit erforderlich ist. `none` vor dem 1. Jänner 2014 (früher nicht modelliert, obwohl der Paragraph seit 1981 gilt: die Bezugsbestimmungen sind älter nicht geprüft). -/
 def zwangsgewaltZulaessig (stichtag : Datum) (zustandNachPar12Oder14 : Bool) (unmittelbareGefahr erforderlich : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2014 then none
   else some (if zustandNachPar12Oder14 then Wertung.und unmittelbareGefahr erforderlich else .nein)

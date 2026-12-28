@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 4 Abs 1 und 3, § 7a und § 7b haben seit 1. Oktober 2022 diese Gliederung (§ 16 Abs 5), § 4 Abs 1 seit 1. März 2024 und § 4 Abs 3 seit 1. August 2026 die heutige Fassung; diese Funktionen nehmen einen Stichtag. Anhängige Verfahren führen die bisherigen Vorschriften (§ 16 Abs 6 und 11). Die Funktionen ohne Stichtag (§ 4 Abs 4, §§ 5 und 7 Abs 1) rechnen die heutige Fassung und sind höchstens auf Sachverhalte ab 1. Juli 2013 anzuwenden.
+Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 4 Abs 1 und 3, § 7a und § 7b haben seit 1. Oktober 2022 diese Gliederung (§ 16 Abs 5), § 4 Abs 1 seit 1. März 2024 und § 4 Abs 3 seit 1. August 2026 die heutige Fassung; die Funktionen dazu nehmen einen Stichtag, außer `ausfertigungen` (heutige Fassung). Anhängige Verfahren führen die bisherigen Vorschriften (§ 16 Abs 6 und 11). Die Funktionen ohne Stichtag (§ 4 Abs 4, §§ 5 und 7 Abs 1) rechnen die heutige Fassung (ältere nicht in jedem Punkt verglichen) und sind höchstens auf Sachverhalte ab 1. Juli 2013 anzuwenden.
 
 ## Rechtsprechung
 
@@ -136,7 +136,7 @@ structure Vorhaben where
   keineUnzumutbareBeeintraechtigung : Wertung
   rechtStehtNichtEntgegen : Wertung
 
-/-- § 7 Abs 1: Ist die Bewilligung zu erteilen? Alle Anforderungen müssen erfüllt sein; steht eine fest nicht, ist es `nein`, sonst bei einer offenen Wertung `offen`. -/
+/-- § 7 Abs 1: Ist die Bewilligung zu erteilen? Alle Anforderungen müssen erfüllt sein; steht eine fest nicht, ist es `nein`, sonst bei einer offenen Wertung `offen`. Nicht für Wohnmobil-Campingplätze (§ 12a Abs 1). -/
 def bewilligungZuErteilen (v : Vorhaben) : Wertung :=
   let tat : Wertung := if v.gewidmet && v.kfzAbstellplaetzeGenuegen then .ja else .nein
   Wertung.und tat (Wertung.und v.verkehrsverbindung (Wertung.und v.abgrenzung (Wertung.und v.sanitaerAbwasser
@@ -166,17 +166,18 @@ structure Belegung where
   zelte : Nat
   kraftfahrzeuge : Nat
 
-/-- § 7a: Zulässig sind eines von Wohnmobil, Wohnwagen oder Mobilheim (Z 1), beliebig viele Zelte (Z 2) und ein Kraftfahrzeug (Z 5). Ob ein Wohnmobil auch das eine Kraftfahrzeug der Z 5 ist, sagt der Text nicht: Wohnmobil und Auto zusammen sind deshalb `offen`. Zubehör und bauliche Anlagen nach § 7b Abs 2 sind nicht gezählt. `none` vor dem 1. Oktober 2022 (alte Objekte: `SbgCampG.Uebergang`). -/
+/-- § 7a: Zulässig sind eines von Wohnmobil, Wohnwagen oder Mobilheim (Z 1), beliebig viele Zelte (Z 2) und ein Kraftfahrzeug (Z 5). Ob ein Wohnmobil auch das eine Kraftfahrzeug der Z 5 ist, sagt der Text nicht: Wohnmobil und Auto zusammen sind deshalb `offen`. Zubehör und bauliche Anlagen nach § 7b Abs 2 sind nicht gezählt. `none` vor dem 1. Oktober 2022 (alte Objekte: `SbgCampG.Uebergang`). Nicht für Wohnmobil-Campingplätze (§ 12a Abs 1 und 4). Wohnmobil und Wohnwagen ohne weiteres Kraftfahrzeug sind ebenso `offen` (das Wohnmobil könnte das Kraftfahrzeug sein). -/
 def belegungZulaessig (stichtag : Datum) (b : Belegung) : Option Wertung :=
   if Datum.lt stichtag seit2022 then none
   else some (
-    if 1 < b.wohnmobile + b.wohnwagen + b.mobilheime || 1 < b.kraftfahrzeuge then .nein
+    if 1 < b.wohnwagen + b.mobilheime || 1 < b.wohnmobile || 1 < b.kraftfahrzeuge then .nein
+    else if b.wohnmobile = 1 && b.wohnwagen + b.mobilheime = 1 then (if b.kraftfahrzeuge = 0 then .offen else .nein)
     else if b.wohnmobile = 1 && b.kraftfahrzeuge = 1 then .offen
     else .ja)
 
-/-- **Satz:** Ein Wohnwagen mit Auto und zwei Zelten ist zulässig; ein zweiter Wohnwagen oder ein zweites Auto nicht; ein Wohnmobil mit Auto ist offen. -/
+/-- **Satz:** Ein Wohnwagen mit Auto und zwei Zelten ist zulässig; ein zweiter Wohnwagen oder ein zweites Auto nicht; ein Wohnmobil mit Auto oder mit einem Wohnwagen ist offen. -/
 theorem nur_eine_wohneinheit :
-    belegungZulaessig ⟨2026, 9, 1⟩ ⟨0, 1, 0, 2, 1⟩ = some .ja ∧ belegungZulaessig ⟨2026, 9, 1⟩ ⟨1, 1, 0, 0, 0⟩ = some .nein ∧
+    belegungZulaessig ⟨2026, 9, 1⟩ ⟨0, 1, 0, 2, 1⟩ = some .ja ∧ belegungZulaessig ⟨2026, 9, 1⟩ ⟨1, 1, 0, 0, 0⟩ = some .offen ∧ belegungZulaessig ⟨2026, 9, 1⟩ ⟨1, 1, 0, 0, 1⟩ = some .nein ∧
       belegungZulaessig ⟨2026, 9, 1⟩ ⟨0, 0, 2, 0, 0⟩ = some .nein ∧ belegungZulaessig ⟨2026, 9, 1⟩ ⟨0, 1, 0, 0, 2⟩ = some .nein ∧
       belegungZulaessig ⟨2026, 9, 1⟩ ⟨1, 0, 0, 0, 1⟩ = some .offen ∧ belegungZulaessig ⟨2026, 9, 1⟩ ⟨1, 0, 0, 0, 0⟩ = some .ja ∧
       belegungZulaessig ⟨2022, 9, 30⟩ ⟨2, 2, 0, 0, 0⟩ = none := by

@@ -32,7 +32,7 @@ open AustrianLawLean.BgldFLG.Plan in
     **Antwort:** Ja. Die Änderung wird gesondert in Geld ausgeglichen, eine Steigerung zahlen Sie an die
     Zusammenlegungsgemeinschaft. -/
 theorem frage_bgld_wertsteigerung :
-    bodenwertaenderung ⟨2026, 12, 28⟩ true ⟨2026, 10, 1⟩ (some ⟨2026, 9, 1⟩) = some .inGeld ∧
+    bodenwertaenderung ⟨2026, 12, 28⟩ true false ⟨2026, 10, 1⟩ (some ⟨2026, 9, 1⟩) = some .inGeld ∧
       geldfluss ⟨2026, 12, 28⟩ true true = some .anGemeinschaft := by decide
 
 open AustrianLawLean.KtnFLG.Plan in
@@ -61,15 +61,15 @@ theorem frage_bgld_ausnahme : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja =
 open AustrianLawLean.KtnFLG.Flurbereinigung in
 /-- **Frage:** Sie und Ihre Nachbarin tauschen in Kärnten in einem Flurbereinigungsvertrag Grundstücke, den die Agrarbehörde mit
     Bescheid für die Flurbereinigung erforderlich erklärt hat. Eine Bank, die ein Recht
-    daran hat, stimmt nicht zu, hätte aber keinen erheblichen Nachteil. Scheitert der Tausch im Grundbuch?
+    daran hat, stimmt nicht zu, hätte aber keinen erheblichen Nachteil. Scheitert der Tausch an der fehlenden Zustimmung der Bank?
     **Antwort:** Nein. Die Agrarbehörde ersetzt die fehlende Einwilligung durch Bescheid. -/
 theorem frage_ktn_tausch : grundbuchHandlung ⟨2026, 12, 28⟩ .vertragVerbuecherungsfaehig false true .nein = some .einwilligungErsetzen := by decide
 
 open AustrianLawLean.KtnFLG.Flurbereinigung in
 /-- **Frage:** Kann in Kärnten statt der großen Zusammenlegung nur eine Flurbereinigung durchgeführt werden, wenn sie bloß eine
     Zwischenlösung bis zu einer späteren Zusammenlegung ist?
-    **Antwort:** Ja. Eine zweckmäßige Zwischenlösung genügt; die Behörde kann das Verfahren so führen. -/
+    **Antwort:** Ja, sie kommt in Betracht, wenn die Zwischenlösung zweckmäßig ist und die Ziele des Gesetzes (§ 1) berücksichtigt sind. Eine Pflicht der Behörde ist das nicht. -/
 theorem frage_ktn_zwischenloesung :
-    flurbereinigung ⟨2026, 12, 28⟩ { Flurverfassung.Plan.musterVorhaben with zwischenloesung := .ja } = .ja := by decide
+    flurbereinigung ⟨2026, 12, 28⟩ { Flurverfassung.Plan.musterVorhaben with zwischenloesung := .ja } .ja = .ja := by decide
 
 end AustrianLawLean.Fragen.FlurbereinigungPlan

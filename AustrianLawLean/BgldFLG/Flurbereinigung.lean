@@ -30,21 +30,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Stammfassung in Kraft seit 22. Oktober 1970. §§ 35, 37, 38 und 41 bis 43 haben nach RIS eine Fassung. § 33 Abs 2 (Grundstücke
 außerhalb der Weinbaufluren) steht erst seit 8. September 1979 im Text (LGBl. Nr. 55/1979); für frühere Stichtage antwortet
 `ausserhalbEinbeziehbar` mit `offen`. § 44 hatte bis 7. September 1979 (`LBG12001443`) eine zusätzliche Ziffer über die
-Berufung; die hier modellierten Regeln standen auch damals (dort Z 6 und Z 7). § 45 (Fassung seit 9. Juli 1996) unterscheidet
+Berufung; die hier modellierten Regeln standen auch damals (mit anderer Zählung). § 45 (Fassung seit 9. Juli 1996) unterscheidet
 sich von der früheren (`LBG12006084`) nur im Zitat des AVG. Vor dem 22. Oktober 1970 geben die Funktionen `none` oder `offen`.
 
 ## Rechtsprechung
 
 Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): § 42: 0 Treffer, § 43: 2, § 44: 0, § 45: 2.
 
-* VwGH 92/07/0143, 22. September 1992 (§§ 43, 45): Zur ‚Aufhebung‘ einer Miteigentumsgemeinschaft durch Kauf der Anteile
- ; die Regeln dieses Moduls berührt das nicht.
+* VwGH 92/07/0143, 22. September 1992 (§§ 43, 45): Zur ‚Aufhebung‘ einer Miteigentumsgemeinschaft durch Kauf der Anteile; die Regeln dieses Moduls berührt das nicht.
 * VwGH 2003/16/0036, 25. März 2004 (§ 45 Abs 2): betrifft die amtswegige Veranlassung der Durchführung im Grundbuch in einem
   Einzelfall.
 
 ## Lesarten
 
 * **Ausnahmen von Nutzungsbeschränkungen:** „nur aus wichtigen Gründen des Forstschutzes“: ein anderer Grund genügt nicht.
+* **Feststellungsbescheid im Grundbuch vorausgesetzt:** Dass die Behörde die Einigung nach § 45 Abs 1 festgestellt hat, ist keine Eingabe.
+* **Rebersatz je Teil:** § 35 Abs 1 lässt den Ersatz teilen (‚soweit‘); die Funktion antwortet für den Teil, für den gefragt wird.
+* **Außerhalb der Weinbaufluren:** ‚Flureinteilung und zur Herstellung gemeinsamer Anlagen‘ führt das Modell als ‚oder‘.
 * **Unbedingt notwendiges Ausmaß:** Die Notwendigkeit ist eine Wertung; das Modell prüft die Lage der Grundstücke nur über die Eingabe.
 
 ## Befunde
@@ -55,6 +57,7 @@ Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): �
 
 ## Nicht modelliert
 
+* § 45 Abs 1 Satz 2 (von sonst vorgesehenen Bescheiden kann abgesehen werden).
 * § 32 und § 36 (sinngemäße Anwendung des 1. Abschnitts) als Verweise; § 34 (Bewertung außerhalb der Weinbaufluren nach § 12,
   Rebanlagen nach dem Ertragswert); § 35 Abs 1 Satz 2 außer der Reihenfolge Zuweisung vor Geld; § 37 nur als Eingabe.
 * § 39 (Grenzfeststellung wie in Kärnten, mangels Einvernehmens nach § 88 Abs 2).
@@ -66,7 +69,7 @@ Am 28. Dezember 2026 beim VwGH nach `FlVfLG Bgld 1970` gesucht (Rechtssätze): �
 * Übergangsbestimmungen: nicht untersucht für anhängige Verfahren.
 -/
 
--- Modultabelle: §§ 33, 35, 38, 41, 42 Abs 2 und 43 bis 45 Bgld. FLG (Weingarten- und Waldzusammenlegung, Flurbereinigung) | `nur_forstschutz`, `grundbuch_ohne_nachweis`
+-- Modultabelle: §§ 33, 35, 38, 41, 42 Abs 2, 43 und 45 Bgld. FLG (Weingarten- und Waldzusammenlegung, Flurbereinigung) | `nur_forstschutz`, `grundbuch_ohne_nachweis`
 
 namespace AustrianLawLean.BgldFLG.Flurbereinigung
 
@@ -103,7 +106,7 @@ inductive Rebersatz where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 1 Sätze 2 und 3: Zuweisung von Rebanlagen, soweit tunlich und vereinbar, sonst Geld. -/
+/-- § 35 Abs 1 Sätze 2 und 3: Zuweisung von Rebanlagen, soweit tunlich und vereinbar, sonst Geld; die Antwort gilt für den Teil, für den gefragt wird. -/
 def rebersatz (stichtag : Datum) (tunlichUndVereinbar : Wertung) : Option Rebersatz :=
   if gilt inKraft stichtag then
     some (match tunlichUndVereinbar with | .ja => .rebanlagen | .nein => .geld | .offen => .offen)
@@ -113,9 +116,9 @@ example : rebersatz ⟨2026, 12, 28⟩ .ja = some .rebanlagen ∧ rebersatz ⟨2
 
 /-! ## § 37 bis § 42: Waldgrundstücke -/
 
-/-- § 38 Satz 2: Ausnahmen nur aus wichtigen Gründen des Forstschutzes; `andererWichtigerGrund` ändert nichts. -/
+/-- § 38 Satz 2: Ausnahmen nur aus wichtigen Gründen des Forstschutzes; `andererWichtigerGrund` ändert nichts. `nein` ohne Grund des Forstschutzes, sonst `offen` (nur notwendige Bedingung). -/
 def ausnahmeBewilligbar (stichtag : Datum) (forstschutzWichtig _andererWichtigerGrund : Wertung) : Wertung :=
-  if gilt inKraft stichtag then forstschutzWichtig else .offen
+  if gilt inKraft stichtag then (match forstschutzWichtig with | .nein => .nein | _ => .offen) else .offen
 
 /-- Ein anderer Grund ändert am Ergebnis nichts. -/
 theorem andere_gruende_unerheblich (d : Datum) (f w w' : Wertung) : ausnahmeBewilligbar d f w = ausnahmeBewilligbar d f w' := rfl
@@ -125,7 +128,7 @@ theorem nur_forstschutz (d : Datum) (w : Wertung) (h : gilt inKraft d = true) : 
   simp [ausnahmeBewilligbar, h]
 
 example : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .nein ∧
-    KtnFLG.Flurbereinigung.ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .ja := by decide
+    KtnFLG.Flurbereinigung.ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .offen := by decide
 
 /-- § 41: Maßstab der Aufbringung für gemeinsame Anlagen und Maßnahmen. -/
 def aufbringungsmassstab (stichtag : Datum) (uebereinkommen vorschuss einteilungSteht : Bool) : Option Massstab :=

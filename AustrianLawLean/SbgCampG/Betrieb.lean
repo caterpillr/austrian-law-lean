@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 8a und § 11 Abs 2 gelten in dieser Fassung seit 1. Oktober 2022 (§ 16 Abs 5), § 8 Abs 2 seit 1. August 2026 (§ 16 Abs 10); diese Funktionen nehmen einen Stichtag und geben davor `none`. Die Funktionen ohne Stichtag (§ 8 Abs 1, § 9, § 10 Satz 1, § 11 Abs 5 und 6) sind nur auf Sachverhalte ab 1. Juli 2013 anzuwenden.
+Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 8a und § 11 Abs 2 gelten in dieser Fassung seit 1. Oktober 2022 (§ 16 Abs 5), § 8 Abs 2 seit 1. August 2026 (§ 16 Abs 10); diese Funktionen nehmen einen Stichtag und geben davor `none`. Die Funktionen ohne Stichtag (§ 8 Abs 1, § 9, § 10 Satz 1, § 11 Abs 5 und 6) rechnen die heutige Fassung (ältere nicht in jedem Punkt verglichen) und sind höchstens auf Sachverhalte ab 1. Juli 2013 anzuwenden.
 
 ## Rechtsprechung
 
@@ -25,7 +25,7 @@ Abfrage im RIS am 28. Dezember 2026. VwGH, Suche ‚Campingplatzgesetz 8a‘: ke
 
 ## Befunde
 
-* **Verkauf oder Dauerrecht an einem Stellplatz ist nichtig, außer der Eigentümer hat höchstens fünf (`eigentum_bis_fuenf`).**
+* **Wer mehr als fünf Stellplätze im Eigentum hat, darf, außer von Todes wegen, an ihnen nur Bestandrechte zu ausschließlich touristischen Zwecken einräumen (`eigentum_bis_fuenf`).**
 * **Wer höchstens fünf Stellplätze hat, ist von Abs 1 ausgenommen; ob auch die Nichtigkeit des Abs 2 dann nicht gilt, führt das Modell als offen (`nichtigkeit_bei_ausnahme`).**
 * **Die Platzordnung braucht Deutsch und Englisch und die Notrufnummern von Feuerwehr, Polizei und Rettung (`platzordnung_ohne_englisch`).**
 
@@ -55,7 +55,7 @@ def seit2026 : Datum := ⟨2026, 8, 1⟩
 
 /-! ## Betriebsaufnahme (§ 8) -/
 
-/-- § 8 Abs 1: Darf der Betrieb aufgenommen werden? `fertig` ist die Fertigstellung, `konform` die Übereinstimmung mit Gesetz und Errichtungsbewilligung. Ob auch die Anzeige nach Abs 2 Bedingung ist, sagt der Text nicht. -/
+/-- § 8 Abs 1: Darf der Betrieb aufgenommen werden? `fertig` ist die Fertigstellung, `konform` die Übereinstimmung mit Gesetz und Errichtungsbewilligung. Ob auch die Anzeige nach Abs 2 Bedingung ist, sagt der Text nicht. Nicht für Wohnmobil-Campingplätze (§ 12a Abs 1). -/
 def betriebDarfBeginnen (fertig : Bool) (konform : Wertung) : Wertung :=
   if fertig then konform else .nein
 
@@ -146,7 +146,7 @@ theorem einrichtungen_faelle :
       einrichtungenInOrdnung .ja .nein .ja = .nein ∧ einrichtungenInOrdnung .ja .ja .offen = .offen := by
   decide
 
-/-- § 9 Abs 4: Darf der Inhaber oder Verantwortliche den Zutritt verbieten oder den weiteren Aufenthalt verwehren? `erwartbarStoerend`: bekannt oder mit großer Wahrscheinlichkeit zu erwarten (vor dem Zutritt); `stoert`: Trunkenheit oder Verhalten stört Ruhe und Ordnung oder erregt berechtigtes Ärgernis (Gäste). -/
+/-- § 9 Abs 4 (eine Befugnis; `nein` heißt nur ‚nicht nach § 9 Abs 4‘): Darf der Inhaber oder Verantwortliche den Zutritt verbieten oder den weiteren Aufenthalt verwehren? `erwartbarStoerend`: bekannt oder mit großer Wahrscheinlichkeit zu erwarten (vor dem Zutritt); `stoert`: Trunkenheit oder Verhalten stört Ruhe und Ordnung oder erregt berechtigtes Ärgernis (Gäste). -/
 def zutrittVerbieten (gast : Bool) (erwartbarStoerend stoert : Wertung) : Wertung :=
   if gast then stoert else erwartbarStoerend
 

@@ -45,17 +45,20 @@ Gelesen sind die folgenden, die übrigen nicht:
 ## Lesarten
 
 * **Ausnahmen von Nutzungsbeschränkungen:** Der Forstschutz ist ein Beispiel für einen wichtigen Grund, nicht der einzige.
+* **Feststellungsbescheid im Grundbuch vorausgesetzt:** Dass die Behörde die Einigung nach Abs 1 als erforderlich festgestellt hat, ist keine Eingabe der Grundbuchfunktionen, sondern vorausgesetzt.
 * **Flurbereinigungsübereinkommen im Grundbuch:** Der Text ordnet die Veranlassung an, „wenn die Eigentümer die Einwilligung der
   bücherlich Berechtigten in die lastenfreie Abschreibung der Grundstücke nachweisen“; ohne Nachweis sagt er, außer für den
   Tausch, nichts. Für einen Flurbereinigungsvertrag, der kein Tausch ist, ordnet Abs 3 nichts an.
 
 ## Befunde
 
-* **Mehr als Forstschutz (`ausnahme_aus_anderem_grund`):** Kärnten lässt jeden wichtigen Grund zu, das Burgenland nur den
+* **Mehr als Forstschutz (`ausnahme_aus_anderem_grund`):** Kärnten schließt keinen wichtigen Grund aus, das Burgenland alle außer dem
   Forstschutz (`BgldFLG.Flurbereinigung.ausnahmeBewilligbar`).
 
 ## Nicht modelliert
 
+* § 46 Abs 1 Satz 2 (von sonst vorgesehenen Bescheiden kann abgesehen werden).
+* Mangel in der Agrarstruktur als Voraussetzung (VwGH 2010/07/0165).
 * § 38 (der 2. Abschnitt gilt für Gebiete überwiegend aus Waldgrundstücken): eine Tatsache ohne eigene Rechnung.
 * § 45 Z 1, 2, 3 und 5 (Einleitung mit Bescheid, Bezeichnung der Grundstücke, Gemeinschaft und Organe, Flurbereinigungsplan) und
   Z 4 (gesonderte Pläne können entfallen).
@@ -67,7 +70,7 @@ Gelesen sind die folgenden, die übrigen nicht:
 * Übergangsbestimmungen: nicht untersucht für anhängige Verfahren.
 -/
 
--- Modultabelle: §§ 38 bis 46 K-FLG (Waldzusammenlegung, Wirtschaftswald, Flurbereinigung, Verträge und Übereinkommen) | `ausnahme_aus_anderem_grund`, `zustimmung_grenze`
+-- Modultabelle: §§ 39, 41 bis 44 und 46 K-FLG (Waldzusammenlegung, Wirtschaftswald, Flurbereinigung, Verträge und Übereinkommen) | `ausnahme_aus_anderem_grund`, `zustimmung_grenze`
 
 namespace AustrianLawLean.KtnFLG.Flurbereinigung
 
@@ -107,14 +110,15 @@ example : grenzfeststellung ⟨2026, 12, 28⟩ true true false = some .grenzkata
     grenzfeststellung ⟨2026, 12, 28⟩ false true false = some .nachParagraph14 := by decide
 
 /-- § 41 Satz 2: Eine Ausnahme von einer Nutzungsbeschränkung darf nur aus wichtigen Gründen bewilligt werden. `forstschutz`
-ist einer davon; `andererWichtigerGrund` die Wertung über einen anderen. -/
+ist einer davon; `andererWichtigerGrund` die Wertung über einen anderen. `nein`, wenn kein Grund vorliegt; sonst `offen`,
+weil der Satz nur eine notwendige Bedingung nennt. -/
 def ausnahmeBewilligbar (stichtag : Datum) (forstschutz andererWichtigerGrund : Wertung) : Wertung :=
-  if gilt inKraft stichtag then forstschutz.oder andererWichtigerGrund else .offen
+  if gilt inKraft stichtag then (match forstschutz.oder andererWichtigerGrund with | .nein => .nein | _ => .offen) else .offen
 
-/-- Ein anderer wichtiger Grund genügt in Kärnten, auch ohne Forstschutz. -/
-theorem ausnahme_aus_anderem_grund : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .ja := by decide
+/-- Ein anderer wichtiger Grund schließt die Ausnahme in Kärnten nicht aus, auch ohne Forstschutz. -/
+theorem ausnahme_aus_anderem_grund : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .ja = .offen := by decide
 
-example : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .nein = .nein ∧ ausnahmeBewilligbar ⟨2026, 12, 28⟩ .ja .nein = .ja := by decide
+example : ausnahmeBewilligbar ⟨2026, 12, 28⟩ .nein .nein = .nein ∧ ausnahmeBewilligbar ⟨2026, 12, 28⟩ .ja .nein = .offen := by decide
 
 /-- § 42: Maßstab der Aufbringung für gemeinsame Anlagen und Maßnahmen. -/
 def aufbringungsmassstab (stichtag : Datum) (uebereinkommen vorschuss einteilungSteht : Bool) : Option Massstab :=
@@ -137,11 +141,11 @@ example : wirtschaftswaldAenderung ⟨2026, 12, 28⟩ 10000 4999 false = some fa
 
 /-! ## § 44 und § 45: Flurbereinigung -/
 
-/-- § 44: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? -/
-def flurbereinigung (stichtag : Datum) (v : Vorhaben) : Wertung :=
-  if gilt inKraft stichtag then flurbereinigungMoeglich v else .offen
+/-- § 44: Kommt ein Flurbereinigungsverfahren an Stelle der Zusammenlegung in Betracht? `zieleBeruecksichtigt`: Die Ziele des § 1 sind mit zu berücksichtigen (VwGH 2006/07/0063, 27. November 2008). Ein Mangel in der Agrarstruktur (VwGH 2010/07/0165) wird nicht geprüft. -/
+def flurbereinigung (stichtag : Datum) (v : Vorhaben) (zieleBeruecksichtigt : Wertung) : Wertung :=
+  if gilt inKraft stichtag then (flurbereinigungMoeglich v).und zieleBeruecksichtigt else .offen
 
-example : flurbereinigung ⟨2026, 12, 28⟩ { musterVorhaben with zwischenloesung := .ja } = .ja := by decide
+example : flurbereinigung ⟨2026, 12, 28⟩ { musterVorhaben with zwischenloesung := .ja } .ja = .ja := by decide
 
 /-! ## § 46: Verträge und Übereinkommen -/
 

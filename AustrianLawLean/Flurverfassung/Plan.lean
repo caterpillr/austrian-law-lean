@@ -76,12 +76,12 @@ def zustimmungNoetig (alt neu : Nat) : Option Bool :=
   if alt = 0 then none
   else some (decide (alt < 2 * (if alt ≤ neu then neu - alt else alt - neu)))
 
-/-- Ob das Flächenausmaß geändert werden darf: mit Zustimmung immer, ohne sie nur bis zur Hälfte. -/
+/-- Ob das Flächenausmaß geändert werden darf: bei vorhandenem Wirtschaftswald mit Zustimmung immer, ohne sie nur bis zur Hälfte. -/
 def waldaenderungZulaessig (alt neu : Nat) (zustimmung : Bool) : Option Bool :=
   (zustimmungNoetig alt neu).map (fun noetig => zustimmung || !noetig)
 
-/-- Für jede alte Fläche: Die Verkleinerung um höchstens die Hälfte und die Vergrößerung um höchstens die Hälfte gehen ohne
-Zustimmung, jeder Quadratmeter darüber hinaus braucht sie. -/
+/-- Für jede gerade alte Fläche, an den vier Grenzpunkten: Verkleinerung und Vergrößerung um genau die Hälfte gehen ohne
+Zustimmung, ein Quadratmeter darüber hinaus braucht sie. -/
 theorem zustimmung_grenze (k : Nat) (hk : 0 < k) :
     zustimmungNoetig (2 * k) k = some false ∧ zustimmungNoetig (2 * k) (k - 1) = some true ∧
     zustimmungNoetig (2 * k) (3 * k) = some false ∧ zustimmungNoetig (2 * k) (3 * k + 1) = some true := by

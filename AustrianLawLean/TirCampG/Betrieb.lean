@@ -84,12 +84,12 @@ theorem fundament_schliesst_aus :
 /-! ## Behördliche Befugnisse (§ 7) -/
 
 /-- § 7 Abs 1 und 2: Dürfen die Organe den Platz betreten? Während der Betriebszeiten im erforderlichen Ausmaß zur Kontrolle von § 5 Abs 2 und § 6; außerhalb nur bei Gefahr im Verzug. -/
-def zutrittZulaessig (inBetriebszeit : Bool) (zurKontrolle : Bool) (gefahrImVerzug : Wertung) : Wertung :=
-  if inBetriebszeit && zurKontrolle then .ja else gefahrImVerzug
+def zutrittZulaessig (inBetriebszeit : Bool) (zurKontrolle : Bool) (erforderlich gefahrImVerzug : Wertung) : Wertung :=
+  Wertung.oder (if inBetriebszeit && zurKontrolle then erforderlich else .nein) gefahrImVerzug
 
 theorem ausserhalb_nur_bei_gefahr :
-    zutrittZulaessig false true .nein = .nein ∧ zutrittZulaessig false true .ja = .ja ∧ zutrittZulaessig true true .nein = .ja ∧
-      zutrittZulaessig true false .nein = .nein ∧ zutrittZulaessig false true .offen = .offen := by
+    zutrittZulaessig false true .ja .nein = .nein ∧ zutrittZulaessig false true .ja .ja = .ja ∧ zutrittZulaessig true true .ja .nein = .ja ∧
+      zutrittZulaessig true false .ja .nein = .nein ∧ zutrittZulaessig false true .ja .offen = .offen ∧ zutrittZulaessig true true .offen .nein = .offen := by
   decide
 
 /-! ## Mängel (§ 8) -/
@@ -104,8 +104,8 @@ inductive Massnahme where
 
 /-- § 8 Abs 1 bis 3: Bei unmittelbarer Gefahr trägt die Behörde die sofort nötigen Maßnahmen ohne weiteres Verfahren auf (Abs 3; das knüpft nur an die Gefahr). Sonst hat der Inhaber einen Mangel mit möglichem Einfluss auf § 5 Abs 2 unverzüglich zu beheben (Abs 1); erst wenn er dem nicht nachkommt (`saeumig`), trägt die Behörde die Maßnahmen mit Frist auf (Abs 2). -/
 def massnahme (einflussMoeglich behoben saeumig unmittelbareGefahr : Bool) : Massnahme :=
-  if behoben then .keine
-  else if unmittelbareGefahr then .sofortOhneVerfahren
+  if unmittelbareGefahr then .sofortOhneVerfahren
+  else if behoben then .keine
   else if !einflussMoeglich then .keine
   else if saeumig then .behoerdeTraegtMitFristAuf
   else .inhaberMussBeheben
@@ -113,7 +113,7 @@ def massnahme (einflussMoeglich behoben saeumig unmittelbareGefahr : Bool) : Mas
 theorem maengel_auftrag :
     massnahme true false false false = .inhaberMussBeheben ∧ massnahme true false true false = .behoerdeTraegtMitFristAuf ∧
       massnahme true false false true = .sofortOhneVerfahren ∧ massnahme false false false true = .sofortOhneVerfahren ∧
-      massnahme true true true true = .keine ∧ massnahme false false true false = .keine := by
+      massnahme true true true true = .sofortOhneVerfahren ∧ massnahme true true true false = .keine ∧ massnahme false false true false = .keine := by
   decide
 
 /-! ## Pflichten und Auskünfte (§§ 6 Abs 3, 7 Abs 4) -/

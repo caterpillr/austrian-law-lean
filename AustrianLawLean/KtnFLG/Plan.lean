@@ -74,7 +74,7 @@ Zu §§ 26, 28, 29, 33 und 37 ist keine eigene Abfrage gemacht.
 * § 26 Abs 2: ob sich aus den Erklärungen (§ 102) etwas anderes ergibt, nur als Tatsache `andersErklaert`.
 * § 29 Abs 3 (Behelfe, die anzuschließen sind).
 * § 27 Abs 1 Satz 2 (Bewertung sinngemäß nach §§ 16, 17 und 20 Abs 3) und § 28 Satz 1 (Vervielfachung auf den Verkehrswert).
-* § 28a (Schadenersatz): `KtnFLG.Abfindung`; § 31 Abs 1: ebenda; § 31 Abs 2 bis 4 und § 32: § 32 in `KtnFLG.Abfindung`.
+* § 28a (Schadenersatz): `KtnFLG.Abfindung`; § 31 Abs 1: ebenda; § 31 Abs 2 bis 4: nicht modelliert; § 32: `KtnFLG.Abfindung`.
 * § 29 Abs 1 (Erlassung nach der Absteckung in der Natur): Reihenfolge ohne eigene Rechnung.
 * § 33 Abs 6 (Ablösen auf gesondertem Konto, Auszahlung an die berechtigten Eigentümer nur mit Zustimmung der Behörde).
 * § 33 Abs 1 Satz 2 Näheres der Überleitungsbestimmungen; § 33 Abs 4 und 5: `KtnFLG.Wirkungen`.
@@ -163,8 +163,8 @@ def massgeblicheUebernahme (vorlaeufig spaeter : Option Datum) : Option Datum :=
   | some v => some v
   | none => spaeter
 
-/-- Rechtsprechungssatz: Eine Änderung nach der vorläufigen Übernahme ist in Geld auszugleichen, auch wenn sie vor der
-endgültigen liegt. -/
+/-- Rechtsprechungssatz am Beispiel: Eine Änderung nach der vorläufigen und vor der endgültigen Übernahme ist in Geld
+auszugleichen. -/
 theorem vorlaeufige_zaehlt :
     bodenwertaenderung ⟨2026, 12, 28⟩ ⟨2026, 6, 1⟩ (massgeblicheUebernahme (some ⟨2026, 5, 1⟩) (some ⟨2026, 9, 1⟩)) = some .inGeld := by
   decide
