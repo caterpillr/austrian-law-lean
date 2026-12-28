@@ -96,9 +96,8 @@ betrifft nur die aufschiebende Wirkung in einer Gewerbesache. Sonst zu diesen Be
 
 * Obduktionen in Krankenanstalten nach dem Krankenanstaltenrecht (§ 10 Abs 2 lässt die Kärntner Krankenanstaltenordnung 1999
   unberührt).
-* §§ 1, 4, 5, 7, 9 (Anzeigeinhalt, Auskünfte, Behandlungsbericht, Befunde, Vergütung), § 6 Abs 2 bis 11 (Bestellung der
-  Totenbeschauer), § 8 Abs 2 und 5, §§ 11 und 12 (Durchführung der Obduktion), § 15 Abs 1, 3 und 4, § 17 (Anlagen), § 16
-  Abs 1, 4 und 6, § 23, § 23a Abs 1 und 3.
+* § 6 Abs 2 bis 11 (Bestellung der Totenbeschauer), § 8 Abs 2 und 5, § 15 Abs 1, 3 und 4, § 16 Abs 1, 4 und 6.
+* §§ 1, 4, 5, 7, 9, 11 und 12 stehen in Teilen in `KtnBStG/Anzeige.lean`, §§ 17, 23 und 23a in `KtnBStG/Anlagen.lean`.
 -/
 
 -- Modultabelle: §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `litD_in_litB`, `ein_nein_genuegt`

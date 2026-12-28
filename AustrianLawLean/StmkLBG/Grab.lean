@@ -122,10 +122,11 @@ Zum **Vorgängergesetz 1992** (nicht zur geltenden Fassung ergangen):
 
 ## Nicht modelliert
 
-* § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten), § 22
-  (Feuerbestattung), § 24 Abs 1 Satz 1 und 2 (Material, Kennzeichnung), Abs 3 im Übrigen (Auflagen) und Abs 4, § 26 bis § 28 (Überführungsverfahren), § 31 (Überführung enterdigter Leichen).
-* § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre), § 36 und § 37
-  (Friedhofsordnung), § 38 Abs 1 und 2, § 39, § 40, § 41 Abs 3 bis 5 im Übrigen.
+* § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten),
+  § 24 Abs 1 Satz 1 und 2 (Material, Kennzeichnung), Abs 3 im Übrigen (Auflagen) und Abs 4. §§ 22, 26 bis 28 und 31
+  stehen in Teilen in `StmkLBG/Ueberfuehrung.lean`.
+* § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre),
+  § 38 Abs 1 und 2, § 41 Abs 3 bis 5 im Übrigen. §§ 36, 37, 39 und 40 stehen in Teilen in `StmkLBG/Friedhof.lean`.
 * Eine Teilmenge der Asche zum Gedenken, eine Mindestzeit und eine Zahl zur Ruhezeit nennt das Gesetz nicht (Negativbefund;
   § 36 lässt die Friedhofsordnung den Turnus der Wiederbelegung regeln).
 * Ein Benützungsrecht an Gräbern mit fester Dauer regelt das StLBG nicht selbst; es verweist auf die Friedhofsordnung (§ 36 Abs 3).
