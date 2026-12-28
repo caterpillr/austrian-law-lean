@@ -7,7 +7,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Tiroler Gemeindeordnung 2001, Gesetzesnummer 20000101, Fassung vom 28. Dezember 2026, CC BY 4.0:
-§ 129 (`LTI40046614`), § 134 (`LTI40017094`), § 135 (`LTI40056186`, seit 14. November 2026; davor `LTI40049782`), § 136 (`LTI40017096`),
+§ 129 (`LTI40046614`), § 133 (`LTI40050189`), § 134 (`LTI40017094`), § 135 (`LTI40056186`, seit 14. November 2026; davor `LTI40049782`), § 136 (`LTI40017096`),
 § 137 (`LTI40017098`), § 138 (`LTI40017099`), § 141 (`LTI40042550`, seit 12. Juli 2019), § 142 (`LTI40033553`), § 142a (`LTI40050190`).
 
 Zitate:
@@ -21,6 +21,8 @@ Zitate:
   Gemeinde in seinem Bestand nicht gefährdet wird und c) die jeweilige Voraussetzung nach Abs. 1 weiterhin vorliegt.“
 * **§ 134 Abs 1:** „Für Gemeindeverbände mit mehr als sieben Gemeinden kann überdies ein Verbandsausschuss gebildet werden, wenn dies der
   Entlastung der Verbandsversammlung dient. Für Gemeindeverbände mit mehr als zwölf Gemeinden ist ein Verbandsausschuss zu bilden.“
+* **§ 133 Abs 1 lit d:** „die hiefür erforderlichen Bestimmungen, wenn für die Beschlussfassung strengere Voraussetzungen als nach den §§ 135 Abs. 3 und
+  136 Abs. 2 festgelegt werden sollen“.
 * **§ 135 Abs 1:** „Sofern in der Satzung nichts anderes bestimmt ist, haben Gemeinden, deren Anteil an der Mittelaufbringung des der
   Neuzusammensetzung der Verbandsversammlung vorangegangenen Finanzjahres des Gemeindeverbandes mehr als 20 v. H. beträgt, weitere Vertreter in
   die Verbandsversammlung zu entsenden, höchstens jedoch einen für je weitere angefangene 10 v. H.“
@@ -74,7 +76,7 @@ Treffer ohne Rechtssatzwortlaut zu diesem Modul). Die Entscheidungstexte wurden 
 
 ## Nicht modelliert
 
-* § 129 Abs 2 (Mindestinhalt), Abs 4, 6 bis 8; §§ 130 bis 132 (Verbände durch Verordnung oder Gesetz); § 133 (Satzung).
+* § 129 Abs 2 (Mindestinhalt), Abs 4, 6 bis 8; §§ 130 bis 132 (Verbände durch Verordnung oder Gesetz); § 133 (Satzung), außer dem Vorbehalt strengerer Beschlussregeln.
 * § 135 Abs 2, 4 und 6 (Vertretung, Videokonferenz, Kundmachung); § 136a (Vertreter der Bediensteten); § 137 Abs 1 und 3; §§ 139, 140, 140a.
 * § 141 Abs 1, 3 Satz 3 und 5, Abs 5 und 6; § 142 Abs 3; § 142a (Verwaltungsgemeinschaften).
 -/
@@ -241,30 +243,37 @@ example : hoechstensWeitere ⟨2027, 1, 4⟩ false 2000 = some 0 ∧ hoechstensW
 /-! ## § 135 Abs 3 und 5, § 136 Abs 2: Beschlussfähigkeit und Mehrheit -/
 
 /-- § 135 Abs 3: Beschlussfähigkeit der Versammlung. In der zweiten Sitzung, einberufen nach Abs 3 Satz 3, kommt es auf die Zahl nicht
-    an; die Ladung wird in beiden Fällen vorausgesetzt. Abweichende Satzung nicht geprüft. -/
-def versammlungBeschlussfaehig (zweiteSitzung eingeladen obmannOderStellvertreter : Bool) (anwesend mitglieder : Nat) : Wertung :=
+    an; die Ladung wird in beiden Fällen vorausgesetzt. `satzungStrenger`: Die Satzung legt strengere Voraussetzungen fest (§ 133 Abs 1 lit d),
+    die das Modell nicht kennt; was schon nach dem Gesetz nicht reicht, bleibt `nein`. -/
+def versammlungBeschlussfaehig (satzungStrenger zweiteSitzung eingeladen obmannOderStellvertreter : Bool) (anwesend mitglieder : Nat) : Wertung :=
   if mitglieder = 0 ∨ mitglieder < anwesend then .offen
-  else Wertung.ofBool (eingeladen && (zweiteSitzung || (obmannOderStellvertreter && mehrAlsHaelfteDerMitglieder anwesend mitglieder)))
+  else if eingeladen && (zweiteSitzung || (obmannOderStellvertreter && mehrAlsHaelfteDerMitglieder anwesend mitglieder)) then
+    (if satzungStrenger then .offen else .ja)
+  else .nein
 
-/-- **Die zweite Sitzung ist immer beschlussfähig, sobald alle ordnungsgemäß geladen sind.** -/
-theorem zweite_immer (o : Bool) (a m : Nat) (h : 0 < m) (ha : a ≤ m) : versammlungBeschlussfaehig true true o a m = .ja := by
+/-- **Ohne strengere Satzung ist die zweite Sitzung immer beschlussfähig, sobald alle ordnungsgemäß geladen sind.** -/
+theorem zweite_immer (o : Bool) (a m : Nat) (h : 0 < m) (ha : a ≤ m) : versammlungBeschlussfaehig false true true o a m = .ja := by
   have hne : ¬ (m = 0 ∨ m < a) := by omega
-  simp [versammlungBeschlussfaehig, hne, Wertung.ofBool]
+  simp [versammlungBeschlussfaehig, hne]
 
-example : versammlungBeschlussfaehig true true false 1 9 = .ja := zweite_immer false 1 9 (by omega) (by omega)
+example : versammlungBeschlussfaehig false true true false 1 9 = .ja := zweite_immer false 1 9 (by omega) (by omega)
 
-example : versammlungBeschlussfaehig false true true 5 9 = .ja ∧ versammlungBeschlussfaehig false true true 5 10 = .nein ∧
-    versammlungBeschlussfaehig false true false 9 9 = .nein ∧ versammlungBeschlussfaehig false false true 9 9 = .nein ∧
-    versammlungBeschlussfaehig false true true 10 9 = .offen ∧ versammlungBeschlussfaehig true true false 0 0 = .offen := by decide
+example : versammlungBeschlussfaehig false false true true 5 9 = .ja ∧ versammlungBeschlussfaehig false false true true 5 10 = .nein ∧
+    versammlungBeschlussfaehig false false true false 9 9 = .nein ∧ versammlungBeschlussfaehig false false false true 9 9 = .nein ∧
+    versammlungBeschlussfaehig false false true true 10 9 = .offen ∧ versammlungBeschlussfaehig false true true false 0 0 = .offen ∧
+    versammlungBeschlussfaehig true false true true 5 9 = .offen ∧ versammlungBeschlussfaehig true false true true 5 10 = .nein := by decide
 
 /-- § 135 Abs 3 und 5: Ergebnis einer Abstimmung: in der Sitzung Mehrheit der Anwesenden, im Umlaufweg Mehrheit aller Mitglieder, denn die
-    nicht abgegebene Stimme gilt als Ablehnung (Lesart). -/
-def beschlussVersammlung (umlauf : Bool) (ja anwesend mitglieder : Nat) : Ergebnis :=
-  einfacheMehrheit ja (if umlauf then mitglieder else anwesend)
+    nicht abgegebene Stimme gilt als Ablehnung (Lesart). Verlangt die Satzung Strengeres (§ 133 Abs 1 lit d), ist nur die Ablehnung sicher. -/
+def beschlussVersammlung (satzungStrenger umlauf : Bool) (ja anwesend mitglieder : Nat) : Ergebnis :=
+  match einfacheMehrheit ja (if umlauf then mitglieder else anwesend) with
+  | .angenommen => if satzungStrenger then .offen else .angenommen
+  | r => r
 
 /-- Beispiel: vier Ja bei fünf Anwesenden genügen in der Sitzung, im Umlauf bei neun Mitgliedern nicht. -/
-example : beschlussVersammlung false 4 5 9 = .angenommen ∧ beschlussVersammlung true 4 5 9 = .abgelehnt ∧
-    beschlussVersammlung true 5 5 9 = .angenommen := by decide
+example : beschlussVersammlung false false 4 5 9 = .angenommen ∧ beschlussVersammlung false true 4 5 9 = .abgelehnt ∧
+    beschlussVersammlung false true 5 5 9 = .angenommen ∧ beschlussVersammlung true false 4 5 9 = .offen ∧
+    beschlussVersammlung true true 4 5 9 = .abgelehnt := by decide
 
 /-- § 135 Abs 3: Die weitere Sitzung ist innerhalb von zwei Wochen einzuberufen. -/
 def weitereSitzungRechtzeitig (erste einberufen : Datum) : Wertung := binnenTagen erste einberufen 14
@@ -286,23 +295,28 @@ def Leitung.stimmen : Leitung → Nat
   | _ => 0
 
 /-- § 136 Abs 2: Der Verbandsausschuss ist beschlussfähig, wenn alle geladen sind, der Obmann oder sein Stellvertreter anwesend ist und
-    insgesamt mindestens drei Stimmberechtigte; ein Obmann, der keine Gemeinde vertritt, zählt nach § 137 Abs 2 nicht mit. -/
-def ausschussBeschlussfaehig (eingeladen : Bool) (obmann stellvertreter : Leitung) (weitereStimmberechtigte : Nat) : Bool :=
-  eingeladen && (obmann != .abwesend || stellvertreter != .abwesend) &&
-    decide (3 ≤ obmann.stimmen + stellvertreter.stimmen + weitereStimmberechtigte)
+    insgesamt mindestens drei Stimmberechtigte; ein Obmann, der keine Gemeinde vertritt, zählt nach § 137 Abs 2 nicht mit. Verlangt die
+    Satzung Strengeres (§ 133 Abs 1 lit d), ist nur das Nein sicher. -/
+def ausschussBeschlussfaehig (satzungStrenger eingeladen : Bool) (obmann stellvertreter : Leitung) (weitereStimmberechtigte : Nat) : Wertung :=
+  if eingeladen && (obmann != .abwesend || stellvertreter != .abwesend) &&
+      decide (3 ≤ obmann.stimmen + stellvertreter.stimmen + weitereStimmberechtigte) then
+    (if satzungStrenger then .offen else .ja)
+  else .nein
 
 /-- **Ein externer Obmann ohne Gemeindevertretung füllt die Zahl drei nicht auf.** -/
-theorem beratender_zaehlt_nicht (e : Bool) (s : Leitung) (w : Nat) (h : s.stimmen + w < 3) :
-    ausschussBeschlussfaehig e .beratend s w = false := by
+theorem beratender_zaehlt_nicht (z e : Bool) (s : Leitung) (w : Nat) (h : s.stimmen + w < 3) :
+    ausschussBeschlussfaehig z e .beratend s w = .nein := by
   have h0 : Leitung.stimmen .beratend = 0 := rfl
   have h3 : ¬ (3 ≤ Leitung.stimmen .beratend + s.stimmen + w) := by rw [h0]; omega
   unfold ausschussBeschlussfaehig
   rw [decide_eq_false h3, Bool.and_false]
+  rfl
 
-example : ausschussBeschlussfaehig true .beratend .abwesend 2 = false := beratender_zaehlt_nicht _ _ _ (by decide)
-example : ausschussBeschlussfaehig true .mitStimme .abwesend 2 = true ∧ ausschussBeschlussfaehig true .beratend .abwesend 3 = true ∧
-    ausschussBeschlussfaehig true .abwesend .mitStimme 1 = false ∧ ausschussBeschlussfaehig true .abwesend .abwesend 5 = false ∧
-    ausschussBeschlussfaehig false .mitStimme .mitStimme 5 = false := by decide
+example : ausschussBeschlussfaehig false true .beratend .abwesend 2 = .nein := beratender_zaehlt_nicht _ _ _ _ (by decide)
+example : ausschussBeschlussfaehig false true .mitStimme .abwesend 2 = .ja ∧ ausschussBeschlussfaehig false true .beratend .abwesend 3 = .ja ∧
+    ausschussBeschlussfaehig false true .abwesend .mitStimme 1 = .nein ∧ ausschussBeschlussfaehig false true .abwesend .abwesend 5 = .nein ∧
+    ausschussBeschlussfaehig false false .mitStimme .mitStimme 5 = .nein ∧
+    ausschussBeschlussfaehig true true .mitStimme .abwesend 2 = .offen := by decide
 
 /-- § 138: Ist die Zahl der Mitglieder des Überprüfungsausschusses zulässig? Die Satzung setzt sie fest, mindestens drei, und alle müssen
     Gemeinderatsmitglieder sein. -/
