@@ -105,3 +105,7 @@ In Altersgrenzen, Fristen und Meldepflichten stehen die Waffenzeilen schon; nich
 * Verordnungen (sichere Verwahrung, minderwirksame Waffen, Kriegsmaterial) sind nicht gelesen; die Seite verweist nur darauf.
 * Getauschte Gewehre nach § 58 Abs 31 und 32: offen wie im Modell `AlteWaffenBehalten`.
 * Waffenverbote in einzelnen Gebäuden (etwa Gerichten) stehen nicht auf der Seite.
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `b92ab186d`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
