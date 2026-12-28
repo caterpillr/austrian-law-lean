@@ -194,10 +194,11 @@ def stimmtMit (a : Abstimmung) (g : Gruppe) : Bool := match a, g with
 def stimmen (a : Abstimmung) : Nat :=
   (([Gruppe.ministerium, .bundesstellen, .laender, .sozialversicherung, .wissenschaft, .patientenanwaltschaft].filter (stimmtMit a)).map mitglieder).sum
 
-/-- **Wer im Board abstimmt:** 24 Stimmen bei Medikamenten für Spital und Praxis, 15 bei Medikamenten nur für das Spital, 18 bei der Zuordnung. Die Patientenanwaltschaft hat nie eine Stimme. -/
+/-- **Wer im Board abstimmt:** 24 Stimmen bei Medikamenten für Spital und Praxis, 15 bei Medikamenten nur für das Spital, 18 bei der Zuordnung. Mitglieder gibt es 25, die Patientenanwaltschaft hat nie eine Stimme. -/
 theorem wer_im_board_abstimmt :
     stimmen (.empfehlung .nahtstelle) = 24 ∧ stimmen (.empfehlung .spital) = 15 ∧ stimmen .zuordnung = 18 ∧
-    [Abstimmung.zuordnung, .empfehlung .spital, .empfehlung .nahtstelle].all (fun a => !stimmtMit a .patientenanwaltschaft) = true ∧ stimmtMit (.empfehlung .spital) .sozialversicherung = false := by decide
+    [Abstimmung.zuordnung, .empfehlung .spital, .empfehlung .nahtstelle].all (fun a => !stimmtMit a .patientenanwaltschaft) = true ∧ stimmtMit (.empfehlung .spital) .sozialversicherung = false ∧
+    ([Gruppe.ministerium, .bundesstellen, .laender, .sozialversicherung, .wissenschaft, .patientenanwaltschaft].map mitglieder).sum = 25 := by decide
 
 /-- § 62e Abs 3 Z 2 Satz 3: Ist die Zuordnung beschlossen? `laenderJa`, `svJa`: Stimmen dafür. `laenderDa`, `svDa`: anwesende Vertreter. Nötig ist die Mehrheit in beiden Gruppen.
     * @key 10010285/p62e/abs3/z2/satz3 -/
@@ -210,13 +211,12 @@ def zuordnungBeschlossen (laenderJa laenderDa svJa svDa : Nat) : Wertung :=
 theorem zuordnung_braucht_beide :
     zuordnungBeschlossen 5 9 5 9 = .ja ∧ zuordnungBeschlossen 5 9 4 9 = .nein ∧ zuordnungBeschlossen 4 9 5 9 = .nein ∧ zuordnungBeschlossen 5 9 4 7 = .offen ∧ zuordnungBeschlossen 4 8 5 9 = .nein := by decide
 
-/-- § 62g Abs 2 Z 1 lit b: Haben Länder und Sozialversicherung zusammen mehr als die Hälfte der Stimmen? Bei Medikamenten für die Nahtstelle müssen sie gemeinsam eine Empfehlung beschließen können.
+/-- § 62g Abs 2 Z 1 lit b: Darf die Geschäftsordnung für Empfehlungen zur Nahtstelle so viele Stimmen verlangen? Länder und Sozialversicherung müssen gemeinsam jedenfalls eine Empfehlung beschließen können, auch wenn alle anderen dagegen sind. `noetig`: Zahl der nötigen Stimmen.
     * @key 10010285/p62g/abs2/z1/litb -/
-def zusammenMehrheit (a : Abstimmung) : Bool :=
-  stimmen a < 2 * (([Gruppe.laender, .sozialversicherung].filter (stimmtMit a)).map mitglieder).sum
+def stimmenzahlZulaessig (noetig : Nat) : Bool := noetig ≤ mitglieder .laender + mitglieder .sozialversicherung
 
-/-- **Länder und Sozialversicherung:** Mit 18 von 24 Stimmen können sie Empfehlungen für die Nahtstelle gemeinsam beschließen, wenn die einfache Mehrheit genügt. -/
-theorem laender_und_sozialversicherung_zusammen : zusammenMehrheit (.empfehlung .nahtstelle) = true ∧ 2 * 18 > stimmen (.empfehlung .nahtstelle) := by decide
+/-- **Länder und Sozialversicherung:** Mit ihren 18 von 24 Stimmen müssen sie Empfehlungen für die Nahtstelle gemeinsam beschließen können. Mehr als 18 Stimmen darf die Geschäftsordnung also nicht verlangen. -/
+theorem laender_und_sozialversicherung_zusammen : stimmenzahlZulaessig 13 = true ∧ stimmenzahlZulaessig 18 = true ∧ stimmenzahlZulaessig 19 = false := by decide
 
 /-- § 62f Abs 3 Satz 2 und 3: Darf ein Mitglied oder beigezogener Fachmann in dieser Sache mitwirken? `beziehungWecktZweifel`: Eine Beziehung zur Pharmaindustrie kann seine Unbefangenheit in Zweifel ziehen. `sonstBefangen`: Es gibt einen anderen Grund.
     * @key 10010285/p62f/abs3/satz2
@@ -237,19 +237,21 @@ theorem vorsitz_bei_der_preisverhandlung : vorsitzPreisverhandlung .spital = .la
 
 /-! ## Zeit (§ 62e Abs 3 Z 3 und Abs 8) -/
 
-/-- § 62e Abs 3 Z 3, § 62g Abs 2 Z 2: Ist das Board mit der Empfehlung heute noch in der Zeit? `zuordnung`: Tag, an dem der Bereich festgelegt wurde. `verlaengert`: Die Zeit wurde verlängert, dann ist es nach fünf Monaten `offen`.
+/-- § 62e Abs 3 Z 3, § 62g Abs 2 Z 2: Ist das Board mit der Empfehlung heute noch in der Zeit? `zuordnung`: Tag, an dem der Bereich festgelegt wurde. `verlaengert`: Die Zeit wurde verlängert, dann ist es nach fünf Monaten `offen`. Auch bei `heute` vor der Festlegung ist es `offen`, dann stimmen die Daten nicht.
     * @key 10010285/p62e/abs3/z3
     * @key 10010285/p62g/abs2/z2 -/
 def empfehlungInDerZeit (zuordnung heute : Datum) (verlaengert : Bool) : Wertung :=
-  if heute.le (zuordnung.plusMonate 5) then .ja else if verlaengert then .offen else .nein
+  if !zuordnung.le heute then .offen else if heute.le (zuordnung.plusMonate 5) then .ja else if verlaengert then .offen else .nein
 
-/-- § 62e Abs 8 Satz 1: Muss das Board die Empfehlung heute schon überprüft haben?
+/-- § 62e Abs 8 Satz 1: Muss das Board die Empfehlung heute schon überprüft haben, hat es aber nicht? Liegt `heute` vor der Empfehlung, stimmen die Daten nicht, das Ergebnis ist `offen`.
     * @key 10010285/p62e/abs8/satz1 -/
-def ueberpruefungUeberfaellig (empfehlung heute : Datum) (ueberprueft : Bool) : Bool := !ueberprueft && !heute.le (empfehlung.plusJahre 5)
+def ueberpruefungUeberfaellig (empfehlung heute : Datum) (ueberprueft : Bool) : Wertung :=
+  if !empfehlung.le heute then .offen else ofBool (!ueberprueft && !heute.le (empfehlung.plusJahre 5))
 
 /-- **Empfehlung in fünf Monaten:** Ist der Bereich am 11. Jänner 2027 festgelegt, hat das Board bis 11. Juni Zeit. Nach fünf Jahren muss es die Empfehlung überprüfen. -/
 theorem empfehlung_in_fuenf_monaten :
     empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ false = .nein ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ true = .offen ∧
-    ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 2⟩ false = false ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = true ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ true = false := by decide
+    ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = .ja ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ true = .nein ∧
+    empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ false = .offen ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2025, 6, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2025, 6, 1⟩ false = .offen := by decide
 
 end AustrianLawLean.KAKuG.Bewertungsboard

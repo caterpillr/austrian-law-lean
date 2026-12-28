@@ -23,7 +23,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §42
 
 ## Zweifel
 
-* **Gefahr im geprüften Ambulatorium:** § 60 Abs 4 nimmt es vom Zutritt nach Abs 2 aus. Abs 5 verlangt bei Gefahr für Patienten aber eine Kontrolle „gemäß Abs. 2“, ohne Ausnahme. Das Modell liest es so, dass die Behörde dann hineindarf.
+* **Gefahr im geprüften Ambulatorium:** § 60 Abs 4 nimmt es vom Zutritt nach Abs 2 aus. Abs 5 verlangt bei Gefahr für Patienten aber eine Kontrolle „gemäß Abs. 2“, ohne Ausnahme. Das Modell liest es so, dass die Behörde dann hineindarf. So auch die Erläuterungen (RV 779 der Beilagen XXIV. GP): »Diese anlassbezogene Überprüfung gilt selbstverständlich auch weiterhin für Krankenanstalten in der Betriebsform selbständiger Ambulatorien.«
 * **Versuch bei der Muttermilch:** § 62 Abs 2 nennt nur den Versuch, eine Kontrolle zu behindern. § 62c nennt ihn nicht.
 
 ## Nicht modelliert

@@ -22,8 +22,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §39
 ## Zweifel
 
 * **Verträge nach dem Fern- und Auswärtsgeschäfte-Gesetz:** § 3 Konsumentenschutzgesetz gilt für sie nicht mehr, es ist jünger als § 62a. Ob ein solcher Vertrag am Krankenbett trotzdem unwirksam ist, ist `offen`. Dasselbe gilt für Versicherungsverträge.
-* **Ambulatorium nach § 3a Abs 4:** Der Absatz erfasst auch Ambulatorien, die der Strukturplan vorsieht, und Verlegungen. Nach dem Wortlaut wären dort Honorare für Kassenleistungen nichtig, nach dem Zweck wohl nicht. Das Ergebnis ist `offen`.
-* **Verlegtes Spital nach § 3 Abs 2a:** Auch dort ist es aus demselben Grund `offen`.
+* **Ambulatorium laut Strukturplan und verlegtes Haus (§ 62b):** Der heutige Wortlaut spricht für `ja`. § 62b verweist ohne Einschränkung auf § 3 Abs 2a und § 3a Abs 4, und beide erfassen heute auch diese Fälle. Der Zweifel kommt aus der Entstehung: Die Regel stammt aus dem Jahr 2010 (damals § 62g, BGBl. I Nr. 61/2010). Damals nannten § 3 Abs 2a und § 3a Abs 4 in der Fassung dieser Novelle nur Häuser, die ausschließlich Leistungen ohne Kassenerstattung anbieten. Die beiden anderen Fälle kamen später dazu, § 62b blieb gleich. Die Erläuterungen (RV 779 der Beilagen XXIV. GP, zu § 62g) verweisen auf die gleiche Regel für Gruppenpraxen in § 52b Abs 4 Ärztegesetz. Sie soll sicherstellen, »dass die tatsächliche Leistungserbringung in den Gruppenpraxen mit dem durch die Zulassung erlaubten Leistungsangebot bzw. mit den von der Zulassung ausgenommenen Leistungen auch tatsächlich übereinstimmt«. Ein Ambulatorium laut Strukturplan und ein verlegtes Haus dürfen aber auch Kassenleistungen anbieten, wenn ihre Bewilligung sie umfasst. Das Ergebnis ist deshalb `offen`.
 * **Einmal jährlich (§ 40 Abs 1 lit e):** Das Modell rechnet ab der letzten Kontrolle. Rechnet man nach Kalenderjahren, wäre auch später rechtzeitig.
 
 ## Nicht modelliert
@@ -59,14 +58,15 @@ def rechnungNoetig (privat : Bool) (z : Zahler) : Wertung :=
 theorem rechnung_im_privatspital :
     rechnungNoetig true .andere = .ja ∧ rechnungNoetig true .oesterreichischeKasse = .offen ∧ rechnungNoetig true .landesgesundheitsfonds = .offen ∧ rechnungNoetig false .andere = .offen := by decide
 
-/-- § 40 Abs 1 lit e: Ist die letzte Kontrolle des Arzneivorrats in einem privaten Ambulatorium noch frisch genug? `haeufigerNoetig`: Wegen der Aufgabe des Ambulatoriums sind kürzere Abstände nötig, und dieser Abstand ist schon überschritten.
+/-- § 40 Abs 1 lit e: Ist die letzte Kontrolle des Arzneivorrats in einem privaten Ambulatorium noch frisch genug? `haeufigerNoetig`: Wegen der Aufgabe des Ambulatoriums sind kürzere Abstände nötig, und dieser Abstand ist schon überschritten. Liegt `heute` vor der letzten Kontrolle, stimmen die Daten nicht, das Ergebnis ist `offen`.
     * @key 10010285/p40/abs1/lite -/
 def vorratKontrolliert (zuletzt heute : Datum) (haeufigerNoetig : Wertung) : Wertung :=
-  und (ofBool (heute.le (zuletzt.plusJahre 1))) haeufigerNoetig.nicht
+  if !zuletzt.le heute then .offen else und (ofBool (heute.le (zuletzt.plusJahre 1))) haeufigerNoetig.nicht
 
 /-- **Arzneivorrat im Ambulatorium:** mindestens einmal im Jahr zu kontrollieren, bei Bedarf öfter. -/
 theorem vorrat_im_ambulatorium_jaehrlich :
-    vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2027, 3, 10⟩ .nein = .ja ∧ vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ .nein = .nein ∧ vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2026, 10, 1⟩ .ja = .nein := by decide
+    vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2027, 3, 10⟩ .nein = .ja ∧ vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ .nein = .nein ∧ vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2026, 10, 1⟩ .ja = .nein ∧
+    vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ .nein = .ja ∧ vorratKontrolliert ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ .nein = .offen := by decide
 
 /-- § 62a: Ist der Vertrag unwirksam, den ein Patient unterschrieben hat? `imSpital`: Er hat während seines Aufenthalts im Spital unterschrieben. `g`: das Geschäft nach § 3 Konsumentenschutzgesetz. `nein` heißt nur, dass § 62a nicht greift.
     * @key 10010285/p62a/t1 -/
@@ -76,10 +76,14 @@ def vertragUnwirksam (imSpital : Bool) (g : KSchG.Ruecktritt.Geschaeft) : Wertun
   else if KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false } then .offen
   else .nein
 
-/-- **Vertrag am Krankenbett:** Kommt ein Vertreter ans Bett, ist der Vertrag unwirksam, soweit § 3 Konsumentenschutzgesetz passt. Ein Rücktritt ist dann nicht nötig. Hat der Patient den Vertreter selbst wegen dieses Vertrags bestellt, greift § 62a nicht. -/
+/-- **Vertrag am Krankenbett:** Kommt ein Vertreter ans Bett, ist der Vertrag unwirksam, soweit § 3 Konsumentenschutzgesetz passt. Ein Rücktritt ist dann nicht nötig. Hat der Patient den Vertreter selbst wegen dieses Vertrags bestellt, greift § 62a meist nicht. Dasselbe gilt, wenn es vorher kein Gespräch gab, und bei sofort erfüllten Kleingeschäften. In diesen drei Fällen greift er aber doch, wenn der Vertreter gegen §§ 54, 57 oder 59 Gewerbeordnung verstoßen hat (§ 3 Abs 5 KSchG). Hat der Patient ohne den Vertreter unterschrieben und ohne dass dieser ihn gedrängt hat, hilft auch ein solcher Verstoß nicht. -/
 theorem vertrag_am_krankenbett :
     vertragUnwirksam true KSchG.Ruecktritt.haustuer = .ja ∧ vertragUnwirksam false KSchG.Ruecktritt.haustuer = .nein ∧
     vertragUnwirksam true { KSchG.Ruecktritt.haustuer with verbraucherAnbahnung := true } = .nein ∧ vertragUnwirksam true { KSchG.Ruecktritt.haustuer with ort := .geschaeftsraeume } = .nein ∧
+    vertragUnwirksam true { KSchG.Ruecktritt.haustuer with verbraucherAnbahnung := true, gewOVerstoss := true } = .ja ∧
+    vertragUnwirksam true { KSchG.Ruecktritt.haustuer with keineBesprechungen := true } = .nein ∧ vertragUnwirksam true { KSchG.Ruecktritt.haustuer with keineBesprechungen := true, gewOVerstoss := true } = .ja ∧
+    vertragUnwirksam true { KSchG.Ruecktritt.haustuer with sofortigeLeistungen := true, ueblichAusserhalb := true, entgeltCent := 2500 } = .nein ∧ vertragUnwirksam true { KSchG.Ruecktritt.haustuer with sofortigeLeistungen := true, ueblichAusserhalb := true, entgeltCent := 2500, gewOVerstoss := true } = .ja ∧
+    vertragUnwirksam true { KSchG.Ruecktritt.haustuer with unternehmerAbwesend := true, gewOVerstoss := true } = .nein ∧ vertragUnwirksam true { KSchG.Ruecktritt.haustuer with unternehmerAbwesend := true, gedraengt := true } = .ja ∧
     vertragUnwirksam true { KSchG.Ruecktritt.haustuer with unterFaggOderVersVG := true } = .offen := by decide
 
 /-- Wie das Haus zu seiner Bewilligung gekommen ist. -/

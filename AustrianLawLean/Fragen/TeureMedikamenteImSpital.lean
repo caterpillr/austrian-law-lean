@@ -29,6 +29,6 @@ theorem frage_wer_stimmt_ab :
 open KAKuG.Bewertungsboard in
 /-- **Frage:** Wie lange dauert es in Österreich, bis das Bewertungsboard eine Empfehlung abgibt? **Antwort:** Fünf Monate, gerechnet ab der Festlegung, ob das Medikament nur ins Spital oder auch in den Übergang zur Praxis gehört (§ 62e Abs 3 KAKuG). Das Board kann diese Zeit verlängern, eine Grenze nennt das Gesetz nicht. Spätestens nach fünf Jahren muss es die Empfehlung überprüfen, und über den Preis wird neu verhandelt. -/
 theorem frage_dauer_der_bewertung :
-    empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ false = .nein ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ true = .offen ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = true := by decide
+    empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ false = .nein ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ true = .offen ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = .ja := by decide
 
 end AustrianLawLean.Fragen.TeureMedikamenteImSpital
