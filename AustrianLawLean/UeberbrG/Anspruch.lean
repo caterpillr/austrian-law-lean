@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Überbrückungshilfengesetz (ÜHG), Gesetzesnummer `10008193`, Stand 28. Dezember 2026, CC BY 4.0:
 § 1 (`NOR40160154`, ab 1. Jänner 2013), § 2 (`NOR40120392`, ab 1. Juli 2010), § 3 (`NOR40022420`, ab 1. Jänner 2002),
-§ 6 (`NOR12113814`, ab 1. Juli 1997), § 7 (`NOR40120393`, ab 1. Juli 2010). Stammfassung BGBl. Nr. 174/1963.
+§ 6 (`NOR12113814`, ab 1. Juli 1997), § 7 (`NOR40120393`, ab 1. Juli 2010), § 13 (`NOR40160155`). Stammfassung BGBl. Nr. 174/1963.
 
 Zitate:
 * § 1 Abs 1: „Scheidet ein Bundesbediensteter, der von der Arbeitslosenversicherungspflicht gemäß § 1 Abs. 2 lit. a
@@ -123,6 +123,9 @@ def vorAlvg (tag : Datum) : Option Datum → Wertung
   | none => ja
   | some a => if lt tag a then ja else if tag = a then Wertung.offen else nein
 
+/-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (§ 13 ÜHG). -/
+def geltungsbeginn2013 : Datum := { jahr := 2013, monat := 1, tag := 1 }
+
 /-- Überbrückungshilfe am Tag `tag` (§ 1 Abs 1 mit §§ 3 und 6). Feststehende Ausschlüsse gehen offenen Fragen vor.
     `zuGewaehren` heißt dem Grunde nach; Höhe und Dauer richten sich nach dem AlVG (§ 2 Abs 1).
     @key 10008193/art1p1/abs1
@@ -132,7 +135,7 @@ def vorAlvg (tag : Datum) : Option Datum → Wertung
 def anspruch (f : Fakten) (tag : Datum) : Ergebnis :=
   if f.dienstgeber = .sonst then .nichtGeregelt
   else if lt tag f.ausscheiden || vorAlvg tag f.alvgAnspruchAb = nein then .nichtZuGewaehren
-  else if lt f.ausscheiden { jahr := 2013, monat := 1, tag := 1 } then .offen
+  else if lt f.ausscheiden geltungsbeginn2013 then .offen
   else if !f.ausgenommen || f.ruhebezug || !f.arbeitslos || !f.arbeitsfaehig || !f.arbeitswillig then
     .nichtZuGewaehren
   else match Wertung.und (Wertung.und (Wertung.und f.anwartschaft f.inBezugsdauer) (Wertung.nicht f.gesperrtOderRuhend))

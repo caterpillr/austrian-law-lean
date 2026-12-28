@@ -127,6 +127,9 @@ def alter (geburt ende antrag : Datum) : Wertung :=
   if alterErreicht geburt ende ende.jahr = alterErreicht geburt ende antrag.jahr
   then alterErreicht geburt ende ende.jahr else offen
 
+/-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (Art. V Abs 25). -/
+def geltungsbeginn2011 : Datum := { jahr := 2011, monat := 1, tag := 1 }
+
 /-- Die Tatsachen zu § 1 Abs 1 SUG. Alle Felder sind Pflichtfelder. -/
 structure Fakten where
   /-- Geburtsdatum. -/
@@ -160,7 +163,7 @@ structure Fakten where
     @nicht-modelliert 10008279/p1/abs2: Bedachtnahmen bei der Zumutbarkeit, Teil der Wertung keineBeschaeftigungVermittelbar
     @nicht-modelliert 10008279/art5: Inkrafttreten und Übergang alter Fälle; gerechnet werden nur Abs 25 (Stichtag) und Abs 30 (Ende 2036) -/
 def anspruch (f : Fakten) : Wertung :=
-  if lt f.antragstag { jahr := 2011, monat := 1, tag := 1 } then offen
+  if lt f.antragstag geltungsbeginn2011 then offen
   else if !lt f.antragstag { jahr := 2036, monat := 1, tag := 1 } then nein
   else if !f.zehnJahreKnappschaft || !f.sechzigMonate || !f.arbeitsfaehig || !f.arbeitswillig || !f.arbeitslos
       || !f.wartezeit then nein
@@ -199,8 +202,8 @@ example : anspruch { beispiel with wartezeit := false } = nein := by decide
     @key 10008279/art5/abs30 -/
 theorem ab_2036_nein (f : Fakten) (h : lt f.antragstag { jahr := 2036, monat := 1, tag := 1 } = false) :
     anspruch f = nein := by
-  have h11 : lt f.antragstag { jahr := 2011, monat := 1, tag := 1 } = false := by
-    simp [lt] at h ⊢
+  have h11 : lt f.antragstag geltungsbeginn2011 = false := by
+    simp [lt, geltungsbeginn2011] at h ⊢
     omega
   simp [anspruch, h, h11]
 
@@ -242,7 +245,7 @@ def vorEnde (tag : Datum) : Option Datum → Wertung
     @key 10008279/p4/abs1 -/
 def laeuftAm (beginnTag : Datum) (invaliditaetspension alterspension : Option Datum) (tag : Datum) : Wertung :=
   if lt tag beginnTag then nein
-  else if lt beginnTag { jahr := 2011, monat := 1, tag := 1 } then offen
+  else if lt beginnTag geltungsbeginn2011 then offen
   else Wertung.und (vorEnde tag invaliditaetspension) (vorEnde tag alterspension)
 
 private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
