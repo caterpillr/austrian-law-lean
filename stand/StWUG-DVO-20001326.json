@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001326",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "StWUG-DVO",
+      "gesetzesnummer": "20001326",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40035431",
+      "hash": "sha256:6d66cbf15e6cd7d3cc6494b33f46653f0393b37e874866920f34ffc911df41dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG-DVO",
+      "gesetzesnummer": "20001326",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40033410",
+      "hash": "sha256:b5b630f017596cb378cd7a8f2ff5a59c8feab430bb2c177eb933394e5b889da5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG-DVO",
+      "gesetzesnummer": "20001326",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40032602",
+      "hash": "sha256:c82ec54cc2645ae71271c18eeaf6ca99fdca4e69dcf9eee956312de9086ca960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG-DVO",
+      "gesetzesnummer": "20001326",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40020294",
+      "hash": "sha256:d9befd34815bbbba862ec0c957ae768d108d2264ff8ad99760b8b102241839fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StWUG-DVO",
+      "gesetzesnummer": "20001326",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40035909",
+      "hash": "sha256:e9a20af1950644eb09e96f3548a08a6c307eb733f544ea1aabf1547c32863d77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StWUGDVO/Verordnung.lean"
+      ]
+    }
+  ]
+}
