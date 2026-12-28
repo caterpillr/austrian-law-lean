@@ -18,6 +18,8 @@ import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.FMedG.Aufzeichnungen
 import AustrianLawLean.KFG.Fahrtschreiber
+import AustrianLawLean.KFG.HistorischeFahrzeuge
+import AustrianLawLean.KFG.TachoUndKilometerstand
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -94,6 +96,8 @@ inductive Zeile
   | betriebskosten
   | bewerbung
   | fahrtschreiber
+  | oldtimer
+  | fahrtschreiberPruefung
   | arzt
   | spital
   | pflege
@@ -135,6 +139,8 @@ def jahre : Zeile → Nat
   | .betriebskosten => 7
   | .bewerbung => 0
   | .fahrtschreiber => 2
+  | .oldtimer => 3
+  | .fahrtschreiberPruefung => 5
   | .arzt => 10
   | .spital => 30
   | .pflege => 10
@@ -174,7 +180,7 @@ theorem tag_danach_beispiel : tagDanach ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ :=
 theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
-    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .arzt, .spital, .pflege,
+    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arzt, .spital, .pflege,
       .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
@@ -248,6 +254,12 @@ theorem zahl_gesundheit :
 /-- § 103 Abs 4 KFG: Schaublätter und Daten des Fahrtschreibers zwei Jahre ab der letzten Eintragung. -/
 theorem zahl_fahrtschreiber :
     KFG.Fahrtschreiber.aufbewahrenBis ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .fahrtschreiber) := by
+  decide +kernel
+
+/-- § 34 Abs 4 KFG: Fahrtenbuch für den Oldtimer drei Jahre ab der letzten Eintragung. § 24 Abs 5b KFG: Prüfnachweise der Werkstatt zum Fahrtschreiber fünf Jahre, für Prüfungen ab 1. Dezember 2026. -/
+theorem zahl_oldtimer_pruefnachweis :
+    KFG.HistorischeFahrzeuge.aufbewahrenBis ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .oldtimer) ∧
+    KFG.TachoUndKilometerstand.pruefnachweisBis ⟨2026, 12, 10⟩ = some (Datum.plusJahre ⟨2026, 12, 10⟩ (jahre .fahrtschreiberPruefung)) := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
