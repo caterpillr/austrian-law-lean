@@ -224,6 +224,9 @@ structure Filiale where
   bueroGeeignet : Wertung
   /-- § 8 Abs 2: Sammelplatz (falls einer entsteht) geeignet, am Standort der Filiale. -/
   sammelplatzGeeignet : Wertung
+  /-- § 8 Abs 2 Satz 4: Lage, Größe und Benützungsrecht durch geeignete Urkunden nachgewiesen (ein Mitbenützungsrecht genügt, wenn es dem
+      geordneten Schischulwesen nicht entgegensteht). -/
+  benuetzungsrechtNachgewiesen : Wertung
 
 /-- § 10 Abs 5: Ist die Filialbewilligung zu erteilen? § 8 Abs 1 lit c (Stellvertreter bei anderer Gemeinde) und § 8 Abs 2 am Standort der
     Filiale. `none` vor dem 1. 12. 2018; ein damals anhängiges Verfahren (§ 37 Abs 9): `offen`.
@@ -232,7 +235,8 @@ structure Filiale where
 def filialeZuBewilligen (stichtag : Datum) (f : Filiale) : Option Wertung :=
   if Datum.lt stichtag inkraft2018 then none
   else if f.altverfahren then some offen
-  else some (und (ofBool (!f.andereGemeinde || f.stellvertreter)) (und f.bueroGeeignet f.sammelplatzGeeignet))
+  else some (und (ofBool (!f.andereGemeinde || f.stellvertreter))
+    (und (und f.bueroGeeignet f.sammelplatzGeeignet) f.benuetzungsrechtNachgewiesen))
 
 /-! ## Snowboardlehrer-Prüfungen (§ 18b Abs 2) -/
 
@@ -363,13 +367,15 @@ theorem bezeichnung_beschraenkt :
 
 /-- Büro und Sammelplatz geeignet: in derselben Gemeinde ohne Stellvertreter, in einer anderen nur mit. -/
 theorem filiale_voraussetzungen :
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja⟩ = some ja ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, false, ja, ja⟩ = some nein ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, ja, ja⟩ = some ja ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, offen, ja⟩ = some offen ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, nein⟩ = some nein ∧
-    filialeZuBewilligen ⟨2018, 11, 30⟩ ⟨false, false, false, ja, ja⟩ = none ∧
-    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, false, false, ja, ja⟩ = some offen := by
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja, ja⟩ = some ja ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, false, ja, ja, ja⟩ = some nein ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, ja, ja, ja⟩ = some ja ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, true, true, offen, ja, ja⟩ = some offen ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, nein, ja⟩ = some nein ∧
+    filialeZuBewilligen ⟨2018, 11, 30⟩ ⟨false, false, false, ja, ja, ja⟩ = none ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨true, false, false, ja, ja, ja⟩ = some offen ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja, nein⟩ = some nein ∧
+    filialeZuBewilligen ⟨2026, 1, 1⟩ ⟨false, false, false, ja, ja, offen⟩ = some offen := by
   decide
 
 theorem snowboard_pruefungen_grenzen :
@@ -381,5 +387,7 @@ theorem snowboard_pruefungen_grenzen :
     zulassungDiplomVoraussetzung ⟨2026, 1, 1⟩ true 6 100 = none ∧
     zulassungDiplomVoraussetzung ⟨2013, 12, 30⟩ true 6 6 = none := by
   decide
+
+example : filialeZuBewilligen inkraft2018 ⟨false, false, false, ja, ja, ja⟩ = some ja := by decide
 
 end AustrianLawLean.SbgSSchG.Snowboard

@@ -158,6 +158,7 @@ import AustrianLawLean.TMSG.Verfahren
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KtnSSchG.Ausbildung
 import AustrianLawLean.SbgSSchG.Ausbildung
+import AustrianLawLean.SbgSSchG.Snowboard
 import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.SbgLVBG.Abfertigung
@@ -2375,14 +2376,16 @@ theorem schilehrerKaernten_ab (g t : Datum) (h : Datum.lt t KtnSSchG.Betrieb.ink
     KtnSSchG.Betrieb.alterErreicht, KtnSSchG.Betrieb.Zulassung.alter, h, alter]
   cases Datum.vollendetAmAnfang g t 15 <;> cases Datum.vollendetAmAnfang g t 16 <;> decide
 
-/-- §§ 17, 18 und 18a Salzburger Schischulgesetz: Anwärterprüfung ab 16, staatliche Ausbildung und Schiführer ab 18. -/
+/-- §§ 17, 18, 18a und 18b Salzburger Schischulgesetz: Anwärterprüfungen für Schi- und Snowboardlehrer ab 16, staatliche Ausbildung und Schiführer ab 18. -/
 theorem schilehrerSalzburg_ab (g t : Datum) (h : Datum.lt t ⟨2013, 12, 31⟩ = false) (h' : Datum.lt t ⟨2000, 1, 1⟩ = false) :
     SbgSSchG.Ausbildung.alterAnwaerterpruefung g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg)) ∧
+    SbgSSchG.Snowboard.alterAnwaerter g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg)) ∧
     SbgSSchG.Ausbildung.alterSchifuehrer g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2)) ∧
     (SbgSSchG.Ausbildung.zulassungStaatlich g t true true ja = some ja ↔
       Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2) = true) := by
+  have h'' : Datum.lt t SbgSSchG.Snowboard.inkraft2013 = false := h
   simp only [SbgSSchG.Ausbildung.alterAnwaerterpruefung, SbgSSchG.Ausbildung.alterSchifuehrer,
-    SbgSSchG.Ausbildung.zulassungStaatlich, h, h', alter]
+    SbgSSchG.Snowboard.alterAnwaerter, SbgSSchG.Ausbildung.zulassungStaatlich, h, h', h'', alter]
   cases Datum.vollendetAmAnfang g t 18 <;> simp [und, ofBool]
 
 /-- § 5 Abs 3 FHG: Die Studienberechtigungsprüfung an einer Fachhochschule steht (bei sonst erfüllten Voraussetzungen) genau ab

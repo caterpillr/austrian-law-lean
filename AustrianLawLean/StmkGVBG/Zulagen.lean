@@ -188,16 +188,22 @@ def nachAbberufungOderAblauf (alt : Nat) (neu : Option Nat) : Option Nat :=
 def mindestensJahre (beginn letzterTag : Datum) (n : Nat) : Bool := (beginn.plusJahre n).le letzterTag.folgetag
 
 /-- § 21a Abs 7: Ergänzungszulage in Cent (nach § 20 Abs 3 auf zehn Cent gerundet) nach nicht zu vertretender Abberufung, ab
-dem folgenden Monatsersten. `dreiJahre`, `sechsJahre`: Mindestbezug erreicht (`mindestensJahre`); `neueVorgesehen`: für die neue
+dem folgenden Monatsersten. `nichtZuVertreten`: ob der Vertragsbedienstete den Grund der Abberufung nicht zu vertreten hat (bei `nein`
+gibt es die Zulage nicht, bei `offen` kein Ergebnis). `none` auch, wenn sechs Jahre erreicht sein sollen, drei aber nicht. `dreiJahre`, `sechsJahre`: Mindestbezug erreicht (`mindestensJahre`); `neueVorgesehen`: für die neue
 Verwendung ist eine Entschädigung vorgesehen; `befristungAbgelaufen`: die befristete Bestellung endete ohne Weiterbestellung
 (dann gilt Abs 6, nicht Abs 7).
 
 @key 20001642/p21a/abs7 -/
-def ergaenzung (alt : Nat) (dreiJahre sechsJahre neueVorgesehen befristungAbgelaufen : Bool) : Nat :=
-  if neueVorgesehen || befristungAbgelaufen then 0
-  else if sechsJahre then Bezug.aufZehnCent alt
-  else if dreiJahre then Bezug.aufZehnCent (alt * 75 / 100)
-  else 0
+def ergaenzung (alt : Nat) (nichtZuVertreten : Wertung) (dreiJahre sechsJahre neueVorgesehen befristungAbgelaufen : Bool) : Option Nat :=
+  if sechsJahre && !dreiJahre then none
+  else match nichtZuVertreten with
+    | .nein => some 0
+    | .offen => none
+    | .ja =>
+      some (if neueVorgesehen || befristungAbgelaufen then 0
+        else if sechsJahre then Bezug.aufZehnCent alt
+        else if dreiJahre then Bezug.aufZehnCent (alt * 75 / 100)
+        else 0)
 
 /-- § 21a Abs 7 letzter Satz: die Ergänzungszulage nach Gegenrechnung späterer Erhöhungen.
 
@@ -206,7 +212,7 @@ def ergaenzungRest (zulage spaetereErhoehungen : Nat) : Nat := zulage - spaetere
 
 /-- Der sechsjährige Bezug bringt nie weniger als der dreijährige allein. -/
 theorem sechs_jahre_nie_weniger (alt : Nat) (neu ab : Bool) :
-    ergaenzung alt true false neu ab ≤ ergaenzung alt true true neu ab := by
+    (ergaenzung alt .ja true false neu ab).getD 0 ≤ (ergaenzung alt .ja true true neu ab).getD 0 := by
   unfold ergaenzung Bezug.aufZehnCent
   cases neu <;> cases ab <;> simp
   omega
@@ -289,10 +295,13 @@ example : nachAbberufungOderAblauf 50000 none = some 0 ∧ nachAbberufungOderAbl
     nachAbberufungOderAblauf 50000 (some 60000) = none := by decide
 example : mindestensJahre ⟨2020, 1, 1⟩ ⟨2022, 12, 31⟩ 3 = true ∧ mindestensJahre ⟨2020, 1, 1⟩ ⟨2022, 12, 30⟩ 3 = false ∧
     mindestensJahre ⟨2020, 1, 1⟩ ⟨2025, 12, 31⟩ 6 = true ∧ mindestensJahre ⟨2020, 1, 1⟩ ⟨2025, 12, 30⟩ 6 = false := by decide
-example : ergaenzung 100000 false false false false = 0 ∧ ergaenzung 100000 true false false false = 75000 ∧
-    ergaenzung 100000 true true false false = 100000 ∧ ergaenzung 100000 true true true false = 0 ∧
-    ergaenzung 100000 true true false true = 0 ∧ ergaenzung 100007 true false false false = 75010 := by decide
-example : ergaenzung 100000 true false false false ≤ ergaenzung 100000 true true false false := sechs_jahre_nie_weniger _ _ _
+example : ergaenzung 100000 .ja false false false false = some 0 ∧ ergaenzung 100000 .ja true false false false = some 75000 ∧
+    ergaenzung 100000 .ja true true false false = some 100000 ∧ ergaenzung 100000 .ja true true true false = some 0 ∧
+    ergaenzung 100000 .ja true true false true = some 0 ∧ ergaenzung 100007 .ja true false false false = some 75010 ∧
+    ergaenzung 100000 .nein true true false false = some 0 ∧ ergaenzung 100000 .offen true true false false = none ∧
+    ergaenzung 100000 .ja false true false false = none := by decide
+example : (ergaenzung 100000 .ja true false false false).getD 0 ≤ (ergaenzung 100000 .ja true true false false).getD 0 :=
+  sechs_jahre_nie_weniger _ _ _
 example : ergaenzungRest 75000 20000 = 55000 ∧ ergaenzungRest 75000 80000 = 0 := by decide
 example : abgeltungGebuehrt false 28 0 = .nein ∧ abgeltungGebuehrt false 29 0 = .ja ∧ abgeltungGebuehrt false 40 40 = .nein ∧
     abgeltungGebuehrt false 40 1 = .offen ∧ abgeltungGebuehrt true 1000 0 = .nein := by decide

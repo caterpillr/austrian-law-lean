@@ -117,7 +117,7 @@ SOLL = [
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
-    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437", "SbgSSchG/Ausbildung", "a62f484b5b"),
+    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a + § 18b Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437 LSB40015438", "SbgSSchG/Ausbildung SbgSSchG/Snowboard", "a3f2f9db4f"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
     ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "6bda9f8b4a"),

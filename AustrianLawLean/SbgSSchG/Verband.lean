@@ -325,19 +325,20 @@ def Angelegenheit.vorbehaltenVersammlung : Angelegenheit → Bool
   | _ => true
 
 /-- § 30 Abs 2 Satz 2: Die Vollversammlung hat wenigstens einmal jährlich stattzufinden. `jahre`: die Jahre der abgehaltenen ordentlichen
-    Vollversammlungen; fehlt im Jahr `jahr` eine? **Lesart:** jährlich heißt je Kalenderjahr.
+    Vollversammlungen; ist am `stichtag` für das Jahr `jahr` eine versäumt? Erst, wenn das Jahr abgelaufen ist. **Lesart:** jährlich heißt je
+    Kalenderjahr.
 
     @key 10001085/p30/abs2/satz2 -/
-def versammlungFehltImJahr (jahr : Nat) (jahre : List Nat) : Bool := !jahre.contains jahr
+def versammlungFehltImJahr (stichtag : Datum) (jahr : Nat) (jahre : List Nat) : Bool := decide (jahr < stichtag.jahr) && !jahre.contains jahr
 
 /-- § 30 Abs 11 Satz 3: Ist die schriftliche Einberufung spätestens drei Wochen (21 Tage) vor dem Termin erfolgt? Ob der Tag der
     Absendung (`versendet`) oder des Zugangs (`zugegangen`) zählt, sagt der Text nicht (**Lesarten**); wo beide verschieden ausgehen, `offen`.
     Rückwärtsfrist: fällt der 21. Tag davor auf einen Sonn- oder Feiertag, ist der Zeitraum ab dem vorangehenden Werktag `offen`.
-    `none` für Schreiben vor dem 1. 12. 2018 und Termine vor 2000 (dort rechnet `Datum.toTag` nicht).
+    `none` für Schreiben vor dem 1. 12. 2018, Termine vor 2000 (dort rechnet `Datum.toTag` nicht) und einen Zugang vor der Absendung.
 
     @key 10001085/p30/abs11/satz3 -/
 def einberufungRechtzeitig (k : Fristkalender) (versendet zugegangen termin : Datum) : Option Wertung :=
-  if Datum.lt versendet inkraft2018 || decide (termin.jahr < 2000) then none
+  if Datum.lt versendet inkraft2018 || decide (termin.jahr < 2000) || Datum.lt zugegangen versendet then none
   else
     let a := (Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig versendet.toTag
     let z := (Fristfunktion.rueckwaerts.ende k (termin.toTag - 21)).rechtzeitig zugegangen.toTag
@@ -445,14 +446,16 @@ theorem vorstand_snowboard_veto :
 
 example : Angelegenheit.satzung.vorbehaltenVersammlung = true ∧ Angelegenheit.mitgliedsbeitrag.vorbehaltenVersammlung = true ∧
     Angelegenheit.sonstige.vorbehaltenVersammlung = false := by decide
-example : versammlungFehltImJahr 2026 [2024, 2025] = true ∧ versammlungFehltImJahr 2025 [2024, 2025] = false := by decide
+example : versammlungFehltImJahr ⟨2027, 1, 1⟩ 2026 [2024, 2025] = true ∧ versammlungFehltImJahr ⟨2027, 1, 1⟩ 2025 [2024, 2025] = false ∧
+    versammlungFehltImJahr ⟨2026, 1, 1⟩ 2026 [2024, 2025] = false ∧ versammlungFehltImJahr ⟨2026, 12, 31⟩ 2026 [2024, 2025] = false := by decide
 
 /-- 21 Tage vor dem Termin (Donnerstag, 15. Oktober 2026) ist der 24. September 2026, ein Donnerstag. -/
 theorem sbg_verband_einberufung_grenze :
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 24⟩ ⟨2026, 10, 15⟩ = some ja ∧
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 25⟩ ⟨2026, 9, 25⟩ ⟨2026, 10, 15⟩ = some nein ∧
     einberufungRechtzeitig kalender2026 ⟨2018, 11, 30⟩ ⟨2018, 11, 30⟩ ⟨2019, 1, 15⟩ = none ∧
-    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 24⟩ ⟨1999, 10, 15⟩ = none := by
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 24⟩ ⟨1999, 10, 15⟩ = none ∧
+    einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 23⟩ ⟨2026, 10, 15⟩ = none := by
   decide
 
 /-- Fällt der 21. Tag davor auf einen Sonntag (27. September 2026), bleibt dieser Sonntag offen. -/
@@ -465,5 +468,7 @@ theorem einberufung_sonntag :
 /-- Am 24. September abgesendet, am 28. zugegangen (Termin 15. Oktober): Die Lesarten gehen auseinander. -/
 theorem sbg_einberufung_zugang_offen :
     einberufungRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨2026, 9, 28⟩ ⟨2026, 10, 15⟩ = some offen := by decide
+
+example : einberufungRechtzeitig kalender2026 inkraft2018 inkraft2018 ⟨2019, 1, 15⟩ = some ja := by decide +kernel
 
 end AustrianLawLean.SbgSSchG.Verband

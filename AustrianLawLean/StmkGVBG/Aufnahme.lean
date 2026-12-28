@@ -353,21 +353,21 @@ theorem ab_achtzehn_ungeregelt (p : Nat) : zaehlt false p = none := rfl
 
 /-! ## Dienstprüfung (§ 9b) -/
 
-/-- § 9b Abs 3: Ist eine (weitere) Wiederholung am `antreten` zulässig? `bisher`: Zahl der bisherigen Wiederholungen.
+/-- § 9b Abs 3: Ist eine (weitere) Wiederholung am `antreten` zulässig? `bisher`: Zahl der bisherigen Wiederholungen. `none` vor dem
+14. Oktober 2020 und bei einem Antreten vor dem ersten.
 
 @key 20001642/p9b/abs3 -/
 def wiederholungZulaessig (r : Fristende.Regel) (k : Fristende.Fristkalender) (erstesAntreten antreten : Datum) (bisher : Nat) :
     Option Wertung :=
-  if antreten.lt seit2020 then none else
+  if antreten.lt seit2020 || antreten.lt erstesAntreten then none else
   some (Wertung.und (Wertung.ofBool (decide (bisher < 2))) (fristgerecht r k (erstesAntreten.plusJahre 2) antreten))
 
-/-- Ausgewiesen (folgt aus der Definition): Nach zwei Wiederholungen ist keine weitere zulässig. Die Funktion nimmt ein erstes
-Antreten vor der Wiederholung an. -/
+/-- Ausgewiesen (folgt aus der Definition): Nach zwei Wiederholungen ist keine weitere zulässig. -/
 theorem keine_dritte_wiederholung (r : Fristende.Regel) (k : Fristende.Fristkalender) (e a : Datum) (n : Nat) (h : 2 ≤ n)
-    (ha : a.lt seit2020 = false) : wiederholungZulaessig r k e a n = some .nein := by
+    (ha : a.lt seit2020 = false) (he : a.lt e = false) : wiederholungZulaessig r k e a n = some .nein := by
   have : ¬ n < 2 := by omega
   have hu : ∀ x : Wertung, Wertung.und .nein x = .nein := by intro x; cases x <;> rfl
-  simp [wiederholungZulaessig, ha, this, hu, Wertung.ofBool]
+  simp [wiederholungZulaessig, ha, he, this, hu, Wertung.ofBool]
 
 /-- § 9b Abs 4: Sonderurlaub zur Vorbereitung in Stunden (einmalig). `woche`: eigene, `vollzeit`: volle Wochendienstzeit.
 
@@ -452,10 +452,11 @@ example : vertragAusserKraft .art5 (Fristende.argKalender) true ⟨2027, 3, 1⟩
   ohne_rechtfertigung .art5 _ _ .ja
 example : zaehlt true 26 = some true ∧ zaehlt true 18 = some false := by decide
 example : zaehlt false 18 = none := ab_achtzehn_ungeregelt 18
+example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2025, 3, 2⟩ 0 = none := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2027, 3, 3⟩ 1 = some .ja := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ 1 = some .nein := by decide +kernel
 example : wiederholungZulaessig .keine (Fristende.argKalender) ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ 2 = some .nein :=
-  keine_dritte_wiederholung _ _ _ _ 2 (by decide) (by decide)
+  keine_dritte_wiederholung _ _ _ _ 2 (by decide) (by decide) (by decide)
 example : pruefungsUrlaub false 20 40 = some 10 := by decide +kernel
 example : pruefungsUrlaub false 40 40 = some 20 ∧ pruefungsUrlaub true 40 40 = some 0 ∧
     pruefungsUrlaub false 41 40 = none := by decide +kernel
