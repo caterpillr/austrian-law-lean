@@ -4,6 +4,7 @@ import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.BgldJagdG.Pachtbetrag
+import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.StmkJagdG.Jagdschutz
 import AustrianLawLean.TirJagdG.Jagdschutz
 import AustrianLawLean.TirGO.Gemeindegut
@@ -437,6 +438,7 @@ inductive Zeile
   | sbgVorarbeitenGericht
   | noeWiederherstellung
   | tirRueckuebereignung
+  | bgldRettungEntschaedigung
   | rechnungen
   | allgemeineVerjaehrung
   | vogAntrag
@@ -510,6 +512,7 @@ def dauer : Zeile → Dauer
   | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht => .monate 6
   | .noeWiederherstellung => .monate 3
   | .tirRueckuebereignung => .jahre 2
+  | .bgldRettungEntschaedigung => .wochen 4
   | .urlaubVerjaehrt => .jahre 2
   | .kuendigungsentschaedigung => .monate 6
   | .teilzeitAnkuendigen => .monate 3
@@ -880,6 +883,8 @@ inductive Beginn
   | vertragsende
   | erfuellungGewaehrleistung
   | absendungKopie
+  /-- § 16 Abs 5 Bgld. RettungsG nennt keinen Beginn; die Zeile rechnet als Lesart ab dem Einsatztag. -/
+  | einsatztagRettung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -974,6 +979,7 @@ def beginn : Zeile → Beginn
   | .sbgVorarbeitenGericht => .zustellung
   | .noeWiederherstellung => .verstaendigungRueckuebereignung
   | .tirRueckuebereignung => .rueckuebereignungsAnlass
+  | .bgldRettungEntschaedigung => .einsatztagRettung
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -1124,7 +1130,8 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
   | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
-  | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
+  | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
+  | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
@@ -1604,6 +1611,18 @@ theorem dauer_passt_sozialhilfe_bgld :
     BgldSHG.Verfahren.fruehesterTag .bestattung ⟨2027, 1, 12⟩ = some ⟨2027, 1, 12⟩ ∧
     BgldSHG.Verfahren.fruehesterTag .unterbringung ⟨2027, 1, 12⟩ = none ∧
     BgldSHG.Verfahren.fruehesterTag .sucht ⟨2027, 1, 12⟩ = none := by decide +kernel
+
+/-- § 16 Abs 5 Satz 1 Bgld. RettungsG 2024, örtlicher Dienst gegenüber der Gemeinde, ab dem Einsatztag gerechnet (Lesart): Am
+    letzten Tag der Frist gewahrt, am Tag danach nicht, wenn bis dahin auch nichts aufgegeben wurde. Dasselbe späte Einlangen beim
+    Land im überörtlichen Dienst bleibt offen. -/
+theorem dauer_passt_bgld_rettung :
+    BgldRDG.Pflichten.anspruchGewahrt .oertlich ⟨2027, 1, 12⟩ ((dauer .bgldRettungEntschaedigung).ab ⟨2027, 1, 12⟩) true true .nein
+      = .ja ∧
+    BgldRDG.Pflichten.anspruchGewahrt .oertlich ⟨2027, 1, 12⟩
+      (Datum.plusTage ((dauer .bgldRettungEntschaedigung).ab ⟨2027, 1, 12⟩) 1) true true .nein = .nein ∧
+    BgldRDG.Pflichten.anspruchGewahrt .ueberoertlich ⟨2027, 1, 12⟩
+      (Datum.plusTage ((dauer .bgldRettungEntschaedigung).ab ⟨2027, 1, 12⟩) 1) true true .nein = .offen ∧
+    frei .bgldRettungEntschaedigung = .offen := by decide +kernel
 
 /-! ## Der 24. Dezember 2026 (Donnerstag) -/
 
