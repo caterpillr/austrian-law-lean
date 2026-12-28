@@ -1,5 +1,6 @@
 import AustrianLawLean.VbgBergfG.Geltungsbereich
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr
+import AustrianLawLean.VbgBergfG.Wanderfuehrer
 import AustrianLawLean.VbgBergfG.Fuehrerpflichten
 import AustrianLawLean.VbgBergfG.Strafen
 import AustrianLawLean.VbgBergfG.SchulBetrieb
@@ -50,6 +51,14 @@ open AustrianLawLean.VbgBergfG.Ausflugsverkehr in
     **Antwort:** Nein. In Vorarlberg ist die erstmalige Aufnahme im Vorhinein anzuzeigen (§ 21 Abs 4). Anders ist es, wenn er auch nach Vorarlberger
     Maßstäben befähigt ist; dann braucht er keine Anzeige. -/
 theorem frage_gastfuehrer_eu : fuehrerDarf ⟨2026, 7, 2⟩ (.reglementiert true .nein) .ja none = some .nein := by decide
+
+open AustrianLawLean.VbgBergfG.Wanderfuehrer in
+/-- **Frage:** Ein Wanderführer aus Tirol macht am 2. Juli 2026 erstmals einen gelegentlichen Ausflug nach Vorarlberg und hat
+    sich nicht gemeldet. Darf er das?
+    **Antwort:** Nein. In Vorarlberg muss er die Tätigkeit vorher dem Bergführerverband melden (§ 23 Abs 5), es sei denn, er
+    hat sich schon in einem anderen Bundesland gemeldet und legt das dem Verband vor (§ 23 Abs 7). -/
+theorem frage_wanderfuehrer_meldung :
+    ausflugZulaessig ⟨2026, 7, 2⟩ ⟨true, true, 0, false, .ja⟩ = some .nein := by decide
 
 open AustrianLawLean.VbgBergfG.Fuehrerpflichten in
 /-- **Frage:** Eine Teilnehmerin Ihrer geführten Tour in Vorarlberg ist am 1. Juli 2026 offensichtlich schlecht ausgerüstet. Müssen Sie als

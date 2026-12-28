@@ -135,7 +135,9 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Gemeindebudget in Salzburg und Tirol:** In Salzburg liegen der Entwurf des Voranschlags und der Rechnungsabschluss je eine Woche zur
   Einsicht auf; in dieser Woche können Gemeindemitglieder schriftlich Anregungen zum Entwurf oder Einwendungen gegen den Abschluss
   einbringen ([§ 57](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032160/LSB40032160.html) und
-  [§ 60 Sbg. GdO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032161/LSB40032161.html)). In Tirol sind es je zwei Wochen:
+  [§ 60 Sbg. GdO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032161/LSB40032161.html)). Die Woche läuft ab der
+  Veröffentlichung, die an der Amtstafel kundgemacht wird. In Tirol sind es je zwei Wochen ab Beginn der Auflage im
+  Gemeindeamt, die öffentlich kundgemacht wird:
   Gemeindebewohner können schriftlich Einwendungen erheben ([§ 93](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056181/LTI40056181.html), für den
   Rechnungsabschluss [§ 108 Abs 5 TGO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050188/LTI40050188.html)). Für die Städte mit eigenem Statut gilt das nicht.
 
@@ -329,7 +331,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Tiroler Gemeindedienst, Vordienstzeiten:** Teilen Sie frühere Zeiten binnen drei Monaten nach der Belehrung darüber mit, und
   weisen Sie sie binnen einem Jahr nach der Belehrung nach; sonst zählen sie nicht ([§ 44 Abs 8 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055642/LTI40055642.html), für Gesundheits- und
   Sozialberufe in Spitälern und Heimen [§ 124 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053091/LTI40053091.html)). Das
-  Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+  Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt; sonst gibt es die Erstattung erst ab
+  dem Monat nach dem Ansuchen (bei einem Ansuchen am Monatsersten ab diesem Tag) ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.

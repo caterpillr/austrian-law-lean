@@ -38,7 +38,7 @@ theorem frage_vordienstzeiten :
     noch angerechnet? **Antwort:** Nein. Bei Tiroler Gemeinden muss die Zeit binnen drei Monaten mitgeteilt und binnen einem Jahr nachgewiesen
     werden. -/
 theorem frage_vordienstzeit_zu_spaet :
-    Vorrueckung.anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 6, 1⟩ = some .nein := by decide +kernel
+    Vorrueckung.fristenGewahrt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 6, 1⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie melden Ihrer Tiroler Gemeinde die Geburt Ihres Kindes erst sechs Wochen danach. Bekommen Sie die
     Kinderzulage trotzdem rückwirkend ab der Geburt? **Antwort:** Nein, bei Tiroler Gemeinden nicht, außer Sie weisen nach, dass Sie erst später davon
@@ -49,9 +49,12 @@ theorem frage_kinderzulage_verspaetet :
       Zulagen.kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 21⟩ = some ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- **Frage:** Sie und der andere Elternteil arbeiten beide bei einer Tiroler Gemeinde. Das Kind lebt nur bei Ihnen, der Anspruch
-    des anderen ist älter. Bekommen Sie die Kinderzulage? **Antwort:** Ja. Bei Tiroler Gemeinden zählt zuerst, in wessen Haushalt das Kind lebt. -/
+    des anderen ist älter. Bekommen Sie die Kinderzulage? **Antwort:** Ja, wenn für das Kind Familienbeihilfe bezogen wird
+    (oder nur deshalb nicht, weil es eine gleichartige ausländische Beihilfe bekommt). Bei Tiroler Gemeinden zählt dann
+    zuerst, in wessen Haushalt das Kind lebt. -/
 theorem frage_kinderzulage_haushalt :
-    Zulagen.kinderzulageAn ⟨true, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩ ⟨false, ⟨2020, 1, 1⟩, ⟨1980, 1, 1⟩⟩ = some true := by
+    Zulagen.kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155
+        (some (⟨true, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩, ⟨false, ⟨2020, 1, 1⟩, ⟨1980, 1, 1⟩⟩)) = some true := by
   decide
 
 /-- **Frage:** Sie pflegen in einem Altenheim einer Tiroler Gemeinde und machen im Schichtdienst einen Nachtdienst mit sechs
@@ -81,6 +84,6 @@ theorem frage_ticket_frist : Fahrtkosten.ansuchenRechtzeitig ⟨2027, 3, 15⟩ �
 /-- **Frage:** Sie arbeiten bei einer Tiroler Gemeinde und bekommen eine monatliche Pauschale, etwa für Überstunden. Sie sind
     seit drei Monaten ununterbrochen krank, ohne Dienstunfall. Läuft die Pauschale weiter? **Antwort:** Nein. Bei Tiroler Gemeinden ruht sie nach mehr als einem Monat Abwesenheit, Urlaub und Dienstunfall ausgenommen. -/
 theorem frage_pauschale_krank :
-    Anfall.nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ ⟨2026, 6, 10⟩ = some .ja := by decide +kernel
+    Anfall.nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ ⟨2026, 6, 10⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.TirGVBGBesoldung

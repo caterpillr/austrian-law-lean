@@ -17,7 +17,7 @@ Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20
 § 121: Für die Berufe des 8. Abschnitts (`TirGVBG.Vorrueckung.achterAbschnitt`) gelten §§ 46, 58, 68 und 68a nicht.
 § 106 Abs 3, § 112 Abs 3 (auch über § 113) und § 114 Abs 2: Pädagogischen Fachkräften, Assistenz- und Schulassistenzkräften
 und Freizeitpädagogen gebühren die Zulagen nach §§ 47, 58, 68 und 68a nicht (Eingabe `kinderUndSchule`).
-§ 52 Abs 10: Für Ärzte an Krankenanstalten sind Sonn- und Feiertagsvergütung und die Vergütung nach § 55b keine
+§ 52 Abs 10: Für Ärzte an Krankenanstalten sind Sonn- und Feiertagsvergütung samt Zulage und die Vergütung nach § 55b keine
 Nebengebühren.
 
 **§ 46 G-VBG:** Abs 1 Verwaltungsdienstzulage 261,5 Euro in den Gruppen p1 bis p5, e, d, c, b (Stufen 1 bis 20) und in a
@@ -72,7 +72,9 @@ modelliert.
 * **Wer die Kinderzulage bekommt, entscheidet zuerst der Haushalt (`haushalt_vor_alter`):** Hat nur eine der beiden Personen
   das Kind im Haushalt, gebührt ihr die Zulage, auch wenn die andere älter ist oder früher anspruchsberechtigt war.
 * **Ohne Haushalt bei beiden sagt das Gesetz nichts (`kinderzulage_ohne_haushalt_offen`).**
-* **Turnusdienst am Sonntag bringt keine Vergütung (`turnus_ohne_verguetung`):** Ob außerhalb des Turnus neben der
+* **Eingeteilter Turnusdienst am Sonntag bringt keine Vergütung, der Einsatz in der Ersatzruhe schon
+  (`turnus_ohne_verguetung`, `ersatzruhe_gilt_als_sonntagsdienst`):** Wer während der Ersatzruhe herangezogen wird, wird wie
+  für einen Sonntagsdienst vergütet. Ob außerhalb des Turnus neben der
   Vergütung auch die Zulage nach Abs 4 gebührt, sagt der Wortlaut nicht klar (`zulageZusaetzlich` ist offen).
 
 ## Nicht modelliert
@@ -191,21 +193,6 @@ def giltAlsKind : Kindschaft → Bool
   | .sonstiges h u => h && u
   | _ => true
 
-/-- § 48 Abs 1 bis 3: ob die Kinderzulage für ein Kind gebührt. `aehnlicheZulage` ist eine gleichartige Zulage aus einem
-    öffentlich-rechtlichen Dienstverhältnis, `beihilfe` die Familienbeihilfe (auch: nur wegen einer ausländischen Beihilfe
-    nicht bezogen). Ist der Anspruch nach Abs 1 weggefallen, bleibt er bei `erwerbsunfaehig`, wenn weder Kind noch Ehegatte
-    oder Partner Einkünfte über `grenzeCent` hat (genau die Grenze übersteigt sie nicht). Vor 2023: `none`.
-    @key 20000488/p48/abs1/satz1
-    @key 20000488/p48/abs3 -/
-def kinderzulageGebuehrt (stichtag : Datum) (aehnlicheZulage : Bool) (k : Kindschaft) (beihilfe anspruchWeggefallen
-    erwerbsunfaehig : Bool) (einkommenKindCent einkommenPartnerCent grenzeCent : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
-  else if aehnlicheZulage then some false
-  else if !giltAlsKind k then some false
-  else if anspruchWeggefallen then
-    some (erwerbsunfaehig && decide (einkommenKindCent ≤ grenzeCent) && decide (einkommenPartnerCent ≤ grenzeCent))
-  else some beihilfe
-
 /-- § 48 Abs 4: eine Person, die für dasselbe Kind eine solche Leistung aus einem Dienstverhältnis beanspruchen könnte. -/
 structure Anspruch where
   imHaushalt : Bool
@@ -229,6 +216,32 @@ def kinderzulageAn (p1 p2 : Anspruch) : Option Bool :=
     else if Datum.lt p1.geburt p2.geburt then some true
     else if Datum.lt p2.geburt p1.geburt then some false
     else none
+
+/-- § 48 Abs 1 bis 4: ob die Kinderzulage für ein Kind gebührt. `aehnlicheZulage` ist eine gleichartige Zulage aus einem
+    öffentlich-rechtlichen Dienstverhältnis, `beihilfe` die Familienbeihilfe (auch: nur wegen einer ausländischen Beihilfe
+    nicht bezogen). Ist der Anspruch nach Abs 1 weggefallen, bleibt er bei `erwerbsunfaehig`, wenn weder Kind noch Ehegatte
+    oder Partner Einkünfte über `grenzeCent` hat (genau die Grenze übersteigt sie nicht). `konkurrenz` ist `none`, wenn sonst
+    niemand für das Kind einen Anspruch hat, sonst der eigene und der andere Anspruch (Abs 4, `kinderzulageAn`). Ein
+    weggefallener Anspruch zusammen mit Familienbeihilfe ist unmöglich: `none`. Vor 2023: `none`.
+    @key 20000488/p48/abs1/satz1
+    @key 20000488/p48/abs3
+    @key 20000488/p48/abs4/satz1 -/
+def kinderzulageGebuehrt (stichtag : Datum) (aehnlicheZulage : Bool) (k : Kindschaft) (beihilfe anspruchWeggefallen
+    erwerbsunfaehig : Bool) (einkommenKindCent einkommenPartnerCent grenzeCent : Nat)
+    (konkurrenz : Option (Anspruch × Anspruch)) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  else if anspruchWeggefallen && beihilfe then none
+  else if aehnlicheZulage then some false
+  else if !giltAlsKind k then some false
+  else
+    let voraussetzungen :=
+      if anspruchWeggefallen then
+        erwerbsunfaehig && decide (einkommenKindCent ≤ grenzeCent) && decide (einkommenPartnerCent ≤ grenzeCent)
+      else beihilfe
+    if !voraussetzungen then some false
+    else match konkurrenz with
+      | none => some true
+      | some (ich, anderer) => kinderzulageAn ich anderer
 
 /-- Der erste Monatserste an oder nach dem Tag `d`. -/
 def monatsersterAb (d : Datum) : Datum :=
@@ -258,22 +271,30 @@ def anteilig (betragCent wochenstunden vollzeitstunden : Nat) : Rat :=
 def grundverguetung (monatsentgeltCent wochenstunden : Nat) : Rat :=
   (monatsentgeltCent : Rat) / (433 / 100 * wochenstunden)
 
-/-- § 55 Abs 1 bis 3: die Vergütung für `stunden` an einem Sonn- oder Feiertag in Cent. Bei turnusmäßiger Einteilung mit
-    Ersatzruhe gilt der Dienst als Werktagsdienst: keine Vergütung. Für Ärzte an Krankenanstalten ist sie keine Nebengebühr
-    (§ 52 Abs 10): 0.
+/-- § 55 Abs 1 bis 3: die Vergütung für `stunden` Sonn- oder Feiertagsdienst in Cent. Voraussetzung (nicht geprüft): Der
+    Dienst wird an einem Sonn- oder Feiertag geleistet, oder `waehrendErsatzruhe` (Abs 3 Satz 2: er gilt dann als
+    Sonntagsdienst). Bei turnusmäßiger Einteilung mit Ersatzruhe (`turnusErsatzruhe`) gilt der eingeteilte Sonn- oder
+    Feiertagsdienst als Werktagsdienst: keine Vergütung; das betrifft den Einsatz während der Ersatzruhe nicht. Für Ärzte an
+    Krankenanstalten ist sie keine Nebengebühr (§ 52 Abs 10): 0.
     @key 20000488/p52/abs10
     @key 20000488/p55/abs1
     @key 20000488/p55/abs2
-    @key 20000488/p55/abs3 -/
-def sonntagsverguetung (stichtag : Datum) (arztAnKrankenanstalt turnusErsatzruhe : Bool)
+    @key 20000488/p55/abs3/satz1
+    @key 20000488/p55/abs3/satz2 -/
+def sonntagsverguetung (stichtag : Datum) (arztAnKrankenanstalt turnusErsatzruhe waehrendErsatzruhe : Bool)
     (monatsentgeltCent wochenstunden stunden : Nat) : Option Rat :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
-  else if arztAnKrankenanstalt || turnusErsatzruhe then some 0
+  else if arztAnKrankenanstalt || (turnusErsatzruhe && !waehrendErsatzruhe) then some 0
   else some (grundverguetung monatsentgeltCent wochenstunden * (2 * (min stunden 8 : Nat) + 3 * ((stunden - 8 : Nat) : Rat)))
 
-/-- § 55 Abs 4: die Sonn- und Feiertagszulage, 0,18 v. H. eines Landes-Monatsentgelts je Stunde.
+/-- § 55 Abs 4: die Sonn- und Feiertagszulage, 0,18 v. H. eines Landes-Monatsentgelts je Stunde. Voraussetzung (nicht
+    geprüft): Dienst an einem Sonn- oder Feiertag. Für Ärzte an Krankenanstalten ist sie keine Nebengebühr (§ 52 Abs 10):
+    0. Vor dem 1. Jänner 2025: `none`.
     @key 20000488/p55/abs4 -/
-def sonntagszulage (landMonatsentgeltCent stunden : Nat) : Rat := (landMonatsentgeltCent : Rat) * 18 / 10000 * stunden
+def sonntagszulage (stichtag : Datum) (arztAnKrankenanstalt : Bool) (landMonatsentgeltCent stunden : Nat) : Option Rat :=
+  if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
+  else if arztAnKrankenanstalt then some 0
+  else some ((landMonatsentgeltCent : Rat) * 18 / 10000 * stunden)
 
 /-- Ob neben der Vergütung nach Abs 1 auch die Zulage nach Abs 4 gebührt, sagt der Wortlaut nicht eindeutig. -/
 def zulageZusaetzlich : Wertung := .offen
@@ -383,12 +404,20 @@ theorem meldung_am_monatsersten (d : Datum) (h : d.tag = 1) : monatsersterAb d =
 
 example : monatsersterAb ⟨2027, 3, 1⟩ = ⟨2027, 3, 1⟩ := meldung_am_monatsersten _ rfl
 
-/-- § 55 Abs 3: Turnusdienst mit Ersatzruhe bringt keine Sonn- und Feiertagsvergütung. -/
+/-- § 55 Abs 3 Satz 1: Der eingeteilte Turnusdienst mit Ersatzruhe bringt keine Sonn- und Feiertagsvergütung. -/
 theorem turnus_ohne_verguetung (t : Datum) (a : Bool) (m w s : Nat) (h : Datum.lt t ⟨2025, 1, 1⟩ = false) :
-    sonntagsverguetung t a true m w s = some 0 := by
+    sonntagsverguetung t a true false m w s = some 0 := by
   simp [sonntagsverguetung, h]
 
-example : sonntagsverguetung ⟨2026, 1, 1⟩ false true 300000 40 8 = some 0 := turnus_ohne_verguetung _ _ _ _ _ (by decide)
+/-- § 55 Abs 3 Satz 2: Der Einsatz während der Ersatzruhe wird wie ein Sonntagsdienst ohne Turnus vergütet. -/
+theorem ersatzruhe_gilt_als_sonntagsdienst (t : Datum) (a : Bool) (m w s : Nat) :
+    sonntagsverguetung t a true true m w s = sonntagsverguetung t a false false m w s := by
+  simp [sonntagsverguetung]
+
+example : sonntagsverguetung ⟨2026, 1, 1⟩ false true false 300000 40 8 = some 0 := turnus_ohne_verguetung _ _ _ _ _ (by decide)
+example : sonntagsverguetung ⟨2026, 1, 7⟩ false true true 173200 40 9 = some 19000 := by decide +kernel
+example : sonntagsverguetung ⟨2026, 1, 7⟩ false true true 300000 40 8 = sonntagsverguetung ⟨2026, 1, 7⟩ false false false 300000 40 8 :=
+  ersatzruhe_gilt_als_sonntagsdienst _ _ _ _ _
 
 /-- § 68 (folgt unmittelbar aus der Definition): Beide Zulagen zugleich wahren die Grenzen nie. -/
 theorem nie_beide_zulagen (t : Datum) (a8 k : Bool) (l f g : Nat) (hl : 0 < l) (hf : 0 < f)
@@ -415,24 +444,33 @@ example : gefahrenErschwernisMonat ⟨2026, 9, 1⟩ false true .krankenpflegeOde
     gefahrenErschwernisMonat ⟨2026, 6, 30⟩ false true .medizinischTechnisch 300000 = none := by decide +kernel
 example : pflegedienstzulage ⟨2026, 9, 1⟩ false true .medizinischerAssistenzberuf .c 1 = none := by decide
 example : giltAlsKind (.sonstiges true false) = false ∧ giltAlsKind .wahlkind = true := by decide
-example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155 = some true := by decide
-example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ true .eigen true false false 0 0 55155 = some false := by decide
-example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false (.sonstiges false true) true false false 0 0 55155 = some false := by decide
-example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen false true true 55155 0 55155 = some true := by decide
-example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen false true true 55156 0 55155 = some false := by decide
-example : kinderzulageGebuehrt ⟨2022, 12, 31⟩ false .eigen true false false 0 0 55155 = none := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155 none = some true := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ true .eigen true false false 0 0 55155 none = some false := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false (.sonstiges false true) true false false 0 0 55155 none = some false := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen false true true 55155 0 55155 none = some true := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen false true true 55156 0 55155 none = some false := by decide
+example : kinderzulageGebuehrt ⟨2022, 12, 31⟩ false .eigen true false false 0 0 55155 none = none := by decide
+-- § 48 Abs 4: Konkurrenz; ohne Haushalt bei beiden offen.
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155
+      (some (⟨false, ⟨2020, 1, 1⟩, ⟨1970, 1, 1⟩⟩, ⟨true, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩)) = some false ∧
+    kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155
+      (some (⟨true, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩, ⟨false, ⟨2020, 1, 1⟩, ⟨1970, 1, 1⟩⟩)) = some true ∧
+    kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true false false 0 0 55155
+      (some (⟨false, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩, ⟨false, ⟨2020, 1, 1⟩, ⟨1970, 1, 1⟩⟩)) = none ∧
+    kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen true true true 0 0 55155 none = none := by decide
 example : kinderzulageAn ⟨true, ⟨2024, 1, 1⟩, ⟨1990, 1, 1⟩⟩ ⟨true, ⟨2025, 1, 1⟩, ⟨1970, 1, 1⟩⟩ = some true := by decide
 example : kinderzulageAn ⟨true, ⟨2025, 1, 1⟩, ⟨1990, 1, 1⟩⟩ ⟨true, ⟨2025, 1, 1⟩, ⟨1970, 1, 1⟩⟩ = some false := by decide
 example : kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = some ⟨2027, 3, 1⟩ := by decide +kernel
 example : kinderzulageAb ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = some ⟨2027, 5, 1⟩ := by decide +kernel
 example : anteilig 300000 20 40 = 150000 := by decide +kernel
-example : sonntagsverguetung ⟨2024, 12, 31⟩ false false 300000 40 8 = none := by decide
-example : sonntagsverguetung ⟨2026, 1, 4⟩ false false 173200 40 9 = some 19000 := by decide +kernel
-example : sonntagszulage 400000 5 = 3600 := by decide +kernel
+example : sonntagsverguetung ⟨2024, 12, 31⟩ false false false 300000 40 8 = none := by decide
+example : sonntagsverguetung ⟨2026, 1, 4⟩ false false false 173200 40 9 = some 19000 := by decide +kernel
+example : sonntagszulage ⟨2026, 1, 4⟩ false 400000 5 = some 3600 ∧ sonntagszulage ⟨2026, 1, 4⟩ true 400000 5 = some 0 ∧
+    sonntagszulage ⟨2024, 12, 31⟩ false 400000 5 = none := by decide +kernel
 example : nachtdienstzulage ⟨2026, 1, 1⟩ true false true 360 320000 = some 4000 := by decide +kernel
 example : nachtdienstzulage ⟨2026, 1, 1⟩ true false true 359 320000 = some 0 := by decide +kernel
 example : nachtdienstzulage ⟨2026, 1, 1⟩ true true true 480 320000 = some 0 := by decide +kernel
-example : sonntagsverguetung ⟨2026, 1, 4⟩ true false 173200 40 9 = some 0 := by decide +kernel
+example : sonntagsverguetung ⟨2026, 1, 4⟩ true false false 173200 40 9 = some 0 := by decide +kernel
 example : kurzfristigeAnordnung ⟨2026, 1, 1⟩ false true true 72 300000 = some 2580 ∧
     kurzfristigeAnordnung ⟨2026, 1, 1⟩ false true true 73 300000 = some 0 ∧
     kurzfristigeAnordnung ⟨2026, 1, 1⟩ true true true 1 300000 = some 0 ∧
@@ -455,5 +493,11 @@ example : stellvertreterWahrtHoechstgrenze ⟨2026, 1, 1⟩ false false 50 100 =
     stellvertreterWahrtHoechstgrenze ⟨2026, 1, 1⟩ false true 50 100 = some false := by decide
 example : verwaltungsdienstzulage ⟨2026, 9, 1⟩ true .b 1 = some 0 ∧
     pflegedienstzulage ⟨2026, 9, 1⟩ true true .krankenpflegeOderHebamme .b 5 = some 0 := by decide
+
+-- Grenztage und Grenzwerte.
+example : kinderzulageGebuehrt ⟨2023, 1, 1⟩ false .eigen true false false 0 0 55155 none = some true := by decide
+example : kinderzulageGebuehrt ⟨2026, 1, 1⟩ false .eigen false true true 0 55155 55155 none = some true := by decide
+example : sonntagsverguetung ⟨2026, 1, 4⟩ false false false 173200 40 10 = some 22000 := by decide +kernel
+example : sonntagszulage ⟨2025, 1, 1⟩ false 400000 5 = some 3600 := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Zulagen

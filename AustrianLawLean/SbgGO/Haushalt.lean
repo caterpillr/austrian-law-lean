@@ -35,8 +35,10 @@ der heutigen Fassung ab. § 60 Abs 6 gilt seit dem 4. April 2020
 (LGBl. Nr. 32/2020, § 76 Abs 5). In § 61 Abs 3 Z 3 steht die Einschränkung „sofern die Gemeindevertretung aus mehr als einer
 Fraktion besteht“ seit dem 9. Februar 2024 (LGBl. Nr. 19/2024); davor galt das Verbot immer (`LSB40023476`). Seit dem
 23. Dezember 2026 (LGBl. Nr. 132/2026, § 76 Abs 10) verlangt § 61 Abs 3 Z 4 ein Viertel der Mitglieder statt eines Mitglieds,
-und Abs 8 ist neu. Die Änderungen von §§ 57 Abs 1 und 60 Abs 2 durch dieses Gesetz (Veröffentlichung statt Auflegung)
-ändern an den Fristen nichts. Eine Übergangsregel für schon eingebrachte Verlangen gibt es nicht; das Modell nimmt den Tag
+und Abs 8 ist neu. Seit demselben Tag wird nach §§ 57 Abs 1 und 60 Abs 2 veröffentlicht statt aufgelegt, und
+Anregungen und Einwendungen sind „Innerhalb der Wochenfrist“ zu erheben, früher „Innerhalb der Auflagefrist“
+(§ 57 alt: `LSB40023472`). Lag ein Entwurf länger als eine Woche auf, war das früher länger möglich: Bei Kundmachung vor
+dem 23. Dezember 2026 antwortet das Modell nach dem siebenten Tag `offen` statt nein (**Lesart**). Eine Übergangsregel für schon eingebrachte Verlangen gibt es nicht; das Modell nimmt den Tag
 des Verlangens als maßgeblich (Lesart).
 
 ## Rechtsprechung
@@ -210,14 +212,24 @@ example : einsichtswocheGewahrt ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = some .offe
     beschlussVorJahresbeginn 2027 ⟨2026, 12, 31⟩ = some true ∧ beschlussVorJahresbeginn 2027 ⟨2027, 1, 1⟩ = some false ∧
     beschlussVorJahresbeginn 2019 ⟨2018, 12, 1⟩ = none := by decide +kernel
 
+/-- Vor dem 23. Dezember 2026 lief die Frist mit der Auflage, die länger als eine Woche sein konnte: Ein Nein nach dem
+siebenten Tag ist dann `offen`. -/
+def alteAuflagefrist (kundmachung : Datum) : Wertung → Wertung
+  | .nein => if Datum.lt kundmachung ⟨2026, 12, 23⟩ then .offen else .nein
+  | w => w
+
 /-- § 57 Abs 1 letzter Satz und Abs 2 letzter Satz: Anregungen innerhalb der Wochenfrist, das Verlangen nach der
-vereinfachten Zusammenfassung vor Ablauf der Einsichtsfrist (dieselbe Woche). -/
+vereinfachten Zusammenfassung vor Ablauf der Einsichtsfrist (dieselbe Woche). Bei Kundmachung vor dem 23. Dezember 2026
+nach dem siebenten Tag `offen`. -/
 def innerhalbEinsichtswoche (kundmachung handlung : Datum) : Option Wertung :=
-  if kundmachung.jahr < 2020 then none else some (binnenTagen kundmachung handlung 7)
+  if kundmachung.jahr < 2020 then none
+  else some (alteAuflagefrist kundmachung (binnenTagen kundmachung handlung 7))
 
 /-- Beispiel. -/
 example : innerhalbEinsichtswoche ⟨2026, 11, 10⟩ ⟨2026, 11, 17⟩ = some .ja ∧
-    innerhalbEinsichtswoche ⟨2026, 11, 10⟩ ⟨2026, 11, 18⟩ = some .nein ∧
+    innerhalbEinsichtswoche ⟨2026, 11, 10⟩ ⟨2026, 11, 18⟩ = some .offen ∧
+    innerhalbEinsichtswoche ⟨2026, 12, 23⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    innerhalbEinsichtswoche ⟨2026, 12, 22⟩ ⟨2027, 1, 4⟩ = some .offen ∧
     innerhalbEinsichtswoche ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = some .offen ∧
     innerhalbEinsichtswoche ⟨2019, 12, 1⟩ ⟨2019, 12, 2⟩ = none := by decide +kernel
 
@@ -291,9 +303,11 @@ example : verfuegungImAnsatz 2026 1000 600 400 .ja ⟨2026, 12, 31⟩ = some .ja
 def abschlussRechtzeitig (finanzjahr : Nat) (vorlage : Datum) : Option Wertung :=
   if finanzjahr < 2020 then none else some (binnenTagen ⟨finanzjahr, 12, 31⟩ vorlage 112)
 
-/-- § 60 Abs 2: schriftliche Einwendungen innerhalb der Wochenfrist der Einsicht. -/
+/-- § 60 Abs 2: schriftliche Einwendungen innerhalb der Wochenfrist der Einsicht. Bei Kundmachung vor dem
+23. Dezember 2026 nach dem siebenten Tag `offen`. -/
 def einwendungRechtzeitig (kundmachung einwendung : Datum) : Option Wertung :=
-  if kundmachung.jahr < 2020 then none else some (binnenTagen kundmachung einwendung 7)
+  if kundmachung.jahr < 2020 then none
+  else some (alteAuflagefrist kundmachung (binnenTagen kundmachung einwendung 7))
 
 /-- § 60 Abs 6 (seit 4. April 2020): Darf vom Termin des Abs 5 abgewichen werden, weil außergewöhnliche Ereignisse den
 Dienstbetrieb erheblich beeinträchtigen? „kann ausnahmsweise“: eine Befugnis, keine Pflicht. -/
@@ -317,6 +331,7 @@ example : abschlussRechtzeitig 2026 ⟨2027, 4, 22⟩ = some .ja ∧ abschlussRe
     abschlussRechtzeitig 2019 ⟨2020, 1, 1⟩ = none ∧
     einwendungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 8⟩ = some .ja ∧
     einwendungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 9⟩ = some .nein ∧
+    einwendungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 20⟩ = some .offen ∧
     einwendungRechtzeitig ⟨2019, 4, 1⟩ ⟨2019, 4, 2⟩ = none := by decide +kernel
 
 /-- Beispiel: Der 30. April 2027 ist ein Freitag; der 30. April 2028 ein Sonntag, dann ist der 2. Mai offen. -/
@@ -333,17 +348,20 @@ example : abschlussAnLandRechtzeitig 2026 .nein ⟨2027, 4, 30⟩ = some .ja ∧
 
 /-! ## § 61: Überprüfungsausschuss -/
 
-/-- § 61 Abs 2: Prüft der Ausschuss eine Unternehmung? Nötig sind eigene Rechtspersönlichkeit und entweder mindestens 50 %
-des Kapitals oder tatsächliche Beherrschung; eine zumindest jährliche Prüfung durch Befugte schließt ihn aus. -/
+/-- § 61 Abs 2: Prüft der Ausschuss eine Unternehmung? Bei eigener Rechtspersönlichkeit ist entweder mindestens 50 % des
+Kapitals oder tatsächliche Beherrschung nötig; eine zumindest jährliche Prüfung durch Befugte schließt ihn aus. Abs 2
+erweitert die Prüfung („weiters“) und sagt nichts über Unternehmungen ohne eigene Rechtspersönlichkeit, die Teil der
+Gemeindegebarung nach Abs 1 sein können: `offen`. -/
 def prueftUnternehmung (eigeneRechtspersoenlichkeit : Bool) (anteil kapital : Nat) (beherrscht : Wertung)
     (jaehrlichePruefungVorgesehen : Bool) : Wertung :=
-  if !eigeneRechtspersoenlichkeit || jaehrlichePruefungVorgesehen then .nein
+  if !eigeneRechtspersoenlichkeit then .offen
+  else if jaehrlichePruefungVorgesehen then .nein
   else Wertung.oder (if kapital ≤ anteil * 2 then .ja else .nein) beherrscht
 
 /-- Beispiel: genau die Hälfte genügt. -/
 example : prueftUnternehmung true 50 100 .nein false = .ja ∧ prueftUnternehmung true 49 100 .nein false = .nein ∧
     prueftUnternehmung true 49 100 .ja false = .ja ∧ prueftUnternehmung true 49 100 .offen false = .offen ∧
-    prueftUnternehmung false 100 100 .ja false = .nein ∧ prueftUnternehmung true 100 100 .ja true = .nein := by decide
+    prueftUnternehmung false 100 100 .ja false = .offen ∧ prueftUnternehmung false 0 100 .nein true = .offen ∧ prueftUnternehmung true 100 100 .ja true = .nein := by decide
 
 /-- § 61 Abs 3 Z 2: Darf die Person Mitglied oder Ersatzmitglied sein? Ausgeschlossen sind die Bürgermeisterin oder der
 Bürgermeister und Gemeinderätinnen und Gemeinderäte, die in der laufenden Amtsperiode mit Angelegenheiten nach § 49 Abs 1
@@ -359,8 +377,10 @@ def vorsitzZulaessig (fraktionDesBuergermeisters : Bool) (fraktionen : Nat) (sti
     (!fraktionDesBuergermeisters || (Datum.le ⟨2024, 2, 9⟩ stichtag && decide (fraktionen ≤ 1)))
 
 /-- § 61 Abs 3 Z 4: Muss der Ausschuss auf Verlangen einberufen werden? `verlangende` Mitglieder von `mitglieder`; bis zum
-22. Dezember 2026 genügte eines, seither braucht es ein Viertel. -/
+22. Dezember 2026 genügte eines, seither braucht es ein Viertel. Ein Ausschuss ohne Mitglieder und mehr Verlangende als
+Mitglieder sind unmöglich: `none`. -/
 def einberufungsPflicht (verlangende mitglieder : Nat) (stichtag : Datum) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < verlangende then none else
   seit ⟨2020, 1, 1⟩ stichtag
     (if Datum.le ⟨2026, 12, 23⟩ stichtag then decide (0 < verlangende ∧ mitglieder ≤ verlangende * 4)
      else decide (0 < verlangende))
@@ -373,7 +393,9 @@ theorem einberufung_ein_mitglied_alt_neu (m : Nat) (hm : 4 < m) :
   have s1 : Datum.le ⟨2020, 1, 1⟩ ⟨2026, 12, 22⟩ = true := by decide +kernel
   have s2 : Datum.le ⟨2020, 1, 1⟩ ⟨2026, 12, 23⟩ = true := by decide +kernel
   have h : ¬ m ≤ 1 * 4 := by omega
-  simp [einberufungsPflicht, seit, alt, neu, s1, s2, h]
+  have g : m ≠ 0 := by omega
+  have g1 : ¬ m < 1 := by omega
+  simp [einberufungsPflicht, seit, alt, neu, s1, s2, h, g, g1]
 
 /-- § 61 Abs 3 Z 4 letzter Halbsatz: die Sitzung „innerhalb von zwei Wochen ab Einbringung dieses Verlangens“. -/
 def sitzungstagInFrist (verlangen sitzung : Datum) : Option Wertung :=
@@ -407,7 +429,8 @@ example : ausschussmitgliedNachZ2 false false = true ∧ ausschussmitgliedNachZ2
     vorsitzZulaessig true 1 ⟨2024, 2, 8⟩ = some false ∧ vorsitzZulaessig true 2 ⟨2026, 1, 1⟩ = some false ∧
     vorsitzZulaessig true 1 ⟨2019, 12, 31⟩ = none ∧
     einberufungsPflicht 2 8 ⟨2027, 3, 1⟩ = some true ∧ einberufungsPflicht 2 9 ⟨2027, 3, 1⟩ = some false ∧
-    einberufungsPflicht 0 4 ⟨2026, 3, 1⟩ = some false ∧ einberufungsPflicht 0 0 ⟨2027, 3, 1⟩ = some false ∧
+    einberufungsPflicht 0 4 ⟨2026, 3, 1⟩ = some false ∧ einberufungsPflicht 0 0 ⟨2027, 3, 1⟩ = none ∧
+    einberufungsPflicht 5 4 ⟨2027, 3, 1⟩ = none ∧ einberufungsPflicht 4 4 ⟨2027, 3, 1⟩ = some true ∧
     einberufungsPflicht 1 4 ⟨2019, 3, 1⟩ = none := by decide +kernel
 
 /-- Beispiel. -/
@@ -418,5 +441,11 @@ example : sitzungstagInFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     tagesordnungsVorschlagRechtzeitig ⟨2027, 1, 18⟩ ⟨2027, 1, 5⟩ = some .nein ∧
     tagesordnungsVorschlagRechtzeitig ⟨2026, 12, 28⟩ ⟨2026, 12, 27⟩ = some .offen ∧
     tagesordnungsVorschlagRechtzeitig ⟨2026, 12, 22⟩ ⟨2026, 12, 1⟩ = none := by decide +kernel
+
+-- Erstes Jahr 2020, und seit dem 23. Dezember 2026 bei vier Mitgliedern eines, aber nicht null Verlangende.
+example : innerhalbEinsichtswoche ⟨2020, 3, 2⟩ ⟨2020, 3, 3⟩ = some .ja ∧
+    einwendungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 3⟩ = some .ja := by decide +kernel
+example : einberufungsPflicht 1 4 ⟨2027, 3, 1⟩ = some true ∧ einberufungsPflicht 0 4 ⟨2027, 3, 1⟩ = some false := by
+  decide +kernel
 
 end AustrianLawLean.SbgGO.Haushalt

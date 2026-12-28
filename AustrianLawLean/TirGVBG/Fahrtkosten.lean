@@ -109,12 +109,12 @@ def monatsersterAb (d : Datum) : Datum :=
     wirksam (Satz 3); ab wann ein rechtzeitig gemeldeter erstmaliger Anspruch gebührt, sagt der Absatz nicht: `none`. Bei
     späterer Meldung gebührt beides ab dem ersten Monatsersten ab der Meldung (Satz 2). Eine `verringerung` fällt unter die
     „übrigen Fälle“ (Satz 3): Sie wirkt ab dem ersten Monatsersten ab der Änderung, auch bei später Meldung. Änderungen vor
-    dem 1. September 2025: `none`.
+    dem 1. September 2025: `none`. Ein erstmaliger Anspruch, der zugleich eine Verringerung ist, ist unmöglich: `none`.
     @key 20000488/p64/abs7/satz1
     @key 20000488/p64/abs7/satz2
     @key 20000488/p64/abs7/satz3 -/
 def zuschussAb (erstanspruch verringerung : Bool) (aenderung meldung : Datum) : Option Datum :=
-  if Datum.lt aenderung ⟨2025, 9, 1⟩ then none else
+  if Datum.lt aenderung ⟨2025, 9, 1⟩ || (erstanspruch && verringerung) then none else
   if verringerung then some (monatsersterAb aenderung) else
   match (Regel.zivilrecht.ende argKalender (aenderung.plusTage 7).toTag).rechtzeitig meldung.toTag with
   | .ja => if erstanspruch then none else some (monatsersterAb aenderung)
@@ -202,6 +202,7 @@ example : zuschussAb false false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ⟨202
 example : zuschussAb true false ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ = none ∧ zuschussAb true false ⟨2027, 3, 3⟩ ⟨2027, 4, 2⟩ = some ⟨2027, 5, 1⟩ := by
   decide +kernel
 example : zuschussAb false true ⟨2027, 3, 3⟩ ⟨2027, 6, 2⟩ = some ⟨2027, 4, 1⟩ := by decide +kernel
+example : zuschussAb true true ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ = none := by decide +kernel
 -- 31. Jänner 2027 ist ein Sonntag: am Montag, 1. Februar, ist das Ansuchen noch rechtzeitig.
 example : ansuchenRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some .ja ∧ ansuchenRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 2, 2⟩ = some .nein := by
   decide +kernel
@@ -210,5 +211,11 @@ example : ansuchenRechtzeitig ⟨2023, 9, 30⟩ ⟨2023, 9, 30⟩ = none := by d
 example : erstattungAbBeiVerspaetung ⟨2027, 5, 2⟩ = ⟨2027, 6, 1⟩ ∧ erstattungAbBeiVerspaetung ⟨2027, 5, 1⟩ = ⟨2027, 5, 1⟩ := by
   decide
 example : monatsanspruch 60000 = 5000 := by decide +kernel
+
+-- Grenztage: 1. September 2025 und der achte Tag nach der Änderung.
+example : zuschussAb false false ⟨2025, 9, 1⟩ ⟨2025, 9, 1⟩ = some ⟨2025, 9, 1⟩ := by decide +kernel
+example : zuschussAb false false ⟨2027, 3, 25⟩ ⟨2027, 4, 2⟩ = some ⟨2027, 5, 1⟩ := by decide +kernel
+
+example : zuschussAb false false ⟨2025, 8, 31⟩ ⟨2025, 8, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Fahrtkosten

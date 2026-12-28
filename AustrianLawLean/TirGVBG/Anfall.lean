@@ -175,13 +175,16 @@ def nachAustritt (verschuldenDienstgeber : Bool) (zeitraum monat betragCent ande
 /-! ## Auszahlung (§ 51) -/
 
 /-- § 51 Abs 1: der Zahltag des Monatsentgelts: der 15. des Monats, spätestens das Ende des Dienstverhältnisses. Vor dem
-    1. September 2026: `none`.
+    1. September 2026, bei einem Monat außerhalb 1 bis 12 und bei einem Ende vor dem Monatsersten (für diesen Monat gebührt
+    nichts): `none`.
     @key 20000488/p51/abs1/satz1 -/
 def zahltag (jahr monat : Nat) (dienstende : Option Datum) : Option Datum :=
-  if jahr < 2026 || (jahr == 2026 && monat < 9) then none
-  else some (match dienstende with
-    | some e => if Datum.lt e ⟨jahr, monat, 15⟩ then e else ⟨jahr, monat, 15⟩
-    | none => ⟨jahr, monat, 15⟩)
+  if jahr < 2026 || (jahr == 2026 && monat < 9) || monat == 0 || decide (12 < monat) then none
+  else match dienstende with
+    | some e =>
+      if Datum.lt e ⟨jahr, monat, 1⟩ then none
+      else some (if Datum.lt e ⟨jahr, monat, 15⟩ then e else ⟨jahr, monat, 15⟩)
+    | none => some ⟨jahr, monat, 15⟩
 
 /-- § 51 Abs 2 Satz 1: der Zahltag der Sonderzahlung für das Kalendervierteljahr 1 bis 4. Vor dem 1. September 2026 oder für
     ein anderes Quartal: `none`.
@@ -210,15 +213,17 @@ def kaufmaennisch (cent : Rat) : Int := (cent + 1 / 2).floor
 
 /-! ## Pauschalierte Nebengebühren (§ 52) -/
 
-/-- § 52 Abs 5: ob die pauschalierte Nebengebühr am Tag `tag` ruht, wenn die Abwesenheit (aus einem anderen Grund als Urlaub
-    oder Dienstunfall) am `beginn` anfängt und am `letzter` Tag endet. Die Monatsfrist endet entweder am Tag vor dem
+/-- § 52 Abs 5: ob die pauschalierte Nebengebühr am Tag `tag` ruht, wenn die Abwesenheit am `beginn` anfängt und am
+    `letzter` Tag endet. `urlaubOderDienstunfall`: Urlaub mit fortlaufendem Monatsentgelt oder Dienstverhinderung wegen
+    eines Dienstunfalls; dann ruht nichts (Satz 1). Die Monatsfrist endet entweder am Tag vor dem
     gleichbezeichneten Tag des Folgemonats oder an diesem; der Text sagt nicht, welches. Am Grenztag ist das Ergebnis `offen`.
     Vor dem 1. Jänner 2025: `none`. Für die Überstundenzuschlagspauschale gilt stattdessen § 135 Abs 5 (Ruhen ab dem Tag nach
     Ablauf des Monats), das ist nicht gerechnet.
     @key 20000488/p52/abs5/satz2
     @key 20000488/p52/abs5/satz1 -/
-def nebengebuehrRuht (beginn letzter tag : Datum) : Option Wertung :=
+def nebengebuehrRuht (urlaubOderDienstunfall : Bool) (beginn letzter tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2025, 1, 1⟩ then none
+  else if urlaubOderDienstunfall then some .nein
   else
     let spaet := beginn.plusMonate 1
     let frueh := Datum.vortag spaet
@@ -298,9 +303,9 @@ example : nachAustritt true 6 3 200000 999999 = 200000 := erste_drei_monate_ohne
 
 /-- § 52 Abs 5: am Grenztag der Monatsfrist ist offen, ob die Gebühr schon ruht. -/
 theorem ruht_grenztag_offen :
-    nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 9⟩ = some .offen ∧
-    nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 8⟩ = some .nein ∧
-    nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 10⟩ = some .ja := by decide +kernel
+    nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 9⟩ = some .offen ∧
+    nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 8⟩ = some .nein ∧
+    nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 10⟩ = some .ja := by decide +kernel
 
 /-! ## Beispiele -/
 
@@ -316,15 +321,17 @@ example : nachAustritt true 6 4 200000 150000 = 50000 ∧ nachAustritt false 6 1
     nachAustritt true 6 7 200000 0 = 0 := by decide
 example : zahltag 2027 3 (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 14⟩ ∧
     zahltag 2027 3 (some ⟨2027, 3, 15⟩) = some ⟨2027, 3, 15⟩ ∧ zahltag 2027 3 none = some ⟨2027, 3, 15⟩ ∧
-    zahltag 2026 8 none = none := by decide
+    zahltag 2026 8 none = none ∧ zahltag 2027 3 (some ⟨2027, 2, 28⟩) = none ∧
+    zahltag 2027 3 (some ⟨2027, 3, 1⟩) = some ⟨2027, 3, 1⟩ ∧ zahltag 2027 13 none = none ∧ zahltag 2027 0 none = none := by decide
 example : sonderzahlungstag 2027 1 = some ⟨2027, 3, 15⟩ ∧ sonderzahlungstag 2027 2 = some ⟨2027, 6, 15⟩ ∧
     sonderzahlungstag 2027 3 = some ⟨2027, 9, 15⟩ ∧ sonderzahlungstag 2027 5 = none ∧ sonderzahlungstag 2026 2 = none := by decide
 -- 28. Februar 2027 ist ein Sonntag: die Frist endet am 1. März.
 example : sonderzahlungNachEndeBis ⟨2027, 1, 31⟩ = .offen (Datum.toTag ⟨2027, 1, 31⟩) (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
 example : kaufmaennisch (5 / 2) = 3 ∧ kaufmaennisch (249 / 100) = 2 := by decide +kernel
-example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some .nein := by decide +kernel
-example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ = some .nein := by decide +kernel
-example : nebengebuehrRuht ⟨2024, 3, 10⟩ ⟨2024, 6, 30⟩ ⟨2024, 5, 1⟩ = none := by decide +kernel
+example : nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some .nein := by decide +kernel
+example : nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ = some .nein := by decide +kernel
+example : nebengebuehrRuht true ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 4, 10⟩ = some .nein := by decide +kernel
+example : nebengebuehrRuht false ⟨2024, 3, 10⟩ ⟨2024, 6, 30⟩ ⟨2024, 5, 1⟩ = none := by decide +kernel
 example : neubemessungAb true ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = ⟨2027, 4, 1⟩ ∧
     neubemessungAb false ⟨2027, 3, 1⟩ ⟨2027, 5, 20⟩ = ⟨2027, 6, 1⟩ := by decide
 example : pauschaleBeiTeilzeit true .ueberstunden = false ∧ pauschaleBeiTeilzeit true .andere = true ∧
@@ -332,5 +339,16 @@ example : pauschaleBeiTeilzeit true .ueberstunden = false ∧ pauschaleBeiTeilze
 example : raeumungsfristZulaessig 3 1 true false = true ∧ raeumungsfristZulaessig 3 0 true false = false ∧
     raeumungsfristZulaessig 3 2 false true = false ∧ raeumungsfristZulaessig 3 12 false true = true ∧
     raeumungsfristZulaessig 3 13 false true = false ∧ raeumungsfristZulaessig 3 3 false false = true := by decide
+
+-- Grenztage: September 2026, Dezember, Jänner 2025; Ende der Abwesenheit am Ende der Monatsfrist.
+example : zahltag 2026 9 none = some ⟨2026, 9, 15⟩ ∧ zahltag 2027 1 none = some ⟨2027, 1, 15⟩ ∧
+    zahltag 2027 12 none = some ⟨2027, 12, 15⟩ := by decide
+example : nebengebuehrRuht false ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = some .nein := by decide +kernel
+example : nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 4, 9⟩ ⟨2026, 4, 9⟩ = some .nein ∧
+    nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 4, 10⟩ = some .offen ∧
+    nebengebuehrRuht false ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ = some .ja := by decide +kernel
+
+example : zahltag 2025 12 none = none ∧ nebengebuehrRuht false ⟨2024, 10, 1⟩ ⟨2025, 3, 1⟩ ⟨2024, 12, 31⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.TirGVBG.Anfall

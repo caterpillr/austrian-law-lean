@@ -138,23 +138,37 @@ def termin (jahrestag : Datum) : Datum :=
 def terminStufe (stichtag : Datum) (stufe : Nat) (ohneMatura : Bool) : Datum :=
   termin (stichtag.plusJahre (jahreBis stufe ohneMatura))
 
+/-- § 86 Abs 1: Der Stichtag, verschoben um die Monate `nichtWirksam`, die nicht zählen (**Lesart**). -/
+def wirksamerStichtag (stichtag : Datum) (nichtWirksam : Nat) : Datum := stichtag.plusMonate nichtWirksam
+
 /-- § 43: die am Tag `tag` erreichte Entlohnungsstufe (1 bis 20). Vor dem 1. Jänner 2020 ist die frühere Fassung maßgebend
     und nicht modelliert (`none`); im 8. Abschnitt gilt § 43 nicht (`none`). `nichtWirksam` sind die vor `tag` liegenden
-    Monate Karenzurlaub, die nach § 86 nicht zählen; sie verschieben den Stichtag (**Lesart**). Die Stufe 3a der Gruppe b ohne
+    Monate Karenzurlaub, die nach § 86 nicht zählen; sie verschieben den Stichtag (`wirksamerStichtag`, **Lesart**). Die Stufe 3a der Gruppe b ohne
     Matura zählt hier als 3 (`inStufe3a`). Für Gruppe b ohne Reifeprüfung mit Vertrag aus der Zeit vor 2012 (§ 157 Abs 3,
     Stufen 9a und 13a, nicht gerechnet) und für übernommene Bedienstete (§ 5) kann die Stufe abweichen.
     @key 20000488/p86/abs1 -/
 def stufeAm (abschnitt8 : Bool) (nichtWirksam : Nat) (stichtag tag : Datum) (ohneMatura : Bool) : Option Nat :=
   if abschnitt8 || Datum.lt tag ⟨2020, 1, 1⟩ then none
   else some (1 + ((List.range' 2 19).filter fun k =>
-    Datum.le (terminStufe (stichtag.plusMonate nichtWirksam) k ohneMatura) tag).length)
+    Datum.le (terminStufe (wirksamerStichtag stichtag nichtWirksam) k ohneMatura) tag).length)
 
-/-- § 43 Abs 3: ob eine Person der Gruppe b ohne Reifeprüfung am Tag `tag` in der Zwischenstufe 3a ist: ab dem Termin nach
-    sechs Jahren bis zum Termin in die Stufe 4. Vor 2020 und im 8. Abschnitt (§ 121): `none`.
+/-- § 43 Abs 3: ob eine Person der Gruppe b ohne Reifeprüfung am Tag `tag` in der Zwischenstufe 3a ist: in der Stufe 3 nach
+    `stufeAm`, ab dem Termin nach sechs Jahren. Die nicht zählenden Monate `nichtWirksam` verschieben den Stichtag wie dort.
+    Vor 2020 und im 8. Abschnitt (§ 121): `none`.
     @key 20000488/p43/abs3/satz1 -/
-def inStufe3a (abschnitt8 : Bool) (stichtag tag : Datum) : Option Bool :=
-  if abschnitt8 || Datum.lt tag ⟨2020, 1, 1⟩ then none
-  else some (Datum.le (termin (stichtag.plusJahre 6)) tag && Datum.lt tag (terminStufe stichtag 4 true))
+def inStufe3a (abschnitt8 : Bool) (nichtWirksam : Nat) (stichtag tag : Datum) : Option Bool :=
+  (stufeAm abschnitt8 nichtWirksam stichtag tag true).map fun stufe =>
+    stufe == 3 && Datum.le (termin ((wirksamerStichtag stichtag nichtWirksam).plusJahre 6)) tag
+
+/-- 3a nur, wenn die Stufe 3 erreicht ist (folgt unmittelbar aus der Definition). -/
+theorem stufe3a_nur_in_stufe3 (a : Bool) (n : Nat) (s t : Datum) (h : inStufe3a a n s t = some true) :
+    stufeAm a n s t true = some 3 := by
+  unfold inStufe3a at h
+  cases hs : stufeAm a n s t true with
+  | none => simp [hs] at h
+  | some k =>
+    simp [hs] at h
+    simp [h.1]
 
 /-! ## Vorrückungsstichtag (§ 44, Dienstverhältnisse ab 1. September 2026) -/
 
@@ -207,15 +221,16 @@ def vorrueckungsstichtag (anstellung : Datum) (halbmonate : Nat) : Option Datum 
       let neu := gesamt - m
       some ⟨neu / 12, neu % 12 + 1, min anstellung.tag (Datum.tageImMonat (neu / 12) (neu % 12 + 1))⟩
 
-/-- § 44 Abs 8: ob eine Vordienstzeit noch angerechnet werden kann: Mitteilung binnen drei Monaten und Nachweis bis zum Ablauf
-    eines Jahres nach dem Tag der Belehrung. Die Verschiebung eines Fristendes an einem freien Tag folgt der Regel des
+/-- § 44 Abs 8: ob die Fristen für eine Vordienstzeit gewahrt sind: Mitteilung binnen drei Monaten und Nachweis bis zum Ablauf
+    eines Jahres nach dem Tag der Belehrung. `ja` heißt nur: die Fristen sind gewahrt. Ob die Zeit nach Abs 1 bis 4 zählt und
+    in welchem Ausmaß, ist damit nicht gesagt. Die Verschiebung eines Fristendes an einem freien Tag folgt der Regel des
     Zivilrechts (**Lesart**); ist der Karfreitag erheblich, kann die Antwort `offen` sein. Bei Dienstbeginn vor dem
     1. September 2026 gilt die frühere Fassung: `none`. Für den 8. Abschnitt gilt statt § 44 Abs 8 der gleich lautende § 124
     Abs 5.
     @key 20000488/p44/abs8/satz1
     @key 20000488/p44/abs8/satz2
     @key 20000488/p44/abs8/satz3 -/
-def anrechenbar (dienstbeginn belehrung mitteilung nachweis : Datum) : Option Wertung :=
+def fristenGewahrt (dienstbeginn belehrung mitteilung nachweis : Datum) : Option Wertung :=
   if Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then none else
   let m := Regel.zivilrecht.ende argKalender (belehrung.plusMonate 3).toTag
   let n := Regel.zivilrecht.ende argKalender (belehrung.plusJahre 1).toTag
@@ -339,8 +354,12 @@ example : stufeAm false 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = some 4 ∧ s
     stufeAm true 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = none := by decide +kernel
 example : achterAbschnitt true false ⟨2020, 1, 1⟩ = true ∧ achterAbschnitt true false ⟨2019, 12, 31⟩ = false ∧
     achterAbschnitt true true ⟨2019, 12, 31⟩ = true ∧ achterAbschnitt false true ⟨2026, 1, 1⟩ = false := by decide
-example : inStufe3a false ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = some true := by decide +kernel
-example : inStufe3a false ⟨2020, 1, 15⟩ ⟨2027, 1, 1⟩ = some false := by decide +kernel
+example : inStufe3a false 0 ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = some true := by decide +kernel
+example : inStufe3a false 0 ⟨2020, 1, 15⟩ ⟨2027, 1, 1⟩ = some false := by decide +kernel
+-- 36 Monate Karenz ohne Wirkung: am 1. Juli 2020 ist erst die Stufe 2 erreicht, nicht 3a.
+example : inStufe3a false 0 ⟨2014, 1, 1⟩ ⟨2020, 7, 1⟩ = some true ∧ inStufe3a false 36 ⟨2014, 1, 1⟩ ⟨2020, 7, 1⟩ = some false ∧
+    stufeAm false 36 ⟨2014, 1, 1⟩ ⟨2020, 7, 1⟩ true = some 2 := by decide +kernel
+example : stufeAm false 0 ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ true = some 3 := stufe3a_nur_in_stufe3 _ _ _ _ (by decide +kernel)
 example : zeitenAb 2010 = ⟨2019, 7, 1⟩ := by decide
 example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 12 6 0 48 .offen false false = some (36 + 72 + 12) := by decide
 example : angerechnetHalbmonate false false ⟨2026, 8, 31⟩ 12 6 0 48 .offen false false = none := by decide
@@ -349,11 +368,11 @@ example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 24 24 .nein fal
 example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 24 0 .ja false false = none := by decide
 example : vorrueckungsstichtag ⟨2026, 9, 1⟩ 120 = some ⟨2021, 9, 1⟩ := by decide
 example : vorrueckungsstichtag ⟨2026, 9, 1⟩ 121 = none := by decide
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 1⟩ = some .ja := by decide +kernel
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ⟨2027, 9, 1⟩ = some .nein := by decide +kernel
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
+example : fristenGewahrt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 1⟩ = some .ja := by decide +kernel
+example : fristenGewahrt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ⟨2027, 9, 1⟩ = some .nein := by decide +kernel
+example : fristenGewahrt ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
 example : angerechnetHalbmonate false true ⟨2026, 9, 1⟩ 0 0 0 1 .nein false false = none := by decide
-example : anrechenbar ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ ⟨2020, 5, 4⟩ ⟨2020, 6, 1⟩ = none := by decide +kernel
+example : fristenGewahrt ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ ⟨2020, 5, 4⟩ ⟨2020, 6, 1⟩ = none := by decide +kernel
 example : hoeherZulaessig ⟨2026, 1, 1⟩ false 5 2 .ja .ja = some .nein ∧
     hoeherZulaessig ⟨2026, 1, 1⟩ false 5 5 .nein .nein = some .ja := by decide
 example : hoeherZulaessig ⟨2026, 1, 1⟩ false 2 5 .ja .ja = some .ja ∧ hoeherZulaessig ⟨2026, 1, 1⟩ false 2 6 .ja .ja = some .nein ∧
@@ -363,5 +382,11 @@ example : ergaenzungszulage false 300000 280000 false false false false = none :
 example : ergaenzungszulage false 250000 280000 true false false false = some 0 := by decide
 example : monateInGruppeA false ⟨2026, 8, 31⟩ true 60 = some 12 ∧ monateInGruppeA false ⟨2026, 8, 31⟩ false 60 = some 0 ∧
     monateInGruppeA false ⟨2026, 9, 1⟩ true 60 = some 60 ∧ monateInGruppeA true ⟨2026, 9, 1⟩ true 60 = none := by decide
+
+-- Grenztage: 1. Jänner 2020, der Sechsjahrestermin der Stufe 3a und der 1. September 2026.
+example : stufeAm false 0 ⟨2010, 1, 1⟩ ⟨2020, 1, 1⟩ false = some 6 := by decide +kernel
+example : inStufe3a false 0 ⟨2020, 1, 15⟩ ⟨2025, 6, 1⟩ = some false ∧ inStufe3a false 0 ⟨2020, 1, 15⟩ ⟨2026, 1, 1⟩ = some true := by
+  decide +kernel
+example : fristenGewahrt ⟨2026, 8, 31⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Vorrueckung

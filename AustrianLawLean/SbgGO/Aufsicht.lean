@@ -42,9 +42,10 @@ Treffer bei VwGH und LVwG, beide zu § 44. Die Entscheidungstexte wurden nicht d
   sinken kann: `offen`.
 * **§ 69 Abs 1 Z 3.** Ob die 5 % für den einzelnen Vertrag oder für alle Barvorlagen und Kredite zusammen gelten, sagt der
   Text nicht. Überschreitet schon der neue Vertrag, ist es ja; überschreitet erst die Summe, `offen`.
-* **§ 69 Abs 1 Z 3 neben Z 2.** Für Kontokorrent- und Kassenkredite wendet das Modell nur die Z 3 (und die Z 5) an, als
-  besondere Regel vor den ‚sonstigen Fremdfinanzierungsverträgen‘ und den endfälligen Kreditverhältnissen der Z 2. Dass die
-  Z 3 die Z 2 verdrängt, sagt der Text nicht.
+* **§ 69 Abs 1 Z 3 neben Z 2.** Für Kontokorrent- und Kassenkredite wendet das Modell die Z 3 (und die Z 5) an, als
+  besondere Regel vor den ‚sonstigen Fremdfinanzierungsverträgen‘ der Z 2. Dass die Z 3 die Z 2 verdrängt, sagt der Text
+  nicht. Ein endfälliger Kassenkredit, der die Schwelle der Z 3 nicht übersteigt, kann nach dem letzten Halbsatz der Z 2
+  (‚endfällige Kreditverhältnisse‘) genehmigungspflichtig sein: `offen` (`kassenkredit_endfaellig_offen`).
 * **§ 69 Abs 3 Satz 2.** Kommt die Aufforderung später als vier Wochen nach dem Antrag, nennt der Satz keine Folge; das
   Modell lässt die Frist ab dem Einlangen des Antrags laufen.
 * **§ 69 Abs 3 Satz 3** (Versagung „nur dann“): fehlen alle vier Gründe, ist die Versagung unzulässig (vorbehaltlich
@@ -54,7 +55,8 @@ Treffer bei VwGH und LVwG, beide zu § 44. Die Entscheidungstexte wurden nicht d
 ## Befunde
 
 * **Kassenkredit (`SbgGO.Aufsicht.kassenkredit_bis_fuenf_prozent`).** Bis 5 % der Einzahlungen für alle Kontokorrent- und
-  Kassenkredite zusammen ist keine Genehmigung nach Z 3 nötig.
+  Kassenkredite zusammen ist keine Genehmigung nach Z 3 nötig. Ist der Kredit endfällig, bleibt wegen der Z 2 offen, ob
+  eine nötig ist (`SbgGO.Aufsicht.kassenkredit_endfaellig_offen`).
 * **Ohne Genehmigung keine Rechtswirkung (`SbgGO.Aufsicht.ohne_genehmigung_keine_wirkung`).** Ein genehmigungspflichtiges
   Geschäft wirkt nicht, solange die Genehmigung nicht beurkundet ist.
 
@@ -212,8 +214,8 @@ inductive Geschaeft where
   | baurecht
   /-- Z 2: `genehmigungZ2`. -/
   | fremdfinanzierung (endfaellig : Bool) (spitzeVorher spitzeNachher : Int) (basis : Nat)
-  /-- Z 3: `genehmigungZ3`. -/
-  | kassenkredit (neu summe basis : Nat)
+  /-- Z 3: `genehmigungZ3`; `endfaellig`: Kredit mit Tilgung zur Endfälligkeit (auch Z 2). -/
+  | kassenkredit (endfaellig : Bool) (neu summe basis : Nat)
   /-- Z 4: Errichtung oder wesentliche Änderung eines wirtschaftlichen Unternehmens. -/
   | unternehmen (wesentlichOderNeu : Wertung)
   /-- Z 4: Beteiligung an einem wirtschaftlichen Unternehmen. -/
@@ -229,7 +231,10 @@ def genehmigungNoetig (g : Geschaeft) (z5 : Wertung) (stichtag : Datum) : Option
     (Wertung.oder z5 (match g with
      | .baurecht => .ja
      | .fremdfinanzierung e v n b => genehmigungZ2 e v n b
-     | .kassenkredit n s b => genehmigungZ3 n s b
+     | .kassenkredit e n s b =>
+       match genehmigungZ3 n s b with
+       | .nein => if e then .offen else .nein
+       | w => w
      | .unternehmen w => w
      | .beteiligung => .ja
      | .derivat m => m))
@@ -239,11 +244,18 @@ example : genehmigungNoetig .baurecht .nein ⟨2027, 1, 1⟩ = some .ja ∧
     genehmigungNoetig .beteiligung .nein ⟨2027, 1, 1⟩ = some .ja ∧
     genehmigungNoetig (.unternehmen .nein) .nein ⟨2027, 1, 1⟩ = some .nein ∧
     genehmigungNoetig (.derivat .offen) .nein ⟨2027, 1, 1⟩ = some .offen ∧
-    genehmigungNoetig (.kassenkredit 1 1 100) .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    genehmigungNoetig (.kassenkredit false 1 1 100) .nein ⟨2027, 1, 1⟩ = some .nein ∧
     genehmigungNoetig (.fremdfinanzierung false 100 0 1000) .nein ⟨2027, 1, 1⟩ = some .ja ∧
     genehmigungNoetig (.fremdfinanzierung false 200000 200000 1000000) (genehmigungZ5 true 31 100) ⟨2027, 1, 1⟩ = some .ja ∧
     genehmigungNoetig (.fremdfinanzierung false 200000 200000 1000000) (genehmigungZ5 true 30 100) ⟨2027, 1, 1⟩ = some .nein ∧
     genehmigungNoetig .baurecht .nein ⟨2019, 12, 31⟩ = none := by decide +kernel
+
+/-- Ein endfälliger Kassenkredit unter der Schwelle der Z 3 ist offen, ein nicht endfälliger gleicher Höhe nicht
+genehmigungspflichtig; über der Schwelle ist es in beiden Fällen ja. -/
+theorem kassenkredit_endfaellig_offen :
+    genehmigungNoetig (.kassenkredit true 50000 50000 1000000) .nein ⟨2027, 1, 1⟩ = some .offen ∧
+    genehmigungNoetig (.kassenkredit false 50000 50000 1000000) .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    genehmigungNoetig (.kassenkredit true 50001 50001 1000000) .nein ⟨2027, 1, 1⟩ = some .ja := by decide +kernel
 
 /-! ## § 69 Abs 2 und 3: Wirkung und Frist -/
 

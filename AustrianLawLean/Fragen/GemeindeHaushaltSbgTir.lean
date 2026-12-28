@@ -34,11 +34,14 @@ theorem frage_sbg_ein_mitglied_frueher :
     SbgGO.Haushalt.einberufungsPflicht 1 8 ⟨2026, 3, 4⟩ = some true := by decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde mit 1 000 000 Euro Einzahlungen aus der operativen Gebarung (abzüglich der
-Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro. Braucht sie dafür eine Genehmigung nach der Schwelle für Kassenkredite?
-**Antwort:** Nein, in Salzburg ist bis 5 % nach § 69 Abs 1 Z 3 der Salzburger Gemeindeordnung keine nötig; weitergehende
-Genehmigungsvorbehalte bleiben unberührt. -/
+Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro in Euro, die nicht endfällig sind. Braucht sie dafür eine
+Genehmigung nach § 69 Abs 1 der Salzburger Gemeindeordnung?
+**Antwort:** Nein, in Salzburg ist bis 5 % nach § 69 Abs 1 Z 3 keine nötig; weitergehende Genehmigungsvorbehalte bleiben
+unberührt. Wäre der Kredit endfällig, ist offen, ob eine nötig ist, weil die Z 2 auch endfällige Kredite nennt. -/
 theorem frage_sbg_kassenkredit :
-    SbgGO.Aufsicht.genehmigungZ3 5000000 5000000 100000000 = .nein := by decide +kernel
+    SbgGO.Aufsicht.genehmigungNoetig (.kassenkredit false 5000000 5000000 100000000) .nein ⟨2027, 1, 4⟩ = some .nein ∧
+      SbgGO.Aufsicht.genehmigungNoetig (.kassenkredit true 5000000 5000000 100000000) .nein ⟨2027, 1, 4⟩ = some .offen := by
+  decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde schließt ohne Genehmigung einen Baurechtsvertrag mit Generalmietvertrag. Wirkt er?
 **Antwort:** Nein, in Salzburg hat er ohne beurkundete Genehmigung der Landesregierung keine Rechtswirkung (§ 69 Abs 2 Sbg. GdO 2019). -/
