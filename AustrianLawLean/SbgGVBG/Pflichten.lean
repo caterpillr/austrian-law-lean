@@ -25,7 +25,8 @@ Verdacht „einer von Amts wegen zu verfolgenden gerichtlich strafbaren Handlung
 „unverzüglich“ zu melden oder anzuzeigen. Abs 4: Keine Pflicht „wenn die Meldung oder Anzeige eine amtliche Tätigkeit
 beeinträchtigen würde, deren Wirksamkeit eines persönlichen Vertrauensverhältnisses bedarf“ oder „wenn und solange hinreichende
 Gründe für die Annahme vorliegen, die Strafbarkeit der Tat werde binnen kurzem durch schadensbereinigende Maßnahmen entfallen.“
-Abs 5: „erforderlichenfalls ist auch in den Fällen des Abs. 4 Meldung oder Anzeige zu erstatten.“
+Abs 5: „erforderlichenfalls ist auch in den Fällen des Abs. 4 Meldung oder Anzeige zu erstatten.“ Die Abs 3 bis 5 lauteten in der
+vorigen Fassung (LSB40026320) gleich.
 
 **§ 22 Gem-VBG (LSB40026936, in Kraft seit 1. Jänner 2023).** Abs 1: Vertragsbedienstete melden den begründeten Verdacht
 „unverzüglich der Leiterin oder dem Leiter der Dienststelle“; keine Pflicht bei Beeinträchtigung einer Tätigkeit mit persönlichem
@@ -49,7 +50,8 @@ Ausnahmen des § 1 Abs 4 und allfälliger Verordnungen nach § 2. Ob jemand daru
 
 ## Geltungsbeginn
 
-Jede Funktion mit Stichtag gibt vor der oben genannten Fassung `none`. Frühere Fassungen sind nicht modelliert.
+Jede Funktion mit Stichtag gibt vor der oben genannten Fassung `none`, `leitungMussAnzeigen` vor dem 13. Oktober 2022 (LGBl.
+Nr. 79/2022, § 130 Abs 18; die Abs 3 bis 5 des § 19 sind seither gleich). Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
 
@@ -186,18 +188,18 @@ def mussMelden (stichtag : Datum) (v : Verdacht) (vertrauen : Wertung) (abweiche
 
 /-- § 19 Abs 3 bis 5: Muss die Leitung melden oder anzeigen? Die Ausnahmen des Abs 4 (Vertrauensverhältnis, erwarteter Wegfall
 der Strafbarkeit durch Schadensbereinigung) gelten nicht, soweit die Meldung nach Abs 5 zum Schutz nötig ist. `none` vor dem
-16. Juli 2026.
+13. Oktober 2022.
 
 @key 20000153/p19/abs3
 @key 20000153/p19/abs4
 @key 20000153/p19/abs5 -/
 def leitungMussAnzeigen (stichtag : Datum) (v : Verdacht) (vertrauen strafwegfallErwartet schutzNoetig : Wertung) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 7, 16⟩ then none
+  if Datum.lt stichtag ⟨2022, 10, 13⟩ then none
   else some (Wertung.und (tatbestand v)
     (Wertung.oder schutzNoetig (Wertung.nicht (Wertung.oder vertrauen strafwegfallErwartet))))
 
 /-- Muss zum Schutz gemeldet werden und liegt der Tatbestand vor, hindern weder Vertrauensverhältnis noch erwarteter Strafwegfall. -/
-theorem schutz_geht_vor (stichtag : Datum) (v : Verdacht) (a b : Wertung) (h : Datum.lt stichtag ⟨2026, 7, 16⟩ = false)
+theorem schutz_geht_vor (stichtag : Datum) (v : Verdacht) (a b : Wertung) (h : Datum.lt stichtag ⟨2022, 10, 13⟩ = false)
     (ht : tatbestand v = .ja) : leitungMussAnzeigen stichtag v a b .ja = some .ja := by
   simp [leitungMussAnzeigen, h, ht, Wertung.und, Wertung.oder]
 
@@ -212,7 +214,7 @@ example : leitungMussAnzeigen ⟨2027, 1, 1⟩ verdacht .nein .ja .nein = some .
 example : leitungMussAnzeigen ⟨2027, 1, 1⟩ verdacht .nein .nein .nein = some .ja := by decide +kernel
 example : leitungMussAnzeigen ⟨2027, 1, 1⟩ { verdacht with imDienstBekannt := false } .nein .nein .ja = some .nein := by
   decide +kernel
-example : leitungMussAnzeigen ⟨2026, 7, 15⟩ verdacht .nein .nein .nein = none := by decide +kernel
+example : leitungMussAnzeigen ⟨2022, 10, 12⟩ verdacht .nein .nein .nein = none := by decide +kernel
 example : mussMelden ⟨2027, 1, 1⟩ verdacht .nein false = some .ja := by decide +kernel
 example : mussMelden ⟨2027, 1, 1⟩ verdacht .ja false = some .nein := by decide +kernel
 example : mussMelden ⟨2027, 1, 1⟩ { verdacht with offizialdelikt := false } .nein false = some .nein := by decide +kernel
