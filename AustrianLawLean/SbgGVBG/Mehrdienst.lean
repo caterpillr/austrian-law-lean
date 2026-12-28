@@ -79,6 +79,7 @@ keine Treffer.
 @nicht-modelliert 20000153/p37/abs3: Leitungsfunktion bei herabgesetzter Beschäftigung.
 @nicht-modelliert 20000153/p37/abs4: Dauer der Teilbeschäftigung.
 @nicht-modelliert 20000153/p30/abs4a: Die Fristen bei geändertem Zeitraum werden nicht gerechnet.
+@nicht-modelliert 20000153/p30/abs5a: Außer Kraft getreten mit 31. Dezember 2021.
 @nicht-modelliert 20000153/p34/abs4: Versetzung bei Gesundheitsbeschwerden, Wertung ohne Maß.
 @nicht-modelliert 20000153/p36/abs1: Verpflichtung zur Dienststellenbereitschaft, Ermächtigung.
 @nicht-modelliert 20000153/p36/abs2: Verpflichtung zur Wohnungsbereitschaft, Ermächtigung.
