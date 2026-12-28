@@ -3363,6 +3363,14 @@
       "dateien": [
         "AustrianLawLean/SbgStrG/Benuetzung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wr §11 Abs1 Z2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Aufsicht.lean"
+      ]
     }
   ]
 }
