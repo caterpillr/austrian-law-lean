@@ -35,7 +35,7 @@ Abgefragt am 28. 12. 2026: `ASVG §58`, VwGH, 134 Treffer, zehn angezeigt, zwei 
 
 ## Nicht modelliert
 
-Die Werktagszählung bei vorgeschriebenen Beiträgen (§ 58 Abs 1 Satz 2, § 59 Abs 3), die Sonderbeiträge nach der Satzung, die
+Die Sonderbeiträge nach der Satzung, der Beginn bei freien Dienstnehmern (§ 59 Abs 1 Z 2), die
 Höhe der Verzugszinsen und die Aufteilung zwischen den Trägern.
 
 ## Stellen
@@ -47,7 +47,6 @@ Höhe der Verzugszinsen und die Aufteilung zwischen den Trägern.
 @nicht-modelliert p56a/abs3/satz2: Verweis auf § 52 Abs 3
 @nicht-modelliert p56a/abs3/satz3: Anmerkung mit Jahresbeträgen
 @nicht-modelliert p54a/abs1/satz1: Einleitung der Z 1 bis 3
-@nicht-modelliert p58/abs1/satz2: Fälligkeit vorgeschriebener Beiträge nach Werktagen, nicht gerechnet
 @nicht-modelliert p58/abs1/satz3: Satzung regelt die Sonderbeiträge
 @nicht-modelliert p58/abs2/satz4: Bezieher ausländischer Renten, Verweis auf § 73a
 @nicht-modelliert p58/abs3/s1/satz2: Gefahr und Kosten der Einzahlung
@@ -67,7 +66,6 @@ Höhe der Verzugszinsen und die Aufteilung zwischen den Trägern.
 @nicht-modelliert p59/abs1/z2: Beginn bei freien Dienstnehmern ab Ende des Zahlungsmonats, nicht gerechnet
 @nicht-modelliert p59/abs2/satz1: Ermessen der Herabsetzung
 @nicht-modelliert p59/abs2/satz2: Ermessen der Nachsicht
-@nicht-modelliert p59/abs3: Beginn bei Vorschreibung nach Werktagen
 @nicht-modelliert p59/abs4: Aufteilung zwischen den Trägern
 
 Keine Rechtsauskunft. Siehe README.
@@ -79,7 +77,8 @@ namespace AustrianLawLean.ASVG.Faelligkeit58
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender anerkannterFeiertag verschiebeP)
+open AustrianLawLean.AVG.Fristen (wtNr)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 
 /-- § 54a: Ein Dritter (Gebietskörperschaft, Interessenvertretung, Verein) schuldet den Anteil der Versicherten, wenn er das mit
@@ -117,6 +116,29 @@ def faellig (j m : Nat) (eintrittNach15 : Bool) : Datum :=
   let jj := j + (n - 1) / 12
   let mm := (n - 1) % 12 + 1
   ⟨jj, mm, Datum.tageImMonat jj mm⟩
+
+/-- Ist der Tag ein Werktag? Ob der Samstag zählt, sagen die Sätze nicht; er ist Eingabe. -/
+def istWerktag (samstagZaehlt : Bool) (t : Nat) : Bool :=
+  !(wtNr t == 6 || anerkannterFeiertag (argKalender .offen) t || (!samstagZaehlt && wtNr t == 5))
+
+/-- Der erste Werktag nach dem Tag t. -/
+def naechsterWerktag (samstagZaehlt : Bool) (t : Nat) : Nat :=
+  verschiebeP (fun d => !istWerktag samstagZaehlt d) 14 (t + 1)
+
+/-- Wie die Beitragsvorschreibung zugeht. -/
+inductive Zugang where
+  /-- Aufgabe zur Post. -/
+  | post (aufgabe : Datum)
+  /-- Zustellung durch Organe des Trägers. -/
+  | organ (zustellung : Datum)
+  deriving Repr
+
+/-- § 58 Abs 1 Satz 2 und § 59 Abs 3: Fälligkeit und Beginn der 15 Tage bei Vorschreibung: mit Ablauf des zweiten Werktages
+    nach Aufgabe zur Post, bei Zustellung durch Organe mit dem Zeitpunkt der Zustellung.
+    @key p58/abs1/satz2, p59/abs3 -/
+def faelligVorgeschrieben (samstagZaehlt : Bool) : Zugang → Datum
+  | .post a => Datum.ofTag (naechsterWerktag samstagZaehlt (naechsterWerktag samstagZaehlt a.toTag))
+  | .organ z => z
 
 /-- § 58 Abs 2: Wer die Beiträge schuldet. -/
 inductive Schuldner where
@@ -166,6 +188,27 @@ def einzahlungFolgenlos (faellig tag : Datum) : Wertung :=
   if Datum.le tag (e.plusTage 3) then .ja
   else if inFrist (argKalender .offen) (e.plusTage 3) tag = .nein &&
       inFrist (argKalender .offen) e tag.vortag.vortag.vortag = .nein then .nein else .offen
+
+/-- § 59 Abs 1 und 3: wie `einzahlungFolgenlos`, für vorgeschriebene Beiträge. Hängt das Ergebnis davon ab, ob der Samstag ein
+    Werktag ist, bleibt es offen. -/
+def einzahlungVorgeschriebenFolgenlos (zugang : Zugang) (tag : Datum) : Wertung :=
+  let mit_ := einzahlungFolgenlos (faelligVorgeschrieben true zugang) tag
+  if mit_ = einzahlungFolgenlos (faelligVorgeschrieben false zugang) tag then mit_ else .offen
+
+/-- Vorschreibung: zur Post am Donnerstag, 4. März 2027: der zweite Werktag ist der Samstag (6. März) oder der Montag
+    (8. März). Durch Organe zählt der Tag der Zustellung. -/
+theorem asvg_vorschreibung58 :
+    faelligVorgeschrieben true (.post ⟨2027, 3, 4⟩) = ⟨2027, 3, 6⟩ ∧
+    faelligVorgeschrieben false (.post ⟨2027, 3, 4⟩) = ⟨2027, 3, 8⟩ ∧
+    faelligVorgeschrieben true (.post ⟨2027, 3, 26⟩) = ⟨2027, 3, 30⟩ ∧
+    faelligVorgeschrieben false (.post ⟨2027, 3, 26⟩) = ⟨2027, 3, 31⟩ ∧
+    faelligVorgeschrieben true (.organ ⟨2027, 3, 4⟩) = ⟨2027, 3, 4⟩ ∧
+    einzahlungVorgeschriebenFolgenlos (.organ ⟨2027, 3, 4⟩) ⟨2027, 3, 22⟩ = .ja ∧
+    einzahlungVorgeschriebenFolgenlos (.post ⟨2027, 3, 4⟩) ⟨2027, 3, 24⟩ = .ja ∧
+    einzahlungVorgeschriebenFolgenlos (.post ⟨2027, 3, 4⟩) ⟨2027, 3, 25⟩ = .offen ∧
+    einzahlungFolgenlos ⟨2027, 3, 6⟩ ⟨2027, 3, 26⟩ = .nein ∧ einzahlungFolgenlos ⟨2027, 3, 8⟩ ⟨2027, 3, 26⟩ = .ja ∧
+    einzahlungVorgeschriebenFolgenlos (.post ⟨2027, 3, 4⟩) ⟨2027, 3, 26⟩ = .offen ∧
+    einzahlungVorgeschriebenFolgenlos (.post ⟨2027, 3, 4⟩) ⟨2027, 4, 30⟩ = .nein := by decide +kernel
 
 /-- Fälligkeit und Einzahlung: Beitrag für Oktober 2026 fällig am 31. 10.; die 15 Tage enden am 15. 11. (Sonntag). -/
 theorem asvg_einzahlungsfrist58 :

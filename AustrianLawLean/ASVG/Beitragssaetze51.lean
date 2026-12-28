@@ -5,12 +5,15 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # ASVG: Beitragssätze, Zusatzbeiträge, Zuschuss an Dienstgeber und Sonderbeiträge (§§ 51 bis 54 ASVG)
 
-Fassung: RIS, geltende Fassung vom 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 51 (`NOR40264337`), § 51a
+Fassung: RIS, geltende Fassung vom 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 45 Abs 3
+(`NOR12113450`), § 51 (`NOR40264337`), § 51a
 (`NOR40060013`), § 51d (`NOR40275016`), § 52 (`NOR40182325`), § 53 (`NOR40154344`), § 53a (`NOR40245133`), § 53b
 (`NOR40211044`), § 54 (`NOR40174282`). Die Fassung des § 51 ab 1. 1. 2027 ändert Abs 7 (BGBl. I Nr. 88/2026). Sätze in
 Hundertstel Prozent (Basispunkte), Beträge in Cent. Die Sätze der übrigen Vollversicherten stehen im Modul Beitragsgrundlage.
 
 Zitate:
+* **§ 45 Abs 3 ASVG:** „wenn keine Sonderzahlungen im Sinne des § 49 Abs. 2 bezogen werden, das 35fache,“ und „sonst das
+  30fache“ (der Höchstbeitragsgrundlage nach Abs 1).
 * **§ 51 Abs 1 Z 1 ASVG:** „für Lehrlinge 3,35%“.
 * **§ 51 Abs 5 Satz 2:** „Diese Beiträge sind zur Gänze vom Versicherten zu tragen, jedoch hat dieser gegenüber der Unternehmung,
   bei der er tätig ist, Anspruch auf Erstattung der Hälfte der Beiträge.“
@@ -47,6 +50,11 @@ nach der Zuschussverordnung. Die 20-%-Grenze rechnet den Arbeitslosenversicherun
 
 ## Stellen
 
+@nicht-modelliert p45/abs1/satz1: tägliche Höchstbeitragsgrundlage, im Modul Beitragsgrundlage
+@nicht-modelliert p45/abs1/satz2: Verweis auf den nach § 108 festgestellten Betrag, im Modul Beitragsgrundlage
+@nicht-modelliert p45/abs1/satz3: Ansatz von 30 Tagen, im Modul Beitragsgrundlage
+@nicht-modelliert p45/abs2/satz1: Höchstbeitragsgrundlage je Beschäftigung, keine eigene Rechnung
+@nicht-modelliert p45/abs2/satz2: Beschäftigung öffentlich Bediensteter, Verweis
 @nicht-modelliert p51/abs1/z2/s1: Schlussteil der Z 2, der Satz steht im Modul Beitragsgrundlage
 @nicht-modelliert p51/abs3/satz1: Einleitung der Aufteilung, in den Aufteilungsfunktionen verarbeitet
 @nicht-modelliert p51/abs3/z1/satz1: Einleitung der lit a bis d
@@ -84,7 +92,6 @@ nach der Zuschussverordnung. Die 20-%-Grenze rechnet den Arbeitslosenversicherun
 @nicht-modelliert p53a/abs3/satz3: Einleitung der lit a und b
 @nicht-modelliert p53a/abs3a/satz2: Anmerkung zum außer Kraft getretenen Abs 3b
 @nicht-modelliert p53a/abs4/satz2: Anmerkung zum aufgehobenen Abs 5
-@nicht-modelliert p53b/abs3/satz2: Voraussetzung der Vergütung bei Katastrophenschutz, in `vollerErsatz` als Eingabe
 @nicht-modelliert p53b/abs4: Ersatz zwischen Ministerium und Träger
 @nicht-modelliert p53b/abs5: Ersatz zwischen Ministerium und Träger
 @nicht-modelliert p53b/abs6: Verordnungsermächtigung
@@ -199,21 +206,25 @@ def geringfuegigUv : Nat := uv
     @key p53a/abs3/satz1, p53a/abs3/satz2, p53a/abs3/lita, p53a/abs3/litb -/
 def pauschalAnteile : Nat × Nat × Nat := (387, 925, 100)
 
-/-- § 53a Abs 3a: Nach § 7 Z 4 teilversicherte geringfügig Beschäftigte: nur der Pensionsteil (lit b).
+/-- § 53a Abs 3 und 3a: Satz des Pauschalbeitrags für die geringfügigen Verhältnisse. Vollversicherte: 14,12 %; nach § 7 Z 4
+    in der Pensionsversicherung Teilversicherte: nur der Pensionsteil (lit b). Sonst (etwa nur ein geringfügiges Verhältnis)
+    regeln die Absätze nichts: keine Angabe, ebenso wenn beides angegeben wird.
     @key p53a/abs3a/satz1 -/
-def pauschalSatz (teilversichertPv : Bool) : Nat :=
-  if teilversichertPv then pauschalAnteile.2.1 + pauschalAnteile.2.2
-  else pauschalAnteile.1 + pauschalAnteile.2.1 + pauschalAnteile.2.2
+def pauschalSatz (vollversichert teilversichertPv : Bool) : Option Nat :=
+  if vollversichert && !teilversichertPv then some (pauschalAnteile.1 + pauschalAnteile.2.1 + pauschalAnteile.2.2)
+  else if teilversichertPv && !vollversichert then some (pauschalAnteile.2.1 + pauschalAnteile.2.2)
+  else none
 
 /-- § 53a Abs 4: nur so weit, als die Summe aller Grundlagen das Dreißigfache der Höchstbeitragsgrundlage nicht übersteigt.
     @key p53a/abs4/satz1 -/
 def pauschalGrundlage (geringfuegig andere hbgTag : Nat) : Nat := min geringfuegig (30 * hbgTag - andere)
 
-/-- § 53b Abs 2: Zuschuss nach Arbeitsunfähigkeit an einen kleinen Betrieb. dienstnehmerSchnitt ist der Durchschnitt des
-    Vorjahres, die zweite Eingabe die Unfallversicherung bei der AUVA. Ergebnis: Satz in Prozent; ohne Zuschuss keine Angabe.
+/-- § 53b Abs 2: Zuschuss nach Arbeitsunfähigkeit an einen kleinen Betrieb. dienstnehmerZehntel ist der Durchschnitt des
+    Vorjahres in Zehnteln, auf das nächste Zehntel aufgerundet (nie abrunden: 10,4 sind 104), auva die Unfallversicherung bei
+    der AUVA. Ergebnis: Satz in Prozent; ohne Zuschuss keine Angabe.
     @key p53b/abs2/z1, p53b/abs2a -/
-def zuschussSatz (auva : Bool) (dienstnehmerSchnitt : Nat) : Option Nat :=
-  if !auva || 50 < dienstnehmerSchnitt then none else some (if dienstnehmerSchnitt ≤ 10 then 75 else 50)
+def zuschussSatz (auva : Bool) (dienstnehmerZehntel : Nat) : Option Nat :=
+  if !auva || 500 < dienstnehmerZehntel then none else some (if dienstnehmerZehntel ≤ 100 then 75 else 50)
 
 /-- § 53b Abs 2 Z 3: Zahl der Tage mit Zuschuss: bei Krankheit ab dem 11. Tag der Entgeltfortzahlung, wenn die
     Arbeitsunfähigkeit länger als zehn Tage dauerte; nach Unfall ab dem ersten Tag, wenn länger als drei Tage; höchstens 42
@@ -228,11 +239,22 @@ def zuschussTage (unfall : Bool) (auTage fortzahlungsTage verbraucht : Nat) : Na
     @key p53b/abs2/satz1, p53b/abs2/z2 -/
 def zuschussJeTag (satz entgeltTag hbgTag : Nat) : Nat := satz * min entgeltTag (hbgTag * 3 / 2)
 
-/-- § 53b Abs 3 Satz 1: Bei Arbeitsunfall nach § 176 Abs 1 Z 7 lit a (freiwilliger Rettungseinsatz) oder Katastropheneinsatz
-    nach § 7 Abs 3 APSG wird die Differenz zum vollen Aufwand vergütet.
-    @key p53b/abs3/satz1, p53b/abs1 -/
-def vollerErsatz (einsatzNach176 katastropheApsg : Bool) : Wertung :=
-  if einsatzNach176 || katastropheApsg then .ja else .offen
+/-- § 53b Abs 3: Die Differenz zum vollen Aufwand wird nur den Dienstgebern nach Abs 2 und 2a (höchstens 50 Beschäftigte, AUVA)
+    vergütet, bei Arbeitsunfall nach § 176 Abs 1 Z 7 lit a (freiwilliger Rettungseinsatz) oder bei Arbeitsunfähigkeit nach
+    § 7 Abs 3 APSG durch einen Unfall beim Katastropheneinsatz (Satz 2).
+    @key p53b/abs3/satz1, p53b/abs3/satz2, p53b/abs1 -/
+def vollerErsatz (auva : Bool) (dienstnehmerZehntel : Nat) (einsatzNach176 katastropheApsg : Bool) : Wertung :=
+  if zuschussSatz auva dienstnehmerZehntel = none then .nein
+  else if einsatzNach176 || katastropheApsg then .ja else .offen
+
+/-- § 45 Abs 3: monatliche Höchstbeitragsgrundlage freier Dienstnehmer (§ 4 Abs 4) in Cent: ohne Sonderzahlungen das 35fache,
+    sonst das 30fache der täglichen Höchstbeitragsgrundlage. Mit Tageswert nur für 2026 und 2027; sonst keine Angabe.
+    @key p45/abs3/satz1, p45/abs3/satz2, p45/abs3/z1, p45/abs3/z2, p45/abs3/s1 -/
+def freieHoechstgrundlageMonat (jahr : Nat) (sonderzahlungen : Bool) : Option Nat :=
+  (match jahr with
+    | 2026 => some Beitragsgrundlage.hbgTag2026
+    | 2027 => some Beitragsgrundlage.hbgTag2027
+    | _ => none).map ((if sonderzahlungen then 30 else 35) * ·)
 
 /-- § 54 Abs 1: Sonderbeiträge: Sonderzahlungen zählen bis zum 60fachen der Höchstbeitragsgrundlage je Jahr.
     @key p54/abs1/satz1 -/
@@ -240,12 +262,14 @@ def sonderGrundlage (schonBeitragspflichtig neu hbgTag : Nat) : Nat := min neu (
 
 /-- § 54 Abs 5: Der Pauschalbeitrag nach § 53a ist auch von Sonderzahlungen zu leisten.
     @key p54/abs5 -/
-def pauschalAufSonderzahlung (sonderzahlung : Nat) : Nat := pauschalSatz false * sonderzahlung
+def pauschalAufSonderzahlung (vollversichert teilversichertPv : Bool) (sonderzahlung : Nat) : Option Nat :=
+  (pauschalSatz vollversichert teilversichertPv).map (· * sonderzahlung)
 
 /-- Summenprobe: die Anteile ergeben die Gesamtsätze 7,65 %, 3,35 % und 22,8 %; die Pauschale 14,12 %. -/
 theorem asvg_pauschalbeitrag_summe :
     (kvAnteile false).1 + (kvAnteile false).2 = kvSatz false ∧ (kvAnteile true).1 + (kvAnteile true).2 = kvSatz true ∧
-    pvDn + pvDg = teilversicherteZ2Satz ∧ pauschalSatz false = 1412 ∧ pauschalSatz true = 1025 := by decide
+    pvDn + pvDg = teilversicherteZ2Satz ∧ pauschalSatz true false = some 1412 ∧ pauschalSatz false true = some 1025 ∧
+    pauschalSatz false false = none ∧ pauschalSatz true true = none := by decide
 
 /-- Dienstgeber und Versicherte: Unfallversicherung, Aufschub vor und nach 2027, Deckel, Sachbezug, Mandat. -/
 theorem asvg_beitragstragung :
@@ -268,19 +292,27 @@ theorem asvg_angehoerigenzusatz :
 
 /-- Zuschuss an kleine Betriebe: Größe, Schwellen der Tage, Höchstdauer, Deckel; Grundlagengrenzen nach § 53a und § 54. -/
 theorem asvg_zuschuss53b_faelle :
-    zuschussSatz true 10 = some 75 ∧ zuschussSatz true 11 = some 50 ∧ zuschussSatz true 50 = some 50 ∧
-    zuschussSatz true 51 = none ∧ zuschussSatz false 5 = none ∧
+    zuschussSatz true 100 = some 75 ∧ zuschussSatz true 101 = some 50 ∧ zuschussSatz true 104 = some 50 ∧ zuschussSatz true 500 = some 50 ∧
+    zuschussSatz true 501 = none ∧ zuschussSatz false 50 = none ∧
     zuschussTage false 10 10 0 = 0 ∧ zuschussTage false 11 11 0 = 1 ∧ zuschussTage true 3 3 0 = 0 ∧
     zuschussTage true 4 4 0 = 4 ∧ zuschussTage false 100 100 0 = 42 ∧ zuschussTage true 100 100 40 = 2 ∧
     zuschussJeTag 75 10000 23100 = 750000 ∧ zuschussJeTag 50 40000 23100 = 1732500 ∧
-    vollerErsatz true false = .ja ∧ vollerErsatz false true = .ja ∧ vollerErsatz false false = .offen ∧
+    vollerErsatz true 500 true false = .ja ∧ vollerErsatz true 500 false true = .ja ∧
+    vollerErsatz true 500 false false = .offen ∧ vollerErsatz true 5000 true false = .nein ∧
+    vollerErsatz false 50 true false = .nein ∧
     pauschalGrundlage 50000 693000 23100 = 0 ∧ pauschalGrundlage 50000 0 23100 = 50000 ∧
-    sonderGrundlage 1386000 5 23100 = 0 ∧ sonderGrundlage 0 5 23100 = 5 ∧ pauschalAufSonderzahlung 100 = 141200 := by decide
+    sonderGrundlage 1386000 5 23100 = 0 ∧ sonderGrundlage 0 5 23100 = 5 ∧
+    pauschalAufSonderzahlung true false 100 = some 141200 ∧ pauschalAufSonderzahlung false false 100 = none := by decide
 
 /-- Das Dreißig- und das Sechzigfache der Höchstbeitragsgrundlage (2026: 231 €) und die zehn Tage bei Krankheit. -/
 theorem asvg_hoechstgrenzen53 :
     pauschalGrundlage 1000000 0 23100 = 693000 ∧ sonderGrundlage 0 2000000 23100 = 1386000 ∧
     zuschussTage false 10 30 0 = 0 := by decide
+
+/-- § 45 Abs 3: ohne Sonderzahlungen das 35fache, mit ihnen das 30fache des Tageswerts. -/
+theorem asvg_hoechstgrundlage_frei45 :
+    freieHoechstgrundlageMonat 2026 false = some 808500 ∧ freieHoechstgrundlageMonat 2026 true = some 693000 ∧
+    freieHoechstgrundlageMonat 2027 false = some 864500 ∧ freieHoechstgrundlageMonat 2025 false = none := by decide
 
 /-- Die monatlichen Unfallversicherungsbeiträge der Zivildiener 2017 bis 2026 (Cent). -/
 theorem asvg_zivildienstbeitraege52 :

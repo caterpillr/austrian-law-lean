@@ -21,6 +21,7 @@ import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.Auskunft42
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
@@ -360,12 +361,13 @@ theorem arbeit_dienstreise_erkrankung :
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
 
-/-- Selbstmeldung der Dienstnehmerin oder des Dienstnehmers (§ 35 Abs 4 ASVG). -/
+/-- Selbstmeldung der Dienstnehmerin oder des Dienstnehmers (§ 35 Abs 4 und § 36 Abs 3 ASVG). -/
 theorem arbeit_selbstanmelden :
     ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true false false = true ∧
     ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false false false true = true ∧
     ASVG.Dienstgeber35.dienstnehmerMeldetSelbst true false false false = true ∧
-    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true true false = false := by decide
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true true false = false ∧
+    ASVG.Dienstgeber35.meldetSelbst36 true false = true ∧ ASVG.Dienstgeber35.meldetSelbst36 false true = true := by decide
 
 /-- Freiwillig Versicherte: Änderungen binnen einer Woche (§ 39 ASVG). -/
 theorem arbeit_freiwillig_aenderung :
@@ -377,6 +379,31 @@ theorem arbeit_beitragsgrundlage_meldung :
     ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 none = ⟨2027, 4, 15⟩ ∧
     ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 (some ⟨2027, 3, 16⟩) = ⟨2027, 5, 15⟩ ∧
     ASVG.Dienstgebermeldung34.vorschreibeEnde 2027 3 = ⟨2027, 4, 7⟩ := by decide
+
+/-- Anmeldung vor Arbeitsantritt (§ 33 Abs 1 ASVG). -/
+theorem arbeit_anmeldung :
+    ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein := by decide
+
+/-- Abmeldung binnen sieben Tagen (§ 33 Abs 1 ASVG). -/
+theorem arbeit_abmeldung :
+    ASVG.Dienstgebermeldung34.abmeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.abmeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Änderungen binnen sieben Tagen (§ 34 Abs 1 ASVG). -/
+theorem arbeit_aenderung_dienstgeber :
+    ASVG.Dienstgebermeldung34.aenderungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.aenderungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Abschrift der bestätigten Meldung unverzüglich weitergeben (§ 41 Abs 5 Satz 2 ASVG). -/
+theorem arbeit_abschrift :
+    ASVG.Dienstgebermeldung34.abschriftWeitergabe true .ja = .ja ∧
+    ASVG.Dienstgebermeldung34.abschriftWeitergabe false .nein = .nein := by decide
+
+/-- Auskunft an den Versicherungsträger binnen 14 Tagen (§ 43 Abs 1 ASVG). -/
+theorem arbeit_auskunft :
+    ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
 /-- Wiener Kindergarten: den Verdacht auf Gefährdung eines Kindes melden Träger, Organe, Leitung und Betreuungspersonen der
 Behörde (§ 8 Abs 3 WKGG). -/

@@ -58,7 +58,6 @@ Die Anmeldung in der Satzung für fallweise Beschäftigte (§ 33 Abs 3), Daten i
 @nicht-modelliert p41/abs4/z2: Inhalt der Richtlinien, nicht geladen
 @nicht-modelliert p41/abs4/s1: Inhalt der Richtlinien, nicht geladen
 @nicht-modelliert p41/abs5/satz1: Abschriften durch den Träger, Verwaltungsablauf
-@nicht-modelliert p41/abs5/satz2: ‚unverzüglich‘ ohne Tageszahl
 @nicht-modelliert p41/abs6: Erfüllung durch den Dienstleistungsscheck, Verweis auf das DLSG
 @nicht-modelliert p41a/abs1/satz1: Prüfungsauftrag des Trägers, Behördenorganisation
 @nicht-modelliert p41a/abs1/satz2: Behördenorganisation
@@ -129,9 +128,6 @@ def mbgmEnde (j m : Nat) (eintritt : Option Datum) : Datum :=
   let z := monatPlus j m (if spaet then 2 else 1)
   ⟨z.1, z.2, 15⟩
 
-/-- § 34 Abs 2: Ist die Meldung am Tag tag rechtzeitig? -/
-def mbgmRechtzeitig (j m : Nat) (eintritt : Option Datum) (tag : Datum) : Wertung := bisEnde (mbgmEnde j m eintritt) tag
-
 /-- § 34 Abs 2 Satz 4 und Abs 5 Satz 4: freie Dienstnehmer (§ 4 Abs 4) mit Entgelt für längere Zeiträume können bis zum 15.
     (im Vorschreibeverfahren bis zum Siebenten) des der Entgeltleistung folgenden Monats melden. Das ist eine Möglichkeit.
     @key p34/abs2/satz4, p34/abs5/satz4 -/
@@ -142,6 +138,31 @@ def freieDnEnde (vorschreibung : Bool) (entgeltJ entgeltM : Nat) : Datum :=
 /-- § 34 Abs 5 Satz 3: Vorschreibeverfahren: Ende am Siebenten des Monats nach dem Monat der Anmeldung oder Änderung.
     @key p34/abs5/satz3 -/
 def vorschreibeEnde (j m : Nat) : Datum := let z := monatPlus j m 1; ⟨z.1, z.2, 7⟩
+
+/-- Wie die Beiträge eines Betriebs erhoben werden. -/
+inductive Meldungsfall where
+  /-- Selbstberechnung: Beitragszeitraum j/m, eintritt wie bei `mbgmEnde`. -/
+  | selbstabrechnung (j m : Nat) (eintritt : Option Datum)
+  /-- Vorschreibung (§ 58 Abs 4): j/m ist der Monat der Anmeldung oder der Änderung der Beitragsgrundlage. -/
+  | vorschreibung (j m : Nat)
+  deriving Repr
+
+/-- § 34 Abs 2 und Abs 5 Satz 3: Ist die Meldung am Tag tag rechtzeitig? Im Vorschreibeverfahren endet die Frist am
+    Siebenten (ob eine Meldung nötig ist, sagt `meldungImVorschreibeverfahren`).
+    @key p34/abs5/satz3 -/
+def mbgmRechtzeitig (fall : Meldungsfall) (tag : Datum) : Wertung :=
+  match fall with
+  | .selbstabrechnung j m eintritt => bisEnde (mbgmEnde j m eintritt) tag
+  | .vorschreibung j m => bisEnde (vorschreibeEnde j m) tag
+
+/-- § 41 Abs 5 Satz 2: Die Abschrift der bestätigten An- oder Abmeldung gibt der Dienstgeber unverzüglich an den Dienstnehmer
+    weiter. ohneVerzug: ob die bisher verstrichene Zeit ohne schuldhaftes Zögern war (Wertung, keine Tageszahl). Ist noch
+    nicht weitergegeben und noch kein Verzug, bleibt offen.
+    @key p41/abs5/satz2 -/
+def abschriftWeitergabe (weitergegeben : Bool) (ohneVerzug : Wertung) : Wertung :=
+  if weitergegeben then ohneVerzug else match ohneVerzug with
+    | .nein => .nein
+    | _ => .offen
 
 /-- § 34 Abs 5 Satz 1 und 2: Im Vorschreibeverfahren ist die Meldung für den ersten Beitragszeitraum und danach nur bei
     Änderung der Beitragsgrundlage zu erstatten.
@@ -193,8 +214,18 @@ theorem asvg_mbgm_frist_beispiele :
 
 /-- Der 15. November 2026 ist ein Sonntag: am Montag noch rechtzeitig, am Dienstag nicht mehr. -/
 theorem asvg_mbgm_frist_sonntag :
-    mbgmRechtzeitig 2026 10 none ⟨2026, 11, 16⟩ = .ja ∧ mbgmRechtzeitig 2026 10 none ⟨2026, 11, 17⟩ = .nein := by
-  decide +kernel
+    mbgmRechtzeitig (.selbstabrechnung 2026 10 none) ⟨2026, 11, 16⟩ = .ja ∧
+    mbgmRechtzeitig (.selbstabrechnung 2026 10 none) ⟨2026, 11, 17⟩ = .nein := by decide +kernel
+
+/-- Anmeldung im März 2026: im Vorschreibeverfahren endet die Frist am 7. April, ohne es erst am 15. -/
+theorem asvg_mbgm_vorschreibung :
+    mbgmRechtzeitig (.vorschreibung 2026 3) ⟨2026, 4, 7⟩ = .ja ∧ mbgmRechtzeitig (.vorschreibung 2026 3) ⟨2026, 4, 8⟩ = .nein ∧
+    mbgmRechtzeitig (.selbstabrechnung 2026 3 none) ⟨2026, 4, 8⟩ = .ja := by decide +kernel
+
+/-- § 41 Abs 5 Satz 2. -/
+theorem asvg_abschrift41 :
+    abschriftWeitergabe true .ja = .ja ∧ abschriftWeitergabe true .nein = .nein ∧ abschriftWeitergabe false .nein = .nein ∧
+    abschriftWeitergabe false .ja = .offen ∧ abschriftWeitergabe false .offen = .offen := by decide
 
 /-- Die sieben Tage der Abmeldung, der Änderung und der nachgeholten Anmeldung, beidseitig. -/
 theorem asvg_meldefristen34_sieben_tage :

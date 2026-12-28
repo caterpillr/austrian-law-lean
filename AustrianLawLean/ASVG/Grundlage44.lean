@@ -150,10 +150,14 @@ def notstandshilfeProzent (tag : Datum) (jahrNachErstzuerkennungVorbei : Bool) :
 def wochengeldGrundlage (tagessatz : Nat) : Nat := 30 * tagessatz
 
 /-- § 44 Abs 1 Z 14 und 14a: das Dreißigfache der Bemessungsgrundlage nach § 125; bei Wiedereingliederungsgeld abzüglich des
-    herabgesetzten Entgelts.
+    herabgesetzten Entgelts. Beim Krankengeld zum Arbeitslosengeld (§ 8 Abs 1 Z 2 lit b) gilt statt dessen der Wert der
+    Z 13 (`arbeitslosengeldTagesgrundlage`), bei Selbstversicherten nach § 19a Abs 6 der Betrag nach § 5 Abs 2; beide werden
+    hier nicht gerechnet (keine Angabe).
     @key p44/abs1/z14, p44/abs1/z14a -/
-def krankengeldGrundlage (bemessung : Nat) (herabgesetztesEntgelt : Option Nat) : Nat :=
-  30 * bemessung - herabgesetztesEntgelt.getD 0
+def krankengeldGrundlage (zumArbeitslosengeld selbstversichert19a : Bool) (bemessung : Nat)
+    (herabgesetztesEntgelt : Option Nat) : Option Nat :=
+  if zumArbeitslosengeld || selbstversichert19a then none
+  else some (30 * bemessung - herabgesetztesEntgelt.getD 0)
 
 /-- § 44 Abs 1 Z 1: Dienstnehmer und Lehrlinge: Entgelt nach § 49 Abs 1, 3, 4 und 6 (ohne Sonderzahlungen), gerechnet in
     `Beitragsgrundlage.beitragsgrundlage`; hier mit der Übernahme von Beiträgen nach Abs 5.
@@ -276,8 +280,9 @@ theorem asvg_beitragsgrundlage_sonderfaelle :
 theorem asvg_beitragsgrundlage_leistungen :
     arbeitslosengeldTagesgrundlage 300000 = 7000 ∧ notstandshilfeProzent ⟨2026, 12, 31⟩ true = 92 ∧
     notstandshilfeProzent ⟨2027, 1, 1⟩ true = 69 ∧ notstandshilfeProzent ⟨2027, 1, 1⟩ false = 92 ∧
-    wochengeldGrundlage 5000 = 150000 ∧ krankengeldGrundlage 5000 none = 150000 ∧
-    krankengeldGrundlage 5000 (some 60000) = 90000 ∧ ausbildungsdienstGrundlage 100000 = 133000 ∧
+    wochengeldGrundlage 5000 = 150000 ∧ krankengeldGrundlage false false 5000 none = some 150000 ∧
+    krankengeldGrundlage false false 5000 (some 60000) = some 90000 ∧
+    krankengeldGrundlage true false 5000 none = none ∧ krankengeldGrundlage false true 5000 none = none ∧ ausbildungsdienstGrundlage 100000 = 133000 ∧
     mitUebernommenenBeitraegen 200000 36000 = 236000 ∧ tagesArbeitsverdienst .umschulung 2026 = some 9997 ∧
     tagesArbeitsverdienst .zivildienst 2026 = some 5220 ∧ tagesArbeitsverdienst .ohneEntgelt 2026 = some 3712 ∧
     tagesArbeitsverdienst .ohneEntgelt 2027 = none := by decide

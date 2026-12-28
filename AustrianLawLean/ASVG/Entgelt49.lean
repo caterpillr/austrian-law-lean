@@ -25,7 +25,8 @@ Zitate:
 ## Rechtsprechung
 
 * VwGH 25. 6. 2013, 2013/08/0085 (`ECLI:AT:VWGH:2013:2013080085.X02`): Von Dritten erstattete Provisionen, auf die ein
-  Anspruch besteht, sind Entgelt; anders das freiwillige Trinkgeld Dritter.
+  Anspruch besteht, sind Entgelt. Der Rechtssatz grenzt sie nur vom echten ‚freiwilligen‘ Trinkgeld im arbeitsrechtlichen
+  Sinn ab; ob dieses Entgelt nach § 49 Abs 1 ist, entscheidet er nicht.
 
 Abgefragt am 28. 12. 2026: `ASVG §49`, VwGH (1139 Treffer, nicht ausgewertet) und Justiz (zehn Rechtssätze, keiner zu den
 hier gerechneten Grenzen ausgewertet).
@@ -119,14 +120,20 @@ inductive Zuwendung where
   | einrichtungen (betrag : Nat) (alleOderGruppe : Bool)
   /-- Z 17: Teilnahme an Betriebsveranstaltungen, Jahressumme. -/
   | veranstaltung (betrag : Nat)
-  /-- Z 17: Sachzuwendungen bei Veranstaltungen oder zum Jubiläum, Jahressumme. -/
+  /-- Z 17: bei Betriebsveranstaltungen empfangene Sachzuwendungen, Jahressumme. -/
   | sachzuwendung (betrag : Nat)
-  /-- Z 18 lit a: Zukunftsicherung, Jahressumme je Person. -/
-  | zukunftsicherung (betrag : Nat) (alleOderGruppe : Bool)
+  /-- Z 17: aus Anlass eines Dienstnehmer- oder Firmenjubiläums gewährte Sachzuwendungen, Jahressumme (eigene Grenze). -/
+  | jubilaeumsSachzuwendung (betrag : Nat)
+  /-- Z 18 lit a: Zukunftsicherung, Jahressumme je Person; für alle oder Gruppen oder an den Betriebsratsfonds. -/
+  | zukunftsicherung (betrag : Nat) (alleOderGruppe betriebsratsfonds : Bool)
   /-- Z 18 lit d: Aktien an Arbeitgebergesellschaften, Jahressumme, soweit EStG-befreit. -/
   | aktien (betrag : Nat) (estgBefreit : Nat)
-  /-- Z 20: Beförderung oder Ersatz der Fahrt Wohnung–Arbeitsstätte samt Zeitkarte. -/
-  | fahrtWohnungArbeit (betrag : Nat) (karteGueltigAmWohnOderArbeitsort : Bool)
+  /-- Z 20: Beförderung zwischen Wohnung und Arbeitsstätte auf Kosten des Dienstgebers. -/
+  | befoerderung (betrag : Nat)
+  /-- Z 20: Ersatz der tatsächlichen Fahrtkosten Wohnung–Arbeitsstätte, frei nur mit Massenbeförderungsmitteln. -/
+  | fahrtkostenErsatz (betrag : Nat) (massenbefoerderungsmittel : Bool)
+  /-- Z 20: vom Dienstgeber übernommene Wochen-, Monats- oder Jahreskarte eines Massenbeförderungsmittels. -/
+  | zeitkarte (betrag : Nat) (gueltigAmWohnOderArbeitsort : Bool)
   /-- Z 26a: Notarzt im Rettungsdienst, weder Hauptberuf noch Hauptquelle der Einnahmen. -/
   | notarzt (betrag : Nat) (hauptberufOderHauptquelle : Bool)
   /-- Z 33: Zuschuss für Carsharing, Jahressumme. -/
@@ -150,9 +157,12 @@ def freierBetrag (tag : Datum) (z : Zuwendung) : Option Nat :=
     | .einrichtungen b alle => if alle then b else 0
     | .veranstaltung b => min b 36500
     | .sachzuwendung b => min b 18600
-    | .zukunftsicherung b alle => if alle then min b 30000 else 0
+    | .jubilaeumsSachzuwendung b => min b 18600
+    | .zukunftsicherung b alle fonds => if alle || fonds then min b 30000 else 0
     | .aktien b befreit => min (min b befreit) 450000
-    | .fahrtWohnungArbeit b gueltig => if gueltig then b else 0
+    | .befoerderung b => b
+    | .fahrtkostenErsatz b mbm => if mbm then b else 0
+    | .zeitkarte b gueltig => if gueltig then b else 0
     | .notarzt b haupt => if haupt then 0 else b
     | .carsharing b emissionsfrei direkt => if emissionsfrei && direkt then min b 20000 else 0
     | .soweitSteuerfrei b s => min b s
@@ -208,13 +218,15 @@ def sportAufwandFrei (tageBetraege : List Nat) (hauptberufOderHauptquelle steuer
   if hauptberufOderHauptquelle || !steuerfrei then 0
   else min ((tageBetraege.map (min · 12000)).foldl (· + ·) 0) 72000
 
-/-- § 49 Abs 3 Z 29: MitarbeiterInnenrabatt. ueber20Summe ist der Jahresbetrag der Rabatte über 20 % (in Cent). Ohne
-    Zugang für alle oder Gruppen (lit a) oder mit Verkauf oder Einkünften (lit b) ist nichts befreit. Sonst: Rabatt bis 20 %
-    im Einzelfall frei; darüber frei, solange die Summe 1 000 € nicht übersteigt; darüber offen.
+/-- § 49 Abs 3 Z 29: MitarbeiterInnenrabatt. rabatt und preis sind Cent im Einzelfall, ueber20Summe der Jahresbetrag der Rabatte
+    über 20 % (Cent). Ohne Zugang für alle oder Gruppen (lit a) oder mit Verkauf oder Einkünften (lit b) ist nichts befreit.
+    Sonst: Rabatt bis 20 % des Preises (auf den Cent verglichen) frei; darüber frei, solange die Summe 1 000 € nicht
+    übersteigt; darüber offen. Ein Rabatt über dem Preis ist keine mögliche Eingabe (‚offen‘).
     @key p49/abs3/z29/satz1, p49/abs3/z29/lita, p49/abs3/z29/litb, p49/abs3/z29/litc -/
-def rabattFrei (alleOderGruppe keinVerkaufOderEinkuenfte : Bool) (prozent : Nat) (ueber20Summe : Nat) : Wertung :=
+def rabattFrei (alleOderGruppe keinVerkaufOderEinkuenfte : Bool) (rabatt preis ueber20Summe : Nat) : Wertung :=
   if !alleOderGruppe || !keinVerkaufOderEinkuenfte then .nein
-  else if prozent ≤ 20 || ueber20Summe ≤ 100000 then .ja else .offen
+  else if preis < rabatt then .offen
+  else if 5 * rabatt ≤ preis || ueber20Summe ≤ 100000 then .ja else .offen
 
 /-- § 49 Abs 5 Satz 2: besondere Lohnzuschläge der Heimarbeiter bis 10 %, der Gleichgestellten bis 25 % des Entgelts.
     @key p49/abs5/satz2 -/
@@ -253,8 +265,10 @@ theorem asvg_entgelt49_grenzen :
     freierBetrag ⟨2026, 1, 1⟩ (.gutscheinLebensmittel 201) = some 200 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.veranstaltung 36501) = some 36500 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.sachzuwendung 18601) = some 18600 ∧
-    freierBetrag ⟨2026, 1, 1⟩ (.zukunftsicherung 30001 true) = some 30000 ∧
-    freierBetrag ⟨2026, 1, 1⟩ (.zukunftsicherung 100 false) = some 0 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.jubilaeumsSachzuwendung 18601) = some 18600 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.zukunftsicherung 30001 true false) = some 30000 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.zukunftsicherung 30001 false true) = some 30000 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.zukunftsicherung 100 false false) = some 0 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.aktien 500000 500000) = some 450000 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.carsharing 20001 true true) = some 20000 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.carsharing 100 false true) = some 0 ∧
@@ -266,8 +280,10 @@ theorem asvg_entgelt49_grenzen :
 /-- Zuschuss unter der Hälfte, Rabatt-Grenzen, Heimzuschläge, Telearbeit. -/
 theorem asvg_entgelt49_weitere :
     krankenzuschussFrei 49999 100000 = true ∧ krankenzuschussFrei 50000 100000 = false ∧
-    rabattFrei true true 20 999999 = .ja ∧ rabattFrei true true 21 100000 = .ja ∧
-    rabattFrei true true 21 100001 = .offen ∧ rabattFrei false true 10 0 = .nein ∧ rabattFrei true false 10 0 = .nein ∧
+    rabattFrei true true 2000 10000 999999 = .ja ∧ rabattFrei true true 2001 10000 100000 = .ja ∧
+    rabattFrei true true 2001 10000 100001 = .offen ∧ rabattFrei true true 2050 10000 100001 = .offen ∧
+    rabattFrei true true 10001 10000 0 = .offen ∧ rabattFrei true true 10000 10000 100000 = .ja ∧ rabattFrei false true 1000 10000 0 = .nein ∧
+    rabattFrei true false 1000 10000 0 = .nein ∧
     heimZuschlagFrei false 2000 10000 = 1000 ∧ heimZuschlagFrei true 3000 10000 = 2500 ∧
     telearbeitspauschaleFrei ⟨2026, 12, 31⟩ 300 200 = some 200 ∧ telearbeitspauschaleFrei ⟨2027, 1, 1⟩ 300 200 = none ∧
     istEntgelt true .nein = .ja ∧ istEntgelt false .offen = .offen ∧ istEntgelt false .nein = .nein ∧
@@ -297,8 +313,10 @@ theorem asvg_entgelt49_voraussetzungen :
     freierBetrag ⟨2026, 1, 1⟩ (.einrichtungen 500 true) = some 500 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.einrichtungen 500 false) = some 0 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.aktien 500 300) = some 300 ∧ freierBetrag ⟨2026, 1, 1⟩ (.aktien 300 500) = some 300 ∧
-    freierBetrag ⟨2026, 1, 1⟩ (.fahrtWohnungArbeit 500 true) = some 500 ∧
-    freierBetrag ⟨2026, 1, 1⟩ (.fahrtWohnungArbeit 500 false) = some 0 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.befoerderung 500) = some 500 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.fahrtkostenErsatz 500 true) = some 500 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.fahrtkostenErsatz 500 false) = some 0 ∧
+    freierBetrag ⟨2026, 1, 1⟩ (.zeitkarte 500 true) = some 500 ∧ freierBetrag ⟨2026, 1, 1⟩ (.zeitkarte 500 false) = some 0 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.notarzt 500 false) = some 500 ∧ freierBetrag ⟨2026, 1, 1⟩ (.notarzt 500 true) = some 0 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.soweitSteuerfrei 500 300) = some 300 ∧
     freierBetrag ⟨2026, 1, 1⟩ (.soweitSteuerfrei 300 500) = some 300 ∧

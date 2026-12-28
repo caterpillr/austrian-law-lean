@@ -166,12 +166,13 @@ def essensgutschein : Jahr → List Nat
 
 theorem zeileEssensgutschein : essensgutschein .j2026 = [800, 200] ∧ essensgutschein .j2027 = [800, 200] := by decide
 
-/-- Betriebsveranstaltung und Sachzuwendungen (§ 49 Abs 3 Z 17 ASVG), in Cent im Jahr. -/
+/-- Betriebsveranstaltung, Sachzuwendungen dabei und zum Jubiläum (§ 49 Abs 3 Z 17 ASVG), in Cent im Jahr. -/
 def betriebsveranstaltung : Jahr → List Nat
   | _ => [(ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.veranstaltung 1000000)).getD 0,
-      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.sachzuwendung 1000000)).getD 0]
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.sachzuwendung 1000000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.jubilaeumsSachzuwendung 1000000)).getD 0]
 
-theorem zeileBetriebsveranstaltung : betriebsveranstaltung .j2026 = [36500, 18600] ∧ betriebsveranstaltung .j2027 = [36500, 18600] := by decide
+theorem zeileBetriebsveranstaltung : betriebsveranstaltung .j2026 = [36500, 18600, 18600] ∧ betriebsveranstaltung .j2027 = [36500, 18600, 18600] := by decide
 
 /-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
 def zuverdienstSchutzfrist : Jahr → List Nat

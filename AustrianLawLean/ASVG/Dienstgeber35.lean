@@ -160,16 +160,17 @@ def dienstnehmerMeldetSelbst (vorrechte keineBetriebsstaetteInland euVerordnungA
 def meldetSelbst36 (vorstandsmitglied heimarbeitergleichgestellt : Bool) : Bool :=
   vorstandsmitglied || heimarbeitergleichgestellt
 
-/-- § 35a Abs 3 Satz 2: Kann der Dienstgeber nicht ermittelt werden, gilt ab Rechtskraft der Feststellung das Auftrag gebende
-    Unternehmen, wenn es vom Scheinunternehmen wusste oder wissen musste und nicht beweist, keine Arbeit erhalten zu haben.
-    Die anderen Fälle regelt der Satz nicht.
+/-- § 35a Abs 3 Satz 2: Wurde Arbeit beim Scheinunternehmen glaubhaft gemacht (Satz 1) und ist der Dienstgeber nicht zu
+    ermitteln, gilt ab der rechtskräftigen Feststellung (rechtskraft; für den Zeitraum ab tag) das Auftrag gebende Unternehmen,
+    wenn es vom Scheinunternehmen wusste oder wissen musste und nicht beweist, keine Arbeit erhalten zu haben. Die anderen
+    Fälle regelt der Satz nicht.
     @key p35a/abs3/satz2 -/
-def auftraggeberGiltAlsDienstgeber (dienstgeberErmittelbar : Bool) (wissen : Wertung) (beweisKeineArbeit : Bool) : Wertung :=
-  if dienstgeberErmittelbar || beweisKeineArbeit then .offen
+def auftraggeberGiltAlsDienstgeber (arbeitGlaubhaft dienstgeberErmittelbar : Bool) (rechtskraft : Option Datum)
+    (tag : Datum) (wissen : Wertung) (beweisKeineArbeit : Bool) : Wertung :=
+  if !arbeitGlaubhaft || dienstgeberErmittelbar || beweisKeineArbeit || !rechtskraft.any (Datum.le · tag) then .offen
   else match wissen with
     | .ja => .ja
-    | .offen => .offen
-    | .nein => .offen
+    | _ => .offen
 
 /-- § 39 Satz 1: freiwillig Versicherte melden Änderungen binnen einer Woche.
     @key p39/t1/satz1 -/
@@ -194,8 +195,13 @@ theorem asvg_dienstgeber35_zuordnung :
     dienstgeberBei .einrichtung = .traegerDerEinrichtung ∧ dienstgeberBei .heimarbeit = .auftraggeber ∧
     dienstgeberBei .ueberlassungNach3 = .beschaeftiger ∧ beschaeftigerIstNichtDienstgeber true = .ja ∧
     beschaeftigerIstNichtDienstgeber false = .offen ∧
-    auftraggeberGiltAlsDienstgeber false .ja false = .ja ∧ auftraggeberGiltAlsDienstgeber false .nein false = .offen ∧
-    auftraggeberGiltAlsDienstgeber true .ja false = .offen ∧ auftraggeberGiltAlsDienstgeber false .ja true = .offen ∧
+    auftraggeberGiltAlsDienstgeber true false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .ja false = .ja ∧
+    auftraggeberGiltAlsDienstgeber true false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ .ja false = .offen ∧
+    auftraggeberGiltAlsDienstgeber true false none ⟨2026, 3, 2⟩ .ja false = .offen ∧
+    auftraggeberGiltAlsDienstgeber false false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .ja false = .offen ∧
+    auftraggeberGiltAlsDienstgeber true false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .nein false = .offen ∧
+    auftraggeberGiltAlsDienstgeber true true (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .ja false = .offen ∧
+    auftraggeberGiltAlsDienstgeber true false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .ja true = .offen ∧
     aenderungFreiwilligRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = .ja ∧
     aenderungFreiwilligRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = .nein := by decide +kernel
 
@@ -204,7 +210,7 @@ theorem asvg_dienstgeber35_alle_gruppen :
     dienstgeberBei .berufsausbildungTraeger = .gewaehrenderVersicherungstraeger ∧
     dienstgeberBei .entwicklungshilfe = .entwicklungshilfeorganisation ∧
     dienstgeberBei .freiwilligendienst = .traegerNachFreiwilligengesetz ∧
-    auftraggeberGiltAlsDienstgeber false .offen false = .offen ∧
+    auftraggeberGiltAlsDienstgeber true false (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ .offen false = .offen ∧
     aenderungFreiwilligRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ = .ja ∧
     aenderungFreiwilligRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 11⟩ = .nein := by decide +kernel
 
