@@ -58,12 +58,12 @@ namespace AustrianLawLean.StKJHG.Anwaltschaft
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 39 Abs 2 und 3: Führt die Person am Tag `tag` die Geschäfte? Verzicht, Tod oder Abberufung (`amtBeendet`, bis zum Tag
-`tag` eingetreten) beenden das Amt. Sonst ist sie ab der Bestellung für fünf Jahre bestellt und führt die Geschäfte danach bis
-zur Neubestellung weiter. `none` für Tage vor dem 31. 12. 2013. -/
-def fuehrtGeschaefte (bestellt tag : Datum) (neubestellt amtBeendet : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2013, 12, 31⟩ then none
-  else some (!amtBeendet && Datum.le bestellt tag && (Datum.le tag (Datum.plusJahre bestellt 5) || !neubestellt))
+/-- § 39 Abs 2 und 3: Führt die Person am `stichtag` die Geschäfte? Verzicht, Tod oder Abberufung (`amtBeendet`, bis zum
+Stichtag eingetreten) beenden das Amt. Sonst ist sie ab der Bestellung für fünf Jahre bestellt und führt die Geschäfte danach
+bis zur Neubestellung weiter. `none`, wenn der Stichtag vor der Stammfassung (31. 12. 2013) liegt. -/
+def fuehrtGeschaefte (bestellt stichtag : Datum) (neubestellt amtBeendet : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
+  else some (!amtBeendet && Datum.le bestellt stichtag && (Datum.le stichtag (Datum.plusJahre bestellt 5) || !neubestellt))
 
 /-- Gründe der Abberufung (§ 39 Abs 3 Z 1 bis 3). -/
 structure Gruende where
@@ -90,8 +90,8 @@ inductive Aufgabe where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 3: Recht auf Akteneinsicht. Für die allgemeinen Aufgaben nennt Abs 3 keines (`none`). -/
-def akteneinsicht (tag : Datum) (a : Aufgabe) : Option Bool :=
-  if Datum.lt tag ⟨2013, 12, 31⟩ then none
+def akteneinsicht (stichtag : Datum) (a : Aufgabe) : Option Bool :=
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else match a with
     | .besonders => some true
     | .allgemein => none
