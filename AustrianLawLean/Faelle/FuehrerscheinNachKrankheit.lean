@@ -55,7 +55,7 @@ RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 
 ## Nicht modelliert
 
-* Die Strafen: das Lenken nach Ablauf der Berechtigung (§ 37 FSG), die Übertretung nach § 4 StVO (§ 99 StVO) und § 103 KFG; die Entziehung nach § 24 FSG bei fehlender Eignung (siehe `FSG/Entziehung`); Beweisfragen.
+* Die Strafen: das Lenken nach Ablauf der Berechtigung (§ 37 FSG, siehe `FSG/Strafen37`), die Übertretung nach § 4 StVO (§ 99 StVO) und § 103 KFG; die Entziehung nach § 24 FSG bei fehlender Eignung (siehe `FSG/Entziehung`); Beweisfragen.
 * Der Inhalt der fachärztlichen Stellungnahme und des Befunds (ob Frau Aigner die Risiken versteht, ist hier Annahme), die Kontrolltermine im Kalender (nur die Rechenregel), die Bestätigung über die rechtzeitige
   Antragstellung (§ 8 Abs 5 Satz 2 FSG), die Eintragung der Befristung im Führerschein (§ 13 Abs 5 FSG) und der vorläufige Führerschein (kein Prüfungsfall).
 * Ob § 10 Abs 4 FSG (Absehen vom Nachweis der fachlichen Befähigung) auch bei einem Verlängerungsantrag *vor* dem Erlöschen der Lenkberechtigung gilt: Wortlaut „seit dem Erlöschen“; `ohneGutachtenWiedererteilung` prüft `erloschen ≤ antrag` nicht
