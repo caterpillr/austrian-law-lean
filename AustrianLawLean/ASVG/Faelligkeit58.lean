@@ -35,8 +35,7 @@ Abgefragt am 28. 12. 2026: `ASVG §58`, VwGH, 134 Treffer, zehn angezeigt, zwei 
 
 ## Nicht modelliert
 
-Die Sonderbeiträge nach der Satzung, der Beginn bei freien Dienstnehmern (§ 59 Abs 1 Z 2), die
-Höhe der Verzugszinsen und die Aufteilung zwischen den Trägern.
+Die Sonderbeiträge nach der Satzung; die übrigen Regeln des § 59 rechnet `ASVG.Verzugszinsen59`.
 
 ## Stellen
 
@@ -57,16 +56,7 @@ Höhe der Verzugszinsen und die Aufteilung zwischen den Trägern.
 @nicht-modelliert p58/abs6/satz3: Einhebung von Nebengebühren
 @nicht-modelliert p58/abs6/satz4: Begriff der Beitragsforderungen
 @nicht-modelliert p58/abs7: Satzung für Teilversicherte in der Unfallversicherung
-@nicht-modelliert p59/abs1/s1/satz1: Verzugszinsen und Zuschläge dem Grunde nach, die Höhe nicht gerechnet
-@nicht-modelliert p59/abs1/s1/satz3: Zinssatz, nicht gerechnet
-@nicht-modelliert p59/abs1/s1/satz4: Berechnung bei Änderung des Zinssatzes
-@nicht-modelliert p59/abs1/s1/satz5: Verweis auf § 108 Abs 3 BAO
-@nicht-modelliert p59/abs1/s1/satz6: Abrundung der Grundlage der Zinsen
 @nicht-modelliert p59/abs1/z1: Beginn mit der Fälligkeit, Eingabe von `einzahlungsEnde`
-@nicht-modelliert p59/abs1/z2: Beginn bei freien Dienstnehmern ab Ende des Zahlungsmonats, nicht gerechnet
-@nicht-modelliert p59/abs2/satz1: Ermessen der Herabsetzung
-@nicht-modelliert p59/abs2/satz2: Ermessen der Nachsicht
-@nicht-modelliert p59/abs4: Aufteilung zwischen den Trägern
 
 Keine Rechtsauskunft. Siehe README.
 -/

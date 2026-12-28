@@ -1,4 +1,5 @@
 import AustrianLawLean.ASVG.Faelligkeit58
+import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
 import AustrianLawLean.VbgCampG.Bewilligung
@@ -400,6 +401,7 @@ inductive Zeile
   | sicherheitsvertrauensperson
   | arbeitsunfallMelden
   | sozialversicherungEinzahlen
+  | sozialversicherungZurueckfordern
   | ersthelferAuffrischung
   | abfertigungTod
   | selbstKasseWaehlen
@@ -628,6 +630,7 @@ def dauer : Zeile → Dauer
   | .sicherheitsvertrauensperson => .wochen 8
   | .arbeitsunfallMelden => .tage 5
   | .sozialversicherungEinzahlen => .tage 15
+  | .sozialversicherungZurueckfordern => .jahre 5
   | .ersthelferAuffrischung => .jahre 4
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
@@ -920,6 +923,7 @@ inductive Beginn
   | einsatztagRettung
   | vorschreibung
   | faelligkeitBeitraege
+  | zahlungBeitraege
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -1060,6 +1064,7 @@ def beginn : Zeile → Beginn
   | .sicherheitsvertrauensperson => .ausscheidenSicherheitsvertrauensperson
   | .arbeitsunfallMelden => .arbeitsunfall
   | .sozialversicherungEinzahlen => .faelligkeitBeitraege
+  | .sozialversicherungZurueckfordern => .zahlungBeitraege
   | .ersthelferAuffrischung => .letzteAuffrischung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
@@ -1180,7 +1185,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -1612,6 +1617,13 @@ theorem wirkt_arbeitsunfallMelden :
 /-- Sozialversicherungsbeiträge einzahlen: 15 Tage nach der Fälligkeit (§ 59 Abs 1 ASVG). -/
 theorem wirkt_sozialversicherungEinzahlen :
     ASVG.Faelligkeit58.einzahlungsEnde ⟨2027, 1, 31⟩ = (dauer .sozialversicherungEinzahlen).ab ⟨2027, 1, 31⟩ := by
+  decide +kernel
+
+/-- Zu viel bezahlte Beiträge zurückfordern: fünf Jahre ab der Zahlung (§ 69 Abs 1 ASVG). -/
+theorem wirkt_sozialversicherungZurueckfordern :
+    ASVG.Rueckforderung69.rueckforderungOffen (Grundlagen.Fristende.argKalender .offen) ⟨2027, 3, 1⟩ none
+      ((dauer .sozialversicherungZurueckfordern).ab ⟨2027, 3, 1⟩) = .ja ∧
+    ASVG.Rueckforderung69.rueckforderungOffen (Grundlagen.Fristende.argKalender .offen) ⟨2027, 3, 1⟩ none ⟨2032, 3, 2⟩ = .nein := by
   decide +kernel
 
 /-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/
