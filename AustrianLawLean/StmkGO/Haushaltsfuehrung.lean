@@ -136,7 +136,7 @@ inductive Handlung where
   /-- Z 3: Abgabe nach dem Satz des Vorjahres; `andersBestimmt`: ein Gesetz bestimmt anderes. -/
   | abgabe (satzDesVorjahres : Bool) (andersBestimmt : Wertung)
   /-- Z 3: sonstiger Ertrag. -/
-  | sonstigerErtrag
+  | sonstigerErtrag (andersBestimmt : Wertung)
   /-- Alles, was die Ziffern nicht nennen. -/
   | anderes
 
@@ -146,7 +146,7 @@ def deckt : Handlung → Wertung
   | .fortsetzung i => if i then .ja else .offen
   | .kassenstaerker h z => Wertung.ofBool (h && z)
   | .abgabe v a => if a = .nein then Wertung.ofBool v else .offen
-  | .sonstigerErtrag => .ja
+  | .sonstigerErtrag a => if a = .nein then .ja else .offen
   | .anderes => .nein
 
 /-- § 77 Abs 1 und 2: Ist der Bürgermeister am Tag `tag` zu der Handlung berechtigt? Die Lage: Haushaltsjahr `jahr`, Voranschlag
@@ -180,10 +180,10 @@ example : ermaechtigt 2027 false (.verpflichtetOderUnaufschiebbar .ja .nein) ⟨
     ermaechtigt 2027 false (.abgabe true .nein) ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     ermaechtigt 2027 false (.abgabe false .nein) ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     ermaechtigt 2027 false .anderes ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
-    ermaechtigt 2027 false .sonstigerErtrag ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ = none ∧
-    ermaechtigt 2027 true .sonstigerErtrag ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = none ∧
-    ermaechtigt 2020 false .sonstigerErtrag ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = none ∧
-    ermaechtigt 2027 false .sonstigerErtrag ⟨2027, 1, 1⟩ ⟨2024, 4, 17⟩ = none := by decide +kernel
+    ermaechtigt 2027 false (.sonstigerErtrag .nein) ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ = none ∧
+    ermaechtigt 2027 true (.sonstigerErtrag .nein) ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = none ∧
+    ermaechtigt 2020 false (.sonstigerErtrag .nein) ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = none ∧
+    ermaechtigt 2027 false (.sonstigerErtrag .nein) ⟨2027, 1, 1⟩ ⟨2024, 4, 17⟩ = none := by decide +kernel
 
 /-- § 77 Abs 1 Z 2 und Abs 2: Wie viel Kassenstärker (in Cent) ist im zweiten Viertel noch verfügbar? Die für das Vorjahr
 beschlossene Höhe `vorjahr` abzüglich des im ersten Viertel Beanspruchten. -/
@@ -227,7 +227,7 @@ ordnet der Text nichts an (`offen`); `deckungsfaehigkeitBeschlossen`: bei Genehm
 def zweckaenderungAusgeschlossen (investivesEinzelvorhaben deckungsfaehigkeitBeschlossen verfuegungsmittel : Bool) (stichtag : Datum) :
     Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
-    (if verfuegungsmittel then .nein
+    (if verfuegungsmittel then .offen
      else if investivesEinzelvorhaben then .offen else Wertung.ofBool (!deckungsfaehigkeitBeschlossen))
 
 /-- Eine über- oder außerplanmäßige Mittelverwendung. -/
@@ -248,11 +248,11 @@ structure Mehrausgabe where
 
 /-- § 79 Abs 3 bis 5: Ist die Mittelverwendung ausgeschlossen? Beim mehrjährigen Vorhaben ist nach Abs 4 für überplanmäßige
 Verwendungen die Bedeckung auch im Folgejahr zulässig. Die Unabweisbarkeit (Abs 3 Satz 1) gilt auch dann, denn Abs 4 regelt nur
-die Bedeckung (Lesart). Für Verfügungsmittel gelten Abs 2 und 3 nicht; `nein` heißt dort nur, dass diese Absätze nichts
-ausschließen, die Bindung nach Abs 1 prüft die Funktion nicht. Die Eilanordnung nach Abs 6 ist `eilanordnungAusgeschlossen`. -/
+die Bedeckung (Lesart). Für Verfügungsmittel gelten Abs 2 und 3 nicht (Abs 5); die Bindung nach Abs 1 prüft die Funktion nicht, das Ergebnis ist `offen`.
+Die Eilanordnung nach Abs 6 ist `eilanordnungAusgeschlossen`. -/
 def mehrausgabeAusgeschlossen (m : Mehrausgabe) (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
-    (if m.verfuegungsmittel then .nein
+    (if m.verfuegungsmittel then .offen
      else
       let bedeckt := if m.mehrjaehrigFortgesetzt && m.ueberplanmaessig then Wertung.oder m.bedecktImLaufendenJahr m.bedecktImFolgejahr
         else m.bedecktImLaufendenJahr
@@ -265,7 +265,7 @@ def musterMehrausgabe : Mehrausgabe := ⟨.ja, .ja, .nein, false, true, false, t
 example : zweckaenderungAusgeschlossen false true false ⟨2027, 1, 1⟩ = some .nein ∧
     zweckaenderungAusgeschlossen false false false ⟨2027, 1, 1⟩ = some .ja ∧
     zweckaenderungAusgeschlossen true false false ⟨2027, 1, 1⟩ = some .offen ∧
-    zweckaenderungAusgeschlossen false false true ⟨2027, 1, 1⟩ = some .nein ∧
+    zweckaenderungAusgeschlossen false false true ⟨2027, 1, 1⟩ = some .offen ∧
     zweckaenderungAusgeschlossen false true false ⟨2019, 12, 31⟩ = none ∧
     mehrausgabeAusgeschlossen musterMehrausgabe ⟨2027, 1, 1⟩ = some .nein ∧
     mehrausgabeAusgeschlossen { musterMehrausgabe with unabweisbar := .nein } ⟨2027, 1, 1⟩ = some .ja ∧
@@ -278,7 +278,7 @@ example : zweckaenderungAusgeschlossen false true false ⟨2027, 1, 1⟩ = some 
       (Mehrausgabe.mk .ja .nein .ja true true false false) ⟨2027, 1, 1⟩ = some .ja ∧
     mehrausgabeAusgeschlossen { musterMehrausgabe with gemeinderatsbeschluss := false } ⟨2027, 1, 1⟩ = some .ja ∧
     mehrausgabeAusgeschlossen { musterMehrausgabe with verfuegungsmittel := true, unabweisbar := .nein } ⟨2027, 1, 1⟩ =
-      some .nein ∧
+      some .offen ∧
     mehrausgabeAusgeschlossen musterMehrausgabe ⟨2019, 12, 31⟩ = none := by decide +kernel
 
 /-- § 79 Abs 6: Was der Bürgermeister nach der schriftlichen Eilanordnung noch tun muss. -/
@@ -418,7 +418,7 @@ def haftungAusgeschlossen (h : Haftung) (stichtag : Datum) : Option Wertung :=
        | .schuldOderWechsel => if offeneForm then .offen else .nein))
 
 /-- § 81 Abs 1 Satz 2: Macht das Fehlen des besonderen Interesses den Vertrag zivilrechtlich unwirksam? `nein`, wenn § 90 beachtet
-ist; sonst ordnet der Satz nichts an (`offen`). `none`: Das Interesse fehlt nicht. -/
+ist; sonst ordnet der Satz nichts an (`offen`). `none`: Das Fehlen steht nicht fest. -/
 def interesseMangelUnwirksam (h : Haftung) (paragraf90Beachtet : Bool) (stichtag : Datum) : Option Wertung :=
   if h.besonderesInteresse = .nein then seit ⟨2019, 12, 3⟩ stichtag (if paragraf90Beachtet then .nein else .offen)
   else none

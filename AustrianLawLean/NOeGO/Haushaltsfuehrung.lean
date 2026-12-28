@@ -80,7 +80,8 @@ Landesnorm in der abgefragten Schreibweise nicht zu erkennen scheint.
 * § 72a (mittelfristiger Finanzplan; Abs 9 bindet den Beginn von Vorhaben an die gesicherte Mittelaufbringung).
 * § 76 Abs 1 (Bindung an den Voranschlag), Abs 3 Satz 4 (Auszahlungen an den Bürgermeister ordnet der Stellvertreter an: folgt
   unmittelbar aus der Tatsache) und Abs 6 (Berichte des Kassenverwalters).
-* § 77 Abs 1 Satz 3 (Höchstlaufzeit), Sätze 4 und 5, Abs 3 (kreditähnliche Geschäfte sinngemäß: dieselben Funktionen).
+* § 77 Abs 1 Satz 3 (Höchstlaufzeit), Sätze 4 und 5, Abs 3 (auf kreditähnliche Geschäfte sind nur Abs 1 und 2 sinngemäß anzuwenden: `darlehenAusgeschlossen` ist dafür
+  mit `fuerUnternehmung := false` zu verwenden, weil die Zweidrittelmehrheit des Abs 4 dort nicht gilt).
 * § 78 Abs 2 (beherrschte Unternehmen).
 * §§ 79, 83, 84 und 90: `NOeGO.Haushalt`.
 -/
@@ -127,7 +128,7 @@ inductive Handlung where
   /-- Abgabe nach dem Hebesatz des Vorjahres; `andersBestimmt`: ein Gesetz bestimmt anderes. -/
   | abgabe (hebesatzDesVorjahres : Bool) (andersBestimmt : Wertung)
   /-- Sonstige Mittelaufbringung der Gemeinde. -/
-  | sonstigeMittelaufbringung
+  | sonstigeMittelaufbringung (andersBestimmt : Wertung)
   /-- Was § 74 nicht nennt, etwa ein neues Vorhaben oder ein Kassenkredit. -/
   | anderes
 
@@ -137,7 +138,7 @@ def deckt : Handlung → Wertung
   | .laufendeVerwaltung => .ja
   | .laufendeMittelverwendung n => if n = .ja then .ja else .offen
   | .abgabe v a => if v && a = .nein then .ja else .offen
-  | .sonstigeMittelaufbringung => .ja
+  | .sonstigeMittelaufbringung a => if a = .nein then .ja else .offen
   | .anderes => .offen
 
 /-- § 74: Ist der Bürgermeister zu der Handlung ermächtigt? `none`: der Voranschlag ist beschlossen oder der Stichtag liegt vor
@@ -152,7 +153,8 @@ example : ermaechtigt false .verpflichtung ⟨2027, 7, 1⟩ = some .ja ∧
     ermaechtigt false (.laufendeMittelverwendung .ja) ⟨2027, 1, 1⟩ = some .ja ∧
     ermaechtigt false (.abgabe true .nein) ⟨2027, 1, 1⟩ = some .ja ∧
     ermaechtigt false (.abgabe false .nein) ⟨2027, 1, 1⟩ = some .offen ∧
-    ermaechtigt false .sonstigeMittelaufbringung ⟨2027, 1, 1⟩ = some .ja ∧
+    ermaechtigt false (.sonstigeMittelaufbringung .nein) ⟨2027, 1, 1⟩ = some .ja ∧
+    ermaechtigt false (.sonstigeMittelaufbringung .offen) ⟨2027, 1, 1⟩ = some .offen ∧
     ermaechtigt false .anderes ⟨2027, 1, 1⟩ = some .offen ∧
     ermaechtigt true .verpflichtung ⟨2027, 1, 1⟩ = none ∧
     ermaechtigt false .verpflichtung ⟨2019, 12, 31⟩ = none := by decide +kernel
@@ -161,7 +163,7 @@ example : ermaechtigt false .verpflichtung ⟨2027, 7, 1⟩ = some .ja ∧
 GemO sagen für diesen Tag nichts. Für etwas, das die Liste nicht nennt, verneint nur der steirische Text („ausschließlich“). -/
 example : ermaechtigt false .verpflichtung ⟨2027, 7, 1⟩ = some .ja ∧
     BgldGO.Haushaltsfuehrung.ermaechtigt ⟨2027, false, false⟩ .pflichtausgabe ⟨2027, 7, 1⟩ = none ∧
-    StmkGO.Haushaltsfuehrung.ermaechtigt 2027 false .sonstigerErtrag ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
+    StmkGO.Haushaltsfuehrung.ermaechtigt 2027 false (.sonstigerErtrag .nein) ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
     ermaechtigt false .anderes ⟨2027, 2, 1⟩ = some .offen ∧
     BgldGO.Haushaltsfuehrung.ermaechtigt ⟨2027, false, false⟩ .anderes ⟨2027, 2, 1⟩ = some .offen ∧
     StmkGO.Haushaltsfuehrung.ermaechtigt 2027 false .anderes ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = some .nein := by decide +kernel
@@ -247,7 +249,8 @@ structure Darlehen where
   /-- Mit Zweidrittelmehrheit beschlossen. -/
   zweidrittelBeschluss : Bool
 
-/-- § 77 Abs 1 und 4: Ist die Aufnahme ausgeschlossen? `nein` heißt nicht „genehmigt“ (§ 90). -/
+/-- § 77 Abs 1 und 4: Ist die Aufnahme ausgeschlossen? `nein` heißt nicht „genehmigt“ (§ 90). Für kreditähnliche Geschäfte
+(Abs 3, nur Abs 1 und 2 sinngemäß) ist `fuerUnternehmung := false` zu setzen. -/
 def darlehenAusgeschlossen (d : Darlehen) (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
     (Wertung.oder
@@ -301,7 +304,7 @@ structure Haftung where
   /-- Die Gemeinde kann den daraus folgenden Zahlungsverpflichtungen nachkommen. -/
   gemeindeKannZahlen : Wertung
 
-/-- § 78 Abs 1: Ist das Geschäft ausgeschlossen? -/
+/-- § 78 Abs 1: Ist das Geschäft ausgeschlossen? `nein` heißt nicht „erlaubt“: die Genehmigung nach § 90 bleibt. -/
 def haftungAusgeschlossen (h : Haftung) (stichtag : Datum) : Option Wertung :=
   seit ⟨2021, 2, 16⟩ stichtag
     (Wertung.oder

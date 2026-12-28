@@ -47,7 +47,7 @@ Die Bestimmungen (Dokumentnummern `LBG…`):
 1. Jänner 2023, weil der bis dahin befristet geltende Abs 5 nicht gelesen ist; Abs 1a gilt seit dem 12. Dezember 2025 (LGBl.
 Nr. 97/2025; Abs 1 verlangte vorher für jedes Darlehen ein investives Projekt), § 69 seit dem 13. August 2003. Vor
 diesen Tagen antwortet das Modell mit `none`. § 97 Abs 6 (Voranschlag 2020) und Abs 7 (Maßnahmen, die 2019 betreffen: alte
-Fassung) führen dazu, dass die Funktionen mit einem Haushaltsjahr erst ab 2020 antworten.
+Fassung) führen dazu, dass `ermaechtigt` erst für Haushaltsjahre ab 2020 antwortet.
 
 Frühere Fassungen: § 70 bis 31. Dezember 2019 (`LBG40010442`) verlangte für jede überplanmäßige Ausgabe die vorherige
 Zustimmung, § 72 vor dem 12. Dezember 2025 (`LBG40024557`) kannte keinen Abs 1a, § 73 bis 31. Dezember 2019 (`LBG40018445`)
@@ -75,7 +75,7 @@ Landesnorm in der abgefragten Schreibweise nicht zu erkennen scheint.
 
 * **Ein Provisorium ersetzt die Ermächtigung des Bürgermeisters im ersten Viertel (`mit_provisorium_keine_ermaechtigung`).**
 * **Ein Darlehen für laufende Ausgaben gibt es nur in der Konsolidierung (`operativ_ohne_konsolidierung_ausgeschlossen`).**
-* **Ein Rechtsgeschäft ohne besonderes Interesse ist ausgeschlossen, auch mit gesichertem Schuldendienst
+* **Ein Darlehen an Dritte oder eine Haftung ohne besonderes Interesse ist ausgeschlossen, auch mit gesichertem Schuldendienst
   (`haftung_ohne_interesse_ausgeschlossen`).**
 
 ## Nicht modelliert
@@ -122,7 +122,7 @@ inductive Handlung where
   /-- Z 2: Abgabe nach dem Satz des Vorjahres; `andersBestimmt`: ein Gesetz bestimmt anderes. -/
   | abgabe (satzDesVorjahres : Bool) (andersBestimmt : Wertung)
   /-- Z 2: sonstige Einnahme der Gemeinde. -/
-  | sonstigeEinnahme
+  | sonstigeEinnahme (andersBestimmt : Wertung)
   /-- Z 3: Kassenkredit; `fuerZ1`: zur Leistung der Ausgaben nach Z 1. -/
   | kassenkredit (fuerZ1 : Bool)
   /-- Etwas, das § 69 Abs 2 nicht nennt, etwa ein neues Vorhaben. -/
@@ -133,7 +133,7 @@ def deckt : Handlung → Wertung
   | .pflichtausgabe => .ja
   | .laufendeAusgabe n => if n = .ja then .ja else .offen
   | .abgabe v a => if v && a = .nein then .ja else .offen
-  | .sonstigeEinnahme => .ja
+  | .sonstigeEinnahme a => if a = .nein then .ja else .offen
   | .kassenkredit z => if z then .ja else .offen
   | .anderes => .offen
 
@@ -143,7 +143,7 @@ structure Lage where
   jahr : Nat
   /-- Ist der Voranschlag beschlossen? -/
   voranschlagBeschlossen : Bool
-  /-- Hat der Gemeinderat ein Provisorium für das erste Viertel beschlossen (Abs 1)? -/
+  /-- Ist am Tag, für den gefragt wird, ein Provisorium des Gemeinderats für das erste Viertel beschlossen (Abs 1)? -/
   provisoriumBeschlossen : Bool
 
 /-- § 69 Abs 2 und 3: Ist der Bürgermeister am Tag `tag` zu der Handlung ermächtigt? `none`: § 69 sagt dazu nichts (Voranschlag
@@ -313,6 +313,8 @@ structure Darlehen where
   investivesProjekt : Bool
   /-- Haushaltskonsolidierung nach dem 6. Abschnitt der GHO 2020. -/
   konsolidierung : Bool
+  /-- Das Darlehen dient Auszahlungen der operativen Gebarung des Finanzierungsvoranschlags (Abs 1a). -/
+  operativeAuszahlung : Bool
   /-- Eine anderweitige Bedeckung fehlt. -/
   anderweitigeBedeckungFehlt : Wertung
   /-- Verzinsung und Tilgung gefährden die gesetzlichen Aufgaben und Verpflichtungen nicht. -/
@@ -330,7 +332,7 @@ structure Darlehen where
 
 /-- Vor dem 12. Dezember 2025 gab es Abs 1a nicht. -/
 def zweckPasst (d : Darlehen) (stichtag : Datum) : Bool :=
-  d.investivesProjekt || (d.konsolidierung && Datum.le ⟨2025, 12, 12⟩ stichtag)
+  d.investivesProjekt || (d.konsolidierung && d.operativeAuszahlung && Datum.le ⟨2025, 12, 12⟩ stichtag)
 
 /-- § 72 Abs 1 bis 3: Ist die Aufnahme ausgeschlossen (eine genannte Voraussetzung fehlt)? `nein` heißt nicht „genehmigt“:
 die Höhe (§ 68 Abs 2 Z 3), die Genehmigung (§ 87) und bei Abs 1a die Fünfjahresgrenze bleiben. `none` vor 2023. -/
@@ -345,7 +347,7 @@ def darlehenAusgeschlossen (d : Darlehen) (stichtag : Datum) : Option Wertung :=
         (Wertung.ofBool (d.marktbestimmtMoeglich && !d.betriebEingerichtet))))
 
 /-- Muster: investives Projekt, alles erfüllt. -/
-def musterDarlehen : Darlehen := ⟨true, false, .ja, .ja, false, .ja, .ja, false, false⟩
+def musterDarlehen : Darlehen := ⟨true, false, false, .ja, .ja, false, .ja, .ja, false, false⟩
 
 /-- Ein Darlehen für laufende Ausgaben ohne Haushaltskonsolidierung ist ausgeschlossen. -/
 theorem operativ_ohne_konsolidierung_ausgeschlossen (d : Darlehen) (s : Datum) (hi : d.investivesProjekt = false)
@@ -363,8 +365,8 @@ example : darlehenAusgeschlossen { musterDarlehen with investivesProjekt := fals
 /-- Beispiel: Konsolidierung gibt es erst seit dem 12. Dezember 2025; ein nachteiliges Maastricht-Ergebnis verlangt
 Koordinierung und Unumgänglichkeit. -/
 example : darlehenAusgeschlossen musterDarlehen ⟨2027, 1, 1⟩ = some .nein ∧
-    darlehenAusgeschlossen { musterDarlehen with investivesProjekt := false, konsolidierung := true } ⟨2025, 12, 12⟩ = some .nein ∧
-    darlehenAusgeschlossen { musterDarlehen with investivesProjekt := false, konsolidierung := true } ⟨2025, 12, 11⟩ = some .ja ∧
+    darlehenAusgeschlossen { musterDarlehen with investivesProjekt := false, konsolidierung := true, operativeAuszahlung := true } ⟨2025, 12, 12⟩ = some .nein ∧
+    darlehenAusgeschlossen { musterDarlehen with investivesProjekt := false, konsolidierung := true, operativeAuszahlung := true } ⟨2025, 12, 11⟩ = some .ja ∧
     darlehenAusgeschlossen { musterDarlehen with anderweitigeBedeckungFehlt := .nein } ⟨2027, 1, 1⟩ = some .ja ∧
     darlehenAusgeschlossen { musterDarlehen with gefaehrdetNicht := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
     darlehenAusgeschlossen { musterDarlehen with maastrichtNachteilig := true, unumgaenglich := .nein } ⟨2027, 1, 1⟩ = some .ja ∧
@@ -374,6 +376,7 @@ example : darlehenAusgeschlossen musterDarlehen ⟨2027, 1, 1⟩ = some .nein �
     darlehenAusgeschlossen { musterDarlehen with marktbestimmtMoeglich := true } ⟨2027, 1, 1⟩ = some .ja ∧
     darlehenAusgeschlossen { musterDarlehen with marktbestimmtMoeglich := true, betriebEingerichtet := true } ⟨2027, 1, 1⟩ =
       some .nein ∧
+    darlehenAusgeschlossen { musterDarlehen with investivesProjekt := false, konsolidierung := true } ⟨2027, 1, 1⟩ = some .ja ∧
     darlehenAusgeschlossen musterDarlehen ⟨2022, 12, 31⟩ = none := by
   decide +kernel
 
@@ -392,7 +395,7 @@ structure Haftung where
   /-- Der Haftungsbetrag ist ziffernmäßig bestimmt. -/
   betragBestimmt : Bool
 
-/-- § 73 Abs 1 und 2 Satz 1: Ist das Geschäft ausgeschlossen? -/
+/-- § 73 Abs 1 und 2 Satz 1: Ist das Geschäft ausgeschlossen? `nein` heißt nicht „erlaubt“: die Genehmigung nach § 87 bleibt. -/
 def haftungAusgeschlossen (h : Haftung) (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
     (Wertung.oder (Wertung.nicht (Wertung.und h.besonderesInteresse h.nachweisSchuldendienst))
