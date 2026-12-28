@@ -123,7 +123,8 @@ def einrechnen (s : Spital) (k : Kosten) : Wertung :=
 
 /-- **Neubau und Pensionen zahlt nicht der Patient:** Diese Kosten dürfen nicht in die Gebühr einfließen. -/
 theorem bau_nicht_in_der_gebuehr :
-    [Kosten.bau, .abschreibungLiegenschaften, .pensionen, .klinischerMehraufwand].all (fun k => einrechnen .oeffentlich k == .nein && einrechnen .gemeinnuetzig k == .nein && einrechnen .sonstigesPrivat k == .offen) = true ∧ einrechnen .oeffentlich .laufenderBetrieb = .ja := by decide
+    einrechnen .oeffentlich .laufenderBetrieb = .ja ∧
+    [Kosten.bau, .abschreibungLiegenschaften, .pensionen, .klinischerMehraufwand].all (fun k => einrechnen .sonstigesPrivat k == .offen && einrechnen .oeffentlich k == .nein && einrechnen .gemeinnuetzig k == .nein) = true := by decide
 
 /-! ## Weitere Entgelte (§ 27 Abs 4 bis 6) -/
 
@@ -177,21 +178,24 @@ inductive Begleitperson where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 6: Darf das Spital für die Begleitperson diesen Betrag verlangen? `kosten`: Was ihre Unterbringung das Spital kostet, in derselben Einheit wie `betrag`. `landSiehtVor`: Das Landesgesetz regelt so ein Entgelt (§ 30 Abs 1). In der Sonderklasse nennt Abs 6 für sonstige Begleitpersonen keine Grenze.
+/-- § 27 Abs 6: Darf das Spital für die Begleitperson diesen Betrag verlangen? `kosten`: Was ihre Unterbringung das Spital kostet, in derselben Einheit wie `betrag`. `landSiehtVor`: Das Landesgesetz regelt so ein Entgelt (§ 30 Abs 1). In der Sonderklasse ist jeder Betrag über 0 `offen`: Für sonstige Begleitpersonen nennt Abs 6 dort keine Grenze, für den Säugling schließt er nur eine zweite Gebühr aus, nicht weitere Entgelte (Abs 4 Z 1).
     * @key 10010285/p27/abs6/satz1
     * @key 10010285/p27/abs6/satz2 -/
 def fuerBegleitperson (s : Spital) (landSiehtVor allgemeineKlasse : Bool) (b : Begleitperson) (kosten betrag : Nat) : Wertung :=
-  if gebuehrenregelnGelten s then (match b with
-    | .saeuglingNurGemeinsam => ofBool (betrag == 0)
-    | .sonstige => if allgemeineKlasse then ofBool (betrag == 0 || landSiehtVor && decide (betrag ≤ kosten)) else .offen)
+  if gebuehrenregelnGelten s then
+    if betrag == 0 then .ja
+    else if allgemeineKlasse then (match b with
+      | .saeuglingNurGemeinsam => .nein
+      | .sonstige => ofBool (landSiehtVor && decide (betrag ≤ kosten)))
+    else .offen
   else .offen
 
-/-- **Begleitperson:** Für Säugling und Mutter gibt es nur eine Gebühr. Andere Begleitpersonen zahlen in der allgemeinen Klasse höchstens, was ihre Unterbringung kostet. Beispiel mit Kosten von 40 Euro. -/
+/-- **Begleitperson:** In der allgemeinen Klasse gibt es für Säugling und Mutter nur eine Gebühr, andere Begleitpersonen zahlen höchstens, was ihre Unterbringung kostet. Beispiel mit Kosten von 40 Euro. -/
 theorem begleitperson_zahlt :
     fuerBegleitperson .oeffentlich true true .saeuglingNurGemeinsam 40 1 = .nein ∧ fuerBegleitperson .oeffentlich true true .saeuglingNurGemeinsam 40 0 = .ja ∧
     fuerBegleitperson .oeffentlich true true .sonstige 40 40 = .ja ∧ fuerBegleitperson .oeffentlich true true .sonstige 40 41 = .nein ∧
     fuerBegleitperson .oeffentlich false true .sonstige 40 40 = .nein ∧ fuerBegleitperson .oeffentlich false true .sonstige 40 0 = .ja ∧
-    fuerBegleitperson .oeffentlich true false .sonstige 40 41 = .offen ∧ fuerBegleitperson .sonstigesPrivat true true .sonstige 40 40 = .offen := by decide
+    [Begleitperson.saeuglingNurGemeinsam, .sonstige].all (fun b => fuerBegleitperson .oeffentlich true false b 40 1 == .offen && fuerBegleitperson .oeffentlich true false b 40 0 == .ja) = true ∧ fuerBegleitperson .sonstigesPrivat true true .sonstige 40 40 = .offen := by decide
 
 /-! ## Höhe der Gebühr (§ 28) -/
 

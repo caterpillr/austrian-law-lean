@@ -9,7 +9,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 
 * **Versicherte im Fondsspital:** Das Spital rechnet mit dem Landesgesundheitsfonds ab, nicht mit dem Patienten. Ausgenommen sind Sondergebühren.
 * **Verluste:** Spitalsbezirk, Sprengel und Land müssen zusammen mindestens die Hälfte des Betriebsabgangs decken.
-* **Schließen:** Ein öffentliches Spital muss ohne Unterbrechung offen sein. Zusperren darf es nur mit Genehmigung der Landesregierung.
+* **Schließen:** Ein öffentliches Spital muss ohne Unterbrechung offen sein. Steht es unter wirtschaftlicher Aufsicht, brauchen Pause und Schließung eine Genehmigung der Landesregierung.
 * **Öffentlicher Status:** Fällt eine Voraussetzung weg, muss das Land ihn entziehen. Mit der Bewilligung des Spitals geht er von selbst verloren.
 * **Private Spitäler:** § 40 nennt aus diesen Paragrafen nur § 35 Abs 3, die Anzeige vor einer Schließung. § 28 Abs 2 gilt nach seinem Wortlaut auch für gemeinnützige private.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
@@ -26,7 +26,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §27
 
 ## Zweifel
 
-* **Gemeinnützige private Fondsspitäler:** § 40 nennt § 27b für sie nicht. § 28 Abs 2 regelt aber für sie nur, was nicht über den Fonds abgerechnet wird. Das Modell wendet § 27b deshalb auch auf sie an.
+* **Gemeinnützige private Fondsspitäler:** § 40 nennt § 27b für sie nicht. § 28 Abs 2 regelt aber für sie nur, was nicht über den Fonds abgerechnet wird. Das Modell wendet § 27b Abs 1 deshalb auch auf sie an. Zu den Voraussetzungen für Mittel (Abs 5) sagt § 28 Abs 2 nichts, dort ist das Ergebnis `offen`.
 * **Unterbrechung ohne Genehmigung:** § 35 Abs 2 verlangt sie nur bei Spitälern unter wirtschaftlicher Aufsicht. Für andere kann das Land eine Anzeige vorsehen. Ohne solche Regel ist das Ergebnis `offen`.
 * **Private Spitäler unter wirtschaftlicher Aufsicht:** § 35 Abs 2 spricht von allen Spitälern unter dieser Aufsicht, § 40 nennt für private aber nur Abs 3. Das Ergebnis ist `offen`.
 
@@ -83,7 +83,7 @@ structure Landesregel where
   lkfOhneFonds : Bool
   deriving DecidableEq, Repr
 
-/-- § 27b Abs 1 und § 28 Abs 2: Wie rechnet das Spital ab? `none`: Für private Spitäler, die nicht gemeinnützig sind, sagen §§ 27b und 28 es nicht. `fondsspital`: Der Landesgesundheitsfonds finanziert es. `sozialversichert`: der Patient. `sonderleistung`: Es geht um eine Leistung, für die eine Sondergebühr vorgesehen ist.
+/-- § 27b Abs 1 und § 28 Abs 2: Wie rechnet das Spital ab? `none`: Für private Spitäler, die nicht gemeinnützig sind, sagen §§ 27b und 28 es nicht. Bei gemeinnützigen ist die Abrechnung über den Fonds eine Lesart: § 40 nennt § 27b nicht, § 28 Abs 2 setzt sie aber voraus. `fondsspital`: Der Landesgesundheitsfonds finanziert es. `sozialversichert`: der Patient. `sonderleistung`: Es geht um eine Leistung, für die eine Sondergebühr vorgesehen ist.
     * @key 10010285/p27b/abs1/satz1
     * @key 10010285/p27b/abs1/satz2
     * @key 10010285/p28/abs2 -/
@@ -103,14 +103,15 @@ theorem nicht_versichert_entscheidet_land :
     abrechnung .oeffentlich ⟨true, false⟩ true false false = some .landesgesundheitsfonds ∧ abrechnung .oeffentlich ⟨false, true⟩ true false false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨false, false⟩ true false false = some .pflegegebuehr ∧
     abrechnung .oeffentlich ⟨true, true⟩ false true false = some .lkfGebuehr ∧ abrechnung .oeffentlich ⟨true, false⟩ false true false = some .pflegegebuehr ∧ abrechnung .sonstigesPrivat ⟨true, true⟩ false true false = none := by decide
 
-/-- § 27b Abs 5 Satz 1: Sind diese Voraussetzungen erfüllt, damit das Spital Geld nach der Vereinbarung über die Gesundheitsfinanzierung bekommt? `planung`: Es entspricht den Zielen des Österreichischen Strukturplans und den Verordnungen dazu. `dokumentation`: Es erfüllt die Pflichten nach dem Dokumentationsgesetz. Für private Spitäler, die nicht gemeinnützig sind, ist es `offen`.
+/-- § 27b Abs 5 Satz 1: Sind diese Voraussetzungen erfüllt, damit das Spital Geld nach der Vereinbarung über die Gesundheitsfinanzierung bekommt? `planung`: Es entspricht den Zielen des Österreichischen Strukturplans und den Verordnungen dazu. `dokumentation`: Es erfüllt die Pflichten nach dem Dokumentationsgesetz. Für private Spitäler ist es `offen`, auch für gemeinnützige, weil § 40 den § 27b nicht nennt.
     * @key 10010285/p27b/abs5/satz1 -/
 def mittelVoraussetzungen (s : Gebuehren.Spital) (planung dokumentation : Wertung) : Wertung :=
-  if s = .sonstigesPrivat then .offen else und planung dokumentation
+  if s = .oeffentlich then und planung dokumentation else .offen
 
-/-- **Geld nur mit Plan und Daten:** Fehlt eines von beiden, bekommt das Spital keine Mittel. -/
+/-- **Geld nur mit Plan und Daten:** Fehlt eines von beiden, bekommt das öffentliche Spital keine Mittel. -/
 theorem geld_nur_mit_plan_und_daten :
-    mittelVoraussetzungen .oeffentlich .ja .ja = .ja ∧ mittelVoraussetzungen .gemeinnuetzig .nein .ja = .nein ∧ mittelVoraussetzungen .oeffentlich .ja .nein = .nein ∧ mittelVoraussetzungen .sonstigesPrivat .ja .ja = .offen := by decide
+    mittelVoraussetzungen .oeffentlich .ja .ja = .ja ∧ mittelVoraussetzungen .oeffentlich .nein .ja = .nein ∧ mittelVoraussetzungen .oeffentlich .ja .nein = .nein ∧
+    mittelVoraussetzungen .gemeinnuetzig .nein .ja = .offen ∧ mittelVoraussetzungen .sonstigesPrivat .ja .ja = .offen := by decide
 
 /-! ## Betriebsabgang (§ 34) -/
 

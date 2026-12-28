@@ -156,7 +156,11 @@ Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum 
 * **Jährlich per Verordnung:** die Steuerstufen und die meisten Absetzbeträge.
 * **Die Ausgleichszulagen-Richtsätze 2027** steigen nach einer eigenen Regel um 3,3 %.
 
-Den Kostenbeitrag im Spital regeln die Länder, zum Beispiel [Oberösterreich](AustrianLawLean/OoeKAG/Kostenbeitrag.lean).
+Den Kostenbeitrag im Spital regeln die Länder, zum Beispiel [Oberösterreich](AustrianLawLean/OoeKAG/Kostenbeitrag.lean). Für alle öffentlichen und gemeinnützigen Spitäler gibt der Bund den Ländern Grenzen vor, maßgeblich ist das Landesgesetz:
+
+* **Kostenbeitrag:** höchstens für 28 Tage im Kalenderjahr ([§ 27a KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190593/NOR40190593.html), [Modell](AustrianLawLean/KAKuG/Kostenbeitrag.lean)).
+* **Begleitperson in der allgemeinen Klasse:** höchstens, was ihre Unterbringung kostet ([§ 27](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060874/NOR40060874.html), [Modell](AustrianLawLean/KAKuG/Gebuehren.lean)).
+* **Vorauszahlung, nur in öffentlichen Spitälern geregelt:** für jeweils höchstens 30 Tage, beim Kostenbeitrag für 28 ([§ 30](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060881/NOR40060881.html), [Modell](AustrianLawLean/KAKuG/Gebuehren.lean)).
 
 ## Fragen dazu
 

@@ -62,7 +62,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **VwGH 20. 2. 2008, 2007/08/0308:** Die Befreiung wegen sozialer Schutzbedürftigkeit gilt nur für den Beitrag nach § 27a. Für
-  den Kostenbeitrag nach § 447f Abs 7 ASVG fehlt sie, eine planwidrige Lücke ist das nicht.
+  den Kostenbeitrag nach § 447f Abs 7 ASVG fehlt sie, eine planwidrige Lücke ist das nicht. Auch die geltende Fassung (gelesen am
+  28. Dezember 2026) nennt sie nicht, sondern nur Mutterschaft, Organspende, Personen unter 18 und mehr als vier Wochen im Jahr.
 * **VwGH 30. 9. 2015, Ra 2014/15/0005:** Die Entschädigung für seltene, schwere Komplikationen ohne Haftung (§ 27a Abs 6 Satz 2) ist
   nach den Erläuterungen im Wesentlichen eine Klarstellung.
 
@@ -116,7 +117,7 @@ Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen dah
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 27a KAKuG, § 46a Wr. KAG, Wr. Kostenbeitragsverordnung (Kostenbeitrag je Verpflegstag) | `unter_achtzehn_zahlt_nichts`, `hoechstens_28_tage`, `mehr_tage_nie_weniger`, `nie_mehr_als_28_tage`, `wien_tagessatz_normal`, `wien_tagessatz_ermaessigt`, `wien_hoeher_als_grundsatz`, `verlegung_nur_einmal_zahlen`, `hoechstbeitrag_2005`, `entschaedigung_ohne_haftung`, `keinen_kostenbeitrag_zahlen`
+-- Modultabelle: § 27a KAKuG, § 46a Wr. KAG, Wr. Kostenbeitragsverordnung (Kostenbeitrag je Verpflegstag) | `unter_achtzehn_zahlt_nichts`, `hoechstens_28_tage`, `mehr_tage_nie_weniger`, `nie_mehr_als_28_tage`, `wien_tagessatz_normal`, `wien_tagessatz_ermaessigt`, `wien_hoeher_als_grundsatz`, `verlegung_nur_einmal_zahlen`, `hoechstbeitrag_2005`, `entschaedigung_ohne_haftung`, `keinen_kostenbeitrag_zahlen`, `befreit_zahlt_null`
 
 namespace AustrianLawLean.KAKuG.Kostenbeitrag
 
@@ -293,16 +294,6 @@ example : betrag 1559 10 0 = 15590 ∧ betrag 1559 10 25 = 4677 ∧ betrag 1559 
 
 /-! ## Ausnahmen, Verlegung, Höchstgrenze, Entschädigung (§ 27a Abs 1 bis 6 KAKuG) -/
 
-/-- § 27a Abs 1, 3 und 5: Beitrag je Spitalstag in Cent in diesem Spital. `none`: privat und nicht gemeinnützig, § 40 nennt § 27a dafür nicht. -/
-def tagessatzImSpital (sp : Gebuehren.Spital) (s : Saetze) (p : Pflegling) : Option Nat :=
-  if Gebuehren.gebuehrenregelnGelten sp then some (tagessatz s p) else none
-
-/-- **Welche Spitäler:** Der Kostenbeitrag gilt in öffentlichen und gemeinnützigen Spitälern. -/
-theorem kostenbeitrag_in_welchem_spital :
-    tagessatzImSpital .oeffentlich grundsatz erwachsene = some 581 ∧ tagessatzImSpital .gemeinnuetzig grundsatz erwachsene = some 581 ∧
-    tagessatzImSpital .oeffentlich grundsatz { erwachsene with fondskrankenanstalt := false } = some 581 ∧
-    tagessatzImSpital .sonstigesPrivat grundsatz erwachsene = none := by decide
-
 /-- Umstand, der von den Beiträgen befreien kann. -/
 inductive Befreiung where
   /-- Für die Person wird schon ein Kostenbeitrag nach einem anderen Bundesgesetz bezahlt. -/
@@ -315,7 +306,8 @@ inductive Befreiung where
   deriving DecidableEq, Repr
 
 /-- § 27a Abs 1, 3 und 5, je Satz 3: Befreit einer dieser Umstände von den Beiträgen? `landBefreitWeitere`: Das Landesgesetz befreit
-    die Person aus einem anderen Grund, das Gesetz nennt seine Gruppen mit „jedenfalls“.
+    die Person aus einem anderen Grund, das Gesetz nennt seine Gruppen mit „jedenfalls“. Personen unter 18 zahlen schon nach Abs 7
+    nichts, das rechnet `tagessatz`. Beides zusammen steht in `tagessatzImSpital`.
     * @key 10010285/p27a/abs1/satz3
     * @key 10010285/p27a/abs3/satz3
     * @key 10010285/p27a/abs5/satz3 -/
@@ -328,6 +320,31 @@ def befreit (landBefreitWeitere : Bool) (b : List Befreiung) : Wertung :=
 theorem keinen_kostenbeitrag_zahlen :
     [Befreiung.andererKostenbeitrag, .mutterschaft, .organspende, .sozialSchutzbeduerftig .ja].all (fun b => befreit false [b] == .ja) = true ∧
     befreit false [.sozialSchutzbeduerftig .nein] = .nein ∧ befreit false [.sozialSchutzbeduerftig .offen] = .offen ∧ befreit true [] = .ja ∧ befreit false [] = .nein := by decide
+
+/-- § 27a Abs 1, 3, 5 und 7: Beitrag je Spitalstag in Cent in diesem Spital, mit den Befreiungen `b` und dem Alter. Das Feld `ausgenommen` von `p`
+    zählt hier nicht, es folgt aus `befreit`. `none`: Das Spital ist privat und nicht gemeinnützig (§ 40 nennt § 27a dafür nicht), oder
+    die Befreiung ist `offen` und es kommt auf sie an. -/
+def tagessatzImSpital (sp : Gebuehren.Spital) (s : Saetze) (landBefreitWeitere : Bool) (b : List Befreiung) (p : Pflegling) : Option Nat :=
+  let voll := tagessatz s { p with ausgenommen := false }
+  if Gebuehren.gebuehrenregelnGelten sp then (match befreit landBefreitWeitere b with
+    | .ja => some 0
+    | .nein => some voll
+    | .offen => if voll = 0 then some 0 else none)
+  else none
+
+/-- **Welche Spitäler:** Der Kostenbeitrag gilt in öffentlichen und gemeinnützigen Spitälern. -/
+theorem kostenbeitrag_in_welchem_spital :
+    tagessatzImSpital .oeffentlich grundsatz false [] erwachsene = some 581 ∧ tagessatzImSpital .gemeinnuetzig grundsatz false [] erwachsene = some 581 ∧
+    tagessatzImSpital .oeffentlich grundsatz false [] { erwachsene with fondskrankenanstalt := false } = some 581 ∧
+    tagessatzImSpital .sonstigesPrivat grundsatz false [] erwachsene = none := by decide
+
+/-- **Befreit heißt null Euro:** Wer befreit ist, zahlt keinen der drei Beiträge. Unter 18 kommt es auf eine Befreiung nicht an. Ist offen, ob jemand sozial schutzbedürftig ist, ist bei Erwachsenen auch der Betrag offen. -/
+theorem befreit_zahlt_null :
+    [Befreiung.andererKostenbeitrag, .mutterschaft, .organspende, .sozialSchutzbeduerftig .ja].all (fun b => tagessatzImSpital .oeffentlich grundsatz false [b] erwachsene == some 0) = true ∧
+    tagessatzImSpital .oeffentlich grundsatz true [] erwachsene = some 0 ∧ tagessatzImSpital .oeffentlich grundsatz false [.sozialSchutzbeduerftig .nein] erwachsene = some 581 ∧
+    tagessatzImSpital .oeffentlich grundsatz false [.sozialSchutzbeduerftig .offen] erwachsene = none ∧
+    [Befreiung.sozialSchutzbeduerftig .nein, .sozialSchutzbeduerftig .offen].all (fun b => tagessatzImSpital .oeffentlich grundsatz false [b] { erwachsene with alter := 17 } == some 0) = true ∧
+    tagessatzImSpital .oeffentlich grundsatz false [] { erwachsene with ausgenommen := true } = some 581 := by decide
 
 /-- § 27a Abs 1, 3 und 5, je Satz 4: Für wie viele Tage darf bei einer Verlegung das erste und das zweite Spital den Beitrag einheben?
     `ersteTage` und `zweiteTage` zählen beide den Tag der Verlegung mit. `schonVerrechnet`: Tage davor im selben Kalenderjahr.
@@ -342,13 +359,15 @@ def tageBeiVerlegung (ersteTage zweiteTage schonVerrechnet : Nat) : Nat × Nat :
 theorem verlegung_nur_einmal_zahlen :
     tageBeiVerlegung 5 4 0 = (4, 4) ∧ tageBeiVerlegung 5 4 22 = (4, 2) ∧ tageBeiVerlegung 1 4 0 = (0, 4) := by decide
 
-/-- § 27a Abs 2: Durfte das Land den Kostenbeitrag für 2005 so hoch festsetzen? Alle drei Beiträge zusammen durften zehn Euro nicht
-    übersteigen, in Cent. Für spätere Jahre kommt die Anpassung an den Preisindex dazu.
+/-- § 27a Abs 2: Durfte das Land den Kostenbeitrag für 2005 so festsetzen? In Cent. Es durfte die 3,63 Euro nur erhöhen, und alle drei
+    Beiträge zusammen durften zehn Euro nicht übersteigen. Für spätere Jahre kommt die Anpassung an den Preisindex dazu.
     * @key 10010285/p27a/abs2 -/
-def kostenbeitragZulaessig2005 (cent : Nat) : Bool := decide (cent + grundsatz.fonds + grundsatz.entschaedigung ≤ 1000)
+def kostenbeitragZulaessig2005 (cent : Nat) : Bool :=
+  decide (grundsatz.kostenbeitrag ≤ cent) && decide (cent + grundsatz.fonds + grundsatz.entschaedigung ≤ 1000)
 
 /-- **Woher die 7,82 Euro kommen:** Das ist der höchste Kostenbeitrag, der 2005 neben 1,45 und 0,73 Euro erlaubt war. -/
-theorem hoechstbeitrag_2005 : kostenbeitragZulaessig2005 782 = true ∧ kostenbeitragZulaessig2005 783 = false := by decide
+theorem hoechstbeitrag_2005 : kostenbeitragZulaessig2005 782 = true ∧ kostenbeitragZulaessig2005 783 = false ∧
+    kostenbeitragZulaessig2005 363 = true ∧ kostenbeitragZulaessig2005 362 = false := by decide
 
 /-- Haftet das Spital für den Schaden aus der Behandlung? -/
 inductive Haftung where
