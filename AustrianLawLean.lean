@@ -2476,6 +2476,7 @@ import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulenPflichten
 import AustrianLawLean.Fragen.SchischulVerband
+import AustrianLawLean.Fragen.SchischulVerbandSalzburg
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.SchlechtwetterVerfahren
 import AustrianLawLean.Fragen.Schoeffen
@@ -4519,8 +4520,12 @@ import AustrianLawLean.SbgSSchG.Befugnis
 import AustrianLawLean.SbgSSchG.Begleiter
 import AustrianLawLean.SbgSSchG.Betrieb
 import AustrianLawLean.SbgSSchG.Erloeschen
+import AustrianLawLean.SbgSSchG.Kontrolle
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
+import AustrianLawLean.SbgSSchG.Snowboard
 import AustrianLawLean.SbgSSchG.Strafen
+import AustrianLawLean.SbgSSchG.Uebergang
+import AustrianLawLean.SbgSSchG.Verband
 import AustrianLawLean.SbgStrG.Anrainer
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Enteignung

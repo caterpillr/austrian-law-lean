@@ -1924,6 +1924,7 @@ FRAGEN_GRUPPE = {
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
+    "SchischulVerbandSalzburg": 2,  # AustrianLawLean/Fragen/SchischulVerbandSalzburg.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
