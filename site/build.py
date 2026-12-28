@@ -173,7 +173,10 @@ UEBERSICHT_GRUPPEN = [
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
         ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
-        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen und kandidieren darf, wie Parteien auf den Stimmzettel kommen, und ein Mandatsrechner."),
+        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen darf, Wahlkarte, Fristen, ungültige Stimmen und Vorzugsstimmen."),
+        ("site/mandatsrechner.md", "mandatsrechner.html", "Mandatsrechner", "Stimmen schieben und sehen, wie die 183 Sitze im Nationalrat verteilt werden."),
+        ("site/nationalratswahl-kandidieren.md", "nationalratswahl-kandidieren.html", "Für den Nationalrat kandidieren", "Wer wählbar ist und wie eine Partei auf den Stimmzettel kommt."),
+        ("site/nationalratswahl-auszaehlung.md", "nationalratswahl-auszaehlung.html", "Auszählung und Wahlbehörden", "Wer die Nationalratswahl leitet, wann gezählt wird und was bei einer Wiederholung gilt."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [

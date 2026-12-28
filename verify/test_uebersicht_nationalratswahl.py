@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Die Seite site/nationalratswahl.md gegen die Module unter `AustrianLawLean/NRWO/`.
+"""Die Seiten zur Nationalratswahl (`site/nationalratswahl*.md`, `site/mandatsrechner.md`) gegen die Module unter `AustrianLawLean/NRWO/`.
 
 Unterstützungserklärungen, Beitrag, Stichtag, Schwellen der Vorzugsstimmen und Altersgrenzen werden aus den Modulen gelesen;
 jede RIS-Adresse muss im Rechtsstand stehen und zum Paragrafen des Linktexts passen; der übrige Text ist als Prüfsumme festgehalten."""
@@ -10,7 +10,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SEITE = (ROOT / "site/nationalratswahl.md").read_text(encoding="utf-8")
+SEITEN = ("nationalratswahl", "nationalratswahl-kandidieren", "mandatsrechner", "nationalratswahl-auszaehlung")
+SEITE = "\n".join((ROOT / f"site/{s}.md").read_text(encoding="utf-8") for s in SEITEN)
 LEAN = lambda p: (ROOT / "AustrianLawLean" / f"{p}.lean").read_text(encoding="utf-8")
 VORSCHLAG = LEAN("NRWO/Wahlvorschlag")
 fehler: list[str] = []
@@ -122,10 +123,23 @@ for text, url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", SEITE):
             if p and p[1] != stand[m[1]]:
                 fehler.append(f"{text}: {m[1]} ist § {stand[m[1]]}")
 
-if "<div id=\"mandatsrechner\"" not in SEITE or SEITE.count("data-teil=") != 2:
+if "<div id=\"mandatsrechner\"" not in SEITE or "<div id=\"landesrechner\"" not in SEITE:
     fehler.append("Der Rechner fehlt")
 if "diagramme/nationalratswahl.html" not in SEITE or not (ROOT / "site/nationalratswahl-diagramm.md").is_file():
     fehler.append("Der Entscheidungsbaum ist nicht verlinkt")
+
+# Das ausgerechnete Beispiel (ohne JavaScript) und der Lean-Code der Startseite passen zum Satz `rechner_beispiele`
+DRITTES = LEAN("NRWO/DrittesVerfahren")
+satz = re.search(r"theorem rechner_beispiele :.*?= some \[([\d, ]+)\]", DRITTES, re.S)
+START = (ROOT / "site/abstimmung.html").read_text(encoding="utf-8")
+START = START[START.index('id="wahl"'):]
+tupel = lambda t: re.findall(r"⟨(\d+), (\d+), (\d+), true⟩", t)
+if not satz or tupel(satz[0]) != tupel(START) or f"some [{satz[1]}]" not in START:
+    fehler.append("Startseite: Lean-Beispiel der Wahl weicht von `rechner_beispiele` ab")
+for ort, text in (("Mandatsrechner", SEITE), ("Startseite", START)):
+    zeilen = re.findall(r'<span class="stimmen">([\d\u00a0]+) Stimmen</span><span class="anteil">[\d,]+ %</span><output>(\d+)</output>', text)
+    if not satz or [z.replace("\u00a0", "") for z, _ in zeilen] != [t[0] for t in tupel(satz[0])] or ", ".join(m for _, m in zeilen) != satz[1]:
+        fehler.append(f"{ort}: Beispielzeilen weichen von `rechner_beispiele` ab")
 
 REST = "fc75dff4f66366c1"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
