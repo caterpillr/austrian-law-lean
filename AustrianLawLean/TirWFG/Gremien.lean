@@ -26,6 +26,16 @@ Zitate (wörtlich, Auszüge in „…“):
 Die Funktionen nehmen den Tag (der Sitzung, der Einberufung, der Neuwahl) und antworten vor dem 1. Jänner 2024 mit `none`; § 40 verweist auf
 § 37 und wird mit diesem Datum gerechnet.
 
+Vor 2024 (Fassung vom 31. Dezember 2023) kannten §§ 38 und 42 weder Videokonferenz noch Umlaufweg, § 41 Abs 2 erlaubte dem Kuratorium den
+Umlauf in dringenden Fällen ohne nähere Regel. Geändert mit LGBl. Nr. 85/2023, Art. 57, ohne Übergangsbestimmung (Art. 68 Abs 1).
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eigenmittelersatzdarlehen‘ und ‚Eigenmittelersatzdarlehen Tirol‘ (drei
+Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
+Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
+Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
+
 ## Lesarten
 
 * **d'Hondt:** Die Verteilung nimmt die Mandate der Parteien im Landtag als Stärke. Sind für den letzten Sitz zwei Parteien gleichauf, sagt der

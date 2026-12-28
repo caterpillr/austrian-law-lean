@@ -29,6 +29,17 @@ Zitate (wörtlich, Auszüge in „…“):
 Jede Funktion nimmt einen Stichtag und antwortet vor dem Beginn der zitierten Fassung mit `none`. Welche Fassung des § 6 für ein vor dem
 1. September 2024 eingebrachtes Ansuchen gilt, sagt der Text nicht; das Modell stellt auf den Tag der Beurteilung ab (**Lesart**).
 
+Bis 31. August 2024 verlangte § 6 Abs 5 lit b einen Fixzinssatz über mindestens zehn statt fünf Jahre (RIS, Fassung vom 31. August 2024);
+geändert mit LGBl. Nr. 52/2024, Art. I Z 4. Art. II nennt nur das Inkrafttreten, eine Übergangsbestimmung gibt es nicht. §§ 31 und 32 wurden
+in den früheren Fassungen (Stichtage 30. Juni 2012 und 30. September 2017) nur sprachlich bzw. in einer Fundstelle geändert.
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eigenmittelersatzdarlehen‘ und ‚Eigenmittelersatzdarlehen Tirol‘ (drei
+Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
+Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
+Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
+
 ## Lesarten
 
 * **„darf nur gewährt werden, wenn“** (§ 6 Abs 1, 3, 4, 5) nennt notwendige Bedingungen: Fehlt eine, ist das Ergebnis `nein`; `ja` heißt
