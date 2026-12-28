@@ -1,0 +1,226 @@
+import AustrianLawLean.SeilbG.Anlage
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Überprüfungen, Betriebsleiter, Erlöschen der Genehmigung (SeilbG 2003)
+
+Fassung: RIS, Gesamtfassung des Seilbahngesetzes 2003 (Gesetzesnummer 20002994), Stand 22. Dezember 2026.
+Dokumentnummern: § 49 `NOR40209235`, § 51 `NOR40209236`, § 81 `NOR40209247`, § 84 `NOR40209250`, § 104 `NOR40209255`,
+§ 110 `NOR40209257`, § 121 `NOR40228890`. Seilbahnüberprüfungs-Verordnung 2013 (SeilbÜV 2013), BGBl. II Nr. 375/2013
+(kundgemachte Fassung; spätere Änderungen nicht geprüft), §§ 2, 3 und 7: in Kraft ab 1. Jänner 2014.
+CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
+
+Zitate (Wortlaut RIS):
+* **§ 49 Abs 1:** „Das Seilbahnunternehmen hat seine Seilbahnen auf eigene Kosten in zumindest fünfjährigen Zeitabständen einer wiederkehrenden Überprüfung gemäß § 9 Abs. 1“
+* **§ 49 Abs 2:** „Bei nicht öffentlichen Seilbahnen dürfen diese Überprüfungen auch durch fachkundige Personen in abwechselnder Reihenfolge mit den Seilbahnüberprüfungsstellen erfolgen.“
+* **§ 51 Abs 1:** „Das Seilbahnunternehmen hat seine Seilbahnen auf eigene Kosten in zumindest fünfjährigen Zeitabständen einer Überprüfung im Hinblick auf Maßnahmen des vorbeugenden Brandschutzes“
+* **§ 51 Abs 2:** „hat die erste derartige Überprüfung bis 1. November 2004 zu erfolgen, sofern nicht durch die Behörde einem begründeten Antrag um Verlängerung dieser Frist stattgegeben wird.“
+* **§ 81 Abs 1:** „Für den Betriebsleiter ist mindestens ein Betriebsleiter-Stellvertreter je Seilbahn zu bestellen. Bei nicht öffentlichen Seilbahnen besteht keine Verpflichtung zur Bestellung eines Betriebsleiter-Stellvertreters.“
+* **§ 84:** „Die regelmäßige Übernahme der Tätigkeit eines verantwortlichen Betriebsleiters oder eines Betriebsleiter-Stellvertreters durch den Vorstand oder Geschäftsführer des Seilbahnunternehmens ist unzulässig. Eine lediglich befristete Übernahme dieser Tätigkeit ist zulässig, sofern dieses Organ des Seilbahnunternehmens über das erforderliche Betriebsleiterpatent verfügt.“
+* **§ 104 Abs 2:** „Das Seilbahnunternehmen ist verpflichtet, Unfälle und Störungen im Seilbahnbetrieb von Standseilbahnen, Pendelbahnen, Kabinenbahnen und Kombibahnen der Sicherheitsuntersuchungsstelle des Bundes zu melden.“
+* **§ 110 Abs 2:** „Die Genehmigung gemäß Abs. 1 erlischt, wenn der Betrieb der nicht öffentlichen Seilbahn nicht binnen fünf Jahren nach erteilter Genehmigung aufgenommen oder durch mehr als fünf Jahre hindurch unterbrochen wird.“
+* **§ 3 Abs 1 SeilbÜV 2013:** „Die wiederkehrende Überprüfung von Seilbahnen hat in fünfjährigen Abständen zu erfolgen.“
+* **§ 3 Abs 7 SeilbÜV 2013:** „Die Frist für eine wiederkehrende Überprüfung kann ohne Wirkung auf die Frist für die nächste Überprüfung bis zu einem halben Jahr über- oder unterschritten werden.“
+* **§ 121 Abs 1:** „Der Ablauf der in den §§ 26 Z 2, 27 Z 2, 28 Abs. 1 und 3, 43 Abs. 2, 49 Abs. 1 und 51 Abs. 1 sowie in der Seilbahnüberprüfungs-Verordnung 2013, BGBl. II Nr. 375/2013, geregelten Fristen, welche nach dem 13. März 2020 ablaufen würden, wird bis zum 30. April 2020 gehemmt.“
+
+## Geltungsbeginn
+
+Modelliert ist der Text ab dem 1. Dezember 2018; die SeilbÜV 2013 gilt ab dem 1. Jänner 2014. Gelesene Unterschiede der früheren
+Fassungen: § 49 (`NOR40046177`) verlangte bei nicht öffentlichen Seilbahnen die Überprüfung durch eine akkreditierte Stelle nur
+alle zehn Jahre, dazwischen alle fünf Jahre durch fachkundige Personen; § 81 Abs 1 (`NOR40092166`) verlangte ein bis drei
+Stellvertreter auch bei nicht öffentlichen Bahnen (`mindestbestellungenZum`). Die §§ 51, 84 und 110 Abs 2 sind, soweit hier
+gerechnet, im Ergebnis gleich. § 104 vor 2018 ist nicht gelesen.
+
+## Befunde
+
+* **Ein halbes Jahr Spielraum (`pruefstand_grenzen`):** Das Gesetz verlangt Abstände von höchstens fünf Jahren; die
+  Verordnung nach § 49 Abs 4 lässt die Frist um bis zu ein halbes Jahr über- oder unterschreiten, mit beantragter Erstreckung um
+  ein weiteres halbes Jahr, ohne dass sich die nächste Frist verschiebt. Danach ist der Betrieb einzustellen.
+* **Keine Meldepflicht für Unfälle auf Sesselbahnen (`unfallmeldung_systeme`):** § 104 Abs 2 nennt Standseil-, Pendel-, Kabinen-
+  und Kombibahnen; Sesselbahnen, Sessellifte, Kombilifte und Schlepplifte nennt er nicht.
+
+## Nicht modelliert
+
+* Die Zeitabstände der ergänzenden Überprüfungen (§ 49 Abs 1 zweiter Halbsatz) und deren Inhalt: Verordnung nach § 49 Abs 4.
+* Erleichterungen für nicht öffentliche Seilbahnen und Schlepplifte durch Verordnung nach § 111 (auch von den §§ 49, 51, 81, 82
+  und 84): nicht gelesen; die Funktionen rechnen die gesetzliche Grundregel.
+* Die Übergangsfristen der SeilbÜV 2013 (§ 3 Abs 2 bis 5) und die Änderung des Fristbeginns (Abs 5); welchen Tag `beginn` trägt,
+  gibt der Aufrufer an.
+* Die Hauptuntersuchung nach der Betriebsvorschrift (§ 7, § 49 Abs 3).
+* §§ 81 Abs 2 bis 4 (gemeinsamer Betriebsleiter, Untersagung, Abberufung), §§ 82, 83, 85 bis 89: Patent und Bestellung nach der
+  Verordnung nach § 82 Abs 2 (siehe § 122 Abs 2 und Abs 4 Z 3).
+* §§ 90, 91 (Einstellung, Schutzmaßnahmen), §§ 95 bis 103, 105 (Rechte und Pflichten ohne Zahl), §§ 106 bis 109 (Verhaltensregeln).
+* Welche Verlängerung die Behörde nach § 51 Abs 2 bewilligt, ist Eingabe.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 3 SeilbÜV 2013, §§ 49, 51, 81 Abs 1, 84, 104 Abs 2, 110 Abs 2, 121 SeilbG | `pruefstand_grenzen`, `unfallmeldung_systeme`, `genehmigung_erloschen_grenzen`
+
+namespace AustrianLawLean.SeilbG.Betrieb
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.SeilbG.Anlage
+
+/-! ## Wiederkehrende Überprüfung (§§ 49 Abs 1, 121 SeilbG; § 3 SeilbÜV 2013) -/
+
+/-- Fälligkeit einer wiederkehrenden Überprüfung. -/
+inductive Faelligkeit where
+  /-- An diesem Tag. -/
+  | am (tag : Datum)
+  /-- Die Frist lief während der Hemmung nach § 121 Abs 1 SeilbG; das Modell rechnet sie nicht. -/
+  | gehemmt
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 1 SeilbÜV 2013: Die Überprüfung hat in fünfjährigen Abständen zu erfolgen, gerechnet vom Tag der Betriebsbewilligung.
+`beginn` ist dieser Tag (oder der nach § 3 Abs 2 bis 5 maßgebliche), `n` die Nummer der Überprüfung ab 1. § 121 Abs 1 SeilbG
+hemmt den Ablauf bis 30. April 2020; nach Abs 3 konnte eine Verordnung das bis längstens 31. Dezember 2021 verlängern (nicht
+geprüft). Vorsichtig gibt das Modell deshalb für jede Frist, die vor dem 1. Jänner 2022 begonnen hat und nach dem 13. März 2020
+endet, kein Datum (Lesart). -/
+def faelligkeit (beginn : Datum) (n : Nat) : Faelligkeit :=
+  let ende := beginn.plusJahre (5 * n)
+  if Datum.lt (beginn.plusJahre (5 * (n - 1))) ⟨2022, 1, 1⟩ && Datum.lt ⟨2020, 3, 13⟩ ende then .gehemmt
+  else .am ende
+
+/-- § 121 Abs 1 SeilbG: Eine Frist, die während der Hemmung lief, bekommt kein Datum. -/
+theorem faelligkeit_offen_2020 :
+    faelligkeit ⟨2016, 6, 1⟩ 1 = .gehemmt ∧ faelligkeit ⟨2015, 3, 13⟩ 1 = .am ⟨2020, 3, 13⟩ ∧
+    faelligkeit ⟨2015, 3, 14⟩ 1 = .gehemmt ∧ faelligkeit ⟨2021, 12, 31⟩ 1 = .gehemmt ∧
+    faelligkeit ⟨2022, 1, 1⟩ 1 = .am ⟨2027, 1, 1⟩ ∧
+    faelligkeit ⟨2015, 3, 13⟩ 2 = .gehemmt ∧ faelligkeit ⟨2015, 3, 13⟩ 3 = .am ⟨2030, 3, 13⟩ := by decide +kernel
+
+/-- Stand einer Überprüfung nach § 3 Abs 7 und 8 SeilbÜV 2013. -/
+inductive Pruefstand where
+  /-- Spätestens am Fälligkeitstag. -/
+  | fristgerecht
+  /-- § 3 Abs 7: bis zu einem halben Jahr nach der Fälligkeit, ohne Wirkung auf die nächste Frist. -/
+  | imHalbenJahr
+  /-- § 3 Abs 8: im weiteren halben Jahr, mit beantragter Erstreckung. -/
+  | mitErstreckung
+  /-- Danach: Die Behörde hat den Betrieb einzustellen, bis ein Bericht den ordnungsgemäßen Zustand feststellt. -/
+  | einstellung
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 7 und 8 SeilbÜV 2013: `faellig` ist der Fälligkeitstag, `bericht` der Tag der Übergabe des Überprüfungsberichts
+(Abs 6), `erstreckungBewilligt` die Verlängerung nach Abs 8. -/
+def pruefstand (faellig bericht : Datum) (erstreckungBewilligt : Bool) : Pruefstand :=
+  if Datum.le bericht faellig then .fristgerecht
+  else if Datum.le bericht (faellig.plusMonate 6) then .imHalbenJahr
+  else if erstreckungBewilligt && Datum.le bericht (faellig.plusMonate 12) then .mitErstreckung
+  else .einstellung
+
+/-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen an jedem halben Jahr. -/
+theorem pruefstand_grenzen :
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 1⟩ false = .fristgerecht ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 2⟩ false = .imHalbenJahr ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 1⟩ false = .imHalbenJahr ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 2⟩ false = .einstellung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 2⟩ true = .mitErstreckung ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 1⟩ true = .mitErstreckung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 2⟩ true = .einstellung := by decide +kernel
+
+/-- § 3 Abs 7 SeilbÜV 2013 ‚ohne Wirkung auf die Frist für die nächste Überprüfung‘: Die nächste Fälligkeit hängt nicht davon
+ab, wann geprüft wurde; `faelligkeit` liest den Prüfungstag nicht. -/
+theorem naechste_frist_unveraendert :
+    faelligkeit ⟨2024, 6, 1⟩ 1 = .am ⟨2029, 6, 1⟩ ∧ faelligkeit ⟨2024, 6, 1⟩ 2 = .am ⟨2034, 6, 1⟩ := by decide +kernel
+
+/-- § 51 Abs 1: Die Brandschutzüberprüfung ist in zumindest fünfjährigen Abständen nötig; der Spielraum des § 3 Abs 7 SeilbÜV
+2013 gilt für sie nicht (die Verordnung regelt die Überprüfung nach § 49). `letzte` ist der Tag der letzten Überprüfung;
+Fristen aus der Zeit der Hemmung nach § 121 Abs 1 (siehe `faelligkeit`) bekommen kein Datum. -/
+def brandschutzFaellig (letzte : Datum) : Faelligkeit := faelligkeit letzte 1
+
+example : brandschutzFaellig ⟨2024, 6, 1⟩ = .am ⟨2029, 6, 1⟩ ∧ brandschutzFaellig ⟨2018, 1, 1⟩ = .gehemmt := by decide +kernel
+
+/-- § 51 Abs 2: Erste Brandschutzüberprüfung bei am Inkrafttreten bestehenden Anlagen bis 1. November 2004, oder bis zu dem Tag,
+bis zu dem die Behörde verlängert hat. -/
+def ersteBrandschutzfrist (verlaengertBis : Option Datum) : Datum :=
+  verlaengertBis.getD ⟨2004, 11, 1⟩
+
+example : ersteBrandschutzfrist none = ⟨2004, 11, 1⟩ ∧ ersteBrandschutzfrist (some ⟨2005, 3, 1⟩) = ⟨2005, 3, 1⟩ := by decide
+
+/-- § 49 Abs 2 und § 2 Abs 2 SeilbÜV 2013: Wer darf die wiederkehrende Überprüfung machen? Akkreditierte Stellen immer;
+fachkundige Personen nur bei nicht öffentlichen Seilbahnen, erst nach der erstmaligen Durchführung und im Wechsel, also nicht
+zweimal nacheinander. Die Hersteller bei Schleppliften mit niederer Seilführung sind nicht geführt. -/
+def prueferZulaessig (a : Art) (v : Verkehr) (fachkundigePerson erstmalig letzteWarFachkundigePerson : Bool) : Bool :=
+  if fachkundigePerson then nichtOeffentlich a v && !erstmalig && !letzteWarFachkundigePerson else true
+
+/-- § 49 Abs 2: bei öffentlichen Bahnen nie eine fachkundige Person; bei nicht öffentlichen nie bei der ersten Überprüfung und
+nur abwechselnd. -/
+theorem pruefer_faelle :
+    prueferZulaessig .pendelbahn .allgemein true false false = false ∧ prueferZulaessig .schlepplift .allgemein true false false = true ∧
+    prueferZulaessig .schlepplift .allgemein true true false = false ∧ prueferZulaessig .schlepplift .allgemein true false true = false ∧
+    prueferZulaessig .pendelbahn .allgemein false true true = true := by
+  decide
+
+/-! ## Betriebsleiter (§§ 81, 84) -/
+
+/-- § 81 Abs 1: Wie viele Personen sind mindestens zu bestellen (verantwortlicher Betriebsleiter und Stellvertreter)? -/
+def mindestbestellungen (a : Art) (v : Verkehr) : Nat :=
+  if nichtOeffentlich a v then 1 else 2
+
+/-- § 81 Abs 1: öffentliche Bahnen brauchen einen Stellvertreter, nicht öffentliche nicht. -/
+theorem bestellung_faelle :
+    mindestbestellungen .pendelbahn .allgemein = 2 ∧ mindestbestellungen .schlepplift .allgemein = 1 ∧
+    mindestbestellungen .sesselbahn .werksverkehr = 1 := by decide
+
+/-- § 84: Darf ein Vorstandsmitglied oder Geschäftsführer als Betriebsleiter tätig sein? `befristet`: nur vorübergehend. -/
+def organAlsBetriebsleiter (befristet patent : Bool) : Bool := befristet && patent
+
+/-- § 84: nur befristet und mit Patent. -/
+theorem organ_faelle :
+    organAlsBetriebsleiter true true = true ∧ organAlsBetriebsleiter false true = false ∧
+    organAlsBetriebsleiter true false = false := by decide
+
+/-! ## Unfälle (§ 104 Abs 2) -/
+
+/-- § 104 Abs 2: Besteht die Meldepflicht an die Sicherheitsuntersuchungsstelle des Bundes? -/
+def unfallmeldepflicht (a : Art) : Bool :=
+  match a with
+  | .standseilbahn | .pendelbahn | .kabinenbahn | .kombibahn => true
+  | _ => false
+
+/-- § 104 Abs 2: genau die vier genannten Systeme. -/
+theorem unfallmeldung_systeme (a : Art) :
+    unfallmeldepflicht a = true ↔ a = .standseilbahn ∨ a = .pendelbahn ∨ a = .kabinenbahn ∨ a = .kombibahn := by
+  cases a <;> decide
+
+example : unfallmeldepflicht .sesselbahn = false := by decide
+
+/-! ## Erlöschen der Genehmigung nicht öffentlicher Seilbahnen (§ 110 Abs 2) -/
+
+/-- § 110 Abs 2: Ist die Genehmigung erloschen, weil der Betrieb nicht binnen fünf Jahren nach ihrer Erteilung aufgenommen
+wurde? `aufgenommen` ist der Tag der Betriebsaufnahme, `heute` der Tag der Frage. -/
+def erloschenOhneBetrieb (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Bool :=
+  let ende := erteilt.plusJahre 5
+  match aufgenommen with
+  | some d => Datum.lt ende d
+  | none => Datum.lt ende heute
+
+/-- § 110 Abs 2 zweiter Fall: Eine Unterbrechung von mehr als fünf Jahren. `ende = none` meint: noch unterbrochen am Tag `heute`. -/
+def erloschenDurchUnterbrechung (beginn : Datum) (ende : Option Datum) (heute : Datum) : Bool :=
+  Datum.lt (beginn.plusJahre 5) (ende.getD heute)
+
+/-- § 110 Abs 2: genau fünf Jahre schaden nicht, ein Tag mehr schon. -/
+theorem genehmigung_erloschen_grenzen :
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = false ∧
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 2⟩) ⟨2040, 1, 1⟩ = true ∧
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = false ∧ erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 2⟩ = true ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = false ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 2⟩) ⟨2040, 1, 1⟩ = true ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = false ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 2⟩ = true := by decide +kernel
+
+/-! ## Geltungsbeginn -/
+
+/-- § 81 Abs 1 am Stichtag: vor dem 1. Dezember 2018 auch bei nicht öffentlichen Bahnen ein Stellvertreter (`NOR40092166`,
+gelesen ist die Fassung ab 14. November 2007; davor `none`). -/
+def mindestbestellungenZum (stichtag : Datum) (a : Art) (v : Verkehr) : Option Nat :=
+  if geltend stichtag then some (mindestbestellungen a v)
+  else if Datum.le ⟨2007, 11, 14⟩ stichtag then some 2
+  else none
+
+/-- § 81 Abs 1: beide Fassungen an ihren Grenzen. -/
+theorem bestellung_geltung :
+    mindestbestellungenZum ⟨2018, 11, 30⟩ .schlepplift .allgemein = some 2 ∧
+    mindestbestellungenZum ⟨2018, 12, 1⟩ .schlepplift .allgemein = some 1 ∧
+    mindestbestellungenZum ⟨2007, 11, 14⟩ .pendelbahn .allgemein = some 2 ∧
+    mindestbestellungenZum ⟨2007, 11, 13⟩ .pendelbahn .allgemein = none := by decide +kernel
+
+end AustrianLawLean.SeilbG.Betrieb
