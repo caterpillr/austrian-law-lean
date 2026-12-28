@@ -97,6 +97,23 @@ Berufungsgericht ließ es offen.
   (im Modell `offen`).
 * § 6 Abs 12: ob die Unzumutbarkeit vorliegt, entscheidet das Gutachten; hier Tatsache.
 
+* @nicht-modelliert 10000366/p2/t1: Einleitung der Begriffsbestimmungen.
+* @nicht-modelliert 10000366/p2/z1: Begriff der Wohnung.
+* @nicht-modelliert 10000366/p2/z2: Begriff des Wohnhauses.
+* @nicht-modelliert 10000366/p2/z3: Begriff der Eigenheime; welches Objekt vorliegt, ist Eingabe.
+* @nicht-modelliert 10000366/p2/z4: Begriff der Reihenhäuser; Eingabe.
+* @nicht-modelliert 10000366/p2/z5: Begriff des Wohnheims; Eingabe.
+* @nicht-modelliert 10000366/p2/z6: Begriff ‚gefördert‘; Tatsache.
+* @nicht-modelliert 10000366/p2/z7: Begriff der normalen Ausstattung; die Prüfung des § 6 Abs 3 ist Eingabe.
+* @nicht-modelliert 10000366/p2/z8: Berechnung der Nutzfläche aus dem Plan; die Nutzfläche ist Eingabe.
+* @nicht-modelliert 10000366/p2/z9: Gesamtbaukosten; Grenzen stehen in der Verordnung.
+* @nicht-modelliert 10000366/p2/z10: Baukosten einer Wohnung; von den modellierten Voraussetzungen nicht berechnet.
+* @nicht-modelliert 10000366/p2/z11: Ermittlung des Einkommens nach dem EStG; das Einkommen je Person ist Eingabe.
+* @nicht-modelliert 10000366/p2/z14: Begriff der nahestehenden Person; daran hängen nur nicht modellierte Bestimmungen.
+* @nicht-modelliert 10000366/p2/z15: Begriff des Förderungsdarlehens.
+* @nicht-modelliert 10000366/p2/z16: Begriff des Hypothekardarlehens.
+* @nicht-modelliert 10000366/p2/s1: Novellenvermerk.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

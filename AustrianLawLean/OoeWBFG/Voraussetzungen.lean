@@ -77,6 +77,14 @@ Ansuchen antworten die Funktionen `none`.
 * § 6 Abs 4 (Eigenmittel ‚kann‘ verlangt werden), Abs 5, 7 und 8 (Grundsätze ohne Rechtsfolge).
 * Die Übergangsbestimmungen der Novellen (in der konsolidierten Fassung nicht enthalten, nicht gelesen).
 
+* @nicht-modelliert 10000366/p6/abs1: Kein Rechtsanspruch vor Annahme der Zusicherung; keine Fördervoraussetzung.
+* @nicht-modelliert 10000366/p6/abs4: Ermessen (‚kann‘): Eigenmittel dürfen verlangt werden.
+* @nicht-modelliert 10000366/p6/abs5: Grundsatz für die Vergabe von Leistungen ohne genannte Rechtsfolge.
+* @nicht-modelliert 10000366/p6/abs7: Gebot zur besonderen Berücksichtigung ohne genannte Rechtsfolge.
+* @nicht-modelliert 10000366/p6/abs8: Gestaltungsspielraum für Art und Ausmaß der Förderung.
+* @nicht-modelliert 10000366/p11/abs2: Höhe des Beitrags: Ermessen; die Beträge stehen nicht im Gesetz.
+* @nicht-modelliert 10000366/p16/abs2: Art, Höhe und Laufzeit der Zuschüsse: Ermessen; die Werte stehen nicht im Gesetz.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
