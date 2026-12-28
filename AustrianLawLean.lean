@@ -2170,6 +2170,7 @@ import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.FahrschuleUndUeben
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
+import AustrianLawLean.Fragen.FamilieJugendLand
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.FamilienbeihilfeAntrag
 import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
@@ -3662,6 +3663,7 @@ import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 import AustrianLawLean.KBO.Querschnitt
 import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
+import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Abschleppen
 import AustrianLawLean.KFG.AlteFahrzeuge
@@ -5118,6 +5120,7 @@ import AustrianLawLean.StGG.Religionsgemeinschaften
 import AustrianLawLean.StGG.Schranken
 import AustrianLawLean.StGG.Unterricht
 import AustrianLawLean.StGG.Volksstaemme
+import AustrianLawLean.StGschEG.Hilfe
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
@@ -5128,6 +5131,7 @@ import AustrianLawLean.StKAG.Dienste
 import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
+import AustrianLawLean.StKBFG.Betreuung
 import AustrianLawLean.StKJHG.Adoption
 import AustrianLawLean.StKJHG.Anwaltschaft
 import AustrianLawLean.StKJHG.Auskunft

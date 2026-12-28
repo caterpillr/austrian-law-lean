@@ -1989,6 +1989,7 @@ FRAGEN_GRUPPE = {
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "FamilienbeihilfeVerlaengerung": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeVerlaengerung.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
+    "FamilieJugendLand": 1,  # AustrianLawLean/Fragen/FamilieJugendLand.lean (K-FFG, StKBFG 2019, StGschEG)
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "FMedGVerfahren": 1,  # AustrianLawLean/Fragen/FMedGVerfahren.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
