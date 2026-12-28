@@ -6,6 +6,7 @@ import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Tuning
+import AustrianLawLean.StVO.Unfall
 import AustrianLawLean.KFG.Typenschein
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
@@ -512,6 +513,12 @@ theorem unfall_geborgtes_auto :
 theorem umbau_auto :
     KFG.Tuning.mussAnzeigen true .besitzerBeimUmbau = .ja ∧ KFG.Tuning.mussAnzeigen true .spaetererKaeufer = .nein ∧
     KFG.Tuning.anzeigepflichtig .ja false = .ja ∧ KFG.Tuning.anzeigepflichtig .ja true = .nein := by decide
+
+/-- Blechschaden mit fremdem Schaden: ohne unnötigen Aufschub die Polizei verständigen, außer alle haben einander Namen und Anschrift persönlich nachgewiesen; ein Zettel am Auto genügt nicht (StVO § 4 Abs 5). -/
+theorem unfall_blechschaden :
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .keiner, amtlicheAufnahme := false }).polizeiOhneAufschub = .ja ∧
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .zettelAmFahrzeug, amtlicheAufnahme := false }).polizeiOhneAufschub = .ja ∧
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .gegenseitig, amtlicheAufnahme := false }).polizeiOhneAufschub = .nein := by decide
 
 /-- Verkauf eines Autos, dessen wesentliche technische Merkmale verändert wurden: Der Typenschein ist vorher bei der Behörde abzuliefern, sonst bekommt ihn der Käufer (KFG § 30 Abs 1a). -/
 theorem verkauf_umgebautes_auto :

@@ -3,7 +3,7 @@ import AustrianLawLean.KFG.Strafen
 /-!
 # Die übrigen Absätze des § 134 KFG: Mindeststrafen, Sofortkassa, Tatort, Sicherheit, Fahrtunterbrechung, Verfall
 
-Fassung: RIS, geltende Fassung am 6. Dezember 2026. KFG 1967 § 134 (`NOR40279612`, ab 1. Oktober 2026),
+Fassung: RIS, geltende Fassung am 28. Dezember 2026. KFG 1967 § 134 (`NOR40279612`, ab 1. Oktober 2026),
 § 135 Abs 51 (`NOR40279606`). Zum Vergleich die Fassung bis 30. September 2026 (`NOR40269383`, Stand
 1. März 2026). Die Abfrage mit Datum 1. Juli 2027 liefert dieselbe Dokumentnummer wie heute.
 `KFG/Strafen` modelliert die Absätze 1 (Höchststrafe, Rückfall), 2, 3c, 3d, 4 (Höhe, Vertreter) und 5;
@@ -99,7 +99,8 @@ Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs4" --gericht Vwgh --text` (2 Tre
 * **Mindeststrafen bei Fahrzeitverstößen (`mindeststrafe_beispiele`, `mindeststrafe_monoton`):** 200, 300
   und 400 Euro bei schweren, sehr schweren und schwersten Verstößen; die Mindeststrafe liegt nie über der
   Höchststrafe von 10 000 Euro; je schwerer, desto nie niedriger. Bei geringfügigen und bei nicht
-  eingestuften Verstößen gibt es keine Mindeststrafe aus Abs 1b.
+  eingestuften Verstößen gibt es keine Mindeststrafe aus Abs 1b, dort gelten die 7 Euro des § 13 VStG.
+  Bei starken Milderungsgründen genügt die Hälfte (§ 20 VStG).
 * **Sofortkassa über der Grenze des VStG (`sofortkassa_ueber_vstg_grenze`):** Bis 210 Euro (Abs 3, § 4
   Abs 7a und § 101 Abs 1 lit a) und genau 300 Euro bei den Fehlzündungen; die allgemeine Grenze des § 50
   VStG ist 90 Euro.
@@ -122,7 +123,9 @@ Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs4" --gericht Vwgh --text` (2 Tre
 **Annahmen:** (1) Beträge in ganzen Euro. (2) Die 72 Stunden zählt das Modell als volle Stunden seit der
 Anordnung, die Beschlagnahme ist ab der 73. Stunde möglich. (3) Zwei Stunden ab Aushändigung werden als
 120 Minuten gezählt (`nicht früher als zwei Stunden` heißt: höchstens 120 Minuten davor). (4) Die
-Einstufung nach Anhang III der Richtlinie wird als Parameter übernommen.
+Einstufung nach Anhang III der Richtlinie wird als Parameter übernommen. (5) Nach Abs 1a muss der Lenker die Strafe im Ausland
+selbst nachweisen. Ob das genügt, wenn das EU-Recht eine zweite Strafe für dieselbe Tat verbietet (Art 50 der Grundrechtecharta,
+Art 54 des Schengener Durchführungsübereinkommens), prüft das Modell nicht.
 
 ## Nicht modelliert
 
@@ -191,19 +194,22 @@ def Schwere.rang : Schwere → Nat
   | .sehrSchwer => 3
   | .schwerst => 4
 
-/-- § 134 Abs 1 Satz 1 und Abs 1b KFG: Liegt die Geldstrafe im Rahmen? Mindestens die Mindeststrafe der
-    Schwere, höchstens 10 000 Euro. -/
-def strafeImRahmen (s : Schwere) (euro : Nat) : Bool :=
-  decide (mindeststrafeEuro s ≤ euro) && geldstrafeImRahmen euro
+/-- § 134 Abs 1 Satz 1 und Abs 1b KFG mit §§ 13 und 20 VStG: Liegt die Geldstrafe im Rahmen? Mindestens die Mindeststrafe der
+    Schwere, höchstens 10 000 Euro. `starkMildernd`: Die Milderungsgründe überwiegen beträchtlich, oder der Beschuldigte ist
+    Jugendlicher; dann genügt die Hälfte (§ 20 VStG). Unter 7 Euro geht es nie (§ 13 VStG, außer bei Organstrafverfügungen). -/
+def strafeImRahmen (s : Schwere) (starkMildernd : Bool) (euro : Nat) : Bool :=
+  decide (max 7 (if starkMildernd then mindeststrafeEuro s / 2 else mindeststrafeEuro s) ≤ euro) && geldstrafeImRahmen euro
 
 /-- Beispiele: alle Ausgänge der Funktion; 199 Euro sind bei einem schweren Verstoß zu wenig, 200 genug;
-    10 001 Euro sind zu viel. -/
+    bei starken Milderungsgründen genügen 100. 10 001 Euro sind zu viel, 6 Euro immer zu wenig. -/
 theorem mindeststrafe_beispiele :
-    strafeImRahmen .schwer 200 = true ∧ strafeImRahmen .schwer 199 = false ∧
-    strafeImRahmen .sehrSchwer 300 = true ∧ strafeImRahmen .sehrSchwer 299 = false ∧
-    strafeImRahmen .schwerst 400 = true ∧ strafeImRahmen .schwerst 399 = false ∧
-    strafeImRahmen .geringfuegig 0 = true ∧ strafeImRahmen .nichtEingestuft 1 = true ∧
-    strafeImRahmen .schwerst 10001 = false := by
+    strafeImRahmen .schwer false 200 = true ∧ strafeImRahmen .schwer false 199 = false ∧
+    strafeImRahmen .schwer true 100 = true ∧ strafeImRahmen .schwer true 99 = false ∧
+    strafeImRahmen .sehrSchwer false 300 = true ∧ strafeImRahmen .sehrSchwer false 299 = false ∧
+    strafeImRahmen .schwerst false 400 = true ∧ strafeImRahmen .schwerst false 399 = false ∧
+    strafeImRahmen .geringfuegig false 7 = true ∧ strafeImRahmen .geringfuegig false 6 = false ∧
+    strafeImRahmen .nichtEingestuft true 7 = true ∧ strafeImRahmen .nichtEingestuft true 6 = false ∧
+    strafeImRahmen .schwerst false 10000 = true ∧ strafeImRahmen .schwerst false 10001 = false := by
   decide
 
 /-- Befund: Je schwerer der Verstoß, desto nie niedriger die Mindeststrafe. -/
@@ -217,26 +223,45 @@ theorem mindeststrafe_unter_hoechststrafe (s : Schwere) : mindeststrafeEuro s �
 
 /-! ## Taten von Lkw- und Buslenkern im Ausland (Abs 1a) -/
 
-/-- § 134 Abs 1a KFG: Wird ein Verstoß gegen die Regeln für Fahrpersonal (Lenkzeiten, Kontrollgerät) in Österreich
-    bestraft, obwohl er im Ausland begangen wurde? `imGeltungsbereich`: auf einer Strecke, für die diese Regeln
-    gelten. Nicht, wenn der Verstoß in Österreich nicht mehr andauert und der Lenker nachweist, dass er
-    dafür schon im Ausland bestraft wurde.
-    * @key 10011384/p134/abs1a/satz1
+/-- Die Regeln, bei denen auch eine Tat im Ausland zählt. Andere Regeln der Verordnung 561/2006 und des AETR, etwa die Pflichten
+    des Unternehmens, nennt Abs 1a nicht. -/
+inductive Fahrpersonalregel where
+  /-- Z 1: Lenkzeiten, Pausen und Ruhezeiten nach Art 5 bis 9 und Art 10 Abs 4 der VO (EG) 561/2006. -/
+  | lenkzeitenEu
+  /-- Z 2: Fahrtschreiber nach der VO (EU) 165/2014. -/
+  | fahrtschreiberEu
+  /-- Z 3: Art 5 bis 8 des AETR, des Übereinkommens mit Staaten außerhalb der EU. -/
+  | aetr
+  /-- Z 4: Lenkzeiten nach dem Abkommen der EU mit dem Vereinigten Königreich. -/
+  | abkommenVereinigtesKoenigreich
+  /-- Keine davon. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Nennt Abs 1a diese Regel?
     * @key 10011384/p134/abs1a/z1
     * @key 10011384/p134/abs1a/z2
     * @key 10011384/p134/abs1a/z3
-    * @key 10011384/p134/abs1a/z4
+    * @key 10011384/p134/abs1a/z4 -/
+def Fahrpersonalregel.genannt : Fahrpersonalregel → Bool
+  | .andere => false
+  | _ => true
+
+/-- § 134 Abs 1a KFG: Wird ein Verstoß gegen diese Regel in Österreich bestraft, obwohl er im Ausland begangen
+    wurde? `imGeltungsbereich`: auf einer Strecke, für die diese Regeln gelten. Nicht, wenn der Verstoß in
+    Österreich nicht mehr andauert und der Lenker nachweist, dass er dafür schon im Ausland bestraft wurde.
+    * @key 10011384/p134/abs1a/satz1
     * @key 10011384/p134/abs1a/s1/satz1
     * @key 10011384/p134/abs1a/s1/satz3 -/
-def auslandstatBestraft (fahrpersonalregel imGeltungsbereich dauertAn auslandsstrafeNachgewiesen : Bool) : Bool :=
-  fahrpersonalregel && imGeltungsbereich && (dauertAn || !auslandsstrafeNachgewiesen)
+def auslandstatBestraft (regel : Fahrpersonalregel) (imGeltungsbereich dauertAn auslandsstrafeNachgewiesen : Bool) : Bool :=
+  regel.genannt && imGeltungsbereich && (dauertAn || !auslandsstrafeNachgewiesen)
 
 /-- Beispiele: Zu lange Lenkzeit im Ausland wird auch in Österreich bestraft, außer sie ist vorbei und im
     Ausland schon bestraft. Für andere Verstöße gilt Abs 1a nicht. -/
 theorem lenkzeit_im_ausland :
-    auslandstatBestraft true true false false = true ∧ auslandstatBestraft true true false true = false ∧
-    auslandstatBestraft true true true true = true ∧ auslandstatBestraft true false true false = false ∧
-    auslandstatBestraft false true true false = false := by
+    [Fahrpersonalregel.lenkzeitenEu, .fahrtschreiberEu, .aetr, .abkommenVereinigtesKoenigreich].all (fun r => auslandstatBestraft r true false false) = true ∧
+    auslandstatBestraft .lenkzeitenEu true false true = false ∧ auslandstatBestraft .lenkzeitenEu true true true = true ∧
+    auslandstatBestraft .lenkzeitenEu false true false = false ∧ auslandstatBestraft .andere true true false = false := by
   decide
 
 /-! ## Sofortkassa (Abs 3) -/

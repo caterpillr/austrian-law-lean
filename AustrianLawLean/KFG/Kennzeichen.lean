@@ -552,7 +552,8 @@ inductive Verlaengerung where
     BGBl. I Nr. 72/2015 zugewiesenes Wunschkennzeichen, das nach neuem Recht anstößig ist, wird nicht
     verlängert.
     * @key 10011384/p48a/abs8a/satz3
-    * @key 10011384/p132/abs30 -/
+    * @key 10011384/p132/abs30/satz2
+    * @key 10011384/p132/abs30/satz3 -/
 def verlaengerungEntscheidung (erste : Datum) (n : Nat) (antrag : Tag) (vorNovelle72 : Bool)
     (a : Anstoss) : Verlaengerung :=
   if !verlaengerungsantragZeitgerecht erste n antrag then .nichtZeitgerecht

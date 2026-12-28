@@ -3,7 +3,7 @@ import AustrianLawLean.VStG.Strafverfahren
 /-!
 # Strafen des KFG (§ 134 Abs 1 bis 5 KFG)
 
-Fassung: RIS, geltende Fassung am 6. Dezember 2026. KFG 1967 § 134 (`NOR40279612`). Zu § 50 VStG
+Fassung: RIS, geltende Fassung am 28. Dezember 2026. KFG 1967 § 134 (`NOR40279612`). Zu § 50 VStG
 siehe `VStG/Strafverfahren`. Die übrigen Absätze des § 134 stehen in `KFG/Strafrahmen`.
 
 Zitate:
@@ -68,7 +68,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs1" --gericht Vwgh --text` (151 Treffer, die zehn
-neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rechtssätzen (Wortlaut):
+neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer), am 28. Dezember 2026 auch `"KFG 1967 §134 Abs2"` (8 Treffer, drei Entscheidungen gelesen). Aus den Rechtssätzen (Wortlaut):
 * VwGH Ra 2025/02/0124 (3. November 2025, `ECLI:AT:VWGH:2025:RA2025020124.L05`): Die Wertigkeit des geschützten Rechtsgutes »findet ihren Ausdruck auch in der Höhe des gesetzlichen Strafrahmens, der für
   entsprechende Zuwiderhandlungen gemäß § 134 Abs. 1 Z 1 KFG 1967 immerhin Geldstrafen bis zu € 10.000« (im Original `10.000,--`)
   »vorsieht«. Das bestätigt den Wortlaut (Strafrahmen) und gibt ihm nichts hinzu.
@@ -77,7 +77,14 @@ neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rec
   objektiver Hinsicht« (siehe `KFG/Lenkerauskunft`).
 * VwGH Ra 2016/02/0016 (22. Februar 2016, `ECLI:AT:VWGH:2016:RA2016020016.L01`): Der Lenker gilt »nicht ohne
   weiteres als Vertreter des Zulassungsbesitzers«, sondern »nur dann, wenn ein Verdacht einer Übertretung
-  durch den Zulassungsbesitzer besteht«. Sonst kann sich nur der Lenker gegen die Sicherheit beschweren.
+  durch den Zulassungsbesitzer besteht«. Sonst kann sich der Zulassungsbesitzer gegen die
+  Sicherheit nicht beschweren, wenn ihn die Maßnahme auch nicht anders betrifft.
+* VwGH 98/03/0356 (21. April 1999, `ECLI:AT:VWGH:1999:1998030356.X05`), zu Abs 2 Z 1: Die Ausnahme »setzt voraus, dass durch die Tat, also durch die
+  (straffrei bleibende) Verwaltungsübertretung, ein Sachschaden entstanden ist«. Bei Fehlern mit dem Schaublatt ist das nicht so.
+* VwGH 90/02/0051 (19. Dezember 1990, `ECLI:AT:VWGH:1990:1990020051.X03`), zu Abs 2 Z 1: Wer durch die Übertretung keinen Unfall verursacht hat, kann
+  sich nicht darauf berufen, dann erst recht straffrei zu sein.
+* VwGH 98/10/0040 (11. Mai 1998, `ECLI:AT:VWGH:1998:1998100040.X01`), zu Abs 2 Z 2: Es genügt, wenn das Verhalten ein wesentlicher Teil einer gerichtlich strafbaren
+  Handlung sein könnte. Die Tatbestände müssen nicht gleich sein.
 * Zu Abs 3c, 3d und 5 wurde keine Rechtsprechung des VwGH gefunden (Abs 5: Abfrage ohne Treffer; zu
   Abs 3c und 3d nur die Treffer zu `§134 Abs1`).
 
@@ -89,8 +96,8 @@ neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rec
   Vorstrafen auch beides nebeneinander, aber nur, wenn es einer Freiheitsstrafe bedarf (der Satz
   zeigt: mehr Vorstrafen machen die schärfste zulässige Strafe nie milder; ohne Bedarf bleibt es bei der
   Geldstrafe).
-* **Sachschaden und Meldung: keine Verwaltungsübertretung (`unfall_beispiele`):** Bei einem Unfall nur
-  mit Sachschaden gilt die Tat nicht als Verwaltungsübertretung, wenn die Polizei verständigt oder die
+* **Sachschaden und Meldung: keine Verwaltungsübertretung (`unfall_beispiele`):** Ist durch die Tat
+  selbst nur Sachschaden entstanden, gilt sie nicht als Verwaltungsübertretung, wenn die Polizei verständigt oder die
   Identität nachgewiesen wurde. Bei Personenschaden hilft die Meldung nicht. Ist die Tat gerichtlich
   strafbar (Z 2), gilt sie ebenfalls nicht als Verwaltungsübertretung. Ohne Meldung bleibt sie eine.
 * **Das Organmandat für das Telefonieren (100 Euro) liegt über der allgemeinen Grenze des VStG
@@ -115,6 +122,12 @@ berechnet.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011384/p134/abs1/z1: Verstoß gegen das KFG selbst; die Strafe ist bei allen Ziffern gleich.
+* @nicht-modelliert 10011384/p134/abs1/z2: Verstoß gegen Verordnungen und Bescheide dazu.
+* @nicht-modelliert 10011384/p134/abs1/z3: Lenkzeiten, Pausen und Ruhezeiten nach der VO (EG) 561/2006.
+* @nicht-modelliert 10011384/p134/abs1/z4: Fahrtschreiber nach der VO (EU) 165/2014.
+* @nicht-modelliert 10011384/p134/abs1/z5: Lenkzeiten nach dem AETR.
+* @nicht-modelliert 10011384/p134/abs1/z6: Lenkzeiten nach dem Abkommen mit dem Vereinigten Königreich.
 * @nicht-modelliert 10011384/p134/abs1/s1/satz2: Taten auf dem Weg von einer Grenzstelle im Ausland zur Grenze.
 * @nicht-modelliert 10011384/p134/abs1/s1/satz6: Auch der Versuch ist strafbar.
 * @nicht-modelliert 10011384/p134/abs3c/satz3: Handy am Steuer in der Probezeit: Die Führerscheinbehörde wird verständigt.
@@ -142,14 +155,8 @@ def hoechststrafeEuro : Nat := 10000
     * @key 10011384/p134/abs1/s1/satz1 -/
 def ersatzfreiheitsstrafeWochen : Nat := 6
 
-/-- § 134 Abs 1 KFG: Ist die Geldstrafe im Rahmen?
+/-- § 134 Abs 1 KFG: Liegt die Geldstrafe unter der Höchststrafe? Mindestens 7 Euro sind es nach § 13 VStG, siehe `KFG.Strafrahmen.strafeImRahmen`.
     * @key 10011384/p134/abs1/satz1
-    * @key 10011384/p134/abs1/z1
-    * @key 10011384/p134/abs1/z2
-    * @key 10011384/p134/abs1/z3
-    * @key 10011384/p134/abs1/z4
-    * @key 10011384/p134/abs1/z5
-    * @key 10011384/p134/abs1/z6
     * @key 10011384/p134/abs1/s1/satz1 -/
 def geldstrafeImRahmen (euro : Nat) : Bool := decide (euro ≤ hoechststrafeEuro)
 
@@ -199,17 +206,17 @@ theorem schaerfste_nie_milder (n m : Nat) (b : Bool) (h : n ≤ m) :
 
 /-! ## Unfall mit Sachschaden (Abs 2) -/
 
-/-- § 134 Abs 2 KFG: Gilt die Zuwiderhandlung nicht als Verwaltungsübertretung? Bei einem Unfall nur
-    mit Sachschaden, wenn die Polizeiinspektion ohne Aufschub verständigt wurde oder die Beteiligten
+/-- § 134 Abs 2 KFG: Gilt die Zuwiderhandlung nicht als Verwaltungsübertretung? Wenn durch die Tat bei einem
+    Unfall nur Sachschaden entstanden ist (`nurSachschadenDurchTat`; die Übertretung muss den Schaden verursacht haben) und die Polizeiinspektion ohne Aufschub verständigt wurde oder die Beteiligten
     ihre Identität nachgewiesen haben (Z 1), oder wenn die Tat gerichtlich strafbar ist (Z 2).
     * @key 10011384/p134/abs2/satz1
     * @key 10011384/p134/abs2/z1/satz1
     * @key 10011384/p134/abs2/z1/lita
     * @key 10011384/p134/abs2/z1/litb
     * @key 10011384/p134/abs2/z2 -/
-def keineVerwaltungsuebertretung (nurSachschaden polizeiVerstaendigt identitaetNachgewiesen
+def keineVerwaltungsuebertretung (nurSachschadenDurchTat polizeiVerstaendigt identitaetNachgewiesen
     gerichtlichStrafbar : Bool) : Bool :=
-  (nurSachschaden && (polizeiVerstaendigt || identitaetNachgewiesen)) || gerichtlichStrafbar
+  (nurSachschadenDurchTat && (polizeiVerstaendigt || identitaetNachgewiesen)) || gerichtlichStrafbar
 
 /-- Beispiele: Sachschaden mit Meldung: keine Verwaltungsübertretung; ohne Meldung: doch; bei
     Personenschaden: doch (auch mit Meldung), außer gerichtlich strafbar. -/
@@ -306,7 +313,7 @@ theorem organmandat_ueber_vstg_grenze :
     `sicherheit_novelle`). Dort stehen auch die übrigen Absätze des § 134. -/
 def sicherheitHoechstEuro : Nat := 6500
 
-/-- § 134 Abs 4 Satz 1 KFG: Darf diese Sicherheit festgesetzt werden?
+/-- § 134 Abs 4 Satz 1 KFG: Ist dieser Betrag als Sicherheit erlaubt? Geprüft wird nur die Höhe. Ob überhaupt eine Sicherheit verlangt werden darf, richtet sich nach § 37a VStG, siehe `VStG.Sicherheit37`: Der Täter muss auf frischer Tat betreten werden, und die Verfolgung muss sonst erheblich erschwert sein oder ein Grund für eine Festnahme vorliegen.
     * @key 10011384/p134/abs4/satz1 -/
 def sicherheitZulaessig (euro : Nat) : Bool := decide (euro ≤ sicherheitHoechstEuro)
 

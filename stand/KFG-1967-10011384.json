@@ -67,6 +67,7 @@
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/KFG/AlteFahrzeuge.lean",
+        "AustrianLawLean/KFG/AuslaendischesKennzeichen.lean",
         "AustrianLawLean/KFG/Begutachtung.lean",
         "AustrianLawLean/KFG/Kennzeichen.lean"
       ],

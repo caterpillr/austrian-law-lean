@@ -58,6 +58,7 @@ import AustrianLawLean.KFG.Kennzeichentafeln
 import AustrianLawLean.KFG.Pickerlpruefung
 import AustrianLawLean.KFG.TachoUndKilometerstand
 import AustrianLawLean.KFG.Kraftstoffe
+import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Zulassungsstelle
@@ -212,6 +213,8 @@ inductive Zeile
   | pickerlMangel
   | fahrtschreiberPruefen
   | kraftstoffprobe
+  | wunschkennzeichenZahlen
+  | wunschkennzeichenVerlaengern
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
@@ -392,6 +395,8 @@ def dauer : Zeile → Dauer
   | .pickerlMangel => .monate 2
   | .fahrtschreiberPruefen => .jahre 2
   | .kraftstoffprobe => .monate 3
+  | .wunschkennzeichenZahlen => .wochen 4
+  | .wunschkennzeichenVerlaengern => .jahre 15
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
@@ -542,6 +547,8 @@ inductive Beginn
   | erteilungBewilligung
   | letztePruefung
   | verstaendigungProbe
+  | bekanntgabeReservierung
+  | ersteZuweisungWunschkennzeichen
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
@@ -640,6 +647,8 @@ def beginn : Zeile → Beginn
   | .uebungsfahrten => .erteilungBewilligung
   | .fahrtschreiberPruefen => .letztePruefung
   | .kraftstoffprobe => .verstaendigungProbe
+  | .wunschkennzeichenZahlen => .bekanntgabeReservierung
+  | .wunschkennzeichenVerlaengern => .ersteZuweisungWunschkennzeichen
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
   | .waehlerverzeichnisBeschwerde => .zustellung
@@ -712,7 +721,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .buagUeberbrueckung | .pruefungsabsage => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -764,6 +773,14 @@ theorem wirkt_fahrtschreiberPruefen (a : Datum) :
 /-- Kraftstoffprobe: Entspricht sie nicht, ist die Vergleichsmenge in der Dauer der Tabelle ab der Verständigung erhältlich (§ 11 Abs 9 KFG). -/
 theorem wirkt_kraftstoffprobe (a : Datum) :
     KFG.Kraftstoffe.vergleichsmengeBis false a = some ((dauer .kraftstoffprobe).ab a) := rfl
+
+/-- Wunschkennzeichen: Reserviert am 1. Dezember 2026 zahlt man bis 29. Dezember (§ 48a Abs 3 KFG). Zugewiesen am 15. Jänner 2012 beantragt man die Verlängerung bis 15. Jänner 2027 (Abs 8a). -/
+theorem wirkt_wunschkennzeichen :
+    KFG.Kennzeichen.zahlungsfristEnde ⟨2026, 12, 1⟩ = ((dauer .wunschkennzeichenZahlen).ab ⟨2026, 12, 1⟩).toTag ∧
+    KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0 = ((dauer .wunschkennzeichenVerlaengern).ab ⟨2012, 1, 15⟩).toTag ∧
+    KFG.Kennzeichen.verlaengerungsantragZeitgerecht ⟨2012, 1, 15⟩ 0 (KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0) = true ∧
+    KFG.Kennzeichen.verlaengerungsantragZeitgerecht ⟨2012, 1, 15⟩ 0 (KFG.Kennzeichen.rechtEnde ⟨2012, 1, 15⟩ 0 + 1) = false := by
+  decide +kernel
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
     Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;

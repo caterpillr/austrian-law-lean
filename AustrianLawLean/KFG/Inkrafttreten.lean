@@ -98,9 +98,9 @@ inductive Gesetz where
   | kfg1967
   deriving DecidableEq, Repr
 
-/-- § 135 Abs 1 und Abs 3 Satz 1: Welches Gesetz galt an diesem Tag? Für Tage vor dem KFG 1955 ist das nicht geprüft.
+/-- § 135 Abs 1 und Abs 3 Satz 1: Welches Gesetz galt an diesem Tag? Das KFG 1955 wurde im Jahr 1955 kundgemacht (BGBl. Nr. 223/1955). Ab welchem Tag es galt, ist nicht nachgelesen: Das Modell nimmt es ab 1956 an, davor antwortet es nicht.
     * @key 10011384/p135/abs3/satz1 -/
-def geltendesGesetz (tag : Datum) : Gesetz := if kfgBeginn.le tag then .kfg1967 else .kfg1955
+def geltendesGesetz (tag : Datum) : Option Gesetz := if kfgBeginn.le tag then some .kfg1967 else if tag.lt ⟨1956, 1, 1⟩ then none else some .kfg1955
 
 /-- Änderungen durch die Novellen, die 2026 und 2027 wirksam werden. -/
 inductive Neuerung where
@@ -150,8 +150,8 @@ def giltSchon (n : Neuerung) (tag : Datum) : Bool := (beginn n).le tag
 
 /-! ### Sätze -/
 
-/-- **Beginn:** Am 31. Dezember 1967 galt noch das KFG 1955, seit 1. Jänner 1968 gilt das KFG 1967. -/
-theorem kfg_seit_1968 : geltendesGesetz ⟨1967, 12, 31⟩ = .kfg1955 ∧ geltendesGesetz ⟨1968, 1, 1⟩ = .kfg1967 ∧ geltendesGesetz ⟨2026, 12, 28⟩ = .kfg1967 := by decide
+/-- **Beginn:** Am 31. Dezember 1967 galt noch das KFG 1955, seit 1. Jänner 1968 gilt das KFG 1967. Für die Zeit vor 1956 antwortet das Modell nicht. -/
+theorem kfg_seit_1968 : geltendesGesetz ⟨1967, 12, 31⟩ = some .kfg1955 ∧ geltendesGesetz ⟨1968, 1, 1⟩ = some .kfg1967 ∧ geltendesGesetz ⟨2026, 12, 28⟩ = some .kfg1967 ∧ geltendesGesetz ⟨1956, 1, 1⟩ = some .kfg1955 ∧ geltendesGesetz ⟨1955, 12, 31⟩ = none := by decide
 
 /-- **Neu in den Jahren 2026 und 2027:** Am 28. Dezember 2026 gelten alle Neuerungen außer den neuen Abständen für das Pickerl. Diese gelten ab 19. Mai 2027. -/
 theorem novellen_2026 :

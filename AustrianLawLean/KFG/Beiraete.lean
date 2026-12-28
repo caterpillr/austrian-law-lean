@@ -93,9 +93,9 @@ def mussWiderrufen : Vorfall → Bool
     * @key 10011384/p131a/abs5/satz1 -/
 def anteilBundCent (einnahmenCent : Nat) : Nat := einnahmenCent * 40 / 100
 
-/-- § 131a Abs 5 Satz 1: Anteil eines Landes in Cent. Die Länder teilen sich 60 % nach der Zahl der Wunschkennzeichen (`imLand` von `gesamt`).
+/-- § 131a Abs 5 Satz 1: Anteil eines Landes in Cent. Die Länder teilen sich 60 % nach der Zahl der Wunschkennzeichen (`imLand` von `gesamt`). Ohne Kennzeichen oder mit mehr im Land als insgesamt gibt es kein Ergebnis.
     * @key 10011384/p131a/abs5/satz1 -/
-def anteilLandCent (einnahmenCent imLand gesamt : Nat) : Nat := einnahmenCent * 60 * imLand / (100 * gesamt)
+def anteilLandCent (einnahmenCent imLand gesamt : Nat) : Option Nat := if gesamt == 0 || decide (gesamt < imLand) then none else some (einnahmenCent * 60 * imLand / (100 * gesamt))
 
 /-- Wofür das Geld ausgegeben wird. -/
 inductive Zweck where
@@ -158,7 +158,7 @@ def antrag : Anliegen → Stelle × Bool
 /-! ### Sätze -/
 
 /-- **Aufteilung:** Von 1.000 Euro bekommt der Bund 400 und bekommen die Länder zusammen 600. Ein Land mit einem Viertel der Wunschkennzeichen erhält 150 Euro. -/
-theorem fonds_aufteilung : anteilBundCent 100000 = 40000 ∧ anteilLandCent 100000 1 1 = 60000 ∧ anteilLandCent 100000 25 100 = 15000 ∧ anteilLandCent 100000 0 100 = 0 := by decide
+theorem fonds_aufteilung : anteilBundCent 100000 = 40000 ∧ anteilLandCent 100000 1 1 = some 60000 ∧ anteilLandCent 100000 25 100 = some 15000 ∧ anteilLandCent 100000 0 100 = some 0 ∧ anteilLandCent 100000 0 0 = none ∧ anteilLandCent 100000 2 1 = none := by decide
 
 /-- **Verwendung:** Die Länder dürfen das Geld nur für Projekte, Forschung und Planung zur Verkehrssicherheit ausgeben, nicht für Verwaltung. Bericht bis 30. Juni. -/
 theorem fonds_verwendung :
