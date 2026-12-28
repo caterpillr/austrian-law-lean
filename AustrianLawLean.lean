@@ -2540,6 +2540,7 @@ import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.PsychologenAnerkennung
 import AustrianLawLean.Fragen.Psychologenberuf
+import AustrianLawLean.Fragen.PsychotherapieAnerkennung
 import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
@@ -4636,13 +4637,17 @@ import AustrianLawLean.PsychG.Berufsliste
 import AustrianLawLean.PsychG.Berufspflichten
 import AustrianLawLean.PsychG.Dienstleistung
 import AustrianLawLean.PsychG.Strafen
+import AustrianLawLean.PsychThG.Anerkennung
 import AustrianLawLean.PsychThG.Ausbildung
 import AustrianLawLean.PsychThG.AusbildungUebergang
 import AustrianLawLean.PsychThG.Berechtigung
+import AustrianLawLean.PsychThG.Berufssitz
+import AustrianLawLean.PsychThG.Dienstleistung
 import AustrianLawLean.PsychThG.Eintragung
 import AustrianLawLean.PsychThG.Einwilligung
 import AustrianLawLean.PsychThG.Entbindung
 import AustrianLawLean.PsychThG.Pflichten
+import AustrianLawLean.PsychThG.Strafen
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.RAO.Aktenaufbewahrung
