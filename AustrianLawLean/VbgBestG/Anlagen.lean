@@ -71,7 +71,7 @@ Bestimmungen keine Rechtssätze außer VwGH 4. 2. 2009, 2006/15/0220, zur Gebüh
 
 ## Nicht modelliert
 
-* § 4 Abs 1, 2, 4 und 6 (Verordnung, Inanspruchnahme, Entschädigungshöhe), § 28 Abs 1, 4 bis 7, § 29 Abs 1, 2, 5 und 6 (Lage,
+* § 4 Abs 1, 2, 4 und 6 (Verordnung, Inanspruchnahme, Entschädigungshöhe), § 28 Abs 1, 3 bis 7 (Abs 3: Pflicht zur Feuerbestattungsanlage), § 29 Abs 1, 2, 5 und 6 (Lage,
   Beschlüsse, Augenschein), § 31 (Inhalt der Friedhofsordnung), § 33 (Bücher), § 34 Abs 3, § 37 Abs 2 bis 5 und 7
   (Entschädigung nach dem Eisenbahn-Enteignungsentschädigungsgesetz), § 37a, § 55, § 58, § 59 Abs 2 und 4, § 60, § 61 (Verweis
   auf § 59: dieselbe Funktion), § 62, § 66 Abs 4 bis 6.
