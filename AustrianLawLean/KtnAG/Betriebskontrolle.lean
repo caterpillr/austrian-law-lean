@@ -114,8 +114,8 @@ def abs3Erfuellt (a : Ausstattung) : Bool :=
   a.tuerenAnAllenOeffnungen && a.fehlschliesssicherungen && a.massiveSchaechte && a.unzerbrechlich && a.fernueberwachung
 
 /-- § 11a Abs 3 K-AG, § 7 HBV 2009: der Abstand der Betriebskontrollen. -/
-def abstand (tag : Datum) (art : Art) (a : Ausstattung) : Option Abstand :=
-  if tag.lt fassungAb then none
+def abstand (stichtag : Datum) (art : Art) (a : Ausstattung) : Option Abstand :=
+  if stichtag.lt fassungAb then none
   else some (match art with
     | .aufzug | .hebeeinrichtungFuerPersonen =>
       if abs3Erfuellt a then .viermalJaehrlich else if abs2Erfuellt a then .woechentlich else .jedenBetriebstag
@@ -137,8 +137,8 @@ structure Empfaenger where
 
 /-- § 11a Abs 4 und 5: wem Wärter oder Betreuungsunternehmen unverzüglich melden. `unfallOderVorfall`: Unfall oder
     außergewöhnlicher Vorfall (Abs 5); sonst zählt ein wahrgenommener Mangel, der nicht sofort behoben werden kann (Abs 4). -/
-def meldung (tag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bool) : Option Empfaenger :=
-  if tag.lt fassungAb then none
+def meldung (stichtag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bool) : Option Empfaenger :=
+  if stichtag.lt fassungAb then none
   else some ⟨unfallOderVorfall, unfallOderVorfall || mangelNichtSofortBehebbar, unfallOderVorfall⟩
 
 /-! ## Bremsfangsystem bei Modernisierung (§ 16 Abs 2 Z 6 HBV 2009) -/
@@ -146,26 +146,26 @@ def meldung (tag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bool) :
 /-- § 16 Abs 2 Z 6: Bei der Modernisierung eines Aufzugs oder einer Hebeeinrichtung für Personen, die vor der ASV 1996 in Verkehr
     gebracht wurden und nicht CE-gekennzeichnet sind (`altOhneCE`), ist das Bremsfangsystem ein Grundsatz bei mehr als 0,6 m/s
     (60 cm/s). -/
-def bremsfangGrundsatz (tag : Datum) (art : Art) (modernisierung altOhneCE : Bool) (cmProSekunde : Nat) : Option Bool :=
-  if tag.lt fassungAb then none
+def bremsfangGrundsatz (stichtag : Datum) (art : Art) (modernisierung altOhneCE : Bool) (cmProSekunde : Nat) : Option Bool :=
+  if stichtag.lt fassungAb then none
   else some ((art == .aufzug || art == .hebeeinrichtungFuerPersonen) && modernisierung && altOhneCE
     && decide (60 < cmProSekunde))
 
 /-! ## Sätze -/
 
 /-- § 7 Abs 1 bis 4 HBV: Die Ausstattung ändert den Abstand nur bei Aufzügen und Hebeeinrichtungen für Personen. -/
-theorem ausstattung_nur_bei_aufzuegen (tag : Datum) (art : Art) (a b : Ausstattung) (h1 : art ≠ .aufzug)
-    (h2 : art ≠ .hebeeinrichtungFuerPersonen) : abstand tag art a = abstand tag art b := by
+theorem ausstattung_nur_bei_aufzuegen (stichtag : Datum) (art : Art) (a b : Ausstattung) (h1 : art ≠ .aufzug)
+    (h2 : art ≠ .hebeeinrichtungFuerPersonen) : abstand stichtag art a = abstand stichtag art b := by
   cases art <;> simp [abstand] at h1 h2 ⊢
 
 /-- § 7 Abs 3: Sind alle sechs Voraussetzungen erfüllt, ist viermal jährlich zu kontrollieren. -/
-theorem voll_ausgestattet_quartalsweise (tag : Datum) (a : Ausstattung) (h : abs3Erfuellt a = true)
-    (ht : tag.lt fassungAb = false) : abstand tag .aufzug a = some .viermalJaehrlich := by
+theorem voll_ausgestattet_quartalsweise (stichtag : Datum) (a : Ausstattung) (h : abs3Erfuellt a = true)
+    (ht : stichtag.lt fassungAb = false) : abstand stichtag .aufzug a = some .viermalJaehrlich := by
   simp [abstand, ht, h]
 
 /-- § 11a Abs 5: Nach einem Unfall ist allen drei Stellen zu melden. -/
-theorem unfall_an_alle (tag : Datum) (m : Bool) (ht : tag.lt fassungAb = false) :
-    meldung tag true m = some ⟨true, true, true⟩ := by
+theorem unfall_an_alle (stichtag : Datum) (m : Bool) (ht : stichtag.lt fassungAb = false) :
+    meldung stichtag true m = some ⟨true, true, true⟩ := by
   simp [meldung, ht]
 
 /-! ## Beispiele -/

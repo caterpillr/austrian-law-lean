@@ -27,7 +27,7 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 § 16 in der gelesenen Fassung gilt ab 1. Jänner 2014 (davor enthielt er eine Subsidiaritätsklausel gegenüber dem gerichtlichen
-Strafrecht); für frühere Tattage gibt `hoechststrafe` `none`.
+Strafrecht); für frühere Tattage geben `stufe` und `hoechststrafe` `none`.
 
 ## Rechtsprechung
 
@@ -101,8 +101,8 @@ inductive Verstoss where
   | waerterOhneEintragung
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 und 2: die Stufe der Übertretung, `none`, wenn § 16 diese Person für diesen Verstoß nicht nennt. -/
-def stufe (a : Adressat) : Verstoss → Option Uebertretung
+/-- § 16 Abs 1 und 2 in der gelesenen Fassung, ohne Zeitbezug (Zuordnungstabelle für `stufe`). -/
+def stufeLautText (a : Adressat) : Verstoss → Option Uebertretung
   | .inbetriebnahmeOhneZeugnis | .p6abs4 | .p9abs1 | .p15b | .p18abs2 | .auftragP9abs3 | .verordnungP15a =>
     if a = .betreiber then some .abs1 else none
   | .nichtAusserBetrieb =>
@@ -116,23 +116,33 @@ def stufe (a : Adressat) : Verstoss → Option Uebertretung
   | .eintragungOhneVoraussetzung => if a = .aufzugspruefer then some .abs2 else none
   | .waerterOhneEintragung => if a = .waerter then some .abs2 else none
 
+/-- § 16 Abs 1 und 2: die Stufe der Übertretung am Tattag `stichtag`; `none`, wenn § 16 diese Person für diesen Verstoß nicht
+    nennt, und für Tattage vor dem 1. Jänner 2014 (nicht modelliert). -/
+def stufe (stichtag : Datum) (a : Adressat) (v : Verstoss) : Option Uebertretung :=
+  if stichtag.lt fassungAb then none else stufeLautText a v
+
 /-- § 16 Abs 1 und 2: die Höchststrafe in Euro zum Tattag; `none` auch, wenn kein Tatbestand greift. -/
-def hoechststrafe (tattag : Datum) (a : Adressat) (v : Verstoss) : Option Nat :=
-  match stufe a v with
-  | some u => hoechststrafeEuro tattag u
+def hoechststrafe (stichtag : Datum) (a : Adressat) (v : Verstoss) : Option Nat :=
+  match stufe stichtag a v with
+  | some u => hoechststrafeEuro stichtag u
   | none => none
 
 /-! ## Sätze -/
 
 /-- § 16 Abs 2 lit e: Den Aufzugsprüfer trifft die höhere Stufe nur, wenn er wie jede Person eine Anlage
     entgegen § 10 wieder oder trotz Untersagung in Betrieb nimmt. -/
-theorem pruefer_hohe_stufe_nur_wiederbetrieb (v : Verstoss) (h : stufe .aufzugspruefer v = some .abs1) :
+theorem pruefer_hohe_stufe_nur_wiederbetrieb (stichtag : Datum) (v : Verstoss)
+    (h : stufe stichtag .aufzugspruefer v = some .abs1) :
     v = .wiederbetriebEntgegenP10 ∨ v = .betriebTrotzUntersagung := by
-  cases v <;> simp [stufe] at h <;> simp
+  unfold stufe at h
+  split at h
+  · cases h
+  · cases v <;> simp [stufeLautText] at h <;> simp
 
 /-- § 16: § 9 Abs 2 (Behebungsfrist) ist nur beim Aufzugsprüfer genannt; für den Betreiber steht dort keine Strafe. -/
-theorem behebungsfrist_keine_eigene_strafe : stufe .betreiber .p9abs2 = none ∧ stufe .betreiber .p9abs1 = some .abs1 := by
-  decide
+theorem behebungsfrist_keine_eigene_strafe (stichtag : Datum) (h : stichtag.lt fassungAb = false) :
+    stufe stichtag .betreiber .p9abs2 = none ∧ stufe stichtag .betreiber .p9abs1 = some .abs1 := by
+  simp [stufe, stufeLautText, h]
 
 /-! ## Beispiele -/
 
@@ -175,6 +185,10 @@ example : hoechststrafe ⟨2027, 1, 1⟩ .unternehmen .waerterOhneEintragung = n
 example : hoechststrafe ⟨2013, 12, 31⟩ .betreiber .p9abs1 = none := by decide
 example : (.wiederbetriebEntgegenP10 : Verstoss) = .wiederbetriebEntgegenP10 ∨
     (.wiederbetriebEntgegenP10 : Verstoss) = .betriebTrotzUntersagung :=
-  pruefer_hohe_stufe_nur_wiederbetrieb .wiederbetriebEntgegenP10 (by decide)
+  pruefer_hohe_stufe_nur_wiederbetrieb ⟨2027, 1, 1⟩ .wiederbetriebEntgegenP10 (by decide)
+example : stufe ⟨2014, 1, 1⟩ .betreiber .p9abs1 = some .abs1 := by decide
+example : stufe ⟨2013, 12, 31⟩ .betreiber .p9abs1 = none := by decide
+example : stufe ⟨2027, 1, 1⟩ .betreiber .p9abs2 = none ∧ stufe ⟨2027, 1, 1⟩ .betreiber .p9abs1 = some .abs1 :=
+  behebungsfrist_keine_eigene_strafe _ (by decide)
 
 end AustrianLawLean.KtnAG.Strafen

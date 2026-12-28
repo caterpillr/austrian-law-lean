@@ -140,3 +140,6 @@ Kein neuer RIS-Abruf. Kein Mensch hat die rechtliche Richtigkeit geprüft.
 | 24 | behoben | Beispiel mit unmöglicher Eingabe entfernt. |
 | 25 | behoben | Aussage auf die Fassung vom 1. Jänner 2014 begrenzt. |
 | 26 | behoben | Umbenannt in `verkehrsMilitaerGewerbeanlage`. |
+
+Nachträglich (Zeitbezug): `Strafen.stufe` hat jetzt selbst einen Stichtag (vor dem 1. Jänner 2014 `none`), die Zuordnung ohne
+Zeitbezug heißt `stufeLautText`; die Stichtag-Parameter der übrigen neuen Funktionen heißen einheitlich `stichtag`.
