@@ -2288,6 +2288,7 @@ import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Hebammengremium
+import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.Heimarbeit
@@ -3344,7 +3345,10 @@ import AustrianLawLean.HebG.Ausuebung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HebG.Gremium
 import AustrianLawLean.HebG.Pflichten
+import AustrianLawLean.HebG.Strafen
+import AustrianLawLean.HebG.Uebergang
 import AustrianLawLean.HebG.Wahl
+import AustrianLawLean.HebG.Zugang
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
 import AustrianLawLean.HeimarbG.Entgelt

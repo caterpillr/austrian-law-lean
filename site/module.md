@@ -2550,7 +2550,10 @@
 | [`HebG/Berechtigung.lean`](AustrianLawLean/HebG/Berechtigung.lean) | § 1 Abs 1 und 3, § 54a Abs 1 Z 3 HebG | keine Schlüsselsätze (Wortlaut; die Sätze entfalten die Definition und sind ausgewiesen) |
 | [`HebG/Gremium.lean`](AustrianLawLean/HebG/Gremium.lean) | §§ 40, 42, 42a, 42b, 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja` |
 | [`HebG/Pflichten.lean`](AustrianLawLean/HebG/Pflichten.lean) | §§ 5, 6a, 8, 9, 22, 22a, 37, 42d HebG | `anzeigepflicht_bei_gefahr`, `untersagung_hoechstens_zwoelf_wochen`, `meldepflicht_ab_500_gramm` |
+| [`HebG/Strafen.lean`](AustrianLawLean/HebG/Strafen.lean) | § 54a HebG | `gerichtlich_geht_vor`, `nicht_genannt_nie_uebertretung` |
+| [`HebG/Uebergang.lean`](AustrianLawLean/HebG/Uebergang.lean) | §§ 55, 56, 61, 61a, 62a Abs 6 HebG | `ueber_fuenf_betten_unzulaessig`, `verfahren14_am_30_juni_2008` |
 | [`HebG/Wahl.lean`](AustrianLawLean/HebG/Wahl.lean) | §§ 48 und 49 HebG | `mandate_bei_51_rest`, `mandate_monoton`, `hoechstens_eine_gewaehlt` |
+| [`HebG/Zugang.lean`](AustrianLawLean/HebG/Zugang.lean) | §§ 1 Abs 2, 2 Abs 2a, 10 bis 13, 16 HebG | `eingetragen_nach_42a_berechtigt`, `automatische_anerkennung_schliesst_teilzugang_aus` |
 | [`HeimarbG/Aufloesung.lean`](AustrianLawLean/HeimarbG/Aufloesung.lean) | §§ 18, 27a, 27b, 75 HeimarbG, OGH RS0115628 | `etappen_grenzen`, `heimarbeit_abfertigung_beispiele`, `weigerung_ungeregelt`, `feiertagsentgelt_termine` |
 | [`HeimarbG/Ausgabe.lean`](AustrianLawLean/HeimarbG/Ausgabe.lean) | §§ 14 Abs 2 und 3, 15, 17, 65 HeimarbG | `menge_vorrang_betriebsarbeit`, `umkarton_nicht_verboten`, `betriebsangehoerige_grenze`, `verbot_braucht_zwei` |
 | [`HeimarbG/Entgelt.lean`](AustrianLawLean/HeimarbG/Entgelt.lean) | §§ 13, 18, 22, 25, 27, 27a HeimarbG | `wartezeit_sprung`, `erhoehter_zuschlag_differenz`, `urlaubsentgelt_satz_vierfaches_ausmass`, `volle_arbeit_keine_differenz`, `entschaedigung_sprung` |
