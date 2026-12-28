@@ -32,7 +32,8 @@ open AustrianLawLean.OoeWBFG.FoerderbarePerson in
 /-- **Frage:** Ich habe den Titel ‚Daueraufenthalt-EU‘ und suche um Wohnbeihilfe an, kann aber keine Deutschkenntnisse
     nachweisen. Bin ich sicher ausgeschlossen?
     **Antwort:** Offen. Nach dem Wortlaut des § 6 Abs 9 Z 3 ja, aber der EuGH (C-94/20) sagt, dass Unionsrecht dem
-    entgegensteht, wenn die Wohnbeihilfe eine ‚Kernleistung‘ ist; das hat kein Gericht entschieden. -/
+    entgegensteht, wenn die Wohnbeihilfe eine ‚Kernleistung‘ ist. Das Erstgericht in Linz hat das bejaht, das Berufungsgericht
+    hat es offengelassen; eine höchstgerichtliche Entscheidung wurde nicht gefunden. -/
 theorem frage_ooe_daueraufenthalt :
     pruefeMitDaueraufenthalt { muster with deutschNachgewiesen := false } true musterTag = some .offen := by decide
 
