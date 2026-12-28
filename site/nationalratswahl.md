@@ -1,18 +1,16 @@
 # Nationalratswahl: Wer wählen darf und wie es geht
 
-Hier steht, wer den Nationalrat wählen darf, wie die Wahlkarte funktioniert und wann eine Stimme ungültig ist. Die Fragen „Darf
-ich wählen, darf ich kandidieren?“ gibt es auch als [Entscheidungsbaum](diagramme/nationalratswahl.html). Zu Landtag und
+Wer den Nationalrat wählen darf, wie die Wahlkarte funktioniert und wann eine Stimme ungültig ist.
+Darf ich wählen, darf ich kandidieren? Das zeigt der [Entscheidungsbaum](diagramme/nationalratswahl.html). Zu Landtag und
 Gemeinderat siehe [Wählen in Land und Gemeinde](wahlen-land-gemeinde.html).
 
-Eigene Seiten gibt es zu diesen Themen:
+Mehr dazu:
 
 * [Mandatsrechner](mandatsrechner.html): wie aus Stimmen Mandate werden, zum Ausprobieren
 * [Kandidieren](nationalratswahl-kandidieren.html): wer wählbar ist und wie eine Partei auf den Stimmzettel kommt
 * [Auszählung und Wahlbehörden](nationalratswahl-auszaehlung.html): wer die Wahl leitet, wann gezählt wird, Wiederholung der Wahl
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text der Nationalrats-Wahlordnung 1992 (NRWO).</p>
 
 ## Wer darf wählen?
 

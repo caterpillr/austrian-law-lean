@@ -1,17 +1,14 @@
 # Fristen im Alltag: Wie lange haben Sie Zeit?
 
-Ein Strafzettel, ein Bescheid, ein Fehlkauf, ein Erbfall: Fast immer läuft eine Frist. Die Tabellen zeigen die wichtigsten, wann sie
-beginnen, was an freien Tagen gilt und was passiert, wenn Sie zu spät sind. Sie nennen den Regelfall; im Einzelfall kann Ihr Bescheid, Ihr
-Vertrag oder ein Sondergesetz etwas anderes vorsehen.
+Suchen Sie Ihren Fall: wie lange die Frist dauert, ab wann sie läuft und was passiert, wenn Sie zu spät sind. Die Tabellen nennen den Regelfall; im
+Einzelfall kann Ihr Bescheid, Ihr Vertrag oder ein Sondergesetz etwas anderes vorsehen.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 28. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
+
+<div class="tabellensuche" data-ohne="Ab wann|Freie Tage|Versäumt?|Beispiel" data-dauer="Dauer"></div>
 
 In der Spalte „Freie Tage“ heißt „nächster Werktag“: Endet die Frist an einem Samstag, Sonntag oder Feiertag (bei Behörden und Gerichten
 auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember dazu zählt, ist verschieden. Mehr unter [Freie Tage und Post](#freie-tage-und-post).
-
-<div class="tabellensuche" data-ohne="Ab wann|Freie Tage|Versäumt?|Beispiel" data-dauer="Dauer"></div>
 
 ## Behörde und Steuer
 

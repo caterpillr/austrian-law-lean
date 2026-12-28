@@ -13,7 +13,7 @@ from uebersicht_jagdfischerei import (KENNUNG, LAENDER, MODUL, WORTE_TAGE, arme,
 # SHA-256 (10 Stellen) je Tabellenzeile, in Seitenreihenfolge.
 SOLL_ZEILEN: list[str] = ["c7bfe00d16", "3b0ad65dbd", "375df908cf", "de827c5981", "50883f1cd1", "de4db60c51", "64ddfadf07", "95c2a91603", "e4428a15c4", "c10c15f840", "741c3b382a", "56d98ef8c0", "6ee4dfc8e8", "4b10aad772", "cb20385d32", "4cafb29627", "53ef299888", "c1b60f59af", "f7e78d5a02", "38b7d31642", "fcbc0ccf8e", "f28c1c71b8"]
 # SHA-256 des Textes außerhalb der Tabellen.
-SOLL_REST = "5df9f8229c"
+SOLL_REST = "f44e595a52"
 
 def fischen(tab: list[str]) -> None:
     karte, kind, tage, monate = arme(block("fisch_werte"))

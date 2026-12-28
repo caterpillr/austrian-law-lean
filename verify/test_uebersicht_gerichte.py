@@ -140,7 +140,7 @@ SOLL_ZEILEN: list[str] = [
     "3fbca8b674", "f85d448d0a", "7b3d62ca7d", "d1c00c63e2", "e75b5bb7e4", "05144ef827", "41764983e7", "2ef2d6337f",
     "e8921cbb29", "768d56af28",
 ]
-SOLL_REST = "feba449207"
+SOLL_REST = "8f1b3551e9"
 SOLL_LISTE = "46be3fe134"
 # Gerichte je Art und Land in der Liste.
 SOLL_ANZAHL = {
