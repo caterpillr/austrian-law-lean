@@ -15,6 +15,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen sind die §§ 20 bis 25 (Übergang und Inkrafttreten). Gerechnet werden §§ 1 bis 3 und die Verweise in § 4 Abs 4 in der Fassung seit 11. Juli 2026, § 4 Abs 1 und 3 seit 1. Jänner 2021 (§ 24 Abs 1), § 6 seit 1. Jänner 2018 (§ 22 Abs 1). Jede Funktion nimmt einen Stichtag und gibt davor `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. VwGH, Suche ‚Campingplatzgesetz Vorarlberg‘: ein Treffer (Ra 2024/06/0105 zu § 9 Abs 1); LVwG Vorarlberg: 12 Treffer, davon zwei gelesen (einer ohne Campingbezug), die übrigen nicht gelesen. Zu Versagung und Nachbarrechten nicht gesondert gesucht.
@@ -163,11 +167,13 @@ inductive Beilage where
   | plaeneUndBeschreibungen
   deriving DecidableEq, Repr
 
-def beilagen (selbstEigentuemer : Bool) : List Beilage :=
-  (if selbstEigentuemer then [] else [.zustimmung]) ++ [.plaeneUndBeschreibungen]
+def beilagen (stichtag : Datum) (selbstEigentuemer : Bool) : Option (List Beilage) :=
+  if Datum.lt stichtag seit2026 then none
+  else some ((if selbstEigentuemer then [] else [.zustimmung]) ++ [.plaeneUndBeschreibungen])
 
 theorem beilagen_faelle :
-    beilagen false = [.zustimmung, .plaeneUndBeschreibungen] ∧ beilagen true = [.plaeneUndBeschreibungen] := by
+    beilagen ⟨2026, 9, 1⟩ false = some [.zustimmung, .plaeneUndBeschreibungen] ∧ beilagen ⟨2026, 7, 11⟩ true = some [.plaeneUndBeschreibungen] ∧
+      beilagen ⟨2026, 7, 10⟩ true = none := by
   decide
 
 /-! ## Erteilung (§ 4) -/
@@ -182,14 +188,18 @@ theorem bewilligung_offen :
       zuErteilen t .offen .ja = some .offen ∧ zuErteilen ⟨2020, 12, 31⟩ .ja .ja = none := by
   decide
 
-/-- § 4 Abs 3: Der Bewilligungsbescheid zur Errichtung oder Erweiterung (§ 3 Abs 1 lit a) hat die Zahl der Standplätze festzulegen. -/
-def standplatzzahlImBescheid : Vorhaben → Bool
+/-- Ist das Vorhaben eine Errichtung oder Erweiterung (§ 3 Abs 1 lit a)? -/
+def istVorhabenLitA : Vorhaben → Bool
   | .errichtung | .erweiterung => true
   | _ => false
 
+/-- § 4 Abs 3: Der Bewilligungsbescheid zur Errichtung oder Erweiterung (§ 3 Abs 1 lit a) hat die Zahl der Standplätze festzulegen. -/
+def standplatzzahlImBescheid (stichtag : Datum) (v : Vorhaben) : Option Bool :=
+  if Datum.lt stichtag seit2021 then none else some (istVorhabenLitA v)
+
 theorem standplatzzahl_nur_errichtung :
-    standplatzzahlImBescheid .errichtung = true ∧ standplatzzahlImBescheid .erweiterung = true ∧
-      standplatzzahlImBescheid .mobilheimAufstellen = false := by
+    standplatzzahlImBescheid ⟨2026, 9, 1⟩ .errichtung = some true ∧ standplatzzahlImBescheid ⟨2021, 1, 1⟩ .erweiterung = some true ∧
+      standplatzzahlImBescheid ⟨2026, 9, 1⟩ .mobilheimAufstellen = some false ∧ standplatzzahlImBescheid ⟨2020, 12, 31⟩ .errichtung = none := by
   decide
 
 /-- Die Interessen des § 2 Abs 2: lit a Benützer, lit b Nachbarn, lit c Naturschutz und Landschaftsentwicklung. -/
@@ -199,16 +209,21 @@ inductive Interesse where
   | naturUndLandschaft
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 4: Hat ein Nachbar im Verfahren nach § 3 Abs 1 lit a (Errichtung, Erweiterung) einen Rechtsanspruch? Der Wortlaut nennt § 2 Abs 2 lit c, seit LGBl.Nr. 34/2026 den Naturschutz; gemeint war bis dahin mit lit c die Nachbarregel, jetzt lit b. Deshalb: lit c `ja` (Wortlaut), lit b `offen`. Zu lit a und zu anderen Verfahren sagt der Absatz nichts (`offen`). -/
-def nachbarRechtsanspruch (istNachbar : Bool) (v : Vorhaben) (i : Interesse) : Wertung :=
-  if !istNachbar then .nein
-  else if !standplatzzahlImBescheid v then .offen
-  else match i with | .naturUndLandschaft => .ja | _ => .offen
+/-- § 4 Abs 4: Hat ein Nachbar im Verfahren nach § 3 Abs 1 lit a (Errichtung, Erweiterung) einen Rechtsanspruch? `none` vor dem 11. Juli 2026. Der Wortlaut nennt § 2 Abs 2 lit c, seit LGBl.Nr. 34/2026 den Naturschutz; gemeint war bis dahin mit lit c die Nachbarregel, jetzt lit b. Deshalb: lit c `ja` (Wortlaut), lit b `offen`. Zu lit a und zu anderen Verfahren sagt der Absatz nichts (`offen`). -/
+def nachbarRechtsanspruch (stichtag : Datum) (istNachbar : Bool) (v : Vorhaben) (i : Interesse) : Option Wertung :=
+  if Datum.lt stichtag seit2026 then none
+  else some (
+    if !istNachbar then .nein
+    else if !istVorhabenLitA v then .offen
+    else match i with | .naturUndLandschaft => .ja | _ => .offen)
 
 theorem nachbar_anspruch :
-    nachbarRechtsanspruch true .erweiterung .naturUndLandschaft = .ja ∧ nachbarRechtsanspruch true .errichtung .nachbarn = .offen ∧
-      nachbarRechtsanspruch true .mobilheimAufstellen .naturUndLandschaft = .offen ∧
-      nachbarRechtsanspruch false .errichtung .nachbarn = .nein := by
+    let t : Datum := ⟨2026, 9, 1⟩
+    nachbarRechtsanspruch t true .erweiterung .naturUndLandschaft = some .ja ∧
+      nachbarRechtsanspruch t true .errichtung .nachbarn = some .offen ∧
+      nachbarRechtsanspruch t true .mobilheimAufstellen .naturUndLandschaft = some .offen ∧
+      nachbarRechtsanspruch t false .errichtung .nachbarn = some .nein ∧
+      nachbarRechtsanspruch ⟨2026, 7, 10⟩ true .errichtung .nachbarn = none := by
   decide
 
 /-! ## Aufnahme des Betriebes (§ 6) -/
@@ -225,10 +240,12 @@ theorem beginn_ohne_platzordnung :
   decide
 
 /-- § 6 Abs 2: Wer den Betrieb aufnimmt oder als Inhaber übernimmt, zeigt es schriftlich an. -/
-def anzeigePflichtig (aufnahme inhaberwechsel : Bool) : Bool := aufnahme || inhaberwechsel
+def anzeigePflichtig (stichtag : Datum) (aufnahme inhaberwechsel : Bool) : Option Bool :=
+  if Datum.lt stichtag seit2018 then none else some (aufnahme || inhaberwechsel)
 
 theorem anzeige_faelle :
-    anzeigePflichtig true false = true ∧ anzeigePflichtig false true = true ∧ anzeigePflichtig false false = false := by
+    anzeigePflichtig ⟨2026, 9, 1⟩ true false = some true ∧ anzeigePflichtig ⟨2018, 1, 1⟩ false true = some true ∧
+      anzeigePflichtig ⟨2026, 9, 1⟩ false false = some false ∧ anzeigePflichtig ⟨2017, 12, 31⟩ true true = none := by
   decide
 
 end AustrianLawLean.VbgCampG.Errichtung

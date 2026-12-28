@@ -56,3 +56,5 @@ Ohne Fund: Fristen und Grenztage nach § 16 Abs 7 und 8, die Monatsfrist des § 
 | 16 | Dokumentnummern aus dem RIS nachgetragen (§ 3 Vorarlberg, § 7 Tirol, §§ 17 und 18 Vorarlberg). |
 | 17 | Drei Stellen berichtigt. |
 | 18 | `meldePflicht` gibt beim Ruhen `offen`. |
+
+Nachtrag nach der Datumsprüfung: Die neuen Module haben jetzt den Abschnitt `## Geltungsbeginn`; `beilagen`, `standplatzzahlImBescheid`, `nachbarRechtsanspruch`, `anzeigePflichtig` (Vorarlberg), `herstellungAufzutragen` und `pflichtenBleiben` (Tirol) nehmen einen Stichtag. Diese Änderungen sind nach dem Review entstanden und von keinem zweiten Durchgang geprüft.

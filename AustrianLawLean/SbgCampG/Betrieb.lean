@@ -15,6 +15,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Juli 2013 (§ 16 Abs 1); für damals anhängige Verfahren und für ältere Sachverhalte (Gesetz LGBl Nr 66/1966) ist nichts gerechnet. § 8a und § 11 Abs 2 gelten in dieser Fassung seit 1. Oktober 2022 (§ 16 Abs 5), § 8 Abs 2 seit 1. August 2026 (§ 16 Abs 10); diese Funktionen nehmen einen Stichtag und geben davor `none`. Die Funktionen ohne Stichtag (§ 8 Abs 1, § 9, § 10 Satz 1, § 11 Abs 5 und 6) sind nur auf Sachverhalte ab 1. Juli 2013 anzuwenden.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. VwGH, Suche ‚Campingplatzgesetz 8a‘: kein Treffer. Zu den §§ 8 bis 11 keine gelesene Entscheidung; die Treffer des LVwG Salzburg sind nur zum Teil gelesen.

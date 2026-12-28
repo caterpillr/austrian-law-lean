@@ -13,6 +13,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Juni 2001 (§ 18 Abs 1); Übergangsbestimmungen in § 17. § 6 Abs 1 lit c und Abs 3 werden seit 26. März 2021 gerechnet, § 11 seit 1. Jänner 2014; diese Funktionen nehmen einen Stichtag und geben davor `none`. §§ 7 und 8 haben nur eine Fassung; ihre Funktionen sind auf Sachverhalte ab 1. Juni 2001 anzuwenden.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. VwGH 18. November 2025, Ra 2025/06/0226: Der Begriff Campingplatz (§ 2 lit b) setzt keine Widmung voraus; die Ausweisung als Sonderfläche ist Voraussetzung dafür, dass das Vorhaben nicht nach § 4 Abs 4 lit c untersagt wird. LVwG Tirol, Suche „Tiroler Campinggesetz“: 54 Treffer, gelesen nur LVwG-2026/22/0820-3 (zu § 3); zu § 6 nicht gesondert gesucht.
@@ -115,15 +119,18 @@ theorem maengel_auftrag :
 /-! ## Pflichten und Auskünfte (§§ 6 Abs 3, 7 Abs 4) -/
 
 /-- § 6 Abs 3: Hat die Behörde die Herstellung des gesetzmäßigen Zustandes aufzutragen? Ja, wenn der Inhaber den Pflichten nach § 6 Abs 1 oder Abs 2 lit b nicht nachkommt. -/
-def herstellungAufzutragen (abs1Erfuellt platzordnungErfuellt : Wertung) : Wertung :=
-  match Wertung.und abs1Erfuellt platzordnungErfuellt with
-  | .ja => .nein
-  | .nein => .ja
-  | .offen => .offen
+def herstellungAufzutragen (stichtag : Datum) (abs1Erfuellt platzordnungErfuellt : Wertung) : Option Wertung :=
+  if Datum.lt stichtag seit2021 then none
+  else some (match Wertung.und abs1Erfuellt platzordnungErfuellt with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen)
 
 theorem herstellung_faelle :
-    herstellungAufzutragen .ja .ja = .nein ∧ herstellungAufzutragen .nein .ja = .ja ∧ herstellungAufzutragen .ja .nein = .ja ∧
-      herstellungAufzutragen .ja .offen = .offen := by
+    let t : Datum := ⟨2026, 9, 1⟩
+    herstellungAufzutragen t .ja .ja = some .nein ∧ herstellungAufzutragen t .nein .ja = some .ja ∧
+      herstellungAufzutragen t .ja .nein = some .ja ∧ herstellungAufzutragen t .ja .offen = some .offen ∧
+      herstellungAufzutragen ⟨2021, 3, 25⟩ .nein .ja = none := by
   decide
 
 /-- § 7 Abs 4 lit b: Muss der Inhaber Auskunft erteilen? Nicht, soweit er sich oder eine in § 38 VStG genannte Person der Gefahr einer Strafverfolgung aussetzen würde und das glaubhaft macht. Die Einsicht in Unterlagen ist davon nicht berührt. -/
@@ -136,11 +143,13 @@ theorem auskunft_verweigern :
 /-! ## Nachfolge (§ 11) -/
 
 /-- § 11: Bestehen Rechte und Pflichten aus einer Entscheidung nach einem Inhaberwechsel weiter? Für anlagenbezogene Entscheidungen ja; zu anderen schweigt § 11 (`offen`). Ohne Wechsel stellt sich die Frage nicht (`ja`). -/
-def pflichtenBleiben (anlagenbezogen inhaberWechsel : Bool) : Wertung :=
-  if anlagenbezogen || !inhaberWechsel then .ja else .offen
+def pflichtenBleiben (stichtag : Datum) (anlagenbezogen inhaberWechsel : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨2014, 1, 1⟩ then none
+  else some (if anlagenbezogen || !inhaberWechsel then .ja else .offen)
 
 theorem anlagenbezogen_bleibt :
-    pflichtenBleiben true true = .ja ∧ pflichtenBleiben false true = .offen ∧ pflichtenBleiben false false = .ja := by
+    pflichtenBleiben ⟨2026, 9, 1⟩ true true = some .ja ∧ pflichtenBleiben ⟨2026, 9, 1⟩ false true = some .offen ∧
+      pflichtenBleiben ⟨2014, 1, 1⟩ false false = some .ja ∧ pflichtenBleiben ⟨2013, 12, 31⟩ true true = none := by
   decide
 
 end AustrianLawLean.TirCampG.Betrieb

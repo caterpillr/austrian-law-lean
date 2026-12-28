@@ -14,6 +14,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+§ 2 Z 2a und § 12a gelten seit 1. August 2026 (LGBl Nr 64/2026, § 16 Abs 10). Die Funktionen nehmen einen Stichtag und geben davor `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 28. Dezember 2026. § 12a gilt seit 1. August 2026; eine Entscheidung dazu wurde nicht gefunden (Suche wie in `SbgCampG.Uebergang`).
