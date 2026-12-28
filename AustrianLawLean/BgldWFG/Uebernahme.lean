@@ -50,6 +50,8 @@ alte Darlehen wendet das Modell §§ 7 und 8 an (**Lesart:** § 7 nennt ‚laufe
 * § 7 Abs 5 (Eintritt in Zusicherung und Darlehensvertrag): Rechtsfolge ohne Voraussetzung.
 * § 41 EPG (sinngemäß bei Auflösung der eingetragenen Partnerschaft) und § 98 Ehegesetz.
 
+* @nicht-modelliert 20001187/p7/abs5: Eintritt in Zusicherung und Darlehensvertrag; deren Inhalt steht nicht im Gesetz.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
