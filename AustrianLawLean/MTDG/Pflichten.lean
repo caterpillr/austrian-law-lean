@@ -38,7 +38,7 @@ Entscheidung ist eingearbeitet.
 
 ## Nicht modelliert
 
-* § 32, § 33 (allgemeine Pflichten). §§ 27 bis 30, 35 und 36 stehen in `MTDG/Ausuebung.lean`.
+* § 32, § 33 stehen in `MTDG/Notfall.lean` (Abs 3 und Abs 2). §§ 27 bis 30, 35 und 36 stehen in `MTDG/Ausuebung.lean`.
 * § 31 Abs 2 bis 5 (Benachrichtigungen; Wiedererteilung, wenn keine Bedenken mehr bestehen).
 * § 34 Abs 1, 2 und 4 (Inhalt, Einsicht, Vernichtung durch Rechtsnachfolger) und Abs 3 Satz 3 (Weiterführung durch Nachfolger).
 * § 40 Abs 3 bis 5 (Meldung des Versicherers, Direktanspruch), § 41 bis § 43, § 48, § 51, § 54 bis § 56. § 39 steht in
@@ -59,7 +59,7 @@ Entscheidung ist eingearbeitet.
 * @nicht-modelliert 20012653/p59/abs2: Fortbestand alter Bescheide.
 * @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren.
 * @nicht-modelliert 20012653/p59/abs4: Mehr als zwei Berufssitze im Bestand.
-* @nicht-modelliert 20012653/p59/abs6: Alte Sonderausbildungen bis 31. Dezember 2029.
+* § 59 Abs 6 (alte Sonderausbildungen) steht in `MTDG/Kompetenzen.lean`.
 
 * @nicht-modelliert 20012653/p34/abs3/satz3: Weiterführung der Dokumentation durch eine weiterbetreuende Person mit Zustimmung.
 * § 27 Abs 2 (nicht vertrauenswürdig nach Vorsatzverurteilung zu mehr als einem Jahr mit Rückfallbefürchtung): im Modell Teil der
