@@ -31,11 +31,13 @@ Suchweg: siehe `GSG/Aufsicht.lean`.
 ## Befunde
 
 * Die Regel, dass nur eine bewilligte Gewebebank verarbeiten, lagern und verteilen darf, hat Ausnahmen außerhalb ihres
-  Paragraphen: Die Verteilung darf übertragen werden (§ 11 Abs 3a), und für die Zellen und Gewebe einer Verordnung nach § 31 Abs 1
+  Paragraphen: Die Verteilung darf übertragen werden (§ 11 Abs 3a), am 20. März 2008
+  bestehende Gewebebanken durften bis zur Entscheidung über ihren Antrag weiterbetrieben werden (§ 37 Abs 2), und für die Zellen und Gewebe einer Verordnung nach § 31 Abs 1
   darf auch die Entnahmeeinrichtung ohne Bewilligung verarbeiten, lagern und verteilen (`direktverwendung_braucht_keine_bewilligung`).
 * Zeit in der Gewebebank vor dem Studienabschluss zählt für § 9 Abs 2 nicht: Gezählt wird nur Tätigkeit nach dem Abschluss (`vor_abschluss_zaehlt_nicht`).
-* Von der Pflicht zum Einheitlichen Europäischen Code sind vier Fälle ausgenommen; bei allen anderen Freigaben ist mindestens die
-  Spenderkennungssequenz in den Begleitunterlagen zu dokumentieren (`code_ausnahmen`).
+* Von der Pflicht zum Einheitlichen Europäischen Code sind bei Freigaben zur Verwendung beim Menschen die vier Fälle des § 15a Abs 3
+  und befristet der Altbestand (§ 37a Abs 2) ausgenommen; bei Freigaben in anderen Fällen ist mindestens die Spenderkennungssequenz
+  in den Begleitunterlagen zu dokumentieren (`code_ausnahmen`).
 
 ## Geltungsbeginn
 
@@ -72,8 +74,10 @@ open AustrianLawLean.GSG.Einrichtung (inkrafttreten einfuhrRegelAb)
 inductive Stelle where
   /-- Gewebebank mit Bewilligung nach § 22. -/
   | bewilligteGewebebank
-  /-- Gewebebank ohne Bewilligung. -/
+  /-- Gewebebank ohne Bewilligung, die nicht unter § 37 Abs 2 fällt. -/
   | unbewilligteGewebebank
+  /-- Am 20. März 2008 bestehende Gewebebank vor der Entscheidung über ihren Antrag (§ 37 Abs 2). -/
+  | altbankVorEntscheidung
   /-- Gemeldete Entnahmeeinrichtung (§ 19). -/
   | entnahmeeinrichtung
   /-- Betrieb ohne Bewilligung, dem eine Gewebebank die Verteilung übertragen hat (§ 11 Abs 3a). -/
@@ -94,15 +98,15 @@ def abs3aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
 Verordnung nach § 31 Abs 1 auf die Zellen oder Gewebe Anwendung findet, `verfahrenGenehmigt` die Genehmigung des
 Verarbeitungsverfahrens. Die Genehmigung wird nur für das Verarbeiten verlangt (§ 8 Abs 1 Satz 2 nennt die
 ‚Verarbeitungsverfahren‘) und nur von der Gewebebank, nicht von der Entnahmeeinrichtung im Fall des § 31 (Lesart). `none` vor dem
-20. März 2008. Ob die Voraussetzungen anderer Vorschriften erfüllt sind, ist damit nicht gesagt. -/
+20. März 2008 und für die Altbank vor der Entscheidung: Für sie gilt § 37 Abs 2 (`GSG.Aufsicht.altbankWeiterbetrieb`). Ob die Voraussetzungen anderer Vorschriften erfüllt sind, ist damit nicht gesagt. -/
 def taetigkeitGedeckt (stichtag : Datum) (stelle : Stelle) (vorgang : Vorgang) (direktverwendbar verfahrenGenehmigt : Bool) :
     Option Bool :=
-  if Datum.lt stichtag inkrafttreten then none
+  if Datum.lt stichtag inkrafttreten || stelle == .altbankVorEntscheidung then none
   else some (match stelle with
     | .bewilligteGewebebank => vorgang != .verarbeiten || verfahrenGenehmigt
     | .entnahmeeinrichtung => direktverwendbar
     | .beauftragterBetrieb => vorgang == .verteilen && Datum.le abs3aAb stichtag
-    | .unbewilligteGewebebank => false)
+    | .unbewilligteGewebebank | .altbankVorEntscheidung => false)
 
 /-- § 8 Abs 2: Ende der Mindestaufbewahrung der Schulungsdokumentation (fünf Jahre ab `beginn`). Das Gesetz nennt den Beginn
 nicht; er ist Eingabe. -/
@@ -165,7 +169,8 @@ inductive Herkunft where
 
 /-- § 12 Abs 3: ob eine Gewebebank die zur Verarbeitung, Lagerung oder Verteilung bestimmte Spende entgegennehmen darf.
 `direkt` heißt, dass sie ohne Zwischenstelle übernommen wird. Abs 3 nennt keinen Drittstaatslieferanten, die Abs 1 und 2 setzen
-die Einfuhr von ihm voraus; wie sich das verhält, sagt der Text nicht (`offen`). `none` vor dem 20. März 2008. -/
+die Einfuhr von ihm voraus; wie sich das verhält, sagt der Text nicht (`offen`). Abs 3 ist eine notwendige Bedingung („nur … wenn“):
+`ja` heißt nur, dass er nicht entgegensteht. `none` vor dem 20. März 2008. -/
 def entgegennahmeZulaessig (stichtag : Datum) (herkunft : Herkunft) (direkt : Bool) : Option Wertung :=
   if Datum.lt stichtag inkrafttreten then none
   else some (match herkunft with
@@ -297,7 +302,8 @@ theorem direktverwendung_braucht_keine_bewilligung :
     taetigkeitGedeckt ⟨2009, 7, 16⟩ .beauftragterBetrieb .verteilen false false = some true ∧
     taetigkeitGedeckt ⟨2009, 7, 15⟩ .beauftragterBetrieb .verteilen false false = some false ∧
     taetigkeitGedeckt ⟨2026, 1, 1⟩ .beauftragterBetrieb .lagern false false = some false ∧
-    taetigkeitGedeckt ⟨2008, 3, 19⟩ .bewilligteGewebebank .lagern false true = none := by decide
+    taetigkeitGedeckt ⟨2008, 3, 19⟩ .bewilligteGewebebank .lagern false true = none ∧
+    taetigkeitGedeckt ⟨2009, 1, 1⟩ .altbankVorEntscheidung .lagern false false = none := by decide
 
 /-- Fünf Jahre Schulungsdokumentation: am fünften Jahrestag noch Pflicht, am Tag danach nicht. -/
 theorem schulung_grenze :

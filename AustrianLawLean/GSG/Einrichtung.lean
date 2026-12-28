@@ -42,7 +42,7 @@ Normen ‚GSG §19‘ (`Vwgh`), ‚GSG §5‘ und ‚GSG §18‘ (`Justiz`) ohne
 § 3 Abs 1a gilt seit 16. Juli 2009, § 22 Abs 3 und 4 seit 29. April 2017, das GSG selbst seit 20. März 2008. Funktionen mit Stichtag
 geben davor `none` oder die frühere Regel. § 37 Abs 1 und 4: Wer am 20. März 2008 schon Zellen gewann, hatte sechs Monate für die
 Meldung; ob er bis dahin ungemeldet gewinnen durfte, sagt der Text nicht (`offen`). § 37 Abs 2 (bestehende Gewebebanken dürfen
-bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
+bis zur Entscheidung weiterbetrieben werden) steht in `GSG/Aufsicht.lean`.
 
 ## Befunde
 
@@ -59,6 +59,7 @@ bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
   (Änderungen nach der Meldung), § 23 (Bewilligungsvoraussetzungen und Unterlagen).
 * Ob eine Änderung Auswirkungen auf Qualität oder Spenderschutz haben kann (Wertung, Eingabe) und ob Abweichungen „wesentlich“ sind,
   die § 22 Abs 3 Satz 2 nicht aufzählt.
+* § 25 (Wechsel des Inhabers) und § 25a (Einstellung des Betriebs).
 * Das Verfahren und die Strafen (`GSG/Strafen.lean`).
 
 Keine Rechtsauskunft. Siehe README.

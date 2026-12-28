@@ -32,12 +32,13 @@ fanden sich nur:
   nicht bewilligten Gewebebank nach § 27 Abs 3; die Maßnahmenbeschwerde wurde abgewiesen, weil gegen die Sperre schon
   Vorstellungen erhoben waren und darüber ein Verfahren anhängig war. Den Rechtsschutz modelliert das Modul nicht.
 * BVwG 24. 5. 2018, W173 2110851-1, betrifft Gebühren für Inspektionen; BVwG W127 2349376-1 und W174 2100448-1 stehen in
-  `GSG/Einrichtung.lean`.
+  `GSG/Einrichtung.lean` (nur als Treffer gesehen, nicht gelesen).
 
 ## Befunde
 
 * Eine Sperre ohne vorheriges Verfahren trägt nur zwei Wochen ohne schriftlichen Bescheid (`sperre_ohne_bescheid`). Fällt das Ende
-  auf einen freien Tag, hängt der Wegfall davon ab, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt.
+  auf einen freien Tag, sagt der Text nicht, ob sich das Ende auf den nächsten Werktag
+  verschiebt (§ 33 Abs 2 AVG, Art 5 EuFrÜb); das Modell bleibt dazwischen `offen`.
 * Die Sperre wegen offenkundig fehlender Meldung oder Bewilligung (Abs 3) endet schon mit der Meldung oder Bewilligung selbst
   (`sperre_abs3_endet`).
 * Für den Entzug genügt schon eine weggefallene oder von Anfang an fehlende Voraussetzung oder das zweimalige Nichtbefolgen von

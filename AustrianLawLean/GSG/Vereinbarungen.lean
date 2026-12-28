@@ -26,9 +26,9 @@ Suchweg: siehe `GSG/Aufsicht.lean`.
 
 ## Befunde
 
-* Ein Betrieb im Europäischen Wirtschaftsraum ohne Bewilligung darf vorbehaltene Tätigkeiten nicht übernehmen, ein Betrieb
-  außerhalb schon dann, wenn er die Standards einhalten kann (`drittstaat_milder`). Für die Verteilung braucht es keine
-  Bewilligung.
+* Bei einem Betrieb im Europäischen Wirtschaftsraum ohne Bewilligung steht § 11 Abs 3 der Übertragung vorbehaltener Tätigkeiten
+  entgegen; bei einem Betrieb außerhalb schon dann nicht, wenn er die Standards einhalten kann (`drittstaat_milder`). Die Bedingung
+  ist nur notwendig. Für die Verteilung braucht es keine Bewilligung.
 * Ohne Vereinbarung mit dem Drittstaatslieferanten ist eine Einfuhr in drei Fällen zulässig: einmalige Einfuhr, hämatopoetische
   Stammzellen bei lebensbedrohlicher Erkrankung und Notfall (Abs 9); im Notfall nur, wenn er dringend ist (`ohne_vertrag_drei_wege`).
 

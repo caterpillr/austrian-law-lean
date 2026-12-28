@@ -23,7 +23,8 @@ theorem frage_praxis_vor_abschluss :
 open GSG.Gewebebank in
 /-- **Frage:** Darf eine Klinik ohne Bewilligung als Gewebebank Zellen lagern?
 **Antwort:** Nein, außer die Zellen fallen unter eine Verordnung zur Direktverwendung und die Klinik ist als Entnahmeeinrichtung
-gemeldet (§§ 8 Abs 1, 31 Abs 2 Z 1 GSG). -/
+gemeldet (§§ 8 Abs 1, 31 Abs 2 Z 1 GSG). Für am 20. März 2008 bestehende Gewebebanken vor der Entscheidung über ihren Antrag galt
+§ 37 Abs 2. -/
 theorem frage_lagern_ohne_bewilligung :
     taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern false false = some false ∧
     taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern true false = some true := by decide
@@ -32,7 +33,8 @@ open GSG.Vereinbarungen in
 /-- **Frage:** Ein Kind braucht sofort Gewebe aus einem Drittstaat, mit dem Lieferanten gibt es keinen Vertrag. Darf die
 Gewebebank trotzdem einführen?
 **Antwort:** Ja, wenn die Einfuhr unvorhergesehen und dringend zur Lebensrettung oder gegen eine schwere Gesundheitsgefahr nötig
-ist. Die Gewebebank muss die Gründe aufschreiben (§ 11 Abs 9 GSG). Die anderen Voraussetzungen der Einfuhr gelten weiter
+ist. Die Gewebebank muss die Gründe aufschreiben (§ 11 Abs 9 GSG). Keine Vereinbarung braucht sie außerdem bei einmaligen Einfuhren
+und bei hämatopoetischen Stammzellen für lebensbedrohliche Erkrankungen (§ 11 Abs 7). Die anderen Voraussetzungen der Einfuhr gelten weiter
 (§ 12 GSG). -/
 theorem frage_notfall_import :
     ohneVereinbarungZulaessig ⟨2026, 3, 1⟩ ⟨false, false, .ja⟩ = some .ja ∧ notfallDokumentationFeststehend ⟨false, false, .ja⟩ = true := by
@@ -59,16 +61,18 @@ theorem frage_zwei_strafen :
 open GSG.Anwender in
 /-- **Frage:** Ich habe als Ärztin Gewebe transplantiert, das direkt aus der Entnahmeeinrichtung kam, und es gibt eine schwere
 Reaktion. Muss ich nur die Entnahmeeinrichtung informieren?
-**Antwort:** Nein, wenn Sie für die Verwendung verantwortlich und freiberuflich tätig sind (sonst trifft die zweite Meldung die
-Krankenanstalt). Bei Direktverwendung ist zusätzlich das Bundesamt für Sicherheit im Gesundheitswesen zu informieren, beides
-unverzüglich (§ 32 Abs 2 GSG). -/
+**Antwort:** Nein, wenn die Reaktion mit der Qualität und Sicherheit des Gewebes zusammenhängen könnte und Sie für die Verwendung
+verantwortlich und freiberuflich tätig sind (sonst trifft die zweite Meldung die Krankenanstalt). Die Entnahmeeinrichtung ist
+unverzüglich zu informieren, bei Direktverwendung zusätzlich das Bundesamt für Sicherheit im Gesundheitswesen; für diese zweite
+Meldung nennt das Gesetz keine Frist (§ 32 Abs 2 GSG). -/
 theorem frage_meldung_direktverwendung :
     meldung ⟨2026, 1, 1⟩ true true true .ja = some [.entnahmeeinrichtung, .bundesamt] ∧
     meldung ⟨2026, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide
 
 open GSG.Anwender in
 /-- **Frage:** Muss ich die Unterlagen über eine Gewebetransplantation von 2020 heute noch aufheben?
-**Antwort:** Ja. Mindestens 30 Jahre ab der Verwendung (§ 32 Abs 1 GSG). -/
+**Antwort:** Ja, wenn Sie der Anwender sind (Krankenanstalt oder freiberuflich verantwortliche Ärztin oder Zahnärztin, § 2 Z 18):
+mindestens 30 Jahre ab der Verwendung (§ 32 Abs 1 GSG). -/
 theorem frage_dreissig_jahre : aufzubewahren ⟨2020, 6, 30⟩ ⟨2026, 12, 28⟩ = some true := by decide
 
 end AustrianLawLean.Fragen.Gewebebank
