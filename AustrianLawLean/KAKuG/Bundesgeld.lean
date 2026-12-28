@@ -19,14 +19,14 @@ Wer die Verluste eines Spitals trägt, steht in `KAKuG/Finanzierung.lean`. Wofü
 
 Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu diesen Paragrafen, dazu „klinischer Mehraufwand“ und „Bundesgesundheitsagentur“ in den Entscheidungstexten. Zu §§ 57a, 58, 59 und 59c war keine einschlägige dabei.
 
-* **VfGH 26. 6. 1991, A 39/85:** Zum Unterricht in § 55 zählt auch die Forschung der Universität. Der Bund muss »die Mehrkosten sowohl der universitären Lehre als auch der universitären Forschung« ersetzen. Es ging um das AKH in Wien.
+* **VfGH 26. 6. 1991, A 39/85:** Zum Unterricht in § 55 zählt auch die Forschung der Universität. Der Bund muss »die Mehrkosten sowohl der universitären Lehre als auch der universitären Forschung« ersetzen. Anderer Unterricht zählt nicht, etwa die Ausbildung von Krankenpflegepersonal. Forschung zählt nur, soweit sie über das hinausgeht, was in Zentralkrankenanstalten nötig und üblich ist. Es ging um den Betrieb des AKH in Wien (§ 55 Z 2).
 * **VfGH 26. 2. 2011, A 13/09:** Das Land kann den Ersatz beim VfGH gegen den Bund einklagen, auch wenn eine eigene Gesellschaft das Spital betreibt. Bund und Land dürfen einen festen Schlüssel vereinbaren. Es ging um Innsbruck.
 
 ## Zweifel
 
 * **Verweise ins Leere:** § 57 Abs 4, § 58 und § 59 verweisen auf Anteile nach „§ 57 Abs. 2 Z 1“ oder „Abs. 2 Z 2“. Abs 2 hat heute keine Ziffern mehr. Er regelt etwas anderes, den Ersatz für den entfallenen Kostenbeitrag.
 * **Altes Finanzausgleichsgesetz:** § 57 nennt noch das FAG 2017. Inzwischen gilt das FAG 2024 (BGBl. I Nr. 168/2023).
-* **Unterricht und Forschung (§ 55):** Das Modell folgt dem VfGH und rechnet beides zum Unterricht.
+* **Unterricht und Forschung (§ 55):** Bei Errichtung und Betrieb folgt das Modell dem VfGH. Er hat nur über den Betrieb entschieden, Z 1 verwendet dieselben Worte. Für aufgenommene Personen verweist Z 3 auf § 43, und der nennt Unterricht und Forschung getrennt. Wurde jemand nur für die Forschung oder für anderen Unterricht aufgenommen, ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -93,17 +93,35 @@ inductive Kosten where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 55: Muss der Bund diese Kosten ersetzen? `uniklinik`: Es ist ein öffentliches Spital, das zugleich dem Unterricht einer medizinischen Universität oder Fakultät dient. `durchUnterricht`: Die Kosten entstehen durch den Unterricht, dazu zählt auch die Forschung der Universität (VfGH A 39/85). `nein` heißt nur, dass § 55 keinen Ersatz vorsieht.
+/-- Wodurch die Kosten entstehen. -/
+inductive Anlass where
+  /-- Unterricht für Studenten der Universität. -/
+  | lehre
+  /-- Forschung der Universität, soweit sie über das Übliche in Zentralkrankenanstalten hinausgeht. -/
+  | forschung
+  /-- Etwa die Ausbildung von Krankenpflegepersonal. -/
+  | andererUnterricht
+  deriving DecidableEq, Repr
+
+/-- § 55: Muss der Bund diese Kosten ersetzen? `uniklinik`: Es ist ein öffentliches Spital, das zugleich dem Unterricht einer medizinischen Universität oder Fakultät dient. `dadurchEntstanden`: Die Kosten entstehen gerade durch diesen Anlass. Bei Errichtung und Betrieb zählen Lehre und Forschung, anderer Unterricht nicht (VfGH A 39/85). Bei aufgenommenen Personen ist nur die Lehre sicher erfasst. `nein` heißt nur, dass § 55 keinen Ersatz vorsieht.
     * @key 10010285/p55/t1/satz1
     * @key 10010285/p55/z1
     * @key 10010285/p55/z2
     * @key 10010285/p55/z3 -/
-def bundErsetzt (uniklinik : Bool) (k : Kosten) (durchUnterricht : Wertung) : Wertung :=
-  if uniklinik && k != .andere then durchUnterricht else .nein
+def bundErsetzt (uniklinik : Bool) (k : Kosten) (anlass : Anlass) (dadurchEntstanden : Wertung) : Wertung :=
+  if !uniklinik then .nein else match k, anlass with
+    | .andere, _ => .nein
+    | _, .lehre => dadurchEntstanden
+    | .personFuerUnterricht, _ => und .offen dadurchEntstanden
+    | _, .forschung => dadurchEntstanden
+    | _, .andererUnterricht => .nein
 
-/-- **Mehrkosten der Uniklinik:** Der Bund zahlt, was durch Unterricht und Forschung zusätzlich anfällt. Für andere Kosten sieht § 55 keinen Ersatz vor. -/
+/-- **Mehrkosten der Uniklinik:** Der Bund zahlt, was bei Errichtung und Betrieb durch Lehre und Forschung der Universität zusätzlich anfällt, aber nicht die Ausbildung von Pflegepersonal. Ob er auch für Personen zahlt, die nur für die Forschung aufgenommen sind, ist offen. -/
 theorem mehrkosten_der_uniklinik :
-    [Kosten.errichtungUndAusbau, .betrieb, .personFuerUnterricht].all (fun k => bundErsetzt true k .ja == .ja && bundErsetzt true k .nein == .nein && bundErsetzt false k .ja == .nein) = true ∧ bundErsetzt true .andere .ja = .nein := by decide
+    [Kosten.errichtungUndAusbau, .betrieb, .personFuerUnterricht].all (fun k => bundErsetzt true k .lehre .ja == .ja && bundErsetzt true k .lehre .nein == .nein && bundErsetzt false k .lehre .ja == .nein) = true ∧
+    [Kosten.errichtungUndAusbau, .betrieb].all (fun k => bundErsetzt true k .forschung .ja == .ja && bundErsetzt true k .forschung .nein == .nein && bundErsetzt true k .andererUnterricht .ja == .nein) = true ∧
+    [Anlass.forschung, .andererUnterricht].all (fun a => bundErsetzt true .personFuerUnterricht a .ja == .offen && bundErsetzt true .personFuerUnterricht a .nein == .nein && bundErsetzt false .personFuerUnterricht a .ja == .nein) = true ∧
+    [Anlass.lehre, .forschung, .andererUnterricht].all (fun a => bundErsetzt true .andere a .ja == .nein) = true := by decide
 
 /-! ## Zusätzliches Geld 2024 bis 2028 (§ 57 Abs 1a) -/
 
@@ -215,7 +233,7 @@ def topfanteil : Topf → Nat
 /-- **Vier Töpfe:** Zusammen sind es genau 100 Prozent, es bleibt nichts übrig. Knapp die Hälfte liegt in dem Topf, den die Agentur zurückhalten darf. -/
 theorem vier_toepfe_ergeben_hundert : ([Topf.z2, .z3, .z5, .z6].map topfanteil).sum = 10000 ∧ topfanteil .z5 = 4914 := by decide
 
-/-- § 59 Abs 6 Z 1 und Abs 8 Z 1: Was das Land aus den Töpfen 5 und 6 im Jahr vorweg bekommt, in Euro.
+/-- § 59 Abs 6 Z 1 und Abs 8 Z 1: Was das Land aus den Töpfen 5 und 6 im Jahr vorweg bekommt, in Euro. Die Beträge aus Topf 5 fließen nur, wenn die Agentur sie nicht nach § 59c zurückhalten muss (§ 59 Abs 7).
     * @key 10010285/p59/abs6/z1/satz1
     * @key 10010285/p59/abs6/z1/lita
     * @key 10010285/p59/abs6/z1/litb
@@ -233,7 +251,7 @@ def vorweg : Bundesland → Nat
   | .tirol => 3630000 + 14000000
   | _ => 0
 
-/-- **Vorweg bezahlt:** Fünf Länder bekommen jedes Jahr zusammen 31,62 Millionen Euro, bevor geteilt wird. Mehr als die Hälfte davon geht an Tirol. -/
+/-- **Vorweg bezahlt:** Fünf Länder bekommen jedes Jahr zusammen 31,62 Millionen Euro, bevor geteilt wird. Mehr als die Hälfte davon geht an Tirol. 11,62 Millionen kommen aus dem Topf, den die Agentur bei Verstößen zurückhalten muss. -/
 theorem vorweg_fuer_fuenf_laender :
     laender.map vorweg = [0, 0, 2000000, 5630000, 2000000, 4360000, 17630000, 0, 0] ∧ (laender.map vorweg).sum = 31620000 := by decide
 
@@ -248,7 +266,7 @@ inductive Einbehalt where
   | gesundheitsreform
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 6 Z 2: Wie viel sie dafür im Jahr einbehält, in Euro. Bei überregionalen Vorhaben kann es mehr werden, wenn Bund, Länder und Sozialversicherung das beschließen. Der Betrag für Projekte gilt ab 2024.
+/-- § 59 Abs 6 Z 2: Wie viel sie dafür im Jahr einbehält, in Euro. Bei überregionalen Vorhaben kann es mehr werden, wenn Bund, Länder und Sozialversicherung das beschließen. Der Betrag für Projekte gilt ab 2024. Das Geld für ELGA behält sie nur nach Maßgabe von Beschlüssen der Bundes-Zielsteuerungskommission ein.
     * @key 10010285/p59/abs6/z2/satz1
     * @key 10010285/p59/abs6/z2/lita
     * @key 10010285/p59/abs6/z2/litb
@@ -266,18 +284,27 @@ def einbehalten : Einbehalt → Nat
   | .digitalisierung => 17000000
   | .gesundheitsreform => 43000000
 
-/-- **Einbehalten für gemeinsame Aufgaben:** rund 124,4 Millionen Euro im Jahr, darunter fünf Millionen für Organspenden und Transplantationen. -/
+/-- **Einbehalten für gemeinsame Aufgaben:** rund 124,4 Millionen Euro im Jahr, wenn auch die 3,4 Millionen für ELGA beschlossen sind, darunter fünf Millionen für Organspenden und Transplantationen. -/
 theorem einbehalten_fuer_gemeinsames :
     ([Einbehalt.transplantationen, .projekteUndPlanung, .vorsorge, .ueberregionaleVorhaben, .elga, .digitalisierung, .gesundheitsreform].map einbehalten).sum = 124417000 ∧ einbehalten .transplantationen = 5000000 ∧ einbehalten .vorsorge = 3500000 ∧ einbehalten .ueberregionaleVorhaben = 40000000 := by decide
 
 /-- § 57 Abs 2 und § 59 Abs 6 Z 4: Anteil nach der Einwohnerzahl in Tausendstel Prozent, kaufmännisch gerundet. `gesamt`: Einwohner aller Länder. Für § 57 Abs 2 zählt die Zahl nach dem Finanzausgleichsgesetz, für § 59 die Volkszählung 2001.
-    * @key 10010285/p57/abs2/satz1
-    * @key 10010285/p57/abs2/satz2
     * @key 10010285/p59/abs6/z4 -/
 def anteilNachEinwohnern (land gesamt : Nat) : Nat := (2 * land * 100000 + gesamt) / (2 * gesamt)
 
 /-- **Anteil nach Einwohnern:** Drei gleich große Länder bekämen je 33,333 Prozent. Ab der Hälfte wird aufgerundet. -/
 theorem anteil_nach_einwohnern : anteilNachEinwohnern 1 3 = 33333 ∧ anteilNachEinwohnern 2 3 = 66667 ∧ anteilNachEinwohnern 1 200000 = 1 ∧ anteilNachEinwohnern 1 200001 = 0 ∧ anteilNachEinwohnern 7 7 = 100000 := by decide
+
+/-- § 57 Abs 2 Satz 1: Fünf Millionen Euro zahlt der Bund im Jahr dafür, dass bestimmte Patienten keinen Kostenbeitrag zahlen (§ 27a Abs 7 KAKuG, § 447f Z 4 ASVG).
+    * @key 10010285/p57/abs2/satz1 -/
+def ersatzKostenbeitrag : Nat := 5000000
+
+/-- § 57 Abs 2 Satz 2: Wie viel davon bekommt der Fonds des Landes, in ganzen Euro? `land` und `gesamt`: Einwohner nach dem Finanzausgleichsgesetz.
+    * @key 10010285/p57/abs2/satz2 -/
+def ersatzFuerLand (land gesamt : Nat) : Nat := ersatzKostenbeitrag * anteilNachEinwohnern land gesamt / 100000
+
+/-- **Ersatz für den entfallenen Kostenbeitrag:** Ein Land mit einem Fünftel der Einwohner bekommt eine Million Euro im Jahr. Weil der Anteil gerundet wird, kann die Summe leicht von fünf Millionen abweichen. -/
+theorem ersatz_fuer_kostenbeitrag : ersatzFuerLand 1 5 = 1000000 ∧ ersatzFuerLand 1 3 = 1666650 ∧ 3 * ersatzFuerLand 1 3 = ersatzKostenbeitrag - 50 := by decide
 
 /-- § 57a: Einmaliger Ausgleich aus dem COVID-19-Fonds für 2020 und 2021, in Euro.
     * @key 10010285/p57a/abs1/s1/satz1

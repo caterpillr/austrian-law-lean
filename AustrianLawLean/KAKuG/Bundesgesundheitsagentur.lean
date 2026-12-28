@@ -25,7 +25,8 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu diesen Para
 
 * **Geld für den laufenden Betrieb (§ 59f Abs 3 Z 3):** Erlaubt ist er »bis zu dem in Z 2 für das jeweilige Jahr festgelegte Höchstausmaß«. Z 2 nennt aber Mindestbeträge für Reformen, keine Höchstbeträge. Sicher erlaubt ist nur, was unter beiden Grenzen bleibt: unter dem Rest nach Abzug des Mindestbetrags und unter dem Betrag in Z 2 selbst. Dazwischen ist das Ergebnis `offen`.
 * **Jahr 2024:** Z 2 nennt für 2024 keinen Betrag. Das Ergebnis ist `offen`.
-* **Erspartes Geld im Jahr 2028 (§ 59f Abs 4 Z 4):** Erlaubt ist es nur bis 150 Prozent des Betrags für 2024. Das sind 825 Millionen Euro bei Ambulanzen und Reformen und 450 Millionen bei Praxen. Offen ist, ob diese Grenze für das Ersparte allein gilt oder zusammen mit dem Geld für 2028.
+* **Erspartes Geld im Jahr 2028 (§ 59f Abs 4 Z 4):** Erlaubt ist es nur bis 150 Prozent des Betrags für 2024. Das sind 825 Millionen Euro bei Ambulanzen und Reformen und 450 Millionen bei Praxen. Offen ist, ob diese Grenze für das Ersparte allein gilt oder zusammen mit dem Geld für 2028. Offen ist auch, ob sie für jeden Topf einzeln gilt oder für beide gemeinsam, dann wären es 1 275 Millionen. `ja` gibt das Modell nur, wenn alle Lesarten es erlauben, `nein` nur, wenn keine es erlaubt.
+* **Erspartes Geld eines Landes (§ 59f Abs 3 Z 3):** Ob es die Grenze für den laufenden Betrieb im Land erhöht, sagt das Gesetz nicht. Das Ergebnis ist `offen`.
 * **Zählung in § 59f Abs 3 Z 2:** Auf lit c folgt lit e, eine lit d fehlt.
 
 ## Nicht modelliert
@@ -92,7 +93,6 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu diesen Para
 * @nicht-modelliert 10010285/p59f/abs3/z1/litj: Umwandlung von Betten in Ambulanzen, nur Beispiel.
 * @nicht-modelliert 10010285/p59f/abs3/z1/litk: Telemedizin, nur Beispiel.
 * @nicht-modelliert 10010285/p59f/abs3/z1/litl: Information und Lenkung der Patienten, nur Beispiel.
-* @nicht-modelliert 10010285/p59f/abs3/z3/satz2: Aufteilung der Grenze auf die Länder nach § 59 Abs 12.
 * @nicht-modelliert 10010285/p59f/abs4/satz1: Einleitung.
 * @nicht-modelliert 10010285/p59f/abs4/z1: Verwendung und Abrechnung nach dem Zielsteuerungsvertrag.
 * @nicht-modelliert 10010285/p59f/abs4/z2: Jahresprogramme.
@@ -141,7 +141,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KAKuG.Bundesgesundheitsagentur
 
-open Grundlagen.Wertung Grundlagen.Wertung.Wertung Bundesgeld
+open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung Bundesgeld
 
 /-! ## Geld für Ambulanzen und Reformen (§ 59f Abs 3 und 4) -/
 
@@ -162,7 +162,7 @@ def mindestensFuerReformen : Nat → Option Nat
 theorem mindestens_fuer_reformen :
     [2025, 2026, 2027, 2028].map mindestensFuerReformen = [some 150000000, some 300000000, some 350000000, some 407000000] ∧ ([2025, 2026, 2027, 2028].filterMap mindestensFuerReformen).sum = 1207000000 ∧ mindestensFuerReformen 2024 = none ∧ mindestensFuerReformen 2029 = none := by decide
 
-/-- § 59f Abs 3 Z 3: Dürfen in diesem Jahr österreichweit so viele Euro in den laufenden Betrieb und die Verluste der Spitäler fließen? `erspart`: nicht verbrauchtes Geld aus früheren Jahren (Abs 4 Z 4). Zu den zwei Grenzen siehe „Zweifel“.
+/-- § 59f Abs 3 Z 3: Dürfen in diesem Jahr österreichweit so viele Euro in den laufenden Betrieb und die Verluste der Spitäler fließen? `erspart`: nicht verbrauchtes Geld aus früheren Jahren (Abs 4 Z 4). Zu den zwei Grenzen siehe „Zweifel“. Für jedes Land gilt dazu eine eigene Grenze, siehe `fuerBetriebImLandErlaubt`.
     * @key 10010285/p59f/abs3/z3/satz1 -/
 def fuerBetriebErlaubt (jahr betrag erspart : Nat) : Wertung := match mindestensFuerReformen jahr with
   | none => .offen
@@ -175,16 +175,33 @@ theorem geld_fuer_laufenden_betrieb :
     fuerBetriebErlaubt 2026 300000000 0 = .ja ∧ fuerBetriebErlaubt 2026 303500000 0 = .offen ∧ fuerBetriebErlaubt 2026 303500001 0 = .nein ∧ fuerBetriebErlaubt 2026 303500001 1 = .offen ∧ fuerBetriebErlaubt 2026 303500002 1 = .nein ∧
     fuerBetriebErlaubt 2025 150000000 0 = .ja ∧ fuerBetriebErlaubt 2025 150000001 0 = .offen ∧ fuerBetriebErlaubt 2027 279400000 0 = .ja ∧ fuerBetriebErlaubt 2027 279400001 0 = .nein ∧ fuerBetriebErlaubt 2024 1 0 = .offen := by decide
 
-/-- § 59f Abs 4 Z 4: Darf man im letzten Jahr der Laufzeit, 2028, so viel erspartes Geld zusätzlich verwenden, in Euro? Die Grenze sind 150 Prozent des Betrags für 2024. Für das Geld für Medikamente sagt der Absatz nichts, dort ist es `offen`.
+/-- § 59f Abs 3 Z 3 Satz 2: Dürfen in diesem Jahr in diesem Land so viele Euro in den laufenden Betrieb und die Verluste der Spitäler fließen? Jedes Land hat an beiden Grenzen den Anteil nach § 59 Abs 12. `erspart`: nicht verbrauchtes Geld des Landes aus früheren Jahren.
+    * @key 10010285/p59f/abs3/z3/satz2 -/
+def fuerBetriebImLandErlaubt (jahr : Nat) (land : Bundesland) (betrag erspart : Nat) : Wertung := match mindestensFuerReformen jahr with
+  | none => .offen
+  | some m =>
+    let rest := zusatzgeld .ambulanzen jahr - m
+    if betrag * 100000 ≤ min rest m * anteil .abs12 land then .ja
+    else if betrag * 100000 ≤ rest * anteil .abs12 land + erspart * 100000 then .offen else .nein
+
+/-- **Laufender Betrieb je Land:** In Wien sind 2026 bis 77,96 Millionen Euro sicher erlaubt, im Burgenland 7,38 Millionen. Ein Land kann also über seiner Grenze liegen, auch wenn die Summe für ganz Österreich passt. -/
+theorem laufender_betrieb_je_land :
+    [77964000, 77964001, 78873580, 78873581].map (fun b => fuerBetriebImLandErlaubt 2026 .wien b 0) = [.ja, .offen, .offen, .nein] ∧
+    fuerBetriebImLandErlaubt 2026 .wien 78873581 1 = .offen ∧ fuerBetriebImLandErlaubt 2026 .wien 78873582 1 = .nein ∧ fuerBetriebImLandErlaubt 2026 .wien 78973581 100000 = .nein ∧
+    fuerBetriebImLandErlaubt 2026 .burgenland 7383000 0 = .ja ∧ fuerBetriebImLandErlaubt 2026 .burgenland 77964000 0 = .nein ∧ fuerBetriebErlaubt 2026 77964000 0 = .ja ∧
+    fuerBetriebImLandErlaubt 2027 .wien 72610472 0 = .ja ∧ fuerBetriebImLandErlaubt 2027 .wien 72610473 0 = .nein ∧ fuerBetriebImLandErlaubt 2024 .wien 1 0 = .offen := by decide
+
+/-- § 59f Abs 4 Z 4: Darf man im letzten Jahr der Laufzeit, 2028, so viel erspartes Geld zusätzlich verwenden, in Euro? Die Grenze sind 150 Prozent des Betrags für 2024, entweder für diesen Topf oder für das Geld für Ambulanzen und Praxen zusammen. `ja` setzt voraus, dass auch der andere Topf innerhalb seiner eigenen Grenze bleibt. Für das Geld für Medikamente sagt der Absatz nichts, dort ist es `offen`.
     * @key 10010285/p59f/abs4/z4 -/
 def erspartesIm2028 (z : Zweck) (erspart : Nat) : Wertung :=
   let grenze := zusatzgeld z 2024 * 150 / 100
-  if z = .medikamente then .offen else if erspart + zusatzgeld z 2028 ≤ grenze then .ja else if erspart ≤ grenze then .offen else .nein
+  let gemeinsam := (zusatzgeld .ambulanzen 2024 + zusatzgeld .niedergelassen 2024) * 150 / 100
+  if z = .medikamente then .offen else if erspart + zusatzgeld z 2028 ≤ grenze then .ja else if erspart ≤ gemeinsam then .offen else .nein
 
-/-- **Erspartes Geld im letzten Jahr:** Für Ambulanzen und Reformen sind bis 168,5 Millionen Euro sicher erlaubt, mehr als 825 Millionen sicher nicht. Für Praxen sind es 150 und 450 Millionen. -/
+/-- **Erspartes Geld im letzten Jahr:** Für Ambulanzen und Reformen sind bis 168,5 Millionen Euro erlaubt, für Praxen bis 150 Millionen, wenn beide Töpfe sich daran halten. Mehr als 1 275 Millionen sind sicher nicht erlaubt. Dazwischen ist es offen. -/
 theorem erspartes_geld_im_letzten_jahr :
-    erspartesIm2028 .ambulanzen 168500000 = .ja ∧ erspartesIm2028 .ambulanzen 168500001 = .offen ∧ erspartesIm2028 .ambulanzen 825000000 = .offen ∧ erspartesIm2028 .ambulanzen 825000001 = .nein ∧
-    erspartesIm2028 .niedergelassen 150000000 = .ja ∧ erspartesIm2028 .niedergelassen 150000001 = .offen ∧ erspartesIm2028 .niedergelassen 450000001 = .nein ∧ erspartesIm2028 .medikamente 0 = .offen := by decide
+    erspartesIm2028 .ambulanzen 168500000 = .ja ∧ erspartesIm2028 .ambulanzen 168500001 = .offen ∧ erspartesIm2028 .ambulanzen 825000001 = .offen ∧ erspartesIm2028 .ambulanzen 1275000000 = .offen ∧ erspartesIm2028 .ambulanzen 1275000001 = .nein ∧
+    erspartesIm2028 .niedergelassen 150000000 = .ja ∧ erspartesIm2028 .niedergelassen 150000001 = .offen ∧ erspartesIm2028 .niedergelassen 450000001 = .offen ∧ erspartesIm2028 .niedergelassen 1275000001 = .nein ∧ erspartesIm2028 .medikamente 0 = .offen := by decide
 
 /-! ## Andere Töpfe (§§ 59e, 59f Abs 2, 59g) -/
 
@@ -195,12 +212,12 @@ def kassenZahlenSelbst (kosten : Nat) : Nat := kosten - (laufzeit.map (zusatzgel
 /-- **Ausbau der Kassenpraxen:** Was über 1,5 Milliarden Euro hinausgeht, zahlen die Kassen. -/
 theorem ausbau_ueber_dem_budget : kassenZahlenSelbst 1600000000 = 100000000 ∧ kassenZahlenSelbst 1500000000 = 0 ∧ kassenZahlenSelbst 1000000000 = 0 := by decide
 
-/-- § 59e Abs 1: Darf die Agentur in einem Jahr so viel für Vorsorge und Gesundheitsförderung ausgeben, in Euro?
+/-- § 59e Abs 1: Bleiben die Ausgaben der Agentur für Vorsorge und Gesundheitsförderung in einem Jahr unter der Höchstgrenze, in Euro? Das allein genügt nicht: Die Bundes-Zielsteuerungskommission muss die Verwendung festlegen, und ihre Grundsätze und Richtlinien sind einzuhalten (Abs 2 und 3).
     * @key 10010285/p59e/abs1 -/
-def vorsorgeErlaubt (betrag : Nat) : Bool := betrag ≤ einbehalten .vorsorge
+def vorsorgeUnterHoechstgrenze (betrag : Nat) : Bool := betrag ≤ einbehalten .vorsorge
 
 /-- **Vorsorge:** höchstens 3,5 Millionen Euro im Jahr. -/
-theorem vorsorge_hoechstens : vorsorgeErlaubt 3500000 = true ∧ vorsorgeErlaubt 3500001 = false := by decide
+theorem vorsorge_hoechstens : vorsorgeUnterHoechstgrenze 3500000 = true ∧ vorsorgeUnterHoechstgrenze 3500001 = false := by decide
 
 /-- § 59g Abs 5 Satz 1: Wie viel vom nicht verbrauchten Geld für überregionale Vorhaben darf in die Rücklage, in Euro? `schonInRuecklage`: was dort bereits liegt. Insgesamt sind höchstens 40 Millionen erlaubt.
     * @key 10010285/p59g/abs5/satz1 -/
