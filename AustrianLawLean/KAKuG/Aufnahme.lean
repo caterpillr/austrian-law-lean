@@ -15,7 +15,9 @@ Vorgabe an die Länder, nicht schon das Recht in einem Land.
 Krankenanstalten“. Für private gelten sie nur, soweit § 40 Abs 1 sie nennt: § 22 Abs 2 bis 4 allein für Häuser einer
 Gebietskörperschaft in Ländern ohne ausreichend viele öffentliche Spitäler (lit a, ein Auftrag an das Land), § 24 Abs 1 Satz 2 und 3, Abs 2 und 4
 allgemein (lit c). Gemeinnützig ist ein Haus nach § 16 Abs 1 lit b nur, wenn es jeden aufnimmt, der es braucht, soweit seine
-Einrichtungen es erlauben. Erste ärztliche Hilfe schuldet jedes Spital (§ 23 Abs 1, siehe `KAKuG/Spitalsaufenthalt.lean`).
+Einrichtungen es erlauben. In privaten Psychiatrien gelten nach § 41 auch §§ 37 bis 40, also § 38f: „Die §§ 22 und 24 finden insoweit Anwendung, als sich
+nicht aus dem Unterbringungsgesetz anderes ergibt.“ Ob §§ 22 und 24 dort damit ganz gelten oder nur im Rahmen des § 40, ist unklar.
+Das Modell rechnet private Häuser nur nach § 40. Erste ärztliche Hilfe schuldet jedes Spital (§ 23 Abs 1, siehe `KAKuG/Spitalsaufenthalt.lean`).
 
 Zitate:
 * **§ 22 Abs 1 Satz 1 KAKuG:** „Pfleglinge können nur durch die Anstaltsleitung auf Grund der Untersuchung durch

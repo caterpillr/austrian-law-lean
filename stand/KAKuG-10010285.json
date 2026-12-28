@@ -887,6 +887,19 @@
       "kurz": "KAKuG",
       "gesetzesnummer": "10010285",
       "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12130401",
+      "hash": "sha256:dd6daa7287970189cec45447db444095af123f731639516016c68bd9e0aee185",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
       "nummer": "42d",
       "dokumentnummer": "NOR40179643",
       "hash": "sha256:66293d4992daa122fc14f69cc93d914f4520c58739c9e97e44d2fd5c8603fcfc",
@@ -2498,6 +2511,30 @@
         "AustrianLawLean/KAKuG/Ambulanz.lean",
         "AustrianLawLean/KAKuG/Aufnahme.lean",
         "AustrianLawLean/KAKuG/Spitalsaufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §41",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Psychiatrie.lean"
       ]
     }
   ]

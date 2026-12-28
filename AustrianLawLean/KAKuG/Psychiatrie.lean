@@ -3,22 +3,23 @@ import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Krankengeschichte
 
 /-!
-# Psychiatrie im Spital (§§ 37 bis 38f KAKuG)
+# Psychiatrie im Spital (§§ 37 bis 38f, 41 KAKuG)
 
-Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 37 (`NOR12130391`), § 38 (`NOR12130392`), § 38a (`NOR40129959`), § 38b (`NOR12130394`), § 38c (`NOR12130395`), § 38d (`NOR40211932`), § 38e (`NOR40112687`), § 38f (`NOR12130398`).
+Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 37 (`NOR12130391`), § 38 (`NOR12130392`), § 38a (`NOR40129959`), § 38b (`NOR12130394`), § 38c (`NOR12130395`), § 38d (`NOR40211932`), § 38e (`NOR40112687`), § 38f (`NOR12130398`), § 41 (`NOR12130401`).
 
 * **Offen als Regel:** Psychiatrische Abteilungen sind grundsätzlich offen. Geschlossene Bereiche sind erlaubt, müssen erkennbar getrennt sein und brauchen eine Bewilligung.
 * **Freiwillig da:** Wer nicht untergebracht ist, kann auf eigenen Wunsch gehen wie in jedem anderen Spital. Für Untergebrachte gilt das Unterbringungsgesetz (UbG).
 * **Aufzeichnungen:** Das Spital führt elektronisch und tagesaktuell, wer untergebracht ist, wer fixiert oder im Zimmer festgehalten wird, wer das angeordnet hat und wer sich dabei verletzt hat. Volksanwaltschaft und internationale Prüfer dürfen das einsehen.
 * **Leitung:** Ein Facharzt für Psychiatrie leitet die Abteilung, bei Kindern einer für Kinder- und Jugendpsychiatrie.
+* **Private Häuser:** Für die Psychiatrie in privaten Spitälern gelten dieselben Regeln (§ 41).
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
-* **Seit wann:** Nach dem RIS gelten §§ 37, 38, 38b, 38c und 38f in dieser Fassung seit 22. März 1990, § 38a seit 30. Juli 2011, § 38d seit 16. Jänner 2019, § 38e seit 17. Dezember 2009. Frühere Zeiten sind nicht geprüft.
+* **Seit wann:** Nach dem RIS gelten §§ 37, 38, 38b, 38c, 38f und 41 in dieser Fassung seit 22. März 1990, § 38a seit 30. Juli 2011, § 38d seit 16. Jänner 2019, § 38e seit 17. Dezember 2009. Frühere Zeiten sind nicht geprüft.
 
 Wann jemand gegen seinen Willen untergebracht oder in seiner Bewegung beschränkt werden darf, steht in den Modulen unter `UbG/`.
 
 ## Rechtsprechung
 
-Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §37`, `§38` und `§38a` bis `§38f`, dazu Entscheidungstexte des OGH zu §§ 38a und 38d (keine Treffer).
+Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §37`, `§38`, `§38a` bis `§38f` und `§41`, dazu Entscheidungstexte des OGH zu §§ 38a und 38d (keine Treffer).
 
 * **OGH RS0127805 (7 Ob 15/12z, 7 Ob 146/16w):** Die Überstellung eines untergebrachten Kranken in eine andere psychiatrische Abteilung gehört zur Unterbringung. Das Gericht prüft sie, eine neue Bescheinigung nach § 8 UbG ist nicht nötig.
 * **VfGH 7. 3. 2024, V 5/2022:** Ein Antrag gegen Teile der Anstaltsordnung eines Tiroler Spitals war unzulässig. Zu den Regeln für die Psychiatrie sagt der VfGH nichts.
@@ -29,7 +30,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §37
 * **Geschlossener Bereich in einer Abteilung für Straftäter:** § 38a Abs 3 nennt dafür nur Sonderkrankenanstalten. § 432 Abs 1 StPO lässt auch ein Spital mit psychiatrischer Abteilung zu. Das Ergebnis ist `offen`.
 * **Ausnahme des Landes bei der Leitung:** § 38e Abs 2 zählt die Kinder- und Jugendpsychiatrie nicht auf, Abs 1 schon. Das Modell folgt dem Wortlaut.
 * **Unheilbar Kranke:** Abs 3 erlaubt ihre Aufnahme, um eine Verschlechterung zu verhindern oder zur nötigen Pflege. Für Untersuchung und Behandlung zur Besserung nennt er sie nicht, das Ergebnis ist `offen`.
-* **Private Häuser:** §§ 37 bis 38f stehen im Abschnitt über öffentliche Spitäler. § 40 nennt sie für private nicht. Das Ergebnis ist dort `offen`, soweit nicht § 7 Abs 4 oder § 24 Abs 4 gilt.
+* **Wie weit § 41 reicht:** Nach ihm gelten §§ 37 bis 40 „Für die Führung“ von psychiatrischen Abteilungen und Sonderkrankenanstalten in privater Hand. Das Modell rechnet diese Regeln dort ohne Einschränkung. Ob über § 38f auch §§ 22 und 24 ganz gelten oder nur im Rahmen des § 40, ist offen (`KAKuG/Aufnahme.lean`).
 * **Kinder- und Jugendpsychiater an einer allgemeinen Abteilung:** § 7 Abs 4 verlangt das „einschlägige“ Sonderfach. Die Liste der Fächer in § 38e Abs 1 nennt die Kinder- und Jugendpsychiatrie, meint aber zunächst Sonderkrankenanstalten. Das Ergebnis ist `offen`.
 * **Geschlossener Bereich ohne Psychiatrie:** § 38a erlaubt ihn in Abteilungen und Sonderkrankenanstalten für Psychiatrie. Zu anderen Stationen sagt er nichts, das Ergebnis ist `offen`.
 
@@ -43,7 +44,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §37
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 37 bis 38f KAKuG: Aufnahme in die Psychiatrie, geschlossene Bereiche, Aufzeichnungen, Einsicht, ärztliche Leitung, Verhältnis zum UbG, OGH RS0127805 | `psychiatrie_auf_wunsch_gehen`, `geschlossener_bereich`, `psychiatrie_aufzeichnungen`, `psychiatrie_leitung`
+-- Modultabelle: §§ 37 bis 38f, 41 KAKuG: Aufnahme in die Psychiatrie, geschlossene Bereiche, Aufzeichnungen, Einsicht, ärztliche Leitung, Verhältnis zum UbG, OGH RS0127805 | `psychiatrie_auf_wunsch_gehen`, `geschlossener_bereich`, `psychiatrie_aufzeichnungen`, `psychiatrie_leitung`
 
 namespace AustrianLawLean.KAKuG.Psychiatrie
 
@@ -63,37 +64,36 @@ inductive Zweck where
   | pflege (nurImSpital : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 2 und 3: Darf eine psychisch kranke Person zu diesem Zweck in die Psychiatrie aufgenommen werden? `unheilbar`: Die Krankheit ist unheilbar. Für private Spitäler ist es `offen`.
+/-- § 37 Abs 2 und 3: Darf eine psychisch kranke Person zu diesem Zweck in die Psychiatrie aufgenommen werden? `unheilbar`: Die Krankheit ist unheilbar. Das gilt auch in privaten Häusern (§ 41).
     * @key 10010285/p37/abs2/satz1
     * @key 10010285/p37/abs2/z1
     * @key 10010285/p37/abs2/z2
     * @key 10010285/p37/abs2/z3
     * @key 10010285/p37/abs2/z4
-    * @key 10010285/p37/abs3 -/
-def aufnehmen (oeffentlich unheilbar : Bool) (z : Zweck) : Wertung :=
-  if oeffentlich then (match z with
-    | .untersuchung | .behandlung => if unheilbar then .offen else .ja
-    | .verschlechterungVerhindern => .ja
-    | .pflege nurImSpital => nurImSpital)
-  else .offen
+    * @key 10010285/p37/abs3
+    * @key 10010285/p41/t1 -/
+def aufnehmen (unheilbar : Bool) : Zweck → Wertung
+  | .untersuchung | .behandlung => if unheilbar then .offen else .ja
+  | .verschlechterungVerhindern => .ja
+  | .pflege nurImSpital => nurImSpital
 
 /-- **Aufnahme in die Psychiatrie:** Pflege allein genügt nur, wenn sie anderswo nicht möglich ist. Auch unheilbar Kranke dürfen aufgenommen werden, damit es nicht schlechter wird. -/
 theorem psychiatrie_aufnahme :
-    aufnehmen true false .untersuchung = .ja ∧ aufnehmen true false .behandlung = .ja ∧ aufnehmen true true .verschlechterungVerhindern = .ja ∧ aufnehmen true true (.pflege .ja) = .ja ∧ aufnehmen true false (.pflege .nein) = .nein ∧
-    aufnehmen true true .untersuchung = .offen ∧ aufnehmen true true .behandlung = .offen ∧ aufnehmen false false .behandlung = .offen := by decide
+    aufnehmen false .untersuchung = .ja ∧ aufnehmen false .behandlung = .ja ∧ aufnehmen true .verschlechterungVerhindern = .ja ∧ aufnehmen true (.pflege .ja) = .ja ∧ aufnehmen false (.pflege .nein) = .nein ∧
+    aufnehmen true .untersuchung = .offen ∧ aufnehmen true .behandlung = .offen := by decide
 
 /-- § 37 Abs 2 am Ende: Gehört auch die Abwehr einer Gefahr zum Zweck der Aufnahme? Das setzt voraus, dass die Aufnahme selbst zulässig ist. `noetig`: Die Abwehr ist nötig. `ernstlichUndErheblich`: Gefahr für Leben oder Gesundheit des Kranken oder anderer. `wegenDerKrankheit`: Sie hängt mit der psychischen Krankheit zusammen. Ob dafür Zwang erlaubt ist, sagt das UbG.
     * @key 10010285/p37/abs2/s1 -/
-def gefahrAbwehren (oeffentlich unheilbar : Bool) (noetig ernstlichUndErheblich wegenDerKrankheit : Wertung) (z : Zweck) : Wertung :=
-  if z ≠ .untersuchung ∧ und (aufnehmen oeffentlich unheilbar z) (und noetig (und ernstlichUndErheblich wegenDerKrankheit)) = .ja then .ja else .offen
+def gefahrAbwehren (unheilbar : Bool) (noetig ernstlichUndErheblich wegenDerKrankheit : Wertung) (z : Zweck) : Wertung :=
+  if z ≠ .untersuchung ∧ und (aufnehmen unheilbar z) (und noetig (und ernstlichUndErheblich wegenDerKrankheit)) = .ja then .ja else .offen
 
 /-- **Gefahr abwehren:** Das gehört zur Aufnahme zur Behandlung und Pflege, wenn die Abwehr nötig ist und die Gefahr ernstlich, erheblich und mit der Krankheit verbunden ist. Für die bloße Untersuchung sagt das Gesetz es nicht. -/
 theorem psychiatrie_gefahr :
-    gefahrAbwehren true false .ja .ja .ja .behandlung = .ja ∧ gefahrAbwehren true true .ja .ja .ja .verschlechterungVerhindern = .ja ∧ gefahrAbwehren true true .ja .ja .ja .behandlung = .offen ∧ gefahrAbwehren true false .ja .ja .ja .untersuchung = .offen ∧
-    gefahrAbwehren true false .ja .ja .nein .behandlung = .offen ∧ gefahrAbwehren true false .ja .nein .ja .behandlung = .offen ∧ gefahrAbwehren true false .nein .ja .ja .behandlung = .offen ∧
-    gefahrAbwehren true false .ja .ja .ja (.pflege .nein) = .offen ∧ gefahrAbwehren false false .ja .ja .ja .behandlung = .offen := by decide
+    gefahrAbwehren false .ja .ja .ja .behandlung = .ja ∧ gefahrAbwehren true .ja .ja .ja .verschlechterungVerhindern = .ja ∧ gefahrAbwehren true .ja .ja .ja .behandlung = .offen ∧ gefahrAbwehren false .ja .ja .ja .untersuchung = .offen ∧
+    gefahrAbwehren false .ja .ja .nein .behandlung = .offen ∧ gefahrAbwehren false .ja .nein .ja .behandlung = .offen ∧ gefahrAbwehren false .nein .ja .ja .behandlung = .offen ∧
+    gefahrAbwehren false .ja .ja .ja (.pflege .nein) = .offen := by decide
 
-/-- §§ 38f und 24 Abs 4: Darf ein Patient der Psychiatrie auf eigenen Wunsch vorzeitig gehen? `untergebracht`: nach dem UbG untergebracht, dann entscheidet das UbG und das Ergebnis ist hier `offen`. `eingewiesen`: von einer Behörde nach besonderen Vorschriften ins Spital eingewiesen. § 24 Abs 4 gilt auch für private Spitäler (§ 40 Abs 1 lit c).
+/-- §§ 38f und 24 Abs 4: Darf ein Patient der Psychiatrie auf eigenen Wunsch vorzeitig gehen? `untergebracht`: nach dem UbG untergebracht, dann entscheidet das UbG und das Ergebnis ist hier `offen`. `eingewiesen`: von einer Behörde nach besonderen Vorschriften ins Spital eingewiesen. § 24 Abs 4 gilt auch in privaten Häusern (§ 40 Abs 1 lit c, § 41).
     * @key 10010285/p38f/t1 -/
 def aufWunschGehen (untergebracht eingewiesen : Bool) : Wertung :=
   if untergebracht then .offen else ofBool (Aufnahme.entlassung true true true eingewiesen == .vorzeitigMitNiederschrift)
@@ -104,17 +104,18 @@ theorem psychiatrie_auf_wunsch_gehen :
 
 /-! ## Offene und geschlossene Bereiche (§§ 38, 38a, 38b) -/
 
-/-- §§ 38, 38a Abs 1 und 2: Darf das Spital einen geschlossenen Bereich führen? `fuerPsychiatrie`: Er liegt in einer Abteilung oder Sonderkrankenanstalt für Psychiatrie. `unterscheidbar`: Er ist von den übrigen Bereichen unterscheidbar. `bewilligt`: Das Land hat ihn bewilligt. Er gilt immer als wesentliche Veränderung nach § 4 Abs 1.
+/-- §§ 38, 38a Abs 1 und 2: Darf das Spital einen geschlossenen Bereich führen? `fuerPsychiatrie`: Er liegt in einer Abteilung oder Sonderkrankenanstalt für Psychiatrie. `unterscheidbar`: Er ist von den übrigen Bereichen unterscheidbar. `bewilligt`: Das Land hat ihn bewilligt. Er gilt immer als wesentliche Veränderung nach § 4 Abs 1. Für private Häuser gilt dasselbe (§ 41).
     * @key 10010285/p38/t1
     * @key 10010285/p38a/abs1/satz1
     * @key 10010285/p38a/abs1/satz2
-    * @key 10010285/p38a/abs2 -/
-def geschlossenErlaubt (oeffentlich fuerPsychiatrie : Bool) (unterscheidbar : Wertung) (bewilligt : Bool) : Wertung :=
-  if oeffentlich && fuerPsychiatrie then und unterscheidbar (ofBool bewilligt) else .offen
+    * @key 10010285/p38a/abs2
+    * @key 10010285/p41/t1 -/
+def geschlossenErlaubt (fuerPsychiatrie : Bool) (unterscheidbar : Wertung) (bewilligt : Bool) : Wertung :=
+  if fuerPsychiatrie then und unterscheidbar (ofBool bewilligt) else .offen
 
-/-- **Geschlossener Bereich:** in der Psychiatrie öffentlicher Spitäler erlaubt, wenn er erkennbar getrennt und bewilligt ist. -/
+/-- **Geschlossener Bereich:** in der Psychiatrie erlaubt, auch in privaten Häusern, wenn er erkennbar getrennt und bewilligt ist. -/
 theorem geschlossener_bereich :
-    geschlossenErlaubt true true .ja true = .ja ∧ geschlossenErlaubt true true .ja false = .nein ∧ geschlossenErlaubt true true .nein true = .nein ∧ geschlossenErlaubt true false .ja true = .offen ∧ geschlossenErlaubt false true .ja true = .offen := by decide
+    geschlossenErlaubt true .ja true = .ja ∧ geschlossenErlaubt true .ja false = .nein ∧ geschlossenErlaubt true .nein true = .nein ∧ geschlossenErlaubt false .ja true = .offen := by decide
 
 /-- Wer im geschlossenen Bereich angehalten werden soll. -/
 inductive Person where
@@ -126,24 +127,26 @@ inductive Person where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 38a Abs 3: Ist der geschlossene Bereich für diese Person bestimmt? `sonderkrankenanstalt`: Sonderkrankenanstalt für Psychiatrie, sonst Abteilung in einem anderen Spital. Für private Spitäler ist es `offen`.
+/-- § 38a Abs 3: Ist der geschlossene Bereich für diese Person bestimmt? `sonderkrankenanstalt`: Sonderkrankenanstalt für Psychiatrie, sonst Abteilung in einem anderen Spital. Öffentliche und private Häuser stehen gleich (§ 41).
     * @key 10010285/p38a/abs3/satz1
     * @key 10010285/p38a/abs3/satz2 -/
-def bereichBestimmtFuer (oeffentlich sonderkrankenanstalt : Bool) (p : Person) : Wertung :=
-  if oeffentlich && (p = .nachUbG || p = .strafrechtlich && sonderkrankenanstalt) then .ja else .offen
+def bereichBestimmtFuer (sonderkrankenanstalt : Bool) : Person → Wertung
+  | .nachUbG => .ja
+  | .strafrechtlich => if sonderkrankenanstalt then .ja else .offen
+  | .andere => .offen
 
 /-- **Wer in den geschlossenen Bereich kommt:** Kranke, für die das UbG gilt. In Sonderkrankenanstalten auch Menschen, die wegen einer Straftat angehalten werden. -/
 theorem geschlossener_bereich_fuer :
-    bereichBestimmtFuer true false .nachUbG = .ja ∧ bereichBestimmtFuer true true .nachUbG = .ja ∧ bereichBestimmtFuer true true .strafrechtlich = .ja ∧ bereichBestimmtFuer true false .strafrechtlich = .offen ∧ bereichBestimmtFuer true true .andere = .offen ∧ bereichBestimmtFuer false true .nachUbG = .offen := by decide
+    bereichBestimmtFuer false .nachUbG = .ja ∧ bereichBestimmtFuer true .nachUbG = .ja ∧ bereichBestimmtFuer true .strafrechtlich = .ja ∧ bereichBestimmtFuer false .strafrechtlich = .offen ∧ bereichBestimmtFuer true .andere = .offen := by decide
 
-/-- § 38b: Darf die Bewegungsfreiheit eines Kranken auch außerhalb des geschlossenen Bereichs beschränkt werden? `nachUbG`: Die Beschränkung selbst ist nach dem UbG zulässig. `andereFrei`: Andere Kranke werden dadurch in ihrer Bewegungsfreiheit nicht beeinträchtigt. Welche organisatorischen Maßnahmen geeignet sind, fragt das Modell nicht ab. Für private Spitäler ist es `offen`.
+/-- § 38b: Darf die Bewegungsfreiheit eines Kranken auch außerhalb des geschlossenen Bereichs beschränkt werden? `nachUbG`: Die Beschränkung selbst ist nach dem UbG zulässig. `andereFrei`: Andere Kranke werden dadurch in ihrer Bewegungsfreiheit nicht beeinträchtigt. Welche organisatorischen Maßnahmen geeignet sind, fragt das Modell nicht ab. Das gilt auch in privaten Häusern (§ 41).
     * @key 10010285/p38b/t1/satz1
     * @key 10010285/p38b/t1/satz2 -/
-def imOffenenBereichBeschraenken (oeffentlich : Bool) (nachUbG andereFrei : Wertung) : Wertung := if oeffentlich then und nachUbG andereFrei else .offen
+def imOffenenBereichBeschraenken (nachUbG andereFrei : Wertung) : Wertung := und nachUbG andereFrei
 
 /-- **Beschränkung im offenen Bereich:** Sie muss nach dem UbG erlaubt sein und darf andere Kranke nicht treffen. -/
 theorem beschraenkung_im_offenen_bereich :
-    imOffenenBereichBeschraenken true .ja .ja = .ja ∧ imOffenenBereichBeschraenken true .ja .nein = .nein ∧ imOffenenBereichBeschraenken true .nein .ja = .nein ∧ imOffenenBereichBeschraenken false .ja .ja = .offen := by decide
+    imOffenenBereichBeschraenken .ja .ja = .ja ∧ imOffenenBereichBeschraenken .ja .nein = .nein ∧ imOffenenBereichBeschraenken .nein .ja = .nein := by decide
 
 /-! ## Aufzeichnungen und Einsicht (§ 38d) -/
 
@@ -159,28 +162,27 @@ inductive Angabe where
   | verletzung
   deriving DecidableEq, Repr
 
-/-- § 38d Abs 2: Welche Angaben muss die Dokumentation eines öffentlichen Spitals zu einer untergebrachten Person enthalten? `none`: privates Spital, § 40 nennt § 38d nicht. `beschraenkt`: Es gab eine weitergehende Beschränkung. `verletzt`: Dabei hat sich der Kranke oder jemand vom Personal verletzt.
+/-- § 38d Abs 2: Welche Angaben muss die Dokumentation zu einer untergebrachten Person enthalten, auch in privaten Häusern (§ 41)? `beschraenkt`: Es gab eine weitergehende Beschränkung. `verletzt`: Dabei hat sich der Kranke oder jemand vom Personal verletzt.
     * @key 10010285/p38d/abs2/satz1
     * @key 10010285/p38d/abs2/z1
     * @key 10010285/p38d/abs2/z2
     * @key 10010285/p38d/abs2/z3
     * @key 10010285/p38d/abs2/z4
     * @key 10010285/p38d/abs2/z5 -/
-def angaben (oeffentlich beschraenkt verletzt : Bool) : Option (List Angabe) :=
-  if oeffentlich then some ([.name, .beginnUndEnde, .anordnenderArzt] ++ (if beschraenkt then .weitergehendeBeschraenkung :: (if verletzt then [.verletzung] else []) else []))
-  else none
+def angaben (beschraenkt verletzt : Bool) : List Angabe :=
+  [.name, .beginnUndEnde, .anordnenderArzt] ++ (if beschraenkt then .weitergehendeBeschraenkung :: (if verletzt then [.verletzung] else []) else [])
 
 /-- **Dokumentation in der Psychiatrie:** Name, Beginn und Ende und der anordnende Arzt stehen immer darin. Fixierungen und Verletzungen dabei kommen dazu. -/
 theorem psychiatrie_aufzeichnungen :
-    angaben true false false = some [.name, .beginnUndEnde, .anordnenderArzt] ∧ angaben true true false = some [.name, .beginnUndEnde, .anordnenderArzt, .weitergehendeBeschraenkung] ∧
-    angaben true true true = some [.name, .beginnUndEnde, .anordnenderArzt, .weitergehendeBeschraenkung, .verletzung] ∧ angaben true false true = angaben true false false ∧ angaben false true true = none := by decide
+    angaben false false = [.name, .beginnUndEnde, .anordnenderArzt] ∧ angaben true false = [.name, .beginnUndEnde, .anordnenderArzt, .weitergehendeBeschraenkung] ∧
+    angaben true true = [.name, .beginnUndEnde, .anordnenderArzt, .weitergehendeBeschraenkung, .verletzung] ∧ angaben false true = angaben false false := by decide
 
-/-- § 38d Abs 1: Genügt es, wenn das Spital die Aufzeichnungen nach dem UbG so viele Jahre aufhebt? § 10 gilt sinngemäß, gerechnet ist die Regel für die Krankengeschichte. Für Röntgenbilder, Videos und Ähnliches kann das Land auf mindestens zehn Jahre verkürzen (`Krankengeschichte.fristZulaessig`). Für private Spitäler ist es `offen`, für ihre Krankengeschichten gilt § 10 selbst.
+/-- § 38d Abs 1: Genügt es, wenn das Spital die Aufzeichnungen nach dem UbG so viele Jahre aufhebt? § 10 gilt sinngemäß, gerechnet ist die Regel für die Krankengeschichte. Für Röntgenbilder, Videos und Ähnliches kann das Land auf mindestens zehn Jahre verkürzen (`Krankengeschichte.fristZulaessig`). Das gilt auch in privaten Häusern (§ 41).
     * @key 10010285/p38d/abs1 -/
-def ubgAufzeichnungenLangeGenug (oeffentlich : Bool) (jahre : Nat) : Wertung := if oeffentlich then ofBool (Krankengeschichte.fristZulaessig .krankengeschichte jahre) else .offen
+def ubgAufzeichnungenLangeGenug (jahre : Nat) : Bool := Krankengeschichte.fristZulaessig .krankengeschichte jahre
 
-/-- **Aufzeichnungen über die Unterbringung:** Im öffentlichen Spital sind sie mindestens 30 Jahre aufzuheben, wie die Krankengeschichte. -/
-theorem ubg_aufzeichnungen_dreissig_jahre : ubgAufzeichnungenLangeGenug true 30 = .ja ∧ ubgAufzeichnungenLangeGenug true 29 = .nein ∧ ubgAufzeichnungenLangeGenug false 30 = .offen := by decide
+/-- **Aufzeichnungen über die Unterbringung:** Sie sind mindestens 30 Jahre aufzuheben, wie die Krankengeschichte. -/
+theorem ubg_aufzeichnungen_dreissig_jahre : ubgAufzeichnungenLangeGenug 30 = true ∧ ubgAufzeichnungenLangeGenug 29 = false := by decide
 
 /-- Wer in die Dokumentation schauen will. -/
 inductive Pruefer where
@@ -191,13 +193,15 @@ inductive Pruefer where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 38d Abs 3: Darf diese Stelle in die elektronische Dokumentation einsehen? Für andere sagt Abs 3 nichts, etwa für Patienten und ihre Vertreter gilt § 39 UbG. Für private Spitäler ist es `offen`.
+/-- § 38d Abs 3: Darf diese Stelle in die elektronische Dokumentation einsehen? Für andere sagt Abs 3 nichts, etwa für Patienten und ihre Vertreter gilt § 39 UbG. Das gilt auch in privaten Häusern (§ 41).
     * @key 10010285/p38d/abs3 -/
-def einsehen (oeffentlich : Bool) (p : Pruefer) : Wertung := if oeffentlich && p != .andere then .ja else .offen
+def einsehen : Pruefer → Wertung
+  | .volksanwaltschaft | .international => .ja
+  | .andere => .offen
 
-/-- **Kontrolle von außen:** Volksanwaltschaft und internationale Prüfer dürfen die Dokumentation öffentlicher Spitäler einsehen. -/
+/-- **Kontrolle von außen:** Volksanwaltschaft und internationale Prüfer dürfen die Dokumentation einsehen, auch in privaten Häusern. -/
 theorem psychiatrie_einsicht :
-    einsehen true .volksanwaltschaft = .ja ∧ einsehen true .international = .ja ∧ einsehen true .andere = .offen ∧ einsehen false .volksanwaltschaft = .offen := by decide
+    einsehen .volksanwaltschaft = .ja ∧ einsehen .international = .ja ∧ einsehen .andere = .offen := by decide
 
 /-! ## Ärztliche Leitung (§ 38e) -/
 
@@ -219,23 +223,24 @@ inductive Einheit where
   | sonderkrankenanstalt (beschraenkt : Bool) (ausnahme : Option Fach)
   deriving DecidableEq, Repr
 
-/-- § 38e mit § 7 Abs 4: Darf ein Arzt dieses Fachs die Einheit leiten? Für Sonderkrankenanstalten ohne Beschränkungen sagt § 38e nichts. Für private Spitäler gilt nur § 7 Abs 4, also die Regel für Abteilungen.
+/-- § 38e mit § 7 Abs 4: Darf ein Arzt dieses Fachs die Einheit leiten? Für Sonderkrankenanstalten ohne Beschränkungen sagt § 38e nichts. In privaten Häusern gilt dasselbe (§ 41).
     * @key 10010285/p38e/abs1
     * @key 10010285/p38e/abs2/satz1
-    * @key 10010285/p38e/abs2/satz2 -/
-def leiten (oeffentlich : Bool) (f : Fach) : Einheit → Wertung
-  | .fuerKinder => if oeffentlich then ofBool (f == .kinderUndJugendpsychiatrie) else .offen
+    * @key 10010285/p38e/abs2/satz2
+    * @key 10010285/p41/t1 -/
+def leiten (f : Fach) : Einheit → Wertung
+  | .fuerKinder => ofBool (f == .kinderUndJugendpsychiatrie)
   | .abteilung => match f with
     | .psychiatrie => .ja
     | .kinderUndJugendpsychiatrie => .offen
     | .anderes => .nein
-  | .sonderkrankenanstalt beschraenkt ausnahme => if oeffentlich && beschraenkt then ofBool (f != .anderes || ausnahme == some .psychiatrie) else .offen
+  | .sonderkrankenanstalt beschraenkt ausnahme => if beschraenkt then ofBool (f != .anderes || ausnahme == some .psychiatrie) else .offen
 
 /-- **Leitung der Psychiatrie:** eine Abteilung leitet ein Facharzt für Psychiatrie, eine Einheit für Kinder einer für Kinder- und Jugendpsychiatrie. Das Land kann bei Sonderkrankenanstalten genügen lassen, dass ein Psychiater die betroffene Abteilung leitet. -/
 theorem psychiatrie_leitung :
-    leiten true .kinderUndJugendpsychiatrie .fuerKinder = .ja ∧ leiten true .psychiatrie .fuerKinder = .nein ∧ leiten true .psychiatrie .abteilung = .ja ∧ leiten true .anderes .abteilung = .nein ∧
-    leiten true .psychiatrie (.sonderkrankenanstalt true none) = .ja ∧ leiten true .kinderUndJugendpsychiatrie (.sonderkrankenanstalt true none) = .ja ∧ leiten true .anderes (.sonderkrankenanstalt true none) = .nein ∧
-    leiten true .anderes (.sonderkrankenanstalt true (some .psychiatrie)) = .ja ∧ leiten true .anderes (.sonderkrankenanstalt true (some .kinderUndJugendpsychiatrie)) = .nein ∧ leiten true .psychiatrie (.sonderkrankenanstalt false none) = .offen ∧
-    leiten true .kinderUndJugendpsychiatrie .abteilung = .offen ∧ leiten false .psychiatrie .abteilung = .ja ∧ leiten false .kinderUndJugendpsychiatrie .fuerKinder = .offen ∧ leiten false .psychiatrie (.sonderkrankenanstalt true none) = .offen := by decide
+    leiten .kinderUndJugendpsychiatrie .fuerKinder = .ja ∧ leiten .psychiatrie .fuerKinder = .nein ∧ leiten .psychiatrie .abteilung = .ja ∧ leiten .anderes .abteilung = .nein ∧
+    leiten .psychiatrie (.sonderkrankenanstalt true none) = .ja ∧ leiten .kinderUndJugendpsychiatrie (.sonderkrankenanstalt true none) = .ja ∧ leiten .anderes (.sonderkrankenanstalt true none) = .nein ∧
+    leiten .anderes (.sonderkrankenanstalt true (some .psychiatrie)) = .ja ∧ leiten .anderes (.sonderkrankenanstalt true (some .kinderUndJugendpsychiatrie)) = .nein ∧ leiten .psychiatrie (.sonderkrankenanstalt false none) = .offen ∧
+    leiten .kinderUndJugendpsychiatrie .abteilung = .offen := by decide
 
 end AustrianLawLean.KAKuG.Psychiatrie

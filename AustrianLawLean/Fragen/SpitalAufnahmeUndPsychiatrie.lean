@@ -5,7 +5,7 @@ import AustrianLawLean.KAKuG.Spitalsaufenthalt
 /-!
 # Fragen: Notfall, Ambulanz, Entlassung und Psychiatrie im Spital
 
-Fragen von Patienten, Angehörigen und Betreibern in Österreich zu Notfall, Aufnahme, Ambulanz, Entlassung, Obduktion und Psychiatrie im Spital (§§ 22 bis 26 und 37 bis 38f KAKuG). Die Antworten gelten im Modell, Einzelheiten stehen in den Modulen unter `KAKuG/`. Das KAKuG ist ein Grundsatzgesetz. Im Einzelfall gilt das Krankenanstaltengesetz des Landes. Helfen kann in Österreich die Patientenanwaltschaft des Landes.
+Fragen von Patienten, Angehörigen und Betreibern in Österreich zu Notfall, Aufnahme, Ambulanz, Entlassung, Obduktion und Psychiatrie im Spital (§§ 22 bis 26 und 37 bis 38f, 41 KAKuG). Die Antworten gelten im Modell, Einzelheiten stehen in den Modulen unter `KAKuG/`. Das KAKuG ist ein Grundsatzgesetz. Im Einzelfall gilt das Krankenanstaltengesetz des Landes. Helfen kann in Österreich die Patientenanwaltschaft des Landes.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -59,10 +59,10 @@ theorem frage_freiwillig_in_der_psychiatrie :
 /-! ## Für Betreiber -/
 
 open KAKuG.Psychiatrie in
-/-- **Frage:** Dürfen wir in unserem öffentlichen Spital in Österreich eine geschlossene psychiatrische Station einrichten? **Antwort:** Ja, in einer Abteilung oder Sonderkrankenanstalt für Psychiatrie und mit Bewilligung der Landesregierung (§ 38a KAKuG). Der Bereich muss sich von den offenen unterscheiden, denn offen ist die Regel (§ 38). Eine psychiatrische Abteilung leitet ein Facharzt für Psychiatrie, eine Einheit für Kinder einer für Kinder- und Jugendpsychiatrie (§§ 7 und 38e). Sie müssen Unterbringungen tagesaktuell elektronisch dokumentieren (§ 38d). Das gibt der Bund den Ländern vor, maßgeblich ist das Gesetz Ihres Landes. -/
+/-- **Frage:** Dürfen wir in unserem Spital in Österreich eine geschlossene psychiatrische Station einrichten? **Antwort:** Ja, in einer Abteilung oder Sonderkrankenanstalt für Psychiatrie und mit Bewilligung der Landesregierung (§ 38a KAKuG), auch als privates Haus (§ 41). Der Bereich muss sich von den offenen unterscheiden, denn offen ist die Regel (§ 38). Eine psychiatrische Abteilung leitet ein Facharzt für Psychiatrie, eine Einheit für Kinder einer für Kinder- und Jugendpsychiatrie (§§ 7 und 38e). Sie müssen Unterbringungen tagesaktuell elektronisch dokumentieren (§ 38d). Das gibt der Bund den Ländern vor, maßgeblich ist das Gesetz Ihres Landes. -/
 theorem frage_geschlossene_station :
-    geschlossenErlaubt true true .ja true = .ja ∧ geschlossenErlaubt true true .ja false = .nein ∧ geschlossenErlaubt true true .nein true = .nein ∧ geschlossenErlaubt true false .ja true = .offen ∧
-    leiten true .psychiatrie .abteilung = .ja ∧ leiten true .anderes .abteilung = .nein ∧ leiten true .kinderUndJugendpsychiatrie .fuerKinder = .ja ∧ leiten true .psychiatrie .fuerKinder = .nein ∧ (angaben true false false).any (·.contains .beginnUndEnde) = true := by decide
+    geschlossenErlaubt true .ja true = .ja ∧ geschlossenErlaubt true .ja false = .nein ∧ geschlossenErlaubt true .nein true = .nein ∧ geschlossenErlaubt false .ja true = .offen ∧
+    leiten .psychiatrie .abteilung = .ja ∧ leiten .anderes .abteilung = .nein ∧ leiten .kinderUndJugendpsychiatrie .fuerKinder = .ja ∧ leiten .psychiatrie .fuerKinder = .nein ∧ (angaben false false).contains .beginnUndEnde = true := by decide
 
 open KAKuG.Ambulanz in
 /-- **Frage:** Kann unser Spital in Österreich seine Ambulanz einer Gruppenpraxis übertragen? **Antwort:** Ja, durch einen Vertrag, den die Landesregierung genehmigt (§ 26 Abs 3 KAKuG). Er muss sicherstellen, dass das KAKuG eingehalten wird. Möglich ist das auch mit anderen Spitälern. Eine einzelne Ordination nennt das Gesetz nicht. Das gibt der Bund den Ländern vor, maßgeblich ist das Gesetz Ihres Landes. -/

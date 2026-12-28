@@ -34,6 +34,7 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §22
 
 * **Entlassungsbrief an den Patienten selbst:** Der Satz lautet „diesem oder“ dem Arzt „und“ bei Bedarf weiteren Stellen. Das Modell liest die weiteren Stellen nur zur zweiten Möglichkeit. Man kann sie auch zu beiden lesen.
 * **Obduktion im Privatspital:** § 40 Abs 1 lit b nennt nur unklare Diagnose und Operation. Für eine Anordnung der Behörde und andere Interessen ist das Ergebnis ohne Zustimmung `offen`. Eine Anordnung kann nach anderen Gesetzen trotzdem gelten.
+* **Private Psychiatrien:** Nach § 41 mit § 38f könnten §§ 22 und 24 dort ganz gelten, nicht nur im Rahmen des § 40. Das ist unklar, das Modell rechnet nur nach § 40.
 * **Verstorbener war dagegen:** Dazu sagt § 25 nichts. Bei den Gründen des Abs 1 rechnet das Modell mit der Pflicht zur Obduktion.
 * **Mehrere nächste Angehörige:** Wer dazugehört und ob alle zustimmen müssen, sagt § 25 nicht. Die Zustimmung ist eine Eingabe.
 
