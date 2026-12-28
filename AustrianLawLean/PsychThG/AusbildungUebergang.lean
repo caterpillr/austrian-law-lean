@@ -59,7 +59,7 @@ Abgefragt am 25. Dezember 2026 mit `ris.py judikatur "PThG 2024 §60"` bei VwGH 
 * @nicht-modelliert 20012578/p61/abs6: Fachspezifische Einrichtungen gelten als Fachgesellschaften: Organisationsregel.
 * @nicht-modelliert 20012578/p63/abs2: Günstigkeitsvergleich bei anhängigen Verfahren.
 * @nicht-modelliert 20012578/p63/abs3: Strafen gelten nur für Sachverhalte nach dem Inkrafttreten (Kopf von `PsychThG/Berechtigung.lean`).
-* @nicht-modelliert 20012578/p59/abs2: Behalten von mehr als zwei Berufssitzen (Verweisfehler, siehe `PsychThG/Pflichten.lean`).
+* @nicht-modelliert 20012578/p59/abs2: Behalten von mehr als zwei Berufssitzen: `PsychThG.Berufssitz`.
 * § 64 (Dokumentationen), § 65 (Mitteilungen): nicht Gegenstand dieses Moduls.
 * Das Ausbildungsrecht des alten Gesetzes selbst.
 

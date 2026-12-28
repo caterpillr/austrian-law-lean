@@ -2,14 +2,16 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Berufssitz, Hausbesuch, Online-Psychotherapie und Beendigung (§§ 37 bis 39, § 52 Abs 2 bis 4 PThG 2024)
+# Berufssitz, Hausbesuch, Online-Psychotherapie und Beendigung (§§ 37 bis 39, § 52 Abs 2 bis 4, § 59 Abs 2 PThG 2024)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026. Psychotherapiegesetz 2024 (PThG 2024), BGBl. I Nr. 49/2024, Gesetzesnummer 20012578.
-Dokumentnummern: § 37 `NOR40261808`, § 38 `NOR40261809`, § 39 `NOR40261810`, § 52 `NOR40261823`, § 67 `NOR40271125`.
+Dokumentnummern: § 37 `NOR40261808`, § 38 `NOR40261809`, § 39 `NOR40261810`, § 52 `NOR40261823`, § 59 `NOR40261830`, § 67 `NOR40271125`.
 
 Zitate (am 28. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 37 Abs 2 PThG 2024:** „Jede bzw. jeder Berufsangehörige hat mindestens einen Berufssitz oder Arbeitsort in Österreich zu
   bestimmen. Berufsangehörige dürfen nur zwei Berufssitze haben.“
+* **§ 59 Abs 2 PThG 2024:** „Berufsangehörige, die mit Ablauf des 31. Dezember 2024 mehr als zwei Berufssitze haben, dürfen diese
+  entgegen der Bestimmung des § 37 Abs. 1 behalten.“
 * **§ 37 Abs 4 PThG 2024:** „Die Durchführung einzelner psychotherapeutischer Interventionen kann auch außerhalb des
   Berufssitzes oder Arbeitsortes stattfinden, soweit dies für die psychotherapeutische Leistung notwendig und die Einhaltung aller
   Berufspflichten gewährleistet ist.“
@@ -46,6 +48,9 @@ steht in `PsychThG.Pflichten`.
 * **„fernmündlich jeweils synchron audio- und videobasiert“ (§ 39 Abs 1):** Ob ein Telefonat ohne Bild genügt, ergibt der
   Wortlaut nicht sicher; die Antwort für ein bloßes Telefonat ist `offen`.
 * **Drei Berufssitze:** „nur zwei“ ist eine Höchstzahl; Arbeitsorte (in einem Arbeitsverhältnis) zählen nicht dazu.
+* **Altbestand (§ 59 Abs 2):** Der Verweis auf § 37 Abs 1 meint offenbar § 37 Abs 2 (Seite „Fehler“); das Modell liest ihn so.
+  „diese … behalten“ deckt höchstens so viele Sitze wie am 31. Dezember 2024. Ob nach Aufgabe eines alten Sitzes ein neuer an
+  seine Stelle treten darf, solange es mehr als zwei sind, ist `offen`.
 
 ## Rechtsprechung
 
@@ -72,7 +77,7 @@ Berufssitz nach dem Gesetz von 1990 wurde nicht untersucht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37, 38, 39, 52 PThG 2024 | `ohne_berufssitz_nicht`, `online_ohne_notwendigkeit`, `berufssitze_grenzen`
+-- Modultabelle: §§ 37, 38, 39, 52, 59 PThG 2024 | `ohne_berufssitz_nicht`, `online_ohne_notwendigkeit`, `berufssitze_grenzen`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
@@ -87,10 +92,21 @@ structure Praxis where
   berufssitze : Nat
   /-- Zahl der Arbeitsorte in Österreich (Arbeitsverhältnis). -/
   arbeitsorte : Nat
+  /-- Zahl der Berufssitze mit Ablauf des 31. Dezember 2024 (§ 59 Abs 2). -/
+  berufssitze2024 : Nat
+  /-- Unter den heutigen Berufssitzen sind solche, die es Ende 2024 noch nicht gab. -/
+  neuSeit2025 : Bool
 
-/-- § 37 Abs 2: mindestens ein Berufssitz oder Arbeitsort, höchstens zwei Berufssitze.
-    @key 20012578/p37/abs2 -/
-def praxisZulaessig (p : Praxis) : Bool := 1 ≤ p.berufssitze + p.arbeitsorte && p.berufssitze ≤ 2
+/-- § 37 Abs 2 mit § 59 Abs 2: mindestens ein Berufssitz oder Arbeitsort, höchstens zwei Berufssitze, außer es handelt sich um
+    den behaltenen Altbestand von mehr als zwei.
+    @key 20012578/p37/abs2
+    @key 20012578/p59/abs2 -/
+def praxisZulaessig (p : Praxis) : Wertung :=
+  if p.berufssitze + p.arbeitsorte == 0 then .nein
+  else if p.berufssitze ≤ 2 then .ja
+  else if p.berufssitze2024 < p.berufssitze then .nein
+  else if p.neuSeit2025 then .offen
+  else .ja
 
 /-- § 38 Abs 1, 2: Steht der Ausübung das Fehlen eines Berufssitzes entgegen? `true`, wenn nicht: nicht freiberuflich, oder ein
     Berufssitz, oder vorübergehende Dienstleistung nach § 34.
@@ -166,30 +182,33 @@ def aufbewahrungsendeNachStreichung (gestrichen : Datum) : Datum := gestrichen.p
 /-! ## Mit Stichtag -/
 
 /-- `praxisZulaessig` für den Tag `stichtag`; `none` vor dem Inkrafttreten. -/
-def praxisZulaessigAm (stichtag : Datum) (p : Praxis) : Option Bool :=
+def praxisZulaessigAm (stichtag : Datum) (p : Praxis) : Option Wertung :=
   if Datum.lt stichtag inkraft then none else some (praxisZulaessig p)
 
 /-- `onlineZulaessig` für eine Leistung am Tag `stichtag`; `none` vor dem Inkrafttreten. -/
 def onlineZulaessigAm (stichtag : Datum) (o : Online) : Option Wertung :=
   if Datum.lt stichtag inkraft then none else some (onlineZulaessig o)
 
-example : praxisZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0⟩ = none ∧ praxisZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0⟩ = some true ∧
+example : praxisZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false⟩ = none ∧
+    praxisZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false⟩ = some .ja ∧
     onlineZulaessigAm ⟨2024, 12, 31⟩ ⟨.telefon, .ja, true, .ja⟩ = none ∧
     onlineZulaessigAm ⟨2025, 1, 1⟩ ⟨.telefon, .ja, true, .ja⟩ = some .offen := by decide
 
 /-! ## Sätze -/
 
 /-- Freiberuflich ohne Berufssitz geht nicht, auch mit Arbeitsort; vorübergehende Dienstleistung braucht keinen. -/
-theorem ohne_berufssitz_nicht (n : Nat) :
-    berufssitzErfordernisErfuellt true false ⟨0, n⟩ = false ∧
-    berufssitzErfordernisErfuellt true true ⟨0, n⟩ = true ∧
-    berufssitzErfordernisErfuellt false false ⟨0, n⟩ = true := by
+theorem ohne_berufssitz_nicht (n m : Nat) (b : Bool) :
+    berufssitzErfordernisErfuellt true false ⟨0, n, m, b⟩ = false ∧
+    berufssitzErfordernisErfuellt true true ⟨0, n, m, b⟩ = true ∧
+    berufssitzErfordernisErfuellt false false ⟨0, n, m, b⟩ = true := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-- Zwei Berufssitze ja, drei nein; gar kein Ort nein. -/
+/-- Zwei Berufssitze ja, drei neue nein; drei alte bleiben, vier statt drei nicht. -/
 theorem berufssitze_grenzen :
-    praxisZulaessig ⟨2, 3⟩ = true ∧ praxisZulaessig ⟨3, 0⟩ = false ∧ praxisZulaessig ⟨0, 1⟩ = true ∧
-    praxisZulaessig ⟨0, 0⟩ = false := by decide
+    praxisZulaessig ⟨2, 3, 0, false⟩ = .ja ∧ praxisZulaessig ⟨3, 0, 2, false⟩ = .nein ∧
+    praxisZulaessig ⟨3, 0, 3, false⟩ = .ja ∧ praxisZulaessig ⟨4, 0, 3, false⟩ = .nein ∧
+    praxisZulaessig ⟨3, 0, 4, true⟩ = .offen ∧ praxisZulaessig ⟨0, 1, 0, false⟩ = .ja ∧
+    praxisZulaessig ⟨0, 0, 3, false⟩ = .nein := by decide
 
 /-- Ohne Notwendigkeit oder ohne Einvernehmen keine Online-Psychotherapie, was auch sonst gilt. -/
 theorem online_ohne_notwendigkeit (o : Online) (h : o.notwendig = .nein ∨ o.einvernehmen = false) :
@@ -203,8 +222,8 @@ theorem online_formen :
     onlineZulaessig ⟨.telefon, .ja, true, .ja⟩ = .offen ∧
     onlineZulaessig ⟨.schriftlichOderZeitversetzt, .ja, true, .ja⟩ = .nein := by decide
 
-example : giltAlsBeendet ⟨0, 0⟩ true false = true ∧ giltAlsBeendet ⟨0, 0⟩ false false = false ∧
-    giltAlsBeendet ⟨1, 0⟩ true false = false ∧ giltAlsBeendet ⟨0, 0⟩ true true = false := by decide
+example : giltAlsBeendet ⟨0, 0, 0, false⟩ true false = true ∧ giltAlsBeendet ⟨0, 0, 0, false⟩ false false = false ∧
+    giltAlsBeendet ⟨1, 0, 0, false⟩ true false = false ∧ giltAlsBeendet ⟨0, 0, 0, false⟩ true true = false := by decide
 
 example : aufbewahrungsendeNachStreichung ⟨2027, 3, 1⟩ = ⟨2037, 3, 1⟩ := by decide +kernel
 
