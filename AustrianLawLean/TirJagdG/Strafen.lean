@@ -42,6 +42,12 @@ und zum Verfall. Zur Absatzgliederung früherer Fassungen:
 * § 70 Abs 5 (Ausspruch des Verlusts der Fähigkeit, eine Jagdkarte zu erlangen).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 10000088/p70/abs4: Versuch ist strafbar: Es gilt derselbe Rahmen, eine eigene Rechenregel nennt der Text nicht.
+* @nicht-modelliert 10000088/p70/abs5: Verlust der Fähigkeit, eine Jagdkarte zu erlangen: Ermessen ohne genannte Voraussetzungen; nicht gerechnet.
+* @nicht-modelliert 10000088/p70/abs6: Übermittlung der Entscheidungen an den Jägerverband: Verwaltungsvorgang.
 -/
 
 -- Modultabelle: § 70 TJG 2004 | `rahmen_grenze`

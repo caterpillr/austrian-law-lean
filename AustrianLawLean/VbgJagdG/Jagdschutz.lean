@@ -65,6 +65,13 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modellierte Stellen
 
 * @nicht-modelliert 20000567/p51/abs1: Einrichtung eines ständigen Jagdschutzdienstes: Aufgabenzuweisung ohne Zahl oder Frist.
+* @nicht-modelliert 20000567/p51/abs5: Angelobung, Ausweis und Abzeichen.
+* @nicht-modelliert 20000567/p52/abs2: Prüfungskommission.
+* @nicht-modelliert 20000567/p52/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 20000567/p52/abs6: Anerkennung von Ausbildungsnachweisen: Die Funktionen nehmen „bestanden oder anerkannt“ als Eingabe.
+* @nicht-modelliert 20000567/p53/abs1: Aufsichts- und Meldepflichten ohne Zahl oder Frist.
+* @nicht-modelliert 20000567/p53/abs2: Beratung und Maßnahmen bei Gefahr im Verzug: Wertung ohne gerechnete Grenze.
+* @nicht-modelliert 20000567/p53/abs3: Befugnisse zur Identitätsfeststellung und Beschlagnahme: nicht gerechnet; die Festnahme steht in Abs. 4.
 -/
 
 -- Modultabelle: §§ 51 bis 53 Vlbg. JagdG | `flaeche_grenze`, `wiederholung_grenze`
@@ -118,14 +125,19 @@ def dienstDauerZulaessig (dienstMonate nutzungMonate : Nat) (tag : Datum) : Opti
 
 /-- § 52 Abs 1 Satz 1: Kann die Person bestellt werden? Staatsbürgerschaft, Jagdkarte, Eignung (Wertung), Verfügbarkeit und
     bestandene oder nach § 52 Abs 6 anerkannte Jagdschutzprüfung (`pruefung`).
-    @key 20000567/p52/abs1/satz1 -/
+    @key 20000567/p52/abs1/satz1
+    @key 20000567/p52/abs1/lita
+    @key 20000567/p52/abs1/litb
+    @key 20000567/p52/abs1/litc
+    @key 20000567/p52/abs1/litd
+    @key 20000567/p52/abs1/lite -/
 def bestellbar (oesterreicher jagdkarte verfuegbar pruefung : Bool) (eignung : Wertung) (tag : Datum) : Option Wertung :=
   if Datum.lt tag ab52 then none
   else some (Wertung.und (.ofBool (oesterreicher && jagdkarte && verfuegbar && pruefung)) eignung)
 
 /-- § 52 Abs 1 Satz 2: Darf ein Organ für diese Fläche zuständig sein? Bis 1 800 Hektar jedes, darüber nur Berufsjäger oder
     bei geringem Umfang.
-    @key 20000567/p52/abs1/satz2 -/
+    @key 20000567/p52/abs1/s1 -/
 def flaecheZulaessig (hektar : Nat) (berufsjaeger geringerUmfang : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag ab52 then none else some (decide (hektar ≤ 1800) || berufsjaeger || geringerUmfang)
 
