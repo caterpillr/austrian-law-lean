@@ -83,6 +83,14 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 * § 10 Abs 2 Satz 1 (amtliches Formblatt) und die monatliche Übergabe der Protokolle an die Gemeinde (Abs 2 Satz 2; die
   zehnjährige Aufbewahrung ist modelliert), § 11 Abs 1 (Verordnung über die Formblätter).
 * § 12 Abs 1 (wer anordnet und wer die Kosten trägt) und § 13 Abs 1, Abs 4 (Raum, Vernähen, Reinigen).
+
+@nicht-modelliert 20000024/p5/abs2: Auskunftspflicht ohne Zahl oder Frist, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p7/abs1: Beschau ‚ehestmöglich‘, ohne Zahl oder Frist, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p7/abs3: medizinische Feststellungen, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p11/abs1: Verordnungsermächtigung für die Formblätter
+@nicht-modelliert 20000024/p12/abs1: Zuständigkeit für die Anordnung und Kostentragung, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs1: Anforderungen an den Obduktionsraum, in diesem Paket nicht modelliert
+@nicht-modelliert 20000024/p13/abs4: Vernähen und Reinigen der Leiche, in diesem Paket nicht modelliert
 -/
 
 -- Modultabelle: §§ 4, 5, 7, 10, 11, 12, 13, 14, 15 StLBG (Steiermark) | `rang_nach_frueherem`, `protokoll_zehn_jahre`, `totgeburt_aerztin_immer` (ausgewiesen)
