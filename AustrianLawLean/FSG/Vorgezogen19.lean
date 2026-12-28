@@ -31,11 +31,8 @@ Nicht abgefragt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10012723/p19/abs2/satz1: Bewilligung der Ausbildungsfahrten nach § 122 KFG; dort unter anderem Begleiter mit Lenkberechtigung seit mindestens sieben Jahren und 0,1 Promille auch für den Begleiter. Das KFG
-  wird eigens formalisiert.
-* @nicht-modelliert 10012723/p19/abs2/satz3: Aufsicht eines Begleiters.
+* Die Bewilligung der Ausbildungsfahrten, der Begleiter und die Tafel am Auto (Abs 2 Satz 1, 3 und 5 mit § 122 KFG): siehe `KFG/Uebungsfahrten`.
 * @nicht-modelliert 10012723/p19/abs2/satz4: Fahrtenprotokoll.
-* @nicht-modelliert 10012723/p19/abs2/satz5: Kennzeichnung des Fahrzeugs.
 * @nicht-modelliert 10012723/p19/abs3/satz4: gleichmäßige Verteilung der Fahrten (‚möglichst‘).
 * @nicht-modelliert 10012723/p19/abs4/satz1: Verordnungsermächtigung.
 * @nicht-modelliert 10012723/p19/abs4/z1: Form der Antragstellung und Ausbildungsberechtigung.
