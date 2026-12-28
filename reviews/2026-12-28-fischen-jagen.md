@@ -46,3 +46,7 @@ Strafen (acht Länder), Behinderung (Kärnten, Salzburg, Tirol, Wien) und § 39 
 
 * **Salzburg:** Die Begleitperson braucht eine gültige Fischerkarte und die Erlaubnis des Bewirtschafters (§ 2 Z 6). Sie muss keine Erlaubnisse vergeben können. Den Nachweis der Behinderung muss man mitführen (§ 15 Abs 3 Z 2).
 * **Verfall:** Die Tabelle nannte ihn nur bei Oberösterreich und Vorarlberg, es gibt ihn aber in allen neun Ländern, mit verschiedenen Voraussetzungen. Jetzt steht er als allgemeiner Hinweis über der Tabelle, mit der Steiermark als Beispiel (§ 26a).
+
+## Gate
+
+Volles Gate am 28. Dezember 2026 auf `368de85d2`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
