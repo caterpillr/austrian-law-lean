@@ -34,7 +34,7 @@ theorem frage_sbg_ein_mitglied_frueher :
     SbgGO.Haushalt.einberufungsPflicht 1 8 ⟨2026, 3, 4⟩ = some true := by decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde mit 1 000 000 Euro Einzahlungen aus der operativen Gebarung (abzüglich der
-Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro in Euro, die nicht endfällig sind. Braucht sie dafür eine
+Interessentenbeiträge) will Kassenkredite über zusammen 50 000 Euro aufnehmen (in Euro, nicht endfällig). Braucht sie dafür eine
 Genehmigung nach § 69 Abs 1 der Salzburger Gemeindeordnung?
 **Antwort:** Nein, in Salzburg ist bis 5 % nach § 69 Abs 1 Z 3 keine nötig; weitergehende Genehmigungsvorbehalte bleiben
 unberührt. Wäre der Kredit endfällig, ist offen, ob eine nötig ist, weil die Z 2 auch endfällige Kredite nennt. -/
