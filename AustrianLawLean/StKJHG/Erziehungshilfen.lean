@@ -44,12 +44,15 @@ unverzüglich erforderliche Erziehungshilfen zu gewähren und die notwendigen An
 * LVwG Steiermark 40.14-2407/2025 (11. 7. 2025), ECLI:AT:LVWGST:2025:LVwG.40.14.2407.2025.5 (Rechtssatz): »Nach der
   Rechtsprechung des VwGH ist die Jugendwohlfahrtsbehörde bei der Gewährung von Hilfen zur Erziehung nicht zu hoheitlichem
   Einschreiten ermächtigt.« (VwGH 93/11/0221, 2011/11/0055, beide zum Jugendwohlfahrtsrecht vor diesem Gesetz). Über die Erziehungshilfe wird nicht mit Bescheid entschieden; ohne
-  Zustimmung ist das Gericht anzurufen (`grundlage`).
+  Zustimmung ist nach § 30 Abs 1 das Gericht anzurufen (`grundlage`).
 * VwGH 2011/11/0005 (26. 6. 2012), ECLI:AT:VWGH:2012:2011110005.X02 (Rechtssatz, zum Jugendwohlfahrtsgesetz 1991): Bei der
   Gewährung von Hilfen zur Erziehung schreitet die Behörde nicht hoheitlich ein; die Verwaltungsverfahrensgesetze gelten
   insoweit nicht.
 * Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg) und `JWG Stmk 1991` (Vwgh): keine weitere Entscheidung
-  zu §§ 24 bis 30.
+  zu §§ 24 bis 30 außer der folgenden.
+* VwGH Ra 2024/11/0149 (22. 10. 2025), Rechtssatz 4, ECLI:AT:VWGH:2025:RA2024110149.L03: Die Betreuung junger Erwachsener bei
+  Pflegepersonen (§ 31) knüpft an die Umschreibung der vollen Erziehung in § 28 Abs 2 an; deshalb stehen die Leistungen des § 34
+  auch dann zu. Betrifft die hier nicht modellierten Formen des § 28 Abs 2.
 
 ## Lesarten
 
@@ -152,7 +155,7 @@ inductive Grundlage where
   | gerichtsantrag
   /-- § 30 Abs 2: sofort gewähren und Anträge stellen. -/
   | sofortUndAntrag
-  /-- § 30 Abs 2 bei Einverständnis: sofort gewähren; welche Anträge dann „notwendig“ sind, ist offen. -/
+  /-- § 30 Abs 2 bei Einverständnis oder noch bestehender Vereinbarung: sofort gewähren; welche Anträge dann „notwendig“ sind, ist offen. -/
   | sofortAntragOffen
   deriving DecidableEq, Repr
 
@@ -190,13 +193,13 @@ def jahresueberpruefung (letzte heute : Datum) : Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ohne Hilfeplan sind die Voraussetzungen nicht erfüllt, solange keine Gefahr im Verzug ist. -/
+/-- Ohne Hilfeplan sind die Voraussetzungen nicht erfüllt, wenn keine Gefahr im Verzug ist und keine Alt-Hilfe (§ 50 Abs 1)
+weiterzuführen ist. -/
 theorem stkjhg_keine_hilfe_ohne_hilfeplan (stichtag : Datum) (h : Datum.lt stichtag ⟨2013, 12, 31⟩ = false) (abklaerung : Bool) :
     voraussetzungen stichtag abklaerung false false false = .nein := by
   simp [voraussetzungen, h]
 
-/-- Ohne Zustimmung wird die Hilfe nie auf eine Vereinbarung gestützt; eine bestehende, nicht aufgekündigte bleibt aber als
-offene Frage sichtbar (`kuendigungFehlt`). -/
+/-- Ohne Zustimmung wird die Hilfe nie auf eine Vereinbarung gestützt. -/
 theorem stkjhg_ohne_zustimmung_nie_vereinbarung (stichtag : Datum) (gefahr schriftlich besteht : Bool) :
     grundlage stichtag gefahr false schriftlich besteht ≠ some .vereinbarung := by
   unfold grundlage

@@ -35,12 +35,13 @@ denn, wichtige Gründe sprechen dagegen.“
 
 * Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
   Steiermark‘: keine Entscheidung zu §§ 4 oder 6 unter den angezeigten Treffern.
+* Auch die Suche nach der Norm `KJHG Stmk 2013` (Vwgh, Lvwg) zeigt keinen Rechtssatz zu §§ 4 oder 6.
 
 ## Lesarten
 
 * **Hauptwohnsitz und gewöhnlicher Aufenthalt.** „Mangels eines solchen“ kann heißen: Jeder Hauptwohnsitz verdrängt den
   gewöhnlichen Aufenthalt, oder nur ein Hauptwohnsitz in der Steiermark. `wohnsitzErfuellt` lässt den Fall `offen`; die
-  Bezirksfunktionen nennen dann keinen Bezirk (`none`, außer der Handlungsbezirk bei Gefahr im Verzug). Der Wortlaut nennt mehrere Personen (Eltern, Kinder, junge Erwachsene); das
+  Bezirksfunktionen nennen dann keinen Bezirk (`none`, außer dem Handlungsbezirk bei Gefahr im Verzug vor der Verständigung). Der Wortlaut nennt mehrere Personen (Eltern, Kinder, junge Erwachsene); das
   Modell prüft eine Person, auf deren Wohnsitz es im Einzelfall ankommt (Eingabe).
 * **Gefahr im Verzug (§ 4 Abs 1).** Dann genügt der tatsächliche Aufenthalt in der Steiermark, auch bei Hauptwohnsitz anderswo.
 
@@ -96,11 +97,13 @@ def leistungTrotzUnterbringung (stichtag : Datum) (volleErziehung : Bool) (gruen
 /-- § 6 Abs 2: Zuständiger Bezirk bei Gefahr im Verzug. Vor der Verständigung der nach Abs 1 zuständigen Behörde ist jene
 zuständig, in deren Bereich zu handeln ist (`handlungsbezirk`); mit der Verständigung geht die Zuständigkeit auf den Bezirk
 nach Abs 1 über. Ohne maßgebenden Wohnsitz in der Steiermark bleibt beim Handlungsbezirk (Lesart: es gibt keine nach Abs 1
-zuständige Behörde). `none` vor dem 31. 12. 2013. -/
+zuständige Behörde). Bei Hauptwohnsitz außerhalb und gewöhnlichem Aufenthalt in der Steiermark ist nach der Verständigung
+offen, ob es eine solche Behörde gibt: `none`. `none` auch vor dem 31. 12. 2013. -/
 def zustaendig (stichtag : Datum) (gefahrImVerzug verstaendigt : Bool) (handlungsbezirk : Nat) (w : Wohnlage) : Option Nat :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else if !gefahrImVerzug then massgebenderBezirk w
   else if !verstaendigt then some handlungsbezirk
+  else if (massgebenderBezirk w).isNone && w.hatHauptwohnsitz && w.gewoehnlicherAufenthaltBezirk.isSome then none
   else some ((massgebenderBezirk w).getD handlungsbezirk)
 
 /-- § 6 Abs 5: Bleibt die bestehende Zuständigkeit aufrecht, wenn das Kind in voller Erziehung anderswo untergebracht wird
@@ -148,7 +151,9 @@ def beispielNotfall : Wohnlage := ⟨true, some 2, some 7, some 7⟩
 example : zustaendig ⟨2026, 5, 1⟩ true false 7 beispielNotfall = some 7 := by decide
 example : zustaendig ⟨2026, 5, 1⟩ true true 7 beispielNotfall = some 2 := by decide
 example : zustaendig ⟨2026, 5, 1⟩ false false 7 beispielNotfall = some 2 := by decide
-example : zustaendig ⟨2026, 5, 1⟩ true true 7 beispielBesuch = some 7 := by decide
+example : zustaendig ⟨2026, 5, 1⟩ true true 7 beispielBesuch = none := by decide
+example : zustaendig ⟨2026, 5, 1⟩ true false 7 beispielBesuch = some 7 := by decide
+example : zustaendig ⟨2026, 5, 1⟩ true true 7 beispielDurchreise = some 7 := by decide
 example : eignungsBezirk ⟨2026, 5, 1⟩ beispielNotfall = some 2 := by decide
 example : zustaendigkeitBleibt ⟨2026, 5, 1⟩ true true .nein = .ja := by decide
 example : zustaendigkeitBleibt ⟨2026, 5, 1⟩ true true .ja = .nein := by decide

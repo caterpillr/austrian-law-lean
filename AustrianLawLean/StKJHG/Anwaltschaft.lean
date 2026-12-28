@@ -32,6 +32,7 @@ Tätigkeitsbericht zu erstatten.“
 
 * Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
   Steiermark‘: keine Entscheidung zu §§ 39 oder 40 unter den angezeigten Treffern.
+* Auch die Suche nach der Norm `KJHG Stmk 2013` (Vwgh, Lvwg) zeigt keinen Rechtssatz zu §§ 39 oder 40.
 
 ## Lesarten
 
@@ -39,6 +40,9 @@ Tätigkeitsbericht zu erstatten.“
   keiner vor, ist die Antwort deshalb `offen`, nicht `nein`.
 * **Bericht alle zwei Jahre.** Bis zum zweiten Jahrestag des letzten Berichts ist die Pflicht eingehalten; sind zwei ganze
   Kalenderjahre ohne Bericht verstrichen, nicht; dazwischen `offen` (wie bei der Überprüfung nach § 26 Abs 2).
+
+* **Vor 2014 Bestellte.** `fuehrtGeschaefte` wendet § 39 Abs 2 am geprüften Tag auch auf Personen an, die vor dem
+  31. 12. 2013 bestellt wurden; eine Übergangsregel dafür ist nicht gelesen.
 
 ## Geltungsbeginn
 

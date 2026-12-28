@@ -45,8 +45,10 @@ Anleitung einer Fachkraft zulässig, sofern Art und Umfang der Tätigkeit keine 
 * VwGH 2001/11/0158 (14. 9. 2004), ECLI:AT:VWGH:2004:2001110158.X02 (Rechtssatz, zum früheren Jugendwohlfahrtsgesetz 1991):
   Ein zwingend vorgesehener Mängelbehebungsbescheid kann nicht durch Empfehlungen ersetzt werden. Für § 7 Abs 5 nur eine
   Analogie.
-* Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg) und `JWG Stmk 1991` (Vwgh): keine Entscheidung zu §§ 9
-  oder 32.
+* VwGH Ra 2020/11/0227 (4. 5. 2023), ECLI:AT:VWGH:2023:RA2020110227.L02 und .L03 (Rechtssätze): Beschäftigte Fachkräfte
+  (§ 9) sind keine nach § 7 zu bewilligenden Einzelpersonen; eine bescheidmäßige Feststellung der Eignung als Fachkraft war im
+  entschiedenen Fall nicht zulässig. Keine Rechtsfolge zu § 9 Abs 1 darüber hinaus.
+* Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg) und `JWG Stmk 1991` (Vwgh): keine Entscheidung zu § 32.
 
 ## Lesarten
 
@@ -67,8 +69,7 @@ Anerkennungen von Einrichtungen der freien Jugendwohlfahrt (§ 10a Abs 1) „ble
 
 * § 7 Abs 6 (Auskunfts-, Vorlage- und Übermittlungspflichten): Pflichten ohne eigene Zahl; die Strafe in `Strafen`.
 * § 9 Abs 2 (Verordnung über Ausbildung und Zahl der Fachkräfte) und Abs 3 (Fortbildung, Supervision).
-* § 50 Abs 3 Satz 3 (ergänzende Auflagen bei Abweichungen) ist nur als Befugnis erwähnt; § 8 (fachliche Ausrichtung,
-  Pilotprojekte).
+* § 50 Abs 3 Satz 3 (ergänzende Auflagen bei Abweichungen) ist nur als Befugnis erwähnt; § 8 (fachliche Ausrichtung).
 -/
 
 -- Modultabelle: §§ 7, 9, 32, 50 Abs 3 bis 5 StKJHG | `stkjhg_ein_fehlendes_merkmal_nicht_geeignet`, `stkjhg_widerruf_geht_maengeln_vor`, `stkjhg_ohne_antrag_keine_bewilligung`
@@ -143,14 +144,16 @@ def aufsichtsfolge (stichtag : Datum) (voraussetzungenNochErfuellt : Wertung) (m
     | .offen => .offen)
 
 /-- § 7 Abs 7 und 8: Kann von Eignungsfeststellung und Leistungsvertrag abgesehen werden? Für Einzelpersonen, deren Eignung
-berufsrechtlich vorliegt (Abs 7), und für Einrichtungen (nicht Einzelpersonen), die Kinder und Jugendliche betreuen und eine
-adäquate Bewilligung nach einem anderen Gesetz haben (Abs 8).
+berufsrechtlich vorliegt (Abs 7), und für Einrichtungen, die Kinder und Jugendliche betreuen und eine
+adäquate Bewilligung nach einem anderen Gesetz haben (Abs 8). Ob eine Einzelperson eine Einrichtung im Sinn des Abs 8 ist, ist
+`offen` (nach VwGH Ra 2020/11/0227 nur ‚in Ausnahmefällen‘).
 `ja` heißt: Der Träger kann absehen, muss es aber nicht. -/
 def absehenMoeglich (stichtag : Datum) (einzelperson : Bool) (berufsrechtlichGeeignet : Wertung)
     (betreutKinder : Bool) (adaequateAndereBewilligung : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else Wertung.oder (Wertung.und (.ofBool einzelperson) berufsrechtlichGeeignet)
-    (Wertung.und (.ofBool (!einzelperson && betreutKinder)) adaequateAndereBewilligung)
+    (Wertung.und (.ofBool betreutKinder)
+      (Wertung.und (if einzelperson then .offen else .ja) adaequateAndereBewilligung))
 
 /-- § 32 Abs 3: Darf der Träger eine eigene sozialpädagogische Einrichtung betreiben? Die Voraussetzungen für eine
 Eignungsfeststellung „müssen“ vorliegen. Ausgewiesen: gibt bis auf den Stichtag die Eingabe weiter. -/
@@ -250,7 +253,8 @@ example : absehenMoeglich ⟨2026, 1, 1⟩ true .ja false .nein = .ja := by deci
 example : absehenMoeglich ⟨2026, 1, 1⟩ false .ja true .nein = .nein := by decide
 example : absehenMoeglich ⟨2026, 1, 1⟩ false .nein true .ja = .ja := by decide
 example : absehenMoeglich ⟨2026, 1, 1⟩ false .nein false .ja = .nein := by decide
-example : absehenMoeglich ⟨2026, 1, 1⟩ true .nein true .ja = .nein := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ true .nein true .ja = .offen := by decide
+example : absehenMoeglich ⟨2026, 1, 1⟩ true .nein false .ja = .nein := by decide
 example : eigeneEinrichtungZulaessig ⟨2026, 1, 1⟩ .nein = .nein := by decide
 /-- Muster: eine sonstige geeignete Person ohne Anleitung. -/
 def musterOhneAnleitung : Einsatz := ⟨false, .nein, .nein, .ja, false, .ja⟩

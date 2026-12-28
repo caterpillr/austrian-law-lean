@@ -30,6 +30,7 @@ Bezirksverwaltungsbehörden haben alle übrigen Aufgaben wahrzunehmen.“
 
 * Suchen (28. 12. 2026) nach der Norm `StKJHG` (Vwgh, Lvwg, Justiz) und den Wörtern ‚Kinder- und Jugendhilfegesetz
   Steiermark‘: keine Entscheidung zu §§ 36 bis 38 unter den angezeigten Treffern.
+* Auch die Suche nach der Norm `KJHG Stmk 2013` (Vwgh, Lvwg) zeigt keinen Rechtssatz zu §§ 36 bis 38.
 
 ## Lesarten
 
@@ -37,7 +38,8 @@ Bezirksverwaltungsbehörden haben alle übrigen Aufgaben wahrzunehmen.“
   die „insbesondere“ in Betracht zu ziehen sind: Sie bilden eine Wertung (`persoenlich`). Die Vorstrafe und der fehlende
   Nachweis der Qualifizierung schließen die Eignung unabhängig davon aus.
 * **Vermittlung durch Private.** Abs 1 Satz 2 erlaubt Beratung, Vorbereitung, Begleitung und Berichte; Vermittlung und
-  Eignungsfeststellung sind vorbehalten. Zu anderen Tätigkeiten (etwa Urkundenübermittlung) sagt Abs 1 nichts: `none`.
+  Eignungsfeststellung sind vorbehalten. `privatDarf` meint mit Beratung, Vorbereitung und Begleitung nur die der
+  Adoptivwerber. Zu anderen Tätigkeiten (etwa Urkundenübermittlung) sagt Abs 1 nichts: `none`.
 
 ## Geltungsbeginn
 
@@ -70,7 +72,8 @@ inductive Taetigkeit where
   deriving DecidableEq, Repr
 
 /-- § 36 Abs 1: Darf eine private Kinder- und Jugendhilfeeinrichtung die Tätigkeit ausüben? Vermittlung und Eignungsfeststellung
-sind dem Träger vorbehalten; die in Satz 2 genannten sind zulässig; sonst sagt Abs 1 nichts. -/
+sind dem Träger vorbehalten; die in Satz 2 genannten sind zulässig (Beratung, Vorbereitung und Begleitung nur von
+Adoptivwerbern; zur Arbeit mit leiblichen Eltern, § 37 Z 1, sagt Satz 2 nichts); sonst sagt Abs 1 nichts. -/
 def privatDarf (stichtag : Datum) (t : Taetigkeit) : Option Bool :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then none
   else match t with

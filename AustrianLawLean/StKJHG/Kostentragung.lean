@@ -34,7 +34,7 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 
 * VwGH Ra 2017/11/0257 (15. 12. 2017), ECLI:AT:VWGH:2017:RA2017110257.L03 (Rechtssatz): Über den Kostenzuschuss nach § 43 Abs 3
   wird nicht mit Bescheid entschieden (Privatwirtschaftsverwaltung, § 5 Abs 2). Wer ihn begehrt, bekommt also keinen Bescheid;
-  das Modell kennt keinen.
+  das Modell kennt keinen. Die Entscheidung erging zur Fassung vor dem 19. 12. 2017.
 * Suchen (28. 12. 2026) nach den Normen `KJHG Stmk 2013` (Vwgh, Lvwg): keine Entscheidung zu § 45. Die OGH-Rechtssätze RS0134319 und RS0135490
   betreffen den Kostenersatz (§ 44, `StKJHG.JungeErwachsene`).
 
@@ -45,13 +45,18 @@ Verwaltungsabgaben und Kommissionsgebühren befreit.“
 * **Ab Antragstellung.** Der Tag des Antrags zählt mit.
 * **Rückerstattung.** Zurückzuerstatten ist, was *durch* die Verletzung der Meldepflicht zu Unrecht empfangen wurde. Für Beträge,
   die aus anderen Gründen zu Unrecht gezahlt wurden, ordnet Abs 5 nichts an (`none`).
+* **Wer melden muss.** Abs 5 nennt die nach ‚Abs. 1 und 3‘ Antragsberechtigten. Abs 1 der geltenden Fassung kennt keine
+  Antragsberechtigten, der Antrag steht in Abs 2. Nach dem Wortlaut trifft die Pflicht Antragsteller nach Abs 2 nicht; die
+  Gegenlesart (ein bei der Umstellung der Absätze nicht angepasster Verweis, gemeint ist Abs 2) ist möglich. `rueckerstattung`
+  gibt für Abs 2 `none`, nicht `nein`.
 
 ## Geltungsbeginn
 
 § 42 seit 31. 12. 2013; Abs 2 in der heutigen Fassung seit 1. 1. 2024 (§ 51a Abs 5). Die frühere Fassung (`LST40014828`) wurde
 gelesen: Der Rückersatz nach § 44 galt schon, die Kosten trugen zunächst Sozialhilfeverbände oder Städte mit eigenem Statut.
-§ 43 Abs 2 in der heutigen Gestalt seit 19. 12. 2017 (davor, `LST40014829`, keine Anträge von Pflegepersonen nach Abs 1), die
-Höchstgrenze des Abs 3 seit 19. 12. 2017 (`LST40022295`, damals mit Verweis auf § 34 Abs 2), Abs 4 und 5 seit 31. 12. 2013.
+§ 43 Abs 2 in der heutigen Gestalt seit 19. 12. 2017 (davor, `LST40014829`, keine Anträge von Pflegepersonen nach Abs 1;
+`zuschussMoeglich` gibt davor `offen`). Die Höchstgrenze für Pflegepersonen mit übertragenem Erziehungsrecht (heute Abs 3) stand
+schon in der Stammfassung (`LST40014829`, mit Verweis auf § 34 Abs 2), ebenso Abs 4 und 5 (seit 31. 12. 2013).
 Vor diesen Tagen geben die Funktionen `offen` oder `none`.
 
 ## Nicht modelliert
@@ -126,15 +131,16 @@ def zuschussMoeglich (tag : Datum) (a : Antrag) : Wertung :=
 /-- § 43 Abs 3: Höchstbetrag des Zuschusses für frühere Pflegepersonen, denen das Gericht das Erziehungsrecht übertragen hat
 (Kind war in voller Erziehung bei ihnen): das durch Verordnung festgelegte Pflegekindergeld, beide Beträge für denselben
 Zeitraum wie dieses. Ein höherer Betrag wird gedeckelt.
-`none` vor dem 19. 12. 2017. -/
+`none` vor dem 31. 12. 2013. -/
 def zuschussHoechstens (tag : Datum) (pflegekindergeldCent betragCent : Nat) : Option Nat :=
-  if Datum.lt tag ⟨2017, 12, 19⟩ then none else some (min betragCent pflegekindergeldCent)
+  if Datum.lt tag ⟨2013, 12, 31⟩ then none else some (min betragCent pflegekindergeldCent)
 
-/-- § 43 Abs 5: Rückerstattung. `ja`: der Betrag wurde durch Verletzung der Meldepflicht zu Unrecht empfangen; `none`: Abs 5
-ordnet nichts an (nicht zu Unrecht oder nicht durch die Verletzung). -/
-def rueckerstattung (tag : Datum) (zuUnrecht durchMeldeverletzung : Bool) : Option Bool :=
+/-- § 43 Abs 5: Rückerstattung. `antragNachAbs3`: der Empfänger war nach Abs 3 antragsberechtigt. `some true`: der Betrag wurde
+durch Verletzung der Meldepflicht zu Unrecht empfangen; `none`: Abs 5 ordnet nach seinem Wortlaut nichts an (nicht zu Unrecht,
+nicht durch die Verletzung, oder Antragsteller nach Abs 2, siehe Lesarten). -/
+def rueckerstattung (tag : Datum) (antragNachAbs3 zuUnrecht durchMeldeverletzung : Bool) : Option Bool :=
   if Datum.lt tag ⟨2013, 12, 31⟩ then none
-  else if zuUnrecht && durchMeldeverletzung then some true else none
+  else if antragNachAbs3 && zuUnrecht && durchMeldeverletzung then some true else none
 
 /-- Gegenstand nach § 45. -/
 inductive Akt where
@@ -182,14 +188,16 @@ example : zuschussMoeglich ⟨2026, 3, 10⟩ { musterAntrag with antragsberechti
 example : zuschussMoeglich ⟨2026, 3, 10⟩ { musterAntrag with eigenstaendigkeitErwartet := .nein } = .nein := by decide
 example : zuschussHoechstens ⟨2026, 3, 10⟩ 60000 70000 = some 60000 := by decide
 example : zuschussHoechstens ⟨2026, 3, 10⟩ 60000 50000 = some 50000 := by decide
-example : zuschussHoechstens ⟨2017, 12, 18⟩ 60000 50000 = none := by decide
+example : zuschussHoechstens ⟨2017, 12, 18⟩ 60000 70000 = some 60000 := by decide
+example : zuschussHoechstens ⟨2013, 12, 30⟩ 60000 50000 = none := by decide
 example : kosten ⟨2026, 1, 1⟩ .unterstuetzungDerErziehung = some .unentgeltlich := by decide
 example : kosten ⟨2026, 1, 1⟩ .sonstigePraeventivhilfe = some .inanspruchnehmende := by decide
 example : kosten ⟨2026, 1, 1⟩ .volleErziehung = some .rueckersatzUnterhaltspflichtige := by decide
 example : kosten ⟨2023, 12, 31⟩ .jungeErwachsene = some .rueckersatzUnterhaltspflichtige := by decide
 example : kosten ⟨2013, 12, 30⟩ .praeventivBeratung = none := by decide
-example : rueckerstattung ⟨2026, 1, 1⟩ true true = some true := by decide
-example : rueckerstattung ⟨2026, 1, 1⟩ true false = none := by decide
+example : rueckerstattung ⟨2026, 1, 1⟩ true true true = some true := by decide
+example : rueckerstattung ⟨2026, 1, 1⟩ true true false = none := by decide
+example : rueckerstattung ⟨2026, 1, 1⟩ false true true = none := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .vereinbarung = some true := by decide
 example : abgabenfrei ⟨2026, 1, 1⟩ .sonstiges = none := by decide
 
