@@ -3289,6 +3289,14 @@
       "dateien": [
         "AustrianLawLean/BgldLBG/Anlagen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimG Krnt 1996 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aufsicht.lean"
+      ]
     }
   ]
 }

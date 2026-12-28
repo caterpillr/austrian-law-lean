@@ -246,6 +246,171 @@
         "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
       ],
       "notiz": "Abs 52"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "NOR40232184",
+      "hash": "sha256:20f63cbb2c88a5327ca9dae2161bda9f423010e1ecbecc4409fb8dad32484d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Todesfall.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13i",
+      "dokumentnummer": "NOR40225164",
+      "hash": "sha256:d2abc42d2f3243385ad6e2b79e48299cd567a906648f05665cf0a47130b1eb82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Winterfeiertage.lean"
+      ],
+      "historisch": [
+        "NOR40040277"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13j",
+      "dokumentnummer": "NOR40153933",
+      "hash": "sha256:d0e3763d9c4bace264a6b6d8d61741a6bf7cdbfa3791213f1b2103844eef79ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Winterfeiertage.lean"
+      ],
+      "historisch": [
+        "NOR40119895"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13k",
+      "dokumentnummer": "NOR40225165",
+      "hash": "sha256:cd6f1c694107e1e0ff424df42083b087c2b3795013d46cdc02a0307dfdcec5ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13l",
+      "dokumentnummer": "NOR40232187",
+      "hash": "sha256:d496d00ce8e402bb1f29de2f6a3ebb4ce24a6ff5a283d302312c532436cde448",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Ueberbrueckungsgeld.lean"
+      ],
+      "historisch": [
+        "NOR40217508"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13m",
+      "dokumentnummer": "NOR40244527",
+      "hash": "sha256:07af4067b903c55c3d0a29b9a0629251e4db9ff76280af9b4c8699e3ae3102c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/UeberbrueckungsAbgeltung.lean"
+      ],
+      "historisch": [
+        "NOR40163633",
+        "NOR40194417",
+        "NOR40232188"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13n",
+      "dokumentnummer": "NOR40232189",
+      "hash": "sha256:cdac6ff233e5183348a7da139abf7f16bdb3a813869b4767e3bab7a908e8d1b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Ueberbrueckungsgeld.lean",
+        "AustrianLawLean/BUAG/UeberbrueckungsAbgeltung.lean"
+      ],
+      "historisch": [
+        "NOR40185921"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13o",
+      "dokumentnummer": "NOR40232190",
+      "hash": "sha256:0bbfdaa2f672a99ad4676342bf4b3f52fa794ba94b88767cc1a8d371ea8611d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13q",
+      "dokumentnummer": "NOR40185936",
+      "hash": "sha256:d9f626a81dcdb01a07eae53759854d8cf412e4a47789b4552270b1a07bb696f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/UeberbrueckungsAbgeltung.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40279652",
+      "hash": "sha256:03872e0476bbfdc9bb626b62d422c0b2547d64aa9bd37a3cab8da42f84fe5d7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/UeberbrueckungsAbgeltung.lean"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40279658",
+      "hash": "sha256:bb70934d28e0fa7f3373497dd6f56ee5b333b40c1be5fcd7eccd1b89c641fb58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BUAG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40185933",
+        "NOR40232201"
+      ]
     }
   ],
   "judikatur": [
@@ -279,6 +444,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BUAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BUAG/Strafen.lean"
       ]
     }
   ]
