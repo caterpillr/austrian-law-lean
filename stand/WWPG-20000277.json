@@ -45,7 +45,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrWWPG/Anzeige.lean"
+        "AustrianLawLean/WrWWPG/Anzeige.lean",
+        "AustrianLawLean/WrWWPG/Aufsicht.lean",
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
       ]
     },
     {
@@ -74,6 +76,7 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WrWWPG/Anzeige.lean",
+        "AustrianLawLean/WrWWPG/Konzepte.lean",
         "AustrianLawLean/WrWWPG/Strafen.lean"
       ]
     },
@@ -88,6 +91,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/WrWWPG/Betriebspflichten.lean",
         "AustrianLawLean/WrWWPG/Bewohner.lean"
       ]
     },
@@ -159,6 +163,233 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40005160",
+      "hash": "sha256:f892752fbe907af59c79d5e1fdfe732f6aec81f16f9ef5bd286162cce8df39ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40005161",
+      "hash": "sha256:8ae8d8b24e533b5e314af56bbe013ca13691a627b94222bf3f58c14399bd4255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40005162",
+      "hash": "sha256:8693c2816fbfd2fbd7d103e05e10f044153c3ffdeeb67ddcfacdb02c127e007c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean",
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40005163",
+      "hash": "sha256:6875e8f26a10722e569796de90ab619b1c89003f2f87145b4bbfbc1650b793c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40005164",
+      "hash": "sha256:304b4e53d42add2c7ca56b744f53526f4fd5d3f8f99f3994cbbea267de8e2ff8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean",
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40005165",
+      "hash": "sha256:aefe69dbea87e38675c2ff7562c8932f290e9e3bbc6ea104bc7ca9d6874b70d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40005166",
+      "hash": "sha256:0e89ccfcfbf64735dabe82998ea41e0697c133d10644aa5bf8a2049245e051f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean",
+        "AustrianLawLean/WrWWPG/Konzepte.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40005167",
+      "hash": "sha256:1d4514d238732e96bbbba01ebcb4e04acecbf23490f7b261be7cc41099efdac0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40005168",
+      "hash": "sha256:404cae8d9587ec7db2a70081609b9a1f700349330742cc32170396078901d000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40010632",
+      "hash": "sha256:2d4e32587659ca5c3e71d50199fa9bd952214acc50ffaba329b4ffb025ab7cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Betriebspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40005177",
+      "hash": "sha256:102b55e11d5d9957877c9aa42c2eec58cfa603a3adc53e0d03b23fd3ae62a257",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40012847",
+      "hash": "sha256:232fe218b06af1ae68c8b08d81853111d8b34602b2604fc81605621a79b903ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Betriebspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LWI40012848",
+      "hash": "sha256:97c2498ed3fc5722b8ebafc9df2d3df73acd6125d5ee3695cfdaa9657f2aed43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Betriebspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40005181",
+      "hash": "sha256:7b2471e7abb5c680199473c776ebb750d60e1f90fe79b2f4817b66007c654f4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40005182",
+      "hash": "sha256:dc52502f992dcfe7a2a4670a42d95009074c7dd78850038267f4de58b1c80342",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LWI40005185",
+      "hash": "sha256:938921083aa240158f3288d77bf5c6acefb125e093945b246fe59431679d8ca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Aufsicht.lean"
       ]
     }
   ]

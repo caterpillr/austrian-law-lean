@@ -2118,6 +2118,7 @@ FRAGEN_GRUPPE = {
     "StrassenKtnVbg": 3,  # AustrianLawLean/Fragen/StrassenKtnVbg.lean (Straßen in Kärnten und Vorarlberg)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
     "HeimeVertiefung": 2,  # AustrianLawLean/Fragen/HeimeVertiefung.lean (wie Heime)
+    "WohnPflegeheimeWien": 2,  # AustrianLawLean/Fragen/WohnPflegeheimeWien.lean (wie Heime)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,
     "GaragenUmfang": 6,

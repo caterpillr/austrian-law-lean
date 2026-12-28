@@ -2687,6 +2687,7 @@ import AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
 import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.Fragen.WohnbaufoerderungSteiermark
 import AustrianLawLean.Fragen.WohnbaufoerderungVier
+import AustrianLawLean.Fragen.WohnPflegeheimeWien
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
@@ -6432,7 +6433,11 @@ import AustrianLawLean.WrWettG.Verbote
 import AustrianLawLean.WrWettG.Voraussetzungen
 import AustrianLawLean.WrWWPG.Anwendungsbereich
 import AustrianLawLean.WrWWPG.Anzeige
+import AustrianLawLean.WrWWPG.Aufsicht
+import AustrianLawLean.WrWWPG.Betriebspflichten
 import AustrianLawLean.WrWWPG.Bewohner
+import AustrianLawLean.WrWWPG.Konzepte
+import AustrianLawLean.WrWWPG.Personal
 import AustrianLawLean.WrWWPG.Strafen
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
