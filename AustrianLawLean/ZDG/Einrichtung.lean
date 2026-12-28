@@ -322,6 +322,12 @@ theorem kuerzung_lesarten_offen :
     kuerzungErlaubt 10 5 5 10 ⟨2027, 1, 4⟩ = some .offen ∧ unterSiebzigProzent (10 + 5 + 5) 10 = true ∧
     jedesJahrUnterSiebzig 10 5 5 10 = false := by decide
 
+/-- Grenzen der Lesart B bei 1000 Plätzen (70 Prozent sind 700): jedes Jahr 699 liegt darunter, ein Jahr mit 700 nicht; 5, 5 und 5 werden auf 5
+    gekürzt; 7, 7 und 7 von 10 nicht, obwohl die Summe durch drei teilbar ist. -/
+example : jedesJahrUnterSiebzig 699 699 699 1000 = true ∧ jedesJahrUnterSiebzig 700 699 699 1000 = false ∧
+    jedesJahrUnterSiebzig 699 700 699 1000 = false ∧ jedesJahrUnterSiebzig 699 699 700 1000 = false ∧
+    gekuerztAuf 5 5 5 10 ⟨2027, 1, 4⟩ = some 5 ∧ gekuerztAuf 7 7 7 10 ⟨2027, 1, 4⟩ = none := by decide
+
 /-- § 4 Abs 5: Sind neue Einrichtungen oder Plätze außerhalb der Sparten des § 8 Abs 1 gesperrt? `deckungPromille`: Bedarfsdeckung im
     Bundesgebiet im vorangegangenen Jahr in Promille. `ja` heißt gesperrt. `nein` heißt nur: diese Sperre greift nicht. Vor 2024 `none`.
     @key 10005603/p4/abs5 -/

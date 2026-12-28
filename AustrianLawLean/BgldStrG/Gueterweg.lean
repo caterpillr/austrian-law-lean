@@ -180,7 +180,8 @@ theorem beschluss_braucht_drittel (a : Abstimmung) (h : 3 * a.zustimmend ≤ a.a
 theorem beschlossen_ohne_zustimmende_none : beschlossen ⟨90, 10, 6, 0⟩ = none ∧ beschlossen ⟨0, 10, 6, 0⟩ = some false := by decide
 
 example : beschlossen ⟨90, 10, 6, 2⟩ = some false ∧ beschlossen ⟨90, 10, 6, 3⟩ = some true
-    ∧ beschlossen ⟨50, 50, 6, 6⟩ = some false ∧ beschlossen ⟨10, 90, 6, 5⟩ = some false ∧ beschlossen ⟨1, 0, 2, 3⟩ = none := by decide
+    ∧ beschlossen ⟨50, 50, 6, 6⟩ = some false ∧ beschlossen ⟨10, 90, 6, 5⟩ = some false ∧ beschlossen ⟨1, 0, 2, 3⟩ = none
+    ∧ beschlossen ⟨90, 10, 2, 1⟩ = some true ∧ beschlossen ⟨1, 0, 2, 0⟩ = none := by decide
 example : beschlossen ⟨90, 10, 6, 2⟩ ≠ some true := beschluss_braucht_drittel _ (by decide)
 
 /-! ## § 20 Abs 2, § 22 Abs 2 und § 23 Abs 2 -/

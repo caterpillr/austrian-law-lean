@@ -199,6 +199,10 @@ example : widerrufMoeglich ⟨some ⟨2027, 3, 10⟩, some ⟨2027, 3, 1⟩, fal
     widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 3, 1⟩, false⟩ ⟨2027, 4, 1⟩ = some .ja := by
   decide +kernel
 
+/-- Vorzeitiges Ende am Tag des Widerrufs, Zustellung am 1. März 2027: am 15. März (14. Tag) ja, am 16. März offen. -/
+example : widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 3, 15⟩, false⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    widerrufMoeglich ⟨some ⟨2027, 3, 1⟩, some ⟨2027, 3, 16⟩, false⟩ ⟨2027, 3, 16⟩ = some .offen := by decide +kernel
+
 /-- § 6 Abs 1 letzter Satz bei Übermittlung mit der Post: Am Tag des Einlangens rechtzeitig: `ja`. Nur am Aufgabetag noch möglich: `offen`
     (ob § 33 Abs 3 AVG gilt, sagt § 6 nicht). `none`, wenn das Einlangen vor der Aufgabe liegt oder `widerrufMoeglich` nicht antwortet. -/
 def widerrufPostalisch (l : Lage) (aufgabe einlangen : Datum) : Option Wertung :=
@@ -213,6 +217,7 @@ def widerrufPostalisch (l : Lage) (aufgabe einlangen : Datum) : Option Wertung :
 theorem widerruf_postlauf_offen :
     widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 17⟩ = some .offen ∧
     widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 16⟩ ⟨2027, 3, 17⟩ = some .nein ∧
+    widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     widerrufPostalisch ⟨some ⟨2027, 3, 1⟩, none, false⟩ ⟨2027, 3, 17⟩ ⟨2027, 3, 15⟩ = none := by
   decide +kernel

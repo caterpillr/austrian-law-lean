@@ -220,6 +220,10 @@ def unternehmenTraegtMehrkostenAm (stichtag : Datum) (durchDasUnternehmen : Wert
 def darfGebildetWerdenAm (stichtag : Datum) (oeffentlich : Bool) (ueberwiegendBestimmbar : Wertung) (entsprichtAllenBewohnern : Bool) : Option (Wertung) := amStichtag stichtag (darfGebildetWerden oeffentlich ueberwiegendBestimmbar entsprichtAllenBewohnern)
 
 example : grunderwerbAm ⟨2015, 6, 8⟩ true false false false = none ∧ grunderwerbAm ⟨2015, 6, 9⟩ true false false false = some (Traeger.gemeinde) := by decide
+example : grunderwerbAm ⟨2015, 6, 9⟩ false true false false = some Traeger.gemeinde ∧
+    grunderwerbAm ⟨2015, 6, 9⟩ true false true false = some Traeger.strassenerhalter ∧
+    grunderwerbAm ⟨2015, 6, 9⟩ true false true true = none ∧
+    grunderwerbAm ⟨2015, 6, 9⟩ false false false false = some Traeger.strassenerhalter := by decide
 example : allgemeineBaulastAm ⟨2015, 6, 8⟩ false false = none ∧ allgemeineBaulastAm ⟨2015, 6, 9⟩ false false = some (Traeger.strassenerhalter) := by decide
 example : landesbeitragAm ⟨2015, 6, 8⟩ true 10 = none ∧ landesbeitragAm ⟨2015, 6, 9⟩ true 10 = some (5) := by decide
 example : unternehmenTraegtMehrkostenAm ⟨2015, 6, 8⟩ .ja (.bauOderAusbau .ja) = none ∧ unternehmenTraegtMehrkostenAm ⟨2015, 6, 9⟩ .ja (.bauOderAusbau .ja) = some (Wertung.ja) := by decide

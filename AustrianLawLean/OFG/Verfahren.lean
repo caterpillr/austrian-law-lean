@@ -241,7 +241,8 @@ example : leistungAbMonat kalender .abs12 ⟨2005, 8, 1⟩ (2000 * 12 + 1) true 
 /-- Befund: Vor dem Inkrafttreten der Novelle 1995 sagt § 18 Abs 6 nichts über die Frist. -/
 theorem abs6_vor_1995_offen :
     inFrist kalender .abs6 ⟨1980, 5, 1⟩ = .offen ∧ inFrist kalender .abs6 ⟨1994, 12, 31⟩ = .offen ∧
-    inFrist kalender .abs6 ⟨1995, 1, 1⟩ = .ja ∧ leistungAbMonat kalender .abs6 ⟨1980, 5, 1⟩ 0 false = .offen := by
+    inFrist kalender .abs6 ⟨1995, 1, 1⟩ = .ja ∧ leistungAbMonat kalender .abs6 ⟨1980, 5, 1⟩ 0 false = .offen ∧
+    inFrist kalender .abs6 ⟨1995, 10, 1⟩ = .offen ∧ inFrist kalender .abs10 ⟨2002, 3, 1⟩ = .ja := by
   decide +kernel
 
 theorem rueckwirkung_nach_frist :
