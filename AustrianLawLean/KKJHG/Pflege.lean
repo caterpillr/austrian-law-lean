@@ -290,6 +290,9 @@ def musterAusnahme : Ausnahme :=
 example : bewilligungErforderlich musterBetreuung musterAusnahme ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
 example : bewilligungErforderlich { musterBetreuung with naheAngehoerige := true } musterAusnahme ⟨2027, 1, 4⟩
     = some .nein := by decide +kernel
+example : (.nein : Wertung) = .nein :=
+  angehoerige_ohne_bewilligung { musterBetreuung with naheAngehoerige := true } musterAusnahme ⟨2027, 1, 4⟩ .nein rfl rfl
+    (by decide +kernel)
 /- Am 14. Geburtstag endet die Bewilligungspflicht, am Tag davor besteht sie noch. -/
 example : bewilligungErforderlich musterBetreuung musterAusnahme ⟨2033, 2, 28⟩ = some .ja := by decide +kernel
 example : bewilligungErforderlich musterBetreuung musterAusnahme ⟨2033, 3, 1⟩ = some .nein := by decide +kernel
