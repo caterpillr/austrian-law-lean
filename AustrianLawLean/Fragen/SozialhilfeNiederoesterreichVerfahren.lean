@@ -1,3 +1,4 @@
+import AustrianLawLean.NOeSHAG.Berechtigung
 import AustrianLawLean.NOeSHAG.Zusatzleistungen
 import AustrianLawLean.NOeSHAG.Verfahren
 import AustrianLawLean.NOeSHAG.Kostentragung
@@ -21,8 +22,10 @@ theorem krankenbeitraege :
     Zusatzleistungen.krankenschutz ⟨2026, 3, 1⟩ ⟨true, true⟩ = some .beitraege ∧
       Zusatzleistungen.beitragGeschuldet ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ true = some true := by decide +kernel
 
-/-- **Frage:** Sie brauchen in Niederösterreich dringend ein neues Heizgerät und weisen das nach. Haben Sie einen Anspruch auf die Zusatzleistung?
-    **Antwort:** Nein. In Niederösterreich kann die Behörde in Härtefällen eine zusätzliche Sachleistung für den Lebensunterhalt oder die Übernahme außerordentlicher Wohnkosten gewähren, wenn der Bedarf unbedingt nötig und nicht schon durch die laufende Leistung gedeckt ist. Sie muss es nicht. -/
+/-- **Frage:** Sie brauchen in Niederösterreich dringend ein neues Heizgerät und weisen das nach. Haben Sie einen Anspruch auf die
+    Zusatzleistung?
+    **Antwort:** Nein. In Niederösterreich kann die Behörde in Härtefällen zusätzlich helfen, sie muss es aber nicht. Der Bedarf muss
+    unbedingt nötig sein und darf nicht schon durch die laufende Leistung gedeckt sein. -/
 theorem heizgeraet_kann :
     Zusatzleistungen.zusatzleistung ⟨2026, 1, 1⟩ Zusatzleistungen.musterHeizgeraet = some .moeglich := by decide +kernel
 
@@ -43,14 +46,19 @@ theorem bescheid_bis_april :
     Verfahren.bescheidInFrist ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
       Verfahren.bescheidInFrist ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Ihr Lebensunterhalt in Niederösterreich ist gefährdet. Muss die Behörde schon vor dem Ende des Verfahrens helfen?
-    **Antwort:** Ja. In Niederösterreich muss sie die unmittelbar nötige Soforthilfe mit einem raschen Bescheid (Mandatsbescheid) gewähren. -/
+/-- **Frage:** Sie haben in Niederösterreich Anspruch auf Sozialhilfe, und Ihr Lebensunterhalt ist gefährdet. Muss die Behörde schon vor
+    dem Ende des Verfahrens helfen?
+    **Antwort:** Ja. In Niederösterreich muss sie die unmittelbar nötige Soforthilfe mit einem raschen Bescheid (Mandatsbescheid)
+    gewähren. Wer keinen Anspruch auf Sozialhilfe hat, etwa als subsidiär Schutzberechtigter, bekommt sie nicht. -/
 theorem soforthilfe_bei_gefahr :
-    Verfahren.soforthilfe ⟨2026, 1, 1⟩ .ja .nein = some .ja := by decide +kernel
+    Verfahren.soforthilfe ⟨2026, 1, 1⟩ .ja .nein = some .ja ∧
+      Berechtigung.anspruch ⟨2026, 7, 1⟩ ⟨.ja, true, .ja, .subsidiaerSchutzberechtigt, ⟨false, 0, false⟩⟩ = some .nein := by
+  decide +kernel
 
-/-- **Frage:** Eine Verordnung zum NÖ Sozialhilfe-Ausführungsgesetz ändert die Sätze Ihrer laufenden Sozialhilfe. Muss die Behörde dafür einen Bescheid schicken?
-    **Antwort:** Nein. In Niederösterreich besteht diese Pflicht bei Dauerleistungen nicht, wenn sie wegen einer Änderung des NÖ Sozialhilfe-Ausführungsgesetzes oder seiner Verordnungen neu bemessen werden (ebenso bei
-    der Anpassung einer anderen regelmäßigen gesetzlichen Leistung, die als Ihr Einkommen zählt). -/
+/-- **Frage:** Eine neue Verordnung zum Sozialhilfegesetz in Niederösterreich ändert die Sätze Ihrer laufenden Sozialhilfe. Muss die
+    Behörde dafür einen Bescheid schicken?
+    **Antwort:** Nein. In Niederösterreich besteht diese Pflicht bei Dauerleistungen nicht, wenn sich nur das Gesetz oder seine
+    Verordnungen ändern. Dasselbe gilt, wenn eine andere regelmäßige Leistung angepasst wird, die als Ihr Einkommen zählt. -/
 theorem kein_bescheid_bei_verordnung :
     Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .geaendert true = some false := by decide +kernel
 
@@ -64,8 +72,9 @@ theorem einstellung_rueckwirkend :
     **Antwort:** Nein. In Niederösterreich ist ein solcher Verzicht im Verfahren über die Zuerkennung unwirksam. -/
 theorem verzicht_unwirksam : Verfahren.beschwerdeverzichtWirksam true = .nein := by decide
 
-/-- **Frage:** Zahlt in Niederösterreich Ihre Wohnsitzgemeinde die Hälfte Ihrer laufenden Sozialhilfe an das Land, wenn Sie nur wegen eines Heimaufenthalts dort gemeldet sind?
-    **Antwort:** Nein. In Niederösterreich begründet der Aufenthalt in einer stationären Einrichtung diese Pflicht nicht (so liest das Modell den Satz). -/
+/-- **Frage:** Sie sind in Niederösterreich nur wegen eines Heimaufenthalts in der Gemeinde des Heims gemeldet. Zahlt diese Gemeinde die
+    Hälfte Ihrer laufenden Sozialhilfe an das Land?
+    **Antwort:** Nein. In Niederösterreich begründet der Aufenthalt in einem Heim allein diese Pflicht nicht. -/
 theorem heim_kein_beitrag :
     Kostentragung.beitragHauptwohnsitzgemeinde ⟨2026, 1, 1⟩ ⟨false, false, true⟩ 100000 = some 0 := by decide +kernel
 

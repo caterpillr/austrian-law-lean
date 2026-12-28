@@ -169,27 +169,23 @@ def beiratBesetzt (gewaehlt : Nat) : Bool := gewaehlt == 3
     § 27 Abs 6: Wurde das jährliche Entwicklungsgespräch angeboten? -/
 def gespraecheGenuegen (angebote : Nat) : Bool := decide (1 ≤ angebote)
 
-/-- Wem ein Kind übergeben wird oder ob es die Einrichtung verlässt. -/
-inductive Ende where
+/-- Wem ein Kind übergeben wird; `keine`, wenn es niemandem übergeben wird. -/
+inductive Uebergabe where
   | anEltern
   | anBevollmaechtigte
   | anAndere
-  | verlaesstEinrichtung
-  | bleibt
+  | keine
   deriving DecidableEq, Repr
 
 /-- @key 20000439/p36/abs1/satz3-4
     @nicht-modelliert 20000439/p36/abs1/satz1-2: Aufsicht während des Besuchs ab der Übernahme, Wertung des Besuchs.
     @nicht-modelliert 20000439/p36/abs2: Meldepflicht bei Verdacht; Tatfrage ohne Zahl oder Frist.
     @nicht-modelliert 20000439/p36/abs3: Verschwiegenheit.
-    § 36 Abs 1: Endet damit die Aufsichtspflicht? Für Schulpflichtige mit dem Verlassen der Einrichtung, sonst mit der
-    Übergabe an Eltern oder Bevollmächtigte. -/
-def aufsichtBeendet (schulpflichtig : Bool) : Ende → Bool
-  | .anEltern => !schulpflichtig
-  | .anBevollmaechtigte => !schulpflichtig
-  | .anAndere => false
-  | .verlaesstEinrichtung => schulpflichtig
-  | .bleibt => false
+    § 36 Abs 1: Ist die Aufsichtspflicht beendet? Für Schulpflichtige mit dem Verlassen der Einrichtung (`verlaesst`), auch
+    wenn das Kind dabei übergeben wird; eine Übergabe in der Einrichtung beendet sie nicht. Sonst mit der Übergabe an
+    Eltern oder Bevollmächtigte. -/
+def aufsichtBeendet (schulpflichtig verlaesst : Bool) (u : Uebergabe) : Bool :=
+  if schulpflichtig then verlaesst else u == .anEltern || u == .anBevollmaechtigte
 
 /-! ## Stichtag -/
 
@@ -205,8 +201,8 @@ def suspendierungGedecktAm (stichtag : Datum) (ruecksprache schriftlich : Bool) 
 def geltungsbeginnAufsicht : Datum := ⟨2025, 9, 1⟩
 
 /-- `aufsichtBeendet` an einem Tag; vor dem 1. September 2025 `none` (frühere Fassung nicht verglichen). -/
-def aufsichtBeendetAm (stichtag : Datum) (schulpflichtig : Bool) (e : Ende) : Option Bool :=
-  if Datum.lt stichtag geltungsbeginnAufsicht then none else some (aufsichtBeendet schulpflichtig e)
+def aufsichtBeendetAm (stichtag : Datum) (schulpflichtig verlaesst : Bool) (u : Uebergabe) : Option Bool :=
+  if Datum.lt stichtag geltungsbeginnAufsicht then none else some (aufsichtBeendet schulpflichtig verlaesst u)
 
 /-! ## Sätze -/
 
@@ -244,17 +240,25 @@ theorem eltern_beispiele :
       gespraecheGenuegen 1 = true ∧ gespraecheGenuegen 0 = false := by
   decide
 
-/-- Für nicht schulpflichtige Kinder endet die Aufsicht nur mit Übergabe, für schulpflichtige mit dem Verlassen. -/
+/-- Für nicht schulpflichtige Kinder zählt nur die Übergabe, für schulpflichtige nur das Verlassen, auch wenn die Eltern
+    sie dabei abholen. -/
 theorem aufsicht_beispiele_tkbg :
-    aufsichtBeendet false .anEltern = true ∧ aufsichtBeendet false .anBevollmaechtigte = true ∧
-      aufsichtBeendet false .anAndere = false ∧ aufsichtBeendet false .verlaesstEinrichtung = false ∧
-      aufsichtBeendet true .verlaesstEinrichtung = true ∧ aufsichtBeendet true .anEltern = false ∧
-      aufsichtBeendet true .bleibt = false := by
+    aufsichtBeendet false false .anEltern = true ∧ aufsichtBeendet false false .anBevollmaechtigte = true ∧
+      aufsichtBeendet false true .anAndere = false ∧ aufsichtBeendet false true .keine = false ∧
+      aufsichtBeendet true true .keine = true ∧ aufsichtBeendet true true .anEltern = true ∧
+      aufsichtBeendet true false .anEltern = false ∧ aufsichtBeendet true false .keine = false := by
   decide
+
+/-- Für nicht schulpflichtige Kinder ist das Verlassen ohne Bedeutung. -/
+theorem aufsicht_ohne_schulpflicht (v : Bool) (u : Uebergabe) :
+    aufsichtBeendet false v u = aufsichtBeendet false false u := rfl
 
 theorem stichtag_grenzen_tkbg_besuch :
     suspendierungGedecktAm ⟨2010, 8, 31⟩ true true .ja = .offen ∧ suspendierungGedecktAm ⟨2010, 9, 1⟩ true true .ja = .ja ∧
-      aufsichtBeendetAm ⟨2025, 8, 31⟩ false .anEltern = none ∧ aufsichtBeendetAm ⟨2025, 9, 1⟩ false .anEltern = some true := by
+      aufsichtBeendetAm ⟨2025, 8, 31⟩ false false .anEltern = none ∧
+      aufsichtBeendetAm ⟨2025, 9, 1⟩ false false .anEltern = some true ∧
+      aufsichtBeendetAm ⟨2025, 9, 1⟩ true true .keine = some true ∧
+      aufsichtBeendetAm ⟨2025, 9, 1⟩ true false .anEltern = some false := by
   decide
 
 end AustrianLawLean.TKBG.Besuch

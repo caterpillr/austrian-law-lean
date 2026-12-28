@@ -89,8 +89,8 @@ def aushang (kleinunterkunft : Bool) : Option (List Angabe) :=
 
 example : aushang false = some [.aufsicht, .ansprechperson, .vertretung] ∧ aushang true = none := by decide
 
-/-- § 4 Abs 1 K-HG: Ist vor dem Vertrag alles Nötige übergeben? Geschäftsbedingungen und Tarife, soweit es sie gibt, und die
-    Information nach Abs 2 lit a (Aufsicht). -/
+/-- § 4 Abs 1 K-HG: Ist das nach § 4 Abs 1 K-HG Nötige übergeben? Geschäftsbedingungen und Tarife, soweit es sie gibt, und
+    die Information nach Abs 2 lit a (Aufsicht). Bundesrecht (etwa § 27c KSchG) bleibt daneben. -/
 def vorVertragUebergeben (agbOderTarifeVorhanden agbUndTarifeUebergeben aufsichtInformation : Bool) : Bool :=
   (!agbOderTarifeVorhanden || agbUndTarifeUebergeben) && aufsichtInformation
 

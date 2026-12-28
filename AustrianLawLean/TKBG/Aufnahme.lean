@@ -81,7 +81,7 @@ LVwG Tirol 29. September 2022, LVwG-2022/32/2418-1 (ECLI:AT:LVWGTI:2022:LVwG.202
 Suspendierung nach § 24: Die Regeln über Aufnahme und Widerruf (damals § 22) seien wie § 24 gebaut. Der Erhalter
 begründet auf Verlangen schriftlich und unterrichtet die Aufsichtsbehörde; einen durchsetzbaren Anspruch der Eltern auf
 deren Tätigwerden gebe es nicht. Die Entscheidung erging zu einer früheren Fassung; Rechtsschutz bildet das Modell
-nicht ab.
+nicht ab. Heute verlangt § 22e Abs 10 die schriftliche Begründung auch ohne Verlangen.
 
 ## Lesart
 
@@ -91,7 +91,9 @@ nicht ab.
   Standortgemeinde, auswärtige können weit hinten stehen. Die Gegenlesart, nach der nur die Beschränkung auf lit a
   und b für Besuchspflichtige nicht gilt, führt das Modell nicht.
 * **Reihenfolge der lit a bis g:** Ein Kind zählt nach dem ersten Buchstaben, den es erfüllt. Zwischen Kindern
-  desselben Buchstaben a bis g nennt der Text keine Reihung (`ungeregelt`).
+  desselben Buchstaben a bis g nennt der Text keine Reihung (`ungeregelt`). Ebenso naheliegend ist die Gegenlesart, nach
+  der lit h und i auch innerhalb eines Buchstabens entscheiden: Würden sie zwischen den beiden unterscheiden, ist die
+  Reihung `offen`.
 * **Ein Elternteil berufstätig, der andere arbeitssuchend oder in Ausbildung:** lit f und g nennen den Fall nicht. Ob
   das Kind unter lit g fällt oder unter keinen der lit a bis g, ist offen; hängt die Reihung davon ab, ist sie `offen`
   (`gemischt_offen_tkbg`).
@@ -291,6 +293,8 @@ def vorrangNach (s : Bewerber → Nat) (x y : Bewerber) : Vorrang :=
     else if x.geschwisterDort = y.geschwisterDort then .ungeregelt
     else if x.schulpflichtig = y.schulpflichtig then (if x.geschwisterDort then .vor else .nach)
     else .offen
+  else if (x.schulpflichtig = false ∧ y.schulpflichtig = false ∧
+      (Datum.lt x.geburt y.geburt || Datum.lt y.geburt x.geburt) = true) ∨ x.geschwisterDort ≠ y.geschwisterDort then .offen
   else .ungeregelt
 
 /-- Abs 8 ohne die Sonderregel für den Kindergarten; hängt das Ergebnis an der Lesart zum gemischten Elternpaar, ist es
@@ -403,14 +407,17 @@ theorem stufen_beispiele_tkbg :
       stufe (muster false false false (.beiEinemElternteil .keines) ⟨2023, 1, 1⟩) = 8 := by
   decide
 
-/-- lit b vor lit c, in Stufe 8 die ältere vor der jüngeren, bei gleichem Geburtstag das Geschwisterkind; zwei
-    Kinder derselben Stufe 3 haben keine Reihung. -/
+/-- lit b vor lit c, in Stufe 8 die ältere vor der jüngeren, bei gleichem Geburtstag das Geschwisterkind. Zwei Kinder
+    derselben Stufe 3 haben bei gleichem Geburtstag und gleicher Geschwisterlage keine Reihung; unterscheiden Alter oder
+    Geschwister, ist sie offen. -/
 theorem reihung_beispiele_tkbg :
     let k := Haushalt.beiDenEltern .keines .keines
     vorrang true (muster false false true k ⟨2024, 1, 1⟩) (muster false true false k ⟨2022, 1, 1⟩) = .vor ∧
       vorrang true (muster false false false k ⟨2022, 1, 1⟩) (muster false false false k ⟨2023, 1, 1⟩) = .vor ∧
       vorrang true (muster false false false k ⟨2022, 1, 1⟩ true) (muster false false false k ⟨2022, 1, 1⟩) = .vor ∧
-      vorrang true (muster false true false k ⟨2022, 1, 1⟩) (muster false true false k ⟨2023, 1, 1⟩) = .ungeregelt := by
+      vorrang true (muster false true false k ⟨2022, 1, 1⟩) (muster false true false k ⟨2023, 1, 1⟩) = .offen ∧
+      vorrang true (muster false true false k ⟨2022, 1, 1⟩ true) (muster false true false k ⟨2022, 1, 1⟩) = .offen ∧
+      vorrang true (muster false true false k ⟨2022, 1, 1⟩) (muster false true false k ⟨2022, 1, 1⟩) = .ungeregelt := by
   decide
 
 /-- Abs 9 im Kindergarten: Das schulpflichtige Kind derselben Stufe steht nach dem nicht schulpflichtigen; steht es in

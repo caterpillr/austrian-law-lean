@@ -236,18 +236,20 @@ inductive Herkunft where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 2: Die Kosten einer Überführung können übernommen werden, innerhalb des Landes oder aus grenznahen Gebieten,
-    soweit dies aus wichtigen, insbesondere familiären Gründen erforderlich ist. `gedeckt`: Die Kosten der Überführung können aus dem Vermögen der verstorbenen Person bestritten werden oder Dritte sind
-    zur Tragung verpflichtet (§ 20 Abs 1; die Überführung ist Teil der Bestattungskosten). `moeglich` ist kein Anspruch; für eine
-    Überführung von anderswo nennt der Satz nichts (`offen`). `none` vor 2020.
+    soweit dies aus wichtigen, insbesondere familiären Gründen erforderlich ist. `gedeckt`: Die Kosten der Überführung können aus dem
+    Vermögen der verstorbenen Person bestritten werden oder Dritte sind zur Tragung verpflichtet (§ 20 Abs 1; die Überführung ist Teil
+    der Bestattungskosten). Dann trägt das Land nichts, gleich woher überführt wird; `gedeckt` ist nur ganz oder gar nicht, eine
+    teilweise Deckung bildet das Modell nicht ab. `moeglich` ist kein Anspruch; für eine ungedeckte Überführung von anderswo nennt der
+    Satz nichts (`offen`). `none` vor 2020.
     @key 20001239/p20/abs2 -/
 def ueberfuehrung (todestag : Datum) (h : Herkunft) (wichtigeGruende : Wertung) (gedeckt : Bool) : Option Moeglich :=
   if !gilt todestag then none
+  else if gedeckt then some .ausgeschlossen
   else some (match h, wichtigeGruende with
     | .anderswo, _ => .offen
-    | _, _ => if gedeckt then .ausgeschlossen else match wichtigeGruende with
-    | .ja => .moeglich
-    | .nein => .ausgeschlossen
-    | .offen => .offen)
+    | _, .ja => .moeglich
+    | _, .nein => .ausgeschlossen
+    | _, .offen => .offen)
 
 theorem ueberfuehrung_beispiele :
     ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja false = some .moeglich ∧
@@ -256,6 +258,7 @@ theorem ueberfuehrung_beispiele :
       ueberfuehrung ⟨2026, 1, 1⟩ .anderswo .ja false = some .offen ∧
       ueberfuehrung ⟨2026, 1, 1⟩ .grenznah .offen false = some .offen ∧
       ueberfuehrung ⟨2019, 1, 1⟩ .grenznah .ja false = none ∧
-      ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja true = some .ausgeschlossen := by decide +kernel
+      ueberfuehrung ⟨2026, 1, 1⟩ .innerhalbDesLandes .ja true = some .ausgeschlossen ∧
+      ueberfuehrung ⟨2026, 1, 1⟩ .anderswo .ja true = some .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Zusatzleistungen

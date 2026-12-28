@@ -589,6 +589,14 @@
       "dateien": [
         "AustrianLawLean/NOeSHAG/Zusatzleistungen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ SAG §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Verfahren.lean"
+      ]
     }
   ]
 }

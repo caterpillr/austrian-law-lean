@@ -7,7 +7,13 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Stand 27. Dezember 2026, CC BY 4.0. Salzburger Sozialhilfegesetz (S.SHG, LGBl. Nr. 19/1975, Gesetzesnummer `10000242`).
 Dokumentnummern: § 12 `LSB40012693` (ab 1. Juni 2011), § 12a `LSB12009906` (ab 1. April 1995).
 
+Den Lebensunterhalt und das Wohnen regelt für die meisten heute das Salzburger Sozialunterstützungsgesetz (SUG); dieses Gesetz hilft
+dabei nur, wer dort keinen Anspruch hat (§ 6 Abs 1a S.SHG). Die Beträge und Flächen hier sind Rechengrößen und Grenzen, keine Zusage
+einer Geldleistung.
+
 Zitate (wörtlich, Auszüge):
+* **§ 12 Abs 2 Z 1** (LGBl. Nr. 53/2011 hat nur die Z 2 geändert; Wortlaut wie `LSB40011162`): „Alleinunterstütze: Hilfe Suchende, die keine mit
+  ihnen in Familiengemeinschaft lebenden unterhaltsberechtigten Angehörigen haben;“
 * **§ 12 Abs 6 Sätze 1 und 3:** „Zu den monatlich wiederkehrenden Geldleistungen zur Sicherung des Lebensbedarfes ist jährlich in den
   Monaten März, Juni, September und Dezember je eine Sonderzahlung in der Höhe des halben Richtsatzes zu gewähren.“ „Die
   Sonderzahlung wird erstmals fällig, wenn die Unterstützung vor dem Sonderzahlungsstichtag durch mindestens drei Monate geleistet
@@ -35,7 +41,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §12" --gericht Vwgh` (35 T
 * **VwGH 12. 12. 2000, 2000/11/0228** (ECLI:AT:VWGH:2000:2000110228.X01): Heizkosten werden nur über den zwei Sonderzahlungen ersetzt,
   auch wenn die Anrechnung eines 13. und 14. Monatsbezugs die Sonderzahlungen aufzehrt. Nicht gerechnet.
 * **VwGH 20. 9. 2000, 97/08/0631** (ECLI:AT:VWGH:2000:1997080631.X03): Der höchstzulässige Wohnungsaufwand ist eine zwingende
-  Obergrenze; darüber hinaus gibt es nur eine Hilfe als Privatrechtsträger ohne Rechtsanspruch (…X02). `wohnaufwandMitAnspruch`.
+  Obergrenze; darüber hinaus gibt es nur eine Hilfe als Privatrechtsträger ohne Rechtsanspruch (…X02). `wohnaufwandHoechstensMitAnspruch`.
 
 ## Spannungen
 
@@ -50,15 +56,12 @@ sonst mit ihnen in Familiengemeinschaft lebenden unterhaltsberechtigten Angehör
 * ECLI:AT:VWGH:2004:2001110075.X06: »Eine aus Hauptunterstützten und Mitunterstützten zusammengesetzte Konstellation setzt daher voraus, daß auch die Angehörigen unterhaltsberechtigt und hilfebedürftig sind«
 * ECLI:AT:VWGH:2004:2001110075.X08: »voraussetzt, dass auch der Lebensgefährte hilfebedürftig ist«
 
-**Modell:** `kategorie` folgt der Rechtsprechung, `gruppenNachWortlaut` dem Text (`wortlaut_luecke_und_doppelung`).
+**Modell:** `kategorie` folgt der Rechtsprechung: Ein nicht hilfebedürftiger Angehöriger macht nicht zum Hauptunterstützten (`kategorie_beispiele_sbgshg`).
 
 ## Befunde
 
-* **Lücke und Doppelung in § 12 Abs 2 (`wortlaut_luecke_und_doppelung`):** Bis 31. Mai 2011 war alleinunterstützt, wer keine
-  unterhaltsberechtigten Angehörigen in Familiengemeinschaft hat (`LSB40011162`). Die geltende Z 1 verlangt ‚Hilfesuchende mit
-  Ehegatten oder eingetragenen Partnern‘. Danach fällt eine allein lebende Person unter keine Gruppe, und wer nur mit Ehegatten lebt,
-  unter beide. Offenbar ein Redaktionsversehen bei der Einfügung der eingetragenen Partner; `kategorie` folgt dem Zweck,
-  `gruppenNachWortlaut` dem Text.
+* **RIS-Fassung der Z 1:** Die Gesamtfassung `LSB40012693` setzt die Wortfolge ‚mit Ehegatten oder eingetragenen Partnern‘ auch in die Z 1.
+  Das Landesgesetzblatt Nr. 53/2011 (Art. XXVIII Z 1) ändert nur die Z 2. Wer allein lebt, ist alleinunterstützt.
 * **Aufrunden (`fortschreiben_grenze`, `ungerundet_weiterrechnen`):** Die Neufestsetzung rundet auf 50 Cent auf, rechnet aber im
   Folgejahr mit dem ungerundeten Betrag weiter; mit dem gerundeten Betrag kann ein höherer Satz herauskommen.
 * **Wohnfläche (`flaeche_stufen_sbgshg`):** 40, 55, 70 m² für eine, zwei, drei Personen, ab der vierten je 10 m² mehr.
@@ -79,7 +82,7 @@ Leere. Die Regel ist nicht gerechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 12a S.SHG (Richtsätze, Sonderzahlungen, Fortschreibung, Wohnnutzfläche, Höchstaufwand) | `wortlaut_luecke_und_doppelung`, `ungerundet_weiterrechnen`, `flaeche_stufen_sbgshg`
+-- Modultabelle: §§ 12, 12a S.SHG (Richtsätze, Sonderzahlungen, Fortschreibung, Wohnnutzfläche, Höchstaufwand) | `kategorie_beispiele_sbgshg`, `ungerundet_weiterrechnen`, `flaeche_stufen_sbgshg`
 
 namespace AustrianLawLean.SbgSHG.Richtsatz
 
@@ -97,32 +100,22 @@ inductive Gruppe where
   | mitMitFamilienbeihilfe
   deriving DecidableEq, Repr
 
-/-- Die Gruppen, unter die die hilfesuchende Person nach dem Wortlaut des § 12 Abs 2 Z 1 und 2 fällt (Z 1 verlangt ‚Ehegatten oder
-    eingetragene Partner‘ und keine unterhaltsberechtigten Angehörigen; Z 2 nennt Partner, Lebensgefährten oder Angehörige in
-    Familiengemeinschaft). `partner`: Ehegatte oder eingetragener Partner; `gefaehrte`: Lebensgefährte; `angehoerige`: unterhaltsberechtigte
-    Angehörige in Familiengemeinschaft.
-    @key 10000242/p12/abs2 -/
-def gruppenNachWortlaut (partner gefaehrte angehoerige : Bool) : List Gruppe :=
-  (if partner && !angehoerige then [.allein] else []) ++ (if partner || gefaehrte || angehoerige then [.haupt] else [])
-
 /-- Lesart nach der Rechtsprechung: Hauptunterstützt ist, wer mit einem selbst hilfebedürftigen Ehegatten, eingetragenen Partner,
     Lebensgefährten oder unterhaltsberechtigten Angehörigen lebt (VwGH 2001/11/0075, zur früheren Fassung), sonst alleinunterstützt.
-    Nicht gerechnet: ist nur eine andere Person der Hausgemeinschaft hilfebedürftig, so ist der Anspruch bei dieser zu prüfen. -/
+    Nicht gerechnet: ist nur eine andere Person der Hausgemeinschaft hilfebedürftig, so ist der Anspruch bei dieser zu prüfen.
+    @key 10000242/p12/abs2 -/
 def kategorie (partner partnerHilfsbeduerftig gefaehrte gefaehrteHilfsbeduerftig angehoerige angehoerigeHilfsbeduerftig : Bool) :
     Gruppe :=
   if (partner && partnerHilfsbeduerftig) || (gefaehrte && gefaehrteHilfsbeduerftig) || (angehoerige && angehoerigeHilfsbeduerftig)
   then .haupt else .allein
 
-/-- Nach dem Wortlaut fällt, wer allein lebt, unter keine Gruppe, und wer nur mit Ehegatten lebt, unter beide. Beim nicht
-    hilfebedürftigen Partner, Lebensgefährten oder Angehörigen geht der Wortlaut anders aus als VwGH 2001/11/0075. -/
-theorem wortlaut_luecke_und_doppelung :
-    gruppenNachWortlaut false false false = [] ∧ kategorie false false false false false false = .allein ∧
-    gruppenNachWortlaut true false false = [.allein, .haupt] ∧
+/-- Allein Lebende sind alleinunterstützt; ein Partner, Lebensgefährte oder Angehöriger zählt nur, wenn er selbst
+    hilfebedürftig ist. -/
+theorem kategorie_beispiele_sbgshg :
+    kategorie false false false false false false = .allein ∧
     kategorie true false false false false false = .allein ∧ kategorie true true false false false false = .haupt ∧
-    gruppenNachWortlaut false true false = [.haupt] ∧ kategorie false false true false false false = .allein ∧
-    kategorie false false true true false false = .haupt ∧
-    gruppenNachWortlaut false false true = [.haupt] ∧ kategorie false false false false true false = .allein ∧
-    kategorie false false false false true true = .haupt := by decide
+    kategorie false false true false false false = .allein ∧ kategorie false false true true false false = .haupt ∧
+    kategorie false false false false true false = .allein ∧ kategorie false false false false true true = .haupt := by decide
 
 /-- § 12 Abs 1 Satz 2: Richtsätze in Cent für die Jahre 2009 bis 2011; sonst `none` (Verordnung nach Abs 7).
     @key 10000242/p12/abs1 -/
@@ -242,23 +235,24 @@ def gemeindeSatzZulaessig (bezirk gemeinde : Nat) : Bool := decide (100 * gemein
 /-- Genau 15 vH sind zulässig, ein Cent mehr nicht. -/
 theorem gemeinde_deckel : gemeindeSatzZulaessig 1000 1150 = true ∧ gemeindeSatzZulaessig 1000 1151 = false := by decide
 
-/-- § 12a Abs 4 und 5: Wie viel des tatsächlichen Wohnungsaufwandes ist mit Rechtsanspruch zu decken? Nichts, wenn der Vermieter
-    unterhaltspflichtig ist; sonst höchstens `hoechst` (VwGH 97/08/0631). Mehr kann nur als Privatrechtsträger ohne Anspruch gewährt
-    werden (Abs 5).
+/-- § 12a Abs 4 und 5: Höchstens so viel des tatsächlichen Wohnungsaufwandes ist mit Rechtsanspruch zu decken (Obergrenze, VwGH
+    97/08/0631): nichts, wenn der Vermieter unterhaltspflichtig ist, sonst höchstens `hoechst`. Setzt einen Anspruch voraus (§ 6,
+    kein Ausschluss nach Abs 1a); Einkommen (§ 8 Abs 1) und Hilfebedürftigkeit sind nicht abgezogen. Mehr kann nur als
+    Privatrechtsträger ohne Anspruch gewährt werden (Abs 5).
     @key 10000242/p12a/abs4
     @key 10000242/p12a/abs5 -/
-def wohnaufwandMitAnspruch (vermieterUnterhaltspflichtig : Bool) (aufwand hoechst : Nat) : Nat :=
+def wohnaufwandHoechstensMitAnspruch (vermieterUnterhaltspflichtig : Bool) (aufwand hoechst : Nat) : Nat :=
   if vermieterUnterhaltspflichtig then 0 else min aufwand hoechst
 
-/-- Der Anspruch übersteigt weder den Aufwand noch den Höchstbetrag. -/
-theorem anspruch_gedeckelt (v : Bool) (a h : Nat) : wohnaufwandMitAnspruch v a h ≤ a ∧ wohnaufwandMitAnspruch v a h ≤ h := by
-  unfold wohnaufwandMitAnspruch
+/-- Die Obergrenze übersteigt weder den Aufwand noch den Höchstbetrag. -/
+theorem anspruch_gedeckelt (v : Bool) (a h : Nat) : wohnaufwandHoechstensMitAnspruch v a h ≤ a ∧ wohnaufwandHoechstensMitAnspruch v a h ≤ h := by
+  unfold wohnaufwandHoechstensMitAnspruch
   split
   · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
   · exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
 
 /-- Beide Seiten des Höchstbetrags und der Ausschluss. -/
-example : wohnaufwandMitAnspruch false 50000 44000 = 44000 ∧ wohnaufwandMitAnspruch false 40000 44000 = 40000 ∧
-    wohnaufwandMitAnspruch true 40000 44000 = 0 := by decide
+example : wohnaufwandHoechstensMitAnspruch false 50000 44000 = 44000 ∧ wohnaufwandHoechstensMitAnspruch false 40000 44000 = 40000 ∧
+    wohnaufwandHoechstensMitAnspruch true 40000 44000 = 0 := by decide
 
 end AustrianLawLean.SbgSHG.Richtsatz

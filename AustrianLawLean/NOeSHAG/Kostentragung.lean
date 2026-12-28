@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.NOeSHAG.Verfahren
 
 /-!
 # Niederösterreich: Kostentragung der Sozialhilfe durch Land und Gemeinden (§§ 43 und 44 NÖ SAG)
@@ -136,8 +137,7 @@ theorem abrechnung_beispiele_noesag :
     @key 20001239/p44/abs2 -/
 def kostenbescheidAntragRechtzeitig (bekanntgabe antrag : Datum) : Option Wertung :=
   let ende := bekanntgabe.plusMonate 6
-  if !gilt bekanntgabe || (Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende)
-      || Datum.lt antrag bekanntgabe then none
+  if !gilt bekanntgabe || Verfahren.covidBeruehrt bekanntgabe ende || Datum.lt antrag bekanntgabe then none
   else some (rechtzeitigAvgOderArt5 ende antrag)
 
 theorem kostenbescheid_beispiele :
@@ -145,6 +145,7 @@ theorem kostenbescheid_beispiele :
       kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = some .nein ∧
       kostenbescheidAntragRechtzeitig ⟨2026, 1, 11⟩ ⟨2026, 7, 13⟩ = some .ja ∧
       kostenbescheidAntragRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 7, 1⟩ = none ∧
-      kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none := by decide +kernel
+      kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none ∧
+      kostenbescheidAntragRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Kostentragung

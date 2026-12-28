@@ -19,7 +19,6 @@
         "AustrianLawLean/SbgSHG/Ersatz.lean",
         "AustrianLawLean/SbgSHG/Heim.lean"
       ],
-      "notiz": "nur Verweis in § 45 Abs 1 (Unterbringung), Inhalt nicht modelliert",
       "historisch": [
         "LSB40024115",
         "LSB40027685"
@@ -162,7 +161,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean"
+        "AustrianLawLean/SbgSHG/Leistungsanspruch.lean",
+        "AustrianLawLean/SbgSHG/Heim.lean"
       ],
       "historisch": [
         "LSB40007234"

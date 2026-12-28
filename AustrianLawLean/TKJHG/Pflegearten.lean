@@ -50,7 +50,7 @@ den Kinder- und Jugendhilfeträger vermittelt werden.“
   öffentlichen Pflegeverhältnis verlangen, wird dort nicht eigens ausgewertet. Die Ausbildung der
   Bereitschaftspflegerin ist Voraussetzung der ersten Aufnahme eines Kindes (§ 24 Abs 3), nicht der Begründung. Ob für
   sozialpädagogische Pflege die Ausbildung nach § 29 verlangt ist, sagt § 24 nicht; § 2 Abs 8 verlangt aber eine einschlägige
-  Fachausbildung: ohne sie kein `ja` (`begruendungMoeglich`), bei der Aufnahme `offen` (`aufnahmeZulaessig`).
+  Fachausbildung: ohne sie kein `ja` (`begruendungMoeglich`), bei der Aufnahme `offen` (`ausbildungGenuegtFuerAufnahme`).
 * **Vermittlung.** § 30 Abs 2 Satz 2 („nur vorzunehmen, wenn“) nennt eine notwendige Bedingung: Fehlt die begründete Aussicht,
   ist die Vermittlung ausgeschlossen; liegt sie vor, folgt daraus noch keine Pflicht (`offen`).
 * **Strafmündigkeit.** ‚Strafmündig‘ heißt nach dem JGG ab vollendetem 14. Lebensjahr; das Lebensjahr ist für das JGG erst mit
@@ -136,7 +136,7 @@ def begruendungMoeglich (stichtag : Datum) (art : Art) (s : Schritte) : Wertung 
 /-- § 29 Abs 1 Satz 1 und § 24 Abs 3 Satz 1: Darf erstmals ein Pflegekind aufgenommen werden, soweit es auf die Ausbildung
 ankommt? Für die sozialpädagogische Pflege verlangt § 2 Abs 8 eine einschlägige Fachausbildung, § 24 aber keinen Ausbildungsnachweis vor
 der ersten Aufnahme; ohne Nachweis gibt das Modell `offen`. -/
-def aufnahmeZulaessig (stichtag : Datum) (art : Art) (ausbildungsnachweis : Bool) : Wertung :=
+def ausbildungGenuegtFuerAufnahme (stichtag : Datum) (art : Art) (ausbildungsnachweis : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else match art with
     | .sozialpaedagogisch => if ausbildungsnachweis then .ja else .offen
@@ -238,10 +238,10 @@ example :
     begruendungMoeglich ⟨2021, 1, 31⟩ .allgemein ⟨true, .ja, .ja, true, true, true⟩ = .offen := by decide +kernel
 
 example :
-    aufnahmeZulaessig ⟨2026, 1, 1⟩ .allgemein false = .nein ∧ aufnahmeZulaessig ⟨2026, 1, 1⟩ .allgemein true = .ja ∧
-    aufnahmeZulaessig ⟨2026, 1, 1⟩ .bereitschaft false = .nein ∧ aufnahmeZulaessig ⟨2026, 1, 1⟩ .bereitschaft true = .ja ∧
-    aufnahmeZulaessig ⟨2026, 1, 1⟩ .sozialpaedagogisch false = .offen ∧
-    aufnahmeZulaessig ⟨2026, 1, 1⟩ .sozialpaedagogisch true = .ja ∧ aufnahmeZulaessig ⟨2021, 1, 31⟩ .allgemein true = .offen := by
+    ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .allgemein false = .nein ∧ ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .allgemein true = .ja ∧
+    ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .bereitschaft false = .nein ∧ ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .bereitschaft true = .ja ∧
+    ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .sozialpaedagogisch false = .offen ∧
+    ausbildungGenuegtFuerAufnahme ⟨2026, 1, 1⟩ .sozialpaedagogisch true = .ja ∧ ausbildungGenuegtFuerAufnahme ⟨2021, 1, 31⟩ .allgemein true = .offen := by
   decide +kernel
 
 /-- Grenztage: Ein Haushaltsmitglied, geboren am 15. 6. 2012, braucht am 14. Geburtstag noch keine Bescheinigung, am Tag danach

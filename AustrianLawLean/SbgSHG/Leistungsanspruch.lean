@@ -8,6 +8,9 @@ Fassung: RIS, Stand 27. Dezember 2026, CC BY 4.0. Salzburger Sozialhilfegesetz (
 Dokumentnummern: § 5 `LSB40011858` (ab 1. September 2010), § 6 `LSB40031123` (ab 17. Juli 2026), § 7 `LSB12002799` (ab 1. Jänner 1992),
 § 8 `LSB40024114` (ab 1. Jänner 2021).
 
+Den Lebensunterhalt und das Wohnen regelt für die meisten heute das Salzburger Sozialunterstützungsgesetz (SUG); dieses Gesetz hilft
+dabei nur, wer dort keinen Anspruch hat (§ 6 Abs 1a S.SHG).
+
 Zitate (wörtlich, Auszüge):
 * **§ 5 Satz 1:** „Auf die Hilfe zur Sicherung des Lebensbedarfes hat der Hilfesuchende einen Rechtsanspruch; auf soziale Dienste
   besteht kein solcher Anspruch.“
@@ -56,7 +59,7 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §6" --gericht Vwgh` (70 Tr
 
 * @nicht-modelliert p6/abs2: Antragsgrundsatz und amtswegige Hilfe (‚auf Grund besonderer Umstände nicht zumutbar‘ ist eine Wertung,
   die Form der Antragstellung eine Verfahrensfrage).
-* @nicht-modelliert p8/abs2: Belassung eines angemessenen Betrages in Heimen (Höhe durch Verordnung).
+* Belassung eines Betrages in Heimen (§ 8 Abs 2): Höhe durch Verordnung, gerechnet in `SbgSHG.Heim.heimgeld`.
 * @nicht-modelliert p8/abs3: Verordnungsermächtigung; welche Einkünfte außer Betracht bleiben, steht in der Verordnung, die nicht
   Teil dieses Moduls ist. Das Einkommen ist deshalb die schon bereinigte Eingabe.
 * § 2 Abs 1 Satz 3 (der Einsatz eigener Mittel darf die Notlage nicht verschlechtern) und § 3 (vorbeugende Hilfe und

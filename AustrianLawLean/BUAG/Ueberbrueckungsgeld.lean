@@ -127,9 +127,9 @@ theorem beispiel_anspruch_buag :
 /-- § 13l Abs 2: Der Monatsbetrag in Cent: 169,5 mal der kollektivvertragliche Stundenlohn (339/2), kaufmännisch gerundet. -/
 def monatsbetragCent (stundenlohnCent : Nat) : Nat := (339 * stundenlohnCent + 1) / 2
 
-/-- § 13l Abs 2a: Teilzeit: 169,5-facher Stundenlohn mal vereinbarte Wochenstunden durch die regelmäßigen Wochenstunden der übrigen Arbeitnehmer (beide in derselben Einheit, `uebrige` > 0), kaufmännisch gerundet. -/
-def monatsbetragTeilzeitCent (stundenlohnCent eigene uebrige : Nat) : Nat :=
-  if uebrige = 0 then 0 else (339 * stundenlohnCent * eigene + uebrige) / (2 * uebrige)
+/-- § 13l Abs 2a: Teilzeit: 169,5-facher Stundenlohn mal vereinbarte Wochenstunden durch die regelmäßigen Wochenstunden der übrigen Arbeitnehmer (beide in derselben Einheit), kaufmännisch gerundet. `none` ohne Stunden der übrigen Arbeitnehmer. -/
+def monatsbetragTeilzeitCent (stundenlohnCent eigene uebrige : Nat) : Option Nat :=
+  if uebrige = 0 then none else some ((339 * stundenlohnCent * eigene + uebrige) / (2 * uebrige))
 
 /-- § 13l Abs 2: Höherer Lohn, nie weniger Geld. -/
 theorem monatsbetrag_monoton_lohn {s s' : Nat} (h : s ≤ s') : monatsbetragCent s ≤ monatsbetragCent s' := by
@@ -137,12 +137,14 @@ theorem monatsbetrag_monoton_lohn {s s' : Nat} (h : s ≤ s') : monatsbetragCent
   omega
 
 /-- § 13l Abs 2a: Wer höchstens die Stunden der übrigen arbeitet, bekommt höchstens den Vollzeitbetrag. -/
-theorem teilzeit_hoechstens_vollzeit (s eigene uebrige : Nat) (h : eigene ≤ uebrige) :
-    monatsbetragTeilzeitCent s eigene uebrige ≤ monatsbetragCent s := by
-  unfold monatsbetragTeilzeitCent monatsbetragCent
-  split
-  · omega
+theorem teilzeit_hoechstens_vollzeit (s eigene uebrige b : Nat) (h : eigene ≤ uebrige)
+    (hb : monatsbetragTeilzeitCent s eigene uebrige = some b) : b ≤ monatsbetragCent s := by
+  unfold monatsbetragTeilzeitCent at hb
+  unfold monatsbetragCent
+  split at hb
+  · cases hb
   next hu =>
+    cases hb
     have h1 : 339 * s * eigene ≤ 339 * s * uebrige := Nat.mul_le_mul_left _ h
     have h2 : (339 * s * eigene + uebrige) / (2 * uebrige) ≤ (339 * s * uebrige + uebrige) / (2 * uebrige) :=
       Nat.div_le_div_right (Nat.add_le_add_right h1 _)
@@ -151,11 +153,12 @@ theorem teilzeit_hoechstens_vollzeit (s eigene uebrige : Nat) (h : eigene ≤ ue
       rw [e, Nat.mul_div_mul_right _ _ (Nat.pos_of_ne_zero hu)]
     omega
 
-/-- § 13l Abs 2 und 2a: Der Monatsbetrag zum Antrag vom Tag `stichtag`; `none` vor dem 1. April 2021. Vollzeit: `eigene = uebrige`. -/
+/-- § 13l Abs 2 und 2a: Der Monatsbetrag zum Antrag vom Tag `stichtag`; `none` vor dem 1. April 2021 und ohne Stunden der
+    übrigen Arbeitnehmer (`uebrige = 0`). Vollzeit: `eigene = uebrige`. -/
 def monatsbetrag (stichtag : Datum) (stundenlohnCent eigene uebrige : Nat) : Option Nat :=
-  if !erfasst stichtag then none
+  if !erfasst stichtag || uebrige == 0 then none
   else if eigene = uebrige then some (monatsbetragCent stundenlohnCent)
-  else some (monatsbetragTeilzeitCent stundenlohnCent eigene uebrige)
+  else monatsbetragTeilzeitCent stundenlohnCent eigene uebrige
 
 /-- § 13l Abs 2a Satz 2: Die durchschnittliche Stundenzahl bei wechselnden Zeiten, gewichtet nach den Wochen: Summe (Wochen mal Stunden) und Summe der Wochen. Bei mehr als 520 Wochen nennt der Aufrufer nur die 520 Wochen mit den höchsten Stunden (Satz 3). -/
 def durchschnittStunden (zeiten : List (Nat × Nat)) : Nat × Nat :=
@@ -163,8 +166,9 @@ def durchschnittStunden (zeiten : List (Nat × Nat)) : Nat × Nat :=
 
 /-- Beispiele (Nicht-Leerheit): 18 Euro geben 3 051,00 Euro; 20 von 39 Stunden geben 1 564,62 Euro; 260 Wochen mit 39 und 260 Wochen mit 19 Stunden ergeben im Schnitt 29 Stunden (15 080 durch 520). -/
 theorem beispiel_betrag :
-    monatsbetragCent 1800 = 305100 ∧ monatsbetragTeilzeitCent 1800 20 39 = 156462 ∧ monatsbetragTeilzeitCent 1800 39 39 = 305100 ∧
-    monatsbetragTeilzeitCent 1800 20 0 = 0 ∧
+    monatsbetragCent 1800 = 305100 ∧ monatsbetragTeilzeitCent 1800 20 39 = some 156462 ∧
+    monatsbetragTeilzeitCent 1800 39 39 = some 305100 ∧ monatsbetragTeilzeitCent 1800 20 0 = none ∧
+    monatsbetrag ⟨2026, 3, 2⟩ 1800 0 0 = none ∧
     monatsbetrag ⟨2021, 3, 31⟩ 1800 39 39 = none ∧ monatsbetrag ⟨2021, 4, 1⟩ 1800 39 39 = some 305100 ∧ monatsbetrag ⟨2026, 3, 2⟩ 1800 20 39 = some 156462 ∧ durchschnittStunden [(260, 39), (260, 19)] = (15080, 520) := by
   decide
 
@@ -238,13 +242,15 @@ def zurueck : Nat → Tag → Tag
   | 0, t => t
   | n + 1, t => if freierTag t then zurueck n (t - 1) else t
 
-/-- § 13l Abs 4: Der Tag, an dem das Geld für den Monat vor dem Ersten `erster` spätestens zur Verfügung stehen muss; `stichtag` ist der Tag der Antragstellung. `none` vor dem 1. April 2021. -/
+/-- § 13l Abs 4: Der Tag, an dem das Geld für den Monat vor dem Ersten `erster` spätestens zur Verfügung stehen muss; `stichtag` ist der Tag der Antragstellung. `none` vor dem 1. April 2021 und wenn `erster` kein Monatserster ist. -/
 def auszahlungstag (stichtag erster : Datum) : Option Tag :=
-  if !erfasst stichtag || !zaehlbar erster then none else some (zurueck 10 erster.toTag)
+  if !erfasst stichtag || !zaehlbar erster || erster.tag != 1 then none else some (zurueck 10 erster.toTag)
 
 /-- Beispiele: Der 1. Juli 2026 (Mittwoch) bleibt; der 1. August 2026 (Samstag) rückt auf Freitag, 31. Juli; der 1. November 2026 (Sonntag, Allerheiligen) auf Freitag, 30. Oktober; der 1. Jänner 2027 (Feiertag) auf Donnerstag, 31. Dezember 2026. -/
 theorem beispiel_auszahlung_buag :
-    auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ = some (tagNr 2026 7 1) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 8, 1⟩ = some (tagNr 2026 7 31) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 11, 1⟩ = some (tagNr 2026 10 30) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = some (tagNr 2026 12 31) := by
+    auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ = some (tagNr 2026 7 1) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 8, 1⟩ = some (tagNr 2026 7 31) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 11, 1⟩ = some (tagNr 2026 10 30) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = some (tagNr 2026 12 31) ∧
+      auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = none ∧
+      auszahlungstag ⟨2021, 3, 31⟩ ⟨2026, 7, 1⟩ = none ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨1999, 7, 1⟩ = none := by
   decide +kernel
 
 /-! ## § 13n Abs 1, 3 und 3a: Fristen -/

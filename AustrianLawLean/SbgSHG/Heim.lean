@@ -1,8 +1,9 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.SbgSHG.Richtsatz
 
 /-!
-# Salzburg: Unterbringung in Senioren- und Seniorenpflegeheimen (§ 17 Salzburger Sozialhilfegesetz)
+# Salzburg: Unterbringung in Senioren- und Seniorenpflegeheimen (§ 17 Salzburger Sozialhilfegesetz) und Geld für persönliche Bedürfnisse
 
 Fassung: RIS, Stand 27. Dezember 2026, CC BY 4.0. Salzburger Sozialhilfegesetz (S.SHG, LGBl. Nr. 19/1975, Gesetzesnummer `10000242`).
 Dokumentnummer: § 17 `LSB40028717` (ab 1. Jänner 2025).
@@ -17,6 +18,14 @@ Zitate (wörtlich, Auszüge):
 * **§ 17 Abs 9:** „Im Zusammenhang mit der Heimaufnahme vereinbarte Leistungen des Hilfe Suchenden oder Dritter an den
   Leistungserbringer sind bei den vom Sozialhilfeträger zu leistenden Entgelten in Anrechnung zu bringen, soweit es sich nicht um eine
   Kaution handelt.“
+
+**Geld für persönliche Bedürfnisse** (§ 8 Abs 2 S.SHG): Verordnung ‚Einsatz der eigenen Mittel‘ (Gesetzesnummer `20001268`), § 2
+(`LSB40024287`, ab 1. Jänner 2021): „Dieser Betrag gebührt in den Monaten März, Juni, September und Dezember in eineinhalbfacher
+Höhe.“ Er beträgt 20 % des Richtsatzes nach § 10 Abs 1 Z 1 SUG, unter Anrechnung der Familienbeihilfe und soweit nicht ein solcher
+Betrag des Einkommens verbleibt (§ 1 Abs 1 Z 1, `LSB40030066`). § 2 ordnet die sinngemäße Anwendung des vorletzten Satzes des
+§ 12 Abs 6 S.SHG (`LSB40012693`) an: „Die Sonderzahlung wird erstmals fällig, wenn die Unterstützung vor dem Sonderzahlungsstichtag durch mindestens
+drei Monate geleistet wurde.“ Die Landesregierung macht den Betrag für jedes Jahr kund: 2026 245,98 Euro (LGBl Nr. 124/2025, § 5),
+2027 254,10 Euro (LGBl Nr. 124/2026, § 5).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,6 +50,9 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §17" --gericht Vwgh` (29 T
 
 ## Befunde
 
+* **Geld im Heim (`heimgeld_beispiele_sbgshg`):** Ob die eineinhalbfache Höhe vor oder nach Abzug der Familienbeihilfe und des
+  verbleibenden Einkommens gerechnet wird, sagt der Text nicht. Wo beide Rechnungen dasselbe ergeben, gibt es eine Zahl, sonst
+  `none`.
 * **35 Nächte (`abwesenheit_grenze_sbgshg`):** Bis zur 35. Nacht zahlt der Träger weiter, ab der 36. nicht. Gelesen wird, dass nur die
   Nächte über 35 ausfallen (Lesart; nach dem Satzbau wäre auch ‚die ganze Abwesenheit‘ vertretbar, `abwesenheit_lesarten`).
 * **Rundung (`rundung_kaufmaennisch`, `rundung_zwei_lesarten`):** Bei der Valorisierung wird ab 5 Cent auf 10 Cent aufgerundet,
@@ -51,20 +63,20 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §17" --gericht Vwgh` (29 T
 
 ## Nicht modelliert
 
-* @nicht-modelliert p17/abs2: entfallen (LGBl. Nr. 76/2020).
-* @nicht-modelliert p17/abs2a: entfallen (LGBl. Nr. 76/2020).
-* @nicht-modelliert p17/abs3: Arbeitstherapie ‚soll … vorgesorgt werden‘.
-* @nicht-modelliert p17/abs4: Tagsatz als angemessener Aufwand, Verordnung; kein rechenbarer Betrag.
-* @nicht-modelliert p17/abs5: Obergrenzen durch Verordnung.
-* @nicht-modelliert p17/abs6: Leistungskatalog und Vorrang des Pflegegeldes bei den Entgelten.
-* @nicht-modelliert p17/abs7a: zusätzliche Finanzierung für Sanierungen (‚kann‘, als Träger von Privatrechten).
-* @nicht-modelliert p17/abs8a: höchstens einmonatige Rückwirkung der Verordnung.
-* @nicht-modelliert p17/abs11: sinngemäße Anwendung bei Übertragung von Leistungen an private Träger.
+* @nicht-modelliert 10000242/p17/abs2: entfallen (LGBl. Nr. 76/2020).
+* @nicht-modelliert 10000242/p17/abs2a: entfallen (LGBl. Nr. 76/2020).
+* @nicht-modelliert 10000242/p17/abs3: Arbeitstherapie ‚soll … vorgesorgt werden‘.
+* @nicht-modelliert 10000242/p17/abs4: Tagsatz als angemessener Aufwand, Verordnung; kein rechenbarer Betrag.
+* @nicht-modelliert 10000242/p17/abs5: Obergrenzen durch Verordnung.
+* @nicht-modelliert 10000242/p17/abs6: Leistungskatalog und Vorrang des Pflegegeldes bei den Entgelten.
+* @nicht-modelliert 10000242/p17/abs7a: zusätzliche Finanzierung für Sanierungen (‚kann‘, als Träger von Privatrechten).
+* @nicht-modelliert 10000242/p17/abs8a: höchstens einmonatige Rückwirkung der Verordnung.
+* @nicht-modelliert 10000242/p17/abs11: sinngemäße Anwendung bei Übertragung von Leistungen an private Träger.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 17 S.SHG (Heimaufnahme, 35 Nächte Abwesenheit, Investitionsbetrag, Valorisierung, Vertragspflicht) | `abwesenheit_grenze_sbgshg`, `rundung_kaufmaennisch`, `erweiterung_grenzen`
+-- Modultabelle: § 17 S.SHG (Heimaufnahme, 35 Nächte Abwesenheit, Investitionsbetrag, Valorisierung, Vertragspflicht; Geld im Heim) | `abwesenheit_grenze_sbgshg`, `rundung_kaufmaennisch`, `erweiterung_grenzen`, `heimgeld_beispiele_sbgshg`
 
 namespace AustrianLawLean.SbgSHG.Heim
 
@@ -189,5 +201,35 @@ def sonderpflege (einheitMitKrankenanstalt vorwiegendStufe5OderBesonders : Bool)
 /-- Beides ist nötig. -/
 theorem sonderpflege_grenzen : sonderpflege true true = true ∧ sonderpflege true false = false ∧ sonderpflege false true = false := by
   decide
+
+/-! ## Geld für persönliche Bedürfnisse (§ 8 Abs 2 S.SHG, § 2 der Verordnung) -/
+
+/-- 20 % des monatlichen Richtsatzes nach § 10 Abs 1 Z 1 SUG in Cent, auf ganze Cent gerundet (die Kundmachung nennt für 2026 und
+    2027 genau diese Beträge).
+    @key 20001268/p2 -/
+def heimgeldGrundbetrag (richtsatzCent : Nat) : Nat := (20 * richtsatzCent + 50) / 100
+
+/-- § 2 der Verordnung: Geld im Heim am Tag `stichtag` (Cent): in März, Juni, September und Dezember eineinhalbfach, wenn davor
+    mindestens drei Monate Unterstützung geleistet wurde (`monateVorher`); abgezogen werden die Familienbeihilfe und der Betrag,
+    der aus dem Einkommen verbleibt. `none` vor 2021 oder wenn die Reihenfolge von Erhöhung und Abzug das Ergebnis ändert.
+    @key 20001268/p2
+    @key 10000242/p8/abs2 -/
+def heimgeld (stichtag : Datum) (richtsatzCent monateVorher familienbeihilfe verbleibt : Nat) : Option Nat :=
+  let grund := heimgeldGrundbetrag richtsatzCent
+  let abzug := familienbeihilfe + verbleibt
+  if Datum.lt stichtag abJaenner2021 then none
+  else if Richtsatz.sonderzahlungsMonat stichtag.monat && decide (3 ≤ monateVorher) then
+    if 3 * grund / 2 - abzug = 3 * (grund - abzug) / 2 then some (3 * grund / 2 - abzug) else none
+  else some (grund - abzug)
+
+/-- Richtsatz 2026: 245,98 Euro im Jänner, 368,97 Euro im März; mit weniger als drei Monaten Unterstützung auch im März der
+    Grundbetrag; Familienbeihilfe im Jänner abgezogen, im März je nach Reihenfolge verschieden; bleibt genug Einkommen, nichts. -/
+theorem heimgeld_beispiele_sbgshg :
+    heimgeld ⟨2026, 1, 1⟩ 122989 5 0 0 = some 24598 ∧ heimgeld ⟨2026, 3, 1⟩ 122989 3 0 0 = some 36897 ∧
+    heimgeld ⟨2026, 3, 1⟩ 122989 2 0 0 = some 24598 ∧ heimgeld ⟨2026, 4, 1⟩ 122989 12 0 0 = some 24598 ∧
+    heimgeld ⟨2026, 1, 1⟩ 122989 5 10000 0 = some 14598 ∧ heimgeld ⟨2026, 3, 1⟩ 122989 5 10000 0 = none ∧
+    heimgeld ⟨2026, 3, 1⟩ 122989 5 0 36897 = some 0 ∧ heimgeld ⟨2020, 12, 1⟩ 122989 5 0 0 = none ∧
+    heimgeld ⟨2021, 1, 1⟩ 122989 5 0 0 = some 24598 ∧ heimgeld ⟨2024, 1, 1⟩ 122989 5 0 0 = some 24598 ∧
+    heimgeldGrundbetrag 127048 = 25410 := by decide
 
 end AustrianLawLean.SbgSHG.Heim

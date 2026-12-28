@@ -31,7 +31,15 @@ Modul nicht (`none`).
 
 Abgefragt am 27. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §N" --gericht Vwgh` für §§ 21, 25, 27 und 40: je 0
 Rechtssätze (bei § 27 auch mit `--entscheidungstexte` 0). Zu § 27 führt das RIS 39 Entscheidungen des Landesverwaltungsgerichts
-Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
+Niederösterreich (`--gericht Lvwg`); zwei davon sind gelesen:
+
+* **LVwG NÖ 24. 1. 2023, LVwG-AV-792/001-2022** (ECLI:AT:LVWGNI:2023:LVwG.AV.792.001.2022): Die Neubemessung wegen nachträglich
+  zugesprochenen Wohnzuschusses und höherer AMS-Leistung war dem Grunde nach zu Recht. Das Erkenntnis führt aus dem Motivenbericht
+  (Ltg.-690/A-1/50-2019, S. 43) an, die Neubemessung sei ‚mit dem Zeitpunkt vorzunehmen, in welchen die die Neubemessung bzw.
+  Einstellung erforderlich machende Sachverhaltsänderung eingetreten ist‘ (die Materialien selbst sind nicht gelesen).
+* **LVwG NÖ 10. 4. 2025, LVwG-AV-177/001-2025** (ECLI:AT:LVWGNI:2025:LVwG.AV.177.001.2025): Eine Einstellung wirkt erst ab dem Tag, an dem
+  die Voraussetzung wegfiel (dort nach Ablauf einer gerichtlichen Frist zur Verfolgung von Unterhalt). Die in § 29 Abs 2 genannten
+  Gründe der Rückerstattung hält es für bloß beispielhaft.
 
 ## Annahmen
 
@@ -56,7 +64,9 @@ Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
 * @nicht-modelliert 20001239/p21/abs7: Entfall der Vorlage, soweit die Behörde die Tatsachen aus Registern erheben kann.
 * §§ 22 bis 24 (Stellungnahme der Gemeinde, Information, Mitwirkung; die Folge der Nichtmitwirkung in `NOeSHAG.Kuerzung`), § 30
   (Kontrolle; keine Frist im Gesetz).
-* § 27 Abs 1: Ab welchem Tag rückwirkend neu zu bemessen ist, sagt der Text nicht.
+* § 27 Abs 1: Ab welchem Tag rückwirkend neu zu bemessen ist, sagt der Text nicht. Nach den Materialien, wie sie das
+  Landesverwaltungsgericht wiedergibt und in einem Fall anwendet (oben), ab dem Tag der Sachverhaltsänderung; eine Funktion rechnet
+  das nicht.
 * Die Säumnisbeschwerde (§ 8 VwGVG) und die Revision anderer als der Landesregierung.
 
 Keine Rechtsauskunft. Siehe README.

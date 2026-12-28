@@ -63,6 +63,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/TKBG/Anmeldung.lean",
         "AustrianLawLean/TKBG/GruppenAusnahmen.lean",
         "AustrianLawLean/TKBG/Versorgung.lean"
       ]

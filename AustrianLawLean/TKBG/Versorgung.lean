@@ -51,8 +51,8 @@ Gesucht am 27. Dezember 2026 in den Entscheidungstexten (`ris.py judikatur`, Suc
 Tirol‘): LVwG 16 Treffer, VwGH 2, VfGH und ordentliche Gerichte keiner. Die Treffer sind nach Normenangabe und Auszügen
 gesichtet, die Erwägungen nur bei der folgenden Entscheidung gelesen.
 
-LVwG Tirol 29. September 2022, LVwG-2022/32/2418-1 (ECLI:AT:LVWGTI:2022:LVwG.2022.32.2418.1), zu § 24, hält für
-die damalige Rechtslage auch fest, dass in Tirol kein Rechtsanspruch auf einen Kindergartenplatz bestehe. Die
+LVwG Tirol 29. September 2022, LVwG-2022/32/2418-1 (ECLI:AT:LVWGTI:2022:LVwG.2022.32.2418.1), zu § 24, bemerkt für die
+damalige Rechtslage nebenbei, der Behörde folgend, dass in Tirol kein Rechtsanspruch auf einen Kindergartenplatz bestehe. Die
 Entscheidung ist älter als § 22a; ob Eltern aus dem Vermittlungsauftrag einen Anspruch haben, sagt das Modell nicht.
 
 ## Lesart
