@@ -79,7 +79,7 @@ bleiben aufrecht.
   nach § 22 Abs 7 und 8.
 -/
 
--- Modultabelle: §§ 12, 12a, 22, 22a, 22b, 22c TKJHG | `kenntnisnahme_erlischt_nie_ohne_grund`, `innenAussen_auflassung_nie_ja`
+-- Modultabelle: §§ 12, 12a, 22, 22a, 22b, 22c TKJHG | `kenntnisnahme_erlischt_nie_ohne_grund`, `innenAussen_auflassung_vier_wochen_genuegen`
 
 namespace AustrianLawLean.TKJHG.Untersagung
 
@@ -126,11 +126,14 @@ inductive Vorgang where
   deriving DecidableEq, Repr
 
 /-- § 22a Abs 2 und § 22b Abs 2: Ist die Anzeige am Tag `anzeige` rechtzeitig für den am Tag `geplant` beabsichtigten Vorgang?
-Bei der Auflassung im Innen- und Außenwohnen nennt der Text keine Frist. -/
+Bei der Auflassung im Innen- und Außenwohnen nennt der Text keine Frist: Wer vier Wochen vorher anzeigt, ist in jeder Lesart
+rechtzeitig, wer nach dem geplanten Tag anzeigt, ist zu spät, dazwischen `offen`. -/
 def anzeigeWohnung (form : Wohnform) (vorgang : Vorgang) (geplant anzeige : Datum) : Wertung :=
   if Datum.lt geplant inkraft then .offen
   else match form, vorgang with
-    | .innenAussenWohnen, .auflassung => if Datum.lt geplant anzeige then .nein else .offen
+    | .innenAussenWohnen, .auflassung =>
+      if Einrichtungen.anzeigeRechtzeitig geplant anzeige = .ja then .ja
+      else if Datum.lt geplant anzeige then .nein else .offen
     | _, _ => Einrichtungen.anzeigeRechtzeitig geplant anzeige
 
 /-- § 22a Abs 3 und § 22b Abs 3: Muss die Landesregierung die angezeigte Inbetriebnahme untersagen? -/
@@ -208,17 +211,18 @@ example :
     bewilligungBetreutesWohnen ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .nein, true⟩ = .nein ∧
     bewilligungBetreutesWohnen ⟨2021, 1, 31⟩ ⟨.ja, .ja, .ja, .ja, true⟩ = .offen := by decide +kernel
 
-/-- Beim Innen- und Außenwohnen ist eine Anzeige der Auflassung nie sicher rechtzeitig: Der Text nennt dafür keine Frist. -/
-theorem innenAussen_auflassung_nie_ja (geplant anzeige : Datum) :
-    anzeigeWohnung .innenAussenWohnen .auflassung geplant anzeige ≠ .ja := by
-  unfold anzeigeWohnung
-  split
-  · simp
-  · dsimp only
-    split <;> simp
+/-- Wer die Auflassung im Innen- und Außenwohnen so früh anzeigt, wie es § 22a Abs 2 für das betreute Wohnen verlangt, ist
+rechtzeitig, obwohl § 22b Abs 2 keine Frist nennt. -/
+theorem innenAussen_auflassung_vier_wochen_genuegen (geplant anzeige : Datum) (h : Datum.lt geplant inkraft = false)
+    (hv : Einrichtungen.anzeigeRechtzeitig geplant anzeige = .ja) :
+    anzeigeWohnung .innenAussenWohnen .auflassung geplant anzeige = .ja := by
+  simp [anzeigeWohnung, h, hv]
+
+example : anzeigeWohnung .innenAussenWohnen .auflassung ⟨2026, 3, 30⟩ ⟨2026, 3, 2⟩ = .ja :=
+  innenAussen_auflassung_vier_wochen_genuegen _ _ (by decide) (by decide +kernel)
 
 example :
-    bewilligungInnenAussen ⟨2026, 1, 1⟩ true false .nein .nein = some .bereitsUmfasst ∧
+    bewilligungInnenAussen ⟨2026, 1, 1⟩ true true .nein .nein = some .bereitsUmfasst ∧
     bewilligungInnenAussen ⟨2026, 1, 1⟩ false false .ja .ja = some .nichtAntragsberechtigt ∧
     bewilligungInnenAussen ⟨2026, 1, 1⟩ false true .ja .nein = some (.bewilligung .nein) ∧
     bewilligungInnenAussen ⟨2026, 1, 1⟩ false true .offen .ja = some (.bewilligung .offen) ∧

@@ -82,12 +82,12 @@ theorem unwirksam : (∀ v : Verfuegung, wirksam true v = .nein) ∧ (∀ v : Ve
 
 /-- Warum eine Leistung zu Unrecht empfangen wurde (§ 50 Abs 2). -/
 structure Grund where
-  /-- Falsche Angaben. -/
-  falscheAngaben : Bool
-  /-- Verheimlichung bedeutender Umstände. -/
-  verheimlicht : Bool
-  /-- Verletzung der Anzeigepflicht des Abs 1. -/
-  anzeigeVerletzt : Bool
+  /-- Die Leistung wurde durch falsche Angaben empfangen (eine für die Zahlung unerhebliche falsche Angabe ist `false`). -/
+  durchFalscheAngaben : Bool
+  /-- Die Leistung wurde durch Verheimlichung bedeutender Umstände empfangen. -/
+  durchVerheimlichung : Bool
+  /-- Die Leistung wurde durch Verletzung der Anzeigepflicht des Abs 1 empfangen. -/
+  durchAnzeigeVerletzung : Bool
   /-- Ob der Empfänger erkennen musste, dass die Hilfe nicht oder nicht so gebührte (Wertung). -/
   erkennenMuessen : Wertung
   deriving DecidableEq, Repr
@@ -97,7 +97,7 @@ structure Grund where
     @key 10000242/p50/abs2 -/
 def rueckerstattung (zuUnrecht : Bool) (g : Grund) : Wertung :=
   if !zuUnrecht then .nein
-  else if g.falscheAngaben || g.verheimlicht || g.anzeigeVerletzt then .ja
+  else if g.durchFalscheAngaben || g.durchVerheimlichung || g.durchAnzeigeVerletzung then .ja
   else g.erkennenMuessen
 
 /-- Jeder Grund genügt allein; ohne Grund und ohne Erkennenmüssen nein; bei offener Wertung offen. -/

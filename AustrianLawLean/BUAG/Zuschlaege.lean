@@ -37,6 +37,8 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur` bei Justiz zu §§ 13i, 13j, 
 
 ## Nicht modelliert
 
+* Die Ausnahmen des § 21a Abs 2 bei Schichturlaub (Urlaub, Urlaubsersatzleistung) und Abfertigung (Grundwehr-,
+  Ausbildungs- oder ordentlicher Zivildienst, Urlaubsersatzleistung): Die Funktionen setzen voraus, dass keine vorliegt.
 * Fallweise Beschäftigte (§ 21a Abs 4a: je Tag ein Fünftel), Teile einer Woche und Lehrlinge.
 * Die Zuschläge, die die Kasse selbst entrichtet (§ 13k Abs 2 Satz 2, § 13o Abs 1a), § 13k Abs 3 (Verweis auf die Regeln über Berechnung und Einhebung), § 13k Abs 5 (Geschäftsjahr des Sachbereichs), § 13o Abs 2 (Verordnung).
 * Der Urlaubszuschlag (Verordnung § 1) steht in `BUAG.Urlaubsentgelt`.
@@ -44,7 +46,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur` bei Justiz zu §§ 13i, 13j, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13k, 13o BUAG, BUAG-Zuschlagsverordnung §§ 3a, 4, 5 (Zuschläge für Winterfeiertage, Überbrückungsgeld, Schichturlaub, Abfertigung) | `winter_kein_feiertagszuschlag`, `ueberbrueckung_sommer_hoeher`, `wochenzuschlag_monoton`
+-- Modultabelle: §§ 13k, 13o BUAG, BUAG-Zuschlagsverordnung §§ 3a, 4, 5 (Zuschläge für Winterfeiertage, Überbrückungsgeld, Schichturlaub, Abfertigung) | `winter_kein_feiertagszuschlag`, `ueberbrueckung_sommer_nicht_niedriger`, `wochenzuschlag_monoton`
 
 namespace AustrianLawLean.BUAG.Zuschlaege
 
@@ -79,16 +81,20 @@ def feiertagszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleist
   else some (if sommer z then wochenzuschlag 156 stundenlohnCent eigene uebrige geleistet else 0)
 
 /-- § 13o Abs 1: Zuschlag je Beschäftigungswoche für das Überbrückungsgeld in Cent, `eigene` und `uebrige` Wochenstunden (Vollzeit: beide gleich), `geleistet` die tatsächlich geleisteten Wochenstunden; 1,5 (April bis November) oder 0,4 mal Stundenlohn;
-    Zeiten des Urlaubs tragen keinen Zuschlag des Arbeitgebers. `none` vor April 2021 oder ohne Stundenzahl der übrigen. -/
-def ueberbrueckungsZuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) (urlaub : Bool) : Option Nat :=
+    Für Zeiten des Urlaubs und Zeiten, für die eine Urlaubsersatzleistung gebührt (`urlaubOderErsatz`), entrichtet nach
+    § 13o Abs 1a die Kasse den Zuschlag, nicht der Arbeitgeber. `none` vor April 2021 oder ohne Stundenzahl der übrigen. -/
+def ueberbrueckungsZuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) (urlaubOderErsatz : Bool) : Option Nat :=
   if !giltAb z 2021 4 || uebrige = 0 then none
-  else some (if urlaub then 0 else wochenzuschlag (if sommer z then 150 else 40) stundenlohnCent eigene uebrige geleistet)
+  else some (if urlaubOderErsatz then 0 else wochenzuschlag (if sommer z then 150 else 40) stundenlohnCent eigene uebrige geleistet)
 
-/-- Verordnung § 3a Abs 1: Zuschlag je Anwartschaftswoche für den Schichturlaub: 2,8 mal 1,2 mal Stundenlohn (= 336/100), bei Teilzeit anteilig; `none` vor 2015. -/
+/-- Angenommen ist: keine Zeit des Urlaubs oder mit Urlaubsersatzleistung (§ 21a Abs 2 BUAG, für diese nicht zu entrichten).
+    Verordnung § 3a Abs 1: Zuschlag je Anwartschaftswoche für den Schichturlaub: 2,8 mal 1,2 mal Stundenlohn (= 336/100), bei Teilzeit anteilig; `none` vor 2015. -/
 def schichtzuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
   if !giltAb z 2015 1 || uebrige = 0 then none else some (wochenzuschlag 336 stundenlohnCent eigene uebrige geleistet)
 
-/-- Verordnung § 5: Zuschlag je Beschäftigungswoche für die Abfertigung: 1,5 mal 1,2 mal Stundenlohn (= 180/100), bei Teilzeit anteilig; `none` vor 2022. -/
+/-- Angenommen ist: keine Zeit des Grundwehr-, Ausbildungs- oder ordentlichen Zivildienstes und keine mit
+    Urlaubsersatzleistung (§ 21a Abs 2 BUAG, für diese nicht zu entrichten).
+    Verordnung § 5: Zuschlag je Beschäftigungswoche für die Abfertigung: 1,5 mal 1,2 mal Stundenlohn (= 180/100), bei Teilzeit anteilig; `none` vor 2022. -/
 def abfertigungszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
   if !giltAb z 2022 1 || uebrige = 0 then none else some (wochenzuschlag 180 stundenlohnCent eigene uebrige geleistet)
 
@@ -105,8 +111,8 @@ theorem wochenzuschlag_monoton (h e u g : Nat) {s s' : Nat} (hs : s ≤ s') : wo
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hs)
   omega
 
-/-- § 13o Abs 1: Der Sommersatz ist höher als der Wintersatz (150 gegen 40 Hundertstel). -/
-theorem ueberbrueckung_sommer_hoeher (s e u g : Nat) : wochenzuschlag 40 s e u g ≤ wochenzuschlag 150 s e u g := by
+/-- § 13o Abs 1: Mit dem Sommersatz (150 Hundertstel) kommt nie weniger heraus als mit dem Wintersatz (40). -/
+theorem ueberbrueckung_sommer_nicht_niedriger (s e u g : Nat) : wochenzuschlag 40 s e u g ≤ wochenzuschlag 150 s e u g := by
   unfold wochenzuschlag runde
   apply Nat.div_le_div_right
   have h1 : 40 * s * massgeblicheStunden e u g ≤ 150 * s * massgeblicheStunden e u g :=

@@ -48,8 +48,9 @@ theorem bescheid_bis_april :
 theorem soforthilfe_bei_gefahr :
     Verfahren.soforthilfe ⟨2026, 1, 1⟩ .ja .nein = some .ja := by decide +kernel
 
-/-- **Frage:** Eine Verordnung in Niederösterreich ändert die Sätze Ihrer laufenden Sozialhilfe. Muss die Behörde dafür einen Bescheid schicken?
-    **Antwort:** Nein. In Niederösterreich besteht diese Pflicht bei Dauerleistungen nicht, wenn sie wegen geänderter Gesetze oder Verordnungen neu bemessen werden. -/
+/-- **Frage:** Eine Verordnung zum NÖ Sozialhilfe-Ausführungsgesetz ändert die Sätze Ihrer laufenden Sozialhilfe. Muss die Behörde dafür einen Bescheid schicken?
+    **Antwort:** Nein. In Niederösterreich besteht diese Pflicht bei Dauerleistungen nicht, wenn sie wegen einer Änderung des NÖ Sozialhilfe-Ausführungsgesetzes oder seiner Verordnungen neu bemessen werden (ebenso bei
+    der Anpassung einer anderen regelmäßigen gesetzlichen Leistung, die als Ihr Einkommen zählt). -/
 theorem kein_bescheid_bei_verordnung :
     Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .geaendert true = some false := by decide +kernel
 

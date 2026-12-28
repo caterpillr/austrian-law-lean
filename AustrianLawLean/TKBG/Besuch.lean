@@ -148,12 +148,15 @@ def ersteRechtzeitig (beginn termin : Datum) : Option Bool :=
   else some (decide (beginn.toTag ≤ termin.toTag ∧ termin.toTag < beginn.toTag + 28))
 
 /-- @key 20000439/p27/abs3
-    § 27 Abs 3: Recht, die Einberufung zu verlangen: die Hälfte der Eltern. -/
-def einberufungVerlangbar (verlangende eltern : Nat) : Bool := decide (0 < eltern ∧ eltern ≤ 2 * verlangende)
+    § 27 Abs 3: Recht, die Einberufung zu verlangen: die Hälfte der Eltern. Mehr Verlangende als Eltern sind
+    eine unmögliche Eingabe (`false`). -/
+def einberufungVerlangbar (verlangende eltern : Nat) : Bool :=
+  decide (0 < eltern ∧ eltern ≤ 2 * verlangende ∧ verlangende ≤ eltern)
 
 /-- @key 20000439/p27/abs4/satz1
-    § 27 Abs 4: Elternbeirat einzusetzen bei Mehrheit der Anwesenden; dann drei Vertreter. -/
-def beiratEinzusetzen (dafuer anwesend : Nat) : Bool := decide (anwesend < 2 * dafuer)
+    § 27 Abs 4: Elternbeirat einzusetzen bei Mehrheit der Anwesenden; dann drei Vertreter. Mehr Zustimmende als
+    Anwesende sind eine unmögliche Eingabe (`false`). -/
+def beiratEinzusetzen (dafuer anwesend : Nat) : Bool := decide (anwesend < 2 * dafuer ∧ dafuer ≤ anwesend)
 
 /-- @key 20000439/p27/abs4/satz2
     @nicht-modelliert 20000439/p27/abs2: Recht, in der Versammlung Vorstellungen einzubringen.

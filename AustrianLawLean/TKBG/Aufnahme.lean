@@ -151,11 +151,13 @@ def zuweisungBis (wer : Zuweiser) (jahr : Nat) (hort : Bool) : Option Datum :=
     | .privat => some (if spaeter then ⟨jahr, 5, 15⟩ else ⟨jahr, 3, 1⟩)
     | .gemeinde => some (if spaeter then ⟨jahr, 6, 1⟩ else ⟨jahr, 3, 31⟩)
 
-/-- Ist eine Zuweisung am `tag` rechtzeitig? `none`, wenn die Bestimmung für das Jahr nicht gilt oder wenn bei der
+/-- Ist eine Zuweisung am `tag` rechtzeitig? Abs 1 und 3 betreffen die in der Zeit des § 22d Abs 2 Angemeldeten. `none`,
+    wenn die Bestimmung für das Jahr nicht gilt, wenn im laufenden Jahr angemeldet wurde (§ 22d Abs 3: Abs 4 nennt
+    keinen Termin, `imLaufendenJahr`) oder wenn bei der
     Gemeinde der Fall des § 22a Abs 3 vorliegt (kein Platz in der Gemeinde oder durch Kooperation): Abs 3 nimmt ihn
     von der Frist aus. -/
-def zuweisungRechtzeitig (wer : Zuweiser) (jahr : Nat) (hort fall22aAbs3 : Bool) (tag : Datum) : Option Wertung :=
-  if wer == .gemeinde && fall22aAbs3 then none
+def zuweisungRechtzeitig (wer : Zuweiser) (jahr : Nat) (hort fall22aAbs3 imLaufendenJahr : Bool) (tag : Datum) : Option Wertung :=
+  if imLaufendenJahr || (wer == .gemeinde && fall22aAbs3) then none
   else (zuweisungBis wer jahr hort).map fun ende => Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-! ## Verweigerung und Widerruf (Abs 6) -/
@@ -190,6 +192,7 @@ def abs6LaesstZu (v : Verweigerung) : Wertung :=
     @nicht-modelliert 20000439/p22e/abs2/satz2: Mitteilung der Verweigerung an die Gemeinde.
     @nicht-modelliert 20000439/p22e/abs2/satz4: Information der Eltern.
     @nicht-modelliert 20000439/p22e/abs4: Zuweisung im laufenden Jahr, soweit Plätze frei sind; nichts zu rechnen.
+    Gilt seit 1. Dezember 2025 (LGBl. Nr. 71/2025); für frühere Fälle sagt die Funktion nichts.
     Abs 2: Muss die Hauptwohnsitzgemeinde nach der Verweigerung durch einen privaten Erhalter vermitteln?
     `zweiJahre`: die Altersbedingung des § 22a Abs 1 (`Versorgung.zweiVollendet`). `.nein` heißt nur, dass Abs 2 nicht
     greift. -/
@@ -331,13 +334,14 @@ theorem fristen_beispiele :
 /-- Der 15. Mai 2027 ist ein Samstag, der 17. Mai 2027 (Pfingstmontag) ein Feiertag: bis 18. Mai offen. Im Fall des
     § 22a Abs 3 antwortet das Modell für die Gemeinde nicht. -/
 theorem hort_privat_grenze :
-    zuweisungRechtzeitig .privat 2027 true false ⟨2027, 5, 15⟩ = some .ja ∧
-      zuweisungRechtzeitig .privat 2027 true false ⟨2027, 5, 18⟩ = some .offen ∧
-      zuweisungRechtzeitig .privat 2027 true false ⟨2027, 5, 19⟩ = some .nein ∧
-      zuweisungRechtzeitig .gemeinde 2027 false false ⟨2027, 3, 31⟩ = some .ja ∧
-      zuweisungRechtzeitig .gemeinde 2027 false false ⟨2027, 4, 1⟩ = some .nein ∧
-      zuweisungRechtzeitig .gemeinde 2027 false true ⟨2027, 4, 15⟩ = none ∧
-      zuweisungRechtzeitig .privat 2027 false true ⟨2027, 3, 1⟩ = some .ja := by
+    zuweisungRechtzeitig .privat 2027 true false false ⟨2027, 5, 15⟩ = some .ja ∧
+      zuweisungRechtzeitig .privat 2027 true false false ⟨2027, 5, 18⟩ = some .offen ∧
+      zuweisungRechtzeitig .privat 2027 true false false ⟨2027, 5, 19⟩ = some .nein ∧
+      zuweisungRechtzeitig .gemeinde 2027 false false false ⟨2027, 3, 31⟩ = some .ja ∧
+      zuweisungRechtzeitig .gemeinde 2027 false false false ⟨2027, 4, 1⟩ = some .nein ∧
+      zuweisungRechtzeitig .gemeinde 2027 false true false ⟨2027, 4, 15⟩ = none ∧
+      zuweisungRechtzeitig .privat 2027 false true false ⟨2027, 3, 1⟩ = some .ja ∧
+      zuweisungRechtzeitig .gemeinde 2027 false false true ⟨2027, 10, 5⟩ = none := by
   decide +kernel
 
 /-- Für besuchspflichtige Kinder der Standortgemeinde gibt das Modell nie eine Befugnis zur Verweigerung, auch ohne

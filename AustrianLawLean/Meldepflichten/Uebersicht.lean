@@ -67,6 +67,8 @@ import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
+import AustrianLawLean.TKBG.Anmeldung
+import AustrianLawLean.SbgSHG.Rueckerstattung
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -223,6 +225,15 @@ theorem kind_fruehkarenz_salzburg :
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein := by decide +kernel
 
+/-- Kinderbetreuung in Tirol: Anmeldung, Änderung oder Abmeldung für 2027/28 bis 31. Jänner, für den Hort bis 30. April;
+    bei aufrechtem Vertrag keine neue Anmeldung (TKBG § 22d Abs 1 und 2). -/
+theorem kind_tirol_anmeldung :
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, false⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 2, 2⟩, false, .anmeldung, false⟩ = .nachEnde ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧
+    TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich := by decide +kernel
+
 /-! ## Heirat, Scheidung, Name -/
 
 /-- In Österreich geändert: keine Frist für Sie; im Ausland: ein Monat (MeldeG § 11 Abs 1a, 2). -/
@@ -319,6 +330,12 @@ theorem leistungen_ausgleichszulage :
 theorem leistungen_studienbeihilfe : StudFG.Meldung.meldeFrist false false true = some (.wochen 2) := by decide
 
 
+
+/-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
+    wäre (S.SHG § 50 Abs 1). -/
+theorem aenderung_sozialhilfe_salzburg :
+    SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false true = true ∧
+    SbgSHG.Rueckerstattung.anzeigepflichtig ⟨2027, 1, 11⟩ true false false = false := by decide +kernel
 
 /-! ## Todesfall -/
 

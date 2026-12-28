@@ -34,7 +34,7 @@ danach; sie nehmen keinen Stichtag, weil ihre Daten fest sind. Für die Novellen
 
 ## Befunde
 
-* **Ohne Erklärung erlosch die alte Bewilligung (`altbewilligung_erloschen`).**
+* **Ohne Erklärung erlosch die alte Bewilligung (ausgewiesen, `altbewilligung_erloschen`).**
 * **Eine Erklärung am Montag nach dem Fristende ist offen (`altbewilligung_wochenende`).**
 
 ## Nicht modelliert
@@ -45,7 +45,7 @@ Inkrafttretensregeln der übrigen Novellen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 K-HG, Artikel II LGBl Nr 9/2003 und 69/2005 (Altbestand; Landesrecht Kärnten) | `altbewilligung_erloschen`, `altbewilligung_wochenende`, `ansuchen_grenze`, `fuenf_jahre_grenze`
+-- Modultabelle: § 22 K-HG, Artikel II LGBl Nr 9/2003 und 69/2005 (Altbestand; Landesrecht Kärnten) | `altbewilligung_wochenende`, `ansuchen_grenze`, `fuenf_jahre_grenze`
 
 namespace AustrianLawLean.KtnHG.Uebergang
 
@@ -68,7 +68,7 @@ def altbewilligungBleibt (erklaerung : Option Datum) (vertraegeAngeboten : Wertu
   | none => .nein
   | some t => und (bisTag ⟨1997, 2, 1⟩ ⟨1997, 2, 3⟩ t) vertraegeAngeboten
 
-/-- **Ohne Erklärung erloschen**, gleich was angeboten wurde. -/
+/-- **Ohne Erklärung erloschen**, gleich was angeboten wurde (ausgewiesen: entfaltet die Definition). -/
 theorem altbewilligung_erloschen (w : Wertung) : altbewilligungBleibt none w = .nein := rfl
 
 /-- **Fristende am Samstag:** bis 1. Februar 1997 rechtzeitig, am Montag offen, am Dienstag zu spät. -/
@@ -89,23 +89,29 @@ theorem ansuchen_grenze :
     ansuchenRechtzeitig ⟨1996, 8, 1⟩ = .ja ∧ ansuchenRechtzeitig ⟨1996, 8, 2⟩ = .nein := by
   decide +kernel
 
-/-- § 22 Abs 3 Satz 2 K-HG: Durfte die Einrichtung während des Verfahrens weitergeführt werden? Nach rechtzeitigem Ansuchen ja, außer
-    bei offenkundigen Mängeln, die Leben oder Gesundheit gefährden können. Ohne rechtzeitiges Ansuchen offen (Annahme 2);
-    nach Abschluss des Verfahrens gilt dessen Ergebnis, dazu sagt der Satz nichts (`offen`). -/
-def weiterfuehrungZulaessig (verfahrenOffen : Bool) (ansuchen : Option Datum) (gefaehrlicheMaengel : Wertung) : Wertung :=
+/-- § 22 Abs 3 Satz 2 K-HG: Durfte die Einrichtung während des Verfahrens weitergeführt werden? Nach rechtzeitigem Ansuchen ja, im
+    bisherigen Umfang (`imBisherigenUmfang`; für eine erweiterte Einrichtung sagt der Satz nichts: `offen`), außer bei offenkundigen
+    Mängeln, die Leben oder Gesundheit gefährden können. Ohne rechtzeitiges Ansuchen offen (Annahme 2); nach Abschluss des
+    Verfahrens gilt dessen Ergebnis, dazu sagt der Satz nichts (`offen`). -/
+def weiterfuehrungZulaessig (verfahrenOffen : Bool) (ansuchen : Option Datum) (gefaehrlicheMaengel imBisherigenUmfang : Wertung) :
+    Wertung :=
   if !verfahrenOffen then .offen else
   match ansuchen with
   | none => .offen
   | some t =>
       match ansuchenRechtzeitig t with
       | .nein => .offen
-      | r => und r (nicht gefaehrlicheMaengel)
+      | r => und (und r (nicht gefaehrlicheMaengel)) (if imBisherigenUmfang = .ja then .ja else .offen)
 
-/-- **Gefährliche Mängel beenden die Weiterführung**, sonst läuft sie nach rechtzeitigem Ansuchen weiter. -/
+/-- **Gefährliche Mängel beenden die Weiterführung**, sonst läuft sie nach rechtzeitigem Ansuchen im bisherigen Umfang weiter. -/
 theorem weiterfuehrung_grenzen :
-    weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .nein = .ja ∧ weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .ja = .nein ∧
-      weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .offen = .offen ∧ weiterfuehrungZulaessig true (some ⟨1996, 9, 2⟩) .nein = .offen ∧
-      weiterfuehrungZulaessig true none .nein = .offen ∧ weiterfuehrungZulaessig false (some ⟨1996, 7, 1⟩) .nein = .offen := by
+    weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .nein .ja = .ja ∧
+      weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .ja .ja = .nein ∧
+      weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .offen .ja = .offen ∧
+      weiterfuehrungZulaessig true (some ⟨1996, 7, 1⟩) .nein .nein = .offen ∧
+      weiterfuehrungZulaessig true (some ⟨1996, 9, 2⟩) .nein .ja = .offen ∧
+      weiterfuehrungZulaessig true none .nein .ja = .offen ∧
+      weiterfuehrungZulaessig false (some ⟨1996, 7, 1⟩) .nein .ja = .offen := by
   decide +kernel
 
 /-! ## Novellen 2003 und 2005 -/
@@ -126,23 +132,28 @@ inductive AlteForm where
   | litB
   deriving DecidableEq, Repr
 
-/-- Art II Abs 2 und 3 LGBl Nr 69/2005: Darf eine am Inkrafttreten rechtmäßig betriebene Einrichtung am Tag `heute` weiter betrieben
-    werden? lit a: gilt als bewilligt nach § 16 Abs 2a; lit b: höchstens fünf Jahre ab `inkraft`. -/
-def weiterbetrieb2005 (form : AlteForm) (rechtmaessig : Bool) (inkraft heute : Datum) : Wertung :=
-  if !rechtmaessig then .offen
+/-- Art II Abs 2 und 3 LGBl Nr 69/2005: Darf eine am Inkrafttreten rechtmäßig betriebene Einrichtung am Tag `heute` **auf Grund dieser
+    Übergangsregel** weiter betrieben werden? lit a: gilt als bewilligt nach § 16 Abs 2a; lit b: nach Maßgabe der Fassung LGBl Nr
+    9/2003 (`nachMassgabe`) höchstens fünf Jahre ab `inkraft`. Ein späterer Entzug oder eine Untersagung oder Schließung ist nicht
+    geprüft. Vor `inkraft` sagt die Regel nichts (`offen`). -/
+def weiterbetrieb2005 (form : AlteForm) (rechtmaessig : Bool) (nachMassgabe : Wertung) (inkraft heute : Datum) : Wertung :=
+  if !rechtmaessig || Datum.lt heute inkraft then .offen
   else match form with
     | .litA => .ja
-    | .litB => if Datum.lt heute (inkraft.plusJahre 5) then .ja
-               else if Datum.lt (inkraft.plusJahre 5) heute then .nein else .offen
+    | .litB => und nachMassgabe
+        (if Datum.lt heute (inkraft.plusJahre 5) then .ja
+         else if Datum.lt (inkraft.plusJahre 5) heute then .nein else .offen)
 
 /-- **Höchstens fünf Jahre (lit b):** ab 1. Jänner 2006 bis 31. Dezember 2010 ja, am 1. Jänner 2011 offen, danach nein; lit a hat
-    keine Grenze. -/
+    keine Grenze. Vor dem Inkrafttreten offen. -/
 theorem fuenf_jahre_grenze :
-    weiterbetrieb2005 .litB true ⟨2006, 1, 1⟩ ⟨2010, 12, 31⟩ = .ja ∧
-      weiterbetrieb2005 .litB true ⟨2006, 1, 1⟩ ⟨2011, 1, 1⟩ = .offen ∧
-      weiterbetrieb2005 .litB true ⟨2006, 1, 1⟩ ⟨2011, 1, 2⟩ = .nein ∧
-      weiterbetrieb2005 .litA true ⟨2006, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
-      weiterbetrieb2005 .litB false ⟨2006, 1, 1⟩ ⟨2007, 1, 1⟩ = .offen := by
+    weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2010, 12, 31⟩ = .ja ∧
+      weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2011, 1, 1⟩ = .offen ∧
+      weiterbetrieb2005 .litB true .ja ⟨2006, 1, 1⟩ ⟨2011, 1, 2⟩ = .nein ∧
+      weiterbetrieb2005 .litB true .nein ⟨2006, 1, 1⟩ ⟨2007, 1, 1⟩ = .nein ∧
+      weiterbetrieb2005 .litA true .offen ⟨2006, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+      weiterbetrieb2005 .litA true .ja ⟨2006, 1, 1⟩ ⟨2005, 12, 31⟩ = .offen ∧
+      weiterbetrieb2005 .litB false .ja ⟨2006, 1, 1⟩ ⟨2007, 1, 1⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnHG.Uebergang

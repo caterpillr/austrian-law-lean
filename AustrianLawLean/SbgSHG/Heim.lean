@@ -27,7 +27,8 @@ Gerechnet wird die Rechtslage ab 1. Jänner 2021. Der Höchstbetrag des Abs 7 wa
 81/2022); davor kennt das Modell die Erleichterung nicht. Nach dem Datum fragen nur `investitionsHoechstbetrag` (vor dem 1. Jänner
 2021 `none`) und `gleicheObergrenzen` (vor dem 1. November 2022 `none`); die übrigen Funktionen rechnen die geltende Fassung. Nach
 § 58 Abs 6 gilt Abs 7 nicht für private Heime, die am 1. Jänner 2002 in Betrieb standen. Für am 1. April 1995 bestehende private
-Heime begrenzt Art II Abs 5 LGBl. Nr. 28/1995 die Pflegeentgelte; das ist nicht modelliert.
+Heime begrenzte Art II Abs 5 LGBl. Nr. 28/1995 die Pflegeentgelte bis zum Inkrafttreten der Verordnung nach § 58 Abs 9; das ist
+nicht modelliert.
 
 ## Rechtsprechung
 

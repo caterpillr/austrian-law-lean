@@ -215,11 +215,11 @@ def anspruchVerloren (stichtag : Datum) (erwerbseinkommen anmeldungErfolgt : Boo
 
 /-- Ein gewöhnlicher Bezugsmonat ohne Ruhensgrund. -/
 def beispielMonat : Monat :=
-  { buagArbeitsverhaeltnis := false, unterbrechungNachAbs6 := false, andereEinkuenfteCent := 50000, grenzeCent := 55122, urlaubsersatzOderAbfindung := false, krankheitsbezogeneLeistung := false }
+  { buagArbeitsverhaeltnis := false, unterbrechungNachAbs6 := false, andereEinkuenfteCent := 50000, grenzeCent := 55110, urlaubsersatzOderAbfindung := false, krankheitsbezogeneLeistung := false }
 
 /-- Beispiele (Grenzen auf beiden Seiten): Einkommen genau in Höhe der Grenze ruht nicht, ein Cent darüber ruht; jeder der anderen Gründe lässt den Bezug ruhen; die Wiederaufnahme nach Abs 6 ist kein Ruhen. Die Unterbrechung geht nur einmal. -/
 theorem beispiel_ruhen :
-    ruht ⟨2026, 3, 2⟩ beispielMonat = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55122 } = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55123 } = some true ∧
+    ruht ⟨2026, 3, 2⟩ beispielMonat = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55110 } = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55111 } = some true ∧
     ruht ⟨2026, 3, 2⟩ { beispielMonat with buagArbeitsverhaeltnis := true } = some true ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with buagArbeitsverhaeltnis := true, unterbrechungNachAbs6 := true } = some false ∧
     ruht ⟨2026, 3, 2⟩ { beispielMonat with urlaubsersatzOderAbfindung := true } = some true ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with krankheitsbezogeneLeistung := true } = some true ∧
     unterbrechungZulaessig ⟨2026, 3, 2⟩ false true true 1 = some true ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ true true true 1 = some false ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ false true true 0 = some false ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ false false true 1 = some false ∧
@@ -249,12 +249,12 @@ theorem beispiel_auszahlung :
 
 /-! ## § 13n Abs 1, 3 und 3a: Fristen -/
 
-/-- § 13n Abs 1: Ist der Antrag am Tag `eingang` rechtzeitig (mindestens zwei Monate vor Beginn, gerechnet mit `monateZurueck`)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine spätere Stellung reicht (Lesart). `none` für Anträge vor dem 1. April 2021. -/
+/-- § 13n Abs 1: Ist der Antrag am Tag `eingang` rechtzeitig (mindestens zwei Monate vor Beginn, gerechnet mit `monateZurueck`)? Fällt der letzte Tag auf einen Sonn- oder Feiertag, ist zwischen dem vorangehenden Werktag (§ 903 Satz 3 ABGB spiegelbildlich, `Grundlagen.Fristende.vorangehenderWerktag`; der Samstag ist Werktag) und dem rechnerischen Tag offen (Lesart). `none` für Anträge vor dem 1. April 2021. -/
 def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
   if !erfasst eingang || !zaehlbar beginn then none
   else
     let letzter := (monateZurueck beginn 2).toTag
-    some <| if eingang.toTag ≤ zurueck 10 letzter then .ja
+    some <| if eingang.toTag ≤ AustrianLawLean.Grundlagen.Fristende.vorangehenderWerktag AustrianLawLean.Grundlagen.Fristende.argKalender letzter then .ja
       else if eingang.toTag ≤ letzter then .offen
       else .nein
 
@@ -282,10 +282,11 @@ theorem beispiel_unterbrechung :
     neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧ neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false := by
   decide +kernel
 
-/-- Beispiele: Beginn 1. Juli 2026: zwei Monate davor ist der 1. Mai (Feiertag, Freitag): bis 30. April rechtzeitig, am 1. Mai offen, am 2. Mai zu spät. Beginn 10. Juni 2026: bis 10. April rechtzeitig (Freitag). Die Nachricht über die Verschiebung eines Beginns am Montag, 6. Juli 2026,
+/-- Beispiele: Beginn 1. Juli 2026: zwei Monate davor ist der 1. Mai (Feiertag, Freitag): bis 30. April rechtzeitig, am 1. Mai offen, am 2. Mai zu spät. Beginn 10. Juni 2026: bis 10. April rechtzeitig (Freitag). Beginn 4. Juni 2026: der 4. April ist ein Samstag, ein Werktag: rechtzeitig, am 5. April zu spät. Die Nachricht über die Verschiebung eines Beginns am Montag, 6. Juli 2026,
     muss bis Mittwoch, 1. Juli, einlangen. -/
 theorem beispiel_fristen :
     antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ = some .offen ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 2⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 6, 4⟩ ⟨2026, 4, 4⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 4⟩ ⟨2026, 4, 5⟩ = some .nein ∧
     antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 11⟩ = some .nein ∧
     verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧ verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = some false ∧
     monateZurueck ⟨2026, 4, 30⟩ 2 = ⟨2026, 2, 28⟩ ∧ monateZurueck ⟨2027, 2, 15⟩ 2 = ⟨2026, 12, 15⟩ ∧

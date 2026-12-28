@@ -39,16 +39,18 @@ Abgefragt am 27. 12. 2026, `judikatur "SHG Slbg 1975 §12" --gericht Vwgh` (35 T
 
 ## Spannungen
 
-### Lebensgefährte: hauptunterstützt nur, wenn er selbst hilfebedürftig ist
+### Hauptunterstützt nur, wenn die Mitunterstützten selbst hilfebedürftig sind
 **Art:** Einschränkung
 
 **Wortlaut:** § 12 Abs 2 Z 2 S.SHG: „Hauptunterstütze: Hilfesuchende mit Ehegatten oder eingetragenen Partnern, Lebensgefährten oder
 sonst mit ihnen in Familiengemeinschaft lebenden unterhaltsberechtigten Angehörigen (Mitunterstützte).“ (`LSB40012693`)
 
-**Rechtsprechung:** VwGH 2001/11/0075, 23. 3. 2004, verlangt für die Bemessung nach Haupt- und Mitunterstützten, dass auch der
-Lebensgefährte hilfebedürftig ist (zur damaligen Fassung).
+**Rechtsprechung:** VwGH 2001/11/0075, 23. 3. 2004 (zur damaligen Fassung):
 
-**Modell:** `kategorie` folgt dem Erkenntnis, `gruppenNachWortlaut` dem Text (`wortlaut_luecke_und_doppelung`).
+* ECLI:AT:VWGH:2004:2001110075.X06: »Eine aus Hauptunterstützten und Mitunterstützten zusammengesetzte Konstellation setzt daher voraus, daß auch die Angehörigen unterhaltsberechtigt und hilfebedürftig sind«
+* ECLI:AT:VWGH:2004:2001110075.X08: »voraussetzt, dass auch der Lebensgefährte hilfebedürftig ist«
+
+**Modell:** `kategorie` folgt der Rechtsprechung, `gruppenNachWortlaut` dem Text (`wortlaut_luecke_und_doppelung`).
 
 ## Befunde
 
@@ -70,6 +72,9 @@ Lebensgefährte hilfebedürftig ist (zur damaligen Fassung).
 * @nicht-modelliert p12/abs7/satz3: höchstens dreimonatige Rückwirkung der Verordnung.
 * @nicht-modelliert p12a/abs2: die Höhe je Quadratmeter setzt die Verordnung für jeden Bezirk fest (Eingabe `jeQm`), der Deckel
   höchstens 15 vH darüber für Gemeinden steht in `gemeindeSatzZulaessig`.
+
+§ 12 Abs 3 verweist auf die ‚Voraussetzung gemäß § 9‘; § 9 ist seit LGBl. Nr. 64/2010 entfallen (`LSB40017318`), der Verweis geht ins
+Leere. Die Regel ist nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,21 +105,24 @@ inductive Gruppe where
 def gruppenNachWortlaut (partner gefaehrte angehoerige : Bool) : List Gruppe :=
   (if partner && !angehoerige then [.allein] else []) ++ (if partner || gefaehrte || angehoerige then [.haupt] else [])
 
-/-- Zweckmäßige Lesart (angelehnt an die Fassung vor Juni 2011): Wer mit Ehegatten oder eingetragenem Partner, mit unterhaltsberechtigten
-    Angehörigen oder mit einem selbst hilfebedürftigen Lebensgefährten (VwGH 2001/11/0075) lebt, ist hauptunterstützt, sonst
-    alleinunterstützt. -/
-def kategorie (partner gefaehrte gefaehrteHilfsbeduerftig angehoerige : Bool) : Gruppe :=
-  if partner || (gefaehrte && gefaehrteHilfsbeduerftig) || angehoerige then .haupt else .allein
+/-- Lesart nach der Rechtsprechung: Hauptunterstützt ist, wer mit einem selbst hilfebedürftigen Ehegatten, eingetragenen Partner,
+    Lebensgefährten oder unterhaltsberechtigten Angehörigen lebt (VwGH 2001/11/0075, zur früheren Fassung), sonst alleinunterstützt.
+    Nicht gerechnet: ist nur eine andere Person der Hausgemeinschaft hilfebedürftig, so ist der Anspruch bei dieser zu prüfen. -/
+def kategorie (partner partnerHilfsbeduerftig gefaehrte gefaehrteHilfsbeduerftig angehoerige angehoerigeHilfsbeduerftig : Bool) :
+    Gruppe :=
+  if (partner && partnerHilfsbeduerftig) || (gefaehrte && gefaehrteHilfsbeduerftig) || (angehoerige && angehoerigeHilfsbeduerftig)
+  then .haupt else .allein
 
 /-- Nach dem Wortlaut fällt, wer allein lebt, unter keine Gruppe, und wer nur mit Ehegatten lebt, unter beide. Beim nicht
-    hilfebedürftigen Lebensgefährten geht der Wortlaut anders aus als VwGH 2001/11/0075. -/
+    hilfebedürftigen Partner, Lebensgefährten oder Angehörigen geht der Wortlaut anders aus als VwGH 2001/11/0075. -/
 theorem wortlaut_luecke_und_doppelung :
-    gruppenNachWortlaut false false false = [] ∧ kategorie false false false false = .allein ∧
+    gruppenNachWortlaut false false false = [] ∧ kategorie false false false false false false = .allein ∧
     gruppenNachWortlaut true false false = [.allein, .haupt] ∧
-    gruppenNachWortlaut false true false = [.haupt] ∧ kategorie false true false false = .allein ∧
-    kategorie false true true false = .haupt ∧
-    gruppenNachWortlaut false false true = [kategorie false false false true] ∧
-    gruppenNachWortlaut true false true = [kategorie true false false true] := by decide
+    kategorie true false false false false false = .allein ∧ kategorie true true false false false false = .haupt ∧
+    gruppenNachWortlaut false true false = [.haupt] ∧ kategorie false false true false false false = .allein ∧
+    kategorie false false true true false false = .haupt ∧
+    gruppenNachWortlaut false false true = [.haupt] ∧ kategorie false false false false true false = .allein ∧
+    kategorie false false false false true true = .haupt := by decide
 
 /-- § 12 Abs 1 Satz 2: Richtsätze in Cent für die Jahre 2009 bis 2011; sonst `none` (Verordnung nach Abs 7).
     @key 10000242/p12/abs1 -/

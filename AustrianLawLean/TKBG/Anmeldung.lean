@@ -167,7 +167,8 @@ inductive Weg where
   deriving DecidableEq, Repr
 
 /-- @key 20000439/p22d/abs1
-    Ist der Weg einer der drei des § 22d Abs 1? Die Gemeinde ist nur die des Hauptwohnsitzes. -/
+    Ist der Weg einer der drei des § 22d Abs 1? Die Gemeinde ist nur die des Hauptwohnsitzes.
+    Gilt für Meldungen ab dem 1. Dezember 2025 (LGBl. Nr. 71/2025). -/
 def wegVorgesehen : Weg → Bool
   | .plattform => true
   | .gemeinde hws => hws
@@ -175,7 +176,7 @@ def wegVorgesehen : Weg → Bool
   | .muendlich => false
 
 /-- § 22d Abs 1 Halbsatz 2: Wer eine Meldung nach lit b oder c bekommt, hat sie in die Vermittlungsplattform zu
-    übertragen. -/
+    übertragen. Gilt für Meldungen ab dem 1. Dezember 2025 (LGBl. Nr. 71/2025). -/
 def inPlattformZuUebertragen : Weg → Bool
   | .gemeinde hws => hws
   | .privaterErhalter => true

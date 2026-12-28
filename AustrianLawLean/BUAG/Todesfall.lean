@@ -38,7 +38,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BUAG §3c"` (Justiz): kein Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3c BUAG (Ansprüche im Todesfall: Kreis, Teile, Frist, Verlassenschaft) | `kreis_teilt_alles`, `uebergehend`
+-- Modultabelle: § 3c BUAG (Ansprüche im Todesfall: Kreis, Teile, Frist, Verlassenschaft) | `beispiel_todesfall`
 
 namespace AustrianLawLean.BUAG.Todesfall
 
@@ -72,7 +72,7 @@ def geht (a : Anspruch) (nachErwerbVorAuszahlung : Bool) : Bool :=
   | .abgeltungArbeitgeber => false
   | _ => true
 
-/-- § 3c Z 4: Die Abgeltung des Arbeitgebers geht nicht über. -/
+/-- § 3c Z 4: Die Abgeltung des Arbeitgebers geht nicht über (ausgewiesen: entfaltet nur die Definition). -/
 theorem uebergehend (a : Anspruch) (h : a = .abgeltungArbeitgeber) (b : Bool) : geht a b = false := by
   subst h; rfl
 
@@ -81,8 +81,8 @@ def anteilNenner (todestag : Datum) (ehegatten kinder : Nat) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.lt todestag giltAb || min ehegatten 1 + kinder = 0 then none
   else some (min ehegatten 1 + kinder)
 
-/-- § 3c: Die Teile ergeben zusammen das Ganze: Der Nenner zählt jede berechtigte Person einmal. -/
-theorem kreis_teilt_alles (d : Datum) (e k n : Nat) (h : anteilNenner d e k = some n) : n = min e 1 + k := by
+/-- § 3c: Der Nenner zählt den Ehegatten höchstens einmal und jedes Kind (ausgewiesen: entfaltet nur die Definition). -/
+theorem nenner_zaehlt_koepfe (d : Datum) (e k n : Nat) (h : anteilNenner d e k = some n) : n = min e 1 + k := by
   unfold anteilNenner at h
   split at h
   · simp at h

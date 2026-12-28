@@ -24,7 +24,7 @@ theorem sozialunterstuetzung_geht_vor :
     Leistungsanspruch.anspruch ⟨2026, 12, 1⟩ { Leistungsanspruch.musterLage with sugAnspruch := true } = .sozialunterstuetzung := by
   decide
 
-/-- **Frage:** Ich bin EU-Bürger, seit zwei Monaten in Salzburg und nicht erwerbstätig. Bekomme ich Sozialhilfe?
+/-- **Frage:** Ich bin EU-Bürger, seit zwei Monaten in Österreich, jetzt in Salzburg, und nicht erwerbstätig. Bekomme ich Sozialhilfe?
     **Antwort:** Nein. In den ersten drei Monaten haben nicht erwerbstätige EWR- und Schweizer Bürger und ihre Angehörigen keinen Anspruch
     (§ 6 Abs 4 Z 1). Angenommen ist, dass Sie nicht unter die Gleichstellung Minderjähriger fallen. -/
 theorem eu_erste_drei_monate :
@@ -32,34 +32,35 @@ theorem eu_erste_drei_monate :
       { Leistungsanspruch.musterLage with status := .unionsrecht, rechtmaessig := true, euNeuNichtErwerbstaetig := true } =
       .ausgeschlossen := by decide
 
-/-- **Frage:** Ich wohne allein und erhielt seit Juli 2011 laufende Hilfe zum Lebensunterhalt. Galt für mich der Richtsatz für
+/-- **Frage:** Ich wohne allein in Salzburg und erhielt seit Juli 2011 laufende Hilfe zum Lebensunterhalt. Galt für mich der Richtsatz für
     Alleinunterstützte von 464,50 Euro?
     **Antwort:** Offen nach dem Wortlaut: Die seit Juni 2011 geltende Z 1 verlangt Ehegatten oder eingetragene Partner und erfasst allein
     Lebende nicht. Nach dem Zweck ja (§ 12 Abs 1 und 2), und die Sonderzahlung im Dezember 2011 wären 232,25 Euro, wenn nichts
     anzurechnen ist. -/
 theorem sonderzahlung_alleinstehend :
     Richtsatz.gruppenNachWortlaut false false false = [] ∧
-      Richtsatz.richtsatz 2011 (Richtsatz.kategorie false false false false) = some 46450 ∧
+      Richtsatz.richtsatz 2011 (Richtsatz.kategorie false false false false false false) = some 46450 ∧
       Richtsatz.sonderzahlung true 12 46450 5 0 = 23225 := by decide
 
-/-- **Frage:** Wir sind zu viert. Werden für unsere Miete 80 Quadratmeter berücksichtigt?
+/-- **Frage:** Wir sind zu viert und haben in Salzburg Anspruch auf Sozialhilfe (nicht auf Sozialunterstützung). Werden für unsere Miete 80 Quadratmeter berücksichtigt?
     **Antwort:** Ja, 40 für die erste Person, je 15 für die zweite und dritte, 10 für die vierte (§ 12a Abs 3). Mit Anspruch ist höchstens
     diese Fläche mal dem Satz je Quadratmeter aus der Verordnung zu bekommen. -/
 theorem vier_personen_flaeche : Richtsatz.flaeche 4 = some 80 := by decide
 
-/-- **Frage:** Meine Mutter ist 40 Nächte im Jahr auf Besuch bei uns statt im Pflegeheim. Zahlt das Land die Heimentgelte weiter?
+/-- **Frage:** Meine Mutter lebt in einem Salzburger Pflegeheim und ist 40 Nächte im Jahr auf Besuch bei uns. Zahlt das Land die Heimentgelte weiter?
     **Antwort:** Nein, nicht für alle. Ab der 36. Nacht im Kalenderjahr leistet der Sozialhilfeträger keine Entgelte mehr (§ 17 Abs 4a).
     Gelesen wird, dass die ersten 35 Nächte bezahlt bleiben. -/
 theorem vierzig_naechte_weg : Heim.bezahlteNaechte 40 = 35 := by decide
 
-/-- **Frage:** Ich habe nichts verschwiegen, aber hätte merken müssen, dass das Amt zu viel zahlt. Muss ich das zurückzahlen?
+/-- **Frage:** Ich habe bei der Salzburger Sozialhilfe nichts verschwiegen, aber hätte merken müssen, dass zu viel gezahlt wird. Muss ich das zurückzahlen?
     **Antwort:** Ja, wenn feststeht, dass Sie es erkennen mussten (§ 50 Abs 2 Satz 2). Eine Absicht braucht es nicht. Raten oder eine Nachsicht sind
     unter den Voraussetzungen des Abs 3 möglich. -/
 theorem erkennen_muessen :
     Rueckerstattung.rueckerstattung true ⟨false, false, false, .ja⟩ = .ja := by decide
 
-/-- **Frage:** Kann jemand meine Sozialhilfe in Salzburg pfänden?
-    **Antwort:** Nein. Ansprüche auf Leistungen der Sozialhilfe können nicht übertragen, gepfändet oder verpfändet werden (§ 49). -/
+/-- **Frage:** Kann jemand meinen Anspruch auf Sozialhilfe in Salzburg pfänden?
+    **Antwort:** Den Anspruch nicht: Ansprüche auf Leistungen der Sozialhilfe können nicht übertragen, gepfändet oder verpfändet werden
+    (§ 49). Für Geld, das schon auf Ihrem Konto liegt, sagt § 49 nichts; dafür gilt das Exekutionsrecht. -/
 theorem nicht_pfaendbar : Rueckerstattung.wirksam true .pfaendung = .nein := by decide
 
 /-- **Frage:** Droht mir für erschlichene Sozialhilfe in Salzburg eine Haftstrafe?
