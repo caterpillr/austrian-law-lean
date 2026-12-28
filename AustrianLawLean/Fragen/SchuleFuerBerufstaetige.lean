@@ -59,4 +59,14 @@ theorem frage_widerspruch_montag :
     widerspruchGewahrt .art5 { freieTage := [], keineFeiertage := [] } ⟨2025, 7, 1⟩ ⟨2025, 7, 7⟩ .schriftlich = .offen := by
   decide +kernel
 
+/-- **Frage:** Sie wurden in einem Modul gar nicht beurteilt, weil Sie zur angeordneten Leistungsfeststellung nicht gekommen
+    sind: Dürfen Sie dazu ein Kolloquium ablegen?
+    **Antwort:** Ja, auch ein nicht beurteiltes Modul berechtigt dazu (§ 23 Abs 1 SchUG-BKV). -/
+theorem frage_kolloquium_unbeurteilt : kolloquiumOffen .nichtBeurteilt = true := by decide
+
+/-- **Frage:** Sie treten als Externistin oder Externist an und haben für ein Prüfungsgebiet schon ein Zeugnis einer öffentlichen
+    Schule: Können Sie sich die Prüfung darin ersparen?
+    **Antwort:** Ja, auf Antrag, wenn das Zeugnis die Beherrschung des Lehrstoffes nachweist (§ 42 Abs 11 SchUG-BKV). -/
+theorem frage_externisten_befreiung : externistenBefreiung true true = true := by decide
+
 end AustrianLawLean.Fragen.SchuleFuerBerufstaetige
