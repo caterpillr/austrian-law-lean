@@ -92,10 +92,9 @@ Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 202
 
 ## Nicht modelliert
 
-* § 17 (Arten der Anlagen), § 18 (Pflicht der Gemeinden zur Bereitstellung), § 19 (Lage und Ausstattung), § 20 Abs 1 bis 5
-  und 7 bis 9 (Bewilligungsverfahren, Auflagen, Nachsorge), § 21 und § 22 (Verwendung und Beisetzung in Sonderanlagen).
-* § 22 Abs 2 bis 4 (Antrag auf Beisetzung in Sonderanlagen), § 24 Abs 2 und 3 (Mängelbescheid), § 26 Abs 1 bis 3 und 7, § 26a Abs 1 bis 4 (Führung der Verzeichnisse), § 27
-  (Entgelt), § 27a sonst (Enteignungsverfahren).
+* §§ 17 bis 23a und 27 (Anlagen, Bewilligungen, Särge, Urnen, Entgelt) stehen in Teilen in `KtnBStG/Anlagen.lean`.
+* § 24 Abs 2 und 3 (Mängelbescheid), § 26 Abs 1 bis 3 und 7, § 26a Abs 1 bis 4 (Führung der Verzeichnisse),
+  § 27a sonst (Enteignungsverfahren).
 -/
 
 -- Modultabelle: §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `benuetzungsdauer_grenzen_ktn`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn`

@@ -1,0 +1,69 @@
+import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.StmkLBG.Ueberfuehrung
+import AustrianLawLean.StmkLBG.Friedhof
+import AustrianLawLean.KtnBStG.Anzeige
+import AustrianLawLean.KtnBStG.Anlagen
+
+/-!
+# Fragen: Todesfallsanzeige, Sarg, Überführung und Friedhof in der Steiermark und in Kärnten
+
+Beispielfragen an die Module `Anzeige`, `Ueberfuehrung`, `Friedhof` und `Anlagen` zum Steiermärkischen
+Leichenbestattungsgesetz 2010 und zum Kärntner Bestattungsgesetz. Die Antworten gelten im Modell (siehe Dateikopf der
+Module), mit den dort genannten Lesarten. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.BestattungStmkKtnRest
+
+/-- **Frage:** Bei einer Totgeburt in der Steiermark hat schon jemand anderer angezeigt. Muss die beigezogene Hebamme trotzdem
+anzeigen?
+**Antwort:** Ja, die beigezogene Ärztin, der Arzt oder die Hebamme muss anzeigen, ohne Rücksicht auf andere Anzeigen. -/
+theorem frage_stmk_totgeburt :
+    AustrianLawLean.StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true := by decide
+
+/-- **Frage:** Darf ein Verstorbener in der Steiermark in einem Metallsarg in ein Erdgrab?
+**Antwort:** Nein, für die Beerdigung sind dicht schließende Särge aus Holz oder gleichwertigem verrottbarem Material
+vorgesehen. In der Gruft ist der Metallsarg dagegen richtig. -/
+theorem frage_stmk_metallsarg :
+    AustrianLawLean.StmkLBG.Ueberfuehrung.sargZulaessig ⟨2026, 3, 1⟩ .beerdigung .metall true true .ja .ja = some .nein := by
+  decide
+
+/-- **Frage:** Und in Kärnten: Darf der Metallsarg in ein Erdgrab?
+**Antwort:** Ja, in Kärnten sind für Erdgräber dicht schließende Särge aus Holz, Metall oder gleichwertigem verrottbarem
+Material vorgesehen, die den Zerfall nicht behindern und ungefährlich sind. -/
+theorem frage_ktn_metallsarg :
+    AustrianLawLean.KtnBStG.Anlagen.sargZulaessig ⟨2026, 3, 1⟩ .erdgrab .metall true true .offen .ja = some .ja := by decide
+
+/-- **Frage:** Ihre Familie will in Kärnten einen Angehörigen in der eigenen Familiengruft bestatten. Gehört eine Cousine
+ersten Grades zum Kreis der Familie?
+**Antwort:** Ja, sie ist im vierten Grad der Seitenlinie verwandt, und die Aufzählung reicht bis zum vierten Grad. Ein
+Verwandter fünften Grades ist nicht genannt; ob er trotzdem zählt, ist offen. -/
+theorem frage_ktn_familie :
+    AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 4) = some .ja ∧
+    AustrianLawLean.KtnBStG.Anlagen.familie ⟨2026, 3, 1⟩ (.verwandtSeitenlinie 5) = some .offen := by decide
+
+/-- **Frage:** Darf man in Kärnten eine Urne bei Ihnen zu Hause abgeben?
+**Antwort:** Nein, nicht allein deshalb. Ausgefolgt werden darf sie nur an den Rechtsträger einer Bestattungsanlage, an ein
+befugtes Bestattungsunternehmen oder, bei einer Beisetzung außerhalb Kärntens, an eine Person mit vergleichbarer
+behördlicher Bewilligung. -/
+theorem frage_ktn_urne :
+    AustrianLawLean.KtnBStG.Anlagen.urneAusfolgen ⟨2026, 3, 1⟩ .sonst = some false := by decide
+
+/-- **Frage:** Ein Friedhof in Kärnten wurde 2019 noch vor dem 1. August aufgelassen, die letzte Erdbestattung war 2010. Musste
+der Bürgermeister die Umbettung anordnen?
+**Antwort:** Ja, nach dem damaligen Recht. Ab dem 1. August 2019 steht diese Pflicht nicht mehr im Gesetz. -/
+theorem frage_ktn_umbettung_alt :
+    AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
+    AustrianLawLean.KtnBStG.Anlagen.umbettungNachAuflassung ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = some false := by decide +kernel
+
+/-- **Frage:** Ein Friedhof in der Steiermark will Sie nicht aufnehmen, obwohl Sie kein Familiengrab haben und es am Sterbeort
+keinen anderen Friedhof gibt. Darf er das?
+**Antwort:** Nein, der Ausschluss ist dann verboten. -/
+theorem frage_stmk_ausschluss :
+    AustrianLawLean.StmkLBG.Friedhof.ausschlussVerboten ⟨2026, 3, 1⟩ false false false = some true := by decide
+
+/-- **Frage:** Ein Behandlungsbericht kommt in Kärnten erst nach dem Totenbeschauschein. Ist das rechtzeitig?
+**Antwort:** Nein, er muss spätestens vor der Ausstellung des Scheins beim Totenbeschauer sein. -/
+theorem frage_ktn_bericht :
+    AustrianLawLean.KtnBStG.Anzeige.berichtRechtzeitig ⟨2026, 3, 1⟩ 20 (some 10) = some false := by decide
+
+end AustrianLawLean.Fragen.BestattungStmkKtnRest
