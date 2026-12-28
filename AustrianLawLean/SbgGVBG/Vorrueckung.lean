@@ -12,7 +12,9 @@ Quelle: RIS, Salzburger Gemeinde-Vertragsbedienstetengesetz 2001 (Gesetzesnummer
 
 **§ 75 Gem-VBG (LSB40026955, in Kraft seit 1. Jänner 2023).** Abs 2: „Die Vorrückung in die nächsthöhere Erfahrungsstufe erfolgt
 jeweils mit dem ersten Tag jenes Monats, der auf den Tag folgt, an dem die oder der Vertragsbedienstete weitere zwei Jahre ihres
-oder seines Besoldungsdienstalters vollendet (Vorrückungstermin).“ Abs 3: „Wenn Vertragsbedienstete des Entlohnungsschemas VD
+oder seines Besoldungsdienstalters vollendet (Vorrückungstermin).“ Satz 2: „Die gemäß § 76 anrechenbaren Vordienstzeiten der neu
+anzustellenden Vertragsbediensteten sind dabei zu deren Gunsten so festzulegen, dass sich nach Dienstbeginn stets ein 1. Jänner oder
+ein 1. Juli als Zeitpunkt für das Vorrücken“ ergibt (`terminNeuanstellung`). Abs 3: „Wenn Vertragsbedienstete des Entlohnungsschemas VD
 zwei Jahre in der höchsten Erfahrungsstufe einer Dienstklasse verbracht haben, rücken sie in die nächsthöhere Dienstklasse auf.“
 Abs 4: „Der Zeitraum der Hemmung beginnt mit dem Zeitpunkt des fruchtlosen Ablaufs der Frist und endet mit dem Ablauf jenes
 Monats, in welchem die letzte maßgebliche Prüfung erfolgreich absolviert wurde.“ Die Fassung 2016 bis 2022 (LSB40017963) hatte
@@ -39,8 +41,9 @@ vermindern.“
 
 ## Geltungsbeginn
 
-§§ 75 bis 77 gelten in der Zählung mit Besoldungsdienstalter seit dem 1. Jänner 2016 (LGBl Nr 117/2015). Die Funktionen mit
-`stichtag` geben davor `none`. § 77 Abs 7 gilt seit dem 1. Juli 2021 (LGBl Nr 118/2022, § 130); davor `none`. Wer am
+§§ 75 bis 77 gelten in der Zählung mit Besoldungsdienstalter seit dem 1. Jänner 2016 (LGBl Nr 117/2015). § 76 Abs 2 bis 4 gelten
+in der gerechneten Fassung erst seit dem 1. Jänner 2019 (§ 130); die Fassung 2016 bis 2018 (LSB40017964, dort 60 %) ist nicht
+gerechnet, `dienstverwandtHundertstel` und `pflegeHundertstel` geben davor `none`. § 77 Abs 7 gilt seit dem 1. Juli 2021 (LGBl Nr 118/2022, § 130); davor `none`. Wer am
 31. Dezember 2015 im Dienststand war, wurde nach § 131 übergeleitet: Die erste Vorrückung nach der Überleitung richtet sich nach
 dem alten System (§ 131 Abs 4) und ist nicht modelliert.
 
@@ -51,6 +54,8 @@ dem alten System (§ 131 Abs 4) und ist nicht modelliert.
 * **Deckel vor oder nach den 55 % (§ 76 Abs 3):** Der Satz „Dabei dürfen als Schulzeiten nur maximal fünf Jahre … angerechnet
   werden“ lässt offen, ob die fünf Jahre den Zeitraum oder die Anrechnung begrenzen. `dienstverwandtHundertstel` rechnet beide
   Lesarten und gibt nur dann eine Zahl, wenn sie übereinstimmen.
+* **Höchstmaß in Abs 3a:** Dieselbe Frage wie bei Abs 3; `pflegeHundertstel` gibt nur eine Zahl, wenn beide Lesarten
+  übereinstimmen.
 * **§ 76 Abs 5:** Die Mitteilungsfrist wird als Frist des Privatrechts gerechnet (`Grundlagen.Fristende`,
   `Regel.zivilrecht`); ob sie bei einem Ende auf einem freien Tag verschoben wird, sagt das Gesetz nicht.
 * **§ 77 Abs 7:** „rückwirkend“ zählt vom Tag der Vereinbarung: Wirksam darf höchstens sechs Monate davor sein.
@@ -63,8 +68,8 @@ geprüft.
 
 ## Befunde
 
-* Fünf Jahre Hochschulstudium zählen nach der einen Lesart 33 Monate (55 % von 60), nach der anderen können bei sieben Jahren
-  Studium 46,2 Monate, höchstens 60, angerechnet werden (`deckel_lesarten`).
+* Sieben Jahre Hochschulstudium zählen nach der einen Lesart 33 Monate (55 % von 60), nach der anderen 46,2 Monate (55 % von
+  84, höchstens 60; `deckel_lesarten`).
 * Eine Überstellung zum Monatsersten darf am selben Tag des Monats sechs Monate später noch vereinbart werden, am Tag danach
   nicht mehr (`ueberstellung_grenze`).
 
@@ -72,7 +77,8 @@ geprüft.
 
 * Die Entlohnungsschemas und Tabellenbeträge (§§ 61 bis 74), Beförderungen (§§ 79 bis 83), die Vorrückungsbeträge; die Wertung,
   ob eine Tätigkeit einschlägig oder dienstverwandt ist (§ 76 Abs 2 und 3, Eingaben); die Belehrung selbst (§ 76 Abs 1); die
-  Aufrundung auf volle Monate (§ 76 Abs 4, „können“); die freie Höherreihung (§ 77 Abs 6); die Überleitung (§ 131).
+  Aufrundung auf volle Monate (§ 76 Abs 4, „können“); das Verbot der mehrfachen Anrechnung desselben Zeitraums (§ 76 Abs 4) ist
+  eine Annahme an die Eingaben; die freie Höherreihung (§ 77 Abs 6); die Überleitung (§ 131).
 -/
 
 -- Modultabelle: §§ 75 bis 77 Gem-VBG (Salzburg): Vorrückung, Vordienstzeiten, Überstellung | `deckel_lesarten`, `ueberstellung_nicht_niedriger`
@@ -105,6 +111,17 @@ example : vorrueckungstermin ⟨2026, 3, 15⟩ 1 = some ⟨2028, 4, 1⟩ := by d
 /-- Schalttag: zwei Jahre ab dem 29. Februar 2024 sind mit Ablauf des 27. Februar 2026 vollendet. -/
 example : vorrueckungstermin ⟨2024, 2, 29⟩ 1 = some ⟨2026, 3, 1⟩ := by decide +kernel
 example : vorrueckungstermin ⟨2012, 1, 1⟩ 1 = none := by decide +kernel
+
+/-- § 75 Abs 2 Satz 2: Vorrückungstermin bei Neuanstellung: der 1. Jänner oder 1. Juli, der zugunsten der Person (also nicht
+später) zum gerechneten Termin liegt. `none`, wenn er nicht nach dem Dienstbeginn läge. -/
+def terminNeuanstellung (dienstbeginn termin : Datum) : Option Datum :=
+  let t : Datum := if 7 ≤ termin.monat then ⟨termin.jahr, 7, 1⟩ else ⟨termin.jahr, 1, 1⟩
+  if Datum.lt dienstbeginn t then some t else none
+
+example : terminNeuanstellung ⟨2027, 3, 1⟩ ⟨2028, 4, 1⟩ = some ⟨2028, 1, 1⟩ := by decide +kernel
+example : terminNeuanstellung ⟨2027, 3, 1⟩ ⟨2028, 7, 1⟩ = some ⟨2028, 7, 1⟩ := by decide +kernel
+example : terminNeuanstellung ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ = some ⟨2028, 7, 1⟩ := by decide +kernel
+example : terminNeuanstellung ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = none := by decide +kernel
 
 /-- Entlohnungsgruppen des Schemas VD, die § 75 Abs 3 nennt. -/
 inductive Gruppe where
@@ -182,15 +199,20 @@ def anrechnungZeitraumDeckel (art : Zeitart) (monate : Nat) : Nat :=
 def anrechnungErgebnisDeckel (art : Zeitart) (monate : Nat) : Nat :=
   match hoechstmass art with | some h => min (55 * monate) (100 * h) | none => 55 * monate
 
-/-- § 76 Abs 3: anrechenbare Hundertstelmonate, wenn beide Lesarten übereinstimmen, sonst `none` (offen). -/
-def dienstverwandtHundertstel (art : Zeitart) (monate : Nat) : Option Nat :=
-  if anrechnungZeitraumDeckel art monate = anrechnungErgebnisDeckel art monate then
+/-- Beginn der gerechneten Fassung von § 76 Abs 2 bis 4. -/
+def fassung76 : Datum := ⟨2019, 1, 1⟩
+
+/-- § 76 Abs 3: anrechenbare Hundertstelmonate, wenn beide Lesarten übereinstimmen, sonst `none` (offen). Auch `none` vor 2019. -/
+def dienstverwandtHundertstel (stichtag : Datum) (art : Zeitart) (monate : Nat) : Option Nat :=
+  if Datum.lt stichtag fassung76 then none
+  else if anrechnungZeitraumDeckel art monate = anrechnungErgebnisDeckel art monate then
     some (anrechnungZeitraumDeckel art monate) else none
 
-example : dienstverwandtHundertstel .hochschule 60 = some 3300 := by decide
-example : dienstverwandtHundertstel .hochschule 61 = none := by decide
-example : dienstverwandtHundertstel .sonstige 200 = some 11000 := by decide
-example : dienstverwandtHundertstel .wehrOderZivildienst 9 = some 495 := by decide
+example : dienstverwandtHundertstel ⟨2027, 1, 1⟩ .hochschule 60 = some 3300 := by decide +kernel
+example : dienstverwandtHundertstel ⟨2027, 1, 1⟩ .hochschule 61 = none := by decide +kernel
+example : dienstverwandtHundertstel ⟨2027, 1, 1⟩ .sonstige 200 = some 11000 := by decide +kernel
+example : dienstverwandtHundertstel ⟨2019, 1, 1⟩ .wehrOderZivildienst 9 = some 495 := by decide +kernel
+example : dienstverwandtHundertstel ⟨2018, 12, 31⟩ .wehrOderZivildienst 9 = none := by decide +kernel
 
 /-- Befund: Bei sieben Jahren Hochschulstudium liegen die beiden Lesarten um 13,2 Monate auseinander. -/
 theorem deckel_lesarten :
@@ -208,12 +230,17 @@ theorem zeitraumDeckel_le_ergebnisDeckel (art : Zeitart) (monate : Nat) :
 example : anrechnungZeitraumDeckel .lehre 100 ≤ anrechnungErgebnisDeckel .lehre 100 :=
   zeitraumDeckel_le_ergebnisDeckel .lehre 100
 
-/-- § 76 Abs 3a: Kinderbetreuungs- und Pflegezeiten zählen als dienstverwandte Zeiten, je Kind oder gepflegter Person höchstens
-sechs Jahre (in Monaten). Die Anrechnung zu 55 % folgt aus Abs 3; die Monate selbst sind hier je Person begrenzt. -/
-def pflegeMonate (jePerson : List Nat) : Nat := (jePerson.map (fun m => min m 72)).sum
+/-- § 76 Abs 3a: Kinderbetreuungs- und Pflegezeiten einer Person (eines Kindes) als dienstverwandte Zeit, in Hundertstelmonaten:
+55 % nach Abs 3, höchstens sechs Jahre. `monate` sind nur Monate, die nicht schon für eine andere Person oder nach Abs 2 oder 3
+angerechnet werden (§ 76 Abs 4). `none` vor 2019 und wo die beiden Lesarten des Höchstmaßes (Zeitraum oder Anrechnung)
+verschieden ausgehen. -/
+def pflegeHundertstel (stichtag : Datum) (monate : Nat) : Option Nat :=
+  if Datum.lt stichtag fassung76 then none
+  else if 55 * min monate 72 = min (55 * monate) 7200 then some (55 * min monate 72) else none
 
-example : pflegeMonate [80, 30] = 102 := by decide
-example : pflegeMonate [] = 0 := by decide
+example : pflegeHundertstel ⟨2027, 1, 1⟩ 72 = some 3960 := by decide +kernel
+example : pflegeHundertstel ⟨2027, 1, 1⟩ 73 = none := by decide +kernel
+example : pflegeHundertstel ⟨2018, 12, 31⟩ 12 = none := by decide +kernel
 
 /-- § 76 Abs 5 Satz 2: Wurde die Zeit binnen drei Monaten ab der Belehrung mitgeteilt? `none` vor dem 1. Jänner 2016. -/
 def mitteilungRechtzeitig (belehrung mitteilung : Datum) : Option Wertung :=
