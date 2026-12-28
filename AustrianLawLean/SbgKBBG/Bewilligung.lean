@@ -55,7 +55,7 @@ Keine Entscheidung zu den hier gerechneten Bestimmungen gefunden.
 
 * Die Frist von fünf Monaten für den Antrag auf Genehmigung eines Wechsels des Rechtsträgers (§ 10 Abs 1) hat keine Nachsicht wie § 9 Abs 2.
 * Die Nachsicht bei den Unterlagen privater Rechtsträger (§ 9 Abs 4 letzter Satz) erfasst die Z 1 bis 3, nie das Finanzkonzept der Z 4.
-* Verurteilung der Z 1, gerichtliche Aufsicht und Tätigkeitsverbot (§ 7 Abs 3) wirken auch, wenn eine Prognose oder Wertung offen ist (`feststehend_schlaegt_offen`).
+* Verurteilung der Z 1, gerichtliche Aufsicht und Tätigkeitsverbot (§ 7 Abs 3) wirken auch, wenn eine Prognose oder Wertung offen ist (`zuverlaessigkeit_feststehend_schlaegt_offen`).
 
 ## Geltungsbeginn
 
@@ -73,7 +73,7 @@ Ausnahmen des § 9 Abs 9 als Ermessen der Behörde über die Wertung hinaus, § 
 und § 10 Abs 2 zweiter Satz (Untersagung nach der Anzeige).
 -/
 
--- Modultabelle: §§ 6, 7, 9, 10, 10a, 10b, 10c, 11 und 14a S. KBBG 2019 (Salzburg): Genehmigung, Zuverlässigkeit, Antrags- und Entscheidungsfristen, Ruhen | `frueher_nie_schlechter`, `feststehend_schlaegt_offen`
+-- Modultabelle: §§ 6, 7, 9, 10, 10a, 10b, 10c, 11 und 14a S. KBBG 2019 (Salzburg): Genehmigung, Zuverlässigkeit, Antrags- und Entscheidungsfristen, Ruhen | `frueher_nie_schlechter`, `zuverlaessigkeit_feststehend_schlaegt_offen`
 
 namespace AustrianLawLean.SbgKBBG.Bewilligung
 
@@ -239,14 +239,14 @@ example : zuverlaessig musterPerson = .ja ∧
 
 /-- **Feststehend schlägt offen:** Mit Aufsicht, Tätigkeitsverbot oder einer Verurteilung der Z 1 fehlt die Zuverlässigkeit, gleich wie die
     Wertungen der Z 5 und 6 ausgehen. -/
-theorem feststehend_schlaegt_offen (p : Person) (h : (z1 p || p.gerichtlicheAufsicht || p.taetigkeitsverbot) = true) :
+theorem zuverlaessigkeit_feststehend_schlaegt_offen (p : Person) (h : (z1 p || p.gerichtlicheAufsicht || p.taetigkeitsverbot) = true) :
     zuverlaessig p = .nein := by
   unfold zuverlaessig unzuverlaessig
   rw [h]
   cases z2 p <;> cases z5 p <;> cases p.tatsachenSprechenDagegen <;> rfl
 
 example : zuverlaessig { musterPerson with taetigkeitsverbot := true, tatsachenSprechenDagegen := .offen } = .nein :=
-  feststehend_schlaegt_offen _ (by decide)
+  zuverlaessigkeit_feststehend_schlaegt_offen _ (by decide)
 
 /-- Die Staatsangehörigkeit nach § 7 Abs 1 Z 2. -/
 inductive Staatsangehoerigkeit where

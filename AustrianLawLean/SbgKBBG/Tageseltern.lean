@@ -34,9 +34,12 @@ Jahren sind auf die Höchstzahlen gemäß Z 1 und 2 anzurechnen.“
   nur eine der beiden Gruppen ganztägig da, ist das Ergebnis bei fünf und sechs Kindern `offen`. Sind nur Schulkinder da, nennt Z 1 sie nicht
   und Z 2 spricht von „zum Teil auch älteren“: bei fünf und sechs ebenfalls `offen`.
 * **Eigene Schulkinder** (§ 42 Abs 1 letzter Satz): Sind sonst nur jüngere Kinder da, ist bei fünf und sechs offen, ob ein eigenes
-  schulpflichtiges Kind die Gruppe zu einer mit ‚zum Teil auch älteren Kindern‘ macht. Ob Z 1 neben Z 2 eine eigene Grenze von vier für die
-  jüngeren setzt, sagt der Text nicht; das Modell setzt keine (fünf jüngere und ein älteres halbtags: `ja`). Dass eigene Kinder nur zählen,
-  wenn sie gleichzeitig anwesend sind, ist eine Annahme aus ‚gleichzeitig betreuen‘.
+  schulpflichtiges Kind die Gruppe zu einer mit ‚zum Teil auch älteren Kindern‘ macht. Ob die Vier der Z 1 in der gemischten Gruppe für die
+  nicht schulpflichtigen Kinder (eigene eingerechnet) weiter gilt, sagt der Text nicht; bei mehr als vier ist das Ergebnis `offen`. Dass eigene
+  Kinder nur zählen, wenn sie gleichzeitig anwesend sind, ist eine Annahme aus ‚gleichzeitig betreuen‘.
+* **Unmögliche Angaben** (mehr Kinder mit inklusiver Entwicklungsbegleitung als Kinder, mehr eigene Schulkinder als eigene Kinder unter 12,
+  mehr nachträglich festgestellte als Kinder mit Bedarf) entscheidet das Modell nicht (`offen`).
+* **Zwei Monate des § 42 Abs 1a:** Solange die Untersagungsfrist läuft, ist das Zusatzjahr `offen`.
 * **Ohne jede Ausbildung** ist die Person nach § 37a Abs 1 nicht fachlich geeignet, § 37c Abs 6 setzt aber eine Genehmigung trotz fehlender
   Grundausbildung voraus (mit Bedingung und halber Zahl). Beides wird getrennt gerechnet (`fachlichGeeignet`,
   `grundausbildungsAuflage`); welches vorgeht, entscheidet das Modell nicht.
@@ -203,13 +206,15 @@ example : persoenlichGeeignet true .ja .ja .ja .ja .nein .nein = .ja ∧ persoen
     persoenlichGeeignet true .ja .ja .offen .ja .nein .nein = .offen ∧ persoenlichGeeignet true .ja .nein .offen .offen .offen .offen = .nein := by
   decide
 
-/-- **§ 36 und § 37:** Regelmäßig und entgeltlich betreuen darf, wer beide Genehmigungen hat. `none`: nicht regelmäßig oder nicht entgeltlich,
+/-- **§ 36:** Liegen die beiden Genehmigungen vor, die § 36 für die regelmäßige und entgeltliche Betreuung verlangt? Das ist nur eine
+    Voraussetzung: Untersagung (§ 39 Abs 1) und Höchstzahl (§ 42) prüft die Funktion nicht. `none`: nicht regelmäßig oder nicht entgeltlich,
     dafür sagt § 36 nichts. -/
-def darfBetreuen (regelmaessig entgeltlich genehmigungPerson genehmigungRaeume : Bool) : Option Bool :=
+def genehmigungenNach36Vorhanden (regelmaessig entgeltlich genehmigungPerson genehmigungRaeume : Bool) : Option Bool :=
   if regelmaessig && entgeltlich then some (genehmigungPerson && genehmigungRaeume) else none
 
-example : darfBetreuen true true true true = some true ∧ darfBetreuen true true true false = some false ∧
-    darfBetreuen true true false true = some false ∧ darfBetreuen false true false false = none ∧ darfBetreuen true false false false = none := by
+example : genehmigungenNach36Vorhanden true true true true = some true ∧ genehmigungenNach36Vorhanden true true true false = some false ∧
+    genehmigungenNach36Vorhanden true true false true = some false ∧ genehmigungenNach36Vorhanden false true false false = none ∧
+    genehmigungenNach36Vorhanden true false false false = none := by
   decide
 
 /-! ## § 37c Abs 2, 3, 6 und 9: Verfahren -/
@@ -356,6 +361,12 @@ structure Belegung where
 /-- Die anzurechnende Gesamtzahl. -/
 def anzahl (b : Belegung) : Nat := b.juengere + b.aeltere + b.eigeneUnter12
 
+/-- Lassen sich die Angaben überhaupt zugleich erfüllen? -/
+def moeglich (b : Belegung) : Bool := decide (b.mitIE ≤ anzahl b) && decide (b.eigeneSchulpflichtig ≤ b.eigeneUnter12)
+
+/-- Die anzurechnenden Kinder im nicht schulpflichtigen Alter, eigene unter 12 eingeschlossen. -/
+def nichtSchulpflichtige (b : Belegung) : Nat := b.juengere + (b.eigeneUnter12 - b.eigeneSchulpflichtig)
+
 /-- Die Höchstzahl vier oder sechs nach Z 1 und 2, ohne die Grenze für IE. -/
 def alterRegel (b : Belegung) : Wertung :=
   let n := anzahl b
@@ -365,17 +376,19 @@ def alterRegel (b : Belegung) : Wertung :=
   else if b.juengere == 0 then .offen
   else if b.juengereGanztags && b.aeltereGanztags then .nein
   else if b.juengereGanztags || b.aeltereGanztags then .offen
+  else if 4 < nichtSchulpflichtige b then .offen
   else .ja
 
 /-- **§ 42 Abs 1** ohne abweichende Festlegung im Bescheid: Z 1 oder 2 und höchstens zwei Kinder mit IE. -/
-def zahlZulaessig (b : Belegung) : Wertung := (Wertung.ofBool (decide (b.mitIE ≤ 2))).und (alterRegel b)
+def zahlZulaessig (b : Belegung) : Wertung :=
+  if moeglich b then (Wertung.ofBool (decide (b.mitIE ≤ 2))).und (alterRegel b) else .offen
 
 /-- Mit abweichender Festlegung nach § 37c Abs 5, 6, 8 oder § 38b Abs 5, 8 (`bescheid`): Sie tritt an die Stelle der Zahlen der Z 1 und 2;
     die Grenze für IE gilt „jedenfalls“. -/
 def zahlZulaessigMitBescheid (b : Belegung) (bescheid : Option Nat) : Wertung :=
   match bescheid with
   | none => zahlZulaessig b
-  | some n => Wertung.ofBool (decide (b.mitIE ≤ 2) && decide (anzahl b ≤ n))
+  | some n => if moeglich b then Wertung.ofBool (decide (b.mitIE ≤ 2) && decide (anzahl b ≤ n)) else .offen
 
 /-- Nur ältere Kinder: offen, gleich welcher Wert bei den jüngeren steht. -/
 example : zahlZulaessig ⟨0, 6, 0, true, true, 0, 0⟩ = .offen ∧ zahlZulaessig ⟨0, 6, 0, false, true, 0, 0⟩ = .offen := by decide
@@ -390,21 +403,36 @@ example : zahlZulaessig ⟨4, 0, 0, true, false, 0, 0⟩ = .ja ∧ zahlZulaessig
     zahlZulaessigMitBescheid ⟨3, 0, 0, false, false, 0, 0⟩ (some 2) = .nein ∧ zahlZulaessigMitBescheid ⟨5, 0, 0, false, false, 0, 0⟩ (some 5) = .ja ∧
     zahlZulaessigMitBescheid ⟨5, 0, 0, false, false, 0, 0⟩ none = .nein := by decide
 
+/-- **Gemischte Gruppe:** fünf nicht schulpflichtige Kinder und ein Schulkind halbtags sind offen, vier und zwei zulässig. Ein eigenes Kleinkind
+    zählt zu den nicht schulpflichtigen. -/
+example : zahlZulaessig ⟨5, 1, 0, false, false, 0, 0⟩ = .offen ∧ zahlZulaessig ⟨4, 1, 1, false, false, 0, 0⟩ = .offen ∧
+    zahlZulaessig ⟨4, 2, 0, false, false, 0, 0⟩ = .ja ∧ zahlZulaessig ⟨3, 2, 1, false, false, 0, 0⟩ = .ja ∧
+    zahlZulaessig ⟨4, 1, 1, false, false, 0, 1⟩ = .ja := by decide
+
+/-- **Unmögliche Angaben** bleiben offen, auch mit Bescheid. -/
+example : zahlZulaessig ⟨1, 0, 0, false, false, 2, 0⟩ = .offen ∧ zahlZulaessig ⟨1, 0, 0, false, false, 0, 1⟩ = .offen ∧
+    zahlZulaessigMitBescheid ⟨1, 0, 0, false, false, 3, 0⟩ (some 5) = .offen ∧
+    zahlZulaessig ⟨2, 0, 0, false, false, 2, 0⟩ = .ja := by decide
+
 /-- Ein eigenes Schulkind neben vier oder fünf jüngeren Tageskindern: offen. -/
 example : zahlZulaessig ⟨4, 0, 1, false, false, 0, 1⟩ = .offen ∧ zahlZulaessig ⟨5, 0, 1, false, false, 0, 1⟩ = .offen ∧
     zahlZulaessig ⟨6, 0, 1, false, false, 0, 1⟩ = .nein ∧ zahlZulaessig ⟨3, 0, 1, false, false, 0, 1⟩ = .ja := by decide
 
 /-- **Mehr als zwei Kinder mit inklusiver Entwicklungsbegleitung sind unzulässig**, auch bei höherer Zahl im Bescheid (Z 2: „jedenfalls“).
     Die Ausnahme des Abs 6 nach einer nachträglichen Feststellung rechnet `zahlNachFeststellung`. -/
-theorem mehr_als_zwei_ie_unzulaessig (b : Belegung) (bescheid : Option Nat) (h : 2 < b.mitIE) : zahlZulaessigMitBescheid b bescheid = .nein := by
+theorem mehr_als_zwei_ie_unzulaessig (b : Belegung) (bescheid : Option Nat) (h : 2 < b.mitIE) (hm : moeglich b = true) :
+    zahlZulaessigMitBescheid b bescheid = .nein := by
   have hn : decide (b.mitIE ≤ 2) = false := by simp; omega
   cases bescheid with
   | none =>
-    simp only [zahlZulaessigMitBescheid, zahlZulaessig, hn]
+    simp only [zahlZulaessigMitBescheid, zahlZulaessig, hn, hm, ite_true]
     cases alterRegel b <;> rfl
-  | some n => simp [zahlZulaessigMitBescheid, hn, Wertung.ofBool]
+  | some n => simp [zahlZulaessigMitBescheid, hn, hm, Wertung.ofBool]
 
-example : zahlZulaessigMitBescheid ⟨3, 0, 0, false, false, 3, 0⟩ (some 10) = .nein := mehr_als_zwei_ie_unzulaessig _ _ (by decide)
+example : zahlZulaessigMitBescheid ⟨3, 0, 0, false, false, 3, 0⟩ (some 10) = .nein := mehr_als_zwei_ie_unzulaessig _ _ (by decide) (by decide)
+
+/-- Beide Genehmigungen liegen vor, und doch sind fünf kleine Kinder ohne Festlegung im Bescheid zu viel. -/
+example : genehmigungenNach36Vorhanden true true true true = some true ∧ zahlZulaessig ⟨5, 0, 0, false, false, 0, 0⟩ = .nein := by decide
 
 /-! ## § 42 Abs 2 bis 4: Überschreitungen -/
 
@@ -486,7 +514,8 @@ theorem september_kind_2014_zwei_lesarten :
     Ende des jeweiligen Kinderbetreuungsjahres nicht entgegen“; „§ 42 Abs 1 Z 2 ist nicht anzuwenden.“ `nachtraeglich`: wie viele der Kinder in
     `mitIE` so festgestellt wurden, alle am Tag `feststellung`. Offene Fälle: Kopf, Lesarten. -/
 def zahlNachFeststellung (b : Belegung) (bescheid : Option Nat) (nachtraeglich : Nat) (feststellung tag : Datum) : Wertung :=
-  if 1 ≤ nachtraeglich && Datum.le feststellung tag && Datum.le tag (kbjEnde feststellung) then
+  if !moeglich b || decide (b.mitIE < nachtraeglich) then .offen
+  else if 1 ≤ nachtraeglich && Datum.le feststellung tag && Datum.le tag (kbjEnde feststellung) then
     let zahl := zahlZulaessigMitBescheid { b with mitIE := 0 } bescheid
     if decide (b.mitIE ≤ nachtraeglich + 2) && (bescheid.isSome || decide (anzahl b ≤ 4)) then zahl else zahl.und .offen
   else zahlZulaessigMitBescheid b bescheid
@@ -500,17 +529,36 @@ example : zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027,
     zahlNachFeststellung ⟨4, 0, 0, false, false, 4, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen ∧
     zahlNachFeststellung ⟨3, 2, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen ∧
     zahlNachFeststellung ⟨3, 2, 0, false, false, 3, 0⟩ (some 5) 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
-    zahlNachFeststellung ⟨5, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein := by decide
+    zahlNachFeststellung ⟨5, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 1, 0⟩ none 2 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen ∧
+    zahlNachFeststellung ⟨1, 0, 0, false, false, 2, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen := by decide
+
+/-- Grenzen: genau vier Kinder; so viele Kinder mit Bedarf wie nachträglich festgestellte; im Bescheid zählen auch die älteren Kinder. -/
+example : zahlNachFeststellung ⟨4, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 1, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    zahlZulaessigMitBescheid ⟨3, 2, 0, false, false, 0, 0⟩ (some 4) = .nein := by decide
 
 /-- § 42 Abs 1a zweiter Satz: Kinder mit IE-Bedarf, die schon betreut werden, „zweimal ein weiteres Kinderbetreuungsjahr“, wenn im Voraus
-    angezeigt und nicht binnen zwei Monaten untersagt. `jahr`: das wievielte Zusatzjahr (1 oder 2). -/
-def zusatzjahrZulaessig (mitIE schonBetreut angezeigt untersagt : Bool) (jahr : Nat) : Bool :=
-  mitIE && schonBetreut && angezeigt && !untersagt && decide (1 ≤ jahr) && decide (jahr ≤ 2)
+    angezeigt und „nicht innerhalb von 2 Monaten untersagt“. `jahr`: das wievielte Zusatzjahr (1 oder 2). `untersagt`: Die Landesregierung hat
+    innerhalb der zwei Monate untersagt. `anzeige`: Tag der Anzeige, `tag`: Tag der Betrachtung; solange die zwei Monate laufen, `offen`. -/
+def zusatzjahrZulaessig (mitIE schonBetreut angezeigt untersagt : Bool) (jahr : Nat) (anzeige tag : Datum) : Wertung :=
+  if mitIE && schonBetreut && angezeigt && !untersagt && decide (1 ≤ jahr) && decide (jahr ≤ 2) then
+    match rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 2) tag with
+    | .nein => .ja
+    | _ => .offen
+  else .nein
 
-example : zusatzjahrZulaessig true true true false 1 = true ∧ zusatzjahrZulaessig true true true false 2 = true ∧ zusatzjahrZulaessig true true true false 3 = false ∧
-    zusatzjahrZulaessig true true true true 1 = false ∧ zusatzjahrZulaessig false true true false 1 = false ∧
-    zusatzjahrZulaessig true false true false 1 = false ∧ zusatzjahrZulaessig true true false false 1 = false ∧
-    zusatzjahrZulaessig true true true false 0 = false := by decide
+/-- Anzeige am 1. März 2027: bis 1. Mai (ein Samstag) und am verschobenen Ende offen, danach zulässig. -/
+example : zusatzjahrZulaessig true true true false 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
+    zusatzjahrZulaessig true true true false 1 ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = .offen ∧
+    zusatzjahrZulaessig true true true false 1 ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ = .ja ∧
+    zusatzjahrZulaessig true true true false 2 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    zusatzjahrZulaessig true true true false 3 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    zusatzjahrZulaessig true true true false 0 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    zusatzjahrZulaessig true true true true 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein ∧
+    zusatzjahrZulaessig false true true false 1 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    zusatzjahrZulaessig true false true false 1 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    zusatzjahrZulaessig true true false false 1 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .nein := by decide
 
 /-- § 42 Abs 1b erster Satz: bei ganzjähriger Betreuung mindestens fünf Wochen Ferien außerhalb, davon durchgehend zwei (in Tagen). Von der
     Pflicht „kann“ in begründeten Ausnahmefällen mit Einverständnis des Rechtsträgers abgesehen werden. -/

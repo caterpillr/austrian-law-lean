@@ -226,6 +226,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
 
+**Kinderschutz in Salzburg:** Führen Sie eine Einrichtung wie Krippe oder Kindergarten, die am 1. Jänner 2026 schon genehmigt war, brauchen
+Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechperson für Kinderschutz
+([§ 80 Abs 4 S. KBBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030595/LSB40030595.html)).
+
 ## Gericht
 
 | Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |

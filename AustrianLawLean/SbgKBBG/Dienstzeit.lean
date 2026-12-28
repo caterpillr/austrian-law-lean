@@ -179,11 +179,14 @@ def aufenthaltGenuegt (gesamtMinuten inMinuten : Nat) : Bool := decide (gesamtMi
 
 example : aufenthaltGenuegt 420 210 = true ∧ aufenthaltGenuegt 420 209 = false ∧ aufenthaltGenuegt 180 180 = true := by decide
 
-/-- **§ 34 Abs 1:** Genügt ein dienstrechtlicher Urlaubsanspruch von `wochen` Wochen? Nur für Fachkräfte und Zusatzkräfte in Einrichtungen des
-    Landes und der Stadt Salzburg geregelt, sonst `none`. -/
-def urlaubGenuegt (landOderStadtSalzburg : Bool) (wochen : Nat) : Option Bool :=
+/-- **§ 34 Abs 1:** Erreicht ein Anspruch von `wochen` Wochen die Untergrenze von fünf Wochen? Der Urlaub richtet sich „nach den jeweils in
+    Betracht kommenden dienstrechtlichen Bestimmungen“; diese können mehr geben, und das prüft die Funktion nicht. Nur für Fachkräfte und
+    Zusatzkräfte in Einrichtungen des Landes und der Stadt Salzburg geregelt, sonst `none`. -/
+def mindesturlaubErreicht (landOderStadtSalzburg : Bool) (wochen : Nat) : Option Bool :=
   if landOderStadtSalzburg then some (decide (5 ≤ wochen)) else none
 
-example : urlaubGenuegt true 5 = some true ∧ urlaubGenuegt true 4 = some false ∧ urlaubGenuegt false 4 = none := by decide
+/-- Fünf Wochen erreichen die Untergrenze; ob das Dienstrecht sechs gibt, bleibt außer Betracht. -/
+example : mindesturlaubErreicht true 5 = some true ∧ mindesturlaubErreicht true 4 = some false ∧ mindesturlaubErreicht false 4 = none := by
+  decide
 
 end AustrianLawLean.SbgKBBG.Dienstzeit

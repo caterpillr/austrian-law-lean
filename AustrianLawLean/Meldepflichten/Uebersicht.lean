@@ -1,5 +1,6 @@
 import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKBBG.Bewilligung
 import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
@@ -265,6 +266,22 @@ theorem kind_tageseltern_salzburg :
     SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
     SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = true ∧
     SbgKBBG.Tageseltern.standorteZulaessig 3 = false := by decide
+
+/-- Salzburg (§ 9 Abs 1, § 10 Abs 1 S. KBBG): Antrag auf Genehmigung fünf Monate vorher. -/
+theorem kind_salzburg_genehmigung_antrag :
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ .nein .nein = some .ja ∧
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 2⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 2⟩ .nein .nein = some .nein ∧
+    SbgKBBG.Bewilligung.antragTraegerwechsel ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ = some .ja := by decide
+
+/-- Salzburg (§ 37c Abs 6 S. KBBG): Ohne Grundausbildung ein Jahr Zeit für den Abschluss und bis dahin die halbe Kinderzahl. -/
+theorem kind_tageseltern_grundausbildung :
+    SbgKBBG.Tageseltern.grundausbildungsAuflage { SbgKBBG.Tageseltern.musterAusbildung with grundausbildung := false } ⟨2027, 1, 4⟩ 4
+      = some ⟨some ⟨2028, 1, 4⟩, 2⟩ := by decide
+
+/-- Salzburg (§ 11 S. KBBG): Nach der Schließung binnen fünf Jahren ohne neuen Antrag wieder öffnen. -/
+theorem kind_salzburg_wiederaufnahme :
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 15⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 15⟩ true = some .ja ∧
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 16⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 16⟩ true = some .nein := by decide
 
 /-! ## Heirat, Scheidung, Name -/
 
