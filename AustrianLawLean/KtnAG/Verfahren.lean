@@ -34,7 +34,7 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 §§ 6 und 7 in der gelesenen Fassung gelten ab 1. Jänner 2014 (die Fassung davor sprach bei der Untersagung von ‚mit Bescheid‘),
-§ 9 ab 1. Juli 2011; die §§ 5 und 15b ab 1. Juni 2021. Vor dem jeweiligen Tag geben die Funktionen `offen` oder `none`.
+§ 9 ab 1. Juli 2011 (das Modell rechnet ihn gemeinsam mit §§ 6 und 7 ab 1. Jänner 2014); die §§ 5 und 15b ab 1. Juni 2021. Vor dem jeweiligen Tag geben die Funktionen `offen` oder `none`.
 Rechtskräftige Bewilligungen für bestehende Anlagen bleiben nach Art II Abs 2 LGBl. Nr. 47/2011 unberührt; die Behörde hat dort
 Verbesserungen vorzuschreiben, soweit § 5 es verlangt (hier nicht modelliert).
 
@@ -51,8 +51,9 @@ Keine bekannt.
 
 ## Befunde
 
-* Jede Änderung der Antriebsart oder der Art der Benützung eines Aufzugs ist ohne Wertung wesentlich; eine Verschiebung einer
-  Haltestelle um höchstens 25 cm allein nicht (`antriebsart_immer_wesentlich`, `verschiebung_bis_25cm_zaehlt_nicht`).
+* Jede Änderung der Antriebsart eines Aufzugs ist ohne Wertung wesentlich (`antriebsart_immer_wesentlich`). Eine Verschiebung
+  einer Haltestelle um höchstens 25 cm allein ist kein genannter Fall; dann entscheidet die Wertung nach dem ersten Satz des § 6
+  Abs 5 (`verschiebung_bis_25cm_zaehlt_nicht`).
 * Beanspruchungen zählen gegen den Stand bei der Errichtung: Zwei Erhöhungen um je 6 % sind zusammen wesentlich
   (`zwei_kleine_erhoehungen`).
 
@@ -103,6 +104,8 @@ structure Aenderung where
   mehrHaltestellen : Bool
   /-- lit a: größte Höhenverschiebung einer bestehenden Halte- oder Ladestelle. -/
   lageVerschiebungMm : Nat
+  /-- lit a: eine Halte- oder Ladestelle wird anders als in der Höhe verlegt (etwa auf eine andere Seite). -/
+  lageSonstGeaendert : Bool
   /-- lit b: Änderung der Förderhöhe. -/
   foerderhoeheMm : Nat
   nennlastAlt : Nat
@@ -133,7 +136,7 @@ structure Aenderung where
 
 /-- Eine Änderung, die nichts ändert (Ausgangspunkt der Beispiele). -/
 def musterKeine : Aenderung :=
-  { mehrHaltestellen := false, lageVerschiebungMm := 0, foerderhoeheMm := 0, nennlastAlt := 100, nennlastNeu := 100,
+  { mehrHaltestellen := false, lageVerschiebungMm := 0, lageSonstGeaendert := false, foerderhoeheMm := 0, nennlastAlt := 100, nennlastNeu := 100,
     fahrkorbmasseAlt := 100, fahrkorbmasseNeu := 100, geschwindigkeitAlt := 100, geschwindigkeitNeu := 100,
     schachttuerart := false, schachttuerMm := 0, benuetzungsart := false, antriebsart := false, gegengewichtsbahn := false,
     triebwerksraumLage := false, triebwerksraumZugangGefaehrdend := false, schutzraumVerringert := false,
@@ -148,7 +151,7 @@ def aenderungUeber10Prozent (alt neu : Nat) : Bool :=
 
 /-- § 6 Abs 5 lit a bis n: trifft eines der genannten Beispiele zu? -/
 def genannterFall (a : Aenderung) : Bool :=
-  a.mehrHaltestellen || decide (250 < a.lageVerschiebungMm) || decide (250 < a.foerderhoeheMm)
+  a.mehrHaltestellen || a.lageSonstGeaendert || decide (250 < a.lageVerschiebungMm) || decide (250 < a.foerderhoeheMm)
   || mehrAls10Prozent a.nennlastAlt a.nennlastNeu || mehrAls10Prozent a.fahrkorbmasseAlt a.fahrkorbmasseNeu
   || aenderungUeber10Prozent a.geschwindigkeitAlt a.geschwindigkeitNeu || a.schachttuerart || decide (50 < a.schachttuerMm)
   || a.benuetzungsart || a.antriebsart || a.gegengewichtsbahn || a.triebwerksraumLage || a.triebwerksraumZugangGefaehrdend
@@ -175,7 +178,8 @@ def fahrtreppeWesentlich (tag : Datum) (a : FahrtreppenAenderung) (einfluss : We
 /-! ## Vorprüfung und Abnahmeprüfung (§§ 6 und 7) -/
 
 /-- § 6 Abs 1: Ist vor dem Vorhaben eine Vorprüfung durchzuführen? Beim Einbau immer, bei einer Änderung, wenn sie wesentlich
-    ist. -/
+    ist. Der Wortlaut nennt wesentliche Änderungen ‚im Rahmen eines Umbaus oder einer Modernisierung‘; das Modell setzt voraus, dass
+    die beurteilte Änderung eine solche ist. -/
 def vorpruefungNoetig (tag : Datum) (einbau : Bool) (wesentlicheAenderung : Wertung) : Wertung :=
   if tag.lt fassungAb then .offen
   else (Wertung.ofBool einbau).oder wesentlicheAenderung
@@ -214,10 +218,15 @@ structure Betriebsfolge where
   sperreZulaessig : Wertung
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 3: Betrieb ohne Prüfzeugnis nach Abs 2. -/
-def betriebOhneZeugnis (tag : Datum) (inBetrieb zeugnisVorhanden : Bool) (gefahrImVerzug : Wertung) : Option Betriebsfolge :=
-  if tag.lt fassungAb then none
+/-- § 7 Abs 3: Betrieb ohne Prüfzeugnis nach Abs 2. `neuOderGeaendert`: die Anlage war nach § 7 Abs 1 abzunehmen (erstmalige
+    Inbetriebnahme oder wesentliche Änderung). Sonst, etwa bei Anlagen mit rechtskräftiger Bewilligung nach früherem Recht
+    (§ 18 Abs 1; Art II Abs 2 LGBl. Nr. 47/2011), `none`: Abs 3 regelt den Fall nicht. -/
+def betriebOhneZeugnis (tag : Datum) (neuOderGeaendert inBetrieb zeugnisVorhanden : Bool) (gefahrImVerzug : Wertung) :
+    Option Betriebsfolge :=
+  if tag.lt fassungAb || !neuOderGeaendert then none
   else some (if inBetrieb && !zeugnisVorhanden then ⟨true, gefahrImVerzug⟩ else ⟨false, .nein⟩)
+
+example : betriebOhneZeugnis ⟨2027, 1, 1⟩ false true false .ja = none := by decide
 
 /-! ## Mängel (§ 9 Abs 1, Abs 2 Satz 3 und Abs 3) -/
 
@@ -272,7 +281,7 @@ theorem ohne_zeugnis_nie_betrieb (tag : Datum) (a b : Bool) (h : inbetriebnahmeZ
 
 /-- § 7 Abs 2 und 3: Wird die Anlage ohne Zeugnis betrieben, ist der Betrieb zu untersagen, auch ohne Gefahr. -/
 theorem untersagung_auch_ohne_gefahr (tag : Datum) (g : Wertung) (ht : tag.lt fassungAb = false) :
-    (betriebOhneZeugnis tag true false g).map (·.untersagen) = some true := by
+    (betriebOhneZeugnis tag true true false g).map (·.untersagen) = some true := by
   simp [betriebOhneZeugnis, ht]
 
 /-! ## Beispiele -/
@@ -287,6 +296,7 @@ example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with mehrHaltestellen := tru
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with lageVerschiebungMm := 250 } .nein = .nein :=
   verschiebung_bis_25cm_zaehlt_nicht ⟨2027, 1, 1⟩ 250 .nein (by omega) (by decide)
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with lageVerschiebungMm := 251 } .nein = .ja := by decide
+example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with lageSonstGeaendert := true } .nein = .ja := by decide
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with foerderhoeheMm := 250 } .nein = .nein := by decide
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with foerderhoeheMm := 251 } .nein = .ja := by decide
 example : wesentlich ⟨2027, 1, 1⟩ { musterKeine with nennlastNeu := 110 } .nein = .nein := by decide
@@ -339,12 +349,12 @@ example : abnahmeDurch ⟨2027, 1, 1⟩ false .nein = .nein := by decide
 example : abnahmeDurch ⟨2027, 1, 1⟩ false .offen = .offen := by decide
 example : abnahmeDurch ⟨2013, 1, 1⟩ true .ja = .offen := by decide
 
-example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true false .ja = some ⟨true, .ja⟩ := by decide
-example : (betriebOhneZeugnis ⟨2027, 1, 1⟩ true false .nein).map (·.untersagen) = some true :=
+example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true true false .ja = some ⟨true, .ja⟩ := by decide
+example : (betriebOhneZeugnis ⟨2027, 1, 1⟩ true true false .nein).map (·.untersagen) = some true :=
   untersagung_auch_ohne_gefahr _ _ (by decide)
-example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true true .ja = some ⟨false, .nein⟩ := by decide
-example : betriebOhneZeugnis ⟨2027, 1, 1⟩ false false .ja = some ⟨false, .nein⟩ := by decide
-example : betriebOhneZeugnis ⟨2013, 1, 1⟩ true false .ja = none := by decide
+example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true true true .ja = some ⟨false, .nein⟩ := by decide
+example : betriebOhneZeugnis ⟨2027, 1, 1⟩ true false false .ja = some ⟨false, .nein⟩ := by decide
+example : betriebOhneZeugnis ⟨2013, 1, 1⟩ true true false .ja = none := by decide
 
 example : verstaendigungWegenAenderung ⟨2027, 1, 1⟩ .ja false = .ja := by decide
 example : verstaendigungWegenAenderung ⟨2027, 1, 1⟩ .ja true = .nein := by decide

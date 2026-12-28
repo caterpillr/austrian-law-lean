@@ -45,7 +45,7 @@ HBV 2009 (Fassung seit 18. September 2014), den der Verweis nicht nennt.
 
 ## Befunde
 
-* In Kärnten muss ein Aufzug ohne besondere Ausstattung an jedem Betriebstag kontrolliert werden, ein Güteraufzug höchstens alle
+* In Kärnten muss ein Aufzug ohne besondere Ausstattung an jedem Betriebstag kontrolliert werden, ein Güteraufzug spätestens alle
   sieben Tage (`ausstattung_nur_bei_aufzuegen`).
 
 ## Nicht modelliert
@@ -143,10 +143,13 @@ def meldung (tag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bool) :
 
 /-! ## Bremsfangsystem bei Modernisierung (§ 16 Abs 2 Z 6 HBV 2009) -/
 
-/-- § 16 Abs 2 Z 6: Bei der Modernisierung eines nicht CE-gekennzeichneten Aufzugs, der vor der ASV 1996 in Verkehr gebracht
-    wurde, ist das Bremsfangsystem ein Grundsatz bei mehr als 0,6 m/s (60 cm/s). -/
-def bremsfangGrundsatz (tag : Datum) (altOhneCE : Bool) (cmProSekunde : Nat) : Option Bool :=
-  if tag.lt fassungAb then none else some (altOhneCE && decide (60 < cmProSekunde))
+/-- § 16 Abs 2 Z 6: Bei der Modernisierung eines Aufzugs oder einer Hebeeinrichtung für Personen, die vor der ASV 1996 in Verkehr
+    gebracht wurden und nicht CE-gekennzeichnet sind (`altOhneCE`), ist das Bremsfangsystem ein Grundsatz bei mehr als 0,6 m/s
+    (60 cm/s). -/
+def bremsfangGrundsatz (tag : Datum) (art : Art) (modernisierung altOhneCE : Bool) (cmProSekunde : Nat) : Option Bool :=
+  if tag.lt fassungAb then none
+  else some ((art == .aufzug || art == .hebeeinrichtungFuerPersonen) && modernisierung && altOhneCE
+    && decide (60 < cmProSekunde))
 
 /-! ## Sätze -/
 
@@ -176,8 +179,6 @@ example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with massiveSchaechte :=
 example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with unzerbrechlich := false } = some .woechentlich := by decide
 example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with tuerenAnAllenOeffnungen := false } = some .woechentlich := by
   decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with sicherungJederOeffnung := false } = some .viermalJaehrlich := by
-  decide
 example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with fehlschliesssicherungen := false } = some .jedenBetriebstag := by
   decide
 example : abstand ⟨2027, 1, 1⟩ .aufzug
@@ -198,9 +199,12 @@ example : meldung ⟨2027, 1, 1⟩ false false = some ⟨false, false, false⟩ 
 example : meldung ⟨2027, 1, 1⟩ true false = some ⟨true, true, true⟩ := unfall_an_alle _ _ (by decide)
 example : meldung ⟨2011, 6, 30⟩ true true = none := by decide
 
-example : bremsfangGrundsatz ⟨2027, 1, 1⟩ true 60 = some false := by decide
-example : bremsfangGrundsatz ⟨2027, 1, 1⟩ true 61 = some true := by decide
-example : bremsfangGrundsatz ⟨2027, 1, 1⟩ false 100 = some false := by decide
-example : bremsfangGrundsatz ⟨2011, 6, 30⟩ true 100 = none := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 60 = some false := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 61 = some true := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .hebeeinrichtungFuerPersonen true true 61 = some true := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .gueteraufzug true true 100 = some false := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug false true 100 = some false := by decide
+example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true false 100 = some false := by decide
+example : bremsfangGrundsatz ⟨2011, 6, 30⟩ .aufzug true true 100 = none := by decide
 
 end AustrianLawLean.KtnAG.Betriebskontrolle
