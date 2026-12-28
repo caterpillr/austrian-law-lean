@@ -77,6 +77,7 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
 * **Kleinunternehmerpauschalierung kommt mit Umsatzsteuerbefreiung oder Verzicht
   (`moeglich_befreit`, `moeglich_verzicht`):** Wer die Grenze um mehr als 10 % überschreitet, kann sie für
   dieses Jahr nicht mehr anwenden (`unmoeglich_ab_ueberschreiten`).
+* **Gleichstand im Mischbetrieb (Offenes Recht Befund 21):** Maßgeblich ist die Tätigkeit mit den höheren Betriebseinnahmen; sind sie gleich, sagt das Gesetz nichts, und `massgeblich` liefert kein Ergebnis. Die beiden möglichen Antworten stehen als `massgeblichBeiGleichstand` nebeneinander (`mischbetrieb_lesarten_weichen_ab_gdw`). **EStR 2000 Rz 4139l** (Register-Id `bmf-findok/estr-2000/rz-4139l`) wiederholt nur die Regel („die Tätigkeit maßgebend, aus der die höheren Betriebseinnahmen stammen“). VwGH: Rechtssätze zu § 17 mit den Suchworten höheren Betriebseinnahmen, keine Treffer (28. Dezember 2026).
 
 ## Nicht modelliert
 
@@ -276,5 +277,40 @@ theorem wiederEintritt_monoton {s j k : Nat} (h : j ≤ k) (hj : wiederEintritt 
     wiederEintritt s k = true := by
   simp only [wiederEintritt, decide_eq_true_eq] at *
   omega
+
+/-! ## Gleichstand im Mischbetrieb (§ 17 Abs 3a Z 5 Satz 2) -/
+
+/-- Zwei Lesarten für gleich hohe Betriebseinnahmen aus beiden Tätigkeiten: Lesart A (`false`) bleibt beim
+    Grundsatz von 45 %, Lesart B (`true`) wendet den Dienstleistungssatz an. Sonst entscheiden die höheren Einnahmen. -/
+def massgeblichBeiGleichstand (gleichstandIstDienstleistung : Bool) (dienstleistungCent andereCent : Nat) : Betriebsart :=
+  if andereCent < dienstleistungCent then .dienstleistung
+  else if dienstleistungCent < andereCent then .andere
+  else if gleichstandIstDienstleistung then .dienstleistung else .andere
+
+/-- Die Lesarten weichen genau beim Gleichstand ab. -/
+theorem mischbetrieb_lesarten_weichen_ab_gdw (d a : Nat) :
+    massgeblichBeiGleichstand false d a ≠ massgeblichBeiGleichstand true d a ↔ d = a := by
+  unfold massgeblichBeiGleichstand
+  by_cases h1 : a < d
+  · simp [h1]; omega
+  · by_cases h2 : d < a
+    · simp [h1, h2]; omega
+    · simp [h1, h2]; omega
+
+/-- `massgeblich` antwortet genau dort, wo beide Lesarten übereinstimmen, und dann mit ihrem Wert. -/
+theorem massgeblich_gdw_lesarten (d a : Nat) (b : Betriebsart) :
+    massgeblich d a = some b ↔ massgeblichBeiGleichstand false d a = b ∧ massgeblichBeiGleichstand true d a = b := by
+  unfold massgeblich massgeblichBeiGleichstand
+  by_cases h1 : a < d
+  · simp [h1]
+  · by_cases h2 : d < a
+    · simp [h1, h2]
+    · cases b <;> simp [h1, h2]
+
+/-- Je 20 000 Euro Einnahmen aus Dienstleistungen und Handel: Pauschale 18 000 Euro (45 %) oder 8 000 Euro (20 %). -/
+theorem mischbetrieb_fall :
+    kuPauschaleCent (massgeblichBeiGleichstand false 2000000 2000000) 4000000 = 1800000 ∧
+    kuPauschaleCent (massgeblichBeiGleichstand true 2000000 2000000) 4000000 = 800000 := by
+  decide
 
 end AustrianLawLean.EStG.Pauschalierung
