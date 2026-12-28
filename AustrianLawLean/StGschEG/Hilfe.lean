@@ -42,34 +42,41 @@ Das Modell gibt die Fassung vom 28. Dezember 2026 wieder. § 1 und § 3 gelten l
 
 ## Rechtsprechung
 
-Nicht abgefragt. Eine Judikatur-Abfrage zu § 4 (Verlängerung) und § 1 (Personenkreis) ist für eine
-Folgearbeit vorgesehen.
+Abgefragt am 28. Dezember 2026 (Landesverwaltungsgericht Steiermark): ‚Frauenschutzeinrichtung‘ (72 Treffer, 10 gesehen),
+‚Frauenschutzeinrichtung UND Verlängerung‘ (4, alle gesehen), ‚Gewaltschutzeinrichtungsgesetz‘ (78, 10 gesehen). Keine der
+gesehenen Entscheidungen zitiert das StGschEG; sie betreffen das SUG, das MSG und die Grundversorgung. Zur Verlängerung
+nach § 4 Abs 4, zu den Tagsätzen nach § 3 Abs 2 und zum Personenkreis des § 1 ist damit nichts gefunden. Die nicht
+gesehenen Treffer sind offen; Verwaltungsgerichtshof: ‚Gewaltschutzeinrichtungsgesetz‘ (0).
 
 ## Befunde
 
-* **Männer sind nach dem Wortlaut nicht erfasst.** § 1 nennt Frauen und Minderjährige, die mit diesen im
-  Haushalt leben. Ein gewaltbetroffener Mann hat nach diesem Gesetz keinen Anspruch auf Hilfe in einer
-  Frauenschutzeinrichtung (`anspruch_nur_frau_oder_minderjaehrig`).
+* **Erwachsene Männer sind nach dem Wortlaut nicht erfasst.** § 1 nennt Frauen und Minderjährige, die mit diesen im
+  Haushalt leben; ein minderjähriger Sohn fällt darunter. Ein gewaltbetroffener erwachsener Mann hat nach diesem
+  Gesetz keinen Anspruch auf Hilfe in einer Frauenschutzeinrichtung (`anspruch_nur_frau_oder_minderjaehrig`).
 * **Die Höchstdauer ist sechs Monate, aber nur mit einer Ermessensentscheidung.** Der dritte Schritt
   nach § 4 Abs 3 ist eine Ermessensentscheidung; ohne ihn sind es vier Monate
   (`obergrenze_grenzen`, `hoechstens_sechs`).
-* **Die Antragsfrist für eine Verlängerung ist nicht eindeutig.** „Längstens zwei Wochen vor Fristablauf“
-  (§ 4 Abs 4) kann „spätestens“ oder „frühestens“ heißen; das Modell gibt keine Frist vor. Offen.
+* **Die Antragsfrist für eine Verlängerung ist nicht eindeutig.** Nach § 4 Abs 4 ist der Antrag „längstens zwei
+  Wochen vor Fristablauf“ einzubringen. Das lässt zwei Lesarten: nicht früher als zwei Wochen vor Fristablauf
+  (der Abstand ist höchstens zwei Wochen), oder spätestens zwei Wochen vor Fristablauf. Das Modell gibt keine Frist
+  vor. Offen.
 * **Die Tagsätze enden nur bei einer Feststellung innerhalb von 14 Tagen.** Stellt das Land später fest,
   dass die Voraussetzungen fehlen, schweigt der Text; das Ergebnis ist dann offen
-  (`tagsatz_nach_14_tagen_offen`).
+  (`tagsatz_nach_14_tagen_offen`). Ab wann die 14 Tage laufen, sagt der Text nicht.
 
 ## Nicht modelliert
 
 * **Verlängerungsantrag und Frist** (§ 4 Abs 4): „längstens zwei Wochen vor Fristablauf“ ist offen (Befund).
-* **Verlängerung nach § 4 Abs 2 und 3:** die Verlängerung nach Abs 3 setzt nach dem Wortlaut eine
-  vorherige Verlängerung voraus; das Modell nimmt das an (Lesart). Die Voraussetzungen nach § 3 Abs 1 Z 3
-  für Abs 2 sind eine Eingabe.
-* **Kostenträgerschaft bis zur Rechtskraft** (§ 4 Abs 4 zweiter Satz, § 9 StSPFLG) und die Tagsätze (§ 7,
-  Verordnung): kein Betrag im Modell.
+  Die Kostentragung bis zur Rechtskraft der Entscheidung (§ 4 Abs 4 zweiter Satz, § 9 StSPFLG) ist kein Betrag im Modell.
+* **Verlängerungen nach § 4 Abs 2 und 3:** die Voraussetzungen nach § 3 Abs 1 Z 3 für Abs 2 sind eine Eingabe.
+* **Glaubhaftmachung bei der Aufnahme** (§ 3 Abs 3): die Voraussetzungen der Ziffern 1 bis 3 sind glaubhaft zu machen;
+  das Modell nimmt sie als festgestellt an (Eingabe).
+* **Täterbezogene Intervention** (3. Abschnitt, § 12) und die gemeinsamen Bestimmungen (4. Abschnitt): nicht modelliert.
+* **Tagsätze** (§ 7, Verordnung): kein Betrag im Modell.
 * **Kinderschutzeinrichtungen** (§§ 10, 11): „sollen“, ohne Rechtsfolge für den Einzelfall.
 * **Verständigung über Aufnahme**: die Frist von drei Tagen wird als Differenz zwischen Aufnahmetag und
-  Verständigungstag gerechnet (Lesart; ein Tag als Aufnahmetag zählt nicht mit).
+  Verständigungstag gerechnet (Lesart; ein Tag als Aufnahmetag zählt nicht mit). Ob die Frist auf einen Werktag
+  verschoben wird, regelt der Text nicht; das Modell verschiebt nicht (Lesart).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,7 +86,7 @@ namespace AustrianLawLean.StGschEG.Hilfe
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- § 1: Personenkreis. `frau` und `minderjaehrigMitFrau` (Minderjährige, die mit der Frau im
-gemeinsamen Haushalt leben) fallen unter § 1; `andere` (etwa ein Mann) nicht. -/
+gemeinsamen Haushalt leben) fallen unter § 1; `andere` (etwa ein erwachsener Mann) nicht. -/
 inductive Person where
   | frau
   | minderjaehrigMitFrau
@@ -109,12 +116,14 @@ gilt zwei Monate, auch wenn `v3` gesetzt ist. -/
 def obergrenzeMonate (v2 v3 : Bool) : Nat :=
   if v2 then (if v3 then 6 else 4) else 2
 
-/-- § 3 Abs 2 erster Satz: Verständigung innerhalb von drei Tagen (Tagesdifferenz zum Aufnahmetag). -/
+/-- § 3 Abs 2 erster Satz: Verständigung innerhalb von drei Tagen (Tagesdifferenz zum Aufnahmetag). Lesart ohne
+Verschiebung: ob eine Frist an einem Wochenende oder Feiertag auf den nächsten Werktag rutscht, regelt der Text
+nicht und dieses Modell rechnet es nicht nach. -/
 def verstaendigungRechtzeitig (tageNachAufnahme : Nat) : Bool := decide (tageNachAufnahme ≤ 3)
 
 /-- § 3 Abs 2 zweiter Satz: Tagsätze enden mit der Verständigung, wenn das Land innerhalb von 14 Tagen
-feststellt, dass die Voraussetzungen fehlen. `feststellung`: Tage bis zur Feststellung (`none`: keine).
-Ohne Feststellung oder nach 14 Tagen schweigt der Text: `offen`. -/
+feststellt, dass die Voraussetzungen fehlen. `feststellung`: Tage bis zur Feststellung, gezählt ab einem Zeitpunkt,
+den der Text nicht nennt (`none`: keine Feststellung). Ohne Feststellung oder nach 14 Tagen schweigt der Text: `offen`. -/
 def tagsatzStopp (feststellung : Option Nat) (voraussetzungenFehlen : Bool) : Wertung :=
   match feststellung with
   | none => .offen

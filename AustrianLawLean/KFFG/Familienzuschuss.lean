@@ -42,9 +42,10 @@ vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Das Alter des Kindes (§ 
 
 ## Rechtsprechung
 
-Nicht abgefragt. Die Suche nach einer Verordnung nach § 6 Abs 4 (Valorisierung der Beträge) über
-`ris.py gesetz` mit dem Titel „Familienzuschuss“ blieb ohne Treffer (mehrere oder keine Gesetze);
-die Verordnung ist deshalb nicht geprüft.
+Abgefragt am 28. Dezember 2026: Landesverwaltungsgericht Kärnten, Suchworte ‚Familienzuschuss UND Kärnten‘ (7 Treffer,
+keiner mit einer Norm des K-FFG), ‚Familienförderungsgesetz UND Kärnten‘ (0); Verwaltungsgerichtshof ‚Familienzuschuss
+UND Kärnten‘ (0). Keine Entscheidung zu § 6, § 8 Abs 6 oder § 9a. Die Verordnung nach § 6 Abs 4 blieb ohne Treffer
+(`ris.py gesetz`, Titel ‚Familienzuschuss‘: mehrere oder keine Gesetze), ist also ungeprüft.
 
 ## Befunde
 
@@ -53,10 +54,13 @@ die Verordnung ist deshalb nicht geprüft.
   ist in ganzen Euro nicht darstellbar: 1 143,50 Euro wird je nach Rundung zu 1 143 oder 1 144
   (Lesart der Rundung; kein eigener Satz im Modell).
 * **Ein Alleinerzieher hat das höhere Gewicht nicht zusätzlich.** Nach § 6 Abs 2 lit d ersetzt
-  das Gewicht 1,6 die Gewichte für den Erwachsenen; die wörtliche Summe 1,0 + 1,6 = 2,6 würde das
-  Gewicht erhöhen und den Pro-Kopf-Betrag senken (`alleinerzieher_nicht_summe`: 210 statt 260). Das ist eine Lesart.
-* **Der Zuschuss endet mit dem Monat, in dem das Kind das zehnte Lebensjahr vollendet.** Ein
-  Monat ist zahlbar, wenn zu Monatsbeginn höchstens 119 Monate vollendet sind (`monat_zahlbar_grenze`).
+  das Gewicht 1,6 die Gewichte für den Erwachsenen. Die wörtliche Summe 1,0 + 1,6 (+ 0,5 je Kind) würde das
+  Gewicht erhöhen und den Pro-Kopf-Betrag senken, der Zuschuss stiege dann eher (`alleinerzieher_nicht_summe`: 210
+  statt 310 bei einem Kind). Das ist eine Lesart.
+* **Der Zuschuss endet mit dem Monat, in dem das Kind das zehnte Lebensjahr vollendet.** Nach § 8 Abs 6 darf er
+  in diesem Monat letztmalig gewährt werden. Ein Monat ist zahlbar, wenn das Kind zu Monatsbeginn höchstens 119
+  Monate alt ist, und im Monat der Vollendung auch dann, wenn es schon 120 Monate hat (ein Kind, das am Ersten
+  des Monats Geburtstag hat; Eingabe `vollendetInMonat`; `monat_zahlbar_grenze`).
 * **Die Gesamtdauer ist 48 Monate, die Antragsdauer sechs Monate.** Beide Grenzen gelten getrennt
   (`dauer_grenzen`).
 * **Die Stufenbeträge sind Stand des Gesetzestextes (Fassung 1. Jänner 2025).** Ob die Verordnung nach
@@ -74,6 +78,13 @@ Keine.
   ist in § 6 Abs 1 und 2 bestimmt. Das Modell folgt § 6.
 * **Verordnung nach § 6 Abs 4** (Valorisierung der Beträge über den Verbraucherpreisindex): nicht
   abgefragt; die Beträge sind Stand des Gesetzes.
+* **Pflege und Erziehung im gemeinsamen Haushalt** (§ 4 erster Satz): die Voraussetzung wird durch die Eingaben
+  `foerderungswerber` (§ 2) und `ueberwiegendBetreut` (§ 5 Abs 1 lit g) abgebildet, nicht als eigene Prüfung.
+* **Förderungsgrundsätze** (§ 3): Abs 1 ist ein Ziel ohne Rechtsfolge; Abs 2 gewährt den Zuschuss nur auf Antrag
+  (eine Eingabe, nicht als Voraussetzung im Modell); Abs 3 (keine Pfändung) ist nicht modelliert.
+* **Meldung von Änderungen** (§ 9: spätestens vier Wochen nach Kenntnis; nur die Voraussetzungen des § 5 Abs 1
+  lit a, b, d, f und g) und **Antrag** (§ 8: Nachforderung von Unterlagen mit einer Frist von mindestens zwei
+  Wochen): Eingaben, nicht als Fristen gerechnet.
 * **Familienkarte** (§ 13a), **Familienförderungsbeirat** (§§ 10 bis 12), **Förderung ohne Zuschuss**
   (§ 13), **Datenschutz** (§ 15) und **Abgabenfreiheit** (§ 16).
 * **Rückerstattung** (§ 9a Abs 2 und 3: Teilbeträge, Stundung, Nachsicht) und die **Unterbrechung der
@@ -138,9 +149,12 @@ structure Tatsachen where
   ist eine Eingabe. -/
   foerderungswerber : Bool
 
-/-- § 5 Abs 1 lit a (Teil): das Kind hat das zehnte Lebensjahr noch nicht vollendet; vollendete
-Monate zu Monatsbeginn (Lesart: Kalendermonate, Vollendung = 120 Monate). -/
-def alterZahlbar (vollendeteMonate : Nat) : Bool := decide (vollendeteMonate ≤ 119)
+/-- § 5 Abs 1 lit a und § 8 Abs 6 (Teil): das Kind hat das zehnte Lebensjahr noch nicht vollendet, oder es
+vollendet es in diesem Monat (dann ist dieser Monat der letzte, § 8 Abs 6). `vollendeteMonate`: vollendete
+Monate zu Monatsbeginn (Lesart: Kalendermonate, Vollendung = 120 Monate); `vollendetInMonat`: die Vollendung
+des zehnten Lebensjahres fällt in diesen Monat. -/
+def alterZahlbar (vollendeteMonate : Nat) (vollendetInMonat : Bool) : Bool :=
+  decide (vollendeteMonate ≤ 119) || (decide (vollendeteMonate = 120) && vollendetInMonat)
 
 /-- § 5 Abs 1: alle Voraussetzungen außer dem Alter stehen fest (lit a bis g), und das
 gewichtete Pro-Kopf-Einkommen liegt innerhalb der Grenzbeträge (lit c). -/
@@ -149,10 +163,12 @@ def voraussetzungenFestgestellt (t : Tatsachen) (p : Nat) : Bool :=
     && t.angabenRichtig && t.keinKinderbetreuungsgeld && t.ueberwiegendBetreut && (betragZu p).isSome
 
 /-- § 6 Abs 1 bis 3 mit § 5 Abs 1: Monatsbetrag des Familienzuschusses für einen Monat, in dem
-das Kind noch zahlbar ist (siehe `alterZahlbar`). `none`: keine Förderung. -/
+das Kind noch zahlbar ist (siehe `alterZahlbar`). `none`: keine Förderung, auch ohne Kind im Haushalt
+(§ 2 Abs 1: Förderungswerber mit mindestens einem Kind). -/
 def monatsbetrag (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
   let p := proKopfEuro jahrCent (gewichtung h kinder)
-  if voraussetzungenFestgestellt t p then betragZu p else none
+  if kinder = 0 then none
+  else if voraussetzungenFestgestellt t p then betragZu p else none
 
 /-- § 3 Abs 4: ein Antrag gilt für höchstens sechs Monate. -/
 def antragsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 6)
@@ -173,7 +189,9 @@ def letzterZahlungsmonat (entfallMonat : Nat) (amErstenTag gegenlesart : Bool) :
 
 /-- § 9a Abs 4: die Rückforderung verjährt drei Jahre nach Ablauf des Jahres der letzten Auszahlung,
 also ab dem 1. Jänner des vierten Jahres danach (ohne Unterbrechung). Beide Lesarten (‚nach Ablauf
-des Jahres‘ oder ‚ab dem 1. Jänner des folgenden Jahres‘) ergeben dasselbe Ende. -/
+des Jahres‘ oder ‚ab dem 1. Jänner des folgenden Jahres‘) ergeben dasselbe Ende. Offen und nicht gerechnet:
+ob das Ende nach § 903 ABGB auf den nächsten Werktag rückt, wenn der 31. Dezember auf einen Sonntag fällt
+(der 1. Jänner ist Feiertag); das Modell verschiebt nicht. -/
 def rueckforderungVerjaehrt (letzteAuszahlungsjahr jetzt : Nat) : Bool :=
   decide (letzteAuszahlungsjahr + 4 ≤ jetzt)
 
@@ -199,6 +217,9 @@ example : gewichtung .alleinerziehend 1 ≠ 310 := by decide
 gerundet 56. -/
 example : proKopfEuro 120000 180 = 56 := by decide
 
+/-- Ohne Kind kein Zuschuss (§ 2 Abs 1), auch wenn die übrigen Eingaben stimmen. -/
+example : monatsbetrag .zweiErwachsene 0 3600000 ⟨true, true, true, true, true, true, true⟩ = none := by decide
+
 /-- Rundung: 187,50 Euro monatlich (3 600 Euro im Jahr, Alleinerzieher ohne Kind) wird 188. -/
 theorem rundung_halbe_euro_aufrunden : proKopfEuro 360000 160 = 188 := by decide
 
@@ -216,8 +237,10 @@ theorem betrag_lueckenlos : ∀ n, n < 1144 → (betragZu n).isSome = true := by
 theorem einstellung_erster_tag : letzterZahlungsmonat 3 true true = 2 ∧
     letzterZahlungsmonat 3 true false = 3 ∧ letzterZahlungsmonat 3 false true = 3 := by decide
 
-/-- § 5 Abs 1 lit a: 119 vollendete Monate sind zahlbar, 120 nicht mehr (zehn Lebensjahre). -/
-theorem monat_zahlbar_grenze : alterZahlbar 119 = true ∧ alterZahlbar 120 = false := by decide
+/-- § 5 Abs 1 lit a und § 8 Abs 6: 119 vollendete Monate sind zahlbar; 120 Monate nur im Monat der Vollendung
+(letzter zahlbarer Monat), danach nicht mehr. Ein Kind am Ersten des Monats hat zu Monatsbeginn schon 120. -/
+theorem monat_zahlbar_grenze : alterZahlbar 119 false = true ∧ alterZahlbar 120 false = false ∧
+    alterZahlbar 120 true = true ∧ alterZahlbar 121 true = false := by decide
 
 /-- § 3 Abs 4: sechs Monate je Antrag sind zulässig, sieben nicht; 48 Monate insgesamt sind zulässig,
 49 nicht. -/
