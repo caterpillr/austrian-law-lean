@@ -8,6 +8,7 @@ import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.KFG.Autoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.Entgelt49
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
@@ -157,6 +158,20 @@ def kovgZuschuss : Jahr → List Nat
       (KOVG.Rehabilitation.hoechstbetragCent .wohnung).getD 0, (KOVG.Rehabilitation.hoechstbetragCent .gruendung).getD 0]
 
 theorem zeileKovgZuschuss : kovgZuschuss .j2026 = [50871, 1090093, 726728] ∧ kovgZuschuss .j2027 = [50871, 1090093, 726728] := by decide
+
+/-- Essensgutschein (§ 49 Abs 3 Z 12 ASVG), in Cent je Arbeitstag: erst Gaststätte, dann Lebensmittel. -/
+def essensgutschein : Jahr → List Nat
+  | _ => [(ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.gutscheinGaststaette 100000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.gutscheinLebensmittel 100000)).getD 0]
+
+theorem zeileEssensgutschein : essensgutschein .j2026 = [800, 200] ∧ essensgutschein .j2027 = [800, 200] := by decide
+
+/-- Betriebsveranstaltung und Sachzuwendungen (§ 49 Abs 3 Z 17 ASVG), in Cent im Jahr. -/
+def betriebsveranstaltung : Jahr → List Nat
+  | _ => [(ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.veranstaltung 1000000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.sachzuwendung 1000000)).getD 0]
+
+theorem zeileBetriebsveranstaltung : betriebsveranstaltung .j2026 = [36500, 18600] ∧ betriebsveranstaltung .j2027 = [36500, 18600] := by decide
 
 /-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
 def zuverdienstSchutzfrist : Jahr → List Nat

@@ -21,6 +21,8 @@ import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.Dienstgeber35
+import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
@@ -357,6 +359,24 @@ theorem arbeit_selbstaendig :
 theorem arbeit_dienstreise_erkrankung :
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
+
+/-- Selbstmeldung der Dienstnehmerin oder des Dienstnehmers (§ 35 Abs 4 ASVG). -/
+theorem arbeit_selbstanmelden :
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true false false = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false false false true = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst true false false false = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true true false = false := by decide
+
+/-- Freiwillig Versicherte: Änderungen binnen einer Woche (§ 39 ASVG). -/
+theorem arbeit_freiwillig_aenderung :
+    ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Monatliche Beitragsgrundlagenmeldung (§ 34 Abs 2 und 5 ASVG). -/
+theorem arbeit_beitragsgrundlage_meldung :
+    ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 none = ⟨2027, 4, 15⟩ ∧
+    ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 (some ⟨2027, 3, 16⟩) = ⟨2027, 5, 15⟩ ∧
+    ASVG.Dienstgebermeldung34.vorschreibeEnde 2027 3 = ⟨2027, 4, 7⟩ := by decide
 
 /-- Wiener Kindergarten: den Verdacht auf Gefährdung eines Kindes melden Träger, Organe, Leitung und Betreuungspersonen der
 Behörde (§ 8 Abs 3 WKGG). -/
