@@ -49,8 +49,8 @@ Entscheidung.
 
 * Die Einkommensgrenzen selbst: Sie stehen in der Verordnung nach § 33 Abs 1 Z 11 und sind hier nicht als Zahl modelliert.
   Das Modell sagt nur, ob die Grenze überhaupt anzuwenden ist (`einkommensgrenzeAnwendbar`).
-* Der Begriff „förderbare Person“ (§ 6 Abs 9 und § 2 Z 13). Er ist im Modell eine Tatsache (`foerderbar`).
-* Die Gleichstellung nach § 6 Abs 9 mit dem Aufenthaltstitel „Daueraufenthalt EU“.
+* Der Begriff „förderbare Person“ (§ 6 Abs 9 und § 2 Z 13) und die Gleichstellung mit dem Aufenthaltstitel „Daueraufenthalt
+  EU“: hier Tatsache (`foerderbar`), gerechnet in `OoeWBFG.FoerderbarePerson` und `OoeWBFG.Voraussetzungen`.
 * Die Ausnahmen für Träger nach dem Oö. Chancengleichheitsgesetz und dem Oö. Sozialhilfegesetz (§ 7 Abs 1b und 1c) im Einzelnen; das Modell nimmt nur die Tatsache `ueberlassungAbweichend1bc` entgegen.
 * § 7 Abs 2 bis 5 (soziale Vergabekriterien bei Mietwohnungen, Nachweis von Eigentum oder Baurecht und des
   Belastungsverbots, Mängel gemeinnütziger Bauvereinigungen, Ausnahmen für Gemeinden und Eigenheime): Sie können eine

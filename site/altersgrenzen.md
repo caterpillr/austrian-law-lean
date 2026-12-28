@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (48)](#15-bis-17-jahre) · [18 (42)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (23)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (48)](#15-bis-17-jahre) · [18 (42)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (26)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -244,6 +244,9 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 65 | Wählen und Staat | Sie werden nicht mehr als Schöffin, Schöffe oder Geschworene berufen. | zu Jahresbeginn | [§ 1 Geschworenen- und Schöffengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12035404/NOR12035404.html) · [Modell](AustrianLawLean/GSchG/Berufung.lean) |
 | 65 | Wählen und Staat | Als fachkundige Laienrichterin oder fachkundiger Laienrichter am Arbeits- und Sozialgericht werden Sie nicht mehr gewählt, außer Sie sind erst in der zuletzt abgelaufenen Amtszeit 65 geworden. | am Geburtstag | [§ 24 Arbeits- und Sozialgerichtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40078768/NOR40078768.html) · [Modell](AustrianLawLean/ASGG/Laienrichter15.lean) |
 | 65 | Geld und Pension | Beamtinnen und Beamte des Bundes treten in den Ruhestand. | Monatsende | [§ 13 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185489/NOR40185489.html) · [Modell](AustrianLawLean/BDG/Ruhestand.lean) |
+| 65 | Freizeit | Oberösterreich: Spätestens mit Ablauf des Jahres, in dem Sie 65 werden, gehen Sie bei der Freiwilligen Feuerwehr in die Reserve. | mit Jahresende | [§ 23 Oö. Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025506/LOO40025506.html) · [Modell](AustrianLawLean/OoeFwG/Dienstpflicht.lean) |
+| 65 | Freizeit | Steiermark: Ihre Funktion als Zugs- oder Gruppenkommandant in der Freiwilligen Feuerwehr endet. | am Geburtstag | [§ 8 Steiermärkisches Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036514/LST40036514.html) · [Modell](AustrianLawLean/StmkFwG/Funktionen.lean) |
+| 70 | Freizeit | Kärnten: Ihre Zeit in der Feuerwehr-Reserve endet; sie beginnt nach dem aktiven Dienst und braucht Ihre Zustimmung. | mit Jahresende | [§ 9 Kärntner Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015520/LKT40015520.html) · [Modell](AustrianLawLean/KtnFwG/Funktionen.lean) |
 | 80 | Familie und Recht | Hat die Polizei Ihre Fingerabdrücke, Fotos oder DNA wegen eines Verdachts gespeichert, muss sie sie löschen, sobald die letzte Abnahme fünf Jahre her ist. | am Geburtstag | [§ 73 Sicherheitspolizeigesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html) · [Modell](AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean) |
 
 ## Was Sie außerdem wissen sollten

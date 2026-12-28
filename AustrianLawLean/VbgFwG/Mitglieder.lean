@@ -40,7 +40,7 @@ drei Jahre gewählt.“
 * § 41 Abs 1 bis 3 (Bestellung von Kommandant und Unterführern der Betriebsfeuerwehr, ihre Voraussetzungen, Einreihung
   und Ausscheidung).
 * Wen die Feuerwehr aus dem Kreis des § 30 Abs 1 tatsächlich aufnimmt (Auslese).
-* §§ 17, 23 bis 29, 31, 33 bis 35 (außer der Nachbarhilfe in `VbgFwG.Pflichten`), 38, 39, 40, 42 bis 47a.
+* §§ 17, 23 bis 29 (§ 24 Abs 1: `VbgFwG.Funktionen`), 31, 33 bis 35 (außer der Nachbarhilfe in `VbgFwG.Pflichten`), 38 Abs 1 und 2, 39, 40, 42 bis 47a.
 * Die Reihenfolge der Heranziehung (jüngere vor älteren, je einer je Haushalt), die Mindeststärke (Bescheid der
   Bezirksverwaltungsbehörde), ob jemand „nicht mehr gerecht wird“ und was triftige Gründe sind (Wertungen).
 

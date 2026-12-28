@@ -3301,6 +3301,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "FeuerwehrG NÖ 2015 §76",
+      "gericht": "Lvwg",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "LStG Slbg 1972 §40",
       "gericht": "Vwgh",
       "dateien": [

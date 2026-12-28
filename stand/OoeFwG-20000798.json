@@ -16,6 +16,7 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/OoeFwG/Dienstpflicht.lean",
+        "AustrianLawLean/OoeFwG/Funktionen.lean",
         "AustrianLawLean/OoeFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 3 Z 3 (16. Lebensjahr), Abs 5 (Reserve mit Ablauf des Jahres des 65. Lebensjahres)",
@@ -31,7 +32,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean",
+        "AustrianLawLean/OoeFwG/Funktionen.lean"
       ],
       "notiz": "nur zitiert (Betriebsfeuerwehren, nicht modelliert)",
       "land": "Oberösterreich"
@@ -46,7 +48,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean",
+        "AustrianLawLean/OoeFwG/Funktionen.lean"
       ],
       "notiz": "nur zitiert (Funktionäre, nicht modelliert)",
       "land": "Oberösterreich"
@@ -161,6 +164,48 @@
       "land": "Oberösterreich",
       "dateien": [
         "AustrianLawLean/OoeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40015809",
+      "hash": "sha256:fea44b963c55ef047bf3fd51547e8e5e228c474fb419d53f04444d6616f8fc47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40015814",
+      "hash": "sha256:f8db55009b36243f6e1d80fb5f7ca9c9643beb26bc8480d6df02aad05b26e1d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40015836",
+      "hash": "sha256:954f8b3a35f11ae7c8a134db9f5442877751f551c78a3e823803d26e886a5d50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Funktionen.lean"
       ]
     }
   ]

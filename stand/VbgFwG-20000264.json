@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean",
+        "AustrianLawLean/VbgFwG/Funktionen.lean"
       ],
       "notiz": "Abs 1: Männer 18 bis 60, ständig wohnhaft (Feuerpolizeiordnung, II. Hauptstück)",
       "land": "Vorarlberg"
@@ -47,6 +48,7 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/VbgFwG/Dienstpflicht.lean",
+        "AustrianLawLean/VbgFwG/Funktionen.lean",
         "AustrianLawLean/VbgFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 3: Männer vom vollendeten 18. bis zum vollendeten 60. Lebensjahr (zitiert, nicht modelliert)",
@@ -105,6 +107,7 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
+        "AustrianLawLean/VbgFwG/Funktionen.lean",
         "AustrianLawLean/VbgFwG/Mitglieder.lean"
       ]
     },
@@ -294,6 +297,34 @@
         "AustrianLawLean/VbgFwG/Reinigung.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40003640",
+      "hash": "sha256:90e3407898b3a1fc1b95c2dd9175806b10c836b6418428569d81d05234c98d23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LVB40003648",
+      "hash": "sha256:c03c57de056d173283b8e30c04b157aae1815bebe064b9815cd7d0d7212a2cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Funktionen.lean"
+      ]
     }
   ]
 }

@@ -33,7 +33,7 @@ Modelliert werden die Altersgrenzen der Aufnahme, das Ende der aktiven Mitglieds
 
 ## Nicht modelliert
 
-* § 9 Abs 1, Reserve mit Zustimmung bis zum Ablauf des Jahres des 70. Lebensjahres: nicht modelliert.
+* Die Reserve mit Zustimmung bis zum Ablauf des Jahres des 70. Lebensjahres (§ 9 Abs 1): `KtnFwG.Funktionen`.
 * Die Datenschutzbestimmung des § 71 über die Löschung von Daten (die dort genannte Altersgrenze 60 betrifft die
   Datenlöschung, nicht die Mitgliedschaft): nicht modelliert. Ruhen, Ende und Ausschluss (§ 10): `KtnFwG.Mitglieder`.
 * Überstellung von Amts wegen: nicht modelliert.
