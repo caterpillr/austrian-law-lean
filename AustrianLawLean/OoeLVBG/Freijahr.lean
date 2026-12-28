@@ -24,12 +24,12 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht gesucht: Modelliert sind die Zahlen des Wortlauts; die Gewährung ist eine Befugnis („kann“).
+Abgefragt am 28. 12. 2026 (‚Oö. LVBG §25b‘ bei Justiz und VwGH, nur Rechtssätze, keine Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
 * **Kein Anspruch** (`nie_bewilligt`): Auch bei allen Voraussetzungen liegt die Freistellung im Ermessen.
-* **Die Rahmenzeit verlängert sich um die Hemmungszeit** (`hemmung_verlaengert`); während der Hemmung darf nicht angetreten werden.
+* **Die Rahmenzeit verlängert sich um die Hemmungszeit** (`hemmung_verlaengert`).
 
 ## Lesarten
 
@@ -43,10 +43,13 @@ Nicht gesucht: Modelliert sind die Zahlen des Wortlauts; die Gewährung ist eine
 
 * Die Höhe der Bezugskürzung (§ 25b Abs 8 verweist auf § 15 Oö. GG 2001, nicht gelesen).
 * Abs 7 (Aufhebung oder vorzeitige Beendigung) und Abs 10 (Teilzeit nach § 56 Abs 16).
+* Das Verbot, die Freistellung während einer Hemmung anzutreten, und die Neufestsetzung danach (§ 25b Abs 6 Satz 2 und 3): Sie
+  betreffen den Antritt, nicht die Gewährung.
 * Die COVID-19-Sonderregeln für Fristen vom Frühjahr 2020.
 * @nicht-modelliert 10000420/p25b/abs3/satz2: Inhalt des Ansuchens ohne eigene Rechtsfolge.
 * @nicht-modelliert 10000420/p25b/abs4: Ungeteilter Verbrauch (die Eingabe ist ein Block) und Verbot der Heranziehung zum Dienst.
-* @nicht-modelliert 10000420/p25b/abs6/satz2: Neufestsetzung des Kalendertermins nach der Hemmung.
+* @nicht-modelliert 10000420/p25b/abs6/satz2: Antrittsverbot während der Hemmung (betrifft den Antritt, nicht die Gewährung).
+* @nicht-modelliert 10000420/p25b/abs6/satz3: Neufestsetzung des Kalendertermins nach der Hemmung.
 * @nicht-modelliert 10000420/p25b/abs7: Aufhebung auf Ansuchen, nach Ermessen.
 * @nicht-modelliert 10000420/p25b/abs8: Verweis auf § 15 Oö. GG 2001 bzw. § 13 Oö. LGG.
 * @nicht-modelliert 10000420/p25b/abs9: aufgehoben.
@@ -74,13 +77,11 @@ inductive Grund where
   | nichtInRahmen
   /-- Abs 2 Satz 2: Antritt vor Ablauf eines Drittels, ohne Absehen. -/
   | zuFrueh
-  /-- Abs 6: Antritt während einer Hemmung. -/
-  | waehrendHemmung
   /-- Abs 1: dienstliche Gründe stehen entgegen. -/
   | dienstlicheGruende
   deriving DecidableEq, Repr
 
-/-- Ergebnis: ausgeschlossen mit Grund, sonst im Ermessen des Dienstgebers („kann … gewährt werden“). -/
+/-- Ergebnis: ausgeschlossen mit Grund, sonst (kein Ausschlussgrund steht fest) im Ermessen des Dienstgebers („kann … gewährt werden“). -/
 inductive Ermessen where
   | ausgeschlossen (g : Grund)
   | imErmessen
@@ -100,8 +101,6 @@ structure Ansuchen where
   drittelAbgesehen : Wertung
   /-- Ob dienstliche Gründe entgegenstehen. -/
   dienstlicheGruende : Wertung
-  /-- Ob beim Antritt ein Hemmungsgrund nach Abs 6 besteht. -/
-  hemmungBeimAntritt : Bool
 
 /-- § 25b Abs 1 und 2: ausgeschlossen oder im Ermessen. Vor dem 1. Jänner 2015 (Tag des Ansuchens): `none`.
 @key 10000420/p25b/abs1
@@ -114,7 +113,6 @@ def gewaehrbar (stichtag : Datum) (a : Ansuchen) : Option Ermessen :=
     else if a.freiMonate < 1 || 12 < a.freiMonate then .ausgeschlossen .dauer
     else if a.rahmenMonate < a.antrittNachMonaten + a.freiMonate then .ausgeschlossen .nichtInRahmen
     else if decide (3 * a.antrittNachMonaten < a.rahmenMonate) && a.drittelAbgesehen == .nein then .ausgeschlossen .zuFrueh
-    else if a.hemmungBeimAntritt then .ausgeschlossen .waehrendHemmung
     else if a.dienstlicheGruende == .ja then .ausgeschlossen .dienstlicheGruende
     else .imErmessen
 
@@ -144,7 +142,7 @@ def urlaub (urlaubStunden dienstTage jahresTage : Nat) : Rat :=
 /-- Vierjahresmodell mit einem Jahr Freistellung am Ende. -/
 def musterSabbatical : Ansuchen :=
   { unbefristet := true, rahmenMonate := 48, freiMonate := 12, antrittNachMonaten := 36, drittelAbgesehen := .nein,
-    dienstlicheGruende := .nein, hemmungBeimAntritt := false }
+    dienstlicheGruende := .nein }
 
 /-- **Kein Anspruch:** Auch alle Voraussetzungen führen nur ins Ermessen. -/
 theorem nie_bewilligt (t : Datum) (a : Ansuchen) :
@@ -180,8 +178,6 @@ theorem drittel :
 theorem uebrige_ausschluesse :
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with unbefristet := false } = some (.ausgeschlossen .befristet) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with antrittNachMonaten := 37 } = some (.ausgeschlossen .nichtInRahmen) ∧
-    gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with hemmungBeimAntritt := true } =
-      some (.ausgeschlossen .waehrendHemmung) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with dienstlicheGruende := .ja } =
       some (.ausgeschlossen .dienstlicheGruende) ∧
     gewaehrbar ⟨2014, 12, 31⟩ musterSabbatical = none ∧ dienstMonate musterSabbatical = 36 := by decide
@@ -206,7 +202,7 @@ theorem hemmung_verlaengert (r h : Nat) : rahmenEnde r h = r + h ∧ r ≤ rahme
 
 example : rahmenEnde 48 12 = 60 := by decide
 
-/-- **Urlaub im Freistellungsjahr:** 200 Stunden und 184 Diensttage von 365. -/
+/-- **Urlaub im Jahr mit Freistellung:** bei 200 Stunden voll mit 365 Diensttagen, keiner ohne Dienst. -/
 theorem urlaub_anteil : urlaub 200 365 365 = 200 ∧ urlaub 200 0 365 = 0 := by
   unfold urlaub; exact ⟨by decide +kernel, by decide +kernel⟩
 

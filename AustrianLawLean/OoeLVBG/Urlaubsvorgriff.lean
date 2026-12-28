@@ -22,7 +22,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht gesucht: Modelliert sind die Fallgruppen des Wortlauts.
+Abgefragt am 28. 12. 2026 (‚Oö. LVBG §40 und §43‘ bei Justiz und VwGH, nur Rechtssätze, keine Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
@@ -33,17 +33,19 @@ Nicht gesucht: Modelliert sind die Fallgruppen des Wortlauts.
 
 * Ob der Urlaubsanspruch des nächsten Jahres beim Ende schon entstanden ist, ist Eingabe (`vorAnspruch`).
 * Vertragslehrpersonen haben nach § 70 statt der §§ 33 bis 45 den § 56 Landeslehrer-Dienstrechtsgesetz; Verwaltungspraktikanten
-  sind von den §§ 38 bis 40 ausgenommen (§ 72a Abs 3). Für beide gibt `vorgriff` und `entschaedigung` `ausgenommen`.
+  sind von den §§ 38 bis 40 ausgenommen (§ 72a Abs 3). Für beide gibt `vorgriff` `ausgenommen` und `entschaedigung` `none`.
 * Für den Ersatz nach § 43 Abs 2 sind Verwaltungspraktikanten nicht ausgenommen.
 
 ## Nicht modelliert
 
 * Die Höhe des Monatsbezugs für die Urlaubszeit (Eingabe in `entschaedigung`).
 * Die Vereinbarung des Urlaubsverbrauchs nach § 39 und die Reisegebühren selbst.
+* @nicht-modelliert 10000420/p43/abs1/satz1: Die Vereinbarung schließt eine aus besonderen dienstlichen Rücksichten gebotene
+  Änderung nicht aus: eine Wertung ohne weitere Regel.
 * @nicht-modelliert 10000420/p43/abs1/satz2: Der Antritt ist zu ermöglichen, sobald es der Dienst zulässt: Wertung ohne Frist.
 -/
 
--- Modultabelle: §§ 40, 43 Oö. LVBG (Urlaubsvorgriff und Entschädigung, Unterbrechung und Mehrauslagen) | `nur_drei_kuendigungsgruende`, `ersatz_antiton`
+-- Modultabelle: §§ 40, 43 Oö. LVBG (Urlaubsvorgriff und Entschädigung, Unterbrechung und Mehrauslagen) | `nur_drei_kuendigungsgruende`, `mehr_reisegebuehren_nie_mehr_ersatz`
 
 namespace AustrianLawLean.OoeLVBG.Urlaubsvorgriff
 
@@ -152,11 +154,6 @@ theorem sechs_faelle :
     entschaedigung ⟨2026, 11, 1⟩ .vertragsbediensteter false true .eigeneKuendigung 120000 = some 0 ∧
     entschaedigung ⟨2026, 11, 1⟩ .vertragslehrer true true .eigeneKuendigung 120000 = none := by decide
 
-/-- § 43 Abs 1: Eine abändernde Anordnung des vereinbarten Urlaubs ist nur aus besonderen dienstlichen Rücksichten geboten möglich
-(`nein`, wenn sie fehlen).
-@key 10000420/p43/abs1/satz1 -/
-def aenderungZulaessig (ruecksichten : Wertung) : Wertung := ruecksichten
-
 /-- § 43 Abs 2: Mehrauslagen in Cent. `betroffen`: wegen der Verfügung nicht zum festgesetzten Tag angetreten oder aus dem Urlaub
 zurückberufen. `eigene` und `angehoerige` sind die unvermeidlichen Mehrauslagen; die der Angehörigen im gemeinsamen Haushalt nur,
 wenn ihnen ein Urlaub ohne die Bediensteten nicht zumutbar ist (`unzumutbar`). `reisegebuehren` ist, was nach den
@@ -180,11 +177,25 @@ theorem zurueckberufen :
     mehrauslagen ⟨2026, 8, 1⟩ .vertragsbediensteter false 30000 0 0 .nein = some 0 ∧
     mehrauslagen ⟨2026, 8, 1⟩ .vertragslehrer true 30000 0 0 .nein = none := by decide
 
-/-- **Was die Reisegebühren decken, wird nie zweimal ersetzt:** mehr Reisegebühren, nie mehr Ersatz. -/
-theorem ersatz_antiton (e a r s : Nat) (u : Wertung) (h : r ≤ s) :
-    e + (if u == .ja then a else 0) - s ≤ e + (if u == .ja then a else 0) - r := by omega
+/-- **Was die Reisegebühren decken, wird nicht zweimal ersetzt:** Mehr Reisegebühren führen nie zu mehr Ersatz. -/
+theorem mehr_reisegebuehren_nie_mehr_ersatz (t : Datum) (p : Person) (b : Bool) (e a r s x y : Nat) (u : Wertung) (h : r ≤ s)
+    (hx : mehrauslagen t p b e a r u = some x) (hy : mehrauslagen t p b e a s u = some y) : y ≤ x := by
+  unfold mehrauslagen at hx hy
+  split at hx
+  · cases hx
+  next c1 =>
+    rw [ite_eq_right c1] at hy
+    split at hx
+    next c2 => rw [ite_eq_left c2] at hy; cases hx; cases hy; exact Nat.le_refl 0
+    next c2 =>
+      rw [ite_eq_right c2] at hy
+      split at hx
+      · cases hx
+      next c3 =>
+        rw [ite_eq_right c3] at hy
+        cases hx; cases hy; omega
 
-example : 30000 + (if (Wertung.ja == .ja) then 20000 else 0) - 15000 ≤ 30000 + (if (Wertung.ja == .ja) then 20000 else 0) - 5000 :=
-  ersatz_antiton 30000 20000 5000 15000 .ja (by omega)
+example : mehrauslagen ⟨2026, 8, 1⟩ .vertragsbediensteter true 30000 20000 15000 .ja = some 35000 ∧
+    mehrauslagen ⟨2026, 8, 1⟩ .vertragsbediensteter true 30000 20000 5000 .ja = some 45000 := by decide
 
 end AustrianLawLean.OoeLVBG.Urlaubsvorgriff

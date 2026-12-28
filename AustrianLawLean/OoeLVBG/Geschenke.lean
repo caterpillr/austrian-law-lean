@@ -22,12 +22,13 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht gesucht: Die Merkmale (orts- oder landesüblich, gerechtfertigtes Interesse, Anschein) sind Wertungen und Eingaben.
+Abgefragt am 28. 12. 2026 (‚Oö. LVBG §9a‘ bei Justiz und VwGH, nur Rechtssätze, keine Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
-* **Ein Vorteil bei einer Veranstaltung darf nur bei allen vier Merkmalen angenommen werden** (`veranstaltung_alle_vier`): Fehlt
-  eines fest, trägt Abs 6 nicht.
+* **Die Veranstaltungsausnahme des Abs 6 trägt nur mit allen Merkmalen** (`veranstaltung_alle_vier`): Teilnahmeinteresse und
+  Z 1 bis 4; fehlt eines fest, trägt Abs 6 nicht (andere Ausnahmen bleiben möglich).
+* **Fordern ist nie durch Abs 4 oder 6 gedeckt** (`fordern_nur_abs2_oder_7`): Beide erlauben nur das Annehmen.
 * **Die Absicht einer fortlaufenden Einnahme nimmt der kleinen Aufmerksamkeit die Ausnahme** (`absicht_hebt_aufmerksamkeit_auf`).
 
 ## Lesarten
@@ -80,8 +81,18 @@ structure Auftrag where
   /-- Z 6: keine dienstlichen Interessen entgegen. -/
   keineInteressen : Wertung
 
+/-- Was die oder der Bedienstete tut (Abs 1). -/
+inductive Handlung where
+  /-- Annehmen. -/
+  | annehmen
+  /-- Fordern, sich verschaffen oder versprechen lassen. -/
+  | fordernOderVerschaffen
+  deriving DecidableEq, Repr
+
 /-- Eine Zuwendung an oder für die Bedienstete bzw. den Bediensteten. -/
 structure Zuwendung where
+  /-- Die Handlung: Die Abs 4 und 6 erlauben nur das Annehmen. -/
+  handlung : Handlung
   /-- Ob sie im Hinblick auf die amtliche Stellung oder Amtsführung gefordert, angenommen, verschafft oder versprochen wird. -/
   amtsbezug : Wertung
   /-- Abs 2: orts- oder landesüblich. -/
@@ -115,6 +126,9 @@ def aufmerksamkeit (z : Zuwendung) : Wertung :=
 /-- Abs 3: Ehrengeschenk. -/
 def ehrengeschenk (z : Zuwendung) : Wertung := Wertung.und z.ehrenGeber z.ehrenAnlass
 
+/-- Abs 4 und 6 decken nur das Annehmen. -/
+def nurAnnehmen (z : Zuwendung) : Wertung := Wertung.ofBool (z.handlung == .annehmen)
+
 /-- § 9a Abs 1 bis 7: ob die Zuwendung **verboten** ist. `nein`, wenn kein Amtsbezug besteht (Abs 1 greift nicht; andere Regeln
 bleiben unberührt) oder eine Ausnahme der Abs 2, 4, 6 oder 7 feststeht; `ja`, wenn der Amtsbezug feststeht und alle Ausnahmen
 feststehend ausscheiden.
@@ -127,7 +141,8 @@ feststehend ausscheiden.
 def verboten (z : Zuwendung) : Wertung :=
   Wertung.und z.amtsbezug
     (Wertung.nicht (Wertung.oder (aufmerksamkeit z)
-      (Wertung.oder (ehrengeschenk z) (Wertung.oder (veranstaltungErfuellt z.veranstaltung) (auftragErfuellt z.dienstauftrag)))))
+      (Wertung.oder (Wertung.und (nurAnnehmen z) (Wertung.oder (ehrengeschenk z) (veranstaltungErfuellt z.veranstaltung)))
+        (auftragErfuellt z.dienstauftrag))))
 
 /-- § 9a Abs 1 bis 7 ab der Fassung 1. Oktober 2024; davor `none`. -/
 def bewerten (stichtag : Datum) (z : Zuwendung) : Option Wertung :=
@@ -135,7 +150,7 @@ def bewerten (stichtag : Datum) (z : Zuwendung) : Option Wertung :=
 
 /-- § 9a Abs 4 Satz 2: Ein angenommenes Ehrengeschenk ist dem Dienstgeber unverzüglich mitzuteilen.
 @key 10000420/p9a/abs4/satz2 -/
-def meldepflichtig (z : Zuwendung) : Wertung := ehrengeschenk z
+def meldepflichtig (z : Zuwendung) : Wertung := Wertung.und (nurAnnehmen z) (ehrengeschenk z)
 
 /-- § 9a Abs 5: Übertragung ins Eigentum nur bei geringfügigem oder symbolischem Wert, dann nach Befugnis („können“): nie `ja`.
 @key 10000420/p9a/abs5 -/
@@ -144,7 +159,7 @@ def uebertragbar (z : Zuwendung) (geringfuegigOderSymbolisch : Wertung) : Wertun
 
 /-- Muster: ein Kalender mit Firmenlogo eines Lieferanten, ohne Veranstaltung und ohne Auftrag. -/
 def musterKalender : Zuwendung :=
-  { amtsbezug := .ja, ortsueblich := .ja, geringerWert := .ja, fortlaufendeEinnahme := .nein,
+  { handlung := .annehmen, amtsbezug := .ja, ortsueblich := .ja, geringerWert := .ja, fortlaufendeEinnahme := .nein,
     ehrenGeber := .nein, ehrenAnlass := .nein,
     veranstaltung := ⟨.nein, .nein, .nein, .nein, .nein⟩,
     dienstauftrag := ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ }
@@ -160,6 +175,13 @@ angenommen werden und ist zu melden. -/
 theorem kalender_geld_ehrengabe :
     verboten musterKalender = .nein ∧ verboten musterGeld = .ja ∧ verboten musterEhrengabe = .nein ∧
       meldepflichtig musterEhrengabe = .ja ∧ meldepflichtig musterKalender = .nein := by decide
+
+/-- **Wer fordert, kommt nur über Abs 2 oder Abs 7 heraus:** Eine geforderte Ehrengabe und ein gefordertes Buffet sind
+verboten. -/
+theorem fordern_nur_abs2_oder_7 :
+    verboten { musterEhrengabe with handlung := .fordernOderVerschaffen } = .ja ∧
+    verboten { musterGeld with handlung := .fordernOderVerschaffen, veranstaltung := ⟨.ja, .ja, .ja, .ja, .ja⟩ } = .ja ∧
+    meldepflichtig { musterEhrengabe with handlung := .fordernOderVerschaffen } = .nein := by decide
 
 /-- **Ohne Amtsbezug greift Abs 1 nicht.** -/
 theorem ohne_amtsbezug (z : Zuwendung) (h : z.amtsbezug = .nein) : verboten z = .nein := by
