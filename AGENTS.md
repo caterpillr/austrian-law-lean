@@ -600,6 +600,8 @@ prüfbar und aussagekräftig** ist:
      Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_GRUPPEN` in `site/build.py` (Zwischentitel mit
      Quelle, Ausgabe, Menüname, Satz); daraus kommen Bau, Menü „Alltag“ und die Tabellen auf `uebersichten.html`. Die vier Lebensbereiche
      dort (Wohnen, Arbeit, Verkehr, Erben) sind Handarbeit in `site/uebersichten.md`: neue wichtige Fragenseiten dort verlinken.
+     Die Themenseiten der Verträge mit anderen Ländern (`VERTRAG_SEITEN`) stehen nicht im Menü: Dort steht nur die Dachseite
+     `vertraege.html`, die nach Thema und Land zu ihnen führt (Haralds Entscheidung 28. 12. 2026).
    * **Suche:** Seiten (Titel, Name im Menü, Stichwörter), einzelne Fragen und Paragraphen („§ 1319a ABGB“); Regeln in `web/src/lib/suchkern.ts`,
      Test `web/test/suche.test.ts`. Jede neue Hauptseite bekommt in `site/suche.json` die Wörter, die Leute tippen, die aber nicht im Titel
      stehen („Angeln“ für „Jagen und Fischen“).

@@ -9,7 +9,7 @@ Markdown-Quellen ein. Nur Standardbibliothek.
 
 Eine weitere Themenseite braucht nur Daten: beim Thema `"seite": "<id>"`, unter `seiten.<id>` Spalten und Einträge, eine
 Markdown-Datei mit `<!-- THEMA_TABELLE <id> -->` (und `<!-- THEMA_MEHRSEITIG <id> -->`, `<!-- THEMA_WEITERE <id> -->`) und die
-Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`; für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
+Zeile in `VERTRAG_SEITEN` von `site/build.py` (nicht im Menü, der Weg dorthin ist die Tabelle „Themen“ auf `vertraege.html`); für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
 Spalten mit `"org": true` gelten für Verträge mit Organisationen (`<!-- THEMA_ORGANISATIONEN <id> -->`, je Organisation eine Tabelle). Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist. Eine Seite kann ein zweites Thema mitführen (`"auf_seite": "<id>"` beim Thema,
 die Verträge stehen dann in `zuordnung`).
 
