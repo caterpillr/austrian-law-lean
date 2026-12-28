@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.StmkJagdG.Wildschaden
 
 /-!
 # Steiermärkisches Jagdgesetz 1986: Besichtigung, Bezahlung, Kosten und ausgebrochenes Schalenwild (§§ 66, 67, 68, 71, 73)
@@ -76,6 +77,7 @@ namespace AustrianLawLean.StmkJagdG.Schadensverfahren
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.StmkJagdG.Wildschaden (bis vergleich)
 
 /-- § 66 in der Fassung LGBl Nr 61/2026. -/
 def beginn66 : Datum := ⟨2026, 7, 7⟩
@@ -83,11 +85,6 @@ def beginn66 : Datum := ⟨2026, 7, 7⟩
 def beginn71 : Datum := ⟨2025, 5, 14⟩
 /-- § 73 in der Fassung LGBl Nr 21/2024. -/
 def beginn73 : Datum := ⟨2024, 2, 6⟩
-
-/-- Liegt `tag` noch in einer zivilrechtlichen Frist mit dem rechnerischen Ende `ende`? (Art 5 EuFrÜb, **Lesart**.) -/
-def bis (ende tag : Datum) : Wertung :=
-  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
-  else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
 
 /-! ## Ausgebrochenes Schalenwild (§ 66) -/
 
@@ -147,7 +144,9 @@ inductive Zeitpunkt where
   | spaetereFeststellung
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p68/abs2 @key 20000850/p68/abs3 § 68 Abs 2 und 3: Lässt sich das Ausmaß in der Landwirtschaft erst zur Ernte
+/-- @key 20000850/p68/abs2 @key 20000850/p68/abs3
+    @nicht-modelliert 20000850/p68/abs1: Bewertung zum ortsüblichen Marktpreis, keine Rechnung.
+    § 68 Abs 2 und 3: Lässt sich das Ausmaß in der Landwirtschaft erst zur Ernte
     ermitteln, ist der tatsächliche Ernteverlust zu ersetzen; bei Dauerkulturen, deren Ausmaß sich erst später feststellen lässt,
     das dann ermittelte. Treffen beide Sätze zu, gibt Abs 3 den späteren Zeitpunkt (**Lesart**: Sonderregel für Dauerkulturen).
     `none` vor dem 6. Februar 2015. -/
@@ -160,7 +159,11 @@ def massgebend (am : Datum) (erstZurErnte dauerkulturSpaeter : Bool) : Option Ze
 
 /-! ## Besichtigung (§ 71 Abs 2) -/
 
-/-- @key 20000850/p71/abs2/satz2 @key 20000850/p71/abs2/satz3 Hat der Schiedsrichter rechtzeitig besichtigt? Binnen 2 Wochen ab
+/-- @key 20000850/p71/abs2/satz2 @key 20000850/p71/abs2/satz3
+    @nicht-modelliert 20000850/p71/abs1: in `StmkJagdG.Wildschaden` (`gewahrt`).
+    @nicht-modelliert 20000850/p71/abs3: Einladung und Verständigung durch den Schiedsrichter, ohne genannte Rechtsfolge.
+    @nicht-modelliert 20000850/p71/abs5: in `StmkJagdG.Wildschaden` (`rechtsweg`).
+    Hat der Schiedsrichter rechtzeitig besichtigt? Binnen 2 Wochen ab
     Zugehen der Verständigung; war das Einhalten nicht zumutbar (`hindernisWeg` ist der Tag, an dem der Hinderungsgrund wegfiel), läuft
     die Frist von 2 Wochen ab diesem Tag. `none` vor dem 14. Mai 2025 oder bei einem Wegfall vor dem Zugang. -/
 def besichtigungRechtzeitig (zugang : Datum) (hindernisWeg : Option Datum) (besichtigt : Datum) : Option Wertung :=
@@ -203,7 +206,7 @@ def zahlungRechtzeitig (verstaendigt jaegerAnerkannt geschaedigteAnerkannt bezah
   if Datum.lt verstaendigt beginn71 || Datum.lt jaegerAnerkannt verstaendigt ||
       Datum.lt geschaedigteAnerkannt verstaendigt then none
   else some <|
-    let anerkannt := (bis (verstaendigt.plusTage 14) jaegerAnerkannt).und (bis (verstaendigt.plusTage 14) geschaedigteAnerkannt)
+    let anerkannt := vergleich verstaendigt (some jaegerAnerkannt) (some geschaedigteAnerkannt)
     let spaeter := if Datum.lt jaegerAnerkannt geschaedigteAnerkannt then geschaedigteAnerkannt else jaegerAnerkannt
     match anerkannt with
     | .nein => .satzGreiftNicht
@@ -255,7 +258,8 @@ def einstweiligeVerfuegungZulaessig (am : Datum) (notwendig : Wertung) : Option 
 theorem zahlung_nur_mit_anerkennung (v j g b : Datum) (h : (Datum.lt v beginn71 || Datum.lt j v || Datum.lt g v) = false)
     (hn : bis (v.plusTage 14) j = .nein ∨ bis (v.plusTage 14) g = .nein) :
     zahlungRechtzeitig v j g b = some .satzGreiftNicht := by
-  have ha : (bis (v.plusTage 14) j).und (bis (v.plusTage 14) g) = .nein := by
+  have ha : vergleich v (some j) (some g) = .nein := by
+    show (bis (v.plusTage 14) j).und (bis (v.plusTage 14) g) = .nein
     rcases hn with hn | hn
     · rw [hn]; cases bis (v.plusTage 14) g <;> rfl
     · rw [hn]; cases bis (v.plusTage 14) j <;> rfl

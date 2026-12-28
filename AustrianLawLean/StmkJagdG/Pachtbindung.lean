@@ -89,7 +89,13 @@ inductive Jagdart where
   | gemeindejagd
   deriving DecidableEq, Repr
 
-/-- @key 20000850/p15/abs6/satz1 Abs 6 Satz 1: Gemeinden können zur Pachtung von Eigenjagden zugelassen werden, Agrargemeinschaften
+/-- @key 20000850/p15/abs6/satz1
+    @nicht-modelliert 20000850/p15/abs1: in `StmkJagdG.Pacht` (`personZulassbar`).
+    @nicht-modelliert 20000850/p15/abs2: in `StmkJagdG.Pacht` (`personZulassbar`, `gesellschaftZulassbar`).
+    @nicht-modelliert 20000850/p15/abs3: Ausschluss durch die Behörde.
+    @nicht-modelliert 20000850/p15/abs4: Ausschluss durch die Behörde.
+    @nicht-modelliert 20000850/p15/abs5: Ausschluss bekannter Pachtwerber von der Versteigerung.
+    Abs 6 Satz 1: Gemeinden können zur Pachtung von Eigenjagden zugelassen werden, Agrargemeinschaften
     und andere juristische Personen zur Pachtung von Eigen- und Gemeindejagden; beide brauchen für die ganze Pachtdauer einen
     Jagdverwalter. `some true` heißt nur „kann zugelassen werden“; eine Gemeinde bei einer Gemeindejagd nennt der Satz nicht
     (`some false`, **Umkehrschluss** innerhalb der Aufzählung). `none` vor dem 6. Februar 2015. -/
