@@ -104,6 +104,7 @@ from markdown.extensions.toc import slugify as toc_slugify  # Anker wie im Inhal
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
+import codezeilen  # noqa: E402  (Codezeilen je Sprache)
 import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
                              link_zahlen, ziele, zuordnung)  # noqa: E402
@@ -2642,6 +2643,19 @@ def _zahl(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
+def codezeilen_tabelle() -> list[str]:
+    """Codezeilen je Sprache ohne Leerzeilen und Kommentare (`tools/codezeilen.py`). Bei Lean zählen auch die Kommentarzeilen, weil
+    dort steht, welche Bestimmung der Code wiedergibt."""
+    z = codezeilen.zaehle()
+    return [
+        f"| Zeilen Lean-Code | {_zahl(z['Lean'].code)} |",
+        f"| Kommentarzeilen im Lean-Code (Wortlaut, Fundstellen, Erklärungen, Zweifel) | {_zahl(z['Lean'].kommentar)} |",
+        f"| Zeilen Python-Code (Prüfungen, Werkzeuge, Bau der Webseite) | {_zahl(z['Python'].code)} |",
+        f"| Zeilen TypeScript, JavaScript und Astro (Webseite, Rechner) | {_zahl(z['TypeScript, JavaScript und Astro'].code)} |",
+        f"| Zeilen CSS und Shell | {_zahl(z['CSS'].code + z['Shell'].code)} |",
+    ]
+
+
 def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
     """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
@@ -2666,6 +2680,7 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
         f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
         f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
         f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
+        *codezeilen_tabelle(),
     ]
     return "\n".join(zeilen)
 
