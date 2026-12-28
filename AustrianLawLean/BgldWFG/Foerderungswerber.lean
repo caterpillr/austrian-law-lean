@@ -1,0 +1,329 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Burgenländisches Wohnbauförderungsgesetz 2018: wer gefördert werden kann und Fördervoraussetzungen (§§ 3 Z 10, 13, 14, 18)
+
+Fassung: RIS, Landesrecht Burgenland, Burgenländisches Wohnbauförderungsgesetz 2018 (Gesetzesnummer `20001187`), abgefragt am
+28. Dezember 2026. §§ 3, 13, 14 und 18 in der Stammfassung (`LBG40020305`, `LBG40020315`, `LBG40020316`, `LBG40020320`), in
+Kraft rückwirkend mit 1. September 2018 (§ 23 Abs 1).
+
+* **§ 13 Abs 1** (`LBG40020315`): „Förderungen dürfen nur gewährt werden: 1. Natürlichen Personen, die die österreichische
+  Staatsbürgerschaft besitzen oder solchen Personen gleichgestellt sind, nach dem Recht der Europäischen Union, aufgrund eines
+  Staatsvertrages, des Abkommens zur Schaffung des Europäischen Wirtschaftsraumes“ oder des Abkommens mit der Schweiz (lit a bis
+  e); „2. Österreichischen Staatsbürgerinnen oder Staatsbürgern, die sich zu Interessensgemeinschaften zusammengeschlossen
+  haben“ (Sanierung im Gesamtschuldverhältnis); „3. Gemeinden und nach dem Wohnungsgemeinnützigkeitsgesetz (WGG) anerkannte
+  gemeinnützige Bauvereinigung“; „4. Sonstigen Bauträgerinnen oder Bauträgern im Sinne des Bauträgervertragsgesetzes, mit dem
+  Sitz im Inland oder in einem anderen EU-Mitgliedsstaat“; 5. andere juristische Personen und Personengesellschaften mit Sitz
+  im Inland oder einem EU-Mitgliedstaat; „6. Anderen juristischen Personen, die gemeinnützigen (sozialen, karitativen) Zwecken
+  dienen, für die Errichtung und Sanierung von Wohnheimen.“
+* **§ 13 Abs 2:** „Österreichischen Staatsbürgerinnen und Staatsbürgern gemäß Abs. 1 Z 1 sind gleichgestellt“: Asylberechtigte
+  und subsidiär Schutzberechtigte sowie zurückgekehrte Vertriebene.
+* **§ 14 Abs 1** (`LBG40020316`): nur, wenn die Wohnung „zur Deckung des ständigen, dringenden Wohnbedarfes benötigt“ wird.
+  **Abs 2:** das höchstzulässige Haushaltseinkommen der Richtlinien „darf nicht überschritten werden“. **Abs 3:** „muss
+  unmittelbar vor Einbringung des Ansuchens um Gewährung einer Förderung mindestens zwei Jahre ununterbrochen und rechtmäßig
+  den Hauptwohnsitz in Österreich begründet haben und Einkünfte beziehen, die der Einkommensteuer in Österreich unterliegen
+  oder auf Grund der Ausübung einer Erwerbstätigkeit Beiträge an die gesetzliche Sozialversicherung in Österreich entrichtet
+  haben und nunmehr Leistungen aus dieser erhalten. Einkünfte auf Grundlage anderer landes- oder bundesgesetzlicher Regelungen
+  gelten diesen Einkünften als gleichgestellt.“ **Abs 4:** „Dieser Regelung gleichgestellt gilt auch, wenn die
+  Förderungswerberin oder der Förderungswerber rechtmäßig seit zumindest fünf Jahren Einkünfte bezogen hat, die der
+  Einkommensteuer in Österreich unterliegen.“ **Abs 5:** „Bei der Errichtung und beim Ankauf von Eigenheimen muss zumindest die
+  Hälfte der Liegenschaft im Eigentum der Förderungswerberin oder des Förderungswerbers stehen. Bei Ehegattinnen und
+  Ehegatten, Lebensgefährtinnen und Lebensgefährten und eingetragene Partnerinnen und eingetragene Partner genügt gemeinsames
+  Hälfteeigentum.“ **Abs 7:** Ansuchen um Sanierungsförderung können Eigentümer, Bauberechtigte, bestellte Verwalter „sowie
+  nach Maßgabe der entsprechenden Richtlinien (§ 16) Mieterinnen und Mieter oder Pächterinnen und Pächter“ stellen.
+* **§ 18 Abs 1** (`LBG40020320`): Wohnbeihilfe an Mieter, die den Wohnraum zur Deckung des ständigen, dringenden Wohnbedarfs
+  benötigen und durch den Wohnungsaufwand „unzumutbar belastet“ sind, „sofern die Antragstellerin oder der Antragsteller die
+  österreichische Staatsbürgerschaft besitzt oder diesen im Sinne des § 13 gleichgestellt ist“.
+
+## Geltungsbeginn
+
+Rückwirkend ab 1. September 2018 (§ 23 Abs 1). Ansuchen, die an diesem Tag anhängig waren, sind nach bisherigem Recht zu
+bearbeiten (§ 24 Abs 5).
+
+## Lesarten
+
+* Die Funktionen nennen verletzte notwendige Voraussetzungen; eine leere Liste ist kein Anspruch.
+* § 13 Abs 1 Z 1 lit a bis e sind abschließend.
+* § 13 Abs 1 Z 2 nennt nur österreichische Staatsbürger; Abs 2 stellt gleich nur „gemäß Abs. 1 Z 1“. Ob Unionsrecht auch
+  andere in Z 2 einbezieht, ist offen.
+* § 14 Abs 3 und 4 sind Alternativen (Abs 4 ersetzt auch die zwei Jahre Hauptwohnsitz). Abs 3 und 4 gelten im Modell nur für
+  natürliche Personen.
+* „Mindestens zwei Jahre“: am zweiten Jahrestag des Beginns sind sie erreicht.
+
+## Rechtsprechung
+
+* Gesucht am 28. Dezember 2026 (Normsuche in Entscheidungstexten von OGH, VwGH und LVwG): keine Treffer.
+
+## Befunde
+
+* Gleichgestellte, die nicht österreichische Staatsbürger sind, können als Interessensgemeinschaft nach dem Wortlaut nicht
+  nach § 13 Abs 1 Z 2 eingeordnet werden (`beispiel_interessensgemeinschaft_offen`).
+* Wer seit fünf Jahren steuerpflichtige Einkünfte hat, braucht die zwei Jahre Hauptwohnsitz nicht
+  (`fuenf_jahre_einkuenfte_genuegen`).
+
+## Nicht modelliert
+
+* Richtlinien nach § 16 (Einkommensgrenzen, Mindesteinkommen): Eingaben.
+* § 14 Abs 6 (Nachweis des Bezugs): Nachweispflicht ohne genannte Rechtsfolge.
+* Übergang: Ansuchen, die am 1. September 2018 anhängig waren, sind nach bisherigem Recht zu bearbeiten (§ 24 Abs 5); für
+  Ansuchen vor diesem Tag antworten die Funktionen `none`. Wohnbeihilfen nach dem Gesetz 2005 (§ 24 Abs 2) sind nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen`
+
+namespace AustrianLawLean.BgldWFG.Foerderungswerber
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- In Kraft seit (§ 23 Abs 1). -/
+def seit : Datum := ⟨2018, 9, 1⟩
+
+/-- Die Werber des § 13 Abs 1. -/
+inductive Werber where
+  | natuerlichePerson
+  | interessensgemeinschaft
+  | gemeindeOderGemeinnuetzigeBauvereinigung
+  | bautraeger
+  | andereJuristischePerson
+  | gemeinnuetzigeJuristischePerson
+  deriving DecidableEq, Repr
+
+/-- Die geförderten Maßnahmen. -/
+inductive Massnahme where
+  | errichtungEigenheim
+  | sanierungOderSchaffungWohnraum
+  | gruppenwohnbau
+  | ankaufEigenheimOderWohnung
+  | sonstigeZusammenhaengende
+  | errichtungWohnungenUndReihenhaeuser
+  | errichtungWohnheimeUndDienstnehmerwohnungen
+  | sanierungReihenhaeuserWohnungenWohnheime
+  | schaffungWohnraum
+  | errichtungZurEigentumsuebertragung
+  | errichtungOderSanierungDienstnehmerwohnungen
+  | errichtungOderSanierungWohnheime
+  | sanierungWohnhaeuserUndWohnungen
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 1: Ist die Maßnahme beim Werber genannt?
+    @key 20001187/p13/abs1 -/
+def genannt : Werber → Massnahme → Bool
+  | .natuerlichePerson, m =>
+    m == .errichtungEigenheim || m == .sanierungOderSchaffungWohnraum || m == .gruppenwohnbau
+      || m == .ankaufEigenheimOderWohnung || m == .sonstigeZusammenhaengende
+  | .interessensgemeinschaft, m => m == .sanierungWohnhaeuserUndWohnungen
+  | .gemeindeOderGemeinnuetzigeBauvereinigung, m =>
+    m == .errichtungWohnungenUndReihenhaeuser || m == .errichtungWohnheimeUndDienstnehmerwohnungen
+      || m == .sanierungReihenhaeuserWohnungenWohnheime || m == .schaffungWohnraum
+  | .bautraeger, m => m == .errichtungZurEigentumsuebertragung
+  | .andereJuristischePerson, m =>
+    m == .errichtungZurEigentumsuebertragung || m == .errichtungOderSanierungDienstnehmerwohnungen
+  | .gemeinnuetzigeJuristischePerson, m => m == .errichtungOderSanierungWohnheime
+
+/-- Staatsangehörigkeit und Status einer natürlichen Person. -/
+inductive Status where
+  | oesterreich
+  /-- Nach Unionsrecht, Staatsvertrag, EWR- oder Schweiz-Abkommen gleichgestellt (§ 13 Abs 1 Z 1). -/
+  | gleichgestelltVoelkerrecht
+  | asylberechtigt
+  | subsidiaerSchutzberechtigt
+  /-- § 13 Abs 2 Z 2: nach dem 6. März 1933 aus politischen, rassischen oder religiösen Gründen ausgewandert, zurückgekehrt. -/
+  | heimkehrer
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 1 Z 1 und Abs 2: österreichischen Staatsbürgern gleich.
+    @key 20001187/p13/abs2 -/
+def gleich : Status → Bool
+  | .sonstige => false
+  | _ => true
+
+/-- Der Sitz juristischer Personen (§ 13 Abs 1 Z 4 und 5 verlangen Inland oder EU). -/
+inductive Sitz where
+  | inland
+  | euStaat
+  | anderswo
+  deriving DecidableEq, Repr
+
+/-- § 13: Darf an diesen Werber für diese Maßnahme gefördert werden? `status` ist der Status der natürlichen Person bzw. der
+    Mitglieder der Gemeinschaft, `sitz` der Sitz der juristischen Person. `offen`: Interessensgemeinschaft Gleichgestellter.
+    `none` vor dem 1. September 2018.
+    @key 20001187/p13 -/
+def werberZulaessig (w : Werber) (m : Massnahme) (status : Status) (sitz : Sitz) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag seit then none
+  else some (
+    if !genannt w m then .nein
+    else match w with
+      | .natuerlichePerson => Wertung.ofBool (gleich status)
+      | .interessensgemeinschaft =>
+        if status == .oesterreich then .ja else if gleich status then .offen else .nein
+      | .bautraeger | .andereJuristischePerson => Wertung.ofBool (sitz != .anderswo)
+      | _ => .ja)
+
+/-- Die Einkünfte und Zeiten eines Werbers (§ 14 Abs 3 und 4). -/
+structure Nachweis where
+  /-- Beginn des ununterbrochenen und rechtmäßigen Hauptwohnsitzes, der bis zum Ansuchen andauert; `none`: keiner. -/
+  hauptwohnsitzSeit : Option Datum
+  /-- § 14 Abs 3: Einkünfte mit Einkommensteuer in Österreich, gleichgestellte Einkünfte oder nach Beiträgen Leistungen. -/
+  bezug : Bool
+  /-- § 14 Abs 4: Beginn des rechtmäßigen Bezugs steuerpflichtiger Einkünfte; `none`: keiner. -/
+  steuerpflichtigSeit : Option Datum
+  deriving Repr
+
+/-- § 14 Abs 3: mindestens zwei Jahre Hauptwohnsitz und laufender Bezug. -/
+def abs3 (n : Nachweis) (stichtag : Datum) : Bool :=
+  (match n.hauptwohnsitzSeit with
+    | none => false
+    | some s => Datum.le (s.plusJahre 2) stichtag) && n.bezug
+
+/-- § 14 Abs 4: seit zumindest fünf Jahren steuerpflichtige Einkünfte. -/
+def abs4 (n : Nachweis) (stichtag : Datum) : Bool :=
+  match n.steuerpflichtigSeit with
+  | none => false
+  | some s => Datum.le (s.plusJahre 5) stichtag
+
+/-- Art des Vorhabens für die Eigentumsvoraussetzung. -/
+inductive Vorhaben where
+  | errichtungOderAnkaufEigenheim
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Verletzte Voraussetzungen des § 14. -/
+inductive Mangel where
+  | keinDringenderWohnbedarf
+  | einkommenUeberschritten
+  | wederAbs3NochAbs4
+  | wenigerAlsHaelfte
+  deriving DecidableEq, Repr
+
+/-- Die Angaben zu § 14 Abs 1, 2 und 5. -/
+structure Ansuchen where
+  dringenderWohnbedarf : Bool
+  /-- Haushaltseinkommen und Grenze der Richtlinien in Cent; `none`: Grenze nicht angegeben. -/
+  einkommenCent : Nat
+  grenzeCent : Option Nat
+  vorhaben : Vorhaben
+  /-- Eigentumsanteil der Person in Promille. -/
+  anteilPromille : Nat
+  /-- Anteil des Ehegatten, eingetragenen Partners oder Lebensgefährten in Promille (sonst 0). -/
+  partnerAnteilPromille : Nat
+  deriving Repr
+
+/-- § 14 Abs 5: Hälfte, bei Paaren gemeinsam. -/
+def haelfte (a : Ansuchen) : Bool := decide (500 ≤ a.anteilPromille + a.partnerAnteilPromille)
+
+/-- § 14 Abs 1 bis 5. `offen` bei fehlender Einkommensgrenze bleibt in der zweiten Komponente stehen. `none` vor dem 1. September 2018.
+    @key 20001187/p14/abs1
+    @key 20001187/p14/abs2
+    @key 20001187/p14/abs3
+    @key 20001187/p14/abs4
+    @key 20001187/p14/abs5 -/
+def maengel (a : Ansuchen) (n : Nachweis) (stichtag : Datum) : Option (List Mangel × Bool) :=
+  if Datum.lt stichtag seit then none
+  else some (
+    (if a.dringenderWohnbedarf then [] else [.keinDringenderWohnbedarf])
+      ++ (match a.grenzeCent with
+          | some g => if decide (g < a.einkommenCent) then [.einkommenUeberschritten] else []
+          | none => [])
+      ++ (if abs3 n stichtag || abs4 n stichtag then [] else [.wederAbs3NochAbs4])
+      ++ (if a.vorhaben == .errichtungOderAnkaufEigenheim && !haelfte a then [.wenigerAlsHaelfte] else []),
+    a.grenzeCent.isNone)
+
+/-- Wer um Sanierungsförderung ansuchen kann (§ 14 Abs 7). -/
+inductive Sanierer where
+  | eigentuemer
+  | bauberechtigter
+  | verwalter
+  | mieterOderPaechter
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 7: Mieter und Pächter nur nach Maßgabe der Richtlinien (Wertung `richtlinie`).
+    @key 20001187/p14/abs7 -/
+def sanierungsAnsuchen (s : Sanierer) (richtlinie : Wertung) : Wertung :=
+  match s with
+  | .eigentuemer | .bauberechtigter | .verwalter => .ja
+  | .mieterOderPaechter => richtlinie
+  | .andere => .nein
+
+/-- § 3 Z 10: förderungswürdige Person. `zulaessigNach13` und `kriterienErfuellt` nach § 13 Abs 1 bzw. den Förderrichtlinien.
+    @key 20001187/p3/z10 -/
+def foerderungswuerdig (zulaessigNach13 verpflichtetZumHauptwohnsitz weiteresGefoerdertesObjekt kriterienErfuellt : Bool) :
+    Bool :=
+  zulaessigNach13 && verpflichtetZumHauptwohnsitz && !weiteresGefoerdertesObjekt && kriterienErfuellt
+
+/-- Die Wohnbeihilfe (§ 18 Abs 1): „kann“ zuerkannt werden. `nein`: eine Voraussetzung fehlt; `offen`: alle liegen vor,
+    die Gewährung bleibt Ermessen nach den Richtlinien.
+    @key 20001187/p18/abs1 -/
+def wohnbeihilfe (mieter : Bool) (dringenderWohnbedarf : Bool) (unzumutbarBelastet : Wertung) (status : Status)
+    (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag seit then none
+  else some (
+    if !(mieter && dringenderWohnbedarf && gleich status) || unzumutbarBelastet == .nein then .nein else .offen)
+
+/-! ## Sätze -/
+
+/-- § 14 Abs 4: fünf Jahre steuerpflichtige Einkünfte genügen ohne Rücksicht auf den Hauptwohnsitz. -/
+theorem fuenf_jahre_einkuenfte_genuegen (a : Ansuchen) (n : Nachweis) (stichtag : Datum) (h : abs4 n stichtag = true)
+    (r : List Mangel × Bool) (hr : maengel a n stichtag = some r) : Mangel.wederAbs3NochAbs4 ∉ r.1 := by
+  unfold maengel at hr
+  split at hr
+  · cases hr
+  · simp only [Option.some.injEq] at hr
+    subst hr
+    obtain ⟨w, e, g, v, p, q⟩ := a
+    cases w <;> cases v <;> cases g <;> simp [h] <;> (repeat' split) <;> simp
+
+/-! ## Beispiele -/
+
+def muster : Ansuchen := ⟨true, 3000000, some 3000000, .errichtungOderAnkaufEigenheim, 250, 250⟩
+
+def musterNachweis : Nachweis := ⟨some ⟨2025, 1, 11⟩, true, none⟩
+
+example : maengel muster musterNachweis ⟨2027, 1, 11⟩ = some ([], false) := by decide
+example : maengel muster musterNachweis ⟨2027, 1, 10⟩ = some ([.wederAbs3NochAbs4], false) := by decide
+example : maengel muster ⟨none, false, some ⟨2022, 1, 11⟩⟩ ⟨2027, 1, 11⟩ = some ([], false) := by decide
+example : maengel muster ⟨none, false, some ⟨2022, 1, 12⟩⟩ ⟨2027, 1, 11⟩ = some ([.wederAbs3NochAbs4], false) := by decide
+example : maengel { muster with einkommenCent := 3000001 } musterNachweis ⟨2027, 1, 11⟩
+    = some ([.einkommenUeberschritten], false) := by decide
+example : maengel { muster with grenzeCent := none } musterNachweis ⟨2027, 1, 11⟩ = some ([], true) := by decide
+example : maengel { muster with partnerAnteilPromille := 249 } musterNachweis ⟨2027, 1, 11⟩
+    = some ([.wenigerAlsHaelfte], false) := by decide
+example : maengel { muster with partnerAnteilPromille := 0, vorhaben := .sonstiges } musterNachweis ⟨2027, 1, 11⟩
+    = some ([], false) := by decide
+example : maengel { muster with dringenderWohnbedarf := false } ⟨some ⟨2025, 1, 11⟩, false, none⟩ ⟨2027, 1, 11⟩
+    = some ([.keinDringenderWohnbedarf, .wederAbs3NochAbs4], false) := by decide
+example : maengel muster musterNachweis ⟨2018, 8, 31⟩ = none := by decide
+
+example : werberZulaessig .natuerlichePerson .errichtungEigenheim .asylberechtigt .anderswo ⟨2027, 1, 11⟩ = some .ja := by
+  decide
+example : werberZulaessig .natuerlichePerson .errichtungEigenheim .sonstige .inland ⟨2027, 1, 11⟩ = some .nein := by decide
+example : werberZulaessig .natuerlichePerson .schaffungWohnraum .oesterreich .inland ⟨2027, 1, 11⟩ = some .nein := by decide
+example : werberZulaessig .bautraeger .errichtungZurEigentumsuebertragung .sonstige .euStaat ⟨2027, 1, 11⟩ = some .ja := by
+  decide
+example : werberZulaessig .bautraeger .errichtungZurEigentumsuebertragung .oesterreich .anderswo ⟨2027, 1, 11⟩
+    = some .nein := by decide
+example : werberZulaessig .gemeinnuetzigeJuristischePerson .errichtungOderSanierungWohnheime .sonstige .anderswo
+    ⟨2027, 1, 11⟩ = some .ja := by decide
+example : werberZulaessig .interessensgemeinschaft .sanierungWohnhaeuserUndWohnungen .oesterreich .inland ⟨2027, 1, 11⟩
+    = some .ja := by decide
+
+/-- § 13 Abs 1 Z 2 nennt nur Österreicher: Für Gleichgestellte bleibt es offen. -/
+theorem beispiel_interessensgemeinschaft_offen :
+    werberZulaessig .interessensgemeinschaft .sanierungWohnhaeuserUndWohnungen .asylberechtigt .inland ⟨2027, 1, 11⟩
+      = some .offen := by decide
+
+example : sanierungsAnsuchen .mieterOderPaechter .offen = .offen ∧ sanierungsAnsuchen .verwalter .nein = .ja
+    ∧ sanierungsAnsuchen .andere .ja = .nein := by decide
+example : foerderungswuerdig true true false true = true ∧ foerderungswuerdig true true true true = false
+    ∧ foerderungswuerdig true false false true = false := by decide
+example : wohnbeihilfe true true .offen .oesterreich ⟨2027, 1, 11⟩ = some .offen
+    ∧ wohnbeihilfe true true .nein .oesterreich ⟨2027, 1, 11⟩ = some .nein
+    ∧ wohnbeihilfe false true .ja .oesterreich ⟨2027, 1, 11⟩ = some .nein
+    ∧ wohnbeihilfe true true .ja .sonstige ⟨2027, 1, 11⟩ = some .nein := by decide
+
+end AustrianLawLean.BgldWFG.Foerderungswerber
