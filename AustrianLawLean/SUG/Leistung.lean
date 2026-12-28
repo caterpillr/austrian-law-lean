@@ -98,7 +98,11 @@ inductive Einkommen where
     berücksichtigt. Vorübergehende Erwerbstätigkeit: 90 vH des Nettoeinkommens über der Geringfügigkeitsgrenze
     (§ 21a Abs 3 AlVG).
     @key 10008279/p5/abs3
-    @key 10008279/p13 -/
+    @key 10008279/p13
+    @nicht-modelliert 10008279/p5/abs1: Höhe nach fiktiver Pension, Versicherungsverlauf keine Eingabe
+    @nicht-modelliert 10008279/p5/abs2: Ausgleichszulage nach §§ 292 bis 296 ASVG
+    @nicht-modelliert 10008279/p5/abs5: Anpassungsfaktor nach § 108h ASVG
+    @nicht-modelliert 10008279/p5/abs6: Familienbeihilfe, wirkt auf das FLAG -/
 def anrechnung (cent : Nat) (art : Einkommen) (beiFestsetzung : Bool) : Nat :=
   if beiFestsetzung then 0 else match art with
     | .sonstiges => cent * 10
