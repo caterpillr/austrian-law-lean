@@ -90,8 +90,7 @@ am 28. Dezember 2026. `abs3Rahmen` rechnet erst ab dem 29. April 2017.
   (`abs3Rahmen`).
 
 * § 35 Abs 1 Z 1 bis 16 und Abs 2 Z 1 bis 16 (einzelne Pflichten): nur der Strafrahmen ist erfasst.
-* § 28 Abs 1 Z 1 und 2 (Wegfall von Voraussetzungen, Mängelbeseitigung) und § 28 Abs 2 (Untersagung der Tätigkeit einer
-  verantwortlichen Person ab drei Strafen): nicht modelliert.
+* § 28 Abs 1 Z 1 und 2 und Abs 2: in `GSG/Aufsicht.lean`.
 * Tilgung (§ 55 Abs 1 und 2 VStG, BGBl. I Nr. 57/2018, gelesen am 24. Dezember 2026): Sofern gesetzlich nicht anderes bestimmt
   ist, zieht ein Straferkenntnis keine Straffolgen nach sich und gilt mit Ablauf von fünf Jahren nach Eintritt der Rechtskraft als
   getilgt; getilgte Strafen werden bei der Strafbemessung nicht berücksichtigt. In den gelesenen Fassungen der beiden

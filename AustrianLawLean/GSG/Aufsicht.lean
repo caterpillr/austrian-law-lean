@@ -40,8 +40,8 @@ fanden sich nur:
   auf einen freien Tag, hängt der Wegfall davon ab, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt.
 * Die Sperre wegen offenkundig fehlender Meldung oder Bewilligung (Abs 3) endet schon mit der Meldung oder Bewilligung selbst
   (`sperre_abs3_endet`).
-* Der Entzug verlangt nur eine weggefallene oder von Anfang an fehlende Voraussetzung oder zwei nicht befolgte Aufträge; neben
-  diesen Gründen stehen die Strafen nach Z 3 und 4 (`zweimal_nicht_befolgt`).
+* Für den Entzug genügt schon eine weggefallene oder von Anfang an fehlende Voraussetzung oder das zweimalige Nichtbefolgen von
+  Aufträgen; daneben stehen die Strafen nach Z 3 und 4 (`zweimal_nicht_befolgt`).
 
 ## Geltungsbeginn
 
@@ -132,22 +132,24 @@ def probenTeilen (teilbar beurteilungNichtVereitelt : Bool) : Option (Nat × Nat
 
 /-! ## § 27: Mängel und Sperre -/
 
-/-- § 27 Abs 1: ob der Betrieb vorläufig zu untersagen ist: nur, wenn ein Auftrag ergangen ist und die gesetzte Frist abgelaufen
-ist, ohne dass der Missstand beseitigt wurde. `fristEnde` setzt die Behörde. -/
-def vorlaeufigeUntersagung (auftrag : Bool) (fristEnde stichtag : Datum) (beseitigt : Bool) : Bool :=
-  auftrag && !beseitigt && Datum.lt fristEnde stichtag
+/-- § 27 Abs 1: ob der Betrieb vorläufig zu untersagen ist: nur, wenn ein Auftrag ergangen ist, der Missstand nicht beseitigt wurde
+und die von der Behörde gesetzte Frist abgelaufen ist. Endet sie an einem freien Tag, ist bis zum nächsten Werktag `offen`. -/
+def vorlaeufigeUntersagung (auftrag : Bool) (fristEnde stichtag : Datum) (beseitigt : Bool) : Wertung :=
+  if auftrag && !beseitigt then (rechtzeitigMitOderOhneVerschiebung fristEnde stichtag).nicht else .nein
 
 /-- § 27 Abs 2: ob eine Sperre ohne vorheriges Verfahren ohne schriftlichen Bescheid am `stichtag` noch wirkt. `bescheid` ist der Tag,
 an dem er erlassen wurde. Nach Ablauf der zwei Wochen ohne Bescheid treten die Maßnahmen außer Kraft; hängt das Ende am freien Tag,
 ist das Ergebnis dazwischen `offen`. Ein rechtzeitig erlassener Bescheid trägt die Sperre (bis zum Widerruf, Abs 5); wegen eines
-verspäteten lebt die schon außer Kraft getretene Maßnahme nicht wieder auf (Lesart). -/
-def sperreWirkt (sperre : Datum) (bescheid : Option Datum) (stichtag : Datum) : Option Wertung :=
+verspäteten lebt die schon außer Kraft getretene Maßnahme nicht wieder auf (Lesart). `widerrufen` ist der Tag eines Widerrufs
+nach Abs 5; ab ihm wirkt die Sperre nicht mehr. -/
+def sperreWirkt (sperre : Datum) (bescheid widerrufen : Option Datum) (stichtag : Datum) : Option Wertung :=
   if Datum.lt sperre inkrafttreten || Datum.lt stichtag sperre then none
   else
     let rechtzeitigBis (t : Datum) := rechtzeitigMitOderOhneVerschiebung (sperre.plusTage 14) t
-    some (match bescheid with
-      | some b => if Datum.le b stichtag then (rechtzeitigBis b).oder (rechtzeitigBis stichtag) else rechtzeitigBis stichtag
-      | none => rechtzeitigBis stichtag)
+    some (if (widerrufen.map (Datum.le · stichtag)).getD false then .nein
+      else match bescheid with
+        | some b => if Datum.le b stichtag then (rechtzeitigBis b).oder (rechtzeitigBis stichtag) else rechtzeitigBis stichtag
+        | none => rechtzeitigBis stichtag)
 
 /-- § 27 Abs 3 und 5: ob eine Sperre wegen offenkundig fehlender Meldung oder Bewilligung noch wirkt: Sie tritt mit der Meldung nach
 § 19 oder dem Bewilligungsbescheid nach § 22 außer Kraft. `nachgeholt` ist dieser Tag. -/
@@ -179,18 +181,18 @@ structure Entzugslage where
   deriving Repr
 
 /-- § 28 Abs 1 Z 1 bis 4: ob Zertifikat oder Bewilligung zu entziehen sind. Ein Grund genügt. Die Strafgründe stehen in
-`GSG.Strafen`. `none` vor dem 20. März 2008. -/
+`GSG.Strafen`. `none` vor dem 20. März 2008 oder wenn eine Strafe davor datiert ist (nach diesem Gesetz unmöglich). -/
 def entziehungPflicht (stichtag : Datum) (l : Entzugslage) : Option Wertung :=
-  if Datum.lt stichtag inkrafttreten then none
+  if Datum.lt stichtag inkrafttreten || (l.abs1Strafen ++ l.abs2Strafen).any (fun s => Datum.lt s.datum inkrafttreten) then none
   else some (
     (((l.voraussetzungWeggefallen.oder l.voraussetzungFehlteAnfangs).oder (.ofBool (2 ≤ l.nichtBefolgteAuftraege))).oder
       (entziehungZ3 stichtag l.abs1Strafen)).oder (entziehungZ4 stichtag l.abs2Strafen))
 
 /-- § 28 Abs 2: ob die Behörde der verantwortlichen Person die Tätigkeit untersagen kann („kann“, mindestens drei Strafen). Ohne
 Zeitgrenze im Wortlaut; reicht es nur mit Strafen, die älter als fünf Jahre und daher vielleicht getilgt sind (§ 55 VStG), bleibt das
-Ergebnis `offen`. `nein` heißt: Abs 2 gibt die Befugnis nicht. -/
+Ergebnis `offen`. `nein` heißt: Abs 2 gibt die Befugnis nicht. `none` wie bei `entziehungPflicht`. -/
 def verantwortlicheUntersagbar (stichtag : Datum) (strafen : List Strafe) : Option Wertung :=
-  if Datum.lt stichtag inkrafttreten then none
+  if Datum.lt stichtag inkrafttreten || strafen.any (fun s => Datum.lt s.datum inkrafttreten) then none
   else some (
     if 3 ≤ (strafen.filter (imFenster stichtag)).length then .ja
     else if 3 ≤ (strafen.filter fun s => Datum.le s.datum stichtag).length then .offen
@@ -198,12 +200,19 @@ def verantwortlicheUntersagbar (stichtag : Datum) (strafen : List Strafe) : Opti
 
 /-! ## § 37: Altbetriebe -/
 
-/-- § 37 Abs 2: ob eine am 20. März 2008 bestehende Gewebebank bis zur Entscheidung weiterbetrieben werden darf: nur mit rechtzeitigem
-Antrag nach Abs 1 und solange die Beschaffenheit der Produkte und der Gesundheitsschutz gewährleistet sind (Wertung). -/
-def altbankWeiterbetrieb (antragAm : Option Datum) (entschieden : Bool) (schutzGewaehrleistet : Wertung) : Wertung :=
-  match antragAm with
-  | some a => if !entschieden && Datum.le a altbetriebFristEnde then schutzGewaehrleistet else .nein
-  | none => .nein
+/-- § 37 Abs 2: ob eine am 20. März 2008 bestehende Gewebebank am `stichtag` bis zur Entscheidung weiterbetrieben werden darf: mit
+rechtzeitigem Antrag nach Abs 1, solange die Beschaffenheit der Produkte und der Gesundheitsschutz gewährleistet sind (Wertung).
+Vor dem Antrag, solange die Sechsmonatsfrist läuft, sagt Abs 2 nichts (`offen`). `none` vor dem 20. März 2008. -/
+def altbankWeiterbetrieb (antragAm : Option Datum) (entschieden : Bool) (schutzGewaehrleistet : Wertung) (stichtag : Datum) :
+    Option Wertung :=
+  if Datum.lt stichtag inkrafttreten then none
+  else some (
+    let ohneAntrag : Wertung := if Datum.le stichtag altbetriebFristEnde then .offen else .nein
+    match antragAm with
+    | none => ohneAntrag
+    | some a =>
+      if Datum.lt stichtag a then ohneAntrag
+      else if !entschieden && Datum.le a altbetriebFristEnde then schutzGewaehrleistet else .nein)
 
 /-- § 37 Abs 4: ob der Betrieb mit Bescheid zu untersagen ist: die Meldung oder der Antrag unterblieb in der Frist, oder
 Anordnungen nach Abs 3 wurden nicht befolgt. -/
@@ -241,11 +250,14 @@ theorem proben_teilen :
 /-- Ohne Bescheid endet die Sperre nach zwei Wochen (am 14. Tag noch wirksam, am 15. nicht); ein rechtzeitiger Bescheid trägt sie,
 ein verspäteter nicht. -/
 theorem sperre_ohne_bescheid :
-    sperreWirkt ⟨2026, 3, 2⟩ none ⟨2026, 3, 16⟩ = some .ja ∧
-    sperreWirkt ⟨2026, 3, 2⟩ none ⟨2026, 3, 17⟩ = some .nein ∧
-    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) ⟨2026, 6, 1⟩ = some .ja ∧
-    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 17⟩) ⟨2026, 6, 1⟩ = some .nein ∧
-    sperreWirkt ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none := by decide +kernel
+    sperreWirkt ⟨2026, 3, 2⟩ none none ⟨2026, 3, 16⟩ = some .ja ∧
+    sperreWirkt ⟨2026, 3, 2⟩ none none ⟨2026, 3, 17⟩ = some .nein ∧
+    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) none ⟨2026, 6, 1⟩ = some .ja ∧
+    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 17⟩) none ⟨2026, 6, 1⟩ = some .nein ∧
+    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) (some ⟨2026, 5, 1⟩) ⟨2026, 4, 30⟩ = some .ja ∧
+    sperreWirkt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) (some ⟨2026, 5, 1⟩) ⟨2026, 5, 1⟩ = some .nein ∧
+    sperreWirkt ⟨2026, 3, 7⟩ none none ⟨2026, 3, 23⟩ = some .offen ∧
+    sperreWirkt ⟨2026, 3, 2⟩ none none ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 /-- Die Sperre nach Abs 3 endet mit dem Tag der Meldung oder Bewilligung. -/
 theorem sperre_abs3_endet :
@@ -254,10 +266,11 @@ theorem sperre_abs3_endet :
     sperreAbs3Wirkt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) ⟨2026, 4, 1⟩ = some false := by decide
 
 theorem untersagung_nach_frist :
-    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ false = false ∧
-    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ false = true ∧
-    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ true = false ∧
-    vorlaeufigeUntersagung false ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ false = false := by decide
+    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ false = .nein ∧
+    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ false = .ja ∧
+    vorlaeufigeUntersagung true ⟨2026, 5, 9⟩ ⟨2026, 5, 11⟩ false = .offen ∧
+    vorlaeufigeUntersagung true ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ true = .nein ∧
+    vorlaeufigeUntersagung false ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ false = .nein := by decide +kernel
 
 theorem widerruf_nur_auf_antrag :
     widerrufPflicht true .nein = .ja ∧ widerrufPflicht true .ja = .nein ∧ widerrufPflicht true .offen = .offen ∧
@@ -271,6 +284,7 @@ theorem zweimal_nicht_befolgt :
     entziehungPflicht ⟨2026, 1, 1⟩ ⟨.nein, .ja, 0, [], []⟩ = some .ja ∧
     entziehungPflicht ⟨2026, 1, 1⟩ ⟨.offen, .nein, 0, [], []⟩ = some .offen ∧
     entziehungPflicht ⟨2026, 1, 1⟩ ⟨.nein, .nein, 0, [], [⟨⟨2025, 1, 1⟩, 100⟩, ⟨⟨2025, 6, 1⟩, 100⟩]⟩ = some .ja ∧
+    entziehungPflicht ⟨2026, 1, 1⟩ ⟨.nein, .nein, 0, [], [⟨⟨2007, 1, 1⟩, 100⟩]⟩ = none ∧
     entziehungPflicht ⟨2008, 3, 19⟩ ⟨.ja, .ja, 2, [], []⟩ = none := by decide +kernel
 
 theorem verantwortliche_drei_strafen :
@@ -278,14 +292,18 @@ theorem verantwortliche_drei_strafen :
     verantwortlicheUntersagbar ⟨2026, 1, 1⟩ [s 2024, s 2025] = some .nein ∧
     verantwortlicheUntersagbar ⟨2026, 1, 1⟩ [s 2023, s 2024, s 2025] = some .ja ∧
     verantwortlicheUntersagbar ⟨2026, 1, 1⟩ [s 2015, s 2024, s 2025] = some .offen ∧
+    verantwortlicheUntersagbar ⟨2026, 1, 1⟩ [s 2006, s 2024, s 2025] = none ∧
     verantwortlicheUntersagbar ⟨2008, 3, 19⟩ [] = none := by decide +kernel
 
 theorem altbank_weiter :
-    altbankWeiterbetrieb (some ⟨2008, 9, 22⟩) false .ja = .ja ∧
-    altbankWeiterbetrieb (some ⟨2008, 9, 23⟩) false .ja = .nein ∧
-    altbankWeiterbetrieb (some ⟨2008, 9, 1⟩) true .ja = .nein ∧
-    altbankWeiterbetrieb (some ⟨2008, 9, 1⟩) false .offen = .offen ∧
-    altbankWeiterbetrieb none false .ja = .nein ∧
+    altbankWeiterbetrieb (some ⟨2008, 9, 22⟩) false .ja ⟨2009, 1, 1⟩ = some .ja ∧
+    altbankWeiterbetrieb (some ⟨2008, 9, 23⟩) false .ja ⟨2009, 1, 1⟩ = some .nein ∧
+    altbankWeiterbetrieb (some ⟨2008, 9, 1⟩) true .ja ⟨2009, 1, 1⟩ = some .nein ∧
+    altbankWeiterbetrieb (some ⟨2008, 9, 1⟩) false .offen ⟨2009, 1, 1⟩ = some .offen ∧
+    altbankWeiterbetrieb (some ⟨2008, 9, 1⟩) false .ja ⟨2008, 8, 1⟩ = some .offen ∧
+    altbankWeiterbetrieb none false .ja ⟨2008, 9, 22⟩ = some .offen ∧
+    altbankWeiterbetrieb none false .ja ⟨2008, 9, 23⟩ = some .nein ∧
+    altbankWeiterbetrieb none false .ja ⟨2008, 3, 19⟩ = none ∧
     altbetriebUntersagung none true ⟨2008, 9, 22⟩ = false ∧
     altbetriebUntersagung none true ⟨2008, 9, 23⟩ = true ∧
     altbetriebUntersagung (some ⟨2008, 9, 22⟩) true ⟨2030, 1, 1⟩ = false ∧

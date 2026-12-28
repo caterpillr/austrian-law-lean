@@ -27,7 +27,7 @@ Suchweg: siehe `GSG/Aufsicht.lean`.
 
 ## Befunde
 
-* Bei Direktverwendung geht die Meldung an zwei Stellen, sonst nur an die Gewebebank (`direktverwendung_zwei_empfaenger`).
+* Bei Direktverwendung melden Arzt oder Ärztin an die Entnahmeeinrichtung und der Anwender zusätzlich an das Bundesamt (`direktverwendung_zwei_empfaenger`).
 * Sechs Angaben sind in jeder Verwendungsdokumentation Pflicht; der Einheitliche Europäische Code nur, falls vorhanden
   (`code_nur_falls_vorhanden`).
 
@@ -44,6 +44,9 @@ Das GSG gilt seit 20. März 2008. § 32 Abs 1 (Dokumentation) wurde mit BGBl. I 
 
 * § 19 Abs 2 und 4 (Änderungsmeldung und Unterlagen), § 32 Abs 1a (Zugriffsrechte und Datensicherheit), § 33 Abs 1 und § 34
   (Vigilanzregister, Datenübermittlung).
+* §§ 17 und 17a (Meldungen und Unterrichtung der Gewebebanken und Entnahmeeinrichtungen, ohne Frist in Tagen), § 36a
+  (EU-Kompendium, mit zehn Arbeitstagen) und § 40 (Berichte der Behörde, alle drei Jahre): Pflichten von Einrichtungen und Behörde,
+  nicht gerechnet.
 * Ob eine Reaktion schwerwiegend ist und mit der Qualität der Zellen zusammenhängen könnte: Wertungen.
 * Die Meldung ist ‚unverzüglich‘ zu erstatten; eine Frist in Tagen nennt der Text nicht.
 
@@ -106,16 +109,20 @@ inductive Empfaenger where
   | bundesamt
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 2: die Empfänger der Meldung eines Arztes oder Zahnarztes. `betroffen` ist die Wertung, dass eine schwerwiegende
-unerwünschte Reaktion (Z 1) oder ein Qualitäts- oder Sicherheitsmangel (Z 2) vorliegt, der in Zusammenhang stehen könnte. `none`,
-wenn die Person weder Arzt noch Zahnarzt ist (der Text verpflichtet nur sie zur Meldung an die Bank oder Einrichtung) oder die
-Wertung offen ist oder vor dem 20. März 2008. -/
-def meldung (stichtag : Datum) (arztOderZahnarzt direktverwendung : Bool) (betroffen : Wertung) : Option (List Empfaenger) :=
-  if Datum.lt stichtag inkrafttreten || !arztOderZahnarzt then none
+/-- § 32 Abs 2: die Empfänger der Meldungen, die eine Person nach diesem Absatz schuldet. Satz 1 verpflichtet Ärzte und Zahnärzte zur
+Meldung an die Gewebebank oder, bei Direktverwendung, an die Entnahmeeinrichtung; Satz 2 den ‚Anwender‘ (§ 2 Z 18: Krankenanstalten
+und freiberuflich tätige Ärzte und Zahnärzte, die für die Verwendung verantwortlich sind) bei Direktverwendung zusätzlich zur
+Meldung an das Bundesamt. `betroffen` ist die Wertung, dass eine schwerwiegende unerwünschte Reaktion (Z 1) oder ein Qualitäts-
+oder Sicherheitsmangel (Z 2) vorliegt, der in Zusammenhang stehen könnte. Die leere Liste heißt nur: Abs 2 verlangt von dieser Person
+nichts. `none` bei offener Wertung oder vor dem 20. März 2008. -/
+def meldung (stichtag : Datum) (arztOderZahnarzt anwender direktverwendung : Bool) (betroffen : Wertung) : Option (List Empfaenger) :=
+  if Datum.lt stichtag inkrafttreten then none
   else match betroffen with
     | .nein => some []
     | .offen => none
-    | .ja => some (if direktverwendung then [.entnahmeeinrichtung, .bundesamt] else [.gewebebank])
+    | .ja => some (
+        (if arztOderZahnarzt then [if direktverwendung then .entnahmeeinrichtung else .gewebebank] else []) ++
+        (if anwender && direktverwendung then [.bundesamt] else []))
 
 /-- § 33 Abs 2: ob der Jahresbericht über `berichtsjahr` bei Vorlage am `abgabe` rechtzeitig ist: bis zum 30. Juni des Folgejahres.
 Fällt der 30. Juni auf einen freien Tag, ist bis zum nächsten Werktag `offen`. -/
@@ -143,12 +150,14 @@ theorem anwender_dreissig_jahre :
     aufzubewahren ⟨2017, 4, 28⟩ ⟨2030, 1, 1⟩ = none := by decide
 
 theorem direktverwendung_zwei_empfaenger :
-    meldung ⟨2026, 1, 1⟩ true true .ja = some [.entnahmeeinrichtung, .bundesamt] ∧
-    meldung ⟨2026, 1, 1⟩ true false .ja = some [.gewebebank] ∧
-    meldung ⟨2026, 1, 1⟩ true false .nein = some [] ∧
-    meldung ⟨2026, 1, 1⟩ true false .offen = none ∧
-    meldung ⟨2026, 1, 1⟩ false true .ja = none ∧
-    meldung ⟨2008, 3, 19⟩ true true .ja = none := by decide
+    meldung ⟨2026, 1, 1⟩ true true true .ja = some [.entnahmeeinrichtung, .bundesamt] ∧
+    meldung ⟨2026, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] ∧
+    meldung ⟨2026, 1, 1⟩ false true true .ja = some [.bundesamt] ∧
+    meldung ⟨2026, 1, 1⟩ true true false .ja = some [.gewebebank] ∧
+    meldung ⟨2026, 1, 1⟩ false true false .ja = some [] ∧
+    meldung ⟨2026, 1, 1⟩ true true false .nein = some [] ∧
+    meldung ⟨2026, 1, 1⟩ true true false .offen = none ∧
+    meldung ⟨2008, 3, 19⟩ true true true .ja = none := by decide
 
 /-- Der 30. Juni 2026 ist ein Dienstag; der 30. Juni 2024 ein Sonntag. -/
 theorem bericht_juni_grenze :
