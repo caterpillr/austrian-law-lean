@@ -31,6 +31,7 @@ import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
+import AustrianLawLean.ASchG.Arbeitsschutzausschuss
 import AustrianLawLean.ASchG.Fachkenntnisse
 import AustrianLawLean.ASchG.Meldungen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
@@ -283,9 +284,9 @@ theorem arbeit_unfall :
 theorem arbeit_unfallversicherung :
     ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
 
-/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). -/
+/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). Nach einer Betriebsübergabe genügt die Mitteilung innerhalb von zwei Jahren (§ 101a Z 1). -/
 theorem arbeit_sicherheitsvertrauensperson :
-    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false := by decide
+    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false ∧ ASchG.Arbeitsschutzausschuss.vertrauenspersonMeldenBis ⟨2027, 3, 1⟩ = ⟨2029, 2, 28⟩ := by decide +kernel
 
 /-- Krebserzeugende Stoffe vor dem Beginn, Keime der Gruppen 2 bis 4 mindestens 30 Tage vorher dem Arbeitsinspektorat (ASchG § 42 Abs 5 und 6). -/
 theorem arbeit_gefaehrliche_stoffe :

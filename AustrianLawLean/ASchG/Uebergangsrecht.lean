@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ASchG.Praeventivfachkraefte
 
 /-!
 # Alte Bescheide, alte Zeugnisse und Übergangsrecht (§§ 102, 106 bis 132 ASchG)
@@ -151,9 +152,23 @@ def gefahrenbeurteilungFertig (beschaeftigte : Nat) : Datum :=
 def praeventivdiensteAb (beschaeftigte : Nat) : Datum :=
   if 250 < beschaeftigte then ⟨1995, 1, 1⟩ else if 150 < beschaeftigte then ⟨1996, 1, 1⟩ else if 100 < beschaeftigte then ⟨1997, 1, 1⟩ else if 50 < beschaeftigte then ⟨1998, 1, 1⟩ else if 10 < beschaeftigte then ⟨1999, 1, 1⟩ else ⟨2000, 1, 1⟩
 
-/-- § 115 Abs 6: Gilt jemand, der beim Inkrafttreten des ASchG schon als Sicherheitstechniker oder Betriebsarzt nach dem alten Gesetz tätig war, ohne neue Bestellung als Sicherheitsfachkraft oder Arbeitsmediziner?
+/-- Tätigkeit nach dem alten Arbeitnehmerschutzgesetz. -/
+inductive AlteTaetigkeit where
+  /-- Sicherheitstechniker (§ 21 des alten Gesetzes). -/
+  | sicherheitstechniker
+  /-- Arzt in der betriebsärztlichen Betreuung (§ 22 des alten Gesetzes). -/
+  | betriebsarzt
+  deriving DecidableEq, Repr
+
+/-- § 115 Abs 6 und § 131 Abs 1: Als welche Fachkraft gilt jemand ohne neue Bestellung, der beim Inkrafttreten des ASchG am 1. Jänner 1995 tätig war? `von`, `bis`: erster und letzter Tag der alten Tätigkeit. `none`: Die Übergangsregel hilft nicht.
     * @key 10008910/p115/abs6 -/
-def alteFachkraftGilt (beiInkrafttretenTaetig : Bool) : Bool := beiInkrafttretenTaetig
+def alteFachkraftGilt (t : AlteTaetigkeit) (von : Datum) (bis : Option Datum) : Option Praeventivfachkraefte.Fachkraft :=
+  let stichtag : Datum := ⟨1995, 1, 1⟩
+  if von.le stichtag && bis.all (fun b => stichtag.le b) then
+    match t with
+    | .sicherheitstechniker => some .sicherheitsfachkraft
+    | .betriebsarzt => some .arbeitsmediziner
+  else none
 
 /-- **Auflage aus den achtziger Jahren:** Sie gilt weiter. Verlangt das Gesetz heute genau dasselbe, ist sie gegenstandslos, das Gesetz gilt natürlich trotzdem. -/
 theorem alte_auflage_gilt_weiter :
@@ -171,7 +186,12 @@ theorem alter_staplerschein_gilt :
 /-- **Gestaffelter Beginn:** Kleine Betriebe mussten zuletzt bis 1. Juli 2000 fertig sein. Seither gelten die Pflichten für alle. -/
 theorem pflichten_gestaffelt_bis_2000 :
     [251, 250].map gefahrenbeurteilungAb = [⟨1995, 7, 1⟩, ⟨1997, 1, 1⟩] ∧ [101, 100, 51, 50, 11, 10].map gefahrenbeurteilungFertig = [⟨1997, 7, 1⟩, ⟨1998, 7, 1⟩, ⟨1998, 7, 1⟩, ⟨1999, 7, 1⟩, ⟨1999, 7, 1⟩, ⟨2000, 7, 1⟩] ∧
-    [251, 250, 151, 150, 101, 100, 51, 50, 11, 10].map praeventivdiensteAb = [⟨1995, 1, 1⟩, ⟨1996, 1, 1⟩, ⟨1996, 1, 1⟩, ⟨1997, 1, 1⟩, ⟨1997, 1, 1⟩, ⟨1998, 1, 1⟩, ⟨1998, 1, 1⟩, ⟨1999, 1, 1⟩, ⟨1999, 1, 1⟩, ⟨2000, 1, 1⟩] ∧
-    alteFachkraftGilt true = true ∧ alteFachkraftGilt false = false := by decide
+    [251, 250, 151, 150, 101, 100, 51, 50, 11, 10].map praeventivdiensteAb = [⟨1995, 1, 1⟩, ⟨1996, 1, 1⟩, ⟨1996, 1, 1⟩, ⟨1997, 1, 1⟩, ⟨1997, 1, 1⟩, ⟨1998, 1, 1⟩, ⟨1998, 1, 1⟩, ⟨1999, 1, 1⟩, ⟨1999, 1, 1⟩, ⟨2000, 1, 1⟩] := by decide
+
+/-- **Schon 1995 im Dienst:** Wer am 1. Jänner 1995 Sicherheitstechniker war, gilt als Sicherheitsfachkraft, ein Betriebsarzt als Arbeitsmediziner. Wer vorher aufgehört oder später begonnen hat, braucht den heutigen Nachweis. -/
+theorem alte_fachkraft_am_stichtag :
+    alteFachkraftGilt .sicherheitstechniker ⟨1990, 5, 1⟩ none = some .sicherheitsfachkraft ∧ alteFachkraftGilt .betriebsarzt ⟨1990, 5, 1⟩ none = some .arbeitsmediziner ∧
+    alteFachkraftGilt .sicherheitstechniker ⟨1990, 5, 1⟩ (some ⟨1994, 12, 31⟩) = none ∧ alteFachkraftGilt .sicherheitstechniker ⟨1990, 5, 1⟩ (some ⟨1995, 1, 1⟩) = some .sicherheitsfachkraft ∧
+    alteFachkraftGilt .sicherheitstechniker ⟨1995, 1, 1⟩ none = some .sicherheitsfachkraft ∧ alteFachkraftGilt .sicherheitstechniker ⟨1995, 1, 2⟩ none = none := by decide +kernel
 
 end AustrianLawLean.ASchG.Uebergangsrecht

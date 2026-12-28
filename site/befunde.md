@@ -66,7 +66,7 @@ im Modell, keine Rechtsauskunft.
 - **Kleine Betriebe müssen keine eigene Sicherheitsfachkraft suchen.** Bis 50 Beschäftigte in der Arbeitsstätte und 250 insgesamt können sie das Präventionszentrum der Unfallversicherung nutzen, wenn sie kein eigenes Fachpersonal haben (§ 78 ASchG).
 - **Beschäftigte können beim Präventionszentrum nachfragen, ohne dass das Zentrum dem Chef ihren Namen nennt.** Das gilt, wenn der Betrieb das Zentrum nutzt und weder Betriebsrat noch Sicherheitsvertrauensperson hat (§ 78a Abs 3 ASchG).
 - **Die Verantwortung für den Arbeitnehmerschutz bleibt beim Chef.** An die Sicherheitsfachkraft oder den Arbeitsmediziner kann er sie nicht abgeben (§ 83 Abs 9 ASchG).
-- **Baustelle über fünf Arbeitstage: eine Woche vorher online melden.** Maler, Fliesenleger und Installateure müssen das nicht, wenn sie im Gebäude arbeiten. Asbestarbeiten sind immer zu melden, wenn der Asbest schwach gebunden ist (§ 97 ASchG).
+- **Baustelle über fünf Arbeitstage: eine Woche vorher online melden.** Maler, Fliesenleger und Installateure müssen das nicht, wenn sie im Gebäude arbeiten, außer bei besonderen Gefahren wie Bleistaub. Asbestarbeiten sind immer zu melden, wenn der Asbest schwach gebunden ist (§ 97 ASchG).
 - **Gesperrte Werkstatt: Die Beschwerde hilft vorerst nicht.** Die Sperre gilt sofort, aber höchstens ein Jahr (§ 96 ASchG).
 - **Alte Staplerscheine gelten weiter.** Auch ein Zeugnis nach der Verordnung aus 1975 genügt noch (§ 113 Abs 4 ASchG).
 - **Nicht sicher: Ob ein besonders gefährlicher Betrieb eine Arbeitsstättenbewilligung braucht, der nicht auf der Liste aus 1976 steht.** Das Gesetz verlangt sie allgemein bei besonderer Gefahr, lässt aber vorläufig die alte Liste gelten (§§ 92 und 117 ASchG).

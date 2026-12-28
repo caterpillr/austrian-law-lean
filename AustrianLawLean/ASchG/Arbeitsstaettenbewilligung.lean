@@ -22,6 +22,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 * **Sehr gefährliche Betriebe, die nicht auf der Liste stehen:** § 92 Abs 1 verlangt die Bewilligung allgemein bei besonderer Gefahr. § 117 lässt aber bis zu einer neuen Verordnung die alte Liste gelten. Ob daneben § 92 Abs 1 allein genügt, ist `offen`.
 * **Betriebe mit gesundheitsgefährdenden Tätigkeiten:** Die Liste verweist auf eine Verordnung aus 1974 (BGBl. Nr. 39/1974). Ob der Verweis heute noch etwas bewirkt, ist `offen`.
+* **Gefährliche Betriebe aus der Zeit vor 1973:** Die Ausnahme in § 117 Abs 2 Z 2 gilt nur für Betriebe auf der Liste. Für andere bleibt es deshalb `offen`, auch wenn sie schon 1973 liefen.
+* **Genehmigung in einem anderen Verfahren:** § 93 sagt nur, wann die Behörde nicht genehmigen und eine Änderung nicht zur Kenntnis nehmen darf. Ob sie es sonst muss, regelt das andere Gesetz, das Ergebnis ist dann `offen`.
 * **Verlängerung auf sieben Jahre:** Das Gesetz spricht nur von „diese Frist“. Ob die Verlängerung auch für eine Unterbrechung des Betriebs gilt, ist `offen`.
 * **Beginn der fünf Jahre:** Das Gesetz sagt „nach erteilter Bewilligung“. Ob der Tag der Zustellung zählt oder der Tag, an dem niemand mehr dagegen vorgehen kann, bleibt eine Eingabe.
 * **Stromerzeugung:** § 99 Z 5 nennt noch das ElWOG 2010, das seit 24. Dezember 2025 vom ElWG abgelöst ist. Das Modell wendet die Regel auf die Landesgesetze zum ElWG genauso an.
@@ -115,11 +117,15 @@ def prueftMit : Verfahren → Bool
   | .anderes => false
   | .gewerbeordnung | .mineralrohstoffgesetz | .apothekengesetz | .eisenbahngesetz | .schifffahrtsgesetz | .baederhygienegesetz | .abfallwirtschaftsgesetz | .luftfahrtgesetz | .sprengmittelgesetz | .seilbahngesetz => true
 
-/-- § 93 Abs 6 und § 117 Abs 2: Braucht der Betrieb eine eigene Arbeitsstättenbewilligung? `verfahren`: Genehmigungen, die er sonst braucht. `schon1973`: Er wurde schon am 1. Jänner 1973 betrieben.
+/-- § 93 Abs 6 und § 117 Abs 2: Braucht der Betrieb eine eigene Arbeitsstättenbewilligung? `verfahren`: Genehmigungen, die er sonst braucht. `schon1973`: Er wurde schon am 1. Jänner 1973 betrieben. Diese Ausnahme gilt nur für Betriebe auf der Liste. Ist offen, ob er darunter fällt, bleibt auch das Ergebnis `offen`.
     * @key 10008910/p93/abs6
     * @key 10008910/p117/abs2 -/
 def bewilligungNoetig (b : Betrieb) (verfahren : List Verfahren) (schon1973 : Bool) : Wertung :=
-  und (aufDerListe b) (ofBool (!verfahren.any prueftMit && !schon1973))
+  if verfahren.any prueftMit then .nein
+  else match aufDerListe b with
+    | .ja => ofBool (!schon1973)
+    | .nein => .nein
+    | .offen => .offen
 
 /-- Welche Bewilligung der Betrieb hat. -/
 inductive Bewilligung where
@@ -141,13 +147,17 @@ def darfBetreiben (noetig : Wertung) : Bewilligung → Wertung
 def aenderungBewilligen (mehrOderAndereGefahr : Bool) (sonstNoetig : Wertung) : Wertung :=
   oder (ofBool mehrOderAndereGefahr) sonstNoetig
 
-/-- § 92 Abs 2 Satz 1 und § 93 Abs 2 und 3: Ist die Bewilligung zu erteilen? In den Verfahren nach § 93 darf die Behörde nur unter denselben Voraussetzungen genehmigen, auch eine Änderung.
-    * @key 10008910/p92/abs2/satz1
+/-- § 92 Abs 2 Satz 1: Ist die Arbeitsstättenbewilligung auf Antrag zu erteilen?
+    * @key 10008910/p92/abs2/satz1 -/
+def erteilen (entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen : Wertung) : Wertung :=
+  und entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen
+
+/-- § 93 Abs 2, 3 und 5: Darf die Behörde in einem Verfahren nach § 93 Abs 1 die Anlage oder ihre Änderung genehmigen, was den Schutz der Beschäftigten angeht? „Nur, wenn“: Fehlt eine Voraussetzung, ist es verboten. Sonst entscheidet das andere Gesetz, das Ergebnis ist `offen`.
     * @key 10008910/p93/abs2/satz2
     * @key 10008910/p93/abs3/satz1
     * @key 10008910/p93/abs5 -/
-def erteilen (entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen : Wertung) : Wertung :=
-  und entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen
+def imAnderenVerfahrenGenehmigen (entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen : Wertung) : Wertung :=
+  if erteilen entsprichtVorschriften gefahrenVermiedenNotfallsMitAuflagen = .nein then .nein else .offen
 
 /-- § 92 Abs 2 Satz 2: Muss die Behörde Auflagen vorschreiben? `mehrAlsVorschrift`: Der Einzelfall verlangt mehr als Gesetz und Verordnungen. `anpassung`: Die Vorschriften müssen für den Einzelfall genauer gefasst oder angepasst werden.
     * @key 10008910/p92/abs2/satz2
@@ -162,9 +172,9 @@ def auflagenNoetig (mehrAlsVorschrift anpassung : Wertung) : Wertung := oder meh
 def auflageAendern (antragDesArbeitgebers : Bool) (nochNoetig : Wertung) : Wertung :=
   und (ofBool antragDesArbeitgebers) (nicht nochNoetig)
 
-/-- § 93 Abs 3 Satz 2: Darf die Behörde eine Änderung, die nur anzuzeigen ist, mit Bescheid zur Kenntnis nehmen?
+/-- § 93 Abs 3 Satz 2: Darf die Behörde eine Änderung, die nur anzuzeigen ist, mit Bescheid zur Kenntnis nehmen? Bei einem Nachteil für die Beschäftigten nicht. Sonst entscheidet das andere Gesetz, das Ergebnis ist `offen`.
     * @key 10008910/p93/abs3/satz2 -/
-def anzeigeZurKenntnis (nachteilFuerBeschaeftigte : Wertung) : Wertung := nicht nachteilFuerBeschaeftigte
+def anzeigeZurKenntnis (nachteilFuerBeschaeftigte : Wertung) : Wertung := if nachteilFuerBeschaeftigte = .ja then .nein else .offen
 
 /-- Was dem Antrag beiliegt. -/
 structure Antrag where
@@ -292,14 +302,22 @@ theorem zehn_verfahren_pruefen_mit :
 theorem alter_betrieb_ohne_bewilligung :
     bewilligungNoetig .theaterwerkstatt [] true = .nein ∧ aenderungBewilligen true .nein = .ja ∧ aenderungBewilligen false .nein = .nein ∧ aenderungBewilligen false .ja = .ja := by decide
 
+/-- **Gefährlicher Betrieb außerhalb der Liste, seit vor 1973:** Die Ausnahme für alte Betriebe gilt nur für die Liste. Es bleibt offen, außer eine andere Behörde prüft mit. -/
+theorem alter_betrieb_ausserhalb_der_liste_offen :
+    bewilligungNoetig (.anderer true) [] true = .offen ∧ bewilligungNoetig .eignungsverordnung1974 [] true = .offen ∧ bewilligungNoetig (.anderer true) [.gewerbeordnung] true = .nein ∧ bewilligungNoetig (.anderer true) [.gewerbeordnung] false = .nein ∧ bewilligungNoetig (.anderer false) [] true = .nein := by decide
+
 /-- **Ohne nötige Bewilligung verboten:** Eine alte Bewilligung nach dem früheren Gesetz genügt. -/
 theorem ohne_bewilligung_verboten :
     darfBetreiben .ja .keine = .nein ∧ darfBetreiben .ja .nach92 = .ja ∧ darfBetreiben .ja .nachAltemGesetz = .ja ∧ darfBetreiben .nein .keine = .ja ∧ darfBetreiben .offen .keine = .offen := by decide
 
 /-- **Wann die Behörde bewilligen muss:** wenn die Arbeitsstätte den Vorschriften entspricht und die Gefahren vermieden werden, notfalls mit Auflagen. -/
 theorem bewilligung_wenn_gefahren_vermieden :
-    erteilen .ja .ja = .ja ∧ erteilen .ja .nein = .nein ∧ erteilen .nein .ja = .nein ∧ auflagenNoetig .ja .nein = .ja ∧ auflagenNoetig .nein .ja = .ja ∧ auflagenNoetig .nein .nein = .nein ∧
-    anzeigeZurKenntnis .nein = .ja ∧ anzeigeZurKenntnis .ja = .nein := by decide
+    erteilen .ja .ja = .ja ∧ erteilen .ja .nein = .nein ∧ erteilen .nein .ja = .nein ∧ auflagenNoetig .ja .nein = .ja ∧ auflagenNoetig .nein .ja = .ja ∧ auflagenNoetig .nein .nein = .nein := by decide
+
+/-- **Genehmigung nach einem anderen Gesetz:** Ist der Schutz der Beschäftigten nicht gesichert, darf die Behörde nicht genehmigen. Ist er gesichert, folgt daraus allein noch kein Anspruch. -/
+theorem andere_genehmigung_nur_mit_schutz :
+    imAnderenVerfahrenGenehmigen .nein .ja = .nein ∧ imAnderenVerfahrenGenehmigen .ja .nein = .nein ∧ imAnderenVerfahrenGenehmigen .ja .ja = .offen ∧ imAnderenVerfahrenGenehmigen .ja .offen = .offen ∧
+    anzeigeZurKenntnis .ja = .nein ∧ anzeigeZurKenntnis .nein = .offen ∧ anzeigeZurKenntnis .offen = .offen := by decide
 
 /-- **Auflage nicht mehr nötig:** Auf Antrag des Arbeitgebers muss die Behörde sie aufheben oder ändern. -/
 theorem ueberholte_auflage_faellt_auf_antrag : auflageAendern true .nein = .ja ∧ auflageAendern true .ja = .nein ∧ auflageAendern false .nein = .nein := by decide

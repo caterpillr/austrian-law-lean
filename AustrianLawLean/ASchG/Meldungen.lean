@@ -22,7 +22,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 * **Asbest und die Woche davor:** Das Gesetz verlangt die Meldung hier abweichend von der Wochenfrist „jedenfalls“ vor Beginn der Arbeiten. Ob daneben die Woche gilt, ist `offen`. Am sichersten eine Woche vorher melden.
 * **Andere besondere Gefahren:** Die Verordnung zählt auf, welche Arbeiten jeder Arbeitgeber gesondert melden muss. Ob § 97 Abs 6 noch weitere Arbeiten erfasst, ist `offen`.
-* **Ausgenommene Gewerke mit besonderer Gefahr:** Arbeiten nach § 3 Abs 5 der Verordnung sind „in jedem Fall“ zu melden. Das Modell wendet das auch auf Maler oder Installateure im Gebäude an.
+* **Ausgenommene Gewerke mit besonderer Gefahr:** Die Ausnahme für Gewerke steht nur in der Verordnung. § 95 Abs 2 ASchG erlaubt solche Abweichungen von §§ 97 und 98. Arbeiten nach § 3 Abs 5 der Verordnung sind „in jedem Fall“ zu melden. Das Modell wendet das auch auf Maler oder Installateure im Gebäude an.
 * **Schwerer Arbeitsunfall:** § 98 sagt nicht, ab wann ein Unfall schwer ist.
 
 ## Nicht modelliert

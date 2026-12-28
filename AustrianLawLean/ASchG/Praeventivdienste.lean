@@ -118,7 +118,8 @@ Fenster, die es enthalten). Bei Arbeitsstätten mit 0 Arbeitnehmern gibt es kein
   jeder regelmäßigen Begehung auch eine Sicherheitsfachkraft. Das Modell liest Abs 3a so, dass er nur regelt, wer
   den medizinischen Teil macht: beim ersten Mal der Arzt, später je nach Erfordernis auch der Fachdienst.
 * **Begehung aus einem Anlass:** Sie zählt als regelmäßige Begehung, wenn sie alle Aspekte von Sicherheit und
-  Gesundheitsschutz umfasst (§ 77a Abs 3 Satz 2).
+  Gesundheitsschutz umfasst (§ 77a Abs 3 Satz 2). Das Gesetz sagt es nur für die Anlässe nach § 76 Abs 3 und § 81 Abs 3,
+  etwa neue Maschinen. Bei anderen Anlässen ist es `offen`.
 
 ## Nicht modelliert
 
@@ -285,9 +286,11 @@ def begehungsintervall (s : Staette) : Option Nat :=
 def begehungRechtzeitig (k letzte jetzt : Nat) : Bool := decide (jetzt ≤ letzte + k)
 
 /-- § 77a Abs 3 Satz 2: Zählt eine Begehung aus einem bestimmten Anlass als regelmäßige Begehung? Nur, wenn sie alle
-    Aspekte von Sicherheit und Gesundheitsschutz umfasst.
+    Aspekte von Sicherheit und Gesundheitsschutz umfasst. `anlassImGesetz`: Anlass nach § 76 Abs 3 oder § 81 Abs 3, siehe
+    `Praeventivfachkraefte.Anlass`. Zu anderen Anlässen sagt der Satz nichts.
     * @key 10008910/p77a/abs3/satz2 -/
-def anlassbegehungZaehlt (alleAspekte : Bool) : Bool := alleAspekte
+def anlassbegehungZaehlt (anlassImGesetz alleAspekte : Bool) : Wertung :=
+  if !alleAspekte then .nein else if anlassImGesetz then .ja else .offen
 
 /-- Wer an der Begehung teilgenommen hat. -/
 structure Teilnahme where
@@ -399,10 +402,6 @@ def wegZulaessig (fachkundigesPersonal : Bool) : Weg → Bool
   | .extern => !fachkundigesPersonal
   | .zentrum => !fachkundigesPersonal
 
-/-- § 73 Abs 2: Darf diese Person als Sicherheitsfachkraft bestellt werden? Nur mit dem Nachweis der Fachkenntnisse (§ 74).
-    * @key 10008910/p73/abs2 -/
-def bestellbar (fachkenntnisseNachgewiesen : Bool) : Bool := fachkenntnisseNachgewiesen
-
 /-- **Begehung im Büro:** Beim ersten Mal kommen Sicherheitsfachkraft und Arbeitsmediziner. Später kann statt des Arztes der
     arbeitsmedizinische Fachdienst kommen, wenn das genügt. In einer Werkstatt geht das nicht. -/
 theorem buero_erstbegehung_durch_arzt :
@@ -457,8 +456,8 @@ example :
     begehungsintervall { regelmaessig := 11 } = some 1 ∧
     begehungsintervall { regelmaessig := 51 } = none ∧
     begehungRechtzeitig 1 2025 2026 = true ∧ begehungRechtzeitig 1 2024 2026 = false ∧
-    anlassbegehungZaehlt true = true ∧ anlassbegehungZaehlt false = false ∧
-    bestellbar true = true ∧ bestellbar false = false ∧
+    anlassbegehungZaehlt true true = .ja ∧ anlassbegehungZaehlt true false = .nein ∧
+    anlassbegehungZaehlt false true = .offen ∧ anlassbegehungZaehlt false false = .nein ∧
     praeventionszentrumZustaendig { regelmaessig := 20 } = true ∧
     praeventionszentrumZustaendig { regelmaessig := 80 } = false ∧
     wegZulaessig true .extern = false ∧ wegZulaessig false .zentrum = true ∧

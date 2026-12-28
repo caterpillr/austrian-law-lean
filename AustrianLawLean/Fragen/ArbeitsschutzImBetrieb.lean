@@ -1,3 +1,4 @@
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Arbeitsschutzausschuss
 import AustrianLawLean.ASchG.Arbeitsstaettenbewilligung
 import AustrianLawLean.ASchG.Ausnahmen
@@ -78,15 +79,17 @@ open ASchG.Meldungen in
 theorem frage_maler_melden :
     zuMelden ⟨10, .maler, true, .keine, .nein⟩ = .nein ∧ zuMelden ⟨10, .maler, false, .keine, .nein⟩ = .ja ∧ zuMelden ⟨10, .maler, true, .keine, .ja⟩ = .ja ∧ zuMelden ⟨10, .maler, true, .bleistaub, .nein⟩ = .ja ∧ zuMelden ⟨5, .maler, true, .bleistaub, .nein⟩ = .nein := by decide
 
-open ASchG.Meldungen in
-/-- **Frage:** Bei uns in Österreich ist ein Mitarbeiter schwer verunglückt. Wen muss ich als Arbeitgeber verständigen? **Antwort:** Sofort das Arbeitsinspektorat, wenn nicht schon die Polizei verständigt wird (§ 98 ASchG). Dazu kommt die Meldung an die Unfallversicherung binnen fünf Tagen, wenn jemand mehr als drei Tage arbeitsunfähig ist (§ 363 ASVG). -/
-theorem frage_schwerer_arbeitsunfall : unverzueglichMelden .schwererArbeitsunfall false = true ∧ unverzueglichMelden .schwererArbeitsunfall true = false := by decide
+open ASchG.Meldungen ASchG.Arbeitnehmerpflichten in
+/-- **Frage:** Bei uns in Österreich ist ein Mitarbeiter schwer verunglückt. Wen muss ich als Arbeitgeber verständigen? **Antwort:** Sofort das Arbeitsinspektorat, wenn nicht schon die Polizei verständigt wird (§ 98 ASchG). Dazu kommt die Meldung an die Unfallversicherung binnen fünf Tagen, wenn jemand gestorben oder mehr als drei Tage arbeitsunfähig ist (§ 363 ASVG). -/
+theorem frage_schwerer_arbeitsunfall :
+    unverzueglichMelden .schwererArbeitsunfall false = true ∧ unverzueglichMelden .schwererArbeitsunfall true = false ∧
+    unfallVersicherungMelden false 4 = .ja ∧ unfallVersicherungMelden true 0 = .ja ∧ unfallVersicherungMelden false 2 = .nein ∧ unfallmeldungSicherBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 6⟩ := by decide +kernel
 
 /-! ## Behörde, Bewilligung und Sperre -/
 
 open ASchG.Arbeitsstaettenbewilligung in
-/-- **Frage:** Ich eröffne in Österreich ein Büro mit fünf Angestellten. Brauche ich dafür eine Bewilligung vom Arbeitsinspektorat? **Antwort:** Nein, eine Arbeitsstättenbewilligung brauchen nur bestimmte Betriebe, etwa Schlachthöfe oder Krankenanstalten (§§ 92 und 117 ASchG). Zuständig ist auch dort nicht das Arbeitsinspektorat, sondern meist die Bezirksverwaltungsbehörde. Andere Bewilligungen, etwa nach Bau- oder Gewerberecht, prüft diese Antwort nicht. -/
-theorem frage_buero_eroeffnen : bewilligungNoetig (.anderer false) [] false = .nein ∧ bewilligungNoetig .schlachthof [] false = .ja ∧ zustaendig .anderer = .bezirksverwaltungsbehoerde := by decide
+/-- **Frage:** Ich eröffne in Österreich ein Büro mit fünf Angestellten. Brauche ich dafür eine Bewilligung vom Arbeitsinspektorat? **Antwort:** Nein, eine Arbeitsstättenbewilligung brauchen nur bestimmte Betriebe, etwa Krankenanstalten, und auch die nur, wenn kein anderes Genehmigungsverfahren den Schutz der Beschäftigten mitprüft (§§ 92, 93 und 117 ASchG). Zuständig ist auch dort nicht das Arbeitsinspektorat, sondern meist die Bezirksverwaltungsbehörde. Andere Bewilligungen, etwa nach Bau- oder Gewerberecht, prüft diese Antwort nicht. -/
+theorem frage_buero_eroeffnen : bewilligungNoetig (.anderer false) [] false = .nein ∧ bewilligungNoetig .krankenanstalt [] false = .ja ∧ bewilligungNoetig .schlachthof [.gewerbeordnung] false = .nein ∧ zustaendig .anderer = .bezirksverwaltungsbehoerde := by decide
 
 open ASchG.Ausnahmen in
 /-- **Frage:** Die Behörde hat unsere Werkstatt in Österreich wegen Gefahr gesperrt. Dürfen wir weiterarbeiten, bis über die Beschwerde entschieden ist? **Antwort:** Nein, die Beschwerde schiebt die Sperre nicht auf. Sie gilt höchstens ein Jahr (§ 96 ASchG). Ist die Gefahr beseitigt, muss die Behörde sie auf Antrag aufheben. -/

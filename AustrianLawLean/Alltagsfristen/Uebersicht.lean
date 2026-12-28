@@ -360,6 +360,7 @@ inductive Zeile
   | unternehmermodellWeiterbildung
   | stellungnahmePraeventivfachkraft
   | arbeitsstaetteEroeffnen
+  | arbeitsstaetteWiederEroeffnen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -549,6 +550,7 @@ def dauer : Zeile → Dauer
   | .unternehmermodellWeiterbildung => .jahre 3
   | .stellungnahmePraeventivfachkraft => .wochen 4
   | .arbeitsstaetteEroeffnen => .jahre 5
+  | .arbeitsstaetteWiederEroeffnen => .jahre 5
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -669,6 +671,7 @@ inductive Beginn
   | letzteUebung
   | letzteBegehung
   | mitteilungArbeitsinspektorat
+  | beginnUnterbrechung
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -855,6 +858,7 @@ def beginn : Zeile → Beginn
   | .unternehmermodellWeiterbildung => .letzteAuffrischung
   | .stellungnahmePraeventivfachkraft => .mitteilungArbeitsinspektorat
   | .arbeitsstaetteEroeffnen => .erteilungBewilligung
+  | .arbeitsstaetteWiederEroeffnen => .beginnUnterbrechung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -909,7 +913,7 @@ def frei : Zeile → Frei
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .begehungArbeitsstaette | .unternehmermodellWeiterbildung | .stellungnahmePraeventivfachkraft | .arbeitsstaetteEroeffnen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .begehungArbeitsstaette | .unternehmermodellWeiterbildung | .stellungnahmePraeventivfachkraft | .arbeitsstaetteEroeffnen | .arbeitsstaetteWiederEroeffnen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1356,6 +1360,12 @@ theorem wirkt_stellungnahmePraeventivfachkraft :
 theorem wirkt_arbeitsstaetteEroeffnen :
     ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ ((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩) = .nein ∧
     ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ (Datum.ofTag (((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩).toTag + 1)) = .ja := by
+  decide +kernel
+
+/-- Arbeitsstättenbewilligung bei unterbrochenem Betrieb: Am letzten Tag der fünf Jahre gilt sie noch, am Tag danach ist sie erloschen (§ 92 Abs 4 ASchG). -/
+theorem wirkt_arbeitsstaetteWiederEroeffnen :
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2020, 1, 13⟩, some ⟨2020, 6, 1⟩, some ⟨2027, 1, 11⟩, false, false⟩ ((dauer .arbeitsstaetteWiederEroeffnen).ab ⟨2027, 1, 11⟩) = .nein ∧
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2020, 1, 13⟩, some ⟨2020, 6, 1⟩, some ⟨2027, 1, 11⟩, false, false⟩ (Datum.ofTag (((dauer .arbeitsstaetteWiederEroeffnen).ab ⟨2027, 1, 11⟩).toTag + 1)) = .ja := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung

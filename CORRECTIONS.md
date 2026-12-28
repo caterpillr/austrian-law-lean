@@ -14,6 +14,7 @@ Vorbild sind die öffentlichen Korrekturlisten von `lean-canadian-law` und `lean
 
 | Datum | Modul / Norm | Vorher | Nachher | Quelle / Commit |
 | --- | --- | --- | --- | --- |
+| 28. 12. 2026 | `ASchG.Praeventivdienste.begehungRichtigBesetzt`, früher `erstbegehungDurch` (§ 77a ASchG) | Bei der ersten Begehung eines Büros genügte der Arbeitsmediziner allein. | Auch die Sicherheitsfachkraft muss kommen. § 77a Abs 3a verlangt beim ersten Mal nur den Arzt statt des arbeitsmedizinischen Fachdienstes. | § 77a Abs 1, 2 und 3a ASchG (`NOR40245746`); `reviews/2026-12-28-pr-1502-review.md` |
 | 28. 12. 2026 | `OFG.Rentenfuersorge.sterbegeldJahr` (§ 12a Abs 1 OFG) | Das volle Sterbegeld 2005 war 1 003,90 €, wie in der Anmerkung des RIS. | 1 003,40 €, wie verordnet. | BGBl. II Nr. 504/2004, Art. II § 2 Z 4; `reviews/2026-12-28-ofg-pr.md` |
 | 28. 12. 2026 | `KFG.Strafen.lenkerAlsVertreter` (§ 134 Abs 4 Satz 3 KFG) | Der Lenker galt als Vertreter des abwesenden Zulassungsbesitzers, auch wenn nur er selbst verdächtig war. | Neue Eingabe `verdachtGegenBesitzer`: Er gilt nur dann als Vertreter, wenn der Verdacht den Zulassungsbesitzer trifft. | § 134 Abs 4 KFG (`NOR40279612`), VwGH Ra 2016/02/0016; `reviews/2026-12-28-kfg-6.md` |
 | 28. 12. 2026 | `KFG.Strafrahmen.Delikt.par4Abs7a` (§ 134 Abs 3 KFG) | Beschreibung: § 4 Abs 7a regle Hilfe und Verständigung nach einem Unfall. | § 4 Abs 7a regelt Gewicht und Länge von Kombinationen aus Fahrzeug und Anhänger. Die Rechnung war richtig. | § 4 Abs 7a KFG; `reviews/2026-12-28-kfg-6.md` |

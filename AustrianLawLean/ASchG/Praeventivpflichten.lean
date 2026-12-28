@@ -29,6 +29,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 ## Nicht modelliert
 
 * @nicht-modelliert 10008910/p83/abs1: Begriff der Präventivfachkräfte.
+* @nicht-modelliert 10008910/p83/abs2/satz1: Anhörung des Arbeitsschutzausschusses vor der Bestellung einer Fachkraft.
 * @nicht-modelliert 10008910/p83/abs2/satz2: aufgehobener Absatz.
 * @nicht-modelliert 10008910/p83/abs4: Bestellung je Arbeitsstätte samt Baustellen.
 * @nicht-modelliert 10008910/p83/abs5: gesonderte Bestellung für Baustellen.
@@ -41,11 +42,14 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 * @nicht-modelliert 10008910/p84/abs1/satz3: Übergabe der Unterlagen an Nachfolger.
 * @nicht-modelliert 10008910/p85/abs1: Zusammenarbeit.
 * @nicht-modelliert 10008910/p85/abs2: gemeinsame Besichtigungen.
+* @nicht-modelliert 10008910/p85/abs3: Sicherheitsvertrauenspersonen und Betriebsrat bei gemeinsamen Besichtigungen.
+* @nicht-modelliert 10008910/p87/abs1: Abberufung einer Fachkraft nur nach vorheriger Befassung des Arbeitsschutzausschusses.
+* @nicht-modelliert 10008910/p87/abs2: schriftliche Mitteilung des Arbeitsinspektorats vor einer Strafanzeige.
 * @nicht-modelliert 10008910/p87/abs3/satz2: Behandlung der Mängel im Ausschuss.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 83 bis 87 ASchG: Verantwortung bleibt beim Arbeitgeber, Jahresbericht, Mängel, Abberufung, Beanstandung | `verantwortung_bleibt_beim_chef`, `jahresbericht_fuer_beschaeftigte`, `gefahr_sofort_sagen`, `stellungnahme_vier_wochen`
+-- Modultabelle: §§ 83 bis 87 ASchG: Verantwortung bleibt beim Arbeitgeber, Jahresbericht, Mängel, Beanstandung | `verantwortung_bleibt_beim_chef`, `jahresbericht_fuer_beschaeftigte`, `gefahr_sofort_sagen`, `stellungnahme_vier_wochen`
 
 namespace AustrianLawLean.ASchG.Praeventivpflichten
 
@@ -76,11 +80,6 @@ def pflichtenWieBeschaeftigte (betriebseigen : Bool) : Wertung := if betriebseig
     * @key 10008910/p83/abs6/satz3 -/
 def leitungNoetig (gleicheArt : Nat) : Bool := decide (2 ≤ gleicheArt)
 
-/-- § 83 Abs 2 und § 87 Abs 1: Muss sich der Arbeitsschutzausschuss vorher damit befassen, wenn eine Fachkraft bestellt oder abberufen wird? Nur, wenn es ihn gibt.
-    * @key 10008910/p83/abs2/satz1
-    * @key 10008910/p87/abs1 -/
-def ausschussVorher (ausschussBesteht : Bool) : Bool := ausschussBesteht
-
 /-- Wer den jährlichen Bericht bekommt. -/
 inductive Leser where
   | arbeitgeber
@@ -110,10 +109,6 @@ inductive Sitzungspflicht where
 def sitzung (ausschussBesteht wichtigerHinderungsgrund : Bool) : Sitzungspflicht :=
   if !ausschussBesteht then .keine else if wichtigerHinderungsgrund then .schriftlicherBericht else .teilnehmen
 
-/-- § 85 Abs 3: Wer ist zu gemeinsamen Besichtigungen beizuziehen? Sicherheitsvertrauensperson und Betriebsrat, soweit es sie gibt.
-    * @key 10008910/p85/abs3 -/
-def beiBesichtigung (svp betriebsrat : Bool) : Bool × Bool := (svp, betriebsrat)
-
 /-- Wer von einem Mangel erfährt. -/
 inductive Adressat where
   /-- Arbeitgeber oder die sonst verantwortliche Person. -/
@@ -134,11 +129,7 @@ def mitteilen (ernstUndUnmittelbar : Bool) : Adressat → Wertung
 def anArbeitsinspektorat (ausschussBesteht erfolglosVerlangt : Bool) : Wertung :=
   if !ausschussBesteht && erfolglosVerlangt then .ja else .offen
 
-/-- § 87 Abs 2: Muss das Arbeitsinspektorat dem Arbeitgeber schriftlich mitteilen, was es an der Arbeit einer Fachkraft beanstandet, bevor es eine Strafanzeige nach § 130 erstattet?
-    * @key 10008910/p87/abs2 -/
-def beanstandungVorAnzeige (fachkraftErfuelltAufgabenNicht : Bool) : Bool := fachkraftErfuelltAufgabenNicht
-
-/-- Was der Arbeitgeber nach einer solchen Beanstandung tun muss. -/
+/-- Was der Arbeitgeber tun muss, wenn ihm das Arbeitsinspektorat Mängel in der Arbeit einer Fachkraft mitteilt (§ 87 Abs 2). -/
 inductive Reaktion where
   /-- Den Arbeitsschutzausschuss unverzüglich einberufen. -/
   | ausschussEinberufen
@@ -166,18 +157,12 @@ theorem angestellte_fachkraft_wie_beschaeftigte : pflichtenWieBeschaeftigte true
 /-- **Mehrere eigene Fachkräfte:** Ab zwei derselben Art muss eine die Leitung haben. -/
 theorem leitung_ab_zwei : leitungNoetig 1 = false ∧ leitungNoetig 2 = true := by decide
 
-/-- **Bestellen und abberufen:** Gibt es einen Arbeitsschutzausschuss, muss er vorher damit befasst werden. -/
-theorem ausschuss_vor_abberufung : ausschussVorher true = true ∧ ausschussVorher false = false := by decide
-
 /-- **Jahresbericht:** Er geht an die Sicherheitsvertrauensperson. Gibt es keine, dürfen ihn alle Beschäftigten einsehen. Das Arbeitsinspektorat bekommt ihn auf Verlangen. -/
 theorem jahresbericht_fuer_beschaeftigte :
     berichtFuer false false .beschaeftigte = true ∧ berichtFuer true false .beschaeftigte = false ∧ berichtFuer true false .sicherheitsvertrauensperson = true ∧ berichtFuer false false .sicherheitsvertrauensperson = false ∧ berichtFuer true true .arbeitsinspektorat = true ∧ berichtFuer true false .arbeitsinspektorat = false ∧ berichtFuer false false .arbeitgeber = true := by decide
 
 /-- **Sitzung des Ausschusses:** Die Fachkraft nimmt teil oder schickt einen schriftlichen Bericht. -/
 theorem fachkraft_in_der_sitzung : sitzung true false = .teilnehmen ∧ sitzung true true = .schriftlicherBericht ∧ sitzung false false = .keine := by decide
-
-/-- **Gemeinsame Besichtigung:** Sicherheitsvertrauensperson und Betriebsrat sind dabei, wenn es sie gibt. -/
-theorem vertreter_bei_besichtigung : beiBesichtigung true true = (true, true) ∧ beiBesichtigung true false = (true, false) ∧ beiBesichtigung false true = (false, true) := by decide
 
 /-- **Gefahr:** Bei ernster und unmittelbarer Gefahr müssen die Fachkräfte sofort auch die betroffenen Beschäftigten warnen. -/
 theorem gefahr_sofort_sagen :
@@ -188,7 +173,7 @@ theorem fachkraft_darf_melden : anArbeitsinspektorat false true = .ja ∧ anArbe
 
 /-- **Beanstandung:** Das Arbeitsinspektorat schreibt zuerst dem Arbeitgeber. Vom 1. März 2027 an hat er bis 29. März Zeit für eine Stellungnahme. Das ist der Ostermontag, der Tag danach ist deshalb offen. Mit Ausschuss muss er diesen sofort einberufen. -/
 theorem stellungnahme_vier_wochen :
-    beanstandungVorAnzeige true = true ∧ beanstandungVorAnzeige false = false ∧ reaktion false ⟨2027, 3, 1⟩ = .stellungnahmeBis ⟨2027, 3, 29⟩ ∧ reaktion true ⟨2027, 3, 1⟩ = .ausschussEinberufen ∧
+    reaktion false ⟨2027, 3, 1⟩ = .stellungnahmeBis ⟨2027, 3, 29⟩ ∧ reaktion true ⟨2027, 3, 1⟩ = .ausschussEinberufen ∧
     stellungnahmeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧ stellungnahmeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧ stellungnahmeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.ASchG.Praeventivpflichten

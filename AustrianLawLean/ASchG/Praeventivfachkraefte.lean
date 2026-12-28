@@ -66,9 +66,22 @@ inductive Fachkraft where
   | arbeitsmediziner
   deriving DecidableEq, Repr
 
-/-- § 73 Abs 2 und § 74 Abs 1: Darf jemand als Sicherheitsfachkraft bestellt werden? `zeugnis`: Zeugnis einer anerkannten Fachausbildung.
+/-- Womit jemand seine Fachkenntnisse nachweist. -/
+inductive Nachweis where
+  /-- Zeugnis über den erfolgreichen Abschluss einer Fachausbildung. `anerkannt`: Das Ministerium hat die Ausbildung anerkannt. -/
+  | zeugnis (anerkannt : Bool)
+  /-- Nur besucht, ohne erfolgreichen Abschluss. -/
+  | ohneAbschluss
+  /-- Nur der Kurs, mit dem ein Arbeitgeber bis 25 Beschäftigte die Aufgaben selbst übernehmen kann (§ 78b Abs 1 Z 2). -/
+  | kursFuerArbeitgeber
+  deriving DecidableEq, Repr
+
+/-- § 73 Abs 2 und § 74 Abs 1: Genügt der Nachweis, um als Sicherheitsfachkraft bestellt zu werden? Für Personen, die am 1. Jänner 1995 schon tätig waren, siehe `Uebergangsrecht.alteFachkraftGilt`.
+    * @key 10008910/p73/abs2
     * @key 10008910/p74/abs1 -/
-def alsSicherheitsfachkraft (zeugnis : Bool) : Bool := zeugnis
+def alsSicherheitsfachkraft : Nachweis → Bool
+  | .zeugnis anerkannt => anerkannt
+  | .ohneAbschluss | .kursFuerArbeitgeber => false
 
 /-- § 79 Abs 2: Darf jemand als Arbeitsmediziner bestellt werden? `selbstaendigerArzt`: zur selbständigen Ausübung des ärztlichen Berufs berechtigt. `ausbildung`: anerkannte arbeitsmedizinische Ausbildung.
     * @key 10008910/p79/abs2 -/
@@ -255,9 +268,9 @@ def fachlichWeisungsfrei : Berater → Bool
   | .sicherheitsfachkraft | .sonstigeFachleute => true
   | .fachdienst => false
 
-/-- **Ausbildung:** Ohne Zeugnis keine Sicherheitsfachkraft, und ein Arzt ohne arbeitsmedizinische Ausbildung ist kein Arbeitsmediziner. -/
+/-- **Ausbildung:** Ohne Zeugnis einer anerkannten Ausbildung keine Sicherheitsfachkraft. Der kurze Kurs für Arbeitgeber genügt dafür nicht. Und ein Arzt ohne arbeitsmedizinische Ausbildung ist kein Arbeitsmediziner. -/
 theorem nur_mit_ausbildung :
-    alsSicherheitsfachkraft false = false ∧ alsSicherheitsfachkraft true = true ∧ alsArbeitsmediziner true true = true ∧ alsArbeitsmediziner true false = false ∧ alsArbeitsmediziner false true = false := by decide
+    alsSicherheitsfachkraft (.zeugnis true) = true ∧ alsSicherheitsfachkraft (.zeugnis false) = false ∧ alsSicherheitsfachkraft .ohneAbschluss = false ∧ alsSicherheitsfachkraft .kursFuerArbeitgeber = false ∧ alsArbeitsmediziner true true = true ∧ alsArbeitsmediziner true false = false ∧ alsArbeitsmediziner false true = false := by decide
 
 /-- **Eigenes Personal zuerst:** Einen externen Arbeitsmediziner oder ein Zentrum darf der Betrieb nur nehmen, wenn er selbst niemanden dafür hat. -/
 theorem eigener_arbeitsmediziner_zuerst :
