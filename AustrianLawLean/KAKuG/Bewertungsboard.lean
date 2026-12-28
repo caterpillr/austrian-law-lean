@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -6,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285`), geltende Fassung am 28. Dezember 2026. § 62d (`NOR40258585`), § 62e (`NOR40258586`), § 62f (`NOR40258587`), § 62g (`NOR40258588`), § 62h (`NOR40258589`), § 62i (`NOR40258590`).
 
-* **Aufgabe:** Das Board beim Gesundheitsministerium empfiehlt, ob und wie Spitäler bestimmte teure und spezialisierte Medikamente einsetzen sollen.
-* **Wirkung:** Eine Empfehlung ist ein Gutachten zum Stand der Wissenschaft. Die Arzneimittelkommission des Spitals muss sie bei ihrer Arbeit anwenden (§ 19a Abs 3). Im Einzelfall darf das Spital abweichen, wenn es medizinisch notwendig ist (§ 19a Abs 5).
+* **Aufgabe:** Das Board beim Gesundheitsministerium empfiehlt, ob und wie Spitäler bestimmte teure und spezialisierte Medikamente einsetzen sollen. Es wählt sie selbst aus. Die Empfehlung soll grundsätzlich vor der Anwendung kommen. Was bis dahin gilt, regelt die Geschäftsordnung.
+* **Wirkung:** Eine Empfehlung ist ein Gutachten zum Stand der Wissenschaft. Die Arzneimittelkommission des Spitals muss sie bei ihrer Arbeit anwenden (§ 19a Abs 3). Im Einzelfall darf das Spital von seiner Arzneimittelliste abweichen, wenn es medizinisch notwendig ist (Grundsatz in § 19a Abs 5, maßgeblich ist das Gesetz des Landes).
 * **Stimmen:** Von 25 Mitgliedern stimmen höchstens 24 ab. Die Patientenanwaltschaft berät nur. Geht es um ein Medikament nur für das Spital, berät auch die Sozialversicherung nur.
 * **Zeit:** Die Empfehlung ist binnen fünf Monaten fällig, eine Verlängerung ist möglich. Spätestens nach fünf Jahren muss das Board sie überprüfen.
 * **Bundesrecht:** Diese Regeln gelten unmittelbar in ganz Österreich.
@@ -25,12 +26,14 @@ Gesucht am 28. Dezember 2026: Rechtssätze von VwGH, OGH und VfGH zu `KAKuG §62
 * **Verweis in § 62g:** Er nennt „§ 62f zweiter Satz“. Gemeint ist wohl der Satz über die beratende Funktion der Sozialversicherung in § 62f Abs 1.
 * **Spezialisiert:** Das Gesetz zählt die Merkmale mit „insbesondere“ auf. Fehlen sie, ist das Ergebnis `offen`.
 * **Fünf Jahre:** Das Modell rechnet ab der Empfehlung. Ausdrücklich nennt § 62e Abs 8 keinen Beginn.
+* **Ende am Wochenende:** Ob sich die fünf Monate und die fünf Jahre verlängern, wenn sie an einem Samstag, Sonntag oder Feiertag enden, sagt das Gesetz nicht. Die Tage dazwischen sind `offen`.
+* **Zeiten vor 2024:** Das Board gibt es erst seit 1. Jänner 2024. Liegt der Beginn davor, ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10010285/p62d/t1/satz1: Auftrag an das Ministerium, das Board einzurichten.
 * @nicht-modelliert 10010285/p62d/t1/satz2: Kosten trägt der Bund, Verweis auf § 59f.
-* @nicht-modelliert 10010285/p62e/abs1/satz1: Aufgabe des Boards, allgemein beschrieben.
+* @nicht-modelliert 10010285/p62e/abs1/satz1: Aufgabe des Boards. Die Empfehlung soll „grundsätzlich vor deren Anwendung“ kommen, ein Verbot bis dahin steht dort nicht.
 * @nicht-modelliert 10010285/p62e/abs1/satz2: Empfehlungen sind Gutachten, reine Einordnung ohne weitere Merkmale.
 * @nicht-modelliert 10010285/p62e/abs2/satz2: Einleitung der Kriterien.
 * @nicht-modelliert 10010285/p62e/abs2/s1: Näheres regelt die Geschäftsordnung.
@@ -125,12 +128,12 @@ inductive Herkunft where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 62e Abs 2 Satz 1: Ist das Board für dieses Medikament zuständig?
+/-- § 62e Abs 2 Satz 1: Fällt dieses Medikament in den Wirkungsbereich des Boards? Welche davon es prüft, wählt es aus (Abs 3 Z 1).
     * @key 10010285/p62e/abs2/satz1 -/
 def zustaendig (h : Herkunft) (hoch spez : Wertung) : Wertung :=
   und (ofBool (h == .euBewertung || h == .gefundenOderGemeldet true)) (und hoch spez)
 
-/-- **Welche Medikamente das Board prüft:** nur solche, die teuer und spezialisiert sind. Außerdem müssen sie EU-weit bewertet oder vom Board ausgewählt sein. -/
+/-- **Welche Medikamente das Board prüfen kann:** nur solche, die teuer und spezialisiert sind. Außerdem müssen sie EU-weit bewertet oder gefunden, gemeldet und vom Board ausgewählt sein. Welche es davon tatsächlich prüft, wählt es aus. -/
 theorem welche_medikamente_das_board_prueft :
     [Herkunft.euBewertung, .gefundenOderGemeldet true].all (fun h => zustaendig h .ja .ja == .ja && zustaendig h .nein .ja == .nein && zustaendig h .ja .nein == .nein) = true ∧ [Herkunft.gefundenOderGemeldet false, .andere].all (fun h => zustaendig h .ja .ja == .nein) = true ∧
     hochpreisig .ja .nein .nein = .ja ∧ hochpreisig .nein .ja .nein = .ja ∧ hochpreisig .nein .nein .ja = .ja ∧ hochpreisig .nein .nein .nein = .nein ∧
@@ -200,23 +203,25 @@ theorem wer_im_board_abstimmt :
     [Abstimmung.zuordnung, .empfehlung .spital, .empfehlung .nahtstelle].all (fun a => !stimmtMit a .patientenanwaltschaft) = true ∧ stimmtMit (.empfehlung .spital) .sozialversicherung = false ∧
     ([Gruppe.ministerium, .bundesstellen, .laender, .sozialversicherung, .wissenschaft, .patientenanwaltschaft].map mitglieder).sum = 25 := by decide
 
-/-- § 62e Abs 3 Z 2 Satz 3: Ist die Zuordnung beschlossen? `laenderJa`, `svJa`: Stimmen dafür. `laenderDa`, `svDa`: anwesende Vertreter. Nötig ist die Mehrheit in beiden Gruppen.
+/-- § 62e Abs 3 Z 2 Satz 3: Ist die Zuordnung beschlossen? `laenderJa`, `svJa`: Stimmen dafür. `laenderDa`, `svDa`: anwesende Vertreter. Nötig ist die Mehrheit in beiden Gruppen. Bei unmöglichen Zahlen ist es `offen`, etwa bei mehr Stimmen als Anwesenden.
     * @key 10010285/p62e/abs3/z2/satz3 -/
 def zuordnungBeschlossen (laenderJa laenderDa svJa svDa : Nat) : Wertung :=
   let mehrheit (g : Gruppe) (dafuer da : Nat) : Wertung :=
     if mitglieder g < 2 * dafuer then .ja else if da < 2 * dafuer then .offen else .nein
-  und (mehrheit .laender laenderJa laenderDa) (mehrheit .sozialversicherung svJa svDa)
+  if laenderDa < laenderJa || svDa < svJa || mitglieder .laender < laenderDa || mitglieder .sozialversicherung < svDa then .offen
+  else und (mehrheit .laender laenderJa laenderDa) (mehrheit .sozialversicherung svJa svDa)
 
 /-- **Zuordnung nur mit doppelter Mehrheit:** Fünf von neun Ländern reichen nicht, wenn die Sozialversicherung nur vier von neun Stimmen dafür hat. -/
 theorem zuordnung_braucht_beide :
-    zuordnungBeschlossen 5 9 5 9 = .ja ∧ zuordnungBeschlossen 5 9 4 9 = .nein ∧ zuordnungBeschlossen 4 9 5 9 = .nein ∧ zuordnungBeschlossen 5 9 4 7 = .offen ∧ zuordnungBeschlossen 4 8 5 9 = .nein := by decide
+    zuordnungBeschlossen 5 9 5 9 = .ja ∧ zuordnungBeschlossen 5 9 4 9 = .nein ∧ zuordnungBeschlossen 4 9 5 9 = .nein ∧ zuordnungBeschlossen 5 9 4 7 = .offen ∧ zuordnungBeschlossen 4 8 5 9 = .nein ∧
+    zuordnungBeschlossen 5 5 5 5 = .ja ∧ zuordnungBeschlossen 6 5 5 5 = .offen ∧ zuordnungBeschlossen 5 5 6 5 = .offen ∧ zuordnungBeschlossen 5 10 5 9 = .offen ∧ zuordnungBeschlossen 5 9 5 10 = .offen := by decide
 
-/-- § 62g Abs 2 Z 1 lit b: Darf die Geschäftsordnung für Empfehlungen zur Nahtstelle so viele Stimmen verlangen? Länder und Sozialversicherung müssen gemeinsam jedenfalls eine Empfehlung beschließen können, auch wenn alle anderen dagegen sind. `noetig`: Zahl der nötigen Stimmen.
+/-- § 62g Abs 2 Z 1 lit b: Darf die Geschäftsordnung für Empfehlungen zur Nahtstelle so viele Stimmen verlangen? Länder und Sozialversicherung müssen gemeinsam jedenfalls eine Empfehlung beschließen können. `noetig`: Zahl der nötigen Stimmen. Reicht ihre Zahl aus, ist es trotzdem `offen`: Auch eine andere Hürde kann sie hindern, etwa eine nötige Zustimmung des Ministeriums.
     * @key 10010285/p62g/abs2/z1/litb -/
-def stimmenzahlZulaessig (noetig : Nat) : Bool := noetig ≤ mitglieder .laender + mitglieder .sozialversicherung
+def stimmenzahlZulaessig (noetig : Nat) : Wertung := if mitglieder .laender + mitglieder .sozialversicherung < noetig then .nein else .offen
 
 /-- **Länder und Sozialversicherung:** Mit ihren 18 von 24 Stimmen müssen sie Empfehlungen für die Nahtstelle gemeinsam beschließen können. Mehr als 18 Stimmen darf die Geschäftsordnung also nicht verlangen. -/
-theorem laender_und_sozialversicherung_zusammen : stimmenzahlZulaessig 13 = true ∧ stimmenzahlZulaessig 18 = true ∧ stimmenzahlZulaessig 19 = false := by decide
+theorem laender_und_sozialversicherung_zusammen : stimmenzahlZulaessig 19 = .nein ∧ stimmenzahlZulaessig 18 = .offen ∧ stimmenzahlZulaessig 13 = .offen := by decide
 
 /-- § 62f Abs 3 Satz 2 und 3: Darf ein Mitglied oder beigezogener Fachmann in dieser Sache mitwirken? `beziehungWecktZweifel`: Eine Beziehung zur Pharmaindustrie kann seine Unbefangenheit in Zweifel ziehen. `sonstBefangen`: Es gibt einen anderen Grund.
     * @key 10010285/p62f/abs3/satz2
@@ -237,21 +242,30 @@ theorem vorsitz_bei_der_preisverhandlung : vorsitzPreisverhandlung .spital = .la
 
 /-! ## Zeit (§ 62e Abs 3 Z 3 und Abs 8) -/
 
-/-- § 62e Abs 3 Z 3, § 62g Abs 2 Z 2: Ist das Board mit der Empfehlung heute noch in der Zeit? `zuordnung`: Tag, an dem der Bereich festgelegt wurde. `verlaengert`: Die Zeit wurde verlängert, dann ist es nach fünf Monaten `offen`. Auch bei `heute` vor der Festlegung ist es `offen`, dann stimmen die Daten nicht.
+/-- § 65b Abs 14: Seit diesem Tag gelten §§ 62d bis 62i. -/
+def boardSeit : Datum := ⟨2024, 1, 1⟩
+
+/-- § 62e Abs 3 Z 3, § 62g Abs 2 Z 2: Ist das Board mit der Empfehlung heute noch in der Zeit? `zuordnung`: Tag, an dem der Bereich festgelegt wurde. `verlaengert`: Die Zeit wurde verlängert, dann ist es nach fünf Monaten `offen`. `offen` ist es auch, wenn `heute` vor der Festlegung liegt oder die Festlegung vor 2024.
     * @key 10010285/p62e/abs3/z3
     * @key 10010285/p62g/abs2/z2 -/
 def empfehlungInDerZeit (zuordnung heute : Datum) (verlaengert : Bool) : Wertung :=
-  if !zuordnung.le heute then .offen else if heute.le (zuordnung.plusMonate 5) then .ja else if verlaengert then .offen else .nein
+  if !zuordnung.le heute || !boardSeit.le zuordnung then .offen
+  else if verlaengert && !heute.le (zuordnung.plusMonate 5) then .offen
+  else Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender (zuordnung.plusMonate 5) heute
 
-/-- § 62e Abs 8 Satz 1: Muss das Board die Empfehlung heute schon überprüft haben, hat es aber nicht? Liegt `heute` vor der Empfehlung, stimmen die Daten nicht, das Ergebnis ist `offen`.
+/-- § 62e Abs 8 Satz 1: Muss das Board die Empfehlung heute schon überprüft haben, hat es aber nicht? Liegt `heute` vor der Empfehlung oder die Empfehlung vor 2024, ist das Ergebnis `offen`.
     * @key 10010285/p62e/abs8/satz1 -/
 def ueberpruefungUeberfaellig (empfehlung heute : Datum) (ueberprueft : Bool) : Wertung :=
-  if !empfehlung.le heute then .offen else ofBool (!ueberprueft && !heute.le (empfehlung.plusJahre 5))
+  if !empfehlung.le heute || !boardSeit.le empfehlung then .offen
+  else if ueberprueft then .nein
+  else (Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender (empfehlung.plusJahre 5) heute).nicht
 
-/-- **Empfehlung in fünf Monaten:** Ist der Bereich am 11. Jänner 2027 festgelegt, hat das Board bis 11. Juni Zeit. Nach fünf Jahren muss es die Empfehlung überprüfen. -/
+/-- **Empfehlung in fünf Monaten:** Ist der Bereich am 11. Jänner 2027 festgelegt, hat das Board bis 11. Juni Zeit. Nach fünf Jahren muss es die Empfehlung überprüft haben. Endet die Zeit an einem Wochenende, ist der nächste Werktag `offen`. So ist es bei einer Festlegung am 5. Jänner 2027: Der 5. Juni ist ein Samstag, der 7. ein Montag. -/
 theorem empfehlung_in_fuenf_monaten :
     empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ false = .nein ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 12⟩ true = .offen ∧
-    ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = .ja ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ true = .nein ∧
+    ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 3⟩ false = .offen ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 4⟩ false = .ja ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2030, 6, 4⟩ true = .nein ∧
+    empfehlungInDerZeit ⟨2027, 1, 5⟩ ⟨2027, 6, 5⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 5⟩ ⟨2027, 6, 7⟩ false = .offen ∧ empfehlungInDerZeit ⟨2027, 1, 5⟩ ⟨2027, 6, 8⟩ false = .nein ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 6, 11⟩ true = .ja ∧
+    empfehlungInDerZeit ⟨2024, 1, 1⟩ ⟨2024, 1, 2⟩ false = .ja ∧ empfehlungInDerZeit ⟨2023, 12, 31⟩ ⟨2024, 1, 2⟩ false = .offen ∧ ueberpruefungUeberfaellig ⟨2024, 1, 1⟩ ⟨2024, 1, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2023, 12, 31⟩ ⟨2024, 1, 2⟩ false = .offen ∧
     empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ false = .ja ∧ empfehlungInDerZeit ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ false = .offen ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2025, 6, 2⟩ false = .nein ∧ ueberpruefungUeberfaellig ⟨2025, 6, 2⟩ ⟨2025, 6, 1⟩ false = .offen := by decide
 
 end AustrianLawLean.KAKuG.Bewertungsboard
