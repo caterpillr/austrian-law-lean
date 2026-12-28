@@ -30,7 +30,7 @@ mit `lake env lean` nachgerechnet. Kein Mensch hat die rechtliche Richtigkeit ge
    aufgenommen, aber nie nachgewiesen, ergibt `nein`. Unter „Nicht modelliert“ und „Lesarten“ steht nichts davon, `@key p6b/abs4/satz1` behauptet
    den Satz als modelliert. Ob „Andernfalls“ am Nachweis oder an der Aufnahme hängt, ist mindestens eine offene Lesart.
 5. **§ 11 Abs 2: maßgeblich ist der vorgeschriebene Antrittstag** (`Aenderung.beginnAbleistung`, `zivildienstleistenderAm`,
-   `beginn_ist_monatserster`). Der Text sagt „an dem … den Dienst anzutreten hat“ und „Hat der Dienstantritt … zu erfolgen“. Der Docstring sagt
+   `beginn_ist_monatserster_zdg`). Der Text sagt „an dem … den Dienst anzutreten hat“ und „Hat der Dienstantritt … zu erfolgen“. Der Docstring sagt
    „Zivildienstleistender ist man ab dem Tag des Dienstantritts“, die Eingabe heißt `antritt`, der Befund „Wer … nach dem Ersten antritt“.
    Gegenbeispiel: vorgeschrieben 1. 3., tatsächlich erschienen 2. 4. Nach dem Gesetz ist er seit 1. 3. Zivildienstleistender; mit dem
    tatsächlichen Tag liefert das Modell `false` für März und Ableistung ab 1. 4. Eingabe als „vorgeschriebener Antrittstag“ benennen, Docstrings,
@@ -67,7 +67,7 @@ mit `lake env lean` nachgerechnet. Kein Mensch hat die rechtliche Richtigkeit ge
 15. `frage_neue_erklaerung` beweist nur den 11. 2. 2027, die Antwort nennt „bis einschließlich 10. Februar 2028“ (nur als Beispiel im Modul belegt).
 16. `frage_nicht_aufgenommen`: Geprüft wird der 2. 3. 2028. „Ein Jahr nach der Rechtskraft“ wäre der 1. 3. 2028, dort ist die Antwort `nein`.
     Besser „mehr als ein Jahr“. „Die frühere Verlängerung gibt es nicht mehr“ beweist der Satz nicht.
-17. `frage_beschwerde` und `frage_streik`: Die Voraussetzungen der Zuerkennung bzw. „anderswo zuzuweisen“ stehen nicht in der Satzaussage.
+17. `frage_zivildienst_beschwerde` und `frage_streik`: Die Voraussetzungen der Zuerkennung bzw. „anderswo zuzuweisen“ stehen nicht in der Satzaussage.
 18. `anerkennungsfaehig`: „Kann die Einrichtung anerkannt werden?“ lässt Antrag und die Sperre des § 4 Abs 5 weg; „geeignet und in Betracht
     kommend“ trifft es.
 19. `widerrufMoeglich` nimmt eine `beendet` vor der `zustellung` an und gibt dann `ja`.

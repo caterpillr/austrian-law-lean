@@ -61,6 +61,11 @@ Funktionen sind Bausteine dieser Fassung ohne eigenen Stichtag.
 * Die Verständigung des Militärkommandos (Abs 3 Satz 3, Abs 4 Satz 3) und die Verordnung zur Anrechnung des Zivildienstes (Abs 5 Satz 2).
 * Die Bescheiderlassung und das Verfahren.
 
+* @nicht-modelliert 10005603/p6b/abs3/satz2: Eintritt der Wehrpflicht mit Rechtskraft des Bescheides; keine eigene Funktion.
+* @nicht-modelliert 10005603/p6b/abs3/satz3: Verständigung des Militärkommandos.
+* @nicht-modelliert 10005603/p6b/abs4/satz3: Feststellungsbescheid über den Beginn der Zivildienstpflicht, Verfahren.
+* @nicht-modelliert 10005603/p6b/abs5/satz2: Verordnungsermächtigung zur Anrechnung.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -128,7 +133,11 @@ structure Antrag where
 /-- § 6b Abs 1 bis 3: Liegen die Voraussetzungen für die Feststellung des Erlöschens vor? `none` vor 2019.
     @key 10005603/p6b/abs1/satz1
     @key 10005603/p6b/abs2/satz1
-    @key 10005603/p6b/abs3/satz1 -/
+    @key 10005603/p6b/abs3/satz1
+    @key 10005603/p6b/abs1/s1/satz1
+    @key 10005603/p6b/abs1/s1/satz2
+    @key 10005603/p6b/abs1/s1/satz1
+    @key 10005603/p6b/abs1/s1/satz2 -/
 def voraussetzungen (a : Antrag) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag abNovelle2019 then none
   else some (((Wertung.ofBool (a.abgeleistet && decide (a.bisher < 2) && erfasst a.verwendung && a.erklaerung && a.schriftlich &&

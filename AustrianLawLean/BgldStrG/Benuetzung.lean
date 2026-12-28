@@ -44,6 +44,10 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p26/abs2: vorübergehende Beschränkung bei üblicher landwirtschaftlicher Nutzung
 * @nicht-modelliert 20000352/p26/abs3: Beschränkungen durch Verordnung der Behörde (‚kann‘)
 * @nicht-modelliert 20000352/p35/abs3: Beseitigung eines ohne Zustimmung herbeigeführten Zustands durch die Behörde
+* @nicht-modelliert 20000352/p35/abs1/satz1-3: Zustimmung zu Anschlüssen, Zustimmungsmaßstab und Entscheidung der Behörde nach sechs Wochen; offen für ein weiteres Paket.
+* @nicht-modelliert 20000352/p35/abs2/satz1: Zustimmung bei Änderung eines Anschlusses; gerechnet wird nur die Kostentragung (Satz 2).
+* @nicht-modelliert 20000352/p37/abs1/satz1: Gemeingebrauch: Benützung im Rahmen der Widmung, Grundsatz ohne Eingaben.
+* @nicht-modelliert 20000352/p37/abs3/satz2: Beseitigungsauftrag der Behörde auf Antrag, Verfahren.
 -/
 
 -- Modultabelle: §§ 26, 35 Abs 2, 37 Bgld. Straßengesetz 2005 (Sondernutzung, Wahlwerbung, Wege für Fußgänger) | `wahlwerbung_frei_gdw`, `sondernutzung_nie_erlaubt_bei_schaden`
@@ -231,7 +235,7 @@ def inkraftAb : Datum := ⟨2005, 10, 1⟩
 def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
 
 /-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
-theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+theorem vorher_nichts_bgld_benuetzung {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
   simp [amStichtag, h]
 
 /-- **§ 37 Abs 2 Satz 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/

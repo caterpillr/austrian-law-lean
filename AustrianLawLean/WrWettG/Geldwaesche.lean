@@ -208,12 +208,12 @@ def unterlagen (ende tag : Datum) (verfahrenBekannt laengerNachBundesrecht nurGe
     else if laengerNachBundesrecht then .laengerNachBundesrecht else .loeschen)
 
 /-- Ausgewiesen (entfaltet nur `unterlagen`): Vor Ablauf von zehn Jahren nach dem Ende wird nie gelöscht, auch wenn kein Verfahren läuft. -/
-theorem zehn_jahre (e t : Datum) (v l n : Bool) (hg : Datum.lt t geltungAb = false) (he : Datum.lt t e = false)
+theorem zehn_jahre_wette (e t : Datum) (v l n : Bool) (hg : Datum.lt t geltungAb = false) (he : Datum.lt t e = false)
     (ha : Datum.lt e geltungAb = false) (h : Datum.le t (Datum.plusJahre e 10) = true) : unterlagen e t v l n = some .aufbewahren := by
   simp [unterlagen, hg, he, ha, h]
 
 example : unterlagen ⟨2020, 5, 4⟩ ⟨2028, 5, 4⟩ false false true = some .aufbewahren :=
-  zehn_jahre _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
+  zehn_jahre_wette _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- Beispiele (Grenzen): am zehnten Jahrestag noch aufbewahren, am Tag danach löschen; mit anhängigem, bekanntem Verfahren weiter. -/
 example : unterlagen ⟨2020, 5, 4⟩ ⟨2030, 5, 4⟩ false false true = some .aufbewahren ∧

@@ -48,7 +48,7 @@ Lesart und Code bei den zwanzig Jahren (Nr. 2), eine zu weite Antwort (Nr. 3) un
 * **Vorschlag:** `stichtag.lt bis` abfangen (`none`) oder mit dem früheren der beiden Tage rechnen; Grenzbeispiel ergänzen. Ebenso unmöglich
   und nicht abgefangen: in `mehrkostenNeubauCent` `kostspieliger = ja` bei `kostenCent ≤ notwendigCent` (Ergebnis `some 0`).
 
-### 3. `frage_sbg_zufahrt`: Antwort weiter als Modell und Recht (mittel)
+### 3. `frage_sbg_strassenzufahrt`: Antwort weiter als Modell und Recht (mittel)
 
 * **Datei:** `Fragen/StrassengesetzeRest.lean`.
 * **Text:** lit b verlangt, dass die Straße „allgemein und ungehindert benutzt wurde“; nach VwGH Ra 2014/06/0038 ist für Hinderungen nach

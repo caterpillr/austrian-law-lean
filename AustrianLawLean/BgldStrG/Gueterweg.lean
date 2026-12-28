@@ -57,6 +57,13 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p21/abs1: Mindestinhalt der Satzung
 * @nicht-modelliert 20000352/p22/abs1: Beauftragung der Landesregierung mit der Abwicklung
 * @nicht-modelliert 20000352/p23/abs1: Umbildung bei geänderten Umständen
+* @nicht-modelliert 20000352/p18/abs1/satz2: Kostentragung der Herstellung durch die Interessentengemeinschaft; keine Funktion rechnet sie.
+* @nicht-modelliert 20000352/p18/abs1/satz3: Planbeilage zur Verordnung des Gemeinderates, Formvorschrift.
+* @nicht-modelliert 20000352/p20/abs2/satz2: weitere Einberufungen nach Bedarf und mindestens einmal jährlich; offen für ein weiteres Paket.
+* @nicht-modelliert 20000352/p20/abs2/satz3: Wahl der Organe durch die Mitgliederversammlung.
+* @nicht-modelliert 20000352/p20/abs6/satz2: Stimmengewicht nach Beitragsanteil; `beschlossen` erhält die Stimmen fertig als Eingabe.
+* @nicht-modelliert 20000352/p21/abs2/satz1-2: Genehmigungspflicht und Genehmigungsmaßstab der Satzungsänderung; die Untersagungsfrist steht in `genehmigt`.
+* @nicht-modelliert 20000352/p22/abs2/satz3: nachweisliche Verständigung der Mitglieder von der Auflage.
 -/
 
 -- Modultabelle: §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `genehmigt_nach_fristablauf`, `beschluss_braucht_drittel`
@@ -199,7 +206,7 @@ def aufgeloest (abgeschlossen erfuelltFestgestellt gueterwegErklaert : Bool) : O
   if abgeschlossen && erfuelltFestgestellt && gueterwegErklaert then some true else none
 
 /-- **Die Fiktion greift genau dann, wenn alle drei Voraussetzungen vorliegen** (entfaltet die Definition). -/
-theorem aufgeloest_gdw (a b c : Bool) : aufgeloest a b c = some true ↔ a = true ∧ b = true ∧ c = true := by
+theorem aufgeloest_bgld_gdw (a b c : Bool) : aufgeloest a b c = some true ↔ a = true ∧ b = true ∧ c = true := by
   cases a <;> cases b <;> cases c <;> decide
 
 example : aufgeloest true true true = some true ∧ aufgeloest true true false = none ∧ aufgeloest true false true = none := by decide

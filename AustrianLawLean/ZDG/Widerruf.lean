@@ -71,6 +71,7 @@ und Abs 3 Z 3 stammen aus der Novelle BGBl. I Nr. 106/2005 (§ 76c Abs 21). Für
   Zustellung des laufenden Dienstes.
 * Teile eines Monats beim Anrechnen des Zivildienstes (`grundwehrdienstRest` rechnet ganze Monate).
 * @nicht-modelliert 10005603/p6/abs4: Unterliegen der Wehrpflicht und Verständigung des Militärkommandos, ohne Zahl oder Frist.
+* @nicht-modelliert 10005603/p6/abs2/satz2: Feststellungsbescheid der Zivildienstserviceagentur über das Erlöschen, Verfahren.
 * Der Feststellungsbescheid nach Abs 2 Satz 2 (er stellt nur fest), die Verständigung des Militärkommandos (Abs 4).
 * Ob die Zivildienstserviceagentur eine bei einer anderen Stelle eingebrachte Erklärung weiterleiten muss (§ 6 AVG): eine andere Stelle
   ergibt `offen`.

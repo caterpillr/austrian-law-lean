@@ -77,6 +77,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p42/abs8: Notifikationshinweis
 * @nicht-modelliert 20000352/p42/abs9: Übergang zur Umweltprüfung
 * @nicht-modelliert 20000352/p42/abs10: Übergang zu Entschädigungen für die Mitbenützung von Kanälen (früherer § 12 Abs 3)
+* @nicht-modelliert 20000352/p12/abs6/satz2: Übertragung weitergehender Erhaltung auf Gemeinden durch Vereinbarung (‚kann‘).
 -/
 
 -- Modultabelle: §§ 7, 10 bis 14, 42 Abs 2 Bgld. Straßengesetz 2005 (Baulast, Ortsgebiet, Winterdienst, Mehrkosten) | `winterdienstEntfallMoeglich_gdw`, `gehsteig_geteilt`, `grenzstrasse_haelften`
@@ -217,11 +218,11 @@ example : ortsgebietErhaltung ⟨2026, 1, 1⟩ .nebenanlage = some .gemeinde
 def landesbeitragHoechstensCent (einfacheBaukostenCent : Nat) : Nat := einfacheBaukostenCent / 2
 
 /-- **Das Land gibt als Beitrag nie mehr als die Hälfte der einfachen Baukosten.** -/
-theorem beitrag_hoechstens_haelfte (k : Nat) : 2 * landesbeitragHoechstensCent k ≤ k := by
+theorem beitrag_hoechstens_haelfte_bgld (k : Nat) : 2 * landesbeitragHoechstensCent k ≤ k := by
   simp only [landesbeitragHoechstensCent]; omega
 
 example : landesbeitragHoechstensCent 10000001 = 5000000 := by decide
-example : 2 * landesbeitragHoechstensCent 9 ≤ 9 := beitrag_hoechstens_haelfte 9
+example : 2 * landesbeitragHoechstensCent 9 ≤ 9 := beitrag_hoechstens_haelfte_bgld 9
 
 /-! ## §§ 10, 11 Abs 2, 13 Abs 2 und 14 -/
 
@@ -303,7 +304,7 @@ def inkraftAb : Datum := ⟨2005, 10, 1⟩
 def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
 
 /-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
-theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+theorem vorher_nichts_bgld_baulast {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
   simp [amStichtag, h]
 
 /-- **§ 10 Satz 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/

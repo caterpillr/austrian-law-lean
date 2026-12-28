@@ -51,6 +51,10 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 
 * @nicht-modelliert 20000791/p16/abs4: Festsetzung durch die Behörde auf Antrag, Mitwirkungspflicht
 * @nicht-modelliert 20000791/p17/abs2-4: Verfahren und Aufteilungsschlüssel (Berücksichtigungsgründe ohne Gewichtung)
 * @nicht-modelliert 20000791/p17/abs6: Neufestsetzung bei wesentlicher Änderung nach Verhandlung
+* @nicht-modelliert 20000791/p15/abs1/s1/satz2: Pflicht des Straßenerhalters bei geänderten Grundstücksgrenzen, Verfahren.
+* @nicht-modelliert 20000791/p15/abs4/satz1: Kostentragung der Gemeinde im Ortsbereich an übertragenen Straßen; wegen der Ausnahmen nicht gerechnet, `grunderwerb` gibt dafür `none`.
+* @nicht-modelliert 20000791/p15/abs4/z1-4: Teile der Straße, für die Abs 4 die Gemeinde zahlen lässt; Eingabe `teilNachAbs4` von `grunderwerb`, Zuordnung nicht geprüft.
+* @nicht-modelliert 20000791/p17/abs5/satz1: Vertretung der Beitragsgemeinschaft durch den Obmann.
 -/
 
 -- Modultabelle: §§ 15 bis 17 NÖ Straßengesetz 1999 (Grunderwerb in Ortsbereichen, Mehrkosten durch Unternehmen, Beitragsgemeinschaft) | `bestand_braucht_steigerung`, `gleichstand_waehlt_nicht`
@@ -77,7 +81,11 @@ inductive Traeger where
 
 /-- **§ 15 Abs 1 Satz 1**: die allgemeine Baulast (Bau mit Grunderwerb, Erhaltung mit Winterdienst, Verwaltung), soweit nicht das Gesetz anderes
     bestimmt, nichts anderes vereinbart ist und kein Dritter kraft Rechtstitels zahlen muss.
-    @key 20000791/p15/abs1/satz1 -/
+    @key 20000791/p15/abs1/satz1
+    @key 20000791/p15/abs1/strich1
+    @key 20000791/p15/abs1/strich2
+    @key 20000791/p15/abs1/strich3
+    @key 20000791/p15/abs1/s1/satz1 -/
 def allgemeineBaulast (sonderbestimmung vereinbarungOderDrittertitel : Bool) : Traeger :=
   if sonderbestimmung || vereinbarungOderDrittertitel then .andereRegelung else .strassenerhalter
 
@@ -107,7 +115,7 @@ def landesbeitragHoechstensCent (uebertragen2002 : Bool) (einfacheBaukostenCent 
 def wiederherstellungTraeger (uebertragen2002 : Bool) : Option Traeger := if uebertragen2002 then some .land else none
 
 /-- **Nie mehr als die Hälfte.** -/
-theorem beitrag_hoechstens_haelfte (u : Bool) (k b : Nat) (h : landesbeitragHoechstensCent u k = some b) : 2 * b ≤ k := by
+theorem beitrag_hoechstens_haelfte_noe (u : Bool) (k b : Nat) (h : landesbeitragHoechstensCent u k = some b) : 2 * b ≤ k := by
   cases u <;> simp [landesbeitragHoechstensCent] at h
   omega
 
@@ -118,7 +126,7 @@ example : allgemeineBaulast false false = .strassenerhalter ∧ allgemeineBaulas
     ∧ landesbeitragHoechstensCent true 3000001 = some 1500000 ∧ landesbeitragHoechstensCent false 3000001 = none
     ∧ wiederherstellungTraeger true = some .land ∧ wiederherstellungTraeger false = none := by decide
 example : grunderwerb true false false = some .gemeinde := (ortsbereich_grunderwerb_gdw _ _ _).2 ⟨rfl, rfl⟩
-example : 2 * 3 ≤ 7 := beitrag_hoechstens_haelfte true 7 3 (by decide)
+example : 2 * 3 ≤ 7 := beitrag_hoechstens_haelfte_noe true 7 3 (by decide)
 
 /-! ## § 16: Mehrkosten durch Unternehmen -/
 
@@ -182,7 +190,7 @@ def inkraftAb : Datum := ⟨2015, 6, 9⟩
 def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
 
 /-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
-theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+theorem vorher_nichts_noe_kosten {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
   simp [amStichtag, h]
 
 /-- **§ 15 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/

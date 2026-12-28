@@ -18,7 +18,7 @@ open AustrianLawLean
 
 /-- **Frage:** Wird bei der jährlichen Anpassung der Opferfürsorge auf ganze Euro gerundet?
 **Antwort:** Nein. Gerundet wird auf volle 10 Cent; unter 5 Cent fällt weg, ab 5 Cent wird ergänzt (§ 11a Abs 3 OFG). -/
-theorem frage_rundung : OFG.Anpassung.anpassen 1001 1005 = 1010 ∧ OFG.Anpassung.anpassen 999 1005 = 1000 := by decide
+theorem frage_opferfuersorge_rundung : OFG.Anpassung.anpassen 1001 1005 = 1010 ∧ OFG.Anpassung.anpassen 999 1005 = 1000 := by decide
 
 /-- **Frage:** Ich hatte im Oktober 2022 eine einkommensabhängige Rente von 1 100 € nach dem Opferfürsorgegesetz, keine
 anrechenbare Pension, und mein Richtsatz lag darüber. Gab es 450 € Teuerungsausgleich?
@@ -43,7 +43,7 @@ theorem frage_mitversichert :
 Auszahlung war am 3. November 2026. Bin ich noch rechtzeitig?
 **Antwort:** Ja. Das rechnerische Ende, der 3. Jänner 2027, ist ein Sonntag; die Frist reicht bis Montag, den 4. Jänner 2027
 (§ 16 Abs 3 OFG, § 33 Abs 2 AVG). -/
-theorem frage_zwei_monate : OFG.Verfahren.neubemessungRechtzeitig {} ⟨2026, 11, 3⟩ ⟨2027, 1, 4⟩ = some .ja := by
+theorem frage_opferfuersorge_zwei_monate : OFG.Verfahren.neubemessungRechtzeitig {} ⟨2026, 11, 3⟩ ⟨2027, 1, 4⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.OpferfuersorgeLeistungen

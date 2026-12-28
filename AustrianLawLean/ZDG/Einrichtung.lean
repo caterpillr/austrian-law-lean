@@ -89,6 +89,16 @@ Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSi
 * @nicht-modelliert 10005603/p39/abs2: Meldung der Vorgesetzten an den Rechtsträger, ohne Zahl.
 * @nicht-modelliert 10005603/p39/abs3: Gleichstellung mit anzeigeberechtigten Organen.
 * @nicht-modelliert 10005603/p39/abs4: ärztliche Überprüfung bei Zweifeln; die 24 Tage stehen in `meldepflicht`.
+* @nicht-modelliert 10005603/p4/abs1/satz1: Anerkennung auf Antrag durch den Landeshauptmann, Zuständigkeit und Verfahren.
+* @nicht-modelliert 10005603/p4/abs1/satz2: Einleitung zum Inhalt des Anerkennungsbescheides.
+* @nicht-modelliert 10005603/p4/abs1/z1/satz1-2: Inhalt des Bescheides: Dienstleistungen der Zivildienstpflichtigen.
+* @nicht-modelliert 10005603/p4/abs1/z3: Inhalt des Bescheides: Zuordnung zu einem Gebiet.
+* @nicht-modelliert 10005603/p4/abs1/z4: Inhalt des Bescheides: Einsatzstellen und Plätze.
+* @nicht-modelliert 10005603/p4/abs1/z5: Inhalt des Bescheides: Feststellung zur Beherrschung; Rechtsfolge im Modell nicht gerechnet.
+* @nicht-modelliert 10005603/p39/abs1/satz1: Einleitung der Pflichten des Rechtsträgers; die Meldepflicht der Z 1 steht in `meldepflicht`.
+* @nicht-modelliert 10005603/p39/abs1/z2: Aufzeichnungen über Dienstabwesenheiten, Verweis auf §§ 23a und folgende.
+* @nicht-modelliert 10005603/p39/abs1/z3: Aufzeichnungen über qualifizierte Tätigkeiten, Verweis.
+* @nicht-modelliert 10005603/p39/abs1/z4: Mitwirkung bei der Bekanntgabe der Vertrauensperson, Verweis auf § 37d Abs 4.
 * Der Inhalt des Anerkennungsbescheids außer Z 2 (§ 4 Abs 1), das Ausbildungsmodul (§ 4 Abs 3a, 3b), das Anhörungsrecht und die
   Zuständigkeit (§ 4 Abs 5 übrige Sätze), das Verzeichnis (Abs 6).
 * Die Belehrungs-, Einschulungs- und Fürsorgepflichten des § 38 Abs 1 bis 4, 5, 6 und 7 und die Aufzeichnungs- und Mitwirkungspflichten
@@ -314,7 +324,8 @@ example : neuePlaetzeGesperrt 899 false ⟨2027, 1, 4⟩ = some true ∧ neuePla
 /-- § 38 Abs 5a: Darf die Person am Tag `stichtag` die Vorgesetztenfunktion ausüben? `letzte`: Tag der letzten positiven, nachgewiesenen
     Absolvierung des Moduls. Vor Juli 2019 `none`.
     @key 10005603/p38/abs5a/satz2
-    @key 10005603/p38/abs5a/satz3 -/
+    @key 10005603/p38/abs5a/satz3
+    @key 10005603/p38/abs5a/satz1 -/
 def vorgesetztenfunktionZulaessig (letzte : Option Datum) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag abJuli2019 then none
   else some (match letzte with

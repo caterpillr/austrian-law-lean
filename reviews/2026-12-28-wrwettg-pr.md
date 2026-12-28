@@ -6,7 +6,7 @@ gelesen: FM-GwG §§ 7, 17, 19, 20 (§§ 17 und 20 auch zum Stichtag 1. Septembe
 
 ## Klasse 1: falsches Ergebnis
 
-1. **`Sorgfalt.pflicht`, Satz `Sorgfalt.verdacht_reicht`, Befund „Die Schwellen sind nur ein Fall“:** § 21b Abs 7 Satz 1 wendet § 20 Abs 1
+1. **`Sorgfalt.pflicht`, Satz `Sorgfalt.verdacht_reicht_wette`, Befund „Die Schwellen sind nur ein Fall“:** § 21b Abs 7 Satz 1 wendet § 20 Abs 1
    FM-GwG sinngemäß an. Dessen Satz 2: Liegt ein meldepflichtiger Sachverhalt nahe und kann die Verpflichtete vernünftigerweise davon
    ausgehen, dass die Anwendung der Sorgfaltspflichten die Verfolgung der Begünstigten behindern könnte, hat sie „die Anwendung der
    Sorgfaltspflichten gegenüber Kunden auszusetzen und haben stattdessen die Geldwäschemeldestelle umgehend mittels Verdachtsmeldung zu
@@ -30,7 +30,7 @@ gelesen: FM-GwG §§ 7, 17, 19, 20 (§§ 17 und 20 auch zum Stichtag 1. Septembe
    sind Aufträge über Geldausgänge zu unterlassen“ (Modell: `.offen` ohne Unterscheidung Einsatz/Gewinn); Abs 1 nach abgegebener Meldung
    keine weitere Abwicklung. Vorschlag: Eingaben ergänzen oder Ergebnis und Befund ausdrücklich „nach § 21b Abs 2 Satz 1 und 2 allein“
    nennen und die drei Regeln unter „Nicht modelliert“ mit Inhalt anführen.
-5. **`Fragen.WettenSorgfalt.frage_beschlagnahme`:** „bleiben die Geräte bis zur Entscheidung weg?“ Die Antwort lässt § 23 Abs 4 Satz 1 weg:
+5. **`Fragen.WettenSorgfalt.frage_wette_beschlagnahme`:** „bleiben die Geräte bis zur Entscheidung weg?“ Die Antwort lässt § 23 Abs 4 Satz 1 weg:
    Ohne schriftlichen Bescheid binnen eines Monats gilt die Verfügung als aufgehoben. Satz ergänzen.
 
 ## Klasse 3: Lücken
@@ -46,8 +46,8 @@ gelesen: FM-GwG §§ 7, 17, 19, 20 (§§ 17 und 20 auch zum Stichtag 1. Septembe
 
 ## Klasse 4: Prosa und Form
 
-9. `Modultabelle`-Zeilen und Befunde führen Sätze an, die nur eine Definition entfalten (`meldung_nie_offenlegen`, `zehn_jahre`,
-   `keine_beratung_statt_strafe`, `ohne_nachweis_keine_auszahlung`, `kunden_ohne_vorstrafen_beim_jugendschutz`). `zehn_jahre` vergleicht
+9. `Modultabelle`-Zeilen und Befunde führen Sätze an, die nur eine Definition entfalten (`meldung_nie_offenlegen`, `zehn_jahre_wette`,
+   `keine_beratung_statt_strafe`, `ohne_nachweis_keine_auszahlung`, `kunden_ohne_vorstrafen_beim_jugendschutz`). `zehn_jahre_wette` vergleicht
    nichts mit sieben Jahren.
 10. `Verbote.ziffer` und `Aufsicht.vorlaeufigeBeschlagnahme` geben `none` sowohl für „nicht erfüllt“ als auch für „vor dem Geltungsbeginn“.
     Bei der vorläufigen Beschlagnahme ist zudem vorausgesetzt, dass Übertretungen vorliegen; das im Docstring nennen.
@@ -73,7 +73,7 @@ Alle Funde gegen die Normtexte geprüft (§§ 7 und 20 FM-GwG in der Fassung BGB
 
 | Nr. | Erledigung |
 |---|---|
-| 1 | Eingabe `pruefungWuerdeWarnen`, Funktion `aussetzenUndMelden`, Satz `warnung_setzt_aus`; `verdacht_reicht` nur ohne Warngefahr; Befund ergänzt. |
+| 1 | Eingabe `pruefungWuerdeWarnen`, Funktion `aussetzenUndMelden`, Satz `warnung_setzt_aus`; `verdacht_reicht_wette` nur ohne Warngefahr; Befund ergänzt. |
 | 2 | Eingabe `risikobasiertFaellig`; im Muster `nein` als Annahme genannt. |
 | 3 | Antwort und Docstring von `meldungOffenlegen` nach § 20 Abs 2 FM-GwG gefasst. |
 | 4 | Ergebnis und Befund ausdrücklich nach § 21b Abs 2 Satz 1 und 2 allein; die Regeln des § 17 mit Inhalt unter „Nicht modelliert“. |

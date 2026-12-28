@@ -152,7 +152,7 @@ erscheint (`gesichert`) oder zwingende gesetzliche Bestimmungen oder das öffent
 def gewerbeBeguenstigung (ausweis schonBeansprucht : Bool) (gesichert ausgeschlossen : Wertung) : Wertung :=
   if !ausweis || schonBeansprucht then .nein else Wertung.und gesichert.nicht ausgeschlossen.nicht
 
-theorem nur_einmal (g a : Wertung) : gewerbeBeguenstigung true true g a = .nein := rfl
+theorem gewerbebeguenstigung_nur_einmal (g a : Wertung) : gewerbeBeguenstigung true true g a = .nein := rfl
 
 example : gewerbeBeguenstigung true false .nein .nein = .ja ∧ gewerbeBeguenstigung false false .nein .nein = .nein ∧
     gewerbeBeguenstigung true false .offen .nein = .offen ∧ gewerbeBeguenstigung true false .nein .ja = .nein ∧

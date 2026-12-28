@@ -72,7 +72,7 @@ theorem frage_stmk_einwendung :
 
 /-- **Frage:** Ihre Zufahrt in Salzburg wird seit 25 Jahren von allen ungehindert benützt, weil es dringend nötig ist, und nicht bloß auf Grund von Wegerechten. Dürfen Sie sie 2026 einfach für den öffentlichen Verkehr absperren?
 **Antwort:** Nein. Nach zwanzig Jahren allgemeiner Benützung wegen eines dringenden Verkehrsbedürfnisses darf nicht ausgeschlossen werden, außer bei Bringungsanlagen. Nach der Rechtsprechung kann das durch eine spätere Hinderung wieder verloren gehen; hier ist keine angenommen. -/
-theorem frage_sbg_zufahrt :
+theorem frage_sbg_strassenzufahrt :
     SbgStrG.Benuetzung.ausschlussUnzulaessig ⟨2026, 9, 1⟩ false
       { SbgStrG.Benuetzung.beispiel with uebung := some (⟨2001, 9, 1⟩, ⟨2026, 9, 1⟩) } = some .ja := by
   decide +kernel

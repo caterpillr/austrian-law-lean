@@ -165,7 +165,7 @@ def inkraftAb : Datum := ⟨2002, 10, 18⟩
 def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
 
 /-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
-theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+theorem vorher_nichts_sbg_genossenschaft {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
   simp [amStichtag, h]
 
 /-- **§ 32 Abs 5 Satz 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/

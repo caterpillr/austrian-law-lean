@@ -47,7 +47,7 @@ Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §21"` und je `§21d`, `§21f`, 
 ## Befunde
 
 * **Die Schwellen sind nur ein Fall von mehreren** (§ 21d Abs 1 und 7): Bei Verdacht, bei Zweifeln an früheren Identitätsdaten, bei
-  Begründung einer Geschäftsbeziehung, bei geänderten Umständen und bei Kontaktpflichten (§ 21d Abs 7) gelten die Sorgfaltspflichten auch bei einem Einsatz von einem Cent (`verdacht_reicht`).
+  Begründung einer Geschäftsbeziehung, bei geänderten Umständen und bei Kontaktpflichten (§ 21d Abs 7) gelten die Sorgfaltspflichten auch bei einem Einsatz von einem Cent (`verdacht_reicht_wette`).
 * **Bei Verdacht kann Prüfen verboten sein** (§ 21b Abs 7 mit § 20 Abs 1 FM-GwG): Könnte die Prüfung die Verfolgung behindern, ist
   sie auszusetzen und stattdessen zu melden (`warnung_setzt_aus`).
 * **Vereinfachung ist eine Befugnis, keine Pflicht**, und sie lässt die Überwachung stehen (§ 21e Abs 1 und 2, Wortlaut; nicht gerechnet). Sobald die
@@ -141,7 +141,7 @@ def musterVorgang : Vorgang :=
 
 /-- Befund: Bei Verdacht gelten die Sorgfaltspflichten unabhängig von den Beträgen (lit d), für jeden Vorgang ab dem
     7. August 2019, solange die Prüfung nicht warnen könnte. -/
-theorem verdacht_reicht (s : Datum) (v : Vorgang) (hs : Datum.lt s geltungAb = false) (h : v.verdacht = true)
+theorem verdacht_reicht_wette (s : Datum) (v : Vorgang) (hs : Datum.lt s geltungAb = false) (h : v.verdacht = true)
     (hw : v.pruefungWuerdeWarnen = .nein) : pflicht s v = some .ja := by
   unfold pflicht
   simp only [hs, h, hw, Bool.or_true, Bool.true_or, Wertung.ofBool, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
@@ -164,7 +164,7 @@ example : pflicht ⟨2026, 3, 1⟩ { musterVorgang with verdacht := true, pruefu
     aussetzenUndMelden ⟨2019, 8, 6⟩ musterVorgang = none := by decide
 
 example : pflicht ⟨2026, 3, 1⟩ { musterVorgang with verdacht := true } = some .ja :=
-  verdacht_reicht _ _ (by decide) rfl rfl
+  verdacht_reicht_wette _ _ (by decide) rfl rfl
 
 /-- Beispiele (Grenzen): 1 000 Euro Einsatz nein, 1 000,01 Euro ja; 2 000 Euro Gewinn nein, 2 000,01 Euro ja; zwei Einsätze zu je
     600 Euro hängen an „zeitnah“; vor dem 7. August 2019 keine Antwort. -/

@@ -43,7 +43,7 @@ open ZDG.Erloeschen in
 /-- **Frage:** Sie haben Ihren Zivildienst geleistet und wollen zur Polizei. Können Sie die Zivildienstpflicht erlöschen lassen, ohne
     nachher Grundwehrdienst zu leisten? **Antwort:** Ja, wenn die Voraussetzungen vorliegen: unter anderem die Eignungserklärung der
     Personalstelle und dass nur der Zivildienst im Weg steht. -/
-theorem frage_polizei :
+theorem frage_zivildienst_polizei :
     voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .ja ∧
     grundwehrdienstNach .erloeschen6b 6 9 = 0 := by
   decide
@@ -69,7 +69,7 @@ open ZDG.Aenderung in
 /-- **Frage:** Hält eine Beschwerde gegen Ihre Zuweisung diese von selbst auf? **Antwort:** Nein. Die aufschiebende Wirkung gibt es nur auf
     Antrag, wenn keine zwingenden öffentlichen Interessen entgegenstehen und der Vollzug nach Abwägung der berührten Interessen ein
     unverhältnismäßiger Nachteil wäre. -/
-theorem frage_beschwerde : aufschiebendeWirkung .zuweisung false .nein .ja ⟨2027, 1, 4⟩ = some .nein ∧
+theorem frage_zivildienst_beschwerde : aufschiebendeWirkung .zuweisung false .nein .ja ⟨2027, 1, 4⟩ = some .nein ∧
     aufschiebendeWirkung .zuweisung true .nein .ja ⟨2027, 1, 4⟩ = some .ja := by
   decide
 

@@ -92,7 +92,7 @@ open WrWettG.Aufsicht in
     **Antwort:** Ja, als Eigentümer können Sie mit Nachweis Ihres Eigentums Beschwerde erheben (§ 23 Abs 4), und die Beschwerde hat
     keine aufschiebende Wirkung (§ 23 Abs 6). Ergeht über die Beschlagnahme aber nicht binnen eines Monats ein schriftlicher
     Bescheid, gilt sie als aufgehoben (§ 23 Abs 4). -/
-theorem frage_beschlagnahme :
+theorem frage_wette_beschlagnahme :
     beschwerdeGegenBeschlagnahme ⟨2026, 3, 1⟩ .eigentuemer true = some true ∧ beschwerdeAufschiebend ⟨2026, 3, 1⟩ = some false := by
   decide
 

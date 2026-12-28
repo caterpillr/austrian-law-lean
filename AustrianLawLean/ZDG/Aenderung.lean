@@ -56,9 +56,9 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 
 * **Erst die andere Tätigkeit im Haus** (`andere_taetigkeit_schliesst_wechsel_aus`): Fehlen Eignung oder Bedarf und ist eine andere
   Tätigkeit in derselben Einrichtung möglich, ist kein Wechsel nach Z 2 oder Z 3 geboten.
-* **Beschwerde bremst nicht von selbst** (`ohne_antrag_keine_wirkung`): Gegen Zuweisung und Entlassung gibt es die aufschiebende Wirkung nur
+* **Beschwerde bremst nicht von selbst** (`ohne_antrag_keine_wirkung_zdg`): Gegen Zuweisung und Entlassung gibt es die aufschiebende Wirkung nur
   auf Antrag.
-* **Der Monatserste zählt** (`beginn_ist_monatserster`): Ist der Dienstantritt zum ordentlichen Zivildienst erst nach dem Ersten
+* **Der Monatserste zählt** (`beginn_ist_monatserster_zdg`): Ist der Dienstantritt zum ordentlichen Zivildienst erst nach dem Ersten
   vorgeschrieben, gilt der Erste dieses Monats als Beginn der Ableistung.
 
 ## Annahmen und Lesarten
@@ -76,6 +76,9 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 * @nicht-modelliert 10005603/p2a/abs1: Einrichtung der Zivildienstserviceagentur.
 * @nicht-modelliert 10005603/p2a/abs2: Sitz.
 * @nicht-modelliert 10005603/p2a/abs3: Leitung und Geschäftseinteilung.
+* @nicht-modelliert 10005603/p19/abs3/satz2: Auftrag zur weiteren Zuweisung ‚sobald wie möglich‘, ohne Frist.
+* @nicht-modelliert 10005603/p2a/abs4/satz1: Zuständigkeit des Bundesverwaltungsgerichts, ohne Merkmal, das eine Folge ändert.
+* @nicht-modelliert 10005603/p2a/abs4/satz3: Erstreckung auf Vorlageanträge; `aufschiebendeWirkung` hat dafür keine eigene Eingabe.
 * Wer beantragt (§ 19 Abs 1), das amtsärztliche Gutachten (§ 19 Abs 2), die Parteistellung (§ 20), die weitere Zuweisung für die
   Restdienstzeit (§ 19 Abs 3 Satz 2), die aufschiebende Wirkung anderer Bescheide (allgemeines Verfahrensrecht).
 * Die Vorlageanträge der Beschwerdevorentscheidung (§ 2a Abs 4 Satz 3): dieselbe Regel, hier nicht als eigene Funktion.
@@ -83,7 +86,7 @@ seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR402709
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2a, 11, 17 bis 19 ZDG (Änderung der Zuweisung, aufschiebende Wirkung, Beginn) | `andere_taetigkeit_schliesst_wechsel_aus`, `beginn_ist_monatserster`
+-- Modultabelle: §§ 2a, 11, 17 bis 19 ZDG (Änderung der Zuweisung, aufschiebende Wirkung, Beginn) | `andere_taetigkeit_schliesst_wechsel_aus`, `beginn_ist_monatserster_zdg`
 
 namespace AustrianLawLean.ZDG.Aenderung
 
@@ -212,12 +215,12 @@ def aufschiebendeWirkung (b : Bescheid) (antrag : Bool) (zwingendeInteressen unv
     | _ => some (if antrag then zwingendeInteressen.nicht.und unverhaeltnismaessig else .nein)
 
 /-- Befund: Ohne Antrag gibt es keine aufschiebende Wirkung. -/
-theorem ohne_antrag_keine_wirkung (b : Bescheid) (z u : Wertung) (t : Datum) (hb : b ≠ .anderer) (ht : Datum.lt t abNovelle2014 = false) :
+theorem ohne_antrag_keine_wirkung_zdg (b : Bescheid) (z u : Wertung) (t : Datum) (hb : b ≠ .anderer) (ht : Datum.lt t abNovelle2014 = false) :
     aufschiebendeWirkung b false z u t = some .nein := by
   cases b <;> simp_all [aufschiebendeWirkung]
 
 example : aufschiebendeWirkung .zuweisung false .nein .ja ⟨2027, 1, 4⟩ = some .nein :=
-  ohne_antrag_keine_wirkung _ _ _ _ (by decide) (by decide)
+  ohne_antrag_keine_wirkung_zdg _ _ _ _ (by decide) (by decide)
 
 /-- Befund: Zwingende öffentliche Interessen verhindern die Wirkung, gleich wie groß der Nachteil ist. -/
 theorem zwingende_interessen_nein (b : Bescheid) (a : Bool) (u : Wertung) (t : Datum) (hb : b ≠ .anderer)
@@ -249,11 +252,11 @@ def beginnAbleistung (antritt : Datum) (ordentlich : Bool) : Option Datum :=
 def dienstverhaeltnisBegonnen (antritt heute : Datum) : Bool := Datum.le antritt heute
 
 /-- Befund: Beim ordentlichen Zivildienst ist der Beginn der Monatserste des Antrittsmonats. -/
-theorem beginn_ist_monatserster (a : Datum) (h : Datum.lt a abNovelle2005 = false) :
+theorem beginn_ist_monatserster_zdg (a : Datum) (h : Datum.lt a abNovelle2005 = false) :
     beginnAbleistung a true = some ⟨a.jahr, a.monat, 1⟩ := by
   simp [beginnAbleistung, h]
 
-example : beginnAbleistung ⟨2027, 3, 2⟩ true = some ⟨2027, 3, 1⟩ := beginn_ist_monatserster ⟨2027, 3, 2⟩ (by decide)
+example : beginnAbleistung ⟨2027, 3, 2⟩ true = some ⟨2027, 3, 1⟩ := beginn_ist_monatserster_zdg ⟨2027, 3, 2⟩ (by decide)
 
 /-- Beispiele: Antritt vorgeschrieben für den 2. März: Ableistung zählt ab 1. März, Zivildienstleistender ist man erst ab 2. März. Beim außerordentlichen
     Zivildienst zählt der Antrittstag. -/
