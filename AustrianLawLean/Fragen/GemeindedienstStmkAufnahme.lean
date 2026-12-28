@@ -33,16 +33,17 @@ Gemeinde aufgenommen werden?
 **Antwort:** Nein. -/
 theorem frage_gemeinderat : Aufnahme.gemeinderatGesperrt true true = true := by decide
 
-/-- **Frage:** Sie vertreten auf Anordnung 40 Tage lang eine höher bewertete Stelle, davon 40 Tage, weil die Person auf
+/-- **Frage:** Sie vertreten auf Anordnung 40 Tage lang eine höher bewertete Stelle, die ganze Zeit, weil die Person auf
 Erholungsurlaub ist. Bekommen Sie dafür eine Verwendungsabgeltung?
 **Antwort:** Nein. Für die Zeit der Urlaubsvertretung gebührt keine. -/
-theorem frage_urlaubsvertretung : Zulagen.abgeltungGebuehrt 40 40 = .nein := by decide
+theorem frage_urlaubsvertretung : Zulagen.abgeltungGebuehrt false 40 40 = .nein := by decide
 
 /-- **Frage:** Sie haben vier Jahre lang eine Verwendungsentschädigung von 1.000 Euro bezogen und werden wegen einer
 Organisationsänderung abberufen; für die neue Stelle ist keine vorgesehen. Bekommen Sie eine Ergänzungszulage?
 **Antwort:** Ja, 750 Euro (75 vH), bis spätere Vorrückungen oder Zulagen sie aufzehren. -/
 theorem frage_ergaenzungszulage :
-    Zulagen.nichtZuVertreten .organisation = .ja ∧ Zulagen.ergaenzung 100000 48 false = 75000 := by decide
+    Zulagen.nichtZuVertreten .organisation = .ja ∧ Zulagen.mindestensJahre ⟨2023, 1, 1⟩ ⟨2026, 12, 31⟩ 3 = true ∧ Zulagen.mindestensJahre ⟨2023, 1, 1⟩ ⟨2026, 12, 31⟩ 6 = false ∧
+    Zulagen.ergaenzung 100000 true false false false = 75000 := by decide
 
 /-- **Frage:** Sie bezahlen eine Kur zur Gänze selbst. Muss die Gemeinde Sie dafür vom Dienst befreien?
 **Antwort:** Nein, jedenfalls nicht nach § 25 Abs 1: Ein Sozialversicherungsträger oder ein Landesinvalidenamt muss die Kosten
@@ -50,8 +51,8 @@ tragen oder einen Beitrag leisten. -/
 theorem frage_kur_selbst :
     Befreiung.kurBefreiung ⟨2027, 1, 4⟩ false .moorbad true true .nein = some .nein := by decide
 
-/-- **Frage:** Ihre Kur wird von der Krankenkasse bezahlt und ärztlich überwacht, die Dienststelle beruft sich auf zwingende
-dienstliche Gründe. Steht die Dienstbefreiung trotzdem zu?
+/-- **Frage:** Ihre Kur wird von der Krankenkasse bezahlt und ärztlich überwacht, und es stehen zwingende
+dienstliche Gründe entgegen. Steht die Dienstbefreiung trotzdem zu?
 **Antwort:** Nein. Stehen zwingende dienstliche Gründe entgegen, entfällt der Anspruch. -/
 theorem frage_kur_gruende :
     Befreiung.kurBefreiung ⟨2027, 1, 4⟩ true .kneipp true true .ja = some .nein := by decide
@@ -68,7 +69,7 @@ theorem frage_dienstpruefung (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fr
     Aufnahme.wiederholungZulaessig r k ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ 2 = some .nein :=
   Aufnahme.keine_dritte_wiederholung r k _ _ 2 (by decide) (by decide)
 
-/-- **Frage:** Ein Jahr nach Beginn Ihrer Kur endet Ihr befristeter Vertrag. Verlängert die Kur das Dienstverhältnis?
+/-- **Frage:** Ihr befristeter Vertrag läuft während Ihrer Kur ab. Verlängert sich das Dienstverhältnis dadurch nach § 34?
 **Antwort:** Nein. Es endet mit dem Ablauf der Zeit, für die es eingegangen wurde, oder früher. -/
 theorem frage_befristung (ablauf : Nat) (frueher : Option Nat) : Befreiung.ende ablauf frueher ≤ ablauf :=
   Befreiung.zeitablauf_nie_spaeter ablauf frueher

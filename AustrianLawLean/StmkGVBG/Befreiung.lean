@@ -24,7 +24,8 @@ sein Ende gefunden hat.“
 ## Geltungsbeginn
 
 § 25 steht in seiner Fassung seit dem 1. Jänner 1967 (§ 43 Abs 3 Z 1, LGBl. Nr. 118/1968, lit b), § 34 seit dem 20. August
-2002 (§ 43 Abs 11). Die Funktionen geben davor `none`.
+2002 (§ 43 Abs 11). `kurBefreiung` und `heimBefreiung` geben vor 1967 `none`; `ende` nimmt kein Datum und gilt für die
+geltende Fassung.
 
 ## Lesarten
 
@@ -40,18 +41,22 @@ keine. Wortsuchen und das Landesverwaltungsgericht wurden nicht abgefragt.
 ## Befunde
 
 * **Ohne Kostenträger keine Kur (`ohne_kostentraeger_nein`):** Wer die Kur selbst zur Gänze bezahlt, hat keinen Anspruch auf
-  Dienstbefreiung nach Abs 1.
+  Dienstbefreiung nach Abs 1 (die Kur selbst bleibt ihm unbenommen).
 
 ## Nicht modelliert
 
 * Ob das ‚Landesinvalidenamt‘ heute eine andere Stelle meint: Der Text nennt es, das Modell nimmt ‚Träger zahlt‘ als Tatsache.
+* Abs 2: Annahme, dass ein Sozialversicherungsträger oder ein Landesinvalidenamt zur völligen Herstellung der Gesundheit
+  einweist.
+* Ob andere Gesetze den Ablauf einer Befristung hemmen (§ 34).
+* @nicht-modelliert 20001642/p25/abs3: Fiktion als Abwesenheit wegen Krankheit, ohne eigene Rechnung.
 * Die Folge der Fiktion des Abs 3 für die Entgeltfortzahlung: siehe `StmkGVBG.Entgeltfortzahlung` (§ 24).
 * § 33 (Endigungsarten): in `StmkGVBG.Aufloesung` und `StmkGVBG.Ende` nur teilweise.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 34 GVBG (Steiermark) | `ohne_kostentraeger_nein`, `zeitablauf_nie_spaeter`
+-- Modultabelle: §§ 25, 34 GVBG (Steiermark) | `ohne_kostentraeger_nein`
 
 namespace AustrianLawLean.StmkGVBG.Befreiung
 
@@ -79,29 +84,24 @@ def kurTatsachen (traegerZahlt : Bool) (art : Kur) (ueberwacht antrag : Bool) : 
 /-- § 25 Abs 1: Ist Dienstbefreiung zu gewähren? `zwingend`: zwingende dienstliche Gründe stehen entgegen. `none` vor 1967.
 
 @key 20001642/p25/abs1 -/
-def kurBefreiung (tag : Datum) (traegerZahlt : Bool) (art : Kur) (ueberwacht antrag : Bool) (zwingend : Wertung) :
+def kurBefreiung (stichtag : Datum) (traegerZahlt : Bool) (art : Kur) (ueberwacht antrag : Bool) (zwingend : Wertung) :
     Option Wertung :=
-  if tag.lt ⟨1967, 1, 1⟩ then none else
+  if stichtag.lt ⟨1967, 1, 1⟩ then none else
   some (Wertung.und (Wertung.ofBool (kurTatsachen traegerZahlt art ueberwacht antrag)) (Wertung.nicht zwingend))
 
 /-- Ohne Kostenträger gibt es keine Befreiung, auch ohne entgegenstehende Gründe. -/
-theorem ohne_kostentraeger_nein (tag : Datum) (art : Kur) (u a : Bool) (z : Wertung) (h : tag.lt ⟨1967, 1, 1⟩ = false) :
-    kurBefreiung tag false art u a z = some .nein := by
+theorem ohne_kostentraeger_nein (stichtag : Datum) (art : Kur) (u a : Bool) (z : Wertung) (h : stichtag.lt ⟨1967, 1, 1⟩ = false) :
+    kurBefreiung stichtag false art u a z = some .nein := by
   cases a <;> cases z <;> simp [kurBefreiung, h, kurTatsachen, Wertung.und, Wertung.ofBool, Wertung.nicht]
 
 /-- § 25 Abs 2: Genesungsheim. `eingriffOderSchwereErkrankung`: Anlass der Einweisung; `kostenSatzungsgemaess`: getragen.
 
 @key 20001642/p25/abs2 -/
-def heimBefreiung (tag : Datum) (eingewiesen eingriffOderSchwereErkrankung kostenSatzungsgemaess antrag : Bool)
+def heimBefreiung (stichtag : Datum) (eingewiesen eingriffOderSchwereErkrankung kostenSatzungsgemaess antrag : Bool)
     (zwingend : Wertung) : Option Wertung :=
-  if tag.lt ⟨1967, 1, 1⟩ then none else
+  if stichtag.lt ⟨1967, 1, 1⟩ then none else
   some (Wertung.und (Wertung.ofBool (antrag && eingewiesen && eingriffOderSchwereErkrankung && kostenSatzungsgemaess))
     (Wertung.nicht zwingend))
-
-/-- § 25 Abs 3: Zählt die Dienstbefreiung als Abwesenheit wegen Krankheit?
-
-@key 20001642/p25/abs3 -/
-def giltAlsKrankheit (befreit : Wertung) : Wertung := befreit
 
 /-- § 34: Ende eines befristeten oder zweckbefristeten Dienstverhältnisses als Tageszahl. `ablauf`: letzter Tag der Zeit oder Tag
 des Abschlusses der Arbeit; `frueher`: Ende durch einen anderen Grund des § 33.
@@ -112,7 +112,7 @@ def ende (ablauf : Nat) (frueher : Option Nat) : Nat :=
   | some f => min f ablauf
   | none => ablauf
 
-/-- Das Dienstverhältnis endet nie nach dem Ablauf der Zeit. -/
+/-- Ausgewiesen (folgt aus der Definition): Das Dienstverhältnis endet nie nach dem Ablauf der Zeit. -/
 theorem zeitablauf_nie_spaeter (ablauf : Nat) (f : Option Nat) : ende ablauf f ≤ ablauf := by
   unfold ende; cases f <;> simp <;> omega
 
@@ -128,7 +128,6 @@ example : kurBefreiung ⟨2027, 1, 4⟩ false .kneipp true true .nein = some .ne
   ohne_kostentraeger_nein _ _ _ _ _ (by decide)
 example : heimBefreiung ⟨2027, 1, 4⟩ true true true true .nein = some .ja := by decide
 example : heimBefreiung ⟨2027, 1, 4⟩ true false true true .nein = some .nein := by decide
-example : giltAlsKrankheit .ja = .ja := by decide
 example : ende 100 (some 40) = 40 ∧ ende 100 (some 140) = 100 ∧ ende 100 none = 100 := by decide
 example : ende 100 (some 140) ≤ 100 := zeitablauf_nie_spaeter _ _
 
