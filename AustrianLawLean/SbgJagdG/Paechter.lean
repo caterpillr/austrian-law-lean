@@ -21,7 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Funktionen mit `stichtag` rechnen ab dem Beginn der zitierten Fassung und sagen davor `none`. Vor dem 16. Oktober 2019
+Funktionen mit `stichtag` sagen vor dem 16. Oktober 2019 `none`; `ausscheiden` wendet zwischen diesem Tag und dem 4. Mai 2024
+die damals geltende Fassung des § 26 an (ohne Zustimmung zur Fortsetzung). Vor dem 16. Oktober 2019
 verlangte § 25 Abs 1 Eigenberechtigung statt Entscheidungsfähigkeit und Volljährigkeit; vor dem 4. Mai 2024 verlangte § 26
 Abs 6 für die Fortsetzung durch ein einzelnes Mitglied keine Zustimmung des Verpächters. Verträge vor 1994: § 161 Abs 5.
 
@@ -45,7 +46,9 @@ betreffenden Schriftstücke zustellen (Zustellungen modelliert das Modul nicht).
 * § 26 Abs 2 bis 5 (Vertrag, Vorlage, Aufnahme), § 27 Abs 3 Satz 2 (Zahl der zugelassenen Personen).
 * § 25 Abs 1 lit c (Jagdgesellschaft, dazu § 26).
 * § 35 Abs 2 Satz 2 (Anhörungen); die Wertungen „Bedenken“ sind Eingaben.
-* § 25 Abs 4 und 5 (Jagdkarte während der Pacht); § 37 `Pachtende` führt nur die Auflösungsgründe.
+* § 25 Abs 4 und 5 (Jagdkarte während der Pacht); die Auflösungsgründe stehen in `Pachtende`.
+* § 20 Abs 3 (Wahl des Vorsitzes), § 21 Abs 2 (Eigentümerversammlung) und Abs 3 Satz 4 (neue Sitzung binnen eines Monats),
+  § 22 (Abs 1 Satz 2: Urkunden brauchen zwei Unterschriften), § 26 Abs 6 Satz 1 (Zustimmung zum Ausscheiden, Anzeige).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -71,7 +74,8 @@ def kommissionGroesse : Option Nat → Option Nat
   | none => some 8
   | some n => if 6 ≤ 2 * n ∧ 2 * n ≤ 12 then some (2 * n) else none
 
-/-- § 20 Abs 1: ein Mitglied, das die Gemeinde entsendet, vier ohne Ortsausschuss. -/
+/-- § 20 Abs 1: Zahl der von der Gemeinde entsendeten Mitglieder: so viele wie der Ortsausschuss hat, ohne Ortsausschuss
+vier. -/
 def vonDerGemeinde (ortsausschuss : Option Nat) : Nat := ortsausschuss.getD 4
 
 /-- Eine Sitzung der Jagdkommission. -/
@@ -80,6 +84,8 @@ structure Sitzung where
   einladung : Datum
   /-- Tag der Sitzung. -/
   sitzung : Datum
+  /-- Vom Vorsitzenden eingeladen. -/
+  vomVorsitzenden : Bool
   /-- Schriftlich eingeladen. -/
   schriftlich : Bool
   /-- Mit den Verhandlungsgegenständen. -/
@@ -92,7 +98,7 @@ structure Sitzung where
 /-- § 21 Abs 3 Satz 1: Gültigkeit eines Beschlusses: schriftliche Einladung mit den Gegenständen eine Woche vorher (**Lesart**:
 sieben Tage zwischen Einladung und Sitzung) und mindestens die Hälfte anwesend. -/
 def beschlussfaehig (s : Sitzung) : Bool :=
-  s.schriftlich && s.mitGegenstaenden && decide (s.einladung.toTag + 7 ≤ s.sitzung.toTag) && decide (s.mitglieder ≤ 2 * s.anwesend)
+  s.vomVorsitzenden && s.schriftlich && s.mitGegenstaenden && decide (s.einladung.toTag + 7 ≤ s.sitzung.toTag) && decide (s.mitglieder ≤ 2 * s.anwesend)
 
 /-- § 21 Abs 3 Satz 2 und 3: Stimmenmehrheit der abgegebenen Ja- und Nein-Stimmen (**Lesart**: Enthaltungen zählen nicht);
 bei Gleichstand entscheidet die Meinung, der der Vorsitzende beigetreten ist. -/
@@ -126,11 +132,20 @@ def pachtfaehig (stichtag : Datum) (a : Art) (s : Ausschluss) : Option Wertung :
   if Datum.lt stichtag seit2019 then none else
     some ((Wertung.ofBool (artErfuellt a && !s.vorperiode)).und s.unfaehig.nicht)
 
-/-- § 25 Abs 1 letzter Satz: Ein Jagdeinschluss kann in Ausübung des Vorpachtrechts auch von einer physischen Person mit
-Jagdleiter gepachtet werden, die selbst keine Jagdkarte hat. -/
-def einschlussPachtfaehig (stichtag : Datum) (art : Art) (jagdleiterBestellt : Bool) : Option Bool :=
+/-- § 25 Abs 1 letzter Satz mit Abs 2 und 3: Darf der Jagdeinschluss verpachtet werden? Die Ausschlüsse gelten auch hier.
+Wer die Voraussetzungen seiner Art erfüllt, wie bei `pachtfaehig`. Darüber hinaus kann in Ausübung des Vorpachtrechts eine
+physische Person mit Jagdleiter pachten; die Jagdkarte braucht sie dann nicht. Ob sie auch ohne Entscheidungsfähigkeit,
+Volljährigkeit oder trotz eines Verweigerungsgrundes pachten kann, ist `offen`. -/
+def einschlussPachtfaehig (stichtag : Datum) (a : Art) (s : Ausschluss) (jagdleiterBestellt vorpachtrecht : Bool) :
+    Option Wertung :=
   if Datum.lt stichtag seit2019 then none else
-    some (artErfuellt art || (match art with | .physisch .. => jagdleiterBestellt | .juristisch _ => false))
+    let art : Wertung :=
+      if artErfuellt a then .ja else
+        match a with
+        | .physisch e alter _ v =>
+          if jagdleiterBestellt && vorpachtrecht then (if e && decide (18 ≤ alter) && !v then .ja else .offen) else .nein
+        | .juristisch _ => .nein
+    some ((art.und (Wertung.ofBool !s.vorperiode)).und s.unfaehig.nicht)
 
 /-! ## Jagdgesellschaft (§ 26) -/
 
@@ -144,16 +159,23 @@ inductive Pachtfolge where
   | fortsetzbar
   /-- § 26 Abs 6 Satz 2: von der Jagdbehörde aufzulösen. -/
   | aufzuloesen
+  /-- Hängt an der offenen Wertung nach § 25 Abs 2. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 6: Folge, wenn `verbleibende` Mitglieder bleiben. `geeignet` ist § 25 Abs 2 für das oder die Verbleibenden
-(auf Dauer), `verpaechterStimmtZu` die Zustimmung zur Fortsetzung (seit 4. Mai 2024 nötig). -/
-def ausscheiden (stichtag : Datum) (verbleibende : Nat) (geeignet verpaechterStimmtZu : Bool) : Option Pachtfolge :=
+/-- § 26 Abs 6 Satz 2 bis 4: Folge, wenn `verbleibende` Mitglieder bleiben. **Annahme**: Das Ausscheiden selbst ist wirksam,
+der Verpächter hat ihm also nach Satz 1 zugestimmt (bzw. das Mitglied ist weggefallen). `geeignet` ist die Voraussetzung
+des § 25 Abs 2 für das oder die Verbleibenden (auf Dauer), `verpaechterStimmtZu` die Zustimmung zur Fortsetzung durch das
+einzelne Mitglied (seit 4. Mai 2024). -/
+def ausscheiden (stichtag : Datum) (verbleibende : Nat) (geeignet : Wertung) (verpaechterStimmtZu : Bool) :
+    Option Pachtfolge :=
   if Datum.lt stichtag seit2019 then none
   else if verbleibende = 0 then some .erloschen
   else if verbleibende = 1 then
-    if geeignet && (verpaechterStimmtZu || Datum.lt stichtag seit2024) then some .fortsetzbar else some .erloschen
-  else if geeignet then some .bleibt else some .aufzuloesen
+    if verpaechterStimmtZu || Datum.lt stichtag seit2024 then
+      some (match geeignet with | .ja => .fortsetzbar | .nein => .erloschen | .offen => .offen)
+    else some .erloschen
+  else some (match geeignet with | .ja => .bleibt | .nein => .aufzuloesen | .offen => .offen)
 
 /-- § 26 Abs 6 Satz 5: Die Jagdbehörde kann ein Mitglied ausschließen: Verweigerungsgrund nach § 44 oder Karte nicht bis
 31. März verlängert. -/
@@ -187,9 +209,10 @@ inductive Ueberlassung where
   /-- Ein Teil: Zustimmung der Jagdkommission, Genehmigung der Behörde (Eignung, keine Bedenken). -/
   | teil (kommission genehmigt : Bool)
 
-/-- § 35: Zulässig? Die ganze Fläche nur beim Jagdeinschluss oder Abrundungsflächen (Abs 1 Satz 3, dort verbietet Abs 1 nichts);
-ein Teil nur mit Zustimmung und Genehmigung. -/
-def ueberlassungZulaessig : Ueberlassung → Bool
+/-- § 35: Steht Abs 1 oder 2 nicht entgegen? Die ganze Fläche darf nur beim Jagdeinschluss oder bei Abrundungsflächen
+überlassen werden (Abs 1 Satz 3 nimmt sie vom Verbot aus; anderes, das entgegensteht, prüft das Modell nicht); ein Teil
+nur mit Zustimmung und Genehmigung. -/
+def ueberlassungNichtVerboten : Ueberlassung → Bool
   | .ganz j => j
   | .teil k g => k && g
 
@@ -205,10 +228,13 @@ example : kommissionGroesse (some 3) = some 6 ∧ kommissionGroesse (some 6) = s
     kommissionGroesse (some 7) = none := by decide
 
 /-- § 21 Abs 3: genau eine Woche Vorlauf und genau die Hälfte genügen. -/
-example : beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, true, true, 8, 4⟩ = true ∧
-    beschlussfaehig ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 9⟩, true, true, 8, 4⟩ = false ∧
-    beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, true, true, 8, 3⟩ = false ∧
-    beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, false, true, 8, 8⟩ = false := by decide +kernel
+example : beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, true, true, true, 8, 4⟩ = true ∧
+    beschlussfaehig ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 9⟩, true, true, true, 8, 4⟩ = false ∧
+    beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, true, true, true, 8, 3⟩ = false ∧
+    beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, true, false, true, 8, 8⟩ = false ∧
+    beschlussfaehig ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩, false, true, true, 8, 8⟩ = false := by decide +kernel
+/-- Zur **Lesart** ohne Enthaltungen: 3 Ja, 2 Nein, 3 Enthaltungen gelten als angenommen. -/
+example : angenommen 3 2 false = true := by decide
 example : angenommen 4 3 false = true ∧ angenommen 4 4 true = true ∧ angenommen 4 4 false = false ∧
     angenommen 3 4 true = false := by decide
 
@@ -223,16 +249,22 @@ example : pachtfaehig ⟨2026, 1, 1⟩ (.physisch true 18 true false) ⟨.nein, 
     pachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 true false) ⟨.nein, true⟩ = some .nein ∧
     pachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 true false) ⟨.offen, false⟩ = some .offen ∧
     pachtfaehig ⟨2019, 10, 15⟩ (.juristisch true) ⟨.nein, false⟩ = none := by decide
-example : einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) true = some true ∧
-    einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) false = some false ∧
-    einschlussPachtfaehig ⟨2019, 10, 15⟩ (.physisch true 40 false false) true = none := by decide
+example : einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) ⟨.nein, false⟩ true true = some .ja ∧
+    einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) ⟨.nein, false⟩ false true = some .nein ∧
+    einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) ⟨.nein, false⟩ true false = some .nein ∧
+    einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 40 false false) ⟨.nein, true⟩ true true = some .nein ∧
+    einschlussPachtfaehig ⟨2026, 1, 1⟩ (.physisch true 10 false true) ⟨.nein, false⟩ true true = some .offen ∧
+    einschlussPachtfaehig ⟨2019, 10, 15⟩ (.physisch true 40 false false) ⟨.nein, false⟩ true true = none := by decide
 
 /-- § 26 Abs 6: Bleibt genau eines, ist die Pacht erloschen oder fortsetzbar; bei zweien läuft sie weiter. -/
 theorem gesellschaft_rest_eins :
-    ausscheiden ⟨2026, 1, 1⟩ 1 true false = some .erloschen ∧ ausscheiden ⟨2026, 1, 1⟩ 1 true true = some .fortsetzbar ∧
-    ausscheiden ⟨2024, 5, 3⟩ 1 true false = some .fortsetzbar ∧ ausscheiden ⟨2026, 1, 1⟩ 2 true false = some .bleibt ∧
-    ausscheiden ⟨2026, 1, 1⟩ 2 false true = some .aufzuloesen ∧ ausscheiden ⟨2026, 1, 1⟩ 0 true true = some .erloschen := by
+    ausscheiden ⟨2026, 1, 1⟩ 1 .ja false = some .erloschen ∧ ausscheiden ⟨2026, 1, 1⟩ 1 .ja true = some .fortsetzbar ∧
+    ausscheiden ⟨2024, 5, 3⟩ 1 .ja false = some .fortsetzbar ∧ ausscheiden ⟨2026, 1, 1⟩ 2 .ja false = some .bleibt ∧
+    ausscheiden ⟨2026, 1, 1⟩ 2 .nein true = some .aufzuloesen ∧ ausscheiden ⟨2026, 1, 1⟩ 0 .ja true = some .erloschen := by
   decide
+example : ausscheiden ⟨2026, 1, 1⟩ 1 .offen true = some .offen ∧ ausscheiden ⟨2026, 1, 1⟩ 1 .offen false = some .erloschen ∧
+    ausscheiden ⟨2026, 1, 1⟩ 3 .offen true = some .offen ∧ ausscheiden ⟨2026, 1, 1⟩ 1 .nein true = some .erloschen ∧
+    ausscheiden ⟨2019, 10, 15⟩ 2 .ja true = none := by decide
 example : mitgliedAusschliessbar false true = false ∧ mitgliedAusschliessbar false false = true := by decide
 /-- § 26 Abs 7: am dritten Jahrestag frei, einen Tag davor nicht; durch Tod immer. -/
 example : ausgeschiedenHaftungsfrei ⟨2023, 5, 10⟩ ⟨2026, 5, 10⟩ false = true ∧
@@ -243,8 +275,8 @@ example : jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) f
     jagdleiterBestellbar ⟨2026, 1, 1⟩ (.juristisch true) false .ja = some .nein ∧
     jagdleiterBestellbar ⟨2019, 10, 15⟩ (.juristisch true) false .ja = none ∧
     stellvertreterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja false = some .nein ∧
-    ueberlassungZulaessig (.ganz false) = false ∧ ueberlassungZulaessig (.ganz true) = true ∧
-    ueberlassungZulaessig (.teil true false) = false ∧ ueberlassungZulaessig (.teil true true) = true ∧
+    ueberlassungNichtVerboten (.ganz false) = false ∧ ueberlassungNichtVerboten (.ganz true) = true ∧
+    ueberlassungNichtVerboten (.teil true false) = false ∧ ueberlassungNichtVerboten (.teil true true) = true ∧
     genehmigungZuErteilen .ja .nein = .ja ∧ genehmigungZuErteilen .ja .ja = .nein := by decide
 
 end AustrianLawLean.SbgJagdG.Paechter
