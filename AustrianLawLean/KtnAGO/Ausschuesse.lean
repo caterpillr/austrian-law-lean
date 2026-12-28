@@ -47,7 +47,7 @@ Zitate (wörtlich, Auszüge):
 ## Geltungsbeginn
 
 § 26 gilt in der gelesenen Fassung seit 1. April 2015 und nach dem RIS bis 28. Februar 2027: Die Änderungen der Abs 2 bis 5a und
-des § 26a durch LGBl. Nr. 104/2022 treten nach dessen Art. II Abs 2 erst ‚mit Beginn der auf die Kundmachung dieses Gesetzes
+des § 26a durch LGBl. Nr. 104/2022 treten nach dessen Art. IV Abs 2 erst ‚mit Beginn der auf die Kundmachung dieses Gesetzes
 folgenden Amtsperiode des Gemeinderates‘ in Kraft. Die künftige Fassung ist nicht modelliert; für Tage ab dem 1. März 2027 antworten die
 Funktionen zu § 26 mit Stichtag mit `none`, auch zu Absätzen, die sich nicht ändern; die Regeln ohne Stichtag gelten nur für die
 gelesene Fassung. **Annahme:** Seit der Kundmachung von LGBl. Nr. 104/2022
@@ -122,8 +122,8 @@ def nichtVertreten (anspruch vertreten : List Nat) : List Nat := anspruch.filter
 def erweiterung (kontrollausschuss : Bool) (anspruch vertreten : List Nat) : List Nat :=
   if kontrollausschuss then [] else nichtVertreten anspruch vertreten
 
-/-- § 26 Abs 1: Nach der Erweiterung ist jede anspruchsberechtigte Partei in einem anderen Ausschuss als dem Kontrollausschuss
-vertreten. -/
+/-- § 26 Abs 1: Ist der betrachtete Ausschuss nicht der Kontrollausschuss, so ist nach der Erweiterung jede anspruchsberechtigte
+Partei in ihm vertreten. -/
 theorem nach_erweiterung_vertreten (anspruch vertreten : List Nat) (p : Nat) (h : p ∈ anspruch) :
     p ∈ vertreten ++ erweiterung false anspruch vertreten := by
   by_cases hv : p ∈ vertreten
@@ -147,7 +147,7 @@ example : weiteresKontrollmitglied 2 false = true ∧ weiteresKontrollmitglied 1
     weiteresKontrollmitglied 5 true = false := by decide
 
 /-- § 26 Abs 1 Satz 4: Veränderung oder Verringerung während der Amtsperiode nur mit Zustimmung aller betroffenen
-anspruchsberechtigten Parteien. -/
+anspruchsberechtigten Parteien. Geprüft ist nur diese notwendige Bedingung („nur dann, wenn“). -/
 def veraenderungZulaessig (betroffen zustimmend : List Nat) : Bool := betroffen.all zustimmend.contains
 
 example : veraenderungZulaessig [1, 2] [2, 1, 3] = true ∧ veraenderungZulaessig [1, 2] [1] = false ∧
@@ -338,7 +338,8 @@ example : ∃ p ∈ beispielParteien, p.id = 3 ∧ p.buergermeisterpartei = fals
 
 /-! ## Erste Sitzung, Nachwahl, Ende der Mitgliedschaft (§ 26 Abs 5b, 8, 12) -/
 
-/-- § 26 Abs 5b: erste Einberufung erst, wenn mehr als die Hälfte der Mitglieder gewählt ist. -/
+/-- § 26 Abs 5b: erste Einberufung erst, wenn mehr als die Hälfte der Mitglieder gewählt ist. Geprüft ist nur diese notwendige
+Bedingung. -/
 def ersteSitzungZulaessig (stichtag : Datum) (gewaehlt mitglieder : Nat) : Option Bool :=
   in26 stichtag (decide (mitglieder < 2 * gewaehlt ∧ gewaehlt ≤ mitglieder))
 

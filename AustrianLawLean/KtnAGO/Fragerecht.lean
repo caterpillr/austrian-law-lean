@@ -78,7 +78,7 @@ Frage, wer für die Gemeinde Beschwerde erhebt; die modellierte Mehrheit nach Ab
   (Ordnungsbestimmungen); § 47 Abs 2; § 48 Abs 1, 3 und 4; § 49 Abs 1, 4 und 7; § 50 Abs 1 bis 4.
 -/
 
--- Modultabelle: §§ 29, 41, 41a, 43, 46 bis 50 K-AGO (Sitzungsgeld, Anträge, Anfragen, Fragestunde) | `ersatz_einmal`
+-- Modultabelle: §§ 29, 41, 41a, 43, 46 bis 50 K-AGO (Sitzungsgeld, Anträge, Anfragen, Fragestunde) | `sitzungsgeld`, `verlangenZulaessig`
 
 namespace AustrianLawLean.KtnAGO.Fragerecht
 
@@ -103,12 +103,14 @@ structure Rahmen where
   hoechstens : Nat
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 2: die Stammbeträge des Gesetzestextes, ohne die Anpassung nach Abs 14. -/
+/-- § 29 Abs 2: die Stammbeträge des Gesetzestextes, ohne die Anpassung nach Abs 14. Ein Vergleich damit sagt nichts über den
+heute geltenden, angepassten Rahmen. -/
 def stammRahmen (einwohner : Nat) : Rahmen := if einwohner ≤ 10000 then ⟨7000, 17000⟩ else ⟨16000, 26000⟩
 
 example : stammRahmen 10000 = ⟨7000, 17000⟩ ∧ stammRahmen 10001 = ⟨16000, 26000⟩ := by decide
 
-/-- § 29 Abs 2: Liegt das verordnete Sitzungsgeld im Rahmen? -/
+/-- § 29 Abs 2: Liegt das verordnete Sitzungsgeld im eingegebenen Rahmen? Die Beispiele rechnen gegen den Stammbetrag, nicht gegen
+den nach Abs 14 angepassten. -/
 def imRahmen (stichtag : Datum) (r : Rahmen) (betrag : Nat) : Option Bool :=
   seit beginn29 stichtag (decide (r.mindestens ≤ betrag ∧ betrag ≤ r.hoechstens))
 
@@ -136,7 +138,7 @@ def sitzungsgeld (stichtag : Datum) (betrag : Nat) (f : Funktion) (bezugsberecht
 nur einmal. -/
 def sitzungsgelderJeSitz (teilnehmende betrag : Nat) : Nat := if teilnehmende = 0 then 0 else betrag
 
-/-- § 29 Abs 2: Die Zahl der Ersatzmitglieder am selben Sitz ändert die Summe nicht. -/
+/-- Ausgewiesen (folgt aus der Definition). § 29 Abs 2: Die Zahl der Ersatzmitglieder am selben Sitz ändert die Summe nicht. -/
 theorem ersatz_einmal (n m betrag : Nat) (hn : 0 < n) (hm : 0 < m) :
     sitzungsgelderJeSitz n betrag = sitzungsgelderJeSitz m betrag := by
   unfold sitzungsgelderJeSitz
@@ -174,13 +176,16 @@ eigener Bezug als Vizebürgermeister ruht (er bekommt nicht beides). -/
 example : bezuege 300000 100000 true false = ⟨200000, 300000⟩ ∧ bezuege 300000 100000 false false = ⟨300000, 100000⟩ ∧
     bezuege 300000 100000 true true = ⟨0, 300000⟩ := by decide +kernel
 
-/-- Verhinderung seit `beginn`: Ist sie am Tag `tag` länger als zwei Monate? -/
+/-- Hilfsrechnung ohne eigenen Geltungsbeginn (den prüfen `vertretung` und `zuschlagAbs12`): Ist die Verhinderung seit `beginn` am
+Tag `tag` länger als zwei Monate? -/
 def ueberZweiMonate (beginn tag : Datum) : Bool := Datum.lt (beginn.plusMonate 2) tag
 
 /-- § 29 Abs 11 Satz 2, beide Lesarten des halben Jahres (ab Beginn der Verhinderung oder ab Beginn der weiteren
 Vertretung). -/
-def ruht (beginn tag : Datum) (ausnahmeAbs12 : Bool) : Wertung :=
-  if ausnahmeAbs12 then .nein else if Datum.lt (beginn.plusMonate 8) tag then .ja else if Datum.lt (beginn.plusMonate 6) tag then .offen else .nein
+def ruht (beginn tag : Datum) (ausnahmeAbs12 : Bool) : Option Wertung :=
+  seit beginn29 tag
+    (if ausnahmeAbs12 then .nein else if Datum.lt (beginn.plusMonate 8) tag then .ja
+     else if Datum.lt (beginn.plusMonate 6) tag then .offen else .nein)
 
 /-- § 29 Abs 11 und 12: Fälle. `ausnahmeAbs12`: Gemeinde mit mehr als 10.000 Einwohnern und Bürgermeister ohne Erwerbsberuf. -/
 def vertretung (stichtag : Datum) (beginn : Datum) (ausnahmeAbs12 : Bool) : Option Wertung :=
@@ -195,9 +200,10 @@ def zuschlagAbs12 (stichtag beginn : Datum) (einwohner : Nat) (erwerbsberuf : Bo
 example : vertretung ⟨2026, 3, 16⟩ ⟨2026, 1, 15⟩ false = some .ja ∧ vertretung ⟨2026, 3, 15⟩ ⟨2026, 1, 15⟩ false = some .nein ∧
     vertretung ⟨2026, 3, 16⟩ ⟨2026, 1, 15⟩ true = some .nein := by decide +kernel
 
-example : ruht ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false = .nein ∧ ruht ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false = .offen ∧
-    ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ false = .offen ∧ ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ false = .ja ∧
-    ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ true = .nein := by decide +kernel
+example : ruht ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false = some .nein ∧ ruht ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false = some .offen ∧
+    ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ false = some .offen ∧ ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ false = some .ja ∧
+    ruht ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ true = some .nein ∧
+    ruht ⟨2000, 1, 1⟩ ⟨2001, 1, 1⟩ false = none := by decide +kernel
 
 example : zuschlagAbs12 ⟨2026, 4, 1⟩ ⟨2026, 1, 1⟩ 10001 false 140400 = some 140400 ∧
     zuschlagAbs12 ⟨2026, 4, 1⟩ ⟨2026, 1, 1⟩ 10000 false 140400 = some 0 ∧
@@ -218,7 +224,8 @@ example : verhandlungsgegenstand false false = true ∧ verhandlungsgegenstand f
 def rueckziehungMoeglich (stichtag : Datum) (sitzungBegonnen : Bool) : Option Bool :=
   seit beginn41 stichtag (!sitzungBegonnen)
 
-/-- § 41a Abs 1: Frist zur Berichterstattung erst nach Ablauf von zwei Monaten ab der Zuweisung. -/
+/-- § 41a Abs 1: Frist zur Berichterstattung erst nach Ablauf von zwei Monaten ab der Zuweisung. Geprüft ist nur diese notwendige
+Bedingung; der Gemeinderat „kann“ die Frist setzen. -/
 def fristSetzbar (zuweisung tag : Datum) : Option Bool :=
   seit beginn41a zuweisung (Datum.lt (zuweisung.plusMonate 2) tag)
 
@@ -237,11 +244,11 @@ example : schriftlicheAntwortRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = s
 
 /-! ## Fragestunde (§§ 46 bis 49) -/
 
-/-- § 46 Abs 2: Nach 60 Minuten wird keine weitere Frage aufgerufen. -/
-def weitereFrageAufrufbar (stichtag : Datum) (minuten : Nat) : Option Bool :=
+/-- § 46 Abs 2: Nach 60 Minuten wird keine weitere Frage aufgerufen. `true` heißt nur, dass diese Grenze nicht erreicht ist. -/
+def redezeitOffen (stichtag : Datum) (minuten : Nat) : Option Bool :=
   seit beginn46 stichtag (decide (minuten < 60))
 
-example : weitereFrageAufrufbar ⟨2026, 1, 1⟩ 59 = some true ∧ weitereFrageAufrufbar ⟨2026, 1, 1⟩ 60 = some false := by
+example : redezeitOffen ⟨2026, 1, 1⟩ 59 = some true ∧ redezeitOffen ⟨2026, 1, 1⟩ 60 = some false := by
   decide +kernel
 
 /-- § 47 Abs 3: höchstens zwei Anfragen je Mitglied und Monat; weitere werden zurückgestellt. -/
@@ -264,12 +271,13 @@ example : anfrageZulaessig ⟨2026, 1, 1⟩ true 1 false .ja .ja = some .ja ∧
 
 /-- § 48 Abs 5: Zustellung mindestens eine Woche vor der Fragestunde, sonst nur mit Zustimmung des Befragten. Geprüft ist nur
 diese Frist, nicht die Anwesenheit des Fragestellers (§ 49 Abs 2) und die Dauer der Fragestunde (§ 46 Abs 2). -/
-def aufrufbar (fragestunde zustellung : Datum) (zustimmung : Bool) : Option Wertung :=
+def zustellungReicht (fragestunde zustellung : Datum) (zustimmung : Bool) : Option Wertung :=
   seit beginn48 fragestunde
     (if zustimmung then .ja else vorDemTagRueckwaerts fragestunde zustellung 7)
 
-example : aufrufbar ⟨2027, 1, 18⟩ ⟨2027, 1, 11⟩ false = some .ja ∧ aufrufbar ⟨2027, 1, 18⟩ ⟨2027, 1, 12⟩ false = some .nein ∧
-    aufrufbar ⟨2027, 1, 18⟩ ⟨2027, 1, 17⟩ true = some .ja := by decide +kernel
+example : zustellungReicht ⟨2027, 1, 18⟩ ⟨2027, 1, 11⟩ false = some .ja ∧
+    zustellungReicht ⟨2027, 1, 18⟩ ⟨2027, 1, 12⟩ false = some .nein ∧
+    zustellungReicht ⟨2027, 1, 18⟩ ⟨2027, 1, 17⟩ true = some .ja := by decide +kernel
 
 /-- § 49 Abs 3: je eine Zusatzfrage für jede Gemeinderatspartei ohne den Fragesteller, dazu eine für den Fragesteller. -/
 def zusatzfragen (parteien : Nat) : Nat := if parteien = 0 then 0 else (parteien - 1) + 1
@@ -282,9 +290,13 @@ theorem zusatzfragen_je_partei (n : Nat) : zusatzfragen n = n := by
 def antwortNachVerlangenRechtzeitig (verlangen antwort : Datum) : Option Wertung :=
   seit beginn46 verlangen (binnenTagen verlangen antwort 28)
 
-/-- § 49 Abs 5 Satz 1: Das Verlangen setzt voraus, dass die Anfrage nicht innerhalb von vier Wochen beantwortet werden kann,
-weil keine Sitzung stattfindet oder die Frage nicht aufgerufen wurde. -/
-def verlangenZulaessig (keineSitzung nichtAufgerufen : Bool) : Bool := keineSitzung || nichtAufgerufen
+/-- § 49 Abs 5 Satz 1: Die Anfrage kann nicht innerhalb von vier Wochen nach ihrem Einlangen in einer Fragestunde beantwortet
+werden, weil keine Sitzung stattfindet oder die Frage nicht aufgerufen wurde. War der Fragesteller abwesend, gilt stattdessen
+Abs 6. Vor Ablauf der vier Wochen ist `offen`, ob sie noch beantwortet werden kann. -/
+def verlangenZulaessig (einlangen tag : Datum) (keineSitzung nichtAufgerufen fragestellerAbwesend : Bool) : Option Wertung :=
+  seit beginn46 einlangen
+    (if !(keineSitzung || (nichtAufgerufen && !fragestellerAbwesend)) then .nein
+     else if binnenTagen einlangen tag 28 = .nein then .ja else .offen)
 
 /-- § 49 Abs 6: War der Fragesteller abwesend, ist innerhalb von vier Wochen nach der Fragestunde schriftlich zu antworten. -/
 def antwortBeiAbwesenheitRechtzeitig (fragestunde antwort : Datum) : Option Wertung :=
@@ -292,8 +304,12 @@ def antwortBeiAbwesenheitRechtzeitig (fragestunde antwort : Datum) : Option Wert
 
 example : antwortNachVerlangenRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .ja ∧
     antwortNachVerlangenRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = some .nein ∧
-    antwortBeiAbwesenheitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = some .nein ∧ verlangenZulaessig false false = false := by
-  decide +kernel
+    antwortBeiAbwesenheitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = some .nein := by decide +kernel
+
+example : verlangenZulaessig ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ false true false = some .offen ∧
+    verlangenZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false true false = some .ja ∧
+    verlangenZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false true true = some .nein ∧
+    verlangenZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false false false = some .nein := by decide +kernel
 
 /-! ## Geschäftsordnung (§ 50 Abs 5) -/
 

@@ -148,17 +148,20 @@ structure Wahl where
   /-- Die Wahl wurde für nichtig erklärt. -/
   nichtig : Bool
 
-/-- § 21 Abs 1 Satz 1: Einberufung binnen vier Wochen nach der Wahl; bei Nichtigerklärung ist davon abzusehen; mit Einspruch
-sagt der Text nichts über die Frist. -/
+/-- § 21 Abs 1 Satz 1: Einberufung binnen vier Wochen nach der Wahl. Bei Nichtigerklärung ist von der Einberufung abzusehen; eine
+Fristversäumnis ordnet der Text dafür nicht an, und mit Einspruch sagt er nichts über die Frist: beides `offen`. -/
 def einberufungRechtzeitig (w : Wahl) (einberufen : Datum) : Option Wertung :=
   seit beginn21 w.wahltag
-    (if w.nichtig then .nein else if w.einspruch then .offen else binnenTagen w.wahltag einberufen 28)
+    (if w.nichtig || w.einspruch then .offen else binnenTagen w.wahltag einberufen 28)
 
 /-- § 21 Abs 1 Satz 2: Die Einberufung hat so zu erfolgen, dass der Gemeinderat innerhalb von sechs Wochen nach der Wahl zur
-ersten Sitzung zusammentreten kann; gerechnet wird der Tag der Sitzung. -/
+ersten Sitzung zusammentreten kann; gerechnet wird der Tag der Sitzung. Bei Nichtigerklärung oder Einspruch `offen`. -/
 def ersteSitzungRechtzeitig (w : Wahl) (sitzung : Datum) : Option Wertung :=
   seit beginn21 w.wahltag
-    (if w.nichtig then .nein else if w.einspruch then .offen else binnenTagen w.wahltag sitzung 42)
+    (if w.nichtig || w.einspruch then .offen else binnenTagen w.wahltag sitzung 42)
+
+/-- Nach Nichtigerklärung der Wahl ist auch eine frühe Einberufung weder rechtzeitig noch verspätet. -/
+example : einberufungRechtzeitig ⟨⟨2027, 2, 28⟩, false, true⟩ ⟨2027, 3, 10⟩ = some .offen := by decide +kernel
 
 /-- § 21 Abs 1 Satz 3: Nach einem Einspruch darf bis eine Woche nach Zustellung der Entscheidung der Landeswahlbehörde nicht
 einberufen werden. Die Antwort sagt nur, ob die Sperre vorbei ist. -/
@@ -241,7 +244,7 @@ structure Geloebnis where
 Beschränkung oder Vorbehalt. -/
 def geloebnisAbgelegt (g : Geloebnis) : Bool := g.worte && !g.vorbehalt
 
-/-- § 21 Abs 6 Satz 2: Die religiöse Beteuerung ändert nichts. -/
+/-- Ausgewiesen (folgt aus der Definition). § 21 Abs 6 Satz 2: Die religiöse Beteuerung ändert nichts. -/
 theorem religioes_unerheblich (w v r s : Bool) : geloebnisAbgelegt ⟨w, v, r⟩ = geloebnisAbgelegt ⟨w, v, s⟩ := rfl
 
 /-- § 21 Abs 6a: Vor dem Gelöbnis nur die Vorsitzführung nach Abs 2. -/
@@ -262,7 +265,7 @@ structure Kandidatur where
 /-- § 21 Abs 7: die Gemeinderatspartei leitet sich vom Wahlvorschlag ab. -/
 def gemeinderatspartei (k : Kandidatur) : Nat := k.wahlvorschlag
 
-/-- § 21 Abs 7: Spätere Erklärungen ändern die Zugehörigkeit nicht. -/
+/-- Ausgewiesen (folgt aus der Definition). § 21 Abs 7: Spätere Erklärungen ändern die Zugehörigkeit nicht. -/
 theorem parteiaustritt_unerheblich (w : Nat) (a b : Option Nat) : gemeinderatspartei ⟨w, a⟩ = gemeinderatspartei ⟨w, b⟩ := rfl
 
 /-! ## Beginn und Ende des Mandates (§ 30) -/
@@ -294,7 +297,7 @@ def wirksamTag (v : Verzicht) : Datum :=
 def verzichtWirksamAb (v : Verzicht) : Option (Option Datum) :=
   seit beginn30 v.einlangen (if v.schriftlich && v.eigenhaendig then some (wirksamTag v) else none)
 
-/-- § 30 Abs 3 Satz 3: Bedingungen haben keine Wirkung. -/
+/-- Ausgewiesen (folgt aus der Definition). § 30 Abs 3 Satz 3: Bedingungen haben keine Wirkung. -/
 theorem bedingung_unwirksam (s e : Bool) (d : Datum) (g : Option Datum) (a b : Bool) :
     verzichtWirksamAb ⟨s, e, d, g, a⟩ = verzichtWirksamAb ⟨s, e, d, g, b⟩ := rfl
 
@@ -332,8 +335,10 @@ structure Mitglied where
   /-- Eintritt verzögert vom ersten bis zum letzten Tag, und ob schuldhaft. -/
   eintrittVerzoegert : Option (Datum × Datum)
   schuldhaft : Wertung
-  /-- Ferngeblieben vom ersten bis zum letzten versäumten Sitzungstag. -/
+  /-- Zeitraum des Fernbleibens, vom ersten bis zum letzten versäumten Sitzungstag. -/
   ferngeblieben : Option (Datum × Datum)
+  /-- Innerhalb dieses Zeitraumes wurde an einer Sitzung teilgenommen; dann ist er nicht „ununterbrochen“. -/
+  dazwischenTeilgenommen : Bool
   triftigerGrund : Wertung
   /-- Schriftliche Aufforderung des Bürgermeisters nach § 27 Abs 3 mit Hinweis auf die Rechtsfolgen. -/
   aufgefordert : Bool
@@ -344,11 +349,13 @@ def verzoegert (m : Mitglied) : Wertung :=
   | some (a, b) => Wertung.und (zweiMonate a b) m.schuldhaft
   | none => .nein
 
-/-- § 31 Abs 1 lit c zweiter Fall. -/
+/-- § 31 Abs 1 lit c zweiter Fall, für den eingegebenen Zeitraum: Er muss ununterbrochen sein. -/
 def abwesend (m : Mitglied) : Wertung :=
   match m.ferngeblieben with
-  | some (a, b) => Wertung.und (Wertung.und (zweiMonate a b) (Wertung.nicht m.triftigerGrund))
-      (if m.aufgefordert then .ja else .offen)
+  | some (a, b) =>
+      if m.dazwischenTeilgenommen then .nein
+      else Wertung.und (Wertung.und (zweiMonate a b) (Wertung.nicht m.triftigerGrund))
+        (if m.aufgefordert then .ja else .offen)
   | none => .nein
 
 /-- § 31 Abs 1: Ist ein Grund für den Mandatsverlust gegeben? Das ist noch kein Verlust (Abs 2). -/
@@ -359,12 +366,13 @@ def verlustGrund (stichtag : Datum) (m : Mitglied) : Option Wertung :=
 
 /-- Beispieldaten: ein Mitglied, das zwei Monate ohne triftigen Grund fehlte. -/
 def musterFern : Mitglied :=
-  ⟨false, false, false, none, .offen, some (⟨2027, 1, 10⟩, ⟨2027, 3, 10⟩), .nein, true⟩
+  ⟨false, false, false, none, .offen, some (⟨2027, 1, 10⟩, ⟨2027, 3, 10⟩), false, .nein, true⟩
 
 example : verlustGrund ⟨2027, 3, 11⟩ musterFern = some .ja ∧
     verlustGrund ⟨2027, 3, 11⟩ { musterFern with triftigerGrund := .ja } = some .nein ∧
     verlustGrund ⟨2027, 3, 11⟩ { musterFern with ferngeblieben := none, geloebnisVerweigert := true } = some .ja ∧
     verlustGrund ⟨2027, 3, 11⟩ { musterFern with aufgefordert := false } = some .offen ∧
+    verlustGrund ⟨2027, 3, 11⟩ { musterFern with dazwischenTeilgenommen := true } = some .nein ∧
     verlustGrund ⟨2013, 12, 31⟩ musterFern = none := by decide +kernel
 
 /-- § 30 Abs 2: die Gründe, aus denen das Mandat endet. Der Mandatsverlust zählt erst mit der Erklärung (§ 31 Abs 1 und 2),
