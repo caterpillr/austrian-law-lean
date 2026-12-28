@@ -55,8 +55,9 @@ am 30. Juni 2025 und am 13. November 2026 (`LTI40049782`, `LTI40049783`) ohne ih
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 135 und 141: kein Rechtssatz (LVwG zu § 141: ein
-Treffer ohne Rechtssatzwortlaut zu diesem Modul). Die Entscheidungstexte wurden nicht durchsucht; ein Erkenntnis zu einer Verbandsumlage
+Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 129, 134 bis 138, 141 und 142: zu §§ 129 bis 138 kein
+Treffer (LVwG zu § 141: ein Treffer ohne Rechtssatzwortlaut zu diesem Modul). VwGH 13. 10. 2015, Ra 2015/01/0184 (zu § 142) betrifft die
+Parteistellung im Aufsichtsverfahren, die nicht modelliert ist. Die Entscheidungstexte wurden nicht durchsucht; ein Erkenntnis zu einer Verbandsumlage
 (LVwG-2018/23/0748-11, Abwasserverband) betrifft die frühere Fassung und ist nicht ausgewertet.
 
 ## Lesarten

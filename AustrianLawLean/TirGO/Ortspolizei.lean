@@ -38,7 +38,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 18 und 60. VwGH 13. 10. 2009, 2009/17/0020,
+Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 18, 60, 60b und 60d (zu §§ 60b und 60d kein Treffer). VwGH 13. 10. 2009, 2009/17/0020,
 ECLI:AT:VWGH:2009:2009170020.X01, betrifft die frühere Fassung (Anschlag an der Amtstafel, Einsicht im Gemeindeamt nur für unzumutbar
 große Teile). Nicht auf die heutige Kundmachung im RIS übertragen. LVwG-Entscheidungstexte zu §§ 18 und 60 sind nicht ausgewertet.
 

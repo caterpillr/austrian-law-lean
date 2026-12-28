@@ -42,7 +42,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 70, 72 und 73. Das Gemeindegut ist vielfach als
+Abgefragt am 28. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zu ‚GdO Tir 2001‘ §§ 70, 72, 73, 75, 81, 85, 86 und 87 (zu den §§ 72, 73, 75, 81 und 85 bis 87
+kein Treffer). Das Gemeindegut ist vielfach als
 Gemeindegutsagrargemeinschaft reguliert; dann gelten die Regeln des Tiroler Flurverfassungslandesgesetzes 1996, die dieses Modell nicht
 prüft (§ 74 lässt die Bodenreformvorschriften unberührt).
 
