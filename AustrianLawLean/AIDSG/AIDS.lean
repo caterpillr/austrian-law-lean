@@ -83,6 +83,7 @@ Abs 2 und 2a am 7. Dezember 2003) ist gelesen; § 6 selbst ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 1 bis 4, 9, 12 AIDS-G 1993 | `meldepflichtig`, `meldeberechtigtePflicht`, `gewerblichVerboten`, `strafrahmenAm`
 
 namespace AustrianLawLean.AIDSG
 

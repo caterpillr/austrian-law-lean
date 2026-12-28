@@ -74,6 +74,7 @@ gelesen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 1 bis 3, 8 CHlG | `anspruchslage`, `rentenBeginn`, `letzterLeistungstag`
 
 namespace AustrianLawLean.ConHG.Hilfeleistungen
 
