@@ -145,7 +145,266 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BgldSHG/Ansprueche.lean",
-        "AustrianLawLean/BgldSHG/Ersatz.lean"
+        "AustrianLawLean/BgldSHG/Ersatz.lean",
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40026448",
+      "hash": "sha256:227a6c5abe28fa4515c6a45553da1a622ebd72a8fb53bf84a69cf449c53784fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40026449",
+      "hash": "sha256:097f4330078c6ed1969e32d632f4b695a88e74bb44d177c0566d59d43b8a6fa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40026451",
+      "hash": "sha256:dba7da983d30778fa8df62fed70d652a154e1f730a8620c41a54b3666fab9854",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40028979",
+      "hash": "sha256:118b1c3f8bdb57763cf46b1a2b1e649300f54fcb1d38d28016c1cca110c53974",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ],
+      "historisch": [
+        "LBG40026452"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40026453",
+      "hash": "sha256:92fa5fa16554aff83538ebf3eba239035366067dc9b5d253f2aa3262267ec8c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40026454",
+      "hash": "sha256:28e6b2f581abc90922e478de54c1d7afd8acd927ebabd8772ec9f7c544e3dcbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40026455",
+      "hash": "sha256:24fd7783f6a99132ddfe52d95f4a87beba5f7922c208fd42ddec75fbd73a8d09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40026456",
+      "hash": "sha256:aa28136f12ad1babaecf21d80a45cfd133231ef61fc3ab65f0bc61c5ee90d7f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40028980",
+      "hash": "sha256:2ffa151bb90d0103d0ad9fc797c1a179a64a307854970a13a8ba14553795640d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Leistungen.lean"
+      ],
+      "historisch": [
+        "LBG40026457"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40026458",
+      "hash": "sha256:a8ef3c2aa2d70d17a629e5d262489dc5fc3af9aee490604983d2e7f795af83a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40026459",
+      "hash": "sha256:870c7ab54558fe5ade1458a5a00d2ef2971b192fc8e7875ea34cc6ddca79549a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40026461",
+      "hash": "sha256:1996966cea52ca31767759f46f8869ff013a682a2e9590fae980f4d8e324ce53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40026463",
+      "hash": "sha256:987383953825c633f611d6f4299fa76eff4053247906a712b468700cc3d23708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40026475",
+      "hash": "sha256:070162e60ebdd5ea16fbd4232cbe30b5b65110498ce5f0a225987152df052dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG40026480",
+      "hash": "sha256:acce37590f2d9d3e6fe179044ea7dfbc8114e5ae8fed18d91440a331785ce497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LBG40026481",
+      "hash": "sha256:a5dfb152bfc1f0c89670f5868d313b6a776b0f94f49d206682b5dc02b480b81e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40026484",
+      "hash": "sha256:e1389643a071ee7effe2da594ed06074fb12438adaf00afe4dbf877d8d69d44c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG40026485",
+      "hash": "sha256:6a9d4ed5112f9384b559e9663a6902238d97f3d511396a6483cecbf26972afd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Verfahren.lean"
       ]
     }
   ]
