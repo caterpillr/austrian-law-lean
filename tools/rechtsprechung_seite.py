@@ -1240,7 +1240,7 @@ def uebersicht_html(daten: Daten, z: dict | None = None) -> str:
             '<th data-art="zahl" data-filter="zahl">Module</th><th data-filter="text">Gerichte</th></tr>')
     return "\n".join([
         "<h1>Rechtsprechung</h1>",
-        f"<p>Ein Gesetz sagt selten alles. Hier stehen {anzahl} Rechtssätze von OGH, VwGH, VfGH und anderen Gerichten, die das Projekt "
+        f"<p>{anzahl} Rechtssätze von OGH, VwGH, VfGH und anderen Gerichten, die das Projekt "
         "heranzieht, geordnet nach Gesetz: im Wortlaut und mit einer kurzen Erklärung, was daraus für das Modell folgt.</p>",
         f'<div class="table-wrap"><table class="sortierbar"><thead>{kopf}</thead><tbody>{"".join(zeilen)}</tbody></table></div>',
         '<p>Das ist eine Auswahl, keine vollständige Sammlung. Ein Rechtssatz zählt je Gesetz einmal. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft.</p>'])

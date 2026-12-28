@@ -84,7 +84,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modus.open
 // Suche über die Titel aller Seiten: das Feld steht sofort da, Code und Verzeichnis kommen erst beim ersten Fokus
 const feld = document.createElement('div');
 feld.className = 'suche';
-feld.innerHTML = '<input type="search" placeholder="Seite suchen" aria-label="Seite suchen" autocomplete="off"><ul hidden></ul>';
+feld.innerHTML = '<input type="search" placeholder="Suchen" aria-label="Seiten, Fragen und Paragraphen suchen" autocomplete="off"><ul hidden></ul>';
 marke.after(feld);
 const ein = feld.firstChild as HTMLInputElement;
 let suche: Promise<unknown> | undefined;
@@ -136,8 +136,8 @@ const tabellenSuche = document.querySelector<HTMLElement>('main .tabellensuche')
 if (tabellenSuche) import('./tabellensuche').then((m) => m.einrichten(tabellenSuche));
 const beispiele = document.getElementById('beispiele');
 if (beispiele) import('./beispiele').then((m) => m.einrichten(beispiele));
-const mandate = document.getElementById('mandatsrechner');  // Seite „Nationalratswahl“
-if (mandate) import('./rechner/mandate').then((m) => m.einrichten(mandate));
+const mandate = document.getElementById('mandatsrechner');  // Seite „Mandatsrechner“
+if (mandate) import('./rechner/wahl').then((m) => { m.einrichten(mandate); m.landEinrichten(document.getElementById('landesrechner')!); });
 const gruppenKarte = document.querySelector<HTMLElement>('.gruppen-karte');  // Karte einer Gesetzesgruppe: Hover und Fokus
 if (gruppenKarte) import('./gruppenkarte').then((m) => m.einrichten(gruppenKarte));
 const karte = document.getElementById('umfang-karte');

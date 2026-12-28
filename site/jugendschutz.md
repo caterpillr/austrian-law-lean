@@ -1,12 +1,8 @@
 # Jugendschutz: Was gilt in welchem Bundesland?
 
-Jugendschutz ist Landesrecht: Jedes der neun Länder hat ein eigenes Gesetz. Unter 16 gibt es überall Ausgehzeiten, unter 18 überall Grenzen
-bei Alkohol und Tabak. Die Sperrzeiten enden um 5 Uhr früh; bei Tirols Gasthaus- und Veranstaltungsregeln und bei Salzburgs Kino und Theater nehmen wir das an
-([Modell](AustrianLawLean/Jugendschutz/Uebersicht.lean)).
+Unter 16 gibt es überall Ausgehzeiten, unter 18 überall Grenzen bei Alkohol und Tabak. Das Nähere regelt jedes der neun Länder selbst.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Wie lange darf man allein draußen sein?
 
@@ -25,6 +21,8 @@ Diese Zeiten gelten an allgemein zugänglichen Orten, ohne Begleitung und ohne b
 | Tirol | bis 23 Uhr | bis 1 Uhr | keine Uhrzeit | [§ 13 TJG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042152/LTI40042152.html) · [Modell](AustrianLawLean/TJG/Querschnitt.lean) |
 | Vorarlberg | bis 23 Uhr | bis 1 Uhr | keine Uhrzeit | [§ 12 Vbg. KJG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037290/LVB40037290.html) · [Modell](AustrianLawLean/VbgKJG/Querschnitt.lean) |
 | Wien | bis 23 Uhr | bis 1 Uhr | keine Uhrzeit | [§ 8 WrJSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40013307/LWI40013307.html) · [Modell](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) |
+
+Die Sperrzeiten enden um 5 Uhr früh; bei Tirols Gasthaus- und Veranstaltungsregeln und bei Salzburgs Kino und Theater nehmen wir das an ([Modell](AustrianLawLean/Jugendschutz/Uebersicht.lean)).
 
 Mit den Eltern gilt keine dieser Uhrzeiten ([Modell](AustrianLawLean/Jugendschutz/Allaussagen.lean)). In [Oberösterreich](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40019668/LOO40019668.html) und der
 [Steiermark](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40022866/LST40022866.html) aber nur, wenn das mit dem Jugendschutz vereinbar ist und das Kind nicht gefährdet wird. In der Steiermark bestimmen

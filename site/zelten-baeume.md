@@ -4,9 +4,7 @@ Dürfen Sie hier zelten, im Auto schlafen oder den Baum im Garten fällen? Das r
 und oft erst Ihre Gemeinde. Strafhöhen und Abgaben stehen hier nicht. Verhalten auf der Straße:
 [Lärm und Betteln](laerm-betteln.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Zelten und Schlafen im Wohnmobil außerhalb von Campingplätzen
 

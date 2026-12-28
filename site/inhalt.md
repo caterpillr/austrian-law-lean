@@ -1,4 +1,4 @@
-# Was bisher erfasst ist
+# Gesetze nach Themen
 
 Alle erfassten Gesetze mit ihren wichtigsten Sätzen: <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Was als Nächstes kommt, steht im
 [Plan](plan.html).

@@ -1,14 +1,14 @@
 # Was schon erfasst ist
 
-Jeder Kasten ist ein geltendes Gesetz oder eine Verordnung, je größer, desto mehr Bestimmungen hat sie. **Je dunkler das Grün, desto mehr davon ist
+Jeder Kasten ist ein geltendes Gesetz oder eine Verordnung, je mehr Bestimmungen, desto größer. **Je dunkler das Grün, desto mehr davon ist
 erfasst**; grau heißt noch nichts. **Blau** ist, was das Projekt nicht nachbaut: Verträge mit anderen Ländern und Lehrpläne. Das zählt beim Anteil
 nicht mit; für viele Verträge gibt es aber eine [Übersicht nach Land und Thema](vertraege.html). Links steht das
 Bundesrecht, daneben das Recht der neun Länder.
 
+<!-- UMFANG_KARTE -->
+
 Die Karte zeigt den **Umfang, nicht die Qualität** (siehe [Haftungsausschluss](index.html#haftungsausschluss)). Vieles bleibt vorerst grau: Das
 Projekt beginnt bei den Bestimmungen, die im Alltag wichtig sind, und nimmt lieber von vielen Gesetzen ein Stück als von wenigen alles.
-
-<!-- UMFANG_KARTE -->
 
 ## Was nicht mitzählt
 

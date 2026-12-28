@@ -1,12 +1,9 @@
 # Nationalparks und Schutzgebiete: Was darf man dort?
 
-In Schutzgebieten gelten eigene Regeln, und jedes Land macht sie selbst. Hier stehen die sechs Nationalparks, die Arten von
-Schutzgebieten und die Naturschutzgebiets-Verordnungen, die eine Titelsuche im RIS findet. Was in einem bestimmten Gebiet gilt,
-steht in seiner Verordnung.
+Die sechs Nationalparks, die Arten von Schutzgebieten in den neun Ländern und die Naturschutzgebiets-Verordnungen, die eine Titelsuche
+im RIS findet. Jedes Land macht eigene Regeln; was in einem bestimmten Gebiet gilt, steht in seiner Verordnung.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Die Nationalparks
 

@@ -1,13 +1,10 @@
 # Hunde: Was gilt in welchem Bundesland?
 
-Wer einen Hund hält, kauft, damit umzieht oder verreist, trifft auf neun verschiedene Landesrechte. Die Tabellen zeigen, was das
-jeweilige Landesgesetz für einen gewöhnlichen Hund verlangt; Listenhunde und auffällige Hunde, Gemeindezonen und Ausnahmen stehen
-darunter. Der Bund verlangt überall zusätzlich Chip, Registrierung und seit 1. Juli 2026 einen Kurs, von dem manche befreit sind.
+Leine, Listenhunde, Kurs, Versicherung und Meldung regeln die neun Länder verschieden. Der Bund verlangt überall zusätzlich Chip,
+Registrierung und seit 1. Juli 2026 einen Kurs, von dem manche befreit sind.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Gemeinden können mehr
-vorschreiben; fragen Sie in Ihrer Gemeinde nach.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Gemeinden können mehr
+vorschreiben; fragen Sie in Ihrer Gemeinde nach.</p>
 
 ## Ich will einen Hund anschaffen: Was brauche ich?
 
@@ -22,6 +19,9 @@ Sachkundenachweis ersetzt den passenden Teil des Bundeskurses. Gemeinden können
 Landeskurs, etwa wenn Sie vor Kurzem schon einen Hund hatten. Die Bäume stehen auch in Lean ([Modell](AustrianLawLean/Hundehaltung/DiagrammAnschaffung.lean)).
 
 ## Die neun Länder im Vergleich
+
+Die Tabelle zeigt, was das jeweilige Landesgesetz für einen gewöhnlichen Hund verlangt; Listenhunde und auffällige Hunde,
+Gemeindezonen und Ausnahmen stehen darunter.
 
 | Land | Leine oder Maulkorb im Ort | Rassenliste | Sachkunde | Haftpflicht | Meldung |
 |---|---|---|---|---|---|
