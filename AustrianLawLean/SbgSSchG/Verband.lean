@@ -67,6 +67,8 @@ Auskunftspflichtgesetz, nicht die hier modellierten Regeln.
 
 * § 28 Abs 1 zählt nur Lehrkräfte mit, die „länger als vier Wochen“ tätig sind; § 29 Abs 1 lässt ihre Mitgliedschaft seit 31. 12. 2013
   „mit der Aufnahme ihrer Tätigkeit“ beginnen. Das Modell gibt bis 28 Tage `offen`.
+* § 29 Abs 1 nennt für das Erlöschen der Bewilligung „§ 15 Abs 4 bzw § 15a Abs 4“; das Erlöschen der Schischulbewilligung steht heute in
+  § 15 Abs 1, nicht in Abs 4. Für Schulleiter sind Beginn und Ende der Mitgliedschaft nicht gerechnet.
 * Die Mitgliedschaft endet nach § 29 Abs 1 nach der „letzten vierwöchigen Tätigkeit“. Für eine Lehrkraft, die nie vier Wochen tätig war,
   nennt der Satz kein Ende; `lehrkraftMitgliedBis` setzt eine solche Tätigkeit voraus.
 
@@ -186,11 +188,13 @@ def drittelDerPflicht (v : Versammlung) : Bool := v.pflicht ≤ 3 * v.anwesendPf
 def snowboardDrittel (v : Versammlung) : Bool := !v.snowboardAngelegenheit || v.anwesend ≤ 3 * v.anwesendSnowboard
 
 /-- § 30 Abs 4 Sätze 1 bis 3: Ist die Vollversammlung beschlussfähig? Entweder beide Drittel, oder die halbe Stunde ist abgewartet.
-    **Lesart:** „nach einer Wartezeit von einer halben Stunde“ genügt ab der 30. Minute. `none` vor dem 1. 12. 2018.
+    **Lesart:** „nach einer Wartezeit von einer halben Stunde“ genügt ab der 30. Minute. `none` vor dem 1. 12. 2018 und bei
+    unmöglichen Zahlen (mehr anwesende Pflicht- oder Snowboardmitglieder als Anwesende).
 
     @key 10001085/p30/abs4/satz1-3 -/
 def versammlungBeschlussfaehig (tag : Datum) (v : Versammlung) : Option Bool :=
   if Datum.lt tag inkraft2018 then none
+  else if v.pflicht < v.anwesendPflicht || v.anwesend < v.anwesendPflicht || v.anwesend < v.anwesendSnowboard then none
   else some (decide (30 ≤ v.minutenNachBeginn) || (drittelDerPflicht v && snowboardDrittel v))
 
 /-- Die abgegebenen Stimmen, insgesamt und aus dem Snowboardkreis (diese sind in den ersten enthalten). Enthaltungen zählen nicht.
@@ -249,8 +253,7 @@ def vorsitzendFaehig (leiterSchischule leiterSnowboardschule : Bool) : Bool := l
 def funktionsdauerLaeuft (wahl tag : Datum) : Option Bool :=
   if Datum.lt wahl inkraft2018 then none else some (Datum.le tag (wahl.plusJahre 4))
 
-/-- Die Lage bei einer Vorstandssitzung. `vorsitz`: der Vorsitzende, sonst der Stellvertreter, ist anwesend; `vorsitzendAnwesend`: der
-    Vorsitzende selbst; `anwesend`: anwesende Mitglieder einschließlich des Vorsitzes; `snowboardGewaehlt`: davon die vom Snowboardkreis
+/-- Die Lage bei einer Vorstandssitzung. `vorsitz`: der Vorsitzende, sonst der Stellvertreter, ist anwesend; `anwesend`: anwesende Mitglieder einschließlich des Vorsitzes; `snowboardGewaehlt`: davon die vom Snowboardkreis
     gewählten (höchstens zwei). -/
 structure Sitzung where
   snowboardAngelegenheit : Bool
@@ -286,8 +289,11 @@ def vorstandBeschluss (snowboardAngelegenheit : Bool) (ja_ nein_ : Nat) (vorsitz
     else match vorsitzStimmeJa with
       | some b => ofBool b
       | none => offen
-  let veto : Bool := snowboardAngelegenheit && decide (0 < snowboardNein) && decide (snowboardJa = 0)
-  und (ofBool (!veto)) mehrheit
+  -- „gegen den übereinstimmenden Willen“: zwei Nein ohne Ja sperren; ein einzelnes Nein neben einer Enthaltung ist offen.
+  let ohneVeto : Wertung :=
+    if !snowboardAngelegenheit || decide (0 < snowboardJa) || decide (snowboardNein = 0) then ja
+    else if 2 ≤ snowboardNein then nein else offen
+  und ohneVeto mehrheit
 
 /-! ## Zuständigkeit und Einberufung (§ 30 Abs 2, 5, 10, 11) -/
 
@@ -351,11 +357,12 @@ theorem freiwillig_zahlt_ohne_stimme :
 
 /-- Nach der halben Stunde ist die Versammlung beschlussfähig, gleich wer da ist, auch ohne jemanden aus dem Snowboardkreis. -/
 theorem halbeStunde_hebt_beides_auf (tag : Datum) (v : Versammlung) (h : 30 ≤ v.minutenNachBeginn)
-    (ht : Datum.lt tag inkraft2018 = false) : versammlungBeschlussfaehig tag v = some true := by
-  simp [versammlungBeschlussfaehig, ht, h]
+    (ht : Datum.lt tag inkraft2018 = false) (h1 : v.anwesendPflicht ≤ v.pflicht) (h2 : v.anwesendPflicht ≤ v.anwesend)
+    (h3 : v.anwesendSnowboard ≤ v.anwesend) : versammlungBeschlussfaehig tag v = some true := by
+  simp [versammlungBeschlussfaehig, ht, h, Nat.not_lt.mpr h1, Nat.not_lt.mpr h2, Nat.not_lt.mpr h3]
 
 example : versammlungBeschlussfaehig ⟨2026, 1, 1⟩ ⟨true, 30, 900, 1, 1, 0⟩ = some true :=
-  halbeStunde_hebt_beides_auf _ _ (by decide) (by decide)
+  halbeStunde_hebt_beides_auf _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Vor der halben Stunde braucht es genau ein Drittel der Pflichtmitglieder, und in Snowboardangelegenheiten ein Drittel der Anwesenden. -/
 theorem versammlung_grenzen :
@@ -363,7 +370,8 @@ theorem versammlung_grenzen :
     versammlungBeschlussfaehig ⟨2026, 1, 1⟩ ⟨false, 29, 900, 299, 400, 0⟩ = some false ∧
     versammlungBeschlussfaehig ⟨2026, 1, 1⟩ ⟨true, 0, 900, 300, 300, 100⟩ = some true ∧
     versammlungBeschlussfaehig ⟨2026, 1, 1⟩ ⟨true, 0, 900, 300, 300, 99⟩ = some false ∧
-    versammlungBeschlussfaehig ⟨2018, 11, 30⟩ ⟨false, 60, 900, 900, 900, 0⟩ = none := by
+    versammlungBeschlussfaehig ⟨2018, 11, 30⟩ ⟨false, 60, 900, 900, 900, 0⟩ = none ∧
+    versammlungBeschlussfaehig ⟨2026, 1, 1⟩ ⟨false, 60, 900, 10, 9, 0⟩ = none := by
   decide
 
 /-- In Snowboardangelegenheiten verhindert die Mehrheit des Snowboardkreises jeden Beschluss, wie groß die Gesamtmehrheit auch ist. -/
@@ -420,7 +428,7 @@ theorem vorstand_grenzen :
 theorem vorstand_snowboard_veto :
     vorstandBeschluss true 10 2 (some true) 0 2 = nein ∧ vorstandBeschluss true 10 2 (some true) 1 1 = ja ∧
     vorstandBeschluss false 10 2 (some true) 0 2 = ja ∧ vorstandBeschluss true 10 2 (some true) 0 0 = ja ∧
-    vorstandBeschluss false 2 10 (some true) 2 0 = nein := by
+    vorstandBeschluss false 2 10 (some true) 2 0 = nein ∧ vorstandBeschluss true 10 2 (some true) 0 1 = offen := by
   decide
 
 example : Angelegenheit.satzung.vorbehaltenVersammlung = true ∧ Angelegenheit.mitgliedsbeitrag.vorbehaltenVersammlung = true ∧
