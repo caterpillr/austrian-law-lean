@@ -3,12 +3,14 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Tiroler Straßengesetz: Rückübereignung und Kostenersatz (§§ 73, 74)
+# Tiroler Straßengesetz: Rückübereignung, Rückerstattung und Kostenersatz (§§ 73, 74)
 
 Fassung: RIS, Landesrecht Tirol, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000250. Geltende Dokumente: § 73 `LTI40036982`
 (gültig ab 1. 6. 2015), § 74 `LTI40036983` (gültig ab 1. 1. 2015, beide LGBl. Nr. 187/2014).
 Zitate (RIS, Landesrecht Tirol, Gesetzesnummer 20000250):
 * **§ 73 Abs 1:** „Ein Antrag auf Rückübereignung kann innerhalb von zwei Jahren nach dem Ablauf der im Ausspruch über die Enteignung nach § 70 Abs. 2 lit. b festgesetzten Frist bzw. der im § 44 Abs. 6 festgelegten Frist für die Wirksamkeit der Straßenbaubewilligung bzw. nach der Fertigstellung des Vorhabens, längstens jedoch innerhalb von zehn Jahren nach dem rechtskräftigen Ausspruch über die Enteignung gestellt werden.“
+* **§ 73 Abs 2 Satz 1:** „Rechte, die nach § 71 Abs. 4 erloschen sind, leben im Falle einer Rückübereignung nach Abs. 1 lit. a nicht wieder auf.“
+* **§ 73 Abs 3 Satz 2:** „Im Fall einer Rückübereignung nach Abs. 1 lit. a sind Werterhöhungen oder Wertminderungen des Gegenstandes der Enteignung, die in der Zwischenzeit eingetreten sind und nicht auf einer Änderung der Flächenwidmung beruhen, zu berücksichtigen.“
 * **§ 73 Abs 5:** „Wird dem Antrag auf Rückübereignung stattgegeben, so hat der Enteigner die Verfahrenskosten zu tragen.“
 * **§ 74:** „Dem Enteigneten und dem Nebenberechtigten gebührt voller Kostenersatz, soweit der Enteignungsantrag ab- oder zurückgewiesen oder in einem nicht nur geringfügigen Umfang zurückgezogen wird. In allen anderen Fällen gebührt dem Enteigneten und dem Nebenberechtigten eine Pauschalvergütung in Höhe von 1,5 v. H. der festgesetzten Vergütung, mindestens aber von 500,– Euro und höchstens von 7.500,– Euro.“
 
@@ -39,15 +41,13 @@ EuFrÜb (`Grundlagen.Fristende`, `Regel.zivilrecht`); keine Entscheidung zu dies
 ## Nicht modelliert
 
 * §§ 61 bis 72 (Zulässigkeit, Vergütung, Vollzug) stehen in `AustrianLawLean.TirStrG.Enteignungsverfahren`.
-* @nicht-modelliert 20000250/p73/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rechte nach Rückübereignung
-* @nicht-modelliert 20000250/p73/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rückerstattungsbetrag
 * @nicht-modelliert 20000250/p73/abs4: Verweis auf den Vollzug nach § 71, nicht modelliert
 * **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
   (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
-* § 73 Abs 2 bis 4 (Folgen für erloschene Rechte, Rückerstattungsbetrag, Vollzug), § 70 Abs 2 lit b und § 44 Abs 6 (die Fristen selbst sind Eingabe).
+* § 73 Abs 4 (Vollzug), § 70 Abs 2 lit b und § 44 Abs 6 (die Fristen selbst sind Eingabe); Bemessung der Wertänderungen nach § 73 Abs 3.
 -/
 
--- Modultabelle: §§ 73, 74 Tiroler Straßengesetz (Rückübereignung binnen zwei und höchstens zehn Jahren, Pauschalvergütung 1,5 Prozent) | `zehn_jahre_kappen`, `pauschale_grenzen`
+-- Modultabelle: §§ 73, 74 Tiroler Straßengesetz (Rückübereignung binnen zwei und höchstens zehn Jahren, Rückerstattung der Vergütung, Pauschalvergütung 1,5 Prozent) | `zehn_jahre_kappen`, `pauschale_grenzen`
 
 namespace AustrianLawLean.TirStrG.Enteignung
 
@@ -103,6 +103,101 @@ def antragRechtzeitig (k : Fristkalender) (grund : Grund) (ausspruch tag : Datum
 /-- **§ 73 Abs 5**: Bei Stattgabe trägt der Enteigner die Verfahrenskosten. Für andere Ausgänge sagt der Absatz nichts: `none`.
     @key 20000250/p73/abs5 -/
 def enteignerTraegtVerfahrenskosten (stattgegeben : Bool) : Option Bool := if stattgegeben then some true else none
+
+/-! ## § 73 Abs 2 und 3: Erloschene Rechte und Rückerstattung der Vergütung -/
+
+/-- Die Art der Rückübereignung nach § 73 Abs 1. -/
+inductive Uebereignungsart where
+  /-- lit a: Das Eigentum wird dem Enteigneten wieder eingeräumt. -/
+  | eigentum
+  /-- lit b: Das dem Enteigner eingeräumte Recht wird entzogen. -/
+  | rechtEntzogen
+  /-- lit c: Das beschränkte oder entzogene Recht wird dem Enteigneten wieder eingeräumt. -/
+  | rechtWiedereingeraeumt
+  deriving DecidableEq, Repr
+
+/-- **§ 73 Abs 2 Satz 1**: Leben die nach § 71 Abs 4 erloschenen Rechte wieder auf? Bei der Rückübereignung des Eigentums (lit a) nein;
+    für lit b und c sagt der Absatz nichts: `none`. `none` auch vor dem Geltungsbeginn.
+    @key 20000250/p73/abs2/satz1 -/
+def erloscheneRechteLebenAuf (ausspruch : Datum) : Uebereignungsart → Option Bool
+  | .eigentum => if ausspruch.lt giltAb then none else some false
+  | _ => none
+
+/-- Was die Rückübereignung an Geld nach sich zieht. -/
+inductive Rueckerstattung where
+  /-- Kein Anspruch des Enteigners: nicht stattgegeben oder der frühere Rechtszustand nicht wiederhergestellt. -/
+  | keine
+  /-- Übereinkommen vor der Behörde (Betrag in Cent). -/
+  | uebereinkommen (cent : Nat)
+  /-- Rückerstattung der Vergütung nach § 65 Abs 1 lit a und Abs 2 lit b ohne Anpassung. -/
+  | betrag (cent : Nat)
+  /-- Werterhöhungen oder Wertminderungen sind zu berücksichtigen; das Gesetz nennt keine Rechenregel. `ausgang`: die empfangenen
+      Vergütungen in Cent. -/
+  | zuBemessen (ausgang : Nat)
+  /-- Ob Wertänderungen eingetreten sind, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Angaben zu § 73 Abs 3. -/
+structure Rueckfall where
+  stattgegeben : Bool
+  /-- Der frühere Rechtszustand ist wiederhergestellt. -/
+  wiederhergestellt : Bool
+  art : Uebereignungsart
+  /-- Vor der Behörde abgeschlossenes und in einer Niederschrift beurkundetes Übereinkommen (Betrag in Cent). -/
+  uebereinkommen : Option Nat
+  /-- Vergütung nach § 65 Abs 1 lit a in Cent; bei teilweiser Aufhebung (Abs 1 ‚der betreffende Teil davon‘) der darauf
+      entfallende Teil. -/
+  verguetung1a : Nat
+  /-- Vergütung nach § 65 Abs 2 lit b in Cent. -/
+  verguetung2b : Nat
+  /-- Zwischenzeitliche Werterhöhungen oder Wertminderungen, die nicht auf einer Änderung der Flächenwidmung beruhen. -/
+  wertaenderung : Wertung
+  /-- Das Erlöschen von Rechten hat den Verkehrswert erhöht (Abs 2 Satz 2). -/
+  erhoehtDurchErloeschen : Wertung
+
+/-- **§ 73 Abs 3**: Welcher Rückerstattungsanspruch besteht? Wertänderungen zählen nur bei der Rückübereignung des Eigentums (lit a).
+    `none`: vor dem Geltungsbeginn.
+    @key 20000250/p73/abs3
+    @key 20000250/p73/abs2/satz2 -/
+def rueckerstattung (ausspruch : Datum) (r : Rueckfall) : Option Rueckerstattung :=
+  if ausspruch.lt giltAb then none
+  else some <|
+    if !r.stattgegeben || !r.wiederhergestellt then .keine
+    else match r.uebereinkommen with
+      | some c => .uebereinkommen c
+      | none =>
+        if r.art = .eigentum then
+          match Wertung.oder r.wertaenderung r.erhoehtDurchErloeschen with
+          | .ja => .zuBemessen (r.verguetung1a + r.verguetung2b)
+          | .nein => .betrag (r.verguetung1a + r.verguetung2b)
+          | .offen => .offen
+        else .betrag (r.verguetung1a + r.verguetung2b)
+
+/-- **Im Modell spielen Wertänderungen außerhalb der lit a keine Rolle** (Abs 3 nennt sie nur für lit a). -/
+theorem wertaenderung_nur_bei_eigentum (a : Datum) (r : Rueckfall) (w1 w2 : Wertung) (h : r.art ≠ .eigentum) :
+    rueckerstattung a { r with wertaenderung := w1, erhoehtDurchErloeschen := w2 } = rueckerstattung a r := by
+  simp [rueckerstattung, h]
+
+/-- Muster: Eigentum zurück, ohne Wertänderungen. -/
+def musterRueckfall : Rueckfall :=
+  { stattgegeben := true, wiederhergestellt := true, art := .eigentum, uebereinkommen := none, verguetung1a := 1000000,
+    verguetung2b := 200000, wertaenderung := .nein, erhoehtDurchErloeschen := .nein }
+
+example : rueckerstattung ⟨2020, 1, 1⟩ musterRueckfall = some (.betrag 1200000)
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with wertaenderung := .ja } = some (.zuBemessen 1200000)
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with erhoehtDurchErloeschen := .ja } = some (.zuBemessen 1200000)
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with wertaenderung := .offen } = some .offen
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with art := .rechtEntzogen, wertaenderung := .ja } = some (.betrag 1200000)
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with uebereinkommen := some 5 } = some (.uebereinkommen 5)
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with stattgegeben := false } = some .keine
+    ∧ rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with wiederhergestellt := false } = some .keine
+    ∧ rueckerstattung ⟨2015, 5, 31⟩ musterRueckfall = none := by decide
+example : rueckerstattung ⟨2020, 1, 1⟩ { { musterRueckfall with art := .rechtWiedereingeraeumt } with wertaenderung := .ja, erhoehtDurchErloeschen := .ja }
+    = rueckerstattung ⟨2020, 1, 1⟩ { musterRueckfall with art := .rechtWiedereingeraeumt } :=
+  wertaenderung_nur_bei_eigentum _ _ _ _ (by decide)
+example : erloscheneRechteLebenAuf ⟨2020, 1, 1⟩ .eigentum = some false ∧ erloscheneRechteLebenAuf ⟨2020, 1, 1⟩ .rechtEntzogen = none
+    ∧ erloscheneRechteLebenAuf ⟨2015, 5, 31⟩ .eigentum = none := by decide
 
 /-- Ergebnis des Kostenersatzes nach § 74. -/
 inductive Ersatz where

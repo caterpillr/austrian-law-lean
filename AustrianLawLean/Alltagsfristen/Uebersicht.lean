@@ -1,3 +1,4 @@
+import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.StmkJagdG.Jagdschutz
 import AustrianLawLean.TirJagdG.Jagdschutz
@@ -10,6 +11,10 @@ import AustrianLawLean.ZDG.Erloeschen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.WrWettG.Spielerschutz
 import AustrianLawLean.BgldStrG.Benuetzung
+import AustrianLawLean.OoeStrG.Bauwerksverfahren
+import AustrianLawLean.SbgStrG.Enteignung
+import AustrianLawLean.NOeStrG.Wiederherstellung
+import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Gebuehren
 import AustrianLawLean.VbgBestG.Grab
@@ -201,7 +206,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -276,6 +281,7 @@ inductive Zeile
   | stmkJagdschutzKurs
   | tirJagdschutzFortbildung
   | gemeindegutBeitrag
+  | ooeZaunZustimmung
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -298,6 +304,10 @@ inductive Zeile
   | folgepraemie
   | versKlage
   | versVerjaehrung
+  | selbstKrankenNahtlos
+  | weiterPensionAntrag
+  | selbstGeringfuegigAntrag
+  | beitragGeringfuegig
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -352,6 +362,10 @@ inductive Zeile
   | bbpgErhoehungAntrag
   | schadenersatz
   | vbgBauschaden
+  | sbgVorarbeitenSchaden
+  | sbgVorarbeitenGericht
+  | noeWiederherstellung
+  | tirRueckuebereignung
   | rechnungen
   | allgemeineVerjaehrung
   | jahresabschlussAufstellen
@@ -413,6 +427,9 @@ def dauer : Zeile → Dauer
   | .buagWinterfeiertage => .jahre 3
   | .buagUeberbrueckung => .monate 2
   | .vbgBauschaden => .jahre 2
+  | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht => .monate 6
+  | .noeWiederherstellung => .monate 3
+  | .tirRueckuebereignung => .jahre 2
   | .urlaubVerjaehrt => .jahre 2
   | .kuendigungsentschaedigung => .monate 6
   | .teilzeitAnkuendigen => .monate 3
@@ -438,6 +455,7 @@ def dauer : Zeile → Dauer
   | .waffenverbotZivildienst => .jahre 15
   | .wettenSelbstsperre => .jahre 2
   | .zufahrtBurgenland => .wochen 6
+  | .ooeZaunZustimmung => .wochen 6
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .kennzeichenHinterlegt => .jahre 1
@@ -481,6 +499,10 @@ def dauer : Zeile → Dauer
   | .folgepraemie => .wochen 2
   | .versKlage => .jahre 1
   | .versVerjaehrung => .jahre 3
+  | .selbstKrankenNahtlos => .wochen 6
+  | .weiterPensionAntrag => .monate 6
+  | .selbstGeringfuegigAntrag => .wochen 6
+  | .beitragGeringfuegig => .monate 2
   | .wegBeschluss => .monate 1
   | .wegVerwaltung => .monate 3
   | .mietErsatz => .tage 14
@@ -535,7 +557,7 @@ def zusatz : Zeile → Zusatz
   | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige => .danach (.monate 3)
   | .pflichtteil | .schadenersatz => .hoechstens (.jahre 30)
   | .vbgBauschaden => .danach (.jahre 1)
-  | .scheidungVerschulden => .hoechstens (.jahre 10)
+  | .scheidungVerschulden | .tirRueckuebereignung => .hoechstens (.jahre 10)
   | _ => .keiner
 
 /-- Die Frist, die nach der ersten läuft. -/
@@ -649,6 +671,10 @@ inductive Beginn
   /-- Rückwärts vom Wahltag gerechnet. -/
   | rueckwaertsWahltag
   | rueckwaertsPruefungstag
+  | endeKrankenversicherung
+  | ausscheidenPension
+  | beginnGeringfuegig
+  | ablaufBeitragsmonat
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
@@ -656,6 +682,10 @@ inductive Beginn
   | letzteKursbestaetigung
   | fortbildungsfristBeginn
   | leistungOderAenderung
+  | schriftlicherAntrag
+  | kenntnisVomSchaden
+  | verstaendigungRueckuebereignung
+  | rueckuebereignungsAnlass
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -742,6 +772,11 @@ def beginn : Zeile → Beginn
   | .waffenverbotZivildienst => .eintrittZivildienstpflicht
   | .wettenSelbstsperre => .einlangenSperre
   | .zufahrtBurgenland => .einlangenAnsuchen
+  | .ooeZaunZustimmung => .schriftlicherAntrag
+  | .sbgVorarbeitenSchaden => .kenntnisVomSchaden
+  | .sbgVorarbeitenGericht => .zustellung
+  | .noeWiederherstellung => .verstaendigungRueckuebereignung
+  | .tirRueckuebereignung => .rueckuebereignungsAnlass
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -750,6 +785,10 @@ def beginn : Zeile → Beginn
   | .folgepraemie => .mahnung
   | .versKlage => .ablehnung
   | .versVerjaehrung => .faelligkeit
+  | .selbstKrankenNahtlos => .endeKrankenversicherung
+  | .weiterPensionAntrag => .ausscheidenPension
+  | .selbstGeringfuegigAntrag => .beginnGeringfuegig
+  | .beitragGeringfuegig => .ablaufBeitragsmonat
   | .wegBeschluss => .anschlag
   | .wegVerwaltung => .anschlag
   | .mietErsatz => .mietende
@@ -817,7 +856,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -825,6 +864,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
+  | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
@@ -1609,6 +1649,19 @@ theorem dauer_passt_versicherung :
     VersVG.Verjaehrung.verjaehrt ⟨⟨2018, 1, 1⟩, false, ⟨2027, 1, 11⟩, none, none, false⟩
       (Datum.ofTag (((dauer .versVerjaehrung).ab ⟨2027, 1, 11⟩).toTag + 1)) = some .ja := by decide +kernel
 
+/-- Sozialversicherung: Selbstversicherung bei geringfügiger Beschäftigung rückwirkend (§ 19a Abs 2 ASVG), in der Krankenversicherung nahtlos nur mit Antrag binnen sechs Wochen (§ 16 Abs 3 Z 1
+    ASVG), Weiterversicherung bis zum Ende des sechsten Monats (§ 17 Abs 4 ASVG). -/
+theorem dauer_passt_sozialversicherung :
+    ASVG.FreiwilligeVersicherung16.beginnKv .andere ⟨2027, 1, 11⟩ ((dauer .selbstKrankenNahtlos).ab ⟨2027, 1, 11⟩) false =
+      some ⟨2027, 1, 12⟩ ∧
+    ASVG.FreiwilligeVersicherung16.weiterAntragsende ⟨2027, 1, 11⟩ 0 =
+      ASVG.FreiwilligeVersicherung16.monatsletzter ((dauer .weiterPensionAntrag).ab ⟨2027, 1, 11⟩) ∧
+    ASVG.FreiwilligeVersicherung16.beginnGeringfuegig
+      (.erstmalig ⟨2027, 1, 11⟩ ((dauer .selbstGeringfuegigAntrag).ab ⟨2027, 1, 11⟩)) = some ⟨2027, 1, 11⟩ ∧
+    ASVG.FreiwilligeVersicherung16.beitragsFristEnde19a ⟨2027, 1, 11⟩ =
+      ASVG.FreiwilligeVersicherung16.monatsletzter
+        ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
+
 /-- Wohnen: Beschluss anfechten (§ 24 Abs 6, § 29 WEG), Ersatz anzeigen (§ 10 MRG), Klagen nach § 1097 und § 1111 ABGB, je am letzten Tag
     und am Tag danach. -/
 theorem dauer_passt_wohnen :
@@ -1790,6 +1843,31 @@ theorem frei_passt_buag :
     BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 12, 24⟩ ⟨2026, 12, 28⟩ false = some .nein ∧
     (frei .buagAbgeltung).nachHeiligabend = some (tagNr 2026 12 24) ∧
     (frei .buagUeberbrueckung).nachHeiligabend = none := by decide +kernel
+
+/-- Straßenrecht (§ 18 Abs 1 Oö, § 16 Abs 2 Sbg, § 11a Abs 4 NÖ, § 73 Abs 1 Tir): Am Ende der Dauer ist die Handlung rechtzeitig
+    bzw. die Behörde noch nicht zuständig, am Tag danach nicht mehr. Die Dauer von zwei Jahren in Tirol hat zusätzlich die Grenze von
+    zehn Jahren ab dem Ausspruch. -/
+theorem dauer_passt_strassenrecht :
+    OoeStrG.Bauwerksverfahren.behoerdeEntscheidet ⟨2026, 3, 2⟩ none none ((dauer .ooeZaunZustimmung).ab ⟨2026, 3, 2⟩) = some .nein ∧
+    OoeStrG.Bauwerksverfahren.behoerdeEntscheidet ⟨2026, 3, 2⟩ none none
+      (Datum.plusTage ((dauer .ooeZaunZustimmung).ab ⟨2026, 3, 2⟩) 1) = some .ja ∧
+    SbgStrG.Enteignung.vorarbeitenAnspruchRechtzeitig {} ⟨2027, 1, 12⟩ ((dauer .sbgVorarbeitenSchaden).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    SbgStrG.Enteignung.vorarbeitenAnspruchRechtzeitig {} ⟨2027, 1, 12⟩
+      (Datum.plusTage ((dauer .sbgVorarbeitenSchaden).ab ⟨2027, 1, 12⟩) 1) = some .nein ∧
+    SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig {} ⟨2027, 1, 12⟩ ((dauer .sbgVorarbeitenGericht).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    SbgStrG.Enteignung.vorarbeitenGerichtRechtzeitig {} ⟨2027, 1, 12⟩
+      (Datum.plusTage ((dauer .sbgVorarbeitenGericht).ab ⟨2027, 1, 12⟩) 1) = some .nein ∧
+    NOeStrG.Wiederherstellung.wiederherstellungRechtzeitig {} ⟨2027, 1, 12⟩ ((dauer .noeWiederherstellung).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    NOeStrG.Wiederherstellung.wiederherstellungRechtzeitig {} ⟨2027, 1, 12⟩
+      (Datum.plusTage ((dauer .noeWiederherstellung).ab ⟨2027, 1, 12⟩) 1) = some .nein ∧
+    TirStrG.Enteignung.antragRechtzeitig {} (.fristAbgelaufen ⟨2027, 1, 12⟩) ⟨2026, 3, 2⟩
+      ((dauer .tirRueckuebereignung).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    TirStrG.Enteignung.antragRechtzeitig {} (.fristAbgelaufen ⟨2027, 1, 12⟩) ⟨2026, 3, 2⟩
+      (Datum.plusTage ((dauer .tirRueckuebereignung).ab ⟨2027, 1, 12⟩) 1) = some .nein ∧
+    TirStrG.Enteignung.antragRechtzeitig {} (.fristAbgelaufen ⟨2030, 6, 3⟩) ⟨2021, 3, 2⟩ ⟨2031, 3, 4⟩ = some .nein ∧
+    (zusatz .tirRueckuebereignung).hoechst = some (.jahre 10) ∧
+    (frei .tirRueckuebereignung).nachHeiligabend = none := by
+  decide +kernel
 
 /-! ## Ein Beispiel je Lebensbereich -/
 

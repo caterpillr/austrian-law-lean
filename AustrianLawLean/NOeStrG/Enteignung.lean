@@ -54,10 +54,8 @@ Inkrafttreten des Gesetzes anhängige Verfahren nach der bisherigen Rechtslage z
 * Die Rücknahme des gerichtlichen Antrags (Abs 5: ohne Zustimmung des Antragsgegners, dann gilt der Betrag des Bescheides als vereinbart) und die
   Grundbuchsanmerkung (Abs 6 Satz 1, 2 und 4).
 * § 11 Abs 3: Zuständigkeit der Landesregierung, ohne Frist oder Zahl
-* § 11a Abs 4: Verständigung der dinglich Berechtigten; die Dreimonatsfrist für die Wiederherstellung ihrer Rechte ist nicht modelliert
+* § 11a Abs 4, 5 und 7: stehen in `NOeStrG.Wiederherstellung`
 * § 11a Abs 6: Ratenzahlung bei unbilligen Härten
-* § 11a Abs 5: Veräußerungsverbot und Haftung
-* § 11a Abs 7: Wirkung der Rückübereignung und Grundbuch
 * Die Höhe der Entschädigung (Abs 4 Satz 1 bis 5) außer der Einlösung des Grundstücksrestes: Verkehrswert und Werterhöhungen sind Gutachtensfragen.
 -/
 
