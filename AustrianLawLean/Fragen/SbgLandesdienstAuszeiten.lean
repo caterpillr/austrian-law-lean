@@ -83,10 +83,10 @@ theorem frage_hospiz_neun :
 
 open AustrianLawLean.SbgLVBG.Entgelt in
 /-- **Frage:** Sie haben beim Land Salzburg ein altes Dienstverhältnis (vor 2016, ohne Wechsel ins neue Gehaltsgesetz), Ihr
-Vorrückungsstichtag ist der 1. Februar 2022, es gibt keine Zeiten, die nicht zählen, und die alte Fassung von 2003 gilt für Sie
-nicht. Rücken Sie das zweite Mal schon am 1. Jänner 2026 vor?
+Vorrückungsstichtag ist der 1. Februar 2012, es gibt keine Zeiten, die nicht zählen, und die alte Fassung von 2003 gilt für Sie
+nicht. Die höchste Entlohnungsstufe haben Sie noch nicht erreicht. Rücken Sie das siebente Mal schon am 1. Jänner 2026 vor?
 **Antwort:** Ja. In Salzburg zählt die Frist, die bis Ende Jänner 2026 läuft, noch zum 1. Jänner (§ 53 Abs 3 L-VBG, gelesen als
 Nachfrist zum Vorrückungstermin). -/
-theorem frage_vorrueckung : vorrueckungstermin ⟨2022, 2, 1⟩ 2 false false = some ⟨2026, 1, 1⟩ := by decide +kernel
+theorem frage_vorrueckung : vorrueckungstermin ⟨2012, 2, 1⟩ 7 false false = some ⟨2026, 1, 1⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen.SbgLandesdienstAuszeiten

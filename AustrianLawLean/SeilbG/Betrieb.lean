@@ -90,7 +90,8 @@ inductive Faelligkeit where
 /-- § 3 Abs 1 SeilbÜV 2013: Die Überprüfung hat in fünfjährigen Abständen zu erfolgen, gerechnet vom Tag der Betriebsbewilligung.
 `beginn` ist dieser Tag (oder der nach § 3 Abs 2 bis 5 maßgebliche), `n` die Nummer der Überprüfung ab 1. § 121 Abs 1 SeilbG
 hemmt den Ablauf bis 30. April 2020; nach Abs 3 konnte eine Verordnung das bis längstens 31. Dezember 2021 verlängern (nicht
-geprüft). Vorsichtig gibt das Modell deshalb für jede Frist, die vor dem 1. Jänner 2022 begonnen hat und nach dem 13. März 2020
+geprüft). Die späteren Fristen rechnet das Modell weiter ab `beginn` (Lesart: die
+Hemmung verschiebt das Raster nicht). Vorsichtig gibt das Modell für jede Frist, die vor dem 1. Jänner 2022 begonnen hat und nach dem 13. März 2020
 endet, kein Datum (Lesart). -/
 def faelligkeit (beginn : Datum) (n : Nat) : Faelligkeit :=
   let ende := beginn.plusJahre (5 * n)
@@ -119,17 +120,22 @@ inductive Pruefstand where
   | einstellung
   /-- Ein maßgebender Tag fällt auf einen freien Tag; ob er sich verschiebt, sagt kein Text. -/
   | offen
-  /-- Fälligkeit vor dem 1. Jänner 2014: Die SeilbÜV 2013 galt noch nicht (§ 7). -/
+  /-- Fälligkeit vor dem 1. Jänner 2014 (die SeilbÜV 2013 galt noch nicht, § 7) oder mögliche Hemmung nach § 121 Abs 1. -/
   | nichtModelliert
   deriving DecidableEq, Repr
+
+/-- § 121 Abs 1 und 3 SeilbG: Kann eine der Fristen des § 3 Abs 7 und 8 SeilbÜV 2013 (bis zwölf Monate nach `faellig`) in die Zeit der
+Hemmung fallen? Vorsichtig wie `faelligkeit`: Ablauf nach dem 13. März 2020, Fälligkeit vor dem 1. Jänner 2022. -/
+def hemmungMoeglich (faellig : Datum) : Bool :=
+  Datum.lt ⟨2020, 3, 13⟩ (faellig.plusMonate 12) && Datum.lt faellig ⟨2022, 1, 1⟩
 
 /-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt
 sein. Rückwärts gerechnet; fällt der Termin auf einen freien Tag, ist zwischen dem Werktag davor und dem danach offen
 (`SeilbG.Konzession.terminRueckwaerts`). Ob das halbe Jahr an einem freien Tag erst am nächsten Werktag endet, ist offen
 (wie in `pruefstand`): Ein Antrag, der nur vom verschobenen Ende zurückgerechnet rechtzeitig ist, ist `offen`. Die SeilbÜV 2013
-gilt ab dem 1. Jänner 2014 (§ 7); für frühere Fälligkeiten `offen`. -/
+gilt ab dem 1. Jänner 2014 (§ 7); für frühere Fälligkeiten und bei möglicher Hemmung (`hemmungMoeglich`) `offen`. -/
 def antragRechtzeitig (faellig antrag : Datum) : Wertung :=
-  if Datum.lt faellig ⟨2014, 1, 1⟩ then .offen
+  if Datum.lt faellig ⟨2014, 1, 1⟩ || hemmungMoeglich faellig then .offen
   else
     let ende := faellig.plusMonate 6
     let rechnen (e : Datum) : Wertung := (terminRueckwaerts (Datum.ofTag (e.toTag - 28))).rechtzeitig antrag.toTag
@@ -149,7 +155,8 @@ def pruefstand (faellig bericht : Datum) (antrag erstreckungBis : Option Datum) 
   | .ja => .fristgerecht
   | .offen => .offen
   | .nein =>
-    match rechtzeitigMitOderOhneVerschiebung (faellig.plusMonate 6) bericht with
+    if hemmungMoeglich faellig then .nichtModelliert
+    else match rechtzeitigMitOderOhneVerschiebung (faellig.plusMonate 6) bericht with
     | .ja => .imHalbenJahr
     | .offen => .offen
     | .nein =>
@@ -175,7 +182,13 @@ theorem antrag_grenzen :
     antragRechtzeitig ⟨2013, 12, 31⟩ ⟨2013, 1, 1⟩ = .offen ∧ antragRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = .ja ∧
     antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 10⟩ = .ja ∧ antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 11⟩ = .offen ∧
     antragRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 11, 12⟩ = .nein ∧
-    pruefstand ⟨2013, 12, 31⟩ ⟨2015, 1, 1⟩ none none = .nichtModelliert := by decide +kernel
+    pruefstand ⟨2013, 12, 31⟩ ⟨2015, 1, 1⟩ none none = .nichtModelliert ∧
+    pruefstand ⟨2019, 3, 13⟩ ⟨2020, 6, 1⟩ none none = .einstellung ∧
+    pruefstand ⟨2019, 3, 14⟩ ⟨2020, 6, 1⟩ none none = .nichtModelliert ∧
+    pruefstand ⟨2020, 6, 2⟩ ⟨2020, 6, 2⟩ none none = .fristgerecht ∧
+    pruefstand ⟨2021, 12, 31⟩ ⟨2023, 6, 1⟩ none none = .nichtModelliert ∧
+    pruefstand ⟨2022, 1, 3⟩ ⟨2023, 6, 1⟩ none none = .einstellung ∧
+    antragRechtzeitig ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .offen := by decide +kernel
 
 /-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen. Fällig am Freitag, 1. Juni 2029; das halbe Jahr endet am Samstag, 1. Dezember 2029,
 vier Wochen davor ist Samstag, 3. November 2029. -/

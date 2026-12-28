@@ -91,3 +91,5 @@ Eingabe einordnet, §§ 14b/14c nur die Strafbehörde.
 | 3.1 | Docstrings auf § 114 Abs 2 beschränkt; § 113 Abs 2 unter „Nicht modelliert“. |
 | 3.2 | Frage und Befund nennen die öffentliche Sesselbahn und die Ermächtigung. |
 | 4 | Verjährung in der Frage genannt, „wiederkehrende“ ergänzt, Befund zur Einstellung präzisiert, § 110 Abs 2 im Geltungsbeginn, Funktion in `stellungnahmefristBisDreiWochen` umbenannt, Lesart bei `konzessionZuErteilen`, §§ 14b/14c genannt. |
+| Nachprüfung vor dem PR, 1 | `neueZulassungNoetig`: Wird aus einem Schlepplift ein anderes System, ist die Antwort jetzt `offen` statt `nein` (§ 16 Abs 1 bleibt zu prüfen). |
+| Nachprüfung vor dem PR, 2 | `pruefstand` und `antragRechtzeitig`: Fristen, die in die Hemmung nach § 121 fallen können, ergeben kein Ergebnis mehr (bisher etwa `einstellung` bei Fälligkeit im Juni 2020). |

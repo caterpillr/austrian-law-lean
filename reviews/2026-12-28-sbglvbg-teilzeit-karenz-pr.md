@@ -87,3 +87,5 @@ Kein Fund.
 | 3 | `vorher` und `monate` im Docstring auf den Anlassfall bzw. diese Freistellung bezogen. |
 | 4 bis 8 | Frage mit gemeinsamem Haushalt, Lesart zu § 38 Abs 1 Z 3 auf offen, „Nicht modelliert“ zu § 35 Abs 1 berichtigt, Fragen zur Vorrückung mit altem Dienstverhältnis, Befund mit Ausnahme der SALK. |
 | 9 bis 15 | „voraussichtlich“, „im Dienstgeberinteresse“, Lesart zum freien Tag, § 35b unter „Nicht modelliert“, § 40 Abs 3, § 1 Abs 3, `antritt_grenze` mit dem 3. April. |
+| Nachprüfung vor dem PR, 1 | `vorrueckungstermin`, `frage_vorrueckung`: Ein Vorrückungsstichtag 2022 ist bei Dienstverhältnissen aus der Zeit vor 2016 nicht möglich (§ 54 Abs 3: mindestens zwei Jahre vor der Anstellung). Ab dem 1. 1. 2014 jetzt `none`; Beispiele und Frage auf 2012 umgestellt. |
+| Nachprüfung vor dem PR, 2 | `hospizZuGewaehren`: Eine frühere Freistellung im selben Anlassfall zählt zur Gesamtdauer (§ 41b Abs 1a Satz 2); bisher ergab eine zweite Sterbebegleitung von drei Monaten ein sicheres Ja. Jetzt `none`. |

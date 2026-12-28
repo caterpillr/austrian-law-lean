@@ -37,6 +37,8 @@ geben die Funktionen mit `stichtag` `none`. Neue Dienstverhältnisse ab 2016 fal
 * **‚Zum Vorrückungsstichtag vollendet‘** (§ 53 Abs 3 Satz 2): Der Satz wird auf den Vorrückungstermin des Satzes 1 bezogen
   (Frist endet vor dem 1. April bzw 1. Oktober nach dem 1. Jänner bzw 1. Juli). Der Vorrückungsstichtag selbst ist nach § 54 ein
   anderer Tag; der Wortlaut wäre mit ihm nicht erfüllbar. `ohneSatzZwei` zeigt, was ohne diese Nachfrist gälte.
+* **Austrittsanspruch** (§ 50 Abs 3): Angerechnet wird Monat für Monat; ein Überschuss eines Monats wird nicht auf andere Monate
+  übertragen. Der Text sagt dazu nichts.
 * **Letzter Tag der zwei Jahre**: Ob die Frist mit dem Vortag des Jahrestags oder mit dem Jahrestag endet, sagt der Text nicht. Wo
   beide Zählweisen verschiedene Termine ergeben, gibt `vorrueckungstermin` `none`.
 
@@ -133,12 +135,13 @@ def ohneSatzZwei (ende : Datum) : Datum :=
 /-- § 53 Abs 1 und 3: Termin der `n`-ten Vorrückung nach dem Vorrückungsstichtag. Teilzeit zählt voll (Abs 2).
 `alteFassungWeiter`: am Tag der Kundmachung von LGBl. Nr. 99/2012 im Dienst und kein Antrag nach § 83 Abs 3 oder 4 (dann gilt
 nach Abs 5 die Fassung vom 31. 12. 2003). `nichtZaehlendeZeiten`: Karenzurlaub oder ähnliches, der nach § 36 nicht für die
-Vorrückung zählt. `none` in diesen Fällen, wenn die Zählweise des letzten Tages den Termin ändert, bei `n = 0` oder außerhalb
-der Fassung. -/
+Vorrückung zählt. Der Vorrückungsstichtag liegt nach § 54 Abs 3 mindestens zwei Jahre vor der Anstellung; bei Dienstverhältnissen aus
+der Zeit vor 2016 (§ 41c) also vor dem 1. 1. 2014, ein späterer ist keine mögliche Eingabe. `none` in diesen Fällen,
+wenn die Zählweise des letzten Tages den Termin ändert, bei `n = 0` oder außerhalb der Fassung. -/
 def vorrueckungstermin (stichtag : Datum) (n : Nat) (alteFassungWeiter nichtZaehlendeZeiten : Bool) : Option Datum :=
   let jahrestag := Datum.plusJahre stichtag (2 * n)
   let t := terminFuer (Datum.vortag jahrestag)
-  if alteFassungWeiter || nichtZaehlendeZeiten || n = 0 || t ≠ terminFuer jahrestag || !inFassung ⟨2017, 11, 1⟩ t then none
+  if !Datum.lt stichtag ⟨2014, 1, 1⟩ || alteFassungWeiter || nichtZaehlendeZeiten || n = 0 || t ≠ terminFuer jahrestag || !inFassung ⟨2017, 11, 1⟩ t then none
   else some t
 
 /-- § 41c: vor 2016 ohne Erklärung. -/
@@ -206,14 +209,16 @@ theorem rahmenzeit_und_teilzeit :
     teilzeitEntgelt 300000 2401 2400 = none ∧ teilzeitEntgelt 300000 0 0 = none := by
   decide +kernel
 
-/-- § 53 Abs 3: Stichtag 1. 2. 2022, die zweite Vorrückung (Frist bis Ende Jänner 2026) erfolgt zum 1. 1. 2026; Stichtag
-1. 5. 2022 erst zum 1. 7. 2026. Am Stichtag 1. 4. 2022 hängt der Termin an der Zählweise. -/
+/-- § 53 Abs 3: Stichtag 1. 2. 2012, die siebente Vorrückung (Frist bis Ende Jänner 2026) erfolgt zum 1. 1. 2026; Stichtag
+1. 5. 2012 erst zum 1. 7. 2026. Am Stichtag 1. 4. 2012 hängt der Termin an der Zählweise. Ein Stichtag ab 2014 ist bei alten
+Dienstverhältnissen nicht möglich (§§ 41c, 54 Abs 3). -/
 theorem vorrueckung_termine :
-    vorrueckungstermin ⟨2022, 2, 1⟩ 2 false false = some ⟨2026, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 5, 1⟩ 2 false false = some ⟨2026, 7, 1⟩ ∧
-    vorrueckungstermin ⟨2022, 4, 1⟩ 2 false false = none ∧ vorrueckungstermin ⟨2022, 4, 2⟩ 2 false false = some ⟨2026, 7, 1⟩ ∧
-    vorrueckungstermin ⟨2022, 10, 2⟩ 2 false false = some ⟨2027, 1, 1⟩ ∧ vorrueckungstermin ⟨2022, 2, 1⟩ 0 false false = none ∧
-    vorrueckungstermin ⟨2015, 2, 1⟩ 1 false false = none ∧ vorrueckungstermin ⟨2024, 1, 2⟩ 2 false false = none ∧
-    vorrueckungstermin ⟨2022, 2, 1⟩ 2 true false = none ∧ vorrueckungstermin ⟨2022, 2, 1⟩ 2 false true = none := by
+    vorrueckungstermin ⟨2012, 2, 1⟩ 7 false false = some ⟨2026, 1, 1⟩ ∧ vorrueckungstermin ⟨2012, 5, 1⟩ 7 false false = some ⟨2026, 7, 1⟩ ∧
+    vorrueckungstermin ⟨2012, 4, 1⟩ 7 false false = none ∧ vorrueckungstermin ⟨2012, 4, 2⟩ 7 false false = some ⟨2026, 7, 1⟩ ∧
+    vorrueckungstermin ⟨2012, 10, 2⟩ 7 false false = some ⟨2027, 1, 1⟩ ∧ vorrueckungstermin ⟨2012, 2, 1⟩ 0 false false = none ∧
+    vorrueckungstermin ⟨2013, 2, 1⟩ 2 false false = none ∧ vorrueckungstermin ⟨2012, 1, 2⟩ 8 false false = none ∧
+    vorrueckungstermin ⟨2012, 2, 1⟩ 7 true false = none ∧ vorrueckungstermin ⟨2012, 2, 1⟩ 7 false true = none ∧
+    vorrueckungstermin ⟨2013, 12, 31⟩ 6 false false = some ⟨2026, 1, 1⟩ ∧ vorrueckungstermin ⟨2014, 1, 1⟩ 6 false false = none := by
   decide +kernel
 
 /-- Die Nachfrist des Satzes 2 wirkt: eine Frist bis 15. 2. 2026 zählt zum 1. 1. 2026, ohne den Satz erst zum 1. 7. 2026. -/

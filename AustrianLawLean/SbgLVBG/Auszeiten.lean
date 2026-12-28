@@ -47,7 +47,7 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 ## Nicht modelliert
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
-* § 40 Abs 3 nur als Eingabe (`gutachtenImAusland`); § 41b Abs 2 bis 4 (Glaubhaftmachung, Bescheinigung, Entscheidung binnen fünf
+* § 40 Abs 3 nur als Eingabe (`gutachtenImAusland`); § 41b Abs 2 bis 4 (keine erhebliche Beeinträchtigung des Betriebs durch Dienstplanerleichterungen, Glaubhaftmachung, Bescheinigung, Entscheidung binnen fünf
   bzw zehn Arbeitstagen) und Abs 5 (Meldung des Wegfalls, vorzeitige Beendigung).
 * § 41a Abs 3, 4 und 6 (Antrag, Verbrauch, Widerruf; die Kürzung des Entgelts nach § 50 Abs 8 steht in `SbgLVBG.Entgelt`).
 -/
@@ -146,14 +146,18 @@ def weitereFreistellungKind (monate vorher : Nat) (weitereTherapie : Bool) : Boo
 
 /-- § 41b Abs 1: Ist die Freistellung zu gewähren? `angehoeriger`: Person nach Abs 1 (naher Angehöriger, Wahl-, Pflege- oder
 Schwiegereltern, Schwiegerkinder bzw das Kind im Haushalt). `monate`: die Dauer dieser Freistellung einschließlich
-Verlängerung. `vorher`: frühere Freistellungen für denselben Anlassfall (§ 41b Abs 1a; ein neuer Anlassfall beginnt bei 0); für die Sterbebegleitung nennt der Text keine Höchstzahl, dort
-wird `vorher` nicht gelesen. `none` außerhalb der Fassung. -/
+Verlängerung. `vorher`: frühere Freistellungen für denselben Anlassfall (ein neuer Anlassfall beginnt bei 0). Lief schon eine und
+ist es keine weitere Freistellung wegen einer neuen Therapie, zählt die Gesamtdauer je Anlassfall (Abs 1a Satz 2); wie lange die
+frühere dauerte, ist keine Eingabe: `none`, solange nicht schon diese Freistellung allein die Gesamtdauer überschreitet. `none`
+auch außerhalb der Fassung. -/
 def hospizZuGewaehren (stichtag : Datum) (beantragt angehoeriger weitereTherapie : Bool) (a : Anlass) (monate vorher : Nat)
     (verlaengert : Bool) : Option Bool :=
   if !inFassung ⟨2020, 8, 1⟩ stichtag then none
-  else some (beantragt && angehoeriger && decide (1 ≤ monate) &&
-    (if a = .krankesKind ∧ vorher ≠ 0 then weitereFreistellungKind monate vorher weitereTherapie
-     else decide (monate ≤ hoechstMonate a verlaengert)))
+  else if !(beantragt && angehoeriger && decide (1 ≤ monate)) then some false
+  else if vorher = 0 then some (decide (monate ≤ hoechstMonate a verlaengert))
+  else if a = .krankesKind ∧ weitereTherapie = true then some (weitereFreistellungKind monate vorher weitereTherapie)
+  else if hoechstMonate a true < monate then some false
+  else none
 
 /-- § 40: Kur mit Beitrag genügt, ohne ärztliche Anordnung nicht; Reha nur mit getragenen Kosten; die zwingenden Gründe können
 entgegenstehen. -/
@@ -190,19 +194,22 @@ theorem hemmung_und_urlaub :
   decide +kernel
 
 /-- § 41b: Sterbebegleitung drei, verlängert sechs Monate; Kinder fünf, verlängert neun Monate, und noch zweimal bei weiterer
-Therapie. -/
+Therapie. Nach einer früheren Freistellung im selben Anlassfall hängt es an deren Dauer (`none`). -/
 theorem hospiz_hoechstdauer :
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 3 0 false = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 4 0 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 6 0 true = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 7 0 true = some false ∧
-    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 3 1 false = some true ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 3 1 false = none ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .sterbebegleitung 6 1 true = none ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .sterbebegleitung 7 1 true = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 5 0 false = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 6 0 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 9 0 true = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 9 1 false = some true ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 10 2 false = some false ∧
-    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 3 1 false = some false ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 3 1 false = none ∧
+    hospizZuGewaehren ⟨2026, 3, 1⟩ true true false .krankesKind 10 1 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true true true .krankesKind 3 3 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ true false false .krankesKind 3 0 false = some false ∧
     hospizZuGewaehren ⟨2026, 3, 1⟩ false true false .krankesKind 3 0 false = some false ∧

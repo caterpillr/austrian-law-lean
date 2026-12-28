@@ -123,13 +123,17 @@ theorem ausgenommen_stichtag :
     ausgenommen false false true .allgemein ⟨2000, 1, 1⟩ = false := by decide +kernel
 
 /-- § 16 Abs 2: Braucht ein Umbau eine neue Konzession oder Genehmigung? Die Merkmale ‚mehr als nur geringfügig‘ sind Wertungen.
-`systemGeaendert`: Wechsel in der Einteilung nach § 2 Abs 2. Schlepplifte sind ausdrücklich ausgenommen. -/
+`systemGeaendert`: Wechsel in der Einteilung nach § 2 Abs 2. Schlepplifte nimmt Abs 2 aus. Wird aber
+aus einem Schlepplift ein anderes System, stellt sich die Frage nach § 16 Abs 1 (Konzession oder Genehmigung für die neue Bahn);
+das entscheidet Abs 2 nicht: `offen`. -/
 def neueZulassungNoetig (a : Art) (systemGeaendert : Bool) (trasse station : Wertung) : Wertung :=
-  if a = .schlepplift then .nein
+  if a = .schlepplift then (if systemGeaendert then .offen else .nein)
   else Wertung.oder (if systemGeaendert then .ja else .nein) (Wertung.oder trasse station)
 
-/-- § 16 Abs 2: für Schlepplifte nie, auch bei geänderter Trasse. -/
-theorem neueGenehmigung_schlepplift (s : Bool) (t st : Wertung) : neueZulassungNoetig .schlepplift s t st = .nein := by
+/-- § 16 Abs 2: Bleibt der Schlepplift ein Schlepplift, braucht er nach Abs 2 auch bei geänderter Trasse oder Station keine neue
+Genehmigung; beim Wechsel des Systems bleibt die Frage offen. -/
+theorem neueGenehmigung_schlepplift (t st : Wertung) :
+    neueZulassungNoetig .schlepplift false t st = .nein ∧ neueZulassungNoetig .schlepplift true t st = .offen := by
   simp [neueZulassungNoetig]
 
 /-- § 16 Abs 2: eine der drei Änderungen genügt; ohne jede bleibt die alte Zulassung. -/

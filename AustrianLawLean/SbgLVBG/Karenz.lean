@@ -30,7 +30,7 @@ Zitate:
 ## Geltungsbeginn
 
 Die Funktionen mit `stichtag` geben vor dem Inkrafttreten der gelesenen Fassung und nach dem 30. 6. 2027 (§ 87 L-VBG, Außerkrafttreten)
-`none`.
+`none`. `angerechneteMonate` (§ 36) hat keinen Stichtag und rechnet nur nach der gelesenen Fassung.
 
 § 35a Abs 1 in der Fassung LGBl. Nr. 15/2024 gilt nach § 87 Abs 28 Z 1 ab dem Monatsersten nach der Kundmachung; die Metadaten
 des RIS nennen für das Dokument den 1. 3. 2023. Das Modell antwortet erst ab dem 1. 3. 2024.
