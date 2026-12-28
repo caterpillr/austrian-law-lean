@@ -42,7 +42,7 @@ Dienstrecht, „mindestens jedoch fünf Wochen“.
 
 Abfragen vom 28. 12. 2026 (über die RIS-Webseite): VwGH nach ‚S.KBBG‘ (Rechtssätze und Entscheidungstexte) ein Treffer, Ra 2021/11/0103, der die
 Tageseltern betrifft (siehe `SbgKBBG/Tageseltern`); LVwG Salzburg nach ‚S.KBBG‘ und nach dem Gesetzesnamen keine Entscheidung zum Salzburger
-Gesetz. OGH und VfGH nicht gesucht, Vorgängergesetze nicht geprüft.
+Gesetz. In den Rechtssätzen von OGH und VfGH zur Norm ‚S.KBBG‘ keiner. Vorgängergesetze nicht geprüft.
 Keine Entscheidung zur gruppenarbeitsfreien Dienstzeit oder zum Urlaub gefunden.
 
 ## Befunde

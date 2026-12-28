@@ -45,6 +45,9 @@ Jahren sind auf die Höchstzahlen gemäß Z 1 und 2 anzurechnen.“
   ist). Genehmigungen nach altem Recht gelten nach § 80 Abs 8 Z 1 als solche nach neuem.
 * **Einstellung** (§ 39 Abs 1 Z 4): Als voraussichtliches Ende gilt der erwartete Tag der Wiederaufnahme.
 * **Mittagszeit und Vertretungszuschlag zugleich** (Abs 2 und 3): Ob beide Überschreitungen zusammentreffen dürfen, sagt das Gesetz nicht.
+* **Nachträgliche Feststellung** (§ 42 Abs 6): Bis zum Ende des Kinderbetreuungsjahres ist „§ 42 Abs 1 Z 2“ nicht anzuwenden, also auch nicht
+  die Grenze von zwei Kindern. Ob dann mehr als vier Kinder ohne Festlegung im Bescheid zulässig bleiben (die sechs stehen ebenfalls in Z 2)
+  und was gilt, wenn schon ohne die nachträglich festgestellten Kinder mehr als zwei da sind, sagt der Text nicht (`offen`).
 * **Grundausbildung offen bei anderem Abschluss** (§ 37c Abs 6): Der Wortlaut verlangt die Bedingung, wenn „die Grundausbildung für Tageseltern (§ 37a Abs 1
   Z 1) nicht abgeschlossen“ ist, auch wenn die Person über den Abschluss nach Z 2 fachlich geeignet ist. Das Modell antwortet dort `offen`.
 * **Vollendung des 14. Lebensjahres** (§ 42 Abs 1a): Für am 1. September Geborene hängt das Kinderbetreuungsjahr davon ab, ob das Lebensjahr
@@ -58,7 +61,7 @@ VwGH 10. 8. 2022, Ra 2021/11/0103 (ECLI:AT:VWGH:2022:RA2021110103.L00): Zurückw
 LVwG Salzburg wieder, wonach wegen des Wortes ‚allein‘ in der Begriffsbestimmung der Tagesmutter (§ 4 Z 9) eine gemeinsame Betreuung durch
 Tageseltern im gemeinsamen Haushalt seit dem 1. September 2019 nicht mehr zulässig sei. Der VwGH hat darüber nicht in der Sache entschieden;
 es ist kein Rechtssatz. Weitere Entscheidungen zum Gesetz: Abfragen vom 28. 12. 2026 (VwGH nach ‚S.KBBG‘, nur dieser Treffer; LVwG Salzburg
-nach ‚S.KBBG‘ und nach dem Gesetzesnamen, keiner); OGH und VfGH nicht gesucht.
+nach ‚S.KBBG‘ und nach dem Gesetzesnamen, keiner); in den Rechtssätzen von OGH und VfGH zur Norm ‚S.KBBG‘ keiner.
 
 ## Befunde
 
@@ -75,12 +78,12 @@ ohne `stichtag` beschreiben den am 28. Dezember 2026 geltenden Text.
 ## Nicht modelliert
 
 § 37c Abs 2 (Beilagen im Einzelnen), Abs 7 und 10, §§ 38, 38a und 38b (Genehmigung der Räumlichkeiten), § 39 Abs 2 und 3, § 40, § 41, § 43
-(Betreuungsvereinbarung), § 42 Abs 5 und 6, § 42 Abs 1b zweiter Satz, § 44 (darunter Pflichten der Tageseltern selbst: nach Abs 3 jährlich 15 Stunden Fortbildung und alle
+(Betreuungsvereinbarung), § 42 Abs 5, § 42 Abs 1b zweiter Satz, § 44 (darunter Pflichten der Tageseltern selbst: nach Abs 3 jährlich 15 Stunden Fortbildung und alle
 2 Jahre Erste-Hilfe-Auffrischung, nach Abs 4 eine pädagogische Konzeption binnen eines Jahres), die Ausnahmen des § 37c Abs 5 Z 2 als Ermessen über die Eingabe
 hinaus.
 -/
 
--- Modultabelle: §§ 36 bis 37d, 38c, 39 und 42 S. KBBG 2019 (Salzburg): Eignung, Genehmigung und Erlöschen, Höchstzahlen der Tageskinder | `ohne_c1_oder_kurs_nie`, `ie_nie_mehr_als_zwei`, `september_kind_2014_zwei_lesarten`
+-- Modultabelle: §§ 36 bis 37d, 38c, 39 und 42 S. KBBG 2019 (Salzburg): Eignung, Genehmigung und Erlöschen, Höchstzahlen der Tageskinder | `ohne_c1_oder_kurs_nie`, `mehr_als_zwei_ie_unzulaessig`, `september_kind_2014_zwei_lesarten`
 
 namespace AustrianLawLean.SbgKBBG.Tageseltern
 
@@ -391,8 +394,9 @@ example : zahlZulaessig ⟨4, 0, 0, true, false, 0, 0⟩ = .ja ∧ zahlZulaessig
 example : zahlZulaessig ⟨4, 0, 1, false, false, 0, 1⟩ = .offen ∧ zahlZulaessig ⟨5, 0, 1, false, false, 0, 1⟩ = .offen ∧
     zahlZulaessig ⟨6, 0, 1, false, false, 0, 1⟩ = .nein ∧ zahlZulaessig ⟨3, 0, 1, false, false, 0, 1⟩ = .ja := by decide
 
-/-- **Mehr als zwei Kinder mit inklusiver Entwicklungsbegleitung sind nie zulässig**, auch nicht mit höherer Zahl im Bescheid. -/
-theorem ie_nie_mehr_als_zwei (b : Belegung) (bescheid : Option Nat) (h : 2 < b.mitIE) : zahlZulaessigMitBescheid b bescheid = .nein := by
+/-- **Mehr als zwei Kinder mit inklusiver Entwicklungsbegleitung sind unzulässig**, auch bei höherer Zahl im Bescheid (Z 2: „jedenfalls“).
+    Die Ausnahme des Abs 6 nach einer nachträglichen Feststellung rechnet `zahlNachFeststellung`. -/
+theorem mehr_als_zwei_ie_unzulaessig (b : Belegung) (bescheid : Option Nat) (h : 2 < b.mitIE) : zahlZulaessigMitBescheid b bescheid = .nein := by
   have hn : decide (b.mitIE ≤ 2) = false := by simp; omega
   cases bescheid with
   | none =>
@@ -400,7 +404,7 @@ theorem ie_nie_mehr_als_zwei (b : Belegung) (bescheid : Option Nat) (h : 2 < b.m
     cases alterRegel b <;> rfl
   | some n => simp [zahlZulaessigMitBescheid, hn, Wertung.ofBool]
 
-example : zahlZulaessigMitBescheid ⟨3, 0, 0, false, false, 3, 0⟩ (some 10) = .nein := ie_nie_mehr_als_zwei _ _ (by decide)
+example : zahlZulaessigMitBescheid ⟨3, 0, 0, false, false, 3, 0⟩ (some 10) = .nein := mehr_als_zwei_ie_unzulaessig _ _ (by decide)
 
 /-! ## § 42 Abs 2 bis 4: Überschreitungen -/
 
@@ -477,6 +481,26 @@ example : alterZulaessig ⟨2027, 1, 4⟩ ⟨2014, 5, 20⟩ ⟨2028, 8, 31⟩ = 
 /-- **Geboren am 1. September 2014:** Die beiden Lesarten liegen ein ganzes Kinderbetreuungsjahr auseinander. -/
 theorem september_kind_2014_zwei_lesarten :
     betreuungBis ⟨2014, 9, 1⟩ = .offen (Datum.toTag ⟨2028, 8, 31⟩) (Datum.toTag ⟨2029, 8, 31⟩) := by decide
+
+/-- **§ 42 Abs 6:** Wird der Bedarf eines schon betreuten Kindes erst nachträglich festgestellt (§ 21), steht das der Weiterbetreuung „bis zum
+    Ende des jeweiligen Kinderbetreuungsjahres nicht entgegen“; „§ 42 Abs 1 Z 2 ist nicht anzuwenden.“ `nachtraeglich`: wie viele der Kinder in
+    `mitIE` so festgestellt wurden, alle am Tag `feststellung`. Offene Fälle: Kopf, Lesarten. -/
+def zahlNachFeststellung (b : Belegung) (bescheid : Option Nat) (nachtraeglich : Nat) (feststellung tag : Datum) : Wertung :=
+  if 1 ≤ nachtraeglich && Datum.le feststellung tag && Datum.le tag (kbjEnde feststellung) then
+    let zahl := zahlZulaessigMitBescheid { b with mitIE := 0 } bescheid
+    if decide (b.mitIE ≤ nachtraeglich + 2) && (bescheid.isSome || decide (anzahl b ≤ 4)) then zahl else zahl.und .offen
+  else zahlZulaessigMitBescheid b bescheid
+
+/-- Drittes Kind mit Bedarf, festgestellt am 10. März 2027: bis 31. August 2027 zulässig, ab 1. September nicht mehr. -/
+example : zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 8, 31⟩ = .ja ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    zahlNachFeststellung ⟨3, 0, 0, false, false, 3, 0⟩ none 0 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein ∧
+    zahlNachFeststellung ⟨4, 0, 0, false, false, 4, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen ∧
+    zahlNachFeststellung ⟨3, 2, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .offen ∧
+    zahlNachFeststellung ⟨3, 2, 0, false, false, 3, 0⟩ (some 5) 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    zahlNachFeststellung ⟨5, 0, 0, false, false, 3, 0⟩ none 1 ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein := by decide
 
 /-- § 42 Abs 1a zweiter Satz: Kinder mit IE-Bedarf, die schon betreut werden, „zweimal ein weiteres Kinderbetreuungsjahr“, wenn im Voraus
     angezeigt und nicht binnen zwei Monaten untersagt. `jahr`: das wievielte Zusatzjahr (1 oder 2). -/

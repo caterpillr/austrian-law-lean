@@ -56,3 +56,9 @@ Klassen: 1 falsches Ergebnis, 2 irreführende Aussage, 3 klein. Die nachgerechne
 3 behoben (Zeile der Meldepflichten). 4 behoben (§ 4 Z 3 im Dateikopf und im Befund; Ergebnis bleibt offen). 5 behoben (Frage und Antwort).
 6 behoben („Nicht modelliert“). 7 beantwortet (Docstring nennt § 37c Abs 5 und den Wortlaut; Auflagen sind Ermessen). 8 behoben (Befund und Modultabelle ohne die `rfl`-Sätze).
 9 behoben (Befund eingeschränkt). 10 behoben (Folgetag aus der Dauer gerechnet).
+
+## Nachtrag der Schlussdurchsicht
+
+`ie_nie_mehr_als_zwei` sagte ‚nie‘, § 42 Abs 6 nimmt aber nach einer nachträglichen Feststellung des Bedarfs die Z 2 (und damit die Grenze von
+zwei Kindern) bis zum Ende des Kinderbetreuungsjahres aus. Der Satz heißt jetzt `mehr_als_zwei_ie_unzulaessig` und nennt die Ausnahme;
+`zahlNachFeststellung` rechnet sie, mit `offen`, wo der Text schweigt. Rechtssätze von OGH und VfGH zur Norm ‚S.KBBG‘ abgefragt: keine.
