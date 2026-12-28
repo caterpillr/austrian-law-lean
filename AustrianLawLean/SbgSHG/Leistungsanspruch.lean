@@ -226,7 +226,8 @@ theorem eu_neu_ausgeschlossen :
     anspruch ⟨2026, 12, 1⟩ { musterLage with status := .unionsrecht, rechtmaessig := true } = .anspruch := by decide
 
 /-- § 5 Satz 1: Rechtsanspruch nur auf die Hilfe zur Sicherung des Lebensbedarfes. `dienste` heißt soziale Dienste.
-    @key 10000242/p5/t1/satz1 -/
+    @key 10000242/p5/t1/satz1
+    @nicht-modelliert 10000242/p5/t1/satz2: Wahl der Leistungsform nach Wirtschaftlichkeit und Wirkung, Ermessen ohne berechenbare Regel -/
 def rechtsanspruch (dienste : Bool) : Bool := !dienste
 
 /-- Ausgewiesen (entfaltet nur die Definition): Kein Rechtsanspruch auf soziale Dienste, wohl aber auf die Hilfe zum Lebensbedarf. -/
