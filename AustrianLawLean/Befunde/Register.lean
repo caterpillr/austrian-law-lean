@@ -39,7 +39,7 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 
 | Art | Titel (kurz) | Satz hier | gestützt auf | Offenes Recht |
 |---|---|---|---|---|
-| Mehrdeutigkeit | Vignette: „ab dem 1. Dezember 2026 berechtigen“ | `befund_vignette` | `BStMG.Vignette.lesarten_weichen_ab_gdw` | nein |
+| Mehrdeutigkeit | Vignette: „ab dem 1. Dezember 2026 […] berechtigen“ | `befund_vignette` | `BStMG.Vignette.lesarten_weichen_ab_gdw` | nein |
 | Mehrdeutigkeit | KSchG § 3 Abs 1: „zwölf Monaten und 14 Tagen“ | `befund_kschg3` | `KSchG.Ruecktritt.reihenfolge_weicht_ab` | Befund 1 |
 | Mehrdeutigkeit | ZustG § 26 Abs 2: Werktag mit oder ohne Samstag | `befund_zustg26` | `ZustG.Zustellung.zustellungOhneNachweis` | Befund 2 |
 | Mehrdeutigkeit | ZustG § 10 Abs 1: Zustellfiktion bei Sonntag, Samstag, Feiertag | `befund_zustg10` | `ZustG.Uebersendung.ohne_avg33_gdw` | Befund 3 |
@@ -63,8 +63,8 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Lücke | WTBG § 127 Abs 3: genau 25 000 Euro | `befund_wtbg_luecke` | `WTBG.Disziplinar.ersatz_luecke_25000` | nein |
 | Leerlauf | BezG § 26 Abs 3 Z 2: Untergrenze 48 %, ohne Kürzung nie wirksam | `befund_bezg_untergrenze` | `BezugeG.Ruhebezug.untergrenze_ohne_wirkung` | nein |
 
-„Offenes Recht: Befund 1 bis 15“ sind die fünfzehn Befunde, die die Plattform bis 14. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/15`); alle fünfzehn sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
-§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
+‚Offenes Recht: Befund 1 bis 15‘ sind die fünfzehn Befunde, die die Plattform bis 14. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/15`); alle fünfzehn sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
+§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: ‚eine Zustellfiktion, keine Frist‘), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
 Die Zuordnung ist nachgesehen (Befund 1 bis 3 über die öffentliche API am 10. 12. 2026, Befund 4 bis 8 anhand der Rohdaten vom 14. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
 (siehe `ZustG.Uebersendung`), deshalb belegt `befund_zustg10` beide Abweichungen.
 Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu § 3 KSchG seit 10. 12. 2026, der zu § 10 ZustG ist neu (`ZustG.Uebersendung`); die Module zu Befund 4 bis 8 (`ZustG.Empfaenger`, `StGB.Ersatzfreiheitsstrafe`, `AVG.Entscheidungsfrist`,
@@ -103,7 +103,7 @@ open AustrianLawLean.Grundlagen.Befund
 /-! ## Mehrdeutigkeiten -/
 
 /-- Befund (Mehrdeutigkeit, § 11 Abs 2 Satz 2 BStMG, § 12 Abs 5 letzter Satz BStMG): Die Lesarten `wortlaut` und `beginn` der Formel „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“ gehen
-    für die Frage „ist eine Klebevignette zulässig?“ verschieden aus, etwa für die Jahresvignette 2026. *Ausgewiesen:* Der Satz folgt aus `BStMG.Vignette.lesarten_weichen_ab_gdw`; der Befund steckt dort. -/
+    für die Frage ‚ist eine Klebevignette zulässig?‘ verschieden aus, etwa für die Jahresvignette 2026. *Ausgewiesen:* Der Satz folgt aus `BStMG.Vignette.lesarten_weichen_ab_gdw`; der Befund steckt dort. -/
 theorem befund_vignette :
     Mehrdeutigkeit (fun v : BStMG.Vignette.Vignette => v.klebevignetteZulaessig .wortlaut)
       (fun v => v.klebevignetteZulaessig .beginn) :=
@@ -261,8 +261,8 @@ theorem befund_abgb1084 :
       (fun f => ABGB.BessererKaeufer.zeitende1084L .leerlauf none f) :=
   ⟨some ⟨2027, 3, 14⟩, by decide⟩
 
-/-- Befund (Mehrdeutigkeit, § 27g Abs 1 Satz 1 KSchG; Offenes Recht Befund 15): Bei Sozialhilfe und einem Monatsentgelt von 200 Euro ist die Höchstgrenze der Kaution nach der Lesart „Monatsentgelt und 300 Euro“ 200 Euro, nach der Lesart „nur 300 Euro“ 300 Euro.
-    *Ausgewiesen:* folgt aus `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) stützen „nur 300 Euro“ etwas besser, ohne den Fall zu nennen. -/
+/-- Befund (Mehrdeutigkeit, § 27g Abs 1 Satz 1 KSchG; Offenes Recht Befund 15): Bei Sozialhilfe und einem Monatsentgelt von 200 Euro ist die Höchstgrenze der Kaution nach der Lesart ‚Monatsentgelt und 300 Euro‘ 200 Euro, nach der Lesart ‚nur 300 Euro‘ 300 Euro.
+    *Ausgewiesen:* folgt aus `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) stützen ‚nur 300 Euro‘ etwas besser, ohne den Fall zu nennen. -/
 theorem befund_kschg27g :
     Mehrdeutigkeit (fun e : Nat => KSchG.Heimvertrag.kautionHoechstL .monatsentgeltUndGrenze true e)
       (fun e => KSchG.Heimvertrag.kautionHoechstL .nurGrenze true e) :=
@@ -367,7 +367,7 @@ def ersatzdauer : Rechtsregel Nat Nat := fun cent =>
   | .nichtGeregelt => none
 
 /-- Befund (Lücke, § 127 Abs 3 Satz 4 WTBG 2017): Erfasst sind Geldbußen im erhöhten Rahmen bei schwerem Schaden (§ 127 Abs 2: 2 000 bis 30 000 Euro, `WTBG.Disziplinar.geldbusseImRahmen`); für genau 25 000 Euro nennt das Gesetz
-    keine Dauer. Die Staffel „unter 20 000“, „ab 20 000 jedoch unter 25 000“, „über 25 000 Euro“ lässt diesen einen Betrag aus. *Ausgewiesen:* folgt aus `WTBG.Disziplinar.ersatz_luecke_25000`. -/
+    keine Dauer. Die Staffel „unter 20 000 Euro“, „ab 20 000 Euro jedoch unter 25 000 Euro“, „über 25 000 Euro“ lässt diesen einen Betrag aus. *Ausgewiesen:* folgt aus `WTBG.Disziplinar.ersatz_luecke_25000`. -/
 theorem befund_wtbg_luecke :
     Luecke [ersatzdauer] (fun cent => WTBG.Disziplinar.geldbusseImRahmen .sonstiges true cent = true) := by
   refine ⟨2500000, by decide, ?_⟩
@@ -399,7 +399,7 @@ theorem befund_bezg_untergrenze : Leerlauf untergrenzeRegel := by
 
 /-- Die belegten Einträge: Eintrag, Aussage und Beweis. -/
 def belegte : List BelegterEintrag :=
-  [ ⟨{ art := .mehrdeutigkeit, titel := "Vignette: „ab dem 1. Dezember 2026 zur Benützung berechtigen“ wörtlich oder als Beginn der Gültigkeit",
+  [ ⟨{ art := .mehrdeutigkeit, titel := "Vignette: „ab dem 1. Dezember 2026 zur Benützung […] berechtigen“ wörtlich oder als Beginn der Gültigkeit",
        normen := ["BStMG § 11 (NOR40272738)", "BStMG § 12 (NOR40272739)"], modul := "BStMG.Vignette",
        satz := "AustrianLawLean.Befunde.Register.befund_vignette", offenesRecht := none }, _, befund_vignette⟩,
     ⟨{ art := .mehrdeutigkeit, titel := "KSchG § 3 Abs 1: „zwölf Monaten und 14 Tagen“, erst die Monate oder erst die Tage",
