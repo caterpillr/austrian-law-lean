@@ -90,3 +90,11 @@ in „…“ stehen in den gespeicherten Texten.
 | 3.3 Kinderschutzkonzept | Eingabe `bereitsBewilligt`; 1. und 2. Jänner 2024 offen |
 | 3.4 Küchenzelle | Frage nennt die fest montierte, geschlossene Abtrennung |
 | Klasse 4 | „Nicht modelliert“ ergänzt, Annahme zur Familiengruppe, Docstrings, doppelte Satznamen umbenannt (`frage_beschwerde` steht in eigenem Namensraum und bleibt) |
+
+## Nachtrag (Schlussdurchsicht)
+
+| Fund | Was geschehen ist |
+| --- | --- |
+| `eingehalten`, `flaecheReicht`: sicheres „nein“ von 2003 bis 2006 auch für Altbewilligungen, die nach § 16 Abs 3 WKGG drei Jahre Zeit hatten | Antwort erst ab 2. März 2006, davor `none`; Grenztage im Satz und im Beispiel |
+| `frage_flaeche`, `flaecheReicht`: Nachsicht von der Bodenfläche (§ 16 Abs 3a WKGG) nicht genannt | als Annahme genannt |
+| VGW-122/043/11295/2018 äußert sich zum Behebungsauftrag bei Z 4 an zwei Stellen verschieden | im Abschnitt „Rechtsprechung“ genannt |

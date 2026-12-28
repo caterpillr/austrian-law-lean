@@ -24,7 +24,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 5 (Raumgrößen) hat im RIS nur eine Fassung, gültig ab 9. Juli 2003 (`LWI40004987`). Für §§ 4, 6, 7, 8 und 10 gilt die gelesene
 Fassung seit 10. Mai 2014; frühere Fassungen wurden nicht gelesen. `flaecheReicht` und `raeumeErfuellt` nehmen einen `stichtag`
-und antworten davor `none`; die übrigen Funktionen beschreiben die oben genannten Fassungen und sagen nichts über frühere Zeiten.
+und antworten davor `none`, `flaecheReicht` schon bis 1. März 2006: So lange hatten Kindergärten mit einer Altbewilligung Zeit,
+der Verordnung zu entsprechen (§ 16 Abs 3 WKGG, `LWI40015684`). Eine bis 31. Dezember 2012 erteilte Nachsicht von der Bodenfläche
+(§ 16 Abs 3a WKGG) berücksichtigt `flaecheReicht` nicht. Die übrigen Funktionen beschreiben die oben genannten Fassungen und sagen nichts über frühere Zeiten.
 Kindergärten nach dem früheren Kindertagesheimrecht: § 10 (Nachsicht) und `nachsichtMoeglich`.
 
 ## Rechtsprechung
@@ -64,14 +66,15 @@ open AustrianLawLean.WrKGG.Verordnung (Gruppe Stufe hoechstzahl)
 /-! ## Raumgrößen (§ 5) -/
 
 /-- § 5: „Für jedes in einer Gruppe betreute Kind muss das Mindestausmaß an bespielbarer Bodenfläche 3 m2 betragen.“
-    `flaecheDm2` ist die bespielbare Bodenfläche in dm² einschließlich des Anteils am Bewegungsraum. -/
+    `flaecheDm2` ist die bespielbare Bodenfläche in dm² einschließlich des Anteils am Bewegungsraum.
+    `none` bis 1. März 2006 (§ 16 Abs 3 WKGG). Vorausgesetzt ist, dass keine Nachsicht nach § 16 Abs 3a WKGG erteilt wurde. -/
 def flaecheReicht (stichtag : Datum) (flaecheDm2 kinder : Nat) : Option Bool :=
-  if Datum.le ⟨2003, 7, 9⟩ stichtag then some (decide (300 * kinder ≤ flaecheDm2)) else none
+  if Datum.le ⟨2006, 3, 2⟩ stichtag then some (decide (300 * kinder ≤ flaecheDm2)) else none
 
 /-- **Satz:** 25 Kinder brauchen 75 m²; 74,99 m² genügen nicht. -/
 theorem gruppenflaeche_grenze :
     flaecheReicht ⟨2027, 1, 1⟩ 7500 25 = some true ∧ flaecheReicht ⟨2027, 1, 1⟩ 7499 25 = some false ∧
-    flaecheReicht ⟨2003, 7, 8⟩ 9000 1 = none := by decide
+    flaecheReicht ⟨2006, 3, 1⟩ 9000 1 = none ∧ flaecheReicht ⟨2006, 3, 2⟩ 9000 1 = some true := by decide
 
 /-- Höchstzahl an Kindern nach § 2 und § 5 zusammen: die kleinere der beiden Grenzen. -/
 def hoechstens (g : Gruppe) (unterDrei flaecheDm2 : Nat) : Nat := min (hoechstzahl g unterDrei) (flaecheDm2 / 300)

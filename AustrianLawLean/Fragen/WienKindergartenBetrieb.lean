@@ -69,7 +69,7 @@ theorem frage_kurze_betreuung :
 
 open WrKGG.Raeume in
 /-- **Frage:** Unser Gruppenraum hat 60 m² bespielbare Fläche. Dürfen dort 25 Kindergartenkinder betreut werden?
-    **Antwort:** Nein: Jedes Kind braucht nach § 5 WKGVO mindestens 3 m², also reichen 60 m² für 20 Kinder, obwohl die Höchstzahl der Kindergartengruppe 25 ist. Annahme: Die 60 m² sind die gesamte bespielbare Fläche; es kommt weder ein Anteil an einem Bewegungsraum noch sonstige Spielfläche dazu. -/
+    **Antwort:** Nein: Jedes Kind braucht nach § 5 WKGVO mindestens 3 m², also reichen 60 m² für 20 Kinder, obwohl die Höchstzahl der Kindergartengruppe 25 ist. Annahme: Die 60 m² sind die gesamte bespielbare Fläche; es kommt weder ein Anteil an einem Bewegungsraum noch sonstige Spielfläche dazu, und der Kindergarten hat keine alte Nachsicht von der Bodenfläche (§ 16 Abs 3a WKGG, bis Ende 2012 möglich). -/
 theorem frage_flaeche :
     hoechstens (.regel .kindergarten) 0 6000 = 20 ∧ flaecheReicht ⟨2027, 1, 1⟩ 6000 25 = some false := by
   decide

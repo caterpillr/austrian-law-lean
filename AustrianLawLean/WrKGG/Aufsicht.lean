@@ -60,7 +60,8 @@ Wien vier Entscheidungen; Norm ‚KindergartenG Wien 2019 §11‘ beim VwGH ohne
 * **LVwG Wien 6. 10. 2015, VGW-101/056/8034/2015** (ECLI:AT:LVWGWI:2015:VGW.101.056.8034.2015): § 11 sieht kein gelinderes Mittel
   vor, der Widerruf ist verpflichtend; ob eine Frist zur Behebung angemessen war, wird je Mangel geprüft.
 * **LVwG Wien 11. 2. 2020, VGW-122/043/11295/2018** (ECLI:AT:LVWGWI:2020:VGW.122.043.11295.2018): Z 2 verlangt einen Auftrag zur
-  Mängelbehebung mit angemessener Frist, Z 4 führt ohne ihn zum Widerruf; Mängel ohne Behebungsauftrag blieben außer Betracht. Ein
+  Mängelbehebung mit angemessener Frist, Z 4 führt ohne ihn zum Widerruf (an einer anderen Stelle nennt die
+  Entscheidung den Auftrag auch für Z 4 als Voraussetzung); Mängel ohne Behebungsauftrag blieben außer Betracht. Ein
   Auflagenverstoß, der bei Erlassung des Bescheides nicht mehr bestand, trug den Widerruf nicht. Auf welchen Zeitpunkt es bei Z 4
   ankommt (Bescheid oder Entscheidung des Gerichts), ist höchstgerichtlich nicht geklärt.
 * **VwGH 11. 11. 2022, Ro 2020/10/0036** und **5. 11. 2020, Ra 2020/10/0060** betreffen den Widerruf nach § 11, heben aber wegen
@@ -242,7 +243,7 @@ example : beschwerdeOhneWirkung [.auflagenVerstoss] = false ∧ beschwerdeOhneWi
 /-- Folge nach § 11 Abs 3 für die Überschreitung der Höchstzahl in einem anderen Kindergarten. -/
 inductive Ueberschreitung where
   /-- Zulässig; der Träger hat sie unverzüglich anzuzeigen (Satz 2). -/
-  | vorübergehendZulaessig
+  | voruebergehendZulaessig
   /-- Die Voraussetzungen liegen nicht vor; die Behörde hat dies mit Bescheid festzustellen (Satz 3). -/
   | unzulaessig
   | offen
@@ -256,15 +257,15 @@ def ueberschreitung (nachWiderruf : Bool) (notwendig paedagogikGewahrt : Wertung
   else match notwendig, paedagogikGewahrt with
     | .nein, _ => .unzulaessig
     | _, .nein => .unzulaessig
-    | .ja, .ja => .vorübergehendZulaessig
+    | .ja, .ja => .voruebergehendZulaessig
     | _, _ => .offen
 
 /-- **Satz:** Zulässig nur nach Widerruf und wenn beide Voraussetzungen feststehen. -/
 theorem ueberschreitung_zulaessig_gdw (w : Bool) (n p : Wertung) :
-    ueberschreitung w n p = .vorübergehendZulaessig ↔ w = true ∧ n = .ja ∧ p = .ja := by
+    ueberschreitung w n p = .voruebergehendZulaessig ↔ w = true ∧ n = .ja ∧ p = .ja := by
   cases w <;> cases n <;> cases p <;> decide
 
-example : ueberschreitung true .ja .ja = .vorübergehendZulaessig ∧ ueberschreitung true .offen .ja = .offen ∧
+example : ueberschreitung true .ja .ja = .voruebergehendZulaessig ∧ ueberschreitung true .offen .ja = .offen ∧
     ueberschreitung false .ja .ja = .unzulaessig := by decide
 
 /-! ## Aufsicht (§ 12) -/

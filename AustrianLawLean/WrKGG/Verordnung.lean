@@ -29,7 +29,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Die Verordnung trat mit Ablauf des Tages ihrer Kundmachung in Kraft (§ 11 Abs 1); die ältesten Fassungen im RIS gelten ab
 9. Juli 2003. Die Funktionen mit `stichtag` (`eingehalten`, `posten`, `geeignet`, `fachkraftErfuellt`, `aufenthaltZulaessig`)
 antworten für frühere Tage als die gelesene Fassung mit `none`; die übrigen beschreiben die oben genannten Fassungen:
-* § 2 (Höchstzahl): ab 9. Juli 2003. Die Fassung bis 9. Mai 2014 (`LWI40004984`) hat dieselben Zahlen („Kleinkinderkrippe“ statt
+* § 2 (Höchstzahl): Antwort erst ab 2. März 2006. Die Verordnung gilt zwar seit 9. Juli 2003, Kindergärten mit einer Bewilligung
+  nach dem früheren Kindertagesheimrecht hatten ihr aber erst „spätestens drei Jahre nach In-Kraft-Treten“ des WKGG
+  (1. März 2003) zu entsprechen (§ 16 Abs 3 WKGG, `LWI40015684`); davor `none`. Die Fassung bis 9. Mai 2014 (`LWI40004984`) hat dieselben Zahlen („Kleinkinderkrippe“ statt
   „Kleinkindergruppe“).
 * § 3 (Personal, Eignung, Fortbildung): ab 1. September 2024 (`LWI40016665`). Die Fassung 2003 (`LWI40004985`) verlangt in
   Kleinkinder-, Kindergarten- und Familiengruppen bis zur Schulpflicht weniger Personal; die Zwischenfassungen wurden nicht gelesen.
@@ -108,9 +110,10 @@ def hoechstzahl (g : Gruppe) (unterDrei : Nat) : Nat :=
   | .heilpaedagogisch .kindergarten => 12
   | .heilpaedagogisch .hort => 16
 
-/-- § 2 Abs 2: Hält eine Gruppe mit `kinder` gleichzeitig betreuten Kindern am `stichtag` die Höchstzahl ein? -/
+/-- § 2 Abs 2: Hält eine Gruppe mit `kinder` gleichzeitig betreuten Kindern am `stichtag` die Höchstzahl ein?
+    `none` bis 1. März 2006 (Übergang für Altbewilligungen, § 16 Abs 3 WKGG; siehe „Geltungsbeginn“). -/
 def eingehalten (stichtag : Datum) (g : Gruppe) (kinder unterDrei : Nat) : Option Bool :=
-  if Datum.le ⟨2003, 7, 9⟩ stichtag then some (decide (kinder ≤ hoechstzahl g unterDrei)) else none
+  if Datum.le ⟨2006, 3, 2⟩ stichtag then some (decide (kinder ≤ hoechstzahl g unterDrei)) else none
 
 /-- **Satz:** 22 Kinder bei zwei Kindern unter drei, 20 bei drei. -/
 theorem familie_grenze :
@@ -133,9 +136,9 @@ theorem eingehalten_monoton (t : Datum) (g : Gruppe) (k k' u : Nat) (h : k' ≤ 
 example : eingehalten ⟨2027, 1, 1⟩ (.regel .kindergarten) 24 0 = some true :=
   eingehalten_monoton _ _ 25 24 0 (by decide) (by decide)
 
-/-- Vor der ältesten Fassung sagt das Modell nichts. -/
-example : eingehalten ⟨2003, 7, 8⟩ (.regel .kindergarten) 25 0 = none ∧
-    eingehalten ⟨2003, 7, 9⟩ (.regel .kindergarten) 25 0 = some true ∧
+/-- Bis zum Ende der Übergangszeit für Altbewilligungen sagt das Modell nichts. -/
+example : eingehalten ⟨2006, 3, 1⟩ (.regel .kindergarten) 25 0 = none ∧
+    eingehalten ⟨2006, 3, 2⟩ (.regel .kindergarten) 25 0 = some true ∧
     eingehalten ⟨2027, 1, 1⟩ (.regel .kindergarten) 26 0 = some false := by decide
 
 /-! ## Betreuungspersonen je Gruppe (§ 3 Abs 1 bis 3) -/
