@@ -10,6 +10,7 @@ import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.ASGG.Feststellung54
+import AustrianLawLean.ASGG.Sozialklage67
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -171,14 +172,13 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Klagen gegen Bescheide der
-  Sozialversicherung (§ 67 ASGG), Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Revision und Beschwerde an den Verfassungsgerichtshof, der Antrag auf die später entstandene Erhöhung der
   Witwen- und Witwerversorgung (§ 14b Abs 3 BB-PG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -1833,6 +1833,14 @@ theorem ph_studienbeitrag_hinweis :
     HG.Beitrag.stubeiFristEnde .erlassAntrag .sommer 2027 = some ⟨2027, 2, 28⟩ ∧
     HG.Beitrag.stubeiFristEnde .erlassAntrag .winter 2027 = some ⟨2027, 9, 30⟩ := by
   decide +kernel
+
+/-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
+    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
+theorem sozialversicherung_klage :
+    ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
+    ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
+    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
+  decide
 
 /-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen
 (nicht für von der Gemeinde beigestellte). -/

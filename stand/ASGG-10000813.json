@@ -104,6 +104,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean",
         "site/gerichte.md"
       ]
     },
@@ -117,6 +118,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean",
         "site/gerichte.md"
       ]
     },
@@ -880,8 +882,389 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASGG/Klagewirkung71.lean",
         "AustrianLawLean/ASGG/Lohnzinsen49a.lean",
+        "AustrianLawLean/ASGG/Sozialklage67.lean",
+        "AustrianLawLean/ASGG/Sozialurteil89.lean",
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean",
         "AustrianLawLean/ASGG/Zustaendigkeitsmangel37.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12011324",
+      "hash": "sha256:70606e9a905a04b0161082206f9784de8243ae82293928e6084ae1ed128ca7d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40099720",
+      "hash": "sha256:eceda0c2c1d72e5032cb5f32436eda02036c8b6e45012579110455585bd5669f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR12014379",
+      "hash": "sha256:84bfa6135e913dae6ba8af37435922b4c69e8ba2d45870f0fe74c543cf2ffd79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12011329",
+      "hash": "sha256:22f3adb4a6a09334ee0167b5218eee325517593f18bd3bb039ac6416f2be3db8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12011330",
+      "hash": "sha256:4368f62a4f94a44c3fb30bab74fba1a531c797094de65cb5e73e4c13523c3353",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12011333",
+      "hash": "sha256:9c40b308b6c56aab462e49ce8a9958edd6de14521838b7074827198c7591e553",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12011344",
+      "hash": "sha256:12d78647cb1b59429fe4eb6ed3b787e3c7b098f9de41d566048203c52dcdb746",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialklage67.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12011320",
+      "hash": "sha256:fd427429653a0171984c145df6db18d5a52498683bfa0d715a930e8300328a10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Urteilswirkung61.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12015046",
+      "hash": "sha256:54453071974c73812a23379569f8d847f2cc513a30b7c16a5cc935d937809506",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Urteilswirkung61.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40030106",
+      "hash": "sha256:a4860e4a4d091db0d853899b2357e9ebce752e313fc5cee3ab482ff0dd7b4997",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Urteilswirkung61.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12011323",
+      "hash": "sha256:b28c213315bf1cbc3c91caf97708bb9a7da371c5d5e5f68c5c7c2006a470ebe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Urteilswirkung61.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12015049",
+      "hash": "sha256:054b53641fa26055acaad8de5048e78eba43fad334c1035046680af2e544fc88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Klagewirkung71.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40111618",
+      "hash": "sha256:38f4b5d79fa41b65acaa1a28650e1948fa31c3fa2df13e415f02aa3615ae1416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Klagewirkung71.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12015053",
+      "hash": "sha256:c88c4e74b53397f9971a02b40722c9f84e682eb883aaa4924286e52ac5d988cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Klagewirkung71.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40021318",
+      "hash": "sha256:fb7edfd26c98a14e1842e79d2893738ed0451bd3268d55a1815d9ca58dc106f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialkosten77.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12015054",
+      "hash": "sha256:540e2e2c0071babdbfdba941a378d0cc13a228fa0cedc41a16e45ac146106eb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialkosten77.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12011340",
+      "hash": "sha256:3b7583e5418c1046ecf1f9d4b7848dfd36f0e50830b46d90676eb9d09b49b51d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialkosten77.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40243581",
+      "hash": "sha256:ee747048cc5efc79f1266b88e1f7d3830f15be78f8e5efb50e63a10244577f41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialurteil89.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40124907",
+      "hash": "sha256:723ab07d7e3210378a377ac7dd27d151d03c6de9da407b314950782dd73e5f89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialurteil89.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12015051",
+      "hash": "sha256:53d0da42d66105fd351d102c7a86d09e220b2ba8fa4e0b8c21922bcc0e8c3b1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40124906",
+      "hash": "sha256:f69cb570c3c83e53a16533618785928d048959f147fab2b19a87717a97315705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40257216",
+      "hash": "sha256:e99253857ed65d5efbe908b76b8d8c6b2e896cd0cbf6a0720142182342a8a06e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40110115",
+      "hash": "sha256:17243b4b5a392ea8d472924569da648af814f9822dc816cfce5fdede569d282a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12011342",
+      "hash": "sha256:395fe10d1a61fd5f7a05982ebf6223e19228735e90bcc21d5389ebd639da622d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40243580",
+      "hash": "sha256:a4cfdbe8f6a56f96421d86badd919e07e38acd9ee54411dab6c7bceed598b08d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40030108",
+      "hash": "sha256:2b2aea1a65b6f89ca2849e2d54f3d3e4db23a8522ca7c171cc0582db79377367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12011346",
+      "hash": "sha256:ffd2fa8273e7a314f533ffae879c00d5159d78cf107bc7937b9bbe2edda2eae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12014381",
+      "hash": "sha256:ebd139009c065064fa9071847c88d9b8ca42b73716ff4b56994db4d8c3a85022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR12011348",
+      "hash": "sha256:94926f17ccc3787aa7b73c4c9c68cf2c5972c913cf3e0da889f32ab5a45c83d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASGG/Sozialverfahren75.lean"
       ]
     }
   ],
