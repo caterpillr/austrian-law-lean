@@ -54,13 +54,11 @@ Wahlergebnisses bei der Landesregierung einzubringen.“
 
 * § 31 Abs 2 und die sinngemäße Geltung der §§ 24 bis 29 für die Wahlen in der Betriebsfeuerwehr (`waehlbarKommandant`
   ist nur für die Freiwillige Feuerwehr gerechnet).
-* § 41 Abs 2: die Einberufung zur Ersatzwahl binnen vier Wochen ab Rechtskraft der Entlassung.
-* § 26 Abs 1 (getrennte geheime schriftliche Wahlgänge, Wiederwahl, ein Stimmrecht, höchstens zwei gewählte
-  Funktionen samt der Erklärung vor der Wahl zu einer dritten, Behandlung des vom Betriebsinhaber bestimmten
-  Betriebsfeuerwehrkommandanten), Abs 2b (nur der Beleg), Abs 3 (Einbringungsstelle), Abs 6 Sätze 1 und 2 (neuer Wahlgang), §§ 29, 30 Abs 1
+* § 41 Abs 2 außer der Einberufung zur Ersatzwahl (`StmkFwG.Funktionen`).
+* § 26 Abs 1 (getrennte geheime schriftliche Wahlgänge, Wiederwahl, ein Stimmrecht, § 26 Abs 1 Sätze 6 und 8 (Erlöschen, Zurücklegung nach Ernennung)), Abs 2b (nur der Beleg), Abs 3 (Einbringungsstelle), Abs 6 Sätze 1 und 2 (neuer Wahlgang), § 30 Abs 1
   (Vorsitz, Einladung), 31 Abs 3 Satz 3, 32 Abs 2 und 32a Abs 2 (Kreis der Wahlberechtigten), 33 Abs 1 und 2.
-* § 32a Abs 4 (Branddirektor in Graz), § 27 Abs 2 (Mitteilungen) außer dem Zeitpunkt, die Wahlordnung nach § 29.
-* § 8 Abs 8 (Altersgrenze 65 für Zugs- und Gruppenkommandanten), die Altersgrenze 70 beim Verbleib nach § 10a Abs 3
+* § 32a Abs 4 (Branddirektor in Graz), § 27 Abs 2 (Mitteilungen) außer dem Zeitpunkt, die Wahlordnung nach § 29 außer Satz 4 (`StmkFwG.Funktionen`).
+* Die Altersgrenze 70 beim Verbleib nach § 10a Abs 3
   (`verbleibMoeglich` prüft kein Alter).
 * §§ 6 Abs 3 bis 7 und 8a bis 8f (Universitäten): Mitgliedsrechte, nicht gerechnet.
 

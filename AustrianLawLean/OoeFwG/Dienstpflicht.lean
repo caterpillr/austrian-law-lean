@@ -25,10 +25,8 @@ vollendet.
 
 ## Nicht modelliert
 
-* § 23 Abs 4 (Jugendgruppe bis zum 16. Lebensjahr, zur Ausbildung): nicht modelliert; kein Eintritt in den aktiven Dienst.
-* § 30 Abs 9 (Betriebsfeuerwehren, Übertritt in den Ruhestand): nicht modelliert. § 30 regelt nur Betriebsfeuerwehren;
-  die allgemeine Regel des § 23 bleibt hier maßgeblich.
-* § 44 (Funktionäre, Ablauf des Jahres des 65. Lebensjahres): nicht modelliert.
+* § 23 Abs 4 (Jugendgruppe), § 30 Abs 9 (Reserve der Betriebsfeuerwehr) und § 44 (Funktionen, Altersgrenze 65) stehen
+  in `OoeFwG.Funktionen`.
 * § 23 Abs 6 (dauernder Verlust der gesundheitlichen Eignung: Überstellung in den Reservestand mit Bescheid): nicht modelliert;
   eine Überstellung aus diesem Grund kann vor der Altersgrenze des Abs 5 liegen.
 

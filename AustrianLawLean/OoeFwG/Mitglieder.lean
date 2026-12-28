@@ -54,9 +54,10 @@ Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin 
 
 ## Nicht modelliert
 
-* § 23 Abs 2 (Beitritt, Ende durch Gelöbnisverweigerung), Abs 3 Satz 2, Abs 6 erster Satz und Abs 8 (Reserve und
-  ehrenvolle Entlassung wegen Eignungsverlusts), Abs 11; §§ 25, 28, 29 bis 32 (auch die Aufnahme bei Betriebsfeuerwehren, § 30; `aufnahme` gilt für die Freiwillige Feuerwehr).
-* § 20 (Pflichten der Feuerwehrmitglieder).
+* § 23 Abs 2 (Beitritt, Ende durch Gelöbnisverweigerung), Abs 3 Satz 2, Abs 6 erster Satz (Reserve wegen
+  Eignungsverlusts), Abs 11; § 25 Abs 1 (Abs 2 und 3: `OoeFwG.Funktionen`), §§ 28, 29 bis 32 (die Aufnahme bei Betriebsfeuerwehren nach § 30 steht in `OoeFwG.Funktionen`; `aufnahme` gilt für die Freiwillige
+  Feuerwehr).
+* § 20 Abs 2 bis 5, 7 und 8 (Abs 1 und 6 stehen in `OoeFwG.Funktionen`).
 * § 24 Abs 6 (Verordnung), Abs 7 bis 9, § 26 Abs 2, 3d, 4 bis 6, § 27 Abs 2 und 3.
 * Ob die Pflichten grob verletzt sind, ob ein begründeter Verdacht besteht, ob jemand mit dem Feuerwehrwesen vertraut
   und persönlich geeignet ist, was „hinreichende“ Gründe sind.
