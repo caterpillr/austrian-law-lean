@@ -57,11 +57,12 @@ namespace AustrianLawLean.StKJHG.Anwaltschaft
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 39 Abs 2: Führt die Person am Tag `tag` die Geschäfte? Sie ist ab der Bestellung für fünf Jahre bestellt und führt sie
-danach bis zur Neubestellung weiter. `none` vor dem 31. 12. 2014. -/
-def fuehrtGeschaefte (bestellt tag : Datum) (neubestellt : Bool) : Option Bool :=
-  if Datum.lt bestellt ⟨2014, 12, 31⟩ then none
-  else some (Datum.le bestellt tag && (Datum.le tag (Datum.plusJahre bestellt 5) || !neubestellt))
+/-- § 39 Abs 2 und 3: Führt die Person am Tag `tag` die Geschäfte? Verzicht, Tod oder Abberufung (`amtBeendet`, bis zum Tag
+`tag` eingetreten) beenden das Amt. Sonst ist sie ab der Bestellung für fünf Jahre bestellt und führt die Geschäfte danach bis
+zur Neubestellung weiter. `none` für Tage vor dem 31. 12. 2014. **Lesart:** auch für vorher Bestellte. -/
+def fuehrtGeschaefte (bestellt tag : Datum) (neubestellt amtBeendet : Bool) : Option Bool :=
+  if Datum.lt tag ⟨2014, 12, 31⟩ then none
+  else some (!amtBeendet && Datum.le bestellt tag && (Datum.le tag (Datum.plusJahre bestellt 5) || !neubestellt))
 
 /-- Gründe der Abberufung (§ 39 Abs 3 Z 1 bis 3). -/
 structure Gruende where
@@ -103,16 +104,25 @@ def berichtspflichtEingehalten (letzter heute : Datum) : Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ohne Neubestellung endet die Geschäftsführung nicht mit den fünf Jahren. -/
-theorem stkjhg_ohne_neubestellung_weiter (bestellt tag : Datum) (h : Datum.lt bestellt ⟨2014, 12, 31⟩ = false)
-    (v : Datum.le bestellt tag = true) : fuehrtGeschaefte bestellt tag false = some true := by
+/-- Ohne Neubestellung und ohne Amtsende nach Abs 3 endet die Geschäftsführung nicht mit den fünf Jahren. -/
+theorem stkjhg_ohne_neubestellung_weiter (bestellt tag : Datum) (h : Datum.lt tag ⟨2014, 12, 31⟩ = false)
+    (v : Datum.le bestellt tag = true) : fuehrtGeschaefte bestellt tag false false = some true := by
   simp [fuehrtGeschaefte, h, v]
 
-example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2027, 1, 1⟩ false = some true :=
+/-- Nach Verzicht, Tod oder Abberufung führt die Person die Geschäfte nicht mehr. -/
+theorem stkjhg_amtsende_beendet (bestellt tag : Datum) (h : Datum.lt tag ⟨2014, 12, 31⟩ = false) (neubestellt : Bool) :
+    fuehrtGeschaefte bestellt tag neubestellt true = some false := by
+  simp [fuehrtGeschaefte, h]
+
+example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2027, 1, 1⟩ false false = some true :=
   stkjhg_ohne_neubestellung_weiter _ _ (by decide) (by decide)
-example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 1⟩ true = some true := by decide +kernel
-example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ true = some false := by decide +kernel
-example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2020, 2, 29⟩ false = some false := by decide
+example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2022, 1, 1⟩ false true = some false :=
+  stkjhg_amtsende_beendet _ _ (by decide) _
+example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 1⟩ true false = some true := by decide +kernel
+example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ true false = some false := by decide +kernel
+example : fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2020, 2, 29⟩ false false = some false := by decide
+example : fuehrtGeschaefte ⟨2012, 1, 1⟩ ⟨2014, 12, 30⟩ false false = none := by decide
+example : fuehrtGeschaefte ⟨2012, 1, 1⟩ ⟨2020, 1, 1⟩ false false = some true := by decide +kernel
 example : wichtigerGrund ⟨.nein, .nein, true⟩ = .ja := by decide
 example : wichtigerGrund ⟨.ja, .nein, false⟩ = .ja := by decide
 example : wichtigerGrund ⟨.nein, .ja, false⟩ = .ja := by decide

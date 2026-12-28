@@ -49,11 +49,11 @@ theorem frage_stmk_jahresueberpruefung :
     Erziehungshilfen.jahresueberpruefung ⟨2025, 3, 15⟩ ⟨2027, 2, 1⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** Sie wollen in der Steiermark ein Kind adoptieren. Darf ein privater Verein Ihnen das Kind vermitteln und dafür
+/-- **Frage:** Sie wollen in der Steiermark ein Kind adoptieren. Darf eine private Kinder- und Jugendhilfeeinrichtung Ihnen das Kind vermitteln und dafür
 ein Entgelt verlangen?
 **Antwort:** Nein, beides nicht. Vermitteln darf nur die Jugendhilfe des Landes, und ein Entgelt für die Vermittlung ist
-unzulässig. Beraten und vorbereiten darf der Verein. -/
-theorem frage_stmk_adoption_verein :
+unzulässig. Beraten und vorbereiten darf die private Einrichtung. -/
+theorem frage_stmk_adoption_privat :
     Adoption.privatDarf ⟨2026, 3, 1⟩ .vermittlung = some false ∧
     Adoption.vermittlungsEntgeltZulaessig 100000 = false ∧
     Adoption.privatDarf ⟨2026, 3, 1⟩ .beratung = some true := by
@@ -83,13 +83,13 @@ theorem frage_stmk_zuschuss_rueckwirkend :
     Kostentragung.zuschussMoeglich ⟨2026, 2, 15⟩ Kostentragung.musterAntrag = .nein := by
   decide
 
-/-- **Frage:** Sie haben in Graz einen Zweitwohnsitz, Ihr Hauptwohnsitz ist in Wien, und Ihr Kind ist gerade in Graz in akuter
-Gefahr. Darf die steirische Jugendhilfe tätig werden?
-**Antwort:** Ja. Bei Gefahr im Verzug genügt der Aufenthalt in der Steiermark. Ohne Gefahr im Verzug käme es auf den
-Hauptwohnsitz an. -/
+/-- **Frage:** Ihr Hauptwohnsitz ist in Wien, Sie sind auf Besuch in Graz, und Ihr Kind ist dort in akuter Gefahr. Darf die
+steirische Jugendhilfe tätig werden?
+**Antwort:** Ja. Bei Gefahr im Verzug genügt der Aufenthalt in der Steiermark. Ohne Gefahr im Verzug würde ein bloßer Besuch
+nicht genügen. -/
 theorem frage_stmk_wohnsitz_wien :
-    Zustaendigkeit.wohnsitzErfuellt ⟨2026, 3, 1⟩ true Zustaendigkeit.beispielBesuch = some true ∧
-    Zustaendigkeit.wohnsitzErfuellt ⟨2026, 3, 1⟩ false Zustaendigkeit.beispielBesuch = some false := by
+    Zustaendigkeit.wohnsitzErfuellt ⟨2026, 3, 1⟩ true Zustaendigkeit.beispielDurchreise = .ja ∧
+    Zustaendigkeit.wohnsitzErfuellt ⟨2026, 3, 1⟩ false Zustaendigkeit.beispielDurchreise = .nein := by
   decide
 
 /-- **Frage:** Ein privater Träger betreut in der Steiermark Jugendliche, hat aber keine geeigneten Räume mehr. Muss die
@@ -104,7 +104,7 @@ theorem frage_stmk_widerruf :
 Ist die Anwaltschaft jetzt ohne Leitung?
 **Antwort:** Nein. Die bisherige Leitung führt die Geschäfte bis zur Neubestellung weiter. -/
 theorem frage_stmk_anwaltschaft :
-    Anwaltschaft.fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2026, 3, 1⟩ false = some true := by
+    Anwaltschaft.fuehrtGeschaefte ⟨2020, 3, 1⟩ ⟨2026, 3, 1⟩ false false = some true := by
   decide +kernel
 
 end AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
