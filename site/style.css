@@ -347,6 +347,7 @@ details > summary { cursor: pointer; }
 .mandatsrechner label.haken { flex-direction: row; align-items: baseline; gap: .4rem; }
 .mandatsrechner input:not([type=checkbox]) { font: inherit; min-height: 2.6rem; width: 100%; box-sizing: border-box; padding: 0 .5rem;
   border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.mandatsrechner input[aria-invalid=true] { border-color: #d55e00; outline: 1px solid #d55e00; }
 .mandatsrechner button { font: inherit; min-height: 2.6rem; padding: .3rem .8rem; color: var(--accent); background: none;
   border: 1px solid var(--accent); border-radius: 4px; }
 .mandatsrechner button:disabled { opacity: .45; }

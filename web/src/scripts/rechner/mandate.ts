@@ -1,9 +1,11 @@
 // Mandatsrechner der Seite „Nationalratswahl“: Oberfläche zu `mandate-regeln.ts`. Ohne JavaScript bleiben die Erklärung
 // und die ausgerechnete Beispieltabelle der Seite stehen; mit JavaScript ersetzt der Rechner die Tabelle.
-import { MITGLIEDER, drittes, landeswahlkreis, ueberSperrklausel, type Ergebnis, type Partei } from './mandate-regeln';
+import { MITGLIEDER, drittes, landeswahlkreis, liesZahl, ueberSperrklausel, type Ergebnis, type Partei } from './mandate-regeln';
 
-interface Zeile extends Partei { name: string }
-interface LandZeile { name: string; regional: number[]; bundesweit: boolean }
+/** Ungültige Eingaben je Feld (Schlüssel `data-k`): der Text bleibt stehen, die Meldung wird gezeigt. */
+type Fehler = Map<string, { text: string; meldung: string }>;
+interface Zeile extends Partei { name: string; fehler?: Fehler }
+interface LandZeile { name: string; regional: number[]; bundesweit: boolean; fehler?: Fehler }
 
 // Erfundene Parteien und erfundene Zahlen (keine Wahlergebnisse)
 const BUND: Zeile[] = [
@@ -24,14 +26,39 @@ const zahl = (n: number) => n.toLocaleString('de-AT');
 /** Prozent auf zwei Stellen abgeschnitten, damit 3,999 % nicht als 4,00 % erscheint. */
 const prozent = (s: number, gesamt: number) =>
   gesamt ? (Math.floor(s * 10000 / gesamt) / 100).toLocaleString('de-AT', { minimumFractionDigits: 2 }) + ' %' : '–';
-const ganz = (wert: string, hoechstens: number) => {
-  const n = Math.floor(Number(wert));
-  return Number.isFinite(n) && n > 0 ? Math.min(n, hoechstens) : 0;
-};
 const MAX_STIMMEN = 100_000_000;
-const feld = (i: number, k: string, wert: number | string, label: string, typ = 'number') =>
-  `<input type="${typ}" data-i="${i}" data-k="${k}" value="${esc(String(wert))}" aria-label="${esc(label)}"`
-  + (typ === 'number' ? ' min="0" step="1" inputmode="numeric">' : '>');
+const feld = (i: number, k: string, wert: number | string, label: string, fehler?: Fehler) => {
+  const f = fehler?.get(k);
+  return `<input type="text" data-i="${i}" data-k="${k}" value="${esc(f ? f.text : String(wert))}" aria-label="${esc(label)}"`
+    + (k === 'name' ? '' : ' inputmode="numeric"') + (f ? ' aria-invalid="true">' : '>');
+};
+
+/** Liest ein Zahlenfeld; bei ungültiger Eingabe bleibt der alte Wert, und die Meldung wird gemerkt. */
+function uebernehmen(t: HTMLInputElement, p: { fehler?: Fehler }, k: string, hoechstens: number, setzen: (n: number) => void): void {
+  const l = liesZahl(t.value, hoechstens);
+  p.fehler ??= new Map();
+  if ('fehler' in l) p.fehler.set(k, { text: t.value, meldung: l.fehler }); else { p.fehler.delete(k); setzen(l.wert); }
+  t.setAttribute('aria-invalid', String('fehler' in l));
+}
+
+const meldungen = (ps: { name: string; fehler?: Fehler }[], weitere: string[] = []) => {
+  const alle = [...weitere, ...ps.flatMap((p) => [...(p.fehler?.values() ?? [])].map((f) => `${p.name}: ${f.meldung}`))];
+  return alle.length ? `<p class="warnung">Nicht gerechnet. ${alle.map(esc).join('. ')}.</p>` : '';
+};
+
+/** Die Beschriftungen für Bildschirmleser nach einer Änderung des Namens. */
+function beschriften(feldsatz: Element, alt: string, neu: string): void {
+  feldsatz.querySelectorAll('[aria-label]').forEach((e) => {
+    const l = e.getAttribute('aria-label')!;
+    if (!l.startsWith('Name der') && alt !== neu) e.setAttribute('aria-label', l.replace(alt, () => neu));
+  });
+}
+
+/** Nach dem Löschen der Partei `i`: Fokus auf den nächsten Löschen-Knopf, sonst auf „Partei hinzufügen“. */
+function fokusNachLoeschen(wurzel: Element, i: number, anzahl: number): void {
+  const b = wurzel.querySelector<HTMLButtonElement>(`[data-weg="${Math.min(i, anzahl - 1)}"]`);
+  (b && !b.disabled ? b : wurzel.querySelector<HTMLButtonElement>('.neu'))?.focus();
+}
 
 function grund(p: Zeile, i: number, ps: Zeile[], e: Ergebnis): string {
   const gesamt = ps.reduce((a, x) => a + x.stimmen, 0);
@@ -79,14 +106,16 @@ function bund(wurzel: HTMLElement, ps: Zeile[]): void {
   const eingaben = wurzel.querySelector('.eingaben')!, aus = wurzel.querySelector('.ergebnis-block')!;
   function formular() {
     eingaben.innerHTML = ps.map((p, i) => `<fieldset class="partei"><legend><span class="marke p${i % 8}"></span>Partei ${i + 1}</legend>`
-      + `<label>Name ${feld(i, 'name', p.name, `Name der Partei ${i + 1}`, 'text')}</label>`
-      + `<label>Gültige Stimmen ${feld(i, 'stimmen', p.stimmen, `Gültige Stimmen ${p.name}`)}</label>`
-      + `<label>Grundmandate (1. Verfahren) ${feld(i, 'grundmandate', p.grundmandate, `Grundmandate ${p.name}`)}</label>`
-      + `<label>Mandate aus 1. und 2. Verfahren ${feld(i, 'vorher', p.vorher, `Mandate aus dem ersten und zweiten Verfahren ${p.name}`)}</label>`
+      + `<label>Name ${feld(i, 'name', p.name, `Name der Partei ${i + 1}`)}</label>`
+      + `<label>Gültige Stimmen ${feld(i, 'stimmen', p.stimmen, `Gültige Stimmen ${p.name}`, p.fehler)}</label>`
+      + `<label>Grundmandate (1. Verfahren) ${feld(i, 'grundmandate', p.grundmandate, `Grundmandate ${p.name}`, p.fehler)}</label>`
+      + `<label>Mandate aus 1. und 2. Verfahren ${feld(i, 'vorher', p.vorher, `Mandate aus dem ersten und zweiten Verfahren ${p.name}`, p.fehler)}</label>`
       + `<label class="haken"><input type="checkbox" data-i="${i}" data-k="bundesvorschlag"${p.bundesvorschlag ? ' checked' : ''}> Bundeswahlvorschlag eingebracht</label>`
       + `<button type="button" data-weg="${i}" aria-label="${esc(p.name)} löschen"${ps.length === 1 ? ' disabled' : ''}>Löschen</button></fieldset>`).join('');
   }
   function rechnen() {
+    const falsch = meldungen(ps);
+    if (falsch) { aus.innerHTML = falsch; return; }
     const e = drittes(ps), gesamt = ps.reduce((a, x) => a + x.stimmen, 0);
     const namen = ps.map((p) => p.name);
     let out = `<p>Gültige Stimmen insgesamt: <b>${zahl(gesamt)}</b>.</p>`;
@@ -109,15 +138,16 @@ function bund(wurzel: HTMLElement, ps: Zeile[]): void {
     const t = ev.target as HTMLInputElement, p = ps[Number(t.dataset.i)];
     if (!p) return;
     const k = t.dataset.k!;
-    if (k === 'name') p.name = t.value;
+    if (k === 'name') { beschriften(t.closest('fieldset')!, p.name, t.value); p.name = t.value; }
     else if (k === 'bundesvorschlag') p.bundesvorschlag = t.checked;
-    else p[k as 'stimmen' | 'grundmandate' | 'vorher'] = ganz(t.value, k === 'stimmen' ? MAX_STIMMEN : MITGLIEDER);
+    else uebernehmen(t, p, k, k === 'stimmen' ? MAX_STIMMEN : MITGLIEDER, (n) => { p[k as 'stimmen' | 'grundmandate' | 'vorher'] = n; });
     rechnen();
   });
   eingaben.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-weg]');
     if (!b) return;
-    ps.splice(Number(b.dataset.weg), 1); formular(); rechnen();
+    const i = Number(b.dataset.weg);
+    ps.splice(i, 1); formular(); rechnen(); fokusNachLoeschen(wurzel, i, ps.length);
   });
   wurzel.querySelector('.neu')!.addEventListener('click', () => {
     ps.push({ name: `Partei ${ps.length + 1}`, stimmen: 0, grundmandate: 0, vorher: 0, bundesvorschlag: true });
@@ -128,8 +158,8 @@ function bund(wurzel: HTMLElement, ps: Zeile[]): void {
 }
 
 function land(wurzel: HTMLElement, ps: LandZeile[]): void {
-  let mandate = LAND_MANDATE;
-  wurzel.innerHTML = `<p><label>Mandate im Landeswahlkreis <input type="number" class="mandate-zahl" min="1" max="${MITGLIEDER}" value="${mandate}" inputmode="numeric"></label></p>`
+  let mandate = LAND_MANDATE, mandateFehler = '';
+  wurzel.innerHTML = `<p><label>Mandate im Landeswahlkreis <input type="text" class="mandate-zahl" value="${mandate}" inputmode="numeric"></label></p>`
     + '<div class="eingaben"></div><p><button type="button" class="neu">Partei hinzufügen</button> '
     + '<button type="button" class="kreis-neu">Regionalwahlkreis hinzufügen</button> '
     + '<button type="button" class="kreis-weg">Letzten Regionalwahlkreis löschen</button></p><div class="ergebnis-block" aria-live="polite"></div>';
@@ -139,13 +169,15 @@ function land(wurzel: HTMLElement, ps: LandZeile[]): void {
   const kreisName = (k: number) => `Regionalwahlkreis ${k + 1}`;
   function formular() {
     eingaben.innerHTML = ps.map((p, i) => `<fieldset class="partei"><legend>Partei ${i + 1}</legend>`
-      + `<label>Name ${feld(i, 'name', p.name, `Name der Partei ${i + 1}`, 'text')}</label>`
-      + p.regional.map((s, k) => `<label>Stimmen ${kreisName(k)} ${feld(i, `r${k}`, s, `Stimmen ${p.name} im ${kreisName(k)}`)}</label>`).join('')
+      + `<label>Name ${feld(i, 'name', p.name, `Name der Partei ${i + 1}`)}</label>`
+      + p.regional.map((s, k) => `<label>Stimmen ${kreisName(k)} ${feld(i, `r${k}`, s, `Stimmen ${p.name} im ${kreisName(k)}`, p.fehler)}</label>`).join('')
       + `<label class="haken"><input type="checkbox" data-i="${i}" data-k="bundesweit"${p.bundesweit ? ' checked' : ''}> bundesweit mindestens 4 % oder Grundmandat anderswo</label>`
       + `<button type="button" data-weg="${i}" aria-label="${esc(p.name)} löschen"${ps.length === 1 ? ' disabled' : ''}>Löschen</button></fieldset>`).join('');
     kreisWeg.disabled = kreise() === 1;
   }
   function rechnen() {
+    const falsch = meldungen(ps, mandateFehler ? [`Mandate: ${mandateFehler}`] : []);
+    if (falsch) { aus.innerHTML = falsch; return; }
     const e = landeswahlkreis(ps, mandate);
     if (!e) { aus.innerHTML = '<p class="warnung">Bitte mindestens ein Mandat angeben.</p>'; return; }
     aus.innerHTML = `<p>Wahlzahl: <b>${zahl(e.wahlzahl)}</b> (alle Stimmen geteilt durch ${mandate}, auf die nächste ganze Zahl erhöht).</p>`
@@ -158,26 +190,35 @@ function land(wurzel: HTMLElement, ps: LandZeile[]): void {
   }
   wurzel.addEventListener('input', (ev) => {
     const t = ev.target as HTMLInputElement;
-    if (t.classList.contains('mandate-zahl')) { mandate = ganz(t.value, MITGLIEDER); rechnen(); return; }
+    if (t.classList.contains('mandate-zahl')) {
+      const l = liesZahl(t.value, MITGLIEDER);
+      mandateFehler = 'fehler' in l ? l.fehler : '';
+      if ('wert' in l) mandate = l.wert;
+      t.setAttribute('aria-invalid', String('fehler' in l));
+      rechnen(); return;
+    }
     const p = ps[Number(t.dataset.i)];
     if (!p) return;
     const k = t.dataset.k!;
-    if (k === 'name') p.name = t.value;
+    if (k === 'name') { beschriften(t.closest('fieldset')!, p.name, t.value); p.name = t.value; }
     else if (k === 'bundesweit') p.bundesweit = t.checked;
-    else p.regional[Number(k.slice(1))] = ganz(t.value, MAX_STIMMEN);
+    else uebernehmen(t, p, k, MAX_STIMMEN, (n) => { p.regional[Number(k.slice(1))] = n; });
     rechnen();
   });
   eingaben.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-weg]');
     if (!b) return;
-    ps.splice(Number(b.dataset.weg), 1); formular(); rechnen();
+    const i = Number(b.dataset.weg);
+    ps.splice(i, 1); formular(); rechnen(); fokusNachLoeschen(wurzel, i, ps.length);
   });
   wurzel.querySelector('.neu')!.addEventListener('click', () => {
     ps.push({ name: `Partei ${ps.length + 1}`, regional: Array(kreise()).fill(0), bundesweit: false }); formular(); rechnen();
     eingaben.querySelector<HTMLInputElement>(`input[data-i="${ps.length - 1}"]`)!.focus();
   });
   wurzel.querySelector('.kreis-neu')!.addEventListener('click', () => { ps.forEach((p) => p.regional.push(0)); formular(); rechnen(); });
-  kreisWeg.addEventListener('click', () => { if (kreise() > 1) { ps.forEach((p) => p.regional.pop()); formular(); rechnen(); } });
+  kreisWeg.addEventListener('click', () => {
+    if (kreise() > 1) { ps.forEach((p) => { p.regional.pop(); p.fehler?.delete(`r${p.regional.length}`); }); formular(); rechnen(); }
+  });
   formular(); rechnen();
 }
 

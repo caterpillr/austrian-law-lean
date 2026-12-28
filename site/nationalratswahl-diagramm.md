@@ -16,6 +16,9 @@ Wie alles hier sind sie **keine Rechtsauskunft** (siehe [Haftungsausschluss](ind
 <!-- SVG:waehlbarkeit|Entscheidungsbaum: Darf ich für den Nationalrat kandidieren? -->
 
 * **Stichtag:** Das ist der 82. Tag vor dem Wahltag. Staatsbürgerschaft und Ausschlüsse zählen nach diesem Tag, das Alter nach dem Wahltag.
+* **Ende nach dem Stichtag:** Endet der Ausschluss vom Wahlrecht erst nach dem Stichtag, beantragen Sie bis zum Ende des Einsichtszeitraums die Aufnahme in das Wählerverzeichnis.
+* **Wahlkuvert:** Schreiben Sie nichts darauf, sonst zählt die Stimme nicht.
+* **Bedingte Nachsicht:** Wird sie widerrufen, ist man ab der Rechtskraft dieses Beschlusses nicht wählbar.
 * **Ausland:** Wer im Ausland lebt, muss in der Wählerevidenz eingetragen sein. Die Eintragung gilt zehn Jahre.
 * **Nicht ins Wahllokal:** Können Sie wegen Krankheit oder eingeschränkter Mobilität nicht kommen, gibt es auch den Besuch durch eine besondere Wahlbehörde. Beantragen Sie das mit der Wahlkarte.
 

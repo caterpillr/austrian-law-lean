@@ -60,9 +60,29 @@ if "16 ≤ p.alterAmWahltag" not in W or "18 ≤ p.alterAmWahltag" not in W or "
 if "183 Abgeordnete" not in SEITE or "mindestens 4 %" not in SEITE:
     fehler.append("183 Mandate oder 4 % fehlen")
 
+# Die Stellen, an denen die erste Fassung ein falsches Ergebnis nahegelegt hat
+DIAGRAMM = LEAN("NRWO/DiagrammWahlrecht")
+MD = (ROOT / "site/nationalratswahl-diagramm.md").read_text(encoding="utf-8")
+if "Außer beim Alter zählt" in SEITE:
+    fehler.append("§ 22 Abs 2: Der Stichtag ist nicht allein maßgeblich")
+for ort, text in (("Seite", SEITE), ("Bäume", MD)):
+    if not re.search(r"nach dem Stichtag.{0,200}Aufnahme", text, re.S):
+        fehler.append(f"{ort}: Aufnahme ins Wählerverzeichnis nach § 22 Abs 2 Satz 2 fehlt")
+    if not re.search(r"[Nn]ichts auf das Wahlkuvert|Schreiben Sie nichts darauf", text):
+        fehler.append(f"{ort}: beschriftetes Wahlkuvert (§ 81 Abs 2) fehlt")
+if "Frist von\\n6 Monaten danach" in DIAGRAMM or "seit dem Ende der Strafe" not in DIAGRAMM:
+    fehler.append("Baum: die 6 Monate des § 41 laufen ab dem Ende der Strafe, nicht ab dem Urteil")
+if "Wer noch in Haft ist, ist also nicht wählbar" not in SEITE:
+    fehler.append("§ 41: Wer in Haft ist, ist nicht wählbar")
+if "Rechtsfolgen" not in SEITE or "Rechtsfolgen" not in DIAGRAMM or "widerrufen" not in SEITE:
+    fehler.append("§ 41 Abs 2 fehlt (Seite oder Baum)")
+for wort in ("eingelangt**", "Duplikat", "Beilagen im Wahlkuvert", "weggefallen", "alle</b> Parteien", "ohne Gleichstand"):
+    if wort not in SEITE:
+        fehler.append(f"Fehlt: {wort}")
+
 # Jede genannte Datei gibt es; jede RIS-Adresse steht im Rechtsstand und gehört zum Paragrafen
 stand = {}
-for name in ("NRWO-10001199", "WEviG-2018-20009720", "BVG-10000138"):
+for name in ("NRWO-10001199", "WEviG-2018-20009720", "B-VG-10000138"):
     p = ROOT / "stand" / f"{name}.json"
     if p.is_file():
         for n in json.loads(p.read_text(encoding="utf-8"))["normen"]:
@@ -87,7 +107,7 @@ if "<div id=\"mandatsrechner\"" not in SEITE or SEITE.count("data-teil=") != 2:
 if "diagramme/nationalratswahl.html" not in SEITE or not (ROOT / "site/nationalratswahl-diagramm.md").is_file():
     fehler.append("Der Entscheidungsbaum ist nicht verlinkt")
 
-REST = "b6e4b91b0b074116"
+REST = "f70592552b454cb1"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:

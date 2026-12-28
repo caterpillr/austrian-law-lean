@@ -17,30 +17,41 @@ Wählen darf, wer alle drei Punkte erfüllt ([§ 21](https://www.ris.bka.gv.at/D
 * **16 Jahre** spätestens am Wahltag,
 * kein Ausschluss vom Wahlrecht.
 
-Außer beim Alter zählt der **Stichtag**: Das ist der 82. Tag vor dem Wahltag
+Staatsbürgerschaft und Ausschluss werden nach dem **Stichtag** beurteilt: Das ist der 82. Tag vor dem Wahltag
 ([§ 1 Abs 2](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166613/NOR40166613.html)).
 
 **Ausschluss:** Nicht jede Verurteilung nimmt das Wahlrecht. Ein Gericht *kann* jemanden ausschließen, wenn es eine nicht bedingt
 nachgesehene Freiheitsstrafe von mindestens einem Jahr wegen bestimmter Delikte verhängt (etwa nach dem Verbotsgesetz oder bei
 Wahlbetrug), oder von mehr als fünf Jahren wegen einer anderen vorsätzlichen Tat. Der Ausschluss endet, wenn die Strafe vollstreckt ist
+und mit Freiheitsentziehung verbundene vorbeugende Maßnahmen vollzogen oder weggefallen sind; ist die Strafe nur durch Anrechnung einer
+Vorhaft verbüßt worden, endet er schon mit der Rechtskraft des Urteils
 ([§ 22](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40129345/NOR40129345.html), [Modell](AustrianLawLean/NRWO/Ausschluss.lean)).
+**Endet der Ausschluss erst nach dem Stichtag**, können Sie bis zum Ende des Einsichtszeitraums noch die Aufnahme in das
+Wählerverzeichnis beantragen ([§ 22 Abs 2](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40129345/NOR40129345.html)). Tun Sie nichts, stehen Sie nicht darin.
 
 **Wählerverzeichnis:** Sie stehen im Verzeichnis der Gemeinde, in der Sie am Stichtag Ihren Hauptwohnsitz haben
 ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250823/NOR40250823.html)). Das Verzeichnis liegt ab dem 21. Tag nach dem Stichtag zehn Tage lang zur Einsicht auf
 ([§ 25](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250824/NOR40250824.html)); in dieser Zeit können Sie eine Berichtigung beantragen
 ([§ 28](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188340/NOR40188340.html), [Modell](AustrianLawLean/NRWO/Waehlerverzeichnis.lean)).
 
-**Aus dem Ausland:** Wer im Ausland lebt, wird nur auf Antrag in die Wählerevidenz eingetragen und muss die Eintragung alle
+**Aus dem Ausland:** Wer beim Wegzug aus Österreich der Gemeinde schriftlich anzeigt, dass er ins Ausland zieht, bleibt dort für die
+Dauer des Auslandsaufenthalts, längstens zehn Jahre, in der Wählerevidenz ([§ 2 Abs 3 Wählerevidenzgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251002/NOR40251002.html)).
+Sonst wird man auf Antrag eingetragen und muss die Eintragung alle
 zehn Jahre erneuern ([§ 3 Wählerevidenzgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251003/NOR40251003.html), [Modell](AustrianLawLean/WEviG/Eintragung.lean)). Gewählt wird dann mit Wahlkarte.
 
 ## Wer darf kandidieren?
 
-Wählbar ist, wer am Stichtag österreichische Staatsbürgerin oder österreichischer Staatsbürger ist und spätestens am Wahltag **18** wird
-([§ 41](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html), [Modell](AustrianLawLean/NRWO/Wahlrecht.lean)).
+Wählbar ist, wer zum Nationalrat wahlberechtigt ist, am Stichtag österreichische Staatsbürgerin oder österreichischer Staatsbürger ist und spätestens am Wahltag **18** wird
+([Art 26 Abs 4 B-VG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188240/NOR40188240.html), [§ 41](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html), [Modell](AustrianLawLean/NRWO/Wahlrecht.lean)).
 
 Nicht wählbar ist, wer wegen einer vorsätzlichen, von Amts wegen zu verfolgenden Tat rechtskräftig verurteilt wurde zu
 mehr als sechs Monaten unbedingter Haft, mehr als einem Jahr bedingter Haft, oder wegen Korruption (§§ 304 bis 307b StGB) zu mehr als
-sechs Monaten. Der Ausschluss endet sechs Monate, nachdem die Strafe vollstreckt ist; bei ganz bedingter Strafe zählt die Rechtskraft
+sechs Monaten. Der Ausschluss endet sechs Monate, nachdem die Strafe vollstreckt ist und mit Freiheitsentziehung verbundene
+vorbeugende Maßnahmen vollzogen oder weggefallen sind. Ist die Strafe nur durch Anrechnung einer Vorhaft verbüßt worden oder ganz
+bedingt nachgesehen, laufen die sechs Monate ab der Rechtskraft des Urteils. Wer noch in Haft ist, ist also nicht wählbar, auch wenn
+das Urteil lange zurückliegt. Ausgeschlossen ist man **nicht**, wenn nach anderen Gesetzen keine Rechtsfolgen eintreten, sie erloschen
+sind oder alle nachgesehen wurden (etwa bei manchen Jugendstraftaten). Wird eine bedingte Nachsicht widerrufen, beginnt der Ausschluss
+mit dem Tag, an dem dieser Beschluss rechtskräftig wird
 ([§ 41](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html), [Modell](AustrianLawLean/NRWO/Wahlvorschlag.lean)). Anders als beim Wahlrecht braucht es dafür keine eigene Anordnung des Gerichts.
 
 ## Wie kommt eine Partei auf den Stimmzettel?
@@ -78,7 +89,7 @@ Der Wahltag ist ein Sonntag oder Feiertag. Die Zahlen sind Tage **vor** dem Wahl
 | 52 | Landeswahlvorschläge werden abgeschlossen und veröffentlicht | [§ 49](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250838/NOR40250838.html) |
 | 48 | Bundeswahlvorschläge | [§ 106](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250867/NOR40250867.html) |
 | 44 | Bundeswahlvorschläge werden veröffentlicht | [§ 106](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250867/NOR40250867.html) |
-| 4 | Wahlkarte schriftlich beantragen (bis zum 2. Tag, 12 Uhr, nur wenn eine bevollmächtigte Person die Karte persönlich abholen kann) | [§ 39](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html) |
+| 4 | Schriftlicher Antrag auf Wahlkarte muss bei der Gemeinde **eingelangt** sein (bis zum 2. Tag, 12 Uhr, nur wenn eine bevollmächtigte Person die Karte persönlich abholen kann) | [§ 39](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html) |
 | 2 | Wahlkarte mündlich beantragen, bis 12 Uhr | [§ 39](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html) |
 | 0 | Wahltag; die Wahllokale schließen spätestens um 17 Uhr | [§ 52](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250839/NOR40250839.html) |
 
@@ -86,13 +97,15 @@ Der Wahltag ist ein Sonntag oder Feiertag. Die Zahlen sind Tage **vor** dem Wahl
 
 Eine Wahlkarte bekommt, wer am Wahltag voraussichtlich verhindert ist, etwa weil er nicht am Ort, krank oder im Ausland ist
 ([§ 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html)). Beantragt wird sie bei der Gemeinde, in deren Verzeichnis Sie stehen, mit Angabe des Grundes. Telefonisch geht es nicht,
-und niemand kann das für Sie tun ([§ 39](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html), [Modell](AustrianLawLean/NRWO/Wahlkarte.lean)).
+und niemand kann das für Sie tun. Eine verlorene Wahlkarte wird nicht ersetzt: Ein Duplikat gibt es nicht, nur für eine noch nicht
+zugeklebte und noch nicht unterschriebene, unbrauchbar gewordene Karte, die Sie zurückbringen ([§ 39](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html), [Modell](AustrianLawLean/NRWO/Wahlkarte.lean)).
 
 **Briefwahl** ([§ 60](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html)): Stimmzettel ausfüllen, ins Wahlkuvert, Kuvert in die Wahlkarte, auf der Karte eigenhändig unterschreiben, Karte zukleben.
 Sie muss **am Wahltag bis 17 Uhr** bei der Bezirkswahlbehörde sein, oder Sie (oder jemand für Sie) geben sie am Wahltag in einem
 Wahllokal während der Öffnungszeiten oder bei einer Bezirkswahlbehörde ab. Aus dem Ausland leitet die österreichische Vertretung Karten
 weiter, die dort bis zum 6. Tag (außerhalb von EWR und Schweiz bis zum 9. Tag) vor der Wahl einlangen. Die Stimme zählt zum Beispiel
-nicht, wenn die Unterschrift fehlt, die Karte offen ist oder zu spät kommt.
+nicht, wenn die Unterschrift fehlt, die Karte offen ist, zu spät kommt oder das Wahlkuvert beschriftet ist
+([§ 60 Abs 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html)). **Schreiben Sie nichts auf das Wahlkuvert.**
 
 Sie können mit der Wahlkarte auch in einem Wahllokal wählen. Dort brauchen Sie zusätzlich einen Ausweis
 ([§ 70](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250851/NOR40250851.html), [Modell](AustrianLawLean/NRWO/Wahlhandlung.lean)).
@@ -110,8 +123,10 @@ Ein Stimmzettel ist ungültig ([§ 81](https://www.ris.bka.gv.at/Dokumente/Bunde
 * nur ein Name oder eine Nummer in ein Feld für Vorzugsstimmen geschrieben wurde, die auf dieser Liste nicht veröffentlicht sind,
 * nicht eindeutig ist, welche Partei gemeint war.
 
-Ein leeres Wahlkuvert zählt als ungültige Stimme, ebenso mehrere Stimmzettel für verschiedene Parteien in einem Kuvert. Bemerkungen auf
-dem Stimmzettel schaden nicht, solange keiner der Gründe oben vorliegt.
+Ein leeres oder (abgesehen vom amtlichen Aufdruck) beschriftetes Wahlkuvert zählt als ungültige Stimme, ebenso mehrere Stimmzettel für
+verschiedene Parteien in einem Kuvert. **Schreiben Sie nichts auf das Wahlkuvert, sonst zählt die Stimme nicht.** Bemerkungen auf dem
+Stimmzettel schaden nicht, solange keiner der Gründe oben vorliegt, und Beilagen im Wahlkuvert auch nicht
+([§ 81 Abs 2 und 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256584/NOR40256584.html)).
 
 ## Vorzugsstimmen
 
@@ -136,18 +151,20 @@ Die 183 Mandate werden zuerst auf die neun Bundesländer verteilt, nach der Bür
    ([§ 96 Abs 7](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250866/NOR40250866.html), [§ 97](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12013994/NOR12013994.html)).
 2. **Land:** Weiter kommt, wer ein Grundmandat hat oder bundesweit **mindestens 4 %** der gültigen Stimmen. Dieselbe Wahlzahl wird auf
    die Landesstimmen angewendet, die Grundmandate werden abgezogen ([§ 100](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40177088/NOR40177088.html), [§ 101](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12013998/NOR12013998.html)).
-3. **Bund:** Alle 183 Mandate werden noch einmal nach dem D’Hondt-Verfahren auf die Parteien verteilt, die die Hürde schaffen und einen
+3. **Bund:** Die 183 Mandate, abzüglich jener, die Parteien ohne Bundeswahlvorschlag in den ersten beiden Schritten gewonnen haben,
+   werden noch einmal nach dem D’Hondt-Verfahren auf die Parteien verteilt, die die Hürde schaffen und einen
    Bundeswahlvorschlag haben; schon gewonnene Mandate werden angerechnet. Bei Gleichstand entscheidet das Los. Hätte eine Partei hier
    weniger Mandate als schon gewonnen, behält sie ihre, scheidet aus der Rechnung aus, und es wird neu gerechnet
    ([§ 107](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250868/NOR40250868.html), [Modell](AustrianLawLean/NRWO/DrittesVerfahren.lean)).
 
 Bewiesen ist im Modell unter anderem: Ergibt das dritte Verfahren ein Ergebnis, sind es zusammen 183 Mandate, und keine Partei
-verliert Mandate aus den ersten beiden Schritten. Gibt es keine Überhang-Partei, ist das Ergebnis das gewöhnliche D’Hondt-Verfahren.
+verliert Mandate aus den ersten beiden Schritten. Ohne Überhang-Partei und ohne Gleichstand ist das Ergebnis das gewöhnliche D’Hondt-Verfahren.
 
 ### Selbst rechnen
 
 <div class="warnung">
-Die Parteien <b>A bis F und alle Zahlen sind erfunden</b>. Sie sind keine Wahlergebnisse und keine Prognose. Ändern Sie sie nach Belieben.
+Die Parteien <b>A bis F und alle Zahlen sind erfunden</b>. Sie sind keine Wahlergebnisse und keine Prognose. Mit eingeschaltetem JavaScript können Sie sie ändern.
+Tragen Sie dann <b>alle</b> Parteien ein, auch kleine und eine Zeile für „Sonstige“: Die 4 % und die Wahlzahl beziehen sich auf alle gültigen Stimmen.
 </div>
 
 <div id="mandatsrechner" class="mandatsrechner">

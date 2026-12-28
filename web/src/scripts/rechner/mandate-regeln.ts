@@ -14,6 +14,19 @@ export type Ergebnis =
 
 const summe = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
 
+/** Eine eingegebene ganze Zahl lesen: „420000“, „420.000“ oder „420 000“; leer zählt als 0. Alles andere (Kommazahl,
+ *  Minus, falsch gesetzte Punkte, über `hoechstens`) wird gemeldet und nie umgedeutet oder gekappt. */
+export function liesZahl(text: string, hoechstens: number): { wert: number } | { fehler: string } {
+  const t = text.trim();
+  if (t === '') return { wert: 0 };
+  if (!/^(\d+|[1-9]\d{0,2}([. \u00a0\u202f])\d{3}(\2\d{3})*)$/.test(t)) {
+    return { fehler: `„${t}“ ist keine ganze Zahl ab 0 (Tausender mit Punkt oder Leerzeichen)` };
+  }
+  const wert = Number(t.replace(/\D/g, ''));
+  if (wert > hoechstens) return { fehler: `„${t}“ ist zu groß: höchstens ${hoechstens.toLocaleString('de-AT')}` };
+  return { wert };
+}
+
 /** § 100 Abs 1, § 107 Abs 2: ein Grundmandat oder mindestens 4 % aller gültigen Stimmen. */
 export const ueberSperrklausel = (stimmen: number, gesamt: number, grundmandate: number): boolean =>
   grundmandate > 0 || (gesamt > 0 && gesamt <= 25 * stimmen);
