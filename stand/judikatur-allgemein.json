@@ -3301,6 +3301,30 @@
     },
     {
       "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §100",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §100",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §15",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "FeuerwehrG NÖ 2015 §76",
       "gericht": "Lvwg",
       "land": "Niederösterreich",

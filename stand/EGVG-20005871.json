@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean",
+        "AustrianLawLean/BgldJagdG/Jagdausschuss.lean"
       ],
       "notiz": "nur Abs 2 Z 2 (VStG auf das Strafverfahren der Verwaltungsbehörden) zitiert"
     }

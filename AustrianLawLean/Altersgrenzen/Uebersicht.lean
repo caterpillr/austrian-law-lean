@@ -107,6 +107,7 @@ import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.LFG.Betrieb
 import AustrianLawLean.KtnProstG.Betrieb
+import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.TirWFG.Gleichstellung
 import AustrianLawLean.WWFSG.Grundbegriffe
 import AustrianLawLean.NOeKGG.Pflichtjahr
@@ -415,6 +416,7 @@ inductive Zeile
   | grundwehrdienstEnde
   | schulbeihilfe
   | jungfamilieTirol
+  | jungfamilieStmk
   | jungfamilieWien
   | arbeitslos39
   | ivfFrau
@@ -620,6 +622,7 @@ def alter : Zeile → Nat
   | .grundwehrdienstEnde => 35
   | .schulbeihilfe => 35
   | .jungfamilieTirol => 35
+  | .jungfamilieStmk => 35
   | .jungfamilieWien => 40
   | .arbeitslos39 => 40
   | .ivfFrau => 40
@@ -749,7 +752,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .uebungsfahrt | .lehrlingPraxis
-  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .reserveOoe | .zugskommandantStmk | .reserveKaernten => false
+  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .reserveOoe | .zugskommandantStmk | .reserveKaernten | .jungfamilieStmk => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -1089,7 +1092,7 @@ def alleZeilen : List Zeile :=
    .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
-   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieWien, .arbeitslos39,
+   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .jungfamilieWien, .arbeitslos39,
    .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
    .korridor, .regelpensionMaenner, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
@@ -1147,7 +1150,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 42 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 31 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 26 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 27 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1191,7 +1194,7 @@ def thema : Zeile → Thema
     .zugskommandantStmk | .reserveKaernten => .freizeit
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .familienbeihilfeKonto | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
-    .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieWien |
+    .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
     .abfertigungSelbstkuendigung => .geldPension
 
@@ -2088,6 +2091,13 @@ theorem jungfamilieTirol_ab (geburt einbringung : Datum) (b : Bool)
   split at h
   · cases h
   · simpa [alter] using h.symm
+
+/-- § 2 Z 13 Stmk WFG 1993: Ein Ehepaar ist Jungfamilie genau, solange beide das 40. und eine Person das 35. Lebensjahr nicht vollendet hat. -/
+theorem jungfamilieStmk_ab (a b tag : Datum) (h : Datum.lt tag StmkWFG.Beguenstigte.fassungZ13 = false) :
+    StmkWFG.Beguenstigte.jungfamilie tag (.paar a b) =
+      some (!Datum.vollendetAmAnfang a tag 40 && !Datum.vollendetAmAnfang b tag 40 &&
+        (!Datum.vollendetAmAnfang a tag (alter .jungfamilieStmk) || !Datum.vollendetAmAnfang b tag (alter .jungfamilieStmk))) := by
+  simp [StmkWFG.Beguenstigte.jungfamilie, StmkWFG.Beguenstigte.paarJung, StmkWFG.Beguenstigte.unter, alter, h]
 
 /-- § 2 Z 12 WWFSG: Ein Paar ist nur so lange Jungfamilie, wie kein Mitglied das 40. Lebensjahr vollendet hat. -/
 theorem jungfamilieWien_ab (geburt tag : Datum) :

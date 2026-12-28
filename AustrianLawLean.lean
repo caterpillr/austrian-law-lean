@@ -936,10 +936,14 @@ import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Grund
+import AustrianLawLean.BgldJagdG.Jagdausschuss
 import AustrianLawLean.BgldJagdG.Jagdgebiet
 import AustrianLawLean.BgldJagdG.Jagdkarte
+import AustrianLawLean.BgldJagdG.Jagdschutz
 import AustrianLawLean.BgldJagdG.Pacht
+import AustrianLawLean.BgldJagdG.Pachtbetrag
 import AustrianLawLean.BgldJagdG.Verbote
+import AustrianLawLean.BgldJagdG.Versteigerung
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
@@ -956,6 +960,10 @@ import AustrianLawLean.BgldLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Ueberfuehrung
 import AustrianLawLean.BgldLSG.Draussen
 import AustrianLawLean.BgldLSG.Hundehaltung
+import AustrianLawLean.BgldLTWO.Mandate
+import AustrianLawLean.BgldLTWO.Stimme
+import AustrianLawLean.BgldLTWO.Verzeichnis
+import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldRDG.Kosten
@@ -2262,6 +2270,7 @@ import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdAbschuss
 import AustrianLawLean.Fragen.JagdAbschussNoeOoeBgldVbg
 import AustrianLawLean.Fragen.JagdAbschussSbgWienKtn
+import AustrianLawLean.Fragen.JagdBurgenlandOrganisation
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
@@ -2335,6 +2344,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnHeimAufsicht
 import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KuendigungDauerschuld
@@ -2360,6 +2370,7 @@ import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.LandesVergaberechtsschutz
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtagswahl
+import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
@@ -2674,6 +2685,7 @@ import AustrianLawLean.Fragen.WohnbaufoerderungKaernten
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
 import AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
 import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
+import AustrianLawLean.Fragen.WohnbaufoerderungSteiermark
 import AustrianLawLean.Fragen.WohnbaufoerderungVier
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
@@ -3706,7 +3718,9 @@ import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAG.Betrieb
 import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAG.Sicherheitspruefung
+import AustrianLawLean.KtnAGO.Aufsicht
 import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.KtnAGO.Genehmigung
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnAGO.Volksrechte
 import AustrianLawLean.KtnAGO.Vorstand
@@ -3746,6 +3760,10 @@ import AustrianLawLean.KtnFwG.Funktionen
 import AustrianLawLean.KtnFwG.Mitglieder
 import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnGBWO.Wahlrecht
+import AustrianLawLean.KtnGHG.Abschluss
+import AustrianLawLean.KtnGHG.Investition
+import AustrianLawLean.KtnGHG.Kasse
+import AustrianLawLean.KtnGHG.Voranschlag
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Aufsicht
@@ -5015,9 +5033,14 @@ import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Gebuehren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
+import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.StmkWFG.Eigentum
+import AustrianLawLean.StmkWFG.Foerderungsarten
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StmkWFG.Kuendigung
+import AustrianLawLean.StmkWFG.Mietzins
+import AustrianLawLean.StmkWFG.Nutzung
+import AustrianLawLean.StmkWFG.Sanierung
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.AbstimmungWahrspruch
@@ -6148,6 +6171,7 @@ import AustrianLawLean.WAG.Kosten
 import AustrianLawLean.WAG.Kundeneinstufung
 import AustrianLawLean.WAG.Strafen
 import AustrianLawLean.Wahlen.DiagrammGemeinde
+import AustrianLawLean.Wahlen.Stichzeit
 import AustrianLawLean.Wahlen.Uebersicht
 import AustrianLawLean.Wahlen.Waehler
 import AustrianLawLean.Wahlen.Wahlkarte

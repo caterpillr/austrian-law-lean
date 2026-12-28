@@ -2029,6 +2029,8 @@ FRAGEN_GRUPPE = {
     "KinderJugendhilfeTirolEinrichtungen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeTirolEinrichtungen.lean (Kinder- und Jugendhilfe)
     "BUAGUeberbrueckung": 2,  # AustrianLawLean/Fragen/BUAGUeberbrueckung.lean
     "WienFischereirecht": 4,  # AustrianLawLean/Fragen/WienFischereirecht.lean
+    "LandtagswahlVerfahren": 7,  # AustrianLawLean/Fragen/LandtagswahlVerfahren.lean
+    "WohnbaufoerderungSteiermark": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungSteiermark.lean
     "WohnbauAusnahmen": 3,  # AustrianLawLean/Fragen/WohnbauAusnahmen.lean
     "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
@@ -2135,6 +2137,8 @@ FRAGEN_GRUPPE = {
     "SonntagsarbeitImAlltag": 2,  # AustrianLawLean/Fragen/SonntagsarbeitImAlltag.lean (Arbeitsruhegesetz)
     "ArbeitAmSamstag": 2,  # AustrianLawLean/Fragen/ArbeitAmSamstag.lean (Arbeitsruhegesetz)
     "SonntagsarbeitBranchen": 2,  # AustrianLawLean/Fragen/SonntagsarbeitBranchen.lean (ARG-Verordnung)
+    "JagdBurgenlandOrganisation": 4,  # AustrianLawLean/Fragen/JagdBurgenlandOrganisation.lean
+    "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
 }
 
 

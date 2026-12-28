@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000373",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2008",
+      "gesetzesnummer": "20000373",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40006375",
+      "hash": "sha256:fbbbde2ad3208637a1627c369d4d1cbb5004304115d8197253aebfc2a2a25a08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2010-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "Einkommensgrenzenanpassungsverordnung 2008",
+      "gesetzesnummer": "20000373",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40006376",
+      "hash": "sha256:707543917852311b349ad2288a5cf1b1c397b2f181090ae7907541eae8e7e250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2010-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    }
+  ]
+}
