@@ -1,0 +1,228 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.TaxiTirol.Betrieb
+
+/-!
+# Tiroler Personenbeförderungs-Betriebsordnung 2020: Auskunft, Zahlung, Sitzplätze, Großveranstaltungen, Schülertransporte, Strafen
+
+**Landesrecht (Tirol).** Tiroler Personenbeförderungs-Betriebsordnung 2020 (TPBBO 2020), LGBl. Nr. 138/2020, zuletzt geändert durch
+VBl. Tirol Nr. 114/2024, Gesetzesnummer 20000858. Fassung: RIS, Landesrecht Tirol, gelesen am 27. Dezember 2026, CC BY 4.0.
+Dokumentnummern: § 2 `LTI40045420`, § 3 `LTI40050136`, § 4 `LTI40050130`, § 5 `LTI40051545`, § 7 `LTI40050131`, § 11
+`LTI40045428`, § 12 `LTI40050132`, § 15 `LTI40045432`, § 16 `LTI40050134`, § 17 `LTI40045434`, § 19 `LTI40045436`, § 20
+`LTI40045437`, § 21 `LTI40050137`.
+
+Keine Rechtsauskunft. Siehe README.
+
+Zitate (wörtlich):
+* **§ 2 Abs 4 Satz 2:** „Bei Fahrten außerhalb des Tarifgebietes hat der Lenker unaufgefordert Auskunft über den Fahrpreis zu geben, es sei denn dieser wurde vorab im Zuge der Bestellung bereits kommuniziert.“
+* **§ 2 Abs 7:** „Der Lenker darf nicht umherfahren, um Fahrgäste zu gewinnen, und Fahrgäste bei Straßenbahn- oder Omnibus-Haltestellen anwerben.“
+* **§ 3 Abs 6:** „Alle im Personenbeförderungsgewerbe mit Pkw – Taxi eingesetzten Fahrzeuge, müssen über funktionierende Einrichtungen zur bargeldlosen Bezahlung“
+* **§ 12 Abs 1:** „dürfen andere Personen, Tiere oder Sachen nur mit Zustimmung des Auftraggebers mitbefördert werden.“
+* **§ 12 Abs 3:** „sind zu befördern, wenn die zu befördernde Person auf die Begleitung eines solchen Hundes angewiesen ist. Für diese Hunde besteht keine Maulkorb- und Leinenpflicht.“
+* **§ 15 Abs 2:** „Weiters dürfen bei Großveranstaltungen, zu denen mehr als 3.000 Besucher oder Teilnehmer gleichzeitig erwartet werden, auch Taxifahrzeuge aus Konzessionsstandorten von unmittelbar angrenzenden Gemeinden oder aus demselben Verwaltungsbezirk auffahren.“
+* **§ 20 Abs 1:** „ist an Personenkraftwagen mit mehr als fünf Sitzplätzen einschließlich des Fahrers vorne und hinten je eine Tafel“
+* **§ 21 Abs 2:** „mit einer Geldstrafe bis zu 7.267,- Euro zu ahnden ist, wer als Unternehmer“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 22: in Kraft seit 1. Jänner 2021. Die Änderungen durch VBl. Tirol Nr. 118/2023 und Nr. 114/2024 sind eingearbeitet; welche
+Bestimmungen sie betreffen und wie sie vorher lauteten, ist nicht gelesen. Die Funktionen ohne Stichtag geben den gelesenen Text
+wieder.
+
+## Rechtsprechung
+
+Siehe `AustrianLawLean.TaxiTirol.Betrieb`; zu den hier modellierten Bestimmungen ist keine Entscheidung bekannt, die über den
+Wortlaut hinausgeht.
+
+## Befunde
+
+* **Bei Großveranstaltungen über 3 000 Personen dürfen auch Taxis aus Nachbargemeinden und demselben Bezirk auffahren
+  (`grossveranstaltung_3000`):** § 15 Abs 2 erweitert die Beschränkung auf die Standortgemeinde in Abs 1 (siehe
+  `AustrianLawLean.TaxiTirol.Betrieb.bereithaltenZulaessig`, das nur Abs 1 abbildet). Bei genau 3 000 erwarteten Personen nicht.
+  Die Schwelle ist eine andere als die der 1 500 des § 14 Abs 3 (Auffahren außerhalb der Standplätze).
+* **Die Strafdrohung bis 7 267 Euro nach § 21 Abs 2 trifft nur zwei Fälle (`strafrahmen_tirol`):** Zuwiderhandeln gegen § 4
+  (Ersatz- und Mietfahrzeuge) und die nicht mitgeführte Ausnahmegenehmigung nach § 3 Abs 5. Andere Übertretungen werden nach dem
+  Gelegenheitsverkehrs-Gesetz 1996 bestraft (Abs 1), dessen Rahmen hier nicht gelesen ist.
+
+## Nicht modelliert
+
+§ 2 Abs 1 bis 3, 4 Satz 1, 5 und 6 (Verhalten, Auskunft auf Verlangen, Weg, Fundsachen), § 3 Abs 1, 2 und 7, § 4 Abs 2 bis 4
+(Kennzeichentafeln, Anzeige, Mietvertrag; die Zahlenregel des Abs 3 steht in `mietfahrzeugZulaessig`), § 16 Abs 1, 4 und 5,
+§ 18 (sinngemäße Geltung für Gästewagen), § 19 Abs 2, § 6, § 13.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 2 bis 4, 11, 12, 15, 16, 19 bis 21 TPBBO 2020: Auskunft, Zahlung, Mitbeförderung, Großveranstaltung, Schülertransport, Strafen | `grossveranstaltung_3000`, `strafrahmen_tirol`, `assistenzhund_tirol`
+
+namespace AustrianLawLean.TaxiTirol.Fahrdienst
+
+/-! ## Auskunft und Heranwinken (§ 2 Abs 4 und 7) -/
+
+/-- § 2 Abs 4 Satz 2: Außerhalb des Tarifgebiets ist der Fahrpreis unaufgefordert mitzuteilen, außer er wurde schon bei der Bestellung
+genannt. Innerhalb des Tarifgebiets ergibt der Satz keine Pflicht (`none`); Satz 1 (Auskunft auf Verlangen) bleibt. -/
+def preisUnaufgefordert (imTarifgebiet beiBestellungGenannt : Bool) : Option Bool :=
+  if imTarifgebiet then none else some (!beiBestellungGenannt)
+
+theorem preis_unaufgefordert :
+    preisUnaufgefordert false false = some true ∧ preisUnaufgefordert false true = some false ∧
+      preisUnaufgefordert true false = none := by
+  decide
+
+/-- § 2 Abs 7: Umherfahren zum Gewinnen von Fahrgästen und Anwerben an Straßenbahn- oder Omnibus-Haltestellen sind verboten; wer
+während der Fahrt anhält, darf aufgenommen werden (`some true`). Zum Anwerben an anderen Orten (Bahnhof ohne Haltestelle, Lokal)
+schweigt § 2 Abs 7 (`none`). -/
+def gewinnenZulaessig (umherfahrenZumGewinnen haltestelleAnwerben angehalten : Bool) : Option Bool :=
+  if umherfahrenZumGewinnen || haltestelleAnwerben then some false
+  else if angehalten then some true
+  else none
+
+theorem anwerben_tirol :
+    gewinnenZulaessig false false true = some true ∧ gewinnenZulaessig true false true = some false ∧
+      gewinnenZulaessig false true false = some false ∧ gewinnenZulaessig false false false = none := by
+  decide
+
+/-! ## Bargeldlose Zahlung (§ 3 Abs 6) -/
+
+/-- § 3 Abs 6 lit a und b: ausgenommen sind Fahrzeuge, die ausschließlich für Fahrten auf ärztliche Transportanweisung und/oder
+Schülerbeförderung dienen (a) oder ausschließlich für im Voraus bezahlte Fahrten (b). Eine Mischung aus a und b fällt unter keine
+lit (Lesart: die lit sind je für sich ausschließlich). -/
+def bargeldlosPflicht (nurTransportanweisungOderSchueler nurVorkasse : Bool) : Bool :=
+  !(nurTransportanweisungOderSchueler || nurVorkasse)
+
+theorem bargeldlos_tirol :
+    bargeldlosPflicht false false = true ∧ bargeldlosPflicht true false = false ∧ bargeldlosPflicht false true = false := by
+  decide
+
+/-! ## Mietfahrzeuge (§ 4 Abs 3) -/
+
+/-- § 4 Abs 3 Satz 2: Mietfahrzeuge nur, wenn ihre Nutzung innerhalb der konzessionierten Zahl der Kraftfahrzeuge liegt. `eingesetzt`
+ist die Zahl der gleichzeitig eingesetzten Fahrzeuge einschließlich der Mietfahrzeuge (Lesart: „innerhalb“ schließt die Zahl ein). -/
+def mietfahrzeugZulaessig (eingesetzt konzessioniert : Nat) : Bool :=
+  eingesetzt ≤ konzessioniert
+
+theorem mietfahrzeug_grenze :
+    mietfahrzeugZulaessig 3 3 = true ∧ mietfahrzeugZulaessig 4 3 = false := by
+  decide
+
+/-! ## Mitbeförderung und Assistenzhunde (§§ 11 und 12) -/
+
+/-- § 12 Abs 1: Außer bei Einzelvergabe von Sitzplätzen dürfen andere Personen, Tiere oder Sachen nur mit Zustimmung des
+Auftraggebers mit (`some false` ohne sie); bei Einzelvergabe sagt der Absatz nichts (`none`). -/
+def mitfahrtOhneZustimmung (einzelvergabe zustimmung : Bool) : Option Bool :=
+  if einzelvergabe then none else if zustimmung then some true else some false
+
+/-- § 12 Abs 3: Ein Assistenz- oder Therapiebegleithund nach § 39a BBG ist zu befördern, wenn die Person auf seine Begleitung
+angewiesen ist; dann gelten keine Maulkorb- und Leinenpflicht. Sonst sagt Abs 3 nichts (`none`). -/
+def assistenzhundBefoerderungsPflicht (hundNach39a angewiesen : Bool) : Option Bool :=
+  if hundNach39a && angewiesen then some true else none
+
+theorem assistenzhund_tirol :
+    assistenzhundBefoerderungsPflicht true true = some true ∧ assistenzhundBefoerderungsPflicht true false = none ∧
+      assistenzhundBefoerderungsPflicht false true = none ∧ mitfahrtOhneZustimmung false false = some false ∧
+      mitfahrtOhneZustimmung true false = none := by
+  decide
+
+/-- § 11 Satz 2: Alle verlangten Ziele sind anzufahren, außer die Zufahrt ist technisch oder rechtlich unmöglich oder den anderen
+Fahrgästen nicht zumutbar. -/
+def zielAnzufahren (technischUnmoeglich rechtlichUnmoeglich andereUnzumutbar : Bool) : Bool :=
+  !(technischUnmoeglich || rechtlichUnmoeglich || andereUnzumutbar)
+
+theorem ziel_anzufahren :
+    zielAnzufahren false false false = true ∧ zielAnzufahren false false true = false := by
+  decide
+
+/-! ## Großveranstaltungen (§ 15 Abs 2) -/
+
+/-- Woher ein Taxi kommt. -/
+inductive Herkunft where
+  | standortgemeinde
+  | angrenzendeGemeinde
+  | selberBezirk
+  | weiterWeg
+
+/-- § 15 Abs 2: Bei Veranstaltungen mit mehr als 3 000 gleichzeitig erwarteten Besuchern oder Teilnehmern dürfen auch Taxis aus
+angrenzenden Gemeinden oder demselben Verwaltungsbezirk auffahren. `some true`: nach Abs 2 oder, für die Standortgemeinde, Abs 1
+(ohne Zahl und Zulassung, siehe `Betrieb.bereithaltenZulaessig`); `some false`: nach Abs 1 nicht. Ob das Taxi ohne Standplatz
+auffahren darf, sagt § 14 Abs 3 (1 500). -/
+def auffahrenHerkunft (h : Herkunft) (erwartet : Nat) : Option Bool :=
+  match h with
+  | .standortgemeinde => none
+  | .angrenzendeGemeinde | .selberBezirk => some (decide (3000 < erwartet))
+  | .weiterWeg => some false
+
+theorem grossveranstaltung_3000 :
+    auffahrenHerkunft .angrenzendeGemeinde 3001 = some true ∧ auffahrenHerkunft .angrenzendeGemeinde 3000 = some false ∧
+      auffahrenHerkunft .selberBezirk 3001 = some true ∧ auffahrenHerkunft .weiterWeg 100000 = some false ∧
+      auffahrenHerkunft .standortgemeinde 100 = none := by
+  decide
+
+/-- Über der Schwelle bleibt die Erlaubnis bestehen (monoton in der Zahl der Erwarteten). -/
+theorem grossveranstaltung_monoton (h : Herkunft) (n m : Nat) (hnm : n ≤ m) (hn : auffahrenHerkunft h n = some true) :
+    auffahrenHerkunft h m = some true := by
+  cases h <;> simp [auffahrenHerkunft] at hn ⊢ <;> omega
+
+example : auffahrenHerkunft .selberBezirk 5000 = some true :=
+  grossveranstaltung_monoton .selberBezirk 3001 5000 (by decide) (by decide)
+
+/-! ## Verhalten auf Standplätzen (§ 16 Abs 2) -/
+
+/-- § 16 Abs 2: Die Lenker der ersten beiden Taxis haben sich in unmittelbarer Nähe aufzuhalten, die übrigen in leicht erreichbarer
+Nähe mit Blickkontakt. `platz` zählt ab 1. -/
+def unmittelbareNaehePflicht (platz : Nat) : Bool :=
+  platz ≤ 2
+
+theorem erste_zwei : unmittelbareNaehePflicht 1 = true ∧ unmittelbareNaehePflicht 2 = true ∧
+    unmittelbareNaehePflicht 3 = false := by
+  decide
+
+/-! ## Halten mit Umgehungszweck (§ 17 Abs 2) -/
+
+/-- § 17 Abs 2: Eine ‚außer Dienst‘-Kennzeichnung, die offensichtlich die Umgehung des Abs 1 bezweckt, ist unzulässig (`some false`);
+sonst sagt der Absatz nichts (`none`). -/
+def ausserDienstKennzeichnung (offensichtlichUmgehung : Bool) : Option Bool :=
+  if offensichtlichUmgehung then some false else none
+
+/-! ## Gästewagen und Schülertransporte (§ 19 Abs 1, § 20) -/
+
+/-- § 19 Abs 1: grüne quadratische Tafel hinten, 150 mm Seitenlänge, 10 mm schwarzer Rand, ‚G‘ 75 mm hoch. Abweichende Maße:
+`some false`; Farbe und Anbringung sind nicht geprüft (`none`). -/
+def gaestewagenTafelMasse (seiteMm randMm buchstabeMm : Nat) : Option Bool :=
+  if seiteMm = 150 ∧ randMm = 10 ∧ buchstabeMm = 75 then none else some false
+
+theorem gaestewagen_tafel_tirol :
+    gaestewagenTafelMasse 150 10 75 = none ∧ gaestewagenTafelMasse 149 10 75 = some false := by
+  decide
+
+/-- § 20 Abs 1: Bei Schülertransporten brauchen Personenkraftwagen mit mehr als fünf Sitzplätzen einschließlich Fahrer vorne und
+hinten je eine Tafel. Bei Fahrzeugen bis fünf Sitzplätze sagt § 20 nichts (`none`). -/
+def schuelertafelnPflicht (sitzplaetze : Nat) : Option Bool :=
+  if 5 < sitzplaetze then some true else none
+
+theorem schueler_tirol : schuelertafelnPflicht 6 = some true ∧ schuelertafelnPflicht 5 = none := by
+  decide
+
+/-! ## Strafen (§ 21 Abs 2) -/
+
+/-- Die Zuwiderhandlungen, die § 21 Abs 2 nennt. -/
+inductive Uebertretung where
+  | paragraph4
+  | ausnahmegenehmigungNichtMitgefuehrt
+  | andere
+
+/-- § 21 Abs 2: Höchststrafe in Euro, wenn der Unternehmer die genannte Übertretung begeht; `none`: § 21 Abs 2 gibt für diesen Fall
+keinen Rahmen (nach Abs 1 gilt das Gelegenheitsverkehrs-Gesetz 1996, hier nicht gelesen). Abs 2 gilt ‚abgesehen von‘ den Fällen des
+§ 15 GelverkG. -/
+def hoechststrafeEuro (unternehmer : Bool) : Uebertretung → Option Nat
+  | .paragraph4 => if unternehmer then some 7267 else none
+  | .ausnahmegenehmigungNichtMitgefuehrt => if unternehmer then some 7267 else none
+  | .andere => none
+
+theorem strafrahmen_tirol :
+    hoechststrafeEuro true .paragraph4 = some 7267 ∧
+      hoechststrafeEuro true .ausnahmegenehmigungNichtMitgefuehrt = some 7267 ∧ hoechststrafeEuro true .andere = none ∧
+      hoechststrafeEuro false .paragraph4 = none := by
+  decide
+
+end AustrianLawLean.TaxiTirol.Fahrdienst
