@@ -2088,6 +2088,7 @@ FRAGEN_GRUPPE = {
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "GesundheitsberufeSanKardio": 1,  # AustrianLawLean/Fragen/GesundheitsberufeSanKardio.lean (Sanitäter, Kardiotechniker: Befristung, Ausbildung, Strafen)
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
     "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
@@ -2118,6 +2119,7 @@ FRAGEN_GRUPPE = {
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
+    "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
     "BestattungNoeRest": 1,  # AustrianLawLean/Fragen/BestattungNoeRest.lean
     "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean

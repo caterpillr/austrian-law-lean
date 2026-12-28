@@ -2104,6 +2104,7 @@ import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungNoeRest
 import AustrianLawLean.Fragen.BestattungOoeBgldRest
 import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.Fragen.BestattungSalzburgRest
 import AustrianLawLean.Fragen.BestattungStmkKtnRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BestattungVbgRest
@@ -2269,6 +2270,7 @@ import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
+import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
 import AustrianLawLean.Fragen.GewaesserUndWasserrecht
@@ -3620,6 +3622,8 @@ import AustrianLawLean.KAKuG.Uebergang
 import AustrianLawLean.KAKuG.UnterrichtUndHonorar
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
+import AustrianLawLean.KardioG.Ausbildung
+import AustrianLawLean.KardioG.Berufsberechtigung
 import AustrianLawLean.KartG.Abstellung
 import AustrianLawLean.KartG.Amtshilfe
 import AustrianLawLean.KartG.Anmeldeschwellen
@@ -4684,6 +4688,9 @@ import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
+import AustrianLawLean.SanG.Ausbildung
+import AustrianLawLean.SanG.Berufsberechtigung
+import AustrianLawLean.SanG.Strafen
 import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgBSFG.Ausbildung
 import AustrianLawLean.SbgBSFG.Befugnis
@@ -4736,10 +4743,13 @@ import AustrianLawLean.SbgKBBG.Dienstzeit
 import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgLBG.Anlagen
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
+import AustrianLawLean.SbgLBG.Totenbeschau
+import AustrianLawLean.SbgLBG.Ueberfuehrung
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht

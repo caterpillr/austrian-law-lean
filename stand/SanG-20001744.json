@@ -1,0 +1,92 @@
+{
+  "gesetzesnummer": "20001744",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40221519",
+      "hash": "sha256:3fbf31c0e36cd81d0d37cafd22bb1686886e4812dbb8fd6bf7b54915c1fd15f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40027455"
+      ],
+      "notiz": "Fassung 2020 vor § 14 Abs 4 (Pandemie), Wortlaut des Abs 2 gleich"
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40027456",
+      "hash": "sha256:5434f704819ea2d711d366d15f977e0b94bdd316b970347002311de4e230bd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40027470",
+      "hash": "sha256:9ff7b35f0774f6721430c185efa149c98dd02e520bd6509aea5b44106602d9e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40027494",
+      "hash": "sha256:4803716fad08d5591fe067fcaf1680b1057dab9d35858e449e13af72dbba4821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40027495",
+      "hash": "sha256:0821257095cf3a0b6735cf1b24baf95c61bc21d9c01037546628d1c2d26e818b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ],
+      "notiz": "nur Kopfzitat (Abs 2), nicht umgesetzt"
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40253491",
+      "hash": "sha256:18be7a9c0890e18f19173a8429c51c1a888619914d1c12b8a76439c8405688c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ],
+      "notiz": "nur Abs 9 Satz 3 (Fristen) berücksichtigt"
+    }
+  ]
+}

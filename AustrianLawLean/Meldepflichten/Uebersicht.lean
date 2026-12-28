@@ -92,6 +92,7 @@ import AustrianLawLean.NOeBestG.Totenbeschau
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
+import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.StWUG.Wohnunterstuetzung
@@ -592,6 +593,11 @@ theorem tod_noe :
 /-- § 3 Oö. Leichenbestattungsgesetz: zu Hause zuerst die Angehörigen im Haushalt, in einer Anstalt oder einem Heim die Leitung. -/
 theorem tod_ooe :
     OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) ∧ OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .einrichtung (fun _ => true) = some (some .leitungEinrichtung) := by decide
+
+/-- § 3 Abs 1 Salzburger Leichen- und Bestattungsgesetz: zuerst die Angehörigen im Haushalt; nicht nach Abs 1 bei einem Tod in einer
+    öffentlichen Krankenanstalt. -/
+theorem tod_sbg :
+    SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) ∧ SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true .wohnung (fun _ => true) = some .nichtNachAbs1 := by decide
 
 /-- § 5 Vbg. Bestattungsgesetz: unverzüglich beim Bürgermeister des Sterbeorts oder beim Totenbeschauer. -/
 theorem tod_vbg :

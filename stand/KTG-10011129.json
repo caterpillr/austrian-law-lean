@@ -1,0 +1,62 @@
+{
+  "gesetzesnummer": "10011129",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "KTG",
+      "gesetzesnummer": "10011129",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40204897",
+      "hash": "sha256:186466d57a1fe13cec416dfafabf0a2037b640a8132953a977ff21aad63402f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KardioG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "KTG",
+      "gesetzesnummer": "10011129",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12142428",
+      "hash": "sha256:d97fe346e8e4ead9293ee70529e10f0cf615be9f74dbb9452814d7f507f5209b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KardioG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "KTG",
+      "gesetzesnummer": "10011129",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40203660",
+      "hash": "sha256:0c8cc9cffd0a7b692d72818d50f8c1ed780fcddf9ceec44e439569157ed0ecf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KardioG/Ausbildung.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "KTG",
+      "gesetzesnummer": "10011129",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40204899",
+      "hash": "sha256:79f7dc2e4d6189be6e99181c01c437f86bc9d0bfa277a6b5f2c5ad35813227d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KardioG/Ausbildung.lean"
+      ],
+      "notiz": "nur Kopfverweis (Inkrafttreten 1. 1. 1999), nicht umgesetzt"
+    }
+  ]
+}
