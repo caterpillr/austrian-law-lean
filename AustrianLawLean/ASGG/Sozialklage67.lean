@@ -522,4 +522,16 @@ theorem asgg_feststellung :
     istSozialrechtssacheKlage ⟨2026, 12, 28⟩ true .versicherungspflicht .feststellungUnfallfolge = .nein := by
   decide +kernel
 
+/-- **Satz:** Leistungs- und Feststellungsklage richten sich nach dem Gegenstand, die Feststellung der Unfallfolge stets nach dem
+    Versicherungsanspruch, an jedem Stichtag und auch bei strittiger Zuständigkeit. -/
+theorem asgg_feststellung_allgemein (s : Datum) (z : Bool) (g : Gegenstand) :
+    istSozialrechtssacheKlage s z g .leistung = istSozialrechtssache s z g ∧
+    istSozialrechtssacheKlage s z g .feststellung = istSozialrechtssache s z g ∧
+    istSozialrechtssacheKlage s z g .feststellungUnfallfolge = istSozialrechtssache s z .leistungsanspruch :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **Satz:** Ohne Angabe zur Entscheidungsreife bleibt beim Kinderbetreuungsgeld trotz Säumnis offen, ob zurückzuweisen ist. -/
+theorem asgg_kbg_zurueckweisung_offen : klageZurueckzuweisen .kinderbetreuungsgeld false .ja = .offen := by
+  decide +kernel
+
 end AustrianLawLean.ASGG.Sozialklage67

@@ -112,3 +112,42 @@ Vorschlag: `e != .gar` streichen. (Die Praxis des OGH dazu habe ich nicht abgefr
 * OLG, VfGH, VwGH, LVwG nicht abgefragt; die »nichts gefunden«- und »alle durchgesehen«-Angaben nicht nachgeprüft.
 * Klagefrist beim Rehabilitationsgeld (Leistung der Krankenversicherung, Bescheid vom Pensionsträger): vier Wochen oder drei Monate, nicht geprüft; der Baum fragt nur »Pension oder Pflegegeld?«.
 * Frühjahr 2020 nur als `offen` gelesen.
+
+## Erledigung
+
+Alle 17 Befunde am Gesetzestext geprüft; keiner wurde verworfen.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `Sozialklage67.wartefristBeginn` und `saeumigAb`: ohne verlangten Bescheid keine Säumnis (§ 367 Abs 1 Z 2 ASVG, `asgg_saeumnis_verlangen`). Frage, Baum, Gerichte- und Fristen-Seite sagen: zuerst Bescheid verlangen. |
+| K1-2 | `klageErlaubt` hat die Eingabe `entscheidungsreif` (Voreinstellung `offen`) für Kinderbetreuungsgeld und Beihilfe; angeschlossen an `KBGG.WahlLeistungsart.entscheidungsreif` (`asgg_kbg_saeumnis`). |
+| K1-3 | Baum neu: zuerst Arbeitslosengeld, Versicherungspflicht oder Beiträge (eigenes Blatt, nach `AlVG/VerfahrenAMS56` Beschwerde an das Bundesverwaltungsgericht), dann Bescheid, Rehabilitationsgeld, Rückforderung, Kinderbetreuungsgeld. 17 Kästchen. |
+| K1-4 | Satz gestrichen, Frage neu; RS0085775 als Entscheidung zu § 61 Abs 1 Z 2 der Fassung vor 1995 gekennzeichnet (3 Ob 86/89 gelesen); dass die Kündigungsentschädigung weder unter Z 1 noch Z 2 fällt, steht als Lesart des Wortlauts in den Annahmen. |
+| K1-5 | `neueKlageNachRuecknahme` hat Stichtag und Kalendertage; Ende über `bescheidFristEnde`; vor Ablauf `nichtGeregelt`, zwischen rechnerischem und verschobenem Ende `offen` (`asgg_neue_klage`). |
+| K1-6 | Trägt: OGH 10 ObS 70/15i rechnet beim vollen Unterliegen mit dem Tarifansatz 3.600 Euro. `bemessungsgrundlage` hängt nicht mehr vom Erfolg ab (`asgg_bemessung`). |
+| K2-1 | Die Antwort nennt die rechtzeitige Klage als Bedingung. |
+| K2-2 | `wirktTrotzBerufung` gibt vor 1995 `none`; `bemessungsgrundlage` gibt vor 2002 `none`, sonst `some none` für den Wert des Ersiegten. |
+| K2-3 | Die sechs Konstanten haben Eingaben (`alterBescheidLebtAuf`, `zustimmungNoetig`, `antragGiltZurueckgezogen`, `kostenvorschussAnzuordnen`, `vergleichZulaessig`, `gradNoetig`/`monateNoetig`, `nurLeistungsfristAnfechtbar`, `gesundheitsaenderungImErgaenzungsverfahrenZulaessig`). |
+| K2-4 | `istSozialrechtssacheKlage` (Feststellung, Unfallfolge), `klageErlaubtNachAenderung` (§ 86 Satz 2), `hemmungsausspruchOrt` und `rechtsmittelGegenHemmung` (§ 61 Abs 6). |
+| K2-5 | Eingetragener Partner ohne Ehegatten im Haushalt: `berechtigt` gibt `none` (§ 76 nennt ihn nicht; die Liste des § 43 EPG nennt das ASGG nicht). Andere Zurückweisungen in § 68: `none`. |
+| K3-1 | Stichtage über `Grundlagen.Fassungsstichtag`: § 72 (1. 1. 2010), § 75 (1. 7. 2011), § 77 (1. 1. 2002), § 83 (1. 5. 2022); der Stichtag von `istSozialrechtssache` ist erklärt. |
+| K3-2 | `neuesVorbringenZulaessig` (§ 63 Abs 2 Satz 1), `@nicht-modelliert` entfernt. |
+| K3-3 | `asgg_baum_wie_modell` prüft alle Gegenstände außer dem Ersatzanspruch der Sozialhilfe. |
+| K4 | Befunde-Seite (Kündigungsstreit, Heilbehandlung) und Antwort zum Krankengeld (Österreich) ergänzt. |
+
+**Lücken des Reviews.** Rechtssätze bei der Justiz zu § 67 (57 Treffer), § 71 (32), § 72 (13), § 76 (14) und § 77 (52); elf Rechtssätze und fünf
+Entscheidungstexte gelesen (10 ObS 82/23s, 10 ObS 70/15i, 10 ObS 117/25s, OLG-Entscheidung 12 Rs 43/25t, 3 Ob 86/89). Die Spannung zu § 98 Abs 31
+trägt: 10 ObS 82/23s wendet § 89 Abs 4 auch bei Klagen vor dem 1. Mai 2022 an (Rn 52 ff). Rehabilitationsgeld: zwei Suchen in den
+Entscheidungstexten ohne Treffer, die Klagefrist bleibt offen (`asgg_rehabilitationsgeld_frist`). RIS insgesamt rund 70 Abrufe.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, die geänderten und neuen Definitionen der sieben Module): 213 gültige Mutanten, nach vier neuen Sätzen
+207 getötet. Sechs bleiben und ändern kein Ergebnis: zweimal die Wertung zum Karfreitag im Kalender (das späte Ende bleibt gleich), die
+vertauschten Argumente einer symmetrischen Bedingung in `klageErlaubtNachAenderung`, der Angehörigenbonus statt des Leistungsanspruchs
+(dieselbe Ziffer) sowie im Vergleich des Baums eine Säumnisangabe, die bei vorliegendem Bescheid nicht zählt, und ein dort unbenutztes Feld
+der Entscheidungsreife.
+
+**Offen.**
+* Für Kinderbetreuungsgeld und Familienzeitbonus nimmt § 31 Abs 4 KBGG bzw. § 7 Abs 3 FamZeitbG dem Gericht Raten und Nachsicht (laut 10 ObS
+  82/23s); `Sozialurteil89.nachsichtMoeglich` kennt den Gegenstand nicht. Kein Befund des Reviews, nicht geändert.
+* Die KBGG-Module nennen die Säumnisfristen des § 67 ASGG noch als nicht modelliert (nicht angefasst).
+* Gate, Vollbau und Linkprüfung der Seite nicht gelaufen.

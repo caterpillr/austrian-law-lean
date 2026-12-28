@@ -160,6 +160,10 @@ theorem asgg_baum_wie_modell (g : Gegenstand) (r : Leistungsgruppe) (b k d s u :
     | exact absurd rfl h
     | (cases r <;> cases b <;> cases k <;> cases d <;> cases s <;> cases u <;> rfl)
 
+/-- **Satz:** Beim Ersatzanspruch der Sozialhilfe ohne Bescheid bleibt nach dem Modell nur das Nachfragen. -/
+theorem asgg_baum_sozialhilfe : nachModell ⟨.sozialhilfeErsatz, .sonstige, false, false, false, true, false⟩ = .nachfragen := by
+  decide +kernel
+
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem asgg_baum_jedes_blatt :
     [lageZu ⟨.arbeitslosengeld, .sonstige, true, false, false, false, false⟩,
