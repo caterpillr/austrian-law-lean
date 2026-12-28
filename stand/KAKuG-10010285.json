@@ -1229,28 +1229,18 @@
       "gesetzesnummer": "10010285",
       "art": "§",
       "nummer": "62a",
-      "dokumentnummer": "NOR40096665",
-      "dateien": [
-        "AustrianLawLean/OTPG/Verstorbene.lean"
-      ],
-      "bekannt": [
-        "NOR40143490"
-      ],
-      "ausser_kraft": "2012-12-13",
-      "notiz": "Vorgängerbestimmung des § 5 OTPG (Fassung 20. 3. 2008 bis 13. 12. 2012); Abs 1 Satz 2 zitiert (Issue #47); die heutige Fassung NOR40143490 (ab 14. 12. 2012, Konsumentenschutz) ist eine andere Bestimmung unter derselben Nummer"
-    },
-    {
-      "kurz": "KAKuG",
-      "gesetzesnummer": "10010285",
-      "art": "§",
-      "nummer": "62a",
       "dokumentnummer": "NOR40143490",
       "hash": "sha256:b039d2703767cac93f4cbc9b2c4f0173fc440734989b4f030f4c293c1bb9f95f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
+      "historisch": [
+        "NOR40096665"
+      ],
       "dateien": [
-        "AustrianLawLean/KAKuG/PrivateSpitaeler.lean"
-      ]
+        "AustrianLawLean/KAKuG/PrivateSpitaeler.lean",
+        "AustrianLawLean/OTPG/Verstorbene.lean"
+      ],
+      "notiz": "Heutige Fassung ab 14. 12. 2012 (Konsumentenschutz). Unter derselben Nummer stand bis 13. 12. 2012 eine andere Bestimmung (NOR40096665, Fassung ab 20. 3. 2008, als historisch geführt), Vorgängerin des § 5 OTPG; Abs 1 Satz 2 davon ist in OTPG/Verstorbene.lean zitiert (Issue #47)"
     },
     {
       "kurz": "KAKuG",
