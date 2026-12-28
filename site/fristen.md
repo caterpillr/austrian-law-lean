@@ -395,6 +395,16 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
   Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
   ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
+* **Prüfung an der Pädagogischen Hochschule:** Hatte eine negativ beurteilte Prüfung einen schweren Mangel, beantragen Sie binnen vier Wochen
+  ab der Bekanntgabe der Note ihre Aufhebung: bei Bekanntgabe am Montag, 11. Jänner 2027, bis Montag, 8. Februar. Die Unterlagen und
+  Protokolle verlangen Sie binnen sechs Monaten ab der Bekanntgabe. Haben Sie die Wiederholung eines Praktikums nicht bestanden, weil Sie ohne
+  eigenes Verschulden gefehlt haben, beantragen Sie mit Nachweisen binnen zwei Wochen ab der Beurteilung eine weitere Wiederholung
+  ([§ 43a HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232425/NOR40232425.html), [§ 44](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232442/NOR40232442.html), [Modell](AustrianLawLean/HG/Pruefungen.lean)).
+* **Studienbeitrag und Beurlaubung an der Pädagogischen Hochschule:** Die Beurlaubung beantragen Sie bis zum Beginn des Semesters, für das
+  Sommersemester 2027 bis Montag, 1. März; bei Krankheit, Schwangerschaft, Betreuungspflichten oder Behinderung, die unvorhergesehen und
+  unabwendbar eintreten, auch noch während des Semesters. Den Erlass des Studienbeitrags beantragen Sie vor Beginn des Semesters, für das
+  Sommersemester 2027 bis Sonntag, 28. Februar, für das Wintersemester bis 30. September, wenn die Hochschule nichts anderes regelt
+  ([§ 58 HG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232444/NOR40232444.html), [§ 4 Studienbeitragsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html), [Modell](AustrianLawLean/HG/Beitrag.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
