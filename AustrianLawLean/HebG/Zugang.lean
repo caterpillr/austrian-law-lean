@@ -53,6 +53,19 @@ Entscheidung des LVwG Kärnten, zu § 11 ein Rechtssatz des VwGH (zum Anerkennun
 * § 12 Abs 1 und 2 (Anerkennung nach der Richtlinie 2005/36/EG, Anhang V), Abs 5 (Unterlagen; das Höchstalter der Nachweise
   steht in `HebG.Gremium`), Abs 6 Satz 2 (Entscheidungsfristen, ebenda), Abs 7 (Meldung gefälschter Nachweise).
 * § 16 Abs 3 (Verordnung über Form und Inhalt).
+* @nicht-modelliert 10010804/p1/abs1: Berufsbezeichnung: steht in `HebG.Berechtigung`.
+* @nicht-modelliert 10010804/p1/abs3: Verbot der Führung: steht in `HebG.Berechtigung` (für die Hauptbezeichnung).
+* @nicht-modelliert 10010804/p2/abs1: Aufgabenbeschreibung.
+* @nicht-modelliert 10010804/p2/abs2: Aufzählung der eigenverantwortlichen Tätigkeiten.
+* @nicht-modelliert 10010804/p2/abs3: Unberührtheit anderer Gesetze.
+* @nicht-modelliert 10010804/p11/abs3: Verordnungsermächtigung.
+* @nicht-modelliert 10010804/p11/abs4: Aufgaben der AQ Austria.
+* @nicht-modelliert 10010804/p12/abs1: Aufzählung der nach der Richtlinie 2005/36/EG anzuerkennenden Nachweise.
+* @nicht-modelliert 10010804/p12/abs2: Zulassung auf Antrag; die Entscheidungsfristen stehen in `HebG.Gremium`.
+* @nicht-modelliert 10010804/p12/abs3: Verordnungsermächtigung.
+* @nicht-modelliert 10010804/p12/abs5: Vorzulegende Unterlagen; das Höchstalter steht in `HebG.Gremium`.
+* @nicht-modelliert 10010804/p12/abs7: Meldung gefälschter Nachweise.
+* @nicht-modelliert 10010804/p16/abs3: Verordnungsermächtigung.
 
 Keine Rechtsauskunft. Siehe README.
 -/

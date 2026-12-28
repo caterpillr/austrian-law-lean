@@ -43,7 +43,8 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §54a‘ bei Justiz, VwGH und LV
 
 * Verschulden (§ 5 VStG), Verjährung (§ 31 VStG, siehe `VStG.Verjaehrung`), Strafbemessung (§ 19 VStG), Verfall.
 * § 54a Abs 3 (die Geldstrafen fließen dem Österreichischen Hebammengremium zu), § 54 (außer Kraft).
-* Die Verordnungen nach dem HebG, deren Verletzung Z 5 erfasst.
+* Die Verordnungen nach dem HebG, deren Verletzung Z 5 erfasst.* @nicht-modelliert 10010804/p54a/abs3: Verwendung der Geldstrafen.
+
 -/
 
 -- Modultabelle: § 54a HebG | `anzeige_2019_nicht_mehr_genannt`, `partielle_aufklaerung_erst_seit_2022`
@@ -63,9 +64,9 @@ inductive Fassung where
   deriving DecidableEq
 
 /-- Die Fassung am Tag der Tat; `none` vor dem 4. Juli 2008. -/
-def fassung (tag : Datum) : Option Fassung :=
-  if Datum.lt tag ⟨2008, 7, 4⟩ then none
-  else if Datum.lt tag ⟨2022, 5, 25⟩ then some .alt else some .neu
+def fassung (stichtag : Datum) : Option Fassung :=
+  if Datum.lt stichtag ⟨2008, 7, 4⟩ then none
+  else if Datum.lt stichtag ⟨2022, 5, 25⟩ then some .alt else some .neu
 
 example : fassung ⟨2008, 7, 3⟩ = none := by decide +kernel
 example : fassung ⟨2008, 7, 4⟩ = some .alt := by decide +kernel
@@ -162,11 +163,11 @@ inductive Befund where
   | offen
   deriving DecidableEq
 
-/-- § 54a Abs 1 (mit § 22 Abs 1 VStG bzw. dem Vorbehalt der alten Fassung): Befund für die Tat am Tag `tag`. Feststehend nicht
+/-- § 54a Abs 1 (mit § 22 Abs 1 VStG bzw. dem Vorbehalt der alten Fassung): Befund für die Tat am Tag `stichtag`. Feststehend nicht
 erfüllte Tatbestände schlagen offene Fragen zur gerichtlichen Strafbarkeit.
 @key 10010804/p54a/abs1/satz1 -/
-def befund (tag : Datum) (t : Tatbestand) (gerichtlichStrafbar : Wertung) : Option Befund :=
-  (fassung tag).map fun f =>
+def befund (stichtag : Datum) (t : Tatbestand) (gerichtlichStrafbar : Wertung) : Option Befund :=
+  (fassung stichtag).map fun f =>
     match erfuellt f t with
     | .nein => .nichtErfasst
     | e => match gerichtlichStrafbar, e with
@@ -218,7 +219,7 @@ example : ∀ n, befund ⟨2026, 12, 29⟩ (.verordnung .ja) .nein = some (.uebe
 
 /-- § 54a Abs 2: Der Versuch ist strafbar (`none` vor dem 4. Juli 2008).
 @key 10010804/p54a/abs2 -/
-def versuchStrafbar (tag : Datum) : Option Bool := (fassung tag).map fun _ => true
+def versuchStrafbar (stichtag : Datum) : Option Bool := (fassung stichtag).map fun _ => true
 
 example : versuchStrafbar ⟨2026, 12, 29⟩ = some true ∧ versuchStrafbar ⟨2008, 7, 3⟩ = none := by decide +kernel
 

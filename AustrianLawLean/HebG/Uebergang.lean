@@ -43,7 +43,8 @@ Abgefragt am 28. Dezember 2026 mit ‚HebG 1994 §‘ 56 und 61a bei Justiz, VwG
   Akademien, Niederlassungsbewilligungen als Bewilligungen: reine Gleichstellung), § 60 (Fristen der ersten Wahlen 1994), § 61
   Abs 2 (Beiträge bis zur Beitragsordnung), § 61b bis § 61d (Unionsrecht, Verweise, Datenverarbeitung), § 62 und die übrigen
   Absätze des § 62a (Inkrafttreten; die Stichtage stehen bei den Funktionen der anderen Module).
-* Die Landesausführungsgesetze zu § 56.
+* Die Landesausführungsgesetze zu § 56.* @nicht-modelliert 10010804/p61/abs2: Beiträge bis zur Beitragsordnung.
+
 -/
 
 -- Modultabelle: §§ 55, 56, 61, 61a, 62a Abs 6 HebG | `ueber_fuenf_betten_unzulaessig`, `verfahren14_am_30_juni_2008`
@@ -58,7 +59,7 @@ open AustrianLawLean.HebG.Pflichten (abStichtag)
 
 /-- § 56 Abs 1 und 3: Braucht Errichtung und Betrieb einer Hebammenpraxis eine Bewilligung der Landesregierung? Nicht, wer die
 Praxis nach Abs 3 mit der alten Bewilligung der Bezirksverwaltungsbehörde (§ 6 Hebammen-Dienstordnung) weiterführt.
-@key 10010804/p56/abs1
+@key 10010804/p56/t1
 @key 10010804/p56/abs3 -/
 def bewilligungDerLandesregierungNoetig (stichtag : Datum) (altbewilligungWeitergefuehrt : Bool) : Option Bool :=
   abStichtag ⟨1994, 4, 29⟩ stichtag (!altbewilligungWeitergefuehrt)
