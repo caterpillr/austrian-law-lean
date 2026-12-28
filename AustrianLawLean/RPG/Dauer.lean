@@ -42,7 +42,7 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
   verweigert, tritt der Bescheid außer Kraft, auch wenn der Nichtantritt gerechtfertigt wäre.
 * **Die Zwölf-Tage-Grenze gilt insgesamt (`unterbrochen_grenze`):** Dreizehn Tage Abwesenheit unterbrechen, zwölf nicht. Das
   Wort „insgesamt“ zählt die Tage zusammen; die Freistellung zählt nicht mit (Eingabe ohne sie).
-* **27 Monate beenden (`beendet_grenze`):** Ein Monat weniger als 27 lässt die Gerichtspraxis offen, 27 beenden sie. Die Monate
+* **27 Monate beenden (`beendet_grenze`):** Vor Ablauf von 27 Monaten ist die Gerichtspraxis noch nicht beendet, danach gilt sie als beendet. Die Monate
   rechnet das Modell mit der Kalenderfunktion `Datum.plusMonate` (Klemmregel, Annahme 3).
 
 **Annahmen (Lesarten):**
@@ -52,7 +52,9 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
     (`rechtfertigung`), das Modell prüft nur die Verknüpfung.
 (3) Die 27 Monate in § 14 Abs 3 zählt das Modell als vollendete Monate seit dem Beginn der Unterbrechung; fehlt der Tag im
     Zielmonat, gilt der letzte Tag des Monats (`Datum.plusMonate`, Klemmregel nach § 902 Abs 2 ABGB). Der Text sagt das nicht; es
-    ist eine Lesart.
+    ist eine Lesart. `beginn` ist der Tag, an dem die fortlaufende Unterbrechung beginnt. Eine Fortsetzung nach § 14 Abs 2 und
+    das Zusammenzählen mehrerer Unterbrechungen sind nicht modelliert: der Aufrufer gibt die Dauer der letzten fortlaufenden
+    Unterbrechung ein.
 (4) „Angetreten“ meint, dass die Gerichtspraxis am festgesetzten Monatsersten (bei § 3 Abs 2: am ersten Arbeitstag des Monats)
     begonnen hat; die Eingabe ist ein Tatbestandsmerkmal, das der Aufrufer feststellt.
 
@@ -64,7 +66,9 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
   die Beschränkung ist eine Frage der Zählweise, die der Text nicht festlegt.
 * § 14 Abs 1 und 2 (Erklärung zehn Arbeitstage vorher, Fortsetzung einer unterbrochenen Gerichtspraxis) und die
   Zulassungsausschlüsse nach § 2 Abs 2 und § 12 Abs 3 und 3a (Ausschluss für eine Frist oder dauerhaft).
-* § 28a und Art XXXIV (Übergangsrecht zu älteren Zulassungen) sowie das Inkrafttreten nach § 29.
+* § 28a und Art XXXIV (Übergangsrecht zu älteren Zulassungen), § 29 Abs 2e (§ 18 Abs 4 nur für Anträge nach dem Inkrafttreten)
+  sowie das übrige Inkrafttreten nach § 29.
+* § 14 Abs 2 (Fortsetzung einer unterbrochenen Gerichtspraxis) und das Zusammenzählen mehrerer Unterbrechungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,41 +80,41 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 3 Abs 1 RPG: `ja` = der Zulassungsbescheid tritt rückwirkend außer Kraft, `nein` = die Ausnahme greift, `offen` = nicht
-    entschieden. `angetreten`: am Monatsersten angetreten; `angelobt`: Angelobung geleistet (verweigert = `false`, keine
-    Ausnahme); `rechtfertigung`: der Nichtantritt innerhalb einer Woche ist nach § 10 gerechtfertigt (Wertung, Annahme 2);
-    `tagNachWegfall`: Antritt am Tag nach Wegfall des Hinderungsgrundes; `arbeitstage`: Arbeitstage bis zum Antritt (Eingabe). -/
-def ausserKraft (angetreten angelobt : Bool) (rechtfertigung : Wertung) (tagNachWegfall : Bool) (arbeitstage : Nat) : Wertung :=
-  if angelobt && !angetreten then
-    nicht (und rechtfertigung (ofBool (tagNachWegfall && decide (arbeitstage ≤ 12))))
-  else if angelobt then nein
-  else ja
+    entschieden. `angetreten`: am Monatsersten angetreten (Tatsache); `angelobungVerweigert`: die Angelobung wurde verweigert
+    (Tatsache; verweigert = ja, ohne Ausnahme); `rechtfertigung`: der Nichtantritt innerhalb einer Woche ist nach § 10 gerechtfertigt
+    (Wertung, Annahme 2); `tagNachWegfall`: Antritt am Tag nach Wegfall des Hinderungsgrundes; `arbeitstage`: Arbeitstage bis zum
+    Antritt, gezählt ab dem festgesetzten Tag (Eingabe). -/
+def ausserKraft (angetreten angelobungVerweigert : Bool) (rechtfertigung : Wertung) (tagNachWegfall : Bool) (arbeitstage : Nat) :
+    Wertung :=
+  if angelobungVerweigert then ja
+  else if angetreten then nein
+  else nicht (und rechtfertigung (ofBool (tagNachWegfall && decide (arbeitstage ≤ 12))))
 
 /-- **Satz (Grenze der Frist):** Am zwölften Arbeitstag ist die Ausnahme noch erfüllt (der Bescheid bleibt), am dreizehnten nicht. -/
 theorem frist_grenze_12 :
-    ausserKraft false true ja true 12 = nein ∧ ausserKraft false true ja true 13 = ja := by
+    ausserKraft false false ja true 12 = nein ∧ ausserKraft false false ja true 13 = ja := by
   decide
 
 /-- Beispiel für die Offenheit: Ist die Rechtfertigung offen, bleibt die Rechtsfolge offen, solange die anderen Bedingungen
     erfüllt sind. -/
-example : ausserKraft false true offen true 5 = offen := by
+example : ausserKraft false false offen true 5 = offen := by
   decide
 
 /-- **Satz (Angelobung):** Wird die Angelobung verweigert, tritt der Bescheid außer Kraft, egal wie gerechtfertigt der
-    Nichtantritt wäre (der Wortlaut nennt nur den Nichtantritt). -/
+    Nichtantritt wäre und ob der Antritt stattfand (der Wortlaut nennt nur den Nichtantritt als Ausnahmefall). -/
 theorem angelobung_verweigert (angetreten : Bool) (g : Wertung) (t : Bool) (a : Nat) :
-    ausserKraft angetreten false g t a = ja := by
+    ausserKraft angetreten true g t a = ja := by
   simp [ausserKraft]
 
-/-- **Satz (angetreten und angelobt):** Wer am Monatsersten angetreten ist und die Angelobung geleistet hat, verliert den
-    Bescheid nicht. -/
+/-- **Satz (angetreten, Angelobung nicht verweigert):** Wer am Monatsersten angetreten ist, verliert den Bescheid nicht. -/
 theorem angetreten_bleibt (g : Wertung) (t : Bool) (a : Nat) :
-    ausserKraft true true g t a = nein := by
+    ausserKraft true false g t a = nein := by
   simp [ausserKraft]
 
-/-- **Satz (Ausnahme nur mit allen drei Bedingungen):** Der Bescheid bleibt nur, wenn die Rechtfertigung feststeht, der Antritt
-    am Tag nach Wegfall erfolgt und die Frist von zwölf Arbeitstagen eingehalten ist. -/
+/-- **Satz (Ausnahme nur mit allen drei Bedingungen):** Bei Nichtantritt bleibt der Bescheid nur, wenn die Rechtfertigung feststeht,
+    der Antritt am Tag nach Wegfall erfolgt und die Frist von zwölf Arbeitstagen eingehalten ist. -/
 theorem ausnahme_braucht_alles (t : Bool) (a : Nat) :
-    ausserKraft false true ja t a = nein ↔ (t = true ∧ a ≤ 12) := by
+    ausserKraft false false ja t a = nein ↔ (t = true ∧ a ≤ 12) := by
   cases t <;> by_cases h : a ≤ 12 <;> simp [ausserKraft, und, ofBool, nicht, h]
 
 /-- § 14 Abs 3 RPG: Ist eine Gerichtspraxis 27 Monate unterbrochen, gilt sie als beendet. `beginn` ist der Tag des Beginns der
@@ -152,7 +156,8 @@ def unterbrochenAm (stichtag : Datum) (tage : Nat) : Option Bool :=
 theorem unterbrochen_grenze : unterbrochenDurchAbwesenheit 12 = false ∧ unterbrochenDurchAbwesenheit 13 = true := by
   decide
 
-/-- **Satz (nie zurück):** Wer einmal mehr als zwölf Tage abwesend war, bleibt unterbrochen, wenn er mehr Tage fehlt. -/
+/-- **Satz (monoton in der Tagezahl):** Wer mehr als zwölf Tage abwesend war, bleibt es bei mehr Tagen. Dass eine spätere
+    Fortsetzung die Unterbrechung beendet, sagt dieser Satz nicht. -/
 theorem unterbrochen_monoton {a b : Nat} (h : a ≤ b) (ha : unterbrochenDurchAbwesenheit a = true) :
     unterbrochenDurchAbwesenheit b = true := by
   simp only [unterbrochenDurchAbwesenheit, decide_eq_true_eq] at *
