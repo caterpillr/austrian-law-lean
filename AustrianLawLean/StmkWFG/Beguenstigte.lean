@@ -79,7 +79,7 @@ def fassungZ13 : Datum := ⟨2024, 7, 25⟩
 /-- § 2 Z 9 lit g: Gilt ein Pflegekind als nahestehende Person? `laengererAufenthalt` ist die Wertung ‚ein längerer, etwa zwei Jahre
     dauernder Aufenthalt am Pflegeplatz liegt bereits vor‘; `bestaetigung` die Bestätigung der Bezirksverwaltungsbehörde. `none` vor dem
     31. Dezember 2014.
-    @key p2/z9 -/
+    @key p2/z9/litg -/
 def pflegekindNahestehend (stichtag : Datum) (laengererAufenthalt : Wertung) (bestaetigung : Bool) : Option Wertung :=
   if Datum.lt stichtag fassungZ9g then none
   else some (if bestaetigung then laengererAufenthalt else .nein)
@@ -152,17 +152,20 @@ def hoeheProzent (stichtag : Datum) (b : Betraege) (f : Foerderfall) (einkommenC
     some (min a.1 c.1, max a.2 c.2)
 
 /-- Ist das Einkommen nach § 2 Z 12 lit b unschädlich? `ja`: volle Höhe nach beiden Lesarten; `nein`: keine Förderung nach beiden;
-    `offen` sonst. -/
+    `offen` sonst, auch bei gekürzter Höhe: Lit b sagt nur, dass sich die Förderungshöhe verringert, nicht, ob die Person dann noch
+    als begünstigt gilt. -/
 def einkommenUnschaedlich : Nat × Nat → Wertung
   | (mindestens, hoechstens) => if mindestens = 100 then .ja else if hoechstens = 0 then .nein else .offen
 
 /-- § 2 Z 12: die vier Merkmale der begünstigten Person. `einkommen` ist das Ergebnis aus lit b; `verpflichtetZurNutzung` (lit c) und
-    `verpflichtetZurAufgabe` (lit d, Aufgabe binnen sechs Monaten nach Bezug) sind die Erklärungen. `none` vor dem 1. Jänner 2002.
+    `verpflichtetZurAufgabe` (lit d, Aufgabe binnen sechs Monaten nach Bezug) sind die Erklärungen. Ohne die Verpflichtung zur Aufgabe
+    kommt es auf die Ausnahme nach lit d Satz 2 an (`ausnahme`, das Ergebnis von `altwohnungBehalten`). `none` vor dem 1. Jänner 2002.
     @key p2/z12 -/
-def beguenstigt (stichtag : Datum) (volljaehrig : Bool) (einkommen : Wertung) (verpflichtetZurNutzung verpflichtetZurAufgabe : Bool) :
-    Option Wertung :=
+def beguenstigt (stichtag : Datum) (volljaehrig : Bool) (einkommen : Wertung) (verpflichtetZurNutzung verpflichtetZurAufgabe : Bool)
+    (ausnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassungZ12 then none
-  else some (if volljaehrig && verpflichtetZurNutzung && verpflichtetZurAufgabe then einkommen else .nein)
+  else some (Wertung.und (if volljaehrig && verpflichtetZurNutzung then einkommen else .nein)
+    (if verpflichtetZurAufgabe then .ja else ausnahme))
 
 /-- § 2 Z 12 lit d Satz 2: Darf die bisherige Wohnung behalten werden? „Nur dann zulässig, wenn“ nennt notwendige Bedingungen: Fehlen sie,
     `nein`; sind sie erfüllt, sagt der Text nicht, dass die Ausnahme zu bewilligen ist (`offen`). `none` vor dem 1. Jänner 2002.
@@ -275,11 +278,12 @@ example : einkommenUnschaedlich (100, 100) = .ja := by decide
 example : einkommenUnschaedlich (0, 0) = .nein := by decide
 example : einkommenUnschaedlich (0, 100) = .offen := by decide
 example : einkommenUnschaedlich (80, 80) = .offen := by decide
-example : beguenstigt ⟨2026, 3, 1⟩ true .ja true true = some .ja := by decide
-example : beguenstigt ⟨2026, 3, 1⟩ false .ja true true = some .nein := by decide
-example : beguenstigt ⟨2026, 3, 1⟩ true .ja false true = some .nein := by decide
-example : beguenstigt ⟨2026, 3, 1⟩ true .ja true false = some .nein := by decide
-example : beguenstigt ⟨2001, 12, 31⟩ true .ja true true = none := by decide
+example : beguenstigt ⟨2026, 3, 1⟩ true .ja true true .nein = some .ja := by decide
+example : beguenstigt ⟨2026, 3, 1⟩ false .ja true true .nein = some .nein := by decide
+example : beguenstigt ⟨2026, 3, 1⟩ true .ja false true .nein = some .nein := by decide
+example : beguenstigt ⟨2026, 3, 1⟩ true .ja true false .nein = some .nein := by decide
+example : beguenstigt ⟨2001, 12, 31⟩ true .ja true true .nein = none := by decide
+example : beguenstigt ⟨2026, 3, 1⟩ true .ja true false .offen = some .offen := by decide
 example : altwohnungBehalten ⟨2026, 3, 1⟩ false true true = some .nein := by decide
 example : altwohnungBehalten ⟨2026, 3, 1⟩ true false false = some .nein := by decide
 example : altwohnungBehalten ⟨2026, 3, 1⟩ true true false = some .offen := by decide

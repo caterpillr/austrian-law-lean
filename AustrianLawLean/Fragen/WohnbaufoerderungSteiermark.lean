@@ -94,7 +94,7 @@ open AustrianLawLean.StmkWFG.Mietzins in
     **Antwort:** Nein. Für ab 1. Jänner 2023 gewährte Förderungen von Assanierungen sind höchstens zwei Drittel des Richtwerts erlaubt
     (§ 52 Abs 8). -/
 theorem frage_assanierung_voller_richtwert :
-    mietzinsSanierungZulaessig ⟨2026, 6, 1⟩ ⟨false, true, false, ⟨2024, 3, 1⟩, 0, .nein⟩ 1000 1000 = some .nein := by decide
+    mietzinsSanierungZulaessig ⟨2026, 6, 1⟩ ⟨false, true, false, false, ⟨2024, 3, 1⟩, 0, .nein⟩ 1000 1000 = some .nein := by decide
 
 open AustrianLawLean.StmkWFG.Mietzins in
 /-- **Frage:** Drei von vier Mietern im Haus stimmen neuen Wasserleitungen an den allgemeinen Teilen samt Mietzinserhöhung zu. Bin ich als
