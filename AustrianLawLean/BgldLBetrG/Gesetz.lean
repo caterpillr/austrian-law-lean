@@ -78,12 +78,12 @@ Die früheren Fassungen (ab 1. September 2006) sind nicht verglichen.
 * **Ausschluss geht vor (`ausschluss_geht_vor`):** EU-Staatsangehörige haben keinen Anspruch, auch bei sicherer Hilfsbedürftigkeit
   (§ 2 Abs 4).
 * **Ruhen und Ausreise (`ruhen_nie_anspruch`, `ausreise_nie_anspruch`):** Während der Anhaltung ruht die Unterstützung, während
-  eines Auslandsaufenthalts ist sie ausgesetzt. Ob sie nach der Rückkehr wieder zusteht, ist neu zu prüfen (§ 2 Abs 3).
+  eines Auslandsaufenthalts ist sie ausgesetzt. Ist Österreich zur Rücknahme verpflichtet, ist bei der Rückkehr neu zu prüfen (§ 2 Abs 3).
 * **Nicht abschiebbar (§ 2 Abs 5 Z 4):** Anders als in Niederösterreich schließt das Fehlen einer Feststellung der Fremdenpolizei
   nicht aus. Der Wortlaut verlangt eine Feststellung „dass b) die Nichtabschiebbarkeit … schuldhaft herbeigeführt wurde“; das Modell
   liest ihn so, dass nur die festgestellte Schuld ausschließt. Die vierwöchige Ausreisebereitschaft ist Teil der Wertung.
 * **Vier Monate (`vier_monate_grenze`):** Gezählt in vollendeten Monaten; das ist eine Lesart.
-* **Abwesenheit (`mehr_als_drei_tage`):** Die Befugnis zur Einschränkung entsteht erst beim vierten Tag (§ 5a Abs 1 Z 5).
+* **Abwesenheit (`mehr_als_drei_tage`):** Im ersten Fall des § 5a Abs 1 Z 5 erst beim vierten Tag; daneben genügt ein nicht regelmäßiger Aufenthalt.
 * **Zwei Verweigerungen (`zweimal_ist_einstellung`):** Die Pflicht zur Einstellung nach § 5a Abs 6 trifft nur Asylwerber und erst
   nach der zweiten Verweigerung.
 * **Einbehalt (`einbehalt_hoechstens_20_prozent`):** Ohne Taschengeldanspruch höchstens 20 % der laufenden Leistungen; die Abrundung
@@ -96,6 +96,7 @@ Die früheren Fassungen (ab 1. September 2006) sind nicht verglichen.
 * § 2 Abs 1 Z 4 und Z 7 nur als Schutzgrund, ohne ihre Einzelheiten.
 * Befugnisgründe des § 5a Abs 1 Z 1 bis 4 und 6, die Regeln zur Wiederaufnahme und zum Quartierbedarf (§ 5a Abs 2 bis 4).
 * Einkommens- und Vermögensanrechnung und Kostenersatz (§ 5 Abs 3 bis 5), Höchstsätze und Freibetrag (§ 9), Krankenhilfe (§ 3 Abs 1).
+* Parteiengehör, Verhältnismäßigkeit und Notversorgung (§ 5a Abs 1 und 5) bei den Befugnisgründen; § 11a Abs 2.
 * §§ 6 bis 8, 10, 12 (Beschäftigung, Minderjährige, Massenflucht, Datenschutz, Verweise).
 
 Keine Rechtsauskunft. Siehe README.
@@ -114,7 +115,7 @@ inductive Schutzgrund where
   | asylverfahren
   /-- Z 2: Aufenthaltsrecht nach §§ 8 oder 57 Abs 1 Z 1 und 2 AsylG 2005 (oder Verordnung nach § 62). -/
   | aufenthaltsrecht
-  /-- Z 3: ohne Aufenthaltsrecht, aber nicht abschiebbar (Eingabe ob nicht abschiebbar, siehe `Fall.nichtAbschiebbar`). -/
+  /-- Z 3: ohne Aufenthaltsrecht, aber nicht abschiebbar . -/
   | nichtAbschiebbar
   /-- Z 4: Schubhaft nach einer Asylentscheidung oder § 77 FPG oder bis zur Effektuierung der Außerlandesbringung. -/
   | schubhaftOderEffektuierung
@@ -164,6 +165,9 @@ structure Fall where
   schuldhaftFestgestellt : Wertung
   /-- § 3 Abs 1: Hilfsbedürftigkeit ist eine Wertung und bleibt bis zur Entscheidung `offen`, wenn nichts anderes feststeht. -/
   hilfsbeduerftig : Wertung
+  /-- § 3 Abs 3: Die regelmäßige Anwesenheit an der bekannten Aufenthaltsadresse ist glaubhaft, oder eine Änderung der
+      Adresse wird bekannt gegeben. -/
+  anwesenheitOderMeldung : Wertung
 
 /-- § 2 Abs 4 und Abs 5 Z 1 bis 3: Ausschluss aus den Tatsachen. Die VertriebenenVO-Ausnahme gilt nur für Z 3. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
@@ -192,8 +196,9 @@ def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2und3 then offen
   else if ausschlussFeststeht f || f.angehalten || f.ausgereist || !f.imBurgenland
       || !schutzgrundFeststehend f.schutz then nein
-  else if f.schutz = .nichtAbschiebbar then und (nicht f.schuldhaftFestgestellt) f.hilfsbeduerftig
-  else f.hilfsbeduerftig
+  else if f.schutz = .nichtAbschiebbar then
+    und (nicht f.schuldhaftFestgestellt) (und f.anwesenheitOderMeldung f.hilfsbeduerftig)
+  else und f.anwesenheitOderMeldung f.hilfsbeduerftig
 
 /-- Ein Tag im geltenden Stand, für die Beispiele. -/
 def heute : Datum := ⟨2026, 12, 28⟩
@@ -208,9 +213,10 @@ theorem ausschluss_geht_vor (stichtag : Datum) (ht : Datum.lt stichtag stand2und
 def beispielAsylwerber : Fall :=
   { schutz := .asylverfahren, euStaat := false, angehalten := false, ausgereist := false,
     betreuungAnders := false, zugewiesenAnders := false, ohneZuweisung := false, vertriebenenVO := false,
-    imBurgenland := true, schuldhaftFestgestellt := .nein, hilfsbeduerftig := .ja }
+    imBurgenland := true, schuldhaftFestgestellt := .nein, hilfsbeduerftig := .ja, anwesenheitOderMeldung := .ja }
 
 example : anspruch heute beispielAsylwerber = ja := by decide
+example : anspruch heute { beispielAsylwerber with anwesenheitOderMeldung := nein } = nein := by decide
 
 /-- Grenze des Stands: am 31. August 2025 offen, ab 1. September 2025 nach dem Text. -/
 example : anspruch ⟨2025, 8, 31⟩ beispielAsylwerber = offen ∧ anspruch ⟨2025, 9, 1⟩ beispielAsylwerber = ja := by decide
@@ -234,7 +240,7 @@ theorem ausreise_nie_anspruch (stichtag : Datum) (ht : Datum.lt stichtag stand2u
     anspruch stichtag f = nein := by
   simp [anspruch, ht, h]
 
-/-- **Satz (Vier Monate):** Eine Asylberechtigte im dritten vollendeten Monat ist in der Zielgruppe, im vierten nicht mehr. -/
+/-- **Satz (Vier Monate):** Mit drei vollendeten Monaten ist eine Asylberechtigte in der Zielgruppe, mit vier nicht mehr. -/
 theorem vier_monate_grenze : schutzgrundFeststehend (.asylberechtigt 3) = true ∧
     schutzgrundFeststehend (.asylberechtigt 4) = false := by
   decide
@@ -243,26 +249,29 @@ theorem vier_monate_grenze : schutzgrundFeststehend (.asylberechtigt 3) = true �
 example : anspruch heute { beispielAsylwerber with schutz := .asylberechtigt 3 } = ja := by decide
 example : anspruch heute { beispielAsylwerber with schutz := .asylberechtigt 4 } = nein := by decide
 
-/-- § 5a Abs 1 Z 5: Die Abwesenheit „mehr als drei Tage“ löst die Befugnis aus; drei Tage reichen nicht. Vor `stand5a` offen. -/
-def abwesenheitBefugnis (stichtag : Datum) (tage : Nat) : Wertung :=
-  if Datum.lt stichtag stand5a then offen else ofBool (decide (tage > 3))
+/-- § 5a Abs 1 Z 5: Die Befugnis hat zwei Fälle: mehr als drei Tage nicht im Quartier, oder sich dort nicht regelmäßig
+    aufhalten (Wertung). `ja` heißt nur, dass der Grund vorliegt; Parteiengehör, Verhältnismäßigkeit und Notversorgung
+    (Abs 1 und 5) sind nicht geprüft. Vor `stand5a` offen. -/
+def abwesenheitBefugnis (stichtag : Datum) (tage : Nat) (nichtRegelmaessig : Wertung) : Wertung :=
+  if Datum.lt stichtag stand5a then offen else oder (ofBool (decide (tage > 3))) nichtRegelmaessig
 
-/-- **Satz (mehr als drei Tage):** Beim dritten Tag der Abwesenheit gibt es keine Befugnis, beim vierten schon. -/
-theorem mehr_als_drei_tage : abwesenheitBefugnis heute 3 = nein ∧ abwesenheitBefugnis heute 4 = ja ∧
-    abwesenheitBefugnis ⟨2024, 12, 20⟩ 4 = offen := by
+/-- **Satz (mehr als drei Tage):** Bei regelmäßigem Aufenthalt genügen drei Tage nicht, vier schon; der zweite Fall gilt unabhängig von den Tagen. -/
+theorem mehr_als_drei_tage : abwesenheitBefugnis heute 3 nein = nein ∧ abwesenheitBefugnis heute 4 nein = ja ∧
+    abwesenheitBefugnis heute 2 ja = ja ∧ abwesenheitBefugnis ⟨2024, 12, 20⟩ 4 nein = offen := by
   decide
 
 /-- § 5a Abs 6: Für Fremde im Sinne des § 2 Abs 1 Z 1 (Asylwerber) sind Leistungen nach zweimaliger Verweigerung gemeinnütziger
-    Hilfstätigkeiten einzustellen. `ja` heißt: Diese Pflicht besteht; `nein`: Abs 6 verlangt die Einstellung nicht. -/
-def einstellungPflicht (stichtag : Datum) (asylwerber : Bool) (verweigerungen : Nat) : Wertung :=
-  if Datum.lt stichtag stand5a then offen else ofBool (asylwerber && decide (verweigerungen ≥ 2))
+    Hilfstätigkeiten einzustellen. Abs 5 gilt sinngemäß: `abs5Gewahrt` steht dafür, dass die Einstellung verhältnismäßig ist und
+    die medizinische Notversorgung wahrt. `ja` heißt: Diese Pflicht besteht. -/
+def einstellungPflicht (stichtag : Datum) (asylwerber : Bool) (verweigerungen : Nat) (abs5Gewahrt : Wertung) : Wertung :=
+  if Datum.lt stichtag stand5a then offen else und (ofBool (asylwerber && decide (verweigerungen ≥ 2))) abs5Gewahrt
 
 /-- **Satz (Zweimal):** Eine einmalige Verweigerung verpflichtet noch nicht, die zweite schon, und nur bei Asylwerbern. -/
-theorem zweimal_ist_einstellung : einstellungPflicht heute true 1 = nein ∧ einstellungPflicht heute true 2 = ja ∧
-    einstellungPflicht heute false 2 = nein := by
+theorem zweimal_ist_einstellung : einstellungPflicht heute true 1 ja = nein ∧ einstellungPflicht heute true 2 ja = ja ∧
+    einstellungPflicht heute false 2 ja = nein ∧ einstellungPflicht heute true 2 offen = offen := by
   decide
 
-example : einstellungPflicht ⟨2024, 12, 20⟩ true 2 = offen := by decide
+example : einstellungPflicht ⟨2024, 12, 20⟩ true 2 ja = offen := by decide
 
 /-- § 4 Abs 1 Z 3 (Lesart: die Ausnahme „bei individueller Unterbringung“ gilt für beide Gruppen): Taschengeld wird gewährt. -/
 def taschengeld (stichtag : Datum) (organisiert unbegleitet individuell : Bool) : Wertung :=
@@ -275,7 +284,8 @@ example : taschengeld heute true false false = ja ∧ taschengeld heute false tr
 
 /-- § 5 Abs 1 letzter Satz: Besteht kein Anspruch auf Taschengeld, dürfen höchstens 20 % der laufenden Leistungen (in Cent,
     abgerundet, Lesart) einbehalten werden. `none`: Die Grenze gilt nicht (Taschengeldanspruch) oder das Modell kennt den Tag
-    nicht. Das Bekleidungsgeld kann zusätzlich einbehalten werden. -/
+    nicht. Das Bekleidungsgeld kann zusätzlich einbehalten werden. Vorausgesetzt ist eine Rückerstattungsschuld nach § 5 Abs 1; mehr als
+    sie darf nicht einbehalten werden (hier nicht gerechnet). -/
 def einbehaltHoechstens (stichtag : Datum) (taschengeldAnspruch : Bool) (laufendCent : Nat) : Option Nat :=
   if Datum.lt stichtag stand5 || taschengeldAnspruch then none else some (laufendCent * 20 / 100)
 
@@ -305,16 +315,21 @@ example : bescheidPflicht heute false false true false = nein ∧ bescheidPflich
     bescheidPflicht heute false true true false = ja ∧ bescheidPflicht heute false false false false = offen ∧
     bescheidPflicht ⟨2015, 12, 4⟩ true false true true = offen := by decide
 
-/-- § 11a Abs 1: Die unentgeltliche Rechtsvertretung setzt drei Voraussetzungen zugleich voraus. Die Aussichtslosigkeit ist
-    eine Wertung; das Ergebnis ist `ja` nur, wenn alle drei feststehen. -/
-def rechtsvertretungVoraussetzungen (stichtag : Datum) (mittellos : Bool) (aussichtslos : Wertung) (vorgesehen : Bool) : Wertung :=
-  if Datum.lt stichtag stand5 then offen else und (ofBool mittellos) (und (nicht aussichtslos) (ofBool vorgesehen))
+/-- § 11a Abs 1: Die unentgeltliche Rechtsvertretung steht nur Fremden nach § 2 Abs 1 Z 1 (Asylwerber) bei einem Rechtsmittel
+    gegen einen Bescheid nach diesem Gesetz zu, und nur bei Mittellosigkeit, nicht offenkundig aussichtslosem Rechtsmittel und
+    vorgesehener Vertretung. -/
+def rechtsvertretungVoraussetzungen (stichtag : Datum) (schutz : Schutzgrund) (gegenBescheid mittellos : Bool)
+    (aussichtslos : Wertung) (vorgesehen : Bool) : Wertung :=
+  if Datum.lt stichtag stand5 then offen
+  else und (ofBool (decide (schutz = .asylverfahren) && gegenBescheid && mittellos))
+    (und (nicht aussichtslos) (ofBool vorgesehen))
 
 /-- Beispiel: Alle drei Voraussetzungen ergeben `ja`; ist die Aussichtslosigkeit offen, bleibt es offen; ohne Mittellosigkeit
     `nein`. -/
-example : rechtsvertretungVoraussetzungen heute true nein true = ja := by decide
-example : rechtsvertretungVoraussetzungen heute true offen true = offen := by decide
-example : rechtsvertretungVoraussetzungen heute false offen true = nein := by decide
-example : rechtsvertretungVoraussetzungen ⟨2024, 12, 20⟩ true nein true = offen := by decide
+example : rechtsvertretungVoraussetzungen heute .asylverfahren true true nein true = ja := by decide
+example : rechtsvertretungVoraussetzungen heute .asylverfahren true true offen true = offen := by decide
+example : rechtsvertretungVoraussetzungen heute .asylverfahren true false offen true = nein := by decide
+example : rechtsvertretungVoraussetzungen heute (.asylberechtigt 1) true true nein true = nein := by decide
+example : rechtsvertretungVoraussetzungen ⟨2024, 12, 20⟩ .asylverfahren true true nein true = offen := by decide
 
 end AustrianLawLean.BgldLBetrG.Gesetz

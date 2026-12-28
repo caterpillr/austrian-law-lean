@@ -1000,6 +1000,7 @@ import AustrianLawLean.BgldKBBG.Betrieb
 import AustrianLawLean.BgldKBBG.Gruppen
 import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
+import AustrianLawLean.BgldLBetrG.Gesetz
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -2302,6 +2303,7 @@ import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
+import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
@@ -3761,6 +3763,7 @@ import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
+import AustrianLawLean.KGrvG.Gesetz
 import AustrianLawLean.KGVG.Auslaender
 import AustrianLawLean.KGVG.Ausnahmen
 import AustrianLawLean.KGVG.Erwerber
@@ -4310,6 +4313,7 @@ import AustrianLawLean.NOeGO.Haushaltsfuehrung
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
+import AustrianLawLean.NOeGrvG.Gesetz
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Auslaender
 import AustrianLawLean.NoeGVG.Ausnahmen
@@ -4454,6 +4458,7 @@ import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
+import AustrianLawLean.OOeGrvG.Gesetz
 import AustrianLawLean.OoeGVG.Auslaender
 import AustrianLawLean.OoeGVG.Ausnahmen
 import AustrianLawLean.OoeGVG.Erwerber
@@ -4722,6 +4727,7 @@ import AustrianLawLean.SbgGO.Haushalt
 import AustrianLawLean.SbgGO.Sitzung
 import AustrianLawLean.SbgGO.Volksrechte
 import AustrianLawLean.SbgGO.Vorstand
+import AustrianLawLean.SbgGrvG.Gesetz
 import AustrianLawLean.SbgGVBG.Aufloesung
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
@@ -5198,6 +5204,7 @@ import AustrianLawLean.StmkGO.Kontrolle
 import AustrianLawLean.StmkGO.Mandate
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
+import AustrianLawLean.StmkGrvG.Gesetz
 import AustrianLawLean.StmkGVBG.Aufloesung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.StmkGVBG.Befreiung
@@ -5638,6 +5645,7 @@ import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGO.Verband
 import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGO.Vorstand
+import AustrianLawLean.TirGrvG.Gesetz
 import AustrianLawLean.TirGSDG.Bestattung
 import AustrianLawLean.TirGVBG.Anfall
 import AustrianLawLean.TirGVBG.Arbeitszeit

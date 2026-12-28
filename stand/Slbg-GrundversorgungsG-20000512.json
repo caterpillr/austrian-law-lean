@@ -1,0 +1,147 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000512",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40032184",
+      "hash": "sha256:3bc40045cc7898fe8c17cb78a05d5c45c0225c4eace31e2d468194c09f77bd4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40032185",
+      "hash": "sha256:68c29cf0c1970ad3f90a6b4850ea0fe15d74f2d97a2a976ef57eec478acf7b6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40032186",
+      "hash": "sha256:31bc925a3070a8eec8d95f5a1ff26dae95ebe2eba580c4ad349772b6f0e98680",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40032187",
+      "hash": "sha256:c5f1a074734b468a52da3c69365ec0d9c6c83e481df43033baa450a0bc66e7e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40018607",
+      "hash": "sha256:f9f00a0c45e581c42ffe5dda5526bcbd2860205e5b97c9f946b4f34581b6b562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40032188",
+      "hash": "sha256:8779b1be568412f2fb27f0577d0ba96f39f4308bb40768e87a553dd08e375828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LSB40032192",
+      "hash": "sha256:80ea67e42f961c78da89774836d99f058e6003ce0b0dfd953534750b60400b91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40032191",
+      "hash": "sha256:209be0a1ef691337337030fdfa79dde1c521a06d2df45e3367d81569df60336b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40018614",
+      "hash": "sha256:830ece22c74fc8a9c6663c1ec05844364d7a0b5670f3813a2404281b1269c0ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. GrundversorgungsG",
+      "gesetzesnummer": "20000512",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGrvG/Gesetz.lean"
+      ],
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LSB40029908",
+      "ohne_normtext": "2026-12-29"
+    }
+  ]
+}

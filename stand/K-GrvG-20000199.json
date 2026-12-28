@@ -1,0 +1,91 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000199",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40018227",
+      "hash": "sha256:60f1861363061583d67ae9855f74290bd5363a743ad95a1db39e893a20b0ce3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40021037",
+      "hash": "sha256:32131a61cd306e779700b329ddf87326dbadcce147406effd67d09128ef11cf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40021038",
+      "hash": "sha256:e5be2d64074af09684f7e660edf11d6ecdb47a113c17cb25d4140a15f9c48ab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020541",
+      "hash": "sha256:a04bf1799bb0acb2becf7a1c2e5168147fd66a7eb305a73e949fbd8e838870f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40015642",
+      "hash": "sha256:acf439505ae5987c8388785d4d3104fac55d9d9874c1b99248c557c80d2dec38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-GrvG",
+      "gesetzesnummer": "20000199",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KGrvG/Gesetz.lean"
+      ],
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT30000199",
+      "ohne_normtext": "2026-12-29"
+    }
+  ]
+}

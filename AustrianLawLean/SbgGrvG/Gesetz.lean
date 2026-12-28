@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Salzburger Grundversorgungsgesetz: Zielgruppe, Ausschlüsse, Einschränkung, Rückerstattung, Rechtsberatung
 
 Fassung: RIS, Gesetzesnummer 20000512, Dokumentnummer des Gesetzes LSB40029908, geltende Fassung am 28. Dezember 2026
-(zuletzt geändert durch LGBl. Nr. 138/2026; Fassung vom 1. September 2025 laut RIS-Kopf). CC BY 4.0.
+(zuletzt geändert durch LGBl. Nr. 138/2026; der RIS-Kopf des Gesetzes (§ 0) nennt die Novelle 138/2026 noch nicht). CC BY 4.0.
 
 Zitate (wörtlich, Auszüge):
 * **§ 4 Z 1 (LSB40032184):** „Fremde: Menschen, die nicht Staatsangehörige eines Mitgliedstaates der Europäischen Union, einer
@@ -57,7 +57,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG Slbg‘: beim VwGH und VfGH keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage
+Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG Slbg‘: bei VwGH, VfGH und LVwG keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage
 nichts verzeichnet.
 
 ## Geltungsbeginn
@@ -81,14 +81,14 @@ NAG Leistungen rückwirkend ab 12. Juni 2026 erhalten (nicht modelliert).
 ## Nicht modelliert
 
 * Die Einstellung und Einschränkung nach § 9 Abs 1 und 2 (Befugnis, Gründe Z 1 bis 9) und die erneute Prüfung (Abs 4).
-* § 10 (Ruhen, Erlöschen), Rückerstattungsfälle und Teilzahlungen (§ 11 Abs 1, 2, 4).
+* Das Erlöschen nach § 10 (modelliert ist nur das Ruhen bei Anhaltung), Rückerstattungsfälle und Teilzahlungen (§ 11 Abs 1, 2, 4).
 * Die Leistungen (§ 6), eigene Mittel und Kräfte (§§ 7, 8), §§ 12 bis 14, § 15 Z 2 und § 15a Abs 1.
 * §§ 16 bis 22 (Auskunft, Datenschutz, Kosten, Abgaben, Strafen, Verweise).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Z 1, § 5 Abs 1 bis 3 Z 4 bis 6, § 6 Abs 4, § 9 Abs 1 und 3, § 10, § 11 Abs 3, § 15 Z 1, § 15a Abs 2 Salzburger GVG | `verpflichtung_schliesst_aus`, `heimreise_selbst_verschuldet`, `fluechtling_nur_ohne_sozialunterstuetzung`, `bescheid_zwei_wochen`
+-- Modultabelle: § 4 Z 1, § 5 Abs 1 bis 3 Z 4 bis 6, § 9 Abs 3, § 10, § 11 Abs 3, § 15 Z 1, § 15a Abs 2 Salzburger GVG | `verpflichtung_schliesst_aus`, `heimreise_selbst_verschuldet`, `fluechtling_nur_ohne_sozialunterstuetzung`, `bescheid_zwei_wochen`
 
 namespace AustrianLawLean.SbgGrvG.Gesetz
 
@@ -103,7 +103,8 @@ inductive Schutz where
   | subsidiaer
   /-- Z 3: besonderer Schutz, Vertriebenen-Aufenthaltsrecht, Titel nach § 41a NAG oder § 54a AsylG. -/
   | besondererSchutz
-  /-- Z 4: ohne Aufenthaltsrecht, nicht abschiebbar; `selbstVerhindert`: das Heimreisezertifikat scheitert allein an der Person. -/
+  /-- Z 4: ohne Aufenthaltsrecht, nicht abschiebbar; `selbstVerhindert`: Es steht fest, dass die Person das Scheitern des
+      Heimreisezertifikats allein selbst zu vertreten hat. -/
   | nichtAbschiebbar (selbstVerhindert : Bool)
   /-- Z 5: Flüchtlingseigenschaft, `monate` vollendete Monate nach Zuerkennung; `sozialunterstuetzung`: SUG-Bezug. -/
   | fluechtling (monate : Nat) (sozialunterstuetzung : Bool)
@@ -146,6 +147,10 @@ structure Fall where
   hilfsbeduerftig : Wertung
   /-- § 5 Abs 3: Schutzgruppe. -/
   schutz : Schutz
+  /-- § 5 Abs 3 Z 5 („soweit“): Die Sozialunterstützung deckt nur einen Teil des Bedarfs. -/
+  nurTeilbezug : Bool
+  /-- § 10: Anhaltung; die Grundversorgung ruht. -/
+  angehalten : Bool
 
 /-- § 5 Abs 1 bis 2: Ausschlüsse und Verpflichtung eines anderen aus den Tatsachen. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
@@ -163,8 +168,12 @@ def heute : Datum := ⟨2026, 12, 28⟩
     fehlende Schutzgruppe oder fehlende Fremdeneigenschaft ergeben `nein`; sonst entscheidet die Hilfsbedürftigkeit. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand138 then offen
-  else if !f.fremd || !f.salzburgWohnsitz || ausschlussFeststeht f || f.verpflichtetAnderer || !schutzFeststehend f.schutz then nein
-  else f.hilfsbeduerftig
+  else if !f.fremd || !f.salzburgWohnsitz || ausschlussFeststeht f || f.verpflichtetAnderer || f.angehalten then nein
+  else match f.schutz with
+    -- „soweit“: Bei Teilbezug lässt der Text offen, ob der Schutz ganz oder nur zum Teil entfällt.
+    | .fluechtling monate true =>
+      if f.nurTeilbezug && decide (monate < 4) then und offen f.hilfsbeduerftig else nein
+    | s => if schutzFeststehend s then f.hilfsbeduerftig else nein
 
 /-- **Satz (Verpflichtung eines anderen):** Ist ein anderer zur Leistung verpflichtet, liegt Hilfsbedürftigkeit „jedenfalls
     nicht“ vor; der Anspruch ist `nein`. -/
@@ -187,7 +196,7 @@ theorem fluechtling_nur_ohne_sozialunterstuetzung (m : Nat) (h : m < 4) :
 def beispielAntragsteller : Fall :=
   { fremd := true, salzburgWohnsitz := true, betreuungBund := false, zugewiesenAnders := false,
     eigenmaechtigVerlassen := false, kenntnisKeinRecht := false, verpflichtetAnderer := false,
-    hilfsbeduerftig := ja, schutz := .antragsteller }
+    hilfsbeduerftig := ja, schutz := .antragsteller, nurTeilbezug := false, angehalten := false }
 
 example : anspruch heute beispielAntragsteller = ja := by decide
 example : anspruch ⟨2026, 12, 22⟩ beispielAntragsteller = offen ∧ anspruch ⟨2026, 12, 23⟩ beispielAntragsteller = ja := by decide
@@ -198,6 +207,9 @@ example : anspruch heute { beispielAntragsteller with schutz := .fluechtling 3 f
 example : anspruch heute { beispielAntragsteller with schutz := .fluechtling 4 false } = nein := by decide
 example : anspruch heute { beispielAntragsteller with schutz := .unterFuenfJahren false } = ja ∧
     anspruch heute { beispielAntragsteller with schutz := .unterFuenfJahren true } = nein := by decide
+example : anspruch heute { beispielAntragsteller with angehalten := true } = nein ∧
+    anspruch heute { beispielAntragsteller with schutz := .fluechtling 1 true } = nein ∧
+    anspruch heute { beispielAntragsteller with schutz := .fluechtling 1 true, nurTeilbezug := true } = offen := by decide
 
 /-- § 15a Abs 2: Unentgeltliche Rechtsberatung kommt nicht in Betracht bei ausreichenden Mitteln oder bei schriftlich
     dokumentierter fehlender konkreter Aussicht. `ja` heißt: ausgeschlossen. -/

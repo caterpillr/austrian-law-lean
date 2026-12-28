@@ -60,7 +60,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG NÖ 2007‘: VfGH keine Treffer, VwGH und LVwG mit Rechtssätzen.
+Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG NÖ 2007‘: VfGH keine Treffer, VwGH und LVwG mit Rechtssätzen (von 87 LVwG-Treffern wurden zehn gelesen).
 
 * **LVwG Niederösterreich LVwG-AV-1671/001-2026, 16. November 2026, ECLI:AT:LVWGNI:2026:LVwG.AV.1671.001.2026.** »§ 12 Z 1 NÖ
   Grundversorgungsgesetz stellt rein auf das objektive Faktum der Überzahlung im Leistungszeitraum ab und es ist daher für die
@@ -86,7 +86,7 @@ nicht verglichen. Die Übergangsregeln des § 27 Abs 3 bis 5 (laufende Fristen d
   das Modell sagt `offen`, nicht `nein`.
 * **Verweigerungsgründe:** § 8 ist eine Befugnis („können“), § 3 Abs 1 Z 3 verlangt aber, dass „keine Gründe … vorliegen“. Das Modell
   liest das so, dass ein Grund den Anspruch ausschließt (Lesart).
-* **Pflicht nach § 8 Abs 3 (`abs3_pflicht`):** Fehlen Wohnsitz oder Voraussetzungen, muss verweigert, eingestellt oder eingeschränkt
+* **Pflicht nach § 8 Abs 3 (`abs3_pflicht`):** Fehlt der Wohnsitz oder eine Voraussetzung (bewiesen für den Wohnsitz), muss verweigert, eingestellt oder eingeschränkt
   werden.
 * **Kürzung (`kuerzung_mindestens_drei_monate`, `gehindert_keine_kuerzung`):** Sie trifft nur subsidiär Schutzberechtigte und
   Asylberechtigte; die Zählung der weiteren Verletzungen ist eine Lesart.
@@ -99,13 +99,13 @@ nicht verglichen. Die Übergangsregeln des § 27 Abs 3 bis 5 (laufende Fristen d
 ## Nicht modelliert
 
 * Umfang und Höhe (§§ 5 bis 7), die Sechsmonatsfrist des § 7a Abs 3 und die Pflichten nach § 7a Abs 1 und 2.
-* §§ 9 bis 11 (Grundsätze, Ruhen, Kostenbeiträge), § 13 (Dritte), § 14 Abs 2 bis 4, § 15 (Ersatzansprüche Dritter).
+* § 9 nur als Eingabe bei der Kürzung, § 11 (Kostenbeiträge), § 13 (Dritte), § 14 Abs 2 bis 4, § 15 (Ersatzansprüche Dritter).
 * §§ 18 bis 26 (Beratung, Gebühren, Auskunft, Datenschutz, Strafen, Jahresbericht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 1 Z 1, § 3 Abs 1 und 2, § 4 Abs 1 und 2, § 7a Abs 4 und 5, § 8 Abs 1 und 3, § 14 Abs 1, § 17 Abs 2 NÖ GVG | `eu_nicht_fremd`, `verpflichtung_ausser_mindestsicherung`, `kuerzung_mindestens_drei_monate`, `gehindert_keine_kuerzung`, `verjaehrung_grenze`, `abs3_pflicht`
+-- Modultabelle: § 2 Abs 1 Z 1, § 3 Abs 1 und 2, § 4 Abs 1 und 2, § 7a Abs 4 und 5, § 8 Abs 1 und 3, § 10, § 16 Abs 1, § 14 Abs 1, § 17 Abs 2 NÖ GVG | `eu_nicht_fremd`, `verpflichtung_ausser_mindestsicherung`, `kuerzung_mindestens_drei_monate`, `gehindert_keine_kuerzung`, `verjaehrung_grenze`, `abs3_pflicht`
 
 namespace AustrianLawLean.NOeGrvG.Gesetz
 
@@ -114,7 +114,7 @@ open Grundlagen Grundlagen.Fristende
 
 /-- Schutzgruppe nach § 4 Abs 2 Z 1 bis 6 (Tatsachen). -/
 inductive Schutz where
-  /-- Z 1: Asylverfahren bis zum rechtskräftigen Abschluss. -/
+  /-- Z 1: Asylverfahren bis zum rechtskräftigen Abschluss, zur Einstellung oder zur Gegenstandslosigkeit. -/
   | asylverfahren
   /-- Z 2: Aufenthaltsrecht nach § 57 Abs 1 Z 1 oder 2 AsylG 2005 oder Verordnung nach § 62. -/
   | aufenthaltsrecht
@@ -164,8 +164,14 @@ structure Fall where
   verpflichtetAnderer : Bool
   /-- § 4 Abs 1 Satz 2, Ausnahme: die Leistung ist eine nach dem NÖ Mindestsicherungsgesetz. -/
   nurMindestsicherung : Bool
-  /-- § 3 Abs 1 Z 3 und § 8 Abs 1: es liegt ein Grund für die Verweigerung vor (Wertung; siehe Befunde zur Lesart). -/
+  /-- § 3 Abs 1 Z 3 und § 8 Abs 1: es liegt ein Grund für die Verweigerung vor. Lesart: Gemeint ist ein Grund, der nach
+      Ermessen und § 9 (Verhältnismäßigkeit) zur Verweigerung führt; die Gegenlesart, dass schon jeder Grund des § 8 den
+      Anspruch hindert, wird nicht verwendet. -/
   verweigerungsgrund : Wertung
+  /-- § 16 Abs 1: Die Leistungen werden nur auf Antrag gewährt. -/
+  antrag : Bool
+  /-- § 10: Die Leistungen ruhen während einer Haft. -/
+  inHaft : Bool
 
 /-- § 2 Abs 1 Z 1 und § 3 Abs 2 Z 1 bis 3: Ausschluss aus den Tatsachen. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
@@ -199,8 +205,8 @@ def heute : Datum := ⟨2026, 12, 28⟩
     Wertungen. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2und8 then offen
-  else if ausschlussFeststeht f || verpflichtungFeststeht f || !f.wohnsitzOderBegruendung then nein
-  else if f.schutz = .ermessensgruppe then offen
+  else if ausschlussFeststeht f || verpflichtungFeststeht f || !f.wohnsitzOderBegruendung || !f.antrag || f.inHaft then nein
+  else if f.schutz = .ermessensgruppe then und offen (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
   else if !schutzFeststehend f.schutz then nein
   else und (nicht (nichtAbschiebbarAusschluss f)) (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
 
@@ -220,11 +226,14 @@ theorem verpflichtung_ausser_mindestsicherung (stichtag : Datum) (ht : Datum.lt 
 def beispielAsylwerber : Fall :=
   { fremd := true, wohnsitzOderBegruendung := true, schutz := .asylverfahren, betreuungAnders := false,
     zugewiesenAnders := false, ohneZuweisung := false, keineFeststellung := false, schuldhaftNichtabschiebbar := nein,
-    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein }
+    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein, antrag := true, inHaft := false }
 
 example : anspruch heute beispielAsylwerber = ja := by decide
 example : anspruch ⟨2024, 8, 2⟩ beispielAsylwerber = offen ∧ anspruch ⟨2024, 8, 3⟩ beispielAsylwerber = ja := by decide
 example : anspruch heute { beispielAsylwerber with fremd := false } = nein := by decide
+example : anspruch heute { beispielAsylwerber with antrag := false } = nein ∧
+    anspruch heute { beispielAsylwerber with inHaft := true } = nein ∧
+    anspruch heute { beispielAsylwerber with schutz := .ermessensgruppe, hilfsbeduerftig := nein } = nein := by decide
 example : anspruch heute { beispielAsylwerber with verpflichtetAnderer := true, nurMindestsicherung := true } = ja := by decide
 example : anspruch heute { beispielAsylwerber with verpflichtetAnderer := true } = nein := by decide
 example : anspruch heute { beispielAsylwerber with verweigerungsgrund := offen } = offen := by decide
@@ -247,6 +256,8 @@ structure Verhalten where
   keinNachweisVierWochen : Bool
   /-- Z 2: neuerlicher Asylantrag innerhalb von sechs Monaten nach rechtskräftigem Abschluss. -/
   zweitantragSechsMonate : Bool
+  /-- Z 2 zweiter Fall: ein Asylantrag wurde wegen entschiedener Sache zurückgewiesen. -/
+  entschiedeneSache : Bool
   /-- Z 3: neuerlicher Antrag nach sechs Monaten, mit Tatsachen für Missbrauch (Wertung). -/
   zweitantragMissbrauch : Wertung
   /-- Z 4: Sachverhalt, der einen Asylausschlussgrund nach § 6 AsylG 2005 darstellt. -/
@@ -264,7 +275,8 @@ structure Verhalten where
   landVerlassen : Wertung
   /-- Z 9 zweiter Fall: Wohnsitz außerhalb Niederösterreichs begründet. -/
   wohnsitzAusserhalb : Bool
-  /-- Z 10: Krankheit der Gesundheit anderer, Untersuchung verweigert. -/
+  /-- Z 10: meldepflichtige Krankheit mit Gefahr für die öffentliche Gesundheit: Untersuchung verweigert oder der
+      Heilungsverlauf durch das Verhalten gefährdet. -/
   krankheitUntersuchung : Bool
   /-- Z 11: Waffen oder Munition entgegen dem WaffG 1996. -/
   waffen : Bool
@@ -276,7 +288,7 @@ structure Verhalten where
 /-- § 8 Abs 1 Z 1 bis 11 und Abs 2: die Gründe als eine Wertung (Befugnis, „können“); vor `stand2und8` offen. -/
 def befugnisAusloeser (stichtag : Datum) (v : Verhalten) : Wertung :=
   let z1 := ofBool v.keinNachweisVierWochen
-  let z2 := ofBool v.zweitantragSechsMonate
+  let z2 := ofBool (v.zweitantragSechsMonate || v.entschiedeneSache)
   let z3 := v.zweitantragMissbrauch
   let z4 := ofBool v.ausschlussAsyl
   let z5 := v.gefaehrdung
@@ -291,13 +303,14 @@ def befugnisAusloeser (stichtag : Datum) (v : Verhalten) : Wertung :=
 
 /-- Ein Fall ohne Gründe. -/
 def ohneGrund : Verhalten :=
-  { keinNachweisVierWochen := false, zweitantragSechsMonate := false, zweitantragMissbrauch := nein, ausschlussAsyl := false,
+  { keinNachweisVierWochen := false, zweitantragSechsMonate := false, entschiedeneSache := false, zweitantragMissbrauch := nein, ausschlussAsyl := false,
     gefaehrdung := nein, pflichtverletzungNachHinweis := false, auflageNichtBefolgt := false, zweckwidrig := false,
     landVerlassen := nein, wohnsitzAusserhalb := false, krankheitUntersuchung := false, waffen := false,
     anderStaatZustaendig := false, verfahrenEingestellt := false }
 
 example : befugnisAusloeser heute ohneGrund = nein ∧ befugnisAusloeser heute { ohneGrund with keinNachweisVierWochen := true } = ja ∧
     befugnisAusloeser heute { ohneGrund with wohnsitzAusserhalb := true } = ja ∧
+    befugnisAusloeser heute { ohneGrund with entschiedeneSache := true } = ja ∧
     befugnisAusloeser heute { ohneGrund with verfahrenEingestellt := true } = ja ∧
     befugnisAusloeser heute { ohneGrund with landVerlassen := offen } = offen ∧
     befugnisAusloeser ⟨2024, 8, 2⟩ ohneGrund = offen := by decide
@@ -340,38 +353,43 @@ example : kuerzungDauerMonate heute 0 = some 3 ∧ kuerzungDauerMonate heute 1 =
 
 /-- § 7a Abs 1, 3, 4 und 5: Die Kürzung um 25 % trifft nur subsidiär Schutzberechtigte und Asylberechtigte (§ 4 Abs 2 Z 5 und
     6) mit einer schuldhaft versäumten Verpflichtung. Nachweislich aus den Gründen des Abs 5 gehinderte Personen verletzen
-    jedenfalls nicht schuldhaft. -/
-def kuerzungFaellig (stichtag : Datum) (schutz : Schutz) (versaeumt gehindert : Bool) (schuldhaft : Wertung) : Wertung :=
+    jedenfalls nicht schuldhaft. § 9 gilt sinngemäß (§ 7a Abs 4 letzter Satz): `paragraph9` steht dafür, dass die Kürzung
+    verhältnismäßig ist und die dort geschützten Personen und die Notversorgung wahrt. Ob jemand noch zur Zielgruppe gehört
+    (§ 4 Abs 2 Z 6), prüft diese Funktion nicht. -/
+def kuerzungFaellig (stichtag : Datum) (schutz : Schutz) (versaeumt gehindert : Bool) (schuldhaft paragraph9 : Wertung) : Wertung :=
   if Datum.lt stichtag stand7a then offen
   else
     match schutz with
-    | .subsidiaer | .asylberechtigt _ => und (ofBool versaeumt) (und (nicht (ofBool gehindert)) schuldhaft)
+    | .subsidiaer | .asylberechtigt _ => und (ofBool versaeumt) (und (nicht (ofBool gehindert)) (und schuldhaft paragraph9))
     | _ => nein
 
 /-- **Satz (Nachweislich gehindert):** Wer nachweislich gehindert war, dem wird nie nach § 7a Abs 4 gekürzt. -/
-theorem gehindert_keine_kuerzung (stichtag : Datum) (ht : Datum.lt stichtag stand7a = false) (s : Schutz) (v : Bool) (w : Wertung) :
-    kuerzungFaellig stichtag s v true w = nein := by
+theorem gehindert_keine_kuerzung (stichtag : Datum) (ht : Datum.lt stichtag stand7a = false) (s : Schutz) (v : Bool) (w p : Wertung) :
+    kuerzungFaellig stichtag s v true w p = nein := by
   unfold kuerzungFaellig
   rw [ht]
-  cases s <;> cases v <;> cases w <;> rfl
+  cases s <;> cases v <;> cases w <;> cases p <;> rfl
 
-example : kuerzungFaellig heute .subsidiaer true false ja = ja ∧ kuerzungFaellig heute .asylverfahren true false ja = nein ∧
-    kuerzungFaellig heute .subsidiaer true false offen = offen ∧
-    kuerzungFaellig ⟨2020, 8, 17⟩ .subsidiaer true false ja = offen := by decide
+example : kuerzungFaellig heute .subsidiaer true false ja ja = ja ∧ kuerzungFaellig heute .asylverfahren true false ja ja = nein ∧
+    kuerzungFaellig heute .subsidiaer true false offen ja = offen ∧ kuerzungFaellig heute .subsidiaer true false ja nein = nein ∧
+    kuerzungFaellig ⟨2020, 8, 17⟩ .subsidiaer true false ja ja = offen := by decide
 
 /-- § 14 Abs 1: Ist der Anspruch auf Kostenbeiträge und Kostenersätze verjährt? Die Ansprüche verjähren, wenn seit Ablauf des
     Kalenderjahres der Leistung mehr als drei Jahre verstrichen sind. Bis zum 31. Dezember des dritten Folgejahres `nein`, nach
-    dem nächsten Werktag `ja`, dazwischen `offen` (Verschiebung eines Endes am Wochenende: nicht angeordnet). Bei Unterbrechung
-    (§ 1497 ABGB, nicht modelliert) und für Leistungen vor 2015 `offen`. -/
+    dem nächsten Werktag `ja`, dazwischen `offen` (Verschiebung eines Endes am Wochenende: nicht angeordnet). Eine Unterbrechung
+    (§ 1497 ABGB, nicht modelliert) verkürzt die Frist nie: Vor deren Ablauf bleibt es `nein`, danach ist es `offen`. Für
+    Leistungen vor 2015 `offen`. -/
 def verjaehrt (leistung heute : Datum) (unterbrochen : Bool) : Wertung :=
-  if Datum.lt leistung stand2015 || unterbrochen then offen
-  else nicht (rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 3, 12, 31⟩ heute)
+  if Datum.lt leistung stand2015 then offen
+  else
+    let ohne := nicht (rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 3, 12, 31⟩ heute)
+    if unterbrochen then und offen ohne else ohne
 
 /-- **Satz (Verjährung nach drei Jahren):** Leistung 2025: am 31. Dezember 2028 noch nicht verjährt, im Februar 2029 verjährt
     (31. Dezember 2028 ist ein Sonntag, dazwischen offen). -/
 theorem verjaehrung_grenze : verjaehrt ⟨2025, 6, 1⟩ ⟨2028, 12, 31⟩ false = nein ∧
     verjaehrt ⟨2025, 6, 1⟩ ⟨2029, 1, 1⟩ false = offen ∧ verjaehrt ⟨2025, 6, 1⟩ ⟨2029, 2, 1⟩ false = ja ∧
-    verjaehrt ⟨2025, 6, 1⟩ ⟨2029, 2, 1⟩ true = offen ∧ verjaehrt ⟨2014, 6, 1⟩ ⟨2029, 2, 1⟩ false = offen := by
+    verjaehrt ⟨2025, 6, 1⟩ ⟨2029, 2, 1⟩ true = offen ∧ verjaehrt ⟨2025, 6, 1⟩ ⟨2026, 1, 1⟩ true = nein ∧ verjaehrt ⟨2014, 6, 1⟩ ⟨2029, 2, 1⟩ false = offen := by
   decide
 
 /-- § 22: Die Anzeige hat binnen zwei Wochen ab Eintritt des Umstands zu geschehen. `ja` bis zum vierzehnten Tag, `nein` nach dem
@@ -401,12 +419,15 @@ inductive Gegenstand where
   | sonderbedarf
   deriving DecidableEq, Repr
 
-/-- Ist ein Bescheid nach § 17 Abs 2 vorgeschrieben? Nur für die Gegenstände der Liste; vor `stand2und8` offen. -/
-def bescheidVorgeschrieben (stichtag : Datum) (g : Gegenstand) : Wertung :=
-  if Datum.lt stichtag stand2und8 then offen else ofBool (decide (g ≠ .sonderbedarf))
+/-- Ist ein Bescheid nach § 17 Abs 2 vorgeschrieben? Z 1 (Unterbringung, Verpflegung, Bekleidung) gilt nur für Personen nach
+    § 4 Abs 2 Z 1 (Asylwerber), Z 2 für alle; vor `stand2und8` offen. -/
+def bescheidVorgeschrieben (stichtag : Datum) (schutz : Schutz) (g : Gegenstand) : Wertung :=
+  if Datum.lt stichtag stand2und8 then offen
+  else ofBool (decide (g ≠ .sonderbedarf ∧ (g = .leistung → schutz = .asylverfahren)))
 
-example : bescheidVorgeschrieben heute .sonderbedarf = nein ∧ bescheidVorgeschrieben heute .kuerzung = ja ∧
-    bescheidVorgeschrieben ⟨2024, 8, 2⟩ .kuerzung = offen := by decide
+example : bescheidVorgeschrieben heute .asylverfahren .sonderbedarf = nein ∧ bescheidVorgeschrieben heute .subsidiaer .kuerzung = ja ∧
+    bescheidVorgeschrieben heute .asylverfahren .leistung = ja ∧ bescheidVorgeschrieben heute .subsidiaer .leistung = nein ∧
+    bescheidVorgeschrieben ⟨2024, 8, 2⟩ .asylverfahren .kuerzung = offen := by decide
 
 /-- § 12: Ersatzpflicht bei nachträglich bekanntem Einkommen oder Vermögen (Z 1), falschen Angaben, Verschweigen oder
     Pflichtverletzung (Z 2) oder später erlangtem Einkommen (Z 3). Jeder Fall genügt. Die Nachsicht wegen sozialer Härte (§ 14
