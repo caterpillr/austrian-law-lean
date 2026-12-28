@@ -148,13 +148,13 @@ def vorrangEinraeumbar (stichtag : Datum) (nachErstfinanzierungsplanErforderlich
   else some (Wertung.und nachErstfinanzierungsplanErforderlich sicherstellungGegeben)
 
 /-- § 22 Abs 2: Ist das Pfandrecht für den Kreditteil der Wohnung rechtzeitig auf dem Anteil einverleibt? Spätestens zugleich mit dem
-    Wohnungseigentum.
+    Wohnungseigentum. Vorausgesetzt sind ein Förderungskredit für eine Eigentumswohnung und beide Einverleibungen.
     @key 20000205/p22/abs2 -/
 def anteilspfandRechtzeitig (stichtag wohnungseigentum pfandrecht : Datum) : Option Bool :=
   if Datum.lt stichtag fassung22 then none else some (!Datum.lt wohnungseigentum pfandrecht)
 
 /-- § 22 Abs 4: Darf die grundbücherliche Sicherstellung entfallen? `grenzeCent` ist die festgelegte Höhe (`none`: nichts festgelegt, dazu
-    sagt Abs 4 nichts). Über der Höhe sagt Abs 4 ebenfalls nichts (`none`). Bis zur Höhe entfällt sie, außer besondere Umstände sprechen
+    sagt Abs 4 nichts). Über der Höhe sagt Abs 4 ebenfalls nichts (`none`). Bis zur Höhe kann sie entfallen, außer besondere Umstände sprechen
     dagegen.
     @key 20000205/p22/abs4 -/
 def grundbuchEntbehrlich (stichtag : Datum) (grenzeCent : Option Nat) (kreditCent : Nat) (besondereUmstaende : Wertung) : Option Wertung :=
@@ -206,6 +206,8 @@ theorem anteil_und_entfall :
     grundbuchEntbehrlich heute2026 (some 1000000) 1000000 .nein = some .ja ∧
     grundbuchEntbehrlich heute2026 (some 1000000) 1000000 .ja = some .nein ∧
     grundbuchEntbehrlich heute2026 (some 1000000) 1000001 .nein = none ∧
-    grundbuchEntbehrlich heute2026 none 1 .nein = none := by decide
+    grundbuchEntbehrlich heute2026 none 1 .nein = none ∧
+    anteilspfandRechtzeitig ⟨2012, 12, 20⟩ ⟨2012, 5, 4⟩ ⟨2012, 5, 4⟩ = none ∧
+    grundbuchEntbehrlich ⟨2012, 12, 20⟩ (some 1) 1 .nein = none := by decide
 
 end AustrianLawLean.TirWFG.Buergschaft
