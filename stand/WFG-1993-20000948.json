@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean",
         "AustrianLawLean/StmkWFG/Kuendigung.lean"
       ],
       "historisch": [
@@ -92,7 +93,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkWFG/Kuendigung.lean"
+        "AustrianLawLean/StmkWFG/Kuendigung.lean",
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
       ],
       "historisch": [
         "LST40014149"
@@ -129,6 +131,377 @@
         "AustrianLawLean/StmkWFG/Kuendigung.lean",
         "AustrianLawLean/StmkWFG/Eigentum.lean"
       ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LST40032912",
+      "hash": "sha256:773db4ec7759846dbbd119bc498acdbd1b75cb6785b3f1eee46fdbd550b1cfdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean",
+        "AustrianLawLean/StmkWFG/Nutzung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40031548",
+      "hash": "sha256:9752645242a5f8687e91cca4b9d82af2bd6a6bd491266fa9c51a5ca53c6c5ae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Nutzung.lean"
+      ],
+      "historisch": [
+        "LST40022856"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40014110",
+      "hash": "sha256:bffd1f6d7328d9333c34807fcd7aae826028a6f5435d65717f633c54611f8d0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40014112",
+      "hash": "sha256:bae245cba5901bcddb9bf9ce0e9bef29c3c12a6d9a503fc5dcf3636ada6a90ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40014116",
+      "hash": "sha256:f60e00d5fdaa672cdeaf97170ff7f8ebf1c360a1d81832a010c3fc3d99059775",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40014117",
+      "hash": "sha256:733106e87486abfdc149f49b6834e3b7e8f4d77135520991acaae9107cf0b828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40014129",
+      "hash": "sha256:8d2654965222172c6beb76dab2d5292abdb8a11c72a1f0a15ca77a8f67163dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40014130",
+      "hash": "sha256:60c36c086d6ebe47bca92116b6441a696aa28bff4e3ce6ec4f5d4769bfae32dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40014131",
+      "hash": "sha256:25100c8f6a2932ca30cdf98786af41d2f197254afb12b18d1902e6c4587b504f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40014132",
+      "hash": "sha256:b451ca56ba66aaf8583366c05d8b8315e18576c587fc1ea43d37a4287f75703b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40014140",
+      "hash": "sha256:283cc020f6ccdba8d2c435b5ce2daab0bc9c0ab51fb9d4ccf2c82fb86c163ffc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40014141",
+      "hash": "sha256:384fdc33c8a9c6452465e2171ec96db797e03be2af8678266e1ed7d631de5a22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "LST40032913",
+      "hash": "sha256:5f10f09b7294abb433ceaf913eae10bfc9c7d8f64f84de5ed2a08f899c349d86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40014144",
+      "hash": "sha256:82a2e0315631cc7ecea7e01d149fcf3322264fafd74b19d73f69cfeb40e1f104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40014145",
+      "hash": "sha256:89855a99242eecbd3f0c14c4595e9e128a8c9d095e769d53214f925d608da4cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LST40014146",
+      "hash": "sha256:7fa073642af757966190c091646c6d9f176580ac779033b68aef1e41d57ebea5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40014124",
+      "hash": "sha256:dbc1951d482a9e7a6067a62cf9b122fb8445c44844f8121325e22ab4ddaf7720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40014125",
+      "hash": "sha256:b733a8653f6584b8e439fd42ddd08f77a66e14f8d7394257840fb7107751c3d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40029934",
+      "hash": "sha256:528b62bffbdfd124642ccbbb473923b5777815d51643beb3ec816f59667fbcbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40014127",
+      "hash": "sha256:32bc7f0a897f26877137af4c946b74c86224e2441204ae7e72c2704a82450fd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LST40014151",
+      "hash": "sha256:86b23db7fe62f7646873a542a2892a4504b36139cfbfbb4a2edef112eede07d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LST40014152",
+      "hash": "sha256:dc08d17d5702b4e157687a387dc5b9d10360488d49865f7b5afdbf82b0a8bbc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40031729",
+      "hash": "sha256:9a741e49023eec44b530d9820bb8bf3aeb1cc61a4b39ab26512c9081d8e91ce5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Mietzins.lean"
+      ],
+      "historisch": [
+        "LST40027985"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LST40029935",
+      "hash": "sha256:393ce270a27d0a0f168051a3857ff3563fa2f89da9c208ba3c544ba09ff75f3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000948",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40032908",
+      "hash": "sha256:c63498c357ae2ee9ccccda4effbba616684dc3fa474f5b371b115e855fcc94e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000948",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40032910",
+      "hash": "sha256:5c46a01ca0e9b4940402e759686c80fde69eb06f7e9441a18936e23d3209badf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Beguenstigte.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -138,6 +511,18 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/StmkWFG/Eigentum.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2018160015_20210602J04"
+      ],
+      "norm": "WFG 1993 §47",
+      "gericht": "Vwgh",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000948",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Sanierung.lean"
       ]
     }
   ]

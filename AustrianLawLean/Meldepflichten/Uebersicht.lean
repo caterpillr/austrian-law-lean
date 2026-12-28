@@ -5,6 +5,9 @@ import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
+import AustrianLawLean.KFG.Tuning
+import AustrianLawLean.StVO.Unfall
+import AustrianLawLean.KFG.Typenschein
 import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -14,6 +17,7 @@ import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
+import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
@@ -24,6 +28,8 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -266,6 +272,18 @@ theorem heirat_pension : ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2 :
 theorem arbeit_krankmeldung :
     EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7 := by decide
 
+/-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
+theorem arbeit_unfall :
+    ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true := by decide
+
+/-- Arbeitsunfall der Unfallversicherung melden: bei Tod oder mehr als drei Tagen Arbeitsunfähigkeit, binnen fünf Tagen (ASVG § 363 Abs 1). -/
+theorem arbeit_unfallversicherung :
+    ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
+
+/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). -/
+theorem arbeit_sicherheitsvertrauensperson :
+    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false := by decide
+
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide
 
@@ -331,6 +349,12 @@ theorem leistungen_ausgleichszulage :
 
 /-- Studienbeihilfe: zwei Wochen ab Kenntnis (StudFG § 48 Abs 4). -/
 theorem leistungen_studienbeihilfe : StudFG.Meldung.meldeFrist false false true = some (.wochen 2) := by decide
+
+/-- Kostenzuschuss der steirischen Jugendhilfe: Änderungen unverzüglich melden (§ 43 Abs 5 StKJHG). Für Anträge nach Abs 3 ja,
+nach Abs 2 offen, weil der Verweis diesen Absatz nicht nennt. -/
+theorem leistungen_stmk_kostenzuschuss :
+    StKJHG.Kostentragung.meldepflicht ⟨2027, 1, 11⟩ true = .ja ∧
+    StKJHG.Kostentragung.meldepflicht ⟨2027, 1, 11⟩ false = .offen := by decide
 
 
 
@@ -517,6 +541,21 @@ theorem verlust_zulassungsschein :
 /-- Unfall mit einem geborgten Auto: unverzüglich dem Zulassungsbesitzer melden; mit dem eigenen Auto und ohne fremden Anhänger nicht (KFG § 102 Abs 7). -/
 theorem unfall_geborgtes_auto :
     KFG.AmSteuer.unfallMelden false none = true ∧ KFG.AmSteuer.unfallMelden true none = false := by decide
+
+/-- Umbau am Auto, der Sicherheit oder Umwelt beeinflussen kann: Anzeigen muss, wer beim Umbau Zulassungsbesitzer war, nicht der spätere Käufer; durch Verordnung ausgenommene Teile nicht (KFG § 33 Abs 1). -/
+theorem umbau_auto :
+    KFG.Tuning.mussAnzeigen true .besitzerBeimUmbau = .ja ∧ KFG.Tuning.mussAnzeigen true .spaetererKaeufer = .nein ∧
+    KFG.Tuning.anzeigepflichtig .ja false = .ja ∧ KFG.Tuning.anzeigepflichtig .ja true = .nein := by decide
+
+/-- Blechschaden mit fremdem Schaden: ohne unnötigen Aufschub die Polizei verständigen, außer alle haben einander Namen und Anschrift persönlich nachgewiesen; ein Zettel am Auto genügt nicht (StVO § 4 Abs 5). -/
+theorem unfall_blechschaden :
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .keiner, amtlicheAufnahme := false }).polizeiOhneAufschub = .ja ∧
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .zettelAmFahrzeug, amtlicheAufnahme := false }).polizeiOhneAufschub = .ja ∧
+    (StVO.Unfall.pflichten { verkehrsunfall := .ja, ursaechlich := .ja, lenker := true, schaden := .fremderSach, nachweis := .gegenseitig, amtlicheAufnahme := false }).polizeiOhneAufschub = .nein := by decide
+
+/-- Verkauf eines Autos, dessen wesentliche technische Merkmale verändert wurden: Der Typenschein ist vorher bei der Behörde abzuliefern, sonst bekommt ihn der Käufer (KFG § 30 Abs 1a). -/
+theorem verkauf_umgebautes_auto :
+    KFG.Typenschein.beimVerkauf true = .abliefern ∧ KFG.Typenschein.beimVerkauf false = .weitergeben := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :

@@ -140,6 +140,20 @@
       ],
       "land": "Kärnten",
       "notiz": "Untersuchungsausschuss (geltend seit 8. 3. 2024)"
+    },
+    {
+      "kurz": "K-LVG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LKT40016061",
+      "hash": "sha256:44cc8fd12bfc4efae2fb0c1e317934baf6d0ac21674d142ff01523b70544a74e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ]
     }
   ]
 }

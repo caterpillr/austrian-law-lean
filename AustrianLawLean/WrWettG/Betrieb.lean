@@ -85,8 +85,9 @@ eigens abgefragt, außer `"WettenG Wr §24"` (46 Treffer, 10 gesehen: Livewetten
 * Der Beginn der Aufbewahrung beim Wettbuch (§ 16) und bei den Identitätsdaten (§ 19 Abs 3): Der Text nennt keinen; das Modell sagt
   nur, dass innerhalb von sieben Jahren ab der Erhebung aufzubewahren ist, danach `offen`.
 * § 18 Abs 3 (verantwortliche Person während der Betriebszeiten erreichbar und in angemessener Zeit anwesend).
-* § 23 Abs 1 bis 3, 5 bis 9 (Befugnisse der Behörde), § 24 Abs 2 (Verfall), Abs 4, 6 und die Verjährung (VStG).
-* §§ 21 bis 21i (Geldwäscheprävention; außer der Schwelle in `Spielerschutz`).
+* § 23 Abs 1, 7 und 9 (Befugnisse ohne Maß); Abs 2, 3, 5, 6 und 8 sowie § 24 Abs 2, 4 und 6 stehen in `Aufsicht`; die Verjährung
+  (VStG).
+* §§ 21 bis 21g (Geldwäscheprävention): in `Geldwaesche` und `Sorgfalt`; §§ 21h und 21i (Aufgaben der Behörde) nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

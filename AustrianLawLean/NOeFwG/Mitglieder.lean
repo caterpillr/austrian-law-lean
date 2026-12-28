@@ -59,10 +59,10 @@ restliche Laufzeit der Wahlperiode auszuschreiben und binnen weiterer zwei Woche
 
 * § 40 Abs 3 als Aufnahmeprüfung (persönliche Eignung, Ausschließungsgrund nach der NÖ Landtagswahlordnung,
   Zustimmung bei Minderjährigen).
-* Bezirks- und Landesebene (§§ 73 bis 75), Organe des Landesfeuerwehrverbandes, die Wahlordnung nach § 75a, die
-  Disziplinarkommission und das Disziplinarverfahren.
+* Bezirks- und Landesebene (§§ 73 bis 75), Organe des Landesfeuerwehrverbandes, die Wahlordnung nach § 75a und das
+  Disziplinarverfahren (Zuständigkeit: `NOeFwG.Funktionen`).
 * § 68 Abs 2 mit § 65 (Einberufung und Beschlussfähigkeit beim Misstrauensbeschluss).
-* § 68 Abs 3 (Mitteilung an wen), § 70 Abs 4 (zweiter Stellvertreter), § 72 Abs 7, § 76 Abs 6.
+* § 68 Abs 3 (Mitteilung an wen), § 72 Abs 7, § 76 Abs 6.
 * Was persönliche Eignung, wichtige Gründe oder gefährdete Kameradschaft sind, bleibt Wertung.
 
 ## Rechtsprechung

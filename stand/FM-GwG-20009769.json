@@ -42,7 +42,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean",
+        "AustrianLawLean/WrWettG/Sorgfalt.lean"
       ],
       "notiz": "Zeitpunkt der Identifizierung"
     },
@@ -56,9 +57,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean",
+        "AustrianLawLean/WrWettG/Sorgfalt.lean"
       ],
-      "notiz": "Risikobasierter Ansatz, vereinfachte Sorgfaltspflichten"
+      "notiz": "Risikobasierter Ansatz, vereinfachte Sorgfaltspflichten",
+      "historisch": [
+        "NOR40189669"
+      ]
     },
     {
       "kurz": "FM-GwG",
@@ -84,9 +89,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean",
+        "AustrianLawLean/WrWettG/Geldwaesche.lean"
       ],
-      "notiz": "Aufbewahrung zehn Jahre"
+      "notiz": "Aufbewahrung zehn Jahre",
+      "historisch": [
+        "NOR40216676"
+      ]
     },
     {
       "kurz": "FM-GwG",
@@ -99,9 +108,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BWG/Sparbuch.lean",
-        "AustrianLawLean/FMGwG/Meldung.lean"
+        "AustrianLawLean/FMGwG/Meldung.lean",
+        "AustrianLawLean/WrWettG/Geldwaesche.lean"
       ],
-      "notiz": "Meldepflicht (Abs 1), Auskunft (Abs 2), Sparauszahlung mit Sperre von sieben Kalendertagen (Abs 3)"
+      "notiz": "Meldepflicht (Abs 1), Auskunft (Abs 2), Sparauszahlung mit Sperre von sieben Kalendertagen (Abs 3)",
+      "historisch": [
+        "NOR40216675"
+      ]
     },
     {
       "kurz": "FM-GwG",
@@ -113,9 +126,27 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FMGwG/Meldung.lean"
+        "AustrianLawLean/FMGwG/Meldung.lean",
+        "AustrianLawLean/WrWettG/Geldwaesche.lean"
       ],
       "notiz": "Abwicklung der Transaktion, Anordnung der Geldwäschemeldestelle (sechs Monate)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40230838",
+      "hash": "sha256:cd73a599b5b4c1a95e8f47e54ed5ee4170e87bd101bff0558a92f2393f4e33c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Sorgfalt.lean"
+      ],
+      "notiz": "Verbot der Informationsweitergabe, Aussetzen der Sorgfaltspflichten (Abs 1); WrWettG rechnet die Fassung BGBl. I Nr. 62/2019",
+      "historisch": [
+        "NOR40216658"
+      ]
     }
   ],
   "judikatur": [
