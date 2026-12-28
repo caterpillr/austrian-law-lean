@@ -11,7 +11,7 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 * **Alte Bewilligungen:** Was ein Spital vor dem heutigen Gesetz an Rechten, Bewilligungen und Genehmigungen bekommen hat, bleibt durch dieses Gesetz unberührt.
 * **Alte gemeinnützige Privatspitäler:** Sie bleiben gemeinnützig, auch wenn mehr als ein Viertel der Betten zur Sonderklasse gehört. Sie müssen schon vor dem Stichtag nach ihrer eigenen Satzung gemeinnützig betrieben worden sein und die übrigen Merkmale erfüllen.
 * **Alte Abteilungsformen:** Die Länder mussten vorsehen, dass bestimmte Einrichtungen bis 2015, 2020 oder 2021 umgewandelt werden, etwa Departments für Unfallchirurgie.
-* **Verfahren ab 1. März 2011:** Für neue Spitäler und Ambulatorien gilt jedenfalls das Recht nach der Novelle von 2010.
+* **Verfahren ab 1. März 2011:** Die Länder mussten vorsehen, dass für neue Spitäler und Ambulatorien jedenfalls ihr Recht nach der Novelle von 2010 gilt.
 * **Haftpflichtversicherung:** Private Häuser, die es damals schon gab, hatten ein Jahr Zeit dafür.
 * **Grundsatzgesetz:** Bei Gemeinnützigkeit, Umwandlung, Bewilligung und Versicherung gibt der Bund nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 
@@ -29,11 +29,12 @@ Gesucht am 28. Dezember 2026 in den Rechtssätzen und im Volltext: VwGH, OGH und
 
 * **Stichtag in anderen Ländern:** Nach § 65 Abs 1 gilt das Gesetz in jedem Land erst mit dem Ausführungsgesetz. Der Tag ist deshalb eine Eingabe. Geprüft ist nur der Wiener Tag.
 * **Bewilligung oder Betrieb genau am Stichtag:** Ob das noch „bisher“ ist, sagt das Gesetz nicht. Das Ergebnis ist `offen`.
+* **Spital ganz ohne allgemeine Klasse:** § 63 Abs 2 erlässt nur die Grenze von einem Viertel. § 16 Abs 2 kennt die Sonderklasse aber nur neben der allgemeinen Gebührenklasse. Gehören alle Betten zur Sonderklasse, ist das Ergebnis `offen`.
 * **Unterbrochener Betrieb und neuer Eigentümer:** Ob ein Spital den alten Schutz damit verliert, ist nicht geregelt und hier nicht modelliert.
 * **Umwandlung zu spät:** Welche Folgen das hat, sagt das Bundesgesetz nicht. Das Modell nennt nur den letzten Tag. Ob er sich an einem freien Tag verschiebt, ist `offen`.
 * **Verweis ins Leere:** § 65 Abs 4h verweist für Satellitendepartments auf § 2a Abs 5 Z 1 lit a. Diese Bestimmung hob BGBl. I Nr. 13/2019 auf. Was mit Satellitendepartments geschieht, regelt § 65b Abs 11.
 * **Verfahren vor dem 1. März 2011:** Das Gesetz sagt „jedenfalls“ nur für spätere. Für frühere entscheidet das Land, das Ergebnis ist `offen`.
-* **Beginn des Jahres für die Versicherung:** Das Gesetz stellt auf das Inkrafttreten der Novelle ab. Ob das im Land der Tag des Landesgesetzes ist, bleibt ungeklärt. Der Tag ist deshalb eine Eingabe.
+* **Beginn des Jahres für die Versicherung:** § 65a Abs 3 stellt auf das Inkrafttreten „dieses Bundesgesetzes“ in der Fassung der Novelle ab. Nach dem Wortlaut beginnt das Jahr also am 19. August 2010. Dagegen spricht, dass der Absatz eine Grundsatzbestimmung ist: Ohne Landesgesetz band er die Spitäler vielleicht noch nicht, dann begänne das Jahr erst mit dem Landesgesetz. Das Modell rechnet beide Lesarten. Weichen sie voneinander ab, ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -41,7 +42,7 @@ Gesucht am 28. Dezember 2026 in den Rechtssätzen und im Volltext: VwGH, OGH und
 * @nicht-modelliert 10010285/p64a/t1: Personenbezeichnungen gelten für Frauen und Männer, reine Auslegungsregel.
 * @nicht-modelliert 10010285/p65/abs1: Inkrafttreten. Der Tag im Land ist im Modell eine Eingabe.
 * @nicht-modelliert 10010285/p65/abs2, 10010285/p65/abs3, 10010285/p65/abs4, 10010285/p65/abs4a/satz1, 10010285/p65/abs4b/satz2, 10010285/p65/abs4c, 10010285/p65/abs4d, 10010285/p65/abs4e, 10010285/p65/abs4f, 10010285/p65/abs4g, 10010285/p65/abs4j, 10010285/p65/abs4k, 10010285/p65/abs7/satz2: Auftrag an die Länder, Ausführungsgesetze zu erlassen. Er bindet nur den Landesgesetzgeber.
-* @nicht-modelliert 10010285/p65/abs4a/satz2: Alte Blutdepots mussten die Anforderungen bis 8. November 2005 erfüllen. Was sie heute erfüllen müssen, steht in `KAKuG/BlutUndMuttermilch.lean`.
+* @nicht-modelliert 10010285/p65/abs4a/satz2: Die Länder mussten sicherstellen, dass alte Blutdepots die Anforderungen bis 8. November 2005 erfüllen. Was sie heute erfüllen müssen, steht in `KAKuG/BlutUndMuttermilch.lean`.
 * @nicht-modelliert 10010285/p65/abs4b/satz1, 10010285/p65/abs7/satz1: Inkrafttreten einzelner Novellen.
 * @nicht-modelliert 10010285/p65/abs5, 10010285/p65/abs6: Welcher Minister die Rechte des Bundes gegenüber den Ländern wahrnimmt.
 * @nicht-modelliert 10010285/p65a/abs1, 10010285/p65a/abs4: Auftrag an die Länder, Ausführungsgesetze zu erlassen.
@@ -98,16 +99,17 @@ structure Altspital where
   heute : OeffentlicheSpitaeler.Spital
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 2: Gilt das private Spital weiterhin als gemeinnützig? Es muss § 16 Abs 1 lit a bis f erfüllen. Die Grenze für die Sonderklasse (lit g) zählt nicht, deshalb setzt das Modell diese Betten auf null.
+/-- § 63 Abs 2: Gilt das private Spital weiterhin als gemeinnützig? Es muss § 16 Abs 1 lit a bis f erfüllen. Die Grenze für die Sonderklasse (lit g) zählt nicht, deshalb setzt das Modell diese Betten auf null. Gehören alle Betten zur Sonderklasse, ist das Ergebnis höchstens `offen`.
     * @key 10010285/p63/abs2 -/
 def weiterhinGemeinnuetzig (s : Altspital) : Wertung :=
   und (vorStichtag s.betriebenSeit s.stichtag) <| und s.gemeinnuetzigLautSatzung <|
-    OeffentlicheSpitaeler.gemeinnuetzig { s.heute with bettenSonderklasse := 0 }
+    und (if s.heute.bettenSonderklasse < s.heute.bettenGesamt then .ja else .offen) <|
+      OeffentlicheSpitaeler.gemeinnuetzig { s.heute with bettenSonderklasse := 0 }
 
-/-- **Altes gemeinnütziges Privatspital:** Es darf auch nur Betten der Sonderklasse haben. Ein neues Spital mit denselben Betten ist nicht gemeinnützig. Ohne passende Satzung oder ohne die übrigen Merkmale hilft das Alter nicht. -/
+/-- **Altes gemeinnütziges Privatspital:** Es bleibt gemeinnützig, auch wenn mehr als ein Viertel der Betten zur Sonderklasse gehört. Ein neues Spital mit denselben Betten ist nicht gemeinnützig. Ob auch ein Spital ganz ohne allgemeine Klasse geschützt ist, bleibt offen. Ohne passende Satzung oder ohne die übrigen Merkmale hilft das Alter nicht. -/
 theorem altes_privatspital_bleibt_gemeinnuetzig :
-    let heute : OeffentlicheSpitaeler.Spital := ⟨.ja, .ja, .ja, .ja, .ja, true, 100, 100⟩
-    weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, heute⟩ = .ja ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with bettenGesamt := 2, bettenSonderklasse := 2 }⟩ = .ja ∧ OeffentlicheSpitaeler.gemeinnuetzig heute = .nein ∧
+    let heute : OeffentlicheSpitaeler.Spital := ⟨.ja, .ja, .ja, .ja, .ja, true, 60, 100⟩
+    weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, heute⟩ = .ja ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with bettenGesamt := 2, bettenSonderklasse := 1 }⟩ = .ja ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with bettenSonderklasse := 100 }⟩ = .offen ∧ OeffentlicheSpitaeler.gemeinnuetzig heute = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1970, 1, 1⟩, stichtagWien, .ja, heute⟩ = .nein ∧ weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .nein, heute⟩ = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with ohneGewinnabsicht := .nein }⟩ = .nein ∧
     weiterhinGemeinnuetzig ⟨⟨1947, 1, 1⟩, stichtagWien, .ja, { heute with personalNimmtKeinGeld := false }⟩ = .nein := by decide
@@ -185,24 +187,35 @@ theorem unfallchirurgie_zweimal_umwandeln :
 
 /-! ## Novelle 2010: Bewilligung und Versicherung (§ 65a) -/
 
-/-- § 65a Abs 2: Ist über ein neues Spital mit Betten oder ein selbständiges Ambulatorium nach dem Landesrecht zur Novelle von 2010 zu entscheiden? `anhaengigSeit`: Beginn des Verfahrens. Spätere Novellen berücksichtigt die Funktion nicht.
+/-- § 65a Abs 2: Mussten die Länder vorsehen, dass über ein neues Spital mit Betten oder ein selbständiges Ambulatorium nach ihrem Recht zur Novelle von 2010 zu entscheiden ist? `anhaengigSeit`: Beginn des Verfahrens. Spätere Novellen berücksichtigt die Funktion nicht.
     * @key 10010285/p65a/abs2 -/
 def rechtVon2010 (anhaengigSeit : Datum) : Wertung := if anhaengigSeit.lt ⟨2011, 3, 1⟩ then .offen else .ja
 
-/-- **Altes oder neues Bewilligungsrecht:** Ab 1. März 2011 gilt jedenfalls das neue Recht, für ältere Verfahren entscheidet das Land. -/
+/-- **Altes oder neues Bewilligungsrecht:** Für Verfahren ab 1. März 2011 mussten die Länder jedenfalls das neue Recht vorsehen, für ältere entscheidet das Land. -/
 theorem bewilligung_ab_maerz_2011 : rechtVon2010 ⟨2011, 3, 1⟩ = .ja ∧ rechtVon2010 ⟨2011, 2, 28⟩ = .offen := by decide
 
-/-- § 65a Abs 3: Hat das alte Haus noch Zeit, die vorgeschriebene Haftpflichtversicherung abzuschließen und der Landesregierung nachzuweisen? `inkraft`: Tag, an dem die Novelle in Kraft trat, im Bund der 19. August 2010. `bewilligt`: An diesem Tag gab es eine rechtskräftige Betriebsbewilligung. `offen`, wenn `inkraft` davor liegt oder `heute` vor `inkraft`.
-    * @key 10010285/p65a/abs3 -/
-def nochZeitFuerVersicherung (b : Haftpflicht.Betreiber) (bewilligt : Wertung) (inkraft heute : Datum) : Wertung :=
-  if inkraft.lt ⟨2010, 8, 19⟩ || heute.lt inkraft then .offen
-  else und (Haftpflicht.noetig b) <| und bewilligt <| MaterielleFrist.inFristVerschiebungOffen Fristende.argKalender (inkraft.plusJahre 1) heute
+/-- Tag, an dem die Novelle BGBl. I Nr. 61/2010 im Bund in Kraft trat. -/
+def novelle2010 : Datum := ⟨2010, 8, 19⟩
 
-/-- **Ein Jahr für die Versicherung:** Ein Privatspital mit alter Bewilligung hatte bis 19. August 2011 Zeit, heute nicht mehr. Ein neues Haus hatte diese Zeit nie. Fällt das Ende auf einen Sonntag, ist der Montag offen. -/
+/-- § 65a Abs 3, wenn das Jahr am Tag `beginn` anfängt: Ist es am Tag `heute` noch nicht vorbei, und war das Haus bei `beginn` schon rechtskräftig bewilligt? -/
+def versicherungsjahrLaeuft (beginn bewilligtSeit heute : Datum) : Wertung :=
+  und (ofBool (bewilligtSeit.le beginn)) (MaterielleFrist.inFristVerschiebungOffen Fristende.argKalender (beginn.plusJahre 1) heute)
+
+/-- § 65a Abs 3: Hat das alte Haus noch Zeit, die vorgeschriebene Haftpflichtversicherung abzuschließen und der Landesregierung nachzuweisen? Nach dem Wortlaut beginnt das Jahr am 19. August 2010 (`novelle2010`). `landesgesetz`: Tag, an dem das Landesgesetz zu dieser Novelle in Kraft trat, für die Gegenlesart. `ja` und `nein` nur, wenn beide Lesarten dasselbe ergeben, sonst `offen`. `bewilligtSeit`: seit wann die Betriebsbewilligung rechtskräftig ist. `offen` auch, wenn `landesgesetz` oder `heute` vor der Novelle liegt oder `heute` vor `bewilligtSeit`.
+    * @key 10010285/p65a/abs3 -/
+def nochZeitFuerVersicherung (b : Haftpflicht.Betreiber) (landesgesetz bewilligtSeit heute : Datum) : Wertung :=
+  if landesgesetz.lt novelle2010 || heute.lt novelle2010 || heute.lt bewilligtSeit then .offen
+  else
+    let wortlaut := versicherungsjahrLaeuft novelle2010 bewilligtSeit heute
+    und (Haftpflicht.noetig b) (if wortlaut == versicherungsjahrLaeuft landesgesetz bewilligtSeit heute then wortlaut else .offen)
+
+/-- **Ein Jahr für die Versicherung:** Ein Privatspital mit alter Bewilligung hatte bis 19. August 2011 Zeit, heute nicht mehr. Trat das Landesgesetz erst am 1. März 2011 in Kraft, ist die Zeit bis 1. März 2012 offen. Ebenso offen ist sie für ein Haus, das zwischen den beiden Tagen bewilligt wurde. Ein späteres Haus hatte diese Zeit nie. Fällt das Ende auf einen Sonntag, ist auch der Montag offen. -/
 theorem ein_jahr_fuer_die_versicherung :
-    [⟨2010, 8, 18⟩, ⟨2010, 8, 19⟩, ⟨2011, 8, 19⟩, ⟨2011, 8, 20⟩, ⟨2026, 12, 28⟩].map (nochZeitFuerVersicherung .anderer .ja ⟨2010, 8, 19⟩) = [.offen, .ja, .ja, .nein, .nein] ∧
-    [⟨2011, 10, 16⟩, ⟨2011, 10, 17⟩, ⟨2011, 10, 18⟩].map (nochZeitFuerVersicherung .anderer .ja ⟨2010, 10, 16⟩) = [.ja, .offen, .nein] ∧
-    nochZeitFuerVersicherung .anderer .nein ⟨2010, 8, 19⟩ ⟨2010, 9, 1⟩ = .nein ∧ nochZeitFuerVersicherung .gebietskoerperschaft .ja ⟨2010, 8, 19⟩ ⟨2010, 9, 1⟩ = .nein ∧
-    nochZeitFuerVersicherung .anderer .ja ⟨2010, 8, 18⟩ ⟨2010, 9, 1⟩ = .offen := by decide +kernel
+    [⟨2010, 8, 18⟩, ⟨2010, 8, 19⟩, ⟨2011, 8, 19⟩, ⟨2011, 8, 20⟩, ⟨2026, 12, 28⟩].map (nochZeitFuerVersicherung .anderer novelle2010 ⟨2000, 1, 1⟩) = [.offen, .ja, .ja, .nein, .nein] ∧
+    [⟨2010, 9, 1⟩, ⟨2011, 8, 19⟩, ⟨2011, 8, 20⟩, ⟨2012, 3, 1⟩, ⟨2012, 3, 2⟩, ⟨2026, 12, 28⟩].map (nochZeitFuerVersicherung .anderer ⟨2011, 3, 1⟩ ⟨2000, 1, 1⟩) = [.ja, .ja, .offen, .offen, .nein, .nein] ∧
+    [⟨2011, 10, 16⟩, ⟨2011, 10, 17⟩, ⟨2011, 10, 18⟩].map (nochZeitFuerVersicherung .anderer ⟨2010, 10, 16⟩ ⟨2000, 1, 1⟩) = [.offen, .offen, .nein] ∧
+    [⟨2010, 8, 19⟩, ⟨2010, 8, 20⟩, ⟨2011, 3, 1⟩, ⟨2011, 3, 2⟩, ⟨2011, 4, 2⟩].map (nochZeitFuerVersicherung .anderer ⟨2011, 3, 1⟩ · ⟨2011, 4, 1⟩) = [.ja, .offen, .offen, .nein, .offen] ∧
+    nochZeitFuerVersicherung .gebietskoerperschaft novelle2010 ⟨2000, 1, 1⟩ ⟨2010, 9, 1⟩ = .nein ∧
+    nochZeitFuerVersicherung .anderer ⟨2010, 8, 18⟩ ⟨2000, 1, 1⟩ ⟨2010, 9, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.KAKuG.Uebergang
