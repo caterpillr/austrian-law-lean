@@ -30,7 +30,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 26.
 
 ## Geltungsbeginn
 
-§ 26 gilt in der Fassung LTI40052607 seit 1. September 2025 (Stichtag `fassungAb`; RIS-Index: frühere Fassung LTI40052139 vom 1. Mai bis 31. August 2025). Für Einsätze, die bis 31. August 2025 endeten, antwortet das Modell `offen` (`antragAchtWochenRechtzeitig`). Gelesen: § 17, § 18, § 26, § 28, § 33 im RIS-Volltext.
+§ 26 gilt in der Fassung LTI40052607 seit 1. September 2025 (Stichtag `stichtag`; RIS-Index: frühere Fassung LTI40052139 vom 1. Mai bis 31. August 2025). Für Einsätze, die bis 31. August 2025 endeten, antwortet das Modell `offen` (`antragAchtWochenRechtzeitig`). Gelesen: § 17, § 18, § 26, § 28, § 33 im RIS-Volltext.
 
 ## Nicht modelliert
 

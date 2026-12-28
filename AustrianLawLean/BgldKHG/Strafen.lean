@@ -35,7 +35,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 35.
 * Z 2: ob eine Anordnung „nicht unverzüglich“ befolgt wurde (Wertung); das Modell nimmt die Feststellung als Eingabe. Z 2a: welche Pflichten die §§ 11b bis 11d im Einzelnen auferlegen (`BgldKHG` erfasst nur die Strafnorm).
 * Z 9 (Verstoß gegen Verordnungen und Bescheide): welche Verordnungen oder Bescheide gelten, ist nicht geprüft.
 * Der Versuch, die Strafbarkeit von Anstiftung und Beitrag, die Strafe für eine Mehrzahl von Taten, die Einstellung und die Zuständigkeit der Bezirksverwaltungsbehörde.
-* Frühere Fassungen von § 35 (Änderungen LGBl. Nr. 48/2013 und 79/2013, § 36 Abs 3 und 4): Die Beträge gelten für die Fassung vom 28. Dezember 2026; das Modell kennt keinen Stichtag, für Taten vor 2014 ist die Höhe nicht geprüft.
+* Frühere Fassungen von § 35 (Änderungen LGBl. Nr. 48/2013 und 79/2013, § 36 Abs 3 und 4): Die Beträge gelten für die Fassung vom 28. Dezember 2026; für Taten bis 31. Dezember 2016 antwortet das Modell `offen` (siehe Geltungsbeginn).
 
 Keine Rechtsauskunft. Siehe README.
 -/

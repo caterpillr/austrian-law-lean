@@ -88,10 +88,11 @@ def geltendmachungRechtzeitig (ausloesung geltend : Datum) : Wertung :=
   if Datum.le ausloesung stichtag then .offen
   else rechtzeitigMitOderOhneVerschiebung (ausloesung.plusJahre 2) geltend
 
-/-- Der Festsetzungsantrag bei der Bezirkshauptmannschaft (§ 25 Abs 4 Satz 3) ist binnen eines Jahres nach der Einbringung des Antrags zu stellen.
+/-- Der Festsetzungsantrag bei der Bezirkshauptmannschaft (§ 25 Abs 4 Satz 3; Stichtag wie bei `geltendmachungRechtzeitig`) ist binnen eines Jahres nach der Einbringung des Antrags zu stellen.
     Lesart: „des Antrags“ meint den Antrag auf Entschädigung (`einbringung`); das Gesetz nennt ihn nicht ausdrücklich. -/
 def festsetzungRechtzeitig (einbringung festsetzung : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (einbringung.plusJahre 1) festsetzung
+  if Datum.le einbringung stichtag then .offen
+  else rechtzeitigMitOderOhneVerschiebung (einbringung.plusJahre 1) festsetzung
 
 /-- Grenze der Zweijahresfrist: Erlass am 1. März 2027 (kein Schalttag), Ende 1. März 2029; am 1. März 2029 rechtzeitig, am 2. März nicht. -/
 theorem geltendmachung_grenze :

@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 # Vorarlberger Katastrophenhilfegesetz: Übertretungen und Strafrahmen (§ 36)
 
 Fassung: RIS, Vorarlberger Landesrecht, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000269). Dokumentnummern je
-Bestimmung in Klammern. § 36 ist in der Fassung der Landesgesetze LGBl. Nr. 33/1999, 52/2001, 58/2001, 72/2012 und weiteren geändert (RIS-Fassungsvermerk).
+Bestimmung in Klammern. § 36 ist laut RIS-Fassungsvermerk durch LGBl. Nr. 33/1999, 52/2001, 58/2001, 72/2012, 44/2013 und 54/2015 geändert.
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 36 Abs 1 lit a und b** (`LVB40003764`): „Eine Übertretung begeht, wer a) mutwillig einen Katastropheneinsatz veranlasst oder vorsätzlich oder grob fahrlässig einen Umstand herbeiführt, der einen Katastropheneinsatz zur Folge hat, auch wenn die für den Katastropheneinsatz ursächlichen Handlungen und Unterlassungen außerhalb Vorarlbergs gesetzt werden, b) vorsätzlich oder grob fahrlässig eine Maßnahme im Rahmen der Katastrophenhilfe behindert oder vereitelt, […]“
@@ -31,7 +31,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 36.
 
 ## Geltungsbeginn
 
-§ 36 gilt in der Fassung nach LGBl. Nr. 72/2012 (RIS-Fassungsvermerk, weitere Änderungen nicht gegengeprüft). Für Taten bis 31. Dezember 2013 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35, § 36, § 37 im RIS-Volltext.
+§ 36 gilt in der Fassung nach LGBl. Nr. 54/2015 (letzte Änderung laut RIS-Fassungsvermerk). Für Taten bis 31. Dezember 2015 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35, § 36, § 37 im RIS-Volltext.
 
 ## Nicht modelliert
 
@@ -84,17 +84,17 @@ theorem uebertretung_ohne_verschulden_nein (t : Tat) (h : t.art ≠ .andere) (v 
     t.uebertretung = .nein := by
   cases hart : t.art <;> simp_all [Tat.uebertretung]
 
-/-- Stichtag: Taten bis 31. Dezember 2013 sind `offen`. -/
-def stichtag : Datum := ⟨2013, 12, 31⟩
+/-- Stichtag: Taten bis 31. Dezember 2015 sind `offen` (letzte Änderung von § 36 laut RIS-Fassungsvermerk: LGBl. Nr. 54/2015). -/
+def stichtag : Datum := ⟨2015, 12, 31⟩
 
-/-- Die Übertretung zum Tatzeitpunkt. Stichtag 31. Dezember 2013: für Taten bis dahin antwortet das Modell `offen` (Änderungen durch LGBl. Nr. 72/2012 und
+/-- Die Übertretung zum Tatzeitpunkt. Stichtag 31. Dezember 2015: für Taten bis dahin antwortet das Modell `offen` (Änderungen durch LGBl. Nr. 44/2013 und
     später nicht gegengeprüft). -/
 def uebertretungAm (tatzeit : Datum) (t : Tat) : Wertung :=
   if Datum.le tatzeit stichtag then .offen else t.uebertretung
 
-/-- Nicht-Leerheit: dieselbe Tat am 31. Dezember 2013 ist `offen`, am 1. Jänner 2014 `ja`. -/
-example : uebertretungAm ⟨2013, 12, 31⟩ (Tat.mk .veranlassung true false) = .offen ∧
-    uebertretungAm ⟨2014, 1, 1⟩ (Tat.mk .veranlassung true false) = .ja := by decide
+/-- Nicht-Leerheit: dieselbe Tat am 31. Dezember 2015 ist `offen`, am 1. Jänner 2016 `ja`. -/
+example : uebertretungAm ⟨2015, 12, 31⟩ (Tat.mk .veranlassung true false) = .offen ∧
+    uebertretungAm ⟨2016, 1, 1⟩ (Tat.mk .veranlassung true false) = .ja := by decide
 
 /-- Obergrenze der Geldstrafe in Cent (§ 36 Abs 2): 2.000 Euro, bei besonders erschwerenden Umständen nur für lit a und b 14.000 Euro. -/
 def hoechstbetragCent (t : Tat) : Nat :=
