@@ -97,25 +97,22 @@ def besetzungGenuegt (g : Gruppe) (unfallUndFrauen : Bool) (b : Besetzung) : Wer
     | .gewaltschutz => kinder && opfer
   und (ofBool aerztlich) (und (mehrere b.pflege) (mehrere b.psychologie))
 
-/-- Eine Gruppe, die für alle Aufgaben genügt. -/
-def volleGruppe : Besetzung := ⟨true, true, true, 3, 2, 2⟩
-
 /-- **Kinderschutzgruppe:** Ein Kinderarzt oder Kinderchirurg muss dabei sein, dazu Pflege und psychologische Betreuung. -/
 theorem kinderschutzgruppe_besetzt :
-    besetzungGenuegt .kinderschutz true ⟨true, false, false, 1, 2, 2⟩ = .ja ∧ besetzungGenuegt .kinderschutz true { volleGruppe with kinderarzt := false } = .nein ∧
-    besetzungGenuegt .kinderschutz true { volleGruppe with pflege := 0 } = .nein ∧ besetzungGenuegt .kinderschutz true { volleGruppe with psychologie := 0 } = .nein ∧
-    besetzungGenuegt .kinderschutz true { volleGruppe with pflege := 1 } = .offen := by decide
+    besetzungGenuegt .kinderschutz true ⟨true, false, false, 1, 2, 2⟩ = .ja ∧ besetzungGenuegt .kinderschutz true ⟨false, true, true, 2, 2, 2⟩ = .nein ∧
+    besetzungGenuegt .kinderschutz true ⟨true, true, true, 2, 0, 2⟩ = .nein ∧ besetzungGenuegt .kinderschutz true ⟨true, true, true, 2, 2, 0⟩ = .nein ∧
+    besetzungGenuegt .kinderschutz true ⟨true, true, true, 2, 1, 2⟩ = .offen := by decide
 
 /-- **Opferschutzgruppe:** Sie braucht zwei Ärzte. Bietet das Spital Unfallchirurgie und Frauenheilkunde an, müssen sie aus diesen Fächern kommen. -/
 theorem opferschutzgruppe_besetzt :
-    besetzungGenuegt .opferschutz true ⟨false, true, true, 2, 2, 2⟩ = .ja ∧ besetzungGenuegt .opferschutz true { volleGruppe with unfallchirurg := false } = .nein ∧
-    besetzungGenuegt .opferschutz true { volleGruppe with frauenarzt := false } = .nein ∧ besetzungGenuegt .opferschutz false ⟨false, false, false, 2, 2, 2⟩ = .ja ∧
+    besetzungGenuegt .opferschutz true ⟨false, true, true, 2, 2, 2⟩ = .ja ∧ besetzungGenuegt .opferschutz true ⟨true, false, true, 2, 2, 2⟩ = .nein ∧
+    besetzungGenuegt .opferschutz true ⟨true, true, false, 2, 2, 2⟩ = .nein ∧ besetzungGenuegt .opferschutz false ⟨false, false, false, 2, 2, 2⟩ = .ja ∧
     besetzungGenuegt .opferschutz false ⟨false, false, false, 1, 2, 2⟩ = .nein := by decide
 
 /-- **Gewaltschutzgruppe:** Sie muss die Vorgaben für beide Gruppen erfüllen. -/
 theorem gewaltschutzgruppe_besetzt :
-    besetzungGenuegt .gewaltschutz true volleGruppe = .ja ∧ besetzungGenuegt .gewaltschutz true { volleGruppe with kinderarzt := false } = .nein ∧
-    besetzungGenuegt .gewaltschutz true { volleGruppe with frauenarzt := false } = .nein := by decide
+    besetzungGenuegt .gewaltschutz true ⟨true, true, true, 2, 2, 2⟩ = .ja ∧ besetzungGenuegt .gewaltschutz true ⟨false, true, true, 2, 2, 2⟩ = .nein ∧
+    besetzungGenuegt .gewaltschutz true ⟨true, true, false, 2, 2, 2⟩ = .nein := by decide
 
 /-- Vorwurf oder Verdacht, dass jemandem im Spital etwas angetan wurde. -/
 inductive Vorwurf where
