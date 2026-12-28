@@ -31,14 +31,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 37 gilt in der gelesenen Form ab 26. November 2016; die Fassung davor (`LTI40035714`) unterscheidet sich in den gelesenen Sätzen nur im
-Zitat einer Änderung des Universitätsgesetzes. § 38 lautete bis 15. November 2024 ohne lit e (`LTI40044652`, gelesen zum 1. Jänner 2024; dort
+Zitat einer Änderung des Universitätsgesetzes. `anerkennung` antwortet vor dem 1. Jänner 2014 mit `offen`. § 38 lautete bis 15. November 2024 ohne lit e (`LTI40044652`, gelesen zum 1. Jänner 2024; dort
 „Studierender“ statt „Student“). `beguenstigt` antwortet daher vor dem 1. Jänner 2024 mit `offen`, zwischen 1. Jänner 2024 und 15. November 2024
 ohne die Blaue Karte.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §37"` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur Rechtssätze). Kein
-Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfrage zu § 37 (28. 12. 2026) lief nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“. Kein Rechtssatz in
+diesem Modul.
 
 ## Befunde
 
@@ -124,14 +124,16 @@ def aufAntrag (antrag : Bool) (g : Gleichwertigkeit) : Ergebnis :=
 
 /-- § 37: `verordnung` sagt, ob die Verordnung nach Abs 1 oder 3 die genannte Ausbildung oder Prüfung als gleichwertig ersetzt. Bei der
     Unternehmerprüfung (Abs 5) gibt es keine Verordnung; dort zählt jede Prüfung, auch aus den in Abs 1 genannten Vorschriften
-    (**Lesart**: „sonstigen Vorschriften des Bundes“ neben gewerbe- und schulrechtlichen).
+    (**Lesart**: „sonstigen Vorschriften des Bundes“ neben gewerbe- und schulrechtlichen). Vor dem 1. Jänner 2014 (älteste gelesene Fassung)
+    `offen`.
 
     @key 10000183/p37/abs1
     @key 10000183/p37/abs2
     @key 10000183/p37/abs3
     @key 10000183/p37/abs4
     @key 10000183/p37/abs5 -/
-def anerkennung (gegenstand : Gegenstand) (h : Herkunft) (verordnung antrag : Bool) (g : Gleichwertigkeit) : Ergebnis :=
+def anerkennung (gegenstand : Gegenstand) (h : Herkunft) (verordnung antrag : Bool) (g : Gleichwertigkeit) (stichtag : Datum) : Ergebnis :=
+  if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen else
   match gegenstand with
   | .unternehmer => aufAntrag antrag g
   | _ =>
@@ -141,25 +143,28 @@ def anerkennung (gegenstand : Gegenstand) (h : Herkunft) (verordnung antrag : Bo
     | .anderePruefung => .nichtGeregelt
 
 /-- **Satz (§ 37 Abs 2, 4, 5):** Ohne Antrag gibt es keinen Anerkennungsbescheid. -/
-theorem ohne_antrag_kein_bescheid (z : Gegenstand) (h : Herkunft) (v : Bool) (g : Gleichwertigkeit) :
-    anerkennung z h v false g ≠ .bescheidGanz ∧ anerkennung z h v false g ≠ .bescheidTeilweise := by
-  cases z <;> cases h <;> cases v <;> cases g <;> decide
+theorem ohne_antrag_kein_bescheid (z : Gegenstand) (h : Herkunft) (v : Bool) (g : Gleichwertigkeit) (stichtag : Datum) :
+    anerkennung z h v false g stichtag ≠ .bescheidGanz ∧ anerkennung z h v false g stichtag ≠ .bescheidTeilweise := by
+  unfold anerkennung aufAntrag
+  cases Datum.lt stichtag ⟨2014, 1, 1⟩ <;> cases z <;> cases h <;> cases v <;> cases g <;> decide
 
 /-- **Satz (§ 37 Abs 5 gegen Abs 4):** Eine andere Prüfung (etwa gewerblich) ist bei den Schiprüfungen nicht geregelt, für die
     Unternehmerprüfung aber auf Antrag nach Gleichwertigkeit anzuerkennen. -/
 theorem anerkennung_unternehmer_weiter (g : Gleichwertigkeit) (v : Bool) :
-    anerkennung .pruefung .anderePruefung v true g = .nichtGeregelt ∧ anerkennung .unternehmer .anderePruefung v true g = aufAntrag true g := by
+    anerkennung .pruefung .anderePruefung v true g ⟨2026, 1, 1⟩ = .nichtGeregelt ∧
+    anerkennung .unternehmer .anderePruefung v true g ⟨2026, 1, 1⟩ = aufAntrag true g := by
   exact ⟨rfl, rfl⟩
 
 /-- Beispiele für jeden Ausgang. -/
 theorem anerkennung_beispiele :
-    anerkennung .ausbildung .genannt true false .offen = .durchVerordnung ∧
-    anerkennung .ausbildung .genannt false true .ganz = .nichtGeregelt ∧
-    anerkennung .ausbildung .sonstigeSchiOderSport false true .ganz = .bescheidGanz ∧
-    anerkennung .pruefung .sonstigeSchiOderSport false true .teilweise = .bescheidTeilweise ∧
-    anerkennung .pruefung .sonstigeSchiOderSport false true .keine = .nichtAnzuerkennen ∧
-    anerkennung .pruefung .sonstigeSchiOderSport false false .ganz = .keinAntrag ∧
-    anerkennung .unternehmer .genannt true true .offen = .offen := by decide
+    anerkennung .ausbildung .genannt true false .offen ⟨2026, 1, 1⟩ = .durchVerordnung ∧
+    anerkennung .ausbildung .genannt false true .ganz ⟨2026, 1, 1⟩ = .nichtGeregelt ∧
+    anerkennung .ausbildung .sonstigeSchiOderSport false true .ganz ⟨2026, 1, 1⟩ = .bescheidGanz ∧
+    anerkennung .pruefung .sonstigeSchiOderSport false true .teilweise ⟨2026, 1, 1⟩ = .bescheidTeilweise ∧
+    anerkennung .pruefung .sonstigeSchiOderSport false true .keine ⟨2026, 1, 1⟩ = .nichtAnzuerkennen ∧
+    anerkennung .pruefung .sonstigeSchiOderSport false false .ganz ⟨2026, 1, 1⟩ = .keinAntrag ∧
+    anerkennung .unternehmer .genannt true true .offen ⟨2026, 1, 1⟩ = .offen ∧
+    anerkennung .unternehmer .genannt true true .ganz ⟨2013, 12, 31⟩ = .offen := by decide
 
 /-- § 58 Abs 2 Satz 1: Ein Lehrgang nach altem Recht gilt als der entsprechende Lehrgang, wenn er in Lehrstoff und Dauer entspricht.
 
@@ -180,10 +185,15 @@ theorem alter_lehrgang_braucht_mehr :
 
 /-- § 38: Die Aufenthaltstitel der lit a bis e. -/
 inductive Titel where
+  /-- lit a: § 41 NAG. -/
   | rotWeissRot
+  /-- lit b: nur die „Rot-Weiß-Rot – Karte plus“ nach § 41a Abs 1 NAG. -/
   | rotWeissRotPlus
+  /-- lit c: § 47 NAG. -/
   | familienangehoeriger
+  /-- lit d: § 64 NAG. -/
   | student
+  /-- lit e: nur nach § 42 oder § 50a Abs 1 NAG. -/
   | blaueKarte
   deriving DecidableEq, Repr
 

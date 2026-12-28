@@ -33,7 +33,8 @@ theorem pruefer_braucht_sechs_monate :
     Kommission.befugt .schilehrerAnwaerter { Kommission.muster with diplomAlpin := true, monate := 4 } = .nein :=
   Kommission.unter_sechs_monaten_nie _ _ (by decide)
 
-/-- **Darf ein Snowboard-Diplom bei der alpinen Anwärterprüfung prüfen?** Offen: § 34 Abs 3 lit a nennt die Diplomschilehrerprüfung ohne
+/-- **Darf in Tirol jemand mit Snowboard-Diplom bei der alpinen Schilehrer-Anwärterprüfung prüfen?** Offen: § 34 Abs 3 lit a
+    Tiroler Schischulgesetz nennt die Diplomschilehrerprüfung ohne
     Bereich, lit c spricht die Snowboard-Prüfung gesondert an. -/
 theorem snowboarddiplom_prueft_alpin :
     Kommission.befugt .schilehrerAnwaerter { Kommission.muster with diplomSnowboard := true } = .offen := by decide
@@ -42,21 +43,23 @@ theorem snowboarddiplom_prueft_alpin :
     Bezirksverwaltungsbehörde hat sie auf Antrag ganz oder teilweise mit Bescheid anzuerkennen (§ 37 Abs 4 Tiroler Schischulgesetz); im
     Beispiel ist sie ganz gleichwertig. -/
 theorem pruefung_aus_anderem_land :
-    Anerkennung.anerkennung .pruefung .sonstigeSchiOderSport false true .ganz = .bescheidGanz := by decide
+    Anerkennung.anerkennung .pruefung .sonstigeSchiOderSport false true .ganz ⟨2026, 12, 1⟩ = .bescheidGanz := by decide
 
-/-- **Kann eine gewerbliche Prüfung die Unternehmerprüfung ersetzen?** Ja, soweit sie gleichwertig ist (§ 37 Abs 5); im Beispiel
+/-- **Kann in Tirol eine gewerbliche Prüfung die Unternehmerprüfung für Schischulen ersetzen?** Ja, soweit sie gleichwertig ist (§ 37 Abs 5
+    Tiroler Schischulgesetz); im Beispiel
     teilweise. -/
 theorem gewerbliche_pruefung_fuer_unternehmer :
-    Anerkennung.anerkennung .unternehmer .anderePruefung false true .teilweise = .bescheidTeilweise := by decide
+    Anerkennung.anerkennung .unternehmer .anderePruefung false true .teilweise ⟨2026, 12, 1⟩ = .bescheidTeilweise := by decide
 
 /-- **Ich darf nur selbst unterrichten, habe Lehrkräfte angezeigt, und die Behörde antwortet nicht. Darf ich sie nach vier Wochen
     einsetzen?** Ja (§ 6 Abs 1c Tiroler Schischulgesetz); Beispiel: vollständige Anzeige am 2. März 2026, Einsatz ab 31. März 2026. -/
 theorem schweigen_der_behoerde :
     Gebiete.lehrkraefteErlaubt Fristende.kalender2026 ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 31⟩ = .ja := by decide
 
-/-- **Darf die Schischule Kinderbetreuungspersonen auch auf geführten Touren im freien Schiraum einsetzen?** Nein: § 7 Abs 2 nennt sie nur für
+/-- **Darf eine Tiroler Schischule Kinderbetreuungspersonen auch auf geführten Touren im freien Schiraum einsetzen?** Nein: § 7 Abs 2 Tiroler
+    Schischulgesetz nennt sie nur für
     den Unterricht, und § 10 Abs 1 nur zum Unterweisen von Kindern bis zum 7. Lebensjahr auf Pisten und Loipen. -/
 theorem betreuer_auf_tour :
-    Gebiete.darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum = .nein := by decide
+    Gebiete.darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum ⟨2026, 12, 1⟩ = .nein := by decide
 
 end AustrianLawLean.Fragen.SchischuleAusbildung

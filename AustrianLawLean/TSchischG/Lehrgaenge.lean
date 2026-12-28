@@ -50,8 +50,8 @@ für diese drei Lehrgänge mit `offen` (ältere Fassungen nicht modelliert); vor
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §17"` und `§34` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur Rechtssätze);
-zu §§ 21, 23 und 33 nicht eigens abgefragt. Kein Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfragen zu §§ 17 und 34 (28. 12. 2026) liefen nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“; zu §§ 21,
+23 und 33 wurde nicht abgefragt. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
@@ -184,6 +184,9 @@ structure Nachweise where
 
 /-- Die Voraussetzungen des Wortlauts (geltende Fassung), ohne Zeitbezug.
 
+    **Lesart:** § 17 Abs 4 und § 33 Abs 4 sagen nur, wer zugelassen werden darf; dass bei erfüllten
+    Voraussetzungen zuzulassen ist, folgt das Modell aus § 35, der nur das Fehlen als Ablehnungsgrund nennt.
+
     @key 10000183/p17/abs4
     @key 10000183/p19/abs4/satz1-3
     @key 10000183/p21/abs4/satz1-2
@@ -220,12 +223,16 @@ def altAnders : Lehrgang → Bool
   | .diplomschilehrer _ | .schifuehrer _ | .unternehmer => true
   | _ => false
 
-/-- Zulassung zum Lehrgang am `stichtag`: nach `erfuellt`, vor dem Geltungsbeginn der gelesenen Fassung `offen`. -/
+/-- Zulassung zum Lehrgang am `stichtag`: nach `erfuellt`, vor dem Geltungsbeginn der gelesenen Fassung `offen`. **Lesart:** § 17 Abs 4 und § 33 Abs 4 sagen nur, wer zugelassen werden darf; dass bei erfüllten
+    Voraussetzungen zuzulassen ist, folgt das Modell aus § 35, der nur das Fehlen als Ablehnungsgrund nennt. -/
 def zulassung (l : Lehrgang) (n : Nachweise) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag inKraft || (altAnders l && Datum.lt stichtag fassung2010) then .offen else erfuellt l n
 
 /-- § 33 Abs 4: Zur Unternehmerprüfung darf, wer an dem Lehrgang teilgenommen hat; § 39 erlaubt die Nachsicht von der Teilnahme
     (`nachsicht` als Tatsache der erteilten Nachsicht).
+
+    **Lesart:** § 17 Abs 4 und § 33 Abs 4 sagen nur, wer zugelassen werden darf; dass bei erfüllten
+    Voraussetzungen zuzulassen ist, folgt das Modell aus § 35, der nur das Fehlen als Ablehnungsgrund nennt.
 
     @key 10000183/p33/abs4 -/
 def unternehmerpruefungZulaessig (teilgenommen nachsicht : Bool) : Bool := teilgenommen || nachsicht

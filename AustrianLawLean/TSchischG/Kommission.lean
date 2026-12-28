@@ -32,12 +32,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die geltende Fassung gilt ab 30. Juli 2020; die zum 1. Jänner 2012 (`LTI40029412`) und 1. Jänner 2019 (`LTI40041913`) gelesenen Fassungen
-unterscheiden sich in den Sätzen des Abs 3 nicht. Vor dem 1. Jänner 2012 antwortet `befugtAm` mit `offen`.
+unterscheiden sich in den Sätzen des Abs 3 nicht. Vor dem 1. Jänner 2012 antworten `befugtAm` und `kommissionRichtig` mit `offen`; `unternehmerkommissionRichtig`
+(Abs 4, frühere Fassungen nicht verglichen) vor dem 30. Juli 2020.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §34"` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur Rechtssätze). Kein
-Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfrage zu § 34 (28. 12. 2026) lief nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“. Kein Rechtssatz in
+diesem Modul.
 
 ## Befunde
 
@@ -142,20 +143,23 @@ def gelesenAb : Datum := ⟨2012, 1, 1⟩
 def befugtAm (p : Pruefung) (q : Pruefer) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag gelesenAb then .offen else befugt p q
 
-/-- § 34 Abs 3 Satz 1: Vorsitzender und drei weitere, befugte Mitglieder.
+/-- § 34 Abs 3 Satz 1: Vorsitzender und drei weitere, befugte Mitglieder. Annahme: Die weiteren Mitglieder sind bestellt (§ 34 Abs 2); die
+    Bestellung prüft die Funktion nicht. Vor dem 1. Jänner 2012 `offen`.
 
     @key 10000183/p34/abs3/satz1 -/
-def kommissionRichtig (vorsitzender : Bool) (p : Pruefung) (weitere : List Pruefer) : Wertung :=
+def kommissionRichtig (vorsitzender : Bool) (p : Pruefung) (weitere : List Pruefer) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag gelesenAb then .offen else
   Wertung.und (Wertung.ofBool (vorsitzender && weitere.length == 3)) (weitere.foldr (fun q w => Wertung.und (befugt p q) w) .ja)
 
 /-- § 34 Abs 4: Kommission der Unternehmerprüfung: Vorsitzender, drei weitere Mitglieder, eines davon aus dem Kreis der Schischulinhaber
-    auf Vorschlag des Verbandes.
+    auf Vorschlag des Verbandes. Annahme: Die weiteren Mitglieder sind bestellt (§ 34 Abs 2). Vor dem 30. Juli 2020 (geltende Fassung) `offen`.
 
     @key 10000183/p34/abs4/satz1-2
     @key 10000183/p34/abs4/litb
     @key 10000183/p34/abs4/s1/satz3 -/
-def unternehmerkommissionRichtig (vorsitzender : Bool) (weitere : List Pruefer) : Bool :=
-  vorsitzender && weitere.length == 3 && weitere.any (·.inhaberVorgeschlagen)
+def unternehmerkommissionRichtig (vorsitzender : Bool) (weitere : List Pruefer) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2020, 7, 30⟩ then .offen else
+  Wertung.ofBool (vorsitzender && weitere.length == 3 && weitere.any (·.inhaberVorgeschlagen))
 
 /-- § 34 Abs 5 Satz 4: Wirksamkeit des Verzichts: mit dem Einlangen, außer die Erklärung nennt einen späteren Zeitpunkt.
 
@@ -197,11 +201,15 @@ theorem lit_beispiele :
     befugt .eignung19 { muster with diplomAlpin := true, monate := 5 } = .nein := by decide
 
 /-- **Satz (§ 34 Abs 3 Satz 1):** Richtig besetzt ist nur eine Kommission mit Vorsitzendem und genau drei weiteren Mitgliedern. -/
-theorem kommission_braucht_drei (v : Bool) (p : Pruefung) (l : List Pruefer) (h : kommissionRichtig v p l = .ja) :
-    v = true ∧ l.length = 3 := by
+theorem kommission_braucht_drei (v : Bool) (p : Pruefung) (l : List Pruefer) (stichtag : Datum)
+    (h : kommissionRichtig v p l stichtag = .ja) : v = true ∧ l.length = 3 := by
+  have hs : Datum.lt stichtag gelesenAb = false := by
+    cases hb : Datum.lt stichtag gelesenAb
+    · rfl
+    · simp [kommissionRichtig, hb] at h
   cases hv : (v && l.length == 3)
   · unfold kommissionRichtig at h
-    rw [hv] at h
+    rw [hs, hv] at h
     cases hf : l.foldr (fun q w => Wertung.und (befugt p q) w) .ja <;> rw [hf] at h <;> cases h
   · simp only [Bool.and_eq_true, beq_iff_eq] at hv
     exact hv
@@ -209,21 +217,24 @@ theorem kommission_braucht_drei (v : Bool) (p : Pruefung) (l : List Pruefer) (h 
 /-- **Satz (§ 34 Abs 4):** Ohne ein auf Vorschlag des Verbandes aus den Schischulinhabern bestelltes Mitglied ist die Unternehmerkommission
     nicht richtig besetzt. -/
 theorem unternehmerkommission_braucht_inhaber (v : Bool) (l : List Pruefer) (h : ∀ q ∈ l, q.inhaberVorgeschlagen = false) :
-    unternehmerkommissionRichtig v l = false := by
+    unternehmerkommissionRichtig v l ⟨2026, 1, 1⟩ = .nein := by
   have : l.any (·.inhaberVorgeschlagen) = false := by
     simpa [List.any_eq_false] using h
   simp [unternehmerkommissionRichtig, this]
+  rfl
 
 /-- Beispiele: drei befugte Mitglieder sind richtig, zwei oder vier nicht, ein unbefugtes macht die Besetzung falsch. -/
-theorem kommission_beispiele :
+theorem pruefungskommission_beispiele :
     let g := { muster with diplomAlpin := true }
-    kommissionRichtig true .landesschilehrer [g, g, g] = .ja ∧ kommissionRichtig true .landesschilehrer [g, g] = .nein ∧
-    kommissionRichtig true .landesschilehrer [g, g, g, g] = .nein ∧ kommissionRichtig false .landesschilehrer [g, g, g] = .nein ∧
-    kommissionRichtig true .landesschilehrer [g, g, muster] = .nein ∧
-    kommissionRichtig true .landesschilehrer [g, g, { muster with diplomSnowboard := true }] = .offen ∧
-    unternehmerkommissionRichtig true [muster, muster, { muster with inhaberVorgeschlagen := true }] = true ∧
-    unternehmerkommissionRichtig false [muster, muster, { muster with inhaberVorgeschlagen := true }] = false ∧
-    unternehmerkommissionRichtig true [{ muster with inhaberVorgeschlagen := true }] = false := by decide
+    kommissionRichtig true .landesschilehrer [g, g, g] ⟨2026, 1, 1⟩ = .ja ∧ kommissionRichtig true .landesschilehrer [g, g] ⟨2026, 1, 1⟩ = .nein ∧
+    kommissionRichtig true .landesschilehrer [g, g, g, g] ⟨2026, 1, 1⟩ = .nein ∧ kommissionRichtig false .landesschilehrer [g, g, g] ⟨2026, 1, 1⟩ = .nein ∧
+    kommissionRichtig true .landesschilehrer [g, g, muster] ⟨2026, 1, 1⟩ = .nein ∧
+    kommissionRichtig true .landesschilehrer [g, g, { muster with diplomSnowboard := true }] ⟨2026, 1, 1⟩ = .offen ∧
+    unternehmerkommissionRichtig true [muster, muster, { muster with inhaberVorgeschlagen := true }] ⟨2026, 1, 1⟩ = .ja ∧
+    unternehmerkommissionRichtig false [muster, muster, { muster with inhaberVorgeschlagen := true }] ⟨2026, 1, 1⟩ = .nein ∧
+    unternehmerkommissionRichtig true [{ muster with inhaberVorgeschlagen := true }] ⟨2026, 1, 1⟩ = .nein ∧
+    kommissionRichtig true .landesschilehrer [g, g, g] ⟨2011, 12, 31⟩ = .offen ∧
+    unternehmerkommissionRichtig true [g, g, { muster with inhaberVorgeschlagen := true }] ⟨2020, 7, 29⟩ = .offen := by decide
 
 /-- Beispiele (Verzicht, Stichtag). -/
 theorem verzicht_und_stichtag :

@@ -41,13 +41,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Schitouren; keine Anlagen, keine Kinderbetreuung); `recht` antwortet davor mit `offen`, außer für den Unterricht der
 allgemeinen Schischule seit dem 3. Februar 1995 (vorher immer `offen`). § 6 Abs 1c und 4 sind in den zum 1. Jänner 2012 (`LTI40029386`),
 1. Jänner 2015 (`LTI40035713`) und 1. Dezember 2025 (`LTI40041910`) gelesenen Fassungen gleich lautend; vor dem 1. Jänner 2012 antwortet das
-Modell mit `offen`. `darfHeranziehen` kennt keinen Stichtag und gibt die geltende Fassung wieder; bis 30. September 2010 nannte § 7 Abs 2 die
+Modell mit `offen`. `darfHeranziehen` antwortet vor dem 1. Oktober 2010 mit `offen`; bis 30. September 2010 nannte § 7 Abs 2 die
 Kinderbetreuungspersonen ohne Beschränkung auf den Unterricht.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §4"`, `§6` und `§7` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur
-Rechtssätze). Kein Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfragen zu §§ 4, 6 und 7 (28. 12. 2026) liefen nicht unter der RIS-Bezeichnung „SchischulG Tir 1995“; ihr
+Ergebnis (0 Treffer) sagt nichts. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
@@ -55,7 +55,8 @@ Rechtssätze). Kein Rechtssatz in diesem Modul.
   zugestimmt noch untersagt, dürfen Lehrkräfte verwendet werden, auch wenn die Erfordernisse fehlen.
 * **Kinderbetreuungspersonen sind nur für den Unterricht genannt (`kinderbetreuung_unterricht`):** § 7 Abs 2 Satz 2 nennt sie für lit a, und zwar
   nach Maßgabe des § 10: nur zum Unterweisen von Kindern bis zum 7. Lebensjahr in den Grundfertigkeiten auf Pisten und Loipen (§ 10 Abs 1).
-  Für Anlagen und Kinderbetreuung stehen „sonstige geeignete Arbeitskräfte“ offen.
+  Das Modell antwortet dort darum `offen`, für das Führen `nein`. Für Anlagen und Kinderbetreuung kommen „sonstige geeignete Arbeitskräfte“ in
+  Frage.
 
 ## Nicht modelliert
 
@@ -146,12 +147,12 @@ def gelesenAb : Datum := ⟨2012, 1, 1⟩
 def covidBeruehrt (k : Fristkalender) (beginn : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ (fristende k beginn).spaet)
 
-/-- Die Lage ohne Entscheidung der Behörde: vor dem Fristablauf `nein`, danach `ja`, dazwischen (und bei Berührung der COVID-Unterbrechung)
-    `offen`. -/
+/-- Die Lage ohne Entscheidung der Behörde: vor dem Fristablauf `nein`, danach `ja`, dazwischen `offen`. Berührt die Frist die
+    COVID-Unterbrechung, bleibt sie bis zum ungehemmten frühesten Ende `nein` und ist erst nach dem ungehemmten spätesten Ende zuzüglich 45
+    Tagen (40 Tage Unterbrechung samt Verschiebung am Fristende) `ja`, dazwischen `offen`. -/
 def ohneEntscheidung (k : Fristkalender) (beginn tag : Datum) : Wertung :=
-  if covidBeruehrt k beginn then .offen
-  else if tag.toTag ≤ (fristende k beginn).frueh then .nein
-  else if (fristende k beginn).spaet < tag.toTag then .ja
+  if tag.toTag ≤ (fristende k beginn).frueh then .nein
+  else if (fristende k beginn).spaet + (if covidBeruehrt k beginn then 45 else 0) < tag.toTag then .ja
   else .offen
 
 /-- Die Lage bei einer Untersagung am Tag `am`: bis zum Vortag wie ohne Entscheidung; ab `am` `nein`, wenn sie in der Frist liegt,
@@ -200,7 +201,7 @@ theorem untersagung_in_frist (k : Fristkalender) (anzeige am tag : Datum) (h1 : 
 /-- Beispiele: Anzeige am Montag, 2. März 2026; das rechnerische Ende ist Montag, 30. März 2026. Am 30. März noch nicht, am 31. März schon.
     Eine Anzeige am Samstag, 7. März 2026 endet rechnerisch am Samstag, 4. April (Karsamstag); über Ostersonntag und Ostermontag auf Dienstag, 7. April, verschoben: 5. bis
     7. April sind `offen`, der 8. April `ja`. -/
-theorem frist_beispiele :
+theorem lehrkraefte_frist_beispiele :
     let k := kalender2026
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 30⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2026, 3, 2⟩ .keine ⟨2026, 3, 31⟩ = .ja ∧
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.zustimmung ⟨2026, 3, 10⟩) ⟨2026, 3, 10⟩ = .ja ∧
@@ -216,6 +217,7 @@ theorem frist_beispiele :
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 6, 1⟩) ⟨2026, 3, 10⟩ = .nein ∧
     lehrkraefteErlaubt k ⟨2026, 3, 2⟩ (.untersagung ⟨2026, 6, 1⟩) ⟨2026, 4, 15⟩ = .ja ∧
     lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2020, 4, 8⟩ = .offen ∧
+    lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2020, 3, 11⟩ = .nein ∧ lehrkraefteErlaubt k ⟨2020, 3, 10⟩ .keine ⟨2021, 3, 1⟩ = .ja ∧
     lehrkraefteErlaubt k ⟨2020, 5, 4⟩ .keine ⟨2020, 6, 30⟩ = .ja := by decide
 
 /-! ## Rechte der Schischulinhaber (§ 7) -/
@@ -250,37 +252,45 @@ inductive Kraft where
   | sonstige (geeignet : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 2: Kommt die Kraft für die Leistung in Betracht? Die Maßgaben der §§ 9 und 10 (bei Kinderbetreuungspersonen: Kinder bis zum
-    7. Lebensjahr, Grundfertigkeiten, Pisten und Loipen) sind hier nicht geprüft. Eine Kinderbetreuungsperson ist für Anlagen und Kinderbetreuung
-    nicht genannt, kann dort aber als sonstige geeignete Arbeitskraft in Frage kommen: `offen`.
+/-- § 7 Abs 2: Kommt die Kraft für die Leistung in Betracht? Lehrkräfte dürfen nur nach Maßgabe des § 9 und Kinderbetreuungspersonen nur
+    nach Maßgabe des § 10 herangezogen werden; diese Maßgaben (bei Lehrkräften die Qualifikation je Fach und Gelände, siehe
+    `TSchischG.Lehrkraefte`; bei Kinderbetreuungspersonen Kinder bis zum 7. Lebensjahr, Grundfertigkeiten, Pisten und Loipen) sind hier nicht
+    geprüft, das Ergebnis ist darum `offen`, nie `ja`. Eine Kinderbetreuungsperson ist für Anlagen und Kinderbetreuung nicht genannt, kann dort
+    aber als sonstige geeignete Arbeitskraft in Frage kommen: `offen`. Vor dem 1. Oktober 2010 `offen`.
 
     @key 10000183/p7/abs2/satz1-3 -/
-def darfHeranziehen : Kraft → Leistung → Wertung
-  | .lehrkraft, _ => .ja
-  | .kinderbetreuungsperson, .unterricht => .ja
+def darfHeranziehen (kraft : Kraft) (leistung : Leistung) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungRechte then .offen else
+  match kraft, leistung with
+  | .lehrkraft, _ => .offen
   | .kinderbetreuungsperson, .fuehrenFreierSchiraum => .nein
   | .kinderbetreuungsperson, _ => .offen
   | .sonstige g, .anlagen => g
   | .sonstige g, .kinderbetreuung => g
   | .sonstige _, _ => .nein
 
-/-- **Satz (§ 7 Abs 2):** Sonstige Arbeitskräfte kommen weder für den Unterricht noch für das Führen in Betracht. -/
-theorem sonstige_nicht_fuer_unterricht (g : Wertung) :
-    darfHeranziehen (.sonstige g) .unterricht = .nein ∧ darfHeranziehen (.sonstige g) .fuehrenFreierSchiraum = .nein := by
-  exact ⟨rfl, rfl⟩
+/-- **Satz (§ 7 Abs 2):** Sonstige Arbeitskräfte kommen weder für den Unterricht noch für das Führen in Betracht (geltende Fassung). -/
+theorem sonstige_nicht_fuer_unterricht (g : Wertung) (stichtag : Datum) (h : Datum.lt stichtag fassungRechte = false) :
+    darfHeranziehen (.sonstige g) .unterricht stichtag = .nein ∧
+    darfHeranziehen (.sonstige g) .fuehrenFreierSchiraum stichtag = .nein := by
+  simp [darfHeranziehen, h]
 
-/-- **Satz (§ 7 Abs 2 Satz 2):** Kinderbetreuungspersonen kommen für den Unterricht in Betracht (nach Maßgabe des § 10), nicht für das Führen. -/
+/-- **Satz (§ 7 Abs 2 Satz 2):** Kinderbetreuungspersonen sind für das Führen nicht genannt; für den Unterricht hängt es an den Maßgaben des
+    § 10 (`offen`). -/
 theorem kinderbetreuung_unterricht :
-    darfHeranziehen .kinderbetreuungsperson .unterricht = .ja ∧ darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum = .nein := by
+    darfHeranziehen .kinderbetreuungsperson .unterricht ⟨2026, 1, 1⟩ = .offen ∧
+    darfHeranziehen .kinderbetreuungsperson .fuehrenFreierSchiraum ⟨2026, 1, 1⟩ = .nein := by
   decide
 
 /-- Beispiele zu § 4 und § 7. -/
-theorem rechte_beispiele :
+theorem schischulrechte_beispiele :
     recht .anlagen none ⟨2026, 1, 1⟩ = .ja ∧ recht .anlagen (some .nein) ⟨2026, 1, 1⟩ = .nein ∧
     recht .anlagen none ⟨2010, 9, 30⟩ = .offen ∧ recht .unterricht none ⟨2010, 9, 30⟩ = .ja ∧
     recht .unterricht (some .ja) ⟨2010, 9, 30⟩ = .offen ∧ recht .fuehrenFreierSchiraum (some .offen) ⟨2026, 1, 1⟩ = .offen ∧
-    gemeindeIstGebiet false = true ∧ gemeindeIstGebiet true = false ∧ darfHeranziehen (.sonstige .ja) .anlagen = .ja ∧
-    darfHeranziehen .lehrkraft .fuehrenFreierSchiraum = .ja ∧
-    recht .unterricht none ⟨1995, 2, 2⟩ = .offen ∧ recht .unterricht none ⟨1995, 2, 3⟩ = .ja ∧ darfHeranziehen .kinderbetreuungsperson .kinderbetreuung = .offen := by decide
+    gemeindeIstGebiet false = true ∧ gemeindeIstGebiet true = false ∧
+    darfHeranziehen (.sonstige .ja) .anlagen ⟨2026, 1, 1⟩ = .ja ∧ darfHeranziehen (.sonstige .ja) .anlagen ⟨2010, 9, 30⟩ = .offen ∧
+    darfHeranziehen .lehrkraft .fuehrenFreierSchiraum ⟨2026, 1, 1⟩ = .offen ∧
+    recht .unterricht none ⟨1995, 2, 2⟩ = .offen ∧ recht .unterricht none ⟨1995, 2, 3⟩ = .ja ∧
+    darfHeranziehen .kinderbetreuungsperson .kinderbetreuung ⟨2026, 1, 1⟩ = .offen := by decide
 
 end AustrianLawLean.TSchischG.Gebiete
