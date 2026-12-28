@@ -35,7 +35,7 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 14: je
 
 ## Befunde
 
-* **Unter 401 Euro frei.** Genehmigungspflicht besteht erst, wenn das voraussichtliche Entgelt aller Nebenbeschäftigungen 400 Euro im
+* **Bis einschließlich 400 Euro ohne Ansuchen.** Genehmigungspflicht besteht erst, wenn das voraussichtliche Entgelt aller Nebenbeschäftigungen 400 Euro im
   Kalendermonat überschreitet (`genehmigungspflicht_grenze`).
 * **Schweigen genehmigt nur vorläufig.** Ohne Mängelauftrag und ohne Untersagung binnen zwei Monaten gilt die Genehmigung ab dem Ablauf
   dieser Frist, längstens bis sechs Monate ab Einbringung (`vorlaeufig_beispiele`).
@@ -105,6 +105,9 @@ def grenzeCent (stichtag : Datum) : Option Nat :=
 def ansuchenNoetig (stichtag : Datum) (entgelteCent : List Nat) (konsiliarfacharzt : Bool) : Option Bool :=
   (grenzeCent stichtag).map fun g => !konsiliarfacharzt && decide (g < entgelteCent.sum)
 
+/-- Kein Verbotsgrund. -/
+def keine : Hindernisse := ⟨.nein, .nein, .nein, .nein, .nein⟩
+
 /-- § 14 Abs 8 Satz 1 und Abs 7 Satz 1: der Dienstgeber hat zu untersagen, wenn die Tätigkeit den Gründen widerspricht, sonst zu
     genehmigen. `none`: Konsiliarfacharzt. `ja` heißt: die Genehmigung ist zu erteilen.
     @key 10000420/p14/abs7/satz1
@@ -119,6 +122,8 @@ structure Ansuchen where
   maengelauftrag : Bool
   /-- § 14 Abs 6a: vorläufige Untersagung durch Weisung. -/
   untersagt : Bool
+  /-- § 14 Abs 7a Satz 2: eine bereits zulässig ohne Genehmigung ausgeübte Tätigkeit erreicht erstmals die Entgeltsgrenze. -/
+  grenzeErstmals : Bool
   /-- § 14 Abs 6a: vorläufige Genehmigung durch Weisung. -/
   genehmigtVorlaeufig : Bool
 
@@ -128,12 +133,16 @@ def zweiMonateEnde (a : Ansuchen) (k : Fristkalender) : Nat × Nat :=
   let r := (a.einbringung.plusMonate 2).toTag
   (r, (Regel.zivilrecht.ende k r).spaet)
 
-/-- § 14 Abs 6a und 7: darf die Nebenbeschäftigung am Tag `heute` ohne endgültige Entscheidung ausgeübt werden? `none`: Einbringung vor dem 1. 12. 2011, nach Ablauf von
+/-- § 14 Abs 6a, 7 und 7a: darf die Nebenbeschäftigung am Tag `heute` ohne endgültige Entscheidung ausgeübt werden? `none`: Einbringung vor dem 1. 12. 2011, nach Ablauf von
     sechs Monaten ab Einbringung (die vorläufige Erlaubnis endet; die endgültige Entscheidung liegt nicht vor) oder vor der Einbringung.
+    Vorausgesetzt: die Tätigkeit ist genehmigungspflichtig und die Person kein Konsiliarfacharzt. Bei `grenzeErstmals` darf sie
+    ‚jedenfalls‘ bis zur Entscheidung ausgeübt werden; ob eine vorläufige Untersagung das aufhebt, ist offen.
     @key 10000420/p14/abs6a
     @key 10000420/p14/abs7/satz2 -/
 def vorlaeufigErlaubt (a : Ansuchen) (heute : Datum) (k : Fristkalender) : Option Wertung :=
-  if Datum.lt a.einbringung ⟨2011, 12, 1⟩ = true ∨ Datum.lt heute a.einbringung = true ∨ Datum.lt (a.einbringung.plusMonate 6) heute = true then none
+  if Datum.lt a.einbringung ⟨2011, 12, 1⟩ = true ∨ Datum.lt heute a.einbringung = true then none
+  else if a.grenzeErstmals = true then some (if a.untersagt = true then .offen else .ja)
+  else if Datum.lt (a.einbringung.plusMonate 6) heute = true then none
   else if a.untersagt = true then some .nein
   else if a.genehmigtVorlaeufig = true then some .ja
   else if a.maengelauftrag = true then some .nein
@@ -142,12 +151,14 @@ def vorlaeufigErlaubt (a : Ansuchen) (heute : Datum) (k : Fristkalender) : Optio
     let t := heute.toTag
     some (if e.2 < t then .ja else if t ≤ e.1 then .nein else .offen)
 
-/-- § 14 Abs 7a: darf ausgeübt werden? Mit Genehmigung ja; bei einer schon zulässig ausgeübten Tätigkeit, die die Grenze erstmals
-    erreicht, bis zur Entscheidung; sonst nur ohne Genehmigungspflicht.
+/-- § 14 Abs 2 und 7a: darf ausgeübt werden? Nie, wenn ein Verbotsgrund nach Abs 2 zutrifft (auch für Konsiliarfachärzte und unter der
+    Grenze); sonst mit Genehmigung, ohne Genehmigungspflicht, oder wenn die Grenze bei einer schon zulässig ausgeübten Tätigkeit erstmals
+    erreicht wird und noch nicht entschieden ist. `none`: Stichtag vor dem 1. 12. 2011.
     @key 10000420/p14/abs7a -/
-def darfAusgeuebt (stichtag : Datum) (genehmigt : Bool) (entgelteCent : List Nat) (konsiliarfacharzt grenzeErstmals : Bool) :
-    Option Bool :=
-  (ansuchenNoetig stichtag entgelteCent konsiliarfacharzt).map fun n => genehmigt || grenzeErstmals || !n
+def darfAusgeuebt (stichtag : Datum) (h : Hindernisse) (genehmigt : Bool) (entgelteCent : List Nat)
+    (konsiliarfacharzt grenzeErstmals entschieden : Bool) : Option Wertung :=
+  (ansuchenNoetig stichtag entgelteCent konsiliarfacharzt).map fun n =>
+    (verboten h).nicht.und (if genehmigt || (grenzeErstmals && !entschieden) || !n then .ja else .nein)
 
 /-- § 79 Abs 3: Zum Inkrafttreten der Novelle 2000 genehmigte oder nicht untersagte Nebenbeschäftigungen gelten als genehmigt.
     @key 10000420/p79/abs3 -/
@@ -188,7 +199,9 @@ theorem genehmigung_beispiele :
     istNebenbeschaeftigung .sonstige false = false := by decide
 
 /-- Ein Muster: Ansuchen am 1. 6. 2026 ohne jede Reaktion. -/
-def muster : Ansuchen := { einbringung := ⟨2026, 6, 1⟩, maengelauftrag := false, untersagt := false, genehmigtVorlaeufig := false }
+def muster : Ansuchen :=
+  { einbringung := ⟨2026, 6, 1⟩, maengelauftrag := false, untersagt := false, grenzeErstmals := false,
+    genehmigtVorlaeufig := false }
 
 /-- § 14 Abs 6a und 7: Ohne Reaktion gilt die Genehmigung sicher ab 4. 8. 2026 (die zwei Monate enden rechnerisch am Samstag, 1. 8., nach Art 5 EuFrÜb am
     Montag, 3. 8.; dazwischen offen), längstens bis 1. 12. 2026; Untersagung und Mängelauftrag hindern sie, die vorläufige Weisung erlaubt sofort. -/
@@ -202,13 +215,21 @@ theorem vorlaeufig_beispiele :
     vorlaeufigErlaubt muster ⟨2026, 5, 31⟩ kalender2026 = none ∧
     vorlaeufigErlaubt { muster with untersagt := true } ⟨2026, 9, 1⟩ kalender2026 = some .nein ∧
     vorlaeufigErlaubt { muster with maengelauftrag := true } ⟨2026, 9, 1⟩ kalender2026 = some .nein ∧
-    vorlaeufigErlaubt { muster with genehmigtVorlaeufig := true } ⟨2026, 6, 2⟩ kalender2026 = some .ja := by decide +kernel
+    vorlaeufigErlaubt { muster with genehmigtVorlaeufig := true } ⟨2026, 6, 2⟩ kalender2026 = some .ja ∧
+    vorlaeufigErlaubt { muster with grenzeErstmals := true, maengelauftrag := true } ⟨2027, 3, 1⟩ kalender2026 = some .ja ∧
+    vorlaeufigErlaubt { muster with grenzeErstmals := true, untersagt := true } ⟨2026, 7, 1⟩ kalender2026 = some .offen := by
+  decide +kernel
 
-/-- § 14 Abs 7a und § 79 Abs 3: Beispiele. -/
+/-- § 14 Abs 2, 7a und § 79 Abs 3: Beispiele. -/
 theorem ausuebung_beispiele :
-    darfAusgeuebt ⟨2026, 1, 1⟩ false [50000] false false = some false ∧ darfAusgeuebt ⟨2026, 1, 1⟩ true [50000] false false = some true ∧
-    darfAusgeuebt ⟨2026, 1, 1⟩ false [50000] false true = some true ∧ darfAusgeuebt ⟨2026, 1, 1⟩ false [30000] false false = some true ∧
-    darfAusgeuebt ⟨2014, 1, 1⟩ false [30000] false false = some false ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ keine false [50000] false false false = some .nein ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ keine true [50000] false false false = some .ja ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ keine false [50000] false true false = some .ja ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ keine false [50000] false true true = some .nein ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ keine false [30000] false false false = some .ja ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ { keine with befangenheit := .ja } false [30000] false false false = some .nein ∧
+    darfAusgeuebt ⟨2026, 1, 1⟩ { keine with befangenheit := .offen } false [30000] false false false = some .offen ∧
+    darfAusgeuebt ⟨2014, 1, 1⟩ keine false [30000] false false false = some .nein ∧
     altGenehmigt true true = true ∧ altGenehmigt false true = false ∧ altGenehmigt true false = false := by decide
 
 end AustrianLawLean.OoeLVBG.Nebenbeschaeftigung

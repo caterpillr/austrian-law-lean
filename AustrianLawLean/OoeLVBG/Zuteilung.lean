@@ -34,7 +34,9 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 10a: j
 
 ## Lesarten
 
-* 13 Wochen sind 91 Kalendertage; gezählt werden die Kalendertage der Zuteilung im Kalenderjahr (Eingabe `tageImJahr`).
+* 13 Wochen sind 91 Kalendertage; gezählt werden die Kalendertage der Zuteilung je Kalenderjahr (Eingabe `tageJeKalenderjahr`).
+* Die Grenze des Abs 2 gilt je Kalenderjahr; mehrere Zuteilungen desselben Jahres sind vom Aufrufer zusammenzurechnen (ob sie
+  zusammenzählen, sagt der Text nicht eigens). Die ‚Dauer von einem Jahr‘ misst die Summe der Einträge.
 * Ein Jahr sind 365 Tage; ein Schaltjahr im Zeitraum ist nicht berücksichtigt.
 * Die schriftliche Zustimmung hebt nur die Grenzen der Abs 2 und 3 auf, nicht das Erfordernis der dienstlichen Gründe.
 
@@ -62,67 +64,79 @@ structure Zuteilung where
   dienstlicheGruende : Wertung
   /-- § 10a Abs 2 Satz 2: schriftliche Zustimmung. -/
   zustimmung : Bool
-  /-- Kalendertage der Zuteilung im Kalenderjahr. -/
-  tageImJahr : Nat
-  /-- Kalendertage der ganzen Zuteilung (auch über den Jahreswechsel). -/
-  tageGesamt : Nat
+  /-- § 10a ist nach § 72a Abs 3 (Verwaltungspraktikum), § 30a Abs 4 (Mandat), § 23e Abs 3 oder § 81 Abs 3 (Nachtarbeit) nicht
+  anzuwenden. -/
+  ausgenommen : Bool
+  /-- Kalendertage der Zuteilung, je Kalenderjahr ein Eintrag (bei Jahreswechsel mehrere). -/
+  tageJeKalenderjahr : List Nat
   /-- § 10a Abs 3: der Dienstbetrieb kann anders nicht aufrechterhalten werden. -/
   betriebNotwendig : Wertung
 
-/-- § 10a Abs 2 und 3 ohne Zustimmung: bis 91 Tage im Kalenderjahr ja; darüber nur, wenn der Betrieb es verlangt und die ganze
-    Zuteilung höchstens ein Jahr dauert; zwischen 366 und 456 Tagen offen (Lesart: nur der Teil über 13 Wochen wird gemessen). -/
+/-- § 10a Abs 2 und 3 ohne Zustimmung: in jedem Kalenderjahr bis 91 Tage ja; sonst nur, wenn der Betrieb es verlangt und die ganze
+    Zuteilung (Summe) höchstens ein Jahr dauert; zwischen 366 und 456 Tagen offen (Lesart: nur der Teil über 13 Wochen wird gemessen). -/
 def dauerZulaessig (z : Zuteilung) : Wertung :=
-  if z.zustimmung = true ∨ z.tageImJahr ≤ 91 then .ja
-  else if z.tageGesamt ≤ 365 then z.betriebNotwendig
-  else if z.tageGesamt ≤ 456 then z.betriebNotwendig.und .offen
+  if z.zustimmung = true ∨ z.tageJeKalenderjahr.all (· ≤ 91) = true then .ja
+  else if z.tageJeKalenderjahr.sum ≤ 365 then z.betriebNotwendig
+  else if z.tageJeKalenderjahr.sum ≤ 456 then z.betriebNotwendig.und .offen
   else .nein
 
-/-- § 10a Abs 2 bis 4: ist die Zuteilung zulässig? `none`: Zuweisung zur Ausbildung, die nicht als Dienstzuteilung gilt, oder Stichtag vor dem
-    1. März 1994.
+/-- § 10a Abs 2 bis 4: ist die Zuteilung zulässig? `none`: Zuweisung zur Ausbildung, die nicht als Dienstzuteilung gilt, § 10a ist
+    ausgenommen, Stichtag vor dem 1. März 1994 oder mehr als 366 Tage in einem Kalenderjahr.
     @key 10000420/p10a/abs2
     @key 10000420/p10a/abs3
     @key 10000420/p10a/abs4
     @nicht-modelliert 10000420/p10a/abs1: Begriff der Dienstzuteilung; die Zuweisung mit Aufgaben ist vorausgesetzt
     @nicht-modelliert 10000420/p10a/abs1a: Zuteilung an andere Rechtsträger in Krisenfällen mit Zustimmung; eigener Tatbestand -/
 def zulaessig (z : Zuteilung) : Option Wertung :=
-  if z.zurAusbildung = true ∨ Datum.lt z.stichtag ⟨1994, 3, 1⟩ = true then none
+  if z.zurAusbildung = true ∨ z.ausgenommen = true ∨ Datum.lt z.stichtag ⟨1994, 3, 1⟩ = true ∨
+      z.tageJeKalenderjahr.any (366 < ·) = true then none
   else some (z.dienstlicheGruende.und (dauerZulaessig z))
 
 /-- Ein Muster: aus dienstlichen Gründen, ohne Zustimmung, 91 Tage. -/
 def muster : Zuteilung :=
-  { stichtag := ⟨2026, 12, 28⟩, zurAusbildung := false, dienstlicheGruende := .ja, zustimmung := false, tageImJahr := 91, tageGesamt := 91,
-    betriebNotwendig := .nein }
+  { stichtag := ⟨2026, 12, 28⟩, zurAusbildung := false, dienstlicheGruende := .ja, zustimmung := false, ausgenommen := false,
+    tageJeKalenderjahr := [91], betriebNotwendig := .nein }
 
-/-- § 10a: 91 Tage ohne Zustimmung zulässig, 92 nur bei betrieblicher Notwendigkeit; mit Zustimmung auch 200 Tage; die Zuweisung zur
-    Ausbildung ist keine Dienstzuteilung. -/
+/-- § 10a: 91 Tage ohne Zustimmung zulässig, 92 nur bei betrieblicher Notwendigkeit; 90 und 90 Tage in zwei Jahren zulässig, 365 und 60
+    nicht ohne weiteres; mit Zustimmung auch 200 Tage. -/
 theorem zulaessig_ohne_zustimmung_beispiele :
     zulaessig muster = some .ja ∧
-    zulaessig { muster with tageImJahr := 92, tageGesamt := 92 } = some .nein ∧
-    zulaessig { muster with tageImJahr := 92, tageGesamt := 92, betriebNotwendig := .ja } = some .ja ∧
-    zulaessig { muster with tageImJahr := 200, tageGesamt := 200, zustimmung := true } = some .ja ∧
+    zulaessig { muster with tageJeKalenderjahr := [92] } = some .nein ∧
+    zulaessig { muster with tageJeKalenderjahr := [92], betriebNotwendig := .ja } = some .ja ∧
+    zulaessig { muster with tageJeKalenderjahr := [90, 90] } = some .ja ∧
+    zulaessig { muster with tageJeKalenderjahr := [365, 60] } = some .nein ∧
+    zulaessig { muster with tageJeKalenderjahr := [200], zustimmung := true } = some .ja ∧
     zulaessig { muster with dienstlicheGruende := .nein, zustimmung := true } = some .nein ∧
-    zulaessig { muster with tageImJahr := 300, tageGesamt := 365, betriebNotwendig := .ja } = some .ja ∧
-    zulaessig { muster with tageImJahr := 300, tageGesamt := 366, betriebNotwendig := .ja } = some .offen ∧
-    zulaessig { muster with tageImJahr := 300, tageGesamt := 457, betriebNotwendig := .ja } = some .nein ∧
-    zulaessig { muster with zurAusbildung := true } = none ∧
+    zulaessig { muster with tageJeKalenderjahr := [300, 65], betriebNotwendig := .ja } = some .ja ∧
+    zulaessig { muster with tageJeKalenderjahr := [300, 66], betriebNotwendig := .ja } = some .offen ∧
+    zulaessig { muster with tageJeKalenderjahr := [300, 157], betriebNotwendig := .ja } = some .nein ∧
+    zulaessig { muster with tageJeKalenderjahr := [367] } = none ∧
+    zulaessig { muster with zurAusbildung := true } = none ∧ zulaessig { muster with ausgenommen := true } = none ∧
     zulaessig { muster with stichtag := ⟨1994, 2, 28⟩ } = none ∧ zulaessig { muster with stichtag := ⟨1994, 3, 1⟩ } = some .ja := by
   decide
 
 /-- § 10a Abs 2 Satz 1: Ohne dienstliche Gründe ist keine Zuteilung zulässig, auch nicht mit Zustimmung. -/
-theorem ohne_gruende_nie (z : Zuteilung) (ha : z.zurAusbildung = false) (hs : Datum.lt z.stichtag ⟨1994, 3, 1⟩ = false)
-    (h : z.dienstlicheGruende = .nein) : zulaessig z = some .nein := by
-  cases z; simp_all [zulaessig, Wertung.und]
+theorem ohne_gruende_nie (z : Zuteilung) (w : Wertung) (h : zulaessig z = some w) (hg : z.dienstlicheGruende = .nein) :
+    w = .nein := by
+  unfold zulaessig at h
+  split at h
+  · simp at h
+  · rw [hg] at h; simpa [Wertung.und] using h.symm
 
-example : zulaessig { muster with dienstlicheGruende := .nein, tageImJahr := 10 } = some .nein :=
-  ohne_gruende_nie _ rfl (by decide) rfl
+example : (Wertung.nein : Wertung) = .nein :=
+  ohne_gruende_nie { muster with dienstlicheGruende := .nein } .nein (by decide) rfl
 
 /-- § 10a Abs 2 Satz 2: Mit Zustimmung entscheiden nur noch die dienstlichen Gründe, für jede Dauer. -/
-theorem mit_zustimmung (z : Zuteilung) (ha : z.zurAusbildung = false) (hs : Datum.lt z.stichtag ⟨1994, 3, 1⟩ = false)
-    (h : z.zustimmung = true) : zulaessig z = some z.dienstlicheGruende := by
-  cases z with
-  | mk s a g zu t tg b => cases g <;> simp_all [zulaessig, dauerZulaessig, Wertung.und]
+theorem mit_zustimmung (z : Zuteilung) (w : Wertung) (h : zulaessig z = some w) (hz : z.zustimmung = true) :
+    w = z.dienstlicheGruende := by
+  unfold zulaessig at h
+  split at h
+  · simp at h
+  · have hd : dauerZulaessig z = .ja := by simp [dauerZulaessig, hz]
+    rw [hd] at h
+    cases hg : z.dienstlicheGruende <;> rw [hg] at h <;> simpa [Wertung.und] using h.symm
 
-example : zulaessig { muster with zustimmung := true, tageImJahr := 365, tageGesamt := 900 } = some .ja :=
-  mit_zustimmung _ rfl (by decide) rfl
+example : (Wertung.ja : Wertung) = .ja :=
+  mit_zustimmung { muster with zustimmung := true, tageJeKalenderjahr := [365, 365] } .ja (by decide) rfl
 
 end AustrianLawLean.OoeLVBG.Zuteilung

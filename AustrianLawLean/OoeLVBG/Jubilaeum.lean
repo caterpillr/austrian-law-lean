@@ -39,10 +39,11 @@ Abgefragt am 28. 12. 2026 im RIS nach der Norm (Justiz, VwGH, LVwG) zu § 28: je
 
 ## Nicht modelliert
 
-* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt.
+* § 2 (ausgenommene Gruppen wie Lehrlinge, Kollektivvertragsbedienstete): vorausgesetzt ist eine Person, für die das Gesetz gilt und die nicht
+  Verwaltungspraktikantin oder Verwaltungspraktikant ist (§ 72a Abs 3 nimmt §§ 15 bis 20, 28 und 30 bis 30d aus).
 
 * § 28 Abs 1a (Nebengebühren der Landesbeamten), Abs 5 und 6 (Verweise auf das Oö. LGG), die Höhe der Jubiläumszuwendung nach dem
-  Beamtenrecht. §§ 28 gilt nur, wenn das Oö. GG 2001 nicht anzuwenden ist.
+  Beamtenrecht. § 28 gilt nur, wenn das Oö. GG 2001 nicht anzuwenden ist.
 -/
 
 -- Modultabelle: § 28 Abs 2 bis 4 OÖ LVBG, Jubiläumszuwendung nach Pensionskassenbeitritt | `grenzen_doppelt`, `staffel_beispiele`
@@ -61,7 +62,7 @@ def inZeile (beitritt faellig : Datum) (z : Nat × Nat × Nat) : Bool :=
   Datum.le (beitritt.plusJahre z.1) faellig && Datum.le faellig (beitritt.plusJahre z.2.1)
 
 /-- § 28 Abs 3 und 4: die Prozentsätze, die der Text für diesen Zeitraum nennt: eine Liste, weil benachbarte Zeilen ihren Endpunkt
-    teilen. Leer heißt: keine Jubiläumszuwendung (über neun Jahre, § 28 Abs 3) oder unmögliche Reihenfolge. -/
+    teilen. Leer heißt: keine Zeile passt, also über neun Jahre (§ 28 Abs 3) oder Beitritt nach der Fälligkeit (nicht modelliert). -/
 def prozente (beitritt faellig : Datum) : List Nat :=
   (staffel.filter (inZeile beitritt faellig)).map (fun z => z.2.2)
 
