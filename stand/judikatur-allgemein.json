@@ -3171,6 +3171,70 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Aufsicht.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §6",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Gebiete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Gebiete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §7",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Gebiete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Gebiete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §34",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Kommission.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Kommission.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §37",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Anerkennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Schischulgesetz 1995 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Anerkennung.lean"
+      ]
     }
   ]
 }
