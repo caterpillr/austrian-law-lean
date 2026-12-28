@@ -52,16 +52,16 @@ namespace AustrianLawLean.StmkJagdG.Strafen
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- Beginn der Fassung des § 77 (§ 84 Abs 7). -/
-def strafeAb : Datum := ⟨2002, 1, 1⟩
+def strafeGiltAb : Datum := ⟨2002, 1, 1⟩
 
 /-- Beginn des § 77a (§ 84 Abs 14). -/
-def wiederherstellungAb : Datum := ⟨2012, 6, 5⟩
+def wiederherstellungGiltAb : Datum := ⟨2012, 6, 5⟩
 
 /-- § 77: Ist eine Geldstrafe von `betrag` Euro im Rahmen? Für vollendete Tat und Versuch gilt derselbe Höchstbetrag; der
     Text nennt keinen Mindestbetrag. `none` für Taten vor dem 1. Jänner 2002.
     @key 20000850/p77 -/
 def geldstrafeImRahmen (betrag : Nat) (tat : Datum) : Option Bool :=
-  if Datum.lt tat strafeAb then none else some (decide (betrag ≤ Abschuss.hoechststrafeEuro))
+  if Datum.lt tat strafeGiltAb then none else some (decide (betrag ≤ Abschuss.hoechststrafeEuro))
 
 /-- § 77a Abs 2: Kann die Wiederherstellung am Tag `bescheid` noch aufgetragen werden? `ende` ist die Beendigung der
     rechtswidrigen Handlung (bei einer noch andauernden `none`: dann läuft die Frist nicht). **Lesart:** „mehr als fünf Jahre
@@ -69,10 +69,10 @@ def geldstrafeImRahmen (betrag : Nat) (tat : Datum) : Option Bool :=
     dem 5. Juni 2012 beendet waren.
     @key 20000850/p77a/abs2 -/
 def wiederherstellungZulaessig (ende : Option Datum) (bescheid : Datum) : Option Bool :=
-  if Datum.lt bescheid wiederherstellungAb then none
+  if Datum.lt bescheid wiederherstellungGiltAb then none
   else match ende with
     | none => some true
-    | some e => if Datum.lt e wiederherstellungAb then none else some (Datum.le bescheid (Datum.plusJahre e 5))
+    | some e => if Datum.lt e wiederherstellungGiltAb then none else some (Datum.le bescheid (Datum.plusJahre e 5))
 
 /-- § 77a Abs 1: Was kann aufgetragen werden? Der frühere oder bescheidgemäße Zustand, wenn er sich herstellen lässt, sonst eine
     Abänderung in der von der Behörde als sachgemäß bezeichneten Weise. -/
