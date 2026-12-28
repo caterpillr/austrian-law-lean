@@ -86,6 +86,7 @@ SOLL = [
     ("feuerwehr", "Feuerwehrgesetze der Länder", "", "Altersgrenzen/Uebersicht", "5bf0352a78"),
     ("integrationskurs", "§ 4 Integrationsgesetz", "NOR40244536", "IntG/Zielgruppen", "860c55b088"),
     ("selbstPension", "§ 16a ASVG", "NOR40027849", "ASVG/FreiwilligeVersicherung16", "665b78ceed"),
+    ("jugendlichenuntersuchung", "§ 132a ASVG", "NOR40211066", "ASVG/Vorsorge132", "95b4e16422"),
     ("schilehrerKaernten", "§ 9 Kärntner Schischulgesetz", "LKT40016794", "KtnSSchG/Ausbildung", "57f0856089"),
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "b5746a7493"),
     ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "1c7a110cd4"),

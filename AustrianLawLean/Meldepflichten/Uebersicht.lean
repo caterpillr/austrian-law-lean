@@ -3,6 +3,7 @@ import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
+import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Tuning
@@ -318,6 +319,12 @@ theorem arbeit_ausland :
 theorem arbeit_selbstaendig :
     GSVG.Meldung.meldeFrist true false = some (.monate 1) ∧ BAO.Anzeigen.anzeigeFrist true false = some (.monate 1) := by
   decide
+
+/-- Erkrankung auf Dienstreise außerhalb von EU, EWR, Schweiz und Abkommensstaaten: Der Dienstgeber meldet den Fall binnen einem
+    Monat (ASVG § 130 Abs 2). -/
+theorem arbeit_dienstreise_erkrankung :
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
 
 /-! ## Änderungen bei Leistungen -/
 

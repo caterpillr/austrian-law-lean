@@ -139,7 +139,7 @@ vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 ## Nicht modelliert
 
 * Die Satzungsbeträge der Kassen im Einzelnen (Abs 1 Satz 2, Pauschbeträge; Notfall nach Abs 3), die
-  Honorarordnungen, Reisekosten (Abs 3 Satz 3), Verfahren und Krankenordnung (Abs 2), Kosten bei
+  Honorarordnungen, Reisekosten (Abs 3 Satz 3), Verfahren (Abs 2 Satz 1), Inhalt der Krankenordnung, Kosten bei
   Auslandsbehandlung und Sachleistungsaushilfe, Genehmigungspflicht und Regelungen für Heilmittel
   und Heilbehelfe im Einzelnen, Antragsfrist und Verjährung.
 * Die Deckelung mit dem Honorar gilt laut Satzung „im Kalendervierteljahr“ für die Summe der
@@ -148,6 +148,15 @@ vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 * Die Zusatzversicherung (privat) und die Anrechnung auf die Rezeptgebühr.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht zugeordnete Stellen
+
+* @nicht-modelliert 10008147/p131/abs1/satz2: Die Höhe bei ärztlicher Hilfe setzt die Satzung; `erstattung` nimmt 80 Prozent an.
+* @nicht-modelliert 10008147/p131/abs4: Keine Erstattung von Bergungs- und Talbeförderungskosten bei Sport und Touristik; Kostenarten führt das Modell nicht.
+* @nicht-modelliert 10008147/p131/abs1/satz3: Pauschbeträge der Satzung bei pauschaler Vergütung der Vertragspartner; Höhe in der Satzung.
+* @nicht-modelliert 10008147/p131/abs2/satz1: Verfahrensbestimmungen der Satzung zur Feststellung des Versicherungsfalls.
+* @nicht-modelliert 10008147/p131/abs3/satz3: Reisekosten im Notfall nach Maßgabe der Satzung (kann).
+* @nicht-modelliert 10008147/p131/abs3/satz4: Obliegenheit, für die weitere Behandlung bald einen Vertragspartner heranzuziehen; keine bezifferte Rechtsfolge.
 -/
 
 -- Modultabelle: § 131 ASVG, OGH RS0113972 | `selbstbehalt_mindestens_20_prozent`, `prozent_nur_mit_luecke`
@@ -178,12 +187,37 @@ inductive Ergebnis where
   | keineErstattung
   deriving DecidableEq, Repr
 
+/-- Ergebnis der Vermutung des § 131 Abs 6 Satz 2. -/
+inductive Regelfall where
+  | imRegelfallGesichert
+  | offen
+  deriving DecidableEq, Repr
+
 /-- Der Prozentsatz der Erstattung: 80 (Abs 1); die Satzung kann ihn bei nicht gesicherter
     flächendeckender Versorgung bis 100 erhöhen (Abs 6). `satzungProzent` ist der von der Satzung
     gewählte Satz, er wird nur berücksichtigt, wenn eine Versorgungslücke besteht und er zwischen
-    80 und 100 liegt. -/
+    80 und 100 liegt.
+    @key 10008147/p131/abs6/satz1 -/
 def prozent (versorgungsluecke : Bool) (satzungProzent : Nat) : Nat :=
   if versorgungsluecke && 80 ≤ satzungProzent && satzungProzent ≤ 100 then satzungProzent else 80
+
+/-- § 131 Abs 6 Satz 2: Ob die flächendeckende Versorgung im Regelfall gesichert ist. Mit Gesamtverträgen ist sie es im Regelfall
+    (Ausnahmen bleiben möglich), ohne sie sagt der Satz nichts.
+    @key 10008147/p131/abs6/satz2 -/
+def versorgungNachRegelfall (gesamtvertraege : Bool) : Regelfall :=
+  if gesamtvertraege then .imRegelfallGesichert else .offen
+
+/-- § 131 Abs 2 Satz 2: Die Krankenordnung kann die Erstattung ausschließen, wenn im selben Versicherungsfall auch ein
+    Vertragspartner oder eine eigene Einrichtung in Anspruch genommen wird. `true` heißt: ausgeschlossen.
+    @key 10008147/p131/abs2/satz2 -/
+def ausgeschlossenDurchKrankenordnung (krankenordnungSchliesstAus vertragspartnerImSelbenFall : Bool) : Bool :=
+  krankenordnungSchliesstAus && vertragspartnerImSelbenFall
+
+/-- Der Ausschluss braucht beides; eine Vermutung aus Gesamtverträgen allein beweist die Ausnahme nicht. -/
+theorem asvg_ausschluss_krankenordnung_beides (k v : Bool) :
+    (ausgeschlossenDurchKrankenordnung k v = true ↔ k = true ∧ v = true) ∧
+    versorgungNachRegelfall true = .imRegelfallGesichert ∧ versorgungNachRegelfall false = .offen := by
+  cases k <;> cases v <;> decide
 
 /-- Erstattung in Cent bei Tarif `tarif` der Vertragspartner und `p` Prozent (§ 131 Abs 1),
     abgerundet. -/
@@ -192,7 +226,11 @@ def erstattungBetrag (tarif p : Nat) : Nat := tarif * p / 100
 /-- Ergebnis der Krankenbehandlung: Sachleistung bei Vertragspartner; beim Wahlarzt 80 bis 100
     Prozent des Tarifs (Abs 1 und 6), aber höchstens das tatsächlich bezahlte Honorar `honorar` (Deckelung
     nach der Mustersatzung 2016 § 23 Abs 1 und anderen Satzungen, siehe Dateikopf) und nur, wenn der Arzt nach
-    Abs 5 berechtigt ist; bei Notfall der Ersatz nach der Satzung (Abs 3). -/
+    Abs 5 berechtigt ist; bei Notfall der Ersatz nach der Satzung (Abs 3).
+    @key 10008147/p131/abs1/satz1
+    @key 10008147/p131/abs3/satz1
+    @key 10008147/p131/abs3/satz2
+    @key 10008147/p131/abs5 -/
 def erstattung (a : Inanspruchnahme) (arztBerechtigt versorgungsluecke : Bool)
     (satzungProzent tarif honorar : Nat) : Ergebnis :=
   match a with

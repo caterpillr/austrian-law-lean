@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (49)](#15-bis-17-jahre) · [18 (42)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (30)](#bis-13-jahre) · [14 (27)](#14-jahre) · [15 bis 17 (50)](#15-bis-17-jahre) · [18 (42)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -91,6 +91,7 @@ Mit 14 sind Sie mündig minderjährig: Vieles entscheiden Sie nun selbst, und Si
 | 15 | Freizeit | Aktiv in der Freiwilligen Feuerwehr: je nach Land ab 15, 16 oder 17 (unten). | am Geburtstag | [Feuerwehrgesetze der Länder](#feuerwehr-jagd-und-fischerei) · [Modell](AustrianLawLean/Altersgrenzen/Uebersicht.lean) |
 | 15 | Schule und Ausbildung | Asyl- und Schutzberechtigte sowie Vertriebene bekommen Deutschkurse nach dem Integrationsgesetz frühestens ab 15. | am Geburtstag | [§ 4 Integrationsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244536/NOR40244536.html) · [Modell](AustrianLawLean/IntG/Zielgruppen.lean) |
 | 15 | Geld und Pension | Sie können sich selbst in der Pensionsversicherung versichern, wenn Sie nicht pflicht- oder weiterversichert sind und in Österreich wohnen (mit Ausschlüssen). | am Geburtstag | [§ 16a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027849/NOR40027849.html) · [Modell](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) |
+| 15 | Gesundheit und Körper | Pflichtversicherte Jugendliche werden bis zum 18. Geburtstag einmal im Jahr auf Kosten der Krankenkasse ärztlich untersucht; wer noch in die Schule gehen muss, erst danach. | um den Geburtstag | [§ 132a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211066/NOR40211066.html) · [Modell](AustrianLawLean/ASVG/Vorsorge132.lean) |
 | 15 | Schule und Ausbildung | In Kärnten den Schilehrerlehrgang besuchen, bei guten Fertigkeiten und mit EU-Staatsbürgerschaft. Zur Abschlussprüfung dürfen Sie ab 16. | am Geburtstag | [§ 9 Kärntner Schischulgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016794/LKT40016794.html) · [Modell](AustrianLawLean/KtnSSchG/Ausbildung.lean) |
 | 16 | Wählen und Staat | Sie wählen den Nationalrat und den Bundespräsidenten. | am Wahltag | [Art 26 B-VG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188240/NOR40188240.html) · [Modell](AustrianLawLean/NRWO/Wahlrecht.lean) |
 | 16 | Wählen und Staat | Sie wählen das Europäische Parlament. | am Wahltag | [§ 10 Europawahlordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245521/NOR40245521.html) · [Modell](AustrianLawLean/EuWO/Wahlrecht.lean) |

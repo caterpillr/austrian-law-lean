@@ -45,8 +45,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* Die Voraussetzungen des § 123 Abs 1 und 2 (Aufenthalt im Inland, keine eigene Versicherung, Kreis der Angehörigen,
-  Hausgemeinschaft) und Abs 10; die Pensionsvoraussetzungen der Waisenpension (Wartezeit, Tod der versicherten Person);
+* Die Voraussetzungen des § 123 Abs 1 bis 3 und 5 bis 11 (Aufenthalt, eigene Versicherung, Kreis, Hausgemeinschaft, Ausschlüsse;
+  Modul `ASVG.Angehoerige123`); die Pensionsvoraussetzungen der Waisenpension (Wartezeit, Tod der versicherten Person);
   § 252 Abs 3 (Wiederaufleben). Diese sind angenommen.
 * Ob eine Ausbildung ein die Selbsterhaltung sicherndes Entgelt bringt (RS0085125), rechnet das Modul nicht; die Wertung `ausbildung`
   ist bei der Waisenpension dann mit `nein` anzugeben.
@@ -56,17 +56,6 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht zugeordnete Stellen
 
-* @nicht-modelliert 10008147/p123/abs1: Anspruch auf Leistungen nur bei gewöhnlichem Aufenthalt im Inland und ohne eigene Versicherung; angenommen.
-* @nicht-modelliert 10008147/p123/abs2: Kreis der Angehörigen; angenommen.
-* @nicht-modelliert 10008147/p123/abs3: Begriff der Stiefkinder.
-* @nicht-modelliert 10008147/p123/abs5: Ausbildung im Ausland.
-* @nicht-modelliert 10008147/p123/abs6: Mehrfache Angehörigeneigenschaft.
-* @nicht-modelliert 10008147/p123/abs7: Haushaltsführende Angehörige, keine Kinder.
-* @nicht-modelliert 10008147/p123/abs7a: Pflegende Angehörige.
-* @nicht-modelliert 10008147/p123/abs8: Ermächtigung an die Satzung.
-* @nicht-modelliert 10008147/p123/abs9: Ausschlüsse nach Berufsgruppen, die für Kinder nicht gelten (nur Abs 2 Z 1 und Abs 7, 7a, 8).
-* @nicht-modelliert 10008147/p123/abs10: Ausschluss bei Erwerbstätigkeit im Ausland oder Pension daraus; angenommen, dass keine vorliegt.
-* @nicht-modelliert 10008147/p123/abs11: Weitere Pflegekinder.
 * @nicht-modelliert 10008147/p252/abs3: Wiederaufleben der Kindeseigenschaft.
 -/
 
