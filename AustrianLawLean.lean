@@ -1553,6 +1553,7 @@ import AustrianLawLean.EStG.LohnsteuerBesondere
 import AustrianLawLean.EStG.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
 import AustrianLawLean.EStG.LohnsteuerkarteGemeinde
+import AustrianLawLean.EStG.LohnsteuerkarteVerweise
 import AustrianLawLean.EStG.LohnsteuerPruefung
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.Lohnzettel
@@ -2352,6 +2353,7 @@ import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
+import AustrianLawLean.Fragen.KinderbildungInklusion
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
@@ -2588,6 +2590,7 @@ import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
+import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
@@ -3536,12 +3539,17 @@ import AustrianLawLean.Jugendschutz.Allaussagen
 import AustrianLawLean.Jugendschutz.Ausgehzeiten
 import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.Jugendschutz.Uebersicht
+import AustrianLawLean.KAKuG.Aenderungen
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Begriffe
+import AustrianLawLean.KAKuG.Betriebsformen
 import AustrianLawLean.KAKuG.Bewilligung
+import AustrianLawLean.KAKuG.Haftpflicht
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KAKuG.Leitung
 import AustrianLawLean.KAKuG.OrganeUndAusland
+import AustrianLawLean.KAKuG.Patientenrechte
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KartG.Abstellung
 import AustrianLawLean.KartG.Amtshilfe
@@ -5563,11 +5571,15 @@ import AustrianLawLean.TKBG.Besuch
 import AustrianLawLean.TKBG.Besuchsausnahmen
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Errichtung
+import AustrianLawLean.TKBG.Flexibel
 import AustrianLawLean.TKBG.Foerderung
 import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKBG.GruppenAusnahmen
+import AustrianLawLean.TKBG.Inklusion
+import AustrianLawLean.TKBG.Oeffnungszeiten
 import AustrianLawLean.TKBG.Personal
 import AustrianLawLean.TKBG.Strafen
+import AustrianLawLean.TKBG.Tagesbetreuung
 import AustrianLawLean.TKBG.Versorgung
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag

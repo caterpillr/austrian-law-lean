@@ -622,6 +622,11 @@ prüfbar und aussagekräftig** ist:
      `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
      `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/sachgebiet/<id>.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
+   * **Suche über alle Tabellen einer Seite:** Eine Übersichtsseite mit vielen Tabellen setzt vor die erste
+     `<div class="tabellensuche" data-ohne="Spalte|Spalte" data-dauer="Spalte"></div>` (Muster: `site/fristen.md`). `data-ohne` nennt
+     Spalten, die nicht durchsucht werden; `data-dauer` (wahlweise) eine Spalte mit „2 Wochen“, „1 Jahr, höchstens 3 Jahre“ und
+     ähnlich für die Auswahl nach Dauer. `web/src/scripts/tabellensuche.ts` zeigt die Trefferzahl und blendet Abschnitte ohne Treffer
+     aus; ohne JavaScript bleibt das Element leer.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.
