@@ -230,7 +230,7 @@ theorem verbot_erst_ab_bescheid :
     verboten b ⟨2027, 2, 28⟩ = .offen ∧ verboten b ⟨2027, 3, 1⟩ = .nein ∧ verboten b ⟨2027, 3, 31⟩ = .nein ∧ verboten b ⟨2027, 4, 1⟩ = .ja ∧ verboten b ⟨2027, 9, 30⟩ = .ja ∧ verboten b ⟨2027, 10, 1⟩ = .nein ∧
     verboten { b with wirksamAb := none } ⟨2027, 3, 1⟩ = .ja ∧ verboten { b with wirksamAb := none } ⟨2027, 2, 28⟩ = .offen := by decide +kernel
 
-/-- **„Nicht geeignet“, aber noch kein Bescheid:** Weiß der Betrieb von der besonderen Gefahr für die Person, darf er sie nicht mehr damit beschäftigen. Sonst ist es offen. -/
+/-- **Noch kein Bescheid:** Hat der Arzt „nicht geeignet“ gesagt und weiß der Betrieb von der besonderen Gefahr für die Person, darf er sie nicht mehr damit beschäftigen. Sonst ist es offen. -/
 theorem bekannte_gefahr_verbietet_sofort :
     verbotenOhneBescheid .arztSagtNichtGeeignet .ja true = .ja ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .ja false = .offen ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .nein true = .offen ∧
     verbotenOhneBescheid .arztSagtGeeignet .nein true = .nein ∧ verbotenOhneBescheid .arztSagtGeeignet .ja true = .ja := by decide
