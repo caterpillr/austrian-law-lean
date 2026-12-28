@@ -2497,6 +2497,7 @@ import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirGemeindedienst
+import AustrianLawLean.Fragen.TirGemeindeVerband
 import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
@@ -5169,9 +5170,13 @@ import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Aufsicht
+import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Haushalt
+import AustrianLawLean.TirGO.Mandat
+import AustrianLawLean.TirGO.Ortspolizei
 import AustrianLawLean.TirGO.Sitzung
+import AustrianLawLean.TirGO.Verband
 import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGO.Vorstand
 import AustrianLawLean.TirGSDG.Bestattung

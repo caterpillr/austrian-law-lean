@@ -4439,9 +4439,13 @@
 | [`TirFischG/Gastkarte.lean`](AustrianLawLean/TirFischG/Gastkarte.lean) | Tiroler Fischereigesetz 2020 §§ 17, 28, 31, 62 (Gastfischerkarte, Begleitfischen, Prüfung, Strafen) | `begleitfischen_geburtstag`, `pruefungsZulassung_neujahr` |
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
 | [`TirGO/Aufsicht.lean`](AustrianLawLean/TirGO/Aufsicht.lean) | §§ 86, 109, 118, 119, 121, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen` |
+| [`TirGO/Gemeindegut.lean`](AustrianLawLean/TirGO/Gemeindegut.lean) | §§ 70, 72, 73 Abs 2, 75 Abs 2, 81, 85, 86 Abs 2 und 87 TirGO 2001 | `weide_grenze`, `haftung_nur_befristet_beziffert`, `uebung_vierzig` |
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
 | [`TirGO/Haushalt.lean`](AustrianLawLean/TirGO/Haushalt.lean) | §§ 84, 90, 93, 94, 95, 96, 97, 98 und 108 TGO 2001 (Tirol) | `kassenstaerker_nein_ohne_grund`, `provisorium_endet_mit_dem_vierteljahr` |
+| [`TirGO/Mandat.lean`](AustrianLawLean/TirGO/Mandat.lean) | §§ 22, 23 Abs 6, 24 Abs 2 und 2a, 26 Abs 2, 4 und 5 TirGO 2001 | `mitglieder_monoton`, `kleine_gemeinde_ein_weiteres`, `monatsfrist_grenze` |
+| [`TirGO/Ortspolizei.lean`](AustrianLawLean/TirGO/Ortspolizei.lean) | §§ 18 Abs 2 und 3, 60 Abs 5 und 8, 60b und 60d TirGO 2001 | `organstrafe_unter_rahmen`, `wirkung_erst_nach_kundmachung`, `verzicht_nicht_vor_einlangen` |
 | [`TirGO/Sitzung.lean`](AustrianLawLean/TirGO/Sitzung.lean) | §§ 29, 34 Abs 1, 35, 36 Abs 3, 46 Abs 4 TGO | `vorstand_hälfte_befangen` |
+| [`TirGO/Verband.lean`](AustrianLawLean/TirGO/Verband.lean) | §§ 129, 134, 135, 136, 137, 138, 141 Abs 2 bis 4 und 142 TirGO 2001 | `aufteilung_nie_mehr`, `ausschuss_ab_dreizehn`, `hoechstens_monoton` |
 | [`TirGO/Volksrechte.lean`](AustrianLawLean/TirGO/Volksrechte.lean) | §§ 61 bis 63, 65 bis 67 TGO | `einzelentscheidung_seit_november_2026` |
 | [`TirGO/Vorstand.lean`](AustrianLawLean/TirGO/Vorstand.lean) | §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 2 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen` |
 | [`TirGSDG/Bestattung.lean`](AustrianLawLean/TirGSDG/Bestattung.lean) | §§ 32, 33 Abs 5, 41a Tiroler Gemeindesanitätsdienstgesetz (Beisetzung, Urne außerhalb des Friedhofs) | `beerdigung_in_der_regel`, `sechste_urne_braucht_ausnahme` |
