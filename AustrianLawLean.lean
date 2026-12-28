@@ -2603,6 +2603,7 @@ import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
+import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -3555,6 +3556,7 @@ import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.Jugendschutz.Uebersicht
 import AustrianLawLean.KAKuG.Aenderungen
 import AustrianLawLean.KAKuG.Aerztedienst
+import AustrianLawLean.KAKuG.Ambulanz
 import AustrianLawLean.KAKuG.Arzneimittel
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Begriffe
@@ -3572,6 +3574,8 @@ import AustrianLawLean.KAKuG.Leitung
 import AustrianLawLean.KAKuG.OeffentlicheSpitaeler
 import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.KAKuG.Patientenrechte
+import AustrianLawLean.KAKuG.Psychiatrie
+import AustrianLawLean.KAKuG.Spitalsaufenthalt
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
 import AustrianLawLean.KartG.Abstellung

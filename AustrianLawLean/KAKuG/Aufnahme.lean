@@ -1,13 +1,23 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Krankenanstalten: Aufnahme, Entlassung und Wartezeit (§§ 5a, 22, 24 KAKuG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Krankenanstalten- und Kuranstaltengesetz (KAKuG,
-Gesetzesnummer 10010285): § 5a (`NOR40203839`), § 22 (`NOR40134463`), § 24 (`NOR40211928`). Eine kundgemachte
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0. Krankenanstalten- und Kuranstaltengesetz (KAKuG,
+Gesetzesnummer 10010285): § 5a (`NOR40203839`), § 22 (`NOR40134463`), § 24 (`NOR40211928`), § 40 (`NOR40211933`). Eine kundgemachte
 künftige Fassung gibt es nicht (Abfrage aller drei Paragraphen mit Fassungsdatum 1. Jänner 2027 und
 1. Jänner 2030 liefert dieselben Dokumentnummern). Das KAKuG ist ein Grundsatzgesetz des Bundes (Art 12 B-VG); die Länder erlassen die Ausführungsgesetze
 (Landeskrankenanstaltengesetze). Hier wird nur der Wortlaut des Bundesgesetzes modelliert; wo er die
 Landesgesetzgebung bindet („Durch die Landesgesetzgebung sind die Träger … zu verpflichten“), ist das Ergebnis die
 Vorgabe an die Länder, nicht schon das Recht in einem Land.
+
+**Öffentliche und private Spitäler:** §§ 22 und 24 stehen im Hauptstück C, „Besondere Bestimmungen für öffentliche
+Krankenanstalten“. Für private gelten sie nur, soweit § 40 Abs 1 sie nennt: § 22 Abs 2 bis 4 allein für Häuser einer
+Gebietskörperschaft in Ländern ohne ausreichend viele öffentliche Spitäler (lit a, ein Auftrag an das Land), § 24 Abs 1 Satz 2 und 3, Abs 2 und 4
+allgemein (lit c). Gemeinnützig ist ein Haus nach § 16 Abs 1 lit b nur, wenn es jeden aufnimmt, der es braucht, soweit seine
+Einrichtungen es erlauben. In privaten Psychiatrien gelten nach § 41 auch §§ 37 bis 40, also § 38f: „Die §§ 22 und 24 finden insoweit Anwendung, als sich
+nicht aus dem Unterbringungsgesetz anderes ergibt.“ Ob §§ 22 und 24 dort damit ganz gelten oder nur im Rahmen des § 40, ist unklar.
+Das Modell rechnet private Häuser nur nach § 40. Erste ärztliche Hilfe schuldet jedes Spital (§ 23 Abs 1, siehe `KAKuG/Spitalsaufenthalt.lean`).
 
 Zitate:
 * **§ 22 Abs 1 Satz 1 KAKuG:** „Pfleglinge können nur durch die Anstaltsleitung auf Grund der Untersuchung durch
@@ -54,7 +64,7 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
 * **OGH RS0119263** (`ECLI:AT:OGH0002:2004:RS0119263`, zu § 22 KAKuG): »Ist das Vertragsspital zur vollen Behandlung des
   verletzten Patienten verpflichtet, kann es aber wegen fehlender apparativer, personeller oder organisatorischer
   Ressourcen diese Behandlung nicht selbst erbringen, bestand die Verpflichtung zur Überstellung in ein anderes
-  Spital.« Das ist nicht modelliert (Überstellung, Haftung).
+  Spital.« Zur Überstellung siehe `KAKuG/Spitalsaufenthalt.lean`, die Haftung ist nicht modelliert.
 * Zur Aufnahmepflicht und zu den Entlassungsregeln im Übrigen (RS0065906 zum Unfallhergang, RS0127805 zur Überstellung
   Untergebrachter) fand sich nichts, was die Auslegung der hier modellierten Sätze trägt. Die Verbindung von
   Abs 2 Satz 4 mit Satz 1 („weiters“) ist daher **Lesart**.
@@ -89,11 +99,12 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
 
 ## Befunde
 
-* **Unabweisbare nimmt jede Anstalt auf (`unabweisbar_wird_aufgenommen`):** Wer wegen Lebensgefahr oder schwerer
+* **Unabweisbare nimmt jedes öffentliche Spital auf (`unabweisbar_wird_aufgenommen`):** Wer wegen Lebensgefahr oder schwerer
   Gesundheitsschädigung sofortige Behandlung braucht, eine Frau mit unmittelbar bevorstehender Entbindung oder eine von
   einer Behörde eingewiesene Person, muss aufgenommen werden (nach der Untersuchung durch den Anstaltsarzt); die
   Zweck- und Umfangsprüfung entfällt. Für alle anderen gilt sie (die Pflicht der öffentlichen Anstalt, Sozialversicherte aufzunehmen,
-  besteht nur, soweit Zweck und Umfang es zulassen; Lesart).
+  besteht nur, soweit Zweck und Umfang es zulassen; Lesart). Für private Spitäler ordnet § 22 das nicht allgemein an
+  (`privates_spital_nicht_nach_22`).
 * **Platzmangel geht nicht zu Lasten der Unabweisbaren (`platzmangel_sonderklasse_ohne_mehrkosten`):** Ist in der
   allgemeinen Gebührenklasse kein Platz, kommt die unabweisbar kranke Person ohne Mehrkosten in die Sonderklasse.
 * **Vorzeitige Entlassung (`behoerdlich_eingewiesen_nie_vorzeitig`):** Auf Wunsch kann vorzeitig entlassen werden,
@@ -112,26 +123,35 @@ entspricht, nicht aufnehmen; der Wortlaut sagt es nicht ausdrücklich (keine Rec
 
 ## Nicht modelliert
 
-* § 22 Abs 1 Satz 2 (tagesklinische Aufnahme in einem Sonderfach ohne Abteilung), § 22 Abs 3 im Einzelnen (anstaltsbedürftig sind auch
-  Personen, die ein Sozialversicherungsträger oder ein Gericht zur Befundung oder Begutachtung einweist, gesunde Personen zur klinischen
-  Prüfung und Personen für Maßnahmen der Fortpflanzungsmedizin; das Modell hat dafür nur den Wahrheitswert), § 24 Abs 1 Satz 2 und 3
-  (Entlassung bei notwendiger und gesicherter Überstellung, Feststellung geheilt, gebessert oder ungeheilt), die Kreise der Träger nach
-  § 5a Abs 2 (öffentliche und private gemeinnützige Krankenanstalten nach § 16 Abs 1) und die Kriterien des Wartelistenregimes (Abs 2 Satz 2).
+* § 22 Abs 1 Satz 2, Abs 3 und 6, § 23, § 24 Abs 1 Satz 2 und 3 und Abs 2, § 25 (tagesklinische Aufnahme, Gründe der Aufnahme, erste
+  Hilfe, Begleitpersonen, Überstellung, Entlassungsbrief, Obduktion) stehen in `KAKuG/Spitalsaufenthalt.lean`, § 24 Abs 5 in
+  `KAKuG/Ambulanz.lean`. Hier hat das Modell für § 22 Abs 3 nur den Wahrheitswert.
+* Die Kreise der Träger nach § 5a Abs 2 (öffentliche und private gemeinnützige Krankenanstalten nach § 16 Abs 1) und die Kriterien des
+  Wartelistenregimes (Abs 2 Satz 2).
 * Die Ausführungsgesetze der Länder (Aufnahme im Einzelnen, Wartelistenregime, Wartezeiten je Land), die Aufnahme
-  von Personen ohne Wohnsitz im Bundesgebiet (§ 29), Gebührenklassen im Übrigen, die Überstellung in eine andere
-  Krankenanstalt, Inhalt und Übermittlung des Entlassungsbriefs im Einzelnen, die Entlassung bei Unterbringung nach
-  dem Unterbringungsgesetz.
+  von Personen ohne Wohnsitz im Bundesgebiet (§ 29), Gebührenklassen im Übrigen, die Entlassung bei Unterbringung nach dem Unterbringungsgesetz.
 * Die Preisinformation und die Auskunft über die Haftpflichtversicherung (§ 5a Abs 4 und 5), die übrigen Rechte nach
   § 5a Abs 1 (Information, Einsicht, Besuch, Seelsorge).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5a, 22, 24 KAKuG (Aufnahme, Entlassung, Wartezeit), OGH RS0119263 | `unabweisbar_wird_aufgenommen`, `platzmangel_sonderklasse_ohne_mehrkosten`, `behoerdlich_eingewiesen_nie_vorzeitig`, `wartezeit_28_tage_noch_nicht`, `laenger_warten_bleibt_vorgeschrieben`
+-- Modultabelle: §§ 5a, 22, 24, 40 KAKuG (Aufnahme, Entlassung, Wartezeit), OGH RS0119263 | `unabweisbar_wird_aufgenommen`, `privates_spital_nicht_nach_22`, `land_muss_private_verpflichten`, `platzmangel_sonderklasse_ohne_mehrkosten`, `behoerdlich_eingewiesen_nie_vorzeitig`, `wartezeit_28_tage_noch_nicht`, `laenger_warten_bleibt_vorgeschrieben`
 
 namespace AustrianLawLean.KAKuG.Aufnahme
 
+open Grundlagen.Wertung
+
 /-! ## Aufnahme (§ 22) -/
+
+/-- Das Spital, das aufnehmen soll. -/
+inductive Haus where
+  | oeffentlich
+  /-- Privates Spital einer Gebietskörperschaft in einem Land ohne ausreichend viele öffentliche Spitäler (§ 40 Abs 1 lit a). -/
+  | privatStattOeffentlichem
+  /-- Jedes andere private Spital. -/
+  | privat
+  deriving DecidableEq, Repr
 
 /-- Der Antrag auf Aufnahme mit den Merkmalen, auf die es ankommt. Keine Voreinstellungen. -/
 structure Antrag where
@@ -148,8 +168,8 @@ structure Antrag where
   entbindungUnmittelbar : Bool
   /-- Abs 4 Satz 2: Die Person ist von einer Behörde auf Grund besonderer Vorschriften eingewiesen. -/
   behoerdlichEingewiesen : Bool
-  /-- Abs 2 Satz 4: Die Krankenanstalt ist eine öffentliche. -/
-  oeffentlicheAnstalt : Bool
+  /-- Öffentliches oder privates Spital. -/
+  haus : Haus
   /-- Abs 2 Satz 4: Für die Person bestehen Leistungsansprüche aus der sozialen Krankenversicherung. -/
   leistungsanspruchSozialversicherung : Bool
   /-- Abs 2 Satz 2: Zweck der Krankenanstalt und Umfang der Anstaltseinrichtungen passen zur Aufnahme (Wertung). -/
@@ -160,6 +180,12 @@ structure Antrag where
 inductive Entscheidung where
   /-- Die Untersuchung durch den Anstaltsarzt fehlt; eine Aufnahme ist nach Abs 1 noch nicht möglich. -/
   | untersuchungFehlt
+  /-- Privates Spital: § 22 ordnet hier nichts an. Erste ärztliche Hilfe schuldet es trotzdem (§ 23 Abs 1). Als gemeinnützig
+      gilt es nur, wenn es Aufnahmsbedürftige nach Maßgabe seiner Einrichtungen aufnimmt (§ 16 Abs 1 lit b). -/
+  | nichtNach22
+  /-- Vorgabe an das Land: Es muss dieses private Spital zur Aufnahme solcher Personen verpflichten (§ 40 Abs 1 lit a). Ob das
+      Spital aufnehmen muss, sagt erst das Landesgesetz. -/
+  | landMussVerpflichten
   /-- Die Person ist unabweisbar; die Krankenanstalt muss sie aufnehmen (Abs 2 Satz 3, Abs 4). -/
   | muss
   /-- Die öffentliche Krankenanstalt muss die sozialversicherte Person aufnehmen, sofern Zweck und Umfang der Anstalt
@@ -174,18 +200,29 @@ inductive Entscheidung where
 
 /-- § 22 Abs 4: unabweisbar sind Personen, die wegen Lebensgefahr oder Gefahr einer sonst nicht vermeidbaren schweren
     Gesundheitsschädigung sofortige Anstaltsbehandlung erfordern, Frauen bei unmittelbar bevorstehender
-    Entbindung, und von einer Behörde Eingewiesene. -/
+    Entbindung, und von einer Behörde Eingewiesene.
+    * @key 10010285/p22/abs4/satz1
+    * @key 10010285/p22/abs4/satz2 -/
 def Antrag.unabweisbar (a : Antrag) : Bool :=
   a.sofortigeBehandlungErforderlich || a.entbindungUnmittelbar || a.behoerdlichEingewiesen
 
 /-- § 22 Abs 1 bis 4: Aufnahme nach Untersuchung; Unabweisbare müssen, öffentliche Anstalten müssen
     sozialversicherte Anstaltsbedürftige (oder zu Operierende) aufnehmen, wenn Zweck und Umfang der Anstalt es zulassen
     (Satz 2 gilt für alle außer die Unabweisbaren; Lesart, siehe Annahmen), sonst darf aufgenommen werden, wenn die Person
-    anstaltsbedürftig ist oder operiert wird und Zweck und Umfang der Anstalt es zulassen. -/
+    anstaltsbedürftig ist oder operiert wird und Zweck und Umfang der Anstalt es zulassen. Für private Spitäler gilt § 22
+    nicht allgemein. § 40 Abs 1 lit a richtet sich an das Land und nennt nur § 22 Abs 2 bis 4.
+    * @key 10010285/p22/abs1/satz1
+    * @key 10010285/p22/abs2/satz2
+    * @key 10010285/p22/abs2/satz3
+    * @key 10010285/p22/abs2/satz4
+    * @key 10010285/p40/abs1/lita -/
 def aufnahme (a : Antrag) : Entscheidung :=
-  if !a.untersucht then .untersuchungFehlt
+  if a.haus = .privat then .nichtNach22
+  else if a.haus = .privatStattOeffentlichem then
+    (if a.unabweisbar || (a.anstaltsbeduerftigOderOperation && a.zweckUndUmfangPassen) then .landMussVerpflichten else .nichtNach22)
+  else if !a.untersucht then .untersuchungFehlt
   else if a.unabweisbar then .muss
-  else if a.anstaltsbeduerftigOderOperation && a.oeffentlicheAnstalt && a.leistungsanspruchSozialversicherung &&
+  else if a.anstaltsbeduerftigOderOperation && a.leistungsanspruchSozialversicherung &&
       a.zweckUndUmfangPassen then
     .mussOeffentlichSozialversichert
   else if a.anstaltsbeduerftigOderOperation && a.zweckUndUmfangPassen then .darf
@@ -201,34 +238,56 @@ inductive Klasse where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 5: Ist die Aufnahme einer unabweisbaren Person in die allgemeine Gebührenklasse wegen Platzmangels
-    nicht möglich, wird sie ohne Mehrkosten in die Sonderklasse aufgenommen. -/
-def klasse (unabweisbar platzInAllgemeinerKlasse : Bool) : Klasse :=
-  if unabweisbar && !platzInAllgemeinerKlasse then .sonderklasseOhneMehrkosten else .keineBesonderheit
+    nicht möglich, wird sie im öffentlichen Spital ohne Mehrkosten in die Sonderklasse aufgenommen, bis Platz ist und ihr Zustand
+    die Verlegung zulässt. § 40 nennt Abs 5 für private Spitäler nicht.
+    * @key 10010285/p22/abs5 -/
+def klasse (oeffentlich unabweisbar platzInAllgemeinerKlasse : Bool) : Klasse :=
+  if oeffentlich && unabweisbar && !platzInAllgemeinerKlasse then .sonderklasseOhneMehrkosten else .keineBesonderheit
 
-/-- Eine Person ohne besonderen Umstand: untersucht, anstaltsbedürftig, private Anstalt, Zweck passt. -/
+/-- Eine Person ohne besonderen Umstand: untersucht, anstaltsbedürftig, nicht sozialversichert, öffentliches Spital, Zweck passt. -/
 def alltag : Antrag :=
   { untersucht := true, anstaltsbeduerftigOderOperation := true, sofortigeBehandlungErforderlich := false,
-    entbindungUnmittelbar := false, behoerdlichEingewiesen := false, oeffentlicheAnstalt := false,
+    entbindungUnmittelbar := false, behoerdlichEingewiesen := false, haus := .oeffentlich,
     leistungsanspruchSozialversicherung := false, zweckUndUmfangPassen := true }
 
-/-- Befund (§ 22 Abs 2 Satz 3, Abs 4): Wer untersucht und unabweisbar ist, wird aufgenommen, auch wenn Zweck und
-    Umfang der Anstalt nicht passen. -/
-theorem unabweisbar_wird_aufgenommen (a : Antrag) (hu : a.untersucht = true) (h : a.unabweisbar = true) :
+/-- Befund (§ 22 Abs 2 Satz 3, Abs 4): Wer untersucht und unabweisbar ist, wird im öffentlichen Spital
+    aufgenommen, auch wenn Zweck und Umfang der Anstalt nicht passen. -/
+theorem unabweisbar_wird_aufgenommen (a : Antrag) (ho : a.haus = .oeffentlich) (hu : a.untersucht = true) (h : a.unabweisbar = true) :
     aufnahme a = .muss := by
-  simp [aufnahme, hu, h]
+  simp [aufnahme, ho, hu, h]
+
+/-- Befund (§ 40 Abs 1): § 22 verpflichtet private Spitäler nicht allgemein, auch nicht gegenüber Unabweisbaren. -/
+theorem privates_spital_nicht_nach_22 (a : Antrag) (h : a.haus = .privat) : aufnahme a = .nichtNach22 := by
+  simp [aufnahme, h]
+
+/-- Befund (§ 40 Abs 1 lit a): Fehlen öffentliche Spitäler, muss das Land die privaten Häuser der Gebietskörperschaften zur Aufnahme
+    verpflichten, für Unabweisbare und für andere, die Spitalspflege brauchen. Unmittelbar verpflichtet das KAKuG diese Häuser nicht. -/
+theorem land_muss_private_verpflichten :
+    aufnahme { alltag with haus := .privatStattOeffentlichem } = .landMussVerpflichten ∧
+    aufnahme { alltag with haus := .privatStattOeffentlichem, sofortigeBehandlungErforderlich := true, zweckUndUmfangPassen := false } = .landMussVerpflichten ∧
+    aufnahme { alltag with haus := .privatStattOeffentlichem, zweckUndUmfangPassen := false } = .nichtNach22 ∧
+    aufnahme { alltag with haus := .privatStattOeffentlichem, anstaltsbeduerftigOderOperation := false } = .nichtNach22 := by
+  decide
 
 /-- Befund (§ 22 Abs 5): Ohne Platz in der allgemeinen Gebührenklasse kommt die unabweisbare Person ohne
     Mehrkosten in die Sonderklasse. -/
 theorem platzmangel_sonderklasse_ohne_mehrkosten :
-    klasse true false = .sonderklasseOhneMehrkosten ∧ klasse true true = .keineBesonderheit ∧
-    klasse false false = .keineBesonderheit := by
+    klasse true true false = .sonderklasseOhneMehrkosten ∧ klasse true true true = .keineBesonderheit ∧
+    klasse true false false = .keineBesonderheit ∧ klasse false true false = .keineBesonderheit := by
+  decide
+
+/-- Beispiel (§ 22 Abs 4): Jeder der drei Gründe genügt für sich allein. -/
+example :
+    aufnahme { alltag with sofortigeBehandlungErforderlich := true } = .muss ∧
+    aufnahme { alltag with entbindungUnmittelbar := true } = .muss ∧
+    aufnahme { alltag with behoerdlichEingewiesen := true } = .muss := by
   decide
 
 /-- Beispiele für alle Ausgänge von `aufnahme`. -/
 example :
     aufnahme { alltag with untersucht := false } = .untersuchungFehlt ∧
     aufnahme { alltag with sofortigeBehandlungErforderlich := true, zweckUndUmfangPassen := false } = .muss ∧
-    aufnahme { alltag with oeffentlicheAnstalt := true, leistungsanspruchSozialversicherung := true } =
+    aufnahme { alltag with leistungsanspruchSozialversicherung := true } =
       .mussOeffentlichSozialversichert ∧
     aufnahme alltag = .darf ∧
     aufnahme { alltag with zweckUndUmfangPassen := false } = .nichtAufnehmbar := by
@@ -237,8 +296,7 @@ example :
 /-- Beispiel (§ 22 Abs 2 Satz 2 und 4, Lesart): Auch eine öffentliche Krankenanstalt muss eine sozialversicherte, nicht
     unabweisbare Person nicht aufnehmen, wenn Zweck und Umfang der Anstalt nicht passen. -/
 example :
-    aufnahme { alltag with oeffentlicheAnstalt := true, leistungsanspruchSozialversicherung := true,
-                           zweckUndUmfangPassen := false } = .nichtAufnehmbar := by
+    aufnahme { alltag with leistungsanspruchSozialversicherung := true, zweckUndUmfangPassen := false } = .nichtAufnehmbar := by
   decide
 
 /-! ## Entlassung (§ 24) -/
@@ -253,32 +311,39 @@ inductive Entlassung where
   | vorzeitigNichtZulaessig
   /-- Keine Entlassung: Anstaltspflege nötig, kein Wunsch. -/
   | bleibt
+  /-- Privates Spital, Spitalspflege nicht mehr nötig: § 40 nennt Abs 1 Satz 1 nicht. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 1 und 4: Entlassung, wenn die Anstaltspflege nicht mehr nötig ist; sonst auf Wunsch der Person, ihrer
-    Angehörigen oder ihres gesetzlichen Vertreters vorzeitig (nicht bei Einweisung durch eine Behörde). -/
-def entlassung (anstaltspflegeNochNoetig wunschVorzeitig behoerdlichEingewiesen : Bool) : Entlassung :=
-  if !anstaltspflegeNochNoetig then .mussEntlassenWerden
+    Angehörigen oder ihres gesetzlichen Vertreters vorzeitig (nicht bei Einweisung durch eine Behörde). Abs 4 gilt auch für private
+    Spitäler, Abs 1 Satz 1 nicht (§ 40 Abs 1 lit c).
+    * @key 10010285/p24/abs1/satz1
+    * @key 10010285/p24/abs4/satz1
+    * @key 10010285/p24/abs4/satz2 -/
+def entlassung (oeffentlich anstaltspflegeNochNoetig wunschVorzeitig behoerdlichEingewiesen : Bool) : Entlassung :=
+  if !anstaltspflegeNochNoetig then (if oeffentlich then .mussEntlassenWerden else .nichtGeregelt)
   else if wunschVorzeitig then (if behoerdlichEingewiesen then .vorzeitigNichtZulaessig else .vorzeitigMitNiederschrift)
   else .bleibt
 
 /-- § 24 Abs 3: Der Träger der Sozialhilfe ist vor der Entlassung rechtzeitig zu verständigen, wenn die Person nicht sich selbst
-    überlassen werden kann. -/
-def sozialhilfetraegerVerstaendigen (kannSichSelbstUeberlassenWerden : Bool) : Bool :=
-  !kannSichSelbstUeberlassenWerden
+    überlassen werden kann. § 40 nennt Abs 3 für private Spitäler nicht, dort ist es `offen`.
+    * @key 10010285/p24/abs3 -/
+def sozialhilfetraegerVerstaendigen (oeffentlich kannSichSelbstUeberlassenWerden : Bool) : Wertung :=
+  if oeffentlich then .ofBool (!kannSichSelbstUeberlassenWerden) else .offen
 
 /-- Befund (§ 24 Abs 4 Satz 2): Eine von einer Behörde eingewiesene Person wird nie auf Wunsch vorzeitig entlassen. -/
-theorem behoerdlich_eingewiesen_nie_vorzeitig (n w : Bool) :
-    entlassung n w true ≠ .vorzeitigMitNiederschrift := by
-  cases n <;> cases w <;> simp [entlassung]
+theorem behoerdlich_eingewiesen_nie_vorzeitig (o n w : Bool) :
+    entlassung o n w true ≠ .vorzeitigMitNiederschrift := by
+  cases o <;> cases n <;> cases w <;> simp [entlassung]
 
 /-- Beispiele für alle Ausgänge von `entlassung` und für die Verständigung des Trägers der Sozialhilfe. -/
 example :
-    entlassung false false false = .mussEntlassenWerden ∧
-    entlassung true true false = .vorzeitigMitNiederschrift ∧
-    entlassung true true true = .vorzeitigNichtZulaessig ∧
-    entlassung true false false = .bleibt ∧
-    sozialhilfetraegerVerstaendigen false = true ∧ sozialhilfetraegerVerstaendigen true = false := by
+    entlassung true false false false = .mussEntlassenWerden ∧ entlassung false false false false = .nichtGeregelt ∧
+    entlassung true true true false = .vorzeitigMitNiederschrift ∧ entlassung false true true false = .vorzeitigMitNiederschrift ∧
+    entlassung true true true true = .vorzeitigNichtZulaessig ∧
+    entlassung true true false false = .bleibt ∧
+    sozialhilfetraegerVerstaendigen true false = .ja ∧ sozialhilfetraegerVerstaendigen true true = .nein ∧ sozialhilfetraegerVerstaendigen false false = .offen := by
   decide
 
 /-! ## Wartezeit (§ 5a Abs 2) -/
