@@ -1,3 +1,5 @@
+import AustrianLawLean.WrKGG.Bewilligung
+import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.OoeLVBG.Bezuege
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
@@ -354,6 +356,31 @@ theorem arbeit_selbstaendig :
 theorem arbeit_dienstreise_erkrankung :
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
     ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
+
+/-- Wiener Kindergarten: den Verdacht auf Gefährdung eines Kindes melden Träger, Organe, Leitung und Betreuungspersonen der
+Behörde (§ 8 Abs 3 WKGG). -/
+theorem arbeit_wien_kindergarten_verdacht :
+    WrKGG.Bewilligung.meldepflichtig .traeger .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .organ .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .leitung .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .betreuungsperson .verdachtKindeswohl = true := by decide
+
+/-- Wiener Kindergarten: Schließung über zwei Monate, neue Bezeichnung, Insolvenzeröffnungsverfahren und Wechsel von Träger
+oder Leitung zeigt nur der Träger an (§ 8 Abs 1 WKGG). -/
+theorem arbeit_wien_kindergarten_aenderung :
+    WrKGG.Bewilligung.meldepflichtig .traeger (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 2⟩)) = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩)) = false ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .bezeichnungGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .insolvenzEroeffnungsverfahren = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .traegerGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .leitungGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .leitung .leitungGeaendert = false := by decide
+
+/-- Wiener Kindergarten: mehr Kinder je Gruppe nach dem Widerruf anderswo ist nur unter beiden Voraussetzungen zulässig; der
+Träger zeigt es unverzüglich an (§ 11 Abs 3 WKGG). -/
+theorem arbeit_wien_kindergarten_ueberschreitung :
+    WrKGG.Aufsicht.ueberschreitung true .ja .ja = .voruebergehendZulaessig ∧
+    WrKGG.Aufsicht.ueberschreitung false .ja .ja = .unzulaessig := by decide
 
 /-! ## Änderungen bei Leistungen -/
 

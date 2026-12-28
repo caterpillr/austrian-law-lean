@@ -69,8 +69,8 @@ Eignung nach § 3 Abs 4 WKGVO fehlte. Das wendet den Wortlaut an (`traegerwechse
 
 ## Nicht modelliert
 
-Die Bewilligung auf Antrag (§ 5 Abs 1 Satz 2 und Abs 2), die Trägerwechsel-Folgen des § 8 Abs 4, die Regelung des § 16 Abs 5,
-die Managementausbildung (§ 16 Abs 7), die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, die Bewilligungspflicht von Änderungen und ihr Umfang (§ 6, reine Tatfrage der Abweichung), die
+Die Bewilligung auf Antrag (§ 5 Abs 1 Satz 2 und Abs 2), die Meldung der Förderstelle an die Behörde (§ 8 Abs 4), die
+Managementausbildung der schon beschäftigten Leitungen (§ 16 Abs 5), die Augenscheinsverhandlung (§ 5 Abs 3) als Verfahrensschritt, die Bewilligungspflicht von Änderungen und ihr Umfang (§ 6, reine Tatfrage der Abweichung), die
 Inhalte der Unterlagen nach § 10 im Einzelnen, die Sonderauskünfte (§ 10a), die Verordnung nach § 9 (`WrKGG.Verordnung`), die
 Verfolgung der Übertretungen (VStG) und das Verbesserungsverfahren bei fehlenden Angaben (§ 13 Abs 3 AVG).
 

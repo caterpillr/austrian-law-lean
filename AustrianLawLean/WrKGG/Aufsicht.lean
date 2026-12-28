@@ -85,7 +85,8 @@ Wien vier Entscheidungen; Norm ‚KindergartenG Wien 2019 §11‘ beim VwGH ohne
   behoben werden, fehlende Voraussetzungen und pädagogische Mängel binnen der gesetzten Frist; ein Verstoß gegen Auflagen und die
   Insolvenz führen ohne Frist zum Widerruf (`auflagenverstoss_ohne_frist`).
 * **Mehr als sechs Monate Stillstand (`stillstand_grenze`):** Genau sechs Monate genügen nicht.
-* **Ohne aufschiebende Wirkung nur in zwei Fällen (`aufschiebende_wirkung_gdw`):** Lebensgefahr und Insolvenz.
+* **Kraft Gesetzes keine aufschiebende Wirkung in zwei Fällen (`aufschiebende_wirkung_gdw`):** Lebensgefahr und Insolvenz,
+  auch wenn der Grund bestritten wird. In den anderen Fällen kann die Behörde sie mit Bescheid ausschließen (§ 13 Abs 2 VwGVG).
 
 ## Nicht modelliert
 
@@ -216,26 +217,29 @@ def ohneAufschiebendeWirkung : Grund → Bool
   | .insolvenz _ _ => true
   | _ => false
 
-/-- § 11 Abs 2 für den Bescheid: ohne aufschiebende Wirkung, wenn er auf Z 1 oder Z 6 gestützt ist. Ein nicht erfüllter Grund
-    trägt den Widerruf nicht. -/
-def beschwerdeOhneWirkung (gruende : List Grund) : Bool :=
-  gruende.any (fun g => widerruf g == .widerruf && ohneAufschiebendeWirkung g)
+/-- § 11 Abs 2 für den Bescheid: ohne aufschiebende Wirkung kraft Gesetzes, wenn er auf Z 1 oder Z 6 gestützt ist. `gruende`
+    sind die Ziffern, auf die der Bescheid gestützt ist; ob sie wirklich vorliegen, klärt erst die Beschwerde. Den Ausschluss
+    durch die Behörde im Einzelfall (§ 13 Abs 2 VwGVG) rechnet `VwGVG.Beschwerde.ausschlussMoeglich`. -/
+def beschwerdeOhneWirkung (gruende : List Grund) : Bool := gruende.any ohneAufschiebendeWirkung
 
-/-- **Satz:** Die Beschwerde hat genau dann keine aufschiebende Wirkung, wenn ein erfüllter Grund der Z 1 oder Z 6 vorliegt. -/
+/-- **Satz:** Kraft § 11 Abs 2 hat die Beschwerde genau dann keine aufschiebende Wirkung, wenn der Bescheid auf Z 1 oder Z 6
+    gestützt ist. -/
 theorem aufschiebende_wirkung_gdw (gs : List Grund) :
-    beschwerdeOhneWirkung gs = true ↔ ∃ g ∈ gs, widerruf g = .widerruf ∧ ((∃ s, g = .gefahr s) ∨ ∃ e m, g = .insolvenz e m) := by
+    beschwerdeOhneWirkung gs = true ↔ ∃ g ∈ gs, (∃ s, g = .gefahr s) ∨ ∃ e m, g = .insolvenz e m := by
   unfold beschwerdeOhneWirkung
   rw [List.any_eq_true]
   constructor
   · rintro ⟨g, hg, h⟩
-    rw [Bool.and_eq_true] at h
-    refine ⟨g, hg, by simpa using h.1, ?_⟩
-    cases g <;> simp_all [ohneAufschiebendeWirkung]
-  · rintro ⟨g, hg, h1, h2⟩
     refine ⟨g, hg, ?_⟩
-    rcases h2 with ⟨s, rfl⟩ | ⟨e, m, rfl⟩ <;> simp [h1, ohneAufschiebendeWirkung]
+    cases g <;> simp_all [ohneAufschiebendeWirkung]
+  · rintro ⟨g, hg, h⟩
+    refine ⟨g, hg, ?_⟩
+    rcases h with ⟨s, rfl⟩ | ⟨e, m, rfl⟩ <;> rfl
 
-example : beschwerdeOhneWirkung [.auflagenVerstoss] = false ∧ beschwerdeOhneWirkung [.auflagenVerstoss, .gefahr false] = true := by
+/-- Der Träger bestreitet den Grund (Mängel sofort behoben), der Bescheid ist aber auf Z 1 gestützt: keine aufschiebende
+    Wirkung. Ein nur auf Z 4 gestützter Bescheid verliert sie nicht kraft Gesetzes. -/
+example : widerruf (.gefahr true) = .keinGrund ∧ beschwerdeOhneWirkung [.gefahr true] = true ∧
+    beschwerdeOhneWirkung [.auflagenVerstoss] = false ∧ beschwerdeOhneWirkung [.auflagenVerstoss, .gefahr false] = true := by
   decide
 
 /-! ## Überschreitung der Höchstzahl nach einem Widerruf (§ 11 Abs 3) -/
@@ -330,6 +334,6 @@ inductive Stelle where
 def leitungZuVerstaendigen (s : Stelle) : Bool := s != .leitung
 
 /-- **Satz:** Nur beim Vorbringen an die Leitung selbst entfällt die Verständigung. -/
-theorem verstaendigung_gdw (s : Stelle) : leitungZuVerstaendigen s = false ↔ s = .leitung := by cases s <;> decide
+theorem leitung_verstaendigung_gdw (s : Stelle) : leitungZuVerstaendigen s = false ↔ s = .leitung := by cases s <;> decide
 
 end AustrianLawLean.WrKGG.Aufsicht

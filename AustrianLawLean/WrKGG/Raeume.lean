@@ -46,7 +46,7 @@ Siehe `WrKGG.Verordnung`: Keine gelesene Entscheidung legt §§ 4 bis 8 oder 10 
 Die Schutz- und Hygienevorgaben in § 4 Abs 1, 2, 4 und 5, § 6 Abs 1, 5 und 6 und § 8 Abs 2, 4 und 6; die Spielgeräte-Prüfung und
 die Ersatzlösung für den Spielplatz (§ 4 Abs 3); Personaltoilette, Feuerlöscher und Verbandskästen (§ 4 Abs 7); die Anordnung von
 Gruppenraum und Garderobe (§ 4 Abs 8); Fenster und Heizkörper (§ 6 Abs 3 Satz 1 und 3); die 2 m hohen Trennwände und die
-Handtuchspender (§ 7 Abs 1 Z 1 und 3), die 1,5 m abwaschbarer Wand und die Lüftung (§ 7 Abs 2 und 3), die Töpfe statt Baby-WC in
+Handtuchspender (§ 7 Abs 1 Z 1 und 3), die 1,5 m abwaschbarer Wand, das Verbot von Teppichen und Matten und die Lüftung (§ 7 Abs 2 und 3), die Töpfe statt Baby-WC in
 Kleinkindergruppen (§ 7 Abs 4, `toilettenMindestzahl` berücksichtigt das nicht); das Handwaschbecken der Küche (§ 8 Abs 1); die
 sinngemäße Anwendung in Schulgebäuden (§ 9a); der Widerruf der Nachsicht und die Nachsicht von der Bodenfläche bis 31. Dezember 2012
 (§ 16 Abs 3 und 3a WKGG); Projekte mit Abweichungen (§ 3 Abs 1b WKGG).

@@ -46,7 +46,7 @@ Nicht abgefragt: die Suche nach dem Gesetzestitel bei LVwG und VfGH.
 ## Befunde
 
 * **Ohne Grund bleibt die Verschwiegenheit (`ohne_grund_verschwiegen`):** Verwandtschaft allein ist in § 25 Abs 2 kein Grund.
-* **Zustimmung genügt (`entbindung_genuegt`):** Hat die betroffene Person entbunden, gilt die Pflicht nicht.
+* **Zustimmung genügt (`wwpg_entbindung_genuegt`):** Hat die betroffene Person entbunden, gilt die Pflicht nicht.
 
 ## Nicht modelliert
 
@@ -56,7 +56,7 @@ Der Hinweis an das Personal (§ 25 Abs 3), die fachgerechte Verwahrung (§ 21 Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 25, 26 WWPG (Landesrecht Wien): Verschwiegenheit mit Ausnahmen, Patientenbrief, Arzneimittelvorrat | `ohne_grund_verschwiegen`, `entbindung_genuegt`
+-- Modultabelle: §§ 21, 25, 26 WWPG (Landesrecht Wien): Verschwiegenheit mit Ausnahmen, Patientenbrief, Arzneimittelvorrat | `ohne_grund_verschwiegen`, `wwpg_entbindung_genuegt`
 
 namespace AustrianLawLean.WrWWPG.Betriebspflichten
 
@@ -99,7 +99,7 @@ def befreit (o : Offenbarung) : Wertung :=
 theorem ohne_grund_verschwiegen : befreit musterOhneGrund = .nein := by decide
 
 /-- **Die Entbindung oder eine Auskunftspflicht genügt**, gleich was sonst vorliegt. -/
-theorem entbindung_genuegt (o : Offenbarung) (h : o.entbunden = true ∨ o.auskunftspflicht = true) : befreit o = .ja := by
+theorem wwpg_entbindung_genuegt (o : Offenbarung) (h : o.entbunden = true ∨ o.auskunftspflicht = true) : befreit o = .ja := by
   obtain ⟨a, b, e, ent, i, u, v⟩ := o
   cases e <;> cases u <;> cases a <;> cases ent <;> cases v <;> simp_all [befreit, Wertung.und, Wertung.oder, ofBool]
 
