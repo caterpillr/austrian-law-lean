@@ -2622,6 +2622,10 @@
       "dateien": [
         "AustrianLawLean/ASVG/Faelligkeit58.lean",
         "AustrianLawLean/ASVG/Verzugszinsen59.lean"
+      ],
+      "historisch": [
+        "NOR40124929",
+        "NOR40185259"
       ]
     },
     {
@@ -2726,6 +2730,17 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASVG/Auftraggeberhaftung67a.lean"
+      ],
+      "historisch": [
+        "NOR40099732",
+        "NOR40118687",
+        "NOR40120588",
+        "NOR40154290",
+        "NOR40154291",
+        "NOR40174075",
+        "NOR40174074",
+        "NOR40211045",
+        "NOR40218979"
       ]
     },
     {

@@ -18,7 +18,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* OGH 15. 11. 2001 (RS0115819, `ECLI:AT:OGH0002:2001:RS0115819`): »kann vom nachzuzahlenden Entgelt nicht mehr als ein nicht periodenkongruenter (= nicht auf die nachzuzahlenden Entgelte entfallender) Sozialversicherungsbeitrag in Abzug gebracht werden«. Für bereits ausgezahltes Entgelt: neben dem laufenden höchstens ein weiterer Beitrag, zusammen zwei Zeiträume. Umgesetzt in `nachzahlungAbzug`.
+* OGH 15. 11. 2001 (RS0115819, `ECLI:AT:OGH0002:2001:RS0115819`): »Aus § 60 Abs 1 ASVG ergeben sich keinerlei Beschränkungen für den Abzug der auf nachzuzahlendes Entgelt entfallenden Sozialversicherungsbeträge.« Und zum schon ausgezahlten Entgelt: »kann vom nachzuzahlenden Entgelt nicht mehr als ein nicht periodenkongruenter (= nicht auf die nachzuzahlenden Entgelte entfallender) Sozialversicherungsbeitrag in Abzug gebracht werden, und dieser eine Beitrag auch nur, wenn die nachträgliche Entrichtung nicht vom Dienstgeber verschuldet worden ist.« Diese Unterscheidung steht nicht im Wortlaut, sie ist Rechtsprechung. Umgesetzt in `abzugZulaessig` und `nachzahlungAbzug`; neben dem laufenden höchstens ein weiterer Beitrag, zusammen zwei Zeiträume.
+* OGH 24. 11. 1993, 9 ObA 222/93 (`ECLI:AT:OGH0002:1993:009OBA00222.93.1124.000`): Wird mit der verspäteten Entgeltzahlung der darauf entfallende Anteil abgezogen, »kommt es zu keiner Belastung des laufenden Entgelts durch einen nicht periodenkongruent vorgenommenen Abzug«.
 * OGH (RS0083985, `ECLI:AT:OGH0002:1993:RS0083985`): »ist nicht die Fälligkeit des nächsten Entgeltes, sondern der Zeitpunkt der nächsten Zahlung zu verstehen«. Umgesetzt als Eingabe der nächsten Zahlung.
 * OGH (RS0083973, `ECLI:AT:OGH0002:1988:RS0083973`): Verschuldeter Verzug mit der gesamten Entgeltzahlung nimmt das Abzugsrecht ebenso wie verschuldeter Verzug nur beim Abzug.
 
@@ -36,6 +37,7 @@ Abrechnungsvereinbarungen (§ 62).
 
 ## Stellen
 
+@nicht-modelliert p61/abs3: ein Rechtsmittel gegen die Anordnung hat keine aufschiebende Wirkung; die Anordnung wirkt unabhängig davon, darum keine Eingabe
 @nicht-modelliert p61/abs1/satz3: Befugnis des Trägers, den Betriebsratsobmann um Mitwirkung zu ersuchen, ohne Rechtsfolge
 @nicht-modelliert p62/abs1: Auskunftsanspruch auf Verlangen ohne weitere Voraussetzung; die Auskunft wirkt in § 67 Abs 4 Satz 2
 @nicht-modelliert p62/abs2: Ermächtigung zu Vereinbarungen über die Form der Abrechnung
@@ -50,23 +52,29 @@ namespace AustrianLawLean.ASVG.Lohnabzug60
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 60 Abs 1 Satz 1 und 2: Darf der Dienstgeber den Beitragsteil noch vom Barentgelt abziehen? Bis zur auf die Fälligkeit
-    nächstfolgenden Entgeltzahlung `ja`; danach nur, wenn die nachträgliche Entrichtung nicht vom Dienstgeber verschuldet ist
-    (unverschuldet); sonst ist das Recht verloren.
+/-- § 60 Abs 1 Satz 1 und 2: Darf der Dienstgeber den Beitragsteil noch vom Barentgelt abziehen? aufNachgezahltesEntgelt:
+    Der Beitrag entfällt auf das Entgelt, das gerade nachgezahlt wird, dann ohne Beschränkung (OGH RS0115819,
+    Rechtsprechung). Sonst bis zur auf die Fälligkeit nächstfolgenden Entgeltzahlung `ja` (auch bei Verschulden), danach nur,
+    wenn die nachträgliche Entrichtung nicht vom Dienstgeber verschuldet ist (unverschuldet).
 
     @key p60/abs1/satz1
     @key p60/abs1/satz2 -/
-def abzugZulaessig (abzugstag naechsteZahlung : Datum) (unverschuldet : Wertung) : Wertung :=
-  if abzugstag.le naechsteZahlung then .ja else unverschuldet
+def abzugZulaessig (aufNachgezahltesEntgelt : Bool) (abzugstag naechsteZahlung : Datum) (unverschuldet : Wertung) : Wertung :=
+  if aufNachgezahltesEntgelt || abzugstag.le naechsteZahlung then .ja else unverschuldet
 
-/-- § 60 Abs 1 Satz 3: Nachzahlung ohne Verschulden: bei einer Entgeltzahlung höchstens die Beiträge zweier
-    Lohnzahlungszeiträume (zweiZeitraeume, in Cent). nachzahlung ist der nachgeholte, laufend der laufende Beitragsteil.
-    Der laufende Beitrag zählt mit (OGH RS0115819): Passt beides zusammen unter die Grenze, gilt das Verschulden (unverschuldet),
-    sonst `nein`. Ist die Nachzahlung verschuldet, `nein`.
+/-- § 60 Abs 1 Satz 2 und 3: Darf der Dienstgeber bei dieser Zahlung neben dem laufenden Beitrag (laufend) den nachgeholten
+    Beitrag (nachholbetrag) abziehen? Beträge in Cent, zweiZeitraeume ist die Summe der Beiträge zweier Lohnzahlungszeiträume.
+    Der laufende Beitrag allein ist immer abziehbar (Satz 1), ebenso der Beitrag auf das gerade nachgezahlte Entgelt
+    (RS0115819) und das rechtzeitige Abziehen bei der nächsten Zahlung. Für schon abzugsfrei ausgezahltes Entgelt später gilt
+    die Grenze samt laufendem Beitrag; darunter entscheidet das Verschulden.
 
     @key p60/abs1/satz3 -/
-def nachzahlungAbzug (unverschuldet : Wertung) (nachzahlung laufend zweiZeitraeume : Nat) : Wertung :=
-  if nachzahlung + laufend ≤ zweiZeitraeume then unverschuldet else .nein
+def nachzahlungAbzug (aufNachgezahltesEntgelt : Bool) (abzugstag naechsteZahlung : Datum) (unverschuldet : Wertung)
+    (nachholbetrag laufend zweiZeitraeume : Nat) : Wertung :=
+  if aufNachgezahltesEntgelt || nachholbetrag == 0 || abzugstag.le naechsteZahlung ||
+      decide (nachholbetrag + laufend ≤ zweiZeitraeume) then
+    abzugZulaessig (aufNachgezahltesEntgelt || nachholbetrag == 0) abzugstag naechsteZahlung unverschuldet
+  else .nein
 
 /-- Wie der Dienstgeber den Beitragsteil einziehen kann. -/
 inductive Einzugsweg where
@@ -99,14 +107,13 @@ inductive Zahlweise where
   | getrennt
   deriving DecidableEq, Repr
 
-/-- § 61 Abs 1 und 3: Der Träger darf widerruflich anordnen, dass rückständige Dienstgeber nur ihren Teil zahlen und die
-    Versicherten ihren selbst an den Zahltagen. Ein Rechtsmittel dagegen hat keine aufschiebende Wirkung. Eine Anordnung ohne
-    Rückstand ist nicht gedeckt, ihre Wirkung bis zu einer Aufhebung wird nicht beantwortet (`none`).
+/-- § 61 Abs 1: Der Träger darf widerruflich anordnen, dass rückständige Dienstgeber nur ihren Teil zahlen und die
+    Versicherten ihren selbst an den Zahltagen. Eine Anordnung ohne Rückstand ist nicht gedeckt, ihre Wirkung bis zu einer
+    Aufhebung wird nicht beantwortet (`none`).
 
     @key p61/abs1/satz1
-    @key p61/abs1/satz2
-    @key p61/abs3 -/
-def zahlweise (angeordnet imRueckstand _rechtsmittel : Bool) : Option Zahlweise :=
+    @key p61/abs1/satz2 -/
+def zahlweise (angeordnet imRueckstand : Bool) : Option Zahlweise :=
   if !angeordnet then some .dienstgeberGesamt
   else if imRueckstand then some .getrennt
   else none
@@ -117,18 +124,28 @@ def zahlweise (angeordnet imRueckstand _rechtsmittel : Bool) : Option Zahlweise 
 def bekanntgabeErfuellt (dauernderAushang hinweisBeiJederZahlung : Bool) : Bool :=
   dauernderAushang && hinweisBeiJederZahlung
 
-/-- Bis zur nächsten Zahlung `ja`, einen Tag danach nur ohne Verschulden. -/
+/-- Bis zur nächsten Zahlung `ja`, einen Tag danach nur ohne Verschulden. Auf das nachgezahlte Entgelt immer. -/
 theorem asvg_abzugsrecht60 :
-    abzugZulaessig ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ .nein = .ja ∧
-    abzugZulaessig ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .nein = .nein ∧
-    abzugZulaessig ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .ja = .ja ∧
-    abzugZulaessig ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .offen = .offen := by decide
+    abzugZulaessig false ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ .nein = .ja ∧
+    abzugZulaessig false ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .nein = .nein ∧
+    abzugZulaessig false ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .ja = .ja ∧
+    abzugZulaessig false ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ .offen = .offen ∧
+    abzugZulaessig true ⟨2027, 3, 16⟩ ⟨2026, 3, 15⟩ .nein = .ja := by decide
 
-/-- Grenze bei 200 Euro für zwei Zeiträume. -/
+/-- Zwölf Monate nachbezahlte Überstunden: auf sie selbst unbeschränkt, auch bei Verschulden. Für schon ausgezahltes Entgelt
+    Grenze bei 200 Euro für zwei Zeiträume; der laufende Beitrag bleibt immer abziehbar. -/
 theorem asvg_nachzahlungAbzug60 :
-    nachzahlungAbzug .ja 10000 10000 20000 = .ja ∧ nachzahlungAbzug .ja 10001 10000 20000 = .nein ∧
-    nachzahlungAbzug .ja 20000 0 20000 = .ja ∧ nachzahlungAbzug .ja 20001 0 20000 = .nein ∧
-    nachzahlungAbzug .nein 0 0 20000 = .nein ∧ nachzahlungAbzug .offen 1 1 20000 = .offen := by decide
+    let spaet : Datum := ⟨2026, 3, 16⟩
+    let naechste : Datum := ⟨2026, 3, 15⟩
+    nachzahlungAbzug true spaet naechste .nein 120000 10000 20000 = .ja ∧
+    nachzahlungAbzug false spaet naechste .ja 10000 10000 20000 = .ja ∧
+    nachzahlungAbzug false spaet naechste .ja 10001 10000 20000 = .nein ∧
+    nachzahlungAbzug false spaet naechste .ja 20000 0 20000 = .ja ∧
+    nachzahlungAbzug false spaet naechste .ja 20001 0 20000 = .nein ∧
+    nachzahlungAbzug false spaet naechste .nein 1 10000 20000 = .nein ∧
+    nachzahlungAbzug false spaet naechste .nein 0 30000 20000 = .ja ∧
+    nachzahlungAbzug false naechste naechste .nein 15000 10000 20000 = .ja ∧
+    nachzahlungAbzug false spaet naechste .offen 1 1 20000 = .offen := by decide
 
 /-- Leistungen Dritter und Verdienstentgang führen je für sich zur Vereinbarung. -/
 theorem asvg_einzugsweg60 :
@@ -139,13 +156,10 @@ theorem asvg_einzugsweg60 :
 theorem asvg_sonderbeitragAbzug60 :
     sonderbeitragAbzugZulaessig .sonderzahlung = true ∧ sonderbeitragAbzugZulaessig .laufendesEntgelt = false := by decide
 
-/-- Ein Rechtsmittel ändert die Zahlweise nicht (§ 61 Abs 3). -/
-theorem asvg_anordnungOhneAufschub61 (a r : Bool) : zahlweise a r true = zahlweise a r false := rfl
-
 /-- Anordnung bei Rückstand trennt die Zahlung; ohne Anordnung zahlt der Dienstgeber alles. -/
 theorem asvg_getrennteEinzahlung61 :
-    zahlweise true true false = some .getrennt ∧ zahlweise false true false = some .dienstgeberGesamt ∧
-    zahlweise true false false = none := by decide
+    zahlweise true true = some .getrennt ∧ zahlweise false true = some .dienstgeberGesamt ∧
+    zahlweise true false = none := by decide
 
 /-- Aushang und Hinweis müssen beide vorliegen. -/
 theorem asvg_bekanntgabe61 :

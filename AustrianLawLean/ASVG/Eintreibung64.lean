@@ -42,6 +42,7 @@ Der Tag, nach dem sich die Geltung von § 65 Abs 3 richtet, ist Eingabe; welcher
 
 ## Nicht modelliert
 
+Die befristete Sperre der Eintreibung und der Insolvenzanträge für März bis Mai 2020 (§ 733 Abs 3 ASVG).
 Die Anfechtung selbst nach der Insolvenzordnung, die Sicherung nach §§ 232 und 233 BAO, das Zusammenfassen der Beiträge im
 Ausweis und die Verteilung der eingehobenen Kostenersätze.
 

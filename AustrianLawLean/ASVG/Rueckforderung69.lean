@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.APG.Pensionskonto
 
 /-!
 # ASVG: Rückforderung und Erstattung von Beiträgen (§§ 69 bis 70b ASVG)
@@ -17,8 +18,8 @@ Zitate:
   zu erstatten“
 
 **Geltung:** Für Beiträge vor dem 1. Jänner 2019 gelten die §§ 70 und 70a in der Fassung vom 31. Dezember 2019 (Schlussbestimmung
-zum ASVG); das Modell rechnet die Erstattung erst ab den Beitragsjahren 2019. Die Höchstbeitragsgrundlage ist nur für 2026 und 2027
-belegt (`ASVG.Beitragsgrundlage`).
+zum ASVG). Die Höchstbeitragsgrundlage ist nur für 2026 und 2027 belegt (`ASVG.Beitragsgrundlage`); nur für diese Beitragsjahre
+rechnet das Modell die Überschreitung.
 
 ## Rechtsprechung
 
@@ -31,7 +32,8 @@ Abgefragt: `ASVG §69 Abs1`, VwGH, 30 Treffer, zehn geladen; eine ausgewertet.
 **Wortlaut:**
 * § 69 Abs 1 Satz 3 unterbricht die Verjährung durch Einleitung eines Verwaltungsverfahrens ‚bis zu‘ Anerkenntnis oder
   Rechtskraft; das Modell liest, dass danach fünf Jahre neu laufen.
-* § 70 Abs 2 Satz 2 verweist bei Anwendung des APG auf dessen Überschreitungsbetrag; diesen rechnet das Modell nicht.
+* § 70 Abs 2 Satz 2 spricht vom Antrag nur im Fall ohne ganzjährige Versicherung; ob das APG anzuwenden ist (§ 1 Abs 3 APG), ist
+  Eingabe.
 
 ## Annahmen
 
@@ -39,7 +41,7 @@ Beitragsgrundlagen, Monate und Beiträge sind Eingaben; die Aufwertung ist in de
 
 ## Nicht modelliert
 
-§ 12 APG, das Anfrageverfahren des § 69 Abs 5, die Verweisung des § 70 Abs 4 auf das Bundesbezügegesetz, die Aufwertungsfaktoren
+Der Kontoprozentsatz des APG, das Anfrageverfahren des § 69 Abs 5, die Verweisung des § 70 Abs 4 auf das Bundesbezügegesetz, die Aufwertungsfaktoren
 und die Zuständigkeit nach den Richtlinien.
 
 ## Stellen
@@ -173,13 +175,23 @@ def pvErstattung (beitraegeAufUeberschreitung : Nat) : Option Nat :=
 def erstattungsfrist (jahrDerEntrichtung : Nat) : Option Datum :=
   if jahrDerEntrichtung < 2019 then none else some ⟨jahrDerEntrichtung + 1, 6, 30⟩
 
-/-- § 70 Abs 2 Satz 2: Bei Anwendung des APG wird nur der Überschreitungsbetrag nach § 12 Abs 1 APG erstattet. War nicht das
-    ganze Jahr pflichtversichert, wird auf Antrag die Jahreshöchstbeitragsgrundlage aus den Monaten gebildet; sonst gilt § 12 APG
-    (`none`).
+/-- § 70 Abs 2 Satz 2: Maßgebliche Grenze der Pensionsversicherung in Cent. Ist das APG anzuwenden (apgAnzuwenden), gilt die
+    Jahreshöchstbeitragsgrundlage des § 12 Abs 1 Satz 2 APG (420fache der täglichen); bei nicht ganzjähriger Versicherung nur
+    auf Antrag die Summe der Monatswerte. Ohne APG die Monatssumme des § 70 Abs 1.
 
     @key p70/abs2/satz2 -/
-def apgHoechstgrundlage (ganzesJahrPflichtversichert antrag : Bool) (hbgTag : Nat) (monate : List Nat) : Option Nat :=
-  if !ganzesJahrPflichtversichert && antrag then some (hoechstsumme hbgTag monate) else none
+def massgeblicheGrenze (apgAnzuwenden ganzesJahrPflichtversichert antrag : Bool) (hbgTag : Nat) (monate : List Nat) : Nat :=
+  if apgAnzuwenden && (ganzesJahrPflichtversichert || !antrag) then
+    AustrianLawLean.APG.Pensionskonto.jahreshoechstbeitragsgrundlage hbgTag
+  else hoechstsumme hbgTag monate
+
+/-- § 70 Abs 1 und 2: Überschreitungsbetrag, auf den die Erstattung in der Pensionsversicherung gerechnet wird; `none` für ein
+    Jahr ohne belegte Höchstbeitragsgrundlage.
+
+    @key p70/abs2/satz2 -/
+def pvUeberschreitung (apgAnzuwenden ganzesJahrPflichtversichert antrag : Bool) (jahr summeGrundlagen : Nat)
+    (monate : List Nat) : Option Nat :=
+  (hbgTagJahr jahr).map (fun h => summeGrundlagen - massgeblicheGrenze apgAnzuwenden ganzesJahrPflichtversichert antrag h monate)
 
 /-- § 70 Abs 5 Satz 1 und 2: Erstattung bei Karenzurlaub aus einem pensionsversicherungsfreien Dienstverhältnis.
 
@@ -270,10 +282,15 @@ theorem asvg_erstattungsfrist70 :
     erstattungsfrist 2026 = some ⟨2027, 6, 30⟩ ∧ erstattungsfrist 2019 = some ⟨2020, 6, 30⟩ ∧ erstattungsfrist 2018 = none := by
   decide
 
-/-- APG: Monatssumme nur auf Antrag bei Teiljahr. -/
+/-- APG: ganzes Jahr und Teiljahr ohne Antrag die 420fache Tagesgrundlage, Teiljahr mit Antrag die Monate, ohne APG die
+    Monate. Zwei Monate 2026 mit 17 000 Euro: ohne Antrag nichts über der Grenze, mit Antrag 830 Euro. -/
 theorem asvg_apg70 :
-    apgHoechstgrundlage false true 100 [1, 2] = some 7000 ∧ apgHoechstgrundlage true true 100 [1] = none ∧
-    apgHoechstgrundlage false false 100 [1] = none := by decide
+    massgeblicheGrenze true true false 100 [1, 2] = 42000 ∧ massgeblicheGrenze true true true 100 [1] = 42000 ∧
+    massgeblicheGrenze true false false 100 [1] = 42000 ∧ massgeblicheGrenze true false true 100 [1, 2] = 7000 ∧
+    massgeblicheGrenze false false false 100 [1, 2] = 7000 ∧
+    pvUeberschreitung true false false 2026 1700000 [1, 2] = some 0 ∧
+    pvUeberschreitung true false true 2026 1700000 [1, 2] = some 83000 ∧
+    pvUeberschreitung true false true 2025 1700000 [1, 2] = none := by decide +kernel
 
 /-- Alle Voraussetzungen des Karenzfalls, Satz halbiert, Monate fallen weg. -/
 theorem asvg_karenz70 :

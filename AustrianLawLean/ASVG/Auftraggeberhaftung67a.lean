@@ -19,8 +19,10 @@ Zitate:
 * **§ 67e Schlussteil:** „Außer Betracht bleiben dabei jeweils Beitragsrückstände bis zu 500 €.“
 
 **Geltung:** Die 32 % bei Arbeitskräfteüberlassung (§ 67a Abs 1 und Abs 3 Z 2, BGBl. I Nr. 107/2025) gelten seit 1. Jänner
-2026 (§ 821 ASVG); bis zum 31. Dezember 2025 nennt § 67a in der gelesenen Vorfassung nur 20 %.
-Wie weit die 20 % zurückreichen, ist nicht geprüft: Vor dem 31. Dezember 2025 antwortet das Modell nicht.
+2026 (§ 821 ASVG). Die Abs 1 bis 3 lauten in allen Fassungen vom 1. September 2009 bis zum 31. Dezember 2025 gleich (nur
+ein Gedankenstrich geändert) und nennen 20 %: Vorfassungen, historisch, `NOR40099732`, `NOR40118687`, `NOR40120588`,
+`NOR40154290`, `NOR40154291`, `NOR40174075`, `NOR40174074`, `NOR40211045`, `NOR40218979`. Vor dem 1. September 2009 antwortet
+das Modell nicht.
 
 ## Rechtsprechung
 
@@ -123,10 +125,10 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 /-- Seit diesem Tag gilt für Arbeitskräfteüberlassung 32 %. -/
 def stichtag2026 : Datum := ⟨2026, 1, 1⟩
 
-/-- Ältester gelesener Stand. -/
-def aeltesterStand : Datum := ⟨2025, 12, 31⟩
+/-- Inkrafttreten der Auftraggeberhaftung (§ 635 Abs 1 ASVG, Verordnung BGBl. II Nr. 216/2009). -/
+def aeltesterStand : Datum := ⟨2009, 9, 1⟩
 
-/-- § 67a Abs 1: Prozentsatz der Haftung am Tag tag; `none` vor dem ältesten gelesenen Stand. -/
+/-- § 67a Abs 1: Prozentsatz der Haftung am Tag tag; `none` vor dem 1. September 2009. -/
 def haftungssatzProzent (tag : Datum) (ueberlassung : Bool) : Option Nat :=
   if tag.lt aeltesterStand then none
   else if ueberlassung && !tag.lt stichtag2026 then some 32
@@ -181,7 +183,7 @@ structure Zahlung where
   ueberlassung : Bool
 
 /-- § 67a Abs 3: Entfällt die Haftung? Auf der HFU-Gesamtliste, oder 20 % (Überlassung 32 %) des zu leistenden Werklohnes
-    gleichzeitig mit der Leistung an das Dienstleistungszentrum. `none` vor dem ältesten gelesenen Stand.
+    gleichzeitig mit der Leistung an das Dienstleistungszentrum. `none` vor dem 1. September 2009.
 
     @key p67a/abs3/satz1
     @key p67a/abs3/z1
@@ -337,12 +339,13 @@ def hfuAufnahmeEinzel (gsvgPflicht nurMangelsDienstnehmer : Bool) (offeneBeitrae
     @key p67e/z2 -/
 def hfuStreichungEinzel (offeneBeitraege : Nat) : Bool := decide (50000 < offeneBeitraege)
 
-/-- Höchstbetrag: ab 2026 bei Überlassung 32 %, davor und bei Bauleistungen 20 %; vor dem gelesenen Stand keine Antwort. -/
+/-- Höchstbetrag: ab 2026 bei Überlassung 32 %, davor und bei Bauleistungen 20 %; vor September 2009 keine Antwort. -/
 theorem asvg_haftungshoechstbetrag67a :
     haftungshoechstbetrag ⟨2026, 1, 1⟩ false 100000 = some 20000 ∧
     haftungshoechstbetrag ⟨2026, 1, 1⟩ true 100000 = some 32000 ∧
     haftungshoechstbetrag ⟨2025, 12, 31⟩ true 100000 = some 20000 ∧
-    haftungshoechstbetrag ⟨2025, 12, 30⟩ true 100000 = none := by decide +kernel
+    haftungshoechstbetrag ⟨2009, 9, 1⟩ false 100000 = some 20000 ∧
+    haftungshoechstbetrag ⟨2009, 8, 31⟩ false 100000 = none := by decide +kernel
 
 /-- Fällig bis zum Monatsende der Zahlung. -/
 theorem asvg_beitragErfasst67a :
@@ -367,7 +370,8 @@ theorem asvg_befreiung67a :
     haftungEntfaellt ⟨2026, 2, 1⟩ ⟨false, 20000, 100000, false, false⟩ = some false ∧
     haftungEntfaellt ⟨2026, 2, 1⟩ ⟨false, 20000, 100000, true, true⟩ = some false ∧
     haftungEntfaellt ⟨2026, 2, 1⟩ ⟨false, 32000, 100000, true, true⟩ = some true ∧
-    haftungEntfaellt ⟨2025, 1, 1⟩ ⟨true, 0, 1, true, false⟩ = none := by decide +kernel
+    haftungEntfaellt ⟨2025, 1, 1⟩ ⟨true, 0, 1, true, false⟩ = some true ∧
+    haftungEntfaellt ⟨2009, 8, 31⟩ ⟨true, 0, 1, true, false⟩ = none := by decide +kernel
 
 /-- Der Vortag zählt nur bei Einsicht und Unmöglichkeit. -/
 theorem asvg_listentag67a :

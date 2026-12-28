@@ -27,8 +27,8 @@ Zu §§ 73a bis 84e nicht abgefragt.
 ## Spannungen
 
 **Wortlaut:**
-* § 76 Abs 1 Z 3 und Z 2 tragen denselben Anmerkungshinweis (Anm. 2); die Jahreswerte der Anmerkung passen zur Z 2 (Ausgangswert
-  17,44 €). Für Z 3 (22,14 €) gibt das Modell darum keine Jahreswerte aus.
+* § 76 Abs 1 Z 3 und Z 2 tragen denselben Anmerkungshinweis (Anm. 2). Die Werte passen zu beiden: 22,14 € mit den
+  Aufwertungszahlen ab 2013 fortgeschrieben (§ 108 Abs 6) ergibt 2017 bis 2026 genau die Werte der Anmerkung.
 * § 76 Abs 2 spricht in lit c Satz 4 von ‚nächstfolgenden Kalenderjahres‘; das Modell liest das Jahr nach dem Jahr des Wirksamwerdens.
 
 ## Befunde
@@ -69,7 +69,6 @@ und die Ermessensfälle.
 @nicht-modelliert p75a/abs3/satz1: Aufwandersatz des Bundes, Überweisung (Katalog-Regel)
 @nicht-modelliert p75a/abs3/satz2: Aufwandersatz des Bundes, Überweisung (Katalog-Regel)
 @nicht-modelliert p75a/abs3/satz3: Aufwandersatz des Bundes, Überweisung (Katalog-Regel)
-@nicht-modelliert p76/abs1/z3: Ausgangsbetrag mit jährlicher Aufwertung, Jahreswerte nicht belegt (siehe Spannungen)
 @nicht-modelliert p76/abs2/litc/satz5: Erhöhung von Amts wegen oder auf Antrag bei geänderten Verhältnissen, ohne Betrag
 @nicht-modelliert p76/abs2/litc/satz6: Wirkung nur für die Zukunft
 @nicht-modelliert p76/abs3/satz1: Berücksichtigung von Unterhaltspflichten bei der Wertung der Verhältnisse
@@ -314,6 +313,12 @@ def bglKvAllgemein (jahr : Nat) : Option Nat :=
 def bglKvStudierende (jahr : Nat) : Option Nat :=
   jahreswert [2505, 2578, 2630, 2712, 2801, 2860, 2949, 3052, 3244, 3481] jahr
 
+/-- § 76 Abs 1 Z 3: Beitragsgrundlage je Tag für Selbstversicherte nach § 16 Abs 2a und 2b (Anm. 2, dieselben Werte wie für
+    Studierende; 2013 bis 2016 nicht belegt).
+
+    @key p76/abs1/z3 -/
+def bglKvPar16Abs2a (jahr : Nat) : Option Nat := bglKvStudierende jahr
+
 /-- Umstände der Ausnahmen nach § 76 Abs 1 Z 2. -/
 structure Studium where
   einkommenUeberGrenze : Bool
@@ -338,7 +343,8 @@ def studierendeZahlenAllgemein (s : Studium) : Bool :=
 
 /-- § 76 Abs 2 lit c Satz 1 bis 3: Zulässige herabgesetzte Grundlage: auf Antrag, wenn gerechtfertigt; nie unter der
     Studierendengrundlage; in Sozialhilfe- und Wohlfahrtsfondsfällen gilt Z 1; bei Antrag der Gegenseite (lit b) mindestens der
-    Unterhalt. `none` bei Studierenden nach Z 2 (Abs 4), offen bei offener Wertung.
+    Unterhalt. Nur eine niedrigere als die nach Z 1 kommt in Betracht, darum höchstens z1. `none` bei Studierenden nach Z 2
+    (Abs 4), offen bei offener Wertung.
 
     @key p76/abs2/satz1
     @key p76/abs2/lita
@@ -352,7 +358,7 @@ def herabgesetzteBgl (studierendeNachZ2 : Bool) (gerechtfertigt : Wertung) (sozi
   if studierendeNachZ2 then none
   else if sozialhilfeOderFonds then some z1
   else match gerechtfertigt with
-    | .ja => some (max (max beantragt z2) (unterhaltLitB.getD 0))
+    | .ja => some (min (max (max beantragt z2) (unterhaltLitB.getD 0)) z1)
     | .nein => some z1
     | .offen => none
 
@@ -407,14 +413,16 @@ def mitFaktor (bgl : Rat) (hbgBeitragsjahr hbgHerkunftsjahr : Nat) : Rat := bgl 
 def mindestBglWeiter (jahr : Nat) : Option Nat :=
   jahreswert [2601, 2676, 2730, 2815, 2908, 2969, 3061, 3168, 3368, 3614] jahr
 
-/-- § 76a Abs 4 Satz 1: Herabsetzung auf Antrag, wenn gerechtfertigt, nicht unter die Mindestgrundlage.
+/-- § 76a Abs 3 und Abs 4 Satz 1: Grundlage bei Antrag auf Herabsetzung: wenn gerechtfertigt, die beantragte, höchstens die
+    ermittelte; die Mindestgrundlage darf auch die ermittelte nicht unterschreiten (Abs 3). Ist die Wertung offen, steht das
+    Ergebnis nur fest, wenn die ermittelte die Mindestgrundlage nicht übersteigt.
 
     @key p76a/abs4/satz1 -/
 def herabgesetzteBglWeiter (gerechtfertigt : Wertung) (ermittelt beantragt mindest : Nat) : Option Nat :=
   match gerechtfertigt with
   | .ja => some (max (min beantragt ermittelt) mindest)
-  | .nein => some ermittelt
-  | .offen => none
+  | .nein => some (max ermittelt mindest)
+  | .offen => if ermittelt ≤ mindest then some mindest else none
 
 /-- § 76a Abs 6: Fortschreibung zum 1. Jänner: Faktor neue durch alte Höchstbeitragsgrundlage, auf Cent gerundet, höchstens die um ein
     Sechstel erhöhte Höchstbeitragsgrundlage.
@@ -549,7 +557,9 @@ theorem asvg_herabsetzung76 :
     herabgesetzteBgl false .ja true 5000 24956 3481 none = some 24956 ∧
     herabgesetzteBgl false .nein false 5000 24956 3481 none = some 24956 ∧
     herabgesetzteBgl false .offen false 5000 24956 3481 none = none ∧
-    herabgesetzteBgl true .ja false 5000 24956 3481 none = none := by decide
+    herabgesetzteBgl true .ja false 5000 24956 3481 none = none ∧
+    herabgesetzteBgl false .ja false 30000 24956 3481 none = some 24956 ∧
+    herabgesetzteBgl false .ja false 5000 24956 3481 (some 30000) = some 24956 := by decide
 
 /-- Wirkungszeitraum, auch über den Jahreswechsel. -/
 theorem asvg_herabsetzungZeitraum76 :
@@ -572,7 +582,8 @@ theorem asvg_weiterBgl76a :
 theorem asvg_fortschreibung76a :
     herabgesetzteBglWeiter .ja 20000 1000 3614 = some 3614 ∧ herabgesetzteBglWeiter .ja 20000 5000 3614 = some 5000 ∧
     herabgesetzteBglWeiter .ja 20000 30000 3614 = some 20000 ∧ herabgesetzteBglWeiter .nein 20000 5000 3614 = some 20000 ∧
-    herabgesetzteBglWeiter .offen 20000 5000 3614 = none ∧ fortschreibung 10000 23600 23100 = 10216 ∧
+    herabgesetzteBglWeiter .offen 20000 5000 3614 = none ∧ herabgesetzteBglWeiter .nein 1000 5000 3614 = some 3614 ∧
+    herabgesetzteBglWeiter .offen 3614 5000 3614 = some 3614 ∧ fortschreibung 10000 23600 23100 = 10216 ∧
     fortschreibung 100000 23100 23100 = 26950 := by decide
 
 /-- Selbstversicherung UV: beidseitige Grenze. -/
@@ -614,7 +625,9 @@ theorem asvg_jahreswerte76 :
     (List.range 10).map (fun i => bglKvStudierende (2017 + i)) =
       [2505, 2578, 2630, 2712, 2801, 2860, 2949, 3052, 3244, 3481].map some ∧
     (List.range 10).map (fun i => mindestBglWeiter (2017 + i)) =
-      [2601, 2676, 2730, 2815, 2908, 2969, 3061, 3168, 3368, 3614].map some := by decide +kernel
+      [2601, 2676, 2730, 2815, 2908, 2969, 3061, 3168, 3368, 3614].map some ∧
+    (List.range 10).map (fun i => bglKvPar16Abs2a (2017 + i)) = (List.range 10).map (fun i => bglKvStudierende (2017 + i)) ∧
+    bglKvPar16Abs2a 2016 = none ∧ bglKvPar16Abs2a 2027 = none := by decide +kernel
 
 /-- Untergrenze der Unfallversicherung je Jahr, auf den Cent. -/
 theorem asvg_satzungsMindest76b :

@@ -39,7 +39,7 @@ Abgefragt: `ASVG §68 Abs1`, VwGH, 269 Treffer, zehn geladen; zwei ausgewertet.
 ## Annahmen
 
 Höchstens eine Unterbrechung und eine Hemmung; Hemmungstage werden an das rechnerische Ende angehängt. Ein Ereignis nach Ablauf
-der Frist unterbricht und hemmt nicht.
+der Frist unterbricht und hemmt nicht. Eine noch andauernde Hemmung hat kein Ende (`bis` = `none`).
 
 ## Nicht modelliert
 
@@ -69,13 +69,13 @@ inductive Meldung where
   | nie
 
 /-- § 68 Abs 1 Satz 1 und 2: Beginn der Feststellungsverjährung: die Fälligkeit; bei verspäteter Meldung erst der Tag der
-    Meldung; ohne Meldung gar nicht (`none`).
+    Meldung (Satz 2 schiebt den Beginn nur hinaus, also der spätere der beiden Tage); ohne Meldung gar nicht (`none`).
 
     @key p68/abs1/satz1
     @key p68/abs1/satz2 -/
 def fristbeginn (faellig : Datum) : Meldung → Option Datum
   | .fristgerecht => some faellig
-  | .verspaetet am => some am
+  | .verspaetet am => some (if am.lt faellig then faellig else am)
   | .nie => none
 
 /-- § 68 Abs 1 Satz 1 und 3: Jahre der Feststellungsverjährung. Fünf, wenn keine oder unrichtige Angaben gemacht wurden, die bei
@@ -89,25 +89,31 @@ def feststellungsJahre (angabenFehlerhaft : Bool) (erkennbar : Wertung) : Option
     | .nein => some 3
     | .offen => none
 
-/-- Verlängert ein rechnerisches Ende um die Tage einer Hemmung (von, bis), die vor dem Ende begonnen hat. -/
-def mitHemmung (beginn ende : Datum) : Option (Datum × Datum) → Datum
-  | none => ende
-  | some (vn, bs) =>
-    if ende.lt vn then ende
-    else
-      let ab := if vn.lt beginn then beginn else vn
-      ende.plusTage (bs.toTag - ab.toTag)
+/-- Verlängert ein rechnerisches Ende um die Tage einer Hemmung (von, bis), die vor dem Ende begonnen hat. Dauert sie noch an
+    (bis = none), gibt es noch kein Ende (`none`). -/
+def mitHemmung (beginn ende : Datum) : Option (Datum × Option Datum) → Option Datum
+  | none => some ende
+  | some (vn, bis) =>
+    if ende.lt vn then some ende
+    else match bis with
+      | none => none
+      | some bs =>
+        let ab := if vn.lt beginn then beginn else vn
+        some (ende.plusTage (bs.toTag - ab.toTag))
 
 /-- § 68 Abs 1 Satz 4 und 5, Abs 2 Satz 2: Rechnerisches Fristende mit Hemmung und einer Unterbrechung (Tag der Kenntnis). Die
     Unterbrechung lässt die Frist neu laufen, wenn sie vor dem Ende liegt.
 
     @key p68/abs1/satz4
     @key p68/abs1/satz5 -/
-def fristende (beginn : Datum) (jahre : Nat) (unterbrechung : Option Datum) (hemmung : Option (Datum × Datum)) : Datum :=
-  let erstes := mitHemmung beginn (beginn.plusJahre jahre) hemmung
-  match unterbrechung with
-  | some u => if beginn.le u && u.le erstes then mitHemmung u (u.plusJahre jahre) hemmung else erstes
-  | none => erstes
+def fristende (beginn : Datum) (jahre : Nat) (unterbrechung : Option Datum) (hemmung : Option (Datum × Option Datum)) :
+    Option Datum :=
+  match mitHemmung beginn (beginn.plusJahre jahre) hemmung with
+  | none => none
+  | some erstes =>
+    match unterbrechung with
+    | some u => if beginn.le u && u.le erstes then mitHemmung u (u.plusJahre jahre) hemmung else some erstes
+    | none => some erstes
 
 /-- Ereignisse der Feststellungsverjährung. -/
 structure Lauf where
@@ -116,15 +122,19 @@ structure Lauf where
   angabenFehlerhaft : Bool
   erkennbar : Wertung
   unterbrechung : Option Datum
-  hemmung : Option (Datum × Datum)
+  hemmung : Option (Datum × Option Datum)
 
-/-- § 68 Abs 1: Kann die Verpflichtung am Tag tag noch festgestellt werden? Ohne Meldung `ja`; ist die Erkennbarkeit offen,
-    `ja` oder `nein`, wenn drei und fünf Jahre übereinstimmen. -/
+/-- § 68 Abs 1: Kann die Verpflichtung am Tag tag noch festgestellt werden? Ohne Meldung `ja`; solange ein Verfahren anhängig ist,
+    das vor dem Ende begonnen hat, nie verjährt; ist die Erkennbarkeit offen, `ja` oder `nein`, wenn drei und fünf Jahre
+    übereinstimmen. -/
 def feststellungNochMoeglich (k : Fristkalender) (l : Lauf) (tag : Datum) : Wertung :=
   match fristbeginn l.faellig l.meldung with
   | none => .ja
   | some b =>
-    let bei (j : Nat) : Wertung := inFristVerschiebungOffen k (fristende b j l.unterbrechung l.hemmung) tag
+    let bei (j : Nat) : Wertung :=
+      match fristende b j l.unterbrechung l.hemmung with
+      | none => .ja
+      | some e => inFristVerschiebungOffen k e tag
     match feststellungsJahre l.angabenFehlerhaft l.erkennbar with
     | some j => bei j
     | none => if bei 3 = bei 5 then bei 3 else .offen
@@ -136,9 +146,11 @@ def feststellungNochMoeglich (k : Fristkalender) (l : Lauf) (tag : Datum) : Wert
     @key p68/abs2/satz2
     @key p68/abs2/satz3 -/
 def einforderungNochMoeglich (k : Fristkalender) (verstaendigung : Datum) (massnahme : Option Datum)
-    (zahlungserleichterung : Option (Datum × Datum)) (insolvenzEroeffnet : Bool) (tag : Datum) : Wertung :=
+    (zahlungserleichterung : Option (Datum × Option Datum)) (insolvenzEroeffnet : Bool) (tag : Datum) : Wertung :=
   if insolvenzEroeffnet then .offen
-  else inFristVerschiebungOffen k (fristende verstaendigung 2 massnahme zahlungserleichterung) tag
+  else match fristende verstaendigung 2 massnahme zahlungserleichterung with
+    | none => .ja
+    | some e => inFristVerschiebungOffen k e tag
 
 /-- § 68 Abs 3: Ist die Verjährungseinrede gegen das Pfandrecht ausgeschlossen? Innerhalb von 30 Jahren nach der Eintragung;
     danach greift diese Ausnahme nicht.
@@ -170,7 +182,8 @@ def einbringungZulaessig (nachentrichtungVerjaehrterBeitraege : Bool) : Bool := 
 /-- Verspätete Meldung verschiebt den Beginn, ohne Meldung gibt es keinen. -/
 theorem asvg_fristbeginn68 :
     fristbeginn ⟨2023, 3, 31⟩ .fristgerecht = some ⟨2023, 3, 31⟩ ∧
-    fristbeginn ⟨2023, 3, 31⟩ (.verspaetet ⟨2024, 1, 10⟩) = some ⟨2024, 1, 10⟩ ∧ fristbeginn ⟨2023, 3, 31⟩ .nie = none := by
+    fristbeginn ⟨2023, 3, 31⟩ (.verspaetet ⟨2024, 1, 10⟩) = some ⟨2024, 1, 10⟩ ∧
+    fristbeginn ⟨2026, 1, 31⟩ (.verspaetet ⟨2026, 1, 5⟩) = some ⟨2026, 1, 31⟩ ∧ fristbeginn ⟨2023, 3, 31⟩ .nie = none := by
   decide
 
 /-- Fünf Jahre nur bei erkennbar fehlerhaften Angaben. -/
@@ -195,13 +208,26 @@ theorem asvg_feststellung68 :
 theorem asvg_ohneMeldung68 (k : Fristkalender) (tag : Datum) :
     feststellungNochMoeglich k ⟨⟨2000, 1, 31⟩, .nie, true, .ja, none, none⟩ tag = .ja := rfl
 
-/-- Unterbrechung lässt neu laufen, nach Ablauf nicht; Hemmung verlängert um ihre Tage. -/
+/-- Unterbrechung lässt neu laufen, nach Ablauf nicht; Hemmung verlängert um ihre Tage; ein anhängiges Verfahren hat noch
+    kein Ende. -/
 theorem asvg_unterbrechung68 :
-    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2025, 1, 15⟩) none = ⟨2028, 1, 15⟩ ∧
-    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2026, 4, 1⟩) none = ⟨2026, 3, 31⟩ ∧
-    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2024, 1, 1⟩, ⟨2024, 4, 10⟩)) = ⟨2026, 7, 9⟩ ∧
-    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2026, 5, 1⟩, ⟨2026, 6, 1⟩)) = ⟨2026, 3, 31⟩ ∧
-    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2023, 1, 1⟩, ⟨2023, 4, 30⟩)) = ⟨2026, 4, 30⟩ := by decide +kernel
+    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2025, 1, 15⟩) none = some ⟨2028, 1, 15⟩ ∧
+    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2026, 4, 1⟩) none = some ⟨2026, 3, 31⟩ ∧
+    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2024, 1, 1⟩, some ⟨2024, 4, 10⟩)) = some ⟨2026, 7, 9⟩ ∧
+    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2026, 5, 1⟩, some ⟨2026, 6, 1⟩)) = some ⟨2026, 3, 31⟩ ∧
+    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2023, 1, 1⟩, some ⟨2023, 4, 30⟩)) = some ⟨2026, 4, 30⟩ ∧
+    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2024, 1, 1⟩, none)) = none ∧
+    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2025, 1, 1⟩) (some (⟨2024, 1, 1⟩, none)) = none ∧
+    fristende ⟨2023, 3, 31⟩ 3 (some ⟨2025, 1, 1⟩) (some (⟨2027, 1, 1⟩, none)) = none ∧
+    fristende ⟨2023, 3, 31⟩ 3 none (some (⟨2027, 1, 1⟩, none)) = some ⟨2026, 3, 31⟩ := by decide +kernel
+
+/-- Fälligkeit 2023, Verfahren seit 2024 noch anhängig: auch 2035 nicht verjährt; bei Zahlungserleichterung ebenso. -/
+theorem asvg_anhaengig68 :
+    feststellungNochMoeglich (argKalender .offen)
+      { faellig := ⟨2023, 3, 31⟩, meldung := .fristgerecht, angabenFehlerhaft := false, erkennbar := .nein,
+        unterbrechung := none, hemmung := some (⟨2024, 1, 1⟩, none) } ⟨2035, 1, 8⟩ = .ja ∧
+    einforderungNochMoeglich (argKalender .offen) ⟨2024, 7, 1⟩ none (some (⟨2025, 1, 1⟩, none)) false ⟨2035, 1, 8⟩ = .ja := by
+  decide +kernel
 
 /-- Einforderung: Verständigung am 1. Juli 2024, zwei Jahre; Mahnung unterbricht; Insolvenz lässt offen. -/
 theorem asvg_einforderung68 :
