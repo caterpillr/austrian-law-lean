@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 Das Gesetz gilt seit 1. September 2024 (§ 60 Abs 1). Die Ziffern 4 der Kompetenzbereiche (Verordnung von Arzneimitteln und
 Medizinprodukten) und die Verordnungsermächtigungen der §§ 6, 9, 12, 15, 18, 21 und 24 gelten erst seit 1. September 2025
-(§ 60 Abs 2). Funktionen mit einem Tag geben für Tage vor dem 1. September 2024 `none`; das MTD-Gesetz 1992 ist nicht modelliert.
+(§ 60 Abs 2). Funktionen mit einem Tag geben für frühere Tage als den 1. September 2024 `none`; das MTD-Gesetz 1992 ist nicht modelliert.
 
 ## Rechtsprechung
 
