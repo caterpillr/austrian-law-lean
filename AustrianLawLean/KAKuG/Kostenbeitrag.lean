@@ -270,12 +270,20 @@ example :
     wienTagessatz wien { erwachsene with fondskrankenanstalt := false } = 1414 := by
   decide
 
+/-- Beispiele für die Grenzen: Ab dem 18. Geburtstag fallen alle Beiträge an. Wer in der allgemeinen Klasse nicht sozialversichert ist,
+    zahlt keinen davon. -/
+example :
+    tagessatz grundsatz { erwachsene with alter := 18 } = 581 ∧ tagessatz grundsatz { erwachsene with alter := 17 } = 0 ∧
+    tagessatz grundsatz { erwachsene with sozialversichert := false } = 0 := by
+  decide
+
 /-- Beispiele (§ 46a Abs 2a Wr. KAG): Einzelperson mit 853,06 Euro berechtigt, mit 853,07 Euro nicht; Ehepaar mit 1 200 Euro
     berechtigt; mit einem Kind mit Familienbeihilfe erhöht sich die Grenze der Einzelperson auf 980,06 Euro. -/
 example :
     wienErmaessigtBerechtigt false 85306 0 = true ∧ wienErmaessigtBerechtigt false 85307 0 = false ∧
     wienErmaessigtBerechtigt true 120000 0 = true ∧ wienErmaessigtBerechtigt false 98006 1 = true ∧
-    wienErmaessigtBerechtigt false 98007 1 = false := by
+    wienErmaessigtBerechtigt false 98007 1 = false ∧ wienErmaessigtBerechtigt true 120001 0 = false ∧
+    wienErmaessigtBerechtigt false 110706 2 = true ∧ wienErmaessigtBerechtigt false 110707 2 = false := by
   decide
 
 /-- Beispiele für den Betrag: Zehn Tage in Wien kosten 155,90 Euro; wer schon 25 Tage im Jahr verrechnet hat, zahlt nur
@@ -292,6 +300,7 @@ def tagessatzImSpital (sp : Gebuehren.Spital) (s : Saetze) (p : Pflegling) : Opt
 /-- **Welche Spitäler:** Der Kostenbeitrag gilt in öffentlichen und gemeinnützigen Spitälern. -/
 theorem kostenbeitrag_in_welchem_spital :
     tagessatzImSpital .oeffentlich grundsatz erwachsene = some 581 ∧ tagessatzImSpital .gemeinnuetzig grundsatz erwachsene = some 581 ∧
+    tagessatzImSpital .oeffentlich grundsatz { erwachsene with fondskrankenanstalt := false } = some 581 ∧
     tagessatzImSpital .sonstigesPrivat grundsatz erwachsene = none := by decide
 
 /-- Umstand, der von den Beiträgen befreien kann. -/
