@@ -67,7 +67,7 @@ Gegenstand der Novelle LGBl. Nr. 87/2013 (§ 46a Abs 1 nennt nur § 12 Abs 1) un
 
 * **Die Totgeburt zeigt die Ärztin oder Hebamme an, auch wenn schon angezeigt wurde
   (`totgeburt_aerztin_immer`, ausgewiesen).**
-* **Kann eine Person aus dem Haushalt unverzüglich anzeigen, muss es die Wohnungsinhaberin nicht (`rang_nach_frueherem`).**
+* **Kann eine Person aus dem Haushalt unverzüglich anzeigen, muss es bei einem Tod am Wohnsitz die Wohnungsinhaberin nicht (`rang_nach_frueherem`).**
 
 ## Rechtsprechung
 
@@ -91,10 +91,10 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 @nicht-modelliert 20000024/p12/abs1: Zuständigkeit für die Anordnung und Kostentragung, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p13/abs1: Anforderungen an den Obduktionsraum, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p13/abs4: Vernähen und Reinigen der Leiche, in diesem Paket nicht modelliert
-@nicht-modelliert 20000024/p4/abs1/satz1: unverzügliche Anzeige an die Gemeinde, ohne Zahl oder Frist
+@nicht-modelliert 20000024/p4/abs1/satz1: Frist ‚unverzüglich‘ und die zuständige Gemeinde werden nicht gerechnet; `zugang` nennt nur die Stelle
 @nicht-modelliert 20000024/p4/abs1/satz2: Verständigung der Totenbeschau durch die Gemeinde, ohne Zahl oder Frist
 @nicht-modelliert 20000024/p5/abs1/satz1: unverzügliche und unentgeltliche Übermittlung des Behandlungsscheins, in diesem Paket nicht modelliert
-@nicht-modelliert 20000024/p10/abs2/satz1: amtliches Formblatt, ohne eigene Rechtsfolge
+@nicht-modelliert 20000024/p10/abs2/satz1: Führung je Gemeinde nach amtlichem Formblatt, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p10/abs2/satz3: Anmerkung zur Fassung, kein Regelungsgehalt
 @nicht-modelliert 20000024/p12/abs2/satz3: Verständigung und Teilnahmerecht bei der Obduktion, in diesem Paket nicht modelliert
 @nicht-modelliert 20000024/p13/abs3/satz1: Inhalt der Obduktionsniederschrift, in diesem Paket nicht modelliert
@@ -129,13 +129,14 @@ def Stufe.rang : Stufe → Nat
   | .hausbesitzerOderVerwalter => 3
 
 /-- § 4 Abs 3 lit a: Trifft die Anzeigepflicht eine Person der Stufe `s`? `faehig t`: Eine Person der Stufe `t` ist vorhanden
-und zur unverzüglichen Anzeige in der Lage.
+und zur unverzüglichen Anzeige in der Lage. Ist eine früher genannte Person dazu in der Lage, ist es `nein`. Sonst `ja`,
+wenn `faehig s`; ist auch das nicht der Fall, `offen`: Der Text schränkt nur nach den früher genannten Personen ein.
 @key 20000024/p4/abs3/lita -/
-def pflichtigAmWohnsitz (stichtag : Datum) (faehig : Stufe → Bool) (s : Stufe) : Option Bool :=
+def pflichtigAmWohnsitz (stichtag : Datum) (faehig : Stufe → Bool) (s : Stufe) : Option Wertung :=
   ab inKraft stichtag <|
-    faehig s &&
-      [Stufe.angehoerigeImHaushalt, .wohnungsgenossenOderPflege, .wohnungsinhaber, .hausbesitzerOderVerwalter].all
-        (fun t => decide (s.rang ≤ t.rang) || !faehig t)
+    if [Stufe.angehoerigeImHaushalt, .wohnungsgenossenOderPflege, .wohnungsinhaber, .hausbesitzerOderVerwalter].any
+        (fun t => decide (t.rang < s.rang) && faehig t) then .nein
+    else if faehig s then .ja else .offen
 
 /-- Wo der Tod eingetreten ist. -/
 inductive Sterbeort where
@@ -159,7 +160,7 @@ fähig, sagt der Text nicht, ob lit c (‚in allen übrigen Fällen‘) eingreif
 def anzeigepflichtig (stichtag : Datum) (ort : Sterbeort) (faehig : Stufe → Bool) (a : Anzeiger) : Option Wertung :=
   ab inKraft stichtag <|
     match ort, a with
-    | .wohnsitz, .stufe s => Wertung.ofBool ((pflichtigAmWohnsitz stichtag faehig s).getD false)
+    | .wohnsitz, .stufe s => (pflichtigAmWohnsitz stichtag faehig s).getD .offen
     | .wohnsitz, .erstfinder =>
         if faehig .angehoerigeImHaushalt || faehig .wohnungsgenossenOderPflege || faehig .wohnungsinhaber ||
           faehig .hausbesitzerOderVerwalter then .nein else .offen
@@ -225,7 +226,7 @@ def beschauBekleidetZulaessig (stichtag : Datum) (todZweifelsfrei ursacheZweifel
 /-! ## § 10 und § 11: Protokoll und Papiere -/
 
 /-- § 10 Abs 2: Muss die Gemeinde das Totenbeschauprotokoll an diesem Tag noch aufbewahren? `beginn`: Beginn der zehn Jahre
-(vom Gesetz nicht genannt).
+(vom Gesetz nicht genannt). Die monatliche Übergabe an die Gemeinde aus demselben Satz rechnet das nicht.
 @key 20000024/p10/abs2/satz2 -/
 def protokollAufzubewahren (beginn tag : Datum) : Option Bool :=
   ab inKraft tag (Datum.le tag (Datum.plusJahre beginn 10))
@@ -317,13 +318,13 @@ def obduktionsrechtGilt (stichtag : Datum) (e : Eingriff) : Option Wertung :=
 /-- **Satz:** Ist eine Person einer früheren Stufe in der Lage anzuzeigen, trifft die spätere Stufe keine Pflicht. -/
 theorem rang_nach_frueherem (faehig : Stufe → Bool) (frueher spaeter : Stufe) (h : frueher.rang < spaeter.rang)
     (hf : faehig frueher = true) :
-    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ faehig spaeter = some false := by
+    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ faehig spaeter = some .nein := by
   have hk : Datum.le inKraft ⟨2026, 3, 1⟩ = true := by decide
   unfold pflichtigAmWohnsitz ab
   rw [ite_eq_left hk]
   cases frueher <;> cases spaeter <;> simp [Stufe.rang] at h <;> simp [Stufe.rang, hf]
 
-example : pflichtigAmWohnsitz ⟨2026, 3, 1⟩ (fun _ => true) .wohnungsinhaber = some false :=
+example : pflichtigAmWohnsitz ⟨2026, 3, 1⟩ (fun _ => true) .wohnungsinhaber = some .nein :=
   rang_nach_frueherem _ .angehoerigeImHaushalt .wohnungsinhaber (by decide) rfl
 
 /-! ## Beispiele -/
@@ -333,9 +334,9 @@ def ohneHaushalt : Stufe → Bool
   | .angehoerigeImHaushalt | .wohnungsgenossenOderPflege => false
   | .wohnungsinhaber | .hausbesitzerOderVerwalter => true
 
-example : pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .wohnungsinhaber = some true ∧
-    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .hausbesitzerOderVerwalter = some false ∧
-    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .angehoerigeImHaushalt = some false := by decide
+example : pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .wohnungsinhaber = some .ja ∧
+    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .hausbesitzerOderVerwalter = some .nein ∧
+    pflichtigAmWohnsitz ⟨2026, 3, 1⟩ ohneHaushalt .angehoerigeImHaushalt = some .offen := by decide
 example : pflichtigAmWohnsitz ⟨2010, 9, 16⟩ ohneHaushalt .wohnungsinhaber = none := by decide
 example : anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt .anstaltsleitung = some .ja ∧
     anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt ohneHaushalt (.stufe .wohnungsinhaber) = some .nein ∧

@@ -56,7 +56,8 @@ der Bürgermeister die Umbettung anordnen?
 Betreiber selbst Leichenreste und Urnen in eine andere Anlage bringen; tut er das nicht, trägt es ihm der Bürgermeister auf. -/
 theorem frage_ktn_umbettung_alt :
     AustrianLawLean.KtnBStG.Anlagen.umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
-    AustrianLawLean.KtnBStG.Anlagen.sorgeFuerReste ⟨2019, 8, 1⟩ false false = some .buergermeister := by decide +kernel
+    AustrianLawLean.KtnBStG.Anlagen.sorgeFuerReste ⟨2019, 8, 1⟩ true false = some .rechtstraeger ∧
+    AustrianLawLean.KtnBStG.Anlagen.sorgeFuerReste ⟨2019, 8, 1⟩ false true = some .bescheidAnRechtstraeger := by decide +kernel
 
 /-- **Frage:** Ein kirchlicher Friedhof in der Steiermark will Sie nicht aufnehmen, weil Sie einen anderen Glauben haben. Am
 Sterbeort gibt es weder einen Friedhof Ihrer Religionsgemeinschaft noch einen Gemeindefriedhof. Darf er das?

@@ -234,13 +234,15 @@ def ankunftErfuellt (stichtag : Datum) (a : Ankunft) : Option Bool :=
 /-- § 31: Ist die Enterdigung regelgerecht? Soll die Leiche überführt werden, muss die Bewilligung zur Überführung zugleich
 mit der zur Enterdigung erteilt sein (Satz 1) und bei der Enterdigung der den Auflagen entsprechende Sarg bereitstehen
 (Satz 2) und die Leiche bzw. die Leichenreste sofort darin aufgenommen werden. Ohne geplante Überführung verlangt § 31
-nichts. Bei einer behördlich angeordneten Enterdigung (§ 29 Abs 1) gibt es keine Enterdigungsbewilligung; wie § 31 dann
-gilt, ist offen (`none`).
+nichts. Bei einer behördlich angeordneten Enterdigung (§ 29 Abs 1) gibt es keine Enterdigungsbewilligung; wie Satz 1 dann
+gilt, ist offen (`none`). Satz 2 (Sarg bereit, sofort aufnehmen) gilt auch dann: Fehlt eines davon, ist das Ergebnis
+`some false`.
 @key 20000024/p31 -/
 def enterdigungRegelgerecht (stichtag : Datum)
     (ueberfuehrungGeplant behoerdlichAngeordnet zugleichBewilligt sargBereit sofortAufgenommen : Bool) :
     Option Bool :=
-  if ueberfuehrungGeplant && behoerdlichAngeordnet then none
+  if ueberfuehrungGeplant && behoerdlichAngeordnet && sargBereit && sofortAufgenommen then none
+  else if ueberfuehrungGeplant && behoerdlichAngeordnet then ab inKraft stichtag false
   else ab inKraft stichtag (!ueberfuehrungGeplant || (zugleichBewilligt && sargBereit && sofortAufgenommen))
 
 /-! ## Sätze -/
@@ -326,6 +328,8 @@ example : enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true true = s
     enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true false true = some false ∧
     enterdigungRegelgerecht ⟨2026, 3, 1⟩ true false true true false = some false ∧
     enterdigungRegelgerecht ⟨2026, 3, 1⟩ false false false false false = some true ∧
-    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true true = none := by decide
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true true = none ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false false true = some false ∧
+    enterdigungRegelgerecht ⟨2026, 3, 1⟩ true true false true false = some false := by decide
 
 end AustrianLawLean.StmkLBG.Ueberfuehrung

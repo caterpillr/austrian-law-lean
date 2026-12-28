@@ -78,7 +78,8 @@ def fassung12 : Datum := ⟨2012, 7, 1⟩
 def fassung22 : Datum := ⟨2012, 12, 21⟩
 
 /-- § 12 Abs 2: Deckt die Bürgschaft den Rückstand, der an `faellig` fällig war, wenn der Anspruch aus ihr an `geltend` erhoben wird? Endet der
-    Zeitraum auf einen Samstag, Sonntag oder Feiertag, ist bis zum nächsten Werktag `offen`. `none` vor der Fassung und für einen noch nicht
+    Zeitraum auf einen Samstag, Sonntag oder Feiertag, ist bis zum nächsten Werktag `offen`. Die drei Jahre sind eine Höchstgrenze: `ja`
+    heißt nur, dass sich die Bürgschaft auf den Rückstand beziehen darf. `none` vor der Fassung und für einen noch nicht
     fälligen Betrag.
     @key 20000205/p12/abs2 -/
 def rueckstandGedeckt (k : Fristkalender) (faellig geltend : Datum) : Option Wertung :=
@@ -104,7 +105,8 @@ def zahlungNachBedingung (stichtag : Datum) (v : Verlangen) : Option Wertung :=
     if !v.bedingungenErfuellt then .nein
     else
       match v.vollstreckbarSeit with
-      | some t => Wertung.ofBool (Datum.lt (Datum.plusMonate t 6) stichtag)
+      | some t =>
+        if Datum.lt (Datum.plusMonate t 6) stichtag then .ja else if v.vomTitelAbgesehen then .offen else .nein
       | none => if v.vomTitelAbgesehen then .offen else .nein
 
 /-- § 12 Abs 1 Satz 1 und 2: Entspricht der zu verbürgende Kapitalmarktkredit dem § 6 Abs 5? `none`, wenn es kein Kapitalmarktkredit ist (dazu
@@ -122,18 +124,18 @@ inductive Sicherstellung where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1 und 5: Genügt die Form der Sicherstellung? Ohne grundbücherliches Eigentum oder Baurecht gilt Abs 5 (andere geeignete Weise).
-    Die Treuhanderklärung genügt nur vorläufig, wenn die sofortige Einverleibung nicht möglich oder nicht zweckmäßig ist. Beim Eigentümer
-    ist eine andere Sicherstellung `offen`, weil nach Abs 4 die grundbücherliche bis zu einer festgelegten Höhe entfallen kann.
+    Die Treuhanderklärung genügt vorläufig, wenn die sofortige Einverleibung nicht möglich oder nicht zweckmäßig ist. Sonst ist sie, wie
+    jede andere Sicherstellung beim Eigentümer, `offen`, weil nach Abs 4 die grundbücherliche bis zu einer festgelegten Höhe entfallen kann.
     @key 20000205/p22/abs1
     @key 20000205/p22/abs5 -/
-def sicherstellungZulaessig (stichtag : Datum) (grundbuecherlicherEigentuemer sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
+def sicherstellungZulaessig (stichtag : Datum) (eigentuemerOderBauberechtigt sofortigeEinverleibungUnmoeglichOderUnzweckmaessig : Bool)
     (s : Sicherstellung) (geeignet : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassung22 then none
   else some <|
-    if grundbuecherlicherEigentuemer then
+    if eigentuemerOderBauberechtigt then
       match s with
       | .pfandrecht => .ja
-      | .treuhanderklaerung => Wertung.ofBool sofortigeEinverleibungUnmoeglichOderUnzweckmaessig
+      | .treuhanderklaerung => if sofortigeEinverleibungUnmoeglichOderUnzweckmaessig then .ja else .offen
       | .andere => .offen
     else
       match s with
@@ -141,7 +143,8 @@ def sicherstellungZulaessig (stichtag : Datum) (grundbuecherlicherEigentuemer so
       | .treuhanderklaerung => .offen
       | .pfandrecht => .offen
 
-/-- § 22 Abs 3: Darf das Land den Vorrang für ein anderes Pfandrecht einräumen?
+/-- § 22 Abs 3: Darf das Land den Vorrang für ein anderes Pfandrecht einräumen? Der Text nennt nur notwendige Bedingungen: `ja` heißt
+    nur, dass Abs 3 nicht entgegensteht.
     @key 20000205/p22/abs3 -/
 def vorrangEinraeumbar (stichtag : Datum) (nachErstfinanzierungsplanErforderlich sicherstellungGegeben : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassung22 then none
@@ -191,7 +194,7 @@ theorem sechs_monate_grenze :
 
 theorem sicherstellung_beispiele :
     sicherstellungZulaessig heute2026 true false .pfandrecht .offen = some .ja ∧
-    sicherstellungZulaessig heute2026 true false .treuhanderklaerung .offen = some .nein ∧
+    sicherstellungZulaessig heute2026 true false .treuhanderklaerung .offen = some .offen ∧
     sicherstellungZulaessig heute2026 true true .treuhanderklaerung .offen = some .ja ∧
     sicherstellungZulaessig heute2026 true true .andere .ja = some .offen ∧
     sicherstellungZulaessig heute2026 false false .andere .ja = some .ja ∧

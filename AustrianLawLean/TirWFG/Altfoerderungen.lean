@@ -28,12 +28,11 @@ Abgefragt am 28. Dezember 2026 (RIS): VwGH ‚Wohnbauförderungsgesetz Tirol Eig
 Treffer, keiner zum TWFG 1991), Justiz ‚Eigenmittelersatzdarlehen‘ (21 Treffer, die zehn neuesten gelesen) und ‚Wohnbauförderung Tirol
 Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauförderungsbeirat‘ (kein Treffer). Die Volltexte sind nach den
 Suchworten durchgesehen; keiner wendet § 45 an. Das OLG Innsbruck (17. April 2025, 1 R 7/25a, ECLI:AT:OLG0819:2025:00100R00007.25A.0417.000,
-zweite Instanz) stützt sich auf § 25 TWFG 1991: Nach acht Jahren und voller Rückzahlung muss das Land die Löschung des Veräußerungsverbotes
+zweite Instanz) stützt sich auf § 25 TWFG 1991: Nach acht Jahren, voller Rückzahlung und ohne weitere Zuschüsse muss das Land die Löschung des Veräußerungsverbotes
 bewilligen (vgl. `Eigentum.loeschungsAnspruch`).
 Norm-Abfragen ‚TWFG 1991 §6‘, ‚§12‘, ‚§45‘ und ‚WohnbauförderungsG Tir 1991‘ (VwGH, Justiz): kein Treffer. Volltext VwGH ‚Tiroler
 Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modellierten Bestimmungen aus. Nach VwGH 9. Juni 1994, 94/06/0100
-(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt; das Modell verschiebt Fristen daher nach der
-Zivilrechtsregel, nicht nach dem AVG.
+(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt.
 
 ## Lesarten
 
@@ -49,11 +48,13 @@ Zivilrechtsregel, nicht nach dem AVG.
 
 ## Befunde
 
-* **Beim Eigenmittelersatzdarlehen hält die Löschung an, auch wenn § 25 Abs 5 nicht gilt** (`loeschung_emd_offen`): Für Förderungen nach den
+* **Beim Eigenmittelersatzdarlehen bleibt die Löschung gesperrt, auch wenn § 25 Abs 5 nicht gilt** (`loeschung_emd_offen`): Für Förderungen nach den
   Gesetzen 1968 und 1984 sagt `Eigentum.loeschungsAnspruch` nichts (`none`), Abs 2 verbietet aber die Einwilligung, solange das Darlehen nicht
   zur Gänze zurückgezahlt ist.
 
 ## Nicht modelliert
+
+* Die weiteren in § 45 Abs 5 genannten Förderungen (frühere Gesetze außer den in `Gesetz` geführten) kennt das Modell nicht einzeln.
 
 * Der Inhalt der früheren Gesetze selbst (Abs 1, 4 und 8): Das Modell sagt nur, welches Recht gilt.
 * Abs 2 Satz 1 (§ 2 Abs 2 „kann“ bei der Endabrechnung), Abs 6 (Organe), Abs 7 (Auflösung eines Fonds), Abs 11 (Verweisungen).
@@ -162,8 +163,9 @@ inductive Quelle where
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 1, 4, 5, 8 und 9: Nach welchem Recht ist die Frage für eine Förderung nach einem früheren Gesetz zu beurteilen? `zugesichert`:
-    Vor dem 1. Oktober 1991 wurde eine schriftliche Zusicherung erteilt (Abs 1, 4) bzw. eine Förderung gewährt (Abs 5, 8, 9).
+    Unter dem früheren Gesetz wurde eine schriftliche Zusicherung erteilt (Abs 1, 4) bzw. eine Förderung gewährt (Abs 5, 8, 9).
     @key 20000205/p45/abs1
+    @key 20000205/p45/abs4
     @key 20000205/p45/abs5/satz1
     @key 20000205/p45/abs9/satz1 -/
 def regelQuelle (heute : Datum) (g : Gesetz) (zugesichert : Bool) (b : Bestimmung) : Option Quelle :=
@@ -202,11 +204,6 @@ def mindestFoerderung (heute : Datum) (g : Gesetz) (inAussichtGestelltAm : Datum
     @key 20000205/p45/abs3 -/
 def mindestflaecheAusgenommen (heute baubewilligtAm : Datum) : Option Bool :=
   if Datum.lt heute fassung45 then none else some (Datum.lt baubewilligtAm inkrafttreten)
-
-/-- § 45 Abs 4: Für Zusicherungen nach dem Gesetz 1954 gelten die dort genannten Vorschriften dieses alten Gesetzes weiter.
-    @key 20000205/p45/abs4 -/
-def quelle1954 (heute : Datum) (schriftlicheZusicherung : Bool) : Option Quelle :=
-  if Datum.lt heute fassung45 then none else some (if schriftlicheZusicherung then .frueher else .nichtGeregelt)
 
 /-- § 45 Abs 5 Satz 2: Bei Beihilfen für Wohnungen mit alter Bundesförderung zählt auch das Eigenmittelersatzdarlehen zum Wohnungsaufwand.
     @key 20000205/p45/abs5/satz2 -/
@@ -254,8 +251,7 @@ theorem quellen_beispiele :
     regelQuelle heute2026 .stadterneuerung true .par25Abs2bis4 = some .frueher ∧
     regelQuelle heute2026 .landeswohnbaufonds true .par25Abs5 = some .frueher ∧
     regelQuelle heute2026 .wfg1984 false .par25Abs2bis4 = some .nichtGeregelt ∧
-    regelQuelle ⟨2017, 9, 30⟩ .wfg1984 true .wohnbeihilfe = none ∧
-    quelle1954 heute2026 true = some .frueher ∧ quelle1954 heute2026 false = some .nichtGeregelt := by decide
+    regelQuelle ⟨2017, 9, 30⟩ .wfg1984 true .wohnbeihilfe = none := by decide
 
 /-- Muster: Verbot seit 2000, Kredit zurückgezahlt, keine begünstigte Rückzahlung. -/
 def musterLoeschung : Eigentum.Loeschung :=

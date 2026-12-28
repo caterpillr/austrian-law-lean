@@ -73,7 +73,7 @@ Zu diesen Bestimmungen keine einschlägige Entscheidung gefunden: Wortsuche am 2
 @nicht-modelliert 10000046/p11/t1/satz1: Überschrift, kein Regelungsgehalt
 @nicht-modelliert 10000046/p11/abs5: Mitteilung der Todesursache an den Totenbeschauer, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p5/t1/satz1: Anforderung und Inhalt des Behandlungsberichts, in diesem Paket nicht modelliert
-@nicht-modelliert 10000046/p9/abs2/satz1: Verordnung der Landesregierung über die Höhe der Vergütung
+@nicht-modelliert 10000046/p9/abs2/satz1: Verordnung der Landesregierung über die Höhe der Vergütung, im ersten Quartal jedes Jahres neu festzusetzen; die Frist rechnet dieses Paket nicht
 @nicht-modelliert 10000046/p9/abs2/satz2: Indexreihe der Anpassung, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p9/abs2/satz3: Ausgangsmonat der Indexzahl, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p11/abs3/satz2: Entgelt für die Einrichtungen des Rechtsträgers, in diesem Paket nicht modelliert

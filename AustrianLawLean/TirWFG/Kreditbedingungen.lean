@@ -42,8 +42,7 @@ Veräußerungsverbot‘ (sechs Treffer, alle gelesen), VwGH und LVwG ‚Wohnbauf
 Suchworten durchgesehen; keiner wendet eine der hier modellierten Bestimmungen an.
 Norm-Abfragen ‚TWFG 1991 §6‘, ‚§12‘, ‚§45‘ und ‚WohnbauförderungsG Tir 1991‘ (VwGH, Justiz): kein Treffer. Volltext VwGH ‚Tiroler
 Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modellierten Bestimmungen aus. Nach VwGH 9. Juni 1994, 94/06/0100
-(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt; das Modell verschiebt Fristen daher nach der
-Zivilrechtsregel, nicht nach dem AVG.
+(Beschluss), werden Förderungen nach diesem Gesetz nicht in der Hoheitsverwaltung gewährt.
 
 ## Lesarten
 
@@ -195,7 +194,7 @@ def z1 (k : Kredit) : Bool :=
 def z5 (k : Kredit) : Bool := !k.errichtungEigentumswohnungen || k.pfandaufteilungZugestimmt
 
 /-- § 6 Abs 5: Erfüllt der Kredit eine der lit a bis c? `none`, wo das Modell nicht entscheidet: beim Fixzins unter fünf Jahren (er erfüllt
-    lit b nicht, ob er unter lit c fällt, hängt von seinem Sollzins ab; dann als `sonstig` angeben) und beim zinsenlosen Kredit, der die
+    lit b nicht; verfehlt er Z 1 oder Z 2, ist es `false`, sonst hängt lit c von seinem Sollzins ab, dann als `sonstig` angeben) und beim zinsenlosen Kredit, der die
     Z 2 bis 4 nicht alle erfüllt (ob sie ohne Zinsen gelten, ist offen).
     @key 20000205/p6/abs5 -/
 def kreditZulaessig (stichtag : Datum) (k : Kredit) : Option Bool :=
@@ -204,7 +203,8 @@ def kreditZulaessig (stichtag : Datum) (k : Kredit) : Option Bool :=
   else
     match k.art with
     | .bausparOderWbib => some true
-    | .fixzins m => if m < 60 then none else some (z1 k && k.zinsenDekursiv)
+    | .fixzins m =>
+      if m < 60 then (if !k.zinsenlos && !(z1 k && k.zinsenDekursiv) then some false else none) else some (z1 k && k.zinsenDekursiv)
     | .sonstig s e =>
       let z2bis4 := k.zinsenDekursiv && decide (s ≤ hoechstsatz e) && k.anpassungVereinbart
       if k.zinsenlos then (if z2bis4 then some true else none) else some (z1 k && z2bis4)

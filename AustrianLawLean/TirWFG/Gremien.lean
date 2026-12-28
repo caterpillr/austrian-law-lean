@@ -23,7 +23,8 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag (der Sitzung, der Einberufung, der Neuwahl) und antworten vor dem 1. Jänner 2024 mit `none`; § 40 verweist auf
+Die Funktionen mit Tag (der Sitzung, der Einberufung, der Neuwahl; nicht `angenommen`, `umlaufAngenommen` und
+`mindestSitzungenJaehrlich`, die nur die geltende Fassung wiedergeben) antworten vor dem 1. Jänner 2024 mit `none`; § 40 verweist auf
 § 37 und wird mit diesem Datum gerechnet.
 
 Vor 2024 (Fassung vom 31. Dezember 2023) kannten §§ 38 und 42 weder Videokonferenz noch Umlaufweg, § 41 Abs 2 erlaubte dem Kuratorium den
@@ -52,7 +53,8 @@ Wohnbauförderungsgesetz 1991‘: neun Treffer, keiner legt eine der hier modell
 
 ## Befunde
 
-* **Beim Fachausschuß ersetzt niemand den Vorsitzenden** (`fachausschuss_ohne_vorsitz`), anders als beim Beirat und beim Kuratorium.
+* **Für den Fachausschuß nennt § 42 Abs 5 keinen Stellvertreter des Vorsitzenden** (`fachausschuss_ohne_vorsitz`), anders als beim
+  Beirat und beim Kuratorium. Daneben besteht der Umlaufweg (§ 42 Abs 7).
 
 ## Nicht modelliert
 
@@ -128,6 +130,7 @@ def gleichauf (n : Nat) (mandate sitze : Nat → Nat) : Bool :=
 
 /-- § 37 Abs 2 und § 40 Abs 2: die Zahl der weiteren Mitglieder, für die jeder Partei das Vorschlagsrecht zusteht. `mandate` sind die
     Mandate im Landtag der Parteien 0 bis n-1; `vorsitz` ist die Partei des Vorsitzenden, dessen Sitz angerechnet wird.
+    Dass nur Mitglieder des Beirats in das Kuratorium bestellt werden dürfen (§ 40 Abs 2), prüft das nicht.
     @key 20000205/p37/abs2
     @key 20000205/p40/abs2 -/
 def vorschlagsrechte (stichtag : Datum) (g : Gremium) (mandate : List Nat) (vorsitz : Nat) : Option (List Nat) :=
@@ -213,14 +216,16 @@ structure Sitzung where
 /-- § 38 Abs 3, § 41 Abs 2, § 42 Abs 5: Beschlußfähigkeit. Per Video Zugeschaltete gelten als anwesend (§ 38 Abs 2 lit a, nach § 41 Abs 3 auch
     im Kuratorium, nach § 42 Abs 4 im Fachausschuß): Sie werden wie persönlich Anwesende in `vorsitzender`, `stellvertreter` oder `weitere`
     eingetragen. Die mündliche Stimmabgabe nach Aufruf (lit a zweiter Teil) ist nicht modelliert. Mehr weitere Anwesende, als das Gremium
-    Mitglieder hat: `none`. Ob ein Ersatzmitglied wirksam vertritt, prüft `vertretungZulaessig`; `weitere` zählt nur wirksam Vertretende.
+    Mitglieder hat (beim Beirat und Kuratorium um eines weniger, wenn ein Stellvertreter aus ihrem Kreis den Vorsitzenden vertritt):
+    `none`. Ob ein Ersatzmitglied wirksam vertritt, prüft `vertretungZulaessig`; `weitere` zählt nur wirksam Vertretende.
     @key 20000205/p38/abs2/lita
     @key 20000205/p42/abs4
     @key 20000205/p38/abs3
     @key 20000205/p41/abs2
     @key 20000205/p42/abs5 -/
 def beschlussfaehig (stichtag : Datum) (g : Gremium) (s : Sitzung) : Option Bool :=
-  if Datum.lt stichtag fassung2024 || decide (weitereMitglieder g < s.weitere) then none
+  if Datum.lt stichtag fassung2024 ||
+      decide (weitereMitglieder g - (if g != .fachausschuss && !s.vorsitzender && s.stellvertreter then 1 else 0) < s.weitere) then none
   else some <|
     s.alleEingeladen &&
       match g with
@@ -237,13 +242,14 @@ def angenommen (ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Bool :=
   decide (nein + enthaltung < ja) || (decide (ja = nein + enthaltung) && decide (0 < ja) && vorsitzendeStimmeJa)
 
 /-- § 38 Abs 5 (Umlaufweg, nach § 41 Abs 3 und § 42 Abs 7 sinngemäß): Keine Stimmabgabe binnen offener Frist gilt als Ablehnung. `uebrige`
-    ist die Zahl der Mitglieder außer dem Vorsitzenden, denen der Antrag zugeht. Ob die Stimme des Vorsitzenden mitzählt, sagt Abs 5 nicht:
+    ist die Zahl der Mitglieder außer dem Vorsitzenden, denen der Antrag zugeht (höchstens `weitereMitglieder g`).
+    `zugeleitet`: Der Antrag ging allen Mitgliedern mit Frist zur Stimmabgabe zu; sonst `none`. Ob die Stimme des Vorsitzenden mitzählt, sagt Abs 5 nicht:
     Das Modell antwortet nur, wenn beide Lesarten gleich ausgehen. `none` auch, wenn kein dringender Fall vorliegt (dann nennt Abs 5 keinen
     Umlaufweg) oder mehr Stimmen als Adressaten angegeben sind.
     @key 20000205/p38/abs5
     @key 20000205/p42/abs7 -/
-def umlaufAngenommen (dringend : Bool) (uebrige ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
-  if !dringend || uebrige < ja + nein + enthaltung then none
+def umlaufAngenommen (g : Gremium) (dringend zugeleitet : Bool) (uebrige ja nein enthaltung : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
+  if !dringend || !zugeleitet || weitereMitglieder g < uebrige || uebrige < ja + nein + enthaltung then none
   else
     let ablehnend := nein + enthaltung + (uebrige - (ja + nein + enthaltung))
     let ohne := angenommen ja ablehnend 0 vorsitzendeStimmeJa
@@ -309,9 +315,9 @@ theorem besetzung_und_vertretung :
 theorem mehrheit_grenzen :
     angenommen 4 3 0 false = true ∧ angenommen 3 2 1 false = false ∧ angenommen 3 2 1 true = true ∧
     angenommen 3 4 0 true = false ∧ angenommen 0 0 0 true = false ∧
-    umlaufAngenommen true 10 7 0 0 false = some true ∧ umlaufAngenommen true 10 4 0 0 true = some false ∧
-    umlaufAngenommen true 9 5 0 0 false = none ∧ umlaufAngenommen true 10 5 0 0 true = some true ∧
-    umlaufAngenommen false 10 10 0 0 true = none ∧ umlaufAngenommen true 10 8 3 0 true = none := by decide
+    umlaufAngenommen .beirat true true 10 7 0 0 false = some true ∧ umlaufAngenommen .beirat true true 10 4 0 0 true = some false ∧
+    umlaufAngenommen .beirat true true 9 5 0 0 false = none ∧ umlaufAngenommen .beirat true true 10 5 0 0 true = some true ∧
+    umlaufAngenommen .beirat false true 10 10 0 0 true = none ∧ umlaufAngenommen .beirat true true 10 8 3 0 true = none := by decide
 
 theorem verzicht_beispiele :
     verzichtWirksamAm true ⟨2026, 2, 3⟩ none = some ⟨2026, 2, 3⟩ ∧

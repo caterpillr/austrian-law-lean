@@ -85,7 +85,8 @@ nach dem Recht des Stichtags, nicht den Bestand einer alten Bewilligung. LGBl. N
   (`familie_seitenlinie_grenze`).**
 * **Bei der Auflassung sorgt seit 1. August 2019 der Rechtsträger dafür, dass Leichenreste und Urnen in eine andere Anlage
   kommen, ohne Rücksicht auf das Alter der Gräber (`sorgeFuerReste`). Bis 31. Juli 2019 ordnete der Bürgermeister die
-  Umbettung nur an, wenn die letzten Erdbestattungen weniger als zwanzig Jahre zurücklagen (`umbettung_anordnung_alt`).**
+  Umbettung an, wenn die letzten Erdbestattungen weniger als zwanzig Jahre zurücklagen; für ältere ordnete das Gesetz das
+  nicht an (`umbettung_anordnung_alt`).**
 * **Ein Metallsarg ist in Kärnten für das Erdgrab genannt, in der Steiermark nicht (`KtnBStG.Anlagen.sarg_erdgrab`,
   `StmkLBG.Ueberfuehrung.metallsarg_erde_gruft`).**
 
@@ -119,7 +120,6 @@ Wiederaufnahme von Verfahren zu einem Bestattungsraum.
 @nicht-modelliert 10000046/p23/abs3: Desinfektionsmittel nach dem Stand der Wissenschaften, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p23a/abs2a: Entnahme einer symbolischen Aschenmenge samt Rangfolge der Angehörigen, in diesem Paket nicht modelliert
 @nicht-modelliert 10000046/p27/abs2: Vorbehalt bundesgesetzlicher Gebührenermächtigungen
-@nicht-modelliert 10000046/p17/abs5/satz1: Begriffsbestimmung der Sonderbestattungsanlage ohne eigene Rechtsfolge
 @nicht-modelliert 10000046/p17/abs5/satz3: Verweis auf § 13 für die Art der Bestattung, in diesem Paket nicht modelliert
 -/
 
@@ -202,7 +202,8 @@ Naturbestattungen (Abs 3 Satz 2); `zumKreis`: der Verstorbene gehört zum begren
 Personenkreis. Ja heißt nur: § 17 steht nicht entgegen.
 @key 10000046/p17/abs1
 @key 10000046/p17/abs3
-@key 10000046/p17/abs4 -/
+@key 10000046/p17/abs4
+@key 10000046/p17/abs5/satz1 -/
 def bestattungsortZulaessig (stichtag : Datum) (ort : Option Anlage) (leiche naturbestattungsanlage : Bool)
     (zumKreis : Wertung) :
     Option Wertung :=
@@ -362,8 +363,8 @@ def umbettungAnordnungAlt (auflassung letzteErdbestattung : Datum) : Option Bool
     ab inKraft2014 auflassung (Datum.lt auflassung (Datum.plusJahre letzteErdbestattung 20))
   else none
 
-/-- **Satz:** Die Anordnung nach Abs 7 alter Fassung trifft nur, wenn die letzte Erdbestattung weniger als zwanzig Jahre
-zurückliegt; ab dem 1. August 2019 sagt diese Funktion nichts mehr. -/
+/-- **Satz:** Die Pflicht zur Anordnung nach Abs 7 alter Fassung besteht, wenn die letzte Erdbestattung weniger als zwanzig
+Jahre zurückliegt, und bei älteren nicht; ab dem 1. August 2019 sagt diese Funktion nichts mehr. -/
 theorem umbettung_anordnung_alt :
     umbettungAnordnungAlt ⟨2019, 7, 31⟩ ⟨2010, 5, 5⟩ = some true ∧
     umbettungAnordnungAlt ⟨2019, 8, 1⟩ ⟨2010, 5, 5⟩ = none ∧

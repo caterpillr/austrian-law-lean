@@ -79,6 +79,8 @@ import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.BgldLBG.Anlagen
+import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.KtnBStG.Anzeige
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -453,6 +455,14 @@ theorem tod_noe_denkmal :
 /-- § 33 Abs 5 Z 4 Bgld. Leichen- und Bestattungswesengesetz: Wer die Arbeit selbst ausführt, muss vorher angemeldet haben. -/
 theorem tod_bgld_grabarbeit :
     BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true false false = some true ∧ BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true true false = some false := by decide
+
+/-- § 4 Abs 3 StLBG (Steiermark): in einer Anstalt die Leitung, am Wohnsitz zuerst die Angehörigen im Haushalt. -/
+theorem tod_stmk :
+    StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt (fun _ => true) .anstaltsleitung = some .ja ∧ StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => true) (.stufe .angehoerigeImHaushalt) = some .ja := by decide
+
+/-- § 1 K-BStG (Kärnten): beim Bürgermeister des Sterbeorts, sonst des Fundorts. -/
+theorem tod_ktn :
+    KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort := by decide
 
 /-! ## Fund, Schenkung, Verlust -/
 

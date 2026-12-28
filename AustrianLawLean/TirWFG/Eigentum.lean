@@ -41,7 +41,7 @@ Wohnungen mit einem Kredit „in gleicher Höhe wie für ein Eigenheim“. § 45
 Abs 5. Die Frist der Endabrechnung gilt seit 1. Jänner 2024 mit „übermitteln“ statt „vorlegen“, sonst unverändert. Die Fassung des § 33 gilt seit
 1. Juli 2012. `kreditbedingungenZulaessig`, `unterlage`, `endabrechnungsEnde` und `nachlassZuBeruecksichtigen` nehmen keinen Stichtag und geben
 nur die geltende Fassung wieder. `kreditbedingungenZulaessig`, `unterlage` und `endabrechnungsEnde` betreffen nur Förderungen nach dem
-TWFG 1991 (§ 45 Abs 9 nennt weder § 9 noch § 26).
+TWFG 1991 (§ 45 Abs 9 nennt weder § 9 Abs 4 noch § 26).
 
 ## Rechtsprechung
 
