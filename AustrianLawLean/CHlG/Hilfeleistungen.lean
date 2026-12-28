@@ -132,7 +132,7 @@ def rentenBeginn (antrag : Datum) : Leistungsbeginn :=
   else if Datum.le antrag jahresende then .ab inkrafttreten
   else .ab (ersterDesFolgemonats antrag)
 
-/-- Das Ende der Leistung beim Tod des Anspruchsberechtigten (§ 3 Abs 1 Satz 4): der letzte Tag des Sterbemonats. -/
+/-- Das Ende der Leistung beim Tod des Anspruchsberechtigten (§ 3 Abs 1 Satz 5): der letzte Tag des Sterbemonats. -/
 def letzterLeistungstag (tod : Datum) : Datum :=
   Datum.vortag (ersterDesFolgemonats tod)
 
