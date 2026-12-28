@@ -6,23 +6,24 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, Gesetzesnummer 10001701. Modelliert: § 1 (`NOR40046868`, ab 1. Jänner 2005),
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, Gesetzesnummer 10001701. Modelliert: § 1 (`NOR40046868`, im RIS in der Fassung ab 1. Jänner 2005 geführt),
 § 2 (`NOR12021360`), § 4 (`NOR12021362`), § 8 (`NOR12021366`), § 14 (`NOR40046874`), § 16 (`NOR40046876`), § 29 Abs 2 (`NOR40046885`). Die Fassung des Bundesgesetzes
 BGBl. I Nr. 112/2003 gilt für Anträge, die nach dem 31. Dezember 2004 eingebracht wurden (§ 29 Abs 2); ältere Verfahren sind nicht modelliert.
 
 ## Geltungsbeginn
 
-Die Fassung 2005 (BGBl. I Nr. 112/2003) von § 1, § 9 bis § 20, § 21, § 25, § 26 und § 28 gilt für Anträge, die nach dem 31. Dezember 2004 eingebracht
-wurden (§ 29 Abs 1 und 2). Die Vorschriften von 1896 (§ 2 bis § 8, § 22 bis § 24, § 27) gelten ohne neuen Stichtag. Das Modell rechnet
-`leistungsfristEndeFuer` und `pfandrechtW` nur für Anträge nach dem 31. Dezember 2004 (`fassung`); für frühere Verfahren gibt es `none` beziehungsweise `offen`.
-Art. 31 betrifft nur Verordnungen und hat keinen Einfluss auf die Rechnung.
+§ 29 Abs 1: die Überschrift zu § 1 sowie §§ 9 bis 20, 21, 25, 26 und 28 in der Fassung BGBl. I Nr. 112/2003 treten mit 1. Jänner 2005 in Kraft.
+§ 29 Abs 2: §§ 9 bis 20, 25 und 26 sind auf Verfahren anzuwenden, deren verfahrenseinleitender Antrag nach dem 31. Dezember 2004 eingebracht wurde;
+ältere Verfahren gehen nach dem früheren Recht zu Ende. Das Modell rechnet `leistungsfristEndeFuer` (§ 14 Satz 1), `verlaengerungFuer` (§ 14 Satz 2) und
+`pfandrechtW` (§ 16) nur für solche Anträge (`fassung`); für frühere Verfahren gibt es `none` beziehungsweise `offen`. `nichtAusgeschlossenW`, `zulaessigW`
+und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen keine Fassung neu festsetzt. Art. 31 betrifft nur Verordnungen.
 
 ## Modelliert
 
 **Wörtlich zitiert (Auswahl):**
 * § 1: „nicht die Voraussetzungen der Enteignung oder unentgeltlichen Gestattung“ (Satz 1), zur Wegeverbindung: „Weganlage (ein gebahnter Weg)“ und
   „ohne den Bestand einer Weganlage ausgeübte Weggerechtigkeit“ (Satz 2).
-* § 2 Abs 1: „Das Begehren um Einräumung eines Nothweges ist unzulässig, wenn der Vortheil des Nothweges nicht die Nachtheile überwiegt“;
+* § 2: „Das Begehren um Einräumung eines Nothweges ist unzulässig, wenn der Vortheil des Nothweges nicht die Nachtheile überwiegt“;
   „auffallende Sorglosigkeit des Grundeigenthümers“; „Zur Erzielung einer kürzeren als der bestehenden Wegeverbindung wird ein Nothweg nicht gewährt.“
 * § 4 (Alinea 1 bis 3 des Paragraphen, so zitiert in § 11 Abs 3 und § 24): „nur insoweit eingeräumt werden, als durch denselben die regelmäßige
   Bewirtschaftung oder Benützung der zu belastenden Liegenschaften nicht unmöglich gemacht oder erheblich beeinträchtigt wird“; „Gebäude, geschlossene
@@ -35,7 +36,7 @@ Art. 31 betrifft nur Verordnungen und hat keinen Einfluss auf die Rechnung.
 **Modellierte Bestandteile:**
 * `Fassung` und `fassung`: welche Fassung gilt, nach dem Antragsdatum (§ 29 Abs 2).
 * `nichtAusgeschlossenW`: die Voraussetzungen des § 1 (Wegebedarf, kein vorrangiges Enteignungsverfahren).
-* `zulaessigW`: die Ausschlüsse des § 2 Abs 1 (kürzere Wegeverbindung, Vorteil gegen Nachteile, auffallende Sorglosigkeit).
+* `zulaessigW`: die Ausschlüsse des § 2 (kürzere Wegeverbindung, Vorteil gegen Nachteile, auffallende Sorglosigkeit).
 * `ortW`: die örtlichen Ausschlüsse und Grenzen des § 4 (Gebäude, Hofräume, Gärten; erhebliche Beeinträchtigung; öffentliche Rücksichten).
 * `begehrbarW`: alle drei zusammen (Kleene-Verknüpfung: ein feststehendes „nein“ schlägt ein offenes).
 * `vierWochenEnde` und `leistungsfristEndeFuer`: das Ende der Leistungsfrist des § 14 Satz 1 und das Ende der Frist des § 16 (Wortlaut: vier Wochen).
@@ -46,7 +47,10 @@ Art. 31 betrifft nur Verordnungen und hat keinen Einfluss auf die Rechnung.
 
 * **Zählweise:** Der Tag der Rechtskraft zählt bei der Frist „vier Wochen ab Rechtskraft“ nicht mit; das Ende liegt am Tag 28 nach der Rechtskraft
   (Annahme; im Modell `Datum.plusTage 28`).
-* **Verschiebung des Fristendes:** Die Leistungsfrist ist eine Frist, die ein Gericht setzt und an deren Ende eine Zahlung steht. Es gilt Art 5 EuFrÜb
+* **Antragsteller als Eigentümer:** § 1 gibt den Anspruch dem Eigentümer der Liegenschaft, die den Weg braucht (`Eigenthümer`). Das Modell prüft nicht,
+  ob der Antragsteller Eigentümer ist; das ist eine Annahme.
+* **Verschiebung des Fristendes:** Die Leistungsfrist des § 14 ist eine gesetzliche Frist von vier Wochen, die an die Rechtskraft des Beschlusses anknüpft
+  und an deren Ende eine Zahlung steht. Es gilt Art 5 EuFrÜb
   (`Grundlagen.Fristende.Regel.zivilrecht`), wie in `Grundlagen/Fristende.lean` für Fristen dieser Art festgelegt. Das ist eine Lesart: § 14 selbst sagt
   nichts zur Verschiebung. Der Karfreitag ist als Feiertag offen (Kalender `argKalender .offen`).
 * **Kalender:** Die Feiertage stammen aus dem Kalender des Moduls `Grundlagen/Fristende.lean` und sind für die Jahre des Kalenders gerechnet; die Beispiele liegen
@@ -72,7 +76,7 @@ Art. 31 betrifft nur Verordnungen und hat keinen Einfluss auf die Rechnung.
 ## Rechtsprechung
 
 * OGH 5 Ob 77/67, 31. Mai 1967, ECLI:AT:OGH0002:1967:0050OB00077.67.0531.000 (Entscheidungstext; Stellungnahme zur auffallenden Sorglosigkeit,
-  § 2 Abs 1; Wortlaut der Entscheidung: »Die Unterlassung jeder Stellungnahme zur Frage der auffallenden Sorglosigkeit«).
+  § 2; Wortlaut der Entscheidung: »Die Unterlassung jeder Stellungnahme zur Frage der auffallenden Sorglosigkeit«).
 * OGH 5 Ob 618/59, 13. Jänner 1960 (Entscheidungstext; ordentliche Benützung in § 1, Auslegung ohne Substanzeingriff).
 * Abfrage: `judikatur "Notwegegesetz"` (Rechtssätze: 0 Treffer; Vwgh und Vfgh: 0 Treffer; Justiz-Entscheidungstexte: 12 Treffer, davon die beiden oben).
   Keine Entscheidung zur Fassung 2005 (§ 14 Verlängerung, § 16 Pfandrecht) gefunden.
@@ -144,22 +148,22 @@ example : nichtAusgeschlossenW ⟨false, .nein, .nein⟩ = .nein := by decide
 example : nichtAusgeschlossenW ⟨false, .offen, .nein⟩ = .offen := by decide
 example : nichtAusgeschlossenW ⟨true, .offen, .ja⟩ = .nein := by decide
 
-/-! ## Ausschlüsse (§ 2 Abs 1) -/
+/-! ## Ausschlüsse (§ 2) -/
 
-/-- Die Ausschlüsse des § 2 Abs 1. `kuerzer` (Tatsache): der Nothweg dient einer kürzeren als der bestehenden Wegeverbindung; dann „wird
+/-- Die Ausschlüsse des § 2. `kuerzer` (Tatsache): der Nothweg dient einer kürzeren als der bestehenden Wegeverbindung; dann „wird
     ein Nothweg nicht gewährt“. `vorteilUeberwiegt` (Wertung, `ja`): der Vorteil überwiegt die Nachteile für die belasteten Liegenschaften.
-    `mangelNachInkrafttreten` (Tatsache): der Mangel ist nach dem Inkrafttreten am 4. August 1896 eingetreten; nur dann greift die
-    auffallende Sorglosigkeit (`sorglosigkeit`, Wertung). -/
+    `sorglosNachInkrafttreten` (Tatsache): die auffallende Sorglosigkeit des Grundeigentümers ist nach dem Inkrafttreten am 4. August 1896
+    eingetreten; nur dann greift der Ausschluss durch `sorglosigkeit` (Wertung). -/
 structure Zulaessigkeit where
   kuerzer : Bool
   vorteilUeberwiegt : Wertung
-  mangelNachInkrafttreten : Bool
+  sorglosNachInkrafttreten : Bool
   sorglosigkeit : Wertung
 
-/-- Ist das Begehren nach § 2 Abs 1 zulässig? Eine kürzere Wegeverbindung gibt feststehend `nein`, auch bei offenen Wertungen. -/
+/-- Ist das Begehren nach § 2 zulässig? Eine kürzere Wegeverbindung gibt feststehend `nein`, auch bei offenen Wertungen. -/
 def zulaessigW (z : Zulaessigkeit) : Wertung :=
   if z.kuerzer then .nein
-  else und z.vorteilUeberwiegt (nicht (if z.mangelNachInkrafttreten then z.sorglosigkeit else .nein))
+  else und z.vorteilUeberwiegt (nicht (if z.sorglosNachInkrafttreten then z.sorglosigkeit else .nein))
 
 example : zulaessigW ⟨true, .ja, true, .ja⟩ = .nein := by decide
 example : zulaessigW ⟨true, .offen, true, .offen⟩ = .nein := by decide
@@ -168,7 +172,7 @@ example : zulaessigW ⟨false, .ja, false, .ja⟩ = .ja := by decide
 example : zulaessigW ⟨false, .nein, false, .ja⟩ = .nein := by decide
 example : zulaessigW ⟨false, .offen, true, .nein⟩ = .offen := by decide
 
-/-- Eine kürzere Wegeverbindung schließt den Nothweg aus, unabhängig von allen Wertungen (§ 2 Abs 1 letzter Satz). -/
+/-- Eine kürzere Wegeverbindung schließt den Nothweg aus, unabhängig von allen Wertungen (§ 2 letzter Satz). -/
 theorem kuerzer_schliesst_aus (z : Zulaessigkeit) (h : z.kuerzer = true) : zulaessigW z = .nein := by
   unfold zulaessigW
   simp [h]
@@ -199,7 +203,7 @@ example : ortW ⟨false, false, false, .offen, .nein⟩ = .offen := by decide
 
 /-! ## Der Anspruch insgesamt -/
 
-/-- Der Notweg ist nach §§ 1, 2 Abs 1 und 4 nicht ausgeschlossen. Eine Voraussetzung mit feststehendem `nein` entscheidet; ist keine
+/-- Der Notweg ist nach §§ 1, 2 und 4 nicht ausgeschlossen. Eine Voraussetzung mit feststehendem `nein` entscheidet; ist keine
     feststehend, bleibt das Ergebnis `offen`, wo eine Wertung offen ist. -/
 def begehrbarW (w : Wegebedarf) (z : Zulaessigkeit) (f : Fuehrung) : Wertung :=
   und (nichtAusgeschlossenW w) (und (zulaessigW z) (ortW f))
@@ -231,6 +235,15 @@ example : leistungsfristEndeFuer (tagDatum 2004 12 31) (tagDatum 2004 12 1) = no
 def verlaengerungNichtAusgeschlossenW (antrag : Bool) (haerte : Wertung) (rechtskraft ende : Datum) : Wertung :=
   if antrag && Datum.le ende (rechtskraft.plusJahre 3) then haerte else .nein
 
+/-- Die Verlängerung nach § 14 Satz 2 für einen Antrag vom Tag `antragDatum`; für ältere Verfahren `offen` (nicht modelliert, § 29 Abs 2). -/
+def verlaengerungFuer (antragDatum : Datum) (antrag : Bool) (haerte : Wertung) (rechtskraft ende : Datum) : Wertung :=
+  match fassung antragDatum with
+  | .vorher => .offen
+  | .neu => verlaengerungNichtAusgeschlossenW antrag haerte rechtskraft ende
+
+example : verlaengerungFuer (tagDatum 2026 3 1) true .ja (tagDatum 2026 3 1) (tagDatum 2029 3 1) = .ja := by decide
+example : verlaengerungFuer (tagDatum 2004 12 31) true .ja (tagDatum 2004 12 1) (tagDatum 2007 12 1) = .offen := by decide
+
 example : verlaengerungNichtAusgeschlossenW true .ja (tagDatum 2026 3 1) (tagDatum 2029 3 1) = .ja := by decide
 example : verlaengerungNichtAusgeschlossenW true .ja (tagDatum 2026 3 1) (tagDatum 2029 3 2) = .nein := by decide
 example : verlaengerungNichtAusgeschlossenW false .ja (tagDatum 2026 3 1) (tagDatum 2026 6 1) = .nein := by decide
@@ -245,12 +258,12 @@ theorem verlaengerung_ueber_drei_jahre (a : Bool) (h : Wertung) (rechtskraft end
   simp [h2]
 
 /-- § 16: Das Pfandrecht für die Entschädigung ist einzutragen, wenn die Entschädigung festgesetzt ist und der Nachweis der Berichtigung oder
-    Hinterlegung nicht innerhalb von vier Wochen nach Rechtskraft erbracht ist. `nachweis` (Wertung, `ja`: erbracht). Die Frist ist im Wortlaut
+    Hinterlegung nicht innerhalb von vier Wochen nach Rechtskraft erbracht ist. `nachweisRechtzeitig` (Wertung, `ja`: innerhalb dieser Frist erbracht; verspätet ist `nein`). Die Frist ist im Wortlaut
     vier Wochen, auch wenn § 14 Satz 2 die Leistungsfrist verlängert hat (Wortlautfrage, Kopf). Für ältere Verfahren `offen`. -/
-def pfandrechtW (antrag : Datum) (entschaedigungFestgesetzt : Bool) (nachweis : Wertung) : Wertung :=
+def pfandrechtW (antrag : Datum) (entschaedigungFestgesetzt : Bool) (nachweisRechtzeitig : Wertung) : Wertung :=
   match fassung antrag with
   | .vorher => .offen
-  | .neu => if entschaedigungFestgesetzt then nicht nachweis else .nein
+  | .neu => if entschaedigungFestgesetzt then nicht nachweisRechtzeitig else .nein
 
 example : pfandrechtW (tagDatum 2026 3 1) true .nein = .ja := by decide
 example : pfandrechtW (tagDatum 2026 3 1) false .nein = .nein := by decide
