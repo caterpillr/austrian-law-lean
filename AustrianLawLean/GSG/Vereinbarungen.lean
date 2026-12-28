@@ -41,7 +41,7 @@ zu Abs 9 (er weicht von Abs 7 ab) geben davor `none`. Das übrige GSG gilt seit 
 
 ## Nicht modelliert
 
-* § 11 Abs 1 und 2 (Inhalt der Vereinbarungen), Abs 4 (Liste der Vereinbarungen), Abs 5 Satz 1 und Abs 6 (Inhalt, Vorlage auf
+* § 11 Abs 1 und 2 (Inhalt der Vereinbarungen), Abs 4 (Liste der Vereinbarungen), Abs 5 (Inhalt; Weitergabe nur mit schriftlicher Genehmigung), Abs 6 (Inhalt, Vorlage auf
   Verlangen), § 11 Abs 8 (Anforderungen des Anhangs E).
 * Ob der Drittstaatsbetrieb die Standards einhalten kann und ob ein Notfall vorliegt: Wertungen.
 
@@ -55,6 +55,7 @@ namespace AustrianLawLean.GSG.Vereinbarungen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GSG.Einrichtung (inkrafttreten einfuhrRegelAb)
+open AustrianLawLean.GSG.Gewebebank (abs3aAb)
 
 /-- Der Betrieb, dem etwas übertragen werden soll. -/
 inductive Auftragnehmer where
@@ -68,9 +69,6 @@ inductive Auftragnehmer where
   | drittstaat (haeltStandards : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 3a gilt seit 16. Juli 2009 (Fassung BGBl. I Nr. 63/2009, `NOR40107321`). -/
-def abs3aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
-
 /-- § 11 Abs 3 und 3a: ob eine vorbehaltene Tätigkeit übertragen werden darf. `nurVerteilung` ist die Verteilung von Zellen oder
 Geweben, für die Abs 3a seit 16. Juli 2009 die Bewilligung nicht verlangt (für den Betrieb gilt dann § 15 Abs 2 sinngemäß); davor
 gilt für sie die Regel des Abs 3. `none` vor dem 20. März 2008. Die Bedingung ist nur notwendig: „ist nur zulässig, wenn“. -/
@@ -83,10 +81,6 @@ def uebertragungGedeckt (stichtag : Datum) (a : Auftragnehmer) (nurVerteilung : 
       | .bewilligtEwr => .ja
       | .unbewilligtEwr => .nein
       | .drittstaat h => h)
-
-/-- § 11 Abs 5 Satz 2: ein Auftragnehmer darf eine übertragene Aufgabe nur mit schriftlicher Genehmigung des Auftraggebers
-weitergeben. -/
-def weitergabeZulaessig (schriftlicheGenehmigung : Bool) : Bool := schriftlicheGenehmigung
 
 /-- Die Lage bei einer Einfuhr ohne Vereinbarung mit dem Drittstaatslieferanten. -/
 structure Einfuhr where
@@ -154,8 +148,5 @@ theorem inspektionsrecht_grenze :
     inspektionsrechtBesteht (some ⟨2020, 6, 30⟩) ⟨2022, 7, 1⟩ = some false ∧
     inspektionsrechtBesteht none ⟨2060, 1, 1⟩ = some true ∧
     inspektionsrechtBesteht (some ⟨2017, 4, 28⟩) ⟨2018, 1, 1⟩ = none := by decide
-
-/-- Ohne schriftliche Genehmigung keine Weitergabe. -/
-theorem weitergabe_nur_mit_genehmigung : weitergabeZulaessig false = false ∧ weitergabeZulaessig true = true := by decide
 
 end AustrianLawLean.GSG.Vereinbarungen

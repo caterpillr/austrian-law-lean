@@ -30,9 +30,9 @@ Suchweg: siehe `GSG/Aufsicht.lean`.
 
 ## Befunde
 
-* Die Regel, dass nur eine bewilligte Gewebebank verarbeiten darf, hat eine Ausnahme außerhalb ihres Paragraphen: Für die
-  Zellen und Gewebe einer Verordnung nach § 31 Abs 1 darf auch die Entnahmeeinrichtung ohne Bewilligung verarbeiten, lagern und
-  verteilen (`direktverwendung_braucht_keine_bewilligung`).
+* Die Regel, dass nur eine bewilligte Gewebebank verarbeiten, lagern und verteilen darf, hat Ausnahmen außerhalb ihres
+  Paragraphen: Die Verteilung darf übertragen werden (§ 11 Abs 3a), und für die Zellen und Gewebe einer Verordnung nach § 31 Abs 1
+  darf auch die Entnahmeeinrichtung ohne Bewilligung verarbeiten, lagern und verteilen (`direktverwendung_braucht_keine_bewilligung`).
 * Zeit in der Gewebebank vor dem Studienabschluss zählt für § 9 Abs 2 nicht: Gezählt wird nur Tätigkeit nach dem Abschluss (`vor_abschluss_zaehlt_nicht`).
 * Von der Pflicht zum Einheitlichen Europäischen Code sind vier Fälle ausgenommen; bei allen anderen Freigaben ist mindestens die
   Spenderkennungssequenz in den Begleitunterlagen zu dokumentieren (`code_ausnahmen`).
@@ -52,6 +52,9 @@ die Funktionen dazu geben davor `none`.
   anderen Gewebebank für den Fall der Einstellung), § 9 Abs 3 und 4 (Sorgfaltspflichten, unverzügliche Meldung).
 * § 10 (Qualitätssystem), § 12 Abs 2 Satz 2 und 3 (Unterlagen und Rückverfolgbarkeit bei Einfuhr), § 13 und § 14 (Verarbeitung
   und Lagerung), § 15 Abs 2 und 3 (Qualität bei Verteilung, Rückrufverfahren), § 15a Abs 4, 6 und 7 (Spendennummern, Druckbild).
+* § 12 Abs 2 Satz 1 (gleichwertige Standards bei der Einfuhr): reine Wertung.
+* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 12 Abs 3 nennt keine Lieferanten in Drittstaaten,
+  obwohl Abs 1 und 2 die Einfuhr von ihnen regeln.
 * Ob ein Studium ‚eine andere Biowissenschaft‘ ist und ob die Erfahrung alle drei Tätigkeiten umfasst: Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -73,18 +76,32 @@ inductive Stelle where
   | unbewilligteGewebebank
   /-- Gemeldete Entnahmeeinrichtung (§ 19). -/
   | entnahmeeinrichtung
+  /-- Betrieb ohne Bewilligung, dem eine Gewebebank die Verteilung übertragen hat (§ 11 Abs 3a). -/
+  | beauftragterBetrieb
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 und § 31 Abs 2 Z 1: ob verarbeitet, gelagert oder verteilt werden darf. `direktverwendbar` heißt, dass eine
+/-- Die drei Tätigkeiten des § 8 Abs 1. -/
+inductive Vorgang where
+  | verarbeiten
+  | lagern
+  | verteilen
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 3a gilt seit 16. Juli 2009 (BGBl. I Nr. 63/2009, `NOR40107321`). -/
+def abs3aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
+
+/-- § 8 Abs 1, § 11 Abs 3a und § 31 Abs 2 Z 1: ob die Stelle die Tätigkeit ausüben darf. `direktverwendbar` heißt, dass eine
 Verordnung nach § 31 Abs 1 auf die Zellen oder Gewebe Anwendung findet, `verfahrenGenehmigt` die Genehmigung des
-Verarbeitungsverfahrens. Nach § 8 Abs 1 Satz 2 („Dabei“) wird sie nur für die Gewebebank verlangt, nicht für die
-Entnahmeeinrichtung im Fall des § 31 (Lesart). `none` vor dem 20. März 2008. Ob die Voraussetzungen anderer Vorschriften
-erfüllt sind, ist damit nicht gesagt. -/
-def verarbeitenGedeckt (stichtag : Datum) (stelle : Stelle) (direktverwendbar verfahrenGenehmigt : Bool) : Option Bool :=
+Verarbeitungsverfahrens. Die Genehmigung wird nur für das Verarbeiten verlangt (§ 8 Abs 1 Satz 2 nennt die
+‚Verarbeitungsverfahren‘) und nur von der Gewebebank, nicht von der Entnahmeeinrichtung im Fall des § 31 (Lesart). `none` vor dem
+20. März 2008. Ob die Voraussetzungen anderer Vorschriften erfüllt sind, ist damit nicht gesagt. -/
+def taetigkeitGedeckt (stichtag : Datum) (stelle : Stelle) (vorgang : Vorgang) (direktverwendbar verfahrenGenehmigt : Bool) :
+    Option Bool :=
   if Datum.lt stichtag inkrafttreten then none
   else some (match stelle with
-    | .bewilligteGewebebank => verfahrenGenehmigt
+    | .bewilligteGewebebank => vorgang != .verarbeiten || verfahrenGenehmigt
     | .entnahmeeinrichtung => direktverwendbar
+    | .beauftragterBetrieb => vorgang == .verteilen && Datum.le abs3aAb stichtag
     | .unbewilligteGewebebank => false)
 
 /-- § 8 Abs 2: Ende der Mindestaufbewahrung der Schulungsdokumentation (fünf Jahre ab `beginn`). Das Gesetz nennt den Beginn
@@ -140,15 +157,21 @@ inductive Herkunft where
   | gewebebank
   /-- Entnahmeeinrichtung einer anderen EWR-Vertragspartei, die Art 5 oder 6 der Richtlinie 2004/23/EG entspricht. -/
   | entnahmeeinrichtungEwr
+  /-- Ein Lieferant in einem Drittstaat (Einfuhr, § 12 Abs 1 und 2). -/
+  | drittstaatslieferant
   /-- Alles andere. -/
   | andere
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 3: ob eine Gewebebank die zur Verarbeitung, Lagerung oder Verteilung bestimmte Spende entgegennehmen darf.
-`direkt` heißt, dass sie ohne Zwischenstelle übernommen wird. `none` vor dem 20. März 2008. -/
-def entgegennahmeZulaessig (stichtag : Datum) (herkunft : Herkunft) (direkt : Bool) : Option Bool :=
+`direkt` heißt, dass sie ohne Zwischenstelle übernommen wird. Abs 3 nennt keinen Drittstaatslieferanten, die Abs 1 und 2 setzen
+die Einfuhr von ihm voraus; wie sich das verhält, sagt der Text nicht (`offen`). `none` vor dem 20. März 2008. -/
+def entgegennahmeZulaessig (stichtag : Datum) (herkunft : Herkunft) (direkt : Bool) : Option Wertung :=
   if Datum.lt stichtag inkrafttreten then none
-  else some (direkt && herkunft != .andere)
+  else some (match herkunft with
+    | .drittstaatslieferant => .offen
+    | .andere => .nein
+    | _ => .ofBool direkt)
 
 /-- § 12 Abs 4, 5 und 7: was mit einer entgegengenommenen Spende geschehen darf. -/
 inductive Verwendbarkeit where
@@ -158,14 +181,19 @@ inductive Verwendbarkeit where
   | verwerfen
   /-- Noch nicht: Das Ergebnis der Eignungsprüfung liegt nicht vor. -/
   | warten
+  /-- Die Prüfung hat die Eignung verneint: nicht verarbeiten und nicht zur Verteilung lagern (Abs 7); was sonst geschieht,
+  sagt Abs 7 nicht. -/
+  | nichtZuVerarbeiten
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 4, 5 und 7: Ergebnis aus der Verpackungsprüfung (`verpackungNachStand`) und der Eignungsprüfung (`eignung`, `none`
-solange sie nicht abgeschlossen ist). Die Verpackungsregel (Abs 5) geht vor. Die Folge einer negativen Eignungsprüfung ordnet Abs 7
-nur als Verbot der Verarbeitung an; das Verwerfen ist hier nicht angeordnet, das Ergebnis ist `warten`. -/
+solange sie nicht abgeschlossen ist). Die Verpackungsregel (Abs 5) geht vor. -/
 def verwendbarkeit (verpackungNachStand : Bool) (eignung : Option Bool) : Verwendbarkeit :=
   if !verpackungNachStand then .verwerfen
-  else if eignung == some true then .verarbeiten else .warten
+  else match eignung with
+    | none => .warten
+    | some true => .verarbeiten
+    | some false => .nichtZuVerarbeiten
 
 /-- § 12 Abs 1 und § 31 Abs 2 Z 2: Ein- und Ausfuhr aus oder nach Drittstaaten. `direktverwendbar`: eine Verordnung nach § 31 Abs 1
 findet Anwendung; dann dürfen Anwender direkt einführen oder entgegennehmen und die Entnahmeeinrichtung ausführen. -/
@@ -183,7 +211,7 @@ inductive Richtung where
 
 /-- § 12 Abs 1 (seit 29. April 2017, BGBl. I Nr. 105/2016) und § 31 Abs 2 Z 2: ob die Ein- oder Ausfuhr aus oder nach einem
 Drittstaat zulässig ist. Die weiteren Bedingungen der Abs 2 (gleichwertige Standards, Unterlagen, Rückverfolgbarkeit) sind damit
-nicht geprüft; siehe `standardsGleichwertig`. Nach dem Wortlaut des § 31 Abs 2 Z 2 wird der Anwender nur beim direkten
+nicht geprüft. Nach dem Wortlaut des § 31 Abs 2 Z 2 wird der Anwender nur beim direkten
 Einführen oder Entgegennehmen genannt, die Entnahmeeinrichtung nur beim Ausführen. -/
 def einUndAusfuhrZulaessig (stichtag : Datum) (e : Einfuehrer) (r : Richtung) (direktverwendbar : Bool) : Option Bool :=
   if Datum.lt stichtag einfuhrRegelAb then none
@@ -192,19 +220,15 @@ def einUndAusfuhrZulaessig (stichtag : Datum) (e : Einfuehrer) (r : Richtung) (d
     | .anwender => direktverwendbar && r == .einfuhr
     | .entnahmeeinrichtung => direktverwendbar && r == .ausfuhr)
 
-/-- § 12 Abs 2 Satz 1: die Einfuhr setzt voraus, dass die Gewebebank mindestens gleichwertige Qualitäts- und Sicherheitsstandards
-sicherstellt. Die Gleichwertigkeit ist eine Wertung. -/
-def standardsGleichwertig (stichtag : Datum) (gleichwertig : Wertung) : Option Wertung :=
-  if Datum.lt stichtag inkrafttreten then none else some gleichwertig
-
 /-- § 15 Abs 1: Freigabe zur Verteilung nur, wenn alle Anforderungen erfüllt sind (Wertung: auch der Stand der Technik) und die
 verantwortliche Person sie vornimmt. -/
 def freigabeZulaessig (anforderungen : Wertung) (durchVerantwortliche : Bool) : Wertung :=
   if durchVerantwortliche then anforderungen else .nein
 
-/-- § 15 Abs 4 (seit 29. April 2017): Zellen aus einer einmaligen Einfuhr nur bei den vorgesehenen Empfängern. -/
-def einmaligeEinfuhrVerwendbar (stichtag : Datum) (vorgesehenerEmpfaenger : Bool) : Option Bool :=
-  if Datum.lt stichtag einfuhrRegelAb then none else some vorgesehenerEmpfaenger
+/-- § 15 Abs 4 (seit 29. April 2017): Zellen aus einer einmaligen Einfuhr nur bei den vorgesehenen Empfängern. `true` heißt: Abs 4
+steht der Verwendung nicht entgegen. -/
+def einmaligeEinfuhrErlaubt (stichtag : Datum) (einmaligeEinfuhr vorgesehenerEmpfaenger : Bool) : Option Bool :=
+  if Datum.lt stichtag einfuhrRegelAb then none else some (!einmaligeEinfuhr || vorgesehenerEmpfaenger)
 
 /-- § 15a: die Freigabe. -/
 structure Freigabe where
@@ -250,25 +274,30 @@ def kennzeichnung (f : Freigabe) : Option Kennzeichnung :=
     else if f.gelagertAm29Okt2016 && f.anderweitigRueckverfolgbar && Datum.le f.freigabe uebergangCodeBis then .keinCodeUebergang
     else .europaeischerCode)
 
-/-- § 15a Abs 5 und § 37a Abs 2 Satz 2: ob die Anbringung genügt. Code mit vorangestelltem ‚SEC‘ auf dem Etikett in optisch lesbarer
-Form und in den Begleitunterlagen. Kann er aus `platzmangel` nicht auf das Etikett, oder ist es Altbestand vom 29. Oktober 2016, der
-erst nach den fünf Jahren freigegeben wird und nicht etikettiert werden kann (`altbestandNichtAnbringbar`, etwa tiefgekühlt), genügt
-die eindeutige Zuordnung durch die Begleitunterlagen. -/
-def codeAngebracht (etikettMitSecUndLesbar platzmangel altbestandNichtAnbringbar inBegleitunterlagen eindeutigZugeordnet : Bool) : Bool :=
+/-- § 15a Abs 5 und § 37a Abs 2 Satz 2: ob die Anbringung genügt. Code mit vorangestelltem ‚SEC‘ in optisch lesbarer Form,
+unlöschbar und dauerhaft auf dem Etikett und in den Begleitunterlagen. Kann er aus `platzmangel` nicht auf das Etikett, oder ist es
+Altbestand vom 29. Oktober 2016, der erst nach den fünf Jahren freigegeben wird und nicht etikettiert werden kann
+(`altbestandNichtAnbringbar`, etwa tiefgekühlt), genügt die eindeutige Zuordnung durch die Begleitunterlagen. -/
+def codeAngebracht (etikettMitSecUndLesbar dauerhaft platzmangel altbestandNichtAnbringbar inBegleitunterlagen
+    eindeutigZugeordnet : Bool) : Bool :=
   if platzmangel || altbestandNichtAnbringbar then inBegleitunterlagen && eindeutigZugeordnet
-  else etikettMitSecUndLesbar && inBegleitunterlagen
+  else etikettMitSecUndLesbar && dauerhaft && inBegleitunterlagen
 
 /-! ## Sätze -/
 
-/-- Verarbeiten darf die bewilligte Gewebebank mit genehmigtem Verfahren, die Entnahmeeinrichtung nur für Zellen der
-Direktverwendungs-Verordnung. -/
+/-- Die Genehmigung braucht die Gewebebank nur zum Verarbeiten; die Entnahmeeinrichtung darf nur Zellen der
+Direktverwendungs-Verordnung; der beauftragte Betrieb darf seit dem 16. Juli 2009 nur verteilen. -/
 theorem direktverwendung_braucht_keine_bewilligung :
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung true false = some true ∧
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung false true = some false ∧
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank false true = some true ∧
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank true false = some false ∧
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .unbewilligteGewebebank true true = some false ∧
-    verarbeitenGedeckt ⟨2008, 3, 19⟩ .bewilligteGewebebank false true = none := by decide
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .verarbeiten true false = some true ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern false true = some false ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten false true = some true ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .verarbeiten true false = some false ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .bewilligteGewebebank .lagern false false = some true ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .unbewilligteGewebebank .verteilen true true = some false ∧
+    taetigkeitGedeckt ⟨2009, 7, 16⟩ .beauftragterBetrieb .verteilen false false = some true ∧
+    taetigkeitGedeckt ⟨2009, 7, 15⟩ .beauftragterBetrieb .verteilen false false = some false ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .beauftragterBetrieb .lagern false false = some false ∧
+    taetigkeitGedeckt ⟨2008, 3, 19⟩ .bewilligteGewebebank .lagern false true = none := by decide
 
 /-- Fünf Jahre Schulungsdokumentation: am fünften Jahrestag noch Pflicht, am Tag danach nicht. -/
 theorem schulung_grenze :
@@ -293,17 +322,25 @@ theorem luecke_ein_tag :
     lueckenlos ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ [(⟨2025, 1, 1⟩, ⟨2026, 6, 30⟩)] = false ∧
     lueckenlos ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ [] = false := by decide +kernel
 
-/-- Entgegennahme nur direkt von den genannten Stellen. -/
+/-- Entgegennahme nur direkt von den genannten Stellen; beim Drittstaatslieferanten offen. -/
 theorem herkunft_grenzen :
-    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .gewebebank true = some true ∧
-    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .gemeldeteEntnahmeeinrichtung false = some false ∧
-    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .entnahmeeinrichtungEwr true = some true ∧
-    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .andere true = some false := by decide
+    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .gewebebank true = some .ja ∧
+    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .gemeldeteEntnahmeeinrichtung false = some .nein ∧
+    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .entnahmeeinrichtungEwr true = some .ja ∧
+    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .drittstaatslieferant true = some .offen ∧
+    entgegennahmeZulaessig ⟨2026, 1, 1⟩ .andere true = some .nein ∧
+    entgegennahmeZulaessig ⟨2008, 3, 19⟩ .gewebebank true = none := by decide
 
-/-- Schlechte Verpackung führt zum Verwerfen, auch wenn die Eignung bejaht ist; ohne Prüfergebnis wird gewartet. -/
+/-- Schlechte Verpackung führt zum Verwerfen, auch wenn die Eignung bejaht ist; ohne Prüfergebnis wird gewartet, eine verneinte
+Eignung sperrt die Verarbeitung. -/
 theorem verpackung_geht_vor :
     verwendbarkeit false (some true) = .verwerfen ∧ verwendbarkeit true none = .warten ∧
-    verwendbarkeit true (some false) = .warten ∧ verwendbarkeit true (some true) = .verarbeiten := by decide
+    verwendbarkeit true (some false) = .nichtZuVerarbeiten ∧ verwendbarkeit true (some true) = .verarbeiten := by decide
+
+theorem einmalige_einfuhr_empfaenger :
+    einmaligeEinfuhrErlaubt ⟨2026, 1, 1⟩ true false = some false ∧ einmaligeEinfuhrErlaubt ⟨2026, 1, 1⟩ true true = some true ∧
+    einmaligeEinfuhrErlaubt ⟨2026, 1, 1⟩ false false = some true ∧ einmaligeEinfuhrErlaubt ⟨2017, 4, 28⟩ true true = none := by
+  decide
 
 /-- Ein- und Ausfuhr: die Gewebebank braucht Bewilligung und Zertifikat; Anwender dürfen nur bei Direktverwendungs-Zellen
 einführen, Entnahmeeinrichtungen nur ausführen. -/
@@ -335,9 +372,10 @@ theorem code_ausnahmen :
 
 /-- Platzmangel oder nicht etikettierbarer Altbestand ersetzt das Etikett durch die eindeutige Zuordnung in den Begleitunterlagen. -/
 theorem code_platzmangel :
-    codeAngebracht false true false true true = true ∧ codeAngebracht false false true true true = true ∧
-    codeAngebracht false true false true false = false ∧ codeAngebracht false false false true true = false ∧
-    codeAngebracht true false false true false = true ∧ codeAngebracht true false false false true = false := by decide
+    codeAngebracht false false true false true true = true ∧ codeAngebracht false false false true true true = true ∧
+    codeAngebracht false false true false true false = false ∧ codeAngebracht false true false false true true = false ∧
+    codeAngebracht true false false false true true = false ∧ codeAngebracht true true false false true false = true ∧
+    codeAngebracht true true false false false true = false := by decide
 
 /-- Ohne die verantwortliche Person ist keine Freigabe zulässig; sonst entscheidet die Wertung zu den Anforderungen. -/
 theorem freigabe_nur_durch_verantwortliche :

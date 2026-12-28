@@ -25,8 +25,8 @@ open GSG.Gewebebank in
 **Antwort:** Nein, außer die Zellen fallen unter eine Verordnung zur Direktverwendung und die Klinik ist als Entnahmeeinrichtung
 gemeldet (§§ 8 Abs 1, 31 Abs 2 Z 1 GSG). -/
 theorem frage_lagern_ohne_bewilligung :
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung false false = some false ∧
-    verarbeitenGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung true false = some true := by decide
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern false false = some false ∧
+    taetigkeitGedeckt ⟨2026, 1, 1⟩ .entnahmeeinrichtung .lagern true false = some true := by decide
 
 open GSG.Vereinbarungen in
 /-- **Frage:** Ein Kind braucht sofort Gewebe aus einem Drittstaat, mit dem Lieferanten gibt es keinen Vertrag. Darf die
@@ -44,11 +44,12 @@ geschickt. Gilt die Sperre noch?
 **Antwort:** Nein. Wird nicht binnen zwei Wochen ein schriftlicher Bescheid erlassen, tritt die Sperre wegen Gefahr außer Kraft
 (§ 27 Abs 2 GSG). Das gilt nicht für eine Sperre wegen offenkundig fehlender Bewilligung (Abs 3). -/
 theorem frage_sperre_ohne_bescheid :
-    sperreWirkt ⟨2026, 3, 2⟩ none ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
+    sperreWirkt ⟨2026, 3, 2⟩ none none ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 
 open GSG.Aufsicht in
 /-- **Frage:** Unsere Gewebebank wurde zweimal mit Geldstrafen nach § 35 Abs 2 GSG bestraft. Muss die Bewilligung entzogen werden?
-**Antwort:** Ja, wenn beide Strafen in den letzten fünf Jahren verhängt wurden (§ 28 Abs 1 Z 4 GSG). Ist eine Strafe älter,
+**Antwort:** Ja, wenn beide Strafen rechtskräftig sind, gegen die Inhaberin der Bewilligung ergingen und in den letzten fünf Jahren
+verhängt wurden (§ 28 Abs 1 Z 4 GSG). Ist eine Strafe älter,
 bleibt es offen, weil sie getilgt sein kann. -/
 theorem frage_zwei_strafen :
     entziehungPflicht ⟨2026, 1, 1⟩ ⟨.nein, .nein, 0, [], [⟨⟨2025, 1, 1⟩, 100⟩, ⟨⟨2025, 6, 1⟩, 100⟩]⟩ = some .ja ∧
@@ -58,10 +59,12 @@ theorem frage_zwei_strafen :
 open GSG.Anwender in
 /-- **Frage:** Ich habe als Ärztin Gewebe transplantiert, das direkt aus der Entnahmeeinrichtung kam, und es gibt eine schwere
 Reaktion. Muss ich nur die Entnahmeeinrichtung informieren?
-**Antwort:** Nein. Bei Direktverwendung ist zusätzlich das Bundesamt für Sicherheit im Gesundheitswesen zu informieren, beides
+**Antwort:** Nein, wenn Sie für die Verwendung verantwortlich und freiberuflich tätig sind (sonst trifft die zweite Meldung die
+Krankenanstalt). Bei Direktverwendung ist zusätzlich das Bundesamt für Sicherheit im Gesundheitswesen zu informieren, beides
 unverzüglich (§ 32 Abs 2 GSG). -/
 theorem frage_meldung_direktverwendung :
-    meldung ⟨2026, 1, 1⟩ true true .ja = some [.entnahmeeinrichtung, .bundesamt] := by decide
+    meldung ⟨2026, 1, 1⟩ true true true .ja = some [.entnahmeeinrichtung, .bundesamt] ∧
+    meldung ⟨2026, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide
 
 open GSG.Anwender in
 /-- **Frage:** Muss ich die Unterlagen über eine Gewebetransplantation von 2020 heute noch aufheben?
