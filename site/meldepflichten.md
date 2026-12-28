@@ -100,6 +100,14 @@ auf 30 Monate befristeten Witwen- oder Witwerpension nach § 258 Abs 2 ([§ 265 
 - Neben dem AMS-Geld ist ein geringfügiger Job nur noch in wenigen Fällen möglich, etwa wenn er schon 26 Wochen neben der
   vollen Arbeit bestand ([§ 12 Abs 2 AlVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html)).
 
+**Tiroler Gemeindedienst:** Die Geburt eines Kindes und alles andere, was für die Kinderzulage zählt, melden Sie der Gemeinde
+binnen einem Monat ([§ 48 Abs 6 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40048681/LTI40048681.html) · [Modell](AustrianLawLean/TirGVBG/Zulagen.lean)). Änderungen beim Fahrtkostenzuschuss melden Sie binnen
+einer Woche schriftlich ([§ 64 Abs 7 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053089/LTI40053089.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
+
+**Wandern führen in Vorarlberg:** Wer dort als Wanderführer arbeiten will, zeigt das vorher dem Bergführerverband an.
+Wanderführer aus anderen Ländern melden sich vor dem ersten Ausflug, außer sie haben sich in einem anderen Bundesland
+gemeldet und legen das dem Verband vor, und erneuern die Meldung alle zwei Jahre ([§ 23 Vbg. Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean)).
+
 **Neuer Job:** Der Arbeitgeber meldet Sie vor Arbeitsantritt bei der Krankenversicherung an ([§ 33 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269755/NOR40269755.html)).
 Beziehen Sie Geld vom AMS, melden Sie die Tätigkeit trotzdem selbst.
 

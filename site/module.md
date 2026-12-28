@@ -3596,7 +3596,9 @@
 | [`SbgFischG/Fischkarte.lean`](AustrianLawLean/SbgFischG/Fischkarte.lean) | Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
+| [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
 | [`SbgGO/Gemeinderat.lean`](AustrianLawLean/SbgGO/Gemeinderat.lean) | §§ 30 Abs 1, 3 und 4, 31 Abs 1 bis 3, 35 Abs 1 SbgGO (Salzburg) | `sbg_vorlauf_woche`, `beschlussfaehig_neuerlich_ohne_zahl`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt` |
+| [`SbgGO/Haushalt.lean`](AustrianLawLean/SbgGO/Haushalt.lean) | §§ 55, 56, 57, 58, 59, 60 und 61 Sbg. GdO 2019 (Salzburg) | `defizit_gedeckt_ausgeglichen`, `einberufung_ein_mitglied_alt_neu` |
 | [`SbgGO/Sitzung.lean`](AustrianLawLean/SbgGO/Sitzung.lean) | §§ 30 Abs 1, 5a, 7, 8, 32 Sbg GdO 2019 | `deckung_noetig` |
 | [`SbgGO/Volksrechte.lean`](AustrianLawLean/SbgGO/Volksrechte.lean) | §§ 11 bis 16 Sbg GdO | `nachfrist_unterschied` |
 | [`SbgGO/Vorstand.lean`](AustrianLawLean/SbgGO/Vorstand.lean) | §§ 39 Abs 1 und 2, 41 Abs 2, 50 SbgGO 2019 | `sbg_nicht_bestaetigt_loest_vertretung_auf`, `sbg_beschluss_braucht_zwei_drittel_aller`, `sbg_vorstehung_ohne_anspruch` |
@@ -4436,21 +4438,27 @@
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
 | [`TirFischG/Gastkarte.lean`](AustrianLawLean/TirFischG/Gastkarte.lean) | Tiroler Fischereigesetz 2020 §§ 17, 28, 31, 62 (Gastfischerkarte, Begleitfischen, Prüfung, Strafen) | `begleitfischen_geburtstag`, `pruefungsZulassung_neujahr` |
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
+| [`TirGO/Aufsicht.lean`](AustrianLawLean/TirGO/Aufsicht.lean) | §§ 86, 109, 118, 119, 121, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen` |
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
+| [`TirGO/Haushalt.lean`](AustrianLawLean/TirGO/Haushalt.lean) | §§ 84, 90, 93, 94, 95, 96, 97, 98 und 108 TGO 2001 (Tirol) | `kassenstaerker_nein_ohne_grund`, `provisorium_endet_mit_dem_vierteljahr` |
 | [`TirGO/Sitzung.lean`](AustrianLawLean/TirGO/Sitzung.lean) | §§ 29, 34 Abs 1, 35, 36 Abs 3, 46 Abs 4 TGO | `vorstand_hälfte_befangen` |
 | [`TirGO/Volksrechte.lean`](AustrianLawLean/TirGO/Volksrechte.lean) | §§ 61 bis 63, 65 bis 67 TGO | `einzelentscheidung_seit_november_2026` |
 | [`TirGO/Vorstand.lean`](AustrianLawLean/TirGO/Vorstand.lean) | §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 2 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen` |
 | [`TirGSDG/Bestattung.lean`](AustrianLawLean/TirGSDG/Bestattung.lean) | §§ 32, 33 Abs 5, 41a Tiroler Gemeindesanitätsdienstgesetz (Beisetzung, Urne außerhalb des Friedhofs) | `beerdigung_in_der_regel`, `sechste_urne_braucht_ausnahme` |
+| [`TirGVBG/Anfall.lean`](AustrianLawLean/TirGVBG/Anfall.lean) | §§ 49a, 49b, 50 bis 52, 67 G-VBG 2012 Tirol: Anfall, Auszahlung, Ruhen | `ausgleich_nie_ueber_grundlage`, `ruht_grenztag_offen` |
 | [`TirGVBG/Arbeitszeit.lean`](AustrianLawLean/TirGVBG/Arbeitszeit.lean) | §§ 22 Abs 2, 23, 24, 25, 26, 27 Abs 1 bis 3, 28 Abs 1 und 4 G-VBG 2012 (Tirol) | `ausgleich_haelt_zwei_wochen`, `tagesdienstzeit_ueber13_braucht_grund` |
 | [`TirGVBG/Ausscheiden.lean`](AustrianLawLean/TirGVBG/Ausscheiden.lean) | §§ 69 Abs 1 und 2, 96 Abs 4, 97, 97a G-VBG 2012 (Tirol) | `ersatz_faellt`, `verbot_nur_ueber_schwelle`, `verjaehrung_bis_ende` |
 | [`TirGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean) | §§ 6 Abs 4 bis 6, 94 Abs 1, 95 Abs 1 und 2 G-VBG 2012 (Tirol) | `tir_frist_grenzen`, `tir_probezeit_grenze`, `tir_befristung_grenze`, `tir_form_grenze` |
 | [`TirGVBG/Ende.lean`](AustrianLawLean/TirGVBG/Ende.lean) | §§ 81, 93 Abs 3, 94 Abs 2 lit g bis i, 95 Abs 2, 151 G-VBG 2012 (Tirol) | `tir_vielfaches_grenzen`, `tir_austritt_grenze`, `tir_abfertigung_ausschluss` |
 | [`TirGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/TirGVBG/Entgeltfortzahlung.lean) | §§ 70, 71 G-VBG 2012 (Tirol) | `tir_dauer_grenzen`, `tir_bezug_grenzen`, `tir_jahr_ende` |
+| [`TirGVBG/Fahrtkosten.lean`](AustrianLawLean/TirGVBG/Fahrtkosten.lean) | §§ 64, 64a G-VBG 2012 Tirol: Fahrtkostenzuschuss und Jahresticket | `zuschuss_hoechstens_auslagen`, `ansuchen_offen` |
 | [`TirGVBG/Freistellung.lean`](AustrianLawLean/TirGVBG/Freistellung.lean) | §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen` |
 | [`TirGVBG/Herabsetzung.lean`](AustrianLawLean/TirGVBG/Herabsetzung.lean) | §§ 31 bis 34 G-VBG 2012 (Tirol) | `tir_unter_30_nur_mit_kbg`, `atz_hoechstdauer_faellt`, `pflege_grenze` |
 | [`TirGVBG/Karenz.lean`](AustrianLawLean/TirGVBG/Karenz.lean) | §§ 83 Abs 3 und 4, 84 Abs 1 und 4, 85 Abs 1 und 5, 86 Abs 2 bis 4, 87 Abs 1 und 2 G-VBG 2012 (Tirol) | `ende_am_monatsende`, `bildungsteilzeit_grenze`, `anrechnung_hoechstens_dauer` |
 | [`TirGVBG/Mehrleistung.lean`](AustrianLawLean/TirGVBG/Mehrleistung.lean) | § 29 G-VBG 2012 (Tirol) | `meldung_wochenende`, `sonntag_nie_freizeit`, `abzugelten_grenze` |
 | [`TirGVBG/Urlaub.lean`](AustrianLawLean/TirGVBG/Urlaub.lean) | §§ 74, 75, 76 Abs 2, 78, 79, 150 G-VBG 2012 (Tirol) | `tir_urlaub_grenze`, `tir_eintritt_grenze`, `tir_verfall_grenze` |
+| [`TirGVBG/Vorrueckung.lean`](AustrianLawLean/TirGVBG/Vorrueckung.lean) | §§ 43 bis 45 G-VBG 2012 Tirol: Vorrückung, Vorrückungsstichtag, Überstellung | `stichtag_erster_april`, `sonstige_hoechstens` |
+| [`TirGVBG/Zulagen.lean`](AustrianLawLean/TirGVBG/Zulagen.lean) | §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `pflegezulage_stufengrenzen`, `vdz_sprung_a` |
 | [`TirGVBG/Zuwendungen.lean`](AustrianLawLean/TirGVBG/Zuwendungen.lean) | §§ 38, 50, 65, 65a, 99 G-VBG 2012 (Tirol), OGH 8 ObA 67/12d | `tir_jubilaeum_anspruch`, `treue_deckel_grenze`, `tir_jubilaeum_45_bei_ausscheiden` |
 | [`TirGWO/Wahlrecht.lean`](AustrianLawLean/TirGWO/Wahlrecht.lean) | §§ 7, 8 TGWO, §§ 5, 6 IWO, § 27 TGO (Gemeindewahl Tirol und Innsbruck) | `tir_kurz_voruebergehend_nicht`, `tir_innsbruck_gleich` |
 | [`TirHPG/Anwendungsbereich.lean`](AustrianLawLean/TirHPG/Anwendungsbereich.lean) | § 2 Abs 1 und 2 THPG (Landesrecht Tirol) | `thpg_heim_grenze_drei`, `heim_nie_bei_drei`, `thpg_ausnahme_nein`, `thpg_schweigen_beispiele` |
@@ -4889,9 +4897,16 @@
 | [`VBG/Beendigung.lean`](AustrianLawLean/VBG/Beendigung.lean) | §§ 24, 32, 33 VBG (Entgeltfortzahlung im Krankenstand, Ende nach einem Jahr, Dienstgeberkündigung, Kündigungsfristen), OGH RS0134585, RS0134584, RS0129049, RS0082225 | `hoechstdauerTage_mono`, `rentenverbrauch_nie_mehr_als_tage`, `ende_nie_vor_fristablauf`, `kuendigung_unter_einem_jahr_formfrei`, `kuendigung_ab_einem_jahr_braucht_form`, `verbotener_grund_geht_vor`, `bedarfskuendigung_geschuetzt_ab_50_und_10`, `kuendigungsfrist_mono`, `kuendigungsende_monate_nach_zugang`, `kuendigungsfrist_staffel` |
 | [`VBG/Entlohnung.lean`](AustrianLawLean/VBG/Entlohnung.lean) | §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2` |
 | [`VbgBauG/Querschnitt.lean`](AustrianLawLean/VbgBauG/Querschnitt.lean) | §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige` |
+| [`VbgBergfG/Anerkennung.lean`](AustrianLawLean/VbgBergfG/Anerkennung.lean) | §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `sechs_monate` |
+| [`VbgBergfG/Ausflugsverkehr.lean`](AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean) | §§ 21, 34 Vbg. Bergführergesetz | `ausflug_praxis_grenze`, `anzeige_erneuern_grenze` |
 | [`VbgBergfG/Befugnis.lean`](AustrianLawLean/VbgBergfG/Befugnis.lean) | §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens` |
 | [`VbgBergfG/Bergfuehrer.lean`](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) | § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`, `vbg_geltungsbeginn_grenze` |
+| [`VbgBergfG/Fuehrerpflichten.lean`](AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean) | §§ 12–16, 18, 19, 25 Vbg. Bergführergesetz, VwGH Ra 2024/08/0138 | `abbruch_faelle`, `wanderfuehrer_pflichten` |
+| [`VbgBergfG/Geltungsbereich.lean`](AustrianLawLean/VbgBergfG/Geltungsbereich.lean) | § 1 Vbg. Bergführergesetz (Ausnahmen) | `freundeskreis_auslagen_offen`, `verein_ohne_versicherung` |
+| [`VbgBergfG/SchulBetrieb.lean`](AustrianLawLean/VbgBergfG/SchulBetrieb.lean) | §§ 27–31, 33 Vbg. Bergführergesetz | `bergsteigerschule_leitung_faelle`, `uebergang_faelle` |
 | [`VbgBergfG/Schulen.lean`](AustrianLawLean/VbgBergfG/Schulen.lean) | §§ 27, 29 Abs 4, 33, 48 Abs 3 des Vorarlberger Bergführergesetzes (Schulen) | `ruhen_beendet_nicht_mehr` |
+| [`VbgBergfG/Strafen.lean`](AustrianLawLean/VbgBergfG/Strafen.lean) | §§ 45, 46 Vbg. Bergführergesetz | `sicherheitspflicht_abs1`, `persoenlich_ohne_strafe` |
+| [`VbgBergfG/Verband.lean`](AustrianLawLean/VbgBergfG/Verband.lean) | §§ 36–42 Vbg. Bergführergesetz | `wahlantrag_grenzen` |
 | [`VbgBergfG/Wanderfuehrer.lean`](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) | §§ 22, 23, 26, 47 Abs 4 des Vorarlberger Bergführergesetzes (Wanderführer) | `altberechtigung_enger`, `untersagung_braucht_beides` |
 | [`VbgBestG/Bestimmung.lean`](AustrianLawLean/VbgBestG/Bestimmung.lean) | §§ 3 Abs 2 und 6, 25 Abs 7 Vorarlberger Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `teil_auf_friedhof_noetig` |
 | [`VbgBestG/Fristen.lean`](AustrianLawLean/VbgBestG/Fristen.lean) | §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen` |
