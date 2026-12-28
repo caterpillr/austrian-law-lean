@@ -50,6 +50,13 @@ geführt und Bescheide bleiben bestehen; das ist nicht modelliert.
 * § 11a Abs 6: Ratenzahlung bei unbilligen Härten; die Rechnung des Rückersatzes steht in `NOeStrG.Enteignung`.
 * § 11a Abs 7 Satz 2: Grundbuch.
 * Höhe der Genugtuung (§ 1323 ABGB).
+* @nicht-modelliert 20000791/p11a/abs1: Antrag auf Rückübereignung, steht in `NOeStrG.Enteignung`
+* @nicht-modelliert 20000791/p11a/abs2: Erlöschen des Anspruchs, steht in `NOeStrG.Enteignung`
+* @nicht-modelliert 20000791/p11a/abs3: Ausführungsfrist, steht in `NOeStrG.Enteignung`
+* @nicht-modelliert 20000791/p11a/abs6: Rückersatz, steht in `NOeStrG.Enteignung`
+* @nicht-modelliert 20000791/p13b/abs1: Bauverbot an Landesstraßen, steht in `NOeStrG.Bauabstand`
+* @nicht-modelliert 20000791/p13b/abs2: Zustimmung des Straßenerhalters, steht in `NOeStrG.Bauabstand`
+* @nicht-modelliert 20000791/p13b/abs3: Messpunkt, steht in `NOeStrG.Bauabstand`
 -/
 
 -- Modultabelle: §§ 11a Abs 4, 5, 7 und 13b Abs 4, 5 NÖ Straßengesetz 1999 (Wiederherstellung, Veräußerungsverbot, Beseitigung, keine Ersitzung) | `verzicht_genuegt`, `nichtig_ohne_verzicht`
