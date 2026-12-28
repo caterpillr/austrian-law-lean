@@ -2083,6 +2083,7 @@ import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
+import AustrianLawLean.Fragen.FischereiTirol
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurTeilungKtn
@@ -5160,8 +5161,16 @@ import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
+import AustrianLawLean.TirFischG.Anlagen
+import AustrianLawLean.TirFischG.Aufsicht
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Gastkarte
+import AustrianLawLean.TirFischG.Karte
+import AustrianLawLean.TirFischG.Lizenz
+import AustrianLawLean.TirFischG.Pacht
+import AustrianLawLean.TirFischG.Revier
+import AustrianLawLean.TirFischG.Schutz
+import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Sitzung
