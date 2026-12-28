@@ -6,7 +6,8 @@ import AustrianLawLean.WrWWPG.Strafen
 # Wiener Wohn- und Pflegeheimgesetz (WWPG): Betriebsbeschreibung, Heimordnung, Konzepte (§§ 7, 8, 9 Abs 2 bis 4, 11 Abs 2 und 3, 13 Abs 2 bis 4, 18 WWPG)
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz (CC BY 4.0),
-Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: DOKNR.
+Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: §§ 7, 8, 9, 11, 13 `LWI40005160`, `LWI40005161`,
+`LWI40005162`, `LWI40005164`, `LWI40005166`; § 22 `LWI40005175`, § 31 `LWI40005184`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 7 Abs 3 WWPG:** „Die Betriebs- und Leistungsbeschreibung ist den Bewohnern im Zuge ihrer Aufnahme zur Kenntnis zu bringen und im Heim gut sichtbar und lesbar anzuschlagen oder als Broschüre aufzulegen.“
@@ -23,7 +24,7 @@ Annahmen (Lesarten):
     geprüft.
 (2) Bei § 13 Abs 2 Z 4 und Abs 3 Z 4 (Listen der im Heim tätigen Ärzte bzw. Therapeuten) gilt die Pflicht nur, „sofern im Heim
     Ärzte“ bzw. „Therapeuten tätig sind“. Die Z 5 des medizinischen Konzepts (Notfallprogramm) steht in `WrWWPG.Personal`.
-(3) § 8 Abs 2 Z 6 („weitere … erforderliche Bestimmungen“) zählt als Angabe, ihr Inhalt ist offen.
+(3) § 8 Abs 2 Z 6 (‚weitere … erforderliche Bestimmungen‘) zählt als Angabe, ihr Inhalt ist offen.
 (4) Die Zuordnung zu den Strafen folgt § 31 Abs 2 Z 1 bis 3 und Z 5: Erstellen und Ändern der Betriebsbeschreibung (§ 7 Abs 1, 2,
     4), der Heimordnung (§ 8 Abs 1, 2, 4) und des Personalkonzepts (§ 9 Abs 2, 3, 4) stehen in Z 1 bis 3; die anderen Pflichten
     (Bekanntmachung, Veröffentlichung, Bereithalten, die Konzepte nach §§ 11 und 13) in Z 5. Der Höchstbetrag ist in beiden

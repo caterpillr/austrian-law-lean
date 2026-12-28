@@ -6,7 +6,8 @@ import AustrianLawLean.WrWWPG.Anwendungsbereich
 # Wiener Wohn- und Pflegeheimgesetz (WWPG): Personal (§§ 9 bis 15 WWPG)
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz (CC BY 4.0),
-Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: DOKNR.
+Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: §§ 9 bis 15 `LWI40005162`, `LWI40005163`, `LWI40005164`,
+`LWI40005165`, `LWI40005166`, `LWI40005167`, `LWI40005168`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 10 WWPG:** „Der Heimträger hat eine fachlich und zur Leitung geeignete Person zu bestellen, die für den gesamten Heimbetrieb verantwortlich ist.“
@@ -24,10 +25,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Annahmen (Lesarten):
 (1) ‚Der Träger eines Pflegeheimes‘ (§ 11 Abs 1) erfasst nach § 2 Abs 2 auch den Träger von Pflegestationen (dort den Pflegeheimen
     gleichgestellt). Für Wohnheime verlangt das Gesetz keine Pflegedienstleitung.
-(2) „Hinreichende Kenntnisse durch entsprechende Schulung“ ist eine Wertung; ob jemand eine Angehörige des gehobenen Dienstes oder
+(2) ‚Hinreichende Kenntnisse durch entsprechende Schulung‘ ist eine Wertung; ob jemand eine Angehörige des gehobenen Dienstes oder
     zur selbstständigen Berufsausübung als Arzt berechtigt ist, ist Tatsache.
 (3) Die Vertretung bei Verhinderung ordnet das Gesetz nur für Direktion und Pflegedienstleitung an; für die anderen Funktionen
-    sagt es nichts (`none`, nie „nicht nötig“).
+    sagt es nichts (`none`, nie ‚nicht nötig‘).
 (4) Ob eine Person mehrere Funktionen zugleich ausüben darf, sagt das Gesetz nicht.
 (5) Wie viel Pflegepersonal nötig ist, richtet sich nach Zahl und Pflegebedarf der Bewohner (§ 9 Abs 1 Satz 3); der Schlüssel
     steht in der Verordnung nach § 30 und ist nicht modelliert.
