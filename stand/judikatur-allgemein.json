@@ -3301,6 +3301,30 @@
     },
     {
       "gesichtet": [],
+      "norm": "GdO Tir 2001 §70",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TirGO/Gemeindegut.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Tir 2001 §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirGO/Ortspolizei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Tir 2001 §142",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirGO/Verband.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "GdO Allg Krnt 1998 §100",
       "gericht": "Vwgh",
       "dateien": [
