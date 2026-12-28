@@ -127,7 +127,13 @@ theorem kuerzungBesteht_beispiele :
 
 /-- § 80 Abs 7: Ab wann die Kürzung bei einer Beurteilung im Übergang von 2007 erstmals wirkt: ab 1. 1. 2009, wenn die Person beim
     Inkrafttreten oder binnen sechs Monaten eine solche Beurteilung hatte.
-    @key 10000420/p80/abs7 -/
+    @key 10000420/p80/abs7
+    @nicht-modelliert 10000420/p80/abs1: Übergang zum Vorrückungsstichtag (Antrag auf Vordienstzeiten)
+    @nicht-modelliert 10000420/p80/abs2: Wirkung einer Verbesserung des Vorrückungsstichtags
+    @nicht-modelliert 10000420/p80/abs3: besoldungsrechtliche Folgen des Vorrückungsstichtags
+    @nicht-modelliert 10000420/p80/abs4: Jubiläumszuwendung nach verbessertem Stichtag
+    @nicht-modelliert 10000420/p80/abs5: weitere Vordienstzeiten auf Antrag
+    @nicht-modelliert 10000420/p80/abs6: Übergang zum Ersatz der Ausbildungskosten nach § 59 -/
 def kuerzungBeginn (festsetzung : Datum) (imUebergang2007 : Bool) : Datum :=
   let b := kuerzungAb festsetzung
   if imUebergang2007 = true ∧ Datum.lt b ⟨2009, 1, 1⟩ = true then ⟨2009, 1, 1⟩ else b

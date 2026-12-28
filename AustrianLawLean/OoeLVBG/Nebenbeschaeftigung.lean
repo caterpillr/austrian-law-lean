@@ -111,7 +111,8 @@ def keine : Hindernisse := ⟨.nein, .nein, .nein, .nein, .nein⟩
 /-- § 14 Abs 8 Satz 1 und Abs 7 Satz 1: der Dienstgeber hat zu untersagen, wenn die Tätigkeit den Gründen widerspricht, sonst zu
     genehmigen. `none`: Konsiliarfacharzt. `ja` heißt: die Genehmigung ist zu erteilen.
     @key 10000420/p14/abs7/satz1
-    @key 10000420/p14/abs8/satz1 -/
+    @key 10000420/p14/abs8/satz1
+    @nicht-modelliert 10000420/p14/abs8/satz2: Widerruf einer erteilten Genehmigung; nicht bearbeitet -/
 def zuGenehmigen (h : Hindernisse) (konsiliarfacharzt : Bool) : Option Wertung :=
   if konsiliarfacharzt = true then none else some (verboten h).nicht
 
@@ -161,7 +162,9 @@ def darfAusgeuebt (stichtag : Datum) (h : Hindernisse) (genehmigt : Bool) (entge
     (verboten h).nicht.und (if genehmigt || (grenzeErstmals && !entschieden) || !n then .ja else .nein)
 
 /-- § 79 Abs 3: Zum Inkrafttreten der Novelle 2000 genehmigte oder nicht untersagte Nebenbeschäftigungen gelten als genehmigt.
-    @key 10000420/p79/abs3 -/
+    @key 10000420/p79/abs3
+    @nicht-modelliert 10000420/p79/abs1: Übergang zur Verjährung nach § 21a, betrifft `OoeLVBG.Auszahlung`
+    @nicht-modelliert 10000420/p79/abs2: Übergang zum Vorrückungsstichtag nach § 32 -/
 def altGenehmigt (bestandBeiNovelle genehmigtOderNichtUntersagt : Bool) : Bool :=
   bestandBeiNovelle && genehmigtOderNichtUntersagt
 
