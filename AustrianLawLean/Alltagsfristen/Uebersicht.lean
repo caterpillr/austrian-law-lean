@@ -112,6 +112,7 @@ import AustrianLawLean.FSG.Heer22
 import AustrianLawLean.FSG.Lastwagen20
 import AustrianLawLean.FSG.Zuverlaessigkeit7
 import AustrianLawLean.FSG.Pruefung
+import AustrianLawLean.FSGDV.MotorradAusbildung7
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.BBPG.Waisen
@@ -181,7 +182,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -221,6 +222,7 @@ inductive Zeile
   | zweitePhaseMotorrad
   | stufenAnordnung
   | theoriepruefung
+  | code111Anrechnung
   | pruefungsabsage
   | vorlaeufigerFuehrerschein
   | verlustBestaetigung
@@ -401,6 +403,7 @@ def dauer : Zeile → Dauer
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
   | .theoriepruefung => .monate 18
+  | .code111Anrechnung => .monate 18
   | .pruefungsabsage => .tage 1
   | .vorlaeufigerFuehrerschein => .wochen 4
   | .verlustBestaetigung => .wochen 8
@@ -528,6 +531,7 @@ inductive Beginn
   | anordnungNachschulung
   | anordnungStufen
   | bestandeneTheorie
+  | letzteMotorradEinheit
   | aushaendigung
   | abhandenkommen
   | praktischePruefung
@@ -622,6 +626,7 @@ def beginn : Zeile → Beginn
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
   | .theoriepruefung => .bestandeneTheorie
+  | .code111Anrechnung => .letzteMotorradEinheit
   | .pruefungsabsage => .rueckwaertsPruefungstag
   | .vorlaeufigerFuehrerschein => .aushaendigung
   | .verlustBestaetigung => .abhandenkommen
@@ -712,7 +717,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -728,6 +733,12 @@ theorem wirkt_pruefungsabsage :
     FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 720 true = .ja ∧
     FSGPV.Pruefungsgebuehr15.absageRechtzeitig ⟨2026, 12, 10⟩ (Datum.ofTag ((⟨2026, 12, 10⟩ : Datum).toTag - (dauer .pruefungsabsage).zahl)) 721 true = .nein ∧
     frei .pruefungsabsage = .offen := by
+  decide +kernel
+
+/-- Code 111: Die Anrechnung nach § 7 Abs 1 FSG-DV rechnet mit der Dauer der Tabelle; am letzten Tag zählt die Einheit noch, am Tag danach nicht (Bezugstag offen, siehe `AustrianLawLean.FSGDV.MotorradAusbildung7`; wer den Antrag auf den Code innerhalb der Frist stellt, ist in jeder Lesart rechtzeitig). -/
+theorem wirkt_code111Anrechnung :
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ ((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩) = some .ja ∧
+    FSGDV.MotorradAusbildung7.anrechenbar ⟨2026, 1, 15⟩ (((dauer .code111Anrechnung).ab ⟨2026, 1, 15⟩).plusTage 1) = some .nein := by
   decide +kernel
 
 /-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle

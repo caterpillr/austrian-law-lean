@@ -24,6 +24,8 @@ import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FSGGV.AerzteKosten22
 import AustrianLawLean.FSGPV.Pruefungsgebuehr15
+import AustrianLawLean.FSGDV.Codes2
+import AustrianLawLean.FSGDV.Verkehrscoaching14
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -401,6 +403,16 @@ def fuehrerscheinPruefung : Jahr → List Nat
   | .j2026 => [FSGPV.Pruefungsgebuehr15.Tarif.theorie, .pkw, .lkwBus, .grundqualifikation].filterMap (FSGPV.Pruefungsgebuehr15.tarifCent ⟨2026, 7, 1⟩)
   | .j2027 => [FSGPV.Pruefungsgebuehr15.Tarif.theorie, .pkw, .lkwBus, .grundqualifikation].filterMap (FSGPV.Pruefungsgebuehr15.tarifCent ⟨2027, 7, 1⟩)
 
+/-- Kostenbeitrag an die Behörde bei Verlängerung der Lenkberechtigung (§ 4 FSG-DV), in Cent. -/
+def fuehrerscheinVerlaengerung : Jahr → List Nat
+  | .j2026 => (FSGDV.Codes2.kostenbeitragCent ⟨2026, 7, 1⟩ true false).toList
+  | .j2027 => (FSGDV.Codes2.kostenbeitragCent ⟨2027, 7, 1⟩ true false).toList
+
+/-- Gebühr je Kurseinheit beim Verkehrscoaching (§ 15 Abs 6 FSG-DV): Gruppe und Einzelkurs, in Cent. -/
+def verkehrscoaching : Jahr → List Nat
+  | .j2026 => [false, true].filterMap (fun einzeln => (FSGDV.Verkehrscoaching14.gebuehr ⟨2026, 7, 1⟩ einzeln 1).map (· * 100))
+  | .j2027 => [false, true].filterMap (fun einzeln => (FSGDV.Verkehrscoaching14.gebuehr ⟨2027, 7, 1⟩ einzeln 1).map (· * 100))
+
 theorem zeileGeringfuegigkeit : geringfuegigkeit .j2026 = [55110] ∧ geringfuegigkeit .j2027 = [55110] := by decide
 theorem zeileHoechstbeitragsgrundlage : hoechstbeitragsgrundlage .j2026 = [693000] ∧ hoechstbeitragsgrundlage .j2027 = [741000] := by decide
 theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j2027 = [790] := by decide
@@ -463,5 +475,7 @@ theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [15
 theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
 theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
 theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide
+theorem zeileFuehrerscheinVerlaengerung : fuehrerscheinVerlaengerung .j2026 = [1600] ∧ fuehrerscheinVerlaengerung .j2027 = [1600] := by decide
+theorem zeileVerkehrscoaching : verkehrscoaching .j2026 = [3300, 6600] ∧ verkehrscoaching .j2027 = [3300, 6600] := by decide
 
 end AustrianLawLean.Betraege.Uebersicht
