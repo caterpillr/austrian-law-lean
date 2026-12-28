@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer 20000667,
+Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer `20000667`,
 § 25 (`LNO40084198`), § 26 (`LNO40058388`), § 28 (`LNO40029062`), § 38 (`LNO40006136`). Quelle aller Zitate: RIS, CC BY 4.0.
 
 Zitate:
