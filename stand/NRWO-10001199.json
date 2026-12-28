@@ -94,6 +94,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/NRWO/DrittesVerfahren.lean",
         "AustrianLawLean/NRWO/Mandatsverteilung.lean"
       ]
     },
@@ -814,6 +815,98 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40250867",
+      "hash": "sha256:0a883d563e2dda317b6755d4ea54e9d3dcb849f6f284f2b5a9e8816a29b17bd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Bundeswahlvorschlag.lean",
+        "AustrianLawLean/NRWO/DrittesVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40250810",
+      "hash": "sha256:c50f88c3cc80cfb3dca92d55c688a12b53322cfe56a2dc4504cdfc01988537fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlkreise.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40188335",
+      "hash": "sha256:2e41490d313ca16c35a5a595c711843e64b149cc57b07e5ae77d756cdf384250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlkreise.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40088026",
+      "hash": "sha256:d7ca2941d2231cad03bb5f725be4c333e98bb5317e8d796334cd958317177315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlkreise.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40188336",
+      "hash": "sha256:407ad7ac8266298ed15271e15f6ed91f0730def90e035da39326ba81641d13af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlkreise.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12014006",
+      "hash": "sha256:c5513300d1b8d3d8b629838fce4aac9545aa1ec237e782eeda6e33095e629031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Bundeswahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40177093",
+      "hash": "sha256:770568142ad83c75d92c47fc8d5fd4dc1beecfa0ec5c9f8c7a978f772220cae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NRWO/Bundeswahlvorschlag.lean"
       ]
     }
   ],

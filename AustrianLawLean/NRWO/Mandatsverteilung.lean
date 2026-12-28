@@ -83,12 +83,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* Losentscheid bei exaktem Gleichstand der D'Hondt-Quotienten (§ 107 Abs 6): Das Modell bricht
-  Gleichstände deterministisch nach dem kleineren Listenindex.
-* Wiederholung bei Überhangmandaten im 1. und 2. Verfahren (§ 107 Abs 7) sowie Parteien ohne
-  Bundeswahlvorschlag (§ 106 Abs 1).
-* Verteilung der 183 Mandate auf die neun Landes- und 39 Regionalwahlkreise nach der Volkszählung
-  (§ 4 NRWO). Die Vorzugsstimmen (§§ 98, 102, 108 NRWO) stehen in `NRWO.Vorzugsstimmen`.
+* Der Losentscheid bei exaktem Gleichstand (§ 107 Abs 6), die Wiederholung bei Überhang (§ 107 Abs 7) und Parteien ohne
+  Bundeswahlvorschlag (§ 106 Abs 1) sind hier nicht gerechnet; `dhondt` bricht Gleichstände nach dem kleineren
+  Listenindex. Die ganze Rechnung mit offen gemeldetem Los steht in `NRWO.DrittesVerfahren`, die eines
+  Landeswahlkreises in `NRWO.Landeswahlkreis`.
+* Die Verteilung der 183 Mandate auf die Wahlkreise (§ 4) steht in `NRWO.Wahlkreise`, die Vorzugsstimmen (§§ 98, 102,
+  108) in `NRWO.Vorzugsstimmen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
