@@ -26,8 +26,8 @@ theorem frage_sesselbahn_baugenehmigung :
     Anlage.behoerde .sesselbahn .allgemein .betriebsbewilligung = .landeshauptmann := by decide
 
 /-- **Frage:** Ich möchte zehn Meter neben dem Seil eine Hütte bauen; der Seilbahnbetreiber ist einverstanden und hat die
-Sicherheit bestätigt. Brauche ich eine Bewilligung der Behörde? **Antwort:** Nein (§ 54 Satz 2 SeilbG). Andere Bewilligungen,
-etwa nach dem Baurecht des Landes, bleiben nötig und sind nicht geprüft. -/
+Sicherheit bestätigt. Brauche ich eine Ausnahmebewilligung vom Bauverbot? **Antwort:** Nein (§ 54 Satz 2 SeilbG). Ob eine Bewilligung im
+Gefährdungsbereich (§ 56 Abs 1) oder nach dem Baurecht des Landes nötig ist, ist damit nicht beantwortet. -/
 theorem frage_bauen_neben_seil :
     Genehmigung.bauverbot 1000 true true false = .ohneBewilligungZulaessig := by decide
 
@@ -45,7 +45,7 @@ theorem frage_strafe_anrainer :
 einstellen? **Antwort:** Nein: Die Frist darf bis zu einem halben Jahr überschritten werden (§ 3 Abs 7 SeilbÜV 2013); die
 nächste Frist bleibt unverändert. -/
 theorem frage_ueberpruefung_spaet :
-    Betrieb.pruefstand ⟨2029, 6, 1⟩ ⟨2029, 10, 1⟩ false = .imHalbenJahr := by decide +kernel
+    Betrieb.pruefstand ⟨2029, 6, 1⟩ ⟨2029, 10, 1⟩ none none = .imHalbenJahr := by decide +kernel
 
 /-- **Frage:** Muss der Betreiber einen Unfall auf einer Sesselbahn der Sicherheitsuntersuchungsstelle des Bundes melden?
 **Antwort:** Nein, nicht nach § 104 Abs 2 SeilbG: Er nennt nur Standseil-, Pendel-, Kabinen- und Kombibahnen. Andere
@@ -57,9 +57,9 @@ Seilbahnen reicht der Betriebsleiter (§ 81 Abs 1 SeilbG). -/
 theorem frage_stellvertreter : Betrieb.mindestbestellungen .schlepplift .allgemein = 1 := by decide
 
 /-- **Frage:** Mein Schlepplift ist seit der Genehmigung am 1. Juni 2030 nie in Betrieb gegangen. Gilt die Genehmigung am
-2. Juni 2035 noch? **Antwort:** Nein, sie ist nach fünf Jahren erloschen (§ 110 Abs 2 SeilbG). -/
+5. Juni 2035 noch? **Antwort:** Nein, sie ist nach fünf Jahren erloschen (§ 110 Abs 2 SeilbG). -/
 theorem frage_genehmigung_erloschen :
-    Betrieb.erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 2⟩ = true := by decide +kernel
+    Betrieb.erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 5⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Mein Betrieb ohne Betriebsbewilligung war im Jahr 2017. Gilt schon der Rahmen bis 20 000 Euro? **Antwort:** Nein,
 damals reichte er bis 10 000 Euro (§ 114 in der Fassung vor BGBl. I Nr. 79/2018). -/

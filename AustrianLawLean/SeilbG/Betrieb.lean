@@ -1,5 +1,6 @@
 import AustrianLawLean.SeilbG.Anlage
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Überprüfungen, Betriebsleiter, Erlöschen der Genehmigung (SeilbG 2003)
@@ -19,8 +20,8 @@ Zitate (Wortlaut RIS):
 * **§ 84:** „Die regelmäßige Übernahme der Tätigkeit eines verantwortlichen Betriebsleiters oder eines Betriebsleiter-Stellvertreters durch den Vorstand oder Geschäftsführer des Seilbahnunternehmens ist unzulässig. Eine lediglich befristete Übernahme dieser Tätigkeit ist zulässig, sofern dieses Organ des Seilbahnunternehmens über das erforderliche Betriebsleiterpatent verfügt.“
 * **§ 104 Abs 2:** „Das Seilbahnunternehmen ist verpflichtet, Unfälle und Störungen im Seilbahnbetrieb von Standseilbahnen, Pendelbahnen, Kabinenbahnen und Kombibahnen der Sicherheitsuntersuchungsstelle des Bundes zu melden.“
 * **§ 110 Abs 2:** „Die Genehmigung gemäß Abs. 1 erlischt, wenn der Betrieb der nicht öffentlichen Seilbahn nicht binnen fünf Jahren nach erteilter Genehmigung aufgenommen oder durch mehr als fünf Jahre hindurch unterbrochen wird.“
-* **§ 3 Abs 1 SeilbÜV 2013:** „Die wiederkehrende Überprüfung von Seilbahnen hat in fünfjährigen Abständen zu erfolgen.“
-* **§ 3 Abs 7 SeilbÜV 2013:** „Die Frist für eine wiederkehrende Überprüfung kann ohne Wirkung auf die Frist für die nächste Überprüfung bis zu einem halben Jahr über- oder unterschritten werden.“
+* **§ 3 Abs 1 SeilbÜV 2013 (BGBl. II Nr. 375/2013):** ‚Die wiederkehrende Überprüfung von Seilbahnen hat in fünfjährigen Abständen zu erfolgen.‘
+* **§ 3 Abs 7 SeilbÜV 2013:** ‚Die Frist für eine wiederkehrende Überprüfung kann ohne Wirkung auf die Frist für die nächste Überprüfung bis zu einem halben Jahr über- oder unterschritten werden.‘
 * **§ 121 Abs 1:** „Der Ablauf der in den §§ 26 Z 2, 27 Z 2, 28 Abs. 1 und 3, 43 Abs. 2, 49 Abs. 1 und 51 Abs. 1 sowie in der Seilbahnüberprüfungs-Verordnung 2013, BGBl. II Nr. 375/2013, geregelten Fristen, welche nach dem 13. März 2020 ablaufen würden, wird bis zum 30. April 2020 gehemmt.“
 
 ## Geltungsbeginn
@@ -30,6 +31,14 @@ Fassungen: § 49 (`NOR40046177`) verlangte bei nicht öffentlichen Seilbahnen di
 alle zehn Jahre, dazwischen alle fünf Jahre durch fachkundige Personen; § 81 Abs 1 (`NOR40092166`) verlangte ein bis drei
 Stellvertreter auch bei nicht öffentlichen Bahnen (`mindestbestellungenZum`). Die §§ 51, 84 und 110 Abs 2 sind, soweit hier
 gerechnet, im Ergebnis gleich. § 104 vor 2018 ist nicht gelesen.
+
+## Rechtsprechung
+
+VwGH 30. 6. 2015, 2013/03/0045 (Schleppliftanlagen, § 110 Abs 2): Ein nicht näher dargelegter bloßer ‚Probebetrieb‘ und
+‚Einzelfahrten‘ konnten die Feststellung der Behörde, der Betrieb sei durch mehr als fünf Jahre unterbrochen gewesen, nicht in
+Frage stellen. Ob einzelne Fahrten eine Unterbrechung beenden, sagt die Entscheidung damit nicht allgemein; das Modell nimmt den
+Zeitraum der Unterbrechung als Eingabe. Normsuche zu § 81: keine Treffer. Zu den §§ 49, 51, 84 und 104 sowie zur SeilbÜV 2013
+nicht gesucht (eine Volltextsuche ‚Seilbahn Überprüfung Frist‘ nach Rechtssätzen: keine Treffer).
 
 ## Befunde
 
@@ -42,8 +51,8 @@ gerechnet, im Ergebnis gleich. § 104 vor 2018 ist nicht gelesen.
 ## Nicht modelliert
 
 * Die Zeitabstände der ergänzenden Überprüfungen (§ 49 Abs 1 zweiter Halbsatz) und deren Inhalt: Verordnung nach § 49 Abs 4.
-* Erleichterungen für nicht öffentliche Seilbahnen und Schlepplifte durch Verordnung nach § 111 (auch von den §§ 49, 51, 81, 82
-  und 84): nicht gelesen; die Funktionen rechnen die gesetzliche Grundregel.
+* Erleichterungen für nicht öffentliche Seilbahnen und Schlepplifte durch Verordnung nach § 111 (auch von den §§ 49, 49a, 51, 53,
+  81, 82 und 84): nicht gelesen; die Funktionen rechnen die gesetzliche Grundregel.
 * Die Übergangsfristen der SeilbÜV 2013 (§ 3 Abs 2 bis 5) und die Änderung des Fristbeginns (Abs 5); welchen Tag `beginn` trägt,
   gibt der Aufrufer an.
 * Die Hauptuntersuchung nach der Betriebsvorschrift (§ 7, § 49 Abs 3).
@@ -61,12 +70,14 @@ namespace AustrianLawLean.SeilbG.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.SeilbG.Anlage
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Wiederkehrende Überprüfung (§§ 49 Abs 1, 121 SeilbG; § 3 SeilbÜV 2013) -/
 
 /-- Fälligkeit einer wiederkehrenden Überprüfung. -/
 inductive Faelligkeit where
-  /-- An diesem Tag. -/
+  /-- An diesem Tag (rechnerisch; ob er an freien Tagen rückt, sagt kein Text). -/
   | am (tag : Datum)
   /-- Die Frist lief während der Hemmung nach § 121 Abs 1 SeilbG; das Modell rechnet sie nicht. -/
   | gehemmt
@@ -95,26 +106,59 @@ inductive Pruefstand where
   | fristgerecht
   /-- § 3 Abs 7: bis zu einem halben Jahr nach der Fälligkeit, ohne Wirkung auf die nächste Frist. -/
   | imHalbenJahr
-  /-- § 3 Abs 8: im weiteren halben Jahr, mit beantragter Erstreckung. -/
+  /-- § 3 Abs 8: innerhalb der bewilligten Erstreckung, höchstens ein weiteres halbes Jahr. -/
   | mitErstreckung
-  /-- Danach: Die Behörde hat den Betrieb einzustellen, bis ein Bericht den ordnungsgemäßen Zustand feststellt. -/
+  /-- Nach dem halben Jahr, Antrag rechtzeitig gestellt, keine Erstreckung bewilligt: Der Einstellungsbefehl des Abs 7 setzt das
+  Fehlen eines rechtzeitigen Antrags voraus; was dann gilt, sagt der Text nicht. -/
+  | antragOhneErstreckung
+  /-- § 3 Abs 7 oder 8: Die Behörde hat den Betrieb einzustellen, bis ein Bericht den ordnungsgemäßen Zustand feststellt. -/
   | einstellung
+  /-- Ein maßgebender Tag fällt auf einen freien Tag; ob er sich verschiebt, sagt kein Text. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 7 und 8 SeilbÜV 2013: `faellig` ist der Fälligkeitstag, `bericht` der Tag der Übergabe des Überprüfungsberichts
-(Abs 6), `erstreckungBewilligt` die Verlängerung nach Abs 8. -/
-def pruefstand (faellig bericht : Datum) (erstreckungBewilligt : Bool) : Pruefstand :=
-  if Datum.le bericht faellig then .fristgerecht
-  else if Datum.le bericht (faellig.plusMonate 6) then .imHalbenJahr
-  else if erstreckungBewilligt && Datum.le bericht (faellig.plusMonate 12) then .mitErstreckung
-  else .einstellung
+/-- § 3 Abs 7 SeilbÜV 2013: Der Antrag auf Verlängerung muss spätestens vier Wochen vor Ablauf des halben Jahres gestellt sein. -/
+def antragRechtzeitig (faellig antrag : Datum) : Bool :=
+  Datum.le (antrag.plusTage 28) (faellig.plusMonate 6)
 
-/-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen an jedem halben Jahr. -/
+/-- § 3 Abs 6 bis 8 SeilbÜV 2013: `faellig` ist der Fälligkeitstag, `bericht` der Tag der Übergabe des Überprüfungsberichts
+(Abs 6), `antrag` der Tag des Verlängerungsantrags, `erstreckungBis` das bewilligte Ende der Erstreckung (höchstens ein weiteres
+halbes Jahr, Abs 8). Ob die Fristen an freien Tagen nach § 903 ABGB oder § 33 AVG auf den nächsten Werktag rücken, sagt die
+Verordnung nicht (offene Lesart: beide Enden gerechnet). -/
+def pruefstand (faellig bericht : Datum) (antrag erstreckungBis : Option Datum) : Pruefstand :=
+  match rechtzeitigMitOderOhneVerschiebung faellig bericht with
+  | .ja => .fristgerecht
+  | .offen => .offen
+  | .nein =>
+    match rechtzeitigMitOderOhneVerschiebung (faellig.plusMonate 6) bericht with
+    | .ja => .imHalbenJahr
+    | .offen => .offen
+    | .nein =>
+      match erstreckungBis with
+      | some e =>
+        let ende := if Datum.le e (faellig.plusMonate 12) then e else faellig.plusMonate 12
+        match rechtzeitigMitOderOhneVerschiebung ende bericht with
+        | .ja => .mitErstreckung
+        | .offen => .offen
+        | .nein => .einstellung
+      | none =>
+        match antrag with
+        | some a => if antragRechtzeitig faellig a then .antragOhneErstreckung else .einstellung
+        | none => .einstellung
+
+/-- § 3 Abs 7 und 8 SeilbÜV 2013: die Grenzen. Fällig am Freitag, 1. Juni 2029; das halbe Jahr endet am Samstag, 1. Dezember 2029,
+vier Wochen davor ist Samstag, 3. November 2029. -/
 theorem pruefstand_grenzen :
-    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 1⟩ false = .fristgerecht ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 2⟩ false = .imHalbenJahr ∧
-    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 1⟩ false = .imHalbenJahr ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 2⟩ false = .einstellung ∧
-    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 2⟩ true = .mitErstreckung ∧ pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 1⟩ true = .mitErstreckung ∧
-    pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 2⟩ true = .einstellung := by decide +kernel
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 1⟩ none none = .fristgerecht ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 6, 4⟩ none none = .imHalbenJahr ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 1⟩ none none = .imHalbenJahr ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 3⟩ none none = .offen ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ none none = .einstellung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 3⟩) none = .antragOhneErstreckung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2029, 12, 4⟩ (some ⟨2029, 11, 4⟩) none = .einstellung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2030, 3, 1⟩ none (some ⟨2030, 3, 1⟩) = .mitErstreckung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2030, 3, 5⟩ none (some ⟨2030, 3, 1⟩) = .einstellung ∧
+    pruefstand ⟨2029, 6, 1⟩ ⟨2030, 6, 4⟩ none (some ⟨2031, 1, 1⟩) = .einstellung := by decide +kernel
 
 /-- § 3 Abs 7 SeilbÜV 2013 ‚ohne Wirkung auf die Frist für die nächste Überprüfung‘: Die nächste Fälligkeit hängt nicht davon
 ab, wann geprüft wurde; `faelligkeit` liest den Prüfungstag nicht. -/
@@ -186,26 +230,26 @@ example : unfallmeldepflicht .sesselbahn = false := by decide
 /-! ## Erlöschen der Genehmigung nicht öffentlicher Seilbahnen (§ 110 Abs 2) -/
 
 /-- § 110 Abs 2: Ist die Genehmigung erloschen, weil der Betrieb nicht binnen fünf Jahren nach ihrer Erteilung aufgenommen
-wurde? `aufgenommen` ist der Tag der Betriebsaufnahme, `heute` der Tag der Frage. -/
-def erloschenOhneBetrieb (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Bool :=
-  let ende := erteilt.plusJahre 5
-  match aufgenommen with
-  | some d => Datum.lt ende d
-  | none => Datum.lt ende heute
+wurde? `aufgenommen` ist der Tag der Betriebsaufnahme, `heute` der Tag der Frage. Fällt das Fristende auf einen freien Tag, ist
+die Verschiebung eine offene Lesart. -/
+def erloschenOhneBetrieb (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Wertung :=
+  (rechtzeitigMitOderOhneVerschiebung (erteilt.plusJahre 5) (aufgenommen.getD heute)).nicht
 
-/-- § 110 Abs 2 zweiter Fall: Eine Unterbrechung von mehr als fünf Jahren. `ende = none` meint: noch unterbrochen am Tag `heute`. -/
-def erloschenDurchUnterbrechung (beginn : Datum) (ende : Option Datum) (heute : Datum) : Bool :=
-  Datum.lt (beginn.plusJahre 5) (ende.getD heute)
+/-- § 110 Abs 2 zweiter Fall: eine Unterbrechung von mehr als fünf Jahren. `ende = none`: noch unterbrochen am Tag `heute`. -/
+def erloschenDurchUnterbrechung (beginn : Datum) (ende : Option Datum) (heute : Datum) : Wertung :=
+  (rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre 5) (ende.getD heute)).nicht
 
-/-- § 110 Abs 2: genau fünf Jahre schaden nicht, ein Tag mehr schon. -/
+/-- § 110 Abs 2: genau fünf Jahre schaden nicht, mehr schon; am Wochenende ist es offen (1. Juni 2035 ist ein Freitag,
+1. Juni 2030 ein Samstag). -/
 theorem genehmigung_erloschen_grenzen :
-    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = false ∧
-    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 2⟩) ⟨2040, 1, 1⟩ = true ∧
-    erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = false ∧ erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 2⟩ = true ∧
-    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = false ∧
-    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 2⟩) ⟨2040, 1, 1⟩ = true ∧
-    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = false ∧
-    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 2⟩ = true := by decide +kernel
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = .nein ∧
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ (some ⟨2035, 6, 5⟩) ⟨2040, 1, 1⟩ = .ja ∧
+    erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = .nein ∧ erloschenOhneBetrieb ⟨2030, 6, 1⟩ none ⟨2035, 6, 5⟩ = .ja ∧
+    erloschenOhneBetrieb ⟨2025, 6, 1⟩ none ⟨2030, 6, 3⟩ = .offen ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 1⟩) ⟨2040, 1, 1⟩ = .nein ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ (some ⟨2035, 6, 5⟩) ⟨2040, 1, 1⟩ = .ja ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 1⟩ = .nein ∧
+    erloschenDurchUnterbrechung ⟨2030, 6, 1⟩ none ⟨2035, 6, 5⟩ = .ja := by decide +kernel
 
 /-! ## Geltungsbeginn -/
 

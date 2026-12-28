@@ -21,6 +21,10 @@ Zitate (Wortlaut RIS):
 Modelliert ist der Text ab dem 1. Dezember 2018 (BGBl. I Nr. 79/2018; § 5 ist seit 2003 unverändert). Die früheren Fassungen
 der §§ 3, 6, 13, 14 und 16 sind nicht gelesen: Die Funktionen mit dem Zusatz `Zum` geben für frühere Tage `none`.
 
+## Rechtsprechung
+
+Zu den §§ 2, 3, 5, 6, 13, 14 und 16 wurde nicht nach Rechtsprechung gesucht (Stand 28. Dezember 2026).
+
 ## Befunde
 
 * **Sesselbahn, Neubau und Umbau (`behoerde_sesselbahn`):** Die Baugenehmigung für eine neue Sesselbahn erteilt der Bundesminister
@@ -37,6 +41,7 @@ der §§ 3, 6, 13, 14 und 16 sind nicht gelesen: Die Funktionen mit dem Zusatz `
 * Der Bundesminister kann bei innovativen Projekten das Verfahren an sich ziehen (§ 14 Abs 2) und den Landeshauptmann
   ermächtigen (§ 14 Abs 4); der Landeshauptmann kann bei Schleppliften die Bezirksverwaltungsbehörde ermächtigen (§ 13 Abs 3).
   Die Funktion `behoerde` gibt die gesetzliche Zuständigkeit ohne solche Übertragungen.
+* Die Abtragung (§ 13 Abs 2: für alle Anlagen der Landeshauptmann) ist keine `Sache` dieses Moduls.
 * Vorfragen (§ 15), Begriffsbestimmungen §§ 4 bis 4b, 8 bis 12c (keine eigene Rechenregel).
 * Die zum Zeitpunkt des Inkrafttretens bestehenden Anlagen (§ 120 Abs 2 und 3).
 
@@ -177,8 +182,8 @@ theorem behoerde_sesselbahn :
     behoerde .sesselbahn .allgemein .umbau = .landeshauptmann ∧
     behoerde .sesselbahn .allgemein .anrainer = .landeshauptmann := by decide
 
-/-- §§ 13, 14: für Standseil-, Pendel-, Kabinen- und Kombibahnen mit allgemeinem Verkehr durchwegs der Bundesminister, für
-Sessel- und Kombilifte durchwegs der Landeshauptmann. -/
+/-- §§ 13, 14: Für die fünf Sachen dieses Moduls ist bei Standseil-, Pendel-, Kabinen- und Kombibahnen mit allgemeinem Verkehr
+der Bundesminister zuständig, bei Sessel- und Kombiliften der Landeshauptmann. -/
 theorem behoerde_uebrige (s : Sache) :
     behoerde .standseilbahn .allgemein s = .bundesminister ∧ behoerde .pendelbahn .allgemein s = .bundesminister ∧
     behoerde .kabinenbahn .allgemein s = .bundesminister ∧ behoerde .kombibahn .allgemein s = .bundesminister ∧
