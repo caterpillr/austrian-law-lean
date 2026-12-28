@@ -20,8 +20,8 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Oö. Luftreinhalte- und Energ
 
 ## Befunde
 
-* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck wird nur halb so oft auf Dichtheit geprüft wie einer im Überdruck (`unterdruck_laenger`). Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
-* **Anzeige nur bei Beauftragung oder Wechsel.** Die Meldung an die Behörde ist für die erste Beauftragung und jeden Wechsel fällig, sonst nicht (`anzeige_nur_bei_beauftragung`). Das Wort „unverzüglich“ ist ohne Frist im Text; es wird nicht als Tagesfrist gerechnet.
+* **Dichtheit: zwei Fristen nach dem Betriebsdruck.** Ein Fang im Unterdruck wird nur halb so oft auf Dichtheit geprüft wie einer im Überdruck (ausgewiesen, `unterdruck_laenger`). Der Text ordnet jeden benützten Fang einem der beiden Bereiche zu; ein Fang, der nicht eindeutig in einem der beiden Bereiche betrieben wird, ist nicht geregelt und wird hier nicht modelliert.
+* **Anzeige nur bei Beauftragung oder Wechsel.** Die Meldung an die Behörde ist für die erste Beauftragung und jeden Wechsel fällig, sonst nicht (ausgewiesen, `anzeige_nur_bei_beauftragung`). Das Wort „unverzüglich“ ist ohne Frist im Text; es wird nicht als Tagesfrist gerechnet.
 
 ## Nicht modelliert
 
@@ -33,7 +33,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Oö. Luftreinhalte- und Energ
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 | `unterdruck_laenger`, `anzeige_nur_bei_beauftragung`
+-- Modultabelle: §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 | `vorStichtag_offen`
 
 namespace AustrianLawLean.OoeLuftEG.Kehrpflicht
 
@@ -48,7 +48,7 @@ def dichtheitJahre : Druckbereich → Nat
   | .ueberdruck => 5
   | .unterdruck => 10
 
-/-- Satz: der Unterdruckbereich hat die längere Frist (zehn statt fünf Jahre). -/
+/-- Ausgewiesen: entfaltet nur die Definition. Der Unterdruckbereich hat die längere Frist (zehn statt fünf Jahre). -/
 theorem unterdruck_laenger : dichtheitJahre .unterdruck > dichtheitJahre .ueberdruck := by
   decide
 
@@ -72,7 +72,7 @@ theorem vorStichtag_offen :
 def anzeigePflicht (erstmalig wechsel : Bool) : Bool :=
   erstmalig || wechsel
 
-/-- Die Anzeige ist nur bei erstmaliger Beauftragung oder einem Wechsel fällig; ohne beides fällt keine an. -/
+/-- Ausgewiesen: entfaltet nur die Definition. Die Anzeige ist nur bei erstmaliger Beauftragung oder einem Wechsel fällig; ohne beides fällt keine an. -/
 theorem anzeige_nur_bei_beauftragung :
     anzeigePflicht false false = false ∧
     anzeigePflicht true false = true ∧

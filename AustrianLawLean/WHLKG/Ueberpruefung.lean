@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (WHLKG 2015): Wiederkehrende Überprüfung von Klimaanlagen
 
@@ -20,63 +22,79 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- Lüftun
 ## Befunde
 
 * **Anders als Burgenland: „mehr als 12 kW“.** Die Pflicht nach § 30 Abs 1 beginnt bei mehr als 12 000 W; eine Anlage mit genau 12 000 W ist nicht erfasst (`grenze_12kw`). Burgenland erfasst dieselbe Leistung „ab 12 kW“ (`BgldHKV.Ueberpruefung`, Satz `zwoelf_kw_grenze`); der Vergleich steht in den Fragen zu diesem Paket.
-* **Abs 7 nimmt Anlagen aus, die die Kriterien des § 23a erfüllen.** Die Überprüfungen müssen dann nicht durchgeführt werden. Das Modell kennt diese Kriterien nicht; alle Ergebnisse gelten nur ohne diese Ausnahme.
-* **Ergebnis bei genau 12 000 W: nicht geregelt, kein Nein.** Der Text legt eine Grenze fest, sagt aber für Anlagen an der Grenze nichts Weiteres; das Modell gibt deshalb `nichtGeregelt` aus und nicht `Nein`.
+* **Abs 7 nimmt Anlagen aus, bei denen die Kriterien des § 23a eingehalten werden.** Ob das so ist, ist die Eingabe `kriterien23a`; bei `offen` ist das Ergebnis offen (`abs7_entfaellt`).
+* **Bei genau 12 000 W folgt aus § 30 keine Pflicht.** Das Modell gibt `nichtGeregelt` aus; über Pflichten aus anderen Bestimmungen sagt das nichts.
 * **Zwölfjährige Prüfung über dreijährige hinaus.** Für dieselbe Anlage gelten die dreijährige Überprüfung nach Abs 2 und die zwölfjährige nach Abs 3 zugleich (`zwoelf_ueber_drei`).
 
 ## Nicht modelliert
 
 * § 30 Abs 2 (Leistungen der dreijährigen Überprüfung: Sichtprüfung, Funktionsprüfung, Reinigung, Anlagedaten, Kälteverdichter), Abs 3 Leistungen im Einzelnen, Anlagenprotokoll nach Abs 1 Satz 2 und der Nachweis über die Vorlage an die Behörde.
 * Das Wort „zugänglich“ (nicht zugängliche Teile sind nicht Gegenstand der Pflicht), „fachkundige Person“ (§ 31) und die Nennleistung bei kombinierten Klima- und Lüftungsanlagen; die Leistung ist hier als Zahl in Watt eingegeben.
-* § 23a (Inspektion, in der aktuellen Fassung `LWI40018232` Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre. Wann der Wechsel in Kraft trat, ist nicht geprüft; deshalb ist § 23a hier nicht modelliert.
+* § 23a (Inspektion, in der Fassung `LWI40018232` seit dem 15. Juli 2026 Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre. (`LWI40014759`, 14. Juli 2021 bis 14. Juli 2026). § 23a ist nicht modelliert; das Modell verlangt nur das Ergebnis, ob seine Kriterien eingehalten werden.
 * Schlussbestimmungen der Verordnungsermächtigung (§ 32) und die Notifikation (§ 37) wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 30 Abs 1 und 3 WHLKG 2015 | `grenze_12kw`, `zwoelf_ueber_drei`
+-- Modultabelle: § 30 Abs 1 und 3 WHLKG 2015 | `grenze_12kw`, `zwoelf_ueber_drei`, `abs7_entfaellt`
 
 namespace AustrianLawLean.WHLKG.Ueberpruefung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ergebnis einer Pflicht nach § 30: ein Intervall in Jahren oder „nicht geregelt“ (die Bestimmung sagt für diesen Fall nichts). -/
 inductive Intervall where
   | jahre (n : Nat)
   | nichtGeregelt
+  | entfaellt
   | offen
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 1, dreijährige Überprüfung nach Abs 2: Klimaanlagen oder kombinierte Klima- und Lüftungsanlagen mit mehr als 12 000 W.
-Eingabe `leistungW` ist die Nennleistung in Watt (ganze Zahl). -/
-def klimaDreiJahre (leistungW : Nat) : Intervall :=
-  if 12000 < leistungW then .jahre 3 else .nichtGeregelt
+/-- § 30 Abs 7: Die Überprüfungen entfallen, wenn die Kriterien des § 23a eingehalten werden; das ist eine Wertung. -/
+def abzueglichAbs7 (kriterien23a : Wertung) (i : Intervall) : Intervall :=
+  match kriterien23a with
+  | .ja => .entfaellt
+  | .nein => i
+  | .offen => .offen
 
-/-- § 30 Abs 1 und Abs 3, zwölfjährige Überprüfung: dieselbe Grenze, mehr als 12 000 W. -/
-def klimaZwoelfJahre (leistungW : Nat) : Intervall :=
-  if 12000 < leistungW then .jahre 12 else .nichtGeregelt
+/-- § 30 Abs 1 und 7, dreijährige Überprüfung nach Abs 2: Klimaanlagen oder kombinierte Klima- und Lüftungsanlagen mit mehr als 12 000 W.
+Eingabe `leistungW` ist die Nennleistung in Watt (ganze Zahl). Unter der Grenze kommt es auf Abs 7 nicht an. -/
+def klimaDreiJahre (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
+  if 12000 < leistungW then abzueglichAbs7 kriterien23a (.jahre 3) else .nichtGeregelt
+
+/-- § 30 Abs 1, 3 und 7, zwölfjährige Überprüfung: dieselbe Grenze, mehr als 12 000 W. -/
+def klimaZwoelfJahre (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
+  if 12000 < leistungW then abzueglichAbs7 kriterien23a (.jahre 12) else .nichtGeregelt
 
 /-- Wie `klimaDreiJahre`, mit Stichtag 1. Juni 2025 (Fassung vorher nicht geprüft): Sachverhalte davor sind `offen`. -/
-def klimaDreiJahreFassung (vorStichtag : Bool) (leistungW : Nat) : Intervall :=
-  if vorStichtag then .offen else klimaDreiJahre leistungW
+def klimaDreiJahreFassung (vorStichtag : Bool) (leistungW : Nat) (kriterien23a : Wertung) : Intervall :=
+  if vorStichtag then .offen else klimaDreiJahre leistungW kriterien23a
 
 /-- Stichtag 1. Juni 2025: davor offen, danach die Grenze des geprüften Wortlauts. -/
 theorem fassung_offen_wien :
-    klimaDreiJahreFassung true 20000 = .offen ∧
-    klimaDreiJahreFassung false 20000 = .jahre 3 := by
+    klimaDreiJahreFassung true 20000 .nein = .offen ∧
+    klimaDreiJahreFassung false 20000 .nein = .jahre 3 := by
   decide
 
 /-- Grenze bei § 30 Abs 1: genau 12 000 W nicht geregelt, 12 001 W alle drei Jahre. -/
 theorem grenze_12kw :
-    klimaDreiJahre 12000 = .nichtGeregelt ∧
-    klimaDreiJahre 12001 = .jahre 3 := by
+    klimaDreiJahre 12000 .nein = .nichtGeregelt ∧
+    klimaDreiJahre 12001 .nein = .jahre 3 := by
   decide
 
 /-- Dreijährige und zwölfjährige Überprüfung gelten für dieselbe Anlage nebeneinander. -/
 theorem zwoelf_ueber_drei :
-    klimaZwoelfJahre 20000 = .jahre 12 ∧
-    klimaDreiJahre 20000 = .jahre 3 := by
+    klimaZwoelfJahre 20000 .nein = .jahre 12 ∧
+    klimaDreiJahre 20000 .nein = .jahre 3 := by
+  decide
+
+/-- § 30 Abs 7: Werden die Kriterien des § 23a eingehalten, entfallen beide Überprüfungen; ist das offen, bleibt es offen. -/
+theorem abs7_entfaellt :
+    klimaDreiJahre 20000 .ja = .entfaellt ∧ klimaZwoelfJahre 20000 .ja = .entfaellt ∧
+    klimaDreiJahre 20000 .offen = .offen ∧ klimaDreiJahre 12000 .ja = .nichtGeregelt := by
   decide
 
 /-- Nicht-Leerheit: eine Anlage unter der Grenze ist nicht geregelt. -/
-example : klimaDreiJahre 5000 = .nichtGeregelt := by decide
-example : klimaZwoelfJahre 5000 = .nichtGeregelt := by decide
+example : klimaDreiJahre 5000 .offen = .nichtGeregelt := by decide
+example : klimaZwoelfJahre 5000 .offen = .nichtGeregelt := by decide
 
 end AustrianLawLean.WHLKG.Ueberpruefung

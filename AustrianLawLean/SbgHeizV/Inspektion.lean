@@ -2,7 +2,7 @@
 # Salzburger Heizungsanlagen-Verordnung 2010: Energieeffizienz-Inspektion von Heizungsanlagen
 
 Fassung: RIS, Gesamtfassung am 28. Dezember 2026 (Gesetzesnummer 20000675). Dokumentnummern in Klammern.
-§ 28 gilt in der Fassung `LSB40024003` (seit 1. Juni 2020). Die Vorgängerfassung `LSB40022781` (15. August 2019 bis 31. Mai 2020) enthält Abs 1 und Abs 2 wortgleich, aber keinen Abs 3 (keine Entfallsgründe); deshalb liefert die Funktion für Anlagen vor dem 1. Juni 2020 `offen`.
+§ 28 gilt in der Fassung `LSB40024003` (seit 1. Juni 2020). Die Vorgängerfassung `LSB40022781` (15. August 2019 bis 31. Mai 2020) enthält Abs 1 und Abs 2 wortgleich, aber keinen Abs 3 (keine Entfallsgründe); deshalb liefert die Funktion für Sachverhalte vor dem 1. Juni 2020 `offen`.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 28 Abs 1** (`LSB40024003`): „Feuerungsanlagen mit Heizkesseln mit einer Nennwärmeleistung über 70 kW, die ausschließlich oder überwiegend der Beheizung von Räumen und/oder der Warmwasserbereitung dienen, sind zumindest alle 10 Jahre einer Energieeffizienz-Inspektion gemäß den Regeln der Technik zu unterziehen.“
@@ -23,7 +23,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Salzburg Heizungs
 
 * **Die Inspektion entfällt bei Gebäuden mit Gebäudeautomation, je nach Gebäudeart.** Für Nichtwohngebäude genügt eine Automation nach Art 14 Abs 4 der Richtlinie (EU) 2018/844; für Wohngebäude ist es eine Überwachungsfunktion zusammen mit einer Steuerungsfunktion (`entfall_nichtwohn`, `entfall_wohn`). Eine Automation im Wohngebäude allein reicht nicht (`wohn_ohne_monitoring`).
 * **Die Grenze liegt bei 70 kW, ausgeschlossen.** Genau 70 000 W sind nicht erfasst, 70 001 W schon (`grenze_70kw`). Ob der Kessel „ausschließlich oder überwiegend“ der Beheizung oder Warmwasserbereitung dient, ist eine Tatsache, die als Eingabe verlangt wird.
-* **Die Fassung ist ein Stichtag.** Vor dem 1. Juni 2020 kennt die Vorgängerfassung keinen Entfall nach Abs 3; dort wäre nach dem Wortlaut „zehn Jahre“ die Antwort. Welche Fassung für Sachverhalte davor gilt, ist nicht geklärt (§ 38 Abs 3 nennt nur die §§ 25 und 26), deshalb liefert das Modell dort `offen`.
+* **Die Fassung ist ein Stichtag.** Vor dem 1. Juni 2020 kennt die Vorgängerfassung keinen Entfall nach Abs 3; dort wäre nach dem Wortlaut ‚zehn Jahre‘ die Antwort. Welche Fassung für Sachverhalte davor gilt, ist nicht geklärt (§ 38 Abs 3 nennt nur die §§ 25 und 26), deshalb liefert das Modell dort `offen`.
 
 ## Nicht modelliert
 
@@ -35,7 +35,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Salzburg Heizungs
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 28 Abs 1 bis 3 Salzburger HeizV 2010 | `grenze_70kw`, `entfall_nichtwohn`, `entfall_wohn`, `wohn_ohne_monitoring`
+-- Modultabelle: § 28 Abs 1 und 3 Salzburger HeizV 2010 | `grenze_70kw`, `entfall_nichtwohn`, `entfall_wohn`, `wohn_ohne_monitoring`
 
 namespace AustrianLawLean.SbgHeizV.Inspektion
 
@@ -77,7 +77,7 @@ theorem wohn_ohne_monitoring :
     inspektionSbg 80000 true false true false false = .zehnJahre := by
   decide
 
-/-- Stichtag 1. Juni 2020: für Anlagen davor ist das Ergebnis offen. -/
+/-- Stichtag 1. Juni 2020: für Sachverhalte davor ist das Ergebnis offen. -/
 theorem vor_juni_2020_offen :
     inspektionSbg 80000 true false false false true = .offen := by
   decide

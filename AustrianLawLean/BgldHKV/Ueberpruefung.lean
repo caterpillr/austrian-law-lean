@@ -8,11 +8,13 @@ Zitate (wörtlich, gekürzt mit […]):
 * **§ 39 Abs 1 in der früheren Fassung** (`LBG40021257`, 12. September 2019 bis 12. Oktober 2021): „Klimaanlagen mit einer Nennleistung von mehr als 12 kW“; Wärmepumpen werden dort nicht genannt.
 * **§ 42a Abs 1** (`LBG40024059`, in Kraft seit dem 13. Oktober 2021; eine frühere Fassung gibt es nicht): „Heizungsanlagen und Klimaanlagen mit einer Nennleistung von mehr als 70 kW sind von der Betreiberin oder vom Betreiber regelmäßig alle zwölf Jahre einer Inspektion […] zu unterziehen.“
 
+* **§ 36a Abs 1 Bgld. HKG** (`LBG40029805`, LGBl. Nr. 79/2026, seit 25. November 2026, gekürzt): „… mit einer Nennleistung von mehr als 70 kW sind von der Betreiberin oder dem Betreiber alle fünf Jahre, gerechnet vom Baujahr an, einer Inspektion nach dem Stand der Technik zu unterziehen. Anlagen mit einer Nennleistung von mehr als 290 kW sind davon abweichend alle drei Jahre einer Inspektion zu unterziehen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung ab dem Stichtag 13. Oktober 2021, dem Fassungsdatum laut RIS für `LBG40024018` und `LBG40024059`; die Änderungsverordnung selbst ist nicht nachgelesen. Vor dem Stichtag liefert `klimaWaermepumpePruefung` mit `vorStichtag = true` `offen` ab 12 000 W und nichts anderes. § 42a gilt seit dem Stichtag; eine frühere Fassung gibt es nicht.
+Modelliert ist die Fassung ab dem Stichtag 13. Oktober 2021, dem Fassungsdatum laut RIS für `LBG40024018` und `LBG40024059`; die Änderungsverordnung selbst ist nicht nachgelesen. Vor dem Stichtag liefert `klimaWaermepumpePruefung` mit `vorStichtag = true` `offen` über 12 000 W und nichts anderes. § 42a gilt seit dem Stichtag; eine frühere Fassung gibt es nicht.
 
 ## Rechtsprechung
 
@@ -20,10 +22,10 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Burgenländische Heizungs- un
 
 ## Befunde
 
-* **Die Fassung hat sich am 13. Oktober 2021 geändert.** Bis dahin erfasste § 39 Abs 1 nur Klimaanlagen „mit einer Nennleistung von mehr als 12 kW“, Wärmepumpen nicht; seither gelten Klimaanlagen und Wärmepumpen „ab 12 kW“. Für Sachverhalte vor dem Stichtag liefert die Funktion deshalb `offen` ab 12 000 W (`klimaWaermepumpePruefung`, Parameter `vorStichtag`; Satz `fassungsgrenze_offen`); unter 12 000 W bleibt es nicht geregelt, weil beide Fassungen dort schweigen. Die Übergangsbestimmungen am Ende der Verordnung betreffen Prüfbefugnisse und Anlagendatenblätter, nicht diese Schwelle; eine Regel für Altanlagen habe ich dort nicht gefunden.
-* **Spannung zum Gesetz.** Die Verordnung nennt für Anlagen über 70 kW zwölf Jahre und verweist auf den 6a. Abschnitt des Bgld. HKG. Dort (§ 36a, Gesetz 20001217) stehen für über 70 kW alle fünf Jahre ab Baujahr und für über 290 kW alle drei Jahre, mit Ausnahmen nach § 36b. Ob die Verordnung die kürzere Frist des Gesetzes ersetzt, sagt der Text nicht. Das Modell gibt nur den Wortlaut der Verordnung wieder; die Inspektion nach dem Gesetz ist nicht modelliert.
-* **Zwei Pflichten für dieselbe Anlage.** Eine Klimaanlage über 70 kW unterliegt der dreijährigen Überprüfung nach § 39 Abs 1 und der zwölfjährigen Inspektion nach § 42a Abs 1 zugleich (`ueber_70kw_beides`). Die Verordnung sagt nicht, dass eine Pflicht die andere ersetzt.
-* **„Ab 12 kW“ und „mehr als 70 kW“ sind verschiedene Grenzen.** Die Grenze der Überprüfung liegt bei 12 000 W (eingeschlossen), die der Inspektion bei 70 000 W (ausgeschlossen); beide Grenzen sind je mit einem Satz am letzten und am ersten Wert abgesichert.
+* **Die Fassung hat sich am 13. Oktober 2021 geändert.** Bis dahin erfasste § 39 Abs 1 nur Klimaanlagen „mit einer Nennleistung von mehr als 12 kW“, Wärmepumpen nicht; seither gelten Klimaanlagen und Wärmepumpen „ab 12 kW“. Für Sachverhalte vor dem Stichtag liefert die Funktion deshalb `offen` über 12 000 W (`klimaWaermepumpePruefung`, Parameter `vorStichtag`; Satz `fassungsgrenze_offen`); bis 12 000 W bleibt es nicht geregelt. Die Übergangsbestimmungen am Ende der Verordnung enthalten keine Regel zu dieser Schwelle.
+* **Verordnung und Gesetz nennen über 70 kW verschiedene Fristen.** § 42a Abs 1 der Verordnung sagt zwölf Jahre und verweist auf den 6a. Abschnitt des Bgld. HKG; dessen § 36a sagt fünf Jahre ab Baujahr, über 290 kW drei Jahre, und § 36b enthält Ausnahmen, die hier nicht gelesen sind. Welche Frist gilt, sagt die Verordnung nicht: `inspektionPflicht` gibt über 70 kW `offen` aus, `inspektionVerordnung` und `inspektionGesetz` zeigen beide Wortlaute (`verordnung_gegen_gesetz`).
+* **Zwei Pflichten für dieselbe Anlage.** Eine Klimaanlage über 70 kW unterliegt der dreijährigen Überprüfung nach § 39 Abs 1 und der Inspektion nach § 42a Abs 1 zugleich (`ueber_70kw_beides`). Die Verordnung sagt nicht, dass eine Pflicht die andere ersetzt.
+* **‚Ab 12 kW‘ und ‚mehr als 70 kW‘ sind verschiedene Grenzen.** Die Grenze der Überprüfung liegt bei 12 000 W (eingeschlossen), die der Inspektion bei 70 000 W (ausgeschlossen); beide Grenzen sind je mit einem Satz am letzten und am ersten Wert abgesichert.
 
 ## Nicht modelliert
 
@@ -31,11 +33,12 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Burgenländische Heizungs- un
 * § 39 Abs 2 bis 5 (Anlagendatenblatt, Prüfbericht, Datenbank, Meldung an die Kontrollstelle) und § 42a Abs 2 bis 4 (Inspektionsbericht, Anlage 2.6, vier Wochen für die Datenbank).
 * § 32 Abs 1 (Prüfbericht binnen 14 Tagen) betrifft Feuerungsanlagen, nicht dieses Modul.
 * Das Ergebnis der Überprüfung, Prüfberechtigte nach § 37 des Gesetzes und die Frage, ob eine Anlage „zugänglich“ oder eine Wärmepumpe „Klimaanlage“ im Sinn des Gesetzes ist; die Nennleistung ist hier als Zahl in Watt eingegeben.
-* Inspektion und Überprüfung nach dem Gesetz (Bgld. HKG) selbst: die Verordnung verweist dorthin, das Gesetz ist nicht modelliert.
+* Inspektion und Überprüfung nach dem Gesetz (Bgld. HKG) selbst, außer den Fristen des § 36a Abs 1: insbesondere die Ausnahmen des § 36b.
+* § 14 Abs 8 (brandschutztechnische Sicherheitseinrichtungen mindestens einmal jährlich prüfen lassen) und § 21 Abs 3 (Prüfungen bei erdverlegten Lagerbehältern alle sechs Jahre).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `ueber_70kw_beides`
+-- Modultabelle: §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz`
 
 namespace AustrianLawLean.BgldHKV.Ueberpruefung
 
@@ -47,15 +50,25 @@ inductive Intervall where
   deriving DecidableEq, Repr
 
 /-- § 39 Abs 1 (Fassung ab dem Stichtag 13. Oktober 2021): Klimaanlagen und Wärmepumpen ab 12 kW, das sind 12 000 W, alle drei Jahre wiederkehrend überprüfen.
-Eingaben: `leistungW` ist die Nennleistung in Watt (ganze Zahl, damit 12 kW exakt getroffen werden); `vorStichtag` sagt, ob der Sachverhalt vor dem Stichtag 13. Oktober 2021 liegt. Davor galt nur „mehr als 12 kW“ für Klimaanlagen, deshalb ist das Ergebnis ab 12 000 W dort `offen`; unter 12 000 W nicht geregelt. -/
+Eingaben: `leistungW` ist die Nennleistung in Watt (ganze Zahl, damit 12 kW exakt getroffen werden); `vorStichtag` sagt, ob der Sachverhalt vor dem Stichtag 13. Oktober 2021 liegt. Davor galt nur „mehr als 12 kW“ für Klimaanlagen: bis 12 000 W nicht geregelt, darüber `offen`. Das ist eine Vergröberung: Die Anlagenart ist keine Eingabe (eine Klimaanlage über 12 kW war damals erfasst, eine Wärmepumpe nicht genannt). -/
 def klimaWaermepumpePruefung (leistungW : Nat) (vorStichtag : Bool) : Intervall :=
-  if leistungW < 12000 then .nichtGeregelt
-  else if vorStichtag then .offen
+  if vorStichtag then (if leistungW ≤ 12000 then .nichtGeregelt else .offen)
+  else if leistungW < 12000 then .nichtGeregelt
   else .jahre 3
 
-/-- § 42a Abs 1: Heizungs- und Klimaanlagen mit mehr als 70 kW, das sind 70 000 W, alle zwölf Jahre einer Inspektion unterziehen. Die Fassung gilt seit dem Stichtag 13. Oktober 2021; eine frühere Fassung gibt es nicht. -/
-def inspektionPflicht (leistungW : Nat) : Intervall :=
+/-- § 42a Abs 1 der Verordnung allein: Heizungs- und Klimaanlagen mit mehr als 70 kW, das sind 70 000 W, alle zwölf Jahre einer Inspektion unterziehen. Die Fassung gilt seit dem 13. Oktober 2021. -/
+def inspektionVerordnung (leistungW : Nat) : Intervall :=
   if 70000 < leistungW then .jahre 12 else .nichtGeregelt
+
+/-- § 36a Abs 1 und 2 Bgld. HKG (seit 25. November 2026), ohne die nicht gelesenen Ausnahmen des § 36b: über 70 kW alle fünf, über 290 kW alle drei Jahre. -/
+def inspektionGesetz (leistungW : Nat) : Intervall :=
+  if 290000 < leistungW then .jahre 3
+  else if 70000 < leistungW then .jahre 5
+  else .nichtGeregelt
+
+/-- Die Antwort des Modells zu § 42a: über 70 kW `offen`, weil Verordnung (zwölf Jahre) und Gesetz (fünf bzw. drei Jahre, mit Ausnahmen) verschiedene Fristen nennen. -/
+def inspektionPflicht (leistungW : Nat) : Intervall :=
+  if 70000 < leistungW then .offen else .nichtGeregelt
 
 /-- Grenze der Überprüfung nach § 39 Abs 1: genau 12 000 W (seit 13. Oktober 2021) ist erfasst, 11 999 W nicht. -/
 theorem zwoelf_kw_grenze :
@@ -63,38 +76,43 @@ theorem zwoelf_kw_grenze :
     klimaWaermepumpePruefung 11999 false = .nichtGeregelt := by
   decide
 
-/-- Stichtag 13. Oktober 2021: vor dem Stichtag ist ab 12 000 W offen (Klimaanlage oder Wärmepumpe, alte Schwelle „mehr als 12 kW“), unter 12 000 W nicht geregelt. -/
+/-- Stichtag 13. Oktober 2021: vor dem Stichtag ist über 12 000 W offen, bis 12 000 W nicht geregelt. -/
 theorem fassungsgrenze_offen :
     klimaWaermepumpePruefung 11999 true = .nichtGeregelt ∧
-    klimaWaermepumpePruefung 12000 true = .offen ∧
+    klimaWaermepumpePruefung 12000 true = .nichtGeregelt ∧
     klimaWaermepumpePruefung 12001 true = .offen := by
   decide
 
-/-- Grenze der Inspektion nach § 42a Abs 1: genau 70 000 W ist nicht erfasst, 70 001 W schon. -/
+/-- Grenze der Inspektion nach § 42a Abs 1: genau 70 000 W ist nicht erfasst, 70 001 W ist offen. -/
 theorem siebzig_kw_grenze :
     inspektionPflicht 70000 = .nichtGeregelt ∧
-    inspektionPflicht 70001 = .jahre 12 := by
+    inspektionPflicht 70001 = .offen := by
   decide
 
-/-- Über 70 kW gelten beide Pflichten nebeneinander: die dreijährige Überprüfung nach § 39 Abs 1 und die zwölfjährige Inspektion nach § 42a Abs 1. -/
+/-- Verordnung und Gesetz gehen über 70 kW auseinander; bei 290 000 W gelten nach dem Gesetz noch fünf, darüber drei Jahre. -/
+theorem verordnung_gegen_gesetz :
+    inspektionVerordnung 70001 = .jahre 12 ∧ inspektionGesetz 70001 = .jahre 5 ∧
+    inspektionGesetz 290000 = .jahre 5 ∧ inspektionGesetz 290001 = .jahre 3 ∧
+    inspektionGesetz 70000 = .nichtGeregelt := by
+  decide
+
+/-- Über 70 kW treffen die dreijährige Überprüfung nach § 39 Abs 1 und die Inspektion nach § 42a Abs 1 dieselbe Anlage. -/
 theorem ueber_70kw_beides (w : Nat) (h : 70000 < w) :
-    klimaWaermepumpePruefung w false = .jahre 3 ∧ inspektionPflicht w = .jahre 12 := by
+    klimaWaermepumpePruefung w false = .jahre 3 ∧ inspektionPflicht w = .offen := by
   have h1 : ¬ (w < 12000) := by omega
-  have h2 : inspektionPflicht w = .jahre 12 := by
-    unfold inspektionPflicht
-    simp [h]
-  have h3 : klimaWaermepumpePruefung w false = .jahre 3 := by
-    unfold klimaWaermepumpePruefung
+  constructor
+  · unfold klimaWaermepumpePruefung
     simp [h1]
-  exact ⟨h3, h2⟩
+  · unfold inspektionPflicht
+    simp [h]
 
 /-- Nicht-Leerheit: jeder Ausgang der Überprüfung kommt in einem Beispiel vor. -/
 example : klimaWaermepumpePruefung 15000 false = .jahre 3 := by decide
 example : klimaWaermepumpePruefung 5000 false = .nichtGeregelt := by decide
-example : klimaWaermepumpePruefung 12000 true = .offen := by decide
+example : klimaWaermepumpePruefung 15000 true = .offen := by decide
 
 /-- Nicht-Leerheit der Inspektion: unter und über der Grenze von 70 000 W. -/
-example : inspektionPflicht 90000 = .jahre 12 := by decide
+example : inspektionPflicht 90000 = .offen := by decide
 example : inspektionPflicht 50000 = .nichtGeregelt := by decide
 
 end AustrianLawLean.BgldHKV.Ueberpruefung

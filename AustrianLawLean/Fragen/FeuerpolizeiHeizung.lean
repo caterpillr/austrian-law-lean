@@ -23,13 +23,14 @@ theorem frage_bgld_12kw_ja :
 /-- **Frage:** Muss in Wien eine Klimaanlage mit genau 12 kW überprüft werden?
     **Antwort:** Nein, aus § 30 Abs 1 des Wiener WHLKG 2015 folgt keine Pflicht: sie beginnt bei „mehr als 12 kW“. Das Modell gibt dafür „nicht geregelt“ aus. -/
 theorem frage_wien_12kw_nicht_geregelt :
-    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 = .nichtGeregelt := by
+    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 .nein = .nichtGeregelt := by
   decide
 
 /-- **Frage:** Muss in Wien eine Klimaanlage mit 13 kW alle drei Jahre überprüft werden?
-    **Antwort:** Ja, nach § 30 Abs 1 WHLKG 2015 (mehr als 12 kW, dreijährige Überprüfung nach Abs 2), sofern nicht die Ausnahme des Abs 7 greift (Überprüfungen entfallen, wenn die Kriterien des § 23a eingehalten werden; das Modell bildet das nicht ab). -/
+    **Antwort:** Ja, nach § 30 Abs 1 WHLKG 2015 (mehr als 12 kW, dreijährige Überprüfung nach Abs 2), wenn die Kriterien des § 23a nicht eingehalten werden; werden sie eingehalten, entfällt die Überprüfung (Abs 7). -/
 theorem frage_wien_13kw_ja :
-    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 13000 = .jahre 3 := by
+    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 13000 .nein = .jahre 3 ∧
+    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 13000 .ja = .entfaellt := by
   decide
 
 /-! ## Feuerungsanlagen: Oberösterreich -/
@@ -40,10 +41,10 @@ theorem frage_ooe_gaskessel_30kw_ja :
     AustrianLawLean.OoeLuftEG.Ueberpruefung.feuerungsRhythmus 30000 false false = .alleZweiJahre := by
   decide
 
-/-- **Frage:** Wie oft muss in Oberösterreich ein Holzkessel mit 30 kW überprüft werden, wenn er mit nicht standardisierten biogenen Brennstoffen beschickt wird?
-    **Antwort:** Offen. § 25 Abs 1 Z 2 verlangt zwei Jahre, Z 3 („sonstige Feuerungsanlagen … soweit … nicht standardisierten biogenen Brennstoffen“) jährlich; der Text sagt nicht, welche Regel vorgeht. -/
-theorem frage_ooe_biogen_30kw_offen :
-    AustrianLawLean.OoeLuftEG.Ueberpruefung.feuerungsRhythmus 30000 false true = .offen := by
+/-- **Frage:** Wie oft muss in Oberösterreich ein Kessel mit 30 kW überprüft werden, wenn er mit nicht standardisierten biogenen Brennstoffen (etwa Stroh) beschickt wird?
+    **Antwort:** Jährlich nach dem Modell (§ 25 Abs 1 Z 3 lit b, als besondere Regel vor Z 2). Das ist eine Lesart; nach der Leistung allein wären es zwei Jahre. -/
+theorem frage_ooe_biogen_30kw :
+    AustrianLawLean.OoeLuftEG.Ueberpruefung.feuerungsRhythmus 30000 false true = .jaehrlich := by
   decide
 
 /-- **Frage:** Muss eine Klimaanlage mit 80 kW Kühlleistung in Oberösterreich jährlich überprüft werden?
@@ -61,7 +62,7 @@ theorem frage_ooe_fang_unterdruck_ja :
   decide
 
 /-- **Frage:** Muss ich in Oberösterreich die Behörde informieren, wenn ich den Rauchfangkehrer wechsle?
-    **Antwort:** Ja, nach § 36 Abs 1 Satz 2 des Oö. Luftreinhalte- und Energietechnikgesetzes 2002 („unverzüglich“, ohne Frist im Text). -/
+    **Antwort:** Ja, nach § 36 Abs 1 Satz 2 des Oö. Luftreinhalte- und Energietechnikgesetzes 2002 („unverzüglich“, ohne Frist im Text). Die Pflicht trifft die verfügungsberechtigte Person. -/
 theorem frage_ooe_wechsel_anzeige_ja :
     AustrianLawLean.OoeLuftEG.Kehrpflicht.anzeigePflicht false true = true := by
   decide
@@ -86,7 +87,7 @@ theorem frage_sbg_wohn_monitoring_entfaellt :
     **Antwort:** Nein. Burgenland erfasst sie (§ 39 Abs 1, „ab 12 kW“), Wien nicht (§ 30 Abs 1, „mehr als 12 kW“). Burgenland erfasst außerdem Wärmepumpen, Wien nennt sie in § 30 nicht. -/
 theorem frage_bgld_wien_12kw_unterschied :
     AustrianLawLean.BgldHKV.Ueberpruefung.klimaWaermepumpePruefung 12000 false = .jahre 3 ∧
-    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 = .nichtGeregelt := by
+    AustrianLawLean.WHLKG.Ueberpruefung.klimaDreiJahre 12000 .nein = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.Fragen.FeuerpolizeiHeizung
