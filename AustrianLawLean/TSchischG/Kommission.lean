@@ -36,15 +36,15 @@ unterscheiden sich in den Sätzen des Abs 3 nicht. Vor dem 1. Jänner 2012 antwo
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §34"` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur Rechtssätze). Kein
-Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfragen vom 28. Dezember 2026 (LVwG und VwGH, nur Rechtssätze, 0 Treffer) liefen unter „Tiroler
+Schischulgesetz 1995“; das RIS führt die Norm als „SchischulG Tir 1995“. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
 * **Ein Snowboard-Diplom ist für alpine Prüfungen eine offene Frage (`nur_snowboarddiplom_alpin_offen`):** Lit a nennt „die
   Diplomschilehrerprüfung“ ohne Bereich; die Snowboard-Variante (§ 22 Abs 1) ist eine Diplomschilehrerprüfung, lit c spricht sie aber gesondert
   an. Das Modell entscheidet nicht, ob sie für alpine Prüfungen genügt.
-* **Sechs Monate Praxis braucht jeder Prüfer (`unter_sechs_monaten_nie`):** Auch eine bestandene Diplomprüfung ersetzt die Tätigkeit nicht.
+* **Sechs Monate Praxis braucht jeder Prüfer nach § 34 Abs 3 (`unter_sechs_monaten_nie`):** Auch eine bestandene Diplomprüfung ersetzt die Tätigkeit nicht.
 
 ## Nicht modelliert
 
@@ -111,6 +111,8 @@ structure Pruefer where
   monate : Nat
   /-- Aus dem Kreis der Schischulinhaber auf Vorschlag des Verbandes bestellt (Abs 4). -/
   inhaberVorgeschlagen : Bool
+  /-- Als Mitglied der Prüfungskommission bestellt (§ 34 Abs 2). -/
+  bestellt : Bool
   deriving DecidableEq, Repr
 
 /-- lit a bis d: Liegen die Prüfungen vor, die die lit für `p` verlangt? Wo nur eine Snowboard-Prüfung für eine alpine (oder unbestimmte)
@@ -129,7 +131,8 @@ def pruefungenPassen (p : Pruefung) (q : Pruefer) : Wertung :=
 /-- § 34 Abs 3 letzter Satz: mindestens sechs Monate Tätigkeit. -/
 def mindestmonate : Nat := 6
 
-/-- Darf `q` als weiteres Mitglied die Prüfung `p` abnehmen?
+/-- Erfüllt `q` die Erfordernisse, um als bestelltes weiteres Mitglied die Prüfung `p` abzunehmen? Die Bestellung selbst prüfen
+    `kommissionRichtig` und `unternehmerkommissionRichtig`.
 
     @key 10000183/p34/abs3 -/
 def befugt (p : Pruefung) (q : Pruefer) : Wertung :=
@@ -146,7 +149,7 @@ def befugtAm (p : Pruefung) (q : Pruefer) (stichtag : Datum) : Wertung :=
 
     @key 10000183/p34/abs3/satz1 -/
 def kommissionRichtig (vorsitzender : Bool) (p : Pruefung) (weitere : List Pruefer) : Wertung :=
-  Wertung.und (Wertung.ofBool (vorsitzender && weitere.length == 3)) (weitere.foldr (fun q w => Wertung.und (befugt p q) w) .ja)
+  Wertung.und (Wertung.ofBool (vorsitzender && weitere.length == 3 && weitere.all (·.bestellt))) (weitere.foldr (fun q w => Wertung.und (befugt p q) w) .ja)
 
 /-- § 34 Abs 4: Kommission der Unternehmerprüfung: Vorsitzender, drei weitere Mitglieder, eines davon aus dem Kreis der Schischulinhaber
     auf Vorschlag des Verbandes.
@@ -155,7 +158,7 @@ def kommissionRichtig (vorsitzender : Bool) (p : Pruefung) (weitere : List Pruef
     @key 10000183/p34/abs4/litb
     @key 10000183/p34/abs4/s1/satz3 -/
 def unternehmerkommissionRichtig (vorsitzender : Bool) (weitere : List Pruefer) : Bool :=
-  vorsitzender && weitere.length == 3 && weitere.any (·.inhaberVorgeschlagen)
+  vorsitzender && weitere.length == 3 && weitere.all (·.bestellt) && weitere.any (·.inhaberVorgeschlagen)
 
 /-- § 34 Abs 5 Satz 4: Wirksamkeit des Verzichts: mit dem Einlangen, außer die Erklärung nennt einen späteren Zeitpunkt.
 
@@ -172,10 +175,10 @@ theorem unter_sechs_monaten_nie (p : Pruefung) (q : Pruefer) (h : q.monate < 6) 
   rw [hm]
   cases pruefungenPassen p q <;> rfl
 
-/-- Musterprüfer mit nichts als den sechs Monaten. -/
+/-- Bestellter Musterprüfer mit nichts als den sechs Monaten. -/
 def muster : Pruefer :=
   { diplomAlpin := false, diplomSnowboard := false, schifuehrerAlpin := false, schifuehrerSnowboard := false, diplomLanglauf := false,
-    monate := 6, inhaberVorgeschlagen := false }
+    monate := 6, inhaberVorgeschlagen := false, bestellt := true }
 
 /-- **Satz (offene Lesart, lit a):** Wer nur die Diplomschilehrerprüfung im Bereich Snowboard hat, ist für die alpine Anwärterprüfung offen,
     für die Snowboardlehrerprüfung befugt; mit der alpinen Prüfung ist es umgekehrt eindeutig: alpin ja, Snowboard nein. -/
@@ -220,6 +223,8 @@ theorem kommission_beispiele :
     kommissionRichtig true .landesschilehrer [g, g, g] = .ja ∧ kommissionRichtig true .landesschilehrer [g, g] = .nein ∧
     kommissionRichtig true .landesschilehrer [g, g, g, g] = .nein ∧ kommissionRichtig false .landesschilehrer [g, g, g] = .nein ∧
     kommissionRichtig true .landesschilehrer [g, g, muster] = .nein ∧
+    kommissionRichtig true .landesschilehrer [g, g, { g with bestellt := false }] = .nein ∧
+    unternehmerkommissionRichtig true [muster, { muster with bestellt := false }, { muster with inhaberVorgeschlagen := true }] = false ∧
     kommissionRichtig true .landesschilehrer [g, g, { muster with diplomSnowboard := true }] = .offen ∧
     unternehmerkommissionRichtig true [muster, muster, { muster with inhaberVorgeschlagen := true }] = true ∧
     unternehmerkommissionRichtig false [muster, muster, { muster with inhaberVorgeschlagen := true }] = false ∧

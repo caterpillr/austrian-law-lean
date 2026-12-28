@@ -37,8 +37,8 @@ ohne die Blaue Karte.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiroler Schischulgesetz 1995 §37"` bei LVwG und VwGH: jeweils 0 Treffer (28. 12. 2026, nur Rechtssätze). Kein
-Rechtssatz in diesem Modul.
+Nicht verlässlich gesucht: Die Abfragen vom 28. Dezember 2026 (LVwG und VwGH, nur Rechtssätze, 0 Treffer) liefen unter „Tiroler
+Schischulgesetz 1995“; das RIS führt die Norm als „SchischulG Tir 1995“. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
