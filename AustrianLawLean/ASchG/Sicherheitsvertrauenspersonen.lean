@@ -96,10 +96,17 @@ derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbei
 
 ## Nicht modelliert
 
-* Die Mindestanzahl der Sicherheitsvertrauenspersonen (Abs 1 Satz 2; nach der Arbeitnehmerzahl durch
-  Verordnung festgelegt, nicht im Modell), Bestellung für Baustellen (Abs 2 Z 4, Abs 4 Z 3), Mitteilung
-  an das Arbeitsinspektorat (Abs 8), Ausbildung und Zeit (Abs 6, 7), Aufgaben und Rechte
-  (§§ 11 ff, 13), Kündigungsschutz (siehe `ArbVG/Kuendigungsanfechtung`, Motiv lit g).
+* @nicht-modelliert 10008910/p10/abs1/satz2: Mindestanzahl, durch Verordnung festgelegt.
+* @nicht-modelliert 10008910/p10/abs1/satz3: Beschreibung der Funktion.
+* @nicht-modelliert 10008910/p10/abs2/z4/satz1: gesonderte Bestellung, wenn zweckmäßig.
+* @nicht-modelliert 10008910/p10/abs4/z3: gesonderte Bestellung für Baustellen.
+* @nicht-modelliert 10008910/p10/abs6/satz3: Gelegenheit zur Fortbildung.
+* @nicht-modelliert 10008910/p10/abs7: Zeit, Mittel und Unterweisung.
+* @nicht-modelliert 10008910/p10/abs8: Mitteilung der Namen an das Arbeitsinspektorat.
+* @nicht-modelliert 10008910/p10/abs9/satz1: Verantwortung des Arbeitgebers.
+* @nicht-modelliert 10008910/p10/abs9/satz3: Pflichten wie andere Arbeitnehmer.
+* @nicht-modelliert 10008910/p10/abs10: gleichzeitige Bestellung als Sicherheitsfachkraft oder Arbeitsmediziner.
+* Aufgaben, Rechte und Nachbesetzung: `ASchG.Mitsprache`. Kündigungsschutz (siehe `ArbVG/Kuendigungsanfechtung`, Motiv lit g).
 * Die weiteren Fälle der Z 12 („Pflichten gegenüber den Sicherheitsvertrauenspersonen“), die auch bei
   weniger als 51 Arbeitnehmern gelten, und alle anderen Strafziffern; die Strafhöhe steht in
   `ASchG/Strafbestimmungen`.
@@ -122,12 +129,21 @@ structure Stelle where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2 Z 1, Abs 3 und Abs 4 Z 1: Sicherheitsvertrauenspersonen sind zu bestellen, wenn
-    regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden. -/
+    regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden.
+    * @key 10008910/p10/abs1/satz1
+    * @key 10008910/p10/abs2/satz1
+    * @key 10008910/p10/abs2/z1/satz1
+    * @key 10008910/p10/abs3/satz1
+    * @key 10008910/p10/abs3/satz2
+    * @key 10008910/p10/abs4/satz1
+    * @key 10008910/p10/abs4/z1/satz1
+    * @key 10008910/p10/abs4/z1/satz2 -/
 def pflicht (s : Stelle) : Bool := decide (10 < s.arbeitnehmer)
 
 /-- § 10 Abs 2 Z 4 Satz 2 (mit Abs 3): Für eine Arbeitsstätte mit mehr als 50 Arbeitnehmern muss in
     einem Betrieb mit Belegschaftsorgan gesondert bestellt werden. Im Fall des Abs 4 Z 3 ist die
-    gesonderte Bestellung nur für Baustellen und auswärtige Arbeitsstellen vorgesehen. -/
+    gesonderte Bestellung nur für Baustellen und auswärtige Arbeitsstellen vorgesehen.
+    * @key 10008910/p10/abs2/z4/satz2 -/
 def gesondertPflicht (s : Stelle) : Bool := s.belegschaftsorgan && decide (50 < s.arbeitnehmer)
 
 /-- Mindestens ein Drittel: § 10 Abs 4 Z 2 Satz 2 und Abs 5 Satz 2 (`n` Arbeitnehmer, `k` davon). -/
@@ -136,24 +152,33 @@ def mindestensEinDrittel (n k : Nat) : Bool := decide (0 < n) && decide (n ≤ 3
 /-- § 10 Abs 2 Z 3 und Abs 4 Z 2: Ist die Bestellung wirksam? Mit Belegschaftsorgan bedarf sie dessen
     Zustimmung (`organStimmtZu`). Ohne Belegschaftsorgan sind alle Arbeitnehmer zu informieren; erhebt
     mindestens ein Drittel (`einwendende`) binnen vier Wochen schriftlich Einwände, muss eine andere
-    Person bestellt werden. -/
+    Person bestellt werden.
+    * @key 10008910/p10/abs2/z3/satz1
+    * @key 10008910/p10/abs2/z3/satz2
+    * @key 10008910/p10/abs4/z2/satz1
+    * @key 10008910/p10/abs4/z2/satz2 -/
 def bestellungWirksam (s : Stelle) (organStimmtZu : Bool) (einwendende : Nat) : Bool :=
   if s.belegschaftsorgan then organStimmtZu
   else !(mindestensEinDrittel s.arbeitnehmer einwendende)
 
 /-- § 10 Abs 5 Satz 2: Eine vorzeitige Abberufung hat zu erfolgen auf Verlangen der Belegschaftsorgane
     (`organVerlangt`), ohne Belegschaftsorgan auf Verlangen von mindestens einem Drittel der
-    Arbeitnehmer (`verlangende`). -/
+    Arbeitnehmer (`verlangende`).
+    * @key 10008910/p10/abs5/satz2 -/
 def abberufungMuss (s : Stelle) (organVerlangt : Bool) (verlangende : Nat) : Bool :=
   if s.belegschaftsorgan then organVerlangt else mindestensEinDrittel s.arbeitnehmer verlangende
 
-/-- § 10 Abs 5 Satz 1: Dauer der Bestellung in Jahren. -/
+/-- § 10 Abs 5 Satz 1: Dauer der Bestellung in Jahren.
+    * @key 10008910/p10/abs5/satz1 -/
 def bestellungsdauerJahre : Nat := 4
 
 /-- § 10 Abs 6 Satz 1, Abs 9 Satz 2 und VwGH 2005/02/0198: Bestellbar ist nur, wer Arbeitnehmer ist, die
     persönlichen und fachlichen Voraussetzungen erfüllt (Abs 6 Satz 2, Parameter) und nicht
     verantwortlicher Beauftragter für die Einhaltung der Arbeitnehmerschutzvorschriften ist. Der letzte
-    Punkt steht nicht im Wortlaut, sondern im Rechtssatz des VwGH. -/
+    Punkt steht nicht im Wortlaut, sondern im Rechtssatz des VwGH.
+    * @key 10008910/p10/abs6/satz1
+    * @key 10008910/p10/abs6/satz2
+    * @key 10008910/p10/abs9/satz2 -/
 def bestellbar (istArbeitnehmer voraussetzungenErfuellt verantwortlicherBeauftragter : Bool) : Bool :=
   istArbeitnehmer && voraussetzungenErfuellt && !verantwortlicherBeauftragter
 
