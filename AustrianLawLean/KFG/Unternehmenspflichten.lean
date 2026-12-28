@@ -16,7 +16,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §103 Abs3` 2 Treffer, beide zu einem anderen Thema, `§103c` keine. Zu § 103 Abs 1 Z 2 nur über `§102 Abs10`.
 
-* **VwGH Ra 2020/02/0191, 24. 6. 2021** (`ECLI:AT:VWGH:2021:RA2020020191.L02`): Verbandzeug muss der Zulassungsbesitzer nur »für Fahrten« bereitstellen, nicht für ein kaputtes Auto, das nur zur Begutachtung auf Privatgrund steht.
+* **VwGH Ra 2020/02/0191, 24. 6. 2021** (Rechtssatz `JWR_2020020191_20210624L01`): Verbandzeug muss der Zulassungsbesitzer »für Fahrten« bereitstellen. Die Pflicht kann daher »nicht uneingeschränkt gesehen werden«. Der Einwand, ein nicht mehr fahrbereites Auto sei nur zur Begutachtung auf Privatgrund übergeben worden, ist »geeignet«, den Vorwurf zu entkräften. Ob es so war, hatte das Verwaltungsgericht nicht festgestellt.
 
 ## Befunde
 

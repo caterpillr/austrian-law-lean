@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 101 (`NOR40279594`), § 101a (`NOR40190185`), § 101b (`NOR40213202`).
 
-* **Überstand:** Die Ladung darf das Fahrzeug insgesamt um höchstens ein Viertel seiner Länge verlängern. Ragt sie vorne oder hinten mehr als 1 m hinaus, muss das gut erkennbar gemacht sein.
-* **Gewicht, Breite, Höhe:** Höchstgewicht, Achslasten und Fahrzeugbreite dürfen nicht überschritten werden. Mit Ladung darf das Fahrzeug höchstens 4 m hoch sein.
+* **Überstand:** Die Ladung darf das Fahrzeug insgesamt um höchstens ein Viertel seiner Länge verlängern. Auto und Anhänger zählen dabei je für sich. Ragt sie vorne oder hinten mehr als 1 m hinaus, muss das gut erkennbar gemacht sein.
+* **Gewicht, Breite, Höhe:** Höchstgewicht, Achslasten und Fahrzeugbreite dürfen nicht überschritten werden, bei Auto und Anhänger je für sich und beim Gewicht auch zusammen. Mit Ladung darf das Fahrzeug höchstens 4 m hoch sein.
 * **Sichern:** Alles, was den Laderaum verlassen oder jemanden gefährden kann, muss gesichert sein. Das gilt auch für Tiere. Die Sicherung muss auch eine Vollbremsung aushalten.
 * **Wer haftet:** Lenker, Zulassungsbesitzer und wer die Beladung vor Ort bestimmt, nebeneinander.
 * **Abwiegen:** Auf Verlangen der Polizei muss man zu einer Waage fahren, wenn sie höchstens 10 km vom Weg entfernt ist. Wer sich weigert, gilt als überladen.
@@ -21,15 +21,17 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §101 Abs1 lite
 * **VwGH Ra 2018/02/0001, 4. 4. 2018** (`ECLI:AT:VWGH:2018:RA2018020001.L02`): »Auch eine Vollbremsung gehört zum "normalen Fahrbetrieb"«.
 * **VwGH 2012/02/0181, 28. 3. 2014** (`ECLI:AT:VWGH:2014:2012020181.X01`): Anordnungsbefugt ist, wer die Beladung vornimmt, ihren Ablauf gestaltet und damit vor allem die Menge bestimmt. Allgemeine Anweisungen ohne Einfluss vor Ort genügen dafür nicht (87/03/0280, 19. 10. 1988).
 * **VwGH Ra 2025/02/0076, 27. 5. 2025** (`ECLI:AT:VWGH:2025:RA2025020076.L01`): Ein Anordnungsbefugter »enthebt den Lenker und den Zulassungsbesitzer« nicht von ihren eigenen Pflichten.
+* **VwGH 85/18/0068, 8. 7. 1988** (`ECLI:AT:VWGH:1988:1985180068.X02`): Das Gewicht ist für Auto und Anhänger »jeweils gesondert« einzuhalten. Dass auch die Summe zählt, steht heute ausdrücklich in Abs 1 lit a. Nach 87/03/0280 (`.X03`) durfte damals niemand als Anordnungsbefugter wegen Überladung des ganzen Zuges bestraft werden.
 * **VwGH 92/03/0019, 22. 4. 1992** (`ECLI:AT:VWGH:1992:1992030019.X01`): Man muss auch dann zur Waage fahren, wenn sie in der Gegenrichtung liegt.
 * **VwGH 97/03/0149, 5. 11. 1997** (`ECLI:AT:VWGH:1997:1997030149.X01`): Wer sein Fahrtziel schon erreicht hat, muss nicht mehr zu einer Waage fahren.
 * **VwGH 92/11/0225, 12. 1. 1993** (`ECLI:AT:VWGH:1993:1992110225.X01`): Liegt das gemessene Gewicht nur im Rahmen des möglichen Messfehlers über der Grenze, muss der Zulassungsbesitzer das Wiegen nicht zahlen.
 
 ## Zweifel
 
-* **Langholz, Geräte an Traktoren, Autotransporte, unteilbare Güter (Abs 2):** Wie weit sie die Maße überschreiten dürfen, steht in einer Verordnung (KDV). Ergebnis `offen`.
+* **Langholz, Geräte an Traktoren, Autotransporte (Abs 2):** Wie weit sie Länge, Breite und Höhe überschreiten dürfen, steht in einer Verordnung (KDV). Ergebnis `offen`. Mehr Gewicht erlaubt Abs 2 bei ihnen nicht. Das geht nur bei anderen Transporten in Ausnahmefällen, etwa bei unteilbaren Gütern; auch dort ist das Ergebnis `offen`.
 * **Laderaum ganz voll:** Abs 1 lit e Satz 4 nennt das ausreichend, wenn die Wände fest genug sind. Ob das auch gilt, wenn die Ladung trotzdem jemanden gefährdet, ist `offen`.
-* **Letzter Tag der Bewilligung und der drei Monate:** Beide zählen hier vom Tag der Erteilung oder des Einlangens an, der gleichnamige Tag zählt mit. Verlängerungen wegen Sonn- und Feiertagen sind nicht gerechnet.
+* **Letzter Tag der Bewilligung:** Ob „für die Dauer eines Jahres“ am gleichnamigen Tag des nächsten Jahres noch gilt oder am Tag davor endet, sagt das Gesetz nicht. Dieser eine Tag ist `offen` (`hoechstensEinJahr`, auch für § 104 Abs 9).
+* **Drei Monate für die Entscheidung:** Sie zählen vom Tag des Einlangens an, der gleichnamige Tag zählt mit. Verlängerungen wegen Sonn- und Feiertagen sind nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -55,14 +57,14 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze). VwGH: `KFG 1967 §101 Abs1 lite
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 101, 101a KFG: Überstand, Gewicht, Ladungssicherung, Tiere im Auto, Verantwortliche, Bewilligung für Sondertransporte, Abwiegen | `ueberstand_ein_viertel`, `ladung_sichern`, `waage_umweg`
+-- Modultabelle: §§ 101, 101a KFG: Überstand, Gewicht, Ladungssicherung, Tiere im Auto, Verantwortliche, Bewilligung für Sondertransporte, Abwiegen | `ueberstand_ein_viertel`, `gespann_je_fahrzeug`, `ladung_sichern`, `waage_umweg`
 
 namespace AustrianLawLean.KFG.Beladung
 
 open AustrianLawLean.Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 
-/-- Maße und Gewicht des beladenen Fahrzeugs, bei einem Gespann des ganzen Zugs. Längen in Zentimetern, Gewicht in Kilogramm. -/
+/-- Maße und Gewicht eines beladenen Fahrzeugs. Auto und Anhänger sind je eine eigene Fuhre. Längen in Zentimetern, Gewicht in Kilogramm. `hoehe` ist die Höhe samt Ladung, `laenge` die des Fahrzeugs ohne Ladung. -/
 structure Fuhre where
   gewicht : Nat
   hoechstgewicht : Nat
@@ -76,16 +78,22 @@ structure Fuhre where
   ueberstandHinten : Nat
   deriving DecidableEq, Repr
 
-/-- § 101 Abs 1 lit a bis c: Hält die Fuhre die Grenzen für Gewicht, Breite, Höhe und Länge ein?
+/-- § 101 Abs 1 lit a: Hält das Fahrzeug für sich das Gewicht und die Achslasten ein? -/
+def gewichtEingehalten (f : Fuhre) : Bool := decide (f.gewicht ≤ f.hoechstgewicht) && f.achslastenEingehalten
+
+/-- § 101 Abs 1 lit a bis c: Hält das Fahrzeug für sich die Grenzen für Gewicht, Breite, Höhe und Länge ein? Bei einem Gespann kommt `zugGewichtEingehalten` dazu.
     * @key 10011384/p101/abs1/lita
     * @key 10011384/p101/abs1/litb
     * @key 10011384/p101/abs1/litc -/
 def masseEingehalten (f : Fuhre) : Bool :=
-  decide (f.gewicht ≤ f.hoechstgewicht) && f.achslastenEingehalten && !f.breiterAlsFahrzeug && decide (f.hoehe ≤ 400) && decide (4 * (f.ueberstandVorne + f.ueberstandHinten) ≤ f.laenge)
+  gewichtEingehalten f && !f.breiterAlsFahrzeug && decide (f.hoehe ≤ 400) && decide (4 * (f.ueberstandVorne + f.ueberstandHinten) ≤ f.laenge)
 
-/-- § 101 Abs 4: Muss man die überstehende Ladung kennzeichnen? Bei einem Gespann zählt hinten der letzte Anhänger.
+/-- § 101 Abs 1 lit a: Wiegen Auto und Anhänger zusammen nicht zu viel? `zusammen`: tatsächliches Gewicht des ganzen Zugs. `abzug`: bei einem Starrdeichselanhänger die größere der beiden höchsten zulässigen Stützlasten, bei einem Sattelkraftfahrzeug die größere Sattellast, sonst 0. -/
+def zugGewichtEingehalten (auto anhaenger : Fuhre) (zusammen abzug : Nat) : Bool := decide (zusammen + abzug ≤ auto.hoechstgewicht + anhaenger.hoechstgewicht)
+
+/-- § 101 Abs 4: Muss man die überstehende Ladung kennzeichnen? Bei einem Gespann zählt der Überstand vorne am Auto und hinten am letzten Anhänger; ohne Anhänger `none`.
     * @key 10011384/p101/abs4 -/
-def kennzeichnen (f : Fuhre) : Bool := decide (100 < f.ueberstandVorne) || decide (100 < f.ueberstandHinten)
+def kennzeichnen (auto : Fuhre) (anhaenger : Option Fuhre) : Bool := decide (100 < auto.ueberstandVorne) || decide (100 < (anhaenger.getD auto).ueberstandHinten)
 
 /-- Wie die Ladung verstaut ist. -/
 structure Verstauung where
@@ -114,11 +122,13 @@ inductive Transport where
   | gewoehnlich
   /-- Langholz, Stangen und Ähnliches. -/
   | langgut
-  /-- Wirtschaftsfuhren, Großvieh, Autos, Boote, Flugzeuge, Geräte an Zugmaschinen, unteilbare Güter (Abs 2). -/
+  /-- Wirtschaftsfuhren, Großvieh, Autos, Boote, Flugzeuge, Geräte an Zugmaschinen (Abs 2). Nur die Maße dürfen größer sein, nicht das Gewicht. -/
   | besonders
+  /-- Ein anderer Transport in einem Ausnahmefall, etwa ein unteilbares Gut (Abs 2). Hier kann auch mehr Gewicht erlaubt sein. -/
+  | ausnahmefall
   deriving DecidableEq, Repr
 
-/-- § 101 Abs 1, 2 und 5: Darf man so fahren? `bewilligt`: Es gibt eine Bewilligung des Landeshauptmanns für diesen Transport. `auflagenErfuellt`: Ihre Auflagen sind eingehalten.
+/-- § 101 Abs 1, 2 und 5: Darf man mit diesem Fahrzeug so fahren? Bei einem Gespann muss das für Auto und Anhänger gelten, siehe `gespannErlaubt`. `bewilligt`: Es gibt eine Bewilligung des Landeshauptmanns für diesen Transport. `auflagenErfuellt`: Ihre Auflagen sind eingehalten.
     * @key 10011384/p101/abs1/satz1
     * @key 10011384/p101/abs1/litd
     * @key 10011384/p101/abs2/satz1
@@ -130,8 +140,16 @@ def beladungErlaubt (t : Transport) (f : Fuhre) (v : Verstauung) (bewilligt aufl
     if bewilligt then Wertung.ofBool auflagenErfuellt
     else if zuLang then .nein
     else if masseEingehalten f then .ja
-    else if t = .gewoehnlich then .nein else .offen
+    else match t with
+      | .gewoehnlich => .nein
+      | .langgut | .besonders => if gewichtEingehalten f then .offen else .nein
+      | .ausnahmefall => .offen
   Wertung.und masse (gesichert v)
+
+/-- § 101 Abs 1, 2 und 5: Darf man mit diesem Gespann so fahren? Auto und Anhänger müssen je für sich stimmen, dazu die Summe der Gewichte. -/
+def gespannErlaubt (t : Transport) (auto anhaenger : Fuhre) (zusammen abzug : Nat) (vAuto vAnhaenger : Verstauung) (bewilligt auflagenErfuellt : Bool) : Wertung :=
+  let summe : Wertung := if bewilligt || zugGewichtEingehalten auto anhaenger zusammen abzug then .ja else if t = .ausnahmefall then .offen else .nein
+  Wertung.und summe (Wertung.und (beladungErlaubt t auto vAuto bewilligt auflagenErfuellt) (beladungErlaubt t anhaenger vAnhaenger bewilligt auflagenErfuellt))
 
 /-- Wer mit der Beladung zu tun hat. -/
 inductive Rolle where
@@ -157,9 +175,10 @@ def verantwortlich (r : Rolle) (auflage : Bool) : Bool :=
 def bewilligungMoeglich (besondereGegebenheit bahnOderSchiff : Wertung) (luftlinieKm : Nat) : Wertung :=
   Wertung.und besondereGegebenheit (Wertung.oder (Wertung.ofBool (decide (luftlinieKm ≤ 65))) (Wertung.nicht bahnOderSchiff))
 
-/-- § 101 Abs 5 Satz 2: Bis wann darf die Bewilligung höchstens gelten?
+/-- § 101 Abs 5 Satz 2 und § 104 Abs 9 Satz 2: Darf die Bewilligung von `von` bis `bis` gelten? Erlaubt ist „höchstens für die Dauer eines Jahres“. Der gleichnamige Tag im nächsten Jahr ist `offen` (siehe Zweifel). `none`: Das Ende liegt vor dem Beginn.
     * @key 10011384/p101/abs5/satz2 -/
-def bewilligungHoechstensBis (erteilt : Datum) : Datum := erteilt.plusJahre 1
+def hoechstensEinJahr (von bis : Datum) : Option Wertung :=
+  if Datum.lt bis von then none else if Datum.lt bis (von.plusJahre 1) then some .ja else if bis = von.plusJahre 1 then some .offen else some .nein
 
 /-- § 101 Abs 5 letzter Satz: Bis wann muss über den Antrag entschieden sein?
     * @key 10011384/p101/abs5/s1/satz4 -/
@@ -210,11 +229,12 @@ theorem ueberstand_ein_viertel :
 
 /-- **Kennzeichnen** muss man erst, was vorne oder hinten mehr als 1 m hinausragt. Bei einem Auto von höchstens 4 m Länge ist so viel Überstand gar nicht erlaubt. -/
 theorem ueberstand_kennzeichnen :
-    kennzeichnen bretter = false ∧ kennzeichnen { bretter with laenge := 480, ueberstandHinten := 101 } = true ∧ kennzeichnen { bretter with laenge := 480, ueberstandVorne := 101, ueberstandHinten := 0 } = true ∧
-    (∀ f : Fuhre, masseEingehalten f = true → f.laenge ≤ 400 → kennzeichnen f = false) := by
-  refine ⟨by decide, by decide, by decide, fun f h l => ?_⟩
+    kennzeichnen bretter none = false ∧ kennzeichnen { bretter with laenge := 480, ueberstandHinten := 101 } none = true ∧ kennzeichnen { bretter with laenge := 480, ueberstandVorne := 101, ueberstandHinten := 0 } none = true ∧
+    kennzeichnen { bretter with ueberstandHinten := 101 } (some bretter) = false ∧ kennzeichnen bretter (some { bretter with laenge := 480, ueberstandHinten := 101 }) = true ∧
+    (∀ f : Fuhre, masseEingehalten f = true → f.laenge ≤ 400 → kennzeichnen f none = false) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, fun f h l => ?_⟩
   simp only [masseEingehalten, Bool.and_eq_true, decide_eq_true_eq] at h
-  simp only [kennzeichnen, Bool.or_eq_false_iff, decide_eq_false_iff_not]
+  simp only [kennzeichnen, Option.getD_none, Bool.or_eq_false_iff, decide_eq_false_iff_not]
   omega
 
 /-- **Gewicht, Achsen, Breite, Höhe:** Jede Überschreitung allein macht die Fuhre unzulässig. -/
@@ -222,15 +242,26 @@ theorem ladung_masse_grenzen :
     masseEingehalten { bretter with gewicht := 1900 } = true ∧ masseEingehalten { bretter with gewicht := 1901 } = false ∧ masseEingehalten { bretter with achslastenEingehalten := false } = false ∧
     masseEingehalten { bretter with breiterAlsFahrzeug := true } = false ∧ masseEingehalten { bretter with hoehe := 400 } = true ∧ masseEingehalten { bretter with hoehe := 401 } = false := by decide
 
+/-- Beispiel: ein leichter Anhänger, 2 m lang, mit Ladung 600 kg schwer. -/
+def anhaengerBeispiel : Fuhre := ⟨600, 750, true, false, 150, 200, 0, 50⟩
+
+/-- **Gespann:** Auto und Anhänger zählen je für sich. Ein überladener Anhänger ist auch verboten, wenn das Auto noch Reserve hat, und das Viertel misst man am Anhänger, nicht am ganzen Zug. Dazu darf die Summe nicht zu groß sein, bei einer starren Deichsel um die Stützlast weniger. -/
+theorem gespann_je_fahrzeug :
+    gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2300 0 verzurrt verzurrt false false = .ja ∧ gespannErlaubt .gewoehnlich bretter { anhaengerBeispiel with gewicht := 751 } 2451 0 verzurrt verzurrt false false = .nein ∧ gespannErlaubt .gewoehnlich { bretter with gewicht := 1901 } anhaengerBeispiel 2501 0 verzurrt verzurrt false false = .nein ∧
+    gespannErlaubt .gewoehnlich bretter { anhaengerBeispiel with ueberstandHinten := 51 } 2300 0 verzurrt verzurrt false false = .nein ∧ gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2650 0 verzurrt verzurrt false false = .ja ∧ gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2651 0 verzurrt verzurrt false false = .nein ∧
+    gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2575 75 verzurrt verzurrt false false = .ja ∧ gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2576 75 verzurrt verzurrt false false = .nein ∧ gespannErlaubt .ausnahmefall bretter anhaengerBeispiel 2651 0 verzurrt verzurrt false false = .offen ∧ gespannErlaubt .besonders bretter anhaengerBeispiel 2651 0 verzurrt verzurrt false false = .nein ∧
+    gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2651 0 verzurrt verzurrt true true = .ja ∧ gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2300 0 verzurrt { verzurrt with haelt := .nein } false false = .nein ∧ gespannErlaubt .gewoehnlich bretter anhaengerBeispiel 2300 0 { verzurrt with haelt := .nein } verzurrt false false = .nein := by decide
+
 /-- **Sichern:** Was hinausfallen oder jemanden gefährden kann, muss gesichert sein. Was im Laderaum bleibt und niemanden gefährdet, nicht. -/
 theorem ladung_sichern :
     gesichert verzurrt = .ja ∧ gesichert { verzurrt with haelt := .nein } = .nein ∧ gesichert { verzurrt with verrutschtKaum := .nein } = .nein ∧ gesichert { verzurrt with gefaehrdet := .ja } = .nein ∧
     gesichert ⟨.nein, .nein, false, .nein, false⟩ = .ja ∧ gesichert ⟨.nein, .nein, false, .ja, false⟩ = .nein ∧ gesichert ⟨.nein, .nein, true, .nein, true⟩ = .ja ∧ gesichert ⟨.nein, .nein, true, .ja, true⟩ = .offen := by decide
 
-/-- **Bewilligung:** Gewöhnliche Fuhren über den Grenzen brauchen eine. Langgut braucht sie schon ab mehr als 16 m Gesamtlänge. Für besondere Transporte gelten die Grenzen der Verordnung. -/
+/-- **Bewilligung:** Gewöhnliche Fuhren über den Grenzen brauchen eine. Langgut braucht sie schon ab mehr als 16 m Gesamtlänge. Für besondere Transporte gelten bei den Maßen die Grenzen der Verordnung. Zu schwer dürfen auch sie nicht sein, außer in Ausnahmefällen wie bei unteilbaren Gütern. -/
 theorem beladung_bewilligung :
     beladungErlaubt .gewoehnlich bretter verzurrt false false = .ja ∧ beladungErlaubt .gewoehnlich { bretter with gewicht := 1901 } verzurrt false false = .nein ∧
-    beladungErlaubt .besonders { bretter with gewicht := 1901 } verzurrt false false = .offen ∧ beladungErlaubt .gewoehnlich { bretter with gewicht := 1901 } verzurrt true true = .ja ∧ beladungErlaubt .gewoehnlich bretter verzurrt true false = .nein ∧
+    beladungErlaubt .besonders { bretter with gewicht := 1901 } verzurrt false false = .nein ∧ beladungErlaubt .besonders { bretter with achslastenEingehalten := false } verzurrt false false = .nein ∧ beladungErlaubt .langgut { bretter with gewicht := 1901 } verzurrt false false = .nein ∧
+    beladungErlaubt .besonders { bretter with hoehe := 401 } verzurrt false false = .offen ∧ beladungErlaubt .ausnahmefall { bretter with gewicht := 1901 } verzurrt false false = .offen ∧ beladungErlaubt .ausnahmefall bretter verzurrt false false = .ja ∧ beladungErlaubt .gewoehnlich { bretter with gewicht := 1901 } verzurrt true true = .ja ∧ beladungErlaubt .gewoehnlich bretter verzurrt true false = .nein ∧
     beladungErlaubt .langgut { bretter with laenge := 1300, ueberstandHinten := 300 } verzurrt false false = .ja ∧ beladungErlaubt .langgut { bretter with laenge := 1300, ueberstandHinten := 301 } verzurrt false false = .nein ∧
     beladungErlaubt .langgut { bretter with laenge := 1300, ueberstandVorne := 1, ueberstandHinten := 300 } verzurrt false false = .nein ∧ beladungErlaubt .gewoehnlich { bretter with laenge := 1300, ueberstandHinten := 301 } verzurrt false false = .ja ∧
     beladungErlaubt .langgut { bretter with laenge := 1000, ueberstandHinten := 400 } verzurrt false false = .offen ∧ beladungErlaubt .langgut { bretter with laenge := 1300, ueberstandHinten := 301 } verzurrt true true = .ja ∧
@@ -243,7 +274,7 @@ theorem beladung_verantwortlich :
 /-- **Voraussetzungen der Bewilligung:** besondere Gegebenheiten und entweder höchstens 65 km Luftlinie oder kein vertretbarer Weg mit Bahn oder Schiff. -/
 theorem sondertransport_voraussetzungen :
     bewilligungMoeglich .ja .ja 65 = .ja ∧ bewilligungMoeglich .ja .ja 66 = .nein ∧ bewilligungMoeglich .ja .nein 66 = .ja ∧ bewilligungMoeglich .nein .nein 10 = .nein ∧ bewilligungMoeglich .ja .offen 66 = .offen ∧
-    bewilligungHoechstensBis ⟨2027, 3, 1⟩ = ⟨2028, 3, 1⟩ ∧ entscheidungBis ⟨2027, 3, 1⟩ = ⟨2027, 6, 1⟩ := by decide +kernel
+    hoechstensEinJahr ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = some .ja ∧ hoechstensEinJahr ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .offen ∧ hoechstensEinJahr ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some .nein ∧ hoechstensEinJahr ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧ hoechstensEinJahr ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧ entscheidungBis ⟨2027, 3, 1⟩ = ⟨2027, 6, 1⟩ := by decide +kernel
 
 /-- **Umweg zur Waage:** höchstens 10 km, bei langsamen Fahrzeugen 3 km. Wer schon am Ziel ist, muss nur eine Waage an Ort und Stelle dulden. -/
 theorem waage_umweg :

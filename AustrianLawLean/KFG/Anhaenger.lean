@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Beladung
 
 /-!
 # Anhänger ziehen (§ 104 KFG)
@@ -7,9 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 28. Dezember 2026. § 104 (`NOR40251914`).
 
 * **Zulassung:** Ein Anhänger am Auto muss in der Regel zugelassen sein. Am Moped nicht.
-* **Leichter Anhänger ohne Bremse:** Das Auto muss schwer genug sein. Sein Eigengewicht plus 75 kg muss mehr als das Doppelte des Anhängers samt Ladung ausmachen.
+* **Leichter Anhänger ohne Bremse:** Er darf nach seiner Zulassung höchstens 750 kg wiegen, und das Auto muss schwer genug sein. Sein Eigengewicht plus 75 kg muss mehr als das Doppelte des Anhängers samt Ladung ausmachen.
 * **Moped:** Der Anhänger darf samt Ladung höchstens 50 kg wiegen, 80 cm breit sein und braucht eine feststellbare Bremse und Rückstrahler.
-* **Motorrad:** nur einachsige Anhänger, die nicht breiter sind als das Motorrad.
+* **Motorrad:** nur einachsige Anhänger, die nicht breiter sind als das Motorrad. Für Anhänger ohne Bremse gilt dieselbe Gewichtsregel wie beim Auto.
 * **Schlitten:** nur, wenn eine geschlossene Schneedecke auf der Straße liegt.
 * **Seit wann:** Die Fassung gilt seit 21. April 2023. Für frühere Zeiten ist das Modell nicht geprüft.
 
@@ -19,11 +18,12 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §104` 34 Treffe
 
 * **VwGH Ra 2020/02/0298, 29. 3. 2021** (`ECLI:AT:VWGH:2021:RA2020020298.L07`): Wer ohne Bewilligung einen zu schweren Zug fährt oder fahren lässt, verstößt gegen § 104 Abs 9 und gegen die Gewichtsgrenze. Wer eine Bewilligung hat, aber eine Auflage nicht einhält, verstößt nur gegen § 104 Abs 2 lit f mit Abs 9 (`.L06`).
 * **VwGH 2013/02/0265, 10. 10. 2014** (`ECLI:AT:VWGH:2014:2013020265.X01`): Der Lenker muss vor der Fahrt prüfen, ob alle Bedingungen der Bewilligung erfüllt sind.
-* **VwGH 85/18/0068, 8. 7. 1988** (`ECLI:AT:VWGH:1988:1985180068.X01`): Die Gewichte von Auto und Anhänger werden getrennt geprüft.
+* **VwGH 85/18/0068, 8. 7. 1988** (`ECLI:AT:VWGH:1988:1985180068.X02`): Die Gewichte von Auto und Anhänger werden getrennt geprüft (`KFG.Beladung`).
 
 ## Zweifel
 
 * **Verweis in Abs 2 lit f:** Das Gesetz verweist auf Abs 9 »vierter Satz«. Zählt man die Sätze des Abs 9 von vorne, ist das der Satz über die Auflagen. Das RIS merkt trotzdem an: »richtig: zweiter Satz«. Das Modell meint jede Auflage einer Bewilligung nach Abs 9.
+* **Mopedanhänger ohne Bremse:** Die Gewichtsregel für Anhänger ohne Bremse gilt auch am Moped sinngemäß (Abs 5 Satz 1). Am zweirädrigen Moped braucht der Anhänger eine feststellbare Bremse. Ob diese genügt, damit die Regel nicht mehr gilt, sagt das Gesetz nicht. Das Modell rechnet sie beim Moped nicht.
 * **Nächste Bahnverbindung:** Ob der Transport mit der Bahn nur mit »unvertretbar hohem Aufwand« möglich ist, bleibt eine Wertung und ist Eingabe.
 
 ## Nicht modelliert
@@ -34,6 +34,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §104` 34 Treffe
 * @nicht-modelliert 10011384/p104/abs7/satz1: Bedingungen der Verordnung für nicht zugelassene Anhänger. Ob sie erfüllt sind, ist Eingabe.
 * @nicht-modelliert 10011384/p104/abs9/s1/satz3: sinngemäße Anwendung der §§ 36, 39 und 40.
 * @nicht-modelliert 10011384/p104/abs8: Verordnung über Bremsen, Breite und Gewicht.
+* Personen auf dem Anhänger oder dem Schlitten (`KFG.Mitfahren.anhaengerMitPersonen`), Rodeln auf der Straße (§ 87 Abs 1 StVO), Tempo beim Ziehen nicht zugelassener Anhänger (§ 58 KDV).
 * Welche Anhänger man mit welchem Führerschein ziehen darf: `FSG.Anhaenger2`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -82,22 +83,21 @@ def ziehenErlaubt (z : Zugfahrzeug) (a : Zulassung) (besetzterBus : Bool) : Bool
     | .nicht verordnungErfuellt bewilligt => z == .moped || verordnungErfuellt || bewilligt
     | _ => true
 
-/-- § 104 Abs 2 lit c, Abs 5 Satz 1: Leichter Anhänger ohne Bremse. Alle Gewichte in Kilogramm. `gesamtAnhaenger` ist das tatsächliche Gewicht samt Ladung.
-    * @key 10011384/p104/abs2/litc
-    * @key 10011384/p104/abs5/satz1 -/
-def ohneBremseErlaubt (eigengewichtAuto gesamtAnhaenger : Nat) : Bool := decide (2 * gesamtAnhaenger < eigengewichtAuto + 75)
+/-- § 104 Abs 2 lit c: Leichter Anhänger ohne Bremse. Alle Gewichte in Kilogramm. `hoechstes`: höchstes zulässiges Gesamtgewicht des Anhängers; leicht ist er nur bis 750 kg (§ 2 KFG). `gesamt`: sein tatsächliches Gewicht samt Ladung.
+    * @key 10011384/p104/abs2/litc -/
+def ohneBremseErlaubt (eigengewichtAuto hoechstes gesamt : Nat) : Bool := decide (hoechstes ≤ 750) && decide (gesamt ≤ hoechstes) && decide (2 * gesamt < eigengewichtAuto + 75)
 
 /-- § 104 Abs 2 lit d: Landwirtschaftlicher Anhänger ohne Bremse. `hoechstes`: sein höchstes zulässiges Gesamtgewicht. `bis25`: Er darf höchstens 25 km/h fahren.
     * @key 10011384/p104/abs2/litd -/
 def landwirtschaftOhneBremse (eigengewichtZug hoechstes : Nat) (bis25 : Bool) : Bool := bis25 && decide (hoechstes ≤ 1500) && decide (hoechstes ≤ eigengewichtZug)
 
-/-- § 104 Abs 2 lit a und b: Ist der Anhänger richtig angehängt? `vorrichtung`: mit der vorgesehenen Vorrichtung verbunden. `langgutNurLadung`: Langgutfuhre, die nur durch das Ladegut verbunden ist. `deichselFaelltKaum`: Löst sich die Deichsel, fällt sie nur wenig ab. `haeltVonSelbst`: Löst sich der Anhänger, bremst er von selbst. `landwirtschaft25`: landwirtschaftlicher Anhänger bis 25 km/h.
+/-- § 104 Abs 2 lit a und b: Ist der Anhänger richtig angehängt? `vorrichtung`: mit der vorgesehenen Vorrichtung verbunden. `langgutNurLadung`: Langgutfuhre, die nur durch das Ladegut verbunden ist. `spurtreu`: Der Anhänger läuft fast in der Spur des Zugfahrzeugs oder wird unabhängig davon gelenkt. `deichselFaelltKaum`: Löst sich die Deichsel, fällt sie nur wenig ab. `haeltVonSelbst`: Löst sich der Anhänger, bremst er von selbst. `landwirtschaft25`: landwirtschaftlicher Anhänger bis 25 km/h.
     * @key 10011384/p104/abs2/satz1
     * @key 10011384/p104/abs2/lita/satz1
     * @key 10011384/p104/abs2/lita/satz2
     * @key 10011384/p104/abs2/litb -/
-def richtigAngehaengt (vorrichtung langgutNurLadung deichselFaelltKaum haeltVonSelbst landwirtschaft25 : Bool) : Bool :=
-  (vorrichtung || langgutNurLadung) && (deichselFaelltKaum || haeltVonSelbst || landwirtschaft25)
+def richtigAngehaengt (vorrichtung langgutNurLadung spurtreu deichselFaelltKaum haeltVonSelbst landwirtschaft25 : Bool) : Bool :=
+  (vorrichtung || langgutNurLadung) && spurtreu && (deichselFaelltKaum || haeltVonSelbst || landwirtschaft25)
 
 /-- § 104 Abs 2 lit e: Braucht der Anhänger vorne eigene Begrenzungsleuchten? Breiten in Zentimetern. `ueberstand`: So weit ragt er seitlich über die Leuchten des Zugfahrzeugs hinaus.
     * @key 10011384/p104/abs2/lite/satz1
@@ -105,9 +105,26 @@ def richtigAngehaengt (vorrichtung langgutNurLadung deichselFaelltKaum haeltVonS
 def begrenzungsleuchtenNoetig (breiteZug breiteAnhaenger ueberstand : Nat) (landwirtschaft25 : Bool) : Bool :=
   decide (breiteZug < breiteAnhaenger) && !(landwirtschaft25 && decide (ueberstand ≤ 40))
 
-/-- § 104 Abs 5 Satz 1 und 2: Darf ein Motorrad diesen Anhänger ziehen? Breiten in Zentimetern.
+/-- Ein Anhänger hinter einem Motorrad. Gewichte in Kilogramm. -/
+structure MotorradAnhaenger where
+  einachsig : Bool
+  /-- Mit der vorgesehenen Vorrichtung sicher verbunden. -/
+  sicherVerbunden : Bool
+  /-- Er läuft fast in der Spur des Motorrads. -/
+  spurtreu : Bool
+  breiteCm : Nat
+  hatBremse : Bool
+  /-- Höchstes zulässiges Gesamtgewicht. -/
+  hoechstes : Nat
+  /-- Gewicht samt Ladung. -/
+  gesamt : Nat
+  deriving DecidableEq, Repr
+
+/-- § 104 Abs 5 Satz 1 und 2 mit Abs 2 lit a und c: Darf ein Motorrad mit dieser Breite in Zentimetern und diesem Eigengewicht den Anhänger ziehen? Die Zulassung ist hier nicht geprüft.
+    * @key 10011384/p104/abs5/satz1
     * @key 10011384/p104/abs5/satz2 -/
-def motorradAnhaenger (einachsig : Bool) (breiteMotorrad breiteAnhaenger : Nat) : Bool := einachsig && decide (breiteAnhaenger ≤ breiteMotorrad)
+def motorradAnhaenger (breiteMotorrad eigengewicht : Nat) (a : MotorradAnhaenger) : Bool :=
+  a.einachsig && a.sicherVerbunden && a.spurtreu && decide (a.breiteCm ≤ breiteMotorrad) && (a.hatBremse || ohneBremseErlaubt eigengewicht a.hoechstes a.gesamt)
 
 /-- Ein Anhänger hinter einem Moped. -/
 structure MopedAnhaenger where
@@ -167,8 +184,8 @@ def bewilligungMoeglich (erprobung : Bool) (unteilbarOderBesonders bahnZumutbar 
     * @key 10011384/p104/abs9/s1/satz2 -/
 def bescheidVollstaendig (hoechstgeschwindigkeit auflagenNoetig auflagen : Bool) : Bool := hoechstgeschwindigkeit && (!auflagenNoetig || auflagen)
 
-/-- § 104 Abs 9 Satz 2: Darf die Bewilligung so lange gelten? Höchstens ein Jahr. -/
-def dauerErlaubt (von bis : Datum) : Option Bool := if Datum.lt bis von then none else some (Datum.lt bis (von.plusJahre 1))
+/-- § 104 Abs 9 Satz 2: Darf die Bewilligung so lange gelten? Höchstens ein Jahr, gerechnet wie bei § 101 Abs 5. -/
+def dauerErlaubt (von bis : Datum) : Option Wertung := Beladung.hoechstensEinJahr von bis
 
 /-- § 104 Abs 9 letzter Satz: Bis wann muss die Behörde spätestens entscheiden?
     * @key 10011384/p104/abs9/s1/satz4 -/
@@ -185,9 +202,9 @@ theorem anhaenger_zulassung_noetig :
     ziehenErlaubt .pkw .zugelassen false = true ∧ ziehenErlaubt .pkw (.nicht false false) false = false ∧ ziehenErlaubt .pkw (.nicht true false) false = true ∧ ziehenErlaubt .pkw (.nicht false true) false = true ∧ ziehenErlaubt .moped (.nicht false false) false = true ∧
     ziehenErlaubt .pkw .probeOderUeberstellung false = true ∧ ziehenErlaubt .pkw .auslaendischMitKennzeichen false = true ∧ ziehenErlaubt .sattelOderGelenk .zugelassen false = false ∧ ziehenErlaubt .lastwagen .zugelassen true = false ∧ ziehenErlaubt .zugmaschine .zugelassen true = false ∧ ziehenErlaubt .lastwagen .zugelassen false = true ∧ ziehenErlaubt .pkw .zugelassen true = true := by decide
 
-/-- **Leichter Anhänger ohne Bremse:** Ein Auto mit 1.200 kg Eigengewicht darf 637 kg ziehen, 638 kg nicht. Für 750 kg braucht es mehr als 1.425 kg. -/
+/-- **Leichter Anhänger ohne Bremse:** Ein Auto mit 1.200 kg Eigengewicht darf 637 kg ziehen, 638 kg nicht. Für 750 kg braucht es mehr als 1.425 kg. Ein Anhänger, der nach seiner Zulassung mehr als 750 kg wiegen darf, braucht immer eine Bremse, auch wenn er leer ist. -/
 theorem anhaenger_ohne_bremse_gewicht :
-    ohneBremseErlaubt 1200 637 = true ∧ ohneBremseErlaubt 1200 638 = false ∧ ohneBremseErlaubt 1425 750 = false ∧ ohneBremseErlaubt 1426 750 = true := by decide
+    ohneBremseErlaubt 1200 750 637 = true ∧ ohneBremseErlaubt 1200 750 638 = false ∧ ohneBremseErlaubt 1425 750 750 = false ∧ ohneBremseErlaubt 1426 750 750 = true ∧ ohneBremseErlaubt 2000 750 750 = true ∧ ohneBremseErlaubt 2000 751 400 = false ∧ ohneBremseErlaubt 2000 750 751 = false := by decide
 
 /-- **Traktoranhänger ohne Bremse:** höchstens 1.500 kg, nicht schwerer als der Traktor und nur bis 25 km/h. -/
 theorem traktoranhaenger_ohne_bremse :
@@ -195,12 +212,16 @@ theorem traktoranhaenger_ohne_bremse :
 
 /-- **Anhängen und Leuchten:** Beispiele. -/
 theorem anhaenger_anhaengen :
-    richtigAngehaengt true false true false false = true ∧ richtigAngehaengt false false true true true = false ∧ richtigAngehaengt false true true false false = true ∧ richtigAngehaengt true false false false false = false ∧ richtigAngehaengt true false false true false = true ∧ richtigAngehaengt true false false false true = true ∧
+    richtigAngehaengt true false true true false false = true ∧ richtigAngehaengt true false false true false false = false ∧ richtigAngehaengt false false true true true true = false ∧ richtigAngehaengt false true true true false false = true ∧ richtigAngehaengt true false true false false false = false ∧ richtigAngehaengt true false true false true false = true ∧ richtigAngehaengt true false true false false true = true ∧
     begrenzungsleuchtenNoetig 180 200 10 false = true ∧ begrenzungsleuchtenNoetig 180 180 0 false = false ∧ begrenzungsleuchtenNoetig 180 250 40 true = false ∧ begrenzungsleuchtenNoetig 180 250 41 true = true := by decide
 
-/-- **Motorradanhänger:** eine Achse und nicht breiter als das Motorrad. -/
+/-- Erlaubter Anhänger ohne Bremse an einem 90 cm breiten Motorrad mit 250 kg Eigengewicht. -/
+def motorradBeispiel : MotorradAnhaenger := ⟨true, true, true, 90, false, 200, 162⟩
+
+/-- **Motorradanhänger:** eine Achse, sicher verbunden, in der Spur und nicht breiter als das Motorrad. Ohne Bremse darf er hinter einem Motorrad mit 250 kg höchstens 162 kg wiegen. -/
 theorem motorrad_anhaenger :
-    motorradAnhaenger true 90 90 = true ∧ motorradAnhaenger true 90 91 = false ∧ motorradAnhaenger false 90 80 = false := by decide
+    motorradAnhaenger 90 250 motorradBeispiel = true ∧ motorradAnhaenger 90 250 { motorradBeispiel with breiteCm := 91 } = false ∧ motorradAnhaenger 90 250 { motorradBeispiel with einachsig := false } = false ∧ motorradAnhaenger 90 250 { motorradBeispiel with sicherVerbunden := false } = false ∧
+    motorradAnhaenger 90 250 { motorradBeispiel with spurtreu := false } = false ∧ motorradAnhaenger 90 250 { motorradBeispiel with gesamt := 163 } = false ∧ motorradAnhaenger 90 250 { motorradBeispiel with gesamt := 163, hatBremse := true } = true := by decide
 
 /-- Erlaubter Anhänger am zweirädrigen Moped. -/
 def mopedBeispiel : MopedAnhaenger := ⟨true, true, true, false, false, 50, 80, true, false⟩
@@ -219,8 +240,8 @@ theorem anhaenger_bewilligung_voraussetzungen :
     bewilligungMoeglich true .nein .ja 500 = .ja ∧ bewilligungMoeglich false .ja .ja 65 = .ja ∧ bewilligungMoeglich false .ja .ja 66 = .nein ∧ bewilligungMoeglich false .ja .nein 66 = .ja ∧ bewilligungMoeglich false .nein .nein 10 = .nein ∧ bewilligungMoeglich false .ja .offen 66 = .offen ∧
     bescheidVollstaendig true false false = true ∧ bescheidVollstaendig false false false = false ∧ bescheidVollstaendig true true false = false ∧ bescheidVollstaendig true true true = true ∧ uebergrosserZugErlaubt true true = true ∧ uebergrosserZugErlaubt true false = false ∧ uebergrosserZugErlaubt false true = false := by decide
 
-/-- **Ein Jahr, drei Monate:** So lange gilt die Bewilligung höchstens, und so lange darf die Behörde höchstens brauchen. -/
+/-- **Ein Jahr, drei Monate:** So lange gilt die Bewilligung höchstens, und so lange darf die Behörde höchstens brauchen. Der gleichnamige Tag im nächsten Jahr ist offen. -/
 theorem anhaenger_bewilligung_ein_jahr :
-    dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = some true ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = none ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧ entscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
+    dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = some .ja ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .offen ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some .nein ∧ dauerErlaubt ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = none ∧ entscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
 
 end AustrianLawLean.KFG.Anhaenger

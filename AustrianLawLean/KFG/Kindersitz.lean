@@ -114,7 +114,7 @@ def befreit (a : Ausnahme) : Wertung :=
   | .taxi bezahlt schuelertransport => Wertung.ofBool (bezahlt && !schuelertransport)
   | _ => .ja
 
-/-- § 106 Abs 6 letzter Satz: Darf das Kind ungesichert auf dem Vordersitz mitfahren, wenn die Pflicht nach Abs 6 wegfällt? `none`: Die Pflicht fällt nicht sicher weg.
+/-- § 106 Abs 6 letzter Satz: Darf das Kind ohne Rückhalteeinrichtung auf dem Vordersitz mitfahren, wenn die Pflicht nach Abs 6 wegfällt? `none`: Die Pflicht fällt nicht sicher weg.
 @key 10011384/p106/abs6/s1 -/
 def ungesichertVorne (a : Ausnahme) : Option Bool :=
   if befreit a != .ja then none else match a with

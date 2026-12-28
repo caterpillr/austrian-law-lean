@@ -129,6 +129,8 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Bestätigung über die Verlustanzeige einen verlorenen Zulassungsschein ([§ 102](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/VorDerFahrt.lean)). Die Zulassungsstelle muss einen
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).
+* **Winterreifen:** Liegt auf der Straße Schnee, Matsch oder Eis, brauchen Sie am Auto von 1. November bis 15. April Winterreifen auf allen Rädern
+  ([§ 102 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279609/NOR40279609.html), [Modell](AustrianLawLean/KFG/Winterreifen.lean)). Liegt überall Schnee, genügen auch Schneeketten auf zwei Antriebsrädern.
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
   ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
@@ -137,6 +139,15 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
   ([§ 4b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277399/NOR40277399.html)). Die vier Monate für die Nachschulung gelten nicht, wenn sie bei einer Entziehung angeordnet wird: Dann gilt die Frist im
   Bescheid, und die Entziehung endet nicht vor der Nachschulung ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html)).
+
+* **Gemeindebudget in Salzburg und Tirol:** In Salzburg liegen der Entwurf des Voranschlags und der Rechnungsabschluss je eine Woche zur
+  Einsicht auf; in dieser Woche können Gemeindemitglieder schriftlich Anregungen zum Entwurf oder Einwendungen gegen den Abschluss
+  einbringen ([§ 57](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032160/LSB40032160.html) und
+  [§ 60 Sbg. GdO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032161/LSB40032161.html)). Die Woche läuft ab der
+  Veröffentlichung, die an der Amtstafel kundgemacht wird. In Tirol sind es je zwei Wochen ab Beginn der Auflage im
+  Gemeindeamt, die öffentlich kundgemacht wird:
+  Gemeindebewohner können schriftlich Einwendungen erheben ([§ 93](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056181/LTI40056181.html), für den
+  Rechnungsabschluss [§ 108 Abs 5 TGO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050188/LTI40050188.html)). Für die Städte mit eigenem Statut gilt das nicht.
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
@@ -324,6 +335,12 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   still. Eine schon abgelaufene Frist lebt nicht wieder auf, und von der Verjährung sagt die Regel nichts
   ([§ 26 AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206209/NOR40206209.html) · [Modell](AustrianLawLean/AZG/Aufzeichnungen25.lean)).
   Auch der Anspruch auf die Aufzeichnungen selbst kann nach dem Kollektivvertrag verfallen.
+
+* **Tiroler Gemeindedienst, Vordienstzeiten:** Teilen Sie frühere Zeiten binnen drei Monaten nach der Belehrung darüber mit, und
+  weisen Sie sie binnen einem Jahr nach der Belehrung nach; sonst zählen sie nicht ([§ 44 Abs 8 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055642/LTI40055642.html), für Gesundheits- und
+  Sozialberufe in Spitälern und Heimen [§ 124 G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053091/LTI40053091.html)). Das
+  Jahresticket beantragen Sie bis zum Ende des ersten Kalendermonats, in dem es gilt; sonst gibt es die Erstattung erst ab
+  dem Monat nach dem Ansuchen (bei einem Ansuchen am Monatsersten ab diesem Tag) ([§ 64a G-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049423/LTI40049423.html) · [Modell](AustrianLawLean/TirGVBG/Fahrtkosten.lean)).
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.

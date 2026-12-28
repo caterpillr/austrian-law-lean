@@ -25,9 +25,10 @@ theorem frage_kindersitz_airbag :
 
 open Kindersitz in
 /-- **Frage:** Brauche ich für mein Kind im Taxi einen Kindersitz?
-    **Antwort:** Nein, bei einer bezahlten Taxifahrt in Österreich nicht (§ 106 Abs 6 KFG). Ohne Kindersitz muss das Kind aber hinten sitzen. Die Ausnahme gilt nicht für Schülertransporte und nicht, wenn jemand das Taxi privat fährt (VwGH Ro 2015/02/0002). Sicherer ist ein Kindersitz trotzdem. -/
+    **Antwort:** Nein, bei einer bezahlten Taxifahrt in Österreich nicht (§ 106 Abs 6 KFG). Ohne Kindersitz muss das Kind aber hinten sitzen. Anschnallen muss es sich trotzdem, außer es ist für den Gurt zu klein (§ 106 Abs 2 und 3). Die Ausnahme gilt nicht für Schülertransporte und nicht, wenn jemand das Taxi privat fährt (VwGH Ro 2015/02/0002). Sicherer ist immer ein Kindersitz. -/
 theorem frage_taxi_kindersitz :
-    befreit (.taxi true false) = .ja ∧ ungesichertVorne (.taxi true false) = some false ∧ befreit (.taxi true true) = .nein ∧ befreit (.taxi false false) = .nein := by decide
+    befreit (.taxi true false) = .ja ∧ ungesichertVorne (.taxi true false) = some false ∧ befreit (.taxi true true) = .nein ∧ befreit (.taxi false false) = .nein ∧
+    GurtUndHelm.gurtpflichtKind (befreit (.taxi true false) != .ja) true .keiner = some .ja ∧ GurtUndHelm.gurtpflichtKind (befreit (.taxi true false) != .ja) true .koerperlichUnmoeglich = some .nein := by decide
 
 open Mitfahren in
 /-- **Frage:** Ab welchem Alter darf mein Kind in Österreich am Motorrad, Moped oder Traktor mitfahren?
@@ -52,18 +53,13 @@ open Beladung in
 /-- **Frage:** Wie weit dürfen Bretter in Österreich hinten aus meinem Auto ragen?
     **Antwort:** Höchstens ein Viertel der Länge des Autos, bei 4 Metern also einen Meter (§ 101 KFG). Ragt die Ladung vorne und hinten hinaus, zählt beides zusammen. Alles über einem Meter müssen Sie gut erkennbar kennzeichnen. Die Bretter dürfen das Kennzeichen und die Lichter nicht verdecken. -/
 theorem frage_bretter :
-    bretter.laenge = 400 ∧ masseEingehalten bretter = true ∧ masseEingehalten { bretter with ueberstandHinten := 101 } = false ∧ masseEingehalten { bretter with ueberstandVorne := 1 } = false ∧ kennzeichnen { bretter with laenge := 480, ueberstandHinten := 101 } = true ∧
-    kennzeichnen bretter = false ∧ VorDerFahrt.kennzeichenInOrdnung false true false false false false = false := by decide
+    bretter.laenge = 400 ∧ masseEingehalten bretter = true ∧ masseEingehalten { bretter with ueberstandHinten := 101 } = false ∧ masseEingehalten { bretter with ueberstandVorne := 1 } = false ∧ kennzeichnen { bretter with laenge := 480, ueberstandHinten := 101 } none = true ∧
+    kennzeichnen bretter none = false ∧ VorDerFahrt.kennzeichenInOrdnung false true false false false false = false := by decide
 
 open Anhaenger in
 /-- **Frage:** Wie schwer darf ein Anhänger ohne Bremse sein, den ich in Österreich mit dem Auto ziehe?
-    **Antwort:** Samt Ladung weniger als die Hälfte von Eigengewicht des Autos plus 75 kg (§ 104 KFG). Bei einem Auto mit 1200 kg sind das höchstens 637 kg. Laut Zulassungsschein kann Ihr Auto weniger ziehen dürfen, das prüft diese Antwort nicht. Der Anhänger muss in der Regel zugelassen sein. Welchen Führerschein Sie brauchen, ist eine eigene Frage. -/
+    **Antwort:** Samt Ladung weniger als die Hälfte von Eigengewicht des Autos plus 75 kg, und nie mehr als 750 kg (§ 104 KFG). Bei einem Auto mit 1200 kg sind das höchstens 637 kg. Darf der Anhänger nach seiner Zulassung mehr als 750 kg wiegen, braucht er immer eine Bremse, auch wenn er leer ist. Laut Zulassungsschein kann Ihr Auto weniger ziehen dürfen, das prüft diese Antwort nicht. Der Anhänger muss in der Regel zugelassen sein; welchen Führerschein Sie brauchen, ist eine eigene Frage. -/
 theorem frage_anhaenger_ohne_bremse :
-    ohneBremseErlaubt 1200 637 = true ∧ ohneBremseErlaubt 1200 638 = false ∧ ziehenErlaubt .pkw (.nicht false false) false = false ∧ ziehenErlaubt .pkw .zugelassen false = true := by decide
-
-open Anhaenger in
-/-- **Frage:** Darf ich in Österreich mit dem Auto eine Rodel ziehen?
-    **Antwort:** Nur wenn auf der Straße eine geschlossene Schneedecke liegt (§ 104 KFG). Liegt nur stellenweise Schnee, ist es verboten. Ob eine Fahrt mit Kindern auf der Rodel aus anderen Gründen verboten ist, etwa weil sie gefährlich ist, prüft diese Antwort nicht. -/
-theorem frage_rodel_ziehen : schlittenZiehen .geschlossen = true ∧ schlittenZiehen .stellenweise = false ∧ schlittenZiehen .keiner = false := by decide
+    ohneBremseErlaubt 1200 750 637 = true ∧ ohneBremseErlaubt 1200 750 638 = false ∧ ohneBremseErlaubt 2000 750 750 = true ∧ ohneBremseErlaubt 2000 750 751 = false ∧ ohneBremseErlaubt 2000 751 300 = false ∧ ziehenErlaubt .pkw (.nicht false false) false = false ∧ ziehenErlaubt .pkw .zugelassen false = true := by decide
 
 end AustrianLawLean.Fragen.MitfahrenUndLadung

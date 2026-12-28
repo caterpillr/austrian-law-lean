@@ -48,7 +48,7 @@ Gesucht am 28. Dezember 2026 beim VwGH (nur Rechtssätze): `KFG 1967 §102 Abs2`
 * @nicht-modelliert 10011384/p102e/abs4: Bestätigung, wenn der Zulassungsschein abgenommen wird.
 * @nicht-modelliert 10011384/p102e/abs5: Speichern der Daten für höchstens zwölf Monate.
 * @nicht-modelliert 10011384/p102e/abs6: Zugang für die Stammzahlenregisterbehörde.
-* Führerschein mitführen (§ 14 FSG). Winterreifen: `KFG.Winterreifen`.
+* Führerschein mitführen: `FSG.Fuehrerschein13` (§ 14 FSG). Winterreifen: `KFG.Winterreifen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,23 +145,26 @@ inductive Fahrt where
 
 inductive Papier where
   | zulassungsschein
+  /-- Beiblätter zum Zulassungsschein, wenn sie bei der Genehmigung oder Zulassung vorgeschrieben wurden. -/
+  | beiblaetter
   /-- Dazu kann eine Bescheinigung kommen: `KFG.Probefahrten`. -/
   | probefahrtschein
   | ueberstellungsfahrtschein
   | bewilligungsbescheid
   deriving DecidableEq, Repr
 
-/-- § 102 Abs 5 lit b bis e: Welche Papiere zum Fahrzeug muss man mitführen?
+/-- § 102 Abs 5 lit b bis e: Welche Papiere zum Fahrzeug muss man mitführen? `beiblaetter`: Für das Fahrzeug sind Beiblätter vorgeschrieben. Den Führerschein verlangt § 14 FSG (`FSG.Fuehrerschein13.mitzufuehren`).
     * @key 10011384/p102/abs5/litc
     * @key 10011384/p102/abs5/litd
     * @key 10011384/p102/abs5/lite -/
-def papiere (f : Fahrt) (hofnah : Bool) : List Papier :=
+def papiere (f : Fahrt) (beiblaetter hofnah : Bool) : List Papier :=
+  let schein : List Papier := .zulassungsschein :: (if beiblaetter then [.beiblaetter] else [])
   if hofnah then [] else
   match f with
-  | .gewoehnlich => [.zulassungsschein]
+  | .gewoehnlich => schein
   | .probefahrt => [.probefahrtschein]
   | .ueberstellungsfahrt => [.ueberstellungsfahrtschein]
-  | .mitBewilligung => [.zulassungsschein, .bewilligungsbescheid]
+  | .mitBewilligung => schein ++ [.bewilligungsbescheid]
 
 inductive Gegenstand where
   | verbandzeug
@@ -256,10 +259,11 @@ theorem zulassungsschein_kopie_reicht_nicht (t : Datum) :
 theorem verlustbestaetigung_eine_woche :
     nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 1⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 7⟩ = .ja ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 8⟩ = .offen ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 3, 9⟩ = .nein ∧ nachweisGenuegt (.verlustbestaetigung ⟨2027, 3, 1⟩) false ⟨2027, 2, 28⟩ = .nein := by decide +kernel
 
-/-- **Papiere:** gewöhnlich nur der Zulassungsschein, bei Probe- und Überstellungsfahrten der eigene Schein, mit dem Traktor nahe beim Hof keine. -/
+/-- **Papiere zum Fahrzeug:** gewöhnlich nur der Zulassungsschein mit vorgeschriebenen Beiblättern, bei Probe- und Überstellungsfahrten der eigene Schein, mit dem Traktor nahe beim Hof keine. -/
 theorem papiere_beispiele :
-    papiere .gewoehnlich false = [.zulassungsschein] ∧ papiere .probefahrt false = [.probefahrtschein] ∧ papiere .ueberstellungsfahrt false = [.ueberstellungsfahrtschein] ∧ papiere .mitBewilligung false = [.zulassungsschein, .bewilligungsbescheid] ∧ (∀ f, papiere f true = []) := by
-  refine ⟨rfl, rfl, rfl, rfl, fun f => rfl⟩
+    papiere .gewoehnlich false false = [.zulassungsschein] ∧ papiere .gewoehnlich true false = [.zulassungsschein, .beiblaetter] ∧ papiere .probefahrt false false = [.probefahrtschein] ∧ papiere .ueberstellungsfahrt false false = [.ueberstellungsfahrtschein] ∧
+    papiere .mitBewilligung false false = [.zulassungsschein, .bewilligungsbescheid] ∧ papiere .mitBewilligung true false = [.zulassungsschein, .beiblaetter, .bewilligungsbescheid] ∧ (∀ f b, papiere f b true = []) := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, fun f b => rfl⟩
 
 /-- **Ausrüstung:** Motorrad nur Verbandzeug. Auto dazu Pannendreieck und Warnweste. Lastwagen über 3,5 t und jeder schwere Anhänger dazu einen Unterlegkeil. -/
 theorem ausruestung_beispiele :
